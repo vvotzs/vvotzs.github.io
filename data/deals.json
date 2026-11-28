@@ -4550,6 +4550,51 @@
   ]
  },
  {
+  "id": "rakuten-mobile-mikitani-13000",
+  "dedup_key": "rakuten|esim|jp|mobile-mikitani-13000",
+  "title": "[日区]楽天モバイル三木谷码：新规或转网办Rakuten最強プラン送13,000–14,000乐天积分（结束日未定）",
+  "brand": "楽天モバイル",
+  "domain": "network.mobile.rakuten.co.jp",
+  "category": "esim",
+  "value": "13,000（新规）／14,000（MNP）乐天积分，可直接抵月费",
+  "value_num": 85,
+  "cost": "需要交易量",
+  "highlight": "官网专用页用码WTPRMI20261008申込Rakuten最強プラン或最強U-NEXT，开通后拿Rakuten Link打满10秒即达标，13,000–14,000期间限定积分分3个月进呈，可直接抵月费",
+  "regions": "[日区] 日本国内，需日本住址与本人确认文件（在留卡/日本驾照/护照+日本住址）",
+  "start": "2025-04-11",
+  "end": "",
+  "verified": true,
+  "last_verified": "2026-11-28",
+  "content": "楽天モバイル「楽天・三木谷浩史の特別なお客様キャンペーン」：用乐天ID从官网专用页申込Rakuten最強プラン（月2,980円起，数据不限量含通话）或Rakuten最強U-NEXT，新规号码返13,000积分、他社转网（MNP）返14,000。只办SIM/eSIM、不买手机也在对象内。达标要两步：申込月次月底前完成开通，并用Rakuten Link拨打10秒以上。积分按5,000+4,000+4,000（新规）／5,000+5,000+4,000（MNP）分三次进呈，属期间限定ポイント，到账起6个月内用完，可抵月费或在乐天市场花。",
+  "conditions": "须从官网专用页申込并确认优惠码WTPRMI20261008已带入（页面外或Rakuten Link内申込不适用）；备乐天ID、本人确认文件与本人名义信用卡/银行账户；申込月次月底前开通并打满10秒；每人每契约1次；数据专用プラン与Rakuten Turbo不属对象。",
+  "steps": [
+   "用本人乐天ID打开官网三木谷专用页（network.mobile.rakuten.co.jp/campaign/rakuten-employee/entry/vip/）",
+   "申込Rakuten最強プラン或Rakuten最強U-NEXT，选新号码或他社转网，确认结算页显示优惠码WTPRMI20261008",
+   "选择SIM卡或eSIM并完成本人确认与支付方式登记",
+   "申込月次月底前完成开通，用Rakuten Link拨打10秒以上国内电话（回拨、0570等特番、♯与prefix发信不算）",
+   "在my楽天モバイル确认通话履历，之后按月在乐天Point Club查收积分"
+  ],
+  "url": "https://network.mobile.rakuten.co.jp/campaign/rakuten-employee/entry/vip/",
+  "source_url": "https://network.mobile.rakuten.co.jp/campaign/rakuten-employee/entry/vip/",
+  "source": "楽天モバイル官方三木谷活动页（2026-11-28 直读：新规13,000／MNP14,000积分、优惠码WTPRMI20261008、期间限定ポイント分3次进呈、须申込月次月底前开通并用Rakuten Link打10秒)+ getnine／マイナビ 2026-11 汇总（对象为Rakuten最強プラン与最強U-NEXT、数据专用プラン与Turbo除外、专用页之外申込不适用）",
+  "risk": "拿到的是期间限定积分，只能抵月费或乐天市场消费，不能提现，且每次进呈后6个月失效；首笔要等到达标月次次月底才发；月费2,980円起照收，欠费或提前解约可能失去后续积分；要日本住址与本人确认文件，短期游客办不了；从专用页之外的入口申込一律不适用。",
+  "status": "active",
+  "added": "2026-11-28",
+  "added_at": "2026-11-28T19:40:00+08:00",
+  "kyc_level": "foreign_only",
+  "utility": 0,
+  "identity_requirement": "local_id",
+  "residency_requirement": "local_resident",
+  "phone_requirement": "local_number",
+  "funding_requirement": "paid_plan",
+  "platform_requirement": [
+   "web"
+  ],
+  "geo_restriction": [
+   "JP"
+  ]
+ },
+ {
   "id": "nordvpn-de-shoop-100-cashback",
   "dedup_key": "nordvpn|software|de|shoop-100-cashback",
   "title": "[德区]NordVPN经Shoop返现100%：2年Basic净价€80.73全返，再送€10券",
@@ -9589,6 +9634,51 @@
   ],
   "geo_restriction": [
    "GLOBAL"
+  ]
+ },
+ {
+  "id": "doubao-xiaodou-public-beta",
+  "dedup_key": "doubao|ai|cn|xiaodou-public-beta",
+  "title": "[中国区]豆包小豆个人助理公测：邀请码注册即用，可代打电话、连抖音/飞书/日历",
+  "brand": "豆包",
+  "domain": "doubao.com",
+  "category": "ai",
+  "value": "公测期免费额度（付费档社区称标准¥68/月，待核实）",
+  "value_num": 20,
+  "cost": "免费试用",
+  "highlight": "字节豆包的手机端个人智能体，输邀请码即可公测；能结合已连接应用主动提醒、跟进度，代你打电话问商家并回看通话记录，授权后可读抖音、飞书、日历、联系人；后台有隔离沙箱终端",
+  "regions": "[中国区] 邀请制公测，需中国手机号与豆包账号；客户端iOS/安卓（鸿蒙经卓易通）",
+  "start": "2026-11-26",
+  "end": "",
+  "verified": true,
+  "last_verified": "2026-11-28",
+  "content": "字节豆包11月下旬开测的手机端个人助理「小豆」目前是邀请公测：输邀请码注册就能用，iOS与安卓都有客户端，鸿蒙要经卓易通。卖点是「主动」——结合聊过的事和已连接应用主动推提醒、帮你跟进日程目标，还能代你打电话问商家并回看通话记录；授权后可读抖音、飞书、日历、联系人、健康与位置，连哪个断哪个自己定。后台有一个隔离沙箱终端可跑命令行任务，但没有图形桌面、也拿不到SSH。官网只介绍功能，没写价目；社区称标准¥68/月、加强¥200/月、高级¥599/月，待核实。",
+  "conditions": "需邀请码（一人一码，注册后可再邀两人；没码可在应用商店下载后进等候名单）；用中国手机号注册豆包账号；读抖音/飞书等数据要逐项授权。",
+  "steps": [
+   "在应用商店搜「小豆」下载（iOS/安卓；鸿蒙用户走卓易通）",
+   "安装后用邀请码注册并登录豆包账号",
+   "按提示连接要用的应用（抖音、飞书、日历、联系人、健康、位置等），不需要的保持断开",
+   "直接对话派任务：让它整理待办、订位打电话、盯日程与目标；通话结束可在记录里回看"
+  ],
+  "url": "https://www.doubao.com/xiaodou",
+  "source_url": "https://www.nodeloc.com/t/119728",
+  "source": "小豆官网 doubao.com/xiaodou（2026-11-28 实读：主动提醒、帮跟进、连抖音/飞书/日历/健康/位置、代打电话订位）+ NodeLoc n/ai 邀请码接力帖（2026-11-27，801浏览/130回复，邀请码一人两码）+ 凤凰网科技狐 2026-11-27 实测（邀请制公测、iOS/安卓上架、代打电话由小豆呼出不走本机号码）+ linux.do 2026-11-27 实测（沙箱仅命令行、无图形桌面与SSH、电话只对可核实商家生效）",
+  "risk": "邀请码一码难求，闲鱼等渠道有倒卖，别花钱买；所谓「自带Linux云主机」其实是隔离沙箱终端，没有图形桌面也拿不到SSH与root；代打电话只对可核实的正规商家生效，对方一听是AI常直接挂断；付费价目官网未公布（社区转述待核实），公测额度规则随时会调；产品仍在公测，功能与稳定性都会变。",
+  "status": "active",
+  "added": "2026-11-28",
+  "added_at": "2026-11-28T19:44:00+08:00",
+  "kyc_level": "none",
+  "utility": 0,
+  "identity_requirement": "phone",
+  "residency_requirement": "none",
+  "phone_requirement": "specific_country",
+  "funding_requirement": "none",
+  "platform_requirement": [
+   "ios",
+   "android"
+  ],
+  "geo_restriction": [
+   "CN"
   ]
  },
  {
@@ -20730,10 +20820,10 @@
   ],
   "url": "https://bankffin.kz/en/cards/e-residency",
   "source_url": "https://forum.naixi.net/thread-16635-1-1.html",
-  "source": "Freedom Bank官方eResidency卡页（2026-11-26直读：$49一次性运营商服务费、直办$120、NFC护照、18+、卡与账户0费用、eSIM次月$15可选、年度更新不影响账户）+ 奶昔论坛2026-11-24实操帖（+86手机号与CN网络可办、秒开、评论多人实测）；俄语渠道称$49促销至2026-11-30",
+  "source": "Freedom Bank官方eResidency卡页（2026-11-26直读：$49一次性运营商服务费、直办$120、NFC护照、18+、卡与账户0费用、eSIM次月$15可选、年度更新不影响账户）+ 奶昔论坛2026-11-24实操帖（+86手机号与CN网络可办、秒开、评论多人实测）；俄语渠道称$49促销至2026-11-30｜2026-11-28 重核：Freedom Bank官方eResidency卡页可打开，仍写一次性$49运营商服务费（直办$120划线）、NFC护照+人脸线上办、卡与账户0费用、eSIM首月含次月起$15/月可选；11-30 仅为俄语渠道所称促销期，官方页未写截止日。",
   "risk": "$49是合作通道促销价，银行客户频道说只到11-30，之后可能回$120甚至$299，付款前务必看结算页金额；KYC被拒$49不退；eSIM次月起$15/月，不用要在App里处理；哈萨克斯坦有外汇管制，电汇出入金成本未实测；不做年度数据更新虽不影响卡，但运营商库里状态可能转inactive；这是真实银行不是U卡，但仍需自己判断合规与税务申报。",
   "verified": true,
-  "last_verified": "2026-11-27",
+  "last_verified": "2026-11-28",
   "added": "2026-11-26",
   "added_at": "2026-11-26T19:40:00+08:00",
   "status": "expiring_soon",
@@ -20961,7 +21051,7 @@
   "start": "2026-11-23",
   "end": "2026-11-30",
   "verified": true,
-  "last_verified": "2026-11-27",
+  "last_verified": "2026-11-28",
   "content": "Queryra是WordPress/WooCommerce的AI语义搜索插件，索引上限1万件商品，Community免费档每月100次AI搜索、Essential $9.99/月给1,000次。黑五俱乐部玩法：11/23–11/30登录后在控制台Club页一键加入，无需优惠码、不用绑卡，之后6个月每月在现用档位之上额外加1,000次搜索，等于Essential档白用半年；当月已用完搜索的站点6小时内自动恢复。六个月按搜索周期算完自动回到原档位，不删数据、不扣费、也不用取消。",
   "conditions": "需注册Queryra账号或登录现有账号；只在11/23–11/30窗口内在控制台Club页加入；每个店铺各用自己的账号加入；加送的搜索按自然月计，当月不用不结转；六个月后回到原档位。",
   "steps": [
@@ -20972,7 +21062,7 @@
   ],
   "url": "https://queryra.com/dashboard/club",
   "source_url": "https://queryra.com/blog/black-friday-six-months-free",
-  "source": "Queryra官方公告Black Friday: 6 Months Free（2026-11-03：11/23–11/30加入、6个月每月+1,000次、免卡免码）+ 官方定价页（Community $0含100次/月、Essential $9.99含1,000次/月，2026-11-24实读）｜2026-11-26 重核：官方博文 queryra.com/blog/black-friday-six-months-free 仍在，活动 11/23–11/30 于 Dashboard Club 加入，送 1,000 次/月×6 个月，无需卡",
+  "source": "Queryra官方公告Black Friday: 6 Months Free（2026-11-03：11/23–11/30加入、6个月每月+1,000次、免卡免码）+ 官方定价页（Community $0含100次/月、Essential $9.99含1,000次/月，2026-11-24实读）｜2026-11-26 重核：官方博文 queryra.com/blog/black-friday-six-months-free 仍在，活动 11/23–11/30 于 Dashboard Club 加入，送 1,000 次/月×6 个月，无需卡｜2026-11-28 重核：官方博文仍在，加入窗口11/23–11/30、也可在Club页输码BF26，赠每月1,000次AI搜索×6个月、免卡免码，Dashboard Club页需登录。",
   "risk": "只对自建WordPress/WooCommerce店的站长有用，个人浏览领了没意义；搜索次数按月清零不结转；六个月后回原档位，届时超出100次要付费；插件只适合1万件以内商品，多语言与大目录要另评估。",
   "status": "expiring_soon",
   "added": "2026-11-24",
@@ -22127,7 +22217,7 @@
   "start": "2026-11-18",
   "end": "2026-12-02",
   "verified": true,
-  "last_verified": "2026-11-27",
+  "last_verified": "2026-11-28",
   "content": "2026黑五5项：①优惠码SWARMSFLASH兑$15免费积分（每账号一次，截至12/2太平洋时间），新账号另有$5注册积分，起步$20；②Free方案账号开通月付Pro/Premium前3个月半价（Pro $19.99→$10/月，Premium $100→$50/月），含首次Pro的7天试用；③新年付订阅在常规15%折扣上再减10%（Pro首年$183.51）；④每次充值额外赠20%积分（充$25得$30）；⑤11/27黑五与11/30网一，Pro/Premium订阅户token费用全免（agent、图片、搜索另计）。免费积分可用于GPT-5.6、Claude Opus 5、Gemini 3.1 Pro等模型与图工作流、agent批处理等高级端点。",
   "conditions": "SWARMSFLASH每账号限兑一次，在设置→Credits→Redeem a code输入；半价只对当前无有效订阅的账号、且仅前3个月；年付折扣仅限新订阅首年；免费token只在11/27、11/30对Pro/Premium订阅户生效；整体截至2026-12-02（太平洋时间）。",
   "steps": [
@@ -22137,7 +22227,7 @@
    "想长期用可在黑五页开 Pro（前 3 个月 $10/月），11/27 与 11/30 安排批量任务"
   ],
   "url": "https://cloud.swarms.world/black-friday",
-  "source": "Swarms Cloud 官方黑五活动页（2026-11-18 核对）｜2026-11-26 重核：cloud.swarms.world/black-friday 与 swarms.ai 官方博文均写明活动至 2026-12-02（太平洋时间），SWARMSFLASH $15 免费额度、充值 20% 加赠仍在",
+  "source": "Swarms Cloud 官方黑五活动页（2026-11-18 核对）｜2026-11-26 重核：cloud.swarms.world/black-friday 与 swarms.ai 官方博文均写明活动至 2026-12-02（太平洋时间），SWARMSFLASH $15 免费额度、充值 20% 加赠仍在｜2026-11-28 重核：官方黑五页可打开，仍写明全部优惠至2026-12-02（太平洋时间）、SWARMSFLASH每账号兑一次、充值+20%、11/27与11/30订阅户token免单，价格档位（Pro $10/月、Premium $50/月、Pro年付$183.51）与页面一致。",
   "risk": "免费积分有有效期且按模型扣费较快；订阅会自动续费到常规价格，用完记得取消；高级端点的 agent/图片/搜索费用不在免费 token 范围内。",
   "status": "expiring_soon",
   "added_at": "2026-11-19T07:58:34+08:00",
@@ -23202,7 +23292,7 @@
   "start": "2026-08-18",
   "end": "2026-11-30",
   "verified": true,
-  "last_verified": "2026-11-27",
+  "last_verified": "2026-11-28",
   "added": "2026-11-27",
   "content": "Walutomat（波兰持牌换汇平台）把 eSIM 做成 1 格罗希（0.01 PLN）体验包：1GB 流量，可选阿尔巴尼亚、中国、黑山、埃及、格鲁吉亚、日本、摩洛哥、墨西哥、新加坡、美国、泰国、突尼斯、土耳其、乌克兰、英国、越南共 16 个目的地，实际由 Nomad 供网。下载 App、注册并通过账户验证后，用钱包余额付 0.01 PLN 下单，eSIM 码发到邮箱或 App。",
   "conditions": "需注册 Walutomat 账户并通过身份验证（账户状态需可交易）、钱包内有余额；每账户限购 1 个体验包；每个国家限 50 个名额，售完即止。",
@@ -23214,7 +23304,7 @@
   ],
   "url": "https://www.walutomat.pl/landing/promocja-esim2/",
   "source_url": "https://www.walutomat.pl/aktualnosci/promocja-esim-1-gb-za-1-grosz-az-do-30-listopada/",
-  "source": "Walutomat 官方公告（2026-10-16：促销延至 11-30，1GB 1 格罗希、16 国）+ 官方 Regulamin 促销条款（2026-08-18 起、每国 50 个、每账户 1 个、名义 0.01 PLN）+ 官方新闻稿（2026-08-24：技术上由 Nomad eSIM 供网）",
+  "source": "Walutomat 官方公告（2026-10-16：促销延至 11-30，1GB 1 格罗希、16 国）+ 官方 Regulamin 促销条款（2026-08-18 起、每国 50 个、每账户 1 个、名义 0.01 PLN）+ 官方新闻稿（2026-08-24：技术上由 Nomad eSIM 供网）｜2026-11-28 重核：官方促销页可打开，仍写「Karta za 0 zł + eSIM za 1 gr」，1GB/16国、名义0.01 PLN，促销至11-30。",
   "risk": "名义价 0.01 PLN 仍需付，不是严格意义零元；名额每国只有 50 个，随时可能售罄；账户验证是否接受中国护照未在条款中写明，先确认再充值；促销 11-30 结束，之后恢复原价。",
   "kyc_level": "cn_ok_extra",
   "utility": 0,

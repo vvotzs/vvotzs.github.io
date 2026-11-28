@@ -9774,5 +9774,44 @@
     "risk": "It is limited to enrolled students and staff, and verified credentials for someone else break the rules; quotas, models and limits differ by school, so follow your own institution's notice; access can be withdrawn after graduation; campus platforms carry no SLA, so keep sensitive data off them.",
     "source": "USTC news office 2026-06-03 on the TokenWorks plan and its 2026-11-10 reprint of Science and Technology Daily (100M tokens per user per day, llm.ustc.edu.cn, iWAN off campus) + USTC TokenWorks page read 2026-11-28 (unified authentication, gateway limited to campus IPs) + CERNET roundup 2026-11-26 (Tongji 1,000 points a week, SUFE up to 100M a week, PKU Qoder 3,000 credits a month, BUPT new-student accounts, Hunan University 2M tokens a day)",
     "brand_en": "USTC and other universities"
+  },
+  "rakuten-mobile-mikitani-13000": {
+    "brand_en": "Rakuten Mobile",
+    "title": "[Japan]Rakuten Mobile Mikitani campaign: 13,000–14,000 Rakuten Points on Rakuten Saikyo Plan (new number or port-in, no end date)",
+    "highlight": "Apply through the official invite page with coupon WTPRMI20261008 for Rakuten Saikyo Plan or Saikyo U-NEXT, activate and make one 10-second call on Rakuten Link to qualify; 13,000–14,000 limited-use points land over three months and can pay your bill",
+    "regions": "[Japan] Inside Japan, needs a Japanese address and Japanese ID documents (residence card, Japanese licence, or passport with a Japanese address)",
+    "value": "13,000 points for a new number, 14,000 for a port-in, usable against the monthly bill",
+    "content": "Rakuten Mobile's \"Special offer from Hiroshi Mikitani\" campaign: sign in with a Rakuten ID and apply through the official page for Rakuten Saikyo Plan (from JPY 2,980 a month, unlimited data and calls) or Saikyo U-NEXT, and get 13,000 Rakuten Points with a new number or 14,000 when porting in. SIM-only and eSIM-only applications qualify, no phone purchase needed. Two steps to qualify: activate by the end of the month after applying, and make one call of 10 seconds or more on Rakuten Link. Points arrive in three instalments (5,000 + 4,000 + 4,000 for a new number, 5,000 + 5,000 + 4,000 for a port-in) as limited-use points that expire six months after each grant and can pay the monthly bill or be spent on Rakuten Ichiba.",
+    "conditions": "Apply through the official campaign page and make sure coupon WTPRMI20261008 is applied (applications from other pages or inside the Rakuten Link app do not qualify); have a Rakuten ID, ID documents, and a credit card or bank account in your name; activate and make the 10-second call by the end of the month after applying; one application per person per contract; the data-only plan and Rakuten Turbo are excluded.",
+    "steps": [
+      "Open the official Mikitani campaign page with your own Rakuten ID",
+      "Apply for Rakuten Saikyo Plan or Saikyo U-NEXT with a new number or a port-in, and check the coupon WTPRMI20261008 on the checkout screen",
+      "Choose a physical SIM or eSIM and finish identity verification and payment setup",
+      "Activate by the end of the month after applying and make a domestic call of 10 seconds or more on Rakuten Link (incoming calls, 0570 numbers, # and prefix dialling do not count)",
+      "Confirm the call in my Rakuten Mobile and watch Rakuten Point Club for the three point grants"
+    ],
+    "url": "https://network.mobile.rakuten.co.jp/campaign/rakuten-employee/entry/vip/",
+    "source_url": "https://network.mobile.rakuten.co.jp/campaign/rakuten-employee/entry/vip/",
+    "source": "Rakuten Mobile official Mikitani campaign page (read 2026-11-28: 13,000 for a new number, 14,000 for a port-in, coupon WTPRMI20261008, limited-use points in three instalments, activation plus a 10-second Rakuten Link call by the end of the following month) plus getnine and Mynavi November 2026 summaries (only Saikyo Plan and Saikyo U-NEXT qualify, data-only plan and Turbo excluded, other entry points do not qualify)",
+    "risk": "The reward is limited-use points that can only pay the bill or buy on Rakuten Ichiba, cannot be cashed out, and expire six months after each grant; the first instalment only arrives at the end of the second month after qualifying; the monthly fee from JPY 2,980 still applies, and missed payments or early cancellation can forfeit later grants; a Japanese address and ID are required, so short-term visitors cannot join; applications from anywhere but the campaign page do not qualify."
+  },
+  "doubao-xiaodou-public-beta": {
+    "brand_en": "Doubao",
+    "title": "[China]Doubao Xiaodou personal assistant open beta: invite code to start, books tables by phone and links Douyin, Feishu and Calendar",
+    "highlight": "ByteDance's phone-based personal agent opens a limited invite beta; it sends proactive reminders, follows up on your goals from connected apps, calls merchants for you and plays back the call log, and reads Douyin, Feishu, Calendar and Contacts once authorised; a sandboxed terminal runs commands in the background",
+    "regions": "[China] Invite-only beta, needs a Chinese phone number and a Doubao account; iOS and Android clients (HarmonyOS through Zhuoyitong)",
+    "value": "Free quota during the beta (community reports a standard tier at CNY 68 a month, unverified)",
+    "content": "Xiaodou is the phone-based personal assistant ByteDance's Doubao put into testing in late November 2026; it is currently an invite-only open beta. Enter an invite code, register and it works, with clients for iOS and Android (HarmonyOS users go through Zhuoyitong). The pitch is proactivity: it watches what you discussed and what is connected, pushes reminders, follows up on schedules and goals, calls merchants for you and lets you replay the call. With permission it reads Douyin, Feishu, Calendar, Contacts, Health and location, and you choose which connections to keep. A sandboxed terminal runs command-line tasks in the background, but there is no graphical desktop and no SSH access. The official page describes features only, with no prices; community posts report CNY 68, 200 and 599 a month for standard, plus and premium tiers, unverified.",
+    "conditions": "Needs an invite code (one code per person, each new account can invite two more; without a code you can download the app and join the waitlist); register with a Chinese phone number and a Doubao account; Douyin, Feishu and other data require per-app authorisation.",
+    "steps": [
+      "Search for Xiaodou in the app store and install it (iOS or Android; HarmonyOS through Zhuoyitong)",
+      "Register with an invite code and sign in with your Doubao account",
+      "Connect only the apps you want it to read (Douyin, Feishu, Calendar, Contacts, Health, location)",
+      "Just ask: have it tidy to-dos, call a restaurant, or track schedules and goals, and replay the call afterwards"
+    ],
+    "url": "https://www.doubao.com/xiaodou",
+    "source_url": "https://www.nodeloc.com/t/119728",
+    "source": "Xiaodou official site doubao.com/xiaodou (read 2026-11-28: proactive reminders, goal follow-up, Douyin/Feishu/Calendar/Health/location links, calling merchants to book) plus the NodeLoc n/ai invite relay thread (2026-11-27, 801 views and 130 replies, two invites per code) plus an ifeng hands-on (2026-11-27: invite-only beta, iOS and Android, calls placed by Xiaodou rather than your own number) plus a linux.do hands-on (2026-11-27: command-line sandbox only, no desktop or SSH, calls only to verifiable businesses)",
+    "risk": "Invite codes are scarce and are being resold on secondhand marketplaces, so do not pay for one; the advertised Linux cloud host is a sandboxed terminal with no desktop, SSH or root; calls only work with verifiable businesses and many hang up once they hear an AI; paid pricing is not published on the official site (community figures unverified) and beta quotas can change; the product is still in beta, so features and stability will shift."
   }
 }
