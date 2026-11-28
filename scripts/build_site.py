@@ -378,7 +378,7 @@ TRANSFERGO_URL = "https://tsg-202688.antideploy.app/"
 # OG / Twitter 分享封面（og-cover*.png）的缓存版本参数。
 # Telegram、X、WhatsApp 等平台会把抓过的封面长缓存，换图后不加新参数就不会重抓；
 # 每次重制 og-cover.png / og-cover-en.png 时，把这里改成当天日期（YYYYMMDD）。
-OG_IMAGE_VER = "20261128"
+OG_IMAGE_VER = "20261128b"
 
 
 def sprite_svg(keys: tuple[str, ...] | None = None) -> str:
