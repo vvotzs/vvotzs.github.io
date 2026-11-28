@@ -9813,5 +9813,21 @@
     "source_url": "https://www.nodeloc.com/t/119728",
     "source": "Xiaodou official site doubao.com/xiaodou (read 2026-11-28: proactive reminders, goal follow-up, Douyin/Feishu/Calendar/Health/location links, calling merchants to book) plus the NodeLoc n/ai invite relay thread (2026-11-27, 801 views and 130 replies, two invites per code) plus an ifeng hands-on (2026-11-27: invite-only beta, iOS and Android, calls placed by Xiaodou rather than your own number) plus a linux.do hands-on (2026-11-27: command-line sandbox only, no desktop or SSH, calls only to verifiable businesses)",
     "risk": "Invite codes are scarce and are being resold on secondhand marketplaces, so do not pay for one; the advertised Linux cloud host is a sandboxed terminal with no desktop, SSH or root; calls only work with verifiable businesses and many hang up once they hear an AI; paid pricing is not published on the official site (community figures unverified) and beta quotas can change; the product is still in beta, so features and stability will shift."
+  },
+  "almond-esim-free-1gb-jp": {
+    "title": "[Japan] Almond eSIM: free 1GB domestic data on sign-up (200-yen credit, no expiry, no ID or card)",
+    "highlight": "Sign up with an email and get 1GB of domestic data (issued as a 200-yen balance); 1GB costs 200 yen and you pay only for what you use, data never expires, data-only secondary line with no number, Japan coverage only",
+    "regions": "[Japan] Japan-only data (domestic pay-as-you-go plan); overseas plans are paid separately",
+    "value": "1GB domestic (about 200 yen)",
+    "content": "A new sign-up in the official Almond eSIM app (AlmondSIM by Big Connect) comes with 1GB of domestic data, issued as a 200-yen balance, with no Japanese phone number, ID document or credit card needed, only an email. The domestic pay-as-you-go plan charges 1GB = 200 yen with no basic fee and no contract, stops the line at a zero balance, and the data does not expire before it is used; a first top-up within 30 days of signing in adds 20% (2,000 yen buys 2,400 yen). It is a data-only secondary line and leaves your number and LINE untouched.",
+    "conditions": "New sign-ups in the official app only, once per person; data only with no number and usable in Japan only; the eSIM has to be installed within 90 days of issue and cannot be reinstalled by yourself once deleted; the 1GB arrives as a balance, and campaign bonus balances need one completed top-up before they can be used.",
+    "steps": [
+      "Install Almond eSIM from the App Store or Google Play and sign up with an email",
+      "Tap install on the domestic pay-as-you-go plan and add the eSIM to the phone",
+      "Turn the line on to go online; the 1GB balance lands automatically",
+      "Top up in the app when you need more at 1GB = 200 yen, with 20% extra on a first top-up within 30 days"
+    ],
+    "risk": "Works only inside Japan and stops once you leave; 1GB covers little beyond an emergency, so regular use needs a top-up; closing the account wipes any remaining balance and bonus; no official word on third-party eUICC cards (eSTK, 9eSIM and the like), so treat it as a real-device eSIM per the official pages.",
+    "source": "Almond eSIM official app page and official explainer (read 2026-11-28: 1GB domestic on new sign-up as a ¥200 balance, 1GB = ¥200 top-up pricing, domestic data never expires, install within 90 days of issue, bonus needs a first top-up), plus the App Store and Google Play listings (1GB free for new sign-ups, ¥300 each for referrals)"
   }
 }
