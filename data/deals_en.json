@@ -3265,8 +3265,8 @@
     "highlight": "Since 13 Nov 2026, Google AI Pro and Ultra subscribers can create a developer profile, link billing and claim monthly Google Cloud credits inside AI Studio: $10 a month on Pro, $40 on Ultra (5x) and $100 on Ultra (20x), each valid 12 months and stacking month to month, usable on the Gemini API including paid-tier models",
     "regions": "[Global] A Google AI Pro/Ultra plan is required (availability per the subscription page); no family sharing",
     "value": "$120 a year on Pro ($480–$1,200 on Ultra)",
-    "content": "Since 13 November 2026, Google AI Pro and Ultra subscribers can create a developer profile in AI Studio's left menu, link billing and claim monthly Google Cloud credit: $10 a month on Pro, $40 on Ultra 5x and $100 on Ultra 20x, each valid 12 months and stacking month by month for the Gemini API, including paid-tier models such as Gemini 4 Carbon. It does not backfill months before the profile exists; spending it on the Gemini API needs at least $5 preloaded, and credit is used earliest-expiry first.",
-    "conditions": "Be a Google AI Pro or Ultra subscriber with a Google Developer Program profile in AI Studio; only the primary subscriber can use the credit, with no family sharing; no backfill; preload $5+ and keep a balance to use the Gemini API; each grant lasts 12 months and is spent earliest-expiry first; the free developer plan gets no monthly credit.",
+    "content": "Since 13 November 2026, Google AI Pro and Ultra subscribers can create a developer profile in AI Studio's left menu, link billing and claim monthly Google Cloud credit: $10 a month on Pro, $40 on Ultra 5x and $100 on Ultra 20x, each valid 12 months and stacking month by month for the Gemini API, including paid-tier models such as Gemini 4 Carbon. It does not backfill months before the profile exists; spending it on the Gemini API needs at least $5 preloaded, and credit is used earliest-expiry first. From 21 Nov 2026 the claim flow sits in AI Studio's left menu as Claim free API credits, and with auto-apply ticked each month's grant lands automatically on the paid key used in Playground and Build mode.",
+    "conditions": "Be a Google AI Pro or Ultra subscriber with a Google Developer Program profile in AI Studio; only the primary subscriber's own personal @gmail.com account can use the credit, and neither Family members nor Workspace accounts qualify; no backfill; preload $5+ and keep a balance to use the Gemini API; each grant lasts 12 months and is spent earliest-expiry first; the free developer plan gets no monthly credit.",
     "steps": [
       "Open Google AI Studio with the account holding the Pro or Ultra plan",
       "Go to the credits page in the left menu and create or link your Developer Program profile",
@@ -3275,8 +3275,8 @@
       "Return each month to claim the new grant and watch the 12-month expiry order"
     ],
     "url": "https://blog.google/innovation-and-ai/technology/developers-tools/google-cloud-credits-gdp-ai-studio/",
-    "risk": "These are credits attached to a paid subscription, so weigh the subscription cost; months before you create the profile are lost; $5 must be prepaid before the credits can be drawn; and the Gemini API was removed from the $300 trial credit scope from 16 Nov 2026.",
-    "source": "Google official blog (13 Nov 2026) + Google Developer Program benefits and FAQ (checked via duckssi, 18 Nov 2026)"
+    "risk": "These are credits attached to a paid subscription, so weigh the subscription cost; months before you create the profile are lost; $5 must be prepaid before the credits can be drawn; and the Gemini API was removed from the $300 trial credit scope from 16 Nov 2026. A Family member or Workspace account cannot claim even with the subscription attached.",
+    "source": "Google official blog (13 Nov 2026) + Google Developer Program benefits and FAQ (checked via duckssi, 18 Nov 2026) + Google AI Studio docs 'Google AI plans' (read 2026-11-28: 21 Nov in-app flow, auto-apply, 25 Nov note limiting it to personal gmail, $5 Prepay balance)"
   },
   "telnyx-pretrial-25-ai": {
     "title": "[Global] Telnyx: $25 of AI credits and a US number on a new account (no card, OpenAI compatible)",
@@ -9829,5 +9829,21 @@
     ],
     "risk": "Works only inside Japan and stops once you leave; 1GB covers little beyond an emergency, so regular use needs a top-up; closing the account wipes any remaining balance and bonus; no official word on third-party eUICC cards (eSTK, 9eSIM and the like), so treat it as a real-device eSIM per the official pages.",
     "source": "Almond eSIM official app page and official explainer (read 2026-11-28: 1GB domestic on new sign-up as a ¥200 balance, 1GB = ¥200 top-up pricing, domestic data never expires, install within 90 days of issue, bonus needs a first top-up), plus the App Store and Google Play listings (1GB free for new sign-ups, ¥300 each for referrals)"
+  },
+  "simfuse-free-esim-landing": {
+    "title": "[Global] SimFuse free eSIM: 500MB for a day in 27 countries, claimed after you land, once per traveller",
+    "highlight": "It is a real prepaid plan, not a trial: claim 500MB for 1–2 days inside the app once you arrive in one of 27 destinations; social sign-in and a card check (never charged) are required, and the batch of 100 closes when gone",
+    "regions": "[Global] Claimed and used inside 27 destination countries; China, Morocco and the UAE are not on the list and only have paid plans from €3.39",
+    "value": "500MB for 1–2 days (comparable plans from about €3)",
+    "content": "SimFuse is a small European eSIM platform whose free allowance is a genuine prepaid plan with a stated size and validity, not a trial: 500MB for one day (1–2 days in some destinations) across 27 destinations, including the US, UK, Germany, France, Italy, Spain, the Netherlands, Switzerland, Ireland, Turkey, Japan, Korea, Thailand, Singapore, Malaysia, Indonesia, Vietnam, Mexico, Canada, Australia, Brazil, India, Egypt, Saudi Arabia, Greece, Iceland, Croatia and Portugal. It has to be claimed after you arrive: the app reads your location once and checks it against the country you picked, and a claim from home is refused. Only social sign-in is accepted for the offer, an email address alone does not qualify, and the card, Apple Pay or Google Pay is only verified by the bank and never charged, with no subscription following. Each batch holds 100 eSIMs, the page shows what is left, and the offer pauses until the next batch.",
+    "conditions": "You must already be inside the destination country; the SimFuse app and a social sign-in are required (email-only does not qualify); a card or Apple/Google Pay must pass verification with no charge; one per traveller, not transferable, one destination per account; batches are limited and can sell out; data only, no calls or SMS.",
+    "steps": [
+      "Install SimFuse from the App Store or Google Play before you fly and sign in once with the social account you will use",
+      "After landing, open the app, pick the country you are in and let it read your location",
+      "Sign in with the social account and verify a card, Apple Pay or Google Pay",
+      "Claim and install the free 500MB eSIM in the app; it starts on connection, and you can buy more data later"
+    ],
+    "risk": "It cannot be claimed before you travel; social sign-in and card verification are both hard requirements; 500MB is an arrival stopgap that a day of video will exhaust; batches are limited and can close without notice; the platform is small, so support and long-term survival are not assured; there is no official word on third-party eUICC cards (eSTK, 9eSIM), so treat it as a real-device eSIM.",
+    "source": "SimFuse official free eSIM page (read 2026-11-28: 27 destinations at 500MB for 1–2 days, in-country location check, social sign-in required, card verified but never charged, 100 per batch, page updated 2026-11-15, 15% off paid plans until 2026-11-30) plus the App Store listing id6760972567 and Google Play com.simfuse.app"
   }
 }
