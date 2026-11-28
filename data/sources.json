@@ -369,7 +369,7 @@
       "entry_url": "https://agent.sb/api/discussions?sort=-createdAt&page%5Blimit%5D=20",
       "zero_streak": 0,
       "note": "Flarum 论坛，JSON:API 直连 200、约 0.35s，带不带 UA 都可（2026-11-28 实测 4 次）；首页 HTML 同日也已恢复 200，此前 HTTP 500 应为临时故障，故不走首页抓取。列表按发帖时间倒序，用 attributes.title / createdAt / slug 筛线索，正文读 /api/discussions/<id> 的 included.posts[].attributes.contentHtml（首帖常被截断，长贴要开原文）。帖内套路多：裸贴虚拟卡 / 接码卡号（11-26 Vultr 帖贴了三张）、账号拼车与代充转售、MITM 绕过资格（「免费 1 个月 Gemini Ultra」即此类）、linux.sb/jump 带签名的返佣跳转——只作线索，收录一律回溯品牌官网，卡号与跳转码不得转载。",
-      "last_crawled_at": "2026-11-28T15:07:06Z",
+      "last_crawled_at": "2026-11-28T21:07:35Z",
       "last_hit_at": "2026-11-28T07:23:02Z"
     },
     {

@@ -9845,5 +9845,21 @@
     ],
     "risk": "It cannot be claimed before you travel; social sign-in and card verification are both hard requirements; 500MB is an arrival stopgap that a day of video will exhaust; batches are limited and can close without notice; the platform is small, so support and long-term survival are not assured; there is no official word on third-party eUICC cards (eSTK, 9eSIM), so treat it as a real-device eSIM.",
     "source": "SimFuse official free eSIM page (read 2026-11-28: 27 destinations at 500MB for 1–2 days, in-country location check, social sign-in required, card verified but never charged, 100 per batch, page updated 2026-11-15, 15% off paid plans until 2026-11-30) plus the App Store listing id6760972567 and Google Play com.simfuse.app"
+  },
+  "raycast-black-friday-bfpro-2026": {
+    "title": "[Global] Raycast Black Friday code BFPRO: 30% off annual Pro ($67.20), 15% off Pro+ ($163.20) (ends 12/2)",
+    "highlight": "Raycast's official Black Friday deal is for new annual subscriptions only: Individual Pro $96 to $67.20 and Teams Pro $144 to $100.80 per seat with code BFPRO, Individual Pro+ $192 to $163.20 with code BFPROPLUS",
+    "regions": "[Global] Bought directly from raycast.com and charged in US dollars",
+    "value": "$28.80 a year off Pro, $43.20 per seat off Teams Pro, $28.80 off Pro+",
+    "content": "Raycast's official Black Friday post (November 27) discounts new annual subscriptions only: Individual Pro drops from $96 to $67.20 and Teams Pro from $144 to $100.80 per seat with code BFPRO at checkout, while Individual Pro+ goes from $192 to $163.20 with BFPROPLUS. Pro includes monthly AI credits, unlimited clipboard history, Cloud Sync, dictation and translation; the free plan keeps the launcher, extensions, snippets and window management, and the free individual and team plans do not expire. The offer runs until 23:59 UTC on December 1, 2026 (07:59 Beijing time on December 2).",
+    "conditions": "Only new annual Individual Pro, Pro+ and Teams Pro subscriptions can use the codes. Monthly billing, Max, Teams Pro+, upgrades of an existing subscription and billing-cycle changes are excluded, one code per checkout, and it cannot be combined with student or referral discounts.",
+    "steps": [
+      "Open raycast.com/pricing and switch billing to Yearly",
+      "Click Choose Plan on the Pro or Pro+ card to reach checkout",
+      "Click Add promotion code and apply BFPRO (Individual or Teams Pro) or BFPROPLUS (Pro+)",
+      "Check the total shows $67.20, $100.80 or $163.20 before paying; arriving via an affiliate link can hide the promo-code field"
+    ],
+    "risk": "The discount covers the first year only and renews at list price. Existing subscribers cannot apply it, and an affiliate link can hide the promo-code field at checkout. Pro comes with a fixed monthly AI credit allowance and top-ups cost extra, and the free plan already covers the launcher and extensions, so do not subscribe just to save $28.",
+    "source": "Raycast official blog post of 2026-11-27 'Black Friday 2026: Exclusive Raycast Pro and Pro+ Offer' (30% off new annual Individual Pro and Teams Pro with BFPRO, 15% off Individual Pro+ with BFPROPLUS, from 2026-11-27 to 2026-12-01 23:59 UTC) and Raycast's pricing page annual prices (Pro $96, Pro+ $192, Teams Pro $144 per seat); both pages re-read on 2026-11-29"
   }
 }
