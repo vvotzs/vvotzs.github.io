@@ -987,6 +987,17 @@
   }, { passive: true });
   window.addEventListener("resize", function () { syncNav(); }, { passive: true });
 
+  /* 跳到某个分区前，先把这个分区本身排出来（未排的分区第 2 页起还没生成、翻页条也藏着）：
+     否则落地之后才补排，翻页条一出现、轨道一涨到「最高那一页」，目标就在手指底下
+     往下滑十几像素。其余分区交给滚动手势/IntersectionObserver：平滑滚动时它们是在
+     屏幕外悄悄排好的，实测没有可见位移；「减少动态效果」的瞬移最多 0.04 CLS，
+     而且落在点击手势的 500 ms 归因窗口里，不计入 CLS。 */
+  function paintUpTo(id) {
+    var sec = id && document.getElementById(id);
+    if (sec) ensurePaged(sec);
+    return sec;
+  }
+
   navLinks.forEach(function (a) {
     a.addEventListener("click", function (ev) {
       var id = a.dataset.target;
@@ -1003,6 +1014,9 @@
         var top = window.scrollY + rect.top - barH;
         window.scrollTo({ top: Math.max(top, 0), behavior: scrollBehavior() });
         if (history.replaceState) history.replaceState(null, "", "#hot");
+      }
+      else {
+        paintUpTo(id);   /* 普通锚点（#ai / #esim …）：落地前先排好，瞬移也不跳 */
       }
       navLinks.forEach(function (x) { x.classList.remove("active"); x.removeAttribute("aria-current"); });
       a.classList.add("active");
@@ -1246,6 +1260,7 @@
       scrollToBoard();
       return;
     }
+    if (id) paintUpTo(id);
     syncNav();
   });
 
