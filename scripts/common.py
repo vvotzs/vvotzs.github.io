@@ -29,7 +29,10 @@ ARCHIVE_RETENTION = "permanent"   # 写入 meta.json 的 archive_retention_days
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data" / "deals.json"
 META = ROOT / "data" / "meta.json"
-SITEMAP = ROOT / "sitemap.xml"
+SITEMAP = ROOT / "sitemap.xml"          # 根文件 = sitemap index
+SITEMAP_PLAIN = ROOT / "sitemap-plain.xml"  # 最简诊断版（无 xhtml:link）
+SITEMAP_SHARD_MAX = 450                  # 单个分片最多 450 条 URL（官方上限 50,000，留足余量）
+SITEMAP_SHARD_RE = re.compile(r"^sitemap-(\d+)\.xml$")
 OUT = ROOT / "index.html"
 FAV_DIR = ROOT / "assets" / "fav"
 
@@ -67,44 +70,23 @@ def cat_url(slug: str, lang: str = "zh") -> str:
     return SITE_URL + cat_path(slug, lang)
 
 
-def write_sitemap(deals: list[dict], today: date | None = None) -> Path:
-    """写 sitemap.xml：首页中英两版 + 全部分类目录页 + 全部条目的中英详情页。
+def _sitemap_groups(deals: list[dict], today_iso: str) -> list[list[dict]]:
+    """把全站 URL 按「互为 hreflang 变体的一组」分组。
 
-    maintain_deals.py（每轮巡检）与 build_site.py（每次构建）都调这里，
-    保证「数据里有多少条」与「sitemap 里有多少个详情页」永远一致；
-    每个 <url> 都带 hreflang 三件套，方便搜索引擎把中英两版当成一对。
-    已过期条目同样保留在 sitemap 里：它们是长期有效的查档页。
+    每一组里的中英两版 URL 必须落在同一个分片文件里：Google 对 sitemap index
+    的要求是，被引用页面与它的 alternate 页面要在同一份 sitemap 中，
+    否则这些 xhtml:link 注解会被整体忽略。分组后按组装箱，就不会把一对拆开。
     """
-    day = today or today_local()
-    today_iso = day.isoformat()
+    groups: list[list[dict]] = []
 
-    def alt_block(alternates: list[tuple[str, str]]) -> str:
-        return "".join(
-            f'    <xhtml:link rel="alternate" hreflang="{h}" href="{href}"/>\n'
-            for h, href in alternates
-        )
+    def add_pair(zh: str, en: str, lastmod: str, freq: str, prio_zh: str, prio_en: str) -> None:
+        alts = [("zh-CN", zh), ("en", en), ("x-default", zh)]
+        groups.append([
+            {"loc": zh, "alts": alts, "lastmod": lastmod, "freq": freq, "prio": prio_zh},
+            {"loc": en, "alts": alts, "lastmod": lastmod, "freq": freq, "prio": prio_en},
+        ])
 
-    home_zh = SITE_URL
-    home_en = SITE_URL + "en/"
-    home_alt = [("zh-CN", home_zh), ("en", home_en), ("x-default", home_zh)]
-
-    parts = [
-        '<?xml version="1.0" encoding="UTF-8"?>\n',
-        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"\n',
-        '        xmlns:xhtml="http://www.w3.org/1999/xhtml">\n',
-    ]
-
-    def add(loc: str, alts: list[tuple[str, str]], lastmod: str, freq: str, prio: str) -> None:
-        parts.append("  <url>\n")
-        parts.append(f"    <loc>{loc}</loc>\n")
-        parts.append(alt_block(alts))
-        parts.append(f"    <lastmod>{lastmod}</lastmod>\n")
-        parts.append(f"    <changefreq>{freq}</changefreq>\n")
-        parts.append(f"    <priority>{prio}</priority>\n")
-        parts.append("  </url>\n")
-
-    add(home_zh, home_alt, today_iso, "daily", "1.0")
-    add(home_en, home_alt, today_iso, "daily", "0.8")
+    add_pair(SITE_URL, SITE_URL + "en/", today_iso, "daily", "1.0", "0.8")
 
     # 分类目录页：每个分类中英各一份，lastmod 取该分类里最新一次核验 / 收录的日期
     for slug in CAT_META:
@@ -112,37 +94,112 @@ def write_sitemap(deals: list[dict], today: date | None = None) -> Path:
             (lastmod_of(d, today_iso) for d in deals if d.get("category") == slug),
             default=today_iso,
         )
-        zh = cat_url(slug, "zh")
-        en = cat_url(slug, "en")
         # 目录页的 hreflang 用 zh-CN（与全站首页 / 详情页 / 合规页及页面 <head> 声明一致）
-        alts = [("zh-CN", zh), ("en", en), ("x-default", zh)]
-        add(zh, alts, cat_last, "daily", "0.9")
-        add(en, alts, cat_last, "daily", "0.7")
+        add_pair(cat_url(slug, "zh"), cat_url(slug, "en"), cat_last, "daily", "0.9", "0.7")
 
     # 合规页：about / privacy / disclosure 中英各一份，lastmod 用相同的更新日
     for slug in LEGAL_SLUGS:
-        zh = SITE_URL + slug + "/"
-        en = SITE_URL + "en/" + slug + "/"
-        alts = [("zh-CN", zh), ("en", en), ("x-default", zh)]
-        add(zh, alts, today_iso, "monthly", "0.4")
-        add(en, alts, today_iso, "monthly", "0.3")
+        add_pair(
+            SITE_URL + slug + "/", SITE_URL + "en/" + slug + "/",
+            today_iso, "monthly", "0.4", "0.3",
+        )
 
     for deal in deals:
         deal_id = str(deal.get("id") or "").strip()
         if not deal_id:
             continue
-        zh = deal_url(deal_id, "zh")
-        en = deal_url(deal_id, "en")
-        alts = [("zh-CN", zh), ("en", en), ("x-default", zh)]
         # 条目内容最后一次被核验 / 收录的日期；两者都缺就用今天
         lastmod = lastmod_of(deal, today_iso)
         expired = deal.get("status") == "expired"
         freq, prio = ("yearly", "0.3") if expired else ("weekly", "0.6")
-        add(zh, alts, lastmod, freq, prio)
-        add(en, alts, lastmod, freq, prio)
+        add_pair(deal_url(deal_id, "zh"), deal_url(deal_id, "en"), lastmod, freq, prio, prio)
 
+    return groups
+
+
+def sitemap_shards() -> list[Path]:
+    """当前落在仓库里的分片文件，按编号排序（sitemap-1.xml 在前）。"""
+    found: list[tuple[int, Path]] = []
+    for path in ROOT.glob("sitemap-*.xml"):
+        m = SITEMAP_SHARD_RE.match(path.name)
+        if m:
+            found.append((int(m.group(1)), path))
+    return [p for _, p in sorted(found)]
+
+
+def _urlset_xml(entries: list[dict]) -> str:
+    parts = [
+        '<?xml version="1.0" encoding="UTF-8"?>\n',
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"\n',
+        '        xmlns:xhtml="http://www.w3.org/1999/xhtml">\n',
+    ]
+    for e in entries:
+        parts.append("  <url>\n")
+        parts.append(f"    <loc>{e['loc']}</loc>\n")
+        for h, href in e["alts"]:
+            parts.append(f'    <xhtml:link rel="alternate" hreflang="{h}" href="{href}"/>\n')
+        parts.append(f"    <lastmod>{e['lastmod']}</lastmod>\n")
+        parts.append(f"    <changefreq>{e['freq']}</changefreq>\n")
+        parts.append(f"    <priority>{e['prio']}</priority>\n")
+        parts.append("  </url>\n")
     parts.append("</urlset>\n")
-    SITEMAP.write_text("".join(parts), encoding="utf-8")
+    return "".join(parts)
+
+
+def write_sitemap(deals: list[dict], today: date | None = None) -> Path:
+    """写根 sitemap.xml（sitemap index）+ 分片 sitemap-N.xml + 精简版 sitemap-plain.xml。
+
+    根 sitemap.xml 只做索引，指向 sitemap-1.xml、sitemap-2.xml…（每片 <= 450 条 URL），
+    分片里保留完整字段：head 的 hreflang 三件套（xhtml:link）、lastmod、changefreq、priority；
+    一条条目的中英两版永远分在同一片，hreflang 注解才有效。
+    sitemap-plain.xml 是全站同一批 URL 的最简结构版（只有 loc + lastmod），
+    体积最小，用来排查 Google 是否因 xhtml:link 复杂度或文件体积拒抓。
+
+    maintain_deals.py（每轮巡检）与 build_site.py（每次构建）都调这里，
+    保证「数据里有多少条」与「sitemap 里有多少个详情页」永远一致；
+    已过期条目同样保留在 sitemap 里：它们是长期有效的查档页。
+    """
+    day = today or today_local()
+    today_iso = day.isoformat()
+    groups = _sitemap_groups(deals, today_iso)
+
+    # 按组装箱：呼应同一页面的中英两版不会被拆到两片
+    shards: list[list[dict]] = [[]]
+    for group in groups:
+        if shards[-1] and len(shards[-1]) + len(group) > SITEMAP_SHARD_MAX:
+            shards.append([])
+        shards[-1].extend(group)
+
+    for i, entries in enumerate(shards, 1):
+        (ROOT / f"sitemap-{i}.xml").write_text(_urlset_xml(entries), encoding="utf-8")
+
+    # 条目变少时分片数会减少：删掉上一次留下、这一次没再写到的多余分片
+    for num, path in [(int(SITEMAP_SHARD_RE.match(p.name).group(1)), p) for p in sitemap_shards()]:
+        if num > len(shards):
+            path.unlink()
+
+    index = [
+        '<?xml version="1.0" encoding="UTF-8"?>\n',
+        '<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n',
+    ]
+    for i, entries in enumerate(shards, 1):
+        index.append("  <sitemap>\n")
+        index.append(f"    <loc>{SITE_URL}sitemap-{i}.xml</loc>\n")
+        index.append(f"    <lastmod>{max(e['lastmod'] for e in entries)}</lastmod>\n")
+        index.append("  </sitemap>\n")
+    index.append("</sitemapindex>\n")
+    SITEMAP.write_text("".join(index), encoding="utf-8")
+
+    plain = [
+        '<?xml version="1.0" encoding="UTF-8"?>\n',
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n',
+    ]
+    for entries in shards:
+        for e in entries:
+            plain.append(f"  <url><loc>{e['loc']}</loc><lastmod>{e['lastmod']}</lastmod></url>\n")
+    plain.append("</urlset>\n")
+    SITEMAP_PLAIN.write_text("".join(plain), encoding="utf-8")
+
     return SITEMAP
 
 

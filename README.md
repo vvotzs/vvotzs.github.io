@@ -32,8 +32,8 @@ data/sources.json       # 信源分层调度表（P0/P1/P2 + 暂停源 + 关键�
 data/votes_snapshot.json # 赞 / 踩票数快照（GAS 定时导出；build_site.py 只读一次填进卡片，缺文件按 0 票构建）
 scripts/common.py          # 共用常量与函数（北京时间、类别、状态、value_expected）
 scripts/i18n.py            # 界面文案的中英对照表、类别 / 门槛英文标签、英文日期格式
-scripts/maintain_deals.py  # 去重、状态标记、归档、meta 与 sitemap（含 /en/ 与 hreflang）
-scripts/build_site.py      # 由 deals.json + deals_en.json 生成中英两个 index.html、全部 /d/<id>/ 与 /en/d/<id>/ 详情页、12 个分类目录页，并重建 sitemap.xml
+scripts/maintain_deals.py  # 去重、状态标记、归档、meta 与 sitemap（索引 + 分片，含 /en/ 与 hreflang）
+scripts/build_site.py      # 由 deals.json + deals_en.json 生成中英两个 index.html、全部 /d/<id>/ 与 /en/d/<id>/ 详情页、12 个分类目录页，并重建 sitemap.xml（索引）+ sitemap-N.xml（分片）+ sitemap-plain.xml（精简诊断版）
 scripts/check_schema.py    # 结构化数据体检：每段 ld+json 必须合法 JSON，Offer / HowTo 字段齐全（构建时自动跑，也可单独跑）
 scripts/make_og_cover.py   # 生成中英两张分享封面（`python3 scripts/make_og_cover.py` 全出，加 `en` 只出英文）
 scripts/plan_round.py      # 采集调度器：按轮次挑到期源、轮转关键词、排重核队列、回写抓取时间（--dry-run / --json / --status / --validate）
@@ -47,7 +47,10 @@ docs/eligibility-fields.md  # 参与资格 6 个字段的口径、页面渲染�
 docs/votes-api.md           # 赞 / 踩接口契约（schema 1，GAS Web App）
 docs/workflows-reference/daily-rebuild.yml  # 每日重建工作流模板（不放进 .github/workflows）
 ads.txt                        # AdSense 发布商授权文件（当前只有注释，拿到 pub-… 后取消注释填 ID）
-robots.txt / sitemap.xml
+robots.txt                     # Sitemap: https://vvotzs.github.io/sitemap.xml（索引）
+sitemap.xml                    # sitemap index，只列 sitemap-1.xml …（不进页面、由脚本生成）
+sitemap-N.xml                  # 分片（每片 ≤ 450 条 URL，中英两版同片，带 xhtml:link 与 lastmod）
+sitemap-plain.xml               # 精简诊断版：同一批 URL，只有 loc + lastmod，用于排查 Google 抓取
 reports/score_explain.csv # 构建时写的内部回测表（不进 sitemap、不被页面链接、.gitignore 忽略，线上不存在）
 ```
 
@@ -261,7 +264,7 @@ python3 scripts/build_site.py       # 再生成中英两个页面（会顺便把
   收在 `scripts/i18n.py` 的 `CATEGORY_PAGE`（中英成对，中文 description ≥120 字）；列表只收当前活跃条目
   （`status != expired`），按可预期价值降序、同价值新收录在前，每条带图标、价值、门槛、截止、地区与直达详情页的内链；
   页底是其余 5 个分类的横向切换条。详情页面包屑、JSON-LD `BreadcrumbList` 与页底「查看全部优惠」都指向这里，
-  `sitemap.xml` 也写入 12 个 URL（`<lastmod>` 取该分类最新核验日）。
+  `sitemap.xml` 索引下的分片也写入 12 个 URL（`<lastmod>` 取该分类最新核验日）。
 - **已归档详情页的「替代优惠」**：仅 `status == "expired"` 时渲染（`alternative_deals()`），放在标题 / 状态提示之后、
   参与步骤之前，最多 3 条同分类活跃优惠 + 一个直达分类目录页的按钮，避免过期页把人直接送走。
 - **HowTo JSON-LD**：有参与步骤（`steps` 非空）的详情页在 `Offer` 之外多输出一份 `HowTo`（`name` / `description` /

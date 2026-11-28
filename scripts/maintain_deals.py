@@ -42,6 +42,7 @@ from common import (  # noqa: E402
     ensure_added_at,
     now_local,
     parse_date,
+    sitemap_shards,
     today_local,
     write_sitemap,
 )
@@ -348,7 +349,7 @@ def main() -> int:
     DATA.write_text(json.dumps(deals, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     META.write_text(json.dumps(meta, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     write_sitemap(deals, today)
-    print(f"已写入 {DATA.name}、{META.name}、sitemap.xml（含中英详情页）")
+    print(f"已写入 {DATA.name}、{META.name}、sitemap.xml（索引 + {len(sitemap_shards())} 个分片 + sitemap-plain.xml）")
     if args.verify_urls:
         verify_urls(deals, limit=args.verify_limit, timeout=args.verify_timeout)
     return 0

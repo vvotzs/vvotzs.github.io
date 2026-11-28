@@ -70,6 +70,7 @@ from common import (  # noqa: E402
     now_local,
     parse_date,
     short_date,
+    sitemap_shards,
     today_local,
     value_expected,
     write_sitemap,
@@ -4592,7 +4593,7 @@ html:not(.js) .module:not(.hot-strip) .pager-bar{{ display: none; }}</style></no
     # sitemap 与详情页同时生成，保证「数据里有几条」与「站点上有几页」永远对得上
     write_sitemap(deals, today)
     print(f"index.html + en/index.html written · {len(active)} active / {len(expired)} expired / {len(fresh)} fresh")
-    print(f"  单条详情页：{pages} 个（d/ 与 en/d/ 各 {pages // 2} 个）· sitemap.xml 已同步")
+    print(f"  单条详情页：{pages} 个（d/ 与 en/d/ 各 {pages // 2} 个）· sitemap.xml 索引 + {len(sitemap_shards())} 分片 + sitemap-plain.xml 已同步")
     print(f"  分类目录页：{cat_pages} 个（category/ 与 en/category/ 各 {cat_pages // 2} 个）")
     print(f"  合规页：{legal_pages} 个（about / privacy / disclosure 中英各一份）")
     print(
