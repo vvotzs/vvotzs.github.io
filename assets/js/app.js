@@ -316,6 +316,8 @@
      多样性护栏）。切回「综合推荐」时按这个索引还原，绝不拿 valExp 重排。 */
   modules.forEach(function (m) {
     m.items.forEach(function (el, idx) { el.dataset.buildIdx = String(idx); });
+    /* 反查：从 <section> 回到 module 对象（IntersectionObserver / 交互里要排它） */
+    m.el.__mod = m;
   });
 
   /* 检索串不在这里拼了：索引是按需加载的，到手时 applyIndex 会自己调 buildSearch
@@ -516,6 +518,55 @@
     if (next) next.disabled = st.idx >= st.pages - 1;
   }
 
+  /* 把一个分区真正排出来：把可见卡搬进 .page、切到第 1 页、露出翻页条。
+     这是初始化里最贵的一步——每排一个分区就多 5 页卡片内容要布局，7 个分区一起排
+     会让整页一次冲上 2.4 秒的长任务（2026-11-28 PageSpeed 移动端实测）。
+     所以 render 只先排「一屏多」的分区，其余等滚到附近再排（见 watchUnpaged）。 */
+  function paintModule(m) {
+    var visible = m._visible || [];
+    if (m.track) {
+      buildTrack(m, visible, !m.isJump);
+      m.track.style.display = visible.length ? "" : "none";
+    }
+    // 桌面端也不再折叠：分类内一律翻页
+    m.el.dataset.collapsed = "0";
+    if (m.more) m.more.hidden = true;
+    m.paged = true;
+    m.el.classList.remove("is-unpaged");
+    if (m.track || m.bar) showPage(m, 0);
+  }
+
+  /* 还没排出来的分区：滚到视口前 400px（差半屏）就先排好，用户永远看不到「还没分页」
+     的中间态。没有 IntersectionObserver 的老浏览器退回一次排完，行为同以前。 */
+  var pagerIO = null;
+  function watchUnpaged() {
+    if (!("IntersectionObserver" in window)) {
+      modules.forEach(function (m) { if (!m.paged) paintModule(m); });
+      return;
+    }
+    if (!pagerIO) {
+      pagerIO = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          var m = en.target.__mod;
+          if (!m || m.paged) { pagerIO.unobserve(en.target); return; }
+          if (!en.isIntersecting) return;
+          pagerIO.unobserve(en.target);
+          paintModule(m);
+        });
+      }, { rootMargin: "400px 0px" });
+    }
+    modules.forEach(function (m) { if (!m.paged) pagerIO.observe(m.el); });
+  }
+
+  /* 交互落到某个分区里的卡片（跳转卡、深链接、点开）时，先把那个分区排出来，
+     否则卡片还藏在「只留第 1 页」的 CSS 里，滚过去会是一片空白。 */
+  function ensurePaged(el) {
+    var sec = el && el.closest ? el.closest(".module") : null;
+    var m = sec && sec.__mod;
+    if (m && !m.paged) paintModule(m);
+    return m;
+  }
+
   function render() {
     var seen = {};
     var matchedTotal = 0;
@@ -531,6 +582,8 @@
        平时（默认状态）不补，首页只画每类前 25 条。 */
     var deep = isFiltering();
 
+    /* 第一遍：只算，不动 DOM 结构 —— 每块分区的可见列表先挂在 m._visible 上，
+       下面再按「离视口多远」决定立刻排还是等滚到附近再排。 */
     modules.forEach(function (m) {
       var visible = m.items.filter(matches);
       if (deep && !m.isJump && m.anchor !== "archive") {
@@ -540,6 +593,7 @@
         });
       }
       if (!m.isJump) sortCards(visible, m.anchor);
+      m._visible = visible;
       m.total = visible.length;
 
       // 只数分类区里的完整卡：每个 data-key 只算一次，
@@ -558,24 +612,21 @@
         el.textContent = visible.length;
       });
       if (m.empty) m.empty.style.display = visible.length ? "none" : "block";
-
-      var paged = !m.isJump;
-      buildTrack(m, visible, paged);
-      if (m.track) m.track.style.display = visible.length ? "" : "none";
-
-      // 桌面端也不再折叠：分类内一律翻页
-      m.el.dataset.collapsed = "0";
-      if (m.more) m.more.hidden = true;
     });
 
     RESULT_ELS.forEach(function (el) { el.textContent = matchedTotal; });
 
-    /* 上面全是写：条数、轨道、分页 DOM。重建之后每块都回到第 1 页——只改「哪一页可见」，
-       不再写 scrollLeft（轨道已经不是滚动容器了），所以这里读不到任何布局，
-       320 张卡的整页依旧只排一次版。 */
-    modules.forEach(function (m) {
-      if (m.track || m.bar) showPage(m, 0);
+    /* 第二遍：一次量完所有分区的顶边（只有一次布局），再把一屏半以内的分区排出来；
+       其余打上 is-unpaged（翻页条先藏、位置留住），滚到 400px 内由 IO 排。 */
+    var limit = (window.innerHeight || 800) * 1.5;
+    var tops = modules.map(function (m) {
+      return m.el.getBoundingClientRect().top;
     });
+    modules.forEach(function (m, i) {
+      if (tops[i] < limit) paintModule(m);
+      else if (!m.paged) m.el.classList.add("is-unpaged");
+    });
+    watchUnpaged();
 
     syncNav();
     syncURL();
@@ -824,6 +875,7 @@
   }
 
   function openCard(card) {
+    ensurePaged(card);
     closeAll(card);
     setOpen(card, true);
     syncNav();
@@ -848,6 +900,7 @@
 
   /* 把某张卡带到视野中央：先切到它所在的那一页（手机 / 桌面） */
   function revealDeal(target, behavior, offset) {
+    ensurePaged(target);   /* 分区还没排过就先排：不然卡片还藏在「只留第 1 页」里 */
     var track = target.closest("[data-track]");
     var page = target.closest(".page");
     if (track && page) {
@@ -1146,7 +1199,13 @@
   }
 
   /* ---------------------------------------------------------- responsive */
-  var onMQ = function () { render(); applyBoard(); };
+  /* 断点变了：每页张数跟着变（手机 5 / 桌面 8），已排的分区全部作废，
+     交给 render 重排 —— 一屏内的立刻重排，其余下次滚到附近再排。 */
+  var onMQ = function () {
+    modules.forEach(function (m) { m.paged = false; });
+    render();
+    applyBoard();
+  };
   if (mqMobile.addEventListener) mqMobile.addEventListener("change", onMQ);
   else if (mqMobile.addListener) mqMobile.addListener(onMQ);
 

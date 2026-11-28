@@ -19,8 +19,11 @@ category/<slug>/index.html     # 6 大类的中文静态目录页（banner 面�
 en/category/<slug>/index.html  # 同上，纯英文；slug 取 ai / crypto / bank / cloud / esim / software
 about|privacy|disclosure/index.html     # 合规页（中英各一份，页脚只有一行「关于 · 隐私 · 披露」文字链接）
 en/about|privacy|disclosure/index.html  # 同上，纯英文；给 AdSense 审核与投稿说明用
-assets/css/style.css    # 视觉与交互样式
-assets/js/app.js        # 手风琴 / 搜索筛选 / 移动端分页 / 滑轨高亮 / URL 状态同步 / 语言跳转
+assets/css/style.css    # 视觉与交互样式（唯一手写来源；构建期压成 style.min.css / detail.min.css / consent.min.css）
+assets/css/style.min.css    # 构建产物：全站公共 + 首页样式（页面引用这个，不引用 style.css）
+assets/css/detail.min.css   # 构建产物：.dp-* / .cat-* / .legal-* 规则，只有详情 / 分类 / 合规页才引用
+assets/css/consent.min.css  # 构建产物：Cookie 同意抽屉样式，只有 CONSENT_REQUIRED=1 时页面才引用
+assets/js/app.js        # 手风琴 / 搜索筛选 / 移动端分页 / 滑轨高亮 / URL 状态同步 / 语言跳转（构建期压成 app.min.js）
 assets/js/votes.js      # 赞 / 踩：只拉一次票数填充显示、只乐观更新本卡数字、永不重排（契约见 docs/votes-api.md）
 assets/fav/<domain>.webp # 构建时缓存到本地的站点图标（48×48 WebP，境内直连即可显示，不依赖 google.com）
 assets/og-cover.png     # 1200×630 中文社交分享封面（scripts/make_og_cover.py 生成）

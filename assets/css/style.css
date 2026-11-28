@@ -760,7 +760,19 @@ a.stats-pill:active{ transform: translateY(0); }
   position: relative;
   border-color: rgba(245,158,11,.55);
   color: var(--ink);
+  /* 呼吸光晕拆成两层（2026-11-28 PageSpeed）：静态那层就是原来 keyframes 的 0% 帧，
+     起伏交给 ::before 只动 opacity —— 动画属性可合成，不再每帧重绘 box-shadow。 */
+  box-shadow: 0 0 0 3px rgba(245,158,11,.24), 0 6px 18px -8px rgba(245,158,11,.60), var(--shadow-1);
+}
+.search-btn::before{
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  box-shadow: 0 0 0 4px rgba(245,158,11,.12), 0 10px 26px -8px rgba(236,72,153,.42);
+  opacity: 0;
   animation: searchGlow 3.8s ease-in-out infinite;
+  pointer-events: none;
 }
 .search-btn::after{
   content: "";
@@ -778,19 +790,16 @@ a.stats-pill:active{ transform: translateY(0); }
   pointer-events: none;
 }
 @keyframes searchHalo{ to{ --halo-angle: 360deg; } }
+/* 只动 opacity：50% 那一层叠在静态那层上，视觉上仍是原来的「琥珀光环呼吸」 */
 @keyframes searchGlow{
-  0%, 100%{
-    box-shadow: 0 0 0 3px rgba(245,158,11,.24), 0 6px 18px -8px rgba(245,158,11,.60), var(--shadow-1);
-  }
-  50%{
-    box-shadow: 0 0 0 5px rgba(245,158,11,.36), 0 10px 26px -8px rgba(236,72,153,.48), var(--shadow-1);
-  }
+  0%, 100%{ opacity: 0; }
+  50%{ opacity: 1; }
 }
 @media (prefers-reduced-motion: reduce){
   .search-btn{
-    animation: none;
     box-shadow: 0 0 0 4px rgba(245,158,11,.30), 0 8px 20px -8px rgba(245,158,11,.55), var(--shadow-1);
   }
+  .search-btn::before{ animation: none; opacity: 0; }
   .search-btn::after{ animation: none; }
 }
 
@@ -1097,8 +1106,14 @@ main{ padding-bottom: 0; }
   cursor: pointer;
   line-height: 1;
   box-shadow: 0 1px 2px rgba(5,150,105,.12);
-  transition: background .18s ease, border-color .18s ease, color .18s ease;
+  /* 只过渡 transform / opacity（2026-11-28 PageSpeed）：这两样能交给合成器做。
+     以前过渡 background / border-color / color，翻页条初始化时设 disabled 会把
+     每一颗按钮都触发一次颜色过渡，PageSpeed 记成 7 个「非合成动画」。
+     悬停 / 按下的配色仍然即时切换（23px 的小胶囊，突变看不出来），
+     按下时用 transform 缩一点点补回手感。 */
+  transition: transform .14s ease, opacity .14s ease;
 }
+.pager-bar .pg:active:not(:disabled){ transform: scale(.94); }
 /* 箭头是内联 SVG 粗折线（‹ › 字符太细、等宽字体也没有粗体）：11px、stroke 2.6 */
 .pager-bar .pg svg{
   width: 11px;
@@ -1120,7 +1135,7 @@ main{ padding-bottom: 0; }
   cursor: default;
   box-shadow: none;
 }
-.pager-bar .pg:active:not(:disabled){ background: #DCFCE7; border-color: #6EE7B7; color: #065F46; }
+.pager-bar .pg:active:not(:disabled){ background: #DCFCE7; color: #065F46; }
 
 /* ------------------------------------------- 首页瘦身：查看全部 / 搜索结果行 */
 /* 首页每个分类只内联按 S 分前 25 条，其余全部在分类目录页；底部这颗胶囊是那批条目的去路。
@@ -1248,6 +1263,9 @@ html.js .page.is-off{
   pointer-events: none;
 }
 html.js .pager-bar{ display: flex; }
+/* 还没排出来的分区（app.js 只先排一屏多，其余滚到附近再排）：翻页条先藏起来、
+   位置照旧占着，和「还没分页」的首帧完全同形——排好的一瞬不会把分区撑高或推下去。 */
+html.js .module.is-unpaged .pager-bar{ visibility: hidden; }
 
 /* 桌面首帧防抖（CLS）：app.js 是 defer，页面常常在它切页前就先画出来。
    两件事会让分页完成后整页往上/往下跳（1280px 实测 CLS 0.0041）：

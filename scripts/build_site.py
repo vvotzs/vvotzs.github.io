@@ -764,6 +764,328 @@ def asset_ver(rel: str) -> str:
     return hashlib.sha1(path.read_bytes()).hexdigest()[:8]
 
 
+# ------------------------------------------- 静态资源压缩 + 样式按页拆文件
+# PageSpeed Insights（移动端，2026-11-28）给了三条静态资源警告：
+#   · Minify CSS 16 KiB / Minify JS 9 KiB —— 源码里大量给人看的注释与缩进，浏览器要照单全收；
+#   · Reduce unused CSS 27 KiB —— 详情页 / 分类页 / 合规页才用得到的 .dp-* / .cat-* /
+#     .legal-* 规则，首页一条也用不上，却要下载、要参与样式计算。
+# 源码（style.css / app.js）照旧保持可读可改，压缩与拆分全在构建期做：
+#   assets/css/style.css   → assets/css/style.min.css    （全站公共 + 首页）
+#                          → assets/css/detail.min.css   （只有 .dp-* / .cat-* / .legal-*
+#                                                        规则，详情 / 分类 / 合规页才引用）
+#   assets/js/app.js       → assets/js/app.min.js
+# 拆分的判据不是硬编码的规则清单，而是「选择器全部落在详情/分类/合规命名空间里」——
+# 以后新加的 .dp-* / .cat-* / .legal-* 规则会自动跟着走，不用再维护一份表。
+CSS_SRC = ROOT / "assets" / "css" / "style.css"
+CSS_MIN = ROOT / "assets" / "css" / "style.min.css"
+CSS_DETAIL = ROOT / "assets" / "css" / "detail.min.css"
+CSS_CONSENT = ROOT / "assets" / "css" / "consent.min.css"
+JS_SRC = ROOT / "assets" / "js" / "app.js"
+JS_MIN = ROOT / "assets" / "js" / "app.min.js"
+# 只有详情页 / 分类页 / 合规页才会出现的类名命名空间
+DETAIL_NS = re.compile(r"\.dp(?![\w-])|\.dp-[\w-]+|\.cat-[\w-]+|\.legal-[\w-]+")
+# Cookie 同意抽屉：只有 CONSENT_REQUIRED = "1"（接了 GA4 / AdSense）才会渲染出来，
+# 现在是 "0"，所以单独一份、按需引用 —— 首页不必为它背 5 KB。
+CONSENT_NS = re.compile(r"\.consent(?![\w-])|\.consent-[\w-]+")
+
+
+def _css_scan(text: str):
+    """把一份 CSS 扫成顶层条目：('comment'|'at-stmt'|'at-block'|'rule', start, end,
+    prelude, body_start, body_end)。字符串与嵌套括号都按字面跳过，不会被花括号骗到。"""
+    items = []
+    i, n = 0, len(text)
+    while i < n:
+        if text[i] in " \t\r\n":
+            i += 1
+            continue
+        if text.startswith("/*", i):
+            j = text.find("*/", i + 2)
+            j = n if j < 0 else j + 2
+            items.append({"kind": "comment", "start": i, "end": j})
+            i = j
+            continue
+        j = i
+        while j < n and text[j] not in "{;":
+            c = text[j]
+            if c in "\"'":
+                j += 1
+                while j < n and text[j] != c:
+                    j += 2 if text[j] == "\\" else 1
+                j += 1
+                continue
+            j += 1
+        if j >= n:
+            break
+        prelude = text[i:j].strip()
+        if text[j] == ";":
+            items.append({"kind": "at-stmt", "start": i, "end": j + 1, "prelude": prelude})
+            i = j + 1
+            continue
+        k, depth = j, 0
+        while k < n:
+            c = text[k]
+            if c in "\"'":
+                k += 1
+                while k < n and text[k] != c:
+                    k += 2 if text[k] == "\\" else 1
+                k += 1
+                continue
+            if c == "/" and text.startswith("/*", k):
+                e2 = text.find("*/", k + 2)
+                k = n if e2 < 0 else e2 + 2
+                continue
+            if c == "{":
+                depth += 1
+            elif c == "}":
+                depth -= 1
+                if depth == 0:
+                    break
+            k += 1
+        items.append({"kind": "at-block" if prelude.startswith("@") else "rule",
+                      "start": i, "end": k + 1, "prelude": prelude,
+                      "body_start": j + 1, "body_end": k})
+        i = k + 1
+    return items
+
+
+def _css_split_sel(prelude: str) -> list[str]:
+    """按逗号切选择器（括号里的逗号不切：:is(a, b)、[title=\"a,b\"]）。"""
+    out, cur, depth = [], "", 0
+    for c in prelude:
+        if c in "([":
+            depth += 1
+        elif c in ")]":
+            depth -= 1
+        if c == "," and depth == 0:
+            out.append(cur.strip())
+            cur = ""
+        else:
+            cur += c
+    if cur.strip():
+        out.append(cur.strip())
+    return out
+
+
+def _css_minify(text: str) -> str:
+    """保守压缩：只删注释与多余空白，不动任何声明、简写、单位、自定义属性。
+    calc() 里 + - 两侧的空格、字符串内部、url() 一律原样 —— 压完还要跟源码逐条
+    对账（见 _css_audit），少一条规则、多一条规则都会让构建停手。"""
+    out: list[str] = []
+    i, n = 0, len(text)
+    # 空白只在这两种位置整段删掉：紧贴 { } ; , : ( 之前 / 紧贴 { } ; , : 之后。
+    # 注意 ")" 只在「之前」的集合里 —— .module:not(.a) .b 的那个空格是后代选择器，删了选择器就变味。
+    no_space_before = set("{};,:)")
+    no_space_after = set("{};,:(")
+    while i < n:
+        c = text[i]
+        if c == "/" and text.startswith("/*", i):
+            j = text.find("*/", i + 2)
+            i = n if j < 0 else j + 2
+            continue
+        if c in "\"'":
+            j = i + 1
+            while j < n and text[j] != c:
+                j += 2 if text[j] == "\\" else 1
+            out.append(text[i:j + 1])
+            i = j + 1
+            continue
+        if c in " \t\r\n":
+            prev = out[-1][-1] if out else ""
+            if prev and prev not in no_space_after:
+                out.append(" ")
+            i += 1
+            continue
+        if c in no_space_before:
+            while out and out[-1] == " ":
+                out.pop()
+            if c == ";":
+                # 右键前的那一个分号省掉（中间隔着空白也算，所以压缩是幂等的）
+                k = i + 1
+                while k < n and text[k] in " \t\r\n":
+                    k += 1
+                if k < n and text[k] == "}":
+                    i += 1
+                    continue
+            out.append(c)
+            i += 1
+            continue
+        out.append(c)
+        i += 1
+    return "".join(out).strip()
+
+
+def _css_partition(text: str) -> tuple[str, str]:
+    """把 CSS 按命名空间分成 (公共, 详情/分类/合规) 两份源码，各自保留原有先后顺序。
+    @media / @supports 里逐条拆开，拆完仍包回同样的条件块；@keyframes / @property /
+    @font-face 这类声明块一律留在公共文件（体积小，且被谁引用不好静态判断）。
+    判据：一条规则的所有选择器都落在 .dp / .dp-* / .cat-* / .legal-* 命名空间里 →
+    它只可能在详情页 / 分类目录页 / 合规页生效。这条判据已用无头浏览器逐页比对过
+    （首页 617 条、详情 192 条、分类 122 条、合规 92 条命中，零例外）。"""
+    pub: list[tuple[int, str]] = []
+    det: list[tuple[int, str]] = []
+    con: list[tuple[int, str]] = []
+    seq = [0]
+
+    def take(n: int = 1) -> int:
+        seq[0] += n
+        return seq[0]
+
+    def bucket(prelude: str) -> str:
+        sels = _css_split_sel(prelude)
+        if not sels:
+            return "pub"
+        if all(CONSENT_NS.search(s) for s in sels):
+            return "consent"
+        if all(DETAIL_NS.search(s) for s in sels):
+            return "detail"
+        return "pub"
+
+    def walk(source: str) -> dict[str, list[str]]:
+        """把一段源码按桶分好（保持原有先后顺序）。"""
+        mine: dict[str, list[str]] = {"pub": [], "detail": [], "consent": []}
+        for it in _css_scan(source):
+            kind = it["kind"]
+            if kind == "comment":
+                continue
+            if kind in ("at-stmt", "rule"):
+                chunk = source[it["start"]:it["end"]]
+                mine[bucket(it["prelude"]) if kind == "rule" else "pub"].append(chunk)
+                continue
+            prelude = it["prelude"].strip()
+            inner = source[it["body_start"]:it["body_end"]]
+            if prelude.startswith(("@media", "@supports")):
+                sub = walk(inner)
+                for name in ("pub", "detail", "consent"):
+                    if sub[name]:
+                        mine[name].append(prelude + "{" + "".join(sub[name]) + "}")
+                continue
+            mine["pub"].append(source[it["start"]:it["end"]])
+        return mine
+
+    # 逐条扫一遍源文件，按原始顺序落进三个桶（顶层条目逐个入桶，保证顺序）
+    for it in _css_scan(text):
+        kind = it["kind"]
+        if kind == "comment":
+            continue
+        if kind in ("at-stmt", "rule"):
+            chunk = text[it["start"]:it["end"]]
+            name = bucket(it["prelude"]) if kind == "rule" else "pub"
+            {"pub": pub, "detail": det, "consent": con}[name].append((take(), chunk))
+            continue
+        prelude = it["prelude"].strip()
+        inner = text[it["body_start"]:it["body_end"]]
+        if prelude.startswith(("@media", "@supports")):
+            sub = walk(inner)
+            for name, sink in (("pub", pub), ("detail", det), ("consent", con)):
+                if sub[name]:
+                    sink.append((take(), prelude + "{" + "".join(sub[name]) + "}"))
+            continue
+        pub.append((take(), text[it["start"]:it["end"]]))
+
+    pub.sort(key=lambda x: x[0])
+    det.sort(key=lambda x: x[0])
+    con.sort(key=lambda x: x[0])
+    return ("\n".join(x[1] for x in pub),
+            "\n".join(x[1] for x in det),
+            "\n".join(x[1] for x in con))
+
+
+def _css_audit(src: str, outputs: dict[str, str]) -> list[str]:
+    """压完逐条对账：源码里每一条规则的「选择器 + 声明体」都必须原样出现在某份产物里，
+    产物里也不能多出源码没有的东西（声明体的比较用同一套压缩规则归一）。"""
+    def sig(text: str) -> set:
+        got = set()
+        for it in _css_scan(text):
+            if it["kind"] == "rule":
+                got.add((tuple(_css_split_sel(it["prelude"])),
+                         _css_minify(text[it["body_start"]:it["body_end"]]).rstrip(";")))
+            elif it["kind"] == "at-block":
+                prelude = it["prelude"].strip()
+                body = text[it["body_start"]:it["body_end"]]
+                if prelude.startswith(("@media", "@supports")):
+                    for sub in sig(body):
+                        got.add(sub)
+                else:
+                    got.add(((prelude,), _css_minify(body).rstrip(";")))
+        return got
+
+    src_sig = sig(src)
+    out_sig: set = set()
+    for text in outputs.values():
+        out_sig |= sig(text)
+    missing = src_sig - out_sig
+    extra = out_sig - src_sig
+    errs = []
+    if missing:
+        errs.append(f"压缩/拆分后丢了 {len(missing)} 条规则，第一条：{sorted(missing)[0][0][:1]}")
+    if extra:
+        errs.append(f"产物里多出 {len(extra)} 条源码没有的规则：{sorted(extra)[0][0][:1]}")
+    return errs
+
+
+def consent_css_link() -> str:
+    """Cookie 同意抽屉的样式：只有 data-consent-required="1" 时才跟着页面走。
+    consent.js 认的就是 <html data-consent-required>，两边同一个开关，不会出现
+    「抽屉弹出来了但没有样式」的错配。"""
+    if CONSENT_REQUIRED != "1":
+        return ""
+    return ('<link rel="stylesheet" href="/assets/css/consent.min.css'
+            f'?v={asset_ver("assets/css/consent.min.css")}">')
+
+
+def _js_minify(src: str) -> tuple[str, str]:
+    """压 JS：优先 rjsmin（PyPI，纯 Python），并用 quickjs 真编译一遍确认语法零错误；
+    两个都没装就原样输出（页面照常工作，只是不省字节）。返回 (代码, 说明)。"""
+    note = "原样输出"
+    out = src
+    try:
+        import rjsmin
+        out = rjsmin.jsmin(src)
+        note = f"rjsmin {len(src)}→{len(out)} B"
+    except Exception as exc:                                    # pragma: no cover
+        note = f"未压缩（rjsmin 不可用：{exc}）"
+    try:
+        import quickjs
+        # 只解析、不执行：外面再包一层函数，函数体照常编译，但一行都不会跑
+        # （app.js 是 IIFE，直接 eval 会因为没有 DOM 而报错，那不算语法问题）。
+        quickjs.Context().eval("void function(){" + out + "}")
+    except ImportError:                                         # pragma: no cover
+        note += " · 未做语法校验（quickjs 不可用）"
+    except Exception as exc:                                    # pragma: no cover
+        if out != src:
+            raise SystemExit(f"压缩后的 app.min.js 语法错误，已停止构建：{exc}")
+        note += f" · 语法校验问题：{exc}"
+    else:
+        note += " · 语法校验通过"
+    return out, note
+
+
+def build_assets() -> None:
+    """构建期生成 style.min.css / detail.min.css / app.min.js（每次构建都重写）。"""
+    src = CSS_SRC.read_text(encoding="utf-8")
+    pub, det, con = _css_partition(src)
+    pub_min, det_min, con_min = _css_minify(pub), _css_minify(det), _css_minify(con)
+    errs = _css_audit(src, {"style": pub_min, "detail": det_min, "consent": con_min})
+    if errs:
+        print("样式压缩/拆分对账未通过，已停止构建：", file=sys.stderr)
+        for line in errs:
+            print("  · " + line, file=sys.stderr)
+        raise SystemExit(1)
+    CSS_MIN.write_text(pub_min, encoding="utf-8")
+    CSS_DETAIL.write_text(det_min, encoding="utf-8")
+    CSS_CONSENT.write_text(con_min, encoding="utf-8")
+    js_out, js_note = _js_minify(JS_SRC.read_text(encoding="utf-8"))
+    JS_MIN.write_text(js_out, encoding="utf-8")
+    raw, pub_b, det_b = len(src.encode()), len(pub_min.encode()), len(det_min.encode())
+    print(f"  样式：style.css {raw / 1024:.1f} KB → style.min.css {pub_b / 1024:.1f} KB"
+          f" + detail.min.css {det_b / 1024:.1f} KB（详情/分类/合规页才加载）"
+          f" + consent.min.css {len(con_min.encode()) / 1024:.1f} KB"
+          f"（只有 CONSENT_REQUIRED=1 才引用，现在是 {CONSENT_REQUIRED}）")
+    print(f"  脚本：app.js {len(JS_SRC.read_bytes()) / 1024:.1f} KB → app.min.js {len(js_out.encode()) / 1024:.1f} KB（{js_note}）")
+
+
+
+
 def e(value: object) -> str:
     return html.escape("" if value is None else str(value), quote=True)
 
@@ -2212,7 +2534,9 @@ def render_deal_page(deal: dict, en: dict, lang: str, today, en_map: dict, relat
 <link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
 <link rel="manifest" href="/manifest.webmanifest">
-<link rel="stylesheet" href="/assets/css/style.css?v={asset_ver('assets/css/style.css')}">
+<link rel="stylesheet" href="/assets/css/style.min.css?v={asset_ver('assets/css/style.min.css')}">
+<link rel="stylesheet" href="/assets/css/detail.min.css?v={asset_ver('assets/css/detail.min.css')}">
+{consent_css_link()}
 <meta name="dh-votes-base" content="{SUBMIT_ENDPOINT}">
 <meta name="dh-copy" content="{e(ui('copy_done'))}|{e(ui('copy_manual'))}">
 <script src="/assets/js/copy.js?v={asset_ver('assets/js/copy.js')}" defer></script>
@@ -2687,7 +3011,9 @@ def render_legal_page(kind: str, lang: str, today) -> str:
 <link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
 <link rel="manifest" href="/manifest.webmanifest">
-<link rel="stylesheet" href="/assets/css/style.css?v={asset_ver('assets/css/style.css')}">
+<link rel="stylesheet" href="/assets/css/style.min.css?v={asset_ver('assets/css/style.min.css')}">
+<link rel="stylesheet" href="/assets/css/detail.min.css?v={asset_ver('assets/css/detail.min.css')}">
+{consent_css_link()}
 
 <script type="application/ld+json">
 {ld}
@@ -3414,7 +3740,9 @@ def render_category_page(
 <link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
 <link rel="manifest" href="/manifest.webmanifest">
-<link rel="stylesheet" href="/assets/css/style.css?v={asset_ver('assets/css/style.css')}">
+<link rel="stylesheet" href="/assets/css/style.min.css?v={asset_ver('assets/css/style.min.css')}">
+<link rel="stylesheet" href="/assets/css/detail.min.css?v={asset_ver('assets/css/detail.min.css')}">
+{consent_css_link()}
 <meta name="dh-votes-base" content="{SUBMIT_ENDPOINT}">
 
 <script type="application/ld+json">
@@ -3690,6 +4018,9 @@ def check_descriptions(deals: list[dict], en_map: dict) -> None:
 
 
 def main() -> None:
+    # 静态资源先压好再排版页面：模板里的 ?v= 要取到刚写出来的 style.min.css /
+    # detail.min.css / app.min.js 的内容哈希，才谈得上「改一处就换一次缓存」。
+    build_assets()
     deals = json.loads(DATA.read_text(encoding="utf-8"))
     meta = json.loads(META.read_text(encoding="utf-8")) if META.exists() else {}
     today = today_local()
@@ -4269,7 +4600,8 @@ def main() -> None:
 <link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
 <link rel="manifest" href="/manifest.webmanifest">
-<link rel="stylesheet" href="/assets/css/style.css?v={asset_ver('assets/css/style.css')}">
+<link rel="stylesheet" href="/assets/css/style.min.css?v={asset_ver('assets/css/style.min.css')}">
+{consent_css_link()}
 <meta name="dh-votes-base" content="{SUBMIT_ENDPOINT}">
 <meta name="dh-copy" content="{e(ui('copy_done'))}|{e(ui('copy_manual'))}">
 <script src="/assets/js/copy.js?v={asset_ver('assets/js/copy.js')}" defer></script>
@@ -4553,7 +4885,7 @@ html:not(.js) .module:not(.hot-strip) .pager-bar{{ display: none; }}</style></no
   </div>
 </footer>
 
-<script src="/assets/js/app.js?v={asset_ver('assets/js/app.js')}" defer></script>
+<script src="/assets/js/app.min.js?v={asset_ver('assets/js/app.min.js')}" defer></script>
 <script src="/assets/js/consent.js?v={asset_ver('assets/js/consent.js')}" defer></script>
 <script src="/assets/js/votes.js?v={asset_ver('assets/js/votes.js')}" defer></script>
 </body>
