@@ -734,7 +734,7 @@ ZH_DESC = (
 )
 EN_TITLE = "Deal Hunter · Verified global deals, free credits & sign-up bonuses"
 EN_DESC = (
-    "Deal Hunter: a directory of global offers, checked every hour — AI tools and credits, crypto airdrops "
+    "Deal Hunter: a directory of global offers, checked every 3 hours — AI tools and credits, crypto airdrops "
     "and points, overseas bank, card and remittance bonuses, VPS and cloud credits, free eSIM data and student "
     "software. Value, requirements and deadline on one card, straight to the official page."
 )

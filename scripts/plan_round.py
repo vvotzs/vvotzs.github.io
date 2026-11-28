@@ -14,10 +14,11 @@
     python3 scripts/plan_round.py --mark-zero topup-game          # 整组零结果，下次自动走 fallback 词
     python3 scripts/plan_round.py --mark-hit  uscardforum --apply-downgrades
 
-规则来自 Hark 第七轮合并定稿 + 第八轮充值平台整合（2026-11-21）：
-  · 2.5 小时一轮，北京时间 07:30 / 10:00 / 12:30 / 15:00 / 17:30 / 20:00 / 22:30，01:00–07:30 休眠
-  · 每轮 12 个到期源 + 4 条待重核老条目
-  · 选源顺序：全部到期 P0 → P1（按逾期倍数）→ P2；P2 每轮保底 1 个，保证每周 49 个 P2 轮完一遍
+规则来自 Hark 第七轮合并定稿 + 第八轮充值平台整合（2026-11-21）；周期按 Jun 2026-11-28 拍板（#21895）调整：
+  · 每 3 小时一轮，北京时间 00:00 / 03:00 / 06:00 / 09:00 / 12:00 / 15:00 / 18:00 / 21:00（每天 8 轮，无夜间休眠）
+  · 分级周期 P0 3h / P1 24h / P2 168h：每轮 25 个到期源 + 4 条待重核老条目
+  · 选源顺序：全部到期 P0 → P1（按逾期倍数）→ P2；P2 每轮保底 1 个，保证每周 45 个 P2 轮完一遍
+    （8 轮/天 × 7 天 = 56 个 P2 源位）
   · 关键词 6 组按 round_index % 6 轮转，只用于 search 类入口，P0 不用关键词
   · 6 组里 通信资源 / AI 与软件 / 返利羊毛 带英文切片（append_en），只给 lang != zh 的源用，
     切片序号 = (r div 6) mod 切片数，仍只发 1 条查询
@@ -47,20 +48,20 @@ DEALS_PATH = ROOT / "data" / "deals.json"
 TZ = ZoneInfo("Asia/Shanghai")
 UTC = timezone.utc
 
-# 每轮固定时刻（北京时间）：2026-11-23 起 24 小时整点每小时一轮，不再设夜间休眠
-ROUND_TIMES = [(h, 0) for h in range(24)]
+# 每轮固定时刻（北京时间）：2026-11-28 起每 3 小时一轮（每天 8 轮），无夜间休眠
+ROUND_TIMES = [(h, 0) for h in range(0, 24, 3)]
 ROUNDS_PER_DAY = len(ROUND_TIMES)
-PER_ROUND_SOURCES = 30            # 每小时最多 30 个到期源（P0 1h / P1 3h / P2 24h 的到期量约 20，留余量）
+PER_ROUND_SOURCES = 25            # 每轮最多 25 个到期源（P0 3h / P1 24h / P2 168h 的到期量约 15，留余量）
 PER_ROUND_RECHECK = 4
-P2_RESERVE_PER_ROUND = 2          # P2 每轮保底 2 个 → 每日 48 个 P2 源位
-P2_ACTIVE_CAP = 49                # 全库调度中的 P2 上限（避免积压）
-P1_ACTIVE_CAP = 120               # P1 上限：每小时 30 源位 × 24 轮，足够 3h 周期轮完全部 P1
+P2_RESERVE_PER_ROUND = 1          # P2 每轮保底 1 个 → 每日 8 个、每周 56 个 P2 源位
+P2_ACTIVE_CAP = 56                # 全库调度中的 P2 上限（= 每周 56 个 P2 源位，避免积压）
+P1_ACTIVE_CAP = 120               # P1 上限：每轮 25 源位 × 8 轮 = 每日 200 源位，扣掉 P0/P2 后余 128 个 P1 源位
 FIRST_LOOKBACK_DAYS = 30          # search_group 首抓回看 30 天
 GROUP_TERMS_MAX = 3               # 轮转组每次查询最多 3 个词
 
 TIER_ORDER = ("P0", "P1", "P2")
 TIER_PRIORITY = {"P0": 3, "P1": 2, "P2": 1}
-TIER_CADENCE = {"P0": 1, "P1": 3, "P2": 24}
+TIER_CADENCE = {"P0": 3, "P1": 24, "P2": 168}
 
 ENTRY_TYPES = ("rss", "md", "list", "search")
 STATUSES = ("active", "paused", "manual")   # manual：留在表里但完全不进调度（二手 key 五家）
@@ -69,8 +70,8 @@ CATEGORIES = ("ai", "bank", "cloud", "crypto", "esim", "software")
 # 降频阈值（天）
 DOWNGRADE_DAYS = {"P0": 14, "P1": 30, "P2": 90}
 
-# 轮次基准：2026-11-21 07:30（北京时间）为第 0 轮
-EPOCH_SLOT = datetime(2026, 11, 21, 7, 30, tzinfo=TZ)
+# 轮次基准：2026-11-28 00:00（北京时间）起每 3 小时一轮，该时刻为第 0 轮
+EPOCH_SLOT = datetime(2026, 11, 28, 0, 0, tzinfo=TZ)
 
 
 # --------------------------------------------------------------------------- #
@@ -296,7 +297,7 @@ def validate(doc) -> list[str]:
     if tier_count["P2"] > P2_ACTIVE_CAP:
         errors.append(
             f"调度中的 P2 有 {tier_count['P2']} 个，超过上限 {P2_ACTIVE_CAP}"
-            "（每周 7 天 × 每天 7 个 P2 源位）；请把多余的移入 paused_sources"
+            "（每周 7 天 × 每天 8 个 P2 源位 = 56）；请把多余的移入 paused_sources"
         )
 
     groups = doc.get("keyword_groups")
@@ -358,10 +359,10 @@ def slot_for(now: datetime) -> dict:
     if nxt_idx >= ROUNDS_PER_DAY:
         nxt_day = slot_day + timedelta(days=1)
         nxt_idx = 0
-        # 跨天时跳过 01:00–07:30 休眠：下一轮就是次日 07:30
+        # 每天 8 轮、无夜间休眠：跨天时下一轮就是次日 00:00
     nh, nm = ROUND_TIMES[nxt_idx]
     next_slot = datetime(nxt_day.year, nxt_day.month, nxt_day.day, nh, nm, tzinfo=TZ)
-    in_sleep = False  # 2026-11-23 起 24 小时每小时一轮，取消 01:00–07:30 休眠
+    in_sleep = False  # 每 3 小时一轮、无夜间休眠；保留字段兼容已排期/已落盘的旧计划
     return {
         "round_index": r,
         "slot_at": slot_dt,
@@ -810,8 +811,6 @@ def build_plan(doc: dict, now: datetime) -> dict:
 def print_plan_text(plan: dict) -> None:
     rnd = plan["round"]
     print(f"轮次 #{rnd['index']}  槽位 {rnd['slot_at']}（下一轮 {rnd['next_slot_at']}）")
-    if rnd["in_sleep_window"]:
-        print("！当前处于 01:00–07:30 休眠窗口，不应开跑；下一轮请等 07:30")
     print(f"关键词组：{rnd['keyword_group']['name']}（{rnd['keyword_group']['key']}）")
     print(f"本组词：{' / '.join(rnd['keyword_group']['terms'])}")
     if rnd["keyword_group"].get("en_slice"):
@@ -1064,7 +1063,7 @@ def main(argv=None) -> int:
               f"（P0 {tiers['P0']} / P1 {tiers['P1']} / P2 {tiers['P2']}，P2 上限 {P2_ACTIVE_CAP}），"
               f"手动不调度 {manual} 个，暂停留档 {len(doc.get('paused_sources', []))} 个")
         if tiers["P1"] > P1_ACTIVE_CAP:
-            print(f"  提醒：P1 现有 {tiers['P1']} 个 > 上限 {P1_ACTIVE_CAP}，每轮 12 个源时轮不到 24h；"
+            print(f"  提醒：P1 现有 {tiers['P1']} 个 > 上限 {P1_ACTIVE_CAP}，每轮 25 个源位时轮不到 24h；"
                   "把 last_hit 最旧的降到 P2 或移入 paused_sources")
         return 0
 

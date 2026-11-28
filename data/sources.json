@@ -3,50 +3,34 @@
   "generated_at": "2026-11-28T15:15:00+08:00",
   "_meta": {
     "title": "羊毛情报局采集源表（P0/P1/P2 分层调度）",
-    "basis": "Hark 第七轮合并定稿 + 第八轮充值平台整合（2026-11-21）：18 个数字充值/礼品卡平台合并为 4 个 search_group + 1 个 rss，二手 key 五家（Eneba/G2A/Kinguin/G2G/U7BUY）转 status=manual；第九轮（2026-11-21 深夜深挖 OTA / 航司 / 媒体联名）：新增 ota-airline-esim（P1）、airline-esim-partners（P2）、media-event-esim（P2）三个 search_group 与同名 term_sets；第十轮（2026-11-22）：新增 banknav（P1，list，海外银行卡/eSIM/券商导航），1point3acres 因 403 拦截与零产出降为 P2；第十一轮（2026-11-23）：Jun 拍板改为 24 小时整点每小时一轮、取消夜间休眠，分级周期改为 P0=1h / P1=3h / P2=24h（x-deals 起 P0 cadence 1h），每轮源位 12→30、P2 每轮保底 1→2；第十二轮（2026-11-26，Jun 指令）：接入 promodescuentos.com（P0 1h，RSS /rss/todas）与 Pepper 家族 hotukdeals / mydealz / dealabs / chollometro / pepper.pl / nl.pepper.com / preisjaeger.at 及 slickdeals（P1 3h，均实测 RSS 直连 200）；pepper.it 2025-08-14 停站、pelando.com.br 与 desidime.com 为 Cloudflare 403、redflagdeals.com 无可用 RSS，三者只走 web_search / 浏览器兜底；第十三轮（2026-11-27，Jun 指令）：接入 YouTube 频道 @ddktricks（channel_id UCwvqKV96OXClu581qZZ_0Uw，P1 3h，官方 videos.xml RSS 实测 200/15 条）——该频道以免费 eSIM 教程为主，视频只作线索，收录一律回溯品牌官网条款，排除 Telegram 转售与订阅陷阱。第十四轮（2026-11-27，Jun 指令）：接入萌社区 moe.one 福利版（forum-4，P2 24h，list，无 RSS，最新优先列表 forum-4-1.htm?digest=5）——近 30 天帖子以自建节点/长效接码/公益 AI 中转为主，只作线索，收录一律回溯官方源；第十五轮（2026-11-28，Jun 拍板 #21016）：接入 yeeach 每日分享（P0 1h，rss，/category/daily/feed/ 实测 200/15 条，WordPress 分类 feed）与 Agent.sb 羊毛论坛（P0 1h，list，Flarum JSON:API /api/discussions?sort=-createdAt 实测 200、首页亦已恢复 200，此前 500 为临时故障）——两站均为线索站，收录一律回溯品牌官网；agent.sb 帖内的裸卡号、拼车代充与 MITM 绕过资格一律不采。",
+    "basis": "Hark 第七轮合并定稿 + 第八轮充值平台整合（2026-11-21）：18 个数字充值/礼品卡平台合并为 4 个 search_group + 1 个 rss，二手 key 五家（Eneba/G2A/Kinguin/G2G/U7BUY）转 status=manual；第九轮（2026-11-21 深夜深挖 OTA / 航司 / 媒体联名）：新增 ota-airline-esim（P1）、airline-esim-partners（P2）、media-event-esim（P2）三个 search_group 与同名 term_sets；第十轮（2026-11-22）：新增 banknav（P1，list，海外银行卡/eSIM/券商导航），1point3acres 因 403 拦截与零产出降为 P2；第十一轮（2026-11-23）：Jun 拍板改为 24 小时整点每小时一轮、取消夜间休眠，分级周期改为 P0=1h / P1=3h / P2=24h（x-deals 起 P0 cadence 1h），每轮源位 12→30、P2 每轮保底 1→2；第十二轮（2026-11-26，Jun 指令）：接入 promodescuentos.com（P0 1h，RSS /rss/todas）与 Pepper 家族 hotukdeals / mydealz / dealabs / chollometro / pepper.pl / nl.pepper.com / preisjaeger.at 及 slickdeals（P1 3h，均实测 RSS 直连 200）；pepper.it 2025-08-14 停站、pelando.com.br 与 desidime.com 为 Cloudflare 403、redflagdeals.com 无可用 RSS，三者只走 web_search / 浏览器兜底；第十三轮（2026-11-27，Jun 指令）：接入 YouTube 频道 @ddktricks（channel_id UCwvqKV96OXClu581qZZ_0Uw，P1 3h，官方 videos.xml RSS 实测 200/15 条）——该频道以免费 eSIM 教程为主，视频只作线索，收录一律回溯品牌官网条款，排除 Telegram 转售与订阅陷阱。第十四轮（2026-11-27，Jun 指令）：接入萌社区 moe.one 福利版（forum-4，P2 24h，list，无 RSS，最新优先列表 forum-4-1.htm?digest=5）——近 30 天帖子以自建节点/长效接码/公益 AI 中转为主，只作线索，收录一律回溯官方源；第十五轮（2026-11-28，Jun 拍板 #21016）：接入 yeeach 每日分享（P0 1h，rss，/category/daily/feed/ 实测 200/15 条，WordPress 分类 feed）与 Agent.sb 羊毛论坛（P0 1h，list，Flarum JSON:API /api/discussions?sort=-createdAt 实测 200、首页亦已恢复 200，此前 500 为临时故障）——两站均为线索站，收录一律回溯品牌官网；agent.sb 帖内的裸卡号、拼车代充与 MITM 绕过资格一律不采。第十六轮（2026-11-28，Jun 拍板 #21895）：全站巡检降频省额度——每轮由「每小时一轮、每轮 30 个源位」改为「每 3 小时一轮（每天 8 轮）、每轮 25 个源位」，分级周期 P0 1h→3h / P1 3h→24h / P2 24h→168h，P2 每轮保底 2→1（每周 56 个 P2 源位），P2 调度上限 49→56；重核仍每轮 4 条。",
     "cadence": {
-      "rounds_per_day": 24,
+      "rounds_per_day": 8,
       "round_times_local": [
         "00:00",
-        "01:00",
-        "02:00",
         "03:00",
-        "04:00",
-        "05:00",
         "06:00",
-        "07:00",
-        "08:00",
         "09:00",
-        "10:00",
-        "11:00",
         "12:00",
-        "13:00",
-        "14:00",
         "15:00",
-        "16:00",
-        "17:00",
         "18:00",
-        "19:00",
-        "20:00",
-        "21:00",
-        "22:00",
-        "23:00"
+        "21:00"
       ],
       "timezone": "Asia/Shanghai",
-      "sleep_window_local": "无（24 小时每小时一轮）",
-      "per_round_sources": 30,
+      "sleep_window_local": "无（每 3 小时一轮，24 小时不停）",
+      "per_round_sources": 25,
       "per_round_recheck": 4,
-      "p2_reserve_per_round": 2
+      "p2_reserve_per_round": 1
     },
     "tier_policy": {
-      "P0": "每小时都跑（cadence 1h，priority 3，≤8 个）：投稿队列、X 检索、可直抓的 TG 优惠频道、HN/Show HN、GitHub Trending",
-      "P1": "每 3 小时轮换（cadence 3h，priority 2，≤120 个）：核心论坛、海外羊毛站、Reddit、AI 首发榜，以及 3 个 search_group 充值源 topup-telecom / topup-game / topup-giftcard",
-      "P2": "每 24 小时长尾（cadence 24h，priority 1）：其余外语社区、小众博客、长尾平台（含 topup-longtail 与 coinsbee-blog），总数 ≤49",
+      "P0": "每 3 小时都跑（cadence 3h，priority 3，≤8 个）：投稿队列、X 检索、可直抓的 TG 优惠频道、HN/Show HN、GitHub Trending",
+      "P1": "每天轮换 1 次（cadence 24h，priority 2，≤120 个）：核心论坛、海外羊毛站、Reddit、AI 首发榜，以及 3 个 search_group 充值源 topup-telecom / topup-game / topup-giftcard",
+      "P2": "每周轮换 1 次（cadence 168h，priority 1）：其余外语社区、小众博客、长尾平台（含 topup-longtail 与 coinsbee-blog），总数 ≤56",
       "priority": "priority 由 tier 推导（P0=3 / P1=2 / P2=1），不单独存；本表不存主观可信度评语，也不存 data_quality",
       "categories": "表示该源最强的情报主题，仅用于关键词组匹配；所有源仍按全品类原则抓取，不把站点窄化成单一分类",
       "entry_type": "rss > md > list > search：有 feed 用 feed，Discourse 用 /latest.md，无入口才走站内关键词检索"
     },
-    "selection": "先取全部到期 P0，再按逾期倍数取 P1，最后取 P2；每小时最多 30 个源，P2 每轮保底 2 个，避免长尾饥饿",
+    "selection": "先取全部到期 P0，再按逾期倍数取 P1，最后取 P2；每轮（3 小时）最多 25 个源，P2 每轮保底 1 个，避免长尾饥饿",
     "keyword_rotation": {
       "rule": "本轮组号 g = round_index % 6，6 组依次为 境外金融 → 数字居民 → 通信资源 → AI 与软件 → 云计算 → 返利羊毛；每个 search 源只用 1 组、最多 3 个词并用 OR 连接，源分类与当前组不匹配时顺延到下一个匹配的组",
       "p0_exception": "P0 里的 X 公开检索仍需关键词（其余 P0 都是直抓入口，不用关键词）",
@@ -54,11 +38,11 @@
       "term_sets": "search_group 充值源不用 6 组轮转词，改读 term_sets.topup 的 T0/T1（按一年第几天 mod 2 轮换），零结果后下次走 fallback；原 commerce_keywords 12 词已并入 T0/T1 与上述英文切片（promo code / limited time offer 质量差未落位，按 Hark Q3 弃用）"
     },
     "capacity": {
-      "slots_per_day": 720,
-      "P0_slots_per_day": 192,
-      "P1_slots_per_day": 344,
-      "P2_slots_per_day": 48,
-      "note": "每小时 30 个源位 × 24 轮；P0 8 个×24=192，P1 44 个每 3h 一轮、每日需求约 352 个源位，P2 45 个每日 45 个源位，合计 589 个，均在 720 源位容量内"
+      "slots_per_day": 200,
+      "P0_slots_per_day": 64,
+      "P1_slots_per_day": 128,
+      "P2_slots_per_day": 8,
+      "note": "每轮 25 个源位 × 8 轮（每 3 小时一轮）；P0 8 个×8=64，P1 44 个每日需求 44，P2 45 个每日需求约 6.4（每周 45 个 ÷ 8 轮/天），合计约 114 个，在 200 源位容量内"
     },
     "writeback": "plan_round.py --mark-done / --mark-hit / --mark-zero 回写 last_crawled_at、last_hit_at 与 zero_streak；P0 14 天无产出→P1、P1 30 天→P2、P2 90 天→paused（manual 源不参与；升级只能人工）",
     "paused_policy": "paused_sources 不进调度、不占 P2 配额；恢复用 plan_round.py 的 --activate 或人工移回 sources",
@@ -72,7 +56,7 @@
     },
     "search_group": "entries[].kind=search_group：domains 最多 4 个，整组每轮只发 1 条 `(site:a OR site:b …) (词集)` 查询；after_date = last_crawled_at − 1 天（首抓取今天 − 30 天）；blocked 域名只核验不抓取（优先合作方/发行方官方页，否则每天最多 1 次浏览器开 verify_urls）；「这组有产出」= 至少 1 条结果 URL 落在组内域名、其 url 与 dedup_key 都不在 deals/candidates，且按 Q4(e) 写成候选/条目，满足才 --mark-hit；discovered_from 写 `<组id>:<域名>`；零结果用 --mark-zero，下次自动改用 fallback 词集",
     "manual_policy": "status=manual 的源留在表内注明手动，但不进调度、不占 P1/P2 源位、不参与降频，只在线索出现时人工核",
-    "updated_at": "2026-11-28T15:15:00+08:00"
+    "updated_at": "2026-11-28T20:05:00+08:00"
   },
   "keyword_groups": [
     {
@@ -222,7 +206,7 @@
       "url": "https://mail.google.com/",
       "tier": "P0",
       "entry_type": "search",
-      "cadence_h": 1,
+      "cadence_h": 3,
       "categories": [
         "ai",
         "bank",
@@ -246,7 +230,7 @@
       "url": "https://x.com/search",
       "tier": "P0",
       "entry_type": "search",
-      "cadence_h": 1,
+      "cadence_h": 3,
       "categories": [
         "ai",
         "bank",
@@ -273,7 +257,7 @@
       "url": "https://mini.appdo.xyz/",
       "tier": "P0",
       "entry_type": "rss",
-      "cadence_h": 1,
+      "cadence_h": 3,
       "categories": [
         "software",
         "ai",
@@ -293,7 +277,7 @@
       "url": "https://news.ycombinator.com/",
       "tier": "P0",
       "entry_type": "rss",
-      "cadence_h": 1,
+      "cadence_h": 3,
       "categories": [
         "ai",
         "software",
@@ -313,7 +297,7 @@
       "url": "https://github.com/trending",
       "tier": "P0",
       "entry_type": "list",
-      "cadence_h": 1,
+      "cadence_h": 3,
       "categories": [
         "ai",
         "software",
@@ -332,7 +316,7 @@
       "url": "https://www.promodescuentos.com/",
       "tier": "P0",
       "entry_type": "rss",
-      "cadence_h": 1,
+      "cadence_h": 3,
       "categories": [
         "esim",
         "bank",
@@ -353,7 +337,7 @@
       "url": "https://yeeach.com/category/daily/",
       "tier": "P0",
       "entry_type": "rss",
-      "cadence_h": 1,
+      "cadence_h": 3,
       "categories": [
         "ai",
         "software",
@@ -373,7 +357,7 @@
       "url": "https://agent.sb/",
       "tier": "P0",
       "entry_type": "list",
-      "cadence_h": 1,
+      "cadence_h": 3,
       "categories": [
         "ai",
         "cloud",
@@ -394,7 +378,7 @@
       "url": "https://www.uscardforum.com/",
       "tier": "P1",
       "entry_type": "md",
-      "cadence_h": 3,
+      "cadence_h": 24,
       "categories": [
         "bank",
         "crypto"
@@ -413,7 +397,7 @@
       "url": "https://www.banknav.com/",
       "tier": "P1",
       "entry_type": "list",
-      "cadence_h": 3,
+      "cadence_h": 24,
       "categories": [
         "bank",
         "esim"
@@ -432,7 +416,7 @@
       "url": "https://shuzijumin.com/",
       "tier": "P1",
       "entry_type": "search",
-      "cadence_h": 3,
+      "cadence_h": 24,
       "categories": [
         "bank",
         "esim"
@@ -453,7 +437,7 @@
       "url": "https://www.nodeseek.com/",
       "tier": "P1",
       "entry_type": "search",
-      "cadence_h": 3,
+      "cadence_h": 24,
       "categories": [
         "cloud",
         "software",
@@ -475,7 +459,7 @@
       "url": "https://www.nodeloc.com/",
       "tier": "P1",
       "entry_type": "md",
-      "cadence_h": 3,
+      "cadence_h": 24,
       "categories": [
         "cloud",
         "software"
@@ -494,7 +478,7 @@
       "url": "https://www.hostloc.com/forum.php",
       "tier": "P1",
       "entry_type": "list",
-      "cadence_h": 3,
+      "cadence_h": 24,
       "categories": [
         "cloud"
       ],
@@ -511,7 +495,7 @@
       "url": "https://linux.do/c/welfare/36.json",
       "tier": "P1",
       "entry_type": "list",
-      "cadence_h": 3,
+      "cadence_h": 24,
       "categories": [
         "ai",
         "cloud",
@@ -530,7 +514,7 @@
       "url": "https://www.v2ex.com/",
       "tier": "P1",
       "entry_type": "rss",
-      "cadence_h": 3,
+      "cadence_h": 24,
       "categories": [
         "ai",
         "cloud",
@@ -550,7 +534,7 @@
       "url": "https://www.1point3acres.com/bbs/",
       "tier": "P2",
       "entry_type": "search",
-      "cadence_h": 24,
+      "cadence_h": 168,
       "categories": [
         "bank",
         "ai"
@@ -571,7 +555,7 @@
       "url": "https://ecitizen.forum/",
       "tier": "P1",
       "entry_type": "search",
-      "cadence_h": 3,
+      "cadence_h": 24,
       "categories": [
         "bank",
         "crypto"
@@ -592,7 +576,7 @@
       "url": "https://yunjumin.com/",
       "tier": "P1",
       "entry_type": "search",
-      "cadence_h": 3,
+      "cadence_h": 24,
       "categories": [
         "bank",
         "cloud"
@@ -614,7 +598,7 @@
       "url": "https://www.flyert.com/",
       "tier": "P1",
       "entry_type": "search",
-      "cadence_h": 3,
+      "cadence_h": 24,
       "categories": [
         "bank",
         "esim"
@@ -636,7 +620,7 @@
       "url": "https://www.naixi.net/",
       "tier": "P1",
       "entry_type": "search",
-      "cadence_h": 3,
+      "cadence_h": 24,
       "categories": [
         "cloud",
         "ai"
@@ -658,7 +642,7 @@
       "url": "https://2libra.com/",
       "tier": "P1",
       "entry_type": "search",
-      "cadence_h": 3,
+      "cadence_h": 24,
       "categories": [
         "bank",
         "esim",
@@ -681,7 +665,7 @@
       "url": "https://www.free8.net/",
       "tier": "P1",
       "entry_type": "search",
-      "cadence_h": 3,
+      "cadence_h": 24,
       "categories": [
         "cloud",
         "software"
@@ -703,7 +687,7 @@
       "url": "https://tg.okhk.net/",
       "tier": "P1",
       "entry_type": "rss",
-      "cadence_h": 3,
+      "cadence_h": 24,
       "categories": [
         "ai",
         "cloud"
@@ -721,7 +705,7 @@
       "url": "https://www.ozbargain.com.au/",
       "tier": "P1",
       "entry_type": "rss",
-      "cadence_h": 3,
+      "cadence_h": 24,
       "categories": [
         "bank",
         "software",
@@ -741,7 +725,7 @@
       "url": "https://www.cheapies.nz/",
       "tier": "P1",
       "entry_type": "rss",
-      "cadence_h": 3,
+      "cadence_h": 24,
       "categories": [
         "bank",
         "software"
@@ -760,7 +744,7 @@
       "url": "https://www.mysidegig.co.uk/free-money?tag=No+Deposit",
       "tier": "P1",
       "entry_type": "list",
-      "cadence_h": 3,
+      "cadence_h": 24,
       "categories": [
         "bank"
       ],
@@ -777,7 +761,7 @@
       "url": "https://www.topreferrals.co.uk/referrals",
       "tier": "P1",
       "entry_type": "list",
-      "cadence_h": 3,
+      "cadence_h": 24,
       "categories": [
         "bank"
       ],
@@ -793,7 +777,7 @@
       "url": "https://www.withgoddess.com/",
       "tier": "P1",
       "entry_type": "search",
-      "cadence_h": 3,
+      "cadence_h": 24,
       "categories": [
         "bank",
         "crypto"
@@ -815,7 +799,7 @@
       "url": "https://www.usdailyrewards.com/",
       "tier": "P1",
       "entry_type": "rss",
-      "cadence_h": 3,
+      "cadence_h": 24,
       "categories": [
         "bank"
       ],
@@ -833,7 +817,7 @@
       "url": "https://budgetfitter.uk/",
       "tier": "P1",
       "entry_type": "rss",
-      "cadence_h": 3,
+      "cadence_h": 24,
       "categories": [
         "bank",
         "software"
@@ -852,7 +836,7 @@
       "url": "https://www.bitrefill.com/",
       "tier": "P1",
       "entry_type": "list",
-      "cadence_h": 3,
+      "cadence_h": 24,
       "categories": [
         "crypto",
         "software"
@@ -870,7 +854,7 @@
       "url": "https://www.seagm.com/",
       "tier": "P1",
       "entry_type": "list",
-      "cadence_h": 3,
+      "cadence_h": 24,
       "categories": [
         "software",
         "crypto"
@@ -888,7 +872,7 @@
       "url": "https://www.reddit.com/r/beermoneyuk/new/",
       "tier": "P1",
       "entry_type": "list",
-      "cadence_h": 3,
+      "cadence_h": 24,
       "categories": [
         "bank",
         "software"
@@ -906,7 +890,7 @@
       "url": "https://www.reddit.com/r/beermoney/new/",
       "tier": "P1",
       "entry_type": "list",
-      "cadence_h": 3,
+      "cadence_h": 24,
       "categories": [
         "bank",
         "software"
@@ -924,7 +908,7 @@
       "url": "https://www.reddit.com/r/beermoneyglobal/new/",
       "tier": "P1",
       "entry_type": "list",
-      "cadence_h": 3,
+      "cadence_h": 24,
       "categories": [
         "bank"
       ],
@@ -941,7 +925,7 @@
       "url": "https://www.reddit.com/r/churning/new/",
       "tier": "P1",
       "entry_type": "list",
-      "cadence_h": 3,
+      "cadence_h": 24,
       "categories": [
         "bank"
       ],
@@ -958,7 +942,7 @@
       "url": "https://www.reddit.com/r/airdrops/new/",
       "tier": "P1",
       "entry_type": "list",
-      "cadence_h": 3,
+      "cadence_h": 24,
       "categories": [
         "crypto"
       ],
@@ -975,7 +959,7 @@
       "url": "https://www.producthunt.com/topics/artificial-intelligence",
       "tier": "P1",
       "entry_type": "list",
-      "cadence_h": 3,
+      "cadence_h": 24,
       "categories": [
         "ai"
       ],
@@ -992,7 +976,7 @@
       "url": "https://theresanaiforthat.com/",
       "tier": "P1",
       "entry_type": "list",
-      "cadence_h": 3,
+      "cadence_h": 24,
       "categories": [
         "ai"
       ],
@@ -1009,7 +993,7 @@
       "url": "https://www.ding.com/",
       "tier": "P1",
       "entry_type": "search",
-      "cadence_h": 3,
+      "cadence_h": 24,
       "categories": [
         "esim"
       ],
@@ -1046,7 +1030,7 @@
       "url": "https://www.codashop.com/",
       "tier": "P1",
       "entry_type": "search",
-      "cadence_h": 3,
+      "cadence_h": 24,
       "categories": [
         "software"
       ],
@@ -1078,7 +1062,7 @@
       "url": "https://www.coinsbee.com/",
       "tier": "P1",
       "entry_type": "search",
-      "cadence_h": 3,
+      "cadence_h": 24,
       "categories": [
         "software",
         "crypto"
@@ -1111,7 +1095,7 @@
       "url": "https://www.lootbar.gg/",
       "tier": "P2",
       "entry_type": "search",
-      "cadence_h": 24,
+      "cadence_h": 168,
       "categories": [
         "software",
         "crypto"
@@ -1147,7 +1131,7 @@
       "url": "https://blog.coinsbee.com/feed",
       "tier": "P2",
       "entry_type": "rss",
-      "cadence_h": 24,
+      "cadence_h": 168,
       "categories": [
         "crypto",
         "software"
@@ -1165,7 +1149,7 @@
       "url": "https://channel.mykeyvans.com/",
       "tier": "P2",
       "entry_type": "rss",
-      "cadence_h": 24,
+      "cadence_h": 168,
       "categories": [
         "ai",
         "software"
@@ -1183,7 +1167,7 @@
       "url": "https://talk.appinn.net/",
       "tier": "P2",
       "entry_type": "list",
-      "cadence_h": 24,
+      "cadence_h": 168,
       "categories": [
         "software"
       ],
@@ -1199,7 +1183,7 @@
       "url": "https://ygkkktg.pages.dev/",
       "tier": "P2",
       "entry_type": "rss",
-      "cadence_h": 24,
+      "cadence_h": 168,
       "categories": [
         "ai",
         "software"
@@ -1217,7 +1201,7 @@
       "url": "https://tg.bboy.app/",
       "tier": "P2",
       "entry_type": "rss",
-      "cadence_h": 24,
+      "cadence_h": 168,
       "categories": [
         "software",
         "ai"
@@ -1235,7 +1219,7 @@
       "url": "https://t.wanshiwu.fyi/",
       "tier": "P2",
       "entry_type": "rss",
-      "cadence_h": 24,
+      "cadence_h": 168,
       "categories": [
         "software"
       ],
@@ -1252,7 +1236,7 @@
       "url": "https://telegram.zhetengsha.eu.org/",
       "tier": "P2",
       "entry_type": "rss",
-      "cadence_h": 24,
+      "cadence_h": 168,
       "categories": [
         "software",
         "cloud"
@@ -1270,7 +1254,7 @@
       "url": "https://memo.miantiao.me/",
       "tier": "P2",
       "entry_type": "rss",
-      "cadence_h": 24,
+      "cadence_h": 168,
       "categories": [
         "software",
         "ai"
@@ -1288,7 +1272,7 @@
       "url": "https://broadcastchannel.pages.dev/",
       "tier": "P2",
       "entry_type": "rss",
-      "cadence_h": 24,
+      "cadence_h": 168,
       "categories": [
         "ai",
         "software"
@@ -1306,7 +1290,7 @@
       "url": "https://share.makerhunter.com/",
       "tier": "P2",
       "entry_type": "rss",
-      "cadence_h": 24,
+      "cadence_h": 168,
       "categories": [
         "ai",
         "software"
@@ -1324,7 +1308,7 @@
       "url": "https://dedirock.com/",
       "tier": "P2",
       "entry_type": "list",
-      "cadence_h": 24,
+      "cadence_h": 168,
       "categories": [
         "cloud"
       ],
@@ -1340,7 +1324,7 @@
       "url": "https://www.reddit.com/r/singaporefi/new/",
       "tier": "P2",
       "entry_type": "list",
-      "cadence_h": 24,
+      "cadence_h": 168,
       "categories": [
         "bank"
       ],
@@ -1358,7 +1342,7 @@
       "url": "https://www.reddit.com/r/MalaysianPF/new/",
       "tier": "P2",
       "entry_type": "list",
-      "cadence_h": 24,
+      "cadence_h": 168,
       "categories": [
         "bank"
       ],
@@ -1376,7 +1360,7 @@
       "url": "https://www.reddit.com/r/phinvest/new/",
       "tier": "P2",
       "entry_type": "list",
-      "cadence_h": 24,
+      "cadence_h": 168,
       "categories": [
         "bank",
         "crypto"
@@ -1395,7 +1379,7 @@
       "url": "https://www.reddit.com/r/DigitalbanksPh/new/",
       "tier": "P2",
       "entry_type": "list",
-      "cadence_h": 24,
+      "cadence_h": 168,
       "categories": [
         "bank"
       ],
@@ -1413,7 +1397,7 @@
       "url": "https://www.reddit.com/r/dubai/new/",
       "tier": "P2",
       "entry_type": "list",
-      "cadence_h": 24,
+      "cadence_h": 168,
       "categories": [
         "bank"
       ],
@@ -1429,7 +1413,7 @@
       "url": "https://search.naver.com/",
       "tier": "P2",
       "entry_type": "search",
-      "cadence_h": 24,
+      "cadence_h": 168,
       "categories": [
         "bank",
         "esim",
@@ -1452,7 +1436,7 @@
       "url": "https://www.ppomppu.co.kr/",
       "tier": "P2",
       "entry_type": "search",
-      "cadence_h": 24,
+      "cadence_h": 168,
       "categories": [
         "bank",
         "software"
@@ -1472,7 +1456,7 @@
       "url": "https://www.clien.net/",
       "tier": "P2",
       "entry_type": "list",
-      "cadence_h": 24,
+      "cadence_h": 168,
       "categories": [
         "ai",
         "bank"
@@ -1489,7 +1473,7 @@
       "url": "https://www.fmkorea.com/",
       "tier": "P2",
       "entry_type": "search",
-      "cadence_h": 24,
+      "cadence_h": 168,
       "categories": [
         "bank",
         "crypto"
@@ -1509,7 +1493,7 @@
       "url": "https://bbs.ruliweb.com/",
       "tier": "P2",
       "entry_type": "search",
-      "cadence_h": 24,
+      "cadence_h": 168,
       "categories": [
         "software",
         "ai"
@@ -1529,7 +1513,7 @@
       "url": "https://search.yahoo.co.jp/",
       "tier": "P2",
       "entry_type": "search",
-      "cadence_h": 24,
+      "cadence_h": 168,
       "categories": [
         "bank",
         "esim",
@@ -1552,7 +1536,7 @@
       "url": "https://note.com/",
       "tier": "P2",
       "entry_type": "search",
-      "cadence_h": 24,
+      "cadence_h": 168,
       "categories": [
         "ai",
         "software"
@@ -1572,7 +1556,7 @@
       "url": "https://qiita.com/",
       "tier": "P2",
       "entry_type": "search",
-      "cadence_h": 24,
+      "cadence_h": 168,
       "categories": [
         "ai",
         "software"
@@ -1592,7 +1576,7 @@
       "url": "https://zenn.dev/",
       "tier": "P2",
       "entry_type": "rss",
-      "cadence_h": 24,
+      "cadence_h": 168,
       "categories": [
         "ai",
         "software"
@@ -1610,7 +1594,7 @@
       "url": "https://pantip.com/",
       "tier": "P2",
       "entry_type": "list",
-      "cadence_h": 24,
+      "cadence_h": 168,
       "categories": [
         "bank",
         "esim"
@@ -1627,7 +1611,7 @@
       "url": "https://seedly.sg/",
       "tier": "P2",
       "entry_type": "search",
-      "cadence_h": 24,
+      "cadence_h": 168,
       "categories": [
         "bank"
       ],
@@ -1647,7 +1631,7 @@
       "url": "https://www.singsaver.com.sg/",
       "tier": "P2",
       "entry_type": "search",
-      "cadence_h": 24,
+      "cadence_h": 168,
       "categories": [
         "bank"
       ],
@@ -1667,7 +1651,7 @@
       "url": "https://milelion.com/",
       "tier": "P2",
       "entry_type": "rss",
-      "cadence_h": 24,
+      "cadence_h": 168,
       "categories": [
         "bank",
         "esim"
@@ -1685,7 +1669,7 @@
       "url": "https://ringgitplus.com/",
       "tier": "P2",
       "entry_type": "search",
-      "cadence_h": 24,
+      "cadence_h": 168,
       "categories": [
         "bank"
       ],
@@ -1705,7 +1689,7 @@
       "url": "https://soyacincau.com/",
       "tier": "P2",
       "entry_type": "rss",
-      "cadence_h": 24,
+      "cadence_h": 168,
       "categories": [
         "software",
         "esim"
@@ -1723,7 +1707,7 @@
       "url": "https://www.lowyat.net/",
       "tier": "P2",
       "entry_type": "rss",
-      "cadence_h": 24,
+      "cadence_h": 168,
       "categories": [
         "bank",
         "software"
@@ -1741,7 +1725,7 @@
       "url": "https://www.hardwarezone.com.sg/",
       "tier": "P2",
       "entry_type": "rss",
-      "cadence_h": 24,
+      "cadence_h": 168,
       "categories": [
         "bank",
         "software"
@@ -1759,7 +1743,7 @@
       "url": "https://www.toolify.ai/new",
       "tier": "P2",
       "entry_type": "list",
-      "cadence_h": 24,
+      "cadence_h": 168,
       "categories": [
         "ai"
       ],
@@ -1777,7 +1761,7 @@
       "url": "https://www.futurepedia.io/",
       "tier": "P2",
       "entry_type": "list",
-      "cadence_h": 24,
+      "cadence_h": 168,
       "categories": [
         "ai"
       ],
@@ -1793,7 +1777,7 @@
       "url": "https://sourceforge.net/software/ai/",
       "tier": "P2",
       "entry_type": "list",
-      "cadence_h": 24,
+      "cadence_h": 168,
       "categories": [
         "ai",
         "software"
@@ -1810,7 +1794,7 @@
       "url": "https://huggingface.co/spaces?sort=trending",
       "tier": "P2",
       "entry_type": "list",
-      "cadence_h": 24,
+      "cadence_h": 168,
       "categories": [
         "ai"
       ],
@@ -1826,7 +1810,7 @@
       "url": "https://openrouter.ai/rankings",
       "tier": "P2",
       "entry_type": "list",
-      "cadence_h": 24,
+      "cadence_h": 168,
       "categories": [
         "ai"
       ],
@@ -1842,7 +1826,7 @@
       "url": "https://aideal.kr/",
       "tier": "P2",
       "entry_type": "list",
-      "cadence_h": 24,
+      "cadence_h": 168,
       "categories": [
         "ai"
       ],
@@ -1859,7 +1843,7 @@
       "url": "https://www.aijp.jizhiku.net/",
       "tier": "P2",
       "entry_type": "search",
-      "cadence_h": 24,
+      "cadence_h": 168,
       "categories": [
         "ai"
       ],
@@ -1979,7 +1963,7 @@
       "url": "https://www.klook.com/rewards/",
       "tier": "P1",
       "entry_type": "search",
-      "cadence_h": 3,
+      "cadence_h": 24,
       "categories": [
         "esim"
       ],
@@ -2016,7 +2000,7 @@
       "url": "https://www.hotukdeals.com/",
       "tier": "P1",
       "entry_type": "rss",
-      "cadence_h": 3,
+      "cadence_h": 24,
       "categories": [
         "bank",
         "esim",
@@ -2036,7 +2020,7 @@
       "url": "https://www.mydealz.de/",
       "tier": "P1",
       "entry_type": "rss",
-      "cadence_h": 3,
+      "cadence_h": 24,
       "categories": [
         "bank",
         "esim",
@@ -2056,7 +2040,7 @@
       "url": "https://www.dealabs.com/",
       "tier": "P1",
       "entry_type": "rss",
-      "cadence_h": 3,
+      "cadence_h": 24,
       "categories": [
         "bank",
         "esim",
@@ -2076,7 +2060,7 @@
       "url": "https://www.chollometro.com/",
       "tier": "P1",
       "entry_type": "rss",
-      "cadence_h": 3,
+      "cadence_h": 24,
       "categories": [
         "bank",
         "esim",
@@ -2096,7 +2080,7 @@
       "url": "https://www.pepper.pl/",
       "tier": "P1",
       "entry_type": "rss",
-      "cadence_h": 3,
+      "cadence_h": 24,
       "categories": [
         "bank",
         "esim",
@@ -2116,7 +2100,7 @@
       "url": "https://nl.pepper.com/",
       "tier": "P1",
       "entry_type": "rss",
-      "cadence_h": 3,
+      "cadence_h": 24,
       "categories": [
         "bank",
         "esim",
@@ -2137,7 +2121,7 @@
       "url": "https://www.preisjaeger.at/",
       "tier": "P1",
       "entry_type": "rss",
-      "cadence_h": 3,
+      "cadence_h": 24,
       "categories": [
         "bank",
         "esim",
@@ -2158,7 +2142,7 @@
       "url": "https://slickdeals.net/",
       "tier": "P1",
       "entry_type": "rss",
-      "cadence_h": 3,
+      "cadence_h": 24,
       "categories": [
         "software",
         "esim",
@@ -2178,7 +2162,7 @@
       "url": "https://www.youtube.com/@ddktricks",
       "tier": "P1",
       "entry_type": "rss",
-      "cadence_h": 3,
+      "cadence_h": 24,
       "categories": [
         "esim"
       ],
@@ -2196,7 +2180,7 @@
       "url": "https://www.kolet.com/",
       "tier": "P2",
       "entry_type": "search",
-      "cadence_h": 24,
+      "cadence_h": 168,
       "categories": [
         "esim"
       ],
@@ -2233,7 +2217,7 @@
       "url": "https://www.voxi.co.uk/voxi-drop",
       "tier": "P2",
       "entry_type": "search",
-      "cadence_h": 24,
+      "cadence_h": 168,
       "categories": [
         "esim"
       ],
@@ -2269,7 +2253,7 @@
       "url": "https://moe.one/forum-4.htm",
       "tier": "P2",
       "entry_type": "list",
-      "cadence_h": 24,
+      "cadence_h": 168,
       "categories": [
         "ai",
         "cloud",
