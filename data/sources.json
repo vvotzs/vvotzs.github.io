@@ -242,8 +242,8 @@
       "lang": "zh",
       "status": "active",
       "added_at": "2026-11-21T10:30:00Z",
-      "last_crawled_at": "2026-11-29T00:12:13Z",
-      "last_hit_at": "2026-11-29T00:12:13Z",
+      "last_crawled_at": "2026-11-29T07:16:43Z",
+      "last_hit_at": "2026-11-29T07:16:43Z",
       "search_domains": [
         "x.com"
       ],
@@ -349,7 +349,8 @@
       "entry_url": "https://yeeach.com/category/daily/feed/",
       "zero_streak": 0,
       "note": "WordPress 分类 feed 直连 200（2026-11-28 实测两次，无 Cloudflare），15 条/次，北京时间每天约 05:00 发一篇「要福利每日分享」。feed 的 description 只有开头摘要，正文要读文章页（/?p=<id> 会 301 到 /<id>/<slug>/）。日报主体是开源软件 / AI 工具，优惠部分常引自乐无限 lewuxian.com 频道，这类条目多半已被其他源收过，收录一律回溯品牌官网。2026-11-28 首读最近 6 篇（11-23~11-28）无新增：PrivJet 1GB eSIM、Kiro 1 万积分、AWS Quick 30 天、IPv64 免费 DynDNS、URnetwork 住宅出口均已收录；11-28 篇里还盘点了本站 vvotzs.github.io。",
-      "last_crawled_at": "2026-11-29T00:12:13Z"
+      "last_crawled_at": "2026-11-29T07:16:43Z",
+      "last_hit_at": "2026-11-29T07:16:43Z"
     },
     {
       "id": "agent-sb",

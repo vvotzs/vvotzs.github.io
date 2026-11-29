@@ -9931,5 +9931,37 @@
   ],
   "risk": "The €250 is a gift card, not cash: it must be spent within six months, one code per shop and no refunds, so it is worth less than face value; the card costs €5 a month after the first month (€55 a year), so the €80 alone is thin; missing the 15 payments voids that part; a switch with no real Direct Debit does not qualify; no independent payout reports yet, so the official terms decide.",
   "source": "BforBank's official BforZEN page and offer terms (read 2026-11-29: 12 Nov – 9 Dec 2026, 15 payments of €150 for €80, €250 e-gift card for the switch, first month free then €5 a month, EU residents only, payout within two months) + Top10Banques 2026-11-12 and Le Figaro 2026-11-14 reports + the Dealabs community post of 2026-11-28"
+ },
+ "xai-grok-startups": {
+  "title": "[Global] xAI Grok for Startups: free 6-12 months of credits across Grok API and Cursor",
+  "highlight": "One credit balance covers Grok, Grok Build, Grok Bot, the Grok API and Cursor; xAI sizes it to your stage and current usage with a target of 6 to 12 months of real use, releasing 20% on approval and the other 80% automatically once you are running",
+  "regions": "[Global] Applied for online; for funded startups only, submitted with a company-domain email and a Team ID",
+  "value": "Not published (sized to stage, targeting 6-12 months of usage)",
+  "content": "Grok for Startups gives startups credits rather than a discount: a single balance usable across Grok, Grok Build, Grok Bot, the Grok API and Cursor, instead of juggling separate grants. The amount is sized to your funding stage and current usage, with the official target of six to twelve months of real usage; 20% lands when you are approved and the remaining 80% is released automatically once you are up and running. The application asks for company name, website, an x.ai Team ID, a work email on the company domain, LinkedIn and your city and country. xAI verifies the company and its funding first, and approved applicants can get their first credits the same day, with hands-on onboarding and a direct line to the startups team. Investors and accelerators can apply separately as partners.",
+  "conditions": "A real, funded startup that passes company and funding verification; apply with a work email on the company domain, a free x.ai Team ID and a LinkedIn profile; individuals, students and unfunded projects do not qualify; credits cannot be cashed out or resold and the exact amount is set by the review.",
+  "steps": [
+   "Create a free team at x.ai and note the Team ID that matches the email you will apply with",
+   "Open x.ai/startups, press Apply as a startup and fill in company name, website, Team ID, work email, LinkedIn and location",
+   "Wait for the email decision: xAI verifies the company and funding and sizes the credits, and the first batch can land the same day",
+   "Confirm the balance in the x.ai console and start building; the remaining 80% unlocks automatically once real usage appears"
+  ],
+  "risk": "Application-based, so individuals without a funded company cannot get it; xAI does not publish amounts and the actual figure depends on the review; the 80% only unlocks with genuine usage and suspected volume farming may be refused; credits are neither cashable nor transferable and the balance is finite.",
+  "source": "xAI official Grok for Startups page (read 2026-11-29: credits across Grok, Grok Build, Grok Bot, the Grok API and Cursor; 6-12 month target; 20% on approval and 80% later; company-domain email and Team ID required; company and funding verified) + hands-on thread by @xleeking on X (2026-11-29)"
+ },
+ "qoder-research-program-20000": {
+  "title": "[Global] Qoder Research Program: grad students and researchers get 20,000 credits free (25 Nov - 20 Dec)",
+  "highlight": "Master's and PhD students, postdocs, faculty and research-institute staff who register the international Qoder account with a school or institute email and pass review get 20,000 frontier-model credits with no card; applications run 25 November to 20 December, reviewed in order, and first-round credits all expire on 25 December",
+  "regions": "[Global] Enrolled master's and PhD students, postdocs, faculty and research-institute staff; the international qoder.com account must use a school or institute email, and accounts registered on the China edition receive nothing",
+  "value": "20,000 Credits (about one month of Ultra, roughly $200)",
+  "content": "The first round of Qoder's Research Program runs from 25 November to 20 December 2026 for master's and PhD students, postdocs, faculty and research-institute researchers. Once approved, 20,000 frontier-model credits land in the account for data analysis, code reproduction and research tooling, with no card and no top-up. Against Qoder's international pricing, the $200-a-month Ultra plan includes exactly 20,000 base credits, and at the add-on rate of $20 per 1,500 credits the grant is worth about $267. You must first register an individual international account at qoder.com with a school or institute email, because China-edition accounts are not paid, then submit the official form with your name, phone number, institution, role, discipline and research direction, lab homepage and registered email, plus a scan of a student card, staff card or employment certificate. Results come in one to three working days and credits land automatically; all first-round credits expire on 25 December. This is separate from the Developer Pass Ultra for open-source contributors.",
+  "conditions": "Open only to enrolled master's and PhD students, postdocs, faculty and research-institute staff; the international Qoder account must be registered with a school or institute email (China-edition accounts do not qualify); the form requires a real name, phone number, institution and a scan of student or staff ID; review is in submission order, places are limited, the deadline is 20 December and rejected applicants receive nothing.",
+  "steps": [
+   "Register an individual international Qoder account at qoder.com with a school or institute email",
+   "Open the Qoder Research Program application form and fill in your role, discipline, lab homepage and registered email",
+   "Upload a student card, staff card or employment certificate and wait one to three working days for the SMS or email result",
+   "Use the credits once they land; all first-round credits expire on 25 December"
+  ],
+  "risk": "Review-based, so a mismatch on status or incomplete documents means rejection; you hand your name and ID scans to a third-party form, so skip it if that bothers you; credits are account balance, not cash, and all expire on 25 December, so applying at the last minute wastes them; places are limited, reviewed in order, and the total is unpublished.",
+  "source": "Qoder official WeChat announcement (published 2026-11-27, read 2026-11-29) + official application form (states the 25 December expiry) + linux.do welfare thread (2026-11-27, with eight replies and privacy questions) + AI Promo Now (2026-11-27) + two independent Chinese deal-verification sites (2026-11-27)"
  }
 }
