@@ -303,7 +303,7 @@
  },
  "club-lloyds-switch-200": {
   "title": "[UK] Club Lloyds switch bonus £200: open a new account + 3 active Direct Debits (to 2027-01-08)",
-  "highlight": "Open a new Club Lloyds (or Silver/Platinum/Premier) and switch in full with CASS bringing 3 active Direct Debits; no deposit needed and £200 arrives within 14 working days of the switch starting",
+  "highlight": "Open a new Club Lloyds and switch in full with CASS bringing 3 active Direct Debits, no deposit needed; start the switch by Dec 5 to be paid before Christmas (switches from Dec 6 pay after it, and the offer runs to 2027-01-08)",
   "regions": "[UK] UK residents; Club Lloyds, Silver, Platinum or Lloyds Premier",
   "value": "£200 cash (≈$266)",
   "content": "Open a new Club Lloyds (£5 a month, waived with £2,000 deposited monthly), Club Lloyds Silver (£11.50), Club Lloyds Platinum (£22.50) or Lloyds Premier online, in branch or by phone between 17 September 2026 and 8 January 2027 and switch in from another bank with CASS bringing at least three active Direct Debits (ones set up after the switch starts, standing orders and subscriptions do not count); no set deposit is needed. The £200 lands in cash within 14 working days of qualifying.",
@@ -5407,21 +5407,20 @@
   "brand_en": "USIMS"
  },
  "google-ai-blackfriday-annual-50": {
-  "title": "[Multi-region] Google AI Plus / AI Pro annual Black Friday deal: up to 50% off, US Pro $99.99 for the first year (early access to Nov 27 noon Beijing, new customers from Nov 27)",
-  "highlight": "Accounts already paying for Google AI or Google One storage keep the early-access price until 26 November US time, which is noon Beijing on 27 November with banners down by 15:59 at the latest; accounts without a subscription get a separate offer from Black Friday, 27 November, whose end date Google has not published",
-  "regions": "[Multi-region] Priced by account region and current plan (US Pro $99.99 a year, Taiwan NT$3,250)",
-  "value": "≈$100 (US Pro annual $199.99 → $99.99)",
-  "content": "Google's early Black Friday from 20 to 26 November 2026 Eastern: accounts already paying for Google AI or Google One storage can switch Google AI Plus or annual Google AI Pro to the discounted annual price, up to 50% off depending on plan and account. US Google AI Pro (5TB, Gemini 4 Neon, YouTube Premium Lite individual) drops from $199.99 to $99.99 for the first year and renews at $199.99 after 12 months; Taiwan Pro falls from NT$6,500 to NT$3,250, and AI Plus (400GB, Gemini 4 Hydrogen) is included. Ultra (20TB or 30TB) and Pro 10TB are monthly only and excluded. Accounts without a subscription see no entry point. Google has confirmed free accounts get a separate new-customer offer from Black Friday, 27 November, but had not published the size of the discount or its end date as of 26 November; past years closed around Cyber Monday, so the plan page decides. Community tests add that Plus 2TB and account holders already annual often miss it, and that monthly Pro users may need to switch to monthly and back for $99.99 to appear. Australia and New Zealand: Plus 400GB A$44.99, Plus 2TB A$74.99 and Pro 5TB A$184.99 a year.",
-  "conditions": "Existing paid Google AI or Google One storage subscribers only, with free accounts excluded; the discount tops out at 50% and varies by plan, so checkout decides; AI Plus and annual AI Pro only, without Ultra or Pro 10TB; no stacking with other Google One offers; year one renews at list price unless cancelled; a valid Google Payments method. The early-access window closes at noon Beijing time on 27 November (15:59 at the latest), and free accounts can buy from 27 November with no published end date.",
+  "title": "[Multi-region] Google AI annual Black Friday: new customers 40% off, US Pro $119.99 first year and Plus $29.99 (Nov 27 – Dec 4; the member 50% offer ended Nov 26)",
+  "highlight": "Accounts that have never paid for Google AI or Google One storage get 40% off annual plans from Nov 27 to Dec 4: US Pro $199.99 → $119.99, AI Plus $49.99 → $29.99, basic storage $19.99 → $15.49. The member-only 50% ($99.99) ended Nov 26 US time, and plans already bought keep their price",
+  "regions": "[Multi-region] Priced by account region and billing address (US Pro $119.99 a year); other regions show local currency",
+  "value": "≈$80 (US Pro annual $199.99 → $119.99)",
+  "content": "Google split its Black Friday offer in two. The early-access stage ran Nov 20–26 US time for accounts already paying for Google AI or Google One storage, up to 50% off, with US annual Pro at $99.99 instead of $199.99; it ended Nov 26 and existing purchases are unchanged. The new-customer stage runs Nov 27–Dec 4: accounts that never subscribed to Google AI Plus/Pro and never bought Google One storage get 40% off annual plans — US Pro $119.99 for the first year (about $10 a month), AI Plus $29.99 and basic storage $15.49, renewing at $199.99 / $49.99 / $19.99. Ultra ($99.99 a month) is excluded. The $119.99 price only shows for US accounts and often only at checkout; the banner says ENDS DECEMBER 4. Older accounts that simply cancelled usually do not count as new.",
+  "conditions": "Only accounts that never subscribed to Google AI Plus/Pro and never bought Google One storage (cancelled accounts, Pixel free-Pro and student trials normally do not qualify); a US account with a matching billing address is needed to see $119.99; first year only, renewing at $199.99; Ultra excluded; no stacking with other Google One offers; bulk sign-ups on one payment method or device fall under fraud checks.",
   "steps": [
-   "Open one.google.com/ai or the Google One all-plans page with the subscribed account",
-   "Check whether your account shows the annual discount (some see 50%, some only 25%, some nothing)",
-   "Pick annual Google AI Pro or AI Plus and confirm the first-year amount at checkout",
-   "Cancel before the year ends if you will not pay full price; the remaining period stays usable"
+   "Sign in at one.google.com/ai with a Google account that never paid for AI or One storage",
+   "Switch the billing period to annual and find Google AI Pro ($119.99 against $199.99)",
+   "Go to checkout and confirm the first-year price, the renewal price and the renewal date",
+   "Cancel before the renewal date if you will not pay full price"
   ],
-  "risk": "The discount varies by account and region, so the advertised 50% is not universal; the annual plan renews at full price and is easy to forget; student pricing or a family group may be cheaper; some regions or payment methods never see an annual option; changing region or payment method can cost you eligibility. Google has published neither the size nor the end date of the new-customer offer, so the price then may differ from the early-access tier.",
-  "source": "Google Gemini subscription lead Vikas Kansal's 20 November 2026 announcement, the official Google One plan page (checked 21 November 2026: US Pro $99.99 first year, $199.99 after), and an ecitizen.forum thread (21 November 2026); rechecked 26 November 2026 against Sulat, scriptbyai, whichaitopay and Canaltech reports of 24 and 25 November (early access to 26 November US time, non-subscribers from 27 November, Ultra excluded), a NodeSeek roundup of 26 November (existing subscribers until 12:00 Beijing on 27 November, 15:59 at the latest, free accounts after noon) and the Google One page still carrying the member early-access banner",
-  "brand_en": "Google"
+  "risk": "Google's rollout was messy — the member price ended a day early and some new users saw the 40% banner disappear within hours, so only your own checkout page decides; $119.99 excludes tax and varies by billing address; the plan renews at $199.99 after a year, so cancelling matters.",
+  "source": "Official Google One plan page (read 2026-11-29: new-customer annual discount, banner ENDS DECEMBER 4) + UPGPTs guide of 2026-11-28 (Nov 27 – Dec 4 stage, $119.99/$29.99/$15.49, member stage ended Nov 26) + Yahoo Tech 2026-11-28 (50% member deal ended Nov 26; 40% new-user banner marked Dec 4 but unstable) + scriptbyai and whichaitopay checks on Nov 27 + Vikas Kansal's Nov 20 announcement and the ecitizen.forum thread"
  },
  "a1-croatia-prepaid-esim": {
   "title": "[Croatia] A1 Croatia prepaid eSIM: a +385 number cloud-activated for EUR 3 with EUR 3 back as credit, kept alive from EUR 2 for 92 days",
@@ -9915,5 +9914,22 @@
   "url": "https://www.columbiabank.com/business-banking/campaigns/business-bonus/",
   "source": "Columbia Bank official Earn $500 Bonus Cash page read 29 Nov 2026 ($10,000 for 90 days or $15,000 average, in-person opening and Business Wellness Review, paid within 45 days, 1099-INT), bankbonuswizard's 24 Nov 2026 update and an X post by @thevernaldawn on 28 Nov 2026",
   "risk": "Needs a US business entity and a California branch visit, with $10,000 tied up for 90 days; the bonus is taxable interest; the page says limited time without an end date; older terms on some trackers (60 days, five transactions) no longer match the official page."
+ },
+ "bforbank-bforzen-330-2026": {
+  "title": "[FR] BforBank BforZEN new customers up to €330: €80 for 15 card payments + €250 e-gift card for switching (Nov 12 – Dec 9)",
+  "highlight": "Open a BforZEN current account before Dec 9: 15 card payments totalling €150 within 90 days pay €80 in cash, and moving at least one Direct Debit or standing order over with the free bank-switch service adds a €250 e-gift card. No income requirement",
+  "regions": "[FR] French online bank; you must live in the EU and hold no existing BforBank current account",
+  "value": "Up to €330 (€80 cash + €250 e-gift card)",
+  "content": "BforBank, the French online bank, runs a welcome offer until 9 December 2026. First, once the BforZEN card is issued, make 15 payments with the physical or virtual card totalling at least €150 within 90 days and receive €80 in cash, paid within two months. Second, sign the free bank-switch mandate (mobilité bancaire) and move at least one Direct Debit or recurring transfer from your old bank so it actually lands on the BforBank account, which brings a €250 e-gift card issued by ISIFID (over 200 partner shops, value usable for six months, one code per shop, each code valid one month). Both stack for up to €330. The card is free for the first month and then €5 a month; account keeping and overseas card payments are free, with no income condition.",
+  "conditions": "Adults acting privately, living in the EU, without an existing BforBank current account; the €80 needs 15 card payments totalling €150 within 90 days; the €250 needs the switch mandate plus at least one real Direct Debit or transfer moved over; the €250 comes as an e-gift card, not cash; apply in the app.",
+  "steps": [
+   "Open the account in the BforBank app with an EU address and a passport or ID (about five minutes)",
+   "Activate BforZEN — the virtual card works at once, the physical card arrives in days",
+   "Make 15 card payments totalling at least €150 within 90 days",
+   "Request the mobilité bancaire service and move one Direct Debit or recurring transfer across",
+   "Look for the €80 and the ISIFID email with the €250 e-gift card within about two months"
+  ],
+  "risk": "The €250 is a gift card, not cash: it must be spent within six months, one code per shop and no refunds, so it is worth less than face value; the card costs €5 a month after the first month (€55 a year), so the €80 alone is thin; missing the 15 payments voids that part; a switch with no real Direct Debit does not qualify; no independent payout reports yet, so the official terms decide.",
+  "source": "BforBank's official BforZEN page and offer terms (read 2026-11-29: 12 Nov – 9 Dec 2026, 15 payments of €150 for €80, €250 e-gift card for the switch, first month free then €5 a month, EU residents only, payout within two months) + Top10Banques 2026-11-12 and Le Figaro 2026-11-14 reports + the Dealabs community post of 2026-11-28"
  }
 }
