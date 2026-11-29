@@ -1,9 +1,9 @@
 {
   "schema": 1,
-  "generated_at": "2026-11-28T15:15:00+08:00",
+  "generated_at": "2026-11-29T11:45:00+08:00",
   "_meta": {
     "title": "羊毛情报局采集源表（P0/P1/P2 分层调度）",
-    "basis": "Hark 第七轮合并定稿 + 第八轮充值平台整合（2026-11-21）：18 个数字充值/礼品卡平台合并为 4 个 search_group + 1 个 rss，二手 key 五家（Eneba/G2A/Kinguin/G2G/U7BUY）转 status=manual；第九轮（2026-11-21 深夜深挖 OTA / 航司 / 媒体联名）：新增 ota-airline-esim（P1）、airline-esim-partners（P2）、media-event-esim（P2）三个 search_group 与同名 term_sets；第十轮（2026-11-22）：新增 banknav（P1，list，海外银行卡/eSIM/券商导航），1point3acres 因 403 拦截与零产出降为 P2；第十一轮（2026-11-23）：Jun 拍板改为 24 小时整点每小时一轮、取消夜间休眠，分级周期改为 P0=1h / P1=3h / P2=24h（x-deals 起 P0 cadence 1h），每轮源位 12→30、P2 每轮保底 1→2；第十二轮（2026-11-26，Jun 指令）：接入 promodescuentos.com（P0 1h，RSS /rss/todas）与 Pepper 家族 hotukdeals / mydealz / dealabs / chollometro / pepper.pl / nl.pepper.com / preisjaeger.at 及 slickdeals（P1 3h，均实测 RSS 直连 200）；pepper.it 2025-08-14 停站、pelando.com.br 与 desidime.com 为 Cloudflare 403、redflagdeals.com 无可用 RSS，三者只走 web_search / 浏览器兜底；第十三轮（2026-11-27，Jun 指令）：接入 YouTube 频道 @ddktricks（channel_id UCwvqKV96OXClu581qZZ_0Uw，P1 3h，官方 videos.xml RSS 实测 200/15 条）——该频道以免费 eSIM 教程为主，视频只作线索，收录一律回溯品牌官网条款，排除 Telegram 转售与订阅陷阱。第十四轮（2026-11-27，Jun 指令）：接入萌社区 moe.one 福利版（forum-4，P2 24h，list，无 RSS，最新优先列表 forum-4-1.htm?digest=5）——近 30 天帖子以自建节点/长效接码/公益 AI 中转为主，只作线索，收录一律回溯官方源；第十五轮（2026-11-28，Jun 拍板 #21016）：接入 yeeach 每日分享（P0 1h，rss，/category/daily/feed/ 实测 200/15 条，WordPress 分类 feed）与 Agent.sb 羊毛论坛（P0 1h，list，Flarum JSON:API /api/discussions?sort=-createdAt 实测 200、首页亦已恢复 200，此前 500 为临时故障）——两站均为线索站，收录一律回溯品牌官网；agent.sb 帖内的裸卡号、拼车代充与 MITM 绕过资格一律不采。第十六轮（2026-11-28，Jun 拍板 #21895）：全站巡检降频省额度——每轮由「每小时一轮、每轮 30 个源位」改为「每 3 小时一轮（每天 8 轮）、每轮 25 个源位」，分级周期 P0 1h→3h / P1 3h→24h / P2 24h→168h，P2 每轮保底 2→1（每周 56 个 P2 源位），P2 调度上限 49→56；重核仍每轮 4 条。",
+    "basis": "Hark 第七轮合并定稿 + 第八轮充值平台整合（2026-11-21）：18 个数字充值/礼品卡平台合并为 4 个 search_group + 1 个 rss，二手 key 五家（Eneba/G2A/Kinguin/G2G/U7BUY）转 status=manual；第九轮（2026-11-21 深夜深挖 OTA / 航司 / 媒体联名）：新增 ota-airline-esim（P1）、airline-esim-partners（P2）、media-event-esim（P2）三个 search_group 与同名 term_sets；第十轮（2026-11-22）：新增 banknav（P1，list，海外银行卡/eSIM/券商导航），1point3acres 因 403 拦截与零产出降为 P2；第十一轮（2026-11-23）：Jun 拍板改为 24 小时整点每小时一轮、取消夜间休眠，分级周期改为 P0=1h / P1=3h / P2=24h（x-deals 起 P0 cadence 1h），每轮源位 12→30、P2 每轮保底 1→2；第十二轮（2026-11-26，Jun 指令）：接入 promodescuentos.com（P0 1h，RSS /rss/todas）与 Pepper 家族 hotukdeals / mydealz / dealabs / chollometro / pepper.pl / nl.pepper.com / preisjaeger.at 及 slickdeals（P1 3h，均实测 RSS 直连 200）；pepper.it 2025-08-14 停站、pelando.com.br 与 desidime.com 为 Cloudflare 403、redflagdeals.com 无可用 RSS，三者只走 web_search / 浏览器兜底；第十三轮（2026-11-27，Jun 指令）：接入 YouTube 频道 @ddktricks（channel_id UCwvqKV96OXClu581qZZ_0Uw，P1 3h，官方 videos.xml RSS 实测 200/15 条）——该频道以免费 eSIM 教程为主，视频只作线索，收录一律回溯品牌官网条款，排除 Telegram 转售与订阅陷阱。第十四轮（2026-11-27，Jun 指令）：接入萌社区 moe.one 福利版（forum-4，P2 24h，list，无 RSS，最新优先列表 forum-4-1.htm?digest=5）——近 30 天帖子以自建节点/长效接码/公益 AI 中转为主，只作线索，收录一律回溯官方源；第十五轮（2026-11-28，Jun 拍板 #21016）：接入 yeeach 每日分享（P0 1h，rss，/category/daily/feed/ 实测 200/15 条，WordPress 分类 feed）与 Agent.sb 羊毛论坛（P0 1h，list，Flarum JSON:API /api/discussions?sort=-createdAt 实测 200、首页亦已恢复 200，此前 500 为临时故障）——两站均为线索站，收录一律回溯品牌官网；agent.sb 帖内的裸卡号、拼车代充与 MITM 绕过资格一律不采。第十六轮（2026-11-28，Jun 拍板 #21895）：全站巡检降频省额度——每轮由「每小时一轮、每轮 30 个源位」改为「每 3 小时一轮（每天 8 轮）、每轮 25 个源位」，分级周期 P0 1h→3h / P1 3h→24h / P2 24h→168h，P2 每轮保底 2→1（每周 56 个 P2 源位），P2 调度上限 49→56；重核仍每轮 4 条。第十七轮（2026-11-29，Jun 拍板「书签论坛全设 P0 + 每轮上限提至 35」）：把书签里的中文论坛全部提到 P0——原 P1 的 linux-do / nodeseek / nodeloc / naixi / free8 / hostloc / 2libra / withgoddess 8 个升为 P0 3h；复活原 P2 暂停的 1024.day（改 Flarum JSON:API 直抓）与 sb.sb（改 rss.xml）；新接入恩山无线论坛（Discuz，RSS 关闭、改用极客软件版面列表）、吾爱破解（GBK RSS）、见山论坛（/rss/index.xml，/forum.php 被 Cloudflare 403）、MJJ 全球主机交流 mjj.sb（?sort=post）、烧饼社区 linux.sb（index.php?sort=post）、CrsKEY 論壇（免費資源 RSS）6 个；www.blog.do（纯博客导航）与 yunitalk.uk（英国留学生同城生活圈，正文为校园生活/二手闲置，且为 Supabase SPA 无直抓入口）排除。每轮源位 25→35，P0 共 24 个全进每轮，P1/P2 仍有槽位。",
     "cadence": {
       "rounds_per_day": 8,
       "round_times_local": [
@@ -18,19 +18,19 @@
       ],
       "timezone": "Asia/Shanghai",
       "sleep_window_local": "无（每 3 小时一轮，24 小时不停）",
-      "per_round_sources": 25,
+      "per_round_sources": 35,
       "per_round_recheck": 4,
       "p2_reserve_per_round": 1
     },
     "tier_policy": {
-      "P0": "每 3 小时都跑（cadence 3h，priority 3，≤8 个）：投稿队列、X 检索、可直抓的 TG 优惠频道、HN/Show HN、GitHub Trending",
-      "P1": "每天轮换 1 次（cadence 24h，priority 2，≤120 个）：核心论坛、海外羊毛站、Reddit、AI 首发榜，以及 3 个 search_group 充值源 topup-telecom / topup-game / topup-giftcard",
+      "P0": "每 3 小时都跑（cadence 3h，priority 3，共 24 个）：投稿队列、X 检索、可直抓的 TG 优惠频道、HN/Show HN、GitHub Trending、书签里的中文论坛（主机/VPS/软件/免费资源/羊毛）",
+      "P1": "每天轮换 1 次（cadence 24h，priority 2，≤120 个，现 36 个）：核心论坛、海外羊毛站、Reddit、AI 首发榜，以及 3 个 search_group 充值源 topup-telecom / topup-game / topup-giftcard",
       "P2": "每周轮换 1 次（cadence 168h，priority 1）：其余外语社区、小众博客、长尾平台（含 topup-longtail 与 coinsbee-blog），总数 ≤56",
       "priority": "priority 由 tier 推导（P0=3 / P1=2 / P2=1），不单独存；本表不存主观可信度评语，也不存 data_quality",
       "categories": "表示该源最强的情报主题，仅用于关键词组匹配；所有源仍按全品类原则抓取，不把站点窄化成单一分类",
       "entry_type": "rss > md > list > search：有 feed 用 feed，Discourse 用 /latest.md，无入口才走站内关键词检索"
     },
-    "selection": "先取全部到期 P0，再按逾期倍数取 P1，最后取 P2；每轮（3 小时）最多 25 个源，P2 每轮保底 1 个，避免长尾饥饿",
+    "selection": "先取全部到期 P0（24 个，全会进每轮），再按逾期倍数取 P1，最后取 P2；每轮（3 小时）最多 35 个源，P2 每轮保底 1 个，避免长尾饥饿",
     "keyword_rotation": {
       "rule": "本轮组号 g = round_index % 6，6 组依次为 境外金融 → 数字居民 → 通信资源 → AI 与软件 → 云计算 → 返利羊毛；每个 search 源只用 1 组、最多 3 个词并用 OR 连接，源分类与当前组不匹配时顺延到下一个匹配的组",
       "p0_exception": "P0 里的 X 公开检索仍需关键词（其余 P0 都是直抓入口，不用关键词）",
@@ -38,25 +38,25 @@
       "term_sets": "search_group 充值源不用 6 组轮转词，改读 term_sets.topup 的 T0/T1（按一年第几天 mod 2 轮换），零结果后下次走 fallback；原 commerce_keywords 12 词已并入 T0/T1 与上述英文切片（promo code / limited time offer 质量差未落位，按 Hark Q3 弃用）"
     },
     "capacity": {
-      "slots_per_day": 200,
-      "P0_slots_per_day": 64,
-      "P1_slots_per_day": 128,
+      "slots_per_day": 280,
+      "P0_slots_per_day": 192,
+      "P1_slots_per_day": 80,
       "P2_slots_per_day": 8,
-      "note": "每轮 25 个源位 × 8 轮（每 3 小时一轮）；P0 8 个×8=64，P1 44 个每日需求 44，P2 45 个每日需求约 6.4（每周 45 个 ÷ 8 轮/天），合计约 114 个，在 200 源位容量内"
+      "note": "每轮 35 个源位 × 8 轮（每 3 小时一轮）= 每日 280；P0 24 个 ×8=192，P1 剩 10 个/轮 ×8=80 个源位（现有 P1 36 个 → 约 3.6 轮 / 10.8h 轮完一遍），P2 每轮 1 个 = 8（现有 45 个 → 约 45 轮 / 5.6 天轮完）"
     },
     "writeback": "plan_round.py --mark-done / --mark-hit / --mark-zero 回写 last_crawled_at、last_hit_at 与 zero_streak；P0 14 天无产出→P1、P1 30 天→P2、P2 90 天→paused（manual 源不参与；升级只能人工）",
     "paused_policy": "paused_sources 不进调度、不占 P2 配额；恢复用 plan_round.py 的 --activate 或人工移回 sources",
     "counts": {
-      "scheduled": 97,
-      "P0": 8,
-      "P1": 44,
+      "scheduled": 110,
+      "P0": 24,
+      "P1": 36,
       "P2": 45,
       "manual": 5,
-      "paused": 12
+      "paused": 10
     },
     "search_group": "entries[].kind=search_group：domains 最多 4 个，整组每轮只发 1 条 `(site:a OR site:b …) (词集)` 查询；after_date = last_crawled_at − 1 天（首抓取今天 − 30 天）；blocked 域名只核验不抓取（优先合作方/发行方官方页，否则每天最多 1 次浏览器开 verify_urls）；「这组有产出」= 至少 1 条结果 URL 落在组内域名、其 url 与 dedup_key 都不在 deals/candidates，且按 Q4(e) 写成候选/条目，满足才 --mark-hit；discovered_from 写 `<组id>:<域名>`；零结果用 --mark-zero，下次自动改用 fallback 词集",
     "manual_policy": "status=manual 的源留在表内注明手动，但不进调度、不占 P1/P2 源位、不参与降频，只在线索出现时人工核",
-    "updated_at": "2026-11-28T20:05:00+08:00"
+    "updated_at": "2026-11-29T11:45:00+08:00"
   },
   "keyword_groups": [
     {
@@ -435,9 +435,9 @@
       "id": "nodeseek",
       "name": "NodeSeek",
       "url": "https://www.nodeseek.com/",
-      "tier": "P1",
+      "tier": "P0",
       "entry_type": "search",
-      "cadence_h": 24,
+      "cadence_h": 3,
       "categories": [
         "cloud",
         "software",
@@ -457,9 +457,9 @@
       "id": "nodeloc",
       "name": "NodeLoc",
       "url": "https://www.nodeloc.com/",
-      "tier": "P1",
+      "tier": "P0",
       "entry_type": "md",
-      "cadence_h": 24,
+      "cadence_h": 3,
       "categories": [
         "cloud",
         "software"
@@ -476,9 +476,9 @@
       "id": "hostloc",
       "name": "全球主机论坛 HostLoc",
       "url": "https://www.hostloc.com/forum.php",
-      "tier": "P1",
+      "tier": "P0",
       "entry_type": "list",
-      "cadence_h": 24,
+      "cadence_h": 3,
       "categories": [
         "cloud"
       ],
@@ -493,9 +493,9 @@
       "id": "linux-do",
       "name": "Linux.do",
       "url": "https://linux.do/c/welfare/36.json",
-      "tier": "P1",
+      "tier": "P0",
       "entry_type": "list",
-      "cadence_h": 24,
+      "cadence_h": 3,
       "categories": [
         "ai",
         "cloud",
@@ -618,9 +618,9 @@
       "id": "naixi",
       "name": "奶昔论坛",
       "url": "https://www.naixi.net/",
-      "tier": "P1",
+      "tier": "P0",
       "entry_type": "search",
-      "cadence_h": 24,
+      "cadence_h": 3,
       "categories": [
         "cloud",
         "ai"
@@ -640,9 +640,9 @@
       "id": "2libra",
       "name": "2Libra",
       "url": "https://2libra.com/",
-      "tier": "P1",
+      "tier": "P0",
       "entry_type": "search",
-      "cadence_h": 24,
+      "cadence_h": 3,
       "categories": [
         "bank",
         "esim",
@@ -663,9 +663,9 @@
       "id": "free8",
       "name": "免费吧",
       "url": "https://www.free8.net/",
-      "tier": "P1",
+      "tier": "P0",
       "entry_type": "search",
-      "cadence_h": 24,
+      "cadence_h": 3,
       "categories": [
         "cloud",
         "software"
@@ -775,9 +775,9 @@
       "id": "withgoddess",
       "name": "WithGoddess",
       "url": "https://www.withgoddess.com/",
-      "tier": "P1",
+      "tier": "P0",
       "entry_type": "search",
-      "cadence_h": 24,
+      "cadence_h": 3,
       "categories": [
         "bank",
         "crypto"
@@ -2267,53 +2267,158 @@
       "zero_streak": 0,
       "note": "Xiuno 版式中文社区「萌社区」福利版（资源活动分享，174 主题 / 9 页）。无 RSS（/rss.php 404，forum-4.htm?rss 直接返回同一 HTML），按发布时间倒序的列表入口为 forum-4-1.htm?digest=5（每页 20 条，按 tid 倒序）；默认 forum-4.htm 按最后回复排序。列表里的时间只写相对值（7天前/1月前）且 <time> 无 datetime，精确到分的发布时间要从帖子页 <time datetime> 的 Unix 秒换算（北京时间）。裸 UA 直连会返回 Cloudflare 522，须带浏览器 UA 才 200。版内约九成为个人自建代理节点、机场/公益 AI 中转站、长效接码与音乐分享，且部分帖子需登录或回复后才可见；这些一律只作线索，收录必须回溯品牌官网或活动方页面核验，不得照搬论坛转述；会员专属发号（如萌社区免费域名专区，仅限社区成员）与已停发/已炸号帖子不收。",
       "last_crawled_at": "2026-11-27T12:20:03Z"
-    }
-  ],
-  "paused_sources": [
+    },
     {
       "id": "1024-day",
-      "name": "1024.day",
+      "name": "1024.day 社区（Linux / 主机 / VPS）",
       "url": "https://1024.day/",
-      "tier_before_pause": "P2",
-      "entry_type": "search",
-      "cadence_h": 168,
+      "entry_type": "list",
+      "cadence_h": 3,
       "categories": [
+        "cloud",
         "software",
         "ai"
       ],
       "lang": "zh",
-      "status": "paused",
+      "status": "active",
       "added_at": "2026-11-21T10:30:00Z",
       "last_crawled_at": "2026-11-16T10:30:00Z",
       "last_hit_at": "2026-11-13T10:30:00Z",
-      "paused_at": "2026-11-21T04:30:00Z",
-      "paused_reason": "P2 配额已满；小众娱乐站，优惠产出低",
-      "search_domains": [
-        "1024.day"
-      ]
+      "tier": "P0",
+      "zero_streak": 0,
+      "entry_url": "https://1024.day/api/discussions?sort=-createdAt&page%5Blimit%5D=20",
+      "note": "Flarum 论坛（Linux / Code / VPS / 主机买卖），2026-11-29 复测：JSON:API /api/discussions?sort=-createdAt&page%5Blimit%5D=20 直连 200、application/vnd.api+json、20 条、约 0.5s，无需 UA 也可；robots 全站 Allow。此前以 search 型暂停在 P2 配额外，现按 Jun 指令改为 P0 直抓。发帖量低（约每周 2–3 帖），近 20 帖多为 RackNerd / DMIT / BWG 黑五补货、V.PS、VirNAT 等主机交易与跨境网络话题。帖内转让与合租只作线索，收录一律回溯品牌官网；站内邀请码与账号出售不采。"
     },
     {
       "id": "sb-sb",
-      "name": "SB.SB",
+      "name": "烧饼论坛 SB.SB（AI / 域名 / 主机）",
       "url": "https://sb.sb/",
-      "tier_before_pause": "P2",
-      "entry_type": "search",
-      "cadence_h": 168,
+      "entry_type": "rss",
+      "cadence_h": 3,
       "categories": [
+        "ai",
         "cloud",
-        "ai"
+        "software"
       ],
       "lang": "zh",
-      "status": "paused",
+      "status": "active",
       "added_at": "2026-11-21T10:30:00Z",
       "last_crawled_at": "2026-11-17T10:30:00Z",
       "last_hit_at": "2026-11-14T10:30:00Z",
-      "paused_at": "2026-11-21T04:30:00Z",
-      "paused_reason": "P2 配额已满；小众社区，与 1a2x 内容高度重叠",
-      "search_domains": [
-        "sb.sb"
-      ]
+      "tier": "P0",
+      "zero_streak": 0,
+      "entry_url": "https://sb.sb/rss.xml",
+      "note": "烧饼论坛 RSS：rss.xml 与 atom.xml 均 200（2026-11-29 实测，rss 50 条 / 21KB，atom 26KB），无需登录；robots 对 * 与各 AI 爬虫均为 Allow，仅 Disallow /search、/deals、/login 等账号与检索页，故走 rss.xml 不走站内搜索。feed 是全站新帖流水，闲聊占比高（签到、天气、吃啥），有价值的线索如 serv00 VPN 解封教程、DeepSeek 额度灰度、公益 AI 站与优惠码；仅作线索，收录回溯品牌官网。站内声明禁止 AI 代写回复，只读不回复、不注册发言。"
     },
+    {
+      "id": "right-cn",
+      "name": "恩山无线论坛（极客软件 / 捡漏版）",
+      "url": "https://www.right.com.cn/forum/",
+      "tier": "P0",
+      "entry_type": "list",
+      "cadence_h": 3,
+      "categories": [
+        "software",
+        "cloud"
+      ],
+      "lang": "zh",
+      "status": "active",
+      "added_at": "2026-11-29T03:45:00Z",
+      "entry_url": "https://www.right.com.cn/forum/forum-94-1.html",
+      "zero_streak": 0,
+      "note": "Discuz! X3.5 无线/路由与数码论坛，2026-11-29 实测：首页 302→/forum/ 200、约 7s（国内站偏慢）。站内 RSS 已关闭（forum.php?mod=rss 返回自建「无线信号丢失」错误页，rss.php 404），robots 又禁 mod=guide（最新发表）与 forumdisplay 带 page=/filter=，故改用版面第一页 forum-94-1.html＝「全平台极客软件、App 黑科技与应用工具倾倒区」，带不带 UA 都 200、约 76KB（实测 2026-11-29 两次）、标题＋最后回复时间齐全；次级入口 forum-321-1.html（小黄鱼/拼夕夕/转转捡漏、踩坑）按需人工补看。主贴如洛雪音乐助手、PDF24、Seal 视频下载器等绿色版只作线索：站内多为转载/破解版，收录必须回溯开发者官网或品牌官方页，破解与激活工具不采。"
+    },
+    {
+      "id": "52pojie",
+      "name": "吾爱破解 52pojie",
+      "url": "https://www.52pojie.cn/",
+      "tier": "P0",
+      "entry_type": "rss",
+      "cadence_h": 3,
+      "categories": [
+        "software"
+      ],
+      "lang": "zh",
+      "status": "active",
+      "added_at": "2026-11-29T03:45:00Z",
+      "entry_url": "https://www.52pojie.cn/forum.php?mod=rss",
+      "zero_streak": 0,
+      "note": "Discuz! 软件资源与技术论坛（我爱破解），2026-11-29 实测 forum.php?mod=rss 直连 200、text/xml、8.5KB、20 条最新主题、约 2s；注意 feed 为 GBK 编码，解析需按 gbk 解码。robots 未禁 mod=rss（只禁 search.php / member.php / api 等），可自动抓。近 20 条多为绿色便携软件（X.SuperResolution、Reduce Memory、APK INFO VIEWER 等）、原创小工具与「求资源」帖——只作线索：免费/开源工具回溯作者仓库或官网核验，破解、注册机、付费资源搬运一律不采，也不转载站内附件。"
+    },
+    {
+      "id": "jianshan",
+      "name": "见山论坛（建站 / 资源 / 羊毛福利）",
+      "url": "https://www.jianshan.net/",
+      "tier": "P0",
+      "entry_type": "rss",
+      "cadence_h": 3,
+      "categories": [
+        "cloud",
+        "software"
+      ],
+      "lang": "zh",
+      "status": "active",
+      "added_at": "2026-11-29T03:45:00Z",
+      "entry_url": "https://www.jianshan.net/rss/index.xml",
+      "zero_streak": 0,
+      "note": "LiteBBS 版式综合社区（建站技术、域名、主机服务器、资源分享、羊毛福利），2026-11-29 实测：/rss/index.xml 带浏览器 UA 200、text/xml、13.6KB（裸 UA 403，须带 UA 抓）、23 条（前 3 条是 2025 年置顶的新人报道/版规/禁政治帖，需按 pubDate 过滤）；首页与 /?mod=guide&view=newthread 也 200，但 /forum.php 路径被 Cloudflare 拦成 403 challenge，故走 /rss/index.xml。另有板块级 feed（forum-1.xml 等）与 sitemap.xml。站内以域名/建站/主机话题为主，「本周随机红包」「黑色星期五」等福利帖只作线索，收录回溯品牌官网。"
+    },
+    {
+      "id": "mjj-sb",
+      "name": "MJJ 全球主机交流（mjj.sb）",
+      "url": "https://mjj.sb/",
+      "tier": "P0",
+      "entry_type": "list",
+      "cadence_h": 3,
+      "categories": [
+        "cloud"
+      ],
+      "lang": "zh",
+      "status": "active",
+      "added_at": "2026-11-29T03:45:00Z",
+      "entry_url": "https://mjj.sb/?sort=post",
+      "zero_streak": 0,
+      "note": "自研版式的中文主机/VPS 交流论坛（VPS 实测、CN2/9929 线路、IDC 甄别），2026-11-29 实测：无 RSS（rss.xml / atom.xml / api 全 404），robots 为 Disallow: 空（全允许）；列表入口 /?sort=post＝新帖子 200、约 62KB、首屏 30+ 主题并带「x 分钟前」相对时间；/?sort=comment＝新评论（默认首页）。首屏即见 Almond eSIM 免费 1GB、免费 eSIM 1GB/7天 74 国、搬瓦工 45 刀/年 等羊毛帖，但约七成是站群/物理机/印度 VPS 广告帖。广告与转让只作线索，收录必回溯商家官方页，站内推广码与代理转售不采。"
+    },
+    {
+      "id": "linux-sb",
+      "name": "烧饼社区 linux.sb（AI 社区）",
+      "url": "https://linux.sb/",
+      "tier": "P0",
+      "entry_type": "list",
+      "cadence_h": 3,
+      "categories": [
+        "ai",
+        "software",
+        "cloud"
+      ],
+      "lang": "zh",
+      "status": "active",
+      "added_at": "2026-11-29T03:45:00Z",
+      "entry_url": "https://linux.sb/index.php?sort=post",
+      "zero_streak": 0,
+      "note": "烧饼社区 LINUX.SB（AI 技术交流为主，兼主机与资源），与 sb.sb 同族但独立站点。2026-11-29 实测：无 RSS（rss.xml/atom.xml/api 404）；列表入口 /index.php?sort=post＝新帖子带浏览器 UA 200、约 164KB（裸 UA 403）、50+ 主题带相对时间（注：首页首屏混有置顶老帖，按时间过滤）；另有 sort=comment / lucky / card / red_packet。robots 声明 Content-Signal: search=yes,ai-train=no,use=reference 并屏蔽 ClaudeBot/GPTBot 等训练爬虫——本站按「reference（检索引用）」用途只读、不训练、不转载大段原文，符合其声明。站内高频为公益 AI 中转站、免费 KEY、学生优惠（Gemini 学生优惠、MLH 免费 Cursor Pro）、积分抽奖；只作线索，收录一律回溯品牌官网，公益站与共享 KEY 不收录。"
+    },
+    {
+      "id": "crskey",
+      "name": "CrsKEY 論壇（免費資源聚集地）",
+      "url": "https://bbs.crskey.com/",
+      "tier": "P0",
+      "entry_type": "rss",
+      "cadence_h": 3,
+      "categories": [
+        "software",
+        "cloud"
+      ],
+      "lang": "zh",
+      "status": "active",
+      "added_at": "2026-11-29T03:45:00Z",
+      "entry_url": "https://bbs.crskey.com/forum.php?mod=rss",
+      "zero_streak": 0,
+      "note": "繁体中文「免費資源聚集地」（Discuz!），收录免费主机/邮箱/域名/云存储/在线服务。2026-11-29 实测：首页为静态入口页（3KB），forum.php?mod=rss 直连 200、text/xml、20 条、UTF-8，title＋description＋pubDate 齐全、约 1.2s；robots 声明 Content-Signal: search=yes,ai-train=no,use=reference 并屏蔽 ClaudeBot 等训练爬虫，本站按只读引用使用、不训练不转载。近 20 帖如 Emayler 免费自定义域名邮箱、20Dragons 免费二级域名、LXI.DE 免费虚拟主机、CloudGate 100GB 云存储——与本站「免费资源」定位高度契合，但风格偏「免费即收录」：收录仍需逐条核官方条款（额度、期限、是否要域名/绑卡），免费空间与免费域名类条目按既有门槛判是否入库。"
+    }
+  ],
+  "paused_sources": [
     {
       "id": "mymuwu",
       "name": "MyMuwu",

@@ -16,8 +16,9 @@
 
 规则来自 Hark 第七轮合并定稿 + 第八轮充值平台整合（2026-11-21）；周期按 Jun 2026-11-28 拍板（#21895）调整：
   · 每 3 小时一轮，北京时间 00:00 / 03:00 / 06:00 / 09:00 / 12:00 / 15:00 / 18:00 / 21:00（每天 8 轮，无夜间休眠）
-  · 分级周期 P0 3h / P1 24h / P2 168h：每轮 25 个到期源 + 4 条待重核老条目
-  · 选源顺序：全部到期 P0 → P1（按逾期倍数）→ P2；P2 每轮保底 1 个，保证每周 45 个 P2 轮完一遍
+  · 分级周期 P0 3h / P1 24h / P2 168h：每轮 35 个到期源 + 4 条待重核老条目
+    （2026-11-29 Jun 拍板：书签论坛全设 P0，源位 25→35；P0 共 24 个全部进每轮）
+  · 选源顺序：全部到期 P0 → P1（按逾期倍数）→ P2；P2 每轮保底 1 个，保证每周 P2 轮完一遍
     （8 轮/天 × 7 天 = 56 个 P2 源位）
   · 关键词 6 组按 round_index % 6 轮转，只用于 search 类入口，P0 不用关键词
   · 6 组里 通信资源 / AI 与软件 / 返利羊毛 带英文切片（append_en），只给 lang != zh 的源用，
@@ -51,11 +52,11 @@ UTC = timezone.utc
 # 每轮固定时刻（北京时间）：2026-11-28 起每 3 小时一轮（每天 8 轮），无夜间休眠
 ROUND_TIMES = [(h, 0) for h in range(0, 24, 3)]
 ROUNDS_PER_DAY = len(ROUND_TIMES)
-PER_ROUND_SOURCES = 25            # 每轮最多 25 个到期源（P0 3h / P1 24h / P2 168h 的到期量约 15，留余量）
+PER_ROUND_SOURCES = 35            # 每轮最多 35 个到期源（P0 24 个 3h 到期全排上，余 11 个给 P1/P2）
 PER_ROUND_RECHECK = 4
 P2_RESERVE_PER_ROUND = 1          # P2 每轮保底 1 个 → 每日 8 个、每周 56 个 P2 源位
 P2_ACTIVE_CAP = 56                # 全库调度中的 P2 上限（= 每周 56 个 P2 源位，避免积压）
-P1_ACTIVE_CAP = 120               # P1 上限：每轮 25 源位 × 8 轮 = 每日 200 源位，扣掉 P0/P2 后余 128 个 P1 源位
+P1_ACTIVE_CAP = 120               # P1 上限：每轮 35 源位 × 8 轮 = 每日 280 源位，扣掉 P0/P2 后余 80 个 P1 源位
 FIRST_LOOKBACK_DAYS = 30          # search_group 首抓回看 30 天
 GROUP_TERMS_MAX = 3               # 轮转组每次查询最多 3 个词
 
@@ -1012,6 +1013,8 @@ def cmd_status(doc: dict, now: datetime) -> int:
     print(f"  暂停留档：{len(doc.get('paused_sources', []))} 个")
     print(f"  每日源位 {PER_ROUND_SOURCES * ROUNDS_PER_DAY} = P0 {p0 * ROUNDS_PER_DAY} + P1 {p1_slots} + P2 {P2_RESERVE_PER_ROUND * ROUNDS_PER_DAY}"
           f"；P1 现有 {p1} 个（上限 {P1_ACTIVE_CAP}）→ 实际轮询周期约 {p1 / max(1, p1_slots) * 24:.1f}h")
+    print(f"  P0 每轮全排：{p0} 个 × {ROUNDS_PER_DAY} 轮 = 每日 {p0 * ROUNDS_PER_DAY} 个源位"
+          f"（每轮余 {PER_ROUND_SOURCES - p0 - P2_RESERVE_PER_ROUND} 个给 P1）")
     print(f"  P2 上限 {P2_ACTIVE_CAP}，当前 {sum(1 for s in active if s['tier'] == 'P2')}")
     return 0
 
@@ -1063,7 +1066,7 @@ def main(argv=None) -> int:
               f"（P0 {tiers['P0']} / P1 {tiers['P1']} / P2 {tiers['P2']}，P2 上限 {P2_ACTIVE_CAP}），"
               f"手动不调度 {manual} 个，暂停留档 {len(doc.get('paused_sources', []))} 个")
         if tiers["P1"] > P1_ACTIVE_CAP:
-            print(f"  提醒：P1 现有 {tiers['P1']} 个 > 上限 {P1_ACTIVE_CAP}，每轮 25 个源位时轮不到 24h；"
+            print(f"  提醒：P1 现有 {tiers['P1']} 个 > 上限 {P1_ACTIVE_CAP}，每轮 35 个源位时轮不到 24h；"
                   "把 last_hit 最旧的降到 P2 或移入 paused_sources")
         return 0
 
