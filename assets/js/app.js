@@ -460,9 +460,14 @@
   }
 
   /* 切到第 idx 页：只改「哪一页可见」，不碰任何滚动位置。
-     非当前页仍留在布局里占位（visibility: hidden，不绘制、不吃点击），
-     所以分区高度恒等于最高的一页——切页时翻页条与下一个分区都不会跳动。 */
-  function showPage(m, idx) {
+     非当前页仍留在布局里占位（opacity: 0，不绘制、不吃点击），
+     所以分区高度恒等于最高的一页——切页时翻页条与下一个分区都不会跳动。
+
+     dir（可选）给实时切页传方向：+1 = 下一页 / 左滑，-1 = 上一页 / 右滑。
+     有方向时两页交叉过渡：进来的那页从 ±24px 滑到 0 并淡入，出去的那页朝反方向
+     滑走并淡出（都在 style.css 的 .page 里，只有 transform / opacity）。
+     首帧、跳转卡落地、系统开了减少动态效果时不传方向，行为与以前一致。 */
+  function showPage(m, idx, dir) {
     if (!m.bar && !m.track) return;
     var pages = m.track ? $$(".page", m.track) : [];
     if (!pages.length) {
@@ -470,10 +475,33 @@
       return;
     }
     idx = Math.min(Math.max(idx || 0, 0), pages.length - 1);
+    /* 现在露着的是哪一页：按 is-off 反查，不依赖 m._idx（筛选 / 重排会重新分页）。 */
+    var cur = -1;
+    pages.forEach(function (p, i) { if (!p.classList.contains("is-off")) cur = i; });
+    var animate = !!dir && cur >= 0 && cur !== idx && !mqReduce.matches;
     m._idx = idx;
     pages.forEach(function (p, i) {
       var off = i !== idx;
-      p.classList.toggle("is-off", off);
+      var fromRight = dir > 0;
+      if (animate && i === idx) {
+        /* 进来的这一页：先把起点（±24px、透明）落定 —— 临时关掉过渡、读一次
+           offsetWidth —— 再撤掉 is-off，浏览器才会从起点滑进来。
+           不这么做的话，同一次样式计算里它会被当成从「上一次停留的位置」开始，
+           方向就会错（比如从右边进来却从左边起手）。 */
+        p.classList.add("no-anim");
+        p.classList.remove("is-from-left", "is-from-right");
+        p.classList.add(fromRight ? "is-from-right" : "is-from-left");
+        void p.offsetWidth;
+        p.classList.remove("no-anim");
+        p.classList.remove("is-off");
+      } else {
+        if (animate && i === cur) {
+          /* 出去的这一页：标上反方向，跟着 is-off 一起滑走、淡出。 */
+          p.classList.remove("is-from-left", "is-from-right");
+          p.classList.add(fromRight ? "is-from-left" : "is-from-right");
+        }
+        p.classList.toggle("is-off", off);
+      }
       /* 藏起来的那几页不该被读屏念到，也不该被 Tab 键走进去 */
       if (off) {
         p.setAttribute("aria-hidden", "true");
@@ -494,7 +522,7 @@
     var cur = m._idx || 0;
     var next = Math.min(Math.max(cur + dir, 0), pages.length - 1);
     if (next === cur) return false;
-    showPage(m, next);
+    showPage(m, next, dir);
     return true;
   }
 

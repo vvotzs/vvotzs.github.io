@@ -1244,7 +1244,16 @@ html.js .module:not(.hot-strip) .track{
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: 0;
-  overflow: visible;
+  /* 切页动画（2026-11-29）：要滑的那 24px 只许画、不许把文档撑宽。
+     overflow-x: clip 不是滚动容器（不能滚、也不产生滚动条，和 11-28 撤掉的
+     overflow-x: auto 完全不是一回事）；纵向仍 visible，展开卡照常往外长。
+     裁切边用 overflow-clip-margin 往外放 6px，落在卡片外沿之外：卡片阴影、
+     跳转高亮圈（4px）都不会被切。不用「内边距 + 负外边距」换那 6px——
+     那会改盒子宽度，app.js 给 <html> 加 .js 的那一帧轨道会从 1002 变 1014，
+     1280 实测多出一次 0.0017 的 CLS。 */
+  overflow-x: clip;
+  overflow-y: visible;
+  overflow-clip-margin: 6px;
 }
 html.js .page{
   grid-area: 1 / 1;
@@ -1255,10 +1264,38 @@ html.js .page{
   grid-template-columns: repeat(2, minmax(0, 1fr));
   align-content: start;
   gap: 12px;
+  /* 切页过渡：方向感知的「左右滑入 + 淡入」，只碰 transform / opacity ——
+     这两样交给合成器做，PageSpeed 的 non-composited-animations 只认它们。
+       · 进来的那一页：从 +24px（下一页 / 左滑）或 -24px（上一页 / 右滑）滑到 0，
+         透明度 0 → 1，260ms 缓出；
+       · 出去的那一页：朝反方向滑 24px 并淡出（220ms），两页交叉淡出，
+         中间不会闪出一块空白。
+     is-off 不再用 visibility: hidden：visibility 的过渡会被记成一次非合成动画，
+     而且它一盖上去，出去的那一页就没法淡出了。改成 opacity: 0 + pointer-events: none，
+     只影响绘制、不影响布局（分区高度仍等于最高的一页）。可见与否完全由 is-off 这一个类
+     决定，没有任何定时器参与，所以连点 / 连滑也不会把某一页卡在隐形状态。
+     读屏与 Tab 仍由 app.js 挂的 aria-hidden / inert 拦住。
+     当前页不写 transform（保持 none 而不是 translateX(0)）：一旦挂上 transform，
+     整页卡片会进独立渲染层、桌面 1x 屏的文字次像素抗锯齿被换成灰度，跟改动前
+     逐像素比对会差一两级灰。none ↔ translateX() 之间照样能过渡。 */
+  transition: transform .26s cubic-bezier(.22,.61,.36,1), opacity .22s ease-out;
 }
 html.js .page.is-off{
-  visibility: hidden;
+  opacity: 0;
+  transform: translateX(24px);
   pointer-events: none;
+}
+/* 「从左边进来」的那一页（上一页 / 右滑）停在 -24px；出去的那一页也复用这两个方向类，
+   朝进来那一页的反方向滑走。 */
+html.js .page.is-off.is-from-left{ transform: translateX(-24px); }
+html.js .page.is-off.is-from-right{ transform: translateX(24px); }
+/* app.js 开始过渡前，先把进来的那一页摆到 ±24px 的起点：临时关掉过渡、读一次
+   offsetWidth 让这个起点落进计算样式，再撤掉这个类。不留任何残留状态。 */
+html.js .page.no-anim{ transition: none; }
+/* 系统开了「减少动态效果」：直接换页，不滑也不淡。 */
+@media (prefers-reduced-motion: reduce){
+  html.js .page,
+  html.js .page.is-off{ transition: none; }
 }
 html.js .pager-bar{ display: flex; }
 /* 还没排出来的分区（app.js 只先排一屏多，其余滚到附近再排）：翻页条先藏起来、
