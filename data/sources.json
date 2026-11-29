@@ -349,7 +349,7 @@
       "entry_url": "https://yeeach.com/category/daily/feed/",
       "zero_streak": 0,
       "note": "WordPress 分类 feed 直连 200（2026-11-28 实测两次，无 Cloudflare），15 条/次，北京时间每天约 05:00 发一篇「要福利每日分享」。feed 的 description 只有开头摘要，正文要读文章页（/?p=<id> 会 301 到 /<id>/<slug>/）。日报主体是开源软件 / AI 工具，优惠部分常引自乐无限 lewuxian.com 频道，这类条目多半已被其他源收过，收录一律回溯品牌官网。2026-11-28 首读最近 6 篇（11-23~11-28）无新增：PrivJet 1GB eSIM、Kiro 1 万积分、AWS Quick 30 天、IPv64 免费 DynDNS、URnetwork 住宅出口均已收录；11-28 篇里还盘点了本站 vvotzs.github.io。",
-      "last_crawled_at": "2026-11-29T07:16:43Z",
+      "last_crawled_at": "2026-11-29T22:17:48Z",
       "last_hit_at": "2026-11-29T07:16:43Z"
     },
     {
@@ -524,7 +524,7 @@
       "lang": "zh",
       "status": "active",
       "added_at": "2026-11-21T10:30:00Z",
-      "last_crawled_at": "2026-11-28T11:31:58Z",
+      "last_crawled_at": "2026-11-29T22:17:48Z",
       "last_hit_at": "2026-11-26T10:30:23Z",
       "entry_url": "https://www.v2ex.com/index.xml",
       "zero_streak": 0
@@ -696,9 +696,10 @@
       "lang": "zh",
       "status": "active",
       "added_at": "2026-11-21T10:30:00Z",
-      "last_crawled_at": "2026-11-28T17:59:55Z",
+      "last_crawled_at": "2026-11-29T22:17:48Z",
       "last_hit_at": "2026-11-16T17:30:00Z",
-      "entry_url": "https://tg.okhk.net/rss.json"
+      "entry_url": "https://tg.okhk.net/rss.json",
+      "zero_streak": 0
     },
     {
       "id": "ozbargain",
@@ -715,7 +716,7 @@
       "lang": "en",
       "status": "active",
       "added_at": "2026-11-21T10:30:00Z",
-      "last_crawled_at": "2026-11-28T17:59:55Z",
+      "last_crawled_at": "2026-11-29T22:17:48Z",
       "last_hit_at": "2026-11-26T14:45:14Z",
       "entry_url": "https://www.ozbargain.com.au/feed",
       "zero_streak": 0
@@ -734,7 +735,7 @@
       "lang": "en",
       "status": "active",
       "added_at": "2026-11-21T10:30:00Z",
-      "last_crawled_at": "2026-11-28T17:59:55Z",
+      "last_crawled_at": "2026-11-29T22:17:48Z",
       "last_hit_at": "2026-11-26T12:14:58Z",
       "entry_url": "https://www.cheapies.nz/feed",
       "zero_streak": 0
@@ -752,7 +753,7 @@
       "lang": "en",
       "status": "active",
       "added_at": "2026-11-21T10:30:00Z",
-      "last_crawled_at": "2026-11-28T11:31:58Z",
+      "last_crawled_at": "2026-11-29T22:17:48Z",
       "last_hit_at": "2026-11-26T12:14:58Z",
       "zero_streak": 0
     },
@@ -769,8 +770,9 @@
       "lang": "en",
       "status": "active",
       "added_at": "2026-11-21T10:30:00Z",
-      "last_crawled_at": "2026-11-28T11:31:58Z",
-      "last_hit_at": "2026-11-15T21:30:00Z"
+      "last_crawled_at": "2026-11-29T22:17:48Z",
+      "last_hit_at": "2026-11-15T21:30:00Z",
+      "zero_streak": 0
     },
     {
       "id": "withgoddess",
@@ -807,7 +809,7 @@
       "lang": "en",
       "status": "active",
       "added_at": "2026-11-21T10:30:00Z",
-      "last_crawled_at": "2026-11-28T17:59:55Z",
+      "last_crawled_at": "2026-11-29T22:17:48Z",
       "last_hit_at": "2026-11-26T13:30:12Z",
       "entry_url": "https://www.usdailyrewards.com/feed",
       "zero_streak": 0
@@ -2014,7 +2016,8 @@
       "entry_url": "https://www.hotukdeals.com/rss/new",
       "zero_streak": 0,
       "note": "Pepper 家族英国站；/rss/new 直连 200、30 条/次，另有 /rss/hot 热榜 feed",
-      "last_crawled_at": "2026-11-28T17:59:55Z"
+      "last_crawled_at": "2026-11-29T22:17:48Z",
+      "last_hit_at": null
     },
     {
       "id": "mydealz",
@@ -2034,7 +2037,8 @@
       "entry_url": "https://www.mydealz.de/rss/alles",
       "zero_streak": 0,
       "note": "Pepper 家族德国站；/rss/alles 直连 200、30 条/次；/rss/gruppe/<slug> 分组 feed 实测 404，用主 feed",
-      "last_crawled_at": "2026-11-28T17:59:55Z"
+      "last_crawled_at": "2026-11-29T22:17:48Z",
+      "last_hit_at": null
     },
     {
       "id": "dealabs",
@@ -2054,7 +2058,8 @@
       "entry_url": "https://www.dealabs.com/rss/tous",
       "zero_streak": 0,
       "note": "Pepper 家族法国站；/rss/tous 直连 200、30 条/次；免单分组 /rss/groupe/gratuit 亦 200，可补读",
-      "last_crawled_at": "2026-11-28T17:59:55Z"
+      "last_crawled_at": "2026-11-29T22:17:48Z",
+      "last_hit_at": null
     },
     {
       "id": "chollometro",
@@ -2074,7 +2079,8 @@
       "entry_url": "https://www.chollometro.com/rss/nuevos",
       "zero_streak": 0,
       "note": "Pepper 家族西班牙站；/rss/nuevos 直连 200、30 条/次",
-      "last_crawled_at": "2026-11-28T17:59:55Z"
+      "last_crawled_at": "2026-11-29T22:17:48Z",
+      "last_hit_at": null
     },
     {
       "id": "pepper-pl",
@@ -2094,7 +2100,8 @@
       "entry_url": "https://www.pepper.pl/rss/wszystkie",
       "zero_streak": 0,
       "note": "Pepper 家族波兰站；/rss/wszystkie 直连 200、30 条/次",
-      "last_crawled_at": "2026-11-28T17:59:55Z"
+      "last_crawled_at": "2026-11-29T22:17:48Z",
+      "last_hit_at": null
     },
     {
       "id": "pepper-nl",
@@ -2114,7 +2121,7 @@
       "entry_url": "https://nl.pepper.com/rss/nieuw",
       "zero_streak": 0,
       "note": "Pepper 家族荷兰站（pepper.com 主域已跳 nl.pepper.com）；/rss/nieuw 直连 200、30 条/次，免费分组 /rss/groep/gratis 亦 200",
-      "last_crawled_at": "2026-11-28T17:59:55Z",
+      "last_crawled_at": "2026-11-29T22:17:48Z",
       "last_hit_at": "2026-11-27T23:12:35Z"
     },
     {
@@ -2135,7 +2142,7 @@
       "entry_url": "https://www.preisjaeger.at/rss/alle",
       "zero_streak": 0,
       "note": "Pepper 家族奥地利站；/rss/alle 直连 200、30 条/次",
-      "last_crawled_at": "2026-11-28T17:59:55Z",
+      "last_crawled_at": "2026-11-29T22:17:48Z",
       "last_hit_at": "2026-11-26T13:30:22Z"
     },
     {
@@ -2156,7 +2163,8 @@
       "entry_url": "https://slickdeals.net/newsearch.php?mode=frontpage&searcharea=deals&searchin=first&rss=1",
       "zero_streak": 0,
       "note": "首页 rel=alternate 官方 RSS；直连 200、25 条/次；另有 mode=popdeals 人气榜 feed",
-      "last_crawled_at": "2026-11-28T17:59:55Z"
+      "last_crawled_at": "2026-11-29T22:17:48Z",
+      "last_hit_at": null
     },
     {
       "id": "youtube-ddktricks",
@@ -2174,7 +2182,8 @@
       "entry_url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCwvqKV96OXClu581qZZ_0Uw",
       "zero_streak": 0,
       "note": "channel_id UCwvqKV96OXClu581qZZ_0Uw（1.07K 订阅、115,763 总观看，2025-03-22 建号，41 支视频/30 条在架）。官方 videos.xml 实测 200（27,377 B，最近 15 条，覆盖 2026-02-03 至 2026-11-17）；裸 UA 与连续请求会间歇 503，须带浏览器 UA 并重试。更新约 1–2 条/月，以免费 eSIM 教程为主。视频简介常挂 Telegram 机器人/转售链接（t.me/ddktrick2、t.me/Ukesimbot）与第三方分销（zamesims 等），只作线索：收录必须回溯品牌官网条款，频道本身不作 source_url；标题含 Trick/Unlimited 的绕过类内容不收。",
-      "last_crawled_at": "2026-11-28T11:31:58Z"
+      "last_crawled_at": "2026-11-29T22:17:48Z",
+      "last_hit_at": null
     },
     {
       "id": "airline-esim-partners",
@@ -2488,7 +2497,9 @@
       "added_at": "2026-11-29T19:30:00Z",
       "entry_url": "https://yidinghuiziyou.com/alpha/",
       "zero_streak": 0,
-      "note": "Zov 于 2026-11-30 指定接进 P0。站点是个人独立开发者的“公开试验田”（作者 X @JTao1994），优惠相关的是「商业 → 线报局 /alpha/」：AI 实时监控推特高价值博主后结构化提炼的套利情报，不是人工选品。实测（2026-11-30 04:04，新加坡时间）：全站 HTML 在 Cloudflare 托管挑战后面——裸 curl（带浏览器 UA 也试过）首页 / alpha / feed / rss.xml 全 403「Just a moment...」5.6KB；只有 robots.txt（72B，全站 Allow）、sitemap.xml（200 / 695KB / 5421 个 loc，其中 2073 条为 /alpha/ 详情，只适合一次性回捞历史，详情页同样要浏览器、不适合逐条增量）、feed.xml（200 / 20KB / 28 条，但只是博客文章 RSS，不含线报）能直连。**抓取必须走浏览器会话**（browser_navigate 打开列表页再读快照）。列表页 /alpha/ 共 2072 条、104 页、每页 20 条，服务端直出（快照即可读到标题+完整摘要+类型+紧迫度），筛选参数可用：?type=直接套利 / 基建红利 / 流量红利 / 新词热词，?date=1d|3d|7d，?urgency=critical|high|medium|low，?page=N。近 7 天实测：直接套利 14 条、基建红利 18 条（约 4-5 条/天），含量为 TradingView / Raycast / ElevenLabs / Grok / Adobe / Kling / Renoise / ZenMux / Qoder 等 AI 订阅限时折扣与免费额度重置。**列表页只有摘要，没有官方链接**：详情页 /alpha/<id>/ 才给「查看原文 ↗」（原始推文）+ 官方页 / GitHub / 目标站外链，以及套利逻辑、执行门槛、时间窗口、起步成本、分步操作，收录必须进详情页拿官方链接回溯核价。噪声控制：流量红利（平台政策、SEO 空白词）与新词热词（模型发布新闻）与本库无关，只看直接套利 + 基建红利；同一促销会被拆成多条（TradingView 黑五 4 条、Renoise 2 条），按 dedup_key 合并。情报源本身与 x-deals 有重叠（都来自 X），它的增量价值在已过滤+已结构化+带官方链接，金额与截止仍以品牌官方页为准。"
+      "note": "Zov 于 2026-11-30 指定接进 P0。站点是个人独立开发者的“公开试验田”（作者 X @JTao1994），优惠相关的是「商业 → 线报局 /alpha/」：AI 实时监控推特高价值博主后结构化提炼的套利情报，不是人工选品。实测（2026-11-30 04:04，新加坡时间）：全站 HTML 在 Cloudflare 托管挑战后面——裸 curl（带浏览器 UA 也试过）首页 / alpha / feed / rss.xml 全 403「Just a moment...」5.6KB；只有 robots.txt（72B，全站 Allow）、sitemap.xml（200 / 695KB / 5421 个 loc，其中 2073 条为 /alpha/ 详情，只适合一次性回捞历史，详情页同样要浏览器、不适合逐条增量）、feed.xml（200 / 20KB / 28 条，但只是博客文章 RSS，不含线报）能直连。**抓取必须走浏览器会话**（browser_navigate 打开列表页再读快照）。列表页 /alpha/ 共 2072 条、104 页、每页 20 条，服务端直出（快照即可读到标题+完整摘要+类型+紧迫度），筛选参数可用：?type=直接套利 / 基建红利 / 流量红利 / 新词热词，?date=1d|3d|7d，?urgency=critical|high|medium|low，?page=N。近 7 天实测：直接套利 14 条、基建红利 18 条（约 4-5 条/天），含量为 TradingView / Raycast / ElevenLabs / Grok / Adobe / Kling / Renoise / ZenMux / Qoder 等 AI 订阅限时折扣与免费额度重置。**列表页只有摘要，没有官方链接**：详情页 /alpha/<id>/ 才给「查看原文 ↗」（原始推文）+ 官方页 / GitHub / 目标站外链，以及套利逻辑、执行门槛、时间窗口、起步成本、分步操作，收录必须进详情页拿官方链接回溯核价。噪声控制：流量红利（平台政策、SEO 空白词）与新词热词（模型发布新闻）与本库无关，只看直接套利 + 基建红利；同一促销会被拆成多条（TradingView 黑五 4 条、Renoise 2 条），按 dedup_key 合并。情报源本身与 x-deals 有重叠（都来自 X），它的增量价值在已过滤+已结构化+带官方链接，金额与截止仍以品牌官方页为准。",
+      "last_crawled_at": "2026-11-29T22:17:48Z",
+      "last_hit_at": null
     },
     {
       "id": "taofai",
@@ -2507,7 +2518,9 @@
       "added_at": "2026-11-29T19:30:00Z",
       "entry_url": "https://taofai.com/feed.xml",
       "zero_streak": 0,
-      "note": "中文「实测型」免费资源库（2026-11-30 实测）：首页自述 314 条已核实资源（免费 GPU 19 / 免费 VPS·云服务 106 / 免费 API 154 / eSIM 与境外号 31）+ 78 篇实测玩法 + 94 条额度哨兵事件，每日滚动复核（11-29 复核 194 条），每条标「本站实测」或「官方核实」，并写明额度、是否绑卡、验证日期，过期下架、缩水标注——与本库 cloud / ai / esim 三类的收录口径高度一致，且核实标注方式值得借用。入口：feed.xml 直连 200（带不带 UA 都是 200，21.7KB），30 条/次；2026-11-30 00:00 最新一条，覆盖 11-28~11-30 三天，节奏约 10 条/天，含 FiberState 黑五独服、DartNode 闪购、E2B 新号 $100 沙盒额度等（多为官网核实的具体档位）。feed 只有标题+摘要，档位/截止以文章页与品牌官方页为准；「额度哨兵」（Codex / Claude 官方重置记录）属事件记录，不作优惠收录。 首抓回看 30 天只命中 feed 里的 30 条（feed 本身就是近 3 天），成本可控。"
+      "note": "中文「实测型」免费资源库（2026-11-30 实测）：首页自述 314 条已核实资源（免费 GPU 19 / 免费 VPS·云服务 106 / 免费 API 154 / eSIM 与境外号 31）+ 78 篇实测玩法 + 94 条额度哨兵事件，每日滚动复核（11-29 复核 194 条），每条标「本站实测」或「官方核实」，并写明额度、是否绑卡、验证日期，过期下架、缩水标注——与本库 cloud / ai / esim 三类的收录口径高度一致，且核实标注方式值得借用。入口：feed.xml 直连 200（带不带 UA 都是 200，21.7KB），30 条/次；2026-11-30 00:00 最新一条，覆盖 11-28~11-30 三天，节奏约 10 条/天，含 FiberState 黑五独服、DartNode 闪购、E2B 新号 $100 沙盒额度等（多为官网核实的具体档位）。feed 只有标题+摘要，档位/截止以文章页与品牌官方页为准；「额度哨兵」（Codex / Claude 官方重置记录）属事件记录，不作优惠收录。 首抓回看 30 天只命中 feed 里的 30 条（feed 本身就是近 3 天），成本可控。",
+      "last_crawled_at": "2026-11-29T22:18:13Z",
+      "last_hit_at": "2026-11-29T22:18:13Z"
     },
     {
       "id": "doctorofcredit",
@@ -2524,7 +2537,9 @@
       "added_at": "2026-11-29T19:30:00Z",
       "entry_url": "https://www.doctorofcredit.com/feed/",
       "zero_streak": 0,
-      "note": "美国最老牌的银行开户礼 / 信用卡奖励独立博客（非搬运，逐条附条款与州限制）。实测（2026-11-29）：/feed/ 直连 200（带不带 UA 都过，75.8KB），15 条/次，最新 2026-11-29 17:10、最旧 11-27，日均约 5-8 条。近期条目以 Visa/Mastercard 礼品卡促销、网购返利门户加成为主（Office Depot 买 $300 Visa GC、Costco Netflix 礼品卡 $100 卖 $89.99、Chewy 返现最高 30%），银行开户礼与信用卡史高在站内 /bank-account-bonuses/ 与 /credit-card-bonuses/ 两个常驻页。收录注意：全部为美区（需 SSN/ITIN 与美址），本库 bank 分类已有 uscardforum / reddit-churning 覆盖，此源的价值在「账面数字 + 截止日 + 条款」齐全，可用于核对与本库美区银行条目的金额与期限。 首抓回看 30 天只命中 feed 里的 15 条，成本可控。"
+      "note": "美国最老牌的银行开户礼 / 信用卡奖励独立博客（非搬运，逐条附条款与州限制）。实测（2026-11-29）：/feed/ 直连 200（带不带 UA 都过，75.8KB），15 条/次，最新 2026-11-29 17:10、最旧 11-27，日均约 5-8 条。近期条目以 Visa/Mastercard 礼品卡促销、网购返利门户加成为主（Office Depot 买 $300 Visa GC、Costco Netflix 礼品卡 $100 卖 $89.99、Chewy 返现最高 30%），银行开户礼与信用卡史高在站内 /bank-account-bonuses/ 与 /credit-card-bonuses/ 两个常驻页。收录注意：全部为美区（需 SSN/ITIN 与美址），本库 bank 分类已有 uscardforum / reddit-churning 覆盖，此源的价值在「账面数字 + 截止日 + 条款」齐全，可用于核对与本库美区银行条目的金额与期限。 首抓回看 30 天只命中 feed 里的 15 条，成本可控。",
+      "last_crawled_at": "2026-11-29T22:18:13Z",
+      "last_hit_at": "2026-11-29T22:18:13Z"
     },
     {
       "id": "freetierfinder",
@@ -2543,7 +2558,9 @@
       "added_at": "2026-11-29T19:30:00Z",
       "entry_url": "https://freetierfinder.com/feed.xml",
       "zero_streak": 0,
-      "note": "英文「逐条去厂商官方页核对」的免费档 + 促销 + startup credits 目录（2026-11-30 实测）：首页自述 432 个已核实免费方案 / 131 个免绑卡 / 102 个进行中促销 / 28 个分类（AI Chat、AI Coding、AI Image/Video/Audio、Dev Hosting、Database、Email、Design、Automation、Analytics、AI Agents），另有「No card needed」「Ending soon」清单（Fish Audio 11-30、Windsurf 12-04、Google AI Pro 12-31）与 Black Friday 专题（38 条，逐条在厂商页核对，本周新增 14 条），Last updated 2026-11-28。入口：feed.xml 直连 200（无 UA 也过，281KB），534 条、最新 2026-11-28 12:00，条目日期是「最近核实日」，约 10-12 条/天滚动。feed 的 item 就是产品条目（如 You.com API free plan、WordPress.com 年付 25% 折扣），标题即优惠要点，具体额度/限制/是否绑卡在条目页；收录以官方页为准，注意「免费档」不等于「限时优惠」，本库按真正免费 / 免费试用分别归类。 首抓回看 30 天会命中 feed 里全部 534 条（多数是较早核实的常驻免费档），只取 7 天内新增或改价条目，其余按标题与已收条目比对后跳过。"
+      "note": "英文「逐条去厂商官方页核对」的免费档 + 促销 + startup credits 目录（2026-11-30 实测）：首页自述 432 个已核实免费方案 / 131 个免绑卡 / 102 个进行中促销 / 28 个分类（AI Chat、AI Coding、AI Image/Video/Audio、Dev Hosting、Database、Email、Design、Automation、Analytics、AI Agents），另有「No card needed」「Ending soon」清单（Fish Audio 11-30、Windsurf 12-04、Google AI Pro 12-31）与 Black Friday 专题（38 条，逐条在厂商页核对，本周新增 14 条），Last updated 2026-11-28。入口：feed.xml 直连 200（无 UA 也过，281KB），534 条、最新 2026-11-28 12:00，条目日期是「最近核实日」，约 10-12 条/天滚动。feed 的 item 就是产品条目（如 You.com API free plan、WordPress.com 年付 25% 折扣），标题即优惠要点，具体额度/限制/是否绑卡在条目页；收录以官方页为准，注意「免费档」不等于「限时优惠」，本库按真正免费 / 免费试用分别归类。 首抓回看 30 天会命中 feed 里全部 534 条（多数是较早核实的常驻免费档），只取 7 天内新增或改价条目，其余按标题与已收条目比对后跳过。",
+      "last_crawled_at": "2026-11-29T22:17:48Z",
+      "last_hit_at": null
     },
     {
       "id": "freetokens-custats",
@@ -2560,7 +2577,9 @@
       "added_at": "2026-11-29T19:30:00Z",
       "entry_url": "https://freetokens.custats.info/feed.xml",
       "zero_streak": 0,
-      "note": "免费 AI 额度 / 学生与 OSS 计划 / startup 计划目录（custats 同族产品，另有 free-llm-models 与 AI 用量追踪）。2026-11-30 实测：293 条在架 offer + 66 条已过期归档，站内可筛 API providers / Coding / Image / Voice / Video / Startup programs / Student / OSS program / Community only，排序「Recently checked / Latest added / Expiring soon」，页脚显示站重建于 2026-11-29 18:29 UTC。入口：feed.xml 直连 200（无 UA 也过，150KB），293 条、最新 2026-11-29 00:00、最旧 09-27，约 5-8 条/天。条目多为厂商免费额度条款（如 OpenAI API 数据共享每日 25 万-100 万 token），属长期免费档而非限时促销，与 freetierfinder 部分重叠，P2 周巡一次足够；收录时按官方条款核额度上限与资格，社区专属（Community only）条目不收。 首抓回看 30 天会命中全部 293 条常驻条目，只取近期核实/新增的少量条目。"
+      "note": "免费 AI 额度 / 学生与 OSS 计划 / startup 计划目录（custats 同族产品，另有 free-llm-models 与 AI 用量追踪）。2026-11-30 实测：293 条在架 offer + 66 条已过期归档，站内可筛 API providers / Coding / Image / Voice / Video / Startup programs / Student / OSS program / Community only，排序「Recently checked / Latest added / Expiring soon」，页脚显示站重建于 2026-11-29 18:29 UTC。入口：feed.xml 直连 200（无 UA 也过，150KB），293 条、最新 2026-11-29 00:00、最旧 09-27，约 5-8 条/天。条目多为厂商免费额度条款（如 OpenAI API 数据共享每日 25 万-100 万 token），属长期免费档而非限时促销，与 freetierfinder 部分重叠，P2 周巡一次足够；收录时按官方条款核额度上限与资格，社区专属（Community only）条目不收。 首抓回看 30 天会命中全部 293 条常驻条目，只取近期核实/新增的少量条目。",
+      "last_crawled_at": "2026-11-29T22:17:48Z",
+      "last_hit_at": null
     },
     {
       "id": "hustlermoneyblog",
@@ -2577,7 +2596,9 @@
       "added_at": "2026-11-29T19:30:00Z",
       "entry_url": "http://feeds.feedburner.com/hustlermoneyblog/",
       "zero_streak": 0,
-      "note": "美国银行开户礼 / 信用卡返现 / 券商奖励博客，与 doctorofcredit 同类但覆盖面偏向中西部地方银行（Bank of Colorado $500/$750 支票与商业账户等）。2026-11-29 实测：官方 rel=alternate 指向 FeedBurner 代理（http，非 https），直连 200（无 UA 也过，246KB），但 feed 只保留最近 10 条、最新 2026-11-27 17:12，回看窗口约 2-3 天，因此定 P2 周巡、靠站内 /bank-bonuses/ 常驻页兜底；若周巡常被 10 条上限截断，改为浏览器开常驻页按日期倒序。美区口径同 doctorofcredit（需 SSN/ITIN + 美址），收录前核对官方条款与是否限州。"
+      "note": "美国银行开户礼 / 信用卡返现 / 券商奖励博客，与 doctorofcredit 同类但覆盖面偏向中西部地方银行（Bank of Colorado $500/$750 支票与商业账户等）。2026-11-29 实测：官方 rel=alternate 指向 FeedBurner 代理（http，非 https），直连 200（无 UA 也过，246KB），但 feed 只保留最近 10 条、最新 2026-11-27 17:12，回看窗口约 2-3 天，因此定 P2 周巡、靠站内 /bank-bonuses/ 常驻页兜底；若周巡常被 10 条上限截断，改为浏览器开常驻页按日期倒序。美区口径同 doctorofcredit（需 SSN/ITIN + 美址），收录前核对官方条款与是否限州。",
+      "last_crawled_at": "2026-11-29T22:18:13Z",
+      "last_hit_at": "2026-11-29T22:18:13Z"
     },
     {
       "id": "airdropnxt",
@@ -2594,7 +2615,9 @@
       "added_at": "2026-11-29T19:30:00Z",
       "entry_url": "https://airdropnxt.com/feed/",
       "zero_streak": 0,
-      "note": "加密空投与测试网任务聚合站。2026-11-29 实测：/feed/ 直连 200（无 UA 也过，39.6KB），只 10 条、时间跨度 11-16~11-28，出稿稀疏（约 1-2 条/天，遇到大空投会连发），故定 P2 周巡；条目为项目名 + 领取条件/教程（Entropy、Melee、Variational、FLOP Testnet、Trust Wallet 等）。风险口径：空投类一律标「待核实」并注明需自备 gas、需 KYC 或需交互成本，签名/授权钓鱼链接不收；只作线索，主奖池与截止回到项目官方公告核对。 连接不稳：2026-11-30 连测 3 次有 1 次直接连不上（curl 7，47ms 内被拒），另两次 200/0.4-0.6s，抓取失败重试一次即可，不要当成死链。"
+      "note": "加密空投与测试网任务聚合站。2026-11-29 实测：/feed/ 直连 200（无 UA 也过，39.6KB），只 10 条、时间跨度 11-16~11-28，出稿稀疏（约 1-2 条/天，遇到大空投会连发），故定 P2 周巡；条目为项目名 + 领取条件/教程（Entropy、Melee、Variational、FLOP Testnet、Trust Wallet 等）。风险口径：空投类一律标「待核实」并注明需自备 gas、需 KYC 或需交互成本，签名/授权钓鱼链接不收；只作线索，主奖池与截止回到项目官方公告核对。 连接不稳：2026-11-30 连测 3 次有 1 次直接连不上（curl 7，47ms 内被拒），另两次 200/0.4-0.6s，抓取失败重试一次即可，不要当成死链。",
+      "last_crawled_at": "2026-11-29T22:17:48Z",
+      "last_hit_at": null
     },
     {
       "id": "aideal-aggregator-bgs",
@@ -2612,7 +2635,9 @@
       "added_at": "2026-11-29T19:40:00Z",
       "entry_url": "https://buguoshixc.github.io/ai-deals-aggregator/sitemap.xml",
       "zero_streak": 0,
-      "note": "中文「AI 优惠聚合器」（GitHub Pages 静态站，2026-11-30 实测）：53 条优惠卡片 + 51 条 SaaS 折扣（国内 30 / 国外 23，力度四档，含「即将到期 34」「学生 13」「开发者」筛选），自述每日核对、官方直链、零付费推广，另有「变化雷达 · 线索 · 未核验 3+ 条」区把自己未核验的线索单列——这一点值得学。首页与 sitemap.xml 均直连 200（无 UA 也过；sitemap 88KB / 438 个 loc / 全带 lastmod，2026-11-29 仍在更新），/feed.xml 是 Atom 变更观察日志（40 条，2026-10-05 起，文案明确「不再收录≠优惠失效」），只适合当变更提醒，不作收录依据。列表页 SSR 可读（卡片含额度、适用身份、国内可用性）；内容多在国产模型免费额度（百度千帆 100 万 tokens、智谱、火山引擎、讯飞、MiniMax、扣子 Coze）与 OpenRouter 免费模型，正好补上本库 ai 分类偏海外的空档。收录一律回溯厂商官方页，站内「线索 · 未核验」条目须自行核实。"
+      "note": "中文「AI 优惠聚合器」（GitHub Pages 静态站，2026-11-30 实测）：53 条优惠卡片 + 51 条 SaaS 折扣（国内 30 / 国外 23，力度四档，含「即将到期 34」「学生 13」「开发者」筛选），自述每日核对、官方直链、零付费推广，另有「变化雷达 · 线索 · 未核验 3+ 条」区把自己未核验的线索单列——这一点值得学。首页与 sitemap.xml 均直连 200（无 UA 也过；sitemap 88KB / 438 个 loc / 全带 lastmod，2026-11-29 仍在更新），/feed.xml 是 Atom 变更观察日志（40 条，2026-10-05 起，文案明确「不再收录≠优惠失效」），只适合当变更提醒，不作收录依据。列表页 SSR 可读（卡片含额度、适用身份、国内可用性）；内容多在国产模型免费额度（百度千帆 100 万 tokens、智谱、火山引擎、讯飞、MiniMax、扣子 Coze）与 OpenRouter 免费模型，正好补上本库 ai 分类偏海外的空档。收录一律回溯厂商官方页，站内「线索 · 未核验」条目须自行核实。",
+      "last_crawled_at": "2026-11-29T22:17:48Z",
+      "last_hit_at": null
     }
   ],
   "paused_sources": [
