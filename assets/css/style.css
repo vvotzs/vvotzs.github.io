@@ -1244,7 +1244,7 @@ html.js .module:not(.hot-strip) .track{
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: 0;
-  /* 切页动画（2026-11-29）：要滑的那 24px 只许画、不许把文档撑宽。
+  /* 切页动画（2026-11-29）：要滑的那 45% 轨道宽只许画、不许把文档撑宽。
      overflow-x: clip 不是滚动容器（不能滚、也不产生滚动条，和 11-28 撤掉的
      overflow-x: auto 完全不是一回事）；纵向仍 visible，展开卡照常往外长。
      裁切边用 overflow-clip-margin 往外放 6px，落在卡片外沿之外：卡片阴影、
@@ -1266,10 +1266,11 @@ html.js .page{
   gap: 12px;
   /* 切页过渡：方向感知的「左右滑入 + 淡入」，只碰 transform / opacity ——
      这两样交给合成器做，PageSpeed 的 non-composited-animations 只认它们。
-       · 进来的那一页：从 +24px（下一页 / 左滑）或 -24px（上一页 / 右滑）滑到 0，
-         透明度 0 → 1，260ms 缓出；
-       · 出去的那一页：朝反方向滑 24px 并淡出（220ms），两页交叉淡出，
+       · 进来的那一页：从 +45%（下一页 / 左滑）或 -45%（上一页 / 右滑）的轨道宽
+         滑到 0，透明度 0 → 1，320ms 利落缓出 cubic-bezier(.16, 1, .3, 1)；
+       · 出去的那一页：朝反方向滑 45% 并淡出（240ms），两页交叉淡出，
          中间不会闪出一块空白。
+     （2026-11-29 二版：位移由 ±24px 调强到 ±45%，过渡 260ms → 320ms。）
      is-off 不再用 visibility: hidden：visibility 的过渡会被记成一次非合成动画，
      而且它一盖上去，出去的那一页就没法淡出了。改成 opacity: 0 + pointer-events: none，
      只影响绘制、不影响布局（分区高度仍等于最高的一页）。可见与否完全由 is-off 这一个类
@@ -1278,18 +1279,18 @@ html.js .page{
      当前页不写 transform（保持 none 而不是 translateX(0)）：一旦挂上 transform，
      整页卡片会进独立渲染层、桌面 1x 屏的文字次像素抗锯齿被换成灰度，跟改动前
      逐像素比对会差一两级灰。none ↔ translateX() 之间照样能过渡。 */
-  transition: transform .26s cubic-bezier(.22,.61,.36,1), opacity .22s ease-out;
+  transition: transform .32s cubic-bezier(.16,1,.3,1), opacity .24s ease-out;
 }
 html.js .page.is-off{
   opacity: 0;
-  transform: translateX(24px);
+  transform: translateX(45%);
   pointer-events: none;
 }
-/* 「从左边进来」的那一页（上一页 / 右滑）停在 -24px；出去的那一页也复用这两个方向类，
-   朝进来那一页的反方向滑走。 */
-html.js .page.is-off.is-from-left{ transform: translateX(-24px); }
-html.js .page.is-off.is-from-right{ transform: translateX(24px); }
-/* app.js 开始过渡前，先把进来的那一页摆到 ±24px 的起点：临时关掉过渡、读一次
+/* 「从左边进来」的那一页（上一页 / 右滑）停在 -45%；出去的那一页也复用这两个方向类，
+   朝进来那一页的反方向滑走。百分比相对 .page 自身宽度，而 .page 就是整条轨道的宽。 */
+html.js .page.is-off.is-from-left{ transform: translateX(-45%); }
+html.js .page.is-off.is-from-right{ transform: translateX(45%); }
+/* app.js 开始过渡前，先把进来的那一页摆到 ±45% 的起点：临时关掉过渡、读一次
    offsetWidth 让这个起点落进计算样式，再撤掉这个类。不留任何残留状态。 */
 html.js .page.no-anim{ transition: none; }
 /* 系统开了「减少动态效果」：直接换页，不滑也不淡。 */

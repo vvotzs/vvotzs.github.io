@@ -266,8 +266,8 @@
       "lang": "zh",
       "status": "active",
       "added_at": "2026-11-21T10:30:00Z",
-      "last_crawled_at": "2026-11-29T00:12:13Z",
-      "last_hit_at": "2026-11-27T03:17:15Z",
+      "last_crawled_at": "2026-11-29T10:08:46Z",
+      "last_hit_at": "2026-11-29T10:08:46Z",
       "entry_url": "https://mini.appdo.xyz/rss.json",
       "zero_streak": 0
     },
@@ -286,8 +286,8 @@
       "lang": "en",
       "status": "active",
       "added_at": "2026-11-21T10:30:00Z",
-      "last_crawled_at": "2026-11-29T00:12:13Z",
-      "last_hit_at": "2026-11-26T13:30:12Z",
+      "last_crawled_at": "2026-11-29T10:08:46Z",
+      "last_hit_at": "2026-11-29T10:08:46Z",
       "entry_url": "https://news.ycombinator.com/rss",
       "zero_streak": 0
     },
@@ -306,8 +306,8 @@
       "lang": "en",
       "status": "active",
       "added_at": "2026-11-21T10:30:00Z",
-      "last_crawled_at": "2026-11-29T00:12:13Z",
-      "last_hit_at": "2026-11-27T21:17:17Z",
+      "last_crawled_at": "2026-11-29T10:08:46Z",
+      "last_hit_at": "2026-11-29T10:08:46Z",
       "zero_streak": 0
     },
     {
@@ -328,8 +328,8 @@
       "entry_url": "https://www.promodescuentos.com/rss/todas",
       "zero_streak": 0,
       "note": "RSS 直连 200（普通 UA，无 Cloudflare），30 条/次，item 带 <category> 与 pepper:merchant 商家+价格；分组 feed 可补读 /rss/grupo/gratis（免单）、/rss/grupo/telefonia-celular（手机通讯）",
-      "last_crawled_at": "2026-11-29T00:12:13Z",
-      "last_hit_at": "2026-11-27T23:12:35Z"
+      "last_crawled_at": "2026-11-29T10:08:46Z",
+      "last_hit_at": "2026-11-29T10:08:46Z"
     },
     {
       "id": "yeeach-daily",
@@ -370,8 +370,8 @@
       "entry_url": "https://agent.sb/api/discussions?sort=-createdAt&page%5Blimit%5D=20",
       "zero_streak": 0,
       "note": "Flarum 论坛，JSON:API 直连 200、约 0.35s，带不带 UA 都可（2026-11-28 实测 4 次）；首页 HTML 同日也已恢复 200，此前 HTTP 500 应为临时故障，故不走首页抓取。列表按发帖时间倒序，用 attributes.title / createdAt / slug 筛线索，正文读 /api/discussions/<id> 的 included.posts[].attributes.contentHtml（首帖常被截断，长贴要开原文）。帖内套路多：裸贴虚拟卡 / 接码卡号（11-26 Vultr 帖贴了三张）、账号拼车与代充转售、MITM 绕过资格（「免费 1 个月 Gemini Ultra」即此类）、linux.sb/jump 带签名的返佣跳转——只作线索，收录一律回溯品牌官网，卡号与跳转码不得转载。",
-      "last_crawled_at": "2026-11-28T21:07:35Z",
-      "last_hit_at": "2026-11-28T07:23:02Z"
+      "last_crawled_at": "2026-11-29T10:08:46Z",
+      "last_hit_at": "2026-11-29T10:08:46Z"
     },
     {
       "id": "uscardforum",
@@ -447,8 +447,8 @@
       "lang": "zh",
       "status": "active",
       "added_at": "2026-11-21T10:30:00Z",
-      "last_crawled_at": "2026-11-28T14:06:05Z",
-      "last_hit_at": "2026-11-27T07:47:32Z",
+      "last_crawled_at": "2026-11-29T10:08:46Z",
+      "last_hit_at": "2026-11-29T10:08:46Z",
       "search_domains": [
         "www.nodeseek.com"
       ],
@@ -468,8 +468,8 @@
       "lang": "zh",
       "status": "active",
       "added_at": "2026-11-21T10:30:00Z",
-      "last_crawled_at": "2026-11-28T11:31:58Z",
-      "last_hit_at": "2026-11-28T11:31:58Z",
+      "last_crawled_at": "2026-11-29T10:08:46Z",
+      "last_hit_at": "2026-11-29T10:08:46Z",
       "entry_url": "https://www.nodeloc.com/latest.md",
       "zero_streak": 0
     },
@@ -486,8 +486,8 @@
       "lang": "zh",
       "status": "active",
       "added_at": "2026-11-21T10:30:00Z",
-      "last_crawled_at": "2026-11-28T05:59:35Z",
-      "last_hit_at": "2026-11-26T13:30:12Z",
+      "last_crawled_at": "2026-11-29T10:08:46Z",
+      "last_hit_at": "2026-11-29T10:08:46Z",
       "zero_streak": 0
     },
     {
@@ -505,8 +505,8 @@
       "lang": "zh",
       "status": "active",
       "added_at": "2026-11-21T10:30:00Z",
-      "last_crawled_at": "2026-11-28T14:06:05Z",
-      "last_hit_at": "2026-11-26T16:29:05Z",
+      "last_crawled_at": "2026-11-29T10:08:46Z",
+      "last_hit_at": "2026-11-29T10:08:46Z",
       "zero_streak": 0
     },
     {
@@ -564,8 +564,8 @@
       "lang": "zh",
       "status": "active",
       "added_at": "2026-11-21T10:30:00Z",
-      "last_crawled_at": "2026-11-28T05:59:35Z",
-      "last_hit_at": "2026-11-26T23:07:32Z",
+      "last_crawled_at": "2026-11-29T10:08:46Z",
+      "last_hit_at": "2026-11-29T10:08:46Z",
       "search_domains": [
         "ecitizen.forum"
       ],
@@ -585,12 +585,12 @@
       "lang": "zh",
       "status": "active",
       "added_at": "2026-11-21T10:30:00Z",
-      "last_crawled_at": "2026-11-28T05:59:35Z",
-      "last_hit_at": "2026-11-26T13:30:22Z",
+      "last_crawled_at": "2026-11-29T10:08:46Z",
+      "last_hit_at": "2026-11-29T10:08:46Z",
       "search_domains": [
         "yunjumin.com"
       ],
-      "zero_streak": 1,
+      "zero_streak": 0,
       "last_zero_at": "2026-11-27T07:47:32Z"
     },
     {
@@ -607,12 +607,12 @@
       "lang": "zh",
       "status": "active",
       "added_at": "2026-11-21T10:30:00Z",
-      "last_crawled_at": "2026-11-28T05:59:35Z",
-      "last_hit_at": "2026-11-17T13:30:00Z",
+      "last_crawled_at": "2026-11-29T10:08:46Z",
+      "last_hit_at": "2026-11-29T10:08:46Z",
       "search_domains": [
         "www.flyert.com"
       ],
-      "zero_streak": 2,
+      "zero_streak": 0,
       "last_zero_at": "2026-11-27T07:47:32Z"
     },
     {
@@ -629,8 +629,8 @@
       "lang": "zh",
       "status": "active",
       "added_at": "2026-11-21T10:30:00Z",
-      "last_crawled_at": "2026-11-28T05:59:35Z",
-      "last_hit_at": "2026-11-26T11:21:57Z",
+      "last_crawled_at": "2026-11-29T10:08:46Z",
+      "last_hit_at": "2026-11-29T10:08:46Z",
       "search_domains": [
         "www.naixi.net"
       ],
@@ -652,8 +652,8 @@
       "lang": "zh",
       "status": "active",
       "added_at": "2026-11-21T10:30:00Z",
-      "last_crawled_at": "2026-11-28T05:59:35Z",
-      "last_hit_at": "2026-11-25T23:44:18Z",
+      "last_crawled_at": "2026-11-29T10:08:46Z",
+      "last_hit_at": "2026-11-29T10:08:46Z",
       "search_domains": [
         "2libra.com"
       ],
@@ -674,12 +674,12 @@
       "lang": "zh",
       "status": "active",
       "added_at": "2026-11-21T10:30:00Z",
-      "last_crawled_at": "2026-11-28T05:59:35Z",
-      "last_hit_at": "2026-11-26T13:30:12Z",
+      "last_crawled_at": "2026-11-29T10:08:46Z",
+      "last_hit_at": "2026-11-29T10:08:46Z",
       "search_domains": [
         "www.free8.net"
       ],
-      "zero_streak": 1,
+      "zero_streak": 0,
       "last_zero_at": "2026-11-27T07:47:32Z"
     },
     {
@@ -786,12 +786,12 @@
       "lang": "en",
       "status": "active",
       "added_at": "2026-11-21T10:30:00Z",
-      "last_crawled_at": "2026-11-28T05:59:35Z",
-      "last_hit_at": "2026-11-15T16:30:00Z",
+      "last_crawled_at": "2026-11-29T10:08:46Z",
+      "last_hit_at": "2026-11-29T10:08:46Z",
       "search_domains": [
         "www.withgoddess.com"
       ],
-      "zero_streak": 1,
+      "zero_streak": 0,
       "last_zero_at": "2026-11-25T19:46:46Z"
     },
     {
@@ -845,8 +845,8 @@
       "lang": "en",
       "status": "active",
       "added_at": "2026-11-21T10:30:00Z",
-      "last_crawled_at": "2026-11-28T07:32:05Z",
-      "last_hit_at": "2026-11-26T12:14:58Z",
+      "last_crawled_at": "2026-11-29T10:08:46Z",
+      "last_hit_at": "2026-11-29T10:08:46Z",
       "zero_streak": 0
     },
     {
@@ -899,8 +899,8 @@
       "lang": "en",
       "status": "active",
       "added_at": "2026-11-21T10:30:00Z",
-      "last_crawled_at": "2026-11-28T05:59:35Z",
-      "last_hit_at": "2026-11-23T19:57:07Z",
+      "last_crawled_at": "2026-11-29T10:08:46Z",
+      "last_hit_at": "2026-11-29T10:08:46Z",
       "zero_streak": 0
     },
     {
@@ -916,8 +916,8 @@
       "lang": "en",
       "status": "active",
       "added_at": "2026-11-21T10:30:00Z",
-      "last_crawled_at": "2026-11-28T05:59:35Z",
-      "last_hit_at": "2026-11-23T19:57:07Z",
+      "last_crawled_at": "2026-11-29T10:08:46Z",
+      "last_hit_at": "2026-11-29T10:08:46Z",
       "zero_streak": 0
     },
     {
@@ -933,8 +933,8 @@
       "lang": "en",
       "status": "active",
       "added_at": "2026-11-21T10:30:00Z",
-      "last_crawled_at": "2026-11-28T05:59:35Z",
-      "last_hit_at": "2026-11-26T13:30:12Z",
+      "last_crawled_at": "2026-11-29T10:08:46Z",
+      "last_hit_at": "2026-11-29T10:08:46Z",
       "zero_streak": 0
     },
     {
@@ -950,8 +950,8 @@
       "lang": "en",
       "status": "active",
       "added_at": "2026-11-21T10:30:00Z",
-      "last_crawled_at": "2026-11-28T05:59:35Z",
-      "last_hit_at": "2026-11-26T13:30:12Z",
+      "last_crawled_at": "2026-11-29T10:08:46Z",
+      "last_hit_at": "2026-11-29T10:08:46Z",
       "zero_streak": 0
     },
     {
@@ -984,8 +984,8 @@
       "lang": "en",
       "status": "active",
       "added_at": "2026-11-21T10:30:00Z",
-      "last_crawled_at": "2026-11-28T05:59:35Z",
-      "last_hit_at": "2026-11-27T12:20:03Z",
+      "last_crawled_at": "2026-11-29T10:08:46Z",
+      "last_hit_at": "2026-11-29T10:08:46Z",
       "zero_streak": 0
     },
     {
@@ -1071,8 +1071,8 @@
       "lang": "en",
       "status": "active",
       "added_at": "2026-11-21T10:45:00Z",
-      "last_crawled_at": "2026-11-28T05:59:35Z",
-      "last_hit_at": "2026-11-26T19:09:04Z",
+      "last_crawled_at": "2026-11-29T10:08:46Z",
+      "last_hit_at": "2026-11-29T10:08:46Z",
       "keyword_pool": "topup",
       "entries": [
         {
@@ -1972,8 +1972,8 @@
       "lang": "en",
       "status": "active",
       "added_at": "2026-11-21T12:30:00Z",
-      "last_crawled_at": "2026-11-28T07:32:05Z",
-      "last_hit_at": "2026-11-28T02:12:54Z",
+      "last_crawled_at": "2026-11-29T10:08:46Z",
+      "last_hit_at": "2026-11-29T10:08:46Z",
       "keyword_pool": "ota_airline",
       "entries": [
         {
@@ -1993,7 +1993,7 @@
         "agoda.com": "https://www.agoda.com/press/agoda-launches-free-global-esims-for-vip-diamond-members/"
       },
       "note": "2026-11-21 深挖新增：显式写了 free eSIM 的 OTA 会员 / 联名入口优先（Klook Rewards、Trip.com 白金+、Agoda VIP Diamond、Omio × Kolet）；纯满减码（Klook 99% off、$1 eSIM）不收录",
-      "zero_streak": 1,
+      "zero_streak": 0,
       "last_zero_at": "2026-11-28T07:32:05Z"
     },
     {
@@ -2283,8 +2283,8 @@
       "lang": "zh",
       "status": "active",
       "added_at": "2026-11-21T10:30:00Z",
-      "last_crawled_at": "2026-11-16T10:30:00Z",
-      "last_hit_at": "2026-11-13T10:30:00Z",
+      "last_crawled_at": "2026-11-29T10:08:46Z",
+      "last_hit_at": "2026-11-29T10:08:46Z",
       "tier": "P0",
       "zero_streak": 0,
       "entry_url": "https://1024.day/api/discussions?sort=-createdAt&page%5Blimit%5D=20",
@@ -2304,8 +2304,8 @@
       "lang": "zh",
       "status": "active",
       "added_at": "2026-11-21T10:30:00Z",
-      "last_crawled_at": "2026-11-17T10:30:00Z",
-      "last_hit_at": "2026-11-14T10:30:00Z",
+      "last_crawled_at": "2026-11-29T10:08:46Z",
+      "last_hit_at": "2026-11-29T10:08:46Z",
       "tier": "P0",
       "zero_streak": 0,
       "entry_url": "https://sb.sb/rss.xml",
@@ -2327,7 +2327,9 @@
       "added_at": "2026-11-29T03:45:00Z",
       "entry_url": "https://www.right.com.cn/forum/forum-94-1.html",
       "zero_streak": 0,
-      "note": "Discuz! X3.5 无线/路由与数码论坛，2026-11-29 实测：首页 302→/forum/ 200、约 7s（国内站偏慢）。站内 RSS 已关闭（forum.php?mod=rss 返回自建「无线信号丢失」错误页，rss.php 404），robots 又禁 mod=guide（最新发表）与 forumdisplay 带 page=/filter=，故改用版面第一页 forum-94-1.html＝「全平台极客软件、App 黑科技与应用工具倾倒区」，带不带 UA 都 200、约 76KB（实测 2026-11-29 两次）、标题＋最后回复时间齐全；次级入口 forum-321-1.html（小黄鱼/拼夕夕/转转捡漏、踩坑）按需人工补看。主贴如洛雪音乐助手、PDF24、Seal 视频下载器等绿色版只作线索：站内多为转载/破解版，收录必须回溯开发者官网或品牌官方页，破解与激活工具不采。"
+      "note": "Discuz! X3.5 无线/路由与数码论坛，2026-11-29 实测：首页 302→/forum/ 200、约 7s（国内站偏慢）。站内 RSS 已关闭（forum.php?mod=rss 返回自建「无线信号丢失」错误页，rss.php 404），robots 又禁 mod=guide（最新发表）与 forumdisplay 带 page=/filter=，故改用版面第一页 forum-94-1.html＝「全平台极客软件、App 黑科技与应用工具倾倒区」，带不带 UA 都 200、约 76KB（实测 2026-11-29 两次）、标题＋最后回复时间齐全；次级入口 forum-321-1.html（小黄鱼/拼夕夕/转转捡漏、踩坑）按需人工补看。主贴如洛雪音乐助手、PDF24、Seal 视频下载器等绿色版只作线索：站内多为转载/破解版，收录必须回溯开发者官网或品牌官方页，破解与激活工具不采。",
+      "last_crawled_at": "2026-11-29T10:08:46Z",
+      "last_hit_at": "2026-11-29T10:08:46Z"
     },
     {
       "id": "52pojie",
@@ -2344,7 +2346,9 @@
       "added_at": "2026-11-29T03:45:00Z",
       "entry_url": "https://www.52pojie.cn/forum.php?mod=rss",
       "zero_streak": 0,
-      "note": "Discuz! 软件资源与技术论坛（我爱破解），2026-11-29 实测 forum.php?mod=rss 直连 200、text/xml、8.5KB、20 条最新主题、约 2s；注意 feed 为 GBK 编码，解析需按 gbk 解码。robots 未禁 mod=rss（只禁 search.php / member.php / api 等），可自动抓。近 20 条多为绿色便携软件（X.SuperResolution、Reduce Memory、APK INFO VIEWER 等）、原创小工具与「求资源」帖——只作线索：免费/开源工具回溯作者仓库或官网核验，破解、注册机、付费资源搬运一律不采，也不转载站内附件。"
+      "note": "Discuz! 软件资源与技术论坛（我爱破解），2026-11-29 实测 forum.php?mod=rss 直连 200、text/xml、8.5KB、20 条最新主题、约 2s；注意 feed 为 GBK 编码，解析需按 gbk 解码。robots 未禁 mod=rss（只禁 search.php / member.php / api 等），可自动抓。近 20 条多为绿色便携软件（X.SuperResolution、Reduce Memory、APK INFO VIEWER 等）、原创小工具与「求资源」帖——只作线索：免费/开源工具回溯作者仓库或官网核验，破解、注册机、付费资源搬运一律不采，也不转载站内附件。",
+      "last_crawled_at": "2026-11-29T10:08:46Z",
+      "last_hit_at": "2026-11-29T10:08:46Z"
     },
     {
       "id": "jianshan",
@@ -2362,7 +2366,9 @@
       "added_at": "2026-11-29T03:45:00Z",
       "entry_url": "https://www.jianshan.net/rss/index.xml",
       "zero_streak": 0,
-      "note": "LiteBBS 版式综合社区（建站技术、域名、主机服务器、资源分享、羊毛福利），2026-11-29 实测：/rss/index.xml 带浏览器 UA 200、text/xml、13.6KB（裸 UA 403，须带 UA 抓）、23 条（前 3 条是 2025 年置顶的新人报道/版规/禁政治帖，需按 pubDate 过滤）；首页与 /?mod=guide&view=newthread 也 200，但 /forum.php 路径被 Cloudflare 拦成 403 challenge，故走 /rss/index.xml。另有板块级 feed（forum-1.xml 等）与 sitemap.xml。站内以域名/建站/主机话题为主，「本周随机红包」「黑色星期五」等福利帖只作线索，收录回溯品牌官网。"
+      "note": "LiteBBS 版式综合社区（建站技术、域名、主机服务器、资源分享、羊毛福利），2026-11-29 实测：/rss/index.xml 带浏览器 UA 200、text/xml、13.6KB（裸 UA 403，须带 UA 抓）、23 条（前 3 条是 2025 年置顶的新人报道/版规/禁政治帖，需按 pubDate 过滤）；首页与 /?mod=guide&view=newthread 也 200，但 /forum.php 路径被 Cloudflare 拦成 403 challenge，故走 /rss/index.xml。另有板块级 feed（forum-1.xml 等）与 sitemap.xml。站内以域名/建站/主机话题为主，「本周随机红包」「黑色星期五」等福利帖只作线索，收录回溯品牌官网。",
+      "last_crawled_at": "2026-11-29T10:08:46Z",
+      "last_hit_at": "2026-11-29T10:08:46Z"
     },
     {
       "id": "mjj-sb",
@@ -2379,7 +2385,9 @@
       "added_at": "2026-11-29T03:45:00Z",
       "entry_url": "https://mjj.sb/?sort=post",
       "zero_streak": 0,
-      "note": "自研版式的中文主机/VPS 交流论坛（VPS 实测、CN2/9929 线路、IDC 甄别），2026-11-29 实测：无 RSS（rss.xml / atom.xml / api 全 404），robots 为 Disallow: 空（全允许）；列表入口 /?sort=post＝新帖子 200、约 62KB、首屏 30+ 主题并带「x 分钟前」相对时间；/?sort=comment＝新评论（默认首页）。首屏即见 Almond eSIM 免费 1GB、免费 eSIM 1GB/7天 74 国、搬瓦工 45 刀/年 等羊毛帖，但约七成是站群/物理机/印度 VPS 广告帖。广告与转让只作线索，收录必回溯商家官方页，站内推广码与代理转售不采。"
+      "note": "自研版式的中文主机/VPS 交流论坛（VPS 实测、CN2/9929 线路、IDC 甄别），2026-11-29 实测：无 RSS（rss.xml / atom.xml / api 全 404），robots 为 Disallow: 空（全允许）；列表入口 /?sort=post＝新帖子 200、约 62KB、首屏 30+ 主题并带「x 分钟前」相对时间；/?sort=comment＝新评论（默认首页）。首屏即见 Almond eSIM 免费 1GB、免费 eSIM 1GB/7天 74 国、搬瓦工 45 刀/年 等羊毛帖，但约七成是站群/物理机/印度 VPS 广告帖。广告与转让只作线索，收录必回溯商家官方页，站内推广码与代理转售不采。",
+      "last_crawled_at": "2026-11-29T10:08:46Z",
+      "last_hit_at": "2026-11-29T10:08:46Z"
     },
     {
       "id": "linux-sb",
@@ -2398,7 +2406,9 @@
       "added_at": "2026-11-29T03:45:00Z",
       "entry_url": "https://linux.sb/index.php?sort=post",
       "zero_streak": 0,
-      "note": "烧饼社区 LINUX.SB（AI 技术交流为主，兼主机与资源），与 sb.sb 同族但独立站点。2026-11-29 实测：无 RSS（rss.xml/atom.xml/api 404）；列表入口 /index.php?sort=post＝新帖子带浏览器 UA 200、约 164KB（裸 UA 403）、50+ 主题带相对时间（注：首页首屏混有置顶老帖，按时间过滤）；另有 sort=comment / lucky / card / red_packet。robots 声明 Content-Signal: search=yes,ai-train=no,use=reference 并屏蔽 ClaudeBot/GPTBot 等训练爬虫——本站按「reference（检索引用）」用途只读、不训练、不转载大段原文，符合其声明。站内高频为公益 AI 中转站、免费 KEY、学生优惠（Gemini 学生优惠、MLH 免费 Cursor Pro）、积分抽奖；只作线索，收录一律回溯品牌官网，公益站与共享 KEY 不收录。"
+      "note": "烧饼社区 LINUX.SB（AI 技术交流为主，兼主机与资源），与 sb.sb 同族但独立站点。2026-11-29 实测：无 RSS（rss.xml/atom.xml/api 404）；列表入口 /index.php?sort=post＝新帖子带浏览器 UA 200、约 164KB（裸 UA 403）、50+ 主题带相对时间（注：首页首屏混有置顶老帖，按时间过滤）；另有 sort=comment / lucky / card / red_packet。robots 声明 Content-Signal: search=yes,ai-train=no,use=reference 并屏蔽 ClaudeBot/GPTBot 等训练爬虫——本站按「reference（检索引用）」用途只读、不训练、不转载大段原文，符合其声明。站内高频为公益 AI 中转站、免费 KEY、学生优惠（Gemini 学生优惠、MLH 免费 Cursor Pro）、积分抽奖；只作线索，收录一律回溯品牌官网，公益站与共享 KEY 不收录。",
+      "last_crawled_at": "2026-11-29T10:08:46Z",
+      "last_hit_at": "2026-11-29T10:08:46Z"
     },
     {
       "id": "crskey",
@@ -2416,7 +2426,9 @@
       "added_at": "2026-11-29T03:45:00Z",
       "entry_url": "https://bbs.crskey.com/forum.php?mod=rss",
       "zero_streak": 0,
-      "note": "繁体中文「免費資源聚集地」（Discuz!），收录免费主机/邮箱/域名/云存储/在线服务。2026-11-29 实测：首页为静态入口页（3KB），forum.php?mod=rss 直连 200、text/xml、20 条、UTF-8，title＋description＋pubDate 齐全、约 1.2s；robots 声明 Content-Signal: search=yes,ai-train=no,use=reference 并屏蔽 ClaudeBot 等训练爬虫，本站按只读引用使用、不训练不转载。近 20 帖如 Emayler 免费自定义域名邮箱、20Dragons 免费二级域名、LXI.DE 免费虚拟主机、CloudGate 100GB 云存储——与本站「免费资源」定位高度契合，但风格偏「免费即收录」：收录仍需逐条核官方条款（额度、期限、是否要域名/绑卡），免费空间与免费域名类条目按既有门槛判是否入库。"
+      "note": "繁体中文「免費資源聚集地」（Discuz!），收录免费主机/邮箱/域名/云存储/在线服务。2026-11-29 实测：首页为静态入口页（3KB），forum.php?mod=rss 直连 200、text/xml、20 条、UTF-8，title＋description＋pubDate 齐全、约 1.2s；robots 声明 Content-Signal: search=yes,ai-train=no,use=reference 并屏蔽 ClaudeBot 等训练爬虫，本站按只读引用使用、不训练不转载。近 20 帖如 Emayler 免费自定义域名邮箱、20Dragons 免费二级域名、LXI.DE 免费虚拟主机、CloudGate 100GB 云存储——与本站「免费资源」定位高度契合，但风格偏「免费即收录」：收录仍需逐条核官方条款（额度、期限、是否要域名/绑卡），免费空间与免费域名类条目按既有门槛判是否入库。",
+      "last_crawled_at": "2026-11-29T10:08:46Z",
+      "last_hit_at": "2026-11-29T10:08:46Z"
     },
     {
       "id": "aipromonow",
@@ -2454,7 +2466,9 @@
       "added_at": "2026-11-29T06:45:00Z",
       "entry_url": "https://www.itimo.cc/",
       "zero_streak": 0,
-      "note": "个人技术资源库（页脚蜀ICP备2020031578号-2），栏目为 AI资源 / 活动教程 / 软件工具 / 精选开源项目 / AI工具导航；2026-11-29 实测首页「最新文章」10 条，日期 2026-11-25～11-28。入口：全站 SSR HTML，不带 UA 也 200（首页 117KB，1.1–1.8s）；无 RSS（/feed、/rss.xml、/feed.xml、/atom.xml 全 404）、无 API（/api/* 404）；robots 全站 Allow（Sitemap 行误写成 itimo.cc//sitemap.xml，双斜杠无碍）。sitemap.xml 534 条（527 篇 /post/）但不带 lastmod，只能按 post id 增量：id 自增且越大越新（最新 /post/111730、111729…），记下本轮最大 id 即可。分栏目列表 SSR 按日期倒序：/activity-tutorial（14 条/页，最贴合本库：URnetwork 家宽 0 成本、千问办公限时 1 月会员、讯飞白送 10 亿 token）、/ai-resource（15 条/页）、/software-tools，均有 ?page=N 翻页。正文极短（一段介绍 + 「访问地址」外链），只作线索入口，收录须开官方页核金额、截止与资格。站内混有娱乐与导航内容（云吸猫、手相术、系统镜像下载），与优惠无关的跳过；另有本站「羊毛情报局」与「AI 优惠雷达」的推介文（2026-11-27/11-28，337/430 阅读、评分 4.1），属互推，不作收录依据。"
+      "note": "个人技术资源库（页脚蜀ICP备2020031578号-2），栏目为 AI资源 / 活动教程 / 软件工具 / 精选开源项目 / AI工具导航；2026-11-29 实测首页「最新文章」10 条，日期 2026-11-25～11-28。入口：全站 SSR HTML，不带 UA 也 200（首页 117KB，1.1–1.8s）；无 RSS（/feed、/rss.xml、/feed.xml、/atom.xml 全 404）、无 API（/api/* 404）；robots 全站 Allow（Sitemap 行误写成 itimo.cc//sitemap.xml，双斜杠无碍）。sitemap.xml 534 条（527 篇 /post/）但不带 lastmod，只能按 post id 增量：id 自增且越大越新（最新 /post/111730、111729…），记下本轮最大 id 即可。分栏目列表 SSR 按日期倒序：/activity-tutorial（14 条/页，最贴合本库：URnetwork 家宽 0 成本、千问办公限时 1 月会员、讯飞白送 10 亿 token）、/ai-resource（15 条/页）、/software-tools，均有 ?page=N 翻页。正文极短（一段介绍 + 「访问地址」外链），只作线索入口，收录须开官方页核金额、截止与资格。站内混有娱乐与导航内容（云吸猫、手相术、系统镜像下载），与优惠无关的跳过；另有本站「羊毛情报局」与「AI 优惠雷达」的推介文（2026-11-27/11-28，337/430 阅读、评分 4.1），属互推，不作收录依据。",
+      "last_crawled_at": "2026-11-29T10:08:46Z",
+      "last_hit_at": "2026-11-29T10:08:46Z"
     }
   ],
   "paused_sources": [
