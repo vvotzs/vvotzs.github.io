@@ -56,7 +56,7 @@
     },
     "search_group": "entries[].kind=search_group：domains 最多 4 个，整组每轮只发 1 条 `(site:a OR site:b …) (词集)` 查询；after_date = last_crawled_at − 1 天（首抓取今天 − 30 天）；blocked 域名只核验不抓取（优先合作方/发行方官方页，否则每天最多 1 次浏览器开 verify_urls）；「这组有产出」= 至少 1 条结果 URL 落在组内域名、其 url 与 dedup_key 都不在 deals/candidates，且按 Q4(e) 写成候选/条目，满足才 --mark-hit；discovered_from 写 `<组id>:<域名>`；零结果用 --mark-zero，下次自动改用 fallback 词集",
     "manual_policy": "status=manual 的源留在表内注明手动，但不进调度、不占 P1/P2 源位、不参与降频，只在线索出现时人工核",
-    "updated_at": "2026-11-29T14:45:00+08:00"
+    "updated_at": "2026-11-29T14:50:00+08:00"
   },
   "keyword_groups": [
     {
@@ -2434,7 +2434,7 @@
       "added_at": "2026-11-29T06:45:00Z",
       "entry_url": "https://www.aipromonow.com/sitemap.xml",
       "zero_streak": 0,
-      "note": "中文 AI 优惠聚合站，自带人工核验：首页统计 442 条收录 / 281 条进行中 / 本周截止 35（2026-11-29 14:40 实测）。入口实测：首页与 /en 必须带浏览器 UA，裸 curl（默认 UA）直连 403 只有 5KB 拦截页，带 UA 则 200 / 351KB / 0.06s；robots.txt 全站 Allow、仅 Disallow /api/ 并声明 sitemap；无 RSS（/feed、/rss、/feed.xml、/atom.xml 均 404，/rss.xml 为 410）。主入口走 sitemap.xml：200 / 1.03MB / 0.07s / 5582 个 loc，其中 3077 条为 /promos/ 链接（中英成对，约 1540 条），带 lastmod，2026-11-29T06:29Z（北京 14:29）仍在增量更新，按 lastmod 比对即可捞出新条目与改价条目。列表页 /deals 也能 SSR 直读（25 条/页、?page=1..19、共 442 条），但默认是站内推荐序不是时间序，故以 sitemap lastmod 为准。/api/promos 虽返回 200 JSON（119KB），robots 明确 Disallow /api/，不采。详情页 SSR 结构完整：适用套餐、参与条件、领取截止（如「2026-12-15」）、领取步骤与官方来源链接，可直接引用事实。内容以 AI 订阅折扣、免费额度、体验卡、重置卡为主（Claude Guest Pass 7 天、Cursor/Qoder/OpenRouter/智谱 GLM、天翼 Xing4.1-Preview 10 亿 Tokens），与本库 ai/software 重叠度高；只作线索与事实来源，金额、资格与截止一律回溯品牌官方页。站内「社区核验 4575」等为社区指标，不作优惠价值依据。"
+      "note": "中文 AI 优惠聚合站，自带人工核验：首页统计 442 条收录 / 281 条进行中 / 本周截止 35（2026-11-29 14:40 实测）。入口实测：全站在 Cloudflare 托管挑战后面（403 响应带 cf-mitigated: challenge、「Just a moment...」5KB 页），裸 curl（默认 UA）首页与 sitemap 均 403；带浏览器 UA 则稳定 200（首页 351KB / 0.06s、sitemap 1.03MB / 0.07s，2026-11-29 各连测 3 次全过）。某轮若被重新挑战（换出口 IP 或抓取频率升高时可能），改用浏览器会话开 sitemap，不要连续重试。robots.txt 全站 Allow、仅 Disallow /api/ 并声明 sitemap；无 RSS（/feed、/rss、/feed.xml、/atom.xml 均 404，/rss.xml 为 410）。主入口走 sitemap.xml：200 / 1.03MB / 0.07s / 5582 个 loc，其中 3077 条为 /promos/ 链接（中英成对，约 1540 条），带 lastmod，2026-11-29T06:29Z（北京 14:29）仍在增量更新，按 lastmod 比对即可捞出新条目与改价条目。列表页 /deals 也能 SSR 直读（25 条/页、?page=1..19、共 442 条），但默认是站内推荐序不是时间序，故以 sitemap lastmod 为准。/api/promos 虽返回 200 JSON（119KB），robots 明确 Disallow /api/，不采。详情页 SSR 结构完整：适用套餐、参与条件、领取截止（如「2026-12-15」）、领取步骤与官方来源链接，可直接引用事实。内容以 AI 订阅折扣、免费额度、体验卡、重置卡为主（Claude Guest Pass 7 天、Cursor/Qoder/OpenRouter/智谱 GLM、天翼 Xing4.1-Preview 10 亿 Tokens），与本库 ai/software 重叠度高；只作线索与事实来源，金额、资格与截止一律回溯品牌官方页。站内「社区核验 4575」等为社区指标，不作优惠价值依据。"
     },
     {
       "id": "itimo",
