@@ -1,9 +1,9 @@
 {
   "schema": 1,
-  "generated_at": "2026-11-29T11:45:00+08:00",
+  "generated_at": "2026-11-29T14:45:00+08:00",
   "_meta": {
     "title": "羊毛情报局采集源表（P0/P1/P2 分层调度）",
-    "basis": "Hark 第七轮合并定稿 + 第八轮充值平台整合（2026-11-21）：18 个数字充值/礼品卡平台合并为 4 个 search_group + 1 个 rss，二手 key 五家（Eneba/G2A/Kinguin/G2G/U7BUY）转 status=manual；第九轮（2026-11-21 深夜深挖 OTA / 航司 / 媒体联名）：新增 ota-airline-esim（P1）、airline-esim-partners（P2）、media-event-esim（P2）三个 search_group 与同名 term_sets；第十轮（2026-11-22）：新增 banknav（P1，list，海外银行卡/eSIM/券商导航），1point3acres 因 403 拦截与零产出降为 P2；第十一轮（2026-11-23）：Jun 拍板改为 24 小时整点每小时一轮、取消夜间休眠，分级周期改为 P0=1h / P1=3h / P2=24h（x-deals 起 P0 cadence 1h），每轮源位 12→30、P2 每轮保底 1→2；第十二轮（2026-11-26，Jun 指令）：接入 promodescuentos.com（P0 1h，RSS /rss/todas）与 Pepper 家族 hotukdeals / mydealz / dealabs / chollometro / pepper.pl / nl.pepper.com / preisjaeger.at 及 slickdeals（P1 3h，均实测 RSS 直连 200）；pepper.it 2025-08-14 停站、pelando.com.br 与 desidime.com 为 Cloudflare 403、redflagdeals.com 无可用 RSS，三者只走 web_search / 浏览器兜底；第十三轮（2026-11-27，Jun 指令）：接入 YouTube 频道 @ddktricks（channel_id UCwvqKV96OXClu581qZZ_0Uw，P1 3h，官方 videos.xml RSS 实测 200/15 条）——该频道以免费 eSIM 教程为主，视频只作线索，收录一律回溯品牌官网条款，排除 Telegram 转售与订阅陷阱。第十四轮（2026-11-27，Jun 指令）：接入萌社区 moe.one 福利版（forum-4，P2 24h，list，无 RSS，最新优先列表 forum-4-1.htm?digest=5）——近 30 天帖子以自建节点/长效接码/公益 AI 中转为主，只作线索，收录一律回溯官方源；第十五轮（2026-11-28，Jun 拍板 #21016）：接入 yeeach 每日分享（P0 1h，rss，/category/daily/feed/ 实测 200/15 条，WordPress 分类 feed）与 Agent.sb 羊毛论坛（P0 1h，list，Flarum JSON:API /api/discussions?sort=-createdAt 实测 200、首页亦已恢复 200，此前 500 为临时故障）——两站均为线索站，收录一律回溯品牌官网；agent.sb 帖内的裸卡号、拼车代充与 MITM 绕过资格一律不采。第十六轮（2026-11-28，Jun 拍板 #21895）：全站巡检降频省额度——每轮由「每小时一轮、每轮 30 个源位」改为「每 3 小时一轮（每天 8 轮）、每轮 25 个源位」，分级周期 P0 1h→3h / P1 3h→24h / P2 24h→168h，P2 每轮保底 2→1（每周 56 个 P2 源位），P2 调度上限 49→56；重核仍每轮 4 条。第十七轮（2026-11-29，Jun 拍板「书签论坛全设 P0 + 每轮上限提至 35」）：把书签里的中文论坛全部提到 P0——原 P1 的 linux-do / nodeseek / nodeloc / naixi / free8 / hostloc / 2libra / withgoddess 8 个升为 P0 3h；复活原 P2 暂停的 1024.day（改 Flarum JSON:API 直抓）与 sb.sb（改 rss.xml）；新接入恩山无线论坛（Discuz，RSS 关闭、改用极客软件版面列表）、吾爱破解（GBK RSS）、见山论坛（/rss/index.xml，/forum.php 被 Cloudflare 403）、MJJ 全球主机交流 mjj.sb（?sort=post）、烧饼社区 linux.sb（index.php?sort=post）、CrsKEY 論壇（免費資源 RSS）6 个；www.blog.do（纯博客导航）与 yunitalk.uk（英国留学生同城生活圈，正文为校园生活/二手闲置，且为 Supabase SPA 无直抓入口）排除。每轮源位 25→35，P0 共 24 个全进每轮，P1/P2 仍有槽位。",
+    "basis": "Hark 第七轮合并定稿 + 第八轮充值平台整合（2026-11-21）：18 个数字充值/礼品卡平台合并为 4 个 search_group + 1 个 rss，二手 key 五家（Eneba/G2A/Kinguin/G2G/U7BUY）转 status=manual；第九轮（2026-11-21 深夜深挖 OTA / 航司 / 媒体联名）：新增 ota-airline-esim（P1）、airline-esim-partners（P2）、media-event-esim（P2）三个 search_group 与同名 term_sets；第十轮（2026-11-22）：新增 banknav（P1，list，海外银行卡/eSIM/券商导航），1point3acres 因 403 拦截与零产出降为 P2；第十一轮（2026-11-23）：Jun 拍板改为 24 小时整点每小时一轮、取消夜间休眠，分级周期改为 P0=1h / P1=3h / P2=24h（x-deals 起 P0 cadence 1h），每轮源位 12→30、P2 每轮保底 1→2；第十二轮（2026-11-26，Jun 指令）：接入 promodescuentos.com（P0 1h，RSS /rss/todas）与 Pepper 家族 hotukdeals / mydealz / dealabs / chollometro / pepper.pl / nl.pepper.com / preisjaeger.at 及 slickdeals（P1 3h，均实测 RSS 直连 200）；pepper.it 2025-08-14 停站、pelando.com.br 与 desidime.com 为 Cloudflare 403、redflagdeals.com 无可用 RSS，三者只走 web_search / 浏览器兜底；第十三轮（2026-11-27，Jun 指令）：接入 YouTube 频道 @ddktricks（channel_id UCwvqKV96OXClu581qZZ_0Uw，P1 3h，官方 videos.xml RSS 实测 200/15 条）——该频道以免费 eSIM 教程为主，视频只作线索，收录一律回溯品牌官网条款，排除 Telegram 转售与订阅陷阱。第十四轮（2026-11-27，Jun 指令）：接入萌社区 moe.one 福利版（forum-4，P2 24h，list，无 RSS，最新优先列表 forum-4-1.htm?digest=5）——近 30 天帖子以自建节点/长效接码/公益 AI 中转为主，只作线索，收录一律回溯官方源；第十五轮（2026-11-28，Jun 拍板 #21016）：接入 yeeach 每日分享（P0 1h，rss，/category/daily/feed/ 实测 200/15 条，WordPress 分类 feed）与 Agent.sb 羊毛论坛（P0 1h，list，Flarum JSON:API /api/discussions?sort=-createdAt 实测 200、首页亦已恢复 200，此前 500 为临时故障）——两站均为线索站，收录一律回溯品牌官网；agent.sb 帖内的裸卡号、拼车代充与 MITM 绕过资格一律不采。第十六轮（2026-11-28，Jun 拍板 #21895）：全站巡检降频省额度——每轮由「每小时一轮、每轮 30 个源位」改为「每 3 小时一轮（每天 8 轮）、每轮 25 个源位」，分级周期 P0 1h→3h / P1 3h→24h / P2 24h→168h，P2 每轮保底 2→1（每周 56 个 P2 源位），P2 调度上限 49→56；重核仍每轮 4 条。第十七轮（2026-11-29，Jun 拍板「书签论坛全设 P0 + 每轮上限提至 35」）：把书签里的中文论坛全部提到 P0——原 P1 的 linux-do / nodeseek / nodeloc / naixi / free8 / hostloc / 2libra / withgoddess 8 个升为 P0 3h；复活原 P2 暂停的 1024.day（改 Flarum JSON:API 直抓）与 sb.sb（改 rss.xml）；新接入恩山无线论坛（Discuz，RSS 关闭、改用极客软件版面列表）、吾爱破解（GBK RSS）、见山论坛（/rss/index.xml，/forum.php 被 Cloudflare 403）、MJJ 全球主机交流 mjj.sb（?sort=post）、烧饼社区 linux.sb（index.php?sort=post）、CrsKEY 論壇（免費資源 RSS）6 个；www.blog.do（纯博客导航）与 yunitalk.uk（英国留学生同城生活圈，正文为校园生活/二手闲置，且为 Supabase SPA 无直抓入口）排除。每轮源位 25→35，P0 共 24 个全进每轮，P1/P2 仍有槽位。第十八轮（2026-11-29，Jun 指令）：接入 AI 优惠雷达 aipromonow.com（P0 3h，list，无 RSS，改以 sitemap.xml 的 lastmod 做增量；裸 curl 403，须带浏览器 UA）与 ITIMO 创新库 itimo.cc（P0 3h，list，无 RSS 与 API，首页最新文章 + 分栏目列表按日期倒序，sitemap 无 lastmod 只能按 post id 增量）——两站均为 AI 资源/优惠线索站，收录一律回溯品牌官方页；P0 24→26，每轮 35 个源位仍留 8 个给 P1、1 个给 P2。",
     "cadence": {
       "rounds_per_day": 8,
       "round_times_local": [
@@ -23,14 +23,14 @@
       "p2_reserve_per_round": 1
     },
     "tier_policy": {
-      "P0": "每 3 小时都跑（cadence 3h，priority 3，共 24 个）：投稿队列、X 检索、可直抓的 TG 优惠频道、HN/Show HN、GitHub Trending、书签里的中文论坛（主机/VPS/软件/免费资源/羊毛）",
+      "P0": "每 3 小时都跑（cadence 3h，priority 3，共 26 个）：投稿队列、X 检索、可直抓的 TG 优惠频道、HN/Show HN、GitHub Trending、书签里的中文论坛（主机/VPS/软件/免费资源/羊毛），以及 AI 优惠聚合站 aipromonow / itimo",
       "P1": "每天轮换 1 次（cadence 24h，priority 2，≤120 个，现 36 个）：核心论坛、海外羊毛站、Reddit、AI 首发榜，以及 3 个 search_group 充值源 topup-telecom / topup-game / topup-giftcard",
       "P2": "每周轮换 1 次（cadence 168h，priority 1）：其余外语社区、小众博客、长尾平台（含 topup-longtail 与 coinsbee-blog），总数 ≤56",
       "priority": "priority 由 tier 推导（P0=3 / P1=2 / P2=1），不单独存；本表不存主观可信度评语，也不存 data_quality",
       "categories": "表示该源最强的情报主题，仅用于关键词组匹配；所有源仍按全品类原则抓取，不把站点窄化成单一分类",
       "entry_type": "rss > md > list > search：有 feed 用 feed，Discourse 用 /latest.md，无入口才走站内关键词检索"
     },
-    "selection": "先取全部到期 P0（24 个，全会进每轮），再按逾期倍数取 P1，最后取 P2；每轮（3 小时）最多 35 个源，P2 每轮保底 1 个，避免长尾饥饿",
+    "selection": "先取全部到期 P0（26 个，全会进每轮），再按逾期倍数取 P1，最后取 P2；每轮（3 小时）最多 35 个源，P2 每轮保底 1 个，避免长尾饥饿",
     "keyword_rotation": {
       "rule": "本轮组号 g = round_index % 6，6 组依次为 境外金融 → 数字居民 → 通信资源 → AI 与软件 → 云计算 → 返利羊毛；每个 search 源只用 1 组、最多 3 个词并用 OR 连接，源分类与当前组不匹配时顺延到下一个匹配的组",
       "p0_exception": "P0 里的 X 公开检索仍需关键词（其余 P0 都是直抓入口，不用关键词）",
@@ -39,16 +39,16 @@
     },
     "capacity": {
       "slots_per_day": 280,
-      "P0_slots_per_day": 192,
-      "P1_slots_per_day": 80,
+      "P0_slots_per_day": 208,
+      "P1_slots_per_day": 64,
       "P2_slots_per_day": 8,
-      "note": "每轮 35 个源位 × 8 轮（每 3 小时一轮）= 每日 280；P0 24 个 ×8=192，P1 剩 10 个/轮 ×8=80 个源位（现有 P1 36 个 → 约 3.6 轮 / 10.8h 轮完一遍），P2 每轮 1 个 = 8（现有 45 个 → 约 45 轮 / 5.6 天轮完）"
+      "note": "每轮 35 个源位 × 8 轮（每 3 小时一轮）= 每日 280；P0 26 个 ×8=208，P1 剩 8 个/轮（35−26−1 个 P2 保底）×8=64 个源位（现有 P1 36 个 → 4.5 轮 / 13.5h 轮完一遍），P2 每轮 1 个 = 8（现有 45 个 → 约 45 轮 / 5.6 天轮完）"
     },
     "writeback": "plan_round.py --mark-done / --mark-hit / --mark-zero 回写 last_crawled_at、last_hit_at 与 zero_streak；P0 14 天无产出→P1、P1 30 天→P2、P2 90 天→paused（manual 源不参与；升级只能人工）",
     "paused_policy": "paused_sources 不进调度、不占 P2 配额；恢复用 plan_round.py 的 --activate 或人工移回 sources",
     "counts": {
-      "scheduled": 110,
-      "P0": 24,
+      "scheduled": 112,
+      "P0": 26,
       "P1": 36,
       "P2": 45,
       "manual": 5,
@@ -56,7 +56,7 @@
     },
     "search_group": "entries[].kind=search_group：domains 最多 4 个，整组每轮只发 1 条 `(site:a OR site:b …) (词集)` 查询；after_date = last_crawled_at − 1 天（首抓取今天 − 30 天）；blocked 域名只核验不抓取（优先合作方/发行方官方页，否则每天最多 1 次浏览器开 verify_urls）；「这组有产出」= 至少 1 条结果 URL 落在组内域名、其 url 与 dedup_key 都不在 deals/candidates，且按 Q4(e) 写成候选/条目，满足才 --mark-hit；discovered_from 写 `<组id>:<域名>`；零结果用 --mark-zero，下次自动改用 fallback 词集",
     "manual_policy": "status=manual 的源留在表内注明手动，但不进调度、不占 P1/P2 源位、不参与降频，只在线索出现时人工核",
-    "updated_at": "2026-11-29T11:45:00+08:00"
+    "updated_at": "2026-11-29T14:45:00+08:00"
   },
   "keyword_groups": [
     {
@@ -2416,6 +2416,44 @@
       "entry_url": "https://bbs.crskey.com/forum.php?mod=rss",
       "zero_streak": 0,
       "note": "繁体中文「免費資源聚集地」（Discuz!），收录免费主机/邮箱/域名/云存储/在线服务。2026-11-29 实测：首页为静态入口页（3KB），forum.php?mod=rss 直连 200、text/xml、20 条、UTF-8，title＋description＋pubDate 齐全、约 1.2s；robots 声明 Content-Signal: search=yes,ai-train=no,use=reference 并屏蔽 ClaudeBot 等训练爬虫，本站按只读引用使用、不训练不转载。近 20 帖如 Emayler 免费自定义域名邮箱、20Dragons 免费二级域名、LXI.DE 免费虚拟主机、CloudGate 100GB 云存储——与本站「免费资源」定位高度契合，但风格偏「免费即收录」：收录仍需逐条核官方条款（额度、期限、是否要域名/绑卡），免费空间与免费域名类条目按既有门槛判是否入库。"
+    },
+    {
+      "id": "aipromonow",
+      "name": "AI 优惠雷达（AI Promo Now）",
+      "url": "https://www.aipromonow.com/",
+      "tier": "P0",
+      "entry_type": "list",
+      "cadence_h": 3,
+      "categories": [
+        "ai",
+        "software",
+        "cloud"
+      ],
+      "lang": "zh",
+      "status": "active",
+      "added_at": "2026-11-29T06:45:00Z",
+      "entry_url": "https://www.aipromonow.com/sitemap.xml",
+      "zero_streak": 0,
+      "note": "中文 AI 优惠聚合站，自带人工核验：首页统计 442 条收录 / 281 条进行中 / 本周截止 35（2026-11-29 14:40 实测）。入口实测：首页与 /en 必须带浏览器 UA，裸 curl（默认 UA）直连 403 只有 5KB 拦截页，带 UA 则 200 / 351KB / 0.06s；robots.txt 全站 Allow、仅 Disallow /api/ 并声明 sitemap；无 RSS（/feed、/rss、/feed.xml、/atom.xml 均 404，/rss.xml 为 410）。主入口走 sitemap.xml：200 / 1.03MB / 0.07s / 5582 个 loc，其中 3077 条为 /promos/ 链接（中英成对，约 1540 条），带 lastmod，2026-11-29T06:29Z（北京 14:29）仍在增量更新，按 lastmod 比对即可捞出新条目与改价条目。列表页 /deals 也能 SSR 直读（25 条/页、?page=1..19、共 442 条），但默认是站内推荐序不是时间序，故以 sitemap lastmod 为准。/api/promos 虽返回 200 JSON（119KB），robots 明确 Disallow /api/，不采。详情页 SSR 结构完整：适用套餐、参与条件、领取截止（如「2026-12-15」）、领取步骤与官方来源链接，可直接引用事实。内容以 AI 订阅折扣、免费额度、体验卡、重置卡为主（Claude Guest Pass 7 天、Cursor/Qoder/OpenRouter/智谱 GLM、天翼 Xing4.1-Preview 10 亿 Tokens），与本库 ai/software 重叠度高；只作线索与事实来源，金额、资格与截止一律回溯品牌官方页。站内「社区核验 4575」等为社区指标，不作优惠价值依据。"
+    },
+    {
+      "id": "itimo",
+      "name": "ITIMO 创新库（AI 资源 / 活动教程 / 软件工具）",
+      "url": "https://www.itimo.cc/",
+      "tier": "P0",
+      "entry_type": "list",
+      "cadence_h": 3,
+      "categories": [
+        "ai",
+        "software",
+        "cloud"
+      ],
+      "lang": "zh",
+      "status": "active",
+      "added_at": "2026-11-29T06:45:00Z",
+      "entry_url": "https://www.itimo.cc/",
+      "zero_streak": 0,
+      "note": "个人技术资源库（页脚蜀ICP备2020031578号-2），栏目为 AI资源 / 活动教程 / 软件工具 / 精选开源项目 / AI工具导航；2026-11-29 实测首页「最新文章」10 条，日期 2026-11-25～11-28。入口：全站 SSR HTML，不带 UA 也 200（首页 117KB，1.1–1.8s）；无 RSS（/feed、/rss.xml、/feed.xml、/atom.xml 全 404）、无 API（/api/* 404）；robots 全站 Allow（Sitemap 行误写成 itimo.cc//sitemap.xml，双斜杠无碍）。sitemap.xml 534 条（527 篇 /post/）但不带 lastmod，只能按 post id 增量：id 自增且越大越新（最新 /post/111730、111729…），记下本轮最大 id 即可。分栏目列表 SSR 按日期倒序：/activity-tutorial（14 条/页，最贴合本库：URnetwork 家宽 0 成本、千问办公限时 1 月会员、讯飞白送 10 亿 token）、/ai-resource（15 条/页）、/software-tools，均有 ?page=N 翻页。正文极短（一段介绍 + 「访问地址」外链），只作线索入口，收录须开官方页核金额、截止与资格。站内混有娱乐与导航内容（云吸猫、手相术、系统镜像下载），与优惠无关的跳过；另有本站「羊毛情报局」与「AI 优惠雷达」的推介文（2026-11-27/11-28，337/430 阅读、评分 4.1），属互推，不作收录依据。"
     }
   ],
   "paused_sources": [
