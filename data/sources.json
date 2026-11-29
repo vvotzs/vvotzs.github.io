@@ -242,8 +242,8 @@
       "lang": "zh",
       "status": "active",
       "added_at": "2026-11-21T10:30:00Z",
-      "last_crawled_at": "2026-11-28T17:59:55Z",
-      "last_hit_at": "2026-11-28T15:07:06Z",
+      "last_crawled_at": "2026-11-29T00:12:13Z",
+      "last_hit_at": "2026-11-29T00:12:13Z",
       "search_domains": [
         "x.com"
       ],
@@ -266,7 +266,7 @@
       "lang": "zh",
       "status": "active",
       "added_at": "2026-11-21T10:30:00Z",
-      "last_crawled_at": "2026-11-28T17:59:55Z",
+      "last_crawled_at": "2026-11-29T00:12:13Z",
       "last_hit_at": "2026-11-27T03:17:15Z",
       "entry_url": "https://mini.appdo.xyz/rss.json",
       "zero_streak": 0
@@ -286,7 +286,7 @@
       "lang": "en",
       "status": "active",
       "added_at": "2026-11-21T10:30:00Z",
-      "last_crawled_at": "2026-11-28T17:59:55Z",
+      "last_crawled_at": "2026-11-29T00:12:13Z",
       "last_hit_at": "2026-11-26T13:30:12Z",
       "entry_url": "https://news.ycombinator.com/rss",
       "zero_streak": 0
@@ -306,7 +306,7 @@
       "lang": "en",
       "status": "active",
       "added_at": "2026-11-21T10:30:00Z",
-      "last_crawled_at": "2026-11-28T17:59:55Z",
+      "last_crawled_at": "2026-11-29T00:12:13Z",
       "last_hit_at": "2026-11-27T21:17:17Z",
       "zero_streak": 0
     },
@@ -328,7 +328,7 @@
       "entry_url": "https://www.promodescuentos.com/rss/todas",
       "zero_streak": 0,
       "note": "RSS 直连 200（普通 UA，无 Cloudflare），30 条/次，item 带 <category> 与 pepper:merchant 商家+价格；分组 feed 可补读 /rss/grupo/gratis（免单）、/rss/grupo/telefonia-celular（手机通讯）",
-      "last_crawled_at": "2026-11-28T17:59:55Z",
+      "last_crawled_at": "2026-11-29T00:12:13Z",
       "last_hit_at": "2026-11-27T23:12:35Z"
     },
     {
@@ -349,7 +349,7 @@
       "entry_url": "https://yeeach.com/category/daily/feed/",
       "zero_streak": 0,
       "note": "WordPress 分类 feed 直连 200（2026-11-28 实测两次，无 Cloudflare），15 条/次，北京时间每天约 05:00 发一篇「要福利每日分享」。feed 的 description 只有开头摘要，正文要读文章页（/?p=<id> 会 301 到 /<id>/<slug>/）。日报主体是开源软件 / AI 工具，优惠部分常引自乐无限 lewuxian.com 频道，这类条目多半已被其他源收过，收录一律回溯品牌官网。2026-11-28 首读最近 6 篇（11-23~11-28）无新增：PrivJet 1GB eSIM、Kiro 1 万积分、AWS Quick 30 天、IPv64 免费 DynDNS、URnetwork 住宅出口均已收录；11-28 篇里还盘点了本站 vvotzs.github.io。",
-      "last_crawled_at": "2026-11-28T17:59:55Z"
+      "last_crawled_at": "2026-11-29T00:12:13Z"
     },
     {
       "id": "agent-sb",
