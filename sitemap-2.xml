@@ -2,6 +2,24 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
+    <loc>https://vvotzs.github.io/d/sendwave-referral/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://vvotzs.github.io/d/sendwave-referral/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vvotzs.github.io/en/d/sendwave-referral/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vvotzs.github.io/d/sendwave-referral/"/>
+    <lastmod>2026-11-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://vvotzs.github.io/en/d/sendwave-referral/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://vvotzs.github.io/d/sendwave-referral/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vvotzs.github.io/en/d/sendwave-referral/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vvotzs.github.io/d/sendwave-referral/"/>
+    <lastmod>2026-11-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://vvotzs.github.io/d/gigsky-free-esim/</loc>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://vvotzs.github.io/d/gigsky-free-esim/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://vvotzs.github.io/en/d/gigsky-free-esim/"/>
@@ -4029,24 +4047,6 @@
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://vvotzs.github.io/d/waifly-free-nodejs-panel/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://vvotzs.github.io/en/d/waifly-free-nodejs-panel/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://vvotzs.github.io/d/waifly-free-nodejs-panel/"/>
-    <lastmod>2026-11-21</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://vvotzs.github.io/d/wispbyte-free-24-7-panel/</loc>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://vvotzs.github.io/d/wispbyte-free-24-7-panel/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://vvotzs.github.io/en/d/wispbyte-free-24-7-panel/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://vvotzs.github.io/d/wispbyte-free-24-7-panel/"/>
-    <lastmod>2026-11-21</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://vvotzs.github.io/en/d/wispbyte-free-24-7-panel/</loc>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://vvotzs.github.io/d/wispbyte-free-24-7-panel/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://vvotzs.github.io/en/d/wispbyte-free-24-7-panel/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://vvotzs.github.io/d/wispbyte-free-24-7-panel/"/>
     <lastmod>2026-11-21</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>

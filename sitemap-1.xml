@@ -128,6 +128,24 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://vvotzs.github.io/archive/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://vvotzs.github.io/archive/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vvotzs.github.io/en/archive/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vvotzs.github.io/archive/"/>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://vvotzs.github.io/en/archive/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://vvotzs.github.io/archive/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vvotzs.github.io/en/archive/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vvotzs.github.io/archive/"/>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
     <loc>https://vvotzs.github.io/about/</loc>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://vvotzs.github.io/about/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://vvotzs.github.io/en/about/"/>
@@ -4029,24 +4047,6 @@
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://vvotzs.github.io/d/remitly-first-transfer/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://vvotzs.github.io/en/d/remitly-first-transfer/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://vvotzs.github.io/d/remitly-first-transfer/"/>
-    <lastmod>2026-11-19</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://vvotzs.github.io/d/sendwave-referral/</loc>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://vvotzs.github.io/d/sendwave-referral/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://vvotzs.github.io/en/d/sendwave-referral/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://vvotzs.github.io/d/sendwave-referral/"/>
-    <lastmod>2026-11-19</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://vvotzs.github.io/en/d/sendwave-referral/</loc>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://vvotzs.github.io/d/sendwave-referral/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://vvotzs.github.io/en/d/sendwave-referral/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://vvotzs.github.io/d/sendwave-referral/"/>
     <lastmod>2026-11-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>

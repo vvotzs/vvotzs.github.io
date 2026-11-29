@@ -48,6 +48,10 @@ DEALS_DIR_EN = ROOT / "en" / "d"
 CATEGORY_DIR = ROOT / "category"
 CATEGORY_DIR_EN = ROOT / "en" / "category"
 
+# 归档列表页：中文 /archive/，英文 /en/archive/（列出全部已结束条目）
+ARCHIVE_DIR = ROOT / "archive"
+ARCHIVE_DIR_EN = ROOT / "en" / "archive"
+
 # 合规页（AdSense 审核要求）：中文 /about/，英文 /en/about/；slug 见 i18n.LEGAL_PAGES
 LEGAL_SLUGS = ("about", "privacy", "disclosure")
 
@@ -68,6 +72,15 @@ def cat_path(slug: str, lang: str = "zh") -> str:
 
 def cat_url(slug: str, lang: str = "zh") -> str:
     return SITE_URL + cat_path(slug, lang)
+
+
+def archive_path(lang: str = "zh") -> str:
+    """归档列表页的站内相对路径：`archive/` 或 `en/archive/`。"""
+    return ("en/" if lang == "en" else "") + "archive/"
+
+
+def archive_url(lang: str = "zh") -> str:
+    return SITE_URL + archive_path(lang)
 
 
 def _sitemap_groups(deals: list[dict], today_iso: str) -> list[list[dict]]:
@@ -96,6 +109,13 @@ def _sitemap_groups(deals: list[dict], today_iso: str) -> list[list[dict]]:
         )
         # 目录页的 hreflang 用 zh-CN（与全站首页 / 详情页 / 合规页及页面 <head> 声明一致）
         add_pair(cat_url(slug, "zh"), cat_url(slug, "en"), cat_last, "daily", "0.9", "0.7")
+
+    # 归档列表页：/archive/ 与 /en/archive/，lastmod 取最后一条过期条目的核验 / 收录日
+    archive_last = max(
+        (lastmod_of(d, today_iso) for d in deals if d.get("status") == "expired"),
+        default=today_iso,
+    )
+    add_pair(archive_url("zh"), archive_url("en"), archive_last, "weekly", "0.5", "0.4")
 
     # 合规页：about / privacy / disclosure 中英各一份，lastmod 用相同的更新日
     for slug in LEGAL_SLUGS:

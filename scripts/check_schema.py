@@ -134,6 +134,11 @@ def check_jsonld(root: Path = ROOT, expected_howto: dict[str, bool] | None = Non
             pages.append(p)
     for pattern in ("d/*/index.html", "en/d/*/index.html", "category/*/index.html", "en/category/*/index.html"):
         pages += sorted(root.glob(pattern))
+    # 归档列表页：/archive/ 与 /en/archive/
+    for rel in ("archive/index.html", "en/archive/index.html"):
+        p = root / rel
+        if p.exists():
+            pages.append(p)
     # 合规页：/about/ /privacy/ /disclosure/ 与 /en/ 下的三份
     for slug in ("about", "privacy", "disclosure"):
         for rel in (f"{slug}/index.html", f"en/{slug}/index.html"):
@@ -187,7 +192,9 @@ def check_jsonld(root: Path = ROOT, expected_howto: dict[str, bool] | None = Non
             for wanted in ("WebPage", "BreadcrumbList"):
                 if wanted not in types:
                     errors.append(f"{rel}：缺 {wanted}")
-        elif "/category/" in rel or rel.startswith("category/"):
+        elif "/category/" in rel or rel.startswith("category/") or rel in (
+            "archive/index.html", "en/archive/index.html"
+        ):
             for wanted in ("CollectionPage", "ItemList", "BreadcrumbList"):
                 if wanted not in types:
                     errors.append(f"{rel}：缺 {wanted}")
@@ -237,7 +244,7 @@ def main() -> None:
         raise SystemExit(1)
     total = len(list(ROOT.glob("d/*/index.html"))) + len(list(ROOT.glob("en/d/*/index.html")))
     cats = len(list(ROOT.glob("category/*/index.html"))) + len(list(ROOT.glob("en/category/*/index.html")))
-    print(f"JSON-LD 全部合法：{total} 个详情页（Offer + HowTo）、{cats} 个分类目录页、2 个首页")
+    print(f"JSON-LD 全部合法：{total} 个详情页（Offer + HowTo）、{cats} 个分类目录页、2 个归档列表页、2 个首页")
 
 
 if __name__ == "__main__":

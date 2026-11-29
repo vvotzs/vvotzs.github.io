@@ -157,7 +157,6 @@ U: dict[str, tuple[str, str]] = {
     "see_more": ("还有 {m} 条没展开", "{m} more not shown"),
     "see_all_n": ("查看全部 {n} 条 →", "View all {n} →"),
     # 归档区超过内联上限时的一句说明（当前只有 4 条过期活动，平时不出现）
-    "archive_capped": ("已归档 {n} 条 · 仅列最近 {m} 条", "{n} archived · showing the latest {m}"),
     "pager_prev": ("上一页", "Previous page"),
     "pager_next": ("下一页", "Next page"),
     # 卡片
@@ -284,6 +283,34 @@ U: dict[str, tuple[str, str]] = {
     "cat_open": ("查看该分类全部优惠", "Browse this category"),
     "cat_switch_aria": ("查看这一分类的英文版", "Read this category in English"),
     "cat_switch_aria_zh": ("查看这一分类的中文版", "Read this category in Chinese"),
+    # 归档列表页（/archive/ 与 /en/archive/）：全部已结束条目按截止时间倒序
+    "archive_title": ("已结束活动档案：历史优惠、开户奖励与免费额度查档",
+                      "Ended offers archive: past bonuses, credits and freebies"),
+    "archive_desc": (
+        "羊毛情报局归档页：全部已结束的活动按截止时间倒序排列，含免费 AI 额度、Crypto 空投、"
+        "海外银行开户奖励、跨境汇款、免费 VPS 与 eSIM 流量。点开卡片可看参与门槛、适用地区与"
+        "领取步骤；每条都保留独立详情页，当年发出去的链接仍能打开，长期供查档。",
+        "Every ended offer on Deal Hunter in one place, newest deadlines first: free AI credits, crypto "
+        "airdrops, bank and remittance bonuses, free VPS and eSIM data. Open a card for requirements, "
+        "regions and steps; each offer keeps its own detail page, so older links still work.",
+    ),
+    "archive_h1": ("已结束活动档案", "Ended offers archive"),
+    "archive_lead": (
+        "全部已结束的优惠按截止时间倒序排在下面，共 {n} 条。点开卡片就能看到参与门槛、适用地区与步骤；"
+        "每条都有独立详情页，当年发出去的链接仍能打开。",
+        "Every ended offer below, newest deadline first — {n} in total. Open a card for its requirements, "
+        "regions and steps; each keeps its own detail page, so older links still work.",
+    ),
+    "archive_count": ("{n} 条已结束的活动", "{n} ended offers"),
+    "archive_sort_note": ("按截止 / 归档时间倒序", "Newest endings first"),
+    "archive_aria": ("归档列表", "Archive list"),
+    "archive_switch_aria": ("查看归档页的英文版", "Read the archive in English"),
+    "archive_switch_aria_zh": ("查看归档页的中文版", "Read the archive in Chinese"),
+    "archive_home_link": ("回首页看正在进行中的优惠", "Back to live offers on the home page"),
+    # 首页归档区底部的「查看全部」链接（/archive/ 上线后不再是一句死说明）
+    "archive_see_all": ("查看全部 {n} 条归档 →", "View all {n} archived →"),
+    "archive_see_all_aria": ("打开归档页：全部 {n} 条已结束活动",
+                             "Open the archive: all {n} ended offers"),
     # 已归档详情页顶部的「替代优惠」模块
     "alt_head": ("该活动已结束，推荐查看同类最新替代优惠",
                  "This offer has ended — check out active alternatives in the same category"),

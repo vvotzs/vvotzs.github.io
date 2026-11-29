@@ -40,6 +40,8 @@ if str(ROOT / "scripts") not in sys.path:
     sys.path.insert(0, str(ROOT / "scripts"))
 
 from common import (  # noqa: E402
+    ARCHIVE_DIR,
+    ARCHIVE_DIR_EN,
     CAT_META,
     CATEGORY_DIR,
     CATEGORY_DIR_EN,
@@ -60,6 +62,8 @@ from common import (  # noqa: E402
     TODAY_WINDOW_DAYS,
     TZ,
     added_date,
+    archive_path,
+    archive_url,
     cat_path,
     cat_url,
     compute_status,
@@ -696,6 +700,7 @@ KW_BY_CAT = {
     "cloud": "免费VPS,免费云服务器,永久免费主机,云服务器体验金,黑五主机折扣,福利羊毛",
     "esim": "免费eSIM,免费境外流量,eSIM试用,旅行上网卡,eSIM首单优惠,福利羊毛",
     "software": "免费软件,免费域名,学生免费计划,开发者礼包,订阅折扣,福利羊毛",
+    "archive": "已结束活动,历史优惠查档,往期羊毛,已结束返现,过期活动,福利羊毛",
 }
 KW_LEGAL = "福利羊毛,全球优惠,免费资源,羊毛情报局"
 
@@ -2028,11 +2033,15 @@ def module_html(
     hidden: bool = False,
     cat_slug: str | None = None,
     total: int | None = None,
+    hide_head: bool = False,
 ) -> str:
     """一个分区。cat_slug 给出时，底部渲染「查看全部 N 条 · 分类名 →」指向分类目录页。
 
     N 是该分类在效条目的实数（total），与本页内联的条数（deals）不是一回事：
     首页只内联前 HOME_CAT_CARDS 条，剩下的都在分类页上。
+    归档区（anchor="archive"）的 total 是全部已结束条目数，底部渲染「查看全部 N 条归档 →」
+    指向 /archive/；归档列表页自己用同一个分区排版，所以把 hide_head 置真，
+    标题交给页面 <h1>，并传 total=None 以免链回自己。
     """
     if jump:
         cards = [
@@ -2073,16 +2082,30 @@ def module_html(
                 f'{al(*upair("see_all_aria", name=cat_name))}>'
                 f'{ui("see_all", n=n, name=e(cat_name))}</a>'
             )
-    elif total is not None and total > len(deals):
-        # 归档区没有独立页面：超上限时只给一句说明，不造假链接
-        tail = f'<p class="all-note">{ui("archive_capped", n=total, m=len(deals))}</p>'
-    return f"""
-  <section class="module{(' hot-strip' if strip else '')}" id="{anchor}" data-mod="{anchor}" data-per="{per_page}" data-per-lg="{per_page_lg}"{' data-kind="jump"' if jump else ''}{' hidden' if hidden else ''}>
+    elif anchor == "archive" and total is not None:
+        # 归档区已有独立列表页 /archive/：底部不再写一句死说明，改成和分类区一致的
+        # 「还有 N 条没展开 · 查看全部 M 条 →」；全部都已内联时只给「查看全部 N 条归档 →」。
+        ap = "/" + archive_path(CUR_LANG)
+        see_aria = al(*upair("archive_see_all_aria", n=total))
+        if total > len(deals):
+            more = total - len(deals)
+            tail = (
+                f'<a class="see-all has-more" href="{e(ap)}" {see_aria}>'
+                f'<b class="sa-more">{ui("see_more", m=more)}</b>'
+                f'<span class="sa-sep" aria-hidden="true"> · </span>'
+                f'<span class="sa-go">{ui("see_all_n", n=total)}</span></a>'
+            )
+        else:
+            tail = f'<a class="see-all" href="{e(ap)}" {see_aria}>{ui("archive_see_all", n=total)}</a>'
+    head_html = "" if hide_head else f"""
     <header class="module-head">
       <span class="module-badge" aria-hidden="true">{icon(icon_key)}</span>
       <h2><span class="mh-t">{bi(*title)}</span> <span class="count" data-count>{count}</span></h2>
       {desc_html}
-    </header>
+    </header>"""
+    return f"""
+  <section class="module{(' hot-strip' if strip else '')}" id="{anchor}" data-mod="{anchor}" data-per="{per_page}" data-per-lg="{per_page_lg}"{' data-kind="jump"' if jump else ''}{' hidden' if hidden else ''}>
+    {head_html}
     <div class="track" data-track>
       {''.join(cards)}
     </div>
@@ -3646,7 +3669,7 @@ def render_category_page(
         archive_line = (
             f'<p class="cat-arch">{icon("archive", "cat-arch-i")}'
             f'<span>{ui("cat_archive_note", n=expired_n)}</span>'
-            f'<a href="{home}#archive">{ui("cat_archive_link")}</a></p>'
+            f'<a href="/{e(archive_path(lang))}">{ui("cat_archive_link")}</a></p>'
         )
 
     items = []
@@ -3838,6 +3861,235 @@ def write_category_pages(deals: list[dict], en_map: dict, today) -> int:
                 encoding="utf-8",
             )
             count += 1
+    return count
+
+
+# ------------------------------------------------- 归档列表页 /archive/ 与 /en/archive/
+# 全部已结束条目一页列完（按截止时间倒序），给首页归档区、分类页「查看归档」
+# 以及「已结束活动档案」这类搜索一个真正的落地页，而不是只回首页锚点。
+# 版式与分类页同源：同一个 .dp/.cat 壳、同一套 style.min.css + detail.min.css，
+# 列表用的是首页那种可展开的 .card（app.min.js 接管折叠与翻页）。
+def render_archive_page(archived: list[dict], en_map: dict, today, lang: str) -> str:
+    """归档列表页（单语）：面包屑 + 标题导语 + 全部已结束条目卡片 + 分类导航。"""
+    set_lang(lang)
+    is_en = lang == "en"
+    pick = 1 if is_en else 0
+    n = len(archived)
+    seo_title = U["archive_title"][pick]
+    h1 = U["archive_h1"][pick]
+    lead = U["archive_lead"][pick].format(n=n)
+    desc = U["archive_desc"][pick]
+
+    site_name = "Deal Hunter" if is_en else "羊毛情报局"
+    home = "/en/" if is_en else "/"
+    canon = archive_url(lang)
+    other_lang = "zh" if is_en else "en"
+    switch_href = "/" + archive_path(other_lang)
+    switch_lang = "zh-CN" if is_en else "en"
+    switch_aria = ui("archive_switch_aria_zh") if is_en else ui("archive_switch_aria")
+    og_image = OG_IMAGE_EN if is_en else OG_IMAGE
+    og_locale = "en_US" if is_en else "zh_CN"
+    og_locale_alt = "zh_CN" if is_en else "en_US"
+
+    lastmod = max(
+        (lastmod_of(d, today.isoformat()) for d in archived),
+        default=today.isoformat(),
+    )
+
+    # 分区标题由页面 <h1> 承担（hide_head）；total 传空，页底不再链回自己。
+    module = module_html(
+        "archive", "archive", U["mod_archive"], U["mod_archive_desc"],
+        archived, en_map, today, hide_head=True,
+    )
+
+    chips = []
+    for slug, meta in CAT_META.items():
+        label = CAT_EN.get(slug, (meta["label"], ""))[0] if is_en else meta["label"]
+        chips.append(
+            f'<a class="cat-chip" href="/{e(cat_path(slug, lang))}">'
+            f'{icon(CAT_ICON.get(slug, "software"), "cat-chip-i")}<span>{e(label)}</span></a>'
+        )
+
+    items = []
+    for i, deal in enumerate(archived, start=1):
+        en = en_map.get(deal["id"], {})
+        name = (en.get("title") or deal.get("title", "")) if is_en else deal.get("title", "")
+        _, name = title_parts(name)
+        items.append(
+            {"@type": "ListItem", "position": i, "name": name, "url": deal_url(deal["id"], lang)}
+        )
+
+    ld = json.dumps(
+        [
+            {
+                "@context": "https://schema.org",
+                "@type": "CollectionPage",
+                "@id": canon + "#webpage",
+                "url": canon,
+                "name": seo_title,
+                "description": desc,
+                "inLanguage": "en" if is_en else "zh-CN",
+                "isPartOf": {"@type": "WebSite", "@id": SITE_WEB_ID},
+                "breadcrumb": {"@id": canon + "#breadcrumb"},
+                "mainEntity": {"@id": canon + "#itemlist"},
+                "dateModified": lastmod,
+            },
+            {
+                "@context": "https://schema.org",
+                "@type": "BreadcrumbList",
+                "@id": canon + "#breadcrumb",
+                "itemListElement": [
+                    {
+                        "@type": "ListItem",
+                        "position": 1,
+                        "name": ui("dp_crumb_home"),
+                        "item": SITE_URL + ("en/" if is_en else ""),
+                    },
+                    {"@type": "ListItem", "position": 2, "name": h1, "item": canon},
+                ],
+            },
+            {
+                "@context": "https://schema.org",
+                "@type": "ItemList",
+                "@id": canon + "#itemlist",
+                "name": h1,
+                "numberOfItems": n,
+                "itemListElement": items,
+            },
+        ],
+        ensure_ascii=False,
+        indent=2,
+    ).replace("</", "<\\/")
+
+    return f"""<!DOCTYPE html>
+<html lang="{'en' if is_en else 'zh-CN'}" data-lang="{'en' if is_en else 'zh'}" data-today="{today.isoformat()}" data-consent-required="{CONSENT_REQUIRED}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<title>{e(seo_title)}</title>
+<meta name="description" content="{e(desc)}">
+{kw_meta("archive", is_en)}
+<meta name="author" content="{site_name}">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#FAF7F2">
+<link rel="canonical" href="{canon}">
+<link rel="alternate" hreflang="zh-CN" href="{archive_url('zh')}">
+<link rel="alternate" hreflang="en" href="{archive_url('en')}">
+<link rel="alternate" hreflang="x-default" href="{archive_url('zh')}">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="{site_name}">
+<meta property="og:locale" content="{og_locale}">
+<meta property="og:locale:alternate" content="{og_locale_alt}">
+<meta property="og:title" content="{e(seo_title)}">
+<meta property="og:description" content="{e(desc)}">
+<meta property="og:url" content="{canon}">
+<meta property="og:image" content="{og_image}?v={OG_IMAGE_VER}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{e(h1)}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{e(seo_title)}">
+<meta name="twitter:description" content="{e(desc)}">
+<meta name="twitter:image" content="{og_image}?v={OG_IMAGE_VER}">
+
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48.png">
+<link rel="icon" type="image/png" sizes="96x96" href="/assets/favicon-96.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/assets/css/style.min.css?v={asset_ver('assets/css/style.min.css')}">
+<link rel="stylesheet" href="/assets/css/detail.min.css?v={asset_ver('assets/css/detail.min.css')}">
+<noscript><style>.module:not(.hot-strip) .track > .card{{ display: block !important; }}
+html:not(.js) .module:not(.hot-strip) .pager-bar{{ display: none; }}</style></noscript>
+{consent_css_link()}
+<meta name="dh-votes-base" content="{SUBMIT_ENDPOINT}">
+
+<script type="application/ld+json">
+{ld}
+</script>
+</head>
+<body class="dp cat">
+
+{sprite_svg(CAT_PAGE_ICONS)}
+
+<header class="topbar">
+  <div class="shell topbar-in">
+    <a class="brand" href="{home}" {al(*U['brand_aria'])}>
+      <img class="brand-mark" src="/assets/favicon-96.png" alt=""
+           width="30" height="30" decoding="async">
+      <span class="brand-text">
+        <span class="brand-name">{ui('brand')}</span>
+        <span class="brand-sub">{ui('brand_sub')}</span>
+      </span>
+    </a>
+    <div class="dp-top">
+      <a class="dp-back" href="{home}">{icon('chevron', 'dp-back-i')}<span>{ui('dp_back')}</span></a>
+      <a class="dp-switch" href="{switch_href}" hreflang="{switch_lang}" {al(switch_aria, switch_aria)}><span lang="{switch_lang}">{ui('dp_switch')}</span></a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <div class="shell arch-wrap">
+    <nav class="dp-crumbs" {al(*U['dp_crumb_aria'])}>
+      <a href="{home}">{ui('dp_crumb_home')}</a>
+      <span class="dp-sep" aria-hidden="true">/</span>
+      <span class="dp-cur">{e(h1)}</span>
+    </nav>
+
+    <header class="cat-head">
+      <h1 class="cat-h1"><span class="cat-h1-i" aria-hidden="true">{icon('archive')}</span>{e(h1)}</h1>
+      <p class="cat-meta"><span class="cat-count">{ui('archive_count', n=n)}</span>
+        <span class="cat-dot" aria-hidden="true">·</span>
+        <span class="cat-sortnote">{ui('archive_sort_note')}</span></p>
+      <p class="cat-lead">{e(lead)}</p>
+    </header>
+
+    {module}
+
+    <nav class="cat-switch" aria-label="{e(ui('cat_aria'))}">
+      <h2>{ui('cat_other')}</h2>
+      <div class="cat-chips">{''.join(chips)}</div>
+      <a class="cat-home" href="{home}">{ui('archive_home_link')}{icon('chevron', 'cat-home-i')}</a>
+    </nav>
+  </div>
+</main>
+
+<footer>
+  <div class="shell foot-line">
+    <span class="foot-brand">{ui('foot_brand', y=today.year)}</span>
+    {legal_footer(lang)}
+    {icp_footer()}
+    <a class="foot-top" href="#top">↑</a>
+  </div>
+</footer>
+
+{DP_FAV_JS}
+<script src="/assets/js/app.min.js?v={asset_ver('assets/js/app.min.js')}" defer></script>
+<script src="/assets/js/consent.js?v={asset_ver('assets/js/consent.js')}" defer></script>
+<script src="/assets/js/votes.js?v={asset_ver('assets/js/votes.js')}" defer></script>
+</body>
+</html>
+"""
+
+
+def write_archive_pages(deals: list[dict], en_map: dict, today) -> int:
+    """重建 archive/ 与 en/archive/：全部已结束条目，按截止时间倒序（无截止日用收录时间）。"""
+    archived = [d for d in deals if d.get("status") == "expired"]
+    archived.sort(key=lambda d: (d.get("end") or d.get("added_at") or d.get("added") or ""), reverse=True)
+    count = 0
+    for lang, base in (("zh", ARCHIVE_DIR), ("en", ARCHIVE_DIR_EN)):
+        out = base / "index.html"
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_text(
+            compact_html(render_archive_page(archived, en_map, today, lang)),
+            encoding="utf-8",
+        )
+        count += 1
     return count
 
 
@@ -4908,11 +5160,14 @@ html:not(.js) .module:not(.hot-strip) .pager-bar{{ display: none; }}</style></no
     legal_pages = write_legal_pages(today)
     # 6 大类 × 中英 = 12 个静态目录页
     cat_pages = write_category_pages(deals, en_map, today)
+    # 归档列表页：/archive/ 与 /en/archive/ 列出全部已结束条目
+    arch_pages = write_archive_pages(deals, en_map, today)
     # 英文产物冒烟：任何中日文残留都要在这里拦住，不带上线
     check_en_pages(
         [EN_OUT]
         + sorted(DEALS_DIR_EN.glob("*/index.html"))
         + sorted(CATEGORY_DIR_EN.glob("*/index.html"))
+        + [ARCHIVE_DIR_EN / "index.html"]
         + [ROOT / "en" / kind / "index.html" for kind in LEGAL_PAGES]
     )
     # 结构化数据体检：每一段 ld+json 必须是合法 JSON，Offer / HowTo 字段齐全
@@ -4927,6 +5182,7 @@ html:not(.js) .module:not(.hot-strip) .pager-bar{{ display: none; }}</style></no
     print(f"index.html + en/index.html written · {len(active)} active / {len(expired)} expired / {len(fresh)} fresh")
     print(f"  单条详情页：{pages} 个（d/ 与 en/d/ 各 {pages // 2} 个）· sitemap.xml 索引 + {len(sitemap_shards())} 分片 + sitemap-plain.xml 已同步")
     print(f"  分类目录页：{cat_pages} 个（category/ 与 en/category/ 各 {cat_pages // 2} 个）")
+    print(f"  归档列表页：{arch_pages} 个（/archive/ 与 /en/archive/，共 {len([d for d in deals if d.get('status') == 'expired'])} 条已结束）")
     print(f"  合规页：{legal_pages} 个（about / privacy / disclosure 中英各一份）")
     print(
         "  meta description：整句收口 {sentence} 页 · 完整分句收口 {clause} 页 · "

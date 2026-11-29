@@ -17,6 +17,8 @@ d/<id>/index.html       # 每条优惠的中文独立详情页（含已归档条
 en/d/<id>/index.html    # 每条优惠的英文独立详情页（title / description / canonical / hreflang / og / JSON-LD 各自独立）
 category/<slug>/index.html     # 6 大类的中文静态目录页（banner 面包屑 / 导语 / 全部活跃优惠 / 其他分类导航）
 en/category/<slug>/index.html  # 同上，纯英文；slug 取 ai / crypto / bank / cloud / esim / software
+archive/index.html             # 归档列表页：全部已结束条目按截止时间倒序，可展开卡片 / 翻页 / 进详情页
+en/archive/index.html          # 同上，纯英文（与 /archive/ 的 hreflang 互指）
 about|privacy|disclosure/index.html     # 合规页（中英各一份，页脚只有一行「关于 · 隐私 · 披露」文字链接）
 en/about|privacy|disclosure/index.html  # 同上，纯英文；给 AdSense 审核与投稿说明用
 assets/css/style.css    # 视觉与交互样式（唯一手写来源；构建期压成 style.min.css / detail.min.css / consent.min.css）
@@ -261,8 +263,13 @@ python3 scripts/build_site.py       # 再生成中英两个页面（会顺便把
 - 详情页底部内链固定「同类相邻 4 条 + 同地区 2 条」，按条目 id 轮转（`related_deals()`），让每个页面都有入链；
   首页 155 个「详情页 ↗」的可见文字保持一致，`aria-label` 带条目标题，读屏与搜索能分清指向哪一条。
 
-## 分类目录页 / 替代优惠 / HowTo 结构化数据
+## 归档列表页 / 分类目录页 / 替代优惠 / HowTo 结构化数据
 
+- **归档列表页**（`/archive/`、`/en/archive/`，共 2 页）：首页归档区只内联最近 24 条，其余与「查看全部 N 条归档 →」
+  都落到这里；列出**全部** `status == "expired"` 条目（按截止时间倒序，无截止日按收录时间），用首页那套可展开的
+  `.card`（`app.min.js` 接管折叠与翻页：手机 5 张 / 桌面 8 张一页），点开看门槛 / 地区 / 步骤，展开区里的
+  「详情页 ↗」通向 `/d/<id>/`。JSON-LD 为 `CollectionPage` + `BreadcrumbList` + `ItemList`，hreflang 中英互指，
+  与首页归档区、分类页底部「查看归档」共同构成归档内链；`sitemap` 分片里成对写入两页。
 - **分类目录页**（`/category/<slug>/`、`/en/category/<slug>/`，共 12 页）：分类标题、导语与独立 meta description
   收在 `scripts/i18n.py` 的 `CATEGORY_PAGE`（中英成对，中文 description ≥120 字）；列表只收当前活跃条目
   （`status != expired`），按可预期价值降序、同价值新收录在前，每条带图标、价值、门槛、截止、地区与直达详情页的内链；
@@ -272,6 +279,6 @@ python3 scripts/build_site.py       # 再生成中英两个页面（会顺便把
   参与步骤之前，最多 3 条同分类活跃优惠 + 一个直达分类目录页的按钮，避免过期页把人直接送走。
 - **HowTo JSON-LD**：有参与步骤（`steps` 非空）的详情页在 `Offer` 之外多输出一份 `HowTo`（`name` / `description` /
   `step[]` 为 `HowToStep`，每步带 `text`），整段 JSON 统一把 `</` 转义成 `<\/`，不会提前结束 `<script>`。
-- **构建时体检**：`scripts/check_schema.py` 扫全部产物（首页、详情页、分类页），每段 `ld+json` 必须是合法 JSON，
+- **构建时体检**：`scripts/check_schema.py` 扫全部产物（首页、详情页、分类页、归档列表页），每段 `ld+json` 必须是合法 JSON，
   详情页必须有 `Offer` + `BreadcrumbList`、有步骤的还必须有字段完整的 `HowTo`，不通过就让构建失败（`check_jsonld()`）。
   单独体检：`python3 scripts/check_schema.py`（加 `--list` 顺便列出各页结构化数据类型）。
