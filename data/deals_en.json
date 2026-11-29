@@ -9996,5 +9996,73 @@
   ],
   "risk": "The serial number binds to the first account that registers it, so a used machine's S/N or a second-hand claim slot may already be taken; ASUS may ask for proof of purchase and Google can cancel the subscription afterwards. A card is mandatory and the trial auto-renews monthly if you don't cancel (AI Pro $19.99, AI Plus $4.99); buying in a region outside Google AI's list disqualifies you, and mainland China is not on it; ASUS and Google may change or end the offer at any time.",
   "source": "ASUS official ASUS × Google offer page (read 2026-11-29: promotion 2026-08-10 to 2027-08-10, redeem by 2027-09-10; AI Pro $19.99/mo with 5 TB, AI Plus $4.99/mo with 400 GB); terms page faq/1057238 (promotion/redemption periods, one redemption per serial number, auto-renewal); model list faq/1057239 (188 AI Pro models, 487 AI Plus models)"
+ },
+ "teleai-xing41-preview-1b-tokens": {
+  "title": "[China] TeleAI platform: free 1 billion-token pack for Xing4.1-Preview (¥999 value, ends 15 Dec)",
+  "brand_en": "TeleAI",
+  "highlight": "China Telecom's TeleAI platform is giving a ¥999 voucher for a 1-billion-token pack of its open Xing4.1-Preview model: claim the coupon on the homepage, then redeem it for ¥0 in the Star MaaS console; one per account between 27 Nov and 15 Dec, redeem within 10 days, pack valid 30 days.",
+  "regions": "[China] TeleAI platform (teleai.com.cn), mainland China accounts only",
+  "value": "¥999 (1-billion-token pack, redeemed for ¥0)",
+  "content": "TeleAI hands out a time-limited voucher for its open-source Star Xing4.1-Preview: tap Claim on the homepage banner (or the coupon page), then redeem it in the console under Star MaaS, Activate, to buy the ¥999 1-billion-token pack for ¥0. The quota only covers Xing4.1-Preview and is not topped up. Xing4.1-Preview is a 285B MoE with about 17B active parameters and a 1M context, compatible with the OpenAI, Anthropic and Responses protocols at https://api-maas.teleai.com.cn/v1, rate-limited to 100 RPM and 2 million TPM. Once activated, separate trial quotas for Xing4.0-29B, TeleChat3-438B and Xing-VL2.0 can also be claimed.",
+  "conditions": "A TeleAI account with personal real-name verification (name plus ID number, face scan or bank card); one claim per account; redeem in the PC console within 10 days or the coupon lapses; quota usable only on Xing4.1-Preview.",
+  "steps": [
+   "Open the TeleAI platform on a computer, sign in and tap Claim on the Xing4.1-Preview banner or coupon page",
+   "Go to the console, Star MaaS, Activation, and find the 1-billion-token pack",
+   "Redeem the coupon, confirm the payable amount is 0.00 and the status shows Activated",
+   "Create an API key in the console and select Xing4.1-Preview"
+  ],
+  "risk": "Real-name verification with a face scan is required, which is a real privacy consideration; the coupon lapses after 10 days and the pack after 30; leave the pay-as-you-go toggle off or usage beyond the pack will be billed; the preview model can change; the homepage says 27 Nov while one console view showed 26 Nov, so trust what the page shows at the time.",
+  "source": "TeleAI homepage banner (read 30 November 2026: free 1 billion tokens, limited offer 2026/11/27-2026/12/15) + AI Deals Radar (28 November 2026) + AI Yangmao (verified 29 November 2026) + Jay's notes (29 November 2026)"
+ },
+ "intern-inkstone-modian-monthly": {
+  "title": "[China] Intern InkStone Modian plan: 10 free ink drops a month, three in-house models at zero cost plus 5,000 compute points",
+  "brand_en": "Intern InkStone",
+  "highlight": "Shanghai AI Lab's research platform Intern InkStone gives every user 10 free 'ink drops' a month during its test phase, enough to call DeepSeek-V4-Flash, GLM-5.3, Kimi-K2.6 and others, with three of its own models at zero cost; sign up with WeChat or a phone number and also get 5,000 compute points and 30GB of cloud disk.",
+  "regions": "[China] Intern InkStone (discovery.intern-ai.org.cn), mainland phone number or WeChat",
+  "value": "10 ink drops a month (up to 500M cached tokens) plus 5,000 compute points and 30GB disk",
+  "content": "Shanghai AI Lab's science discovery platform Intern InkStone runs its interface as the Modian (ink drop) plan: during the test phase each user gets 10 ink drops a month, and one drop covers up to 50 million tokens at cached-input rates on DeepSeek-V4-Flash. GLM-5.3, Kimi-K2.6, Qwen3.8 and MiniMax-M3 bill at their own rates, while the in-house Intern-S2, Atria-Dawn-Preview and Agents-A1 are free for now. The endpoint speaks both OpenAI (https://discovery-api.intern-ai.org.cn/v1) and Anthropic formats, and the account also gets 5,000 compute points and 30GB of persistent cloud disk for A100-80G or Ascend 910B-64G dev machines.",
+  "conditions": "Sign up with WeChat or a phone number; no card and no research affiliation needed; ink drops are issued monthly and reset at month end; up to 10 API keys per account sharing one quota and rate limit.",
+  "steps": [
+   "Open discovery.intern-ai.org.cn and sign in with WeChat or a phone number",
+   "Go to Research Models, Token Plan and confirm this month's 10 ink drops",
+   "Create an API key on the same page and save it at once, since it is shown only once",
+   "Point your tool at the base URL: /v1 for the OpenAI protocol, no /v1 for Anthropic"
+  ],
+  "risk": "The widely quoted 500 million tokens is a cached-hit theoretical ceiling, not a grant: 10 drops is roughly 10 million input or 2.5 million output tokens in normal use; test-phase rules can change and no end date is published, and the three free models may start billing; drops expire at month end.",
+  "source": "Shanghai AI Lab official announcement (13 September 2026, Pujiang Innovation Forum: free tokens per user each month during the test phase) + ITIMO (7 October 2026) + AI Yangmao (verified 27 October 2026)"
+ },
+ "dots-studio-dots3-note-free-api": {
+  "title": "[China] Xiaohongshu Dots platform: dots3-note-prev model free to call (512K context, no charge for now)",
+  "brand_en": "Dots Studio",
+  "highlight": "Xiaohongshu's Dots platform lists dots3-note-prev, a roughly 280B MoE with 16B active parameters and a 512K context that takes text, image, video and audio input, as free during its preview. Sign in with Xiaohongshu or a +86 number, create a key, and call it in OpenAI or Anthropic format at 60 RPM and 1.5 million TPM per key.",
+  "regions": "[China] Dots platform (dots.ai/platform), Xiaohongshu account or +86 number",
+  "value": "Free in preview (list price $0.14 per million input, $0.28 per million output)",
+  "content": "Xiaohongshu's Dots Studio gives away calls to its dots-note model on its own platform: sign in, create an API key and call dots3-note-prev in OpenAI or Anthropic format. It has a 512K context and multimodal input, and the documentation prices it at $0.14 per million input and $0.28 per million output while stating that it is free during the preview and that any return to paid use will be announced on the site and API pages. The base URL is https://note3-prev-api.askdiandian.com/v1, the auth header is api-key rather than a bearer token, and the default limit is 60 requests and 1.5 million tokens a minute per key.",
+  "conditions": "Sign in with a Xiaohongshu account or a +86 phone number; create your own API key per account; the free period is a preview policy and can end with notice; per-key rate limits are tight and bursts hit 429.",
+  "steps": [
+   "Open dots.ai/platform and sign in with Xiaohongshu or a phone number",
+   "Create a key under API Keys and save it immediately; it is shown once",
+   "Set the base URL to note3-prev-api.askdiandian.com/v1 and the model to dots3-note-prev",
+   "Send the request with an api-key header, in OpenAI or Anthropic format"
+  ],
+  "risk": "Users report slow responses when traffic is high, so it is unsuited to real-time or production work; the api-key header has to be set manually in many clients; free is only a preview policy and can end at any time; limits are per key and do not add up across keys.",
+  "source": "Dots platform pricing page (official wording: free trial for now, no charge; any change announced on the site and API pages, relayed and verified by Mozhenzhen on 6 November 2026, Lanmao on 2 November 2026 and AI Yangmao on 4 November 2026) + ITIMO (2 November 2026)"
+ },
+ "ccode-free-10-monthly-credits": {
+  "title": "[Global] CCode terminal coding agent: free tier with $10 a month of usage, GitHub sign-in and no card",
+  "brand_en": "CCode",
+  "highlight": "CCode's pricing page lists a free tier at $0 a month with $10 of usage, seven open models and no card, activated by linking GitHub. It covers DeepSeek V4.1 Flash, GLM-5.3 and 5.3-Flash, Kimi K3.1 Pro and Qwen 3.8 Max, metered in three caps of $2 per 5 hours, $5 a week and $10 a month, with up to four parallel sessions.",
+  "regions": "[Global] CCode site and CLI (macOS, Linux, Windows), GitHub account required",
+  "value": "$10 of usage a month (about $120 a year)",
+  "content": "CCode is a coding agent that runs in the terminal, and its pricing page is explicit about the free tier: $0 a month, $10 of usage, seven open models and no card, activated once you sign up and link GitHub. The free tier can call DeepSeek V4.1 Flash, GLM-5.3, GLM-5.3-Flash, Kimi K3.1 Pro and Qwen 3.8 Max, metered in three caps so it cannot be spent at once: $2 per five hours, $5 a week and $10 a month, with up to four parallel sessions and prompt caching included. Claude and GPT models are outside the free tier and need Starter ($1 a month plus $5 of usage) or Pro ($10 a month plus $70).",
+  "conditions": "Sign up with GitHub and link it to activate the free tier; no card needed; one free account per GitHub account and the link cannot be changed; the free tier covers the seven open models only.",
+  "steps": [
+   "Open ccode.si or install the CLI with npm i -g @ccode-si/cli",
+   "Sign in with GitHub and link it; the free tier activates at once",
+   "Run ccode in the terminal and pick one of the open models",
+   "Only consider Starter from $1 a month if you need Claude or GPT models"
+  ],
+  "risk": "The free tier is open models only and Claude or GPT needs a paid tier; the three-layer caps throttle bulk runs; the GitHub link is permanent per account; the service is new (v1.12) and its stability and long-term policy are unproven.",
+  "source": "CCode official pricing page (read 30 November 2026: free $0 a month, $10 of usage a month, seven open models, no card) + @xxxdemo9 on X (29 November 2026)"
  }
 }
