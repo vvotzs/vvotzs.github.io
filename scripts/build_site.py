@@ -2033,15 +2033,13 @@ def module_html(
     hidden: bool = False,
     cat_slug: str | None = None,
     total: int | None = None,
-    hide_head: bool = False,
 ) -> str:
     """一个分区。cat_slug 给出时，底部渲染「查看全部 N 条 · 分类名 →」指向分类目录页。
 
     N 是该分类在效条目的实数（total），与本页内联的条数（deals）不是一回事：
     首页只内联前 HOME_CAT_CARDS 条，剩下的都在分类页上。
     归档区（anchor="archive"）的 total 是全部已结束条目数，底部渲染「查看全部 N 条归档 →」
-    指向 /archive/；归档列表页自己用同一个分区排版，所以把 hide_head 置真，
-    标题交给页面 <h1>，并传 total=None 以免链回自己。
+    指向 /archive/；归档页本身用分类页同款 cat-list 排版，不再调用这里。
     """
     if jump:
         cards = [
@@ -2097,7 +2095,7 @@ def module_html(
             )
         else:
             tail = f'<a class="see-all" href="{e(ap)}" {see_aria}>{ui("archive_see_all", n=total)}</a>'
-    head_html = "" if hide_head else f"""
+    head_html = f"""
     <header class="module-head">
       <span class="module-badge" aria-hidden="true">{icon(icon_key)}</span>
       <h2><span class="mh-t">{bi(*title)}</span> <span class="count" data-count>{count}</span></h2>
@@ -3225,8 +3223,12 @@ def write_deal_pages(deals: list[dict], en_map: dict, today) -> int:
 CAT_PAGE_ICONS = ("external", "archive", "chevron", *CAT_ICON.values())
 
 
-def cat_row(deal: dict, en: dict, lang: str, today) -> str:
-    """目录页的一条：图标 + 标题 + 价值 / 门槛 / 截止 + 原标题行 + 地区。"""
+def cat_row(deal: dict, en: dict, lang: str, today, ended_label: bool = False) -> str:
+    """目录页的一条：图标 + 标题 + 价值 / 门槛 / 截止 + 原标题行 + 地区。
+
+    ended_label：归档页用。已结束条目的截止栏写具体日期（「11月28日 结束」/「Ended Nov 28」），
+    分类页只有进行中的条目，保持旧的「已结束」兜底口径不受影响。
+    """
     is_en = lang == "en"
     raw = (en.get("title") or deal.get("title", "")) if is_en else deal.get("title", "")
     rtag, title = title_parts(raw)
@@ -3240,6 +3242,8 @@ def cat_row(deal: dict, en: dict, lang: str, today) -> str:
     regions = strip_region_bracket(regions)
     dl = short_deadline(deal, today)[1 if is_en else 0]
     end = parse_date(deal.get("end", ""))
+    if ended_label and end:
+        dl = ("Ended " + short_date_en(end)) if is_en else (short_date(deal["end"]) + " 结束")
     hot = " hot" if end and 0 <= (end - today).days <= EXPIRING_DAYS else ""
     aff, _ = deal_affiliate(deal)
     aff_tag = f'<span class="aff-tag">{e(U["aff_badge"][1 if is_en else 0])}</span>' if aff else ""
@@ -3867,10 +3871,10 @@ def write_category_pages(deals: list[dict], en_map: dict, today) -> int:
 # ------------------------------------------------- 归档列表页 /archive/ 与 /en/archive/
 # 全部已结束条目一页列完（按截止时间倒序），给首页归档区、分类页「查看归档」
 # 以及「已结束活动档案」这类搜索一个真正的落地页，而不是只回首页锚点。
-# 版式与分类页同源：同一个 .dp/.cat 壳、同一套 style.min.css + detail.min.css，
-# 列表用的是首页那种可展开的 .card（app.min.js 接管折叠与翻页）。
+# 版式与分类页完全一致：同一个 .dp/.cat 壳、同一套 style.min.css + detail.min.css、
+# 同一种不可展开的 cat-list / cat-card（点卡片直接进 /d/<id>/ 详情页）。
 def render_archive_page(archived: list[dict], en_map: dict, today, lang: str) -> str:
-    """归档列表页（单语）：面包屑 + 标题导语 + 全部已结束条目卡片 + 分类导航。"""
+    """归档列表页（单语）：面包屑 + 标题导语 + 全量 cat-card 列表 + 分类导航。"""
     set_lang(lang)
     is_en = lang == "en"
     pick = 1 if is_en else 0
@@ -3896,11 +3900,12 @@ def render_archive_page(archived: list[dict], en_map: dict, today, lang: str) ->
         default=today.isoformat(),
     )
 
-    # 分区标题由页面 <h1> 承担（hide_head）；total 传空，页底不再链回自己。
-    module = module_html(
-        "archive", "archive", U["mod_archive"], U["mod_archive_desc"],
-        archived, en_map, today, hide_head=True,
+    # 与 /category/<slug>/ 同一种列表：不可展开的 cat-card，整张卡片是直达详情页的链接。
+    rows = "".join(
+        cat_row(d, en_map.get(d["id"], {}), lang, today, ended_label=True) for d in archived
     )
+    if not rows:
+        rows = f'<li class="cat-empty">{ui("cat_empty")}</li>'
 
     chips = []
     for slug, meta in CAT_META.items():
@@ -4003,8 +4008,6 @@ def render_archive_page(archived: list[dict], en_map: dict, today, lang: str) ->
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="stylesheet" href="/assets/css/style.min.css?v={asset_ver('assets/css/style.min.css')}">
 <link rel="stylesheet" href="/assets/css/detail.min.css?v={asset_ver('assets/css/detail.min.css')}">
-<noscript><style>.module:not(.hot-strip) .track > .card{{ display: block !important; }}
-html:not(.js) .module:not(.hot-strip) .pager-bar{{ display: none; }}</style></noscript>
 {consent_css_link()}
 <meta name="dh-votes-base" content="{SUBMIT_ENDPOINT}">
 
@@ -4034,7 +4037,7 @@ html:not(.js) .module:not(.hot-strip) .pager-bar{{ display: none; }}</style></no
 </header>
 
 <main id="top">
-  <div class="shell arch-wrap">
+  <div class="shell dp-wrap">
     <nav class="dp-crumbs" {al(*U['dp_crumb_aria'])}>
       <a href="{home}">{ui('dp_crumb_home')}</a>
       <span class="dp-sep" aria-hidden="true">/</span>
@@ -4049,7 +4052,9 @@ html:not(.js) .module:not(.hot-strip) .pager-bar{{ display: none; }}</style></no
       <p class="cat-lead">{e(lead)}</p>
     </header>
 
-    {module}
+    <ul class="cat-list">
+      {rows}
+    </ul>
 
     <nav class="cat-switch" aria-label="{e(ui('cat_aria'))}">
       <h2>{ui('cat_other')}</h2>
@@ -4069,7 +4074,6 @@ html:not(.js) .module:not(.hot-strip) .pager-bar{{ display: none; }}</style></no
 </footer>
 
 {DP_FAV_JS}
-<script src="/assets/js/app.min.js?v={asset_ver('assets/js/app.min.js')}" defer></script>
 <script src="/assets/js/consent.js?v={asset_ver('assets/js/consent.js')}" defer></script>
 <script src="/assets/js/votes.js?v={asset_ver('assets/js/votes.js')}" defer></script>
 </body>

@@ -288,18 +288,18 @@ U: dict[str, tuple[str, str]] = {
                       "Ended offers archive: past bonuses, credits and freebies"),
     "archive_desc": (
         "羊毛情报局归档页：全部已结束的活动按截止时间倒序排列，含免费 AI 额度、Crypto 空投、"
-        "海外银行开户奖励、跨境汇款、免费 VPS 与 eSIM 流量。点开卡片可看参与门槛、适用地区与"
+        "海外银行开户奖励、跨境汇款、免费 VPS 与 eSIM 流量。点进任意一条可看参与门槛、适用地区与"
         "领取步骤；每条都保留独立详情页，当年发出去的链接仍能打开，长期供查档。",
         "Every ended offer on Deal Hunter in one place, newest deadlines first: free AI credits, crypto "
-        "airdrops, bank and remittance bonuses, free VPS and eSIM data. Open a card for requirements, "
-        "regions and steps; each offer keeps its own detail page, so older links still work.",
+        "airdrops, bank and remittance bonuses, free VPS and eSIM data. Open any entry for its "
+        "requirements, regions and steps; each offer keeps its own detail page, so older links still work.",
     ),
     "archive_h1": ("已结束活动档案", "Ended offers archive"),
     "archive_lead": (
-        "全部已结束的优惠按截止时间倒序排在下面，共 {n} 条。点开卡片就能看到参与门槛、适用地区与步骤；"
-        "每条都有独立详情页，当年发出去的链接仍能打开。",
-        "Every ended offer below, newest deadline first — {n} in total. Open a card for its requirements, "
-        "regions and steps; each keeps its own detail page, so older links still work.",
+        "全部已结束的优惠按截止时间倒序排在下面，共 {n} 条。点进任意一条即可查看完整门槛、适用地区与"
+        "替代方案；每条都有独立详情页，当年发出去的链接仍能打开。",
+        "Every ended offer below, newest deadline first — {n} in total. Open any entry for its full "
+        "requirements, regions and alternatives; each keeps its own detail page, so older links still work.",
     ),
     "archive_count": ("{n} 条已结束的活动", "{n} ended offers"),
     "archive_sort_note": ("按截止 / 归档时间倒序", "Newest endings first"),
