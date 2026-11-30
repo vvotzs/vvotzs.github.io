@@ -5,8 +5,8 @@
 
 线上地址：
 
-- 中文：<https://vvotzs.github.io/>
-- English：<https://vvotzs.github.io/en/>（`https://vvotzs.github.io/?lang=en` 也可直接进英文版）
+- 中文：<https://zov.us.ci/>
+- English：<https://zov.us.ci/en/>（`https://zov.us.ci/?lang=en` 也可直接进英文版）
 
 ## 结构
 
@@ -52,7 +52,7 @@ docs/eligibility-fields.md  # 参与资格 6 个字段的口径、页面渲染�
 docs/votes-api.md           # 赞 / 踩接口契约（schema 1，GAS Web App）
 docs/workflows-reference/daily-rebuild.yml  # 每日重建工作流模板（不放进 .github/workflows）
 ads.txt                        # AdSense 发布商授权文件（当前只有注释，拿到 pub-… 后取消注释填 ID）
-robots.txt                     # Sitemap: https://vvotzs.github.io/sitemap.xml（索引）
+robots.txt                     # Sitemap: https://zov.us.ci/sitemap.xml（索引）
 sitemap.xml                    # sitemap index，只列 sitemap-1.xml …（不进页面、由脚本生成）
 sitemap-N.xml                  # 分片（每片 ≤ 450 条 URL，中英两版同片，带 xhtml:link 与 lastmod）
 sitemap-plain.xml               # 精简诊断版：同一批 URL，只有 loc + lastmod，用于排查 Google 抓取
