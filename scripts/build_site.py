@@ -2652,7 +2652,6 @@ def render_deal_page(deal: dict, en: dict, lang: str, today, en_map: dict, relat
     <span class="foot-up">{ui('f_last_verified')} {e(deal.get('last_verified') or added_day(deal, today))}</span>
     {legal_footer(lang)}
     {icp_footer()}
-    <a class="foot-top" href="#top">↑</a>
   </div>
 </footer>
 
@@ -3090,7 +3089,6 @@ def render_legal_page(kind: str, lang: str, today) -> str:
     <span class="foot-brand">{ui('foot_brand', y=today.year)}</span>
     {legal_footer(lang)}
     {icp_footer()}
-    <a class="foot-top" href="#top">{ui('foot_top')}</a>
   </div>
 </footer>
 
@@ -3832,7 +3830,6 @@ def render_category_page(
     <span class="foot-brand">{ui('foot_brand', y=today.year)}</span>
     {legal_footer(lang)}
     {icp_footer()}
-    <a class="foot-top" href="#top">↑</a>
   </div>
 </footer>
 
@@ -4069,7 +4066,6 @@ def render_archive_page(archived: list[dict], en_map: dict, today, lang: str) ->
     <span class="foot-brand">{ui('foot_brand', y=today.year)}</span>
     {legal_footer(lang)}
     {icp_footer()}
-    <a class="foot-top" href="#top">↑</a>
   </div>
 </footer>
 
@@ -5059,8 +5055,6 @@ html:not(.js) .module:not(.hot-strip) .pager-bar{{ display: none; }}</style></no
               {al(*U['close'])}>
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 12h-15"/><path d="m11.5 19-7-7 7-7"/></svg>
       </button>
-      <img class="sd-avatar" src="/assets/favicon-96.png" alt="" width="20" height="20"
-           decoding="async">
       <h2 id="submit-title">{ui('submit_title')}</h2>
       <!-- 二选一开关（圆点单选）：◉ 投稿 / ○ 反馈。与「交流群」胶囊排在同一行右侧，不另占一行高度；
            弄成原生 <input type="radio"> + <label>，点圆点或点文字都能切；
@@ -5137,7 +5131,6 @@ html:not(.js) .module:not(.hot-strip) .pager-bar{{ display: none; }}</style></no
     <span class="foot-up">{ui('foot_updated', t=e(last_updated))}</span>
     {legal_footer(lang)}
     {icp_footer()}
-    <a class="foot-top" href="#top">{ui('foot_top')}</a>
   </div>
 </footer>
 

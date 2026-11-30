@@ -2663,16 +2663,6 @@ footer{
   white-space: nowrap;
 }
 .foot-up{ white-space: nowrap; }
-.foot-top{
-  margin-left: auto;
-  color: var(--ink-3);
-  white-space: nowrap;
-  padding: 3px 9px;
-  border-radius: 999px;
-  border: 1px solid var(--line);
-  background: #FFFFFF;
-}
-.foot-top:hover{ color: var(--ink); border-color: rgba(28,25,23,.16); }
 /* 页脚合规链接（关于 · 隐私 · 披露）：一行三个词，不换行、不加任何说明文字 */
 .foot-legal{
   display: inline-flex;
@@ -3245,7 +3235,6 @@ footer{
   .foot-legal-sep{ margin: 0 -1px; }
   /* 备案号不再独占第二行：flex-basis 回到 auto，紧跟前面版权/链接排在同一行 */
   .foot-icp{ flex-basis: auto; font-size: 9px; }
-  .foot-top{ display: none; }
   /* 手机端两个 .shell 各带 4px 底边距（共 8px），页脚再让 4px，档案区到页脚收到 ~12px */
   footer{ margin-top: 4px; }
 
@@ -3340,9 +3329,6 @@ html.dialog-open{ overflow: hidden; }
 }
 .sd-back:hover{ background: #F1EEE6; color: var(--ink); }
 .sd-back:focus-visible{ outline: 2px solid rgba(22,163,74,.5); outline-offset: 1px; }
-
-.sd-avatar{ flex: none; width: 20px; height: 20px; margin-left: 0; }
-.sd-avatar svg, .sd-avatar img{ width: 20px; height: 20px; display: block; object-fit: contain; }
 
 .sd-top h2{
   margin: 0;
@@ -3650,7 +3636,6 @@ display:block 会盖掉 hidden 属性，所以下面这条 [hidden] 必须留着
      小精灵头像在这一行里让位（省 23px），标题与开关各收半号字，英文 Submit/Report
      也进得去；数字按实测调过，两语言都留出余量。 */
   .sd-top{ gap: 3px; padding: 7px 6px 7px 5px; }
-  .sd-avatar{ display: none; }
   .sd-top h2{ font-size: 12px; }
   .sd-seg{ gap: 4px; margin-right: 4px; }
   .sd-opt{ gap: 2px; font-size: 10.2px; }

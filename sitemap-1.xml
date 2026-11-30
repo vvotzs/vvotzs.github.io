@@ -2252,6 +2252,24 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://bricksub.com/d/e2b-hobby-100-sandbox-credits/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/e2b-hobby-100-sandbox-credits/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/e2b-hobby-100-sandbox-credits/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/d/e2b-hobby-100-sandbox-credits/"/>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://bricksub.com/en/d/e2b-hobby-100-sandbox-credits/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/e2b-hobby-100-sandbox-credits/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/e2b-hobby-100-sandbox-credits/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/d/e2b-hobby-100-sandbox-credits/"/>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://bricksub.com/d/shopify-uk-1-pound-3-months/</loc>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/shopify-uk-1-pound-3-months/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/shopify-uk-1-pound-3-months/"/>
@@ -4030,24 +4048,6 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/vps-taxi-24-softbank-secondhand/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/d/vps-taxi-24-softbank-secondhand/"/>
     <lastmod>2026-11-21</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://bricksub.com/d/glm-coding-plan-flash-double/</loc>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/glm-coding-plan-flash-double/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/glm-coding-plan-flash-double/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/d/glm-coding-plan-flash-double/"/>
-    <lastmod>2026-11-27</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://bricksub.com/en/d/glm-coding-plan-flash-double/</loc>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/glm-coding-plan-flash-double/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/glm-coding-plan-flash-double/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/d/glm-coding-plan-flash-double/"/>
-    <lastmod>2026-11-27</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
