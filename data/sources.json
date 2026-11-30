@@ -3,7 +3,7 @@
   "generated_at": "2026-11-30T03:45:00+08:00",
   "_meta": {
     "title": "羊毛情报局采集源表（P0/P1/P2 分层调度）",
-    "basis": "Hark 第七轮合并定稿 + 第八轮充值平台整合（2026-11-21）：18 个数字充值/礼品卡平台合并为 4 个 search_group + 1 个 rss，二手 key 五家（Eneba/G2A/Kinguin/G2G/U7BUY）转 status=manual；第九轮（2026-11-21 深夜深挖 OTA / 航司 / 媒体联名）：新增 ota-airline-esim（P1）、airline-esim-partners（P2）、media-event-esim（P2）三个 search_group 与同名 term_sets；第十轮（2026-11-22）：新增 banknav（P1，list，海外银行卡/eSIM/券商导航），1point3acres 因 403 拦截与零产出降为 P2；第十一轮（2026-11-23）：Jun 拍板改为 24 小时整点每小时一轮、取消夜间休眠，分级周期改为 P0=1h / P1=3h / P2=24h（x-deals 起 P0 cadence 1h），每轮源位 12→30、P2 每轮保底 1→2；第十二轮（2026-11-26，Jun 指令）：接入 promodescuentos.com（P0 1h，RSS /rss/todas）与 Pepper 家族 hotukdeals / mydealz / dealabs / chollometro / pepper.pl / nl.pepper.com / preisjaeger.at 及 slickdeals（P1 3h，均实测 RSS 直连 200）；pepper.it 2025-08-14 停站、pelando.com.br 与 desidime.com 为 Cloudflare 403、redflagdeals.com 无可用 RSS，三者只走 web_search / 浏览器兜底；第十三轮（2026-11-27，Jun 指令）：接入 YouTube 频道 @ddktricks（channel_id UCwvqKV96OXClu581qZZ_0Uw，P1 3h，官方 videos.xml RSS 实测 200/15 条）——该频道以免费 eSIM 教程为主，视频只作线索，收录一律回溯品牌官网条款，排除 Telegram 转售与订阅陷阱。第十四轮（2026-11-27，Jun 指令）：接入萌社区 moe.one 福利版（forum-4，P2 24h，list，无 RSS，最新优先列表 forum-4-1.htm?digest=5）——近 30 天帖子以自建节点/长效接码/公益 AI 中转为主，只作线索，收录一律回溯官方源；第十五轮（2026-11-28，Jun 拍板 #21016）：接入 yeeach 每日分享（P0 1h，rss，/category/daily/feed/ 实测 200/15 条，WordPress 分类 feed）与 Agent.sb 羊毛论坛（P0 1h，list，Flarum JSON:API /api/discussions?sort=-createdAt 实测 200、首页亦已恢复 200，此前 500 为临时故障）——两站均为线索站，收录一律回溯品牌官网；agent.sb 帖内的裸卡号、拼车代充与 MITM 绕过资格一律不采。第十六轮（2026-11-28，Jun 拍板 #21895）：全站巡检降频省额度——每轮由「每小时一轮、每轮 30 个源位」改为「每 3 小时一轮（每天 8 轮）、每轮 25 个源位」，分级周期 P0 1h→3h / P1 3h→24h / P2 24h→168h，P2 每轮保底 2→1（每周 56 个 P2 源位），P2 调度上限 49→56；重核仍每轮 4 条。第十七轮（2026-11-29，Jun 拍板「书签论坛全设 P0 + 每轮上限提至 35」）：把书签里的中文论坛全部提到 P0——原 P1 的 linux-do / nodeseek / nodeloc / naixi / free8 / hostloc / 2libra / withgoddess 8 个升为 P0 3h；复活原 P2 暂停的 1024.day（改 Flarum JSON:API 直抓）与 sb.sb（改 rss.xml）；新接入恩山无线论坛（Discuz，RSS 关闭、改用极客软件版面列表）、吾爱破解（GBK RSS）、见山论坛（/rss/index.xml，/forum.php 被 Cloudflare 403）、MJJ 全球主机交流 mjj.sb（?sort=post）、烧饼社区 linux.sb（index.php?sort=post）、CrsKEY 論壇（免費資源 RSS）6 个；www.blog.do（纯博客导航）与 yunitalk.uk（英国留学生同城生活圈，正文为校园生活/二手闲置，且为 Supabase SPA 无直抓入口）排除。每轮源位 25→35，P0 共 24 个全进每轮，P1/P2 仍有槽位。第十八轮（2026-11-29，Jun 指令）：接入 AI 优惠雷达 aipromonow.com（P0 3h，list，无 RSS，改以 sitemap.xml 的 lastmod 做增量；裸 curl 403，须带浏览器 UA）与 ITIMO 创新库 itimo.cc（P0 3h，list，无 RSS 与 API，首页最新文章 + 分栏目列表按日期倒序，sitemap 无 lastmod 只能按 post id 增量）——两站均为 AI 资源/优惠线索站，收录一律回溯品牌官方页；P0 24→26，每轮 35 个源位仍留 8 个给 P1、1 个给 P2。第十九轮（2026-11-30，Zov 拍板 #24059：拆 huluohu/global-deal-hunter-feed 与 mumingfang 后的信源入库）：①Zov 指定接入一定会自由 Alpha 线报局 yidinghuiziyou.com/alpha（P0 3h，list，站点在 Cloudflare 托管挑战后、裸 curl（含浏览器 UA）全 403，必须浏览器会话；列表页 /alpha/ 20 条/页、服务端直出，可带 ?type=直接套利|基建红利&date=7d 筛选，但列表页无外链、须进详情页 /alpha/<id>/ 取「查看原文」；/sitemap.xml 直连 200 只适合一次性回捞历史）；②由该 feed 仓库 362 条 sourceUrl 去重后实测新增 6 个直连 RSS 源：taofai.com（P1，免费 GPU/VPS/API/eSIM 实测库，314 条已核实、feed 30 条/3 天）、doctorofcredit.com（P1，美国银行开户礼，15 条/次、日均 5-8）、freetierfinder.com（P1，432 个已核实免费档 + 102 促销，feed 534 条）、freetokens.custats.info（P2，293 条免费 AI 额度）、hustlermoneyblog.com（P2，FeedBurner feed 只留 10 条，需常驻页兜底）、airdropnxt.com（P2，加密空投线索、连接间歇不稳）；③另收 1 个中文 AI 优惠聚合站（源见其快照，非本库已有源）：buguoshixc.github.io/ai-deals-aggregator（P2 168h，list，sitemap 带 lastmod 438 条，53 优惠 + 51 SaaS 折扣，主打国产模型免费额度与 OpenRouter 免费模型）；④明确排除 smzdm / 逛丢（国内消费导购，非六大类）/ 9zdc（死链）/ 各类 SEO 内容农场与新闻站（k.sina.com.cn、techiexpert、sawahits、droidharvest、unleash.com.ng、topasiafx、usa.ntlivenews、panews、odaily、coinstats、coinedition、mpost、financefeeds）/ themoneyninja（Bot Verification）/ groupon（403）/ simplycodes（Cloudflare 403）/ keylol（游戏 key）/ pointsyeah、wallstreetzen（工具与股票分析）/ southernsavers、cheapskat、dannydealguru（美国杂货与消费券，六类覆盖低）/ bestreferrallinks（联盟链接表）/ hao.itis.chat（自述 Pi 生成、人工兜底 0，属二手 AI 搬运层）。P0 26→27、P1 36→39、P2 45→49，每轮 35 个源位与 P2 上限 56 均在限内。 第二十轮（2026-11-30，Zov 拍板 #25012「11 个站加入 P0」）：①已有 3 个 P1 升 P0 3h——pepper-pl、preisjaeger（两者用户同轮给出的 /search?q=esim 直达实测均 200，但 robots.txt 都有 `Disallow: /search`，且 preisjaeger 另有 `Disallow: */feed/`，故只作人工/浏览器核验链接，调度入口仍走 /rss/wszystkie、/rss/alle）、taofai（/feed.xml 30 条）；②新接 8 个站：server-map.com（日文服务器/VPS 比价，入口活动一览 /guide/campaign-ichiran/，增量看 /log/ 与 /guide/，sitemap 无 lastmod）、hostlist.kr（韩国托管比价，SSR 分类页直读，robots 禁 /search /compare /api /go，sitemap lastmod 全为构建日不可用）、discountesim.com（入口取 /promo-codes，用户给的 /blog/promo-esim 是静态长文，无 RSS，sitemap_fr.xml 带文章 lastmod）、technovice.net（Wix blog-feed.xml 200/20 条）、esimaddict.com（首页 SSR 直读：95 个已核验折扣码 + 每 GB 最低价；/feed/ 恒 403、/deals/ 不响应、sitemap 超时，robots 禁 /go/）、himiao.cc（HIMIAO Picks，入口 /deals/ 已核验好价 7 条 + /freebies/ 267；/feed.xml 跳去 himiao.ai 的 AI 新闻、/deals/feed.xml 空频道，故走 list）、41vps.com（入口 /data/deals.json，103 条 LET/LEB 优惠结构化记录、每日刷新一次）、dealdoktor.de（德区优惠社区，/feed/ 10 条且约 15 分钟一条，需 /feed/?paged=2,3 回补；/deals/feed/ 返回的是 JPEG 不是 feed）。P0 38、P1 36、P2 49（另 5 个 manual），每轮源位 35→45，P0 38 个全部进每轮、余 6 个 P1 + 1 个 P2。",
+    "basis": "Hark 第七轮合并定稿 + 第八轮充值平台整合（2026-11-21）：18 个数字充值/礼品卡平台合并为 4 个 search_group + 1 个 rss，二手 key 五家（Eneba/G2A/Kinguin/G2G/U7BUY）转 status=manual；第九轮（2026-11-21 深夜深挖 OTA / 航司 / 媒体联名）：新增 ota-airline-esim（P1）、airline-esim-partners（P2）、media-event-esim（P2）三个 search_group 与同名 term_sets；第十轮（2026-11-22）：新增 banknav（P1，list，海外银行卡/eSIM/券商导航），1point3acres 因 403 拦截与零产出降为 P2；第十一轮（2026-11-23）：Jun 拍板改为 24 小时整点每小时一轮、取消夜间休眠，分级周期改为 P0=1h / P1=3h / P2=24h（x-deals 起 P0 cadence 1h），每轮源位 12→30、P2 每轮保底 1→2；第十二轮（2026-11-26，Jun 指令）：接入 promodescuentos.com（P0 1h，RSS /rss/todas）与 Pepper 家族 hotukdeals / mydealz / dealabs / chollometro / pepper.pl / nl.pepper.com / preisjaeger.at 及 slickdeals（P1 3h，均实测 RSS 直连 200）；pepper.it 2025-08-14 停站、pelando.com.br 与 desidime.com 为 Cloudflare 403、redflagdeals.com 无可用 RSS，三者只走 web_search / 浏览器兜底；第十三轮（2026-11-27，Jun 指令）：接入 YouTube 频道 @ddktricks（channel_id UCwvqKV96OXClu581qZZ_0Uw，P1 3h，官方 videos.xml RSS 实测 200/15 条）——该频道以免费 eSIM 教程为主，视频只作线索，收录一律回溯品牌官网条款，排除 Telegram 转售与订阅陷阱。第十四轮（2026-11-27，Jun 指令）：接入萌社区 moe.one 福利版（forum-4，P2 24h，list，无 RSS，最新优先列表 forum-4-1.htm?digest=5）——近 30 天帖子以自建节点/长效接码/公益 AI 中转为主，只作线索，收录一律回溯官方源；第十五轮（2026-11-28，Jun 拍板 #21016）：接入 yeeach 每日分享（P0 1h，rss，/category/daily/feed/ 实测 200/15 条，WordPress 分类 feed）与 Agent.sb 羊毛论坛（P0 1h，list，Flarum JSON:API /api/discussions?sort=-createdAt 实测 200、首页亦已恢复 200，此前 500 为临时故障）——两站均为线索站，收录一律回溯品牌官网；agent.sb 帖内的裸卡号、拼车代充与 MITM 绕过资格一律不采。第十六轮（2026-11-28，Jun 拍板 #21895）：全站巡检降频省额度——每轮由「每小时一轮、每轮 30 个源位」改为「每 3 小时一轮（每天 8 轮）、每轮 25 个源位」，分级周期 P0 1h→3h / P1 3h→24h / P2 24h→168h，P2 每轮保底 2→1（每周 56 个 P2 源位），P2 调度上限 49→56；重核仍每轮 4 条。第十七轮（2026-11-29，Jun 拍板「书签论坛全设 P0 + 每轮上限提至 35」）：把书签里的中文论坛全部提到 P0——原 P1 的 linux-do / nodeseek / nodeloc / naixi / free8 / hostloc / 2libra / withgoddess 8 个升为 P0 3h；复活原 P2 暂停的 1024.day（改 Flarum JSON:API 直抓）与 sb.sb（改 rss.xml）；新接入恩山无线论坛（Discuz，RSS 关闭、改用极客软件版面列表）、吾爱破解（GBK RSS）、见山论坛（/rss/index.xml，/forum.php 被 Cloudflare 403）、MJJ 全球主机交流 mjj.sb（?sort=post）、烧饼社区 linux.sb（index.php?sort=post）、CrsKEY 論壇（免費資源 RSS）6 个；www.blog.do（纯博客导航）与 yunitalk.uk（英国留学生同城生活圈，正文为校园生活/二手闲置，且为 Supabase SPA 无直抓入口）排除。每轮源位 25→35，P0 共 24 个全进每轮，P1/P2 仍有槽位。第十八轮（2026-11-29，Jun 指令）：接入 AI 优惠雷达 aipromonow.com（P0 3h，list，无 RSS，改以 sitemap.xml 的 lastmod 做增量；裸 curl 403，须带浏览器 UA）与 ITIMO 创新库 itimo.cc（P0 3h，list，无 RSS 与 API，首页最新文章 + 分栏目列表按日期倒序，sitemap 无 lastmod 只能按 post id 增量）——两站均为 AI 资源/优惠线索站，收录一律回溯品牌官方页；P0 24→26，每轮 35 个源位仍留 8 个给 P1、1 个给 P2。第十九轮（2026-11-30，Zov 拍板 #24059：拆 huluohu/global-deal-hunter-feed 与 mumingfang 后的信源入库）：①Zov 指定接入一定会自由 Alpha 线报局 yidinghuiziyou.com/alpha（P0 3h，list，站点在 Cloudflare 托管挑战后、裸 curl（含浏览器 UA）全 403，必须浏览器会话；列表页 /alpha/ 20 条/页、服务端直出，可带 ?type=直接套利|基建红利&date=7d 筛选，但列表页无外链、须进详情页 /alpha/<id>/ 取「查看原文」；/sitemap.xml 直连 200 只适合一次性回捞历史）；②由该 feed 仓库 362 条 sourceUrl 去重后实测新增 6 个直连 RSS 源：taofai.com（P1，免费 GPU/VPS/API/eSIM 实测库，314 条已核实、feed 30 条/3 天）、doctorofcredit.com（P1，美国银行开户礼，15 条/次、日均 5-8）、freetierfinder.com（P1，432 个已核实免费档 + 102 促销，feed 534 条）、freetokens.custats.info（P2，293 条免费 AI 额度）、hustlermoneyblog.com（P2，FeedBurner feed 只留 10 条，需常驻页兜底）、airdropnxt.com（P2，加密空投线索、连接间歇不稳）；③另收 1 个中文 AI 优惠聚合站（源见其快照，非本库已有源）：buguoshixc.github.io/ai-deals-aggregator（P2 168h，list，sitemap 带 lastmod 438 条，53 优惠 + 51 SaaS 折扣，主打国产模型免费额度与 OpenRouter 免费模型）；④明确排除 smzdm / 逛丢（国内消费导购，非六大类）/ 9zdc（死链）/ 各类 SEO 内容农场与新闻站（k.sina.com.cn、techiexpert、sawahits、droidharvest、unleash.com.ng、topasiafx、usa.ntlivenews、panews、odaily、coinstats、coinedition、mpost、financefeeds）/ themoneyninja（Bot Verification）/ groupon（403）/ simplycodes（Cloudflare 403）/ keylol（游戏 key）/ pointsyeah、wallstreetzen（工具与股票分析）/ southernsavers、cheapskat、dannydealguru（美国杂货与消费券，六类覆盖低）/ bestreferrallinks（联盟链接表）/ hao.itis.chat（自述 Pi 生成、人工兜底 0，属二手 AI 搬运层）。P0 26→27、P1 36→39、P2 45→49，每轮 35 个源位与 P2 上限 56 均在限内。 第二十轮（2026-11-30，Zov 拍板 #25012「11 个站加入 P0」）：①已有 3 个 P1 升 P0 3h——pepper-pl、preisjaeger（两者用户同轮给出的 /search?q=esim 直达实测均 200，但 robots.txt 都有 `Disallow: /search`，且 preisjaeger 另有 `Disallow: */feed/`，故只作人工/浏览器核验链接，调度入口仍走 /rss/wszystkie、/rss/alle）、taofai（/feed.xml 30 条）；②新接 8 个站：server-map.com（日文服务器/VPS 比价，入口活动一览 /guide/campaign-ichiran/，增量看 /log/ 与 /guide/，sitemap 无 lastmod）、hostlist.kr（韩国托管比价，SSR 分类页直读，robots 禁 /search /compare /api /go，sitemap lastmod 全为构建日不可用）、discountesim.com（入口取 /promo-codes，用户给的 /blog/promo-esim 是静态长文，无 RSS，sitemap_fr.xml 带文章 lastmod）、technovice.net（Wix blog-feed.xml 200/20 条）、esimaddict.com（首页 SSR 直读：95 个已核验折扣码 + 每 GB 最低价；/feed/ 恒 403、/deals/ 不响应、sitemap 超时，robots 禁 /go/）、himiao.cc（HIMIAO Picks，入口 /deals/ 已核验好价 7 条 + /freebies/ 267；/feed.xml 跳去 himiao.ai 的 AI 新闻、/deals/feed.xml 空频道，故走 list）、41vps.com（入口 /data/deals.json，103 条 LET/LEB 优惠结构化记录、每日刷新一次）、dealdoktor.de（德区优惠社区，/feed/ 10 条且约 15 分钟一条，需 /feed/?paged=2,3 回补；/deals/feed/ 返回的是 JPEG 不是 feed）。P0 38、P1 36、P2 49（另 5 个 manual），每轮源位 35→45，P0 38 个全部进每轮、余 6 个 P1 + 1 个 P2。 第二十一轮（2026-11-30，Zov 拍板 #25514）：mydealz 由 P1（24h）升 P0（3h）——德区 Pepper 家族主 feed /rss/alles 直连 200、每轮都能进；P0 38→39、P1 36→35，仍在每轮 45 个源位内（P0 39 个全部进每轮，余 5 个 P1 + 1 个 P2）。",
     "cadence": {
       "rounds_per_day": 8,
       "round_times_local": [
@@ -23,14 +23,14 @@
       "p2_reserve_per_round": 1
     },
     "tier_policy": {
-      "P0": "每 3 小时都跑（cadence 3h，priority 3，共 38 个）：投稿队列、X 检索、可直抓的 TG 优惠频道、HN/Show HN、GitHub Trending、书签里的中文论坛（主机/VPS/软件/免费资源/羊毛）、AI 优惠聚合站 aipromonow / itimo / yidinghuiziyou-alpha，海外优惠社区 pepper-pl / preisjaeger / dealdoktor，以及 2026-11-30 新接的 server-map / hostlist-kr / discountesim / technovice / esimaddict / himiao-picks / 41vps / taofai",
-      "P1": "每天轮换 1 次（cadence 24h，priority 2，≤120 个，现 36 个）：核心论坛、海外羊毛站、Reddit、AI 首发榜，以及 3 个 search_group 充值源 topup-telecom / topup-game / topup-giftcard",
+      "P0": "每 3 小时都跑（cadence 3h，priority 3，共 39 个）：投稿队列、X 检索、可直抓的 TG 优惠频道、HN/Show HN、GitHub Trending、书签里的中文论坛（主机/VPS/软件/免费资源/羊毛）、AI 优惠聚合站 aipromonow / itimo / yidinghuiziyou-alpha，海外优惠社区 pepper-pl / preisjaeger / dealdoktor / mydealz，以及 2026-11-30 新接的 server-map / hostlist-kr / discountesim / technovice / esimaddict / himiao-picks / 41vps / taofai",
+      "P1": "每天轮换 1 次（cadence 24h，priority 2，≤120 个，现 35 个）：核心论坛、海外羊毛站、Reddit、AI 首发榜，以及 3 个 search_group 充值源 topup-telecom / topup-game / topup-giftcard",
       "P2": "每周轮换 1 次（cadence 168h，priority 1）：其余外语社区、小众博客、长尾平台（含 topup-longtail 与 coinsbee-blog），调度中 49 个（另 5 个 status=manual 不调度），总数 ≤56",
       "priority": "priority 由 tier 推导（P0=3 / P1=2 / P2=1），不单独存；本表不存主观可信度评语，也不存 data_quality",
       "categories": "表示该源最强的情报主题，仅用于关键词组匹配；所有源仍按全品类原则抓取，不把站点窄化成单一分类",
       "entry_type": "rss > md > list > search：有 feed 用 feed，Discourse 用 /latest.md，无入口才走站内关键词检索"
     },
-    "selection": "先取全部到期 P0（38 个，全会进每轮），再按逾期倍数取 P1，最后取 P2；每轮（3 小时）最多 45 个源，P2 每轮保底 1 个，避免长尾饥饿",
+    "selection": "先取全部到期 P0（39 个，全会进每轮），再按逾期倍数取 P1，最后取 P2；每轮（3 小时）最多 45 个源，P2 每轮保底 1 个，避免长尾饥饿",
     "keyword_rotation": {
       "rule": "本轮组号 g = round_index % 6，6 组依次为 境外金融 → 数字居民 → 通信资源 → AI 与软件 → 云计算 → 返利羊毛；每个 search 源只用 1 组、最多 3 个词并用 OR 连接，源分类与当前组不匹配时顺延到下一个匹配的组",
       "p0_exception": "P0 里的 X 公开检索仍需关键词（其余 P0 都是直抓入口，不用关键词）",
@@ -39,24 +39,24 @@
     },
     "capacity": {
       "slots_per_day": 360,
-      "P0_slots_per_day": 304,
-      "P1_slots_per_day": 48,
+      "P0_slots_per_day": 312,
+      "P1_slots_per_day": 40,
       "P2_slots_per_day": 8,
-      "note": "每轮 45 个源位 × 8 轮（每 3 小时一轮）= 每日 360；P0 38 个 ×8=304，P1 剩 6 个/轮（45−38−1 个 P2 保底）×8=48 个源位（现有 P1 36 个 → 约 18h 轮完一遍，仍在 24h 周期内），P2 每轮 1 个 = 8（现有 49 个 → 约 49 轮 / 6.1 天轮完，小于 7 天周期）"
+      "note": "每轮 45 个源位 × 8 轮（每 3 小时一轮）= 每日 360；P0 39 个 ×8=312，P1 剩 5 个/轮（45−39−1 个 P2 保底）×8=40 个源位（现有 P1 35 个 → 7 轮 / 21h 轮完一遍，在 24h 周期内），P2 每轮 1 个 = 8（现有 49 个 → 约 49 轮 / 6.1 天轮完，小于 7 天周期）"
     },
     "writeback": "plan_round.py --mark-done / --mark-hit / --mark-zero 回写 last_crawled_at、last_hit_at 与 zero_streak；P0 14 天无产出→P1、P1 30 天→P2、P2 90 天→paused（manual 源不参与；升级只能人工）",
     "paused_policy": "paused_sources 不进调度、不占 P2 配额；恢复用 plan_round.py 的 --activate 或人工移回 sources",
     "counts": {
       "scheduled": 128,
-      "P0": 38,
-      "P1": 36,
+      "P0": 39,
+      "P1": 35,
       "P2": 49,
       "manual": 5,
       "paused": 10
     },
     "search_group": "entries[].kind=search_group：domains 最多 4 个，整组每轮只发 1 条 `(site:a OR site:b …) (词集)` 查询；after_date = last_crawled_at − 1 天（首抓取今天 − 30 天）；blocked 域名只核验不抓取（优先合作方/发行方官方页，否则每天最多 1 次浏览器开 verify_urls）；「这组有产出」= 至少 1 条结果 URL 落在组内域名、其 url 与 dedup_key 都不在 deals/candidates，且按 Q4(e) 写成候选/条目，满足才 --mark-hit；discovered_from 写 `<组id>:<域名>`；零结果用 --mark-zero，下次自动改用 fallback 词集",
     "manual_policy": "status=manual 的源留在表内注明手动，但不进调度、不占 P1/P2 源位、不参与降频，只在线索出现时人工核",
-    "updated_at": "2026-11-30T14:45:00+08:00"
+    "updated_at": "2026-11-30T17:25:00+08:00"
   },
   "keyword_groups": [
     {
@@ -2023,9 +2023,9 @@
       "id": "mydealz",
       "name": "MyDealz（德国）优惠社区",
       "url": "https://www.mydealz.de/",
-      "tier": "P1",
+      "tier": "P0",
       "entry_type": "rss",
-      "cadence_h": 24,
+      "cadence_h": 3,
       "categories": [
         "bank",
         "esim",
