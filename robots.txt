@@ -5,4 +5,4 @@ Allow: /
 # 这里再屏蔽一层，防止以后误提交后被搜索引擎或爬虫当内容抓走。
 Disallow: /reports/
 
-Sitemap: https://vvotzs.github.io/sitemap.xml
+Sitemap: https://zov.us.ci/sitemap.xml

@@ -128,7 +128,7 @@ def dedupe(deals: list[dict]) -> tuple[list[dict], list[str]]:
 
 
 # ---------------------------------------------------------- 官网活动页状态码排查
-URL_CHECK_UA = "Mozilla/5.0 (compatible; YangMaoBot/1.0; +https://vvotzs.github.io/)"
+URL_CHECK_UA = "Mozilla/5.0 (compatible; YangMaoBot/1.0; +https://zov.us.ci/)"
 # 这些状态码就单独归类为「需要登录 / 被拦」，不当成下架
 URL_CHECK_SOFT_CODES = {401, 403, 405, 429, 501}
 
