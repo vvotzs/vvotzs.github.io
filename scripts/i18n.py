@@ -283,6 +283,12 @@ U: dict[str, tuple[str, str]] = {
     "cat_open": ("查看该分类全部优惠", "Browse this category"),
     "cat_switch_aria": ("查看这一分类的英文版", "Read this category in English"),
     "cat_switch_aria_zh": ("查看这一分类的中文版", "Read this category in Chinese"),
+    # 分类页 2026-12-01 增量：H2 子主题分区 + 底部 FAQ + 最近收录
+    "cat_faq_h2": ("常见问题", "Frequently asked questions"),
+    "cat_latest_h2": ("最近收录", "Latest additions"),
+    "cat_latest_note": ("最近更新的几条，按收录时间排；完整历史在归档页。",
+                        "The newest entries by the date we added them; the full history lives in the archive."),
+    "cat_jump": ("跳到", "Jump to"),
     # 归档列表页（/archive/ 与 /en/archive/）：全部已结束条目按截止时间倒序
     "archive_title": ("已结束活动档案：历史优惠、开户奖励与免费额度查档",
                       "Ended offers archive: past bonuses, credits and freebies"),
@@ -364,9 +370,9 @@ CAT_EN = {
 # desc 就是那一页的 meta description：中文≥120 字、英文≥120 字符，各自独立不靠拼接。
 CATEGORY_PAGE: dict[str, dict[str, tuple[str, str]]] = {
     "ai": {
-        "h1": ("AI 工具大全", "AI Tools & Credits"),
-        "title": ("AI 工具大全：免费额度、学生优惠与 API Credits 合集 · 羊毛情报局",
-                  "AI tools & credits: free tiers, student plans and API credits · Deal Hunter"),
+        "h1": ("AI 工具免费额度与优惠大全", "Free AI Credits and AI Tool Deals"),
+        "title": ("AI 工具免费额度与优惠大全：ChatGPT、Claude、Cursor 免费 Credits · 羊毛情报局",
+                  "Free AI credits & AI tool deals: ChatGPT, Claude, Cursor · Deal Hunter"),
         "lead": (
             "AI 工具大全收录 ChatGPT、Gemini、Claude、Cursor、Copilot 等 AI 工具与智能代理的免费额度、学生优惠"
             "和限时折扣，逐条核验后收录，标清实际到手价值、可用地区与截止时间。",
@@ -383,9 +389,10 @@ CATEGORY_PAGE: dict[str, dict[str, tuple[str, str]]] = {
         ),
     },
     "bank": {
-        "h1": ("海外银行·U卡·跨境汇款", "Global Banks, Cards & Transfers"),
-        "title": ("海外银行·U卡·跨境汇款：开户奖励/虚拟卡返现/汇款邀请合集 · 羊毛情报局",
-                  "Global banks, cards & transfers: account bonuses, card cashback and remittance · Deal Hunter"),
+        "h1": ("海外银行开户奖励、U 卡返现与跨境汇款优惠大全",
+               "Bank Sign-up Bonuses, Card Cashback and Remittance Deals"),
+        "title": ("海外银行开户奖励、U 卡返现与跨境汇款优惠大全 · 羊毛情报局",
+                  "Bank sign-up bonuses, virtual-card cashback and remittance deals · Deal Hunter"),
         "lead": (
             "海外银行·U卡·跨境汇款收录开户奖励、虚拟卡（U 卡）返现与跨境汇款邀请奖励，含 Wise、Remitly、"
             "Taptap Send、Sendwave 等可双向叠加的通道，写清入金门槛、留存期与到账时间。",
@@ -402,9 +409,10 @@ CATEGORY_PAGE: dict[str, dict[str, tuple[str, str]]] = {
         ),
     },
     "crypto": {
-        "h1": ("Crypto 空投与积分", "Crypto Airdrops & Points"),
-        "title": ("Crypto 空投与积分：空投任务/交易所新人奖励/积分计划合集 · 羊毛情报局",
-                  "Crypto airdrops & points: quests, exchange sign-up rewards and points · Deal Hunter"),
+        "h1": ("Crypto 空投、交易所新人奖励与积分计划大全",
+               "Crypto Airdrops, Exchange Bonuses and Points Programs"),
+        "title": ("Crypto 空投与交易所新人奖励大全：任务空投、积分计划、交易赛 · 羊毛情报局",
+                  "Crypto airdrops, exchange sign-up rewards and points programs · Deal Hunter"),
         "lead": (
             "Crypto 空投与积分收录交易所新人奖励、任务空投与积分计划，含 KYC 门槛、交易量要求与代币解锁规则；"
             "奖励多为返佣券或代币，到手金额不等于现金。",
@@ -421,9 +429,10 @@ CATEGORY_PAGE: dict[str, dict[str, tuple[str, str]]] = {
         ),
     },
     "cloud": {
-        "h1": ("全球 VPS 与云资源", "Global VPS & Cloud"),
-        "title": ("全球 VPS 与云资源：永久免费实例/体验金/黑五主机折扣合集 · 羊毛情报局",
-                  "Global VPS & cloud: free instances, trial credits and hosting deals · Deal Hunter"),
+        "h1": ("免费 VPS、永久免费云服务器与黑五主机折扣大全",
+               "Free VPS, Always-Free Cloud and Hosting Deals"),
+        "title": ("免费 VPS 与永久免费云服务器大全：体验金、黑五主机折扣 · 羊毛情报局",
+                  "Free VPS, always-free cloud and hosting deals · Deal Hunter"),
         "lead": (
             "全球 VPS 与云资源收录永久免费实例、新人体验金与黑五主机折扣，覆盖 Oracle、AWS、GCP、Azure、"
             "Hetzner、Cloudflare 等主流云与主机商，写清配额、到期与回收规则。",
@@ -440,9 +449,10 @@ CATEGORY_PAGE: dict[str, dict[str, tuple[str, str]]] = {
         ),
     },
     "esim": {
-        "h1": ("全球 eSIM 指南", "Global eSIM Guide"),
-        "title": ("全球 eSIM 指南：免费流量/首单折扣与可用国家整理 · 羊毛情报局",
-                  "Global eSIM guide: free data, first-order discounts and coverage · Deal Hunter"),
+        "h1": ("免费 eSIM 流量与首单折扣大全",
+               "Free eSIM Data and First-Order Discounts"),
+        "title": ("免费 eSIM 流量与首单折扣大全：Airalo、Holafly、Nomad、Saily 覆盖国家 · 羊毛情报局",
+                  "Free eSIM data and first-order discounts: Airalo, Holafly, Nomad, Saily · Deal Hunter"),
         "lead": (
             "全球 eSIM 指南收录免费试用流量与首单折扣，覆盖 Airalo、Holafly、Nomad、Saily、Ubigi 等，"
             "逐条标出可用国家或地区、流量额度与注册限制。",
@@ -458,9 +468,10 @@ CATEGORY_PAGE: dict[str, dict[str, tuple[str, str]]] = {
         ),
     },
     "software": {
-        "h1": ("软件与数字服务", "Software & Digital Services"),
-        "title": ("软件与数字服务：学生免费计划/开发者礼包/订阅折扣合集 · 羊毛情报局",
-                  "Software & digital services: student plans, developer packs and deals · Deal Hunter"),
+        "h1": ("学生免费软件、开发者礼包与订阅折扣大全",
+               "Student Software, Developer Packs and Subscription Deals"),
+        "title": ("学生免费软件与开发者礼包大全：JetBrains、Notion、Figma 学生认证 · 羊毛情报局",
+                  "Student software, developer packs and subscription deals · Deal Hunter"),
         "lead": (
             "软件与数字服务收录学生免费计划、开发者礼包、黑五订阅折扣与其他数字服务优惠，覆盖 JetBrains、"
             "Notion、Figma、GitHub 等常用工具，写清资格审核与续期方式。",
@@ -476,6 +487,583 @@ CATEGORY_PAGE: dict[str, dict[str, tuple[str, str]]] = {
             "Notion, Figma, GitHub and more, with renewal rules.",
         ),
     },
+}
+
+# ---------------------------------- 分类页 H2 子主题分区 + 底部 FAQ（2026-12-01 增量 SEO）
+# 为什么要加：6 个分类页原来只有一块扁平 <ul class="cat-list">，H1 是品类名，底部没有问答，
+# 「学生免费」「免绑卡」「无 SSN」「永久免费实例」「黑五主机」这类长尾词在整个页面上
+# 没有一个落点。现在：列表按子主题拆成 H2 小节（卡片还是同一个 a.cat-card，样式未动），
+# 底部补 4 条该分类专属 FAQ（同时输出 FAQPage 结构化数据）与「最近收录」。
+#
+# 结构约定：顺序即渲染顺序；一条优惠只进第一个命中的小节，没命中的落到 "more"；
+# key 与 build_site.py 的 SECT_RULES 一一对应（free/ending/deposit/euicc 用数据字段判定）。
+CAT_SECTIONS: dict[str, list[dict[str, object]]] = {
+    "ai": [
+        {
+            "key": "free",
+            "h2": ("免费额度与 API Credits（免绑卡优先）", "Free credits and API allowances"),
+            "lead": (
+                "注册就送 token / credits 的大模型平台与 AI 应用，按可预期到手价值排序，并标明是否需要绑卡、"
+                "会不会自动转按量计费。",
+                "Model platforms and AI apps that hand out tokens or credits on sign-up, ordered by realistic "
+                "value, with a note on whether a card is required.",
+            ),
+        },
+        {
+            "key": "student",
+            "h2": ("学生与教育优惠（免费 Pro / 校园认证）", "Student and education plans"),
+            "lead": (
+                "用学校邮箱或在读证明就能免费或大幅折扣拿到 ChatGPT Plus、GitHub Copilot、JetBrains "
+                "这类订阅；认证有效期、续期方式与毕业后失效的规则写在每条卡片里。",
+                "Free or heavily discounted ChatGPT Plus, GitHub Copilot, JetBrains and similar subscriptions "
+                "with a school email or proof of enrolment; each card notes how long verification lasts.",
+            ),
+        },
+        {
+            "key": "coding",
+            "h2": ("编程与智能体工具（Cursor / Copilot / Devin）", "Coding and agent tools"),
+            "lead": (
+                "AI 编程助手与自动化 Agent 的免费额度、试用期和 API 抵扣，适合先在自己的仓库里跑一遍，"
+                "再决定要不要订阅。",
+                "Free tiers, trials and API credits for AI coding assistants and autonomous agents — try them "
+                "on your own repo before paying for a subscription.",
+            ),
+        },
+        {
+            "key": "ending",
+            "h2": ("近期截止的 AI 限时活动", "AI offers ending soon"),
+            "lead": (
+                "30 天内到期的 AI 活动，先领先得；卡片上的「剩 N 天」就是按官方截止日期换算的。",
+                "AI offers closing within 30 days — the remaining days on each card come from the official "
+                "deadline.",
+            ),
+        },
+        {
+            "key": "deposit",
+            "h2": ("需要充值、交易量或邀请的 AI 优惠", "Deals with a deposit or invite requirement"),
+            "lead": (
+                "充值返赠、邀请奖励与年付折扣：先看清门槛与追回条件，再决定要不要为它开新账号。",
+                "Top-up bonuses, referral rewards and annual discounts — check the threshold and clawback terms "
+                "before opening a new account for them.",
+            ),
+        },
+        {
+            "key": "more",
+            "h2": ("更多 AI 工具与智能代理", "More AI tools and agents"),
+            "lead": (
+                "其余仍在进行中的 AI 相关优惠，区内按综合打分排序。",
+                "Everything else still live in this category, ordered by our combined score.",
+            ),
+        },
+    ],
+    "esim": [
+        {
+            "key": "free",
+            "h2": ("免费试用流量（0 元领卡）", "Free trial data"),
+            "lead": (
+                "新用户注册就能领的免费流量，多数不需要当场充值；留意是否需要绑定支付方式、是否需要首单消费。",
+                "Trial data you can claim as a new user, usually without paying up front — watch for a required "
+                "payment method or a first purchase.",
+            ),
+        },
+        {
+            "key": "destinations",
+            "h2": ("按目的地挑卡：美国 / 日本 / 欧洲 / 东南亚", "Pick by destination"),
+            "lead": (
+                "卡片上的「适用地区」就是这张卡的官方覆盖清单；跨区使用会回落漫游网络、限速或加价。",
+                "The coverage listed on each card is what the operator officially supports; using it outside that "
+                "list falls back to roaming, throttles or costs more.",
+            ),
+        },
+        {
+            "key": "china",
+            "h2": ("中国大陆可用的 eSIM", "eSIM plans usable in mainland China"),
+            "lead": (
+                "明确覆盖中国大陆的方案，与只能境外使用、或需中国区账号注册的方案分开列；港澳台与内地漫游差别较大。",
+                "Plans that explicitly cover mainland China, kept apart from overseas-only plans and China-region "
+                "accounts; Hong Kong, Macau and Taiwan behave differently from the mainland.",
+            ),
+        },
+        {
+            "key": "euicc",
+            "h2": ("eUICC 兼容与写卡（实体 eSIM 卡）", "eUICC compatibility"),
+            "lead": (
+                "把 eSIM 写进实体 eUICC 卡插到普通卡槽的方案，含「可写入 / 会被拒 / 需 EID 白名单」的实测结论。",
+                "Writing an eSIM profile into a physical eUICC card, with hands-on results: works, blocked, or "
+                "needs an EID whitelist.",
+            ),
+        },
+        {
+            "key": "deposit",
+            "h2": ("首单折扣与需要充值的 eSIM", "First-order discounts and top-ups"),
+            "lead": (
+                "首单立减、充值返赠与长期套餐的年付折扣，先算清「每 GB 单价」再决定。",
+                "First-order cuts, top-up bonuses and annual plans — compare cost per GB before deciding.",
+            ),
+        },
+        {
+            "key": "more",
+            "h2": ("更多 eSIM 方案", "More eSIM plans"),
+            "lead": (
+                "其余仍在进行中的 eSIM 优惠，区内按综合打分排序。",
+                "Everything else still live, ordered by our combined score.",
+            ),
+        },
+    ],
+    "bank": [
+        {
+            "key": "signup",
+            "h2": ("开户奖励（Checking / Savings 现金奖励）", "Account sign-up bonuses"),
+            "lead": (
+                "开美国或其他地区银行账户就能拿的现金奖励，多数要求入金一笔、留存 60–90 天并完成若干笔刷卡；"
+                "卡片上的金额是按最低门槛估算的到手值。",
+                "Cash bonuses for opening a US or overseas bank account; most require a deposit, a 60–90 day "
+                "balance and a few card transactions — the amount shown is the realistic payout.",
+            ),
+        },
+        {
+            "key": "ucard",
+            "h2": ("虚拟卡与 U 卡返现", "Virtual cards and prepaid card cashback"),
+            "lead": (
+                "U 卡、虚拟卡与借记卡的返现、免手续费与开卡礼，含是否需要当地身份与实名要求。",
+                "Cashback, fee waivers and opening gifts on virtual and prepaid cards, with their identity and "
+                "verification requirements.",
+            ),
+        },
+        {
+            "key": "remit",
+            "h2": ("跨境汇款与邀请奖励（Wise / Remitly / Sendwave）", "Remittance offers and referral rewards"),
+            "lead": (
+                "双向邀请奖励：自己首笔免手续费，邀请人也有返现；注意汇款金额下限、到账时间与地区限制。",
+                "Two-sided referrals: a fee-free first transfer for you and cashback for whoever invited you — mind "
+                "the amount minimum, payout time and regional limits.",
+            ),
+        },
+        {
+            "key": "ending",
+            "h2": ("近期截止的开户与汇款活动", "Bonuses ending soon"),
+            "lead": (
+                "30 天内结束的开户奖励与汇款优惠；达标周期长的要倒推时间，别在最后一周才开户。",
+                "Bonuses and remittance offers closing within 30 days; work backwards from the deadline if the "
+                "qualifying period is long.",
+            ),
+        },
+        {
+            "key": "more",
+            "h2": ("更多银行、卡与汇款优惠", "More banking, card and transfer deals"),
+            "lead": (
+                "其余仍在进行中的银行与跨境相关优惠，区内按综合打分排序。",
+                "Everything else still live in this category, ordered by our combined score.",
+            ),
+        },
+    ],
+    "cloud": [
+        {
+            "key": "always",
+            "h2": ("永久免费实例与免费套餐", "Always-free instances and free tiers"),
+            "lead": (
+                "AWS、GCP、Oracle、Cloudflare 这类「永久免费」额度：写清配额、闲置回收与绑卡验证规则，"
+                "长期挂着也不会突然扣费。",
+                "Always-free allowances from AWS, GCP, Oracle and Cloudflare, with quotas, idle reclamation and "
+                "card-verification rules spelled out.",
+            ),
+        },
+        {
+            "key": "credits",
+            "h2": ("云厂商体验金与试用额度", "Trial credits"),
+            "lead": (
+                "新账号注册送的体验金与 startup credits，注意有效期（常见 30–90 天）与是否要求企业资质。",
+                "Trial and startup credits for new accounts — mind the validity window (usually 30–90 days) and "
+                "whether a registered company is required.",
+            ),
+        },
+        {
+            "key": "hosting",
+            "h2": ("VPS 主机折扣与黑五活动", "VPS hosting deals and Black Friday"),
+            "lead": (
+                "KVM 与独立服务器的年付折扣、黑五特价，按机房位置、带宽与续费价对比，别只看首年价。",
+                "Annual KVM and dedicated-server discounts, compared by location, bandwidth and renewal price — "
+                "not just the first-year figure.",
+            ),
+        },
+        {
+            "key": "domain",
+            "h2": ("免费域名 / CDN / 对象存储", "Free domains, CDN and object storage"),
+            "lead": (
+                "免费域名、CDN 流量与对象存储额度，适合挂个人站、图床与备份。",
+                "Free domains, CDN traffic and object storage allowances for small sites, image hosting and "
+                "backups.",
+            ),
+        },
+        {
+            "key": "ending",
+            "h2": ("近期截止的主机与云活动", "Cloud and hosting offers ending soon"),
+            "lead": (
+                "30 天内结束的云与主机促销，错过一般要等下一年黑五。",
+                "Cloud and hosting promotions closing within 30 days; miss them and the next round is usually a "
+                "year away.",
+            ),
+        },
+        {
+            "key": "more",
+            "h2": ("更多云与主机资源", "More cloud and hosting resources"),
+            "lead": (
+                "其余仍在进行中的云与主机优惠，区内按综合打分排序。",
+                "Everything else still live, ordered by our combined score.",
+            ),
+        },
+    ],
+    "crypto": [
+        {
+            "key": "exchange",
+            "h2": ("交易所新人奖励与开户金", "Exchange sign-up rewards"),
+            "lead": (
+                "注册、入金、完成一笔交易就能拿的现金或代币奖励，写清 KYC 等级、交易量门槛与提现条件。",
+                "Cash or token rewards for signing up, depositing and trading once, with KYC level, volume "
+                "thresholds and withdrawal rules stated.",
+            ),
+        },
+        {
+            "key": "airdrop",
+            "h2": ("空投任务与积分计划", "Airdrop quests and points programs"),
+            "lead": (
+                "测试网任务、积分计划与空投快照，含是否要持币、是否要交互 gas，以及「积分不等于代币」的兑换规则。",
+                "Testnet quests, points programs and airdrop snapshots, including whether you must hold tokens or "
+                "pay gas, and how points convert to tokens.",
+            ),
+        },
+        {
+            "key": "trading",
+            "h2": ("交易赛、模拟盘与返佣活动", "Trading competitions and rebates"),
+            "lead": (
+                "模拟盘比赛、合约交易赛与手续费返佣：多数不需要真钱，但排名奖集中在头部，按参与成本判断值不值得花时间。",
+                "Paper-trading contests, futures competitions and fee rebates — most need no real money, but "
+                "prizes concentrate at the top.",
+            ),
+        },
+        {
+            "key": "ending",
+            "h2": ("近期截止的 Crypto 活动", "Crypto offers ending soon"),
+            "lead": (
+                "快照与报名截止通常在几天内，错过就没有补领。",
+                "Snapshots and sign-up cut-offs usually land within days; missing one means no second chance.",
+            ),
+        },
+        {
+            "key": "more",
+            "h2": ("更多 Crypto 优惠", "More crypto deals"),
+            "lead": (
+                "其余仍在进行中的 Crypto 相关优惠，区内按综合打分排序。",
+                "Everything else still live, ordered by our combined score.",
+            ),
+        },
+    ],
+    "software": [
+        {
+            "key": "student",
+            "h2": ("学生免费计划（.edu 认证）", "Student plans"),
+            "lead": (
+                "用校园邮箱或学籍证明免费拿 JetBrains、Notion、Figma、GitHub 等学生包，含认证渠道与续期频率。",
+                "Free JetBrains, Notion, Figma and GitHub student packs with a campus email or enrolment proof, "
+                "including how verification and renewal work.",
+            ),
+        },
+        {
+            "key": "developer",
+            "h2": ("开发者礼包与开源权益", "Developer packs and open-source perks"),
+            "lead": (
+                "开发者计划、开源项目赞助与 API 免费额度：看看仓库活跃度、License 与是否需要公开展示的要求。",
+                "Developer programs, open-source sponsorship and free API quotas — check the repository activity, "
+                "licence and public-display requirements.",
+            ),
+        },
+        {
+            "key": "subscription",
+            "h2": ("订阅折扣与年付优惠（黑五）", "Subscription and annual discounts"),
+            "lead": (
+                "年付、黑五与优惠码，标出续费价与取消窗口，避免第二年按原价续订。",
+                "Annual plans, Black Friday cuts and promo codes, with renewal pricing and cancellation windows "
+                "so the second year does not renew at full price.",
+            ),
+        },
+        {
+            "key": "free",
+            "h2": ("免费软件与免费额度", "Genuinely free software"),
+            "lead": (
+                "真免费（不是试用）的软件与云服务额度，含功能限制与商用许可。",
+                "Software and service allowances that are genuinely free rather than trials, with their limits "
+                "and commercial-use terms.",
+            ),
+        },
+        {
+            "key": "ending",
+            "h2": ("近期截止的软件优惠", "Software deals ending soon"),
+            "lead": (
+                "30 天内结束的订阅与礼包活动，优惠码与名额都按官方截止时间。",
+                "Subscription and bundle offers closing within 30 days; codes and slots follow the official "
+                "deadline.",
+            ),
+        },
+        {
+            "key": "more",
+            "h2": ("更多软件与数字服务", "More software and digital services"),
+            "lead": (
+                "其余仍在进行中的软件与服务优惠，区内按综合打分排序。",
+                "Everything else still live, ordered by our combined score.",
+            ),
+        },
+    ],
+}
+
+# 底部 FAQ：每个分类 4 条，都是该分类真正会被问到的长尾问题（不是通用模板），
+# 同时作为 FAQPage 结构化数据输出（Google / 智能摘要都可能直接引用）。
+# 写的是官方口径与实操经验，不承诺结果；涉及税务、风控的条目明确写「按官方条款」或「不构成建议」。
+CAT_FAQ: dict[str, list[dict[str, tuple[str, str]]]] = {
+    "ai": [
+        {
+            "q": ("免费 AI 额度会自动扣费吗？", "Will free AI credits charge my card automatically?"),
+            "a": (
+                "注册赠送的额度本身不收费，但不少平台在领取弹窗里默认勾选「用完转按量付费」，不手动取消的话，"
+                "额度用尽后就会从绑定的卡上扣钱。本站每条都会写清这个勾选默认开还是关、在哪里取消；"
+                "拿不准就先不绑卡，用完再换一家。",
+                "The sign-up credits themselves are free, but many platforms tick “switch to pay-as-you-go when "
+                "credits run out” by default — if you do not untick it, the card on file gets charged once the "
+                "credits are gone. Each card notes whether that box is on and where to turn it off.",
+            ),
+        },
+        {
+            "q": ("学生优惠怎么认证，需要准备什么？", "How is a student discount verified?"),
+            "a": (
+                "常见三条路：学校邮箱（.edu / .edu.cn）收验证信、上传学生证或在读证明、走 SheerID 这类第三方审核"
+                "（可能还要课程表截图）。认证一般一年有效，毕业或邮箱失效后权益会被收回，续期时重新认证一次即可。",
+                "Usually one of three ways: a school email (.edu / .edu.cn), a student card or enrolment letter, or "
+                "a third-party check such as SheerID that may ask for a timetable screenshot. Verification lasts "
+                "about a year and lapses after graduation, at which point you simply re-verify.",
+            ),
+        },
+        {
+            "q": ("同一个工具可以重复注册领多次额度吗？", "Can I register twice to claim credits again?"),
+            "a": (
+                "多数平台按手机号、设备指纹或支付方式限制一人一号，重复注册容易被判定滥用，已领额度一起收回。"
+                "这条信息我们写在卡片的「参与条件」和「风险」里；没写的地方按官方条款理解，别赌风控。",
+                "Most platforms limit one account per person by phone number, device fingerprint or payment method. "
+                "Duplicate sign-ups are commonly treated as abuse and the credits are clawed back — our cards "
+                "state this under requirements and risks.",
+            ),
+        },
+        {
+            "q": ("免费额度的有效期一般是多久？", "How long do free credits last?"),
+            "a": (
+                "常见 30 天、90 天、领取后 N 天，也有按自然月重置的。过期未用完不会顺延，部分平台的额度还会"
+                "随账号闲置被清零；卡片上的「开始及截止时间」就是官方给的期限。",
+                "Commonly 30 days, 90 days or N days from claiming, sometimes reset monthly. Unused credits do not "
+                "roll over, and some platforms wipe them when the account goes idle — the period shown on each "
+                "card is the official one.",
+            ),
+        },
+    ],
+    "esim": [
+        {
+            "q": ("免费 eSIM 流量要绑卡吗？", "Do free eSIM plans need a card?"),
+            "a": (
+                "看平台：一部分完全不需要支付方式，只用邮箱注册就能领；另一部分要求在结账页填卡，但把首单价格"
+                "设成 0。绑卡的注意试用结束后是否自动续费，不想续就提前在后台取消自动续订。",
+                "It depends: some need only an email, others ask for a card at checkout with the first order "
+                "priced at zero. If you did enter a card, check whether the trial auto-renews and cancel it in "
+                "your account before the trial ends.",
+            ),
+        },
+        {
+            "q": ("eSIM 能在中国大陆用吗？", "Do these eSIMs work in mainland China?"),
+            "a": (
+                "能不能用取决于这张卡覆盖的国家清单和落地网络：标注「中国大陆」的可以直连，只有「亚洲 / 全球」"
+                "套餐的通常漫游到境内运营商并限速或加价。卡片里「适用地区」写的是官方覆盖清单。",
+                "It depends on the coverage list and the network it lands on: plans that list mainland China "
+                "connect directly, while Asia/global plans usually roam onto a local carrier with throttling or a "
+                "surcharge. The regions field on each card mirrors the official coverage list.",
+            ),
+        },
+        {
+            "q": ("手机不支持 eSIM 怎么办？", "What if my phone does not support eSIM?"),
+            "a": (
+                "可以买一张实体 eUICC 卡（可写卡），把 eSIM 配置文件写进去插到普通卡槽；但并非所有运营商都允许，"
+                "标注「会被拒」或「需 EID 白名单」的写进去也会激活失败，先看卡片里的兼容性一栏。",
+                "You can use a physical eUICC card and write the profile onto it, but not every operator allows "
+                "this: profiles marked blocked or requiring an EID whitelist will fail to activate. Check the "
+                "compatibility line on each card first.",
+            ),
+        },
+        {
+            "q": ("免费流量用完会自动扣费吗？", "Will I be charged when the free data runs out?"),
+            "a": (
+                "按量套餐用完后多数会直接断网或降速，不会扣钱；预付费套餐余额不足就停卡。只有绑了「自动续订」"
+                "或后付费账户的才会继续计费，取消路径写在卡片的风险一栏。",
+                "Most pay-as-you-go plans simply stop or throttle; prepaid plans stop when the balance runs out. "
+                "Only auto-renew subscriptions or postpaid accounts keep charging, and the cancellation path is "
+                "noted under risks.",
+            ),
+        },
+    ],
+    "bank": [
+        {
+            "q": ("没有美国 SSN 能开这些账户吗？", "Can I open these accounts without a US SSN?"),
+            "a": (
+                "能，但要挑：标注「无 SSN / 无需 ITIN」的可以用护照加地址证明开，其余多数要求 SSN 或 ITIN。"
+                "「参与条件」一栏写了具体要什么；别拿别人的 SSN 去试，风控查出来账户会被冻结。",
+                "Yes, but only the ones marked as needing no SSN or ITIN — those open with a passport and proof "
+                "of address. Everything else requires a SSN or ITIN. Never use someone else's SSN: risk checks "
+                "freeze the account.",
+            ),
+        },
+        {
+            "q": ("开户奖励要交税吗？", "Are sign-up bonuses taxable?"),
+            "a": (
+                "美国银行的开户奖励通常按利息（1099-INT）申报，非居民一般填 W-8BEN 并按美国预扣税处理；"
+                "具体以银行表单与你所在地区的税务规定为准，卡片里写的是官方口径，不构成税务建议。",
+                "US banks usually report account bonuses as interest (form 1099-INT); non-residents typically "
+                "file W-8BEN and face US withholding. Follow the bank's forms and your own jurisdiction's rules — "
+                "our notes are the official terms, not tax advice.",
+            ),
+        },
+        {
+            "q": ("奖励什么时候到账，会被追回吗？", "When is the bonus paid, and can it be clawed back?"),
+            "a": (
+                "多数在达标后 30–90 天入账；早期关户、留存期不足或没完成刷卡次数会被 clawback 收回。"
+                "倒推时间：截止日 + 达标周期 + 到账周期，别在最后一周才开户。",
+                "Usually 30–90 days after you qualify. Closing early, dropping below the balance or missing the "
+                "required transactions triggers a clawback. Add the qualifying period and payout period to the "
+                "deadline before you start.",
+            ),
+        },
+        {
+            "q": ("汇款类优惠能叠加吗？", "Can remittance offers be stacked?"),
+            "a": (
+                "同一笔汇款一般只能用一次优惠码；但「新用户首笔免费」和「邀请返现」在部分平台可以叠加。"
+                "卡片里写了能不能叠加、以及奖励由哪一方出。",
+                "Usually one promo code per transfer, though a first-transfer waiver and a referral reward do "
+                "stack on some platforms. Each card says whether it stacks and who funds the reward.",
+            ),
+        },
+    ],
+    "cloud": [
+        {
+            "q": ("永久免费实例真的不会扣费吗？", "Are always-free instances really free?"),
+            "a": (
+                "不绑卡的计划不会扣费，但资源有配额（CPU、内存、流量）；绑卡验证的计划在超出限额后按量计费。"
+                "我们标注了是否绑卡、配额多少、闲置多久回收，长期跑服务建议先设预算告警。",
+                "Plans that need no card cannot charge you, but they come with quotas (CPU, memory, traffic). "
+                "Plans that verify a card bill you for anything above the allowance — set a budget alert if you "
+                "run a service on one.",
+            ),
+        },
+        {
+            "q": ("体验金到期没用完怎么办？", "What happens to unused trial credits?"),
+            "a": (
+                "过期即作废，不能结转也不能提现；多数还要在有效期内产生一笔消费才会激活后续额度。"
+                "按官方有效期倒排使用计划最稳。",
+                "They expire and cannot be carried over or withdrawn; many programs also require a billed usage "
+                "before later credits unlock. Plan backwards from the expiry date.",
+            ),
+        },
+        {
+            "q": ("黑五的 VPS 续费会涨价吗？", "Will Black Friday VPS prices rise at renewal?"),
+            "a": (
+                "会，很多「首年 $X」只锁第一年，续费按原价。卡片里同时写了首年价和续费价，"
+                "按「三年总价 ÷ 36」比较更接近真实成本。",
+                "Often yes: many “first year $X” offers only lock year one. Our cards list both the first-year "
+                "and renewal prices — compare three-year total divided by 36 for the real cost.",
+            ),
+        },
+        {
+            "q": ("免费域名有什么坑？", "What is the catch with free domains?"),
+            "a": (
+                "免费域名常见限制是：只给二级域名、不能转出、注册商保留收回权，部分还要求挂广告或年检续期。"
+                "要长期用的主站别押在免费域名上。",
+                "Typical limits: subdomain only, no transfer out, the registrar may reclaim it, and some require "
+                "ads or annual re-verification. Do not build a long-term main site on a free domain.",
+            ),
+        },
+    ],
+    "crypto": [
+        {
+            "q": ("交易所新人奖励能直接提现吗？", "Can exchange sign-up rewards be withdrawn?"),
+            "a": (
+                "多数是返佣券、体验金或需要完成交易量才解锁的代币，不是现金。卡片里的「实际价值」写的是"
+                "可预期到手金额，宣传页写的上限只作参考。",
+                "Mostly they arrive as fee vouchers, trial funds or tokens that unlock only after a volume "
+                "target — not cash. The expected value on our cards is the realistic outcome; headline figures "
+                "are just that.",
+            ),
+        },
+        {
+            "q": ("空投积分一定换得到代币吗？", "Do points always convert to tokens?"),
+            "a": (
+                "不一定。积分计划要等官方公布兑换比例与快照时间，项目方也可能改规则或延期。"
+                "按投入的时间与 gas 成本评估，把它当彩票而不是收入。",
+                "No. The conversion ratio and snapshot date come from the project, which may also change the "
+                "rules or postpone. Weigh the time and gas you spend — treat it as a lottery ticket, not income.",
+            ),
+        },
+        {
+            "q": ("参加交易赛要自己出钱吗？", "Do trading competitions cost real money?"),
+            "a": (
+                "模拟盘比赛不需要真钱，只报名拿虚拟资金；真实交易赛要自己交易，亏损自理，奖金多为返佣券。"
+                "卡片里写清了是模拟盘还是真金。",
+                "Paper-trading contests need no real money — you sign up and trade virtual funds. Live contests "
+                "use your own money, losses included, and usually pay in fee vouchers. Each card marks which "
+                "kind it is.",
+            ),
+        },
+        {
+            "q": ("KYC 会不会泄露信息？", "Is KYC risky for my data?"),
+            "a": (
+                "正规交易所的 KYC 走第三方（如 Sumsub），资料只提交给平台；别把证件照片发给任何「代办」或"
+                "群里的客服。地区限制严格的平台还会抽查居住证明。",
+                "Licensed exchanges run KYC through providers such as Sumsub and only the platform receives the "
+                "documents. Never send ID photos to “agents” or self-appointed support accounts; strict platforms "
+                "also spot-check proof of residence.",
+            ),
+        },
+    ],
+    "software": [
+        {
+            "q": ("学生包毕业后还能用吗？", "Do student plans survive graduation?"),
+            "a": (
+                "认证通常一年一审，毕业后校园邮箱失效就续不上；已下载的永久授权（如 JetBrains 学生 License）"
+                "仍可用，但升级与续订要转商业授权。",
+                "Verification is re-checked roughly yearly, so it lapses when the campus email does. Perpetual "
+                "licences you already hold (such as the JetBrains student licence) keep working, but upgrades and "
+                "renewals need a commercial licence.",
+            ),
+        },
+        {
+            "q": ("免费的开发工具可以商用吗？", "Can free developer tools be used commercially?"),
+            "a": (
+                "看 License：个人版 / 社区版一般允许商用但有功能或人数限制；学生包与开源赞助得到的授权"
+                "多数禁止商业使用，团队用要买商业席位。",
+                "Read the licence: personal and community editions usually allow commercial use with feature or "
+                "seat limits, while student and open-source grants often do not — a team needs commercial seats.",
+            ),
+        },
+        {
+            "q": ("黑五折扣续费会恢复原价吗？", "Will Black Friday discounts renew at full price?"),
+            "a": (
+                "多数会。订阅类优惠通常只作用于首年或首个计费周期，续费按标价；下单前在结账页确认续费价格，"
+                "必要时到期前取消。",
+                "Usually yes. Subscription discounts generally apply to the first year or billing cycle only. "
+                "Check the renewal price at checkout and cancel before it ends if it no longer suits you.",
+            ),
+        },
+        {
+            "q": ("需要绑卡才能领的免费额度怎么取消？", "How do I cancel a free plan that needed a card?"),
+            "a": (
+                "先确认平台是否默认开启自动续订，领取后在账号设置的 Billing 里关掉；取消不影响已经领取的额度，"
+                "只影响到期后的自动扣费。",
+                "Check whether auto-renew is on by default, then turn it off under the account's billing settings. "
+                "Cancelling does not take back the allowance you already claimed, only the future charge.",
+            ),
+        },
+    ],
 }
 
 # ---------------------------------------------------------------- 合规页面（AdSense）

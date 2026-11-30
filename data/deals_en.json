@@ -3725,7 +3725,7 @@
       "For China traffic, build your own relay rather than expecting direct optimised routing"
     ],
     "risk": "Very cheap annual boxes are oversold, so performance swings when neighbours compete and NodeSeek has reported whole batches being rebooted; the servers are in the US on ordinary international routing, so evening latency from Asia varies; reselling costs a $5 push fee, so second-hand liquidity is poor; a small host carries long-term business risk, so keep production elsewhere; stock can sell out or the price can rise.",
-    "source": "DediRock official Black Friday page (read live 2026-11-20 23:02, nine plans and prices) + NodeSeek trade thread reports (2026-11-13: 5 USD push fee, no $6.5 plan this year, batch reboots)"
+    "source": "DediRock official Black Friday page (read live 2026-11-20 23:02, nine plans and prices) + NodeSeek trade thread reports (2026-11-13: 5 USD push fee, no $6.5 plan this year, batch reboots). Page was back to 200 on 2026-11-30 after a 503; re-checked 2026-12-01 and all nine plans are still listed at the same prices with no closing date published."
   },
   "raksmart-black-friday-2026-vps": {
     "title": "[Global] RakSmart Black Friday VPS: flash sale from $2.99/mo (2C2G), annual 2C4G NVMe at $49.90, CN2 from 35% off",
@@ -7896,7 +7896,7 @@
     "highlight": "A new account gets a 30-day trial with 1M tokens a day, all core models and no credit card; the OpenAI-compatible endpoint only needs a new base_url, and inference runs in an EU data centre with zero data retention",
     "regions": "[Global] Sign up on the Regolo site; compute runs in an EU (Italy) data centre and is reachable worldwide",
     "value": "30 days at 1M tokens a day (about 30M tokens)",
-    "content": "Regolo.ai serves open models from an EU data centre over an OpenAI-compatible API, and its pricing page states the free trial terms: 30 days, 1M tokens per day, every core model (the model page lists Qwen3.8-27B, Gemma 4 31B, DeepSeek V4 Flash and GLM-5.3) and no credit card. Point base_url at https://api.regolo.ai/v1 with your own key. The vendor advertises zero data retention and 100% renewable power; after the trial the account stays open and moves to pay-as-you-go or a subscription.",
+    "content": "Regolo.ai serves open models from an EU data centre over an OpenAI-compatible API, and its pricing page states the free trial terms: 30 days, 1M tokens per day, every core model and no credit card. Re-read on 2026-12-01, the core model library now lists Qwen3.8-27B, Gemma4-31B, DeepSeek V4.1 Flash, GLM-5.2, GPT-OSS-120B/20B, Qwen3.5-122B/9B, Mistral Small 4 and Apertus-70B. Point base_url at https://api.regolo.ai/v1 and use your own key. Paid plans: Core at €39 a month (70% off the first three months, 20M tokens a day), Boost €89 (50M), Pro €169 (100M) and Scale €319 (200M), plus pay-as-you-go; embedding, speech-to-text, image and OCR models are not part of the plan allowance.",
     "conditions": "Register and start the 30-day trial; 1M tokens a day with stricter rate limits than paid plans (fair usage throttling); the free tier covers core chat and embedding models only, and billing starts after the trial.",
     "steps": [
       "Sign up at regolo.ai, no credit card required",
@@ -7905,7 +7905,7 @@
       "Watch the remaining days and daily token usage in the console and decide before the trial ends"
     ],
     "risk": "The trial lasts 30 days and then bills as you go, so set a budget first; a small provider with less stable capacity and slower model updates than the majors; EU hosting adds latency from Asia; zero retention is the vendor's claim, so still judge sensitive data yourself.",
-    "source": "Regolo official pricing page read 2026-11-26 (Free Trial, 30 days, 1M tokens per day, no credit card, all core models, stricter limits) plus the official model page listing Qwen3.8-27B, Gemma 4 31B, DeepSeek V4 Flash and GLM-5.3"
+    "source": "Regolo official pricing page read 2026-12-01 (Free Trial, 30 days, 1M tokens per day, no credit card, all core models, stricter limits; paid tiers Core €39 / Boost €89 / Pro €169 / Scale €319 with daily caps; model table listing apertus-70b, brick-v1-beta, deepseek-v4.1-flash, gemma4-31b, glm5.2, gpt-oss-120b/20b, mistral-small-4-119b, qwen3.5-122b/9b and qwen3.8-27b)"
   },
   "freeai-free-tokens-30k-daily": {
     "title": "[Global] Free.ai free allowance: 30,000 tokens a day after signup, 500,000 a month for .edu (573 models, no card)",

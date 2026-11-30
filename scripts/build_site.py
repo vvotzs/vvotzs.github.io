@@ -81,6 +81,8 @@ from common import (  # noqa: E402
 )
 from i18n import (  # noqa: E402
     CATEGORY_PAGE,
+    CAT_FAQ,
+    CAT_SECTIONS,
     ascii_punct,
     CAT_EN,
     COST_EN,
@@ -1899,20 +1901,16 @@ def card(deal: dict, en: dict, today) -> str:
         f'<span class="aff-tag" {tt(*U["aff_badge_full"])}>{ui("aff_badge")}</span>'
         if aff else ""
     )
-    # 归档卡的长虚线框：原生 border: dashed 的段长/间隔浏览器固定、又密又碎，
-    # 这里用内联 SVG 描边，stroke-dasharray 8 5 由 CSS 给，圆角处也均匀。
-    # pointer-events: none（CSS）保证不挡点击；aria-hidden 不让读屏器多读一层。
-    dash_html = (
-        '<svg class="card-dash" aria-hidden="true" focusable="false">'
-        '<rect x="0" y="0" width="100%" height="100%" rx="17" ry="17"/></svg>'
-        if expired else ""
-    )
 
+    # 展开后才看得到的详情面板不进首屏 DOM：一张卡 60+ 个节点，178 张就是 1.1 万个，
+    # 首页 18k 的节点数大半出自这里。放进 <template class="d-tpl">：template 的 content
+    # 是惰性的，不在文档树里，不参与样式计算与布局，document.querySelectorAll('*') 也数不到；
+    # 展开时由 app.js 的 mountDetail() 把整棵子树搬进 .detail-in，之后的 DOM 与搬迁前
+    # 完全一致（0fr→1fr 展开动画、点按复制、赞踩、优惠内容浮层都走原来的选择器）。
     return f"""<article class="{classes}" id="deal-{deal_id}" data-cat="{e(deal.get('category'))}" data-cost="{e(cost)}"
     data-verified="{1 if deal.get('verified') else 0}" data-end="{e(deal.get('end', ''))}"
     data-added="{e(added_day(deal, today))}" data-added-at="{e(deal.get('added_at') or added_day(deal, today))}"
     data-val-exp="{value_expected(deal):g}" data-key="{deal_id}">
-    {dash_html}
     <div class="card-head">
       {fav_html(deal, 24, en)}
       <div class="card-body">
@@ -1933,7 +1931,7 @@ def card(deal: dict, en: dict, today) -> str:
         </div>
       </div>
     </div>
-    <div class="detail" id="detail-{deal_id}"><div class="detail-in"><div class="detail-body">
+    <div class="detail" id="detail-{deal_id}"><div class="detail-in"><template class="d-tpl"><div class="detail-body">
       {detail_tags(deal, en)}
       <dl class="detail-fields">
       <div class="field wide cf-field" data-cf-title="{e(title_text)}"
@@ -1966,7 +1964,7 @@ def card(deal: dict, en: dict, today) -> str:
         <span>{bi(e(f"{U['f_last_verified'][0]} · {deal['last_verified']}"), e(f"{U['f_last_verified'][1]} · {deal['last_verified']}"))}</span>
         <span>{bi(e(f"{U['f_added'][0]} · {added_day(deal, today)}"), e(f"{U['f_added'][1]} · {added_day(deal, today)}"))}</span>
       </div>
-    </div></div></div>
+    </div></template></div></div>
   </article>"""
 
 
@@ -3599,6 +3597,82 @@ def vowifi_fact(deal: dict, is_en: bool) -> str:
     return text
 
 
+SECT_KEYWORDS: dict[str, tuple[str, ...]] = {
+    # 关键词一律小写比；命中任一即算该小节。结构化的判定（free / ending / euicc）在 sect_match 里。
+    "student": ("学生", "校园", "学籍", "在读", "教师", "老师", "student", "school", "campus",
+                "edu", "university", "scholarship"),
+    "coding": ("编程", "代码", "cursor", "copilot", "devin", "claude code", "windsurf", "codeium",
+               "coding", "智能体", "replit", "composer"),
+    "deposit": ("充值", "入金", "邀请", "返佣", "年付", "邀请码", "referral", "deposit"),
+    "signup": ("开户", "支票", "储蓄", "checking", "savings", "sign-up", "signup", "新户"),
+    "ucard": ("u 卡", "u卡", "虚拟卡", "借记卡", "virtual card", "debit", "预付卡", "预付"),
+    "remit": ("汇款", "转账", "remit", "sendwave", "wise", "taptap", "transfergo", "收款"),
+    "always": ("永久免费", "always free", "always-free", "free tier", "免费套餐", "免费实例", "永久额度"),
+    "credits": ("体验金", "试用金", "试用额度", "抵扣金", "credits", "trial credit", "赠金", "startup"),
+    "hosting": ("vps", "主机", "黑五", "hosting", "服务器", "kvm", "独服", "年付", "bandwagon", "搬瓦工"),
+    "domain": ("域名", "domain", "cdn", "对象存储", "object storage", "s3", "dns", "ssl", "证书"),
+    "exchange": ("交易所", "exchange", "新人", "注册奖", "返佣", "binance", "okx", "bybit", "bitget",
+                 "gate", "coinbase", "kraken", "htx", "mexc"),
+    "airdrop": ("空投", "airdrop", "积分", "points", "任务", "quest", "testnet", "测试网", "快照"),
+    "trading": ("交易赛", "模拟盘", "合约", "trading", "交易量", "比赛", "竞赛", "做市"),
+    "developer": ("开发者", "developer", "github", "开源", "open source", "api", "sdk", "hackathon",
+                  "devkit", "gitlab"),
+    "subscription": ("订阅", "subscription", "年付", "黑五", "折扣", "优惠码", "coupon", "promo", " off"),
+    "destinations": ("美国", "日本", "欧洲", "英国", "韩国", "泰国", "东南亚", "越南", "土耳其", "希腊",
+                     "usa", "japan", "europe", "uk", "thailand"),
+    "china": ("中国大陆", "大陆", "中国区", "中国内地", "mainland china"),
+}
+
+
+def _deal_text(deal: dict) -> str:
+    return " ".join(
+        str(deal.get(k) or "")
+        for k in ("title", "brand", "highlight", "conditions", "content", "regions", "value")
+    ).lower()
+
+
+def sect_match(key: str, deal: dict, today) -> bool:
+    """分类页 H2 小节归类。结构化字段优先（真的免费 / 将近截止 / eUICC 兼容），其余看关键词。"""
+    if key == "free":
+        return deal.get("cost") == "真正免费"
+    if key == "ending":
+        end = parse_date(deal.get("end", ""))
+        return bool(end) and 0 <= (end - today).days <= 30
+    if key == "euicc":
+        return deal.get("euicc_compat") in ("works", "partial", "blocked", "whitelist")
+    words = SECT_KEYWORDS.get(key)
+    if not words:
+        return False
+    text = _deal_text(deal)
+    return any(w in text for w in words)
+
+
+def split_cat_sections(slug: str, deals: list[dict], today) -> list[tuple[dict, list[dict]]]:
+    """按 CAT_SECTIONS 的顺序把条目分到各 H2 小节：一条只进第一个命中的小节，
+    没命中的落到 "more"。空小节不渲染（不输出空 H2）。条目一条不丢：
+    定义里没写 more 的分类，剩下的一律挂在最后一节。"""
+    meta = CAT_SECTIONS.get(slug) or []
+    if not meta:
+        return []
+    buckets: dict[str, list[dict]] = {str(m["key"]): [] for m in meta}
+    rest: list[dict] = []
+    for deal in deals:
+        for m in meta:
+            k = str(m["key"])
+            if k == "more":
+                continue
+            if sect_match(k, deal, today):
+                buckets[k].append(deal)
+                break
+        else:
+            rest.append(deal)
+    if "more" in buckets:
+        buckets["more"] = rest
+    elif rest:
+        buckets[str(meta[-1]["key"])].extend(rest)
+    return [(m, buckets[str(m["key"])]) for m in meta if buckets.get(str(m["key"]))]
+
+
 def order_category_deals(deals: list[dict], slug: str, today=None) -> list[dict]:
     """分类列表排序：静态打分 S 降序（口径见 docs/scoring.md），再做服务商多样性护栏。
 
@@ -3654,6 +3728,74 @@ def render_category_page(
     rows = "".join(cat_row(d, en_map.get(d["id"], {}), lang, today) for d in cat_deals)
     if not rows:
         rows = f'<li class="cat-empty">{ui("cat_empty")}</li>'
+
+    # H2 子主题分区（2026-12-01）：整块列表按 CAT_SECTIONS 拆开，每节一个 <h2> + 一句导语 +
+    # 原来的 ul.cat-list。卡片标记与样式一字未改（还是 a.cat-card），只是多了上层锚点，
+    # 「学生免费」「免绑卡」「永久免费实例」「黑五主机」这类长尾词在页面上终于有了标题落点。
+    sections_html = []
+    for sec, sec_deals in (split_cat_sections(slug, cat_deals, today) if cat_deals else []):
+        sec_rows = "".join(cat_row(d, en_map.get(d["id"], {}), lang, today) for d in sec_deals)
+        sections_html.append(
+            '<section class="cat-sec">'
+            f'<h2 class="cat-h2">{e(sec["h2"][pick])}'
+            f'<span class="cat-h2-n">{len(sec_deals)}</span></h2>'
+            f'<p class="cat-h2-lead">{e(sec["lead"][pick])}</p>'
+            f'<ul class="cat-list">{sec_rows}</ul></section>'
+        )
+    if not sections_html:
+        sections_html.append(f'<ul class="cat-list">{rows}</ul>')
+
+    # 底部 FAQ：每个分类 4 条专属长尾问答，同时输出 FAQPage 结构化数据（同一段 JSON-LD
+    # 里并列一组节点，CollectionPage/ItemList 仍各自合法，check_schema.py 照旧通过）。
+    faq_nodes = []
+    faq_html = ""
+    faqs = CAT_FAQ.get(slug) or []
+    if faqs:
+        dt_dd = "".join(
+            f'<dt>{e(item["q"][pick])}</dt><dd>{e(item["a"][pick])}</dd>' for item in faqs
+        )
+        faq_html = f'<section class="cat-faq"><h2>{ui("cat_faq_h2")}</h2><dl>{dt_dd}</dl></section>'
+        faq_nodes.append(
+            {
+                "@context": "https://schema.org",
+                "@type": "FAQPage",
+                "@id": canon + "#faq",
+                "url": canon,
+                "inLanguage": "en" if is_en else "zh-CN",
+                "isPartOf": {"@type": "WebSite", "@id": SITE_WEB_ID},
+                "mainEntity": [
+                    {
+                        "@type": "Question",
+                        "name": item["q"][pick],
+                        "acceptedAnswer": {"@type": "Answer", "text": item["a"][pick]},
+                    }
+                    for item in faqs
+                ],
+            }
+        )
+
+    # 最近收录：按收录时间取最新 3 条（都是本分类已经列出的条目，不引入新链接面）。
+    latest_html = ""
+    newest = sorted(
+        cat_deals,
+        key=lambda d: str(d.get("added_at") or d.get("added") or ""),
+        reverse=True,
+    )[:3]
+    if newest:
+        latest_lis = []
+        for d in newest:
+            raw_t = (en_map.get(d["id"], {}).get("title") or d.get("title", "")) if is_en else d.get("title", "")
+            _, t_text = title_parts(raw_t)
+            latest_lis.append(
+                f'<li><a href="/{e(deal_path(d["id"], lang))}">'
+                f'<span class="cl-t">{e(t_text)}</span>'
+                f'<span class="cl-d">{e(added_day(d, today))}</span></a></li>'
+            )
+        latest_html = (
+            f'<section class="cat-latest"><h2>{ui("cat_latest_h2")}</h2>'
+            f'<p class="cat-h2-lead">{ui("cat_latest_note")}</p>'
+            f'<ul class="cat-latest-list">{"".join(latest_lis)}</ul></section>'
+        )
 
     # 其他 5 个分类的横向切换条（不包含当前分类），图标与首页分区一致
     chips = []
@@ -3720,6 +3862,7 @@ def render_category_page(
                 "numberOfItems": len(cat_deals),
                 "itemListElement": items,
             },
+            *faq_nodes,
         ],
         ensure_ascii=False,
         indent=2,
@@ -3811,11 +3954,13 @@ def render_category_page(
       <p class="cat-lead">{e(lead)}</p>
     </header>
 
-    <ul class="cat-list">
-      {rows}
-    </ul>
+    {''.join(sections_html)}
 
     {archive_line}
+
+    {faq_html}
+
+    {latest_html}
 
     <nav class="cat-switch" aria-label="{e(ui('cat_aria'))}">
       <h2>{ui('cat_other')}</h2>

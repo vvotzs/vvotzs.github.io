@@ -67,6 +67,22 @@ reports/score_explain.csv # 构建时写的内部回测表（不进 sitemap、�
 五张表，搜索或筛时把首页没内联的在效条目补成一行轻量结果行（点进 `/d/<id>/`），
 平时不为全库铺 DOM。验收口径：gzip ≤ 250KB、DOM ≤ 1.3 万、CLS = 0。
 
+**首页 DOM 再瘦身（2026-12-01）**：卡片数量随收录一直涨（178 张时 18,279 个节点、超过 1.3 万上限），
+根因是每张卡折叠时也把整个展开面板（6 个字段 + 步骤 + 风险 + 页脚，约 66 个节点）铺在首屏 DOM 里。
+现在折叠卡的详情写进 `<template class="d-tpl">`（惰性内容，不进文档树、不参与样式计算、也数不进
+`querySelectorAll('*')`），第一次展开时由 `app.js` 的 `mountDetail()` 把子树搬进 `.detail-in`，
+之后的 DOM 与搬迁前一模一样（展开动画、点按复制、赞踩、优惠内容浮层全部走原选择器）。
+`votes.js` 的胶囊改为按需 `querySelectorAll`（不再在首屏缓存节点表），展开后补画票数与已投状态。
+实测（无头 Chromium，390×844 与 1280×900）：元素数 **18,279 → 6,267**、`index.html` gzip **224.5KB**、
+CLS **0**、零横向溢出、展开 / 复制 / 赞踩 / 浮层全部正常；归档卡的虚线框也改成纯 CSS
+`border: 1.5px dashed`（去掉每张卡一个内联 SVG 描边与整卡 `opacity`，安卓 WebView 上不再漏绘）。
+
+**分类页增量（2026-12-01）**：6 个中英文分类页（共 12 页）把 H1 / `<title>` 换成带长尾词的写法
+（如「AI 工具免费额度与优惠大全」），整块 `ul.cat-list` 按子主题拆成 `<h2 class="cat-h2">` 小节
+（卡片仍是同一个 `a.cat-card`，样式未改），页底补 4 条该分类专属 FAQ（同时输出 `FAQPage`
+结构化数据）+「最近收录」，`.cat-arch` 与 `.cat-chips` 保留。新增小节/问答文案在
+`scripts/i18n.py` 的 `CAT_SECTIONS` / `CAT_FAQ`，归类规则在 `scripts/build_site.py` 的 `sect_match()`。
+
 ## 投稿（原生弹窗 + Apps Script 直邮）
 
 右侧滑轨正上方的「投稿 / Submit」按钮打开**纯原生 `<dialog>` 弹窗**（Gmail 写信式布局：

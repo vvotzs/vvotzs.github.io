@@ -9722,12 +9722,12 @@
   "end": "",
   "url": "https://regolo.ai/pricing",
   "source_url": "https://regolo.ai/pricing",
-  "source": "Regolo官方定价页（2026-11-26实读：Free Trial 30天、每天1M tokens、No credit card required、全部Core Models、速率更严）+ 官网模型页（Qwen3.8-27B、Gemma 4 31B、DeepSeek V4 Flash、GLM-5.3）",
+  "source": "Regolo 官方定价页（2026-12-01 实读：Free Trial 30天、每天1M tokens、No credit card required、全部 Core Models、速率更严；付费档 Core €39 / Boost €89 / Pro €169 / Scale €319 与各自每日上限；模型表格列 apertus-70b、brick-v1-beta、deepseek-v4.1-flash、gemma4-31b、glm5.2、gpt-oss-120b/20b、mistral-small-4-119b、qwen3.5-122b/9b、qwen3.8-27b）",
   "verified": true,
-  "last_verified": "2026-11-26",
+  "last_verified": "2026-12-01",
   "added": "2026-11-26",
   "added_at": "2026-11-26T13:22:00+08:00",
-  "content": "Regolo.ai 是在欧盟机房跑开源模型的 OpenAI 兼容 API，定价页写明免费试用：30天、每天100万token、全部 Core 模型可调（模型页列有 Qwen3.8-27B、Gemma 4 31B、DeepSeek V4 Flash、GLM-5.3 等），不需要信用卡。把 base_url 换成 https://api.regolo.ai/v1、填自己的 Key 就能接；官方主打零数据留存与100%绿电，试用结束账号不注销，转按量或订阅。",
+  "content": "Regolo.ai 是在欧盟机房跑开源模型的 OpenAI 兼容 API，定价页写明免费试用：30天、每天100万token、全部 Core 模型可调，不需要信用卡。2026-12-01 复读定价页，Core 模型库已换过一轮：Qwen3.8-27B、Gemma4-31B、DeepSeek V4.1 Flash、GLM-5.2、GPT-OSS-120B/20B、Qwen3.5-122B/9B、Mistral Small 4、Apertus-70B；把 base_url 换成 https://api.regolo.ai/v1、填自己的 Key 就能接。付费档 Core €39/月（前3个月7折，每天2000万token）、Boost €89（5000万）、Pro €169（1亿）、Scale €319（2亿），另有按量计费；嵌入、语音转写、图像、OCR 模型不在订阅额度内。官方主打零数据留存与绿电，试用结束账号不注销，转按量或订阅。",
   "conditions": "需注册并领取30天试用；每天100万token上限，速率限制比付费档更严（fair usage throttling）；免费仅覆盖 Core 聊天/嵌入模型，到期后按量计费。",
   "steps": [
    "在 regolo.ai 注册账号，无需信用卡",
@@ -12575,7 +12575,7 @@
   "start": "",
   "end": "",
   "verified": true,
-  "last_verified": "2026-11-30",
+  "last_verified": "2026-12-01",
   "content": "2026黑五专页在架九档年付套餐，LA与NY同价：Promo VPS Saver $9.88/年（1 vCore/1GB/10GB SSD/1TB/1Gbps）、Economy $17.68/年（1/2GB/20GB/2TB）、Value $27.68/年（2/3GB/40GB/3TB）；存储型Storage Promo Starter $11.88/年（256GB盘/512MB/1TB）、Essentials $17.68/年（1TB盘/1GB/2TB）、Plus $27.68/年（2TB盘/2GB/4TB）。全部1个独立IPv4、Virtualizor面板，价格页明确「All Prices are Yearly Plans」。托管在ColoCrossing机房，不是回国优化线路。去年$6.45–6.5/年2GB机型今年不再上架，$9.88是今年地板价；同帖有人反馈「所有小鸡被重启过」。",
   "conditions": "年付一次性付清，不是月付；库存有限、按批次补货；LA/NY同价但库存分开；$9.88档只有1核1GB，只适合轻量建站、探针、备份；不含快照/备份；退款政策下单前确认。",
   "steps": [
@@ -12585,7 +12585,7 @@
    "要回国用途就自建中转，别指望它直连优化"
   ],
   "url": "https://dedirock.com/black-friday/",
-  "source": "DediRock 官方 Black Friday 页（2026-11-20 23:02 实读，九档价格与配置）+ NodeSeek 交易版 DediRock 二手帖 DP（2026-11-13，push 费 5 USD、今年无 $6.5 机型、批量重启反馈）；2026-11-30 复访活动页恢复 200（此前站方 503），Los Angeles BF $9.88/年档在售。",
+  "source": "DediRock 官方 Black Friday 页（2026-11-20 23:02 实读，九档价格与配置）+ NodeSeek 交易版 DediRock 二手帖 DP（2026-11-13，push 费 5 USD、今年无 $6.5 机型、批量重启反馈）；2026-11-30 复访活动页恢复 200（此前站方 503），2026-12-01 再次复访：九档全在架、价格未变（LA/NY 各 $9.88/$17.68/$27.68，存储型 $11.88/$17.68/$27.68），页面只写「限时」，没有公布结束日期。",
   "risk": "超低价年付机必然超售，邻居抢资源时性能波动大，NodeSeek 有整批重启的DP；机房在美国、普通国际线路，晚高峰回国不稳；转手要付 5 USD push 费，二手流通性差；小商家长期经营风险，别把生产业务压上去；库存卖完可能直接涨价。",
   "status": "active",
   "added_at": "2026-11-20T23:06:00+08:00",

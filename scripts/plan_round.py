@@ -1093,10 +1093,17 @@ def main(argv=None) -> int:
         ids = [x.strip() for x in args.activate.split(",") if x.strip()]
         cmd_activate(doc, ids, now, write=args.write)
         changed = changed or args.write
-    if args.mark_done or args.mark_hit:
-        ids = [x.strip() for x in (args.mark_done or args.mark_hit).split(",") if x.strip()]
-        hit = bool(args.mark_hit)
-        rc = cmd_mark(doc, ids, now, hit)
+    if args.mark_done:
+        # 两个参数各管各的名单：以前写成 (mark_done or mark_hit)，同时传入时
+        # 会把 --mark-hit 那批 id 整个丢掉，又把 last_hit_at 错打给 --mark-done 的名单。
+        ids = [x.strip() for x in args.mark_done.split(",") if x.strip()]
+        rc = cmd_mark(doc, ids, now, False)
+        changed = changed or rc == 0
+        if rc != 0:
+            return rc
+    if args.mark_hit:
+        ids = [x.strip() for x in args.mark_hit.split(",") if x.strip()]
+        rc = cmd_mark(doc, ids, now, True)
         changed = changed or rc == 0
         if rc != 0:
             return rc

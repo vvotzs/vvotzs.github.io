@@ -1993,34 +1993,26 @@ html.cf-open, html.cf-open body{ overflow: hidden; }
 }
 .df-top .vote-row{ margin-top: 0; }
 
-/* expired cards muted：归档卡片用中暖灰「长虚线」框，与进行中活动的实线卡片一眼区分。
-   原生 border-style: dashed 的段长与间隔由浏览器固定、又密又碎，远看不像虚线；
-   所以边框只留 1px 透明占位（外高与 contain-intrinsic-size 76px 不变），
-   虚线由卡片里的内联 SVG 描边（.card-dash）画：stroke-dasharray 8 5，段 8px、空 5px，
-   半径 17 跟着 18px 圆角走，拐角处也均匀疏朗。卡片 opacity .72 会把描边一起淡到 ≈#9E9992。 */
+/* expired cards muted：归档卡片用暖灰虚线框，与进行中活动的实线卡片一眼区分。
+   2026-12-01 换成纯 CSS 虚线：之前靠卡片里那张内联 SVG 描边（.card-dash，
+   stroke-dasharray 8 5）画框，再给整张 .card 挂 opacity .72 —— 整卡半透明会逼出一个
+   合成层，安卓 WebView 上这张虚线时常漏绘，而且每张归档卡白背 <svg><rect> 两个节点。
+   现在虚线交给原生 border-style: dashed（1.5px 线宽在暖纸底上仍是疏朗的虚线），
+   冷淡下来的对比度改为逐项调色：标题、门槛徽标、地区与截止、按钮各降一档色值，
+   不再对整张卡做透明度。 */
 .card.is-expired{
-  opacity: .72;
   background: #FDFBF7;
-  border-color: transparent;
+  border: 1.5px dashed #CFC7BA;
 }
-.card.is-expired:hover{ opacity: .95; }
-.card.is-expired .card-dash{
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  overflow: visible;
-  pointer-events: none;
-}
-.card.is-expired .card-dash rect{
-  fill: none;
-  stroke: #7A746B;
-  stroke-width: 2;
-  stroke-dasharray: 8 5;
-}
-.card.is-expired:hover .card-dash rect{ stroke: #5E5952; }
-.card.is-expired.open .card-dash rect{ stroke: #F59E0B; }
-.card.is-expired .row1 h3{ color: var(--ink-2); }
+.card.is-expired:hover{ border-color: #B5AC9D; }
+.card.is-expired.open{ border-color: #F59E0B; }
+.card.is-expired .row1 h3{ color: #5E5952; }
+.card.is-expired .row1 h3 .rtag{ color: #8A857D; background: #F4F1EA; border-color: #E7E2D8; }
+.card.is-expired .row2{ color: #7A7A80; }
+.card.is-expired .row2 .tag{ color: #6B6560; background: #F6F3EC; border-color: rgba(28,25,23,.07); }
+.card.is-expired .row3{ color: #8E8E94; }
+.card.is-expired .go{ color: #A8A29A; }
+.card.is-expired .toggle{ color: #B6B1A9; }
 .card.is-expired .value{ color: var(--ink-3); background: #F5F1E9; border-color: rgba(28,25,23,.08); }
 
 /* ------------------------------------------------------- jump cards (slim) */
@@ -4022,6 +4014,59 @@ display:block 会盖掉 hidden 属性，所以下面这条 [hidden] 必须留着
   overflow: hidden; white-space: nowrap; text-overflow: ellipsis;
 }
 .cat-empty{ padding: 18px 4px; color: var(--ink-3); font-size: 12.5px; }
+/* ------- 分类页 H2 子主题 / 底部 FAQ / 最近收录（2026-12-01 增量 SEO）
+   列表不再是一大块，按子主题拆成若干小节；卡片（.cat-card）本身一个像素都没改，
+   这里只管上层标题、导语与页底两块新内容。 */
+.cat-sec{ margin: 14px 0 0; }
+.cat-h2{
+  display: flex; align-items: center; gap: 7px;
+  margin: 0 0 6px; color: var(--ink);
+  font-size: 14.2px; line-height: 1.35; font-weight: 700; letter-spacing: -.005em;
+}
+.cat-h2::before{
+  content: ""; flex: none; width: 3px; height: 13px; border-radius: 2px; background: var(--amber);
+}
+.cat-h2-n{
+  flex: none; padding: 1px 6px; border-radius: 20px;
+  border: 1px solid var(--line); background: #FFFFFF;
+  font-family: var(--mono); font-size: 10px; font-weight: 500; color: var(--ink-3);
+}
+.cat-h2-lead{ margin: 0 0 8px; font-size: 12.2px; line-height: 1.62; color: var(--ink-3); }
+.cat-faq{
+  margin-top: 16px; padding: 12px 13px 13px; border-radius: 14px;
+  border: 1px solid var(--line); background: var(--card); box-shadow: var(--shadow-1);
+}
+.cat-faq h2{ margin: 0 0 2px; font-size: 13px; font-weight: 700; color: var(--ink); }
+.cat-faq dl{ margin: 0; }
+.cat-faq dt{ margin-top: 8px; font-size: 12.6px; font-weight: 650; line-height: 1.45; color: var(--ink); }
+.cat-faq dt:first-child{ margin-top: 6px; }
+.cat-faq dd{
+  margin: 3px 0 0; font-size: 12.2px; line-height: 1.68; color: var(--ink-2);
+  overflow-wrap: anywhere;
+}
+.cat-latest{ margin-top: 14px; }
+.cat-latest h2{ margin: 0 0 4px; font-size: 13px; font-weight: 700; color: var(--ink); }
+.cat-latest-list{ list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.cat-latest-list a{
+  display: flex; align-items: center; gap: 8px; padding: 8px 11px; border-radius: 11px;
+  border: 1px solid var(--line); background: #FFFFFF; box-shadow: var(--shadow-1);
+  font-size: 12.4px;
+}
+.cat-latest-list a:hover{ border-color: #FDE68A; }
+.cl-t{
+  flex: 1 1 auto; min-width: 0; color: var(--ink);
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.cl-d{ flex: none; font-family: var(--mono); font-size: 10.5px; color: var(--ink-3); }
+@media (max-width: 768px){
+  .cat-sec{ margin-top: 12px; }
+  .cat-h2{ font-size: 13.2px; }
+  .cat-h2-lead{ font-size: 11.8px; }
+  .cat-faq{ padding: 11px 11px 12px; border-radius: 13px; }
+  .cat-faq dt{ font-size: 12.2px; }
+  .cat-faq dd{ font-size: 11.9px; line-height: 1.64; }
+  .cat-latest-list a{ padding: 7px 10px; font-size: 12px; }
+}
 
 .cat-arch{
   display: flex; align-items: center; flex-wrap: wrap; gap: 6px;

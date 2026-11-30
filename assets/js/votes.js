@@ -56,13 +56,22 @@
   var myVotes = readJson(LS_VOTES, {}) || {};
   if (typeof myVotes !== "object" || Array.isArray(myVotes)) myVotes = {};
 
-  var bars = Array.prototype.slice.call(document.querySelectorAll("[data-vote]"));
-  if (!bars.length) return;
+  /* 首页折叠卡的详情面板由 app.js 展开时才从 <template> 搬进文档，搬进来之后才存在
+     这些 [data-vote] 节点，所以不缓存节点表：每次按需现查（几十个节点，querySelectorAll
+     成本可忽），否则展开后的票数永远停在「–」、已投状态也不亮。 */
+  function barsNow() {
+    return Array.prototype.slice.call(document.querySelectorAll("[data-vote]"));
+  }
+
+  /* 首页的赞踩胶囊在折叠卡的 <template class="d-tpl"> 里，首屏 [data-vote] 可能一个都没有；
+     这时直接 return 的话，展开后新搬进来的胶囊永远拿不到票数、点了也没反应。
+     所以只在「既没有胶囊也没有待展开面板」的页面上才提前收工。 */
+  if (!document.querySelector("[data-vote], template.d-tpl")) return;
 
   var counts = {}; // id -> {up, down}
 
   function box(id) {
-    return bars.filter(function (b) {
+    return barsNow().filter(function (b) {
       return b.getAttribute("data-vote") === id;
     });
   }
@@ -120,6 +129,26 @@
       }
     });
   }
+
+  /* 后插进来的胶囊（首页展开卡从 <template> 搬详情）在这里补画一次：
+     票数用已经拉到的 counts，已投状态用 myVotes。 */
+  window.__dhVotes = window.__dhVotes || {};
+  window.__dhVotes.paint = function (root) {
+    Array.prototype.forEach.call((root || document).querySelectorAll("[data-vote]"), function (bar) {
+      var id = bar.getAttribute("data-vote");
+      var c = counts[id];
+      if (c) {
+        var u = bar.querySelector('[data-n="up"]');
+        var d = bar.querySelector('[data-n="down"]');
+        if (u) u.textContent = String(c.up);
+        if (d) d.textContent = String(c.down);
+      }
+      var state = myVotes[id] || { v: 0 };
+      Array.prototype.forEach.call(bar.querySelectorAll(".vb"), function (btn) {
+        btn.setAttribute("aria-pressed", String(state.v === Number(btn.getAttribute("data-v"))));
+      });
+    });
+  };
 
   var LABELS = isEn
     ? { claimed: "Got it", useless: "Useless", expired: "Expired", inaccurate: "Inaccurate" }
@@ -251,7 +280,7 @@
           counts[id] = { up: Number(pair[0]) || 0, down: Number(pair[1]) || 0 };
         }
       });
-      bars.forEach(function (bar) {
+      barsNow().forEach(function (bar) {
         var id = bar.getAttribute("data-vote");
         var c = counts[id] || { up: 0, down: 0 };
         var u = bar.querySelector('[data-n="up"]');

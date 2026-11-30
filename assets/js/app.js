@@ -885,7 +885,25 @@
   }
 
   /* ------------------------------------------------------------ accordion */
+  /* 折叠卡的详情面板在 HTML 里只是一个 <template class="d-tpl">（惰性内容，不进文档树，
+     不占节点、不参与样式计算）。第一次展开时把整棵子树搬进 .detail-in，之后 Dom 与
+     以前完全一样。赞踩胶囊是后插进来的，votes.js 在首屏就 index 过一遍节点，
+     所以搬完要叫它按快照重画一次（票数与已投状态）。 */
+  function mountDetail(card) {
+    var box = card.querySelector(".detail-in");
+    if (!box) return;
+    var tpl = box.querySelector("template.d-tpl");
+    if (!tpl) return;
+    box.appendChild(tpl.content);   /* 一次性搬移整棵子树，模板就地清空 */
+    box.removeChild(tpl);
+    if (window.__dhVotes && window.__dhVotes.paint) window.__dhVotes.paint(box);
+  }
+
   function setOpen(card, open) {
+    if (open) {
+      mountDetail(card);
+      void card.offsetHeight;   /* 先让内容落进布局，grid-template-rows 0fr→1fr 才有过渡 */
+    }
     card.classList.toggle("open", open);
     var toggle = $(".toggle", card);
     if (toggle) {
