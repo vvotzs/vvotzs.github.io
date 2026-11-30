@@ -272,7 +272,7 @@ U: dict[str, tuple[str, str]] = {
     "dp_related_aria": ("相关推荐", "Related deals"),
     # 分类目录页（/category/<slug>/ 与 /en/category/<slug>/）
     "cat_count": ("{n} 条进行中的优惠", "{n} live offers"),
-    "cat_sort_note": ("按 AI 综合打分排序", "Ranked by AI scoring"),
+    "cat_sort_note": ("分区内按 AI 综合打分排序", "Ranked by AI scoring within each section"),
     "cat_other": ("浏览其他分类", "Browse other categories"),
     "cat_aria": ("分类目录", "Category contents"),
     "cat_all_home": ("首页看全部优惠", "All deals on the home page"),
