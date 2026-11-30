@@ -36,7 +36,7 @@ SITEMAP_SHARD_RE = re.compile(r"^sitemap-(\d+)\.xml$")
 OUT = ROOT / "index.html"
 FAV_DIR = ROOT / "assets" / "fav"
 
-SITE_URL = "https://zov.us.ci/"   # 2026-11-30 自定义域名（GitHub Pages 自定义域 + Cloudflare 灰云 CNAME）
+SITE_URL = "https://bricksub.com/"   # 2026-11-30 自定义域名 bricksub.com（GitHub Pages 自定义域 + Cloudflare 灰云 CNAME；2026-11-30 由上一自定义域名二次迁移）
 OG_IMAGE = SITE_URL + "assets/og-cover.png"
 OG_IMAGE_EN = SITE_URL + "assets/og-cover-en.png"
 

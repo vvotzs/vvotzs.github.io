@@ -120,7 +120,7 @@ def coupon_icon(img: Image.Image, cx: int, cy: int, size: int) -> None:
 def brand_row(img: Image.Image, d: ImageDraw.ImageDraw, en: bool = False) -> None:
     icon = Image.open(ICON).convert("RGBA").resize((30, 30), Image.LANCZOS)
     img.alpha_composite(icon, (78, 82))
-    text(d, (118, 97), "zov.us.ci", 21, INK3, anchor="lm", en=en)
+    text(d, (118, 97), "bricksub.com", 21, INK3, anchor="lm", en=en)
 
 
 def chips(d: ImageDraw.ImageDraw, items: list[str], y: int = 392, en: bool = False,

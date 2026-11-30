@@ -104,7 +104,7 @@ try:
 except ImportError:  # Pillow 缺失时图标退化为字母块，不阻塞构建
     Image = None  # type: ignore[assignment]
 
-FAV_UA = "Mozilla/5.0 (compatible; YangMaoBot/1.0; +https://zov.us.ci/)"
+FAV_UA = "Mozilla/5.0 (compatible; YangMaoBot/1.0; +https://bricksub.com/)"
 FAV_SIZE = 48
 FAV_QUALITY = 82
 FAV_METHOD = 6
@@ -129,9 +129,9 @@ CONSENT_REQUIRED = "0"
 SITE_WEB_ID = SITE_URL + "#website"
 SITE_WEB_NAME = "羊毛情报局"
 # 备用名：英文名在前；最后一条是 Google 站点名文档 troubleshooting 里建议的
-# 「把子域名当备用名」兜底（必须全小写）。宁可显示 zov.us.ci，
+# 「把子域名当备用名」兜底（必须全小写）。宁可显示 bricksub.com，
 # 也比被回退成平台名 GitHub 好。
-SITE_WEB_ALT = ["Deal Hunter", "羊毛情报局 · 全球优惠情报", "zov.us.ci"]
+SITE_WEB_ALT = ["Deal Hunter", "羊毛情报局 · 全球优惠情报", "bricksub.com"]
 
 # ------------------------------------------------ 首页瘦身（2026-11-21 第七轮定稿）
 # 分类区只内联按 S 分排序的前 N 条，其余全部交给分类目录页 /category/<slug>/ 承接；
@@ -383,7 +383,7 @@ TRANSFERGO_URL = "https://tsg-202688.antideploy.app/"
 # OG / Twitter 分享封面（og-cover*.png）的缓存版本参数。
 # Telegram、X、WhatsApp 等平台会把抓过的封面长缓存，换图后不加新参数就不会重抓；
 # 每次重制 og-cover.png / og-cover-en.png 时，把这里改成当天日期（YYYYMMDD）。
-OG_IMAGE_VER = "20261130a"
+OG_IMAGE_VER = "20261130b"
 
 
 def sprite_svg(keys: tuple[str, ...] | None = None) -> str:
