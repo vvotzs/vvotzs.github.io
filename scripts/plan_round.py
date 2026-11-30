@@ -16,8 +16,11 @@
 
 规则来自 Hark 第七轮合并定稿 + 第八轮充值平台整合（2026-11-21）；周期按 Jun 2026-11-28 拍板（#21895）调整：
   · 每 3 小时一轮，北京时间 00:00 / 03:00 / 06:00 / 09:00 / 12:00 / 15:00 / 18:00 / 21:00（每天 8 轮，无夜间休眠）
-  · 分级周期 P0 3h / P1 24h / P2 168h：每轮 35 个到期源 + 4 条待重核老条目
-    （2026-11-29 Jun 拍板：书签论坛全设 P0，源位 25→35；同日接入 aipromonow / itimo，P0 共 26 个全部进每轮）
+  · 分级周期 P0 3h / P1 24h / P2 168h：每轮 45 个到期源 + 4 条待重核老条目
+    （2026-11-29 Jun 拍板：书签论坛全设 P0，源位 25→35；同日接入 aipromonow / itimo
+     2026-11-30 Zov 拍板 #25012：源位 35→45——pepper-pl / preisjaeger / taofai 三个 P1 升 P0，
+     并接入 server-map / hostlist.kr / discountesim / technovice / esimaddict / himiao.cc / 41vps / dealdoktor
+     八个新源，P0 共 38 个全部进每轮，余 6 个源位给 P1 + 1 个给 P2）
   · 选源顺序：全部到期 P0 → P1（按逾期倍数）→ P2；P2 每轮保底 1 个，保证每周 P2 轮完一遍
     （8 轮/天 × 7 天 = 56 个 P2 源位）
   · 关键词 6 组按 round_index % 6 轮转，只用于 search 类入口，P0 不用关键词
@@ -52,11 +55,11 @@ UTC = timezone.utc
 # 每轮固定时刻（北京时间）：2026-11-28 起每 3 小时一轮（每天 8 轮），无夜间休眠
 ROUND_TIMES = [(h, 0) for h in range(0, 24, 3)]
 ROUNDS_PER_DAY = len(ROUND_TIMES)
-PER_ROUND_SOURCES = 35            # 每轮最多 35 个到期源（P0 26 个 3h 到期全排上，余 9 个给 P1/P2）
+PER_ROUND_SOURCES = 45            # 每轮最多 45 个到期源（P0 38 个 3h 到期全排上，余 6 个给 P1 + 1 个 P2 保底）
 PER_ROUND_RECHECK = 4
 P2_RESERVE_PER_ROUND = 1          # P2 每轮保底 1 个 → 每日 8 个、每周 56 个 P2 源位
 P2_ACTIVE_CAP = 56                # 全库调度中的 P2 上限（= 每周 56 个 P2 源位，避免积压）
-P1_ACTIVE_CAP = 120               # P1 上限：每轮 35 源位 × 8 轮 = 每日 280 源位，扣掉 P0/P2 后余 80 个 P1 源位
+P1_ACTIVE_CAP = 120               # P1 上限：每轮 45 源位 × 8 轮 = 每日 360 源位，扣掉 P0/P2 后余 48 个 P1 源位
 FIRST_LOOKBACK_DAYS = 30          # search_group 首抓回看 30 天
 GROUP_TERMS_MAX = 3               # 轮转组每次查询最多 3 个词
 
@@ -1066,7 +1069,7 @@ def main(argv=None) -> int:
               f"（P0 {tiers['P0']} / P1 {tiers['P1']} / P2 {tiers['P2']}，P2 上限 {P2_ACTIVE_CAP}），"
               f"手动不调度 {manual} 个，暂停留档 {len(doc.get('paused_sources', []))} 个")
         if tiers["P1"] > P1_ACTIVE_CAP:
-            print(f"  提醒：P1 现有 {tiers['P1']} 个 > 上限 {P1_ACTIVE_CAP}，每轮 35 个源位时轮不到 24h；"
+            print(f"  提醒：P1 现有 {tiers['P1']} 个 > 上限 {P1_ACTIVE_CAP}，每轮 45 个源位时轮不到 24h；"
                   "把 last_hit 最旧的降到 P2 或移入 paused_sources")
         return 0
 
