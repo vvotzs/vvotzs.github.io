@@ -129,7 +129,8 @@ button{ font-family: inherit; }
 .lang-switch{
   position: fixed;
   right: 14px;
-  bottom: 16px;
+  /* 2026-12-01 Jun #28242：语言圆钮整体上移，不再贴着底边/页脚压字 */
+  bottom: calc(26px + env(safe-area-inset-bottom, 0px));
   z-index: 70;
   width: 36px;
   height: 36px;
@@ -3296,19 +3297,23 @@ footer{
      中文 11.4 / 9 / 9 ≈ 300px；英文行更长，品牌 10.4、合规链接与备案号 7.4 ≈ 303px。
      行尾都落在右下角语言圆钮（right 7 + 32，即 375 屏左缘 336px）之前，不遮挡、不横向溢出。
      更窄的屏仍靠 flex-wrap 落到第二行，不挤压变形。右下角滑轨自带「顶部」，页脚这颗在手机上省掉。 */
-  .foot-line{ gap: 4px; row-gap: 2px; font-size: 11px; flex-wrap: wrap; }
+  /* 2026-12-01 Jun #28242/#28252：首页/分类/归档页脚也与详情页完全一致——
+     品牌（含 © 年份）+ 合规链接 + Cookie 设置 + 萌ICP备号 压成一条不换行的细行，
+     不再让备案号被 flex-wrap 挤到第二行。360 屏正文宽 306px，用 nowrap + 紧 gap
+     与 8.78px 小字刚好收下；更窄的屏只缩字，不换行。 */
+  .foot-line{ gap: 5px; row-gap: 0; font-size: 10.6px; flex-wrap: nowrap; white-space: nowrap; }
   .foot-up{ display: none; }
-  .foot-legal{ gap: 2px; font-size: 9px; }
-  .foot-legal-sep{ margin: 0 -1px; }
-  /* 备案号不再独占第二行：flex-basis 回到 auto，紧跟前面版权/链接排在同一行 */
-  .foot-icp{ flex-basis: auto; font-size: 9px; }
+  .foot-legal{ gap: 1px; font-size: 8.78px; }
+  .foot-legal-sep{ margin: 0; }
+  .foot-icp{ flex-basis: auto; font-size: 8.78px; }
   /* 手机端两个 .shell 各带 4px 底边距（共 8px），页脚再让 4px，档案区到页脚收到 ~12px */
   footer{ margin-top: 4px; }
 
   /* 右下角语言徽标：再收小一圈，正好落在右侧 38px 滑轨与正文之间 */
   .lang-switch{
     right: 7px;
-    bottom: 12px;
+    /* 2026-12-01 Jun #28242：手机端同样上移，与页脚留出呼吸 */
+    bottom: calc(30px + env(safe-area-inset-bottom, 0px));
     width: 32px;
     height: 32px;
     font-size: 11.5px;
@@ -3326,8 +3331,9 @@ footer{
    480 以下（iPhone 各尺寸、主流安卓）才收一档，把版权、合规链接、萌ICP备号 收进同一行。
    英文行更长，各再小一档；7.4px 是 Chrome 字体步进下的稳定档（8～9px 反而同宽）。 */
 @media (max-width: 480px){
-  .foot-brand{ font-size: 11.4px; }
+  .foot-brand{ font-size: 11.2px; }
   html[lang="en"] .foot-brand{ font-size: 10.4px; }
+  /* 英文那行更长：合规链接与备案号再收半号，仍保持一条不换行 */
   html[lang="en"] .foot-legal,
   html[lang="en"] .foot-icp{ font-size: 7.4px; }
 }

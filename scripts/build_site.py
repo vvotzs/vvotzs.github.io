@@ -2633,11 +2633,6 @@ def render_deal_page(deal: dict, en: dict, lang: str, today, en_map: dict, relat
 
     {rel_html}
 
-    <nav class="dp-nav" aria-label="{e(ui('dp_crumb_aria'))}">
-      <a class="dp-nav-home" href="{home}">{ui('dp_back')}</a>
-      <a href="{cat_href}">{ui('dp_more_all')}</a>
-      <a href="{switch_href}" hreflang="{switch_lang}">{ui('dp_switch')}</a>
-    </nav>
   </div>
 </main>
 
