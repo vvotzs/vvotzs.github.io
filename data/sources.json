@@ -510,7 +510,8 @@
       "last_crawled_at": "2026-12-01T06:42:36Z",
       "last_hit_at": "2026-11-29T10:08:46Z",
       "zero_streak": 0,
-      "note": "2026-12-01复测：JSON接口（/c/welfare/36.json、/latest.json）被Cloudflare挑战挡成403（Just a moment...）；同一时间 discourse RSS 可用——/c/welfare/36.rss 200/55KB、/latest.rss 200/73KB（带浏览器UA，约0.1–0.3s）。抓取一律走 .rss，别用 .json；RSS 里只有标题与摘要，正文链接需再开。注意同站不同出口IP会被区别对待（Yvn 助理本轮四路都403），属该站风控而非源失效。"
+      "note": "2026-12-01复测：JSON接口（/c/welfare/36.json、/latest.json）被Cloudflare挑战挡成403（Just a moment...）；同一时间 discourse RSS 可用——/c/welfare/36.rss 200/55KB、/latest.rss 200/73KB（带浏览器UA，约0.1–0.3s）。抓取一律走 .rss，别用 .json；RSS 里只有标题与摘要，正文链接需再开。注意同站不同出口IP会被区别对待（Yvn 助理本轮四路都403），属该站风控而非源失效。 **2026-12-01 19:20 复核**：/c/welfare/36.rss 带浏览器 UA 仍 200、application/rss+xml、60,831 B；同一时刻 /c/welfare/36.json 仍是 Cloudflare 403。与 16:20 结论一致：只走 .rss。",
+      "last_checked_at": "2026-12-01T19:20:00+08:00"
     },
     {
       "id": "v2ex",
@@ -1729,7 +1730,8 @@
       "last_crawled_at": "2026-12-01T06:42:36Z",
       "last_hit_at": "2026-10-03T22:30:00Z",
       "entry_url": "https://www.lowyat.net/news-sitemap.xml",
-      "note": "2026-11-30 Zov 拍板 P2→P0（#25623）。马来西亚科技/电信新闻站。**重要：robots.txt 明确 `Disallow: /feed/`、`/feed/$`、`/wp-feed`、`/*?s=`、`/search/`**——用户给的原 RSS（/feed）因此不能继续当调度入口（P2 每周一次时留下的遗留做法）。**改用**：①新闻 sitemap https://www.lowyat.net/news-sitemap.xml（200 / 6.3KB，每条带 news:publication_date，只留最近约 2 天，最新 2026-11-30 09:14）作增量锚点；②首页 https://www.lowyat.net/（200 / 807KB，SSR 直出）读标题与摘要。本轮在新闻 sitemap 上看到的相关稿：WhatsApp 旅行 eSIM 服务细节（11-30 06:14）、MCMC 公布 MySiren 十年成本、MITI 拟对外国车商立新规等。**口径**：只取带免费流量、免费 eSIM 试用、降价套餐或银行/电子钱包活动的稿；纯企业与监管新闻不收。马区金额 RM，需本地号码/账户的要写明；它在上一轮 /feed 抓取已停了很久，本轮起按 P0 每 3 小时看一次新闻 sitemap。"
+      "note": "2026-11-30 Zov 拍板 P2→P0（#25623）。马来西亚科技/电信新闻站。**重要：robots.txt 明确 `Disallow: /feed/`、`/feed/$`、`/wp-feed`、`/*?s=`、`/search/`**——用户给的原 RSS（/feed）因此不能继续当调度入口（P2 每周一次时留下的遗留做法）。**改用**：①新闻 sitemap https://www.lowyat.net/news-sitemap.xml（200 / 6.3KB，每条带 news:publication_date，只留最近约 2 天，最新 2026-11-30 09:14）作增量锚点；②首页 https://www.lowyat.net/（200 / 807KB，SSR 直出）读标题与摘要。本轮在新闻 sitemap 上看到的相关稿：WhatsApp 旅行 eSIM 服务细节（11-30 06:14）、MCMC 公布 MySiren 十年成本、MITI 拟对外国车商立新规等。**口径**：只取带免费流量、免费 eSIM 试用、降价套餐或银行/电子钱包活动的稿；纯企业与监管新闻不收。马区金额 RM，需本地号码/账户的要写明；它在上一轮 /feed 抓取已停了很久，本轮起按 P0 每 3 小时看一次新闻 sitemap。 **2026-12-01 19:20 解析备注**：news-sitemap.xml 200、9.3KB、20 条，条目里只有 <news:publication_date>（本次最新 2026-12-01T10:11Z），没有 <lastmod>；增量请按 publication_date 取，别等 lastmod。",
+      "last_checked_at": "2026-12-01T19:20:00+08:00"
     },
     {
       "id": "hardwarezone",
@@ -2305,7 +2307,8 @@
       "tier": "P0",
       "zero_streak": 0,
       "entry_url": "https://1024.day/api/discussions?sort=-createdAt&page%5Blimit%5D=20",
-      "note": "Flarum 论坛（Linux / Code / VPS / 主机买卖），2026-11-29 复测：JSON:API /api/discussions?sort=-createdAt&page%5Blimit%5D=20 直连 200、application/vnd.api+json、20 条、约 0.5s，无需 UA 也可；robots 全站 Allow。此前以 search 型暂停在 P2 配额外，现按 Jun 指令改为 P0 直抓。发帖量低（约每周 2–3 帖），近 20 帖多为 RackNerd / DMIT / BWG 黑五补货、V.PS、VirNAT 等主机交易与跨境网络话题。帖内转让与合租只作线索，收录一律回溯品牌官网；站内邀请码与账号出售不采。"
+      "note": "Flarum 论坛（Linux / Code / VPS / 主机买卖），2026-11-29 复测：JSON:API /api/discussions?sort=-createdAt&page%5Blimit%5D=20 直连 200、application/vnd.api+json、20 条、约 0.5s，无需 UA 也可；robots 全站 Allow。此前以 search 型暂停在 P2 配额外，现按 Jun 指令改为 P0 直抓。发帖量低（约每周 2–3 帖），近 20 帖多为 RackNerd / DMIT / BWG 黑五补货、V.PS、VirNAT 等主机交易与跨境网络话题。帖内转让与合租只作线索，收录一律回溯品牌官网；站内邀请码与账号出售不采。 **2026-12-01 19:20 复核**：JSON:API 200、20 条，最新帖 2026-11-27 14:16 UTC（V.PS 东京 mini 转让），11-27 后无新帖属发帖量低，非接口故障。",
+      "last_checked_at": "2026-12-01T19:20:00+08:00"
     },
     {
       "id": "sb-sb",
@@ -2363,10 +2366,10 @@
       "added_at": "2026-11-29T03:45:00Z",
       "entry_url": "https://www.52pojie.cn/forum.php?mod=rss",
       "zero_streak": 0,
-      "note": "Discuz! 软件资源与技术论坛（我爱破解），2026-11-29 实测 forum.php?mod=rss 直连 200、text/xml、8.5KB、20 条最新主题、约 2s；注意 feed 为 GBK 编码，解析需按 gbk 解码。robots 未禁 mod=rss（只禁 search.php / member.php / api 等），可自动抓。近 20 条多为绿色便携软件（X.SuperResolution、Reduce Memory、APK INFO VIEWER 等）、原创小工具与「求资源」帖——只作线索：免费/开源工具回溯作者仓库或官网核验，破解、注册机、付费资源搬运一律不采，也不转载站内附件。**2026-12-01 复核**：本机（云出口 34.222.26.163）直连 forum.php?mod=rss 返回 403 Forbidden；11-29 曾实测 200，属机房 IP 被站点/防火墙拦，不代表 RSS 停更。抓取需换住宅出口或用浏览器会话，连续 403 时按「被拦」记录，不当零产出。 **2026-12-01 13:05 复核**：本机云出口直连 forum.php?mod=rss 仍 403（拦机房 IP），非停更；换住宅出口或浏览器会话再抓，连续 403 按「被拦」记录。",
+      "note": "Discuz! 软件资源与技术论坛（我爱破解），2026-11-29 实测 forum.php?mod=rss 直连 200、text/xml、8.5KB、20 条最新主题、约 2s；注意 feed 为 GBK 编码，解析需按 gbk 解码。robots 未禁 mod=rss（只禁 search.php / member.php / api 等），可自动抓。近 20 条多为绿色便携软件（X.SuperResolution、Reduce Memory、APK INFO VIEWER 等）、原创小工具与「求资源」帖——只作线索：免费/开源工具回溯作者仓库或官网核验，破解、注册机、付费资源搬运一律不采，也不转载站内附件。**2026-12-01 复核**：本机（云出口 34.222.26.163）直连 forum.php?mod=rss 返回 403 Forbidden；11-29 曾实测 200，属机房 IP 被站点/防火墙拦，不代表 RSS 停更。抓取需换住宅出口或用浏览器会话，连续 403 时按「被拦」记录，不当零产出。 **2026-12-01 13:05 复核**：本机云出口直连 forum.php?mod=rss 仍 403（拦机房 IP），非停更；换住宅出口或浏览器会话再抓，连续 403 按「被拦」记录。 **2026-12-01 19:20 复核**：首页 / 与 forum.php?mod=rss 同时 403（首页也 403），确认是整站拦机房出口 IP，不是 RSS 单点被限；换住宅出口或浏览器会话可抓，连续 403 按「被拦」记录。",
       "last_crawled_at": "2026-12-01T06:42:36Z",
       "last_hit_at": "2026-11-29T10:08:46Z",
-      "last_checked_at": "2026-12-01T13:05:00+08:00"
+      "last_checked_at": "2026-12-01T19:20:00+08:00"
     },
     {
       "id": "jianshan",
@@ -2444,10 +2447,10 @@
       "added_at": "2026-11-29T03:45:00Z",
       "entry_url": "https://bbs.crskey.com/forum.php?mod=rss",
       "zero_streak": 0,
-      "note": "繁体中文「免費資源聚集地」（Discuz!），收录免费主机/邮箱/域名/云存储/在线服务。2026-11-29 实测：首页为静态入口页（3KB），forum.php?mod=rss 直连 200、text/xml、20 条、UTF-8，title＋description＋pubDate 齐全、约 1.2s；robots 声明 Content-Signal: search=yes,ai-train=no,use=reference 并屏蔽 ClaudeBot 等训练爬虫，本站按只读引用使用、不训练不转载。近 20 帖如 Emayler 免费自定义域名邮箱、20Dragons 免费二级域名、LXI.DE 免费虚拟主机、CloudGate 100GB 云存储——与本站「免费资源」定位高度契合，但风格偏「免费即收录」：收录仍需逐条核官方条款（额度、期限、是否要域名/绑卡），免费空间与免费域名类条目按既有门槛判是否入库。**2026-12-01 复核**：forum.php?mod=rss 仍 200、application/xml、20 条，最新 2026-11-30（克罗地亚 WPinEU、WebHost 365 等），非空；用户 Yvn 反馈的「空 RSS」为瞬时，抓取失败先重试一次。 **2026-12-01 13:05 复核**：forum.php?mod=rss 200、application/xml、14.8KB、20 条，RSS 正常（Yvn 报的空 feed 未复现）。",
+      "note": "繁体中文「免費資源聚集地」（Discuz!），收录免费主机/邮箱/域名/云存储/在线服务。2026-11-29 实测：首页为静态入口页（3KB），forum.php?mod=rss 直连 200、text/xml、20 条、UTF-8，title＋description＋pubDate 齐全、约 1.2s；robots 声明 Content-Signal: search=yes,ai-train=no,use=reference 并屏蔽 ClaudeBot 等训练爬虫，本站按只读引用使用、不训练不转载。近 20 帖如 Emayler 免费自定义域名邮箱、20Dragons 免费二级域名、LXI.DE 免费虚拟主机、CloudGate 100GB 云存储——与本站「免费资源」定位高度契合，但风格偏「免费即收录」：收录仍需逐条核官方条款（额度、期限、是否要域名/绑卡），免费空间与免费域名类条目按既有门槛判是否入库。**2026-12-01 复核**：forum.php?mod=rss 仍 200、application/xml、20 条，最新 2026-11-30（克罗地亚 WPinEU、WebHost 365 等），非空；用户 Yvn 反馈的「空 RSS」为瞬时，抓取失败先重试一次。 **2026-12-01 13:05 复核**：forum.php?mod=rss 200、application/xml、14.8KB、20 条，RSS 正常（Yvn 报的空 feed 未复现）。 **2026-12-01 19:20 复核**：forum.php?mod=rss 仍 200、application/xml、14,820 B、20 条，RSS 正常，未复现空 feed。",
       "last_crawled_at": "2026-12-01T06:42:36Z",
       "last_hit_at": "2026-11-29T10:08:46Z",
-      "last_checked_at": "2026-12-01T13:05:00+08:00"
+      "last_checked_at": "2026-12-01T19:20:00+08:00"
     },
     {
       "id": "aipromonow",
