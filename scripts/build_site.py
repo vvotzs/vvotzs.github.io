@@ -372,9 +372,9 @@ BLOGGER_URL = "https://6yfz.blogspot.com"
 # 挂在 Blogger 徽标正下方，同样只在首页出现（2026-11-26 要求，同日收敛为仅首页）。
 SENDWAVE_URL = "https://sw-JZHANG.antideploy.app"
 
-# OG / Twitter 分享封面（og-cover*.png）的缓存版本参数。
+# OG / Twitter 分享封面（og-cover*.jpg，线上引用；同名 PNG 只是母版）的缓存版本参数。
 # Telegram、X、WhatsApp 等平台会把抓过的封面长缓存，换图后不加新参数就不会重抓；
-# 每次重制 og-cover.png / og-cover-en.png 时，把这里改成当天日期（YYYYMMDD）。
+# 每次重制 og-cover.jpg / og-cover-en.jpg 时，把这里改成当天日期（YYYYMMDD）。
 OG_IMAGE_VER = "20261201a"
 
 

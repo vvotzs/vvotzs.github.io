@@ -2,11 +2,12 @@
 """生成 1200×630 的社交分享封面。
 
     python3 scripts/make_og_cover.py        # 中英两张都重出
-    python3 scripts/make_og_cover.py en     # 只出英文 assets/og-cover-en.png
-    python3 scripts/make_og_cover.py zh     # 只出中文 assets/og-cover.png
+    python3 scripts/make_og_cover.py en     # 只出英文 assets/og-cover-en.{png,jpg}
+    python3 scripts/make_og_cover.py zh     # 只出中文 assets/og-cover.{png,jpg}
 
-中文页用 assets/og-cover.png（build_site.py 的 OG_IMAGE），
-英文页用 assets/og-cover-en.png（OG_IMAGE_EN），两页共用同一套暖米白 + 橙金礼券版式，
+中文页用 assets/og-cover.jpg（build_site.py 的 OG_IMAGE），
+英文页用 assets/og-cover-en.jpg（OG_IMAGE_EN）；PNG 只作无损母版不对外引用。
+两页共用同一套暖米白 + 橙金礼券版式，
 只有文案不同——分享到 X / Dev.to 时，英文卡片不再是中文字。
 
 素材：assets/favicon-512.png（Ur.io 终版橙金礼券图标，透明底）。
