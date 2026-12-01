@@ -375,7 +375,7 @@ SENDWAVE_URL = "https://sw-JZHANG.antideploy.app"
 # OG / Twitter 分享封面（og-cover*.png）的缓存版本参数。
 # Telegram、X、WhatsApp 等平台会把抓过的封面长缓存，换图后不加新参数就不会重抓；
 # 每次重制 og-cover.png / og-cover-en.png 时，把这里改成当天日期（YYYYMMDD）。
-OG_IMAGE_VER = "20261130b"
+OG_IMAGE_VER = "20261201a"
 
 
 def sprite_svg(keys: tuple[str, ...] | None = None) -> str:
@@ -571,7 +571,7 @@ def sendwave_badge() -> str:
         'loading="lazy" decoding="async" draggable="false">'
         '</span>'
         '</span>'
-        f'<a class="top-sw" href="{SENDWAVE_URL}" target="_blank" rel="noopener noreferrer" '
+        f'<a class="top-sw" href="{SENDWAVE_URL}" target="_blank" rel="nofollow sponsored noopener" '
         f'{al(*U["sw_aria"])} {tt(*U["sw_aria"])}>'
         '<span class="top-sw-ic" aria-hidden="true">'
         '<svg class="top-sw-s" viewBox="0 0 120 120" aria-hidden="true" focusable="false">'
@@ -1650,9 +1650,21 @@ def fav_html(deal: dict, size: int, en: dict | None = None) -> str:
     """站点图标：构建时已落地的用 <img>（WebP）；个别域名下载不到就直接给字母块，避免页面上出现 404。"""
     name = fav_name(deal.get("domain", ""))
     monogram = e(monogram_for(deal, en))
+    # 品牌图标的 alt 用品牌名（2026-12-01 SEO 一期）：原来一律 alt=""，等于把图片搜索
+    # 与品牌词的关联整段丢掉；纯装饰的站点 logo（.brand-mark）仍然留空。
+    alt_raw = str((en or {}).get("brand_en") or deal.get("brand") or deal.get("domain") or "")
+    if CUR_LANG == "en":
+        # 英文页的 alt 只能有 ASCII：品牌名里的「Cloady（NeptoLab）」「mobi（kt M모바일）」
+        # 会把全角括号与韩文带进英文页，build 的 CJK 稽核直接拦下。英文页取括号前的
+        # 品牌主名（mobi / UQ mobile），空了再退回域名。
+        alt_raw = re.split(r"[（(]", alt_raw)[0]
+        alt_raw = re.sub(r"[^\x20-\x7e]", "", ascii_punct(alt_raw)).strip()
+        if not alt_raw:
+            alt_raw = str(deal.get("domain") or "")
+    logo_alt = e(alt_raw)
     if (FAV_DIR / f"{name}.webp").exists():
         return (
-            f'<img class="fav" src="/assets/fav/{name}.webp" width="{size}" height="{size}" alt="" '
+            f'<img class="fav" src="/assets/fav/{name}.webp" width="{size}" height="{size}" alt="{logo_alt}" '
             f'loading="lazy" decoding="async" data-fallback="{monogram}" '
             f'onerror="window.__favFallback&&window.__favFallback(this)">'
             f'<span class="fav-fallback" style="display:none" aria-hidden="true">{monogram}</span>'
@@ -2342,7 +2354,7 @@ def render_deal_page(deal: dict, en: dict, lang: str, today, en_map: dict, relat
             "inLanguage": "en" if is_en else "zh-CN",
             "isPartOf": {"@type": "WebSite", "@id": SITE_WEB_ID},
             "breadcrumb": {"@id": canon + "#breadcrumb"},
-            "mainEntity": {"@id": canon + "#offer"},
+            "mainEntity": {"@id": canon + "#product"},
             "datePublished": added_day(deal, today),
             "dateModified": lastmod_of(deal, added_day(deal, today)),
             "primaryImageOfPage": {"@type": "ImageObject", "url": og_image},
@@ -2367,26 +2379,57 @@ def render_deal_page(deal: dict, en: dict, lang: str, today, en_map: dict, relat
                 {"@type": "ListItem", "position": 3, "name": title_text},
             ],
         },
-        {
-            "@context": "https://schema.org",
-            "@type": "Offer",
-            "@id": canon + "#offer",
-            "name": title_text,
-            "description": highlight or content or title_text,
-            "url": copy_url(official) or canon,
-            "category": cat_plain,
-            "availability": "https://schema.org/Discontinued" if expired else "https://schema.org/InStock",
-            "areaServed": strip_region_bracket(regions) or regions,
-            "seller": {"@type": "Organization", "name": brand_name(deal, en, is_en) or site_name},
-        },
     ]
+
+    # ---- Product + Offer（2026-12-01 SEO 一期，Zov 拍板）
+    # 旧写法把 Offer 直接挂在 WebPage.mainEntity 下，而且 1,302 条全部缺 price /
+    # priceCurrency、用了 Offer 没有的 validThrough —— Google 一律判「缺少必填字段」。
+    # 现在：Offer 收进 Product.offers，price/priceCurrency 必填项补齐，
+    # 截止日改 priceValidUntil；免费与需充值两类靠 priceSpecification 区分门槛。
+    cost_raw = str(deal.get("cost") or "")
+    free_offer = cost_raw in ("真正免费", "免费试用")
+    brand_txt = brand_name(deal, en, is_en) or site_name
+    offer = {
+        "@type": "Offer",
+        "@id": canon + "#offer",
+        "name": title_text,
+        "description": highlight or content or title_text,
+        "url": copy_url(official) or canon,
+        "price": 0,
+        "priceCurrency": "USD",
+        "availability": "https://schema.org/Discontinued" if expired else "https://schema.org/InStock",
+        "itemCondition": "https://schema.org/NewCondition",
+        "areaServed": strip_region_bracket(regions) or regions,
+        "seller": {"@type": "Organization", "name": brand_txt},
+    }
+    if not free_offer:
+        # 赠送 / 返现本身 0 元，但要先充值 / 走交易量 / 被邀请——门槛写在 priceSpecification，
+        # 不把门槛伪装成售价，也不让 Google 看到一条没有价格的 Offer。
+        offer["priceSpecification"] = {
+            "@type": "PriceSpecification",
+            "price": 0,
+            "priceCurrency": "USD",
+            "description": (COST_EN.get(cost_raw, cost_raw) if is_en else cost_raw),
+        }
     eligible_region, ineligible_region = geo_ld(deal)
     if eligible_region:
-        ld[2]["eligibleRegion"] = eligible_region
+        offer["eligibleRegion"] = eligible_region
     if ineligible_region:
-        ld[2]["ineligibleRegion"] = ineligible_region
+        offer["ineligibleRegion"] = ineligible_region
     if deal.get("end"):
-        ld[2]["validThrough"] = str(deal["end"]) + "T23:59:59+08:00"
+        offer["priceValidUntil"] = str(deal["end"]) + "T23:59:59+08:00"
+    ld.append({
+        "@context": "https://schema.org",
+        "@type": "Product",
+        "@id": canon + "#product",
+        "name": title_text,
+        "description": highlight or content or title_text,
+        "url": canon,
+        "image": [og_image],
+        "brand": {"@type": "Brand", "name": brand_txt},
+        "category": cat_plain,
+        "offers": [offer],
+    })
     # HowTo：只要这一条有参与步骤就额外输出一份（与 Offer 并列，不抢它的位置）。
     # step 里的 text 用同一条清洗过的步骤文案；整段 JSON 最后统一把 `</` 转成 `<\/`，
     # 所以步骤里出现 `</script>` 之类也不会提前结束 JSON-LD 块。
@@ -2468,11 +2511,13 @@ def render_deal_page(deal: dict, en: dict, lang: str, today, en_map: dict, relat
 <meta property="og:image" content="{og_image}?v={OG_IMAGE_VER}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:alt" content="{e(seo_title)}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{e(seo_title)}">
 <meta name="twitter:description" content="{e(desc)}">
 <meta name="twitter:image" content="{og_image}?v={OG_IMAGE_VER}">
+<meta name="twitter:image:alt" content="{e(seo_title)}">
 
 <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
 <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16.png">
@@ -2940,10 +2985,12 @@ def render_legal_page(kind: str, lang: str, today) -> str:
 <meta property="og:image" content="{og_image}?v={OG_IMAGE_VER}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/jpeg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{e(page["title"])}">
 <meta name="twitter:description" content="{e(page["desc"])}">
 <meta name="twitter:image" content="{og_image}?v={OG_IMAGE_VER}">
+<meta name="twitter:image:alt" content="{e(page["title"])}">
 
 <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
 <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16.png">
@@ -3197,7 +3244,7 @@ def cat_row(deal: dict, en: dict, lang: str, today, ended_label: bool = False) -
     return (
         f'<li><a class="cat-card" href="/{e(deal_path(deal["id"], lang))}">'
         f'<span class="cat-crow"><span class="ico-col cat-ico-col">{fav_html(deal, 26, en)}{cn_badge(deal, is_en)}</span><span class="cat-cmain">'
-        f'<span class="cat-ct">{tag}{e(title)}</span>'
+        f'<h3 class="cat-ct">{tag}{e(title)}</h3>'
         f'<span class="cat-csub"><b class="cat-cv" title="{e(value_now)}">{e(value_badge(value_now, lang))}</b>'
         f'<span class="tag {cost_cls}">{e(cost_label)}</span>{aff_tag}{caut_html(deal)}'
         f'<span class="cat-cdl{hot}">{e(dl)}</span></span></span></span>'
@@ -4043,11 +4090,13 @@ def render_category_page(
 <meta property="og:image" content="{og_image}?v={OG_IMAGE_VER}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:alt" content="{e(h1)}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{e(seo_title)}">
 <meta name="twitter:description" content="{e(desc)}">
 <meta name="twitter:image" content="{og_image}?v={OG_IMAGE_VER}">
+<meta name="twitter:image:alt" content="{e(seo_title)}">
 
 <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
 <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16.png">
@@ -4280,11 +4329,13 @@ def render_archive_page(archived: list[dict], en_map: dict, today, lang: str) ->
 <meta property="og:image" content="{og_image}?v={OG_IMAGE_VER}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:alt" content="{e(h1)}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{e(seo_title)}">
 <meta name="twitter:description" content="{e(desc)}">
 <meta name="twitter:image" content="{og_image}?v={OG_IMAGE_VER}">
+<meta name="twitter:image:alt" content="{e(seo_title)}">
 
 <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
 <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16.png">
@@ -5129,11 +5180,13 @@ def main() -> None:
 <meta property="og:image" content="{og_image}?v={OG_IMAGE_VER}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:alt" content="{site_name} · {'verified global deals' if is_en else '每日核验的全球优惠情报'}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{og_title}">
 <meta name="twitter:description" content="{og_desc}">
 <meta name="twitter:image" content="{og_image}?v={OG_IMAGE_VER}">
+<meta name="twitter:image:alt" content="{e(og_title)}">
 
 <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
 <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16.png">
@@ -5450,6 +5503,8 @@ html:not(.js) .module:not(.hot-strip) .pager-bar{{ display: none; }}</style></no
     cat_pages = write_category_pages(deals, en_map, today)
     # 归档列表页：/archive/ 与 /en/archive/ 列出全部已结束条目
     arch_pages = write_archive_pages(deals, en_map, today)
+    # 自定义 404（GitHub Pages 自动接管未知路径）
+    nf_pages = write_404_page(today)
     # 英文产物冒烟：任何中日文残留都要在这里拦住，不带上线
     check_en_pages(
         [EN_OUT]
@@ -5472,6 +5527,7 @@ html:not(.js) .module:not(.hot-strip) .pager-bar{{ display: none; }}</style></no
     print(f"  分类目录页：{cat_pages} 个（category/ 与 en/category/ 各 {cat_pages // 2} 个）")
     print(f"  归档列表页：{arch_pages} 个（/archive/ 与 /en/archive/，共 {len([d for d in deals if d.get('status') == 'expired'])} 条已结束）")
     print(f"  合规页：{legal_pages} 个（about / privacy / disclosure 中英各一份）")
+    print(f"  404 页：{nf_pages} 个（/404.html，GitHub Pages 自动接管未知路径）")
     print(
         "  meta description：整句收口 {sentence} 页 · 完整分句收口 {clause} 页 · "
         "英文按词收边补足 {word} 页；零省略号、零半词".format(**_DESC_STATS)
@@ -5492,6 +5548,109 @@ html:not(.js) .module:not(.hot-strip) .pager-bar{{ display: none; }}</style></no
     if "--explain" in sys.argv:
         explain_scoring(deals, today)
 
+
+
+def render_404_page(today) -> str:
+    """自定义 404（GitHub Pages 对未知路径会自动返回根目录 404.html）。
+
+    SEO 一期的第 2 项：原来 404 落到 GitHub 默认英文页，没品牌、没导航、没中文。
+    这里沿用站内同一套 style.min.css / detail.min.css 与页脚，一页双语（中文为主、
+    英文小字），给出首页 / English / 站内搜索 / 怀旧小屋 / 6 个分类的入口。
+    搜索走 `/#search`：首页 app.js 认这个 hash 自动打开搜索弹窗（不会污染 ?q=）。
+    """
+    set_lang("zh")
+    cats = [
+        ("ai", "AI 工具大全", "AI Tools"),
+        ("crypto", "Crypto 空投与积分", "Crypto"),
+        ("bank", "海外银行 · U卡 · 跨境汇款", "Banking"),
+        ("cloud", "全球 VPS · 云 · 域名", "Cloud & VPS"),
+        ("esim", "全球 eSIM 指南", "eSIM"),
+        ("software", "软件与数字服务", "Software"),
+    ]
+    chips = "".join(
+        f'<a class="nf-chip" href="/{e(cat_path(slug, "zh"))}"><span>{e(zh)}</span>'
+        f'<span class="nf-chip-en" lang="en">{e(en_lbl)}</span></a>'
+        for slug, zh, en_lbl in cats
+    )
+    return f"""<!DOCTYPE html>
+<html lang="zh-CN" data-lang="zh" data-consent-required="{CONSENT_REQUIRED}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{e("页面走丢了 · 羊毛情报局")}</title>
+<meta name="description" content="{e("这个页面不存在：链接可能已过期或活动已下架。回到羊毛情报局首页、站内搜索、分类目录或怀旧小屋继续找在架的免费资源与优惠。")}">
+<meta name="robots" content="noindex, follow">
+<meta name="theme-color" content="#FAF4EC">
+<link rel="canonical" href="{SITE_URL}">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" type="image/png" sizes="96x96" href="/assets/favicon-96.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/assets/css/style.min.css?v={asset_ver('assets/css/style.min.css')}">
+<link rel="stylesheet" href="/assets/css/detail.min.css?v={asset_ver('assets/css/detail.min.css')}">
+{consent_css_link()}
+</head>
+<body class="dp">
+
+{sprite_svg(("chevron",))}
+
+<header class="topbar">
+  <div class="shell topbar-in">
+    <a class="brand" href="/" {al(*U['brand_aria'])}>
+      <img class="brand-mark" src="/assets/favicon-96.png" alt=""
+           width="30" height="30" decoding="async">
+      <span class="brand-text">
+        <span class="brand-name">{ui('brand')}</span>
+        <span class="brand-sub">{ui('brand_sub')}</span>
+      </span>
+    </a>
+    <div class="dp-top">
+      <a class="dp-back" href="/">{icon('chevron', 'dp-back-i')}<span>{ui('dp_back')}</span></a>
+      <a class="dp-switch" href="/en/" hreflang="en" {al("Switch to English", "Switch to English")}><span lang="en">EN</span></a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <div class="shell dp-wrap nf-wrap">
+    <article class="dp-card nf-card">
+      <span class="nf-code" aria-hidden="true">404 · NOT FOUND</span>
+      <h1 class="nf-h1">这个页面被薅走了</h1>
+      <p class="nf-lead">链接可能已经过期、改名，或者那条活动已经下架归档。下面几条路都能回到在架的情报。</p>
+      <p class="nf-lead-en" lang="en">This page is gone. Try the homepage, the search box, a category, or the archive of ended offers.</p>
+      <ul class="nf-links">
+        <li><a class="nf-link nf-primary" href="/">{e("回到首页")}</a></li>
+        <li><a class="nf-link" href="/#search">{e("站内搜索")}</a></li>
+        <li><a class="nf-link" href="/en/" hreflang="en" lang="en">English</a></li>
+        <li><a class="nf-link" href="/archive/">{ui("mod_archive")}</a></li>
+      </ul>
+      <div class="nf-cats">
+        <h2>按分类逛</h2>
+        <div class="nf-chips">{chips}</div>
+      </div>
+    </article>
+  </div>
+</main>
+
+<footer>
+  <div class="shell foot-line">
+    <span class="foot-brand">{ui('foot_brand', y=today.year)}</span>
+    {legal_footer("zh")}
+    {icp_footer()}
+  </div>
+</footer>
+
+<script src="/assets/js/consent.js?v={asset_ver('assets/js/consent.js')}" defer></script>
+</body>
+</html>
+"""
+
+
+def write_404_page(today) -> int:
+    """写根目录 404.html（只有这一份，英文路径的 404 也由它接住）。"""
+    out = ROOT / "404.html"
+    out.write_text(compact_html(render_404_page(today)), encoding="utf-8")
+    return 1
 
 
 def write_score_explain(deals: list[dict], en_map: dict, today) -> int:

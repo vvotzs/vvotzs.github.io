@@ -37,8 +37,8 @@ OUT = ROOT / "index.html"
 FAV_DIR = ROOT / "assets" / "fav"
 
 SITE_URL = "https://bricksub.com/"   # 2026-11-30 自定义域名 bricksub.com（GitHub Pages 自定义域 + Cloudflare 灰云 CNAME；2026-11-30 由上一自定义域名二次迁移）
-OG_IMAGE = SITE_URL + "assets/og-cover.png"
-OG_IMAGE_EN = SITE_URL + "assets/og-cover-en.png"
+OG_IMAGE = SITE_URL + "assets/og-cover.jpg"
+OG_IMAGE_EN = SITE_URL + "assets/og-cover-en.jpg"
 
 # 单条独立详情页：中文 /d/<id>/，英文 /en/d/<id>/（目录名就是条目 id）
 DEALS_DIR = ROOT / "d"

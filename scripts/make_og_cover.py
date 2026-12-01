@@ -21,7 +21,9 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT_ZH = ROOT / "assets" / "og-cover.png"
+OUT_ZH_JPG = ROOT / "assets" / "og-cover.jpg"
 OUT_EN = ROOT / "assets" / "og-cover-en.png"
+OUT_EN_JPG = ROOT / "assets" / "og-cover-en.jpg"
 ICON = ROOT / "assets" / "favicon-512.png"
 FONT = "/usr/share/fonts/pickle-hwp/NotoSansCJKkr-Regular.otf"
 FONT_EN = "/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf"
@@ -193,14 +195,20 @@ def compose_en() -> Image.Image:
 
 def main(argv: list[str]) -> None:
     which = (argv[1].lower() if len(argv) > 1 else "both")
+    # 线上 OG 用的是 JPEG（864KB 的 PNG 抓取慢，社交平台对 WebP 支持又不齐）；
+    # PNG 仍保留为无损母版，改版时先出 PNG 再压 JPEG。
     if which in ("zh", "both"):
         img = compose_zh()
         img.convert("RGB").save(OUT_ZH, "PNG", optimize=True)
         print(f"wrote {OUT_ZH} · {OUT_ZH.stat().st_size/1024:.1f} KB")
+        img.convert("RGB").save(OUT_ZH_JPG, "JPEG", quality=86, optimize=True, progressive=True, subsampling=0)
+        print(f"wrote {OUT_ZH_JPG} · {OUT_ZH_JPG.stat().st_size/1024:.1f} KB")
     if which in ("en", "both"):
         img = compose_en()
         img.convert("RGB").save(OUT_EN, "PNG", optimize=True)
         print(f"wrote {OUT_EN} · {OUT_EN.stat().st_size/1024:.1f} KB")
+        img.convert("RGB").save(OUT_EN_JPG, "JPEG", quality=86, optimize=True, progressive=True, subsampling=0)
+        print(f"wrote {OUT_EN_JPG} · {OUT_EN_JPG.stat().st_size/1024:.1f} KB")
 
 
 if __name__ == "__main__":

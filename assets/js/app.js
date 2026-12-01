@@ -1765,6 +1765,9 @@
   if (hash === "expiring") hash = "closing";
   if (!showTab(hash)) applyBoard();
   openFromHash();
+  /* 404 页的「站内搜索」指向 /#search：首页认这个 hash 直接开搜索弹窗。
+     不用 ?q=（刷新时会被 resetFiltersOnLoad 清掉），也不改任何默认筛选。 */
+  if ((location.hash || "") === "#search") openModal();
   syncNav();
 })();
 
