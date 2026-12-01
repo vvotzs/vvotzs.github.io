@@ -1453,12 +1453,12 @@
   "source": "Ubigi official help centre + third-party price checks 2026-11 (the 20% invite rate is to be confirmed)"
  },
  "redbull-mobile-free-esim": {
-  "title": "[Global] Red Bull MOBILE free 1.1GB global eSIM (valid about 1 year / Austrian number range)",
+  "title": "[Global] Red Bull MOBILE free 1.1GB global eSIM (valid about 1 year, data-only, no number)",
   "highlight": "Register for 100MB of global data free, then enter code TRAVELDEALZ in the app settings for another 1GB free — 1.1GB in total, valid about a year, with no credit card and no KYC",
   "regions": "[Global] Global roaming data from an Austrian operator (data roaming must be on); activation works in mainland China in tests",
   "value": "1.1GB (about $10)",
-  "content": "Red Bull MOBILE's data eSIM gives 100MB of global data at signup, and entering TRAVELDEALZ in the app's promo code field orders another free 1GB global pack, 1.1GB in all, which community tests put at about a year of validity. Signup needs only an email and password with no card or KYC; it comes with an Austrian number range that is data only and cannot receive texts. Buying more costs money once the combined data runs out. A German deal site also still lists a backup code, TMX, entered the same way in the app's settings for another 1GB — the same benefit, not additive — though the official site does not publish it.",
-  "conditions": "An eSIM phone; email signup; add the code in app settings; data only, with no calls or texts; lapses after about six months unused; once per account and device; if TRAVELDEALZ fails, TMX is worth trying (listed by a third-party site, not published officially).",
+  "content": "Red Bull MOBILE's data eSIM gives 100MB of global data at signup, and entering TRAVELDEALZ in the app's promo code field orders another free 1GB global pack, 1.1GB in all, which community tests put at about a year of validity. Signup needs only an email and password with no card or KYC. Rechecked 1 December 2026: the official product page describes only an app-based data plan and the plan pages list no number, calls or texts, so it is data-only with no Austrian number range (the earlier number is gone) and cannot receive texts or make calls. Buying more costs money once the combined data runs out. A German deal site also still lists a backup code, TMX, entered the same way in the app's settings for another 1GB — the same benefit, not additive — though the official site does not publish it.",
+  "conditions": "An eSIM phone; email signup; add the code in app settings; data only, with no number, calls or texts; lapses after about six months unused; once per account and device; if TRAVELDEALZ fails, TMX is worth trying (listed by a third-party site, not published officially).",
   "steps": [
    "Download the Red Bull MOBILE app from the App Store or Google Play",
    "Register with email and verify it",
@@ -1466,7 +1466,7 @@
    "Add TRAVELDEALZ in the app settings, then order the free 1GB global plan on the home screen",
    "Abroad, turn on data and data roaming for that eSIM"
   ],
-  "risk": "TRAVELDEALZ is a community-circulated campaign code that isn't published on the official site, so whether it still works depends on the app at order time. TMX appears only on a German deal site (updated 23 September 2026), is unverified on official pages, and grants the same 1GB benefit rather than an extra one. A data-only SIM can't receive verification codes, and it lapses if unused for a long time.",
+  "risk": "TRAVELDEALZ is a community-circulated campaign code that isn't published on the official site, so whether it still works depends on the app at order time. TMX appears only on a German deal site (updated 23 September 2026) and isn't verified on the official page; both are the same 1GB benefit and don't stack. Since 1 December 2026 this is a data-only product with no number, so no verification texts arrive — pair it with another card if you need a number.",
   "source": "A US card forum hands-on thread of 2026-09 (with install steps and data points from several countries); the promo-code field in the official app; rechecked 2026-12-01: DealDoktor's German deal page (updated 23 September 2026) still lists TMX for 1GB of global data, while Red Bull's official pages publish no code"
  },
  "moneygram-uk-invite-friends": {
@@ -9270,7 +9270,7 @@
   "highlight": "Register with a WhatsApp or SMS number and no card, then earn data blocks by comparing AI images, clips or voice lines; the balance never expires",
   "regions": "[GLOBAL] 190+ countries; a few very high-cost countries have no free tier",
   "value": "Task-earned data",
-  "content": "Airvoy trades tasks for data: register with a WhatsApp or SMS number and no card, pick a destination, then complete short in-app tasks, comparing two AI-generated images, two short clips or two voice readings and choosing the one that better matches the prompt, to unlock a data block. The free tier is capped at 512kbps, enough for maps, messaging, email, music and browsing but not HD video. The balance never expires, more tasks can be done at any time with no daily cap, and 190+ countries are covered apart from a few where wholesale data is too expensive to give away.",
+  "content": "Airvoy trades tasks for data: register with a WhatsApp or SMS number and no card, pick a destination, then complete short in-app tasks, comparing two AI-generated images, two short clips or two voice readings and choosing the one that better matches the prompt, to unlock a data block. The free tier is capped at 512kbps, enough for maps, messaging, email, music and browsing but not HD video. The balance never expires, more tasks can be done at any time with no daily cap, and 190+ countries are covered apart from a few where wholesale data is too expensive to give away. Rechecked 1 December 2026: the official homepage announces that Airvoy shut down on 27 November 2026, so the task-for-data free tier is over.",
   "conditions": "A WhatsApp or SMS-capable number to register; one eSIM covers every supported country and can only be issued once; free data is capped at 512kbps and the task count varies by destination.",
   "steps": [
    "Install the Airvoy app (iOS / Android) and register with a WhatsApp or SMS number",
@@ -9278,7 +9278,7 @@
    "Install the eSIM with one tap in the app (it is issued only once, so do not delete it)",
    "Enable data roaming on arrival; earn more data as the balance runs down"
   ],
-  "risk": "The free tier is capped at 512kbps, so video stalls and hotspot or large files need a paid pack; the eSIM profile is issued only once and cannot be replaced; a few high-cost countries have no free tier, so check in the app; task volumes depend on outside data-labelling demand.",
+  "risk": "The service shut down on 27 November 2026; the app and the task-for-data offers no longer work. Kept for the archive.",
   "source": "Airvoy official site and FAQ (read 2026-11-27: tasks for data, 512kbps, no expiry, no daily cap, WhatsApp/SMS signup, no card, 190+ countries) plus the official note From ads to tasks (2026-08-13) and the Google Play listing"
  },
  "yoho-mobile-free-esim-asia": {
@@ -10500,5 +10500,50 @@
   ],
   "risk": "The trial covers only 39 Europe/Americas/ANZ destinations; mainland China and the rest of Asia are out; every request goes through reCAPTCHA and scripts or multiple accounts can trip IPLocate checks; the 24 hours start at activation on arrival, so installing early does not start the clock; allocation and terms can change at any time.",
   "source": "Orbister official try-out page (read 2026-12-01: name/surname/email/destination form, reCAPTCHA, app download, voucher by email, A) 500MB/1GB by destination, one day from activation; B) one trial per email or device; C) IPLocate limits) + official Free Trial terms (500MB or 1GB by destination, 24 hours from initiation at the destination, one per email, changeable at any time) + the site's Up to 1 GB free banner"
+ },
+ "opper-aleph-alpha-kolibri-1-1-free": {
+  "title": "[Global] Opper × Aleph Alpha: call Kolibri 1.1 free (100% off until 6 Dec)",
+  "highlight": "Kolibri 1.1 (75B-parameter MoE, 262K context, Apache 2.0) runs through the Opper gateway at $0 input and output, 100% off until 6 December 2026; signing up for an API key needs no card, but this premium model needs a card on file — billed at $0 during the offer.",
+  "regions": "[Global] Opper gateway (EU, Germany, zero data retention); OpenAI, Anthropic and Google SDKs work unchanged",
+  "value": "$0 in/out (list $0.41/$0.78 per 1M tokens)",
+  "content": "Aleph Alpha released Kolibri 1.1 on 23 November 2026 as the successor to Kolibri 1: Apache 2.0, 75 billion parameters in total with about 3.44 billion active per token, a native 262K context and up to 131K output, with low, medium and high reasoning effort plus tool calling. Opper serves it as alephalpha/kolibri-1.1 on a single EU (Germany) route with zero data retention and no training; on 1 December 2026 the model page shows $0 input and output (list $0.41/$0.78 per million tokens), i.e. 100% off until 6 December. Signing up for Opper needs no credit card for an API key, and free models work straight away in the playground and the API.",
+  "conditions": "An Opper account and API key; Kolibri 1.1 is a premium model, so a card must be added before calling it (pay-as-you-go, no minimum, and it is billed at $0 during the offer); the free window ends 6 December 2026; model id alephalpha/kolibri-1.1; text in, text out, no images, audio or files.",
+  "steps": [
+   "Sign up at opper.ai (an API key comes without a card)",
+   "Add a card in the console to unlock premium models",
+   "Point the OpenAI, Anthropic or Google SDK at https://api.opper.ai/v3/compat with model alephalpha/kolibri-1.1",
+   "Calls are billed at $0 until 6 December, then at list price"
+  ],
+  "risk": "The offer ends on 6 December 2026 and billing then switches to $0.41/$0.78 per million tokens, charged to the card on file — set a budget or remove the card before it expires. Adding a card is only a requirement for premium models, not a purchase. There is a single EU route, so latency and uptime depend on Opper's gateway."
+ },
+ "firmable-dev-250-credit": {
+  "title": "[Global] Firmable for developers: $250 in credits for launch-week accounts (1,000 credits)",
+  "highlight": "Developer accounts created during launch week get $250 of free credit — 1,000 lookups, since one company or person profile costs 1 credit ($0.25); accounts after launch week get $100, and every account also gets 40 credits ($10) on the 1st of each month, lapsing at month end.",
+  "regions": "[Global] Firmable API and MCP server; developer credits are a separate pool from the Firmable app seats",
+  "value": "$250 (1,000 credits)",
+  "content": "Firmable sells B2B company and contact data by usage through an API and MCP server: a company or person profile costs 1 credit ($0.25), repeat lookups and that person's contact details are then free; Tech Intelligence costs 1 credit per technology capped at 5 per company; Decisions charges 1 credit for 25 yes/no answers, or 2 with reasoning; searching companies and people is free. Developer accounts created during launch week get $250 (1,000 credits), accounts after it get $100, and 40 credits arrive on the 1st of each month (Sydney time), lapsing if unused.",
+  "conditions": "A new Firmable developer account is required (credits bundled with Firmable app seats never mix in); the $250 applies only to accounts created during launch week, $100 afterwards; credits are prepaid and each call draws on them; the monthly 40 credits do not roll over; 15 calls a second per key; prices in USD excluding tax.",
+  "steps": [
+   "Sign up for a developer account at developer.firmable.ai (launch week for the $250)",
+   "Create an API key in the console, or connect the MCP server to your agent",
+   "Call the companies, people or Decisions endpoints; each profile costs 1 credit",
+   "Watch remaining credits and the monthly 40-credit top-up on the billing page"
+  ],
+  "risk": "Launch week has no published end date, so it can close at any time (leaving $100); the $250 is spend, not cash, and does not convert; the monthly 40 credits expire; the data is a third-party B2B database, so contacts and job titles can be stale and matter for anything important."
+ },
+ "deluxhost-deals-vps-from-5eur": {
+  "title": "[NL/DE] DeluxHost Cyber Monday VPS deals: from €5 a year (1 vCore, 512MB, 10GB NVMe, unmetered)",
+  "highlight": "Yearly small boxes in Amsterdam and Germany: ALPHA/K/M at €5.00 a year, BETA and GAMMA at €5.50, DELTA (Ryzen 9 with DDR5) at €7.00 — 1 vCore, 512MB, 1Gbit/s unmetered on fair use; several tiers show Out of stock, so buy the ones in stock.",
+  "regions": "[NL/DE] Amsterdam (Nikhef, Qupra DC1) and Germany (iNTERWERK); 1Gbit/s unmetered on fair use",
+  "value": "€5 a year (about $5.4)",
+  "content": "DeluxHost lists its Cyber Monday deals on a separate page: ALPHA (Xeon E5) at €5.00 a year, Offer K and Offer M (10GB, DDR4/DDR5) at €5.00, BETA (Xeon Gold) and GAMMA (Xeon E5) at €5.50, and DELTA (Ryzen 9 7950X3D/9950X3D with DDR5) at €7.00, all at 1 vCore, 512MB RAM, 5–10GB NVMe or SSD and 1Gbit/s unmetered (some tiers 500Mbps). Locations are Amsterdam (Nikhef, Qupra DC1) and Germany (iNTERWERK) with always-on DDoS protection. Deal plans are fixed configurations with no add-ons.",
+  "conditions": "Deal plans are fixed and cannot take extra RAM, IPs or storage — choose a standard plan if you need to grow; priced per year in euros, tax may be added; stock is per tier and out-of-stock tiers cannot be ordered; unmetered traffic is subject to fair use.",
+  "steps": [
+   "Open deluxhost.net/deals and check which tiers are in stock",
+   "Pick a location (Amsterdam or Germany) and a tier",
+   "Pay for a year and receive the IP and root password by email",
+   "Read the fair use terms before running sustained full-bandwidth work"
+  ],
+  "risk": "The €5 tiers are 512MB with 5–10GB of disk, so panels or databases easily run out of memory; several cheap tiers show Out of stock with no restock date; deal plans cannot be upgraded, so growing means buying again; location and upstream changes affect routing, so start with a single year."
  }
 }

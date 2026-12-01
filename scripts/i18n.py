@@ -567,21 +567,15 @@ CAT_SECTIONS: dict[str, list[dict[str, object]]] = {
             ),
         },
         {
-            "key": "destinations",
-            "h2": ("按目的地挑卡：美国 / 日本 / 欧洲 / 东南亚", "Pick by destination"),
-            "lead": (
-                "卡片上的「适用地区」就是这张卡的官方覆盖清单；跨区使用会回落漫游网络、限速或加价。",
-                "The coverage listed on each card is what the operator officially supports; using it outside that "
-                "list falls back to roaming, throttles or costs more.",
-            ),
-        },
-        {
             "key": "china",
             "h2": ("中国大陆可用的 eSIM", "eSIM plans usable in mainland China"),
             "lead": (
-                "明确覆盖中国大陆的方案，与只能境外使用、或需中国区账号注册的方案分开列；港澳台与内地漫游差别较大。",
-                "Plans that explicitly cover mainland China, kept apart from overseas-only plans and China-region "
-                "accounts; Hong Kong, Macau and Taiwan behave differently from the mainland.",
+                "明确覆盖中国大陆的方案（含需要充值、邀请或交易量才拿到的），与只能境外使用、或需中国区账号注册的方案分开列；"
+                "免费档不重复列在这里，都在上面「免费试用流量」一节，卡片带绿色「大陆可用」印章。港澳台与内地漫游差别较大。",
+                "Plans that explicitly cover mainland China (including ones needing a top-up, invite or volume), kept "
+                "apart from overseas-only plans and China-region accounts. Free ones are not repeated here — they sit in "
+                "the free-trial section above and carry the green mainland-China seal. Hong Kong, Macau and Taiwan behave "
+                "differently from the mainland.",
             ),
         },
         {
@@ -591,6 +585,15 @@ CAT_SECTIONS: dict[str, list[dict[str, object]]] = {
                 "把 eSIM 写进实体 eUICC 卡插到普通卡槽的方案，含「可写入 / 会被拒 / 需 EID 白名单」的实测结论。",
                 "Writing an eSIM profile into a physical eUICC card, with hands-on results: works, blocked, or "
                 "needs an EID whitelist.",
+            ),
+        },
+        {
+            "key": "destinations",
+            "h2": ("按目的地挑卡：美国 / 日本 / 欧洲 / 东南亚", "Pick by destination"),
+            "lead": (
+                "卡片上的「适用地区」就是这张卡的官方覆盖清单；跨区使用会回落漫游网络、限速或加价。",
+                "The coverage listed on each card is what the operator officially supports; using it outside that "
+                "list falls back to roaming, throttles or costs more.",
             ),
         },
         {

@@ -3239,10 +3239,10 @@ def cn_badge(deal: dict, is_en: bool) -> str:
         return ""
     tip = "Data works in mainland China" if is_en else "含中国大陆数据覆盖"
     if is_en:
-        inner = "<span>CN</span><span>OK</span>"
+        inner = '<span class="cn-e"><span>CN</span><span>OK</span></span>'
         cls = "cn-pill cn-pill-en"
     else:
-        inner = "大陆可用"
+        inner = '<span class="cn-q"><span>大</span><span>陆</span><span>可</span><span>用</span></span>'
         cls = "cn-pill"
     return f'<span class="{cls}" title="{e(tip)}">{inner}</span>'
 
@@ -3625,6 +3625,57 @@ def vowifi_fact(deal: dict, is_en: bool) -> str:
     return text
 
 
+# 分类页小节跳转胶囊的短标签（2026-12-01 Jun 定稿，照 ChatGPT 参考图）：
+# 正文 H2 仍是完整长标题（SEO 用），这里只是 2–4 字的导航标签。
+CAT_SECT_SHORT: dict[str, dict[str, tuple[str, str]]] = {
+    "ai": {
+        "free": ("免费额度", "Free credits"),
+        "student": ("学生优惠", "Students"),
+        "coding": ("编程工具", "Coding"),
+        "ending": ("近期截止", "Ending soon"),
+        "deposit": ("需要充值", "Top-ups"),
+        "more": ("更多", "More"),
+    },
+    "esim": {
+        "free": ("免费流量", "Free data"),
+        "china": ("大陆可用", "CN usable"),
+        "euicc": ("写卡兼容", "eUICC"),
+        "destinations": ("目的地", "Regions"),
+        "deposit": ("首单充值", "Top-ups"),
+        "more": ("更多", "More"),
+    },
+    "bank": {
+        "free": ("免费账户", "Free"),
+        "signup": ("开户奖励", "Sign-up"),
+        "ucard": ("虚拟卡", "Virtual cards"),
+        "remit": ("跨境汇款", "Remittance"),
+        "ending": ("近期截止", "Ending soon"),
+        "more": ("更多", "More"),
+    },
+    "cloud": {
+        "always": ("免费实例", "Always free"),
+        "credits": ("体验金", "Trial credits"),
+        "hosting": ("VPS", "VPS"),
+        "domain": ("基础设施", "Domains/CDN"),
+        "ending": ("近期截止", "Ending soon"),
+        "more": ("更多", "More"),
+    },
+    "crypto": {
+        "exchange": ("新人奖励", "Exchange"),
+        "airdrop": ("空投任务", "Airdrops"),
+        "trading": ("交易活动", "Trading"),
+        "ending": ("近期截止", "Ending soon"),
+        "more": ("更多", "More"),
+    },
+    "software": {
+        "student": ("学生计划", "Students"),
+        "developer": ("开发者礼包", "Dev packs"),
+        "subscription": ("订阅折扣", "Discounts"),
+        "free": ("免费软件", "Freeware"),
+        "more": ("更多", "More"),
+    },
+}
+
 SECT_KEYWORDS: dict[str, tuple[str, ...]] = {
     # 关键词一律小写比；命中任一即算该小节。结构化的判定（free / ending / euicc）在 sect_match 里。
     "student": ("学生", "校园", "学籍", "在读", "教师", "老师", "student", "school", "campus",
@@ -3660,14 +3711,33 @@ def _deal_text(deal: dict) -> str:
 
 
 def sect_match(key: str, deal: dict, today) -> bool:
-    """分类页 H2 小节归类。结构化字段优先（真的免费 / 将近截止 / eUICC 兼容），其余看关键词。"""
+    """分类页 H2 小节归类。结构化字段优先，关键词只做兜底。
+
+    2026-12-01 修正（Jun 指出分类混乱）：
+      free    —— 真正免费 + 免费试用（原来只认前者，NuCel 这类被漏在别的节）
+      china   —— 只认 cn_usable is True，不再拿「大陆」做子串匹配
+                 （原来缅甸 ATOM「不支持大陆漫游」被误收进来，而
+                  ctexcel 大湾区这种真·中国大陆可用的反倒被 deposit 吞掉）
+      euicc   —— euicc_compat 结构化字段
+      destinations —— 只在 title + regions 里找目的地词，不看 content/conditions
+      deposit —— 结构化的充值/邀请/交易量代价 + 首单折扣关键词
+    """
     if key == "free":
-        return deal.get("cost") == "真正免费"
+        return deal.get("cost") in ("真正免费", "免费试用")
     if key == "ending":
         end = parse_date(deal.get("end", ""))
         return bool(end) and 0 <= (end - today).days <= 30
+    if key == "china":
+        return deal.get("cn_usable") is True
     if key == "euicc":
         return deal.get("euicc_compat") in ("works", "partial", "blocked", "whitelist")
+    if key == "destinations":
+        words = SECT_KEYWORDS.get("destinations") or ()
+        text = (str(deal.get("title") or "") + " " + str(deal.get("regions") or "")).lower()
+        return any(w in text for w in words)
+    if key == "deposit":
+        if deal.get("cost") in ("需要充值", "需要邀请条件", "需要交易量"):
+            return True
     words = SECT_KEYWORDS.get(key)
     if not words:
         return False
@@ -3735,6 +3805,12 @@ def render_category_page(
     seo_title = meta["title"][pick]
     lead = meta["lead"][pick]
     desc = meta["desc"][pick]
+    # 面包屑的当前页用「短分类名」，避免和下面一模一样的 H1 长尾标题重复
+    # （2026-12-01 Jun 指出）；H1 本身保持长尾不动。英文页走 CAT_EN 的短名。
+    cat_short = (
+        CAT_EN.get(slug, (CAT_META[slug]["label"], ""))[0] if is_en
+        else CAT_META[slug]["label"]
+    )
 
     site_name = "Deal Hunter" if is_en else "羊毛情报局"
     home = "/en/" if is_en else "/"
@@ -3761,14 +3837,34 @@ def render_category_page(
     # 原来的 ul.cat-list。卡片标记与样式一字未改（还是 a.cat-card），只是多了上层锚点，
     # 「学生免费」「免绑卡」「永久免费实例」「黑五主机」这类长尾词在页面上终于有了标题落点。
     sections_html = []
-    for sec, sec_deals in (split_cat_sections(slug, cat_deals, today) if cat_deals else []):
+    jump_html = ""
+    sec_pairs = list(split_cat_sections(slug, cat_deals, today) if cat_deals else [])
+    for sec, sec_deals in sec_pairs:
         sec_rows = "".join(cat_row(d, en_map.get(d["id"], {}), lang, today) for d in sec_deals)
+        key = str(sec["key"])
         sections_html.append(
-            '<section class="cat-sec">'
+            f'<section class="cat-sec" id="sec-{e(key)}">'
             f'<h2 class="cat-h2">{e(sec["h2"][pick])}'
             f'<span class="cat-h2-n">{len(sec_deals)}</span></h2>'
             f'<p class="cat-h2-lead">{e(sec["lead"][pick])}</p>'
             f'<ul class="cat-list">{sec_rows}</ul></section>'
+        )
+    # 小节快捷跳转条：分类页有 ≥2 个 H2 小节时才出现（手机 138 条一屏滑不动）。
+    # 只做锚点跳转，不改变条目归属；计数来自同一份 split 结果，和 H2 上的数字一致。
+    if len(sec_pairs) >= 2:
+        short_map = CAT_SECT_SHORT.get(slug, {})
+        jump_lis = ""
+        for idx, (sec, sec_deals) in enumerate(sec_pairs):
+            skey = str(sec["key"])
+            lbl = (short_map.get(skey) or (sec["h2"][0], sec["h2"][1]))[1 if is_en else 0]
+            cls = "cat-jump-a is-on" if idx == 0 else "cat-jump-a"
+            jump_lis += (
+                f'<li><a class="{cls}" href="#sec-{e(skey)}" data-sec="sec-{e(skey)}">'
+                f'<span>{e(lbl)}</span><b>{len(sec_deals)}</b></a></li>'
+            )
+        jump_html = (
+            f'<nav class="cat-jump" aria-label="{e("快速跳转" if not is_en else "Jump to section")}">'
+            f'<ul>{jump_lis}</ul></nav>'
         )
     if not sections_html:
         sections_html.append(f'<ul class="cat-list">{rows}</ul>')
@@ -3971,7 +4067,7 @@ def render_category_page(
     <nav class="dp-crumbs" {al(*U['dp_crumb_aria'])}>
       <a href="{home}">{ui('dp_crumb_home')}</a>
       <span class="dp-sep" aria-hidden="true">/</span>
-      <span class="dp-cur">{e(h1)}</span>
+      <span class="dp-cur">{e(cat_short)}</span>
     </nav>
 
     <header class="cat-head">
@@ -3979,12 +4075,14 @@ def render_category_page(
       <p class="cat-meta"><span class="cat-count">{ui('cat_count', n=len(cat_deals))}</span>
         <span class="cat-dot" aria-hidden="true">·</span>
         <span class="cat-sortnote">{ui('cat_sort_note')}</span></p>
-      <p class="cat-lead">{e(lead)}</p>
     </header>
 
+    {jump_html}
     {''.join(sections_html)}
 
     {archive_line}
+
+    <p class="cat-lead cat-lead-foot">{e(lead)}</p>
 
     {faq_html}
 

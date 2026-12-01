@@ -1769,3 +1769,50 @@
   openFromHash();
   syncNav();
 })();
+
+/* 分类页小节快捷跳转条（2026-12-01）：点胶囊是原生锚点跳转（#sec-*），
+   这里只负责把「当前所在小节」同步成深色胶囊，并把它横滑进可视范围。
+   用 IntersectionObserver + scroll 兜底：滚到哪一节亮哪一节。 */
+(function () {
+  var bar = document.querySelector(".cat-jump");
+  if (!bar) return;
+  var links = [].slice.call(bar.querySelectorAll(".cat-jump-a"));
+  if (!links.length) return;
+  var secs = links.map(function (a) {
+    var id = a.getAttribute("data-sec") || "";
+    return document.getElementById(id);
+  });
+  var current = -1;
+
+  function mark(i) {
+    if (i === current) return;
+    current = i;
+    links.forEach(function (a, j) { a.classList.toggle("is-on", j === i); });
+    var a = links[i];
+    if (!a) return;
+    var ul = bar.querySelector("ul");
+    if (!ul) return;
+    var left = a.offsetLeft, right = left + a.offsetWidth;
+    if (left < ul.scrollLeft + 4) ul.scrollLeft = Math.max(0, left - 8);
+    else if (right > ul.scrollLeft + ul.clientWidth - 4) ul.scrollLeft = right - ul.clientWidth + 8;
+  }
+
+  function sync() {
+    var barBottom = bar.getBoundingClientRect().bottom;
+    var best = 0;
+    for (var i = 0; i < secs.length; i++) {
+      var s = secs[i];
+      if (!s) continue;
+      if (s.getBoundingClientRect().top - barBottom <= 12) best = i;
+      else break;
+    }
+    mark(best);
+  }
+
+  links.forEach(function (a, i) {
+    a.addEventListener("click", function () { mark(i); sync(); });
+  });
+  window.addEventListener("scroll", sync, { passive: true });
+  window.addEventListener("resize", sync);
+  sync();
+})();
