@@ -1,20 +1,20 @@
 {
-  "last_updated": "2026-12-01T10:23:21+08:00",
-  "last_updated_human": "2026-12-01 10:23",
+  "last_updated": "2026-12-01T13:03:49+08:00",
+  "last_updated_human": "2026-12-01 13:03",
   "timezone": "Asia/Shanghai",
   "counts": {
-    "total": 637,
-    "active": 527,
+    "total": 640,
+    "active": 529,
     "expiring_soon": 40,
-    "closing_30d": 105,
-    "expired": 110
+    "closing_30d": 106,
+    "expired": 111
   },
   "categories": {
-    "ai": 144,
+    "ai": 146,
     "crypto": 16,
     "bank": 101,
-    "cloud": 82,
-    "esim": 138,
+    "cloud": 83,
+    "esim": 137,
     "software": 46
   },
   "archive_retention_days": "permanent",

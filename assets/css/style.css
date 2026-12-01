@@ -1021,7 +1021,7 @@ main{ padding-bottom: 0; }
   background: var(--amber-soft);
   border: 1px solid var(--amber-line);
 }
-.module-badge svg{ width: 16px; height: 16px; display: block; }
+.module-badge svg{ width: 16px; height: 16px; display: block; color: var(--caramel); }
 .module h2{
   margin: 0;
   font-size: 18px;
@@ -2463,7 +2463,9 @@ html.cf-open, html.cf-open body{ overflow: hidden; }
 }
 .rail a:hover{ color: var(--ink); background: rgba(28,25,23,.045); }
 /* 当前所在分区：Cloudflare 橙实心胶囊 + 白图标白文字（2026-12-01 Jun 定稿：全站锚点
-   当前项统一用 #F38020，和分类页吸顶胶囊同一个橙）。 */
+   当前项统一用 #F38020，和分类页吸顶胶囊同一个橙）。
+   图标本身是焦糖双色线稿（currentColor），当前项整枚转奶白，不需要第二套图。 */
+.rail a svg{ color: var(--caramel); }
 .rail a.active{
   color: #FFFFFF;
   font-weight: 600;
@@ -2471,20 +2473,11 @@ html.cf-open, html.cf-open body{ overflow: hidden; }
   box-shadow: 0 8px 18px -10px rgba(243,128,32,.75), inset 0 1px 0 rgba(255,255,255,.26);
 }
 .rail a.active svg{ color: #FFFFFF; }
-/* 「发现」一格：Google Trends 风格四色上升折线箭头（三段折线 + 实心箭头，
-   颜色由 symbol 内部读取 --tr-1…--tr-4）。未选中时是整条滑轨里唯一的多彩图标；
-   选中态（上面那层实心薄荷绿）整枚切成纯白，绿底上依然锐利，缩小到 16px 也不糊。 */
-.rail a[data-target="hot"]{ --tr-1: #4285F4; --tr-2: #EA4335; --tr-3: #FBBC05; --tr-4: #34A853; }
-.rail a[data-target="hot"].active{ --tr-1: #FFFFFF; --tr-2: #FFFFFF; --tr-3: #FFFFFF; --tr-4: #FFFFFF; }
+/* 「发现」一格：折线箭头比其它图标大 1–2px，形状才分得开 */
 /* 折线箭头比其它图标大 1–2px，四段颜色才分得开 */
 .rail a[data-target="hot"] svg{ width: 17px; height: 17px; }
-/* 「AI」一格：蓝芯芯片图标；未选中是 #3292FF，选中态（薄荷绿实心胶囊）切成纯白 */
-.rail a[data-target="ai"]{ --ai-ic: #3292FF; }
-.rail a[data-target="ai"].active{ --ai-ic: #FFFFFF; }
-/* 「币」一格：比特币徽标（橙圆 + 白 ₿）；选中态（橙实心胶囊）
-   换成白圆 + 橙色 ₿，橙底上依然清楚可读 */
-.rail a[data-target="crypto"]{ --btc-bg: #F7931A; --btc-fg: #FFFFFF; }
-.rail a[data-target="crypto"].active{ --btc-bg: #FFFFFF; --btc-fg: #F38020; }
+/* 「AI」一格：芯片图标与其它格同一套焦糖线稿；选中态整枚转白 */
+/* 「币」一格：金币 + ₿ 同一套线稿；选中态整枚转白 */
 /* 比特币徽标比其它图标大 1px：橙圆里的 ₿ 在 14–15px 下才看得清竖笔 */
 .rail a[data-target="crypto"] svg{ width: 16px; height: 16px; }
 /* 滑轨容器本身也不做过渡 */
@@ -3211,12 +3204,14 @@ footer{
     flex-direction: column;
     overflow: hidden;
   }
-  .sheet-top{ margin-bottom: 4px; flex: 0 0 auto; }
+  .sheet-top{ margin-bottom: 5px; flex: 0 0 auto; }
   .sheet-top h2{ font-size: 12.5px; }
   .sheet-close{ width: 26px; height: 26px; font-size: 14px; border-radius: 7px; }
   .input-wrap{ flex: 0 0 auto; }
   .input-wrap svg{ left: 10px; width: 13px; height: 13px; }
-  #q{ height: 34px; font-size: 13px; padding: 0 10px 0 29px; border-radius: 10px; }
+  /* 14px（与上方 12.5px 标题、下方 11px 胶囊同一视觉梯度），placeholder 也换成短句，
+     整句能完整显示不被截断（Jun 135934「内部比例不和谐」）。 */
+  #q{ height: 34px; font-size: 14px; padding: 0 10px 0 30px; border-radius: 10px; }
   /* 只让筛选区滚：标题栏 / 输入框 / 底部操作栏都不参与滚动 */
   .sheet-filters{
     flex: 1 1 auto;
@@ -3226,17 +3221,19 @@ footer{
     overscroll-behavior: contain;
     padding: 0 2px 2px 0;
   }
-  /* 手机上再收紧一档：5 组各占 1 行（标签 + 一排胶囊 + 刻度尺） */
-  .filter-row{ gap: 7px; margin-top: 4px; }
-  .filter-row:first-child{ margin-top: 2px; }
+  /* 5 组筛选平均铺满中间区域：行距 6px、首行距输入框 7px，底部不再留一大块死白 */
+  .filter-row{ gap: 6px; margin-top: 6px; }
+  .filter-row:first-child{ margin-top: 7px; }
   .filter-label{ font-size: 9px; letter-spacing: .1em; }
-  .chips{ gap: 4px; }
-  .chip{ flex: 0 0 auto; font-size: 11px; padding: 2px 8px; }
+  .chips{ gap: 3px; }
+  /* 行内 7 枚胶囊（全部 | AI | 币 | 银行卡 | 云 | eSIM | 软件）在 360 屏上也一行放得下：
+     左右内边距 2px 6px、10.8px 字，最后一枚不贴弹窗右缘 */
+  .chip{ flex: 0 0 auto; font-size: 10.8px; padding: 2px 6px; }
   .chip .ic3d{ width: 11px; height: 11px; vertical-align: -2px; margin-right: 3px; }
   .sheet-foot{
     flex: 0 0 auto;
     margin-top: 0;
-    padding: 6px 0 8px;
+    padding: 6px 0 7px;
     gap: 8px;
     background: var(--paper);
     box-shadow: 0 -6px 12px -8px rgba(60,40,10,.16);
@@ -3344,6 +3341,34 @@ footer{
    Gmail 写信式的极简结构：左上「返回」即关闭，右上「TG 交流群 + 纸飞机发送」，
    正文是横线分行的「左标签 / 右输入」，没有边框盒子，也没有任何第三方水印。
    暖米白卡片底，浅暖灰 1px 分割线，薄荷绿只留给发送按钮。 */
+
+/* 两个弹层共用同一套入场动画（2026-12-01 Jun #28022：搜索弹窗与投稿表单的上弹动画不同）。
+   以前两边都没有显式入场动画，但搜索弹窗打开后会补一次 max-height、又单独写了过渡曲线，
+   实际观感就是「一张弹、一张不弹」。现在两边都显式用同一组 keyframes、同一时长、同一缓动、
+   同一遮罩淡入；关闭两边都不做退场（原生 <dialog>.close() 本就是瞬时，保持一致）。 */
+@keyframes sheetIn{
+  from{ opacity: 0; transform: translateY(14px) scale(.985); }
+  to  { opacity: 1; transform: none; }
+}
+@keyframes backdropIn{ from{ opacity: 0; } to{ opacity: 1; } }
+/* 手机端投稿弹窗用 translateY(-50%) 垂直居中，入场帧必须保留它，否则会闪到偏下/偏上 */
+@keyframes sheetInMobile{
+  from{ opacity: 0; transform: translateY(-50%) translateY(14px) scale(.985); }
+  to  { opacity: 1; transform: translateY(-50%); }
+}
+.modal.on .sheet{ animation: sheetIn .24s cubic-bezier(.22,1,.36,1) both; }
+.modal.on .modal-bg{ animation: backdropIn .24s ease-out both; }
+.submit-dialog[open]{ animation: sheetIn .24s cubic-bezier(.22,1,.36,1) both; }
+.submit-dialog[open]::backdrop{ animation: backdropIn .24s ease-out both; }
+@media (max-width: 768px){
+  .submit-dialog[open]{ animation: sheetInMobile .24s cubic-bezier(.22,1,.36,1) both; }
+}
+@media (prefers-reduced-motion: reduce){
+  .modal.on .sheet,
+  .modal.on .modal-bg,
+  .submit-dialog[open],
+  .submit-dialog[open]::backdrop{ animation: none; }
+}
 
 .submit-dialog{
   position: fixed;
@@ -3674,10 +3699,12 @@ display:block 会盖掉 hidden 属性，所以下面这条 [hidden] 必须留着
    键盘收起或进入提交成功页就移除，平滑回正。 */
 @media (max-width: 680px){
   /* iOS Safari 对 font-size < 16px 的输入框一聚焦就整页放大，关掉弹窗也不会缩回去。
-     手机断点下把所有可聚焦的文字控件提到 16px；不用 maximum-scale=1（那禁掉用户缩放，反而有障碍）。 */
-  #q,
+     手机断点下把可聚焦的文字控件提到 16px；不用 maximum-scale=1（那禁掉用户缩放，反而有障碍）。
+     搜索框例外：Jun 2026-12-01 135934 指出它比下方 11px 胶囊大太多、placeholder 被截断，
+     按指令降到 14px（与 12.5px 标题一体），placeholder 同时改短句。 */
   .sd-input,
   .sd-textarea{ font-size: 16px; }
+  #q{ font-size: 14px; }
   /* 手机端用 top + transform 做定位，两者都能过渡：
      平时 top:50% + translateY(-50%) 垂直居中，键盘弹起时 top:12px + 归零，
      居中 ↔ 贴顶之间平滑滑动（而不是 margin:auto 那种无法动画的硬跳）。 */
@@ -3798,7 +3825,7 @@ display:block 会盖掉 hidden 属性，所以下面这条 [hidden] 必须留着
   font-size: 10.5px; font-weight: 600; line-height: 1.45;
 }
 .dp-badges .dtag.cat{ color: #6E6259; background: #F6F1E8; border-color: #E7E2D8; }
-.dp-cat-i{ width: 11px; height: 11px; }
+.dp-cat-i{ width: 11px; height: 11px; color: var(--caramel); }
 .dp-st{
   display: inline-block; padding: 2px 8px; border-radius: 999px;
   border: 1px solid transparent; font-size: 10.5px; font-weight: 700;
@@ -4041,7 +4068,7 @@ display:block 会盖掉 hidden 属性，所以下面这条 [hidden] 必须留着
   font-size: 21px; line-height: 1.3; font-weight: 750; letter-spacing: -.01em;
   overflow-wrap: anywhere;
 }
-.cat-h1-i{ display: grid; place-items: center; flex: none; width: 26px; height: 26px; color: var(--ink-3); }
+.cat-h1-i{ display: grid; place-items: center; flex: none; width: 26px; height: 26px; color: var(--caramel); }
 .cat-h1-i .i{ width: 24px; height: 24px; }
 .cat-meta{
   display: flex; align-items: center; flex-wrap: wrap; gap: 5px;
@@ -4158,7 +4185,8 @@ display:block 会盖掉 hidden 属性，所以下面这条 [hidden] 必须留着
 .cat-jump-a:focus-visible{ outline: 2px solid #F38020; outline-offset: 2px; }
 @media (hover:hover){ .cat-jump-a:hover:not(.is-on){ background: #FBF8F2; border-color: #DED5C6; color: var(--ink); } }
 /* 横滑溢出时才出现的 ••• 小胶囊：暖奶油底 + 焦糖字，压在右端渐隐上；
-   点一下往右翻一屏，到末尾再点回到开头（隐藏由 assets/js/jump.js 控制） */
+   点一下往右翻一屏。滑到最右（或本来就不溢出）就整个隐藏——右边已经没有东西了，
+   不再兼任「回到开头」按钮（Jun 135933）。隐藏 / 显示由 assets/js/jump.js 控制。 */
 .cat-jump-more{
   flex: none; display: inline-flex; align-items: center; justify-content: center;
   height: 26px; min-width: 26px; padding: 0 5px; margin: 0;
@@ -4239,7 +4267,7 @@ display:block 会盖掉 hidden 属性，所以下面这条 [hidden] 必须留着
   color: var(--ink-2); font-size: 12px;
 }
 .cat-chip:hover{ border-color: #FCD9B6; color: var(--ink); }
-.cat-chip-i{ width: 12px; height: 12px; flex: none; }
+.cat-chip-i{ width: 12px; height: 12px; flex: none; color: var(--caramel); }
 .cat-chip span{ overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 .cat-home{
   display: inline-flex; align-items: center; gap: 4px; margin-top: 10px;

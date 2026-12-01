@@ -82,21 +82,30 @@
   }
 
   function syncFade() {
-    var over = contentWidth() > bar.clientWidth + 0.5;
-    var max = ul.scrollWidth - ul.clientWidth;
-    var atEnd = !over || ul.scrollLeft >= max - 2;
-    var atStart = ul.scrollLeft <= 2;
+    /* 溢出判定用「胶囊内容总宽 vs 条的整宽」：不能拿 ul 的 scrollWidth 比，
+       因为按钮一出现就把 ul 挤窄，会自己把自己判成溢出（永远回不去）。 */
+    var contentW = contentWidth();
+    var over = contentW > bar.clientWidth + 0.5;
+    /* 是否已经滑到最右：用「内容总宽 − 已滑距离 − 可见宽」算剩余，留 6px 容差
+       （安卓小数 DPR 下 scrollLeft / clientWidth 都是小数，取整会差 1–2px）。 */
+    var gapRight = contentW - (ul.scrollLeft + ul.clientWidth);
+    var atEnd = !over || gapRight <= 6;
+    var atStart = !over || ul.scrollLeft <= 2;
     bar.classList.toggle("is-scroll", over);
     bar.classList.toggle("at-end", atEnd);
     bar.classList.toggle("at-start", atStart);
     if (more) {
-      more.hidden = !over;
-      more.setAttribute(
-        "aria-label",
-        atEnd
-          ? (document.documentElement.lang === "en" ? "Back to first section" : "回到第一个小节")
-          : (document.documentElement.lang === "en" ? "More sections" : "向右看更多小节")
-      );
+      /* 滑到最右就把 ••• 整个收掉（Jun 135933：滑到最右后胶囊已全部露出，不该再留一个
+         「回到开头」按钮），同时 CSS 的 .at-end 把右端渐隐一起关掉，
+         最后一枚胶囊贴着条的右缘、后面的空隙归零。 */
+      var show = over && !atEnd;
+      if (more.hidden !== !show) more.hidden = !show;
+      if (show) {
+        more.setAttribute(
+          "aria-label",
+          document.documentElement.lang === "en" ? "More sections" : "向右看更多小节"
+        );
+      }
     }
   }
 
@@ -110,10 +119,10 @@
 
   if (more) {
     more.addEventListener("click", function () {
-      var max = ul.scrollWidth - ul.clientWidth;
-      var to = ul.scrollLeft >= max - 2 ? 0 : Math.min(max, ul.scrollLeft + Math.max(88, ul.clientWidth * 0.82));
-      if (ul.scrollTo) ul.scrollTo({ left: to, behavior: "smooth" });
-      else ul.scrollLeft = to;
+      /* 只往右翻一屏；到最后它自己就隐藏了（不再兼任「回到开头」） */
+      var left = ul.scrollLeft + Math.max(88, ul.clientWidth * 0.82);
+      if (ul.scrollTo) ul.scrollTo({ left: left, behavior: "smooth" });
+      else ul.scrollLeft = left;
       window.setTimeout(syncFade, 320);
     });
   }

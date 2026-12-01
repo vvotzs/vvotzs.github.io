@@ -244,88 +244,80 @@ VECTOR_GRADS = (
 )
 
 # ---------------------------------------------------------------- svg sprite
-# (viewBox 边长, 内部图形, stroke-width)。所有图标统一 currentColor 描边，
-# 有颜色的部位直接在图形上写 fill，跟以前逐处内联的效果一致。
+# (viewBox 边长, 内部图形, stroke-width)。
+#
+# 2026-12-01 晚（Jun #28000「首页导航条锚点徽标适应整体风格重绘」）：滑轨 / 分类徽标这一套
+# 重画成统一的 **焦糖双色描边图标**——全部用 currentColor 描边 + `fill-opacity` 做淡面，
+# 颜色由容器给（.rail a svg → #9A4A10 焦糖；当前项整枚转奶白），所以同一枚图标
+# 在暖奶油底上是焦糖线稿、在 #F38020 实心胶囊里自动变成白线稿，不需要第二套图。
+# 不再有霓虹蓝芯片 / 四色折线 / 薄荷银行卡 / 淡蓝云 / 紫色宫格这些冷色或彩虹填充。
 _SYMBOLS: dict[str, tuple[int, str, float]] = {
     # 新收录：暖色火苗
-    "today": (24, '<path d="M12 2.9c2.9 3.1 4.6 5.7 4.6 8.5a4.6 4.6 0 1 1-9.2 0c0-2.8 1.7-5.4 4.6-8.5Z" fill="#FDBA74"/>'
-                  '<path d="M12 9.4c1.3 1.5 2 2.7 2 4a2 2 0 1 1-4 0c0-1.3.7-2.5 2-4Z" fill="#FEF3C7"/>', 1.9),
-    # 发现（滑轨唯一的热榜入口）：Google Trends 风格的四色上升折线箭头——
-    # 蓝 #4285F4 上升段 → 红 #EA4335 下折段 → 黄 #FBBC05 上升段 → 绿 #34A853 实心箭头。
-    # 三段折线各 3.6 的粗描边、圆头圆角，17px 下每段仍是清楚的色块；颜色全走
-    # --tr-1 … --tr-4 四个变量，选中态（薄荷绿实心底）整枚切成纯白，对比拉满。
-    "trends": (24, '<path d="M3.3 18.4 7.7 14.0" stroke="var(--tr-1,#4285F4)" stroke-width="3.6"/>'
-                   '<path d="M7.7 14.0 11.0 17.3" stroke="var(--tr-2,#EA4335)" stroke-width="3.6"/>'
-                   '<path d="M11.0 17.3 17.4 10.9" stroke="var(--tr-3,#FBBC05)" stroke-width="3.6"/>'
-                   '<path d="M22.0 6.5 20.58 12.16 16.34 7.92Z" fill="var(--tr-4,#34A853)" stroke="none"/>',
-             1.9),
+    "today": (24, '<path d="M12 2.9c2.9 3.1 4.6 5.7 4.6 8.5a4.6 4.6 0 1 1-9.2 0c0-2.8 1.7-5.4 4.6-8.5Z" fill="currentColor" fill-opacity=".26"/>'
+                  '<path d="M12 9.4c1.3 1.5 2 2.7 2 4a2 2 0 1 1-4 0c0-1.3.7-2.5 2-4Z" fill="currentColor" fill-opacity=".5" stroke="none"/>', 1.9),
+    # 发现（滑轨热榜入口）：一直向上跑的折线 + 上箭头，线下带一层淡焦糖面（趋势感）
+    "trends": (24, '<path d="M3.5 17.4 8.6 11.9l3.2 3.05 5.6-6.1 1.9 1.9v6.65H3.5Z"'
+                   ' fill="currentColor" fill-opacity=".16" stroke="none"/>'
+                   '<path d="M3.5 17.4 8.6 11.9l3.2 3.05 5.6-6.1" stroke-width="2.05"/>'
+                   '<path d="M13.6 8.6h5.4v5.4" stroke-width="2.05"/>', 1.9),
     # 榜单：奖杯
-    "rank": (24, '<path d="M7.6 3.5h8.8v4.9a4.4 4.4 0 0 1-8.8 0V3.5Z" fill="#FCD34D"/>'
+    "rank": (24, '<path d="M7.6 3.5h8.8v4.9a4.4 4.4 0 0 1-8.8 0V3.5Z" fill="currentColor" fill-opacity=".3"/>'
                  '<path d="M7.6 5.1H5.1a2.6 2.6 0 0 0 2.6 4.6"/>'
                  '<path d="M16.4 5.1h2.5a2.6 2.6 0 0 1-2.6 4.6"/>'
-                 '<path d="M12 12.8v2.4"/><path d="M9.2 15.2h5.6v3.3H9.2z" fill="#FED7AA"/>'
+                 '<path d="M12 12.8v2.4"/><path d="M9.2 15.2h5.6v3.3H9.2z" fill="currentColor" fill-opacity=".2"/>'
                  '<path d="M7.8 18.5h8.4"/>', 1.9),
-    # AI：AI 芯片（Jun 的原始 SVG，viewBox 512）：方芯 + 四则引脚 + 芯内「A」「I」。
-    # 默认 #3292FF，滑轨该格选中（薄荷绿实心胶囊）时由 CSS 把 --ai-ic 换成纯白。
-    "ai": (512, '<path d="M384,128L384,384L128,384L128,128L384,128ZM235.75,192L210.82,192L163.48,320L185.98,320'
-                 'L194.91,294.98L251.58,294.98L260.32,320L284.17,320L235.75,192ZM324.09,192L301.69,192L301.69,320'
-                 'L324.09,320L324.09,192ZM223.09,213.48L245.41,277.33L201.14,277.33L223.09,213.48ZM405.33,320L448,320'
-                 'L448,362.67L405.33,362.67L405.33,320ZM149.33,405.33L192,405.33L192,448L149.33,448L149.33,405.33'
-                 'ZM234.67,405.33L277.33,405.33L277.33,448L234.67,448L234.67,405.33ZM149.33,64L192,64L192,106.67'
-                 'L149.33,106.67L149.33,64ZM320,405.33L362.67,405.33L362.67,448L320,448L320,405.33ZM234.67,64L277.33,64'
-                 'L277.33,106.67L234.67,106.67L234.67,64ZM320,64L362.67,64L362.67,106.67L320,106.67L320,64'
-                 'ZM405.33,234.67L448,234.67L448,277.33L405.33,277.33L405.33,234.67ZM64,320L106.67,320L106.67,362.67'
-                 'L64,362.67L64,320ZM405.33,149.33L448,149.33L448,192L405.33,192L405.33,149.33ZM64,234.67L106.67,234.67'
-                 'L106.67,277.33L64,277.33L64,234.67ZM64,149.33L106.67,149.33L106.67,192L64,192L64,149.33Z"'
-                 ' fill="var(--ai-ic, #3292FF)" stroke="none"/>', 0),
-    # 币：经典比特币徽标——亮橙正圆 + 微向右倾的纯白 ₿（选中态由 CSS 换成白圆绿 ₿）
-    "crypto": (24, '<circle cx="12" cy="12" r="11" fill="var(--btc-bg, #F7931A)"/>'
-                   '<g transform="rotate(14 12 12)" fill="var(--btc-fg, #FFFFFF)">'
-                   '<rect x="9.15" y="4.4" width="2.2" height="15.2" rx="1.1"/>'
-                   '<path d="M10.9 5.5h2.9a3.1 3.1 0 0 1 0 6.2h-2.9v-1.9h2.8a1.2 1.2 0 0 0 0-2.4h-2.8z"/>'
-                   '<path d="M10.9 12.1h3.3a3.45 3.45 0 0 1 0 6.9h-3.3v-1.95h3.2a1.5 1.5 0 0 0 0-3h-3.2z"/>'
-                   '<rect x="9.45" y="2.4" width="1.55" height="3.9" rx=".77"/>'
-                   '<rect x="12.05" y="2.4" width="1.55" height="3.9" rx=".77"/>'
-                   '<rect x="9.45" y="17.7" width="1.55" height="3.9" rx=".77"/>'
-                   '<rect x="12.05" y="17.7" width="1.55" height="3.9" rx=".77"/>'
-                   '</g>', 0),
-    # 卡：银行卡（磁条 + 芯片）
-    "bank": (24, '<rect x="2.4" y="5.4" width="19.2" height="13.2" rx="3.2" fill="#BBF7D0"/>'
-                 '<path d="M2.4 9.2h19.2" stroke-width="2.4"/>'
-                 '<rect x="4.9" y="12.2" width="4.1" height="3.3" rx="1" fill="#FDE68A" stroke="none"/>'
-                 '<path d="M11.4 14.4h6.4"/>', 1.9),
-    # 云：云朵
-    "cloud": (24, '<path d="M7.4 17.9h9.2a3.5 3.5 0 0 0 .4-7A5.3 5.3 0 0 0 7 10.3a3.8 3.8 0 0 0 .4 7.6Z" fill="#BFDBFE"/>', 1.9),
-    # eSIM：SIM 卡（切角 + 信号弧）
-    "esim": (24, '<path d="M7.4 3.4h5.9l4.1 4.1v12.1a1.9 1.9 0 0 1-1.9 1.9H7.4a1.9 1.9 0 0 1-1.9-1.9V5.3a1.9 1.9 0 0 1 1.9-1.9Z" fill="#FED7AA"/>'
-                '<rect x="8.3" y="11.3" width="6.2" height="5.5" rx="1.2" fill="#FFFDF9" stroke="none"/>'
-                '<path d="M9.7 8.6a4.2 4.2 0 0 1 3.4 0"/>', 1.9),
+    # AI：方芯芯片——圆角方形芯片 + 四周引脚 + 芯内一个「A」（双色：芯面淡、内芯稍重）
+    "ai": (24, '<rect x="5.4" y="5.4" width="13.2" height="13.2" rx="3.6" fill="currentColor" fill-opacity=".16"/>'
+                '<rect x="9.1" y="9.1" width="5.8" height="5.8" rx="1.7" fill="currentColor" fill-opacity=".3" stroke="none"/>'
+                '<path d="M9.55 13.1 10.9 9.7h.75l1.35 3.4"/><path d="M10.1 12h2.3"/>'
+                '<path d="M9.2 2.7v2.7M12 2.7v2.7M14.8 2.7v2.7M9.2 18.6v2.7M12 18.6v2.7M14.8 18.6v2.7" stroke-width="1.7"/>'
+                '<path d="M2.7 9.2h2.7M2.7 12h2.7M2.7 14.8h2.7M18.6 9.2h2.7M18.6 12h2.7M18.6 14.8h2.7" stroke-width="1.7"/>', 1.9),
+    # 币：金币 + ₿（正圆描边 + 淡焦糖币面 + 焦糖 ₿，选中态整枚转白）
+    "crypto": (24, '<circle cx="12" cy="12" r="8.7" fill="currentColor" fill-opacity=".16"/>'
+                   '<path d="M10.2 7.7v8.6" stroke-width="1.9"/>'
+                   '<path d="M10.2 7.9h3a2 2 0 0 1 0 4h-3" stroke-width="1.8"/>'
+                   '<path d="M10.2 11.9h3.3a2.05 2.05 0 0 1 0 4.1h-3.3" stroke-width="1.8"/>'
+                   '<path d="M11.4 6.4v1.3M11.4 16.3v1.3" stroke-width="1.6"/>', 1.9),
+    # 卡：银行卡（圆角卡面淡焦糖 + 磁条 + 芯片）
+    "bank": (24, '<rect x="2.5" y="5.2" width="19" height="13.6" rx="3.3" fill="currentColor" fill-opacity=".14"/>'
+                 '<path d="M2.5 9.5h19" stroke-width="2.2"/>'
+                 '<rect x="5.3" y="12.3" width="4.7" height="3.5" rx="1.1" fill="currentColor" fill-opacity=".34" stroke="none"/>'
+                 '<path d="M12.6 14h5.6"/>', 1.9),
+    # 云：云朵（淡焦糖云面 + 焦糖轮廓）
+    "cloud": (24, '<path d="M7.4 17.9h9.2a3.5 3.5 0 0 0 .35-6.98A5.35 5.35 0 0 0 7.1 10.25 3.85 3.85 0 0 0 7.4 17.9Z"'
+                  ' fill="currentColor" fill-opacity=".16"/>', 1.9),
+    # eSIM：SIM 卡（切角卡面 + 触点方片）
+    "esim": (24, '<path d="M7.3 3.3h6.15l4.35 4.35v12.1a2 2 0 0 1-2 2H7.3a2 2 0 0 1-2-2V5.3a2 2 0 0 1 2-2Z"'
+                ' fill="currentColor" fill-opacity=".14"/>'
+                '<rect x="8.15" y="11.5" width="6.5" height="5.5" rx="1.3" fill="currentColor" fill-opacity=".3" stroke="none"/>'
+                '<path d="M9.4 8.8h2.1"/>', 1.9),
     # 截止：闹钟
-    "clock": (24, '<circle cx="12" cy="13.6" r="6.8" fill="#FECDD3"/>'
+    "clock": (24, '<circle cx="12" cy="13.6" r="6.8" fill="currentColor" fill-opacity=".2"/>'
                   '<path d="M12 10.1v3.6l2.3 1.5"/>'
                   '<path d="M4.9 6.9 7 4.8M19.1 6.9 17 4.8"/>'
                   '<path d="M9 20.4l-1.1 1.2M15 20.4l1.1 1.2"/>', 1.9),
-    # 软件：2×2 应用宫格
-    "software": (24, '<rect x="3.6" y="3.6" width="7.2" height="7.2" rx="2.1" fill="#C4B5FD" stroke="none"/>'
-                     '<rect x="13.2" y="3.6" width="7.2" height="7.2" rx="2.1" fill="#A5B4FC" stroke="none"/>'
-                     '<rect x="3.6" y="13.2" width="7.2" height="7.2" rx="2.1" fill="#A5B4FC" stroke="none"/>'
-                     '<rect x="13.2" y="13.2" width="7.2" height="7.2" rx="2.1" fill="#C4B5FD" stroke="none"/>', 1.9),
+    # 软件：2×2 应用宫格（对角线两块实心、另两块描边，单色也能读出「宫格」）
+    "software": (24, '<rect x="3.4" y="3.4" width="7.4" height="7.4" rx="2.1" fill="currentColor" fill-opacity=".32" stroke="none"/>'
+                     '<rect x="13.2" y="3.4" width="7.4" height="7.4" rx="2.1"/>'
+                     '<rect x="3.4" y="13.2" width="7.4" height="7.4" rx="2.1"/>'
+                     '<rect x="13.2" y="13.2" width="7.4" height="7.4" rx="2.1" fill="currentColor" fill-opacity=".32" stroke="none"/>', 1.9),
     # 抽奖：礼物盒
-    "gift": (24, '<path d="M3.9 9.5h16.2v3.4H3.9z" fill="#FDE68A"/>'
-                '<path d="M5.3 12.9h13.4v7.2a1.7 1.7 0 0 1-1.7 1.7H7a1.7 1.7 0 0 1-1.7-1.7v-7.2Z" fill="#FED7AA"/>'
+    "gift": (24, '<path d="M3.9 9.5h16.2v3.4H3.9z" fill="currentColor" fill-opacity=".34"/>'
+                '<path d="M5.3 12.9h13.4v7.2a1.7 1.7 0 0 1-1.7 1.7H7a1.7 1.7 0 0 1-1.7-1.7v-7.2Z" fill="currentColor" fill-opacity=".16"/>'
                 '<path d="M12 9.5v12.1"/>'
                 '<path d="M12 9.2C10.6 5.9 9.3 4.9 7.9 4.9a2.05 2.05 0 0 0 0 4.1H12Zm0 0c1.4-3.3 2.7-4.3 4.1-4.3a2.05 2.05 0 0 1 0 4.1H12Z"/>', 1.9),
-    # 归档：旧木屋（2026-12-01，Jun 指定「怀旧小屋」）——斜屋顶 + 木色墙体 + 烟囱 + 奶白门
-    "archive": (24, '<path d="M12 3.2 21.2 10.6H2.8L12 3.2Z" fill="#9A6B42"/>'
-                    '<path d="M4.9 10.6h14.2v9.4a1.5 1.5 0 0 1-1.5 1.5H6.4a1.5 1.5 0 0 1-1.5-1.5v-9.4Z" fill="#C08A5C"/>'
-                    '<path d="M16.1 6.2h2.4v3.6h-2.4z" fill="#8A4B2A"/>'
-                    '<rect x="10.7" y="15.4" width="2.6" height="6.1" rx=".8" fill="#FDF6EC"/>', 1.7),
-    # 火箭（回到顶部）
-    "rocket": (24, '<path d="M12 2.7c3 2.3 4.6 5.7 4.6 9.3 0 2.1-.6 4-1.7 5.5H9.1c-1.1-1.5-1.7-3.4-1.7-5.5 0-3.6 1.6-7 4.6-9.3Z" fill="#FED7AA"/>'
-                   '<circle cx="12" cy="10.1" r="1.9" fill="#BFDBFE"/>'
-                   '<path d="M9.1 17.1 6.5 19.8c.1-1.9.6-3.3 1.5-4.3"/>'
-                   '<path d="M14.9 17.1l2.6 2.7c-.1-1.9-.6-3.3-1.5-4.3"/>'
-                   '<path d="M12 20.9c-.9 0-1.6-.9-1.6-2.1h3.2c0 1.2-.7 2.1-1.6 2.1Z" fill="#FDE68A"/>', 1.9),
+    # 归档：旧木屋（Jun 定名「怀旧小屋」）——屋顶深一层、墙体淡、门最重，单色也分得出层次
+    "archive": (24, '<path d="M12 3.3 21 10.5H3L12 3.3Z" fill="currentColor" fill-opacity=".38"/>'
+                    '<path d="M5.1 10.5h13.8v9.2a1.5 1.5 0 0 1-1.5 1.5H6.6a1.5 1.5 0 0 1-1.5-1.5v-9.2Z" fill="currentColor" fill-opacity=".12"/>'
+                    '<path d="M16.2 6.2h2.3v4.3"/>'
+                    '<rect x="10.6" y="15.2" width="2.8" height="6" rx=".9" fill="currentColor" fill-opacity=".55" stroke="none"/>', 1.8),
+    # 火箭（回到顶部）：箭体淡面 + 舷窗 + 两侧尾翼 + 尾焰
+    "rocket": (24, '<path d="M12 2.8c2.9 2.3 4.5 5.6 4.5 9.1 0 2-.55 3.85-1.6 5.3H9.1c-1.05-1.45-1.6-3.3-1.6-5.3 0-3.5 1.6-6.8 4.5-9.1Z"'
+                   ' fill="currentColor" fill-opacity=".16"/>'
+                   '<circle cx="12" cy="10.1" r="1.85" fill="currentColor" fill-opacity=".34" stroke="none"/>'
+                   '<path d="M9.1 17.2 6.7 19.7c.1-1.8.55-3.15 1.4-4.15"/>'
+                   '<path d="M14.9 17.2l2.4 2.5c-.1-1.8-.55-3.15-1.4-4.15"/>'
+                   '<path d="M12 20.6c-.85 0-1.5-.7-1.5-1.6h3c0 .9-.65 1.6-1.5 1.6Z" fill="currentColor" fill-opacity=".32" stroke="none"/>', 1.9),
     # 外链箭头
     "external": (12, '<path d="M3 9 9 3M4.5 3H9v4.5"/>', 1.6),
     # 复制网址：两页叠放的小纸片（「官方活动链接」那一行的点按复制提示）
