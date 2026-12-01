@@ -1097,12 +1097,12 @@
     if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
   }
 
-  /* 手机搜索弹窗：贴顶、最多半屏，键盘弹出时用 visualViewport 把高度上限压到
-     「可视高 - 16px」，保证底部「匹配 / 重置 / 完成」永远在键盘上方。
-     Android Chrome 带 interactive-widget=resizes-content 时 dvh 自己会缩，这里是给
-     iOS / 旧 WebView 的兜底。 */
+  /* 手机搜索弹窗：位置与高度都照投稿弹窗（.submit-dialog），只有键盘弹出时需要保底：
+     用 visualViewport 把 max-height 压到「可视高 - 16px」，保证底部「匹配 / 重置 / 完成」
+     始终露在键盘上方。Android Chrome 带 interactive-widget=resizes-content 时 dvh 自己会缩，
+     这里是给 iOS / 旧 WebView 的兜底。 */
   /* 基准高度：打开页面时（还没键盘）的窗口高；Android 键盘一弹 innerHeight 也会缩，
-     所以绝不能用「当前 innerHeight × 0.5」当上限，否则键盘一出来弹窗又被砍半。 */
+     所以绝不能用「当前 innerHeight」当基准去判断键盘是否弹起。 */
   var baseHeight = Math.max(
     window.innerHeight,
     window.visualViewport ? window.visualViewport.height : 0
@@ -1118,10 +1118,8 @@
     var vv = window.visualViewport;
     var h = vv ? vv.height : window.innerHeight;
     if (h > baseHeight) baseHeight = h;               /* 转屏 / 地址栏收起后抬高基准 */
-    var typing = h < baseHeight - 80 || window.innerHeight < baseHeight - 80;
-    /* 没键盘：半屏；键盘弹出：铺满键盘上方的全部可视高度（-16 留给圆角和阴影） */
-    var cap = typing ? Math.floor(h) - 16 : Math.round(baseHeight * 0.5);
-    sheet.style.maxHeight = Math.max(220, cap) + "px";
+    /* 不再砍半屏：高度上限就是「键盘上方的可视高度 - 16」，与投稿弹窗同一套口径 */
+    sheet.style.maxHeight = Math.max(220, Math.floor(h) - 16) + "px";
   }
 
   if (window.visualViewport) {
@@ -1770,49 +1768,5 @@
   syncNav();
 })();
 
-/* 分类页小节快捷跳转条（2026-12-01）：点胶囊是原生锚点跳转（#sec-*），
-   这里只负责把「当前所在小节」同步成深色胶囊，并把它横滑进可视范围。
-   用 IntersectionObserver + scroll 兜底：滚到哪一节亮哪一节。 */
-(function () {
-  var bar = document.querySelector(".cat-jump");
-  if (!bar) return;
-  var links = [].slice.call(bar.querySelectorAll(".cat-jump-a"));
-  if (!links.length) return;
-  var secs = links.map(function (a) {
-    var id = a.getAttribute("data-sec") || "";
-    return document.getElementById(id);
-  });
-  var current = -1;
-
-  function mark(i) {
-    if (i === current) return;
-    current = i;
-    links.forEach(function (a, j) { a.classList.toggle("is-on", j === i); });
-    var a = links[i];
-    if (!a) return;
-    var ul = bar.querySelector("ul");
-    if (!ul) return;
-    var left = a.offsetLeft, right = left + a.offsetWidth;
-    if (left < ul.scrollLeft + 4) ul.scrollLeft = Math.max(0, left - 8);
-    else if (right > ul.scrollLeft + ul.clientWidth - 4) ul.scrollLeft = right - ul.clientWidth + 8;
-  }
-
-  function sync() {
-    var barBottom = bar.getBoundingClientRect().bottom;
-    var best = 0;
-    for (var i = 0; i < secs.length; i++) {
-      var s = secs[i];
-      if (!s) continue;
-      if (s.getBoundingClientRect().top - barBottom <= 12) best = i;
-      else break;
-    }
-    mark(best);
-  }
-
-  links.forEach(function (a, i) {
-    a.addEventListener("click", function () { mark(i); sync(); });
-  });
-  window.addEventListener("scroll", sync, { passive: true });
-  window.addEventListener("resize", sync);
-  sync();
-})();
+/* 分类页小节快捷跳转条的滚动同步已搬到 assets/js/jump.js（2026-12-01）：
+   分类页根本不加载 app.js，同一段逻辑留两处必然漂移，那正是「滚了不变色」的原因。 */

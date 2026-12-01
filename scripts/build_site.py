@@ -157,8 +157,10 @@ SCORE_REPORT = ROOT / "reports" / "score_explain.csv"
 # 一块完整的色块轮廓，所以线条都取整、不留发丝细节。两枚的渐变统一放在页面里
 # 唯一的 <defs> 容器（见 vector_defs()），symbol 里只引用 vs- / hg- 前缀的 id。
 #
-# 已核验：圆润厚实的浅天蓝盾面 + 右下方一块深蓝厚边（就是把盾面整条路径平移
-# 1.35/0.95 垫在后面）+ 内凹浅描边槽 + 居中纯白对勾（自带蓝调投影与上缘高光）。
+# 已核验：圆润厚实的浅金/琥珀盾面 + 右下方一块焦糖厚边（就是把盾面整条路径平移
+# 1.35/0.95 垫在后面）+ 内凹浅描边槽 + 居中纯白对勾（自带暖棕投影与上缘高光）。
+# 2026-12-01 晚：原来是天蓝盾（#6399FF），在全站暖橙主题里是唯一一块冷色，
+# 按 Jun「全站不放过每一个元素」改成暖金盾，与「截止」沙漏同族但更偏金。
 _SHIELD_PATH = (
     'M5.4 3.6Q12 1.95 18.6 3.6Q20 4.25 20 5.9L20 11.9C20 16.5 16.7 19.45 12.35 21.45'
     'Q12 21.6 11.65 21.45C7.3 19.45 4 16.5 4 11.9L4 5.9Q4 4.25 5.4 3.6Z'
@@ -168,11 +170,11 @@ _SHIELD_INNER = (
     f'<path d="{_SHIELD_PATH}" fill="url(#vs-face)" stroke="none"/>'
     '<path d="M5.95 5.5Q12 4.05 18.05 5.5Q18.75 5.85 18.75 6.85L18.75 11.85C18.75 15.6 16.05 18.15 12 20.2'
     'C7.95 18.15 5.25 15.6 5.25 11.85L5.25 6.85Q5.25 5.85 5.95 5.5Z"'
-    ' fill="none" stroke="#AAC9FF" stroke-opacity=".6" stroke-width=".6"/>'
+    ' fill="none" stroke="#FFE6C2" stroke-opacity=".7" stroke-width=".6"/>'
     '<path d="M6.55 6.55Q12 5.25 17.45 6.55Q18.05 6.85 18.05 7.65L18.05 11.8C18.05 15.05 15.5 17.35 12 19.2'
     'C8.5 17.35 5.95 15.05 5.95 11.8L5.95 7.65Q5.95 6.85 6.55 6.55Z"'
-    ' fill="none" stroke="#2F5AD0" stroke-opacity=".16" stroke-width=".5"/>'
-    '<path d="M7.55 12.95 10.25 15.65 16.1 9.1" stroke="#2B55C6" stroke-opacity=".32" stroke-width="3.5"'
+    ' fill="none" stroke="#8A3B06" stroke-opacity=".18" stroke-width=".5"/>'
+    '<path d="M7.55 12.95 10.25 15.65 16.1 9.1" stroke="#7A390C" stroke-opacity=".34" stroke-width="3.5"'
     ' fill="none" transform="translate(.28 .72)"/>'
     '<path d="M7.55 12.95 10.25 15.65 16.1 9.1" stroke="#FFFFFF" stroke-width="2.6" fill="none"/>'
     '<path d="M7.55 12.95 10.1 15.4 15.95 8.9" stroke="#FFFFFF" stroke-opacity=".5" stroke-width=".95"'
@@ -221,11 +223,11 @@ SEND_BADGE_PATHS = (
 # 页面里只出现一次，symbol 复用同一个 id，220 张卡不会各带一份渐变。
 VECTOR_GRADS = (
     '<linearGradient id="vs-face" x1=".18" y1="0" x2=".8" y2="1">'
-    '<stop offset="0" stop-color="#8FBEFF"/><stop offset=".42" stop-color="#6399FF"/>'
-    '<stop offset="1" stop-color="#4C7DF2"/></linearGradient>'
+    '<stop offset="0" stop-color="#FFD9A6"/><stop offset=".42" stop-color="#F5A94B"/>'
+    '<stop offset="1" stop-color="#E07C1B"/></linearGradient>'
     '<linearGradient id="vs-side" x1=".05" y1=".05" x2=".6" y2="1">'
-    '<stop offset="0" stop-color="#4E80F2"/><stop offset=".5" stop-color="#2E5BD6"/>'
-    '<stop offset="1" stop-color="#1E45BC"/></linearGradient>'
+    '<stop offset="0" stop-color="#D2691A"/><stop offset=".5" stop-color="#B45309"/>'
+    '<stop offset="1" stop-color="#8F3E06"/></linearGradient>'
     '<linearGradient id="hg-wood" x1="0" y1="0" x2=".35" y2="1">'
     '<stop offset="0" stop-color="#F9B181"/><stop offset=".42" stop-color="#EE8449"/>'
     '<stop offset="1" stop-color="#BF5528"/></linearGradient>'
@@ -676,8 +678,10 @@ def calendar_badge(num: int, tone: str = "amber") -> str:
 
     15×16 的内联 SVG，不引额外请求；只能画在页面上，不走 <use>。
     tone="amber"（默认七天窗口）或 "mint"（这批用到了三十天窗口补足）。
+    2026-12-01 晚：mint 这一档也从薄荷绿改成焦糖/暖橙（全站语义绿只留给
+    进行中 / 真正免费 / 大陆可用），两档靠「琥珀 vs 焦糖」区分。
     """
-    ink, head = ("#B45309", "#F59E0B") if tone == "amber" else ("#047857", "#10B981")
+    ink, head = ("#B45309", "#F59E0B") if tone == "amber" else ("#9A4A10", "#E06D0E")
     return (
         '<svg class="cal" viewBox="0 0 15 16" aria-hidden="true" focusable="false">'
         f'<rect x="1.1" y="2.6" width="12.8" height="12.4" rx="2.6" fill="#FFFDF9" '
@@ -2524,7 +2528,7 @@ def render_deal_page(deal: dict, en: dict, lang: str, today, en_map: dict, relat
 {kw_meta(deal.get('category') or '', is_en)}
 <meta name="author" content="{site_name}">
 <meta name="robots" content="index, follow, max-image-preview:large">
-<meta name="theme-color" content="#FAF7F2">
+<meta name="theme-color" content="#FAF4EC">
 <link rel="canonical" href="{canon}">
 <link rel="alternate" hreflang="zh-CN" href="{deal_url(deal_id, 'zh')}">
 <link rel="alternate" hreflang="en" href="{deal_url(deal_id, 'en')}">
@@ -3001,7 +3005,7 @@ def render_legal_page(kind: str, lang: str, today) -> str:
 {kw_meta('legal', is_en)}
 <meta name="author" content="{site_name}">
 <meta name="robots" content="index, follow, max-image-preview:large">
-<meta name="theme-color" content="#FAF9F5">
+<meta name="theme-color" content="#FAF4EC">
 <link rel="canonical" href="{canon}">
 <link rel="alternate" hreflang="zh-CN" href="{SITE_URL + legal_path(kind, "zh")}">
 <link rel="alternate" hreflang="en" href="{SITE_URL + legal_path(kind, "en")}">
@@ -3625,65 +3629,72 @@ def vowifi_fact(deal: dict, is_en: bool) -> str:
     return text
 
 
-# 分类页小节跳转胶囊的短标签（2026-12-01 Jun 定稿，照 ChatGPT 参考图）：
-# 正文 H2 仍是完整长标题（SEO 用），这里只是 2–4 字的导航标签。
-CAT_SECT_SHORT: dict[str, dict[str, tuple[str, str]]] = {
+# 分类页小节跳转胶囊的短标签（2026-12-01 Jun 定稿，照 135887/135890）：
+# 正文 H2 仍是完整长标题（SEO 用），胶囊里是 2–4 字的单行短标签。
+# 值按语言给「词块」的元组：中文直接拼接（("免费", "额度") → 免费额度），
+# 英文用空格拼（("Free", "credits") → Free credits）；单一元素就是整串。
+CAT_SECT_SHORT: dict[str, dict[str, tuple[tuple[str, ...], tuple[str, ...]]]] = {
     "ai": {
-        "free": ("免费额度", "Free credits"),
-        "student": ("学生优惠", "Students"),
-        "coding": ("编程工具", "Coding"),
-        "ending": ("近期截止", "Ending soon"),
-        "deposit": ("需要充值", "Top-ups"),
-        "more": ("更多", "More"),
+        "free": (("免费", "额度"), ("Free", "credits")),
+        "student": (("学生", "优惠"), ("Students",)),
+        "coding": (("编程", "工具"), ("Coding",)),
+        "ending": (("近期", "截止"), ("Ending", "soon")),
+        "deposit": (("需要", "充值"), ("Top-ups",)),
+        "more": (("更多...",), ("More...",)),
     },
     "esim": {
-        "free": ("免费流量", "Free data"),
-        "china": ("大陆可用", "CN usable"),
-        "euicc": ("写卡兼容", "eUICC"),
-        "destinations": ("目的地", "Regions"),
-        "deposit": ("首单充值", "Top-ups"),
-        "more": ("更多", "More"),
+        "free": (("免费", "流量"), ("Free", "data")),
+        "china": (("大陆", "可用"), ("CN", "usable")),
+        "euicc": (("写卡", "兼容"), ("eUICC",)),
+        "destinations": (("目的地",), ("Regions",)),
+        "deposit": (("首单", "充值"), ("Top-ups",)),
+        "more": (("更多...",), ("More...",)),
     },
     "bank": {
-        "free": ("免费账户", "Free"),
-        "signup": ("开户奖励", "Sign-up"),
-        "ucard": ("虚拟卡", "Virtual cards"),
-        "remit": ("跨境汇款", "Remittance"),
-        "ending": ("近期截止", "Ending soon"),
-        "more": ("更多", "More"),
+        "free": (("免费", "账户"), ("Free",)),
+        "signup": (("开户", "奖励"), ("Sign-up",)),
+        "ucard": (("虚拟", "卡"), ("Virtual", "cards")),
+        "remit": (("跨境", "汇款"), ("Remittance",)),
+        "ending": (("近期", "截止"), ("Ending", "soon")),
+        "more": (("更多...",), ("More...",)),
     },
     "cloud": {
-        "always": ("免费实例", "Always free"),
-        "credits": ("体验金", "Trial credits"),
-        "hosting": ("VPS", "VPS"),
-        "domain": ("基础设施", "Domains/CDN"),
-        "ending": ("近期截止", "Ending soon"),
-        "more": ("更多", "More"),
+        "always": (("免费", "实例"), ("Always", "free")),
+        "credits": (("体验", "金"), ("Trial", "credits")),
+        "hosting": (("VPS",), ("VPS",)),
+        "domain": (("基础", "设施"), ("Domains/CDN",)),
+        "ending": (("近期", "截止"), ("Ending", "soon")),
+        "more": (("更多...",), ("More...",)),
     },
     "crypto": {
-        "exchange": ("新人奖励", "Exchange"),
-        "airdrop": ("空投任务", "Airdrops"),
-        "trading": ("交易活动", "Trading"),
-        "ending": ("近期截止", "Ending soon"),
-        "more": ("更多", "More"),
+        "exchange": (("新人", "奖励"), ("Exchange",)),
+        "airdrop": (("空投", "任务"), ("Airdrops",)),
+        "trading": (("交易", "活动"), ("Trading",)),
+        "ending": (("近期", "截止"), ("Ending", "soon")),
+        "more": (("更多...",), ("More...",)),
     },
     "software": {
-        "student": ("学生计划", "Students"),
-        "developer": ("开发者礼包", "Dev packs"),
-        "subscription": ("订阅折扣", "Discounts"),
-        "free": ("免费软件", "Freeware"),
-        "more": ("更多", "More"),
+        "student": (("学生", "计划"), ("Students",)),
+        "developer": (("开发者", "礼包"), ("Dev", "packs")),
+        "subscription": (("订阅", "折扣"), ("Discounts",)),
+        "free": (("免费", "软件"), ("Freeware",)),
+        "ending": (("近期", "截止"), ("Ending", "soon")),
+        "more": (("更多...",), ("More...",)),
     },
 }
 
 SECT_KEYWORDS: dict[str, tuple[str, ...]] = {
     # 关键词一律小写比；命中任一即算该小节。结构化的判定（free / ending / euicc）在 sect_match 里。
-    "student": ("学生", "校园", "学籍", "在读", "教师", "老师", "student", "school", "campus",
+    # 词表只管「哪些词算」，命中在哪些字段算由下面的 SECT_HEAD_ONLY 说了算（2026-12-01 修正错桶）。
+    "student": ("学生", "校园", "学籍", "在读", "教师", "老师", "教育", "student", "school", "campus",
                 "edu", "university", "scholarship"),
     "coding": ("编程", "代码", "cursor", "copilot", "devin", "claude code", "windsurf", "codeium",
                "coding", "智能体", "replit", "composer"),
     "deposit": ("充值", "入金", "邀请", "返佣", "年付", "邀请码", "referral", "deposit"),
-    "signup": ("开户", "支票", "储蓄", "checking", "savings", "sign-up", "signup", "新户"),
+    # 转户 / CASS = 英国 current account switch 奖：本质是开户奖励（红包），不是虚拟卡返现。
+    # 不加这两个词的话 Co-op / Club Lloyds / NatWest 这类转户奖会被 ucard 用「借记卡 / Direct Debit」误收走。
+    "signup": ("开户", "支票", "储蓄", "checking", "savings", "sign-up", "signup", "新户",
+               "转户", "cass"),
     "ucard": ("u 卡", "u卡", "虚拟卡", "借记卡", "virtual card", "debit", "预付卡", "预付"),
     "remit": ("汇款", "转账", "remit", "sendwave", "wise", "taptap", "transfergo", "收款"),
     "always": ("永久免费", "always free", "always-free", "free tier", "免费套餐", "免费实例", "永久额度"),
@@ -3702,12 +3713,35 @@ SECT_KEYWORDS: dict[str, tuple[str, ...]] = {
     "china": ("中国大陆", "大陆", "中国区", "中国内地", "mainland china"),
 }
 
+# 只在「门面文字」算命中的词（2026-12-01 Jun 指出四处错桶后的修正）。
+# 一条优惠的 title / brand / highlight 说的是这条优惠本身是什么；conditions / content /
+# regions / value 里常出现对照句与排除句（「Enterprise、Edu 席位不含」「Direct Debit 不算
+# 常设指令」「领过学生试用的通常不算」「含 Cursor 与 X Premium 权益」），拿整条正文做子串
+# 匹配就会把否定句、顺带提到的别家产品当成命中。所以这些词只在标题层算：
+#   student —— 学生优惠一定在标题上写明学生/教育（正文里的「Edu 席位不含」不算）；
+#   coding  —— cursor / copilot / coding / 智能体 常被顺手提到（X Premium 的权益里就有 Cursor）；
+#   ucard   —— debit / 借记卡 / 预付 是所有英国开户奖的达标条件，不是卡产品本身。
+SECT_HEAD_ONLY: dict[str, tuple[str, ...]] = {
+    "student": ("学生", "校园", "学籍", "在读", "教师", "老师", "教育", "student", "school", "campus",
+                "edu", "university", "scholarship"),
+    "coding": ("cursor", "copilot", "coding", "智能体"),
+    "ucard": ("debit", "借记卡", "预付", "预付卡"),
+}
+
+# 「门面文字」字段：这条优惠自己怎么介绍自己。
+SECT_HEAD_FIELDS: tuple[str, ...] = ("title", "brand", "highlight")
+
 
 def _deal_text(deal: dict) -> str:
     return " ".join(
         str(deal.get(k) or "")
         for k in ("title", "brand", "highlight", "conditions", "content", "regions", "value")
     ).lower()
+
+
+def _deal_head_text(deal: dict) -> str:
+    """只要「门面文字」：标题、品牌、一句话亮点（不含正文与资格条件）。"""
+    return " ".join(str(deal.get(k) or "") for k in SECT_HEAD_FIELDS).lower()
 
 
 def sect_match(key: str, deal: dict, today) -> bool:
@@ -3741,14 +3775,26 @@ def sect_match(key: str, deal: dict, today) -> bool:
     words = SECT_KEYWORDS.get(key)
     if not words:
         return False
-    text = _deal_text(deal)
-    return any(w in text for w in words)
+    head_only = SECT_HEAD_ONLY.get(key) or ()
+    head = _deal_head_text(deal)
+    body = _deal_text(deal)
+    for w in words:
+        if w in head_only:
+            if w in head:
+                return True
+        elif w in head or w in body:
+            return True
+    return False
 
 
 def split_cat_sections(slug: str, deals: list[dict], today) -> list[tuple[dict, list[dict]]]:
     """按 CAT_SECTIONS 的顺序把条目分到各 H2 小节：一条只进第一个命中的小节，
-    没命中的落到 "more"。空小节不渲染（不输出空 H2）。条目一条不丢：
-    定义里没写 more 的分类，剩下的一律挂在最后一节。"""
+    没命中的落到 "more"。空小节不渲染（不输出空 H2），但 "more" 例外（见下）。
+    条目一条不丢：定义里没写 more 的分类，剩下的一律挂在最后一节。
+
+    2026-12-01 Jun 定稿：每个分类页结尾都要有一节「更多...」（胶囊最后一枚也跳到这里），
+    所以 "more" 即使 0 条也保留——它同时是底部导语 / FAQ / 最近收录的落点。
+    """
     meta = CAT_SECTIONS.get(slug) or []
     if not meta:
         return []
@@ -3764,11 +3810,16 @@ def split_cat_sections(slug: str, deals: list[dict], today) -> list[tuple[dict, 
                 break
         else:
             rest.append(deal)
-    if "more" in buckets:
+    has_more = "more" in buckets
+    if has_more:
         buckets["more"] = rest
     elif rest:
         buckets[str(meta[-1]["key"])].extend(rest)
-    return [(m, buckets[str(m["key"])]) for m in meta if buckets.get(str(m["key"]))]
+    return [
+        (m, buckets[str(m["key"])])
+        for m in meta
+        if buckets.get(str(m["key"])) or (has_more and str(m["key"]) == "more")
+    ]
 
 
 def order_category_deals(deals: list[dict], slug: str, today=None) -> list[dict]:
@@ -3838,10 +3889,16 @@ def render_category_page(
     # 「学生免费」「免绑卡」「永久免费实例」「黑五主机」这类长尾词在页面上终于有了标题落点。
     sections_html = []
     jump_html = ""
+    more_sec = None
+    more_deals: list[dict] = []
     sec_pairs = list(split_cat_sections(slug, cat_deals, today) if cat_deals else [])
     for sec, sec_deals in sec_pairs:
-        sec_rows = "".join(cat_row(d, en_map.get(d["id"], {}), lang, today) for d in sec_deals)
         key = str(sec["key"])
+        if key == "more":
+            # 先存着："更多..." 不放这里渲染，它要包住页面底部的导语 / FAQ / 最近收录
+            more_sec, more_deals = sec, sec_deals
+            continue
+        sec_rows = "".join(cat_row(d, en_map.get(d["id"], {}), lang, today) for d in sec_deals)
         sections_html.append(
             f'<section class="cat-sec" id="sec-{e(key)}">'
             f'<h2 class="cat-h2">{e(sec["h2"][pick])}'
@@ -3851,20 +3908,31 @@ def render_category_page(
         )
     # 小节快捷跳转条：分类页有 ≥2 个 H2 小节时才出现（手机 138 条一屏滑不动）。
     # 只做锚点跳转，不改变条目归属；计数来自同一份 split 结果，和 H2 上的数字一致。
+    # 2026-12-01 终稿（照 135887/135890 两张截图）：单行 26px 胶囊，和「‹ 返回首页 / EN /
+    # 真正免费」同一套语言；条底用暖米白 .94 + blur 融进页面。胶囊内不放条数
+    # （参考图里是干净的短标签，宽数字胶囊会把胶囊抽长）——条数仍写在 aria-label
+    # 与 H2 右侧的小徽标里，信息一点没丢；真的横滑溢出时才出右端渐隐 + •••（assets/js/jump.js）。
     if len(sec_pairs) >= 2:
         short_map = CAT_SECT_SHORT.get(slug, {})
         jump_lis = ""
         for idx, (sec, sec_deals) in enumerate(sec_pairs):
             skey = str(sec["key"])
-            lbl = (short_map.get(skey) or (sec["h2"][0], sec["h2"][1]))[1 if is_en else 0]
+            sec_title = sec["h2"][pick]
+            lines = (short_map.get(skey) or ((sec_title,),))[pick]
+            lbl_html = e("".join(lines) if not is_en else " ".join(lines))
             cls = "cat-jump-a is-on" if idx == 0 else "cat-jump-a"
+            n_aria = f" {len(sec_deals)}" if sec_deals else ""
             jump_lis += (
-                f'<li><a class="{cls}" href="#sec-{e(skey)}" data-sec="sec-{e(skey)}">'
-                f'<span>{e(lbl)}</span><b>{len(sec_deals)}</b></a></li>'
+                f'<li><a class="{cls}" href="#sec-{e(skey)}" data-sec="sec-{e(skey)}" '
+                f'aria-label="{e(sec_title)}{n_aria}">'
+                f'<span class="cat-jump-t">{lbl_html}</span></a></li>'
             )
         jump_html = (
             f'<nav class="cat-jump" aria-label="{e("快速跳转" if not is_en else "Jump to section")}">'
-            f'<ul>{jump_lis}</ul></nav>'
+            f'<ul>{jump_lis}</ul>'
+            f'<button class="cat-jump-more" type="button" '
+            f'aria-label="{e("向右看更多小节" if not is_en else "More sections")}">'
+            f'<span aria-hidden="true">•••</span></button></nav>'
         )
     if not sections_html:
         sections_html.append(f'<ul class="cat-list">{rows}</ul>')
@@ -3940,6 +4008,36 @@ def render_category_page(
             f'<a href="/{e(archive_path(lang))}">{ui("cat_archive_link")}</a></p>'
         )
 
+    # 底部「更多...」小节（2026-12-01 Jun 定稿）：每个分类页都有，就算一条未归类条目都没有
+    # 也照样输出 —— 它同时是分类导语 / FAQ / 最近收录的落点，胶囊最后一枚「更多...」就跳到这里。
+    # 有未归类条目时：H2 + 导语 + 卡片列表，再接导语 / FAQ / 最近收录；没有时省掉导语与列表，
+    # H2 不带计数徽标（「0」很难看，也会让读屏把它当成一个空小节）。
+    if more_sec is not None:
+        mk = str(more_sec["key"])
+        more_head_n = f'<span class="cat-h2-n">{len(more_deals)}</span>' if more_deals else ""
+        more_body = ""
+        if more_deals:
+            more_rows = "".join(
+                cat_row(d, en_map.get(d["id"], {}), lang, today) for d in more_deals
+            )
+            more_body = (
+                f'<p class="cat-h2-lead">{e(more_sec["lead"][pick])}</p>'
+                f'<ul class="cat-list">{more_rows}</ul>'
+            )
+        tail_html = (
+            f'<section class="cat-sec cat-sec-more" id="sec-{e(mk)}">'
+            f'<h2 class="cat-h2">{e(more_sec["h2"][pick])}{more_head_n}</h2>'
+            f'{more_body}{archive_line}'
+            f'<p class="cat-lead cat-lead-foot">{e(lead)}</p>'
+            f'{faq_html}{latest_html}</section>'
+        )
+    else:
+        # 没定义 "more" 的分类（目前 6 个都有，留作兼容）：底部三块照旧平铺
+        tail_html = (
+            f'{archive_line}<p class="cat-lead cat-lead-foot">{e(lead)}</p>'
+            f'{faq_html}{latest_html}'
+        )
+
     items = []
     for i, deal in enumerate(cat_deals, start=1):
         en = en_map.get(deal["id"], {})
@@ -3992,6 +4090,14 @@ def render_category_page(
         indent=2,
     ).replace("</", "<\\/")
 
+    # 吸顶胶囊条的滚动同步只活在这一类页面（app.min.js 不上分类页），单独一个 ~1KB 的小脚本，
+    # 没胶囊就不加载，首页与详情页一字节都不多背。
+    jump_js = (
+        f'<script src="/assets/js/jump.js?v={asset_ver("assets/js/jump.js")}" defer></script>'
+        if jump_html
+        else ""
+    )
+
     return f"""<!DOCTYPE html>
 <html lang="{'en' if is_en else 'zh-CN'}" data-lang="{'en' if is_en else 'zh'}" data-today="{today.isoformat()}" data-consent-required="{CONSENT_REQUIRED}">
 <head>
@@ -4002,7 +4108,7 @@ def render_category_page(
 {kw_meta(slug, is_en)}
 <meta name="author" content="{site_name}">
 <meta name="robots" content="index, follow, max-image-preview:large">
-<meta name="theme-color" content="#FAF7F2">
+<meta name="theme-color" content="#FAF4EC">
 <link rel="canonical" href="{canon}">
 <link rel="alternate" hreflang="zh-CN" href="{cat_url(slug, 'zh')}">
 <link rel="alternate" hreflang="en" href="{cat_url(slug, 'en')}">
@@ -4080,13 +4186,7 @@ def render_category_page(
     {jump_html}
     {''.join(sections_html)}
 
-    {archive_line}
-
-    <p class="cat-lead cat-lead-foot">{e(lead)}</p>
-
-    {faq_html}
-
-    {latest_html}
+    {tail_html}
 
     <nav class="cat-switch" aria-label="{e(ui('cat_aria'))}">
       <h2>{ui('cat_other')}</h2>
@@ -4105,6 +4205,7 @@ def render_category_page(
 </footer>
 
 {DP_FAV_JS}
+{jump_js}
 <script src="/assets/js/consent.js?v={asset_ver('assets/js/consent.js')}" defer></script>
 <script src="/assets/js/votes.js?v={asset_ver('assets/js/votes.js')}" defer></script>
 </body>
@@ -4244,7 +4345,7 @@ def render_archive_page(archived: list[dict], en_map: dict, today, lang: str) ->
 {kw_meta("archive", is_en)}
 <meta name="author" content="{site_name}">
 <meta name="robots" content="index, follow, max-image-preview:large">
-<meta name="theme-color" content="#FAF7F2">
+<meta name="theme-color" content="#FAF4EC">
 <link rel="canonical" href="{canon}">
 <link rel="alternate" hreflang="zh-CN" href="{archive_url('zh')}">
 <link rel="alternate" hreflang="en" href="{archive_url('en')}">
@@ -5093,7 +5194,7 @@ def main() -> None:
 {kw_meta('home', is_en)}
 <meta name="author" content="{site_name}">
 <meta name="robots" content="index, follow, max-image-preview:large">
-<meta name="theme-color" content="#FAF7F2">
+<meta name="theme-color" content="#FAF4EC">
 <link rel="canonical" href="{canonical}">
 <link rel="alternate" hreflang="zh-CN" href="{SITE_URL}">
 <link rel="alternate" hreflang="en" href="{SITE_URL}en/">
@@ -5381,7 +5482,7 @@ html:not(.js) .module:not(.hot-strip) .pager-bar{{ display: none; }}</style></no
       <svg viewBox="0 0 48 48">
         <defs>
           <linearGradient id="sdDoneGrad" x1="0" y1="0" x2="0.5" y2="1">
-            <stop offset="0" stop-color="#34D399"/><stop offset="1" stop-color="#16A34A"/>
+            <stop offset="0" stop-color="#F6821F"/><stop offset="1" stop-color="#E06D0E"/>
           </linearGradient>
         </defs>
         <circle cx="24" cy="24" r="22" fill="url(#sdDoneGrad)"/>
