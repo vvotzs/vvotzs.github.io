@@ -2606,7 +2606,8 @@
       "Install after payment; the plan starts on first connection abroad. Past customers should check the dashboard for the birthday banner first"
     ],
     "risk": "Reseller plans are non-refundable, so a wrong destination is money lost; the 50% tier requires two items in one order, and mixing different plans counts; the free transit eSIM is capped at 100 and only claimable when the banner appears, with the QR code needed within 6 months; prices follow the site's currency, so NZ, AU and JP storefronts show different numbers and the checkout total is what counts.",
-    "source": "ChoiceCheapies BambooSIM official merchant post (published 17 November 2026, updated 18 November; re-read 27 November 2026: code BFCMC50, 45% off one and 50% off two in one order, NZ price tables, three transit eSIM choices capped at 100, ends 30 November 2026 23:59 UTC) + OzBargain BambooSIM merchant page"
+    "source": "ChoiceCheapies BambooSIM official merchant post (published 17 November 2026, updated 18 November; re-read 27 November 2026: code BFCMC50, 45% off one and 50% off two in one order, NZ price tables, three transit eSIM choices capped at 100, ends 30 November 2026 23:59 UTC) + OzBargain BambooSIM merchant page",
+    "cn_usable": false
   },
   "qiniu-conatus-free-100m-daily": {
     "title": "[CN] Qiniu Conatus free model: 100M tokens a day after real-name verification (until Dec 31)",
@@ -7137,7 +7138,8 @@
       "Redeem it within three months on your next trip, without stacking other codes"
     ],
     "risk": "You have to pay for a plan first and the free one only works on a later trip, so it does not cut this trip's cost; 3 and 7-day plans and resellers are out; the code cannot be used on the order that earned it or transferred; destination coverage and plan prices are whatever checkout shows; it is a data-only eSIM with no phone number.",
-    "source": "Maya Mobile's official Black Friday page (updated November 23, 2026: 14-day $27.99 and 30-day $49.99 buy-one-get-one, November 23 0:00 EST to December 2 0:00 EST, code issued after activation, three months to redeem, exclusions)"
+    "source": "Maya Mobile's official Black Friday page (updated November 23, 2026: 14-day $27.99 and 30-day $49.99 buy-one-get-one, November 23 0:00 EST to December 2 0:00 EST, code issued after activation, three months to redeem, exclusions)",
+    "cn_usable": false
   },
   "ipv64-free-dyndns": {
     "title": "[DE] IPv64.net free DynDNS: 3 domains per account across 19 suffixes",
@@ -7558,7 +7560,8 @@
     ],
     "url": "https://www.usmobile.com/black-friday-deals",
     "risk": "The window is only 12 hours and phone stock is extremely limited, so missing out is likely; the plan is prepaid and doubles in price after 18 months; the phone is locked for 12 months; the promotional plan caps Dark Star hotspot at 50GB (the regular plan does not); a failed port-in can void the promotional price.",
-    "source": "US Mobile official Black Friday and Pixel promo pages read on 26 Nov 2026 (11/27 11:00-23:59 ET, $288 for 18 months, $299 Pixel, port-in limits, renewal price) + BestMVNO (25 Nov 2026) and PrepaidCompare (25 Nov 2026) coverage + re-check on 1 December 2026 of usmobile.com/plans and black-friday-deals: the Black Friday block says \"Extended through Cyber Monday\" with a countdown of about 3h38m left (to 11/30 23:59 ET = 1 December 04:59 UTC), $16/mo including taxes, $288 for 18 months, Pixel 11 Pro $299, limit 4 per household (the earlier terms said 3)"
+    "source": "US Mobile official Black Friday and Pixel promo pages read on 26 Nov 2026 (11/27 11:00-23:59 ET, $288 for 18 months, $299 Pixel, port-in limits, renewal price) + BestMVNO (25 Nov 2026) and PrepaidCompare (25 Nov 2026) coverage + re-check on 1 December 2026 of usmobile.com/plans and black-friday-deals: the Black Friday block says \"Extended through Cyber Monday\" with a countdown of about 3h38m left (to 11/30 23:59 ET = 1 December 04:59 UTC), $16/mo including taxes, $288 for 18 months, Pixel 11 Pro $299, limit 4 per household (the earlier terms said 3)",
+    "cn_usable": false
   },
   "ig-uk-shares1knov-500": {
     "title": "[UK] IG code SHARES1KNOV: invest GBP 500 for a random GBP 50-1,000 of US shares (open by 11/30)",
@@ -7943,7 +7946,8 @@
       "Turn the eSIM on after landing; the validity period starts at first connection"
     ],
     "risk": "These are data-only eSIMs with no phone number and no SMS. Coverage and throttling follow the plan you choose and some countries use partner networks. A code works once, so a wrong plan has to be refunded and rebought. The discount only applies at purchase and is not refunded afterwards. Refund and change rules follow Ubigi's terms.",
-    "source": "Ubigi official Black Friday page read on 26 November 2026 (19 November to 3 December 2026, code BLACKFRIDAY, 20% off selected Unlimited plans, one use per code, Japan 30-day unlimited JPY 10,500, US and Europe 30-day unlimited JPY 10,000, activate within six months) plus the official FAQ (code at the last checkout step, validity starts on activation)"
+    "source": "Ubigi official Black Friday page read on 26 November 2026 (19 November to 3 December 2026, code BLACKFRIDAY, 20% off selected Unlimited plans, one use per code, Japan 30-day unlimited JPY 10,500, US and Europe 30-day unlimited JPY 10,000, activate within six months) plus the official FAQ (code at the last checkout step, validity starts on activation)",
+    "cn_usable": false
   },
   "tokenrouter-free-model-route": {
     "title": "[Global] TokenRouter free model route: DeepSeek V4.1 Flash at $0 in and out (plus two more free models, no card)",
@@ -8540,7 +8544,8 @@
       "Change plans at the same price each month if needed; the contract length is unaffected"
     ],
     "risk": "The 18-month contract must keep being paid; the 200GB and unlimited allowances are temporary and fall back when it ends; heavy use outside the UK triggers the fair use policy; a UK address is required, so customers in China cannot order directly.",
-    "source": "giffgaff SIM only page (read 2026-11-27: GBP 12 plan marked Was 50GB with Black Friday 150GB extra free at 200GB, GBP 15 plan Was 100GB with unlimited data for 18 months, 18-month contract, 5GB EU across 37 destinations) + Yuntianming AI Navigation carrier briefing, issue 4 (2026-11-24: activate by 7 December, UK address required, existing customers opt in)"
+    "source": "giffgaff SIM only page (read 2026-11-27: GBP 12 plan marked Was 50GB with Black Friday 150GB extra free at 200GB, GBP 15 plan Was 100GB with unlimited data for 18 months, 18-month contract, 5GB EU across 37 destinations) + Yuntianming AI Navigation carrier briefing, issue 4 (2026-11-24: activate by 7 December, UK address required, existing customers opt in)",
+    "cn_usable": true
   },
   "longbridge-sg-singsaver-438": {
     "title": "[Singapore] Longbridge × SingSaver: S$438 cash for a S$10,000 deposit held 90 days (code SINGSAVE, 23–30 Nov)",
@@ -8891,7 +8896,8 @@
       "Install the eSIM from the email or app and activate it after you land"
     ],
     "risk": "This is 30% off, not free, and forgetting the code or a dead code means full price. The official page gives no end date; December 4 comes from third parties and it may end earlier. It cannot stack with plans already on sale, regional auto-discounts or referral codes, so the checkout total is the real price. Double data covers only 30-day US plans of 10GB or more, not short plans, and claiming the 1GB free trial forfeits the first-purchase discount.",
-    "source": "Nomad official homepage banners (read 2026-11-27: Our Biggest Travel Sale Is Here, save 30% with code FRIDAY30, and USA Double Data Deal, a free same-size add-on with a 30-day US plan of 10GB or more, both limited time with no stated end date) + Rangka 2026-11-19 (FRIDAY30 dated to 12-04, no stacking with regional discounts) + Dealhack checkout test 2026-11-26 (worked in 14 of 18 checks); no community DP on discounted prices yet | Re-checked 2026-11-28: homepage banners still show save 30% with code FRIDAY30 and the USA Double Data Deal (still no end date on site)."
+    "source": "Nomad official homepage banners (read 2026-11-27: Our Biggest Travel Sale Is Here, save 30% with code FRIDAY30, and USA Double Data Deal, a free same-size add-on with a 30-day US plan of 10GB or more, both limited time with no stated end date) + Rangka 2026-11-19 (FRIDAY30 dated to 12-04, no stacking with regional discounts) + Dealhack checkout test 2026-11-26 (worked in 14 of 18 checks); no community DP on discounted prices yet | Re-checked 2026-11-28: homepage banners still show save 30% with code FRIDAY30 and the USA Double Data Deal (still no end date on site).",
+    "cn_usable": true
   },
   "uplus-umobile-8month-free-code": {
     "title": "[KR]U+ Mobile code 8-month free trial: 40,000 KRW of Naver Pay on popular plans (Nov 27-30)",
@@ -9497,7 +9503,8 @@
       "Charge the PayPay code sent by SMS around two months after activation before it expires"
     ],
     "risk": "The reward is PayPay points, not cash, usable only inside PayPay; the code comes by SMS with a charging deadline and is not reissued; SoftBank, LINEMO and Y!mobile port-ins do not qualify for the usual benefit; a Japanese address and ID are required so short-term visitors cannot apply; you still pay the monthly fee, so the JPY 20,000 offsets it rather than being free money.",
-    "source": "LINEMO official press release Nov 23, 2026 (read Nov 28, 2026: PayPay add-on JPY 8,000 on Best Plan V and JPY 4,000 on Best Plan, apply Nov 23 - Dec 6, activation by the month after, activation fee JPY 3,850 to 0) plus the site header (new subscribers PayPay JPY 12,000 / Visa JPY 7,000) and an All Connect roundup on Nov 27, 2026 for plan prices"
+    "source": "LINEMO official press release Nov 23, 2026 (read Nov 28, 2026: PayPay add-on JPY 8,000 on Best Plan V and JPY 4,000 on Best Plan, apply Nov 23 - Dec 6, activation by the month after, activation fee JPY 3,850 to 0) plus the site header (new subscribers PayPay JPY 12,000 / Visa JPY 7,000) and an All Connect roundup on Nov 27, 2026 for plan prices",
+    "cn_usable": false
   },
   "tencent-cloudbase-miniprogram-ai-pack": {
     "title": "[China]Tencent CloudBase mini-program growth plan (phase 2): 1B tokens and 100,000 images free, plus a 6-month environment (apply by Dec 31)",
@@ -9547,7 +9554,8 @@
       "Confirm Musinsa money and coupons arrive on the registered number, and keep the line to 12/28"
     ],
     "risk": "Zero won depends on points, so tasks must keep going up to the cap; the line has to stay active until 12/28 or the perks can be clawed back; coupons and the bag are limited; it only works for Korean nationals, so foreign residents cannot open the plan.",
-    "source": "SKT air official event page (read 2026-11-28: four plans at zero won after bonus-pack points, 100GB at 3,900 won, air X at 6,900 won, Musinsa money for the first 300, two 15% coupons, 2,500 bags, 11/22-12/2, line kept to 12/28) + SK Telecom newsroom release 2026-11-22 + Musinsa event notice 2026-11-22 + Ppomppu thread 2026-11-25"
+    "source": "SKT air official event page (read 2026-11-28: four plans at zero won after bonus-pack points, 100GB at 3,900 won, air X at 6,900 won, Musinsa money for the first 300, two 15% coupons, 2,500 bags, 11/22-12/2, line kept to 12/28) + SK Telecom newsroom release 2026-11-22 + Musinsa event notice 2026-11-22 + Ppomppu thread 2026-11-25",
+    "cn_usable": false
   },
   "halo-post-training-competition-2026": {
     "title": "[Global]Halo post-training contest: free entry, $1.5M compute and API credits plus $200k cash (apply by Nov 30)",
