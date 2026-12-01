@@ -21810,7 +21810,7 @@
   "brand": "Swarms Cloud",
   "domain": "swarms.world",
   "category": "ai",
-  "value": "$15 免费积分（新号+注册 $5 共 $20）",
+  "value": "$15 兑码＋$5 注册积分",
   "value_num": 20,
   "cost": "真正免费",
   "highlight": "在 Credits 里兑码 SWARMSFLASH 立得 $15 免费积分（新号另有 $5 注册积分），充值每次额外加赠 20%；Pro 前 3 个月半价至 $10/月，黑五与网一订阅户 token 免单",
@@ -21819,8 +21819,8 @@
   "end": "2026-12-02",
   "verified": true,
   "last_verified": "2026-12-02",
-  "content": "2026黑五5项：①优惠码SWARMSFLASH兑$15免费积分（每账号一次，截至12/2太平洋时间），②Free方案账号开通月付Pro/Premium前3个月半价（Pro $19.99→$10/月，Premium $100→$50/月），含首次Pro的7天试用；③新年付订阅在常规15%折扣上再减10%（Pro首年$183.51）；④每次充值额外赠20%积分（充$25得$30）；⑤11/27黑五与11/30网一，Pro/Premium订阅户token费用全免（agent、图片、搜索另计）。免费积分可用于GPT-5.6、Claude Opus 5、Gemini 3.1 Pro等模型与图工作流、agent批处理等高级端点。",
-  "conditions": "SWARMSFLASH每账号限兑一次，在设置→Credits→Redeem a code输入；半价只对当前无有效订阅的账号、且仅前3个月；年付折扣仅限新订阅首年；免费token只在11/27、11/30对Pro/Premium订阅户生效；整体截至2026-12-02（太平洋时间）。",
+  "content": "2026黑五5项：①优惠码SWARMSFLASH兑$15免费积分（每账号一次，截至12/2太平洋时间），新账号另有 $5 注册积分（定价页 Credit on sign-up 写 $5.00，三档一致）——合计 $20 额度；②Free方案账号开通月付Pro/Premium前3个月半价（Pro $19.99→$10/月，Premium $100→$50/月），含首次Pro的7天试用；③新年付订阅在常规15%折扣上再减10%（Pro首年$183.51）；④每次充值额外赠20%积分（充$25得$30）；⑤11/27黑五与11/30网一，Pro/Premium订阅户token费用全免（agent、图片、搜索另计）。官方两处口径不一：黑五页说 $15 够在「any model」上跑第一批 agent，定价页却把 GPT-5.6／Claude Opus 5／Gemini 3.1 Pro 与五个端点（graph workflow、agent/swarm batch、reasoning agent、grid）列为订阅专属，免费 key 调用直接 403——按定价页为准，免费额度只够跑公共模型与基础端点。",
+  "conditions": "SWARMSFLASH每账号限兑一次，在设置→Credits→Redeem a code输入；半价只对当前无有效订阅的账号、且仅前3个月；年付折扣仅限新订阅首年；免费token只在11/27、11/30对Pro/Premium订阅户生效；整体截至2026-12-02（太平洋时间）；免费档只有基础端点与公共模型，高级模型与五个 batch/graph 端点在免费 key 上直接 403；年付一次付清、无试用期，只对新年付首年生效。",
   "steps": [
    "注册/登录 cloud.swarms.world",
    "设置 → Credits，输入 SWARMSFLASH 并兑换，$15 立即到账",
@@ -21828,7 +21828,7 @@
    "想长期用可在黑五页开 Pro（前 3 个月 $10/月），11/27 与 11/30 安排批量任务"
   ],
   "url": "https://cloud.swarms.world/black-friday",
-  "source": "Swarms Cloud 官方黑五活动页（2026-11-18 核对）｜2026-11-26 重核：cloud.swarms.world/black-friday 与 swarms.ai 官方博文均写明活动至 2026-12-02（太平洋时间），SWARMSFLASH $15 免费额度、充值 20% 加赠仍在｜2026-11-28 重核：官方黑五页可打开，仍写明全部优惠至2026-12-02（太平洋时间）、SWARMSFLASH每账号兑一次、充值+20%、11/27与11/30订阅户token免单，价格档位（Pro $10/月、Premium $50/月、Pro年付$183.51）与页面一致。；2026-12-01 复核：cloud.swarms.world/black-friday 200，fine print 仍写全部优惠 11-27 至 12-02（太平洋时间）、SWARMSFLASH 每账号一次至 12-02、充值每次+20%、前3个月半价、年付首年再减10%。｜2026-12-02 08:15 复核：页面仍写「Friday, November 27 to Wednesday, December 2, 2026」Pacific，优惠码 SWARMSFLASH $15、Free 账号首次 3 个月半价（Pro $10／Premium $50）、新年付再减 10%（Pro 首年 $183.51）、每次充值加赠 20%、11/27 与 11/30 token 全免；本轮页面未再提 $5 注册积分与「起步 $20」",
+  "source": "Swarms Cloud 官方黑五活动页（2026-11-18 核对）｜2026-11-26 重核：cloud.swarms.world/black-friday 与 swarms.ai 官方博文均写明活动至 2026-12-02（太平洋时间），SWARMSFLASH $15 免费额度、充值 20% 加赠仍在｜2026-11-28 重核：官方黑五页可打开，仍写明全部优惠至2026-12-02（太平洋时间）、SWARMSFLASH每账号兑一次、充值+20%、11/27与11/30订阅户token免单，价格档位（Pro $10/月、Premium $50/月、Pro年付$183.51）与页面一致。；2026-12-01 复核：cloud.swarms.world/black-friday 200，fine print 仍写全部优惠 11-27 至 12-02（太平洋时间）、SWARMSFLASH 每账号一次至 12-02、充值每次+20%、前3个月半价、年付首年再减10%。｜2026-12-02 08:15 复核：页面仍写「Friday, November 27 to Wednesday, December 2, 2026」Pacific，优惠码 SWARMSFLASH $15、Free 账号首次 3 个月半价（Pro $10／Premium $50）、新年付再减 10%（Pro 首年 $183.51）、每次充值加赠 20%、11/27 与 11/30 token 全免；本轮页面未再提 $5 注册积分，但定价页「Credit on sign-up $5.00」与「New accounts start with $5.00 of credit」仍在（三档一致）",
   "risk": "免费积分有有效期且按模型扣费较快；订阅会自动续费到常规价格，用完记得取消；高级端点的 agent/图片/搜索费用不在免费 token 范围内。",
   "status": "expiring_soon",
   "added_at": "2026-11-19T07:58:34+08:00",
