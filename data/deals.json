@@ -14884,7 +14884,7 @@
    "买付费套餐时在12/31前用7折券，结账前确认折后价"
   ],
   "url": "https://www.jetfimobile.com/ads/MGM2025",
-  "source": "JetFi 官方邀请好友活动页（2026-12-01 实读：新会员全球110国免费eSIM流量＋全馆eSIM 7折券、App内邮箱注册填邀请码、Google登录无法填码、券至2026-12-31、官网不能邀请）＋ JetFi 合作条款（gogoout 2025 公告列110国与1GB/500MB/300MB分档、24小时）与 Perk.hk 2026-10-13 核实记录（兑换至12/31、兑换后180天内开通）；2026-12-01 复核：JetFi 官网为 JS 页、本次未能直读目的地清单，暂不标 cn_usable",
+  "source": "JetFi 官方邀请好友活动页（2026-12-01 实读：新会员全球110国免费eSIM流量＋全馆eSIM 7折券、App内邮箱注册填邀请码、Google登录无法填码、券至2026-12-31、官网不能邀请）＋ JetFi 合作条款（gogoout 2025 公告列110国与1GB/500MB/300MB分档、24小时）与 Perk.hk 2026-10-13 核实记录（兑换至12/31、兑换后180天内开通）；2026-12-01 复核：官方邀请页写明 110 国任选一地且含中国大陆，App 内云端兑换，标 cn_usable",
   "risk": "官方活动页只写「110国免费eSIM」，具体流量分档与24小时来自官方合作条款与第三方核实，兑换时以App内券面为准；站内不提供个人推荐码；Google登录无法补填；免费流量只含一地、只24小时，跨地要另买；港/澳/中国大陆版部分iPhone不支持eSIM；7折券的最低消费与上限未公布。",
   "status": "active",
   "kyc_level": "none",
@@ -14901,7 +14901,7 @@
   "geo_restriction": [
    "GLOBAL"
   ],
-  "cn_usable": false
+  "cn_usable": true
  },
  {
   "id": "firefox-builtin-vpn-unlimited-2027",

@@ -10448,7 +10448,7 @@
     ],
     "risk": "The official page only says a 110-country free eSIM; the allowance tiers and the 24 hours come from JetFi's partner terms and third-party checks, so the voucher shown in the app governs. The site does not publish personal referral codes. Google sign-in cannot add a code later. The free data is one country and 24 hours only, so crossing borders needs a paid plan. Some Hong Kong, Macau and mainland-China iPhone models do not support eSIM, and the coupon's minimum spend and cap are not published.",
     "source": "JetFi official invite-friends page (read 2026-12-01: new members get free 110-country eSIM data plus a 30% off eSIM coupon, email signup with invite code in the app, Google sign-in cannot enter a code, coupon valid to 2026-12-31, no inviting on the website) + JetFi partner terms (a 2025 gogoout announcement listing the 110 countries and the 1GB/500MB/300MB tiers for 24 hours) and Perk.hk check of 2026-10-13 (redeem by 12/31, activate within 180 days)",
-    "cn_usable": false
+    "cn_usable": true
   },
   "stayon-free-trial-esim": {
     "title": "[Global] StayOn free trial eSIM: 500MB for 7 days (Turkey 1GB), 20 destinations",
