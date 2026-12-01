@@ -1084,6 +1084,8 @@
     modal.setAttribute("aria-hidden", "false");
     document.body.style.overflow = "hidden";
     capSheet();
+    /* 入场动画结束后 transform 归位，再量一次（与投稿弹窗同一套节奏） */
+    setTimeout(capSheet, 280);
     // 故意不聚焦输入框：避免手机键盘弹出遮住筛选面板
     var closeBtn = $(".sheet-close", modal);
     if (closeBtn && !mqMobile.matches) closeBtn.focus({ preventScroll: true });
@@ -1129,11 +1131,24 @@
     el.style.maxHeight = avail.toFixed(1) + "px";
     /* 先落 max-height 再量高度：量到的是「被卡住之后」的真实高度，居中才不会把顶边挤出去 */
     var h = Math.min(el.offsetHeight || avail, avail);
-    var top = box.top + PANEL_PAD + Math.max(0, (avail - h) / 2);
+    /* 投稿弹窗手机端用 top:50% + translateY(-50%) 居中，而入场动画（fill: both）会把
+       -50% 一直挂在 transform 上——动画优先于内联样式，写 transform:none 也盖不住。
+       所以这里不关 transform，而是把居中要的那段位移补偿到 top 里：
+       可视 top = style.top + translateY，反推 style.top = 目标 top - translateY。 */
+    var ty = 0;
+    var tf = window.getComputedStyle(el).transform;
+    if (tf && tf !== "none") {
+      var m = tf.match(/matrix\(([^)]+)\)/);
+      if (m) {
+        var parts = m[1].split(",");
+        var v = parseFloat(parts[5]);
+        if (!isNaN(v)) ty = v;
+      }
+    }
+    var top = box.top + PANEL_PAD + Math.max(0, (avail - h) / 2) - ty;
     el.style.top = top.toFixed(1) + "px";
     el.style.bottom = "auto";
     el.style.marginTop = "0";
-    el.style.transform = "none";
   }
 
   function unfitPanel(el) {
@@ -1527,6 +1542,9 @@
       openedAt = Date.now();                 /* 提交时算 elapsed_ms */
       submitDialog.showModal();
       syncDialogFit();
+      /* 入场动画 240ms 结束后 transform 才真正落定（手机端是 translateY(-50%)），
+         这里再量一次把位置收正——只有几 px 的修正，看不出跳。 */
+      setTimeout(syncDialogFit, 280);
       document.documentElement.classList.add("dialog-open");
       /* 桌面端直接聚焦名称框；手机端不自动聚焦，避免一打开就弹键盘、把卡片顶到最上面。
          手机端把焦点显式放在 <dialog> 自己身上（tabindex="-1"）：不这么做时浏览器会自己挑
