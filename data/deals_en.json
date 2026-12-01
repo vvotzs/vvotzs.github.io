@@ -10769,5 +10769,45 @@
     ],
     "risk": "No root means no Docker and no Node daemons; the 35GB tier covers only five domains; a single Dallas location is mediocre from China; cheap shared hosting gets oversold and neighbours slow your CPU and IO.",
     "source": "RackNerd Black Friday page, Shared Hosting section, read 2026-12-01 (Shared-35GB $9.49/yr, 5 domains, 35GB SSD, 5TB/month; 90GB $21.99; 200GB $49.88; LiteSpeed, CloudLinux, Softaculous, AdminBolt, free SSL, daily backups, migration, Dallas; LVE 1 core/2GB/80MB per second/15,000 IOPS/200 entry processes/220 processes)"
+  },
+  "northwest-free-identity-domain": {
+    "title": "[US] Northwest free identity bundle: domain registration and annual renewal free up to $25 each, with WHOIS privacy, 250MB hosting and email",
+    "highlight": "A US registered-agent firm gives away the starter stack: a domain registered and renewed free up to $25 of value each year with WHOIS privacy, plus 250MB WordPress hosting with an AI site builder, a 250MB mailbox, a local-area-code VoIP line and brand monitoring — the page states there is no trial period and no purchase required.",
+    "regions": "[US] US local phone area code and US hosting; dozens of TLDs available, sign-up reachable worldwide",
+    "value": "$25 registration + $25 a year renewal (about $50 a year), plus hosting, email and a phone line",
+    "content": "Northwest's Free Identity Services bundles what a new business needs to start at zero: domain registration and annual renewal each covered up to $25 of value, with WHOIS domain privacy; the entry hosting tier gives you a WordPress template and AI site builder with 250MB of storage and 128MB of memory on open-source tooling you can migrate away from; plus one business mailbox with 250MB and 100 sends a day, a VoIP phone line with a local area code on iOS and Android, and a monthly brand-monitoring report on 1–2 keywords. The page says plainly there are no trial periods and no purchase required.",
+    "conditions": "You register a Northwest account and pass card verification (non-US cards are often declined as card denied); domains priced above $25 need the difference paid; 250MB storage and 128MB memory only suit a static site or light WordPress; the free renewal applies to one domain up to $25 a year.",
+    "steps": [
+      "Open northwestregisteredagent.com/free-identity-services and click Get Started",
+      "Fill in the details and pass card verification (verified, not charged — switch cards or stop if declined)",
+      "Search for a TLD; anything at or under $25 registration is free, premium names need the difference",
+      "Pick a template or the AI builder, point the domain, and hosting, email and the phone line come with it",
+      "Follow the official guide to set the MX records if you want to receive mail on the custom domain"
+    ],
+    "risk": "The NodeLoc thread (Oct 2026) has several people stuck on the final card-verification step with card denied, and a very low pass rate for non-US cards; some never even see a card field and still cannot finish. 128MB of memory will buckle on WooCommerce or a plugin-heavy site. Brand monitoring is only a monthly report, not trademark protection. The free value is capped at $25 a year; premium TLDs and extra domains are paid.",
+    "source": "Official Free Identity Services page, read 2026-12-01 (domain registration and annual renewal up to $25 of value each with WHOIS privacy; 250MB storage / 128MB memory hosting with AI builder; one 250MB mailbox at 100 sends a day; local-area-code VoIP line; 1–2 keyword brand monitoring; stated no trial periods or purchases required); NodeLoc thread t/112625",
+    "url": "https://www.northwestregisteredagent.com/free-identity-services",
+    "source_url": "https://www.nodeloc.com/t/112625",
+    "brand_en": "Northwest Registered Agent"
+  },
+  "neoheberg-free-vps-ipv6": {
+    "title": "[France] NeoHeberg free VPS: €0 a month, 512MB and 5GB SSD, no card (IPv6 only)",
+    "highlight": "A genuinely free box in Paris: 512MB RAM, 5GB SSD, 25% of a vCPU, 250GB of traffic a month, one automatic backup and root with a choice of OS; signup is a username, email and password with no card. The catch is IPv6 only — IPv4 costs €1.50 a month extra — and it is a container rather than a full VM.",
+    "regions": "[France] Paris; public IPv6 only (no IPv4 and no NAT egress), so your own network needs IPv6 to SSH in directly",
+    "value": "€0 a month (IPv4 adds €1.50 a month)",
+    "content": "NeoHeberg lists its VPS Free as \"Gratuit · 0 Coin · 0,00 € / mois · sans carte bancaire\": 512MB of RAM, 5GB of SSD, 25% of one vCPU, 250GB of bandwidth a month, one automatic backup, root access with a choice of OS, Debian 13 by default and one public IPv6 address. Signing up needs only a username, email and password, plus a bot check and two-factor authentication. The trade-offs are explicit: every VPS is IPv6 only, with no IPv4 and no NAT egress, so IPv4-only services such as GitHub need another route, and the server runs as an isolated container with no custom kernel and no disk encryption.",
+    "conditions": "Signup is card-free but needs a username, email and password plus a bot check; IPv6 only, with IPv4 at €1.50 a month; a container rather than a full VM, so no custom kernel; 250GB a month and 25% of a vCPU only suit small sites and bots.",
+    "risk": "IPv6-only is a hard gate: a home network without IPv6 cannot even SSH in, so a tunnel such as Cloudflare Tunnel becomes one more moving part; anything IPv4-only (pulling from GitHub, for example) needs another route; the specs are small and sustained CPU or memory work will be throttled; free-tier terms can change, so keep production off it.",
+    "steps": [
+      "Open neoheberg.fr/fr/prices, find VPS Free and click Commencer gratuitement",
+      "Register with a username, email and password and pass the bot check (no card)",
+      "Create the instance, choosing the OS, hostname, root password and SSH key",
+      "Check your own network has IPv6 before SSHing in; otherwise use Cloudflare Tunnel",
+      "Add the €1.50-a-month dedicated IPv4 from the panel if you need one"
+    ],
+    "url": "https://neoheberg.fr/fr/prices",
+    "source": "NeoHeberg official pricing page, read 2026-12-01 (VPS Free: 0 Coin / €0.00 a month / no bank card; 512MB RAM, 5GB SSD, 25% vCPU, 250GB bandwidth a month, one backup, root with OS choice, public IPv6 included, IPv4 optional at €1.50 a month)",
+    "source_url": "",
+    "brand_en": "NeoHeberg"
   }
 }

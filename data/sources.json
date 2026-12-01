@@ -242,7 +242,7 @@
       "lang": "zh",
       "status": "active",
       "added_at": "2026-11-21T10:30:00Z",
-      "last_crawled_at": "2026-11-30T09:01:19Z",
+      "last_crawled_at": "2026-12-01T06:42:36Z",
       "last_hit_at": "2026-11-29T19:15:07Z",
       "search_domains": [
         "x.com"
@@ -266,7 +266,7 @@
       "lang": "zh",
       "status": "active",
       "added_at": "2026-11-21T10:30:00Z",
-      "last_crawled_at": "2026-11-30T09:01:19Z",
+      "last_crawled_at": "2026-12-01T06:42:36Z",
       "last_hit_at": "2026-11-29T10:08:46Z",
       "entry_url": "https://mini.appdo.xyz/rss.json",
       "zero_streak": 0
@@ -286,7 +286,7 @@
       "lang": "en",
       "status": "active",
       "added_at": "2026-11-21T10:30:00Z",
-      "last_crawled_at": "2026-11-30T09:01:19Z",
+      "last_crawled_at": "2026-12-01T06:42:36Z",
       "last_hit_at": "2026-11-29T10:08:46Z",
       "entry_url": "https://news.ycombinator.com/rss",
       "zero_streak": 0
@@ -306,7 +306,7 @@
       "lang": "en",
       "status": "active",
       "added_at": "2026-11-21T10:30:00Z",
-      "last_crawled_at": "2026-11-30T09:01:19Z",
+      "last_crawled_at": "2026-12-01T06:42:36Z",
       "last_hit_at": "2026-11-29T10:08:46Z",
       "zero_streak": 0
     },
@@ -328,7 +328,7 @@
       "entry_url": "https://www.promodescuentos.com/rss/todas",
       "zero_streak": 0,
       "note": "RSS 直连 200（普通 UA，无 Cloudflare），30 条/次，item 带 <category> 与 pepper:merchant 商家+价格；分组 feed 可补读 /rss/grupo/gratis（免单）、/rss/grupo/telefonia-celular（手机通讯）",
-      "last_crawled_at": "2026-11-30T09:01:19Z",
+      "last_crawled_at": "2026-12-01T06:42:36Z",
       "last_hit_at": "2026-11-29T10:08:46Z"
     },
     {
@@ -349,7 +349,7 @@
       "entry_url": "https://yeeach.com/category/daily/feed/",
       "zero_streak": 0,
       "note": "WordPress 分类 feed 直连 200（2026-11-28 实测两次，无 Cloudflare），15 条/次，北京时间每天约 05:00 发一篇「要福利每日分享」。feed 的 description 只有开头摘要，正文要读文章页（/?p=<id> 会 301 到 /<id>/<slug>/）。日报主体是开源软件 / AI 工具，优惠部分常引自乐无限 lewuxian.com 频道，这类条目多半已被其他源收过，收录一律回溯品牌官网。2026-11-28 首读最近 6 篇（11-23~11-28）无新增：PrivJet 1GB eSIM、Kiro 1 万积分、AWS Quick 30 天、IPv64 免费 DynDNS、URnetwork 住宅出口均已收录；11-28 篇里还盘点了本站 vvotzs.github.io。",
-      "last_crawled_at": "2026-11-30T09:01:19Z",
+      "last_crawled_at": "2026-12-01T06:42:36Z",
       "last_hit_at": "2026-11-29T07:16:43Z"
     },
     {
@@ -370,7 +370,7 @@
       "entry_url": "https://agent.sb/api/discussions?sort=-createdAt&page%5Blimit%5D=20",
       "zero_streak": 0,
       "note": "Flarum 论坛，JSON:API 直连 200、约 0.35s，带不带 UA 都可（2026-11-28 实测 4 次）；首页 HTML 同日也已恢复 200，此前 HTTP 500 应为临时故障，故不走首页抓取。列表按发帖时间倒序，用 attributes.title / createdAt / slug 筛线索，正文读 /api/discussions/<id> 的 included.posts[].attributes.contentHtml（首帖常被截断，长贴要开原文）。帖内套路多：裸贴虚拟卡 / 接码卡号（11-26 Vultr 帖贴了三张）、账号拼车与代充转售、MITM 绕过资格（「免费 1 个月 Gemini Ultra」即此类）、linux.sb/jump 带签名的返佣跳转——只作线索，收录一律回溯品牌官网，卡号与跳转码不得转载。",
-      "last_crawled_at": "2026-11-30T09:01:19Z",
+      "last_crawled_at": "2026-12-01T06:42:36Z",
       "last_hit_at": "2026-11-29T10:08:46Z"
     },
     {
@@ -468,8 +468,8 @@
       "lang": "zh",
       "status": "active",
       "added_at": "2026-11-21T10:30:00Z",
-      "last_crawled_at": "2026-11-30T09:01:19Z",
-      "last_hit_at": "2026-11-29T10:08:46Z",
+      "last_crawled_at": "2026-12-01T06:42:36Z",
+      "last_hit_at": "2026-12-01T06:42:36Z",
       "entry_url": "https://www.nodeloc.com/latest.md",
       "zero_streak": 0
     },
@@ -486,7 +486,7 @@
       "lang": "zh",
       "status": "active",
       "added_at": "2026-11-21T10:30:00Z",
-      "last_crawled_at": "2026-11-29T19:15:07Z",
+      "last_crawled_at": "2026-12-01T06:42:36Z",
       "last_hit_at": "2026-11-29T10:08:46Z",
       "zero_streak": 0,
       "note": "**2026-12-01 复核**：游客访问 https://www.hostloc.com/forum.php 返回 200 但是 Discuz「提示信息/请登录」页（12KB），拿不到板块列表；需登录 cookie 或改用可读板块页/搜索。用户 Yvn 同日反馈 forum.php 偶发 500，若 5xx 先重试再判。 **2026-12-01 13:05 复核**：https://hostloc.com/forum.php 301 → hostloc.com 后 200，但仍 12KB 的 Discuz「提示信息」登录墙，拿不到板块列表；需登录 cookie 或改用可读板块页。",
@@ -507,7 +507,7 @@
       "lang": "zh",
       "status": "active",
       "added_at": "2026-11-21T10:30:00Z",
-      "last_crawled_at": "2026-11-29T19:15:07Z",
+      "last_crawled_at": "2026-12-01T06:42:36Z",
       "last_hit_at": "2026-11-29T10:08:46Z",
       "zero_streak": 0
     },
@@ -566,7 +566,7 @@
       "lang": "zh",
       "status": "active",
       "added_at": "2026-11-21T10:30:00Z",
-      "last_crawled_at": "2026-11-29T10:08:46Z",
+      "last_crawled_at": "2026-12-01T06:42:36Z",
       "last_hit_at": "2026-11-29T10:08:46Z",
       "search_domains": [
         "ecitizen.forum"
@@ -609,7 +609,7 @@
       "lang": "zh",
       "status": "active",
       "added_at": "2026-11-21T10:30:00Z",
-      "last_crawled_at": "2026-11-29T10:08:46Z",
+      "last_crawled_at": "2026-12-01T06:42:36Z",
       "last_hit_at": "2026-11-29T10:08:46Z",
       "search_domains": [
         "www.flyert.com"
@@ -631,7 +631,7 @@
       "lang": "zh",
       "status": "active",
       "added_at": "2026-11-21T10:30:00Z",
-      "last_crawled_at": "2026-11-29T19:15:07Z",
+      "last_crawled_at": "2026-12-01T06:42:36Z",
       "last_hit_at": "2026-11-29T10:08:46Z",
       "search_domains": [
         "www.naixi.net"
@@ -654,7 +654,7 @@
       "lang": "zh",
       "status": "active",
       "added_at": "2026-11-21T10:30:00Z",
-      "last_crawled_at": "2026-11-30T09:01:19Z",
+      "last_crawled_at": "2026-12-01T06:42:36Z",
       "last_hit_at": "2026-11-29T10:08:46Z",
       "search_domains": [
         "2libra.com"
@@ -676,7 +676,7 @@
       "lang": "zh",
       "status": "active",
       "added_at": "2026-11-21T10:30:00Z",
-      "last_crawled_at": "2026-11-29T19:15:07Z",
+      "last_crawled_at": "2026-12-01T06:42:36Z",
       "last_hit_at": "2026-11-29T10:08:46Z",
       "search_domains": [
         "www.free8.net"
@@ -790,7 +790,7 @@
       "lang": "en",
       "status": "active",
       "added_at": "2026-11-21T10:30:00Z",
-      "last_crawled_at": "2026-11-29T19:15:07Z",
+      "last_crawled_at": "2026-12-01T06:42:36Z",
       "last_hit_at": "2026-11-29T10:08:46Z",
       "search_domains": [
         "www.withgoddess.com"
@@ -849,7 +849,7 @@
       "lang": "en",
       "status": "active",
       "added_at": "2026-11-21T10:30:00Z",
-      "last_crawled_at": "2026-11-29T10:08:46Z",
+      "last_crawled_at": "2026-12-01T06:42:36Z",
       "last_hit_at": "2026-11-29T10:08:46Z",
       "zero_streak": 0
     },
@@ -903,7 +903,7 @@
       "lang": "en",
       "status": "active",
       "added_at": "2026-11-21T10:30:00Z",
-      "last_crawled_at": "2026-11-29T10:08:46Z",
+      "last_crawled_at": "2026-12-01T06:42:36Z",
       "last_hit_at": "2026-11-29T10:08:46Z",
       "zero_streak": 0
     },
@@ -920,7 +920,7 @@
       "lang": "en",
       "status": "active",
       "added_at": "2026-11-21T10:30:00Z",
-      "last_crawled_at": "2026-11-29T10:08:46Z",
+      "last_crawled_at": "2026-12-01T06:42:36Z",
       "last_hit_at": "2026-11-29T10:08:46Z",
       "zero_streak": 0
     },
@@ -937,7 +937,7 @@
       "lang": "en",
       "status": "active",
       "added_at": "2026-11-21T10:30:00Z",
-      "last_crawled_at": "2026-11-29T10:08:46Z",
+      "last_crawled_at": "2026-12-01T06:42:36Z",
       "last_hit_at": "2026-11-29T10:08:46Z",
       "zero_streak": 0
     },
@@ -954,7 +954,7 @@
       "lang": "en",
       "status": "active",
       "added_at": "2026-11-21T10:30:00Z",
-      "last_crawled_at": "2026-11-29T10:08:46Z",
+      "last_crawled_at": "2026-12-01T06:42:36Z",
       "last_hit_at": "2026-11-29T10:08:46Z",
       "zero_streak": 0
     },
@@ -988,7 +988,7 @@
       "lang": "en",
       "status": "active",
       "added_at": "2026-11-21T10:30:00Z",
-      "last_crawled_at": "2026-11-29T10:08:46Z",
+      "last_crawled_at": "2026-12-01T06:42:36Z",
       "last_hit_at": "2026-11-29T10:08:46Z",
       "zero_streak": 0
     },
@@ -1075,7 +1075,7 @@
       "lang": "en",
       "status": "active",
       "added_at": "2026-11-21T10:45:00Z",
-      "last_crawled_at": "2026-11-29T10:08:46Z",
+      "last_crawled_at": "2026-12-01T06:42:36Z",
       "last_hit_at": "2026-11-29T10:08:46Z",
       "keyword_pool": "topup",
       "entries": [
@@ -1665,7 +1665,7 @@
       "lang": "en",
       "status": "active",
       "added_at": "2026-11-21T10:30:00Z",
-      "last_crawled_at": "2026-11-28T17:59:55Z",
+      "last_crawled_at": "2026-12-01T06:42:36Z",
       "last_hit_at": "2026-10-05T19:30:00Z",
       "entry_url": "https://milelion.com/feed/",
       "note": "2026-11-30 Zov 拍板 P2→P0（#25623）。新加坡里程/信用卡站。**入口实测**：/feed/ 200 / 15.4KB / 10 条，最新 2026-11-30 04:19（StanChart Journey Card S$1,000+ 开户礼：3 股 Amazon + S$50 现金）、11-30（新航新座椅的充电选项）、11-29（Citi Rewards 旅行类交易黑名单）、11-29（KrisFlyer × Shangri-La 会籍匹配与积分换算）、11-28（AMEX KrisFlyer 卡评测）——日均 2~4 篇，3 小时一轮足够。**robots 200，但明确 `disallow: /?s=` 与 `/search/`**：用户同批给的 https://milelion.com/?s=esim 属被禁查询串，**只能人工/浏览器点看，不作抓取入口**；调度入口仍是 /feed/。站点地图在 /sitemaps.xml。**口径**：以新加坡卡与里程活动为主，金额 S$，须写清是否限新加坡居民、需本地收入或护照；卡评测/攻略不收，只收带开户礼、返现、里程加成与截止日的活动，并回发卡行官方页核。"
@@ -1704,7 +1704,7 @@
       "lang": "en",
       "status": "active",
       "added_at": "2026-11-21T10:30:00Z",
-      "last_crawled_at": "2026-11-28T17:59:55Z",
+      "last_crawled_at": "2026-12-01T06:42:36Z",
       "last_hit_at": "2026-10-04T13:30:00Z",
       "entry_url": "https://soyacincau.com/tag/esim/feed/",
       "note": "2026-11-30 Zov 拍板 P2→P0（#25623）。马来西亚科技媒体。**实测：eSIM 标签 feed /tag/esim/feed/ 200 / 10 条**（最新 Klook 可保存未用完的 eSIM 流量 11-18、ZTE U15S 4G 随身 WiFi 9-21、GXBank App 开卖 Firsty 旅行 eSIM 7-13、Hotlink 5G 旅行 SIM 4 国无限 7-02、U Mobile 免费 7 天 ULTRA5G eSIM 试用 4-07）——标签更新约每月 1~3 条；全站 /feed 200 / 10 条是全品类流水（汽车、手机、电信政策），3 小时一轮也拉得起。**调度以标签 feed 为主、全站 feed 作补充**（标签很久无新稿时改读全站 feed 找 eSIM / 免费流量 / 电子钱包活动）。robots 200 只禁 /wp-admin/，无查询串限制（/?s= 可人工用）。**口径**：马区活动多需本地号码或 GXBank 账户，条目写清资格；金额 RM，套餐要写清有效期与流量上限。"
@@ -1724,7 +1724,7 @@
       "lang": "en",
       "status": "active",
       "added_at": "2026-11-21T10:30:00Z",
-      "last_crawled_at": "2026-11-28T17:59:55Z",
+      "last_crawled_at": "2026-12-01T06:42:36Z",
       "last_hit_at": "2026-10-03T22:30:00Z",
       "entry_url": "https://www.lowyat.net/news-sitemap.xml",
       "note": "2026-11-30 Zov 拍板 P2→P0（#25623）。马来西亚科技/电信新闻站。**重要：robots.txt 明确 `Disallow: /feed/`、`/feed/$`、`/wp-feed`、`/*?s=`、`/search/`**——用户给的原 RSS（/feed）因此不能继续当调度入口（P2 每周一次时留下的遗留做法）。**改用**：①新闻 sitemap https://www.lowyat.net/news-sitemap.xml（200 / 6.3KB，每条带 news:publication_date，只留最近约 2 天，最新 2026-11-30 09:14）作增量锚点；②首页 https://www.lowyat.net/（200 / 807KB，SSR 直出）读标题与摘要。本轮在新闻 sitemap 上看到的相关稿：WhatsApp 旅行 eSIM 服务细节（11-30 06:14）、MCMC 公布 MySiren 十年成本、MITI 拟对外国车商立新规等。**口径**：只取带免费流量、免费 eSIM 试用、降价套餐或银行/电子钱包活动的稿；纯企业与监管新闻不收。马区金额 RM，需本地号码/账户的要写明；它在上一轮 /feed 抓取已停了很久，本轮起按 P0 每 3 小时看一次新闻 sitemap。"
@@ -1980,7 +1980,7 @@
       "lang": "en",
       "status": "active",
       "added_at": "2026-11-21T12:30:00Z",
-      "last_crawled_at": "2026-11-29T10:08:46Z",
+      "last_crawled_at": "2026-12-01T06:42:36Z",
       "last_hit_at": "2026-11-29T10:08:46Z",
       "keyword_pool": "ota_airline",
       "entries": [
@@ -2043,7 +2043,7 @@
       "entry_url": "https://www.mydealz.de/rss/alles",
       "zero_streak": 0,
       "note": "Pepper 家族德国站；/rss/alles 直连 200、30 条/次；/rss/gruppe/<slug> 分组 feed 实测 404，用主 feed",
-      "last_crawled_at": "2026-11-29T22:17:48Z",
+      "last_crawled_at": "2026-12-01T06:42:36Z",
       "last_hit_at": null
     },
     {
@@ -2106,7 +2106,7 @@
       "entry_url": "https://www.pepper.pl/rss/wszystkie",
       "zero_streak": 0,
       "note": "Pepper 家族波兰站；/rss/wszystkie 直连 200、30 条/次 2026-11-30 Zov 拍板升 P0（#25012）。他同轮给出的 eSIM 检索直达 https://www.pepper.pl/search?q=esim 实测 200 / 270KB / 140 处 esim，但该站 robots.txt 明确 `Disallow: /search`（另有 /*?search_fields=*），故不作调度入口，只在人工或浏览器核验时打开；调度入口仍为 /rss/wszystkie（robots 未禁、200/30 条）。",
-      "last_crawled_at": "2026-11-30T09:01:19Z",
+      "last_crawled_at": "2026-12-01T06:42:36Z",
       "last_hit_at": null
     },
     {
@@ -2148,7 +2148,7 @@
       "entry_url": "https://www.preisjaeger.at/rss/alle",
       "zero_streak": 0,
       "note": "Pepper 家族奥地利站；/rss/alle 直连 200、30 条/次 2026-11-30 Zov 拍板升 P0（#25012）。他同轮给出的 eSIM 检索直达 https://www.preisjaeger.at/search?q=esim 实测 200 / 127KB / 57 处 esim，但 robots.txt 同时有 `Disallow: /search` 与 `Disallow: */feed/`：搜索页不作调度入口（仅人工/浏览器核验），调度入口用 /rss/alle（不在 /feed/ 禁用规则内、200/30 条）。",
-      "last_crawled_at": "2026-11-30T09:01:19Z",
+      "last_crawled_at": "2026-12-01T06:42:36Z",
       "last_hit_at": "2026-11-26T13:30:22Z"
     },
     {
@@ -2298,7 +2298,7 @@
       "lang": "zh",
       "status": "active",
       "added_at": "2026-11-21T10:30:00Z",
-      "last_crawled_at": "2026-11-30T09:01:19Z",
+      "last_crawled_at": "2026-12-01T06:42:36Z",
       "last_hit_at": "2026-11-29T10:08:46Z",
       "tier": "P0",
       "zero_streak": 0,
@@ -2319,7 +2319,7 @@
       "lang": "zh",
       "status": "active",
       "added_at": "2026-11-21T10:30:00Z",
-      "last_crawled_at": "2026-11-30T09:01:19Z",
+      "last_crawled_at": "2026-12-01T06:42:36Z",
       "last_hit_at": "2026-11-29T10:08:46Z",
       "tier": "P0",
       "zero_streak": 0,
@@ -2343,7 +2343,7 @@
       "entry_url": "https://www.right.com.cn/forum/forum-94-1.html",
       "zero_streak": 0,
       "note": "Discuz! X3.5 无线/路由与数码论坛，2026-11-29 实测：首页 302→/forum/ 200、约 7s（国内站偏慢）。站内 RSS 已关闭（forum.php?mod=rss 返回自建「无线信号丢失」错误页，rss.php 404），robots 又禁 mod=guide（最新发表）与 forumdisplay 带 page=/filter=，故改用版面第一页 forum-94-1.html＝「全平台极客软件、App 黑科技与应用工具倾倒区」，带不带 UA 都 200、约 76KB（实测 2026-11-29 两次）、标题＋最后回复时间齐全；次级入口 forum-321-1.html（小黄鱼/拼夕夕/转转捡漏、踩坑）按需人工补看。主贴如洛雪音乐助手、PDF24、Seal 视频下载器等绿色版只作线索：站内多为转载/破解版，收录必须回溯开发者官网或品牌官方页，破解与激活工具不采。",
-      "last_crawled_at": "2026-11-30T09:01:19Z",
+      "last_crawled_at": "2026-12-01T06:42:36Z",
       "last_hit_at": "2026-11-29T10:08:46Z"
     },
     {
@@ -2362,7 +2362,7 @@
       "entry_url": "https://www.52pojie.cn/forum.php?mod=rss",
       "zero_streak": 0,
       "note": "Discuz! 软件资源与技术论坛（我爱破解），2026-11-29 实测 forum.php?mod=rss 直连 200、text/xml、8.5KB、20 条最新主题、约 2s；注意 feed 为 GBK 编码，解析需按 gbk 解码。robots 未禁 mod=rss（只禁 search.php / member.php / api 等），可自动抓。近 20 条多为绿色便携软件（X.SuperResolution、Reduce Memory、APK INFO VIEWER 等）、原创小工具与「求资源」帖——只作线索：免费/开源工具回溯作者仓库或官网核验，破解、注册机、付费资源搬运一律不采，也不转载站内附件。**2026-12-01 复核**：本机（云出口 34.222.26.163）直连 forum.php?mod=rss 返回 403 Forbidden；11-29 曾实测 200，属机房 IP 被站点/防火墙拦，不代表 RSS 停更。抓取需换住宅出口或用浏览器会话，连续 403 时按「被拦」记录，不当零产出。 **2026-12-01 13:05 复核**：本机云出口直连 forum.php?mod=rss 仍 403（拦机房 IP），非停更；换住宅出口或浏览器会话再抓，连续 403 按「被拦」记录。",
-      "last_crawled_at": "2026-11-29T19:15:07Z",
+      "last_crawled_at": "2026-12-01T06:42:36Z",
       "last_hit_at": "2026-11-29T10:08:46Z",
       "last_checked_at": "2026-12-01T13:05:00+08:00"
     },
@@ -2383,7 +2383,7 @@
       "entry_url": "https://www.jianshan.net/rss/index.xml",
       "zero_streak": 0,
       "note": "LiteBBS 版式综合社区（建站技术、域名、主机服务器、资源分享、羊毛福利），2026-11-29 实测：/rss/index.xml 带浏览器 UA 200、text/xml、13.6KB（裸 UA 403，须带 UA 抓）、23 条（前 3 条是 2025 年置顶的新人报道/版规/禁政治帖，需按 pubDate 过滤）；首页与 /?mod=guide&view=newthread 也 200，但 /forum.php 路径被 Cloudflare 拦成 403 challenge，故走 /rss/index.xml。另有板块级 feed（forum-1.xml 等）与 sitemap.xml。站内以域名/建站/主机话题为主，「本周随机红包」「黑色星期五」等福利帖只作线索，收录回溯品牌官网。",
-      "last_crawled_at": "2026-11-30T09:01:19Z",
+      "last_crawled_at": "2026-12-01T06:42:36Z",
       "last_hit_at": "2026-11-29T10:08:46Z"
     },
     {
@@ -2402,7 +2402,7 @@
       "entry_url": "https://mjj.sb/?sort=post",
       "zero_streak": 0,
       "note": "自研版式的中文主机/VPS 交流论坛（VPS 实测、CN2/9929 线路、IDC 甄别），2026-11-29 实测：无 RSS（rss.xml / atom.xml / api 全 404），robots 为 Disallow: 空（全允许）；列表入口 /?sort=post＝新帖子 200、约 62KB、首屏 30+ 主题并带「x 分钟前」相对时间；/?sort=comment＝新评论（默认首页）。首屏即见 Almond eSIM 免费 1GB、免费 eSIM 1GB/7天 74 国、搬瓦工 45 刀/年 等羊毛帖，但约七成是站群/物理机/印度 VPS 广告帖。广告与转让只作线索，收录必回溯商家官方页，站内推广码与代理转售不采。",
-      "last_crawled_at": "2026-11-30T09:01:19Z",
+      "last_crawled_at": "2026-12-01T06:42:36Z",
       "last_hit_at": "2026-11-29T10:08:46Z"
     },
     {
@@ -2423,7 +2423,7 @@
       "entry_url": "https://linux.sb/index.php?sort=post",
       "zero_streak": 0,
       "note": "烧饼社区 LINUX.SB（AI 技术交流为主，兼主机与资源），与 sb.sb 同族但独立站点。2026-11-29 实测：无 RSS（rss.xml/atom.xml/api 404）；列表入口 /index.php?sort=post＝新帖子带浏览器 UA 200、约 164KB（裸 UA 403）、50+ 主题带相对时间（注：首页首屏混有置顶老帖，按时间过滤）；另有 sort=comment / lucky / card / red_packet。robots 声明 Content-Signal: search=yes,ai-train=no,use=reference 并屏蔽 ClaudeBot/GPTBot 等训练爬虫——本站按「reference（检索引用）」用途只读、不训练、不转载大段原文，符合其声明。站内高频为公益 AI 中转站、免费 KEY、学生优惠（Gemini 学生优惠、MLH 免费 Cursor Pro）、积分抽奖；只作线索，收录一律回溯品牌官网，公益站与共享 KEY 不收录。",
-      "last_crawled_at": "2026-11-30T09:01:19Z",
+      "last_crawled_at": "2026-12-01T06:42:36Z",
       "last_hit_at": "2026-11-29T10:08:46Z"
     },
     {
@@ -2443,7 +2443,7 @@
       "entry_url": "https://bbs.crskey.com/forum.php?mod=rss",
       "zero_streak": 0,
       "note": "繁体中文「免費資源聚集地」（Discuz!），收录免费主机/邮箱/域名/云存储/在线服务。2026-11-29 实测：首页为静态入口页（3KB），forum.php?mod=rss 直连 200、text/xml、20 条、UTF-8，title＋description＋pubDate 齐全、约 1.2s；robots 声明 Content-Signal: search=yes,ai-train=no,use=reference 并屏蔽 ClaudeBot 等训练爬虫，本站按只读引用使用、不训练不转载。近 20 帖如 Emayler 免费自定义域名邮箱、20Dragons 免费二级域名、LXI.DE 免费虚拟主机、CloudGate 100GB 云存储——与本站「免费资源」定位高度契合，但风格偏「免费即收录」：收录仍需逐条核官方条款（额度、期限、是否要域名/绑卡），免费空间与免费域名类条目按既有门槛判是否入库。**2026-12-01 复核**：forum.php?mod=rss 仍 200、application/xml、20 条，最新 2026-11-30（克罗地亚 WPinEU、WebHost 365 等），非空；用户 Yvn 反馈的「空 RSS」为瞬时，抓取失败先重试一次。 **2026-12-01 13:05 复核**：forum.php?mod=rss 200、application/xml、14.8KB、20 条，RSS 正常（Yvn 报的空 feed 未复现）。",
-      "last_crawled_at": "2026-11-30T09:01:19Z",
+      "last_crawled_at": "2026-12-01T06:42:36Z",
       "last_hit_at": "2026-11-29T10:08:46Z",
       "last_checked_at": "2026-12-01T13:05:00+08:00"
     },
@@ -2465,7 +2465,7 @@
       "entry_url": "https://www.aipromonow.com/sitemap.xml",
       "zero_streak": 0,
       "note": "中文 AI 优惠聚合站，自带人工核验：首页统计 442 条收录 / 281 条进行中 / 本周截止 35（2026-11-29 14:40 实测）。入口实测：全站在 Cloudflare 托管挑战后面（403 响应带 cf-mitigated: challenge、「Just a moment...」5KB 页），裸 curl（默认 UA）首页与 sitemap 均 403；带浏览器 UA 则稳定 200（首页 351KB / 0.06s、sitemap 1.03MB / 0.07s，2026-11-29 各连测 3 次全过）。某轮若被重新挑战（换出口 IP 或抓取频率升高时可能），改用浏览器会话开 sitemap，不要连续重试。robots.txt 全站 Allow、仅 Disallow /api/ 并声明 sitemap；无 RSS（/feed、/rss、/feed.xml、/atom.xml 均 404，/rss.xml 为 410）。主入口走 sitemap.xml：200 / 1.03MB / 0.07s / 5582 个 loc，其中 3077 条为 /promos/ 链接（中英成对，约 1540 条），带 lastmod，2026-11-29T06:29Z（北京 14:29）仍在增量更新，按 lastmod 比对即可捞出新条目与改价条目。列表页 /deals 也能 SSR 直读（25 条/页、?page=1..19、共 442 条），但默认是站内推荐序不是时间序，故以 sitemap lastmod 为准。/api/promos 虽返回 200 JSON（119KB），robots 明确 Disallow /api/，不采。详情页 SSR 结构完整：适用套餐、参与条件、领取截止（如「2026-12-15」）、领取步骤与官方来源链接，可直接引用事实。内容以 AI 订阅折扣、免费额度、体验卡、重置卡为主（Claude Guest Pass 7 天、Cursor/Qoder/OpenRouter/智谱 GLM、天翼 Xing4.1-Preview 10 亿 Tokens），与本库 ai/software 重叠度高；只作线索与事实来源，金额、资格与截止一律回溯品牌官方页。站内「社区核验 4575」等为社区指标，不作优惠价值依据。 **2026-12-01 13:05 复核**：带浏览器 UA 访问 https://www.aipromonow.com/deals 返回 200（619KB，SSR 列表可直读），sitemap.xml 也 200（1.07MB）；裸 curl 仍会 403，按既有口径带 UA 或走 sitemap。",
-      "last_crawled_at": "2026-11-30T09:01:19Z",
+      "last_crawled_at": "2026-12-01T06:42:36Z",
       "last_hit_at": "2026-11-29T19:15:07Z",
       "last_checked_at": "2026-12-01T13:05:00+08:00"
     },
@@ -2487,7 +2487,7 @@
       "entry_url": "https://www.itimo.cc/",
       "zero_streak": 0,
       "note": "个人技术资源库（页脚蜀ICP备2020031578号-2），栏目为 AI资源 / 活动教程 / 软件工具 / 精选开源项目 / AI工具导航；2026-11-29 实测首页「最新文章」10 条，日期 2026-11-25～11-28。入口：全站 SSR HTML，不带 UA 也 200（首页 117KB，1.1–1.8s）；无 RSS（/feed、/rss.xml、/feed.xml、/atom.xml 全 404）、无 API（/api/* 404）；robots 全站 Allow（Sitemap 行误写成 itimo.cc//sitemap.xml，双斜杠无碍）。sitemap.xml 534 条（527 篇 /post/）但不带 lastmod，只能按 post id 增量：id 自增且越大越新（最新 /post/111730、111729…），记下本轮最大 id 即可。分栏目列表 SSR 按日期倒序：/activity-tutorial（14 条/页，最贴合本库：URnetwork 家宽 0 成本、千问办公限时 1 月会员、讯飞白送 10 亿 token）、/ai-resource（15 条/页）、/software-tools，均有 ?page=N 翻页。正文极短（一段介绍 + 「访问地址」外链），只作线索入口，收录须开官方页核金额、截止与资格。站内混有娱乐与导航内容（云吸猫、手相术、系统镜像下载），与优惠无关的跳过；另有本站「羊毛情报局」与「AI 优惠雷达」的推介文（2026-11-27/11-28，337/430 阅读、评分 4.1），属互推，不作收录依据。",
-      "last_crawled_at": "2026-11-30T09:01:19Z",
+      "last_crawled_at": "2026-12-01T06:42:36Z",
       "last_hit_at": "2026-11-29T19:15:07Z"
     },
     {
@@ -2507,7 +2507,7 @@
       "entry_url": "https://yidinghuiziyou.com/alpha/",
       "zero_streak": 0,
       "note": "Zov 于 2026-11-30 指定接进 P0。站点是个人独立开发者的“公开试验田”（作者 X @JTao1994），优惠相关的是「商业 → 线报局 /alpha/」：AI 实时监控推特高价值博主后结构化提炼的套利情报，不是人工选品。实测（2026-11-30 04:04，新加坡时间）：全站 HTML 在 Cloudflare 托管挑战后面——裸 curl（带浏览器 UA 也试过）首页 / alpha / feed / rss.xml 全 403「Just a moment...」5.6KB；只有 robots.txt（72B，全站 Allow）、sitemap.xml（200 / 695KB / 5421 个 loc，其中 2073 条为 /alpha/ 详情，只适合一次性回捞历史，详情页同样要浏览器、不适合逐条增量）、feed.xml（200 / 20KB / 28 条，但只是博客文章 RSS，不含线报）能直连。**抓取必须走浏览器会话**（browser_navigate 打开列表页再读快照）。列表页 /alpha/ 共 2072 条、104 页、每页 20 条，服务端直出（快照即可读到标题+完整摘要+类型+紧迫度），筛选参数可用：?type=直接套利 / 基建红利 / 流量红利 / 新词热词，?date=1d|3d|7d，?urgency=critical|high|medium|low，?page=N。近 7 天实测：直接套利 14 条、基建红利 18 条（约 4-5 条/天），含量为 TradingView / Raycast / ElevenLabs / Grok / Adobe / Kling / Renoise / ZenMux / Qoder 等 AI 订阅限时折扣与免费额度重置。**列表页只有摘要，没有官方链接**：详情页 /alpha/<id>/ 才给「查看原文 ↗」（原始推文）+ 官方页 / GitHub / 目标站外链，以及套利逻辑、执行门槛、时间窗口、起步成本、分步操作，收录必须进详情页拿官方链接回溯核价。噪声控制：流量红利（平台政策、SEO 空白词）与新词热词（模型发布新闻）与本库无关，只看直接套利 + 基建红利；同一促销会被拆成多条（TradingView 黑五 4 条、Renoise 2 条），按 dedup_key 合并。情报源本身与 x-deals 有重叠（都来自 X），它的增量价值在已过滤+已结构化+带官方链接，金额与截止仍以品牌官方页为准。",
-      "last_crawled_at": "2026-11-30T09:01:19Z",
+      "last_crawled_at": "2026-12-01T06:42:36Z",
       "last_hit_at": null
     },
     {
@@ -2528,7 +2528,7 @@
       "entry_url": "https://taofai.com/feed.xml",
       "zero_streak": 0,
       "note": "中文「实测型」免费资源库（2026-11-30 实测）：首页自述 314 条已核实资源（免费 GPU 19 / 免费 VPS·云服务 106 / 免费 API 154 / eSIM 与境外号 31）+ 78 篇实测玩法 + 94 条额度哨兵事件，每日滚动复核（11-29 复核 194 条），每条标「本站实测」或「官方核实」，并写明额度、是否绑卡、验证日期，过期下架、缩水标注——与本库 cloud / ai / esim 三类的收录口径高度一致，且核实标注方式值得借用。入口：feed.xml 直连 200（带不带 UA 都是 200，21.7KB），30 条/次；2026-11-30 00:00 最新一条，覆盖 11-28~11-30 三天，节奏约 10 条/天，含 FiberState 黑五独服、DartNode 闪购、E2B 新号 $100 沙盒额度等（多为官网核实的具体档位）。feed 只有标题+摘要，档位/截止以文章页与品牌官方页为准；「额度哨兵」（Codex / Claude 官方重置记录）属事件记录，不作优惠收录。 首抓回看 30 天只命中 feed 里的 30 条（feed 本身就是近 3 天），成本可控。 2026-11-30 Zov 拍板升 P0（#25012）：feed 30 条覆盖约 3 天、日均约 10 条，3 小时一轮只会看到同一批 30 条里的新增，抓取成本不变。",
-      "last_crawled_at": "2026-11-30T09:01:19Z",
+      "last_crawled_at": "2026-12-01T06:42:36Z",
       "last_hit_at": "2026-11-30T09:01:19Z"
     },
     {
@@ -2665,7 +2665,7 @@
       "entry_url": "https://server-map.com/guide/campaign-ichiran/",
       "zero_streak": 0,
       "note": "Zov 于 2026-11-30 指定接入 P0。日本独立运营的租用服务器/VPS 比价站（首页自述 20 社 74 プラン、90 篇文章、确认日 2026-11-26），页面标注广告与「税込」。**优惠本体在 /guide/campaign-ichiran/**（キャンペーン一覧）：按截止日排序的活动表，实测读到 XServer ビジネス 2026-12-09 17:00 初期费用 0 円、XServer VPS クラウド 2027-01-27 17:00 期间 3 个月延长、ColorfulBox 黑五 2026-11-24 11:00~12-08 23:59 首期 55%OFF（BOX2 36 个月 月 436 円）+ WordPress 迁移代行 0 円（优惠码 WPMOVEBF26），已结束活动单列并写明结束时刻——正是本库 cloud 分类要的「金额 + 截止 + 契约条件」。**增量锚点**：①/guide/ 文章一览按日期倒序（实测最新 2026-11-24 一批，共 90 篇）；②/log/ 更新履歴是带日期的变更日志（「某社月额 970→1,089 円」「ConoHa WING 从活动一览移除」这类都记），判断是否真有变动看这里；③sitemap-index.xml→sitemap-0.xml 约 100 条 loc 但**不带 lastmod**，不能当增量依据。**实测与注意事项**：robots.txt 200、`User-agent: * / Allow: /`；全站 SSR（Astro 输出，不带 UA 也 200），无 RSS（首页无 feed link，/feed 系列未挂），带不带浏览器 UA 都直连可读，无需浏览器。「動画·本·AI」栏目是 Abema/TSUYATA/スカパー! 等日本订阅服务的价格与退会，属 software 线索，收录前回溯各社官方页核价与期限。",
-      "last_crawled_at": "2026-11-30T09:01:19Z",
+      "last_crawled_at": "2026-12-01T06:42:36Z",
       "last_hit_at": "2026-11-30T09:01:19Z"
     },
     {
@@ -2684,7 +2684,7 @@
       "entry_url": "https://hostlist.kr/vps",
       "zero_streak": 0,
       "note": "Zov 于 2026-11-30 指定接入 P0。韩国国内的托管/VPS 费率比较库（首页自述已登记 1,368 个 plan，覆盖 웹호스팅 / VPS·클라우드 / 베어메탈 / 스토리지 / 데이터베이스 / 게임서버 / 봇·앱 / GPU / 코로케이션），按**公开定価（정가）月额**排序，不标活动价。**实测入口**：分类页 SSR 可直读（带浏览器 UA 的 curl 即拿到正文，无需浏览器）；/vps 输出「등록된 플랜 1,368개 중 일부」按价格升序的前 20 条（AWS EC2 t4g.nano 月 3,015 円、HostHatch NVMe 2GB 5,901 円…），/web 与 /use/*（如 /use/first-blog）同样 SSR 并给出最便宜 50 个 plan——韩国免费/超低价主机就藏在这里（닷홈 무료호스팅 月 0 円、카페24 뉴아우토반 절약형 500 円、닷홈 1.5G 1,000 円）。**增量注意**：站点是 Vite SPA + 预渲染（首页外壳仅 7.5KB，正文由 server/prerender.ts 预渲染），sitemap.xml 有 2,386 条 loc 但 **lastmod 全为 2026-10-27（构建日），不能用来判新旧**；没有 RSS、没有日期流，只有 /notice（공지，实测近乎空）与 /board（게시판，实测 2 篇长文）。因此按「plan 名称 + 定価」集合比对做增量：抓到新 plan 或价格变动才算 hit。**robots 明确 Disallow /search、/compare、/api/、/go/、/ad-click 与 /*?src=**，站内数据接口走的是被禁的 /api/v1/plans，不得调用，只能用预渲染 HTML。收录口径：只取免费或明显低于市场的 plan（免费虚拟主机、0 円 체험、月数百円级），并回溯商家官网核实时效、是否需实名/本地卡、是否限韩国境内。",
-      "last_crawled_at": "2026-11-30T09:01:19Z"
+      "last_crawled_at": "2026-12-01T06:42:36Z"
     },
     {
       "id": "discountesim",
@@ -2702,7 +2702,7 @@
       "entry_url": "https://discountesim.com/promo-codes",
       "zero_streak": 0,
       "note": "Zov 于 2026-11-30 指定的地址是 https://discountesim.com/blog/promo-esim，实测该页是 2026-10-02 定稿的静态长文（列 Roamic / Stellar Esim / eSIM.sm / Airalo / Orange Travel / LinkeSIM / eSIM For Travels 的 MyBestSim 折扣码，10%~20%），内容几乎不变，故**调度入口改用同站 /promo-codes**（页面自述「verified & refreshed continuously」「Expired coupons are removed from the ranking」，实测 200 / 58KB，含按折扣排序的现行码与兑换步骤），原地址只作补充阅读。**实测**：Next.js SSR，带浏览器 UA 的 curl 即拿到正文，无需浏览器；robots.txt 200 全站 Allow（仅禁 /private/、/admin/、/api/）并声明 sitemap；**无 RSS / Atom**（/feed、/rss.xml、/blog/feed 全 404）；sitemap.xml 只有一行 loc 指向 /sitemap_fr.xml（名字带 fr，实际是全站 91 条 URL），其中博客文章带各自真实 lastmod（/blog/esim-voucher 2026-11-29T01:27Z、/blog/mobimatter-esim 2026-11-26T01:32Z），可用来回捞新文；/blog 列表按日期倒序（11/30 Billion Connect、11/29 eSIM Voucher…，日均约 1 篇）。**注意**：绝大多数文章是「How to…」类 SEO 教程，只有标题含 promo code / coupon / discount / voucher / free trial 的才看；文中折扣码由第三方比价站 MyBestSim 背书，收录前须在对应服务商结算页核验码是否仍可用、折扣上限与适用套餐，码失效或仅限首单要在 conditions 写明。",
-      "last_crawled_at": "2026-11-30T09:01:19Z"
+      "last_crawled_at": "2026-12-01T06:42:36Z"
     },
     {
       "id": "technovice",
@@ -2722,7 +2722,7 @@
       "entry_url": "https://www.technovice.net/blog-feed.xml",
       "zero_streak": 0,
       "note": "Zov 于 2026-11-30 指定接入 P0。Wix 站点（自述「Independent Swiss tech publication」，主题 AI / 网络安全 / eSIM，结论多以实测表格给出）。**入口实测**：首页 <link rel=alternate type=application/rss+xml> 自带 https://www.technovice.net/blog-feed.xml，直连 200 / 16.5KB / 20 条，最新 Fri 27 Nov 2026 16:54 GMT，节奏约每周 3~5 篇。robots.txt 200、`Allow: /`（只禁 /*?lightbox=），并显式 Allow 了 GPTBot / ClaudeBot / PerplexityBot 等 AI 抓取器。**本轮高价值条目**：Yesim Promo Code November 2026（4 个码在结算页实测、最高 20%OFF）、eSIM Coupon Codes November 2026（Saily / Orbit Mobile / Nomad）、Holafly Rabattcode NOVICE（eSIM 5%、Plans 10%）、eSIM Speed Index Q4 2026（14 国 268 次测速）、Best eSIM for Europe / Travel / Germany / Austria / Portugal——正好补本库 esim 分类的「欧区实测 + 现行码」。**注意**：Wix 的 blog-feed.xml 只留最近 20 条，3 小时一轮足够；要回捞更早文章用 sitemap 的 blog-posts-sitemap.xml（带 lastmod）；同一篇会出英/德两版（偶尔还有德文独立稿），按 dedup_key 合并并保留德语版作欧区证据。金额、折扣与码一律以各服务商结算页复核后写。",
-      "last_crawled_at": "2026-11-30T09:01:19Z",
+      "last_crawled_at": "2026-12-01T06:42:36Z",
       "last_hit_at": "2026-11-30T09:01:19Z"
     },
     {
@@ -2741,7 +2741,7 @@
       "entry_url": "https://esimaddict.com/",
       "zero_streak": 0,
       "note": "Zov 于 2026-11-30 指定接入 P0。独立 eSIM 比价站：读取 113 家服务商的实时目录、509,111 个 plan、240 个目的地，按**每 GB 实价**排序（首页自述「Re-read daily at 03:45」「No markup / No paid placement」，页脚写「509,111 plans priced by the gigabyte … read November 30, 2026」）。**实测入口**：首页 SSR 直读（curl 带浏览器 UA 即 200 / 273KB，无需浏览器），一页给三样东西——①「Cheapest gigabyte right now」（日本 0.01/GB、黑山 0.04、土耳其/英国/越南 0.05）与各大洲最便宜 GB 榜；②「Codes we checked」95 个现行码 / 113 家（逐码带核验日：Bidaiesim、BuyUKeSIM、eSIMno、eSIMPal、Inbox eSIM、Keep On Roaming、LibrePass、ShrimpToast、Simbly、Tutu eSIM、ViraSIM 均为 26 Nov 结算页实测；另 18 家标「Also read, nothing live」）；③方法学与「哪些 plan 不给 GB 单价」的说明。**抓取坑（2026-11-30 实测）**：①`/feed/` 与 `/?feed=rss2` 一律 nginx **403**（浏览器 UA、Googlebot UA、Accept: application/rss+xml、Referer 全试过，返回 146~548B 的 403 页）；②`/deals/`（页脚「Promo codes」指向的折扣页）**不响应**：curl -m 30 与浏览器直接导航均在 60 秒内未 commit，点站内 Deals 链接同样；③`sitemap_index.xml` 读取超时。因此只把首页当入口；若某轮首页也超时，隔一轮再试、必要时用浏览器开首页读快照，**不要连发同样请求**。robots.txt 200：Disallow /wp-admin/、/go/（它所有购买按钮的联盟跳转）、/wp-json/、/*?sort=、/*?data=、/*?dur=——**/go/ 禁止抓**，收录只能指服务商官网原页。**用法**：本库要的是「某目的地每 GB 最低价 + 哪位服务商 + 可用码」，首页给的正是这个；它不写活动截止与门槛，写条目时金额、名额、有效期须回服务商结算页核。",
-      "last_crawled_at": "2026-11-30T09:01:19Z"
+      "last_crawled_at": "2026-12-01T06:42:36Z"
     },
     {
       "id": "himiao-picks",
@@ -2761,7 +2761,7 @@
       "entry_url": "https://himiao.cc/deals/",
       "zero_streak": 0,
       "note": "Zov 于 2026-11-30 指定接入 P0。同品牌两处站点：himiao.cc 是 HIMIAO Picks（美国 vs 中国同款价差、免费领取、好价与购买指南，中英双语），himiao.ai 是 AI 新闻站。**入口实测**：全站 SSR（静态输出，首页 148KB 直读，无需浏览器）。/deals/ 明写「Deals we've verified — Price drops we checked ourselves. Each hangs on a card and disappears when it expires」，实测 7 条在架（Amazon Echo Dot 2026 美国黑五 50%OFF $49.99（原 $99.99，11-28 08:30 核）、Suunto Run 40%OFF 等），每条带「Checked MM-DD HH:MM」核验时刻；/freebies/ 共 267 条免费领取；首页「Today's picks」每天 00:00 换一批（11-30 批：Nothing Phone (4a) Pro 17%OFF）；另有 /black-friday/（黑五专页，横幅写 VPS、手机套餐、AI perks 与科技好价）、/calendar/（特卖日历）、/price-gap/、/freebies/weekly/。**RSS 不可用（实测）**：/feed.xml 301 跳到 himiao.ai 的 AI 新闻 feed（40 条 AI 讯息，与本库无关）；/deals/feed.xml 返回 200 但**空频道、0 条**；/rss.xml、/feed/ 均 404——所以只能按 list 抓页面。robots.txt 200：Disallow /search/、/en/search/、/*?q=（搜索）、/api/、/go/（联盟跳转）、/me/、/login/、/admin/；sitemap-index.xml 1,592 条 URL 但不带 lastmod，只能靠列表页顺序与「Checked」时刻判新旧。**口径**：本站偏消费电子（手机、耳机、NAS、充电器），与本库六类重叠的是 eSIM/手机套餐、AI perks、VPS 与免费领取；纯硬件单件折扣不收（同 Pepper 家族口径）。金额与折扣率照抄卡片，下单前仍回商家页核实时价与库存。",
-      "last_crawled_at": "2026-11-30T09:01:19Z"
+      "last_crawled_at": "2026-12-01T06:42:36Z"
     },
     {
       "id": "41vps",
@@ -2779,7 +2779,7 @@
       "entry_url": "https://41vps.com/data/deals.json",
       "zero_streak": 0,
       "note": "Zov 于 2026-11-30 指定接入 P0。中文 VPS 活动聚合站（首页自述「自动汇总公开渠道的 VPS 优惠活动，标注折扣力度、循环折扣与库存状态」，数据源 LowEndTalk Offers + LowEndBox）。**入口实测（首选）**：https://41vps.com/data/deals.json 直连 200 / 229KB / content-type: application/json / access-control-allow-origin: *，结构为 {source, generated_at, count, by_source{let,leb}, records[]}；2026-11-30 06:24 UTC 读到 generated_at 2026-11-29T20:29:27Z、count 103（LET 84 / LEB 19）。每条记录字段可直接入库：thread_id / source / provider / title / url（原帖）/ vendor_url（商家活动页）/ author / posted / age_days / age_status / availability（在售·售罄·补货中·部分售罄·待确认）/ replies（含 vendor_reply_count 与 evidence 原文）/ event_type（black_friday 等）/ discount{strength, percent_max, recurring, codes, extras} / specs{vCPU·RAM·存储·带宽·CPU 型号} / prices[{amount,currency,cycle}] / flagship_price / locations / stock_hints / confidence / score / annual_eur。首页把同一份数据内联在 <script type=\"application/json\" id=\"deals-data\"> 里、表格由 JS 渲染（SSR 的表格体为空，直接读 HTML 拿不到行），所以**读 JSON 而不是读首页**。**注意**：①数据每日刷新一次（观测 generated_at 11-29 20:29 UTC，首页显示「生成于 2026-11-29 20:29 UTC」），3 小时一轮多半是同一份，用 generated_at 与 thread_id 集合比对，未变则 --mark-done；②它是二手聚合层，vendor_url 与 url 必须回溯商家活动页核价、库存与是否需实名；③「待确认」不等于有货，条目里照写；④robots.txt 200、`Allow: /`，JSON 未被禁。 **2026-12-01 13:05 复核**：/data/deals.json 200、232KB、application/json，结构为 {source, generated_at, count, by_source{let,leb}, records[]}（与本条已记一致），generated_at 2026-12-01T01:56:12Z、count 102（LET 83 / LEB 19）。",
-      "last_crawled_at": "2026-11-30T09:01:19Z",
+      "last_crawled_at": "2026-12-01T06:42:36Z",
       "last_hit_at": "2026-11-30T09:01:19Z",
       "last_checked_at": "2026-12-01T13:05:00+08:00"
     },
@@ -2801,7 +2801,7 @@
       "entry_url": "https://www.dealdoktor.de/feed/",
       "zero_streak": 0,
       "note": "Zov 于 2026-11-30 指定接入 P0（2026-11-26 那次因「与 mydealz 高度重复」未挂源，本轮按指示接入）。德国老牌优惠社区/博客（WordPress）。**入口实测**：`/feed/` 直连 200 / 193KB / **10 条/次**，最新 Sun 29 Nov 2026 19:15 GMT，发帖间隔约 15 分钟（19:15 / 19:00 / 18:45 / 18:30…），**3 小时一轮只看 10 条会漏**，需按页回补：`/feed/?paged=2`、`/feed/?paged=3` 实测各 200、各 10 条（起点 17:15 / 15:38），三页约覆盖 4 小时，抓完再判。robots.txt 200：禁 /search/、/tag/、/shops/、/goto/、/go/、/members/、/coupon/ 等，/feed/ 与 /deals/ 未禁；首页 <link rel=alternate> 亦声明该 feed。**别踩的坑**：`/deals/feed/` 与 `/feed/deals/` 看着像分类 feed，实测返回的是 **220KB 的 JPEG 字节流**（不是 feed），不要拿它当入口；`/feed/?post_type=deal` 与 `/feed/` 同一份。**内容与口径**：全品类德国羊毛流水（11-29 一批：Vodafone 网络 45~100GB 5G 月 6,99 €、100GB 9,99 € 每月可解约、Verivox 车险换保 + 60 € 代金券、WhatsApp 每日代金券、Netflix/Disney+/RTL+ 打包 17,50 €、GRATIS 试用（Geld-Zurück），也有 McCain 薯条、阅读灯、音乐剧票这类日用杂货）。**只挑本库六类**（手机套餐/eSIM、银行与换保返现、流媒体与软件、AI 额度、云与 VPS、Crypto），日用杂货与单件折扣不收；德区条目区服标 [德区]，金额为 € 含税价，「monatlich kündbar」这类可解约条件写进 conditions。",
-      "last_crawled_at": "2026-11-30T09:01:19Z",
+      "last_crawled_at": "2026-12-01T06:42:36Z",
       "last_hit_at": "2026-11-30T09:01:19Z"
     },
     {
@@ -2820,7 +2820,8 @@
       ],
       "lang": "zh",
       "entry_url": "https://esimtao.com/zh/deals/free-trials",
-      "note": "Zov 于 2026-11-30 指定接入 P0（#25590）。中文 eSIM 比价站（页头自述 Loaded 6208 Plans、2026-11 Verified）。**实测入口**：/zh/deals/free-trials（200 / 108KB，SSR 直出，带浏览器 UA 的 curl 即拿到正文，无需浏览器），计数器写「🎁 12 Free · 💳 6 Card/OTA · 🎟️ 6 Promo」，逐条列 Nomad 1GB 体验包（81 目的地）、Roamless $1.25~$5.00 启动金（160+ 国）、Eskimo 500MB / 130 国 / 2 年、Red Bull Mobile 100MB~1GB（码 TRAVELDEALZ）、GigSky × Visa 最高 3GB / 15 天，每条带「2026年核验有效」标注；同级 /zh/deals 是总览（12 Free / 6 Card/OTA / 6 Promo + 0 月租保号卡 giffgaff +44 / Club SIM + eSTK 写卡教程），保号与硬件线索都在这里。**抓取**：robots.txt 200、`User-agent: * / Allow: /`，只禁 /.env、/.git/、/*.map、/api/orders 与带 search/sort/view/price_min/price_max/kyc/hotspot 的查询参数，故只抓干净路径、不要附 ?sort= 一类参数；**无 RSS**（/feed、/rss、/zh/feeds 全 404）；sitemap.xml 491KB、另有 sitemap-zh.xml，带 lastmod，可一次性回捞历史，日常增量看列表页顺序与「核验」标注。**口径**：页面自述「2026 全网验证」，但额度、目的地数与有效期一律回服务商官方条款核；含号卡（+44 / Club SIM）按 9 维参数核查后再入库。"
+      "note": "Zov 于 2026-11-30 指定接入 P0（#25590）。中文 eSIM 比价站（页头自述 Loaded 6208 Plans、2026-11 Verified）。**实测入口**：/zh/deals/free-trials（200 / 108KB，SSR 直出，带浏览器 UA 的 curl 即拿到正文，无需浏览器），计数器写「🎁 12 Free · 💳 6 Card/OTA · 🎟️ 6 Promo」，逐条列 Nomad 1GB 体验包（81 目的地）、Roamless $1.25~$5.00 启动金（160+ 国）、Eskimo 500MB / 130 国 / 2 年、Red Bull Mobile 100MB~1GB（码 TRAVELDEALZ）、GigSky × Visa 最高 3GB / 15 天，每条带「2026年核验有效」标注；同级 /zh/deals 是总览（12 Free / 6 Card/OTA / 6 Promo + 0 月租保号卡 giffgaff +44 / Club SIM + eSTK 写卡教程），保号与硬件线索都在这里。**抓取**：robots.txt 200、`User-agent: * / Allow: /`，只禁 /.env、/.git/、/*.map、/api/orders 与带 search/sort/view/price_min/price_max/kyc/hotspot 的查询参数，故只抓干净路径、不要附 ?sort= 一类参数；**无 RSS**（/feed、/rss、/zh/feeds 全 404）；sitemap.xml 491KB、另有 sitemap-zh.xml，带 lastmod，可一次性回捞历史，日常增量看列表页顺序与「核验」标注。**口径**：页面自述「2026 全网验证」，但额度、目的地数与有效期一律回服务商官方条款核；含号卡（+44 / Club SIM）按 9 维参数核查后再入库。",
+      "last_crawled_at": "2026-12-01T06:42:36Z"
     },
     {
       "tier": "P0",
@@ -2837,7 +2838,8 @@
       ],
       "lang": "en",
       "entry_url": "https://esimguide.com/deals",
-      "note": "Zov 于 2026-11-30 指定 /free-esims 接入 P0（#25590）；实测同站 /deals 更适合做调度入口，两者都留。**入口实测**：/deals（200 / 295KB，Next.js SSR，带浏览器 UA 的 curl 即拿正文）页头写「19 Active Deals · 50% Max Savings · 18 Providers」，逐条列 Wanderly 10%（码 ESIMGUIDE）、Roamix 10%、Saily 5%、Skyalo 5%、LightSIM 10%（首单）、AirPlans 10%（每人一次）、MyEsimGlobal 20%、Orbit Mobile 20%、RedteaGo 5%、HiRoaming 10%（仅续单）、ESIM.DOG 5%、Esimatic 10%，并标「No Expiration / First purchase only / Selected plans only」；用户指定的 /free-esims（200 / 379KB）按目的地列免费额度——GigSky 最高 500MB / 3–7 天 / 173 国、Roamless 最高 625MB / 无过期 / 164 国、Wanderly 最高 500MB / 1–7 天 / 101 国，页面自述「read from each provider's live plan feed」。**抓取**：robots 200 全站 Allow，但 **Disallow /go/（它的联盟跳转）与 /api/md/**，收录只能指服务商官网；**无 RSS**（/feed、/rss.xml、/atom.xml 全 404）；sitemap.xml 483 条 loc，其中 82 条带真实 lastmod，可回捞新文。**口径**：码由本站于结算页实测，仍须在下单前于服务商结算页复核可用性、折扣上限与是否仅限首单；免费额度按国家不同，条目必须带目的地，本站为北美视角，欧区码要在服务商页核可用区。"
+      "note": "Zov 于 2026-11-30 指定 /free-esims 接入 P0（#25590）；实测同站 /deals 更适合做调度入口，两者都留。**入口实测**：/deals（200 / 295KB，Next.js SSR，带浏览器 UA 的 curl 即拿正文）页头写「19 Active Deals · 50% Max Savings · 18 Providers」，逐条列 Wanderly 10%（码 ESIMGUIDE）、Roamix 10%、Saily 5%、Skyalo 5%、LightSIM 10%（首单）、AirPlans 10%（每人一次）、MyEsimGlobal 20%、Orbit Mobile 20%、RedteaGo 5%、HiRoaming 10%（仅续单）、ESIM.DOG 5%、Esimatic 10%，并标「No Expiration / First purchase only / Selected plans only」；用户指定的 /free-esims（200 / 379KB）按目的地列免费额度——GigSky 最高 500MB / 3–7 天 / 173 国、Roamless 最高 625MB / 无过期 / 164 国、Wanderly 最高 500MB / 1–7 天 / 101 国，页面自述「read from each provider's live plan feed」。**抓取**：robots 200 全站 Allow，但 **Disallow /go/（它的联盟跳转）与 /api/md/**，收录只能指服务商官网；**无 RSS**（/feed、/rss.xml、/atom.xml 全 404）；sitemap.xml 483 条 loc，其中 82 条带真实 lastmod，可回捞新文。**口径**：码由本站于结算页实测，仍须在下单前于服务商结算页复核可用性、折扣上限与是否仅限首单；免费额度按国家不同，条目必须带目的地，本站为北美视角，欧区码要在服务商页核可用区。",
+      "last_crawled_at": "2026-12-01T06:42:36Z"
     },
     {
       "tier": "P0",
@@ -2857,7 +2859,8 @@
       ],
       "lang": "de",
       "entry_url": "https://www.kostenlos.de/post-sitemap.xml",
-      "note": "Zov 于 2026-11-30 指定接入 P0（#25590）；同日 #25662 再拍板：入口从 /gratis-esim 单页扩到整站相关栏目，/gratis-esim 留作对照。**入口实测**：主站 post-sitemap.xml（200 / 405KB / 783 条 URL，全部带 lastmod，2026-11-30 09:00 UTC 仍在刷新）——这站每天多个整点都会更新部分页面的 lastmod，按「lastmod + 新增 URL」判增删最省事；/gratis-esim（200 / 209KB）是 2026-05-24 定稿的指南，表列 airalo 多国活动、AT&T 100GB / 30 天（限 iPhone）、esim.io 500MB / 1 天、eSimFLAG 无限 2 天（码 FREE2）、eskimo 1GB / 2 年（码 US-GLOBAL1GB）、firsty 无限（广告制），作德区 eSIM 证据与对照。**站点构成（严格过滤）**：主站以 Gewinnspiele（抽奖）、Gratisproben（实物小样）、Gratis Zeitschriften、Extrem günstig 为主，**只筛银行账户 / Cashback / eSIM / 软件 / AI 等符合本站六类的线上可领优惠，严禁收录德国实物小样与抽奖**。近期命中的类别：Girokonto 开户奖励（如 Openbank 300€ 奖励、Santander 200€、Florin Mastercard）、eSIM 免费额度、免费软件与在线服务。**抓取坑**：robots 200 —— Disallow /wp/wp-admin/、/pdf/、/user-uebersicht/*、**/go/ 与 /goto/**（所有外链跳转），收录只能指商家官网；/rss 与 /feed 虽 200 但只给 9 条且多为 2018–2025 的旧精选（不按时间排序），/feed?paged=2 同样，**不要当主入口**。德区金额含 MwSt，照抄后回商家页核。**2026-12-01 复核**：Gratis-eSIM 汇总表有陈旧条目（用户 Yvn 反馈：部分已结束/改规则），表内每条都必须回品牌官网核实后再收，不能直接照抄表格与标题。"
+      "note": "Zov 于 2026-11-30 指定接入 P0（#25590）；同日 #25662 再拍板：入口从 /gratis-esim 单页扩到整站相关栏目，/gratis-esim 留作对照。**入口实测**：主站 post-sitemap.xml（200 / 405KB / 783 条 URL，全部带 lastmod，2026-11-30 09:00 UTC 仍在刷新）——这站每天多个整点都会更新部分页面的 lastmod，按「lastmod + 新增 URL」判增删最省事；/gratis-esim（200 / 209KB）是 2026-05-24 定稿的指南，表列 airalo 多国活动、AT&T 100GB / 30 天（限 iPhone）、esim.io 500MB / 1 天、eSimFLAG 无限 2 天（码 FREE2）、eskimo 1GB / 2 年（码 US-GLOBAL1GB）、firsty 无限（广告制），作德区 eSIM 证据与对照。**站点构成（严格过滤）**：主站以 Gewinnspiele（抽奖）、Gratisproben（实物小样）、Gratis Zeitschriften、Extrem günstig 为主，**只筛银行账户 / Cashback / eSIM / 软件 / AI 等符合本站六类的线上可领优惠，严禁收录德国实物小样与抽奖**。近期命中的类别：Girokonto 开户奖励（如 Openbank 300€ 奖励、Santander 200€、Florin Mastercard）、eSIM 免费额度、免费软件与在线服务。**抓取坑**：robots 200 —— Disallow /wp/wp-admin/、/pdf/、/user-uebersicht/*、**/go/ 与 /goto/**（所有外链跳转），收录只能指商家官网；/rss 与 /feed 虽 200 但只给 9 条且多为 2018–2025 的旧精选（不按时间排序），/feed?paged=2 同样，**不要当主入口**。德区金额含 MwSt，照抄后回商家页核。**2026-12-01 复核**：Gratis-eSIM 汇总表有陈旧条目（用户 Yvn 反馈：部分已结束/改规则），表内每条都必须回品牌官网核实后再收，不能直接照抄表格与标题。",
+      "last_crawled_at": "2026-12-01T06:42:36Z"
     },
     {
       "tier": "P0",
@@ -2874,7 +2877,8 @@
       ],
       "lang": "de",
       "entry_url": "https://www.smartzone.de/kostenlose-und-sehr-guenstige-esim-angebote-fuers-ausland-im-check/",
-      "note": "Zov 于 2026-11-30 指定接入 P0（#25590）。德国科技门户 Smartzone 的 eSIM 汇总文（<title>「Übersicht: Alle eSIM Angebote für den Urlaub: günstig bis kostenlos」，署名 Tedesco、2026-11-26 发布，200 / 486KB，SSR 直读无需浏览器）。**正文结构**：按服务商列 Eskimo 1GB 无有效期、Red Bull MOBILE 1.1GB / 100+ 国、Nomad 1GB / 3 天、Horizon 1GB 含瑞士、GigSky、Firsty 等免费与超低价档，并给「eSIM vs 漫游」结论——正好补本库德区/欧区 eSIM 证据。**抓取**：robots 200（Disallow */?s=*、/prg.php、/wp-admin/、/cgi-bin/）；**没有 eSIM 标签 feed（/tag/esim/feed/ 404）**；全站 /feed/ 200 但 2.3MB、一次 50 条且以手机与家电评测为主，不值得每轮拉。故调度入口就是这条汇总文，按「Verfasst am」与正文增删判是否更新（同一篇会随服务商调整反复改）。**口径**：金额是德区含 19% MwSt 的报价，条目要写清适用国家、优惠码与有效期；合约类（Vertragsdeals）必须写明月费、最短合约期与解约条件；文中若有 affiliate 链接不得直接当原文链接。"
+      "note": "Zov 于 2026-11-30 指定接入 P0（#25590）。德国科技门户 Smartzone 的 eSIM 汇总文（<title>「Übersicht: Alle eSIM Angebote für den Urlaub: günstig bis kostenlos」，署名 Tedesco、2026-11-26 发布，200 / 486KB，SSR 直读无需浏览器）。**正文结构**：按服务商列 Eskimo 1GB 无有效期、Red Bull MOBILE 1.1GB / 100+ 国、Nomad 1GB / 3 天、Horizon 1GB 含瑞士、GigSky、Firsty 等免费与超低价档，并给「eSIM vs 漫游」结论——正好补本库德区/欧区 eSIM 证据。**抓取**：robots 200（Disallow */?s=*、/prg.php、/wp-admin/、/cgi-bin/）；**没有 eSIM 标签 feed（/tag/esim/feed/ 404）**；全站 /feed/ 200 但 2.3MB、一次 50 条且以手机与家电评测为主，不值得每轮拉。故调度入口就是这条汇总文，按「Verfasst am」与正文增删判是否更新（同一篇会随服务商调整反复改）。**口径**：金额是德区含 19% MwSt 的报价，条目要写清适用国家、优惠码与有效期；合约类（Vertragsdeals）必须写明月费、最短合约期与解约条件；文中若有 affiliate 链接不得直接当原文链接。",
+      "last_crawled_at": "2026-12-01T06:42:36Z"
     },
     {
       "tier": "P0",
@@ -2893,7 +2897,8 @@
       ],
       "lang": "en",
       "entry_url": "https://www.freebiesupermarket.com/freebies",
-      "note": "Zov 于 2026-11-30 指定接入 P0（#25590）。英国免费样/免费服务目录（自述「Free since 2016」「25 categories」「New freebies added daily」，2026-11-30 实测 200 / 85KB，SSR 直读、无需浏览器）。**站点以英国线下免费与实物小样为主**（Days Out 博物馆免费入场、店内粉底小样、食品试吃、赌场免费转盘），**严格筛选铁律：只取符合本站六类（AI / eSIM / 银行 / Cloud / 软件 / Crypto）的线上可领优惠，不收线下博物馆、实物试用与抽奖**。本库相关栏目：/freebies/mobile-phones-and-sim-cards（英国免费 SIM、免费流量、号码工具——实测在架仅 CallerCheck 一条，属工具型免费服务）、/freebies/technology-electrical（免费软件与试用：Shotcut、DaVinci Resolve、darktable、Thunderbird、Notepad++ 等，多为长期免费开源软件，只能当线索而不是限时活动）、/freebies/money 与 /freebies/finance-insurance（现金/银行类）、/freebies/education-learning。**抓取**：**无 RSS**（/feed、/rss.xml 全 404）；sitemap.xml 200 / 174KB，lastmod 2026-11-29T23:59；每个条目带「Added DD Mon YYYY」与 uses 计数，按 Added 日期 + URL 集合判增减，条目页写明领取条件与截止。robots 200：Disallow /visit/（它自己的点击统计跳转）、/admin、/health。**口径**：收录前回品牌官方页核是否仍可领、是否限英国地址/手机号；同一批里与六类无关的实物样品一律跳过。"
+      "note": "Zov 于 2026-11-30 指定接入 P0（#25590）。英国免费样/免费服务目录（自述「Free since 2016」「25 categories」「New freebies added daily」，2026-11-30 实测 200 / 85KB，SSR 直读、无需浏览器）。**站点以英国线下免费与实物小样为主**（Days Out 博物馆免费入场、店内粉底小样、食品试吃、赌场免费转盘），**严格筛选铁律：只取符合本站六类（AI / eSIM / 银行 / Cloud / 软件 / Crypto）的线上可领优惠，不收线下博物馆、实物试用与抽奖**。本库相关栏目：/freebies/mobile-phones-and-sim-cards（英国免费 SIM、免费流量、号码工具——实测在架仅 CallerCheck 一条，属工具型免费服务）、/freebies/technology-electrical（免费软件与试用：Shotcut、DaVinci Resolve、darktable、Thunderbird、Notepad++ 等，多为长期免费开源软件，只能当线索而不是限时活动）、/freebies/money 与 /freebies/finance-insurance（现金/银行类）、/freebies/education-learning。**抓取**：**无 RSS**（/feed、/rss.xml 全 404）；sitemap.xml 200 / 174KB，lastmod 2026-11-29T23:59；每个条目带「Added DD Mon YYYY」与 uses 计数，按 Added 日期 + URL 集合判增减，条目页写明领取条件与截止。robots 200：Disallow /visit/（它自己的点击统计跳转）、/admin、/health。**口径**：收录前回品牌官方页核是否仍可领、是否限英国地址/手机号；同一批里与六类无关的实物样品一律跳过。",
+      "last_crawled_at": "2026-12-01T06:42:36Z"
     },
     {
       "tier": "P0",
@@ -2912,7 +2917,8 @@
       ],
       "lang": "zh",
       "entry_url": "https://jidan.si/rss.xml",
-      "note": "Zov 于 2026-11-30 指定接入 P0（#25590）。中文站自述「AI 免费额度、免费模型与新用户活动」。**入口实测**：/rss.xml 直连 200 / 24.5KB / 40 条，更新极密——2026-11-30 当天 03:05 至 09:03 就发了 6 条：HowToFix 注册送 $50 额度（免绑卡，可调 grok-4.7 / DeepSeek V4.1 Flash）、OpenCode Go 匿名模型 HungerG Free（阶跃 Step 5）、ChatGPT Business 装插件送工作区额度（QuickStart 每人 $50、上限 $250，7 天内跑通、额度 30 天有效）、CentrixNodes 黑五码 BF75（1C1GB $0.64/月、续费同价、美国 Buffalo、需信用卡）、CCode 免费版每月 $10 额度、可灵黄金会员 7 天 ¥5.99 试用。每条 description 已含金额、码、期限与「免绑卡 / 需信用卡」条件，可直接进候选池。**抓取**：robots 200，只禁 /api/、/go/、/search、/*?q=（收录不得挂 /go/ 跳转）；sitemap.xml 63KB；首页 SSR。**口径**：文中「免费」多为新客额度或首购折扣，写条目须核清：额度是否永久、是否需绑卡、是否自动续费（可灵那条明写试用后首月 ¥46、之后 ¥58/月）；「隐藏通道 / 非公开福利」（如 WorkBuddy 用 VideoGen 提示词调 MiniMax H3）只在官方文档或可实测时收录，不写规避式用法。"
+      "note": "Zov 于 2026-11-30 指定接入 P0（#25590）。中文站自述「AI 免费额度、免费模型与新用户活动」。**入口实测**：/rss.xml 直连 200 / 24.5KB / 40 条，更新极密——2026-11-30 当天 03:05 至 09:03 就发了 6 条：HowToFix 注册送 $50 额度（免绑卡，可调 grok-4.7 / DeepSeek V4.1 Flash）、OpenCode Go 匿名模型 HungerG Free（阶跃 Step 5）、ChatGPT Business 装插件送工作区额度（QuickStart 每人 $50、上限 $250，7 天内跑通、额度 30 天有效）、CentrixNodes 黑五码 BF75（1C1GB $0.64/月、续费同价、美国 Buffalo、需信用卡）、CCode 免费版每月 $10 额度、可灵黄金会员 7 天 ¥5.99 试用。每条 description 已含金额、码、期限与「免绑卡 / 需信用卡」条件，可直接进候选池。**抓取**：robots 200，只禁 /api/、/go/、/search、/*?q=（收录不得挂 /go/ 跳转）；sitemap.xml 63KB；首页 SSR。**口径**：文中「免费」多为新客额度或首购折扣，写条目须核清：额度是否永久、是否需绑卡、是否自动续费（可灵那条明写试用后首月 ¥46、之后 ¥58/月）；「隐藏通道 / 非公开福利」（如 WorkBuddy 用 VideoGen 提示词调 MiniMax H3）只在官方文档或可实测时收录，不写规避式用法。",
+      "last_crawled_at": "2026-12-01T06:42:36Z"
     },
     {
       "tier": "P0",
@@ -2950,7 +2956,8 @@
       ],
       "lang": "ja",
       "entry_url": "https://digimaga.jp/tag/esim/feed/",
-      "note": "Zov 于 2026-11-30 指定 /?s=eSIM 接入 P0（#25623）。日本手机/通信媒体。**干净入口是标签 feed**：/tag/esim/feed/ 直连 200 / 20 条——最新 2026-11-26（グローカルネット『Glocal eSIM』专用 App 上线，iOS/Android）、11-24（トリファ × JAL ABC 海外 eSIM，JMB 番号 100 円 5 マイル；Japan Travel SIM 12-01 起支持 5G；ベリーeSIM JMB 会员先着 10,000 名 700 円券）、11-11（IIJmio 追加 iPad mini 动作确认机型；TRAVeSIM 早割り最大 20%OFF 三段折扣）。用户给的 /?s=eSIM 实测 200（robots 未禁查询串），但结果页只给摘要且排序不定，列作人工补充检索。**抓取**：WordPress，robots 200（仅禁 /wp-admin/，另有 wp-sitemap.xml 与 sitemap.xml）；全站 /feed 也是 200 / 20 条但以家电与 Amazon 黑五特卖为主，故走标签 feed。**口径**：日区金额为税込，名额与截止（ベリーeSIM「先着 10,000 名」）照抄并回运营商官方页核；纯新品/资费改定新闻不算优惠，只有带免费额度、优惠码或キャンペーン期限的才收。**2026-12-01 复核**：标签 feed 仍 200 / 20 条，最新一条 2026-11-26（グローカルネット Glocal eSIM App），11-24 有三条 eSIM 活动；但 20 条里混着 Plaud One、HUAWEI WATCH 6 等非 eSIM 新品稿，主 /feed 依旧以 Amazon 黑五特卖为主（用户 Yvn 2026-12-01 也报「全是 Amazon 促销、标签 feed 偏旧」）。**筛选口径（本轮起）**：只取带免费额度、优惠码或明确截止日的条目，产品发布 / 资费改定 / 穿戴设备新闻一律跳过；标签 feed 更新约 2–3 天一条，若连续 3 轮零命中，按 plan_round 的自动降级规则转为 P1，不用手改。"
+      "note": "Zov 于 2026-11-30 指定 /?s=eSIM 接入 P0（#25623）。日本手机/通信媒体。**干净入口是标签 feed**：/tag/esim/feed/ 直连 200 / 20 条——最新 2026-11-26（グローカルネット『Glocal eSIM』专用 App 上线，iOS/Android）、11-24（トリファ × JAL ABC 海外 eSIM，JMB 番号 100 円 5 マイル；Japan Travel SIM 12-01 起支持 5G；ベリーeSIM JMB 会员先着 10,000 名 700 円券）、11-11（IIJmio 追加 iPad mini 动作确认机型；TRAVeSIM 早割り最大 20%OFF 三段折扣）。用户给的 /?s=eSIM 实测 200（robots 未禁查询串），但结果页只给摘要且排序不定，列作人工补充检索。**抓取**：WordPress，robots 200（仅禁 /wp-admin/，另有 wp-sitemap.xml 与 sitemap.xml）；全站 /feed 也是 200 / 20 条但以家电与 Amazon 黑五特卖为主，故走标签 feed。**口径**：日区金额为税込，名额与截止（ベリーeSIM「先着 10,000 名」）照抄并回运营商官方页核；纯新品/资费改定新闻不算优惠，只有带免费额度、优惠码或キャンペーン期限的才收。**2026-12-01 复核**：标签 feed 仍 200 / 20 条，最新一条 2026-11-26（グローカルネット Glocal eSIM App），11-24 有三条 eSIM 活动；但 20 条里混着 Plaud One、HUAWEI WATCH 6 等非 eSIM 新品稿，主 /feed 依旧以 Amazon 黑五特卖为主（用户 Yvn 2026-12-01 也报「全是 Amazon 促销、标签 feed 偏旧」）。**筛选口径（本轮起）**：只取带免费额度、优惠码或明确截止日的条目，产品发布 / 资费改定 / 穿戴设备新闻一律跳过；标签 feed 更新约 2–3 天一条，若连续 3 轮零命中，按 plan_round 的自动降级规则转为 P1，不用手改。",
+      "last_crawled_at": "2026-12-01T06:42:36Z"
     },
     {
       "tier": "P0",
@@ -2969,7 +2976,8 @@
       ],
       "lang": "ja",
       "entry_url": "https://www.appbank.net/tag/esim/feed/",
-      "note": "Zov 于 2026-11-30 指定 /tag/esim 接入 P0（#25623）。日本 iPhone/App 媒体 AppBank 的 eSIM 标签 feed：**/tag/esim/feed/ 直连 200 / 40 条**，与 digimaga 同日覆盖同批活动（Glocal eSIM 专用 App、JAL ABC eSIM、ベリーeSIM 700 円先着 1 万名、Japan Travel SIM 5G），另有办理条件稿（「即モバ」eKYC：IC チップ读取 + 人脸拍摄），可交叉印证。**抓取**：robots 200——`# Disallow: /tag/` 是注释掉的，标签页与标签 feed 均可抓（其余禁 /iphoneappimages/、/*?amp=1*、/*?p=*、/*?q=*、/*?utm_*、/*type=*、/*?page=0）；全站 /feed 200 / 40 条但以游戏、漫画与 Amazon 特卖为主，故只走标签 feed；sitemap.xml 200。**口径**：站内大量 PR/キャンペーン 转载，金额、名额与截止一律回运营商/服务商官方页核；同一条活动常与 digimaga 重复，按 dedup_key 合并并保留日文原文作证据。"
+      "note": "Zov 于 2026-11-30 指定 /tag/esim 接入 P0（#25623）。日本 iPhone/App 媒体 AppBank 的 eSIM 标签 feed：**/tag/esim/feed/ 直连 200 / 40 条**，与 digimaga 同日覆盖同批活动（Glocal eSIM 专用 App、JAL ABC eSIM、ベリーeSIM 700 円先着 1 万名、Japan Travel SIM 5G），另有办理条件稿（「即モバ」eKYC：IC チップ读取 + 人脸拍摄），可交叉印证。**抓取**：robots 200——`# Disallow: /tag/` 是注释掉的，标签页与标签 feed 均可抓（其余禁 /iphoneappimages/、/*?amp=1*、/*?p=*、/*?q=*、/*?utm_*、/*type=*、/*?page=0）；全站 /feed 200 / 40 条但以游戏、漫画与 Amazon 特卖为主，故只走标签 feed；sitemap.xml 200。**口径**：站内大量 PR/キャンペーン 转载，金额、名额与截止一律回运营商/服务商官方页核；同一条活动常与 digimaga 重复，按 dedup_key 合并并保留日文原文作证据。",
+      "last_crawled_at": "2026-12-01T06:42:36Z"
     },
     {
       "tier": "P0",
@@ -2988,7 +2996,8 @@
       ],
       "lang": "pt",
       "entry_url": "https://tecnoblog.net/sobre/esim/",
-      "note": "Zov 于 2026-11-30 指定 /sobre/esim/ 接入 P0（#25623）。巴西头部科技站的 eSIM 专题页（200 / 181KB，SSR 直读、无需浏览器）：先给 eSIM 定义与兼容说明，再按时间倒序列约 50 篇相关稿，最新几条正是本库要的——WhatsApp 推出旅行 eSIM 数据包、Nubank 开放 NuCel 免费试用期、Airalo 推出跨行程单张 eSIM、Opera for Android 免费 eSIM 3GB、Claro 改善国际漫游、Vivo 下调漫游价、TIM 允许 Android↔iPhone 转移 eSIM。**抓取坑**：/tag/esim/ 与 /sobre/esim/feed/ 都不给 feed（回落到专题页本身）；全站 /feed/ 1.5MB、/noticias/feed/ 627KB 都是全站流水（front 页只留 8~10 条），不宜每轮拉；故按专题页前 10~15 条的 URL 集合做增量，需要更多新稿时再读 /noticias/feed/。robots 200，禁 /wp-admin/、/wp-json/、/search 类参数、/date/、/loja/、/descontos-*、/curso/ 等；/publieditoriais 未禁但全是软文，只当线索。**口径**：葡语巴西区，运营商活动多限 CPF/本地号码，条目必须写清「是否需巴西税号」；Nubank/NuCel 这类同时是 bank 类线索，按银行规则补官方来源 + 独立 DP。**2026-12-01 复核**：浏览器 UA 的 curl 直读专题页 200 / 181KB；不带 UA 的裸 curl 返回 403（UA 过滤，用户 Yvn 2026-12-01 用 curl 也遇 403）。抓取必须带浏览器 UA，或改用浏览器 / fetch 会话；403 不代表下架，不要据此归档。"
+      "note": "Zov 于 2026-11-30 指定 /sobre/esim/ 接入 P0（#25623）。巴西头部科技站的 eSIM 专题页（200 / 181KB，SSR 直读、无需浏览器）：先给 eSIM 定义与兼容说明，再按时间倒序列约 50 篇相关稿，最新几条正是本库要的——WhatsApp 推出旅行 eSIM 数据包、Nubank 开放 NuCel 免费试用期、Airalo 推出跨行程单张 eSIM、Opera for Android 免费 eSIM 3GB、Claro 改善国际漫游、Vivo 下调漫游价、TIM 允许 Android↔iPhone 转移 eSIM。**抓取坑**：/tag/esim/ 与 /sobre/esim/feed/ 都不给 feed（回落到专题页本身）；全站 /feed/ 1.5MB、/noticias/feed/ 627KB 都是全站流水（front 页只留 8~10 条），不宜每轮拉；故按专题页前 10~15 条的 URL 集合做增量，需要更多新稿时再读 /noticias/feed/。robots 200，禁 /wp-admin/、/wp-json/、/search 类参数、/date/、/loja/、/descontos-*、/curso/ 等；/publieditoriais 未禁但全是软文，只当线索。**口径**：葡语巴西区，运营商活动多限 CPF/本地号码，条目必须写清「是否需巴西税号」；Nubank/NuCel 这类同时是 bank 类线索，按银行规则补官方来源 + 独立 DP。**2026-12-01 复核**：浏览器 UA 的 curl 直读专题页 200 / 181KB；不带 UA 的裸 curl 返回 403（UA 过滤，用户 Yvn 2026-12-01 用 curl 也遇 403）。抓取必须带浏览器 UA，或改用浏览器 / fetch 会话；403 不代表下架，不要据此归档。",
+      "last_crawled_at": "2026-12-01T06:42:36Z"
     },
     {
       "tier": "P0",
@@ -3005,7 +3014,8 @@
       ],
       "lang": "fr",
       "entry_url": "https://milesopedia.com/feed/",
-      "note": "Zov 于 2026-11-30 指定接入 P0（#25623）。加拿大法语里程/积分社区站。**入口实测**：/feed/ 直连 200 / 17.9KB / 20 条，最新 2026-11-29（加拿大各忠诚计划的积分过期规则、Aéroplan 不活跃期延长至 36 个月、Aegean 兑换 Air Canada 新表自 12-01 起、Avios 购买时机；11-27 AAdvantage 买里程最高 5 折至 12-02、黑五刷哪张卡）。**抓取**：robots 200、`Allow: /`（禁 /api/ 与 /go/ 联盟跳转），并显式 Allow GPTBot / ClaudeBot / PerplexityBot / CCBot / Google-Extended 等；sitemap.xml 200；站内搜索不可用（/?s=esim 直接回落首页），因此只走 feed。**口径**：以「买里程 / 积分转点促销」与「信用卡开卡礼」为主，归 bank 类；金额为 CAD，须写清限加拿大居民、需本地信用记录或 Aeroplan 账号；纯积分使用攻略不收，只收有明确折扣率、奖励额与截止日的活动，并回发卡行或里程计划官方页核。"
+      "note": "Zov 于 2026-11-30 指定接入 P0（#25623）。加拿大法语里程/积分社区站。**入口实测**：/feed/ 直连 200 / 17.9KB / 20 条，最新 2026-11-29（加拿大各忠诚计划的积分过期规则、Aéroplan 不活跃期延长至 36 个月、Aegean 兑换 Air Canada 新表自 12-01 起、Avios 购买时机；11-27 AAdvantage 买里程最高 5 折至 12-02、黑五刷哪张卡）。**抓取**：robots 200、`Allow: /`（禁 /api/ 与 /go/ 联盟跳转），并显式 Allow GPTBot / ClaudeBot / PerplexityBot / CCBot / Google-Extended 等；sitemap.xml 200；站内搜索不可用（/?s=esim 直接回落首页），因此只走 feed。**口径**：以「买里程 / 积分转点促销」与「信用卡开卡礼」为主，归 bank 类；金额为 CAD，须写清限加拿大居民、需本地信用记录或 Aeroplan 账号；纯积分使用攻略不收，只收有明确折扣率、奖励额与截止日的活动，并回发卡行或里程计划官方页核。",
+      "last_crawled_at": "2026-12-01T06:42:36Z"
     },
     {
       "tier": "P0",
@@ -3022,7 +3032,8 @@
       ],
       "lang": "en",
       "entry_url": "https://www.ispreview.co.uk/index.php/feed/",
-      "note": "Zov 于 2026-11-30 指定接入 P0（#25623）。英国老牌 ISP/移动通信新闻站。**抓取坑（2026-11-30 实测）**：全站 HTML 在 Cloudflare 之后——裸 curl 返回 503「temporarily unavailable」，浏览器打开是「보안 확인 수행 중」人机验证页、45 秒内未放行，**页面正文本轮未能读到，不要靠反复请求硬闯，也不要点验证码**。但 robots.txt 200（13KB）自己列出了可用入口，实测 **/index.php/feed/ 与 /index.php/feed/gn 均 200**（21KB / 42KB，各 8 条，内容是同一批），最新 2026-11-30 09:09（Poverty Alliance 警告 2027 年 1 月或现大规模宽带/电话断网）、11-27（SMARTY 黑五手机套餐折扣、Virgin Media 送 £50 O2 Gaming 券、CommunityFibre 把无限 5G 套餐降到 £10），正是英区移动资费的现行价。**口径**：只取移动/SIM/eSIM 的免费或明显低价套餐与赠品；宽带工程、并购、裁员、监管处罚类新闻不收（与六类无关）。金额 £ 含 VAT，须写清合约期与是否限新客。**若某轮 feed 也返回 5xx，直接 --mark-done 隔轮再试，必要时用 web_search site:ispreview.co.uk 兜底。**"
+      "note": "Zov 于 2026-11-30 指定接入 P0（#25623）。英国老牌 ISP/移动通信新闻站。**抓取坑（2026-11-30 实测）**：全站 HTML 在 Cloudflare 之后——裸 curl 返回 503「temporarily unavailable」，浏览器打开是「보안 확인 수행 중」人机验证页、45 秒内未放行，**页面正文本轮未能读到，不要靠反复请求硬闯，也不要点验证码**。但 robots.txt 200（13KB）自己列出了可用入口，实测 **/index.php/feed/ 与 /index.php/feed/gn 均 200**（21KB / 42KB，各 8 条，内容是同一批），最新 2026-11-30 09:09（Poverty Alliance 警告 2027 年 1 月或现大规模宽带/电话断网）、11-27（SMARTY 黑五手机套餐折扣、Virgin Media 送 £50 O2 Gaming 券、CommunityFibre 把无限 5G 套餐降到 £10），正是英区移动资费的现行价。**口径**：只取移动/SIM/eSIM 的免费或明显低价套餐与赠品；宽带工程、并购、裁员、监管处罚类新闻不收（与六类无关）。金额 £ 含 VAT，须写清合约期与是否限新客。**若某轮 feed 也返回 5xx，直接 --mark-done 隔轮再试，必要时用 web_search site:ispreview.co.uk 兜底。**",
+      "last_crawled_at": "2026-12-01T06:42:36Z"
     },
     {
       "tier": "P0",
@@ -3039,7 +3050,8 @@
       ],
       "lang": "en",
       "entry_url": "https://travel-dealz.com/tag/esim/feed/",
-      "note": "Zov 于 2026-11-30 指定 /blog/free-esim/ 接入 P0（#25623）。Travel-Dealz 英文站（德语母站 travel-dealz.de 的英文版）。**实测入口改用 eSIM 标签 feed**：/tag/esim/feed/ 200 / 20 条，全是本库最想要的现行码——Airalo Black Week 25%OFF（省最高 $20，11-20）、eSIM for U 全球 10%（11-17）、Yesim 新客 20%（11-02）、ETravelSim 25%（10-16，举例以色列 5GB €5）、Global YO 10%、Roamic 10%、GigSky 20%、Red Bull Mobile 新客 1GB 免费（100+ 国）。用户指定的 /blog/free-esim/（200 / 150KB）是免费 eSIM 汇总长文，作对照与「免费档」核对。**抓取**：robots 200，禁 */?s=、*/?*&s=$、/search/、/wp-admin/、ep_filter 参数；标签页与标签 feed 均可抓；全站 /feed/ 也是 200 / 20 条但以机票、酒店、火车为主（黑五酒店、Norse 破产、Cathay 里程贬值），**只挑 eSIM 标签里的码与折扣，机票酒店价不收**。**口径**：码多为联盟推广，必须在下单前于服务商结算页实测可用性与折扣上限；同一品牌与 discountesim / technovice 常有重复码，按 dedup_key 合并后保留可信度最高的来源。"
+      "note": "Zov 于 2026-11-30 指定 /blog/free-esim/ 接入 P0（#25623）。Travel-Dealz 英文站（德语母站 travel-dealz.de 的英文版）。**实测入口改用 eSIM 标签 feed**：/tag/esim/feed/ 200 / 20 条，全是本库最想要的现行码——Airalo Black Week 25%OFF（省最高 $20，11-20）、eSIM for U 全球 10%（11-17）、Yesim 新客 20%（11-02）、ETravelSim 25%（10-16，举例以色列 5GB €5）、Global YO 10%、Roamic 10%、GigSky 20%、Red Bull Mobile 新客 1GB 免费（100+ 国）。用户指定的 /blog/free-esim/（200 / 150KB）是免费 eSIM 汇总长文，作对照与「免费档」核对。**抓取**：robots 200，禁 */?s=、*/?*&s=$、/search/、/wp-admin/、ep_filter 参数；标签页与标签 feed 均可抓；全站 /feed/ 也是 200 / 20 条但以机票、酒店、火车为主（黑五酒店、Norse 破产、Cathay 里程贬值），**只挑 eSIM 标签里的码与折扣，机票酒店价不收**。**口径**：码多为联盟推广，必须在下单前于服务商结算页实测可用性与折扣上限；同一品牌与 discountesim / technovice 常有重复码，按 dedup_key 合并后保留可信度最高的来源。",
+      "last_crawled_at": "2026-12-01T06:42:36Z"
     }
   ],
   "paused_sources": [

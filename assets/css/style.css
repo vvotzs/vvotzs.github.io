@@ -729,6 +729,8 @@ html[lang="en"] .sw-pet-tag{
 }
 /* 顶栏「即将截止」胶囊前的 3D 沙漏：比文字略高一点点，但仍在胶囊的 1.45 行高里 */
 .stats-pill .ic3d{ width: 12.5px; height: 12.5px; vertical-align: -2px; margin-right: 2px; }
+/* 截止沙漏（2026-12-01 Jun #28602）：焦糖线稿，暖橙沙面写在 sprite 里 */
+.stats-pill.amber .ic3d{ color: #9A4A10; }
 /* 三颗状态胶囊统一成 orange-cloud 的暖卡风（2026-12-01 晚）：奶油白底 + 暖发丝线，
    语义只靠一颗小绿点（进行中）/ 沙漏（即将截止）/ 淡墨（已归档）区分，不再用整块绿底黄底描边。 */
 .stats-pill.mint{ background: rgba(255,253,251,.92); border-color: var(--line); color: var(--ink-2); }
@@ -826,13 +828,14 @@ a.stats-pill:active{ transform: translateY(0); }
 }
 
 .search-btn:hover{ border-color: #FCD9B6; color: var(--ink); box-shadow: var(--shadow-2); }
-.search-btn svg{ width: 14px; height: 14px; flex: none; }
+.search-btn svg{ width: 15px; height: 15px; flex: none; }
 .search-btn .sb-q{
   display: inline-flex;
   align-items: center;
   gap: 7px;
   min-width: 0;
-  color: var(--ink-3);
+  /* 2026-12-01 Jun #28539：放大镜改焦糖双色——镜框/手柄 #9A4A10，镜面 #F38020 淡填 */
+  color: #9A4A10;
 }
 .search-btn .sb-text{ overflow: hidden; text-overflow: ellipsis; }
 .search-btn kbd{
@@ -2547,7 +2550,13 @@ html.cf-open, html.cf-open body{ overflow: hidden; }
   padding: 14px 16px 13px;
   display: flex;
   flex-direction: column;
-  transition: max-height .26s cubic-bezier(.22, 1, .36, 1);
+  /* top / max-height 都参与过渡：键盘弹起时由 app.js 按 visualViewport 重新定位，
+     动的是真正可合成/可插值的几何属性，与投稿弹窗同一套 0.26s cubic-bezier(.22,1,.36,1)
+     （2026-12-01 Jun #28550 / #28581） */
+  transition: max-height .26s cubic-bezier(.22, 1, .36, 1),
+              top .26s cubic-bezier(.22, 1, .36, 1),
+              margin-top .26s cubic-bezier(.22, 1, .36, 1),
+              transform .26s cubic-bezier(.22, 1, .36, 1);
 }
 .sheet-filters{ flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
 .sheet-foot{ flex: 0 0 auto; }
@@ -2597,8 +2606,11 @@ html.cf-open, html.cf-open body{ overflow: hidden; }
   padding: 0 12px 0 34px;
   outline: none;
   box-shadow: inset 0 1px 2px rgba(28,25,23,.03);
+  /* 与投稿表单输入框共用同一套聚焦过渡（2026-12-01 Jun #28550 / #28581） */
+  transition: border-color .18s ease, box-shadow .18s ease, background-color .18s ease;
+  caret-color: #F38020;
 }
-#q:focus{ border-color: rgba(245,158,11,.65); box-shadow: 0 0 0 3px rgba(245,158,11,.14); }
+#q:focus{ border-color: #F38020; box-shadow: 0 0 0 3px rgba(243,128,32,.16); background: #FFFFFF; }
 #q::placeholder{ color: var(--ink-4); }
 
 /* 筛选行（双端一致）：左侧小标题 + 右侧一条横向胶囊轨道。
@@ -2656,7 +2668,7 @@ html.cf-open, html.cf-open body{ overflow: hidden; }
   font-weight: 600;
 }
 /* 筛选 chip 里的小徽标（蓝盾 / 沙漏）：13px，和 11.8px 的文字同高 */
-.chip .ic3d{ width: 13px; height: 13px; vertical-align: -2.5px; margin-right: 4px; }
+.chip .ic3d{ width: 13px; height: 13px; vertical-align: -2.5px; margin-right: 4px; color: #9A4A10; }
 
 .sheet-foot{
   display: flex;
@@ -3197,9 +3209,12 @@ footer{
      居中、内部只让筛选区滚。键盘弹出时由 app.js 用 visualViewport 把 max-height 压到可视高内。 */
   .sheet{
     width: calc(100vw - 34px);
-    height: 285px;
+    /* 高度随内容：5 组筛选 + 底部操作栏自己占多少就多高，不再用写死的 285 把
+       行距顶紧、又在「核验」和分隔线之间留一块死白（2026-12-01 Jun #28591
+       「把留白管理一下」）。被 max-height 卡住时才让筛选区内部滚。 */
+    height: auto;
     max-height: calc(100dvh - 24px);
-    padding: 8px 12px 0;
+    padding: 9px 12px 0;
     border-radius: 20px;
     display: flex;
     flex-direction: column;
@@ -3222,9 +3237,9 @@ footer{
     overscroll-behavior: contain;
     padding: 0 2px 2px 0;
   }
-  /* 5 组筛选平均铺满中间区域：行距 6px、首行距输入框 7px，底部不再留一大块死白 */
-  .filter-row{ gap: 6px; margin-top: 6px; }
-  .filter-row:first-child{ margin-top: 7px; }
+  /* 5 组筛选行距：比原 6px 松半档，与上下两块（输入框 / 底部操作栏）留白齐平 */
+  .filter-row{ gap: 6px; margin-top: 8px; }
+  .filter-row:first-child{ margin-top: 9px; }
   .filter-label{ font-size: 9px; letter-spacing: .1em; }
   .chips{ gap: 3px; }
   /* 行内 7 枚胶囊（全部 | AI | 币 | 银行卡 | 云 | eSIM | 软件）在 360 屏上也一行放得下：
@@ -3233,8 +3248,8 @@ footer{
   .chip .ic3d{ width: 11px; height: 11px; vertical-align: -2px; margin-right: 3px; }
   .sheet-foot{
     flex: 0 0 auto;
-    margin-top: 0;
-    padding: 6px 0 7px;
+    margin-top: 6px;
+    padding: 8px 0 8px;
     gap: 8px;
     background: var(--paper);
     box-shadow: 0 -6px 12px -8px rgba(60,40,10,.16);
@@ -3470,7 +3485,9 @@ html.dialog-open{ overflow: hidden; }
   transition: background .15s ease, border-color .15s ease;
 }
 .sd-tg:hover{ background: #FDDCC2; border-color: #FCD9B6; }
-.sd-tg-i{ width: 13px; height: 13px; flex: none; margin-right: 1px; color: #2AABEE; }
+/* 2026-12-01 Jun #28539：Telegram 官方天蓝换成暖橙 #F38020（飞机是挖空，透出胶囊的暖桃底，
+   自然成焦糖/暖橙双色），与整枚胶囊的暖色体系对齐 */
+.sd-tg-i{ width: 13px; height: 13px; flex: none; margin-right: 1px; color: #F38020; }
 .sd-tg span{ display: block; }
 
 /* 明黄圆发送徽标（Jun 的原始 SVG）：它就是按钮的脸，32px 点击热区不变 */
@@ -3493,11 +3510,12 @@ html.dialog-open{ overflow: hidden; }
 .sd-send svg{
   width: 30px; height: 30px;
   display: block;
-  filter: drop-shadow(0 3px 6px rgba(160,120,10,.26));
+  /* 2026-12-01 Jun #28539：一圈很淡的暖橙投影，不再是明黄圆片的黄色光晕 */
+  filter: drop-shadow(0 3px 6px rgba(243,128,32,.34));
 }
 .sd-send:hover{ filter: brightness(1.04); transform: translateY(-1px); }
 .sd-send:active{ transform: translateY(0) scale(.97); }
-.sd-send:focus-visible{ outline: 2px solid rgba(234,179,8,.75); outline-offset: 2px; }
+.sd-send:focus-visible{ outline: 2px solid rgba(243,128,32,.75); outline-offset: 2px; }
 .sd-send[disabled]{ opacity: .55; cursor: default; transform: none; filter: grayscale(.3); }
 
 /* 表单区：横线分行，左标签右输入，没有任何输入框边框。
@@ -3567,6 +3585,9 @@ display:block 会盖掉 hidden 属性，所以下面这条 [hidden] 必须留着
   padding: 0 14px;
   border-bottom: 1px solid #F1EBE1;
   cursor: text;
+  /* 与搜索框完全同一套聚焦过渡：背景转白 + 暖橙线 + 柔光，时长/缓动一致
+     （2026-12-01 Jun #28550「两处输入框动画还没统一」） */
+  transition: background-color .18s ease, box-shadow .18s ease, border-radius .18s ease;
 }
 .sd-label{
   flex: none;
@@ -3592,6 +3613,8 @@ display:block 会盖掉 hidden 属性，所以下面这条 [hidden] 必须留着
   appearance: none;
 }
 .sd-input::placeholder{ color: var(--ink-4); }
+.sd-input{ caret-color: #F38020; }
+.sd-textarea{ caret-color: #F38020; }
 .sd-input:-webkit-autofill{ -webkit-box-shadow: 0 0 0 40px #FAF6F0 inset; }
 /* 单行字段是 <textarea rows="1">（安卓 Chrome 只对 textarea 不弹键盘上方的填充辅助栏）。
    这里把它压成和原来的单行 <input> 一模一样的观感：46px 高、行高等于高度所以文字垂直居中、
@@ -3613,7 +3636,8 @@ display:block 会盖掉 hidden 属性，所以下面这条 [hidden] 必须留着
 .sd-input.sd-field-single::-webkit-scrollbar{ display: none; }
 
 /* 正文区：无边框自适应多行，留白舒展 */
-.sd-notes{ display: block; padding: 12px 14px 4px; cursor: text; }
+.sd-notes{ display: block; padding: 12px 14px 4px; cursor: text;
+  transition: background-color .18s ease, box-shadow .18s ease, border-radius .18s ease; }
 .sd-textarea{
   display: block;
   width: 100%;
@@ -3635,6 +3659,14 @@ display:block 会盖掉 hidden 属性，所以下面这条 [hidden] 必须留着
 /* 必填项为空：只在那一行加一层很淡的暖红，不动布局 */
 .sd-row.bad{ background: #FDF4F2; }
 .sd-row.bad .sd-label{ color: #B91C1C; }
+/* 聚焦态（行内任意输入框）：与 #q:focus 同一套——白底 + #F38020 描边 + 极淡外发光 */
+.sd-row:focus-within,
+.sd-notes:focus-within{
+  background: #FFFFFF;
+  border-radius: 10px;
+  box-shadow: inset 0 0 0 1px #F38020, 0 0 0 3px rgba(243,128,32,.16);
+}
+.sd-row.bad:focus-within{ background: #FFFFFF; }
 .sd-err{
   margin: 0 14px 12px;
   font-size: 12px;
@@ -3715,7 +3747,7 @@ display:block 会盖掉 hidden 属性，所以下面这条 [hidden] 必须留着
      平时 top:50% + translateY(-50%) 垂直居中，键盘弹起时 top:12px + 归零，
      居中 ↔ 贴顶之间平滑滑动（而不是 margin:auto 那种无法动画的硬跳）。 */
   .submit-dialog{
-    inset: auto 0 auto 0;              /* 左右贴边，上下自动 */
+    inset: auto 0 auto 0;              /* 左右贴边，上下由 JS 按 visualViewport 写入 top */
     top: 50%;
     margin: 0 auto;
     transform: translateY(-50%);
@@ -3723,9 +3755,16 @@ display:block 会盖掉 hidden 属性，所以下面这条 [hidden] 必须留着
     max-height: calc(100dvh - 24px);
     border-radius: 20px;
     overflow-y: auto;
+    overscroll-behavior: contain;
+    /* 键盘弹起 / 收起时 JS 直接改 top 与 max-height，两个属性都走 .26s 同一缓动，
+       与搜索弹窗完全一致（2026-12-01 Jun #28570 / #28581） */
     transition: top .26s cubic-bezier(.22, 1, .36, 1),
+                max-height .26s cubic-bezier(.22, 1, .36, 1),
+                margin-top .26s cubic-bezier(.22, 1, .36, 1),
                 transform .26s cubic-bezier(.22, 1, .36, 1);
   }
+  /* .kb-open 只作为无 JS / 首帧的兜底：JS 会以内联 top / max-height 接替
+     （同样的 8px 边距与「可视区高 - 16」口径）。 */
   .submit-dialog.kb-open{
     /* iOS 键盘弹起时布局视口并不缩小，Safari 会把可视区域往下平移（visualViewport.offsetTop > 0）。
        app.js 把这两个值写成 CSS 变量：top 跟着可视区域顶走，max-height 按可见高度收，

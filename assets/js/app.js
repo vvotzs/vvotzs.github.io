@@ -1108,23 +1108,71 @@
     window.visualViewport ? window.visualViewport.height : 0
   );
 
+  /* ------------------------------------------------ 弹窗在可视区内的统一摆放
+     2026-12-01 Jun #28550 / #28570 / #28581：搜索弹窗与投稿弹窗体感必须一致——
+     键盘弹起后用 visualViewport 算出真正可见的那条带子 [offsetTop, offsetTop+height]，
+     弹窗就居中摆在这条带子里（上下各留 8px），max-height 跟着收到「带子高 - 16」；
+     内容比带子高时 max-height 生效、弹窗内部自己滚，顶边永远不会被顶到屏幕外。 */
+  var vp = window.visualViewport || null;
+  var PANEL_PAD = 8;
+
+  function panelBox() {
+    var vTop = Math.max(0, vp.offsetTop || 0);
+    var vH = Math.max(160, vp.height || window.innerHeight || 0);
+    return { top: vTop, h: vH };
+  }
+
+  function fitPanel(el) {
+    if (!el) return;
+    var box = panelBox();
+    var avail = Math.max(120, box.h - PANEL_PAD * 2);
+    el.style.maxHeight = avail.toFixed(1) + "px";
+    /* 先落 max-height 再量高度：量到的是「被卡住之后」的真实高度，居中才不会把顶边挤出去 */
+    var h = Math.min(el.offsetHeight || avail, avail);
+    var top = box.top + PANEL_PAD + Math.max(0, (avail - h) / 2);
+    el.style.top = top.toFixed(1) + "px";
+    el.style.bottom = "auto";
+    el.style.marginTop = "0";
+    el.style.transform = "none";
+  }
+
+  function unfitPanel(el) {
+    if (!el) return;
+    el.style.maxHeight = "";
+    el.style.top = "";
+    el.style.bottom = "";
+    el.style.marginTop = "";
+    el.style.transform = "";
+  }
+
   function capSheet() {
     var sheet = $(".sheet", modal);
     if (!sheet) return;
-    if (!modal.classList.contains("on") || !mqMobile.matches) {
-      sheet.style.maxHeight = "";
+    if (!modal.classList.contains("on") || !mqMobile.matches || !vp) {
+      unfitPanel(sheet);
       return;
     }
-    var vv = window.visualViewport;
-    var h = vv ? vv.height : window.innerHeight;
-    if (h > baseHeight) baseHeight = h;               /* 转屏 / 地址栏收起后抬高基准 */
-    /* 不再砍半屏：高度上限就是「键盘上方的可视高度 - 16」，与投稿弹窗同一套口径 */
-    sheet.style.maxHeight = Math.max(220, Math.floor(h) - 16) + "px";
+    if (vp.height > baseHeight) baseHeight = vp.height;   /* 转屏 / 地址栏收起后抬高基准 */
+    fitPanel(sheet);
   }
 
-  if (window.visualViewport) {
-    window.visualViewport.addEventListener("resize", capSheet);
-    window.visualViewport.addEventListener("scroll", capSheet);
+  if (vp) {
+    vp.addEventListener("resize", capSheet);
+    vp.addEventListener("scroll", capSheet);
+  }
+  window.addEventListener("resize", capSheet);
+  window.addEventListener("orientationchange", function () { setTimeout(capSheet, 120); });
+
+  /* 投稿弹窗的回调钩子：两个弹窗共用上面那套 visualViewport 摆放，
+     键盘一弹 / 一收、转屏、页面缩放都同时重算两边（2026-12-01 Jun #28581）。 */
+  var dialogFitHook = null;
+  var syncPanels = function () {
+    capSheet();
+    if (dialogFitHook) dialogFitHook();
+  };
+  if (vp) {
+    vp.addEventListener("resize", syncPanels);
+    vp.addEventListener("scroll", syncPanels);
   }
 
   var opener = $("#open-search");
@@ -1368,78 +1416,31 @@
     };
     var openedAt = 0;                        /* 弹窗打开时间：随提交带 elapsed_ms，太快的多半是脚本 */
 
-    /* 手机端自适应：平时垂直居中；输入法把可视区域压小（或聚焦输入框）时贴到顶部。
-       用 .kb-open 一个类切换，键盘收起 / 进入成功页就移除，弹窗平滑回到中间。 */
+    /* 手机端自适应：与搜索弹窗共用同一套 visualViewport 摆放（见文件上面的 fitPanel）。
+       键盘弹起后可视区变成一条带子 [vp.offsetTop, vp.offsetTop+vp.height]，
+       弹窗就居中摆在这条带子里、max-height 收到「带子高 - 16」，超出的内容在弹窗内部滚，
+       顶栏与发送键永远不会被顶到屏幕外。 */
     var mqNarrow = window.matchMedia("(max-width: 680px)");
-    var vp = window.visualViewport || null;
-    var rootStyle = document.documentElement.style;
-    var vpBaseH = 0;   /* 打开弹窗时的可视区域高度（键盘未弹起） */
 
-    /* 把可视区域的位置和高度写成 CSS 变量，style.css 的 .kb-open 用它们算 top / max-height：
-       iOS 键盘弹起时布局视口并不缩小，Safari 会把可视区域往下平移（vp.offsetTop > 0），
-       只按布局视口写 top:12px 会被顶出屏幕；按可视区域算就不会。 */
-    var syncViewportVars = function () {
-      if (!vp) return;
-      rootStyle.setProperty("--vv-top", Math.max(0, vp.offsetTop || 0).toFixed(1) + "px");
-      rootStyle.setProperty("--vv-max-h", Math.max(120, vp.height || 0).toFixed(1) + "px");
+    var syncDialogFit = function () {
+      if (!submitDialog.open || !mqNarrow.matches || !vp) {
+        unfitPanel(submitDialog);
+        return;
+      }
+      fitPanel(submitDialog);
     };
-    var kbOpen = function (on) {
-      if (!mqNarrow.matches) { submitDialog.classList.remove("kb-open"); return; }
-      submitDialog.classList.toggle("kb-open", !!on);
-    };
-    var syncKeyboard = function () {
-      if (!submitDialog.open) return;   /* 弹窗没开时不改 --vv-* / kb-open */
-      if (!vp) return;
-      syncViewportVars();
-      /* 两种环境都成立：
-         iOS —— innerHeight 不变、vp.height 变小，差值 ≈ 键盘高度；
-         Android Chrome —— viewport 写了 interactive-widget=resizes-content，innerHeight 与 vp.height 一起变小，
-         差值接近 0。所以再和「打开弹窗时的 vp.height」比一次，谁大听谁的。 */
-      var shrunk = window.innerHeight - vp.height;
-      var fromBase = vpBaseH ? vpBaseH - vp.height : 0;
-      var up = shrunk > 110 || fromBase > 110;
-      kbOpen(up);
-      /* 键盘没弹起时基线跟着当前可视高度走：收起键盘、旋转屏幕后自己回到正确值，
-         不会拿一个旧基线反复判成「键盘弹起」。 */
-      if (!up) vpBaseH = vp.height;
-    };
-    if (vp) {
-      vp.addEventListener("resize", syncKeyboard);
-      vp.addEventListener("scroll", syncKeyboard);
-    }
-    /* 横竖屏切换 / 窗口宽度变化：可视高度整块换量级，旧基线会把「变矮」误判成键盘弹起，
-       键盘没弹起时先重取基线再判断。 */
-    var lastW = window.innerWidth;
-    var refreshBaseH = function () {
-      if (!vp || !submitDialog.open) return;
-      lastW = window.innerWidth;
-      /* 横竖屏 / 宽度变化和键盘无关：可视高度就是新基线（键盘若同时弹着，收起后 syncKeyboard 会再校正） */
-      vpBaseH = vp.height;
-      syncKeyboard();
-    };
-    if (window.addEventListener) {
-      window.addEventListener("resize", function () {
-        if (window.innerWidth !== lastW) { refreshBaseH(); return; }
-        syncKeyboard();
-      });
-      window.addEventListener("orientationchange", function () {
-        /* 方向切换后布局尺寸要等一帧才更新，稍后再取基线 */
-        setTimeout(refreshBaseH, 120);
-      });
-    }
+    dialogFitHook = syncDialogFit;
 
     var fields = [nameEl, urlEl, regionEl, notesEl];
     fields.forEach(function (el) {
       if (!el) return;
+      /* 聚焦 / 失焦各重算一次：有的 WebView 键盘弹起时 visualViewport 的 resize 会迟一帧，
+         先算一次能把「被键盘遮住」的那一帧也盖住。 */
       el.addEventListener("focusin", function () {
-        /* 有 visualViewport 时以「可视区域真的变小」为准（不误判）；
-           老浏览器拿不到可视区域，才在聚焦时先让位 */
-        if (mqNarrow.matches && !vp) kbOpen(true);
+        if (mqNarrow.matches && vp) syncDialogFit();
       });
       el.addEventListener("focusout", function () {
-        setTimeout(function () {
-          if (!fields.some(function (f) { return f && f === document.activeElement; })) kbOpen(false);
-        }, 80);
+        setTimeout(syncDialogFit, 80);
       });
     });
 
@@ -1508,7 +1509,7 @@
       donePanel.hidden = true;
       submitForm.hidden = false;
       if (sendBtn) sendBtn.hidden = false;   /* 回到填写界面：发送按钮恢复 */
-      kbOpen(false);                         /* 回到填写页 / 重新打开：回正居中 */
+      syncDialogFit();                       /* 回到填写页 / 重新打开：按当前可视区重新居中 */
     };
     var showDone = function (sentMode) {
       /* 回执区分投稿与反馈：文案构建时已按页面语言写在 data-done-* 上 */
@@ -1519,16 +1520,13 @@
       submitForm.hidden = true;     /* 同一张卡片就地换成回执，不改弹窗高度 */
       donePanel.hidden = false;
       if (sendBtn) sendBtn.hidden = true;
-      kbOpen(false);                /* 成功页没有输入框：收回贴顶，回正居中 */
+      syncDialogFit();              /* 成功页没有输入框：重新按当前可视区居中 */
     };
     var openDialog = function () {
       resetForm();
       openedAt = Date.now();                 /* 提交时算 elapsed_ms */
-      if (vp) {
-        vpBaseH = vp.height;   /* 记下键盘未弹起时的可视高度，Android 上 innerHeight 也会缩，靠它判断 */
-        syncViewportVars();
-      }
       submitDialog.showModal();
+      syncDialogFit();
       document.documentElement.classList.add("dialog-open");
       /* 桌面端直接聚焦名称框；手机端不自动聚焦，避免一打开就弹键盘、把卡片顶到最上面。
          手机端把焦点显式放在 <dialog> 自己身上（tabindex="-1"）：不这么做时浏览器会自己挑
@@ -1563,10 +1561,7 @@
     });
     submitDialog.addEventListener("close", function () {
       document.documentElement.classList.remove("dialog-open");
-      kbOpen(false);
       setMode("submit");       /* 关掉后回到默认「投稿」，下次打开不会带着上次的选择 */
-      rootStyle.removeProperty("--vv-top");
-      rootStyle.removeProperty("--vv-max-h");
     });
     var againBtn = $("[data-submit-again]", submitDialog);
     if (againBtn) againBtn.addEventListener("click", resetForm);

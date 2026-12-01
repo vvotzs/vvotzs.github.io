@@ -229,7 +229,7 @@ CAT_META = {
     "ai": {"label": "AI 工具大全", "search": "AI 工具 AI 工具大全 人工智能 免费额度 credits"},
     "crypto": {"label": "Crypto 空投与积分", "search": "Crypto 空投 积分 加密货币 交易奖励"},
     "bank": {"label": "海外银行·U卡·跨境汇款", "search": "银行 银行卡 汇款 U卡 海外银行 跨境汇款"},
-    "cloud": {"label": "全球 VPS 与云资源", "search": "云 VPS 云服务 云资源 免费实例"},
+    "cloud": {"label": "全球 VPS · 云 · 域名", "search": "云 VPS 云服务 云资源 免费实例 域名 免费域名 domain"},
     "esim": {"label": "全球 eSIM 指南", "search": "eSIM 流量 指南 漫游"},
     "software": {"label": "软件与数字服务", "search": "软件 数字服务 学生优惠"},
 }

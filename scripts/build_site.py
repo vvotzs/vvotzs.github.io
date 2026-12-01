@@ -183,40 +183,32 @@ _SHIELD_INNER = (
 
 # 截止徽标：整体顺时针倾斜 12° 的暖橘木框沙漏——上下两块陶土橙圆角盘 + 两根立柱，
 # 中间玻璃腔（淡蓝白、带白色高光弧），上腔未流完的沙 + 中间细沙流 + 下腔沙堆。
+# 截止：沙漏（2026-12-01 Jun #28602「截止徽标重绘」）。
+# 原来是枚倾斜 12° 的 3D 玻璃沙漏（木框渐变 + 玻璃高光 + 沙面渐变），在 12–13px 的小徽标里
+# 只剩一团糊影。现在换成与 _SYMBOLS 同一套焦糖双色线稿：盖子/玻璃体走 currentColor（容器给
+# #9A4A10 焦糖，选中态自动转白），沙面用暖橙 #F38020 实填，小尺寸下也认得出是「沙漏」。
 _HOURGLASS_INNER = (
-    '<g transform="rotate(12 12 12)">'
-    '<rect x="5.35" y="4.6" width="1.55" height="14.9" rx=".78" fill="url(#hg-wood-dark)" stroke="none"/>'
-    '<rect x="17.1" y="4.6" width="1.6" height="14.9" rx=".8" fill="url(#hg-wood-dark)" stroke="none"/>'
-    '<path d="M8.15 5.35 15.85 5.35 15.85 6.55C15.85 8.85 14.45 10.1 13.05 11.35L12.75 11.62 12.75 12.4'
-    ' 13.05 12.65C14.45 13.9 15.85 15.15 15.85 17.45L15.85 18.65 8.15 18.65 8.15 17.45'
-    'C8.15 15.15 9.55 13.9 10.95 12.65L11.25 12.4 11.25 11.62 10.95 11.35'
-    'C9.55 10.1 8.15 8.85 8.15 6.55Z" fill="url(#hg-glass)" stroke="#FFFFFF" stroke-opacity=".9" stroke-width=".5"/>'
-    '<path d="M11.55 11.3h.9v2.75h-.9Z" fill="url(#hg-sand)" stroke="none"/>'
-    '<path d="M8.45 6.9 15.55 6.9C15.45 9 14.05 10.05 12.75 11.1 12.35 11.4 12.05 11.5 12 11.75'
-    ' 11.95 11.5 11.65 11.4 11.25 11.1 9.95 10.05 8.55 9 8.45 6.9Z" fill="url(#hg-sand)" stroke="none"/>'
-    '<path d="M8.35 18.55C8.45 16.35 9.85 14.85 12 14.85 14.15 14.85 15.55 16.35 15.65 18.55Z"'
-    ' fill="url(#hg-sand)" stroke="none"/>'
-    '<path d="M8.85 7.1C8.9 8.75 9.6 9.6 10.3 10.2" stroke="#FFFFFF" stroke-opacity=".95" stroke-width=".55"'
-    ' stroke-linecap="round" fill="none"/>'
-    '<path d="M8.75 18.1C8.85 16.9 9.45 16.1 10.15 15.7" stroke="#FFFFFF" stroke-opacity=".85"'
-    ' stroke-width=".5" stroke-linecap="round" fill="none"/>'
-    '<rect x="4.9" y="2.75" width="14.2" height="2.3" rx="1.15" fill="url(#hg-wood)" stroke="none"/>'
-    '<rect x="4.9" y="18.95" width="14.2" height="2.3" rx="1.15" fill="url(#hg-wood)" stroke="none"/>'
-    '<rect x="5.35" y="3.2" width="13.3" height=".62" rx=".31" fill="#FFD6B8" fill-opacity=".8" stroke="none"/>'
-    '<rect x="5.35" y="19.35" width="13.3" height=".52" rx=".26" fill="#FFD6B8" fill-opacity=".4" stroke="none"/>'
-    '</g>'
+    '<rect x="5.1" y="3.0" width="13.8" height="2.5" rx="1.25" fill="currentColor" fill-opacity=".28"/>'
+    '<rect x="5.1" y="18.5" width="13.8" height="2.5" rx="1.25" fill="currentColor" fill-opacity=".28"/>'
+    '<path d="M7.7 5.9h8.6v2.1c0 1.9-1.5 3-2.9 4.1-.5.4-.9.8-.9 1.4v1c0 .6.4 1 .9 1.4 1.4 1.1 2.9 2.2 2.9 4.1v2.1H7.7V19c0-1.9 1.5-3 2.9-4.1.5-.4.9-.8.9-1.4v-1c0-.6-.4-1-.9-1.4C9.2 10 7.7 8.9 7.7 7v-1.1Z"'
+    ' fill="currentColor" fill-opacity=".12"/>'
+    '<path d="M8.35 6.55h7.3c-.15 1.6-1.45 2.5-2.55 3.4-.45.35-.8.75-.95 1.2-.15-.45-.5-.85-.95-1.2-1.1-.9-2.4-1.8-2.55-3.4Z"'
+    ' fill="#F38020" fill-opacity=".9" stroke="none"/>'
+    '<path d="M8.55 17.8c.25-1.75 1.55-2.9 3.45-2.9s3.2 1.15 3.45 2.9Z" fill="#F38020" stroke="none"/>'
+    '<path d="M11.6 11.5h.8" stroke="#F38020" stroke-width="1.9" stroke-linecap="round"/>',
 )
 
-# 投稿弹窗右上角的发送徽标（Jun 发来的原始 SVG，viewBox 0 0 40 40）：
-# 明黄 #FEE500 正圆 + #191919 折角纸飞机，路径原样保留。
+# 投稿弹窗右上角的发送徽标（viewBox 0 0 40 40）：
+# 2026-12-01 Jun #28539：原来的明黄 #FEE500 圆 + #191919 纸飞机改成
+# orange-cloud #F38020 正圆 + 纯白纸飞机（零纯黑、零霓虹黄），机身折角不动。
 SEND_BADGE_PATHS = (
-    '<path d="M20,20m-20,0a20,20 0,1 1,40 0a20,20 0,1 1,-40 0" fill="#FEE500"/>'
+    '<path d="M20,20m-20,0a20,20 0,1 1,40 0a20,20 0,1 1,-40 0" fill="#F38020"/>'
     '<path d="M12.614,12.413C12.148,10.818 13.83,9.445 15.299,10.222L29.148,17.548C31.15,18.607 31.145,21.476'
     ' 29.139,22.527L15.294,29.779C13.823,30.549 12.148,29.173 12.618,27.58L14.252,22.047L14.298,21.923'
     'C14.425,21.644 14.681,21.441 14.988,21.386L21.437,20.222C21.518,20.208 21.543,20.18 21.554,20.166'
     'C21.572,20.142 21.592,20.098 21.592,20.038C21.592,19.978 21.573,19.934 21.555,19.91'
     'C21.544,19.896 21.518,19.866 21.437,19.851L14.986,18.677C14.635,18.612 14.351,18.356 14.251,18.014'
-    'L12.614,12.413Z" fill="#191919"/>'
+    'L12.614,12.413Z" fill="#FFFFFF"/>'
 )
 
 # 渐变定义：单独一份 0×0 的可见 svg（见 vector_defs 的 CSS 说明），
@@ -254,58 +246,61 @@ VECTOR_GRADS = (
 _SYMBOLS: dict[str, tuple[int, str, float]] = {
     # 新收录：暖色火苗
     "today": (24, '<path d="M12 2.9c2.9 3.1 4.6 5.7 4.6 8.5a4.6 4.6 0 1 1-9.2 0c0-2.8 1.7-5.4 4.6-8.5Z" fill="currentColor" fill-opacity=".26"/>'
-                  '<path d="M12 9.4c1.3 1.5 2 2.7 2 4a2 2 0 1 1-4 0c0-1.3.7-2.5 2-4Z" fill="currentColor" fill-opacity=".5" stroke="none"/>', 1.9),
+                  '<path d="M12 9.4c1.3 1.5 2 2.7 2 4a2 2 0 1 1-4 0c0-1.3.7-2.5 2-4Z" fill="currentColor" fill-opacity=".5" stroke="none"/>', 1.7),
     # 发现（滑轨热榜入口）：一直向上跑的折线 + 上箭头，线下带一层淡焦糖面（趋势感）
     "trends": (24, '<path d="M3.5 17.4 8.6 11.9l3.2 3.05 5.6-6.1 1.9 1.9v6.65H3.5Z"'
                    ' fill="currentColor" fill-opacity=".16" stroke="none"/>'
                    '<path d="M3.5 17.4 8.6 11.9l3.2 3.05 5.6-6.1" stroke-width="2.05"/>'
-                   '<path d="M13.6 8.6h5.4v5.4" stroke-width="2.05"/>', 1.9),
+                   '<path d="M13.6 8.6h5.4v5.4" stroke-width="2.05"/>', 1.7),
     # 榜单：奖杯
     "rank": (24, '<path d="M7.6 3.5h8.8v4.9a4.4 4.4 0 0 1-8.8 0V3.5Z" fill="currentColor" fill-opacity=".3"/>'
                  '<path d="M7.6 5.1H5.1a2.6 2.6 0 0 0 2.6 4.6"/>'
                  '<path d="M16.4 5.1h2.5a2.6 2.6 0 0 1-2.6 4.6"/>'
                  '<path d="M12 12.8v2.4"/><path d="M9.2 15.2h5.6v3.3H9.2z" fill="currentColor" fill-opacity=".2"/>'
-                 '<path d="M7.8 18.5h8.4"/>', 1.9),
-    # AI：方芯芯片——圆角方形芯片 + 四周引脚 + 芯内一个「A」（双色：芯面淡、内芯稍重）
-    "ai": (24, '<rect x="5.4" y="5.4" width="13.2" height="13.2" rx="3.6" fill="currentColor" fill-opacity=".16"/>'
-                '<rect x="9.1" y="9.1" width="5.8" height="5.8" rx="1.7" fill="currentColor" fill-opacity=".3" stroke="none"/>'
-                '<path d="M9.55 13.1 10.9 9.7h.75l1.35 3.4"/><path d="M10.1 12h2.3"/>'
-                '<path d="M9.2 2.7v2.7M12 2.7v2.7M14.8 2.7v2.7M9.2 18.6v2.7M12 18.6v2.7M14.8 18.6v2.7" stroke-width="1.7"/>'
-                '<path d="M2.7 9.2h2.7M2.7 12h2.7M2.7 14.8h2.7M18.6 9.2h2.7M18.6 12h2.7M18.6 14.8h2.7" stroke-width="1.7"/>', 1.9),
+                 '<path d="M7.8 18.5h8.4"/>', 1.7),
+    # AI：方芯芯片（2026-12-01 Jun #28614「重绘」）——原来那版四周 12 根粗引脚 + 芯内歪斜的
+    # 「A」在 20px 里糊成一团。现在：圆角芯片外框 1.7 描边 + 极淡芯片面，四边各 3 根细引脚（1.5），
+    # 芯内换成严格居中的四角星（软填充），小尺寸下也一眼是「芯片 + AI」而不是一团墨点。
+    "ai": (24, '<rect x="4.7" y="4.7" width="14.6" height="14.6" rx="4.3" fill="currentColor" fill-opacity=".12"/>'
+                   '<rect x="4.7" y="4.7" width="14.6" height="14.6" rx="4.3"/>'
+                   '<path d="M12 8.35c.5 2.05 1.25 2.8 3.3 3.3-2.05.5-2.8 1.25-3.3 3.3-.5-2.05-1.25-2.8-3.3-3.3 2.05-.5 2.8-1.25 3.3-3.3Z"'
+                   ' fill="currentColor" fill-opacity=".5" stroke="none"/>'
+                   '<path d="M9.15 2.8v1.9M12 2.8v1.9M14.85 2.8v1.9M9.15 19.3v1.9M12 19.3v1.9M14.85 19.3v1.9" stroke-width="1.5"/>'
+                   '<path d="M2.8 9.15h1.9M2.8 12h1.9M2.8 14.85h1.9M19.3 9.15h1.9M19.3 12h1.9M19.3 14.85h1.9" stroke-width="1.5"/>', 1.7),
     # 币：金币 + ₿（正圆描边 + 淡焦糖币面 + 焦糖 ₿，选中态整枚转白）
     "crypto": (24, '<circle cx="12" cy="12" r="8.7" fill="currentColor" fill-opacity=".16"/>'
                    '<path d="M10.2 7.7v8.6" stroke-width="1.9"/>'
                    '<path d="M10.2 7.9h3a2 2 0 0 1 0 4h-3" stroke-width="1.8"/>'
                    '<path d="M10.2 11.9h3.3a2.05 2.05 0 0 1 0 4.1h-3.3" stroke-width="1.8"/>'
-                   '<path d="M11.4 6.4v1.3M11.4 16.3v1.3" stroke-width="1.6"/>', 1.9),
+                   '<path d="M11.4 6.4v1.3M11.4 16.3v1.3" stroke-width="1.6"/>', 1.7),
     # 卡：银行卡（圆角卡面淡焦糖 + 磁条 + 芯片）
     "bank": (24, '<rect x="2.5" y="5.2" width="19" height="13.6" rx="3.3" fill="currentColor" fill-opacity=".14"/>'
                  '<path d="M2.5 9.5h19" stroke-width="2.2"/>'
                  '<rect x="5.3" y="12.3" width="4.7" height="3.5" rx="1.1" fill="currentColor" fill-opacity=".34" stroke="none"/>'
-                 '<path d="M12.6 14h5.6"/>', 1.9),
+                 '<path d="M12.6 14h5.6"/>', 1.7),
     # 云：云朵（淡焦糖云面 + 焦糖轮廓）
     "cloud": (24, '<path d="M7.4 17.9h9.2a3.5 3.5 0 0 0 .35-6.98A5.35 5.35 0 0 0 7.1 10.25 3.85 3.85 0 0 0 7.4 17.9Z"'
-                  ' fill="currentColor" fill-opacity=".16"/>', 1.9),
+                  ' fill="currentColor" fill-opacity=".16"/>', 1.7),
     # eSIM：SIM 卡（切角卡面 + 触点方片）
     "esim": (24, '<path d="M7.3 3.3h6.15l4.35 4.35v12.1a2 2 0 0 1-2 2H7.3a2 2 0 0 1-2-2V5.3a2 2 0 0 1 2-2Z"'
                 ' fill="currentColor" fill-opacity=".14"/>'
                 '<rect x="8.15" y="11.5" width="6.5" height="5.5" rx="1.3" fill="currentColor" fill-opacity=".3" stroke="none"/>'
-                '<path d="M9.4 8.8h2.1"/>', 1.9),
+                '<path d="M9.4 8.8h2.1"/>', 1.7),
     # 截止：闹钟
     "clock": (24, '<circle cx="12" cy="13.6" r="6.8" fill="currentColor" fill-opacity=".2"/>'
                   '<path d="M12 10.1v3.6l2.3 1.5"/>'
                   '<path d="M4.9 6.9 7 4.8M19.1 6.9 17 4.8"/>'
-                  '<path d="M9 20.4l-1.1 1.2M15 20.4l1.1 1.2"/>', 1.9),
+                  '<path d="M9 20.4l-1.1 1.2M15 20.4l1.1 1.2"/>', 1.7),
     # 软件：2×2 应用宫格（对角线两块实心、另两块描边，单色也能读出「宫格」）
     "software": (24, '<rect x="3.4" y="3.4" width="7.4" height="7.4" rx="2.1" fill="currentColor" fill-opacity=".32" stroke="none"/>'
                      '<rect x="13.2" y="3.4" width="7.4" height="7.4" rx="2.1"/>'
                      '<rect x="3.4" y="13.2" width="7.4" height="7.4" rx="2.1"/>'
-                     '<rect x="13.2" y="13.2" width="7.4" height="7.4" rx="2.1" fill="currentColor" fill-opacity=".32" stroke="none"/>', 1.9),
+                     '<rect x="13.2" y="13.2" width="7.4" height="7.4" rx="2.1" fill="currentColor" fill-opacity=".32" stroke="none"/>', 1.7),
     # 抽奖：礼物盒
     "gift": (24, '<path d="M3.9 9.5h16.2v3.4H3.9z" fill="currentColor" fill-opacity=".34"/>'
                 '<path d="M5.3 12.9h13.4v7.2a1.7 1.7 0 0 1-1.7 1.7H7a1.7 1.7 0 0 1-1.7-1.7v-7.2Z" fill="currentColor" fill-opacity=".16"/>'
                 '<path d="M12 9.5v12.1"/>'
-                '<path d="M12 9.2C10.6 5.9 9.3 4.9 7.9 4.9a2.05 2.05 0 0 0 0 4.1H12Zm0 0c1.4-3.3 2.7-4.3 4.1-4.3a2.05 2.05 0 0 1 0 4.1H12Z"/>', 1.9),
+                '<path d="M12 9.2C10.6 5.9 9.3 4.9 7.9 4.9a2.05 2.05 0 0 0 0 4.1H12Zm0 0c1.4-3.3 2.7-4.3 4.1-4.3a2.05 2.05 0 0 1 0 4.1H12Z"/>', 1.7),
     # 归档：旧木屋（Jun 定名「怀旧小屋」）——屋顶深一层、墙体淡、门最重，单色也分得出层次
     "archive": (24, '<path d="M12 3.3 21 10.5H3L12 3.3Z" fill="currentColor" fill-opacity=".38"/>'
                     '<path d="M5.1 10.5h13.8v9.2a1.5 1.5 0 0 1-1.5 1.5H6.6a1.5 1.5 0 0 1-1.5-1.5v-9.2Z" fill="currentColor" fill-opacity=".12"/>'
@@ -317,7 +312,7 @@ _SYMBOLS: dict[str, tuple[int, str, float]] = {
                    '<circle cx="12" cy="10.1" r="1.85" fill="currentColor" fill-opacity=".34" stroke="none"/>'
                    '<path d="M9.1 17.2 6.7 19.7c.1-1.8.55-3.15 1.4-4.15"/>'
                    '<path d="M14.9 17.2l2.4 2.5c-.1-1.8-.55-3.15-1.4-4.15"/>'
-                   '<path d="M12 20.6c-.85 0-1.5-.7-1.5-1.6h3c0 .9-.65 1.6-1.5 1.6Z" fill="currentColor" fill-opacity=".32" stroke="none"/>', 1.9),
+                   '<path d="M12 20.6c-.85 0-1.5-.7-1.5-1.6h3c0 .9-.65 1.6-1.5 1.6Z" fill="currentColor" fill-opacity=".32" stroke="none"/>', 1.7),
     # 外链箭头
     "external": (12, '<path d="M3 9 9 3M4.5 3H9v4.5"/>', 1.6),
     # 复制网址：两页叠放的小纸片（「官方活动链接」那一行的点按复制提示）
@@ -327,14 +322,18 @@ _SYMBOLS: dict[str, tuple[int, str, float]] = {
     "info": (16, '<circle cx="8" cy="8" r="6.3"/><path d="M8 7.3v4.1"/><path d="M8 4.8v.1"/>', 1.35),
     # 展开箭头
     "chevron": (12, '<path d="m2.5 4.5 3.5 3.5 3.5-3.5"/>', 1.8),
-    # 搜索
-    "search": (16, '<circle cx="7" cy="7" r="4.4"/><path d="m10.4 10.4 3 3"/>', 1.6),
+    # 搜索（2026-12-01 Jun #28539「按新风格重绘」）：焦糖描边 ✕ 暖橙镜面双色放大镜。
+    # 镜面用 #F38020 低透明度填面，镜框与手柄走 currentColor（容器给 #9A4A10 焦糖），
+    # 线宽 1.85 / 24 网格，和上面这批重绘符号同一档描边，不再是一根发灰的粗线。
+    "search": (24, '<circle cx="10.4" cy="10.4" r="6.7" fill="#F38020" fill-opacity=".18"/>'
+               '<circle cx="10.4" cy="10.4" r="6.7"/>'
+               '<path d="m15.4 15.4 4.7 4.7" stroke-width="2.1"/>', 1.7),
     # 风险提示
     "warn": (16, '<path d="M8 2.6 14.2 13H1.8L8 2.6Z"/><path d="M8 6.6v3.1M8 11.6v.1"/>', 1.4),
     # 已核验：3D 蓝盾白勾（见文件上方 _SHIELD_INNER）
-    "verified-shield": (24, _SHIELD_INNER, 1.9),
+    "verified-shield": (24, _SHIELD_INNER, 1.7),
     # 截止：3D 倾斜沙漏（见文件上方 _HOURGLASS_INNER）
-    "hourglass": (24, _HOURGLASS_INNER, 1.9),
+    "hourglass": (24, _HOURGLASS_INNER, 1.7),
     # 投稿：纸飞机 + 暖色尾迹
     "send": (24, '<path d="M20.8 3.5 3.6 10.6c-.9.4-.9 1.6 0 1.9l5.5 2 2 5.5c.4.9 1.6.9 1.9 0l7.1-17.2c.3-.8-.5-1.6-1.3-1.3Z" fill="#FDBA74"/>'
                '<path d="M9.1 14.5 20.3 4.1" stroke="#FFFFFF" stroke-opacity=".85"/>'
@@ -481,20 +480,20 @@ def telegram_svg(cls: str = "") -> str:
 
 
 # 首屏行内的「Telegram 交流群」群聊徽标（Jun 发来的原始 SVG，viewBox 0 0 12 12）：
-# 两个 #191919 实心圆角气泡（右下那枚带一个小尾巴，点出「群聊」），没有底色也没有
-# 可见文字；语义由外层的 aria-label 与 title 承担。12×12 的图形按 1:1 缩放到
-# 桌面 20px / 手机 18px，比原来那枚黑金立体徽标轻一档，跟首屏那行小字更同高。
+# 2026-12-01 Jun #28539「按新风格网页元素标准重绘」：原来两枚 #191919 纯黑实心气泡
+# 改成 orange-cloud 焦糖双色——后一枚 #9A4A10（焦糖），前一枚 #F38020（暖橙），
+# 底色透明，靠两档色差读出「两层气泡」；12×12 图形按 1:1 缩到桌面 20px / 手机 18px。
 # 原文件的 <clipPath id="clip0"> 改成页面里唯一的 `hero-tg-clip`：clipPath 的 id 是
 # 全文档作用域，跟别的 SVG（Pickle 精灵、3D 蓝盾等）撞名会让其中一枚被裁没。
 def hero_tg_badge() -> str:
     return (
         '<svg class="hero-tg-b" viewBox="0 0 12 12" aria-hidden="true" focusable="false">'
         '<defs><clipPath id="hero-tg-clip"><path d="M-.001 0h12v12h-12z"/></clipPath></defs>'
-        '<g clip-path="url(#hero-tg-clip)" fill="#191919">'
+        '<g clip-path="url(#hero-tg-clip)">'
         '<path d="M7.289 1.233C6.169 1.233 5.143 1.578 4.343 2.149C6.746 2.29 8.654 4.072 8.654 6.249'
         'C8.654 7.42 8.099 8.476 7.214 9.226C7.239 9.226 7.264 9.228 7.289 9.228C7.6 9.228 7.904 9.201'
         ' 8.198 9.15L9.852 10.213C10 10.298 10.184 10.192 10.184 10.021V8.349C11.241 7.616 11.917 6.492'
-        ' 11.917 5.231C11.917 3.023 9.845 1.233 7.289 1.233Z"/>'
+        ' 11.917 5.231C11.917 3.023 9.845 1.233 7.289 1.233Z" fill="#9A4A10"/>'
         '<path d="M4.035 3.063C3.808 3.063 3.586 3.084 3.37 3.118C1.651 3.389 .347 4.686 .347 6.249'
         'C.347 7.254 .886 8.15 1.728 8.734V10.066C1.728 10.09 1.733 10.111 1.741 10.13'
         'C1.743 10.135 1.744 10.139 1.746 10.143C1.756 10.162 1.767 10.179 1.781 10.193L1.783 10.194'
@@ -503,7 +502,7 @@ def hero_tg_badge() -> str:
         'C1.932 10.239 1.94 10.239 1.948 10.237C1.961 10.234 1.974 10.228 1.987 10.221'
         'C1.988 10.22 1.99 10.22 1.992 10.219L3.31 9.372C3.544 9.413 3.787 9.434 4.035 9.434'
         'C4.957 9.434 5.798 9.14 6.444 8.657C6.542 8.584 6.636 8.507 6.724 8.425'
-        'C7.343 7.856 7.724 7.091 7.724 6.249C7.724 4.49 6.072 3.063 4.035 3.063Z"/>'
+        'C7.343 7.856 7.724 7.091 7.724 6.249C7.724 4.49 6.072 3.063 4.035 3.063Z" fill="#F38020"/>'
         '</g></svg>'
     )
 
