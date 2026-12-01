@@ -6284,22 +6284,22 @@
     "source": "NetSpend official offer terms (read 2026-11-23) + UScardforum thread and replies (2026-11-23) + NodeSeek post + Doctor of Credit (updated 2026-11-23)"
   },
   "devin-swe2-free-nov2026": {
-    "title": "[Global] Cognition Devin: SWE-2 free to 30 November, SWE-2.1 to 8 December, SWE-2 Flash to 4 December (Medium on the free plan)",
-    "highlight": "In Devin Desktop and Devin CLI, SWE-2 is free through 30 November, the new SWE-2.1 through 8 December and SWE-2 Flash through 4 December 18:00 UTC; the free plan can select Flash Medium; Devin cloud sessions are excluded",
+    "title": "[Global] Cognition Devin: SWE-2.1 free to 8 December, SWE-2 Flash to 4 December 18:00 UTC (Medium on the free plan)",
+    "highlight": "In Devin Desktop and Devin CLI, SWE-2.1 is free through 8 December (Pacific time) and SWE-2 Flash through 4 December 18:00 UTC; SWE-2's free window ended on 30 November and it now bills at the December rate of $0.50/$2.50; the free plan can still select Flash Medium",
     "regions": "[Global] Devin Desktop (macOS) and Devin CLI, subject to your plan and region",
     "value": "Free through 8 December",
-    "content": "SWE-2 is free on Devin Desktop and Devin CLI for self-serve plans to 30 November 2026, then $3.00 per million input and $15.00 output; the new SWE-2.1 is free to 8 December 2026, then $0.50 input and $2.50 output per million (Ultrafast excluded); SWE-2 Flash is free to 18:00 UTC on 4 December 2026, then all three variants at $0.10 input and $0.50 output. SWE-2 Flash Medium works on the free plan while High and Max need paid plans. All three are Desktop and CLI only, without Devin cloud sessions.",
-    "conditions": "Desktop and CLI only, excluding cloud sessions; Flash's High and Max need paid plans, leaving Medium on free; voice mode uses another model outside the free window; list prices bill after expiry.",
+    "content": "SWE-2's free window for self-serve plans on Devin Desktop and Devin CLI ended on 30 November 2026 (Pacific time): from 1 to 31 December 2026 it costs $0.50 per million input, $2.50 per million output and $0.05 per million cache reads, then list pricing ($3.00 input, $15.00 output) applies from 1 January 2027. SWE-2.1 is free to 8 December 2026 (Pacific time); from 9 December through 30 January 2027 it costs $0.50/$2.50/$0.05, then list pricing ($2.00 input, $10.00 output) applies. SWE-2.1 Ultrafast is not part of the offer. SWE-2 Flash is free to 18:00 UTC on 4 December 2026, then all three variants cost $0.10 input and $0.50 output per million. SWE-2 Flash Medium works on the free plan while High and Max need paid plans. All are Desktop and CLI only, without Devin cloud sessions.",
+    "conditions": "Desktop and CLI only, excluding cloud sessions; SWE-2 is no longer free and now bills at the December rate; SWE-2.1 Ultrafast and voice mode are outside the free offer; Flash's High and Max need paid plans, leaving Medium on free; list prices bill after expiry.",
     "steps": [
-      "Install Devin Desktop or Devin CLI and sign in (the Free plan can use Flash Medium)",
-      "Pick SWE-2, SWE-2.1 or SWE-2 Flash in the model selector",
-      "Finish work before 30 November, 8 December and 4 December, after which list pricing applies",
-      "Use SWE-2.1 for larger work and Flash for everyday edits"
+      "Install Devin Desktop or Devin CLI and sign in (the Free plan can use SWE-2.1 and Flash Medium)",
+      "Pick SWE-2.1 (free to 8 December) or SWE-2 Flash (free to 4 December 18:00 UTC) in the model selector",
+      "Finish work before 8 December and 4 December, after which the transitional or list price applies",
+      "Use SWE-2.1 for larger work and Flash for everyday edits; SWE-2 is no longer free"
     ],
     "url": "https://docs.devin.ai/desktop/models",
     "source_url": "https://cognition.com/blog/swe-2-flash",
-    "risk": "Billing reverts to list price the moment the promotion ends; the models are desktop/CLI only; a very new model without much public track record, so review its code.",
-    "source": "Cognition's official model docs (re-checked 2026-11-27) + launch post (2026-11-04)"
+    "risk": "Billing moves to the transitional or list price the moment each window ends; SWE-2 has not been free since 30 November, so following older screenshots costs money; the models are desktop/CLI only and cloud sessions bill separately; a very new model without much public track record, so review its code.",
+    "source": "Cognition's official model docs (re-checked 1 December 2026: SWE-2 free window ended 30 November PT, 1-31 December at $0.50/$2.50, list $3/$15; SWE-2.1 free to 8 December PT, 9 December-30 January 2027 at $0.50/$2.50, list $2/$10, Ultrafast excluded; SWE-2 Flash free to 4 December 18:00 UTC then $0.10/$0.50; Flash Medium on the free plan) + launch post (4 November 2026)"
   },
   "gate-us-35-usdt-new-user": {
     "title": "[US] Gate US new users: KYC + $50 deposit + $50 spot trade for up to 35 USDT in vouchers (to 14 December)",
@@ -7477,20 +7477,20 @@
   },
   "usmobile-bf-18mo-unlimited-288": {
     "title": "[US] US Mobile Black Friday: 18 months of Unlimited Premium for $288 (about $16/mo) plus Pixel 11 Pro for $299",
-    "highlight": "12-hour flash sale on 11/27 from 11:00 to 23:59 ET: pay $288 once for 18 months of the flagship unlimited plan (normally $390 a year) and get the Pixel 11 Pro for $299 (normally $1,099); port-in required, VoIP numbers excluded",
+    "highlight": "Black Friday pricing extended through Cyber Monday, until 11/30 23:59 ET: pay $288 once for 18 months of the flagship unlimited plan (about $16/mo, saving $297) and get the Pixel 11 Pro for $299 (normally $1,099); port-in required, VoIP numbers excluded, limit 4 per household",
     "regions": "[US] United States only; port-in from another carrier required, limit 3 plans and 1 phone per household",
     "value": "Save $297 plus $800 off the phone",
-    "content": "Official Black Friday page: the sale opens on 11/27 from 11:00 to 23:59 ET. Unlimited Premium is $288 paid up front for 18 months, about $16 a month against the regular $390 annual price, a saving of $297. It includes unlimited priority data, 50GB of hotspot, 20GB of roaming in 180+ countries, a free smartwatch plan on Warp, and works on all three networks (Verizon, AT&T, T-Mobile); after the term it renews at $390 a year. The Pixel 11 Pro (256GB) is $299 with a new annual or 18-month plan ($399 without one), locked to US Mobile for 12 months, one per household and in extremely limited supply. The second-network add-on is half price at $67.50 for 18 months.",
-    "conditions": "New customers only and a port-in is required; VoIP numbers are excluded. Limit 3 plans and 1 phone per household. The $288 is paid in full up front and renews at $390 a year after 18 months.",
+    "content": "Official Black Friday and plans pages: Unlimited Premium is $288 paid up front for 18 months, about $16 a month with taxes and fees included (regular $32.50 a month, $390 a year, a saving of $297), with unlimited priority data, 50GB of hotspot, 20GB of roaming in 180+ countries, a free smartwatch plan on Warp and all three networks (Verizon, AT&T, T-Mobile); it renews at $390 a year after the term. The sale was originally set for 11/27 11:00-23:59 ET, but the page now says \"Extended through Cyber Monday\" with a countdown to 11/30 23:59 ET (1 December 04:59 UTC); the written offer terms still end at 11/30 23:59 ET. The Pixel 11 Pro (256GB) is $299 with a new annual or 18-month plan, $399 without one, locked to US Mobile for 12 months, one per household and in extremely limited supply; the Pixel 11 Pro XL is $679 and the Pixel 11 Pro Fold $1,299. The second-network add-on is half price at $67.50 for 18 months.",
+    "conditions": "New customers only and a port-in is required; VoIP numbers are excluded. Limit 4 plans and 1 phone per household. The $288 is paid in full up front and renews at $390 a year after 18 months. The offer ends 11/30 23:59 ET.",
     "steps": [
       "Check you hold a portable non-VoIP number that has not been on US Mobile in the last 90 days",
-      "Be on the offer page at 11:00 ET on 11/27 and pick the 18-month Unlimited Premium option",
+      "Be on usmobile.com/plans or the Black Friday page before 11/30 23:59 ET and pick the 18-month Unlimited Premium option",
       "Add the Pixel 11 Pro ($299) at checkout and pay $288 plus the phone price",
-      "Activate the SIM or eSIM and complete the port-in when it arrives"
+      "Activate the SIM or eSIM and complete the port-in"
     ],
     "url": "https://www.usmobile.com/black-friday-deals",
     "risk": "The window is only 12 hours and phone stock is extremely limited, so missing out is likely; the plan is prepaid and doubles in price after 18 months; the phone is locked for 12 months; the promotional plan caps Dark Star hotspot at 50GB (the regular plan does not); a failed port-in can void the promotional price.",
-    "source": "US Mobile official Black Friday and Pixel promo pages read on 26 Nov 2026 (11/27 11:00-23:59 ET, $288 for 18 months, $299 Pixel, port-in limits, renewal price) + BestMVNO (25 Nov 2026) and PrepaidCompare (25 Nov 2026) coverage"
+    "source": "US Mobile official Black Friday and Pixel promo pages read on 26 Nov 2026 (11/27 11:00-23:59 ET, $288 for 18 months, $299 Pixel, port-in limits, renewal price) + BestMVNO (25 Nov 2026) and PrepaidCompare (25 Nov 2026) coverage + re-check on 1 December 2026 of usmobile.com/plans and black-friday-deals: the Black Friday block says \"Extended through Cyber Monday\" with a countdown of about 3h38m left (to 11/30 23:59 ET = 1 December 04:59 UTC), $16/mo including taxes, $288 for 18 months, Pixel 11 Pro $299, limit 4 per household (the earlier terms said 3)"
   },
   "ig-uk-shares1knov-500": {
     "title": "[UK] IG code SHARES1KNOV: invest GBP 500 for a random GBP 50-1,000 of US shares (open by 11/30)",
@@ -8339,11 +8339,11 @@
     "source": "Sony Bank official press release (2026-08-07) + Japanese campaign summaries (November 2026)"
   },
   "coinsbee-nectar-hunt-bf-2026": {
-    "title": "[Global] CoinsBee Black Friday Nectar Hunt: play a free merge game and unlock gift-card discount codes (23 Nov - 7 Dec)",
+    "title": "[Global] CoinsBee Black Friday Nectar Hunt: play a free merge game and unlock gift-card discount codes (23 Nov - 7 Dec PST)",
     "highlight": "A free merge game in the browser: open crates to unlock CoinsBee discount codes good on gift cards, mobile top-ups and game credits; runs 23 November to 7 December, playing is free, you only spend when you redeem a code, one code per order",
     "regions": "[Global] Free to play on the web, 18+ only; codes work only on coinsbee.com and some countries may be excluded",
     "value": "Discount codes (US$500 code pool, each with a minimum order value)",
-    "content": "CoinsBee's official Black Friday Nectar Hunt at nectar.coinsbee.com: tap the honey pot for items and merge two matching items into a better one; every 10 merges earns a Bronze crate, big merges bring Silver, and Gold and Diamond crates are luck. Opening crates collects nectar that unlocks CoinsBee discount codes from a US$500 discount budget that runs out when it is gone. Playing and unlocking cost nothing; you pay only when you use a code on coinsbee.com, picking gift cards, mobile top-ups or game credits, reaching that code's minimum order value and entering the code in the promo code field at checkout. One code per order; codes cannot be combined with other promotions, cashed out, transferred or resold.",
+    "content": "CoinsBee's official Black Friday Nectar Hunt at nectar.coinsbee.com: tap the honey pot for items and merge two matching items into a better one; every 10 merges earns a Bronze crate, big merges bring Silver, and Gold and Diamond crates are luck. Opening crates collects nectar that unlocks CoinsBee discount codes from a US$500 discount budget that runs out when it is gone. The terms close the Hunt on 7 December 2026 at 23:59:59 PST, which is 8 December 07:59 UTC; after that you can no longer earn nectar or claim codes, though codes already claimed stay valid until their own expiry. The game's front page now advertises up to $100 cashback and a weekly Vault. Playing and unlocking cost nothing; you pay only when you use a code on coinsbee.com, picking gift cards, mobile top-ups or game credits, reaching that code's minimum order value and entering the code in the promo code field at checkout. One code per order; codes cannot be combined with other promotions, cashed out, transferred or resold.",
     "conditions": "18 or older and bound by CoinsBee's terms; free to take part with no purchase; each code carries its own minimum order value; one code per order, no stacking with other promotions, no cash value or resale; scripts, bots and multiple accounts are banned and offending codes are voided; codes are limited and stop when the pool is exhausted.",
     "steps": [
       "Open nectar.coinsbee.com and tap the honey pot for items, then merge matching pairs",
@@ -8352,7 +8352,7 @@
       "Enter the code in the promo code field at checkout, apply it and pay"
     ],
     "risk": "Code amounts and their minimum order values are not published and the terms still carry placeholder fields for the pool and partner, so trust the in-game and checkout screens; codes stop when the pool is used up; using a code usually means topping up an order, which means buying more than you planned; CoinsBee gift cards are non-refundable and some brands carry regional limits.",
-    "source": "CoinsBee official blog campaign post (published 23 November 2026: 23 November to 7 December, US$500 code pool, one code per order, per-code minimum order value, no scripts or multiple accounts; page re-read 27 November 2026 and still live)"
+    "source": "CoinsBee official blog campaign post (published 23 November 2026: 23 November to 7 December, US$500 code pool, one code per order, per-code minimum order value, no scripts or multiple accounts) + official terms section 3 (re-checked 1 December 2026: closes 7 December 2026 23:59:59 PST = 8 December 07:59 UTC) + nectar.coinsbee.com countdown (1 December 2026, 01:20 UTC: \"Hunt ends in 7d 06:40\", i.e. 8 December 08:00 UTC; page states up to $100 cashback and a weekly Vault)"
   },
   "clodhost-free-vps-beta": {
     "title": "[Global] ClodHost beta: first 2 vCPU/4GB/40GB NVMe VPS free forever, plus a free domain for a year",
