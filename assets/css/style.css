@@ -1464,6 +1464,31 @@ html:not(.js) .module:not(.hot-strip) .pager-bar{
 .tag.cost-volume{ color: #6D28D9; background: #F5F3FF; border-color: #E4DDFB; }
 .tag.cost-invite{ color: #6B6560; background: #F7F4EE; border-color: rgba(28,25,23,.09); }
 
+/* 品牌图标下方的「大陆可用」方形印章（2026-12-01 Jun 定稿）：
+   右列「大陆」、左列「可用」，视觉是「可大 / 用陆」两行的竖排小印；
+   DOM 顺序仍是「大陆可用」，靠 writing-mode: vertical-rl 排版，
+   不拆字、不改语序，Googlebot 读的是原词。只给 cn_usable: true 的 eSIM 条目。
+   放在左侧图标列里，宽度与图标同列，不占 Row 1–3 的任何横向空间。 */
+.ico-col{
+  display: flex; flex-direction: column; align-items: center;
+  gap: 5px; flex: 0 0 auto;
+}
+.cat-ico-col{ gap: 4px; }
+.cn-pill{
+  display: inline-flex; align-items: center; justify-content: center;
+  writing-mode: vertical-rl; text-orientation: upright;
+  width: 24px; height: 24px; aspect-ratio: 1 / 1; box-sizing: border-box; padding: 0;
+  border: 1px solid #059669; border-radius: 4px;
+  background: #ECFDF5; color: #047857;
+  font-size: 9px; font-weight: 800; line-height: 1; letter-spacing: 0;
+  flex: 0 0 auto; white-space: normal;
+}
+.cn-pill-en{
+  writing-mode: horizontal-tb; flex-direction: column; gap: 0;
+  font-size: 8px; line-height: 1.05;
+}
+.cn-pill-en span{ display: block; }
+
 .row3{
   margin-top: 7px;
   display: flex;
@@ -2871,6 +2896,8 @@ footer{
   .value{ font-size: 10px; padding: 0 4px; margin-top: 0; max-width: 46%; }
   .row2{ font-size: 11.5px; line-height: 1.4; margin-top: 2px; }
   .row2 .tag{ font-size: 9px; padding: 0 4px; margin-right: 4px; }
+  .cn-pill{ width: 24px; height: 24px; aspect-ratio: 1 / 1; box-sizing: border-box; font-size: 8.5px; }
+  .cn-pill-en{ font-size: 7.5px; }
   .row2 .caution-tag{ font-size: 9px; padding: 0 4px; margin-right: 4px; }
   .row3{
     font-size: 10.4px;

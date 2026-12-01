@@ -4499,6 +4499,48 @@
   "geo_restriction": []
  },
  {
+  "id": "isaacus-100-api-credits",
+  "title": "[全球]Isaacus新用户$100 API额度：法律AI Kanon模型，需绑卡、2个月内用完",
+  "brand": "Isaacus",
+  "domain": "isaacus.com",
+  "category": "ai",
+  "value": "$100 API额度",
+  "value_num": 100,
+  "cost": "免费试用",
+  "highlight": "注册 Isaacus 平台并添加付款方式，立即到账$100 API额度、2个月内用完；Kanon 2.5 Embedder/Reranker、Universal Classifier、Answer Extractor、Enricher 按token计费，主打法律文档检索与抽取",
+  "regions": "[全球] 线上自助注册，需添加付款方式（发放额度时不扣费）；按token计费、美元结算",
+  "start": "",
+  "end": "",
+  "verified": true,
+  "last_verified": "2026-12-01",
+  "added": "2026-12-01",
+  "added_at": "2026-12-01T10:35:00+08:00",
+  "content": "Isaacus 是法律 AI 的 API：新用户添加付款方式后立即获得$100免费额度，须在2个月内用完，之后按token付费用多少算多少、没有最低消费。可用模型包括 Kanon 2.5/2 Embedder、Kanon 2 Reranker、Universal Classifier、Answer Extractor、Kanon 2 Enricher，价格$0.35–$3.50/百万token；输入超长会自动按语义分块，按实际送入模型的token计费，开头还会加少量样板token。适合合同检索、条款抽取、法律文本分类；初创可另申请$5,000额度与首年5折，学术/非营利可联系官方加额度。",
+  "conditions": "需注册 Isaacus 平台并添加付款方式才能到账；额度2个月内有效；仅 API、按token计费；初创与学术另有申请通道。",
+  "steps": [
+   "在 isaacus.com 注册 Isaacus Platform 账号",
+   "在账单页添加付款方式，$100额度立即到账",
+   "创建 API Key，按文档调用 Kanon 模型",
+   "2个月内用完，之后按token计费"
+  ],
+  "url": "https://www.isaacus.com/pricing",
+  "source": "Isaacus 官方定价页（2026-12-01 实读：新用户添加付款方式后立即得$100、2个月内用完；Kanon 2.5/2 Embedder、Reranker、Universal Classifier、Answer Extractor、Enricher 价格$0.35–$3.50/百万token；样板token与分块计费规则；初创$5k额度与首年5折）",
+  "risk": "$100要绑卡才发放，2个月过期；模型偏英文法律语料，通用任务未必划算；超出额度按量计费；价格与额度官方可随时调整；样板token与分块会让实际消耗高于输入字数。",
+  "status": "active",
+  "kyc_level": "none",
+  "utility": 1,
+  "identity_requirement": "email",
+  "residency_requirement": "none",
+  "platform_requirement": [
+   "web"
+  ],
+  "funding_requirement": "existing_card",
+  "geo_restriction": [
+   "GLOBAL"
+  ],
+  "dedup_key": "isaacus|ai|global|100-api-credits"
+ },
+ {
   "id": "shopify-uk-1-pound-3-months",
   "dedup_key": "shopify|software|gb|1-pound-3-months",
   "title": "[英区]Shopify建站：3天免费后£1/月连用3个月（原价£25/月）",
@@ -5261,6 +5303,50 @@
   "dedup_key": "pia|software|us|130-cashback"
  },
  {
+  "id": "tencent-lighthouse-workbuddy-free-month",
+  "title": "[中国区]腾讯云轻量×WorkBuddy：0元领1个月2C2G4M服务器（至12/31，每日限量）",
+  "brand": "腾讯云",
+  "domain": "cloud.tencent.com",
+  "category": "cloud",
+  "value": "1个月2C2G4M（约¥60）",
+  "value_num": 60,
+  "cost": "真正免费",
+  "highlight": "在 WorkBuddy 个人版召唤「腾讯轻量云专家」，完成腾讯云 OAuth 授权并对话一次，就能到活动页0元领1个月入门型2C2G4M轻量服务器；新购900台/日、续费各50台/日，仅北京/上海/广州",
+  "regions": "[中国区] 腾讯云国内站实名账号；北京、上海、广州",
+  "start": "",
+  "end": "2026-12-31",
+  "verified": true,
+  "last_verified": "2026-12-01",
+  "added": "2026-12-01",
+  "added_at": "2026-12-01T10:35:00+08:00",
+  "content": "腾讯云 Lighthouse 与 WorkBuddy 的联合福利：在 WorkBuddy 个人版里打开「腾讯专家」→「腾讯轻量云专家」并召唤，完成「Lighthouse运维」连接器的腾讯云 OAuth 授权，再发一条与轻量云相关的指令完成有效对话，即可到 Lighthouse Agent 活动页点「立即领取」。新购档是0元1个月入门型2核2G4M，每日900台；续费档给已持有入门型2核2G4M或4核4G3M实例的用户0元续1个月，两档各50台/日。地域限北京、上海、广州，镜像不限。库存每日0点刷新，先到先得，活动到2026-12-31。",
+  "conditions": "需 WorkBuddy 个人版（企业版不行）＋腾讯云国内站已实名账号，且两处是同一实名主体；完成专家授权与至少一次对话；同一实名主体只能参与一次，新购与续费二选一、续费只能选一种套餐；协作者与子账号不参与。",
+  "steps": [
+   "登录 WorkBuddy 个人版，在「专家·技能·连接器」里找到并召唤「腾讯轻量云专家」",
+   "点「Lighthouse运维」连接器，用腾讯云账号完成 OAuth 授权（默认权限即可）",
+   "在对话里发一条轻量云指令（如查询当前账号下的 Lighthouse 实例）完成有效对话",
+   "回到 Lighthouse Agent 活动页点「立即领取」，选新购或续费并确认地域配置",
+   "0元下单，服务器开通后可在 WorkBuddy 里继续让专家做运维"
+  ],
+  "url": "https://cloud.tencent.com/act/pro/lighthouseagent",
+  "source_url": "https://cloud.tencent.com/developer/article/2727729",
+  "source": "腾讯云开发者社区官方文章（2026-11-16，2026-12-01 实读：0元新购2C2G4M1个月每日900台、续费2C2G4M/4C4G3M各50台、北京/上海/广州、每日0点放量、WorkBuddy个人版、同一实名主体一次、新购续费二选一）＋ Lighthouse Agent 活动页（2026-12-01：AI专家福利「免费领取1个月」、立即领取入口在线）",
+  "risk": "每日0点放量、先到先得，抢不到很正常；同一实名主体只能参与一次，新购与续费二选一；协作者/子账号不行，企业版 WorkBuddy 也不行；领取后不能退、不能换地域或配置；续费只认「入门型」2C2G4M/4C4G3M，其他套餐不算。",
+  "status": "active",
+  "kyc_level": "cn_ok",
+  "utility": 1,
+  "identity_requirement": "local_id",
+  "residency_requirement": "local_address",
+  "platform_requirement": [
+   "web"
+  ],
+  "funding_requirement": "none",
+  "geo_restriction": [
+   "CN"
+  ],
+  "dedup_key": "tencentcloud|cloud|cn|lighthouse-workbuddy-free-month"
+ },
+ {
   "id": "google-ai-pro-coursera-3m",
   "title": "[全球]Coursera×Google：报职业证书课送3个月Google AI Pro",
   "brand": "Google",
@@ -5511,7 +5597,8 @@
   "funding_requirement": "paid_plan",
   "geo_restriction": [
    "SG"
-  ]
+  ],
+  "cn_usable": true
  },
  {
   "id": "freeai-free-tokens-30k-daily",
@@ -6727,7 +6814,8 @@
   "funding_requirement": "existing_card",
   "geo_restriction": [
    "CN"
-  ]
+  ],
+  "cn_usable": true
  },
  {
   "id": "articul8-bivia-1b-tokens",
@@ -7125,7 +7213,8 @@
   "comm_note": "英国+中国大陆共享流量，22GB 档其中 5GB 可在欧洲漫游；漫游大陆收短信免费、发短信 £0.1/条、打电话 £0.2/分钟；初次激活须英国/欧盟网络或 WiFi Calling。",
   "comm_note_en": "Shared UK and mainland China data, with 5GB of the 22GB usable in Europe; in the mainland, incoming SMS is free, outgoing SMS costs GBP 0.1 and calls GBP 0.2 a minute; first activation needs a UK/EU network or WiFi Calling.",
   "comm_source": "CTExcel 官方订购页（2026-11-26）+ SimDirs CTExcel UK 评测（2026-09-25：保号、漫游、激活口径）+ NodeSeek post-662295 激活教程",
-  "comm_verified": "2026-11-26"
+  "comm_verified": "2026-11-26",
+  "cn_usable": true
  },
  {
   "id": "ymobile-sim-trial-two-months-free",
@@ -7621,7 +7710,8 @@
    "KR",
    "HK",
    "TW"
-  ]
+  ],
+  "cn_usable": true
  },
  {
   "id": "alrajhi-gigsky-free-unlimited-esim",
@@ -8781,6 +8871,51 @@
   "utility": 0
  },
  {
+  "id": "workbuddy-deepseek-v41-flash-free",
+  "title": "[国际版]WorkBuddy国际版：DeepSeek V4.1 Flash限免两周（12/1–12/14，不扣积分）",
+  "brand": "WorkBuddy",
+  "domain": "workbuddy.ai",
+  "category": "ai",
+  "value": "2周免费调用（不扣积分）",
+  "value_num": 20,
+  "cost": "真正免费",
+  "highlight": "WorkBuddy 国际版把 DeepSeek V4.1 Flash 设为12/1–12/14免费：在模型列表选中它，对话、写代码、跑文档任务都不扣积分，下载客户端登录即用、不用绑卡",
+  "regions": "[国际版] 仅 WorkBuddy 国际版（workbuddy.ai）；国内版 workbuddy.cn 规则不同",
+  "start": "2026-12-01",
+  "end": "2026-12-14",
+  "verified": true,
+  "last_verified": "2026-12-01",
+  "added": "2026-12-01",
+  "added_at": "2026-12-01T10:35:00+08:00",
+  "content": "WorkBuddy 国际版官方12/1宣布：DeepSeek V4.1 Flash 从2026-12-01到12-14免费，调用不扣积分。下载客户端或用网页版登录，在模型列表里选 DeepSeek-V4.1-Flash 即可，对话、代码补全/生成、文档任务都走免费额度，不用绑卡、不用订阅。免费的只有这个模型：切到其他模型，或用联网搜索、网页抓取、云沙箱/长任务这类附加能力，仍按积分计。官方没公布单账号调用上限与具体时区，高峰期可能排队限流。",
+  "conditions": "仅 WorkBuddy 国际版账号（workbuddy.ai），国内版另有规则；需下载客户端或网页版登录；免费只限 DeepSeek V4.1 Flash 的调用，附加能力照扣积分；活动到12-14，官方未标时区。",
+  "steps": [
+   "打开 workbuddy.ai 下载客户端，或用网页版登录国际版账号",
+   "在模型列表里把模型切到 DeepSeek-V4.1-Flash",
+   "正常对话、写代码、跑文档任务，账单里确认这段不扣积分",
+   "12-14前把要试的任务跑完；要联网搜索或长任务时留意这些能力仍计积分"
+  ],
+  "url": "https://www.workbuddy.ai/",
+  "source_url": "https://x.com/WorkBuddy_AI/status/2127526120379892115",
+  "source": "WorkBuddy 官方 X @WorkBuddy_AI（2026-12-01 实读：「DeepSeek V4.1 Flash is FREE on WorkBuddy from Dec 1 to Dec 14」）＋ WorkBuddy 国际版定价页（2026-12-01：Free $0、Pro $7首月，免费模型仅部分可选）＋ AI Promo Now 2026-11-30 汇总（国际版、调用不扣积分、附加能力另计）",
+  "risk": "官方只在 X 公布，官网定价页没写这条，额度与限流以客户端为准；免的只是该模型，联网搜索、网页抓取、沙箱长任务照扣积分；未标时区，按美西/北京时间可能差一天；只限国际版，国内版不适用。",
+  "status": "active",
+  "kyc_level": "none",
+  "utility": 1,
+  "identity_requirement": "email",
+  "residency_requirement": "none",
+  "platform_requirement": [
+   "web",
+   "android",
+   "ios"
+  ],
+  "funding_requirement": "none",
+  "geo_restriction": [
+   "GLOBAL"
+  ],
+  "dedup_key": "workbuddy|ai|multi|deepseek-v41-flash-free"
+ },
+ {
   "id": "glm-coding-plan-flash-double",
   "dedup_key": "ai|ai|global|glm-coding-plan-flash-double",
   "title": "[全球/中国区]GLM Coding Plan双倍Flash用量：GLM-5.3-Flash积分减半（11/24–12/24）",
@@ -9537,7 +9672,8 @@
   "geo_restriction": [
    "GLOBAL"
   ],
-  "dedup_key": "dtcpay|esim|sg|esim-5gb-6m"
+  "dedup_key": "dtcpay|esim|sg|esim-5gb-6m",
+  "cn_usable": true
  },
  {
   "id": "sie-serverless-free-credits",
@@ -11197,7 +11333,8 @@
   "funding_requirement": "min_deposit",
   "geo_restriction": [
    "HK"
-  ]
+  ],
+  "cn_usable": true
  },
  {
   "id": "visible-us-free-trial-15d",
@@ -12095,7 +12232,8 @@
   ],
   "geo_restriction": [
    "GLOBAL"
-  ]
+  ],
+  "cn_usable": true
  },
  {
   "id": "moneygram-uk-invite-friends",
@@ -13363,6 +13501,51 @@
   "utility": 0
  },
  {
+  "id": "doubao-work-luckin-1000",
+  "title": "[中国区]豆包工作×瑞幸「入职礼」：口令领1000额度（11/30–12/13，限1次）",
+  "brand": "豆包工作",
+  "domain": "doubao.com",
+  "category": "ai",
+  "value": "1,000豆包工作额度（约¥8）",
+  "value_num": 8,
+  "cost": "真正免费",
+  "highlight": "在豆包电脑版对话里发口令「瑞幸豆包工作入职礼」，按提示领1000豆包工作额度，每账号一次、不用绑卡；再邀1位豆包电脑版新用户完成体验，双方各得1张瑞幸咖啡券",
+  "regions": "[中国区] 中国大陆豆包账号，活动页须在豆包电脑版内打开",
+  "start": "2026-11-30",
+  "end": "2026-12-13",
+  "verified": true,
+  "last_verified": "2026-12-01",
+  "added": "2026-12-01",
+  "added_at": "2026-12-01T10:35:00+08:00",
+  "content": "豆包工作与瑞幸的联名拉新：2026-11-30至12-13，在豆包电脑版（或豆包终端）对话里发送口令「瑞幸豆包工作入职礼」，按提示领取1000豆包工作额度，每账号限一次、免绑卡。活动页 doubao.com/pc/luckin-campaign 在普通浏览器里只显示「请在豆包电脑版中打开」，领奖和邀请都要在客户端内完成。额度只能用于豆包工作产品，不是豆包通用积分或 API 额度；邀请1位豆包电脑版新用户走专属链接下载登录，并在活动页完成任一用法或工作模式对话，双方各得1张瑞幸咖啡券，每位邀请人最多邀1人。",
+  "conditions": "中国大陆豆包账号；11/30–12/13；每账号限领1次1000额度；须豆包电脑版内操作；咖啡券要邀1位电脑版新用户完成体验，每位邀请人最多1位；免绑卡。",
+  "steps": [
+   "在电脑上装豆包电脑版并登录",
+   "在对话里发送口令「瑞幸豆包工作入职礼」，点开返回的活动页",
+   "按页面提示领取1000豆包工作额度，到权益页核对到账",
+   "要咖啡券就在活动页生成专属邀请链接，发给一位豆包电脑版新用户，对方下载登录并完成一次体验"
+  ],
+  "url": "https://www.doubao.com/pc/luckin-campaign",
+  "source": "豆包官方活动页（2026-12-01 实读：标题「豆包工作入职礼」，网页端只显示「请在豆包电脑版中打开此活动页面」）＋第三方实测/截图核实（赛博鸡蛋、AI技术网、吾便宜 2026-11-30：11/30–12/13、口令、1000额度、每账号一次、免绑卡、咖啡券需邀1位新用户；官方页不直接展示文字规则）",
+  "risk": "官方页只在豆包电脑版内展示，1000额度有效期、能否用于生视频/Pro 模型、咖啡券面额与有效期都没在公开页写明，以权益页与券面为准；额度不是豆包通用积分；一位邀请人最多邀1人；活动上线当天规则多次变动，库存与资格以客户端实时显示为准。",
+  "status": "active",
+  "kyc_level": "cn_ok",
+  "utility": 1,
+  "identity_requirement": "phone",
+  "residency_requirement": "none",
+  "phone_requirement": "local_number",
+  "platform_requirement": [
+   "web",
+   "android",
+   "ios"
+  ],
+  "funding_requirement": "none",
+  "geo_restriction": [
+   "CN"
+  ],
+  "dedup_key": "doubao|ai|cn|work-luckin-1000"
+ },
+ {
   "id": "sun-phuquoc-free-esim-5gb",
   "dedup_key": "sun-phuquoc|esim|vn|free-esim-5gb",
   "title": "[越南]太阳富国航空：国际旅客免费5GB eSIM（24小时/MobiFone网）",
@@ -13499,7 +13682,8 @@
   "funding_requirement": "min_deposit",
   "geo_restriction": [
    "HR"
-  ]
+  ],
+  "cn_usable": true
  },
  {
   "id": "trip-com-member-free-esim",
@@ -14350,7 +14534,8 @@
   "funding_requirement": "none",
   "geo_restriction": [
    "GLOBAL"
-  ]
+  ],
+  "cn_usable": true
  },
  {
   "id": "firefox-builtin-vpn-unlimited-2027",
@@ -14540,7 +14725,8 @@
   "phone_requirement": "any_number",
   "geo_restriction": [
    "GLOBAL"
-  ]
+  ],
+  "cn_usable": true
  },
  {
   "id": "nala-uk-first-transfer-5",
@@ -16117,6 +16303,48 @@
   ]
  },
  {
+  "id": "cottage-5-credit-trial",
+  "title": "[全球]Cottage新账号送$5试用金：117款开源App托管$1.50/月起、按小时计费",
+  "brand": "Cottage",
+  "domain": "cottage.host",
+  "category": "cloud",
+  "value": "$5（约¥36）",
+  "value_num": 5,
+  "cost": "免费试用",
+  "highlight": "确认邮箱即得$5试用金、不用绑卡，90天内有效；117款开源App（Immich、Vaultwarden、Nextcloud等）托管在美东弗吉尼亚，按小时从余额扣、最小$1.50/月，每晚加密备份",
+  "regions": "[全球] 服务在美东弗吉尼亚（OVHcloud）；充值$10起、买来的额度不过期",
+  "start": "",
+  "end": "",
+  "verified": true,
+  "last_verified": "2026-12-01",
+  "added": "2026-12-01",
+  "added_at": "2026-12-01T10:35:00+08:00",
+  "content": "Cottage 把开源 App 托管成开箱即用的服务：注册后确认邮箱即送$5试用金，不用绑卡，90天内用完；之后充值最小$10，买来的额度不过期。117款 App 里有 Immich、Vaultwarden、Nextcloud、Paperless-ngx、Actual Budget、Ghost 等，按每个 App 申请的 CPU/内存/磁盘计费，最小$1.50/月，按小时扣（月费÷730），停掉的 App 只付磁盘$0.50/月起。服务器在美东弗吉尼亚，HTTPS、自定义域名与每月1TB流量包含在内，每晚加密备份到 Backblaze 保留14天。平台是托管式，不提供服务器 root/shell，只能按各 App 自己的界面用（Git 类 App 另有 SSH 推送）。",
+  "conditions": "新账号确认邮箱后领$5，90天有效；免绑卡；App从$1.50/月起按小时从余额扣；充值$10起；服务区美东弗吉尼亚；托管式、无服务器 root/shell。",
+  "steps": [
+   "打开 cottage.host 注册并确认邮箱，$5试用金自动进余额",
+   "在 App 目录里选一个（如 Immich 相册或 Vaultwarden 密码库）并命名",
+   "确认配置与月价后启动，约1分钟拿到独立地址与登录信息",
+   "按 App 自己的界面导入数据；余额可在控制台随时充值"
+  ],
+  "url": "https://cottage.host/",
+  "source": "Cottage 官网与定价页（2026-12-01 实读：$5 credit on email confirmation、no card、90天有效、117款App、$1.50/月起、按小时计费、服务器弗吉尼亚、每晚加密备份14天、1TB流量、充值$10起、买来的额度不过期）＋ How it works（托管式、无服务器登录，Git 类 App 走 SSH 推送）",
+  "risk": "试用金90天过期；$5只够跑一两个小 App 一两周；平台托管、不给 root/shell，装不了自定义程序；数据在美东、备份在 Backblaze 美国；余额为0后App会暂停（有卡可撑72小时或至-$5），暂停14天后删除。",
+  "status": "active",
+  "kyc_level": "none",
+  "utility": 1,
+  "identity_requirement": "email",
+  "residency_requirement": "none",
+  "platform_requirement": [
+   "web"
+  ],
+  "funding_requirement": "none",
+  "geo_restriction": [
+   "GLOBAL"
+  ],
+  "dedup_key": "cottage|cloud|global|5-credit-trial"
+ },
+ {
   "id": "yahoo-japan-agent-i-stamp-rally",
   "dedup_key": "yahoo-japan|software|jp|agent-i-stamp-rally",
   "title": "[日区]Yahoo!JAPAN「Agent i」集章：5次抽奖+完走50円PayPay（先到2万名）",
@@ -16202,7 +16430,8 @@
    "NL",
    "NZ",
    "US"
-  ]
+  ],
+  "cn_usable": true
  },
  {
   "id": "pickle-ai-free-agent-jpkr",
@@ -16392,7 +16621,8 @@
   ],
   "geo_restriction": [
    "GLOBAL"
-  ]
+  ],
+  "cn_usable": true
  },
  {
   "id": "sosim-hk-esim-33-number",
@@ -16631,7 +16861,8 @@
   ],
   "geo_restriction": [
    "ASIA"
-  ]
+  ],
+  "cn_usable": true
  },
  {
   "id": "gomoworld-free-trial-esim",
@@ -16914,7 +17145,8 @@
   "comm_verified": "2026-11-22",
   "euicc_compat": "works",
   "euicc_note": "二进制博客 2026-10-16 用 eSTKme Plus+ 外置卡写入成功；官方要求删除配置必须走系统原生 eSIM 设置，用 STK 删除可能导致要付费补发二维码。",
-  "euicc_note_en": "The nbvil blog installed it on an eSTKme Plus+ card in October 2026; the vendor requires deleting the profile from native eSIM settings because deleting via STK can lock it and force a paid QR replacement."
+  "euicc_note_en": "The nbvil blog installed it on an eSTKme Plus+ card in October 2026; the vendor requires deleting the profile from native eSIM settings because deleting via STK can lock it and force a paid QR replacement.",
+  "cn_usable": true
  },
  {
   "id": "roam-app-quest-free-esim",
@@ -17200,7 +17432,8 @@
   "status": "active",
   "dedup_key": "yoho|esim|multi|mobile-free-esim-asia",
   "vowifi": "n/a",
-  "added_at": "2026-11-27T21:22:16+08:00"
+  "added_at": "2026-11-27T21:22:16+08:00",
+  "cn_usable": true
  },
  {
   "id": "simfuse-free-esim-landing",
@@ -17272,6 +17505,51 @@
    "VN"
   ],
   "added_at": "2026-11-28T23:25:00+08:00"
+ },
+ {
+  "id": "orbister-free-trial-esim",
+  "title": "[全球]Orbister免费试用eSIM：500MB或1GB/激活后24小时，欧美澳新39国",
+  "brand": "Orbister",
+  "domain": "orbister.app",
+  "category": "esim",
+  "value": "500MB–1GB/24h（约$3）",
+  "value_num": 3,
+  "cost": "真正免费",
+  "highlight": "填姓名+邮箱过 reCAPTCHA，邮箱收兑换码后在 App 安装：500MB或1GB／激活后24小时，覆盖欧洲+美洲+澳新39国，不含中国大陆及亚洲；不用绑卡，每邮箱/设备一次",
+  "regions": "[全球] 覆盖欧洲+美洲+澳新39国；不含中国大陆及亚洲其他国家",
+  "start": "",
+  "end": "",
+  "verified": true,
+  "last_verified": "2026-12-01",
+  "added": "2026-12-01",
+  "added_at": "2026-12-01T10:35:00+08:00",
+  "content": "Orbister 的免费试用面向新用户：在 try-out 页填名、姓、邮箱并选目的地，过 reCAPTCHA 提交后邮箱收兑换码与安装指引，装 Orbister App 扫码安装，落地首次连网激活，按目的地给500MB或1GB，激活后24小时有效。每个邮箱或设备只能申请一次，官方用 IPLocate 数据限制滥用；不用绑卡、无订阅。试用覆盖欧洲+美洲+澳新39国，不含中国大陆及亚洲其他国家；付费套餐覆盖180+国，试用结束可在同一 App 内充值续用。",
+  "conditions": "需姓名+可验证邮箱+reCAPTCHA；每个邮箱或设备一次；需eSIM兼容未锁网手机与Orbister App；仅欧美澳新39国，不含中国大陆及亚洲；24小时从目的地首次激活起算。",
+  "steps": [
+   "打开 orbister.app/try-out，填名、姓、邮箱并选目的地",
+   "勾选 reCAPTCHA 后点 Send，到邮箱收兑换码与安装指引",
+   "装 Orbister App，按邮件里的二维码/指引安装 eSIM",
+   "落地后首次连网即激活，24小时内用完"
+  ],
+  "url": "https://orbister.app/try-out",
+  "source": "Orbister 官方 try-out 页（2026-12-01 实读：姓名/姓氏/邮箱/目的地表单、reCAPTCHA、App下载、邮箱收voucher、A) 按目的地500MB/1GB、激活后1天有效；B) 每邮箱或设备1次；C) 用IPLocate限制）＋ 官方 Free Trial 条款（500MB或1GB按目的地、24小时从目的地启动起算、每邮箱一次、可随时调整）＋ 站内「Up to 1 GB free」横幅",
+  "risk": "试用只覆盖欧洲+美洲+澳新39国，中国大陆及亚洲其他国家不在范围；每次申请要过 reCAPTCHA，脚本/多账号会被 IPLocate 风控；24小时从落地激活起算，早装不激活不计时；名额与条款官方可随时改。",
+  "status": "active",
+  "kyc_level": "none",
+  "vowifi": "n/a",
+  "utility": 0,
+  "has_number": false,
+  "identity_requirement": "email",
+  "residency_requirement": "none",
+  "platform_requirement": [
+   "android",
+   "ios"
+  ],
+  "funding_requirement": "none",
+  "geo_restriction": [
+   "GLOBAL"
+  ],
+  "dedup_key": "orbister|esim|global|free-trial-esim"
  },
  {
   "id": "true-tat-asean-tourist-sim-8gb",
@@ -17374,7 +17652,8 @@
   ],
   "geo_restriction": [
    "GLOBAL"
-  ]
+  ],
+  "cn_usable": true
  },
  {
   "id": "eskimo-referral-500mb",
@@ -17679,7 +17958,8 @@
   "geo_restriction": [
    "GLOBAL"
   ],
-  "dedup_key": "wanderly|esim|global|free-esim-trial-500mb"
+  "dedup_key": "wanderly|esim|global|free-esim-trial-500mb",
+  "cn_usable": true
  },
  {
   "id": "mpt-po-pyaw-po-ya-10x-data",
@@ -17860,7 +18140,8 @@
   ],
   "geo_restriction": [
    "GLOBAL"
-  ]
+  ],
+  "cn_usable": true
  },
  {
   "id": "call-e-free-credits",
@@ -18251,6 +18532,39 @@
   "geo_restriction": [
    "GLOBAL"
   ]
+ },
+ {
+  "id": "qiniu-conatus-free-100m-daily",
+  "dedup_key": "qiniu|ai|cn|conatus-free-100m-daily",
+  "title": "[中国区]七牛云Conatus融合模型：实名后每天免费1亿Token（至12/31）",
+  "brand": "七牛云",
+  "domain": "qiniu.com",
+  "category": "ai",
+  "value": "1 亿 Token/日（充 ¥100 升 10 亿）",
+  "value_num": 0,
+  "cost": "真正免费",
+  "highlight": "1024 程序员节限时活动：实名认证后每天 1 亿 Token，OpenAI SDK / Claude Code / Codex 直接接，额度用完不扣钱",
+  "regions": "[中国区] 七牛云账号并完成实名认证；未认证不发放额度也无法调用",
+  "start": "2026-10-24",
+  "end": "2026-12-31",
+  "content": "七牛云在1024程序员节推出的限时免费模型Conatus：活动2026-10-24 00:00至12-31 23:59（北京时间），模型ID qiniu/conatus-free，对外只暴露这一个「融合」标识，背后聚合多个顶级模型。已实名认证的用户每天1亿Token；任意一笔大于100元且已到账的充值后提升到每天10亿（多笔不累计，买资源包或订阅不算充值）。额度按输入+输出计，命中缓存的输入也计入，同账号所有API Key共享，每日00:00重置不结转。本期只有免费额度、没有按量付费：额度用尽直接报错，不扣余额、资源包、订阅额度或积分。BaseURL https://api.qnaigc.com/v1，兼容Completions与Messages协议，可接OpenAI SDK、Codex、Claude Code；1M上下文、128K最大输出。",
+  "conditions": "需登录并完成实名认证；单笔>100元且已到账的充值才升到10亿/日（历史充值同样计入，多笔不累计）；受风控限制的账号不可调用；活动2026-12-31 23:59结束，结束后即使还有剩余额度也停止调用。",
+  "steps": [
+   "登录七牛云控制台完成实名认证",
+   "在模型页创建 API Key（同账号所有 Key 共享额度）",
+   "把 BaseURL 设为 https://api.qnaigc.com/v1，模型填 qiniu/conatus-free，按 OpenAI 或 Messages 协议调用"
+  ],
+  "url": "https://www.qiniu.com/ai/free-models/conatus-2026",
+  "source_url": "https://www.qiniu.com/ai/free-models/conatus-2026",
+  "source": "七牛云 Conatus Free 官方活动页（2026-11-20 核验）+ 访客投稿邮件（2026-11-19 21:08，原帖 X 链接已删，改指官方活动页）；七牛Conatus官方活动页（2026-11-24复核：活动至11/30 23:59北京时间，已认证每日1亿Token、充值>100元提至10亿）；2026-12-01 复核：官方活动页已把活动期改为 2026-10-24 00:00 至 12-31 23:59（北京时间），额度规则不变（已认证 1 亿/日、认证且单笔充值>100 元 10 亿/日）",
+  "risk": "12-31 活动结束即停服、不转付费；额度用尽直接拒绝；官方建议不要用于敏感数据或生产环境；实名信息的用途由平台条款决定。",
+  "added_at": "2026-11-20T01:05:00+08:00",
+  "verified": true,
+  "last_verified": "2026-12-01",
+  "added": "2026-11-20",
+  "status": "active",
+  "kyc_level": "cn_ok",
+  "utility": 0
  },
  {
   "id": "xserver-vpscloud-3m-extend",
@@ -24996,39 +25310,6 @@
   "geo_restriction": [
    "US"
   ]
- },
- {
-  "id": "qiniu-conatus-free-100m-daily",
-  "dedup_key": "qiniu|ai|cn|conatus-free-100m-daily",
-  "title": "[中国区]七牛云Conatus融合模型：实名后每天免费1亿Token（至11/30）",
-  "brand": "七牛云",
-  "domain": "qiniu.com",
-  "category": "ai",
-  "value": "1 亿 Token/日（充 ¥100 升 10 亿）",
-  "value_num": 0,
-  "cost": "真正免费",
-  "highlight": "1024 程序员节限时活动：实名认证后每天 1 亿 Token，OpenAI SDK / Claude Code / Codex 直接接，额度用完不扣钱",
-  "regions": "[中国区] 七牛云账号并完成实名认证；未认证不发放额度也无法调用",
-  "start": "2026-10-24",
-  "end": "2026-11-30",
-  "content": "七牛云在1024程序员节推出的限时免费模型Conatus：活动2026-10-24 00:00至11-30 23:59（北京时间），模型ID qiniu/conatus-free，对外只暴露这一个「融合」标识，背后聚合多个顶级模型。已实名认证的用户每天1亿Token；任意一笔大于100元且已到账的充值后提升到每天10亿（多笔不累计，买资源包或订阅不算充值）。额度按输入+输出计，命中缓存的输入也计入，同账号所有API Key共享，每日00:00重置不结转。本期只有免费额度、没有按量付费：额度用尽直接报错，不扣余额、资源包、订阅额度或积分。BaseURL https://api.qnaigc.com/v1，兼容Completions与Messages协议，可接OpenAI SDK、Codex、Claude Code；1M上下文、128K最大输出。",
-  "conditions": "需登录并完成实名认证；单笔>100元且已到账的充值才升到10亿/日（历史充值同样计入，多笔不累计）；受风控限制的账号不可调用；活动2026-11-30 23:59结束，结束后即使还有剩余额度也停止调用。",
-  "steps": [
-   "登录七牛云控制台完成实名认证",
-   "在模型页创建 API Key（同账号所有 Key 共享额度）",
-   "把 BaseURL 设为 https://api.qnaigc.com/v1，模型填 qiniu/conatus-free，按 OpenAI 或 Messages 协议调用"
-  ],
-  "url": "https://www.qiniu.com/ai/free-models/conatus-2026",
-  "source_url": "https://www.qiniu.com/ai/free-models/conatus-2026",
-  "source": "七牛云 Conatus Free 官方活动页（2026-11-20 核验）+ 访客投稿邮件（2026-11-19 21:08，原帖 X 链接已删，改指官方活动页）；七牛Conatus官方活动页（2026-11-24复核：活动至11/30 23:59北京时间，已认证每日1亿Token、充值>100元提至10亿）",
-  "risk": "11-30 活动结束即停服、不转付费；额度用尽直接拒绝；官方建议不要用于敏感数据或生产环境；实名信息的用途由平台条款决定。",
-  "added_at": "2026-11-20T01:05:00+08:00",
-  "verified": true,
-  "last_verified": "2026-11-29",
-  "added": "2026-11-20",
-  "status": "expired",
-  "kyc_level": "cn_ok",
-  "utility": 0
  },
  {
   "id": "shopback-30-signup-bonus-bf",

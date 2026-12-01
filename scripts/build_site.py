@@ -1913,7 +1913,7 @@ def card(deal: dict, en: dict, today) -> str:
     data-added="{e(added_day(deal, today))}" data-added-at="{e(deal.get('added_at') or added_day(deal, today))}"
     data-val-exp="{value_expected(deal):g}" data-key="{deal_id}">
     <div class="card-head">
-      {fav_html(deal, 24, en)}
+      <div class="ico-col">{fav_html(deal, 24, en)}{cn_badge(deal, CUR_LANG == 'en')}</div>
       <div class="card-body">
         <div class="row1">
           <h3>{title_html}</h3>
@@ -3220,6 +3220,33 @@ def write_deal_pages(deals: list[dict], en_map: dict, today) -> int:
 CAT_PAGE_ICONS = ("external", "archive", "chevron", *CAT_ICON.values())
 
 
+def cn_badge(deal: dict, is_en: bool) -> str:
+    """eSIM 卡上的「大陆可用」方形印章（2026-12-01 Jun 要求）。
+
+    只在 data/deals.json 明确写了 cn_usable: true 的 eSIM 条目上出现——
+    即官方说明或实测确认中国大陆有数据覆盖；没写的不猜、不显示。
+    已归档条目不挂，避免档案里出现「可用」误导。
+
+    Jun 定稿的视觉是竖排方印：右列「大陆」、左列「可用」，看上去是
+    「可大 / 用陆」两行。这里用 writing-mode: vertical-rl 让 DOM 里的
+    文字仍是自然顺序「大陆可用」（右列从上到下读完再读左列），
+    Googlebot 与朗读器读到的都是「大陆可用」，视觉上才是方印。
+    英文用同一款印框，两行「CN / OK」。
+    """
+    if deal.get("category") != "esim" or deal.get("cn_usable") is not True:
+        return ""
+    if deal.get("status") == "expired":
+        return ""
+    tip = "Data works in mainland China" if is_en else "含中国大陆数据覆盖"
+    if is_en:
+        inner = "<span>CN</span><span>OK</span>"
+        cls = "cn-pill cn-pill-en"
+    else:
+        inner = "大陆可用"
+        cls = "cn-pill"
+    return f'<span class="{cls}" title="{e(tip)}">{inner}</span>'
+
+
 def cat_row(deal: dict, en: dict, lang: str, today, ended_label: bool = False) -> str:
     """目录页的一条：图标 + 标题 + 价值 / 门槛 / 截止 + 原标题行 + 地区。
 
@@ -3246,7 +3273,7 @@ def cat_row(deal: dict, en: dict, lang: str, today, ended_label: bool = False) -
     aff_tag = f'<span class="aff-tag">{e(U["aff_badge"][1 if is_en else 0])}</span>' if aff else ""
     return (
         f'<li><a class="cat-card" href="/{e(deal_path(deal["id"], lang))}">'
-        f'<span class="cat-crow">{fav_html(deal, 26, en)}<span class="cat-cmain">'
+        f'<span class="cat-crow"><span class="ico-col cat-ico-col">{fav_html(deal, 26, en)}{cn_badge(deal, is_en)}</span><span class="cat-cmain">'
         f'<span class="cat-ct">{tag}{e(title)}</span>'
         f'<span class="cat-csub"><b class="cat-cv" title="{e(value_now)}">{e(value_badge(value_now, lang))}</b>'
         f'<span class="tag {cost_cls}">{e(cost_label)}</span>{aff_tag}{caut_html(deal)}'

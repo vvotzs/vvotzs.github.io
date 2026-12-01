@@ -488,7 +488,8 @@
    "added_at": "2026-11-21T10:30:00Z",
    "last_crawled_at": "2026-11-29T19:15:07Z",
    "last_hit_at": "2026-11-29T10:08:46Z",
-   "zero_streak": 0
+   "zero_streak": 0,
+   "note": "**2026-12-01 复核**：游客访问 https://www.hostloc.com/forum.php 返回 200 但是 Discuz「提示信息/请登录」页（12KB），拿不到板块列表；需登录 cookie 或改用可读板块页/搜索。用户 Yvn 同日反馈 forum.php 偶发 500，若 5xx 先重试再判。"
   },
   {
    "id": "linux-do",
@@ -1998,7 +1999,7 @@
     "trip.com": "https://www.trip.com/customer/loyalty",
     "agoda.com": "https://www.agoda.com/press/agoda-launches-free-global-esims-for-vip-diamond-members/"
    },
-   "note": "2026-11-21 深挖新增：显式写了 free eSIM 的 OTA 会员 / 联名入口优先（Klook Rewards、Trip.com 白金+、Agoda VIP Diamond、Omio × Kolet）；纯满减码（Klook 99% off、$1 eSIM）不收录",
+   "note": "2026-11-21 深挖新增：显式写了 free eSIM 的 OTA 会员 / 联名入口优先（Klook Rewards、Trip.com 白金+、Agoda VIP Diamond、Omio × Kolet）；纯满减码（Klook 99% off、$1 eSIM）不收录。**2026-12-01 复核**：Klook rewards 与 benefit/?benefit_key=esim 直读均 200（约 110KB）但是前端壳页，权益内容要浏览器渲染；未复现 500。Trip.com/Agoda 仍按 verify_urls 逐个核。",
    "zero_streak": 0,
    "last_zero_at": "2026-11-28T07:32:05Z"
   },
@@ -2359,7 +2360,7 @@
    "added_at": "2026-11-29T03:45:00Z",
    "entry_url": "https://www.52pojie.cn/forum.php?mod=rss",
    "zero_streak": 0,
-   "note": "Discuz! 软件资源与技术论坛（我爱破解），2026-11-29 实测 forum.php?mod=rss 直连 200、text/xml、8.5KB、20 条最新主题、约 2s；注意 feed 为 GBK 编码，解析需按 gbk 解码。robots 未禁 mod=rss（只禁 search.php / member.php / api 等），可自动抓。近 20 条多为绿色便携软件（X.SuperResolution、Reduce Memory、APK INFO VIEWER 等）、原创小工具与「求资源」帖——只作线索：免费/开源工具回溯作者仓库或官网核验，破解、注册机、付费资源搬运一律不采，也不转载站内附件。",
+   "note": "Discuz! 软件资源与技术论坛（我爱破解），2026-11-29 实测 forum.php?mod=rss 直连 200、text/xml、8.5KB、20 条最新主题、约 2s；注意 feed 为 GBK 编码，解析需按 gbk 解码。robots 未禁 mod=rss（只禁 search.php / member.php / api 等），可自动抓。近 20 条多为绿色便携软件（X.SuperResolution、Reduce Memory、APK INFO VIEWER 等）、原创小工具与「求资源」帖——只作线索：免费/开源工具回溯作者仓库或官网核验，破解、注册机、付费资源搬运一律不采，也不转载站内附件。**2026-12-01 复核**：本机（云出口 34.222.26.163）直连 forum.php?mod=rss 返回 403 Forbidden；11-29 曾实测 200，属机房 IP 被站点/防火墙拦，不代表 RSS 停更。抓取需换住宅出口或用浏览器会话，连续 403 时按「被拦」记录，不当零产出。",
    "last_crawled_at": "2026-11-29T19:15:07Z",
    "last_hit_at": "2026-11-29T10:08:46Z"
   },
@@ -2439,7 +2440,7 @@
    "added_at": "2026-11-29T03:45:00Z",
    "entry_url": "https://bbs.crskey.com/forum.php?mod=rss",
    "zero_streak": 0,
-   "note": "繁体中文「免費資源聚集地」（Discuz!），收录免费主机/邮箱/域名/云存储/在线服务。2026-11-29 实测：首页为静态入口页（3KB），forum.php?mod=rss 直连 200、text/xml、20 条、UTF-8，title＋description＋pubDate 齐全、约 1.2s；robots 声明 Content-Signal: search=yes,ai-train=no,use=reference 并屏蔽 ClaudeBot 等训练爬虫，本站按只读引用使用、不训练不转载。近 20 帖如 Emayler 免费自定义域名邮箱、20Dragons 免费二级域名、LXI.DE 免费虚拟主机、CloudGate 100GB 云存储——与本站「免费资源」定位高度契合，但风格偏「免费即收录」：收录仍需逐条核官方条款（额度、期限、是否要域名/绑卡），免费空间与免费域名类条目按既有门槛判是否入库。",
+   "note": "繁体中文「免費資源聚集地」（Discuz!），收录免费主机/邮箱/域名/云存储/在线服务。2026-11-29 实测：首页为静态入口页（3KB），forum.php?mod=rss 直连 200、text/xml、20 条、UTF-8，title＋description＋pubDate 齐全、约 1.2s；robots 声明 Content-Signal: search=yes,ai-train=no,use=reference 并屏蔽 ClaudeBot 等训练爬虫，本站按只读引用使用、不训练不转载。近 20 帖如 Emayler 免费自定义域名邮箱、20Dragons 免费二级域名、LXI.DE 免费虚拟主机、CloudGate 100GB 云存储——与本站「免费资源」定位高度契合，但风格偏「免费即收录」：收录仍需逐条核官方条款（额度、期限、是否要域名/绑卡），免费空间与免费域名类条目按既有门槛判是否入库。**2026-12-01 复核**：forum.php?mod=rss 仍 200、application/xml、20 条，最新 2026-11-30（克罗地亚 WPinEU、WebHost 365 等），非空；用户 Yvn 反馈的「空 RSS」为瞬时，抓取失败先重试一次。",
    "last_crawled_at": "2026-11-30T09:01:19Z",
    "last_hit_at": "2026-11-29T10:08:46Z"
   },
@@ -2851,7 +2852,7 @@
    ],
    "lang": "de",
    "entry_url": "https://www.kostenlos.de/post-sitemap.xml",
-   "note": "Zov 于 2026-11-30 指定接入 P0（#25590）；同日 #25662 再拍板：入口从 /gratis-esim 单页扩到整站相关栏目，/gratis-esim 留作对照。**入口实测**：主站 post-sitemap.xml（200 / 405KB / 783 条 URL，全部带 lastmod，2026-11-30 09:00 UTC 仍在刷新）——这站每天多个整点都会更新部分页面的 lastmod，按「lastmod + 新增 URL」判增删最省事；/gratis-esim（200 / 209KB）是 2026-05-24 定稿的指南，表列 airalo 多国活动、AT&T 100GB / 30 天（限 iPhone）、esim.io 500MB / 1 天、eSimFLAG 无限 2 天（码 FREE2）、eskimo 1GB / 2 年（码 US-GLOBAL1GB）、firsty 无限（广告制），作德区 eSIM 证据与对照。**站点构成（严格过滤）**：主站以 Gewinnspiele（抽奖）、Gratisproben（实物小样）、Gratis Zeitschriften、Extrem günstig 为主，**只筛银行账户 / Cashback / eSIM / 软件 / AI 等符合本站六类的线上可领优惠，严禁收录德国实物小样与抽奖**。近期命中的类别：Girokonto 开户奖励（如 Openbank 300€ 奖励、Santander 200€、Florin Mastercard）、eSIM 免费额度、免费软件与在线服务。**抓取坑**：robots 200 —— Disallow /wp/wp-admin/、/pdf/、/user-uebersicht/*、**/go/ 与 /goto/**（所有外链跳转），收录只能指商家官网；/rss 与 /feed 虽 200 但只给 9 条且多为 2018–2025 的旧精选（不按时间排序），/feed?paged=2 同样，**不要当主入口**。德区金额含 MwSt，照抄后回商家页核。"
+   "note": "Zov 于 2026-11-30 指定接入 P0（#25590）；同日 #25662 再拍板：入口从 /gratis-esim 单页扩到整站相关栏目，/gratis-esim 留作对照。**入口实测**：主站 post-sitemap.xml（200 / 405KB / 783 条 URL，全部带 lastmod，2026-11-30 09:00 UTC 仍在刷新）——这站每天多个整点都会更新部分页面的 lastmod，按「lastmod + 新增 URL」判增删最省事；/gratis-esim（200 / 209KB）是 2026-05-24 定稿的指南，表列 airalo 多国活动、AT&T 100GB / 30 天（限 iPhone）、esim.io 500MB / 1 天、eSimFLAG 无限 2 天（码 FREE2）、eskimo 1GB / 2 年（码 US-GLOBAL1GB）、firsty 无限（广告制），作德区 eSIM 证据与对照。**站点构成（严格过滤）**：主站以 Gewinnspiele（抽奖）、Gratisproben（实物小样）、Gratis Zeitschriften、Extrem günstig 为主，**只筛银行账户 / Cashback / eSIM / 软件 / AI 等符合本站六类的线上可领优惠，严禁收录德国实物小样与抽奖**。近期命中的类别：Girokonto 开户奖励（如 Openbank 300€ 奖励、Santander 200€、Florin Mastercard）、eSIM 免费额度、免费软件与在线服务。**抓取坑**：robots 200 —— Disallow /wp/wp-admin/、/pdf/、/user-uebersicht/*、**/go/ 与 /goto/**（所有外链跳转），收录只能指商家官网；/rss 与 /feed 虽 200 但只给 9 条且多为 2018–2025 的旧精选（不按时间排序），/feed?paged=2 同样，**不要当主入口**。德区金额含 MwSt，照抄后回商家页核。**2026-12-01 复核**：Gratis-eSIM 汇总表有陈旧条目（用户 Yvn 反馈：部分已结束/改规则），表内每条都必须回品牌官网核实后再收，不能直接照抄表格与标题。"
   },
   {
    "tier": "P0",
