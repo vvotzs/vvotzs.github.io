@@ -509,7 +509,8 @@
       "added_at": "2026-11-21T10:30:00Z",
       "last_crawled_at": "2026-12-01T06:42:36Z",
       "last_hit_at": "2026-11-29T10:08:46Z",
-      "zero_streak": 0
+      "zero_streak": 0,
+      "note": "2026-12-01复测：JSON接口（/c/welfare/36.json、/latest.json）被Cloudflare挑战挡成403（Just a moment...）；同一时间 discourse RSS 可用——/c/welfare/36.rss 200/55KB、/latest.rss 200/73KB（带浏览器UA，约0.1–0.3s）。抓取一律走 .rss，别用 .json；RSS 里只有标题与摘要，正文链接需再开。注意同站不同出口IP会被区别对待（Yvn 助理本轮四路都403），属该站风控而非源失效。"
     },
     {
       "id": "v2ex",
@@ -887,7 +888,8 @@
       "added_at": "2026-11-21T10:30:00Z",
       "last_crawled_at": "2026-11-29T19:15:07Z",
       "last_hit_at": "2026-11-23T19:57:07Z",
-      "zero_streak": 0
+      "zero_streak": 0,
+      "note": "2026-12-01复测：www.reddit.com/r/beermoneyuk/new/、old.reddit.com、new.json、.rss 与 .rss?limit=25 全部 403/429（One more step / You've been blocked by network security），浏览器会话同样被拦（页面直接提示 log in 或 use your developer token）。属该站对数据中心IP的封锁，不是UA写法问题；保留P1与active，按零命中处理即可，等出口IP或轮换线路变化再试，不要停用。"
     },
     {
       "id": "reddit-beermoney",

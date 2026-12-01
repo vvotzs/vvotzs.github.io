@@ -107,6 +107,7 @@ KYC.update(
         "adcb-emirati-youth-ai-cashback": "foreign_only",
         "wio-creators-12-months-free": "foreign_only",
         "trading212-au-bonus-shares": "foreign_only",
+        "amp-bank-go-welcome-bonus-150-300": "foreign_only",
         "usmart-singsaver-s150": "foreign_only",
         # 大陆证件 / 港澳门槛内
         "citic-visa-30pct-overseas-2026h2": "cn_ok",
@@ -385,6 +386,18 @@ KYC.update(
         "reactive-omni-buildathon": "none",
         "quote-trade-alphaleague-paper": "cn_ok",
         "futuur-midterms-2026": "cn_ok",
+    }
+)
+
+# 2026-12-01 Cash App Lightning Lake：仅美国 50 州 + DC 居民，需实名账户
+KYC.update(
+    {
+        "cash-app-lightning-lake-btc-2026": "foreign_only",
+    }
+)
+KYC_NOTES.update(
+    {
+        "cash-app-lightning-lake-btc-2026": "仅美国居民，需实名 Cash App 账户（身份验证 + 美国地址）",
     }
 )
 KYC_NOTES.update(

@@ -1004,7 +1004,7 @@
       "For longer use, take Pro on the Black Friday page ($10/mo for 3 months) and schedule batch jobs for 11/27 and 11/30"
     ],
     "risk": "The free credit expires and burns fast on some models; subscriptions renew at full price, so cancel when you're done; agent, image and search fees at premium endpoints sit outside the free tokens.",
-    "source": "Swarms Cloud official Black Friday page (checked 2026-11-18)"
+    "source": "Swarms Cloud official Black Friday page (checked 2026-11-18) Re-checked 2026-12-01: the page loads and its fine print still says all offers run 27 November to 2 December 2026 Pacific time, SWARMSFLASH once per account until 2 December, 20% extra on every top-up, 50% off the first three months, and the extra 10% for the first year of a new annual plan."
   },
   "taptap-send-uk-first-transfer": {
     "title": "[UK] TapTap Send first-transfer reward: £5 standard, up to £20 to Turkey (code to be confirmed)",
@@ -6455,7 +6455,7 @@
     "cn_usable": false
   },
   "polyai-dialog-rsn1-100-credit": {
-    "title": "[Global] PolyAI Dialog-RSN-1 voice API: $100 credit for sign-ups before 1 Dec",
+    "title": "[Global] PolyAI Dialog-RSN-1 voice API: $100 credit for sign-ups before 1 Dec (ended)",
     "highlight": "Audio-native Dialog-RSN-1: the new-account credit rose from $20 to $100 for sign-ups before 1 December, voice output is free in the same window, and concurrency goes from 2 to 10 once a card is on file",
     "regions": "[Global] Email sign-up; the official page names no regional limits",
     "value": "$100 API credit (was $20)",
@@ -6467,8 +6467,8 @@
       "Call Dialog-RSN-1 with short test conversations to measure latency",
       "Confirm the credit before 1 December so usage does not fall to pay-as-you-go"
     ],
-    "risk": "[Expired / withdrawn] Checked on 2026-11-28 in a real browser at poly.ai/pricing: the Platform card now reads only \"$20 of free credit to get started\" and the Developer tab lists just 2c per minute plus text-token rates; the page no longer carries \"$100 for sign-ups before 1 Dec\" or \"was $20 now $100\". Archived as withdrawn; a $100 showing in some account back offices would be gray-area, so do not plan usage around $100. The page names 1 December without a year and does not state credit validity; usage past the credit switches to metered billing; free voice output also stops on 1 December; telephony is extra.",
-    "source": "PolyAI official pricing page (read 2026-11-23: free credit was $20, now $100 for sign-ups before 1 Dec; voice output free until 1 Dec; concurrency 2 to 10) + Cekura pricing review (2026-11-18) + X announcement by @raw_logits (2026-11-22) | Re-checked 2026-11-28: poly.ai/pricing read in a browser (Platform and Developer tabs) shows no $100/1 Dec text, only $20 free credit; third-party trackers (perq.sh, that.promo) still listed $100 as of 11-27, later than the official page."
+    "risk": "[Expired / withdrawn] Re-read on 2026-12-01: poly.ai/pricing still has no $100 sign-up credit. The page is now a plan table (Essentials $49, Plus $199, Scale $299), the Model API is 2c a minute, Platform is 9.5c+ a minute, and the Platform card still reads \"$20 of free credit to get started\", which needs a card and is billed on usage after that. The offer's own wording was sign-ups before 1 December, so it stopped paying after 30 November 2026 and is archived. A $100 balance in an older account would be a gray area, so do not plan usage around it. Telephony is extra and free voice output also stopped on 1 December.",
+    "source": "PolyAI official pricing page (read 2026-11-23: \"Free credit was $20 now $100 for sign-ups before 1 Dec\"; voice output free until 1 Dec) + Cekura pricing write-up (2026-11-18) + X @raw_logits post (2026-11-22) + re-checks on 2026-11-28 and 2026-12-01 (the page shows only $20 of free credit to get started, no $100, and now has plan pricing for Essentials/Plus/Scale)"
   },
   "iflytek-spark-x26-1b-free-tokens": {
     "title": "[CN] iFlytek Spark-X2.6: verified new accounts get 1 billion free tokens (31 days)",
@@ -8887,7 +8887,7 @@
     "highlight": "Two live offers on the official homepage: enter FRIDAY30 at checkout for 30% off sitewide, and get a free same-size data add-on when you buy a 30-day US plan of 10GB or more",
     "regions": "[Global] Plans for 200+ destinations sitewide; the double-data add-on applies only to 30-day US plans of 10GB or more",
     "value": "30% off sitewide; a free same-size add-on on US 30-day 10GB+ plans (about $25)",
-    "content": "Nomad's homepage on 2026-11-27 carries two Black Friday offers. First, type FRIDAY30 at checkout for 30% off the list price of any eSIM (third-party code sites and comparison sites put the deadline at December 4; the official page states no date). Second, the US Double Data Deal adds a free data pack of the same size when you buy a 30-day US plan of 10GB or more, doubling your data. Both can be used on the same order but are calculated on the list price, so neither stacks with regional auto-discounts, referral codes, plans under $5 or unlimited plans.",
+    "content": "Nomad's homepage on 2026-11-27 carries two Black Friday offers. First, type FRIDAY30 at checkout for 30% off the list price of any eSIM (third-party code sites and comparison sites put the deadline at December 4; the official page states no date). Second, the US Double Data Deal adds a free data pack of the same size when you buy a 30-day US plan of 10GB or more, doubling your data. Both can be used on the same order but are calculated on the list price, so neither stacks with regional auto-discounts, referral codes, plans under $5 or unlimited plans. The US eSIM page on the same day shows the 30-day 10GB, 20GB and 50GB plans with a \"Buy 1 get 1 free add-on\" tag at $10.40, $16.80 and $24 before the 30% code.",
     "conditions": "You must type FRIDAY30 manually at the nomadesim.com or app checkout; there is no automatic discount. The code does not apply to plans already on sale, plans priced below $5, unlimited plans or some specially priced regional plans. Double data applies only to 30-day US plans of 10GB or more bought in the same order. One code per order; it does not stack with referral codes, points or regional discounts.",
     "steps": [
       "Pick a destination and plan on the Nomad website or app",
@@ -8895,8 +8895,8 @@
       "Enter FRIDAY30 in the promo field at checkout and confirm the total drops by 30% before paying",
       "Install the eSIM from the email or app and activate it after you land"
     ],
-    "risk": "This is 30% off, not free, and forgetting the code or a dead code means full price. The official page gives no end date; December 4 comes from third parties and it may end earlier. It cannot stack with plans already on sale, regional auto-discounts or referral codes, so the checkout total is the real price. Double data covers only 30-day US plans of 10GB or more, not short plans, and claiming the 1GB free trial forfeits the first-purchase discount.",
-    "source": "Nomad official homepage banners (read 2026-11-27: Our Biggest Travel Sale Is Here, save 30% with code FRIDAY30, and USA Double Data Deal, a free same-size add-on with a 30-day US plan of 10GB or more, both limited time with no stated end date) + Rangka 2026-11-19 (FRIDAY30 dated to 12-04, no stacking with regional discounts) + Dealhack checkout test 2026-11-26 (worked in 14 of 18 checks); no community DP on discounted prices yet | Re-checked 2026-11-28: homepage banners still show save 30% with code FRIDAY30 and the USA Double Data Deal (still no end date on site).",
+    "risk": "This is 30% off, not free, and forgetting the code or a dead code means full price. The official page gives no end date; December 4 comes from third parties (still the figure on 1 December) and it may end earlier. It cannot stack with plans already on sale, regional auto-discounts or referral codes, so the checkout total is the real price. Double data covers only 30-day US plans of 10GB or more, not short plans, and claiming the 1GB free trial forfeits the first-purchase discount.",
+    "source": "Nomad official homepage banners (read 2026-11-27: Our Biggest Travel Sale Is Here, save 30% with code FRIDAY30, and USA Double Data Deal, a free same-size add-on with a 30-day US plan of 10GB or more, both limited time with no stated end date) + Rangka 2026-11-19 (FRIDAY30 dated to 12-04, no stacking with regional discounts) + Dealhack checkout test 2026-11-26 (worked in 14 of 18 checks); no community DP on discounted prices yet | Re-checked 2026-11-28: homepage banners still show save 30% with code FRIDAY30 and the USA Double Data Deal (still no end date on site). Re-checked 2026-12-01: the home page still carries \"Our Biggest Travel Sale Is Here - save 30% with code FRIDAY30\" and \"USA Double Data Deal!\" with no end date, and the US eSIM page lists 10/20/50GB 30-day plans with Buy 1 get 1 free add-on at $10.40/$16.80/$24.",
     "cn_usable": true
   },
   "uplus-umobile-8month-free-code": {
@@ -8980,11 +8980,11 @@
     "source": "NodeSeek post-1085054 (2026-11-27 06:06 UTC: Basic-1, code BFVPS, $0.79/month) and post-1085041 (same, with review link) | LowEndTalk Black Friday 2026 master list entry for 2026-11-27: Cloudnium $0.79/m 2GB VPS in US/CA | portal.cloudnium.net hit a Cloudflare challenge at 15:38 on 2026-11-27 so the official page could not be re-checked; community reported 504s at the same time | Re-checked 2026-11-28 in a browser: the portal now loads without the Cloudflare wall, Dal-1 shows $3.99/mo, $40.20/yr and 2TB/mo, and BFVPS is rejected in both monthly and annual carts."
   },
   "porkbun-black-friday-2026": {
-    "title": "[Global] Porkbun Black Friday domains from $1.03 for the first year: .asia $1.03, .xyz $1.29, .one $1.53, .io $20.91",
-    "highlight": "Porkbun's official Black Friday page runs until 23:59 UTC on 4 December: .asia $1.03, .xyz $1.29, .cyou $1.28, .one $1.53, .me $2.17, .co $2.37, .cloud $2.87 and .io $20.91 are all first-year prices, with free WHOIS privacy and free SSL on every registration",
+    "title": "[Global] Porkbun Black Friday domains from $1.03 for the first year: .asia $1.03, .xyz $1.29, .me $1.52, through 12/4 23:59 UTC",
+    "highlight": "The official Black Friday page runs to 11:59 PM UTC on 4 December: .asia $1.03, .xyz $1.29, .me $1.52, .one $1.53, .icu $1.54, .shop $2.06, .co $2.37 and .cloud $3.88 are all first-year prices, with free WHOIS privacy and free SSL",
     "regions": "[Global] The whole Porkbun store, priced by extension; checkout takes cards and PayPal",
     "value": "From $1.03 for the first year (.asia); .com stays at $11.81",
-    "content": "Porkbun's 2026 Black Friday page is still live and says it runs until 23:59 UTC on 4 December, warning that prices stay but shelves empty. First-year prices read off the page: .asia $1.03, .cyou $1.28, .xyz $1.29, .one $1.53, .icu $1.54, .shop $2.06, .blog $2.06, .me $2.17, .co $2.37, .cloud $2.87 and .io $20.91; the $11.81 .com and $12.52 .net figures are everyday prices, not part of the sale. Everything runs through the same checkout with free WHOIS privacy and free SSL by default, which makes it a cheap first year for test sites, panels and side projects, as long as the renewal price is part of the maths for anything kept long term.",
+    "content": "The Porkbun 2026 Black Friday page runs through 4 December, 11:59 PM UTC, noting that prices stay while shelves clear. First-year prices read on 2026-12-01: .asia $1.03, .xyz $1.29, .me $1.52, .one $1.53, .icu $1.54, .shop $2.06, .co $2.37 and .cloud $3.88; .com at $11.81 and .net at $12.52 are everyday prices. .io (listed at $20.91 on 27 November) and .blog have come off the shelf. Everything goes through one checkout with free WHOIS privacy and free SSL.",
     "conditions": "First-year registrations only, with renewals at each extension's regular price (.xyz and .cyou tend to be above $10); an account and a card or PayPal are needed; popular extensions and short names go first and prices or stock can change, so confirm in the cart before paying.",
     "steps": [
       "Open porkbun.com/event/blackfriday and pick an extension",
@@ -8992,8 +8992,8 @@
       "Create or sign in to an account with free WHOIS privacy ticked",
       "Check out, then read the renewal price and auto-renew setting in the account"
     ],
-    "risk": "The discount covers year one only and renewals jump to the regular price, so long-term holding needs the total cost; in-demand extensions clear out during the sale; the cheapest extensions are ones like .xyz and .cyou with low resale value; registrations cannot be refunded.",
-    "source": "Porkbun official Black Friday page (read 2026-11-27 16:56: runs to 23:59 UTC on 4 Dec, each TLD's first-year price copied) + X posts by @Leo_zhang2018 (2026-11-27 16:31 Beijing, with the official entry link) and @vpsing_de on subdomains at the same time"
+    "risk": "First-year price only, renewals go back to the regular rate, so long-term holding needs the total cost; in-demand extensions clear out during the sale; the cheapest extensions are ones like .xyz and .cyou with low resale value; registrations cannot be refunded; the Black Friday shelf changes prices and stock daily (this round .me fell again and .io came off), so the cart is the real price.",
+    "source": "Porkbun official Black Friday page (read 2026-11-27 16:56, sale to 4 December 11:59 PM UTC, per-TLD first-year prices) + X posts @Leo_zhang2018 and @vpsing_de (2026-11-27); re-checked 2026-12-01: page returns 200 and still says all the way through Dec 4, 11:59 PM UTC; .me dropped from $2.17 to $1.52, .cloud now $3.88, and .io and .blog are no longer listed."
   },
   "qoder-developer-pass-ultra": {
     "title": "[Global] Qoder Developer Pass Ultra: open-source contributors get a free month of Ultra with 20,000 Credits (worth $200)",
@@ -10809,5 +10809,37 @@
     "source": "NeoHeberg official pricing page, read 2026-12-01 (VPS Free: 0 Coin / €0.00 a month / no bank card; 512MB RAM, 5GB SSD, 25% vCPU, 250GB bandwidth a month, one backup, root with OS choice, public IPv6 included, IPv4 optional at €1.50 a month)",
     "source_url": "",
     "brand_en": "NeoHeberg"
+  },
+  "amp-bank-go-welcome-bonus-150-300": {
+    "title": "[AU] AMP Bank GO welcome bonus: A$150 or A$300 for accounts opened and funded by 12/31 (first 2,700)",
+    "highlight": "Open an AMP Bank GO Everyday Account between 1 and 31 December (AEST): deposit A$2,000 by 12/31 and hold an end-of-day balance of at least A$2,000 for 31 days for A$150, or A$10,000 for A$300; first 2,700 new customers, no monthly fee",
+    "regions": "[AU] Australian residents only; needs an Australian mobile number and Australian photo ID",
+    "value": "Up to A$300",
+    "content": "The AMP Bank GO Welcome Bonus (Dec 26 offer) runs from 00:00 AEST on 1 December to 23:59 AEST on 31 December 2026 for the first 2,700 new customers. Open an Everyday Account, deposit at least A$2,000 by 31 December and keep an end-of-day balance of A$2,000 or more for 31 consecutive calendar days to get A$150; deposit and hold A$10,000 for the same 31 days to get A$300. The bonus is paid into the account before the 15th calendar day of the month after you qualify, the account must still be open at payment, and only one bonus is paid per account. No monthly fees, free cash withdrawals at major Australian bank ATMs, and no AMP currency-conversion fee on overseas card spend (Mastercard rate applies), but the account pays no interest.",
+    "conditions": "Australian residents aged 15 or over with an Australian mobile number and valid Australian photo ID (Australian driver licence, Australian passport, or foreign passport with an Australian visa); the account must be opened between 1 and 31 December and you must be new to AMP Bank GO; both the deposit and the 31-day end-of-day balance have to be met.",
+    "steps": [
+      "Download AMP Bank GO and apply for an Everyday Account in the app (about 10 minutes, ID upload and a short selfie video)",
+      "Transfer A$2,000 in from another bank before 23:59 AEST on 31 December (transfer A$10,000 for the A$300 tier)",
+      "Keep the end-of-day balance at or above the tier amount for 31 consecutive calendar days without withdrawing",
+      "Check for the A$150/A$300 before the 15th of the following month and keep the account open until it lands"
+    ],
+    "risk": "Australian residents and Australian ID only, so overseas applicants cannot open the account; the 31 days are measured on each day's closing balance, so one day below the tier loses the bonus; only 2,700 places and they can go before 31 December; the A$10,000 tier ties up the money for a month and A$300 is roughly 3% for that month; closing the account or an account restriction before payment can void it; the marketing page says only 31 December and the year comes from the terms PDF.",
+    "source": "AMP Everyday Money page (read 2026-12-01: offer to 31 December, A$150 for A$2,000 held 31 days, A$300 for the A$10,000 tier, no monthly fees) + AMP Bank GO Welcome Bonus terms PDF (bsd-376-2026-bank-go-welcome-bonus-tcs-V2, 1 December 2026: 12:00am AEST 1 Dec to 11:59pm AEST 31 Dec 2026, first 2,700 new customers, deposit plus 31 consecutive days of the tier balance, paid by the 15th of the following month, account must stay open, one bonus per account) + Everyday Account page (Australian resident 15+, Australian mobile, Australian photo ID)"
+  },
+  "cash-app-lightning-lake-btc-2026": {
+    "title": "[US] Cash App Lightning Lake: free daily play at btc.day for 253,500 prizes of $1–$21 plus 1 BTC (ends 12/3)",
+    "highlight": "US Cash App accounts aged 18+ with verified identity play one free Fly Bait session a day at btc.day, earn a Mega Lure session with a $10 bitcoin purchase, or enter by free Google Form; 253,500 cash prizes of $1–$21 plus one whole bitcoin, all paid in BTC",
+    "regions": "[US] US residents of the 50 states and DC only, 18+, verified Cash App account required",
+    "value": "Up to 1 BTC + 253,500 prizes of $1–$21",
+    "content": "Cash App Lightning Lake runs from 09:00 EST on 30 November to 09:00 EST on 3 December 2026 (22:00 Beijing/Singapore time on 3 December) at btc.day. An eligible account can enter up to twice a day: once by completing the free Fly Bait session, and once through the Mega Lure session, which is earned with a $10 bitcoin purchase; entrants who do not buy can use the official Google Form as an alternate method of entry, once a day. The prize pool is 253,500 cash prizes at $1, $1.50, $2, $2.50, $3, $4, $5, $5.20, $5.50, $6, $6.50, $7, $7.50, $8, $10, $15 and $21 plus one whole bitcoin, an aggregate ARV of about $985,370. All prizes are paid in bitcoin into the winner's Cash App account within 7 business days after the sweepstakes ends.",
+    "conditions": "US residents of the 50 states or DC aged 18+; the Cash App account must be identity-verified, have a physical address and email on file and be in good standing (no negative balance, no unresolved B-Notice, not suspended); maximum two entries a day; winners may need to provide tax information (W-9/1099); Sponsored Accounts cannot enter.",
+    "steps": [
+      "Make sure your Cash App account is verified with an address and email on file",
+      "Open btc.day, sign in with Cash App and complete one free Fly Bait session each day",
+      "For a second entry, buy $10 of bitcoin to unlock the Mega Lure session, or use the official Google Form entry instead (one a day)",
+      "Finish before 09:00 EST on 3 December (22:00 Beijing time) and look for bitcoin in Cash App within 7 business days of a win"
+    ],
+    "risk": "US residents with a US-verified account only, so non-US applicants cannot take part; 253,500 prizes sounds like a lot but spread over all entries most players win nothing; the Mega Lure session costs $10 in bitcoin and is optional; prizes are paid in bitcoin, so the value moves with the market and counts as taxable income; an account restricted or closed before payout forfeits the prize; the official rules can change the dates or terms.",
+    "source": "Cash App official rules page (read 2026-12-01: 30 Nov 2026 09:00 EST to 3 Dec 2026 09:00 EST; US 50 states and DC, 18+, verified Cash App account; up to two entries a day via free Fly Bait, a $10 bitcoin purchase for Mega Lure, and a daily Google Form alternate entry; 253,500 prizes of $1–$21 plus 1 BTC, aggregate ARV $985,369.75; BTC paid within 7 business days) + btc.day (HTTP 200 the same day, titled Lightning Lake)"
   }
 }

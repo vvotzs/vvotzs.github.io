@@ -453,6 +453,11 @@ ELIG.update(
             "identity": "local_id", "residency": "local_resident",
             "funding": "purchase", "geo": ["AU"],
         },
+        # 2026-12-01：AMP Bank GO 开户奖（澳洲居民 15+、澳洲手机号与照片证件、入金 A$2,000/A$10,000）
+        "amp-bank-go-welcome-bonus-150-300": {
+            "identity": "local_id", "residency": "local_resident",
+            "phone": "local_number", "funding": "min_deposit", "geo": ["AU"],
+        },
         "usmart-singsaver-s150": {
             "identity": "local_id", "residency": "local_resident",
             "funding": "min_deposit", "geo": ["SG"],
