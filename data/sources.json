@@ -289,7 +289,9 @@
       "last_crawled_at": "2026-12-01T06:42:36Z",
       "last_hit_at": "2026-11-29T10:08:46Z",
       "entry_url": "https://news.ycombinator.com/rss",
-      "zero_streak": 0
+      "zero_streak": 0,
+      "note": "2026-12-02 07:18 复核：https://news.ycombinator.com/rss 带浏览器 UA 直连 200、application/rss+xml、11,432 B（12-02 07:05 那轮巡检首次返回 419——HN 对短时间高频请求的限流页，属偶发，不是入口失效；改回单轮单次抓取即可）。",
+      "last_checked_at": "2026-12-02T07:20:37+08:00"
     },
     {
       "id": "github-trending",
@@ -459,7 +461,7 @@
       "name": "NodeLoc",
       "url": "https://www.nodeloc.com/",
       "tier": "P0",
-      "entry_type": "md",
+      "entry_type": "rss",
       "cadence_h": 3,
       "categories": [
         "cloud",
@@ -470,8 +472,10 @@
       "added_at": "2026-11-21T10:30:00Z",
       "last_crawled_at": "2026-12-01T06:42:36Z",
       "last_hit_at": "2026-12-01T06:42:36Z",
-      "entry_url": "https://www.nodeloc.com/latest.md",
-      "zero_streak": 0
+      "entry_url": "https://www.nodeloc.com/latest.rss",
+      "zero_streak": 0,
+      "note": "入口改为 RSS：2026-12-02 07:18 实测 https://www.nodeloc.com/latest.rss 带浏览器 UA 直连 200、application/rss+xml、17,545 B、29 条，最新一条 2026-12-01 23:11 UTC，比原先的 /latest.md 更稳（.md 时好时坏）。抓取一律走 .rss，正文链接需再开；RSS 只有标题与作者，摘要很短。",
+      "last_checked_at": "2026-12-02T07:20:37+08:00"
     },
     {
       "id": "hostloc",
@@ -497,7 +501,7 @@
       "name": "Linux.do",
       "url": "https://linux.do/c/welfare/36.json",
       "tier": "P0",
-      "entry_type": "list",
+      "entry_type": "rss",
       "cadence_h": 3,
       "categories": [
         "ai",
@@ -510,8 +514,9 @@
       "last_crawled_at": "2026-12-01T06:42:36Z",
       "last_hit_at": "2026-11-29T10:08:46Z",
       "zero_streak": 0,
-      "note": "2026-12-01复测：JSON接口（/c/welfare/36.json、/latest.json）被Cloudflare挑战挡成403（Just a moment...）；同一时间 discourse RSS 可用——/c/welfare/36.rss 200/55KB、/latest.rss 200/73KB（带浏览器UA，约0.1–0.3s）。抓取一律走 .rss，别用 .json；RSS 里只有标题与摘要，正文链接需再开。注意同站不同出口IP会被区别对待（Yvn 助理本轮四路都403），属该站风控而非源失效。 **2026-12-01 19:20 复核**：/c/welfare/36.rss 带浏览器 UA 仍 200、application/rss+xml、60,831 B；同一时刻 /c/welfare/36.json 仍是 Cloudflare 403。与 16:20 结论一致：只走 .rss。",
-      "last_checked_at": "2026-12-01T19:20:00+08:00"
+      "note": "2026-12-01复测：JSON接口（/c/welfare/36.json、/latest.json）被Cloudflare挑战挡成403（Just a moment...）；同一时间 discourse RSS 可用——/c/welfare/36.rss 200/55KB、/latest.rss 200/73KB（带浏览器UA，约0.1–0.3s）。抓取一律走 .rss，别用 .json；RSS 里只有标题与摘要，正文链接需再开。注意同站不同出口IP会被区别对待（Yvn 助理本轮四路都403），属该站风控而非源失效。 **2026-12-01 19:20 复核**：/c/welfare/36.rss 带浏览器 UA 仍 200、application/rss+xml、60,831 B；同一时刻 /c/welfare/36.json 仍是 Cloudflare 403。与 16:20 结论一致：只走 .rss。 **2026-12-02 07:18 复核**：/c/welfare/36.rss 带浏览器 UA 直连 200、application/rss+xml、84,520 B、0.14 s，入口已由空的 entry_url 固定为这条 .rss；同一时刻 .json 仍被 Cloudflare 挑战挡成 403，故一律只走 .rss。",
+      "last_checked_at": "2026-12-02T07:20:37+08:00",
+      "entry_url": "https://linux.do/c/welfare/36.rss"
     },
     {
       "id": "v2ex",
@@ -2307,8 +2312,8 @@
       "tier": "P0",
       "zero_streak": 0,
       "entry_url": "https://1024.day/api/discussions?sort=-createdAt&page%5Blimit%5D=20",
-      "note": "Flarum 论坛（Linux / Code / VPS / 主机买卖），2026-11-29 复测：JSON:API /api/discussions?sort=-createdAt&page%5Blimit%5D=20 直连 200、application/vnd.api+json、20 条、约 0.5s，无需 UA 也可；robots 全站 Allow。此前以 search 型暂停在 P2 配额外，现按 Jun 指令改为 P0 直抓。发帖量低（约每周 2–3 帖），近 20 帖多为 RackNerd / DMIT / BWG 黑五补货、V.PS、VirNAT 等主机交易与跨境网络话题。帖内转让与合租只作线索，收录一律回溯品牌官网；站内邀请码与账号出售不采。 **2026-12-01 19:20 复核**：JSON:API 200、20 条，最新帖 2026-11-27 14:16 UTC（V.PS 东京 mini 转让），11-27 后无新帖属发帖量低，非接口故障。",
-      "last_checked_at": "2026-12-01T19:20:00+08:00"
+      "note": "Flarum 论坛（Linux / Code / VPS / 主机买卖），2026-11-29 复测：JSON:API /api/discussions?sort=-createdAt&page%5Blimit%5D=20 直连 200、application/vnd.api+json、20 条、约 0.5s，无需 UA 也可；robots 全站 Allow。此前以 search 型暂停在 P2 配额外，现按 Jun 指令改为 P0 直抓。发帖量低（约每周 2–3 帖），近 20 帖多为 RackNerd / DMIT / BWG 黑五补货、V.PS、VirNAT 等主机交易与跨境网络话题。帖内转让与合租只作线索，收录一律回溯品牌官网；站内邀请码与账号出售不采。 **2026-12-01 19:20 复核**：JSON:API 200、20 条，最新帖 2026-11-27 14:16 UTC（V.PS 东京 mini 转让），11-27 后无新帖属发帖量低，非接口故障。 **2026-12-02 07:19 复核**：JSON:API 仍 200、20 条，最新帖仍是 2026-11-27 14:16 UTC（V.PS 东京 mini 转让），已连续第 5 天无新帖（11-27 至今），属社区发帖量低，不是接口故障；接口本身正常，保持 P0 抓取。",
+      "last_checked_at": "2026-12-02T07:20:37+08:00"
     },
     {
       "id": "sb-sb",
