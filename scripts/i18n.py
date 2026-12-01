@@ -144,7 +144,7 @@ U: dict[str, tuple[str, str]] = {
     "mod_software": ("软件与数字服务", "Software & Digital Services"),
     "mod_software_desc": ("学生免费计划、开发者礼包、黑五订阅折扣与其他数字服务优惠。",
                           "Student plans, developer packs, Black Friday subscription deals and other digital services."),
-    "mod_archive": ("已结束活动档案 · 怀旧小屋", "Ended offers archive · Nostalgia Corner"),
+    "mod_archive": ("怀旧小屋·已结束活动", "Nostalgia Corner · Ended offers"),
     "mod_archive_desc": ("已过期活动全部保留供查档，可按截止时间翻看历史优惠。",
                          "Every expired offer is kept for reference, latest end date first."),
     "mod_empty": ("该分类暂无符合条件的优惠", "No offers match here yet"),
@@ -290,8 +290,8 @@ U: dict[str, tuple[str, str]] = {
                         "The newest entries by the date we added them; the full history lives in the archive."),
     "cat_jump": ("跳到", "Jump to"),
     # 归档列表页（/archive/ 与 /en/archive/）：全部已结束条目按截止时间倒序
-    "archive_title": ("已结束活动档案 · 怀旧小屋：历史优惠、开户奖励与免费额度查档",
-                      "Ended offers archive · Nostalgia Corner: past bonuses, credits and freebies"),
+    "archive_title": ("怀旧小屋·已结束活动：历史优惠、开户奖励与免费额度查档",
+                      "Nostalgia Corner · Ended offers: past bonuses, credits and freebies"),
     "archive_desc": (
         "羊毛情报局归档页：全部已结束的活动按截止时间倒序排列，含免费 AI 额度、Crypto 空投、"
         "海外银行开户奖励、跨境汇款、免费 VPS 与 eSIM 流量。点进任意一条可看参与门槛、适用地区与"
@@ -300,7 +300,7 @@ U: dict[str, tuple[str, str]] = {
         "airdrops, bank and remittance bonuses, free VPS and eSIM data. Open any entry for its "
         "requirements, regions and steps; each offer keeps its own detail page, so older links still work.",
     ),
-    "archive_h1": ("已结束活动档案 · 怀旧小屋", "Ended offers archive · Nostalgia Corner"),
+    "archive_h1": ("怀旧小屋·已结束活动", "Nostalgia Corner · Ended offers"),
     "archive_lead": (
         "全部已结束的优惠按截止时间倒序排在下面，共 {n} 条。点进任意一条即可查看完整门槛、适用地区与"
         "替代方案；每条都有独立详情页，当年发出去的链接仍能打开。",
