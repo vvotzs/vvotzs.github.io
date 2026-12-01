@@ -2530,8 +2530,9 @@ html.cf-open, html.cf-open body{ overflow: hidden; }
   -webkit-backdrop-filter: blur(5px);
 }
 /* 搜索弹窗的尺寸 / 位置 / 动画一律照投稿弹窗（.submit-dialog）来（2026-12-01 Jun 要求）:
-   桌面 440 宽 / 手机 calc(100vw-34px)、默认高 = 投稿默认表单高度（381 / 285）、
-   用 inset:0 + margin:auto 居中，圆角 22 / 20，遮罩同色同模糊。
+   桌面 440 宽 / 手机 calc(100vw-12px)、桌面默认高 381（= 投稿表单默认高），
+   桌面用 inset:0 + margin:auto 居中；手机与投稿弹窗一样用 top:50% + translateY(-50%)（见下方断点），
+   圆角 22 / 20，遮罩同色同模糊，入场同一组 keyframes。
    只多了内部滚动：筛选区 flex:1 自己滚，标题栏 / 输入框 / 底部操作栏不参与。 */
 .sheet{
   position: absolute;
@@ -3204,14 +3205,21 @@ footer{
   .module.hot-strip .jump .jump-meta,
   .module.hot-strip .jump .jump-arrow{ display: none; }
 
-  /* ---- 搜索弹窗（手机）：尺寸 / 位置 / 圆角 / 遮罩全部对齐投稿弹窗
-     宽 calc(100vw - 34px)（与 .submit-dialog 在手机上的实际宽度一致）、高 285（投稿表单默认高），
-     居中、内部只让筛选区滚。键盘弹出时由 app.js 用 visualViewport 把 max-height 压到可视高内。 */
+  /* ---- 搜索弹窗（手机）：位置 / 尺寸 / 圆角 / 遮罩 / 入场动画全部照投稿弹窗（.submit-dialog）
+     宽 calc(100vw - 34px)（= .submit-dialog 手机上被 UA 的 max-width（100% - 2em - 6px）卡住的真实宽度，
+     390 屏即 356 两头各 17，两边完全同宽）；左右各 17 靠 margin:0 auto 居中；
+     垂直位置用与投稿弹窗同一套 top:50% + translateY(-50%)，不再用桌面端的 inset:0 + margin:auto——
+     那套居中一旦被 app.js 写内联 top 接管，顶边会从 0 过渡到居中值，看起来就是「从上面掉下来」
+     （2026-12-01 Jun #28718）。内部只让筛选区滚。键盘弹出时由 app.js 按 visualViewport 收 max-height。 */
   .sheet{
+    inset: auto 0 auto 0;   /* 左右贴边，上下交给 top + translateY(-50%)：与投稿弹窗同一套定位 */
+    top: 50%;
+    margin: 0 auto;
+    transform: translateY(-50%);
     width: calc(100vw - 34px);
-    /* 高度随内容：5 组筛选 + 底部操作栏自己占多少就多高，不再用写死的 285 把
-       行距顶紧、又在「核验」和分隔线之间留一块死白（2026-12-01 Jun #28591
-       「把留白管理一下」）。被 max-height 卡住时才让筛选区内部滚。 */
+    /* 高度随内容：5 组筛选 + 底部操作栏自己占多少就多高，不用写死的高度把行距顶紧、
+       又在「核验」和分隔线之间留一块死白（2026-12-01 Jun #28591「把留白管理一下」）。
+       被 max-height 卡住时才让筛选区内部滚。 */
     height: auto;
     max-height: calc(100dvh - 24px);
     padding: 9px 12px 0;
@@ -3382,6 +3390,9 @@ footer{
 .submit-dialog[open]{ animation: sheetIn .24s cubic-bezier(.22,1,.36,1) both; }
 .submit-dialog[open]::backdrop{ animation: backdropIn .24s ease-out both; }
 @media (max-width: 768px){
+  /* 手机上两个弹层都用 top:50% + translateY(-50%) 居中，入场帧必须保留那段 -50%，
+     否则会先闪到偏下再跳上去；因此手机端统一改用 sheetInMobile（两个弹窗一样）。 */
+  .modal.on .sheet,
   .submit-dialog[open]{ animation: sheetInMobile .24s cubic-bezier(.22,1,.36,1) both; }
 }
 @media (prefers-reduced-motion: reduce){
@@ -3743,15 +3754,17 @@ display:block 会盖掉 hidden 属性，所以下面这条 [hidden] 必须留着
   .sd-input,
   .sd-textarea{ font-size: 16px; }
   #q{ font-size: 14px; }
-  /* 手机端用 top + transform 做定位，两者都能过渡：
-     平时 top:50% + translateY(-50%) 垂直居中，键盘弹起时 top:12px + 归零，
-     居中 ↔ 贴顶之间平滑滑动（而不是 margin:auto 那种无法动画的硬跳）。 */
+  /* 手机端两个弹层用同一套定位方式：top:50% + translateY(-50%) 垂直居中，
+     键盘弹起时 JS 把 top 改写成「可视带子的中心线」（不再贴顶），两端都过渡得动。 */
   .submit-dialog{
-    inset: auto 0 auto 0;              /* 左右贴边，上下由 JS 按 visualViewport 写入 top */
+    inset: auto 0 auto 0;              /* 左右贴边，上下由 top + translateY(-50%) 定位 */
     top: 50%;
     margin: 0 auto;
     transform: translateY(-50%);
     width: calc(100vw - 12px);
+    /* UA 对 <dialog> 自带 max-width: calc(100% - 2em - 6px)，14px 字下就是 100% - 34px；
+       写死成同一个值，保证和 .sheet 在每一档屏宽上都完全同宽（2026-12-01 Jun #28718）。 */
+    max-width: calc(100vw - 34px);
     max-height: calc(100dvh - 24px);
     border-radius: 20px;
     overflow-y: auto;
@@ -3763,16 +3776,8 @@ display:block 会盖掉 hidden 属性，所以下面这条 [hidden] 必须留着
                 margin-top .26s cubic-bezier(.22, 1, .36, 1),
                 transform .26s cubic-bezier(.22, 1, .36, 1);
   }
-  /* .kb-open 只作为无 JS / 首帧的兜底：JS 会以内联 top / max-height 接替
-     （同样的 8px 边距与「可视区高 - 16」口径）。 */
-  .submit-dialog.kb-open{
-    /* iOS 键盘弹起时布局视口并不缩小，Safari 会把可视区域往下平移（visualViewport.offsetTop > 0）。
-       app.js 把这两个值写成 CSS 变量：top 跟着可视区域顶走，max-height 按可见高度收，
-       弹窗永远不会被顶出屏幕，也一定落在键盘上方。 */
-    top: calc(var(--vv-top, 0px) + 8px);
-    transform: translateY(0);
-    max-height: calc(var(--vv-max-h, 100dvh) - 16px);
-  }
+  /* 键盘弹起时不改定位方式：app.js 只把 top 写成「可视带子的中心线」、收一下 max-height，
+     居中始终由 top + translateY(-50%) 完成，与搜索弹窗完全同一套（2026-12-01 Jun #28718）。 */
   .sd-row{ height: 46px; }
   .sd-textarea{ min-height: 68px; }
   .sd-notes{ padding: 10px 14px 6px; }

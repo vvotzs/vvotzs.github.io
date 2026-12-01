@@ -1099,22 +1099,18 @@
     if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
   }
 
-  /* 手机搜索弹窗：位置与高度都照投稿弹窗（.submit-dialog），只有键盘弹出时需要保底：
-     用 visualViewport 把 max-height 压到「可视高 - 16px」，保证底部「匹配 / 重置 / 完成」
-     始终露在键盘上方。Android Chrome 带 interactive-widget=resizes-content 时 dvh 自己会缩，
-     这里是给 iOS / 旧 WebView 的兜底。 */
-  /* 基准高度：打开页面时（还没键盘）的窗口高；Android 键盘一弹 innerHeight 也会缩，
-     所以绝不能用「当前 innerHeight」当基准去判断键盘是否弹起。 */
-  var baseHeight = Math.max(
-    window.innerHeight,
-    window.visualViewport ? window.visualViewport.height : 0
-  );
+  /* 手机搜索弹窗：位置与高度都照投稿弹窗（.submit-dialog），键盘弹出时用 visualViewport 收口：
+     把 max-height 压到「可视高 - 16px」，保证底部「匹配 / 重置 / 完成」始终露在键盘上方。
+     Android Chrome 带 interactive-widget=resizes-content 时 dvh 自己会缩，这里是给 iOS / 旧 WebView 的兜底。 */
 
   /* ------------------------------------------------ 弹窗在可视区内的统一摆放
-     2026-12-01 Jun #28550 / #28570 / #28581：搜索弹窗与投稿弹窗体感必须一致——
-     键盘弹起后用 visualViewport 算出真正可见的那条带子 [offsetTop, offsetTop+height]，
-     弹窗就居中摆在这条带子里（上下各留 8px），max-height 跟着收到「带子高 - 16」；
-     内容比带子高时 max-height 生效、弹窗内部自己滚，顶边永远不会被顶到屏幕外。 */
+     2026-12-01 Jun #28550 / #28718：搜索弹窗与投稿弹窗的位置与动画必须一模一样——
+     两个都用 CSS 的 top:50% + translateY(-50%) 居中（手机断点），入场都用同一组 keyframes。
+     JS 只处理一种情况：可视区不是整个布局视口（iOS 键盘弹起，布局视口不缩，
+     可视区变成布局视口里的一条带子 [offsetTop, offsetTop+height]）。
+     那时把 top 改成「带子中心线」，translateY(-50%) 自然把弹窗居中在这条带子里，
+     max-height 收到「带子高 - 16」，内容超出就弹窗内部自己滚，顶边永远不会被顶出屏幕。
+     不再量 offsetHeight 反推 top：之前那套一量错就把面板顶到屏幕顶上（「从上面掉下来」）。 */
   var vp = window.visualViewport || null;
   var PANEL_PAD = 8;
 
@@ -1129,24 +1125,17 @@
     var box = panelBox();
     var avail = Math.max(120, box.h - PANEL_PAD * 2);
     el.style.maxHeight = avail.toFixed(1) + "px";
-    /* 先落 max-height 再量高度：量到的是「被卡住之后」的真实高度，居中才不会把顶边挤出去 */
-    var h = Math.min(el.offsetHeight || avail, avail);
-    /* 投稿弹窗手机端用 top:50% + translateY(-50%) 居中，而入场动画（fill: both）会把
-       -50% 一直挂在 transform 上——动画优先于内联样式，写 transform:none 也盖不住。
-       所以这里不关 transform，而是把居中要的那段位移补偿到 top 里：
-       可视 top = style.top + translateY，反推 style.top = 目标 top - translateY。 */
-    var ty = 0;
-    var tf = window.getComputedStyle(el).transform;
-    if (tf && tf !== "none") {
-      var m = tf.match(/matrix\(([^)]+)\)/);
-      if (m) {
-        var parts = m[1].split(",");
-        var v = parseFloat(parts[5]);
-        if (!isNaN(v)) ty = v;
-      }
+    /* 带子就是整个布局视口（键盘没弹，或 Android Chrome 的 interactive-widget=resizes-content
+       已经把布局视口一起缩小）→ CSS 的 top:50% + translateY(-50%) 本来就在正中，不写内联 top。
+       这一条同时挡住了「开弹窗时从 top:0 过渡到居中值」的滑落动画。 */
+    var layoutH = window.innerHeight || box.h;
+    if (box.top <= 0.5 && Math.abs(box.h - layoutH) <= 1) {
+      el.style.top = "";
+      el.style.bottom = "";
+      el.style.marginTop = "";
+      return;
     }
-    var top = box.top + PANEL_PAD + Math.max(0, (avail - h) / 2) - ty;
-    el.style.top = top.toFixed(1) + "px";
+    el.style.top = (box.top + box.h / 2).toFixed(1) + "px";
     el.style.bottom = "auto";
     el.style.marginTop = "0";
   }
@@ -1157,7 +1146,6 @@
     el.style.top = "";
     el.style.bottom = "";
     el.style.marginTop = "";
-    el.style.transform = "";
   }
 
   function capSheet() {
@@ -1167,7 +1155,6 @@
       unfitPanel(sheet);
       return;
     }
-    if (vp.height > baseHeight) baseHeight = vp.height;   /* 转屏 / 地址栏收起后抬高基准 */
     fitPanel(sheet);
   }
 
