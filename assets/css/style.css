@@ -297,8 +297,8 @@ button{ font-family: inherit; }
   /* 2026-11-26 22:29（Jun 选择卡 cht_01m8c3553t5qvvp61e7h2rrcgp:1「双端一起再上移」）：
      整组上提 8px（39 → 31）。企鹅头顶落在 y=62 —— Blogger 徽标底边 56 下方 6px，
      同时离顶栏底线 61 还留 1px 余量（swWaddle 摇头时头顶最高就到 61.2，不会钻进
-     顶栏下面）；TransferGo 底边 209 → 201，与滑轨「投稿」的净空 8.7 → 16.7px
-     （900 高）/ 21.7px（700 高低窗），个人推广区与站内功能区一眼分开。 */
+     顶栏下面）。TransferGo 那枚小挂牌 2026-12-01 按 Jun #28760 删掉，整组只剩
+     Sendwave 一枚（底边 143），滑轨与它的净空比原来宽一整枚徽标。 */
   top: calc(var(--topbar) + 31px);
   right: 27px;
   /* 低于滑轨的 55：万一在极矮窗口里两者撞上，让「投稿」先接到点击 */
@@ -376,68 +376,6 @@ button{ font-family: inherit; }
   box-shadow: 0 6px 16px -8px rgba(146,110,0,.8);
 }
 .top-sw:focus-visible{ outline: 2px solid rgba(60,15,25,.5); outline-offset: 3px; border-radius: 10px; }
-/* TransferGo 徽标（Jun 2026-11-26 #18442）：Sendwave 正下方叠的第二枚小挂牌。
-   规格与 Sendwave 完全对齐 —— 同宽 52、同圆角 23.3%、同一支 swWag 轻甩（延时错开
-   半个周期，两枚轮流甩一下）。
-   2026-11-26 晚按 Jun 的选择卡 cht_01m8bstzp6w50egnr726v0s0aq 换成官方 App 图标那身皮：
-   品牌黄 #FFD000 底 + 深海军蓝 #001A3F 的斜体「Go」字标（不再用双箭头），底部深海军蓝
-   小圆角横幅「新人€10」、字用品牌黄。两枚都是黄底，靠字色（酒红 S / 海军蓝 Go）和
-   自己那条深色底条分开，不会糊成一坨。
-   与 Sendwave 一起排在 .sw-slot 里：桌面 fixed、手机 absolute，都不进文档流。 */
-.top-tg{
-  display: block;
-  width: 52px;
-  /* 与上方 Sendwave 之间留 6px：够近（看得出是一组），又不至于糊成一坨 */
-  margin-top: 6px;
-  text-decoration: none;
-  transform-origin: 50% 0;
-  animation: swWag 2.9s cubic-bezier(.36,.07,.19,.97) 1.95s infinite;
-  will-change: transform;
-}
-.top-tg-ic{
-  position: relative;
-  display: block;
-  width: 52px;
-  height: 52px;
-  border-radius: 23.3%;
-  background: #FFD000;
-  overflow: hidden;
-  box-shadow: 0 4px 12px -8px rgba(146,110,0,.6);
-  transition: box-shadow .18s ease, filter .18s ease;
-}
-/* 「Go」字标：32×18.2（viewBox 89.294 1.458 31.706 18.042 原比例）。
-   竖向不贴着顶端也不压底条：黄框 52 高、底条从 36 起，字标落在 8~26.2，
-   上下各留 8 / 9.8 —— 视觉上正好坐在黄块中间偏上，像官方图标那样有呼吸。 */
-.top-tg-a{
-  position: absolute;
-  left: 50%;
-  top: 8px;
-  width: 32px;
-  height: 18.2px;
-  transform: translateX(-50%);
-}
-.top-tg-band{
-  position: absolute;
-  left: 3px;
-  right: 3px;
-  bottom: 3px;
-  height: 13px;
-  border-radius: 4px;
-  background: #001A3F;
-  color: #FFD000;
-  font-size: 9px;
-  font-weight: 800;
-  line-height: 13px;
-  letter-spacing: -.01em;
-  text-align: center;
-  white-space: nowrap;
-}
-.top-tg:hover .top-tg-ic{
-  filter: saturate(1.04) brightness(1.02);
-  box-shadow: 0 6px 16px -8px rgba(146,110,0,.8);
-}
-.top-tg:focus-visible{ outline: 2px solid rgba(160,120,0,.6); outline-offset: 3px; border-radius: 10px; }
-
 /* 旧版官方小企鹅（Jun 2026-11-26）：踩在 Sendwave 黄色方框顶边上左右散步的纯装饰小挂件。
    造型取自旧版官方 LOGO 的挥手企鹅（歪头、两眼微差、举翅），已抠掉黄底、透明背景。
    它是 <a> 之外的兄弟节点：pointer-events:none（不拦点击）、aria-hidden（读屏忽略）、
@@ -567,20 +505,17 @@ button{ font-family: inherit; }
   88%{ transform: rotate(-.5deg); }
 }
 @media (prefers-reduced-motion: reduce){
-  .top-sw, .top-tg{ animation: none; }
+  .top-sw{ animation: none; }
   .sw-pet-i, .sw-pet-img, .sw-pet-tag{ animation: none; }
 }
-/* 首页的滑轨让位：右上角那串挂件（Blogger / Sendwave / TransferGo）占掉了顶栏正下方
+/* 首页的滑轨让位：右上角那串挂件（Blogger + 它正下方的 Sendwave）占掉了顶栏正下方
    那一段，屏幕够高时滑轨照旧居中；不够高时把中心的底线抬到挂牌下面，保证「投稿」
    永不被挂牌压住（详情页、合规页没有挂牌，滑轨不动）。
-   2026-11-26 挂件栈多了一枚 TransferGo（110 高），下限同步从 448 抬到 499。 */
+   2026-12-01 #28760 删掉 TransferGo 后，挂件栈从 110 高收回到 52 高（Sendwave 底边
+   143），滑轨下限从 499 回到 448 —— 900 高窗口下「投稿」顶在 ~212，净空 ~69px；
+   1080 高的大屏仍按 50% 居中。 */
 @media (min-width: 769px){
-  /* 2026-11-26 #18442：挂件栈多了一枚 TransferGo（52 + 6 + 52 = 110 高），
-     滑轨下限从 448 抬到 499，让「投稿」永远落在 TransferGo 徽标下方。
-     22:29 整组再上提 8px 后（TransferGo 底 201），900 高窗口净空 16.7px、
-     821/768 高（top 458）20.7px —— 个人推广区和下面的站内功能区一眼分开；
-     1080 高的大屏仍按 50% 居中。 */
-  body.has-sw .rail-dock{ top: max(50%, 499px); }
+  body.has-sw .rail-dock{ top: max(50%, 448px); }
 }
 
 /* 平板 / 手机（≤1080）：桌面那 92px 的滑轨空档在这里不存在，但挂牌也绝不能落回文档流——
@@ -596,7 +531,7 @@ button{ font-family: inherit; }
     top: 0;
     right: 0;
     display: flex;
-    /* 两枚徽标（Sendwave / TransferGo）竖着叠，右缘对齐同一条竖轴 */
+    /* 右缘对齐 Blogger 徽标那根竖轴（现在只有 Sendwave 一枚） */
     flex-direction: column;
     align-items: flex-end;
     justify-content: flex-end;
@@ -604,8 +539,7 @@ button{ font-family: inherit; }
        盖住左边的走马灯 / 标签去抢点击。
        上内距 30（Jun 2026-11-26 22:29「双端再上移」，原 39）：<main> 顶 61 + 30 = 企鹅
        脚底黄框顶 91，企鹅 30 高 → 头顶 62，Blogger 徽标底边 56 下方 6px，离顶栏底线
-       61 还剩 1px（摇头时头顶最高 61.2，不进顶栏）；TransferGo 底边 201，滑轨「投稿」
-       （980×900 top 217.73）净空 16.7px、1024×768（top 221.73）20.7px。平板和桌面
+       61 还剩 1px（摇头时头顶最高 61.2，不进顶栏）；Sendwave 底边 143。平板和桌面
        用的是同一个 60 高顶栏，所以能贴着顶栏底线放 —— 手机（≤768）做不到，见下。 */
     padding: 30px 20px 2px 0;
     --sw-pt: 30px;
@@ -617,25 +551,23 @@ button{ font-family: inherit; }
 }
 /* 矮窗口（1366×768 这类笔记本）：滑轨让位后底部会顶到屏幕，格子高度收 8px 把余量挣回来 */
 @media (min-width: 769px) and (max-height: 820px){
-  /* 矮窗口里滑轨又被抬高一个徽标的高度：中心从 445 抬到 458，单格再从 44 收到 42，
-     1280×700 这类笔记本上「顶部」仍然完整落在视口内：
-     滑轨 472.5 高 → 221.75..694.25，TransferGo 底下留 12.75px、离视口底 5.75px */
-  body.has-sw .rail-dock{ top: max(50%, 458px); }
+  /* 矮窗口上限 445（删掉 TransferGo 后从 458 退回），单格再从 44 收到 42，
+     1280×700 这类笔记本上「顶部」仍然完整落在视口内、且离 Sendwave 底边还很宽 */
+  body.has-sw .rail-dock{ top: max(50%, 445px); }
   body.has-sw .rail a{ height: 42px; }
 }
-/* 手机（≤768）：挂牌栈多了一枚 TransferGo 之后，滑轨在矮屏上再也不能从挂牌里穿过去。
-   屏幕够高时照旧居中（50% 胜出）；不够高时中心停在 350 → 滑轨顶 175.5，
-   TransferGo 徽标底 163 仍留 12.5px 净空，360×640 / 375×667 这类矮屏也不重叠
-   （2026-11-26 #18442 实测 844 / 800 / 700 / 640 / 568 全部零重叠，且不溢出）。 */
+/* 手机（≤768）：挂牌只剩 Sendwave（底边 112）之后，滑轨可以落回原来的位置。
+   屏幕够高时照旧居中（50% 胜出）；不够高时中心停在 310 → 滑轨「投稿」顶在 ~137，
+   与挂牌底边留 ~25px 净空，360×640 / 375×667 这类矮屏也不重叠，也不溢出。 */
 @media (max-width: 768px){
-  body.has-sw .rail-dock{ top: max(50%, 350px); }
+  body.has-sw .rail-dock{ top: max(50%, 310px); }
 }
 /* 手机（≤768）：挂牌 34×34，右内距 5px 让它的中线落在 right:7 的 30px 徽标中心上。
    2026-11-26 晚（Jun 选择卡追加项：牌子搬到胸前）后的实测坐标（390×844）：
-   顶栏 55 高 → 上内距 23 → 黄框 78~112、TransferGo 117~151；企鹅 22 高，头顶 57（Blogger
-   徽标底边 42 下方 15px，不压徽标）；胸前牌子 68~81，与左「抽奖 8」标签（右缘 341）
-   隔 3px、右缘 384 在屏内 6px。整组底 151 到滑轨「投稿」（top 175.5）留 25px ——
-   从原来的 12.5px 拉开一倍，360/375/320 屏同样成立。
+   顶栏 55 高 → 上内距 23 → 黄框 78~112（2026-12-01 #28760 之后挂牌栈就到这里为止，
+   下面不再有 TransferGo）；企鹅 22 高，头顶 57（Blogger 徽标底边 42 下方 15px，不压
+   徽标）；胸前牌子 68~81，与左「抽奖 8」标签（右缘 341）隔 3px、右缘 384 在屏内 6px。
+   挂牌底 112 到滑轨「投稿」（top ~137）留 ~25px，360/375/320 屏同样成立。
 
    ⚠️ 手机端已到物理极限，不能再跟桌面 / 平板一起上提（Jun 2026-11-26 22:29「双端再上移」）：
    手机顶栏只有 54 高、徽标 30×30 居中 → 徽标底边 42，而顶栏（含 1px 下边框）压到 55，
@@ -661,17 +593,6 @@ button{ font-family: inherit; }
   .top-sw{ width: 34px; }
   .top-sw-ic{ width: 34px; height: 34px; border-radius: 8px; }
   .top-sw-s{ top: 2px; width: 21px; height: 21px; }
-  /* TransferGo 手机版：同宽 34，与上枚只隔 5px */
-  .top-tg{ width: 34px; margin-top: 5px; }
-  .top-tg-ic{ width: 34px; height: 34px; border-radius: 8px; }
-  .top-tg-a{ top: 5px; width: 21px; height: 12px; }
-  .top-tg-band{
-    left: 2px; right: 2px; bottom: 2px;
-    height: 9px;
-    border-radius: 3px;
-    font-size: 7px;
-    line-height: 9px;
-  }
   .top-sw-band{
     left: 2px; right: 2px; bottom: 2px;
     height: 9px;
