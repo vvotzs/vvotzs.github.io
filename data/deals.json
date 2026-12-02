@@ -6564,6 +6564,47 @@
   "vowifi": "n/a"
  },
  {
+  "id": "gladia-50-eur-credit",
+  "dedup_key": "gladia|ai|global|50-eur-credit",
+  "title": "[全球]Gladia新账号送€50语音转写额度：1年有效，约312小时（Solaria-3）",
+  "brand": "Gladia",
+  "domain": "gladia.io",
+  "category": "ai",
+  "value": "€50（约312小时转写）",
+  "value_num": 50,
+  "cost": "真正免费",
+  "highlight": "新账号一次性送50€、一年内有效但不续期：按现价约等于312小时Solaria-3异步转写、185小时Solaria-1或73小时实时转写；注册只填姓名邮箱密码、不要卡，支持100+语种与说话人分离",
+  "regions": "[全球] 线上注册（邮箱或Google），官方未写地区限制",
+  "start": "",
+  "end": "",
+  "content": "Gladia 是欧洲团队的语音转写 API。官方写明新账号一次性送 50€，一年内有效、用完不续：按 0.16€/小时（Solaria-3 异步）约 312 小时，Solaria-1 0.27€/小时约 185 小时，实时 0.68€/小时约 73 小时。注册填姓名、邮箱、密码即可，不绑卡；额度放在预付钱包，用完才需充值。支持 100+ 语种、说话人分离、自定义词表与时间戳，异步 25 并发、实时 30 并发。",
+  "conditions": "新注册账号自动获得，一人一次；额度自发放起一年内有效、用完不续；无需绑卡，只有充值才要付款方式；超出免费额度按用量计费；企业版与自托管不在本活动内。",
+  "steps": [
+   "到 app.gladia.io 用邮箱或 Google 注册，填姓名与密码即可，不需要绑卡",
+   "登录后在 API keys 页复制默认 key，或新建一个专用 key",
+   "调 POST /v2/pre-recorded 做异步转写，或用 WebSocket 做实时转写，请求头带 x-gladia-key",
+   "在个人资料里关掉「模型训练」（自助版默认开启），再上传敏感录音",
+   "一年内把 50€ 用完，余额见 billing 页；用完不充值 API 会暂停"
+  ],
+  "url": "https://www.gladia.io/pricing",
+  "source": "Gladia 官方定价页 FAQ（2026-12-02 实读：New accounts get 50€ in free credits, valid for one year，约 312 小时 Solaria-3 异步／185 小时 Solaria-1／73 小时实时；Solaria-3 0.16€/hr、Solaria-1 0.27€/hr、实时 0.68€/hr；自助版默认 opt-in 模型训练、可在 profile 关闭）+ 官方文档 Getting started（一次性 grant，用完不续）+ 官方注册页（姓名、工作邮箱、密码与条款，无卡号字段）",
+  "risk": "50€ 是一次性额度，不是每月重置，用完即止；一年到期未用完作废；自助版默认把音频用于模型训练，可在个人资料里关闭（企业版默认不训练），敏感录音先关再传；Solaria-3 只覆盖 5 种语言，要 100+ 语种得用 Solaria-1（单价更高）；额度用完不充值 API 直接暂停；官方保留调整价格与活动的权利。",
+  "kyc_level": "none",
+  "identity_requirement": "email",
+  "platform_requirement": [
+   "web"
+  ],
+  "geo_restriction": [
+   "GLOBAL"
+  ],
+  "utility": 0,
+  "verified": true,
+  "last_verified": "2026-12-02",
+  "added": "2026-12-02",
+  "added_at": "2026-12-02T10:25:00+08:00",
+  "status": "active"
+ },
+ {
   "id": "racknerd-adminbolt-100-free-vps",
   "dedup_key": "racknerd|cloud|us|adminbolt-100-free-vps",
   "title": "[美区]RackNerd×AdminBolt送100台免费VPS一年：3核4GB/60GB SSD/7TB，分批跟帖抽",
@@ -7887,6 +7928,44 @@
    "GLOBAL"
   ],
   "vowifi": "n/a"
+ },
+ {
+  "id": "qoder-cn-newuser-tmall-coffee",
+  "dedup_key": "qoder|ai|multi|newuser-tmall-coffee",
+  "title": "[中国大陆]Qoder CN新人任务：10元天猫超市卡+18元咖啡免单卡（12/21前注册）",
+  "brand": "Qoder",
+  "domain": "qoder.cn",
+  "category": "ai",
+  "value": "10元猫超卡+18元咖啡卡",
+  "value_num": 28,
+  "cost": "真正免费",
+  "highlight": "11/20 12:00–12/21 23:59首次注册Qoder CN个人版，在桌面端做任务就能领：Word+Excel两个插件任务给10元天猫超市卡，连续3天消耗Credits+PPT+建自动化再给18元淘宝闪购咖啡免单卡；5项全做完自动进iPhone 18 Pro抽奖",
+  "regions": "[中国大陆] 仅Qoder CN个人版桌面端；活动期内首次注册的新用户",
+  "start": "2026-11-20",
+  "end": "2026-12-21",
+  "content": "Qoder CN 新人福利：2026-11-20 12:00 至 12-21 23:59 首次注册个人版的新用户，在 Qoder CN 桌面端「设置→权益中心」参加。福利一：用 Word 插件新建或编辑并保存一个 Word、再用 Excel 插件处理一个表格，得 10 元天猫超市卡（淘宝绑卡后用、有效期至 2030 年 5 月）。福利二：连续 3 天真实使用并消耗 Credits，再用 PPT 插件做一份并保存、成功创建一个自动化任务，得 18 元淘宝闪购咖啡免单卡（兑换当天 23:59 前用掉，订单至少实付 0.01 元）。两项可叠加；5 项全做完自动获得 iPhone 18 Pro（256G）抽奖资格，12-22 19:00 直播抽 5 位。",
+  "conditions": "仅限 2026-11-20 12:00–12-21 23:59 首次注册 Qoder CN 个人版的新用户，企业版/团队版不参与；只能在 Qoder CN 桌面端参加与领取（设置→权益中心），国际版与其他端不参与；每项奖励每人限 1 张，同一自然人多个账号视为同一人；可能要求实名认证才能看到活动；礼品卡需在 12-25 23:59 前兑换并绑定淘宝账号，咖啡卡兑换当天有效。",
+  "steps": [
+   "下载 Qoder CN 桌面端，在活动期内首次注册个人版账号",
+   "打开左侧设置→权益中心，进入新人福利活动",
+   "用 Word 与 Excel 插件各新建或编辑并保存一个文件，领 10 元天猫超市卡",
+   "连续 3 天真实使用并消耗 Credits，再用 PPT 插件做一份、创建一个自动化任务，领 18 元咖啡免单卡",
+   "到淘宝「天猫超市-超市卡」绑卡，在「淘宝闪购-我的-红包卡券」用咖啡卡，12-25 23:59 前兑完"
+  ],
+  "url": "https://docs.qoder.cn/events/task-rewards",
+  "source": "Qoder CN 官方活动文档（2026-12-02 实读：2026-11-20 12:00 至 12-21 23:59 首次注册 Qoder CN 个人版新用户；Word/Excel 插件任务得 10 元天猫超市卡；连续活跃 3 天并消耗 Credits＋PPT 插件＋创建自动化得 18 元淘宝闪购咖啡免单卡；两项可叠加、每项限 1 张；5 项全做完抽 iPhone 18 Pro，12-22 19:00 直播抽 5 位；兑换截至 12-25 23:59；仅桌面端「权益中心」；每日名额限量；部分用户需实名认证）",
+  "risk": "只限 Qoder CN（中国大陆版）桌面端，国际版 qoder.com 账号不算；必须活动期内首次注册，11-20 前注册过的不行；任务要真实调用插件并保存成功，只开插件、套模板或手动改已有文件都不算；「连续活跃」要求当天真实消耗 Credits，只登录不算；礼品卡每日限量、当天发完可次日 10:00 再领，资格保留但仍受 12-25 截止限制；咖啡卡兑换当天 23:59 失效；可能触发实名认证；奖励不可转让或折现，违规可被收回；官方保留随时调整或终止活动。",
+  "kyc_level": "cn_ok",
+  "identity_requirement": "photo_id",
+  "geo_restriction": [
+   "CN"
+  ],
+  "utility": 0,
+  "verified": true,
+  "last_verified": "2026-12-02",
+  "added": "2026-12-02",
+  "added_at": "2026-12-02T10:25:00+08:00",
+  "status": "active"
  },
  {
   "id": "boc-unionpay-overseas-3pct",
@@ -27502,84 +27581,5 @@
    "GLOBAL"
   ],
   "cn_usable": true
- },
- {
-  "id": "gladia-50-eur-credit",
-  "dedup_key": "gladia|ai|global|50-eur-credit",
-  "title": "[全球]Gladia新账号送€50语音转写额度：1年有效，约312小时（Solaria-3）",
-  "brand": "Gladia",
-  "domain": "gladia.io",
-  "category": "ai",
-  "value": "€50（约312小时转写）",
-  "value_num": 50,
-  "cost": "真正免费",
-  "highlight": "新账号一次性送50€、一年内有效但不续期：按现价约等于312小时Solaria-3异步转写、185小时Solaria-1或73小时实时转写；注册只填姓名邮箱密码、不要卡，支持100+语种与说话人分离",
-  "regions": "[全球] 线上注册（邮箱或Google），官方未写地区限制",
-  "start": "",
-  "end": "",
-  "content": "Gladia 是欧洲团队的语音转写 API。官方写明新账号一次性送 50€，一年内有效、用完不续：按 0.16€/小时（Solaria-3 异步）约 312 小时，Solaria-1 0.27€/小时约 185 小时，实时 0.68€/小时约 73 小时。注册填姓名、邮箱、密码即可，不绑卡；额度放在预付钱包，用完才需充值。支持 100+ 语种、说话人分离、自定义词表与时间戳，异步 25 并发、实时 30 并发。",
-  "conditions": "新注册账号自动获得，一人一次；额度自发放起一年内有效、用完不续；无需绑卡，只有充值才要付款方式；超出免费额度按用量计费；企业版与自托管不在本活动内。",
-  "steps": [
-   "到 app.gladia.io 用邮箱或 Google 注册，填姓名与密码即可，不需要绑卡",
-   "登录后在 API keys 页复制默认 key，或新建一个专用 key",
-   "调 POST /v2/pre-recorded 做异步转写，或用 WebSocket 做实时转写，请求头带 x-gladia-key",
-   "在个人资料里关掉「模型训练」（自助版默认开启），再上传敏感录音",
-   "一年内把 50€ 用完，余额见 billing 页；用完不充值 API 会暂停"
-  ],
-  "url": "https://www.gladia.io/pricing",
-  "source": "Gladia 官方定价页 FAQ（2026-12-02 实读：New accounts get 50€ in free credits, valid for one year，约 312 小时 Solaria-3 异步／185 小时 Solaria-1／73 小时实时；Solaria-3 0.16€/hr、Solaria-1 0.27€/hr、实时 0.68€/hr；自助版默认 opt-in 模型训练、可在 profile 关闭）+ 官方文档 Getting started（一次性 grant，用完不续）+ 官方注册页（姓名、工作邮箱、密码与条款，无卡号字段）",
-  "risk": "50€ 是一次性额度，不是每月重置，用完即止；一年到期未用完作废；自助版默认把音频用于模型训练，可在个人资料里关闭（企业版默认不训练），敏感录音先关再传；Solaria-3 只覆盖 5 种语言，要 100+ 语种得用 Solaria-1（单价更高）；额度用完不充值 API 直接暂停；官方保留调整价格与活动的权利。",
-  "kyc_level": "none",
-  "identity_requirement": "email",
-  "platform_requirement": [
-   "web"
-  ],
-  "geo_restriction": [
-   "GLOBAL"
-  ],
-  "utility": 0,
-  "verified": true,
-  "last_verified": "2026-12-02",
-  "added": "2026-12-02",
-  "added_at": "2026-12-02T10:25:00+08:00",
-  "status": "active"
- },
- {
-  "id": "qoder-cn-newuser-tmall-coffee",
-  "dedup_key": "qoder|ai|cn|newuser-tmall-coffee",
-  "title": "[中国大陆]Qoder CN新人任务：10元天猫超市卡+18元咖啡免单卡（12/21前注册）",
-  "brand": "Qoder",
-  "domain": "qoder.cn",
-  "category": "ai",
-  "value": "10元猫超卡+18元咖啡卡",
-  "value_num": 28,
-  "cost": "真正免费",
-  "highlight": "11/20 12:00–12/21 23:59首次注册Qoder CN个人版，在桌面端做任务就能领：Word+Excel两个插件任务给10元天猫超市卡，连续3天消耗Credits+PPT+建自动化再给18元淘宝闪购咖啡免单卡；5项全做完自动进iPhone 18 Pro抽奖",
-  "regions": "[中国大陆] 仅Qoder CN个人版桌面端；活动期内首次注册的新用户",
-  "start": "2026-11-20",
-  "end": "2026-12-21",
-  "content": "Qoder CN 新人福利：2026-11-20 12:00 至 12-21 23:59 首次注册个人版的新用户，在 Qoder CN 桌面端「设置→权益中心」参加。福利一：用 Word 插件新建或编辑并保存一个 Word、再用 Excel 插件处理一个表格，得 10 元天猫超市卡（淘宝绑卡后用、有效期至 2030 年 5 月）。福利二：连续 3 天真实使用并消耗 Credits，再用 PPT 插件做一份并保存、成功创建一个自动化任务，得 18 元淘宝闪购咖啡免单卡（兑换当天 23:59 前用掉，订单至少实付 0.01 元）。两项可叠加；5 项全做完自动获得 iPhone 18 Pro（256G）抽奖资格，12-22 19:00 直播抽 5 位。",
-  "conditions": "仅限 2026-11-20 12:00–12-21 23:59 首次注册 Qoder CN 个人版的新用户，企业版/团队版不参与；只能在 Qoder CN 桌面端参加与领取（设置→权益中心），国际版与其他端不参与；每项奖励每人限 1 张，同一自然人多个账号视为同一人；可能要求实名认证才能看到活动；礼品卡需在 12-25 23:59 前兑换并绑定淘宝账号，咖啡卡兑换当天有效。",
-  "steps": [
-   "下载 Qoder CN 桌面端，在活动期内首次注册个人版账号",
-   "打开左侧设置→权益中心，进入新人福利活动",
-   "用 Word 与 Excel 插件各新建或编辑并保存一个文件，领 10 元天猫超市卡",
-   "连续 3 天真实使用并消耗 Credits，再用 PPT 插件做一份、创建一个自动化任务，领 18 元咖啡免单卡",
-   "到淘宝「天猫超市-超市卡」绑卡，在「淘宝闪购-我的-红包卡券」用咖啡卡，12-25 23:59 前兑完"
-  ],
-  "url": "https://docs.qoder.cn/events/task-rewards",
-  "source": "Qoder CN 官方活动文档（2026-12-02 实读：2026-11-20 12:00 至 12-21 23:59 首次注册 Qoder CN 个人版新用户；Word/Excel 插件任务得 10 元天猫超市卡；连续活跃 3 天并消耗 Credits＋PPT 插件＋创建自动化得 18 元淘宝闪购咖啡免单卡；两项可叠加、每项限 1 张；5 项全做完抽 iPhone 18 Pro，12-22 19:00 直播抽 5 位；兑换截至 12-25 23:59；仅桌面端「权益中心」；每日名额限量；部分用户需实名认证）",
-  "risk": "只限 Qoder CN（中国大陆版）桌面端，国际版 qoder.com 账号不算；必须活动期内首次注册，11-20 前注册过的不行；任务要真实调用插件并保存成功，只开插件、套模板或手动改已有文件都不算；「连续活跃」要求当天真实消耗 Credits，只登录不算；礼品卡每日限量、当天发完可次日 10:00 再领，资格保留但仍受 12-25 截止限制；咖啡卡兑换当天 23:59 失效；可能触发实名认证；奖励不可转让或折现，违规可被收回；官方保留随时调整或终止活动。",
-  "kyc_level": "cn_ok",
-  "identity_requirement": "photo_id",
-  "geo_restriction": [
-   "CN"
-  ],
-  "utility": 0,
-  "verified": true,
-  "last_verified": "2026-12-02",
-  "added": "2026-12-02",
-  "added_at": "2026-12-02T10:25:00+08:00",
-  "status": "active"
  }
 ]
