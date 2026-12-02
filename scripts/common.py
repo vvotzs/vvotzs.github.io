@@ -30,7 +30,10 @@ ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data" / "deals.json"
 META = ROOT / "data" / "meta.json"
 SITEMAP = ROOT / "sitemap.xml"          # 根文件 = sitemap index
-SITEMAP_PLAIN = ROOT / "sitemap-plain.xml"  # 最简诊断版（无 xhtml:link）
+# 最简诊断版（无 xhtml:link）：只给本地 / 提交前排查抓取用。
+# 写到 reports/（.gitignore 忽略、robots.txt 屏蔽），不再放在站点根目录——
+# 它和分片 sitemap 是同一批 URL，留在根目录只会给爬虫多一份重复入口（140 KB）。
+SITEMAP_PLAIN = ROOT / "reports" / "sitemap-plain.xml"
 SITEMAP_SHARD_MAX = 450                  # 单个分片最多 450 条 URL（官方上限 50,000，留足余量）
 SITEMAP_SHARD_RE = re.compile(r"^sitemap-(\d+)\.xml$")
 OUT = ROOT / "index.html"
@@ -99,7 +102,7 @@ def _sitemap_groups(deals: list[dict], today_iso: str) -> list[list[dict]]:
             {"loc": en, "alts": alts, "lastmod": lastmod, "freq": freq, "prio": prio_en},
         ])
 
-    add_pair(SITE_URL, SITE_URL + "en/", today_iso, "daily", "1.0", "0.8")
+    add_pair(SITE_URL, SITE_URL + "en/", today_iso, "daily", "1.0", "1.0")
 
     # 分类目录页：每个分类中英各一份，lastmod 取该分类里最新一次核验 / 收录的日期
     for slug in CAT_META:
@@ -218,6 +221,7 @@ def write_sitemap(deals: list[dict], today: date | None = None) -> Path:
         for e in entries:
             plain.append(f"  <url><loc>{e['loc']}</loc><lastmod>{e['lastmod']}</lastmod></url>\n")
     plain.append("</urlset>\n")
+    SITEMAP_PLAIN.parent.mkdir(parents=True, exist_ok=True)
     SITEMAP_PLAIN.write_text("".join(plain), encoding="utf-8")
 
     return SITEMAP

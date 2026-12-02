@@ -5,4 +5,10 @@ Allow: /
 # 这里再屏蔽一层，防止以后误提交后被搜索引擎或爬虫当内容抓走。
 Disallow: /reports/
 
+# 源码与内部文档不是内容页：构建脚本、打分说明、决策笔记都不该进索引。
+# /data/search-index.<lang>.json 是首页搜索要用的，保持允许（没有 Disallow: /data/）。
+Disallow: /scripts/
+Disallow: /docs/
+Disallow: /.notes/
+
 Sitemap: https://bricksub.com/sitemap.xml

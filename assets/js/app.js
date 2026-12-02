@@ -57,7 +57,8 @@
   }
 
   /* ------------------------------------------------------- 搜索索引（按需加载）*/
-  /* 首页只内联每类前 25 条（Hark 第七轮定稿的瘦身口径），所以搜索要能搜全库。
+  /* 首页只内联每类前 24 条（Hark 第七轮定稿的瘦身口径，2026-12-02 由 25 收成 24，
+     桌面 8 条/页正好 3 满页），所以搜索要能搜全库。
      索引不再塞进 HTML：构建期写成 /data/search-index.<lang>.json，地址（带内容哈希）挂在
      #search-modal 的 data-search-index 上。首屏一个字节都不请求，点开搜索弹窗（或按
      Ctrl/⌘+K、/）才 fetch 一次，之后常驻内存；并发也只发一个请求。
@@ -73,7 +74,16 @@
   var OLD_FLAT = null;
   var INDEX_READY = false;    /* 索引已到手，SEARCH 已拼好 */
   var INDEX_PROMISE = null;   /* 加载中的那次请求（并发去重） */
-  var INDEX_FAILED = false;   /* 拿不到就不再试，改用卡片现成文字顶上 */
+  var INDEX_FAILED = false;   /* 上一次没拿到：不是永久锁死，打开 / 输入搜索时会再试 */
+  var INDEX_TRY_AT = 0;       /* 上次发起请求的时刻（两次重试之间留间隔，别连发） */
+  var INDEX_RETRY_MS = 15000; /* 失败后至少隔 15 秒才再打一次（断网时别连发） */
+  var idxFailEl = document.getElementById("idx-fail");
+
+  /* 索引拿不到时在搜索弹窗里亮一行轻提示 + 「重试」：
+     现在只是退回 DOM 搜索（只能搜到首页内联的卡片），不说明的话用户会以为「搜不到就是没有」。 */
+  function showIndexFail(on) {
+    if (idxFailEl) idxFailEl.hidden = !on;
+  }
 
   function indexUrl() {
     var host = $("#search-modal") || document.body;
@@ -116,15 +126,23 @@
     });
   }
 
-  function loadIndex() {
-    if (INDEX_READY || INDEX_FAILED || INDEX_PROMISE) return INDEX_PROMISE;
+  /* force = 用户明确要求再来一次（点开搜索 / 再敲关键词 / 点「重试」）。
+     自动路径（render 里那次）不带 force：失败后不会每帧重发请求。 */
+  function loadIndex(force) {
+    if (INDEX_READY || INDEX_PROMISE) return INDEX_PROMISE;
+    var now = Date.now();
+    if (INDEX_FAILED && !force && now - INDEX_TRY_AT < INDEX_RETRY_MS) return null;
     var url = indexUrl();
     if (!url || !window.fetch) {
       INDEX_FAILED = true;
+      INDEX_TRY_AT = now;
       fallbackSearchFromDOM();
+      showIndexFail(true);
       if (isFiltering()) render();
       return null;
     }
+    INDEX_FAILED = false;
+    INDEX_TRY_AT = now;
     INDEX_PROMISE = fetch(url, { credentials: "same-origin" })
       .then(function (res) {
         if (!res.ok) throw new Error("HTTP " + res.status);
@@ -134,6 +152,7 @@
         applyIndex(data);
         INDEX_READY = true;
         INDEX_PROMISE = null;
+        showIndexFail(false);
         /* 用户已经等在那里打关键词 / 点筛选了：数据一到就把搜索 + 筛选一起画出来 */
         if (isFiltering()) render();
       })
@@ -141,9 +160,19 @@
         INDEX_FAILED = true;
         INDEX_PROMISE = null;
         fallbackSearchFromDOM();
+        showIndexFail(true);
         if (isFiltering()) render();
       });
     return INDEX_PROMISE;
+  }
+
+  /* 明确的重试入口：打开弹窗、用户重新输入、点「重试」都走这里。
+     15 秒内的重复动作合并成一次请求（断网时打开 / 关闭弹窗不会连发）。 */
+  function retryIndex() {
+    if (INDEX_READY || INDEX_PROMISE) return;
+    if (!INDEX_FAILED) { loadIndex(); return; }
+    if (Date.now() - INDEX_TRY_AT < INDEX_RETRY_MS) return;
+    loadIndex(true);
   }
 
   /* 索引还在路上、而这次筛选非它不可（关键词要检索串，分类 / 门槛 / 时间要靠 p 里未内联的条目补行）：
@@ -225,7 +254,8 @@
 
   /* 一条「首页没内联」的搜索结果行：图标 + 标题 + 价值 / 门槛 / 截止，点进独立详情页。
      字段顺序见 build_site.py 的 search_p：[cat, cost, verified, added_at, end,
-     value_exp, fav, monogram, value_text, deadline]。 */
+     value_exp, fav, monogram, value_text, deadline, score, added_ts]。
+     最后两个是「综合推荐 / 最新」排序用的数字（S 分、入库毫秒时间戳）。 */
   function hitEl(id) {
     var d = POOL[id];
     if (!d) return null;
@@ -241,6 +271,8 @@
     a.dataset.added = String(d[3] || "").slice(0, 10);
     a.dataset.end = d[4];
     a.dataset.valExp = d[5];
+    a.dataset.score = d[10] || 0;
+    a.dataset.addedTs = d[11] || 0;
     if (d[6]) {
       var img = document.createElement("img");
       img.className = "fav";
@@ -287,7 +319,7 @@
   }
 
   /* 有没有在搜索 / 筛：只有这种时候才把未内联的条目补成结果行，
-     平时首页就是每类那 25 条，不为全库铺 DOM。 */
+     平时首页就是每类那 24 条，不为全库铺 DOM。 */
   function isFiltering() {
     return !!(state.q || state.time !== "all" || state.cat !== "all"
               || state.cost !== "all" || state.verify !== "all");
@@ -399,15 +431,28 @@
     return d ? d.getTime() : null;
   }
 
+  /* 结果行（.hit）的入库时刻（毫秒）：索引里给了整数 added_ts 就直接用，
+     老索引 / 兜底 DOM 搜索没有这个字段时再解析 added_at。 */
+  function hitAddedMs(el) {
+    var ts = +el.dataset.addedTs;
+    if (ts) return ts;
+    var raw = el.dataset.addedAt || "";
+    if (raw) {
+      var t = Date.parse(raw);
+      if (!isNaN(t)) return t;
+    }
+    var d = cardDate(el, "added");
+    return d ? d.getTime() : 0;
+  }
+
   function sortCards(list, anchor) {
     if (anchor === "rank" || anchor === "archive" || anchor === "lottery") return;
     var by = state.sort;
     list.sort(function (a, b) {
       if (by === "new") {
-        /* 同一天入库的条目很多，只按日期排会退化成价值序：带时分的时间戳优先。 */
-        var na = a.dataset.addedAt || (a.dataset.added || "") + "T00:00:00";
-        var nb = b.dataset.addedAt || (b.dataset.added || "") + "T00:00:00";
-        return nb.localeCompare(na) ||
+        /* 同一天入库的条目很多，只按日期排会退化成价值序：带时分的时间戳优先。
+           卡片走 data-added-at（带时区），结果行走索引里的 added_ts，两边同一刻度。 */
+        return hitAddedMs(b) - hitAddedMs(a) ||
                (+b.dataset.valExp || 0) - (+a.dataset.valExp || 0);
       }
       if (by === "end") {
@@ -416,11 +461,14 @@
         return ea.localeCompare(eb);
       }
       /* 默认「综合推荐」：构建顺序就是 score_deal 的结论（已含 AI 打分、
-         门槛/低通过率沉底、同源分散），这里只按构建索引还原，不再按金额覆盖；
-         搜索补进来的 .hit 行（没有 buildIdx）排在后面。 */
-      var ia = a.dataset.buildIdx === undefined ? 1e9 : +a.dataset.buildIdx;
-      var ib = b.dataset.buildIdx === undefined ? 1e9 : +b.dataset.buildIdx;
-      return ia - ib;
+         门槛/低通过率沉底、同源分散），卡片按构建索引还原；
+         搜索补进来的 .hit 行没有 buildIdx，排在卡片之后、彼此按索引里的 S 分排，
+         不再像以前那样整批丢到 1e9 后面（那时候它们之间永远是乱序的）。 */
+      var ha = a.dataset.buildIdx === undefined;
+      var hb = b.dataset.buildIdx === undefined;
+      if (ha !== hb) return ha ? 1 : -1;
+      if (ha) return (+b.dataset.score || 0) - (+a.dataset.score || 0);
+      return +a.dataset.buildIdx - +b.dataset.buildIdx;
     });
   }
 
@@ -607,7 +655,7 @@
       return;
     }
     /* 搜索 / 筛选时把「首页没内联的在效条目」补进来：一行轻量卡，点进独立页。
-       平时（默认状态）不补，首页只画每类前 25 条。 */
+       平时（默认状态）不补，首页只画每类前 24 条。 */
     var deep = isFiltering();
 
     /* 第一遍：只算，不动 DOM 结构 —— 每块分区的可见列表先挂在 m._visible 上，
@@ -1078,7 +1126,9 @@
   var lastFocus = null;
 
   function openModal() {
-    loadIndex();   /* 点开搜索才开始拉索引：首屏不为它花一个请求、也不背 70 KB */
+    /* 点开搜索才开始拉索引：首屏不为它花一个请求、也不背 70 KB。
+       上一次失败（断网 / 404）时这里再试一次；5 秒内的重复开合合并成一次请求。 */
+    retryIndex();
     lastFocus = document.activeElement;
     modal.classList.add("on");
     modal.setAttribute("aria-hidden", "false");
@@ -1181,6 +1231,16 @@
   if (opener) opener.addEventListener("click", openModal);
   $$("[data-close]", modal).forEach(function (el) { el.addEventListener("click", closeModal); });
 
+  /* 索引失败提示里的「重试」：用户亲手点的，不受 15 秒间隔限制 */
+  var idxRetryBtn = $("[data-idx-retry]", modal);
+  if (idxRetryBtn) {
+    idxRetryBtn.addEventListener("click", function () {
+      if (!INDEX_FAILED) return;
+      INDEX_TRY_AT = 0;
+      loadIndex(true);
+    });
+  }
+
   document.addEventListener("keydown", function (ev) {
     if (ev.key === "Escape" && modal.classList.contains("on")) closeModal();
     /* 搜索弹窗开着时把 Tab 圈在弹窗里：aria-modal="true" 只是声明，背景并没有 inert，
@@ -1222,6 +1282,8 @@
       clearTimeout(timer);
       timer = setTimeout(function () {
         state.q = input.value.trim();
+        /* 索引上次没拿到：用户又敲字了，隔 15 秒再试一次（失败期间先用 DOM 兜底搜） */
+        if (INDEX_FAILED) retryIndex();
         render();
       }, 110);
     });
@@ -1286,24 +1348,24 @@
     if (langBtn) langBtn.setAttribute("href", otherLangHref());
   }
 
-  /* 刷新页面一律回到默认（2026-11-25 Jun 要求）：不恢复 URL 里的搜索与筛选，
-     并顺手把这些参数从地址栏抹掉 —— 页面上的点击仍会写 URL，方便当次复制分享，
-     但重新载入后就是「全部 / 价值」+ 空搜索框。 */
-  function resetFiltersOnLoad() {
-    try {
-      var params = new URLSearchParams(location.search);
-      var dirty = params.has("q");
-      if (dirty) params.delete("q");
-      URL_KEYS.forEach(function (k) {
-        if (params.has(k)) {
-          params.delete(k);
-          dirty = true;
-        }
-      });
-      if (!dirty) return;
-      var qs = params.toString();
-      history.replaceState(null, "", location.pathname + (qs ? "?" + qs : "") + location.hash);
-    } catch (err) { /* 老浏览器忽略 */ }
+  /* 带 ?q= 与筛选参数的链接打开就直接生效（2026-12-02 Zov 拍板，接通 SearchAction）：
+     SearchAction 的 /?q={search_term_string} 与「复制当前筛选」的地址都要能落到结果上。
+     旧行为（2026-11-25 定）是刷新一律回默认并把这些参数从地址栏抹掉，分享链接因此失效。
+     这里只认自己认识的值：不认识的参数留在地址栏不动，也不改默认筛选（不会筛成空页）。 */
+  function initFiltersFromURL() {
+    var params;
+    try { params = new URLSearchParams(location.search); } catch (err) { return; }
+    var q = (params.get("q") || "").trim();
+    if (q) {
+      state.q = q;
+      if (input) input.value = q;
+    }
+    URL_KEYS.forEach(function (k) {
+      var v = params.get(k);
+      if (!v || v === DEFAULTS[k]) return;
+      /* setChips 会顺带把对应 chip 点亮；值不在这一组里就当没写（保持默认） */
+      if (setChips(k, v)) state[k] = v;
+    });
   }
 
   /* ---------------------------------------------------------- responsive */
@@ -1330,7 +1392,7 @@
     try { key = decodeURIComponent(key); } catch (err) { /* 不是编码过的就算了 */ }
     var target = document.getElementById("deal-" + key);
     if (!target) {
-      /* 首页只内联每类前 25 条：老链接 /#deal-<id> 指向没内联的条目时，
+      /* 首页只内联每类前 24 条：老链接 /#deal-<id> 指向没内联的条目时，
          直接落到它的独立详情页，不会变成一次「点了没反应」。 */
       location.replace(DETAIL_BASE + encodeURIComponent(key) + "/");
       return true;
@@ -1758,7 +1820,7 @@
     if (ev.key === "Escape") cfClose();
   });
 
-  resetFiltersOnLoad();
+  initFiltersFromURL();   /* ?q= / ?cat= / ?cost= … 链接打开即生效 */
   if (langBtn) langBtn.setAttribute("href", otherLangHref());
   render();   /* 首次渲染：分页、计数、语言徽标链接（页面已是单语，无需再切文案） */
   var hash = (location.hash || "").slice(1);
@@ -1766,7 +1828,7 @@
   if (!showTab(hash)) applyBoard();
   openFromHash();
   /* 404 页的「站内搜索」指向 /#search：首页认这个 hash 直接开搜索弹窗。
-     不用 ?q=（刷新时会被 resetFiltersOnLoad 清掉），也不改任何默认筛选。 */
+     不走 ?q=，也不改任何默认筛选（?q= 现在会直接生效，但 404 这一下只是想打开搜索框）。 */
   if ((location.hash || "") === "#search") openModal();
   syncNav();
 })();

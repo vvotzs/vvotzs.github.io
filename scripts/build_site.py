@@ -7,7 +7,7 @@
 工程要点：
   · 时区统一北京时间（见 scripts/common.py）；
   · 分类区渲染完整 12 字段卡片，每个活动只出现一次（#deal-<id>）；首页每个分类只内联
-    按 S 分排序的前 25 条（再加四个聚合分区用到的条目），其余由分类目录页承接；
+    按 S 分排序的前 24 条（再加四个聚合分区用到的条目），其余由分类目录页承接；
   · 顶部热榜板（新收录 / 高价值榜 | 即将截止 / 抽奖）与各分区用精简跳转卡，
     点一下滚到分类区那张卡片并展开，这样 index.html 不重复三遍详情；
   · 所有图标抽成一份 <svg> sprite，卡片里只剩 <use href="#i-xxx">；
@@ -140,7 +140,7 @@ SITE_WEB_ALT = ["Deal Hunter", "羊毛情报局 · 全球优惠情报", "bricksu
 # 四个聚合分区（新收录 / 高价值榜 / 即将截止 / 抽奖）用到的条目另外并入对应分类，
 # 保证点跳转卡一定能滚到那张卡（#deal-<id> 必须存在）。
 # 验收口径：首页 gzip ≤ 250KB、DOM ≤ 1.3 万、CLS = 0。
-HOME_CAT_CARDS = 25
+HOME_CAT_CARDS = 24
 HOME_ARCHIVE_CARDS = 24
 
 # 搜索索引里只收导语的头一小段：整段导语占 ~30K 字、gzip 多 +20KB，而常见关键词
@@ -618,31 +618,6 @@ def calendar_badge(num: int, tone: str = "amber") -> str:
     )
 
 
-# 中文页面的关键词（英文页不放 keywords：那边受众按 offer / freebies 这类词搜，
-# 中文词组只对中文搜索结果有意义）。按页面类型分层：首页核心词、6 个分类页各自的类目词、
-# 详情页跟随所属分类；一律英文逗号分隔、逗号后不留空格。「福利羊毛」每页都带。
-KW_HOME = (
-    "免费资源,全球优惠,免费福利,福利羊毛,AI额度,免费VPS,免费eSIM,海外银行开户奖励"
-)
-KW_BY_CAT = {
-    "ai": "免费AI Token,免费AI额度,免费AI工具,学生免费AI,AI Credits,福利羊毛",
-    "crypto": "Crypto空投,加密交易所福利,空投任务,交易返佣,积分计划,福利羊毛",
-    "bank": "海外银行开户奖励,跨境汇款优惠,虚拟卡返现,U卡返现,邀请奖励,福利羊毛",
-    "cloud": "免费VPS,免费云服务器,永久免费主机,云服务器体验金,黑五主机折扣,福利羊毛",
-    "esim": "免费eSIM,免费境外流量,eSIM试用,旅行上网卡,eSIM首单优惠,福利羊毛",
-    "software": "免费软件,免费域名,学生免费计划,开发者礼包,订阅折扣,福利羊毛",
-    "archive": "已结束活动,历史优惠查档,往期羊毛,已结束返现,过期活动,福利羊毛",
-}
-KW_LEGAL = "福利羊毛,全球优惠,免费资源,羊毛情报局"
-
-
-def kw_meta(kind: str, is_en: bool) -> str:
-    """按页面类型给中文页写 <meta name="keywords">；英文页一律不写。"""
-    if is_en:
-        return ""
-    words = KW_HOME if kind == "home" else KW_BY_CAT.get(kind, KW_LEGAL)
-    return f'<meta name="keywords" content="{words}">'
-
 # 右侧滑轨：新收录 / 高价值榜 / 即将截止 三块板同在页面顶部的一个聚合看板里，
 # 合成一个「发现」锚点指向 .hot-board 顶部（#hot），放在原来「新收录」的位置。
 NAV = [
@@ -718,6 +693,7 @@ CSS_DETAIL = ROOT / "assets" / "css" / "detail.min.css"
 CSS_CONSENT = ROOT / "assets" / "css" / "consent.min.css"
 JS_SRC = ROOT / "assets" / "js" / "app.js"
 JS_MIN = ROOT / "assets" / "js" / "app.min.js"
+JS_AUX_DIR = ROOT / "assets" / "js"
 # 只有详情页 / 分类页 / 合规页才会出现的类名命名空间
 DETAIL_NS = re.compile(r"\.dp(?![\w-])|\.dp-[\w-]+|\.cat-[\w-]+|\.legal-[\w-]+")
 # Cookie 同意抽屉：只有 CONSENT_REQUIRED = "1"（接了 GA4 / AdSense）才会渲染出来，
@@ -969,6 +945,18 @@ def consent_css_link() -> str:
             f'?v={asset_ver("assets/css/consent.min.css")}">')
 
 
+def consent_js() -> str:
+    """Cookie 同意脚本：只有 data-consent-required="1" 时才跟着页面走。
+
+    现在是 "0"：全站零统计 / 零广告脚本，没有任何可设的类别，页脚的「Cookie 设置」
+    也一并收掉（见 legal_footer），5 KB 的 consent.min.js 不必每页都发一份。
+    以后接 GA4 / AdSense 把 CONSENT_REQUIRED 改成 "1"，脚本与页脚入口一起回来。"""
+    if CONSENT_REQUIRED != "1":
+        return ""
+    return ('<script src="/assets/js/consent.min.js'
+            f'?v={asset_ver("assets/js/consent.min.js")}" defer></script>')
+
+
 def _js_minify(src: str) -> tuple[str, str]:
     """压 JS：优先 rjsmin（PyPI，纯 Python），并用 quickjs 真编译一遍确认语法零错误；
     两个都没装就原样输出（页面照常工作，只是不省字节）。返回 (代码, 说明)。"""
@@ -1012,12 +1000,27 @@ def build_assets() -> None:
     CSS_CONSENT.write_text(con_min, encoding="utf-8")
     js_out, js_note = _js_minify(JS_SRC.read_text(encoding="utf-8"))
     JS_MIN.write_text(js_out, encoding="utf-8")
+    # 四个小脚本（复制按钮 / 赞踩 / 分类胶囊条 / Cookie 同意）同样在构建期压成 .min.js：
+    # 源码留在 assets/js/*.js 给人看，页面只引用 .min.js。
+    aux_bits = []
+    for name in ("copy", "votes", "jump", "consent"):
+        aux_src = JS_AUX_DIR / f"{name}.js"
+        if not aux_src.exists():
+            continue
+        aux_out, aux_note = _js_minify(aux_src.read_text(encoding="utf-8"))
+        (JS_AUX_DIR / f"{name}.min.js").write_text(aux_out, encoding="utf-8")
+        aux_bits.append(f"{name}.js {len(aux_src.read_bytes()) / 1024:.1f} KB → "
+                        f"{name}.min.js {len(aux_out.encode()) / 1024:.1f} KB")
+        if "语法校验通过" not in aux_note:
+            print(f"  ! {name}.min.js {aux_note}", file=sys.stderr)
     raw, pub_b, det_b = len(src.encode()), len(pub_min.encode()), len(det_min.encode())
     print(f"  样式：style.css {raw / 1024:.1f} KB → style.min.css {pub_b / 1024:.1f} KB"
           f" + detail.min.css {det_b / 1024:.1f} KB（详情/分类/合规页才加载）"
           f" + consent.min.css {len(con_min.encode()) / 1024:.1f} KB"
           f"（只有 CONSENT_REQUIRED=1 才引用，现在是 {CONSENT_REQUIRED}）")
     print(f"  脚本：app.js {len(JS_SRC.read_bytes()) / 1024:.1f} KB → app.min.js {len(js_out.encode()) / 1024:.1f} KB（{js_note}）")
+    if aux_bits:
+        print("  辅助脚本：" + " · ".join(aux_bits))
 
 
 
@@ -1139,6 +1142,25 @@ def added_day(deal: dict, today) -> str:
     渲染层再兜一层，保证不会出现空的「收录 · 」。
     """
     return str(deal.get("added") or deal.get("added_at") or today.isoformat())[:10]
+
+
+def added_epoch_ms(deal: dict) -> int:
+    """入库时刻的整数毫秒时间戳（搜索索引里给 .hit 结果行排序用）。
+
+    前端原来只能比较 added_at / added 这类字符串，.hit 行与首页卡片的排序口径对不齐；
+    构建期把它折成一个数字，按「最新」排序时两边就能用同一个刻度比较。
+    解析不了就退到日期零点，再不行给 0（排到最后，不会报错）。
+    """
+    raw = str(deal.get("added_at") or "").strip()
+    if raw:
+        try:
+            return int(datetime.fromisoformat(raw).timestamp() * 1000)
+        except ValueError:
+            pass
+    d = parse_date(deal.get("added"))
+    if d:
+        return int(datetime(d.year, d.month, d.day, tzinfo=TZ).timestamp() * 1000)
+    return 0
 
 
 def short_deadline(deal: dict, today) -> tuple[str, str]:
@@ -2381,11 +2403,13 @@ def render_deal_page(deal: dict, en: dict, lang: str, today, en_map: dict, relat
         },
     ]
 
-    # ---- Product + Offer（2026-12-01 SEO 一期，Zov 拍板）
+    # ---- Product + Offer（2026-12-01 SEO 一期，Zov 拍板；2026-12-02 复核保留）
     # 旧写法把 Offer 直接挂在 WebPage.mainEntity 下，而且 1,302 条全部缺 price /
     # priceCurrency、用了 Offer 没有的 validThrough —— Google 一律判「缺少必填字段」。
     # 现在：Offer 收进 Product.offers，price/priceCurrency 必填项补齐，
     # 截止日改 priceValidUntil；免费与需充值两类靠 priceSpecification 区分门槛。
+    # （2026-12-02 Gemini 第二版建议「有门槛的条目别挂 Offer」，与 check_schema 的必填口径
+    #  冲突、也会丢掉 Google 要的报价字段，Zov 决定保留现写法。）
     cost_raw = str(deal.get("cost") or "")
     free_offer = cost_raw in ("真正免费", "免费试用")
     brand_txt = brand_name(deal, en, is_en) or site_name
@@ -2492,7 +2516,6 @@ def render_deal_page(deal: dict, en: dict, lang: str, today, en_map: dict, relat
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <title>{e(seo_title)}</title>
 <meta name="description" content="{e(desc)}">
-{kw_meta(deal.get('category') or '', is_en)}
 <meta name="author" content="{site_name}">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="theme-color" content="#FAF4EC">
@@ -2532,7 +2555,7 @@ def render_deal_page(deal: dict, en: dict, lang: str, today, en_map: dict, relat
 {consent_css_link()}
 <meta name="dh-votes-base" content="{SUBMIT_ENDPOINT}">
 <meta name="dh-copy" content="{e(ui('copy_done'))}|{e(ui('copy_manual'))}">
-<script src="/assets/js/copy.js?v={asset_ver('assets/js/copy.js')}" defer></script>
+<script src="/assets/js/copy.min.js?v={asset_ver('assets/js/copy.min.js')}" defer></script>
 
 <script type="application/ld+json">
 {jsonld}
@@ -2572,6 +2595,8 @@ def render_deal_page(deal: dict, en: dict, lang: str, today, en_map: dict, relat
 
     {archive_html}
 
+    {alt_html}
+
     <article class="dp-card">
       <div class="dp-head">
         {fav_html(deal, 44, en)}
@@ -2599,8 +2624,6 @@ def render_deal_page(deal: dict, en: dict, lang: str, today, en_map: dict, relat
       <div class="dp-vote">{vote_bar(deal_id)}</div>
     </article>
 
-    {alt_html}
-
     {''.join(secs)}
 
     <section class="dp-sec dp-meta-sec">
@@ -2623,8 +2646,8 @@ def render_deal_page(deal: dict, en: dict, lang: str, today, en_map: dict, relat
 </footer>
 
 {DP_FAV_JS}
-<script src="/assets/js/consent.js?v={asset_ver('assets/js/consent.js')}" defer></script>
-<script src="/assets/js/votes.js?v={asset_ver('assets/js/votes.js')}" defer></script>
+{consent_js()}
+<script src="/assets/js/votes.min.js?v={asset_ver('assets/js/votes.min.js')}" defer></script>
 </body>
 </html>
 """
@@ -2876,13 +2899,17 @@ def legal_footer(lang: str) -> str:
         f'<a href="/{e(legal_path(kind, lang))}">{e(U[key][1] if is_en else U[key][0])}</a>'
         for kind, key in LEGAL_LINKS
     )
+    # 只发 consent.min.js 是不够的：开关为 "0" 时页脚入口也得一起收掉，
+    # 否则点了没有任何反应（没有可设的类别，面板本身也不必存在）。
     cookie = (
         f'<button class="foot-cookie" type="button" data-consent-open '
         f'{al(*U["cookie_settings_aria"])}>{e(ui("cookie_settings"))}</button>'
+        if CONSENT_REQUIRED == "1" else ""
     )
+    tail = sep + cookie if cookie else ""
     return (
         f'<span class="foot-legal" {al(*U["legal_nav_aria"])}>'
-        f'{links}{sep}{cookie}</span>'
+        f'{links}{tail}</span>'
     )
 
 
@@ -2966,7 +2993,6 @@ def render_legal_page(kind: str, lang: str, today) -> str:
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <title>{e(page["title"])}</title>
 <meta name="description" content="{e(page["desc"])}">
-{kw_meta('legal', is_en)}
 <meta name="author" content="{site_name}">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="theme-color" content="#FAF4EC">
@@ -3061,7 +3087,7 @@ def render_legal_page(kind: str, lang: str, today) -> str:
   </div>
 </footer>
 
-<script src="/assets/js/consent.js?v={asset_ver('assets/js/consent.js')}" defer></script>
+{consent_js()}
 </body>
 </html>
 """
@@ -3134,7 +3160,7 @@ def related_deals(deal: dict, by_cat: dict[str, list[dict]], by_region: dict[str
     return picks
 
 
-def alternative_deals(deal: dict, by_cat: dict[str, list[dict]], limit: int = 3) -> list[dict]:
+def alternative_deals(deal: dict, by_cat: dict[str, list[dict]], limit: int = 4) -> list[dict]:
     """已归档详情页顶上「替代优惠」的候选：同分类里当前仍在进行的条目。
 
     先按可预期到手价值取高价值，再用入库时间兜底：两次稳定排序保证同一份数据
@@ -3405,15 +3431,16 @@ def score_deal(deal: dict, today) -> dict:
         l = 0.75
     r = 1.0
     end_days = _days_since(deal.get("end"), today)
-    if (
-        end_days is not None
-        and -end_days >= 8
-        and -end_days <= 30
-        and e >= 0.85
-        and g == 1.0
-        and h == 1.0
-    ):
-        r = 1.10
+    # 临期加成 R_t（2026-12-02 Zov 拍板，只收 Gemini 第二版里验证过的一条）：
+    # 剩 1～7 天 1.15、8～30 天 1.10；门槛照旧要求低门槛（E ≥ 0.85）、无 KYC（G = 1.0）、
+    # 不是积压条目（H = 1.0）。目的是让「快到期、还能马上领」的条目排到同类前面，
+    # 已过期（days_left < 0）与今天到期（0 天）不享加成。
+    days_left = -end_days if end_days is not None else None
+    if days_left is not None and e >= 0.85 and g == 1.0 and h == 1.0:
+        if 1 <= days_left <= 7:
+            r = 1.15
+        elif 8 <= days_left <= 30:
+            r = 1.10
     mult = max(0.2, a * e * g * h * t * l)
     # 赞踩：双重门槛（第七轮定稿）。全站先满 100 票，单条再满 10 票才算数——
     # 只有全站门槛时，一条 1 票的条目也能拿到 ±40 的量级，足以撬动整个分类排序；
@@ -4059,7 +4086,7 @@ def render_category_page(
     # 吸顶胶囊条的滚动同步只活在这一类页面（app.min.js 不上分类页），单独一个 ~1KB 的小脚本，
     # 没胶囊就不加载，首页与详情页一字节都不多背。
     jump_js = (
-        f'<script src="/assets/js/jump.js?v={asset_ver("assets/js/jump.js")}" defer></script>'
+        f'<script src="/assets/js/jump.min.js?v={asset_ver("assets/js/jump.min.js")}" defer></script>'
         if jump_html
         else ""
     )
@@ -4071,7 +4098,6 @@ def render_category_page(
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <title>{e(seo_title)}</title>
 <meta name="description" content="{e(desc)}">
-{kw_meta(slug, is_en)}
 <meta name="author" content="{site_name}">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="theme-color" content="#FAF4EC">
@@ -4174,8 +4200,8 @@ def render_category_page(
 
 {DP_FAV_JS}
 {jump_js}
-<script src="/assets/js/consent.js?v={asset_ver('assets/js/consent.js')}" defer></script>
-<script src="/assets/js/votes.js?v={asset_ver('assets/js/votes.js')}" defer></script>
+{consent_js()}
+<script src="/assets/js/votes.min.js?v={asset_ver('assets/js/votes.min.js')}" defer></script>
 </body>
 </html>
 """
@@ -4310,7 +4336,6 @@ def render_archive_page(archived: list[dict], en_map: dict, today, lang: str) ->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <title>{e(seo_title)}</title>
 <meta name="description" content="{e(desc)}">
-{kw_meta("archive", is_en)}
 <meta name="author" content="{site_name}">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="theme-color" content="#FAF4EC">
@@ -4412,8 +4437,8 @@ def render_archive_page(archived: list[dict], en_map: dict, today, lang: str) ->
 </footer>
 
 {DP_FAV_JS}
-<script src="/assets/js/consent.js?v={asset_ver('assets/js/consent.js')}" defer></script>
-<script src="/assets/js/votes.js?v={asset_ver('assets/js/votes.js')}" defer></script>
+{consent_js()}
+<script src="/assets/js/votes.min.js?v={asset_ver('assets/js/votes.min.js')}" defer></script>
 </body>
 </html>
 """
@@ -4828,7 +4853,7 @@ def main() -> None:
 
     # 首页只内联「四个聚合分区用到的卡 + 每个分类按 S 前 HOME_CAT_CARDS 条」：
     #   · 聚合分区用的是跳转卡，点下去要滚到 #deal-<id>，所以它用到的条目必须有一张真卡在页上；
-    #   · 其余按 S 分排好序取前 25 条，剩下的全部交给分类目录页。
+    #   · 其余按 S 分排好序取前 24 条，剩下的全部交给分类目录页。
     # 并入的聚合条目按它原本的 S 名次插回去，不堆到末尾，分类内仍是「好条目在前」。
     agg_ids = {d["id"] for d in (*fresh, *leaderboard, *closing, *lottery)}
     home_by_cat: dict[str, list[dict]] = {}
@@ -4993,7 +5018,7 @@ def main() -> None:
         )
 
         # 搜索索引：只存当前页面的语言，四张表越小越好（它占首页 1/4 体积）。
-        # 首页只内联每类前 25 条，但搜索必须仍能搜全库，所以：
+        # 首页只内联每类前 24 条，但搜索必须仍能搜全库，所以：
         #   h 检索词（品牌 / 地区 / 门槛 / 导语头一段）；分类词表 c 按分类存一次
         #   t 标题：只给「首页没内联的在效条目」；内联卡片的标题 app.js 直接从 DOM 的 h3 上取
         #   p 首页没内联的在效条目：搜到时出一行轻量卡，点进它的 /d/<id>/ 独立页
@@ -5004,6 +5029,9 @@ def main() -> None:
         search_t: dict[str, str] = {}
         search_h: dict[str, str] = {}
         search_p: dict[str, list] = {}
+        # 索引里带上 S 分与入库毫秒时间戳：搜索补出来的 .hit 行按「综合推荐 / 最新」排序时
+        # 不再拿字符串凑，也不用再回算打分（口径与 order_category_deals 完全一致）。
+        search_score = {d["id"]: round(score_deal(d, today)["S"], 1) for d in deals}
         for deal in deals:
             slug = deal.get("category", "")
             en = en_map.get(deal["id"], {})
@@ -5043,6 +5071,8 @@ def main() -> None:
                 monogram_for(deal, en),
                 value_badge(v_en if is_en else v_zh, "en" if is_en else "zh"),
                 short_deadline(deal, today)[1 if is_en else 0],
+                search_score[deal["id"]],
+                added_epoch_ms(deal),
             ]
         search_c = {
             slug: (f"{CAT_EN.get(slug, ('', ''))[0]} {CAT_EN.get(slug, ('', ''))[1]}" if is_en
@@ -5161,7 +5191,6 @@ def main() -> None:
 {LANG_BOOT}
 <title>{title}</title>
 <meta name="description" content="{desc}">
-{kw_meta('home', is_en)}
 <meta name="author" content="{site_name}">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="theme-color" content="#FAF4EC">
@@ -5200,13 +5229,9 @@ def main() -> None:
 {consent_css_link()}
 <meta name="dh-votes-base" content="{SUBMIT_ENDPOINT}">
 <meta name="dh-copy" content="{e(ui('copy_done'))}|{e(ui('copy_manual'))}">
-<script src="/assets/js/copy.js?v={asset_ver('assets/js/copy.js')}" defer></script>
+<script src="/assets/js/copy.min.js?v={asset_ver('assets/js/copy.min.js')}" defer></script>
 <noscript><style>.module:not(.hot-strip) .track > .card:nth-child(n + 6){{ display: block; }}
 html:not(.js) .module:not(.hot-strip) .pager-bar{{ display: none; }}</style></noscript>
-
-<!-- Google AdSense：开通后把脚本放在这里，并给 .ad-slot 容器填入广告单元
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
--->
 
 <script type="application/ld+json">
 {jsonld}
@@ -5300,6 +5325,10 @@ html:not(.js) .module:not(.hot-strip) .pager-bar{{ display: none; }}</style></no
       {icon('search')}
       <input id="q" type="search" {al(*U['search_field_aria'])} placeholder="{pht('search_ph')}" autocomplete="off" spellcheck="false">
     </div>
+    <p class="idx-fail" id="idx-fail" hidden>
+      <span>{ui('idx_fail')}</span>
+      <button class="idx-retry" type="button" data-idx-retry>{ui('idx_retry')}</button>
+    </p>
 
     <div class="sheet-filters">
     <div class="filter-row">
@@ -5479,8 +5508,8 @@ html:not(.js) .module:not(.hot-strip) .pager-bar{{ display: none; }}</style></no
 </footer>
 
 <script src="/assets/js/app.min.js?v={asset_ver('assets/js/app.min.js')}" defer></script>
-<script src="/assets/js/consent.js?v={asset_ver('assets/js/consent.js')}" defer></script>
-<script src="/assets/js/votes.js?v={asset_ver('assets/js/votes.js')}" defer></script>
+{consent_js()}
+<script src="/assets/js/votes.min.js?v={asset_ver('assets/js/votes.min.js')}" defer></script>
 </body>
 </html>
 """
@@ -5523,7 +5552,7 @@ html:not(.js) .module:not(.hot-strip) .pager-bar{{ display: none; }}</style></no
     # sitemap 与详情页同时生成，保证「数据里有几条」与「站点上有几页」永远对得上
     write_sitemap(deals, today)
     print(f"index.html + en/index.html written · {len(active)} active / {len(expired)} expired / {len(fresh)} fresh")
-    print(f"  单条详情页：{pages} 个（d/ 与 en/d/ 各 {pages // 2} 个）· sitemap.xml 索引 + {len(sitemap_shards())} 分片 + sitemap-plain.xml 已同步")
+    print(f"  单条详情页：{pages} 个（d/ 与 en/d/ 各 {pages // 2} 个）· sitemap.xml 索引 + {len(sitemap_shards())} 分片（sitemap-plain.xml 只写 reports/，不上线）")
     print(f"  分类目录页：{cat_pages} 个（category/ 与 en/category/ 各 {cat_pages // 2} 个）")
     print(f"  归档列表页：{arch_pages} 个（/archive/ 与 /en/archive/，共 {len([d for d in deals if d.get('status') == 'expired'])} 条已结束）")
     print(f"  合规页：{legal_pages} 个（about / privacy / disclosure 中英各一份）")
@@ -5640,7 +5669,7 @@ def render_404_page(today) -> str:
   </div>
 </footer>
 
-<script src="/assets/js/consent.js?v={asset_ver('assets/js/consent.js')}" defer></script>
+{consent_js()}
 </body>
 </html>
 """

@@ -40,7 +40,7 @@ data/votes_snapshot.json # 赞 / 踩票数快照（GAS 定时导出；build_site
 scripts/common.py          # 共用常量与函数（北京时间、类别、状态、value_expected）
 scripts/i18n.py            # 界面文案的中英对照表、类别 / 门槛英文标签、英文日期格式
 scripts/maintain_deals.py  # 去重、状态标记、归档、meta 与 sitemap（索引 + 分片，含 /en/ 与 hreflang）
-scripts/build_site.py      # 由 deals.json + deals_en.json 生成中英两个 index.html、全部 /d/<id>/ 与 /en/d/<id>/ 详情页、12 个分类目录页，并重建 sitemap.xml（索引）+ sitemap-N.xml（分片）+ sitemap-plain.xml（精简诊断版）
+scripts/build_site.py      # 由 deals.json + deals_en.json 生成中英两个 index.html、全部 /d/<id>/ 与 /en/d/<id>/ 详情页、12 个分类目录页，并重建 sitemap.xml（索引）+ sitemap-N.xml（分片），精简诊断版 sitemap-plain.xml 只写 reports/
 scripts/check_schema.py    # 结构化数据体检：每段 ld+json 必须合法 JSON，Offer / HowTo 字段齐全（构建时自动跑，也可单独跑）
 scripts/make_og_cover.py   # 生成中英两张分享封面（`python3 scripts/make_og_cover.py` 全出，加 `en` 只出英文）
 scripts/plan_round.py      # 采集调度器：按轮次挑到期源、轮转关键词、排重核队列、回写抓取时间（--dry-run / --json / --status / --validate）
@@ -57,14 +57,14 @@ ads.txt                        # AdSense 发布商授权文件（当前只有注
 robots.txt                     # Sitemap: https://bricksub.com/sitemap.xml（索引）
 sitemap.xml                    # sitemap index，只列 sitemap-1.xml …（不进页面、由脚本生成）
 sitemap-N.xml                  # 分片（每片 ≤ 450 条 URL，中英两版同片，带 xhtml:link 与 lastmod）
-sitemap-plain.xml               # 精简诊断版：同一批 URL，只有 loc + lastmod，用于排查 Google 抓取
+reports/sitemap-plain.xml  # 精简诊断版：同一批 URL，只有 loc + lastmod；只写本地 reports/（.gitignore + robots.txt），不上线
 reports/score_explain.csv # 构建时写的内部回测表（不进 sitemap、不被页面链接、.gitignore 忽略，线上不存在）
 ```
 
 规则文档都在 `docs/`，改口径前先读它们：[分类排序打分](docs/scoring.md) · [去重键 dedup_key](docs/dedup-key.md) · [参与资格字段](docs/eligibility-fields.md) · [赞 / 踩接口](docs/votes-api.md)。
 
 **首页瘦身（2026-11-21）**：首页的分类 module 只内联「四个聚合分区用到的卡 + 每类按 S 前
-25 条」（`HOME_CAT_CARDS`，合计 155 张卡、155 个「详情页 ↗」），其余全部由 `/category/<slug>/` 承接；每个
+24 条」（`HOME_CAT_CARDS`，桌面 8 条/页正好 3 满页），其余全部由 `/category/<slug>/` 承接；每个
 模块底部有一颗「查看全部 N 条 · 分类名 →」。搜索仍覆盖全库：索引拆成 `t/h/k/c/p`
 五张表，搜索或筛时把首页没内联的在效条目补成一行轻量结果行（点进 `/d/<id>/`），
 平时不为全库铺 DOM。验收口径：gzip ≤ 250KB、DOM ≤ 1.3 万、CLS = 0。

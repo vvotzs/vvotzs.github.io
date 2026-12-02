@@ -227,6 +227,10 @@ U: dict[str, tuple[str, str]] = {
     "match_after_en": ("", " matching"),
     "reset": ("重置", "Reset"),
     "done": ("完成", "Done"),
+    # 搜索索引没拉下来时的轻提示 + 重试（断网 / 404 后不会永久锁死）
+    "idx_fail": ("搜索索引没加载出来，先只搜本页卡片",
+                 "Search index did not load — searching this page only"),
+    "idx_retry": ("重试", "Retry"),
     # 单条独立详情页（/d/<id>/ 与 /en/d/<id>/）
     "dp_back": ("返回首页", "Back to home"),
     "dp_back_aria": ("返回羊毛情报局首页", "Back to the Deal Hunter home page"),

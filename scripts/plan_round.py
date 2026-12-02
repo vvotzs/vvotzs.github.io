@@ -16,7 +16,10 @@
 
 规则来自 Hark 第七轮合并定稿 + 第八轮充值平台整合（2026-11-21）；周期按 Jun 2026-11-28 拍板（#21895）调整：
   · 每 3 小时一轮，北京时间 00:00 / 03:00 / 06:00 / 09:00 / 12:00 / 15:00 / 18:00 / 21:00（每天 8 轮，无夜间休眠）
-  · 分级周期 P0 3h / P1 24h / P2 168h：每轮 65 个到期源 + 4 条待重核老条目
+  · 分级周期 P0 3h / P1 24h / P2 168h：每轮 65 个到期源 + 12 条待重核老条目
+    （源位配比 2026-12-02 Zov 拍板：P0 最多 55、P1 保底 8、P2 保底 2；
+     重核按分类 TTL：ai/crypto/esim 48h、cloud/software 120h、bank 240h，
+     7 天内到期的压到 24h；有 data/url_precheck.json 时预检差异最优先）
     （2026-11-29 Jun 拍板：书签论坛全设 P0，源位 25→35；同日接入 aipromonow / itimo
      2026-11-30 Zov 拍板 #25012：源位 35→45——pepper-pl / preisjaeger / taofai 三个 P1 升 P0，
      并接入 server-map / hostlist.kr / discountesim / technovice / esimaddict / himiao.cc / 41vps / dealdoktor
@@ -26,8 +29,8 @@
      2026-11-30 Zov 拍板 #25623：源位 55→65，Yvn 下一批 6 站（digimaga / appbank / tecnoblog / milesopedia /
      ispreview / travel-dealz）接入 P0、milelion / soyacincau / lowyat 三个 P2 升 P0，P0 共 55 个全跑，
      余 9 个源位给 P1 + 1 个给 P2）
-  · 选源顺序：全部到期 P0 → P1（按逾期倍数）→ P2；P2 每轮保底 1 个，保证每周 P2 轮完一遍
-    （8 轮/天 × 7 天 = 56 个 P2 源位）
+  · 选源顺序：全部到期 P0（最多 55）→ P1（按逾期倍数，保底 8）→ P2（保底 2）；
+    P2 每轮保底 2 个，保证每周 P2 轮完一遍（8 轮/天 × 7 天 = 112 个 P2 源位）
   · 关键词 6 组按 round_index % 6 轮转，只用于 search 类入口，P0 不用关键词
   · 6 组里 通信资源 / AI 与软件 / 返利羊毛 带英文切片（append_en），只给 lang != zh 的源用，
     切片序号 = (r div 6) mod 切片数，仍只发 1 条查询
@@ -60,9 +63,31 @@ UTC = timezone.utc
 # 每轮固定时刻（北京时间）：2026-11-28 起每 3 小时一轮（每天 8 轮），无夜间休眠
 ROUND_TIMES = [(h, 0) for h in range(0, 24, 3)]
 ROUNDS_PER_DAY = len(ROUND_TIMES)
-PER_ROUND_SOURCES = 65            # 每轮最多 65 个到期源（P0 55 个 3h 到期全排上，余 9 个给 P1 + 1 个 P2 保底）
-PER_ROUND_RECHECK = 4
-P2_RESERVE_PER_ROUND = 1          # P2 每轮保底 1 个 → 每日 8 个、每周 56 个 P2 源位
+PER_ROUND_SOURCES = 65            # 每轮最多 65 个到期源
+# 源位配比（2026-12-02 Zov 拍板）：P0 最多 55、P1 保底 8、P2 保底 2，加起来正好 65。
+# P0 现在是 55 个刚好占满，以后再加 P0 源也只排到期里的前 55 个，
+# 不会把 P1 / P2 挤成 0（P1 饿死 = 一天级源长期不更新，P2 饿死 = 一周级源永远轮不到）。
+P0_MAX_PER_ROUND = 55
+P1_RESERVE_PER_ROUND = 8
+P2_RESERVE_PER_ROUND = 2          # P2 每轮保底 2 个 → 每日 16 个、每周 112 个 P2 源位
+PER_ROUND_RECHECK = 12            # 每轮重核 12 条（原 4 条；2026-12-02 Zov 拍板加大核验量）
+# 重核 TTL（小时）：按品类定「多久没核就该再看一眼」。AI / Crypto / eSIM 活动与价格变化快，
+# 2 天；云与软件 5 天；银行开户 / 返现条款慢，10 天。快到期的条目统一压到 24 小时。
+RECHECK_TTL_HOURS = {
+    "ai": 48,
+    "crypto": 48,
+    "esim": 48,
+    "cloud": 120,
+    "software": 120,
+    "bank": 240,
+}
+RECHECK_TTL_DEFAULT_HOURS = 120   # 分类缺失 / 未登记时按 5 天
+RECHECK_URGENT_DAYS = 7           # 0 <= days_left <= 7 的条目 TTL 压到 24 小时
+RECHECK_URGENT_HOURS = 24
+# 可选的 URL 预检差异清单（有就优先重核，没有不影响）：
+#   data/url_precheck.json = {"generated_at": "...", "items": {id: "changed|dead|moved"}}
+# 或 items 为 [{"id": "...", "status": "...", "note": "..."}]；两种都认。
+PRECHECK_PATH = ROOT / "data" / "url_precheck.json"
 P2_ACTIVE_CAP = 56                # 全库调度中的 P2 上限（= 每周 56 个 P2 源位，避免积压）
 P1_ACTIVE_CAP = 120               # P1 上限：每轮 65 源位 × 8 轮 = 每日 520 源位，扣掉 P0 440 + P2 8 后余 72 个 P1 源位（现 35 个约 12h 轮完）
 FIRST_LOOKBACK_DAYS = 30          # search_group 首抓回看 30 天
@@ -550,34 +575,24 @@ def select_sources(doc: dict, now: datetime, r: int) -> dict:
         by_tier[t].sort(key=lambda s: (-overdue_ratio(s, now), s["id"]))
 
     selected: list[dict] = []
-    selected.extend(by_tier["P0"][:PER_ROUND_SOURCES])
+    p0_take = min(len(by_tier["P0"]), P0_MAX_PER_ROUND)
+    selected.extend(by_tier["P0"][:p0_take])
     remaining = PER_ROUND_SOURCES - len(selected)
 
-    p2_reserved = min(P2_RESERVE_PER_ROUND, len(by_tier["P2"]), remaining)
-    p1_take = min(len(by_tier["P1"]), remaining - p2_reserved)
-    selected.extend(by_tier["P1"][:p1_take])
+    # P1 / P2 的保底源位：P0 排完之后先留出来，P0 再多也抢不走
+    p1_reserve = min(P1_RESERVE_PER_ROUND, len(by_tier["P1"]), remaining)
+    p2_reserve = min(P2_RESERVE_PER_ROUND, len(by_tier["P2"]), remaining - p1_reserve)
+    selected.extend(by_tier["P1"][:p1_reserve])
+    selected.extend(by_tier["P2"][:p2_reserve])
     remaining = PER_ROUND_SOURCES - len(selected)
 
-    # 保底 P2
-    p2_taken = 0
-    for src in by_tier["P2"][:p2_reserved]:
-        if remaining <= 0:
-            break
-        selected.append(src)
-        p2_taken += 1
-        remaining -= 1
-
-    # 还有空位：先补 P1，再补 P2
-    for src in by_tier["P1"][p1_take:]:
-        if remaining <= 0:
-            break
-        selected.append(src)
-        remaining -= 1
-    for src in by_tier["P2"][p2_taken:]:
-        if remaining <= 0:
-            break
-        selected.append(src)
-        remaining -= 1
+    # 还有空位（P0 没排满 / P1·P2 到期数不够）依次补：P1 → P2 → 被 P0 上限截掉的 P0
+    for tier, start in (("P1", p1_reserve), ("P2", p2_reserve), ("P0", p0_take)):
+        for src in by_tier[tier][start:]:
+            if remaining <= 0:
+                break
+            selected.append(src)
+            remaining -= 1
 
     rows = []
     for ordinal, src in enumerate(selected):
@@ -654,8 +669,39 @@ def days_until(date_str, today) -> int | None:
     return (d - today).days
 
 
+def load_precheck() -> dict[str, str]:
+    """可选的 URL 预检差异清单：有就排到重核队列最前面（没有这个文件完全不影响）。
+
+    格式（两种都认）：
+      {"generated_at": "...", "items": {"<deal id>": "changed|dead|moved"}}
+      {"items": [{"id": "<deal id>", "status": "changed", "note": "..."}]}
+    预检脚本还没落地，这里先把接口留好：文件一出现，被标记的条目就当优先级最高的重核项。
+    """
+    try:
+        raw = load_json(PRECHECK_PATH)
+    except (FileNotFoundError, ValueError):
+        return {}
+    items = raw.get("items") if isinstance(raw, dict) else raw
+    out: dict[str, str] = {}
+    if isinstance(items, dict):
+        for did, val in items.items():
+            status = val.get("status") if isinstance(val, dict) else val
+            if did:
+                out[str(did)] = str(status or "changed")
+    elif isinstance(items, list):
+        for it in items:
+            if isinstance(it, dict) and it.get("id"):
+                out[str(it["id"])] = str(it.get("status") or "changed")
+    return out
+
+
 def select_rechecks(doc: dict, now: datetime, r: int, count: int = PER_ROUND_RECHECK) -> list[dict]:
-    """按 Hark 的次序挑待重核老条目；不足时按 last_verified 最旧轮转补足。"""
+    """按 Hark 的次序挑待重核老条目；不足时按 last_verified 最旧轮转补足。
+
+    2026-12-02 加大：每轮 12 条（原 4 条），并加「分类 TTL」这一层——
+    ai / crypto / esim 48 小时、cloud / software 120 小时、bank 240 小时没核过就进队列，
+    7 天内到期的条目无论哪个分类都压到 24 小时。有 data/url_precheck.json 时，
+    预检标记的条目排在最前（优先于社区标记）。"""
     try:
         deals = load_json(DEALS_PATH)
     except FileNotFoundError:
@@ -681,6 +727,7 @@ def select_rechecks(doc: dict, now: datetime, r: int, count: int = PER_ROUND_REC
     except (FileNotFoundError, ValueError):
         pass
 
+    precheck = load_precheck()
     ranked: list[tuple[int, int, dict, str]] = []
     for d in deals:
         if not isinstance(d, dict) or d.get("status") == "expired":
@@ -690,15 +737,24 @@ def select_rechecks(doc: dict, now: datetime, r: int, count: int = PER_ROUND_REC
             continue
         lv = parse_ts(d.get("last_verified"))
         age = (now - lv).days if lv else 10_000
+        age_h = (now - lv).total_seconds() / 3600 if lv else 10_000 * 24
         end_days = days_until(d.get("end"), today)
+        cat = str(d.get("category") or "")
+        ttl_h = RECHECK_TTL_HOURS.get(cat, RECHECK_TTL_DEFAULT_HOURS)
+        if end_days is not None and 0 <= end_days <= RECHECK_URGENT_DAYS:
+            ttl_h = min(ttl_h, RECHECK_URGENT_HOURS)
         priority = None
         reason = None
-        if len(flags.get(did, set())) >= 2:
+        if did in precheck:
+            priority, reason = 0, f"URL 预检差异（{precheck[did]}）"
+        elif len(flags.get(did, set())) >= 2:
             priority, reason = 0, f"社区标记失效/不准（{len(flags[did])} 个 vid）"
         elif end_days is not None and 0 <= end_days <= 7 and age >= 1:
             priority, reason = 1, f"{end_days} 天内到期（fixed）"
         elif end_days is None and age > 14:
             priority, reason = 2, f"无截止日且 {age} 天未核（unstated）"
+        elif lv is not None and age_h >= ttl_h:
+            priority, reason = 3, f"{cat or '未分类'} 超 TTL {ttl_h:g}h（{round(age_h)}h 未核）"
         elif end_days is not None and end_days > 7 and age > 30:
             priority, reason = 3, f"长期活动且 {age} 天未核（ongoing）"
         if priority is None:
@@ -1016,13 +1072,14 @@ def cmd_status(doc: dict, now: datetime) -> int:
     p1 = sum(1 for s in active if s["tier"] == "P1")
     p0 = sum(1 for s in active if s["tier"] == "P0")
     manual = sum(1 for s in doc["sources"] if s.get("status") == "manual")
-    p1_slots = PER_ROUND_SOURCES * ROUNDS_PER_DAY - p0 * ROUNDS_PER_DAY - P2_RESERVE_PER_ROUND * ROUNDS_PER_DAY
+    p0_per_round = min(p0, P0_MAX_PER_ROUND)
+    p1_slots = (PER_ROUND_SOURCES - p0_per_round - P2_RESERVE_PER_ROUND) * ROUNDS_PER_DAY
     print(f"  手动不调度（status=manual）：{manual} 个")
     print(f"  暂停留档：{len(doc.get('paused_sources', []))} 个")
-    print(f"  每日源位 {PER_ROUND_SOURCES * ROUNDS_PER_DAY} = P0 {p0 * ROUNDS_PER_DAY} + P1 {p1_slots} + P2 {P2_RESERVE_PER_ROUND * ROUNDS_PER_DAY}"
+    print(f"  每日源位 {PER_ROUND_SOURCES * ROUNDS_PER_DAY} = P0 {p0_per_round * ROUNDS_PER_DAY} + P1 {p1_slots} + P2 {P2_RESERVE_PER_ROUND * ROUNDS_PER_DAY}"
           f"；P1 现有 {p1} 个（上限 {P1_ACTIVE_CAP}）→ 实际轮询周期约 {p1 / max(1, p1_slots) * 24:.1f}h")
-    print(f"  P0 每轮全排：{p0} 个 × {ROUNDS_PER_DAY} 轮 = 每日 {p0 * ROUNDS_PER_DAY} 个源位"
-          f"（每轮余 {PER_ROUND_SOURCES - p0 - P2_RESERVE_PER_ROUND} 个给 P1）")
+    print(f"  P0 每轮最多 {P0_MAX_PER_ROUND} 个（现有 {p0}）：每日 {p0_per_round * ROUNDS_PER_DAY} 个源位"
+          f"（每轮余 {PER_ROUND_SOURCES - p0_per_round - P2_RESERVE_PER_ROUND} 个给 P1、P2 保底 {P2_RESERVE_PER_ROUND}）")
     print(f"  P2 上限 {P2_ACTIVE_CAP}，当前 {sum(1 for s in active if s['tier'] == 'P2')}")
     return 0
 

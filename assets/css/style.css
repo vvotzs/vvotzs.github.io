@@ -2516,6 +2516,25 @@ html.cf-open, html.cf-open body{ overflow: hidden; }
   color: var(--ink-4);
   pointer-events: none;
 }
+/* 搜索索引没拉下来（断网 / 404）：输入框下方一行轻提示 + 重试，默认 hidden。
+   不占位、不推开筛选面板；重试成功后由 app.js 自己收掉。 */
+.idx-fail{
+  display: flex; align-items: center; gap: 8px;
+  margin: 6px 0 0; padding: 6px 10px;
+  font-size: 12px; line-height: 1.45;
+  color: var(--caramel);
+  background: var(--amber-soft);
+  border: 1px solid var(--amber-line);
+  border-radius: var(--r-sm);
+}
+.idx-fail[hidden]{ display: none; }
+.idx-fail span{ flex: 1 1 auto; min-width: 0; }
+.idx-retry{
+  flex: 0 0 auto; font: inherit; font-weight: 700;
+  color: var(--amber-deep); background: none; border: 0; padding: 2px 0;
+  text-decoration: underline; text-underline-offset: 2px; cursor: pointer;
+}
+
 #q{
   width: 100%;
   height: 42px;
