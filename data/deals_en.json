@@ -10901,7 +10901,7 @@
   "regions": "[Global] Sign up online with email or Google; no regional limits stated",
   "value": "€50 (about 312 hours)",
   "content": "Gladia is a European speech-to-text API. Its official docs and pricing page state that new accounts get a one-time €50 credit, valid for one year and not renewed: at €0.16 per hour (Solaria-3 async) that is about 312 hours, at €0.27 (Solaria-1) about 185 hours, and at €0.68 (real-time) about 73 hours. Signup asks for first name, last name, email and password only, with no card; the credit sits in a prepaid wallet and you top up only after it runs out. It supports 100+ languages, speaker diarization, custom vocabulary and timestamps, with 25 concurrent async and 30 real-time requests.",
-  "conditions": "Granted automatically on a new account, once per person; valid for one year from issue and not renewed; no card needed, and only top-ups require a payment method; usage beyond the credit bills per hour; Enterprise and self-hosted plans are outside this offer.",
+  "conditions": "Granted automatically to each new account, one grant per account; valid for one year from issue and not renewed; no card needed, and only top-ups require a payment method; usage beyond the credit bills per hour; Enterprise and self-hosted plans are outside this offer.",
   "steps": [
    "Sign up at app.gladia.io with email or Google; name, email and password are all it asks, with no card",
    "Copy the default API key on the API keys page, or create a dedicated key",
