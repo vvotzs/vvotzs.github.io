@@ -9424,21 +9424,21 @@
   "brand_en": "QwenWork (Alibaba Qwen Office)"
  },
  "openference-glm-deepseek-free-models": {
-  "title": "[Global]Openference free models: GLM-5.3-Flash-Free and DeepSeek-V4.1-Flash-1017-Free at $0 with 1M context (through Dec 4 and Dec 31)",
-  "highlight": "One endpoint in both OpenAI and Anthropic formats, with GLM-5.3-Flash-Free and DeepSeek-V4.1-Flash-1017-Free at 1M context, $0 pricing and no draw on plan allowance; accounts without a plan need a balance of at least $1, which free calls never spend",
+  "title": "[Global]Openference free models: GLM, DeepSeek and Inkling at $0 (GLM through Dec 4, the others through Dec 31)",
+  "highlight": "One endpoint in both OpenAI and Anthropic formats, with GLM-5.3-Flash-Free, DeepSeek-V4.1-Flash-1017-Free and Inkling-2-Mini-Uncensored-Free all at $0 and no draw on plan allowance; the first two have 1M context and Inkling 192K without vision, and accounts without a plan need a balance of at least $1, which free calls never spend",
   "regions": "[Global] Email signup, with no regional limits stated",
-  "value": "Both models at $0 for input and output (GLM through Dec 4, DeepSeek through Dec 31)",
-  "content": "Openference's official free-model page lists GLM-5.3-Flash-Free (free through Dec 4, 2026 UTC) and DeepSeek-V4.1-Flash-1017-Free (free through Dec 31, 2026 UTC) at $0 per million tokens, with 1M context, image and video input and tool calling, and calls that draw on neither the plan allowance nor the balance. The same host serves OpenAI (/v1/chat/completions) and Anthropic (/v1/messages) formats. Free models answer only with streaming (send stream:true, otherwise 400 streaming_required); an account without a plan needs at least $1 in credits, otherwise 402 free_model_requires_credits. Free usage has its own fair-use limits: too many in-flight requests return 429, and an exhausted daily allowance returns 429 with resets_at.",
-  "conditions": "Register and create an API key; free models must be called with streaming; without a subscription the balance must be at least $1, which is never spent; the model is removed the day after its last free day (404 free_model_ended), so nothing permanent should depend on it; fair-use concurrency and daily caps apply.",
+  "value": "All three models at $0 for input and output (GLM through Dec 4, the others through Dec 31)",
+  "content": "Openference's official free-model page lists three models at $0 per million tokens: GLM-5.3-Flash-Free (free through Dec 4, 2026 UTC), DeepSeek-V4.1-Flash-1017-Free (through Dec 31, 2026 UTC), both with 1M context, image and video input and tool calling, and Inkling-2-Mini-Uncensored-Free (through Dec 31, 2026 UTC) with 192K context, tool calling and no vision. The same host serves OpenAI (/v1/chat/completions) and Anthropic (/v1/messages) formats. Free models answer only with streaming (send stream:true, otherwise 400 streaming_required); an account without a plan needs at least $1 in credits, otherwise 402 free_model_requires_credits. Free usage has its own fair-use limits: too many in-flight requests return 429, and an exhausted daily allowance returns 429 with resets_at.",
+  "conditions": "Register and create an API key; free models must be called with streaming; without a subscription the balance must be at least $1, which is never spent; the three models are removed after Dec 4, Dec 31 and Dec 31 UTC respectively (404 free_model_ended), so nothing permanent should depend on them; fair-use concurrency and daily caps apply.",
   "steps": [
    "Register at openference.com and create an API key in the dashboard",
    "Without a plan, add at least $1 of credit (free calls do not spend it)",
-   "Set the base URL to https://api.openference.com/v1 and pick GLM-5.3-Flash-Free or DeepSeek-V4.1-Flash-1017-Free",
+   "Set the base URL to https://api.openference.com/v1 and pick GLM-5.3-Flash-Free, DeepSeek-V4.1-Flash-1017-Free or Inkling-2-Mini-Uncensored-Free",
    "Always send stream:true; clients such as Cursor, Cline and Claude Code stream by default",
    "Finish testing before Dec 4 and Dec 31, then move to a paid model"
   ],
-  "risk": "Free access is time-limited and the model disappears afterwards, so do not build a long-term workflow on it; accounts without a plan must hold $1, which reads like paying for something free; non-streaming clients get a 400; concurrency and daily caps make batch jobs hit 429.",
-  "source": "Openference official \"Free AI API\" page (verified Nov 18, 2026: two free models, last free days Dec 4 and Dec 31, $1 balance requirement, streaming only) plus the official docs plans and models pages (same terms and the 402/400 error codes) and the GLM-5.3-Flash-Free model page ($0 pricing, 1M context)"
+  "risk": "Free access is time-limited and the models disappear afterwards, so do not build a long-term workflow on them; accounts without a plan must hold $1, which reads like paying for something free; non-streaming clients get a 400; Inkling has only 192K context and no vision, so long documents and image tasks need one of the other two; concurrency and daily caps make batch jobs hit 429.",
+  "source": "Openference official \"Free AI API\" page (re-read 2026-12-02: three free models — GLM-5.3-Flash-Free 1.0M, vision, tool calling, free through Dec 4; DeepSeek-V4.1-Flash-1017-Free 1.0M, vision, tool calling, free through Dec 31; Inkling-2-Mini-Uncensored-Free 192K, no vision, tool calling, free through Dec 31, all UTC inclusive; a balance of at least $1 without a plan; streaming only) plus the official docs plans and models pages (same terms and the 402/400 error codes); the page listed only two models at the first check on 2026-11-28"
  },
  "orkas-free-500-lifetime-credits": {
   "title": "[Global]Orkas open-source local multi-agent app: 500 lifetime credits free, claimed by signing in to the desktop app (Claude Opus 5.5/GPT-6.2)",
@@ -10893,5 +10893,41 @@
   ],
   "risk": "There is no IMAP or SMTP on the free plan, so phone mail apps and Outlook cannot connect and you can only read mail in the browser; 1GB per mailbox fills up fast with attachments; NevTan is a very new, little-known provider (its site dates from 2026) that holds both your mail and your domain's DNS, so an outage or shutdown means a costly migration, so keep important mail elsewhere and try it on a domain you do not care about; the domain itself costs money (about $10 a year); the no-ads, no-data-selling line is the vendor's own claim with no third-party audit.",
   "source": "NevTan Mail official pricing page (read 2026-12-02: 1 GB per mailbox for up to 10 mailboxes, free forever, no card needed, business email on your domain for up to 10 users, NevTan AI assistant, NevTan Office; SMTP & IMAP access from Workspace Starter at $0.42 per user a month billed yearly, $0.50 monthly; Drive + Mail from $1 per mailbox a month) + official FAQ and free-business-email page (free forever, not a trial, no card, no ads and no data selling, needs your own domain) + llms.txt (guided SPF, DKIM and DMARC verification; the homepage and llms.txt still say 5GB per mailbox, which the pricing page contradicts)"
+ },
+ "gladia-50-eur-credit": {
+  "title": "[Global]Gladia: new accounts get €50 of speech-to-text credit, valid one year (about 312 hours on Solaria-3)",
+  "brand_en": "Gladia",
+  "highlight": "A one-time €50 credit valid for a year and not renewed: at current rates that is roughly 312 hours of async transcription on Solaria-3, 185 hours on Solaria-1 or 73 hours real-time; signup needs only a name, email and password with no card, and the API covers 100+ languages with speaker diarization",
+  "regions": "[Global] Sign up online with email or Google; no regional limits stated",
+  "value": "€50 (about 312 hours)",
+  "content": "Gladia is a European speech-to-text API. Its official docs and pricing page state that new accounts get a one-time €50 credit, valid for one year and not renewed: at €0.16 per hour (Solaria-3 async) that is about 312 hours, at €0.27 (Solaria-1) about 185 hours, and at €0.68 (real-time) about 73 hours. Signup asks for first name, last name, email and password only, with no card; the credit sits in a prepaid wallet and you top up only after it runs out. It supports 100+ languages, speaker diarization, custom vocabulary and timestamps, with 25 concurrent async and 30 real-time requests.",
+  "conditions": "Granted automatically on a new account, once per person; valid for one year from issue and not renewed; no card needed, and only top-ups require a payment method; usage beyond the credit bills per hour; Enterprise and self-hosted plans are outside this offer.",
+  "steps": [
+   "Sign up at app.gladia.io with email or Google; name, email and password are all it asks, with no card",
+   "Copy the default API key on the API keys page, or create a dedicated key",
+   "Call POST /v2/pre-recorded for async transcription or open a WebSocket for real-time, sending x-gladia-key",
+   "Turn off model training in your profile (self-serve has it on by default) before uploading sensitive audio",
+   "Use the €50 within the year; when it runs out, API access pauses until you top up"
+  ],
+  "risk": "The €50 is a one-time grant, not a monthly reset, and expires unused after a year; self-serve uses your audio for model training by default, which you can turn off in your profile (Enterprise is opted out), so switch it off before sensitive recordings; Solaria-3 covers only 5 languages, so the 100+ language claim needs Solaria-1 at a higher rate; API access pauses once the credit is gone; prices and the offer can change.",
+  "source": "Gladia official pricing page FAQ (read 2026-12-02: new accounts get 50€ in free credits valid for one year, roughly 312 hours async on Solaria-3, 185 hours on Solaria-1 or 73 hours real-time; Solaria-3 0.16€/hr, Solaria-1 0.27€/hr, real-time 0.68€/hr; self-serve model training is opt-in by default and can be switched off in the profile) + official Getting started docs (one-time grant, no renewal) + official signup page (first name, last name, work email, password and terms; no card field)"
+ },
+ "qoder-cn-newuser-tmall-coffee": {
+  "title": "[Mainland China]Qoder CN new-user tasks: a ¥10 Tmall Supermarket card and a ¥18 coffee voucher (register by Dec 21)",
+  "brand_en": "Qoder",
+  "highlight": "First-time Qoder CN personal users who register between 12:00 on Nov 20 and 23:59 on Dec 21 can earn a ¥10 Tmall Supermarket card with Word and Excel plugin tasks, and a ¥18 Taobao Flash coffee voucher by staying active three days with Credits spent, making a PPT and creating an automation; all five tasks also enter an iPhone 18 Pro draw",
+  "regions": "[Mainland China] Qoder CN personal edition desktop app only; new users registering during the campaign",
+  "value": "¥10 Tmall card + ¥18 coffee voucher",
+  "content": "Qoder CN's new-user campaign runs from 12:00 on Nov 20 to 23:59 on Dec 21, 2026 for first-time personal-edition users, through Settings then Rewards Center in the Qoder CN desktop app. Reward one: create or edit and save a Word file with the Word plugin, then do the same for a spreadsheet with the Excel plugin, to get a ¥10 Tmall Supermarket card (bind it in Taobao; valid through May 2030). Reward two: use the product on three consecutive days with Credits spent, make and save a PPT with the PPT plugin and successfully create an automation, to get a ¥18 Taobao Flash coffee voucher (use it by 23:59 the day you redeem, paying at least ¥0.01). The two stack; completing all five tasks also enters the iPhone 18 Pro (256GB) draw, with five winners announced in a livestream at 19:00 on Dec 22.",
+  "conditions": "Only first-time Qoder CN personal-edition users who register between 12:00 on 2026-11-20 and 23:59 on 2026-12-21; Teams and Enterprise are excluded; participation and claiming happen only in the Qoder CN desktop app (Settings → Rewards Center), not the global edition or any other client; one card per person per reward, and multiple accounts held by one person count as one; some users must pass real-name verification to see the campaign; gift cards must be redeemed by 23:59 on Dec 25 and bound to a Taobao account, and the coffee voucher expires the day it is redeemed.",
+  "steps": [
+   "Download the Qoder CN desktop app and register a personal account during the campaign window",
+   "Open Settings → Rewards Center on the left and enter the new-user campaign",
+   "Create or edit and save a file with the Word plugin, then one with the Excel plugin, to claim the ¥10 Tmall card",
+   "Use the product on three consecutive days with Credits spent, make a PPT and create an automation, to claim the ¥18 coffee voucher",
+   "Bind the Tmall card under Taobao → Tmall Supermarket → Supermarket Card and find the coffee voucher under Taobao Flash → My → Coupons; redeem everything by 23:59 on Dec 25"
+  ],
+  "risk": "Mainland-China Qoder CN desktop only; a global qoder.com account does not qualify; registration must be the first one and fall inside the window, so accounts created before Nov 20 are out; tasks must genuinely call the plugin and save the file, while opening a plugin, picking a template or editing an existing file by hand does not count; three-day activity requires real Credits spent, not just logging in; gift cards are limited daily and can be claimed from 10:00 the next day if the day's stock is gone, but the Dec 25 deadline still applies; the coffee voucher expires at 23:59 on its redemption day; real-name verification may be triggered; rewards cannot be transferred or cashed out and can be revoked for abuse; the campaign can be changed or ended at any time.",
+  "source": "Qoder CN official campaign document (read 2026-12-02: 12:00 on 2026-11-20 through 23:59 on 2026-12-21 for first-time Qoder CN personal-edition users; Word/Excel plugin tasks earn a ¥10 Tmall Supermarket card; three consecutive active days with Credits spent plus a PPT plugin task and a created automation earn a ¥18 Taobao Flash coffee voucher; the two stack and are one each per person; all five tasks enter an iPhone 18 Pro draw with five winners at 19:00 on Dec 22; redemption closes at 23:59 on Dec 25; desktop Rewards Center only; daily stock limits; some users need real-name verification)"
  }
 }

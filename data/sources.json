@@ -290,8 +290,8 @@
       "last_hit_at": "2026-11-29T10:08:46Z",
       "entry_url": "https://news.ycombinator.com/rss",
       "zero_streak": 0,
-      "note": "2026-12-02 07:18 复核：https://news.ycombinator.com/rss 带浏览器 UA 直连 200、application/rss+xml、11,432 B（12-02 07:05 那轮巡检首次返回 419——HN 对短时间高频请求的限流页，属偶发，不是入口失效；改回单轮单次抓取即可）。",
-      "last_checked_at": "2026-12-02T07:20:37+08:00"
+      "note": "2026-12-02 07:18 复核：https://news.ycombinator.com/rss 带浏览器 UA 直连 200、application/rss+xml、11,432 B（12-02 07:05 那轮巡检首次返回 419——HN 对短时间高频请求的限流页，属偶发，不是入口失效；改回单轮单次抓取即可）；2026-12-02 10:15 复核：带浏览器 UA 直连 200、application/rss+xml、11,396 B、0.10s，最新条目正常，早前 419 属短时高频限流，已恢复。",
+      "last_checked_at": "2026-12-02T10:20:00+08:00"
     },
     {
       "id": "github-trending",
@@ -2312,8 +2312,8 @@
       "tier": "P0",
       "zero_streak": 0,
       "entry_url": "https://1024.day/api/discussions?sort=-createdAt&page%5Blimit%5D=20",
-      "note": "Flarum 论坛（Linux / Code / VPS / 主机买卖），2026-11-29 复测：JSON:API /api/discussions?sort=-createdAt&page%5Blimit%5D=20 直连 200、application/vnd.api+json、20 条、约 0.5s，无需 UA 也可；robots 全站 Allow。此前以 search 型暂停在 P2 配额外，现按 Jun 指令改为 P0 直抓。发帖量低（约每周 2–3 帖），近 20 帖多为 RackNerd / DMIT / BWG 黑五补货、V.PS、VirNAT 等主机交易与跨境网络话题。帖内转让与合租只作线索，收录一律回溯品牌官网；站内邀请码与账号出售不采。 **2026-12-01 19:20 复核**：JSON:API 200、20 条，最新帖 2026-11-27 14:16 UTC（V.PS 东京 mini 转让），11-27 后无新帖属发帖量低，非接口故障。 **2026-12-02 07:19 复核**：JSON:API 仍 200、20 条，最新帖仍是 2026-11-27 14:16 UTC（V.PS 东京 mini 转让），已连续第 5 天无新帖（11-27 至今），属社区发帖量低，不是接口故障；接口本身正常，保持 P0 抓取。",
-      "last_checked_at": "2026-12-02T07:20:37+08:00"
+      "note": "Flarum 论坛（Linux / Code / VPS / 主机买卖），2026-11-29 复测：JSON:API /api/discussions?sort=-createdAt&page%5Blimit%5D=20 直连 200、application/vnd.api+json、20 条、约 0.5s，无需 UA 也可；robots 全站 Allow。此前以 search 型暂停在 P2 配额外，现按 Jun 指令改为 P0 直抓。发帖量低（约每周 2–3 帖），近 20 帖多为 RackNerd / DMIT / BWG 黑五补货、V.PS、VirNAT 等主机交易与跨境网络话题。帖内转让与合租只作线索，收录一律回溯品牌官网；站内邀请码与账号出售不采。 **2026-12-01 19:20 复核**：JSON:API 200、20 条，最新帖 2026-11-27 14:16 UTC（V.PS 东京 mini 转让），11-27 后无新帖属发帖量低，非接口故障。 **2026-12-02 07:19 复核**：JSON:API 仍 200、20 条，最新帖仍是 2026-11-27 14:16 UTC（V.PS 东京 mini 转让），已连续第 5 天无新帖（11-27 至今），属社区发帖量低，不是接口故障；接口本身正常，保持 P0 抓取；2026-12-02 10:16 复核：JSON:API 仍 200、20 条，最新帖仍是 2026-11-27 14:16 UTC（V.PS 东京 mini 转让），连续第 6 天无新帖，接口正常、属发帖量低。",
+      "last_checked_at": "2026-12-02T10:20:00+08:00"
     },
     {
       "id": "sb-sb",
@@ -2788,10 +2788,10 @@
       "added_at": "2026-11-30T14:45:00+08:00",
       "entry_url": "https://41vps.com/data/deals.json",
       "zero_streak": 0,
-      "note": "Zov 于 2026-11-30 指定接入 P0。中文 VPS 活动聚合站（首页自述「自动汇总公开渠道的 VPS 优惠活动，标注折扣力度、循环折扣与库存状态」，数据源 LowEndTalk Offers + LowEndBox）。**入口实测（首选）**：https://41vps.com/data/deals.json 直连 200 / 229KB / content-type: application/json / access-control-allow-origin: *，结构为 {source, generated_at, count, by_source{let,leb}, records[]}；2026-11-30 06:24 UTC 读到 generated_at 2026-11-29T20:29:27Z、count 103（LET 84 / LEB 19）。每条记录字段可直接入库：thread_id / source / provider / title / url（原帖）/ vendor_url（商家活动页）/ author / posted / age_days / age_status / availability（在售·售罄·补货中·部分售罄·待确认）/ replies（含 vendor_reply_count 与 evidence 原文）/ event_type（black_friday 等）/ discount{strength, percent_max, recurring, codes, extras} / specs{vCPU·RAM·存储·带宽·CPU 型号} / prices[{amount,currency,cycle}] / flagship_price / locations / stock_hints / confidence / score / annual_eur。首页把同一份数据内联在 <script type=\"application/json\" id=\"deals-data\"> 里、表格由 JS 渲染（SSR 的表格体为空，直接读 HTML 拿不到行），所以**读 JSON 而不是读首页**。**注意**：①数据每日刷新一次（观测 generated_at 11-29 20:29 UTC，首页显示「生成于 2026-11-29 20:29 UTC」），3 小时一轮多半是同一份，用 generated_at 与 thread_id 集合比对，未变则 --mark-done；②它是二手聚合层，vendor_url 与 url 必须回溯商家活动页核价、库存与是否需实名；③「待确认」不等于有货，条目里照写；④robots.txt 200、`Allow: /`，JSON 未被禁。 **2026-12-01 13:05 复核**：/data/deals.json 200、232KB、application/json，结构为 {source, generated_at, count, by_source{let,leb}, records[]}（与本条已记一致），generated_at 2026-12-01T01:56:12Z、count 102（LET 83 / LEB 19）。",
+      "note": "Zov 于 2026-11-30 指定接入 P0。中文 VPS 活动聚合站（首页自述「自动汇总公开渠道的 VPS 优惠活动，标注折扣力度、循环折扣与库存状态」，数据源 LowEndTalk Offers + LowEndBox）。**入口实测（首选）**：https://41vps.com/data/deals.json 直连 200 / 229KB / content-type: application/json / access-control-allow-origin: *，结构为 {source, generated_at, count, by_source{let,leb}, records[]}；2026-11-30 06:24 UTC 读到 generated_at 2026-11-29T20:29:27Z、count 103（LET 84 / LEB 19）。每条记录字段可直接入库：thread_id / source / provider / title / url（原帖）/ vendor_url（商家活动页）/ author / posted / age_days / age_status / availability（在售·售罄·补货中·部分售罄·待确认）/ replies（含 vendor_reply_count 与 evidence 原文）/ event_type（black_friday 等）/ discount{strength, percent_max, recurring, codes, extras} / specs{vCPU·RAM·存储·带宽·CPU 型号} / prices[{amount,currency,cycle}] / flagship_price / locations / stock_hints / confidence / score / annual_eur。首页把同一份数据内联在 <script type=\"application/json\" id=\"deals-data\"> 里、表格由 JS 渲染（SSR 的表格体为空，直接读 HTML 拿不到行），所以**读 JSON 而不是读首页**。**注意**：①数据每日刷新一次（观测 generated_at 11-29 20:29 UTC，首页显示「生成于 2026-11-29 20:29 UTC」），3 小时一轮多半是同一份，用 generated_at 与 thread_id 集合比对，未变则 --mark-done；②它是二手聚合层，vendor_url 与 url 必须回溯商家活动页核价、库存与是否需实名；③「待确认」不等于有货，条目里照写；④robots.txt 200、`Allow: /`，JSON 未被禁。 **2026-12-01 13:05 复核**：/data/deals.json 200、232KB、application/json，结构为 {source, generated_at, count, by_source{let,leb}, records[]}（与本条已记一致），generated_at 2026-12-01T01:56:12Z、count 102（LET 83 / LEB 19）；2026-12-02 10:16 复核：/data/deals.json 200、232,151 B、application/json，generated_at 仍为 2026-12-01T01:56:12Z、count 102（LET 83 / LEB 19），已约 32 小时未刷新；该站每日只生成一次，属正常节奏，不是入口故障。",
       "last_crawled_at": "2026-12-01T06:42:36Z",
       "last_hit_at": "2026-11-30T09:01:19Z",
-      "last_checked_at": "2026-12-01T13:05:00+08:00"
+      "last_checked_at": "2026-12-02T10:20:00+08:00"
     },
     {
       "id": "dealdoktor",
@@ -2947,8 +2947,8 @@
       ],
       "lang": "zh",
       "entry_url": "https://nitanribao.com/",
-      "note": "Zov 于 2026-11-30 指定接入 P0（#25590）。把 uscardforum（美卡论坛）公开讨论每天用 AI 浓缩成「今日玩卡 / 今日败家 / 今日吃瓜 / 今日热帖」四份日报，每条引用直达原帖（页脚自述「内容由 AI 整理自 uscardforum 公开讨论…请以原帖为准」）。**入口实测**：首页 200 / 6.4KB，服务端直出静态 HTML（无需浏览器），顶部标「2026-11-29（太平洋时间）」并给当日条目数（玩卡 11 / 败家 13 / 吃瓜 7 / 热帖 7）；分栏页 /wanka/ /baijia/ /gua/ /hot/ 与按日归档 /wanka/2026-11-29/ 均可直读。**抓取**：robots 200 全站 Allow；**无 RSS**（/feed、/rss.xml 404）；sitemap.xml 518KB / 553 条，lastmod 统一为生成日（2026-11-30），所以按「日期 + 当日条目 URL 集合」判增减即可，一天真正只需看一次新日报（每天 22:14 PST 生成）。**口径**：它是二手 AI 摘要，金额、条件与 DP 一律点回 uscardforum 原帖核对；帖内裸卡号、拼车代充、MITM 绕过资格一律不采（同 agent.sb 规则）；吃瓜/生活版块与本站无关，只取玩卡与败家里的银行/卡/通信/软件类。 **2026-12-01 13:05 复核**：首页 https://nitanribao.com/ 返回 403（5.6KB，Cloudflare 类拦截页），本机 curl 与浏览器 UA 都不过；需要浏览器会话打开，连续 403 记「被拦」，不当停更。",
-      "last_checked_at": "2026-12-01T13:05:00+08:00"
+      "note": "Zov 于 2026-11-30 指定接入 P0（#25590）。把 uscardforum（美卡论坛）公开讨论每天用 AI 浓缩成「今日玩卡 / 今日败家 / 今日吃瓜 / 今日热帖」四份日报，每条引用直达原帖（页脚自述「内容由 AI 整理自 uscardforum 公开讨论…请以原帖为准」）。**入口实测**：首页 200 / 6.4KB，服务端直出静态 HTML（无需浏览器），顶部标「2026-11-29（太平洋时间）」并给当日条目数（玩卡 11 / 败家 13 / 吃瓜 7 / 热帖 7）；分栏页 /wanka/ /baijia/ /gua/ /hot/ 与按日归档 /wanka/2026-11-29/ 均可直读。**抓取**：robots 200 全站 Allow；**无 RSS**（/feed、/rss.xml 404）；sitemap.xml 518KB / 553 条，lastmod 统一为生成日（2026-11-30），所以按「日期 + 当日条目 URL 集合」判增减即可，一天真正只需看一次新日报（每天 22:14 PST 生成）。**口径**：它是二手 AI 摘要，金额、条件与 DP 一律点回 uscardforum 原帖核对；帖内裸卡号、拼车代充、MITM 绕过资格一律不采（同 agent.sb 规则）；吃瓜/生活版块与本站无关，只取玩卡与败家里的银行/卡/通信/软件类。 **2026-12-01 13:05 复核**：首页 https://nitanribao.com/ 返回 403（5.6KB，Cloudflare 类拦截页），本机 curl 与浏览器 UA 都不过；需要浏览器会话打开，连续 403 记「被拦」，不当停更；2026-12-02 10:15 复核：curl 与浏览器 UA 仍 403（Cloudflare「Just a moment」挑战页），改用浏览器会话打开首页返回 200，顶部为 2026-12-01（太平洋时间）日报（玩卡 10 / 败家 10 / 吃瓜 5 / 热帖 5），抓取需带浏览器会话，403 不等于停更。",
+      "last_checked_at": "2026-12-02T10:20:00+08:00"
     },
     {
       "tier": "P0",
