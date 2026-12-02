@@ -7,6 +7,7 @@
     python3 scripts/indexnow_submit.py                # 推全站（按 sitemap 分片）
     python3 scripts/indexnow_submit.py --dry-run      # 只统计 / 列出前几条，不发请求
     python3 scripts/indexnow_submit.py --urls u1 u2   # 只推指定 URL（相对或绝对都行）
+    python3 scripts/indexnow_submit.py --endpoint https://www.bing.com/indexnow  # 换端点（Bing 自家入口）
 
 规则：
   · `/404.html` 带 noindex，推它只会让搜索引擎多抓一遍无效页，永远排除；
@@ -69,7 +70,7 @@ def clean(urls: list[str]) -> list[str]:
     return keep
 
 
-def submit(urls: list[str]) -> int:
+def submit(urls: list[str], endpoint: str = ENDPOINT) -> int:
     fails = 0
     for i in range(0, len(urls), BATCH):
         chunk = urls[i:i + BATCH]
@@ -83,7 +84,7 @@ def submit(urls: list[str]) -> int:
             ensure_ascii=False,
         ).encode()
         req = urllib.request.Request(
-            ENDPOINT, data=body, method="POST",
+            endpoint, data=body, method="POST",
             headers={"Content-Type": "application/json; charset=utf-8"},
         )
         try:
@@ -105,6 +106,9 @@ def submit(urls: list[str]) -> int:
 def main() -> None:
     args = sys.argv[1:]
     dry = "--dry-run" in args
+    endpoint = ENDPOINT
+    if "--endpoint" in args:
+        endpoint = args[args.index("--endpoint") + 1]
     if "--urls" in args:
         raw = args[args.index("--urls") + 1:]
     else:
@@ -115,7 +119,7 @@ def main() -> None:
         for u in urls[:10]:
             print("  " + u)
         return
-    fails = submit(urls)
+    fails = submit(urls, endpoint)
     print("全部提交成功" if not fails else f"{fails} 个批次失败")
     if fails:
         raise SystemExit(1)
