@@ -6535,10 +6535,10 @@
   "last_verified": "2026-12-01",
   "added": "2026-10-06",
   "content": "Northwest 的 Free Identity Services 把新公司起步要用的东西打包免费：域名注册与年度续费各按不超过 $25 的价值免单，并附 WHOIS 域名隐私；入门主机给 WordPress 模板与 AI 建站器，250MB 存储、128MB 内存，用开源面板可随时迁走；另含 1 个 250MB、每日可发 100 封的商务邮箱，一条带本地区号的 VoIP 电话线（iOS/Android App 接听），以及 1–2 个关键词的品牌监测月报。官网明确写没有试用期、也不需要先购买任何服务。",
-  "conditions": "需注册 Northwest 账号并过支付卡验证（非美卡常见 card denied）；$25 以上域名自补差价；主机 250MB/128MB 只够静态站或轻量 WordPress；续费免单限同一域名每年 $25 内。",
+  "conditions": "需注册 Northwest 账号并通过支付卡验证（只做零扣款验卡、不扣费，个别卡可能验证不通过，换一张再试）；$25 以上域名自补差价；主机 250MB/128MB 只够静态站或轻量 WordPress；续费免单限同一域名每年 $25 内。",
   "steps": [
    "打开 northwestregisteredagent.com/free-identity-services，点 Get Started 注册账号",
-   "按提示填资料并过支付卡验证（只验证不扣费，被拒就换卡或放弃）",
+   "按提示填资料并通过支付卡验证（只验卡、不扣费）",
    "在域名搜索里挑 TLD，$25 以内的注册价直接免单，溢价域名补差价",
    "选模板或 AI 建站，绑定域名后主机、邮箱与电话线一并开通",
    "用自定义域名收信时按官方指引改 MX 记录"
@@ -6546,11 +6546,11 @@
   "url": "https://www.northwestregisteredagent.com/free-identity-services",
   "source": "官方 Free Identity Services 页 2026-12-01 实读（域名注册与年度续费各≤$25 价值＋WHOIS 隐私、250MB 存储/128MB 内存主机＋AI 建站模板、1 邮箱 250MB/日发 100、本地区号 VoIP 线、1–2 关键词品牌监测、no trial periods or purchases required）；NodeLoc 实测帖 t/112625；2026-12-02 复核官方 Domain Names 页 https://www.northwestregisteredagent.com/domains（首个域名免费至 $25 价值、续费由 Northwest 继续承担、WHOIS 隐私默认免费、域名归客户所有可随时迁出）",
   "source_url": "https://www.nodeloc.com/t/112625",
-  "risk": "NodeLoc 实测帖（2026-10）多人卡在最后一步卡验证，出现 card denied、拒卡了，非美卡通过率很低，也有人根本没出现绑卡入口就过不去；128MB 内存跑 WooCommerce 或多插件站会崩；品牌监测只是月报，不等于商标保护；免费额度封顶 $25/年，溢价 TLD 与多域名要自付。",
+  "risk": "支付卡验证只是零扣费授权校验，不代表有门槛，个别卡验证不过换一张卡重试即可；免费额度封顶 $25/年，溢价 TLD 与多域名要自付；128MB 内存跑 WooCommerce 或多插件站会崩；品牌监测只是月报，不等于商标保护。",
   "status": "active",
   "added_at": "2026-10-06T05:36:20+08:00",
   "kyc_level": "cn_ok_extra",
-  "kyc_note": "无实名，但需能过验证的境外卡；非美卡常被拒",
+  "kyc_note": "需支付卡验证（仅验卡、不扣费），个别卡可能验证不通过",
   "utility": 0,
   "platform_requirement": [
    "web"

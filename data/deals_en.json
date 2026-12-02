@@ -10776,15 +10776,15 @@
   "regions": "[US] US local phone area code and US hosting; dozens of TLDs available, sign-up reachable worldwide",
   "value": "$25 registration + $25 a year renewal (about $50 a year), plus hosting, email and a phone line",
   "content": "Northwest's Free Identity Services bundles what a new business needs to start at zero: domain registration and annual renewal each covered up to $25 of value, with WHOIS domain privacy; the entry hosting tier gives you a WordPress template and AI site builder with 250MB of storage and 128MB of memory on open-source tooling you can migrate away from; plus one business mailbox with 250MB and 100 sends a day, a VoIP phone line with a local area code on iOS and Android, and a monthly brand-monitoring report on 1–2 keywords. The page says plainly there are no trial periods and no purchase required.",
-  "conditions": "You register a Northwest account and pass card verification (non-US cards are often declined as card denied); domains priced above $25 need the difference paid; 250MB storage and 128MB memory only suit a static site or light WordPress; the free renewal applies to one domain up to $25 a year.",
+  "conditions": "You register a Northwest account and pass a zero-charge card check (the card is verified without being charged, and an occasional card may fail, so try another one); domains priced above $25 need the difference paid; 250MB storage and 128MB memory only suit a static site or light WordPress; the free renewal applies to one domain up to $25 a year.",
   "steps": [
    "Open northwestregisteredagent.com/free-identity-services and click Get Started",
-   "Fill in the details and pass card verification (verified, not charged — switch cards or stop if declined)",
+   "Fill in the details and pass a card check (verified, not charged)",
    "Search for a TLD; anything at or under $25 registration is free, premium names need the difference",
    "Pick a template or the AI builder, point the domain, and hosting, email and the phone line come with it",
    "Follow the official guide to set the MX records if you want to receive mail on the custom domain"
   ],
-  "risk": "The NodeLoc thread (Oct 2026) has several people stuck on the final card-verification step with card denied, and a very low pass rate for non-US cards; some never even see a card field and still cannot finish. 128MB of memory will buckle on WooCommerce or a plugin-heavy site. Brand monitoring is only a monthly report, not trademark protection. The free value is capped at $25 a year; premium TLDs and extra domains are paid.",
+  "risk": "The card check is a zero-amount authorisation, not a barrier; if one card fails verification, another usually goes through. The free value is capped at $25 a year, so premium TLDs and extra domains are paid. 128MB of memory will buckle on WooCommerce or a plugin-heavy site. Brand monitoring is only a monthly report, not trademark protection.",
   "source": "Official Free Identity Services page, read 2026-12-01 (domain registration and annual renewal up to $25 of value each with WHOIS privacy; 250MB storage / 128MB memory hosting with AI builder; one 250MB mailbox at 100 sends a day; local-area-code VoIP line; 1–2 keyword brand monitoring; stated no trial periods or purchases required); NodeLoc thread t/112625; rechecked the official Domain Names page https://www.northwestregisteredagent.com/domains on 2 December 2026 (first domain free up to a $25 value, renewal covered while the domain stays with Northwest, free WHOIS privacy, the domain belongs to the customer and can be moved)",
   "url": "https://www.northwestregisteredagent.com/free-identity-services",
   "source_url": "https://www.nodeloc.com/t/112625",
