@@ -1128,6 +1128,48 @@ def _strip_parens(text: str) -> str:
     return "".join(out)
 
 
+_AMT_RE = re.compile(
+    r"(?<![A-Za-z0-9.$])((?:US\$|A\$|HK\$|S\$|NZ\$|C\$|\$|€|£|¥|￥|zł)\s?\d[\d,.]*|[\d][\d,.]*\s?%)"
+)
+
+
+def _bold_amounts(escaped: str) -> str:
+    """在已经转义过的纯文本里给金额/百分比加 <strong>（不会碰到 URL 与属性）。"""
+    return _AMT_RE.sub(lambda m: f"<strong>{m.group(1)}</strong>", escaped)
+
+
+def _split_prose_bullets(text: str) -> list[str] | None:
+    """长段落按分号切成 2–6 条要点；太短的尾巴并回上一条，避免「至」这类 1–2 字条目。"""
+    parts = [p.strip(" 　") for p in re.split(r"[；;]", text) if p.strip(" 　")]
+    if len(parts) < 2:
+        return None
+    merged: list[str] = []
+    for part in parts:
+        if merged and len(part) <= 6:
+            merged[-1] = merged[-1] + "；" + part
+        else:
+            merged.append(part)
+    if len(merged) < 2:
+        return None
+    if len(merged) > 6:
+        merged = merged[:5] + ["；".join(merged[5:])]
+    return merged
+
+
+def prose_html(text: str, cls: str = "") -> str:
+    """详情页的长段落（优惠内容 / 参与条件）：>80 字且带分号时切成要点列表。
+
+    只用于详情页；首页卡片的 .row2 仍是一行摘要，不动。
+    """
+    if not text:
+        return ""
+    bullets = _split_prose_bullets(text) if len(text) > 80 else None
+    if bullets:
+        lis = "".join(f"<li>{_bold_amounts(e(b))}</li>" for b in bullets)
+        return f'<ul class="dp-list{(" " + cls) if cls else ""}">{lis}</ul>'
+    return f"<p{(' class="' + cls + '"') if cls else ''}>{e(text)}</p>"
+
+
 def clean_source_label(src: object, max_seg: int = 2, max_len: int = 72) -> str:
     """把「来源」压成只写来源名的一句话（Zov 2026-12-02 #30173/#30176：来源就是来源）。
 
@@ -2314,9 +2356,9 @@ def render_deal_page(deal: dict, en: dict, lang: str, today, en_map: dict, relat
     if highlight:
         secs.append(block(ui("dp_highlight"), f'<p class="dp-lead">{e(highlight)}</p>'))
     if content:
-        secs.append(block(ui("dp_content"), f'<p>{e(content)}</p>'))
+        secs.append(block(ui("dp_content"), prose_html(content)))
     if conditions:
-        secs.append(block(ui("f_conditions"), f'<p>{e(conditions)}</p>'))
+        secs.append(block(ui("f_conditions"), prose_html(conditions)))
     # 参与资格：Bank / eSIM 的行内资格字段渲染成 <dl>，只出非默认值；
     # 标签与取值都走 scripts/eligibility.py 的枚举表，英文页天然零 CJK。
     elig_entries = eligibility_entries(deal, is_en)
@@ -2638,8 +2680,6 @@ def render_deal_page(deal: dict, en: dict, lang: str, today, en_map: dict, relat
       <a href="{home}">{ui('dp_crumb_home')}</a>
       <span class="dp-sep" aria-hidden="true">/</span>
       <a href="{cat_href}">{cat_label}</a>
-      <span class="dp-sep" aria-hidden="true">/</span>
-      <span class="dp-cur">{e(title_text)}</span>
     </nav>
 
     {archive_html}

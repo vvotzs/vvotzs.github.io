@@ -35,7 +35,7 @@
 <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="stylesheet" href="/assets/css/style.min.css?v=961c2376">
-<link rel="stylesheet" href="/assets/css/detail.min.css?v=889ab245">
+<link rel="stylesheet" href="/assets/css/detail.min.css?v=1969d88a">
 <meta name="dh-votes-base" content="https://script.google.com/macros/s/AKfycbytBigdTS4LTwtRh6K_jiTPXHOf-6MvljhVuYFDZ9VLfUuTmzgNqNATK_oX2UELJzCJTg/exec">
 <meta name="dh-copy" content="已复制链接|请长按网址复制">
 <script src="/assets/js/copy.min.js?v=993add8c" defer></script>
@@ -182,8 +182,6 @@ width="30" height="30" decoding="async">
 <a href="/">首页</a>
 <span class="dp-sep" aria-hidden="true">/</span>
 <a href="/category/ai/">AI 工具大全</a>
-<span class="dp-sep" aria-hidden="true">/</span>
-<span class="dp-cur">OpenRouter 免费用 HeyGen Voice Turbo：$0、每日 50 次、单次 5,000 字符</span>
 </nav>
 <article class="dp-card">
 <div class="dp-head">
@@ -205,7 +203,7 @@ width="30" height="30" decoding="async">
 <div class="dp-urlcopy"><span class="dp-urlcopy-k">官方活动链接</span><button class="url-link url-copy" type="button" data-copy="https://openrouter.ai/heygen/heygen-voice-1-turbo:free" aria-label="点按复制官方活动链接" title="点按复制官方活动链接"><span class="uc-text">https://openrouter.ai/heygen/heygen-voice-1-turbo:free<svg class="i uc-i" aria-hidden="true"><use href="#i-copy"/></svg></span></button></div>
 <div class="dp-vote"><div class="vote-bar" data-vote="heygen-voice-turbo-free"><button class="vb up" type="button" data-v="1" aria-pressed="false" aria-label="这条优惠有用"><span aria-hidden="true">👍</span><span class="vb-n" data-n="up">–</span></button><button class="vb down" type="button" data-v="-1" aria-pressed="false" aria-label="这条优惠没用"><span aria-hidden="true">👎</span><span class="vb-n" data-n="down">–</span></button></div></div>
 </article>
-<section class="dp-sec"><h2>亮点</h2><p class="dp-lead">HeyGen 官方免费 API 已在 11/30 到期，但 OpenRouter 上的 heygen/heygen-voice-1-turbo:free 仍是 $0：10 个默认音色、39 种语言、单次最多 5,000 字符，走 OpenAI 兼容的 /api/v1/audio/speech</p></section><section class="dp-sec"><h2>优惠内容</h2><p>HeyGen 自家的 Voice Turbo Free（模型名 heygen-voice-1-turbo-free、免费到 2026-11-30）已经到期，官方文档的免费窗口随之关门。同款模型现在仍能在 OpenRouter 上免费用：模型 ID 是 heygen/heygen-voice-1-turbo:free，标价 $0，2026-10-26 上架，低延迟版，提供 10 个默认音色（也可用自带 HeyGen Key 调自己账号里的克隆音色），支持 39 种语言、输出 44.1kHz 单声道 PCM，单次最多 5,000 字符。接口是 OpenAI 兼容的 POST https://openrouter.ai/api/v1/audio/speech，Header 带 Authorization: Bearer &lt;KEY&gt;，body 里 model 填 heygen/heygen-voice-1-turbo:free。免费模型共用每日请求额度：账户没充过值每天 50 次，累计充值满 $10 后升到每天 1,000 次（额度见 /api/v1/key 的 free_model_daily_requests）。</p></section><section class="dp-sec"><h2>参与条件</h2><p>需要 OpenRouter 账号与 API Key；免费模型每日 50 次（累计充值 ≥$10 后 1,000 次/天）；单次 ≤5,000 字符；专业级声音克隆不在免费范围（要用自带 HeyGen Key）；免费额度按账户全球共享，超了返回 429。</p></section><section class="dp-sec"><h2>参与步骤</h2><ol class="dp-steps"><li>到 openrouter.ai 注册并创建 API Key</li><li>POST https://openrouter.ai/api/v1/audio/speech，body 里 model 写 heygen/heygen-voice-1-turbo:free、voice 选 nadine 等默认音色</li><li>response_format 选 mp3 或 pcm，把返回的音频字节直接存成文件</li><li>用 /api/v1/key 查 free_model_daily_requests，确认当日剩余次数</li></ol></section><section class="dp-sec is-risk"><h2>风险提示</h2><p>免费额度只有每天 50 次（不充值的话），批量合成很快撞 429；单次 5,000 字符、长文要切片；免费模型可能被下线或限速；国内直连 OpenRouter 需要自备网络。</p></section>
+<section class="dp-sec"><h2>亮点</h2><p class="dp-lead">HeyGen 官方免费 API 已在 11/30 到期，但 OpenRouter 上的 heygen/heygen-voice-1-turbo:free 仍是 $0：10 个默认音色、39 种语言、单次最多 5,000 字符，走 OpenAI 兼容的 /api/v1/audio/speech</p></section><section class="dp-sec"><h2>优惠内容</h2><p>HeyGen 自家的 Voice Turbo Free（模型名 heygen-voice-1-turbo-free、免费到 2026-11-30）已经到期，官方文档的免费窗口随之关门。同款模型现在仍能在 OpenRouter 上免费用：模型 ID 是 heygen/heygen-voice-1-turbo:free，标价 $0，2026-10-26 上架，低延迟版，提供 10 个默认音色（也可用自带 HeyGen Key 调自己账号里的克隆音色），支持 39 种语言、输出 44.1kHz 单声道 PCM，单次最多 5,000 字符。接口是 OpenAI 兼容的 POST https://openrouter.ai/api/v1/audio/speech，Header 带 Authorization: Bearer &lt;KEY&gt;，body 里 model 填 heygen/heygen-voice-1-turbo:free。免费模型共用每日请求额度：账户没充过值每天 50 次，累计充值满 $10 后升到每天 1,000 次（额度见 /api/v1/key 的 free_model_daily_requests）。</p></section><section class="dp-sec"><h2>参与条件</h2><ul class="dp-list"><li>需要 OpenRouter 账号与 API Key</li><li>免费模型每日 50 次（累计充值 ≥<strong>$10</strong> 后 1,000 次/天）</li><li>单次 ≤5,000 字符</li><li>专业级声音克隆不在免费范围（要用自带 HeyGen Key）</li><li>免费额度按账户全球共享，超了返回 429。</li></ul></section><section class="dp-sec"><h2>参与步骤</h2><ol class="dp-steps"><li>到 openrouter.ai 注册并创建 API Key</li><li>POST https://openrouter.ai/api/v1/audio/speech，body 里 model 写 heygen/heygen-voice-1-turbo:free、voice 选 nadine 等默认音色</li><li>response_format 选 mp3 或 pcm，把返回的音频字节直接存成文件</li><li>用 /api/v1/key 查 free_model_daily_requests，确认当日剩余次数</li></ol></section><section class="dp-sec is-risk"><h2>风险提示</h2><p>免费额度只有每天 50 次（不充值的话），批量合成很快撞 429；单次 5,000 字符、长文要切片；免费模型可能被下线或限速；国内直连 OpenRouter 需要自备网络。</p></section>
 <section class="dp-sec dp-meta-sec">
 <h2>来源与核验</h2>
 <p class="dp-meta"><span><i>来源</i>OpenRouter 模型页</span><span><i>最后验证</i>2026-12-01</span><span><i>收录</i>2026-11-20</span></p>

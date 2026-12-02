@@ -35,7 +35,7 @@
 <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="stylesheet" href="/assets/css/style.min.css?v=961c2376">
-<link rel="stylesheet" href="/assets/css/detail.min.css?v=889ab245">
+<link rel="stylesheet" href="/assets/css/detail.min.css?v=1969d88a">
 <meta name="dh-votes-base" content="https://script.google.com/macros/s/AKfycbytBigdTS4LTwtRh6K_jiTPXHOf-6MvljhVuYFDZ9VLfUuTmzgNqNATK_oX2UELJzCJTg/exec">
 <meta name="dh-copy" content="已复制链接|请长按网址复制">
 <script src="/assets/js/copy.min.js?v=993add8c" defer></script>
@@ -182,8 +182,6 @@ width="30" height="30" decoding="async">
 <a href="/">首页</a>
 <span class="dp-sep" aria-hidden="true">/</span>
 <a href="/category/ai/">AI 工具大全</a>
-<span class="dp-sep" aria-hidden="true">/</span>
-<span class="dp-cur">Together AI：Ternary Bonsai 27B输入输出全免费，262K上下文+视觉</span>
 </nav>
 <article class="dp-card">
 <div class="dp-head">
@@ -205,7 +203,7 @@ width="30" height="30" decoding="async">
 <div class="dp-urlcopy"><span class="dp-urlcopy-k">官方活动链接</span><button class="url-link url-copy" type="button" data-copy="https://www.together.ai/models/prism-ml-ternary-bonsai-27b" aria-label="点按复制官方活动链接" title="点按复制官方活动链接"><span class="uc-text">https://www.together.ai/models/prism-ml-ternary-bonsai-27b<svg class="i uc-i" aria-hidden="true"><use href="#i-copy"/></svg></span></button></div>
 <div class="dp-vote"><div class="vote-bar" data-vote="together-ternary-bonsai-27b-free"><button class="vb up" type="button" data-v="1" aria-pressed="false" aria-label="这条优惠有用"><span aria-hidden="true">👍</span><span class="vb-n" data-n="up">–</span></button><button class="vb down" type="button" data-v="-1" aria-pressed="false" aria-label="这条优惠没用"><span aria-hidden="true">👎</span><span class="vb-n" data-n="down">–</span></button></div></div>
 </article>
-<section class="dp-sec"><h2>亮点</h2><p class="dp-lead">官方模型页与定价页都写明输入 $0、输出 $0、缓存输入 $0：PrismML把Qwen3.6 27B压成三元权重（1.71 bit/权重，体积约FP16的1/9.4），仍保留95%精度、262K上下文并支持图片输入与JSON模式。</p></section><section class="dp-sec"><h2>优惠内容</h2><p>Together AI把PrismML的Ternary Bonsai 27B挂在Serverless推理上，输入、缓存输入与输出价格全部标为Free，模型ID Prism-ML/Ternary-Bonsai-27B。它是Qwen3.6 27B的三元低比特版本：每个语言权重只取三种值、每组128个权重配一个FP16缩放，实测1.71 bit/权重、比FP16小约9.4倍，声称保留95%原精度（15项思考模式基准均分80.49；MATH-500 99.20、AIME 2025 90.84、HumanEval+ 93.90）。262K上下文、4-bit视觉塔支持图片与文档输入，带JSON模式与工具调用，推荐temperature 0.7、top_p 0.95、top_k 20。同站其它模型按量收费（GLM-5.3 $1.40/百万输入）。</p></section><section class="dp-sec"><h2>参与条件</h2><p>注册Together AI账号并创建API Key（端点 Prism-ML/Ternary-Bonsai-27B）；用OpenAI兼容的 /v1/chat/completions 调用；官方未写免费次数上限、限流与结束日期，随时可能调整。</p></section><section class="dp-sec"><h2>参与步骤</h2><ol class="dp-steps"><li>在 together.ai 注册并创建API Key</li><li>把请求发到 https://api.together.ai/v1/chat/completions，model填 Prism-ML/Ternary-Bonsai-27B</li><li>长文档/代码库直接吃262K上下文，需要结构化输出时开JSON模式</li><li>上线前先压测免费档的限流，重要任务留付费模型兜底</li></ol></section><section class="dp-sec is-risk"><h2>风险提示</h2><p>免费价没有写截止日、免费次数与速率上限，平台可随时调整或下架；三元量化相对FP16仍掉约5%质量，复杂数学与超长链推理先自己验；免费Serverless共享算力，高峰排队；别把免费档放在生产关键路径上。</p></section>
+<section class="dp-sec"><h2>亮点</h2><p class="dp-lead">官方模型页与定价页都写明输入 $0、输出 $0、缓存输入 $0：PrismML把Qwen3.6 27B压成三元权重（1.71 bit/权重，体积约FP16的1/9.4），仍保留95%精度、262K上下文并支持图片输入与JSON模式。</p></section><section class="dp-sec"><h2>优惠内容</h2><ul class="dp-list"><li>Together AI把PrismML的Ternary Bonsai 27B挂在Serverless推理上，输入、缓存输入与输出价格全部标为Free，模型ID Prism-ML/Ternary-Bonsai-27B。它是Qwen3.6 27B的三元低比特版本：每个语言权重只取三种值、每组128个权重配一个FP16缩放，实测1.71 bit/权重、比FP16小约9.4倍，声称保留<strong>95%</strong>原精度（15项思考模式基准均分80.49</li><li>MATH-500 99.20、AIME 2025 90.84、HumanEval+ 93.90）。262K上下文、4-bit视觉塔支持图片与文档输入，带JSON模式与工具调用，推荐temperature 0.7、top_p 0.95、top_k 20。同站其它模型按量收费（GLM-5.3 <strong>$1.40</strong>/百万输入）。</li></ul></section><section class="dp-sec"><h2>参与条件</h2><ul class="dp-list"><li>注册Together AI账号并创建API Key（端点 Prism-ML/Ternary-Bonsai-27B）</li><li>用OpenAI兼容的 /v1/chat/completions 调用</li><li>官方未写免费次数上限、限流与结束日期，随时可能调整。</li></ul></section><section class="dp-sec"><h2>参与步骤</h2><ol class="dp-steps"><li>在 together.ai 注册并创建API Key</li><li>把请求发到 https://api.together.ai/v1/chat/completions，model填 Prism-ML/Ternary-Bonsai-27B</li><li>长文档/代码库直接吃262K上下文，需要结构化输出时开JSON模式</li><li>上线前先压测免费档的限流，重要任务留付费模型兜底</li></ol></section><section class="dp-sec is-risk"><h2>风险提示</h2><p>免费价没有写截止日、免费次数与速率上限，平台可随时调整或下架；三元量化相对FP16仍掉约5%质量，复杂数学与超长链推理先自己验；免费Serverless共享算力，高峰排队；别把免费档放在生产关键路径上。</p></section>
 <section class="dp-sec dp-meta-sec">
 <h2>来源与核验</h2>
 <p class="dp-meta"><span><i>来源</i>Together AI官方模型页 + 官方定价页Serverless表</span><span><i>最后验证</i>2026-11-24</span><span><i>收录</i>2026-11-24</span></p>

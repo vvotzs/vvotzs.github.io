@@ -35,7 +35,7 @@
 <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="stylesheet" href="/assets/css/style.min.css?v=961c2376">
-<link rel="stylesheet" href="/assets/css/detail.min.css?v=889ab245">
+<link rel="stylesheet" href="/assets/css/detail.min.css?v=1969d88a">
 <meta name="dh-votes-base" content="https://script.google.com/macros/s/AKfycbytBigdTS4LTwtRh6K_jiTPXHOf-6MvljhVuYFDZ9VLfUuTmzgNqNATK_oX2UELJzCJTg/exec">
 <meta name="dh-copy" content="已复制链接|请长按网址复制">
 <script src="/assets/js/copy.min.js?v=993add8c" defer></script>
@@ -182,8 +182,6 @@ width="30" height="30" decoding="async">
 <a href="/">首页</a>
 <span class="dp-sep" aria-hidden="true">/</span>
 <a href="/category/cloud/">全球 VPS · 云 · 域名</a>
-<span class="dp-sep" aria-hidden="true">/</span>
-<span class="dp-cur">Celesto：免绑卡$5云电脑额度（AI Agent沙盒，≈333小时Micro；CI runner比GitHub官方便宜近90%）</span>
 </nav>
 <article class="dp-card">
 <div class="dp-head">
@@ -205,7 +203,7 @@ width="30" height="30" decoding="async">
 <div class="dp-urlcopy"><span class="dp-urlcopy-k">官方活动链接</span><button class="url-link url-copy" type="button" data-copy="https://celesto.ai/pricing" aria-label="点按复制官方活动链接" title="点按复制官方活动链接"><span class="uc-text">https://celesto.ai/pricing<svg class="i uc-i" aria-hidden="true"><use href="#i-copy"/></svg></span></button></div>
 <div class="dp-vote"><div class="vote-bar" data-vote="celesto-5-trial-credit"><button class="vb up" type="button" data-v="1" aria-pressed="false" aria-label="这条优惠有用"><span aria-hidden="true">👍</span><span class="vb-n" data-n="up">–</span></button><button class="vb down" type="button" data-v="-1" aria-pressed="false" aria-label="这条优惠没用"><span aria-hidden="true">👎</span><span class="vb-n" data-n="down">–</span></button></div></div>
 </article>
-<section class="dp-sec"><h2>亮点</h2><p class="dp-lead">注册即送 $5 Micro 运行额度、不用信用卡，30 天内可用；Micro 1 vCPU / 2 GB / 20 GB 每小时 $0.015，等于 333 小时，可挂 2 台保留型沙盒</p></section><section class="dp-sec"><h2>优惠内容</h2><p>给AI Agent卖云电脑与CI runner：每台沙盒跑在独立microVM里，可创建、SSH、执行命令、保留文件和浏览器登录状态，下次接着用；GitHub Actions只要把runs-on换成它的runner label，官方称同等硬件下每分钟比GitHub标准runner便宜近90%。纯按运行时长计费、无月费：Micro 1 vCPU/2GB/20GB $0.015/小时、Small $0.020、Standard $0.030、Memory $0.040、Large $0.080、XL $0.160；停机后根盘免费保留30天。新账号一次性$5 Micro运行额度、不需绑卡，激活后30天到期，试用期最多2台保留型Micro沙盒（停机也算占名额），更大规格要先充值（最低$2.01起）。</p></section><section class="dp-sec"><h2>参与条件</h2><p>一次性$5，只在Micro规格、30天内有效；试用期最多2台保留沙盒；更大规格需先充值；沙盒创建受宿主容量限制；额度不可提现、转让。</p></section><section class="dp-sec"><h2>参与步骤</h2><ol class="dp-steps"><li>在 celesto.ai 注册账号，进 Settings → Billing 领 $5 Micro 试用额度（无需信用卡）</li><li>装 CLI，用 celesto computer create --cloud --size micro 建一台沙盒</li><li>celesto computer exec &lt;ID&gt; --cloud -- uname -a 试跑命令；需要环境就选 coding-agent 模板</li><li>要长期保留状态就 stop 而不要 delete，停机根盘 30 天内免费</li></ol></section><section class="dp-sec is-risk"><h2>风险提示</h2><p>$5 只够 Micro 跑 333 小时，30 天到期作废；停机沙盒也算在 2 台名额里，反复建删容易被限制；按运行时长计费，忘了停就一直烧钱；新站，稳定性与数据留存政策要自己盯。</p></section>
+<section class="dp-sec"><h2>亮点</h2><p class="dp-lead">注册即送 $5 Micro 运行额度、不用信用卡，30 天内可用；Micro 1 vCPU / 2 GB / 20 GB 每小时 $0.015，等于 333 小时，可挂 2 台保留型沙盒</p></section><section class="dp-sec"><h2>优惠内容</h2><ul class="dp-list"><li>给AI Agent卖云电脑与CI runner：每台沙盒跑在独立microVM里，可创建、SSH、执行命令、保留文件和浏览器登录状态，下次接着用</li><li>GitHub Actions只要把runs-on换成它的runner label，官方称同等硬件下每分钟比GitHub标准runner便宜近<strong>90%</strong>。纯按运行时长计费、无月费：Micro 1 vCPU/2GB/20GB <strong>$0.015</strong>/小时、Small <strong>$0.020</strong>、Standard <strong>$0.030</strong>、Memory <strong>$0.040</strong>、Large <strong>$0.080</strong>、XL <strong>$0.160</strong></li><li>停机后根盘免费保留30天。新账号一次性<strong>$5</strong> Micro运行额度、不需绑卡，激活后30天到期，试用期最多2台保留型Micro沙盒（停机也算占名额），更大规格要先充值（最低<strong>$2.01</strong>起）。</li></ul></section><section class="dp-sec"><h2>参与条件</h2><p>一次性$5，只在Micro规格、30天内有效；试用期最多2台保留沙盒；更大规格需先充值；沙盒创建受宿主容量限制；额度不可提现、转让。</p></section><section class="dp-sec"><h2>参与步骤</h2><ol class="dp-steps"><li>在 celesto.ai 注册账号，进 Settings → Billing 领 $5 Micro 试用额度（无需信用卡）</li><li>装 CLI，用 celesto computer create --cloud --size micro 建一台沙盒</li><li>celesto computer exec &lt;ID&gt; --cloud -- uname -a 试跑命令；需要环境就选 coding-agent 模板</li><li>要长期保留状态就 stop 而不要 delete，停机根盘 30 天内免费</li></ol></section><section class="dp-sec is-risk"><h2>风险提示</h2><p>$5 只够 Micro 跑 333 小时，30 天到期作废；停机沙盒也算在 2 台名额里，反复建删容易被限制；按运行时长计费，忘了停就一直烧钱；新站，稳定性与数据留存政策要自己盯。</p></section>
 <section class="dp-sec dp-meta-sec">
 <h2>来源与核验</h2>
 <p class="dp-meta"><span><i>来源</i>Celesto 官方定价页与文档 + Toolify「Just launched」收录</span><span><i>最后验证</i>2026-11-20</span><span><i>收录</i>2026-11-20</span></p>

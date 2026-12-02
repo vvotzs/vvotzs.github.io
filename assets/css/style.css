@@ -4144,20 +4144,21 @@ display:block 会盖掉 hidden 属性，所以下面这条 [hidden] 必须留着
   list-style: none; overflow-x: auto; scrollbar-width: none;
   white-space: nowrap; -webkit-overflow-scrolling: touch;
 }
+.cat-jump.is-scroll ul{ padding-right: 6px; }
 .cat-jump ul::-webkit-scrollbar{ display: none; }
 .cat-jump li{ flex: 0 0 auto; }
 /* 右端渐隐：只在「还能往右划」时出现，划到底就收掉（否则末尾会看起来被切了一刀） */
 .cat-jump.is-scroll:not(.at-end) ul{
-  -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 20px), transparent 100%);
-  mask-image: linear-gradient(90deg, #000 calc(100% - 20px), transparent 100%);
+  -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 36px), transparent 100%);
+  mask-image: linear-gradient(90deg, #000 calc(100% - 36px), transparent 100%);
 }
 .cat-jump.is-scroll:not(.at-start) ul{
   -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 16px);
   mask-image: linear-gradient(90deg, transparent 0, #000 16px);
 }
 .cat-jump.is-scroll:not(.at-start):not(.at-end) ul{
-  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 16px, #000 calc(100% - 20px), transparent 100%);
-  mask-image: linear-gradient(90deg, transparent 0, #000 16px, #000 calc(100% - 20px), transparent 100%);
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 16px, #000 calc(100% - 36px), transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0, #000 16px, #000 calc(100% - 36px), transparent 100%);
 }
 .cat-jump-a{
   display: inline-flex; align-items: center; justify-content: center;
@@ -4464,6 +4465,15 @@ display:block 会盖掉 hidden 属性，所以下面这条 [hidden] 必须留着
   .dp-vote{ margin-top: 10px; }
 }
 
+
+
+/* 详情页长段落要点：优惠内容 / 参与条件（Zov 2026-12-02 #30312） */
+.dp-list{
+  margin: 0; padding-left: 18px; display: grid; gap: 6px;
+}
+.dp-list li{ line-height: 1.65; }
+.dp-list li strong{ font-weight: 700; color: var(--ink); }
+.dp-list li::marker{ color: var(--amber); }
 
 /* ---------- 自定义 404（2026-12-01 SEO 一期；2026-12-02 满屏居中 + 徽标） ---------- */
 /* 整页 flex 列：上顶栏、中间 404 卡垂直居中、页脚贴底，宽屏也不再「卡片在上、下面 60% 空白」 */

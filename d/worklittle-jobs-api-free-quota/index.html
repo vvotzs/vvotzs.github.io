@@ -35,7 +35,7 @@
 <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="stylesheet" href="/assets/css/style.min.css?v=961c2376">
-<link rel="stylesheet" href="/assets/css/detail.min.css?v=889ab245">
+<link rel="stylesheet" href="/assets/css/detail.min.css?v=1969d88a">
 <meta name="dh-votes-base" content="https://script.google.com/macros/s/AKfycbytBigdTS4LTwtRh6K_jiTPXHOf-6MvljhVuYFDZ9VLfUuTmzgNqNATK_oX2UELJzCJTg/exec">
 <meta name="dh-copy" content="已复制链接|请长按网址复制">
 <script src="/assets/js/copy.min.js?v=993add8c" defer></script>
@@ -182,8 +182,6 @@ width="30" height="30" decoding="async">
 <a href="/">首页</a>
 <span class="dp-sep" aria-hidden="true">/</span>
 <a href="/category/software/">软件与数字服务</a>
-<span class="dp-sep" aria-hidden="true">/</span>
-<span class="dp-cur">Worklittle Jobs API：搜职位/公司/薪资接口免费用，每月1,000条职位返回</span>
 </nav>
 <article class="dp-card">
 <div class="dp-head">
@@ -205,7 +203,7 @@ width="30" height="30" decoding="async">
 <div class="dp-urlcopy"><span class="dp-urlcopy-k">官方活动链接</span><button class="url-link url-copy" type="button" data-copy="https://docs.worklittle.com/jobs/get-started/pricing" aria-label="点按复制官方活动链接" title="点按复制官方活动链接"><span class="uc-text">https://docs.worklittle.com/jobs/get-started/pricing<svg class="i uc-i" aria-hidden="true"><use href="#i-copy"/></svg></span></button></div>
 <div class="dp-vote"><div class="vote-bar" data-vote="worklittle-jobs-api-free-quota"><button class="vb up" type="button" data-v="1" aria-pressed="false" aria-label="这条优惠有用"><span aria-hidden="true">👍</span><span class="vb-n" data-n="up">–</span></button><button class="vb down" type="button" data-v="-1" aria-pressed="false" aria-label="这条优惠没用"><span aria-hidden="true">👎</span><span class="vb-n" data-n="down">–</span></button></div></div>
 </article>
-<section class="dp-sec"><h2>亮点</h2><p class="dp-lead">API key 免费；职位搜索每月 1,000 条、职位详情 10,000 次、公司 1,000 条、薪资均值与地图各 1,000 次、统计 100 次，超额只返回 429 不扣钱；只有「代投递」按 $0.20/次收费</p></section><section class="dp-sec"><h2>优惠内容</h2><p>Worklittle 官方文档的定价页写明：API key 免费，搜索、职位详情、公司、薪资均值、地图、市场统计这些读接口都免费，只按每月配额限流——个人工作区 GET /jobs 每月 1,000 条职位返回、/jobs/{id} 10,000 次请求、/companies 1,000 条、/jobs/salary-average 与 /jobs/map 各 1,000 次、/jobs/stats 100 次，超过配额返回 429 QUOTA_EXCEEDED，从不扣费，每月 1 日 00:00 UTC 重置。真正收费的是代投递 POST /v1/apply（每份 $0.20，Worklittle Pro 个人 key $0.05）与简历/求职信生成（各 $0.01，草稿也算）。请求频率 60 次/分钟，响应里带 meta.quota 方便自查。</p></section><section class="dp-sec"><h2>参与条件</h2><p>注册账号拿 API key（个人工作区），配额按 key 算；只有读接口免费，投递与文档按次收费；超额后要等每月 1 日 UTC 重置，不会自动转付费；同一搜索重复调用有缓存，缓存命中仍算一次配额。</p></section><section class="dp-sec is-elig"><h2>参与资格</h2><dl class="dp-elig"><div class="dp-elig-row"><dt>可用平台</dt><dd>网页端</dd></div></dl></section><section class="dp-sec"><h2>参与步骤</h2><ol class="dp-steps"><li>到 docs.worklittle.com 注册并在控制台创建个人 API key</li><li>调 GET https://api.worklittle.com/jobs?q=…&amp;location=… 搜职位，注意 limit 越大消耗配额越多</li><li>需要详情时调 /jobs/{id}，需要市场面调用 /jobs/stats（每月 100 次，省着用）</li><li>看响应里的 meta.quota 与 /usage 控制用量，别碰 POST /v1/apply（收费）</li></ol></section><section class="dp-sec is-risk"><h2>风险提示</h2><p>免费额度只有读接口，代投递 $0.20/次且一旦进入 awaiting_input 就计费；配额按条数算，一次 limit=50 的搜索等于 50 条；统计接口每月仅 100 次，容易一下用完；职位库以欧美岗位为主，中文岗位少。</p></section>
+<section class="dp-sec"><h2>亮点</h2><p class="dp-lead">API key 免费；职位搜索每月 1,000 条、职位详情 10,000 次、公司 1,000 条、薪资均值与地图各 1,000 次、统计 100 次，超额只返回 429 不扣钱；只有「代投递」按 $0.20/次收费</p></section><section class="dp-sec"><h2>优惠内容</h2><p>Worklittle 官方文档的定价页写明：API key 免费，搜索、职位详情、公司、薪资均值、地图、市场统计这些读接口都免费，只按每月配额限流——个人工作区 GET /jobs 每月 1,000 条职位返回、/jobs/{id} 10,000 次请求、/companies 1,000 条、/jobs/salary-average 与 /jobs/map 各 1,000 次、/jobs/stats 100 次，超过配额返回 429 QUOTA_EXCEEDED，从不扣费，每月 1 日 00:00 UTC 重置。真正收费的是代投递 POST /v1/apply（每份 $0.20，Worklittle Pro 个人 key $0.05）与简历/求职信生成（各 $0.01，草稿也算）。请求频率 60 次/分钟，响应里带 meta.quota 方便自查。</p></section><section class="dp-sec"><h2>参与条件</h2><ul class="dp-list"><li>注册账号拿 API key（个人工作区），配额按 key 算</li><li>只有读接口免费，投递与文档按次收费</li><li>超额后要等每月 1 日 UTC 重置，不会自动转付费</li><li>同一搜索重复调用有缓存，缓存命中仍算一次配额。</li></ul></section><section class="dp-sec is-elig"><h2>参与资格</h2><dl class="dp-elig"><div class="dp-elig-row"><dt>可用平台</dt><dd>网页端</dd></div></dl></section><section class="dp-sec"><h2>参与步骤</h2><ol class="dp-steps"><li>到 docs.worklittle.com 注册并在控制台创建个人 API key</li><li>调 GET https://api.worklittle.com/jobs?q=…&amp;location=… 搜职位，注意 limit 越大消耗配额越多</li><li>需要详情时调 /jobs/{id}，需要市场面调用 /jobs/stats（每月 100 次，省着用）</li><li>看响应里的 meta.quota 与 /usage 控制用量，别碰 POST /v1/apply（收费）</li></ol></section><section class="dp-sec is-risk"><h2>风险提示</h2><p>免费额度只有读接口，代投递 $0.20/次且一旦进入 awaiting_input 就计费；配额按条数算，一次 limit=50 的搜索等于 50 条；统计接口每月仅 100 次，容易一下用完；职位库以欧美岗位为主，中文岗位少。</p></section>
 <section class="dp-sec dp-meta-sec">
 <h2>来源与核验</h2>
 <p class="dp-meta"><span><i>来源</i>Worklittle 官方文档 Jobs API 定价页与 Rate limits 页</span><span><i>最后验证</i>2026-12-02</span><span><i>收录</i>2026-12-02</span></p>

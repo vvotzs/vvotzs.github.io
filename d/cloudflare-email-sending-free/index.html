@@ -35,7 +35,7 @@
 <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="stylesheet" href="/assets/css/style.min.css?v=961c2376">
-<link rel="stylesheet" href="/assets/css/detail.min.css?v=889ab245">
+<link rel="stylesheet" href="/assets/css/detail.min.css?v=1969d88a">
 <meta name="dh-votes-base" content="https://script.google.com/macros/s/AKfycbytBigdTS4LTwtRh6K_jiTPXHOf-6MvljhVuYFDZ9VLfUuTmzgNqNATK_oX2UELJzCJTg/exec">
 <meta name="dh-copy" content="已复制链接|请长按网址复制">
 <script src="/assets/js/copy.min.js?v=993add8c" defer></script>
@@ -182,8 +182,6 @@ width="30" height="30" decoding="async">
 <a href="/">首页</a>
 <span class="dp-sep" aria-hidden="true">/</span>
 <a href="/category/cloud/">全球 VPS · 云 · 域名</a>
-<span class="dp-sep" aria-hidden="true">/</span>
-<span class="dp-cur">Cloudflare Email Sending免费：Workers免费计划可向已验证地址发信（11/24起）</span>
 </nav>
 <article class="dp-card">
 <div class="dp-head">
@@ -205,7 +203,7 @@ width="30" height="30" decoding="async">
 <div class="dp-urlcopy"><span class="dp-urlcopy-k">官方活动链接</span><button class="url-link url-copy" type="button" data-copy="https://developers.cloudflare.com/email-service/platform/pricing/" aria-label="点按复制官方活动链接" title="点按复制官方活动链接"><span class="uc-text">https://developers.cloudflare.com/email-service/platform/pricing/<svg class="i uc-i" aria-hidden="true"><use href="#i-copy"/></svg></span></button></div>
 <div class="dp-vote"><div class="vote-bar" data-vote="cloudflare-email-sending-free"><button class="vb up" type="button" data-v="1" aria-pressed="false" aria-label="这条优惠有用"><span aria-hidden="true">👍</span><span class="vb-n" data-n="up">–</span></button><button class="vb down" type="button" data-v="-1" aria-pressed="false" aria-label="这条优惠没用"><span aria-hidden="true">👎</span><span class="vb-n" data-n="down">–</span></button></div></div>
 </article>
-<section class="dp-sec"><h2>亮点</h2><p class="dp-lead">Workers Free 计划也能用 Email Sending：接入发信域名后，用 Workers 绑定、REST API 或 SMTP 向账号内已验证的目的地址免费发信，不计月配额与每日上限；只有发往任意地址才需升级 Paid</p></section><section class="dp-sec"><h2>优惠内容</h2><p>Cloudflare Email Sending 自 2026-11-24 起在 Workers Free 计划开放：把发信域名接入 Email Service，就能用 Workers 绑定、REST API 或 SMTP 给账号内已验证的目的地址发信，做告警、报表、通知都不用付费、也不用绑卡。发往已验证地址在所有计划都免费，不计入每月配额与每日上限；要给未验证的任意地址发信才需升级 Workers Paid（每月含 3,000 封，超出 $0.35/千封）。</p></section><section class="dp-sec"><h2>参与条件</h2><p>免费计划只能发到账号内已验证的目的地址；to/cc/bcc 中任一地址未验证，整封邮件被拒（E_RECIPIENT_PLAN_RESTRICTED / 403 / 550 5.7.1）；发任意收件人需 Workers Paid。</p></section><section class="dp-sec"><h2>参与步骤</h2><ol class="dp-steps"><li>注册 Cloudflare 并把发信域名接入 Email Service</li><li>在目的地地址列表里验证自己的收件邮箱</li><li>用 Workers 绑定 env.EMAIL.send()、REST API 或 SMTP 发信</li><li>需要发给任意用户时升级 Workers Paid</li></ol></section><section class="dp-sec is-risk"><h2>风险提示</h2><p>只能发给自己账号验证过的地址，做面向用户的注册信/通知需升级付费；免费层无投递 SLA；Cloudflare 条款禁止滥发，违规封号；同一封邮件有一个未验证收件人就整封失败。</p></section>
+<section class="dp-sec"><h2>亮点</h2><p class="dp-lead">Workers Free 计划也能用 Email Sending：接入发信域名后，用 Workers 绑定、REST API 或 SMTP 向账号内已验证的目的地址免费发信，不计月配额与每日上限；只有发往任意地址才需升级 Paid</p></section><section class="dp-sec"><h2>优惠内容</h2><ul class="dp-list"><li>Cloudflare Email Sending 自 2026-11-24 起在 Workers Free 计划开放：把发信域名接入 Email Service，就能用 Workers 绑定、REST API 或 SMTP 给账号内已验证的目的地址发信，做告警、报表、通知都不用付费、也不用绑卡。发往已验证地址在所有计划都免费，不计入每月配额与每日上限</li><li>要给未验证的任意地址发信才需升级 Workers Paid（每月含 3,000 封，超出 <strong>$0.35</strong>/千封）。</li></ul></section><section class="dp-sec"><h2>参与条件</h2><ul class="dp-list"><li>免费计划只能发到账号内已验证的目的地址</li><li>to/cc/bcc 中任一地址未验证，整封邮件被拒（E_RECIPIENT_PLAN_RESTRICTED / 403 / 550 5.7.1）</li><li>发任意收件人需 Workers Paid。</li></ul></section><section class="dp-sec"><h2>参与步骤</h2><ol class="dp-steps"><li>注册 Cloudflare 并把发信域名接入 Email Service</li><li>在目的地地址列表里验证自己的收件邮箱</li><li>用 Workers 绑定 env.EMAIL.send()、REST API 或 SMTP 发信</li><li>需要发给任意用户时升级 Workers Paid</li></ol></section><section class="dp-sec is-risk"><h2>风险提示</h2><p>只能发给自己账号验证过的地址，做面向用户的注册信/通知需升级付费；免费层无投递 SLA；Cloudflare 条款禁止滥发，违规封号；同一封邮件有一个未验证收件人就整封失败。</p></section>
 <section class="dp-sec dp-meta-sec">
 <h2>来源与核验</h2>
 <p class="dp-meta"><span><i>来源</i>Cloudflare 官方 changelog + Email Service 定价页</span><span><i>最后验证</i>2026-11-27</span><span><i>收录</i>2026-11-27</span></p>
