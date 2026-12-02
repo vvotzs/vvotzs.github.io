@@ -35,7 +35,7 @@ assets/og-cover-en.png  # 英文 PNG 母版（不对外引用）
 data/deals.json         # 优惠条目（中文 12 项标准字段；抽奖 / 阶梯类另有 value_expected）
 data/deals_en.json      # 全部条目的英文翻译，按 id 对应 deals.json（title / highlight / regions / value / content / conditions / steps / risk / source）
 data/meta.json          # 统计与最后更新时间
-data/sources.json       # 信源分层调度表（P0/P1/P2 + 暂停源 + 关键词组），plan_round.py 读它、回写各源的抓取时间
+data/sources.json       # 信源分层调度表（P0/P1/P2 + 暂停源 + 关键词组），plan_round.py 读它、回写各源的抓取时间；**2026-12-02 起不进公开仓库**（已 gitignore，正本在私有库 deals-kb，线上 /data/sources.json 保持 404）
 data/votes_snapshot.json # 赞 / 踩票数快照（GAS 定时导出；build_site.py 只读一次填进卡片，缺文件按 0 票构建）
 scripts/common.py          # 共用常量与函数（北京时间、类别、状态、value_expected）
 scripts/i18n.py            # 界面文案的中英对照表、类别 / 门槛英文标签、英文日期格式

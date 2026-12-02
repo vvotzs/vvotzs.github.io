@@ -40,6 +40,8 @@
   · 回写 last_crawled_at / last_hit_at；P0 连续 14 天无产出降 P1、P1 30 天降 P2、P2 90 天暂停
 
 数据契约见 data/sources.json 的 _meta 字段；校验失败一律退出码 2。
+注意：2026-12-02 起 data/sources.json 不再进公开仓库（已写进 .gitignore），正本在私有库
+../deals-kb/data/sources.json；本机 data/sources.json 只是工作副本，缺失时会回退读私有库那份。
 """
 
 from __future__ import annotations
@@ -55,6 +57,8 @@ from zoneinfo import ZoneInfo
 
 ROOT = Path(__file__).resolve().parent.parent
 SOURCES_PATH = ROOT / "data" / "sources.json"
+# 私有库副本：公开库移除 data/sources.json 后，本地工作副本丢了就靠它（回写也落这里）
+PRIVATE_SOURCES_PATH = ROOT.parent / "deals-kb" / "data" / "sources.json"
 DEALS_PATH = ROOT / "data" / "deals.json"
 
 TZ = ZoneInfo("Asia/Shanghai")
@@ -1088,9 +1092,23 @@ def cmd_status(doc: dict, now: datetime) -> int:
 # main
 # --------------------------------------------------------------------------- #
 
+def resolve_sources_path(explicit: str | None) -> Path:
+    """--sources 优先；否则本地 data/sources.json；再否则回退私有库 deals-kb 那份。"""
+    if explicit:
+        return Path(explicit)
+    if SOURCES_PATH.exists():
+        return SOURCES_PATH
+    if PRIVATE_SOURCES_PATH.exists():
+        print(f"提示：{SOURCES_PATH} 不存在（已不进公开库），改用私有库 {PRIVATE_SOURCES_PATH}；"
+              "回写也会落在这个文件", file=sys.stderr)
+        return PRIVATE_SOURCES_PATH
+    return SOURCES_PATH
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description="羊毛情报局采集调度器")
-    ap.add_argument("--sources", default=str(SOURCES_PATH), help="sources.json 路径")
+    ap.add_argument("--sources", default=None,
+                    help="sources.json 路径（默认 data/sources.json；本地缺失时回退 ../deals-kb/data/sources.json）")
     ap.add_argument("--now", help="假装现在是这个时间（ISO 8601，默认取系统时间）")
     ap.add_argument("--dry-run", action="store_true", help="只出计划，不写文件（默认行为）")
     ap.add_argument("--json", action="store_true", help="输出机器可读 JSON")
@@ -1109,7 +1127,7 @@ def main(argv=None) -> int:
     now = parse_ts(args.now) if args.now else now_utc()
     if now is None:
         now = now_utc()
-    path = Path(args.sources)
+    path = resolve_sources_path(args.sources)
     try:
         doc = load_json(path)
     except FileNotFoundError:

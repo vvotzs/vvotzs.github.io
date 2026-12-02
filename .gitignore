@@ -20,3 +20,7 @@ measure/
 
 # 内部回测表（build_site.py 每次构建重写；只给本地 / 提交前对比用，不上线）
 reports/
+
+# 信源调度表：2026-12-02 起只留在私有库 deals-kb（本机工作副本供 plan_round.py 用）
+# 不要提交、不要 git add -f；线上 /data/sources.json 必须保持 404
+data/sources.json
