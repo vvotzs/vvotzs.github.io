@@ -203,14 +203,14 @@ CLS **0**、零横向溢出、展开 / 复制 / 赞踩 / 浮层全部正常；�
 `<use>` 的 `url(#id)` 会失效（跟页头精灵那张白脸同源）。所以渐变单独放一个 `position:absolute;width:0;height:0`
 的可见 `<svg class="vdefs">`（`vector_defs()`，每页一次），既不复重复也不占位、不影响 CLS。
 
-## 首屏导语在手机端的单行走马灯（2026-11-23）
+## 首屏导语：一行静态短句（2026-12-02）
 
-- HTML 里导语仍是完整一句真文本（`span.ht-main`，SEO 照抓）；轨道 `span.ht-track` 里再放一份 `aria-hidden="true"`
-  的副本 `.ht-copy`，两份等宽 + 两个 `2.6em` 的缝，所以 `translateX(-50%)` 结束时副本正好落在原文案原位，循环无缝。
-- 副本全局 `display:none`，只有 `@media (max-width:768px)` 且轨道带 `.is-long`（构建时按文案长度 >34 字判定，
-  中文页是、英文页的 25 字符不是）才显示并转动：`18s linear`（约 38px/s）、左边缘干净截断 + 右边缘 18px 渐隐、
-  开头先停 1.6s 再起步；`:hover` / `:active` 暂停，`prefers-reduced-motion: reduce` 退成一行静态省略号。
-- 手机端导语因此只占 1 行（15.3px，原两行 30.6px），桌面端排版与改动前完全一样。
+- 文案在 `scripts/i18n.py` 的 `hero_tag`：中文「全球优惠人工核验 · 每日更新」，英文「Verified global deals · updated daily」。
+- 构建时 `build_site.py` 只输出 `<p class="hero-tag">文案</p>` 一个真文本节点（SEO 照抓），不再有 `.ht-track` /
+  `.ht-copy` 副本与 `.is-long` / `.is-scroll` 标记；app.js 里的暂停点击与宽度测量也一并删除。
+- CSS 只保留「单行不折行 + 溢出省略号」：`white-space: nowrap; overflow: hidden; text-overflow: ellipsis`，
+  右侧 18px 渐隐遮罩去掉。手机（11.5px）/ 桌面（13px）与 TG 徽标、更新时间仍在同一行，手机 `.hm-long` 已隐藏。
+- 旧版是「手机端走马灯」（2026-11-23 上线、11-25 同步到桌面），2026-12-02 按用户反馈整段下线。
 
 ## 「直达」按钮指向哪
 

@@ -809,57 +809,9 @@ a.stats-pill:active{ transform: translateY(0); }
   min-width: 0;
   white-space: nowrap;
   overflow: hidden;
-  /* 右端 18px 渐隐：走马灯的文字从边上淡出，而不是被硬切一刀 */
-  -webkit-mask-image: linear-gradient(90deg, #000 0, #000 calc(100% - 18px), transparent 100%);
-  mask-image: linear-gradient(90deg, #000 0, #000 calc(100% - 18px), transparent 100%);
-}
-/* 导语走马灯（手机 / 平板 / 桌面同一套）：
-   轨道只占「主文本」的宽，副本 absolute 接在后面（2.6em 缝），不参与宽度计算；
-   动画把轨道向左推「一整个文本宽 + 2.6em」，副本恰好落到主文本原位，循环无缝。
-   这样宽屏放得下时轨道宽度就等于文本宽度，不会被副本撑宽。 */
-.hero-tag .ht-track{
-  position: relative;
-  display: inline-flex;
-  align-items: baseline;
-  white-space: nowrap;
-}
-.hero-tag .ht-copy{
-  position: absolute;
-  left: 100%;
-  top: 0;
-  margin-left: 2.6em;
-  display: none;
-}
-@keyframes heroTagScroll{
-  from{ transform: translateX(0); }
-  to{ transform: translateX(calc(-100% - 2.6em)); }
-}
-/* 手机：构建期就知道放不下（.is-long），首帧直接转，不等 JS。
-   18s 走完一屏：中文 60 来字约 35px/s，慢到能读。 */
-@media (max-width: 768px){
-  .hero-tag .ht-track.is-long{
-    animation: heroTagScroll 18s linear 1.6s infinite;
-    will-change: transform;
-  }
-  .hero-tag .ht-track.is-long .ht-copy{ display: inline; }
-}
-/* 平板 / 桌面：由 app.js 量过「真的放不下」才加 .is-scroll，
-   避免宽屏上文字明明放得下还白转一圈。22s 一屏，比手机略慢。 */
-.hero-tag .ht-track.is-scroll{
-  animation: heroTagScroll 22s linear 1.6s infinite;
-  will-change: transform;
-}
-.hero-tag .ht-track.is-scroll .ht-copy{ display: inline; }
-/* 悬停 / 按住 / 点一下（app.js 加 .is-paused，5 秒后自复位）暂停 */
-.hero-tag:hover .ht-track,
-.hero-tag:active .ht-track,
-.hero-tag.is-paused .ht-track{ animation-play-state: paused; }
-/* 动效减弱偏好：退成一行静态省略号，不滚动 */
-@media (prefers-reduced-motion: reduce){
-  .hero-tag .ht-track{ display: block; overflow: hidden; text-overflow: ellipsis; }
-  .hero-tag .ht-track.is-long,
-  .hero-tag .ht-track.is-scroll{ animation: none; }
-  .hero-tag .ht-copy{ display: none !important; }
+  /* 一行静态短句（2026-12-02 去掉走马灯）：真放不下才省略号截断，
+     不再滚动、副本、右侧渐隐遮罩。 */
+  text-overflow: ellipsis;
 }
 .hero-meta{
   /* 不再往右推：导语吃掉剩余宽度，TG 徽标 + 更新时间紧跟在它右端，三件东西排成紧凑一行 */
@@ -2805,12 +2757,12 @@ footer{
     gap: 2px 8px;   /* 导语与上面一行之间只留 2px，首屏不再多一层呼吸 */
     /* Sendwave 挂牌现在绝对定位在这一行右侧、不占文档流：右内距 39px（5 + 34）之外
        再让 12px（原 9px）：更新时间的右缘落到 337，与「站长亲测」小胶囊的左缘
-       347 之间留 10px，两者不会挤在一起，走马灯的文字也从这里淡出。 */
+       347 之间留 10px，两者不会挤在一起。 */
     padding: 0 12px 0 0;
     flex-wrap: nowrap;
   }
-  /* 首屏导语：手机端单行走马灯，只占一行（基础样式里已经是同一套，这里只改字号与配色）。
-     导语本身仍是完整文本；副本（aria-hidden）在 .is-long 时接着后面循环。 */
+  /* 首屏导语：手机端同样是单行静态短句，只占一行（基础样式里已经是同一套，这里只改字号与配色）。
+     真放不下时由基础样式的 text-overflow: ellipsis 收尾。 */
   .hero-tag{
     font-size: 11.5px;
     line-height: 1.33;

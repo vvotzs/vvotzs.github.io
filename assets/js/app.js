@@ -182,38 +182,6 @@
     return isFiltering() && !INDEX_READY && !INDEX_FAILED;
   }
 
-  /* 首屏导语走马灯：点一下暂停 5 秒（iOS Safari 对 <p> 的 :active 不可靠，光靠 CSS 停不住） */
-  var heroTag = $(".hero-tag");
-  if (heroTag) {
-    heroTag.addEventListener("click", function () {
-      var track = $(".ht-track", heroTag);
-      if (!track) return;
-      if (!track.classList.contains("is-long") && !track.classList.contains("is-scroll")) return;
-      heroTag.classList.add("is-paused");
-      clearTimeout(heroTag._pauseT);
-      heroTag._pauseT = setTimeout(function () { heroTag.classList.remove("is-paused"); }, 5000);
-    });
-  }
-
-  /* 导语走马灯的「真的放不下才转」：手机端由构建期的 .is-long 直接转（首帧不动），
-     平板 / 桌面靠这里量一次（文本宽 vs 可视宽），宽度变了（拖窗口 / 转屏）重量。 */
-  var heroTrack = heroTag ? $(".ht-track", heroTag) : null;
-  if (heroTrack) {
-    var heroFit = function () {
-      heroTrack.classList.toggle(
-        "is-scroll",
-        heroTag.scrollWidth > heroTag.clientWidth + 1
-      );
-    };
-    heroFit();
-    var heroFitT;
-    window.addEventListener("resize", function () {
-      clearTimeout(heroFitT);
-      heroFitT = setTimeout(heroFit, 120);
-    });
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(heroFit);
-  }
-
   /* 拼检索串：标题（未内联的来自索引，内联的取自卡片 h3）+ 其余检索词 + 分类词表。
      在 modules 建好后跑一次（内联卡片的 h3 那时已经在 DOM 里）。 */
   function buildSearch() {

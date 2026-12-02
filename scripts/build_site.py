@@ -1139,20 +1139,24 @@ def _bold_amounts(escaped: str) -> str:
 
 
 def _split_prose_bullets(text: str) -> list[str] | None:
-    """长段落按分号切成 2–6 条要点；太短的尾巴并回上一条，避免「至」这类 1–2 字条目。"""
+    """长段落按分号切成 2–6 条要点；太短的尾巴并回上一条，避免「至」这类 1–2 字条目。
+
+    合并用的分号跟随段落语言：英文页用半角 ";"，否则 EN 正文会出现全角标点（构建体检会拦）。
+    """
+    sep = "；" if re.search(r"[\u4e00-\u9fff]", text) else "; "
     parts = [p.strip(" 　") for p in re.split(r"[；;]", text) if p.strip(" 　")]
     if len(parts) < 2:
         return None
     merged: list[str] = []
     for part in parts:
         if merged and len(part) <= 6:
-            merged[-1] = merged[-1] + "；" + part
+            merged[-1] = merged[-1] + sep + part
         else:
             merged.append(part)
     if len(merged) < 2:
         return None
     if len(merged) > 6:
-        merged = merged[:5] + ["；".join(merged[5:])]
+        merged = merged[:5] + [sep.join(merged[5:])]
     return merged
 
 
@@ -5323,17 +5327,10 @@ def main() -> None:
         switch_href = "/" if is_en else "/en/"
         switch_hreflang = "zh-CN" if is_en else "en"
 
-        # 首屏导语：手机 / 平板 / 桌面统一「单行走马灯」——永不折行，放不下才转（2026-11-25 桌面端同步）。
-        # 完整文案仍是真实文本节点（SEO 照抓）；轨道里再放一份 aria-hidden 的副本接缝。
-        # 手机端由 .is-long 直接转（首帧不动）；平板 / 桌面由 app.js 量过真放不下才加 .is-scroll。
-        # 文案短（英文页 25 字符）时不加 is-long，不做动画。
+        # 首屏导语：一行静态短句（2026-12-02 去掉走马灯），放不下就省略号截断。
+        # 文案仍是真文本节点，SEO 照扣。
         hero_tag_text = ui("hero_tag")
-        hero_tag_cls = "ht-track is-long" if len(hero_tag_text) > 34 else "ht-track"
-        hero_tag_html = (
-            f'<p class="hero-tag"><span class="{hero_tag_cls}">'
-            f'<span class="ht-main">{e(hero_tag_text)}</span>'
-            f'<span class="ht-copy" aria-hidden="true" data-nosnippet>{e(hero_tag_text)}</span></span></p>'
-        )
+        hero_tag_html = f'<p class="hero-tag">{e(hero_tag_text)}</p>'
 
         head = f"""<!DOCTYPE html>
 <html lang="{'en' if is_en else 'zh-CN'}" data-lang="{'en' if is_en else 'zh'}" data-today="{today.isoformat()}" data-consent-required="{CONSENT_REQUIRED}">
