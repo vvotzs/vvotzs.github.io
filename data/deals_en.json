@@ -11425,8 +11425,8 @@
   "source": "Modal official pricing page"
  },
  "eu-org-free-domain": {
-  "title": "[Global] EU.org free domains: second-level names at no cost since 1996, human review",
-  "highlight": "Individuals and non-profits can register a free second-level domain under EU.org with no renewal fee; you need your own DNS servers and a human review takes a few days.",
+  "title": "[Global] EU.org free domain (moved to archive): free since 1996, approvals almost stopped after 2023",
+  "highlight": "Individuals and non-profits can register a subdomain under EU.org for nothing, with no renewal fee; but approvals have practically stopped since 2023 apart from occasional backlog clearing, and the wait now runs for months or years with no way to plan around it, so the entry is archived for reference only and no longer recommended as a free resource you can get now.",
   "regions": "[Global] Aimed at individuals and non-profits; non-European sites are welcome",
   "value": "Free domain",
   "content": "EU.org has run since 1996 to give individuals and non-profit organisations free subdomains when they cannot afford registration fees. Registration is free with no annual fee: choose an open subdomain (a second-level name under EU.org is recommended, since registering directly under .eu.org has more restrictions), configure your nameservers first, then create an account and submit a request. A human reviews it and it usually takes a few days. The policy accepts non-European sites and discourages small commercial sites, and bans spam, phishing, malware and SEO link farms. Rechecked on 2026-12-03: the application page is nominally still open, but the community reports that approvals practically stopped after 2023 apart from occasional backlog clearing, with waiting times measured in months or years and impossible to plan around, so this site has moved the entry from the live list into the archive as reference rather than recommending it as a free resource you can get now.",
