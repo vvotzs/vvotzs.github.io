@@ -30,7 +30,7 @@
   --ink: #29231F;
   --ink-2: #6E6259;
   --ink-3: #706255;
-  --ink-4: #8B7D6E;
+  --ink-4: #7A6C5E;   /* 2026-12-02 由 #8B7D6E 加深：11px 小字在暖米白底 / 白卡上对比度 4.65 / 5.01，过 WCAG AA */
   --amber: #F38020;
   --amber-deep: #C2590A;
   --terra: #F38020;
@@ -2233,7 +2233,8 @@ html.cf-open, html.cf-open body{ overflow: hidden; }
   to{ opacity: 1; transform: none; }
 }
 
-/* 固定高度 + 板内滚动：切 tab 时整块板的高度不变 */
+/* 固定高度 + 板内滚动：切 tab 时整块板的高度不变（过滤后整块板都没结果时由 app.js
+   加 .is-empty 放开高度，不然桌面端会留一块 304px 的空白） */
 .hot-panel-body{
   height: 304px;
   overflow-y: auto;
@@ -2242,6 +2243,7 @@ html.cf-open, html.cf-open body{ overflow: hidden; }
   scrollbar-width: thin;
   scrollbar-color: rgba(28,25,23,.18) transparent;
 }
+html.js .hot-panel-body.is-empty{ height: auto; overflow: visible; padding-bottom: 0; }
 .hot-panel-body::-webkit-scrollbar{ width: 6px; }
 .hot-panel-body::-webkit-scrollbar-thumb{ background: rgba(28,25,23,.16); border-radius: 3px; }
 .hot-panel-body::-webkit-scrollbar-track{ background: transparent; }
@@ -2252,6 +2254,9 @@ html.cf-open, html.cf-open body{ overflow: hidden; }
    四个聚合分区的头部高度因此完全一致，桌面右侧板 10 条也仍然整行塞满。 */
 .module.hot-strip .module-empty{ margin-top: 8px; }
 .module.hot-strip{ padding: 8px 0 4px; }
+/* 过滤后一块都不剩的热榜板（app.js 按次打 .is-empty）：手机端平时给 4 块留的等高
+   min-height 在空态会变成一大块空白，这里只在这一类状态下收起；退出过滤即恢复。 */
+html.js .module.hot-strip.is-empty{ min-height: 0; padding-top: 0; padding-bottom: 0; }
 .module.hot-strip .more{ display: none; }
 .module.hot-strip .track{
   display: grid;
@@ -3866,14 +3871,15 @@ display:block 会盖掉 hidden 属性，所以下面这条 [hidden] 必须留着
   font-size: 11.5px; font-weight: 600; letter-spacing: .01em;
 }
 .dp-elig dd{ margin: 0; color: var(--ink); font-weight: 550; overflow-wrap: anywhere; }
-/* 可用平台（只 bank / esim）：iOS / Android / Web 三枚 14px 内联徽标 + 文案，
-   彼此 6px 挨着排、图标与字 3px，不撑行高（徽标整体 16px，仍矮于所在行的 line-height）。 */
+/* 可用平台（任何分类的详情页）：图标 + 文案的 14px 内联小徽标，
+   彼此 6px 挨着排、图标与字 3px，不撑行高（徽标整体 16px，仍矮于所在行的 line-height）。
+   桌面端（macOS / Windows / Linux / 桌面端）带短词，横向排不下就换行，不撑破右边界。 */
 .dp-plats{ display: flex; flex-wrap: wrap; align-items: center; gap: 6px; row-gap: 4px; padding: 1px 0; }
 .dp-plat{
   display: inline-flex; align-items: center; gap: 3px;
-  padding: 1px 6px 1px 5px; border-radius: 6px;
+  max-width: 100%; padding: 1px 6px 1px 5px; border-radius: 6px;
   background: #F6F1E8;
-  line-height: 1.15;
+  line-height: 1.15; white-space: nowrap;
 }
 .dp-plat-i{ width: 14px; height: 14px; flex: none; }
 /* iOS / Android 只出图标：左右留白收紧成 24×16 的小方块，与网页端那枚等高齐平。 */
@@ -4197,6 +4203,9 @@ display:block 会盖掉 hidden 属性，所以下面这条 [hidden] 必须留着
 .cat-latest{ margin-top: 14px; }
 .cat-latest h2{ margin: 0 0 4px; font-size: 13px; font-weight: 700; color: var(--ink); }
 .cat-latest-list{ list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+/* 列表项要能收缩：标题是 nowrap + ellipsis，li 若留 min-width:auto，
+   整行会被推得比视口还宽，右侧日期被 body 的 overflow:clip 直接裁掉（12-02 修）。 */
+.cat-latest-list li{ min-width: 0; }
 .cat-latest-list a{
   display: flex; align-items: center; gap: 8px; padding: 8px 11px; border-radius: 11px;
   border: 1px solid var(--line); background: #FFFFFF; box-shadow: var(--shadow-1);

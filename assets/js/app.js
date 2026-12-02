@@ -308,6 +308,7 @@
       per: parseInt(sec.dataset.per, 10) || PAGE_SIZE,
       perLg: parseInt(sec.dataset.perLg, 10) || PAGE_SIZE_LG,
       items: $$(sec.dataset.kind === "jump" ? ".jump" : ".card", sec),
+      seeAll: $$(".see-all", sec),
       total: 0
     };
   });
@@ -580,6 +581,21 @@
     if (m.track || m.bar) showPage(m, 0);
   }
 
+  /* 把已经排过的分区退回「未排」：清空旧轨道与翻页条。
+     过滤 / 重排时，1.5 屏以下的分区本轮不立刻重画（避免一次重排 7 条轨道卡死主线程），
+     但上一轮的卡片和「< 1 / 4 >」不能留在页面上：0 匹配时会顶着空态提示继续显示旧卡
+     （2026-12-02 Yvn 复现：先滚到底触发全部分区分页，再回顶部搜 firsty）。 */
+  function resetModule(m) {
+    m.paged = false;
+    m._idx = 0;
+    if (m.track) {
+      m.track.textContent = "";
+      m.track.style.display = "none";
+    }
+    if (m.bar) m.bar.style.display = "none";
+    if (m.more) m.more.hidden = true;
+  }
+
   /* 还没排出来的分区：滚到视口前 400px（差半屏）就先排好，用户永远看不到「还没分页」
      的中间态。没有 IntersectionObserver 的老浏览器退回一次排完，行为同以前。 */
   var pagerIO = null;
@@ -609,6 +625,28 @@
     var m = sec && sec.__mod;
     if (m && !m.paged) paintModule(m);
     return m;
+  }
+
+  /* 桌面端板内高度锁死（.hot-panel-body 304px）：过滤后当前这块板一条都不剩时放开高度，
+     不然会留一块 304px 的空白。tab 切换（applyBoard）与重算（render）都要重新判一次。 */
+  var HOT_BODIES = [];
+  modules.forEach(function (m) {
+    var body = m.el.parentElement;
+    if (body && body.classList && body.classList.contains("hot-panel-body")
+        && HOT_BODIES.indexOf(body) < 0) {
+      HOT_BODIES.push(body);
+    }
+  });
+  function syncHotBodies() {
+    var deep = isFiltering();
+    HOT_BODIES.forEach(function (body) {
+      var any = $$("section.module", body).some(function (sec) {
+        var mm = sec.__mod;
+        if (!mm || sec.hidden) return false;
+        return mm._visible ? mm._visible.length > 0 : mm.items.length > 0;
+      });
+      body.classList.toggle("is-empty", deep && !any);
+    });
   }
 
   function render() {
@@ -655,20 +693,43 @@
       (TABCOUNT[m.anchor] || []).forEach(function (el) {
         el.textContent = visible.length;
       });
-      if (m.empty) m.empty.style.display = visible.length ? "none" : "block";
+      if (m.empty) {
+        /* 过滤态下的热榜板（最新收录 / 高价值榜 / 即将截止 / 抽奖）不写空态文案：
+           tab 上的计数已经是 0，再摆一句「该分类暂无符合条件的优惠」只显啰嗦（
+           热榜板本来也不是「分类」）。分类区照旧显示空态提示。 */
+        m.empty.style.display = (!visible.length && !(deep && m.isJump)) ? "block" : "none";
+      }
+      /* 过滤后一块都不剩的热榜板收起高度（手机端平时为 4 块等高留的 min-height），
+         否则会出现一块 200px 高的空白；退出过滤态立即恢复。 */
+      m.el.classList.toggle("is-empty", deep && !visible.length);
+      /* 过滤态下「还有 N 条没展开 · 查看全部 M 条」是上一轮全库的计数，跟当前结果对不上，
+         先收起来；清除筛选（deep 变回 false）时按原样恢复。 */
+      m.seeAll.forEach(function (el) {
+        el.style.display = deep ? "none" : "";
+      });
     });
 
     RESULT_ELS.forEach(function (el) { el.textContent = matchedTotal; });
 
+    /* 桌面端的板内高度锁在 .hot-panel-body（304px）：过滤后左右两块板都没有可见条目时，
+       这一块 304px 的空白要一起收起来（手机端高度本来就跟内容，不受影响）。 */
+    syncHotBodies();
+
     /* 第二遍：一次量完所有分区的顶边（只有一次布局），再把一屏半以内的分区排出来；
-       其余打上 is-unpaged（翻页条先藏、位置留住），滚到 400px 内由 IO 排。 */
+       其余打上 is-unpaged（翻页条先藏、位置留住），滚到 400px 内由 IO 排。
+       已经排过的分区如果本轮落在远处，必须先把旧轨道 / 翻页条撤掉（resetModule）：
+       否则过滤后 0 匹配的分区会同时显示空态提示和上一轮残留的卡片。 */
     var limit = (window.innerHeight || 800) * 1.5;
     var tops = modules.map(function (m) {
       return m.el.getBoundingClientRect().top;
     });
     modules.forEach(function (m, i) {
-      if (tops[i] < limit) paintModule(m);
-      else if (!m.paged) m.el.classList.add("is-unpaged");
+      if (tops[i] < limit) {
+        paintModule(m);
+      } else {
+        if (m.paged) resetModule(m);
+        m.el.classList.add("is-unpaged");
+      }
     });
     watchUnpaged();
 
@@ -790,6 +851,7 @@
        页面就不会在 applyBoard 执行时整块上跳。桌面端两块板本来就这样，不受影响。 */
     document.documentElement.classList.add("board-ready");
 
+    syncHotBodies();
     syncNav();
   }
 

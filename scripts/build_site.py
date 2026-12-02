@@ -95,7 +95,7 @@ from i18n import (  # noqa: E402
     upair,
 )
 from check_schema import check_jsonld, expected_howto  # noqa: E402
-from eligibility import eligibility_entries, geo_ld  # noqa: E402
+from eligibility import eligibility_entries, geo_ld, unknown_platforms  # noqa: E402
 
 # 英文版页面：/en/index.html（纯英文 DOM），中文首页 /index.html（纯中文 DOM）。
 # 两页各自独立，语言切换直接跳转；老外链 /?lang=en 由 <head> 里的极短脚本转到 /en/。
@@ -344,7 +344,9 @@ _SYMBOLS: dict[str, tuple[int, str, float]] = {
 # 首页与分类页的全量 sprite 不带它们（首页 gzip 一字节不涨）。
 _DP_SYMBOLS: dict[str, tuple[int, str, float]] = {
     # 可用平台：iOS 咬一口的苹果 / Android 小机器人 / Web 浏览器窗口（详情页资格行 14px 内联，
-    # 零额外请求；fills 直接写死品牌色，strokes 也写死，跟旁边小字一起读得清）
+    # 零额外请求；fills 直接写死品牌色，strokes 也写死，跟旁边小字一起读得清）。
+    # 2026-12-02 补齐桌面端：macOS（苹果标） / Windows（四格旗） / Linux（终端窗口） /
+    # 桌面端（显示器）。macOS 与 iOS 图形同源但仍是两枚 symbol，macOS 旁边带文字不会混淆。
     "plat-ios": (24, '<path d="M16.15 12.55c-.02-2.06 1.68-3.05 1.76-3.1-.96-1.4-2.45-1.6-2.98-1.62-1.27-.13-2.48.75-3.12.75-.64 0-1.64-.73-2.7-.71-1.39.02-2.67.81-3.38 2.05-1.44 2.5-.37 6.2 1.04 8.23.69.99 1.51 2.1 2.58 2.06 1.03-.04 1.42-.67 2.67-.67s1.6.67 2.7.65c1.11-.02 1.82-1.01 2.5-2 .79-1.14 1.11-2.24 1.13-2.3-.02-.01-2.17-.83-2.2-3.34Z" fill="#27272A" stroke="none"/>'
                      '<path d="M14.15 6.1c.55-.68.93-1.62.83-2.56-.8.03-1.77.53-2.35 1.2-.51.59-.96 1.55-.84 2.46.9.07 1.81-.45 2.36-1.1Z" fill="#27272A" stroke="none"/>', 0),
     "plat-android": (24, '<path d="M3 18.3a9 9 0 0 1 18 0Z" fill="#34A853" stroke="none"/>'
@@ -355,6 +357,17 @@ _DP_SYMBOLS: dict[str, tuple[int, str, float]] = {
                      '<path d="M3 9.2h18" stroke="#3B7DD8"/>'
                      '<circle cx="6" cy="6.85" r="1.3" fill="#3B7DD8" stroke="none"/>'
                      '<circle cx="9.3" cy="6.85" r="1.3" fill="#3B7DD8" stroke="none"/>', 1.9),
+    "plat-macos": (24, '<path d="M16.15 12.55c-.02-2.06 1.68-3.05 1.76-3.1-.96-1.4-2.45-1.6-2.98-1.62-1.27-.13-2.48.75-3.12.75-.64 0-1.64-.73-2.7-.71-1.39.02-2.67.81-3.38 2.05-1.44 2.5-.37 6.2 1.04 8.23.69.99 1.51 2.1 2.58 2.06 1.03-.04 1.42-.67 2.67-.67s1.6.67 2.7.65c1.11-.02 1.82-1.01 2.5-2 .79-1.14 1.11-2.24 1.13-2.3-.02-.01-2.17-.83-2.2-3.34Z" fill="#27272A" stroke="none"/>'
+                       '<path d="M14.15 6.1c.55-.68.93-1.62.83-2.56-.8.03-1.77.53-2.35 1.2-.51.59-.96 1.55-.84 2.46.9.07 1.81-.45 2.36-1.1Z" fill="#27272A" stroke="none"/>', 0),
+    "plat-windows": (24, '<path d="M3.1 5.7 10.9 4.6v6.7H3.1Z" fill="#0F7BD4" stroke="none"/>'
+                         '<path d="M12 4.5 20.9 3.3v8H12Z" fill="#0F7BD4" stroke="none"/>'
+                         '<path d="M3.1 12.7h7.8v6.7L3.1 18.3Z" fill="#0F7BD4" stroke="none"/>'
+                         '<path d="M12 12.7h8.9v8L12 19.5Z" fill="#0F7BD4" stroke="none"/>', 0),
+    "plat-linux": (24, '<rect x="2.9" y="4.6" width="18.2" height="14.8" rx="3" stroke="#B45309"/>'
+                       '<path d="m7.1 9.7 3.1 2.6-3.1 2.6" stroke="#B45309"/>'
+                       '<path d="M12.6 15.1h4.2" stroke="#B45309"/>', 1.9),
+    "plat-desktop": (24, '<rect x="2.8" y="4.1" width="18.4" height="12.3" rx="2.6" stroke="#5B524B"/>'
+                         '<path d="M9.3 20.1h5.4M12 16.4v3.7" stroke="#5B524B"/>', 1.9),
 }
 
 # 投稿：纯原生 <dialog> 弹窗 → fetch 直接 POST 到 Google Apps Script Web App，
@@ -416,15 +429,16 @@ def icon3d(key: str, cls: str = "") -> str:
 
 # iOS 苹果 / Android 小机器人的图形本身够认，徽标只留图标：可见文字去掉，
 # 悬停靠 <title> 出「iOS」「Android」小提示，读屏靠 role="img" + aria-label。
-# 网页端（浏览器窗口图标）仍配「网页端 / Web」文字，图标不如前两个有共识。
+# 其余平台（网页端 / macOS / Windows / Linux / 桌面端）都出「图标 + 短文字」：
+# 桌面的几种图形共识不如前两个，光看图容易认错，短词反而更省心。
 _PLAT_ICON_ONLY = {"ios": "iOS", "android": "Android"}
 
 
 def plat_badges(items: list[tuple[str, str]]) -> str:
-    """可用平台：紧挨成一排的小徽标（只给 bank / esim 详情页的资格行）。
+    """可用平台：紧挨成一排的小徽标（任何分类的详情页资格行都可用）。
 
     图标走同一份 sprite 的 #i-plat-*，14×14、currentColor 以外的颜色写在 symbol 里。
-    iOS / Android 只出图标（title 提示 + aria-label），网页端仍出图标 + 文字。
+    iOS / Android 只出图标（title 提示 + aria-label），其余平台出图标 + 短文字。
     """
     parts = []
     for key, text in items:
@@ -2381,8 +2395,10 @@ def render_deal_page(deal: dict, en: dict, lang: str, today, en_map: dict, relat
     elig_entries = eligibility_entries(deal, is_en)
     # 平台徽标只在该页真的用到时才塞进 sprite，其余详情页一张不增
     dp_icon_keys = ("external", "archive", "chevron", "verified-shield", "hourglass", "copy", cat_icon)
-    if any(badges for _, _, badges in elig_entries):
-        dp_icon_keys += ("plat-ios", "plat-android", "plat-web")
+    used_plats = tuple(dict.fromkeys(
+        "plat-" + key for _, _, badges in elig_entries if badges for key, _ in badges
+    ))
+    dp_icon_keys += used_plats
     if elig_entries:
         rows_html = []
         for label, value, badges in elig_entries:
@@ -3470,7 +3486,7 @@ def load_votes_snapshot() -> None:
     try:
         snap = json.loads(path.read_text(encoding="utf-8"))
         if int(snap.get("schema", 0)) != 1:
-            print(f"  ! votes_snapshot schema 不是 1，按 0 票构建", file=sys.stderr)
+            print("  ! votes_snapshot schema 不是 1，按 0 票构建", file=sys.stderr)
             return
         items = snap.get("items") or {}
         for deal_id, pair in items.items():
@@ -4745,6 +4761,13 @@ def validate(deals: list[dict], en_map: dict) -> None:
             errors.append(f"{tag}: category 不在枚举内（{deal.get('category')}）")
         if deal.get("cost") not in COST_CLASS:
             errors.append(f"{tag}: cost 不在枚举内（{deal.get('cost')}）")
+        plats = deal.get("platform_requirement")
+        if plats is not None and not isinstance(plats, list):
+            errors.append(f"{tag}: platform_requirement 必须是数组（{plats!r}）")
+        elif unknown := unknown_platforms(plats):
+            errors.append(
+                f"{tag}: platform_requirement 含未定义平台 {unknown}（见 scripts/eligibility.py 的 PLATFORMS）"
+            )
     for key in en_map:
         if key not in seen:
             errors.append(f"deals_en: 多出未对应的 id {key}")

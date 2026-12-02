@@ -22,9 +22,11 @@ label_eligibility.py 逐条标定；这里只放“口径本身”，让标定�
     local_resident  需当地居民 / 居留许可 / 税务居民
     citizen_only    仅限本国公民
 
-  platform_requirement   可用的平台，数组，元素只能是 ios / android / web 的自由组合
+  platform_requirement   可用的平台，数组，元素取自 PLATFORMS（ios / android / web /
+                         macos / windows / linux / desktop）的自由组合。
                          默认 ["android","ios","web"]（不限平台，页面不显示）；
-                         只能用 App 的写成 ["android","ios"]，只发 iOS 的写 ["ios"]。
+                         只能用 App 的写成 ["android","ios"]，只发 iOS 的写 ["ios"]，
+                         桌面软件写 ["windows","macos"]，跨端桌面客户端写 ["desktop"]。
                          设备 / 系统版本等更细的限制写进 conditions、risk，不放这里。
 
   phone_requirement      手机号门槛
@@ -61,10 +63,11 @@ FIELDS = (
     "geo_restriction",
 )
 
-PLATFORMS = ("ios", "android", "web")
+# 全部平台代号，顺序就是详情页「可用平台」那一行的渲染顺序：先手机、再网页、再桌面。
+# 2026-12-02 起不再只限 bank / esim：任何分类只要数据里写了非默认平台，都渲染图标 + 文字
+# （Yvn 反馈：ai / software / cloud / crypto 的条目只出文字、没有徽标）。
+PLATFORMS = ("ios", "android", "web", "macos", "windows", "linux", "desktop")
 ALL_PLATFORMS = ["android", "ios", "web"]
-# 平台徽标只出现在「要开银行卡的 App」与 eSIM 这两类详情页（Jun 2026-11-21 的口径）
-PLATFORM_CATEGORIES = ("bank", "esim")
 
 DEFAULTS: dict[str, object] = {
     "identity_requirement": "email",
@@ -113,7 +116,16 @@ PLATFORM_LABELS = {
     "ios": ("iOS App", "iOS app"),
     "android": ("Android App", "Android app"),
     "web": ("网页端", "Web"),
+    "macos": ("macOS", "macOS"),
+    "windows": ("Windows", "Windows"),
+    "linux": ("Linux", "Linux"),
+    "desktop": ("桌面端", "Desktop"),
 }
+# 数据里出现、但枚举里还没有的平台代号 → 构建时告警（别让它被静默吞掉）
+def unknown_platforms(platforms: object) -> list[str]:
+    if not isinstance(platforms, list):
+        return []
+    return [str(p) for p in platforms if p not in PLATFORM_LABELS]
 
 # 国家 / 地区代号 → 中英名（只为数据里实际用到、以及常见邻国准备）
 REGION_NAMES = {
@@ -225,8 +237,10 @@ def geo_text(geo: list[str], is_en: bool) -> str:
 
 
 def platform_items(platforms: list[str], is_en: bool) -> list[tuple[str, str]]:
-    """按 ios / android / web 固定顺序给出 [(枚举值, 文案)]，供详情页渲染「图标 + 文字」小徽标。"""
-    return [(p, PLATFORM_LABELS[p][1 if is_en else 0]) for p in PLATFORMS if p in platforms]
+    """按 PLATFORMS 的固定顺序给出 [(枚举值, 文案)]，供详情页渲染「图标 + 文字」小徽标。"""
+    known = set(PLATFORM_LABELS)
+    return [(p, PLATFORM_LABELS[p][1 if is_en else 0]) for p in PLATFORMS
+            if p in platforms and p in known]
 
 
 def platform_text(platforms: list[str], is_en: bool) -> str:
@@ -256,12 +270,13 @@ def eligibility_entries(
 
     platforms = deal.get("platform_requirement")
     if platforms and sorted(platforms) != sorted(ALL_PLATFORMS):
-        # 平台徽标只给「要开银行卡的 App」与 eSIM 这两类；其余分类即便数据里写了
-        # platform_requirement 也只出文字，不给装饰性图标。
-        icons = platform_items(platforms, is_en) if deal.get("category") in PLATFORM_CATEGORIES else None
-        rows.append(
-            ("可用平台" if not is_en else "Platform", platform_text(platforms, is_en), icons)
-        )
+        # 任何分类都出图标 + 文字（2026-12-02 起）；数据里认不出的代号先跳过，
+        # 构建时由 unknown_platforms() 统一告警，页面不会留一行空值。
+        icons = platform_items(platforms, is_en)
+        if icons:
+            rows.append(
+                ("可用平台" if not is_en else "Platform", platform_text(platforms, is_en), icons)
+            )
 
     phone = deal.get("phone_requirement") or DEFAULTS["phone_requirement"]
     if phone != DEFAULTS["phone_requirement"]:
