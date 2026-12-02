@@ -1106,6 +1106,57 @@ def al(zh: str, en: str) -> str:
     return f'aria-label="{e(en if CUR_LANG == "en" else zh)}"'
 
 
+_SRC_CUE = r"实读|复核|重核|实测|核对|复测|重测|重刷|结账实测|倒计时|Last Updated|rechecked|recheck|verified|checked"
+_SRC_DATE_AUDIT = re.compile(r"\s*20\d{2}[-/年][\d\-/.]*\s*[^，,。;；｜|]{0,10}?(?:" + _SRC_CUE + r")", re.I)
+_SRC_SPLIT_CUE = re.compile(r"(?:" + _SRC_CUE + r")", re.I)
+
+
+def _strip_parens(text: str) -> str:
+    """去掉所有成对括号里的内容（中文（）与英文 ()，支持嵌套）。"""
+    out: list[str] = []
+    depth = 0
+    for ch in text:
+        if ch in "（(":
+            depth += 1
+            continue
+        if ch in "）)":
+            if depth > 0:
+                depth -= 1
+            continue
+        if depth == 0:
+            out.append(ch)
+    return "".join(out)
+
+
+def clean_source_label(src: object, max_seg: int = 2, max_len: int = 72) -> str:
+    """把「来源」压成只写来源名的一句话（Zov 2026-12-02 #30173/#30176：来源就是来源）。
+
+    deals.json 里的 source 是审计记录，带（2026-… 实读：…）这类括号长注与
+    「；2026-… 复核…」尾巴。渲染时只取前 2 个来源名：剥括号、在一句里的
+    实读/复核/verified 处截断、按 + / ； / ｜ 分段，最长 72 字符。
+    原始数据不删，只影响输出。
+    """
+    if src is None:
+        return ""
+    text = str(src).strip()
+    if not text:
+        return ""
+    text = _strip_parens(text)
+    text = re.split(r"[｜|]", text)[0]
+    text = _SRC_DATE_AUDIT.split(text)[0]
+    parts: list[str] = []
+    for chunk in re.split(r"\s*[＋+；;]\s*", text):
+        chunk = _SRC_SPLIT_CUE.split(chunk)[0].strip(" ·，,、:：+＋")
+        if chunk:
+            parts.append(chunk)
+        if len(parts) >= max_seg:
+            break
+    out = " + ".join(parts)
+    if len(out) > max_len:
+        out = out[:max_len].rstrip(" +·、,，;；:：") + "…"
+    return out or "官方页面"
+
+
 def tt(zh: str, en: str) -> str:
     """原生 title 提示：纯图形徽标（没有可见文字）鼠标悬停时用同一句文案补一句说明。"""
     return f'title="{e(en if CUR_LANG == "en" else zh)}"'
@@ -1584,11 +1635,12 @@ def value_tokens(text: str, lang: str = "zh") -> str:
             merged.append(b)
     out = []
     for b in merged:
-        # 中文块内的空格全部焊成不换行空格：中文本来就能在字间断行，
-        # 不焊住会把「Go Plus 实付」和后面的金额拆到两行；
-        # 英文不焊，保留词间空格正常折行，不会把一长串英文啃成一整块。
+        # 中文块只焊「币种代码 + 金额」这种短搭配（AUD 10 / USD 5），其余空格
+        # 一律保留：全焊成 \u00a0 会把「+Adobe 100份3个月Firefly Pro Plus」
+        # 变成一整块不可折行的长 token，气泡只能在中途硬断（Firefly Pr / o Plus），
+        # 还会留出半空行（Zov 2026-12-02 #30217）。
         if lang == "zh":
-            b = b.replace(" ", "\u00a0")
+            b = re.sub(r"([A-Z]{2,4}) (?=\d)", "\\1\u00a0", b)
         out.append(f'<span class="dval-t">{e(b)}</span>')
     return "".join(out)
 
@@ -1923,7 +1975,7 @@ def card(deal: dict, en: dict, today) -> str:
              {al(*upair('dp_permalink_aria', t=title_text))}>{ui("dp_permalink")} \u2197</a>
           <div class="vote-row">{vote_bar(deal_id)}</div>
         </div>
-        <span>{bi(e(f"{U['f_source'][0]} · {deal['source']}"), e(f"{U['f_source'][1]} · {en.get('source') or deal['source']}"))}</span>
+        <span>{bi(e(f"{U['f_source'][0]} · {clean_source_label(deal['source'])}"), e(f"{U['f_source'][1]} · {clean_source_label(en.get('source') or deal['source'])}"))}</span>
         <span>{bi(e(f"{U['f_last_verified'][0]} · {deal['last_verified']}"), e(f"{U['f_last_verified'][1]} · {deal['last_verified']}"))}</span>
         <span>{bi(e(f"{U['f_added'][0]} · {added_day(deal, today)}"), e(f"{U['f_added'][1]} · {added_day(deal, today)}"))}</span>
       </div>
@@ -2292,7 +2344,7 @@ def render_deal_page(deal: dict, en: dict, lang: str, today, en_map: dict, relat
 
     # 来源 / 核验 / 收录：SEO 与“这条到底谁说的”都要的细节
     meta_bits = [
-        f'<span><i>{ui("f_source")}</i>{e(source)}</span>',
+        f'<span><i>{ui("f_source")}</i>{e(clean_source_label(source))}</span>',
         f'<span><i>{ui("f_last_verified")}</i>{e(deal.get("last_verified") or ui("unverified"))}</span>',
         f'<span><i>{ui("f_added")}</i>{e(added_day(deal, today))}</span>',
     ]
@@ -5677,7 +5729,7 @@ def render_404_page(today) -> str:
 <link rel="stylesheet" href="/assets/css/detail.min.css?v={asset_ver('assets/css/detail.min.css')}">
 {consent_css_link()}
 </head>
-<body class="dp">
+<body class="dp nf-page">
 
 {sprite_svg(("chevron",))}
 
@@ -5701,6 +5753,7 @@ def render_404_page(today) -> str:
 <main id="top">
   <div class="shell dp-wrap nf-wrap">
     <article class="dp-card nf-card">
+      <img src="/assets/404-torn-ticket.webp" alt="" class="nf-emblem" width="400" height="243" decoding="async">
       <span class="nf-code" aria-hidden="true">404 · NOT FOUND</span>
       <h1 class="nf-h1">这个页面被薅走了</h1>
       <p class="nf-lead">链接可能已经过期、改名，或者那条活动已经下架归档。下面几条路都能回到在架的情报。</p>
@@ -5709,7 +5762,7 @@ def render_404_page(today) -> str:
         <li><a class="nf-link nf-primary" href="/">{e("回到首页")}</a></li>
         <li><a class="nf-link" href="/#search">{e("站内搜索")}</a></li>
         <li><a class="nf-link" href="/en/" hreflang="en" lang="en">English</a></li>
-        <li><a class="nf-link" href="/archive/">{ui("mod_archive")}</a></li>
+        <li><a class="nf-link" href="/archive/">{e("怀旧小屋")}</a></li>
       </ul>
       <div class="nf-cats">
         <h2>按分类逛</h2>

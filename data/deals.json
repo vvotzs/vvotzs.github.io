@@ -471,6 +471,45 @@
   "utility": 0
  },
  {
+  "id": "citi-strata-elite-75k-rakuten-300",
+  "dedup_key": "citi|bank|us|strata-elite-75k-rakuten-300",
+  "title": "[美区]Citi Strata Elite：75,000 ThankYou点+$300 Rakuten（刷$6,000/3个月，$595年费）",
+  "brand": "Citi",
+  "domain": "citi.com",
+  "category": "bank",
+  "value": "75,000 点 + 最高 $300",
+  "value_num": 1050,
+  "cost": "需要交易量",
+  "highlight": "开卡 3 个月内刷 $6,000 得 75,000 ThankYou 点（官方称价值近 $1,500）；经 Rakuten 申请另得最高 $300 现金/Bilt 点（按账户不同，有人只看到 $220/$225），$595 年费",
+  "regions": "[美区] 美国地址 + SSN/ITIN",
+  "content": "Citi 官方产品页写明：Citi Strata Elite 开卡礼为 3 个月内消费 $6,000 得 75,000 ThankYou 奖励点，年费 $595，官方口径「解锁近 $1,500 价值」。消费回报：Citi Travel 订酒店/租车/景点 12 点/$1、机票 6 点/$1，餐厅周五周六晚 6 点/$1、其余时段 3 点/$1，其他 1.5 点/$1；另有每个日历年 $300 酒店权益（2 晚以上）、$200 Splurge、$200 Blacklane、4 次 Admirals Club、每 4 年 $120 Global Entry/TSA。Rakuten 2026-12-01 起对新申请给出最高 $300 现金或 Bilt 点返现（此前 $250），与 Citi 开卡礼可叠加，但金额按账号不同、MR 模式账号看不到。",
+  "conditions": "仅美国、18+、SSN/ITIN；3 个月内消费满 $6,000；$595 年费（Citigold/Private Client 关系客户减 $145，Private Client 首年全免）；Rakuten 加码须从 Rakuten 链接进入申请、账号收现金或 Bilt 点（Amex MR 模式不显示），且账户保持至少 3 个月；部分人无资格（受 Citi 开卡/关户历史限制）。",
+  "steps": [
+   "先登录 Rakuten 确认 Citi Strata Elite 的返现额（截图留证），确保账号不是 MR 模式",
+   "从 Rakuten 的 Citi 链接进入申请，3 个月内刷满 $6,000",
+   "开卡后把卡加到 Citi App，按日历年用掉 $300 酒店与 $200 Splurge 等权益",
+   "账户保持 3 个月以上，等 75,000 点与 Rakuten 返现分别入账"
+  ],
+  "url": "https://www.citi.com/credit-cards/citi-strata-elite-credit-card",
+  "source": "Citi 官方产品页与 Doctor of Credit 报道",
+  "risk": "$595 年费是硬成本，75,000 点按 1¢ 约 $750，Rakuten 只给 $220 时净收益很薄，用不掉酒店/Blacklane 权益就是亏；Rakuten 金额因人而异、MR 模式看不到；高端卡有开卡间隔与关户史限制，可能直接拒。",
+  "status": "active",
+  "kyc_level": "foreign_only",
+  "identity_requirement": "local_id",
+  "residency_requirement": "local_resident",
+  "platform_requirement": [
+   "web"
+  ],
+  "geo_restriction": [
+   "US"
+  ],
+  "utility": 0,
+  "verified": true,
+  "last_verified": "2026-12-02",
+  "added": "2026-12-02",
+  "added_at": "2026-12-02T13:33:08+08:00"
+ },
+ {
   "id": "apple-card-double-daily-cash",
   "dedup_key": "apple|bank|us|double-daily-cash",
   "title": "[美区]Apple Card双倍Daily Cash：新卡首年最高6%返现、额外返现上限$1,000（12/10前走专属链接申请）",
@@ -1037,7 +1076,7 @@
   "start": "2026-10-10",
   "end": "",
   "verified": true,
-  "last_verified": "2026-11-19",
+  "last_verified": "2026-12-02",
   "added": "2026-11-19",
   "content": "通过邀请链接注册Bybit，新用户与邀请人各完成三档：14天内首笔交易满$50各得50USDT；首笔后30天内累计交易量满$500各得100USDT；满$10,000再各得100USDT。双方合计最高500USDT，新用户另有约$100 Welcome Gift阶梯奖励。",
   "conditions": "须用邀请链接/邀请码注册；入金$100以上；交易量不含零手续费交易对；奖励经3天风控审核后发放，需10天内领取。",
@@ -2030,7 +2069,7 @@
   "start": "2019-09-01",
   "end": "",
   "verified": true,
-  "last_verified": "2026-11-19",
+  "last_verified": "2026-12-02",
   "added": "2026-11-19",
   "content": "Always Free每月含1,500 OCPU小时+9,000 GB小时（等效2 OCPU/12GB的ARM A1实例）、最多2台AMD微实例、200GB块存储、对象存储与负载均衡；新注册另送$300、30天试用额度。",
   "conditions": "需信用卡验证；Always Free资源只能开在主区域；7天内95分位CPU与网络利用率均低于20%（A1还看内存）的实例可能被回收；容量紧张时开不出实例属正常。",
@@ -2901,6 +2940,52 @@
   "utility": 0
  },
  {
+  "id": "onepay-50-signup-bonus",
+  "dedup_key": "onepay|bank|us|50-signup-bonus",
+  "title": "[美区]OnePay开户$50+邀请人$200（45天内月直存$500，至2027-01-05）",
+  "brand": "OnePay",
+  "domain": "onepay.com",
+  "category": "bank",
+  "value": "$50 + $200",
+  "value_num": 200,
+  "cost": "需要充值",
+  "highlight": "用邀请链接开 OnePay 存款账户，45 天内某自然月收到 $500 以上直存，新客得 $50、邀请人得 $200；每人最多 10 次",
+  "regions": "[美区] 全美线上（Coastal Community Bank/Lead Bank，FDIC），需SSN或ITIN",
+  "start": "",
+  "end": "2027-01-05",
+  "verified": true,
+  "last_verified": "2026-12-02",
+  "added": "2026-11-20",
+  "content": "OnePay 官方 Refer-a-Friend 帮助页写明：被邀请人用邀请链接开立存款账户，须在开户后 45 天内某个自然月收到 $500 以上合格直存（2026-10-01 起的邀请只认直存，不再认月末 $5,000 余额），双方各得 OnePay Points 返现。2026-12-01 起活动额度为「新客 $50、邀请人 $200」，有效期到 2027-01-05（Doctor of Credit 2026-12-01 更新，官方帮助页只写金额在 App 内显示）。每人最多 10 次推荐，奖励约 5 个工作日到账。",
+  "conditions": "仅新客；须走邀请链接或 App 内入口开户；2026-10-01 之后的邀请只认「45 天内某自然月 $500 以上合格直存」，余额 $5,000 的老口径不再适用；工资、零工平台、退休金、政府福利等自动存入才算直存，P2P、现金、手机支票、电汇、内部互转、从 App 发起的入金都不算；奖励为 Points，需在 App 内兑换现金；每人最多 10 次。",
+  "steps": [
+   "向已有 OnePay 账户的朋友要邀请链接（或看 App 的 Discover → Invite Friends）",
+   "开立 OnePay 存款账户并完成身份验证",
+   "45 天内让某个自然月到账 $500 以上合格直存",
+   "约 5 个工作日后查 App 内的 OnePay Points 并兑换；邀请人同一笔另得 $200"
+  ],
+  "url": "https://www.onepay.com/",
+  "source": "OnePay 官方 Refer-a-Friend 帮助页与 Doctor of Credit 2026-12-01 更新",
+  "risk": "直存定义很严，从 OnePay App 发起的入金与 P2P 都不算，很多人会卡在这一步；金额随活动浮动（$100→$200→$100→$200 都出现过），以 App 内显示为准；奖励是 Points 不是直接现金；异常入金可能被收回奖励。",
+  "status": "active",
+  "added_at": "2026-11-20T16:21:00+08:00",
+  "source_url": "https://www.onepay.com/help-center/articles/rewards-earning-rewards-refer-a-friend",
+  "kyc_level": "foreign_only",
+  "utility": 0,
+  "kyc_note": "需 SSN/ITIN",
+  "identity_requirement": "local_id",
+  "residency_requirement": "local_resident",
+  "platform_requirement": [
+   "android",
+   "ios"
+  ],
+  "phone_requirement": "local_number",
+  "funding_requirement": "direct_deposit",
+  "geo_restriction": [
+   "US"
+  ]
+ },
+ {
   "id": "netspend-200-dd-400",
   "dedup_key": "netspend|bank|us|200-dd-400",
   "title": "[美区]NetSpend开户送$200：60天内工资直存满$400（需SSN，留到第90天）",
@@ -2957,7 +3042,7 @@
   "start": "2014-10-07",
   "end": "",
   "verified": true,
-  "last_verified": "2026-11-19",
+  "last_verified": "2026-12-02",
   "added": "2026-11-15",
   "content": "通过GitHub Education认证的学生可获得Developer Pack：GitHub Pro、Copilot学生版（无限补全+AI Credits）、Codespaces Pro额度、Azure $100、Heroku每月$13共24个月、Namecheap .me域名一年、JetBrains全系等80多个合作方福利。",
   "conditions": "在读学位/文凭项目、13岁以上、有GitHub个人账号；需提供学生证、课表或在校证明；教师与研究人员走另一通道，不含此包。",
@@ -6067,6 +6152,46 @@
   "utility": 0
  },
  {
+  "id": "klarna-uk-card-referral-40-10",
+  "dedup_key": "klarna|bank|gb|referral-40-10",
+  "title": "[英区]Klarna UK 邀请开卡：推荐人£40、新客£10（30天内3笔£5+）",
+  "brand": "Klarna",
+  "domain": "klarna.com",
+  "category": "bank",
+  "value": "£40 + £10",
+  "value_num": 50,
+  "cost": "需要交易量",
+  "highlight": "用邀请链接开 Klarna Card，30 天内刷 3 笔 ≥£5 的卡消费，新客拿 £10、推荐人拿 £40；同一位推荐人最多 10 位（合计 £400）",
+  "regions": "[英区] 英国 18+，需 Klarna App 与 Klarna balance",
+  "content": "Klarna 英国官方 Refer a Friend 页面确认有推荐计划：分享专属链接，好友完成指定步骤后双方都能拿到奖励，奖励以 cashback 积分形式进 Klarna balance，需要在 App 里兑换。具体金额与步骤官方页面不写死，只在 App 内显示；第三方实测（2026-12-02 复核）当前是「新客开 Klarna Card，30 天内完成 3 笔 ≥£5 的卡消费，新客 £10、推荐人 £40」，推荐人最多 10 位、合计 £400。转账、余额充值、Klarna 自家金融产品消费都不算合格消费。",
+  "conditions": "仅英国 18+；被邀请人必须从没用过 Klarna Card（用过 Pay in 3/Pay in 30 仍可）；推荐人须是 Klarna 现有用户且无逾期余额；新客要在接受邀请后 30 天内开卡并完成 3 笔 £5 以上、不同商户的卡消费；奖励是 cashback 积分，需 Klarna balance 才能兑付；每人最多 10 位。",
+  "steps": [
+   "在 Klarna App 里找到 Invite friends，分享专属链接",
+   "朋友在手机上打开链接、接受邀请并申请 Klarna Card（虚拟卡即刻可用）",
+   "30 天内用该卡在不同商户各刷 ≥£5，共 3 笔（转账/充值/金融类不算）",
+   "第 3 笔结算后，£10 进新客 Klarna balance、£40 进推荐人 Klarna balance"
+  ],
+  "url": "https://www.klarna.com/uk/refer-a-friend/",
+  "source": "Klarna UK 官方 Refer a Friend 页与 Cashback 条款",
+  "risk": "官方页面不写金额，£40/£10 来自第三方实测，实际以 App 内显示为准，Klarna 可随时调整；要真刷卡消费 3 笔才算，凑单退款可能被追回；奖励是积分不是现金，要先有 Klarna balance。",
+  "status": "active",
+  "kyc_level": "foreign_only",
+  "identity_requirement": "local_id",
+  "residency_requirement": "local_resident",
+  "platform_requirement": [
+   "android",
+   "ios"
+  ],
+  "geo_restriction": [
+   "GB"
+  ],
+  "utility": 0,
+  "verified": true,
+  "last_verified": "2026-12-02",
+  "added": "2026-12-02",
+  "added_at": "2026-12-02T13:33:08+08:00"
+ },
+ {
   "id": "revolut-referral",
   "dedup_key": "revolut|bank|multi|referral",
   "title": "[多区]Revolut邀请好友（金额因地区浮动）",
@@ -6306,52 +6431,6 @@
   "status": "active",
   "kyc_level": "none",
   "utility": 0
- },
- {
-  "id": "onepay-50-signup-bonus",
-  "dedup_key": "onepay|bank|us|50-signup-bonus",
-  "title": "[美区]OnePay开户$50+邀请人同得$100（直存$500或月末余额$5,000解锁Cash+）",
-  "brand": "OnePay",
-  "domain": "onepay.com",
-  "category": "bank",
-  "value": "$50",
-  "value_num": 50,
-  "cost": "需要充值",
-  "highlight": "用邀请链接开 OnePay 存款账户，45 天内任一自然月收到 $500 直存或月末余额满 $5,000 解锁 Cash+，5 天内拿 $50 现金；邀请人每个成功邀请再得 $100（App 内显示为准）",
-  "regions": "[美区] 全美线上（Coastal Community Bank/Lead Bank，FDIC），需SSN或ITIN",
-  "start": "",
-  "end": "",
-  "verified": true,
-  "last_verified": "2026-11-20",
-  "added": "2026-11-20",
-  "content": "通过现有客户邀请链接（或App内活动入口）开立存款账户，45天内解锁Cash+即拿$50现金，二选一：某自然月收到$500以上合格直存，或某自然月末总余额达$5,000以上。奖励以OnePay Points计（5,000点=$50），达标后约5天到账；邀请人每个成功邀请得$100（此前$200，已下调），每人最多10次。账户无月费，储蓄3.35% APY，Walmart消费满足存款条件后最高3%返现。",
-  "conditions": "仅新客；须走邀请链接或App内入口开户；2026-10-01之后的邀请只认「每月$500以上合格直存」（余额$5,000老口径仅适用更早的邀请）；工资、零工平台、退休金、政府福利等自动存入才算直存，P2P、现金、手机支票、电汇、内部互转、从App发起的ACH或借记卡入金都不算；奖励为Points，需在App内兑换现金。",
-  "steps": [
-   "向已有 OnePay 账户的朋友要邀请链接（或看 App 的 Discover → Invite Friends）",
-   "开立 OnePay 存款账户并完成身份验证",
-   "45 天内让某个自然月到账 $500 以上直存，或让某个月末余额达到 $5,000",
-   "5 天内查 App 内的 OnePay Points，兑换为现金；邀请人同一笔邀请另得 $100"
-  ],
-  "url": "https://www.onepay.com/",
-  "source": "OnePay 官方 Refer-a-Friend 帮助页（2026-11 读取，含 2026-10-01 起的新门槛）+ The Money Ninja 2026-08-23 与 Miles to Memories 2026-09-10 的条款逐条核对",
-  "risk": "直存定义很严，从 OnePay App 发起的入金与 P2P 都不算，很多人会卡在这一步；奖励是 Points 不是直接现金；邀请人金额随活动浮动（曾从 $200 降至 $100），以 App 内显示为准；OnePay 不查 ChexSystems，但风控更依赖账户行为，异常入金可能被收回奖励。",
-  "status": "active",
-  "added_at": "2026-11-20T16:21:00+08:00",
-  "source_url": "https://www.onepay.com/help-center/articles/rewards-earning-rewards-refer-a-friend",
-  "kyc_level": "foreign_only",
-  "utility": 0,
-  "kyc_note": "需 SSN/ITIN",
-  "identity_requirement": "local_id",
-  "residency_requirement": "local_resident",
-  "platform_requirement": [
-   "android",
-   "ios"
-  ],
-  "phone_requirement": "local_number",
-  "funding_requirement": "direct_deposit",
-  "geo_restriction": [
-   "US"
-  ]
  },
  {
   "id": "raksmart-black-friday-2026-vps",
@@ -15124,6 +15203,47 @@
   "cn_usable": true
  },
  {
+  "id": "snoop-uk-invite-5-amazon",
+  "dedup_key": "snoop|bank|gb|invite-5-amazon",
+  "title": "[英区]Snoop 邀请好友：双方各得£5 Amazon 礼卡（至2027-01-31）",
+  "brand": "Snoop",
+  "domain": "snoop.app",
+  "category": "bank",
+  "value": "£5 + £5",
+  "value_num": 5,
+  "cost": "需要邀请条件",
+  "highlight": "推荐人每成功拉来一位新用户得 £5 Amazon 礼卡，被邀请人同样 £5；新客要连一个银行或信用卡账户并保持 28 天；同一位推荐人邀满 5 位再送 £25",
+  "regions": "[英区] 英国手机号与英国银行/信用卡账户",
+  "content": "Snoop（Usnoop Limited）官方 Refer a Friend 条款写明：活动从 2021-05-27 持续到 2027-01-31，推荐人与被邀请人各得一张 £5 Amazon 礼卡。推荐人必须在 App 里被投放了「Amazon Refer a Friend Reward」这个 Snoop（不是所有人都有），并且手机上没开广告拦截（开了就无法归因）；被邀请人必须是从来没用过 Snoop 的新用户，通过推荐人的专属链接下载 App 并连接一个银行或信用卡账户，28 天后 App 仍装着、账户仍连着，礼卡才会在 28 天后的几天内发到双方注册邮箱。同一位推荐人在活动期内邀满 5 位，额外再得一张 £25 礼卡（每人限一张）；同时是众筹投资人的推荐人单笔 £30。",
+  "conditions": "仅英国；推荐人须是已注册且在 App 内收到该邀请奖励的 Snoop 用户、无广告拦截；被邀请人须从未使用过 Snoop，用推荐链接下载并连接银行/信用卡，28 天内保持安装与连接；只发 Amazon 礼卡，不能换现金；推荐人邀满 5 位额外 £25（限一张）；活动可随时撤回。",
+  "steps": [
+   "先确认 Snoop App 的 Settings → Invite Friends 里有 Amazon 礼卡活动（没有就说明没被投放）",
+   "把专属推荐链接发给从没用过 Snoop 的朋友",
+   "朋友用链接下载 App、注册并连接一个银行或信用卡账户",
+   "28 天后双方邮箱各收 £5 Amazon 礼卡；邀满 5 位再等一张 £25"
+  ],
+  "url": "https://snoop.app/invite/",
+  "source": "Snoop 官方 Refer a Friend 活动条款",
+  "risk": "不是所有 Snoop 用户都被投放这个奖励，App 里没看到就做不了；要等满 28 天、中途卸载或断开账户就不发；手机装了广告拦截会直接失去资格；只给 Amazon 礼卡，对不用 Amazon 的人等于折价。",
+  "status": "active",
+  "end": "2027-01-31",
+  "kyc_level": "foreign_only",
+  "identity_requirement": "local_id",
+  "residency_requirement": "local_resident",
+  "platform_requirement": [
+   "android",
+   "ios"
+  ],
+  "geo_restriction": [
+   "GB"
+  ],
+  "utility": 0,
+  "verified": true,
+  "last_verified": "2026-12-02",
+  "added": "2026-12-02",
+  "added_at": "2026-12-02T13:33:08+08:00"
+ },
+ {
   "id": "firefox-builtin-vpn-unlimited-2027",
   "dedup_key": "mozilla|software|global|firefox-builtin-vpn-unlimited-2027",
   "title": "[全球]Firefox内置VPN无限流量：免费开放到2027-01-31",
@@ -19276,6 +19396,45 @@
   "utility": 0
  },
  {
+  "id": "zapier-mcp-free-tool-calls-2027",
+  "dedup_key": "zapier|ai|global|mcp-free-tool-calls-2027",
+  "title": "[全球]Zapier MCP 限时免任务：成功调用不计任务数（至2027-01-05）",
+  "brand": "Zapier",
+  "domain": "zapier.com",
+  "category": "ai",
+  "value": "不限次数的免费工具调用",
+  "value_num": 0,
+  "cost": "真正免费",
+  "highlight": "2026-11-23 12:00 ET 至 2027-01-05 12:00 ET，通过 Zapier MCP 服务器成功的工具调用一律 0 任务，失败调用也不计；每次会话调用数、每个服务器的工具数都不设上限",
+  "regions": "[全球] 线上，需一个 Zapier 账号（免费档即可）",
+  "content": "Zapier 官方 MCP 文档的计费表写明：在 2026-11-23 12:00 ET 到 2027-01-05 12:00 ET 的免费期里，每次成功的 MCP 工具调用消耗 0 个 task，2027-01-05 12:00 ET 之后每次成功调用改扣 1 个 task；失败的调用始终不计。工具调用数与每会话调用数都没有上限，每个服务器能加多少工具也没有上限，唯一的限制是 Zapier 套餐本身的 task 额度。批量/批处理调用按一次计费，不按里面的条数累加。MCP 不单独收费，用的就是 Zapier 账户里的同一份额度。",
+  "conditions": "需要一个 Zapier 账号并在 mcp.zapier.com 建服务器、加上要用的 app 工具，再把 MCP server 接到你的 AI 客户端；免费期从 2026-11-23 12:00 ET 起算，到 2027-01-05 12:00 ET 结束；免费期后每次成功调用扣 1 个 task（失败不计）；额度仍受套餐 task 上限约束，用尽后调用会报「已达 task 上限」，关掉 pay-per-task 的情况下要等计费周期重置。",
+  "steps": [
+   "登录 mcp.zapier.com，新建一个 MCP server",
+   "在服务器里添加要用的 app 与工具（Gmail、Sheets、Slack 等），按提示连好授权",
+   "把生成的 MCP 连接信息填进你的 AI 客户端（Claude、ChatGPT、Cursor 等）",
+   "免费期内随便调用（成功与失败都不计 task），2027-01-05 之后留意左上角 MCP Tasks 用量"
+  ],
+  "url": "https://docs.zapier.com/mcp/overview/usage",
+  "source": "Zapier 官方文档 MCP「Usage and billing」页",
+  "risk": "免费期结束后每次成功调用都扣 task，重度使用会很快吃满免费档每月 100 个 task；工具调用会真的替你发邮件、建表、发消息，接之前先想清楚给哪些工具权限；MCP 客户端只连一个 server，换工具要回后台改配置。",
+  "status": "active",
+  "end": "2027-01-05",
+  "kyc_level": "none",
+  "identity_requirement": "email",
+  "platform_requirement": [
+   "web"
+  ],
+  "geo_restriction": [
+   "GLOBAL"
+  ],
+  "utility": 0,
+  "verified": true,
+  "last_verified": "2026-12-02",
+  "added": "2026-12-02",
+  "added_at": "2026-12-02T13:33:08+08:00"
+ },
+ {
   "id": "xserver-vpscloud-3m-extend",
   "dedup_key": "xserver|cloud|jp|vpscloud-3m-extend",
   "title": "[日区]XServer VPSクラウド：新规年付送3个月使用期（至2027-01-27，4GB档月¥2,068）",
@@ -19351,6 +19510,83 @@
    "APAC"
   ],
   "cn_usable": true
+ },
+ {
+  "id": "worklittle-jobs-api-free-quota",
+  "dedup_key": "worklittle|software|global|jobs-api-free-quota",
+  "title": "[全球]Worklittle Jobs API：搜职位/公司/薪资接口免费用，每月1,000条职位返回",
+  "brand": "Worklittle",
+  "domain": "worklittle.com",
+  "category": "software",
+  "value": "每月1,000条职位+10,000次详情",
+  "value_num": 0,
+  "cost": "真正免费",
+  "highlight": "API key 免费；职位搜索每月 1,000 条、职位详情 10,000 次、公司 1,000 条、薪资均值与地图各 1,000 次、统计 100 次，超额只返回 429 不扣钱；只有「代投递」按 $0.20/次收费",
+  "regions": "[全球] 线上注册即可，免费创建个人 API key",
+  "content": "Worklittle 官方文档的定价页写明：API key 免费，搜索、职位详情、公司、薪资均值、地图、市场统计这些读接口都免费，只按每月配额限流——个人工作区 GET /jobs 每月 1,000 条职位返回、/jobs/{id} 10,000 次请求、/companies 1,000 条、/jobs/salary-average 与 /jobs/map 各 1,000 次、/jobs/stats 100 次，超过配额返回 429 QUOTA_EXCEEDED，从不扣费，每月 1 日 00:00 UTC 重置。真正收费的是代投递 POST /v1/apply（每份 $0.20，Worklittle Pro 个人 key $0.05）与简历/求职信生成（各 $0.01，草稿也算）。请求频率 60 次/分钟，响应里带 meta.quota 方便自查。",
+  "conditions": "注册账号拿 API key（个人工作区），配额按 key 算；只有读接口免费，投递与文档按次收费；超额后要等每月 1 日 UTC 重置，不会自动转付费；同一搜索重复调用有缓存，缓存命中仍算一次配额。",
+  "steps": [
+   "到 docs.worklittle.com 注册并在控制台创建个人 API key",
+   "调 GET https://api.worklittle.com/jobs?q=…&location=… 搜职位，注意 limit 越大消耗配额越多",
+   "需要详情时调 /jobs/{id}，需要市场面调用 /jobs/stats（每月 100 次，省着用）",
+   "看响应里的 meta.quota 与 /usage 控制用量，别碰 POST /v1/apply（收费）"
+  ],
+  "url": "https://docs.worklittle.com/jobs/get-started/pricing",
+  "source": "Worklittle 官方文档 Jobs API 定价页与 Rate limits 页",
+  "risk": "免费额度只有读接口，代投递 $0.20/次且一旦进入 awaiting_input 就计费；配额按条数算，一次 limit=50 的搜索等于 50 条；统计接口每月仅 100 次，容易一下用完；职位库以欧美岗位为主，中文岗位少。",
+  "status": "active",
+  "kyc_level": "none",
+  "identity_requirement": "email",
+  "platform_requirement": [
+   "web"
+  ],
+  "geo_restriction": [
+   "GLOBAL"
+  ],
+  "utility": 0,
+  "verified": true,
+  "last_verified": "2026-12-02",
+  "added": "2026-12-02",
+  "added_at": "2026-12-02T13:33:08+08:00"
+ },
+ {
+  "id": "waymatrix-free-matrix-api",
+  "dedup_key": "waymatrix|software|ca-us|free-matrix-api",
+  "title": "[美/加区]WayMatrix 免费距离矩阵 API：每月25,000 elements、免绑卡",
+  "brand": "WayMatrix",
+  "domain": "waymatrix.io",
+  "category": "software",
+  "value": "25,000 elements/月",
+  "value_num": 0,
+  "cost": "真正免费",
+  "highlight": "免费档 $0 且不用绑卡：每月 25,000 elements、60 请求/分钟、单请求最多 10,000 elements，matrix／directions／isochrone 三种接口都能用；用到额度就停，不会自动扣费",
+  "regions": "[美/加区] 目前只有北美路网与驾车（driving-car）profile",
+  "content": "WayMatrix 定价页写得很直白：免费档 $0、no card required，含每月 25,000 elements、60 requests/minute、单次请求最多 10,000 elements，matrix、directions 与 isochrones 都能跑；超出额度直接拒绝而不是计费，失败（4xx/5xx）不扣 elements。一个 element = 一个起点配一个终点，200 起点 × 150 终点 = 30,000 elements，拆成多少次请求都一样。数据来自 OpenStreetMap，时长与距离结果可以自己缓存保存。",
+  "conditions": "注册账号即用，免费档需保留对 OpenStreetMap（ODbL 许可）与 WayMatrix 的署名；只有北美图与 driving-car，欧洲图、卡车 profile 尚未上线；免费档不接受 avoid_borders／avoid_polygons／optimized:false 这类慢速模式请求；单请求超过 10,000 elements 会被拒。",
+  "steps": [
+   "到 waymatrix.io 注册账号，在控制台拿 API key（免费档不填卡）",
+   "按文档调 /matrix、/directions 或 /isochrone，注意单次 ≤10,000 elements",
+   "页面上保留 OpenStreetMap 与 WayMatrix 的署名",
+   "在控制台看当月 elements 用量，超了等下月或升 Starter（$29/月 50 万）"
+  ],
+  "url": "https://www.waymatrix.io/pricing",
+  "source": "WayMatrix 官方定价页",
+  "risk": "只有北美+驾车，做欧洲或骑行路线用不了；免费档要求署名，正式产品里要留位置；beta 期路网重建会短暂停机几分钟；从结果建库再公开发布可能触发 ODbL 的 share-alike 义务。",
+  "status": "active",
+  "kyc_level": "none",
+  "identity_requirement": "email",
+  "platform_requirement": [
+   "web"
+  ],
+  "geo_restriction": [
+   "US",
+   "CA"
+  ],
+  "utility": 0,
+  "verified": true,
+  "last_verified": "2026-12-02",
+  "added": "2026-12-02",
+  "added_at": "2026-12-02T13:33:08+08:00"
  },
  {
   "id": "github-copilot-free",
@@ -21307,7 +21543,7 @@
   "start": "2026-11-26",
   "end": "2026-12-08",
   "verified": true,
-  "last_verified": "2026-12-01",
+  "last_verified": "2026-12-02",
   "content": "月之暗面 11/26 开放 Kimi for Science 首期申请，支持三类探索：用 Kimi 改进现有研究流程、尝试新研究方法、攻更具挑战的科学问题。入选者按研究需求与评审结果拿最高 15 万元 Kimi API 调用额度（官方折算约 70 亿 tokens，非现金资助），并获 Kimi 团队技术支持、新模型优先体验与精选研究／社区资源，优秀团队还有长期合作机会。申请建议准备研究者信息、研究任务、数据来源、当前工作流、Kimi 使用方式与验证指标，token 估算与里程碑按需补充。首期 12/8 截止，之后还会开更多批次，多次提交以最后一次为准。",
   "conditions": "首期仅限自然科学、工程学及相关交叉学科科研人员／团队；需在线填写研究任务、数据来源、现有工作流与用量说明；12/8 前提交，可多次提交以最后一次为准；结果发到申请邮箱，是否入选与额度以评审为准。",
   "steps": [
@@ -21366,6 +21602,46 @@
   "geo_restriction": [
    "GLOBAL"
   ]
+ },
+ {
+  "id": "virgin-red-rewards-mastercard-75k",
+  "dedup_key": "virgin-red|bank|us|rewards-mastercard-75k",
+  "title": "[美区]Virgin Red Rewards Mastercard：开卡送75,000 Virgin Points（12/1–12/7申请，刷$4,000/90天，$99年费）",
+  "brand": "Virgin Red",
+  "domain": "virgin.com",
+  "category": "bank",
+  "value": "75,000 Virgin Points",
+  "value_num": 750,
+  "cost": "需要交易量",
+  "highlight": "12/1–12/7 用 Apply Now 链接开卡，90 天内刷满 $4,000 得 75,000 Virgin Points（平时是 60,000）；$99 年费，境外消费无手续费，积分 1–2 个账单周期到账",
+  "regions": "[美区] 仅美国地址 + 有效 SSN/ITIN，18+",
+  "content": "Virgin Red 官方活动页与新闻稿写明：2026-12-01 至 2026-12-07 通过 Apply Now 链接新开 Virgin Red Rewards Mastercard（Synchrony 发行），并在开户后 90 天内完成 $4,000 合格净消费（消费减退货），可得 75,000 Virgin Points 开卡礼；平时同一门槛是 60,000 点。卡年费 $99、无境外交易费，日常消费最高 3 点/$1，另有每年两次、每次从 6 个 Personal Perks 里选 2 个的权益。积分要先把卡绑到 Virgin Red 账户才会入账，达标后 1–2 个账单周期内到账。",
+  "conditions": "仅美国地址、18+、持有效 SSN 或 ITIN；须在 2026-12-01 至 12-07 之间用活动页 Apply Now 链接开户；90 天内净消费满 $4,000；卡须成功绑定 Virgin Red 账户且账户状态正常；每人限一次；$99 年费，新账户 APR 21.99%–29.99%。",
+  "steps": [
+   "12/7 之前打开 Virgin Red 活动页，点 Apply Now",
+   "填美国地址与 SSN/ITIN 完成申请，获批后把卡绑到 Virgin Red 账户",
+   "90 天内刷满 $4,000 净消费（退款会扣掉）",
+   "1–2 个账单周期后查 Virgin Red 账户里的 75,000 点"
+  ],
+  "url": "https://www.virgin.com/en-us/virgin-red/rewards-credit-card/ARVRNCCF154730042232?siteCode=VRPRTT2026",
+  "source": "Virgin Red 官方活动页与 Virgin 官方新闻稿",
+  "risk": "只有 7 天申请窗口，错过就回到 60,000 点；$99 年费照收，75,000 点按 1¢ 约值 $750，换不出价值就等于白付年费；要 SSN/ITIN 与美国地址，云居民基本办不了；积分只有绑卡后才入账，账户异常可能拿不到。",
+  "status": "expiring_soon",
+  "end": "2026-12-07",
+  "kyc_level": "foreign_only",
+  "identity_requirement": "local_id",
+  "residency_requirement": "local_resident",
+  "platform_requirement": [
+   "web"
+  ],
+  "geo_restriction": [
+   "US"
+  ],
+  "utility": 0,
+  "verified": true,
+  "last_verified": "2026-12-02",
+  "added": "2026-12-02",
+  "added_at": "2026-12-02T13:33:08+08:00"
  },
  {
   "id": "capital-one-360-checking-400",
@@ -21609,7 +21885,7 @@
   "start": "",
   "end": "2026-12-09",
   "verified": true,
-  "last_verified": "2026-11-30",
+  "last_verified": "2026-12-02",
   "added": "2026-11-30",
   "content": "Doctor of Credit 2026-11-29 实测更新：Cornerstone Community Federal Credit Union（纽约州）新开checking，需完成两笔合计$250以上的direct deposit，并开通eStatements，奖$250；开户为软查询、无月费、无提前关户罚金，Activity账户可用信用卡入金。活动截止2026-12-09，按信用社惯例奖励在达标后数个账单周期内入账。",
   "conditions": "限纽约州居民或符合该信用社服务区资格；两笔DD须来自雇主／政府等合规来源、合计$250以上；须开eStatements；开户软查询但会查ChexSystems；活动至2026-12-09。",
@@ -21685,7 +21961,7 @@
   "start": "2026-11-18",
   "end": "2026-12-08",
   "verified": true,
-  "last_verified": "2026-12-01",
+  "last_verified": "2026-12-02",
   "content": "2026-11-18至12-08 23:59（AEST），新客经老客邀请链接注册或开户后立刻填Referral ID，完成onboarding与验证，并在开户后10个日历日内入金、投资至少AUD 100，双方各得随机碎股：80%落在A$20–50、15%落在A$50.01–100、3%落在A$100.01–150、2%落在A$150.01–200，极少数以等值现金入账。奖励达标后3个工作日内发放，可立即卖出但现金30天内不可提现。",
   "conditions": "须为澳洲居民、首次在任何Trading 212实体开户；从未领过T212其他促销奖励；10个日历日内完成入金与A$100投资；邀请链接只发给部分老客，没有链接可用对方Referral ID；不可与其他促销码/链接叠加；碎股价随市场波动，30天锁定期。",
   "steps": [
@@ -22119,7 +22395,7 @@
   "added": "2026-11-27",
   "added_at": "2026-11-27T14:58:00+08:00",
   "verified": true,
-  "last_verified": "2026-12-01",
+  "last_verified": "2026-12-02",
   "kyc_level": "none",
   "vowifi": "n/a",
   "utility": 0,
@@ -22149,7 +22425,7 @@
   "start": "2026-11-30",
   "end": "2026-12-03",
   "verified": true,
-  "last_verified": "2026-12-01",
+  "last_verified": "2026-12-02",
   "content": "Cash App Lightning Lake：2026-11-30 09:00至12-03 09:00 EST（北京/新加坡时间12-03 22:00）在btc.day开钓。合格账户每天最多2次入池——免费完成一次Fly Bait，或买$10 BTC解锁Mega Lure；不想买就填官方Google表单走AMOE，每天一次。奖池253,500份$1、$1.50、$2、$2.50、$3、$4、$5、$5.20、$5.50、$6、$6.50、$7、$7.50、$8、$10、$15、$21现金奖，加1枚整BTC，总ARV约$985,370；中奖全以BTC打进Cash App账户，结束后7个工作日内发放。",
   "conditions": "美国50州/DC居民、18岁以上；Cash App账户须完成身份验证、留有物理地址与邮箱、状态正常（无负余额、无未决B-Notice、未被限制）；每天最多2次；领奖需能提供税表信息（W-9/1099），Sponsored Accounts不参加。",
   "steps": [
@@ -22385,7 +22661,7 @@
   "start": "2026-11-30",
   "end": "2026-12-06",
   "verified": true,
-  "last_verified": "2026-12-01",
+  "last_verified": "2026-12-02",
   "added": "2026-12-01",
   "content": "Aleph Alpha 2026-11-23 发布的 Kolibri 1.1 是 Kolibri 1 的后继（Apache 2.0、750亿参数 MoE、每 token 激活约 34.4 亿），原生 262K 上下文、最长输出 131K，支持低/中/高三档推理与工具调用。Opper 以 alephalpha/kolibri-1.1 提供唯一一条 EU（德国）路由，零数据留存、不用于训练；2026-12-01 官方模型页显示输入输出均为 $0（原始价 $0.41/$0.78 每百万 token），即 100% off 至 12/06。注册 Opper 不要信用卡就能拿到 API key，免费模型在 Playground 与 API 里直接可用。",
   "conditions": "需注册 Opper 账号取得 API key；Kolibri 1.1 属 premium 模型，调用前须先加一张卡（不扣最低消费，按 0 计价）；免费期到 2026-12-06 止；模型 id alephalpha/kolibri-1.1；输入只支持文本，不支持图片/音频/文件。",
@@ -22539,7 +22815,7 @@
   "start": "2026-11-30",
   "end": "2026-12-05",
   "verified": true,
-  "last_verified": "2026-12-01",
+  "last_verified": "2026-12-02",
   "added": "2026-11-19",
   "content": "Database Mart 把促销页从黑五换成网络星期一（/promo/cyber-monday-sale），顶部倒计时到 2026-12-05 23:59（美中时间），页头标题仍残留旧文案「Cyber Monday 2025--Ended」，以活动卡与倒计时为准。主打档：Lite Linux VPS 1 核 / 1GB / 30GB SSD / 50Mbps 不限流量，$0.99/月，须 36 个月一次付清（$35.64）；Lite 独立服务器 E3-1220 4 核 / 16GB / 480GB SSD + 500GB SATA $19.60/月；8 核 E5-2670 / 64GB / 120GB + 960GB SSD $39.50/月；GPU 独立服务器（P1000）8 核 E5-2690 / 32GB $33.30/月。官方写明网一折扣为终身价（续费同价），现有客户升级/续费同样可用，符合条件的机型可申请免费试用。",
   "conditions": "折扣按计费周期给：周期越长折后月价越低，$0.99/月是 36 个月一次付清的摊薄价；限新订单、不含付费附加服务；库存有限（Limited Stock）；GPU/独立服务器另算；免费试用要下单时申请。",

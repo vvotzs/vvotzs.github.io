@@ -71,7 +71,7 @@ PER_ROUND_SOURCES = 65            # 每轮最多 65 个到期源
 # 源位配比（2026-12-02 Zov 拍板）：P0 最多 55、P1 保底 8、P2 保底 2，加起来正好 65。
 # P0 现在是 55 个刚好占满，以后再加 P0 源也只排到期里的前 55 个，
 # 不会把 P1 / P2 挤成 0（P1 饿死 = 一天级源长期不更新，P2 饿死 = 一周级源永远轮不到）。
-P0_MAX_PER_ROUND = 55
+P0_MAX_PER_ROUND = 30            # 2026-12-02 优化：P0 只留 29 个真 3h 级源，上限 30 防止再膨胀
 P1_RESERVE_PER_ROUND = 8
 P2_RESERVE_PER_ROUND = 2          # P2 每轮保底 2 个 → 每日 16 个、每周 112 个 P2 源位
 PER_ROUND_RECHECK = 12            # 每轮重核 12 条（原 4 条；2026-12-02 Zov 拍板加大核验量）
@@ -368,6 +368,30 @@ def validate(doc) -> list[str]:
                             )
                         elif any(not isinstance(v, str) or not v.strip() for v in sl):
                             errors.append(f"关键词组 {g.get('key')!r} append_en[{si}] 只能是非空字符串")
+            i18n = g.get("append_i18n")
+            if i18n is not None:
+                if not isinstance(i18n, dict):
+                    errors.append(f"关键词组 {g.get('key')!r} 的 append_i18n 必须是 {{lang: 切片数组}} 对象")
+                else:
+                    for lang, lang_slices in i18n.items():
+                        if not isinstance(lang, str) or not lang.strip():
+                            errors.append(f"关键词组 {g.get('key')!r} 的 append_i18n 语言键必须是非空字符串")
+                            continue
+                        if not isinstance(lang_slices, list) or not lang_slices:
+                            errors.append(f"关键词组 {g.get('key')!r} append_i18n[{lang!r}] 必须是切片数组")
+                            continue
+                        for si, sl in enumerate(lang_slices):
+                            if not isinstance(sl, list) or not sl:
+                                errors.append(f"关键词组 {g.get('key')!r} append_i18n[{lang!r}][{si}] 必须是非空数组")
+                            elif len(sl) > GROUP_TERMS_MAX:
+                                errors.append(
+                                    f"关键词组 {g.get('key')!r} append_i18n[{lang!r}][{si}] 最多 {GROUP_TERMS_MAX} 个词，"
+                                    f"当前 {len(sl)}"
+                                )
+                            elif any(not isinstance(v, str) or not v.strip() for v in sl):
+                                errors.append(
+                                    f"关键词组 {g.get('key')!r} append_i18n[{lang!r}][{si}] 只能是非空字符串"
+                                )
 
     return errors
 
@@ -538,8 +562,22 @@ def plan_keywords(doc: dict, src: dict, r: int, ordinal: int, now: datetime) -> 
             "query": build_query(src, terms),
         }
     group = group_for_categories(doc, r % 6, cats)
+    lang = str(src.get("lang") or "")
+    i18n_slices = ((group.get("append_i18n") or {}).get(lang) or []) if lang else []
+    if i18n_slices:
+        idx = (r // 6) % len(i18n_slices)
+        picked = [str(t) for t in i18n_slices[idx]][:GROUP_TERMS_MAX]
+        return {
+            "pool": "group_i18n",
+            "group": group.get("name") or group.get("key"),
+            "group_key": group.get("key"),
+            "lang": lang,
+            "slice": idx,
+            "terms": picked,
+            "query": build_query(src, picked),
+        }
     slices = group.get("append_en") or []
-    if slices and str(src.get("lang") or "") != "zh":
+    if slices and lang != "zh":
         idx = (r // 6) % len(slices)
         picked = [str(t) for t in slices[idx]][:GROUP_TERMS_MAX]
         return {
