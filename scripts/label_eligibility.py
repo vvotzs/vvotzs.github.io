@@ -957,6 +957,11 @@ KEEP_EXTRA = {
     "modal-starter-30-free-compute", "eu-org-free-domain",
     "huggingface-free-tier-spaces", "privro-local-transcribe-captions-voice",
     "agentusecases-ai-library", "saient-local-ai-workshop", "box-simular-cloud-desktop", "airtap-invite-only-assistant", "sansa-temple-3d", "motion-prompt-library", "newsnow-realtime-news-aggregator",
+    # 2026-12-03 免费二级域名 / 免费 DNS / Instinct（资格字段手工标定）
+    "is-a-dev-free-subdomain", "stackryze-free-subdomains",
+    "desec-free-dns-dedyn", "cloudns-free-zone-subdomain",
+    "js-org-free-subdomain", "dynv6-free-dynamic-dns",
+    "he-net-free-dns-ipv6-tunnel", "instinct-free-ai-agent",
     # 2026-11-23 crypto 比赛 7 条
     "tradingview-cme-the-leap-nov2026", "gnoland-gnome-tavern-hackathon",
     "gensyn-agent-arena-evidence-mining", "immunefi-base-everest-audit-comp",

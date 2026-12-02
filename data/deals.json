@@ -14156,6 +14156,221 @@
   "dedup_key": "hugging-face|cloud|global|free-tier-spaces"
  },
  {
+  "id": "is-a-dev-free-subdomain",
+  "dedup_key": "is-dev|cloud|global|a-dev-free-subdomain",
+  "title": "[全球]is-a.dev免费二级域名：GitHub提PR审核，可托管Cloudflare",
+  "brand": "is-a.dev",
+  "domain": "is-a.dev",
+  "category": "cloud",
+  "value": "免费二级域名（$0/年）",
+  "value_num": 10,
+  "cost": "真正免费",
+  "highlight": "Cloudflare Project Alexandria 赞助、已进 PSL 的公益后缀：A/AAAA/CNAME/MX/TXT/SRV 等记录任填，fork 仓库提 JSON PR 合并后几分钟生效，可开 Cloudflare 代理；根级名字仅限开发作品集与非商业软件项目",
+  "regions": "[全球] GitHub账号即可，任意地区；人工审核",
+  "content": "is-a.dev 是 2020 年起的免费二级域名项目，DNS 由 Cloudflare Project Alexandria 赞助，后缀已进 PSL。注册就在 GitHub fork is-a-dev/register，在 domains/ 新建“名字.json”写好 owner 与 records 提 PR，合并后几分钟生效。支持 A、AAAA、CAA、CNAME、DS、MX、NS、SRV、TLSA、TXT 与 URL 跳转，JSON 加“proxied”: true 可走 Cloudflare 代理，也能开嵌套子域。根级名字只批开发作品集与软件相关非商业项目，同团队另有 .is-a.bot。",
+  "conditions": "需 GitHub 账号并会手写 JSON；根级子域限开发作品集/软件项目；NS 记录只特批，持有满 30 天的老用户才可能获批，一般用 A/CNAME；PR 勿用 AI 生成，否则被拒；审核时间不定。",
+  "steps": [
+   "登录 GitHub，fork is-a-dev/register 仓库",
+   "在 domains/ 下新建 名字.json，填 owner.username 与要用的 records（网页站一般写 CNAME）",
+   "提交 PR，按维护者意见改到合并（别用 AI 代写，容易格式出错被拒）",
+   "合并后几分钟解析生效，去托管平台绑定域名并按需开 HTTPS"
+  ],
+  "url": "https://is-a.dev/",
+  "source": "is-a.dev 官网与 is-a-dev/register README（2026-12-03 实读：fork+JSON PR、合并后几分钟生效、Project Alexandria 赞助 DNS、另有 .is-a.bot）；docs.is-a.dev 的 FAQ 与 Domain Structure（支持 A/AAAA/CAA/CNAME/DS/MX/NS/SRV/TLSA/TXT/URL、\"proxied\": true、根级子域限于开发作品集、NS 仅特批且新用户满 30 天才可能获批、审核 24–72 小时偶达 2 周）；publicsuffix.org 官方名单核对 is-a.dev 已列入 PSL。",
+  "risk": "审核由志愿者处理，可能等几天甚至两周；根级名字用途受限，商业站与个人博客会被要求改成嵌套子域；NS 委派基本不批，想整套自管 DNS 只能走 A/CNAME；免费后缀信誉一般，不适合当主站或收发重要邮件；项目改政策或停摆时域名可能失效。",
+  "kyc_level": "none",
+  "utility": 1,
+  "identity_requirement": "email",
+  "residency_requirement": "none",
+  "platform_requirement": [
+   "web"
+  ],
+  "phone_requirement": "none",
+  "funding_requirement": "none",
+  "geo_restriction": [
+   "GLOBAL"
+  ],
+  "added": "2026-10-01",
+  "added_at": "2026-10-01T09:00:00+08:00",
+  "last_verified": "2026-12-03",
+  "status": "active",
+  "verified": true,
+  "start": "",
+  "end": ""
+ },
+ {
+  "id": "stackryze-free-subdomains",
+  "dedup_key": "stackryze|cloud|global|free-subdomains",
+  "title": "[全球]Stackryze免费二级域名：.indevs.in/.sryze.cc等5后缀，每年免费续期",
+  "brand": "Stackryze",
+  "domain": "stackryze.com",
+  "category": "cloud",
+  "value": "免费二级域名（$0/年）",
+  "value_num": 10,
+  "cost": "真正免费",
+  "highlight": "免绑卡免手机：GitHub 登录并给仓库点 Star 解锁申请，.indevs.in、.sryze.cc、.ryzedns.org、.nx.kg、.ryzn.pro 每个后缀可领 1 个；.indevs.in 与 .sryze.cc 已进 PSL，能整域接进 Cloudflare",
+  "regions": "[全球] 印度 Stackryze 运营；网页注册，全球可用",
+  "content": "Stackryze Domains 是印度团队运营的免费二级域名注册局：GitHub 一键登录（也支持邮箱）→ 给 FreeDomains 仓库点 Star 完成反滥用验证 → 选后缀填前缀提交。官网现列 5 个后缀：.indevs.in、.sryze.cc、.ryzedns.org、.nx.kg、.ryzn.pro，每个后缀限 1 个，总配额官方文档有 4 个与 5 个两种写法，以后台为准。有效期 1 年，到期前 60 天后台点 Renew 免费续 1 年，过期后 15 天宽限、再 7 天冷却放出。只有 .indevs.in 与 .sryze.cc 在 PSL，能整域加进 Cloudflare。",
+  "conditions": "需 GitHub 账号并点 Star 完成验证；每后缀限 1 个，总额以后台为准；有效期 1 年，到期前 60 天内手动免费续；.nx.kg 常因限流失败；只有 .indevs.in/.sryze.cc 能接 Cloudflare。",
+  "steps": [
+   "打开 domain.stackryze.com，用 GitHub 或邮箱注册并登录",
+   "按后台提示给 FreeDomains 仓库点 Star，再回站点完成 GitHub 验证",
+   "选一个后缀、填 3–63 位小写前缀提交，先拿到第一个域名",
+   "在 My Domains 里加 A/CNAME 记录；要接 Cloudflare 就选 .indevs.in 或 .sryze.cc，并在域名到期前 60 天点 Renew"
+  ],
+  "url": "https://domain.stackryze.com/",
+  "source": "domain.stackryze.com 官网与 About 页（2026-12-03 实读：现列 .indevs.in/.sryze.cc/.ryzedns.org/.nx.kg/.ryzn.pro 五个命名空间、\"Five curated root domains…free annual renewals\"、免信用卡、GitHub 反滥用验证、最多 6 条自定义 NS、WHOIS 默认脱敏）；官方文档 FAQ/生命周期（转述于 2026-11 实测文：每后缀 1 个、1 年有效、到期前 60 天免费 Renew、15 天宽限+7 天冷却、GitHub 点 Star 解锁）；publicsuffix.org 官方名单核对仅 indevs.in 与 sryze.cc 在 PSL。",
+  "risk": "免费后缀所有权归平台，官方写明服务可能随时停止且不保证 SLA；1 年到期不手动续，15 天宽限后连解析一起删；.nx.kg 常注册失败，非 PSL 的三个后缀加不进 Cloudflare；官方文档配额口径不一，名额以后台为准；不适合放生产业务与重要邮件。",
+  "kyc_level": "none",
+  "utility": 1,
+  "identity_requirement": "email",
+  "residency_requirement": "none",
+  "platform_requirement": [
+   "web"
+  ],
+  "phone_requirement": "none",
+  "funding_requirement": "none",
+  "geo_restriction": [
+   "GLOBAL"
+  ],
+  "added": "2026-10-01",
+  "added_at": "2026-10-01T09:00:00+08:00",
+  "last_verified": "2026-12-03",
+  "status": "active",
+  "verified": true,
+  "start": "",
+  "end": ""
+ },
+ {
+  "id": "cloudns-free-zone-subdomain",
+  "dedup_key": "cloudns|cloud|global|free-zone-subdomain",
+  "title": "[全球]ClouDNS免费二级域名：.abrdns.com/.cloud-ip.cc任选，50条记录",
+  "brand": "ClouDNS",
+  "domain": "cloudns.net",
+  "category": "cloud",
+  "value": "免费二级域名（$0/年）",
+  "value_num": 10,
+  "cost": "真正免费",
+  "highlight": "老牌 DNS 商的 Free Zone：邮箱注册就能免费建 1 个区，建区时从官方下拉列表挑一个免费后缀（近年是 .abrdns.com 与 .cloud-ip.cc），送 50 条记录、每月 50 万次查询、1 条动态 DNS 与邮件转发",
+  "regions": "[全球] 保加利亚 ClouDNS；邮箱注册即可",
+  "content": "ClouDNS 的免费套餐叫 Free Zone：邮箱注册后在 DNS Hosting → create zone 选 Free zone，填前缀并从官方下拉列表挑一个免费后缀，就得到能直接配解析的二级域名（2026 年实测仍是 .abrdns.com 与 .cloud-ip.cc）。免费档含 1 个 DNS 区、50 条记录、每月 50 万次查询、1 个动态 DNS 主机名与 1 条邮件转发，4 台单播 DNS 服务器，常规记录都能加。它只做解析不提供主机；Free Zone 不能换自定义 NS，所以接不进 Cloudflare。",
+  "conditions": "邮箱注册即可；免费档 1 个 DNS 区、50 条记录、50 万次查询/月；免费后缀由建区下拉列表决定，不能自选其他后缀；Free Zone 不能改自定义 NS。",
+  "steps": [
+   "到 cloudns.net 用邮箱注册并激活账号",
+   "进 DNS Hosting 点 create zone，类型选 Free zone",
+   "填想要的前缀，在下拉列表里选 .abrdns.com 或 .cloud-ip.cc，点 CREATE",
+   "在区里加 A/CNAME/MX 等记录；动态 IP 就开一条 Dynamic DNS 主机名"
+  ],
+  "url": "https://www.cloudns.net/",
+  "source": "cloudns.net 官网 Free DNS 页与 Dynamic DNS 页（2026-12-03 实读：Free Forever 含 1 个 DNS 区、50 条记录、50 万次查询/月、1 条邮件转发、1 个动态 DNS 主机名、4 台单播 DNS）；官方 wiki《Free Zone》（免费主机名从下拉列表选，Free Zone 不能用自定义 NS）；2026-10 中文实测文记录建区下拉仍提供 .abrdns.com 与 .cloud-ip.cc。",
+  "risk": "免费后缀由 ClouDNS 决定并会轮换，早年 .cloud-ip.cc 等已多次调整，名字所有权不在你手里；不能接 Cloudflare 或自建 NS，只能用它的单播服务器；50 条记录、50 万次查询对稍大的站不够；老牌但无 SLA，重要业务别只挂这里。",
+  "kyc_level": "none",
+  "utility": 1,
+  "identity_requirement": "email",
+  "residency_requirement": "none",
+  "platform_requirement": [
+   "web"
+  ],
+  "phone_requirement": "none",
+  "funding_requirement": "none",
+  "geo_restriction": [
+   "GLOBAL"
+  ],
+  "added": "2026-10-01",
+  "added_at": "2026-10-01T09:00:00+08:00",
+  "last_verified": "2026-12-03",
+  "status": "active",
+  "verified": true,
+  "start": "",
+  "end": ""
+ },
+ {
+  "id": "js-org-free-subdomain",
+  "dedup_key": "js-org|cloud|global|free-subdomain",
+  "title": "[全球]JS.ORG免费二级域名：开源JS项目专用.js.org，GitHub PR审核",
+  "brand": "JS.ORG",
+  "domain": "js.org",
+  "category": "cloud",
+  "value": "免费二级域名（$0/年）",
+  "value_num": 10,
+  "cost": "真正免费",
+  "highlight": "2015 年至今的 JS 社区后缀、已进 PSL：内容必须与 JavaScript 生态直接相关（npm 包、JS 工具、文档站），仓库加 CNAME 再提 PR，通常 24 小时内生效，DNS 由 Cloudflare 免费支撑",
+  "regions": "[全球] GitHub账号；内容须属JavaScript生态",
+  "content": "JS.ORG 从 2015 年运营至今，专给 JavaScript 生态的站点发 .js.org 二级域名，DNS 跑在 Cloudflare 上，后缀已进 PSL。用法：先把站点放到 GitHub Pages 或其他支持自定义域名的托管，在仓库加一行 CNAME（或在 Pages 设置里填域名），再向 js-org/js.org 仓库提 PR，通常 24 小时内生效；名字可取 GitHub 用户名或仓库名。规则很硬：内容必须与 JS 生态直接相关（npm 包、JS 工具、库文档），只是“用了 JavaScript”的站、个人主页、占位页与自动跳转一律不批。",
+  "conditions": "需 GitHub 账号与已上线的站点；内容必须直接服务 JavaScript 生态，个人博客/作品集不批；不能放占位页或自动跳转；需在仓库加 CNAME 并提 PR。",
+  "steps": [
+   "把站点发布到 GitHub Pages（或其他支持 CNAME 自定义域名的托管）",
+   "在仓库加一行 CNAME 写成 名字.js.org，或在 Pages 设置里填该域名",
+   "fork js-org/js.org，把你的子域加进列表文件并提 PR",
+   "合并后 24 小时内生效，回托管平台开 HTTPS 即可"
+  ],
+  "url": "https://js.org/",
+  "source": "js.org 官网与 js-org/js.org README（2026-12-03 实读：2015 年创立、四步流程、24 小时内生效、DNS 由 Cloudflare 支撑、内容须与 JavaScript 生态直接相关且个人主页/作品集/占位页/自动跳转不批）；publicsuffix.org 官方名单核对 js.org 已列入 PSL。",
+  "risk": "审核看内容关联度，普通站会被直接拒；免费后缀以 CNAME 指向网页为主，不适合拿来收发邮件；站点内容跑偏或长期空置会被下线；名字与 GitHub 用户名/仓库绑定，改名后可能要重新提 PR。",
+  "kyc_level": "none",
+  "utility": 1,
+  "identity_requirement": "email",
+  "residency_requirement": "none",
+  "platform_requirement": [
+   "web"
+  ],
+  "phone_requirement": "none",
+  "funding_requirement": "none",
+  "geo_restriction": [
+   "GLOBAL"
+  ],
+  "added": "2026-10-01",
+  "added_at": "2026-10-01T09:00:00+08:00",
+  "last_verified": "2026-12-03",
+  "status": "active",
+  "verified": true,
+  "start": "",
+  "end": ""
+ },
+ {
+  "id": "he-net-free-dns-ipv6-tunnel",
+  "dedup_key": "hurricane|cloud|global|he-net-free-dns-ipv6-tunnel",
+  "title": "[全球]Hurricane Electric免费DNS＋IPv6隧道：多域名托管与/48前缀",
+  "brand": "Hurricane Electric",
+  "domain": "he.net",
+  "category": "cloud",
+  "value": "免费DNS＋/48 IPv6（$0/年）",
+  "value_num": 10,
+  "cost": "真正免费",
+  "highlight": "老牌骨干网运营商的两项免费服务合成一条：dns.he.net 免费托管多个域名（双栈、ALIAS/CAA/SRV/PTR、从属 DNS、Let's Encrypt 动态 TXT），tunnelbroker.net 免费发 IPv6 隧道与 /48 前缀，节点含香港、新加坡、东京",
+  "regions": "[全球] 免费 HE 账号；隧道节点遍布全球",
+  "content": "HE 是 Tier 1 骨干网运营商，免费给两类东西。一是 dns.he.net 托管 DNS：一个账号可放多个域名，IPv4/IPv6 双栈，支持 A、AAAA、ALIAS、CNAME、CAA、MX、NS、TXT、SRV、SSHFP、SPF、PTR、反向区与从属 DNS，还有 Dynamic TXT 给 Let's Encrypt 做 DNS-01；缺点是没有 DNSSEC，官网仍写探索中。二是 tunnelbroker.net 的 6in4 隧道：主机有公网 IPv4 且能被 ICMP Ping 通就能建，隧道起来后可申请自己的 /48 前缀，节点含香港、新加坡、东京、法兰克福、伦敦。",
+  "conditions": "需注册免费 HE 账号（tunnelbroker 或 IPv6 认证账号）；隧道要求本端有公网 IPv4 且能被 ICMP Ping 通；托管 DNS 需自有域名并改 NS；不支持 DNSSEC。",
+  "steps": [
+   "到 tunnelbroker.net 注册 HE 账号（免费，密码会邮件发给你）",
+   "登录 dns.he.net，添加自有域名并按提示到注册商把 NS 改为 HE 的服务器",
+   "要 IPv6 就回 tunnelbroker.net 点 Create Regular Tunnel，填公网 IPv4、选离你近的节点",
+   "按生成的示例配置路由器/服务器，隧道起来后申请 /48 前缀；Let's Encrypt 用 Dynamic TXT 做 DNS-01"
+  ],
+  "url": "https://dns.he.net/",
+  "source": "dns.he.net 首页（2026-12-03 实读：免费托管 DNS、多域名、双栈、A/AAAA/ALIAS/CNAME/CAA/MX/NS/TXT/SRV/SSHFP/SPF/PTR、Slave 支持、Dynamic TXT for Let's Encrypt、DNSSEC 仍为 Upcoming）；tunnelbroker.net 首页（免费 6in4 隧道、隧道起来后可申请自己的 /48、节点含香港/新加坡/东京/法兰克福/伦敦等）；HE 论坛与 2026 年教程核对建隧道要求公网 IPv4 且可被 ICMP Ping。",
+  "risk": "dns.he.net 至今没有 DNSSEC，介意安全性的别把关键域名放这；隧道依赖协议 41 与 ICMP，很多 NAT/防火墙/运营商不放行，家宽可能建不起来；免费服务无 SLA，HE 可随时调整；界面老旧，配置要自己看文档。",
+  "kyc_level": "none",
+  "utility": 1,
+  "identity_requirement": "email",
+  "residency_requirement": "none",
+  "platform_requirement": [
+   "web"
+  ],
+  "phone_requirement": "none",
+  "funding_requirement": "none",
+  "geo_restriction": [
+   "GLOBAL"
+  ],
+  "added": "2026-10-01",
+  "added_at": "2026-10-01T09:00:00+08:00",
+  "last_verified": "2026-12-03",
+  "status": "active",
+  "verified": true,
+  "start": "",
+  "end": ""
+ },
+ {
   "id": "touch-lebanon-magic-welcome-3gb",
   "dedup_key": "touch|esim|lb|lebanon-magic-welcome-3gb",
   "title": "[黎巴嫩]touch新卡欢迎礼：3GB/月×3个月（$7买Magic预付费卡）",
@@ -14817,6 +15032,49 @@
   "geo_restriction": []
  },
  {
+  "id": "desec-free-dns-dedyn",
+  "dedup_key": "desec|cloud|de|free-dns-dedyn",
+  "title": "[德区]deSEC免费DNS托管：DNSSEC/API，.dedyn.io已暂停注册",
+  "brand": "deSEC",
+  "domain": "desec.io",
+  "category": "cloud",
+  "value": "免费DNS托管（$0/年）",
+  "value_num": 8,
+  "cost": "真正免费",
+  "highlight": "柏林非营利组织运营的免费权威 DNS：每个域名强制 DNSSEC、全球 Anycast、REST API 与 certbot/Terraform 集成，无付费档、记录不按条收费；但原免费二级域名 .dedyn.io 已官方暂停注册，现在只能托管自有域名",
+  "regions": "[德区] 德国柏林公益组织；自有域名全球可用",
+  "content": "deSEC 是柏林非营利组织 deSEC e.V. 运营的免费权威 DNS，没有付费档。把自有域名的 NS 改成 ns1.desec.io 与 ns2.desec.org，再到注册商提交 DS 记录即可托管；所有区强制 DNSSEC，全球 Anycast 解析，改动数秒生效。记录类型覆盖 A、AAAA、CNAME、MX、TXT、SRV、TLSA、HTTPS/SVCB 等，提供 REST API、Terraform 与 certbot 集成、TOTP 两步验证；可托管域名数随“已安全委派”的域名数增长，起步 1 个。注意：原先免费送的 .dedyn.io 已暂停注册，官方公告写明 until further notice 且不受理邮件例外。",
+  "conditions": "需自有域名并能改 NS、在注册商提交 DS 记录；域名必须启用 DNSSEC 并安全委派，否则会收到删除警告；.dedyn.io 已暂停注册；API 有速率限制。",
+  "steps": [
+   "在 desec.io 用邮箱创建账号（选 Managed domain，不要选已置灰的 dynDNS）",
+   "添加域名，把注册商处的 NS 改成 ns1.desec.io 与 ns2.desec.org",
+   "按后台给出的 DS 记录到注册商提交，等委派状态变成 Secure",
+   "在网页或 REST API 里加解析记录；要证书就用 certbot 的 deSEC 插件走 DNS-01"
+  ],
+  "url": "https://desec.io/",
+  "source": "desec.io 首页与 FAQ（2026-12-03 实读：首页公告“.dedyn.io registration is now suspended until further notice. Do NOT email us for exceptions”、注册页 dynDNS 选项置灰、FAQ 写明 dedyn.io 暂停后无法自行重建；免费无付费档、强制 DNSSEC、Anycast、REST API、2FA、域名额度随安全委派数量增长）；desec.readthedocs.io 的 Domain Management（dedyn.io 每账户限 1 个、超额返回 403）。",
+  "risk": "它本身就是权威 DNS，接不了 Cloudflare 这类外部解析商；不启用 DNSSEC 的域名会被要求整改甚至删除；.dedyn.io 暂停期间新用户拿不到免费二级域名，别再按旧教程去注册；非营利项目无 SLA，支持靠社区与邮件；记录不按条收费但 API 有速率限制。",
+  "kyc_level": "none",
+  "utility": 1,
+  "identity_requirement": "email",
+  "residency_requirement": "none",
+  "platform_requirement": [
+   "web"
+  ],
+  "phone_requirement": "none",
+  "funding_requirement": "none",
+  "geo_restriction": [
+   "GLOBAL"
+  ],
+  "added": "2026-10-01",
+  "added_at": "2026-10-01T09:00:00+08:00",
+  "last_verified": "2026-12-03",
+  "status": "active",
+  "verified": true,
+  "start": "",
+  "end": ""
+ },
+ {
   "id": "spaceship-com-3-60-com67",
   "dedup_key": "spaceship|cloud|global|3-60-com67",
   "title": "[全球]Spaceship.com域名首年$3.60（码COM67，约65%off）",
@@ -15314,6 +15572,49 @@
    "GLOBAL"
   ],
   "dedup_key": "google-colab|cloud|global|free-gpu"
+ },
+ {
+  "id": "dynv6-free-dynamic-dns",
+  "dedup_key": "dynv6|cloud|global|free-dynamic-dns",
+  "title": "[全球]dynv6免费动态DNS：dynv6.net等后缀，IPv4/IPv6双栈更新",
+  "brand": "dynv6",
+  "domain": "dynv6.com",
+  "category": "cloud",
+  "value": "免费动态DNS（$0/年）",
+  "value_num": 6,
+  "cost": "真正免费",
+  "highlight": "老牌免费 DynDNS：注册即送 dynv6.net、v6.army、v6.navy、v6.rocks 等后缀的主机名，A/AAAA 与 IPv6 前缀都能自动更新，支持 REST、DynDNS2、SSH、TSIG 多种更新方式，也能把自有域名 NS 委派过来",
+  "regions": "[全球] 免费主机名全球可用；自有域名可NS委派",
+  "content": "dynv6 是做了多年的免费动态 DNS：注册后挑一个免费主机名（官网列出 dynv6.net、v6.army、v6.navy、v6.rocks 等后缀），把家里宽带或 VPS 的动态 IPv4/IPv6 指过去。更新方式很全：REST API、dyn.com 兼容的 DynDNS 接口、能同时改 IPv4/IPv6 与前缀的 Update API、SSH 公钥、RFC2136/TSIG，还有给路由器与 NAS 的现成脚本，IP 变化可触发 Webhook。也支持把自有域名 NS 委派过来统一解析。官方明说不提供企业级 DDoS 防护与 SLA。",
+  "conditions": "邮箱注册；免费主机名只能用官方后缀，不能自带后缀；免费主机名不能改 NS 接 Cloudflare；自有域名需自己持有并改 NS 委派；无 SLA。",
+  "steps": [
+   "到 dynv6.com 注册账号（邮箱即可，免费）",
+   "新建 zone，挑一个官方免费后缀与前缀，得到 名字.dynv6.net 这类主机名",
+   "生成 token，把 Update API 或 DynDNS 地址填进路由器/NAS/服务器脚本",
+   "要 IPv6 前缀就传 ipv6prefix 参数；要证书可用 lego 等走 DNS-01"
+  ],
+  "url": "https://dynv6.com/",
+  "source": "dynv6.com 首页与 API 文档（2026-12-03 实读：免费主机名或委派自有域名、官网列出 dynv6.net/v6.army/v6.navy/v6.rocks 等后缀、REST/DynDNS/Update API/SSH/TSIG、可更新 IPv6 前缀与 Webhook、明确不提供企业级防护与 SLA）。",
+  "risk": "免费主机名所有权在 dynv6，后缀与额度可能调整；免费主机名不能接 Cloudflare，只能用它的解析；官方明确无企业级防护与 SLA，别放关键服务；更新凭 token，泄露后要立刻重置。",
+  "kyc_level": "none",
+  "utility": 1,
+  "identity_requirement": "email",
+  "residency_requirement": "none",
+  "platform_requirement": [
+   "web"
+  ],
+  "phone_requirement": "none",
+  "funding_requirement": "none",
+  "geo_restriction": [
+   "GLOBAL"
+  ],
+  "added": "2026-10-01",
+  "added_at": "2026-10-01T09:00:00+08:00",
+  "last_verified": "2026-12-03",
+  "status": "active",
+  "verified": true,
+  "start": "",
+  "end": ""
  },
  {
   "id": "berry-esim-jmb-700-coupon-2026",
@@ -22791,6 +23092,51 @@
    "GLOBAL"
   ],
   "cn_usable": true
+ },
+ {
+  "id": "instinct-free-ai-agent",
+  "dedup_key": "instinct|ai|global|free-ai-agent",
+  "title": "[全球]Instinct免费AI助理：内测期0月费，自带云电脑与电话线",
+  "brand": "Instinct",
+  "domain": "instinct.com",
+  "category": "ai",
+  "value": "$0（内测期免费）",
+  "value_num": 0,
+  "cost": "需要邀请条件",
+  "highlight": "发条短信或打个电话就能派活：它有自己的云电脑、浏览器、邮箱和电话线，能替你订餐、订票、退款、打客服电话，也能连 Gmail、日历、1Password；内测期不收月费，老用户可发邀请链接，没有就绑手机号排队",
+  "regions": "[全球] 美国团队运营；手机号＋邀请或等候名单",
+  "content": "Instinct 是 Spear Street Technology（旧金山）做的个人 AI 助理，2026 年 8 月起邀请制内测，条款 11/17 版写明 currently available without charge，目前没有月费。不用装 App：用 iMessage、WhatsApp、短信或直接打电话给它，它在自己的云电脑和浏览器里操作网页、读邮件、下单、订位、给客服打电话，还能生成行程页与对比表。它有自己的邮箱地址用于注册服务，也能加入群聊；在 app.instinct.com 可连 Google（Gmail/日历/Drive）、1Password 与任意网站登录，美国区还支持 Plaid 只读银行连接。",
+  "conditions": "需手机号（短信或 WhatsApp 验证）；目前靠老用户邀请链接进入，没有就进 app.instinct.com 的等候名单；每天有用量额度，重度使用会先撞上限；涉及付款的操作会先让你确认。",
+  "steps": [
+   "找一位在用 Instinct 的朋友，让 TA 在聊天里叫 Instinct 发一条邀请链接给你",
+   "没有邀请就打开 app.instinct.com，填手机号收 6 位验证码进等候名单",
+   "进去后在 app.instinct.com 连好 Gmail、日历、1Password 等要用的账号",
+   "直接在 iMessage/WhatsApp/短信里交代任务；下单前它会先向你确认"
+  ],
+  "url": "https://instinct.com/",
+  "source": "instinct.com 官网与 Terms of Service（2026-12-03 实读，条款 2026-11-17 修订：由 Spear Street Technology, Inc. 提供，第 4 条 Fees 写明“Instinct is currently available without charge to you”，但保留随时收费的权利；官网写明用手机/短信派活、它能像你一样用电话和电脑）；app.instinct.com 登录页（手机号＋验证码，支持 passkey，条款另提 waitlist status）；TechCrunch 2026-09-09（每个 Instinct 有自己的邮箱地址）、2026-10-05（可加入群聊）；Katteb 2026-11-22 与 MundoBug 2026-11-06 实测（自有云电脑/浏览器、邀请约 5–10 个、每日用量额度按百分比显示、连接 Google Workspace/1Password/任意站点登录）。",
+  "risk": "内测期免费但条款保留随时收费的权利；每日额度确实存在（界面按百分比显示），重活可能很快用完；等候名单时长不定，邀请链接被用过就失效；它代你下单、退款和打电话，权限很大，账号连接与付款确认要自己盯紧；代打电话的 Concierge 属早期功能，非美区可能没有，Plaid 银行连接限美国。",
+  "kyc_level": "none",
+  "utility": 0,
+  "identity_requirement": "phone",
+  "residency_requirement": "none",
+  "platform_requirement": [
+   "ios",
+   "android",
+   "web"
+  ],
+  "phone_requirement": "any_number",
+  "funding_requirement": "none",
+  "geo_restriction": [
+   "GLOBAL"
+  ],
+  "added": "2026-10-01",
+  "added_at": "2026-10-01T09:00:00+08:00",
+  "last_verified": "2026-12-03",
+  "status": "active",
+  "verified": true,
+  "start": "",
+  "end": ""
  },
  {
   "id": "kimi-for-science-2026",

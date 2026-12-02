@@ -11699,5 +11699,133 @@
   "url": "https://pp.ua/",
   "source": "Registry pp.ua (read 2026-12-03: domains are registered through accredited registrars, then confirmed with an SMS code, and an unverified domain is deleted after 5 days, with the activation module at apu.drs.ua); the .pp.ua page of accredited registrar nic.ua (read 2026-12-03: registration and renewal 0.00 UAH, zone created in 2008, one-year delegation, renewal no earlier than 60 days before expiry and for at most one year, at most 3 domains per phone number in 30 days, activation by SMS at pp.ua or @ppuabot on Telegram, Whois contacts always public, custom nameservers and glue allowed, 3 to 63 characters with emoji supported, 28-day priority renewal after expiry and then restoration for 996 UAH without guarantee); the email verification and card check come from the actual order flow.",
   "risk": "You need a real number that receives SMS and only 5 days to activate, so a missed message wastes the registration; there is no auto-renewal and the window opens just 60 days before expiry, and after the 28-day grace period only a 996 UAH restoration that is not guaranteed; Whois contact data is forced public, so do not fill in personal details you would rather not expose; a single number can register only 3 domains per 30 days; free domains carry weaker reputation with some mail and payment providers, so do not hang a business on one; nic.ua asks for card details as a check without charging, and a card you can freeze is the safer choice."
+ },
+ "is-a-dev-free-subdomain": {
+  "title": "[Global] is-a.dev free subdomain: JSON pull request, Cloudflare-ready",
+  "highlight": "A public suffix backed by Cloudflare Project Alexandria and already on the PSL: add A/AAAA/CNAME/MX/TXT/SRV records through a JSON pull request, live minutes after merge, optionally proxied by Cloudflare; root names are only for developer portfolios and non-commercial software projects.",
+  "regions": "[Global] Any region with a GitHub account; manual review",
+  "value": "Free subdomain ($0/yr)",
+  "content": "is-a.dev has handed out free subdomains since 2020, with DNS sponsored by Cloudflare Project Alexandria; the suffix is on the Public Suffix List. To register, fork is-a-dev/register on GitHub, add a JSON file under domains/ with an owner and your records, and open a pull request; records go live minutes after a maintainer merges it. A, AAAA, CAA, CNAME, DS, MX, NS, SRV, TLSA, TXT and URL redirects are supported, \"proxied\": true puts it behind Cloudflare, and nested subdomains are allowed. Root-level names are reserved for developer portfolios and non-commercial software projects, so a personal blog has to use a nested name. The same team also runs .is-a.bot.",
+  "conditions": "A GitHub account and a hand-written JSON file; root subdomains only for portfolios or software projects; NS records are case-by-case and a user must hold a subdomain for 30 days first, so most people use A/CNAME; do not generate the request with AI; review time varies.",
+  "steps": [
+   "Sign in to GitHub and fork the is-a-dev/register repository",
+   "Add name.json under domains/ with owner.username and the records you need (usually a CNAME for a website)",
+   "Open a pull request and make any requested changes (do not let AI write it, wrong formats get rejected)",
+   "Once merged, DNS goes live within minutes; bind the domain at your host and enable HTTPS"
+  ],
+  "risk": "Volunteers review pull requests, so it can take days or up to two weeks; root names are use-restricted and commercial sites or blogs are pushed to nested names; NS delegation is rarely approved, so you cannot manage the whole zone elsewhere; free suffixes carry little reputation, so do not use one for a main site or important email; the project can change policy or stop.",
+  "source": "is-a.dev site and is-a-dev/register README (read 2026-12-03: fork + JSON pull request, live minutes after merge, DNS sponsored by Project Alexandria, separate .is-a.bot); docs.is-a.dev FAQ and Domain Structure (A/AAAA/CAA/CNAME/DS/MX/NS/SRV/TLSA/TXT/URL, \"proxied\": true, root subdomains for portfolios, NS only in special cases and not for users under 30 days, review 24-72 hours and rarely up to 2 weeks); publicsuffix.org list confirms is-a.dev is on the PSL."
+ },
+ "stackryze-free-subdomains": {
+  "title": "[Global] Stackryze free subdomains: 5 suffixes incl. .indevs.in, yearly renewal",
+  "highlight": "No card or phone: sign in with GitHub and star the repo to unlock registration, with one name per suffix across .indevs.in, .sryze.cc, .ryzedns.org, .nx.kg and .ryzn.pro; .indevs.in and .sryze.cc are on the PSL, so the whole subdomain can be added to Cloudflare.",
+  "regions": "[Global] Run by Stackryze, an Indian MSME; web signup worldwide",
+  "value": "Free subdomain ($0/yr)",
+  "content": "Stackryze Domains is a free subdomain registry run by an Indian team on PowerDNS, with authoritative nodes in New York, Frankfurt and Hyderabad. Sign in with GitHub (email also works), clear its GitHub anti-abuse check by starring the FreeDomains repo and verifying, then pick a suffix and prefix. Five namespaces are listed: .indevs.in, .sryze.cc, .ryzedns.org, .nx.kg and .ryzn.pro, one name per suffix; the official docs give both four and five as the total quota, so the dashboard is the final word. Names last one year, renew free from 60 days before expiry with the Renew button (one more year from the old expiry date), then 15 days of grace and 7 days of cooldown. WHOIS is redacted by default and up to six custom nameservers can be set; only .indevs.in and .sryze.cc are on the PSL and can be added to Cloudflare as a zone.",
+  "conditions": "A GitHub account and a star on the repo to pass verification; one name per suffix, total quota shown in the dashboard; valid one year and renewed manually for free within 60 days of expiry; .nx.kg often fails with rate limits; only .indevs.in and .sryze.cc work with Cloudflare.",
+  "steps": [
+   "Open domain.stackryze.com and sign up with GitHub or email",
+   "Star the FreeDomains repo as instructed, then return and complete GitHub verification",
+   "Pick a suffix and a 3-63 character lowercase prefix, then register your first name",
+   "Add A/CNAME records under My Domains; for Cloudflare choose .indevs.in or .sryze.cc, and press Renew within 60 days of expiry"
+  ],
+  "risk": "The platform owns the free suffix and its terms say the service may stop without an SLA; miss the manual renewal and the name is deleted after 15 days of grace; .nx.kg often fails and the three non-PSL suffixes cannot be added to Cloudflare; the official quota wording conflicts, so trust the dashboard; not for production sites or important email.",
+  "source": "domain.stackryze.com site and About page (read 2026-12-03: five namespaces .indevs.in/.sryze.cc/.ryzedns.org/.nx.kg/.ryzn.pro, \"Five curated root domains with free annual renewals\", no credit card, GitHub anti-abuse verification, up to six custom nameservers, WHOIS redacted by default); official FAQ and lifecycle docs as reproduced in a November 2026 hands-on writeup (one per suffix, one-year term, free Renew within 60 days, 7-day cooldown after 15-day grace, GitHub star to unlock); publicsuffix.org list shows only indevs.in and sryze.cc in the PSL."
+ },
+ "desec-free-dns-dedyn": {
+  "title": "[DE] deSEC free DNS hosting: DNSSEC and API, .dedyn.io signups suspended",
+  "highlight": "Free authoritative DNS from a Berlin non-profit: every zone is signed with DNSSEC, served from a global anycast network, with a REST API plus certbot and Terraform integrations, no paid tier and no per-record billing; the free .dedyn.io subdomain, however, is officially closed to new signups, so today it hosts domains you already own.",
+  "regions": "[DE] deSEC e.V. in Berlin; own-domain hosting worldwide",
+  "value": "Free DNS hosting ($0/yr)",
+  "content": "deSEC is a free authoritative DNS service run by deSEC e.V., a Berlin non-profit funded by donations and grants, with no paid plan. Point your domain at ns1.desec.io and ns2.desec.org, publish the DS records at your registrar, and it is hosted; every zone is DNSSEC-signed, answered by a global anycast network, with changes live in seconds. It covers A, AAAA, CNAME, MX, TXT, SRV, TLSA, HTTPS/SVCB, CDS and CDNSKEY, offers a REST API, Terraform and certbot/acme.sh/lego integrations and TOTP two-factor login. The number of domains an account can host grows with the number of securely delegated (NS plus DNSSEC) domains, starting at one, and records are not billed per entry. Note the free .dedyn.io subdomain it used to give away is suspended until further notice after a spike of abusive registrations, and support will not make exceptions.",
+  "conditions": "You need your own domain, access to change its nameservers and the ability to publish DS records at the registrar; the domain must use DNSSEC and be securely delegated or it gets a deletion warning; .dedyn.io signups are suspended; the API is rate limited.",
+  "steps": [
+   "Create an account at desec.io with your email (choose Managed domain, not the greyed-out dynDNS option)",
+   "Add the domain and change its nameservers at the registrar to ns1.desec.io and ns2.desec.org",
+   "Publish the DS records deSEC shows at your registrar and wait for the delegation state to read Secure",
+   "Add records in the web UI or REST API; for certificates use the certbot deSEC plugin with DNS-01"
+  ],
+  "risk": "deSEC is the authoritative DNS itself, so it cannot be combined with an external provider such as Cloudflare; domains without DNSSEC are asked to fix it or risk deletion; while .dedyn.io is suspended new users cannot get a free subdomain, so ignore older tutorials; a non-profit has no SLA and support is by email; records are not billed but the API is rate limited.",
+  "source": "desec.io home page and FAQ (read 2026-12-03: homepage notice \".dedyn.io registration is now suspended until further notice. Do NOT email us for exceptions.\", the dynDNS radio greyed out on the signup page, the FAQ saying a suspended dedyn.io name cannot be recreated; free with no paid plan, mandatory DNSSEC, anycast, REST API, 2FA, domain quota growing with secure delegations); desec.readthedocs.io Domain Management (one dedyn.io domain per account, 403 when the domain limit is reached)."
+ },
+ "cloudns-free-zone-subdomain": {
+  "title": "[Global] ClouDNS free subdomain: .abrdns.com or .cloud-ip.cc, 50 records",
+  "highlight": "The Free Zone of a long-running DNS provider: an email signup gets one free zone, and at creation you pick a free suffix from the official dropdown (recently .abrdns.com and .cloud-ip.cc), with 50 records, 500K queries a month, one dynamic DNS hostname and mail forwarding.",
+  "regions": "[Global] ClouDNS of Bulgaria; email signup, free zone worldwide",
+  "value": "Free subdomain ($0/yr)",
+  "content": "ClouDNS calls its free plan a Free Zone: sign up with an email, open DNS Hosting and create zone, choose Free zone, enter a prefix and pick one of the free suffixes in the official dropdown to get a subdomain you can point anywhere (the 2026 list is still .abrdns.com and .cloud-ip.cc). The free tier includes one DNS zone, 50 records, 500,000 queries a month, one dynamic DNS hostname, one mail forward and four unicast nameservers; A, AAAA, CNAME, MX, TXT, SRV and the usual records are supported, with DDNS updates. It is DNS only and hosts no website, so content stays on your own server or GitHub Pages; a Free Zone cannot use custom nameservers, which is why it cannot be moved to Cloudflare.",
+  "conditions": "Email signup; the free tier gives one DNS zone, 50 records and 500K queries a month; the free suffix depends on the dropdown at zone creation and cannot be chosen freely; a Free Zone cannot use custom nameservers.",
+  "steps": [
+   "Sign up at cloudns.net with your email and activate the account",
+   "Open DNS Hosting, click create zone and choose the Free zone type",
+   "Enter the prefix you want, pick .abrdns.com or .cloud-ip.cc from the dropdown and click CREATE",
+   "Add A/CNAME/MX records; for a changing IP enable a Dynamic DNS hostname"
+  ],
+  "risk": "ClouDNS decides the free suffixes and rotates them (the list has changed repeatedly), so the name is not yours; no Cloudflare and no custom nameservers, only its unicast servers; 50 records and 500K queries are not enough for a busy site; long-established but without an SLA, so do not make it the only home of an important site.",
+  "source": "cloudns.net Free DNS and Dynamic DNS pages (read 2026-12-03: Free Forever includes one DNS zone, 50 records, 500K queries a month, one mail forward, one dynamic DNS hostname and four unicast nameservers); official wiki article \"Free Zone\" (the free hostname is picked from a dropdown, and custom nameservers are not possible in a Free Zone); an October 2026 hands-on guide still lists .abrdns.com and .cloud-ip.cc in the zone-creation dropdown."
+ },
+ "js-org-free-subdomain": {
+  "title": "[Global] JS.ORG free subdomain: .js.org for open-source JavaScript projects",
+  "highlight": "A JavaScript community suffix since 2015 and already on the PSL: the site must be directly related to the JavaScript ecosystem (npm packages, JS tools, documentation sites), add a CNAME, open a pull request and it is live within 24 hours, with DNS run on Cloudflare.",
+  "regions": "[Global] GitHub account; site must be directly about JavaScript",
+  "value": "Free subdomain ($0/yr)",
+  "content": "JS.ORG has run since 2015 and gives .js.org subdomains to JavaScript ecosystem sites, with DNS on Cloudflare's free plan; the suffix is on the PSL. Put the site on GitHub Pages or another host that supports custom domains, add a one-line CNAME file (or set the custom domain in Pages settings), then open a pull request against js-org/js.org to add the subdomain to its list; it usually goes live within 24 hours. The name can be your GitHub username or the repository name. The content rule is strict: the site must be directly related to JavaScript, such as an npm package, a JS tool or a library's documentation; a site that merely uses JavaScript, a personal homepage or portfolio, a placeholder or an automatic redirect is rejected.",
+  "conditions": "A GitHub account and a live site; content must directly serve the JavaScript ecosystem, so personal blogs and portfolios are rejected; no placeholder pages or automatic redirects; a CNAME in the repo plus a pull request.",
+  "steps": [
+   "Publish the site on GitHub Pages or another host that supports a custom domain via CNAME",
+   "Add a CNAME file containing name.js.org, or set the custom domain in Pages settings",
+   "Fork js-org/js.org, add your subdomain to the list and open a pull request",
+   "After the merge takes effect within 24 hours, enable HTTPS at your host"
+  ],
+  "risk": "Reviewers check how closely the content relates to JavaScript, so an ordinary site is rejected; the subdomain is mainly a CNAME for a website and is not meant for email; a site that drifts off topic or stays empty can be removed; the name is tied to your GitHub username or repo, so a rename may need a new pull request.",
+  "source": "js.org website and js-org/js.org README (read 2026-12-03: running since 2015, four steps, live within 24 hours, DNS on Cloudflare, content must be directly related to the JavaScript ecosystem while personal pages, portfolios, placeholders and automatic redirects are rejected); publicsuffix.org list confirms js.org is on the PSL."
+ },
+ "dynv6-free-dynamic-dns": {
+  "title": "[Global] dynv6 free dynamic DNS: dynv6.net and more, IPv4/IPv6 updates",
+  "highlight": "A long-running free DynDNS: register and pick a hostname under dynv6.net, v6.army, v6.navy, v6.rocks and other suffixes, update A/AAAA and the IPv6 prefix automatically through REST, DynDNS2, SSH or TSIG, or delegate your own domain to it.",
+  "regions": "[Global] Free hostnames worldwide; own domains by NS delegation",
+  "value": "Free dynamic DNS ($0/yr)",
+  "content": "dynv6 is a free dynamic DNS service that has been running for years: register and pick a free hostname under dynv6.net, v6.army, v6.navy, v6.rocks or the other listed suffixes, then point your home connection or VPS at it. Updates are flexible: a REST API, the dyn.com-compatible DynDNS endpoint, a dedicated Update API that changes IPv4, IPv6 and the IPv6 prefix together, SSH public-key login and RFC2136/TSIG, plus ready-made scripts for routers and NAS boxes and webhooks when the IP changes. You can also delegate a domain you own to dynv6 by pointing its nameservers there. The site states it does not offer enterprise-grade DDoS protection or an SLA, so keep critical services elsewhere.",
+  "conditions": "Email signup; free hostnames use the official suffixes only; a free hostname cannot change nameservers to Cloudflare; your own domain must be delegated by NS; no SLA.",
+  "steps": [
+   "Register at dynv6.com with an email address (free)",
+   "Create a zone, pick an official free suffix and prefix to get a name such as yourname.dynv6.net",
+   "Generate a token and put the Update API or DynDNS URL into your router, NAS or server script",
+   "Pass ipv6prefix to update the IPv6 prefix; use lego or similar for DNS-01 certificates"
+  ],
+  "risk": "dynv6 owns the free hostnames and may change suffixes or quotas; a free hostname cannot be moved to Cloudflare, so you use its DNS; the site itself warns there is no enterprise protection and no SLA, so keep critical services off it; the token is the only key, so reset it if leaked.",
+  "source": "dynv6.com home page and API docs (read 2026-12-03: free hostname or delegate your own domain, listed suffixes including dynv6.net/v6.army/v6.navy/v6.rocks, REST/DynDNS/Update API/SSH/TSIG, IPv6 prefix and webhook updates, and the explicit note that it offers no enterprise-grade DDoS protection or SLA)."
+ },
+ "he-net-free-dns-ipv6-tunnel": {
+  "title": "[Global] Hurricane Electric free DNS plus IPv6 tunnel: many domains and a /48",
+  "highlight": "Two free services from a Tier 1 carrier in one entry: dns.he.net hosts several domains (dual stack, ALIAS/CAA/SRV/PTR, slave DNS, dynamic TXT for Let's Encrypt), while tunnelbroker.net hands out a free IPv6 tunnel and /48 prefix with nodes in Hong Kong, Singapore and Tokyo.",
+  "regions": "[Global] Free HE account; tunnel nodes worldwide",
+  "value": "Free DNS + /48 IPv6 ($0/yr)",
+  "content": "Hurricane Electric is a Tier 1 backbone carrier and gives away two things. First, dns.he.net hosted DNS: one account can hold multiple domains, answered over IPv4 and IPv6, with A, AAAA, ALIAS, CNAME, CAA, MX, NS, TXT, SRV, SSHFP, SPF and PTR records, reverse zones and slave DNS, plus Dynamic TXT for Let's Encrypt DNS-01; the gap is DNSSEC, which the site still lists as upcoming. Second, a 6in4 tunnel from tunnelbroker.net: if your host has a public IPv4 address that answers ICMP ping, you can create a tunnel, then request your own /48 IPv6 prefix; nodes include Hong Kong, Singapore, Tokyo, Frankfurt and London, and both routers and servers can be configured.",
+  "conditions": "A free HE account (tunnelbroker or IPv6 certification account); the tunnel needs a public IPv4 address that answers ICMP ping; hosted DNS needs your own domain with nameservers changed; no DNSSEC.",
+  "steps": [
+   "Register a free HE account at tunnelbroker.net (the password arrives by email)",
+   "Sign in to dns.he.net, add your domain and change its nameservers at the registrar as instructed",
+   "For IPv6, go back to tunnelbroker.net, click Create Regular Tunnel, enter your public IPv4 and pick a nearby node",
+   "Apply the generated configuration on your router or server, then request the /48 once the tunnel is up; use Dynamic TXT for Let's Encrypt DNS-01"
+  ],
+  "risk": "dns.he.net still has no DNSSEC, so keep security-sensitive domains elsewhere; the tunnel relies on protocol 41 and ICMP, which many NATs, firewalls and ISPs block, so home connections may not work; a free service has no SLA and HE can change it; the interface is old, so read the docs before configuring.",
+  "source": "dns.he.net home page (read 2026-12-03: free hosted DNS, multiple domains, dual stack, A/AAAA/ALIAS/CNAME/CAA/MX/NS/TXT/SRV/SSHFP/SPF/PTR, slave support, Dynamic TXT for Let's Encrypt, DNSSEC still upcoming); tunnelbroker.net home page (free 6in4 tunnel, own /48 prefix once the tunnel is up, nodes including Hong Kong, Singapore, Tokyo), with HE forum posts and 2026 guides confirming the public, ICMP-pingable IPv4 requirement."
+ },
+ "instinct-free-ai-agent": {
+  "title": "[Global] Instinct free AI assistant: no monthly fee in beta, own computer and phone line",
+  "highlight": "Text it or call it and it gets to work: it has its own cloud computer, browser, email address and phone line, so it can book, buy, chase refunds and call support, and it connects to Gmail, Calendar and 1Password; free during the beta, enter with a member's invite link or join the waitlist with your phone number.",
+  "regions": "[Global] Run by Spear Street Technology in the US; phone number plus invite or waitlist",
+  "value": "$0 (free in beta)",
+  "content": "Instinct is a personal AI assistant from Spear Street Technology in San Francisco, in invite-only beta since August 2026; its terms, revised on 17 November, say it is currently available without charge, and no monthly fee has been announced. There is no app to learn: text it on iMessage, WhatsApp or SMS, or call it, and it works inside its own cloud computer and browser to use websites, read email, order, book, call support and build itinerary pages or comparison tables. It has its own email address for signing up to services, can join group chats and take calls for you, and at app.instinct.com you can connect Google (Gmail, Calendar, Drive), 1Password and logins for any site, with read-only Plaid bank connections in the US. It remembers preferences such as airline, seat and hotel style, so it gets smoother over time.",
+  "conditions": "A phone number verified by SMS or WhatsApp; entry today is through an existing member's invite link, otherwise the waitlist at app.instinct.com; there is a daily usage allowance, so heavy use hits the cap first; purchases are confirmed with you before they happen.",
+  "steps": [
+   "Ask a friend who uses Instinct to have it send you an invite link",
+   "Without an invite, open app.instinct.com, enter your phone number and the 6-digit code to join the waitlist",
+   "Once in, connect the accounts you want in app.instinct.com, such as Gmail, Calendar and 1Password",
+   "Give it tasks right in iMessage, WhatsApp or SMS; it asks you to confirm before any purchase"
+  ],
+  "risk": "Free during the beta, but the terms reserve the right to start charging; a daily allowance exists and heavy tasks can use it up quickly; waitlist times vary and a used invite link stops working; the assistant can buy, refund and call on your behalf, so watch connected accounts and payment confirmations; call-making Concierge is an early feature that may not be available outside the US, and Plaid bank connections are US-only.",
+  "source": "instinct.com and its Terms of Service (read 2026-12-03, terms revised 2026-11-17: provided by Spear Street Technology, Inc., section 4 Fees states \"Instinct is currently available without charge to you\" while reserving the right to introduce fees; the site says you text or call it and that it can use a phone and computer the way you do); app.instinct.com login (phone number plus code, passkeys, waitlist status mentioned in the terms); TechCrunch 2026-09-09 (every Instinct has its own email address) and 2026-10-05 (group chats); hands-on reports from Katteb (2026-11-22) and MundoBug (2026-11-06) on the cloud computer and browser, roughly 5-10 invites per member, a daily allowance shown as a percentage, and connections to Google Workspace, 1Password and any site login."
  }
 }
