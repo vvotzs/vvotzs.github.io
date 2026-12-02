@@ -402,6 +402,50 @@
   ]
  },
  {
+  "id": "videoproc-christmas-advent-2026",
+  "dedup_key": "videoproc|software|global|christmas-advent-2026",
+  "title": "[全球]VideoProc圣诞日历2026：Converter AI V7.8＋26款软件全免费（$1,340，至12/27）",
+  "brand": "VideoProc",
+  "domain": "videoproc.com",
+  "category": "software",
+  "value": "26 款软件总值 $1,340＋Converter AI 终身授权版 $89.95",
+  "value_num": 1340,
+  "value_expected": 1340,
+  "cost": "真正免费",
+  "highlight": "填邮箱就领正版 Converter AI V7.8（锁在旧 AI 模型、无免费更新）外加 Ashampoo、Wise、DearMob 等 26 款软件，官方倒计时到 12-27 00:00",
+  "regions": "[全球] 线上领取，需有效邮箱并同意营销邮件；软件分 Windows / Mac 版",
+  "start": "2026-12-01",
+  "end": "2026-12-27",
+  "content": "VideoProc（Digiarty）第 2026 届圣诞日历：每天解锁一批合作方软件，目前 26 款全部可领，官方标称总值 $1,340。头牌是自家的 Converter AI 赠品版 V7.8，能转码、压缩、录屏、下载和用旧的 AI 模型做超分与补帧；Ashampoo WinOptimizer 28、Wise Care 365/Registry Cleaner/Data Recovery、DearMob iPhone Manager、Donemax NTFS for Mac、TTSFree AI 等一起送。点 Get It Now 填邮箱，下载链接与激活码直接发到邮箱，部分限量 1,000–1,500 份。",
+  "conditions": "成年即可，全球可领；每个赠品填有效邮箱并勾选接收邮件；部分礼品限量 200–1,500 份、先到先得；同一邮箱重复领取会被取消资格。",
+  "steps": [
+   "打开 videoproc.com/campaign/adventscalender.htm",
+   "在想要的软件卡点 Get It Now，填有效邮箱并勾选同意接收邮件",
+   "到邮箱收下载链接、激活码，按邮件里的版本安装",
+   "Converter AI 记得装 V7.8 赠品版，最新版要付费才解锁新 AI 模型"
+  ],
+  "url": "https://www.videoproc.com/campaign/adventscalender.htm",
+  "source": "VideoProc 官方圣诞日历页 2026-12-02 实读：26 款、标称总值 $1,340、Get It Now 填邮箱发下载链与激活码；Converter AI 赠品版锁 V7.8、最新 AI 模型与免费更新不可用；部分限量 1,000/1,500 份；页面倒计时脚本截至 Dec.27,2026 00:00；mydealz 2026-12-02 同题在架",
+  "risk": "Converter AI 赠品版只有 V7.8 的功能，最新的 AI 图像/音频模型与版本更新都不含；部分每日礼品在页面上会显示已过期；领取必须同意营销邮件；激活码一般绑单机，换电脑可能要重新领。",
+  "added_at": "2026-12-02T16:50:00+08:00",
+  "verified": true,
+  "last_verified": "2026-12-02",
+  "added": "2026-12-02",
+  "status": "active",
+  "kyc_level": "none",
+  "utility": 2,
+  "identity_requirement": "email",
+  "residency_requirement": "none",
+  "platform_requirement": [
+   "web"
+  ],
+  "phone_requirement": "none",
+  "funding_requirement": "none",
+  "geo_restriction": [
+   "GLOBAL"
+  ]
+ },
+ {
   "id": "lenny-product-pass-2026",
   "dedup_key": "lenny|software|global|product-pass-2026",
   "title": "[全球]Lenny's Product Pass：年付$200／Insider$400换34款工具一年（Cursor Pro、Google AI Pro仅Insider）",
@@ -2983,6 +3027,53 @@
   "funding_requirement": "direct_deposit",
   "geo_restriction": [
    "US"
+  ]
+ },
+ {
+  "id": "consorsbank-girokonto-200",
+  "dedup_key": "consorsbank|bank|de|girokonto-200",
+  "title": "[德区]Consorsbank Girokonto开户奖€200：连续3个月每月他行转入€1,500（1/31前申请）",
+  "brand": "Consorsbank",
+  "domain": "consorsbank.de",
+  "category": "bank",
+  "value": "€200（约 $232）",
+  "value_num": 200,
+  "value_expected": 200,
+  "cost": "需要交易量",
+  "highlight": "2027-01-31 前首次申请、02-20 前开户，前 4 个月内连续 3 个月每月从他行转入≥€1,500，并在第 3 个月前同意营销邮件",
+  "regions": "[德区] 德国境内个人新客，需德国地址与 Schufa 审核",
+  "start": "2026-11-03",
+  "end": "2027-01-31",
+  "content": "Consorsbank 对本行 Girokonto 新客发 €200 开户奖：2026-11-03 起提交、最晚 2027-01-31 申请，并在 2027-02-20 前完成开户。开户后前 4 个月内，要连续 3 个月每月从其他银行转入至少 €1,500，同时在开户后第 3 个月前于网银里打开邮件营销同意并保持到奖金入账。达标后奖金在次月入账。账户本身对 31 岁以下或月入≥€700 免费，否则 €4/月；Visa Card Debit 免费，girocard 可选免费加办。",
+  "conditions": "近 6 个月未持有 Consorsbank Girokonto 的个人新客，每人一次，联名户只算一次；需德国地址、通过 Schufa；奖金按收入计税，不可与其他 Consorsbank 活动叠加。",
+  "steps": [
+   "在 consorsbank.de/web/Girokonto 点 Girokonto eröffnen 填申请表（2027-01-31 前）",
+   "完成视频/身份验证并在 2027-02-20 前开户",
+   "前 4 个月内选连续 3 个月，每月从其他银行转入≥€1,500",
+   "在第 3 个月前到网银「Datenschutz > Produkte」打开邮件营销同意，保持到奖金到账"
+  ],
+  "url": "https://www.consorsbank.de/web/Girokonto",
+  "source": "Consorsbank 官方 Girokonto 页 2026-12-02 实读：200 Euro Prämie；2026-11-03 起申请、最晚 31.01.2027 申请、20.02.2027 前开户；开户后前 4 个月内连续 3 个月每月他行转入≥1,500 €；第 3 个月前给出 E-Mail 营销同意并保持到奖金入账；近 6 个月无本行 Girokonto；每客户一次、联名户共一次；奖金次月入账；账户 <31 岁或月入≥700 € 免费，否则 4 €/月；不可与其他活动叠加；奖金需缴所得税",
+  "risk": "三个月转账必须连续、金额足额，断一个月就作废；关户、改成联名户或撤销营销同意都可能被追回；奖金要等达标次月才入账；Schufa 不过就开不了户；奖金属于应税收入；这是德区产品，没有德国地址与税号基本走不通。",
+  "added_at": "2026-12-02T16:55:00+08:00",
+  "verified": true,
+  "last_verified": "2026-12-02",
+  "added": "2026-12-02",
+  "status": "active",
+  "kyc_level": "foreign_only",
+  "kyc_note": "需德国地址与 Schufa 审核，通常还要德国手机号；非德区居民基本无法开户",
+  "utility": 0,
+  "identity_requirement": "photo_id",
+  "residency_requirement": "local_resident",
+  "platform_requirement": [
+   "android",
+   "ios",
+   "web"
+  ],
+  "phone_requirement": "specific_country",
+  "funding_requirement": "min_deposit",
+  "geo_restriction": [
+   "DE"
   ]
  },
  {
@@ -21529,6 +21620,50 @@
   "dedup_key": "nevtan-mail|software|global|free-10-mailboxes"
  },
  {
+  "id": "aws-amplify-basic-free",
+  "dedup_key": "aws-amplify|cloud|global|basic-free",
+  "title": "[全球]AWS Amplify Basic永久免费档：25个应用＋2个后端，用满暂停不扣费",
+  "brand": "AWS Amplify",
+  "domain": "aws.amazon.com",
+  "category": "cloud",
+  "value": "每月 $0：25 个应用、2 个后端、100GB 流量",
+  "value_num": 0,
+  "value_expected": 0,
+  "cost": "真正免费",
+  "highlight": "托管、PostgreSQL 数据库、登录与 Data API 全在 Basic 里；额度用尽资源暂停到下月，官方写明 Basic 永不产生费用",
+  "regions": "[全球] 线上，需 AWS 账号（注册通常要信用卡验证）",
+  "start": "",
+  "end": "",
+  "content": "AWS Amplify 把前端托管、后端（PostgreSQL 数据库 + 登录 + Data API）合成一个套餐。Basic 档 $0/月：最多 25 个应用（各 2 个环境）、合计 2 个后端与 10 个分支；托管每月 5 vCPU 小时 + 400 GB 小时内存，后端每个 100 BCU 小时、1GB 数据库存储；另含 100GB 数据传输与 100 万次请求，以及 WAF 与 Shield Standard。额度用完对应的资源会暂停到下次重置，不会自动跳到付费档，也不会补扣费用。",
+  "conditions": "需要一个 AWS 账号，注册通常要信用卡验证（Basic 本身不产生费用）；单账号 25 应用、2 后端、10 分支；额度用满即暂停，不自动升级。",
+  "steps": [
+   "登录 AWS 控制台，打开 Amplify 并选 Basic 计划",
+   "连接 Git 仓库或上传构建，创建第一个应用与前端环境",
+   "需要数据库和登录时再建后端（PostgreSQL + Auth + Data API）",
+   "在 Amplify 用量面板看剩余额度，用满后等次月重置"
+  ],
+  "url": "https://aws.amazon.com/amplify/pricing/",
+  "source": "AWS 官方 Amplify 定价页 2026-12-02 实读：Basic $0/mo，25 个应用各 2 环境、2 个后端与 10 分支、托管 5 vCPU-hrs 与 400 GB-hrs、每后端 100 BCU-hrs 与 1GB 数据库、100GB 数据传输与 1M 请求、WAF 与 Shield Standard；原文写明额度用完该资源暂停到下月、Basic never costs you anything；Pro $20/月、Pro Plus $45/月",
+  "risk": "注册 AWS 账号一般要绑信用卡，别误开其他计费服务；额度用满只是暂停，整个站点会停到下月；后端数据库只有 1GB，超了要升 Pro（$20/月）；Pro 以上超量可按开并设上限。",
+  "added_at": "2026-12-02T17:05:00+08:00",
+  "verified": true,
+  "last_verified": "2026-12-02",
+  "added": "2026-12-02",
+  "status": "active",
+  "kyc_level": "none",
+  "utility": 2,
+  "identity_requirement": "email",
+  "residency_requirement": "none",
+  "platform_requirement": [
+   "web"
+  ],
+  "phone_requirement": "none",
+  "funding_requirement": "none",
+  "geo_restriction": [
+   "GLOBAL"
+  ]
+ },
+ {
   "id": "kimi-for-science-2026",
   "dedup_key": "kimi|ai|global|for-science-2026",
   "title": "[全球]Kimi for Science科研计划：入选最高¥15万API额度（≈70亿tokens，首期12/8截止）",
@@ -22756,6 +22891,94 @@
   "added_at": "2026-11-27T09:46:00+08:00",
   "kyc_level": "none",
   "utility": 0
+ },
+ {
+  "id": "qualia-50-compute-credits-launch",
+  "dedup_key": "qualia|ai|global|50-compute-credits-launch",
+  "title": "[全球]Qualia（Quadrillion）新号送50算力点数：Free档即领、24小时内用掉（12-03 02:00关）",
+  "brand": "Qualia",
+  "domain": "quadrillion.ai",
+  "category": "ai",
+  "value": "50 compute credits（创始人称 50 GPU 小时）",
+  "value_num": 0,
+  "value_expected": 0,
+  "cost": "真正免费",
+  "highlight": "官网 Free 档横幅：新账号 +50 compute credits，领取后 24 小时内用掉；活动到美东 12-02 13:00（= 12-03 02:00 新加坡时间）关闭",
+  "regions": "[全球] 线上注册，美东 12-02 13:00 截止；部分流程可能要非 +86 手机号",
+  "start": "",
+  "end": "2026-12-02",
+  "content": "Qualia 是 Quadrillion Labs 的科研智能体，按 agent 用量与 compute credits 两类计费。Free 档永久 $0：每月 4 credits、10GB workspace、每月重置；活动期间新注册账号额外送 50 credits，须在领取后 24 小时内跑完，官方横幅写明到美东 12 月 2 日 13:00（新加坡时间 12 月 3 日 02:00）结束。创始人在 X 与 HN 把这份礼包说成 50 GPU 小时，定价页只写 50 compute credits，未给换算比例。",
+  "conditions": "仅限新注册账号；Free 档赠送的 50 credits 24 小时内有效；Pro/Max 的加赠随首个付费月到账且不过期；需下载桌面端或在网页端跑 agent。",
+  "steps": [
+   "打开 quadrillion.ai/pricing，在 Free 档点 Start for free 注册",
+   "下载桌面端（macOS/Windows）或进入网页工作区",
+   "新建 workspace 并跑一个任务，50 credits 随新号自动入账",
+   "在 My usage 里确认余额与到期时间，24 小时内用完"
+  ],
+  "url": "https://quadrillion.ai/pricing",
+  "source": "Qualia（Quadrillion Labs）官方定价页 2026-12-02 实读：Free 档 $0 forever、4 compute credits/月、10GB workspace、Monthly、超限暂停；横幅 +50 compute credits、Ends Dec 2, 1:00 PM EST；脚注写明 Free 档每个新账号都送、24 小时内用掉，Pro/Max 随首个付费月到账且不过期；创始人 X/HN 帖称 50 free GPU-hours（换算官方未公布）",
+  "risk": "50 credits 能跑多少 GPU 时间官方未公布，大任务可能很快用完；24 小时内不用就作废；据用户反馈跑到一半可能要求绑定手机号且不收 +86（未核实）；Pro「首月免费」到期自动转 $20/月，不想付费要提前取消；免费档超限会暂停到下次重置。",
+  "added_at": "2026-12-02T16:45:00+08:00",
+  "verified": true,
+  "last_verified": "2026-12-02",
+  "added": "2026-12-02",
+  "status": "expiring_soon",
+  "kyc_level": "none",
+  "utility": 2,
+  "identity_requirement": "email",
+  "residency_requirement": "none",
+  "platform_requirement": [
+   "web"
+  ],
+  "phone_requirement": "none",
+  "funding_requirement": "none",
+  "geo_restriction": [
+   "GLOBAL"
+  ]
+ },
+ {
+  "id": "roamless-traveldlz35-35off",
+  "dedup_key": "roamless|esim|global|traveldlz35-35off",
+  "title": "[全球]Roamless合作码TRAVELDLZ35：eSIM全场65折，仅12/2当天",
+  "brand": "Roamless",
+  "domain": "roamless.com",
+  "category": "esim",
+  "value": "全场 35% off（无上限）",
+  "value_num": 0,
+  "value_expected": 0,
+  "cost": "需要交易量",
+  "highlight": "结算页填 TRAVELDLZ35，Credits、固定套餐与 Unlimited 一律减 35%，折扣只作用于套餐价、不含服务费",
+  "regions": "[全球] Roamless App 与网页结算，覆盖 200+ 目的地",
+  "start": "2026-11-20",
+  "end": "2026-12-02",
+  "content": "travel-dealz 与 Roamless 的合作码 TRAVELDLZ35：买 Roamless Credits、固定数据套餐或 Unlimited 套餐，在结算页 Apply Promo Code 里填码，价格直接减 35%，折扣不适用于服务费。官方促销码页目前只公示 WEB101（新客首单 9 折）和 Cyber Monday 30% 横幅，没有列出这个码，属于第三方合作码，只到 2026-12-02。想拿新客赠金的话，App 内还能叠加 TRAVELZD5（$3.75 加自动到账 $1.25，共 $5 额度）。",
+  "conditions": "结算时填码才生效，事后不能补；仅 2026-12-02 当天有效；折扣只减套餐价、不减服务费；不能与其他促销码叠加；需 eSIM 兼容且无锁设备。",
+  "steps": [
+   "下载 Roamless App 或打开 roamless.com 并登录",
+   "选好 Credits、数据套餐或 Unlimited 套餐",
+   "在 Review & Pay 页面点 Apply Promo Code，填 TRAVELDLZ35 并确认价格已减 35%",
+   "核对折后价与服务费后付款，12/2 当天完成"
+  ],
+  "url": "https://roamless.com/promo-code",
+  "source": "travel-dealz 2026-12-01 报道（TRAVELDLZ35，35% off Roamless Credits、数据套餐与 Unlimited，有效期 2026-11-20 至 2026-12-02，折扣只作用于价格不包括服务费）＋ Roamless 官方促销码页 2026-12-02 实读（当前只公示 WEB101 新客 10% 与 Cyber Monday 30% 横幅，未列此码）→ 按第三方合作码收录",
+  "risk": "官网没有公示这个码，随时可能提前失效；只减价格不减服务费，小额订单实付差额会小于 35%；不能与 WEB101 或其他码叠加；12-02 之后失效；eSIM 安装后不可转移。",
+  "added_at": "2026-12-02T17:00:00+08:00",
+  "verified": true,
+  "last_verified": "2026-12-02",
+  "added": "2026-12-02",
+  "status": "expiring_soon",
+  "kyc_level": "none",
+  "vowifi": "n/a",
+  "utility": 0,
+  "platform_requirement": [
+   "android",
+   "ios"
+  ],
+  "funding_requirement": "purchase",
+  "geo_restriction": [
+   "GLOBAL"
+  ],
+  "cn_usable": true
  },
  {
   "id": "thai-aipass-gemini-enterprise-free",

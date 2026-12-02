@@ -2188,6 +2188,19 @@ def compact_html(page: str) -> str:
 # 与站内「详情页」入口一个不会 404 的落脚点；已过期条目也照样生成，并在页顶
 # 挂一条归档提示，这样当年发出去的链接永远能打开。
 CAT_ICON = {"ai": "ai", "crypto": "crypto", "bank": "bank", "cloud": "cloud", "esim": "esim", "software": "software"}
+
+# 结构化数据的 Product.category：固定英文层级路径（纯文本 `>`），
+# 不跟页面可见分类名走。Google 那边报 `Invalid value in field "category"`
+# 就是因为中文页塞中文名、之前还出现过 HTML 实体 `&gt;`；
+# 这里只用于 JSON-LD，页面展示与 CAT_META / CAT_EN 一概不动（2026-12-02 Zov 拍板方案 A）。
+CAT_LD = {
+    "ai": "Software > AI Tools",
+    "crypto": "Finance > Cryptocurrency",
+    "bank": "Finance > Banking & Cards",
+    "cloud": "Cloud Computing > VPS & Domains",
+    "esim": "Telecommunications > eSIM & Mobile",
+    "software": "Software > Digital Services",
+}
 DP_FAV_JS = (
     "<script>window.__favFallback=function(i){i.style.display='none';"
     "var f=i.nextElementSibling;if(f&&f.classList.contains('fav-fallback'))f.style.display='grid';};</script>"
@@ -2540,6 +2553,17 @@ def render_deal_page(deal: dict, en: dict, lang: str, today, en_map: dict, relat
         offer["ineligibleRegion"] = ineligible_region
     if deal.get("end"):
         offer["priceValidUntil"] = str(deal["end"]) + "T23:59:59+08:00"
+    # validFrom：Google Merchant listings 的必填项。取条目自己的明确开始日（start）与
+    # 入库日（added）里更早的那天；两者都没解析出合法日期时才退回今天，避免写出非 ISO 串。
+    valid_from = ""
+    for raw in (deal.get("start"), added_day(deal, today)):
+        text = str(raw or "").strip()[:10]
+        if text and parse_date(text):
+            if not valid_from or text < valid_from:
+                valid_from = text
+    if not valid_from:
+        valid_from = today.isoformat()
+    offer["validFrom"] = valid_from + "T00:00:00+08:00"
     ld.append({
         "@context": "https://schema.org",
         "@type": "Product",
@@ -2549,7 +2573,7 @@ def render_deal_page(deal: dict, en: dict, lang: str, today, en_map: dict, relat
         "url": canon,
         "image": [og_image],
         "brand": {"@type": "Brand", "name": brand_txt},
-        "category": cat_plain,
+        "category": CAT_LD.get(cat, CAT_LD["software"]),
         "offers": [offer],
     })
     # HowTo：只要这一条有参与步骤就额外输出一份（与 Offer 并列，不抢它的位置）。

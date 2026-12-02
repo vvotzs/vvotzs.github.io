@@ -56,6 +56,8 @@ def _types(node: object) -> set[str]:
 
 # eligibleRegion / ineligibleRegion 只允许 ISO 3166-1 alpha-2 与四个区域代号
 _ISO_ALPHA2 = re.compile(r"^[A-Z]{2}$")
+_ISO_DT = re.compile(r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}([+-]\d{2}:\d{2}|Z)$")
+_HTML_ENTITY = re.compile(r"&(?:[a-zA-Z]+|#\d+);")
 _REGION_TOKENS = {"EEA", "EU", "APAC", "ASIA", "SEA"}
 
 
@@ -84,7 +86,34 @@ def _offer_errors(node: dict) -> list[str]:
     for key in ("name", "description", "url", "availability"):
         if not str(node.get(key) or "").strip():
             errs.append(f"Offer 缺字段 {key}")
+    valid_from = str(node.get("validFrom") or "").strip()
+    if not valid_from:
+        errs.append("Offer 缺字段 validFrom")
+    elif not _ISO_DT.match(valid_from):
+        errs.append(f"Offer 的 validFrom 不是 ISO-8601：{valid_from!r}")
     errs += _region_errors(node)
+    return errs
+
+
+def _product_errors(node: dict) -> list[str]:
+    """Product.category 必须是纯文本英文层级路径（`Software > AI Tools`）。
+
+    Google 会因为中文分类名或 HTML 实体（`&gt;`）报 Invalid value in field "category"，
+    所以这里硬性要求 ASCII、带 ` > ` 分隔且不含实体。
+    """
+    errs: list[str] = []
+    cat = str(node.get("category") or "").strip()
+    if not cat:
+        errs.append("Product 缺字段 category")
+    elif _HTML_ENTITY.search(cat) or "<" in cat or ">" in cat.replace(" > ", ""):
+        errs.append(f"Product 的 category 含 HTML 实体 / 标签：{cat!r}")
+    elif " > " not in cat:
+        errs.append(f"Product 的 category 不是层级路径：{cat!r}")
+    elif not cat.isascii():
+        errs.append(f"Product 的 category 含非 ASCII 字符：{cat!r}")
+    offers = node.get("offers")
+    if not isinstance(offers, list) or not offers:
+        errs.append("Product 没有 offers 数组")
     return errs
 
 
@@ -178,6 +207,11 @@ def check_jsonld(root: Path = ROOT, expected_howto: dict[str, bool] | None = Non
                 errors.append(f"{rel}：缺 Offer 结构化数据")
             for offer in offers:
                 errors += [f"{rel}：{msg}" for msg in _offer_errors(offer)]
+            products = [n for node in objects for n in _walk_type(node, "Product")]
+            if not products:
+                errors.append(f"{rel}：缺 Product 结构化数据")
+            for product in products:
+                errors += [f"{rel}：{msg}" for msg in _product_errors(product)]
             howtos = [n for node in objects for n in _walk_type(node, "HowTo")]
             if expected.get(rel) and not howtos:
                 errors.append(f"{rel}：有参与步骤但没有 HowTo 结构化数据")

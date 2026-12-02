@@ -25,6 +25,7 @@ assets/                             css / js / 本地品牌图标（48×48 WebP�
 ```bash
 python3 scripts/maintain_deals.py   # 去重、补 added_at、标状态、归档、写 meta 与 sitemap
 python3 scripts/build_site.py       # 生成全部页面；任一校验不过就构建失败
+python3 scripts/indexnow_submit.py # 按 sitemap 分片推 IndexNow（自动排除 /404.html 与临时文件）
 ```
 
 - `build_site.py` 内含 `validate()`、`check_en_pages()`（英文页不许残留中日文）、`check_descriptions()`（120–156 字）与结构化数据体检，失败即中止。
