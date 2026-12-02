@@ -3200,6 +3200,137 @@
    "entry_url": "https://www.getopensim.com/resources/category/esim-news",
    "zero_streak": 0,
    "note": "Zov 于 2026-12-02 指定收录（同批的 MyBestSim 未选）。eSIM 服务商 OpenSim 自营的行业资讯栏目，专写 eSIM、漫游、航司 Wi-Fi、卫星与卖流量的旅行 App（Klook、Revolut Mobile、ING eSIM、Opera 等）的合作与上新。**抓取坑（2026-12-02 实测）**：分类页 `/resources/category/esim-news` 200 / 15,397 B，但正文是 Next.js App Router 客户端渲染，HTML 里只有「Loading page...」，**列表和正文都读不到**；`<title>` 与 `meta description` 仍由服务端直出，所以单篇 `/resources/<slug>`（200 / 24 KB，正文在 `self.__next_f` 的 RSC 流里）只能先靠这两个字段判断值不值得读，需要全篇时用浏览器会话。**增量入口改用 `sitemap.xml`**（200 / 25,134 B，2,057 个 loc，其中 1,809 条 /resources/ 文章带 lastmod，按日期分桶：2026-12-01 有 191 条、11-24 有 99 条、09-07 有 45 条），按 lastmod ≥ 上轮日期取新稿；robots 的 `*` 与 `OAI-SearchBot` 两段规则相同，全站 Allow，只禁 `/api/`、`/esim/activate`、`/esim/checkout`、`/esim/orders`、`/esim/top-up`、`/r/` 等账户与下单路径，读资源页不触犯。**口径**：只作线索——合作活动、免费额度与资费一律回运营商/服务商官方页核，第三方报道里的价格与截止日不得直接转载；无时间点的常青指南（「何时安装 eSIM」这类）不收，只取带日期的合作、上新与促销稿。"
+  },
+  {
+   "id": "monpetitforfait",
+   "name": "MonPetitForfait（法国移动资费与旅行 eSIM 优惠码）",
+   "url": "https://www.monpetitforfait.com/",
+   "tier": "P1",
+   "entry_type": "rss",
+   "cadence_h": 24,
+   "categories": [
+    "esim"
+   ],
+   "lang": "fr",
+   "status": "active",
+   "added_at": "2026-12-02T13:53:00+09:00",
+   "entry_url": "https://www.monpetitforfait.com/feed",
+   "zero_streak": 0,
+   "note": "2026-12-02 浏览器实测：/feed 与 /actualites/feed 均直出 WordPress RSS 2.0 XML（fr-FR，最新 2026-12-01）；/sitemap.xml（301 至 sitemap_index.xml）含 esim-comparisons 与 carrier_deals 子地图；/robots.txt 返回 PERMISSION_DENIED。重点对照页 /esim-international/code-promo-esim 追踪 Saily、Airalo、Kolet（MPF20）及法国免费流量活动。",
+   "last_checked_at": "2026-12-02T13:20:00+08:00"
+  },
+  {
+   "id": "adslzone",
+   "name": "ADSLZone（西班牙电信资费与 eSIM 快讯）",
+   "url": "https://www.adslzone.net/",
+   "tier": "P1",
+   "entry_type": "rss",
+   "cadence_h": 24,
+   "categories": [
+    "esim"
+   ],
+   "lang": "es",
+   "status": "active",
+   "added_at": "2026-12-02T13:53:00+09:00",
+   "entry_url": "https://www.adslzone.net/feed/",
+   "zero_streak": 0,
+   "note": "2026-12-02 浏览器实测：/feed（301 至 /feed/）直出全文 RSS 2.0 XML（es，最新 2026-12-01），/esim/feed 不可访问；/sitemap.xml（301 至 sitemap_index.xml）可用；robots.txt 允许通用抓取，仅禁 /foro/、/page/ 等。抓全站 feed 后按标题/标签筛免费流量与 eSIM 活动（如 Lowi 100GB 免费、Digi/O2 eSIM）。",
+   "last_checked_at": "2026-12-02T13:20:00+08:00"
+  },
+  {
+   "id": "bandaancha",
+   "name": "BandaAncha（西班牙电信新闻与 eSIM 标签）",
+   "url": "https://bandaancha.eu/",
+   "tier": "P1",
+   "entry_type": "list",
+   "cadence_h": 24,
+   "categories": [
+    "esim"
+   ],
+   "lang": "es",
+   "status": "active",
+   "added_at": "2026-12-02T13:53:00+09:00",
+   "entry_url": "https://bandaancha.eu/articulos/etiqueta-esim",
+   "zero_streak": 0,
+   "note": "2026-12-02 浏览器实测：无 RSS（/rss、/feed 不可访问），/articulos/etiqueta-esim 标签归档页可直读（共 2 页）；robots.txt 开放文章区（禁 /frm/ 等论坛路径），声明 sitemap.gz。覆盖西班牙 0€ 保号 eSIM（如 Pepephone）及银行跨界 eSIM 动态。 **2026-12-02 复核**：本机裸 curl 直连 https://bandaancha.eu/articulos/etiqueta-esim 返回 HTTP 403（机房出口被拦），需浏览器会话打开；也可用 web_search site:bandaancha.eu 兜底，连续 403 记「被拦」不当停更。",
+   "last_status": "blocked_direct_curl",
+   "last_checked_at": "2026-12-02T13:20:00+08:00"
+  },
+  {
+   "id": "exiap",
+   "name": "Exiap（国际汇款免手续费与银行指南）",
+   "url": "https://www.exiap.com/",
+   "tier": "P2",
+   "entry_type": "list",
+   "cadence_h": 168,
+   "categories": [
+    "bank"
+   ],
+   "lang": "en",
+   "status": "active",
+   "added_at": "2026-12-02T13:53:00+09:00",
+   "entry_url": "https://www.exiap.com/sitemap_index.xml",
+   "zero_streak": 0,
+   "note": "2026-12-02 浏览器实测：/feed 虽返回 XML 但为 0 条空频道，勿走 RSS；robots.txt 声明 /sitemap_index.xml（含 guidepages-sitemap.xml，lastmod 至 2026-12-01）且 /guides 可直读，禁 /wp-admin/ 与 *?s=。追踪 Wise 等首笔免手续费汇款优惠。",
+   "last_checked_at": "2026-12-02T13:20:00+08:00"
+  },
+  {
+   "id": "monito",
+   "name": "Monito（多语言汇款、返现卡与 eSIM 维基）",
+   "url": "https://www.monito.com/",
+   "tier": "P2",
+   "entry_type": "list",
+   "cadence_h": 168,
+   "categories": [
+    "bank",
+    "esim"
+   ],
+   "lang": "en",
+   "status": "active",
+   "added_at": "2026-12-02T13:53:00+09:00",
+   "entry_url": "https://www.monito.com/sitemap.xml",
+   "zero_streak": 0,
+   "note": "2026-12-02 浏览器实测：无 RSS（/feed、/rss.xml 不可访问）；robots.txt 允许通用抓取（禁 /app/、mode=live 及 SimplePie/AhrefsBot 等），声明 /sitemap.xml（含 wiki-sitemap.xml 子索引）；/en/wiki 可直读。覆盖数字银行返现、汇款优惠与 MONITO15/MONITO10 等 eSIM 码。 **2026-12-02 复核**：本机裸 curl 直连 https://www.monito.com/sitemap.xml 返回 HTTP 403，需浏览器会话或 web_search site:monito.com 兜底，连续 403 记「被拦」。",
+   "last_status": "blocked_direct_curl",
+   "last_checked_at": "2026-12-02T13:20:00+08:00"
+  },
+  {
+   "id": "arageek-tech",
+   "name": "Arageek Tech（中东阿拉伯语科技与 eSIM 动态）",
+   "url": "https://www.arageek.com/tech",
+   "tier": "P2",
+   "entry_type": "list",
+   "cadence_h": 168,
+   "categories": [
+    "esim",
+    "software"
+   ],
+   "lang": "ar",
+   "status": "active",
+   "added_at": "2026-12-02T13:53:00+09:00",
+   "entry_url": "https://www.arageek.com/sitemap.xml",
+   "zero_streak": 0,
+   "note": "2026-12-02 浏览器实测：无 RSS（/feed、/tech/feed 返回 Not found）；robots.txt 开放文章区（禁 /wp-admin/、/*.json$、/apps/ 等）；/sitemap.xml 可直读，含 tech-sitemap 1–4（最新更新至 2026-12-02）。填补阿拉伯语科技/eSIM 报道空白。",
+   "last_checked_at": "2026-12-02T13:20:00+08:00"
+  },
+  {
+   "id": "alcoupon-sa",
+   "name": "Al Coupon（沙特/海湾阿拉伯语优惠站）",
+   "url": "https://saudi.alcoupon.com/ar",
+   "tier": "P2",
+   "entry_type": "list",
+   "cadence_h": 168,
+   "categories": [
+    "esim",
+    "software"
+   ],
+   "lang": "ar",
+   "status": "active",
+   "added_at": "2026-12-02T13:53:00+09:00",
+   "entry_url": "https://saudi.alcoupon.com/ar/sitemap",
+   "zero_streak": 0,
+   "note": "2026-12-02 浏览器实测：无 XML RSS/Sitemap（/feed、/sitemap.xml 不可访问）；robots.txt 设 Crawl-delay: 10 且禁 /search/；/ar/sitemap HTML 站点地图可直读。覆盖海湾六国及埃及旅行 eSIM 折扣码（如 Roamless、Numero）。",
+   "last_checked_at": "2026-12-02T13:20:00+08:00"
   }
  ],
  "paused_sources": [
