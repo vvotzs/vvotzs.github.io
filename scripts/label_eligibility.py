@@ -921,6 +921,15 @@ ELIG.update(
     }
 )
 
+# 2026-12-03：Holafly Always On 需先买一次套餐；Almond eSIM 日本国内按量赠送 1GB。
+ELIG.update(
+    {
+        "holafly-always-on-1gb-monthly": {
+            "identity": "email", "funding": "purchase", "geo": ["GLOBAL"],
+        },
+    }
+)
+
 # 非 Bank / eSIM 分类里也手工挂了这组字段的条目（AI / 云 / 软件共 15 条）。
 # main() 对这两类以外的条目一律清空字段以回到默认值，跑一次就会把它们删掉，
 # 所以这里显式保留：只有明确列出的 id 才能留在非 Bank / eSIM 分类里。
@@ -939,6 +948,15 @@ KEEP_EXTRA = {
     "rikkahub-android-llm-client",
     "simhub-esim-reader-vowifi",
     "ipv64-free-dyndns", "kiroween-2026-4000-credits",
+    # 2026-12-03 软件 / 云 / AI 条目（平台徽标与资格字段需保留）
+    "microsoft-ai-agents-for-beginners", "anthropics-agent-skills-repo",
+    "wallstreet-explainer-skill", "pocketpal-ai-offline",
+    "chatterui-android-local-llm", "vercel-labs-skills-cli",
+    "nutlope-hallmark-design-skill", "ai-website-cloner-template",
+    "google-colab-free-gpu", "lightning-ai-free-gpu-hours",
+    "modal-starter-30-free-compute", "eu-org-free-domain",
+    "huggingface-free-tier-spaces", "privro-local-transcribe-captions-voice",
+    "agentusecases-ai-library", "saient-local-ai-workshop", "box-simular-cloud-desktop", "airtap-invite-only-assistant", "sansa-temple-3d", "motion-prompt-library", "newsnow-realtime-news-aggregator",
     # 2026-11-23 crypto 比赛 7 条
     "tradingview-cme-the-leap-nov2026", "gnoland-gnome-tavern-hackathon",
     "gensyn-agent-arena-evidence-mining", "immunefi-base-everest-audit-comp",

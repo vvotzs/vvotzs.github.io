@@ -10539,25 +10539,6 @@
   "risk": "The official page only opens inside the Doubao desktop app, and the credit expiry, whether it covers video generation or Pro models, and the voucher value and validity are not stated publicly, so the benefits page and the voucher govern; the credits are not general Doubao points; one invitee per inviter; rules changed several times on launch day, so stock and eligibility follow the client.",
   "source": "Doubao official campaign page (read 2026-12-01: titled Doubao Work onboarding gift, web view only shows \"open this page in the Doubao desktop app\") + third-party hands-on checks with screenshots (Cyber Egg, AI Tech, 5py, 2026-11-30: 11/30–12/13, passphrase, 1,000 credits, once per account, no card, voucher needs one invitee; the official page does not show the rules as text)"
  },
- "tencent-lighthouse-workbuddy-free-month": {
-  "title": "[CN] Tencent Cloud Lighthouse × WorkBuddy: one month of 2C2G4M free (until 12/31, daily quota)",
-  "brand_en": "Tencent Cloud",
-  "highlight": "Summon the Tencent Lighthouse expert in WorkBuddy Personal, complete the Tencent Cloud OAuth and one chat, then claim a free month of the entry 2C2G4M Lighthouse server; 900 new servers and 50 renewals a day, Beijing/Shanghai/Guangzhou only",
-  "regions": "[CN] A real-name Tencent Cloud China account; Beijing, Shanghai and Guangzhou",
-  "value": "1 month 2C2G4M (about ¥60)",
-  "end": "2026-12-31",
-  "content": "A joint Tencent Cloud Lighthouse and WorkBuddy benefit: in WorkBuddy Personal open Tencent Experts, choose the Tencent Lighthouse expert and summon it, authorise the Lighthouse connector through Tencent Cloud OAuth, then send one Lighthouse-related instruction for a valid conversation, and claim on the Lighthouse Agent campaign page. The new-purchase tier is a free month of the entry 2-core 2GB 4Mbps Lighthouse server, 900 a day; the renewal tier gives holders of the entry 2C2G4M or 4C4G3M instance one free month, 50 a day each. Regions are Beijing, Shanghai and Guangzhou with any image. Stock refreshes at midnight and the campaign ends 31 December 2026.",
-  "conditions": "WorkBuddy Personal (Business cannot join) plus a real-name Tencent Cloud China account under the same real-name entity; complete the expert authorisation and at least one chat; one participation per real-name entity, new purchase or renewal but not both, and one renewal plan only; collaborators and sub-accounts excluded.",
-  "steps": [
-   "Sign in to WorkBuddy Personal, find the Tencent Lighthouse expert under Experts, Skills and Connectors and summon it",
-   "Open the Lighthouse operations connector and authorise it with your Tencent Cloud account (default permissions are fine)",
-   "Send a Lighthouse instruction, such as listing the Lighthouse instances in the account, to complete a valid conversation",
-   "Return to the Lighthouse Agent campaign page, tap Claim, and choose new purchase or renewal with its region",
-   "Order at ¥0 and keep using the expert for operations once the server is up"
-  ],
-  "risk": "Stock drops at midnight and goes first come, first served, so missing out is normal; one participation per real-name entity and new purchase or renewal but not both; collaborators, sub-accounts and WorkBuddy Business cannot join; a claimed server cannot be returned or changed in region or spec; renewals only accept the entry 2C2G4M or 4C4G3M.",
-  "source": "Tencent Cloud developer community official article (2026-11-16, read 2026-12-01: free new 2C2G4M for one month, 900 a day; renewals 2C2G4M or 4C4G3M, 50 a day each; Beijing/Shanghai/Guangzhou; stock at midnight; WorkBuddy Personal; once per real-name entity; new purchase or renewal but not both) + Lighthouse Agent campaign page (2026-12-01: AI expert benefit claim still live)"
- },
  "cottage-5-credit-trial": {
   "title": "[Global] Cottage: $5 trial credit for new accounts, 117 open-source apps from $1.50/mo billed hourly",
   "brand_en": "Cottage",
@@ -11252,15 +11233,16 @@
   "highlight": "Free at €0 with no payment details, one per person: 100MB for 7 days in 52 single-country plans, including mainland China, Hong Kong, Japan, South Korea, Singapore, Thailand, the UK and Canada, but not the US or EU; the same eSIM can be topped up with 5, 10 or 20GB",
   "regions": "[Multi-region] 52 single-country plans; mainland China and Hong Kong included, the US and EU countries excluded",
   "value": "100MB / 7 days (about €1.49)",
-  "content": "POVNOMAD prices its trial page by country, and every destination shows €0.00 through 2026: pick one, enter an email, and the QR code and ICCID arrive right away. Install it at home over Wi-Fi and it only starts working once you enable data roaming in the destination. The 100MB covers maps, WhatsApp and a taxi app, then data simply stops with no automatic charge; afterwards you can add 5, 10 or 20GB to the same eSIM without a new QR code. From 1 January 2027 the trial costs €1.49.",
+  "content": "POVNOMAD prices its trial page by country, and every destination shows €0.00 through 2026: pick one, enter an email, and the QR code and ICCID arrive right away. Install it at home over Wi-Fi and it only starts working once you enable data roaming in the destination. The 100MB covers maps, WhatsApp and a taxi app, then data simply stops with no automatic charge; afterwards you can add 5, 10 or 20GB to the same eSIM without a new QR code. From 1 January 2027 the trial costs €1.49. Field note: from mainland China the checkout may not offer China as a destination, so use an IP in a supported region such as Germany; the eSIM installs directly from the web checkout, no app needed.",
   "conditions": "One free test per person; an unlocked eSIM-capable phone; email only, no payment details; data works only in the chosen country; free until 31 December 2026.",
   "steps": [
    "Open the POVNOMAD trial page and pick a destination (mainland China and Hong Kong are separate plans)",
    "Enter your email and order; the QR code and ICCID arrive within minutes with no payment details",
    "Install the eSIM over Wi-Fi before you fly and enable data roaming for that line on arrival",
-   "Data stops when used up; top up the same eSIM with 5, 10 or 20GB to keep going"
+   "Data stops when used up; top up the same eSIM with 5, 10 or 20GB to keep going",
+   "If the page will not open or China is not selectable from your connection, use an IP in a supported region such as Germany; install straight from the web checkout without the app"
   ],
-  "risk": "Only 100MB, which a few minutes of video will use up; the 52 destinations exclude the US and major EU countries, so it is no use there; each plan covers one country only; the mainland plan runs on the local network and the site does not say whether Google or WhatsApp work over it, so do not treat it as a VPN; the seven days start on the first connection abroad, not at installation; top-ups cost the normal price.",
+  "risk": "Only 100MB, which a few minutes of video will use up; the 52 destinations exclude the US and major EU countries, so it is no use there; each plan covers one country only; the mainland plan runs on the local network and the site does not say whether Google or WhatsApp work over it, so do not treat it as a VPN; the seven days start on the first connection abroad, not at installation; top-ups cost the normal price. A mainland connection may not be able to select China, so switch to a supported-region IP. Install from the web page after checkout; the app is optional.",
   "source": "POVNOMAD official try-esim page (read 2026-12-02: €0.00 until 31 December 2026, 100MB for 7 days, one per person, no payment details, QR code and ICCID emailed immediately, same eSIM can be topped up with 5/10/20GB, €1.49 from 1 January 2027; 52 destinations include China and Hong Kong (China), with no United States and no EU countries)",
   "cn_usable": true
  },
@@ -11297,5 +11279,356 @@
   "risk": "The free code does not work for every country, so confirm the total is zero before ordering; some localised sites, such as the Vietnamese one, show ESIM_100MB instead, so trust the English site and the checkout; 100MB only covers installation, messages and maps, not hotspot or video; it is a test and no substitute for a trip plan; top-ups for the same eSIM cost money.",
   "source": "eSIMCircle official help centre (updated 2026-10-05: ESIM_100, 100MB for 7 days, eligible destinations and plans, no credit card, QR code by email) and the official free-eSIM-trial article (updated 2026-11-16: 175 destinations, one per account, seven days from activation)",
   "cn_usable": false
+ },
+ "holafly-always-on-1gb-monthly": {
+  "title": "[Global] Holafly Always On: 1GB of free backup data every month after any eSIM",
+  "highlight": "Buy any Holafly unlimited eSIM (daily or monthly), keep it installed, and get 1GB every 30 days once the main plan ends. Works in 150+ destinations including mainland China, Hong Kong, Macao, Taiwan, US, UK and Japan. No hotspot, no rollover.",
+  "regions": "[Global] 150+ destinations, including mainland China, Hong Kong, Macao, Taiwan, US, UK and Japan; requires buying any Holafly eSIM first",
+  "value": "1GB/mo (12GB/yr)",
+  "content": "Holafly states that Always On is a 1GB monthly backup benefit included with every Holafly eSIM. After buying a daily plan (1-90 days) or a monthly plan (from EUR 45.95/month) and installing it, the backup data starts automatically when the main plan runs out or expires. It resets every 30 days, does not roll over, cannot be shared as a hotspot and only works on the original device. The 150+ destination list includes China, Hong Kong, Macao, Taiwan, the US, the UK and Japan. Entry cost varies by destination and currency: Japan and Europe are USD 11.90 for 3 unlimited days and USD 27.50 for 7 days. That is 12GB a year, about USD 36 of value at USD 3 per GB.",
+  "conditions": "Buy and install any Holafly eSIM (daily or monthly) first; keep the eSIM installed and do not delete it; personal use on the original device only, no hotspot; resets every 30 days with no rollover; backup data starts only after the main plan ends.",
+  "steps": [
+   "Buy a plan for your destination and number of days (or a monthly plan) on the Holafly site or app, then install it",
+   "Install the eSIM before you travel and turn on data roaming at your destination to use up the main plan",
+   "Do not delete the eSIM after the main plan ends; Always On activates automatically",
+   "1GB arrives every 30 days; check usage in the Holafly app and wait for the next cycle"
+  ],
+  "risk": "This is not free data from zero: you must buy a plan first. The backup is only 1GB per 30 days, has no hotspot and does not roll over. Holafly does not say whether mainland China data bypasses local network restrictions. Prices vary by region and currency, and the destination list or terms may change. Once an eSIM is deleted it cannot be restored and Always On is lost with it.",
+  "source": "Holafly official Always On page"
+ },
+ "microsoft-ai-agents-for-beginners": {
+  "title": "[Global] Microsoft AI Agents for Beginners: 18 free lessons with Chinese, video and Python (MIT)",
+  "highlight": "Microsoft official open course: 18 lessons cover tool use, planning, multi-agent, MCP, memory and Computer Use, with videos and Python samples, 50+ languages including Simplified and Traditional Chinese, MIT licensed.",
+  "regions": "[Global] Free online; read on GitHub or Microsoft Learn, some samples need Azure or Foundry",
+  "value": "18 lessons (MIT)",
+  "content": "Still updated on 2 Dec 2026 with 81.5k stars and 26.7k forks under the MIT license. The 18 lessons run from what an AI agent is through Agentic RAG, trustworthy agents, planning and multi-agent patterns, metacognition, production deployment, MCP/A2A/NLWeb, context engineering, memory management, the Microsoft Agent Framework, Computer Use, scalable deployment, local agents and securing agents. Each lesson has written material, a YouTube video and Python samples built on the Microsoft Agent Framework and Foundry, with translations into 50+ languages including Simplified Chinese, Traditional Chinese and Hong Kong/Macao/Taiwan variants. Some samples need an Azure subscription or Foundry environment.",
+  "conditions": "A free GitHub account is enough to read the course; running samples locally needs Python, and some need an Azure or Foundry subscription; this is an introductory course with no certificate.",
+  "steps": [
+   "Open the GitHub repository and start from lesson 1, or read translations/zh-CN directly",
+   "Read each lesson README, then watch the paired video",
+   "To run code, clone the repo (sparse-checkout can skip translations) and install the Python dependencies",
+   "For cloud samples, follow the lesson to set up Azure or Foundry"
+  ],
+  "risk": "Some samples depend on Azure or Foundry and need a paid subscription to run fully. The course is free but issues no certificate. Translations are machine-maintained and the Chinese version may lag the English original. The repo is actively updated, so lesson numbers and content change.",
+  "source": "Microsoft official GitHub repository"
+ },
+ "anthropics-agent-skills-repo": {
+  "title": "[Global] Anthropic Agent Skills repo: 200k-star skill examples, mostly Apache-2.0",
+  "highlight": "Claude official repo with 203k stars: creative, development, enterprise and document skills, including production docx/pdf/pptx/xlsx skills, mostly Apache-2.0, installable in Claude Code with one command.",
+  "regions": "[Global] Available online; works with Claude Code, Claude.ai and the API",
+  "value": "Free (Apache-2.0)",
+  "content": "Launched in September 2025 and still updated on 1 Dec 2026, with 203,582 stars and 23,831 forks. The repo is split into skills/ (creative and design, development and technical, enterprise and communication, documents), spec/ (the Agent Skills specification) and template/. Every skill is a self-contained folder with a SKILL.md plus scripts and resources. The docx, pdf, pptx and xlsx skills are the production implementations behind Claude document capabilities and, like most skills here, are open source under Apache-2.0. In Claude Code, run /plugin marketplace add anthropics/skills to register the marketplace, then install document-skills or example-skills.",
+  "conditions": "Needs a Claude Code, Claude.ai or API account; each skill carries its own license (mostly Apache-2.0, a few demo-only); Anthropic says the skills are for demonstration and education, so test before production use.",
+  "steps": [
+   "Open github.com/anthropics/skills, read the README and pick skills from the skills/ folder",
+   "In Claude Code run /plugin marketplace add anthropics/skills to register the marketplace",
+   "Then run /plugin install document-skills@anthropic-agent-skills or example-skills@anthropic-agent-skills",
+   "Or clone the repo and copy a skill folder into ~/.claude/skills/"
+  ],
+  "risk": "There is no single LICENSE for the repo; skills are licensed individually, so check each folder before commercial use. Anthropic marks them as demonstration and educational material, and behaviour may differ from Claude built-ins. The plugin marketplace and skill format are still evolving, so older skills can break.",
+  "source": "Anthropic official GitHub repository"
+ },
+ "wallstreet-explainer-skill": {
+  "title": "[Global] wallstreet-explainer: turn one prompt into a finance explainer video (MIT)",
+  "highlight": "Give it a topic or a talking-head clip and the AI writes the script, finds footage, grabs news screenshots, voices, cuts and mixes a 16:9 or 9:16 video. Four modes, 1,461 stars, MIT.",
+  "regions": "[Global] Runs locally with Claude Code or Codex; needs Python 3.10+, Node 18+ and ffmpeg",
+  "value": "Free (MIT)",
+  "content": "Version 2.7.1, still updated on 2 Dec 2026, with 1,461 stars and 239 forks under the MIT license. Four modes combine aspect ratio and presenter style: horizontal 16:9 and vertical 9:16, each with a talking-head or a no-face version. The AI writes the script, finds footage on video sites, screenshots news pages, highlights key sentences, explains numbers with big type, bars and charts, then voices, renders and mixes; before rendering, render.mjs --check reports bad parameters, monotonous shots and timeline mismatches. The vertical build ships 20 vpro graphic components.",
+  "conditions": "Claude Code or Codex installed locally; Python 3.10+, Node.js 18+ and ffmpeg on PATH; install by cloning into ~/.claude/skills/; voice and image services may need their own API keys.",
+  "steps": [
+   "git clone the repo into ~/.claude/skills/wallstreet-explainer",
+   "Run pip install -r requirements.txt and npm install",
+   "In Claude Code or Codex, give a topic or a talking-head video and specify horizontal or vertical, presenter or no-face",
+   "Run render.mjs --check before rendering and fix what it reports"
+  ],
+  "risk": "It depends on a local ffmpeg, Node and Python setup, which is a hurdle for beginners. Automatically grabbed news screenshots and footage carry copyright risk, so check before commercial use. Voice and image services may charge. Output quality depends on the model and footage and still needs human review.",
+  "source": "GitHub HeyChengC/wallstreet-explainer"
+ },
+ "pocketpal-ai-offline": {
+  "title": "[Global] PocketPal AI: run LLMs on your phone, offline and free (MIT, iOS/Android)",
+  "highlight": "Run GGUF models on your phone with no internet, account or upload; voice and tool use included, 9,983 stars, MIT. The App Store/Play builds charge an optional one-time Plus for hands-free voice and the local API server.",
+  "regions": "[Global] iOS and Android; fully offline once a model is downloaded",
+  "value": "Free (MIT)",
+  "content": "9,983 stars and 1,228 forks, still updated on 2 Dec 2026 under the MIT license. It runs GGUF models such as Gemma, Qwen, Phi and Llama locally on the phone CPU, GPU or NPU; chat, voice and tool calls all happen on the device and conversations never leave the phone. The App Store and Google Play builds are free and need no account. An optional one-time PocketPal Plus unlocks hands-free voice and the local API server; builds from source and the GitHub APK after v1.23.0 include them. Pick a 1B-8B quantized model that fits your phone memory.",
+  "conditions": "An iOS or Android phone; download a GGUF model yourself (usually 1-5GB); no account for offline use; the App Store/Play hands-free voice and local API need the Plus purchase, while the GitHub APK includes them free.",
+  "steps": [
+   "Install PocketPal from the App Store, Google Play or GitHub Releases",
+   "In Models, download a GGUF model that fits your phone (1-3B for 4GB of RAM)",
+   "Chat with the network off; enable voice or tools in settings when needed",
+   "For voice and the local API without the in-app purchase, install the GitHub Releases APK"
+  ],
+  "risk": "Phone compute is limited, so large models are slow and heat up the device. Model files take space and low-memory phones may kill the app in the background. Hands-free voice and the local API need the Plus purchase in the store builds; only source and the GitHub APK include them free. Model licenses differ, so check before commercial use.",
+  "source": "GitHub a-ghorbani/pocketpal-ai"
+ },
+ "chatterui-android-local-llm": {
+  "title": "[Global] ChatterUI: local GGUF models and any API on Android, AGPL-3.0",
+  "highlight": "Native Android LLM frontend: local mode runs GGUF via llama.cpp, remote mode connects to OpenAI-compatible APIs; character cards v2, TTS and fine sampler controls, 2,965 stars.",
+  "regions": "[Global] Android only (no iOS); install the APK from GitHub Releases",
+  "value": "Free (AGPL-3.0)",
+  "content": "2,965 stars and 288 forks, still updated on 2 Dec 2026 under AGPL-3.0. Local mode runs GGUF models on the device with llama.cpp, while remote mode connects to OpenAI-compatible APIs. It supports Character Card v2, multiple chats, fine control of samplers and instruct formats, and system TTS read-aloud. Only an Android APK is published on GitHub Releases; the author says there is no iOS build because of the lack of iOS development hardware. No ads and no in-app purchases.",
+  "conditions": "An Android phone and the APK from GitHub Releases; local mode needs your own GGUF model and enough RAM; remote mode needs your own API key; no iOS version; AGPL-3.0 requires sharing source if you redistribute a modified build.",
+  "steps": [
+   "Download the latest APK from GitHub Releases and install it",
+   "Local mode: Models, Import Model, pick a GGUF that fits your RAM",
+   "Remote mode: enter the API base URL and key in settings",
+   "For roleplay, import a Character Card v2"
+  ],
+  "risk": "Android only, with no official iOS build. Local models need plenty of RAM and low-end phones can crash. Sideloading an APK means checking the source yourself. It is maintained by one person, so updates are not guaranteed. AGPL-3.0 imposes source-sharing duties on modified redistributions.",
+  "source": "GitHub Vali-98/ChatterUI"
+ },
+ "google-colab-free-gpu": {
+  "title": "[Global] Google Colab free tier: T4 GPU at no cost, 12-hour max, no guarantee",
+  "highlight": "Free cloud Jupyter notebooks with T4-class GPUs (not guaranteed), 12-hour sessions and idle disconnects; no card needed, just a Google account.",
+  "regions": "[Global] Works in the browser; access is unstable in some regions",
+  "value": "Free T4 GPU",
+  "content": "The official FAQ says Colab is entirely free, and the free tier offers \"very limited\" GPU access whose type and availability vary with stock, commonly a T4. Sessions last at most 12 hours, idle runtimes are disconnected, resources are not guaranteed and limits fluctuate. It suits small-model inference, coursework and light training. Mining, proxies, P2P, multiple accounts to bypass limits and similar abuse are banned. Paid Colab Pro includes 100 compute units a month and Pro+ 600 units, plus background runs of up to 24 hours.",
+  "conditions": "A Google account is all you need, no card; free-tier GPUs depend on stock and are not guaranteed; 12-hour session cap and idle disconnects; no mining, proxies or multiple accounts; some regions need their own network access.",
+  "steps": [
+   "Open colab.research.google.com and create a notebook with your Google account",
+   "Runtime, Change runtime type, then pick GPU as the hardware accelerator",
+   "Install dependencies and run your code, then disconnect the runtime to save quota",
+   "Move to Pro or Pro+ if you need a reliable GPU"
+  ],
+  "risk": "Free GPUs are often unavailable, and Google explicitly calls access very limited and not guaranteed. The 12-hour cap and idle disconnects break long jobs. Abuse can get an account banned. The free tier is not suited to long training runs.",
+  "source": "Google Colab official FAQ"
+ },
+ "lightning-ai-free-gpu-hours": {
+  "title": "[Global] Lightning AI free tier: 5 credits on signup plus 25 with a card, up to about 50 GPU hours",
+  "highlight": "The free tier gives 5 credits, plus 25 more for adding a card (about USD 30), roughly 50 GPU hours on interruptible machines, plus one 24/7 CPU Studio. T4 costs USD 0.55 per hour.",
+  "regions": "[Global] Browser Studios; phone verification required, unavailable in some regions",
+  "value": "Up to 50 GPU hrs",
+  "content": "The pricing page and FAQ state that signup gives 5 Lightning credits (1 credit is about USD 1) and adding a bank card gives 25 more, up to 30 in total, roughly 50 GPU hours on interruptible machines. Unused credits expire after 12 months. The free tier runs one 24/7 CPU Studio that must restart every 4 hours, with at most 2 concurrent GPUs and 1 GPU per Studio. GPUs bill by the second: T4 16GB USD 0.55/hour, L4 24GB USD 0.79, A100 40GB USD 2.19 and H100 80GB USD 5.45. Phone verification is an anti-abuse measure.",
+  "conditions": "Register with an email and verify a phone number; the 25 extra credits need a card; credits expire after 12 months; free tier allows 1 GPU per Studio and at most 2 concurrent GPUs; A100/H100 sessions are capped at 4 hours; unavailable in some regions.",
+  "steps": [
+   "Sign up at lightning.ai and verify your phone to get the first 5 credits",
+   "Add a card to claim the extra 25 credits",
+   "Create a Studio, install dependencies first and switch to GPU only when ready",
+   "Stop the Studio when finished so it stops billing"
+  ],
+  "risk": "The free credits are a one-time grant, not a monthly refill. The extra 25 credits require a card, so it is easy to keep spending after the credits run out. The 50-hour estimate assumes interruptible machines and varies with GPU type and price. Free Studios restart every 4 hours, so checkpoint long jobs.",
+  "source": "Lightning AI official pricing page"
+ },
+ "modal-starter-30-free-compute": {
+  "title": "[Global] Modal Starter: $30 of free compute every month, GPUs billed by the second",
+  "highlight": "The Starter plan has no monthly fee and includes USD 30 of compute a month for GPUs, CPUs and memory, billed by the second beyond that, with 250 containers and 10 concurrent GPUs.",
+  "regions": "[Global] Cloud Python; a payment method is required",
+  "value": "$30/mo compute",
+  "content": "The pricing page states that Starter includes USD 30 of compute a month (GPUs, CPUs and memory all count) with no monthly fee, and you pay only for what exceeds it. It includes 3 seats, 250 containers, 10 concurrent GPUs and 1TiB of free egress a month. Per-second prices: T4 USD 0.00015/s (about USD 0.54/hour), L4 about USD 0.74, A100 80GB about USD 2.69, H100 about USD 4.29 and B200 about USD 7.49. Model APIs bill per token from the first request and are not covered by the USD 30. A payment method is required, and the docs do not say whether unused credit rolls over.",
+  "conditions": "Sign up and add a payment method; the USD 30 covers compute only, while Model APIs bill separately; usage beyond it is charged by the second; rollover of unused credit is not stated; GPU types depend on stock.",
+  "steps": [
+   "Sign up at modal.com with GitHub or Google and add a payment method",
+   "pip install modal and run modal setup to authenticate",
+   "Run a sample or open a GPU directly at modal.com/playground",
+   "Set a workspace budget so you cannot overspend"
+  ],
+  "risk": "A card is mandatory and overages are charged automatically. The USD 30 does not cover Model API tokens. Unused credit does not roll over, though this is not stated officially. GPU stock can queue. Without a budget you can overspend easily.",
+  "source": "Modal official pricing page"
+ },
+ "eu-org-free-domain": {
+  "title": "[Global] EU.org free domains: second-level names at no cost since 1996, human review",
+  "highlight": "Individuals and non-profits can register a free second-level domain under EU.org with no renewal fee; you need your own DNS servers and a human review takes a few days.",
+  "regions": "[Global] Aimed at individuals and non-profits; non-European sites are welcome",
+  "value": "Free domain",
+  "content": "EU.org has run since 1996 to give individuals and non-profit organisations free subdomains when they cannot afford registration fees. Registration is free with no annual fee: choose an open subdomain (a second-level name under EU.org is recommended, since registering directly under .eu.org has more restrictions), configure your nameservers first, then create an account and submit a request. A human reviews it and it usually takes a few days. The policy accepts non-European sites and discourages small commercial sites, and bans spam, phishing, malware and SEO link farms.",
+  "conditions": "Individuals or non-profits; you need your own DNS servers or a DNS host that supports EU.org; human review takes days and can be rejected; no spam or SEO link farms; a subdomain under EU.org is preferred over a direct .eu.org name.",
+  "steps": [
+   "Open nic.eu.org and read the general policy and the list of open domains",
+   "Configure the domain and its records on a DNS server first",
+   "Create an account, submit the domain request and enter your nameservers",
+   "Wait for the email decision, then enable it at your DNS host"
+  ],
+  "risk": "Human review can reject the request or take a long time. Volunteers run the service, with no SLA or commercial support. Some platforms and mail services handle .eu.org poorly. Commercial abuse and SEO link farms are banned and can get the domain revoked.",
+  "source": "EU.org official site"
+ },
+ "vercel-labs-skills-cli": {
+  "title": "[Global] vercel-labs/skills: install agent skills with one command for 80+ coding agents (MIT)",
+  "highlight": "Vercel Labs open-source skill CLI: npx skills add installs any agent skill into Claude Code, Codex, Cursor and 80+ more agents, 41,958 stars.",
+  "regions": "[Global] Local Node environment; supports 80+ coding agents",
+  "value": "Free (MIT)",
+  "content": "41,958 stars under the MIT license, still updated on 2 Dec 2026. It is the installer for the open Agent Skills ecosystem: pick a skill from skills.sh or a GitHub repo, run npx skills add <repo>, then choose the skills and target agents. Skills install into the current project by default; add -g for global. Other commands search (find), list, check for updates, update and restore from the lock file. Skills are plain SKILL.md folders and can be committed with the project. It supports OpenCode, Claude Code, Codex, Cursor and 80+ agents.",
+  "conditions": "Needs Node.js 22.20 or later; skills come from third-party repos, so check the source and license before installing; it only installs and syncs skills and provides no model quota.",
+  "steps": [
+   "In your project, run npx skills add vercel-labs/agent-skills",
+   "Pick the skills and the coding agents you want",
+   "Run npx skills list to see installed skills and npx skills check for updates",
+   "Add -g to install globally across projects"
+  ],
+  "risk": "Skills are third-party instructions and scripts your agent will execute, so review the source before installing. Pulling packages through npx carries supply-chain risk. Node below 22.20 fails. Skills include no model quota.",
+  "source": "GitHub vercel-labs/skills"
+ },
+ "nutlope-hallmark-design-skill": {
+  "title": "[Global] Hallmark: a design skill that refuses to look AI-generated, 50 themes (MIT)",
+  "highlight": "A design skill from Together AI: picks materials from 50 themes, builds the page around the visitor task and lints it in a real browser for AI tells, 65,023 stars.",
+  "regions": "[Global] Installs into Claude Code, Codex, Cursor or OpenCode; needs local Node and a browser",
+  "value": "Free (MIT)",
+  "content": "65,023 stars under the MIT license. Hallmark is a design skill for coding agents: it deals three themes from a catalog of 50 materials, builds the page around what the visitor came to do, then lints the result in a real browser against machine-made tells such as an eyebrow above every heading, tracked-capital labels, one coloured word in a headline, a page of empty frames or nothing but photos, a hero that misses the screen, an email sign-up at the end of every page, and a form that says thanks without sending anything. Gates come in tiers: Floor never ships (contrast, focus, reduced motion, invented facts, broken phone layout), Reflex is defaults a model falls into and may overrule with a recorded reason, and Finish is craft detail that never blocks a release.",
+  "conditions": "Needs Claude Code, Codex, Cursor or OpenCode; a local Node install and browser for screenshots and linting; the skill is free but model usage needs your own subscription or API key.",
+  "steps": [
+   "Point your coding agent at usehallmark.com or the GitHub repo to install it",
+   "Ask for a page around your business goal and Hallmark picks a theme and layout",
+   "Run /hallmark audit <path> for a report only, or /hallmark redesign <path> to rebuild a page",
+   "Fix everything at the Floor tier before shipping"
+  ],
+  "risk": "The skill only supplies design and review rules, not image assets or model quota. The 50 themes are fixed styles, so unique visuals still need work. Automated screenshots and linting depend on a local browser and may be skipped when the environment is incomplete. MIT allows commercial use, but check the license of each third-party photo used on a page.",
+  "source": "GitHub Nutlope/hallmark"
+ },
+ "ai-website-cloner-template": {
+  "title": "[Global] AI Website Cloner: one command turns any URL into a Next.js app (MIT)",
+  "highlight": "A 40,306-star agent template: hand a URL to Claude Code, Codex or Cursor and it captures and rebuilds the site as a clean Next.js project, MIT licensed.",
+  "regions": "[Global] Local Node and a coding agent; Claude Code with Opus works best",
+  "value": "Free (MIT)",
+  "content": "40,306 stars under the MIT license, still updated on 2 Dec 2026. It is a GitHub template repository: use \"Use this template\" to make your own copy, then give the target URL to a coding agent, which opens the page, captures its structure and styles and rebuilds it inside the template as an editable Next.js app. The author recommends Claude Code with Opus 5.5 and also supports Codex, Cursor and OpenCode. The template ships a token badge and demo, and is sponsored by the residential proxy service Swiftproxy for viewing sites from other regions.",
+  "conditions": "A local Node environment and a coding agent; copy the template and install dependencies per the README; the clone is for learning and as a starting point, and you must replace trademarks, copy and images before publishing.",
+  "steps": [
+   "Click Use this template on GitHub to copy the repo to your account",
+   "Clone it locally, install dependencies and start the dev server as the README says",
+   "Give the target URL to Claude Code, Codex or Cursor and let it capture and rebuild the page",
+   "Replace every block with your own brand, copy and assets, then deploy"
+  ],
+  "risk": "Cloning someone else's site carries copyright and trademark risk, so use it only as a learning or redesign starting point. Scraping may be blocked by anti-bot systems, and the sponsor's residential proxy is a paid service. Generated code quality depends on the model and styles often need manual fixes. Never publish a clone as is.",
+  "source": "GitHub JCodesMore/ai-website-cloner-template"
+ },
+ "huggingface-free-tier-spaces": {
+  "title": "[Global] Hugging Face free tier: free CPU Spaces, shared ZeroGPU, free public model hosting",
+  "highlight": "A free account gets CPU Basic Spaces (2 vCPU, 16GB RAM), ZeroGPU access to shared RTX Pro 6000 cards (48GB or 96GB within quota) and free public model/dataset hosting plus 100GB of private storage; free users get no monthly inference credits.",
+  "regions": "[Global] Online; ZeroGPU needs the Gradio SDK and some models are region-restricted",
+  "value": "Free CPU + ZeroGPU",
+  "content": "Per the official pricing page and docs: CPU Basic Spaces are free with 2 vCPU and 16GB RAM. ZeroGPU is free for all users and allocates half or a full NVIDIA RTX Pro 6000 Blackwell (48GB or 96GB) on demand; only PRO gets 8x the daily quota and top queue priority. To host your own ZeroGPU Space, a free account with a verified email and at least 30 days of age can run 2, while PRO allows 10. Public models and datasets are hosted free on a best-effort basis and private repos include 100GB free. Free users get no monthly Inference Providers credit; the USD 2 a month is a PRO benefit.",
+  "conditions": "A free account is enough; ZeroGPU supports Gradio only; hosting ZeroGPU Spaces needs a verified email and a 30-day-old account; free users get no monthly Inference Providers credit and must buy credits for pay-as-you-go; large public files must be useful to the community or risk limits.",
+  "steps": [
+   "Create a free Hugging Face account and verify your email",
+   "Create a Space, choose the Gradio SDK and pick CPU Basic (free) or ZeroGPU",
+   "Decorate GPU functions with @spaces.GPU so a GPU is allocated only when called",
+   "To call Inference Providers, buy credits in Billing first; free accounts get no monthly credit"
+  ],
+  "risk": "ZeroGPU is shared hardware, so queues and daily quotas vary with load and long jobs can be interrupted. Free accounts get no monthly Inference Providers credit; the monthly inference allowance is a PRO benefit. Public hosting is best-effort and Hugging Face can ask you to clean up abusive large files. ZeroGPU works only with Gradio and limited versions.",
+  "source": "Hugging Face official pricing page and docs"
+ },
+ "privro-local-transcribe-captions-voice": {
+  "title": "[Global] Privro AI: local Whisper transcription, captions and AI voice in the browser, free",
+  "highlight": "Run Whisper transcription, Caption Studio subtitles with karaoke effects and on-device AI voice in the browser; no signup, no API key, unlimited local use and no media upload.",
+  "regions": "[Global] Works in the browser; the first visit downloads models and speed depends on your hardware",
+  "value": "Free (local)",
+  "content": "Privro AI is a set of local browser tools. Whisper transcription accepts video, audio, microphone input or a URL and exports TXT, JSON, CSV, SRT, VTT, XLSX, DOCX and PDF. Caption Studio styles subtitles with karaoke effects, previews them in YouTube, TikTok, Instagram, Reddit, X and LinkedIn aspect ratios and exports video up to 4K. voice.privro.com generates multilingual voiceovers with on-device TTS. Local processing never uploads your media, and local use needs no account, no API key and has no usage cap. The first visit downloads models; after that everything runs on your CPU or GPU.",
+  "conditions": "A modern browser, best on desktop; local use needs no account, API key or usage limit; the first visit needs a connection to download models; transcription and voice speed depend on your hardware; 4K caption export is demanding.",
+  "steps": [
+   "Open privro.com and pick Transcribe, Caption Studio or Voice",
+   "Wait for the model download on first use, then you can work offline with local files",
+   "Upload video or audio, paste a URL or record from the mic and run transcription",
+   "Style the captions, export video in the platform aspect ratio or export TXT/SRT and other text formats"
+  ],
+  "risk": "The free part is paid for with your own hardware: model downloads and inference use local RAM and GPU, so older machines are slow. Any cloud features may later be paid. Closing the browser tab interrupts long jobs. Accuracy depends on the model and audio quality, so proofread anything important.",
+  "source": "Privro AI official site"
+ },
+ "agentusecases-ai-library": {
+  "title": "[Global] agentusecases.ai: real AI agent use cases with copyable prompts, no login",
+  "highlight": "Every day it collects real agent use cases from Reddit, X, HN and blogs: tax refunds, bill negotiation, ecommerce automation, stock research and dev work, sorted by job, each with a copyable prompt and no paywall.",
+  "regions": "[Global] Read in the browser; cases come from English communities and the site is in English",
+  "value": "Free (no login)",
+  "content": "The site scans Reddit, X, Hacker News and blogs every day for things real users finished with AI agents and sorts them by job such as money, bills and benefits, ecommerce and development. Each entry names the agent used (ChatGPT, Claude Code, Grok Bot and others), the source and date, and includes a copyable prompt. It still had 4 new cases on 2 Dec 2026, including a Grok Bot reading email to update a CRM, Claude Code building a full ecommerce store from Figma, generating resale listings from photos and extracting client data from thousands of invoices. The whole site is free, needs no login and has no paywall.",
+  "conditions": "Open it in a browser with no account; the content is in English; cases are other people's experiences, so judge compliance and risk before copying; some involve accounts, payments or taxes and need human review.",
+  "steps": [
+   "Open agentusecases.ai and browse by category or the latest finds",
+   "Open a case to read the background, the agent used and the result",
+   "Click View prompt to copy the prompt and swap in your own details",
+   "For money or tax cases, test small and verify the output by hand"
+  ],
+  "risk": "Cases are self-reported by users and neither their truth nor their compliance is verified. Bill negotiation, tax filing and automated trading may break terms of service or local law. A copied prompt may not fit your account or region. The site scrapes daily, so links and content can change.",
+  "source": "agentusecases.ai official site"
+ },
+ "saient-local-ai-workshop": {
+  "title": "[Global] Saient local AI workshop: chat, coding agent, image, video and LoRA on your machine",
+  "highlight": "Windows/Linux desktop: local GGUF chat, a coding agent with a terminal, SDXL images, Wan/CogVideoX video, Kokoro voice and LoRA training all run locally. The Android app has chat, SDXL-Lightning images and offline editing, with no Wan video yet.",
+  "regions": "[Global] Desktop on Windows and Linux; Android via Google Play; all local inference with no account or key",
+  "value": "Free (local)",
+  "content": "Saient is a local AI desktop app built with Tauri and Svelte; local inference needs no account, licence or cloud key. The desktop build (Linux/Windows, stable 1.0.24 plus a 2.0 beta) includes local GGUF chat that renders live HTML artifacts, a coding agent with a PTY terminal and a read/ls/write/edit/bash tool loop, SDXL text-to-image with 2.0 inpainting, Wan2.1/2.2 and CogVideoX text- and image-to-video, Moondream2 visual Q&A, Kokoro British and American voices, SDXL LoRA training and merging, and 2.0 beta native node workflows. The Android app (uk.co.saient.app) offers local GGUF chat, SDXL-Lightning 4/8-step images and an offline editor that exports 720p/1080p MP4; the official page says the current Android release does not generate Wan video.",
+  "conditions": "Desktop supports Windows and Linux (2.0 is a Linux beta); Android installs free from Google Play; local inference needs no account or API key; bring your own GGUF and SDXL models sized to your RAM and VRAM; video generation and LoRA training need a strong GPU; the phone app has no Wan video.",
+  "steps": [
+   "Download the installer for Windows or the deb/AppImage for Linux at saient.co.uk, or install the Android app from Google Play",
+   "On first launch, download models as prompted (GGUF for chat, SDXL for images)",
+   "On desktop, switch to the agent to edit project files, generate video or train a LoRA; on phone use chat, images and the video editor",
+   "Check VRAM and storage before exporting, and keep the window open during long jobs"
+  ],
+  "risk": "Desktop 2.0 is still beta, so node workflows and inpainting may be unstable. Video generation and LoRA training need a lot of VRAM and low-end machines cannot run them. You download models yourself and their licences differ. The phone app has no Wan video and only edits existing media. Open-source repo terms and binary distribution terms should be read separately.",
+  "source": "Saient official site and Android page"
+ },
+ "box-simular-cloud-desktop": {
+  "title": "[Global] box by Simular: a cloud Linux desktop for your AI, $5 free (about 25 hours, 4C8G)",
+  "highlight": "Add one remote MCP server to Claude, ChatGPT, Claude Code, Codex or Cursor and your AI can drive a 4 vCPU/8GB cloud Linux desktop: open a browser, click, read the screen and run commands. Signup gives 3,000 credits plus 2,000 after the first AI call, USD 5 in total.",
+  "regions": "[Global] Cloud Linux desktop; the MCP endpoint works worldwide with a Simular account",
+  "value": "$5 (~25 hours)",
+  "content": "box hands your AI a real computer. Add the remote MCP server https://mcp.box.simular.ai/mcp to Claude, ChatGPT, Claude Code, Codex, Cursor, OpenCode, Hermes, OpenClaw, VS Code or DeepSeek Harness and sign in with a Simular account via OAuth on first connect, with no key to paste; apps that cannot sign in can use a cb_ key from /access. Each account gets one 4 vCPU/8GB cloud desktop that sleeps when idle and wakes on connect, with SSH support. Billing is per awake second at 200 credits an hour (about USD 0.20), with 1,000 credits equal to USD 1. New users get 5,000 credits in total (3,000 at signup plus 2,000 after the first AI call, each valid 90 days), about 25 free hours. A box asleep for 14 days in a row is deleted (30 days if the account has paid, never on a plan), with email warnings 7 days and 1 day before.",
+  "conditions": "A Simular account is required; the free credits come in two parts, each valid 90 days; only one 4 vCPU/8GB Free box; residential IP and box model calls cost extra credits; a free box asleep 14 days in a row is deleted with its files; your AI still uses its own subscription or quota.",
+  "steps": [
+   "Sign in at box.simular.ai with a Simular account and claim the first 3,000 credits",
+   "Add https://mcp.box.simular.ai/mcp as a remote MCP server, or run npx @simular-ai/box connect on your computer to configure it",
+   "Click Allow on first connect, then have your AI call box once to claim the other 2,000 credits",
+   "Let it sleep when done, and wake it at least every 14 days to keep the desktop"
+  ],
+  "risk": "Credits burn per awake second, so an AI that leaves the window open keeps billing. The free tier is a single 4C8G box and is not enough for heavy work. A free box asleep 14 days is deleted with its files. Residential IP and box model calls cost extra. You are giving an AI a computer that can click and run commands, so watch it around accounts and payments.",
+  "source": "box by Simular official site and pricing docs"
+ },
+ "airtap-invite-only-assistant": {
+  "title": "[Global] Airtap personal AI assistant (ended): text it a task and it acts, but invites are almost impossible to get",
+  "highlight": "Text it like a friend and it searches, books, writes and follows up, then reports back. But the site says invite only, with no public signup, pricing or free tier, and invites are extremely hard to obtain.",
+  "regions": "[Global] Invite only; no public signup",
+  "value": "Invite only",
+  "content": "Airtap positions itself as a personal AI that gets things done: you text it a task, it searches, books, writes and follows up, then tells you when it is done. Reading the site on 3 Dec 2026, the page only says \"Airtap is invite only\", with no public signup, pricing page, free tier or waitlist entry, and no statement of supported countries or languages. Because no invite could be obtained to verify its real capabilities and terms, we archive it as not yet accessible to ordinary users and will re-check when it opens signup.",
+  "conditions": "Only people with an invite link; no public signup, pricing or quota information; you cannot apply yourself and invites are almost impossible to get.",
+  "steps": [
+   "Open airtap.ai to check whether public signup has opened",
+   "If you receive an invite link, open it and join as instructed",
+   "After joining, verify supported regions, pricing and data terms yourself"
+  ],
+  "risk": "[Archived as ended] The site is still invite only with no public entry or terms, so ordinary users cannot use it. Its real capabilities, pricing and privacy policy cannot be verified. Even with an invite, check data permissions and what the agent may order or book on its own.",
+  "source": "Airtap official site"
+ },
+ "sansa-temple-3d": {
+  "title": "[Global] Sansa Temple: a free 3D Korean mountain temple to walk, drum and chant in (no signup)",
+  "highlight": "A Korean Zen temple in the browser: walk the gate and stone paths with WASD or touch, hear wind, wooden drum and chanting, strike the drum, count beads and greet other visitors with joined palms, no signup.",
+  "regions": "[Global] 3D in the browser on desktop and mobile, no account",
+  "value": "Free (no signup)",
+  "content": "Sansa (Temple village) is a browser-based 3D Zen space from a Korean team: walk from the temple gate through the courtyard and stone paths to Cheongyeondang, and explore the Reflection Courtyard, CAFE25, the lake, the bamboo grove and activity buildings under construction. On desktop you click to walk, drag to look and scroll to zoom; on mobile you use touch. The scene mixes wind, wooden drum, prayer beads and chanting, with synchronized chanting at 05:00 and 18:00 Korea time, and you can strike the drum, count beads, bow and greet visitors on the same server with joined palms. As read on 3 Dec 2026 it is free with no signup, and the only money path is a Support Sansa donation button.",
+  "conditions": "A modern browser, best on desktop; no signup or download; the 3D scene needs a reasonable connection and GPU on first load; the page is in English and Korean; some areas are marked as under construction.",
+  "steps": [
+   "Open sansatemple.com, pick a server and click Explore Sansa",
+   "On desktop click or use WASD to walk, drag to look and scroll to zoom; on mobile use touch",
+   "Use the bottom toolbar to strike the wooden drum, count beads or bow, and turn the sound on for wind and chanting",
+   "Support Sansa if you want to donate; visiting costs nothing"
+  ],
+  "risk": "The 3D scene uses GPU and bandwidth, so low-end phones may stutter and heat up. The 05:00 and 18:00 chanting runs on KST, so convert for your timezone. Same-server interaction depends on the servers and may queue when busy. Some areas are still under construction and features change between versions.",
+  "source": "Sansa Temple official site"
+ },
+ "motion-prompt-library": {
+  "title": "[Global] Motion Prompt: 264 AI motion, camera and UI terms with live samples, copy or install as a skill",
+  "highlight": "11 sets and 264 terms for AI motion, camera moves, UI components, landing-page effects, lighting and charts, each with a moving sample, a one-line meaning and example phrasing, in five languages, copyable or installable as an agent skill.",
+  "regions": "[Global] Pick from the browser gallery, or install into Claude Code or Codex with npx skills add",
+  "value": "Free (MIT)",
+  "content": "2,667 stars and 250 forks under the MIT license. The library holds 11 sets of 24 names, 264 in total: motion, camera, UI, landing-page effects, photo looks and styles, motion2/lp2/camera2 continuations, art styles for image generation and charts. Each name has a moving sample, a one-line meaning and an example of how to ask for it. Name lists come in English, Japanese, Spanish, Simplified and Traditional Chinese, while the gallery is in English and Japanese. Browse it at showheyohtaki.github.io/motion-prompt, or run npx skills add showheyohtaki/motion-prompt to install it as a skill for an agent.",
+  "conditions": "The gallery needs only a browser; installing it as an agent skill needs Node/npx and Claude Code, Codex or a similar agent; MIT allows commercial use, but check the third-party assets in each sample; the gallery UI is English and Japanese only.",
+  "steps": [
+   "Open showheyohtaki.github.io/motion-prompt and browse the 11 sets",
+   "Open an entry for the moving sample, meaning and example phrasing, then copy it",
+   "To use it in an agent, run npx skills add showheyohtaki/motion-prompt",
+   "Chinese users can find Simplified and Traditional name lists under packs/ in the repo"
+  ],
+  "risk": "It is a library of names and phrasing, not a motion generator. Translations may not map exactly to the real effect. Sample assets belong to their authors, so check before commercial use. The gallery is English/Japanese only; Chinese lists are in the repo packs.",
+  "source": "GitHub showheyohtaki/motion-prompt"
+ },
+ "newsnow-realtime-news-aggregator": {
+  "title": "[Global] NewsNow: 22.6k-star real-time news aggregator, free open source and self-hostable (MIT)",
+  "highlight": "A clean real-time trending news reader with multiple sources, a 30-minute default cache, GitHub login to sync feeds and an MCP server; fork it into Cloudflare Pages or Vercel to self-host for free.",
+  "regions": "[Global] Use the official site, or self-host on Cloudflare Pages or Vercel",
+  "value": "Free (MIT)",
+  "content": "22,640 stars under the MIT license, moved from ourongxing/newsnow to newsnext/newsnow. It offers a real-time trending feed, a clean reading UI, GitHub OAuth login that syncs your sources, a 30-minute default cache that logged-in users can force-refresh, adaptive scraping (minimum 2 minutes) based on each source to reduce IP bans, and an MCP server (npx newsnow-mcp-server). To self-host, fork the repo and import it into Cloudflare Pages or Vercel with build command pnpm run build and output directory dist/output/public; for login sync, create a GitHub App and fill in the Client ID and secret.",
+  "conditions": "The official site needs nothing; self-hosting needs a GitHub account and Cloudflare Pages or Vercel, and login sync needs your own GitHub App; free hosting has platform quotas and cache limits; scraped sources can break and need upkeep.",
+  "steps": [
+   "Try it first at newsnow.busiyi.world",
+   "To self-host, fork newsnext/newsnow and import it into Cloudflare Pages or Vercel",
+   "Set the build command to pnpm run build and the output directory to dist/output/public",
+   "For GitHub login sync, create a GitHub App with the callback https://your-domain/api/oauth/github"
+  ],
+  "risk": "Both the official site and self-hosting depend on third-party news sources, so a dead source empties its section. Free hosting is subject to quotas and cold starts. Keep the GitHub App secret safe. The author has announced a next-generation NewsNext, so APIs and structure may change.",
+  "source": "GitHub newsnext/newsnow"
  }
 }

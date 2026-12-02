@@ -1460,6 +1460,24 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://bricksub.com/d/eu-org-free-domain/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/eu-org-free-domain/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/eu-org-free-domain/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/d/eu-org-free-domain/"/>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://bricksub.com/en/d/eu-org-free-domain/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/eu-org-free-domain/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/eu-org-free-domain/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/d/eu-org-free-domain/"/>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://bricksub.com/d/nuyek-black-friday-11-vps/</loc>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/nuyek-black-friday-11-vps/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/nuyek-black-friday-11-vps/"/>
@@ -1752,7 +1770,7 @@
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/agnes-ai-flash-free-api/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/agnes-ai-flash-free-api/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/d/agnes-ai-flash-free-api/"/>
-    <lastmod>2026-11-20</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -1761,7 +1779,7 @@
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/agnes-ai-flash-free-api/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/agnes-ai-flash-free-api/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/d/agnes-ai-flash-free-api/"/>
-    <lastmod>2026-11-20</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -2004,7 +2022,7 @@
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/kaggle-free-gpu-30h-weekly/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/kaggle-free-gpu-30h-weekly/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/d/kaggle-free-gpu-30h-weekly/"/>
-    <lastmod>2026-11-24</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -2013,7 +2031,7 @@
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/kaggle-free-gpu-30h-weekly/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/kaggle-free-gpu-30h-weekly/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/d/kaggle-free-gpu-30h-weekly/"/>
-    <lastmod>2026-11-24</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -2158,6 +2176,24 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/ccode-free-10-monthly-credits/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/d/ccode-free-10-monthly-credits/"/>
     <lastmod>2026-11-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://bricksub.com/d/huggingface-free-tier-spaces/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/huggingface-free-tier-spaces/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/huggingface-free-tier-spaces/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/d/huggingface-free-tier-spaces/"/>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://bricksub.com/en/d/huggingface-free-tier-spaces/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/huggingface-free-tier-spaces/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/huggingface-free-tier-spaces/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/d/huggingface-free-tier-spaces/"/>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -2590,6 +2626,24 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/baidu-miaoda-free-points/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/d/baidu-miaoda-free-points/"/>
     <lastmod>2026-12-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://bricksub.com/d/google-colab-free-gpu/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/google-colab-free-gpu/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/google-colab-free-gpu/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/d/google-colab-free-gpu/"/>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://bricksub.com/en/d/google-colab-free-gpu/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/google-colab-free-gpu/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/google-colab-free-gpu/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/d/google-colab-free-gpu/"/>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -3494,6 +3548,24 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://bricksub.com/d/box-simular-cloud-desktop/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/box-simular-cloud-desktop/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/box-simular-cloud-desktop/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/d/box-simular-cloud-desktop/"/>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://bricksub.com/en/d/box-simular-cloud-desktop/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/box-simular-cloud-desktop/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/box-simular-cloud-desktop/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/d/box-simular-cloud-desktop/"/>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://bricksub.com/d/yahoo-japan-agent-i-stamp-rally/</loc>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/yahoo-japan-agent-i-stamp-rally/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/yahoo-japan-agent-i-stamp-rally/"/>
@@ -3976,78 +4048,6 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/orbister-free-trial-esim/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/d/orbister-free-trial-esim/"/>
     <lastmod>2026-12-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://bricksub.com/d/true-tat-asean-tourist-sim-8gb/</loc>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/true-tat-asean-tourist-sim-8gb/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/true-tat-asean-tourist-sim-8gb/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/d/true-tat-asean-tourist-sim-8gb/"/>
-    <lastmod>2026-12-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://bricksub.com/en/d/true-tat-asean-tourist-sim-8gb/</loc>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/true-tat-asean-tourist-sim-8gb/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/true-tat-asean-tourist-sim-8gb/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/d/true-tat-asean-tourist-sim-8gb/"/>
-    <lastmod>2026-12-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://bricksub.com/d/eskimo-free-esim/</loc>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/eskimo-free-esim/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/eskimo-free-esim/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/d/eskimo-free-esim/"/>
-    <lastmod>2026-11-26</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://bricksub.com/en/d/eskimo-free-esim/</loc>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/eskimo-free-esim/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/eskimo-free-esim/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/d/eskimo-free-esim/"/>
-    <lastmod>2026-11-26</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://bricksub.com/d/eskimo-referral-500mb/</loc>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/eskimo-referral-500mb/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/eskimo-referral-500mb/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/d/eskimo-referral-500mb/"/>
-    <lastmod>2026-12-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://bricksub.com/en/d/eskimo-referral-500mb/</loc>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/eskimo-referral-500mb/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/eskimo-referral-500mb/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/d/eskimo-referral-500mb/"/>
-    <lastmod>2026-12-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://bricksub.com/d/roamless-free-trial-500mb/</loc>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/roamless-free-trial-500mb/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/roamless-free-trial-500mb/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/d/roamless-free-trial-500mb/"/>
-    <lastmod>2026-12-02</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://bricksub.com/en/d/roamless-free-trial-500mb/</loc>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/roamless-free-trial-500mb/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/roamless-free-trial-500mb/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/d/roamless-free-trial-500mb/"/>
-    <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
