@@ -10946,5 +10946,111 @@
   ],
   "risk": "Only French-issued cards qualify, so Visa cards from other countries do not work; one claim a year and it is useless without a trip abroad; the 30 days run from the first connection abroad with no rollover; MyVisa.fr did not resolve from our network on 2 December 2026, so the claim and card-verification flow was not tested; the terms give no expiry for the promo code, so redeem it soon after claiming; the Visa pack's country list appears under Coverage only after validation, and the terms say 150+ countries without confirming it matches the 155-destination Global plan country by country; benefits can be changed or withdrawn and cannot be combined with other promotions.",
   "source": "KnowRoaming official terms, section Visa Infinite, Visa Platinum and Visa Premier Offer – France Only (read 2 December 2026: 3GB / 2GB / 1GB by card tier, 30 days from first connection abroad, once a year, 1 October 2026 to 30 September 2027, code from MyVisa.fr, three 25% discounts) plus the official knowroaming.com/visa redemption page and the Global plan page (155 destinations including China)"
+ },
+ "mbank-ekonto-biedronka-1300": {
+  "title": "[Poland] mBank: up to PLN 1,300 for a new eKonto (PLN 1,000 cash plus 6 x PLN 50 Biedronka vouchers, from 1 December)",
+  "highlight": "The new Zyskuj z kontem offer from 1 December: open the account and keep PLN 2,000 inflows plus PLN 350 card spend for three full months for up to PLN 1,000 cash; register first on the Biedronka page and the same monthly criteria add 6 x PLN 50 vouchers",
+  "regions": "[Poland] New individual customers in Poland; online opening needs Polish ID and PESEL, so foreigners usually have to visit a branch",
+  "value": "Up to PLN 1,300 (about $360): PLN 1,000 cash plus PLN 300 in Biedronka vouchers",
+  "content": "From 1 December mBank replaced its old Cala naprzod offer with Zyskuj z kontem. Within 7 days of opening, bring in PLN 2,000 and open moje cele for PLN 200; then for three full months bring in PLN 2,000 and spend PLN 350 on the card each month for another PLN 100 each, while opening via selfie, e-dowod or mObywatel adds PLN 500 (PLN 400 by other routes), for up to PLN 1,000 cash. Register first on the Biedronka campaign page and the same monthly criteria add six PLN 50 vouchers (PLN 300), so both together reach PLN 1,300. The moje cele opened with the account pays 5.7% for the first 90 days.",
+  "conditions": "Polish tax resident aged 18+; no mBank personal or savings account since 1 January 2023; individual account only; the vouchers need no other mBank product on the registration day and one of 12,000 places; PESEL must not be zastrzezony.",
+  "steps": [
+   "Register on mBank's Biedronka campaign page before applying (required for the vouchers)",
+   "Apply for eKonto do uslug the same day, choose the Mastercard debit card and tick moje cele",
+   "Open the account online via selfie, e-dowod or mObywatel and bring in PLN 2,000 within 7 days",
+   "Keep PLN 2,000 inflows and PLN 350 card spend each month until the cash and voucher months are complete"
+  ],
+  "risk": "Cash is paid in four instalments up to 31 May 2027 and closing or converting the account forfeits it; card spend under PLN 350 costs PLN 9 a month; the vouchers need six full months and the last one pays by 31 July 2027; online opening often requires a branch visit for foreigners, and a zastrzezony PESEL blocks the application; both campaigns are first come, first served.",
+  "source": "mBank official eKonto campaign page read on 2 December 2026 (up to PLN 1,000, free account and card, PLN 350 monthly card spend) + Czastopieniadz updated 1 December 2026 (new terms: PLN 200 start, 3 x PLN 100, PLN 500, 6 x PLN 50 vouchers, registration 1 December to 1 March, vouchers to 31 January or 12,000 places) + Pepper.pl listing dated 2 December 2026"
+ },
+ "fab-limited-time-free-dec2026": {
+  "title": "[Global] Fab Limited-Time Free: 3 paid assets at $0, including Toy Maker's Workshop, NPC Eyes Sight System PRO and Modular Subway Tunnels (until 15 December)",
+  "highlight": "Epic's Fab store rotates a Limited-Time Free batch every week: this round three Unreal and Unity assets are $0 until 9:59 AM ET on 15 December and stay in your library afterwards",
+  "regions": "[Global] Online claim with an Epic account; each asset carries its own licence and most allow commercial use",
+  "value": "3 assets at $0 (kept permanently once checked out)",
+  "content": "Fab, the store formed from the Unreal Engine Marketplace and Sketchfab, lists three items under Limited-Time Free this round: Toy Maker's Workshop Environment by Switchboard Studios, NPC Eyes Sight System PRO by BitProtectStudio (NPC vision with light, shadow and body-point detection) and Modular Subway Tunnels by Abandoned World. All three work in Unreal Engine and Unity projects, with commercial use set by each asset's licence. Checking out before 9:59 AM ET on 15 December costs $0 and the assets stay in your library permanently.",
+  "conditions": "An Epic account is needed to sign in to Fab; each asset must be added and checked out separately; deadline 15 December 2026 at 9:59 AM ET; licence terms are per asset.",
+  "steps": [
+   "Open fab.com/limited-time-free and check this round's three assets and the countdown",
+   "Sign in with an Epic account and open each asset page to add it to the cart",
+   "Complete checkout after confirming the price is $0",
+   "Verify the items in My Library and download them into UE or Unity whenever needed"
+  ],
+  "risk": "The free batch rotates weekly and reverts to full price after the deadline, so do not leave items in the cart unchecked out; some packs include only demo scenes without full projects or third-party plugins; commercial use follows each asset's own licence rather than one blanket permit.",
+  "source": "Fab official Limited-Time Free page read on 2 December 2026 (three titles and the 'Until December 15 at 9:59 AM ET' deadline) + Preisjager post dated 1 December 2026"
+ },
+ "hostnamaste-bf2026-kvm-1gb": {
+  "title": "[Global] HostNamaste Black Friday KVM: 1GB from $14.99/yr with an extra 1GB RAM (Los Angeles, Toronto, Netherlands)",
+  "highlight": "Black Friday page: KVM with 1GB RAM, 20GB NVMe and 2TB bandwidth from $14.99 a year, plus a free extra 1GB RAM on every plan; Linux shared hosting is $5 a year with code 5PERYEARSHAREDHOSTING",
+  "regions": "[Global] Los Angeles, Toronto and the Netherlands; self-managed KVM with no managed support",
+  "value": "$14.99 a year (1GB RAM plus a free 1GB, so 2GB)",
+  "content": "HostNamaste's Black Friday page lists six KVM plans, each with an extra 1GB RAM: 1GB/20GB NVMe/2TB at $14.99 a year (2GB after the bonus), 2GB/35GB/4TB at $24.99, 3GB/55GB/6TB at $34.99, 4GB/70GB/8TB at $44.99, 6GB/100GB/12TB at $64.99 and 8GB/140GB/16TB at $84.99. They are KVM with NVMe storage, Linux images and Windows trial templates, in Los Angeles, Toronto and the Netherlands. Three shared hosting coupons run alongside: Linux Foundation at $5 a year with 5PERYEARSHAREDHOSTING, Windows Foundation at $8 a year, and Linux reseller from $50 a year, all in Los Angeles.",
+  "conditions": "Card or PayPal required; unmanaged with root and a control panel only; the extra 1GB RAM is applied after the order is reviewed; shared hosting needs the matching coupon at checkout.",
+  "steps": [
+   "Open hostnamaste.com/special-offers.php and pick a KVM plan and location",
+   "Pay annually bycard or PayPal at checkout",
+   "After activation open a ticket if the extra 1GB RAM is not applied, then check the RAM after boot",
+   "For shared hosting enter 5PERYEARSHAREDHOSTING in the cart to bring the price to $5 a year"
+  ],
+  "url": "https://www.hostnamaste.com/special-offers.php",
+  "source_url": "https://lowendtalk.com/discussion/223815/hostnamaste-black-friday-cyber-monday-2026-kvm-vps-from-14-99-year-free-1gb-ram-free-vps",
+  "risk": "Unmanaged VPS, so the OS and security are your job; the RAM bonus depends on order review and some promo tiers may be excluded; the cheap Los Angeles route is slow from China at peak hours; the Black Friday rate is not guaranteed on renewal, so check the billing term; the provider is small, so keep your own backups.",
+  "source": "HostNamaste official LowEndTalk offer post dated 25 November 2026 (six plans, free 1GB RAM each, three locations, shared and reseller coupons) + official special-offers.php rechecked on 2 December 2026"
+ },
+ "netfront-hk-kvm-1gb-bf2026": {
+  "title": "[Hong Kong] NetFront Black Friday KVM: 1 core, 1GB and 20GB for $28 a year with direct HKIX and 4 snapshots",
+  "highlight": "A Hong Kong host since 1995 with its own AS4658 and data centre: 1 core, 1GB RAM and 20GB NVMe for $28 a year, direct HKIX plus direct peering to Google and Meta, 4 snapshots and both IPv4 and IPv6",
+  "regions": "[Hong Kong] Sheung Wan data centre; the route is not China-optimised, so mainland access is average and it suits Hong Kong landing or Southeast Asia traffic",
+  "value": "$28 a year (1 core, 1GB, 20GB NVMe)",
+  "content": "NetFront (2012 Limited, AS4658) lists this Black Friday plan: KVM with 1 core, 1GB RAM, 20GB NVMe in Sheung Wan, Hong Kong, at $28 a year with one IPv4 and one IPv6 address, 4 snapshots and self-service reinstalls. The official post reports 368MB/s mixed 4k I/O (90k IOPS), 15GB/s at 1m, direct HKIX connectivity with direct peering to Google and Meta, about 37ms to Singapore and 148ms to Los Angeles, plus a bundled VPN egress to roughly 20 destinations. The post states plainly that the route is not China-optimised.",
+  "conditions": "Card payment required; self-managed KVM; no China-optimised bandwidth; follow the welcome email to activate the bundled VPN.",
+  "steps": [
+   "Open the official LowEndTalk thread to see the current plan and stock",
+   "Order the Hong Kong Sheung Wan 1GB plan on NetFront's VPS page and pay annually",
+   "After boot, test latency to your target region with the looking glass or iperf3",
+   "Take a first snapshot of the system disk before deploying anything"
+  ],
+  "url": "https://lowendtalk.com/discussion/224206/netfront-bf-2026-thread-28-yr-1gb-kvm-vps-in-hong-kong-4-snapshots-as4658-direct-hkix",
+  "source_url": "https://www5.netfront.net/",
+  "risk": "The official post says the route is not China-optimised, so mainland evening latency can take a detour; the $28 tier has limited stock; the bundled VPN covers about 20 destinations with details in the welcome email; this is a small long-standing host, so keep your own backups; the forum draw for 25 winners of double credit on 15 December needs your order number posted in the thread.",
+  "source": "NetFront official LowEndTalk post dated 30 November 2026 ($28 a year 1GB KVM, 4 snapshots, AS4658, direct HKIX, not China-optimised, YABS results) + official site www5.netfront.net rechecked on 2 December 2026"
+ },
+ "berry-esim-jmb-700-coupon-2026": {
+  "title": "[Japan] Berry eSIM x JMB members: JPY 700 coupon for the first 10,000, register by 18 December, voucher valid to 31 March 2027",
+  "highlight": "JAL Mileage Bank members only: register on the campaign page from the JAL site, receive a JPY 700 code by email and take JPY 700 off any travel eSIM covering 200+ countries; first 10,000 members, registration until 18 December",
+  "regions": "[Japan] JMB members; the eSIM covers 200+ countries and regions with data only and activation on arrival",
+  "value": "JPY 700 off",
+  "content": "a2network's Berry eSIM runs its JMB member campaign for the second year: between 24 November and 18 December, enter the campaign page from the JAL website, submit your JMB number, password and email, and a JPY 700 discount code arrives by email; enter it on the JMB version of the Berry eSIM store and the price drops by JPY 700. The voucher is valid until 31 March 2027 and works on travel eSIMs for more than 200 countries and regions (data only, activated on arrival). Limited to the first 10,000 members, and anyone who used the same voucher in 2025 is excluded.",
+  "conditions": "A JAL Mileage Bank number and password are required; registration must go through the campaign page on the JAL site with an email address; first 10,000 only; one per account; 2025 users of the same voucher are excluded.",
+  "steps": [
+   "Enter the Berry eSIM campaign page from the JAL website",
+   "Submit your JMB number, password and email",
+   "Collect the JPY 700 code from a2network by email, checking the spam folder",
+   "Pick a destination plan on berry-esim.jp's JAL store and apply the code to confirm the JPY 700 discount"
+  ],
+  "url": "https://berry-esim.jp/jp/?partner_cd=jal",
+  "source_url": "https://www.appbank.net/2026/11/24/iphone-news/3175997.php",
+  "risk": "Registration needs a JMB number, so a free JAL Mileage Bank account first; the voucher only covers JPY 700 with no change and cannot stack with other codes; places are first come, first served and the code may not arrive immediately; the eSIM is data only with no local number and activates only on arrival.",
+  "source": "AppBank article dated 24 November 2026 (a2network announcement: 24 November to 18 December, first 10,000, voucher valid to 31 March 2027, 2025 users excluded, JAL registration flow) + Berry eSIM official JAL store rechecked on 2 December 2026",
+  "brand_en": "Berry eSIM"
+ },
+ "stepfun-step-code-step5-free": {
+  "title": "[Global] StepFun Step Code: Step 5 free for a limited time on the desktop app, until 8 December, no card needed",
+  "highlight": "The Step Code desktop and terminal app wire Step 5 into Step Plan, with a limited-time free offer inside the app; the official page confirms the integration and the in-app offer entry, while the cutoff is only shown in the app and should be treated as unconfirmed",
+  "regions": "[Global] macOS and Windows desktop app plus terminal; a StepFun account is needed and no card",
+  "value": "Step 5 free",
+  "content": "StepFun has deeply integrated Step 5 into its coding tool Step Code: both the desktop app and the terminal can run Step 5 for cross-file edits and long-horizon work, and one command publishes a local page as a shareable site with versions and rollback. The official Step Code page says perks can be claimed through the in-app offer and that model usage and Step Plan quota are visible inside the app; the specific end time (8 December 13:00) comes from the in-app offer and a Cyber Egg write-up rather than the product page, so treat it as unconfirmed. After the free window, usage bills against Step Plan quota.",
+  "conditions": "A StepFun account and the Step Code desktop app on macOS or Windows; the perk must be claimed inside the client; no card required; after the free quota ends, billing moves to Step Plan.",
+  "steps": [
+   "Download Step Code for macOS or Windows from platform.stepfun.com/step-code",
+   "Sign in with a StepFun account and open the in-app offer entry",
+   "Choose Step 5 in the model list and open a project folder",
+   "Check the remaining free quota and expiry in the app's usage panel"
+  ],
+  "url": "https://platform.stepfun.com/step-code",
+  "source_url": "https://jidan.si/free/460-stepfun-step-code-step-5-free-dec-8",
+  "risk": "The cutoff appears only in the in-app offer and not on the product page, so the date is unconfirmed; free usage has a cap that long tasks can exhaust mid-run; after expiry billing switches to Step Plan, so stop before then if you do not want to pay; Step Code is a new client with a smaller plugin and MCP ecosystem than mainstream IDEs.",
+  "source": "StepFun official Step Code page read on 2 December 2026 (deep Step 5 integration, in-app offer entry, Step Plan quota, desktop and terminal) + Cyber Egg article dated 1 December 2026 (free until 8 December 13:00, no card, global)",
+  "brand_en": "StepFun"
  }
 }

@@ -693,11 +693,13 @@ CAT_SECTIONS: dict[str, list[dict[str, object]]] = {
         },
         {
             "key": "domain",
-            "h2": ("免费域名 / CDN / 对象存储", "Free domains, CDN and object storage"),
+            "h2": ("域名注册 / CDN / 对象存储", "Domain registrations, CDN and object storage"),
             "lead": (
-                "免费域名、CDN 流量与对象存储额度，适合挂个人站、图床与备份。",
-                "Free domains, CDN traffic and object storage allowances for small sites, image hosting and "
-                "backups.",
+                "首年低价与免费域名、可接 Cloudflare 的二级域、CDN 流量与对象存储额度：看清新后缀的真实续费价、"
+                "能否转出与注册商保留权，再决定把主站押不押上去。",
+                "Cheap first-year and free domains, subdomains that can sit behind Cloudflare, plus CDN and "
+                "object storage allowances — check the real renewal price, transfer-out rules and registrar "
+                "reserve rights before putting a main site on one.",
             ),
         },
         {

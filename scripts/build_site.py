@@ -3649,7 +3649,7 @@ CAT_SECT_SHORT: dict[str, dict[str, tuple[tuple[str, ...], tuple[str, ...]]]] = 
         "always": (("免费", "实例"), ("Always", "free")),
         "credits": (("体验", "金"), ("Trial", "credits")),
         "hosting": (("VPS",), ("VPS",)),
-        "domain": (("基础", "设施"), ("Domains/CDN",)),
+        "domain": (("域名", "注册"), ("Domains",)),
         "ending": (("近期", "截止"), ("Ending", "soon")),
         "more": (("更多...",), ("More...",)),
     },
@@ -3719,6 +3719,23 @@ SECT_HEAD_ONLY: dict[str, tuple[str, ...]] = {
 SECT_HEAD_FIELDS: tuple[str, ...] = ("title", "brand", "highlight")
 
 
+def sect_match_words(key: str, deal: dict) -> bool:
+    """只按关键词表判断某个小节是否命中（供 sect_match 复用，避免递归）。"""
+    words = SECT_KEYWORDS.get(key)
+    if not words:
+        return False
+    head_only = SECT_HEAD_ONLY.get(key) or ()
+    head = _deal_head_text(deal)
+    body = _deal_text(deal)
+    for w in words:
+        if w in head_only:
+            if w in head:
+                return True
+        elif w in head or w in body:
+            return True
+    return False
+
+
 def _deal_text(deal: dict) -> str:
     return " ".join(
         str(deal.get(k) or "")
@@ -3729,6 +3746,52 @@ def _deal_text(deal: dict) -> str:
 def _deal_head_text(deal: dict) -> str:
     """只要「门面文字」：标题、品牌、一句话亮点（不含正文与资格条件）。"""
     return " ".join(str(deal.get(k) or "") for k in SECT_HEAD_FIELDS).lower()
+
+
+# 域名注册类条目的标题特征词：只要标题在说「卖域名 / 送域名」，就归到 cloud 的
+# 「域名注册 / CDN / 对象存储」小节，不再被 hosting 的「黑五 / 年付 / 主机」关键词抢先收走
+# （2026-12-02 用户指出域名优惠错桶）。标题里同时出现 VPS / 主机 / 服务器 / hosting /
+# 容器这类词时，仍按主机处理——「含 1 年免费域名」的 VPS 套餐不是域名优惠。
+DOMAIN_TITLE_HINTS: tuple[str, ...] = (
+    "域名", "domain", "子域", "subdomain", ".com", ".net", ".xyz", ".io", ".me",
+    ".co", ".asia", ".app", ".dev", ".org", ".ggff", ".dpdns", ".qzz", ".us.ci",
+)
+HOSTING_TITLE_HINTS: tuple[str, ...] = (
+    "vps", "主机", "hosting", "服务器", "容器", "container", "kvm", "独服", "面板机", "二手", "1c1g", "bgp",
+)
+_TLD_HINTS: tuple[str, ...] = (
+    ".com", ".net", ".xyz", ".io", ".me", ".co", ".asia", ".app", ".dev", ".org",
+    ".ggff", ".dpdns", ".qzz", ".us.ci",
+)
+
+
+def _domain_hint_pos(title: str) -> list[int]:
+    """标题里「域名」类线索的位置。TLD 要求前面不是字母/数字，
+    避开 SmarterASP.NET、Trip.com 这种品牌名里的 .net / .com。"""
+    pos = [title.find(h) for h in ("域名", "domain", "子域", "subdomain") if h in title]
+    for tld in _TLD_HINTS:
+        m = re.search(r"(?<![a-z0-9])" + re.escape(tld), title)
+        if m:
+            pos.append(m.start())
+    return pos
+
+
+def _is_domain_deal(deal: dict) -> bool:
+    """标题是否在卖域名本身（而不是带域名的 VPS / 主机套餐）。
+
+    按「谁先出现」判：标题先提域名再提主机/套餐的（如「免费.com域名…含主机/邮箱」）算域名优惠；
+    先说 VPS / 主机、顺带送域名的（如「VPS 永久免费，含1年免费域名」）仍归主机。
+    """
+    title = str(deal.get("title") or "").lower()
+    if not title:
+        return False
+    d_pos = _domain_hint_pos(title)
+    if not d_pos:
+        return False
+    h_pos = [title.find(h) for h in HOSTING_TITLE_HINTS if h in title]
+    if not h_pos:
+        return True
+    return min(d_pos) < min(h_pos)
 
 
 def sect_match(key: str, deal: dict, today) -> bool:
@@ -3759,6 +3822,15 @@ def sect_match(key: str, deal: dict, today) -> bool:
     if key == "deposit":
         if deal.get("cost") in ("需要充值", "需要邀请条件", "需要交易量"):
             return True
+    if key == "domain":
+        if _is_domain_deal(deal):
+            return True
+        # CDN / 对象存储 / DNS 只在标题上认，避免正文里顺带提一句就被拉进来
+        title = str(deal.get("title") or "").lower()
+        return any(w in title for w in ("cdn", "对象存储", "object storage", "s3", "dns", "证书", "ssl"))
+    if key == "hosting":
+        # 域名优惠先归 domain，别再被「黑五 / 年付 / 主机」这些词抢到 VPS 小节
+        return (not _is_domain_deal(deal)) and bool(sect_match_words("hosting", deal))
     words = SECT_KEYWORDS.get(key)
     if not words:
         return False
