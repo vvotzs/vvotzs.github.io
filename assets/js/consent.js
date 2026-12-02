@@ -1,17 +1,19 @@
-/* 羊毛情报局 — Cookie 同意（Consent）管理
+/* 羊毛情报局 — Cookie 同意（Consent）管理 + GA4 统计加载
    全站共用的一份轻量脚本：首页 / 分类页 / 详情页 / 合规页都加载它。
    1. 把选择存进 localStorage["dh_consent_v1"]（necessary / analytics / ads / ts）；
-   2. 暴露 window.__dhConsent（get / has / allows / set / open）与 dh:consent-changed 事件，
-      以后接 GA4 / AdSense 时按同意状态按需加载，不在页面里散落判断；
+   2. 暴露 window.__dhConsent（get / has / allows / set / open）与 dh:consent-changed 事件；
    3. 面板用 position: fixed 的底部抽屉，打开前后都不推动页面（零 CLS）；
    4. 默认由页脚「Cookie 设置」打开；只有 <html data-consent-required="1"> 且访客还没做过
-      选择、又处在需要同意的地区时，才在首访自动弹出；当前站点零追踪脚本，构建时给的
-      是 "0"，不会主动打扰任何人。
+      选择、又处在需要同意的地区（EU/EEA/UK/CH）时，才在首访自动弹出；
+   5. GA4 由这里按同意状态唯一加载，页面别处不再判断：没做过选择的访客，同意地区以外默认
+      加载；同意地区内只有点了「统计」或「全部接受」才加载；做过选择的访客一律按选择办。
+      外链点击 outbound_click 与分类胶囊 category_nav_click 也在这里上报，失败静默。
    文案在脚本里中英成对维护，构建时页面只带 data-lang，不额外增加 HTML 体积。 */
 (function () {
   "use strict";
 
   var KEY = "dh_consent_v1";
+  var GA_ID = "G-6VNXQT4Z4Y";   /* BrickSub 的 GA4 网页数据流衡量 ID（公开前端配置） */
   var root = document.documentElement;
   var LANG = root.getAttribute("data-lang") === "en" ? "en" : "zh";
   var REQUIRED = root.getAttribute("data-consent-required") === "1";
@@ -20,12 +22,12 @@
   var T = {
     zh: {
       title: "Cookie 设置",
-      lead: "本站目前只用必要的本地存储，不加载统计或广告脚本。你可以选择允许哪些类别，之后随时在页脚改回来。",
+      lead: "本站只用必要的本地存储，以及在你允许后才加载的 Google Analytics 4 统计。你可以选择允许哪些类别，之后随时在页脚改回来。",
       necessary: "必要",
       necessaryDesc: "投稿冷却与这份同意记录，关掉站点就无法正常工作。",
       always: "始终开启",
       analytics: "统计",
-      analyticsDesc: "匿名访问量与页面偏好，例如日后接入 Google Analytics。",
+      analyticsDesc: "Google Analytics 4 的匿名访问量与页面偏好，用来知道哪些活动有人看。",
       ads: "广告",
       adsDesc: "个性化广告，例如日后接入 Google AdSense。",
       essential: "仅必要",
@@ -36,12 +38,12 @@
     },
     en: {
       title: "Cookie Settings",
-      lead: "This site uses only necessary local storage today, with no analytics or ad scripts. Choose what you allow; you can change it in the footer any time.",
+      lead: "This site uses necessary local storage and, if you allow it, Google Analytics 4. Choose what you allow; you can change it in the footer any time.",
       necessary: "Necessary",
       necessaryDesc: "Submit cooldown and this consent record. The site cannot work without them.",
       always: "Always on",
       analytics: "Analytics",
-      analyticsDesc: "Anonymous traffic and page preferences, e.g. Google Analytics if added later.",
+      analyticsDesc: "Anonymous traffic and page preferences from Google Analytics 4, to see which offers get read.",
       ads: "Ads",
       adsDesc: "Personalised advertising, e.g. Google AdSense if added later.",
       essential: "Essential only",
@@ -95,9 +97,7 @@
     try { localStorage.setItem(KEY, JSON.stringify(state)); }
     catch (err) { /* 隐私模式存不了：本次会话仍按内存里的选择生效 */ }
     emit();
-    /* 以后接入统计 / 广告就在这里按 state 加载，例如：
-       if (state.analytics) loadAnalytics();
-       if (state.ads) loadAds(); */
+    syncAnalytics();
     return snapshot();
   }
 
@@ -108,6 +108,99 @@
     set: function (next) { return persist(next); },
     open: function () { openPanel(); }
   };
+
+  /* ------------------------------------------------------------ GA4 统计 */
+  /* 谁的访问算「需要同意」，与首访弹面板用的是同一个判断：按浏览器时区粗判 EU/EEA/UK/CH。 */
+  function inConsentRegion() {
+    try {
+      var tz = Intl.DateTimeFormat().resolvedOptions().timeZone || "";
+      return /^Europe\//.test(tz) || /^Atlantic\/(Canary|Madeira|Reykjavik|Faroe)$/.test(tz);
+    } catch (err) { return false; }
+  }
+
+  /* 做过选择就按选择；没做过选择时，同意地区以外默认统计（与 Cloudflare 自带统计同口径），
+     同意地区内不加载，等访客在面板上明确同意。 */
+  function analyticsAllowed() {
+    if (state) return state.analytics === true;
+    return !inConsentRegion();
+  }
+
+  var gaLoaded = false;
+
+  /* 只加载一次：gtag.js 异步引入，gtag() 在脚本到位前的调用会进 dataLayer 排队。 */
+  function loadGA() {
+    if (gaLoaded) return;
+    gaLoaded = true;
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
+    window.gtag("js", new Date());
+    window.gtag("config", GA_ID, { send_page_view: true });
+    var s = document.createElement("script");
+    s.async = true;
+    s.src = "https://www.googletagmanager.com/gtag/js?id=" + GA_ID;
+    (document.head || document.documentElement).appendChild(s);
+  }
+
+  /* 撤回同意：已加载的 gtag 立即停用 Cookie 存储，并清掉 GA 的两个 Cookie；
+     下次刷新页面干脆不再加载（页面每次进来都先走 analyticsAllowed）。 */
+  function unloadGA() {
+    if (!gaLoaded || !window.gtag) return;
+    window.gtag("consent", "update", {
+      analytics_storage: "denied", ad_storage: "denied",
+      ad_user_data: "denied", ad_personalization: "denied"
+    });
+    var names = ["_ga", "_ga_" + GA_ID.replace(/^G-/, "")];
+    var host = location.hostname;
+    var domains = ["", "; domain=" + host, "; domain=." + host];
+    for (var i = 0; i < names.length; i++) {
+      for (var j = 0; j < domains.length; j++) {
+        document.cookie = names[i] + "=; Max-Age=0; path=/" + domains[j];
+      }
+    }
+  }
+
+  function syncAnalytics() {
+    if (analyticsAllowed()) loadGA();
+    else unloadGA();
+  }
+
+  /* ------------------------------------------------------------ 轻量事件埋点 */
+  /* 只在 GA 已加载时上报：不阻塞跳转（捕获阶段先记账，浏览器随后照常打开链接），
+     网络失败也静默——埋点永远不能影响读站与出门。 */
+  function track(name, params) {
+    if (!gaLoaded || !window.gtag) return;
+    try { window.gtag("event", name, params); } catch (err) {}
+  }
+
+  document.addEventListener("click", function (ev) {
+    var el = ev.target;
+    if (!el || !el.closest) return;
+    var a = el.closest("a[href]");
+    if (!a) return;
+    var href = a.getAttribute("href") || "";
+    /* 专题胶囊 / 分类导航：站内 /category/<slug>/ 与 /en/category/<slug>/ */
+    var m = /^\/(?:en\/)?category\/([a-z0-9-]+)\//.exec(href);
+    if (m) {
+      track("category_nav_click", { category: m[1], link_url: href.slice(0, 120) });
+      return;
+    }
+    /* 官方 / 原帖外链：只在真的出站（跨域 http(s)）时上报 */
+    if (!/^https?:\/\//i.test(href)) return;
+    var host = "";
+    try { host = new URL(href, location.href).hostname; } catch (err) { return; }
+    if (host === location.hostname) return;
+    var card = a.closest("[data-key]");
+    var params = {
+      link_url: href.slice(0, 300),
+      link_domain: host,
+      link_type: a.classList.contains("ghost") ? "source" : "official"
+    };
+    if (card) {
+      params.deal_id = card.getAttribute("data-key") || "";
+      params.category = card.getAttribute("data-cat") || "";
+    }
+    track("outbound_click", params);
+  }, true);
 
   /* ------------------------------------------------------------ 面板 */
   var panel = null;
@@ -227,16 +320,12 @@
     }
   });
 
-  /* ------------------------------------------------------------ 首访自动弹出 */
-  /* 只有构建时把 CONSENT_REQUIRED 改成 "1"（真的接了统计 / 广告）才会走到这里；
-     已做过选择的访客永不重复弹。按浏览器时区粗略判断 EU/EEA/UK/CH，其他地方先不打扰。 */
-  function inConsentRegion() {
-    try {
-      var tz = Intl.DateTimeFormat().resolvedOptions().timeZone || "";
-      return /^Europe\//.test(tz) || /^Atlantic\/(Canary|Madeira|Reykjavik|Faroe)$/.test(tz);
-    } catch (err) { return false; }
-  }
+  /* ------------------------------------------------------------ 启动 */
+  /* GA4 先按同意状态决定这一次要不要加载（同意地区又没做过选择的先不加载，首访面板会来问）。 */
+  syncAnalytics();
 
+  /* 首访自动弹出：只有构建时把 CONSENT_REQUIRED 改成 "1"（真的接了统计 / 广告）才会走到这里；
+     已做过选择的访客永不重复弹。按浏览器时区粗略判断 EU/EEA/UK/CH，其他地方先不打扰。 */
   if (REQUIRED && !state && inConsentRegion()) {
     var start = function () { openPanel(); };
     if (document.readyState === "loading") {

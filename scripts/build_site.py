@@ -116,11 +116,11 @@ FAV_METHOD = 6
 # 各大 favicon 服务也镜像了这张图，装上就是把别人的牌子挂到我们卡片上。
 FAV_SKIP = {"nodaroo.com"}
 
-# Cookie 同意开关：目前全站零追踪 / 零广告脚本，首访不主动弹面板（只写进 <html
-# data-consent-required="0">，用户点页脚「Cookie 设置」时才打开）。以后接入
-# GA4 / AdSense 时把这里改成 "1"，consent.js 就会给未做过选择的欧洲首访者弹出面板，
-# 已同意 / 已拒绝的访客不会再被重复打扰。
-CONSENT_REQUIRED = "0"
+# Cookie 同意开关：2026-12-03 起站内接入 GA4（Google Analytics 4，衡量 ID G-6VNXQT4Z4Y），
+# 所以改成 "1"：consent.js / consent.min.css 跟着每一页走，页脚出现「Cookie 设置」入口，
+# 欧洲（EU/EEA/UK/CH）首次来访的访客先看到面板；已同意 / 已拒绝的访客不会再被重复打扰。
+# 非同意地区（含中国大陆、北美等）默认加载 GA4，做了选择的访客一律按选择办。
+CONSENT_REQUIRED = "1"
 
 # ------------------------------------------------ 站点身份（Google 站点名 / 图标）
 # Google 每个 hostname（域或子域）只认一个站点名，而且不支持子目录级：/en/ 是子目录，
@@ -962,9 +962,8 @@ def consent_css_link() -> str:
 def consent_js() -> str:
     """Cookie 同意脚本：只有 data-consent-required="1" 时才跟着页面走。
 
-    现在是 "0"：全站零统计 / 零广告脚本，没有任何可设的类别，页脚的「Cookie 设置」
-    也一并收掉（见 legal_footer），5 KB 的 consent.min.js 不必每页都发一份。
-    以后接 GA4 / AdSense 把 CONSENT_REQUIRED 改成 "1"，脚本与页脚入口一起回来。"""
+    现在（2026-12-03 起）接的是 GA4，开关为 "1"：每页都发一份 consent.min.js,
+    由它按同意状态决定是否加载 gtag.js。*/"""
     if CONSENT_REQUIRED != "1":
         return ""
     return ('<script src="/assets/js/consent.min.js'
@@ -2736,7 +2735,7 @@ def render_deal_page(deal: dict, en: dict, lang: str, today, en_map: dict, relat
 
     {alt_html}
 
-    <article class="dp-card">
+    <article class="dp-card" data-key="{e(deal_id)}" data-cat="{e(cat)}">
       <div class="dp-head">
         {fav_html(deal, 44, en)}
         <div class="dp-hgroup">

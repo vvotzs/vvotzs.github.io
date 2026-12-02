@@ -1081,7 +1081,7 @@ CAT_FAQ: dict[str, list[dict[str, tuple[str, str]]]] = {
 # 一段 WebPage + BreadcrumbList 结构化数据。页脚只放一行「关于 · 隐私 · 披露」文字链接，
 # 不往页脚里塞免责长句（Jun 的要求：页脚保持紧凑、不撑高）。
 # 文案里的事实（纯静态无后端、无自有推广链接、投稿字段）跟实现一致，改实现时同步改这里。
-LEGAL_UPDATED = "2026-11-21"
+LEGAL_UPDATED = "2026-12-03"
 
 LEGAL_PAGES: dict[str, dict[str, dict]] = {
     "about": {
@@ -1165,37 +1165,49 @@ LEGAL_PAGES: dict[str, dict[str, dict]] = {
             "title": "隐私政策 · 羊毛情报局",
             "desc": (
                 "羊毛情报局是纯静态站点，没有账号也没有后端数据库。本页完整说明本站当前使用的 Cookie 与本地存储、"
-                "EU/EEA/UK GDPR 与加州 CCPA/CPRA 赋予你的权利、同意管理与随时撤回的方式，以及如何联系我们。"
-                "本站目前不加载任何追踪或广告脚本。"
+                "Google Analytics 4 统计、EU/EEA/UK GDPR 与加州 CCPA/CPRA 赋予你的权利、同意管理与随时撤回的方式，"
+                "以及如何联系我们。"
             ),
             "h1": "隐私政策",
-            "lead": "本站是纯静态站点：没有账号、没有后端存储；在开启统计或广告之前，不会加载任何追踪脚本。",
+            "lead": "本页是纯静态站点：没有账号、没有后端存储；统计只用 Google Analytics 4，且在你允许之前不会加载。",
             "sections": [
                 ("本站不收集登录信息", [
                     "羊毛情报局是纯静态站点：没有账号、没有登录，也没有后端数据库。所有页面在发布前就构建成 HTML，"
                     "浏览本站不需要注册，也不需要提交任何个人信息。",
                 ]),
                 ("当前实际使用的存储", [
-                    "截至本页标注的更新日期，本站不加载任何统计、广告或第三方追踪脚本，也不设置任何追踪 Cookie。",
-                    "浏览器里会用到两处本地存储，都属于必要项：一是标签页级别的 sessionStorage（键名 ydj_last_sent），"
+                    "截至本页标注的更新日期，本站的第三方脚本只有 Google Analytics 4 一项，没有广告或其他追踪脚本；"
+                    "它按下面「统计：Google Analytics 4」一节的规则加载，并在你允许统计时写入 _ga 与 _ga_6VNXQT4Z4Y 两份 Cookie。",
+                    "浏览器里还会用到两处本地存储，都属于必要项：一是标签页级别的 sessionStorage（键名 ydj_last_sent），"
                     "只记录投稿按钮 5 秒防重复的发送时间，关闭标签页即清除；二是本站域名下的 localStorage"
                     "（键名 dh_consent_v1），只在你调整页脚「Cookie 设置」时写入，内容是必要项、统计与广告两个开关"
                     "的状态和同意时间。",
-                    "这些值只存在于你的浏览器里，不会上传到本站（本站没有可以接收它们的服务器）。清除浏览器数据即可"
-                    "一并删除。",
+                    "这两处本地存储只存在于你的浏览器里，不会上传到本站（本站没有可以接收它们的服务器）。"
+                    "清除浏览器数据即可一并删除。",
+                ]),
+                ("统计：Google Analytics 4", [
+                    "本站用 Google Analytics 4（衡量 ID G-6VNXQT4Z4Y，由 Google LLC 提供）了解有多少人读站、"
+                    "哪些活动与页面真的有人点。它记录页面浏览、滚动深度、站内搜索这类事件；你点开官方活动外链或"
+                    "分类导航时，另外上报一个点击事件，带上该条优惠的编号、所属分类和链接地址（不含姓名、邮箱或任何账号信息）。",
+                    "GA4 会在你的浏览器里写入 _ga 与 _ga_6VNXQT4Z4Y 两份 Cookie（默认保留 13 个月），用来区分新老访客与来源渠道；"
+                    "它不记录完整 IP 地址，只用于粗略地区统计。这些数据由 Google 按其隐私政策处理，"
+                    "详见 policies.google.com/privacy。",
+                    "欧盟、欧洲经济区、英国与瑞士的访客，只有在你点开页脚「Cookie 设置」并允许「统计」之后才会加载；"
+                    "其他地区默认加载，你也可以在任何时候关掉「统计」。不想被统计还可以安装 Google 官方的停用浏览器插件"
+                    "（tools.google.com/dlpage/gaoptout），关掉不影响你阅读本站任何内容。",
                 ]),
                 ("Cookie 设置与同意", [
                     "页脚的「Cookie 设置」可以随时打开同意面板：选择「仅必要」，或分别允许统计与广告，之后随时回来修改。"
                     "面板固定悬浮在页面底部，不占用正文空间。",
-                    "在你同意之前，本站不会主动加载任何统计或广告脚本；撤回同意后，已加载的第三方脚本会在下次刷新"
-                    "页面时不再出现。",
-                    "用浏览器隐私模式或禁用本地存储时，本站照常可以阅读，只是同意选择不会跨页面保存。",
+                    "在你同意之前，需要同意的地区不会加载 GA4；撤回同意后，GA4 会立即停止写入 Cookie 并清掉已写入的"
+                    "_ga Cookie，下次刷新页面也不再加载。",
+                    "用浏览器隐私模式或禁用本地存储时，本站照常可以阅读，只是同意选择不会跨页面保存（这类环境里"
+                    "默认只加载必要项，不加载统计）。",
                 ]),
-                ("以后可能接入的统计与广告", [
-                    "如果将来接入 Google Analytics 4，它会在你同意「统计」后加载，用于了解匿名访问量与内容偏好；"
-                    "如果站内投放 Google AdSense 广告，它会在你同意「广告」后加载，Google 及其合作伙伴可能通过 Cookie "
-                    "或类似技术，根据你此前对本站或其他网站的访问投放广告，并收集页面、来源、设备类型与大致地区这类"
-                    "匿名数据。",
+                ("以后可能的广告", [
+                    "目前站内没有任何广告脚本。如果以后投放 Google AdSense，它只会在你同意「广告」后加载，"
+                    "Google 及其合作伙伴可能通过 Cookie 或类似技术，根据你此前对本站或其他网站的访问投放广告，"
+                    "并收集页面、来源、设备类型与大致地区这类匿名数据。",
                     "你可以在 Google 广告设置（google.com/settings/ads）停用个性化广告，也可以在页脚「Cookie 设置」里"
                     "撤回同意；这不会影响你阅读本站内容。",
                 ]),
@@ -1248,42 +1260,58 @@ LEGAL_PAGES: dict[str, dict[str, dict]] = {
         "en": {
             "title": "Privacy policy · Deal Hunter",
             "desc": (
-                "Deal Hunter is a static site with no accounts. This policy covers cookies and storage, "
-                "GDPR and CCPA/CPRA rights, consent choices and how to contact us."
+                "Deal Hunter is a static site with no accounts. This policy covers the cookies and storage we use, "
+                "Google Analytics 4, GDPR and CCPA/CPRA rights, consent choices and how to contact us."
             ),
             "h1": "Privacy policy",
-            "lead": "A static site with no accounts and no server-side storage; no tracking script loads until you allow analytics or ads.",
+            "lead": "A static site with no accounts and no server-side storage. Analytics is Google Analytics 4 only, and it follows your consent choice.",
             "sections": [
                 ("No sign-in data", [
                     "Deal Hunter is a static site: there are no accounts, no sign-in and no backend database. Every page "
                     "is built as plain HTML before publishing, so reading the site needs no sign-up and no personal details.",
                 ]),
                 ("What we actually store", [
-                    "As of the update date shown on this page, the site loads no analytics, advertising or third-party "
-                    "tracking script, and sets no tracking cookies.",
-                    "Two local values are used, both necessary: a tab-level sessionStorage entry (key ydj_last_sent) that "
-                    "only records when you last sent a submission, so the button ignores double taps for 5 seconds and "
-                    "expires when the tab closes; and a localStorage entry on this site (key dh_consent_v1) written only "
-                    "when you change Cookie Settings, holding the necessary flag, your analytics and ads switches, and the "
-                    "time you chose.",
-                    "Both stay in your browser and are never uploaded here, because there is no server to receive them. "
-                    "Clearing your browser data deletes them.",
+                    "As of the update date shown on this page, the only third-party script on the site is Google "
+                    "Analytics 4: no advertising or other tracking scripts. It loads under the rules in Analytics: "
+                    "Google Analytics 4 below, and when analytics is allowed it writes the _ga and _ga_6VNXQT4Z4Y cookies.",
+                    "Two local values are used too, both necessary: a tab-level sessionStorage entry (key ydj_last_sent) "
+                    "that only records when you last sent a submission, so the button ignores double taps for 5 seconds "
+                    "and expires when the tab closes; and a localStorage entry on this site (key dh_consent_v1) written "
+                    "only when you change Cookie Settings, holding the necessary flag, your analytics and ads switches, "
+                    "and the time you chose.",
+                    "Those two local values stay in your browser and are never uploaded here, because there is no server "
+                    "to receive them. Clearing your browser data deletes them.",
+                ]),
+                ("Analytics: Google Analytics 4", [
+                    "The site uses Google Analytics 4 (measurement ID G-6VNXQT4Z4Y, provided by Google LLC) to see how "
+                    "many people read the site and which offers and pages actually get opened. It records anonymous "
+                    "events such as page views, scroll depth and site search; when you open an official offer link or a "
+                    "category link, a click event is sent with that deal's ID, its category and the link address, and "
+                    "nothing else: no name, email or account details.",
+                    "GA4 writes two cookies in your browser, _ga and _ga_6VNXQT4Z4Y (kept for 13 months by default), "
+                    "to tell new visitors from returning ones and show which channel brought them. It does not record "
+                    "your full IP address, which is used only for rough region statistics. Google processes this data "
+                    "under its own privacy policy, see policies.google.com/privacy.",
+                    "For visitors in the EU, EEA, UK and Switzerland, GA4 loads only after you open Cookie Settings in "
+                    "the footer and allow Analytics; everywhere else it loads by default, and you can switch Analytics "
+                    "off at any time. To opt out of Analytics altogether you can also install Google's browser add-on "
+                    "(tools.google.com/dlpage/gaoptout); either way the site stays readable.",
                 ]),
                 ("Cookie settings and consent", [
                     "Cookie Settings in the footer opens the consent panel at any time: choose Essential only, or allow "
                     "analytics and ads separately, and change it whenever you like. The panel floats over the bottom of "
                     "the page and takes no space in the layout.",
-                    "No analytics or ad script loads before you agree, and after you withdraw consent any third-party "
-                    "script that was loaded stops appearing on the next page load.",
-                    "With private browsing or storage disabled the site still reads normally; only the saved choice is "
-                    "not kept between pages.",
+                    "Before you agree, GA4 does not load in regions that require consent; after you withdraw consent "
+                    "it stops writing cookies immediately, deletes the _ga cookie it set, and is not loaded on the next "
+                    "page load.",
+                    "With private browsing or storage disabled the site still reads normally; your choice is just not "
+                    "kept between pages, and in that case only necessary storage is used and analytics is not loaded.",
                 ]),
-                ("Analytics and ads, if we add them", [
-                    "If Google Analytics 4 is added later, it will load only after you allow analytics, to measure "
-                    "anonymous traffic and see which pages help. If Google AdSense ads run here, they will load only "
-                    "after you allow ads; Google and its partners may then use cookies or similar technologies to serve "
-                    "ads based on your earlier visits to this or other websites, and may collect anonymous data such as "
-                    "page, referrer, device type and rough region.",
+                ("Ads, if we add them", [
+                    "No advertising script runs on the site today. If Google AdSense ads are added later they will load "
+                    "only after you allow ads; Google and its partners may then use cookies or similar technologies to "
+                    "serve ads based on your earlier visits to this or other websites, and may collect anonymous data "
+                    "such as page, referrer, device type and rough region.",
                     "You can turn off personalised advertising in Google Ads Settings (google.com/settings/ads), or "
                     "withdraw consent in Cookie Settings. Either way the site stays readable.",
                 ]),
