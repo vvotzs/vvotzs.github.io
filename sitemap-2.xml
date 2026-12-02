@@ -1316,6 +1316,24 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://bricksub.com/d/youtrip-au-esim-launch-10gb/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/youtrip-au-esim-launch-10gb/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/youtrip-au-esim-launch-10gb/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/d/youtrip-au-esim-launch-10gb/"/>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://bricksub.com/en/d/youtrip-au-esim-launch-10gb/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/youtrip-au-esim-launch-10gb/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/youtrip-au-esim-launch-10gb/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/d/youtrip-au-esim-launch-10gb/"/>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://bricksub.com/d/etisalat-wasel-flexi-10gb-esim/</loc>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/etisalat-wasel-flexi-10gb-esim/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/etisalat-wasel-flexi-10gb-esim/"/>
@@ -1460,19 +1478,19 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://bricksub.com/d/eu-org-free-domain/</loc>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/eu-org-free-domain/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/eu-org-free-domain/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/d/eu-org-free-domain/"/>
+    <loc>https://bricksub.com/d/pp-ua-free-domain/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/pp-ua-free-domain/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/pp-ua-free-domain/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/d/pp-ua-free-domain/"/>
     <lastmod>2026-12-03</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://bricksub.com/en/d/eu-org-free-domain/</loc>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/eu-org-free-domain/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/eu-org-free-domain/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/d/eu-org-free-domain/"/>
+    <loc>https://bricksub.com/en/d/pp-ua-free-domain/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/pp-ua-free-domain/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/pp-ua-free-domain/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/d/pp-ua-free-domain/"/>
     <lastmod>2026-12-03</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
@@ -4029,24 +4047,6 @@
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/simfuse-free-esim-landing/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/simfuse-free-esim-landing/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/d/simfuse-free-esim-landing/"/>
-    <lastmod>2026-12-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://bricksub.com/d/orbister-free-trial-esim/</loc>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/orbister-free-trial-esim/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/orbister-free-trial-esim/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/d/orbister-free-trial-esim/"/>
-    <lastmod>2026-12-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://bricksub.com/en/d/orbister-free-trial-esim/</loc>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/orbister-free-trial-esim/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/orbister-free-trial-esim/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/d/orbister-free-trial-esim/"/>
     <lastmod>2026-12-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
