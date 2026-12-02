@@ -1189,7 +1189,7 @@ LEGAL_PAGES: dict[str, dict[str, dict]] = {
                     "本站用 Google Analytics 4（衡量 ID G-6VNXQT4Z4Y，由 Google LLC 提供）了解有多少人读站、"
                     "哪些活动与页面真的有人点。它记录页面浏览、滚动深度、站内搜索这类事件；你点开官方活动外链或"
                     "分类导航时，另外上报一个点击事件，带上该条优惠的编号、所属分类和链接地址（不含姓名、邮箱或任何账号信息）。",
-                    "GA4 会在你的浏览器里写入 _ga 与 _ga_6VNXQT4Z4Y 两份 Cookie（默认保留 13 个月），用来区分新老访客与来源渠道；"
+                    "GA4 会在你的浏览器里写入 _ga 与 _ga_6VNXQT4Z4Y 两份 Cookie（默认保留最长两年），用来区分新老访客与来源渠道；"
                     "它不记录完整 IP 地址，只用于粗略地区统计。这些数据由 Google 按其隐私政策处理，"
                     "详见 policies.google.com/privacy。",
                     "欧盟、欧洲经济区、英国与瑞士的访客，只有在你点开页脚「Cookie 设置」并允许「统计」之后才会加载；"
@@ -1288,8 +1288,8 @@ LEGAL_PAGES: dict[str, dict[str, dict]] = {
                     "events such as page views, scroll depth and site search; when you open an official offer link or a "
                     "category link, a click event is sent with that deal's ID, its category and the link address, and "
                     "nothing else: no name, email or account details.",
-                    "GA4 writes two cookies in your browser, _ga and _ga_6VNXQT4Z4Y (kept for 13 months by default), "
-                    "to tell new visitors from returning ones and show which channel brought them. It does not record "
+                    "GA4 writes two cookies in your browser, _ga and _ga_6VNXQT4Z4Y (kept for up to two years "
+                    "by default), to tell new visitors from returning ones and show which channel brought them. It does not record "
                     "your full IP address, which is used only for rough region statistics. Google processes this data "
                     "under its own privacy policy, see policies.google.com/privacy.",
                     "For visitors in the EU, EEA, UK and Switzerland, GA4 loads only after you open Cookie Settings in "
