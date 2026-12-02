@@ -911,6 +911,16 @@ ELIG.update(
     }
 )
 
+# 2026-12-02：KnowRoaming × Visa 法国 Visa 卡免费全球漫游 eSIM（只要法国发行的卡，无证件与居住门槛；
+# 领码在 MyVisa.fr、兑换在官网或 App，三端都能操作，platform 保持默认）
+ELIG.update(
+    {
+        "knowroaming-visa-france-esim": {
+            "identity": "none", "funding": "existing_card", "geo": ["FR"],
+        },
+    }
+)
+
 # 非 Bank / eSIM 分类里也手工挂了这组字段的条目（AI / 云 / 软件共 15 条）。
 # main() 对这两类以外的条目一律清空字段以回到默认值，跑一次就会把它们删掉，
 # 所以这里显式保留：只有明确列出的 id 才能留在非 Bank / eSIM 分类里。
