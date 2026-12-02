@@ -2138,33 +2138,33 @@ def module_html(
         n = len(deals) if total is None else total
         more = max(0, n - len(deals))
         if more:
-            # 板块全库条数超过首页内联上限（HOME_CAT_CARDS）：胶囊里先说还没展开多少条，
-            # 再给去分类页的「查看全部 N 条 →」。仍是同一颗胶囊，不另加按钮、不占新行。
+            # 板块全库条数超过首页内联上限（HOME_CAT_CARDS）：先说还没展开多少条，
+            # 再给去分类页的「查看全部 N 条 →」。同一行同一颗文字链接，不另加按钮、不占新行。
+            # 两句之间只留一个空格、不再插「·」（2026-12-02 Zov：中间那个点要删掉）。
             tail = (
                 f'<a class="see-all has-more" href="/{e(cat_path(cat_slug, CUR_LANG))}" '
                 f'{al(*upair("see_all_aria", name=cat_name))}>'
-                f'<b class="sa-more">{ui("see_more", m=more)}</b>'
-                f'<span class="sa-sep" aria-hidden="true"> · </span>'
+                f'<b class="sa-more">{ui("see_more", m=more)}</b> '
                 f'<span class="sa-go">{ui("see_all_n", n=n)}</span></a>'
             )
         else:
             tail = (
                 f'<a class="see-all" href="/{e(cat_path(cat_slug, CUR_LANG))}" '
                 f'{al(*upair("see_all_aria", name=cat_name))}>'
-                f'<span class="sa-lead">{ui("see_all_pre", n=n)}</span>'
+                f'<span class="sa-lead">{ui("see_all_pre", n=n)}</span> '
                 f'<span class="sa-tail">{e(cat_name)} →</span></a>'
             )
     elif anchor == "archive" and total is not None:
         # 归档区已有独立列表页 /archive/：底部不再写一句死说明，改成和分类区一致的
-        # 「还有 N 条没展开 · 查看全部 M 条 →」；全部都已内联时只给「查看全部 N 条归档 →」。
+        # 「还有 N 条没展开 查看全部 M 条 →」（中间一个空格、无「·」）；全部都已内联时
+        # 只给「查看全部 N 条归档 →」。
         ap = "/" + archive_path(CUR_LANG)
         see_aria = al(*upair("archive_see_all_aria", n=total))
         if total > len(deals):
             more = total - len(deals)
             tail = (
                 f'<a class="see-all has-more" href="{e(ap)}" {see_aria}>'
-                f'<b class="sa-more">{ui("see_more", m=more)}</b>'
-                f'<span class="sa-sep" aria-hidden="true"> · </span>'
+                f'<b class="sa-more">{ui("see_more", m=more)}</b> '
                 f'<span class="sa-go">{ui("see_all_n", n=total)}</span></a>'
             )
         else:
