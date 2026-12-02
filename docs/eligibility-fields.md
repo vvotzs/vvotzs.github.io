@@ -17,7 +17,7 @@ Bank（94 条）与 eSIM（100 条）全量在 `data/deals.json` 上各带 6 个
 |---|---|---|---|
 | `identity_requirement` | none / email / phone / photo_id / local_id / student / business | email | 要交什么身份资料 |
 | `residency_requirement` | none / local_address / local_resident / citizen_only | none | 要不要当地地址 / 居留 / 国籍 |
-| `platform_requirement` | `["ios"]` / `["android"]` / `["web"]` 的自由组合 | 三端全可 | 只能在哪个端参与 |
+| `platform_requirement` | `["ios"]` / `["android"]` / `["web"]` / `["macos"]` / `["windows"]` / `["linux"]` / `["desktop"]` 的自由组合 | 三端全可 | 只能在哪个端参与 |
 | `phone_requirement` | none / any_number / local_number / specific_country | none | 手机号门槛 |
 | `funding_requirement` | none / min_deposit / direct_deposit / purchase / paid_plan / existing_card | none | 要不要先入金 / 直存 / 消费 / 持卡 |
 | `geo_restriction` | ISO 3166-1 alpha-2 数组，另有 GLOBAL / EEA / EU / APAC / ASIA / SEA；`"-XX"` 表示排除 | `["GLOBAL"]` | 可参与的国家 / 地区 |
@@ -25,7 +25,11 @@ Bank（94 条）与 eSIM（100 条）全量在 `data/deals.json` 上各带 6 个
 细则：
 
 - `platform_requirement` 只写平台，不写「both」。设备型号、系统版本、必须
-  Google Wallet 这类更细的限制写 `conditions` / `risk`，这里只保留三端事实。
+  Google Wallet 这类更细的限制写 `conditions` / `risk`，这里只保留平台事实。
+  2026-12-02 起枚举扩到桌面端：原生桌面软件写 `windows` / `macos` / `linux`，
+  跨平台的桌面客户端（官网只写「桌面版」、不区分系统）写 `desktop`；任何分类只要
+  写了非默认平台都会在详情页渲染「图标 + 文字」，不再只限 Bank / eSIM。
+  数据里出现枚举外的代号时 `build_site.py` 的 `validate()` 会直接拒绝构建。
 - `phone_requirement` 的 `specific_country` 只表示「必须是指定国家的号码」，
   具体是哪一国写在 `conditions` 或由 `geo_restriction` 收窄。
 - `funding_requirement` 的 `existing_card` 指「领奖前必须已经持有某张卡 / 某个
