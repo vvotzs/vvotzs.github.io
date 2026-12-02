@@ -11246,5 +11246,56 @@
   "url": "https://aws.amazon.com/amplify/pricing/",
   "risk": "Signing up for AWS usually requires a card, and other billable services are easy to switch on by mistake; hitting an allowance pauses the whole site until next month; the backend database is capped at 1 GB and Pro costs $20 a month beyond it; on Pro and above overages can be enabled with a cap.",
   "source": "AWS official Amplify pricing page read on 2 December 2026: Basic at $0 per month with 25 apps and 2 environments each, 2 backends and 10 branches, 8 vCPU-hours hosting and 400 GB-hours memory, 100 BCU-hours and 1 GB database per backend, 100 GB transfer and 1M requests, WAF and Shield Standard; the page states that when an allowance is used the resource pauses until next month and that Basic never costs anything; Pro $20 and Pro Plus $45 per month"
+ },
+ "povnomad-free-try-esim": {
+  "title": "[Multi-region] POVNOMAD free trial eSIM: 100MB for 7 days in 52 destinations, mainland China included (to 12/31)",
+  "highlight": "Free at €0 with no payment details, one per person: 100MB for 7 days in 52 single-country plans, including mainland China, Hong Kong, Japan, South Korea, Singapore, Thailand, the UK and Canada, but not the US or EU; the same eSIM can be topped up with 5, 10 or 20GB",
+  "regions": "[Multi-region] 52 single-country plans; mainland China and Hong Kong included, the US and EU countries excluded",
+  "value": "100MB / 7 days (about €1.49)",
+  "content": "POVNOMAD prices its trial page by country, and every destination shows €0.00 through 2026: pick one, enter an email, and the QR code and ICCID arrive right away. Install it at home over Wi-Fi and it only starts working once you enable data roaming in the destination. The 100MB covers maps, WhatsApp and a taxi app, then data simply stops with no automatic charge; afterwards you can add 5, 10 or 20GB to the same eSIM without a new QR code. From 1 January 2027 the trial costs €1.49.",
+  "conditions": "One free test per person; an unlocked eSIM-capable phone; email only, no payment details; data works only in the chosen country; free until 31 December 2026.",
+  "steps": [
+   "Open the POVNOMAD trial page and pick a destination (mainland China and Hong Kong are separate plans)",
+   "Enter your email and order; the QR code and ICCID arrive within minutes with no payment details",
+   "Install the eSIM over Wi-Fi before you fly and enable data roaming for that line on arrival",
+   "Data stops when used up; top up the same eSIM with 5, 10 or 20GB to keep going"
+  ],
+  "risk": "Only 100MB, which a few minutes of video will use up; the 52 destinations exclude the US and major EU countries, so it is no use there; each plan covers one country only; the mainland plan runs on the local network and the site does not say whether Google or WhatsApp work over it, so do not treat it as a VPN; the seven days start on the first connection abroad, not at installation; top-ups cost the normal price.",
+  "source": "POVNOMAD official try-esim page (read 2026-12-02: €0.00 until 31 December 2026, 100MB for 7 days, one per person, no payment details, QR code and ICCID emailed immediately, same eSIM can be topped up with 5/10/20GB, €1.49 from 1 January 2027; 52 destinations include China and Hong Kong (China), with no United States and no EU countries)",
+  "cn_usable": true
+ },
+ "plaza-premium-smart-traveller-free-1gb": {
+  "title": "[Global] Plaza Premium Smart Traveller: free 1GB global eSIM when you sign up (to 12/31)",
+  "highlight": "Join the free loyalty programme and claim a 1GB global roaming eSIM from the banner on the app home screen in one tap; registration is open until 31 December 2026, one per member, and joining also brings 150 points, an extra lounge hour and a 50% companion voucher",
+  "regions": "[Global] 1GB of global roaming; the destinations you can choose from are shown in the Smart Traveller app, as the site does not publish a country list",
+  "value": "1GB (about $5)",
+  "content": "Smart Traveller is the free loyalty programme of Plaza Premium airport lounges, and anyone who registers before 31 December 2026 gets a welcome pack that includes a 1GB global data eSIM. Install the Smart Traveller app, register for free and click the activation link in the email, then open the eSIM banner on the app home screen, choose a destination and tap Get it Now. Members who bought a lounge pass in the Double 11 campaign instead scan the unique QR code on their order confirmation PDF in the app to redeem.",
+  "conditions": "Register and activate the membership before 31 December 2026 (GMT+8); one account per person with a name matching the travel document; one claim per member; the latest Smart Traveller app is required.",
+  "steps": [
+   "Install Smart Traveller from the App Store or Google Play and register for free",
+   "Click the activation link in the registration email so the account becomes a full member",
+   "Open the eSIM banner on the app home screen, pick a destination and tap Get it Now",
+   "Install the eSIM over Wi-Fi before the trip and enable data roaming for that line on arrival"
+  ],
+  "risk": "The covered countries are not published, so check whether your destination, including mainland China, appears when claiming; new members depend on the app banner, and a missing banner can mean the allocation is used up or the region is not supported; the name must match your travel document, and without the activation link the account stays inactive; the 1GB is a one-off and the site says nothing about top-ups; the lounge-pass route uses a unique code on the order PDF, so keep it private.",
+  "source": "Smart Traveller official welcome-offer page (read 2026-12-02: register before 31 December 2026 for 150 points, an extra lounge hour, a 50% companion voucher and a free 1GB eSIM) and the official eSIM redemption page (new members claim from the app banner after free registration; members who bought a lounge pass scan the QR code on the order PDF; one claim per member)",
+  "cn_usable": false
+ },
+ "esimcircle-free-100mb": {
+  "title": "[Global] eSIMCircle free 100MB for 7 days: code ESIM_100, no card and no ID check",
+  "highlight": "Choose a 100MB for 7 days plan in an eligible destination and enter ESIM_100 at checkout to bring the total to $0: no card, no app download, no ID check, QR code by email; 175 destinations, one per account",
+  "regions": "[Global] 175 eligible destinations; the exact list is whichever countries offer the 100MB for 7 days plan at checkout",
+  "value": "100MB / 7 days (about $1)",
+  "content": "eSIMCircle (Glowing Circle Limited, Hong Kong) sells its 100MB for 7 days plan as an installation test: pick a destination and that plan on the website, enter ESIM_100 at checkout, confirm the total drops to $0 before ordering, and the QR code, SM-DP+ address and activation code arrive by email. Install it over Wi-Fi before the trip and the seven days start only when it first connects to a supported network. The 100MB is enough to check device compatibility, signal and maps, then data stops with no overage charge; if you like it, top up the same eSIM or buy a full plan.",
+  "conditions": "Eligible destinations and the 100MB for 7 days plan only; the code works once per account; an unlocked eSIM-capable phone; email only, no credit card and no identity documents; the seven days start at the first connection to a supported network.",
+  "steps": [
+   "On the eSIMCircle website pick a destination and add the 100MB for 7 days plan to the cart",
+   "In the promo code box at checkout enter ESIM_100 and confirm the total becomes $0.00 before ordering",
+   "Receive the QR code, SM-DP+ address and activation code by email and install over Wi-Fi before you fly",
+   "On arrival turn on the line and data roaming; the seven days start at the first connection"
+  ],
+  "risk": "The free code does not work for every country, so confirm the total is zero before ordering; some localised sites, such as the Vietnamese one, show ESIM_100MB instead, so trust the English site and the checkout; 100MB only covers installation, messages and maps, not hotspot or video; it is a test and no substitute for a trip plan; top-ups for the same eSIM cost money.",
+  "source": "eSIMCircle official help centre (updated 2026-10-05: ESIM_100, 100MB for 7 days, eligible destinations and plans, no credit card, QR code by email) and the official free-eSIM-trial article (updated 2026-11-16: 175 destinations, one per account, seven days from activation)",
+  "cn_usable": false
  }
 }

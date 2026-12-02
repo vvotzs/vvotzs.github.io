@@ -2151,7 +2151,8 @@ def module_html(
             tail = (
                 f'<a class="see-all" href="/{e(cat_path(cat_slug, CUR_LANG))}" '
                 f'{al(*upair("see_all_aria", name=cat_name))}>'
-                f'{ui("see_all", n=n, name=e(cat_name))}</a>'
+                f'<span class="sa-lead">{ui("see_all_pre", n=n)}</span>'
+                f'<span class="sa-tail">{e(cat_name)} →</span></a>'
             )
     elif anchor == "archive" and total is not None:
         # 归档区已有独立列表页 /archive/：底部不再写一句死说明，改成和分类区一致的
@@ -2174,20 +2175,25 @@ def module_html(
       <h2><span class="mh-t">{bi(*title)}</span> <span class="count" data-count>{count}</span></h2>
       {desc_html}
     </header>"""
+    # 首帧就按「翻页条 + 查看全部同行」摆好：有 tail 且会出翻页条时先带 has-pager，
+    # 避免 app.js 接管前两颗元素挤在中间再跳开（CLS）。
+    peek_cls = "module-peek has-pager" if (tail and pages > 1) else "module-peek"
     return f"""
   <section class="module{(' hot-strip' if strip else '')}" id="{anchor}" data-mod="{anchor}" data-per="{per_page}" data-per-lg="{per_page_lg}"{' data-kind="jump"' if jump else ''}{' hidden' if hidden else ''}>
     {head_html}
     <div class="track" data-track>
       {''.join(cards)}
     </div>
-    <div class="pager-bar" data-bar>
-      <button class="pg" type="button" data-prev {al('上一页', 'Previous page')}><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 4.5 7.5 12 15 19.5"/></svg></button>
-      <span class="pager-label" data-label><b class="pager-cur" data-cur>1</b><span class="pager-total" data-tot> / {pages}</span></span>
-      <button class="pg" type="button" data-next {al('下一页', 'Next page')}><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 4.5 16.5 12 9 19.5"/></svg></button>
+    <div class="{peek_cls}">
+      <div class="pager-bar" data-bar>
+        <button class="pg" type="button" data-prev {al('上一页', 'Previous page')}><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 4.5 7.5 12 15 19.5"/></svg></button>
+        <span class="pager-label" data-label><b class="pager-cur" data-cur>1</b><span class="pager-total" data-tot> / {pages}</span></span>
+        <button class="pg" type="button" data-next {al('下一页', 'Next page')}><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 4.5 16.5 12 9 19.5"/></svg></button>
+      </div>
+      {tail}
     </div>
     <p class="module-empty" style="display:none">{ui("mod_empty")}</p>
     <button class="more" type="button" data-more hidden></button>
-    {tail}
   </section>"""
 
 

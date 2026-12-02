@@ -2666,6 +2666,24 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://bricksub.com/d/plaza-premium-smart-traveller-free-1gb/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/plaza-premium-smart-traveller-free-1gb/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/plaza-premium-smart-traveller-free-1gb/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/d/plaza-premium-smart-traveller-free-1gb/"/>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://bricksub.com/en/d/plaza-premium-smart-traveller-free-1gb/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/plaza-premium-smart-traveller-free-1gb/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/plaza-premium-smart-traveller-free-1gb/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/d/plaza-premium-smart-traveller-free-1gb/"/>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://bricksub.com/d/snoop-uk-invite-5-amazon/</loc>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/snoop-uk-invite-5-amazon/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/snoop-uk-invite-5-amazon/"/>
@@ -4030,24 +4048,6 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/roamless-free-trial-500mb/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/d/roamless-free-trial-500mb/"/>
     <lastmod>2026-12-02</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://bricksub.com/d/sakura-ai-engine-glm-deepseek-free/</loc>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/sakura-ai-engine-glm-deepseek-free/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/sakura-ai-engine-glm-deepseek-free/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/d/sakura-ai-engine-glm-deepseek-free/"/>
-    <lastmod>2026-11-21</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://bricksub.com/en/d/sakura-ai-engine-glm-deepseek-free/</loc>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/sakura-ai-engine-glm-deepseek-free/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/sakura-ai-engine-glm-deepseek-free/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/d/sakura-ai-engine-glm-deepseek-free/"/>
-    <lastmod>2026-11-21</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>

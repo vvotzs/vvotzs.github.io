@@ -488,7 +488,7 @@
     if (!m.bar && !m.track) return;
     var pages = m.track ? $$(".page", m.track) : [];
     if (!pages.length) {
-      if (m.bar) m.bar.style.display = "none";
+      if (m.bar) { m.bar.style.display = "none"; syncPeek(m, false); }
       return;
     }
     idx = Math.min(Math.max(idx || 0, 0), pages.length - 1);
@@ -552,9 +552,20 @@
     if (tot) tot.textContent = " / " + pages;
   }
 
+  /* 翻页条与「查看全部」同行（.module-peek）：翻页条真的露出来时给行加 has-pager，
+     左侧翻页、右侧文案分居两端；翻页条收起（只有一句查看全部）时去掉，回到居中。 */
+  function syncPeek(m, show) {
+    if (!m.bar) return;
+    var row = m.bar.parentElement;
+    if (row && row.classList.contains("module-peek")) {
+      row.classList.toggle("has-pager", !!show);
+    }
+  }
+
   function applyBar(m, st) {
     if (!m.bar) return;
     m.bar.style.display = st.show ? "flex" : "none";
+    syncPeek(m, st.show);
     if (!st.show) return;
     setPagerLabel(m, st.idx, st.pages);
     var prev = $("[data-prev]", m.bar);
@@ -592,7 +603,7 @@
       m.track.textContent = "";
       m.track.style.display = "none";
     }
-    if (m.bar) m.bar.style.display = "none";
+    if (m.bar) { m.bar.style.display = "none"; syncPeek(m, false); }
     if (m.more) m.more.hidden = true;
   }
 
