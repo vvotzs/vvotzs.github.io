@@ -15043,7 +15043,7 @@
   "cost": "真正免费",
   "highlight": "柏林非营利组织运营的免费权威 DNS：每个域名强制 DNSSEC、全球 Anycast、REST API 与 certbot/Terraform 集成，无付费档、记录不按条收费；但原免费二级域名 .dedyn.io 已官方暂停注册，现在只能托管自有域名",
   "regions": "[德区] 德国柏林公益组织；自有域名全球可用",
-  "content": "deSEC 是柏林非营利组织 deSEC e.V. 运营的免费权威 DNS，没有付费档。把自有域名的 NS 改成 ns1.desec.io 与 ns2.desec.org，再到注册商提交 DS 记录即可托管；所有区强制 DNSSEC，全球 Anycast 解析，改动数秒生效。记录类型覆盖 A、AAAA、CNAME、MX、TXT、SRV、TLSA、HTTPS/SVCB 等，提供 REST API、Terraform 与 certbot 集成、TOTP 两步验证；可托管域名数随“已安全委派”的域名数增长，起步 1 个。注意：原先免费送的 .dedyn.io 已暂停注册，官方公告写明 until further notice 且不受理邮件例外。",
+  "content": "deSEC 是柏林非营利组织 deSEC e.V. 运营的免费权威 DNS，没有付费档。把自有域名的 NS 改成 ns1.desec.io 与 ns2.desec.org，再到注册商提交 DS 记录即可托管；所有区强制 DNSSEC，全球 Anycast 解析，改动数秒生效。记录类型覆盖 A、AAAA、CNAME、MX、TXT、SRV、TLSA、HTTPS/SVCB 等，提供 REST API、Terraform 与 certbot 集成、TOTP 两步验证；免费账户的域名额度有上限、起步 1 个，要更多得联系支持。注意：原先免费送的 .dedyn.io 已暂停注册，官方公告写明 until further notice 且不受理邮件例外。",
   "conditions": "需自有域名并能改 NS、在注册商提交 DS 记录；域名必须启用 DNSSEC 并安全委派，否则会收到删除警告；.dedyn.io 已暂停注册；API 有速率限制。",
   "steps": [
    "在 desec.io 用邮箱创建账号（选 Managed domain，不要选已置灰的 dynDNS）",
