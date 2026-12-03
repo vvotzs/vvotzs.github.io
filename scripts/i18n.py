@@ -561,20 +561,23 @@ CATEGORY_PAGE: dict[str, dict[str, tuple[str, str]]] = {
 # key 与 build_site.py 的 SECT_RULES 一一对应（free/ending/deposit/euicc 用数据字段判定）。
 CAT_SECTIONS: dict[str, list[dict[str, object]]] = {
     "ai": [
+        # 2026-12-04 Jun 定稿重分节：学生与科研 / 免费 GPU / AI 编程与建站工具 / 模型 API 与 Token /
+        # AI 应用与会员权益 / 更多。判定只看标题与品牌（build_site.ai_section，学生→GPU→编程→API→应用兜底）；
+        # 原 free（免费额度）与 deposit（需要充值）两节删除，锚点 #sec-free / #sec-deposit 站内无链接。
+        # 「更多」只挂指南文章（CAT_GUIDE_SLUGS），不收优惠条目。
         {
-            "key": "free",
-            "h2": ("免费额度与 API Credits（免绑卡优先）", "Free credits and API allowances"),
+            "key": "student",
+            "h2": ("学生与科研计划：校园认证与研究者额度", "Student and research programs"),
             "lead": (
-                "注册就送 token / credits 的大模型平台与 AI 应用，按可预期到手价值排序，并标明是否需要绑卡、"
-                "会不会自动转按量计费。",
-                "Model platforms and AI apps that hand out tokens or credits on sign-up, ordered by realistic "
-                "value, with a note on whether a card is required.",
+                "凭学校邮箱、在读证明或科研身份可领的 AI 订阅与额度；认证有效期与毕业后是否失效写在每张卡片里。",
+                "AI subscriptions and credits you can claim with a school email, proof of enrolment or a research "
+                "role; how long verification lasts and what happens after graduation is on each card.",
             ),
         },
         # 2026-12-04 Zov：免费 GPU 算力从云分类挪来（Kaggle / Colab / Modal / Lightning / 魔搭 / HF ZeroGPU）。
         {
             "key": "gpu",
-            "h2": ("免费 GPU 算力（Notebook / 云端显卡）", "Free GPU compute"),
+            "h2": ("免费 GPU 算力：Notebook 配额与云端显卡", "Free GPU compute: notebooks and cloud GPUs"),
             "lead": (
                 "免费可用的云端显卡：Notebook 周配额、每月算力额度与共享 GPU，留意排队、单次时长与是否绑卡。",
                 "Free cloud GPUs — weekly notebook quotas, monthly compute credits and shared GPUs; mind queues, "
@@ -582,42 +585,41 @@ CAT_SECTIONS: dict[str, list[dict[str, object]]] = {
             ),
         },
         {
-            "key": "student",
-            "h2": ("学生与教育优惠（免费 Pro / 校园认证）", "Student and education plans"),
-            "lead": (
-                "用学校邮箱或在读证明就能免费或大幅折扣拿到 ChatGPT Plus、GitHub Copilot、JetBrains "
-                "这类订阅；认证有效期、续期方式与毕业后失效的规则写在每条卡片里。",
-                "Free or heavily discounted ChatGPT Plus, GitHub Copilot, JetBrains and similar subscriptions "
-                "with a school email or proof of enrolment; each card notes how long verification lasts.",
-            ),
-        },
-        {
             "key": "coding",
-            "h2": ("编程与智能体工具（Cursor / Copilot / Devin）", "Coding and agent tools"),
+            "h2": ("AI 编程与建站工具：编码助手、代理与零代码建站", "AI coding and app builders"),
             "lead": (
-                "AI 编程助手与自动化 Agent 的免费额度、试用期和 API 抵扣，适合先在自己的仓库里跑一遍，"
-                "再决定要不要订阅。",
-                "Free tiers, trials and API credits for AI coding assistants and autonomous agents — try them "
-                "on your own repo before paying for a subscription.",
+                "AI 编程助手、编码代理与建站平台的免费档、试用和额度，适合先在自己的项目里跑一遍，再决定要不要订阅；"
+                "学生版放在上面的「学生与科研」。",
+                "Free tiers, trials and credits for AI coding assistants, coding agents and app builders — try "
+                "them on your own project before subscribing; student editions sit under Students above.",
             ),
         },
-        # 2026-12-03 Zov：「近期截止」整节从全站删掉（AI / 云 / Crypto / 软件 / 银行一致），
-        # 专题只按业务划分，不再让时间维度把条目从业务小节里抽走。
         {
-            "key": "deposit",
-            "h2": ("需要充值、交易量或邀请的 AI 优惠", "Deals with a deposit or invite requirement"),
+            "key": "api",
+            "h2": ("模型 API 与 Token 额度", "Model APIs and token credits"),
             "lead": (
-                "充值返赠、邀请奖励与年付折扣：先看清门槛与追回条件，再决定要不要为它开新账号。",
-                "Top-up bonuses, referral rewards and annual discounts — check the threshold and clawback terms "
-                "before opening a new account for them.",
+                "注册就送或限时 $0 调用的大模型、语音与搜索 API 额度，以及订阅附赠的 API 额度；"
+                "卡片上标明是否需要绑卡、会不会转按量计费。",
+                "Free or time-limited $0 credits for model, speech and search APIs, plus API credits bundled with "
+                "subscriptions; each card notes whether a card is required and whether usage rolls into billing.",
+            ),
+        },
+        {
+            "key": "apps",
+            "h2": ("AI 应用与会员权益：个人代理、创作工具与捆绑会员", "AI apps and plan perks"),
+            "lead": (
+                "面向个人的 AI 应用、代理与会员：免费档、试用，以及随订阅、设备或手机套餐附送的权益；"
+                "要付费或要邀请的，卡片上会标出门槛。",
+                "AI apps, agents and memberships for individuals — free tiers, trials and perks bundled with "
+                "subscriptions, devices or phone plans; anything that needs payment or an invite is flagged on the card.",
             ),
         },
         {
             "key": "more",
-            "h2": ("更多 AI 工具与智能代理", "More AI tools and agents"),
+            "h2": ("更多：指南与归档", "More: guides and archive"),
             "lead": (
-                "其余仍在进行中的 AI 相关优惠，区内按综合打分排序。",
-                "Everything else still live in this category, ordered by our combined score.",
+                "免费 AI 额度的长期指南；已结束的活动在归档里可随时回查。",
+                "Evergreen guides on free AI credits; ended deals live in the archive.",
             ),
         },
     ],

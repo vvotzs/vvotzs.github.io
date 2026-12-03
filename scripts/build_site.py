@@ -4130,11 +4130,11 @@ CAT_SECT_SHORT: dict[str, dict[str, tuple[tuple[str, ...], tuple[str, ...]]]] = 
     # 2026-12-04 Jun 定稿：胶囊字少、中文不加空格（单串写死，不再拆词块）；英文也尽量短。
     # 完整说法放在小节 H2 里。
     "ai": {
-        "free": (("免费额度",), ("Free", "credits")),
+        "student": (("学生与科研",), ("Students",)),
         "gpu": (("免费GPU",), ("Free", "GPU")),
-        "student": (("学生优惠",), ("Students",)),
-        "coding": (("编程工具",), ("Coding",)),
-        "deposit": (("需要充值",), ("Top-ups",)),
+        "coding": (("AI工具",), ("AI", "tools")),
+        "api": (("API与Token",), ("APIs",)),
+        "apps": (("会员权益",), ("Perks",)),
         "more": (("更多...",), ("More...",)),
     },
     "esim": {
@@ -4313,6 +4313,29 @@ SECT_PIN: dict[str, str] = {
     # 容易被误判，点名进「空投积分」（U 卡已单独成节 cards）
     "ecos-rewards-500thd-500btc": "airdrop",
     "ecos-trial-mining-s21xp-30d": "airdrop",
+    # ai（2026-12-04 重分节）：关键词判不准的点名
+    # AMD 开发者计划主价值是 $100 MI300X 云 GPU（API 是附带），与魔搭×AMD 放一起
+    "amd-ai-developer-program-credits": "gpu",
+    # 编程 / 建站工具，标题里没有编程词
+    "mistral-vibe-pro-mistralvibe-1m": "coding",
+    "caffeine-blackfriday-studio-1m": "coding",
+    "baidu-miaoda-free-points": "coding",
+    # 发 Key 的开发者额度：标题没有 API 词，或被「CLI」「Cursor」带进编程
+    "upsolve-free-1000-credits": "api",
+    "xai-grok-startups": "api",
+    "arena-ai-50-starter-credits": "api",
+    "telnyx-pretrial-25-ai": "api",
+    "yepapi-5-free-credit": "api",
+    "tabstack-free-10k-credits": "api",
+    "rankspot-1-credit": "api",
+    # 订阅附赠的 Google Cloud 额度，与 Claude Max / ChatGPT Pro 附赠 API 额度同类
+    "google-ai-studio-monthly-credits": "api",
+    # 面向个人的应用：标题里的 Tokens / 模型 / Claude Code / CLI 只是配额单位或附带说明
+    "sesame-voice-ai-free": "apps",
+    "meta-muse-referral-1b-tokens": "apps",
+    "ebs-aisoop-free-ai-kr": "apps",
+    "thai-aipass-free-ai-models": "apps",
+    "perch-ai-starter-free-20-monthly": "apps",
     # 汇款产品的返现：返利网只是渠道，产品本身是汇款，归 remit
     "worldremit-quidco-uk-cashback": "remit",
     "remitly-uk-cashback": "remit",
@@ -4547,7 +4570,7 @@ def crypto_section(deal: dict) -> str:
 # ------------------- AI「免费 GPU 算力」小节（2026-12-04 Zov：从 cloud 挪来）
 # 标题在说「免费显卡 / Notebook GPU / H100 / MI300X」的条目；标题同时卖 API / Token 的
 # （AMD AI Developer Program 这类 API 额度礼包）仍留在「免费额度」。
-AI_GPU_HINTS: tuple[str, ...] = ("gpu", "显卡", "mi300x", "h100", "colab", "notebook")
+AI_GPU_HINTS: tuple[str, ...] = ("gpu", "显卡", "mi300x", "h100", "colab", "notebook", "kaggle")
 AI_GPU_EXCLUDE: tuple[str, ...] = ("api", "token")
 
 
@@ -4556,6 +4579,47 @@ def is_ai_gpu_deal(deal: dict) -> bool:
     if any(_has_phrase(title, w) for w in AI_GPU_EXCLUDE):
         return False
     return any(w in title for w in AI_GPU_HINTS)
+
+
+# ------------------- AI 重分节（2026-12-04 Jun 定稿）
+# 学生与科研 / 免费 GPU / AI 编程与建站工具 / 模型 API 与 Token / AI 应用与会员权益 / 更多。
+# 只看标题与品牌（不看正文与 cost：原来 free 按 cost 一刀切、排第一，138 条全挤在「免费额度」，
+# 学生、编程节只剩付费条目）。判定顺序，先中先得：
+#   1. 学生 / 科研身份          → student（资格决定读者：Zed / Kiro / Codex 学生版也归这里）
+#   2. 免费显卡（is_ai_gpu_deal）→ gpu
+#   3. 编程助手 / 编码代理 / 建站 → coding（「智能体」「claude code」不算编程词，会误收语音 AI 等）
+#   4. 模型 API / Token / MCP    → api（订阅附赠的 API 额度也在这里）
+#   5. 其余                      → apps（C 端应用、个人代理、订阅附赠与设备 / 运营商捆绑会员）
+# 不收裸「edu」（Free.ai「.edu每月50万」不是学生计划）；拉丁词按词边界比，
+# 「code」按子串比（CCode / ZCode / Step Code / Viktor Code）。原 deposit（需要充值）节删除，
+# 这条分支只管 AI，不影响 eSIM / 软件共用的 free 判定与 SECT_KEYWORDS。
+AI_STUDENT_HINTS: tuple[str, ...] = (
+    "学生", "student", "students", "校园", "高校", "学术", "科研", "研究者", "科学计划", "for science",
+    "教职", "在读", "unidays", "sheerid",
+)
+AI_CODING_HINTS: tuple[str, ...] = (
+    "编程", "编码", "代码", "coding", "cursor", "copilot", "devin", "codex", "kiro", "qoder", "zed",
+    "junie", "droid", "opencode", "ide", "cli", "建站", "vibe", "lovable", "onlook",
+)
+AI_API_HINTS: tuple[str, ...] = (
+    "api", "apis", "token", "tokens", "mcp", "gateway", "网关", "模型", "调用", "输入输出", "兼容",
+    "嵌入", "embedding", "转写", "tts", "语音合成", "openrouter", "千帆", "maas", "sdk", "沙盒",
+    "sandbox", "抓取", "serverless", "ai engine", "ai services", "开发者版",
+)
+
+
+def ai_section(deal: dict) -> str:
+    """AI 分类页的小节 key（student / gpu / coding / api / apps）。"""
+    head = (str(deal.get("title") or "") + " " + str(deal.get("brand") or "")).lower()
+    if any(_has_phrase(head, w) for w in AI_STUDENT_HINTS):
+        return "student"
+    if is_ai_gpu_deal(deal):
+        return "gpu"
+    if "code" in head or any(_has_phrase(head, w) for w in AI_CODING_HINTS):
+        return "coding"
+    if any(_has_phrase(head, w) for w in AI_API_HINTS):
+        return "api"
+    return "apps"
 
 
 def sect_match(key: str, deal: dict, today, slug: str = "") -> bool:
@@ -4579,10 +4643,7 @@ def sect_match(key: str, deal: dict, today, slug: str = "") -> bool:
     if slug == "crypto":
         return key != "more" and crypto_section(deal) == key
     if slug == "ai":
-        if key == "gpu":
-            return is_ai_gpu_deal(deal)
-        if key != "more" and is_ai_gpu_deal(deal):
-            return False
+        return key != "more" and ai_section(deal) == key
     if slug == "bank":
         if key == "cashback":
             return is_cashback_deal(deal)
