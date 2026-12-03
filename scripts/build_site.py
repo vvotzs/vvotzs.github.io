@@ -4170,7 +4170,8 @@ CAT_SECT_SHORT: dict[str, dict[str, tuple[tuple[str, ...], tuple[str, ...]]]] = 
         "student": (("学生计划",), ("Students",)),
         "developer": (("开发者礼包",), ("Dev", "packs")),
         "subscription": (("订阅折扣",), ("Discounts",)),
-        "free": (("免费软件",), ("Freeware",)),
+        "oss": (("skill与开源",), ("Skills", "& OSS")),
+        "free": (("免费与限免",), ("Freebies",)),
         "more": (("更多...",), ("More...",)),
     },
 }
@@ -4352,6 +4353,15 @@ SECT_PIN: dict[str, str] = {
     # 「×泰国旅游局」是落地游客卡、「码ESIM_100」是 0 元试用码，都算免费流量
     "true-tat-asean-tourist-sim-8gb": "free",
     "esimcircle-free-100mb": "free",
+    # software（2026-12-04 重分节）：会员 / 平台新客额度，cost 写的是真正免费，但属于订阅与会员优惠
+    "zalando-plus-spotify-duolingo": "subscription",
+    "whatnot-uk-credit-10-200": "subscription",
+    # 钱包 / 积分活动，暂留软件区（是否移去银行待定），跟订阅折扣放一起
+    "yahoo-japan-agent-i-stamp-rally": "subscription",
+    # 标题里的「接任意API」是功能说明，条目是 AGPL 开源客户端
+    "chatterui-android-local-llm": "oss",
+    # 标题里的「免API Key」是卖点说明，条目是给代理用的 Skill
+    "follow-builders-digest-skill": "oss",
     # 汇款产品的返现：返利网只是渠道，产品本身是汇款，归 remit
     "worldremit-quidco-uk-cashback": "remit",
     "remitly-uk-cashback": "remit",
@@ -4675,6 +4685,50 @@ def esim_section(deal: dict) -> str:
     return "destinations"
 
 
+# ------------------- 软件重分节（2026-12-04 Jun 定稿）
+# 学生计划 / 开发者礼包 / 订阅折扣 / skill与开源 / 免费与限免 / 更多。原来按 SECT_KEYWORDS 全文匹配，
+# 正文里的 api / github / 开源 把限免 App、VPN、Skill 全拉进「开发者礼包」（32 条）。
+# 只看门面文字 + cost，判定顺序，先中先得：
+#   1. student：资格是学籍 / 教育身份 / 年龄（GitHub Student Developer Pack、JetBrains 学生包也归这里）
+#   2. developer：开发者 / 初创身份，或本身是给开发者的免费 API / 平台（只看标题）
+#   3. subscription：要花钱 / 要交易量 / 要邀请 / 试用（cost），或标题里有优惠码、返现、折扣、年付
+#   4. oss：门面文字写明开源许可证或 Stars；给 AI / 编码代理用的 Skill、提示词库、案例库不论是否开源都在这里
+#   5. free：其余（闭源但免费的软件、限时免费与赠品）
+# 开源与免费按许可证分，不按功能分；「更多」不收优惠条目（软件区暂无指南文章）。
+SW_STUDENT_HINTS: tuple[str, ...] = ("学生", "校园", "学籍", "教育", "student", "young adults")
+SW_DEV_HINTS: tuple[str, ...] = (
+    "开发者", "developer", "api", "初创", "startup", "startups", "创业", "free edition", "sdk",
+)
+SW_SUB_COSTS: tuple[str, ...] = ("需要充值", "需要交易量", "需要邀请条件", "免费试用")
+SW_SUB_HINTS: tuple[str, ...] = ("返现", "cashback", "折扣", "年付", "off")
+_SW_CODE_RE = re.compile(r"码[a-z0-9]")
+SW_OSS_HINTS: tuple[str, ...] = (
+    "开源", "open source", "open-source", "mit", "apache", "apache-2.0", "gpl", "gpl-3.0", "agpl", "agpl-3.0",
+    "skill", "skills", "技能", "prompt",
+)
+_SW_STARS_RE = re.compile(r"\d[\d,.]*\s*[万kK]?\s*(?:星|stars?)")
+
+
+def software_section(deal: dict) -> str:
+    """软件分类页的小节 key（student / developer / subscription / oss / free）。"""
+    title = str(deal.get("title") or "").lower()
+    head = (title + " " + str(deal.get("brand") or "")).lower()
+    face = _deal_head_text(deal)
+    if any(_has_phrase(head, w) for w in SW_STUDENT_HINTS):
+        return "student"
+    if any(_has_phrase(title, w) for w in SW_DEV_HINTS):
+        return "developer"
+    if (
+        deal.get("cost") in SW_SUB_COSTS
+        or _SW_CODE_RE.search(title)
+        or any(_has_phrase(title, w) for w in SW_SUB_HINTS)
+    ):
+        return "subscription"
+    if any(_has_phrase(face, w) for w in SW_OSS_HINTS) or _SW_STARS_RE.search(face):
+        return "oss"
+    return "free"
+
+
 def sect_match(key: str, deal: dict, today, slug: str = "") -> bool:
     """分类页 H2 小节归类。结构化字段优先，关键词只做兜底。
 
@@ -4699,6 +4753,8 @@ def sect_match(key: str, deal: dict, today, slug: str = "") -> bool:
         return key != "more" and ai_section(deal) == key
     if slug == "esim":
         return key != "more" and esim_section(deal) == key
+    if slug == "software":
+        return key != "more" and software_section(deal) == key
     if slug == "bank":
         if key == "cashback":
             return is_cashback_deal(deal)

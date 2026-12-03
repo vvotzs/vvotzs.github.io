@@ -845,50 +845,62 @@ CAT_SECTIONS: dict[str, list[dict[str, object]]] = {
         },
     ],
     "software": [
+        # 2026-12-04 Jun 定稿重分节：学生计划 / 开发者礼包 / 订阅折扣 / skill与开源 / 免费与限免 / 更多。
+        # 判定见 build_site.software_section（学生→开发者→订阅→Skill 与开源→免费）；新增 oss（锚点 #sec-oss）。
+        # 「更多」只挂指南文章，软件区暂无指南，0 条时只留 FAQ 与最近收录。
         {
             "key": "student",
-            "h2": ("学生免费计划（.edu 认证）", "Student plans"),
+            "h2": ("学生与教育计划：校园认证与青年会员", "Student and education plans"),
             "lead": (
-                "用校园邮箱或学籍证明免费拿 JetBrains、Notion、Figma、GitHub 等学生包，含认证渠道与续期频率。",
-                "Free JetBrains, Notion, Figma and GitHub student packs with a campus email or enrolment proof, "
-                "including how verification and renewal work.",
+                "凭校园邮箱、学籍证明或年龄资格免费或半价拿到的软件与会员（JetBrains、GitHub、Notion、Amazon Prime 等），"
+                "含认证渠道、续期频率与毕业后的价格。",
+                "Software and memberships that are free or half price with a campus email, proof of enrolment or an "
+                "age check (JetBrains, GitHub, Notion, Amazon Prime and more), with how verification, renewal and "
+                "post-graduation pricing work.",
             ),
         },
         {
             "key": "developer",
-            "h2": ("开发者礼包与开源权益", "Developer packs and open-source perks"),
+            "h2": ("开发者与初创礼包：免费 API 与平台额度", "Developer and startup packs"),
             "lead": (
-                "开发者计划、开源项目赞助与 API 免费额度：看看仓库活跃度、License 与是否需要公开展示的要求。",
-                "Developer programs, open-source sponsorship and free API quotas — check the repository activity, "
-                "licence and public-display requirements.",
+                "开发者计划、初创扶持与免费 API 额度：看清配额、是否绑卡，以及初创计划对成立年限与融资额的要求。",
+                "Developer programs, startup packages and free API quotas — check the limits, whether a card is "
+                "required and the age and funding caps on startup programs.",
             ),
         },
         {
             "key": "subscription",
-            "h2": ("订阅折扣与年付优惠", "Subscription and annual discounts"),
+            "h2": ("订阅折扣与会员优惠", "Subscription discounts and memberships"),
             "lead": (
-                "年付与优惠码，标出续费价与取消窗口，避免第二年按原价续订。",
-                "Annual plans, discounts and promo codes, with renewal pricing and cancellation windows "
-                "so the second year does not renew at full price.",
+                "订阅优惠码、返利网返现与会员赠送，标出续费价与取消窗口，避免第二年按原价续订。",
+                "Promo codes, cashback-site offers and membership perks, with renewal pricing and cancellation "
+                "windows so the second year does not renew at full price.",
+            ),
+        },
+        {
+            "key": "oss",
+            "h2": ("Skill 与开源软件：Agent Skills、提示词库与 GitHub 开源", "Agent skills and open-source software"),
+            "lead": (
+                "写明开源许可证的软件，以及给 AI 编码代理用的 Skill、提示词库与案例库；卡片上标出许可证、Stars 与自部署要求。",
+                "Software with a stated open-source licence, plus skills, prompt libraries and use-case collections "
+                "for AI coding agents; each card notes the licence, stars and self-hosting needs.",
             ),
         },
         {
             "key": "free",
-            "h2": ("免费软件与免费额度", "Genuinely free software"),
+            "h2": ("免费软件与限时免费", "Free software and limited-time giveaways"),
             "lead": (
-                "真免费（不是试用）的软件与云服务额度，含功能限制与商用许可。",
-                "Software and service allowances that are genuinely free rather than trials, with their limits "
-                "and commercial-use terms.",
+                "不用付钱的闭源软件与工具，以及限时免费、圣诞日历这类赠品；写清功能限制、商用许可与领取截止。",
+                "Closed-source software and tools that cost nothing, plus limited-time giveaways and advent "
+                "calendars, with feature limits, commercial-use terms and claim deadlines.",
             ),
         },
-        # 2026-12-03 Zov：「近期截止」整节从全站删掉（AI / 云 / Crypto / 软件 / 银行一致），
-        # 专题只按业务划分，不再让时间维度把条目从业务小节里抽走。
         {
             "key": "more",
-            "h2": ("更多软件与数字服务", "More software and digital services"),
+            "h2": ("更多：指南与归档", "More: guides and archive"),
             "lead": (
-                "其余仍在进行中的软件与服务优惠，区内按综合打分排序。",
-                "Everything else still live, ordered by our combined score.",
+                "本区的长期指南与说明；已结束的活动在归档里可随时回查。",
+                "Evergreen guides for this section; ended deals live in the archive.",
             ),
         },
     ],

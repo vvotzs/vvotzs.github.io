@@ -84,11 +84,11 @@
  },
  {
   "id": "elevenlabs-startup-grants",
-  "dedup_key": "elevenlabs|software|global|startup-grants",
+  "dedup_key": "elevenlabs|ai|global|startup-grants",
   "title": "[全球]ElevenLabs创业资助：12个月Scale+3,300万字符（价值$5,500+，滚动申请）",
   "brand": "ElevenLabs",
   "domain": "elevenlabs.io",
-  "category": "software",
+  "category": "ai",
   "value": "$5,500+（12个月Scale+33M字符）",
   "value_num": 5500,
   "cost": "真正免费",
@@ -16729,11 +16729,11 @@
  },
  {
   "id": "onlook-free-designer-desktop",
-  "dedup_key": "onlook|ai|global|free-designer-desktop",
+  "dedup_key": "onlook|software|global|free-designer-desktop",
   "title": "[全球]Onlook（YC W25）开源agentic设计工具：桌面版免费",
   "brand": "Onlook",
   "domain": "onlook.com",
-  "category": "ai",
+  "category": "software",
   "value": "免费开源（Apache-2.0），云端协作功能后续收费",
   "value_num": 5,
   "cost": "真正免费",
@@ -21561,7 +21561,7 @@
   "title": "[全球]RikkaHub：免费开源的Android LLM客户端，供应商随意切换（AGPL-3.0）",
   "brand": "RikkaHub",
   "domain": "rikka-ai.com",
-  "category": "ai",
+  "category": "software",
   "value": "完全免费（无广告无内购，AGPL-3.0开源）",
   "value_num": 0,
   "cost": "真正免费",
@@ -21598,7 +21598,7 @@
   "geo_restriction": [
    "GLOBAL"
   ],
-  "dedup_key": "rikkahub|ai|global|android-llm-client"
+  "dedup_key": "rikkahub|software|global|android-llm-client"
  },
  {
   "id": "autoclip-open-source-video-clipping",
@@ -23117,7 +23117,7 @@
   "title": "[全球]Privro AI：浏览器本地跑Whisper转写+字幕+AI配音，免注册不限次",
   "brand": "Privro AI",
   "domain": "privro.com",
-  "category": "ai",
+  "category": "software",
   "value": "完全免费（本地不限次）",
   "value_num": 0,
   "cost": "真正免费",
@@ -23153,7 +23153,7 @@
   "geo_restriction": [
    "GLOBAL"
   ],
-  "dedup_key": "privro-ai|ai|global|local-transcribe-captions-voice"
+  "dedup_key": "privro-ai|software|global|local-transcribe-captions-voice"
  },
  {
   "id": "agentusecases-ai-library",
