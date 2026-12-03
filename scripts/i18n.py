@@ -1171,9 +1171,10 @@ GUIDE_FREE_ESIM: dict = {
                         "countries and needs no credit card.",
                     ),
                     "note": (
-                        "官方档位已从 500MB 降到 250MB，旧码 FREE500MB 已撤下；只够几小时导航与消息。",
+                        "官方档位已从 500MB 降到 250MB，旧码 FREE500MB 已撤下；用老用户邀请码注册还能再领 "
+                        "500MB，两张叠着用。",
                         "The official allowance fell from 500MB to 250MB and the old FREE500MB code is gone; "
-                        "this covers a few hours of maps and messages.",
+                        "registering with a referral code adds another 500MB on top.",
                     ),
                 },
                 {
@@ -1215,6 +1216,55 @@ GUIDE_FREE_ESIM: dict = {
                         "码是社区流传、官方没公示，随时可能失效；纯数据无号码，约 6 个月不用会失效。",
                         "The code circulates in the community and is not published officially, so it can stop "
                         "working; it is data-only, has no number and lapses after about six months of non-use.",
+                    ),
+                },
+                {
+                    "id": "gohub-free-trial-esim",
+                    "value": ("300MB / 1 天", "300MB / 1 day"),
+                    "gate": (
+                        "新用户 App 内直接领，不绑卡，亚洲 12 国任选一地、含中国内地。",
+                        "Claim inside the app as a new user, no card, for one of 12 Asian destinations "
+                        "including mainland China.",
+                    ),
+                    "note": (
+                        "1 天从落地首次联网起算、不是安装时间；300MB 只够打车、导航和发消息。",
+                        "The day starts at the first connection on arrival, not at install; 300MB covers a "
+                        "ride, maps and messages only.",
+                    ),
+                },
+                {
+                    "id": "privjet-free-esim-1gb-74",
+                    "value": ("1GB / 7 天", "1GB / 7 days"),
+                    "gate": (
+                        "包机平台的一次性免费卡：App 内领取，手机号要 WhatsApp 或语音验号、不收虚拟号，"
+                        "74 国可选、不绑卡。",
+                        "A one-off card from a private-jet platform: claim in the app, confirm your number "
+                        "by WhatsApp or a voice call (virtual numbers rejected), 74 countries, no card.",
+                    ),
+                    "note": (
+                        "每天每国限量、热门目的地常当天领完；领后 7 天内必须安装，落地起 7 天有效，"
+                        "还要勾选接收其营销信息。",
+                        "Quotas per country mean popular destinations run out the same day; install within "
+                        "7 days of claiming and it runs 7 days from arrival, and you must accept its "
+                        "marketing messages.",
+                    ),
+                },
+                {
+                    "id": "jetfi-mgm-free-esim",
+                    "brand": ("JetFi", "JetFi"),
+                    "value": ("1GB / 24 小时", "1GB / 24 hours"),
+                    "gate": (
+                        "App 内用邮箱注册（别用 Google 登录）并填邀请码，新会员得一张 110 国任选一地的"
+                        "免费券与全站 7 折券。",
+                        "Register by email in the app (not with Google) and enter an invite code; new "
+                        "members get one free eSIM for any of 110 countries plus 30% off sitewide.",
+                    ),
+                    "note": (
+                        "流量按目的地分档：日韩中港澳美 1GB、台湾与欧洲 500MB、海湾与墨西哥 300MB；"
+                        "券要在 12-31 前兑换，落地起算 24 小时。",
+                        "The allowance depends on destination: 1GB for Japan, Korea, China, Hong Kong, "
+                        "Macau and the US, 500MB for Taiwan and Europe, 300MB for the Gulf and Mexico; "
+                        "redeem by 31 Dec and the 24 hours start on arrival.",
                     ),
                 },
             ],
@@ -1300,6 +1350,43 @@ GUIDE_FREE_ESIM: dict = {
             ),
             "items": [
                 {
+                    "id": "plaza-premium-smart-traveller-free-1gb",
+                    "brand": ("环亚通 Smart Traveller", "Plaza Premium Smart Traveller"),
+                    "value": ("1GB 全球", "1GB global"),
+                    "gate": (
+                        "免费注册环亚机场贵宾室会员，在 Smart Traveller App 首页横幅选目的地领取，"
+                        "另送 150 积分与贵宾室加时 1 小时。",
+                        "Join the Plaza Premium lounge programme for free, then claim from the eSIM banner "
+                        "on the Smart Traveller app home screen; 150 points and an extra lounge hour come "
+                        "with it.",
+                    ),
+                    "note": (
+                        "覆盖国家官网没列，站内按「未确认大陆漫游」处理；要 12-31 前注册并激活，"
+                        "首页横幅不显示多半是领完或该地区不开放。",
+                        "The country list is not published, so we do not mark mainland China; sign up and "
+                        "activate by 31 Dec, and a missing banner usually means the quota is gone or the "
+                        "region is excluded.",
+                    ),
+                },
+                {
+                    "id": "kolet-virgin-atlantic-free-esim",
+                    "brand": ("Kolet × 维珍航空", "Kolet x Virgin Atlantic"),
+                    "value": ("1GB / 约 2 天", "1GB, about 2 days"),
+                    "gate": (
+                        "从维珍航空合作页进，装 Kolet App 用邮箱注册并过手机号验证，免费领 1GB，"
+                        "覆盖 190 国。",
+                        "Start from the Virgin Atlantic partner page, install the Kolet app, register by "
+                        "email and pass phone verification for 1GB across 190 countries.",
+                    ),
+                    "note": (
+                        "同一台设备只能领一次、重装无效；站内共收录 7 条航司/出行联名"
+                        "（维珍、法荷航、印航、菲航、Omio、FlixBus、Thomas Cook），额度都是 1GB。",
+                        "One claim per device and reinstalling does not reset it; we track 7 airline and "
+                        "travel co-brands (Virgin, Air France-KLM, Air India, Philippine Airlines, Omio, "
+                        "FlixBus, Thomas Cook), all 1GB.",
+                    ),
+                },
+                {
                     "id": "holafly-always-on-1gb-monthly",
                     "value": ("每月 1GB", "1GB a month"),
                     "gate": (
@@ -1325,6 +1412,43 @@ GUIDE_FREE_ESIM: dict = {
                         "须为 GigSky 新用户，每卡一次；2026-12-01 起 U.S. Bank Altitude Connect 降回 1GB/15 天。",
                         "Must be a new GigSky user, once per card; from 1 Dec 2026 the U.S. Bank Altitude "
                         "Connect tier dropped back to 1GB for 15 days.",
+                    ),
+                },
+                {
+                    "id": "flexiroam-mastercard-gdr-3gb",
+                    "brand": ("FlexiRoam × Mastercard", "FlexiRoam x Mastercard"),
+                    "value": ("3GB / 15 天", "3GB / 15 days"),
+                    "gate": (
+                        "在 gdr.flexiroam.com 输 16 位万事达卡号验资格（约 $1 预授权，随后释放），"
+                        "通过后在 App 里领 3GB。",
+                        "Check your 16-digit Mastercard at gdr.flexiroam.com (about a $1 hold, released "
+                        "later), then claim 3GB in the app.",
+                    ),
+                    "note": (
+                        "World Elite 等合格卡才有 3GB/15 天；每卡每自然年 1 次、当年必须激活；"
+                        "卡号输错两次可能锁账号。",
+                        "Only qualifying cards such as World Elite get 3GB for 15 days; once per card per "
+                        "calendar year and it must be activated that year; two wrong card entries can lock "
+                        "the account.",
+                    ),
+                },
+                {
+                    "id": "travelgoogoo-visa-free-esim-apac",
+                    "brand": ("Travelgoogoo × Visa", "Travelgoogoo x Visa"),
+                    "value": ("1–2GB 全球", "1-2GB global"),
+                    "gate": (
+                        "用亚太地区发行的合格 Visa 卡在兑换页输 16 位卡号、过 $1 验卡预授权，按卡等级给 "
+                        "1–2GB 全球加同量亚太流量。",
+                        "Enter the 16-digit number of a qualifying Asia-Pacific Visa on the redemption "
+                        "page and pass a $1 card check for 1-2GB global plus the same amount of APAC data, "
+                        "by card tier.",
+                    ),
+                    "note": (
+                        "Infinite 2GB+2GB、Signature 1GB+1GB、Platinum 1GB 全球；只认亚太发卡，欧美卡无效，"
+                        "额度以兑换页显示为准（有人看到 $10 预授权）。",
+                        "Infinite gets 2GB plus 2GB, Signature 1GB plus 1GB and Platinum 1GB global; the "
+                        "card must be issued in Asia-Pacific, Western cards fail, and the tier shown at "
+                        "redemption decides (some saw a $10 hold).",
                     ),
                 },
                 {
@@ -1494,12 +1618,19 @@ GUIDE_FREE_ESIM: dict = {
             {"id": "gigsky-free-esim", "value": ("100MB", "100MB"), "gate": ("免绑卡，一人一次", "No card, once"), "life": ("7 天", "7 days")},
             {"id": "povnomad-free-try-esim", "value": ("100MB", "100MB"), "gate": ("只填邮箱，含中国内地", "Email only, includes China"), "life": ("7 天", "7 days")},
             {"id": "redbull-mobile-free-esim", "value": ("1.1GB", "1.1GB"), "gate": ("社区码 TRAVELDEALZ", "Code TRAVELDEALZ"), "life": ("约 1 年", "About a year")},
+            {"id": "gohub-free-trial-esim", "value": ("300MB", "300MB"), "gate": ("App 内领，免绑卡", "In-app claim, no card"), "life": ("1 天", "1 day")},
+            {"id": "privjet-free-esim-1gb-74", "value": ("1GB", "1GB"), "gate": ("WhatsApp 验号，免绑卡", "WhatsApp check, no card"), "life": ("7 天", "7 days")},
+            {"id": "jetfi-mgm-free-esim", "brand": ("JetFi", "JetFi"), "value": ("1GB", "1GB"), "gate": ("邮箱注册填邀请码", "Email sign-up, invite code"), "life": ("24 小时", "24 hours")},
             {"id": "firsty-free-esim-global", "value": ("360MB/天", "360MB/day"), "gate": ("看广告，限速 1Mbps", "Ads, 1Mbps"), "life": ("余额 7 天", "Bank 7 days")},
             {"id": "instabridge-free-esim-us", "value": ("首月 1GB", "1GB first month"), "gate": ("美国地址+验卡，带美国号", "US address, card check, US number"), "life": ("按账期", "Per cycle")},
             {"id": "roam-app-quest-free-esim", "value": ("≈700MB", "About 700MB"), "gate": ("注册+打卡+广告", "Sign-up, check-in, ad"), "life": ("不过期", "No expiry")},
             {"id": "airnova-checkin-esim-balance", "value": ("签到余额", "Check-in credit"), "gate": ("签到，细则未公开", "Check-ins, rules unpublished"), "life": ("按套餐", "Per plan")},
+            {"id": "plaza-premium-smart-traveller-free-1gb", "brand": ("环亚通 Smart Traveller", "Plaza Premium Smart Traveller"), "value": ("1GB", "1GB"), "gate": ("免费注册会员", "Free membership"), "life": ("一次性", "One-off")},
+            {"id": "kolet-virgin-atlantic-free-esim", "brand": ("Kolet × 维珍航空", "Kolet x Virgin Atlantic"), "value": ("1GB", "1GB"), "gate": ("邮箱注册+手机验证", "Email plus phone check"), "life": ("约 2 天", "About 2 days")},
             {"id": "holafly-always-on-1gb-monthly", "value": ("1GB/月", "1GB/month"), "gate": ("先买任一 eSIM", "Buy any eSIM first"), "life": ("每 30 天", "Every 30 days")},
             {"id": "gigsky-visa-complimentary-data", "value": ("1–3GB", "1-3GB"), "gate": ("合格 Visa 卡", "Qualifying Visa"), "life": ("15 天", "15 days")},
+            {"id": "flexiroam-mastercard-gdr-3gb", "brand": ("FlexiRoam × Mastercard", "FlexiRoam x Mastercard"), "value": ("3GB", "3GB"), "gate": ("合格万事达卡", "Qualifying Mastercard"), "life": ("15 天", "15 days")},
+            {"id": "travelgoogoo-visa-free-esim-apac", "brand": ("Travelgoogoo × Visa", "Travelgoogoo x Visa"), "value": ("1–2GB", "1-2GB"), "gate": ("亚太发行 Visa 卡", "Asia-Pacific Visa"), "life": ("365 天", "365 days")},
             {"id": "trip-com-member-free-esim", "value": ("1GB/3天起", "From 1GB/3d"), "gate": ("白金及以上会员", "Platinum or above"), "life": ("3–5 天", "3-5 days")},
             {"id": "klook-rewards-free-esim", "value": ("500MB–3GB", "500MB-3GB"), "gate": ("注册/等级券，需买 eSIM", "Tier voucher, with purchase"), "life": ("1–7 天", "1-7 days")},
             {"id": "opera-android-free-esim-3gb", "value": ("3GB", "3GB"), "gate": ("11 个市场专属", "11 markets only"), "life": ("3 天", "3 days")},

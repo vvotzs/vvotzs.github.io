@@ -4483,7 +4483,9 @@ def _gd(pair: tuple[str, str], is_en: bool) -> str:
 def guide_entry_card(deal: dict, en: dict, item: dict, lang: str) -> str:
     """指南里的一家：品牌 + 额度 + 真实门槛 + 一句提醒，整张卡链到站内详情页。"""
     is_en = lang == "en"
-    brand = brand_name(deal, en, is_en)
+    # 品牌默认取数据里的 brand / brand_en；航司、银行卡联名要写出合作方时，
+    # 指南条目可以给一个 brand 覆盖（不动 deals.json 的 dedup_key）。
+    brand = _gd(item["brand"], is_en) if item.get("brand") else brand_name(deal, en, is_en)
     cn_html = ""
     if deal.get("id") == "firsty-free-esim-global":
         # 12/4 起停用是这条最要紧的事实，卡片上直接标出来，不留到正文里才看到
@@ -4568,7 +4570,8 @@ def render_guide_page(guide: dict, deals_by_id: dict, en_map: dict, today, lang:
             cn_html = '<td class="gd-dim">—</td>'
         rows_html.append(
             f'<tr><td class="gd-tb-brand">'
-            f'<a href="/{e(deal_path(deal["id"], lang))}">{e(brand_name(deal, en, is_en))}</a></td>'
+            f'<a href="/{e(deal_path(deal["id"], lang))}">'
+            f'{e(_gd(row["brand"], is_en) if row.get("brand") else brand_name(deal, en, is_en))}</a></td>'
             f'<td class="gd-tb-v">{e(_gd(row["value"], is_en))}</td>'
             f'<td>{e(_gd(row["gate"], is_en))}</td>{cn_html}'
             f'<td>{e(_gd(row["life"], is_en))}</td></tr>'
@@ -4660,7 +4663,7 @@ def render_guide_page(guide: dict, deals_by_id: dict, en_map: dict, today, lang:
             {
                 "@type": "ListItem",
                 "position": i,
-                "name": brand_name(deal, en, is_en),
+                "name": brand_name(deal, en, is_en) if not row.get("brand") else _gd(row["brand"], is_en),
                 "url": deal_url(deal["id"], lang),
                 "description": " · ".join(
                     x for x in (_gd(row["value"], is_en), _gd(row["gate"], is_en)) if x
