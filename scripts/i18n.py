@@ -624,9 +624,13 @@ CAT_SECTIONS: dict[str, list[dict[str, object]]] = {
         },
     ],
     "esim": [
+        # 2026-12-04 Jun 定稿重分节：免费流量 / 长期保号 / 会员与折扣 / 按目的地 / 更多。
+        # 撤掉 china（大陆可用，绿色标注仍挂在卡片上）与 euicc（写卡兼容，实测仍写在卡片里）两节；
+        # 新增 keep（长期保号，锚点 #sec-keep）；deposit 改作「会员赠送与首单折扣」（锚点不变）；
+        # destinations 改作「按目的地：当地运营商套餐」。判定见 build_site.esim_section。
         {
             "key": "free",
-            "h2": ("免费试用流量（0 元领卡）", "Free trial data"),
+            "h2": ("免费试用流量：0 元领卡", "Free trial data: zero-cost eSIMs"),
             "lead": (
                 "新用户注册就能领的免费流量，多数不需要当场充值；留意是否需要绑定支付方式、是否需要首单消费。",
                 "Trial data you can claim as a new user, usually without paying up front — watch for a required "
@@ -634,49 +638,38 @@ CAT_SECTIONS: dict[str, list[dict[str, object]]] = {
             ),
         },
         {
-            "key": "china",
-            "h2": ("中国大陆可用的 eSIM", "eSIM plans usable in mainland China"),
+            "key": "keep",
+            "h2": ("长期保号：低月租号码卡与带号 eSIM", "Keep a number: low-cost SIMs and eSIMs with a number"),
             "lead": (
-                "明确覆盖中国大陆的方案（含需要充值、邀请或交易量才拿到的），与只能境外使用、或需中国区账号注册的方案分开列；"
-                "免费档不重复列在这里，都在上面「免费试用流量」一节，卡片地区后带绿色「大陆可用」标注。港澳台与内地漫游差别较大。",
-                "Plans that explicitly cover mainland China (including ones needing a top-up, invite or volume), kept "
-                "apart from overseas-only plans and China-region accounts. Free ones are not repeated here — they sit in "
-                "the free-trial section above and carry a green “CN OK” note after the region. Hong Kong, Macau and Taiwan behave "
-                "differently from the mainland.",
-            ),
-        },
-        {
-            "key": "euicc",
-            "h2": ("eUICC 兼容与写卡（实体 eSIM 卡）", "eUICC compatibility"),
-            "lead": (
-                "把 eSIM 写进实体 eUICC 卡插到普通卡槽的方案，含「可写入 / 会被拒 / 需 EID 白名单」的实测结论。",
-                "Writing an eSIM profile into a physical eUICC card, with hands-on results: works, blocked, or "
-                "needs an EID whitelist.",
-            ),
-        },
-        {
-            "key": "destinations",
-            "h2": ("按目的地挑卡：美国 / 日本 / 欧洲 / 东南亚", "Pick by destination"),
-            "lead": (
-                "卡片上的「适用地区」就是这张卡的官方覆盖清单；跨区使用会回落漫游网络、限速或加价。",
-                "The coverage listed on each card is what the operator officially supports; using it outside that "
-                "list falls back to roaming, throttles or costs more.",
+                "0 月租或每年几十元就能留住的真实号码：预付保号卡与带号码的 eSIM，写清保号动作、收短信是否收费与实名要求。",
+                "Real numbers you can keep for little or nothing a year — prepaid SIMs and eSIMs that come with a "
+                "number, with the keep-alive action, SMS charges and ID checks spelled out.",
             ),
         },
         {
             "key": "deposit",
-            "h2": ("首单折扣与需要充值的 eSIM", "First-order discounts and top-ups"),
+            "h2": ("会员赠送与首单折扣：联名 eSIM、首单码与邀请", "Member perks and first-order discounts"),
             "lead": (
-                "首单立减、充值返赠与长期套餐的年付折扣，先算清「每 GB 单价」再决定。",
-                "First-order cuts, top-up bonuses and annual plans — compare cost per GB before deciding.",
+                "随机票、会员等级、银行卡或保单附赠的 eSIM，以及旅行 eSIM 的首单码和邀请码；先确认自己是否符合资格。",
+                "eSIMs bundled with flights, loyalty tiers, bank cards or insurance, plus first-order and referral "
+                "codes for travel eSIMs — check you qualify first.",
+            ),
+        },
+        {
+            "key": "destinations",
+            "h2": ("按目的地：当地运营商套餐", "By destination: local carrier plans"),
+            "lead": (
+                "各地运营商自家的套餐、转网礼与充值赠送，多数要求当地身份或住址；卡片角标就是适用地区。",
+                "Local carriers' own plans, switching bonuses and top-up gifts, most of which need a local ID or "
+                "address; the tag on each card shows where it applies.",
             ),
         },
         {
             "key": "more",
-            "h2": ("更多 eSIM 方案", "More eSIM plans"),
+            "h2": ("更多：指南与归档", "More: guides and archive"),
             "lead": (
-                "其余仍在进行中的 eSIM 优惠，区内按综合打分排序。",
-                "Everything else still live, ordered by our combined score.",
+                "免费 eSIM 与返现的长期指南；已结束的活动在归档里可随时回查。",
+                "Evergreen guides on free eSIMs and cashback; ended deals live in the archive.",
             ),
         },
     ],

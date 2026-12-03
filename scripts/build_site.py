@@ -4139,10 +4139,9 @@ CAT_SECT_SHORT: dict[str, dict[str, tuple[tuple[str, ...], tuple[str, ...]]]] = 
     },
     "esim": {
         "free": (("免费流量",), ("Free", "data")),
-        "china": (("大陆可用",), ("CN", "usable")),
-        "euicc": (("写卡兼容",), ("eUICC",)),
-        "destinations": (("目的地",), ("Regions",)),
-        "deposit": (("首单充值",), ("Top-ups",)),
+        "keep": (("长期保号",), ("Keep", "number")),
+        "deposit": (("会员与折扣",), ("Perks",)),
+        "destinations": (("按目的地",), ("Regions",)),
         "more": (("更多...",), ("More...",)),
     },
     "bank": {
@@ -4336,6 +4335,23 @@ SECT_PIN: dict[str, str] = {
     "ebs-aisoop-free-ai-kr": "apps",
     "thai-aipass-free-ai-models": "apps",
     "perch-ai-starter-free-20-monthly": "apps",
+    # esim（2026-12-04 重分节）：规则判不准的点名
+    # 当地运营商的年付 / 合约促销，标题里的「码 BLACKFRIDAY」「×Ding（充值渠道）」不是会员联名
+    "visible-plus-pro-annual-225": "destinations",
+    "ctexcel-uk-bf-half-6m": "destinations",
+    "vodafone-samoa-ding-tuesday-data": "destinations",
+    # 全球通用的折扣码 / 买后赠送 / 平台账户赠送，标题没有会员、首单词
+    "holafly-always-on-1gb-monthly": "deposit",
+    "yesim-promo-codes-nov2026": "deposit",
+    "youtrip-au-esim-launch-10gb": "deposit",
+    "klook-data-bank-gift": "deposit",
+    # 先注册会员或先订套餐游才送
+    "plaza-premium-smart-traveller-free-1gb": "deposit",
+    "klook-rewards-free-esim": "deposit",
+    "thomas-cook-kolet-free-1gb": "deposit",
+    # 「×泰国旅游局」是落地游客卡、「码ESIM_100」是 0 元试用码，都算免费流量
+    "true-tat-asean-tourist-sim-8gb": "free",
+    "esimcircle-free-100mb": "free",
     # 汇款产品的返现：返利网只是渠道，产品本身是汇款，归 remit
     "worldremit-quidco-uk-cashback": "remit",
     "remitly-uk-cashback": "remit",
@@ -4622,6 +4638,43 @@ def ai_section(deal: dict) -> str:
     return "apps"
 
 
+# ------------------- eSIM 重分节（2026-12-04 Jun 定稿）
+# 免费流量 / 长期保号 / 会员与折扣 / 按目的地 / 更多。原「中国大陆可用」（按 cn_usable 属性分，
+# 混进日本转网、沙特银行卡）与「eUICC 写卡」（被前面的节抢到只剩 2 条）两节撤掉：
+# 「大陆可用」照旧以绿色标注挂在卡片上，eUICC 实测仍写在每张卡片里，分节不再看这两个字段。
+# 只看标题 / 品牌 / 亮点 + cost，判定顺序（与页面顺序无关），先中先得：
+#   1. 长期保号 keep：保号、0 月租、+区号号码、真号、365 天有效期……（排除转网、无号码、N 个月月租促销）
+#   2. 会员赠送与首单折扣 deposit：需要邀请条件，或标题 / 品牌里有联名「×」、会员、乘客、持卡、
+#      航空、保单、银行、首单、邀请、码 XXX（标题有转网 / 合约 / 月租的除外，那是当地运营商活动）
+#   3. 免费流量 free：真正免费 / 免费试用（「前 N 个月 0 元」「通话满送」这类合约促销除外）
+#   4. 按目的地 destinations：其余，即要当地号码或身份的运营商套餐、转网礼与充值赠送
+# 「更多」只挂指南文章；判不准的用 SECT_PIN 点名。
+ESIM_KEEP_RE = re.compile(
+    r"保号|0月租|月租0|基本料0|\+\d{1,4}\s*(?:真)?号码|\+\d{1,4}号|真号|号码有效|自带[^，,；;]{0,12}余额|365天有效期"
+)
+ESIM_KEEP_EXCLUDE_RE = re.compile(r"无号码|携号转网|号码转入|他社转网|\d+个月月租")
+ESIM_PERK_RE = re.compile(
+    r"×(?!\d)|会员|乘客|旅客|持卡|visa|mastercard|航空|鹰航|保单|旅险|银行|通行证|首单|邀请|推荐|码[a-z0-9_]{3,}|新客\s*\d+%"
+)
+ESIM_PERK_EXCLUDE_RE = re.compile(r"转网|合约|月租")
+ESIM_FREE_EXCLUDE_RE = re.compile(r"月租|免费试用\s*\d+\s*个月|\d+\s*个月每月|通话满|开通.{0,8}免费领")
+
+
+def esim_section(deal: dict) -> str:
+    """eSIM 分类页的小节 key（keep / deposit / free / destinations）。"""
+    title = str(deal.get("title") or "").lower()
+    brand = str(deal.get("brand") or "").lower()
+    hl = str(deal.get("highlight") or "").lower()
+    if (ESIM_KEEP_RE.search(title) or ESIM_KEEP_RE.search(hl)) and not ESIM_KEEP_EXCLUDE_RE.search(title):
+        return "keep"
+    cost = deal.get("cost")
+    if (cost == "需要邀请条件" or ESIM_PERK_RE.search(title + " " + brand)) and not ESIM_PERK_EXCLUDE_RE.search(title):
+        return "deposit"
+    if cost in ("真正免费", "免费试用") and not ESIM_FREE_EXCLUDE_RE.search(title):
+        return "free"
+    return "destinations"
+
+
 def sect_match(key: str, deal: dict, today, slug: str = "") -> bool:
     """分类页 H2 小节归类。结构化字段优先，关键词只做兜底。
 
@@ -4644,6 +4697,8 @@ def sect_match(key: str, deal: dict, today, slug: str = "") -> bool:
         return key != "more" and crypto_section(deal) == key
     if slug == "ai":
         return key != "more" and ai_section(deal) == key
+    if slug == "esim":
+        return key != "more" and esim_section(deal) == key
     if slug == "bank":
         if key == "cashback":
             return is_cashback_deal(deal)
