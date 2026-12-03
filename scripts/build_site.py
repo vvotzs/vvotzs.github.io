@@ -4630,14 +4630,19 @@ def _gd(pair: tuple[str, str], is_en: bool) -> str:
 
 
 def guide_entry_card(deal: dict, en: dict, item: dict, lang: str) -> str:
-    """指南里的一家：品牌 + 额度 + 真实门槛 + 一句提醒，整张卡链到站内详情页。"""
+    """指南里的一家：一行式轻量条目（2026-12-03 晚 Medium 改版）。
+
+    原来是白底圆角大卡片 + 图标 + 价值胶囊 + 「站内详情页」按钮，23 家排下来满屏套白框。
+    现在只留三行文字：品牌（本身就是去详情页的链接）+ 额度、一句话怎么领、一句最关键避坑；
+    分隔交给 CSS 的浅色横线，不再给每家一个盒子。
+    """
     is_en = lang == "en"
     # 品牌默认取数据里的 brand / brand_en；航司、银行卡联名要写出合作方时，
     # 指南条目可以给一个 brand 覆盖（不动 deals.json 的 dedup_key）。
     brand = _gd(item["brand"], is_en) if item.get("brand") else brand_name(deal, en, is_en)
     cn_html = ""
     if deal.get("id") == "firsty-free-esim-global":
-        # 12/4 起停用是这条最要紧的事实，卡片上直接标出来，不留到正文里才看到
+        # 12/4 起停用是这条最要紧的事实，条目上直接标出来，不留到正文里才看到
         cn_html = f'<span class="gd-cn gd-cn-off">{e(ui("gd_cn_ended"))}</span>'
     elif deal.get("cn_usable") is True:
         cn_html = f'<span class="gd-cn">{e(ui("gd_cn"))}</span>'
@@ -4648,13 +4653,11 @@ def guide_entry_card(deal: dict, en: dict, item: dict, lang: str) -> str:
     return (
         f'<li><a class="gd-card" href="/{e(deal_path(deal["id"], lang))}">'
         f'<span class="gd-crow">'
-        f'<span class="ico-col gd-ico">{fav_html(deal, 26, en)}</span>'
         f'<span class="gd-brand">{e(brand)}</span>{cn_html}'
         f'<span class="gd-value">{e(_gd(item["value"], is_en))}</span>'
         f'</span>'
         f'<span class="gd-gate">{e(_gd(item["gate"], is_en))}</span>'
         f'{note_html}'
-        f'<span class="gd-more">{e(ui("gd_detail"))}{icon("chevron", "gd-more-i")}</span>'
         f'</a></li>'
     )
 
@@ -4807,7 +4810,8 @@ def render_guide_page(guide: dict, deals_by_id: dict, en_map: dict, today, lang:
             f'<h2 class="gd-h2">{e(head)}{n_html}</h2>'
             f'{lead_html}{body}</section>'
         )
-        jump_items.append((sid, _gd(sec["short"], is_en), n))
+        if sec.get("jump") is not False:
+            jump_items.append((sid, _gd(sec["short"], is_en), n))
 
     # 三条提醒（可选：指南没写 caveats 就整节不输出，胶囊条也不多一枚）
     caveats_block = ""
@@ -4823,7 +4827,8 @@ def render_guide_page(guide: dict, deals_by_id: dict, en_map: dict, today, lang:
             f'<h2 class="gd-h2">{e(_gd(cav["h2"], is_en))}</h2>'
             f'<div class="gd-caveats">{caveats_html}</div></section>'
         )
-        jump_items.append((f'sec-{cav["key"]}', _gd(cav["short"], is_en), 0))
+        if cav.get("jump") is not False:
+            jump_items.append((f'sec-{cav["key"]}', _gd(cav["short"], is_en), 0))
 
     jump_lis = ""
     for idx, (sid, label, n) in enumerate(jump_items):
@@ -4912,6 +4917,12 @@ def render_guide_page(guide: dict, deals_by_id: dict, en_map: dict, today, lang:
         f'<script src="/assets/js/jump.min.js?v={asset_ver("assets/js/jump.min.js")}" defer></script>'
     )
 
+    # 页尾一句话提醒（可选）：Medium 读到底只留一句真容易忘的事，不再推一排提醒卡。
+    endnote_html = (
+        f'<p class="gd-endnote">{e(_gd(guide["endnote"], is_en))}</p>'
+        if guide.get("endnote") else ""
+    )
+
     return f"""<!DOCTYPE html>
 <html lang="{'en' if is_en else 'zh-CN'}" data-lang="{'en' if is_en else 'zh'}" data-today="{today.isoformat()}" data-consent-required="{CONSENT_REQUIRED}">
 <head>
@@ -4993,13 +5004,11 @@ def render_guide_page(guide: dict, deals_by_id: dict, en_map: dict, today, lang:
     </nav>
 
     <header class="gd-head">
-      <span class="gd-kicker">{icon(kicker_icon, 'gd-kicker-i')}{e(_gd(guide['kicker'], is_en))}</span>
+      <p class="gd-kicker">{e(_gd(guide['kicker'], is_en))}</p>
       <h1 class="gd-h1">{e(h1)}</h1>
-      <p class="gd-meta"><b>{ui('gd_updated', d=verified)}</b>
-        <span class="gd-dot" aria-hidden="true">·</span>
-        <span>{e(count_note)}</span></p>
       <p class="gd-lead">{e(lead)}</p>
-      <p class="gd-read">{e(_gd(guide['read_note'], is_en))}</p>
+      <p class="gd-meta"><b>{ui('gd_updated', d=verified)}</b>
+        <span class="gd-meta-n"><span class="gd-dot" aria-hidden="true">·</span>{e(count_note)}</span></p>
     </header>
 
     {jump_html}
@@ -5007,11 +5016,15 @@ def render_guide_page(guide: dict, deals_by_id: dict, en_map: dict, today, lang:
     {''.join(sections_html)}
     {caveats_block}
 
-    <nav class="gd-cta" aria-label="{e(ui('cat_aria'))}">
-      <a class="gd-cta-main" href="/{e(cat_path(cat_slug, lang))}">{e(_gd(cta['cat'], is_en) if cta.get('cat') else ui('gd_cta_cat'))}{icon('chevron', 'gd-cta-i')}</a>
-      <a href="/{e(archive_path(lang))}">{icon('archive', 'gd-cta-i')}{e(_gd(cta['archive'], is_en) if cta.get('archive') else ui('gd_cta_archive'))}</a>
-      <a href="{home}">{e(_gd(cta['home'], is_en) if cta.get('home') else ui('gd_cta_home'))}</a>
-    </nav>
+    <div class="gd-end">
+      {endnote_html}
+      <p class="gd-src"><span class="gd-src-k">{ui('gd_src_label')}</span>{e(_gd(guide['read_note'], is_en))}</p>
+      <nav class="gd-cta" aria-label="{e(ui('cat_aria'))}">
+        <a class="gd-cta-main" href="/{e(cat_path(cat_slug, lang))}">{e(_gd(cta['cat'], is_en) if cta.get('cat') else ui('gd_cta_cat'))}{icon('chevron', 'gd-cta-i')}</a>
+        <a href="/{e(archive_path(lang))}">{icon('archive', 'gd-cta-i')}{e(_gd(cta['archive'], is_en) if cta.get('archive') else ui('gd_cta_archive'))}</a>
+        <a href="{home}">{e(_gd(cta['home'], is_en) if cta.get('home') else ui('gd_cta_home'))}</a>
+      </nav>
+    </div>
   </div>
 </main>
 
@@ -5178,20 +5191,26 @@ def render_prose_guide_page(guide: dict, deals_by_id: dict, en_map: dict, today,
             f'<h2 class="gd-h2">{e(_gd(sec["h2"], is_en))}</h2>'
             f'<p class="gd-sec-lead">{e(_gd(sec["lead"], is_en))}</p>{body}</section>'
         )
-        jump_items.append((sid, _gd(sec["short"], is_en)))
+        if sec.get("jump") is not False:
+            jump_items.append((sid, _gd(sec["short"], is_en)))
 
-    cav = guide["caveats"]
-    caveats_html = "".join(
-        f'<div class="gd-caveat"><h3>{icon(str(c["icon"]), "gd-caveat-i")}'
-        f'{e(_gd(c["t"], is_en))}</h3><p>{e(_gd(c["b"], is_en))}</p></div>'
-        for c in cav["items"]
-    )
-    caveats_block = (
-        f'<section class="gd-sec" id="sec-{e(str(cav["key"]))}">'
-        f'<h2 class="gd-h2">{e(_gd(cav["h2"], is_en))}</h2>'
-        f'<div class="gd-caveats">{caveats_html}</div></section>'
-    )
-    jump_items.append((f'sec-{cav["key"]}', _gd(cav["short"], is_en)))
+    # 页尾的「底线提醒」可选：Medium 改版后多数文章的提醒已经并进正文的引用块，
+    # 只在真有独立事实时才留一节（旧版这里无条件读 guide["caveats"]）。
+    caveats_block = ""
+    cav = guide.get("caveats")
+    if cav:
+        caveats_html = "".join(
+            f'<div class="gd-caveat"><h3>{icon(str(c["icon"]), "gd-caveat-i")}'
+            f'{e(_gd(c["t"], is_en))}</h3><p>{e(_gd(c["b"], is_en))}</p></div>'
+            for c in cav["items"]
+        )
+        caveats_block = (
+            f'<section class="gd-sec" id="sec-{e(str(cav["key"]))}">'
+            f'<h2 class="gd-h2">{e(_gd(cav["h2"], is_en))}</h2>'
+            f'<div class="gd-caveats">{caveats_html}</div></section>'
+        )
+        if cav.get("jump") is not False:
+            jump_items.append((f'sec-{cav["key"]}', _gd(cav["short"], is_en)))
 
     jump_lis = ""
     for idx, (sid, label) in enumerate(jump_items):
@@ -5263,6 +5282,12 @@ def render_prose_guide_page(guide: dict, deals_by_id: dict, en_map: dict, today,
 
     jump_js = (
         f'<script src="/assets/js/jump.min.js?v={asset_ver("assets/js/jump.min.js")}" defer></script>'
+    )
+
+    # 页尾一句话提醒（可选）：Medium 读到底只留一句真容易忘的事，不再推一排提醒卡。
+    endnote_html = (
+        f'<p class="gd-endnote">{e(_gd(guide["endnote"], is_en))}</p>'
+        if guide.get("endnote") else ""
     )
 
     return f"""<!DOCTYPE html>
@@ -5346,24 +5371,26 @@ def render_prose_guide_page(guide: dict, deals_by_id: dict, en_map: dict, today,
     </nav>
 
     <header class="gd-head">
-      <span class="gd-kicker">{icon(str(guide.get('icon') or 'bank'), 'gd-kicker-i')}{e(_gd(guide['kicker'], is_en))}</span>
+      <p class="gd-kicker">{e(_gd(guide['kicker'], is_en))}</p>
       <h1 class="gd-h1">{e(h1)}</h1>
-      <p class="gd-meta"><b>{ui('gd_updated', d=verified)}</b>
-        <span class="gd-dot" aria-hidden="true">·</span>
-        <span>{e(_gd(guide['meta_note'], is_en))}</span></p>
       <p class="gd-lead">{e(lead)}</p>
-      <p class="gd-read">{e(_gd(guide['read_note'], is_en))}</p>
+      <p class="gd-meta"><b>{ui('gd_updated', d=verified)}</b>
+        <span class="gd-meta-n"><span class="gd-dot" aria-hidden="true">·</span>{e(_gd(guide['meta_note'], is_en))}</span></p>
     </header>
 
     {jump_html}
     {''.join(sections_html)}
     {caveats_block}
 
-    <nav class="gd-cta" aria-label="{e(ui('cat_aria'))}">
-      <a class="gd-cta-main" href="/{e(cat_path(cat_slug, lang))}">{e(_gd(guide['cta']['main'], is_en))}{icon('chevron', 'gd-cta-i')}</a>
-      {cta_deal_html}
-      <a href="{home}">{e(_gd(guide['cta']['home'], is_en))}</a>
-    </nav>
+    <div class="gd-end">
+      {endnote_html}
+      <p class="gd-src"><span class="gd-src-k">{ui('gd_src_label')}</span>{e(_gd(guide['read_note'], is_en))}</p>
+      <nav class="gd-cta" aria-label="{e(ui('cat_aria'))}">
+        <a class="gd-cta-main" href="/{e(cat_path(cat_slug, lang))}">{e(_gd(guide['cta']['main'], is_en))}{icon('chevron', 'gd-cta-i')}</a>
+        {cta_deal_html}
+        <a href="{home}">{e(_gd(guide['cta']['home'], is_en))}</a>
+      </nav>
+    </div>
   </div>
 </main>
 
@@ -5555,15 +5582,9 @@ def render_guides_index_page(today, lang: str) -> str:
       <span class="dp-cur">{ui('gi_crumb')}</span>
     </nav>
 
-    <header class="gd-head">
-      <span class="gd-ix-topline">
-        <span class="gd-kicker">{icon('archive', 'gd-kicker-i')}{ui('gi_kicker')}</span>
-        <span class="gd-ix-badge" title="{e(ui('gi_count', n=len(GUIDE_SLUGS)))}">{len(GUIDE_SLUGS)}</span>
-      </span>
+    <header class="gd-head gd-ix-head">
       <h1 class="gd-h1">{e(h1)}</h1>
-      <p class="gd-meta"><b>{ui('gi_count', n=len(GUIDE_SLUGS))}</b></p>
       <p class="gd-lead">{e(lead)}</p>
-      <p class="gd-read">{ui('gi_note')}</p>
     </header>
 
     <ul class="gd-ix-list" {al(*U['gi_aria'])}>

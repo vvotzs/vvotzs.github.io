@@ -4060,274 +4060,280 @@ display:block 会盖掉 hidden 属性，所以下面这条 [hidden] 必须留着
 }
 
 /* ---------------------------------------------- 常青指南页 /guides/<slug>/（2026-12-03）
-   文章式版式：与分类页共用 .dp 外壳、面包屑与页脚；正文全部用 .gd-* 命名空间，
-   按 build_site.py 的 CSS 拆分规则落进 detail.min.css（首页不加载）。
-   orange-cloud 语言：暖奶油底、白卡、焦糖小标题、#F38020 亮橙点缀。 */
-.gd-head{ margin: 2px 0 0; }
+   2026-12-03 晚 Medium 极简阅读模式改版（Zov：要「阅读模式」「medium 的那种简约感觉」）：
+   · 单栏长文：正文列 720px、行距 1.8、段落间距明确，去掉满屏白底圆角卡；
+   · 编号步骤 = 序号 + 正文，不再每一步套一个框；
+   · 关联推荐 / 清单 = 一行式文字链接 + 浅色横线，不再铺厚重白卡；
+   · 提醒 = 3px 亮橙左边框引用块，每篇只留 2–3 个；
+   · 页尾只留一句提醒 + 来源口径 + 文字链接，重复的「底线提醒」大卡已删。
+   品牌不变：暖奶油底 #FAF4EC、焦糖字 #9A4A10、亮橙 #F38020 点缀，
+   全部 .gd-* 命名空间按 build_site.py 的拆分规则落进 detail.min.css（首页不加载）。 */
+
+/* 阅读列收窄并居中：外壳 .dp-wrap 自身是 800，这里只对指南页收到 720 */
+body.gd .dp-wrap{ max-width: 720px; margin-left: auto; margin-right: auto; }
+
+.gd-head{ margin: 6px 0 0; }
 .gd-kicker{
-  display: inline-flex; align-items: center; gap: 5px;
-  padding: 2px 9px; border-radius: 999px;
-  border: 1px solid #F7C89B; background: #FFF1E2;
-  color: #9A4A10; font-size: 10.5px; font-weight: 700; letter-spacing: .02em;
+  display: block; margin: 0;
+  color: #B45309; font-size: 10.5px; font-weight: 700;
+  letter-spacing: .1em; text-transform: uppercase;
 }
-.gd-kicker-i{ width: 12px; height: 12px; }
+.gd-kicker-i{ display: none; }
 .gd-h1{
-  margin: 8px 0 0; color: var(--ink);
-  font-size: 24px; line-height: 1.32; font-weight: 800; letter-spacing: -.015em;
+  margin: 9px 0 0; color: var(--ink);
+  font-size: 31px; line-height: 1.26; font-weight: 800; letter-spacing: -.02em;
+  overflow-wrap: anywhere;
+}
+.gd-lead{
+  margin: 12px 0 0; font-size: 16px; line-height: 1.72; color: #4A4038;
   overflow-wrap: anywhere;
 }
 .gd-meta{
-  display: flex; align-items: center; flex-wrap: wrap; gap: 5px;
-  margin: 6px 0 0; font-size: 11.5px; color: var(--ink-3);
+  display: flex; align-items: center; flex-wrap: wrap; gap: 6px;
+  margin: 16px 0 0; padding-top: 12px; border-top: 1px solid var(--line);
+  font-size: 12.5px; line-height: 1.6; color: var(--ink-3);
 }
 .gd-meta b{ color: #9A4A10; font-weight: 700; }
+.gd-meta-n{ display: inline-flex; align-items: baseline; gap: 6px; min-width: 0; }
 .gd-dot{ opacity: .45; }
-.gd-lead{ margin: 9px 0 0; font-size: 13.2px; line-height: 1.74; color: var(--ink-2); overflow-wrap: anywhere; }
-.gd-read{ margin: 7px 0 0; font-size: 11.2px; line-height: 1.6; color: var(--ink-3); }
-.gd-sec{ margin: 18px 0 0; scroll-margin-top: calc(var(--topbar) - 32px); }
+/* 粘顶胶囊条与页头留一点呼吸：否则胶囊上沿会贴在 meta 的下横线上 */
+body.gd .cat-jump{ margin-top: 12px; }
+
+/* 小节：中标题不再带竖条徽标，靠字号与留白分段 */
+.gd-sec{ margin: 34px 0 0; scroll-margin-top: 112px; }
 .gd-h2{
-  display: flex; align-items: center; gap: 7px;
-  margin: 0 0 3px; color: var(--ink);
-  font-size: 16px; line-height: 1.35; font-weight: 750; letter-spacing: -.005em;
+  display: flex; align-items: baseline; gap: 8px;
+  margin: 0 0 10px; color: var(--ink);
+  font-size: 20px; line-height: 1.42; font-weight: 750; letter-spacing: -.01em;
 }
-.gd-h2::before{ content: ""; flex: none; width: 3px; height: 15px; border-radius: 2px; background: var(--amber); }
+.gd-h2::before{ display: none; }
 .gd-h2-n{
-  flex: none; padding: 1px 7px; border-radius: 20px;
-  border: 1px solid var(--line); background: #FFFFFF;
-  font-family: var(--mono); font-size: 10px; font-weight: 500; color: var(--ink-3);
+  flex: none; padding: 0; border: 0; background: none;
+  font-family: var(--mono); font-size: 12px; font-weight: 500; color: var(--ink-3);
 }
-.gd-sec-lead{ margin: 2px 0 8px; font-size: 12.2px; line-height: 1.62; color: var(--ink-3); }
-.gd-list{
-  display: grid; gap: 8px; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-  list-style: none; margin: 0; padding: 0;
+.gd-sec-lead{ margin: 0 0 14px; font-size: 14px; line-height: 1.7; color: var(--ink-3); }
+
+/* 一家一行：品牌（链接）+ 额度，下面一句话怎么领、一句避坑；横线分隔，没有盒子。
+   宽屏（≥900px）排成两栏目录，把 23 家的整页高度压下来；手机仍然单栏。 */
+.gd-list{ display: block; margin: 0; padding: 0; list-style: none; border-bottom: 1px solid var(--line); }
+.gd-list li{ min-width: 0; border-top: 1px solid var(--line); }
+.gd-card{ display: block; padding: 13px 2px 14px; color: inherit; }
+@media (min-width: 900px){
+  .gd-list{ display: grid; grid-template-columns: 1fr 1fr; column-gap: 44px; }
 }
-.gd-list li{ min-width: 0; }
-.gd-card{
-  display: flex; flex-direction: column; height: 100%; min-width: 0;
-  padding: 11px 12px 10px; border-radius: 14px;
-  border: 1px solid var(--line); background: var(--card);
-  box-shadow: var(--shadow-1); color: inherit;
-}
-.gd-card:hover{ border-color: #FCD9B6; }
-.gd-crow{ display: flex; align-items: center; flex-wrap: wrap; gap: 7px; min-width: 0; }
-.gd-ico{ flex: none; display: inline-flex; }
-.gd-crow .fav, .gd-crow .fav-fallback{ width: 26px; height: 26px; margin: 0; border-radius: 8px; font-size: 12px; }
+.gd-crow{ display: flex; align-items: baseline; flex-wrap: wrap; gap: 8px; min-width: 0; }
+.gd-ico{ display: none; }
 .gd-brand{
-  min-width: 0; color: var(--ink); font-size: 13.2px; font-weight: 700;
-  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  min-width: 0; color: var(--ink); font-size: 15.5px; font-weight: 700; line-height: 1.4;
+  text-decoration: underline; text-decoration-color: #E2C6AB; text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  overflow-wrap: anywhere;
 }
+.gd-card:hover .gd-brand{ color: #C2590A; text-decoration-color: #F0B978; }
 .gd-cn{
-  flex: none; display: inline-grid; place-items: center; height: 18px; padding: 0 6px;
-  border-radius: 5px; border: 1px solid var(--mint-line); background: var(--mint-soft);
-  color: #047857; font-size: 9.5px; font-weight: 700; white-space: nowrap;
+  flex: none; display: inline-block; height: auto; padding: 0; border: 0; border-radius: 0;
+  background: none; color: #047857; font-size: 11px; font-weight: 700; white-space: nowrap;
 }
-.gd-cn-off{ border-color: #F5C6A5; background: #FFF1E6; color: #B45309; }
+.gd-cn-off{ border: 0; background: none; color: #B45309; }
 .gd-value{
   margin-left: auto; flex: none;
-  font-family: var(--mono); font-size: 10.5px; font-weight: 700; color: #B45309;
+  font-family: var(--mono); font-size: 12px; font-weight: 700; color: #B45309;
 }
-.gd-gate{ margin: 8px 0 0; font-size: 11.9px; line-height: 1.62; color: var(--ink-2); }
-.gd-note{ margin: 5px 0 0; font-size: 11px; line-height: 1.56; color: var(--ink-3); }
+.gd-gate{ display: block; margin: 5px 0 0; font-size: 14.5px; line-height: 1.68; color: #4A4038; }
+.gd-note{ display: block; margin: 3px 0 0; font-size: 13px; line-height: 1.6; color: var(--ink-3); }
 .gd-note b{
-  display: inline-block; margin-right: 4px; padding: 0 5px; border-radius: 4px;
-  background: #FFF3E6; color: #9A4A10; font-size: 9.5px; font-weight: 700;
+  display: inline; margin-right: 5px; padding: 0; border-radius: 0;
+  background: none; color: #B45309; font-size: 13px; font-weight: 700;
 }
-.gd-more{
-  display: inline-flex; align-items: center; gap: 3px; margin-top: auto;
-  padding-top: 8px; color: #9A4A10; font-size: 10.8px; font-weight: 700;
-}
-.gd-more-i{ width: 9px; height: 9px; transform: rotate(-90deg); }
-.gd-changes{ list-style: none; margin: 0; padding: 0; display: grid; gap: 7px; }
+.gd-more{ display: none; }
+
+/* 近期变动：日期 + 一句话，浅横线时间线 */
+.gd-changes{ list-style: none; margin: 0; padding: 0; display: block; }
 .gd-changes li{
-  display: flex; gap: 9px; padding: 9px 11px; border-radius: 12px;
-  border: 1px solid var(--line); background: var(--card);
+  display: flex; gap: 14px; padding: 11px 0;
+  border: 0; border-top: 1px solid var(--line); border-radius: 0; background: none;
 }
+.gd-changes li:last-child{ border-bottom: 1px solid var(--line); }
 .gd-when{
-  flex: none; width: 86px; font-family: var(--mono);
-  font-size: 10.4px; font-weight: 700; color: #B45309; line-height: 1.5;
+  flex: none; width: 104px; font-family: var(--mono);
+  font-size: 11.5px; font-weight: 700; color: #B45309; line-height: 1.6;
 }
-.gd-when span{ display: block; font-family: var(--font); font-size: 9.5px; font-weight: 600; color: var(--ink-3); }
-.gd-changes p{ flex: 1 1 auto; min-width: 0; margin: 0; font-size: 11.7px; line-height: 1.62; color: var(--ink-2); }
+.gd-when span{ display: block; font-family: var(--font); font-size: 10.5px; font-weight: 600; color: var(--ink-3); }
+.gd-changes p{ flex: 1 1 auto; min-width: 0; margin: 0; font-size: 14.5px; line-height: 1.72; color: #4A4038; }
 .gd-ch-link{ font-weight: 700; color: #9A4A10; text-decoration: underline; text-underline-offset: 2px; white-space: nowrap; }
+
+/* 对比表：保留（这是读者最需要一眼扫完的东西），只把盒子做薄 */
 .gd-table-wrap{
   overflow-x: auto; -webkit-overflow-scrolling: touch;
-  border: 1px solid var(--line); border-radius: 14px;
-  background: var(--card); box-shadow: var(--shadow-1);
+  border: 1px solid var(--line); border-radius: 10px;
+  background: var(--paper); box-shadow: none;
 }
-.gd-table-note{ margin: 0 0 6px; font-size: 11.2px; line-height: 1.56; color: var(--ink-3); }
+.gd-table-note{ margin: 0 0 8px; font-size: 12.5px; line-height: 1.6; color: var(--ink-3); }
 .gd-table-hint{ display: none; }
-.gd-table{ width: 100%; min-width: 620px; border-collapse: collapse; font-size: 11.6px; }
-.gd-table caption{ caption-side: top; padding: 9px 11px; text-align: left; font-size: 10.5px; line-height: 1.5; color: var(--ink-3); }.gd-table th{
-  padding: 8px 10px; text-align: left; white-space: nowrap;
-  font-size: 10.5px; font-weight: 700; color: #9A4A10;
-  background: #FFF4E9; border-bottom: 1px solid var(--amber-line);
+.gd-table{ width: 100%; min-width: 620px; border-collapse: collapse; font-size: 12.5px; }
+.gd-table caption{ caption-side: top; padding: 9px 11px; text-align: left; font-size: 11px; line-height: 1.5; color: var(--ink-3); }
+.gd-table th{
+  padding: 9px 11px; text-align: left; white-space: nowrap;
+  font-size: 11px; font-weight: 700; color: #9A4A10;
+  background: #FFF7EE; border-bottom: 1px solid var(--line);
 }
-.gd-table td{ padding: 8px 10px; border-bottom: 1px solid #F4ECE3; color: var(--ink-2); line-height: 1.5; vertical-align: top; }
+.gd-table td{ padding: 9px 11px; border-bottom: 1px solid #F4ECE3; color: var(--ink-2); line-height: 1.55; vertical-align: top; }
 .gd-table tr:last-child td{ border-bottom: 0; }
 .gd-tb-brand{ font-weight: 700; color: var(--ink); white-space: nowrap; }
-.gd-tb-brand a{ color: inherit; }
-.gd-tb-v{ font-family: var(--mono); font-size: 10.6px; font-weight: 700; color: #B45309; white-space: nowrap; }
+.gd-tb-brand a{ color: inherit; text-decoration: underline; text-decoration-color: #E2C6AB; text-underline-offset: 2px; }
+.gd-tb-v{ font-family: var(--mono); font-size: 11px; font-weight: 700; color: #B45309; white-space: nowrap; }
 .gd-yes{ color: #047857 !important; font-weight: 700; white-space: nowrap; }
 .gd-no{ color: #B45309 !important; font-weight: 700; white-space: nowrap; }
 .gd-dim{ color: var(--ink-3) !important; }
-/* 非 eSIM 榜单的「地区」列（2026-12-03 免费 AI API 指南）：全球 / 中国区，不借用语义绿 */
 .gd-reg{ color: var(--ink-2); white-space: nowrap; }
-.gd-caveats{ display: grid; gap: 8px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
-.gd-caveat{ padding: 11px 12px; border-radius: 14px; border: 1px solid var(--amber-line); background: #FFF9F3; }
-.gd-caveat h3{
-  display: flex; align-items: center; gap: 6px; margin: 0 0 4px;
-  font-size: 12.8px; font-weight: 750; color: #9A4A10;
-}
-.gd-caveat-i{ width: 14px; height: 14px; flex: none; }
-.gd-caveat p{ margin: 0; font-size: 11.7px; line-height: 1.64; color: var(--ink-2); }
 
-/* 文章式指南（Wise Wisetag，2026-12-03）：段落 / 结论表 / 编号步骤 / 客服对话 /
-   提醒卡 / 要点卡 / 站内链接卡。全部延续 orange-cloud：暖奶油底、白卡、焦糖字、
-   亮橙点缀；不做聊天气泡的蓝绿色，只借「右侧自己说、左侧客服说」的排布。 */
-.gd-p{ margin: 0 0 9px; font-size: 13px; line-height: 1.78; color: var(--ink-2); overflow-wrap: anywhere; }
+/* 提醒组 / 引用块：一条 3px 亮橙左边框 + 透明底，不用白卡 */
+.gd-caveats{ display: block; border-left: 3px solid var(--amber); padding: 2px 0 2px 16px; }
+.gd-caveat{ padding: 0; border: 0; border-radius: 0; background: none; }
+.gd-caveat + .gd-caveat{ margin-top: 14px; }
+.gd-caveat h3{
+  display: flex; align-items: center; gap: 6px; margin: 0 0 3px;
+  font-size: 14px; font-weight: 750; color: #8A4A12;
+}
+.gd-caveat-i{ width: 13px; height: 13px; flex: none; color: #C2590A; }
+.gd-caveat p{ margin: 0; font-size: 14px; line-height: 1.72; color: #4A4038; }
+
+/* 文章式指南（Wise / TopCashback）：段落 / 结论表 / 编号步骤 / 客服对话 / 提醒 / 要点 / 站内链接 */
+.gd-p{ margin: 0 0 15px; font-size: 15.5px; line-height: 1.8; color: #4A4038; overflow-wrap: anywhere; }
 .gd-p:last-child{ margin-bottom: 0; }
 .gd-answers{
-  margin: 2px 0 10px; border: 1px solid var(--line); border-radius: 14px;
-  background: var(--card); box-shadow: var(--shadow-1); overflow: hidden;
+  margin: 4px 0 20px; border: 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+  border-radius: 0; background: none; box-shadow: none; overflow: visible;
 }
 .gd-ans{
-  display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 10px;
-  padding: 9px 12px; border-top: 1px solid #F4ECE3;
+  display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 16px;
+  padding: 12px 0; border-top: 1px solid var(--line);
 }
 .gd-ans:first-child{ border-top: 0; }
-.gd-ans dt{ font-size: 11.5px; line-height: 1.6; font-weight: 700; color: #9A4A10; }
-.gd-ans dd{ margin: 0; font-size: 12.4px; line-height: 1.7; color: var(--ink-2); overflow-wrap: anywhere; }
-.gd-steps{ list-style: none; margin: 2px 0 10px; padding: 0; display: grid; gap: 7px; }
+.gd-ans dt{ font-size: 13px; line-height: 1.7; font-weight: 700; color: #B45309; }
+.gd-ans dd{ margin: 0; font-size: 15px; line-height: 1.72; color: #4A4038; overflow-wrap: anywhere; }
+.gd-steps{ list-style: none; margin: 4px 0 18px; padding: 0; display: block; }
 .gd-step{
-  display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 9px;
-  padding: 10px 12px; border-radius: 12px; border: 1px solid var(--line);
-  background: var(--card); box-shadow: var(--shadow-1);
+  display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 10px;
+  padding: 0; margin: 0 0 13px; border: 0; border-radius: 0; background: none; box-shadow: none;
 }
+.gd-step:last-child{ margin-bottom: 0; }
 .gd-step-n{
-  display: grid; place-items: center; width: 20px; height: 20px; margin-top: 1px;
-  border-radius: 999px; border: 1px solid #F7C89B; background: #FFF1E2;
-  color: #9A4A10; font-family: var(--mono); font-size: 10.5px; font-weight: 700;
+  display: block; width: auto; height: auto; margin: 0; border: 0; border-radius: 0; background: none;
+  color: #C2590A; font-family: var(--mono); font-size: 13px; font-weight: 700; line-height: 1.95;
+  justify-self: start;
 }
-.gd-step-t{ font-size: 12.4px; line-height: 1.7; color: var(--ink-2); overflow-wrap: anywhere; }
+.gd-step-t{ font-size: 15.5px; line-height: 1.78; color: #4A4038; overflow-wrap: anywhere; }
 .gd-said{
-  display: inline-block; margin-top: 6px; padding: 3px 8px; border-radius: 8px;
-  border: 1px solid #F7D7B5; background: #FFF6EC;
-  color: #8A4A12; font-family: var(--mono); font-size: 11.2px; line-height: 1.55;
+  display: inline-block; margin-top: 6px; padding: 3px 9px; border-radius: 6px;
+  border: 0; border-left: 2px solid #F0B978; background: #FFF6EC;
+  color: #8A4A12; font-family: var(--mono); font-size: 12.5px; line-height: 1.6;
   overflow-wrap: anywhere;
 }
-.gd-chat{
-  margin: 2px 0 10px; padding: 10px 11px 11px; border-radius: 14px;
-  border: 1px solid var(--line); background: #FBF7F1;
-}
+.gd-chat{ margin: 6px 0 20px; padding: 0; border: 0; border-radius: 0; background: none; }
 .gd-chat-cap{
-  margin: 0 0 3px; font-family: var(--mono); font-size: 9.8px;
-  letter-spacing: .05em; text-transform: uppercase; color: var(--ink-4);
+  margin: 0 0 8px; font-family: var(--mono); font-size: 10.5px;
+  letter-spacing: .06em; text-transform: uppercase; color: var(--ink-3);
 }
 .gd-bubble{
-  max-width: 92%; margin-top: 6px; padding: 8px 10px; border-radius: 12px;
-  border: 1px solid #ECE4D8; background: #FFFFFF;
+  max-width: 88%; margin: 0 0 8px; padding: 10px 13px; border-radius: 14px;
+  border: 1px solid var(--line); background: var(--paper);
 }
-.gd-bubble.is-me{ margin-left: auto; border-color: #F7D7B5; background: #FFF1E2; }
-.gd-bubble p{ margin: 0; font-size: 12.1px; line-height: 1.64; color: var(--ink); overflow-wrap: anywhere; }
-.gd-bubble-tr{ display: block; margin-top: 4px; font-size: 11.1px; line-height: 1.6; color: var(--ink-3); }
+.gd-bubble.is-me{ margin-left: auto; border-color: #F7D7B5; background: #FFF4E6; }
+.gd-bubble p{ margin: 0; font-size: 14px; line-height: 1.7; color: var(--ink); overflow-wrap: anywhere; }
+.gd-bubble-tr{ display: block; margin-top: 4px; font-size: 12.5px; line-height: 1.65; color: var(--ink-3); }
 .gd-tip{
-  display: flex; align-items: flex-start; gap: 9px; margin: 2px 0 10px;
-  padding: 10px 12px; border-radius: 13px;
-  border: 1px solid #F7C89B; background: #FFF6EC;
+  display: block; margin: 20px 0; padding: 2px 0 2px 16px;
+  border: 0; border-left: 3px solid var(--amber); border-radius: 0; background: none;
 }
-.gd-tip.is-warn{ border-color: #F5C6A5; background: #FFF3EA; }
-.gd-tip-i{ flex: none; width: 14px; height: 14px; margin-top: 2px; color: #B45309; }
+.gd-tip.is-warn{ border-left-color: #D9560B; background: none; }
+.gd-tip-i{ display: none; }
 .gd-tip-b{ min-width: 0; }
-.gd-tip b{ display: block; font-size: 12.2px; font-weight: 750; color: #8A4A12; }
-.gd-tip p{ margin: 3px 0 0; font-size: 11.9px; line-height: 1.68; color: var(--ink-2); }
-.gd-points{ list-style: none; margin: 2px 0 10px; padding: 0; display: grid; gap: 7px; }
+.gd-tip b{ display: block; margin: 0 0 4px; font-size: 14.5px; font-weight: 750; color: #8A4A12; }
+.gd-tip p{ margin: 0; font-size: 14.5px; line-height: 1.75; color: #4A4038; }
+.gd-points{ list-style: none; margin: 0; padding: 0; display: block; }
 .gd-points li{
-  padding: 9px 12px; border-radius: 12px; border: 1px solid var(--line);
-  background: var(--card); box-shadow: var(--shadow-1);
-  font-size: 11.9px; line-height: 1.68; color: var(--ink-2);
+  padding: 13px 0; border: 0; border-top: 1px solid var(--line); border-radius: 0;
+  background: none; box-shadow: none;
+  font-size: 15px; line-height: 1.75; color: #4A4038;
 }
-.gd-points b{ display: block; margin-bottom: 2px; font-size: 12.2px; font-weight: 700; color: var(--ink); }
-.gd-links{
-  list-style: none; margin: 2px 0 0; padding: 0;
-  display: grid; gap: 8px; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-}
-.gd-links li{ min-width: 0; }
+.gd-points li:last-child{ border-bottom: 1px solid var(--line); }
+.gd-points b{ display: block; margin: 0 0 3px; font-size: 15px; font-weight: 750; color: var(--ink); }
+
+/* 站内相关：一行式文字链接（原来每张一条白卡） */
+.gd-links{ list-style: none; margin: 0; padding: 0; display: block; }
+.gd-links li{ min-width: 0; border-top: 1px solid var(--line); }
+.gd-links li:last-child{ border-bottom: 1px solid var(--line); }
 .gd-link{
-  display: flex; align-items: center; gap: 10px; height: 100%;
-  padding: 11px 12px; border-radius: 14px; border: 1px solid var(--line);
-  background: var(--card); box-shadow: var(--shadow-1); color: inherit;
+  display: flex; align-items: center; gap: 12px; height: auto;
+  padding: 13px 2px; border: 0; border-radius: 0; background: none; box-shadow: none; color: inherit;
 }
-.gd-link:hover{ border-color: #FCD9B6; }
 .gd-link-b{ flex: 1 1 auto; min-width: 0; }
 .gd-link-k{
-  display: inline-block; padding: 1px 6px; border-radius: 999px;
-  border: 1px solid #F7D7B5; background: #FFF1E2;
-  color: #9A4A10; font-size: 9.5px; font-weight: 700;
+  display: block; margin: 0 0 2px; padding: 0; border: 0; border-radius: 0; background: none;
+  color: #B45309; font-size: 10.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
 }
-.gd-link-t{ display: block; margin-top: 4px; font-size: 12.8px; line-height: 1.42; font-weight: 700; color: var(--ink); }
-.gd-link-d{ display: block; margin-top: 2px; font-size: 11.2px; line-height: 1.56; color: var(--ink-3); }
+.gd-link-t{
+  display: inline; margin: 0; font-size: 15px; line-height: 1.5; font-weight: 700; color: var(--ink);
+  text-decoration: underline; text-decoration-color: #E2C6AB; text-underline-offset: 3px;
+}
+.gd-link:hover .gd-link-t{ color: #C2590A; }
+.gd-link-d{ display: block; margin-top: 3px; font-size: 13px; line-height: 1.65; color: var(--ink-3); }
 .gd-link-i{ flex: none; width: 11px; height: 11px; color: var(--caramel); transform: rotate(-90deg); }
-/* 推广 / 邀请链接按钮（2026-12-03 TopCashback 攻略）：外链一律 sponsored + 可见「推广」标注。
-   宽屏不撑满一整行（max-width 340px），手机上自然整宽；按钮用实心亮橙，靠浅桃底的圆角块
-   把它与正文段落分开，避免被当成站内按钮。 */
-.gd-sponsor{
-  margin: 2px 0 10px; padding: 10px 11px 9px; border-radius: 14px;
-  border: 1px dashed #F0B978; background: #FFF8F0;
-}
+
+/* 推广 / 邀请链接（TopCashback 两篇）：仍是可见「推广」标注的按钮，只把外框做薄 */
+.gd-sponsor{ margin: 18px 0 20px; padding: 0; border: 0; border-radius: 0; background: none; }
 .gd-sponsor-btn{
   display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-  max-width: 100%; padding: 9px 15px; border-radius: 999px;
+  max-width: 100%; padding: 10px 18px; border-radius: 999px;
   background: var(--amber); border: 1px solid var(--amber-deep);
-  color: #FFFFFF; font-size: 12.6px; font-weight: 700; line-height: 1.35;
-  box-shadow: 0 8px 18px -14px rgba(224, 109, 14, .9), inset 0 1px 0 rgba(255, 255, 255, .25);
+  color: #FFFFFF; font-size: 13px; font-weight: 700; line-height: 1.35;
+  text-decoration: none;
 }
 .gd-sponsor-btn:hover{ background: var(--terra-deep); border-color: var(--terra-deep); }
 .gd-sponsor-i{ flex: none; width: 10px; height: 10px; transform: rotate(-90deg); }
 .gd-sponsor-note{
-  margin: 7px 0 0; font-size: 10.8px; line-height: 1.6; color: var(--ink-3);
+  margin: 8px 0 0; font-size: 11.5px; line-height: 1.65; color: var(--ink-3);
   overflow-wrap: anywhere;
 }
 .gd-sponsor-tag{
-  display: inline-block; margin-right: 5px; padding: 0 5px; border-radius: 4px;
-  background: #FFF1E2; border: 1px solid #F7D7B5;
-  color: #9A4A10; font-size: 9.5px; font-weight: 700;
+  display: inline-block; margin-right: 6px; padding: 0; border: 0; border-radius: 0; background: none;
+  color: #B45309; font-size: 10.5px; font-weight: 700; letter-spacing: .04em;
 }
-.gd-cta{ display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 4px; }
-.gd-cta a{
-  display: inline-flex; align-items: center; gap: 5px;
-  height: 34px; padding: 0 14px; border-radius: 999px;
-  border: 1px solid var(--line); background: #FFFFFF;
-  color: var(--ink-2); font-size: 12px; font-weight: 650;
-}
-.gd-cta a:hover{ border-color: #FCD9B6; color: var(--ink); }
-.gd-cta a.gd-cta-main{ border-color: var(--amber); background: var(--amber); color: #FFFFFF; }
-.gd-cta a.gd-cta-main:hover{ background: var(--terra-deep); border-color: var(--terra-deep); color: #FFFFFF; }
-.gd-cta-i{ width: 11px; height: 11px; }
 
-/* 指南汇总页 /guides/ 与 /en/guides/（2026-12-03）：暖橙入口卡网格。
-   卡片语言与分类页 .cat-guide 同一套（浅桃到暖橙的渐变底、亮橙小图标格、白色专题胶囊），
-   只是这里要摆标题 + 一句摘要 + 「阅读全文」，所以整卡改成纵向 flex、标题可换行。
-   桌面两列（.dp-wrap 800 宽时 minmax(320px) 自动落两列），手机一列。 */
-/* 页头第一行：kicker 胶囊 + 总篇数徽标（篇数不放进 <h1>，免得标题被读成「实操指南与避坑攻略5」） */
-.gd-ix-topline{ display: inline-flex; align-items: center; gap: 7px; }
-.gd-ix-badge{
-  display: inline-grid; place-items: center;
-  min-width: 22px; height: 22px; padding: 0 6px;
-  border-radius: 999px; border: 1px solid #F7C89B;
-  background: #FFF1E2; color: #9A4A10;
-  font-family: var(--mono); font-size: 11px; font-weight: 700;
-  letter-spacing: 0;
+/* 页尾：一句提醒 + 来源口径 + 文字链接，不再有重复的大块「底线提醒」 */
+.gd-end{ margin: 40px 0 10px; padding-top: 18px; border-top: 1px solid var(--line-2); }
+.gd-endnote{
+  margin: 0 0 16px; padding: 2px 0 2px 16px;
+  border-left: 3px solid var(--amber);
+  font-size: 14.5px; line-height: 1.75; color: #4A4038;
 }
+.gd-src{ margin: 0; font-size: 12px; line-height: 1.7; color: var(--ink-3); overflow-wrap: anywhere; }
+.gd-src-k{ margin-right: 4px; font-weight: 700; color: #B45309; }
+.gd-cta{ display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; margin: 18px 0 4px; }
+.gd-cta a{
+  display: inline-flex; align-items: center; gap: 4px;
+  height: auto; padding: 0; border: 0; border-radius: 0; background: none;
+  color: #9A4A10; font-size: 13px; font-weight: 650;
+  text-decoration: underline; text-decoration-color: #E2C6AB; text-underline-offset: 3px;
+}
+.gd-cta a:hover{ color: #C2590A; text-decoration-color: #F0B978; }
+.gd-cta a.gd-cta-main{ border: 0; background: none; color: #9A4A10; font-weight: 750; }
+.gd-cta a.gd-cta-main:hover{ background: none; border: 0; color: #C2590A; }
+.gd-cta-i{ width: 11px; height: 11px; text-decoration: none; transform: rotate(-90deg); }
+
+/* 指南汇总页 /guides/ 与 /en/guides/：5 张暖橙入口卡（文字已精简到一行导语） */
+.gd-ix-head{ margin-top: 14px; }
 .gd-ix-list{
-  list-style: none; margin: 12px 0 0; padding: 0;
-  display: grid; gap: 9px;
+  list-style: none; margin: 16px 0 0; padding: 0;
+  display: grid; gap: 10px;
   grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
 }
 .gd-ix-list li{ min-width: 0; }
 .gd-ix-card{
   display: flex; flex-direction: column;
   height: 100%; min-width: 0;
-  padding: 12px 13px 11px;
+  padding: 13px 14px 12px;
   border-radius: 15px;
   border: 1px solid #F7C89B;
   background: linear-gradient(135deg, #FFF6EC 0%, #FDE9D6 100%);
@@ -4369,35 +4375,49 @@ display:block 会盖掉 hidden 属性，所以下面这条 [hidden] 必须留着
   color: #9A4A10; font-size: 10.8px; font-weight: 700;
 }
 .gd-ix-arr{ width: 9px; height: 9px; flex: none; transform: rotate(-90deg); }
+.gd-ix-badge{ display: none; }
+
 @media (max-width: 768px){
-  .gd-ix-list{ grid-template-columns: 1fr; gap: 8px; margin-top: 10px; }
+  .gd-ix-list{ grid-template-columns: 1fr; gap: 8px; margin-top: 14px; }
   .gd-ix-card{ padding: 11px 11px 10px; border-radius: 14px; }
   .gd-ix-t{ font-size: 12.8px; }
   .gd-ix-d{ font-size: 11.2px; line-height: 1.58; }
-  .gd-ix-badge{ height: 20px; font-size: 10.5px; }
-}
-@media (max-width: 768px){
-  .gd-h1{ font-size: 20px; }
-  .gd-lead{ font-size: 12.8px; }
-  .gd-sec{ margin-top: 15px; scroll-margin-top: calc(var(--topbar) - 27px); }
-  .gd-h2{ font-size: 14.6px; }
-  .gd-sec-lead{ font-size: 11.8px; }
-  .gd-list{ grid-template-columns: 1fr; }
-  .gd-card{ padding: 10px 11px 9px; border-radius: 13px; }
+
+  .gd-h1{ font-size: 23px; line-height: 1.3; }
+  .gd-lead{ font-size: 14.5px; line-height: 1.7; margin-top: 10px; }
+  .gd-meta{ display: block; margin-top: 13px; padding-top: 10px; font-size: 12px; }
+  .gd-meta-n{ display: block; margin-top: 3px; }
+  .gd-dot{ display: none; }
+  .gd-sec{ margin-top: 28px; scroll-margin-top: 96px; }
+  .gd-h2{ font-size: 17.5px; }
+  .gd-sec-lead{ font-size: 13px; margin-bottom: 12px; }
+  .gd-card{ padding: 13px 1px 14px; }
+  .gd-brand{ font-size: 15px; }
+  .gd-value{ font-size: 11.5px; }
+  .gd-gate{ font-size: 14px; }
+  .gd-note{ font-size: 12.5px; }
   .gd-table{ min-width: 560px; }
-  .gd-table-hint{ display: block; margin: 5px 0 0; font-size: 10.5px; line-height: 1.5; color: var(--ink-3); }
-  .gd-when{ width: 74px; font-size: 10px; }
-  .gd-changes li{ padding: 8px 10px; }
-  .gd-p{ font-size: 12.6px; }
-  .gd-ans{ grid-template-columns: 76px minmax(0, 1fr); gap: 8px; padding: 8px 10px; }
-  .gd-ans dt{ font-size: 11.2px; }
-  .gd-ans dd{ font-size: 12px; }
-  .gd-step{ padding: 9px 10px; }
-  .gd-step-t{ font-size: 12px; }
+  .gd-table-hint{ display: block; margin: 6px 0 0; font-size: 11px; line-height: 1.5; color: var(--ink-3); }
+  .gd-changes li{ gap: 10px; padding: 10px 0; }
+  .gd-when{ width: 66px; font-size: 10.5px; }
+  .gd-when span{ font-size: 9.5px; }
+  .gd-changes p{ font-size: 14px; }
+  .gd-p{ font-size: 15px; line-height: 1.78; }
+  .gd-ans{ grid-template-columns: 82px minmax(0, 1fr); gap: 12px; padding: 11px 0; }
+  .gd-ans dt{ font-size: 12.5px; }
+  .gd-ans dd{ font-size: 14.5px; }
+  .gd-step-t{ font-size: 15px; }
+  .gd-tip b, .gd-tip p{ font-size: 14px; }
+  .gd-caveat h3{ font-size: 13.5px; }
+  .gd-caveat p{ font-size: 13.5px; }
   .gd-bubble{ max-width: 100%; }
-  .gd-links{ grid-template-columns: 1fr; }
-  .gd-sponsor{ padding: 9px 10px 8px; }
-  .gd-sponsor-btn{ width: 100%; font-size: 12.2px; }
+  .gd-links li, .gd-list li{ border-color: var(--line); }
+  .gd-link-t{ font-size: 14.5px; }
+  .gd-sponsor-btn{ width: 100%; font-size: 13px; }
+  .gd-end{ margin-top: 30px; }
+  .gd-endnote{ font-size: 14px; }
+  .gd-cta{ gap: 10px 16px; }
+  .gd-cta a{ font-size: 12.5px; }
 }
 
 /* ------------------------------------------------- cookie 同意抽屉（零 CLS） */

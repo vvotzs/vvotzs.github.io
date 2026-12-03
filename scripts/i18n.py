@@ -302,6 +302,7 @@ U: dict[str, tuple[str, str]] = {
     "gd_cta_archive": ("已结束的免费 eSIM", "Ended free eSIMs"),
     "gd_cta_home": ("回首页", "Home"),
     "gd_table_hint": ("← 左右滑动看完整表格", "Swipe sideways for all columns →"),
+    "gd_src_label": ("来源与口径：", "Sources: "),
     # 指南汇总页 /guides/ 与 /en/guides/（2026-12-03 新增）：全部常青指南的父级页面
     "gi_crumb": ("实操指南", "Guides"),
     "gi_kicker": ("常青指南 · 2026", "EVERGREEN GUIDES · 2026"),
@@ -318,10 +319,8 @@ U: dict[str, tuple[str, str]] = {
     ),
     "gi_h1": ("实操指南与避坑攻略", "Verified Guides & Playbooks"),
     "gi_lead": (
-        "五篇常青指南，都是照着官方页面一步步核验过的：能领多少、真正的门槛在哪、别人卡在哪一步、"
-        "以及规则变了怎么办。挑一篇你手上正要做的，点进去照做即可。",
-        "Five evergreen playbooks, each walked through against the official pages: what you get, where "
-        "the real limits are, where other people get stuck, and what to do when the rules change.",
+        "挑一篇你手上正要做的，点进去照做即可。",
+        "Pick the one you need and follow along.",
     ),
     "gi_count": ("{n} 篇实操指南 · 逐条核验", "{n} playbooks, each verified line by line"),
     "gi_read": ("阅读全文", "Read the guide"),
@@ -1654,7 +1653,7 @@ GUIDE_FREE_ESIM: dict = {
             "hotspot support is a bonus, and anything valid for a few days is for arrival day only.",
         ),
         "caption": (
-            "按住法从易到难排；「大陆」列按站内判据：允许在线开卡且漫游清单含中国内地。",
+            "按门槛从易到难排；「大陆」列按站内判据：允许在线开卡且漫游清单含中国内地。",
             "Ordered from the easiest claim to the most conditional; the Mainland column follows our "
             "rule: online activation allowed and mainland China in the roaming list.",
         ),
@@ -2114,40 +2113,6 @@ GUIDE_WISE_WISETAG: dict = {
             ],
         },
     ],
-    "caveats": {
-        "key": "checks",
-        "short": ("提醒", "Checks"),
-        "h2": ("三条底线", "Three lines not to cross"),
-        "items": [
-            {
-                "icon": "info",
-                "t": ("截图是 2026-12-03 的，不是永久规则", "Chat wording is not policy"),
-                "b": (
-                    "客服话术会随地区、账户状态和政策调整；真要动手时，以当次对话和官方帮助页为准。",
-                    "Support scripts change with region, account status and policy. When you actually do it, "
-                    "follow that day's chat and the official help page.",
-                ),
-            },
-            {
-                "icon": "warn",
-                "t": ("别为了标签改身份", "Don't reshape your identity for a handle"),
-                "b": (
-                    "姓名必须与证件一致。为了好看编一个拼写，出事的是实名核验、收款和报税。",
-                    "Your name has to match your documents. A nicer spelling breaks verification, incoming "
-                    "payments and tax reporting.",
-                ),
-            },
-            {
-                "icon": "send",
-                "t": ("改完主动通知收款方", "Tell payers yourself"),
-                "b": (
-                    "旧标签不可恢复，别人存着旧链接就找不到你；改完把新标签逐个发过去。",
-                    "The old tag can't be restored, so anyone holding the old link simply won't find you. Send "
-                    "the new one out.",
-                ),
-            },
-        ],
-    },
     "cta": {
         "main": ("看全部银行/汇款优惠", "All banking deals"),
         "deal": ("Wise 邀请详情", "Wise invite details"),
@@ -2740,20 +2705,6 @@ GUIDE_TOPCASHBACK_LYCA_US: dict = {
                         },
                     ],
                 },
-                {
-                    "t": "tip",
-                    "icon": "warn",
-                    "title": ("金额、套餐与活动位都会变", "Amounts, plans and promo slots all move"),
-                    "text": (
-                        "返现比例、套餐价和促销位由 TopCashback 与 Lyca 随时调整：参考文章 2026-10 写的是 "
-                        "$32.32，本页核对时显示 $32，活动也可能直接下架。下单前请以两个官方页面实时显示的"
-                        "套餐、价格与规则为准；也有读者反馈过下单后被退款、返现没追踪上。",
-                        "TopCashback and Lyca change rates, plan prices and promo slots whenever they like: the "
-                        "October 2026 write-up recorded $32.32, it showed $32 when we checked, and a campaign can "
-                        "vanish. Go by the live plan, price and rules on both official pages before ordering; "
-                        "readers have also reported refunded orders and cashback that never tracked.",
-                    ),
-                },
             ],
         },
         {
@@ -2942,15 +2893,13 @@ GUIDE_TOPCASHBACK_LYCA_US: dict = {
                     ],
                 },
                 {
-                    "t": "tip",
-                    "icon": "info",
-                    "title": ("只买首月，别顺手留 6 个月", "One month is usually enough"),
+                    "t": "p",
                     "text": (
-                        "18GB 对一张备用卡不算小，用不上就只付首月。要长期用也行：6 个月 $45 减 $32 返现"
-                        "约 $13，折合每月约 $2.2——前提是你真的用得上那些流量。",
-                        "18GB is a lot for a backup line; if you won't use it, pay the first month and stop. "
-                        "Keeping it isn't crazy either: six months at $45 minus $32 is about $13, roughly $2.20 "
-                        "a month — if you actually use the data.",
+                        "只买首月最省：18GB 对一张备用卡不算小，用不上就只付首月。要长期用也行，6 个月 "
+                        "$45 减 $32 返现约 $13，折合每月约 $2.2——前提是你真的用得上那些流量。",
+                        "One month is usually enough: 18GB is a lot for a backup line, so if you won't use "
+                        "it, pay the first month and stop. Keeping it isn't crazy either — six months at $45 "
+                        "minus $32 is about $13, roughly $2.20 a month — if you actually use the data.",
                     ),
                 },
             ],
@@ -3059,6 +3008,7 @@ GUIDE_TOPCASHBACK_LYCA_US: dict = {
         {
             "key": "next",
             "short": ("接着看", "Next"),
+            "jump": False,
             "h2": ("接着看：英区那条返现线", "Next: the UK cashback route"),
             "lead": (
                 "同一套玩法在英区还有一单，链接与账号都不通用。",
@@ -3106,54 +3056,13 @@ GUIDE_TOPCASHBACK_LYCA_US: dict = {
             ],
         },
     ],
-    "caveats": {
-        "key": "checks",
-        "short": ("提醒", "Notes"),
-        "h2": ("四条提醒", "Four things to know"),
-        "items": [
-            {
-                "icon": "warn",
-                "t": ("时效性很强", "Time-sensitive by nature"),
-                "b": (
-                    "返现比例、套餐价与促销位都会变：2026-10 的 $32.32 到本页核对时已显示 $32，活动也可能"
-                    "直接下架。本站随巡检更新，但动手前请以官方页面实时显示为准。",
-                    "Rates, plan prices and promo slots move: $32.32 in October 2026 was showing as $32 when "
-                    "we checked, and a campaign can disappear. We refresh this page as we check, but go by the "
-                    "live pages before acting.",
-                ),
-            },
-            {
-                "icon": "info",
-                "t": ("返现不保证到账", "Cashback isn't guaranteed"),
-                "b": (
-                    "追踪失败、商家拒付、订单退款都可能发生。把返现当成「可能到手的额外收益」，别为它透支"
-                    "预算。",
-                    "Tracking can fail, the merchant can decline, an order can be refunded. Treat cashback as a "
-                    "possible bonus, not a reason to stretch a budget.",
-                ),
-            },
-            {
-                "icon": "info",
-                "t": ("这是美区的一单", "It's a US order"),
-                "b": (
-                    "TopCashback 美区账号 + Lyca 美区站点，注册与结算按页面要求填美国地址与支付方式；"
-                    "英区账号不适用这个金额。",
-                    "A TopCashback US account on Lyca's US site, with the US address and payment the pages "
-                    "ask for. A UK account doesn't get this amount.",
-                ),
-            },
-            {
-                "icon": "info",
-                "t": ("号码不用会失效", "An idle number expires"),
-                "b": (
-                    "Lyca 的套餐条款写明 SIM 与号码连续 60 天不用就过期。把它当长期保号卡之前，先算清续费"
-                    "成本，或者看站内的保号方案。",
-                    "Lyca's terms say the SIM and number expire after 60 days of non-use. Before treating it "
-                    "as a long-term number, work out the renewal cost.",
-                ),
-            },
-        ],
-    },
+    "endnote": (
+        "返现不保证到手：追踪失败、商家拒付或订单退款都可能发生，把它当成额外收益，别为它透支预算。"
+        "另外这是美区的一单（英区账号不适用这个金额），Lyca 的号码连续 60 天不用也会失效。",
+        "Cashback isn't guaranteed: tracking can fail, the merchant can decline or refund the order, so "
+        "treat it as a bonus rather than a reason to stretch a budget. This is a US order (a UK account "
+        "won't earn this amount), and Lyca's SIM and number expire after 60 days of no use.",
+    ),
     "cta": {
         "main": ("看 eSIM 专题全部在效优惠", "All live eSIM deals"),
         "home": ("回首页", "Home"),
@@ -3274,24 +3183,11 @@ GUIDE_TOPCASHBACK_LEBARA_UK: dict = {
                         },
                     ],
                 },
-                {
-                    "t": "tip",
-                    "icon": "warn",
-                    "title": ("返现已经下调过一轮", "The rates have already been cut once"),
-                    "text": (
-                        "8 月那篇参考文写的是 £12.6 与 £17，现在两家显示 £12 与 £14；Lebara 的 £1.48 也"
-                        "从前 3 个月改成前 4 个月。下单前先看两个商家页与 Uswitch 上的实时数字，别按旧文"
-                        "算账。",
-                        "The August write-up recorded £12.60 and £17; the two routes now show £12 and £14, and "
-                        "Lebara's £1.48 window has moved from three months to four. Read the live figures on "
-                        "both merchant pages and the Uswitch listing before you budget from an old article.",
-                    ),
-                },
             ],
         },
         {
             "key": "prep",
-            "short": ("关拦截", "Stay tracked"),
+            "short": ("操作六步", "Six steps"),
             "h2": ("第一步：关拦截、开无痕、注册英区", "Step one: block nothing, browse clean, join the UK site"),
             "lead": (
                 "英区这单最怕「掉追踪」：单下了，返现没记上。",
@@ -3438,21 +3334,11 @@ GUIDE_TOPCASHBACK_LEBARA_UK: dict = {
                         },
                     ],
                 },
-                {
-                    "t": "tip",
-                    "icon": "warn",
-                    "title": ("同一渠道 18 个月只算一笔", "One per route in 18 months"),
-                    "text": (
-                        "两个商家页都写着：同一会员账户 18 个月内只算一笔。所以「两车」必须走两个不同渠道；"
-                        "在同一渠道重复下第二单不会再有返现。",
-                        "Both merchant pages say one transaction per member account in 18 months. That's why the "
-                        "double run needs two different routes; a second order on the same route pays nothing.",
-                    ),
-                },
             ],
         },
         {
             "key": "esim",
+            "jump": False,
             "short": ("拿 eSIM", "Get the eSIM"),
             "h2": ("第三步：选 iPhone Air 拿 eSIM", "Step three: pick the iPhone Air option for an eSIM"),
             "lead": (
@@ -3515,6 +3401,7 @@ GUIDE_TOPCASHBACK_LEBARA_UK: dict = {
         },
         {
             "key": "activate",
+            "jump": False,
             "short": ("激活", "Activate"),
             "h2": ("第四步：在国内模拟英国本地激活", "Step four: mimic a UK activation from abroad"),
             "lead": (
@@ -3571,11 +3458,13 @@ GUIDE_TOPCASHBACK_LEBARA_UK: dict = {
         },
         {
             "key": "renew",
+            "jump": False,
             "short": ("关续费", "Stop renewal"),
             "h2": ("第五步：进 MyLebara 关掉自动续费", "Step five: stop auto-renewal in MyLebara"),
             "lead": (
-                "£1.48 只在前几个月，之后是 £4.95，不用就一直扣。",
-                "£1.48 lasts a few months, then £4.95 keeps charging until you stop it.",
+                "£1.48 只在前几个月，之后是 £4.95，不用就一直扣；关掉续费不影响这一单的返现。",
+                "£1.48 lasts a few months, then £4.95 keeps charging until you stop it — switching renewal "
+                "off doesn't touch this order's cashback.",
             ),
             "blocks": [
                 {
@@ -3602,22 +3491,11 @@ GUIDE_TOPCASHBACK_LEBARA_UK: dict = {
                         },
                     ],
                 },
-                {
-                    "t": "tip",
-                    "icon": "warn",
-                    "title": ("关续费不影响返现", "Stopping renewal doesn't touch cashback"),
-                    "text": (
-                        "返现看的是「这一单成没成」，和套餐续不续费无关。只想要返现与一张能收码的卡，"
-                        "买完就关。",
-                        "Cashback looks at whether this order went through, not at whether the plan renews. If "
-                        "you only want the cashback and a line that receives texts, switch it off straight "
-                        "away.",
-                    ),
-                },
             ],
         },
         {
             "key": "track",
+            "jump": False,
             "short": ("追踪", "Tracking"),
             "h2": ("第六步：追踪、90 天验证期与申诉", "Step six: tracking, the 90-day check and claims"),
             "lead": (
@@ -3650,17 +3528,6 @@ GUIDE_TOPCASHBACK_LEBARA_UK: dict = {
                             ),
                         },
                     ],
-                },
-                {
-                    "t": "tip",
-                    "icon": "warn",
-                    "title": ("新人 £10 提不出来也算 0", "A £10 bonus you can't withdraw is £0"),
-                    "text": (
-                        "新人奖励要账上攒到 £10 返现才发放，且只能 BACS 到英国银行账户；没有英国卡就等不到"
-                        "这笔钱，算收益时按 0 计。",
-                        "The new-member bonus only lands once £10 of cashback is tracked, and it pays by BACS "
-                        "to a UK bank account. Without one, count it as zero.",
-                    ),
                 },
             ],
         },
@@ -3715,6 +3582,7 @@ GUIDE_TOPCASHBACK_LEBARA_UK: dict = {
         },
         {
             "key": "next",
+            "jump": False,
             "short": ("接着看", "Next"),
             "h2": ("接着看：美区那条线与长期保号", "Next: the US route and keeping the number"),
             "lead": (
@@ -3767,56 +3635,13 @@ GUIDE_TOPCASHBACK_LEBARA_UK: dict = {
             ],
         },
     ],
-    "caveats": {
-        "key": "checks",
-        "short": ("提醒", "Notes"),
-        "h2": ("四条提醒", "Four things to know"),
-        "items": [
-            {
-                "icon": "warn",
-                "t": ("金额已经变过一轮", "The numbers have already moved"),
-                "b": (
-                    "8 月是 £12.6 与 £17，现在 £12 与 £14；Lebara 的 £1.48 从 3 个月改到 4 个月。返现与"
-                    "套餐价随时再动，动手前以官方页面为准。",
-                    "August had £12.60 and £17; now it's £12 and £14, and Lebara's £1.48 window moved from "
-                    "three months to four. Both can move again — go by the live pages.",
-                ),
-            },
-            {
-                "icon": "info",
-                "t": ("返现要等 90 天验证", "Cashback waits out a 90-day check"),
-                "b": (
-                    "两家渠道的条款都写明 90 天验证期。pending 只是记上了，商家确认后才 payable；被拒也"
-                    "有可能，尤其是同一运营商已有账户的单。",
-                    "Both routes state a 90-day validation period. Pending only means it was recorded; the "
-                    "merchant confirms before it's payable, and rejections happen, especially where the carrier "
-                    "already has an account.",
-                ),
-            },
-            {
-                "icon": "info",
-                "t": ("两个邮箱、两笔独立单", "Two emails, two separate orders"),
-                "b": (
-                    "两单共用邮箱会被当成同一个客户，新客价与返现一起丢；两单也分别追踪，一单失败不影响"
-                    "另一单。",
-                    "Sharing an email makes the second order look like an existing customer, losing both the "
-                    "price and the cashback; each order tracks on its own, so one failure doesn't sink the "
-                    "other.",
-                ),
-            },
-            {
-                "icon": "info",
-                "t": ("激活是灰区，别押重要号码", "Activation is a grey area"),
-                "b": (
-                    "Lebara 官方要求英国境内激活，境内实测有人成功、也有人卡住；失败就申请退款或找人代激活。"
-                    "把这张卡当收码备用号，别当主号。",
-                    "Lebara officially wants activation in the UK; some tests from abroad work and some stall. "
-                    "If it stalls, refund it or have someone activate it, and keep the line for verification "
-                    "texts rather than as a main number.",
-                ),
-            },
-        ],
-    },
+    "endnote": (
+        "返现不保证到手：90 天验证期内可能被拒，同一运营商已有账户的单尤其容易；这张卡只当收码备用号，"
+        "激活失败就退款，别把重要号码押上去。",
+        "Cashback isn't guaranteed: it can be declined inside the 90-day check, especially where the carrier "
+        "already holds an account. Keep this line for verification texts, refund it if activation fails, "
+        "and don't move an important number onto it.",
+    ),
     "cta": {
         "main": ("看 eSIM 专题全部在效优惠", "All live eSIM deals"),
         "deal": ("Lebara 保号详情", "Lebara number-keeping details"),
