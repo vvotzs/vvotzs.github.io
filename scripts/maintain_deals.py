@@ -44,6 +44,7 @@ from common import (  # noqa: E402
     parse_date,
     sitemap_shards,
     today_local,
+    value_num_live,
     write_sitemap,
 )
 
@@ -92,25 +93,24 @@ def dedupe(deals: list[dict]) -> tuple[list[dict], list[str]]:
 
     for deal in deals:
         region = region_signature(deal)
-        title_key = f"{norm_title(deal.get('title', ''))}@@{region}"
-        url_key = "|".join(
-            [
-                (deal.get("url") or "").rstrip("/").lower(),
-                deal.get("category", ""),
-                deal.get("value", ""),
-                region,
-            ]
-        )
+        # 两把键都只在有实际内容时才参与判重：标题归一化后为空、或官方链接为空的条目，
+        # 原来会拼出「@@」「|ai|$10|」这种空键，同分类同价值同区域的无链接条目就被误判成重复
+        # （url_key 带分隔符，永远不是空串）。
+        norm = norm_title(deal.get("title", ""))
+        title_key = f"{norm}@@{region}" if norm else ""
+        url = (deal.get("url") or "").rstrip("/").lower()
+        url_key = "|".join([url, deal.get("category", ""), deal.get("value", ""), region]) if url else ""
         existing_idx = None
-        if title_key in seen_title:
+        if title_key and title_key in seen_title:
             existing_idx = seen_title[title_key]
-        elif url_key.strip("|") and url_key in seen_url:
+        elif url_key and url_key in seen_url:
             existing_idx = seen_url[url_key]
 
         if existing_idx is None:
             idx = len(kept)
             kept.append(deal)
-            seen_title[title_key] = idx
+            if title_key:
+                seen_title[title_key] = idx
             if url_key:
                 seen_url[url_key] = idx
             continue
@@ -119,7 +119,8 @@ def dedupe(deals: list[dict]) -> tuple[list[dict], list[str]]:
         if completeness(deal) > completeness(old):
             dropped.append(f"{old['id']}（重复，保留更完整的 {deal['id']}）")
             kept[existing_idx] = deal
-            seen_title[title_key] = existing_idx
+            if title_key:
+                seen_title[title_key] = existing_idx
             if url_key:
                 seen_url[url_key] = existing_idx
         else:
@@ -289,8 +290,8 @@ def main() -> int:
         # 去重键每轮重算：手工追加的条目不用记着填，改了品牌 / 分类 / 区域也会自动跟上
         deal["dedup_key"] = dedup_key(deal)
         deal.setdefault("last_verified", "待核实")
-        if deal["status"] == "expired":
-            deal["value_num"] = 0
+        # 过期条目的 value_num 不再改写成 0（原值保留）：排序 / 排名 / gold 样式
+        # 统一走 common.value_num_live()，按 status 把已结束条目当 0 处理。
 
     active = [d for d in deals if d["status"] == "active"]
     expiring = [d for d in deals if d["status"] == "expiring_soon"]
@@ -305,7 +306,7 @@ def main() -> int:
     deals.sort(
         key=lambda d: (
             {"active": 0, "expiring_soon": 1, "expired": 2}[d["status"]],
-            -(d.get("value_num") or 0),
+            -value_num_live(d),
             d.get("end") or "9999-12-31",
         )
     )

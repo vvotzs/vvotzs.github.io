@@ -133,7 +133,10 @@ def _sitemap_groups(deals: list[dict], today_iso: str) -> list[list[dict]]:
             {"loc": en, "alts": alts, "lastmod": lastmod, "freq": freq, "prio": prio_en},
         ])
 
-    add_pair(SITE_URL, SITE_URL + "en/", today_iso, "daily", "1.0", "1.0")
+    # 首页：lastmod 取全站条目里最近一次核验 / 收录的日期（不再每次构建都写「今天」——
+    # 每日重建时 Google 会因为 lastmod 天天变却没有实质改动而不再信任它）
+    home_last = max((lastmod_of(d, today_iso) for d in deals), default=today_iso)
+    add_pair(SITE_URL, SITE_URL + "en/", home_last, "daily", "1.0", "1.0")
 
     # 分类目录页：每个分类中英各一份，lastmod 取该分类里最新一次核验 / 收录的日期
     for slug in CAT_META:
@@ -151,30 +154,45 @@ def _sitemap_groups(deals: list[dict], today_iso: str) -> list[list[dict]]:
     )
     add_pair(archive_url("zh"), archive_url("en"), archive_last, "weekly", "0.5", "0.4")
 
-    # 指南汇总页（/guides/ 与 /en/guides/）：全部指南的父级页面，hreflang 用 zh-Hans
-    # （与指南页自身的声明一致），weekly + 0.9/0.8 让它比单篇指南更容易被抓到。
+    # 常青指南页与指南汇总页：lastmod 与页面 JSON-LD 的 dateModified 同一口径
+    # （max(published, verified)，见 guide_dates()），汇总页取各篇里最晚的一天。
+    # hreflang 统一用 zh-CN（2026-12-03 起与全站其他页面一致，原先是 zh-Hans）。
+    import i18n  # 延迟导入：i18n 不依赖本模块，但体量大
+
+    GUIDES = {
+        v["slug"]: v for k, v in vars(i18n).items()
+        if k.startswith("GUIDE_") and isinstance(v, dict) and "slug" in v
+    }
+    LEGAL_UPDATED = i18n.LEGAL_UPDATED
+
+    deals_by_id = {str(d.get("id") or ""): d for d in deals}
+    guide_mods = {
+        slug: guide_dates(GUIDES[slug], deals_by_id, today_iso)[2]
+        for slug in GUIDE_SLUGS
+        if slug in GUIDES
+    }
+    hub_last = max(guide_mods.values(), default=today_iso)
     gi_zh, gi_en = guides_index_url("zh"), guides_index_url("en")
-    gi_alts = [("zh-Hans", gi_zh), ("en", gi_en), ("x-default", gi_zh)]
+    gi_alts = [("zh-CN", gi_zh), ("en", gi_en), ("x-default", gi_zh)]
     groups.append([
-        {"loc": gi_zh, "alts": gi_alts, "lastmod": today_iso, "freq": "weekly", "prio": "0.9"},
-        {"loc": gi_en, "alts": gi_alts, "lastmod": today_iso, "freq": "weekly", "prio": "0.8"},
+        {"loc": gi_zh, "alts": gi_alts, "lastmod": hub_last, "freq": "weekly", "prio": "0.9"},
+        {"loc": gi_en, "alts": gi_alts, "lastmod": hub_last, "freq": "weekly", "prio": "0.8"},
     ])
 
-    # 常青指南页（/guides/<slug>/）：中英两版同片，hreflang 用 zh-Hans
-    # （与页面 <head> 的声明一致；其余页面仍沿用全站的 zh-CN）。
     for slug in GUIDE_SLUGS:
         zh_url, en_url = guide_url(slug, "zh"), guide_url(slug, "en")
-        alts = [("zh-Hans", zh_url), ("en", en_url), ("x-default", zh_url)]
+        alts = [("zh-CN", zh_url), ("en", en_url), ("x-default", zh_url)]
+        g_last = guide_mods.get(slug, today_iso)
         groups.append([
-            {"loc": zh_url, "alts": alts, "lastmod": today_iso, "freq": "monthly", "prio": "0.8"},
-            {"loc": en_url, "alts": alts, "lastmod": today_iso, "freq": "monthly", "prio": "0.7"},
+            {"loc": zh_url, "alts": alts, "lastmod": g_last, "freq": "monthly", "prio": "0.8"},
+            {"loc": en_url, "alts": alts, "lastmod": g_last, "freq": "monthly", "prio": "0.7"},
         ])
 
-    # 合规页：about / privacy / disclosure 中英各一份，lastmod 用相同的更新日
+    # 合规页：about / privacy / disclosure 中英各一份，lastmod 用 LEGAL_UPDATED（与页面 dateModified 一致）
     for slug in LEGAL_SLUGS:
         add_pair(
             SITE_URL + slug + "/", SITE_URL + "en/" + slug + "/",
-            today_iso, "monthly", "0.4", "0.3",
+            LEGAL_UPDATED, "monthly", "0.4", "0.3",
         )
 
     for deal in deals:
@@ -345,6 +363,33 @@ def lastmod_of(deal: dict, fallback: str = "") -> str:
     return fallback or today_local().isoformat()
 
 
+def guide_dates(guide: dict, deals_by_id: dict, today_iso: str) -> tuple[str, str, str]:
+    """常青指南的 (published, verified, modified)，页面 JSON-LD 与 sitemap 共用同一口径。
+
+    - 文章式（layout == "prose"）：verified 取指南自己写的核验日；
+    - 榜单式：verified 取页面引用的全部条目里最新的 last_verified；
+    - published 由指南自己给；modified = max(published, verified)，不会出现「改动早于发布」。
+    """
+    if guide.get("layout") == "prose":
+        verified = str(guide.get("verified") or today_iso)
+        published = str(guide.get("published") or verified)
+    else:
+        ids: list[str] = []
+        for sec in guide.get("sections", []):
+            if sec.get("key") == "changes":
+                ids += [str(c.get("id")) for c in sec.get("changes", [])]
+            else:
+                ids += [str(it.get("id")) for it in sec.get("items", [])]
+        dates = [
+            str((deals_by_id.get(i) or {}).get("last_verified") or "")[:10]
+            for i in dict.fromkeys(ids)
+        ]
+        dates = [d for d in dates if parse_date(d)]
+        verified = max(dates) if dates else today_iso
+        published = str(guide.get("published") or "2026-12-03")
+    return published, verified, max(published, verified)
+
+
 def ensure_added_at(deals: list[dict], when: datetime | None = None) -> bool:
     """补齐入库相关字段（added_at / added），返回是否改动。
 
@@ -391,6 +436,18 @@ def value_expected(deal: dict) -> float:
     value = deal.get("value_expected")
     if isinstance(value, (int, float)):
         return float(value)
+    return value_num_live(deal)
+
+
+def value_num_live(deal: dict) -> float:
+    """排序 / 排名 / 金色价值样式用的 value_num：已结束条目按 0 计。
+
+    2026-12-03 起 maintain_deals.py 不再把过期条目的 value_num 改写成 0（原值留在数据里，
+    截止日延期、条目恢复进行中时价值、gold 样式与排名都能自动回来）；
+    「过期就不参与价值排序」这件事改由这里按 status 判断，页面输出与以前一致。
+    """
+    if deal.get("status") == "expired":
+        return 0.0
     return float(deal.get("value_num") or 0)
 
 
@@ -530,8 +587,22 @@ def offer_slug(deal: dict, brand: str | None = None) -> str:
     compact = brand.replace("-", "")
     tokens = _tokens(deal.get("id"))
     drop = set(_tokens(brand)) | MARKET_TOKENS | SOURCE_PREFIXES | OFFER_STOP
-    while tokens and (tokens[0] in drop or tokens[0] in compact):
-        tokens.pop(0)
+
+    # 品牌被 id 拆成几段（brand=eyesmobile，id=eyes-mobile-…）或只写了品牌前半（tencent / tencentcloud）
+    # 时，只去掉「连起来仍是品牌前缀」的那一串开头 token；原来用子串判断（tokens[0] in compact），
+    # 会把 eyes-mobile-l-special 里的「l」也当成品牌吃掉（eyesmobile 里含字母 l）。
+    acc = ""
+    while tokens:
+        tok = tokens[0]
+        if tok in drop:
+            tokens.pop(0)
+            acc = ""
+            continue
+        if compact.startswith(acc + tok):
+            acc += tok
+            tokens.pop(0)
+            continue
+        break
     slug = "-".join(tokens)
     return slug or "-".join(_tokens(deal.get("id"))) or "offer"
 

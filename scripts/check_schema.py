@@ -4,7 +4,11 @@
 构建产物里每一段 `<script type="application/ld+json">` 都必须是合法 JSON，
 而且关键类型的字段要齐：
 
-  · 详情页（`d/<id>/`、`en/d/<id>/`）：必须有 Offer（name / description / url / availability），
+  · 详情页（`d/<id>/`、`en/d/<id>/`）：必须有 WebPage + BreadcrumbList；免费 / 试用 / 邀请类条目
+    必须有 Product + Offer（name / description / url / availability / price / priceCurrency / validFrom，
+    价格为 0）；付费条目（需要充值 / 需要交易量）只有数据里给了真实售价才输出 Offer，不许再写 price 0
+    （2026-12-03 审计 S-H1 起不再要求一律 price=0）。Offer 的价格必须是非负数、币种是 ISO 4217
+    三位大写字母，validFrom / priceValidUntil 是 ISO-8601 且 validFrom 不晚于 priceValidUntil；
     有参与步骤的页面还必须有 HowTo（name / description / step[] 每步为 HowToStep + text）；
   · 分类目录页（`category/<slug>/`、`en/category/<slug>/`）：CollectionPage + ItemList；
   · 常青指南页（`guides/<slug>/`、`en/guides/<slug>/`）：Article + BreadcrumbList；
@@ -84,16 +88,55 @@ def _region_errors(node: dict) -> list[str]:
     return errs
 
 
+_CURRENCY = re.compile(r"^[A-Z]{3}$")
+
+
+def _price_errors(node: dict, label: str) -> list[str]:
+    """price 必须是非负数字（不能是字符串 / 布尔），priceCurrency 必须是 ISO 4217 三位大写。"""
+    errs: list[str] = []
+    if "price" not in node:
+        errs.append(f"{label} 缺字段 price")
+    else:
+        price = node["price"]
+        if isinstance(price, bool) or not isinstance(price, (int, float)):
+            errs.append(f"{label} 的 price 不是数字：{price!r}")
+        elif price < 0 or price != price:
+            errs.append(f"{label} 的 price 不合法：{price!r}")
+    cur = node.get("priceCurrency")
+    if not cur:
+        errs.append(f"{label} 缺字段 priceCurrency")
+    elif not isinstance(cur, str) or not _CURRENCY.match(cur):
+        errs.append(f"{label} 的 priceCurrency 不是 ISO 4217 代码：{cur!r}")
+    return errs
+
+
 def _offer_errors(node: dict) -> list[str]:
     errs: list[str] = []
     for key in ("name", "description", "url", "availability"):
         if not str(node.get(key) or "").strip():
             errs.append(f"Offer 缺字段 {key}")
+    errs += _price_errors(node, "Offer")
+    spec = node.get("priceSpecification")
+    if spec is not None:
+        if not isinstance(spec, dict):
+            errs.append("Offer 的 priceSpecification 不是对象")
+        else:
+            errs += _price_errors(spec, "priceSpecification")
     valid_from = str(node.get("validFrom") or "").strip()
     if not valid_from:
         errs.append("Offer 缺字段 validFrom")
     elif not _ISO_DT.match(valid_from):
         errs.append(f"Offer 的 validFrom 不是 ISO-8601：{valid_from!r}")
+    until = str(node.get("priceValidUntil") or "").strip()
+    if until and not _ISO_DT.match(until):
+        errs.append(f"Offer 的 priceValidUntil 不是 ISO-8601：{until!r}")
+    # 两个时间都带同一个 +08:00 偏移，按字符串比较就是按时间先后比较
+    if until and valid_from and _ISO_DT.match(until) and _ISO_DT.match(valid_from):
+        if valid_from[:10] > until[:10]:
+            errs.append(f"Offer 的 validFrom（{valid_from[:10]}）晚于 priceValidUntil（{until[:10]}）")
+    area = node.get("areaServed")
+    if isinstance(area, str) and len(area) > 50:
+        errs.append(f"Offer 的 areaServed 不是简明区服（{len(area)} 字）：{area[:30]!r}…")
     errs += _region_errors(node)
     return errs
 
@@ -227,9 +270,18 @@ def _walk_type(node: object, wanted: str) -> list[dict]:
     return out
 
 
-def check_jsonld(root: Path = ROOT, expected_howto: dict[str, bool] | None = None) -> list[str]:
-    """扫全部生成的 HTML，返回错误列表（空列表 = 全部通过）。"""
+def check_jsonld(
+    root: Path = ROOT,
+    expected_howto: dict[str, bool] | None = None,
+    expected_offer: dict[str, str] | None = None,
+) -> list[str]:
+    """扫全部生成的 HTML，返回错误列表（空列表 = 全部通过）。
+
+    expected_offer：详情页 → "free"（必须有 Product + price 0 的 Offer）或 "paid"
+    （付费条目：可以没有 Offer；有的话价格不能是 0）。不给时只校验已有 Offer 的字段。
+    """
     expected = expected_howto or {}
+    offer_kind = expected_offer or {}
     errors: list[str] = []
 
     pages: list[Path] = []
@@ -266,6 +318,9 @@ def check_jsonld(root: Path = ROOT, expected_howto: dict[str, bool] | None = Non
     for page in pages:
         rel = page.relative_to(root).as_posix()
         text = page.read_text(encoding="utf-8")
+        # data/redirects.json 生成的旧地址跳转占位页（noindex + meta refresh）没有结构化数据
+        if rel.startswith(("d/", "en/d/")) and 'http-equiv="refresh"' in text and "noindex" in text:
+            continue
         blocks = ld_blocks(text)
         if not blocks:
             errors.append(f"{rel}：没有任何 application/ld+json")
@@ -287,16 +342,33 @@ def check_jsonld(root: Path = ROOT, expected_howto: dict[str, bool] | None = Non
             types |= _types(node)
 
         if rel.startswith(("d/", "en/d/")):
+            kind = offer_kind.get(rel, "")
             offers = [n for node in objects for n in _walk_type(node, "Offer")]
-            if not offers:
-                errors.append(f"{rel}：缺 Offer 结构化数据")
+            products = [n for node in objects for n in _walk_type(node, "Product")]
+            if kind == "free":
+                if not offers:
+                    errors.append(f"{rel}：缺 Offer 结构化数据")
+                if not products:
+                    errors.append(f"{rel}：缺 Product 结构化数据")
+            if kind == "paid":
+                for offer in offers:
+                    if offer.get("price") == 0:
+                        errors.append(f"{rel}：付费条目的 Offer 写了 price 0（没有真实售价就不输出 Offer）")
+            if offers and not products:
+                errors.append(f"{rel}：Offer 没有挂在 Product 下")
+            if products and not offers:
+                errors.append(f"{rel}：Product 没有 Offer")
             for offer in offers:
                 errors += [f"{rel}：{msg}" for msg in _offer_errors(offer)]
-            products = [n for node in objects for n in _walk_type(node, "Product")]
-            if not products:
-                errors.append(f"{rel}：缺 Product 结构化数据")
             for product in products:
                 errors += [f"{rel}：{msg}" for msg in _product_errors(product)]
+            for page_node in [n for node in objects for n in _walk_type(node, "WebPage")]:
+                ref = (page_node.get("mainEntity") or {}).get("@id", "") if isinstance(
+                    page_node.get("mainEntity"), dict) else ""
+                if ref.endswith("#product") and not products:
+                    errors.append(f"{rel}：WebPage.mainEntity 指向不存在的 Product")
+            if "WebPage" not in types:
+                errors.append(f"{rel}：缺 WebPage")
             howtos = [n for node in objects for n in _walk_type(node, "HowTo")]
             if expected.get(rel) and not howtos:
                 errors.append(f"{rel}：有参与步骤但没有 HowTo 结构化数据")
@@ -366,12 +438,26 @@ def expected_howto(deals: list[dict], en_map: dict) -> dict[str, bool]:
     return out
 
 
+# 需要花钱的两类门槛（与 build_site.PAID_COSTS 一致）
+PAID_COSTS = ("需要充值", "需要交易量")
+
+
+def expected_offer(deals: list[dict]) -> dict[str, str]:
+    """每个详情页应有的报价形态：免费 / 试用 / 邀请类 → "free"，需要充值 / 交易量 → "paid"。"""
+    out: dict[str, str] = {}
+    for deal in deals:
+        kind = "paid" if str(deal.get("cost") or "") in PAID_COSTS else "free"
+        out[f"d/{deal['id']}/index.html"] = kind
+        out[f"en/d/{deal['id']}/index.html"] = kind
+    return out
+
+
 def main() -> None:
     list_mode = "--list" in sys.argv
     deals = json.loads((ROOT / "data" / "deals.json").read_text(encoding="utf-8"))
     en_map = json.loads((ROOT / "data" / "deals_en.json").read_text(encoding="utf-8")) \
         if (ROOT / "data" / "deals_en.json").exists() else {}
-    errors = check_jsonld(ROOT, expected_howto(deals, en_map))
+    errors = check_jsonld(ROOT, expected_howto(deals, en_map), expected_offer(deals))
     if list_mode:
         for page in sorted(ROOT.glob("d/*/index.html"))[:1] + sorted(ROOT.glob("category/*/index.html"))[:1]:
             text = page.read_text(encoding="utf-8")
@@ -391,7 +477,7 @@ def main() -> None:
     cats = len(list(ROOT.glob("category/*/index.html"))) + len(list(ROOT.glob("en/category/*/index.html")))
     guides = len(list(ROOT.glob("guides/*/index.html"))) + len(list(ROOT.glob("en/guides/*/index.html")))
     print(
-        f"JSON-LD 全部合法：{total} 个详情页（Offer + HowTo）、{cats} 个分类目录页、"
+        f"JSON-LD 全部合法：{total} 个详情页（WebPage + Breadcrumb，免费类 Offer + HowTo）、{cats} 个分类目录页、"
         f"{guides} 个常青指南页（Article + Breadcrumb）、2 个指南汇总页（CollectionPage + ItemList）、"
         f"2 个归档列表页、2 个首页"
     )

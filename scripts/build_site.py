@@ -40,6 +40,8 @@ if str(ROOT / "scripts") not in sys.path:
     sys.path.insert(0, str(ROOT / "scripts"))
 
 from common import (  # noqa: E402
+    guide_dates,
+    value_num_live,
     ARCHIVE_DIR,
     ARCHIVE_DIR_EN,
     CAT_META,
@@ -106,7 +108,7 @@ from i18n import (  # noqa: E402
     short_date_en,
     upair,
 )
-from check_schema import check_jsonld, expected_howto  # noqa: E402
+from check_schema import PAID_COSTS, check_jsonld, expected_howto, expected_offer  # noqa: E402
 from eligibility import eligibility_entries, geo_ld, unknown_platforms  # noqa: E402
 
 # 英文版页面：/en/index.html（纯英文 DOM），中文首页 /index.html（纯中文 DOM）。
@@ -1180,6 +1182,21 @@ def tt(zh: str, en: str) -> str:
     return f'title="{e(en if CUR_LANG == "en" else zh)}"'
 
 
+def end_day(deal: dict, today=None) -> tuple[str, str]:
+    """截止日的短写法 (中文, English)：「7月6日」/「Jul 6」。
+
+    截止年份与今年不同时带上年份（「2028年7月6日」/「Jul 6, 2028」），
+    否则 2028 年才截止或 2025 年就已结束的活动看上去像今年（审计 B-L1）。
+    """
+    end = parse_date(deal.get("end", ""))
+    if not end:
+        return "", ""
+    zh, en = short_date(deal["end"]), short_date_en(end)
+    if today is not None and end.year != today.year:
+        zh, en = f"{end.year}年{zh}", f"{en}, {end.year}"
+    return zh, en
+
+
 def deadline_html(deal: dict, today) -> str:
     # 行内那枚 3D 沙漏只在卡片展开后才出现（CSS `.card.open .dl-hg`）：
     # 收起态的行高与行宽保持原样，首屏零增高，也不会把「剩余天数」挤到换行。
@@ -1188,7 +1205,8 @@ def deadline_html(deal: dict, today) -> str:
     if not end:
         return f'<span class="deadline">{hg}{ui("ongoing")}</span>'
     if end < today:
-        return f'<span class="deadline">{hg}{bi(short_date(deal["end"]) + " 结束", "Ended " + short_date_en(end))}</span>'
+        dz, de = end_day(deal, today)
+        return f'<span class="deadline">{hg}{bi(dz + " 结束", "Ended " + de)}</span>'
     # left 是「今天之后还剩几个自然日」：0 = 今天截止、1 = 明天截止。
     # 原来写成 left <= 1 会把「明天截止」也说成今天，用户会当成最后一天。
     left = (end - today).days
@@ -1199,9 +1217,10 @@ def deadline_html(deal: dict, today) -> str:
     if left <= 30:
         return (
             f'<span class="deadline hot">{hg}'
-            f'{bi(f"剩 {left} 天 · {short_date(deal["end"])}", f"{left} days left · {short_date_en(end)}")}</span>'
+            f'{bi(f"剩 {left} 天 · {end_day(deal, today)[0]}", f"{left} days left · {end_day(deal, today)[1]}")}</span>'
         )
-    return f'<span class="deadline">{hg}{bi(short_date(deal["end"]) + " 截止", "Ends " + short_date_en(end))}</span>'
+    dz, de = end_day(deal, today)
+    return f'<span class="deadline">{hg}{bi(dz + " 截止", "Ends " + de)}</span>'
 
 
 def added_day(deal: dict, today) -> str:
@@ -1246,7 +1265,7 @@ def short_deadline(deal: dict, today) -> tuple[str, str]:
         return U["ends_tomorrow"]
     if left <= 30:
         return (f"剩 {left} 天", f"{left}d left")
-    return (short_date(deal["end"]), short_date_en(end))
+    return end_day(deal, today)
 
 
 # ---------------------------------------------------------------- 价值展示
@@ -1493,7 +1512,7 @@ def strip_region_bracket(value: str) -> str:
 def is_high_cap(deal: dict) -> bool:
     """上限远高于可预期到手金额：抽奖 / 随机 / 阶梯类。"""
     exp = deal.get("value_expected")
-    vn = float(deal.get("value_num") or 0)
+    vn = value_num_live(deal)
     return isinstance(exp, (int, float)) and vn > 0 and float(exp) < vn * 0.9
 
 
@@ -1864,7 +1883,7 @@ def card(deal: dict, en: dict, today) -> str:
     if not steps:
         steps = f"<li>{e(U['see_official'][1] if CUR_LANG == 'en' else U['see_official'][0])}</li>"
 
-    value_cls = "value gold" if (deal.get("value_num") or 0) >= 100 else "value"
+    value_cls = "value gold" if value_num_live(deal) >= 100 else "value"
     v_zh, v_en = value_pair(deal, en)
 
     region_text_zh = strip_region_bracket(deal["regions"])
@@ -2030,7 +2049,7 @@ def jump_card(deal: dict, en: dict, today, rank: int | None = None) -> str:
     sd_zh, sd_en = short_deadline(deal, today)
     meta_zh = sd_zh + (f" · {rtag_zh}" if rtag_zh else "")
     meta_en = sd_en + (f" · {rtag_en}" if rtag_en else "")
-    value_cls = "value gold" if (deal.get("value_num") or 0) >= 100 else "value"
+    value_cls = "value gold" if value_num_live(deal) >= 100 else "value"
     v_zh, v_en = value_pair(deal, en)
     tag_zh, tag_en = CAT_TAG.get(deal.get("category") or "", ("", ""))
     cat_tag_html = f'<span class="jump-cat">{bi(e(tag_zh), e(tag_en))}</span>' if tag_zh else ""
@@ -2242,7 +2261,7 @@ def dp_deadline(deal: dict, today) -> str:
     end = parse_date(deal.get("end", ""))
     if not end:
         return ui("ongoing")
-    day = bi(short_date(deal["end"]), short_date_en(end))
+    day = bi(*end_day(deal, today))
     left = (end - today).days
     if left < 0:
         return ui("dp_deadline_ended", d=day)
@@ -2268,6 +2287,30 @@ def dp_status(deal: dict) -> tuple[str, str]:
     if state == "expiring_soon":
         return ui("dp_status_soon"), "is-soon"
     return ui("dp_status_active"), "is-live"
+
+
+# 需要花钱的两类门槛（PAID_COSTS，定义在 check_schema）：没有可靠数值价格时不输出
+# Product/Offer（不再一律写 price 0）
+_CURRENCY_RE = re.compile(r"^[A-Z]{3}$")
+
+
+def offer_price(deal: dict) -> tuple[float | int, str] | None:
+    """条目数据里显式给出的售价：`price`（数字或数字字符串）+ `price_currency`（ISO 4217）。
+
+    deals.json 目前没有任何条目带这两个字段（value 是「到手价值」不是售价，不能拿来当 price），
+    所以现阶段付费条目都会走「不输出 Offer」；以后给条目补上真实售价即可自动输出。
+    """
+    raw = deal.get("price")
+    cur = str(deal.get("price_currency") or "").strip().upper()
+    if raw is None or raw == "" or not _CURRENCY_RE.match(cur):
+        return None
+    try:
+        num = float(str(raw).replace(",", "").strip())
+    except ValueError:
+        return None
+    if num < 0 or math.isnan(num) or math.isinf(num):
+        return None
+    return (int(num) if num.is_integer() else round(num, 2)), cur
 
 
 def render_deal_page(deal: dict, en: dict, lang: str, today, en_map: dict, related: list[dict],
@@ -2446,7 +2489,8 @@ def render_deal_page(deal: dict, en: dict, lang: str, today, en_map: dict, relat
     switch_aria = ui("dp_switch_aria_zh") if is_en else ui("dp_switch_aria")
     canon = deal_url(deal_id, lang)
     site_name = "Deal Hunter" if is_en else "羊毛情报局"
-    seo_title = f"{title_text} · {site_name}"
+    page_title = _SHORT_TITLES.get((lang, deal_id)) or short_title(title_text, is_en)
+    seo_title = f"{page_title} · {site_name}"
 
     desc = seo_description(highlight, content, conditions, strip_region_bracket(regions))
     if not desc:
@@ -2497,65 +2541,79 @@ def render_deal_page(deal: dict, en: dict, lang: str, today, en_map: dict, relat
     # ---- Product + Offer（2026-12-01 SEO 一期，Zov 拍板；2026-12-02 复核保留）
     # 旧写法把 Offer 直接挂在 WebPage.mainEntity 下，而且 1,302 条全部缺 price /
     # priceCurrency、用了 Offer 没有的 validThrough —— Google 一律判「缺少必填字段」。
-    # 现在：Offer 收进 Product.offers，price/priceCurrency 必填项补齐，
-    # 截止日改 priceValidUntil；免费与需充值两类靠 priceSpecification 区分门槛。
-    # （2026-12-02 Gemini 第二版建议「有门槛的条目别挂 Offer」，与 check_schema 的必填口径
-    #  冲突、也会丢掉 Google 要的报价字段，Zov 决定保留现写法。）
+    # 现在：Offer 收进 Product.offers，截止日改 priceValidUntil；门槛靠 priceSpecification 区分。
+    # 2026-12-03 审计 S-H1：付费条目（需要充值 / 需要交易量）以前一律写 price 0，和页面上的
+    # 可见价格对不上。现在只有数据里给了可解析的价格（price + price_currency）才输出真实价格；
+    # 付费条目没有可靠数值价格时整段 Product/Offer 不输出（WebPage 不再挂 mainEntity），
+    # 免费 / 试用 / 邀请类条目仍是 price 0（用户确实不花钱，门槛写在 priceSpecification）。
     cost_raw = str(deal.get("cost") or "")
     free_offer = cost_raw in ("真正免费", "免费试用")
+    paid_offer = cost_raw in PAID_COSTS
     brand_txt = brand_name(deal, en, is_en) or site_name
-    offer = {
-        "@type": "Offer",
-        "@id": canon + "#offer",
-        "name": title_text,
-        "description": highlight or content or title_text,
-        "url": copy_url(official) or canon,
-        "price": 0,
-        "priceCurrency": "USD",
-        "availability": "https://schema.org/Discontinued" if expired else "https://schema.org/InStock",
-        "itemCondition": "https://schema.org/NewCondition",
-        "areaServed": strip_region_bracket(regions) or regions,
-        "seller": {"@type": "Organization", "name": brand_txt},
-    }
-    if not free_offer:
-        # 赠送 / 返现本身 0 元，但要先充值 / 走交易量 / 被邀请——门槛写在 priceSpecification，
-        # 不把门槛伪装成售价，也不让 Google 看到一条没有价格的 Offer。
-        offer["priceSpecification"] = {
-            "@type": "PriceSpecification",
-            "price": 0,
-            "priceCurrency": "USD",
-            "description": (COST_EN.get(cost_raw, cost_raw) if is_en else cost_raw),
+    real_price = offer_price(deal)
+    if paid_offer and real_price is None:
+        ld[0].pop("mainEntity", None)
+    else:
+        price, currency = real_price if real_price else (0, "USD")
+        tag_m = re.match(r"^\s*[\[【]([^\]】]+)[\]】]", regions or "")
+        region_tag = (tag_m.group(1).strip() if tag_m else "") or rtag
+        offer = {
+            "@type": "Offer",
+            "@id": canon + "#offer",
+            "name": title_text,
+            "description": highlight or content or title_text,
+            "url": copy_url(official) or canon,
+            "price": price,
+            "priceCurrency": currency,
+            "availability": "https://schema.org/Discontinued" if expired else "https://schema.org/InStock",
+            "itemCondition": "https://schema.org/NewCondition",
         }
-    eligible_region, ineligible_region = geo_ld(deal)
-    if eligible_region:
-        offer["eligibleRegion"] = eligible_region
-    if ineligible_region:
-        offer["ineligibleRegion"] = ineligible_region
-    if deal.get("end"):
-        offer["priceValidUntil"] = str(deal["end"]) + "T23:59:59+08:00"
-    # validFrom：Google Merchant listings 的必填项。取条目自己的明确开始日（start）与
-    # 入库日（added）里更早的那天；两者都没解析出合法日期时才退回今天，避免写出非 ISO 串。
-    valid_from = ""
-    for raw in (deal.get("start"), added_day(deal, today)):
-        text = str(raw or "").strip()[:10]
-        if text and parse_date(text):
-            if not valid_from or text < valid_from:
-                valid_from = text
-    if not valid_from:
-        valid_from = today.isoformat()
-    offer["validFrom"] = valid_from + "T00:00:00+08:00"
-    ld.append({
-        "@context": "https://schema.org",
-        "@type": "Product",
-        "@id": canon + "#product",
-        "name": title_text,
-        "description": highlight or content or title_text,
-        "url": canon,
-        "image": [og_image],
-        "brand": {"@type": "Brand", "name": brand_txt},
-        "category": CAT_LD.get(cat, CAT_LD["software"]),
-        "offers": [offer],
-    })
+        # areaServed 只写简明区服标签（regions 开头的 [美区] / [US]），
+        # 不再把整段参与条件塞进去（审计 S-L4）；具体国家代号另走 eligibleRegion
+        if region_tag:
+            offer["areaServed"] = region_tag
+        offer["seller"] = {"@type": "Organization", "name": brand_txt}
+        if not free_offer and not real_price:
+            # 赠送 / 返现本身 0 元，但要被邀请——门槛写在 priceSpecification，
+            # 不把门槛伪装成售价，也不让 Google 看到一条没有价格的 Offer。
+            offer["priceSpecification"] = {
+                "@type": "PriceSpecification",
+                "price": 0,
+                "priceCurrency": "USD",
+                "description": (COST_EN.get(cost_raw, cost_raw) if is_en else cost_raw),
+            }
+        eligible_region, ineligible_region = geo_ld(deal)
+        if eligible_region:
+            offer["eligibleRegion"] = eligible_region
+        if ineligible_region:
+            offer["ineligibleRegion"] = ineligible_region
+        if deal.get("end"):
+            offer["priceValidUntil"] = str(deal["end"]) + "T23:59:59+08:00"
+        # validFrom：Google Merchant listings 的必填项。取条目自己的明确开始日（start）与
+        # 入库日（added）里更早的那天；两者都没解析出合法日期时才退回今天，避免写出非 ISO 串。
+        # 再与截止日（end）取小：入库晚于截止日时（补录已结束的活动），validFrom 不能晚于
+        # priceValidUntil（审计 S-L5）。
+        valid_from = ""
+        for raw in (deal.get("start"), added_day(deal, today), deal.get("end")):
+            text = str(raw or "").strip()[:10]
+            if text and parse_date(text):
+                if not valid_from or text < valid_from:
+                    valid_from = text
+        if not valid_from:
+            valid_from = today.isoformat()
+        offer["validFrom"] = valid_from + "T00:00:00+08:00"
+        ld.append({
+            "@context": "https://schema.org",
+            "@type": "Product",
+            "@id": canon + "#product",
+            "name": title_text,
+            "description": highlight or content or title_text,
+            "url": canon,
+            "image": [og_image],
+            "brand": {"@type": "Brand", "name": brand_txt},
+            "category": CAT_LD.get(cat, CAT_LD["software"]),
+            "offers": [offer],
+        })
     # HowTo：只要这一条有参与步骤就额外输出一份（与 Offer 并列，不抢它的位置）。
     # step 里的 text 用同一条清洗过的步骤文案；整段 JSON 最后统一把 `</` 转成 `<\/`，
     # 所以步骤里出现 `</script>` 之类也不会提前结束 JSON-LD 块。
@@ -2579,7 +2637,7 @@ def render_deal_page(deal: dict, en: dict, lang: str, today, en_map: dict, relat
 
     archive_html = ""
     if expired:
-        end_zh, end_en = dp_end_pair(deal)
+        end_zh, end_en = dp_end_pair(deal, today)
         archive_html = (
             f'<p class="dp-note is-archive">{icon("archive", "dp-ico")}'
             f'<span>{ui("dp_archived", d=bi(end_zh, end_en))}</span></p>'
@@ -2974,6 +3032,37 @@ def seo_description(*parts: str) -> str:
     return _desc_repair(desc, end)
 
 
+def fit_description(text: str) -> str:
+    """分类 / 指南 / 汇总 / 归档页的 meta description：超过 156 字才收短，不足的原样保留。
+
+    收短走 seo_description() 同一套整句 / 完整分句收口（不出省略号、不切半词），
+    只用原文里已有的句子，不另写文案；描述收口计数器不受影响（那是详情页的统计）。
+    """
+    raw = str(text or "")
+    text = re.sub(r"\s+", " ", raw).strip()
+    if len(text) <= _DESC_MAX:
+        return raw
+    is_en = CUR_LANG == "en"
+    end = "." if is_en else "。"
+    desc = ""
+    kept = [c for c in (_desc_finish(x, end) for x in _desc_chunks((text,), is_en)) if c]
+    idx = 0
+    for idx, chunk in enumerate(kept):
+        cand = _desc_close(_desc_join(desc, chunk, end, is_en), end)
+        if len(cand) > _DESC_MAX:
+            break
+        desc = cand
+    else:
+        idx = len(kept)
+    # 不足 120 字时只用下一句里「完整的分句」补（括号引号内不切），不按词硬切：
+    # 「这一页把。」这种半截宁可不要，短一点只在构建里提示
+    if len(desc) < _DESC_MIN and idx < len(kept):
+        desc, _ = _desc_fill(desc, kept[idx], end, is_en)
+    if not desc:
+        desc = _desc_soft_cut(kept[0], _DESC_MAX - 1, end) if kept else ""
+    return _desc_repair(desc, end)
+
+
 # ------------------------------------------- 合规页面（/about/ /privacy/ /disclosure/）
 # AdSense 审核要求的几个静态页：纯静态生成，面包屑 + canonical + hreflang + WebPage
 # 结构化数据；页脚只加一行「关于 · 隐私 · 披露」文字链接，不写免责长句。
@@ -3208,9 +3297,8 @@ def write_legal_pages(today) -> int:
     return count
 
 
-def dp_end_pair(deal: dict) -> tuple[str, str]:
-    end = parse_date(deal.get("end", ""))
-    return short_date(deal.get("end")), short_date_en(end) if end else ""
+def dp_end_pair(deal: dict, today=None) -> tuple[str, str]:
+    return end_day(deal, today)
 
 
 def _region_key(deal: dict) -> str:
@@ -3278,6 +3366,137 @@ def alternative_deals(deal: dict, by_cat: dict[str, list[dict]], limit: int = 4)
     return pool[:limit]
 
 
+# ------------------------------------------------- 详情页 <title> 短标题（2026-12-03 审计 S-M1）
+# H1 保持完整标题不动；<title> / og:title / twitter:title 另用一个短版本，
+# 免得搜索结果把站名后缀截掉或整句被改写。英文按字符计 ≤ 60；中文按显示宽度计 ≤ 34
+# （全角字算 1，半角字母数字算 0.5，约等于 30–35 个汉字的宽度）。只在标点 / 词边界收口，
+# 括号引号必须成对，不加省略号。
+_TITLE_MAX = {"en": 60, "zh": 34}
+_TITLE_OPENERS = "（(【[「『“"
+_TITLE_SEPS = "，,；;：:、｜|/／+＋—–-"
+_TITLE_TRIM = " ，,；;：:、｜|/／+＋—–-·&"
+_TITLE_TAIL_EN = re.compile(
+    r"\s+(?:and|or|of|the|a|an|to|with|for|from|in|on|at|by|as|plus|via|per|after|before|within"
+    r"|until|into|than|over|under|about|around|up|each|get|gets|code|coupon|&)$", re.I
+)
+_TITLE_TAIL_ZH = re.compile(r"(?:以及|或者|和|与|及|或|并|再|另|含|送|得|享|赠|加|可|即)$")
+_TITLE_CUT_BEFORE = re.compile(
+    r"(?:for|with|plus|and|or|in|on|at|by|from|to|after|until|via|through|across|over|when|if"
+    r"|but|then|while|including|incl\.?|without|within|per|as)\b",
+    re.I,
+)
+_TITLE_DANGLING_ZH = "每第约近最共各按满至从于在为的了个次天月年元"
+_SHORT_TITLES: dict[tuple[str, str], str] = {}
+
+
+def _title_width(text: str, is_en: bool) -> float:
+    if is_en:
+        return float(len(text))
+    return sum(1.0 if unicodedata.east_asian_width(ch) in "WF" else 0.5 for ch in text)
+
+
+def _title_tidy(piece: str, is_en: bool) -> str:
+    for _ in range(4):
+        before = piece
+        piece = piece.rstrip(_TITLE_TRIM)
+        piece = _TITLE_TAIL_EN.sub("", piece) if is_en else _TITLE_TAIL_ZH.sub("", piece)
+        if piece == before:
+            break
+    return piece
+
+
+def _is_cjk(ch: str) -> bool:
+    return bool(ch) and unicodedata.east_asian_width(ch) in "WF" and ch not in _TITLE_OPENERS + "）)】]」』”" + _TITLE_SEPS
+
+
+def short_title(text: str, is_en: bool) -> str:
+    """把详情页标题收短到 _TITLE_MAX 以内（标点 / 词边界收口，括号成对）；本来就短的原样返回。"""
+    text = re.sub(r"\s+", " ", str(text or "")).strip()
+    limit = _TITLE_MAX["en" if is_en else "zh"]
+    if _title_width(text, is_en) <= limit:
+        return text
+    clause_cuts: list[int] = []
+    word_cuts: list[int] = []
+    loose_cuts: list[int] = []
+    char_cuts: list[int] = []
+    for i, ch in enumerate(text):
+        prev = text[i - 1] if i else ""
+        nxt = text[i + 1] if i + 1 < len(text) else ""
+        if ch in _TITLE_OPENERS:
+            clause_cuts.append(i)
+        elif ch in _TITLE_SEPS:
+            # 数字里的千分位 / 时刻 / 区间与「2C2G/4TB」这类型号不算分句
+            if prev.isalnum() and nxt.isalnum() and ch in ",:–-/":
+                continue
+            # 「+44」「-5%」里的符号是数值的一部分，不是分隔；「£37.50–£40」「3–7天」这类区间
+            # 也不切——连字符 / 破折号只有两边都是空格（「 – 」）时才算分句
+            if ch in "+＋-–" and nxt.isdigit():
+                continue
+            if ch in "-–—" and not (prev == " " and nxt == " "):
+                continue
+            clause_cuts.append(i)
+        elif ch == " ":
+            # 英文优先在「介词 / 连词」前面断（for / with / plus / and…）：前半截正好是一个完整短语，
+            # 不会剩下「for a limited」「in direct」这种半截修饰语；其余空格只做兜底
+            if not is_en or _TITLE_CUT_BEFORE.match(text[i + 1:]):
+                word_cuts.append(i)
+            else:
+                loose_cuts.append(i)
+        elif not is_en and _is_cjk(prev) and _is_cjk(ch):
+            char_cuts.append(i)
+
+    def ok(cut: int) -> str:
+        piece = _title_tidy(text[:cut], is_en)
+        if not piece or _title_width(piece, is_en) > limit or not _desc_balanced(piece):
+            return ""
+        # 不留半截数量：「for 7 days in 52」「…Flash每」这种收口宁可不要
+        if is_en and re.search(r"\s[\d.,]+$", piece):
+            return ""
+        if not is_en and piece[-1] in _TITLE_DANGLING_ZH:
+            return ""
+        return piece
+
+    def best(cuts: list[int]) -> str:
+        found = ""
+        for cut in cuts:
+            piece = ok(cut)
+            if piece and _title_width(piece, is_en) > _title_width(found, is_en):
+                found = piece
+        return found
+
+    clause = best(clause_cuts)
+    word = best(word_cuts + clause_cuts)
+    # 短语边界凑不出上限的一半（只剩品牌名）时，英文再放宽到任意空格；
+    # 中文在两个汉字之间硬切容易切开词（「2万日|元」），只在连 40% 都凑不出来时才用
+    if is_en and _title_width(word, is_en) < limit * 0.5:
+        word = best(word_cuts + clause_cuts + loose_cuts)
+    if not is_en and _title_width(word, is_en) < limit * 0.4:
+        word = best(word_cuts + clause_cuts + char_cuts)
+    # 优先在标点处收口（整段语义完整）；标点收口比按词收口少掉四分之一以上信息时改用按词收口，
+    # 免得只剩品牌名（「Bank of China UnionPay credit cards」丢了「3% cashback」）
+    if clause and _title_width(clause, is_en) >= 0.75 * _title_width(word, is_en):
+        return clause
+    return word or clause or text
+
+
+def prepare_short_titles(deals: list[dict], en_map: dict) -> None:
+    """全量预算短标题；收短后撞名的几条退回完整标题（全站 <title> 不许重复）。"""
+    _SHORT_TITLES.clear()
+    for lang in ("zh", "en"):
+        is_en = lang == "en"
+        picked: dict[str, str] = {}
+        full: dict[str, str] = {}
+        for deal in deals:
+            en = en_map.get(deal["id"], {})
+            raw = (en.get("title") or deal.get("title") or "") if is_en else (deal.get("title") or "")
+            body = re.sub(r"\s+", " ", title_parts(raw)[1]).strip()
+            full[deal["id"]] = body
+            picked[deal["id"]] = short_title(body, is_en)
+        seen = Counter(picked.values())
+        for deal_id, short in picked.items():
+            _SHORT_TITLES[(lang, deal_id)] = short if seen[short] == 1 else full[deal_id]
+
+
 def write_deal_pages(deals: list[dict], en_map: dict, today) -> int:
     """重建 d/ 与 en/d/：先整个删掉旧目录（清掉已不存在条目的残留），再逐条写。"""
     for base in (DEALS_DIR, DEALS_DIR_EN):
@@ -3294,6 +3513,7 @@ def write_deal_pages(deals: list[dict], en_map: dict, today) -> int:
         if key:
             by_region.setdefault(key, []).append(deal)
 
+    prepare_short_titles(deals, en_map)
     count = 0
     for deal in deals:
         related = related_deals(deal, by_cat, by_region)
@@ -3307,6 +3527,84 @@ def write_deal_pages(deals: list[dict], en_map: dict, today) -> int:
                 encoding="utf-8",
             )
             count += 1
+    write_redirect_stubs({d["id"] for d in deals}, today)
+    return count
+
+
+# ------------------------------------------- 改名 / 删除条目的旧地址：跳转占位页
+# 构建会把 d/ 整个删掉重建，去重删掉的条目或改了 id 的条目，旧 URL 会直接 404（可能早已被收录）。
+# data/redirects.json 记「旧 id → 去处」：去处是现存条目 id 时跳到它的详情页（中英各自对应），
+# 是站内路径（以 / 开头，如 "/category/cloud/"）时跳到那里（英文页自动加 /en/ 前缀）。
+# 占位页只有 noindex + canonical + meta refresh + 一行文字链接，不进 sitemap。
+REDIRECTS = ROOT / "data" / "redirects.json"
+
+
+def load_redirects() -> dict[str, str]:
+    if not REDIRECTS.exists():
+        return {}
+    raw = json.loads(REDIRECTS.read_text(encoding="utf-8"))
+    if not isinstance(raw, dict):
+        raise SystemExit("data/redirects.json 必须是 {旧 id: 去处} 对象")
+    return {str(k): str(v) for k, v in raw.items() if not str(k).startswith("_")}
+
+
+def redirect_stub(target: str, lang: str) -> str:
+    is_en = lang == "en"
+    text = "This page has moved:" if is_en else "本页已迁移至："
+    return f"""<!DOCTYPE html>
+<html lang="{'en' if is_en else 'zh-CN'}">
+<head>
+<meta charset="utf-8">
+<title>{e(target)}</title>
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="{e(target)}">
+<meta http-equiv="refresh" content="0; url={e(target)}">
+</head>
+<body>
+<p>{text} <a href="{e(target)}">{e(target)}</a></p>
+</body>
+</html>
+"""
+
+
+def write_redirect_stubs(live_ids: set[str], today) -> int:
+    """按 data/redirects.json 给旧 id 写跳转占位页；去处不存在或旧 id 仍在用就停止构建。"""
+    count = 0
+    errors: list[str] = []
+    for old_id, dest in load_redirects().items():
+        if not re.fullmatch(r"[a-z0-9][a-z0-9-]*", old_id):
+            errors.append(f"{old_id}：旧 id 不是合法的目录名")
+            continue
+        if old_id in live_ids:
+            errors.append(f"{old_id}：这个 id 仍是现存条目，不能再当跳转来源")
+            continue
+        for lang, base in (("zh", DEALS_DIR), ("en", DEALS_DIR_EN)):
+            if dest in live_ids:
+                target = deal_url(dest, lang)
+            elif dest.startswith("/") and not dest.startswith("//"):
+                path = dest.lstrip("/")
+                if lang == "en" and not path.startswith("en/"):
+                    path = "en/" + path
+                if not (ROOT / path).exists() and not (ROOT / path / "index.html").exists():
+                    # 分类 / 归档等目录页在本函数之后才写，先只校验路径形状
+                    if not re.fullmatch(r"(en/)?(category/[a-z]+/|archive/|guides/([a-z0-9-]+/)?)?", path):
+                        errors.append(f"{old_id}：去处 {dest} 在站内不存在")
+                        break
+                target = SITE_URL + path
+            else:
+                errors.append(f"{old_id}：去处 {dest} 既不是现存条目 id，也不是站内路径")
+                break
+            out = base / old_id / "index.html"
+            out.parent.mkdir(parents=True, exist_ok=True)
+            out.write_text(redirect_stub(target, lang), encoding="utf-8")
+            count += 1
+    if errors:
+        print("data/redirects.json 有问题，已停止构建：", file=sys.stderr)
+        for line in errors:
+            print("  · " + line, file=sys.stderr)
+        raise SystemExit(1)
+    if count:
+        print(f"  跳转占位页：{count} 个（data/redirects.json）")
     return count
 
 
@@ -3364,7 +3662,7 @@ def cat_row(deal: dict, en: dict, lang: str, today, ended_label: bool = False) -
     dl = short_deadline(deal, today)[1 if is_en else 0]
     end = parse_date(deal.get("end", ""))
     if ended_label and end:
-        dl = ("Ended " + short_date_en(end)) if is_en else (short_date(deal["end"]) + " 结束")
+        dl = ("Ended " + end_day(deal, today)[1]) if is_en else (end_day(deal, today)[0] + " 结束")
     hot = " hot" if end and 0 <= (end - today).days <= EXPIRING_DAYS else ""
     aff, _ = deal_affiliate(deal)
     aff_tag = f'<span class="aff-tag">{e(U["aff_badge"][1 if is_en else 0])}</span>' if aff else ""
@@ -4235,7 +4533,7 @@ def render_category_page(
     h1 = meta["h1"][pick]
     seo_title = meta["title"][pick]
     lead = meta["lead"][pick]
-    desc = meta["desc"][pick]
+    desc = fit_description(meta["desc"][pick])
     # 面包屑的当前页用「短分类名」，避免和下面一模一样的 H1 长尾标题重复
     # （2026-12-01 Jun 指出）；H1 本身保持长尾不动。英文页走 CAT_EN 的短名。
     cat_short = (
@@ -4678,7 +4976,7 @@ def render_guide_page(guide: dict, deals_by_id: dict, en_map: dict, today, lang:
     cat_slug = str(guide.get("cat") or "esim")
     h1 = _gd(guide["h1"], is_en)
     seo_title = _gd(guide["seo_title"], is_en)
-    desc = _gd(guide["desc"], is_en)
+    desc = fit_description(_gd(guide["desc"], is_en))
     lead = _gd(guide["lead"], is_en)
     site_name = "Deal Hunter" if is_en else "羊毛情报局"
     home = "/en/" if is_en else "/"
@@ -4716,14 +5014,11 @@ def render_guide_page(guide: dict, deals_by_id: dict, en_map: dict, today, lang:
     for deal_id in feat_ids:
         need(deal_id)
     brands = {brand_name(*need(i), is_en) for i in card_ids}
-    dates = [str(need(i)[0].get("last_verified") or "")[:10] for i in feat_ids]
-    dates = [d for d in dates if parse_date(d)]
-    verified = max(dates) if dates else today.isoformat()
     # 结构化数据里的两个日期：发布时间由指南自己给，修改时间不能早于它。
     # （AI 指南引用的 9 条里最新实核日是 12-02，而指南本身 12-03 才发布，
     #   直接拿 verified 当 dateModified 会让 Google 看到「改动早于发布」。）
-    published = str(guide.get("published") or "2026-12-03")
-    modified = max(verified, published)
+    # 与 sitemap 的 lastmod 同一口径：common.guide_dates()。
+    published, verified, modified = guide_dates(guide, deals_by_id, today.isoformat())
     # 页头计数一句话：指南自己给了文案就用它（占位符 {n} / {b} 照旧），否则沿用 eSIM 那句
     count_note = (
         _gd(guide["count_note"], is_en).format(n=len(card_ids), b=len(brands))
@@ -4936,7 +5231,7 @@ def render_guide_page(guide: dict, deals_by_id: dict, en_map: dict, today, lang:
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="theme-color" content="#FAF4EC">
 <link rel="canonical" href="{canon}">
-<link rel="alternate" hreflang="zh-Hans" href="{guide_url(slug, 'zh')}">
+<link rel="alternate" hreflang="zh-CN" href="{guide_url(slug, 'zh')}">
 <link rel="alternate" hreflang="en" href="{guide_url(slug, 'en')}">
 <link rel="alternate" hreflang="x-default" href="{guide_url(slug, 'zh')}">
 
@@ -5149,7 +5444,7 @@ def render_prose_guide_page(guide: dict, deals_by_id: dict, en_map: dict, today,
     cat_slug = str(guide.get("cat") or "bank")
     h1 = _gd(guide["h1"], is_en)
     seo_title = _gd(guide["seo_title"], is_en)
-    desc = _gd(guide["desc"], is_en)
+    desc = fit_description(_gd(guide["desc"], is_en))
     lead = _gd(guide["lead"], is_en)
     crumb = _gd(guide["crumb"], is_en)
     site_name = "Deal Hunter" if is_en else "羊毛情报局"
@@ -5167,12 +5462,10 @@ def render_prose_guide_page(guide: dict, deals_by_id: dict, en_map: dict, today,
         if is_en
         else CAT_META[cat_slug]["label"]
     )
-    verified = str(guide.get("verified") or today.isoformat())
-    # 2026-12-03：文章式指南也支持 published（与榜单式一致）——TopCashback 两篇按 Xz1
-    # 的要求把发布日写成早几天，schema 里 datePublished=published、dateModified=两者取晚，
-    # 页面上「更新于」仍走 verified（本页可见日期）。
-    published = str(guide.get("published") or verified)
-    modified = max(published, verified)
+    # 文章式指南也支持 published（与榜单式一致）：schema 里 datePublished=published、
+    # dateModified=两者取晚，页面上「更新于」仍走 verified（本页可见日期）。
+    # 与 sitemap 的 lastmod 同一口径：common.guide_dates()。
+    published, verified, modified = guide_dates(guide, deals_by_id, today.isoformat())
     about = guide.get("about")
     about_ld = {"@type": "Thing", "name": _gd(about, is_en)} if about else None
 
@@ -5303,7 +5596,7 @@ def render_prose_guide_page(guide: dict, deals_by_id: dict, en_map: dict, today,
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="theme-color" content="#FAF4EC">
 <link rel="canonical" href="{canon}">
-<link rel="alternate" hreflang="zh-Hans" href="{guide_url(slug, 'zh')}">
+<link rel="alternate" hreflang="zh-CN" href="{guide_url(slug, 'zh')}">
 <link rel="alternate" hreflang="en" href="{guide_url(slug, 'en')}">
 <link rel="alternate" hreflang="x-default" href="{guide_url(slug, 'zh')}">
 
@@ -5412,7 +5705,7 @@ def render_prose_guide_page(guide: dict, deals_by_id: dict, en_map: dict, today,
 """
 
 
-def render_guides_index_page(today, lang: str) -> str:
+def render_guides_index_page(today, lang: str, deals_by_id: dict | None = None) -> str:
     """指南汇总页（单语）：全部常青指南一页列完，作为所有子指南的正式父级页面。
 
     2026-12-03 Zov 拍板：5 篇不多，不做花哨的分组架子，一屏内把每篇的「所属专题 + 标题 +
@@ -5434,8 +5727,13 @@ def render_guides_index_page(today, lang: str) -> str:
     og_locale = "en_US" if is_en else "zh_CN"
     og_locale_alt = "zh_CN" if is_en else "en_US"
     seo_title = ui("gi_title")
-    desc = ui("gi_desc")
+    desc = fit_description(ui("gi_desc"))
     h1 = ui("gi_h1")
+    # dateModified：各篇指南 dateModified 里最晚的一天（与 sitemap lastmod 一致），不再写「今天」
+    hub_modified = max(
+        (guide_dates(GUIDES[s], deals_by_id or {}, today.isoformat())[2] for s in GUIDE_SLUGS),
+        default=today.isoformat(),
+    )
     lead = ui("gi_lead")
 
     cards = []
@@ -5484,7 +5782,7 @@ def render_guides_index_page(today, lang: str) -> str:
                 "isPartOf": {"@type": "WebSite", "@id": SITE_WEB_ID},
                 "breadcrumb": {"@id": canon + "#breadcrumb"},
                 "mainEntity": {"@id": canon + "#itemlist"},
-                "dateModified": today.isoformat(),
+                "dateModified": hub_modified,
             },
             {
                 "@context": "https://schema.org",
@@ -5520,7 +5818,7 @@ def render_guides_index_page(today, lang: str) -> str:
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="theme-color" content="#FAF4EC">
 <link rel="canonical" href="{canon}">
-<link rel="alternate" hreflang="zh-Hans" href="{guides_index_url('zh')}">
+<link rel="alternate" hreflang="zh-CN" href="{guides_index_url('zh')}">
 <link rel="alternate" hreflang="en" href="{guides_index_url('en')}">
 <link rel="alternate" hreflang="x-default" href="{guides_index_url('zh')}">
 
@@ -5643,7 +5941,7 @@ def write_guide_pages(deals: list[dict], en_map: dict, today) -> int:
     # 指南汇总页：/guides/ 与 /en/guides/（各一份，最后写，保证子页已在）
     for lang, base in (("zh", GUIDES_DIR), ("en", GUIDES_DIR_EN)):
         (base / "index.html").write_text(
-            compact_html(render_guides_index_page(today, lang)), encoding="utf-8"
+            compact_html(render_guides_index_page(today, lang, deals_by_id)), encoding="utf-8"
         )
     return count
 
@@ -5662,7 +5960,7 @@ def render_archive_page(archived: list[dict], en_map: dict, today, lang: str) ->
     seo_title = U["archive_title"][pick]
     h1 = U["archive_h1"][pick]
     lead = U["archive_lead"][pick].format(n=n)
-    desc = U["archive_desc"][pick]
+    desc = fit_description(U["archive_desc"][pick])
 
     site_name = "Deal Hunter" if is_en else "羊毛情报局"
     home = "/en/" if is_en else "/"
@@ -5942,6 +6240,116 @@ def check_en_pages(paths: list[Path]) -> None:
         raise SystemExit(1)
 
 
+# ------------------------------------------- 中英数值 / 优惠码一致性（警告级）
+_FX_CUR_PRE = r"(?:US\$|HK\$|NT\$|A\$|C\$|S\$|NZ\$|R\$|\$|£|€|¥|￥|₹|₩|₱|฿|(?:USD|GBP|EUR|JPY|CNY|RMB|AED|PLN|SGD|HKD|AUD|CAD|CHF|SEK|NOK|DKK|INR|KRW|TWD|THB|MYR|IDR|PHP|VND|BRL|MXN|TRY|ZAR|NZD|SAR|CZK|HUF|RON)\s?)"
+_FX_NUM = r"(\d[\d,]*(?:\.\d+)?)\s?(万|千|亿|[kKmMB](?![A-Za-z]))?"
+_FX_CUR_POST = r"\s?(?:円|日元|韩元|元|美元|英镑|欧元|港币|港元|新元|铢|兹罗提|比索|卢比|yen|yuan|baht|won|zł|€|dollars?|USD|GBP|EUR|JPY|CNY|AED|PLN|SGD|HKD|AUD|CAD|CHF|KRW|THB|PHP)(?![A-Za-z])"
+_FX_AMT_PRE = re.compile(_FX_CUR_PRE + _FX_NUM + r"(?:\s?[-–~～至]\s?" + _FX_CUR_PRE + r"?" + _FX_NUM + r")?")
+_FX_AMT_POST = re.compile(r"(?<![\d.,$£€¥])" + _FX_NUM + r"(?:\s?[-–~～]\s?" + _FX_NUM + r")?" + _FX_CUR_POST)
+_FX_PCT_RE = re.compile(r"(\d+(?:\.\d+)?)\s?(?:%|percent)")
+_FX_CN = {"一": 1, "二": 2, "两": 2, "三": 3, "四": 4, "五": 5, "六": 6, "七": 7, "八": 8, "九": 9}
+_FX_ZHE_RE = re.compile(r"([1-9][0-9]?|[一二三四五六七八九]{1,2})(?:\.(\d))?折")
+# 「4G」「2T」这种省略 B 的写法（中文 VPS 标题常见）也算流量 / 容量
+_FX_DATA_RE = re.compile(r"(\d+(?:\.\d+)?)\s?(GB|MB|TB|G|T)(?![A-Za-z])", re.I)
+_FX_CODE_ZH = re.compile(r"(?:优惠码|兑换码|邀请码|折扣码|推荐码|券码|码)\s?[:：「“\"'（(]?\s?([A-Za-z0-9][A-Za-z0-9_-]{3,})")
+_FX_CODE_EN = re.compile(r"\b(?:promo code|coupon code|discount code|voucher code|invite code|referral code|code|coupon)\s?[:\"“'(]?\s?([A-Za-z0-9][A-Za-z0-9_-]{3,})")
+_FX_MULT = {"万": 1e4, "千": 1e3, "亿": 1e8, "k": 1e3, "K": 1e3, "m": 1e6, "M": 1e6, "B": 1e9}
+
+
+def _fx_num(raw: str | None, mult: str | None) -> str | None:
+    if not raw:
+        return None
+    try:
+        value = float(raw.replace(",", "")) * _FX_MULT.get(mult or "", 1)
+    except ValueError:
+        return None
+    return "%g" % value
+
+
+def _fx_zhe(m: re.Match) -> str:
+    """「8折」「六五折」→ 折扣百分比（20、35），与英文的「20% off」对得上。"""
+    whole, frac = m.group(1), m.group(2)
+    if whole.isdigit():
+        v = float(whole + ("." + frac if frac else "")) if len(whole) == 1 else float(whole) / 10
+    else:
+        v = _FX_CN[whole[0]] + (_FX_CN[whole[1]] / 10 if len(whole) > 1 else 0)
+    return "%g" % round(100 - v * 10, 2)
+
+
+def fact_tokens(text: object) -> tuple[set[str], set[str], set[str]]:
+    """一段文字里的 (金额数值, 百分比, 流量)，都归一成可比较的字符串。"""
+    text = str(text or "")
+    amounts: set[str] = set()
+    for rx in (_FX_AMT_PRE, _FX_AMT_POST):
+        for m in rx.finditer(text):
+            g = m.groups()
+            for i in range(0, len(g), 2):
+                v = _fx_num(g[i], g[i + 1])
+                if v is not None:
+                    amounts.add(v)
+    pcts = {"%g" % float(m.group(1)) for m in _FX_PCT_RE.finditer(text)}
+    pcts |= {_fx_zhe(m) for m in _FX_ZHE_RE.finditer(text)}
+    data = {
+        ("%g" % float(m.group(1))) + {"G": "GB", "T": "TB"}.get(m.group(2).upper(), m.group(2).upper())
+        for m in _FX_DATA_RE.finditer(text)
+    }
+    return amounts, pcts, data
+
+
+def promo_codes(text: object, lang: str) -> set[str]:
+    """紧跟在「码 / code / coupon」后面的优惠码（英文只认带数字或全大写的，免得把普通词当码）。"""
+    out: set[str] = set()
+    for m in (_FX_CODE_ZH if lang == "zh" else _FX_CODE_EN).finditer(str(text or "")):
+        code = m.group(1)
+        if lang == "zh" or any(ch.isdigit() for ch in code) or (code.isupper() and len(code) >= 4):
+            out.add(code)
+    return out
+
+
+def check_zh_en_facts(deals: list[dict], en_map: dict) -> list[str]:
+    """中英数据一致性（警告级，不阻断构建）：标题 / 价值 / 亮点里的金额、百分比、流量与全条目的优惠码。
+
+    规则（2026-12-03 审计 B-H1 起）：
+      · 同一字段里中英两边各有对方没有的数（如中文邀请人 $200、英文 $100）；
+      · 英文出现了中文整条（含正文 / 条件 / 步骤 / 风险）都找不到的数；
+      · 中文写的优惠码英文没有，或英文写的优惠码中文没有。
+    中文常把「≈$」折算、「8折」写法放进标题，英文常省略，所以只看上面三种「冲突」形态，
+    单纯一边多写一个折算值不报。命中的条目要人工对照官方页面后改 deals_en.json。
+    """
+    fields = ("title", "value", "highlight", "content", "conditions", "steps", "risk")
+
+    def joined(src: dict, fallback: dict) -> str:
+        parts = []
+        for key in fields:
+            val = src.get(key) or fallback.get(key)
+            parts.append(" ".join(map(str, val)) if isinstance(val, list) else str(val or ""))
+        return " ".join(parts)
+
+    out: list[str] = []
+    for deal in deals:
+        en = en_map.get(deal["id"]) or {}
+        if not en:
+            continue
+        zh_all = joined(deal, {})
+        en_all = joined(en, deal)
+        zh_all_facts = fact_tokens(zh_all)
+        for key in ("title", "value", "highlight"):
+            if not en.get(key):
+                continue
+            zf, ef = fact_tokens(deal.get(key)), fact_tokens(en[key])
+            for kind, a, b, whole in zip(("金额", "百分比", "流量"), zf, ef, zh_all_facts):
+                en_only, zh_only = b - a, a - b
+                if (en_only and zh_only) or {x for x in en_only if x not in whole}:
+                    out.append(
+                        f"{deal['id']} {key} {kind}：中文独有 {sorted(zh_only)} / 英文独有 {sorted(en_only)}"
+                    )
+        zc = {c for c in promo_codes(zh_all, "zh") if c.lower() not in en_all.lower()}
+        ec = {c for c in promo_codes(en_all, "en") if c.lower() not in zh_all.lower()}
+        if zc or ec:
+            out.append(f"{deal['id']} 优惠码：中文独有 {sorted(zc)} / 英文独有 {sorted(ec)}")
+    return out
+
+
 def validate(deals: list[dict], en_map: dict) -> None:
     """构建前的数据体检：有硬伤就直接报错退出，宁愿不发布。
 
@@ -6009,6 +6417,21 @@ def validate(deals: list[dict], en_map: dict) -> None:
             file=sys.stderr,
         )
 
+    # 中英数值 / 优惠码一致性：启发式比对，误报难免，只警告不阻断（见 check_zh_en_facts）
+    fact_warn = check_zh_en_facts(deals, en_map)
+    if fact_warn:
+        print(
+            f"  ! 中英数值 / 优惠码可能不一致 {len(fact_warn)} 处（启发式，多为写法差异；请人工核对）：",
+            file=sys.stderr,
+        )
+        for line in fact_warn[:12]:
+            print("    · " + line, file=sys.stderr)
+        if len(fact_warn) > 12:
+            print(f"    · …其余 {len(fact_warn) - 12} 处用 --facts 打印全部", file=sys.stderr)
+        if "--facts" in sys.argv:
+            for line in fact_warn[12:]:
+                print("    · " + line, file=sys.stderr)
+
     if errors:
         print("数据体检未通过，已停止构建：", file=sys.stderr)
         for line in errors[:40]:
@@ -6052,6 +6475,56 @@ def check_descriptions(deals: list[dict], en_map: dict) -> None:
     _DESC_STATS.update({"sentence": 0, "clause": 0, "word": 0})
     if bad:
         print(f"meta description 体检未通过（{len(bad)} 页），已停止构建：", file=sys.stderr)
+        for line in bad[:20]:
+            print("  · " + line, file=sys.stderr)
+        raise SystemExit(1)
+
+
+_META_DESC_RE = re.compile(r'<meta name="description" content="([^"]*)"')
+
+
+def check_page_descriptions() -> None:
+    """详情页以外的页面也过一遍 meta description 体检（2026-12-03 起）。
+
+    详情页由 check_descriptions() 在渲染前按数据全量校验（120–156 字）；这里扫产物里的
+    首页、分类页、指南页、指南汇总页、归档页与合规页：不超过 156 字、不以省略号或分隔标点收尾、
+    括号引号成对。这些页面的文案是手写的，下限不强求（短于 120 字只提示，不阻断）。
+    """
+    pages = [OUT, EN_OUT, ARCHIVE_DIR / "index.html", ARCHIVE_DIR_EN / "index.html",
+             GUIDES_DIR / "index.html", GUIDES_DIR_EN / "index.html"]
+    pages += sorted(CATEGORY_DIR.glob("*/index.html")) + sorted(CATEGORY_DIR_EN.glob("*/index.html"))
+    pages += [GUIDES_DIR / s / "index.html" for s in GUIDE_SLUGS]
+    pages += [GUIDES_DIR_EN / s / "index.html" for s in GUIDE_SLUGS]
+    pages += [ROOT / k / "index.html" for k in LEGAL_PAGES]
+    pages += [ROOT / "en" / k / "index.html" for k in LEGAL_PAGES]
+    bad: list[str] = []
+    short: list[str] = []
+    for page in pages:
+        if not page.exists():
+            continue
+        m = _META_DESC_RE.search(page.read_text(encoding="utf-8"))
+        rel = page.relative_to(ROOT).as_posix()
+        if not m:
+            bad.append(f"{rel}：缺 meta description")
+            continue
+        desc = html.unescape(m.group(1))
+        problems = []
+        if len(desc) > _DESC_MAX:
+            problems.append(f"{len(desc)} 字（上限 {_DESC_MAX}）")
+        if desc.endswith("…"):
+            problems.append("以省略号结尾")
+        if desc[-1:] in "；：;:，,":
+            problems.append("以分隔标点结尾")
+        if not _desc_balanced(desc):
+            problems.append("括号引号不成对")
+        if problems:
+            bad.append(f"{rel}：{'、'.join(problems)}")
+        elif len(desc) < _DESC_MIN:
+            short.append(f"{rel}（{len(desc)}）")
+    if short:
+        print(f"  ! meta description 短于 {_DESC_MIN} 字（手写文案，仅提示）：" + "、".join(short), file=sys.stderr)
+    if bad:
+        print(f"页面 meta description 体检未通过（{len(bad)} 页），已停止构建：", file=sys.stderr)
         for line in bad[:20]:
             print("  · " + line, file=sys.stderr)
         raise SystemExit(1)
@@ -6263,7 +6736,7 @@ def main() -> None:
     # 抽奖 / 随机 / 阶梯：上限很高但到手看运气，按上限金额排
     lottery = sorted(
         [d for d in active if is_high_cap(d)],
-        key=lambda d: (d.get("value_num") or 0, value_expected(d)),
+        key=lambda d: (value_num_live(d), value_expected(d)),
         reverse=True,
     )[:8]
 
@@ -6959,8 +7432,10 @@ html:not(.js) .module:not(.hot-strip) .pager-bar{{ display: none; }}</style></no
         + [GUIDES_DIR_EN / "index.html"]
         + [ROOT / "en" / kind / "index.html" for kind in LEGAL_PAGES]
     )
+    # 描述体检扩到全部页面类型：首页 / 分类 / 指南 / 汇总 / 归档 / 合规页的 meta description
+    check_page_descriptions()
     # 结构化数据体检：每一段 ld+json 必须是合法 JSON，Offer / HowTo 字段齐全
-    schema_errors = check_jsonld(ROOT, expected_howto(deals, en_map))
+    schema_errors = check_jsonld(ROOT, expected_howto(deals, en_map), expected_offer(deals))
     if schema_errors:
         print("JSON-LD 体检未通过，已停止构建：", file=sys.stderr)
         for line in schema_errors[:20]:
@@ -7006,6 +7481,17 @@ def render_404_page(today) -> str:
     英文小字），给出首页 / English / 站内搜索 / 怀旧小屋 / 6 个分类的入口。
     搜索走 `/#search`：首页 app.js 认这个 hash 自动打开搜索弹窗（不会污染 ?q=）。
     """
+    # 英文路径（/en/…）也只能落到这一份 404：GitHub Pages 全站只认一个 404.html。
+    # 页面本身仍是中文为主；末尾一段极短脚本在 /en/ 下把同一批元素的文字与链接换成英文
+    # （只换 textContent / href / hidden，不动任何 class 与样式）。
+    # 2026-12-03：去掉 canonical 与 hreflang（404 只保留 noindex，避免信号互相矛盾）。
+    set_lang("en")
+    en_ui = {k: ui(k) for k in ("brand", "brand_sub", "dp_back")}
+    en_foot = (
+        f'<span class="foot-brand">{ui("foot_brand", y=today.year)}</span>'
+        f"{legal_footer('en')}{icp_footer()}"
+    )
+    en_brand_aria = U["brand_aria"][1]
     set_lang("zh")
     cats = [
         ("ai", "AI 工具大全", "AI Tools"),
@@ -7016,9 +7502,22 @@ def render_404_page(today) -> str:
         ("software", "软件与数字服务", "Software"),
     ]
     chips = "".join(
-        f'<a class="nf-chip" href="/{e(cat_path(slug, "zh"))}"><span>{e(zh)}</span>'
-        f'<span class="nf-chip-en" lang="en">{e(en_lbl)}</span></a>'
+        f'<a class="nf-chip" href="/{e(cat_path(slug, "zh"))}" data-en-href="/{e(cat_path(slug, "en"))}">'
+        f'<span data-en="{e(en_lbl)}">{e(zh)}</span>'
+        f'<span class="nf-chip-en" lang="en" data-en-hide>{e(en_lbl)}</span></a>'
         for slug, zh, en_lbl in cats
+    )
+    en_title = "Page not found · Deal Hunter"
+    nf_script = (
+        "<script>(function(){if(!/^\\/en(\\/|$)/.test(location.pathname))return;"
+        "var d=document,r=d.documentElement;r.lang='en';r.setAttribute('data-lang','en');"
+        f"d.title={json.dumps(en_title)};"
+        "d.querySelectorAll('[data-en]').forEach(function(n){n.textContent=n.getAttribute('data-en')});"
+        "d.querySelectorAll('[data-en-href]').forEach(function(n){n.setAttribute('href',n.getAttribute('data-en-href'))});"
+        "d.querySelectorAll('[data-en-aria]').forEach(function(n){n.setAttribute('aria-label',n.getAttribute('data-en-aria'))});"
+        "d.querySelectorAll('[data-en-hide]').forEach(function(n){n.hidden=true});"
+        "var t=d.getElementById('nf-foot-en'),f=d.querySelector('footer .foot-line');"
+        "if(t&&f){f.innerHTML=t.innerHTML}})();</script>"
     )
     return f"""<!DOCTYPE html>
 <html lang="zh-CN" data-lang="zh" data-consent-required="{CONSENT_REQUIRED}">
@@ -7029,10 +7528,6 @@ def render_404_page(today) -> str:
 <meta name="description" content="{e("这个页面不存在：链接可能已过期或活动已下架。回到羊毛情报局首页、站内搜索、分类目录或怀旧小屋继续找在架的免费资源与优惠。")}">
 <meta name="robots" content="noindex, follow">
 <meta name="theme-color" content="#FAF4EC">
-<link rel="canonical" href="{SITE_URL}">
-<link rel="alternate" hreflang="zh-CN" href="{SITE_URL}">
-<link rel="alternate" hreflang="en" href="{SITE_URL}en/">
-<link rel="alternate" hreflang="x-default" href="{SITE_URL}">
 
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="羊毛情报局">
@@ -7066,17 +7561,17 @@ def render_404_page(today) -> str:
 
 <header class="topbar">
   <div class="shell topbar-in">
-    <a class="brand" href="/" {al(*U['brand_aria'])}>
+    <a class="brand" href="/" data-en-href="/en/" data-en-aria="{e(en_brand_aria)}" {al(*U['brand_aria'])}>
       <img class="brand-mark" src="/assets/favicon-96.png" alt=""
            width="30" height="30" decoding="async">
       <span class="brand-text">
-        <span class="brand-name">{ui('brand')}</span>
-        <span class="brand-sub">{ui('brand_sub')}</span>
+        <span class="brand-name" data-en="{e(en_ui['brand'])}">{ui('brand')}</span>
+        <span class="brand-sub" data-en="{e(en_ui['brand_sub'])}">{ui('brand_sub')}</span>
       </span>
     </a>
     <div class="dp-top">
-      <a class="dp-back" href="/">{icon('chevron', 'dp-back-i')}<span>{ui('dp_back')}</span></a>
-      <a class="dp-switch" href="/en/" hreflang="en" {al("Switch to English", "Switch to English")}><span lang="en">EN</span></a>
+      <a class="dp-back" href="/" data-en-href="/en/">{icon('chevron', 'dp-back-i')}<span data-en="{e(en_ui['dp_back'])}">{ui('dp_back')}</span></a>
+      <a class="dp-switch" href="/en/" hreflang="en" data-en-href="/" data-en-aria="切换到中文" {al("Switch to English", "Switch to English")}><span lang="en" data-en="中文">EN</span></a>
     </div>
   </div>
 </header>
@@ -7086,17 +7581,17 @@ def render_404_page(today) -> str:
     <article class="dp-card nf-card">
       <img src="/assets/404-torn-ticket.webp" alt="" class="nf-emblem" width="400" height="243" decoding="async">
       <span class="nf-code" aria-hidden="true">404 · NOT FOUND</span>
-      <h1 class="nf-h1">这个页面被薅走了</h1>
-      <p class="nf-lead">链接可能已经过期、改名，或者那条活动已经下架归档。下面几条路都能回到在架的情报。</p>
-      <p class="nf-lead-en" lang="en">This page is gone. Try the homepage, the search box, a category, or the archive of ended offers.</p>
+      <h1 class="nf-h1" data-en="This page is gone">这个页面被薅走了</h1>
+      <p class="nf-lead" data-en="This page is gone. Try the homepage, the search box, a category, or the archive of ended offers.">链接可能已经过期、改名，或者那条活动已经下架归档。下面几条路都能回到在架的情报。</p>
+      <p class="nf-lead-en" lang="en" data-en-hide>This page is gone. Try the homepage, the search box, a category, or the archive of ended offers.</p>
       <ul class="nf-links">
-        <li><a class="nf-link nf-primary" href="/">{e("回到首页")}</a></li>
-        <li><a class="nf-link" href="/#search">{e("站内搜索")}</a></li>
-        <li><a class="nf-link" href="/en/" hreflang="en" lang="en">English</a></li>
-        <li><a class="nf-link" href="/archive/">{e("怀旧小屋")}</a></li>
+        <li><a class="nf-link nf-primary" href="/" data-en-href="/en/" data-en="Back to home">{e("回到首页")}</a></li>
+        <li><a class="nf-link" href="/#search" data-en-href="/en/#search" data-en="Search">{e("站内搜索")}</a></li>
+        <li><a class="nf-link" href="/en/" hreflang="en" lang="en" data-en-href="/" data-en="中文">English</a></li>
+        <li><a class="nf-link" href="/archive/" data-en-href="/en/archive/" data-en="{e(U["mod_archive"][1])}">{e("怀旧小屋")}</a></li>
       </ul>
       <div class="nf-cats">
-        <h2>按分类逛</h2>
+        <h2 data-en="Browse by category">按分类逛</h2>
         <div class="nf-chips">{chips}</div>
       </div>
     </article>
@@ -7111,6 +7606,8 @@ def render_404_page(today) -> str:
   </div>
 </footer>
 
+<template id="nf-foot-en">{en_foot}</template>
+{nf_script}
 {consent_js()}
 </body>
 </html>

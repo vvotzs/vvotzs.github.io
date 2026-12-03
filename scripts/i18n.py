@@ -2360,14 +2360,14 @@ GUIDE_FREE_AI_API: dict = {
 # First Purchase Only、One transaction per member、空购物车、100 天内 Missing Cash Back、返现不超过
 # 订单金额）与 Lyca 官网 $33 High Data Plan（18GB、$7.50/30 天、促销价锁 6 个月、结算加 5% 监管费、
 # 折扣价要求开启 Auto-Renewal）。邀请链接是 Xz1 的（trzosv），按站规 rel="sponsored noopener
-# noreferrer" 并写明推广披露；本页 datePublished 早于 dateModified（Xz1 要求「日期写早几天」）。
+# noreferrer" 并写明推广披露；datePublished 写真实首发日 2026-12-03（原先回填的 11-28 已改回）。
 GUIDE_TOPCASHBACK_LYCA_US: dict = {
     "slug": "topcashback-lyca-mobile-us",
     "topic": ("返现与返利", "Cashback"),
     "layout": "prose",
     "cat": "esim",
     "icon": "esim",
-    "published": "2026-11-28",
+    "published": "2026-12-03",
     "verified": "2026-11-29",
     "h1": (
         "美区 TopCashback × Lyca Mobile：$7.50 的 18GB 套餐，$32 返现怎么拿到手",
@@ -2846,7 +2846,7 @@ GUIDE_TOPCASHBACK_LEBARA_UK: dict = {
     "layout": "prose",
     "cat": "esim",
     "icon": "esim",
-    "published": "2026-11-28",
+    "published": "2026-12-03",
     "verified": "2026-11-29",
     "h1": (
         "英区 TopCashback × Lebara：£1.48 的 5GB 套餐，两单拿回 £26 返现",
