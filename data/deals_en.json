@@ -12293,5 +12293,20 @@
   ],
   "risk": "The official FAQ says promotional and free credits can expire under the terms shown when offered, so this is not a permanent allowance; the 10,000 quota has no public progress, and no balance means it is gone; the model is still in preview with reasoning always on and a fixed temperature, so quality and availability can change; the benchmark numbers are the company's own and not independently audited. If the quota has closed, the same model is also on Vercel AI Gateway, whose free tier gives every team $5 a month (free-tier models only, payment method required).",
   "source": "Subquadratic launch post 2026-12-02 (subq.ai/introducing-subq-savant: 4M context, $0.10/$0.50/$0.01 pricing) + official FAQ (docs.subq.ai/using-the-api/savant-faq: model IDs, OpenAI compatibility, promo credits can expire) + official rate limits page (250 RPM, 5M input tokens per minute, 10 concurrent) + founder @alex_whedon on 2026-12-02 (first 10,000 signups get $15, about 150M input / 30M output)"
+ },
+ "beachsim-app-free-1gb": {
+  "title": "[Global] BeachSIM app free trial: 1GB / 3 days",
+  "highlight": "New travel eSIM app from Hong Kong's Beach SIM: install the app to get up to 1GB of free trial data for 3 days",
+  "regions": "[Global] Officially usable wherever you are",
+  "value": "1GB of data",
+  "content": "BeachSIM's homepage and site-wide banner say installing its app (iOS/Android) gets up to 1GB of free data for 3 days, \"wherever you are\". BeachSIM is a travel eSIM from Beach SIM Limited in Hong Kong; paid plans cover 150+ destinations with hotspot and 4G/5G.",
+  "conditions": "Claim in the official app; new-user limits, per-account or per-device limits and whether a card is needed are not stated (unverified).",
+  "steps": [
+   "Download the BeachSIM app (App Store / Google Play) and sign up",
+   "Claim the free 1GB trial eSIM in the app",
+   "Install the eSIM as guided and use it within 3 days of activation"
+  ],
+  "risk": "No official offer terms: the full country list, when the 3 days start, new-user limits, and whether a number or hotspot is included are unverified; no end date, so it may disappear anytime; 1GB only covers maps and messaging.",
+  "source": "BeachSIM homepage and site-wide banner (beachsim.com, read 2026-12-03: up to 1GB free for 3 days after installing the app, \"wherever you are\"; FAQ and terms carry no offer terms)"
  }
 }
