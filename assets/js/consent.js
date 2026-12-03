@@ -114,7 +114,12 @@
   function inConsentRegion() {
     try {
       var tz = Intl.DateTimeFormat().resolvedOptions().timeZone || "";
-      return /^Europe\//.test(tz) || /^Atlantic\/(Canary|Madeira|Reykjavik|Faroe)$/.test(tz);
+      /* Europe/* 之外还属于 EU/EEA 的时区：葡萄牙亚速尔 / 马德拉、西班牙加那利 / 休达、
+         塞浦路斯、法国海外省（瓜德罗普、马提尼克、法属圭亚那、留尼汪、马约特）与法属圣马丁
+         （America/Marigot；荷属 Lower_Princes 与圣巴泰勒米不在欧盟内，不列入）。 */
+      return /^Europe\//.test(tz) ||
+        /^Atlantic\/(Canary|Madeira|Azores|Reykjavik|Faroe)$/.test(tz) ||
+        /^(Asia\/(Nicosia|Famagusta)|Africa\/Ceuta|America\/(Guadeloupe|Martinique|Cayenne|Marigot)|Indian\/(Reunion|Mayotte))$/.test(tz);
     } catch (err) { return false; }
   }
 

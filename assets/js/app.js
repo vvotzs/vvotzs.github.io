@@ -1823,7 +1823,7 @@
         '<div class="cf-head">' +
           '<div class="cf-hmain"><span class="cf-eyebrow"></span>' +
             '<h2 class="cf-title" id="cf-title"></h2><span class="cf-badge" hidden></span></div>' +
-          '<button class="cf-close" type="button" aria-label="' + '关闭' + '">\u00d7</button>' +
+          '<button class="cf-close" type="button" aria-label="' + (LANG === "en" ? "Close" : "关闭") + '">\u00d7</button>' +
         '</div>' +
         '<div class="cf-text"></div>' +
         '<div class="cf-foot"><span class="cf-foot-dot" aria-hidden="true"></span><span class="cf-foot-t"></span></div>' +
