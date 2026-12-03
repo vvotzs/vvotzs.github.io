@@ -36,8 +36,8 @@ U: dict[str, tuple[str, str]] = {
     "lang_switch_aria": ("切换为英文版", "Switch to Chinese"),
     # 首屏
     "hero_h1": ("羊毛情报局•全球免费资源与优惠情报", "Deal Hunter"),
-    "hero_tag": ("全球优惠人工核验 · 每日更新",
-                 "Verified global deals · updated daily"),
+    "hero_tag": ("AI·云·eSIM·海外卡羊毛，每日核验",
+                 "AI, cloud, eSIM & card deals"),
     # 首屏行内的 Telegram 群徽标是纯 SVG 图形（无可见文字），文案只用在 aria-label / title 上
     # （复用下面的 submit_tg_aria），不再需要长短两种可见写法。
     "updated": ("北京时间 {t} 更新", "Updated {t} (UTC+8)"),
