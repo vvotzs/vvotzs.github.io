@@ -798,41 +798,44 @@ CAT_SECTIONS: dict[str, list[dict[str, object]]] = {
         },
     ],
     "crypto": [
+        # 2026-12-04 重分节：交易所奖励 / 限时活动 / 空投、积分与 U 卡 / 更多。
+        # 判定只看标题与品牌（build_site.crypto_section）；「更多」只挂指南文章，不收优惠条目。
         {
             "key": "exchange",
-            "h2": ("交易所新人奖励与开户金", "Exchange sign-up rewards"),
+            "h2": ("交易所新人奖励", "Exchange sign-up rewards"),
             "lead": (
-                "注册、入金、完成一笔交易就能拿的现金或代币奖励，写清 KYC 等级、交易量门槛与提现条件。",
-                "Cash or token rewards for signing up, depositing and trading once, with KYC level, volume "
-                "thresholds and withdrawal rules stated.",
-            ),
-        },
-        {
-            "key": "airdrop",
-            "h2": ("空投任务与积分计划", "Airdrop quests and points programs"),
-            "lead": (
-                "测试网任务、积分计划与空投快照，含是否要持币、是否要交互 gas，以及「积分不等于代币」的兑换规则。",
-                "Testnet quests, points programs and airdrop snapshots, including whether you must hold tokens or "
-                "pay gas, and how points convert to tokens.",
+                "注册、KYC、入金或完成一笔交易后发的手续费券、USDT 券或代币，写清 KYC 等级、交易量门槛与可提现条件。",
+                "Fee vouchers, USDT vouchers or tokens for signing up, passing KYC, depositing or trading once, "
+                "with KYC level, volume thresholds and withdrawal rules stated.",
             ),
         },
         {
             "key": "trading",
-            "h2": ("交易赛、模拟盘与返佣活动", "Trading competitions and rebates"),
+            "h2": ("限时活动：交易赛、黑客松与悬赏", "Limited-time contests, hackathons and bounties"),
             "lead": (
-                "模拟盘比赛、合约交易赛与手续费返佣：多数不需要真钱，但排名奖集中在头部，按参与成本判断值不值得花时间。",
-                "Paper-trading contests, futures competitions and fee rebates — most need no real money, but "
-                "prizes concentrate at the top.",
+                "模拟盘交易赛、链上黑客松、代理比赛与开发悬赏：多数免费参加，但奖金集中在头部，"
+                "写清是否要钱包、KYC、发奖币种与参与成本。",
+                "Paper-trading contests, on-chain hackathons, agent competitions and dev bounties — most are free "
+                "to enter, but prizes concentrate at the top; wallet, KYC, payout token and entry cost are stated.",
             ),
         },
-        # 2026-12-03 Zov：「近期截止」整节从全站删掉（AI / 云 / Crypto / 软件 / 银行一致），
-        # 专题只按业务划分，不再让时间维度把条目从业务小节里抽走。
+        {
+            "key": "airdrop",
+            "h2": ("空投、积分与 U 卡", "Airdrops, points and crypto cards"),
+            "lead": (
+                "加密 U 卡消费返现、用币买礼品卡的折扣，以及积分计划、空投与免费试挖；"
+                "云挖矿与算力的产量随全网难度和币价浮动，卡片上的估值不是保底收益。",
+                "Crypto card cashback, discounts on gift cards bought with crypto, plus points programs, airdrops "
+                "and free trial mining — cloud-mining output moves with network difficulty and coin price, so the "
+                "estimate on each card is not a guaranteed return.",
+            ),
+        },
         {
             "key": "more",
-            "h2": ("更多 Crypto 优惠", "More crypto deals"),
+            "h2": ("更多：指南与归档", "More: guides and archive"),
             "lead": (
-                "其余仍在进行中的 Crypto 相关优惠，区内按综合打分排序。",
-                "Everything else still live, ordered by our combined score.",
+                "本区的长期指南与说明；已结束的活动在归档里可随时回查。",
+                "Evergreen guides for this section; ended deals live in the archive.",
             ),
         },
     ],

@@ -4159,9 +4159,9 @@ CAT_SECT_SHORT: dict[str, dict[str, tuple[tuple[str, ...], tuple[str, ...]]]] = 
         "more": (("更多...",), ("More...",)),
     },
     "crypto": {
-        "exchange": (("新人", "奖励"), ("Exchange",)),
-        "airdrop": (("空投", "任务"), ("Airdrops",)),
-        "trading": (("交易", "活动"), ("Trading",)),
+        "exchange": (("交易所", "奖励"), ("Exchanges",)),
+        "trading": (("限时", "活动"), ("Contests",)),
+        "airdrop": (("空投", "积分"), ("Airdrops", "& cards")),
         "more": (("更多...",), ("More...",)),
     },
     "software": {
@@ -4306,6 +4306,10 @@ SECT_PIN: dict[str, str] = {
     "extraorbital-free-tier-agents": "always",
     # cloud：新客 Token 量包 30 天有效，标题没写美元额度，按新客体验金算
     "scnet-maas-new-user-tokens": "credits",
+    # crypto（2026-12-04 重分节）：ECOS 两条（攒算力 / 免费试挖）标题里的「赛事」「免绑卡」
+    # 容易被误判，点名进「空投、积分与 U 卡」
+    "ecos-rewards-500thd-500btc": "airdrop",
+    "ecos-trial-mining-s21xp-30d": "airdrop",
     # 汇款产品的返现：返利网只是渠道，产品本身是汇款，归 remit
     "worldremit-quidco-uk-cashback": "remit",
     "remitly-uk-cashback": "remit",
@@ -4495,6 +4499,44 @@ def cloud_section(deal: dict) -> str:
     return "hosting"
 
 
+# ------------------- crypto 重分节（2026-12-04）
+# 只看标题与品牌，不看正文（正文里的「任务」「测试网」「竞赛」「交易量」原来把黑客松、
+# 悬赏和 ECOS 拉进空投节，把 AI 代理比赛拉进交易赛节）。判定顺序，先中先得：
+#   1. U 卡 / 用币消费、积分 / 空投 / 算力 → airdrop（排在交易所前，Bitget Wallet Card 不会被品牌抢走）
+#   2. 交易赛 / 模拟盘 / 黑客松 / 悬赏      → trading（限时活动）
+#   3. 交易所品牌                            → exchange
+# 拉丁词按词边界比（gate 不会命中 gateway / delegate），中文按子串；
+# 不用单字「卡」（「免绑卡」）和单字「赛」（ECOS「Achievers赛事」）。
+# 「更多」只留给指南文章，不收优惠条目；判不准的用 SECT_PIN 点名。
+CRYPTO_CARD_HINTS: tuple[str, ...] = (
+    "u卡", "u 卡", "虚拟卡", "visa卡", "开卡", "礼品卡", "card", "visa", "mastercard", "gift card",
+    "bitrefill", "coinsbee",
+)
+CRYPTO_POINTS_HINTS: tuple[str, ...] = (
+    "算力", "挖矿", "mining", "积分", "points", "空投", "airdrop", "抽奖", "sweepstakes", "快照",
+)
+CRYPTO_CONTEST_HINTS: tuple[str, ...] = (
+    "模拟盘", "交易赛", "预测赛", "黑客松", "hackathon", "buildathon", "悬赏", "bounty", "bounties",
+    "审计赛", "竞赛", "比赛", "arena",
+)
+CRYPTO_EXCHANGE_HINTS: tuple[str, ...] = (
+    "交易所", "exchange", "binance", "okx", "bybit", "bitget", "gate", "coinbase", "kraken", "htx",
+    "mexc", "kucoin",
+)
+
+
+def crypto_section(deal: dict) -> str:
+    """crypto 分类页的小节 key（airdrop / trading / exchange）；都不中返回空串。"""
+    head = (str(deal.get("title") or "") + " " + str(deal.get("brand") or "")).lower()
+    if any(_has_phrase(head, w) for w in CRYPTO_CARD_HINTS + CRYPTO_POINTS_HINTS):
+        return "airdrop"
+    if any(_has_phrase(head, w) for w in CRYPTO_CONTEST_HINTS):
+        return "trading"
+    if any(_has_phrase(head, w) for w in CRYPTO_EXCHANGE_HINTS):
+        return "exchange"
+    return ""
+
+
 # ------------------- AI「免费 GPU 算力」小节（2026-12-04 Zov：从 cloud 挪来）
 # 标题在说「免费显卡 / Notebook GPU / H100 / MI300X」的条目；标题同时卖 API / Token 的
 # （AMD AI Developer Program 这类 API 额度礼包）仍留在「免费额度」。
@@ -4527,6 +4569,8 @@ def sect_match(key: str, deal: dict, today, slug: str = "") -> bool:
     """
     if slug == "cloud":
         return key != "more" and cloud_section(deal) == key
+    if slug == "crypto":
+        return key != "more" and crypto_section(deal) == key
     if slug == "ai":
         if key == "gpu":
             return is_ai_gpu_deal(deal)
