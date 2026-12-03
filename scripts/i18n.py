@@ -444,8 +444,8 @@ CATEGORY_PAGE: dict[str, dict[str, tuple[str, str]]] = {
         ),
     },
     "bank": {
-        # 2026-12-03：bank 定成 6 个业务小节（开户 / 券商与投资 / 数字钱包与支付 / 跨境汇款 /
-        # 返利平台与信用卡 / 更多…），H1、title、lead、desc 里把「券商与投资」「数字钱包」
+        # 2026-12-03：bank 定成业务小节（2026-12-04 起 5 节：开户奖励（含券商）/ 钱包与支付 /
+        # 跨境汇款 / 积分返现 / 更多），H1、title、lead、desc 里把「券商与投资」「数字钱包」
         # 一起写进去；句式仍是「关键词 + · 羊毛情报局」，不再出现「优惠大全」。
         "h1": ("海外银行开户奖励、券商与投资、数字钱包与 Cashback 返利 · 跨境汇款",
                "Bank Bonuses, Brokerage, Digital Wallets and Card Cashback · Transfers"),
@@ -679,25 +679,20 @@ CAT_SECTIONS: dict[str, list[dict[str, object]]] = {
         },
     ],
     "bank": [
+        # 2026-12-04 重分节：5 节（开户奖励 / 钱包与支付 / 跨境汇款 / 积分返现 / 更多）。
+        # 原「券商与投资」并进开户奖励（锚点 #sec-brokerage 删除）；「更多」只挂指南文章
+        # （CAT_GUIDE_SLUGS），优惠条目一律归进前 4 节，判不准的用 SECT_PIN 点名。
         {
             "key": "signup",
-            "h2": ("开户奖励（Checking / Savings 现金奖励）", "Account sign-up bonuses"),
+            "h2": ("开户奖励（Checking / Savings / 券商）", "Account sign-up bonuses"),
             "lead": (
-                "开美国或其他地区银行账户就能拿的现金奖励，多数要求入金一笔、留存 60–90 天并完成若干笔刷卡；"
+                "开美国或其他地区银行账户拿的现金或礼券奖励，少数是新户加息、免月费；券商开户送股或送现金也在这里。"
+                "多数要求入金一笔、留存 60–90 天并完成若干笔刷卡，券商另看持仓留存期；"
                 "卡片上的金额是按最低门槛估算的到手值。",
-                "Cash bonuses for opening a US or overseas bank account; most require a deposit, a 60–90 day "
-                "balance and a few card transactions — the amount shown is the realistic payout.",
-            ),
-        },
-        {
-            "key": "brokerage",
-            "h2": ("券商与投资开户（股票 / ISA / 碎股）", "Brokerage & Investing Bonuses"),
-            "lead": (
-                "券商与投资平台的开户礼与推荐奖励：美股碎股、ISA / SIPP 账户返现、按入金金额分档的现金奖励；"
-                "留意入金门槛、持仓留存期（多数 3–12 个月）与提现 / 账户管理费。",
-                "Opening bonuses and referral rewards at brokers and investment platforms: US fractional "
-                "shares, ISA / SIPP cashback and deposit-tiered bonuses — mind the deposit minimum, the "
-                "holding period (usually 3–12 months) and withdrawal or account fees.",
+                "Cash or gift-card bonuses for opening a US or overseas bank account, plus a few new-customer rate "
+                "boosts and fee waivers; free shares or cash for opening a brokerage account sit here too. Most "
+                "require a deposit, a 60–90 day balance and a few card transactions, and brokers add a holding "
+                "period — the amount shown is the realistic payout.",
             ),
         },
         {
@@ -705,7 +700,7 @@ CAT_SECTIONS: dict[str, list[dict[str, object]]] = {
             # 把数字钱包 / BNPL / 移动支付（PayPal、Klarna、Clearpay、Satispay、手机八达通）
             # 和原来的 U 卡、虚拟卡放在同一节；key 仍叫 ucard，锚点 #sec-ucard 不变。
             "key": "ucard",
-            "h2": ("数字钱包与支付（U 卡 / 虚拟卡 / 先买后付）", "Digital Wallets, Virtual Cards & Payments"),
+            "h2": ("数字钱包与支付（U 卡 / 虚拟卡 / 先买后付）", "Digital wallets, virtual cards and payments"),
             "lead": (
                 "U 卡、虚拟卡与数字钱包的返现、免手续费与开卡礼，含先买后付与移动支付的新客奖励，"
                 "以及是否需要当地身份与实名要求。",
@@ -717,8 +712,7 @@ CAT_SECTIONS: dict[str, list[dict[str, object]]] = {
             "key": "remit",
             # 2026-12-03 Zov：去掉「与邀请奖励」——这一节讲的是汇款通道本身
             # （首笔免费、汇率、到账时间），不再用 referral 当标题。
-            "h2": ("跨境汇款（Wise / Remitly / Sendwave）",
-                   "Cross-Border Transfers & Remittances (Wise / Remitly / Sendwave)"),
+            "h2": ("跨境汇款与转账（Wise / Remitly / Sendwave）", "Cross-border transfers"),
             "lead": (
                 "首笔免手续费、汇率与到账时间的差别；注意汇款金额下限、到账时间与地区限制。",
                 "First-transfer fee waivers, exchange rates and delivery times — mind the amount minimum, "
@@ -727,22 +721,21 @@ CAT_SECTIONS: dict[str, list[dict[str, object]]] = {
         },
         {
             "key": "cashback",
-            "h2": ("返利平台与信用卡奖励（Cashback & Cards）", "Cashback portals and credit card bonuses"),
+            "h2": ("积分返现与信用卡奖励", "Points, cashback and credit card rewards"),
             "lead": (
-                "现金返利网与信用卡开卡礼：Quidco、TopCashback、ShopBack 这类返现平台的新会员与推荐奖励，"
-                "以及刷满消费门槛换现金、积分或里程的信用卡开卡礼；到账方式与年费写在每条卡片里。",
-                "Cashback portals such as Quidco, TopCashback and ShopBack, plus credit card sign-up bonuses "
-                "paid in cash, points or miles — payout method and annual fee sit on each card.",
+                "以信用卡为主：开卡礼刷满消费门槛换现金、积分或里程，以及持卡消费返现（含境外消费返现活动）；"
+                "也收 Quidco 这类返利网的新会员奖励和推荐奖励。到账方式与年费写在每条卡片里。",
+                "Mostly credit cards: sign-up bonuses paid in cash, points or miles once you hit the spend, plus "
+                "cashback on everyday and overseas card spending; also new-member bonuses from cashback sites "
+                "such as Quidco, and referral rewards. Payout method and annual fee sit on each card.",
             ),
         },
-        # 2026-12-03 Zov：「近期截止」整节删掉——bank 只按业务划分 6 节，
-        # 不再让时间维度把开户 / 钱包 / 汇款条目从业务节里抽走。
         {
             "key": "more",
-            "h2": ("更多银行、返利与汇款优惠", "More banking, cashback & transfer deals"),
+            "h2": ("更多：指南与归档", "More: guides and archive"),
             "lead": (
-                "其余仍在进行中的银行与跨境相关优惠，区内按综合打分排序。",
-                "Everything else still live in this category, ordered by our combined score.",
+                "开户、汇款与返现的长期指南；已结束的优惠见归档。",
+                "Evergreen guides on accounts, transfers and cashback; ended deals live in the archive.",
             ),
         },
     ],

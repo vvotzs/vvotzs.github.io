@@ -4145,10 +4145,9 @@ CAT_SECT_SHORT: dict[str, dict[str, tuple[tuple[str, ...], tuple[str, ...]]]] = 
     },
     "bank": {
         "signup": (("开户", "奖励"), ("Sign-up",)),
-        "brokerage": (("券商/", "投资"), ("Brokerage",)),
         "ucard": (("钱包", "与支付"), ("Wallets", "& pay")),
-        "remit": (("跨境", "汇款"), ("Remittance",)),
-        "cashback": (("返利/", "信用卡"), ("Cashback", "& cards")),
+        "remit": (("跨境", "汇款"), ("Transfers",)),
+        "cashback": (("积分", "返现"), ("Points", "& cashback")),
         "more": (("更多...",), ("More...",)),
     },
     "cloud": {
@@ -4259,21 +4258,25 @@ CARD_EXCLUDE_REMIT: tuple[str, ...] = (
 # 与储蓄账户礼写在同一条里），关键词判不出来，人工点名到小节。
 # 只写 id：数据一改标题，普通关键词规则照旧生效（2026-12-03 首次分桶时补）。
 SECT_PIN: dict[str, str] = {
-    # 券商 / 投资账户（2026-12-03 Zov 拍板新增 brokerage 小节）：标题里没有「券商 / 碎股 / ISA」
-    # 这类通词的（Schwab 只写品牌、Webull 写「送 5 股」）点名到 brokerage，
-    # 否则会被 signup 的「开户」「直存」先收走。
-    "clearstreet-3pct-cash-match": "brokerage",
-    "investengine-referral-20-200": "brokerage",
-    "robinhood-uk-free-stock": "brokerage",
-    "quilter-invest-isa-100": "brokerage",
-    "freetrade-free-share-10-100": "brokerage",
-    "fidelity-uk-refer-100-amazon": "brokerage",
-    "schwab-referral-brokerage-1000": "brokerage",
-    "wealthify-referral-50": "brokerage",
-    "ig-uk-refer-free-share-1000": "brokerage",
-    "webull-uk-5-free-shares": "brokerage",
-    "webull-sg-singsaver-260": "brokerage",
-    "trading212-au-bonus-shares": "brokerage",
+    # 券商 / 投资账户：2026-12-04 把原 brokerage 小节并进 signup（开户奖励），
+    # 券商开户送股、送现金也算开户奖励。标题里没有「券商 / 碎股 / ISA」这类通词的
+    # （Schwab 只写品牌、Webull 写「送 5 股」）照旧点名，免得被 remit / ucard 的词表抢走。
+    "clearstreet-3pct-cash-match": "signup",
+    "investengine-referral-20-200": "signup",
+    "robinhood-uk-free-stock": "signup",
+    "quilter-invest-isa-100": "signup",
+    "freetrade-free-share-10-100": "signup",
+    "fidelity-uk-refer-100-amazon": "signup",
+    "schwab-referral-brokerage-1000": "signup",
+    "wealthify-referral-50": "signup",
+    "ig-uk-refer-free-share-1000": "signup",
+    "webull-uk-5-free-shares": "signup",
+    "webull-sg-singsaver-260": "signup",
+    "trading212-au-bonus-shares": "signup",
+    # Revolut 既像数字银行也像钱包：奖励形式是开户、入金、刷卡，和 Monzo / Chase UK 同类，
+    # 显式点名到 signup，不再靠「signup 排在 ucard 前面」碰巧决定（2026-12-04）。
+    "revolut-uk-signup-20": "signup",
+    "revolut-referral": "signup",
     # 数字钱包 / U 卡 / 预付卡 / 旅行卡 / BNPL（2026-12-03 第 3 节扩成「数字钱包与支付」）：
     # 产品名里没有「虚拟卡 / U 卡」这类词，或者原来被正文的「开户」「开户费」「转账」抢到
     # signup / remit，一律点名到 ucard（锚点 #sec-ucard 不变）。
@@ -4287,11 +4290,18 @@ SECT_PIN: dict[str, str] = {
     "clearpay-invite-10": "ucard",
     "paypal-uk-25-invite": "ucard",
     "satispay-alba35-35-bonus": "ucard",
+    # 2026-12-04：Starryblu 是支付机构（不是银行），奖励是消费券；Remitly Global Card 是 Visa 借记卡
+    # + Stripe 账户。两条都因正文 / 标题里的「开户」「银行账户」被 signup 收走，点名回 ucard。
+    "starryblu-60sgd-signup": "ucard",
+    "remitly-us-global-card": "ucard",
     # 信用卡开卡礼，但亮点里同时写了「按账户不同」「只开储蓄账户则…」
     "citi-strata-elite-75k-rakuten-300": "cashback",
     "trust-bank-sg-refer-and-earn": "cashback",
     # 标题只写「UOB EVOL 卡」，「信用卡」二字只在亮点里
     "uob-evol-singsaver-400-sg": "cashback",
+    # Snoop 记账 App 邀好友（双方各 £5 Amazon 卡）：is_cashback_deal 故意不按关键词收它，
+    # 2026-12-04 人工点名进「积分返现」（推荐奖励），「更多」不再收优惠条目。
+    "snoop-uk-invite-5-amazon": "cashback",
     # cloud（2026-12-04 重分节）：标题里的「AI额度$5」只是免费层附带的一项，整条是永久免费云资源
     "extraorbital-free-tier-agents": "always",
     # cloud：新客 Token 量包 30 天有效，标题没写美元额度，按新客体验金算
@@ -4302,9 +4312,9 @@ SECT_PIN: dict[str, str] = {
 }
 
 
-# ------------------- bank「券商与投资」小节（2026-12-03 Zov 拍板新增）
+# ------------------- bank 券商与投资判定（2026-12-03 新增为独立小节，2026-12-04 并进 signup「开户奖励」）
 # 券商 / 投资平台的开户礼与推荐奖励（碎股、ISA / SIPP、按入金分档的现金）：产品是投资账户，
-# 不是银行支票 / 储蓄账户，单列一节；判定只看标题与品牌，避免被「开户」「直存」这些达标条件抢走。
+# 不是银行支票 / 储蓄账户，先认出来直接归 signup；判定只看标题与品牌，避免被「开户」「直存」这些达标条件抢走。
 # 反例：银行自己发的新客包（ZA Bank 的「美股券」、Trust Bank 的「股票奖励」）里也会出现
 # 「股票 / 投资」，所以标题写了银行 / 信用卡 / 借记卡 / 汇款 / 钱包的一律先排除。
 BROKERAGE_HINTS: tuple[str, ...] = (
@@ -4527,10 +4537,10 @@ def sect_match(key: str, deal: dict, today, slug: str = "") -> bool:
             return is_cashback_deal(deal)
         if key != "more" and is_cashback_deal(deal):
             return False
-        # 2026-12-03：券商 / 投资账户与数字钱包各自成节，只进自己那一节
-        # （否则 signup 的「开户」「直存」、remit 的「转账」会把它们先收走）。
-        if key == "brokerage":
-            return is_brokerage_deal(deal)
+        # 2026-12-04：券商 / 投资账户不再单列，并进 signup（开户奖励）；
+        # 仍先认出来直接归 signup，免得被 ucard / remit 的「转账」「借记卡」抢走。
+        if key == "signup" and is_brokerage_deal(deal):
+            return True
         if key != "more" and is_brokerage_deal(deal):
             return False
     if key == "free":
@@ -4587,7 +4597,8 @@ def split_cat_sections(slug: str, deals: list[dict], today) -> list[tuple[dict, 
         return []
     buckets: dict[str, list[dict]] = {str(m["key"]): [] for m in meta}
     rest: list[dict] = []
-    # 2026-12-03 Zov：bank 改成纯业务 6 节（signup / brokerage / ucard / remit / cashback / more），
+    # 2026-12-03 Zov：bank 改成纯业务小节；2026-12-04 起为 5 节（signup / ucard / remit / cashback / more，
+    # 原 brokerage 并进 signup，「更多」只挂指南），
     # 没有时间维度的「近期截止」，所以这里也不再做到期优先；其余 5 个分类照旧。
     for deal in deals:
         # 人工点名（SECT_PIN）：关键词判不出类型的条目由这里定小节；
