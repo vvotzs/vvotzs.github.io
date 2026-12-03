@@ -75,6 +75,8 @@ from common import (  # noqa: E402
     ensure_added_at,
     guide_path,
     guide_url,
+    guides_index_path,
+    guides_index_url,
     lastmod_of,
     now_local,
     parse_date,
@@ -388,12 +390,9 @@ SUBMIT_ENDPOINT = (
     "AKfycbytBigdTS4LTwtRh6K_jiTPXHOf-6MvljhVuYFDZ9VLfUuTmzgNqNATK_oX2UELJzCJTg/exec"
 )
 TG_GROUP_URL = "https://t.me/+aAqP0DbW_YMxMmNh"
-# Jun 自己的 Blogger 博客：只在中英文首页（/、/en/）的顶栏右上角挂一枚徽标（2026-11-25 要求；
-# 2026-11-26 收敛为仅首页，分类页 / 详情页 / 合规页一律不挂）。
-BLOGGER_URL = "https://6yfz.blogspot.com"
-# Sendwave 邀请落地页（Jun 自己的 UK→GCash 指引页，邀请码 JZHANG，新人首笔减 £10）：
-# 挂在 Blogger 徽标正下方，同样只在首页出现（2026-11-26 要求，同日收敛为仅首页）。
-SENDWAVE_URL = "https://sw-JZHANG.antideploy.app"
+# 2026-12-03：顶栏右上角原来的 Blogger 徽标与首页挂件栈（Sendwave 徽标 + 小企鹅）
+# 全部下线，换成一枚指向「实操指南」汇总页 /guides/ 的暖橙胶囊（中英各自跳本语言版）。
+# 旧的 BLOGGER_URL / SENDWAVE_URL 常量一并删除；deals.json 里正常的 Sendwave 优惠条目不受影响。
 
 # OG / Twitter 分享封面（og-cover*.jpg，线上引用；同名 PNG 只是母版）的缓存版本参数。
 # Telegram、X、WhatsApp 等平台会把抓过的封面长缓存，换图后不加新参数就不会重抓；
@@ -527,97 +526,48 @@ def hero_tg_badge() -> str:
     )
 
 
-# 右上角的 Blogger 徽标（Jun 2026-11-25 要求）：亮橙圆角方块 + 白色 B，只在首页（/、/en/）
-# 的顶栏出现；分类页、详情页与合规页一律不放（2026-11-26 Jun 拍板收敛）。图形取自官方 Simple Icons 的 Blogger
-# 路径，但拆成两笔：底块用「亮橙 Skinny 橙」#FF5722 的圆角方，B 单独填白（原路径是
-# 一整块「方块挖空 B」，直接填色只能得到一枚与页面同色的 B，白字出不来）。
-# 桌面 36px / 手机 26px，比首屏那枚 12×12 的小图形大一档；闪光是 CSS 伪元素在
-# overflow:hidden 的底块里扫过，不占布局、不影响行高、也不会撑出横向滚动条。
-def blogger_badge() -> str:
-    return (
-        f'<a class="top-blog" href="{BLOGGER_URL}" target="_blank" rel="noopener noreferrer" '
-        f'{al(*U["blog_aria"])} {tt(*U["blog_aria"])}>'
-        '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">'
-        '<rect x="0" y="0" width="24" height="24" rx="5.6" fill="#FF5722"/>'
-        '<path fill="#FFFFFF" fill-rule="evenodd" d="M12 3.975H9c-2.775 0-5.025 2.25-5.025 5.025v6c0 2.774 2.25 5.024 '
-        '5.025 5.024h6c2.774 0 5.024-2.25 5.024-5.024v-3.975c0-.6-.45-1.05-1.05-1.05H18c-.524 0-.976-.45-.976-.976 '
-        '0-2.776-2.25-5.026-5.024-5.026zm3.074 12H9c-.525 0-.975-.45-.975-.975s.45-.976.975-.976h6.074c.526 0 '
-        '.977.45.977.976s-.45.976-.975.976zm-2.55-7.95c.527 0 .976.45.976.975s-.45.975-.975.975h-3.6c-.525 '
-        '0-.976-.45-.976-.975s.45-.975.975-.975h3.6z"/>'
-        '</svg></a>'
-    )
+# 右上角的「实操指南」胶囊（2026-12-03 Zov 指令：把原来的 Blogger 徽标整体换成指南汇总页入口）。
+# 只在中英首页（/、/en/）的顶栏右上角挂这一枚 —— 与旧 Blogger 徽标同一个位置、同一个尺寸档，
+# 中英各自跳本语言的汇总页（/guides/ 与 /en/guides/）；其余页面的入口在页脚与子指南面包屑里。
+# 造型沿用 orange-cloud：浅桃磨砂底 + 亮橙描边 + 焦糖棕字，宽度只跟文案走（实测 84px / 手机 58px），
+# 不换行、不撑高顶栏；扫光仍由 CSS 伪元素做（纯 transform，不参与布局）。
+# 图标是自制的折页手册：浅桃 #FDE4D0 页身、亮橙 #F38020 折角与描边、焦糖棕 #9A4A10 书签与条目线，
+# 24×24 viewBox、1.7 描边，缩到 15px 仍然认得出是「一本翻开的指南」。
+def guides_icon() -> str:
+    """「实操指南」胶囊左侧的自制小图标：一页折角的手册 + 两条正文线。
 
-
-def sendwave_badge() -> str:
-    """Blogger 徽标正下方的 Sendwave 徽标（Jun 2026-11-26 要求）。
-
-    视觉照 Jun 的两张参考图：亮黄底（#F7EA00）圆角方块 + 官方 SW_Symbol 的深酒红
-    （#3C0F19）双波浪 S，方块底部压一条深色小圆角横幅写「新人£10」（参考国内 App
-    节日图标在图标底部叠底条的做法）；方块正下方再用 10px 纯文本写「站长亲测」。
-    尺寸与 .top-blog 一致（桌面 52 / 手机 34），右缘对齐：两枚徽标的竖直中线重合，
-    看上去就是一个挂在 Blogger 徽标下面的小挂牌。
-    抖动、扫光全是 CSS 的 transform 动画，不参与布局；图标本身是内联 SVG +
-    纯文本，不引额外请求。只在首页（/、/en/）输出；分类页、详情页与合规页都不出现
-    （2026-11-26 Jun 拍板收敛为仅首页，顺带解决分类页手机端右上角语言切换被遮挡）。
-
-    2026-11-26 Jun 追加：黄色方框顶边上再来一只旧版官方小企鹅（挥手造型，
-    assets/img/sw-penguin.webp，抠掉黄底、透明背景），脚丫踩着黄框顶边左右散步；
-    「站长亲测 / Tested」先做成企鹅头顶的小气泡（Jun #18005），当晚又按 Jun 的选择卡
-    追加项改成企鹅**举在胸前的小牌子**（省出头顶空间给整组挂件上收）。它是纯装饰：
-    在 <a> 之外、aria-hidden、pointer-events:none，不拦点击也不跳转；写法和步态全在
-    CSS（.sw-pet / .sw-pet-tag / @keyframes swPace / swTagPace / swWaddle），不占文档流。
-
-    牌子必须是 .sw-pet-i（做 scaleX 转身的那层）的**兄弟**而不是子节点，这样企鹅掉头
-    时只有图片镜像，牌子上的字永远正着（Jun #18005 特别叮嘱，2026-11-26 晚再次强调）。
-    """
-    _S_PATHS = (
-        '<path d="M119.295 69.18C119.755 66.185 120 63.12 120 60C120 58.18 119.92 56.38 119.76 '
-        '54.605C118.36 39.165 105.99 26.18 78.845 26.18H63.11C59.34 26.18 42.855 25.92 42.855 '
-        '18.885C42.855 9.87999 76.03 8.47001 99.325 15.74L99.735 15.06C89.155 5.695 75.245 0 60 '
-        '0C49.945 0 40.46 2.45 32.15 6.845C20.27 13.13 13.11 22.7 13.11 31.425C13.11 48.085 '
-        '27.655 54.735 45.505 54.735C52.395 54.735 77.435 54.735 83.395 54.735C99.605 54.735 '
-        '117.18 54.49 118.54 69.18H119.295Z" fill="#3C0F19"/>'
-        '<path d="M0.704987 50.8199C0.244987 53.8149 0 56.8799 0 59.9999C0 61.8199 0.0799902 '
-        '63.6199 0.23999 65.3949C1.63999 80.8349 14.01 93.8199 41.155 93.8199H56.89C60.66 '
-        '93.8199 77.145 94.0799 77.145 101.115C77.145 110.12 43.97 111.53 20.675 104.26L20.265 '
-        '104.94C30.845 114.305 44.755 120 60 120C70.055 120 79.54 117.55 87.85 113.155C99.73 '
-        '106.87 106.89 97.2999 106.89 88.575C106.89 71.915 92.345 65.0949 74.495 65.0949C67.605 '
-        '65.0949 42.565 65.2599 36.605 65.2599C20.395 65.2599 2.81999 65.5049 1.45999 50.8149H0.704987V50.8199Z" '
-        'fill="#3C0F19"/>'
-    )
-    return (
-        # 外层 <div class="sw-slot"> 由 home_badge_stack() 统一包住两枚徽标
-        '<span class="sw-pet" aria-hidden="true">'
-        f'<span class="sw-pet-tag">{ui("sw_note")}</span>'
-        '<span class="sw-pet-i">'
-        '<span class="sw-pet-sh"></span>'
-        '<img class="sw-pet-img" src="/assets/img/sw-penguin.webp" width="41" height="60" alt="" '
-        'loading="lazy" decoding="async" draggable="false">'
-        '</span>'
-        '</span>'
-        f'<a class="top-sw" href="{SENDWAVE_URL}" target="_blank" rel="nofollow sponsored noopener" '
-        f'{al(*U["sw_aria"])} {tt(*U["sw_aria"])}>'
-        '<span class="top-sw-ic" aria-hidden="true">'
-        '<svg class="top-sw-s" viewBox="0 0 120 120" aria-hidden="true" focusable="false">'
-        f'{_S_PATHS}</svg>'
-        f'<span class="top-sw-band">{ui("sw_band")}</span>'
-        '</span>'
-        '</a>'
-    )
-
-
-def home_badge_stack() -> str:
-    """首页右上角的挂件栈：只剩 Sendwave（带小企鹅与「站长亲测」小牌）。
-
-    Blogger 徽标在顶栏里（.top-blog），Sendwave 挂在它正下方，两枚竖成一条线。
-    TransferGo 那枚小挂牌 2026-12-01 按 Jun #28760「删掉transfergo的推广广告」整套删掉，
-    这里不再输出，CSS / i18n 里的 .top-tg 一并清干净。
-    只在首页（/、/en/）输出；分类页、详情页、合规页都不出现。
+    2026-12-03 按 orange-cloud 双色调自制（不用旧的 Blogger / 书本图标）：
+    页身纯白（在浅桃胶囊上才立得住，浅桃填充会糊成一团）、亮橙 #F38020 1.9 描边、
+    右上折角用浅桃 #FDE4D0 垫底、正文两条亮橙短线；24×24 viewBox，缩到 15px 仍是
+    一张清清楚楚的「折页指南」，桌面 3 倍图下折角也看得出来。
     """
     return (
-        '<div class="sw-slot">'
-        f'{sendwave_badge()}'
-        '</div>'
+        '<svg class="top-guides-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false">'
+        # 页身：白底 + 亮橙描边，右上角留出折角的位置
+        '<path d="M6.1 3.4h8.1l4.1 4.1v13.1H6.1z" fill="#FFFFFF" stroke="#F38020" '
+        'stroke-width="1.9" stroke-linejoin="round"/>'
+        # 折角：浅桃底 + 亮橙折线（折页的辨识点）
+        '<path d="M14.2 3.4v4.1h4.1" fill="#FDE4D0" stroke="#F38020" stroke-width="1.9" '
+        'stroke-linejoin="round"/>'
+        # 正文两条线：上长下短
+        '<path d="M9.1 12.6h6.1M9.1 16.3h4.2" stroke="#F38020" stroke-width="1.9" '
+        'stroke-linecap="round"/>'
+        '</svg>'
+    )
+
+
+def guides_badge() -> str:
+    """顶栏右上角的「实操指南 / Guides」胶囊（2026-12-03 替换 Blogger 徽标）。"""
+    label = ui("top_guides")
+    short = ui("top_guides_short")
+    aria_zh, aria_en = U["top_guides_aria"]
+    return (
+        f'<a class="top-guides" href="/{e(guides_index_path(CUR_LANG))}" '
+        f'{al(aria_zh, aria_en)} {tt(aria_zh, aria_en)}>'
+        f'{guides_icon()}'
+        f'<span class="top-guides-t">{e(label)}</span>'
+        # 手机端只显示这两字的短胶囊（桌面隐藏；桌面显示上面的「实操指南」）
+        f'<span class="top-guides-s">{e(short)}</span></a>'
     )
 
 
@@ -3035,8 +2985,11 @@ def legal_path(kind: str, lang: str) -> str:
 
 
 def legal_footer(lang: str) -> str:
-    """页脚那一行极简文字链接（首页 / 分类页 / 详情页 / 合规页共用）。
+    """页脚那一行极简文字链接（首页 / 分类页 / 详情页 / 合规页 / 指南页共用）。
 
+    2026-12-03：最前面先放「实操指南 / Guides」——顶栏胶囊只在首页出现，其余页面
+    （分类页、详情页、合规页）靠这一个词就能进汇总页；它单独一个 <a>，不算进
+    「站点信息」那个 aria 组，读屏不会把它当成合规链接。
     末尾的「Cookie 设置」沿用同一行小字，不额外占高度；它打开同意面板，
     面板本身是 position: fixed 的抽屉，打开前后都不推动页面（零 CLS）。
     """
@@ -3054,8 +3007,12 @@ def legal_footer(lang: str) -> str:
         if CONSENT_REQUIRED == "1" else ""
     )
     tail = sep + cookie if cookie else ""
+    guides = (
+        f'<a class="foot-guides" href="/{e(guides_index_path(lang))}">'
+        f'{e(ui("foot_guides"))}</a>{sep}'
+    )
     return (
-        f'<span class="foot-legal" {al(*U["legal_nav_aria"])}>'
+        f'{guides}<span class="foot-legal" {al(*U["legal_nav_aria"])}>'
         f'{links}{tail}</span>'
     )
 
@@ -3775,7 +3732,6 @@ CAT_SECT_SHORT: dict[str, dict[str, tuple[tuple[str, ...], tuple[str, ...]]]] = 
         "free": (("免费", "额度"), ("Free", "credits")),
         "student": (("学生", "优惠"), ("Students",)),
         "coding": (("编程", "工具"), ("Coding",)),
-        "ending": (("近期", "截止"), ("Ending", "soon")),
         "deposit": (("需要", "充值"), ("Top-ups",)),
         "more": (("更多...",), ("More...",)),
     },
@@ -3789,10 +3745,10 @@ CAT_SECT_SHORT: dict[str, dict[str, tuple[tuple[str, ...], tuple[str, ...]]]] = 
     },
     "bank": {
         "signup": (("开户", "奖励"), ("Sign-up",)),
-        "ucard": (("虚拟", "卡"), ("Virtual", "cards")),
+        "brokerage": (("券商/", "投资"), ("Brokerage",)),
+        "ucard": (("钱包", "与支付"), ("Wallets", "& pay")),
         "remit": (("跨境", "汇款"), ("Remittance",)),
         "cashback": (("返利/", "信用卡"), ("Cashback", "& cards")),
-        "ending": (("近期", "截止"), ("Ending", "soon")),
         "more": (("更多...",), ("More...",)),
     },
     "cloud": {
@@ -3800,14 +3756,12 @@ CAT_SECT_SHORT: dict[str, dict[str, tuple[tuple[str, ...], tuple[str, ...]]]] = 
         "credits": (("体验", "金"), ("Trial", "credits")),
         "hosting": (("VPS",), ("VPS",)),
         "domain": (("域名", "注册"), ("Domains",)),
-        "ending": (("近期", "截止"), ("Ending", "soon")),
         "more": (("更多...",), ("More...",)),
     },
     "crypto": {
         "exchange": (("新人", "奖励"), ("Exchange",)),
         "airdrop": (("空投", "任务"), ("Airdrops",)),
         "trading": (("交易", "活动"), ("Trading",)),
-        "ending": (("近期", "截止"), ("Ending", "soon")),
         "more": (("更多...",), ("More...",)),
     },
     "software": {
@@ -3815,13 +3769,12 @@ CAT_SECT_SHORT: dict[str, dict[str, tuple[tuple[str, ...], tuple[str, ...]]]] = 
         "developer": (("开发者", "礼包"), ("Dev", "packs")),
         "subscription": (("订阅", "折扣"), ("Discounts",)),
         "free": (("免费", "软件"), ("Freeware",)),
-        "ending": (("近期", "截止"), ("Ending", "soon")),
         "more": (("更多...",), ("More...",)),
     },
 }
 
 SECT_KEYWORDS: dict[str, tuple[str, ...]] = {
-    # 关键词一律小写比；命中任一即算该小节。结构化的判定（free / ending / euicc）在 sect_match 里。
+    # 关键词一律小写比；命中任一即算该小节。结构化的判定（free / euicc / cashback / brokerage / wallet）在 sect_match 里。
     # 词表只管「哪些词算」，命中在哪些字段算由下面的 SECT_HEAD_ONLY 说了算（2026-12-01 修正错桶）。
     "student": ("学生", "校园", "学籍", "在读", "教师", "老师", "教育", "student", "school", "campus",
                 "edu", "university", "scholarship"),
@@ -3905,14 +3858,34 @@ CARD_EXCLUDE_REMIT: tuple[str, ...] = (
 # 与储蓄账户礼写在同一条里），关键词判不出来，人工点名到小节。
 # 只写 id：数据一改标题，普通关键词规则照旧生效（2026-12-03 首次分桶时补）。
 SECT_PIN: dict[str, str] = {
-    # 券商开户送碎股：产品是投资账户而不是信用卡，归 signup（原来落「更多…」）
-    "webull-uk-5-free-shares": "signup",
-    "webull-sg-singsaver-260": "signup",
-    # U 卡 / 预付卡 / 旅行卡：原来被正文的「开户」「开户费」抢到 signup
+    # 券商 / 投资账户（2026-12-03 Zov 拍板新增 brokerage 小节）：标题里没有「券商 / 碎股 / ISA」
+    # 这类通词的（Schwab 只写品牌、Webull 写「送 5 股」）点名到 brokerage，
+    # 否则会被 signup 的「开户」「直存」先收走。
+    "clearstreet-3pct-cash-match": "brokerage",
+    "investengine-referral-20-200": "brokerage",
+    "robinhood-uk-free-stock": "brokerage",
+    "quilter-invest-isa-100": "brokerage",
+    "freetrade-free-share-10-100": "brokerage",
+    "fidelity-uk-refer-100-amazon": "brokerage",
+    "schwab-referral-brokerage-1000": "brokerage",
+    "wealthify-referral-50": "brokerage",
+    "ig-uk-refer-free-share-1000": "brokerage",
+    "webull-uk-5-free-shares": "brokerage",
+    "webull-sg-singsaver-260": "brokerage",
+    "trading212-au-bonus-shares": "brokerage",
+    # 数字钱包 / U 卡 / 预付卡 / 旅行卡 / BNPL（2026-12-03 第 3 节扩成「数字钱包与支付」）：
+    # 产品名里没有「虚拟卡 / U 卡」这类词，或者原来被正文的「开户」「开户费」「转账」抢到
+    # signup / remit，一律点名到 ucard（锚点 #sec-ucard 不变）。
     "infini-card-ai-50-cashback": "ucard",
     "solid-card-referral-10-60": "ucard",
     "youtrip-my-beta-3pct-cashback": "ucard",
     "octopus-mobile-welcome-150": "ucard",
+    "kast-5pct-fiat-funding-nov2026": "ucard",
+    "quppy-gb-iban-usdt-2026": "ucard",
+    "klarna-uk-card-referral-40-10": "ucard",
+    "clearpay-invite-10": "ucard",
+    "paypal-uk-25-invite": "ucard",
+    "satispay-alba35-35-bonus": "ucard",
     # 信用卡开卡礼，但亮点里同时写了「按账户不同」「只开储蓄账户则…」
     "citi-strata-elite-75k-rakuten-300": "cashback",
     "trust-bank-sg-refer-and-earn": "cashback",
@@ -3922,6 +3895,54 @@ SECT_PIN: dict[str, str] = {
     "worldremit-quidco-uk-cashback": "remit",
     "remitly-uk-cashback": "remit",
 }
+
+
+# ------------------- bank「券商与投资」小节（2026-12-03 Zov 拍板新增）
+# 券商 / 投资平台的开户礼与推荐奖励（碎股、ISA / SIPP、按入金分档的现金）：产品是投资账户，
+# 不是银行支票 / 储蓄账户，单列一节；判定只看标题与品牌，避免被「开户」「直存」这些达标条件抢走。
+# 反例：银行自己发的新客包（ZA Bank 的「美股券」、Trust Bank 的「股票奖励」）里也会出现
+# 「股票 / 投资」，所以标题写了银行 / 信用卡 / 借记卡 / 汇款 / 钱包的一律先排除。
+BROKERAGE_HINTS: tuple[str, ...] = (
+    "券商", "证券", "碎股", "美股", "股票", "投资", "isa", "sipp", "brokerage", "broker",
+    "invest", "investing", "investment", "stocks", "shares", "trading 212",
+)
+BROKERAGE_EXCLUDE: tuple[str, ...] = (
+    "银行", "bank", "支票", "储蓄", "定存", "checking", "savings", "信用卡", "credit card",
+    "visa", "mastercard", "借记", "debit", "虚拟", "virtual", "预付", "prepaid",
+    "汇款", "remit", "转账", "u卡", "u 卡", "钱包", "wallet", "paypal", "klarna", "clearpay",
+)
+
+
+def is_brokerage_deal(deal: dict) -> bool:
+    """这条优惠是不是「券商 / 投资账户」的开户礼或推荐奖励。"""
+    head = (str(deal.get("title") or "") + " " + str(deal.get("brand") or "")).lower()
+    if any(_has_phrase(head, w) for w in BROKERAGE_EXCLUDE):
+        return False
+    return any(_has_phrase(head, w) for w in BROKERAGE_HINTS)
+
+
+# ------------------- bank「数字钱包与支付」小节（2026-12-03 由「虚拟卡与 U 卡返现」扩成）
+# U 卡 / 虚拟卡 / 数字钱包 / BNPL / 移动支付：PayPal、Klarna、Clearpay、Satispay、手机八达通
+# 这类产品名里没有「虚拟卡」二字，只靠 SECT_KEYWORDS 会漏；这里补一份门面词表。
+# 同样先排除银行账户、汇款与券商（Sony Bank WALLET 是银行账户礼，不是钱包）。
+WALLET_HINTS: tuple[str, ...] = (
+    "u卡", "u 卡", "虚拟卡", "预付卡", "预付", "数字钱包", "钱包", "wallet", "paypal", "klarna",
+    "clearpay", "satispay", "octopus", "八达通", "alipay", "支付宝", "wechat", "微信支付",
+    "apple pay", "google pay", "bnpl", "先买后付", "afterpay", "affirm", "revolut",
+    "借记卡", "debit",
+)
+WALLET_EXCLUDE: tuple[str, ...] = (
+    "银行", "bank", "支票", "储蓄", "定存", "checking", "savings", "汇款", "remit", "sendwave",
+    "转账", "券商", "股票", "碎股", "isa", "sipp", "投资", "信用卡", "credit card",
+)
+
+
+def is_wallet_deal(deal: dict) -> bool:
+    """这条优惠是不是「数字钱包 / U 卡 / BNPL / 移动支付」。"""
+    head = (str(deal.get("title") or "") + " " + str(deal.get("brand") or "")).lower()
+    if any(_has_phrase(head, w) for w in WALLET_EXCLUDE):
+        return False
+    return any(_has_phrase(head, w) for w in WALLET_HINTS)
 
 
 def _has_phrase(head: str, phrase: str) -> bool:
@@ -4043,11 +4064,16 @@ def sect_match(key: str, deal: dict, today, slug: str = "") -> bool:
             return is_cashback_deal(deal)
         if key != "more" and is_cashback_deal(deal):
             return False
+        # 2026-12-03：券商 / 投资账户与数字钱包各自成节，只进自己那一节
+        # （否则 signup 的「开户」「直存」、remit 的「转账」会把它们先收走）。
+        if key == "brokerage":
+            return is_brokerage_deal(deal)
+        if key != "more" and is_brokerage_deal(deal):
+            return False
     if key == "free":
         return deal.get("cost") in ("真正免费", "免费试用")
-    if key == "ending":
-        end = parse_date(deal.get("end", ""))
-        return bool(end) and 0 <= (end - today).days <= 30
+    # 2026-12-03 Zov：「近期截止」小节已从全站专题删掉（AI / eSIM / 云 / Crypto / 软件 / 银行
+    # 一致），这里不再有 key == "ending" 的判定；临期信息仍在卡片上的「剩 N 天」与首页热榜里。
     if key == "china":
         return deal.get("cn_usable") is True
     if key == "euicc":
@@ -4056,6 +4082,8 @@ def sect_match(key: str, deal: dict, today, slug: str = "") -> bool:
         words = SECT_KEYWORDS.get("destinations") or ()
         text = (str(deal.get("title") or "") + " " + str(deal.get("regions") or "")).lower()
         return any(w in text for w in words)
+    if key == "ucard" and slug == "bank" and is_wallet_deal(deal):
+        return True
     if key == "deposit":
         if deal.get("cost") in ("需要充值", "需要邀请条件", "需要交易量"):
             return True
@@ -4096,9 +4124,16 @@ def split_cat_sections(slug: str, deals: list[dict], today) -> list[tuple[dict, 
         return []
     buckets: dict[str, list[dict]] = {str(m["key"]): [] for m in meta}
     rest: list[dict] = []
+    # 2026-12-03 Zov：bank 改成纯业务 6 节（signup / brokerage / ucard / remit / cashback / more），
+    # 没有时间维度的「近期截止」，所以这里也不再做到期优先；其余 5 个分类照旧。
     for deal in deals:
-        # 人工点名优先（SECT_PIN）：关键词判不出类型的条目由这里定小节
+        # 人工点名（SECT_PIN）：关键词判不出类型的条目由这里定小节；
+        # 点名到 "more" 表示「明确不进任何业务节」，落到「更多…」（不能当普通 pin 处理，
+        # 否则会被忽略、又被关键词拉回 signup）。
         pin = SECT_PIN.get(str(deal.get("id") or ""))
+        if pin == "more" and "more" in buckets:
+            rest.append(deal)
+            continue
         if pin and pin in buckets and pin != "more":
             buckets[pin].append(deal)
             continue
@@ -4863,7 +4898,8 @@ def render_guide_page(guide: dict, deals_by_id: dict, en_map: dict, today, lang:
                 "@id": canon + "#breadcrumb",
                 "itemListElement": [
                     {"@type": "ListItem", "position": 1, "name": ui("dp_crumb_home"), "item": home},
-                    {"@type": "ListItem", "position": 2, "name": cat_label, "item": cat_url(cat_slug, lang)},
+                    {"@type": "ListItem", "position": 2, "name": ui("gi_crumb"),
+                     "item": guides_index_url(lang)},
                     {"@type": "ListItem", "position": 3, "name": h1, "item": canon},
                 ],
             },
@@ -4951,7 +4987,7 @@ def render_guide_page(guide: dict, deals_by_id: dict, en_map: dict, today, lang:
     <nav class="dp-crumbs" {al(*U['dp_crumb_aria'])}>
       <a href="{home}">{ui('dp_crumb_home')}</a>
       <span class="dp-sep" aria-hidden="true">/</span>
-      <a href="/{e(cat_path(cat_slug, lang))}">{e(cat_label)}</a>
+      <a href="/{e(guides_index_path(lang))}">{ui('gi_crumb')}</a>
       <span class="dp-sep" aria-hidden="true">/</span>
       <span class="dp-cur">{e(crumb)}</span>
     </nav>
@@ -5215,7 +5251,8 @@ def render_prose_guide_page(guide: dict, deals_by_id: dict, en_map: dict, today,
                 "@id": canon + "#breadcrumb",
                 "itemListElement": [
                     {"@type": "ListItem", "position": 1, "name": ui("dp_crumb_home"), "item": home},
-                    {"@type": "ListItem", "position": 2, "name": cat_label, "item": cat_url(cat_slug, lang)},
+                    {"@type": "ListItem", "position": 2, "name": ui("gi_crumb"),
+                     "item": guides_index_url(lang)},
                     {"@type": "ListItem", "position": 3, "name": h1, "item": canon},
                 ],
             },
@@ -5303,7 +5340,7 @@ def render_prose_guide_page(guide: dict, deals_by_id: dict, en_map: dict, today,
     <nav class="dp-crumbs" {al(*U['dp_crumb_aria'])}>
       <a href="{home}">{ui('dp_crumb_home')}</a>
       <span class="dp-sep" aria-hidden="true">/</span>
-      <a href="/{e(cat_path(cat_slug, lang))}">{e(cat_label)}</a>
+      <a href="/{e(guides_index_path(lang))}">{ui('gi_crumb')}</a>
       <span class="dp-sep" aria-hidden="true">/</span>
       <span class="dp-cur">{e(crumb)}</span>
     </nav>
@@ -5346,8 +5383,220 @@ def render_prose_guide_page(guide: dict, deals_by_id: dict, en_map: dict, today,
 """
 
 
+def render_guides_index_page(today, lang: str) -> str:
+    """指南汇总页（单语）：全部常青指南一页列完，作为所有子指南的正式父级页面。
+
+    2026-12-03 Zov 拍板：5 篇不多，不做花哨的分组架子，一屏内把每篇的「所属专题 + 标题 +
+    一句话摘要 + 阅读全文」直接摆出来；卡片沿用分类页 .cat-guide 那套暖橙入口语言，
+    但独立成 .gd-ix-* 命名空间（更宽的摘要、可换行标题），落在 detail.min.css 里。
+    结构化数据：CollectionPage + ItemList（5 条，指向 /guides/<slug>/）+ 两级面包屑；
+    不用 Article —— 这一页本身不是文章，只是目录。
+    """
+    set_lang(lang)
+    is_en = lang == "en"
+    site_name = "Deal Hunter" if is_en else "羊毛情报局"
+    home = "/en/" if is_en else "/"
+    canon = guides_index_url(lang)
+    other = "zh" if is_en else "en"
+    switch_href = "/" + guides_index_path(other)
+    switch_lang = "zh-CN" if is_en else "en"
+    switch_aria = ui("gi_switch_aria_zh") if is_en else ui("gi_switch_aria")
+    og_image = OG_IMAGE_EN if is_en else OG_IMAGE
+    og_locale = "en_US" if is_en else "zh_CN"
+    og_locale_alt = "zh_CN" if is_en else "en_US"
+    seo_title = ui("gi_title")
+    desc = ui("gi_desc")
+    h1 = ui("gi_h1")
+    lead = ui("gi_lead")
+
+    cards = []
+    items = []
+    for i, slug in enumerate(GUIDE_SLUGS, start=1):
+        guide = GUIDES[slug]
+        card = guide["card"]
+        topic = _gd(guide["topic"], is_en)
+        title = _gd(card["title"], is_en)
+        summary = _gd(card["desc"], is_en).strip()
+        # 分类页那张入口卡的摘要以「→」收尾（那里整卡就是一个箭头入口），
+        # 汇总页另有「阅读全文 →」一行，这里把尾巴收干净，只保留「注册 → 点套餐」这种正文箭头。
+        while summary.endswith("→"):
+            summary = summary[:-1].rstrip()
+        cards.append(
+            f'<li><a class="gd-ix-card" href="/{e(guide_path(slug, lang))}">'
+            f'<span class="gd-ix-top">'
+            f'<span class="gd-ix-i">{icon(str(card["icon"]), "gd-ix-ico")}</span>'
+            f'<span class="gd-ix-topic">{e(topic)}</span>'
+            f'<span class="gd-ix-kick">{e(_gd(card["kicker"], is_en))}</span></span>'
+            f'<strong class="gd-ix-t">{e(title)}</strong>'
+            f'<span class="gd-ix-d">{e(summary)}</span>'
+            f'<span class="gd-ix-more">{ui("gi_read")}{icon("chevron", "gd-ix-arr")}</span>'
+            f'</a></li>'
+        )
+        items.append(
+            {
+                "@type": "ListItem",
+                "position": i,
+                "name": title,
+                "url": guide_url(slug, lang),
+                "description": f"{topic} · {summary}",
+            }
+        )
+
+    ld = json.dumps(
+        [
+            {
+                "@context": "https://schema.org",
+                "@type": "CollectionPage",
+                "@id": canon + "#webpage",
+                "url": canon,
+                "name": seo_title,
+                "description": desc,
+                "inLanguage": "en" if is_en else "zh-CN",
+                "isPartOf": {"@type": "WebSite", "@id": SITE_WEB_ID},
+                "breadcrumb": {"@id": canon + "#breadcrumb"},
+                "mainEntity": {"@id": canon + "#itemlist"},
+                "dateModified": today.isoformat(),
+            },
+            {
+                "@context": "https://schema.org",
+                "@type": "BreadcrumbList",
+                "@id": canon + "#breadcrumb",
+                "itemListElement": [
+                    {"@type": "ListItem", "position": 1, "name": ui("dp_crumb_home"), "item": home},
+                    {"@type": "ListItem", "position": 2, "name": ui("gi_crumb"), "item": canon},
+                ],
+            },
+            {
+                "@context": "https://schema.org",
+                "@type": "ItemList",
+                "@id": canon + "#itemlist",
+                "name": h1,
+                "numberOfItems": len(items),
+                "itemListOrder": "https://schema.org/ItemListOrderAscending",
+                "itemListElement": items,
+            },
+        ],
+        ensure_ascii=False,
+        indent=2,
+    ).replace("</", "<\\/")
+
+    return f"""<!DOCTYPE html>
+<html lang="{'en' if is_en else 'zh-CN'}" data-lang="{'en' if is_en else 'zh'}" data-today="{today.isoformat()}" data-consent-required="{CONSENT_REQUIRED}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<title>{e(seo_title)}</title>
+<meta name="description" content="{e(desc)}">
+<meta name="author" content="{site_name}">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#FAF4EC">
+<link rel="canonical" href="{canon}">
+<link rel="alternate" hreflang="zh-Hans" href="{guides_index_url('zh')}">
+<link rel="alternate" hreflang="en" href="{guides_index_url('en')}">
+<link rel="alternate" hreflang="x-default" href="{guides_index_url('zh')}">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="{site_name}">
+<meta property="og:locale" content="{og_locale}">
+<meta property="og:locale:alternate" content="{og_locale_alt}">
+<meta property="og:title" content="{e(seo_title)}">
+<meta property="og:description" content="{e(desc)}">
+<meta property="og:url" content="{canon}">
+<meta property="og:image" content="{og_image}?v={OG_IMAGE_VER}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:alt" content="{e(h1)}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{e(seo_title)}">
+<meta name="twitter:description" content="{e(desc)}">
+<meta name="twitter:image" content="{og_image}?v={OG_IMAGE_VER}">
+<meta name="twitter:image:alt" content="{e(seo_title)}">
+
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="96x96" href="/assets/favicon-96.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/assets/css/style.min.css?v={asset_ver('assets/css/style.min.css')}">
+<link rel="stylesheet" href="/assets/css/detail.min.css?v={asset_ver('assets/css/detail.min.css')}">
+{consent_css_link()}
+
+<script type="application/ld+json">
+{ld}
+</script>
+</head>
+<body class="dp cat gd gd-ix">
+
+{sprite_svg(GUIDE_ICONS)}
+
+<header class="topbar">
+  <div class="shell topbar-in">
+    <a class="brand" href="{home}" {al(*U['brand_aria'])}>
+      <img class="brand-mark" src="/assets/favicon-96.png" alt=""
+           width="30" height="30" decoding="async">
+      <span class="brand-text">
+        <span class="brand-name">{ui('brand')}</span>
+        <span class="brand-sub">{ui('brand_sub')}</span>
+      </span>
+    </a>
+    <div class="dp-top">
+      <a class="dp-back" href="{home}">{icon('chevron', 'dp-back-i')}<span>{ui('dp_back')}</span></a>
+      <a class="dp-switch" href="{switch_href}" hreflang="{switch_lang}" {al(switch_aria, switch_aria)}><span lang="{switch_lang}">{ui('dp_switch')}</span></a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <div class="shell dp-wrap">
+    <nav class="dp-crumbs" {al(*U['dp_crumb_aria'])}>
+      <a href="{home}">{ui('dp_crumb_home')}</a>
+      <span class="dp-sep" aria-hidden="true">/</span>
+      <span class="dp-cur">{ui('gi_crumb')}</span>
+    </nav>
+
+    <header class="gd-head">
+      <span class="gd-ix-topline">
+        <span class="gd-kicker">{icon('archive', 'gd-kicker-i')}{ui('gi_kicker')}</span>
+        <span class="gd-ix-badge" title="{e(ui('gi_count', n=len(GUIDE_SLUGS)))}">{len(GUIDE_SLUGS)}</span>
+      </span>
+      <h1 class="gd-h1">{e(h1)}</h1>
+      <p class="gd-meta"><b>{ui('gi_count', n=len(GUIDE_SLUGS))}</b></p>
+      <p class="gd-lead">{e(lead)}</p>
+      <p class="gd-read">{ui('gi_note')}</p>
+    </header>
+
+    <ul class="gd-ix-list" {al(*U['gi_aria'])}>
+      {''.join(cards)}
+    </ul>
+
+    <nav class="gd-cta" aria-label="{e(ui('cat_aria'))}">
+      <a class="gd-cta-main" href="{home}">{ui('gi_cta_home')}{icon('chevron', 'gd-cta-i')}</a>
+      <a href="/{e(archive_path(lang))}">{icon('archive', 'gd-cta-i')}{ui('gi_cta_archive')}</a>
+    </nav>
+  </div>
+</main>
+
+<footer>
+  <div class="shell foot-line">
+    <span class="foot-brand">{ui('foot_brand', y=today.year)}</span>
+    {legal_footer(lang)}
+    {icp_footer()}
+  </div>
+</footer>
+
+{consent_js()}
+</body>
+</html>
+"""
+
+
 def write_guide_pages(deals: list[dict], en_map: dict, today) -> int:
-    """重建 guides/ 与 en/guides/：先整目录删掉，再按 GUIDE_SLUGS 各写中英两份。"""
+    """重建 guides/ 与 en/guides/：先整目录删掉，再按 GUIDE_SLUGS 各写中英两份。
+
+    目录根上的 `guides/index.html` 与 `en/guides/index.html` 是汇总页（2026-12-03），
+    作为全部子指南的父级页面，和子页在同一步生成，不会出现「目录删了、入口没写回来」。
+    """
     for base in (GUIDES_DIR, GUIDES_DIR_EN):
         if base.exists():
             shutil.rmtree(base)
@@ -5368,6 +5617,11 @@ def write_guide_pages(deals: list[dict], en_map: dict, today) -> int:
                 encoding="utf-8",
             )
             count += 1
+    # 指南汇总页：/guides/ 与 /en/guides/（各一份，最后写，保证子页已在）
+    for lang, base in (("zh", GUIDES_DIR), ("en", GUIDES_DIR_EN)):
+        (base / "index.html").write_text(
+            compact_html(render_guides_index_page(today, lang)), encoding="utf-8"
+        )
     return count
 
 
@@ -6374,7 +6628,7 @@ html:not(.js) .module:not(.hot-strip) .pager-bar{{ display: none; }}</style></no
 {jsonld}
 </script>
 </head>
-<body class="has-sw">
+<body>
 
 {sprite_svg()}
 {vector_defs()}
@@ -6406,11 +6660,10 @@ html:not(.js) .module:not(.hot-strip) .pager-bar{{ display: none; }}</style></no
       <span class="topbar-rank-note">{ui('stat_rank_note')}</span>
     </div>
   </div>
-  {blogger_badge()}
+  {guides_badge()}
 </header>
 
 <main id="top">
-  {home_badge_stack()}
   <div class="shell">
     <section class="hero">
       <h1>{ui('hero_h1')}</h1>
@@ -6667,7 +6920,7 @@ html:not(.js) .module:not(.hot-strip) .pager-bar{{ display: none; }}</style></no
     legal_pages = write_legal_pages(today)
     # 6 大类 × 中英 = 12 个静态目录页
     cat_pages = write_category_pages(deals, en_map, today)
-    # 常青指南页：/guides/<slug>/ 与 /en/guides/<slug>/（免费 eSIM 盘点 + Wise Wisetag 操作）
+    # 常青指南页：/guides/ 与 /en/guides/ 汇总页 + /guides/<slug>/ 与 /en/guides/<slug>/ 各篇
     guide_pages = write_guide_pages(deals, en_map, today)
     # 归档列表页：/archive/ 与 /en/archive/ 列出全部已结束条目
     arch_pages = write_archive_pages(deals, en_map, today)
@@ -6680,6 +6933,7 @@ html:not(.js) .module:not(.hot-strip) .pager-bar{{ display: none; }}</style></no
         + sorted(CATEGORY_DIR_EN.glob("*/index.html"))
         + [ARCHIVE_DIR_EN / "index.html"]
         + [GUIDES_DIR_EN / slug / "index.html" for slug in GUIDE_SLUGS]
+        + [GUIDES_DIR_EN / "index.html"]
         + [ROOT / "en" / kind / "index.html" for kind in LEGAL_PAGES]
     )
     # 结构化数据体检：每一段 ld+json 必须是合法 JSON，Offer / HowTo 字段齐全
@@ -6694,7 +6948,8 @@ html:not(.js) .module:not(.hot-strip) .pager-bar{{ display: none; }}</style></no
     print(f"index.html + en/index.html written · {len(active)} active / {len(expired)} expired / {len(fresh)} fresh")
     print(f"  单条详情页：{pages} 个（d/ 与 en/d/ 各 {pages // 2} 个）· sitemap.xml 索引 + {len(sitemap_shards())} 分片（sitemap-plain.xml 只写 reports/，不上线）")
     print(f"  分类目录页：{cat_pages} 个（category/ 与 en/category/ 各 {cat_pages // 2} 个）")
-    print(f"  常青指南页：{guide_pages} 个（guides/ 与 en/guides/ 各 {guide_pages // 2} 个）")
+    print(f"  常青指南页：{guide_pages} 个（guides/ 与 en/guides/ 各 {guide_pages // 2} 个）"
+          f" + 汇总页 2 个（/guides/ 与 /en/guides/，各列 {len(GUIDE_SLUGS)} 篇）")
     print(f"  归档列表页：{arch_pages} 个（/archive/ 与 /en/archive/，共 {len([d for d in deals if d.get('status') == 'expired'])} 条已结束）")
     print(f"  合规页：{legal_pages} 个（about / privacy / disclosure 中英各一份）")
     print(f"  404 页：{nf_pages} 个（/404.html，GitHub Pages 自动接管未知路径）")

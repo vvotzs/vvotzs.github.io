@@ -108,6 +108,15 @@ def guide_url(slug: str, lang: str = "zh") -> str:
     return SITE_URL + guide_path(slug, lang)
 
 
+def guides_index_path(lang: str = "zh") -> str:
+    """指南汇总页的站内相对路径：`guides/` 或 `en/guides/`（2026-12-03 新增）。"""
+    return ("en/" if lang == "en" else "") + "guides/"
+
+
+def guides_index_url(lang: str = "zh") -> str:
+    return SITE_URL + guides_index_path(lang)
+
+
 def _sitemap_groups(deals: list[dict], today_iso: str) -> list[list[dict]]:
     """把全站 URL 按「互为 hreflang 变体的一组」分组。
 
@@ -141,6 +150,15 @@ def _sitemap_groups(deals: list[dict], today_iso: str) -> list[list[dict]]:
         default=today_iso,
     )
     add_pair(archive_url("zh"), archive_url("en"), archive_last, "weekly", "0.5", "0.4")
+
+    # 指南汇总页（/guides/ 与 /en/guides/）：全部指南的父级页面，hreflang 用 zh-Hans
+    # （与指南页自身的声明一致），weekly + 0.9/0.8 让它比单篇指南更容易被抓到。
+    gi_zh, gi_en = guides_index_url("zh"), guides_index_url("en")
+    gi_alts = [("zh-Hans", gi_zh), ("en", gi_en), ("x-default", gi_zh)]
+    groups.append([
+        {"loc": gi_zh, "alts": gi_alts, "lastmod": today_iso, "freq": "weekly", "prio": "0.9"},
+        {"loc": gi_en, "alts": gi_alts, "lastmod": today_iso, "freq": "weekly", "prio": "0.8"},
+    ])
 
     # 常青指南页（/guides/<slug>/）：中英两版同片，hreflang 用 zh-Hans
     # （与页面 <head> 的声明一致；其余页面仍沿用全站的 zh-CN）。

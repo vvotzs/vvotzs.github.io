@@ -20,13 +20,8 @@ U: dict[str, tuple[str, str]] = {
     "brand": ("羊毛情报局", "Deal Hunter"),
     "brand_sub": ("全球优惠 · 每日核验", "Global deals · verified daily"),
     "brand_aria": ("羊毛情报局 首页", "Deal Hunter home"),
-    # 顶栏右上角那枚 Blogger 徽标（纯图标，没有可见文字，语义全靠 aria-label 与 title）
-    "blog_aria": ("打开 Blogger 博客", "Open the Blogger blog"),
-    # Blogger 徽标正下方的 Sendwave 徽标（2026-11-26 要求）：图标内底部横幅 + 图标正下方小字
-    "sw_band": ("新人£10", "£10 New"),
-    "sw_note": ("站长亲测", "Tested"),
-    "sw_aria": ("Sendwave 新人£10，站长亲测（新窗口打开）",
-                "Sendwave: £10 for new users, tested by the site owner (opens in a new tab)"),
+    # 顶栏右上角：「实操指南 / Guides」胶囊（2026-12-03 换掉 Blogger 徽标与 Sendwave 挂件，
+    # 文案与 aria 见文件下方 top_guides / top_guides_aria）
     "search_open": ("搜索优惠、可用地区、类别…", "Search deals, regions, categories…"),
     "search_open_aria": ("搜索优惠、可用地区、类别", "Search deals, regions and categories"),
     "stat_active": ("进行中", "Live"),
@@ -307,6 +302,48 @@ U: dict[str, tuple[str, str]] = {
     "gd_cta_archive": ("已结束的免费 eSIM", "Ended free eSIMs"),
     "gd_cta_home": ("回首页", "Home"),
     "gd_table_hint": ("← 左右滑动看完整表格", "Swipe sideways for all columns →"),
+    # 指南汇总页 /guides/ 与 /en/guides/（2026-12-03 新增）：全部常青指南的父级页面
+    "gi_crumb": ("实操指南", "Guides"),
+    "gi_kicker": ("常青指南 · 2026", "EVERGREEN GUIDES · 2026"),
+    "gi_title": (
+        "实操指南与避坑攻略：免费 eSIM、返现与 AI 额度怎么领 · 羊毛情报局",
+        "Verified Guides & Playbooks: eSIM, Cashback and AI Credits · Deal Hunter",
+    ),
+    "gi_desc": (
+        "羊毛情报局的全部实操指南：免费 eSIM 盘点、TopCashback 美区与英区返现、Wise Wisetag 修改、"
+        "免费 AI API 额度。每篇都按官方页面逐条核验，写清额度、真实门槛、失败原因与替代方案，"
+        "点进去就能照着做。",
+        "Every Deal Hunter playbook in one place: free eSIM trials, TopCashback cashback in the US and "
+        "UK, changing a Wise Wisetag and free AI API credits, each checked against official pages.",
+    ),
+    "gi_h1": ("实操指南与避坑攻略", "Verified Guides & Playbooks"),
+    "gi_lead": (
+        "五篇常青指南，都是照着官方页面一步步核验过的：能领多少、真正的门槛在哪、别人卡在哪一步、"
+        "以及规则变了怎么办。挑一篇你手上正要做的，点进去照做即可。",
+        "Five evergreen playbooks, each walked through against the official pages: what you get, where "
+        "the real limits are, where other people get stuck, and what to do when the rules change.",
+    ),
+    "gi_count": ("{n} 篇实操指南 · 逐条核验", "{n} playbooks, each verified line by line"),
+    "gi_read": ("阅读全文", "Read the guide"),
+    "gi_aria": ("实操指南列表", "Guide list"),
+    "gi_note": (
+        "金额、门槛与规则随时会变：每篇正文都写了最后核验日，动手前再看一眼官方页面。",
+        "Amounts, limits and rules move: every guide carries the date it was last verified, so check "
+        "the official page once more before you act.",
+    ),
+    "gi_cta_home": ("回首页看全部优惠", "Back to live offers"),
+    "gi_cta_archive": ("已结束活动查档", "Ended offers archive"),
+    "gi_switch_aria": ("查看指南汇总页的英文版", "Read the guides index in English"),
+    "gi_switch_aria_zh": ("查看指南汇总页的中文版", "Read the guides index in Chinese"),
+    # 顶栏右上角的「实操指南」胶囊（2026-12-03 换掉 Blogger 徽标）
+    "top_guides": ("实操指南", "Guides"),
+    # 手机端顶栏只放这颗短胶囊（顶栏一行放不下「实操指南」四个字 + 站名 + 搜索 + 两颗统计胶囊）
+    "top_guides_short": ("指南", "Guides"),
+    "top_guides_aria": (
+        "打开实操指南汇总页：全部常青攻略",
+        "Open the guides: all evergreen playbooks",
+    ),
+    "foot_guides": ("实操指南", "Guides"),
     # 归档列表页（/archive/ 与 /en/archive/）：全部已结束条目按截止时间倒序
     "archive_title": ("怀旧小屋·已结束活动：历史优惠、开户奖励与免费额度查档",
                       "Nostalgia Corner · Ended offers: past bonuses, credits and freebies"),
@@ -406,27 +443,29 @@ CATEGORY_PAGE: dict[str, dict[str, tuple[str, str]]] = {
         ),
     },
     "bank": {
-        # 2026-12-03：Xz1 反馈 bank 专题要带上 Cashback / 返利（站内已有 TopCashback 系列攻略），
-        # 去掉收尾的「优惠大全」；H1 用顿号 + 中点把「开户 / U 卡返利 / 汇款」三块并列，
-        # title 保持「关键词 + · 羊毛情报局」的既有句式，两处都不再出现「优惠大全」。
-        "h1": ("海外银行开户奖励、U 卡与 Cashback 返利 · 跨境汇款",
-               "Bank Bonuses, Card Cashback and Cross-Border Remittance"),
-        "title": ("海外银行开户奖励、Cashback 返利与跨境汇款 · 羊毛情报局",
-                  "Bank Bonuses, Cashback & Cross-Border Remittance · Deal Hunter"),
+        # 2026-12-03：bank 定成 6 个业务小节（开户 / 券商与投资 / 数字钱包与支付 / 跨境汇款 /
+        # 返利平台与信用卡 / 更多…），H1、title、lead、desc 里把「券商与投资」「数字钱包」
+        # 一起写进去；句式仍是「关键词 + · 羊毛情报局」，不再出现「优惠大全」。
+        "h1": ("海外银行开户奖励、券商与投资、数字钱包与 Cashback 返利 · 跨境汇款",
+               "Bank Bonuses, Brokerage, Digital Wallets and Card Cashback · Transfers"),
+        "title": ("海外银行开户奖励、券商投资、数字钱包返利与跨境汇款 · 羊毛情报局",
+                  "Bank Bonuses, Brokerage, Wallets & Cashback · Deal Hunter"),
         "lead": (
-            "海外银行·U卡·跨境汇款收录开户奖励、虚拟卡（U 卡）返现、返利平台与信用卡开卡礼，以及 Wise、"
-            "Remitly、Taptap Send、Sendwave "
-            "等可双向叠加的汇款通道，写清入金门槛、留存期与到账时间。",
-            "Global Banks, Cards & Transfers collects account bonuses, virtual-card cashback, cashback "
-            "portals, credit card sign-up bonuses and two-sided referral rewards from Wise, Remitly, "
-            "Taptap Send, Sendwave and more — with deposit thresholds, holding periods and payout timing.",
+            "海外银行·U卡·跨境汇款收录开户奖励、券商与投资账户开户礼、数字钱包与虚拟卡（U 卡）返现、"
+            "返利平台与信用卡开卡礼，以及 Wise、Remitly、Taptap Send、Sendwave 等汇款通道，"
+            "写清入金门槛、留存期与到账时间。",
+            "Global Banks, Cards & Transfers collects account bonuses, brokerage and investing bonuses, "
+            "digital wallet and virtual-card cashback, cashback portals, credit card sign-up offers and "
+            "transfer routes such as Wise, Remitly, Taptap Send and Sendwave — with deposit thresholds, "
+            "holding periods and payout timing.",
         ),
         "desc": (
-            "海外银行·U卡·跨境汇款：开户奖励、虚拟卡（U 卡）返现、返利平台与信用卡开卡礼、跨境汇款邀请奖励，含 "
-            "Wise、Remitly、Taptap Send、Sendwave "
-            "等可双向叠加的通道，写清入金门槛、留存期与到账时间。每条都注明是否需要美国/英国/德国等区服身份与税号。",
-            "Global Banks, Cards & Transfers: account bonuses, card cashback, cashback portals and remittance "
-            "referrals, with deposit thresholds and payout timing.",
+            "海外银行·U卡·跨境汇款：开户奖励、券商与投资账户开户礼、数字钱包与虚拟卡（U 卡）返现、"
+            "返利平台与信用卡开卡礼、跨境汇款首笔优惠，含 Wise、Remitly、Taptap Send、Sendwave 等通道，"
+            "写清入金门槛、留存期与到账时间。每条都注明是否需要美国/英国/德国等区服身份与税号。",
+            "Global Banks, Cards & Transfers: account bonuses, brokerage bonuses, digital wallet and card "
+            "cashback, cashback portals and credit card offers, plus transfer deals — with deposit thresholds "
+            "and payout timing for each region.",
         ),
     },
     "crypto": {
@@ -551,15 +590,8 @@ CAT_SECTIONS: dict[str, list[dict[str, object]]] = {
                 "on your own repo before paying for a subscription.",
             ),
         },
-        {
-            "key": "ending",
-            "h2": ("近期截止的 AI 限时活动", "AI offers ending soon"),
-            "lead": (
-                "30 天内到期的 AI 活动，先领先得；卡片上的「剩 N 天」就是按官方截止日期换算的。",
-                "AI offers closing within 30 days — the remaining days on each card come from the official "
-                "deadline.",
-            ),
-        },
+        # 2026-12-03 Zov：「近期截止」整节从全站删掉（AI / 云 / Crypto / 软件 / 银行一致），
+        # 专题只按业务划分，不再让时间维度把条目从业务小节里抽走。
         {
             "key": "deposit",
             "h2": ("需要充值、交易量或邀请的 AI 优惠", "Deals with a deposit or invite requirement"),
@@ -647,21 +679,39 @@ CAT_SECTIONS: dict[str, list[dict[str, object]]] = {
             ),
         },
         {
-            "key": "ucard",
-            "h2": ("虚拟卡与 U 卡返现", "Virtual cards and prepaid card cashback"),
+            "key": "brokerage",
+            "h2": ("券商与投资开户（股票 / ISA / 碎股）", "Brokerage & Investing Bonuses"),
             "lead": (
-                "U 卡、虚拟卡与借记卡的返现、免手续费与开卡礼，含是否需要当地身份与实名要求。",
-                "Cashback, fee waivers and opening gifts on virtual and prepaid cards, with their identity and "
-                "verification requirements.",
+                "券商与投资平台的开户礼与推荐奖励：美股碎股、ISA / SIPP 账户返现、按入金金额分档的现金奖励；"
+                "留意入金门槛、持仓留存期（多数 3–12 个月）与提现 / 账户管理费。",
+                "Opening bonuses and referral rewards at brokers and investment platforms: US fractional "
+                "shares, ISA / SIPP cashback and deposit-tiered bonuses — mind the deposit minimum, the "
+                "holding period (usually 3–12 months) and withdrawal or account fees.",
+            ),
+        },
+        {
+            # 2026-12-03 Zov：第 3 节从「虚拟卡与 U 卡返现」扩成「数字钱包与支付」，
+            # 把数字钱包 / BNPL / 移动支付（PayPal、Klarna、Clearpay、Satispay、手机八达通）
+            # 和原来的 U 卡、虚拟卡放在同一节；key 仍叫 ucard，锚点 #sec-ucard 不变。
+            "key": "ucard",
+            "h2": ("数字钱包与支付（U 卡 / 虚拟卡 / 先买后付）", "Digital Wallets, Virtual Cards & Payments"),
+            "lead": (
+                "U 卡、虚拟卡与数字钱包的返现、免手续费与开卡礼，含先买后付与移动支付的新客奖励，"
+                "以及是否需要当地身份与实名要求。",
+                "Cashback, fee waivers and opening gifts on virtual cards, digital wallets, buy-now-pay-later "
+                "and mobile payments, with their identity and verification requirements.",
             ),
         },
         {
             "key": "remit",
-            "h2": ("跨境汇款与邀请奖励（Wise / Remitly / Sendwave）", "Remittance offers and referral rewards"),
+            # 2026-12-03 Zov：去掉「与邀请奖励」——这一节讲的是汇款通道本身
+            # （首笔免费、汇率、到账时间），不再用 referral 当标题。
+            "h2": ("跨境汇款（Wise / Remitly / Sendwave）",
+                   "Cross-Border Transfers & Remittances (Wise / Remitly / Sendwave)"),
             "lead": (
-                "双向邀请奖励：自己首笔免手续费，邀请人也有返现；注意汇款金额下限、到账时间与地区限制。",
-                "Two-sided referrals: a fee-free first transfer for you and cashback for whoever invited you — mind "
-                "the amount minimum, payout time and regional limits.",
+                "首笔免手续费、汇率与到账时间的差别；注意汇款金额下限、到账时间与地区限制。",
+                "First-transfer fee waivers, exchange rates and delivery times — mind the amount minimum, "
+                "payout time and regional limits.",
             ),
         },
         {
@@ -674,15 +724,8 @@ CAT_SECTIONS: dict[str, list[dict[str, object]]] = {
                 "paid in cash, points or miles — payout method and annual fee sit on each card.",
             ),
         },
-        {
-            "key": "ending",
-            "h2": ("近期截止的开户与汇款活动", "Bonuses ending soon"),
-            "lead": (
-                "30 天内结束的开户奖励与汇款优惠；达标周期长的要倒推时间，别在最后一周才开户。",
-                "Bonuses and remittance offers closing within 30 days; work backwards from the deadline if the "
-                "qualifying period is long.",
-            ),
-        },
+        # 2026-12-03 Zov：「近期截止」整节删掉——bank 只按业务划分 6 节，
+        # 不再让时间维度把开户 / 钱包 / 汇款条目从业务节里抽走。
         {
             "key": "more",
             "h2": ("更多银行、返利与汇款优惠", "More banking, cashback & transfer deals"),
@@ -732,15 +775,8 @@ CAT_SECTIONS: dict[str, list[dict[str, object]]] = {
                 "reserve rights before putting a main site on one.",
             ),
         },
-        {
-            "key": "ending",
-            "h2": ("近期截止的主机与云活动", "Cloud and hosting offers ending soon"),
-            "lead": (
-                "30 天内结束的云与主机促销，错过一般要等下一年黑五。",
-                "Cloud and hosting promotions closing within 30 days; miss them and the next round is usually a "
-                "year away.",
-            ),
-        },
+        # 2026-12-03 Zov：「近期截止」整节从全站删掉（AI / 云 / Crypto / 软件 / 银行一致），
+        # 专题只按业务划分，不再让时间维度把条目从业务小节里抽走。
         {
             "key": "more",
             "h2": ("更多云与主机资源", "More cloud and hosting resources"),
@@ -778,14 +814,8 @@ CAT_SECTIONS: dict[str, list[dict[str, object]]] = {
                 "prizes concentrate at the top.",
             ),
         },
-        {
-            "key": "ending",
-            "h2": ("近期截止的 Crypto 活动", "Crypto offers ending soon"),
-            "lead": (
-                "快照与报名截止通常在几天内，错过就没有补领。",
-                "Snapshots and sign-up cut-offs usually land within days; missing one means no second chance.",
-            ),
-        },
+        # 2026-12-03 Zov：「近期截止」整节从全站删掉（AI / 云 / Crypto / 软件 / 银行一致），
+        # 专题只按业务划分，不再让时间维度把条目从业务小节里抽走。
         {
             "key": "more",
             "h2": ("更多 Crypto 优惠", "More crypto deals"),
@@ -832,15 +862,8 @@ CAT_SECTIONS: dict[str, list[dict[str, object]]] = {
                 "and commercial-use terms.",
             ),
         },
-        {
-            "key": "ending",
-            "h2": ("近期截止的软件优惠", "Software deals ending soon"),
-            "lead": (
-                "30 天内结束的订阅与礼包活动，优惠码与名额都按官方截止时间。",
-                "Subscription and bundle offers closing within 30 days; codes and slots follow the official "
-                "deadline.",
-            ),
-        },
+        # 2026-12-03 Zov：「近期截止」整节从全站删掉（AI / 云 / Crypto / 软件 / 银行一致），
+        # 专题只按业务划分，不再让时间维度把条目从业务小节里抽走。
         {
             "key": "more",
             "h2": ("更多软件与数字服务", "More software and digital services"),
@@ -1109,6 +1132,7 @@ CAT_FAQ: dict[str, list[dict[str, tuple[str, str]]]] = {
 # 每条只写「核心额度 + 真实门槛/代价」，不抄第三方旧口径；三处提醒见 caveats。
 GUIDE_FREE_ESIM: dict = {
     "slug": "free-esim-trials",
+    "topic": ("eSIM 流量", "eSIM data"),
     "h1": (
         "2026 免费 eSIM 盘点：常青免费流量怎么领、代价是什么",
         "Best Free eSIM Trials in 2026: What You Get and What It Costs",
@@ -1712,6 +1736,7 @@ GUIDE_FREE_ESIM: dict = {
 # personal details?」，加上 2026-12-03 三张 Chat with Wise Support 实测截图（Xz1 提供）。
 GUIDE_WISE_WISETAG: dict = {
     "slug": "change-wise-wisetag",
+    "topic": ("银行与汇款", "Banking"),
     "layout": "prose",
     "cat": "bank",
     "icon": "bank",
@@ -2142,6 +2167,7 @@ GUIDE_WISE_WISETAG: dict = {
 # 取自官方 limits 文档，数据里只写了「有速率限制」，故正文用官方数字。
 GUIDE_FREE_AI_API: dict = {
     "slug": "free-ai-api-credits",
+    "topic": ("AI 额度", "AI credits"),
     "cat": "ai",
     "icon": "ai",
     "published": "2026-12-03",
@@ -2608,6 +2634,7 @@ GUIDE_FREE_AI_API: dict = {
 # noreferrer" 并写明推广披露；本页 datePublished 早于 dateModified（Xz1 要求「日期写早几天」）。
 GUIDE_TOPCASHBACK_LYCA_US: dict = {
     "slug": "topcashback-lyca-mobile-us",
+    "topic": ("返现与返利", "Cashback"),
     "layout": "prose",
     "cat": "esim",
     "icon": "esim",
@@ -3142,6 +3169,7 @@ GUIDE_TOPCASHBACK_LYCA_US: dict = {
 # 邀请链接是 Xz1 的英区链接（aisuvx）；激活流程与 APN 沿用参考文章的实测写法。
 GUIDE_TOPCASHBACK_LEBARA_UK: dict = {
     "slug": "topcashback-lebara-uk-esim",
+    "topic": ("返现与返利", "Cashback"),
     "layout": "prose",
     "cat": "esim",
     "icon": "esim",

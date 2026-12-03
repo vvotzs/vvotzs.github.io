@@ -146,6 +146,24 @@
     <priority>0.4</priority>
   </url>
   <url>
+    <loc>https://bricksub.com/guides/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://bricksub.com/guides/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/guides/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/guides/"/>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://bricksub.com/en/guides/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://bricksub.com/guides/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/guides/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/guides/"/>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://bricksub.com/guides/free-esim-trials/</loc>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://bricksub.com/guides/free-esim-trials/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/guides/free-esim-trials/"/>
@@ -4029,24 +4047,6 @@
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/airvoice-us-free-trial-10gb/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/airvoice-us-free-trial-10gb/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/d/airvoice-us-free-trial-10gb/"/>
-    <lastmod>2026-12-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://bricksub.com/d/play-pl-prepaid-esim-rwk/</loc>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/play-pl-prepaid-esim-rwk/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/play-pl-prepaid-esim-rwk/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/d/play-pl-prepaid-esim-rwk/"/>
-    <lastmod>2026-12-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://bricksub.com/en/d/play-pl-prepaid-esim-rwk/</loc>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/play-pl-prepaid-esim-rwk/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/play-pl-prepaid-esim-rwk/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/d/play-pl-prepaid-esim-rwk/"/>
     <lastmod>2026-12-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>

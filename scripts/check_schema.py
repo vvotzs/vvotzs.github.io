@@ -175,6 +175,43 @@ def _guide_itemlist_errors(node: dict) -> list[str]:
     return errs
 
 
+def _guides_index_itemlist_errors(node: dict) -> list[str]:
+    """指南汇总页的 ItemList：每条指向一篇文章式页面（`/guides/<slug>/` 或 `/en/guides/<slug>/`）。
+
+    与指南正文的 ItemList 不同，这里列的是指南本身而不是优惠条目，所以 url 必须带 `/guides/`
+    且不能指回汇总页自己；position 连续、name 非空、url 不重复。
+    """
+    errs: list[str] = []
+    elems = node.get("itemListElement")
+    if not isinstance(elems, list) or not elems:
+        return ["ItemList 的 itemListElement 为空"]
+    declared = node.get("numberOfItems")
+    if declared is not None and declared != len(elems):
+        errs.append(f"ItemList 的 numberOfItems={declared} 与实际 {len(elems)} 条不符")
+    seen: set[str] = set()
+    for i, el in enumerate(elems, start=1):
+        if not isinstance(el, dict):
+            errs.append(f"ItemList 第 {i} 条不是对象")
+            continue
+        if el.get("@type") != "ListItem":
+            errs.append(f"ItemList 第 {i} 条 @type 不是 ListItem")
+        if el.get("position") != i:
+            errs.append(f"ItemList 第 {i} 条 position 不是 {i}（{el.get('position')!r}）")
+        if not str(el.get("name") or "").strip():
+            errs.append(f"ItemList 第 {i} 条缺 name")
+        url = str(el.get("url") or "")
+        if not url.startswith("https://"):
+            errs.append(f"ItemList 第 {i} 条的 url 不是 https 绝对地址：{url!r}")
+        elif "/guides/" not in url:
+            errs.append(f"ItemList 第 {i} 条的 url 没指向指南页：{url!r}")
+        elif not url.rstrip("/").split("/guides/")[-1]:
+            errs.append(f"ItemList 第 {i} 条的 url 指回了汇总页自己：{url!r}")
+        elif url in seen:
+            errs.append(f"ItemList 第 {i} 条的 url 重复：{url}")
+        seen.add(url)
+    return errs
+
+
 def _walk_type(node: object, wanted: str) -> list[dict]:
     """从一段 JSON-LD 里找出所有 @type == wanted 的对象。"""
     out: list[dict] = []
@@ -213,11 +250,15 @@ def check_jsonld(root: Path = ROOT, expected_howto: dict[str, bool] | None = Non
             p = root / rel
             if p.exists():
                 pages.append(p)
-    # 常青指南页：/guides/<slug>/ 与 /en/guides/<slug>/
+    # 常青指南页：/guides/<slug>/ 与 /en/guides/<slug>/，以及两张汇总页
     for rel in root.glob("guides/*/index.html"):
         pages.append(rel)
     for rel in root.glob("en/guides/*/index.html"):
         pages.append(rel)
+    for rel in ("guides/index.html", "en/guides/index.html"):
+        p = root / rel
+        if p.exists():
+            pages.append(p)
 
     if not pages:
         return ["没有找到任何 HTML 产物（先跑 build_site.py）"]
@@ -270,6 +311,18 @@ def check_jsonld(root: Path = ROOT, expected_howto: dict[str, bool] | None = Non
             for wanted in ("WebPage", "BreadcrumbList"):
                 if wanted not in types:
                     errors.append(f"{rel}：缺 {wanted}")
+        elif rel in ("guides/index.html", "en/guides/index.html"):
+            # 指南汇总页：CollectionPage + ItemList + BreadcrumbList，不挂 Article（它只是目录），
+            # 也不得出现 Product / Offer。
+            for wanted in ("CollectionPage", "ItemList", "BreadcrumbList"):
+                if wanted not in types:
+                    errors.append(f"{rel}：缺 {wanted}")
+            for banned in ("Product", "Offer", "Article"):
+                if banned in types:
+                    errors.append(f"{rel}：指南汇总页不应带 {banned} 结构化数据")
+            lists = [n for node in objects for n in _walk_type(node, "ItemList")]
+            for lst in lists:
+                errors += [f"{rel}：{msg}" for msg in _guides_index_itemlist_errors(lst)]
         elif "/guides/" in rel or rel.startswith("guides/"):
             # 指南页：Article + BreadcrumbList 是通用要求。榜单式指南（页面上有 .gd-table）
             # 必须带 ItemList；文章式指南（如 Wise Wisetag 操作页）没有可列的榜单，不硬塞。
@@ -339,7 +392,8 @@ def main() -> None:
     guides = len(list(ROOT.glob("guides/*/index.html"))) + len(list(ROOT.glob("en/guides/*/index.html")))
     print(
         f"JSON-LD 全部合法：{total} 个详情页（Offer + HowTo）、{cats} 个分类目录页、"
-        f"{guides} 个常青指南页（Article + Breadcrumb）、2 个归档列表页、2 个首页"
+        f"{guides} 个常青指南页（Article + Breadcrumb）、2 个指南汇总页（CollectionPage + ItemList）、"
+        f"2 个归档列表页、2 个首页"
     )
 
 
