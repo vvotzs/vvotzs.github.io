@@ -12277,5 +12277,21 @@
   ],
   "risk": "It depends on the author's central service, so it stops working if the feed stalls or changes. The repository has no LICENSE file, so confirm permission before redistributing. Summary quality depends on the agent and prompts, and long podcasts can be over-compressed. Telegram or email keys live on your machine and must be set again on a new device. The list of 26 builders is curated centrally and cannot be extended locally.",
   "source": "GitHub zarazhangrui/follow-builders read on 3 Dec 2026 (7,200 stars, 918 forks, created 14 Mar 2026, default branch main, no License in the repository metadata; README lists 6 podcasts, 26 builders, Anthropic Engineering and Claude Blog, the central feed and the no-API-key setup)"
+ },
+ "subquadratic-subq-savant-15-free": {
+  "title": "[Global] Subquadratic SubQ Savant: $15 API credit for the first 10,000 signups (4M context)",
+  "highlight": "A 4M-context reasoning model released 2026-12-02; the first 10,000 users to sign up at console.subq.ai get $15 of tokens ($0.10 in, $0.50 out, $0.01 cached per million), OpenAI-compatible and ready with one API key.",
+  "regions": "[Global] Email sign-up at console.subq.ai; the $15 is limited to the first 10,000 and the page shows no remaining count",
+  "value": "$15 API credit (about 150M input / 30M output tokens)",
+  "content": "SubQ Savant is Subquadratic's long-context reasoning model, released on 2 December 2026: it reads up to 4M tokens in one request and speaks the OpenAI SDK, so set base_url to https://api.subq.ai/v1 and the model to subq-savant-1.4 (or the subq-savant-latest alias) on Chat Completions or Responses. Pricing is pay-as-you-go at $0.10 per million input, $0.50 per million output and $0.01 per million cached input, the same at any length; the $15 covers about 150M input or 30M output tokens. At launch the company said the first 10,000 signups get the $15, and a key created in the console is all you need. Default limits are 250 requests and 5M input tokens per minute with 10 concurrent.",
+  "conditions": "Sign up at console.subq.ai (email or Google) and create an API key; the $15 is for the first 10,000 signups and a missing balance means the quota is gone; the model is in preview, always reasons and only accepts temperature 1; default limits are 250 RPM, 5M input tokens per minute and 10 concurrent requests, and a 429 is not charged.",
+  "steps": [
+   "Sign up at console.subq.ai and check the Overview page for the $15 balance",
+   "Create a key on the API keys page and keep it as SUBQ_API_KEY",
+   "Point the OpenAI SDK base_url at https://api.subq.ai/v1 with model subq-savant-1.4 or subq-savant-latest",
+   "Stay within 250 RPM and 10 concurrent requests, or ask support for higher limits"
+  ],
+  "risk": "The official FAQ says promotional and free credits can expire under the terms shown when offered, so this is not a permanent allowance; the 10,000 quota has no public progress, and no balance means it is gone; the model is still in preview with reasoning always on and a fixed temperature, so quality and availability can change; the benchmark numbers are the company's own and not independently audited. If the quota has closed, the same model is also on Vercel AI Gateway, whose free tier gives every team $5 a month (free-tier models only, payment method required).",
+  "source": "Subquadratic launch post 2026-12-02 (subq.ai/introducing-subq-savant: 4M context, $0.10/$0.50/$0.01 pricing) + official FAQ (docs.subq.ai/using-the-api/savant-faq: model IDs, OpenAI compatibility, promo credits can expire) + official rate limits page (250 RPM, 5M input tokens per minute, 10 concurrent) + founder @alex_whedon on 2026-12-02 (first 10,000 signups get $15, about 150M input / 30M output)"
  }
 }

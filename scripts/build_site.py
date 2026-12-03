@@ -4630,34 +4630,31 @@ def _gd(pair: tuple[str, str], is_en: bool) -> str:
 
 
 def guide_entry_card(deal: dict, en: dict, item: dict, lang: str) -> str:
-    """指南里的一家：一行式轻量条目（2026-12-03 晚 Medium 改版）。
+    """指南里的一家：Medium 式无序列表的一行（2026-12-03 晚二次压缩）。
 
-    原来是白底圆角大卡片 + 图标 + 价值胶囊 + 「站内详情页」按钮，23 家排下来满屏套白框。
-    现在只留三行文字：品牌（本身就是去详情页的链接）+ 额度、一句话怎么领、一句最关键避坑；
-    分隔交给 CSS 的浅色横线，不再给每家一个盒子。
+    上一版虽然去掉了白框，但每家仍是「标题行 + 两行正文 + 两行提醒」，23 家排下来
+    还是一串大卡片。Zov 的原话是「链接一点点内容就行了，你这个和卡片没区别」。
+    所以现在整条是一段可换行的行内文字：
+        品牌 · 大陆可用 · 额度 — 一句话怎么领 + 最致命的那句提醒
+    手机两行以内、桌面一行左右，详情全部交给 /d/<id>/ 详情页。
     """
     is_en = lang == "en"
     # 品牌默认取数据里的 brand / brand_en；航司、银行卡联名要写出合作方时，
     # 指南条目可以给一个 brand 覆盖（不动 deals.json 的 dedup_key）。
     brand = _gd(item["brand"], is_en) if item.get("brand") else brand_name(deal, en, is_en)
-    cn_html = ""
+    tags = []
     if deal.get("id") == "firsty-free-esim-global":
         # 12/4 起停用是这条最要紧的事实，条目上直接标出来，不留到正文里才看到
-        cn_html = f'<span class="gd-cn gd-cn-off">{e(ui("gd_cn_ended"))}</span>'
+        tags.append(f'<span class="gd-cn gd-cn-off">{e(ui("gd_cn_ended"))}</span>')
     elif deal.get("cn_usable") is True:
-        cn_html = f'<span class="gd-cn">{e(ui("gd_cn"))}</span>'
-    note = _gd(item.get("note", ("", "")), is_en)
-    note_html = (
-        f'<span class="gd-note"><b>{e(ui("gd_note_label"))}</b>{e(note)}</span>' if note else ""
-    )
+        tags.append(f'<span class="gd-cn">{e(ui("gd_cn"))}</span>')
+    tags.append(f'<span class="gd-value">{e(_gd(item["value"], is_en))}</span>')
+    tags_html = '<span class="gd-mid" aria-hidden="true">·</span>'.join(tags)
     return (
         f'<li><a class="gd-card" href="/{e(deal_path(deal["id"], lang))}">'
-        f'<span class="gd-crow">'
-        f'<span class="gd-brand">{e(brand)}</span>{cn_html}'
-        f'<span class="gd-value">{e(_gd(item["value"], is_en))}</span>'
-        f'</span>'
+        f'<span class="gd-brand">{e(brand)}</span>'
+        f'<span class="gd-tags">{tags_html}</span>'
         f'<span class="gd-gate">{e(_gd(item["gate"], is_en))}</span>'
-        f'{note_html}'
         f'</a></li>'
     )
 

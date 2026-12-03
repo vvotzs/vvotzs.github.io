@@ -4113,38 +4113,40 @@ body.gd .cat-jump{ margin-top: 12px; }
 }
 .gd-sec-lead{ margin: 0 0 14px; font-size: 14px; line-height: 1.7; color: var(--ink-3); }
 
-/* 一家一行：品牌（链接）+ 额度，下面一句话怎么领、一句避坑；横线分隔，没有盒子。
-   宽屏（≥900px）排成两栏目录，把 23 家的整页高度压下来；手机仍然单栏。 */
-.gd-list{ display: block; margin: 0; padding: 0; list-style: none; border-bottom: 1px solid var(--line); }
-.gd-list li{ min-width: 0; border-top: 1px solid var(--line); }
-.gd-card{ display: block; padding: 13px 2px 14px; color: inherit; }
-@media (min-width: 900px){
-  .gd-list{ display: grid; grid-template-columns: 1fr 1fr; column-gap: 44px; }
+/* 一家一行：品牌 · 大陆可用 · 额度 — 一句话怎么领/避坑。
+   2026-12-03 晚二次压缩（Zov：「链接一点点内容就行了，你这个和卡片没区别」）：
+   Medium 无序列表质感，圆点 + 单栏，手机 1–2 行、桌面一行左右；不再有独立标题行与「提醒」段。 */
+.gd-list{ display: block; margin: 2px 0 0; padding: 0; list-style: none; }
+.gd-list li{ min-width: 0; }
+.gd-card{
+  position: relative; display: block;
+  padding: 5px 0 5px 15px; color: #4A4038;
+  font-size: 14px; line-height: 1.62; overflow-wrap: anywhere;
 }
-.gd-crow{ display: flex; align-items: baseline; flex-wrap: wrap; gap: 8px; min-width: 0; }
+.gd-card::before{
+  content: "•"; position: absolute; left: 1px; top: 5px;
+  color: #DDA474; font-size: 13px; line-height: 1.62;
+}
 .gd-ico{ display: none; }
 .gd-brand{
-  min-width: 0; color: var(--ink); font-size: 15.5px; font-weight: 700; line-height: 1.4;
+  color: var(--ink); font-size: 14.5px; font-weight: 700; line-height: inherit;
   text-decoration: underline; text-decoration-color: #E2C6AB; text-decoration-thickness: 1px;
-  text-underline-offset: 3px;
+  text-underline-offset: 2.5px;
   overflow-wrap: anywhere;
 }
 .gd-card:hover .gd-brand{ color: #C2590A; text-decoration-color: #F0B978; }
+.gd-tags{ margin-left: 2px; }
+.gd-mid{ margin: 0 4px; color: #C9A88C; }
 .gd-cn{
-  flex: none; display: inline-block; height: auto; padding: 0; border: 0; border-radius: 0;
-  background: none; color: #047857; font-size: 11px; font-weight: 700; white-space: nowrap;
+  display: inline; color: #047857; font-size: 11px; font-weight: 700; white-space: nowrap;
 }
-.gd-cn-off{ border: 0; background: none; color: #B45309; }
+.gd-cn-off{ color: #B45309; }
 .gd-value{
-  margin-left: auto; flex: none;
-  font-family: var(--mono); font-size: 12px; font-weight: 700; color: #B45309;
+  display: inline; font-family: var(--mono); font-size: 12px; font-weight: 700;
+  color: #B45309; white-space: nowrap;
 }
-.gd-gate{ display: block; margin: 5px 0 0; font-size: 14.5px; line-height: 1.68; color: #4A4038; }
-.gd-note{ display: block; margin: 3px 0 0; font-size: 13px; line-height: 1.6; color: var(--ink-3); }
-.gd-note b{
-  display: inline; margin-right: 5px; padding: 0; border-radius: 0;
-  background: none; color: #B45309; font-size: 13px; font-weight: 700;
-}
+.gd-gate{ display: inline; margin: 0; font-size: 14px; line-height: inherit; color: #4A4038; }
+.gd-gate::before{ content: "— "; color: #C9A88C; }
 .gd-more{ display: none; }
 
 /* 近期变动：日期 + 一句话，浅横线时间线 */
@@ -4391,11 +4393,11 @@ body.gd .cat-jump{ margin-top: 12px; }
   .gd-sec{ margin-top: 28px; scroll-margin-top: 96px; }
   .gd-h2{ font-size: 17.5px; }
   .gd-sec-lead{ font-size: 13px; margin-bottom: 12px; }
-  .gd-card{ padding: 13px 1px 14px; }
-  .gd-brand{ font-size: 15px; }
+  .gd-card{ padding: 4px 0 4px 13px; font-size: 13.5px; line-height: 1.6; }
+  .gd-card::before{ top: 4px; font-size: 12.5px; }
+  .gd-brand{ font-size: 14px; }
   .gd-value{ font-size: 11.5px; }
-  .gd-gate{ font-size: 14px; }
-  .gd-note{ font-size: 12.5px; }
+  .gd-gate{ font-size: 13.5px; }
   .gd-table{ min-width: 560px; }
   .gd-table-hint{ display: block; margin: 6px 0 0; font-size: 11px; line-height: 1.5; color: var(--ink-3); }
   .gd-changes li{ gap: 10px; padding: 10px 0; }

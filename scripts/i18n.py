@@ -1186,114 +1186,64 @@ GUIDE_FREE_ESIM: dict = {
                     "id": "roamless-free-trial-500mb",
                     "value": ("$1.25 ≈ 500MB", "$1.25 = 500MB"),
                     "gate": (
-                        "装卡激活后自动到账，不绑卡、额度不过期；一张 Global eSIM 覆盖 200+ 目的地。",
-                        "Credited once the eSIM is installed and active, no card, no expiry; one Global "
-                        "eSIM covers 200+ destinations.",
-                    ),
-                    "note": (
-                        "500MB 是按目的地单价折算的上限，单价高的地方更少；用完不会自动扣费，余额不足才断网。",
-                        "500MB is the best case at the cheapest rates, so expensive destinations get less; "
-                        "nothing is charged automatically, the line just stops when the balance runs out.",
+                        "装卡激活即到账，不绑卡、不过期；500MB 按目的地单价折算。",
+                        "Credit on activation, no card; 500MB is the best case.",
                     ),
                 },
                 {
                     "id": "nomad-trial-esim",
                     "value": ("1GB / 3 天", "1GB / 3 days"),
                     "gate": (
-                        "76 个热门目的地，免绑卡、可开热点，App 内一键装，最多提前 15 天安装。",
-                        "76 popular destinations, no card, hotspot allowed, one-tap install in the app, "
-                        "and you can install up to 15 days ahead.",
-                    ),
-                    "note": (
-                        "领了试用就没有首购折扣；1GB 只够导航和聊天。",
-                        "Claiming the trial gives up the first-purchase discount; 1GB covers maps and chat only.",
+                        "76 国免绑卡、可开热点，能提前 15 天装；领了就没首购折扣。",
+                        "76 destinations, no card, hotspot; no first-purchase discount.",
                     ),
                 },
                 {
                     "id": "eskimo-free-esim",
                     "value": ("250MB · 不过期", "250MB, no expiry"),
                     "gate": (
-                        "注册时在「推荐或礼品代码」里填 FREE250MB，126 国通用、不要信用卡。",
-                        "Enter FREE250MB in the referral or gift-code field at sign-up; works in 126 "
-                        "countries and needs no credit card.",
-                    ),
-                    "note": (
-                        "官方档位已从 500MB 降到 250MB，旧码 FREE500MB 已撤下；用老用户邀请码注册还能再领 "
-                        "500MB，两张叠着用。",
-                        "The official allowance fell from 500MB to 250MB and the old FREE500MB code is gone; "
-                        "registering with a referral code adds another 500MB on top.",
+                        "注册时填码 FREE250MB，126 国通用；额度已从 500MB 砍到 250MB。",
+                        "Code FREE250MB at sign-up; now 250MB, not 500MB.",
                     ),
                 },
                 {
                     "id": "gigsky-free-esim",
                     "value": ("100MB / 7 天", "100MB / 7 days"),
                     "gate": (
-                        "125 国、免绑卡、一人一次；持合格 Visa 卡可另领 1–3GB（见下文绑定权益）。",
-                        "125 countries, no card, one per user; a qualifying Visa card adds 1-3GB (see the "
-                        "bundle section below).",
-                    ),
-                    "note": (
-                        "100MB 只够验证能不能联网，别把它当主力流量。",
-                        "100MB only proves the connection works; do not treat it as a main data plan.",
+                        "125 国免绑卡，一人一次；100MB 只够验证能不能联网。",
+                        "125 countries, no card; 100MB only proves the line works.",
                     ),
                 },
                 {
                     "id": "povnomad-free-try-esim",
                     "value": ("100MB / 7 天", "100MB / 7 days"),
                     "gate": (
-                        "€0 领取、只填邮箱，52 个单国套餐里含中国内地与香港，不含美国与欧盟主要国家。",
-                        "Claim it for EUR 0 with just an email; the 52 single-country plans include mainland "
-                        "China and Hong Kong but not the US or major EU countries.",
-                    ),
-                    "note": (
-                        "2026-12-31 前免费，2027-01-01 起改 €1.49；国内直连可能选不了中国，需换支持地区的 IP。",
-                        "Free until 31 Dec 2026, then EUR 1.49 from 1 Jan 2027; from mainland networks China "
-                        "may not be selectable, so use an IP from a supported region.",
+                        "只填邮箱 €0 领，含中国内地；2027-01-01 起改收 €1.49。",
+                        "Email only, EUR 0, mainland China; EUR 1.49 from 1 Jan 2027.",
                     ),
                 },
                 {
                     "id": "redbull-mobile-free-esim",
                     "value": ("1.1GB · 约 1 年", "1.1GB, about a year"),
                     "gate": (
-                        "注册送 100MB，再在 App 设置里填码 TRAVELDEALZ 领 1GB，免绑卡、免 KYC。",
-                        "Sign-up grants 100MB, then enter TRAVELDEALZ in the app settings for another 1GB, "
-                        "with no card and no KYC.",
-                    ),
-                    "note": (
-                        "码是社区流传、官方没公示，随时可能失效；纯数据无号码，约 6 个月不用会失效。",
-                        "The code circulates in the community and is not published officially, so it can stop "
-                        "working; it is data-only, has no number and lapses after about six months of non-use.",
+                        "注册送 100MB，再填 TRAVELDEALZ 领 1GB；码随时可能失效。",
+                        "100MB sign-up plus TRAVELDEALZ; code may expire.",
                     ),
                 },
                 {
                     "id": "gohub-free-trial-esim",
                     "value": ("300MB / 1 天", "300MB / 1 day"),
                     "gate": (
-                        "新用户 App 内直接领，不绑卡，亚洲 12 国任选一地、含中国内地。",
-                        "Claim inside the app as a new user, no card, for one of 12 Asian destinations "
-                        "including mainland China.",
-                    ),
-                    "note": (
-                        "1 天从落地首次联网起算、不是安装时间；300MB 只够打车、导航和发消息。",
-                        "The day starts at the first connection on arrival, not at install; 300MB covers a "
-                        "ride, maps and messages only.",
+                        "新用户 App 内直领，亚洲 12 国含内地；1 天从落地联网起算。",
+                        "In-app claim, 12 Asian countries; 1 day from arrival.",
                     ),
                 },
                 {
                     "id": "privjet-free-esim-1gb-74",
                     "value": ("1GB / 7 天", "1GB / 7 days"),
                     "gate": (
-                        "包机平台的一次性免费卡：App 内领取，手机号要 WhatsApp 或语音验号、不收虚拟号，"
-                        "74 国可选、不绑卡。",
-                        "A one-off card from a private-jet platform: claim in the app, confirm your number "
-                        "by WhatsApp or a voice call (virtual numbers rejected), 74 countries, no card.",
-                    ),
-                    "note": (
-                        "每天每国限量、热门目的地常当天领完；领后 7 天内必须安装，落地起 7 天有效，"
-                        "还要勾选接收其营销信息。",
-                        "Quotas per country mean popular destinations run out the same day; install within "
-                        "7 days of claiming and it runs 7 days from arrival, and you must accept its "
-                        "marketing messages.",
+                        "App 内领，手机号要真实号验号、不收虚拟号；每国每天限量。",
+                        "Real number needed to verify; daily quotas run out fast.",
                     ),
                 },
                 {
@@ -1301,17 +1251,8 @@ GUIDE_FREE_ESIM: dict = {
                     "brand": ("JetFi", "JetFi"),
                     "value": ("1GB / 24 小时", "1GB / 24 hours"),
                     "gate": (
-                        "App 内用邮箱注册（别用 Google 登录）并填邀请码，新会员得一张 110 国任选一地的"
-                        "免费券与全站 7 折券。",
-                        "Register by email in the app (not with Google) and enter an invite code; new "
-                        "members get one free eSIM for any of 110 countries plus 30% off sitewide.",
-                    ),
-                    "note": (
-                        "流量按目的地分档：日韩中港澳美 1GB、台湾与欧洲 500MB、海湾与墨西哥 300MB；"
-                        "券要在 12-31 前兑换，落地起算 24 小时。",
-                        "The allowance depends on destination: 1GB for Japan, Korea, China, Hong Kong, "
-                        "Macau and the US, 500MB for Taiwan and Europe, 300MB for the Gulf and Mexico; "
-                        "redeem by 31 Dec and the 24 hours start on arrival.",
+                        "邮箱注册（别用 Google）填邀请码，12-31 前兑换；流量按目的地 300MB–1GB。",
+                        "Email sign-up (not Google) with a code by 31 Dec; 300MB-1GB.",
                     ),
                 },
             ],
@@ -1330,58 +1271,32 @@ GUIDE_FREE_ESIM: dict = {
                     "id": "firsty-free-esim-global",
                     "value": ("360MB / 天", "360MB a day"),
                     "gate": (
-                        "看 1 条广告 20MB，日限 18 条，限速 1Mbps；余额最多存 200MB、7 天有效。",
-                        "20MB per ad, 18 ads a day, capped at 1Mbps; up to 200MB can be banked and stays "
-                        "valid for 7 days.",
-                    ),
-                    "note": (
-                        "2026-12-04 起中国内地、埃及、沙特、阿联酋等 26 地停用，已攒的流量也连不上；"
-                        "注册号码须来自支持国家。",
-                        "From 4 Dec 2026 Firsty Free stops working in mainland China, Egypt, Saudi Arabia, "
-                        "the UAE and 22 other places, and banked data stops there too; the sign-up number "
-                        "must come from a supported country.",
+                        "看广告每支 20MB、日限 18 支限速 1Mbps；12-04 起内地等 26 地停用。",
+                        "20MB per ad, 18 a day at 1Mbps; China stops 4 Dec.",
                     ),
                 },
                 {
                     "id": "instabridge-free-esim-us",
                     "value": ("首月 1GB + 美国号", "1GB first month + US number"),
                     "gate": (
-                        "每月 1,000 分钟通话 + 1,000 条短信；之后看广告约 50MB/支、小游戏 15MB/天。",
-                        "1,000 minutes and 1,000 texts a month; after that ads pay about 50MB each and "
-                        "daily mini-games add 15MB.",
-                    ),
-                    "note": (
-                        "要美国地址与一张卡验卡（不扣款），只在美国本土用，不含热点。",
-                        "Needs a US address and a card for verification (no charge); it works only inside "
-                        "the US and includes no hotspot.",
+                        "美国号每月 1,000 分钟与短信，之后靠广告；要美国地址与卡验卡。",
+                        "US number, 1,000 minutes, then ads; US address + card.",
                     ),
                 },
                 {
                     "id": "roam-app-quest-free-esim",
                     "value": ("≈700MB 一次", "About 700MB once"),
                     "gate": (
-                        "注册 500MB + 首次打卡 100MB + 看完一条广告 100MB，180+ 国纯数据、免绑卡。",
-                        "500MB for signing up, 100MB for the first hotspot check-in and 100MB for the first "
-                        "ad, all data-only in 180+ countries with no card.",
-                    ),
-                    "note": (
-                        "任务额度官方随时可调；带奥地利号码的 Premium eSIM 不在免费范围。",
-                        "The task rewards can change at any time; the Premium eSIM with an Austrian number "
-                        "is not part of the free offer.",
+                        "注册 500 + 打卡 100 + 广告 100MB，180+ 国；任务额度随时可调。",
+                        "500MB sign-up plus check-in and ad rewards; caps can change.",
                     ),
                 },
                 {
                     "id": "airnova-checkin-esim-balance",
                     "value": ("签到攒余额", "Check-in credit"),
                     "gate": (
-                        "每天在 App 签到送余额，攒够抵旅行套餐；87 个目的地，含中国内地（$4.50 起）。",
-                        "A daily in-app check-in adds credit that offsets a travel plan; 87 destinations "
-                        "including mainland China (from $4.50).",
-                    ),
-                    "note": (
-                        "签到额度与兑换门槛官网没公开，只能进 App 看，别当确定收益；余额不能提现。",
-                        "The check-in amount and the redemption threshold are not published, so check inside "
-                        "the app and do not count it as certain; the balance cannot be withdrawn.",
+                        "每天签到攒余额抵套餐，87 国含内地；额度和门槛未公开、不能提现。",
+                        "Daily check-in credit for 87 destinations; not cashable.",
                     ),
                 },
             ],
@@ -1401,18 +1316,8 @@ GUIDE_FREE_ESIM: dict = {
                     "brand": ("环亚通 Smart Traveller", "Plaza Premium Smart Traveller"),
                     "value": ("1GB 全球", "1GB global"),
                     "gate": (
-                        "免费注册环亚机场贵宾室会员，在 Smart Traveller App 首页横幅选目的地领取，"
-                        "另送 150 积分与贵宾室加时 1 小时。",
-                        "Join the Plaza Premium lounge programme for free, then claim from the eSIM banner "
-                        "on the Smart Traveller app home screen; 150 points and an extra lounge hour come "
-                        "with it.",
-                    ),
-                    "note": (
-                        "覆盖国家官网没列，站内按「未确认大陆漫游」处理；要 12-31 前注册并激活，"
-                        "首页横幅不显示多半是领完或该地区不开放。",
-                        "The country list is not published, so we do not mark mainland China; sign up and "
-                        "activate by 31 Dec, and a missing banner usually means the quota is gone or the "
-                        "region is excluded.",
+                        "免费注册贵宾室会员后在 App 横幅领；12-31 前激活，覆盖国未公示。",
+                        "Free lounge membership, claim in-app by 31 Dec.",
                     ),
                 },
                 {
@@ -1420,45 +1325,24 @@ GUIDE_FREE_ESIM: dict = {
                     "brand": ("Kolet × 维珍航空", "Kolet x Virgin Atlantic"),
                     "value": ("1GB / 约 2 天", "1GB, about 2 days"),
                     "gate": (
-                        "从维珍航空合作页进，装 Kolet App 用邮箱注册并过手机号验证，免费领 1GB，"
-                        "覆盖 190 国。",
-                        "Start from the Virgin Atlantic partner page, install the Kolet app, register by "
-                        "email and pass phone verification for 1GB across 190 countries.",
-                    ),
-                    "note": (
-                        "同一台设备只能领一次、重装无效；站内共收录 7 条航司/出行联名"
-                        "（维珍、法荷航、印航、菲航、Omio、FlixBus、Thomas Cook），额度都是 1GB。",
-                        "One claim per device and reinstalling does not reset it; we track 7 airline and "
-                        "travel co-brands (Virgin, Air France-KLM, Air India, Philippine Airlines, Omio, "
-                        "FlixBus, Thomas Cook), all 1GB.",
+                        "从维珍合作页进，邮箱注册＋手机验号领 1GB；同一设备只能领一次。",
+                        "Email sign-up, phone check; one per device.",
                     ),
                 },
                 {
                     "id": "holafly-always-on-1gb-monthly",
                     "value": ("每月 1GB", "1GB a month"),
                     "gate": (
-                        "先买任一 Holafly eSIM 并保留安装，主套餐到期后每 30 天自动送 1GB。",
-                        "Buy any Holafly eSIM and keep it installed; once the main plan ends, 1GB arrives "
-                        "automatically every 30 days.",
-                    ),
-                    "note": (
-                        "不能热点、不滚存，删卡即失效；覆盖 150+ 目的地含中国内地。",
-                        "No hotspot, no rollover and it dies with the eSIM; it covers 150+ destinations "
-                        "including mainland China.",
+                        "先买任一 eSIM 并保留安装，到期后每 30 天送 1GB；不能热点、删卡即失效。",
+                        "Buy any eSIM, keep it installed; no hotspot, no rollover.",
                     ),
                 },
                 {
                     "id": "gigsky-visa-complimentary-data",
                     "value": ("1–3GB / 15 天", "1-3GB / 15 days"),
                     "gate": (
-                        "在 GigSky App 内用本人 Visa 卡验资格，按发卡地与卡等级给量，部分目的地 7 天无限。",
-                        "Verify your own Visa card inside the GigSky app; the amount depends on the issuing "
-                        "country and card tier, and some destinations get 7 days unlimited.",
-                    ),
-                    "note": (
-                        "须为 GigSky 新用户，每卡一次；2026-12-01 起 U.S. Bank Altitude Connect 降回 1GB/15 天。",
-                        "Must be a new GigSky user, once per card; from 1 Dec 2026 the U.S. Bank Altitude "
-                        "Connect tier dropped back to 1GB for 15 days.",
+                        "App 内用本人 Visa 验资格，按发卡地和等级给量；须新用户、每卡一次。",
+                        "Verify your Visa in-app; tier by country, once per card.",
                     ),
                 },
                 {
@@ -1466,17 +1350,8 @@ GUIDE_FREE_ESIM: dict = {
                     "brand": ("FlexiRoam × Mastercard", "FlexiRoam x Mastercard"),
                     "value": ("3GB / 15 天", "3GB / 15 days"),
                     "gate": (
-                        "在 gdr.flexiroam.com 输 16 位万事达卡号验资格（约 $1 预授权，随后释放），"
-                        "通过后在 App 里领 3GB。",
-                        "Check your 16-digit Mastercard at gdr.flexiroam.com (about a $1 hold, released "
-                        "later), then claim 3GB in the app.",
-                    ),
-                    "note": (
-                        "World Elite 等合格卡才有 3GB/15 天；每卡每自然年 1 次、当年必须激活；"
-                        "卡号输错两次可能锁账号。",
-                        "Only qualifying cards such as World Elite get 3GB for 15 days; once per card per "
-                        "calendar year and it must be activated that year; two wrong card entries can lock "
-                        "the account.",
+                        "gdr.flexiroam.com 验卡（$1 预授权）领 3GB，每年一次。",
+                        "Card check ($1 hold) then 3GB in-app; once a year.",
                     ),
                 },
                 {
@@ -1484,74 +1359,40 @@ GUIDE_FREE_ESIM: dict = {
                     "brand": ("Travelgoogoo × Visa", "Travelgoogoo x Visa"),
                     "value": ("1–2GB 全球", "1-2GB global"),
                     "gate": (
-                        "用亚太地区发行的合格 Visa 卡在兑换页输 16 位卡号、过 $1 验卡预授权，按卡等级给 "
-                        "1–2GB 全球加同量亚太流量。",
-                        "Enter the 16-digit number of a qualifying Asia-Pacific Visa on the redemption "
-                        "page and pass a $1 card check for 1-2GB global plus the same amount of APAC data, "
-                        "by card tier.",
-                    ),
-                    "note": (
-                        "Infinite 2GB+2GB、Signature 1GB+1GB、Platinum 1GB 全球；只认亚太发卡，欧美卡无效，"
-                        "额度以兑换页显示为准（有人看到 $10 预授权）。",
-                        "Infinite gets 2GB plus 2GB, Signature 1GB plus 1GB and Platinum 1GB global; the "
-                        "card must be issued in Asia-Pacific, Western cards fail, and the tier shown at "
-                        "redemption decides (some saw a $10 hold).",
+                        "亚太发行的 Visa 输 16 位卡号过 $1 验卡，按等级 1–2GB；欧美卡无效。",
+                        "Asia-Pacific Visa plus $1 check; 1-2GB by tier.",
                     ),
                 },
                 {
                     "id": "trip-com-member-free-esim",
                     "value": ("1GB/3天起", "From 1GB / 3 days"),
                     "gate": (
-                        "白金 1×1GB、钻石 1×3GB、黑钻 8×3GB，只能在 Trip.com App 内下单套用。",
-                        "Platinum gets 1x1GB, Diamond 1x3GB and Black Diamond 8x3GB, redeemable only when "
-                        "ordering in the Trip.com app.",
-                    ),
-                    "note": (
-                        "白金要 8 笔订单满 US$1,000、钻石累计 US$10,000；免费包覆盖 70+ 国家，不含大陆。",
-                        "Platinum needs 8 orders totalling $1,000 and Diamond $10,000 in spend; the free "
-                        "packs cover 70+ countries but not mainland China.",
+                        "白金 1GB、钻石 3GB、黑钻 8×3GB，只在 App 下单时套用；不含大陆。",
+                        "Platinum 1GB, Diamond 3GB, Black Diamond 8x3GB; no China.",
                     ),
                 },
                 {
                     "id": "klook-rewards-free-esim",
                     "value": ("500MB–3GB 券", "500MB-3GB voucher"),
                     "gate": (
-                        "注册即得 500MB/1 天，黄金 2×1GB、白金 2×3GB，要在买合格 eSIM 时抵扣。",
-                        "500MB for one day on sign-up, Gold 2x1GB and Platinum 2x3GB, redeemed against a "
-                        "qualifying eSIM purchase.",
-                    ),
-                    "note": (
-                        "券不能单独当流量卡；等级到期即失效、不结转。",
-                        "The voucher is not a standalone data card; it expires with the tier and does not roll over.",
+                        "注册得 500MB/1 天，黄金白金 2×1GB、2×3GB；券只能抵买 eSIM。",
+                        "500MB at sign-up, 2x1GB or 2x3GB by tier; purchase only.",
                     ),
                 },
                 {
                     "id": "opera-android-free-esim-3gb",
                     "value": ("3GB / 3 天", "3GB / 3 days"),
                     "gate": (
-                        "Opera 安卓版里点头像 → eSIM → Claim now，不填邮箱、不绑卡，落地连网才计时。",
-                        "In Opera for Android open the avatar, then eSIM, then Claim now, with no email and "
-                        "no card; the clock starts at the first local connection.",
-                    ),
-                    "note": (
-                        "只发给 11 个市场定位的用户；47 个目的地不含海湾国家，需 Google Play 版 Opera、Android 10+。",
-                        "Only users located in 11 markets get it; the 47 destinations exclude the Gulf, and "
-                        "it needs the Google Play build of Opera on Android 10 or newer.",
+                        "Opera 安卓头像 → eSIM → Claim now，落地连网才计时；限 11 个市场。",
+                        "Avatar, eSIM, Claim now; 11 markets, from arrival.",
                     ),
                 },
                 {
                     "id": "jetpac-eterna-free-esim",
                     "value": ("每年 4×100MB", "4x100MB a year"),
                     "gate": (
-                        "一次领取长期有效，每满 2 个月再领 100MB；WhatsApp、地图、Uber、Grab 免流。",
-                        "Claim once and it stays valid; another 100MB unlocks every two months, and "
-                        "WhatsApp, maps, Uber and Grab do not use the allowance.",
-                    ),
-                    "note": (
-                        "限美英澳加德西意荷新法 10 国用户，注册要当地手机号接码；纯数据、不能当本国流量。",
-                        "Limited to users in 10 countries (US, UK, Australia, Canada, Germany, Spain, Italy, "
-                        "Netherlands, New Zealand, France) with a local number for the code; data-only and "
-                        "not for use at home.",
+                        "领一次长期有效，每两个月再得 100MB；限 10 国当地号注册，纯数据。",
+                        "Claim once, 4x100MB a year; 10 countries, local number.",
                     ),
                 },
             ],
@@ -2288,84 +2129,40 @@ GUIDE_FREE_AI_API: dict = {
                     "id": "nebius-builder-program-credits",
                     "value": ("$125 组合", "$125 bundle"),
                     "gate": (
-                        "官方页免费入会：填姓名、邮箱、公司与在建项目，完成邮箱双重验证后发额度码。",
-                        "Join free on the official page with your name, email, company and project, then "
-                        "pass email double opt-in to get the credit codes.",
-                    ),
-                    "note": (
-                        "条款只承诺 Token Factory 与 Tavily 各 $25 即时发放，AI Cloud 与 Toloka 按资格另发；"
-                        "一次性邮箱直接拒、同 IP 每 24 小时限一次，额度 90 天过期且限原型与实验用途。",
-                        "The terms only promise the $25 Token Factory and $25 Tavily codes on sign-up, with "
-                        "AI Cloud and Toloka granted by eligibility; disposable email is refused, one signup "
-                        "per IP every 24 hours, credits expire in 90 days and are for prototypes only.",
+                        "官网免费入会，填姓名邮箱公司与项目＋邮箱双验；只承诺 $25＋$25。",
+                        "Free join with name, email, company; only $25 plus $25.",
                     ),
                 },
                 {
                     "id": "e2b-hobby-100-sandbox-credits",
                     "value": ("$100 一次性", "$100 one-off"),
                     "gate": (
-                        "邮箱或 GitHub 注册 Hobby 免费档，不绑卡；单次沙盒最长 1 小时、最多 10 个并发，"
-                        "按运行秒数从额度里扣。",
-                        "Sign up for the free Hobby tier with email or GitHub, no card; a sandbox runs up to "
-                        "one hour, 10 run at once, and usage is billed per second out of the credit.",
-                    ),
-                    "note": (
-                        "它卖的是给 AI Agent 跑代码的沙盒，不能当 VPS 常驻；额度用完即停、不会自动扣费，"
-                        "Pro 档 $150/月才有 24 小时与 100 并发。早前流传的「20 并发」已过时。",
-                        "These are sandboxes for agents to run code in, not a VPS to keep services on; the "
-                        "credit just stops when spent, and the $150 Pro tier is what buys 24-hour sessions "
-                        "and 100 concurrent sandboxes. The 20-concurrency figure circulating earlier is stale.",
+                        "邮箱或 GitHub 开 Hobby 免绑卡；是 Agent 跑代码的沙盒，单次 1 小时。",
+                        "Email or GitHub, no card; agent sandboxes, 1 hour, no VPS.",
                     ),
                 },
                 {
                     "id": "gladia-50-eur-credit",
                     "value": ("€50（≈312 小时）", "€50 (about 312 h)"),
                     "gate": (
-                        "邮箱或 Google 注册即到账，不绑卡；按 0.16€/小时约 312 小时 Solaria-3 异步转写，"
-                        "实时档约 73 小时。",
-                        "Credit lands after an email or Google sign-up, no card; at €0.16 an hour that is "
-                        "about 312 hours of async Solaria-3 transcription, or about 73 hours real-time.",
-                    ),
-                    "note": (
-                        "一次性额度、一年内有效不续；自助版默认把音频用于模型训练，传敏感录音前先在"
-                        "个人资料里关掉。",
-                        "One-off credit, valid a year and never renewed; self-serve accounts opt audio into "
-                        "model training by default, so switch that off in your profile before uploading "
-                        "anything sensitive.",
+                        "邮箱或 Google 注册即到账，约 312 小时异步转写；音频默认拿去训练，先关再传。",
+                        "Email or Google; ~312 hours async; audio trains by default.",
                     ),
                 },
                 {
                     "id": "openrouter-qwen4-max-free",
                     "value": ("$0 多模型", "$0 models"),
                     "gate": (
-                        "Google 或 GitHub 登录建 API Key，模型名带 :free 即可调用；20 次/分钟、每天 50 次，"
-                        "UTC 0 点重置。",
-                        "Sign in with Google or GitHub, create an API key and call any model whose id ends in "
-                        ":free; 20 requests a minute, 50 a day, reset at 00:00 UTC.",
-                    ),
-                    "note": (
-                        "同一批还有 Ling 3.2 Flash、ERNIE-5.5 Flash 与 Flint 1.1；买过 $10 额度后每日上限"
-                        "升到 1,000 次，免费端点随时可能下架或改价。",
-                        "Ling 3.2 Flash, ERNIE-5.5 Flash and Flint 1.1 sit on the same shelf; buying $10 of "
-                        "credit raises the daily cap to 1,000, and any free endpoint can vanish or change "
-                        "price without notice.",
+                        "Google/GitHub 登录建 Key，模型名带 :free 就能调；20 次/分、每天 50 次。",
+                        "Create a key, call :free models; 20 a minute, 50 a day.",
                     ),
                 },
                 {
                     "id": "exa-api-40-credits-codes",
                     "value": ("每月 $10＋$40 码", "$10/mo + $40 codes"),
                     "gate": (
-                        "注册后在 Billing 依次兑 EXA20FREEBUFF 与 EXA20FIRESHIP 各 $20，同账号可叠；"
-                        "Free 档本身每月 $10。",
-                        "After signing up, redeem EXA20FREEBUFF and then EXA20FIRESHIP under Billing for $20 "
-                        "each on the same account; the Free tier itself is $10 a month.",
-                    ),
-                    "note": (
-                        "两个码是社区创作码，可能随时失效或到上限；有账号被要求先验证一张非预付卡，"
-                        "虚拟卡常失败；完成 onboarding 另送 $10。",
-                        "Both codes come from the community, so they can expire or hit a cap any day; some "
-                        "accounts must verify a non-prepaid card first, which virtual cards often fail, and "
-                        "finishing onboarding adds another $10.",
+                        "Billing 里兑 EXA20FREEBUFF、EXA20FIRESHIP 各 $20；社区码可能随时失效。",
+                        "Redeem EXA20FREEBUFF and EXA20FIRESHIP; codes can expire.",
                     ),
                 },
             ],
@@ -2386,31 +2183,16 @@ GUIDE_FREE_AI_API: dict = {
                     "id": "isaacus-100-api-credits",
                     "value": ("$100", "$100"),
                     "gate": (
-                        "注册 Isaacus Platform 并添加付款方式后立即到账，发放时不扣费；额度 2 个月内用完。",
-                        "Register on the Isaacus platform, add a payment method and $100 lands at once, "
-                        "without a charge; spend it within two months.",
-                    ),
-                    "note": (
-                        "偏英文法律语料：Kanon Embedder/Reranker、分类与抽取，按 token 计费 "
-                        "$0.35–$3.50/百万，通用任务未必划算。",
-                        "Built for English legal text: Kanon Embedder and Reranker, classification and "
-                        "extraction at $0.35 to $3.50 per million tokens, which rarely pays off on general tasks.",
+                        "注册后加上付款方式立刻到账、不扣费，2 个月内用完；只适合英文法律语料。",
+                        "Add a payment method, no charge; English legal text only.",
                     ),
                 },
                 {
                     "id": "firmable-dev-250-credit",
                     "value": ("$250（1,000 credits）", "$250 (1,000 credits)"),
                     "gate": (
-                        "发布周内新建 Firmable 开发者账号即得，1 credit = $0.25，一个公司或人物档案扣 1 "
-                        "credit；之后注册只有 $100。",
-                        "Create a Firmable developer account during launch week for $250, where 1 credit is "
-                        "$0.25 and one company or person profile costs 1 credit; later accounts get $100.",
-                    ),
-                    "note": (
-                        "官方没写发布周截止日，随时可能结束；每月另补 40 credits 当月清零，与 App 席位额度"
-                        "不互通。",
-                        "The official page gives no launch-week end date, so it can close any day; a monthly "
-                        "40 credits lapses at month end and does not mix with app-seat credit.",
+                        "发布周内新建开发者账号即得 $250；官方无截止日，之后注册只有 $100。",
+                        "Launch-week accounts get $250; no end date, later $100.",
                     ),
                 },
                 {
@@ -2418,17 +2200,8 @@ GUIDE_FREE_AI_API: dict = {
                     "brand": ("讯飞星火", "iFlytek"),
                     "value": ("10 亿 Tokens", "1B tokens"),
                     "gate": (
-                        "大陆手机号注册讯飞星辰 MaaS 并实名，在模型广场 Spark-X2.6 详情页领取；31 天有效、"
-                        "每号一次。",
-                        "Register on iFlytek Spark MaaS with a mainland number, complete real-name "
-                        "verification and claim on the Spark-X2.6 page; valid 31 days, once per account.",
-                    ),
-                    "note": (
-                        "领取弹窗默认勾选「用完转按量计费」，不取消会扣费；额度只覆盖 Spark-X2.6"
-                        "（293B MoE、1M 上下文），用完转 ¥0.9/百万输入。",
-                        "The claim dialog ticks automatic pay-as-you-go by default, so untick it or you will be "
-                        "billed once the credit runs out; it only covers Spark-X2.6, a 293B MoE with 1M "
-                        "context, then CNY 0.9 per million input tokens.",
+                        "大陆号注册＋实名，在模型广场领取，31 天有效；弹窗默认勾了按量计费。",
+                        "Mainland number and real-name; untick auto billing.",
                     ),
                 },
                 {
@@ -2436,17 +2209,8 @@ GUIDE_FREE_AI_API: dict = {
                     "brand": ("腾讯云开发 CloudBase", "Tencent CloudBase"),
                     "value": ("10 亿 Token＋10 万张图", "1B tokens + 100k images"),
                     "gate": (
-                        "微信小程序管理员在公众平台「行业能力 → 小程序成长计划」报名，一个小程序号一次，"
-                        "2026-12-31 前。",
-                        "A WeChat mini-program admin signs up in the console under industry capabilities, "
-                        "once per mini-program account, before 31 December 2026.",
-                    ),
-                    "note": (
-                        "额度只在小程序端、云函数/云托管抵扣；11/24 起在 Web SDK、第三方 API 或直连 HTTP "
-                        "会改扣套餐；hy4-preview 12/7、HY-Image-3.0-Plus 12/1 下线。",
-                        "Credit only covers mini-program, cloud-function and cloud-run calls; since 24 November "
-                        "a Web SDK, third-party API or direct HTTP call draws on your paid plan instead; "
-                        "hy4-preview retires on 7 December and HY-Image-3.0-Plus on 1 December.",
+                        "管理员报名，一账号一次、12-31 截止；只抵小程序与云函数。",
+                        "Admins sign up by 31 Dec; mini-program calls only.",
                     ),
                 },
             ],
