@@ -1277,10 +1277,10 @@ GUIDE_FREE_ESIM: dict = {
                 },
                 {
                     "id": "instabridge-free-esim-us",
-                    "value": ("首月 1GB + 美国号", "1GB first month + US number"),
+                    "value": ("首月 1GB 或每月 3GB", "1GB first month or 3GB a month"),
                     "gate": (
-                        "美国号每月 1,000 分钟与短信，之后靠广告；要美国地址与卡验卡。",
-                        "US number, 1,000 minutes, then ads; US address + card.",
+                        "可能分到美国号（每月 1,000 分钟与短信）或纯流量，之后靠广告；要美国地址与卡验卡。",
+                        "US number or data only, then ads; US address + card.",
                     ),
                 },
                 {
@@ -1510,7 +1510,7 @@ GUIDE_FREE_ESIM: dict = {
             {"id": "privjet-free-esim-1gb-74", "value": ("1GB", "1GB"), "gate": ("WhatsApp 验号，免绑卡", "WhatsApp check, no card"), "life": ("7 天", "7 days")},
             {"id": "jetfi-mgm-free-esim", "brand": ("JetFi", "JetFi"), "value": ("1GB", "1GB"), "gate": ("邮箱注册填邀请码", "Email sign-up, invite code"), "life": ("24 小时", "24 hours")},
             {"id": "firsty-free-esim-global", "value": ("360MB/天", "360MB/day"), "gate": ("看广告，限速 1Mbps", "Ads, 1Mbps"), "life": ("余额 7 天", "Bank 7 days")},
-            {"id": "instabridge-free-esim-us", "value": ("首月 1GB", "1GB first month"), "gate": ("美国地址+验卡，带美国号", "US address, card check, US number"), "life": ("按账期", "Per cycle")},
+            {"id": "instabridge-free-esim-us", "value": ("首月 1GB", "1GB first month"), "gate": ("美国地址+验卡，号码不保证", "US address, card check, number not guaranteed"), "life": ("按账期", "Per cycle")},
             {"id": "roam-app-quest-free-esim", "value": ("≈700MB", "About 700MB"), "gate": ("注册+打卡+广告", "Sign-up, check-in, ad"), "life": ("不过期", "No expiry")},
             {"id": "airnova-checkin-esim-balance", "value": ("签到余额", "Check-in credit"), "gate": ("签到，细则未公开", "Check-ins, rules unpublished"), "life": ("按套餐", "Per plan")},
             {"id": "plaza-premium-smart-traveller-free-1gb", "brand": ("环亚通 Smart Traveller", "Plaza Premium Smart Traveller"), "value": ("1GB", "1GB"), "gate": ("免费注册会员", "Free membership"), "life": ("一次性", "One-off")},
@@ -1534,9 +1534,9 @@ GUIDE_FREE_ESIM: dict = {
                 "icon": "info",
                 "t": ("纯数据，没有号码", "Data only, no number"),
                 "b": (
-                    "除 Instabridge 带 +1 美国号外，上面这些免费档都是纯流量：收不到银行、微信、Telegram 的登录验证码。"
+                    "除 Instabridge 可能分到 +1 美国号外，上面这些免费档都是纯流量：收不到银行、微信、Telegram 的登录验证码。"
                     "需要号码就另配一张保号卡，别拿旅行 eSIM 当主号。",
-                    "Apart from Instabridge with its +1 US number, every free offer here is data-only: no bank, "
+                    "Apart from Instabridge, which may come with a +1 US number, every free offer here is data-only: no bank, "
                     "WeChat or Telegram verification codes. Keep a separate number if you need one and do not "
                     "use a travel eSIM as your main line.",
                 ),
