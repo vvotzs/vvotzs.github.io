@@ -994,7 +994,7 @@
   "title": "[Global] Swarms Cloud Black Friday: $15 free credit + 20% extra on top-ups (to 12/2)",
   "highlight": "Redeem code SWARMSFLASH under Credits for $15 of free credit (new accounts also get $5 signup credit) and 20% extra on every top-up; Pro is half price at $10/mo for the first 3 months, and subscribers get free tokens on Black Friday and Cyber Monday",
   "regions": "[Global] Swarms Cloud (cloud.swarms.world); new and existing accounts can redeem, email signup",
-  "value": "$15 free credit",
+  "value": "$15 code + $5 signup credit",
   "content": "Five Black Friday offers: the code SWARMSFLASH gives $15 of free credit (once per account, to 2 December Pacific), and new accounts get another $5 at signup ($5.00 credit on sign-up on every plan), so $20 to start; free-plan accounts taking monthly Pro or Premium pay half for three months (Pro from $19.99 to $10, Premium from $100 to $50); new annual subscriptions take another 10% off the usual 15% (Pro $183.51 for the first year); every top-up adds 20% (pay $25, get $30); and Pro and Premium subscribers get free tokens on 27 November and 30 November (agents, images and search excluded). The two pages disagree: the Black Friday page says $15 is enough to run your first agents on any model, while the pricing page lists GPT-5.6, Claude Opus 5, Gemini 3.1 Pro and the five graph, agent batch, swarm batch, reasoning and grid endpoints as subscriber-only, where a free key gets 403; trust the pricing page, so the free credit covers public models and basic endpoints only.",
   "conditions": "SWARMSFLASH once per account under Settings > Credits > Redeem a code; the half price applies only to accounts without an active subscription and for three months; the annual discount is first-year only; free tokens apply to Pro and Premium subscribers on 27 and 30 November only; everything ends 2 December 2026 Pacific; the free plan only reaches the basic endpoints and public models, while premium models and the five batch and graph endpoints answer 403 on a free key; annual plans are billed up front with no trial and the extra 10% is first-year only.",
   "steps": [
@@ -1003,7 +1003,7 @@
    "Top up if you need more — every top-up gets 20% extra",
    "For longer use, take Pro on the Black Friday page ($10/mo for 3 months) and schedule batch jobs for 11/27 and 11/30"
   ],
-  "risk": "The $15 code is once per account, and the page no longer shows a separate $5 signup credit, so plan for $15; the free credit expires and burns fast on some models; subscriptions renew at full price, so cancel when you're done; agent, image and search fees at premium endpoints sit outside the free tokens.",
+  "risk": "The free credit expires and burns fast on some models; subscriptions renew at full price, so cancel when you're done; agent, image and search fees at premium endpoints sit outside the free tokens.",
   "source": "Swarms Cloud official Black Friday page (checked 2026-11-18) Re-checked 2026-12-01: the page loads and its fine print still says all offers run 27 November to 2 December 2026 Pacific time, SWARMSFLASH once per account until 2 December, 20% extra on every top-up, 50% off the first three months, and the extra 10% for the first year of a new annual plan. Re-checked 2026-12-02 08:15: the page still says all offers run Friday 27 November to Wednesday 2 December 2026 Pacific time, with SWARMSFLASH for $15, half price for the first three months on Free-plan accounts (Pro $10, Premium $50), an extra 10% off a new annual plan (Pro $183.51 the first year), 20% extra on every top-up and free tokens on 27 and 30 November; this week's page no longer mentions the $5 signup credit, but the pricing page still shows $5.00 credit on sign-up and new accounts starting with $5.00 of credit on every plan"
  },
  "taptap-send-uk-first-transfer": {
@@ -3615,20 +3615,20 @@
   "source": "Capital One official 360 Checking terms (MAKE400 ends 2026-12-09 23:59 ET; two $500 direct deposits within 75 days) plus US Card Forum data points from 2026-10-29 onward, where members opened accounts through the public link in incognito mode Re-checked 2026-12-02 07:17: the public 360 Checking page on capitalone.com, including its rendered content, no longer shows $400, MAKE400 or CHECKING250 at all, only the account's feature copy; the bank has not confirmed the offer ended, so the entry stays active without a refreshed verification date, and you should confirm the code still works on the application page before applying"
  },
  "onepay-50-signup-bonus": {
-  "title": "[US] OnePay: $50 sign-up bonus and $100 for the referrer ($500 direct deposit or $5,000 month-end balance)",
-  "highlight": "$50 for opening OnePay through a referral and unlocking Cash+ in 45 days with $500 of direct deposits or a $5,000 balance; referrer gets $100",
+  "title": "[US] OnePay: $50 sign-up bonus and $200 for the referrer ($500 monthly direct deposit within 45 days, to 2027-01-05)",
+  "highlight": "Open a OnePay deposit account through a referral link and receive $500+ of direct deposits in one calendar month within 45 days: the new customer gets $50 and the referrer $200; up to 10 referrals each",
   "regions": "[US] Online nationwide (Coastal Community Bank and Lead Bank, FDIC); SSN or ITIN required",
-  "value": "$50",
-  "content": "Open a deposit account through an existing customer's link (or the in-app entry) and unlock Cash+ within 45 days for $50 cash, by either taking $500+ in qualifying direct deposits in a calendar month or ending a month with a $5,000+ total balance. The reward is 5,000 OnePay Points ($50), credited about five days after qualifying; the referrer gets $100 per successful referral (down from $200), up to 10. The account has no monthly fee, savings pays 3.35% APY and Walmart spending earns up to 3% once deposit conditions are met.",
-  "conditions": "New customers only; open through the referral link or in-app entry; referrals after 1 October 2026 count only the $500 monthly direct deposit route ($5,000 balances apply to earlier invites); deposits must be automatic salary, gig platform, pension or government payments, not P2P, cash, mobile cheque, wires, internal transfers or ACH and debit funding started in the app; rewards are Points, exchangeable for cash in the app.",
+  "value": "$50 + $200",
+  "content": "OnePay's official Refer-a-Friend help article: the referred customer opens a deposit account through a referral link and must receive $500+ in qualifying direct deposits in one calendar month within 45 days of opening (referrals from 1 October 2026 count direct deposits only, no longer the $5,000 month-end balance); both sides get cash back as OnePay Points. From 1 December 2026 the offer is $50 for the new customer and $200 for the referrer, valid until 5 January 2027 (Doctor of Credit update of 2026-12-01; the official help article only says the amounts show in the app). Up to 10 referrals each, with rewards in about 5 business days.",
+  "conditions": "New customers only; open through the referral link or in-app entry; referrals after 1 October 2026 count only $500+ of qualifying direct deposits in one calendar month within 45 days, and the old $5,000 balance route no longer applies; deposits must be automatic salary, gig platform, pension or government payments, not P2P, cash, mobile cheque, wires, internal transfers or funding started in the app; rewards are Points, exchangeable for cash in the app; up to 10 referrals each.",
   "steps": [
    "Get a referral link from an existing OnePay customer (or use Discover then Invite Friends in the app)",
    "Open the OnePay deposit account and complete identity verification",
-   "Within 45 days, either take $500+ of direct deposits in one calendar month or close a month with a $5,000 balance",
-   "Check OnePay Points in the app within five days and redeem them for cash; the referrer gets $100 for the same referral"
+   "Within 45 days, receive $500+ of qualifying direct deposits in one calendar month",
+   "After about 5 business days, check OnePay Points in the app and redeem them; the referrer gets $200 for the same referral"
   ],
-  "risk": "The direct deposit definition is strict and funding from the OnePay app or P2P transfers will not count, which is where most people fail; rewards are points rather than cash; the referrer amount moves with campaigns (it fell from $200 to $100), so check the app; OnePay skips ChexSystems, but unusual funding patterns can get a reward clawed back.",
-  "source": "OnePay official Refer-a-Friend help article (read in November 2026, including the 2026-10-01 threshold change) plus The Money Ninja (2026-08-23) and Miles to Memories (2026-09-10) term-by-term checks"
+  "risk": "The direct deposit definition is strict and funding from the OnePay app or P2P transfers will not count, which is where most people fail; the amounts move with campaigns ($100, $200, $100 and $200 have all appeared), so check the app; rewards are points rather than cash; unusual funding patterns can get a reward clawed back.",
+  "source": "OnePay official Refer-a-Friend help article and Doctor of Credit update of 2026-12-01"
  },
  "xiaomi-mimo-tts-free-api": {
   "title": "[Global/CN] Xiaomi MiMo-V2.5-TTS speech API is free for a limited time: three models, RPM 100, no plan credits consumed",
@@ -4139,22 +4139,22 @@
   "source": "OVHcloud US Deals page and Eco KS-1-B configuration page (prices, specs and promotional terms read 2026-11-21) + LowEndTalk order thread 2026-11-20"
  },
  "l53-ggff-free-domain-2y-2026": {
-  "title": "[Global] L53 Black Friday: free 2-year .ggff.net subdomain (Cloudflare-ready, code kxu26bf8k2y)",
+  "title": "[Global] L53: free first year of a .ggff.net subdomain (new-user code newuser), renews at $0.99–2.99 a year",
   "brand_en": "L53",
-  "highlight": "L53 Black Friday: order a .ggff.net subdomain for 2 years in the client area and enter code kxu26bf8k2y at checkout to pay $0; one per user for new and existing customers, with NS changes so it can be hosted on Cloudflare Free",
+  "highlight": "The official site now lists FREE 1st/y: new users enter code newuser at checkout for a $0 first year; renewal is $0.99–2.99 a year and the domain can be hosted on Cloudflare",
   "regions": "[Global] L53 (run by UK-based 1024 Ltd) at customer.l53.net; the .ggff.net suffix",
-  "value": "≈$20 value (2 years free)",
-  "content": "L53's Black Friday (20 November to 3 December 2026): register at customer.l53.net, buy a .ggff.net subdomain for a two-year term and enter code kxu26bf8k2y at checkout for ¥0. New and existing users can take part, one domain each while stock lasts. .ggff.net is on the Public Suffix List, so nameservers can point at Cloudflare's free plan with its CDN and WAF, and the seller also has suffixes such as .filegear-sg.me. Use an overseas IP, a US address and a Gmail or Outlook mailbox to pass risk checks.",
-  "conditions": "An L53 account first; the code works once per person for one domain; choose the two-year term before entering it or it fails; registering with a US address and overseas IP helps; the free service has no SLA, L53 can refuse or end a registration within 30 days, the upstream can reclaim subdomains and free renewal is not supported, with paid renewal costing more.",
+  "value": "Free first year (renews at $0.99–2.99 a year)",
+  "content": "Official site read on 2026-11-26: third-level domains such as .ggff.net, jjjj.org and jjj.gg are free for the first year, with the site stating New user can use coupon 'newuser' for free first year!; renewal is $0.99–2.99 a year and free WHOIS privacy is included. The Black Friday free 2-year code kxu26bf8k2y from the 11-21 source post no longer appears anywhere on the official site, so this entry follows the first-year-free newuser code; you can still try the 2-year code at checkout.",
+  "conditions": "Officially new users only, first year free; enter code newuser at checkout; reselling subdomains or adult and other abusive use gets them suspended.",
   "steps": [
    "Open customer.l53.net and register an account (overseas IP and US address recommended)",
    "Go to Order, then Domain Registration, and search for the .ggff.net prefix you want",
-   "Set the registration term to 2 Years",
-   "Enter kxu26bf8k2y in the Apply Promo Code field at checkout and confirm the total becomes $0.00",
+   "Set the registration term to 1 Year",
+   "Enter newuser in the Apply Promo Code field at checkout and confirm the total becomes $0.00",
    "Place the order, then add the domain in Cloudflare and switch the NS records as instructed"
   ],
-  "risk": "The subdomain is still owned by L53 and can be reclaimed or suspended at any time, so it is unsuitable for a main or brand site. Renewals are not free. The free-service terms let L53 show ads on or redirect promotional domains. The code is single-use and stock is limited, so it can expire early. Inaccurate details or a flagged IP can get the account removed.",
-  "source": "L53 official client area and registration terms (checked 2026-11-21) + Lengxi blog post 2026-11-20 with the tested code and 11/20–12/3 dates + NodeLoc Black Friday thread"
+  "risk": "After the free first year the domain renews at $0.99–2.99 a year and is reclaimed if not renewed; the old 2-year code has no official backing, so do not count on it; free domains carry little weight and are unsuitable for a main site.",
+  "source": "l53.net official site read (2026-11-26: FREE 1st/y, code newuser, renewal $0.99–2.99/y) + source post with the Black Friday 2-year code kxu26bf8k2y (2026-11-21, no longer verifiable on the official site)"
  },
  "rbs-select-reward-switch-200": {
   "title": "[UK] RBS Select / Reward switch: £200 for a full CASS switch, £1,250 in for 24h and one app login",

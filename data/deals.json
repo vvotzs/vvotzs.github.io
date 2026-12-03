@@ -9700,8 +9700,8 @@
   "steps": [
    "打开 customer.l53.net 注册账号（建议海外 IP + 美国地址信息）",
    "进 Order → Domain Registration，搜索想要的 .ggff.net 前缀",
-   "周期选 2 Years",
-   "结账页 Apply Promo Code 输入 kxu26bf8k2y，确认 Total 变为 $0.00",
+   "周期选 1 Year",
+   "结账页 Apply Promo Code 输入 newuser，确认 Total 变为 $0.00",
    "提交订单，然后在 Cloudflare 添加该域名并按提示修改 NS"
   ],
   "url": "https://customer.l53.net/",
@@ -19639,8 +19639,8 @@
   "conditions": "仅限Eskimo新用户；须在App注册时填码（漏填可于注册后24小时内补）；每账号一次；流量不过期，但账号连续约2年不用会被注销；不支持原生eSIM的国行手机需联系客服索要二维码，写入小白卡（APN选Singtel Postpaid、安装后勿删）。",
   "steps": [
    "下载 Eskimo App（开发商 Datapro Technologies）",
-   "用邮箱或谷歌账号注册新账号，在「推荐或礼品代码」处填 FREE500MB",
-   "到 Data 页确认出现 Global 500MB 流量卡",
+   "用邮箱或谷歌账号注册新账号，在「推荐或礼品代码」处填 FREE250MB",
+   "到 Data 页确认出现 Global 250MB 流量卡",
    "支持 eSIM 的手机直接安装；国行机联系客服要二维码写入小白卡",
    "抵达目的地后把移动数据切到该 eSIM 并打开数据漫游"
   ],
@@ -27887,7 +27887,7 @@
  {
   "id": "typingmind-blackfriday-lifetime-60",
   "dedup_key": "typingmind|software|global|blackfriday-lifetime-60",
-  "title": "[全球]TypingMind黑五Premium终身版6折：码BLACKFRIDAY2026，$79.20一次买断（11/30止）",
+  "title": "[全球]TypingMind黑五Premium终身版4折：码BLACKFRIDAY2026，$79.20一次买断（11/30止）",
   "brand": "TypingMind",
   "domain": "typingmind.com",
   "category": "software",
@@ -27902,7 +27902,7 @@
   "last_verified": "2026-11-28",
   "added": "2026-11-28",
   "added_at": "2026-11-28T06:34:00+08:00",
-  "content": "TypingMind 2026黑五：在官网买Premium终身版时填码BLACKFRIDAY2026即6折，实付$79.20（原价$198），一次买断、不续费、含免费更新与14天退款保证，官方changelog与购买页都写明优惠到11月30日。Premium含Standard与Extended全部功能，另加多模型并行对话、项目与文件夹、Artifacts/Canvas、无限插件与MCP。软件不收月费，模型调用走自己的API Key，按各厂商token单独计费。",
+  "content": "TypingMind 2026黑五：在官网买Premium终身版时填码BLACKFRIDAY2026即4折，实付$79.20（原价$198），一次买断、不续费、含免费更新与14天退款保证，官方changelog与购买页都写明优惠到11月30日。Premium含Standard与Extended全部功能，另加多模型并行对话、项目与文件夹、Artifacts/Canvas、无限插件与MCP。软件不收月费，模型调用走自己的API Key，按各厂商token单独计费。",
   "conditions": "折扣码只对Lifetime Premium有效，Standard $39、Extended $79维持原价；需自备OpenAI/Anthropic/Google等API Key，模型用量单独付费；官方标称原价$198，但页面长期挂50% off（$99），实际只比常态价省约$19.80；11/30截止，过期不可补。",
   "steps": [
    "打开 typingmind.com/buy，选Premium后点Buy Premium",
