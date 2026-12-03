@@ -3454,6 +3454,26 @@ display:block 会盖掉 hidden 属性，所以下面这条 [hidden] 必须留着
   color: #9A4A10; font-size: 11.5px; font-weight: 700;
 }
 .dp-switch:hover{ background: #FDDCC2; }
+/* 非首页顶栏的「实操指南 / Guides」胶囊（2026-12-04：页脚入口下线后挪到顶栏右组，
+   排在「返回首页」右边；EN 语言圆钮已挪到右下角，与首页同位）。标记与材质和首页 .top-guides 完全同一套，只是这里不再绝对定位，
+   随 .dp-top 的 flex 排布，高度跟「返回首页 / EN」同档（桌面 30、手机 28）；
+   手机端沿用首页 ≤768 断点：去图标、只留「指南 / Guides」短胶囊。
+   汇总页 /guides/ 自身是 .is-cur（span + aria-current，不自链）。 */
+.dp-top .top-guides{
+  position: relative;
+  top: auto; right: auto;
+  transform: none;
+  z-index: auto;
+  flex: none;
+  height: 30px;
+  padding: 0 12px 0 9px;
+  font-size: 11.5px;
+}
+.dp-top .top-guides.is-cur{ cursor: default; }
+@media (max-width: 768px){
+  .dp-top{ gap: 6px; }
+  .dp-top .top-guides{ height: 28px; padding: 0 9px; font-size: 11px; }
+}
 
 .dp-crumbs{
   display: flex; align-items: center; flex-wrap: wrap; gap: 5px;
@@ -4723,13 +4743,13 @@ html[lang="en"] .gd-tip b::after{ content: ": "; }
 
 /* 长页回到顶部（指南页 / 分类页）：样式照搬右下角语言圆钮，火箭图标同首页滑轨「顶部」；
    滚过一屏才淡入（.is-on），平时不占视线。
-   位置对齐首页滑轨里「顶部」那一格的圆心（滑轨垂直居中：桌面圆心在视口中线下 247px；
-   手机在中线下 151px、距右缘 19px），矮屏用 min() 兜底不出屏。
-   桌面横向不贴视口右缘，而是收进 1120px 版心、与顶栏 EN 圆钮同一竖列（Jun：贴边太偏）。 */
+   位置：叠在右下角 EN 语言圆钮正上方、同一竖列（2026-12-04 EN 从顶栏挪到底部后改）。 */
 .dp-totop{
   position: fixed;
-  right: max(32px, calc((100% - 1120px) / 2 + 20px));
-  top: min(calc(50% + 229px), calc(100% - 62px));
+  /* 2026-12-04：EN 圆钮从顶栏挪到右下角（与首页 .lang-switch 同一位置）后，
+     火箭改为叠在 EN 正上方、同一竖列：EN 底 26 + 高 36 + 间距 10 = 72（手机见下方断点） */
+  right: 14px;
+  bottom: calc(72px + env(safe-area-inset-bottom, 0px));
   z-index: 70;
   width: 36px;
   height: 36px;
@@ -4752,7 +4772,8 @@ html[lang="en"] .gd-tip b::after{ content: ": "; }
 .dp-totop:hover{ background: #FFFFFF; }
 .dp-totop:focus-visible{ outline: 2px solid rgba(243,128,32,.55); outline-offset: 2px; }
 @media (max-width: 768px){
-  .dp-totop{ right: 3px; top: min(calc(50% + 135px), calc(100% - 62px)); width: 32px; height: 32px; }
+  /* 手机：EN 圆钮 right 7 / bottom 30 / 32 高，火箭叠在它正上方（30 + 32 + 8 = 70） */
+  .dp-totop{ right: 7px; bottom: calc(70px + env(safe-area-inset-bottom, 0px)); width: 32px; height: 32px; }
   .dp-totop svg{ width: 16px; height: 16px; }
 }
 
@@ -4830,9 +4851,3 @@ html[lang="en"] .gd-tip b::after{ content: ": "; }
   .dp-actions .dp-copy{ height: 30px; padding: 0 10px; font-size: 11.5px; }
 }
 
-/* 首页「怀旧小屋·已结束活动」（2026-12-04 Jun）：桌面一次铺完 8 张，4 列 × 2 行、不翻页；
-   平板仍双列；手机一页 3 张（3·3·2），见 build_site.py 归档区 per=3。 */
-@media (min-width: 1081px){
-  html:not(.js) #archive .track,
-  html.js #archive .page{ grid-template-columns: repeat(4, minmax(0, 1fr)); }
-}

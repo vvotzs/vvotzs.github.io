@@ -573,6 +573,25 @@ def guides_badge() -> str:
     )
 
 
+def dp_guides_pill(current: bool = False) -> str:
+    """非首页顶栏右组里的「实操指南 / Guides」胶囊（2026-12-04：页脚入口下线后挪到这里）。
+
+    与首页 guides_badge() 同一套标记与样式（折页图标 + 实操指南；手机只留「指南」短胶囊），
+    放在 .dp-top 里「返回首页」右边（EN 语言圆钮已挪到右下角 .lang-switch，与首页同位）、随 flex 排布，不再绝对定位（样式见 .dp-top .top-guides）。
+    汇总页 /guides/ 自身传 current=True：不自链，改成带 aria-current 的静态胶囊。
+    """
+    label = ui("top_guides")
+    short = ui("top_guides_short")
+    aria_zh, aria_en = U["top_guides_aria"]
+    inner = (f'{guides_icon()}'
+             f'<span class="top-guides-t">{e(label)}</span>'
+             f'<span class="top-guides-s">{e(short)}</span>')
+    if current:
+        return f'<span class="top-guides is-cur" aria-current="page">{inner}</span>'
+    return (f'<a class="top-guides" href="/{e(guides_index_path(CUR_LANG))}" '
+            f'{al(aria_zh, aria_en)} {tt(aria_zh, aria_en)}>{inner}</a>')
+
+
 def calendar_badge(num: int, tone: str = "amber") -> str:
     """迷你日历小标：日历框里直接印数字（参考 Jun 的日历 App 图标）。
 
@@ -2114,7 +2133,8 @@ def module_html(
         cards = [card(deal, en_map.get(deal["id"], {}), today) for deal in deals]
     count = len(deals)
     # 分类内左右横滑翻页：手机一页 5 张（一屏装得下）、桌面双列一页 8 张；热榜跳转卡不翻页
-    # per / per_lg 可单独指定：首页归档区手机一页 3 张（3·3·2），桌面 8 张一次铺完（4 列 × 2 行）
+    # per / per_lg 可单独指定：首页归档区手机一页 3 张（3·3·2）；桌面（≥769）一页 4 张＝与分类区同款双列 2×2，
+    # 8 张分 2 页，翻页条 +「查看全部 M 条 →」与分类区同一行同一套（2026-12-04 Jun，撤回 4×2 一次铺完）
     per_page = per or (6 if jump else 5)
     per_page_lg = per_lg or (6 if jump else 8)
     pages = max(1, -(-count // per_page))
@@ -2813,10 +2833,11 @@ def render_deal_page(deal: dict, en: dict, lang: str, today, en_map: dict, relat
     </a>
     <div class="dp-top">
       <a class="dp-back" href="{home}">{icon('chevron', 'dp-back-i')}<span>{ui('dp_back')}</span></a>
-      <a class="dp-switch" href="{switch_href}" hreflang="{switch_lang}" {al(switch_aria, switch_aria)}><span lang="{switch_lang}">{ui('dp_switch')}</span></a>
+      {dp_guides_pill()}
     </div>
   </div>
 </header>
+<a class="lang-switch" id="lang-switch" href="{switch_href}" hreflang="{switch_lang}" {al(switch_aria, switch_aria)}><span lang="{switch_lang}">{ui('dp_switch')}</span></a>
 
 <main id="top">
   <div class="shell dp-wrap">
@@ -3317,10 +3338,11 @@ def render_legal_page(kind: str, lang: str, today) -> str:
     </a>
     <div class="dp-top">
       <a class="dp-back" href="{home}">{icon('chevron', 'dp-back-i')}<span>{ui('dp_back')}</span></a>
-      <a class="dp-switch" href="{switch_href}" hreflang="{switch_lang}" {al(switch_aria, switch_aria)}><span lang="{switch_lang}">{ui('dp_switch')}</span></a>
+      {dp_guides_pill()}
     </div>
   </div>
 </header>
+<a class="lang-switch" id="lang-switch" href="{switch_href}" hreflang="{switch_lang}" {al(switch_aria, switch_aria)}><span lang="{switch_lang}">{ui('dp_switch')}</span></a>
 
 <main id="top">
   <div class="shell dp-wrap">
@@ -4968,10 +4990,11 @@ def render_category_page(
     </a>
     <div class="dp-top">
       <a class="dp-back" href="{home}">{icon('chevron', 'dp-back-i')}<span>{ui('dp_back')}</span></a>
-      <a class="dp-switch" href="{switch_href}" hreflang="{switch_lang}" {al(switch_aria, switch_aria)}><span lang="{switch_lang}">{ui('dp_switch')}</span></a>
+      {dp_guides_pill()}
     </div>
   </div>
 </header>
+<a class="lang-switch" id="lang-switch" href="{switch_href}" hreflang="{switch_lang}" {al(switch_aria, switch_aria)}><span lang="{switch_lang}">{ui('dp_switch')}</span></a>
 
 <main id="top">
   <div class="shell dp-wrap">
@@ -5414,10 +5437,11 @@ def render_guide_page(guide: dict, deals_by_id: dict, en_map: dict, today, lang:
     </a>
     <div class="dp-top">
       <a class="dp-back" href="{home}">{icon('chevron', 'dp-back-i')}<span>{ui('dp_back')}</span></a>
-      <a class="dp-switch" href="{switch_href}" hreflang="{switch_lang}" {al(switch_aria, switch_aria)}><span lang="{switch_lang}">{ui('dp_switch')}</span></a>
+      {dp_guides_pill()}
     </div>
   </div>
 </header>
+<a class="lang-switch" id="lang-switch" href="{switch_href}" hreflang="{switch_lang}" {al(switch_aria, switch_aria)}><span lang="{switch_lang}">{ui('dp_switch')}</span></a>
 
 <main id="top">
   <div class="shell dp-wrap">
@@ -5771,10 +5795,11 @@ def render_prose_guide_page(guide: dict, deals_by_id: dict, en_map: dict, today,
     </a>
     <div class="dp-top">
       <a class="dp-back" href="{home}">{icon('chevron', 'dp-back-i')}<span>{ui('dp_back')}</span></a>
-      <a class="dp-switch" href="{switch_href}" hreflang="{switch_lang}" {al(switch_aria, switch_aria)}><span lang="{switch_lang}">{ui('dp_switch')}</span></a>
+      {dp_guides_pill()}
     </div>
   </div>
 </header>
+<a class="lang-switch" id="lang-switch" href="{switch_href}" hreflang="{switch_lang}" {al(switch_aria, switch_aria)}><span lang="{switch_lang}">{ui('dp_switch')}</span></a>
 
 <main id="top">
   <div class="shell dp-wrap">
@@ -5991,10 +6016,11 @@ def render_guides_index_page(today, lang: str, deals_by_id: dict | None = None) 
     </a>
     <div class="dp-top">
       <a class="dp-back" href="{home}">{icon('chevron', 'dp-back-i')}<span>{ui('dp_back')}</span></a>
-      <a class="dp-switch" href="{switch_href}" hreflang="{switch_lang}" {al(switch_aria, switch_aria)}><span lang="{switch_lang}">{ui('dp_switch')}</span></a>
+      {dp_guides_pill(current=True)}
     </div>
   </div>
 </header>
+<a class="lang-switch" id="lang-switch" href="{switch_href}" hreflang="{switch_lang}" {al(switch_aria, switch_aria)}><span lang="{switch_lang}">{ui('dp_switch')}</span></a>
 
 <main id="top">
   <div class="shell dp-wrap">
@@ -6229,10 +6255,11 @@ def render_archive_page(archived: list[dict], en_map: dict, today, lang: str) ->
     </a>
     <div class="dp-top">
       <a class="dp-back" href="{home}">{icon('chevron', 'dp-back-i')}<span>{ui('dp_back')}</span></a>
-      <a class="dp-switch" href="{switch_href}" hreflang="{switch_lang}" {al(switch_aria, switch_aria)}><span lang="{switch_lang}">{ui('dp_switch')}</span></a>
+      {dp_guides_pill()}
     </div>
   </div>
 </header>
+<a class="lang-switch" id="lang-switch" href="{switch_href}" hreflang="{switch_lang}" {al(switch_aria, switch_aria)}><span lang="{switch_lang}">{ui('dp_switch')}</span></a>
 
 <main id="top">
   <div class="shell dp-wrap">
@@ -7029,7 +7056,7 @@ def main() -> None:
                 module_html(
                     "archive", "archive", U["mod_archive"], U["mod_archive_desc"],
                     archive_inline, en_map, today, total=len(archive_all),
-                    per=3, per_lg=HOME_ARCHIVE_CARDS,
+                    per=3, per_lg=4,
                 ),
             ]
         )
@@ -7694,10 +7721,11 @@ def render_404_page(today) -> str:
     </a>
     <div class="dp-top">
       <a class="dp-back" href="/" data-en-href="/en/">{icon('chevron', 'dp-back-i')}<span data-en="{e(en_ui['dp_back'])}">{ui('dp_back')}</span></a>
-      <a class="dp-switch" href="/en/" hreflang="en" data-en-href="/" data-en-aria="切换到中文" {al("Switch to English", "Switch to English")}><span lang="en" data-en="中文">EN</span></a>
+      <a class="top-guides" href="/guides/" data-en-href="/en/guides/" data-en-aria="{e(U['top_guides_aria'][1])}" aria-label="{e(U['top_guides_aria'][0])}">{guides_icon()}<span class="top-guides-t" data-en="{e(U['top_guides'][1])}">{e(U['top_guides'][0])}</span><span class="top-guides-s" data-en="{e(U['top_guides_short'][1])}">{e(U['top_guides_short'][0])}</span></a>
     </div>
   </div>
 </header>
+<a class="lang-switch" id="lang-switch" href="/en/" hreflang="en" data-en-href="/" data-en-aria="切换到中文" {al("Switch to English", "Switch to English")}><span lang="en" data-en="中文">EN</span></a>
 
 <main id="top">
   <div class="shell dp-wrap nf-wrap">
