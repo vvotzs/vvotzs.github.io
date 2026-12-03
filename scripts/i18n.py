@@ -299,9 +299,8 @@ U: dict[str, tuple[str, str]] = {
         "羊毛情报局归档页：全部已结束的活动按截止时间倒序排列，含免费 AI 额度、Crypto 空投、"
         "海外银行开户奖励、跨境汇款、免费 VPS 与 eSIM 流量。点进任意一条可看参与门槛、适用地区与"
         "领取步骤；每条都保留独立详情页，当年发出去的链接仍能打开，长期供查档。",
-        "Every ended offer on Deal Hunter in one place, newest deadlines first: free AI credits, crypto "
-        "airdrops, bank and remittance bonuses, free VPS and eSIM data. Open any entry for its "
-        "requirements, regions and steps; each offer keeps its own detail page, so older links still work.",
+        "Every ended offer on Deal Hunter, newest deadlines first: free AI credits, crypto airdrops, "
+        "bank bonuses, VPS and eSIM data, each with its own detail page.",
     ),
     "archive_h1": ("怀旧小屋·已结束活动", "Nostalgia Corner · Ended offers"),
     "archive_lead": (
@@ -395,7 +394,7 @@ CATEGORY_PAGE: dict[str, dict[str, tuple[str, str]]] = {
         "h1": ("海外银行开户奖励、U 卡返现与跨境汇款优惠大全",
                "Bank Sign-up Bonuses, Card Cashback and Remittance Deals"),
         "title": ("海外银行开户奖励、U 卡返现与跨境汇款优惠大全 · 羊毛情报局",
-                  "Bank sign-up bonuses, virtual-card cashback and remittance deals · Deal Hunter"),
+                  "Bank sign-up bonuses, card cashback and remittance · Deal Hunter"),
         "lead": (
             "海外银行·U卡·跨境汇款收录开户奖励、虚拟卡（U 卡）返现与跨境汇款邀请奖励，含 Wise、Remitly、"
             "Taptap Send、Sendwave 等可双向叠加的通道，写清入金门槛、留存期与到账时间。",
@@ -415,7 +414,7 @@ CATEGORY_PAGE: dict[str, dict[str, tuple[str, str]]] = {
         "h1": ("Crypto 空投、交易所新人奖励与积分计划大全",
                "Crypto Airdrops, Exchange Bonuses and Points Programs"),
         "title": ("Crypto 空投与交易所新人奖励大全：任务空投、积分计划、交易赛 · 羊毛情报局",
-                  "Crypto airdrops, exchange sign-up rewards and points programs · Deal Hunter"),
+                  "Crypto airdrops, exchange bonuses and points · Deal Hunter"),
         "lead": (
             "Crypto 空投与积分收录交易所新人奖励、任务空投与积分计划，含 KYC 门槛、交易量要求与代币解锁规则；"
             "奖励多为返佣券或代币，到手金额不等于现金。",
@@ -435,7 +434,7 @@ CATEGORY_PAGE: dict[str, dict[str, tuple[str, str]]] = {
         "h1": ("免费 VPS、永久免费云服务器与免费域名优惠大全",
                "Free VPS, Always-Free Cloud and Domain Deals"),
         "title": ("免费 VPS、云服务与免费域名优惠大全：体验金、免费域名、黑五主机折扣 · 羊毛情报局",
-                  "Free VPS, cloud and free domain deals: trial credits, free domains, hosting · Deal Hunter"),
+                  "Free VPS, cloud and domain deals: trials & hosting · Deal Hunter"),
         "lead": (
             "全球 VPS · 云 · 域名收录永久免费实例、新人体验金、免费域名与建站礼包、黑五主机折扣，覆盖 Oracle、"
             "AWS、GCP、Azure、Hetzner、Cloudflare、Cloudflare Registrar、Namecheap 等主流云、主机与域名商，"
@@ -448,16 +447,15 @@ CATEGORY_PAGE: dict[str, dict[str, tuple[str, str]]] = {
             "全球 VPS · 云 · 域名：永久免费实例、新人体验金、免费域名与建站礼包、黑五主机折扣，覆盖 Oracle、AWS、"
             "GCP、Azure、Hetzner、Cloudflare、Namecheap 等主流云、主机与域名商，写清配额、续费、到期与回收规则。"
             "免费额度与免费域名通常需要绑卡或卡验证，并有闲置回收、流量上限或续费差额，避免试用结束后被扣费。",
-            "Free VPS, cloud and domain deals: always-free instances, trial credits, free domains and starter "
-            "bundles, plus hosting offers from Oracle, AWS, GCP, Azure, Hetzner, Cloudflare and Namecheap, with "
-            "quotas, renewals and card-verification rules spelled out.",
+            "Free VPS, cloud and domain deals: always-free instances, trial credits, free domains and hosting "
+            "from Oracle, AWS, GCP, Azure, Hetzner and Cloudflare.",
         ),
     },
     "esim": {
         "h1": ("免费 eSIM 流量与首单折扣大全",
                "Free eSIM Data and First-Order Discounts"),
         "title": ("免费 eSIM 流量与首单折扣大全：Airalo、Holafly、Nomad、Saily 覆盖国家 · 羊毛情报局",
-                  "Free eSIM data and first-order discounts: Airalo, Holafly, Nomad, Saily · Deal Hunter"),
+                  "Free eSIM data: Airalo, Holafly, Nomad, Saily · Deal Hunter"),
         "lead": (
             "全球 eSIM 指南收录免费试用流量与首单折扣，覆盖 Airalo、Holafly、Nomad、Saily、Ubigi 等，"
             "逐条标出可用国家或地区、流量额度与注册限制。",
@@ -1260,8 +1258,8 @@ LEGAL_PAGES: dict[str, dict[str, dict]] = {
         "en": {
             "title": "Privacy policy · Deal Hunter",
             "desc": (
-                "Deal Hunter is a static site with no accounts. This policy covers the cookies and storage we use, "
-                "Google Analytics 4, GDPR and CCPA/CPRA rights, consent choices and how to contact us."
+                "Deal Hunter is a static site with no accounts. This policy covers cookies and storage, "
+                "Google Analytics 4, GDPR and CCPA/CPRA rights, and consent choices."
             ),
             "h1": "Privacy policy",
             "lead": "A static site with no accounts and no server-side storage. Analytics is Google Analytics 4 only, and it follows your consent choice.",

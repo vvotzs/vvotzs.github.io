@@ -658,11 +658,10 @@ ZH_DESC = (
     "全球优惠与免费资源情报平台，持续收录并人工核验免费 AI Token、Crypto 空投、海外银行开户奖励、"
     "跨境汇款优惠、免费 VPS 和 eSIM 流量。提供参与条件、适用地区、领取步骤、官方来源与截止时间。"
 )
-EN_TITLE = "Deal Hunter · Verified global deals, free credits & sign-up bonuses"
+EN_TITLE = "Deal Hunter · Free AI Credits, VPS, eSIM, Cashback & Bank Bonuses"
 EN_DESC = (
-    "Deal Hunter: a directory of global offers, checked every 3 hours — AI tools and credits, crypto airdrops "
-    "and points, overseas bank, card and remittance bonuses, VPS and cloud credits, free eSIM data and student "
-    "software. Value, requirements and deadline on one card, straight to the official page."
+    "Deal Hunter: hand-checked global deals — free AI credits, VPS and cloud, eSIM data, cashback and "
+    "bank bonuses, each with value, requirements and deadline."
 )
 EN_OG_DESC = (
     "AI tools and credits, crypto airdrops and points, bank and remittance bonuses, VPS and cloud credits, "
@@ -5303,7 +5302,7 @@ def main() -> None:
 
         title = EN_TITLE if is_en else "羊毛情报局 - 全球免费资源、AI额度、VPS、eSIM与返现奖励"
         desc = EN_DESC if is_en else ZH_DESC
-        og_title = "Deal Hunter · Global deals & free credits" if is_en else "羊毛情报局 · 全球优惠与免费额度情报"
+        og_title = EN_TITLE if is_en else "羊毛情报局 · 全球优惠与免费额度情报"
         og_desc = EN_OG_DESC if is_en else "每日核验的全球优惠导航：AI 工具大全、Crypto 空投与积分、海外银行·U卡·跨境汇款、全球 VPS 与云资源、全球 eSIM 指南、软件与数字服务。价值、门槛、截止时间一眼看清，直达官方链接。"
         site_name = "Deal Hunter" if is_en else "羊毛情报局"
         home = "/en/" if is_en else "/"
@@ -5812,6 +5811,27 @@ def render_404_page(today) -> str:
 <meta name="robots" content="noindex, follow">
 <meta name="theme-color" content="#FAF4EC">
 <link rel="canonical" href="{SITE_URL}">
+<link rel="alternate" hreflang="zh-CN" href="{SITE_URL}">
+<link rel="alternate" hreflang="en" href="{SITE_URL}en/">
+<link rel="alternate" hreflang="x-default" href="{SITE_URL}">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="羊毛情报局">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:title" content="{e("页面走丢了 · 羊毛情报局")}">
+<meta property="og:description" content="{e("这个页面不存在：链接可能已过期或活动已下架。回到羊毛情报局首页、站内搜索、分类目录或怀旧小屋继续找在架的免费资源与优惠。")}">
+<meta property="og:url" content="{SITE_URL}">
+<meta property="og:image" content="{OG_IMAGE}?v={OG_IMAGE_VER}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:alt" content="羊毛情报局 · 每日核验的全球优惠情报">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{e("页面走丢了 · 羊毛情报局")}">
+<meta name="twitter:description" content="{e("这个页面不存在：链接可能已过期或活动已下架。回到羊毛情报局首页、站内搜索、分类目录或怀旧小屋继续找在架的免费资源与优惠。")}">
+<meta name="twitter:image" content="{OG_IMAGE}?v={OG_IMAGE_VER}">
+
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" type="image/png" sizes="96x96" href="/assets/favicon-96.png">
 <link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192.png">
