@@ -4789,3 +4789,25 @@ html[lang="en"] .gd-tip b::after{ content: ": "; }
   .dp-totop{ right: 3px; top: min(calc(50% + 135px), calc(100% - 62px)); width: 32px; height: 32px; }
   .dp-totop svg{ width: 16px; height: 16px; }
 }
+
+/* 2026-12-04 Jun 首页体检「标题几乎全被截断」「每卡太吵、价签卖货感」：
+   1) 卡片标题未展开时最多两行（-webkit-line-clamp），不再一行就省略；价值徽标顶对齐第一行。
+   2) 价值徽标去掉底色与描边，只留焦糖色数字，少一块色块、少一点价签感。双端同口径。 */
+.row1{ align-items: flex-start; }
+.row1 h3,
+.card .row1 h3{
+  white-space: normal;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+  text-overflow: clip;
+}
+.card.open .row1 h3{ display: block; -webkit-line-clamp: unset; line-clamp: unset; }
+.value,
+.value.gold{ background: none; border-color: transparent; padding-left: 0; padding-right: 0; line-height: 1.4; }
+@media (max-width: 768px){
+  .row1{ align-items: flex-start; }
+  .value{ padding: 0; line-height: 1.3; }
+}
