@@ -5000,18 +5000,18 @@ def guide_entry_card(deal: dict, en: dict, item: dict, lang: str) -> str:
     # 品牌默认取数据里的 brand / brand_en；航司、银行卡联名要写出合作方时，
     # 指南条目可以给一个 brand 覆盖（不动 deals.json 的 dedup_key）。
     brand = _gd(item["brand"], is_en) if item.get("brand") else brand_name(deal, en, is_en)
-    tags = []
+    # 2026-12-04（Zov：「好像卖东西一样」「一个 href 链接加一点说明文字就行了」）：
+    # 统一成「品牌链接 · 大陆可用 — 额度，一句说明」的普通文字，和手机端对比表同一写法；
+    # 大陆可用 / 停用只是一段灰字，不再是绿色、等宽橙色这类价签式标记。
+    note = ""
     if deal.get("id") == "firsty-free-esim-global":
-        # 12/4 起停用是这条最要紧的事实，条目上直接标出来，不留到正文里才看到
-        tags.append(f'<span class="gd-cn gd-cn-off">{e(ui("gd_cn_ended"))}</span>')
+        note = f'<span class="gd-cn gd-cn-off">{e(ui("gd_cn_ended"))}</span>'
     elif deal.get("cn_usable") is True:
-        tags.append(f'<span class="gd-cn">{e(ui("gd_cn"))}</span>')
-    tags.append(f'<span class="gd-value">{e(_gd(item["value"], is_en))}</span>')
-    tags_html = '<span class="gd-mid" aria-hidden="true">·</span>'.join(tags)
+        note = f'<span class="gd-cn">{e(ui("gd_cn"))}</span>'
     return (
         f'<li class="gd-card">'
-        f'<a class="gd-brand" href="/{e(deal_path(deal["id"], lang))}">{e(brand)}</a>'
-        f'<span class="gd-tags">{tags_html}</span>'
+        f'<a class="gd-brand" href="/{e(deal_path(deal["id"], lang))}">{e(brand)}</a>{note}'
+        f'<span class="gd-value">{e(_gd(item["value"], is_en))}</span>'
         f'<span class="gd-gate">{e(_gd(item["gate"], is_en))}</span>'
         f'</li>'
     )

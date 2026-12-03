@@ -4723,3 +4723,34 @@ body.nf-page .nf-card{ width: 100%; margin: 0 auto; text-align: center; }
   .gd-table td:nth-child(4), .gd-table td:nth-child(5){ display: none; }
   html[lang="en"] .gd-table td:nth-child(3)::before{ content: ", "; }
 }
+
+/* 2026-12-04 指南正文去价签感（双端）：条目 =「品牌链接 · 大陆可用 — 额度，一句说明」普通文字；
+   提醒组 / 提示块去掉左边框，改成「加粗小标题：正文」的普通段落 */
+.gd-brand{ font-weight: 600; font-size: inherit; color: #4A4038; }
+.gd-value{ font-family: inherit; font-size: inherit; font-weight: 400; color: inherit; white-space: normal; }
+.gd-value::before{ content: " — "; color: var(--ink-4); }
+.gd-gate{ font-size: inherit; color: inherit; }
+.gd-gate::before{ content: "，"; color: inherit; }
+html[lang="en"] .gd-gate::before{ content: ", "; }
+.gd-cn{ font-size: inherit; font-weight: 400; color: var(--ink-3); white-space: nowrap; }
+.gd-cn::before{ content: " · "; color: var(--ink-4); }
+.gd-cn-off{ color: #B45309; }
+.gd-caveats{ border-left: 0; padding: 0; }
+.gd-caveat + .gd-caveat{ margin-top: 10px; }
+.gd-caveat h3{ display: inline; margin: 0; font-size: 15px; font-weight: 700; color: var(--ink); }
+.gd-caveat h3::after{ content: "："; }
+html[lang="en"] .gd-caveat h3::after{ content: ": "; }
+.gd-caveat-i{ display: none; }
+.gd-caveat p{ display: inline; font-size: 15px; line-height: 1.8; }
+.gd-tip, .gd-tip.is-warn{ margin: 0 0 15px; padding: 0; border-left: 0; }
+.gd-tip b{ display: inline; margin: 0; font-size: 15.5px; font-weight: 700; color: var(--ink); }
+.gd-tip b::after{ content: "："; }
+html[lang="en"] .gd-tip b::after{ content: ": "; }
+.gd-tip-b{ font-size: 15.5px; line-height: 1.8; color: #4A4038; }
+.gd-tip p{ display: inline; font-size: 15.5px; line-height: 1.8; }
+@media (max-width: 768px){
+  .gd-card{ font-size: 14px; }
+  .gd-caveat h3, .gd-caveat p{ font-size: 14.5px; }
+  .gd-tip b, .gd-tip p, .gd-tip-b{ font-size: 15px; }
+}
+
