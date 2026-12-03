@@ -12083,5 +12083,69 @@
   ],
   "risk": "The free period can end at any time with no stated date; Apple-silicon Macs on macOS 15+ only; it only monitors and does not fix anything; an individual developer makes long-term updates uncertain.",
   "source": "China App Store product page (read 3 December 2026: Mac only, macOS 15.0+ and M1+, 469.8 KB, free, developer declares no data collection, 24/7 RTT/jitter/loss monitoring with 24-hour history and the last 200 records) + the developer's V2EX post (free for a few days, may become paid)"
+ },
+ "eyes-mobile-l-special-7gb-zero-7m": {
+  "title": "[Korea] Eyes Mobile [L] Special 7GB+: 0 KRW a month for 7 months + 50,000 KRW Naver Pay (activate by 12/7, free eSIM)",
+  "highlight": "U+ MVNO marketplace Alldot's exclusive: the [L] Special 7GB+ plan (7GB then 1Mbps, 300 included minutes, LG U+ network) costs 0 KRW a month for 7 months, then 20,400 KRW; activate by 12/7 for 50,000 KRW Naver Pay, with USIM and eSIM fees waived",
+  "regions": "[Korea] Needs Korean identity verification and a number in your own name; eSIM is self-activated online and works in Korea only",
+  "value": "50,000 KRW Naver Pay (approx. $34) + 7 months free",
+  "content": "On Alldot, the U+ MVNO marketplace, Eyes Mobile's [L] Special 7GB+ gives 7GB of high-speed data a month (1Mbps unlimited after that), 300 included call minutes and SMS on the LG U+ network. The monthly bill is 0 KRW including tax for the first 7 months from activation, then 20,400 KRW. USIM and eSIM fees are waived and activation is self-service online. Activate by 12/7 and you also get 50,000 KRW of Naver Pay: keep the line for 3 months and it is paid once in late March 2027 by KakaoTalk or MMS, valid for 30 days.",
+  "conditions": "Korean identity verification and a number in your own name are required, and foreigners need an alien registration card. Within 90 days of activation you must use at least 15 minutes of calls or 100MB of data or the discount can lapse. Changing plan or name, suspending or cancelling drops both the discount and the gift, and existing Eyes Mobile LG U+ customers cannot switch into this promotion.",
+  "steps": [
+   "Open the Alldot product page and check that 0 KRW and 20,400 KRW after 7 months still apply",
+   "Tap 가입하기, choose eSIM and complete Korean identity verification",
+   "Finish activation by 12/7 and install the eSIM QR code",
+   "Keep the line for 3 months until the 50,000 KRW Naver Pay arrives in late March 2027"
+  ],
+  "risk": "Korean identity verification is mandatory, so short-term visitors cannot join; 0 KRW lasts only 7 months, then it is 20,400 KRW a month. Naver Pay needs the line kept for 3 months, and changing plan or name, suspending or cancelling voids it; it arrives in late March 2027 and expires 30 days later. No usage within 90 days voids the discount, and the page warns the promotion may end early, so do not wait until 12/7.",
+  "source": "Alldot (uplusmvno.com) product page read in the browser on 2026-12-03: title carries Naver Pay 50,000 KRW, 0 KRW special, free USIM/eSIM; expected monthly bill 0 KRW including tax, 20,400 KRW after 7 months; the Naver Pay popup states the 12/1 start, 12/7 activation deadline, 3-month line retention, one payment in late March 2027 and a 30-day voucher; eyes.co.kr sells the same plan"
+ },
+ "amobile-a-smart-20gb-100min": {
+  "title": "[Korea] A Mobile A Smart 20GB/100 min: 10 KRW a month for 7 months, instant eSIM (then 23,090 KRW)",
+  "highlight": "A Mobile's 20GB/100-minute/100-SMS plan costs just 10 KRW a month including tax for 7 months from activation, then returns to 23,090 KRW; the official page has an eSIM sign-up that activates online with no SIM delivery",
+  "regions": "[Korea] Needs Korean identity verification and a number in your own name; eSIM activates online and works in Korea only",
+  "value": "70 KRW for 7 months (20GB + 100 min/mo)",
+  "content": "A Mobile's A Smart 20GB/100 min gives 20GB of high-speed data, 100 call minutes and 100 SMS a month. The base fee is 34,210 KRW, but for 7 months including the activation month the bill is 10 KRW a month including tax, then 23,090 KRW from month eight. The plan page has an eSIM sign-up that activates online without waiting for a physical SIM. The page does not name the network; A Mobile resells KT, LG U+ and SKT, so confirm the network on the activation screen.",
+  "conditions": "Korean identity verification in your own name is required (own-number or certificate/card verification). Line counts per carrier are capped within 180 days (3 for individuals, 2 for foreigners). Mid-month activation and cancellation are prorated, and cancelling or changing plan stops the discount. The phone must support eSIM and be carrier-unlocked.",
+  "steps": [
+   "Open the A Mobile plan page and confirm A Smart 20GB/100 min still shows 10 KRW for 7 months",
+   "Tap eSIM 가입하기, pick the network and complete Korean identity verification",
+   "Install the eSIM from the QR code; the activation month is prorated",
+   "Keep it for 7 months, then budget 23,090 KRW a month from month eight"
+  ],
+  "risk": "Foreigner eligibility is contradictory: the plan page sets no limit, but the USIM sign-up notes say both that foreigners may hold 2 lines and that corporations and foreigners cannot sign up, so short-term visitors will usually fail. After 7 months it costs 23,090 KRW a month, not 10 KRW forever. The eSIM fee is not published (the community mentions 2,750 KRW), so check the checkout. The similarly named A 갓성비 20GB/100 min is a different plan that returns to 19,800 KRW.",
+  "source": "A Mobile official plan page read on 2026-12-03: A Smart 20GB/100 min has a 34,210 KRW base fee, 23,090 KRW regular fee (20,991 KRW before tax), 10 KRW a month for 7 months (9 KRW before tax), 100 minutes / 100 SMS / 20GB, and an eSIM sign-up button; the site notes prorate mid-month joins and stop the discount on cancellation"
+ },
+ "simplii-hisa-5pct-5months": {
+  "title": "[Canada] Simplii new-client high-interest savings 5.00% for 5 months: up to C$100,000, no fee or minimum (to 2027-01-31)",
+  "highlight": "New Simplii clients who open their first High Interest Savings Account and fund it earn 5.00% for 153 days (about 5 months) on up to C$100,000, with no monthly fee, no transaction fee, no minimum balance and no lock-in",
+  "regions": "[Canada] Canadian residents only: needs a Canadian address and SIN/ID check, and no prior relationship with Simplii",
+  "value": "Up to C$2,096 interest (approx. $1,500)",
+  "content": "Simplii Financial's new-client HISA offer runs from 2026-11-01 to 2027-01-31 UTC. Open your first High Interest Savings Account within 60 days of your Client Number being created and fund it, and the balance up to C$100,000 earns 5.00% for 153 days (about 5 months), then falls back to the 0.30%-1.00% tiered regular rate. There is no monthly fee, transaction fee, minimum balance or lock-in, and promotional interest is calculated daily and paid monthly. The same page also offers C$350 for a No Fee Chequing Account with $100 of monthly direct deposits for 4 months, and up to 8% restaurant cash back on the Cash Back Visa for 3 months, capped at C$80.",
+  "conditions": "You must be a new client with no prior relationship with Simplii. Open and fund the HISA during the offer period and within 60 days of your Client Number being created. Only the first HISA counts, one per person, and it cannot be combined with other savings promotions. The account must stay in good standing for promotional interest to be paid monthly.",
+  "steps": [
+   "From the Simplii offer page choose Open an account and apply for a High Interest Savings Account (Canadian address and SIN needed)",
+   "Fund it within 60 days by EFT or wire, mobile cheque deposit, Interac e-Transfer or a transfer from another account",
+   "Confirm the 5.00% promotional rate shows and that interest is capped at C$100,000",
+   "Move the balance after 5 months so it does not fall back to 0.30%-1.00%"
+  ],
+  "risk": "A Canadian address and SIN are required, so non-residents cannot open it. After 5 months the rate drops to 0.30%-1.00%, so move the money. Promotional interest is forfeited for any month the account is not in good standing. The C$350 needs real salary or pension direct deposits and no Simplii product held as primary since 2026-03-23. The 5.00% is the regular rate plus a promotional top-up, so a regular-rate change adjusts the top-up.",
+  "source": "Simplii official offer page and legal terms read on 2026-12-03: offer from 2026-11-01 00:00 UTC to 2027-01-31 23:59 UTC, 5.00% for 153 days on up to C$100,000; the No Fee Chequing C$350 terms run 2026-10-01 to 2027-01-31 ET and require $100 of qualifying monthly direct deposits for 4 consecutive months"
+ },
+ "scotiabank-cash-bonus-bundle-1000": {
+  "title": "[Canada] Scotiabank new chequing account up to $1,000: $700 needs 4 months of payroll deposits, plus $200 for an RRSP/TFSA and $100 for a credit card (to 2027-03-04)",
+  "highlight": "Open a new Ultimate or Preferred Package chequing account, set up payroll or pension direct deposits for 4 straight months and collect C$700; add C$200 for a new RRSP/TFSA/FHSA and C$100 for an approved credit card with one purchase, up to C$1,000",
+  "regions": "[Canada] Canadian residents only: needs a Canadian address and ID, plus payroll or pension income to deposit",
+  "value": "Up to C$1,000 (approx. $715)",
+  "content": "Scotiabank's Cash Bonus Bundle runs from 2026-10-30 to 2027-03-04. Open a new Ultimate or Preferred Package chequing account, set up and receive at least one recurring payroll or pension direct deposit for 4 consecutive months within 60 days, and complete one of: a pre-authorized debit of at least C$50 recurring for 4 months, an online bill payment of at least C$50, or 5 Visa Debit purchases (online or in store outside Canada) for C$700. Add a new RRSP, TFSA or FHSA within 60 days for C$200, and an approved Scotiabank credit card with one purchase for C$100.",
+  "conditions": "Open to individuals with a new Ultimate or Preferred Package chequing account. Anyone holding a Scotiabank chequing account in the past 2 years cannot get the $700; anyone who was a Scotiabank personal credit card primary holder in the past 2 years cannot get the $100; anyone holding the same type of registered account in the previous 6 months cannot get the $200. Keep the accounts in good standing until payout.",
+  "steps": [
+   "Open an Ultimate or Preferred Package chequing account on scotiabank.com during the offer period",
+   "Set up payroll or pension direct deposits within 60 days and keep them for 4 months, plus one of the pre-authorized debit, bill payment or 5 Visa Debit purchases",
+   "Within the same 60 days open an RRSP, TFSA or FHSA and apply for an eligible Scotiabank credit card with one purchase",
+   "Keep the accounts in good standing and wait about 7 months for the $700 and 8 months for the $200 and $100"
+  ],
+  "risk": "The $700 depends on real payroll or pension deposits for 4 months, so students and anyone without Canadian payroll do not qualify. The 5 Visa Debit purchases count only online or in store outside Canada, not in Canadian stores. Bonuses arrive about 7-8 months after opening, not immediately. The C$30.95 monthly fee is waived only with a C$6,000 daily balance or C$100,000 total relationship balance, and otherwise eats the bonus. Anyone who held a Scotiabank chequing account or credit card in the past 2 years loses the matching tier.",
+  "source": "Scotiabank official Ultimate Package page and the Scotiabank Cash Bonus Bundle Offer Terms and Conditions read on 2026-12-03: offer from 2026-10-30 to 2027-03-04 with the $700 Package Bonus, $200 Registered Bundle Bonus and $100 Credit Card Bundle Bonus paid about 7/8/8 months later; the Ultimate Package costs C$30.95 a month, waived with a C$6,000 daily balance or C$100,000 total relationship balance"
  }
 }

@@ -124,6 +124,14 @@ ELIG.update(
             "identity": "local_id", "residency": "local_address",
             "funding": "direct_deposit", "geo": ["US"],
         },
+        "simplii-hisa-5pct-5months": {
+            "identity": "local_id", "residency": "local_resident",
+            "platform": ["web"], "funding": "min_deposit", "geo": ["CA"],
+        },
+        "scotiabank-cash-bonus-bundle-1000": {
+            "identity": "local_id", "residency": "local_resident",
+            "platform": ["web"], "funding": "direct_deposit", "geo": ["CA"],
+        },
         "amex-rewards-checking-300": {
             "identity": "local_id", "residency": "local_address",
             "funding": "existing_card", "geo": ["US"],
@@ -502,6 +510,16 @@ ELIG.update(
         "hellomobile-foreigner-180k-naverpay": {
             "identity": "local_id", "residency": "local_resident",
             "phone": "local_number", "funding": "paid_plan", "geo": ["KR"],
+        },
+        "eyes-mobile-l-special-7gb-zero-7m": {
+            "identity": "local_id", "residency": "local_resident",
+            "platform": ["android", "ios"], "phone": "local_number",
+            "funding": "paid_plan", "geo": ["KR"],
+        },
+        "amobile-a-smart-20gb-100min": {
+            "identity": "local_id", "residency": "local_resident",
+            "platform": ["android", "ios"], "phone": "local_number",
+            "funding": "paid_plan", "geo": ["KR"],
         },
         "uq-oyakouenwari-1100": {
             "identity": "local_id", "residency": "local_resident",
