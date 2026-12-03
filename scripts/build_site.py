@@ -155,7 +155,7 @@ SITE_WEB_ALT = ["Deal Hunter", "羊毛情报局 · 全球优惠情报", "bricksu
 # 保证点跳转卡一定能滚到那张卡（#deal-<id> 必须存在）。
 # 验收口径：首页 gzip ≤ 250KB、DOM ≤ 1.3 万、CLS = 0。
 HOME_CAT_CARDS = 24
-HOME_ARCHIVE_CARDS = 24
+HOME_ARCHIVE_CARDS = 8
 
 # 搜索索引里只收导语的头一小段：整段导语占 ~30K 字、gzip 多 +20KB，而常见关键词
 # （开户 / 试用 / 邀请 等）几乎都出现在前 60 个字内；截到前 N 字后「开户」「试用」
