@@ -1210,6 +1210,46 @@
   "utility": 0
  },
  {
+  "verified": true,
+  "last_verified": "2026-12-03",
+  "added": "2026-12-03",
+  "added_at": "2026-12-03T11:00:00+08:00",
+  "status": "active",
+  "utility": 0,
+  "id": "usbank-smartly-checking-450",
+  "dedup_key": "usbank|bank|us|smartly-checking-450",
+  "title": "[美区]U.S. Bank Smartly Checking开户最高$450：90天2笔直存$8,000（12/30前）",
+  "brand": "U.S. Bank",
+  "domain": "usbank.com",
+  "category": "bank",
+  "value": "$450",
+  "value_num": 450,
+  "cost": "需要交易量",
+  "highlight": "12/30 前从官方页面开 Smartly Checking，90 天内完成 2 笔以上直存：合计 $2,000–4,999.99 得 $250、$5,000–7,999.99 得 $350、$8,000 以上得 $450；同时 90 天内注册网银/App",
+  "regions": "[美区] 全美线上开户；纽约、佛州等无网点州需已有 U.S. Bank 关系",
+  "end": "2026-12-30",
+  "content": "U.S. Bank 的个人支票户开户奖：2026-12-30 前从官方页面申请 Smartly Checking，最低开户 $25；开户后 90 天内完成 2 笔以上合格直存（工资或政府福利的 ACH），合计 $2,000–4,999.99 得 $250、$5,000–7,999.99 得 $350、$8,000 以上得 $450，并在 90 天内注册网银或 App。月费 $12，前两期免，之后满足 $1,500 日均余额、月直存 $1,500、13–24/65 岁以上、军人等任一条件可免。奖金按利息报税（1099-INT）。",
+  "conditions": "需 SSN/ITIN 与美国地址；12/30 前经官方页面开户；90 天内 2 笔以上工资/政府福利直存；90 天内注册网银/App；现有客户或 12 个月内拿过 U.S. Bank 个人开户奖的不可重复；纽约、佛州等无网点州需已有关系。",
+  "steps": [
+   "在 usbank.com 的 Smartly Checking 页面点 Apply 开户，最低存入 $25",
+   "90 天内把工资或政府福利直存改到该账户，累计 2 笔以上",
+   "同期注册 U.S. Bank 网银或 App",
+   "达标后奖金在完成当月结束后的 60 天内入账，按 1099-INT 报税"
+  ],
+  "url": "https://www.usbank.com/bank-accounts/checking-accounts/bank-smartly-checking.html",
+  "source_url": "https://www.usbank.com/bank-accounts/checking-accounts/bank-smartly-checking.html",
+  "source": "U.S. Bank 官方产品页（2026-12-03 实读：Earn up to $450、Offer valid through Dec. 30, 2026、最低开户 $25、$12 月费前两期免及豁免条件）+ Doctor of Credit 2026-11-12 更新（三档 $250/$350/$450、90 天内 2 笔以上直存、需注册网银、NY/FL 等无网点州需既有关系、12 个月内不可重复）",
+  "risk": "$250/$350/$450 要 90 天内 2 笔以上工资或政府福利直存，其他 ACH、Zelle、P2P 不算；金额不够只拿低档；$12 月费要靠余额/直存/年龄等免掉；纽约、佛州等无网点州没有既有关系开不了；奖金按利息报税。",
+  "kyc_level": "foreign_only",
+  "kyc_note": "需 SSN/ITIN 与美国地址",
+  "identity_requirement": "local_id",
+  "residency_requirement": "local_address",
+  "funding_requirement": "direct_deposit",
+  "geo_restriction": [
+   "US"
+  ]
+ },
+ {
   "id": "fifth-third-momentum-checking-450",
   "dedup_key": "fifth-third|bank|us|momentum-checking-450",
   "title": "[美区]Fifth Third支票$450：$500直存得$300，再存$5,000留90天加$150（至2027/3/31）",
@@ -14453,6 +14493,71 @@
   "kyc_level": "none"
  },
  {
+  "verified": true,
+  "last_verified": "2026-12-03",
+  "added": "2026-12-03",
+  "added_at": "2026-12-03T11:00:00+08:00",
+  "status": "active",
+  "utility": 0,
+  "id": "rakuten-mobile-borderless-roaming-10gb",
+  "dedup_key": "rakuten|esim|jp|mobile-borderless-roaming-10gb",
+  "title": "[日区]Rakuten Mobile海外漫游10GB/月免费：100+国与机内漫游（12/1起，原2GB）",
+  "brand": "Rakuten Mobile",
+  "domain": "rakuten.co.jp",
+  "category": "esim",
+  "value": "10GB/月海外漫游（原2GB）",
+  "value_num": 10,
+  "cost": "需要充值",
+  "highlight": "2026-12-01 起 Rakuten 最強プラン／最強U-NEXT 用户海外漫游高速流量从每月 2GB 增至 10GB 免费，覆盖 100+ 国、指定航司机内也能用；超 10GB 降 128kbps，可 ¥500/1GB 加购",
+  "regions": "[日区] 需日本 Rakuten 最強プラン／最強U-NEXT 合约；漫游覆盖 100+ 国家/地区（含机内漫游）",
+  "start": "2026-12-01",
+  "content": "乐天移动把海外漫游高速流量从每月 2GB 提到 10GB，2026-12-01 起以「Rakuten Mobile ボーダレスプログラム」提供：最強プラン与最強U-NEXT 用户无需换卡、无需申请，指定 100+ 国家/地区直接可用，17 家国际航司的对应机型还能用机内漫游。超 10GB 降到 128kbps，可 ¥500/1GB 加购高速流量（不含税）。同期「ボーダレスプログラムスタート」活动中，增量的 8GB 不计入套餐计费流量，前 2GB 仍计入；活动 12/1 起、结束日未定。Rakuten Link 从海外打回日本、以及 Rakuten Link 互打免费（出境前要先完成初始化）。",
+  "conditions": "需日本手机号与在留资格办 Rakuten 最強プラン（含数据型）或最強U-NEXT；无需申请自动适用；10GB 上限、超出降速；机内漫游视航司、机型与电波；Rakuten Link 需出境前初始化。",
+  "steps": [
+   "确认自己用的是 Rakuten 最強プラン或最強U-NEXT（数据型也算）",
+   "出境前在 my 楽天モバイル / Rakuten Link 里完成初始化",
+   "到覆盖国家直接开数据漫游，无需换卡或申请",
+   "10GB 内高速；不够可 ¥500/1GB 加购，或买 Classic/Unlimited 类流量包"
+  ],
+  "url": "https://corp.mobile.rakuten.co.jp/news/press/2026/1201_01",
+  "source_url": "https://corp.mobile.rakuten.co.jp/news/press/2026/1201_01",
+  "source": "Rakuten Mobile 官方新闻稿 2026-12-01（2026-12-03 实读：最強プラン/最強U-NEXT 海外漫游高速流量 2GB→10GB/月、100+ 国、无需换卡与申请、17 家航司机内漫游；超 10GB 128kbps、¥500/1GB 加购；增量 8GB 在活动期内不计入套餐用量、前 2GB 仍计入；活动结束日未定；Rakuten Link 海外打回日本免费需出境前初始化）",
+  "risk": "先要有日本 Rakuten 合约（月费），不是零门槛；10GB 里前 2GB 仍计入套餐，8GB 不计费是限时活动且结束日未定；超 10GB 只有 128kbps；机内漫游要看航司与机型；Rakuten Link 没提前设置就用不了免费通话。",
+  "kyc_level": "foreign_only",
+  "kyc_note": "需日本手机号与在留资格",
+  "has_number": true,
+  "phone_number": "+81",
+  "cn_roaming": false,
+  "free_sms_roam": false,
+  "vowifi": "unknown",
+  "vowifi_note": "官方未宣传 VoWiFi；Rakuten Link 是 App 通话，不等于运营商 VoWiFi。",
+  "long_term_keep": true,
+  "annual_keep_cost": "最強プラン月费 ¥1,078 起（含漫游 10GB）",
+  "annual_keep_cost_en": "From JPY 1,078 a month for the Saikyo Plan (includes 10 GB roaming)",
+  "online_activation": "partial",
+  "local_kyc": true,
+  "euicc_compat": "unknown",
+  "euicc_note": "未找到第三方实体 eUICC（eSTK/9eSIM）写入实测。",
+  "euicc_note_en": "No test of writing the profile to a third-party physical eUICC (eSTK, 9eSIM) was found.",
+  "euicc_source": "无（未找到实测）",
+  "comm_note": "日本 Rakuten 本地号，海外漫游含 10GB/月高速数据；不漫游中国大陆（中国不在其漫游覆盖内）。",
+  "comm_note_en": "A Japanese Rakuten number with 10 GB a month of high-speed roaming abroad; it does not roam in mainland China, which is not in the roaming list.",
+  "comm_source": "corp.mobile.rakuten.co.jp/news/press/2026/1201_01（2026-12-03）",
+  "comm_verified": "2026-12-03",
+  "identity_requirement": "local_id",
+  "residency_requirement": "local_resident",
+  "phone_requirement": "local_number",
+  "funding_requirement": "paid_plan",
+  "platform_requirement": [
+   "ios",
+   "android"
+  ],
+  "geo_restriction": [
+   "JP"
+  ],
+  "cn_usable": false
+ },
+ {
   "id": "touch-lebanon-magic-welcome-3gb",
   "dedup_key": "touch|esim|lb|lebanon-magic-welcome-3gb",
   "title": "[黎巴嫩]touch新卡欢迎礼：3GB/月×3个月（$7买Magic预付费卡）",
@@ -18498,6 +18603,46 @@
   "dedup_key": "scaledown|ai|global|five-models-free-december"
  },
  {
+  "verified": true,
+  "last_verified": "2026-12-03",
+  "added": "2026-12-03",
+  "added_at": "2026-12-03T11:00:00+08:00",
+  "status": "active",
+  "utility": 0,
+  "id": "pawnhoster-free-30-days-hosting",
+  "dedup_key": "pawnhoster|cloud|global|free-30-days-hosting",
+  "title": "[全球]PawnHoster德国虚拟主机首30天$0：1站/10GB NVMe/cPanel（码30 DAYS FREE，12月内）",
+  "brand": "PawnHoster",
+  "domain": "pawnhoster.com",
+  "category": "cloud",
+  "value": "首30天$0（3年付约$1.99/月）",
+  "value_num": 3,
+  "cost": "真正免费",
+  "highlight": "12 月内下单 Pawn Hosting 月付套餐，结账填码 30 DAYS FREE 首月 $0：1 个网站、10GB NVMe、cPanel、LiteSpeed、CloudLinux、免费 SSL、月备份、Imunify360；需在 LET 帖回复发票号人工开通",
+  "regions": "[全球] 德国机房；下单后需在 LowEndTalk 帖内回帖发票号",
+  "start": "2026-12-02",
+  "end": "2026-12-31",
+  "content": "PawnHoster 的 12 月特惠：Pawn Hosting 套餐含 1 个网站、10GB NVMe、cPanel、LiteSpeed、CloudLinux、免费 SSL、月备份、Imunify360 与 Softaculous，机房在德国。下单选月付、结账填码「30 DAYS FREE」，首月 $0；下单后要在 LowEndTalk 官方帖回复发票号（如 PawnHoster Invoice #1234），商家人工开通。限 2026 年 12 月、每人一次、只限该套餐、折扣只作用第一个计费周期；续费恢复原价，转 3 年付可 80% off，约 $1.99/月。",
+  "conditions": "需 LowEndTalk 账号回帖发票号；选月付周期并填码 30 DAYS FREE；2026-12-31 前下单；一人一次、仅 Pawn Hosting 套餐；人工审核后开通。",
+  "steps": [
+   "从 LET 帖里的下单链接选 Pawn Hosting 月付",
+   "结账填码 30 DAYS FREE，确认首月 $0",
+   "完成订单后，在 LET 帖评论里贴出发票号",
+   "等商家人工开通；30 天内决定续费还是取消"
+  ],
+  "url": "https://lowendtalk.com/discussion/224407/pawnhoster-30-days-free-web-hosting-cpanel-nvme-litespeed-eu-december-special",
+  "source_url": "https://lowendtalk.com/discussion/224407/pawnhoster-30-days-free-web-hosting-cpanel-nvme-litespeed-eu-december-special",
+  "source": "LowEndTalk 商家官方帖（2026-12-03 实读，2026-12-02 发布：1 网站/10GB NVMe/cPanel/LiteSpeed/CloudLinux/免费 SSL/月备份/Imunify360/Softaculous、德国机房；月付＋码 30 DAYS FREE 首月 $0；需回帖发票号人工开通；限 2026 年 12 月、每人一次、只免首个计费周期；续费原价，3 年付 80% off 约 $1.99/月）+ taofai 2026-12-03 快讯",
+  "risk": "要人工审核，回帖后不保证立刻开通；30 天后自动按原价续费，不取消就扣款；共享主机资源有限，别放重要业务；商家规模小，务必自行备份；优惠码含空格，结账时要完整输入。",
+  "geo_restriction": [
+   "GLOBAL"
+  ],
+  "platform_requirement": [
+   "web"
+  ],
+  "kyc_level": "none"
+ },
+ {
   "id": "gohub-free-trial-esim",
   "dedup_key": "gohub|esim|multi|free-trial-esim",
   "title": "[亚洲12国]GoHub免费试用eSIM：300MB/1天",
@@ -19863,30 +20008,30 @@
  {
   "id": "firsty-free-esim-global",
   "dedup_key": "firsty|esim|global|free-esim-global",
-  "title": "[全球]Firsty免费eSIM：看广告换流量，每天最高360MB（176国）",
+  "title": "[全球]Firsty免费eSIM：看广告换流量，每天最高360MB（12/4起中国内地等26地停服，港澳不受影响）",
   "brand": "Firsty",
   "domain": "firsty.app",
   "category": "esim",
   "value": "每天最高 360MB（约 $1/天）",
   "value_num": 1,
   "cost": "真正免费",
-  "highlight": "免费档看一段短广告得 20MB（1Mbps），余额上限 240MB、边用边补，每天最多 360MB；不用绑卡、无订阅，覆盖 176 国",
-  "regions": "[全球] 176个国家/地区（含中国、美国、英国、日本、泰国、土耳其、阿联酋等）",
+  "highlight": "免费档看 1 条广告得 20MB、每天最多 18 条＝360MB、限速 1Mbps，未用流量最多存 200MB、7 天有效；2026-12-04 起中国内地、埃及、摩洛哥、沙特、阿联酋等 26 个国家和地区停用 Firsty Free，已攒的免费流量在当地也连不上，香港、澳门不受这次调整影响（澳门在表内标不可用）",
+  "regions": "[全球] Firsty Free 仅在部分目的地可用（比付费少）；2026-12-04 起中国内地等 26 地停用，港澳不在调整内（澳门标不可用）",
   "start": "",
   "end": "",
   "verified": true,
-  "last_verified": "2026-11-19",
+  "last_verified": "2026-12-03",
   "added": "2026-11-19",
-  "content": "荷兰旅行eSIM品牌Firsty的免费档Firsty Free：不收费也不绑卡，看一段约30秒广告解锁20MB、限速1Mbps的流量，账户余额最多攒到240MB，用掉后可继续看广告补充，每天上限360MB；已赚到的流量7天内有效。适合落地后叫车、导航、收发消息。同一张eSIM在176个国家通用，想提速可买Classic（€0.98/GB起）或Unlimited（€2/天起）。",
-  "conditions": "需支持eSIM且未锁网的手机；免费档只能用看广告换来的额度、限速1Mbps；每天360MB上限、余额上限240MB、流量7天有效；不含通话，仅数据。",
+  "content": "荷兰旅行 eSIM 品牌 Firsty 的免费档 Firsty Free：不收费也不绑卡，看 1 条短广告得 20MB、限速 1Mbps 的流量，每天最多 18 条（360MB），账户最多同时存 200MB 未用流量、7 天有效。免费档覆盖的目的地比付费少：2026-12-04 起中国内地、阿尔及利亚、阿塞拜疆、巴哈马、巴林、孟加拉、贝宁、喀麦隆、哥伦比亚、库拉索、埃及、冈比亚、加纳、科特迪瓦、牙买加、约旦、科索沃、毛里塔尼亚、摩洛哥、尼加拉瓜、阿曼、巴基斯坦、巴拿马、沙特、突尼斯、阿联酋共 26 地停用 Firsty Free，看广告不再给流量、已攒的免费流量在当地也连不上；香港与澳门不在这次调整内（澳门在可用表里标 Unavailable）。付费 Classic/Unlimited 在这些国家除科索沃外仍可用。",
+  "conditions": "需支持 eSIM 且未锁网的手机；注册手机号须来自 Firsty 支持的国家（中国大陆号码不在名单）；免费档每天 18 条广告＝360MB、限速 1Mbps、余额上限 200MB、流量 7 天有效；不含通话，仅数据。",
   "steps": [
    "从 App Store / Google Play 安装 Firsty",
    "注册后安装免费 eSIM，并把移动数据切到 Firsty、打开数据漫游",
    "看广告解锁 20MB，用完再看，累计不超过每天 360MB"
   ],
   "url": "https://www.firsty.app/",
-  "source": "Firsty 官方首页与免费档说明（2026-11-19 读取）",
-  "risk": "1Mbps 只够地图和消息，视频基本看不了；靠看广告续量，广告服务中断时无法补量；官方可随时调整额度或下线免费档。",
+  "source": "Firsty 官方 Help Center《What is Firsty Free?》（2026-12-03 实读：看广告 1 条 20MB、日限 18 条＝360MB、1Mbps、未用最多存 200MB、7 天有效；2026-12-04 起 Algeria/Azerbaijan/Bahamas/Bahrain/Bangladesh/Benin/Cameroon/China/Colombia/Curaçao/Egypt/Gambia/Ghana/Ivory Coast/Jamaica/Jordan/Kosovo/Mauritania/Morocco/Nicaragua/Oman/Pakistan/Panama/Saudi Arabia/Tunisia/UAE 停用，已攒流量在当地也连不上；Classic/Unlimited 除科索沃外仍可用；Hong Kong 与 Macau 不在调整内，表内 Macau 标 Unavailable）+ 原 Firsty 首页说明（2026-11-19）",
+  "risk": "2026-12-04 起中国内地等 26 个国家和地区彻底不能用 Firsty Free，已攒的流量也连不上；1Mbps 只够地图和消息；靠看广告续量，广告服务中断时无法补量；免费流量余额上限 200MB、7 天过期；官方可随时再调整名单或下线免费档。",
   "status": "active",
   "added_at": "2026-11-19T09:52:44+08:00",
   "kyc_level": "none",
@@ -19899,7 +20044,11 @@
   "geo_restriction": [
    "GLOBAL"
   ],
-  "cn_usable": true
+  "cn_usable": false,
+  "comm_note": "Firsty Free 是纯流量、无号码；2026-12-04 起中国内地等 26 地停用，港澳不受影响。",
+  "comm_note_en": "Firsty Free is data-only with no number; from 4 December 2026 it stops working in mainland China and 25 other destinations, while Hong Kong and Macau are not part of that change.",
+  "comm_source": "intercom.help/firstyapp/en/articles/10503784-what-is-firsty-free（2026-12-03）",
+  "comm_verified": "2026-12-03"
  },
  {
   "id": "call-e-free-credits",
@@ -23426,6 +23575,196 @@
   "kyc_level": "none"
  },
  {
+  "verified": true,
+  "last_verified": "2026-12-03",
+  "added": "2026-12-03",
+  "added_at": "2026-12-03T11:00:00+08:00",
+  "status": "active",
+  "utility": 0,
+  "id": "edgeone-makers-free",
+  "dedup_key": "tencent|cloud|global|edgeone-makers-free",
+  "title": "[全球]腾讯EdgeOne Makers免费版：内置模型50万tokens/月+500次构建+300万Edge函数（免绑卡）",
+  "brand": "Tencent EdgeOne",
+  "domain": "edgeone.ai",
+  "category": "cloud",
+  "value": "50万tokens/月＋全套构建额度",
+  "value_num": 0,
+  "cost": "真正免费",
+  "highlight": "免费版：内置模型 50 万 tokens/月、40 个项目、500 次构建/月、300 万次 Edge Functions、100 万次 Cloud Functions，KV/Blob 各 1GB、200 个自定义域名＋免费 SSL；官方 FAQ 称免信用卡",
+  "regions": "[全球] EdgeOne 账号（中国站/国际站）激活 Makers 即可；构建与函数按账号配额",
+  "content": "腾讯 EdgeOne 的开发者平台 Makers 目前提供免费版：40 个项目、合计 5GB 存储（单文件 25MB、每项目 2 万文件）、500 次构建/月（4 核 6GB、单次 20 分钟）、Edge Functions 300 万次/月、Cloud Functions 100 万次/月、Agents 与 Sandbox 各 10 万 GB-s/月、内置模型 50 万 tokens/月（单请求最长 300 秒、请求体 25MB）、KV 与 Blob 各 1GB、200 个自定义域名与免费 SSL。模型网关是 OpenAI 兼容协议，内置 DeepSeek、MiniMax、混元等模型，无需自带 key；官方 FAQ 明确免信用卡、免付款方式。",
+  "conditions": "需注册 EdgeOne 账号并在控制台激活 Makers；免费版配额为当前口径，商业化后会调整；内置模型 tokens 标为限时免费；自定义域名要按平台要求做 CNAME。",
+  "steps": [
+   "注册腾讯云/EdgeOne 账号，在控制台开通 Makers",
+   "用 Git 导入或模板建项目，免费版最多 40 个项目",
+   "需要模型时用内置模型网关（OpenAI 兼容），每月 50 万 tokens",
+   "绑自定义域名或先用平台域名，配好 CNAME 与 SSL"
+  ],
+  "url": "https://edgeone.ai/document/211893332490612736",
+  "source_url": "https://edgeone.ai/document/211893332490612736",
+  "source": "EdgeOne 官方文档《Free Edition Quotas and Limits》（2026-12-03 实读：40 项目、5GB 存储、500 构建/月、Edge Functions 300 万/月、Cloud Functions 100 万/月、Agents/Sandbox 各 10 万 GB-s、内置模型 50 万 tokens/月、KV/Blob 1GB、200 域名；文档写明免费版配额在商业化后会调整、超额暂时从宽）+ 官方 FAQ（免信用卡、免付款方式）+ freetokens-custats 2026-12-02",
+  "risk": "免费配额在商业化后可能缩水，内置模型 tokens 标为限时；超额虽暂时从宽，但平台会监控滥用；中国站与国际站的合规与可用区不同；项目/函数冷启动与地区延迟要实测。",
+  "geo_restriction": [
+   "GLOBAL"
+  ],
+  "platform_requirement": [
+   "web"
+  ],
+  "kyc_level": "none"
+ },
+ {
+  "verified": true,
+  "last_verified": "2026-12-03",
+  "added": "2026-12-03",
+  "added_at": "2026-12-03T11:00:00+08:00",
+  "status": "active",
+  "utility": 0,
+  "id": "krafton-raon-mini-free-api",
+  "dedup_key": "krafton|ai|global|raon-mini-free-api",
+  "title": "[全球]KRAFTON Raon-1 mini限时免费API：30B-A4B、262K上下文，兼容OpenAI/Anthropic",
+  "brand": "KRAFTON",
+  "domain": "krafton.ai",
+  "category": "ai",
+  "value": "限时免费 API（另有限速）",
+  "value_num": 0,
+  "cost": "真正免费",
+  "highlight": "KRAFTON 自研 30B-A4B MoE 模型，Apache 2.0 权重，发布期限时免费开放 API；262K 上下文，兼容 OpenAI（/v1/chat/completions）、Codex（/v1/responses）与 Anthropic（/v1/messages）三套接口，Playground 免登录可试",
+  "regions": "[全球] 社交登录注册即建组织与 API key；不限地区",
+  "content": "Raon-1 mini 是韩国 KRAFTON 的 30B-A4B MoE 开源模型，权重 Apache 2.0，官方称发布庆祝期限时免费开放 API，并对每用户 token 用量与请求数设限。262,144 token 上下文；三套接口：/v1/chat/completions（OpenAI）、/v1/responses（Codex）、/v1/messages（Anthropic/Claude Code），base URL 为 https://raon-api.krafton.ai/v1；社交登录注册即建组织与 key，Playground 免登录可先试，未来收费另行公布。",
+  "conditions": "需社交账号注册并创建 API key；免费限时、按用户限 token 与请求数；模型权重可从 Hugging Face 下载；未来收费政策另行公布。",
+  "steps": [
+   "打开 raon-mini.krafton.ai，用社交账号登录并创建组织",
+   "在控制台生成 API key",
+   "把 base URL 指向 https://raon-api.krafton.ai/v1，模型名用 raon-1-mini",
+   "按 OpenAI / Anthropic 兼容格式调用；注意限速"
+  ],
+  "url": "https://raon-mini.krafton.ai/en",
+  "source_url": "https://raon-mini.krafton.ai/en",
+  "source": "KRAFTON Raon-1 mini 官方页（2026-12-03 实读：30B-A4B、Apache 2.0、FAQ「API access is currently free for a limited time. Per-user limits on token usage and the number of requests may apply」、未来收费另行公布、社交登录即可用）+ 官方文档（262,144 上下文、OpenAI/Responses/Anthropic 三套接口、base URL raon-api.krafton.ai/v1）",
+  "risk": "免费期限未公布，随时可能收费；按用户限 token 与请求数；新模型的中文与长上下文表现要自测；API 稳定性与延迟未久经检验。",
+  "geo_restriction": [
+   "GLOBAL"
+  ],
+  "platform_requirement": [
+   "web"
+  ],
+  "kyc_level": "none"
+ },
+ {
+  "verified": true,
+  "last_verified": "2026-12-03",
+  "added": "2026-12-03",
+  "added_at": "2026-12-03T11:00:00+08:00",
+  "status": "active",
+  "utility": 0,
+  "id": "openrouter-flint-v1-1-free",
+  "dedup_key": "openrouter|ai|global|flint-v1-1-free",
+  "title": "[全球]OpenRouter免费Flint 1.1编程模型：262K上下文、输入输出$0",
+  "brand": "OpenRouter",
+  "domain": "openrouter.ai",
+  "category": "ai",
+  "value": "免费调用（$0）",
+  "value_num": 0,
+  "cost": "真正免费",
+  "highlight": "recursive/flint-v1.1:free：39.8B 总参/约 2.5B 激活的 MoE 编程 Agent 模型，262K 上下文，输入输出均 Free；OpenAI 兼容，换 base URL 即可用，同一模型在 Vercel AI Gateway 也免费",
+  "regions": "[全球] OpenRouter 账号即可，不限地区",
+  "content": "OpenRouter 上的 recursive/flint-v1.1:free 是 Recursive 的 MoE 编程模型：39.8B 总参数、每 token 约 2.5B 激活，262K 上下文，2026-12-02 发布、知识截止 2026-06，输入与输出均为 Free。单一 provider（Recursive），近 3 天 P50 延迟约 1 秒、吞吐约 27 tok/s；OpenAI 兼容，把 base URL 换成 openrouter.ai/api/v1、模型名用 recursive/flint-v1.1:free 即可。同一模型也可在 Vercel AI Gateway 免费调用。",
+  "conditions": "需 OpenRouter 账号与 API key；模型名必须带 :free；只有 Recursive 一家 provider，限流与可用性随其变化；免费变体可随时下架。",
+  "steps": [
+   "在 openrouter.ai 注册并创建 API key",
+   "把 base URL 设为 https://openrouter.ai/api/v1",
+   "模型名填 recursive/flint-v1.1:free",
+   "按 OpenAI 兼容格式调用；大批量前先看限流"
+  ],
+  "url": "https://openrouter.ai/recursive/flint-v1.1",
+  "source_url": "https://openrouter.ai/recursive/flint-v1.1",
+  "source": "OpenRouter 模型页（2026-12-03 实读：recursive/flint-v1.1:free，39.8B 总参/约 2.5B 激活、262K 上下文、输入输出 Free、2026-12-02 发布、知识截止 2026-06、单一 provider Recursive、P50 约 1.06s / 27 tok/s）+ Vercel AI Gateway changelog 2026-12-02（同一模型也免费）",
+  "risk": ":free 变体可能下架或限流；只有一家 provider，出故障没有冗余；27 tok/s 偏慢，不适合实时交互；只做文本/编程，不支持图像输入。",
+  "geo_restriction": [
+   "GLOBAL"
+  ],
+  "platform_requirement": [
+   "web"
+  ],
+  "kyc_level": "none"
+ },
+ {
+  "verified": true,
+  "last_verified": "2026-12-03",
+  "added": "2026-12-03",
+  "added_at": "2026-12-03T11:00:00+08:00",
+  "status": "active",
+  "utility": 0,
+  "id": "flovia-free-api-credits",
+  "dedup_key": "flovia|ai|global|free-api-credits",
+  "title": "[全球]Flovia团购API免费额度：MiniMax图像/视频、ElevenLabs、Exa等（5小时/周/月窗口）",
+  "brand": "Flovia",
+  "domain": "flovia.dev",
+  "category": "ai",
+  "value": "上线初期免费额度（未公布金额）",
+  "value_num": 0,
+  "cost": "真正免费",
+  "highlight": "上线初期免费：免费额度内由 Flovia 代付 API 调用费，按类似 Claude 的 5 小时/周/月三窗口限流；合作方含 OpenAI、MiniMax（视频＋图像）、ElevenLabs、Exa、Firecrawl、SerpApi、CoinGecko 等",
+  "regions": "[全球] 注册 console.flovia.dev 即可；按账号共享免费额度",
+  "content": "Flovia 用团购方式代理多家 API，上线初期免费：在免费额度内 Flovia 替你付 API 费用，额度跨所有计量 API 共享，按类似 Claude 的 5 小时、每周、每月三个窗口限流，部分 API 另有日限。合作方包括 OpenAI、Exa、Firecrawl、context.dev、MiniMax（视频＋图像）、Parallel、Venice、ElevenLabs、SerpApi、Nansen、CoinGecko、Quicknode、Zerion、Arkham。MiniMax 语音/图像/视频与 ElevenLabs 需在 Console 建 Flovia key；加购余额暂未开放，免费额度与已购余额不受影响。",
+  "conditions": "需注册 Flovia 账号并建 key；免费额度共享计量、按三窗口限流；provider 自身限流仍适用；加购余额暂未开放。",
+  "steps": [
+   "在 console.flovia.dev 注册",
+   "在 Console 建 Flovia API key（MiniMax 与 ElevenLabs 必须）",
+   "按各 provider 的 API 格式把 base URL / key 换成 Flovia 的",
+   "在 Console 看 5 小时/周/月窗口余额，别超限"
+  ],
+  "url": "https://flovia.dev",
+  "source_url": "https://flovia.dev",
+  "source": "Flovia 官网与 FAQ（2026-12-03 实读：上线初期免费、免费额度内 Flovia 代付、按 5 小时/周/月三窗口限流、部分 API 另有日限；合作方名单；MiniMax 语音/图像/视频与 ElevenLabs 需 Console 建 key；加购暂停）+ taofai 2026-12-02 线索",
+  "risk": "免费期与额度金额未公布，随时可能结束；数据按隐私政策与合作方共享，敏感内容不要走；部分账户类端点不提供；加购未开放，超出免费额度只能等窗口重置；provider 限流仍可能挡请求。",
+  "geo_restriction": [
+   "GLOBAL"
+  ],
+  "platform_requirement": [
+   "web"
+  ],
+  "kyc_level": "none"
+ },
+ {
+  "verified": true,
+  "last_verified": "2026-12-03",
+  "added": "2026-12-03",
+  "added_at": "2026-12-03T11:00:00+08:00",
+  "status": "active",
+  "utility": 0,
+  "id": "pingvitals-free-macos",
+  "dedup_key": "pingvitals|software|global|free-macos",
+  "title": "[全球]PingVitals限时免费：Mac网络延迟/丢包7×24监控（macOS 15+M1）",
+  "brand": "PingVitals",
+  "domain": "apps.apple.com",
+  "category": "software",
+  "value": "限时免费（原价未公布）",
+  "value_num": 0,
+  "cost": "真正免费",
+  "highlight": "Mac 原生网络监测：7×24 追踪多个目标的 RTT、抖动与丢包，24 小时热力条与趋势图、最近 200 条探测明细；纯本地、无需 root、开发者声明不收集数据；现免费，开发者称限免几天",
+  "regions": "[全球] Mac App Store（中国区可下）；需 macOS 15.0+ 与 M1 及以上芯片",
+  "content": "PingVitals 是 macOS 原生网络稳定性监测工具：后台 7×24 持续追踪多个域名、IPv4/IPv6 地址的往返延迟、抖动与丢包率，保留最近 24 小时记录，可在 15 分钟、1 小时、6 小时、24 小时窗口切换，配热力条、延迟曲线与最近 200 条探测明细。基于原生 Swift 与非特权 ICMP/ICMPv6，无需 root，数据只存本机，开发者声明不收集任何数据。目前 App Store 标免费；开发者称限免几天、之后可能收费，未公布截止日。",
+  "conditions": "仅 Mac，需 macOS 15.0 或更高版本与 Apple M1 及以上芯片；从 Mac App Store 下载（中国区可下）；限免未标截止。",
+  "steps": [
+   "在 Mac App Store 搜索 PingVitals 或打开 id6828100131 安装",
+   "打开后添加要监测的域名或 IP（可批量、可分别设间隔）",
+   "让它在后台运行，回来看 24 小时热力条与趋势图",
+   "限免期内装上；以后收费也不影响已装版本"
+  ],
+  "url": "https://apps.apple.com/cn/app/id6828100131",
+  "source_url": "https://apps.apple.com/cn/app/id6828100131",
+  "source": "App Store 中国区商品页（2026-12-03 实读：仅 Mac、macOS 15.0+ 与 M1+、469.8KB、免费、开发者声明不收集数据、功能为 7×24 RTT/抖动/丢包监测与 24 小时历史、最近 200 条明细）+ V2EX 开发者帖（限免几天、之后可能收费）",
+  "risk": "限免随时结束、未标截止；只支持 Apple 芯片 Mac 与 macOS 15+；功能单一（只监测，不做修复）；个人开发者，长期更新不确定。",
+  "geo_restriction": [
+   "GLOBAL"
+  ],
+  "platform_requirement": [
+   "macos"
+  ],
+  "kyc_level": "none"
+ },
+ {
   "id": "kimi-for-science-2026",
   "dedup_key": "kimi|ai|global|for-science-2026",
   "title": "[全球]Kimi for Science科研计划：入选最高¥15万API额度（≈70亿tokens，首期12/8截止）",
@@ -24310,8 +24649,8 @@
   ],
   "url": "https://yunamo.com/",
   "source_url": "https://www.nodeloc.com/t/120491",
-  "source": "Yunamo 官网与公开 API（2026-12-03 实读 /api/public/root-domains：loc.cc 状态 active、注册数 13,752、日常 100/年、终身 1,000、min_user_level normal、3–63 字符；首页写免费子域名、无需信用卡；文档说明免费订单可即时完成、支持优惠码）+ NodeLoc 运营者 James 当日帖（2026-12-03：今天所有域名可不使用能量免费注册，优惠码 FORFREEDOM）+ 社区（loc.cc 已进 PSL、Cloudflare 已拉取；每月 16 日另有常规免费码）",
-  "risk": "FORFREEDOM 只在 12/3 当天有效，过期恢复 100 能量/年；免费域名不保证永久，长期不解析、长期打不开或违规会被收回；loc.cc 是二级域名而非独立 .cc；NodeLoc 账号登录/能量偶有问题；别拿它做重要业务，先备份解析记录。",
+  "source": "Yunamo 官网与公开 API（2026-12-03 实读 /api/public/root-domains：loc.cc 状态 active、注册数 13,752、日常 100/年、终身 1,000、min_user_level normal、3–63 字符；首页写免费子域名、无需信用卡；文档说明免费订单可即时完成、支持优惠码）+ NodeLoc 运营者 James 当日帖（2026-12-03：今天所有域名可不使用能量免费注册，优惠码 FORFREEDOM）+ 社区（loc.cc 已进 PSL、Cloudflare 已拉取；每月 16 日另有常规免费码）；NodeLoc 2026-12-03 帖（yunamo NL 登录无法获取能量注册域名）",
+  "risk": "FORFREEDOM 只在 12/3 当天有效，过期恢复 100 能量/年；免费域名不保证永久，长期不解析、长期打不开或违规会被收回；loc.cc 是二级域名而非独立 .cc；NodeLoc 账号登录/能量偶有问题；别拿它做重要业务，先备份解析记录；2026-12-03 NodeLoc 有帖反馈用 NL 账号登录 Yunamo 可能拿不到能量、注册不了域名，遇到就先换 GitHub/Google/邮箱登录或隔一会儿再试。",
   "start": "2026-12-03",
   "end": "2026-12-03",
   "platform_requirement": [
@@ -24395,6 +24734,46 @@
   "geo_restriction": [
    "TH"
   ]
+ },
+ {
+  "verified": true,
+  "last_verified": "2026-12-03",
+  "added": "2026-12-03",
+  "added_at": "2026-12-03T11:00:00+08:00",
+  "status": "expiring_soon",
+  "utility": 0,
+  "id": "supabase-temus-builder-show-and-tell-sg",
+  "dedup_key": "supabase|cloud|sg|temus-builder-show-and-tell-sg",
+  "title": "[新加坡]Supabase×Temus Builder Show & Tell：线下签到领餐饮与Supabase credits（12/3 17:30）",
+  "brand": "Supabase",
+  "domain": "lu.ma",
+  "category": "cloud",
+  "value": "餐饮＋Supabase credits（额度未写）",
+  "value_num": 0,
+  "cost": "真正免费",
+  "highlight": "新加坡 Temus 线下活动，12/3 17:30–20:30 SGT，AI Tinkerers Singapore 主办；现场签到送餐饮与 Supabase credits（额度未公布），需报名并经主办方审核；页面已显示场地满员（246+ 人）",
+  "regions": "[新加坡] 仅限新加坡线下到场：Temus，80 Pasir Panjang Rd #22-81, Singapore 117372",
+  "start": "2026-12-03",
+  "end": "2026-12-03",
+  "content": "AI Tinkerers Singapore 与 Supabase、Temus 合办的线下 Builder Show & Tell：17:30 签到，18:00 Supabase 介绍与产品更新，18:15 Temus 演示用 OpenAI Codex＋Supabase 做的项目，18:30 餐饮与 demo 准备，19:00 社区 show & tell，20:00 交流。带原型可现场报名 demo，优先 Supabase 后端。Supabase 赞助餐饮并给每位签到者发 Supabase credits，但页面没写额度。",
+  "conditions": "仅限新加坡线下到场；在 Luma 页面报名并经主办方审核；页面已显示「We are full as the venue capacity has reached」、仅余极少数名额；credits 额度与发放方式未写明，以现场为准。",
+  "steps": [
+   "打开 luma.com/lsp2rnhf，用邮箱或 Luma 账号报名",
+   "等主办方审核通过（页面写明 Approval Required）",
+   "12/3 17:30 到 Temus（80 Pasir Panjang Rd #22-81）签到",
+   "签到领餐饮与 Supabase credits；想 demo 的现场登记"
+  ],
+  "url": "https://luma.com/lsp2rnhf",
+  "source_url": "https://luma.com/lsp2rnhf",
+  "source": "Luma 活动页 luma.com/lsp2rnhf（2026-12-03 实读：2026-12-03 17:30–20:30，Temus 80 Pasir Panjang Rd #22-81；页面写明 We are full as the venue capacity has reached、Approval Required、246 人以上已报名；Supabase 赞助餐饮并给签到者 Supabase credits，未写额度）",
+  "risk": "场地已满、报名需审核，未通过无法入场；Supabase credits 额度与发放方式未公布；活动只有一晚且 17:30 开始；不在新加坡无法参加；现场 demo 名额有限。",
+  "geo_restriction": [
+   "SG"
+  ],
+  "platform_requirement": [
+   "web"
+  ],
+  "kyc_level": "none"
  },
  {
   "id": "databasemart-black-friday-vps",

@@ -758,6 +758,24 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://bricksub.com/d/usbank-smartly-checking-450/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/usbank-smartly-checking-450/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/usbank-smartly-checking-450/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/d/usbank-smartly-checking-450/"/>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://bricksub.com/en/d/usbank-smartly-checking-450/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/usbank-smartly-checking-450/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/usbank-smartly-checking-450/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/d/usbank-smartly-checking-450/"/>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://bricksub.com/d/fifth-third-momentum-checking-450/</loc>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/fifth-third-momentum-checking-450/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/fifth-third-momentum-checking-450/"/>
@@ -4030,24 +4048,6 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/caffeine-blackfriday-studio-1m/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/d/caffeine-blackfriday-studio-1m/"/>
     <lastmod>2026-11-21</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://bricksub.com/d/aws-quick-free-plus-trial/</loc>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/aws-quick-free-plus-trial/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/aws-quick-free-plus-trial/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/d/aws-quick-free-plus-trial/"/>
-    <lastmod>2026-11-22</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://bricksub.com/en/d/aws-quick-free-plus-trial/</loc>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/aws-quick-free-plus-trial/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/aws-quick-free-plus-trial/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/d/aws-quick-free-plus-trial/"/>
-    <lastmod>2026-11-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>

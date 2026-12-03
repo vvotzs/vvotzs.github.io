@@ -1898,19 +1898,19 @@
   "cn_usable": false
  },
  "firsty-free-esim-global": {
-  "title": "[Global] Firsty free eSIM: watch an ad for data, up to 360MB a day (176 countries)",
-  "highlight": "The free tier gives 20MB at 1Mbps per short ad, a 240MB balance cap that refills as you use it, up to 360MB a day, with no card and no subscription, across 176 countries",
-  "regions": "[Global] 176 countries including China, the US, the UK, Japan, Thailand, Turkey and the UAE",
+  "title": "[Global] Firsty free eSIM: watch ads for data, up to 360 MB a day (26 destinations including mainland China stop on 12/4; Hong Kong and Macau unaffected)",
+  "highlight": "One ad earns 20 MB, up to 18 ads (360 MB) a day at 1 Mbps, with at most 200 MB unused data kept for 7 days; from 4 December 2026 Firsty Free stops in mainland China, Egypt, Morocco, Saudi Arabia, the UAE and 22 other destinations, where ads stop granting data and data already earned will not connect, while Hong Kong and Macau are not part of the change",
+  "regions": "[Global] Firsty Free works in fewer destinations than paid plans; from 4 December 2026 it stops in mainland China and 25 other destinations, with Hong Kong and Macau not part of the change (Macau is listed as unavailable)",
   "value": "Up to 360MB a day (about $1/day)",
-  "content": "Firsty, a Dutch travel eSIM brand, runs Firsty Free at no charge and no card: a roughly 30-second ad unlocks 20MB at 1Mbps, the balance caps at 240MB and more ads refill it, up to 360MB a day, with earned data lasting seven days. It suits rides, maps and messages on arrival, works on one eSIM across 176 countries, and faster data comes from Classic at €0.98 a GB or Unlimited at €2 a day.",
-  "conditions": "An unlocked eSIM phone; the free tier only uses ad-earned data at 1Mbps; a 360MB daily cap, a 240MB balance cap and seven-day validity; no calls, data only.",
+  "content": "Firsty Free, the ad-supported tier from the Dutch travel eSIM brand Firsty, costs nothing and needs no card: watching one short ad earns 20 MB at up to 1 Mbps, up to 18 ads (360 MB) a day, with at most 200 MB of unused data held for 7 days. It covers fewer destinations than paid plans: from 4 December 2026 it stops working in mainland China, Algeria, Azerbaijan, the Bahamas, Bahrain, Bangladesh, Benin, Cameroon, Colombia, Curacao, Egypt, the Gambia, Ghana, Ivory Coast, Jamaica, Jordan, Kosovo, Mauritania, Morocco, Nicaragua, Oman, Pakistan, Panama, Saudi Arabia, Tunisia and the United Arab Emirates, 26 places in all, where ads stop granting data and data already earned will not connect either. Hong Kong and Macau are not part of the change, though Macau is listed as unavailable. Paid Classic and Unlimited still work in those countries except Kosovo.",
+  "conditions": "An unlocked, eSIM-capable phone; the registered phone number must come from a supported country (mainland China numbers are not on the list); Firsty Free gives 18 ads (360 MB) a day at 1 Mbps with a 200 MB balance cap and 7-day validity; data only, no calls.",
   "steps": [
    "Install Firsty from the App Store or Google Play",
    "Register, install the free eSIM, switch mobile data to Firsty and turn on data roaming",
    "Watch an ad to unlock 20MB and repeat when it runs out, up to 360MB a day"
   ],
-  "risk": "1Mbps only covers maps and messages and video is effectively out; refilling depends on watching ads, so an ad-service outage means no top-up; the official policy can change the allowances or retire the free tier at any time.",
-  "source": "Firsty official home page and free-tier description (read 2026-11-19)"
+  "risk": "From 4 December 2026 mainland China and 25 other destinations cannot use Firsty Free at all, and earned data will not connect there; 1 Mbps only covers maps and messaging; data comes from ads, so an ad outage means no refill; the balance is capped at 200 MB and expires in 7 days; the list and the free tier can change again at any time.",
+  "source": "Firsty's official Help Center article What is Firsty Free? (read 3 December 2026: one ad earns 20 MB, 18 ads or 360 MB a day at 1 Mbps, at most 200 MB unused for 7 days; from 4 December 2026 it stops in Algeria, Azerbaijan, the Bahamas, Bahrain, Bangladesh, Benin, Cameroon, China, Colombia, Curacao, Egypt, the Gambia, Ghana, Ivory Coast, Jamaica, Jordan, Kosovo, Mauritania, Morocco, Nicaragua, Oman, Pakistan, Panama, Saudi Arabia, Tunisia and the UAE, where earned data will not connect either, while Classic and Unlimited still work in all except Kosovo; Hong Kong and Macau are not part of the change, with Macau listed as unavailable) + the original Firsty homepage note from 19 November 2026"
  },
  "github-copilot-free": {
   "title": "[Global] GitHub Copilot Free",
@@ -11937,7 +11937,151 @@
    "Enter coupon FORFREEDOM at checkout and confirm the amount due is zero before submitting",
    "Add A, AAAA or CNAME records in the dashboard, or point the nameservers at Cloudflare"
   ],
-  "risk": "FORFREEDOM is valid only on 3 December and reverts to 100 energy a year afterwards; free subdomains are not guaranteed to last, and names that stop resolving or break the rules can be reclaimed; loc.cc is a subdomain, not a standalone .cc domain; NodeLoc login and energy balances have had problems; do not use it for anything important, and back up your DNS records.",
+  "risk": "FORFREEDOM is valid only on 3 December and reverts to 100 energy a year afterwards; free subdomains are not guaranteed to last, and names that stop resolving or break the rules can be reclaimed; loc.cc is a subdomain, not a standalone .cc domain; NodeLoc login and energy balances have had problems; do not use it for anything important, and back up your DNS records; on 3 December 2026 a NodeLoc post reported that signing in with a NodeLoc account can fail to grant energy or let you register a name, so switch to GitHub, Google or email login or try again later.",
   "source": "Yunamo's site and public API (read 3 December 2026, /api/public/root-domains: loc.cc active with 13,752 registrations, normally 100 a year and 1,000 for lifetime, min_user_level normal, 3-63 characters; the homepage advertises free subdomains with no credit card; the docs say free orders complete instantly and coupons are supported) + NodeLoc operator James's post the same day (3 December 2026: all domains can be registered without energy today, coupon FORFREEDOM) + community reports (loc.cc is on the PSL and Cloudflare has pulled it; a regular free code also runs on the 16th of each month)"
+ },
+ "supabase-temus-builder-show-and-tell-sg": {
+  "title": "[Singapore] Supabase x Temus Builder Show & Tell: in-person check-in for food and Supabase credits (12/3 17:30)",
+  "highlight": "A Singapore in-person event at Temus on 3 December, 17:30-20:30 SGT, hosted by AI Tinkerers Singapore; check-in gets you food and drinks plus Supabase credits (amount not stated), registration needs host approval, and the page already says the venue is full (246+ people)",
+  "regions": "[SG] In person in Singapore only: Temus, 80 Pasir Panjang Rd, #22-81, Singapore 117372",
+  "value": "Food + credits",
+  "content": "AI Tinkerers Singapore, Supabase and Temus are running an evening Builder Show & Tell: check-in at 17:30, a Supabase introduction and product update at 18:00, a Temus demo of a project built with OpenAI Codex and Supabase at 18:15, food and demo prep at 18:30, community show and tell at 19:00 and networking at 20:00. Bring a prototype to join the demo list, preferably built on Supabase. Supabase sponsors food and drinks and gives Supabase credits to everyone who checks in, but the page does not state the amount.",
+  "conditions": "In person in Singapore only; register on the Luma page and pass host approval; the page already says the venue is full and only a couple of places remain; the credit amount and how it is issued are not stated, so confirm on site.",
+  "steps": [
+   "Open luma.com/lsp2rnhf and register with email or a Luma account",
+   "Wait for host approval (the page says Approval Required)",
+   "Arrive at Temus, 80 Pasir Panjang Rd #22-81, at 17:30 on 3 December",
+   "Check in for food and Supabase credits, and sign up on site if you want to demo"
+  ],
+  "risk": "The venue is full and registration needs approval, so you may not get in; the Supabase credit amount and delivery are unstated; it is a single evening starting at 17:30; you cannot attend from outside Singapore; demo slots are limited.",
+  "source": "Luma event page luma.com/lsp2rnhf (read 3 December 2026: 3 December 17:30-20:30 at Temus, 80 Pasir Panjang Rd #22-81; the page says We are full as the venue capacity has reached, Approval Required, and 246+ people registered; Supabase sponsors food and drinks and gives Supabase credits to everyone who checks in, without stating the amount)"
+ },
+ "rakuten-mobile-borderless-roaming-10gb": {
+  "title": "[JP] Rakuten Mobile 10 GB a month of free overseas roaming: 100+ countries and in-flight roaming (from 12/1, up from 2 GB)",
+  "highlight": "From 1 December 2026, Saikyo Plan and Saikyo U-NEXT users get 10 GB a month of high-speed overseas roaming free, up from 2 GB, across 100+ countries and on selected airlines; over 10 GB speeds drop to 128 kbps, with extra data at JPY 500 per GB",
+  "regions": "[JP] Requires a Japanese Rakuten Saikyo Plan or Saikyo U-NEXT contract; roaming covers 100+ countries including in-flight",
+  "value": "10 GB/mo roaming",
+  "content": "Rakuten Mobile raised its free high-speed overseas roaming from 2 GB to 10 GB a month from 1 December 2026 under the Rakuten Mobile Borderless Program: Saikyo Plan and Saikyo U-NEXT users need no SIM swap and no application, and get data in 100+ designated countries, with in-flight roaming on 17 international airlines. Over 10 GB speeds fall to 128 kbps, and extra high-speed data costs JPY 500 per GB before tax. During the Borderless Program Start campaign the extra 8 GB does not count towards plan data usage while the first 2 GB still does; the campaign runs from 1 December with no end date announced. Calls back to Japanese numbers and Rakuten Link to Rakuten Link calls are free from abroad, with Rakuten Link set up before departure.",
+  "conditions": "A Japanese mobile number and residence status are needed for the Saikyo Plan (including the data type) or Saikyo U-NEXT; it applies automatically; the cap is 10 GB and speeds drop beyond it; in-flight roaming depends on the airline, aircraft and signal; Rakuten Link needs setting up before departure.",
+  "steps": [
+   "Confirm you are on the Rakuten Saikyo Plan or Saikyo U-NEXT (the data type counts)",
+   "Set up Rakuten Link in my Rakuten Mobile before leaving Japan",
+   "Switch on data roaming in a covered country, with no SIM swap or application",
+   "Stay within 10 GB, or buy extra at JPY 500 per GB"
+  ],
+  "risk": "You need a Japanese Rakuten contract with a monthly fee, so it is not free of conditions; the first 2 GB still counts towards plan data and the uncounted 8 GB is a limited campaign with no end date; beyond 10 GB you get 128 kbps; in-flight roaming depends on the airline and aircraft; free Rakuten Link calls need setup before departure.",
+  "source": "Rakuten Mobile official press release, 1 December 2026 (read 3 December 2026: Saikyo Plan and Saikyo U-NEXT overseas roaming raised from 2 GB to 10 GB a month across 100+ countries with no SIM swap or application and in-flight roaming on 17 airlines; over 10 GB drops to 128 kbps with extra data at JPY 500 per GB; the extra 8 GB does not count towards plan data during the campaign while the first 2 GB does; no campaign end date; free Rakuten Link calls from abroad need setup before departure)"
+ },
+ "usbank-smartly-checking-450": {
+  "title": "[US] U.S. Bank Smartly Checking: up to $450 for two direct deposits totalling $8,000 within 90 days (open by 12/30)",
+  "highlight": "Open Smartly Checking through the official page by 30 December and make two or more direct deposits within 90 days: $2,000-4,999.99 earns $250, $5,000-7,999.99 earns $350 and $8,000+ earns $450, with online or app enrolment inside 90 days",
+  "regions": "[US] Nationwide online, but New York, Florida and other states without a branch require an existing U.S. Bank relationship",
+  "value": "$450",
+  "content": "U.S. Bank's personal checking bonus: apply for Smartly Checking through the official page by 30 December 2026 with at least $25, then make two or more qualifying direct deposits (payroll or government benefits via ACH) within 90 days totalling $2,000-4,999.99 for $250, $5,000-7,999.99 for $350 or $8,000+ for $450, and enrol in online banking or the app within 90 days. The $12 monthly fee is waived for the first two statements, then waived by a $1,500 average balance, $1,500 in monthly direct deposits, age 13-24 or 65+, military service or another qualifying group. The bonus is reported as interest on a 1099-INT.",
+  "conditions": "An SSN or ITIN and a US address are required; apply through the official page by 30 December; two or more payroll or government-benefit direct deposits within 90 days; online or app enrolment within 90 days; not for existing customers or anyone who took a U.S. Bank personal checking bonus in the last 12 months; states without a branch need an existing relationship.",
+  "steps": [
+   "Apply on the Smartly Checking page at usbank.com and deposit at least $25",
+   "Move payroll or government benefits into the account within 90 days for two or more deposits",
+   "Enrol in U.S. Bank online banking or the app in the same window",
+   "The bonus lands within 60 days after the month you qualify and is reported on a 1099-INT"
+  ],
+  "risk": "The $250/$350/$450 tiers need two or more payroll or government-benefit deposits within 90 days, and other ACH transfers, Zelle and P2P payments do not count; a lower total only earns the lower tier; the $12 monthly fee needs a balance, deposits or an age group to waive; states without a branch need an existing relationship; the bonus is taxable interest.",
+  "source": "U.S. Bank official product page (read 3 December 2026: Earn up to $450, Offer valid through Dec. 30, 2026, $25 minimum opening deposit, $12 monthly fee waived for the first two statements with the waiver conditions) + Doctor of Credit update on 12 November 2026 (three tiers of $250/$350/$450, two or more direct deposits within 90 days, online enrolment, NY/FL and other branchless states need an existing relationship, no repeat within 12 months)"
+ },
+ "edgeone-makers-free": {
+  "title": "[Global] Tencent EdgeOne Makers free edition: 500K built-in model tokens a month, 500 builds and 3M edge function calls (no card)",
+  "highlight": "Free edition: 500,000 built-in model tokens a month, 40 projects, 500 builds a month, 3 million Edge Function calls, 1 million Cloud Function calls, 1 GB each of KV and Blob, 200 custom domains with free SSL; the official FAQ says no credit card",
+  "regions": "[Global] Any EdgeOne account (China or international site) that activates Makers; quotas are per account",
+  "value": "500K tokens/mo",
+  "content": "Tencent EdgeOne's developer platform Makers currently has a free edition: 40 projects, 5 GB of storage in total (25 MB per file, 20,000 files per project), 500 builds a month (4 cores and 6 GB, 20 minutes each), 3 million Edge Function executions a month, 1 million Cloud Function executions a month, 100,000 GB-s each for Agents and Sandbox, 500,000 built-in model tokens a month (300 seconds per request, 25 MB body), 1 GB each of KV and Blob, and 200 custom domains with free SSL. The model gateway speaks the OpenAI-compatible protocol and includes DeepSeek, MiniMax and Hunyuan models without your own key; the official FAQ says no credit card or payment method is needed.",
+  "conditions": "Register an EdgeOne account and activate Makers in the console; the free quotas are the current ones and will change after commercialisation; built-in model tokens are marked limited-time free; custom domains need the CNAME the platform specifies.",
+  "steps": [
+   "Register a Tencent Cloud or EdgeOne account and open Makers in the console",
+   "Import a Git project or start from a template; the free edition allows 40 projects",
+   "Use the built-in model gateway (OpenAI-compatible) for up to 500,000 tokens a month",
+   "Bind a custom domain or use the platform domain, with CNAME and SSL in place"
+  ],
+  "risk": "Free quotas may shrink after commercialisation and the built-in model tokens are limited-time; over-quota use is lenient for now but abuse is monitored; China-site and international-site compliance and regions differ; cold starts and regional latency need testing.",
+  "source": "EdgeOne official document Free Edition Quotas and Limits (read 3 December 2026: 40 projects, 5 GB storage, 500 builds a month, 3 million Edge Function calls and 1 million Cloud Function calls a month, 100,000 GB-s each for Agents and Sandbox, 500,000 built-in model tokens a month, 1 GB each of KV and Blob, 200 domains; the document says quotas change after commercialisation and over-quota use is lenient for now) + the official FAQ (no credit card or payment method) + freetokens-custats on 2 December 2026"
+ },
+ "krafton-raon-mini-free-api": {
+  "title": "[Global] KRAFTON Raon-1 mini free API for a limited time: 30B-A4B, 262K context, OpenAI and Anthropic compatible",
+  "highlight": "KRAFTON's own 30B-A4B MoE model under Apache 2.0 weights has a free API during launch; 262K context, with OpenAI (/v1/chat/completions), Codex (/v1/responses) and Anthropic (/v1/messages) compatible endpoints, and a playground you can try without signing in",
+  "regions": "[Global] Social login creates an organisation and API key; no regional restriction",
+  "value": "Free API for now (rate-limited)",
+  "content": "Raon-1 mini is a 30B-A4B MoE open model from Korea's KRAFTON under Apache 2.0 weights, and its API is free for a limited time to mark the release, with per-user token and request limits. It has a 262,144-token context and three endpoints: /v1/chat/completions (OpenAI), /v1/responses (Codex) and /v1/messages (Anthropic and Claude Code), with the base URL https://raon-api.krafton.ai/v1. Social login creates an organisation and key, the playground can be tried without signing in, and any future pricing will be announced separately.",
+  "conditions": "Sign up with a social account and create an API key; free for a limited time with per-user token and request limits; weights can be downloaded from Hugging Face; future pricing will be announced separately.",
+  "steps": [
+   "Open raon-mini.krafton.ai, sign in with a social account and create an organisation",
+   "Generate an API key in the console",
+   "Point the base URL at https://raon-api.krafton.ai/v1 and use the model raon-1-mini",
+   "Call it in OpenAI or Anthropic compatible format and watch the rate limits"
+  ],
+  "risk": "The free period is unannounced and pricing can start at any time; per-user token and request limits apply; Chinese and long-context behaviour need your own testing; the API is new and its stability and latency are unproven.",
+  "source": "KRAFTON Raon-1 mini official page (read 3 December 2026: 30B-A4B, Apache 2.0, FAQ saying API access is currently free for a limited time with per-user limits on tokens and requests, future charges announced separately, social login) + the official docs (262,144 context, OpenAI/Responses/Anthropic endpoints, base URL raon-api.krafton.ai/v1)"
+ },
+ "openrouter-flint-v1-1-free": {
+  "title": "[Global] OpenRouter free Flint 1.1 coding model: 262K context, input and output at $0",
+  "highlight": "recursive/flint-v1.1:free: a 39.8B total / 2.5B active MoE coding agent model with 262K context, free for input and output, OpenAI-compatible by swapping the base URL; the same model is also free on Vercel AI Gateway",
+  "regions": "[Global] Any OpenRouter account, no regional restriction",
+  "value": "Free ($0)",
+  "content": "recursive/flint-v1.1:free on OpenRouter is Recursive's MoE coding model: 39.8B total parameters with about 2.5B active per token, 262K context, released on 2 December 2026 with a knowledge cutoff of June 2026, and free for both input and output. It has a single provider (Recursive), with a P50 latency of about one second and 27 tok/s over the past three days. It is OpenAI-compatible: set the base URL to openrouter.ai/api/v1 and the model to recursive/flint-v1.1:free. The same model is also free through Vercel AI Gateway.",
+  "conditions": "An OpenRouter account and API key; the model name must include :free; only one provider, so rate limits and availability follow it; the free variant can be withdrawn at any time.",
+  "steps": [
+   "Register at openrouter.ai and create an API key",
+   "Set the base URL to https://openrouter.ai/api/v1",
+   "Use the model name recursive/flint-v1.1:free",
+   "Call it in OpenAI-compatible format and check the rate limits before bulk use"
+  ],
+  "risk": "The :free variant can be withdrawn or throttled; a single provider means no redundancy; 27 tok/s is slow for realtime interaction; text and coding only, with no image input.",
+  "source": "OpenRouter model page (read 3 December 2026: recursive/flint-v1.1:free, 39.8B total and about 2.5B active parameters, 262K context, input and output free, released 2 December 2026 with a June 2026 cutoff, single provider Recursive, P50 about 1.06s and 27 tok/s) + Vercel AI Gateway changelog on 2 December 2026 (the same model is also free there)"
+ },
+ "flovia-free-api-credits": {
+  "title": "[Global] Flovia group-buy API free allowance: MiniMax image and video, ElevenLabs, Exa and more (5-hour, weekly and monthly windows)",
+  "highlight": "Free during the initial period: Flovia pays for API calls within the free allowance, rate-limited like Claude with 5-hour, weekly and monthly windows; partners include OpenAI, MiniMax (video and image), ElevenLabs, Exa, Firecrawl, SerpApi and CoinGecko",
+  "regions": "[Global] Register at console.flovia.dev; the free allowance is shared per account",
+  "value": "Free API allowance",
+  "content": "Flovia group-buys access to premium APIs and is free during its initial period: within the free allowance Flovia pays for your API calls, and the allowance is shared across all metered APIs with a 5-hour, weekly and monthly window like Claude's limits, plus daily limits on some APIs. Partners include OpenAI, Exa, Firecrawl, context.dev, MiniMax (video and image), Parallel, Venice, ElevenLabs, SerpApi, Nansen, CoinGecko, Quicknode, Zerion and Arkham. MiniMax speech, image, image edit and video and ElevenLabs need a Flovia key created in the Console; adding to the purchased balance is paused, and free use and existing balances are unaffected.",
+  "conditions": "Register a Flovia account and create a key; the free allowance is shared and rate-limited across three windows; provider rate limits still apply; top-ups are paused for now.",
+  "steps": [
+   "Register at console.flovia.dev",
+   "Create a Flovia API key in the Console (required for MiniMax and ElevenLabs)",
+   "Point each provider's base URL and key at Flovia in the usual API format",
+   "Check the 5-hour, weekly and monthly windows in the Console and stay within them"
+  ],
+  "risk": "The free period and allowance amount are unannounced and can end at any time; data is shared with partners under the privacy policy, so keep sensitive content out; some account-level endpoints are not offered; top-ups are closed, so once the allowance is used you wait for the window to reset; provider rate limits can still block requests.",
+  "source": "Flovia's site and FAQ (read 3 December 2026: free for an initial period, Flovia pays within the free allowance, three windows of 5 hours, a week and a month with daily limits on some APIs, the partner list, Flovia keys required for MiniMax speech/image/video and ElevenLabs, top-ups paused) + a taofai lead on 2 December 2026"
+ },
+ "pawnhoster-free-30-days-hosting": {
+  "title": "[Global] PawnHoster German shared hosting free for the first 30 days: 1 site, 10 GB NVMe, cPanel (code 30 DAYS FREE, December)",
+  "highlight": "Order the Pawn Hosting monthly plan in December and enter code 30 DAYS FREE at checkout for a $0 first month: 1 website, 10 GB NVMe, cPanel, LiteSpeed, CloudLinux, free SSL, monthly backups and Imunify360; activation needs your invoice number posted in the LET thread",
+  "regions": "[Global] German data centre; post your invoice number in the LowEndTalk thread after ordering",
+  "value": "First month $0 (about $1.99/mo on 3-year terms)",
+  "content": "PawnHoster's December special: the Pawn Hosting plan includes one website, 10 GB of NVMe, cPanel, LiteSpeed, CloudLinux, free SSL, monthly backups, Imunify360 and Softaculous, hosted in Germany. Order on the monthly cycle, enter the code 30 DAYS FREE at checkout and the first month is $0; after ordering, post your invoice number (for example PawnHoster Invoice #1234) in the official LowEndTalk thread for manual activation. It runs through December 2026, one trial per customer, only on that plan, and the discount covers only the first billing cycle; renewal returns to list price, or 80% off on a 3-year term at about $1.99 a month.",
+  "conditions": "A LowEndTalk account to post the invoice number; choose the monthly cycle and enter 30 DAYS FREE; order by 31 December 2026; one per customer, on the Pawn Hosting plan only; manual approval before activation.",
+  "steps": [
+   "Open the order link in the LET thread and choose Pawn Hosting on monthly billing",
+   "Enter code 30 DAYS FREE at checkout and confirm the first month is $0",
+   "After ordering, post your invoice number in the LET thread",
+   "Wait for manual activation, then decide within 30 days whether to renew or cancel"
+  ],
+  "risk": "Manual approval means activation is not instant; after 30 days it renews at list price unless you cancel; shared hosting resources are limited, so keep important work elsewhere; the provider is small, so keep your own backups; the code contains a space and must be entered in full.",
+  "source": "LowEndTalk official provider thread (read 3 December 2026, posted 2 December 2026: one website, 10 GB NVMe, cPanel, LiteSpeed, CloudLinux, free SSL, monthly backups, Imunify360 and Softaculous in Germany; monthly cycle with code 30 DAYS FREE for a $0 first month; invoice number posted for manual activation; December 2026 only, one per customer, first billing cycle only; list price on renewal, 80% off on 3-year terms at about $1.99 a month) + a taofai lead on 3 December 2026"
+ },
+ "pingvitals-free-macos": {
+  "title": "[Global] PingVitals free for a limited time: 24/7 latency and packet-loss monitoring on Mac (macOS 15, M1)",
+  "highlight": "Native Mac network monitor: 24/7 RTT, jitter and packet loss for multiple targets, 24-hour heat strips and trend charts, and the last 200 probe records; fully local with no root and no data collection, free right now for a few days per the developer",
+  "regions": "[Global] Mac App Store (available in China); requires macOS 15.0 or later and an M1 or newer chip",
+  "value": "Free for now (price unstated)",
+  "content": "PingVitals is a native macOS network stability monitor: it runs in the background 24/7, tracking round-trip latency, jitter and packet loss for multiple domains and IPv4/IPv6 addresses, keeps 24 hours of history with 15-minute, 1-hour, 6-hour and 24-hour windows, and shows heat strips, latency charts and the last 200 probe records. It uses native Swift and unprivileged ICMP/ICMPv6, needs no root, stores everything locally and the developer declares no data collection. The App Store currently lists it as free; the developer says the free period lasts a few days and it may become paid, with no end date announced.",
+  "conditions": "Mac only, with macOS 15.0 or later and an Apple M1 or newer chip; download from the Mac App Store (available in China); the free period has no stated end date.",
+  "steps": [
+   "Install PingVitals from the Mac App Store or open id6828100131",
+   "Add the domains or IPs to monitor, in bulk and with per-target intervals",
+   "Leave it running in the background and review the 24-hour heat strips and charts",
+   "Install it while it is free; a later price does not affect the installed copy"
+  ],
+  "risk": "The free period can end at any time with no stated date; Apple-silicon Macs on macOS 15+ only; it only monitors and does not fix anything; an individual developer makes long-term updates uncertain.",
+  "source": "China App Store product page (read 3 December 2026: Mac only, macOS 15.0+ and M1+, 469.8 KB, free, developer declares no data collection, 24/7 RTT/jitter/loss monitoring with 24-hour history and the last 200 records) + the developer's V2EX post (free for a few days, may become paid)"
  }
 }
