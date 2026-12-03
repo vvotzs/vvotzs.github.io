@@ -301,7 +301,7 @@ U: dict[str, tuple[str, str]] = {
     "gd_cta_cat": ("看全部 eSIM 优惠", "All eSIM deals"),
     "gd_cta_archive": ("已结束的免费 eSIM", "Ended free eSIMs"),
     "gd_cta_home": ("回首页", "Home"),
-    "gd_table_hint": ("← 左右滑动看完整表格", "Swipe sideways for all columns →"),
+    "gd_toc": ("本文目录", "Contents"),
     "gd_src_label": ("来源与口径：", "Sources: "),
     # 指南汇总页 /guides/ 与 /en/guides/（2026-12-03 新增）：全部常青指南的父级页面
     "gi_crumb": ("实操指南", "Guides"),

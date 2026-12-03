@@ -4072,6 +4072,12 @@ display:block 会盖掉 hidden 属性，所以下面这条 [hidden] 必须留着
 /* 阅读列收窄并居中：外壳 .dp-wrap 自身是 800，这里只对指南页收到 720 */
 body.gd .dp-wrap{ max-width: 720px; margin-left: auto; margin-right: auto; }
 
+/* 详情页底部「所在指南」入口卡（2026-12-03）：直接复用分类页 .cat-guide，只补外边距 */
+.dp-guides{ margin-top: 12px; }
+.dp-guides .cat-guide:last-of-type{ margin-bottom: 0; }
+
+
+
 .gd-head{ margin: 6px 0 0; }
 .gd-kicker{
   display: block; margin: 0;
@@ -4097,7 +4103,7 @@ body.gd .dp-wrap{ max-width: 720px; margin-left: auto; margin-right: auto; }
 .gd-meta-n{ display: inline-flex; align-items: baseline; gap: 6px; min-width: 0; }
 .gd-dot{ opacity: .45; }
 /* 粘顶胶囊条与页头留一点呼吸：否则胶囊上沿会贴在 meta 的下横线上 */
-body.gd .cat-jump{ margin-top: 12px; }
+
 
 /* 小节：中标题不再带竖条徽标，靠字号与留白分段 */
 .gd-sec{ margin: 34px 0 0; scroll-margin-top: 112px; }
@@ -4689,4 +4695,31 @@ body.nf-page .nf-card{ width: 100%; margin: 0 auto; text-align: center; }
   .nf-h1{ font-size: 19px; }
   .nf-links{ grid-template-columns: 1fr 1fr; }
   .nf-link{ padding: 0 8px; font-size: 12.4px; }
+}
+
+/* 指南页「本文目录」（2026-12-03 替换吸顶胶囊条）：导语下方一份普通编号目录，不吸顶 */
+.gd-toc{ margin: 18px 0 0; }
+.gd-toc-k{ margin: 0 0 6px; font-size: 12.5px; font-weight: 700; color: var(--ink-3); }
+.gd-toc ol{ margin: 0; padding-left: 20px; font-size: 14px; line-height: 1.8; color: var(--ink-3); }
+.gd-toc li::marker{ color: #C2590A; font-family: var(--mono); font-size: 12px; }
+.gd-toc a{ color: #4A4038; text-decoration: underline; text-decoration-color: #E2C6AB; text-underline-offset: 3px; }
+.gd-toc a:hover{ color: #C2590A; text-decoration-color: #F0B978; }
+
+/* 手机端对比表不再横滑（2026-12-03）：HTML 仍是 <table>，每行折成「品牌 + 额度 / 门槛 / 大陆或地区 · 有效期」 */
+@media (max-width: 768px){
+  .gd-toc{ margin-top: 15px; }
+  .gd-toc ol{ font-size: 13.5px; line-height: 1.75; }
+  .gd-table-wrap{ overflow: visible; border: 0; border-radius: 0; background: none; }
+  .gd-table, .gd-table tbody{ display: block; width: 100%; min-width: 0; }
+  .gd-table thead{ position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .gd-table tr{ display: block; padding: 7px 0; border-top: 1px solid var(--line); line-height: 1.65; }
+  .gd-table tr:last-child{ border-bottom: 1px solid var(--line); }
+  .gd-table td{ display: inline; padding: 0; border: 0; font-size: 13.5px; color: var(--ink-3); font-weight: 400; white-space: normal; }
+  .gd-table td:nth-child(1){ font-weight: 500; }
+  .gd-table td:nth-child(1) a{ color: #4A4038; }
+  .gd-table td:nth-child(2){ font-family: inherit; }
+  .gd-table td:nth-child(2)::before{ content: " — "; }
+  .gd-table td:nth-child(3)::before{ content: "，"; }
+  .gd-table td:nth-child(4), .gd-table td:nth-child(5){ display: none; }
+  html[lang="en"] .gd-table td:nth-child(3)::before{ content: ", "; }
 }

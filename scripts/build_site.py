@@ -2464,6 +2464,9 @@ def render_deal_page(deal: dict, en: dict, lang: str, today, en_map: dict, relat
             f'<span class="dp-rel-t">{rel_rtag_html}{e(rel_title)}</span>'
             f'<span class="dp-rel-v">{e(value_badge(rel_v, lang))}</span></a></li>'
         )
+    # 2026-12-03：被常青指南收录的条目，在详情页底部挂回对应指南（沿用分类页 .cat-guide 入口卡），
+    # 让指南从「只链出」变成主题中心页；收录关系从指南数据里自动推出，不另维护名单。
+    guide_back_html = deal_guide_cards(deal_id, lang)
     rel_html = ""
     if rel_items:
         rel_html = (
@@ -2785,6 +2788,8 @@ def render_deal_page(deal: dict, en: dict, lang: str, today, en_map: dict, relat
       <h2>{ui('dp_source_block')}</h2>
       <p class="dp-meta">{meta_html}</p>
     </section>
+
+    {guide_back_html}
 
     {rel_html}
 
@@ -4522,6 +4527,56 @@ def cat_guide_card(lang: str, slug: str) -> str:
     return "".join(html)
 
 
+def _guide_deal_ids(node, out: list[str]) -> None:
+    """递归收集一份指南数据里引用的全部条目 id（榜单项、对比表行、近期变动、文章式指南的 deal 链接）。"""
+    if isinstance(node, dict):
+        val = node.get("id")
+        if isinstance(val, str):
+            out.append(val)
+        for child in node.values():
+            _guide_deal_ids(child, out)
+    elif isinstance(node, (list, tuple)):
+        for child in node:
+            _guide_deal_ids(child, out)
+
+
+_DEAL_GUIDES: dict[str, list[str]] | None = None
+
+
+def deal_guide_cards(deal_id: str, lang: str) -> str:
+    """详情页底部的「所在指南」入口卡：哪些指南引用了这条，就按 GUIDES 顺序挂哪几张。"""
+    global _DEAL_GUIDES
+    if _DEAL_GUIDES is None:
+        _DEAL_GUIDES = {}
+        for guide_slug, guide in GUIDES.items():
+            ids: list[str] = []
+            _guide_deal_ids(guide.get("sections", []), ids)
+            _guide_deal_ids(guide.get("table", []), ids)
+            for ref in dict.fromkeys(ids):
+                _DEAL_GUIDES.setdefault(ref, []).append(guide_slug)
+    slugs = _DEAL_GUIDES.get(deal_id, [])
+    if not slugs:
+        return ""
+    is_en = lang == "en"
+    cards = []
+    for guide_slug in slugs:
+        guide = GUIDES[guide_slug]
+        card = guide["card"]
+        kicker = card["kicker"][1] if is_en else card["kicker"][0]
+        title = card["title"][1] if is_en else card["title"][0]
+        desc = card["desc"][1] if is_en else card["desc"][0]
+        cards.append(
+            f'<a class="cat-guide" href="/{e(guide_path(str(guide["slug"]), lang))}">'
+            f'<span class="cat-guide-i">{icon(str(card["icon"]), "cat-guide-ico")}</span>'
+            f'<span class="cat-guide-body">'
+            f'<span class="cat-guide-k">{e(kicker)}</span>'
+            f'<strong class="cat-guide-t">{e(title)}</strong>'
+            f'<span class="cat-guide-d">{e(desc)}</span></span>'
+            f'{icon("chevron", "cat-guide-arr")}</a>'
+        )
+    return f'<div class="dp-guides">{"".join(cards)}</div>'
+
+
 def render_category_page(
     slug: str, cat_deals: list[dict], expired_n: int, en_map: dict, today, lang: str
 ) -> str:
@@ -5036,7 +5091,7 @@ def render_guide_page(guide: dict, deals_by_id: dict, en_map: dict, today, lang:
         if table.get("region"):
             # 非 eSIM 榜单：这一列写「地区」（全球 / 中国区），不搬「大陆可用」的绿章
             region = _gd(row["region"], is_en) if row.get("region") else "—"
-            cn_html = f'<td class="gd-reg">{e(region)}</td>'
+            cn_html = f'<td class="gd-reg" data-label="{e(_gd(table["head"][3], is_en))}">{e(region)}</td>'
         else:
             cn = deal.get("cn_usable")
             if deal.get("id") == "firsty-free-esim-global":
@@ -5053,7 +5108,7 @@ def render_guide_page(guide: dict, deals_by_id: dict, en_map: dict, today, lang:
             f'{e(_gd(row["brand"], is_en) if row.get("brand") else brand_name(deal, en, is_en))}</a></td>'
             f'<td class="gd-tb-v">{e(_gd(row["value"], is_en))}</td>'
             f'<td>{e(_gd(row["gate"], is_en))}</td>{cn_html}'
-            f'<td>{e(_gd(row["life"], is_en))}</td></tr>'
+            f'<td data-label="{e(_gd(table["head"][4], is_en))}">{e(_gd(row["life"], is_en))}</td></tr>'
         )
     thead = "".join(f'<th scope="col">{e(_gd(h, is_en))}</th>' for h in table["head"])
     # 说明文字放在滚动容器外：手机上表宽 560px，说明跟着表一起被裁掉只剩半句；
@@ -5064,14 +5119,13 @@ def render_guide_page(guide: dict, deals_by_id: dict, en_map: dict, today, lang:
         f'<span class="gd-h2-n">{len(table["rows"])}</span></h2>'
         f'<p class="gd-sec-lead">{e(_gd(table["lead"], is_en))}</p>'
         f'<p class="gd-table-note" id="gd-tbl-{e(str(table["key"]))}">{e(_gd(table["caption"], is_en))}</p>'
-        f'<p class="gd-table-hint">{e(ui("gd_table_hint"))}</p>'
         f'<div class="gd-table-wrap"><table class="gd-table" aria-describedby="gd-tbl-{e(str(table["key"]))}">'
         f'<thead><tr>{thead}</tr></thead><tbody>{"".join(rows_html)}</tbody></table></div></section>'
     )
 
     # 小节 + 提醒：与对比表一起排进吸顶胶囊条，顺序就是正文顺序（对比表第一）
     sections_html: list[str] = []
-    jump_items: list[tuple[str, str, int]] = [(table_id, _gd(table["short"], is_en), 0)]
+    jump_items: list[tuple[str, str, int]] = [(table_id, _gd(table["h2"], is_en), 0)]
     for sec in guide["sections"]:
         key = str(sec["key"])
         sid = f"sec-{key}"
@@ -5108,7 +5162,7 @@ def render_guide_page(guide: dict, deals_by_id: dict, en_map: dict, today, lang:
             f'{lead_html}{body}</section>'
         )
         if sec.get("jump") is not False:
-            jump_items.append((sid, _gd(sec["short"], is_en), n))
+            jump_items.append((sid, head, n))
 
     # 三条提醒（可选：指南没写 caveats 就整节不输出，胶囊条也不多一枚）
     caveats_block = ""
@@ -5125,22 +5179,14 @@ def render_guide_page(guide: dict, deals_by_id: dict, en_map: dict, today, lang:
             f'<div class="gd-caveats">{caveats_html}</div></section>'
         )
         if cav.get("jump") is not False:
-            jump_items.append((f'sec-{cav["key"]}', _gd(cav["short"], is_en), 0))
+            jump_items.append((f'sec-{cav["key"]}', _gd(cav["h2"], is_en), 0))
 
-    jump_lis = ""
-    for idx, (sid, label, n) in enumerate(jump_items):
-        cls = "cat-jump-a is-on" if idx == 0 else "cat-jump-a"
-        n_aria = f" {n}" if n else ""
-        jump_lis += (
-            f'<li><a class="{cls}" href="#{e(sid)}" data-sec="{e(sid)}" '
-            f'aria-label="{e(label)}{n_aria}"><span class="cat-jump-t">{e(label)}</span></a></li>'
-        )
+    # 2026-12-03：吸顶胶囊条改成导语下方一份不吸顶的「本文目录」（Medium 式），
+    # 目录项用小节完整 H2，锚点不变，搜索结果的「跳至」链接也能直接取用。
+    toc_lis = "".join(f'<li><a href="#{e(sid)}">{e(label)}</a></li>' for sid, label, *_ in jump_items)
     jump_html = (
-        f'<nav class="cat-jump" aria-label="{e(_gd(guide["jump_aria"], is_en))}">'
-        f'<ul>{jump_lis}</ul>'
-        f'<button class="cat-jump-more" type="button" '
-        f'aria-label="{e("向右看更多小节" if not is_en else "More sections")}">'
-        f'<span aria-hidden="true">•••</span></button></nav>'
+        f'<nav class="gd-toc" aria-label="{e(_gd(guide["jump_aria"], is_en))}">'
+        f'<p class="gd-toc-k">{e(ui("gd_toc"))}</p><ol>{toc_lis}</ol></nav>'
     )
 
     # 对比表里的 16 家逐条进 ItemList：name 是品牌、url 是站内详情页 /d/<id>/，
@@ -5210,9 +5256,7 @@ def render_guide_page(guide: dict, deals_by_id: dict, en_map: dict, today, lang:
         indent=2,
     ).replace("</", "<\\/")
 
-    jump_js = (
-        f'<script src="/assets/js/jump.min.js?v={asset_ver("assets/js/jump.min.js")}" defer></script>'
-    )
+    jump_js = ""  # 目录不再吸顶，指南页不加载 jump.js
 
     # 页尾一句话提醒（可选）：Medium 读到底只留一句真容易忘的事，不再推一排提醒卡。
     endnote_html = (
@@ -5487,7 +5531,7 @@ def render_prose_guide_page(guide: dict, deals_by_id: dict, en_map: dict, today,
             f'<p class="gd-sec-lead">{e(_gd(sec["lead"], is_en))}</p>{body}</section>'
         )
         if sec.get("jump") is not False:
-            jump_items.append((sid, _gd(sec["short"], is_en)))
+            jump_items.append((sid, _gd(sec["h2"], is_en)))
 
     # 页尾的「底线提醒」可选：Medium 改版后多数文章的提醒已经并进正文的引用块，
     # 只在真有独立事实时才留一节（旧版这里无条件读 guide["caveats"]）。
@@ -5505,21 +5549,14 @@ def render_prose_guide_page(guide: dict, deals_by_id: dict, en_map: dict, today,
             f'<div class="gd-caveats">{caveats_html}</div></section>'
         )
         if cav.get("jump") is not False:
-            jump_items.append((f'sec-{cav["key"]}', _gd(cav["short"], is_en)))
+            jump_items.append((f'sec-{cav["key"]}', _gd(cav["h2"], is_en)))
 
-    jump_lis = ""
-    for idx, (sid, label) in enumerate(jump_items):
-        cls = "cat-jump-a is-on" if idx == 0 else "cat-jump-a"
-        jump_lis += (
-            f'<li><a class="{cls}" href="#{e(sid)}" data-sec="{e(sid)}" '
-            f'aria-label="{e(label)}"><span class="cat-jump-t">{e(label)}</span></a></li>'
-        )
+    # 2026-12-03：吸顶胶囊条改成导语下方一份不吸顶的「本文目录」（Medium 式），
+    # 目录项用小节完整 H2，锚点不变，搜索结果的「跳至」链接也能直接取用。
+    toc_lis = "".join(f'<li><a href="#{e(sid)}">{e(label)}</a></li>' for sid, label, *_ in jump_items)
     jump_html = (
-        f'<nav class="cat-jump" aria-label="{e(_gd(guide["jump_aria"], is_en))}">'
-        f'<ul>{jump_lis}</ul>'
-        f'<button class="cat-jump-more" type="button" '
-        f'aria-label="{e("向右看更多小节" if not is_en else "More sections")}">'
-        f'<span aria-hidden="true">•••</span></button></nav>'
+        f'<nav class="gd-toc" aria-label="{e(_gd(guide["jump_aria"], is_en))}">'
+        f'<p class="gd-toc-k">{e(ui("gd_toc"))}</p><ol>{toc_lis}</ol></nav>'
     )
 
     # 页底 CTA 的详情页入口：取正文里第一张 deal 链接卡，没有就退回分类页。
@@ -5575,9 +5612,7 @@ def render_prose_guide_page(guide: dict, deals_by_id: dict, en_map: dict, today,
         indent=2,
     ).replace("</", "<\\/")
 
-    jump_js = (
-        f'<script src="/assets/js/jump.min.js?v={asset_ver("assets/js/jump.min.js")}" defer></script>'
-    )
+    jump_js = ""  # 目录不再吸顶，指南页不加载 jump.js
 
     # 页尾一句话提醒（可选）：Medium 读到底只留一句真容易忘的事，不再推一排提醒卡。
     endnote_html = (
