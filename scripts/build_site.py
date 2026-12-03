@@ -4613,10 +4613,9 @@ def render_guide_page(guide: dict, deals_by_id: dict, en_map: dict, today, lang:
         f'<h2 class="gd-h2">{e(_gd(table["h2"], is_en))}'
         f'<span class="gd-h2-n">{len(table["rows"])}</span></h2>'
         f'<p class="gd-sec-lead">{e(_gd(table["lead"], is_en))}</p>'
-        f'<p class="gd-table-note">{e(_gd(table["caption"], is_en))}</p>'
+        f'<p class="gd-table-note" id="gd-tbl-{e(str(table["key"]))}">{e(_gd(table["caption"], is_en))}</p>'
         f'<p class="gd-table-hint">{e(ui("gd_table_hint"))}</p>'
-        f'<div class="gd-table-wrap"><table class="gd-table">'
-        f'<caption class="gd-sr">{e(_gd(table["caption"], is_en))}</caption>'
+        f'<div class="gd-table-wrap"><table class="gd-table" aria-describedby="gd-tbl-{e(str(table["key"]))}">'
         f'<thead><tr>{thead}</tr></thead><tbody>{"".join(rows_html)}</tbody></table></div></section>'
     )
     jump_items.append((f'sec-{table["key"]}', _gd(table["short"], is_en), 0))
