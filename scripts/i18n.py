@@ -2142,7 +2142,7 @@ GUIDE_FREE_AI_API: dict = {
     "desc": (
         "免费 AI API 额度越送越少。本页只收 2026-12-03 仍在线的 9 个常青额度，按免绑卡 5 家与"
         "需卡或中国区实名 4 家拆开，逐家写清能领多少、要不要绑卡、多久过期，附首屏对比表、"
-        "$0 搭 AI Agent 的组合用法与三条 FAQ；最后核验 2026-12-03。",
+        "$0 搭 AI Agent 的组合用法与三条 FAQ，每家都标注最后核验日期。",
         "Nine free AI API credits still live in December 2026, split into no-card and card-or-ID "
         "tiers, with real limits, expiry dates and a $0 agent stack.",
     ),

@@ -4578,6 +4578,11 @@ def render_guide_page(guide: dict, deals_by_id: dict, en_map: dict, today, lang:
     dates = [str(need(i)[0].get("last_verified") or "")[:10] for i in feat_ids]
     dates = [d for d in dates if parse_date(d)]
     verified = max(dates) if dates else today.isoformat()
+    # 结构化数据里的两个日期：发布时间由指南自己给，修改时间不能早于它。
+    # （AI 指南引用的 9 条里最新实核日是 12-02，而指南本身 12-03 才发布，
+    #   直接拿 verified 当 dateModified 会让 Google 看到「改动早于发布」。）
+    published = str(guide.get("published") or "2026-12-03")
+    modified = max(verified, published)
     # 页头计数一句话：指南自己给了文案就用它（占位符 {n} / {b} 照旧），否则沿用 eSIM 那句
     count_note = (
         _gd(guide["count_note"], is_en).format(n=len(card_ids), b=len(brands))
@@ -4727,8 +4732,8 @@ def render_guide_page(guide: dict, deals_by_id: dict, en_map: dict, today, lang:
                 "headline": h1,
                 "description": desc,
                 "inLanguage": "en" if is_en else "zh-CN",
-                "datePublished": str(guide.get("published") or "2026-12-03"),
-                "dateModified": verified,
+                "datePublished": published,
+                "dateModified": modified,
                 "author": {"@type": "Organization", "name": site_name, "url": SITE_URL},
                 "publisher": {
                     "@type": "Organization",
@@ -4797,8 +4802,8 @@ def render_guide_page(guide: dict, deals_by_id: dict, en_map: dict, today, lang:
 <meta property="og:image:height" content="630">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:alt" content="{e(h1)}">
-<meta property="article:published_time" content="{str(guide.get('published') or '2026-12-03')}">
-<meta property="article:modified_time" content="{verified}">
+<meta property="article:published_time" content="{published}">
+<meta property="article:modified_time" content="{modified}">
 <meta property="article:section" content="{e(cat_label)}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{e(seo_title)}">
