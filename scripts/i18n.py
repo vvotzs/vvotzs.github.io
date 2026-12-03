@@ -1722,8 +1722,8 @@ GUIDE_WISE_WISETAG: dict = {
     "lead": (
         "Wisetag 就是别人在 Wise 里给你打钱时用的 @ 标签。不少人都想把它改成自己写得顺的样子——"
         "官方的答案是：不能自定义，但可以请客服重新生成一个，代价是旧的永久作废。这一页把 App 里的"
-        "操作路径、客服会让你三选一什么、以及中文姓名账号会踩的坑一次写清，事实来自官方帮助中心与 "
-        "2026-12-03 的客服对话实测。",
+        "操作路径、客服会让你从哪三种格式里选、以及中文姓名账号会踩的坑一次写清，事实来自官方帮助"
+        "中心与 2026-12-03 的客服对话实测。",
         "Your Wisetag is the @handle other Wise users type to send you money. You can't choose what it says, "
         "but support can generate a new one from your first name, last name or a shortened name, plus a "
         "random number — and the change is permanent. This walkthrough covers the in-app route, what support "
