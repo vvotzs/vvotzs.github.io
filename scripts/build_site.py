@@ -4637,6 +4637,11 @@ def guide_entry_card(deal: dict, en: dict, item: dict, lang: str) -> str:
     所以现在整条是一段可换行的行内文字：
         品牌 · 大陆可用 · 额度 — 一句话怎么领 + 最致命的那句提醒
     手机两行以内、桌面一行左右，详情全部交给 /d/<id>/ 详情页。
+
+    2026-12-03 晚三次修订（Zov：「JetFi 链接只有几个字就行」）：整条 <li> 原来整个
+    包在一个 <a> 里，整段文字都成了链接（整行手型、整行下划线，还容易被误当成
+    只有品牌能点）。现在只有品牌名是 <a class="gd-brand">，标签、额度、破折号与
+    一句话说明都是普通文本，点品牌进详情页。
     """
     is_en = lang == "en"
     # 品牌默认取数据里的 brand / brand_en；航司、银行卡联名要写出合作方时，
@@ -4651,11 +4656,11 @@ def guide_entry_card(deal: dict, en: dict, item: dict, lang: str) -> str:
     tags.append(f'<span class="gd-value">{e(_gd(item["value"], is_en))}</span>')
     tags_html = '<span class="gd-mid" aria-hidden="true">·</span>'.join(tags)
     return (
-        f'<li><a class="gd-card" href="/{e(deal_path(deal["id"], lang))}">'
-        f'<span class="gd-brand">{e(brand)}</span>'
+        f'<li class="gd-card">'
+        f'<a class="gd-brand" href="/{e(deal_path(deal["id"], lang))}">{e(brand)}</a>'
         f'<span class="gd-tags">{tags_html}</span>'
         f'<span class="gd-gate">{e(_gd(item["gate"], is_en))}</span>'
-        f'</a></li>'
+        f'</li>'
     )
 
 

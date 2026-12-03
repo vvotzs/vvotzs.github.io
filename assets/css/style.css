@@ -4115,7 +4115,9 @@ body.gd .cat-jump{ margin-top: 12px; }
 
 /* 一家一行：品牌 · 大陆可用 · 额度 — 一句话怎么领/避坑。
    2026-12-03 晚二次压缩（Zov：「链接一点点内容就行了，你这个和卡片没区别」）：
-   Medium 无序列表质感，圆点 + 单栏，手机 1–2 行、桌面一行左右；不再有独立标题行与「提醒」段。 */
+   Medium 无序列表质感，圆点 + 单栏，手机 1–2 行、桌面一行左右；不再有独立标题行与「提醒」段。
+   晚三次修订（Zov：「JetFi 链接只有几个字就行」）：链接只包品牌名，整行不再是 <a>，
+   所以圆点、内边距与文字颜色落在 <li class="gd-card"> 上，品牌自己带链接样式与悬停。 */
 .gd-list{ display: block; margin: 2px 0 0; padding: 0; list-style: none; }
 .gd-list li{ min-width: 0; }
 .gd-card{
@@ -4131,10 +4133,11 @@ body.gd .cat-jump{ margin-top: 12px; }
 .gd-brand{
   color: var(--ink); font-size: 14.5px; font-weight: 700; line-height: inherit;
   text-decoration: underline; text-decoration-color: #E2C6AB; text-decoration-thickness: 1px;
-  text-underline-offset: 2.5px;
+  text-underline-offset: 2.5px; cursor: pointer;
   overflow-wrap: anywhere;
 }
-.gd-card:hover .gd-brand{ color: #C2590A; text-decoration-color: #F0B978; }
+.gd-brand:hover, .gd-brand:focus-visible{ color: #C2590A; text-decoration-color: #F0B978; }
+.gd-brand:hover{ text-decoration-thickness: 2px; }
 .gd-tags{ margin-left: 2px; }
 .gd-mid{ margin: 0 4px; color: #C9A88C; }
 .gd-cn{
