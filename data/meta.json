@@ -1,6 +1,6 @@
 {
-  "last_updated": "2026-12-04T03:34:05+08:00",
-  "last_updated_human": "2026-12-04 03:34",
+  "last_updated": "2026-12-04T03:38:44+08:00",
+  "last_updated_human": "2026-12-04 03:38",
   "timezone": "Asia/Shanghai",
   "counts": {
     "total": 741,
@@ -14,8 +14,8 @@
     "crypto": 15,
     "bank": 111,
     "cloud": 101,
-    "esim": 142,
-    "software": 69
+    "esim": 143,
+    "software": 68
   },
   "archive_retention_days": "permanent",
   "expiring_threshold_days": 7

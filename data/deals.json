@@ -13593,11 +13593,11 @@
  },
  {
   "id": "rebtel-invite-10",
-  "dedup_key": "rebtel|software|global|invite-10",
+  "dedup_key": "rebtel|esim|global|invite-10",
   "title": "[全球]Rebtel邀请：双方各得$10国际通话信用（朋友首笔≥$1）",
   "brand": "Rebtel",
   "domain": "rebtel.com",
-  "category": "software",
+  "category": "esim",
   "value": "$10",
   "value_num": 10,
   "cost": "需要充值",
