@@ -254,6 +254,24 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://bricksub.com/guides/google-workspace-turkey-domain/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/guides/google-workspace-turkey-domain/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/guides/google-workspace-turkey-domain/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/guides/google-workspace-turkey-domain/"/>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bricksub.com/en/guides/google-workspace-turkey-domain/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/guides/google-workspace-turkey-domain/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/guides/google-workspace-turkey-domain/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/guides/google-workspace-turkey-domain/"/>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://bricksub.com/about/</loc>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/about/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/about/"/>
@@ -4030,24 +4048,6 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/mufg-emutoku-4000/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/d/mufg-emutoku-4000/"/>
     <lastmod>2026-11-26</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://bricksub.com/d/voxi-friends-with-benefits-20/</loc>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/voxi-friends-with-benefits-20/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/voxi-friends-with-benefits-20/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/d/voxi-friends-with-benefits-20/"/>
-    <lastmod>2026-12-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://bricksub.com/en/d/voxi-friends-with-benefits-20/</loc>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/voxi-friends-with-benefits-20/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/voxi-friends-with-benefits-20/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/d/voxi-friends-with-benefits-20/"/>
-    <lastmod>2026-12-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>

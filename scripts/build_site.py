@@ -100,6 +100,7 @@ from i18n import (  # noqa: E402
     GUIDE_TOPCASHBACK_LEBARA_UK,
     GUIDE_TOPCASHBACK_LYCA_US,
     GUIDE_WISE_WISETAG,
+    GUIDE_WORKSPACE_TR_DOMAIN,
     LEGAL_LINKS,
     LEGAL_PAGES,
     LEGAL_UPDATED,
@@ -4652,6 +4653,7 @@ CAT_GUIDE_SLUGS = {
     "esim": ("free-esim-trials", "topcashback-lyca-mobile-us", "topcashback-lebara-uk-esim"),
     "bank": ("change-wise-wisetag", "topcashback-lyca-mobile-us", "topcashback-lebara-uk-esim"),
     "ai": ("free-ai-api-credits",),
+    "cloud": ("google-workspace-turkey-domain",),
 }
 GUIDES = {
     "free-esim-trials": GUIDE_FREE_ESIM,
@@ -4659,6 +4661,7 @@ GUIDES = {
     "free-ai-api-credits": GUIDE_FREE_AI_API,
     "topcashback-lyca-mobile-us": GUIDE_TOPCASHBACK_LYCA_US,
     "topcashback-lebara-uk-esim": GUIDE_TOPCASHBACK_LEBARA_UK,
+    "google-workspace-turkey-domain": GUIDE_WORKSPACE_TR_DOMAIN,
 }
 
 
@@ -5147,7 +5150,7 @@ def dp_totop_html() -> str:
         "addEventListener('scroll',f,{passive:true});f()}()</script>"
     )
 
-GUIDE_ICONS = ("archive", "chevron", "info", "warn", "esim", "bank", "send", "ai", "rocket")
+GUIDE_ICONS = ("archive", "chevron", "info", "warn", "esim", "bank", "send", "ai", "rocket", "cloud")
 
 
 def _gd(pair: tuple[str, str], is_en: bool) -> str:
@@ -5647,6 +5650,18 @@ def _gd_block_html(block: dict, is_en: bool, lang: str, need_deal) -> str:
                 f'{icon("chevron", "gd-link-i")}</a></li>'
             )
         return f'<ul class="gd-links">{"".join(lis)}</ul>'
+    if t == "refs":
+        # 来源与参考（2026-12-04 Workspace 土区域名指南）：站外官方 / 社区页面，
+        # 与站内链接卡同一套 .gd-link 版式；新窗口打开，非推广链接，不加 sponsored。
+        lis = "".join(
+            f'<li><a class="gd-link" href="{e(it["href"])}" target="_blank" rel="noopener noreferrer">'
+            f'<span class="gd-link-b"><span class="gd-link-k">{e(_gd(it["kicker"], is_en))}</span>'
+            f'<span class="gd-link-t">{e(_gd(it["title"], is_en))}</span>'
+            f'<span class="gd-link-d">{e(_gd(it["desc"], is_en))}</span></span>'
+            f'{icon("chevron", "gd-link-i")}</a></li>'
+            for it in block["items"]
+        )
+        return f'<ul class="gd-links gd-refs">{lis}</ul>'
     raise SystemExit(f"指南里出现未知内容块：{t}")
 
 

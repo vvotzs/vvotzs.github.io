@@ -135,8 +135,8 @@ U: dict[str, tuple[str, str]] = {
     "mod_esim_desc": ("免费试用与首单折扣，每条都标出可用国家或地区与注册限制——先试网，再买大套餐。",
                       "Free trials and first-order discounts, each with its usable countries and sign-up limits — test the network before buying a big plan."),
     "mod_software": ("软件与数字服务", "Software & Digital Services"),
-    "mod_software_desc": ("学生免费计划、开发者礼包、黑五订阅折扣与其他数字服务优惠。",
-                          "Student plans, developer packs, Black Friday subscription deals and other digital services."),
+    "mod_software_desc": ("学生免费计划、开发者礼包、订阅折扣与其他数字服务优惠。",
+                          "Student plans, developer packs, subscription deals and other digital services."),
     "mod_archive": ("怀旧小屋·已结束活动", "Nostalgia Corner · Ended offers"),
     "mod_archive_desc": ("已过期活动全部保留供查档，可按截止时间翻看历史优惠。",
                          "Every expired offer is kept for reference, latest end date first."),
@@ -535,14 +535,14 @@ CATEGORY_PAGE: dict[str, dict[str, tuple[str, str]]] = {
         "title": ("学生免费软件与开发者礼包大全：JetBrains、Notion、Figma 学生认证 · 羊毛情报局",
                   "Student software, developer packs and subscription deals · Deal Hunter"),
         "lead": (
-            "软件与数字服务收录学生免费计划、开发者礼包、黑五订阅折扣与其他数字服务优惠，覆盖 JetBrains、"
+            "软件与数字服务收录学生免费计划、开发者礼包、订阅折扣与其他数字服务优惠，覆盖 JetBrains、"
             "Notion、Figma、GitHub 等常用工具，写清资格审核与续期方式。",
-            "Software & Digital Services collects student plans, developer packs, Black Friday subscription deals "
+            "Software & Digital Services collects student plans, developer packs, subscription deals "
             "and other digital services from JetBrains, Notion, Figma, GitHub and more, with eligibility checks "
             "and renewal rules.",
         ),
         "desc": (
-            "软件与数字服务：学生免费计划、开发者礼包、黑五订阅折扣与其他数字服务优惠，覆盖 JetBrains、Notion、"
+            "软件与数字服务：学生免费计划、开发者礼包、订阅折扣与其他数字服务优惠，覆盖 JetBrains、Notion、"
             "Figma、GitHub 等常用工具，写清资格审核与续期方式。学生与教育优惠通常需要校园邮箱或学籍证明，"
             "审核通过后按年续期；商业授权与团队席位另作标注。",
             "Software & Digital Services: student plans, developer packs and subscription discounts for JetBrains, "
@@ -864,10 +864,10 @@ CAT_SECTIONS: dict[str, list[dict[str, object]]] = {
         },
         {
             "key": "subscription",
-            "h2": ("订阅折扣与年付优惠（黑五）", "Subscription and annual discounts"),
+            "h2": ("订阅折扣与年付优惠", "Subscription and annual discounts"),
             "lead": (
-                "年付、黑五与优惠码，标出续费价与取消窗口，避免第二年按原价续订。",
-                "Annual plans, Black Friday cuts and promo codes, with renewal pricing and cancellation windows "
+                "年付与优惠码，标出续费价与取消窗口，避免第二年按原价续订。",
+                "Annual plans, discounts and promo codes, with renewal pricing and cancellation windows "
                 "so the second year does not renew at full price.",
             ),
         },
@@ -1124,7 +1124,7 @@ CAT_FAQ: dict[str, list[dict[str, tuple[str, str]]]] = {
             ),
         },
         {
-            "q": ("黑五折扣续费会恢复原价吗？", "Will Black Friday discounts renew at full price?"),
+            "q": ("促销折扣续费会恢复原价吗？", "Will promo discounts renew at full price?"),
             "a": (
                 "多数会。订阅类优惠通常只作用于首年或首个计费周期，续费按标价；下单前在结账页确认续费价格，"
                 "必要时到期前取消。",
@@ -3428,6 +3428,505 @@ GUIDE_TOPCASHBACK_LEBARA_UK: dict = {
     "cta": {
         "main": ("看 eSIM 专题全部在效优惠", "All live eSIM deals"),
         "deal": ("Lebara 保号详情", "Lebara number-keeping details"),
+        "home": ("回首页", "Home"),
+    },
+}
+
+# ---------------------------------------------------------------- 常青指南页：Google Workspace 土区买域名（2026-12-04）
+# 文章式指南（layout=prose），结构是本站自己的：三行结论 → 值不值与门槛 → 精简步骤 →
+# 续费与退款规则 → 注意事项 → 来源。规则类事实只取 Google Workspace 帮助中心
+# 「Purchase a domain when you sign up for Google services」「Manage domain registration renewals」
+# （均 2026-12-02 更新）与 Squarespace 帮助页；操作细节标为「常见反馈」。
+# 价格口径：.com ₺75.00 TRY/年来自维护者本人实购账单与社区多处报价；2026-12-04 走土区注册流程到
+# 选域名页（未建号、未付款）时 .app 显示 ₺85.00 TRY/年。不写任何生成或虚构注册信息的做法。
+GUIDE_WORKSPACE_TR_DOMAIN: dict = {
+    "slug": "google-workspace-turkey-domain",
+    "topic": ("域名与云", "Domains & cloud"),
+    "layout": "prose",
+    "cat": "cloud",
+    "icon": "cloud",
+    "published": "2026-12-04",
+    "verified": "2026-12-04",
+    "h1": (
+        "Google Workspace 土区买域名：.com 约 ₺75/年，先把续费与取消规则看懂",
+        "Buying a Cheap Domain Through Google Workspace in Türkiye",
+    ),
+    "seo_title": (
+        "Workspace 土区买域名：.com ₺75/年 · 羊毛情报局",
+        "Google Workspace Türkiye Domain: .com for ₺75 a Year",
+    ),
+    "desc": (
+        "注册 Google Workspace 时把地区选为土耳其，可用 TRY 价格买到 Squarespace 注册的域名，.com 常见为 "
+        "₺75/年。这页先讲值不值与门槛，再给精简步骤，并按官方帮助页写清只能逐年续费、15 天内须验证联系信息。",
+        "Pick Türkiye as your Google Workspace region and a .com via Squarespace often costs ₺75 a year. "
+        "What it takes, the steps, and Google's renewal rules.",
+    ),
+    "kicker": ("域名实操 · 土区计价", "DOMAIN HOW-TO · TÜRKIYE PRICING"),
+    "crumb": ("Workspace 土区买域名", "Workspace Türkiye domain"),
+    "lead": (
+        "Google Workspace 注册流程里有一个「获取新的自定义域名」选项，域名由 Squarespace 注册、Google "
+        "代收费，价格跟着你选的国家走。地区选土耳其时按 TRY 计价，.com 常见是一年 ₺75，比多数注册商"
+        "的首年价还低。它不是免费域名，而是一份每年要续的订阅；这一页先说清值不值、门槛在哪，再给"
+        "步骤，最后把官方写明的续费、取消与退款规则摆出来。",
+        "Google Workspace sign-up offers to register a new domain for you: Squarespace is the registrar, "
+        "Google bills it, and the price follows the country you pick. With Türkiye selected it is priced in "
+        "lira, and a .com often comes to ₺75 a year — cheaper than most registrars' first-year price. It is "
+        "not a free domain but a yearly subscription, so this page covers whether it's worth it, what it "
+        "takes, the steps, and the renewal, cancellation and refund rules Google publishes.",
+    ),
+    "read_note": (
+        "续费、验证与退款规则取自 Google Workspace 帮助中心两篇域名页（2026-12-02 更新）与 Squarespace "
+        "帮助页；价格来自实购账单与社区报价，2026-12-04 复核了注册流程的选域名页。标为「常见反馈」"
+        "的内容未经官方确认，价格与流程随时会变，下单以结账页为准。",
+        "Renewal, verification and refund rules come from two Google Workspace Help pages (updated 2 Dec "
+        "2026) and a Squarespace Help article. Prices come from a real invoice and community reports, and "
+        "the domain-search step was rechecked on 4 Dec 2026. Items marked as common reports aren't "
+        "confirmed by Google; prices and the flow can change, so the checkout page has the final word.",
+    ),
+    "meta_note": (
+        "官方帮助页 + 2026-12-04 复核注册流程",
+        "Official help pages + sign-up flow rechecked 4 Dec 2026",
+    ),
+    "jump_aria": ("本页目录", "On this page"),
+    "about": ("Google Workspace 域名注册", "Google Workspace domain registration"),
+    "card": {
+        "icon": "cloud",
+        "kicker": ("域名实操指南", "DOMAIN HOW-TO"),
+        "title": ("Workspace 土区买域名：.com 约 ₺75/年", "Workspace Türkiye: a .com for about ₺75/yr"),
+        "desc": (
+            "值不值、门槛、精简步骤与官方续费退款规则 →",
+            "Who it suits, the steps, and Google's renewal and refund rules →",
+        ),
+    },
+    "sections": [
+        {
+            "key": "answer",
+            "short": ("先说结论", "Answer"),
+            "h2": ("先说结论：便宜，但它是年费订阅", "The short answer: cheap, but it's a yearly bill"),
+            "lead": (
+                "三行看完再决定要不要往下走。",
+                "Three lines, then decide whether to read on.",
+            ),
+            "blocks": [
+                {
+                    "t": "answer",
+                    "rows": [
+                        {
+                            "k": ("多少钱", "Price"),
+                            "v": (
+                                ".com 社区报价与实购账单均为 ₺75.00 TRY/年（约合人民币 10–11 元，随汇率浮动）；"
+                                "2026-12-04 复核时 .app 显示 ₺85.00 TRY/年。价格会变，下单以结账页为准。",
+                                "A .com is ₺75.00 TRY a year in community reports and on a real invoice; on 4 Dec "
+                                "2026 a .app showed ₺85.00 TRY a year. Prices change — go by the checkout page.",
+                            ),
+                        },
+                        {
+                            "k": ("适合谁", "Who it suits"),
+                            "v": (
+                                "想要一个常规后缀的长期域名做邮箱、博客或接 Cloudflare，能用真实信息完成注册、"
+                                "手上有能付 TRY 的 Visa/Mastercard 的人。",
+                                "Anyone who wants a mainstream domain to keep for email, a blog or Cloudflare, "
+                                "can register with genuine details, and has a Visa or Mastercard that pays in lira.",
+                            ),
+                        },
+                        {
+                            "k": ("最大的坑", "The big catch"),
+                            "v": (
+                                "Workspace 试用结束会按月扣费，记得只取消 Workspace、保留域名订阅；"
+                                "ICANN 联系信息 15 天内不验证，域名会被暂停。",
+                                "The Workspace trial turns into a monthly charge, so cancel Workspace but keep the "
+                                "domain subscription; and skip the ICANN contact check for 15 days and the domain "
+                                "is suspended.",
+                            ),
+                        },
+                    ],
+                },
+            ],
+        },
+        {
+            "key": "worth",
+            "short": ("值不值", "Worth it?"),
+            "h2": ("值不值，门槛在哪", "Is it worth it, and what it takes"),
+            "lead": (
+                "便宜的是注册费，麻烦在注册流程。",
+                "The fee is the cheap part; the sign-up is where the effort goes.",
+            ),
+            "blocks": [
+                {
+                    "t": "p",
+                    "text": (
+                        "域名在 Squarespace 名下，Google 负责扣费与续费，DNS、转出、改 NS 都在 Squarespace 后台做，"
+                        "和在普通注册商买的域名没有本质区别。差别在于：你得先开一个 Google Workspace 账号，"
+                        "地区一旦选定不能再改，续费也只能一年一年来。",
+                        "The domain sits with Squarespace as registrar while Google handles billing and renewal; "
+                        "DNS, transfers and nameservers are all managed in Squarespace, much like a domain from any "
+                        "other registrar. The differences: you need a Google Workspace account first, the country "
+                        "can't be changed once chosen, and renewal goes one year at a time.",
+                    ),
+                },
+                {
+                    "t": "list",
+                    "items": [
+                        {
+                            "b": ("真实可验证的注册信息", "Genuine, verifiable details"),
+                            "text": (
+                                "选域名后要填企业与注册人信息（土耳其格式的地址栏，电话预填 +90），这些交给 "
+                                "ICANN 登记，联系邮箱还要在 15 天内验证。填不出真实信息就别做这一单。",
+                                "After choosing a domain you fill in business and registrant details — Turkish-"
+                                "format address fields and a phone number prefilled with +90. They go to ICANN, "
+                                "and the contact email must be verified within 15 days. If you can't give genuine "
+                                "details, skip this one.",
+                            ),
+                        },
+                        {
+                            "b": ("一张能付 TRY 的卡", "A card that pays in lira"),
+                            "text": (
+                                "常见反馈：实体 Visa/Mastercard 较顺，部分虚拟卡会被拒。",
+                                "Common reports: physical Visa and Mastercard cards go through more easily; some "
+                                "virtual cards are declined.",
+                            ),
+                        },
+                        {
+                            "b": ("一个能收验证码的手机号", "A phone that gets the code"),
+                            "text": (
+                                "注册时要手机验证。常见反馈：网络环境不理想时这一步容易失败。",
+                                "Sign-up includes phone verification. Common reports say this step often fails on "
+                                "a poor network connection.",
+                            ),
+                        },
+                        {
+                            "b": ("只能新注册", "New registrations only"),
+                            "text": (
+                                "这个入口是买一个新域名，已经在别处的域名不能转进来享受这个价格。",
+                                "This route registers a new domain; a domain you already hold elsewhere can't be "
+                                "transferred in at this price.",
+                            ),
+                        },
+                        {
+                            "b": ("中国大陆用户", "Mainland China"),
+                            "text": (
+                                "注册流程、手机验证与后续管理能否顺利完成，因网络与卡而异，动手前请自行复核。",
+                                "Whether sign-up, phone verification and later management work depends on your "
+                                "network and card; recheck before you start.",
+                            ),
+                        },
+                    ],
+                },
+            ],
+        },
+        {
+            "key": "steps",
+            "short": ("步骤", "Steps"),
+            "h2": ("精简步骤：从注册到只留域名", "The steps: from sign-up to domain only"),
+            "lead": (
+                "按页面提示走即可，下面只标出要留神的节点。",
+                "Follow the on-screen flow; these are the points to watch.",
+            ),
+            "blocks": [
+                {
+                    "t": "steps",
+                    "items": [
+                        {
+                            "text": (
+                                "打开 Google Workspace 注册页开始免费试用，员工数可选「只有你」，地区选土耳其"
+                                "（Türkiye）。地区决定计价币种，注册后不能更改；IP 与所选国家不一致时页面会出"
+                                "红字提示。",
+                                "Start a Google Workspace free trial, set the team size to just you and the region "
+                                "to Türkiye. The region sets the billing currency and can't be changed after "
+                                "sign-up; a red notice appears if your IP suggests another country.",
+                            ),
+                        },
+                        {
+                            "text": (
+                                "到域名这一步选「获取新的自定义域名」，搜索想要的名字，确认价格列写的是 TRY/年。"
+                                "同名常用后缀显示 Unavailable 时换个名字或后缀再查。",
+                                "At the domain step choose to get a new custom domain, search a name and check the "
+                                "price column reads TRY per year. If a name shows Unavailable, try another name or "
+                                "extension.",
+                            ),
+                        },
+                        {
+                            "text": (
+                                "填写企业与注册人信息（WHOIS 隐私默认开启），再设置管理员账号并完成手机验证。",
+                                "Enter the business and registrant details (WHOIS privacy is on by default), then "
+                                "set up the admin account and pass phone verification.",
+                            ),
+                        },
+                        {
+                            "text": (
+                                "付款。官方写明注册时立即扣满一年的域名费；域名费与对应税费可能分在不同月份扣。",
+                                "Pay. Google charges the full one-year registration right away; the fee and the tax "
+                                "on it may land in different months.",
+                            ),
+                        },
+                        {
+                            "text": (
+                                "打开注册邮箱，点 ICANN 联系信息验证邮件，15 天内完成。",
+                                "Open the sign-up inbox and confirm the ICANN contact-verification email within 15 "
+                                "days.",
+                            ),
+                        },
+                        {
+                            "text": (
+                                "进管理控制台「结算 → 订阅」：取消 Workspace 商务版订阅，保留「域名注册」订阅，"
+                                "需要长期持有就把它设为自动续订。",
+                                "In the Admin console go to Billing → Subscriptions: cancel the Workspace plan, keep "
+                                "the Domain Registration subscription, and set it to auto-renew if you want to keep "
+                                "the domain.",
+                            ),
+                        },
+                        {
+                            "text": (
+                                "要改 DNS 或 NS（比如托管到 Cloudflare），去 Squarespace 登录页点 Continue with "
+                                "Google，用这个 Workspace 账号登录，在域名后台修改。",
+                                "To change DNS or nameservers (to Cloudflare, say), sign in at Squarespace with "
+                                "Continue with Google using the Workspace account and edit them in the domains "
+                                "dashboard.",
+                            ),
+                        },
+                    ],
+                },
+                {
+                    "t": "tip",
+                    "icon": "info",
+                    "title": ("取消 Workspace 不会连带取消域名", "Cancelling Workspace keeps the domain"),
+                    "text": (
+                        "Squarespace 帮助页写明：通过 Google 取消 Workspace 账号不会自动取消域名，域名继续由 "
+                        "Google 扣费续费。常见反馈：Workspace 订阅取消后不能在同一账号加回。",
+                        "Squarespace's help page says cancelling the Google Workspace account doesn't cancel the "
+                        "domain; Google keeps billing it. Common reports add that a cancelled Workspace plan "
+                        "can't be added back to the same account.",
+                    ),
+                },
+            ],
+        },
+        {
+            "key": "renewal",
+            "short": ("续费退款", "Renewal & refunds"),
+            "h2": ("续费、取消与退款：官方怎么写", "Renewal, cancellation and refunds: Google's rules"),
+            "lead": (
+                "以下都取自 Google Workspace 帮助中心，按影响大小排。",
+                "All from Google Workspace Help, most important first.",
+            ),
+            "blocks": [
+                {
+                    "t": "list",
+                    "items": [
+                        {
+                            "b": ("只能逐年续", "One year at a time"),
+                            "text": (
+                                "不能一次付多年，也不能在年度续订日之前提前续；要长期持有就在管理控制台开自动续订，"
+                                "并保证付款方式有效。",
+                                "You can't pay for several years at once or renew before the annual date. To keep "
+                                "the domain, turn on auto-renew in the Admin console and keep the payment method "
+                                "valid.",
+                            ),
+                        },
+                        {
+                            "b": ("自动续订的时间", "When auto-renew runs"),
+                            "text": (
+                                "自动续订在实际续订日前 7 天进行，续费在下个月初从主付款方式扣。",
+                                "Auto-renew runs 7 days before the renewal date, and the charge hits the primary "
+                                "payment method at the start of the following month.",
+                            ),
+                        },
+                        {
+                            "b": ("关掉就回不来", "Off means off"),
+                            "text": (
+                                "在 Workspace 里取消域名自动续订后，不能再加回这个账号；之后想续要找域名注册商。",
+                                "Once you cancel domain auto-renewal in Workspace you can't add it back to the "
+                                "account; renewing after that goes through the registrar.",
+                            ),
+                        },
+                        {
+                            "b": ("15 天验证", "15-day verification"),
+                            "text": (
+                                "购买后 15 天内不确认联系信息，注册商必须暂停域名，暂停期间 Gmail 无法收发这个域名的邮件。",
+                                "If the contact details aren't confirmed within 15 days, the registrar must suspend "
+                                "the domain, and Gmail can't send or receive mail for it.",
+                            ),
+                        },
+                        {
+                            "b": ("退款很窄", "Refunds are narrow"),
+                            "text": (
+                                "官方写明 All sales are final。自动续订后续订日已过，不退；只有在到期前 7 天内取消"
+                                "订阅、且已被扣续费，才可能联系支持申请退款。.com/.net 这类通用后缀注册后 5 天内"
+                                "取消，域名会被释放给他人注册。",
+                                "Google says all sales are final. Once an auto-renewal date passes there's no refund; "
+                                "only if you cancel within the 7 days before expiry after being charged might support "
+                                "refund it. Cancel a generic TLD such as .com or .net within 5 days of registering "
+                                "and it is released for others to register.",
+                            ),
+                        },
+                        {
+                            "b": ("可以转出", "You can transfer out"),
+                            "text": (
+                                "想换注册商可以转出，但要在到期续订日之前完成。",
+                                "You can move the domain to another registrar, but finish before the renewal date.",
+                            ),
+                        },
+                    ],
+                },
+            ],
+        },
+        {
+            "key": "caution",
+            "short": ("注意事项", "Watch-outs"),
+            "h2": ("动手前的几条提醒", "Before you start"),
+            "lead": (
+                "便宜的东西规则往往更硬。",
+                "Cheap deals tend to come with stricter rules.",
+            ),
+            "blocks": [
+                {
+                    "t": "tip",
+                    "icon": "warn",
+                    "title": ("不要用虚假身份信息", "Don't use false identity details"),
+                    "text": (
+                        "注册人信息要交给 ICANN 登记，联系方式必须真实可验证。信息对不上，域名可能被暂停，"
+                        "所有权争议时也难以证明域名是你的。本站不提供编造信息或绕过风控的方法。",
+                        "Registrant details go to ICANN and the contact details must be genuine and verifiable. "
+                        "Mismatched details can get the domain suspended and make ownership hard to prove in a "
+                        "dispute. We don't cover making up details or getting around risk checks.",
+                    ),
+                },
+                {
+                    "t": "list",
+                    "items": [
+                        {
+                            "b": ("不是免费域名", "Not a free domain"),
+                            "text": (
+                                "它是每年续费的订阅，算账时按年费算；续费价以当年账单为准，汇率也会让人民币成本上下浮动。",
+                                "It's a yearly subscription, so budget it as one; the renewal price is whatever that "
+                                "year's invoice says, and exchange rates move the cost in your own currency.",
+                            ),
+                        },
+                        {
+                            "b": ("价格会变", "Prices change"),
+                            "text": (
+                                "₺75 是 .com 的常见价，不同后缀价格不同（.app 复核时为 ₺85），土区定价也可能调整。",
+                                "₺75 is the usual .com price; other extensions differ (.app showed ₺85 on recheck), "
+                                "and Türkiye pricing can be revised.",
+                            ),
+                        },
+                        {
+                            "b": ("地区选定不能改", "The country is fixed"),
+                            "text": (
+                                "账号国家决定币种和税费，注册后无法更改；IP 与所选国家不一致时页面会提示，"
+                                "账号能否通过审核由 Google 决定。",
+                                "The account country sets currency and tax and can't be changed later. The page warns "
+                                "when your IP doesn't match, and whether the account clears review is up to Google.",
+                            ),
+                        },
+                        {
+                            "b": ("记下试用结束日", "Note the trial end date"),
+                            "text": (
+                                "Workspace 试用 14 天后按月扣费。没取消就会多付一个月的套餐费。",
+                                "The Workspace trial runs 14 days, then bills monthly; forget to cancel and you pay "
+                                "for a month of the plan.",
+                            ),
+                        },
+                        {
+                            "b": ("多人共管", "Shared admin"),
+                            "text": (
+                                "常见反馈：可在管理控制台给其他账号授权管理；同一个账号也能在 Squarespace 看到这个域名。",
+                                "Common reports: you can grant other accounts admin access in the Admin console, "
+                                "and the same account sees the domain in Squarespace.",
+                            ),
+                        },
+                    ],
+                },
+            ],
+        },
+        {
+            "key": "sources",
+            "short": ("来源", "Sources"),
+            "h2": ("来源与参考", "Sources"),
+            "lead": (
+                "规则以官方页面为准；社区文章只作价格参考。",
+                "Official pages set the rules; the community post is only a price reference.",
+            ),
+            "blocks": [
+                {
+                    "t": "refs",
+                    "items": [
+                        {
+                            "href": "https://knowledge.workspace.google.com/admin/domains/purchase-a-domain-when-you-sign-up-for-google-services",
+                            "kicker": ("Google 官方帮助", "Google Workspace Help"),
+                            "title": (
+                                "Purchase a domain when you sign up for Google services",
+                                "Purchase a domain when you sign up for Google services",
+                            ),
+                            "desc": (
+                                "注册商、一次扣一年、15 天 ICANN 验证、5 天释放与 All sales are final。",
+                                "Registrar, one-year charge, 15-day ICANN check, 5-day release, all sales final.",
+                            ),
+                        },
+                        {
+                            "href": "https://knowledge.workspace.google.com/admin/domains/manage-domain-registration-renewals",
+                            "kicker": ("Google 官方帮助", "Google Workspace Help"),
+                            "title": ("Manage domain registration renewals", "Manage domain registration renewals"),
+                            "desc": (
+                                "自动续订、不能多年付、关闭后不能加回与 7 天退款口径。",
+                                "Auto-renew, no multi-year payment, no re-adding, and the 7-day refund rule.",
+                            ),
+                        },
+                        {
+                            "href": "https://support.squarespace.com/hc/en-us/articles/24615057474061-Where-do-I-update-a-Squarespace-domain-I-registered-through-Google-Workspace",
+                            "kicker": ("Squarespace Domains", "Squarespace Domains"),
+                            "title": (
+                                "Where do I update a Squarespace domain I registered through Google Workspace?",
+                                "Where do I update a Squarespace domain I registered through Google Workspace?",
+                            ),
+                            "desc": (
+                                "哪些事在 Google 做、哪些在 Squarespace 做，以及取消 Workspace 不会取消域名。",
+                                "What Google handles, what Squarespace handles, and why cancelling Workspace keeps "
+                                "the domain.",
+                            ),
+                        },
+                        {
+                            "href": "https://blog.zrf.me/p/Google-Workspace-Domains/",
+                            "kicker": ("社区参考", "Community post"),
+                            "title": ("blog.zrf.me 的注册与续费记录", "A sign-up and renewal write-up on blog.zrf.me"),
+                            "desc": (
+                                "第二年续费账单仍为 75.00 TRY 的个人记录，仅作价格参考。",
+                                "One person's record of a second-year renewal still at 75.00 TRY; price reference only.",
+                            ),
+                        },
+                    ],
+                },
+            ],
+        },
+        {
+            "key": "related",
+            "short": ("站内相关", "Related"),
+            "h2": ("站内相关：免费域名与 DNS", "Related: free domains and DNS"),
+            "lead": (
+                "只想要个能用的二级域名，免费的也有。",
+                "If any working subdomain will do, there are free ones.",
+            ),
+            "blocks": [
+                {
+                    "t": "links",
+                    "items": [
+                        {
+                            "kind": "cat",
+                            "slug": "cloud",
+                            "kicker": ("专题页", "Category"),
+                            "title": ("云服务器 · 域名 · DNS", "Cloud servers, domains and DNS"),
+                            "desc": (
+                                "免费域名、DNS、永久免费套餐与 VPS 折扣，按综合打分排序。",
+                                "Free domains, DNS, always-free tiers and VPS deals, ranked by our score.",
+                            ),
+                        },
+                    ],
+                },
+            ],
+        },
+    ],
+    "cta": {
+        "main": ("看全部云与域名优惠", "All cloud and domain deals"),
+        "deal": ("相关详情", "Related details"),
         "home": ("回首页", "Home"),
     },
 }

@@ -66,6 +66,7 @@ GUIDE_SLUGS = (
     "free-ai-api-credits",
     "topcashback-lyca-mobile-us",
     "topcashback-lebara-uk-esim",
+    "google-workspace-turkey-domain",
 )
 
 # 合规页（AdSense 审核要求）：中文 /about/，英文 /en/about/；slug 见 i18n.LEGAL_PAGES
