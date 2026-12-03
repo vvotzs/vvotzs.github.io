@@ -306,6 +306,7 @@ U: dict[str, tuple[str, str]] = {
     "gd_cta_cat": ("看全部 eSIM 优惠", "All eSIM deals"),
     "gd_cta_archive": ("已结束的免费 eSIM", "Ended free eSIMs"),
     "gd_cta_home": ("回首页", "Home"),
+    "gd_table_hint": ("← 左右滑动看完整表格", "Swipe sideways for all columns →"),
     # 归档列表页（/archive/ 与 /en/archive/）：全部已结束条目按截止时间倒序
     "archive_title": ("怀旧小屋·已结束活动：历史优惠、开户奖励与免费额度查档",
                       "Nostalgia Corner · Ended offers: past bonuses, credits and freebies"),
@@ -1112,18 +1113,16 @@ GUIDE_FREE_ESIM: dict = {
     ),
     "kicker": ("常青指南 · 2026", "Evergreen guide · 2026"),
     "lead": (
-        "免费 eSIM 的额度越送越小、规则越改越勤：有人把半年 500MB 改成一次 250MB，有人直接停掉 26 个目的地。"
-        "这一页只收还在线的常青免费档——不追首发、不写「最高」噱头，每一家都写清能领到多少、要付出什么、"
-        "什么时候会变，并直接链到站内详情页与核验记录。",
-        "Free eSIM allowances keep shrinking and the rules keep moving: one brand halved its gift data, "
-        "another just switched off 26 destinations. This page keeps only evergreen free offers that are "
-        "still live. For each one it states what you get, what it really costs and what may change, with "
-        "a link to the full detail page and its verification record.",
+        "免费 eSIM 越送越少、规则越改越勤：有人把 500MB 砍到 250MB，有人直接停掉 26 个目的地。"
+        "这一页只收还在线的常青免费档，逐家写清能领多少、要付出什么、什么时候会变，并直接链到站内详情页。",
+        "Free eSIM allowances keep shrinking: one brand halved its gift data, another just switched off 26 "
+        "destinations. This page keeps only evergreen offers that are still live, with what you get, what it "
+        "really costs and what may change, each linked to its own detail page.",
     ),
     "read_note": (
-        "额度与门槛取自各品牌官方页面和本站核验记录；同一品牌的不同档位只列最值得领的一条。",
-        "Allowances and limits come from each brand's official pages and our own verification records; "
-        "where a brand has several tiers, only the most useful one is listed.",
+        "额度与门槛取自官方页面和本站核验记录；同品牌只列最值得领的一档。",
+        "Allowances and limits come from official pages and our own checks; where a brand has several tiers, "
+        "only the most useful one is listed.",
     ),
     "jump_aria": ("指南目录", "Guide sections"),
     "sections": [

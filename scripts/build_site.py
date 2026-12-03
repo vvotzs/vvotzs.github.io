@@ -4606,13 +4606,17 @@ def render_guide_page(guide: dict, deals_by_id: dict, en_map: dict, today, lang:
             f'<td>{e(_gd(row["life"], is_en))}</td></tr>'
         )
     thead = "".join(f'<th scope="col">{e(_gd(h, is_en))}</th>' for h in table["head"])
+    # 说明文字放在滚动容器外：手机上表宽 560px，说明跟着表一起被裁掉只剩半句；
+    # 表内仍留一份读屏可读的 <caption>（视觉隐藏），表格语义不丢。
     table_html = (
         f'<section class="gd-sec" id="sec-{e(str(table["key"]))}">'
         f'<h2 class="gd-h2">{e(_gd(table["h2"], is_en))}'
         f'<span class="gd-h2-n">{len(table["rows"])}</span></h2>'
         f'<p class="gd-sec-lead">{e(_gd(table["lead"], is_en))}</p>'
+        f'<p class="gd-table-note">{e(_gd(table["caption"], is_en))}</p>'
+        f'<p class="gd-table-hint">{e(ui("gd_table_hint"))}</p>'
         f'<div class="gd-table-wrap"><table class="gd-table">'
-        f'<caption>{e(_gd(table["caption"], is_en))}</caption>'
+        f'<caption class="gd-sr">{e(_gd(table["caption"], is_en))}</caption>'
         f'<thead><tr>{thead}</tr></thead><tbody>{"".join(rows_html)}</tbody></table></div></section>'
     )
     jump_items.append((f'sec-{table["key"]}', _gd(table["short"], is_en), 0))
