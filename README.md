@@ -41,7 +41,7 @@ scripts/common.py          # 共用常量与函数（北京时间、类别、状
 scripts/i18n.py            # 界面文案的中英对照表、类别 / 门槛英文标签、英文日期格式
 scripts/maintain_deals.py  # 去重、状态标记、归档、meta 与 sitemap（索引 + 分片，含 /en/ 与 hreflang）
 scripts/build_site.py      # 由 deals.json + deals_en.json 生成中英两个 index.html、全部 /d/<id>/ 与 /en/d/<id>/ 详情页、12 个分类目录页，并重建 sitemap.xml（索引）+ sitemap-N.xml（分片），精简诊断版 sitemap-plain.xml 只写 reports/
-scripts/check_schema.py    # 结构化数据体检：每段 ld+json 必须合法 JSON，Offer / HowTo 字段齐全（构建时自动跑，也可单独跑）
+scripts/check_schema.py    # 结构化数据体检：每段 ld+json 必须合法 JSON，Offer（价格 / 币种 / 日期格式、validFrom ≤ priceValidUntil）/ HowTo 字段齐全（构建时自动跑，也可单独跑）
 scripts/make_og_cover.py   # 生成中英两张分享封面（`python3 scripts/make_og_cover.py` 全出，加 `en` 只出英文）
 scripts/plan_round.py      # 采集调度器：按轮次挑到期源、轮转关键词、排重核队列、回写抓取时间（--dry-run / --json / --status / --validate）
 scripts/eligibility.py     # 参与资格 6 个字段的枚举、默认值、双语标签与 JSON-LD（eligibleRegion / ineligibleRegion）取数
@@ -52,7 +52,10 @@ docs/scoring.md             # 分类排序的打分规则（只在构建时算�
 docs/dedup-key.md           # 去重键 dedup_key 的四段格式与生成规则
 docs/eligibility-fields.md  # 参与资格 6 个字段的口径、页面渲染与 kyc_level 的对应关系
 docs/votes-api.md           # 赞 / 踩接口契约（schema 1，GAS Web App）
-docs/workflows-reference/daily-rebuild.yml  # 每日重建工作流模板（不放进 .github/workflows）
+docs/workflows-reference/daily-rebuild.yml  # 每日重建工作流模板（2026-12-03 起已复制到 .github/workflows/daily-rebuild.yml 启用，含 pip install rjsmin）
+.github/workflows/daily-rebuild.yml         # 每日 06:10（北京时间）跑 maintain_deals + build_site 并提交（推送需要带 workflow 权限的凭据）
+data/redirects.json            # 改名 / 删除条目的旧 id → 去处（现存条目 id 或站内路径如 "/category/cloud/"）；构建时给旧地址写 noindex + canonical + meta refresh 跳转页，不进 sitemap
+.nojekyll                      # 关掉 GitHub Pages 的 Jekyll：/docs/*.md 等不再被渲染成可索引的 HTML 页面
 ads.txt                        # AdSense 发布商授权文件（当前只有注释，拿到 pub-… 后取消注释填 ID）
 robots.txt                     # Sitemap: https://bricksub.com/sitemap.xml（索引）
 sitemap.xml                    # sitemap index，只列 sitemap-1.xml …（不进页面、由脚本生成）
@@ -65,8 +68,8 @@ reports/score_explain.csv # 构建时写的内部回测表（不进 sitemap、�
 
 **首页瘦身（2026-11-21）**：首页的分类 module 只内联「四个聚合分区用到的卡 + 每类按 S 前
 24 条」（`HOME_CAT_CARDS`，桌面 8 条/页正好 3 满页），其余全部由 `/category/<slug>/` 承接；每个
-模块底部有一颗「查看全部 N 条 · 分类名 →」。搜索仍覆盖全库：索引拆成 `t/h/k/c/p`
-五张表，搜索或筛时把首页没内联的在效条目补成一行轻量结果行（点进 `/d/<id>/`），
+模块底部有一颗「查看全部 N 条 · 分类名 →」。搜索仍覆盖全库：索引拆成 `t/h/c/p`
+四张表（旧版的 `k` 表只在 `app.js` 的兼容代码里保留），搜索或筛时把首页没内联的在效条目补成一行轻量结果行（点进 `/d/<id>/`），
 平时不为全库铺 DOM。验收口径：gzip ≤ 250KB、DOM ≤ 1.3 万、CLS = 0。
 
 **首页 DOM 再瘦身（2026-12-01）**：卡片数量随收录一直涨（178 张时 18,279 个节点、超过 1.3 万上限），
@@ -255,10 +258,34 @@ CLS **0**、零横向溢出、展开 / 复制 / 赞踩 / 浮层全部正常；�
   选择存在 `localStorage["dh_consent_v1"]`（`necessary / analytics / ads / ts`），并暴露 `window.__dhConsent`
   （`get / has / allows / set / open`）与 `dh:consent-changed` 事件。以后接 GA4 / AdSense 时按
   `__dhConsent.allows("analytics")` / `allows("ads")` 加载即可。
-- 目前全站零追踪脚本、零广告脚本，`scripts/build_site.py` 的 `CONSENT_REQUIRED = "0"`：首访不弹面板；
-  真接了统计 / 广告后改成 `"1"`，未做过选择的 EU/EEA/UK/CH 访客（按浏览器时区粗略判断）首访才会自动弹出。
+- 2026-12-03 起站内接入 GA4（衡量 ID `G-6VNXQT4Z4Y`，写在 `assets/js/consent.js`），零广告脚本；
+  `scripts/build_site.py` 的 `CONSENT_REQUIRED = "1"`：未做过选择的 EU/EEA/UK/CH 访客（按浏览器时区粗略判断，
+  含 Europe/* 以及亚速尔、马德拉、加那利、休达、塞浦路斯、法国海外省与法属圣马丁）首访自动弹出面板、
+  不加载 GA4，等明确同意；其余地区未做选择时默认加载 GA4，随时可在「Cookie 设置」里关掉。
 - 隐私政策（`/privacy/`、`/en/privacy/`）覆盖 GDPR 与 CCPA/CPRA 条款；事实口径跟实现一致，
   改实现时同步改 `scripts/i18n.py` 的 `LEGAL_PAGES` 与 `LEGAL_UPDATED`。
+
+## SEO 口径补充（2026-12-03 审计修复）
+
+- **lastmod / dateModified**：不再每次构建写「今天」。首页取全站条目最近一次核验 / 收录日；分类页取该分类最新核验日；
+  指南页取 `max(published, verified)`（与页面 Article 的 dateModified 同一口径，`common.guide_dates()`），
+  指南汇总页取各篇里最晚的一天；合规页取 `LEGAL_UPDATED`。
+- **hreflang**：指南页与指南汇总页也统一用 `zh-CN`（原先是 `zh-Hans`），与 `<html lang>` 和全站一致。
+- **详情页 `<title>`**：`og:title` / `twitter:title` 与 `<title>` 用同一个短标题（英文 ≤ 60 字符、中文按显示宽度 ≤ 34，
+  只在标点 / 短语边界收口、括号成对、不加省略号；收短后撞名的退回完整标题），H1 仍是完整标题。
+- **meta description**：分类 / 指南 / 汇总 / 归档页超过 156 字时按整句收短（`fit_description()`）；
+  构建会扫全部页面类型（`check_page_descriptions()`），超长直接失败，短于 120 字只提示。
+- **截止日**：截止年份与今年不同时页面上带年份（「2028年7月6日 截止」/「Ends Jul 6, 2028」）。
+- **已结束条目的 value_num**：`maintain_deals.py` 不再改写成 0；排序 / 排名 / 金色价值样式按 `status` 处理
+  （`common.value_num_live()`），条目延期恢复进行中时价值自动回来。
+- **404**：只保留 noindex（去掉 canonical 与 hreflang）；`/en/…` 路径由页内一段小脚本把同一批元素换成英文。
+- **IndexNow**：`indexnow_submit.py` 默认只推 sitemap 里 lastmod 有变化的 URL（基线：`--since <git 版本>` →
+  `reports/indexnow-last.json` → git HEAD），`--all` 推全站；www / http 一律改写成 `https://bricksub.com/`。
+- **中英一致性**：`validate()` 会对标题 / 价值 / 亮点里的金额、百分比、流量与优惠码做启发式比对，只警告不阻断
+  （`python3 scripts/build_site.py --facts` 打印全部）。
+- **截止时间口径**：截止日统一按北京时间 23:59 计（`compute_status` 与 `priceValidUntil` 的 `+08:00`），
+  美区 / 英区等按当地时间截止的活动会比当地早约 8–13 小时被标为已结束。
+- Cloudflare 开着代理与 Email Obfuscation 时会改写页面里的邮箱（`/cdn-cgi/l/email-protection`），这是 Cloudflare 面板设置，不在仓库里。
 
 ## 日常维护
 
@@ -295,8 +322,13 @@ python3 scripts/build_site.py       # 再生成中英两个页面（会顺便把
   `sitemap.xml` 索引下的分片也写入 12 个 URL（`<lastmod>` 取该分类最新核验日）。
 - **已归档详情页的「替代优惠」**：仅 `status == "expired"` 时渲染（`alternative_deals()`），放在标题 / 状态提示之后、
   参与步骤之前，最多 3 条同分类活跃优惠 + 一个直达分类目录页的按钮，避免过期页把人直接送走。
+- **Product / Offer JSON-LD（2026-12-03 起）**：免费 / 试用 / 邀请类条目输出 `Product` + `Offer`（`price: 0`，
+  邀请门槛写在 `priceSpecification`）；付费条目（需要充值 / 需要交易量）只有数据里显式写了 `price` + `price_currency`
+  （ISO 4217）才输出真实价格，否则整段 `Product` / `Offer` 不输出（`value` 是到手价值，不当售价用）。
+  `areaServed` 只写 `regions` 开头的简明区服标签；`validFrom` 取 start / 收录日 / 截止日里最早的一天，不会晚于 `priceValidUntil`。
 - **HowTo JSON-LD**：有参与步骤（`steps` 非空）的详情页在 `Offer` 之外多输出一份 `HowTo`（`name` / `description` /
   `step[]` 为 `HowToStep`，每步带 `text`），整段 JSON 统一把 `</` 转义成 `<\/`，不会提前结束 `<script>`。
 - **构建时体检**：`scripts/check_schema.py` 扫全部产物（首页、详情页、分类页、归档列表页），每段 `ld+json` 必须是合法 JSON，
-  详情页必须有 `Offer` + `BreadcrumbList`、有步骤的还必须有字段完整的 `HowTo`，不通过就让构建失败（`check_jsonld()`）。
+  详情页必须有 `WebPage` + `BreadcrumbList`（免费类再加 `Product` + `Offer`，付费条目不许写 `price: 0`）、
+  有步骤的还必须有字段完整的 `HowTo`，不通过就让构建失败（`check_jsonld()`）。
   单独体检：`python3 scripts/check_schema.py`（加 `--list` 顺便列出各页结构化数据类型）。

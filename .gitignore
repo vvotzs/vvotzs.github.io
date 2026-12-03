@@ -24,3 +24,6 @@ reports/
 # 信源调度表：2026-12-02 起只留在私有库 deals-kb（本机工作副本供 plan_round.py 用）
 # 不要提交、不要 git add -f；线上 /data/sources.json 必须保持 404
 data/sources.json
+
+# 本地笔记（esim 号池等），只留本地，不进公开仓库
+.notes/
