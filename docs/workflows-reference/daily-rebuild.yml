@@ -36,8 +36,9 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Install Pillow (favicon / OG 图处理)
-        run: pip install --disable-pip-version-check pillow
+      - name: Install Pillow (favicon / OG 图处理) + rjsmin (JS 压缩)
+        # 没有 rjsmin 时 build_site.py 会静默退回不压缩的 JS，这里必须装上
+        run: pip install --disable-pip-version-check pillow rjsmin
 
       - name: Maintain data (dedupe / status / archive / sitemap)
         run: python3 scripts/maintain_deals.py

@@ -1,0 +1,58 @@
+# 每日重建工作流（2026-12-03 从 docs/workflows-reference/daily-rebuild.yml 复制启用）
+#
+# 用途：每天按北京时间把数据重新过一遍状态（进行中 / 即将截止 / 已归档），
+#       重新生成 index.html、sitemap.xml，并把新收录域名的图标下载到 assets/fav/。
+#       内容采集本身由 Pickle 的定时任务完成，这里只做「日期滚动 + 页面重建」。
+#
+# 推送注意：改动 .github/workflows/ 需要带 workflow 权限的凭据（PAT 需勾 workflow scope，
+#           GitHub App 需 workflows: write），否则 push 会被拒；也可以在 GitHub 网页上直接提交。
+# 模板副本保留在 docs/workflows-reference/daily-rebuild.yml，两份改动请保持一致。
+
+name: daily-rebuild
+
+on:
+  schedule:
+    # GitHub Actions 的 cron 用 UTC；22:10 UTC = 次日 06:10 北京时间
+    - cron: "10 22 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-rebuild
+  cancel-in-progress: false
+
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Pillow (favicon / OG 图处理) + rjsmin (JS 压缩)
+        # 没有 rjsmin 时 build_site.py 会静默退回不压缩的 JS，这里必须装上
+        run: pip install --disable-pip-version-check pillow rjsmin
+
+      - name: Maintain data (dedupe / status / archive / sitemap)
+        run: python3 scripts/maintain_deals.py
+
+      - name: Build site
+        run: python3 scripts/build_site.py
+
+      - name: Commit changes
+        run: |
+          if [ -z "$(git status --porcelain)" ]; then
+            echo "没有变化，跳过提交"
+            exit 0
+          fi
+          git config user.name "deal-bot"
+          git config user.email "deal-bot@users.noreply.github.com"
+          git add -A
+          git commit -m "chore: 每日重建（状态刷新 / 图标缓存 / index.html）"
+          git push

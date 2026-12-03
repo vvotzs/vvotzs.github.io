@@ -534,8 +534,13 @@ def build_query(src: dict, terms: list[str]) -> str:
 
 
 def topup_variant(now: datetime) -> str:
-    """充值词集按「一年第几天 mod 2」轮换 T0 / T1，不占 r mod 6。"""
-    return "T0" if now.astimezone(TZ).timetuple().tm_yday % 2 == 0 else "T1"
+    """充值词集按「天数奇偶」轮换 T0 / T1，不占 r mod 6。
+
+    以前用一年里的第几天（tm_yday）取奇偶：12-31 是第 365 天、次年 01-01 是第 1 天，
+    两天都是奇数，跨年会连着两天都选 T1。改用连续的天序号（date.toordinal()），
+    天天交替、跨年不断档。
+    """
+    return "T0" if now.astimezone(TZ).date().toordinal() % 2 == 0 else "T1"
 
 
 def plan_keywords(doc: dict, src: dict, r: int, ordinal: int, now: datetime) -> dict:
@@ -1206,32 +1211,35 @@ def main(argv=None) -> int:
         ids = [x.strip() for x in args.activate.split(",") if x.strip()]
         cmd_activate(doc, ids, now, write=args.write)
         changed = changed or args.write
+    # 回写类参数各管各的名单，某一项报错（名单里有不存在的 id）也不提前 return：
+    # 以前一报错就直接返回，前面已生效的 --pause --write 与本项里找得到的那些 id 都不会落盘。
+    # 现在照常跑完其余几项、照常保存，最后再把第一个非 0 的返回码交出去。
+    mark_rc = 0
     if args.mark_done:
         # 两个参数各管各的名单：以前写成 (mark_done or mark_hit)，同时传入时
         # 会把 --mark-hit 那批 id 整个丢掉，又把 last_hit_at 错打给 --mark-done 的名单。
         ids = [x.strip() for x in args.mark_done.split(",") if x.strip()]
         rc = cmd_mark(doc, ids, now, False)
-        changed = changed or rc == 0
-        if rc != 0:
-            return rc
+        changed = True
+        mark_rc = mark_rc or rc
     if args.mark_hit:
         ids = [x.strip() for x in args.mark_hit.split(",") if x.strip()]
         rc = cmd_mark(doc, ids, now, True)
-        changed = changed or rc == 0
-        if rc != 0:
-            return rc
+        changed = True
+        mark_rc = mark_rc or rc
     if args.mark_zero:
         ids = [x.strip() for x in args.mark_zero.split(",") if x.strip()]
         rc = cmd_mark_zero(doc, ids, now)
-        changed = changed or rc == 0
-        if rc != 0:
-            return rc
+        changed = True
+        mark_rc = mark_rc or rc
     if args.apply_downgrades:
         target = doc if args.write else copy.deepcopy(doc)
         cmd_downgrades(target, now, write=args.write)
         changed = changed or args.write
     if changed:
         save_json(path, doc)
+    if mark_rc:
+        return mark_rc
 
     if args.mark_done or args.mark_hit or args.mark_zero or args.apply_downgrades or args.pause or args.activate:
         return 0
