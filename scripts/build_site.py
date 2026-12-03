@@ -88,6 +88,7 @@ from i18n import (  # noqa: E402
     CATEGORY_PAGE,
     CAT_FAQ,
     CAT_SECTIONS,
+    GUIDE_FREE_AI_API,
     GUIDE_FREE_ESIM,
     ascii_punct,
     CAT_EN,
@@ -4050,12 +4051,20 @@ def order_category_deals(deals: list[dict], slug: str, today=None) -> list[dict]
     return diversity_guard([d for _, d in scored])
 
 
-# 分类页「更多...」顶部的常青指南入口（2026-12-03 Zov 拍板，先 eSIM 后银行）
+# 分类页「更多...」顶部的常青指南入口（2026-12-03 Zov 拍板：eSIM → 银行 → AI）
 # 哪个分类挂哪份指南只在这里映一次；文案与图标放在指南自己的 card 字段里（i18n.py），
-# 不再在渲染函数里写死，第二份指南就不用复制一遍这段 HTML。整条是一张暖橙卡，
+# 不在渲染函数里写死，第三份指南就不用复制一遍这段 HTML。整条是一张暖橙卡，
 # 不进入 cat-list，不影响卡片排序与计数。
-CAT_GUIDE_SLUG = {"esim": "free-esim-trials", "bank": "change-wise-wisetag"}
-GUIDES = {"free-esim-trials": GUIDE_FREE_ESIM, "change-wise-wisetag": GUIDE_WISE_WISETAG}
+CAT_GUIDE_SLUG = {
+    "esim": "free-esim-trials",
+    "bank": "change-wise-wisetag",
+    "ai": "free-ai-api-credits",
+}
+GUIDES = {
+    "free-esim-trials": GUIDE_FREE_ESIM,
+    "change-wise-wisetag": GUIDE_WISE_WISETAG,
+    "free-ai-api-credits": GUIDE_FREE_AI_API,
+}
 
 
 def cat_guide_card(lang: str, slug: str) -> str:
@@ -4477,7 +4486,7 @@ def write_category_pages(deals: list[dict], en_map: dict, today) -> int:
 # 这样巡检修完某条额度或停服规则，指南页不需要再改一遍代码。
 # 版式与分类页共用同一个 .dp 外壳、面包屑、页脚与胶囊跳转条；正文用 .gd-* 命名空间，
 # 按 build_assets() 的拆分规则落进 detail.min.css（首页不加载这份样式）。
-GUIDE_ICONS = ("archive", "chevron", "info", "warn", "esim", "bank", "send")
+GUIDE_ICONS = ("archive", "chevron", "info", "warn", "esim", "bank", "send", "ai")
 
 
 def _gd(pair: tuple[str, str], is_en: bool) -> str:
@@ -4515,10 +4524,17 @@ def guide_entry_card(deal: dict, en: dict, item: dict, lang: str) -> str:
 
 
 def render_guide_page(guide: dict, deals_by_id: dict, en_map: dict, today, lang: str) -> str:
-    """一份指南（单语）：面包屑 + 标题导语 + 吸顶胶囊 + 对比表 + 四个小节 + 三条提醒。"""
+    """一份榜单式指南（单语）：面包屑 + 标题导语 + 吸顶胶囊 + 对比表 + 若干小节。
+
+    2026-12-03 第三份指南（免费 AI API 额度）落地时把写死的 eSIM 部分参数化：
+    分类、图标、面包屑末节、计数说明与底部 CTA 都可以由指南自己给（不给就沿用 eSIM 那套），
+    小节除了「卡片列表 / 近期变动」还支持 `type: prose`（段落 / 要点 / 提醒，复用文章式指南的块渲染），
+    对比表可以多一列「地区」，caveats 变成可选。这样三份指南共用同一套外壳，不复制模板。
+    """
     set_lang(lang)
     is_en = lang == "en"
     slug = str(guide["slug"])
+    cat_slug = str(guide.get("cat") or "esim")
     h1 = _gd(guide["h1"], is_en)
     seo_title = _gd(guide["seo_title"], is_en)
     desc = _gd(guide["desc"], is_en)
@@ -4534,8 +4550,13 @@ def render_guide_page(guide: dict, deals_by_id: dict, en_map: dict, today, lang:
     og_locale = "en_US" if is_en else "zh_CN"
     og_locale_alt = "zh_CN" if is_en else "en_US"
     cat_label = (
-        CAT_EN.get("esim", (CAT_META["esim"]["label"], ""))[0] if is_en else CAT_META["esim"]["label"]
+        CAT_EN.get(cat_slug, (CAT_META[cat_slug]["label"], ""))[0]
+        if is_en
+        else CAT_META[cat_slug]["label"]
     )
+    kicker_icon = str(guide.get("icon") or CAT_ICON.get(cat_slug, "esim"))
+    crumb = _gd(guide["crumb"], is_en) if guide.get("crumb") else ui("gd_crumb")
+    cta = guide.get("cta") or {}
 
     def need(deal_id: str) -> tuple[dict, dict]:
         deal = deals_by_id.get(deal_id)
@@ -4545,9 +4566,11 @@ def render_guide_page(guide: dict, deals_by_id: dict, en_map: dict, today, lang:
 
     # 页面上的条数、品牌数与核验日期都从数据算，不写死在文案里
     card_ids = [
-        it["id"] for sec in guide["sections"] if sec["key"] != "changes" for it in sec["items"]
+        it["id"] for sec in guide["sections"] if sec["key"] != "changes" for it in sec.get("items", [])
     ]
-    change_ids = [c["id"] for sec in guide["sections"] if sec["key"] == "changes" for c in sec["changes"]]
+    change_ids = [
+        c["id"] for sec in guide["sections"] if sec["key"] == "changes" for c in sec.get("changes", [])
+    ]
     feat_ids = list(dict.fromkeys(card_ids + change_ids))
     for deal_id in feat_ids:
         need(deal_id)
@@ -4555,6 +4578,12 @@ def render_guide_page(guide: dict, deals_by_id: dict, en_map: dict, today, lang:
     dates = [str(need(i)[0].get("last_verified") or "")[:10] for i in feat_ids]
     dates = [d for d in dates if parse_date(d)]
     verified = max(dates) if dates else today.isoformat()
+    # 页头计数一句话：指南自己给了文案就用它（占位符 {n} / {b} 照旧），否则沿用 eSIM 那句
+    count_note = (
+        _gd(guide["count_note"], is_en).format(n=len(card_ids), b=len(brands))
+        if guide.get("count_note")
+        else ui("gd_count", n=len(card_ids), b=len(brands))
+    )
 
     # 对比表（2026-12-03 Zov 拍板：从正文末尾提到四个分类小节之前，紧接导语与吸顶条，
     # 首屏就能看到 16 家的完整对照，搜索引擎与 AI 抓摘要时也不必先翻完长文）
@@ -4563,15 +4592,20 @@ def render_guide_page(guide: dict, deals_by_id: dict, en_map: dict, today, lang:
     rows_html = []
     for row in table["rows"]:
         deal, en = need(row["id"])
-        cn = deal.get("cn_usable")
-        if deal.get("id") == "firsty-free-esim-global":
-            cn_html = f'<td class="gd-no">{e(ui("gd_cn_ended"))}</td>'
-        elif cn is True:
-            cn_html = f'<td class="gd-yes">{e(ui("gd_cn"))}</td>'
-        elif cn is False:
-            cn_html = f'<td class="gd-no">{e(ui("gd_cn_no"))}</td>'
+        if table.get("region"):
+            # 非 eSIM 榜单：这一列写「地区」（全球 / 中国区），不搬「大陆可用」的绿章
+            region = _gd(row["region"], is_en) if row.get("region") else "—"
+            cn_html = f'<td class="gd-reg">{e(region)}</td>'
         else:
-            cn_html = '<td class="gd-dim">—</td>'
+            cn = deal.get("cn_usable")
+            if deal.get("id") == "firsty-free-esim-global":
+                cn_html = f'<td class="gd-no">{e(ui("gd_cn_ended"))}</td>'
+            elif cn is True:
+                cn_html = f'<td class="gd-yes">{e(ui("gd_cn"))}</td>'
+            elif cn is False:
+                cn_html = f'<td class="gd-no">{e(ui("gd_cn_no"))}</td>'
+            else:
+                cn_html = '<td class="gd-dim">—</td>'
         rows_html.append(
             f'<tr><td class="gd-tb-brand">'
             f'<a href="/{e(deal_path(deal["id"], lang))}">'
@@ -4601,8 +4635,13 @@ def render_guide_page(guide: dict, deals_by_id: dict, en_map: dict, today, lang:
         key = str(sec["key"])
         sid = f"sec-{key}"
         head = _gd(sec["h2"], is_en)
-        sec_lead = _gd(sec["lead"], is_en)
-        if key == "changes":
+        sec_lead = _gd(sec["lead"], is_en) if sec.get("lead") else ""
+        lead_html = f'<p class="gd-sec-lead">{e(sec_lead)}</p>' if sec_lead else ""
+        if sec.get("type") == "prose":
+            # 段落 / 要点 / 提醒 / 结论表：直接复文章式指南的块渲染（同一套 .gd-* 样式）
+            body = "".join(_gd_block_html(b, is_en, lang, need) for b in sec["blocks"])
+            n = 0
+        elif key == "changes":
             lis = []
             for ch in sec["changes"]:
                 deal, en = need(ch["id"])
@@ -4621,26 +4660,29 @@ def render_guide_page(guide: dict, deals_by_id: dict, en_map: dict, today, lang:
             ]
             body = f'<ul class="gd-list">{"".join(lis)}</ul>'
             n = len(sec["items"])
+        n_html = f'<span class="gd-h2-n">{n}</span>' if n else ""
         sections_html.append(
             f'<section class="gd-sec" id="{sid}">'
-            f'<h2 class="gd-h2">{e(head)}<span class="gd-h2-n">{n}</span></h2>'
-            f'<p class="gd-sec-lead">{e(sec_lead)}</p>{body}</section>'
+            f'<h2 class="gd-h2">{e(head)}{n_html}</h2>'
+            f'{lead_html}{body}</section>'
         )
         jump_items.append((sid, _gd(sec["short"], is_en), n))
 
-    # 三条提醒
-    cav = guide["caveats"]
-    caveats_html = "".join(
-        f'<div class="gd-caveat"><h3>{icon(str(c["icon"]), "gd-caveat-i")}'
-        f'{e(_gd(c["t"], is_en))}</h3><p>{e(_gd(c["b"], is_en))}</p></div>'
-        for c in cav["items"]
-    )
-    caveats_block = (
-        f'<section class="gd-sec" id="sec-{e(str(cav["key"]))}">'
-        f'<h2 class="gd-h2">{e(_gd(cav["h2"], is_en))}</h2>'
-        f'<div class="gd-caveats">{caveats_html}</div></section>'
-    )
-    jump_items.append((f'sec-{cav["key"]}', _gd(cav["short"], is_en), 0))
+    # 三条提醒（可选：指南没写 caveats 就整节不输出，胶囊条也不多一枚）
+    caveats_block = ""
+    cav = guide.get("caveats")
+    if cav:
+        caveats_html = "".join(
+            f'<div class="gd-caveat"><h3>{icon(str(c["icon"]), "gd-caveat-i")}'
+            f'{e(_gd(c["t"], is_en))}</h3><p>{e(_gd(c["b"], is_en))}</p></div>'
+            for c in cav["items"]
+        )
+        caveats_block = (
+            f'<section class="gd-sec" id="sec-{e(str(cav["key"]))}">'
+            f'<h2 class="gd-h2">{e(_gd(cav["h2"], is_en))}</h2>'
+            f'<div class="gd-caveats">{caveats_html}</div></section>'
+        )
+        jump_items.append((f'sec-{cav["key"]}', _gd(cav["short"], is_en), 0))
 
     jump_lis = ""
     for idx, (sid, label, n) in enumerate(jump_items):
@@ -4685,7 +4727,7 @@ def render_guide_page(guide: dict, deals_by_id: dict, en_map: dict, today, lang:
                 "headline": h1,
                 "description": desc,
                 "inLanguage": "en" if is_en else "zh-CN",
-                "datePublished": "2026-12-03",
+                "datePublished": str(guide.get("published") or "2026-12-03"),
                 "dateModified": verified,
                 "author": {"@type": "Organization", "name": site_name, "url": SITE_URL},
                 "publisher": {
@@ -4715,7 +4757,7 @@ def render_guide_page(guide: dict, deals_by_id: dict, en_map: dict, today, lang:
                 "@id": canon + "#breadcrumb",
                 "itemListElement": [
                     {"@type": "ListItem", "position": 1, "name": ui("dp_crumb_home"), "item": home},
-                    {"@type": "ListItem", "position": 2, "name": cat_label, "item": cat_url("esim", lang)},
+                    {"@type": "ListItem", "position": 2, "name": cat_label, "item": cat_url(cat_slug, lang)},
                     {"@type": "ListItem", "position": 3, "name": h1, "item": canon},
                 ],
             },
@@ -4755,7 +4797,7 @@ def render_guide_page(guide: dict, deals_by_id: dict, en_map: dict, today, lang:
 <meta property="og:image:height" content="630">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:alt" content="{e(h1)}">
-<meta property="article:published_time" content="2026-12-03">
+<meta property="article:published_time" content="{str(guide.get('published') or '2026-12-03')}">
 <meta property="article:modified_time" content="{verified}">
 <meta property="article:section" content="{e(cat_label)}">
 <meta name="twitter:card" content="summary_large_image">
@@ -4803,17 +4845,17 @@ def render_guide_page(guide: dict, deals_by_id: dict, en_map: dict, today, lang:
     <nav class="dp-crumbs" {al(*U['dp_crumb_aria'])}>
       <a href="{home}">{ui('dp_crumb_home')}</a>
       <span class="dp-sep" aria-hidden="true">/</span>
-      <a href="/{e(cat_path('esim', lang))}">{e(cat_label)}</a>
+      <a href="/{e(cat_path(cat_slug, lang))}">{e(cat_label)}</a>
       <span class="dp-sep" aria-hidden="true">/</span>
-      <span class="dp-cur">{ui('gd_crumb')}</span>
+      <span class="dp-cur">{e(crumb)}</span>
     </nav>
 
     <header class="gd-head">
-      <span class="gd-kicker">{icon('esim', 'gd-kicker-i')}{e(_gd(guide['kicker'], is_en))}</span>
+      <span class="gd-kicker">{icon(kicker_icon, 'gd-kicker-i')}{e(_gd(guide['kicker'], is_en))}</span>
       <h1 class="gd-h1">{e(h1)}</h1>
       <p class="gd-meta"><b>{ui('gd_updated', d=verified)}</b>
         <span class="gd-dot" aria-hidden="true">·</span>
-        <span>{ui('gd_count', n=len(card_ids), b=len(brands))}</span></p>
+        <span>{e(count_note)}</span></p>
       <p class="gd-lead">{e(lead)}</p>
       <p class="gd-read">{e(_gd(guide['read_note'], is_en))}</p>
     </header>
@@ -4824,9 +4866,9 @@ def render_guide_page(guide: dict, deals_by_id: dict, en_map: dict, today, lang:
     {caveats_block}
 
     <nav class="gd-cta" aria-label="{e(ui('cat_aria'))}">
-      <a class="gd-cta-main" href="/{e(cat_path('esim', lang))}">{e(ui('gd_cta_cat'))}{icon('chevron', 'gd-cta-i')}</a>
-      <a href="/{e(archive_path(lang))}">{icon('archive', 'gd-cta-i')}{e(ui('gd_cta_archive'))}</a>
-      <a href="{home}">{e(ui('gd_cta_home'))}</a>
+      <a class="gd-cta-main" href="/{e(cat_path(cat_slug, lang))}">{e(_gd(cta['cat'], is_en) if cta.get('cat') else ui('gd_cta_cat'))}{icon('chevron', 'gd-cta-i')}</a>
+      <a href="/{e(archive_path(lang))}">{icon('archive', 'gd-cta-i')}{e(_gd(cta['archive'], is_en) if cta.get('archive') else ui('gd_cta_archive'))}</a>
+      <a href="{home}">{e(_gd(cta['home'], is_en) if cta.get('home') else ui('gd_cta_home'))}</a>
     </nav>
   </div>
 </main>

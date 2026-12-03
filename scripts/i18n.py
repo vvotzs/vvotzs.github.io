@@ -2116,6 +2116,475 @@ GUIDE_WISE_WISETAG: dict = {
     },
 }
 
+# ---------------------------------------------------------------- 常青指南页：2026 免费 AI API 额度（2026-12-03）
+# 第三份指南，与免费 eSIM 盘点同一套榜单式版式（表格 + 分组卡片），但：
+#   · cat=ai，面包屑 / 底部 CTA / 图标都指向 AI 专题，不再写死 eSIM；
+#   · 对比表多一列「地区」（全球 / 中国区），不搬 eSIM 的「大陆可用」绿章；
+#   · 多了两个 prose 小节：$0 组合用法（段落 + 要点 + 提醒）与 3 条 FAQ（结论表，不出 FAQPage）；
+#   · 没有 caveats 节（三条提醒改写成 FAQ，避免和卡片里的「提醒」重复）。
+# 九条全部取自 data/deals.json 与 data/deals_en.json 的在效条目，逐条直链 /d/<id>/；
+# 改动任何一家的额度或有效期时，这里的 value / gate / note 要一起回核。
+# OpenRouter 的 20 次/分钟、50 次/天（UTC 0 点重置，买过 $10 额度后升到 1,000 次/天）
+# 取自官方 limits 文档，数据里只写了「有速率限制」，故正文用官方数字。
+GUIDE_FREE_AI_API: dict = {
+    "slug": "free-ai-api-credits",
+    "cat": "ai",
+    "icon": "ai",
+    "published": "2026-12-03",
+    "h1": (
+        "2026 免费 AI API 额度盘点：9 家模型与搜索 API 的真实门槛与代价",
+        "Free AI API Credits in 2026: Nine Model and Search APIs, Real Limits",
+    ),
+    "seo_title": (
+        "2026 免费 AI API 额度盘点：9 家免卡与实名大模型 API 门槛 · 羊毛情报局",
+        "Free AI API Credits (Dec 2026): 9 No-Card & Card Picks",
+    ),
+    "desc": (
+        "免费 AI API 额度越送越少。本页只收 2026-12-03 仍在线的 9 个常青额度，按免绑卡 5 家与"
+        "需卡或中国区实名 4 家拆开，逐家写清能领多少、要不要绑卡、多久过期，附首屏对比表、"
+        "$0 搭 AI Agent 的组合用法与三条 FAQ；最后核验 2026-12-03。",
+        "Nine free AI API credits still live in December 2026, split into no-card and card-or-ID "
+        "tiers, with real limits, expiry dates and a $0 agent stack.",
+    ),
+    "kicker": ("常青指南 · 2026", "EVERGREEN GUIDE · 2026"),
+    "lead": (
+        "AI 平台送额度的活动一波接一波，但多数是「一次性、要绑卡、几周就过期」。这一页只收 "
+        "2026-12-03 仍在线的 9 个常青 API 额度，把你真正要付的代价写清楚，并直接链到站内详情页。",
+        "AI platforms keep handing out credits, but most are one-off, card-gated or gone within weeks. "
+        "This page keeps only the nine evergreen API allowances still live on 3 December 2026, with "
+        "the strings attached spelled out and a link to each detail page.",
+    ),
+    "read_note": (
+        "额度与门槛取自官方页面和本站核验记录；同品牌只列最值得领的一档。",
+        "Allowances and limits come from official pages and our own checks; where a brand has several "
+        "tiers, only the most useful one is listed.",
+    ),
+    "crumb": ("2026 免费 AI API 额度", "Free AI API credits 2026"),
+    "count_note": (
+        "{n} 条在效 API 额度 · {b} 个平台，逐家可点进详情页",
+        "{n} live API allowances from {b} platforms, each with its own page",
+    ),
+    # 分类页「更多...」顶部的入口卡文案（2026-12-03）：与指南同一口径，卡片不另写一份。
+    "card": {
+        "icon": "ai",
+        "kicker": ("2026 免费 AI API 额度", "2026 FREE AI API CREDITS"),
+        "title": ("9 家模型与搜索 API：免卡 5 家、需卡或实名 4 家", "9 APIs, with or without a card"),
+        "desc": (
+            "逐家写清额度、绑卡与有效期，附 $0 搭 Agent 组合用法 →",
+            "Allowances, card checks and expiry, plus a $0 agent stack →",
+        ),
+    },
+    "jump_aria": ("指南目录", "Guide sections"),
+    "table": {
+        "key": "pick",
+        "short": ("怎么选", "Pick"),
+        "h2": ("一眼看懂：9 个额度怎么排", "All nine at a glance"),
+        "lead": (
+            "先看要不要绑卡，再看有效期：免卡、每月重置的排前面；一次性或要实名的，"
+            "按你能不能在窗口内用完来选。",
+            "Check the strings before the dollar value: no-card and monthly-resetting first, one-off "
+            "or ID-gated offers only if you can use them inside the window.",
+        ),
+        "caption": (
+            "按门槛从易到难排；「地区」列写官方可注册范围，中国区两条要大陆手机号或微信小程序账号。",
+            "Ordered from the easiest claim to the most conditional; the Region column follows the "
+            "official sign-up scope, and the two China offers need a mainland number or a WeChat "
+            "mini-program account.",
+        ),
+        "region": True,
+        "head": [
+            ("品牌", "Brand"),
+            ("额度", "Allowance"),
+            ("门槛 / 代价", "Strings attached"),
+            ("地区", "Region"),
+            ("有效期", "Validity"),
+        ],
+        "rows": [
+            {
+                "id": "nebius-builder-program-credits",
+                "value": ("$125 组合", "$125 bundle"),
+                "gate": ("免费入会，双重邮箱验证", "Free to join, double opt-in"),
+                "region": ("全球", "Global"),
+                "life": ("90 天", "90 days"),
+            },
+            {
+                "id": "e2b-hobby-100-sandbox-credits",
+                "value": ("$100 沙盒", "$100 sandbox"),
+                "gate": ("免绑卡，10 并发", "No card, 10 concurrent"),
+                "region": ("全球", "Global"),
+                "life": ("一次性", "One-off"),
+            },
+            {
+                "id": "gladia-50-eur-credit",
+                "value": ("€50（≈312 小时）", "€50 (about 312 h)"),
+                "gate": ("免绑卡，默认开模型训练", "No card, training opt-in"),
+                "region": ("全球", "Global"),
+                "life": ("1 年", "1 year"),
+            },
+            {
+                "id": "openrouter-qwen4-max-free",
+                "value": ("$0 多模型", "$0 models"),
+                "gate": ("建 Key 即用，20 次/分", "API key, 20 req/min"),
+                "region": ("全球", "Global"),
+                "life": ("每日限额", "Daily cap"),
+            },
+            {
+                "id": "exa-api-40-credits-codes",
+                "value": ("每月 $10＋$40 码", "$10/mo + $40 codes"),
+                "gate": ("两个 $20 码可叠", "Two $20 codes stack"),
+                "region": ("全球", "Global"),
+                "life": ("每月重置", "Resets monthly"),
+            },
+            {
+                "id": "isaacus-100-api-credits",
+                "value": ("$100", "$100"),
+                "gate": ("需绑卡才发额度", "Card required"),
+                "region": ("全球", "Global"),
+                "life": ("2 个月", "2 months"),
+            },
+            {
+                "id": "firmable-dev-250-credit",
+                "value": ("$250（1,000 credits）", "$250 (1,000 credits)"),
+                "gate": ("发布周内新建开发者号", "Launch-week account"),
+                "region": ("全球", "Global"),
+                "life": ("用完为止", "Until used up"),
+            },
+            {
+                "id": "iflytek-spark-x26-1b-free-tokens",
+                "brand": ("讯飞星火", "iFlytek"),
+                "value": ("10 亿 Tokens", "1B tokens"),
+                "gate": ("大陆手机号＋实名", "Mainland phone + ID"),
+                "region": ("中国区", "China only"),
+                "life": ("31 天", "31 days"),
+            },
+            {
+                "id": "tencent-cloudbase-miniprogram-ai-pack",
+                "brand": ("腾讯云开发 CloudBase", "Tencent CloudBase"),
+                "value": ("10 亿 Token＋10 万张图", "1B tokens + 100k images"),
+                "gate": ("微信小程序号，限小程序端", "WeChat mini-program account"),
+                "region": ("中国区", "China only"),
+                "life": ("6 个月", "6 months"),
+            },
+        ],
+    },
+    "sections": [
+        {
+            "key": "nocard",
+            "short": ("免卡 5 家", "No card"),
+            "h2": ("免绑卡就能领的 5 家", "Five you can claim without a card"),
+            "lead": (
+                "这 5 家只要邮箱或 GitHub 登录，不填卡号也不会产生扣费；代价是额度一次性、"
+                "有有效期，或者每天限次数。",
+                "An email or GitHub login is all these five need, and with no card there is no surprise "
+                "charge. The cost is a one-off allowance, a hard expiry date, or a daily request cap.",
+            ),
+            "items": [
+                {
+                    "id": "nebius-builder-program-credits",
+                    "value": ("$125 组合", "$125 bundle"),
+                    "gate": (
+                        "官方页免费入会：填姓名、邮箱、公司与在建项目，完成邮箱双重验证后发额度码。",
+                        "Join free on the official page with your name, email, company and project, then "
+                        "pass email double opt-in to get the credit codes.",
+                    ),
+                    "note": (
+                        "条款只承诺 Token Factory 与 Tavily 各 $25 即时发放，AI Cloud 与 Toloka 按资格另发；"
+                        "一次性邮箱直接拒、同 IP 每 24 小时限一次，额度 90 天过期且限原型与实验用途。",
+                        "The terms only promise the $25 Token Factory and $25 Tavily codes on sign-up, with "
+                        "AI Cloud and Toloka granted by eligibility; disposable email is refused, one signup "
+                        "per IP every 24 hours, credits expire in 90 days and are for prototypes only.",
+                    ),
+                },
+                {
+                    "id": "e2b-hobby-100-sandbox-credits",
+                    "value": ("$100 一次性", "$100 one-off"),
+                    "gate": (
+                        "邮箱或 GitHub 注册 Hobby 免费档，不绑卡；单次沙盒最长 1 小时、最多 10 个并发，"
+                        "按运行秒数从额度里扣。",
+                        "Sign up for the free Hobby tier with email or GitHub, no card; a sandbox runs up to "
+                        "one hour, 10 run at once, and usage is billed per second out of the credit.",
+                    ),
+                    "note": (
+                        "它卖的是给 AI Agent 跑代码的沙盒，不能当 VPS 常驻；额度用完即停、不会自动扣费，"
+                        "Pro 档 $150/月才有 24 小时与 100 并发。早前流传的「20 并发」已过时。",
+                        "These are sandboxes for agents to run code in, not a VPS to keep services on; the "
+                        "credit just stops when spent, and the $150 Pro tier is what buys 24-hour sessions "
+                        "and 100 concurrent sandboxes. The 20-concurrency figure circulating earlier is stale.",
+                    ),
+                },
+                {
+                    "id": "gladia-50-eur-credit",
+                    "value": ("€50（≈312 小时）", "€50 (about 312 h)"),
+                    "gate": (
+                        "邮箱或 Google 注册即到账，不绑卡；按 0.16€/小时约 312 小时 Solaria-3 异步转写，"
+                        "实时档约 73 小时。",
+                        "Credit lands after an email or Google sign-up, no card; at €0.16 an hour that is "
+                        "about 312 hours of async Solaria-3 transcription, or about 73 hours real-time.",
+                    ),
+                    "note": (
+                        "一次性额度、一年内有效不续；自助版默认把音频用于模型训练，传敏感录音前先在"
+                        "个人资料里关掉。",
+                        "One-off credit, valid a year and never renewed; self-serve accounts opt audio into "
+                        "model training by default, so switch that off in your profile before uploading "
+                        "anything sensitive.",
+                    ),
+                },
+                {
+                    "id": "openrouter-qwen4-max-free",
+                    "value": ("$0 多模型", "$0 models"),
+                    "gate": (
+                        "Google 或 GitHub 登录建 API Key，模型名带 :free 即可调用；20 次/分钟、每天 50 次，"
+                        "UTC 0 点重置。",
+                        "Sign in with Google or GitHub, create an API key and call any model whose id ends in "
+                        ":free; 20 requests a minute, 50 a day, reset at 00:00 UTC.",
+                    ),
+                    "note": (
+                        "同一批还有 Ling 3.2 Flash、ERNIE-5.5 Flash 与 Flint 1.1；买过 $10 额度后每日上限"
+                        "升到 1,000 次，免费端点随时可能下架或改价。",
+                        "Ling 3.2 Flash, ERNIE-5.5 Flash and Flint 1.1 sit on the same shelf; buying $10 of "
+                        "credit raises the daily cap to 1,000, and any free endpoint can vanish or change "
+                        "price without notice.",
+                    ),
+                },
+                {
+                    "id": "exa-api-40-credits-codes",
+                    "value": ("每月 $10＋$40 码", "$10/mo + $40 codes"),
+                    "gate": (
+                        "注册后在 Billing 依次兑 EXA20FREEBUFF 与 EXA20FIRESHIP 各 $20，同账号可叠；"
+                        "Free 档本身每月 $10。",
+                        "After signing up, redeem EXA20FREEBUFF and then EXA20FIRESHIP under Billing for $20 "
+                        "each on the same account; the Free tier itself is $10 a month.",
+                    ),
+                    "note": (
+                        "两个码是社区创作码，可能随时失效或到上限；有账号被要求先验证一张非预付卡，"
+                        "虚拟卡常失败；完成 onboarding 另送 $10。",
+                        "Both codes come from the community, so they can expire or hit a cap any day; some "
+                        "accounts must verify a non-prepaid card first, which virtual cards often fail, and "
+                        "finishing onboarding adds another $10.",
+                    ),
+                },
+            ],
+        },
+        {
+            "key": "card",
+            "short": ("需卡/实名", "Card/ID"),
+            "h2": ("要绑卡或中国区实名的 4 家", "Four that need a card or a Chinese ID"),
+            "lead": (
+                "这 4 家额度更大，但要么填卡号才发放，要么要大陆手机号与实名、微信小程序账号；"
+                "先把账单页和弹窗勾选看清楚再领。",
+                "These four are bigger, but each asks for something first: a payment method before credit "
+                "is granted, a mainland phone with real-name verification, or a WeChat mini-program "
+                "account. Read the billing page and the pop-up checkboxes before you claim.",
+            ),
+            "items": [
+                {
+                    "id": "isaacus-100-api-credits",
+                    "value": ("$100", "$100"),
+                    "gate": (
+                        "注册 Isaacus Platform 并添加付款方式后立即到账，发放时不扣费；额度 2 个月内用完。",
+                        "Register on the Isaacus platform, add a payment method and $100 lands at once, "
+                        "without a charge; spend it within two months.",
+                    ),
+                    "note": (
+                        "偏英文法律语料：Kanon Embedder/Reranker、分类与抽取，按 token 计费 "
+                        "$0.35–$3.50/百万，通用任务未必划算。",
+                        "Built for English legal text: Kanon Embedder and Reranker, classification and "
+                        "extraction at $0.35 to $3.50 per million tokens, which rarely pays off on general tasks.",
+                    ),
+                },
+                {
+                    "id": "firmable-dev-250-credit",
+                    "value": ("$250（1,000 credits）", "$250 (1,000 credits)"),
+                    "gate": (
+                        "发布周内新建 Firmable 开发者账号即得，1 credit = $0.25，一个公司或人物档案扣 1 "
+                        "credit；之后注册只有 $100。",
+                        "Create a Firmable developer account during launch week for $250, where 1 credit is "
+                        "$0.25 and one company or person profile costs 1 credit; later accounts get $100.",
+                    ),
+                    "note": (
+                        "官方没写发布周截止日，随时可能结束；每月另补 40 credits 当月清零，与 App 席位额度"
+                        "不互通。",
+                        "The official page gives no launch-week end date, so it can close any day; a monthly "
+                        "40 credits lapses at month end and does not mix with app-seat credit.",
+                    ),
+                },
+                {
+                    "id": "iflytek-spark-x26-1b-free-tokens",
+                    "brand": ("讯飞星火", "iFlytek"),
+                    "value": ("10 亿 Tokens", "1B tokens"),
+                    "gate": (
+                        "大陆手机号注册讯飞星辰 MaaS 并实名，在模型广场 Spark-X2.6 详情页领取；31 天有效、"
+                        "每号一次。",
+                        "Register on iFlytek Spark MaaS with a mainland number, complete real-name "
+                        "verification and claim on the Spark-X2.6 page; valid 31 days, once per account.",
+                    ),
+                    "note": (
+                        "领取弹窗默认勾选「用完转按量计费」，不取消会扣费；额度只覆盖 Spark-X2.6"
+                        "（293B MoE、1M 上下文），用完转 ¥0.9/百万输入。",
+                        "The claim dialog ticks automatic pay-as-you-go by default, so untick it or you will be "
+                        "billed once the credit runs out; it only covers Spark-X2.6, a 293B MoE with 1M "
+                        "context, then CNY 0.9 per million input tokens.",
+                    ),
+                },
+                {
+                    "id": "tencent-cloudbase-miniprogram-ai-pack",
+                    "brand": ("腾讯云开发 CloudBase", "Tencent CloudBase"),
+                    "value": ("10 亿 Token＋10 万张图", "1B tokens + 100k images"),
+                    "gate": (
+                        "微信小程序管理员在公众平台「行业能力 → 小程序成长计划」报名，一个小程序号一次，"
+                        "2026-12-31 前。",
+                        "A WeChat mini-program admin signs up in the console under industry capabilities, "
+                        "once per mini-program account, before 31 December 2026.",
+                    ),
+                    "note": (
+                        "额度只在小程序端、云函数/云托管抵扣；11/24 起在 Web SDK、第三方 API 或直连 HTTP "
+                        "会改扣套餐；hy4-preview 12/7、HY-Image-3.0-Plus 12/1 下线。",
+                        "Credit only covers mini-program, cloud-function and cloud-run calls; since 24 November "
+                        "a Web SDK, third-party API or direct HTTP call draws on your paid plan instead; "
+                        "hy4-preview retires on 7 December and HY-Image-3.0-Plus on 1 December.",
+                    ),
+                },
+            ],
+        },
+        {
+            "key": "stack",
+            "type": "prose",
+            "short": ("$0 组合", "$0 stack"),
+            "h2": ("$0 搭一个 AI Agent：四块额度怎么拼", "Building an agent for $0: which four to combine"),
+            "lead": (
+                "上面 9 家不必全领。把「想、搜、跑、听」四件事分别用免费额度顶上，一个能自己查资料、"
+                "写代码、转写录音的 Agent 就能零成本跑起来。",
+                "You do not need all nine. Give the agent a brain, a search tool, a place to run code and a "
+                "way to hear audio, and it runs all year at no cost.",
+            ),
+            "blocks": [
+                {
+                    "t": "p",
+                    "text": (
+                        "四家全部免绑卡：OpenRouter 当大脑，Exa 负责查资料，E2B 给它一个能跑代码的沙盒，"
+                        "Gladia 处理录音与会议音频。一年下来账单是 $0，唯一的成本是你的时间。",
+                        "All four need no card: OpenRouter is the brain, Exa supplies search, E2B gives it a "
+                        "sandbox to run code in, and Gladia handles audio. The bill for a year is $0; the "
+                        "only cost is your time.",
+                    ),
+                },
+                {
+                    "t": "list",
+                    "items": [
+                        {
+                            "b": ("大脑：OpenRouter 的 :free 路由", "Brain: OpenRouter's :free router"),
+                            "text": (
+                                "Qwen4-Max、Hy4 Flash、Ling 3.2 Flash 轮着用，每天 50 次够跑通流程；"
+                                "1M 上下文能把整篇文档塞进去。",
+                                "Rotate Qwen4-Max, Hy4 Flash and Ling 3.2 Flash; 50 calls a day is enough to "
+                                "build and test a workflow, and 1M context swallows a whole document.",
+                            ),
+                        },
+                        {
+                            "b": ("检索：Exa 的 Search 与 Contents", "Search: Exa's Search and Contents"),
+                            "text": (
+                                "按语义找人、找公司、找原文，Lite 搜索约 $4/千次；每月 $10 加两个 $20 码，"
+                                "够一个小型 Agent 跑几个月。",
+                                "Find people, companies and source pages by meaning, with Lite search around $4 "
+                                "per thousand calls; $10 a month plus two $20 codes covers months of light use.",
+                            ),
+                        },
+                        {
+                            "b": ("手脚：E2B 沙盒", "Hands: the E2B sandbox"),
+                            "text": (
+                                "要让 Agent 真执行代码，就给它一个最长 1 小时、10 并发的沙盒；$100 按秒计费，"
+                                "跑几百次小任务也够。",
+                                "When the agent must actually run code, give it a sandbox good for an hour at a "
+                                "time with 10 in parallel; $100 billed per second covers hundreds of small runs.",
+                            ),
+                        },
+                        {
+                            "b": ("耳朵：Gladia 转写", "Ears: Gladia transcription"),
+                            "text": (
+                                "会议录音、播客、视频字幕都能转，€50 约 312 小时，100+ 语种并带说话人分离。",
+                                "Meetings, podcasts and video subtitles all transcribe; €50 is about 312 hours, "
+                                "across 100+ languages with speaker diarization.",
+                            ),
+                        },
+                    ],
+                },
+                {
+                    "t": "tip",
+                    "icon": "warn",
+                    "title": ("一次性额度当试跑预算", "Treat one-off credits as a trial budget"),
+                    "text": (
+                        "Nebius、E2B、Gladia 都是一次性额度，用完就停；长期跑要靠每月重置的 Exa 与每天"
+                        "重置的 OpenRouter 免费次数。真要上线接客，再换付费端点，别把业务压在没有 SLA 的"
+                        "免费档上。",
+                        "Nebius, E2B and Gladia are one-off allowances that simply stop when spent; long runs "
+                        "lean on Exa's monthly reset and OpenRouter's daily free calls. Once real users depend "
+                        "on it, move to a paid endpoint rather than sitting on a free tier with no SLA.",
+                    ),
+                },
+            ],
+        },
+        {
+            "key": "faq",
+            "type": "prose",
+            "short": ("FAQ", "FAQ"),
+            "h2": ("三个常被问到的点", "Three questions we get every week"),
+            "blocks": [
+                {
+                    "t": "answer",
+                    "rows": [
+                        {
+                            "k": ("这些额度会自动续期或扣费吗？", "Do these credits renew or charge me?"),
+                            "v": (
+                                "免绑卡那 5 家不会产生账单：Nebius 90 天、E2B 一次性、Gladia 一年，到期就是"
+                                "停用；Exa 的 $10 每月 1 日重置，OpenRouter 的免费次数按 UTC 每天重置。"
+                                "真正会扣钱的只有两条：Isaacus 要先绑卡才发额度，讯飞星火的领取弹窗默认勾选"
+                                "「用完转按量计费」，不取消就会按量扣费。",
+                                "The five no-card offers cannot bill you: Nebius lasts 90 days, E2B is one-off, "
+                                "Gladia a year, and when they end the API just stops. Exa's $10 resets on the "
+                                "first of each month and OpenRouter's free calls reset every UTC day. Only two "
+                                "can charge you: Isaacus needs a card before credit is granted, and iFlytek's "
+                                "claim dialog ticks pay-as-you-go by default.",
+                            ),
+                        },
+                        {
+                            "k": ("为什么网上流传的额度和你们写的不一样？", "Why do other sites quote different limits?"),
+                            "v": (
+                                "免费额度改得比想象中勤：E2B 早前流传 20 个并发，官方定价页现在是 10；"
+                                "OpenRouter 的免费模型几乎每周增减；讯飞的 10 亿 Tokens 只有 31 天有效期。"
+                                "本站每条都标了最后核验日期，改数据时这份指南一起回核；数字对不上，以官方"
+                                "定价页当天的说法为准。",
+                                "Free allowances change faster than posts do: E2B was widely quoted at 20 "
+                                "concurrent sandboxes and its pricing page now says 10, OpenRouter adds and drops "
+                                "free models almost weekly, and the iFlytek billion tokens last 31 days. Every "
+                                "entry here carries its last-checked date and this guide is rechecked with the "
+                                "data; when a number disagrees, the official pricing page that day wins.",
+                            ),
+                        },
+                        {
+                            "k": ("中国区那两条普通人能领吗？", "Can I claim the two China offers?"),
+                            "v": (
+                                "讯飞星火要大陆手机号与身份证实名，一个号领一次；腾讯云开发那条要一个微信"
+                                "小程序账号（个人主体也能注册），报名后额度只在小程序端与云函数/云托管抵扣，"
+                                "不能当通用大模型 API 用。没有这两样就别为它折腾。",
+                                "iFlytek needs a mainland phone number plus real-name verification, once per "
+                                "account; the Tencent offer needs a WeChat mini-program account, which "
+                                "individuals can register, and the credit only applies inside mini-program, "
+                                "cloud-function and cloud-run calls, never as a general LLM API. Without those "
+                                "two, skip them.",
+                            ),
+                        },
+                    ],
+                },
+            ],
+        },
+    ],
+    "cta": {
+        "cat": ("看全部 AI 工具与额度", "All AI deals"),
+        "archive": ("已结束的 AI 额度", "Ended AI credits"),
+        "home": ("回首页", "Home"),
+    },
+}
+
 # ---------------------------------------------------------------- 合规页面（AdSense）
 # /about/ /privacy/ /disclosure/ 各一中一英，纯静态生成：面包屑、canonical、hreflang、
 # 一段 WebPage + BreadcrumbList 结构化数据。页脚只放一行「关于 · 隐私 · 披露」文字链接，

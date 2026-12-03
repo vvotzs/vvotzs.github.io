@@ -2,6 +2,24 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
+    <loc>https://bricksub.com/d/zopa-biscuit-20-referral/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/zopa-biscuit-20-referral/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/zopa-biscuit-20-referral/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/d/zopa-biscuit-20-referral/"/>
+    <lastmod>2026-11-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://bricksub.com/en/d/zopa-biscuit-20-referral/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/zopa-biscuit-20-referral/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/zopa-biscuit-20-referral/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/d/zopa-biscuit-20-referral/"/>
+    <lastmod>2026-11-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://bricksub.com/d/airtel-postpaid-free-roaming/</loc>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/airtel-postpaid-free-roaming/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/airtel-postpaid-free-roaming/"/>
@@ -4030,24 +4048,6 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/umobile-ultra5g-trial-7d/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/d/umobile-ultra5g-trial-7d/"/>
     <lastmod>2026-12-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://bricksub.com/d/scnet-maas-new-user-tokens/</loc>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/scnet-maas-new-user-tokens/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/scnet-maas-new-user-tokens/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/d/scnet-maas-new-user-tokens/"/>
-    <lastmod>2026-11-19</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://bricksub.com/en/d/scnet-maas-new-user-tokens/</loc>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/scnet-maas-new-user-tokens/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/scnet-maas-new-user-tokens/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/d/scnet-maas-new-user-tokens/"/>
-    <lastmod>2026-11-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>

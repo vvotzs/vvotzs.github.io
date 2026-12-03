@@ -182,6 +182,24 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://bricksub.com/guides/free-ai-api-credits/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://bricksub.com/guides/free-ai-api-credits/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/guides/free-ai-api-credits/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/guides/free-ai-api-credits/"/>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bricksub.com/en/guides/free-ai-api-credits/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://bricksub.com/guides/free-ai-api-credits/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/guides/free-ai-api-credits/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/guides/free-ai-api-credits/"/>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://bricksub.com/about/</loc>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/about/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/about/"/>
@@ -4030,24 +4048,6 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/voxi-friends-with-benefits-20/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/d/voxi-friends-with-benefits-20/"/>
     <lastmod>2026-12-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://bricksub.com/d/zopa-biscuit-20-referral/</loc>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/zopa-biscuit-20-referral/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/zopa-biscuit-20-referral/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/d/zopa-biscuit-20-referral/"/>
-    <lastmod>2026-11-25</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://bricksub.com/en/d/zopa-biscuit-20-referral/</loc>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/zopa-biscuit-20-referral/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/zopa-biscuit-20-referral/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/d/zopa-biscuit-20-referral/"/>
-    <lastmod>2026-11-25</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>

@@ -4457,6 +4457,8 @@ display:block 会盖掉 hidden 属性，所以下面这条 [hidden] 必须留着
 .gd-yes{ color: #047857 !important; font-weight: 700; white-space: nowrap; }
 .gd-no{ color: #B45309 !important; font-weight: 700; white-space: nowrap; }
 .gd-dim{ color: var(--ink-3) !important; }
+/* 非 eSIM 榜单的「地区」列（2026-12-03 免费 AI API 指南）：全球 / 中国区，不借用语义绿 */
+.gd-reg{ color: var(--ink-2); white-space: nowrap; }
 .gd-caveats{ display: grid; gap: 8px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
 .gd-caveat{ padding: 11px 12px; border-radius: 14px; border: 1px solid var(--amber-line); background: #FFF9F3; }
 .gd-caveat h3{
