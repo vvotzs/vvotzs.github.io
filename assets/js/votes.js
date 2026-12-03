@@ -86,15 +86,15 @@
     });
   }
 
-  /* 还不知道票数（首屏拉取失败 / 还没回来）时回滚用：把数字放回「–」，
+  /* 还不知道票数（首屏拉取失败 / 还没回来）时回滚用：把数字清空（不再放「–」，像坏掉，2026-12-04），
      不要留着一个自己刚点上、服务器没认的 +1。 */
   function clearCount(id) {
     delete counts[id];
     box(id).forEach(function (b) {
       var u = b.querySelector('[data-n="up"]');
       var d = b.querySelector('[data-n="down"]');
-      if (u) u.textContent = "–";
-      if (d) d.textContent = "–";
+      if (u) u.textContent = "";
+      if (d) d.textContent = "";
     });
   }
 

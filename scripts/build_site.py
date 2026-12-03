@@ -1171,7 +1171,7 @@ def clean_source_label(src: object, max_seg: int = 2, max_len: int = 72) -> str:
             parts.append(chunk)
         if len(parts) >= max_seg:
             break
-    out = " + ".join(parts)
+    out = re.sub(r"\s+([,，.;；])", r"\1", " + ".join(parts))
     if len(out) > max_len:
         out = out[:max_len].rstrip(" +·、,，;；:：") + "…"
     return out or "官方页面"
@@ -1285,23 +1285,35 @@ _MONEY_RE = re.compile(r"(USDT|USD|HKD|[$€£¥₹])\s*([\d,]+(?:\.\d+)?)")
 _MONEY_SUFFIX_RE = re.compile(r"([\d,]+(?:\.\d+)?)\s*(USDT|USD|HKD)")
 
 
-def _paren_estimate(raw: str) -> tuple[float | None, str]:
-    """把「（≈$42）」里的折算值抽出来，并把那段数字从原文里去掉。"""
+_EST_NUM = r"[≈约]\s*(?:US)?\$\s*([\d,]+(?:\.\d+)?)(?:\s*[–-]\s*(?:US)?\$?\s*([\d,]+(?:\.\d+)?))?"
+# 括号里折算值后面只剩一个计价周期（「约 $10/月」「≈$70 a month」）：把周期挂回折算值上，
+# 不再留下一个孤零零的「（/月）」（2026-12-04 详情页体检 #3）
+_EST_UNIT_RE = re.compile(r"^(?:[/／]\s*\S{1,3}|a month|a year|per month|per year|monthly|yearly)$", re.I)
+
+
+def _paren_estimate(raw: str) -> tuple[str | None, str]:
+    """把「（≈$42）」里的折算值抽出来（返回「$42」「$4–5」「$10/月」这种标签），并把那段数字从原文里去掉。"""
     m = re.search(r"[（(]([^）()]*?[≈约]\s*(?:US)?\$\s*[\d,]+(?:\.\d+)?[^）()]*)[）)]", raw)
     if not m:
         return None, raw
     inner = m.group(1)
-    found = re.search(r"[≈约]\s*(?:US)?\$\s*([\d,]+(?:\.\d+)?)", inner)
+    found = re.search(_EST_NUM, inner)
     if not found:
         return None, raw
     est = float(found.group(1).replace(",", ""))
-    rest = re.sub(r"[,，\s]*[≈约]\s*(?:US)?\$\s*[\d,]+(?:\.\d+)?", "", inner).strip(" ，,、")
+    label = f"${est:,.0f}"
+    if found.group(2):
+        label += f"–{float(found.group(2).replace(',', '')):,.0f}"
+    rest = re.sub(r"[,，\s]*" + _EST_NUM, "", inner).strip(" ，,、")
+    if rest and _EST_UNIT_RE.match(rest):
+        label += rest.replace("／", "/").replace(" ", "") if rest[0] in "/／" else " " + rest
+        rest = ""
     if rest:
         lp, rp = ("(", ")") if CUR_LANG == "en" else ("（", "）")
         new = raw[: m.start()] + lp + rest + rp + raw[m.end():]
     else:
         new = raw[: m.start()] + raw[m.end():]
-    return est, new.strip()
+    return label, new.strip()
 
 
 def value_display(deal: dict) -> str:
@@ -1316,7 +1328,7 @@ def value_text(raw: str, deal: dict) -> str:
 
     est, rest = _paren_estimate(raw)
     if est is not None:
-        return f"≈${est:,.0f} · {rest}" if rest else f"≈${est:,.0f}"
+        return f"≈{est} · {rest}" if rest else f"≈{est}"
 
     if is_high_cap(deal):
         return f"≈${exp:,.0f} · {raw}" if raw else f"≈${exp:,.0f}"
@@ -2234,7 +2246,9 @@ def period_block(deal: dict) -> str:
     to_txt = "至" if zh else "to"
     s, t = _pd_parts(deal.get("start") or ""), _pd_parts(deal.get("end") or "")
     ly, lm, lt = (s["y"], s["md"], s["t"]) if s else ("", tbd, "")
-    ry, rm, rt = (t["y"], t["md"], t["t"]) if t else (ongoing, tbd, "")
+    # 没有截止日：「长期」放在日期那一行（与左侧 MM/DD 同排），不再浮在年份行上
+    # 「长期 / 未公布」上下两截（2026-12-04 详情页体检 #2）
+    ry, rm, rt = (t["y"], t["md"], t["t"]) if t else ("", ongoing, "")
     def cell(cls: str, value: str) -> str:
         """一个格子；空值直接不渲染（否则纯文本里会多出空格）。"""
         return f'<span class="{cls}">{e(value)}</span>' if value else ""
@@ -2277,6 +2291,47 @@ def dp_deadline(deal: dict, today) -> str:
 def dp_period(deal: dict) -> str:
     """开始 → 截止：与展开卡同一套三列对称块。"""
     return period_block(deal)
+
+
+def dp_when(deal: dict, today) -> str:
+    """详情页「活动时间」一格（2026-12-04 体检 #2：活动时间与截止时间合并）。
+
+    无起无止 →「长期有效」；只有截止 → 原截止说明（「12月31日 截止 · 剩 27 天」）；
+    只有开始 →「11月9日 起 · 长期有效」；起止都有 → 三列对称块 + 下方一行截止说明。
+    """
+    start = parse_date(deal.get("start", ""))
+    end = parse_date(deal.get("end", ""))
+    hg = icon3d("hourglass", "hg-i")
+    if not start and not end:
+        return f'<b class="dp-dl">{hg}{e(ui("ongoing"))}</b>'
+    if not start:
+        return f'<b class="dp-dl">{hg}{e(dp_deadline(deal, today))}</b>'
+    if not end:
+        zh, en = short_date(deal["start"]), short_date_en(start)
+        if start.year != today.year:
+            zh, en = f"{start.year}年{zh}", f"{en}, {start.year}"
+        d = en if CUR_LANG == "en" else zh
+        return f'<b class="dp-dl">{hg}{e(ui("dp_from", d=d))} · {e(ui("ongoing"))}</b>'
+    return (f'<b>{dp_period(deal)}</b>'
+            f'<em class="dp-dl-sub">{e(dp_deadline(deal, today))}</em>')
+
+
+def _bigrams(text: str) -> set[str]:
+    t = re.sub(r"[\s\W_]+", "", (text or "").lower())
+    return {t[i:i + 2] for i in range(len(t) - 1)}
+
+
+def highlight_redundant(highlight: str, content: str, cutoff: float = 0.6) -> bool:
+    """亮点的字符二元组有 ≥60% 已出现在优惠内容里 → 视为重复，不单列亮点卡（体检 #5）。"""
+    hb = _bigrams(highlight)
+    if not hb or not content:
+        return False
+    return len(hb & _bigrams(content)) / len(hb) >= cutoff
+
+
+def _is_unknown(value: str) -> bool:
+    v = (value or "").strip()
+    return v in ("未确认", "未标定", "Unconfirmed", "Not labelled", "VoWiFi 未确认", "VoWiFi unconfirmed")
 
 
 def dp_status(deal: dict) -> tuple[str, str]:
@@ -2373,14 +2428,14 @@ def render_deal_page(deal: dict, en: dict, lang: str, today, en_map: dict, relat
         )
     if not acts:
         acts.append(f'<span class="dp-btn ghost">{ui("see_official")}</span>')
-
-    # 官方活动链接：只做「点按复制」的一行小字（跳转交给上面的绿色按钮）
-    url_copy_html = ""
+    # 官方活动链接：不再单列一行网址，收成操作行里的一枚小号「复制链接」幽灵按钮（体检 #4）；
+    # class 带 url-copy + data-copy，复用 copy.js 的点按复制与吐司。
     if official:
-        url_copy_html = (
-            f'<div class="dp-urlcopy"><span class="dp-urlcopy-k">{ui("f_link")}</span>'
-            f'{url_copy_button(official)}</div>'
+        acts.append(
+            f'<button class="dp-btn ghost dp-copy url-copy" type="button" data-copy="{e(copy_url(official))}" '
+            f'{al(*U["url_copy_aria"])}>{icon("copy", "dp-ico")}{e(ui("dp_copy_link"))}</button>'
         )
+    url_copy_html = ""
 
     def block(title: str, body: str, cls: str = "") -> str:
         return (
@@ -2391,12 +2446,12 @@ def render_deal_page(deal: dict, en: dict, lang: str, today, en_map: dict, relat
 
     secs = []
     # 少数老条目数据里没有 highlight：这一栏就不出现（不拿正文首句顶替，避免同段文字出现两遍）
-    if highlight:
+    # 亮点与优惠内容大段重合时只留优惠内容（体检 #5）
+    if highlight and not highlight_redundant(highlight, content):
         secs.append(block(ui("dp_highlight"), f'<p class="dp-lead">{e(highlight)}</p>'))
     if content:
         secs.append(block(ui("dp_content"), prose_html(content)))
-    if conditions:
-        secs.append(block(ui("f_conditions"), prose_html(conditions)))
+    cond_html = prose_html(conditions) if conditions else ""
     # 参与资格：Bank / eSIM 的行内资格字段渲染成 <dl>，只出非默认值；
     # 标签与取值都走 scripts/eligibility.py 的枚举表，英文页天然零 CJK。
     elig_entries = eligibility_entries(deal, is_en)
@@ -2413,43 +2468,65 @@ def render_deal_page(deal: dict, en: dict, lang: str, today, en_map: dict, relat
             cell = f'<span class="dp-plats">{plat_badges(badges)}</span>' if badges else e(value)
             rows_html.append(f'<div class="dp-elig-row"><dt>{e(label)}</dt><dd>{cell}</dd></div>')
         elig_html = "".join(rows_html)
-        secs.append(
-            block(
-                ui("dp_eligibility"),
-                f'<dl class="dp-elig">{elig_html}</dl>',
-                "is-elig",
-            )
-        )
+        cond_html += f'<dl class="dp-elig">{elig_html}</dl>'
+    # 参与条件文字 + 参与资格清单合成一张「参与条件」卡（体检 #6）
+    if cond_html:
+        secs.append(block(ui("f_conditions"), cond_html, "is-elig" if elig_entries else ""))
     secs.append(block(ui("f_steps"), f'<ol class="dp-steps">{steps_html}</ol>'))
     if risk:
-        secs.append(block(ui("dp_risk"), f'<p>{e(risk)}</p>', "is-risk"))
+        # 风险提示按「；」拆成要点，正文用常规色（体检 #7）
+        risk_parts = [r.strip(" 。.") for r in re.split(r"[；;]", risk) if r.strip(" 。.")]
+        if is_en and len(risk_parts) == 1 and len(risk) > 160:
+            # 英文风险段多半用句号串起来：按句切（「U.S. Bank」这类缩写前是大写字母，不会被切开）
+            risk_parts = [r.strip(" .") for r in re.split(r"(?<=[a-z0-9)%]\.)\s+(?=[A-Z])", risk) if r.strip(" .")]
+        if is_en:
+            risk_parts = [r[:1].upper() + r[1:] for r in risk_parts]
+        if len(risk_parts) > 1:
+            risk_body = '<ul class="dp-list dp-risk-list">' + "".join(
+                f"<li>{e(r)}</li>" for r in risk_parts) + "</ul>"
+        else:
+            risk_body = f'<p>{e(risk)}</p>'
+        secs.append(block(ui("dp_risk"), risk_body, "is-risk"))
 
     # 来源 / 核验 / 收录：SEO 与“这条到底谁说的”都要的细节
     meta_bits = [
-        f'<span><i>{ui("f_source")}</i>{e(clean_source_label(source))}</span>',
+        f'<span><i>{ui("f_source")}</i>{e(clean_source_label(source, max_len=10_000))}</span>',
         f'<span><i>{ui("f_last_verified")}</i>{e(deal.get("last_verified") or ui("unverified"))}</span>',
         f'<span><i>{ui("f_added")}</i>{e(added_day(deal, today))}</span>',
     ]
     meta_html = "".join(meta_bits)
 
+    # 字段分主次（体检 #1/#4）：头一排只放 4 个要点；状态已在徽章里，不再重复；
+    # 截止时间并进活动时间；KYC / 核验 / eSIM 通信参数进第二组浅色小格；
+    # 取值未知的项不各占一格，收成一行灰字「未确认：VoWiFi、长期保号」。
     facts = [
-        f'<li><span>{ui("dp_facts_status")}</span><b><span class="dp-st {st_cls}">{st_label}</span></b></li>',
-        f'<li><span>{ui("dp_facts_deadline")}</span><b class="dp-dl">{icon3d("hourglass", "hg-i")}'
-        f'{e(dp_deadline(deal, today))}</b></li>',
-        f'<li><span>{ui("dp_facts_period")}</span><b>{dp_period(deal)}</b></li>',
-        f'<li><span>{ui("f_regions")}</span><b>{e(regions)}</b></li>',
-        f'<li><span>{ui("dp_facts_cost")}</span><b><span class="dtag {cost_cls}">{e(cost_label)}</span></b></li>',
-        f'<li><span>{"KYC 门槛" if not is_en else "KYC"}</span><b class="dp-kyc">{e(kyc_fact(deal, is_en))}</b></li>',
         # 详情页的「实际价值」跟卡片用同一套收窄，符号两侧的松散空格一致
         f'<li><span>{ui("dp_facts_value")}</span><b class="dp-val">{e(_tight_value(value_now, CUR_LANG))}</b></li>',
-        f'<li><span>{ui("dp_facts_check")}</span><b class="{"dp-ok" if deal.get("verified") else "dp-wait"}">'
-        f'{icon3d("verified-shield", "vs-i") + ui("verified") if deal.get("verified") else ui("unverified")}</b></li>',
+        f'<li><span>{ui("dp_facts_period")}</span>{dp_when(deal, today)}</li>',
+        f'<li><span>{ui("f_regions")}</span><b>{e(regions)}</b></li>',
+        f'<li><span>{ui("dp_facts_cost")}</span><b><span class="dtag {cost_cls}">{e(cost_label)}</span></b></li>',
     ]
+    minor: list[tuple[str, str]] = []
+    unknown: list[str] = []
+    minor.append(("KYC 门槛" if not is_en else "KYC", kyc_fact(deal, is_en)))
     if deal.get("category") == "esim" and vowifi_fact(deal, is_en):
-        facts.append(
-            f'<li><span>{"VoWiFi" if not is_en else "VoWiFi"}</span><b class="dp-kyc">{e(vowifi_fact(deal, is_en))}</b></li>'
-        )
-        facts.extend(esim_comm_facts(deal, is_en))
+        minor.append(("VoWiFi", vowifi_fact(deal, is_en)))
+        minor.extend(esim_comm_facts(deal, is_en))
+    minor_html = []
+    for label, value in minor:
+        if _is_unknown(value):
+            unknown.append(label)
+        else:
+            minor_html.append(f'<li><span>{e(label)}</span><b>{e(value)}</b></li>')
+    minor_html.append(
+        f'<li><span>{ui("dp_facts_check")}</span><b class="{"dp-ok" if deal.get("verified") else "dp-wait"}">'
+        f'{icon3d("verified-shield", "vs-i") + ui("verified") if deal.get("verified") else ui("unverified")}</b></li>'
+    )
+    facts2_html = f'<ul class="dp-facts dp-facts-2">{"".join(minor_html)}</ul>'
+    if unknown:
+        sep = ", " if is_en else "、"
+        colon = ": " if is_en else "："
+        facts2_html += f'<p class="dp-unk">{e(ui("dp_unconfirmed"))}{colon}{e(sep.join(unknown))}</p>'
 
     # 内链：给搜索引擎更多可爬路径，也给读者一个继续逛的入口
     rel_items = []
@@ -2772,6 +2849,7 @@ def render_deal_page(deal: dict, en: dict, lang: str, today, en_map: dict, relat
       <ul class="dp-facts">
         {''.join(facts)}
       </ul>
+      {facts2_html}
 
       <div class="dp-actions">
         {''.join(acts)}
@@ -3348,9 +3426,10 @@ def related_deals(deal: dict, by_cat: dict[str, list[dict]], by_region: dict[str
 
     cat_list = by_cat.get(deal.get("category", ""), [])
     reg_list = by_region.get(_region_key(deal), [])
-    take(cat_list, (1, 2, -1, -2))          # 同类里前后各两条
-    take(reg_list, (1, -1))                 # 同地区按 id 轮转各一条
-    take(cat_list, (3, 4, -3, -4, 5, 6, -5, -6))   # 同地区不足 2 条时，用同类更远的邻居补齐
+    # 2026-12-04 体检 #10：同类优先（前后由近及远轮转），同类不够才用同地区补，
+    # 不再让 eSIM 页推银行开户
+    take(cat_list, (1, 2, -1, -2, 3, -3, 4, -4, 5, -5, 6, -6))
+    take(reg_list, (1, -1, 2, -2, 3, -3))
     return picks
 
 
@@ -3925,9 +4004,9 @@ def vote_bar(deal_id: str) -> str:
     return (
         f'<div class="vote-bar" data-vote="{e(deal_id)}">'
         f'<button class="vb up" type="button" data-v="1" aria-pressed="false" aria-label="{up_aria}">'
-        '<span aria-hidden="true">👍</span><span class="vb-n" data-n="up">–</span></button>'
+        '<span aria-hidden="true">👍</span><span class="vb-n" data-n="up"></span></button>'
         f'<button class="vb down" type="button" data-v="-1" aria-pressed="false" aria-label="{down_aria}">'
-        '<span aria-hidden="true">👎</span><span class="vb-n" data-n="down">–</span></button>'
+        '<span aria-hidden="true">👎</span><span class="vb-n" data-n="down"></span></button>'
         "</div>"
     )
 
@@ -3967,7 +4046,7 @@ def _kyc3(value: object, is_en: bool) -> str:
     return "Unconfirmed" if is_en else "未确认"
 
 
-def esim_comm_facts(deal: dict, is_en: bool) -> list[str]:
+def esim_comm_facts(deal: dict, is_en: bool) -> list[tuple[str, str]]:
     """eSIM 详情页的 8 项通信参数（号码 / 大陆漫游 / 大陆收短信 / 保号 /
     年成本 / 开通方式 / 当地实名，VoWiFi 另由 vowifi_fact 出）。
 
@@ -4007,7 +4086,7 @@ def esim_comm_facts(deal: dict, is_en: bool) -> list[str]:
     }
     if euicc in euicc_labels:
         rows.append(("实体 eUICC" if not is_en else "3rd-party eUICC", euicc_labels[euicc][1 if is_en else 0]))
-    return [f'<li><span>{e(label)}</span><b class="dp-kyc">{e(value)}</b></li>' for label, value in rows]
+    return rows
 
 
 def vowifi_fact(deal: dict, is_en: bool) -> str:

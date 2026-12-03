@@ -4822,3 +4822,44 @@ html[lang="en"] .gd-tip b::after{ content: ": "; }
 }
 /* 分区简介紧跟标题左对齐，不再被推到最右侧（桌面），一眼读成同一组。 */
 .module-desc{ margin-left: 6px; text-align: left; }
+
+/* 2026-12-04 详情页体检（#1/#2/#4/#7/#8/#9/#10/#11）：
+   1) 字段分主次：头一排 4 个要点，KYC / 核验 / eSIM 通信参数进第二组浅色小格；
+      取值未知的项收成一行灰字 .dp-unk。
+   2) 字段标签、来源标签不再等宽大写，沿用参与资格 dt 的写法（VoWiFi、eUICC 保持原大小写）。
+   3) 官方活动链接收成操作行里的小号幽灵「复制链接」。
+   4) 风险提示正文用常规色，按要点分行；赞踩没有票数时不显示占位。
+   5) 相关推荐的价值改为浅灰小字，不再像价签。 */
+.dp-facts li > span,
+.dp-meta i{
+  font-family: inherit; font-size: 11.5px; font-weight: 600;
+  letter-spacing: .01em; text-transform: none; color: var(--ink-4);
+}
+.dp-facts-2{
+  margin-top: 11px; padding-top: 10px;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 7px 14px;
+}
+.dp-facts-2 li > span{ font-size: 10.8px; font-weight: 550; }
+.dp-facts-2 b{ font-size: 11.8px; font-weight: 550; color: var(--ink-2); }
+.dp-facts-2 .dp-ok{ color: var(--caramel); }
+.dp-facts-2 .dp-wait{ color: var(--ink-4); }
+.dp-unk{ margin: 8px 0 0; font-size: 11px; line-height: 1.5; color: var(--ink-4); }
+.dp-dl-sub{ display: block; margin-top: 3px; font-style: normal; font-size: 11px; font-weight: 500; color: var(--ink-3); }
+.dp-actions .dp-copy{
+  height: 32px; padding: 0 12px; align-self: center;
+  font-size: 12px; font-weight: 550; color: var(--ink-3);
+}
+.dp-actions .dp-copy .dp-ico{ width: 12px; height: 12px; }
+.dp-sec.is-risk p,
+.dp-sec.is-risk .dp-list{ color: var(--ink-2); }
+.dp-risk-list li::marker{ color: #F97316; }
+.dp-sec.is-elig .dp-list + .dp-elig,
+.dp-sec.is-elig p + .dp-elig{ margin-top: 8px; padding-top: 6px; border-top: 1px solid var(--line); }
+.dp-rel-v{ font-family: inherit; font-size: 11px; font-weight: 400; color: var(--ink-3); }
+.vb .vb-n:empty{ display: none; }
+@media (max-width: 768px){
+  .dp-facts-2{ grid-template-columns: 1fr 1fr; gap: 6px 12px; }
+  .dp-facts-2 b{ font-size: 11.4px; }
+  .dp-facts li > span, .dp-meta i{ font-size: 11px; }
+  .dp-actions .dp-copy{ height: 30px; padding: 0 10px; font-size: 11.5px; }
+}
