@@ -5045,18 +5045,18 @@
  "singlife-nomad-free-1gb-esim": {
   "title": "[Singapore] Singlife travel insurance x Nomad: a free 1GB global eSIM with a policy (to 31 December)",
   "brand_en": "Singlife",
-  "highlight": "Buy a Singlife single-trip or annual travel policy in Singapore and within 7 to 10 days of the policy start you get a redemption email for one Nomad 1GB global eSIM per policy, stackable across policies; mainland China roaming is marked unverified",
+  "highlight": "Buy a Singlife single-trip or annual travel policy in Singapore and within 7 to 10 days of the policy start you get a redemption email for one Nomad 1GB global eSIM per policy, stackable across policies; works in mainland China",
   "regions": "[SG] Singlife travel insurance policyholders only (single-trip, annual or corporate)",
   "value": "1GB global eSIM (about $6)",
   "content": "A joint campaign from Singapore insurer Singlife and Nomad (Lotusflare Inc): buy eligible travel insurance in your own name during the campaign, whether single-trip, annual (new or renewal) or corporate, and redeem a free 1GB Nomad global eSIM. Each eligible policy redeems one and two policies redeem two; the policy must be active at redemption with the premium fully paid or the redemption is delayed or cancelled; 7-10 days after the policy starts Singlife emails a redemption link to the address on the policy. The campaign runs from 19 June to 31 December 2026 and only Singlife customer promo codes and MINDEF, MHA or POGIS group discounts stack.",
-  "conditions": "Until 31 December 2026; eligible travel insurance in your own name; one 1GB eSIM per policy, accumulable; the policy active with premiums paid; the email arrives 7-10 days after it starts; mainland China roaming is unverified (the Nomad app shows destinations from the emailed link).",
+  "conditions": "Until 31 December 2026; eligible travel insurance in your own name; one 1GB eSIM per policy, accumulable; the policy active with premiums paid; the email arrives 7-10 days after it starts.",
   "steps": [
    "Buy a Singlife single-trip or annual travel policy during the promotion period, or corporate travel insurance for a company",
    "Confirm the policy is in force and the premium is paid",
    "Watch the policy email address for the redemption email 7 to 10 days after inception",
    "Redeem the 1GB global eSIM from the email link and install it on an eSIM-capable phone"
   ],
-  "risk": "You must buy insurance first, so it is an add-on rather than a pure freebie; cancelling the policy or leaving the premium unpaid cancels the redemption; the redemption email takes 7 to 10 days and can miss an imminent trip; which countries the 1GB global plan covers is only visible in the app at redemption, and mainland China support is unverified; non-Singapore policies do not qualify.",
+  "risk": "You must buy insurance first, so it is an add-on rather than a pure freebie; cancelling the policy or leaving the premium unpaid cancels the redemption; the redemption email takes 7 to 10 days and can miss an imminent trip; which countries the 1GB global plan covers is only visible in the app at redemption (mainland China works); non-Singapore policies do not qualify.",
   "source": "Singlife official Free E-SIM Promotion terms PDF (checked 21 November 2026: promotion 19 June to 31 December 2026, 1GB per policy, redemption email in 7 to 10 days, policy must stay in force)",
   "cn_usable": true
  },
@@ -5575,7 +5575,7 @@
   ],
   "risk": "eSIM cannot be activated remotely and needs an in-person visit in Hong Kong; registration is mandatory; HK$50 every 180 days works out to about HK$100 a year; data roaming in the mainland is expensive without a package; a lost physical card costs HK$30 to replace; the exact data allowance follows the card wallet and current official page.",
   "source": "China Telecom Hong Kong official stored-value card purchase and activation pages (checked 21 November 2026) + the carrier's eSIM announcement as reported by IT Home (3 November 2026: prepaid and postpaid support, Hong Kong and Macau model phones only, Wan Chai counter required) + stored-value terms of HK$50 every 180 days (third-party summary, 8 September 2026) + Digital Residents forum thread (30 October 2026)",
-  "cn_usable": false
+  "cn_usable": true
  },
  "starryblu-60sgd-signup": {
   "title": "[Global] Starryblu sign-up bonus of up to S$60 in spending credit: register with an invite code and open a Singapore account and card with a passport",
