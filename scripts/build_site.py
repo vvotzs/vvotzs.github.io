@@ -4127,48 +4127,51 @@ def vowifi_fact(deal: dict, is_en: bool) -> str:
 # 值按语言给「词块」的元组：中文直接拼接（("免费", "额度") → 免费额度），
 # 英文用空格拼（("Free", "credits") → Free credits）；单一元素就是整串。
 CAT_SECT_SHORT: dict[str, dict[str, tuple[tuple[str, ...], tuple[str, ...]]]] = {
+    # 2026-12-04 Jun 定稿：胶囊字少、中文不加空格（单串写死，不再拆词块）；英文也尽量短。
+    # 完整说法放在小节 H2 里。
     "ai": {
-        "free": (("免费", "额度"), ("Free", "credits")),
-        "gpu": (("免费", "GPU"), ("Free", "GPU")),
-        "student": (("学生", "优惠"), ("Students",)),
-        "coding": (("编程", "工具"), ("Coding",)),
-        "deposit": (("需要", "充值"), ("Top-ups",)),
+        "free": (("免费额度",), ("Free", "credits")),
+        "gpu": (("免费GPU",), ("Free", "GPU")),
+        "student": (("学生优惠",), ("Students",)),
+        "coding": (("编程工具",), ("Coding",)),
+        "deposit": (("需要充值",), ("Top-ups",)),
         "more": (("更多...",), ("More...",)),
     },
     "esim": {
-        "free": (("免费", "流量"), ("Free", "data")),
-        "china": (("大陆", "可用"), ("CN", "usable")),
-        "euicc": (("写卡", "兼容"), ("eUICC",)),
+        "free": (("免费流量",), ("Free", "data")),
+        "china": (("大陆可用",), ("CN", "usable")),
+        "euicc": (("写卡兼容",), ("eUICC",)),
         "destinations": (("目的地",), ("Regions",)),
-        "deposit": (("首单", "充值"), ("Top-ups",)),
+        "deposit": (("首单充值",), ("Top-ups",)),
         "more": (("更多...",), ("More...",)),
     },
     "bank": {
-        "signup": (("开户", "奖励"), ("Sign-up",)),
-        "ucard": (("钱包", "与支付"), ("Wallets", "& pay")),
-        "remit": (("跨境", "汇款"), ("Transfers",)),
-        "cashback": (("积分", "返现"), ("Points", "& cashback")),
+        "signup": (("开户奖励",), ("Sign-up",)),
+        "ucard": (("钱包与支付",), ("Wallets",)),
+        "remit": (("跨境汇款",), ("Transfers",)),
+        "cashback": (("积分返现",), ("Cashback",)),
         "more": (("更多...",), ("More...",)),
     },
     "cloud": {
-        "always": (("永久", "免费"), ("Always", "free")),
-        "credits": (("体验金", "/试用"), ("Credits",)),
-        "hosting": (("VPS", "折扣"), ("VPS",)),
-        "resale": (("VPS", "二手"), ("Resale",)),
-        "domain": (("域名", "/DNS"), ("Domains",)),
+        "always": (("长期免费",), ("Free", "tiers")),
+        "credits": (("体验金与试用",), ("Credits",)),
+        "hosting": (("VPS折扣",), ("VPS",)),
+        "resale": (("VPS转让",), ("Resale",)),
+        "domain": (("免费域名与DNS",), ("Domains",)),
         "more": (("更多...",), ("More...",)),
     },
     "crypto": {
-        "exchange": (("交易所", "奖励"), ("Exchanges",)),
-        "trading": (("限时", "活动"), ("Contests",)),
-        "airdrop": (("空投", "积分"), ("Airdrops", "& cards")),
+        "exchange": (("交易所奖励",), ("Exchanges",)),
+        "trading": (("限时活动",), ("Contests",)),
+        "airdrop": (("空投积分",), ("Airdrops",)),
+        "cards": (("U卡",), ("Cards",)),
         "more": (("更多...",), ("More...",)),
     },
     "software": {
-        "student": (("学生", "计划"), ("Students",)),
-        "developer": (("开发者", "礼包"), ("Dev", "packs")),
-        "subscription": (("订阅", "折扣"), ("Discounts",)),
-        "free": (("免费", "软件"), ("Freeware",)),
+        "student": (("学生计划",), ("Students",)),
+        "developer": (("开发者礼包",), ("Dev", "packs")),
+        "subscription": (("订阅折扣",), ("Discounts",)),
+        "free": (("免费软件",), ("Freeware",)),
         "more": (("更多...",), ("More...",)),
     },
 }
@@ -4307,7 +4310,7 @@ SECT_PIN: dict[str, str] = {
     # cloud：新客 Token 量包 30 天有效，标题没写美元额度，按新客体验金算
     "scnet-maas-new-user-tokens": "credits",
     # crypto（2026-12-04 重分节）：ECOS 两条（攒算力 / 免费试挖）标题里的「赛事」「免绑卡」
-    # 容易被误判，点名进「空投、积分与 U 卡」
+    # 容易被误判，点名进「空投积分」（U 卡已单独成节 cards）
     "ecos-rewards-500thd-500btc": "airdrop",
     "ecos-trial-mining-s21xp-30d": "airdrop",
     # 汇款产品的返现：返利网只是渠道，产品本身是汇款，归 remit
@@ -4502,7 +4505,9 @@ def cloud_section(deal: dict) -> str:
 # ------------------- crypto 重分节（2026-12-04）
 # 只看标题与品牌，不看正文（正文里的「任务」「测试网」「竞赛」「交易量」原来把黑客松、
 # 悬赏和 ECOS 拉进空投节，把 AI 代理比赛拉进交易赛节）。判定顺序，先中先得：
-#   1. U 卡 / 用币消费、积分 / 空投 / 算力 → airdrop（排在交易所前，Bitget Wallet Card 不会被品牌抢走）
+#   1. U 卡 / 用币消费 → cards（2026-12-04 从「空投、积分与 U 卡」拆出；卡类最先判，
+#      排在交易所前，Bitget Wallet Card 不会被品牌抢走）
+#   1b. 积分 / 空投 / 算力 → airdrop
 #   2. 交易赛 / 模拟盘 / 黑客松 / 悬赏      → trading（限时活动）
 #   3. 交易所品牌                            → exchange
 # 拉丁词按词边界比（gate 不会命中 gateway / delegate），中文按子串；
@@ -4526,9 +4531,11 @@ CRYPTO_EXCHANGE_HINTS: tuple[str, ...] = (
 
 
 def crypto_section(deal: dict) -> str:
-    """crypto 分类页的小节 key（airdrop / trading / exchange）；都不中返回空串。"""
+    """crypto 分类页的小节 key（cards / airdrop / trading / exchange）；都不中返回空串。"""
     head = (str(deal.get("title") or "") + " " + str(deal.get("brand") or "")).lower()
-    if any(_has_phrase(head, w) for w in CRYPTO_CARD_HINTS + CRYPTO_POINTS_HINTS):
+    if any(_has_phrase(head, w) for w in CRYPTO_CARD_HINTS):
+        return "cards"
+    if any(_has_phrase(head, w) for w in CRYPTO_POINTS_HINTS):
         return "airdrop"
     if any(_has_phrase(head, w) for w in CRYPTO_CONTEST_HINTS):
         return "trading"

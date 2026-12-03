@@ -745,7 +745,7 @@ CAT_SECTIONS: dict[str, list[dict[str, object]]] = {
         # 「更多」留给指南文章（CAT_GUIDE_SLUGS），优惠条目一律归进前 5 节。
         {
             "key": "always",
-            "h2": ("永久免费套餐", "Always-free tiers"),
+            "h2": ("长期免费套餐：云资源、容器与虚拟主机", "Long-term free tiers: cloud, containers and hosting"),
             "lead": (
                 "不设期限的免费额度：Oracle、Cloudflare 与各家免费容器、面板机、虚拟主机，写清配额、闲置回收与是否绑卡。",
                 "Free tiers with no end date — Oracle, Cloudflare and free containers, panels and web hosting, "
@@ -790,15 +790,15 @@ CAT_SECTIONS: dict[str, list[dict[str, object]]] = {
         },
         {
             "key": "more",
-            "h2": ("更多云与主机资源", "More cloud and hosting resources"),
+            "h2": ("更多：指南与归档", "More: guides and archive"),
             "lead": (
-                "其余仍在进行中的云与主机优惠，区内按综合打分排序。",
-                "Everything else still live, ordered by our combined score.",
+                "云与主机的长期指南；已结束的活动在归档里可随时回查。",
+                "Evergreen guides on cloud and hosting; ended deals live in the archive.",
             ),
         },
     ],
     "crypto": [
-        # 2026-12-04 重分节：交易所奖励 / 限时活动 / 空投、积分与 U 卡 / 更多。
+        # 2026-12-04 重分节：交易所奖励 / 限时活动 / 空投积分 / U 卡 / 更多（U 卡当天从空投节拆出）。
         # 判定只看标题与品牌（build_site.crypto_section）；「更多」只挂指南文章，不收优惠条目。
         {
             "key": "exchange",
@@ -821,13 +821,23 @@ CAT_SECTIONS: dict[str, list[dict[str, object]]] = {
         },
         {
             "key": "airdrop",
-            "h2": ("空投、积分与 U 卡", "Airdrops, points and crypto cards"),
+            "h2": ("空投、积分与免费算力", "Airdrops, points and free mining"),
             "lead": (
-                "加密 U 卡消费返现、用币买礼品卡的折扣，以及积分计划、空投与免费试挖；"
+                "积分计划、空投与免费试挖：写清是否要持币、交互或绑卡，以及积分怎么兑换；"
                 "云挖矿与算力的产量随全网难度和币价浮动，卡片上的估值不是保底收益。",
-                "Crypto card cashback, discounts on gift cards bought with crypto, plus points programs, airdrops "
-                "and free trial mining — cloud-mining output moves with network difficulty and coin price, so the "
-                "estimate on each card is not a guaranteed return.",
+                "Points programs, airdrops and free trial mining, with whether you must hold tokens, interact "
+                "or add a card, and how points convert — cloud-mining output moves with network difficulty and "
+                "coin price, so the estimate on each card is not a guaranteed return.",
+            ),
+        },
+        {
+            # 2026-12-04 从「空投、积分与 U 卡」拆出（锚点 #sec-airdrop 留给空投积分）。
+            "key": "cards",
+            "h2": ("U 卡与用币消费", "Crypto cards and spending with crypto"),
+            "lead": (
+                "加密 U 卡的消费返现与开卡条件，以及用币买礼品卡的折扣；返现币种、月度上限与支持地区写在每张卡片里。",
+                "Cashback and eligibility on crypto cards, plus discounts on gift cards bought with crypto; payout "
+                "token, monthly caps and supported countries sit on each card.",
             ),
         },
         {
