@@ -5262,8 +5262,10 @@ def main() -> None:
                 )
                 cost_label = deal.get("cost", "")
             search_h[deal["id"]] = _clean(" ".join(str(w) for w in words))
-            # 已归档条目不进结果行：它们有独立页，归档区也自己列着，不混进在效搜索
-            if deal["id"] in inline_ids or deal.get("status") == "expired":
+            # 首页已内联的条目不再出结果行（同一张卡不重复出现）；
+            # 已归档条目 2026-12-03 起也进索引：平时归档区仍只列内联切片，
+            # 一旦搜索/筛选（isFiltering）由 app.js 把它们补进 #archive 并标「已结束」。
+            if deal["id"] in inline_ids:
                 continue
             search_t[deal["id"]] = _clean(title)
             v_zh, v_en = value_pair(deal, en)
@@ -5281,6 +5283,7 @@ def main() -> None:
                 short_deadline(deal, today)[1 if is_en else 0],
                 search_score[deal["id"]],
                 added_epoch_ms(deal),
+                1 if deal.get("status") == "expired" else 0,
             ]
         search_c = {
             slug: (f"{CAT_EN.get(slug, ('', ''))[0]} {CAT_EN.get(slug, ('', ''))[1]}" if is_en

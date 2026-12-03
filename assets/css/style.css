@@ -1156,6 +1156,10 @@ main{ padding-bottom: 0; }
   text-overflow: ellipsis;
 }
 .hit-go{ flex: none; color: var(--ink-4); font-size: 12px; line-height: 1; }
+/* 已归档条目：与「怀旧小屋」归档卡同一套虚线框 / 淡色，搜索结果里一眼能看出已结束 */
+.hit.is-ended{ border: 1.5px dashed #CFC7BA; background: #FDF9F3; }
+.hit.is-ended .hit-t{ color: var(--ink-2); }
+.hit.is-ended:hover{ border-color: #FDE4D0; background: #FFFDF9; }
 
 /* ------------------------------------------------------------------ cards */
 

@@ -210,11 +210,20 @@
   /* 未内联条目按分类分好：搜索 / 筛选时直接往对应分区的轨道里补结果行
      （索引到手后才调用，所以这段从 applyIndex 里走） */
   var POOL_BY_CAT = {};
+  /* 已归档条目单独一组：平时不进首页，只有过滤态才补进 #archive，
+     按截止日倒序（与归档区、/archive/ 页的顺序一致）。 */
+  var ARCHIVE_POOL = [];
   function indexPoolByCat() {
     POOL_BY_CAT = {};
+    ARCHIVE_POOL = [];
     Object.keys(POOL).forEach(function (id) {
-      var cat = POOL[id][0];
+      var row = POOL[id];
+      if (row[12]) { ARCHIVE_POOL.push(id); return; }
+      var cat = row[0];
       (POOL_BY_CAT[cat] = POOL_BY_CAT[cat] || []).push(id);
+    });
+    ARCHIVE_POOL.sort(function (a, b) {
+      return String(POOL[b][4] || "").localeCompare(String(POOL[a][4] || ""));
     });
   }
   var DETAIL_BASE = /^\/en(\/|$)/.test(location.pathname) ? "/en/d/" : "/d/";
@@ -222,14 +231,15 @@
 
   /* 一条「首页没内联」的搜索结果行：图标 + 标题 + 价值 / 门槛 / 截止，点进独立详情页。
      字段顺序见 build_site.py 的 search_p：[cat, cost, verified, added_at, end,
-     value_exp, fav, monogram, value_text, deadline, score, added_ts]。
-     最后两个是「综合推荐 / 最新」排序用的数字（S 分、入库毫秒时间戳）。 */
+     value_exp, fav, monogram, value_text, deadline, score, added_ts, ended]。
+     最后三个是「综合推荐 / 最新」排序用的数字（S 分、入库毫秒时间戳）
+     与已结束标记（1 = 已归档，行上加虚线框，截止文字本来就是「已结束」）。 */
   function hitEl(id) {
     var d = POOL[id];
     if (!d) return null;
     if (HITS[id]) return HITS[id];
     var a = document.createElement("a");
-    a.className = "hit";
+    a.className = "hit" + (d[12] ? " is-ended" : "");
     a.href = DETAIL_BASE + encodeURIComponent(id) + "/";
     a.dataset.key = id;
     a.dataset.cat = d[0];
@@ -671,16 +681,27 @@
       syncURL();
       return;
     }
-    /* 搜索 / 筛选时把「首页没内联的在效条目」补进来：一行轻量卡，点进独立页。
-       平时（默认状态）不补，首页只画每类前 24 条。 */
+    /* 搜索 / 筛选时把「首页没内联的条目」补进来：一行轻量卡，点进独立页。
+       平时（默认状态）不补，首页只画每类前 24 条。
+       归档区（#archive）平时只保留内联切片（24 条），过滤态下再把索引里
+       全部已归档的命中项补进来，行上带 is-ended 虚线框、截止文字「已结束」；
+       已经内联在归档区的那几张卡不再重复出行。 */
     var deep = isFiltering();
+    var inlineArchive = {};
+    modules.forEach(function (m) {
+      if (m.anchor === "archive") {
+        m.items.forEach(function (el) { if (el.dataset.key) inlineArchive[el.dataset.key] = 1; });
+      }
+    });
 
     /* 第一遍：只算，不动 DOM 结构 —— 每块分区的可见列表先挂在 m._visible 上，
        下面再按「离视口多远」决定立刻排还是等滚到附近再排。 */
     modules.forEach(function (m) {
       var visible = m.items.filter(matches);
-      if (deep && !m.isJump && m.anchor !== "archive") {
-        (POOL_BY_CAT[m.anchor] || []).forEach(function (id) {
+      if (deep && !m.isJump) {
+        var pool = m.anchor === "archive" ? ARCHIVE_POOL : (POOL_BY_CAT[m.anchor] || []);
+        pool.forEach(function (id) {
+          if (m.anchor === "archive" && inlineArchive[id]) return;
           var el = hitEl(id);
           if (el && matches(el)) visible.push(el);
         });
