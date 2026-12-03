@@ -4754,3 +4754,35 @@ html[lang="en"] .gd-tip b::after{ content: ": "; }
   .gd-tip b, .gd-tip p, .gd-tip-b{ font-size: 15px; }
 }
 
+
+/* 长页回到顶部（指南页 / 分类页）：样式照搬右下角语言圆钮，火箭图标同首页滑轨「顶部」；
+   滚过一屏才淡入（.is-on），平时不占视线。 */
+.dp-totop{
+  position: fixed;
+  right: 14px;
+  bottom: calc(26px + env(safe-area-inset-bottom, 0px));
+  z-index: 70;
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px solid #FDE4D0;
+  background: rgba(255,234,217,.94);
+  backdrop-filter: blur(10px) saturate(130%);
+  -webkit-backdrop-filter: blur(10px) saturate(130%);
+  color: #9A4A10;
+  box-shadow: 0 6px 18px -12px rgba(224,109,14,.55), 0 1px 2px rgba(28,25,23,.07);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(6px);
+  transition: opacity .2s ease, transform .2s ease, visibility .2s, background .16s ease;
+}
+.dp-totop.is-on{ opacity: 1; visibility: visible; transform: none; }
+.dp-totop svg{ width: 18px; height: 18px; display: block; }
+.dp-totop:hover{ background: #FFFFFF; }
+.dp-totop:focus-visible{ outline: 2px solid rgba(243,128,32,.55); outline-offset: 2px; }
+@media (max-width: 768px){
+  .dp-totop{ right: 10px; bottom: calc(30px + env(safe-area-inset-bottom, 0px)); width: 34px; height: 34px; }
+  .dp-totop svg{ width: 17px; height: 17px; }
+}

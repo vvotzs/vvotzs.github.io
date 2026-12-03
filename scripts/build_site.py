@@ -3617,7 +3617,7 @@ def write_redirect_stubs(live_ids: set[str], today) -> int:
 # 12 个纯静态目录页（6 大分类 × 中英各一份）：给「AI 工具有哪些免费额度」这类
 # 分类级搜索一个独立落地页，也给详情页面包屑一个比首页锚点更准的去处。
 # 页面结构与详情页同源（同一个 .dp 窄容器、同一套 token），只是把单条内容换成列表。
-CAT_PAGE_ICONS = ("external", "archive", "chevron", *CAT_ICON.values())
+CAT_PAGE_ICONS = ("external", "archive", "chevron", "rocket", *CAT_ICON.values())
 
 
 def cn_badge(deal: dict, is_en: bool) -> str:
@@ -4938,6 +4938,7 @@ def render_category_page(
 
 {DP_FAV_JS}
 {jump_js}
+{dp_totop_html()}
 {consent_js()}
 <script src="/assets/js/votes.min.js?v={asset_ver('assets/js/votes.min.js')}" defer></script>
 </body>
@@ -4975,7 +4976,18 @@ def write_category_pages(deals: list[dict], en_map: dict, today) -> int:
 # 这样巡检修完某条额度或停服规则，指南页不需要再改一遍代码。
 # 版式与分类页共用同一个 .dp 外壳、面包屑、页脚与胶囊跳转条；正文用 .gd-* 命名空间，
 # 按 build_assets() 的拆分规则落进 detail.min.css（首页不加载这份样式）。
-GUIDE_ICONS = ("archive", "chevron", "info", "warn", "esim", "bank", "send", "ai")
+
+# 长页回到顶部：指南页 / 分类页右下角的小圆钮，样式同首页语言圆钮，火箭图标同首页滑轨「顶部」。
+# 滚过一屏才出现（JS 加 .is-on）；无 JS 时不显示，不影响阅读。
+def dp_totop_html() -> str:
+    return (
+        f'<a class="dp-totop" href="#top" {al("回到顶部", "Back to top")}>{icon("rocket")}</a>'
+        "<script>!function(){var b=document.querySelector('.dp-totop');if(!b)return;"
+        "var f=function(){b.classList.toggle('is-on',scrollY>innerHeight*.8)};"
+        "addEventListener('scroll',f,{passive:true});f()}()</script>"
+    )
+
+GUIDE_ICONS = ("archive", "chevron", "info", "warn", "esim", "bank", "send", "ai", "rocket")
 
 
 def _gd(pair: tuple[str, str], is_en: bool) -> str:
@@ -5379,6 +5391,7 @@ def render_guide_page(guide: dict, deals_by_id: dict, en_map: dict, today, lang:
 
 {DP_FAV_JS}
 {jump_js}
+{dp_totop_html()}
 {consent_js()}
 </body>
 </html>
@@ -5734,6 +5747,7 @@ def render_prose_guide_page(guide: dict, deals_by_id: dict, en_map: dict, today,
 
 {DP_FAV_JS}
 {jump_js}
+{dp_totop_html()}
 {consent_js()}
 </body>
 </html>
