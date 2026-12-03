@@ -2158,11 +2158,11 @@ def module_html(
                 f'<span class="sa-go">{ui("see_all_n", n=n)}</span></a>'
             )
         else:
+            # 全部已内联（如 Crypto 15 条）也用同一句「查看全部 N 条 →」（2026-12-04 Jun：文字统一）。
             tail = (
                 f'<a class="see-all" href="/{e(cat_path(cat_slug, CUR_LANG))}" '
                 f'{al(*upair("see_all_aria", name=cat_name))}>'
-                f'<span class="sa-lead">{ui("see_all_pre", n=n)}</span> '
-                f'<span class="sa-tail">{e(cat_name)} →</span></a>'
+                f'<span class="sa-go">{ui("see_all_n", n=n)}</span></a>'
             )
     elif anchor == "archive" and total is not None:
         # 归档区已有独立列表页 /archive/：和分类区一致，只给「查看全部 M 条 →」；

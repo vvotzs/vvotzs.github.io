@@ -129,8 +129,8 @@ U: dict[str, tuple[str, str]] = {
     "mod_bank_desc": ("开户奖励、虚拟卡返现、可双向叠加的邀请奖励（Wise/Sendwave/Taptap Send/Remitly 等）。",
                       "Account bonuses, virtual-card cashback and two-sided referral rewards (Wise / Sendwave / Taptap Send / Remitly)."),
     "mod_cloud": ("全球 VPS · 云 · 域名", "Global VPS, Cloud & Domains"),
-    "mod_cloud_desc": ("永久免费实例、新人体验金、免费域名与黑五主机折扣，部署前先看清到期、回收与绑卡验证规则。",
-                       "Always-free instances, trial credits, free domains and Black Friday hosting; check expiry, reclamation and card-verification rules first."),
+    "mod_cloud_desc": ("永久免费实例、新人体验金、VPS 折扣与免费域名，部署前先看清到期、回收与绑卡验证规则。",
+                       "Always-free instances, trial credits, VPS deals and free domains; check expiry, reclamation and card-verification rules first."),
     "mod_esim": ("全球 eSIM 指南", "Global eSIM Guide"),
     "mod_esim_desc": ("免费试用与首单折扣，每条都标出可用国家或地区与注册限制——先试网，再买大套餐。",
                       "Free trials and first-order discounts, each with its usable countries and sign-up limits — test the network before buying a big plan."),
@@ -492,18 +492,18 @@ CATEGORY_PAGE: dict[str, dict[str, tuple[str, str]]] = {
     "cloud": {
         "h1": ("免费 VPS、永久免费云服务器与免费域名优惠大全",
                "Free VPS, Always-Free Cloud and Domain Deals"),
-        "title": ("免费 VPS、云服务与免费域名优惠大全：体验金、免费域名、黑五主机折扣 · 羊毛情报局",
+        "title": ("免费 VPS、云服务与免费域名优惠大全：体验金、VPS 折扣、免费域名 · 羊毛情报局",
                   "Free VPS, cloud and domain deals: trials & hosting · Deal Hunter"),
         "lead": (
-            "全球 VPS · 云 · 域名收录永久免费实例、新人体验金、免费域名与建站礼包、黑五主机折扣，覆盖 Oracle、"
+            "全球 VPS · 云 · 域名收录永久免费实例、新人体验金、VPS 与主机折扣、二手转让、免费域名与 DNS，覆盖 Oracle、"
             "AWS、GCP、Azure、Hetzner、Cloudflare、Cloudflare Registrar、Namecheap 等主流云、主机与域名商，"
             "写清配额、续费、到期与回收规则。",
             "Global VPS, Cloud & Domains collects always-free instances, trial credits, free domains and starter "
-            "site bundles, and Black Friday hosting deals from Oracle, AWS, GCP, Azure, Hetzner, Cloudflare, "
+            "site bundles, VPS and hosting deals and second-hand transfers from Oracle, AWS, GCP, Azure, Hetzner, Cloudflare, "
             "Namecheap and more — with quotas, renewal, expiry and reclamation rules spelled out.",
         ),
         "desc": (
-            "全球 VPS · 云 · 域名：永久免费实例、新人体验金、免费域名与建站礼包、黑五主机折扣，覆盖 Oracle、AWS、"
+            "全球 VPS · 云 · 域名：永久免费实例、新人体验金、VPS 与主机折扣、免费域名与 DNS，覆盖 Oracle、AWS、"
             "GCP、Azure、Hetzner、Cloudflare、Namecheap 等主流云、主机与域名商，写清配额、续费、到期与回收规则。"
             "免费额度与免费域名通常需要绑卡或卡验证，并有闲置回收、流量上限或续费差额，避免试用结束后被扣费。",
             "Free VPS, cloud and domain deals: always-free instances, trial credits, free domains and hosting "
@@ -1044,7 +1044,7 @@ CAT_FAQ: dict[str, list[dict[str, tuple[str, str]]]] = {
             ),
         },
         {
-            "q": ("黑五的 VPS 续费会涨价吗？", "Will Black Friday VPS prices rise at renewal?"),
+            "q": ("促销价的 VPS 续费会涨价吗？", "Will promo VPS prices rise at renewal?"),
             "a": (
                 "会，很多「首年 $X」只锁第一年，续费按原价。卡片里同时写了首年价和续费价，"
                 "按「三年总价 ÷ 36」比较更接近真实成本。",
