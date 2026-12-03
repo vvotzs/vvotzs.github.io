@@ -55,6 +55,12 @@ CATEGORY_DIR_EN = ROOT / "en" / "category"
 ARCHIVE_DIR = ROOT / "archive"
 ARCHIVE_DIR_EN = ROOT / "en" / "archive"
 
+# 常青指南页：中文 /guides/<slug>/，英文 /en/guides/<slug>/（2026-12-03 新增）
+GUIDES_DIR = ROOT / "guides"
+GUIDES_DIR_EN = ROOT / "en" / "guides"
+# 指南 slug 清单：URL 不带年份（常青），标题里才写年份。
+GUIDE_SLUGS = ("free-esim-trials",)
+
 # 合规页（AdSense 审核要求）：中文 /about/，英文 /en/about/；slug 见 i18n.LEGAL_PAGES
 LEGAL_SLUGS = ("about", "privacy", "disclosure")
 
@@ -84,6 +90,15 @@ def archive_path(lang: str = "zh") -> str:
 
 def archive_url(lang: str = "zh") -> str:
     return SITE_URL + archive_path(lang)
+
+
+def guide_path(slug: str, lang: str = "zh") -> str:
+    """常青指南页的站内相对路径：`guides/<slug>/` 或 `en/guides/<slug>/`。"""
+    return ("en/" if lang == "en" else "") + f"guides/{slug}/"
+
+
+def guide_url(slug: str, lang: str = "zh") -> str:
+    return SITE_URL + guide_path(slug, lang)
 
 
 def _sitemap_groups(deals: list[dict], today_iso: str) -> list[list[dict]]:
@@ -119,6 +134,16 @@ def _sitemap_groups(deals: list[dict], today_iso: str) -> list[list[dict]]:
         default=today_iso,
     )
     add_pair(archive_url("zh"), archive_url("en"), archive_last, "weekly", "0.5", "0.4")
+
+    # 常青指南页（/guides/<slug>/）：中英两版同片，hreflang 用 zh-Hans
+    # （与页面 <head> 的声明一致；其余页面仍沿用全站的 zh-CN）。
+    for slug in GUIDE_SLUGS:
+        zh_url, en_url = guide_url(slug, "zh"), guide_url(slug, "en")
+        alts = [("zh-Hans", zh_url), ("en", en_url), ("x-default", zh_url)]
+        groups.append([
+            {"loc": zh_url, "alts": alts, "lastmod": today_iso, "freq": "monthly", "prio": "0.8"},
+            {"loc": en_url, "alts": alts, "lastmod": today_iso, "freq": "monthly", "prio": "0.7"},
+        ])
 
     # 合规页：about / privacy / disclosure 中英各一份，lastmod 用相同的更新日
     for slug in LEGAL_SLUGS:

@@ -292,6 +292,20 @@ U: dict[str, tuple[str, str]] = {
     "cat_latest_note": ("最近更新的几条，按收录时间排；完整历史在归档页。",
                         "The newest entries by the date we added them; the full history lives in the archive."),
     "cat_jump": ("跳到", "Jump to"),
+    # 常青指南页 /guides/<slug>/（2026-12-03 起）：与分类页同一套外壳与胶囊语言
+    "gd_crumb": ("2026 免费 eSIM 盘点", "Free eSIM trials 2026"),
+    "gd_switch_aria": ("查看这份指南的英文版", "Read this guide in English"),
+    "gd_switch_aria_zh": ("查看这份指南的中文版", "Read this guide in Chinese"),
+    "gd_updated": ("最后核验 {d}", "Last verified {d}"),
+    "gd_count": ("{n} 条在效免费 eSIM · 逐家可点进详情页", "{n} live free eSIM offers, each with its own page"),
+    "gd_detail": ("站内详情页", "Detail page"),
+    "gd_cn": ("大陆可用", "CN OK"),
+    "gd_cn_no": ("不可用", "No"),
+    "gd_cn_ended": ("12/4 起停用", "Off from 4 Dec"),
+    "gd_note_label": ("提醒", "Watch out"),
+    "gd_cta_cat": ("看全部 eSIM 优惠", "All eSIM deals"),
+    "gd_cta_archive": ("已结束的免费 eSIM", "Ended free eSIMs"),
+    "gd_cta_home": ("回首页", "Home"),
     # 归档列表页（/archive/ 与 /en/archive/）：全部已结束条目按截止时间倒序
     "archive_title": ("怀旧小屋·已结束活动：历史优惠、开户奖励与免费额度查档",
                       "Nostalgia Corner · Ended offers: past bonuses, credits and freebies"),
@@ -1072,6 +1086,469 @@ CAT_FAQ: dict[str, list[dict[str, tuple[str, str]]]] = {
             ),
         },
     ],
+}
+
+# ---------------------------------- 常青指南页：2026 免费 eSIM 盘点（/guides/free-esim-trials/）
+# 2026-12-03 Zov 拍板：标题带年份、URL 不带年份（常青）；内容全部以 data/deals.json
+# 的在效条目为准，每家都直链 /d/<id>/ 详情页，改数据时这里的事实要一起回核。
+# 每条只写「核心额度 + 真实门槛/代价」，不抄第三方旧口径；三处提醒见 caveats。
+GUIDE_FREE_ESIM: dict = {
+    "slug": "free-esim-trials",
+    "h1": (
+        "2026 免费 eSIM 盘点：常青免费流量怎么领、代价是什么",
+        "Best Free eSIM Trials in 2026: What You Get and What It Costs",
+    ),
+    "seo_title": (
+        "2026 免费 eSIM 盘点：常青免费流量怎么领、真实门槛与大陆可用清单 · 羊毛情报局",
+        "Best free eSIM trials in 2026: evergreen plans and real limits · Deal Hunter",
+    ),
+    "desc": (
+        "免费 eSIM 越送越少、规则越改越勤。本页只收还在线的常青免费档，按新人零门槛试用、"
+        "看广告换流量、会员与银行卡捆绑、近期变动四类拆开，逐家写清额度、真实门槛与大陆可用情况，"
+        "并附一眼看懂的选择对比表与三条提醒；最后核验 2026-12-03。",
+        "Free eSIM trials keep shrinking. Four groups: sign-up trials, ad-for-data, card and member "
+        "bundles, recent changes, with allowances, real costs and mainland China coverage, plus a "
+        "comparison table.",
+    ),
+    "kicker": ("常青指南 · 2026", "Evergreen guide · 2026"),
+    "lead": (
+        "免费 eSIM 的额度越送越小、规则越改越勤：有人把半年 500MB 改成一次 250MB，有人直接停掉 26 个目的地。"
+        "这一页只收还在线的常青免费档——不追首发、不写「最高」噱头，每一家都写清能领到多少、要付出什么、"
+        "什么时候会变，并直接链到站内详情页与核验记录。",
+        "Free eSIM allowances keep shrinking and the rules keep moving: one brand halved its gift data, "
+        "another just switched off 26 destinations. This page keeps only evergreen free offers that are "
+        "still live. For each one it states what you get, what it really costs and what may change, with "
+        "a link to the full detail page and its verification record.",
+    ),
+    "read_note": (
+        "额度与门槛取自各品牌官方页面和本站核验记录；同一品牌的不同档位只列最值得领的一条。",
+        "Allowances and limits come from each brand's official pages and our own verification records; "
+        "where a brand has several tiers, only the most useful one is listed.",
+    ),
+    "jump_aria": ("指南目录", "Guide sections"),
+    "sections": [
+        {
+            "key": "zero",
+            "short": ("零门槛", "No strings"),
+            "h2": ("新人零门槛试用", "New-user trials with no strings"),
+            "lead": (
+                "不用绑卡、不用先买东西，多数只要一个邮箱。代价是额度小、限一次，以及用完就想充钱的惯性。",
+                "No card and nothing to buy first, usually just an email address. The cost is a small "
+                "allowance, one claim per user, and the pull to top up once it runs out.",
+            ),
+            "items": [
+                {
+                    "id": "roamless-free-trial-500mb",
+                    "value": ("$1.25 ≈ 500MB", "$1.25 = 500MB"),
+                    "gate": (
+                        "装卡激活后自动到账，不绑卡、额度不过期；一张 Global eSIM 覆盖 200+ 目的地。",
+                        "Credited once the eSIM is installed and active, no card, no expiry; one Global "
+                        "eSIM covers 200+ destinations.",
+                    ),
+                    "note": (
+                        "500MB 是按目的地单价折算的上限，单价高的地方更少；用完不会自动扣费，余额不足才断网。",
+                        "500MB is the best case at the cheapest rates, so expensive destinations get less; "
+                        "nothing is charged automatically, the line just stops when the balance runs out.",
+                    ),
+                },
+                {
+                    "id": "nomad-trial-esim",
+                    "value": ("1GB / 3 天", "1GB / 3 days"),
+                    "gate": (
+                        "76 个热门目的地，免绑卡、可开热点，App 内一键装，最多提前 15 天安装。",
+                        "76 popular destinations, no card, hotspot allowed, one-tap install in the app, "
+                        "and you can install up to 15 days ahead.",
+                    ),
+                    "note": (
+                        "领了试用就没有首购折扣；1GB 只够导航和聊天。",
+                        "Claiming the trial gives up the first-purchase discount; 1GB covers maps and chat only.",
+                    ),
+                },
+                {
+                    "id": "eskimo-free-esim",
+                    "value": ("250MB · 不过期", "250MB, no expiry"),
+                    "gate": (
+                        "注册时在「推荐或礼品代码」里填 FREE250MB，126 国通用、不要信用卡。",
+                        "Enter FREE250MB in the referral or gift-code field at sign-up; works in 126 "
+                        "countries and needs no credit card.",
+                    ),
+                    "note": (
+                        "官方档位已从 500MB 降到 250MB，旧码 FREE500MB 已撤下；只够几小时导航与消息。",
+                        "The official allowance fell from 500MB to 250MB and the old FREE500MB code is gone; "
+                        "this covers a few hours of maps and messages.",
+                    ),
+                },
+                {
+                    "id": "gigsky-free-esim",
+                    "value": ("100MB / 7 天", "100MB / 7 days"),
+                    "gate": (
+                        "125 国、免绑卡、一人一次；持合格 Visa 卡可另领 1–3GB（见下文绑定权益）。",
+                        "125 countries, no card, one per user; a qualifying Visa card adds 1-3GB (see the "
+                        "bundle section below).",
+                    ),
+                    "note": (
+                        "100MB 只够验证能不能联网，别把它当主力流量。",
+                        "100MB only proves the connection works; do not treat it as a main data plan.",
+                    ),
+                },
+                {
+                    "id": "povnomad-free-try-esim",
+                    "value": ("100MB / 7 天", "100MB / 7 days"),
+                    "gate": (
+                        "€0 领取、只填邮箱，52 个单国套餐里含中国内地与香港，不含美国与欧盟主要国家。",
+                        "Claim it for EUR 0 with just an email; the 52 single-country plans include mainland "
+                        "China and Hong Kong but not the US or major EU countries.",
+                    ),
+                    "note": (
+                        "2026-12-31 前免费，2027-01-01 起改 €1.49；国内直连可能选不了中国，需换支持地区的 IP。",
+                        "Free until 31 Dec 2026, then EUR 1.49 from 1 Jan 2027; from mainland networks China "
+                        "may not be selectable, so use an IP from a supported region.",
+                    ),
+                },
+                {
+                    "id": "redbull-mobile-free-esim",
+                    "value": ("1.1GB · 约 1 年", "1.1GB, about a year"),
+                    "gate": (
+                        "注册送 100MB，再在 App 设置里填码 TRAVELDEALZ 领 1GB，免绑卡、免 KYC。",
+                        "Sign-up grants 100MB, then enter TRAVELDEALZ in the app settings for another 1GB, "
+                        "with no card and no KYC.",
+                    ),
+                    "note": (
+                        "码是社区流传、官方没公示，随时可能失效；纯数据无号码，约 6 个月不用会失效。",
+                        "The code circulates in the community and is not published officially, so it can stop "
+                        "working; it is data-only, has no number and lapses after about six months of non-use.",
+                    ),
+                },
+            ],
+        },
+        {
+            "key": "ads",
+            "short": ("广告/签到", "Ads"),
+            "h2": ("看广告与签到换流量", "Ads and check-ins instead of money"),
+            "lead": (
+                "不要钱也不要卡，但要你每天回来看广告、打卡或签到。额度小、限速，适合落地应急与验证网络。",
+                "No money and no card, but you come back daily to watch an ad, check in or tap a reward. "
+                "Allowances are small and throttled, which suits an emergency or a network test.",
+            ),
+            "items": [
+                {
+                    "id": "firsty-free-esim-global",
+                    "value": ("360MB / 天", "360MB a day"),
+                    "gate": (
+                        "看 1 条广告 20MB，日限 18 条，限速 1Mbps；余额最多存 200MB、7 天有效。",
+                        "20MB per ad, 18 ads a day, capped at 1Mbps; up to 200MB can be banked and stays "
+                        "valid for 7 days.",
+                    ),
+                    "note": (
+                        "2026-12-04 起中国内地、埃及、沙特、阿联酋等 26 地停用，已攒的流量也连不上；"
+                        "注册号码须来自支持国家。",
+                        "From 4 Dec 2026 Firsty Free stops working in mainland China, Egypt, Saudi Arabia, "
+                        "the UAE and 22 other places, and banked data stops there too; the sign-up number "
+                        "must come from a supported country.",
+                    ),
+                },
+                {
+                    "id": "instabridge-free-esim-us",
+                    "value": ("首月 1GB + 美国号", "1GB first month + US number"),
+                    "gate": (
+                        "每月 1,000 分钟通话 + 1,000 条短信；之后看广告约 50MB/支、小游戏 15MB/天。",
+                        "1,000 minutes and 1,000 texts a month; after that ads pay about 50MB each and "
+                        "daily mini-games add 15MB.",
+                    ),
+                    "note": (
+                        "要美国地址与一张卡验卡（不扣款），只在美国本土用，不含热点。",
+                        "Needs a US address and a card for verification (no charge); it works only inside "
+                        "the US and includes no hotspot.",
+                    ),
+                },
+                {
+                    "id": "roam-app-quest-free-esim",
+                    "value": ("≈700MB 一次", "About 700MB once"),
+                    "gate": (
+                        "注册 500MB + 首次打卡 100MB + 看完一条广告 100MB，180+ 国纯数据、免绑卡。",
+                        "500MB for signing up, 100MB for the first hotspot check-in and 100MB for the first "
+                        "ad, all data-only in 180+ countries with no card.",
+                    ),
+                    "note": (
+                        "任务额度官方随时可调；带奥地利号码的 Premium eSIM 不在免费范围。",
+                        "The task rewards can change at any time; the Premium eSIM with an Austrian number "
+                        "is not part of the free offer.",
+                    ),
+                },
+                {
+                    "id": "airnova-checkin-esim-balance",
+                    "value": ("签到攒余额", "Check-in credit"),
+                    "gate": (
+                        "每天在 App 签到送余额，攒够抵旅行套餐；87 个目的地，含中国内地（$4.50 起）。",
+                        "A daily in-app check-in adds credit that offsets a travel plan; 87 destinations "
+                        "including mainland China (from $4.50).",
+                    ),
+                    "note": (
+                        "签到额度与兑换门槛官网没公开，只能进 App 看，别当确定收益；余额不能提现。",
+                        "The check-in amount and the redemption threshold are not published, so check inside "
+                        "the app and do not count it as certain; the balance cannot be withdrawn.",
+                    ),
+                },
+            ],
+        },
+        {
+            "key": "bundle",
+            "short": ("会员/卡", "Bundles"),
+            "h2": ("会员与银行卡捆绑权益", "Bundled with a card, a ticket or a membership"),
+            "lead": (
+                "这类「免费」挂在你已经有的东西上：一张 Visa 卡、一个会员等级，或者先买一张 eSIM。",
+                "These free offers hang on something you already hold: a Visa card, a membership tier, "
+                "or an eSIM you buy first.",
+            ),
+            "items": [
+                {
+                    "id": "holafly-always-on-1gb-monthly",
+                    "value": ("每月 1GB", "1GB a month"),
+                    "gate": (
+                        "先买任一 Holafly eSIM 并保留安装，主套餐到期后每 30 天自动送 1GB。",
+                        "Buy any Holafly eSIM and keep it installed; once the main plan ends, 1GB arrives "
+                        "automatically every 30 days.",
+                    ),
+                    "note": (
+                        "不能热点、不滚存，删卡即失效；覆盖 150+ 目的地含中国内地。",
+                        "No hotspot, no rollover and it dies with the eSIM; it covers 150+ destinations "
+                        "including mainland China.",
+                    ),
+                },
+                {
+                    "id": "gigsky-visa-complimentary-data",
+                    "value": ("1–3GB / 15 天", "1-3GB / 15 days"),
+                    "gate": (
+                        "在 GigSky App 内用本人 Visa 卡验资格，按发卡地与卡等级给量，部分目的地 7 天无限。",
+                        "Verify your own Visa card inside the GigSky app; the amount depends on the issuing "
+                        "country and card tier, and some destinations get 7 days unlimited.",
+                    ),
+                    "note": (
+                        "须为 GigSky 新用户，每卡一次；2026-12-01 起 U.S. Bank Altitude Connect 降回 1GB/15 天。",
+                        "Must be a new GigSky user, once per card; from 1 Dec 2026 the U.S. Bank Altitude "
+                        "Connect tier dropped back to 1GB for 15 days.",
+                    ),
+                },
+                {
+                    "id": "trip-com-member-free-esim",
+                    "value": ("1GB/3天起", "From 1GB / 3 days"),
+                    "gate": (
+                        "白金 1×1GB、钻石 1×3GB、黑钻 8×3GB，只能在 Trip.com App 内下单套用。",
+                        "Platinum gets 1x1GB, Diamond 1x3GB and Black Diamond 8x3GB, redeemable only when "
+                        "ordering in the Trip.com app.",
+                    ),
+                    "note": (
+                        "白金要 8 笔订单满 US$1,000、钻石累计 US$10,000；免费包覆盖 70+ 国家，不含大陆。",
+                        "Platinum needs 8 orders totalling $1,000 and Diamond $10,000 in spend; the free "
+                        "packs cover 70+ countries but not mainland China.",
+                    ),
+                },
+                {
+                    "id": "klook-rewards-free-esim",
+                    "value": ("500MB–3GB 券", "500MB-3GB voucher"),
+                    "gate": (
+                        "注册即得 500MB/1 天，黄金 2×1GB、白金 2×3GB，要在买合格 eSIM 时抵扣。",
+                        "500MB for one day on sign-up, Gold 2x1GB and Platinum 2x3GB, redeemed against a "
+                        "qualifying eSIM purchase.",
+                    ),
+                    "note": (
+                        "券不能单独当流量卡；等级到期即失效、不结转。",
+                        "The voucher is not a standalone data card; it expires with the tier and does not roll over.",
+                    ),
+                },
+                {
+                    "id": "opera-android-free-esim-3gb",
+                    "value": ("3GB / 3 天", "3GB / 3 days"),
+                    "gate": (
+                        "Opera 安卓版里点头像 → eSIM → Claim now，不填邮箱、不绑卡，落地连网才计时。",
+                        "In Opera for Android open the avatar, then eSIM, then Claim now, with no email and "
+                        "no card; the clock starts at the first local connection.",
+                    ),
+                    "note": (
+                        "只发给 11 个市场定位的用户；47 个目的地不含海湾国家，需 Google Play 版 Opera、Android 10+。",
+                        "Only users located in 11 markets get it; the 47 destinations exclude the Gulf, and "
+                        "it needs the Google Play build of Opera on Android 10 or newer.",
+                    ),
+                },
+                {
+                    "id": "jetpac-eterna-free-esim",
+                    "value": ("每年 4×100MB", "4x100MB a year"),
+                    "gate": (
+                        "一次领取长期有效，每满 2 个月再领 100MB；WhatsApp、地图、Uber、Grab 免流。",
+                        "Claim once and it stays valid; another 100MB unlocks every two months, and "
+                        "WhatsApp, maps, Uber and Grab do not use the allowance.",
+                    ),
+                    "note": (
+                        "限美英澳加德西意荷新法 10 国用户，注册要当地手机号接码；纯数据、不能当本国流量。",
+                        "Limited to users in 10 countries (US, UK, Australia, Canada, Germany, Spain, Italy, "
+                        "Netherlands, New Zealand, France) with a local number for the code; data-only and "
+                        "not for use at home.",
+                    ),
+                },
+            ],
+        },
+        {
+            "key": "changes",
+            "short": ("近期变动", "Changes"),
+            "h2": ("特殊规则与近期变动", "Special rules and recent changes"),
+            "lead": (
+                "免费档最容易被悄悄改掉。下面都是这一轮核验里发现的变化，出发前值得再看一眼。",
+                "Free tiers are the first thing to change quietly. These are the differences found in this "
+                "round of checks, worth a second look before you travel.",
+            ),
+            "changes": [
+                {
+                    "when": "2026-12-04",
+                    "label": ("生效", "Takes effect"),
+                    "id": "firsty-free-esim-global",
+                    "text": (
+                        "Firsty Free 在中国内地、埃及、沙特、阿联酋等 26 地停用，看广告不再给流量、已攒的也连不上；"
+                        "港澳不在调整内。20MB/条、日限 18 条、1Mbps、余额上限 200MB 不变。",
+                        "Firsty Free stops working in mainland China, Egypt, Saudi Arabia, the UAE and 22 "
+                        "other destinations: ads no longer earn data and banked data will not connect there. "
+                        "Hong Kong and Macau are not part of the change. The 20MB per ad, 18 ads a day, "
+                        "1Mbps and 200MB cap stay as they are.",
+                    ),
+                },
+                {
+                    "when": "2026-05-06",
+                    "label": ("已结束", "Ended"),
+                    "id": "sim-local-free-trial-500mb",
+                    "text": (
+                        "Sim Local 公告免费试用结束，官网与 App 都没有领取入口；网传区域码 EXPERTASIA "
+                        "2026-12-03 结账实测已失效。",
+                        "Sim Local announced the end of its free trial, and neither the site nor the app has "
+                        "a claim entry any more; the circulating EXPERTASIA code failed at checkout on "
+                        "3 Dec 2026.",
+                    ),
+                },
+                {
+                    "when": "2026-11-27",
+                    "label": ("已结束", "Ended"),
+                    "id": "airhub-free-trial-200mb",
+                    "text": (
+                        "Airhub 的 200MB/3 天免费试用到期下线，条目已归档，只作查档。",
+                        "Airhub's 200MB for 3 days trial went offline and the entry is archived for reference only.",
+                    ),
+                },
+                {
+                    "when": "2027-01-01",
+                    "label": ("改价", "Price change"),
+                    "id": "povnomad-free-try-esim",
+                    "text": (
+                        "POVNOMAD 试用从 €0 改为 €1.49，想免费领要在 2026-12-31 前下单。",
+                        "POVNOMAD's trial moves from EUR 0 to EUR 1.49, so place the order before 31 Dec 2026 "
+                        "to get it free.",
+                    ),
+                },
+                {
+                    "when": "2026-12-01",
+                    "label": ("口径变", "Changed"),
+                    "id": "redbull-mobile-free-esim",
+                    "text": (
+                        "Red Bull MOBILE 改为纯数据产品，不再配奥地利号段，收不到任何验证码。",
+                        "Red Bull MOBILE is now data-only with no Austrian number, so it cannot receive any "
+                        "verification code.",
+                    ),
+                },
+                {
+                    "when": "2026-12-01",
+                    "label": ("降档", "Downgraded"),
+                    "id": "gigsky-visa-complimentary-data",
+                    "text": (
+                        "GigSky×Visa 的 U.S. Bank Altitude Connect 档从 5GB/15 天降回通用 1GB/15 天。",
+                        "The GigSky x Visa tier for U.S. Bank Altitude Connect fell from 5GB for 15 days back "
+                        "to the standard 1GB for 15 days.",
+                    ),
+                },
+                {
+                    "when": "2026-11-26",
+                    "label": ("降档", "Downgraded"),
+                    "id": "eskimo-free-esim",
+                    "text": (
+                        "Eskimo 官方免费档从 500MB 降到 250MB，旧码 FREE500MB 已从官方页撤下。",
+                        "Eskimo cut its official free allowance from 500MB to 250MB and removed the old "
+                        "FREE500MB code from its page.",
+                    ),
+                },
+            ],
+        },
+    ],
+    "table": {
+        "key": "pick",
+        "short": ("怎么选", "Pick"),
+        "h2": ("一眼看懂怎么选", "Which one to pick"),
+        "lead": (
+            "同一档额度下，先看门槛再比流量：不用绑卡的优先，能开热点的加分，只有几天有效期的只当落地应急。",
+            "At the same allowance, compare the strings before the gigabytes: no-card offers first, "
+            "hotspot support is a bonus, and anything valid for a few days is for arrival day only.",
+        ),
+        "caption": (
+            "按住法从易到难排；「大陆」列按站内判据：允许在线开卡且漫游清单含中国内地。",
+            "Ordered from the easiest claim to the most conditional; the Mainland column follows our "
+            "rule: online activation allowed and mainland China in the roaming list.",
+        ),
+        "head": (("品牌", "Brand"), ("额度", "Allowance"), ("门槛 / 代价", "Strings attached"), ("大陆", "Mainland"), ("有效期", "Validity")),
+        "rows": [
+            {"id": "roamless-free-trial-500mb", "value": ("$1.25≈500MB", "$1.25 = 500MB"), "gate": ("激活即到账，不绑卡", "Credits on activation, no card"), "life": ("不过期", "No expiry")},
+            {"id": "nomad-trial-esim", "value": ("1GB", "1GB"), "gate": ("免绑卡，可热点", "No card, hotspot"), "life": ("3 天", "3 days")},
+            {"id": "eskimo-free-esim", "value": ("250MB", "250MB"), "gate": ("填码 FREE250MB", "Code FREE250MB"), "life": ("不过期", "No expiry")},
+            {"id": "gigsky-free-esim", "value": ("100MB", "100MB"), "gate": ("免绑卡，一人一次", "No card, once"), "life": ("7 天", "7 days")},
+            {"id": "povnomad-free-try-esim", "value": ("100MB", "100MB"), "gate": ("只填邮箱，含中国内地", "Email only, includes China"), "life": ("7 天", "7 days")},
+            {"id": "redbull-mobile-free-esim", "value": ("1.1GB", "1.1GB"), "gate": ("社区码 TRAVELDEALZ", "Code TRAVELDEALZ"), "life": ("约 1 年", "About a year")},
+            {"id": "firsty-free-esim-global", "value": ("360MB/天", "360MB/day"), "gate": ("看广告，限速 1Mbps", "Ads, 1Mbps"), "life": ("余额 7 天", "Bank 7 days")},
+            {"id": "instabridge-free-esim-us", "value": ("首月 1GB", "1GB first month"), "gate": ("美国地址+验卡，带美国号", "US address, card check, US number"), "life": ("按账期", "Per cycle")},
+            {"id": "roam-app-quest-free-esim", "value": ("≈700MB", "About 700MB"), "gate": ("注册+打卡+广告", "Sign-up, check-in, ad"), "life": ("不过期", "No expiry")},
+            {"id": "airnova-checkin-esim-balance", "value": ("签到余额", "Check-in credit"), "gate": ("签到，细则未公开", "Check-ins, rules unpublished"), "life": ("按套餐", "Per plan")},
+            {"id": "holafly-always-on-1gb-monthly", "value": ("1GB/月", "1GB/month"), "gate": ("先买任一 eSIM", "Buy any eSIM first"), "life": ("每 30 天", "Every 30 days")},
+            {"id": "gigsky-visa-complimentary-data", "value": ("1–3GB", "1-3GB"), "gate": ("合格 Visa 卡", "Qualifying Visa"), "life": ("15 天", "15 days")},
+            {"id": "trip-com-member-free-esim", "value": ("1GB/3天起", "From 1GB/3d"), "gate": ("白金及以上会员", "Platinum or above"), "life": ("3–5 天", "3-5 days")},
+            {"id": "klook-rewards-free-esim", "value": ("500MB–3GB", "500MB-3GB"), "gate": ("注册/等级券，需买 eSIM", "Tier voucher, with purchase"), "life": ("1–7 天", "1-7 days")},
+            {"id": "opera-android-free-esim-3gb", "value": ("3GB", "3GB"), "gate": ("11 个市场专属", "11 markets only"), "life": ("3 天", "3 days")},
+            {"id": "jetpac-eterna-free-esim", "value": ("100MB×4/年", "100MB x4/year"), "gate": ("10 国手机号接码", "Local number in 10 countries"), "life": ("长期", "Long-term")},
+        ],
+    },
+    "caveats": {
+        "key": "checks",
+        "short": ("提醒", "Checks"),
+        "h2": ("领之前先看清这三件事", "Three things to check before you claim"),
+        "items": [
+            {
+                "icon": "info",
+                "t": ("纯数据，没有号码", "Data only, no number"),
+                "b": (
+                    "除 Instabridge 带 +1 美国号外，上面这些免费档都是纯流量：收不到银行、微信、Telegram 的登录验证码。"
+                    "需要号码就另配一张保号卡，别拿旅行 eSIM 当主号。",
+                    "Apart from Instabridge with its +1 US number, every free offer here is data-only: no bank, "
+                    "WeChat or Telegram verification codes. Keep a separate number if you need one and do not "
+                    "use a travel eSIM as your main line.",
+                ),
+            },
+            {
+                "icon": "esim",
+                "t": ("云开与大陆漫游门槛", "Cloud activation and mainland roaming"),
+                "b": (
+                    "站内「大陆可用」的判据只有两条：允许在线开卡（云开），且漫游清单含中国内地。可用不等于能翻墙，"
+                    "多数官网没说明数据是否绕开本地网络限制；国行手机多数不支持 eSIM，要写进实体 eUICC 卡。",
+                    "Our mainland-China mark needs two things: the brand allows online activation and its "
+                    "roaming list includes mainland China. Working there does not mean it bypasses local "
+                    "network restrictions, most sites do not say, and most China-market phones need a "
+                    "physical eUICC card to hold the profile.",
+                ),
+            },
+            {
+                "icon": "warn",
+                "t": ("非货币代价", "The non-cash cost"),
+                "b": (
+                    "限一次、限速 1Mbps、每天看广告、余额 7 天过期、领了试用就没有首购折扣，这些都是成本。免费档还随时"
+                    "可能改名单，Firsty 的 26 地停用就是最近的例子，出发前回官网再核一次。",
+                    "One claim per user, a 1Mbps cap, daily ads, data that expires in 7 days and losing the "
+                    "first-purchase discount are all costs. Free tiers also change their lists without notice, "
+                    "as Firsty just did in 26 places, so recheck the official page before you travel.",
+                ),
+            },
+        ],
+    },
 }
 
 # ---------------------------------------------------------------- 合规页面（AdSense）

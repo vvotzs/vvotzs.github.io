@@ -174,6 +174,11 @@ def check_jsonld(root: Path = ROOT, expected_howto: dict[str, bool] | None = Non
             p = root / rel
             if p.exists():
                 pages.append(p)
+    # 常青指南页：/guides/<slug>/ 与 /en/guides/<slug>/
+    for rel in root.glob("guides/*/index.html"):
+        pages.append(rel)
+    for rel in root.glob("en/guides/*/index.html"):
+        pages.append(rel)
 
     if not pages:
         return ["没有找到任何 HTML 产物（先跑 build_site.py）"]
@@ -224,6 +229,11 @@ def check_jsonld(root: Path = ROOT, expected_howto: dict[str, bool] | None = Non
         ):
             # 合规页只要一段 WebPage + BreadcrumbList（没有列表、没有 Offer）
             for wanted in ("WebPage", "BreadcrumbList"):
+                if wanted not in types:
+                    errors.append(f"{rel}：缺 {wanted}")
+        elif "/guides/" in rel or rel.startswith("guides/"):
+            # 指南页：Article + BreadcrumbList（没有商品 / 列表结构）
+            for wanted in ("Article", "BreadcrumbList"):
                 if wanted not in types:
                     errors.append(f"{rel}：缺 {wanted}")
         elif "/category/" in rel or rel.startswith("category/") or rel in (

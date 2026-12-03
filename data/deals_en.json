@@ -12147,5 +12147,135 @@
   ],
   "risk": "The $700 depends on real payroll or pension deposits for 4 months, so students and anyone without Canadian payroll do not qualify. The 5 Visa Debit purchases count only online or in store outside Canada, not in Canadian stores. Bonuses arrive about 7-8 months after opening, not immediately. The C$30.95 monthly fee is waived only with a C$6,000 daily balance or C$100,000 total relationship balance, and otherwise eats the bonus. Anyone who held a Scotiabank chequing account or credit card in the past 2 years loses the matching tier.",
   "source": "Scotiabank official Ultimate Package page and the Scotiabank Cash Bonus Bundle Offer Terms and Conditions read on 2026-12-03: offer from 2026-10-30 to 2027-03-04 with the $700 Package Bonus, $200 Registered Bundle Bonus and $100 Credit Card Bundle Bonus paid about 7/8/8 months later; the Ultimate Package costs C$30.95 a month, waived with a C$6,000 daily balance or C$100,000 total relationship balance"
+ },
+ "edgi-offline-ai-android": {
+  "title": "[Global] Edgi: 8 kinds of on-device AI on Android, free with no ads or sign-in (Android 8.0+)",
+  "highlight": "An offline AI app from NNOpt: SmolLM2, Granite, Qwen2.5 and Bonsai 1-bit models run on the phone for chat, vision, Whisper transcription, offline voices, music, speech translation, voice cloning and depth, with no account, no ads and no upload",
+  "regions": "[Global] Android 8.0+ only (no iOS or desktop); install from Google Play, best on Qualcomm Adreno GPUs, and large models need 6GB of RAM or more",
+  "value": "Free (no IAP)",
+  "content": "Edgi is an on-device AI app from NNOpt on Google Play (5.0 stars, 1,000+ downloads, v1.0.9). Inside is a browsable catalog of open models: chat runs SmolLM2, Granite, Mamba, OpenELM, LFM2.5, Qwen2.5 and Bonsai 1-bit, alongside vision, Whisper transcription, offline voices from Kokoro, MMS-TTS and Pocket-TTS, MusicGen music, SeamlessM4T speech translation, OpenVoice V2 voice cloning and depth estimation. Download a model once and it runs with no internet; prompts, microphone audio and photos are never uploaded, and there is no account and no advertising. The engine underneath is NNOpt's own OpenCL runtime adreno-llms (Apache-2.0), tuned for Qualcomm Adreno 6xx and 8xx, so a large model such as Bonsai 27B only runs on higher-end Adreno 8xx phones.",
+  "conditions": "Android 8.0 or newer and install from Google Play; no iOS or desktop build; models take hundreds of MB up to several GB, and large models need 6-8GB of RAM and an Adreno GPU to stay usable; there is no cloud compute and results depend on the phone; in mainland China you need access to Google Play.",
+  "steps": [
+   "Search for Edgi on Google Play (package com.edgi.app) and install it; no sign-in is needed",
+   "Open the model catalog and start with a 135M-350M model to gauge speed on your phone",
+   "Once a model is downloaded it works offline: pick one each for chat, vision, transcription and voice",
+   "Keep Bonsai 27B for high-end Adreno 8xx phones and fall back to a small model when it stalls"
+  ],
+  "risk": "Android only, with no iOS or desktop version. Model files are large and Bonsai 27B crawls on low-end phones. Only the inference engine is open source, not the whole app. It is maintained by one developer, so updates and long-term availability are not guaranteed. If you cannot use Google Play there is no official alternative download.",
+  "source": "Google Play listing read on 3 Dec 2026 (NNOpt, v1.0.9, updated 31 Oct 2026, 5.0 stars from 26 reviews, 1,000+ downloads, requires Android 8.0+, data-safety declaration of no collection or sharing, description listing the eight on-device modes and the adreno-llms engine) + GitHub a8nova/adreno-llms (Apache-2.0 OpenCL inference engine for Adreno 6xx/8xx)"
+ },
+ "box-offline-ai-android": {
+  "title": "[Global] Box: 1,073-star offline AI suite for Android with image generation, cut-outs, RAG and MCP (Apache-2.0)",
+  "highlight": "A security-hardened fork of Google AI Edge Gallery: run llama.cpp, LiteRT and GGUF models locally, plus text-to-image, offline music, U2-Net cut-outs, upscaling, speech translation, document RAG and an MCP server, with no API key and full offline use",
+  "regions": "[Global] Android only; install the Main or Custom ROM APK from GitHub Releases or Obtainium, and large models need 6-8GB of RAM or more",
+  "value": "Free (Apache-2.0)",
+  "content": "Box is an Android local AI suite maintained by jegly: 1,073 stars, latest v3.5.8, Apache-2.0, and a security-hardened fork of Google AI Edge Gallery (not an official Google product). GitHub Releases ships two APKs, Main for stock Android and custom-rom-support for LineageOS, GrapheneOS and CalyxOS, and Obtainium can track updates. It runs local models through llama.cpp, LiteRT and GGUF import with Snapdragon NPU, Tensor G5/G6 and MediaTek acceleration, and adds text-to-image (Bonsai Image 4B, FLUX.2 klein, Z-Image Turbo), offline music and sound, built-in U2-Net background removal, upscaling and photo erase, face recognition, speech translation and voice input, multilingual TTS, document analysis and RAG, and an MCP server. No account or API key is needed and models run offline once downloaded; chat history is encrypted with SQLCipher behind an optional biometric lock. The author says the app has passed 50,000 downloads.",
+  "conditions": "Android only; install the APK from GitHub Releases or Obtainium (Main for stock Android, custom-rom-support for LineageOS, GrapheneOS and CalyxOS); large models and image generation need 6-8GB of free RAM and enough storage; no iOS or desktop build; sideloading requires allowing unknown sources.",
+  "steps": [
+   "Download the latest APK from GitHub Releases: Main for stock Android, custom-rom-support for LineageOS, GrapheneOS or CalyxOS",
+   "Or install Obtainium, paste https://github.com/jegly/Box and filter for Main or custom-rom-support",
+   "Open the app and download an LLM or image model from its library, checking the RAM requirement first",
+   "Turn on the biometric lock in settings, and enable the MCP server only when you want to connect external tools"
+  ],
+  "risk": "It is not an official Google product, so judge its trustworthiness yourself despite the AI Edge Gallery base. Large models and image generation tax RAM and cooling, and mid-range phones throttle. Use the GitHub repository as the entry point. Check the signature and source of any sideloaded APK. No cloud credits are included.",
+  "source": "GitHub jegly/Box read on 3 Dec 2026 (1,073 stars, 79 forks, v3.5.8, LICENSE is Apache-2.0, a security-hardened fork of Google AI Edge Gallery, Main and custom-rom-support APKs, Obtainium install, built-in U2-Net cut-outs, text-to-image and MCP server)"
+ },
+ "yourdevice-browser-ai-toolbox": {
+  "title": "[Global] YourDevice: 79 free in-browser AI and productivity tools, no sign-up, unlimited (WebGPU)",
+  "highlight": "79 tools that run inside the browser across 10 groups: local AI chat, Whisper transcription and translation, vocal removal, AI cut-outs, 2x-4x upscaling and photo restoration, PDF redaction and face or plate blur, 11 PDF editing and conversion tools, OCR and handwriting, audio to MIDI, and 36 image, audio and video converters, all free, unlimited and with no uploads",
+  "regions": "[Global] Open it in a browser (desktop works best); it runs locally on WebGPU, WebNN and WASM and works offline after the first load",
+  "value": "100% free (no account)",
+  "content": "YourDevice is a browser-only toolbox: on 3 Dec 2026 its site listed 79 tools in 10 groups, covering transcription and AI (Whisper transcription, subtitle translation, meeting notes, private AI chat), photo enhancement (background removal, 2x and 4x upscaling, old-photo restoration, portrait blur, SDR to HDR), privacy (PDF redaction, automatic face and plate blur, metadata removal), audio (vocal removal, voice cleanup, TTS, voice changer), 11 PDF editing and conversion tools, OCR and handwriting recognition, audio to MIDI and tuning, quick image edits, plus 16 image converters and 20 audio and video converters. The site states it is 100% free, unlimited, needs no account, never uploads files and works offline after the first load, with the work done in the browser through WebGPU, WebNN and WASM. Its speech engine, @yourdevice/engine, is open source under MIT; the site itself is a free online toolset.",
+  "conditions": "Open the site in a recent Chrome, Edge or Safari with WebGPU, no sign-up needed; the first load downloads models and later runs can go offline; large files, upscaling and transcription need plenty of GPU and RAM, so some tools are slow or unavailable on phones; the site itself is not open source, only the speech engine is.",
+  "steps": [
+   "Open yourdevice.app and pick a tool from a category; no login is needed",
+   "Wait for the model to download on first use, after which the same browser can run offline",
+   "For sensitive files, switch off the network and process them locally; nothing goes to a server",
+   "Run heavy jobs such as transcription or upscaling in a desktop browser"
+  ],
+  "risk": "The site is closed source and only its speech engine is MIT licensed. The first load downloads models, which takes a while on slow connections. Upscaling, transcription and video conversion need GPU memory and can fail on phones. A browser update or a cleared cache means downloading the models again. The tool count and categories change with the site.",
+  "source": "yourdevice.app read on 3 Dec 2026 (79 tools in 10 groups, 100% free, no account, works offline after first load, files never uploaded) + GitHub CphVisuals/yourdevice-engine (MIT, @yourdevice/engine, Whisper on WebGPU/WASM with WebNN acceleration)"
+ },
+ "prompt-motion-ai-motion-library": {
+  "title": "[Global] Prompt Motion: 243 Claude motion-graphics videos, each with the original prompt or skill (free)",
+  "highlight": "A motion-graphics case library launched on 5 Oct 2026: every entry plays a video made with Claude Opus and then gives the full prompt behind it, or an installable skill, credits the creator on X and links back to the post, all free to browse and copy with no sign-in",
+  "regions": "[Global] Open it in a browser; reproducing a video needs your own Claude plus a renderer such as Remotion or HyperFrames",
+  "value": "Free (no sign-in)",
+  "content": "Prompt Motion is an AI motion-graphics case library launched on 5 October 2026. Each entry plays a short motion video made with Claude Opus and then shows the complete prompt that produced it; entries marked Skill instead link to an installable set of instructions. The videos come from creators on X, each entry credits the author and links back to the original post, and the prompt can be copied and adapted for your own project. The FAQ states that browsing and copying are free, and the site also offers a free Customize a prompt tool that rewrites a prompt for your purpose, format and colours, plus templates the team wrote and tested themselves. The site says videos are mostly made with Claude Opus and rendered with Remotion, HyperFrames or plain HTML, and that it is funded by two sponsored slots a week. To submit a video, paste the link to your X post in the Submit form and it is checked by hand.",
+  "conditions": "Open the site to browse and copy, with no sign-in and no paywall; reproducing a video needs your own Claude (Opus works best) and a renderer such as Remotion or HyperFrames; prompts belong to their creators, so check commercial use yourself; the newsletter only needs an email address.",
+  "steps": [
+   "Open prompt-motion.com and pick a video from the thumbnails",
+   "Open the entry and copy the full prompt, or install the skill when the entry is marked Skill",
+   "Paste the prompt into Claude and adapt the brand, copy and aspect ratio",
+   "Render and export the video with Remotion, HyperFrames or plain HTML"
+  ],
+  "risk": "The examples are other people's work: the prompt is copyable, but the footage and commercial rights need checking on the original post. Results depend on Claude Opus and the renderer and drift with another model. The official templates cover common cases only, and complex shots still need editing. Sponsored slots and submissions change continuously, so the number of entries follows the site.",
+  "source": "prompt-motion.com read on 3 Dec 2026 (launched 5 Oct 2026, FAQ states 243 videos, each entry gives the full prompt or skill and links back to the X post, free to copy, free Customize a prompt tool, official tested templates, Claude Opus with Remotion, HyperFrames or HTML, two sponsored slots a week, hand-checked submissions)"
+ },
+ "google-ai-edge-gallery": {
+  "title": "[Global] Google AI Edge Gallery: Google's on-device model playground with offline chat, vision and transcription (Android/iOS/macOS)",
+  "highlight": "An official Research at Google app with 25,558 stars: run Gemma 4, EmbeddingGemma 2 and custom models on the phone, with offline chat, Agent Skills, media search, video moment finding, image questions, live speech transcription and translation, and Prompt Lab, all 100% offline once a model is downloaded",
+  "regions": "[Global] Android 12+, iOS 17+ and macOS; install from Google Play, the App Store, the macOS download or the APK on GitHub Releases",
+  "value": "Free (Apache-2.0)",
+  "content": "Google AI Edge Gallery is an experimental Research at Google app (25,558 stars, Apache-2.0) that runs open models on the device itself. Google Play, the App Store and macOS each have an official build, and users without Google Play can install the APK from GitHub Releases. It covers offline chat with voice input and read-aloud, Agent Skills that can load from a URL or community skills, instant media search, video moment finding, image questions, audio transcription with live translation, Prompt Lab controls for temperature and top-k, plus model management and benchmarking. Models download inside the app and custom models can be loaded too, including Gemma 4 and EmbeddingGemma 2; every inference runs locally, works offline, and prompts and photos are never uploaded. The README marks it as an experimental beta for Android 12 and up and iOS 17 and up.",
+  "conditions": "Android 12+, iOS 17+ or macOS; install from the official stores, or an APK from GitHub Releases when Google Play is unavailable; models are separate downloads of several GB, so leave enough storage; it is an experimental beta and features and model lists change; no cloud compute is included.",
+  "steps": [
+   "Install from Google Play, the App Store or the macOS download, or get the APK from GitHub Releases",
+   "Open the app and download a model such as Gemma 4, or load your own",
+   "Turn off the network and try chat, vision, media search and transcription to confirm everything runs locally",
+   "Use Prompt Lab for parameters, and enable Agent Skills when you want tools"
+  ],
+  "risk": "Google marks it an experimental beta, so interfaces and model support change. Models are several GB and low-end phones can run out of memory. Everything runs locally with no cloud credits. The macOS build is not feature-identical to mobile, per the README and Wiki. Check the source of any sideloaded APK.",
+  "source": "GitHub google-ai-edge/gallery read on 3 Dec 2026 (25,558 stars, 2,871 forks, Apache-2.0, Android 12+ and iOS 17+, Google Play, App Store and macOS downloads plus a GitHub Releases APK, Gemma 4 and EmbeddingGemma 2, Agent Skills, Instant Media Search, Video Moment Finder and Prompt Lab)"
+ },
+ "fathom-free-meeting-notes": {
+  "title": "[Global] Fathom free plan: unlimited meeting recording and transcription with instant AI notes (advanced summaries capped)",
+  "highlight": "The individual free tier records and transcribes meetings without a time limit and includes instant AI recaps, clips and cross-meeting search, with bot-free capture on Mac in beta; advanced summaries, AI action items and Ask Fathom are marked Limited use",
+  "regions": "[Global] Sign up online; the free tier is for individuals, while shared workspaces and CRM sync are paid; bot-free capture is a Mac beta",
+  "value": "Unlimited rec.",
+  "content": "Fathom is a well-established AI meeting recorder, and its pricing page describes the individual free tier: meeting recording and transcription with no time cap or count, instant AI recaps, clips and playlists, cross-meeting search, and integrations with LLMs such as ChatGPT and Claude; capture can use a bot or, on Mac, a bot-free mode in beta. On the free tier, advanced summaries, AI action items, Ask Fathom, custom templates and Zapier are marked Limited use, and the page gives no exact numbers; full advanced summaries and action items start on Premium ($16-20 a month), while shared workspaces, CRM sync and HIPAA support sit on the team plans.",
+  "conditions": "Sign up for the free tier with an account; advanced summaries, AI action items and Ask Fathom are capped and the site only says Limited use; bot-free capture is Mac beta only; team workspaces, CRM sync and SSO are paid; recordings and transcripts live in Fathom's cloud, so check the privacy terms for sensitive meetings.",
+  "steps": [
+   "Sign up at fathom.video with email or Google and choose the Free plan",
+   "Install the desktop app or browser extension and connect your calendar for automatic capture",
+   "After each call, read the instant recap, clips and full-text search on the web and export when needed",
+   "Watch the usage notice before relying on advanced summaries and decide whether to upgrade"
+  ],
+  "url": "https://fathom.video/pricing",
+  "risk": "The free tier's advanced features are capped rather than unlimited, and the site does not publish the exact numbers, so heavy use hits the wall. Bot-free capture is Mac beta only. Feature tiers are dense with upgrade prompts. Recordings and transcripts sit in Fathom's cloud, so confirm compliance before recording confidential meetings.",
+  "source": "Fathom pricing page read on 3 Dec 2026 (Free: unlimited recording and transcription, instant AI summaries, clips, playlists, search and LLM integrations; advanced summaries, AI action items, Ask Fathom, templates and Zapier marked Limited use; Premium $16-20 a month; bot-free capture as a Mac beta)"
+ },
+ "impeccable-design-skills": {
+  "title": "[Global] Impeccable: 24 design commands and 62 AI-slop rules for your coding agent (121,036 stars, Apache-2.0)",
+  "highlight": "One npx impeccable install adds it to Claude Code, Cursor, Codex CLI, Copilot, Gemini CLI or OpenCode: 24 design commands such as polish, bolder, critique and audit, plus 62 deterministic AI-slop rules that need no LLM and no API key",
+  "regions": "[Global] Local Node and npx with a supported coding agent; the detector also runs on its own in a terminal or CI",
+  "value": "Free (Apache-2.0)",
+  "content": "Impeccable is a design vocabulary for coding agents. Run npx impeccable install in the project root, reload the agent and run /impeccable init; it reads the code and writes PRODUCT.md, and every later command works from that context. The 24 commands fall into groups: steer (bolder, quieter, distill, colorize, typeset, layout, animate, delight, overdrive), review (critique, audit), finish (polish, harden, clarify, adapt, optimize, onboard), iterate (live, generate) and setup (shape, init, document, extract). The 62 deterministic rules catch AI-template tells such as Inter everywhere, purple-to-blue gradients, cards nested in cards and gray text on colour, plus problems like cramped padding and skipped headings, all without an LLM. The CLI runs alone too: npx impeccable detect src/ or a rendered page, with --json, --github and --sarif output.",
+  "conditions": "Needs Node and npx plus a supported coding agent (Claude Code, Cursor, Codex CLI, Copilot, Gemini CLI, OpenCode and others); install changes project config and adds a hook, so read what it writes; live mode is for a local checkout, never a deployed site; the 62 rules are heuristics and need human judgement on false positives.",
+  "steps": [
+   "Run npx impeccable install in the project root and reload the coding tool",
+   "Run /impeccable init in the agent and fill the gaps it asks about in PRODUCT.md",
+   "Use /impeccable critique and audit to get a score and P0-P3 issues, then polish",
+   "To block new issues in CI, run npx impeccable detect --sarif src/"
+  ],
+  "url": "https://github.com/pbakaus/impeccable",
+  "risk": "The install writes skills and hook configuration, so review the changes before committing. The 62 rules are static heuristics with false positives and still need a human eye. Live mode only edits a local checkout, so do not point it at a live site. The project moves fast, so the number of commands and rules changes.",
+  "source": "GitHub pbakaus/impeccable read on 3 Dec 2026 (121,036 stars, 7,297 forks, Apache-2.0, npx impeccable install, /impeccable init, 24 commands, 62 deterministic rules, support for Claude Code, Cursor, Codex CLI, Copilot, Gemini CLI, OpenCode and others) plus impeccable.style"
+ },
+ "follow-builders-digest-skill": {
+  "title": "[Global] follow-builders: a daily AI-builder and podcast digest skill with no API keys (7,200 stars)",
+  "highlight": "A free skill for OpenClaw, Claude Code and similar agents: the author's server already collects 6 AI podcasts, 26 AI builders on X and the Anthropic Engineering and Claude Blog feeds, so your agent needs no X or YouTube API key to produce a daily or weekly digest in English, Chinese or both",
+  "regions": "[Global] Install it in OpenClaw or Claude Code; it fetches a central feed online and can deliver to Telegram, Discord, WhatsApp, email or the chat",
+  "value": "Free (agent skill)",
+  "content": "follow-builders is an information-digest skill built on the idea of following builders rather than influencers. The author's central service collects 6 AI podcasts (Latent Space, Training Data, No Priors, Unsupervised Learning, The MAD Podcast and AI & I), posts from 26 AI builders on X, and full articles from the Anthropic Engineering and Claude Blog into one daily feed. Your agent makes a single HTTP request for that feed and turns it into a daily or weekly digest using plain-text prompt files, so it spends none of your own X or YouTube quota and needs no API key. Install it by cloning the repository into ~/skills/follow-builders for OpenClaw or ~/.claude/skills/follow-builders for Claude Code, running npm install in scripts, then saying set up follow builders in the chat and choosing frequency, language and delivery. The summary style can be changed in conversation or by editing the English prompt files under prompts/.",
+  "conditions": "An AI agent (OpenClaw, Claude Code or similar) and Node are required; after installation it needs internet access to fetch the central feed; Telegram or email delivery keys stay in ~/.follow-builders/.env on your machine; the repository has no LICENSE file, so ask the author before commercial use or redistribution; content comes from public pages and posts and depends on the author's central service.",
+  "steps": [
+   "Clone the repository into ~/skills/follow-builders or ~/.claude/skills/follow-builders",
+   "Run npm install inside the scripts folder",
+   "Tell the agent set up follow builders or /follow-builders and pick frequency, language and delivery",
+   "Change the summary style in conversation or by editing the prompt files under prompts/"
+  ],
+  "risk": "It depends on the author's central service, so it stops working if the feed stalls or changes. The repository has no LICENSE file, so confirm permission before redistributing. Summary quality depends on the agent and prompts, and long podcasts can be over-compressed. Telegram or email keys live on your machine and must be set again on a new device. The list of 26 builders is curated centrally and cannot be extended locally.",
+  "source": "GitHub zarazhangrui/follow-builders read on 3 Dec 2026 (7,200 stars, 918 forks, created 14 Mar 2026, default branch main, no License in the repository metadata; README lists 6 podcasts, 26 builders, Anthropic Engineering and Claude Blog, the central feed and the no-API-key setup)"
  }
 }
