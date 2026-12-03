@@ -293,9 +293,27 @@ button{ font-family: inherit; }
   box-shadow: 0 4px 14px -7px rgba(224,109,14,.75), inset 0 1px 0 rgba(255,255,255,.85);
 }
 .top-guides:focus-visible{ outline: 2px solid rgba(243,128,32,.6); outline-offset: 3px; }
+/* 桌面（≥1081，2026-12-04）：「实操指南」胶囊右缘对齐 .shell 内容右缘
+   （1120 定宽居中、右侧 92px 留给滑轨），统计胶囊再让出 104px 不与它相撞。 */
+@media (min-width: 1081px){
+  .topbar-stats{ margin-right: 104px; }
+  .top-guides{ right: max(92px, calc((100% - 1120px) / 2 + 92px)); }
+}
+/* 「排序由 AI 综合打分生成」：桌面改挂到首屏更新时间之后（.hm-rank），顶栏小字只留手机 */
+.hm-rank{ display: inline; }
+@media (min-width: 769px){
+  .topbar-rank-note{ display: none; }
+}
 /* 平板（≤1080）：滑轨靠右 8px，胶囊右内距跟着滑轨中线走 */
 @media (max-width: 1080px){
   .top-guides{ right: 20px; }
+}
+/* 窄桌面 / 平板 / 安卓「桌面版网站」（769–1080，2026-12-04）：胶囊（right:20）会压在
+   「已归档」上。这一段把「已归档」收掉（与手机同口径，入口仍在滑轨 / 页脚 / 归档页），
+   统计胶囊再右让 44px，给「实操指南」留净空。 */
+@media (max-width: 1080px) and (min-width: 769px){
+  .topbar-stats{ margin-right: 44px; }
+  .topbar-stats .stats-pill.stone{ display: none; }
 }
 /* 手机（≤768）：滑轨靠右 2px、宽 34，胶囊收到 28 高 / 58 宽，右内距 7px；
    同排的「已归档」胶囊隐藏——390px 下它原本就被旧的 30px 方块压掉数字，
@@ -316,8 +334,8 @@ button{ font-family: inherit; }
   .top-guides-t{ display: none; }
   .top-guides-s{ display: block; }
   /* 统计胶囊给胶囊让出净空（中文 39+5 / 英文 Guides 52+5），否则会压在「即将截止」上 */
-  .topbar-stats{ margin-right: 46px; }
-  html[lang="en"] .topbar-stats{ margin-right: 58px; }
+  .topbar-stats{ margin-right: 50px; }
+  html[lang="en"] .topbar-stats{ margin-right: 62px; }
   /* 「已归档」胶囊：390 下原本就被旧徽标压掉数字，这里收掉，归档入口仍在右侧滑轨 / 页脚 / 归档页 */
   .topbar-stats .stats-pill.stone{ display: none; }
 }
@@ -326,16 +344,6 @@ button{ font-family: inherit; }
   .top-guides::after{ animation: none; opacity: 0; }
 }
 
-/* 页脚「实操指南 / Guides」：顶栏胶囊只在首页，全站其余页面靠这一个词进汇总页。
-   与旁边三个合规链接同一号字、同一行，只把字色提到焦糖棕做区分。 */
-.foot-guides{
-  color: #9A4A10;
-  font-weight: 700;
-  text-decoration: none;
-  white-space: nowrap;
-}
-.foot-guides:hover{ color: #7A390C; text-decoration: underline; text-underline-offset: 2px; }
-.foot-guides:focus-visible{ outline: 2px solid var(--amber); outline-offset: 2px; border-radius: 4px; }
 
 /* 统计徽标：全站只在顶栏保留这一份 */
 .stats-pill{
@@ -770,17 +778,10 @@ main{ padding-bottom: 0; }
   .module-peek{ gap: 14px; }
   .module-peek .see-all{ font-size: 11.5px; line-height: 1.3; }
 }
-/* 手机（≤600px）：底部这行「还有 N 条没展开 查看全部 M 条 →」固定折成两行居中。
-   以前两句都 nowrap，条数短的一句（还有 18 条没展开 · 查看全部 43 条 →）挤得进一行，
-   长的一句（113/139）才折两行，同一屏上下两种风格（Zov 12-02 实拍「漏网之鱼」）。
-   只有一句的「查看全部 16 条 + 分类名 →」也按同样口径各占一行，全站一个样子。
-   桌面上两句仍同行内联，中间只留一个空格。 */
-@media (max-width: 600px){
-  .module-peek .see-all .sa-more,
-  .module-peek .see-all .sa-go,
-  .module-peek .see-all .sa-lead,
-  .module-peek .see-all .sa-tail{ display: block; text-align: center; }
-}
+/* 底部「查看全部 M 条 →」/「查看全部 N 条 + 分类名 →」：双端都只占一行，
+   放不下时分类名那段省略号截断（2026-12-04 Jun：去掉「还有 N 条没展开」与手机强制两行）。 */
+.module-peek .see-all{ display: flex; align-items: baseline; justify-content: center; gap: .3em; white-space: nowrap; overflow: hidden; }
+.module-peek .see-all .sa-tail{ min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 
 /* ------------------------------------------- 首页瘦身：查看全部 / 搜索结果行 */
 /* 首页每个分类只内联按 S 分前 25 条，其余全部在分类目录页；底部这颗胶囊是那批条目的去路。
@@ -811,12 +812,6 @@ main{ padding-bottom: 0; }
 }
 .see-all:hover{ color: #7A390C; text-decoration-color: currentColor; }
 .see-all:active{ color: var(--caramel); }
-/* 板块全库条数超过首页内联上限时，还是这一行文字，只是里面先说「还有 N 条没展开」
-   再给「查看全部 N 条 →」；条数是那句要读者看见的重点，单独给暖橙。 */
-.see-all.has-more .sa-more{ font-weight: 700; color: #B45309; }
-/* 折两行时按片段断：第一行「还有 N 条没展开」，第二行整句「查看全部 M 条 →」，
-   不让箭头单独掉到第三行（360px 实测）；两句之间只靠一个空格分隔，不再插「·」。 */
-.module-peek .sa-more,
 .module-peek .sa-go,
 .module-peek .sa-lead,
 .module-peek .sa-tail{ white-space: nowrap; }
@@ -1117,52 +1112,21 @@ html:not(.js) .module:not(.hot-strip) .pager-bar{
 .tag.cost-volume{ color: #9A4A10; background: #FFF1E6; border-color: #FCD9B6; }
 .tag.cost-invite{ color: #6B6560; background: #F7F4EE; border-color: rgba(28,25,23,.09); }
 
-/* 品牌图标下方的「大陆可用」方形印章（2026-12-01 Jun 定稿）：
-   右列「大陆」、左列「可用」，视觉是「可大 / 用陆」两行的小方印；
-   DOM 顺序仍是「大陆可用」，Googlebot 与朗读器读到的都是原词。
-   只给 cn_usable: true 的 eSIM 条目。放在左侧图标列里，宽度与图标同列，
-   不占 Row 1–3 的任何横向空间。
-
-   2026-12-01 居中重做（Jun 反馈「字往上飘、底部留白」「还可以大一些」）：
-   原先单一文本节点 + writing-mode: vertical-rl 在 Chromium 里是「块从右边缘
-   起排」，整块贴右、字形又整体偏右上，24px 里看得出空。现在改成
-   横向 2×2 网格：四个字各占一格，显式指定格子（第1字落右上、第2字右下、
-   第3字左上、第4字左下），把「可大 / 用陆」排成方印，每格独立居中，
-   横向居中由格线保证，不再受 vertical-rl 的块轴影响；
-   translateY(.1em) 抵掉中文字形在行盒里偏上的光学误差（em 随字号缩放）。
-   字号从 9/8.5 提到 9.5（手机同号），字身约 19.5×20.4px 填满 22px 内框，
-   四边留白 ≥1.7px，不压 1px 边框。英文 CN/OK 同一框，字号 10，
-   内层 .cn-e 两行居中，translateY(.06em) 同理校正。 */
 .ico-col{
   display: flex; flex-direction: column; align-items: center;
   gap: 5px; flex: 0 0 auto;
 }
 .cat-ico-col{ gap: 4px; }
-.cn-pill{
-  display: inline-grid; place-items: center; place-content: center;
-  writing-mode: horizontal-tb; text-orientation: mixed;
-  width: 24px; height: 24px; aspect-ratio: 1 / 1; box-sizing: border-box; padding: 0;
-  border: 1px solid #059669; border-radius: 4px;
-  background: #ECFDF5; color: #047857;
-  font-size: 9.5px; font-weight: 800; line-height: 1; letter-spacing: 0;
-  flex: 0 0 auto; white-space: normal;
+/* 第 3 行地区后的「· 大陆可用 / · CN OK」（2026-12-04 Jun：替换图标列下的 2×2 方印）：
+   单行绿字、无边框，固定不缩，地区文字先被省略号截断。只给 cn_usable: true 的 eSIM 条目。 */
+.cn-ok{
+  flex: none;
+  color: #047857;
+  font-weight: 600;
+  white-space: nowrap;
 }
-.cn-q{
-  display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr;
-  place-items: center; width: 100%; height: 100%;
-  transform: translateY(.1em);
-}
-.cn-q > span{ display: block; line-height: 1; }
-.cn-q > span:nth-child(1){ grid-area: 1 / 2; }  /* 大 → 右上 */
-.cn-q > span:nth-child(2){ grid-area: 2 / 2; }  /* 陆 → 右下 */
-.cn-q > span:nth-child(3){ grid-area: 1 / 1; }  /* 可 → 左上 */
-.cn-q > span:nth-child(4){ grid-area: 2 / 1; }  /* 用 → 左下 */
-.cn-pill-en{ font-size: 10px; }
-.cn-e{
-  display: flex; flex-direction: column; align-items: center; gap: 0;
-  line-height: 1.02; transform: translateY(.06em);
-}
-.cn-e > span{ display: block; }
+.cat-region.has-cn{ display: flex; gap: 4px; min-width: 0; }
+.cat-region.has-cn .cr-t{ min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
 .row3{
   margin-top: 7px;
@@ -1990,18 +1954,18 @@ html.cf-open, html.cf-open body{ overflow: hidden; }
 
 /* 固定高度 + 板内滚动：切 tab 时整块板的高度不变（过滤后整块板都没结果时由 app.js
    加 .is-empty 放开高度，不然桌面端会留一块 304px 的空白） */
+/* 2026-12-04：10 条（5 行）实际内容高 307px，原先锁 304 多出 3px，Windows / 非叠加滚动条
+   的桌面会在两块板右缘常驻一条竖滚动条。高度放到 308 刚好装下，同时隐藏滚动条外观
+   （仍可滚轮滚动，万一以后条目更多也不会被截死）。 */
 .hot-panel-body{
-  height: 304px;
+  height: 308px;
   overflow-y: auto;
   overscroll-behavior: contain;
   padding-bottom: 2px;
-  scrollbar-width: thin;
-  scrollbar-color: rgba(28,25,23,.18) transparent;
+  scrollbar-width: none;
 }
 html.js .hot-panel-body.is-empty{ height: auto; overflow: visible; padding-bottom: 0; }
-.hot-panel-body::-webkit-scrollbar{ width: 6px; }
-.hot-panel-body::-webkit-scrollbar-thumb{ background: rgba(28,25,23,.16); border-radius: 3px; }
-.hot-panel-body::-webkit-scrollbar-track{ background: transparent; }
+.hot-panel-body::-webkit-scrollbar{ display: none; width: 0; height: 0; }
 
 /* 分区标题由 tab 承担，省掉重复的一行 */
 .module.hot-strip .module-head{ display: none; }
@@ -2550,6 +2514,7 @@ footer{
   .hero-tg .hero-tg-b{ width: 18px; height: 18px; }
   .hm-long{ display: none; }
   .hm-short{ display: inline; }
+  .hm-rank{ display: none; }
 
   /* ---- 分区 ---- */
   .module{ padding: 2px 0 0; }
@@ -2619,8 +2584,6 @@ footer{
   .value{ font-size: 10px; padding: 0 4px; margin-top: 0; max-width: 46%; }
   .row2{ font-size: 11.5px; line-height: 1.4; margin-top: 2px; }
   .row2 .tag{ font-size: 9px; padding: 0 4px; margin-right: 4px; }
-  .cn-pill{ width: 24px; height: 24px; aspect-ratio: 1 / 1; box-sizing: border-box; font-size: 9.5px; }
-  .cn-pill-en{ font-size: 9.5px; }
   .row2 .caution-tag{ font-size: 9px; padding: 0 4px; margin-right: 4px; }
   .row3{
     font-size: 10.4px;
@@ -3008,6 +2971,9 @@ footer{
 /* 窄屏（iPhone SE / 360 级）：先舍「已归档」胶囊，保证 🥒 羊毛情报局 完整不截断 */
 @media (max-width: 379px){
   .topbar-stats .stats-pill.stone{ display: none; }
+  /* 360–379：顶栏已满（统计胶囊贴着左侧排，margin-right 推不动），胶囊左右内距 5→4，
+     给「即将截止」与「指南」之间让出 ≥4px 净空（2026-12-04） */
+  .topbar-stats .stats-pill{ padding-left: 4px; padding-right: 4px; }
   /* 「即将截止」现在只有一颗迷你日历，窄屏上把 tab 字号收半号，四个 tab 一行不换不溢 */
   .hot-tabs-mobile .hot-tab{ font-size: 12px; --tab-badge-space: 14px; }
 }
@@ -4862,4 +4828,11 @@ html[lang="en"] .gd-tip b::after{ content: ": "; }
   .dp-facts-2 b{ font-size: 11.4px; }
   .dp-facts li > span, .dp-meta i{ font-size: 11px; }
   .dp-actions .dp-copy{ height: 30px; padding: 0 10px; font-size: 11.5px; }
+}
+
+/* 首页「怀旧小屋·已结束活动」（2026-12-04 Jun）：桌面一次铺完 8 张，4 列 × 2 行、不翻页；
+   平板仍双列；手机一页 3 张（3·3·2），见 build_site.py 归档区 per=3。 */
+@media (min-width: 1081px){
+  html:not(.js) #archive .track,
+  html.js #archive .page{ grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }

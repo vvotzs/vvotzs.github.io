@@ -648,8 +648,8 @@
     return m;
   }
 
-  /* 桌面端板内高度锁死（.hot-panel-body 304px）：过滤后当前这块板一条都不剩时放开高度，
-     不然会留一块 304px 的空白。tab 切换（applyBoard）与重算（render）都要重新判一次。 */
+  /* 桌面端板内高度锁死（.hot-panel-body 308px）：过滤后当前这块板一条都不剩时放开高度，
+     不然会留一块 308px 的空白。tab 切换（applyBoard）与重算（render）都要重新判一次。 */
   var HOT_BODIES = [];
   modules.forEach(function (m) {
     var body = m.el.parentElement;
@@ -743,8 +743,8 @@
 
     RESULT_ELS.forEach(function (el) { el.textContent = matchedTotal; });
 
-    /* 桌面端的板内高度锁在 .hot-panel-body（304px）：过滤后左右两块板都没有可见条目时，
-       这一块 304px 的空白要一起收起来（手机端高度本来就跟内容，不受影响）。 */
+    /* 桌面端的板内高度锁在 .hot-panel-body（308px）：过滤后左右两块板都没有可见条目时，
+       这一块 308px 的空白要一起收起来（手机端高度本来就跟内容，不受影响）。 */
     syncHotBodies();
 
     /* 第二遍：一次量完所有分区的顶边（只有一次布局），再把一屏半以内的分区排出来；

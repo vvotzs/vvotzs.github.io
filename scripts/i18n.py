@@ -32,11 +32,13 @@ U: dict[str, tuple[str, str]] = {
     "stat_archived": ("已归档", "Archived"),
     # 胶囊组正下方那行 10px 小字：说明站内排序是 AI 综合打分的结果（不另起区块）
     "stat_rank_note": ("排序由 AI 综合打分生成", "Ranked by AI scoring"),
+    # 桌面端（≥769）同一句说明改挂在首屏更新时间之后；手机仍用上面那行小字
+    "hero_rank_note": ("· AI 综合打分排序", "· AI-ranked"),
     "lang_switch": ("EN", "中文"),
     "lang_switch_aria": ("切换为英文版", "Switch to Chinese"),
     # 首屏
     "hero_h1": ("羊毛情报局•全球免费资源与优惠情报", "Deal Hunter"),
-    "hero_tag": ("AI·云·eSIM·海外卡羊毛，每日核验",
+    "hero_tag": ("AI·云·eSIM·海外卡羊毛",
                  "AI, cloud, eSIM & card deals"),
     # 首屏行内的 Telegram 群徽标是纯 SVG 图形（无可见文字），文案只用在 aria-label / title 上
     # （复用下面的 submit_tg_aria），不再需要长短两种可见写法。
@@ -141,14 +143,12 @@ U: dict[str, tuple[str, str]] = {
     "mod_empty": ("该分类暂无符合条件的优惠", "No offers match here yet"),
     # 首页每个分类只内联前 25 条，其余走分类目录页；锚文本里带分类名（头部关键词），
     # 既是给读者的去路，也是给分类页的一条站内锚文本。英文页不得出现中文。
-    "see_all": ("查看全部 {n} 条 · {name} →", "View all {n} · {name} →"),
     # 2026-12-02 同行排版 + 当晚二次调整：句尾不再带「·」（Zov：中间那个点删掉），
     # 前缀与「分类名 →」之间只靠空格分隔；手机端两者各占一行、各自居中。
     "see_all_pre": ("查看全部 {n} 条", "View all {n}"),
     "see_all_aria": ("打开分类页：{name}", "Open the {name} category page"),
     # 板块全库条数超过首页内联上限时，把「没展开的条数」直接写进同一颗胶囊：
     # 「还有 56 条没展开 · 查看全部 80 条 →」。窄屏要单行，所以这句不带分类名（分类名留在 aria 里）。
-    "see_more": ("还有 {m} 条没展开", "{m} more not shown"),
     "see_all_n": ("查看全部 {n} 条 →", "View all {n} →"),
     # 归档区超过内联上限时的一句说明（当前只有 4 条过期活动，平时不出现）
     "pager_prev": ("上一页", "Previous page"),
@@ -345,7 +345,6 @@ U: dict[str, tuple[str, str]] = {
         "打开实操指南汇总页：全部常青攻略",
         "Open the guides: all evergreen playbooks",
     ),
-    "foot_guides": ("实操指南", "Guides"),
     # 归档列表页（/archive/ 与 /en/archive/）：全部已结束条目按截止时间倒序
     "archive_title": ("怀旧小屋·已结束活动：历史优惠、开户奖励与免费额度查档",
                       "Nostalgia Corner · Ended offers: past bonuses, credits and freebies"),
@@ -627,10 +626,10 @@ CAT_SECTIONS: dict[str, list[dict[str, object]]] = {
             "h2": ("中国大陆可用的 eSIM", "eSIM plans usable in mainland China"),
             "lead": (
                 "明确覆盖中国大陆的方案（含需要充值、邀请或交易量才拿到的），与只能境外使用、或需中国区账号注册的方案分开列；"
-                "免费档不重复列在这里，都在上面「免费试用流量」一节，卡片带绿色「大陆可用」印章。港澳台与内地漫游差别较大。",
+                "免费档不重复列在这里，都在上面「免费试用流量」一节，卡片地区后带绿色「大陆可用」标注。港澳台与内地漫游差别较大。",
                 "Plans that explicitly cover mainland China (including ones needing a top-up, invite or volume), kept "
                 "apart from overseas-only plans and China-region accounts. Free ones are not repeated here — they sit in "
-                "the free-trial section above and carry the green mainland-China seal. Hong Kong, Macau and Taiwan behave "
+                "the free-trial section above and carry a green “CN OK” note after the region. Hong Kong, Macau and Taiwan behave "
                 "differently from the mainland.",
             ),
         },

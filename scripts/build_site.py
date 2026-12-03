@@ -1976,7 +1976,7 @@ def card(deal: dict, en: dict, today) -> str:
     data-added="{e(added_day(deal, today))}" data-added-at="{e(deal.get('added_at') or added_day(deal, today))}"
     data-val-exp="{value_expected(deal):g}" data-key="{deal_id}">
     <div class="card-head">
-      <div class="ico-col">{fav_html(deal, 24, en)}{cn_badge(deal, CUR_LANG == 'en')}</div>
+      <div class="ico-col">{fav_html(deal, 24, en)}</div>
       <div class="card-body">
         <div class="row1">
           <h3>{title_html}</h3>
@@ -1985,7 +1985,7 @@ def card(deal: dict, en: dict, today) -> str:
         <p class="row2"><span class="tag {cost_cls}">{bi(e(cost), e(COST_EN.get(cost, cost)))}</span>{aff_html}{caut_html(deal)}{bi(hl_zh, hl_en)}</p>
         <div class="row3">
           {deadline_html(deal, today)}
-          {region_html}
+          {region_html}{cn_badge(deal, CUR_LANG == 'en')}
           <span class="grow"></span>
           {go_html}
           <button class="toggle" type="button" aria-expanded="false" aria-controls="detail-{deal_id}"
@@ -2095,6 +2095,8 @@ def module_html(
     hidden: bool = False,
     cat_slug: str | None = None,
     total: int | None = None,
+    per: int | None = None,
+    per_lg: int | None = None,
 ) -> str:
     """一个分区。cat_slug 给出时，底部渲染「查看全部 N 条 · 分类名 →」指向分类目录页。
 
@@ -2112,8 +2114,9 @@ def module_html(
         cards = [card(deal, en_map.get(deal["id"], {}), today) for deal in deals]
     count = len(deals)
     # 分类内左右横滑翻页：手机一页 5 张（一屏装得下）、桌面双列一页 8 张；热榜跳转卡不翻页
-    per_page = 6 if jump else 5
-    per_page_lg = 6 if jump else 8
+    # per / per_lg 可单独指定：首页归档区手机一页 3 张（3·3·2），桌面 8 张一次铺完（4 列 × 2 行）
+    per_page = per or (6 if jump else 5)
+    per_page_lg = per_lg or (6 if jump else 8)
     pages = max(1, -(-count // per_page))
     # 说明文字统一留在标题行里（热榜条没有标题行，跟着一起隐藏），
     # 手机端「即将截止」的口径改由 tab 上的 ⓘ 吐司说明，不再占一行高度。
@@ -2127,13 +2130,11 @@ def module_html(
         n = len(deals) if total is None else total
         more = max(0, n - len(deals))
         if more:
-            # 板块全库条数超过首页内联上限（HOME_CAT_CARDS）：先说还没展开多少条，
-            # 再给去分类页的「查看全部 N 条 →」。同一行同一颗文字链接，不另加按钮、不占新行。
-            # 两句之间只留一个空格、不再插「·」（2026-12-02 Zov：中间那个点要删掉）。
+            # 板块全库条数超过首页内联上限（HOME_CAT_CARDS）：只给去分类页的「查看全部 N 条 →」
+            # （2026-12-04 Jun：去掉「还有 N 条没展开」，一行一句、不催促）。
             tail = (
                 f'<a class="see-all has-more" href="/{e(cat_path(cat_slug, CUR_LANG))}" '
                 f'{al(*upair("see_all_aria", name=cat_name))}>'
-                f'<b class="sa-more">{ui("see_more", m=more)}</b> '
                 f'<span class="sa-go">{ui("see_all_n", n=n)}</span></a>'
             )
         else:
@@ -2144,16 +2145,13 @@ def module_html(
                 f'<span class="sa-tail">{e(cat_name)} →</span></a>'
             )
     elif anchor == "archive" and total is not None:
-        # 归档区已有独立列表页 /archive/：底部不再写一句死说明，改成和分类区一致的
-        # 「还有 N 条没展开 查看全部 M 条 →」（中间一个空格、无「·」）；全部都已内联时
-        # 只给「查看全部 N 条归档 →」。
+        # 归档区已有独立列表页 /archive/：和分类区一致，只给「查看全部 M 条 →」；
+        # 全部都已内联时给「查看全部 N 条归档 →」。
         ap = "/" + archive_path(CUR_LANG)
         see_aria = al(*upair("archive_see_all_aria", n=total))
         if total > len(deals):
-            more = total - len(deals)
             tail = (
                 f'<a class="see-all has-more" href="{e(ap)}" {see_aria}>'
-                f'<b class="sa-more">{ui("see_more", m=more)}</b> '
                 f'<span class="sa-go">{ui("see_all_n", n=total)}</span></a>'
             )
         else:
@@ -3159,9 +3157,7 @@ def legal_path(kind: str, lang: str) -> str:
 def legal_footer(lang: str) -> str:
     """页脚那一行极简文字链接（首页 / 分类页 / 详情页 / 合规页 / 指南页共用）。
 
-    2026-12-03：最前面先放「实操指南 / Guides」——顶栏胶囊只在首页出现，其余页面
-    （分类页、详情页、合规页）靠这一个词就能进汇总页；它单独一个 <a>，不算进
-    「站点信息」那个 aria 组，读屏不会把它当成合规链接。
+    2026-12-04：原先最前面的「实操指南 / Guides」入口已按 Jun 要求下线（顶栏胶囊保留）。
     末尾的「Cookie 设置」沿用同一行小字，不额外占高度；它打开同意面板，
     面板本身是 position: fixed 的抽屉，打开前后都不推动页面（零 CLS）。
     """
@@ -3179,12 +3175,9 @@ def legal_footer(lang: str) -> str:
         if CONSENT_REQUIRED == "1" else ""
     )
     tail = sep + cookie if cookie else ""
-    guides = (
-        f'<a class="foot-guides" href="/{e(guides_index_path(lang))}">'
-        f'{e(ui("foot_guides"))}</a>{sep}'
-    )
+    # 2026-12-04 Jun：页脚的「实操指南 / Guides」入口下线（顶栏胶囊保留）
     return (
-        f'{guides}<span class="foot-legal" {al(*U["legal_nav_aria"])}>'
+        f'<span class="foot-legal" {al(*U["legal_nav_aria"])}>'
         f'{links}{tail}</span>'
     )
 
@@ -3699,31 +3692,25 @@ def write_redirect_stubs(live_ids: set[str], today) -> int:
 CAT_PAGE_ICONS = ("external", "archive", "chevron", "rocket", *CAT_ICON.values())
 
 
-def cn_badge(deal: dict, is_en: bool) -> str:
-    """eSIM 卡上的「大陆可用」方形印章（2026-12-01 Jun 要求）。
+def cn_badge(deal: dict, is_en: bool, sep: bool = True) -> str:
+    """eSIM 卡第 3 行地区后的「· 大陆可用 / · CN OK」小字（2026-12-04 Jun 改：
+    原先图标列下的 2×2 方印下线，改成单行绿字，无边框，保留 title 提示）。
 
     只在 data/deals.json 明确写了 cn_usable: true 的 eSIM 条目上出现——
     即官方说明或实测确认中国大陆有数据覆盖；没写的不猜、不显示。
     已归档条目不挂，避免档案里出现「可用」误导。
-
-    Jun 定稿的视觉是竖排方印：右列「大陆」、左列「可用」，看上去是
-    「可大 / 用陆」两行。这里用 writing-mode: vertical-rl 让 DOM 里的
-    文字仍是自然顺序「大陆可用」（右列从上到下读完再读左列），
-    Googlebot 与朗读器读到的都是「大陆可用」，视觉上才是方印。
-    英文用同一款印框，两行「CN / OK」。
+    sep=True 时前置与地区同款的「·」分隔符（首页卡片 row3）；
+    分类页地区行是一整段文字，sep=False，由调用方在文字里带「·」。
     """
     if deal.get("category") != "esim" or deal.get("cn_usable") is not True:
         return ""
     if deal.get("status") == "expired":
         return ""
     tip = "Data works in mainland China" if is_en else "含中国大陆数据覆盖"
-    if is_en:
-        inner = '<span class="cn-e"><span>CN</span><span>OK</span></span>'
-        cls = "cn-pill cn-pill-en"
-    else:
-        inner = '<span class="cn-q"><span>大</span><span>陆</span><span>可</span><span>用</span></span>'
-        cls = "cn-pill"
-    return f'<span class="{cls}" title="{e(tip)}">{inner}</span>'
+    label = U["gd_cn"][1 if is_en else 0]
+    if sep:
+        return f'<span class="sep">·</span><span class="cn-ok" title="{e(tip)}">{e(label)}</span>'
+    return f'<span class="cn-ok" title="{e(tip)}">· {e(label)}</span>'
 
 
 def cat_row(deal: dict, en: dict, lang: str, today, ended_label: bool = False) -> str:
@@ -3750,15 +3737,22 @@ def cat_row(deal: dict, en: dict, lang: str, today, ended_label: bool = False) -
     hot = " hot" if end and 0 <= (end - today).days <= EXPIRING_DAYS else ""
     aff, _ = deal_affiliate(deal)
     aff_tag = f'<span class="aff-tag">{e(U["aff_badge"][1 if is_en else 0])}</span>' if aff else ""
+    cn_html = cn_badge(deal, is_en, sep=False)
+    if cn_html:
+        # 地区文字可省略号截断，「· 大陆可用」固定不缩，永远看得见
+        region_line = (f'<span class="cat-region has-cn"><span class="cr-t">{e(regions)}</span>'
+                       f'{cn_html}</span>')
+    else:
+        region_line = f'<span class="cat-region">{e(regions)}</span>'
     return (
         f'<li><a class="cat-card" href="/{e(deal_path(deal["id"], lang))}">'
-        f'<span class="cat-crow"><span class="ico-col cat-ico-col">{fav_html(deal, 26, en)}{cn_badge(deal, is_en)}</span><span class="cat-cmain">'
+        f'<span class="cat-crow"><span class="ico-col cat-ico-col">{fav_html(deal, 26, en)}</span><span class="cat-cmain">'
         f'<h3 class="cat-ct">{tag}{e(title)}</h3>'
         f'<span class="cat-csub"><b class="cat-cv" title="{e(value_now)}">{e(value_badge(value_now, lang))}</b>'
         f'<span class="tag {cost_cls}">{e(cost_label)}</span>{aff_tag}{caut_html(deal)}'
         f'<span class="cat-cdl{hot}">{e(dl)}</span></span></span></span>'
         f'<span class="cat-snip">{e(highlight)}</span>'
-        f'<span class="cat-region">{e(regions)}</span>'
+        f'{region_line}'
         f"</a></li>"
     )
 
@@ -7035,6 +7029,7 @@ def main() -> None:
                 module_html(
                     "archive", "archive", U["mod_archive"], U["mod_archive_desc"],
                     archive_inline, en_map, today, total=len(archive_all),
+                    per=3, per_lg=HOME_ARCHIVE_CARDS,
                 ),
             ]
         )
@@ -7294,7 +7289,7 @@ html:not(.js) .module:not(.hot-strip) .pager-bar{{ display: none; }}</style></no
       {hero_tag_html}
       <a class="hero-tg" href="{TG_GROUP_URL}" target="_blank" rel="noopener noreferrer"
          {al(*U['submit_tg_aria'])} {tt(*U['submit_tg_aria'])}>{hero_tg_badge()}</a>
-      <p class="hero-meta"><span class="dot" aria-hidden="true"></span><span class="hm-long">{ui('updated', t=e(beijing_time))}</span><span class="hm-short">{ui('updated_short', t=e(beijing_short))}</span></p>
+      <p class="hero-meta"><span class="dot" aria-hidden="true"></span><span class="hm-long">{ui('updated', t=e(beijing_time))}</span><span class="hm-short">{ui('updated_short', t=e(beijing_short))}</span><span class="hm-rank">{ui('hero_rank_note')}</span></p>
     </section>
 
     <div class="ad-slot" data-ad="top" aria-hidden="true"><!-- AdSense：顶部 / 桌面横幅 --></div>
