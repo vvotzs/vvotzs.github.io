@@ -3788,10 +3788,10 @@ CAT_SECT_SHORT: dict[str, dict[str, tuple[tuple[str, ...], tuple[str, ...]]]] = 
         "more": (("更多...",), ("More...",)),
     },
     "bank": {
-        "free": (("免费", "账户"), ("Free",)),
         "signup": (("开户", "奖励"), ("Sign-up",)),
         "ucard": (("虚拟", "卡"), ("Virtual", "cards")),
         "remit": (("跨境", "汇款"), ("Remittance",)),
+        "cashback": (("返利/", "信用卡"), ("Cashback", "& cards")),
         "ending": (("近期", "截止"), ("Ending", "soon")),
         "more": (("更多...",), ("More...",)),
     },
@@ -3867,6 +3867,84 @@ SECT_HEAD_ONLY: dict[str, tuple[str, ...]] = {
 
 # 「门面文字」字段：这条优惠自己怎么介绍自己。
 SECT_HEAD_FIELDS: tuple[str, ...] = ("title", "brand", "highlight")
+
+# ------------------- bank「返利平台与信用卡」小节（2026-12-03 Zov 拍板新增）
+# 为什么单独一节：bank 原来只有 5 节，Quidco / TopCashback / ShopBack 这类返现网与
+# Citi / Amex / Westpac 的信用卡开卡礼没落点，全挤在「更多…」里，而「开户奖励」讲的是
+# Checking / Savings 账户，跟「刷卡换积分」是两种货。
+#
+# 判定只看标题与品牌（正文与亮点里的「开户」「直存」「刷卡」「按账户不同」只是达标条件或
+# 对比句，拿来判类型会把 Snoop 这类 App 邀好友、Alliant 这类支票账户奖励错收进来）。
+# 反例必须先排除（产品本身不是卡 / 返利网）：
+#   支票 / 储蓄 / 定存 / ISA / 投资账户 → 仍归 signup，即使由返利网代发
+#     （Rakuten×Alliant、Quilter×TopCashback 都是账户开户奖，返利网只是渠道）；
+#   虚拟卡 / 借记卡 / 预付卡 / U 卡 → 归 ucard；
+#   汇款产品（Remitly / WorldRemit）的返现 → 归 remit。
+CASHBACK_PORTAL_HINTS: tuple[str, ...] = (
+    "quidco", "topcashback", "shopback", "rakuten", "swagbucks", "befrugal", "cashrewards",
+    "返现网", "返利网",
+)
+# 信用卡产品词：标题里常常只写产品名不写「信用卡」（Citi Strata Elite、Altitude Qantas Black），
+# 所以除了「信用卡 / credit card / mastercard」这类通名，还给一份产品名清单。
+CARD_PRODUCT_HINTS: tuple[str, ...] = (
+    "信用卡", "credit card", "mastercard", "american express", "amex", "visa signature",
+    "daily cash", "apple card", "strata elite", "altitude qantas", "qantas", "thankyou",
+)
+CARD_EXCLUDE_ACCOUNT: tuple[str, ...] = (
+    "支票", "储蓄", "定存", "存款", "高息", "checking", "savings", "isa", "投资", "券商",
+    "基金", "退休", "账户",
+)
+CARD_EXCLUDE_PREPAID: tuple[str, ...] = (
+    "虚拟", "virtual", "预付", "prepaid", "借记", "debit", "u卡", "u 卡",
+)
+CARD_EXCLUDE_REMIT: tuple[str, ...] = (
+    "汇款", "转账", "remit", "sendwave", "transfer", "收款",
+)
+
+# 少数条目标题与亮点里没有任何类型词，或者主产品与关键词冲突（Trust Bank 的信用卡礼
+# 与储蓄账户礼写在同一条里），关键词判不出来，人工点名到小节。
+# 只写 id：数据一改标题，普通关键词规则照旧生效（2026-12-03 首次分桶时补）。
+SECT_PIN: dict[str, str] = {
+    # 券商开户送碎股：产品是投资账户而不是信用卡，归 signup（原来落「更多…」）
+    "webull-uk-5-free-shares": "signup",
+    "webull-sg-singsaver-260": "signup",
+    # U 卡 / 预付卡 / 旅行卡：原来被正文的「开户」「开户费」抢到 signup
+    "infini-card-ai-50-cashback": "ucard",
+    "solid-card-referral-10-60": "ucard",
+    "youtrip-my-beta-3pct-cashback": "ucard",
+    "octopus-mobile-welcome-150": "ucard",
+    # 信用卡开卡礼，但亮点里同时写了「按账户不同」「只开储蓄账户则…」
+    "citi-strata-elite-75k-rakuten-300": "cashback",
+    "trust-bank-sg-refer-and-earn": "cashback",
+    # 标题只写「UOB EVOL 卡」，「信用卡」二字只在亮点里
+    "uob-evol-singsaver-400-sg": "cashback",
+    # 汇款产品的返现：返利网只是渠道，产品本身是汇款，归 remit
+    "worldremit-quidco-uk-cashback": "remit",
+    "remitly-uk-cashback": "remit",
+}
+
+
+def _has_phrase(head: str, phrase: str) -> bool:
+    """拉丁词按词边界比（免得 isa 命中 visa、transfer 命中 transfers），中文按子串。"""
+    if phrase.isascii():
+        return re.search(r"(?<![a-z0-9])" + re.escape(phrase) + r"(?![a-z0-9])", head) is not None
+    return phrase in head
+
+
+def is_cashback_deal(deal: dict) -> bool:
+    """这条优惠是不是「返利平台 / 信用卡开卡礼」。
+
+    只看标题与品牌（不看 highlight）：亮点里常写达标条件（「新客要连一个银行或信用卡
+    账户」「按账户不同」），拿它判类型会把 Snoop 这类 App 邀好友错收进来。
+    """
+    head = (str(deal.get("title") or "") + " " + str(deal.get("brand") or "")).lower()
+    if any(_has_phrase(head, w) for w in CARD_EXCLUDE_ACCOUNT):
+        return False
+    if any(_has_phrase(head, w) for w in CARD_EXCLUDE_PREPAID):
+        return False
+    if any(_has_phrase(head, w) for w in CARD_EXCLUDE_REMIT):
+        return False
+    return any(_has_phrase(head, w) for w in CASHBACK_PORTAL_HINTS + CARD_PRODUCT_HINTS)
 
 
 def sect_match_words(key: str, deal: dict) -> bool:
@@ -3944,7 +4022,7 @@ def _is_domain_deal(deal: dict) -> bool:
     return min(d_pos) < min(h_pos)
 
 
-def sect_match(key: str, deal: dict, today) -> bool:
+def sect_match(key: str, deal: dict, today, slug: str = "") -> bool:
     """分类页 H2 小节归类。结构化字段优先，关键词只做兜底。
 
     2026-12-01 修正（Jun 指出分类混乱）：
@@ -3955,7 +4033,16 @@ def sect_match(key: str, deal: dict, today) -> bool:
       euicc   —— euicc_compat 结构化字段
       destinations —— 只在 title + regions 里找目的地词，不看 content/conditions
       deposit —— 结构化的充值/邀请/交易量代价 + 首单折扣关键词
+
+    2026-12-03：bank 新增 cashback 小节后，信用卡与返利平台的条目只进这一节
+    （这类条目正文里满是「开户」「直存」「刷卡」这些达标条件，不能让 signup /
+    ucard / remit / ending 先抢走）。
     """
+    if slug == "bank":
+        if key == "cashback":
+            return is_cashback_deal(deal)
+        if key != "more" and is_cashback_deal(deal):
+            return False
     if key == "free":
         return deal.get("cost") in ("真正免费", "免费试用")
     if key == "ending":
@@ -4010,11 +4097,16 @@ def split_cat_sections(slug: str, deals: list[dict], today) -> list[tuple[dict, 
     buckets: dict[str, list[dict]] = {str(m["key"]): [] for m in meta}
     rest: list[dict] = []
     for deal in deals:
+        # 人工点名优先（SECT_PIN）：关键词判不出类型的条目由这里定小节
+        pin = SECT_PIN.get(str(deal.get("id") or ""))
+        if pin and pin in buckets and pin != "more":
+            buckets[pin].append(deal)
+            continue
         for m in meta:
             k = str(m["key"])
             if k == "more":
                 continue
-            if sect_match(k, deal, today):
+            if sect_match(k, deal, today, slug):
                 buckets[k].append(deal)
                 break
         else:

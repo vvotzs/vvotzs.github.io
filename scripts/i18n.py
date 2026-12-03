@@ -414,18 +414,19 @@ CATEGORY_PAGE: dict[str, dict[str, tuple[str, str]]] = {
         "title": ("海外银行开户奖励、Cashback 返利与跨境汇款 · 羊毛情报局",
                   "Bank Bonuses, Cashback & Cross-Border Remittance · Deal Hunter"),
         "lead": (
-            "海外银行·U卡·跨境汇款收录开户奖励、虚拟卡（U 卡）返现与跨境汇款邀请奖励，含 Wise、Remitly、"
-            "Taptap Send、Sendwave 等可双向叠加的通道，写清入金门槛、留存期与到账时间。",
-            "Global Banks, Cards & Transfers collects account bonuses, virtual-card cashback and two-sided "
-            "referral rewards from Wise, Remitly, Taptap Send, Sendwave and more — with deposit thresholds, "
-            "holding periods and payout timing.",
+            "海外银行·U卡·跨境汇款收录开户奖励、虚拟卡（U 卡）返现、返利平台与信用卡开卡礼，以及 Wise、"
+            "Remitly、Taptap Send、Sendwave "
+            "等可双向叠加的汇款通道，写清入金门槛、留存期与到账时间。",
+            "Global Banks, Cards & Transfers collects account bonuses, virtual-card cashback, cashback "
+            "portals, credit card sign-up bonuses and two-sided referral rewards from Wise, Remitly, "
+            "Taptap Send, Sendwave and more — with deposit thresholds, holding periods and payout timing.",
         ),
         "desc": (
-            "海外银行·U卡·跨境汇款：开户奖励、虚拟卡（U 卡）返现与跨境汇款邀请奖励，含 Wise、Remitly、"
-            "Taptap Send、Sendwave "
+            "海外银行·U卡·跨境汇款：开户奖励、虚拟卡（U 卡）返现、返利平台与信用卡开卡礼、跨境汇款邀请奖励，含 "
+            "Wise、Remitly、Taptap Send、Sendwave "
             "等可双向叠加的通道，写清入金门槛、留存期与到账时间。每条都注明是否需要美国/英国/德国等区服身份与税号。",
-            "Global Banks, Cards & Transfers: account bonuses, virtual-card cashback and two-sided remittance "
-            "referrals, with deposit thresholds and holding periods.",
+            "Global Banks, Cards & Transfers: account bonuses, card cashback, cashback portals and remittance "
+            "referrals, with deposit thresholds and payout timing.",
         ),
     },
     "crypto": {
@@ -661,6 +662,16 @@ CAT_SECTIONS: dict[str, list[dict[str, object]]] = {
                 "双向邀请奖励：自己首笔免手续费，邀请人也有返现；注意汇款金额下限、到账时间与地区限制。",
                 "Two-sided referrals: a fee-free first transfer for you and cashback for whoever invited you — mind "
                 "the amount minimum, payout time and regional limits.",
+            ),
+        },
+        {
+            "key": "cashback",
+            "h2": ("返利平台与信用卡奖励（Cashback & Cards）", "Cashback portals and credit card bonuses"),
+            "lead": (
+                "现金返利网与信用卡开卡礼：Quidco、TopCashback、ShopBack 这类返现平台的新会员与推荐奖励，"
+                "以及刷满消费门槛换现金、积分或里程的信用卡开卡礼；到账方式与年费写在每条卡片里。",
+                "Cashback portals such as Quidco, TopCashback and ShopBack, plus credit card sign-up bonuses "
+                "paid in cash, points or miles — payout method and annual fee sit on each card.",
             ),
         },
         {
