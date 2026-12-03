@@ -406,10 +406,13 @@ CATEGORY_PAGE: dict[str, dict[str, tuple[str, str]]] = {
         ),
     },
     "bank": {
-        "h1": ("海外银行开户奖励、U 卡返现与跨境汇款优惠大全",
-               "Bank Sign-up Bonuses, Card Cashback and Remittance Deals"),
-        "title": ("海外银行开户奖励、U 卡返现与跨境汇款优惠大全 · 羊毛情报局",
-                  "Bank sign-up bonuses, card cashback and remittance · Deal Hunter"),
+        # 2026-12-03：Xz1 反馈 bank 专题要带上 Cashback / 返利（站内已有 TopCashback 系列攻略），
+        # 去掉收尾的「优惠大全」；H1 用顿号 + 中点把「开户 / U 卡返利 / 汇款」三块并列，
+        # title 保持「关键词 + · 羊毛情报局」的既有句式，两处都不再出现「优惠大全」。
+        "h1": ("海外银行开户奖励、U 卡与 Cashback 返利 · 跨境汇款",
+               "Bank Bonuses, Card Cashback and Cross-Border Remittance"),
+        "title": ("海外银行开户奖励、Cashback 返利与跨境汇款 · 羊毛情报局",
+                  "Bank Bonuses, Cashback & Cross-Border Remittance · Deal Hunter"),
         "lead": (
             "海外银行·U卡·跨境汇款收录开户奖励、虚拟卡（U 卡）返现与跨境汇款邀请奖励，含 Wise、Remitly、"
             "Taptap Send、Sendwave 等可双向叠加的通道，写清入金门槛、留存期与到账时间。",
@@ -671,7 +674,7 @@ CAT_SECTIONS: dict[str, list[dict[str, object]]] = {
         },
         {
             "key": "more",
-            "h2": ("更多银行、卡与汇款优惠", "More banking, card and transfer deals"),
+            "h2": ("更多银行、返利与汇款优惠", "More banking, cashback & transfer deals"),
             "lead": (
                 "其余仍在进行中的银行与跨境相关优惠，区内按综合打分排序。",
                 "Everything else still live in this category, ordered by our combined score.",
@@ -2581,6 +2584,1203 @@ GUIDE_FREE_AI_API: dict = {
     "cta": {
         "cat": ("看全部 AI 工具与额度", "All AI deals"),
         "archive": ("已结束的 AI 额度", "Ended AI credits"),
+        "home": ("回首页", "Home"),
+    },
+}
+
+# ---------------------------------------------------------------- 常青指南页：美区 TopCashback × Lyca Mobile（2026-12-03）
+# Xz1 通过助理发来参考文章（lengchuan.cn 2026-10-26）并请 Zov 拍板「全做」，按站内文章式指南的
+# 版式重写这一单。数字全部回核官方页面：TopCashback 美区 Lyca Mobile 商家页（$32、Online Purchase –
+# First Purchase Only、One transaction per member、空购物车、100 天内 Missing Cash Back、返现不超过
+# 订单金额）与 Lyca 官网 $33 High Data Plan（18GB、$7.50/30 天、促销价锁 6 个月、结算加 5% 监管费、
+# 折扣价要求开启 Auto-Renewal）。邀请链接是 Xz1 的（trzosv），按站规 rel="sponsored noopener
+# noreferrer" 并写明推广披露；本页 datePublished 早于 dateModified（Xz1 要求「日期写早几天」）。
+GUIDE_TOPCASHBACK_LYCA_US: dict = {
+    "slug": "topcashback-lyca-mobile-us",
+    "layout": "prose",
+    "cat": "esim",
+    "icon": "esim",
+    "published": "2026-11-28",
+    "verified": "2026-11-29",
+    "h1": (
+        "美区 TopCashback × Lyca Mobile：$7.50 的 18GB 套餐，$32 返现怎么拿到手",
+        "TopCashback US × Lyca Mobile: Claim $32 Back on a $7.50 18GB Plan",
+    ),
+    "seo_title": (
+        "TopCashback 美区返现：Lyca Mobile 18GB $7.50 套餐拿 $32 返现（实操） · 羊毛情报局",
+        "TopCashback US: $32 Back on a $7.50 18GB Lyca Plan (2026)",
+    ),
+    "desc": (
+        "TopCashback 美区把 Lyca Mobile 的佣金全额返给会员：18GB 套餐 $7.50/30 天、促销价锁 6 个月，"
+        "商家页显示 $32 返现，扣掉首月等于净赚约 $24。这一页按「注册 → 点对那档套餐 → 关自动续费 → "
+        "等追踪 → 100 天内申诉」拆成能照做的步骤，并把 One transaction per member、First Purchase Only、"
+        "空购物车、5% 监管费与优惠码限制逐条写清；金额与规则随时会变，下单前以官方页面为准。",
+        "TopCashback US pays $32 back on Lyca's 18GB plan at $7.50 per 30 days: sign up, pick that plan, "
+        "stop renewal, track it and claim within 100 days.",
+    ),
+    "kicker": ("TopCashback 实操 · 美区", "TOPCASHBACK HOW-TO · US"),
+    "crumb": ("美区 TopCashback × Lyca 返现", "TopCashback US × Lyca Mobile"),
+    "lead": (
+        "TopCashback 的模式很直接：商家付给它的佣金，它全额返给会员，所以一笔便宜套餐配上高比例返现，"
+        "就能倒赚。Lyca Mobile 是美区最好上手的例子之一——18GB 套餐 $7.50/30 天、促销价锁 6 个月，"
+        "TopCashback 商家页显示 $32 返现，扣掉首月仍有约 $24 的余量。这一页只写这一单要做的每一步和会"
+        "撞上的规则；金额随活动浮动，动手前请再看一眼页面。",
+        "TopCashback passes the whole merchant commission back to members, so a cheap plan plus a high "
+        "cashback rate can turn a profit. Lyca Mobile is one of the easiest US examples: an 18GB plan at "
+        "$7.50 per 30 days with the promo price held for six months, and $32 of cashback on the merchant "
+        "page, leaving about $24 after the first month. This page is just the steps for this order and the "
+        "rules it runs into; amounts move with each campaign, so check the page again before you buy.",
+    ),
+    "read_note": (
+        "金额与规则取自 TopCashback 美区 Lyca Mobile 商家页与 Lyca 官网套餐页的最新口径；返现是否追踪、"
+        "是否审核通过由平台与商家决定，本页只保证「页面上写的是什么」。",
+        "Amounts and rules follow the TopCashback US Lyca Mobile merchant page and Lyca's own plan page as "
+        "they stand now. Whether cashback tracks and is approved stays with the platform and the merchant; "
+        "this page only reports what those pages say.",
+    ),
+    "meta_note": (
+        "官方页面口径 · TopCashback 与 Lyca 均已核对",
+        "Official page wording · TopCashback and Lyca both checked",
+    ),
+    "jump_aria": ("本页目录", "On this page"),
+    "about": ("Lyca Mobile 返现", "Lyca Mobile cashback"),
+    "card": {
+        "icon": "esim",
+        "kicker": ("美区返现攻略", "US CASHBACK GUIDE"),
+        "title": ("Lyca 18GB $7.50：$32 返现怎么拿", "Lyca 18GB at $7.50: claim $32 back"),
+        "desc": ("注册 → 点对套餐 → 关续费 → 等追踪，四步照做 →", "Sign up, pick the right plan, stop renewal, wait for tracking →"),
+    },
+    "sections": [
+        {
+            "key": "answer",
+            "short": ("先说结论", "Answer"),
+            "h2": ("先说结论：付 $7.50，返 $32，净约 $24", "The short answer: pay $7.50, get $32 back"),
+            "lead": (
+                "先把账算清，再决定要不要开这一单。",
+                "Do the maths first, then decide whether to place the order.",
+            ),
+            "blocks": [
+                {
+                    "t": "answer",
+                    "rows": [
+                        {
+                            "k": ("这一单要付多少", "What you pay"),
+                            "v": (
+                                "$7.50 是 18GB 套餐的首月价，Lyca 官网把它标成「促销价锁 6 个月」；"
+                                "美区站点结算会另加 5% 监管费，实际扣款约 $7.88。",
+                                "$7.50 is the first month of the 18GB plan, which Lyca labels a promo price "
+                                "held for six months; the US checkout adds a 5% regulatory recovery fee, so "
+                                "about $7.88 leaves your card.",
+                            ),
+                        },
+                        {
+                            "k": ("能返多少", "What comes back"),
+                            "v": (
+                                "商家页显示 $32；2026-10 的参考文章记的是 $32.32，同一条活动金额会随档期调整。",
+                                "The merchant page shows $32; the October 2026 write-up recorded $32.32, and the "
+                                "figure moves with each campaign.",
+                            ),
+                        },
+                        {
+                            "k": ("净收益", "Net result"),
+                            "v": (
+                                "约 $24（$32 − $7.88）。前提是返现正常追踪、商家审核通过；退款或没追踪上，"
+                                "就等于白付一个月。",
+                                "About $24 ($32 minus $7.88), provided the cashback tracks and is approved. A "
+                                "refund or a missed track leaves you paying for a month you didn't need.",
+                            ),
+                        },
+                        {
+                            "k": ("适合谁", "Who it suits"),
+                            "v": (
+                                "需要一个美国号码收验证码、或者短期要多一点美国流量的人。卡对你没用，"
+                                "只为返现下单并不划算。",
+                                "Anyone who needs a US number for verification texts or a chunk of US data for "
+                                "a few months. If the SIM is useless to you, cashback alone isn't a reason to "
+                                "order.",
+                            ),
+                        },
+                    ],
+                },
+                {
+                    "t": "tip",
+                    "icon": "warn",
+                    "title": ("金额、套餐与活动位都会变", "Amounts, plans and promo slots all move"),
+                    "text": (
+                        "返现比例、套餐价和促销位由 TopCashback 与 Lyca 随时调整：参考文章 2026-10 写的是 "
+                        "$32.32，本页核对时显示 $32，活动也可能直接下架。下单前请以两个官方页面实时显示的"
+                        "套餐、价格与规则为准；也有读者反馈过下单后被退款、返现没追踪上。",
+                        "TopCashback and Lyca change rates, plan prices and promo slots whenever they like: the "
+                        "October 2026 write-up recorded $32.32, it showed $32 when we checked, and a campaign can "
+                        "vanish. Go by the live plan, price and rules on both official pages before ordering; "
+                        "readers have also reported refunded orders and cashback that never tracked.",
+                    ),
+                },
+            ],
+        },
+        {
+            "key": "signup",
+            "short": ("注册 TCB", "Sign up"),
+            "h2": ("第一步：注册 TopCashback 美区", "Step one: open a TopCashback US account"),
+            "lead": (
+                "返现要有账号才收得到，注册免费，三分钟。",
+                "Cashback needs an account to land in, and joining is free.",
+            ),
+            "blocks": [
+                {
+                    "t": "p",
+                    "text": (
+                        "TopCashback 把自己的模式写在页面上：商家付给它的佣金全额返给会员，它靠品牌合作与"
+                        "推广位赚钱。所以「返现比套餐还贵」不是漏洞，而是它招揽会员的方式——也正因为如此，"
+                        "金额会被随时调。",
+                        "TopCashback states its model openly: it hands 100% of the merchant commission back to "
+                        "members and earns from brand partnerships and promotions. Cashback worth more than the "
+                        "plan isn't a loophole; it's how the site recruits members, and why the numbers keep "
+                        "moving.",
+                    ),
+                },
+                {
+                    "t": "steps",
+                    "items": [
+                        {
+                            "text": (
+                                "先关掉广告拦截（AdGuard、uBlock、Brave Shields 都算），或直接开一个干净的"
+                                "无痕窗口。返现靠 Cookie 认来源，被拦掉了就追踪不到。",
+                                "Turn off ad blockers first — AdGuard, uBlock, Brave Shields all count — or use a "
+                                "clean incognito window. Cashback is tracked by cookie, and a blocked one never "
+                                "registers.",
+                            ),
+                        },
+                        {
+                            "text": (
+                                "用邀请链接注册美区账号：邮箱、密码、验证邮箱。美区账号只处理美元单，"
+                                "和英区账号不通用。",
+                                "Register the US account through an invite link: email, password, confirm the "
+                                "email. A US account only handles US orders and doesn't work on the UK site.",
+                            ),
+                        },
+                        {
+                            "text": (
+                                "注册完搜 Lyca Mobile，确认商家页上能看到 $32 和那条 18GB 促销；看不到就先"
+                                "别下单。",
+                                "Then search Lyca Mobile and confirm the merchant page shows $32 and the 18GB "
+                                "promo. If it doesn't, don't order yet.",
+                            ),
+                        },
+                    ],
+                },
+                {
+                    "t": "sponsor",
+                    "label": ("通过邀请链接注册 TopCashback 美区", "Sign up at TopCashback US with the invite link"),
+                    "href": "https://www.topcashback.com/ref/trzosv",
+                    "note": (
+                        "邀请链接：通过它注册，邀请人可能获得一笔奖励；你拿到的返现金额与下单价格不变。",
+                        "Referral link: the inviter may earn a reward when you join through it; your cashback "
+                        "and the price you pay are unchanged.",
+                    ),
+                },
+                {
+                    "t": "tip",
+                    "icon": "info",
+                    "title": ("追踪到账 ≠ 能提现", "Tracked is not paid"),
+                    "text": (
+                        "下单后返现通常 7 天内出现在账号里，但要等退货期结束、商家确认后才变成可提现。"
+                        "提现方式与门槛在账号的 Cash Out 页面。",
+                        "Cashback usually appears in your account within seven days, but it only becomes "
+                        "withdrawable once the returns window closes and the merchant confirms. Payout methods "
+                        "and minimums sit on the Cash Out page in your account.",
+                    ),
+                },
+            ],
+        },
+        {
+            "key": "plan",
+            "short": ("点对套餐", "Find the plan"),
+            "h2": ("第二步：在商家页里点对那档 18GB", "Step two: find the 18GB plan inside the merchant page"),
+            "lead": (
+                "全程最容易错的一步：别点页面顶部那颗大按钮。",
+                "The step people get wrong: don't press the big button at the top.",
+            ),
+            "blocks": [
+                {
+                    "t": "p",
+                    "text": (
+                        "Lyca 商家页顶部是一颗很大的 Get Cash Back 按钮，点它直接落到 Lyca 首页——买到哪一档"
+                        "全看首页当时怎么排，很容易变成 5GB 或无限量档，返现资格就和这条活动对不上。正确做法"
+                        "是往下滑到「Lyca Mobile promotions」，点 “18GB Data Plan for $7.50/Month for 6 Months” "
+                        "这一条，从它进购买流程。",
+                        "At the top of the Lyca merchant page is a big Get Cash Back button that drops you on "
+                        "Lyca's homepage, where the plan you end up with is whatever the homepage happens to "
+                        "show — often the 5GB or unlimited tier, which doesn't match this offer. Instead, scroll "
+                        "to the Lyca Mobile promotions block and start the purchase from the “18GB Data Plan "
+                        "for $7.50/Month for 6 Months” link.",
+                    ),
+                },
+                {
+                    "t": "steps",
+                    "items": [
+                        {
+                            "text": (
+                                "确认购物车是空的：TopCashback 条款要求从空购物车开始下单，否则返现可能不认。",
+                                "Start from an empty cart: TopCashback's terms require it, or the cashback may "
+                                "not count.",
+                            ),
+                        },
+                        {
+                            "text": (
+                                "从促销位进 Lyca，选 18GB（官网标题是 $33 High Data Plan，18GB、$7.50/30 天）；"
+                                "结算时选 eSIM，二维码发邮箱，不用等邮寄。",
+                                "Enter Lyca from that link and pick 18GB — Lyca titles it the $33 High Data Plan "
+                                "at $7.50 per 30 days. Choose eSIM at checkout and the QR code arrives by email "
+                                "instead of waiting for post.",
+                            ),
+                        },
+                        {
+                            "text": (
+                                "填邮编、姓名、邮箱与收货地址，验证邮箱后付款；结算页会多一行 5% 监管费，"
+                                "首月实付约 $7.88。",
+                                "Enter a zip code, name, email and address, verify the email and pay; checkout "
+                                "adds a 5% regulatory recovery fee, so the first month comes to about $7.88.",
+                            ),
+                        },
+                        {
+                            "text": (
+                                "别用商家页之外找到的优惠码：条款明确排除未在 TopCashback 展示的 code，"
+                                "用了可能整单没有返现。",
+                                "Don't add a coupon found elsewhere: codes not shown on the TopCashback page are "
+                                "excluded, and one can cost you the entire cashback.",
+                            ),
+                        },
+                    ],
+                },
+                {
+                    "t": "tip",
+                    "icon": "warn",
+                    "title": ("促销价挂在自动续费上", "The promo price rides on auto-renewal"),
+                    "text": (
+                        "Lyca 的套餐条款写明：要享受折扣价必须开启 Auto-Renewal，折扣只覆盖首月与页面标明的"
+                        "续订次数；一旦关掉续费，后续月份恢复原价。返现只认这一单，所以只买首月的人不必为它"
+                        "留着续费。",
+                        "Lyca's plan terms say the discounted price requires auto-renewal to stay switched on "
+                        "and covers the first 30 days plus the renewals listed on the page; switch it off and "
+                        "later months revert to the full price. Cashback only looks at this one order, so a "
+                        "single month doesn't need renewal left on.",
+                    ),
+                },
+            ],
+        },
+        {
+            "key": "renew",
+            "short": ("关续费", "Stop renewal"),
+            "h2": ("第三步：买完马上关掉自动续费", "Step three: switch off auto-renewal straight away"),
+            "lead": (
+                "返现和续费是两件事，关续费不影响这一单的返现。",
+                "Cashback and renewal are separate; turning one off leaves the other alone.",
+            ),
+            "blocks": [
+                {
+                    "t": "steps",
+                    "items": [
+                        {
+                            "text": (
+                                "收到订单确认与 eSIM 二维码后，登录 Lyca 账户（My Lyca）。",
+                                "Once the order confirmation and the eSIM QR code arrive, sign in to My Lyca.",
+                            ),
+                        },
+                        {
+                            "text": (
+                                "在套餐设置里把 Auto-Renew 关掉，按提示确认「到期后不续订」；页面若只给客服"
+                                "入口，就发消息写明只买首月、不要续费。",
+                                "Switch Auto-Renew off in the plan settings and confirm it ends at expiry. If the "
+                                "account only offers support, message them that you want the first month only.",
+                            ),
+                        },
+                        {
+                            "text": (
+                                "把关闭成功的页面截图，和订单确认邮件放在一起，申诉时会用到。",
+                                "Screenshot the confirmation and keep it with the order email; a claim may need it.",
+                            ),
+                        },
+                    ],
+                },
+                {
+                    "t": "tip",
+                    "icon": "info",
+                    "title": ("只买首月，别顺手留 6 个月", "One month is usually enough"),
+                    "text": (
+                        "18GB 对一张备用卡不算小，用不上就只付首月。要长期用也行：6 个月 $45 减 $32 返现"
+                        "约 $13，折合每月约 $2.2——前提是你真的用得上那些流量。",
+                        "18GB is a lot for a backup line; if you won't use it, pay the first month and stop. "
+                        "Keeping it isn't crazy either: six months at $45 minus $32 is about $13, roughly $2.20 "
+                        "a month — if you actually use the data.",
+                    ),
+                },
+            ],
+        },
+        {
+            "key": "track",
+            "short": ("等追踪", "Tracking"),
+            "h2": ("第四步：等追踪，100 天内可以申诉", "Step four: wait for tracking, with 100 days to claim"),
+            "lead": (
+                "没自动出现不等于没了，但申诉有窗口。",
+                "Missing cashback isn't lost cashback, but the window closes.",
+            ),
+            "blocks": [
+                {
+                    "t": "steps",
+                    "items": [
+                        {
+                            "text": (
+                                "下单后看 TopCashback 的 Earnings / Cash Back activity，确认这笔已经 tracked。",
+                                "Check Earnings and Cash Back activity in TopCashback to see the order tracked.",
+                            ),
+                        },
+                        {
+                            "text": (
+                                "状态会停在 pending：要等商家确认（常与退货期挂钩）才变 payable，别把 pending "
+                                "当到账。",
+                                "It then sits at pending until the merchant confirms, which usually waits on the "
+                                "returns window; pending is not paid.",
+                            ),
+                        },
+                        {
+                            "text": (
+                                "完全没出现就提交 Missing Cash Back Claim：条款给的窗口是下单后 100 天内，"
+                                "附订单号、下单时间、金额与确认邮件截图。",
+                                "If nothing appears, file a Missing Cash Back Claim within the 100 days the terms "
+                                "allow, with the order number, time, amount and a screenshot of the confirmation.",
+                            ),
+                        },
+                    ],
+                },
+                {
+                    "t": "tip",
+                    "icon": "warn",
+                    "title": ("退款、换套餐、乱用码都会被拒", "Refunds and stray coupons void it"),
+                    "text": (
+                        "退款、改套餐或用了未经 TopCashback 展示的优惠码，返现会被拒。参考文章的评论区里就有"
+                        "人反馈下单后被退款。",
+                        "Refunded orders, plan changes and orders using a coupon TopCashback doesn't list get "
+                        "rejected — readers of the original write-up reported refunds after ordering.",
+                    ),
+                },
+            ],
+        },
+        {
+            "key": "rules",
+            "short": ("硬规则", "Rules"),
+            "h2": ("这一单的四条硬规则", "Four rules this order runs into"),
+            "lead": (
+                "都写在商家页的 Cash Back terms 里，逐条对上再下单。",
+                "All four sit in the merchant page's cash back terms; check each before ordering.",
+            ),
+            "blocks": [
+                {
+                    "t": "list",
+                    "items": [
+                        {
+                            "b": ("一位会员一单：", "One transaction per member: "),
+                            "text": (
+                                "One transaction per member。参与过同一活动早期场次的账号不一定还有资格，"
+                                "平台没写明会不会追溯旧单；没参与过的账号最稳。",
+                                "One transaction per member. Accounts that joined an earlier round may not "
+                                "qualify again, and the page doesn't say whether old orders count; an account "
+                                "that never took part is the safe case.",
+                            ),
+                        },
+                        {
+                            "b": ("只认线上首单：", "Online first purchase only: "),
+                            "text": (
+                                "Online Purchase – First Purchase Only。门店、电话下单、非首单都不算。",
+                                "Online Purchase – First Purchase Only: in-store, phone orders and repeat "
+                                "purchases don't count.",
+                            ),
+                        },
+                        {
+                            "b": ("返现不超过订单金额：", "Cashback is capped at the order: "),
+                            "text": (
+                                "条款原文是 cash back cannot exceed the total purchase amount，所以最多也就"
+                                "抵掉这一单。",
+                                "The wording is that cash back cannot exceed the total purchase amount, so the "
+                                "payout can't be worth more than this one order.",
+                            ),
+                        },
+                        {
+                            "b": ("订单与优惠码限制：", "Order and coupon limits: "),
+                            "text": (
+                                "$0 订单不给返现；只能用 TopCashback 页面上展示的优惠码；返现按商品价格算，"
+                                "不含税费与运费。",
+                                "A $0 order earns nothing, only coupons shown on the TopCashback page are "
+                                "allowed, and cashback covers the item price without tax or shipping.",
+                            ),
+                        },
+                    ],
+                },
+            ],
+        },
+        {
+            "key": "next",
+            "short": ("接着看", "Next"),
+            "h2": ("接着看：英区那条返现线", "Next: the UK cashback route"),
+            "lead": (
+                "同一套玩法在英区还有一单，链接与账号都不通用。",
+                "The same play exists in the UK, with its own links and accounts.",
+            ),
+            "blocks": [
+                {
+                    "t": "links",
+                    "items": [
+                        {
+                            "kind": "guide",
+                            "slug": "topcashback-lebara-uk-esim",
+                            "kicker": ("英区攻略", "UK GUIDE"),
+                            "title": (
+                                "英区 TopCashback × Lebara：两单 £1.48 拿回 £26",
+                                "TopCashback UK × Lebara: £26 back on two £1.48 orders",
+                            ),
+                            "desc": (
+                                "Uswitch 与 Confused.com 两个渠道，附 eSIM 激活与关续费 →",
+                                "Two comparison routes, plus eSIM activation and stopping renewal →",
+                            ),
+                        },
+                        {
+                            "kind": "cat",
+                            "slug": "bank",
+                            "kicker": ("专题", "Category"),
+                            "title": ("海外银行、返利与跨境汇款", "Banking, cashback and transfers"),
+                            "desc": (
+                                "返现平台、U 卡与汇款邀请奖励都在这一页。",
+                                "Cashback sites, virtual cards and transfer invites in one place.",
+                            ),
+                        },
+                        {
+                            "kind": "cat",
+                            "slug": "esim",
+                            "kicker": ("专题", "Category"),
+                            "title": ("免费 eSIM 与首单折扣", "Free eSIM data and first-order discounts"),
+                            "desc": (
+                                "想把这张卡换成零成本方案，先看这里。",
+                                "If you'd rather pay nothing, start here.",
+                            ),
+                        },
+                    ],
+                },
+            ],
+        },
+    ],
+    "caveats": {
+        "key": "checks",
+        "short": ("提醒", "Notes"),
+        "h2": ("四条提醒", "Four things to know"),
+        "items": [
+            {
+                "icon": "warn",
+                "t": ("时效性很强", "Time-sensitive by nature"),
+                "b": (
+                    "返现比例、套餐价与促销位都会变：2026-10 的 $32.32 到本页核对时已显示 $32，活动也可能"
+                    "直接下架。本站随巡检更新，但动手前请以官方页面实时显示为准。",
+                    "Rates, plan prices and promo slots move: $32.32 in October 2026 was showing as $32 when "
+                    "we checked, and a campaign can disappear. We refresh this page as we check, but go by the "
+                    "live pages before acting.",
+                ),
+            },
+            {
+                "icon": "info",
+                "t": ("返现不保证到账", "Cashback isn't guaranteed"),
+                "b": (
+                    "追踪失败、商家拒付、订单退款都可能发生。把返现当成「可能到手的额外收益」，别为它透支"
+                    "预算。",
+                    "Tracking can fail, the merchant can decline, an order can be refunded. Treat cashback as a "
+                    "possible bonus, not a reason to stretch a budget.",
+                ),
+            },
+            {
+                "icon": "info",
+                "t": ("这是美区的一单", "It's a US order"),
+                "b": (
+                    "TopCashback 美区账号 + Lyca 美区站点，注册与结算按页面要求填美国地址与支付方式；"
+                    "英区账号不适用这个金额。",
+                    "A TopCashback US account on Lyca's US site, with the US address and payment the pages "
+                    "ask for. A UK account doesn't get this amount.",
+                ),
+            },
+            {
+                "icon": "info",
+                "t": ("号码不用会失效", "An idle number expires"),
+                "b": (
+                    "Lyca 的套餐条款写明 SIM 与号码连续 60 天不用就过期。把它当长期保号卡之前，先算清续费"
+                    "成本，或者看站内的保号方案。",
+                    "Lyca's terms say the SIM and number expire after 60 days of non-use. Before treating it "
+                    "as a long-term number, work out the renewal cost.",
+                ),
+            },
+        ],
+    },
+    "cta": {
+        "main": ("看 eSIM 专题全部在效优惠", "All live eSIM deals"),
+        "home": ("回首页", "Home"),
+    },
+}
+
+# ---------------------------------------------------------------- 常青指南页：英区 TopCashback × Lebara eSIM（2026-12-03）
+# 参考文章 lengchuan.cn 2026-08-17（两车：Uswitch £12.6 / Confused £17），按站内版式重写并回核当前口径：
+#   · TopCashback 英区 Uswitch Mobile：SIM Only Purchase £12；Confused.com Sim Only：SIM Purchase £14
+#     （8 月那篇写 £12.6 / £17，已下调；两家都写明同一会员账户 18 个月只算一笔、只认新客、只认线上）；
+#   · Lebara 5GB：Uswitch 报价显示前 4 个月 £1.48、之后 £4.95，1 个月合约、无信用检查；
+#   · eSIM 目前只给「用 iPhone Air / iPhone Duo 入网的新客」开，购买页选 Yes 拿 eSIM 二维码。
+# 邀请链接是 Xz1 的英区链接（aisuvx）；激活流程与 APN 沿用参考文章的实测写法。
+GUIDE_TOPCASHBACK_LEBARA_UK: dict = {
+    "slug": "topcashback-lebara-uk-esim",
+    "layout": "prose",
+    "cat": "esim",
+    "icon": "esim",
+    "published": "2026-11-28",
+    "verified": "2026-11-29",
+    "h1": (
+        "英区 TopCashback × Lebara：£1.48 的 5GB 套餐，两单拿回 £26 返现",
+        "TopCashback UK × Lebara: Two £1.48 Orders, £26 Back",
+    ),
+    "seo_title": (
+        "TopCashback 英区返现：Lebara £1.48 套餐两单拿 £26 与 eSIM 激活（实操） · 羊毛情报局",
+        "TopCashback UK: £26 Back on Two £1.48 Lebara eSIM Plans",
+    ),
+    "desc": (
+        "英区 TopCashback 上 Lebara 5GB 套餐 £1.48/月：走 Uswitch Mobile 返 £12、Confused.com 返 £14，"
+        "两单各付 £1.48，合计返 £26。这一页把「关拦截开无痕 → 两个渠道各下一单 → 选 iPhone Air 拿 eSIM → "
+        "国内模拟英国激活（WiFi Calling、5588、APN uk.lebara.mobi）→ MyLebara 关自动续费 → 追踪与 100 天"
+        "申诉」整条链路写清，并列出 18 个月一笔、只认新客、新人 £10 只能 BACS 提现这些坑。",
+        "Lebara's £1.48 5GB plan earns £12 via Uswitch and £14 via Confused.com on TopCashback UK: two "
+        "orders, the eSIM, activation steps and stopping renewal.",
+    ),
+    "kicker": ("TopCashback 实操 · 英区", "TOPCASHBACK HOW-TO · UK"),
+    "crumb": ("英区 TopCashback × Lebara 返现", "TopCashback UK × Lebara"),
+    "lead": (
+        "英区这单的性价比更高：Lebara 的 5GB 套餐优惠价 £1.48/月，TopCashback 上 Uswitch Mobile 与 "
+        "Confused.com 两个比价渠道各给一笔 SIM 返现，两家返现加起来 £26，成本只有两份 £1.48。真正难的不是"
+        "下单，是别掉追踪、把 eSIM 激活、再把自动续费关掉——这一页按顺序写这四件事。",
+        "The UK version pays better: Lebara's 5GB plan runs at £1.48 a month on promo, and TopCashback's two "
+        "comparison routes pay £12 from Uswitch Mobile and £14 from Confused.com. £26 back for two £1.48 "
+        "orders. The hard parts aren't ordering — they're keeping the tracking, activating the eSIM and "
+        "stopping the renewal, in that order.",
+    ),
+    "read_note": (
+        "金额取自 TopCashback 英区两个商家页与 Uswitch 的 Lebara 报价；eSIM 激活与 APN 是参考文章与公开实测"
+        "的写法，Lebara 官方口径仍要求在英国境内激活。",
+        "Amounts come from the two TopCashback UK merchant pages and the Uswitch Lebara listing; the "
+        "activation steps and APN follow the original write-up and public tests, while Lebara's official "
+        "line still asks for activation inside the UK.",
+    ),
+    "meta_note": (
+        "官方页面口径 · TopCashback 英区与 Uswitch 均已核对",
+        "Official page wording · TopCashback UK and Uswitch both checked",
+    ),
+    "jump_aria": ("本页目录", "On this page"),
+    "about": ("Lebara UK 返现", "Lebara UK cashback"),
+    "card": {
+        "icon": "esim",
+        "kicker": ("英区返现攻略", "UK CASHBACK GUIDE"),
+        "title": ("Lebara £1.48：两单拿回 £26", "Lebara at £1.48: £26 back on two orders"),
+        "desc": ("Uswitch 与 Confused.com 各一单，附激活与关续费 →", "One order on each route, plus activation and renewal →"),
+    },
+    "sections": [
+        {
+            "key": "answer",
+            "short": ("先说结论", "Answer"),
+            "h2": ("先说结论：花 £2.96，返 £26", "The short answer: spend £2.96, get £26 back"),
+            "lead": (
+                "两单独立、两家渠道各认一笔，这就是所谓「双车」。",
+                "Two separate orders, one per route — the double run.",
+            ),
+            "blocks": [
+                {
+                    "t": "answer",
+                    "rows": [
+                        {
+                            "k": ("两单各付多少", "What each order costs"),
+                            "v": (
+                                "£1.48 是 Lebara 5GB 套餐的优惠月价：Uswitch 现在标「前 4 个月 £1.48，之后 "
+                                "£4.95」（早前是前 3 个月，随活动变）。两单各付 £1.48，共 £2.96。",
+                                "£1.48 is the promo monthly price of Lebara's 5GB plan: Uswitch currently shows "
+                                "the first four months at £1.48 and £4.95 after that (three months in earlier "
+                                "rounds). Two orders come to £2.96.",
+                            ),
+                        },
+                        {
+                            "k": ("能返多少", "What comes back"),
+                            "v": (
+                                "Uswitch Mobile 的 SIM Only 返 £12，Confused.com Sim Only 返 £14。8 月那篇写的 "
+                                "£12.6 与 £17 已经下调；两笔独立，合计 £26。",
+                                "Uswitch Mobile pays £12 for a SIM-only purchase and Confused.com Sim Only £14. "
+                                "The August figures of £12.60 and £17 have come down; together they make £26.",
+                            ),
+                        },
+                        {
+                            "k": ("新人奖励", "New-member bonus"),
+                            "v": (
+                                "走邀请链接注册、账上攒到 £10 返现后通常另有一笔新人奖励（口径常见 £10），"
+                                "但它一般只能 BACS 提到英国银行账户，没有英国卡就提不出来。",
+                                "Joining through an invite link and reaching £10 of tracked cashback usually "
+                                "brings a bonus (commonly £10), but it typically pays by BACS to a UK bank "
+                                "account, so it's unreachable without one.",
+                            ),
+                        },
+                        {
+                            "k": ("净收益", "Net result"),
+                            "v": (
+                                "约 £23（£26 − £2.96）；新人奖励能提现的话上限约 £33。前提是两单都追踪成功、"
+                                "被商家确认。",
+                                "About £23 (£26 minus £2.96), up to roughly £33 if the bonus can be withdrawn, "
+                                "provided both orders track and are approved.",
+                            ),
+                        },
+                    ],
+                },
+                {
+                    "t": "tip",
+                    "icon": "warn",
+                    "title": ("返现已经下调过一轮", "The rates have already been cut once"),
+                    "text": (
+                        "8 月那篇参考文写的是 £12.6 与 £17，现在两家显示 £12 与 £14；Lebara 的 £1.48 也"
+                        "从前 3 个月改成前 4 个月。下单前先看两个商家页与 Uswitch 上的实时数字，别按旧文"
+                        "算账。",
+                        "The August write-up recorded £12.60 and £17; the two routes now show £12 and £14, and "
+                        "Lebara's £1.48 window has moved from three months to four. Read the live figures on "
+                        "both merchant pages and the Uswitch listing before you budget from an old article.",
+                    ),
+                },
+            ],
+        },
+        {
+            "key": "prep",
+            "short": ("关拦截", "Stay tracked"),
+            "h2": ("第一步：关拦截、开无痕、注册英区", "Step one: block nothing, browse clean, join the UK site"),
+            "lead": (
+                "英区这单最怕「掉追踪」：单下了，返现没记上。",
+                "The UK run fails when the tracking drops: the order goes through and the cashback doesn't.",
+            ),
+            "blocks": [
+                {
+                    "t": "p",
+                    "text": (
+                        "TopCashback 靠 Cookie 与跳转记住「这笔单是我带来的」。广告拦截插件、Brave 的 "
+                        "Shields、以及一部分隐私扩展会把这段链路掐断，之后再申诉很麻烦。所以先做一个干净"
+                        "环境：关掉所有拦截插件，或者开一个没装插件的无痕窗口，全程别中途换窗口。",
+                        "TopCashback records that an order came from it through cookies and redirects. Ad "
+                        "blockers, Brave Shields and some privacy extensions break that chain, and claims "
+                        "afterwards are painful. Start clean: switch every blocker off, or open an incognito "
+                        "window with none installed, and stay in it.",
+                    ),
+                },
+                {
+                    "t": "steps",
+                    "items": [
+                        {
+                            "text": (
+                                "关掉广告拦截与防跟踪扩展，或直接开无痕；别用装了拦截插件的浏览器。",
+                                "Turn off ad and tracking blockers, or go incognito; don't use a browser with "
+                                "blockers installed.",
+                            ),
+                        },
+                        {
+                            "text": (
+                                "用邀请链接注册英区账号（邮箱、密码、验证邮箱），登录后确认账号里能看到 "
+                                "Earnings 页。",
+                                "Register the UK account through an invite link, confirm the email, then check "
+                                "the Earnings page is there.",
+                            ),
+                        },
+                        {
+                            "text": (
+                                "分别搜 Uswitch Mobile 与 Confused.com Sim Only，确认两个商家页都还挂着 SIM "
+                                "返现。",
+                                "Search Uswitch Mobile and Confused.com Sim Only and confirm both merchant "
+                                "pages still offer SIM cashback.",
+                            ),
+                        },
+                    ],
+                },
+                {
+                    "t": "sponsor",
+                    "label": ("通过邀请链接注册 TopCashback 英区", "Sign up at TopCashback UK with the invite link"),
+                    "href": "https://www.topcashback.co.uk/ref/aisuvx",
+                    "note": (
+                        "邀请链接：通过它注册，邀请人可能获得一笔奖励；你拿到的返现金额与下单价格不变。",
+                        "Referral link: the inviter may earn a reward when you join through it; your cashback "
+                        "and the price you pay are unchanged.",
+                    ),
+                },
+                {
+                    "t": "tip",
+                    "icon": "info",
+                    "title": ("两单要两个邮箱", "Two orders, two emails"),
+                    "text": (
+                        "Lebara 用邮箱识别账户，同一个邮箱下第二单会被当成老客户，拿不到新客价也拿不到返现。"
+                        "第二单换一个没用过的邮箱（Gmail 加号别名通常也算同一个邮箱，别用）。",
+                        "Lebara identifies accounts by email, so a second order on the same address counts as "
+                        "an existing customer and loses both the price and the cashback. Use a fresh address "
+                        "for the second order — plus-aliases often count as the same mailbox, so avoid them.",
+                    ),
+                },
+            ],
+        },
+        {
+            "key": "routes",
+            "short": ("两条渠道", "Two routes"),
+            "h2": ("第二步：两条渠道各下一单", "Step two: one order on each route"),
+            "lead": (
+                "Uswitch 与 Confused.com 是两家不同的比价站，返现各自独立。",
+                "Uswitch and Confused.com are different comparison sites, each paying its own cashback.",
+            ),
+            "blocks": [
+                {
+                    "t": "p",
+                    "text": (
+                        "先做 Uswitch 这单：从 TCB 商家页点 Get Cashback 跳过去，选 SIM Only deals，把 Lebara "
+                        "5GB、£1.48/月 那一档找出来。",
+                        "Start with Uswitch: press Get Cashback on the TopCashback merchant page, choose SIM Only "
+                        "deals and find Lebara's 5GB plan at £1.48 a month.",
+                    ),
+                },
+                {
+                    "t": "steps",
+                    "items": [
+                        {
+                            "text": (
+                                "TCB 搜 Uswitch Mobile，进商家页点 Get Cashback（SIM Only Purchase £12）。",
+                                "Search Uswitch Mobile on TopCashback and press Get Cashback for the £12 SIM-only "
+                                "offer.",
+                            ),
+                        },
+                        {
+                            "text": (
+                                "选 Compare SIM only deals，找到 Lebara Mobile 的 5GB、£1.48/月 档。",
+                                "Choose Compare SIM only deals and find Lebara Mobile's 5GB plan at £1.48 a "
+                                "month.",
+                            ),
+                        },
+                        {
+                            "text": (
+                                "点 Buy now → Continue 跳到 Lebara 购买页；填写与付款见下一节。",
+                                "Press Buy now then Continue to reach Lebara's checkout; the form and payment "
+                                "are in the next section.",
+                            ),
+                        },
+                    ],
+                },
+                {
+                    "t": "p",
+                    "text": (
+                        "再做 Confused.com 这单：同样从 TCB 商家页跳转，换一个邮箱，流程一模一样。",
+                        "Then the Confused.com order: the same redirect from TopCashback, a different email, "
+                        "identical flow.",
+                    ),
+                },
+                {
+                    "t": "steps",
+                    "items": [
+                        {
+                            "text": (
+                                "TCB 搜 Confused.com，进 Sim Only 商家页点 Get Cashback（£14）。",
+                                "Search Confused.com on TopCashback and press Get Cashback for £14 on the Sim "
+                                "Only page.",
+                            ),
+                        },
+                        {
+                            "text": (
+                                "选 Compare SIM only deals，同样挑 Lebara 5GB £1.48 档。",
+                                "Choose Compare SIM only deals and pick the same Lebara 5GB plan at £1.48.",
+                            ),
+                        },
+                        {
+                            "text": (
+                                "用一个没用过的邮箱下单，别和第一单共用。",
+                                "Order with an email you haven't used, not the one from the first order.",
+                            ),
+                        },
+                    ],
+                },
+                {
+                    "t": "tip",
+                    "icon": "warn",
+                    "title": ("同一渠道 18 个月只算一笔", "One per route in 18 months"),
+                    "text": (
+                        "两个商家页都写着：同一会员账户 18 个月内只算一笔。所以「两车」必须走两个不同渠道；"
+                        "在同一渠道重复下第二单不会再有返现。",
+                        "Both merchant pages say one transaction per member account in 18 months. That's why the "
+                        "double run needs two different routes; a second order on the same route pays nothing.",
+                    ),
+                },
+            ],
+        },
+        {
+            "key": "esim",
+            "short": ("拿 eSIM", "Get the eSIM"),
+            "h2": ("第三步：选 iPhone Air 拿 eSIM", "Step three: pick the iPhone Air option for an eSIM"),
+            "lead": (
+                "Lebara 的 eSIM 现在只给「用 iPhone Air / iPhone Duo 入网的新客」开，所以这一步要选 Yes。",
+                "Lebara currently issues eSIMs only to new customers joining with an iPhone Air or iPhone "
+                "Duo, so answer yes here.",
+            ),
+            "blocks": [
+                {
+                    "t": "p",
+                    "text": (
+                        "进 Lebara 购买页后会问到：Are you purchasing this Plan for iPhone Air?（iPhone Air 只"
+                        "支持 eSIM）。选 Yes，走的就是 eSIM，二维码发到邮箱，不用等实体卡邮寄。",
+                        "Lebara's checkout asks whether the plan is for an iPhone Air, a phone that only takes "
+                        "eSIM. Answer yes and the QR code arrives by email instead of a plastic SIM in the post.",
+                    ),
+                },
+                {
+                    "t": "steps",
+                    "items": [
+                        {
+                            "text": (
+                                "填邮箱（收验证码与二维码用）、名、姓、密码。",
+                                "Enter the email for the code and QR code, then first name, last name and a "
+                                "password.",
+                            ),
+                        },
+                        {
+                            "text": (
+                                "地址填一个真实存在的英国邮编（比价站会用它核对覆盖），门牌号写到能过校验即可。",
+                                "Use a real UK postcode — the comparison site checks coverage with it — and any "
+                                "house number that passes the form.",
+                            ),
+                        },
+                        {
+                            "text": (
+                                "付款：英区 PayPal 或银行卡（AMEX / Mastercard / Visa）付 £1.48，成功后等邮件"
+                                "里的 eSIM 二维码。",
+                                "Pay £1.48 by UK PayPal or card (Amex, Mastercard, Visa) and wait for the eSIM QR "
+                                "code by email.",
+                            ),
+                        },
+                    ],
+                },
+                {
+                    "t": "tip",
+                    "icon": "info",
+                    "title": ("官方写的是「在英国激活」", "Officially: activate in the UK"),
+                    "text": (
+                        "Lebara 官方口径是新 eSIM 要在英国境内激活。有人在境内直接扫码也成功了（2026-11 的"
+                        "公开实测），但这属于灰区：失败就走退款，或者找在英国的人帮忙激活。别把重要号码押在"
+                        "这张卡上。",
+                        "Lebara's official line is that a new eSIM has to be activated in the UK. Some users "
+                        "report activating from abroad (a public test in November 2026), but that's a grey "
+                        "area: if it fails, refund it or have someone in the UK activate it. Don't put an "
+                        "important number on this line.",
+                    ),
+                },
+            ],
+        },
+        {
+            "key": "activate",
+            "short": ("激活", "Activate"),
+            "h2": ("第四步：在国内模拟英国本地激活", "Step four: mimic a UK activation from abroad"),
+            "lead": (
+                "顺序很重要：先飞行模式，再连英国 IP，再开 WiFi Calling。",
+                "The order matters: airplane mode first, then a UK IP, then Wi-Fi Calling.",
+            ),
+            "blocks": [
+                {
+                    "t": "steps",
+                    "items": [
+                        {
+                            "text": (
+                                "扫码添加 eSIM，然后打开飞行模式、关闭定位。",
+                                "Add the eSIM from the QR code, then switch on airplane mode and turn location "
+                                "off.",
+                            ),
+                        },
+                        {
+                            "text": (
+                                "连一个英国原生 IP 的 WiFi（英国家宽或英国手机热点都行，别用机房节点）。",
+                                "Connect to Wi-Fi with a UK IP — a UK home line or a UK phone hotspot; avoid "
+                                "datacentre VPN nodes.",
+                            ),
+                        },
+                        {
+                            "text": (
+                                "在系统设置里给这张卡打开 WiFi Calling，等状态栏出现 WiFi Call 或 Lebara WiFi "
+                                "Call。",
+                                "Turn on Wi-Fi Calling for that line in system settings and wait for WiFi Call "
+                                "or Lebara WiFi Call in the status bar.",
+                            ),
+                        },
+                        {
+                            "text": (
+                                "拨 5588，听到语音提示后挂断，初始化就完成了。",
+                                "Dial 5588, listen for the recorded message and hang up; that completes "
+                                "initialisation.",
+                            ),
+                        },
+                    ],
+                },
+                {
+                    "t": "tip",
+                    "icon": "info",
+                    "title": ("漫游没数据就手填 APN", "No data while roaming? Set the APN"),
+                    "text": (
+                        "在 APN 里手动加一条：名称 uk.lebara.mobi、用户名 wap、密码 wap。填完重启一次，"
+                        "数据与短信验证码都靠它。",
+                        "Add an APN by hand: name uk.lebara.mobi, username wap, password wap. Restart once "
+                        "afterwards; data and verification texts depend on it.",
+                    ),
+                },
+            ],
+        },
+        {
+            "key": "renew",
+            "short": ("关续费", "Stop renewal"),
+            "h2": ("第五步：进 MyLebara 关掉自动续费", "Step five: stop auto-renewal in MyLebara"),
+            "lead": (
+                "£1.48 只在前几个月，之后是 £4.95，不用就一直扣。",
+                "£1.48 lasts a few months, then £4.95 keeps charging until you stop it.",
+            ),
+            "blocks": [
+                {
+                    "t": "steps",
+                    "items": [
+                        {
+                            "text": (
+                                "登录 MyLebara（邮箱 + 购买时设的密码），绑定这张卡的号码。",
+                                "Sign in to MyLebara with the email and password you set, and link the number.",
+                            ),
+                        },
+                        {
+                            "text": (
+                                "在 Your Plans 旁点 Manage，把 Automatic renewal 的开关关掉。",
+                                "Next to Your Plans press Manage and switch Automatic renewal off.",
+                            ),
+                        },
+                        {
+                            "text": (
+                                "弹出 You are about to cancel your plan 时选 Cancel Plan，并截图留档。",
+                                "When it asks whether you're about to cancel the plan, choose Cancel Plan and "
+                                "keep a screenshot.",
+                            ),
+                        },
+                    ],
+                },
+                {
+                    "t": "tip",
+                    "icon": "warn",
+                    "title": ("关续费不影响返现", "Stopping renewal doesn't touch cashback"),
+                    "text": (
+                        "返现看的是「这一单成没成」，和套餐续不续费无关。只想要返现与一张能收码的卡，"
+                        "买完就关。",
+                        "Cashback looks at whether this order went through, not at whether the plan renews. If "
+                        "you only want the cashback and a line that receives texts, switch it off straight "
+                        "away.",
+                    ),
+                },
+            ],
+        },
+        {
+            "key": "track",
+            "short": ("追踪", "Tracking"),
+            "h2": ("第六步：追踪、90 天验证期与申诉", "Step six: tracking, the 90-day check and claims"),
+            "lead": (
+                "两家渠道都要过验证期，别看到 pending 就以为到账。",
+                "Both routes sit through a validation period; pending is not paid.",
+            ),
+            "blocks": [
+                {
+                    "t": "steps",
+                    "items": [
+                        {
+                            "text": (
+                                "下单后回 TCB 的 Earnings 看是否 tracked：两单应各出现一条（Uswitch £12、"
+                                "Confused £14）。",
+                                "Back on TopCashback's Earnings page, check both orders tracked — £12 from "
+                                "Uswitch and £14 from Confused.",
+                            ),
+                        },
+                        {
+                            "text": (
+                                "状态会停在 pending：条款写明要过 90 天验证期才推进，商家确认后才 payable。",
+                                "They stay at pending: the terms give a 90-day validation period before the "
+                                "merchant confirms and the cashback becomes payable.",
+                            ),
+                        },
+                        {
+                            "text": (
+                                "没追踪就提 Missing Cashback Claim，窗口是下单后 100 天内。",
+                                "If nothing tracks, file a Missing Cashback Claim within 100 days of the order.",
+                            ),
+                        },
+                    ],
+                },
+                {
+                    "t": "tip",
+                    "icon": "warn",
+                    "title": ("新人 £10 提不出来也算 0", "A £10 bonus you can't withdraw is £0"),
+                    "text": (
+                        "新人奖励要账上攒到 £10 返现才发放，且只能 BACS 到英国银行账户；没有英国卡就等不到"
+                        "这笔钱，算收益时按 0 计。",
+                        "The new-member bonus only lands once £10 of cashback is tracked, and it pays by BACS "
+                        "to a UK bank account. Without one, count it as zero.",
+                    ),
+                },
+            ],
+        },
+        {
+            "key": "rules",
+            "short": ("硬规则", "Rules"),
+            "h2": ("这一单的四条硬规则", "Four rules this order runs into"),
+            "lead": (
+                "条款都在 TCB 商家页底部，逐条对上再下单。",
+                "The terms sit at the bottom of each merchant page; check them before ordering.",
+            ),
+            "blocks": [
+                {
+                    "t": "list",
+                    "items": [
+                        {
+                            "b": ("只认新客：", "New customers only: "),
+                            "text": (
+                                "两个渠道都排除「已经是该运营商客户」的订单；手里已有 Lebara 号码的，"
+                                "这一单不算。",
+                                "Both routes exclude anyone already with the carrier, so an existing Lebara "
+                                "number doesn't qualify.",
+                            ),
+                        },
+                        {
+                            "b": ("18 个月一笔：", "One per 18 months: "),
+                            "text": (
+                                "同一会员账户、同一渠道 18 个月内只算一笔，重复下单没有第二笔返现。",
+                                "One transaction per member account on each route every 18 months; a repeat "
+                                "order earns nothing.",
+                            ),
+                        },
+                        {
+                            "b": ("只认线上：", "Online only: "),
+                            "text": (
+                                "电话下单、线下门店与套餐升级都不算，必须是点过返现链接后在线完成的单。",
+                                "Phone orders, shops and plan upgrades don't count; the order has to be completed "
+                                "online after clicking through the cashback link.",
+                            ),
+                        },
+                        {
+                            "b": ("返现按商品价算：", "Cashback covers the item price: "),
+                            "text": (
+                                "不含增值税、运费与其他费用；用了未经 TCB 展示的优惠码可能整单作废。",
+                                "Not VAT, delivery or other fees, and a coupon TopCashback doesn't list can void "
+                                "the order.",
+                            ),
+                        },
+                    ],
+                },
+            ],
+        },
+        {
+            "key": "next",
+            "short": ("接着看", "Next"),
+            "h2": ("接着看：美区那条线与长期保号", "Next: the US route and keeping the number"),
+            "lead": (
+                "这一单的卡只适合收码与短期流量；要长期保号看第三个入口。",
+                "This line suits verification texts and short-term data; the third card covers keeping a "
+                "number long-term.",
+            ),
+            "blocks": [
+                {
+                    "t": "links",
+                    "items": [
+                        {
+                            "kind": "guide",
+                            "slug": "topcashback-lyca-mobile-us",
+                            "kicker": ("美区攻略", "US GUIDE"),
+                            "title": (
+                                "美区 TopCashback × Lyca：$7.50 套餐返 $32",
+                                "TopCashback US × Lyca: $32 back on a $7.50 plan",
+                            ),
+                            "desc": (
+                                "同一种玩法换到美区，18GB 与 100 天申诉 →",
+                                "The same play in the US, with 18GB and a 100-day claim window →",
+                            ),
+                        },
+                        {
+                            "kind": "deal",
+                            "id": "lebara-uk-payg-esim",
+                            "kicker": ("站内条目", "On the site"),
+                            "title": (
+                                "Lebara 英国预付 eSIM：0 月租、90 天一次付费动作保号",
+                                "Lebara UK prepaid eSIM: no monthly fee, one paid action per 90 days",
+                            ),
+                            "desc": (
+                                "不想靠 £4.95 月租养号，走这条 →",
+                                "If £4.95 a month is too much just to keep a number, take this route →",
+                            ),
+                        },
+                        {
+                            "kind": "cat",
+                            "slug": "bank",
+                            "kicker": ("专题", "Category"),
+                            "title": ("海外银行、返利与跨境汇款", "Banking, cashback and transfers"),
+                            "desc": (
+                                "返现平台、U 卡与汇款邀请奖励都在这一页。",
+                                "Cashback sites, virtual cards and transfer invites in one place.",
+                            ),
+                        },
+                    ],
+                },
+            ],
+        },
+    ],
+    "caveats": {
+        "key": "checks",
+        "short": ("提醒", "Notes"),
+        "h2": ("四条提醒", "Four things to know"),
+        "items": [
+            {
+                "icon": "warn",
+                "t": ("金额已经变过一轮", "The numbers have already moved"),
+                "b": (
+                    "8 月是 £12.6 与 £17，现在 £12 与 £14；Lebara 的 £1.48 从 3 个月改到 4 个月。返现与"
+                    "套餐价随时再动，动手前以官方页面为准。",
+                    "August had £12.60 and £17; now it's £12 and £14, and Lebara's £1.48 window moved from "
+                    "three months to four. Both can move again — go by the live pages.",
+                ),
+            },
+            {
+                "icon": "info",
+                "t": ("返现要等 90 天验证", "Cashback waits out a 90-day check"),
+                "b": (
+                    "两家渠道的条款都写明 90 天验证期。pending 只是记上了，商家确认后才 payable；被拒也"
+                    "有可能，尤其是同一运营商已有账户的单。",
+                    "Both routes state a 90-day validation period. Pending only means it was recorded; the "
+                    "merchant confirms before it's payable, and rejections happen, especially where the carrier "
+                    "already has an account.",
+                ),
+            },
+            {
+                "icon": "info",
+                "t": ("两个邮箱、两笔独立单", "Two emails, two separate orders"),
+                "b": (
+                    "两单共用邮箱会被当成同一个客户，新客价与返现一起丢；两单也分别追踪，一单失败不影响"
+                    "另一单。",
+                    "Sharing an email makes the second order look like an existing customer, losing both the "
+                    "price and the cashback; each order tracks on its own, so one failure doesn't sink the "
+                    "other.",
+                ),
+            },
+            {
+                "icon": "info",
+                "t": ("激活是灰区，别押重要号码", "Activation is a grey area"),
+                "b": (
+                    "Lebara 官方要求英国境内激活，境内实测有人成功、也有人卡住；失败就申请退款或找人代激活。"
+                    "把这张卡当收码备用号，别当主号。",
+                    "Lebara officially wants activation in the UK; some tests from abroad work and some stall. "
+                    "If it stalls, refund it or have someone activate it, and keep the line for verification "
+                    "texts rather than as a main number.",
+                ),
+            },
+        ],
+    },
+    "cta": {
+        "main": ("看 eSIM 专题全部在效优惠", "All live eSIM deals"),
+        "deal": ("Lebara 保号详情", "Lebara number-keeping details"),
         "home": ("回首页", "Home"),
     },
 }

@@ -59,7 +59,14 @@ ARCHIVE_DIR_EN = ROOT / "en" / "archive"
 GUIDES_DIR = ROOT / "guides"
 GUIDES_DIR_EN = ROOT / "en" / "guides"
 # 指南 slug 清单：URL 不带年份（常青），标题里才写年份。
-GUIDE_SLUGS = ("free-esim-trials", "change-wise-wisetag", "free-ai-api-credits")
+# 2026-12-03 追加两份 TopCashback × SIM 返利攻略（美区 Lyca / 英区 Lebara）。
+GUIDE_SLUGS = (
+    "free-esim-trials",
+    "change-wise-wisetag",
+    "free-ai-api-credits",
+    "topcashback-lyca-mobile-us",
+    "topcashback-lebara-uk-esim",
+)
 
 # 合规页（AdSense 审核要求）：中文 /about/，英文 /en/about/；slug 见 i18n.LEGAL_PAGES
 LEGAL_SLUGS = ("about", "privacy", "disclosure")

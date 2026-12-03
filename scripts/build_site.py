@@ -93,6 +93,8 @@ from i18n import (  # noqa: E402
     ascii_punct,
     CAT_EN,
     COST_EN,
+    GUIDE_TOPCASHBACK_LEBARA_UK,
+    GUIDE_TOPCASHBACK_LYCA_US,
     GUIDE_WISE_WISETAG,
     LEGAL_LINKS,
     LEGAL_PAGES,
@@ -4052,40 +4054,47 @@ def order_category_deals(deals: list[dict], slug: str, today=None) -> list[dict]
 
 
 # 分类页「更多...」顶部的常青指南入口（2026-12-03 Zov 拍板：eSIM → 银行 → AI）
-# 哪个分类挂哪份指南只在这里映一次；文案与图标放在指南自己的 card 字段里（i18n.py），
-# 不在渲染函数里写死，第三份指南就不用复制一遍这段 HTML。整条是一张暖橙卡，
+# 哪个分类挂哪些指南只在这里映一次；文案与图标放在指南自己的 card 字段里（i18n.py），
+# 不在渲染函数里写死，第四、五份指南就不用复制一遍这段 HTML。每条是一张暖橙卡，
 # 不进入 cat-list，不影响卡片排序与计数。
-CAT_GUIDE_SLUG = {
-    "esim": "free-esim-trials",
-    "bank": "change-wise-wisetag",
-    "ai": "free-ai-api-credits",
+# 2026-12-03 晚：一份分类可以挂多篇（eSIM / bank 同时挂两篇 TopCashback 提醒卡），
+# 所以值统一写成列表（顺序即页面上从上到下的顺序）。
+CAT_GUIDE_SLUGS = {
+    "esim": ("free-esim-trials", "topcashback-lyca-mobile-us", "topcashback-lebara-uk-esim"),
+    "bank": ("change-wise-wisetag", "topcashback-lyca-mobile-us", "topcashback-lebara-uk-esim"),
+    "ai": ("free-ai-api-credits",),
 }
 GUIDES = {
     "free-esim-trials": GUIDE_FREE_ESIM,
     "change-wise-wisetag": GUIDE_WISE_WISETAG,
     "free-ai-api-credits": GUIDE_FREE_AI_API,
+    "topcashback-lyca-mobile-us": GUIDE_TOPCASHBACK_LYCA_US,
+    "topcashback-lebara-uk-esim": GUIDE_TOPCASHBACK_LEBARA_UK,
 }
 
 
 def cat_guide_card(lang: str, slug: str) -> str:
-    """分类页「更多...」顶部的常青指南入口（只给 CAT_GUIDE_SLUG 里的分类）。"""
-    guide = GUIDES.get(CAT_GUIDE_SLUG.get(slug, ""))
-    if not guide:
-        return ""
+    """分类页「更多...」顶部的常青指南入口（只给 CAT_GUIDE_SLUGS 里的分类）。"""
     is_en = lang == "en"
-    card = guide["card"]
-    kicker = card["kicker"][1] if is_en else card["kicker"][0]
-    title = card["title"][1] if is_en else card["title"][0]
-    desc = card["desc"][1] if is_en else card["desc"][0]
-    return (
-        f'<a class="cat-guide" href="/{e(guide_path(str(guide["slug"]), lang))}">'
-        f'<span class="cat-guide-i">{icon(str(card["icon"]), "cat-guide-ico")}</span>'
-        f'<span class="cat-guide-body">'
-        f'<span class="cat-guide-k">{e(kicker)}</span>'
-        f'<strong class="cat-guide-t">{e(title)}</strong>'
-        f'<span class="cat-guide-d">{e(desc)}</span></span>'
-        f'{icon("chevron", "cat-guide-arr")}</a>'
-    )
+    html = []
+    for guide_slug in CAT_GUIDE_SLUGS.get(slug, ()):
+        guide = GUIDES.get(guide_slug)
+        if not guide:
+            continue
+        card = guide["card"]
+        kicker = card["kicker"][1] if is_en else card["kicker"][0]
+        title = card["title"][1] if is_en else card["title"][0]
+        desc = card["desc"][1] if is_en else card["desc"][0]
+        html.append(
+            f'<a class="cat-guide" href="/{e(guide_path(str(guide["slug"]), lang))}">'
+            f'<span class="cat-guide-i">{icon(str(card["icon"]), "cat-guide-ico")}</span>'
+            f'<span class="cat-guide-body">'
+            f'<span class="cat-guide-k">{e(kicker)}</span>'
+            f'<strong class="cat-guide-t">{e(title)}</strong>'
+            f'<span class="cat-guide-d">{e(desc)}</span></span>'
+            f'{icon("chevron", "cat-guide-arr")}</a>'
+        )
+    return "".join(html)
 
 
 def render_category_page(
@@ -4948,12 +4957,30 @@ def _gd_block_html(block: dict, is_en: bool, lang: str, need_deal) -> str:
             for it in block["items"]
         )
         return f'<ul class="gd-points">{lis}</ul>'
+    if t == "sponsor":
+        # 推广/邀请链接按钮（2026-12-03 TopCashback 攻略用）：外链一律 target=_blank +
+        # rel="sponsored noopener noreferrer"，旁边固定一行「推广」小字披露——站规是
+        # 推广链接必须可见标注，不能只靠 disclosure 页。按钮与字样都是 .gd-sponsor-*，
+        # 暖橙实心 + 浅桃底，和指南页其余块同一套材质。
+        note = _gd(block["note"], is_en)
+        tag = "Sponsored" if is_en else "推广"
+        return (
+            f'<div class="gd-sponsor">'
+            f'<a class="gd-sponsor-btn" href="{e(block["href"])}" target="_blank" '
+            f'rel="sponsored noopener noreferrer">{e(_gd(block["label"], is_en))}'
+            f'{icon("chevron", "gd-sponsor-i")}</a>'
+            f'<p class="gd-sponsor-note"><span class="gd-sponsor-tag">{e(tag)}</span>'
+            f'{e(note)}</p></div>'
+        )
     if t == "links":
         lis = []
         for it in block["items"]:
             if it["kind"] == "deal":
                 deal, _ = need_deal(it["id"])
                 href = "/" + deal_path(deal["id"], lang)
+            elif it["kind"] == "guide":
+                # 指南之间互链（2026-12-03）：美区那篇与英区那篇要能互相跳。
+                href = "/" + guide_path(str(it["slug"]), lang)
             else:
                 href = "/" + cat_path(it["slug"], lang)
             lis.append(
@@ -4998,6 +5025,13 @@ def render_prose_guide_page(guide: dict, deals_by_id: dict, en_map: dict, today,
         else CAT_META[cat_slug]["label"]
     )
     verified = str(guide.get("verified") or today.isoformat())
+    # 2026-12-03：文章式指南也支持 published（与榜单式一致）——TopCashback 两篇按 Xz1
+    # 的要求把发布日写成早几天，schema 里 datePublished=published、dateModified=两者取晚，
+    # 页面上「更新于」仍走 verified（本页可见日期）。
+    published = str(guide.get("published") or verified)
+    modified = max(published, verified)
+    about = guide.get("about")
+    about_ld = {"@type": "Thing", "name": _gd(about, is_en)} if about else None
 
     def need_deal(deal_id: str) -> tuple[dict, dict]:
         deal = deals_by_id.get(deal_id)
@@ -5068,8 +5102,8 @@ def render_prose_guide_page(guide: dict, deals_by_id: dict, en_map: dict, today,
                 "headline": h1,
                 "description": desc,
                 "inLanguage": "en" if is_en else "zh-CN",
-                "datePublished": verified,
-                "dateModified": verified,
+                "datePublished": published,
+                "dateModified": modified,
                 "author": {"@type": "Organization", "name": site_name, "url": SITE_URL},
                 "publisher": {
                     "@type": "Organization",
@@ -5081,7 +5115,7 @@ def render_prose_guide_page(guide: dict, deals_by_id: dict, en_map: dict, today,
                 "mainEntityOfPage": {"@type": "WebPage", "@id": canon},
                 "isPartOf": {"@type": "WebSite", "@id": SITE_WEB_ID},
                 "articleSection": cat_label,
-                "about": {"@type": "Thing", "name": "Wise Wisetag"},
+                **({"about": about_ld} if about_ld else {}),
             },
             {
                 "@context": "https://schema.org",
@@ -5129,8 +5163,8 @@ def render_prose_guide_page(guide: dict, deals_by_id: dict, en_map: dict, today,
 <meta property="og:image:height" content="630">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:alt" content="{e(h1)}">
-<meta property="article:published_time" content="{verified}">
-<meta property="article:modified_time" content="{verified}">
+<meta property="article:published_time" content="{published}">
+<meta property="article:modified_time" content="{modified}">
 <meta property="article:section" content="{e(cat_label)}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{e(seo_title)}">
