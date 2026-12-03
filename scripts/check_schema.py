@@ -7,6 +7,8 @@
   · 详情页（`d/<id>/`、`en/d/<id>/`）：必须有 Offer（name / description / url / availability），
     有参与步骤的页面还必须有 HowTo（name / description / step[] 每步为 HowToStep + text）；
   · 分类目录页（`category/<slug>/`、`en/category/<slug>/`）：CollectionPage + ItemList；
+  · 常青指南页（`guides/<slug>/`、`en/guides/<slug>/`）：Article + ItemList（推荐条目逐条带
+    position / name / url 指向站内详情页）+ BreadcrumbList，且不得出现 Product / Offer；
   · 首页（`/`、`/en/`）：WebSite + ItemList。
 
 为什么单独一个脚本：手写模板里少一个逗号、某个字段拼出了 `</script>`、
@@ -136,6 +138,42 @@ def _howto_errors(node: dict) -> list[str]:
     return errs
 
 
+def _guide_itemlist_errors(node: dict) -> list[str]:
+    """指南页的 ItemList：每条都要能落到一个站内详情页（`/d/<id>/` 或 `/en/d/<id>/`）。
+
+    - 元素必须是 ListItem，position 从 1 连续递增；
+    - name 非空，url 是 https 绝对地址且路径里带 `/d/`；
+    - numberOfItems 若写了就必须等于实际条数，url 不能重复（重复等于把同一家数了两遍）。
+    """
+    errs: list[str] = []
+    elems = node.get("itemListElement")
+    if not isinstance(elems, list) or not elems:
+        return ["ItemList 的 itemListElement 为空"]
+    declared = node.get("numberOfItems")
+    if declared is not None and declared != len(elems):
+        errs.append(f"ItemList 的 numberOfItems={declared} 与实际 {len(elems)} 条不符")
+    seen: set[str] = set()
+    for i, el in enumerate(elems, start=1):
+        if not isinstance(el, dict):
+            errs.append(f"ItemList 第 {i} 条不是对象")
+            continue
+        if el.get("@type") != "ListItem":
+            errs.append(f"ItemList 第 {i} 条 @type 不是 ListItem")
+        if el.get("position") != i:
+            errs.append(f"ItemList 第 {i} 条 position 不是 {i}（{el.get('position')!r}）")
+        if not str(el.get("name") or "").strip():
+            errs.append(f"ItemList 第 {i} 条缺 name")
+        url = str(el.get("url") or "")
+        if not url.startswith("https://"):
+            errs.append(f"ItemList 第 {i} 条的 url 不是 https 绝对地址：{url!r}")
+        elif "/d/" not in url:
+            errs.append(f"ItemList 第 {i} 条的 url 没指向详情页：{url!r}")
+        elif url in seen:
+            errs.append(f"ItemList 第 {i} 条的 url 重复：{url}")
+        seen.add(url)
+    return errs
+
+
 def _walk_type(node: object, wanted: str) -> list[dict]:
     """从一段 JSON-LD 里找出所有 @type == wanted 的对象。"""
     out: list[dict] = []
@@ -232,10 +270,16 @@ def check_jsonld(root: Path = ROOT, expected_howto: dict[str, bool] | None = Non
                 if wanted not in types:
                     errors.append(f"{rel}：缺 {wanted}")
         elif "/guides/" in rel or rel.startswith("guides/"):
-            # 指南页：Article + BreadcrumbList（没有商品 / 列表结构）
-            for wanted in ("Article", "BreadcrumbList"):
+            # 指南页：Article + ItemList + BreadcrumbList。免费档不是商品，出现 Product/Offer 就是标错。
+            for wanted in ("Article", "ItemList", "BreadcrumbList"):
                 if wanted not in types:
                     errors.append(f"{rel}：缺 {wanted}")
+            for banned in ("Product", "Offer"):
+                if banned in types:
+                    errors.append(f"{rel}：指南页不应带 {banned} 结构化数据")
+            lists = [n for node in objects for n in _walk_type(node, "ItemList")]
+            for lst in lists:
+                errors += [f"{rel}：{msg}" for msg in _guide_itemlist_errors(lst)]
         elif "/category/" in rel or rel.startswith("category/") or rel in (
             "archive/index.html", "en/archive/index.html"
         ):
@@ -288,7 +332,11 @@ def main() -> None:
         raise SystemExit(1)
     total = len(list(ROOT.glob("d/*/index.html"))) + len(list(ROOT.glob("en/d/*/index.html")))
     cats = len(list(ROOT.glob("category/*/index.html"))) + len(list(ROOT.glob("en/category/*/index.html")))
-    print(f"JSON-LD 全部合法：{total} 个详情页（Offer + HowTo）、{cats} 个分类目录页、2 个归档列表页、2 个首页")
+    guides = len(list(ROOT.glob("guides/*/index.html"))) + len(list(ROOT.glob("en/guides/*/index.html")))
+    print(
+        f"JSON-LD 全部合法：{total} 个详情页（Offer + HowTo）、{cats} 个分类目录页、"
+        f"{guides} 个常青指南页（Article + ItemList）、2 个归档列表页、2 个首页"
+    )
 
 
 if __name__ == "__main__":

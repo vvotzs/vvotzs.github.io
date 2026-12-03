@@ -1101,7 +1101,7 @@ GUIDE_FREE_ESIM: dict = {
     ),
     "seo_title": (
         "2026 免费 eSIM 盘点：常青免费流量怎么领、真实门槛与大陆可用清单 · 羊毛情报局",
-        "Best free eSIM trials in 2026: real limits and coverage · Deal Hunter",
+        "Free eSIM Trials (Dec 2026): No Credit Card & Verified Picks",
     ),
     "desc": (
         "免费 eSIM 越送越少、规则越改越勤。本页只收还在线的常青免费档，按新人零门槛试用、"

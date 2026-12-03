@@ -4509,7 +4509,7 @@ def guide_entry_card(deal: dict, en: dict, item: dict, lang: str) -> str:
 
 
 def render_guide_page(guide: dict, deals_by_id: dict, en_map: dict, today, lang: str) -> str:
-    """一份指南（单语）：面包屑 + 标题导语 + 吸顶胶囊 + 四个小节 + 对比表 + 三条提醒。"""
+    """一份指南（单语）：面包屑 + 标题导语 + 吸顶胶囊 + 对比表 + 四个小节 + 三条提醒。"""
     set_lang(lang)
     is_en = lang == "en"
     slug = str(guide["slug"])
@@ -4550,9 +4550,46 @@ def render_guide_page(guide: dict, deals_by_id: dict, en_map: dict, today, lang:
     dates = [d for d in dates if parse_date(d)]
     verified = max(dates) if dates else today.isoformat()
 
-    # 小节 + 对比表 + 提醒：同时用于正文与吸顶胶囊条
+    # 对比表（2026-12-03 Zov 拍板：从正文末尾提到四个分类小节之前，紧接导语与吸顶条，
+    # 首屏就能看到 16 家的完整对照，搜索引擎与 AI 抓摘要时也不必先翻完长文）
+    table = guide["table"]
+    table_id = f'sec-{table["key"]}'
+    rows_html = []
+    for row in table["rows"]:
+        deal, en = need(row["id"])
+        cn = deal.get("cn_usable")
+        if deal.get("id") == "firsty-free-esim-global":
+            cn_html = f'<td class="gd-no">{e(ui("gd_cn_ended"))}</td>'
+        elif cn is True:
+            cn_html = f'<td class="gd-yes">{e(ui("gd_cn"))}</td>'
+        elif cn is False:
+            cn_html = f'<td class="gd-no">{e(ui("gd_cn_no"))}</td>'
+        else:
+            cn_html = '<td class="gd-dim">—</td>'
+        rows_html.append(
+            f'<tr><td class="gd-tb-brand">'
+            f'<a href="/{e(deal_path(deal["id"], lang))}">{e(brand_name(deal, en, is_en))}</a></td>'
+            f'<td class="gd-tb-v">{e(_gd(row["value"], is_en))}</td>'
+            f'<td>{e(_gd(row["gate"], is_en))}</td>{cn_html}'
+            f'<td>{e(_gd(row["life"], is_en))}</td></tr>'
+        )
+    thead = "".join(f'<th scope="col">{e(_gd(h, is_en))}</th>' for h in table["head"])
+    # 说明文字放在滚动容器外：手机上表宽 560px，说明跟着表一起被裁掉只剩半句；
+    # 表内仍留一份读屏可读的 <caption>（视觉隐藏），表格语义不丢。
+    table_html = (
+        f'<section class="gd-sec" id="{table_id}">'
+        f'<h2 class="gd-h2">{e(_gd(table["h2"], is_en))}'
+        f'<span class="gd-h2-n">{len(table["rows"])}</span></h2>'
+        f'<p class="gd-sec-lead">{e(_gd(table["lead"], is_en))}</p>'
+        f'<p class="gd-table-note" id="gd-tbl-{e(str(table["key"]))}">{e(_gd(table["caption"], is_en))}</p>'
+        f'<p class="gd-table-hint">{e(ui("gd_table_hint"))}</p>'
+        f'<div class="gd-table-wrap"><table class="gd-table" aria-describedby="gd-tbl-{e(str(table["key"]))}">'
+        f'<thead><tr>{thead}</tr></thead><tbody>{"".join(rows_html)}</tbody></table></div></section>'
+    )
+
+    # 小节 + 提醒：与对比表一起排进吸顶胶囊条，顺序就是正文顺序（对比表第一）
     sections_html: list[str] = []
-    jump_items: list[tuple[str, str, int]] = []
+    jump_items: list[tuple[str, str, int]] = [(table_id, _gd(table["short"], is_en), 0)]
     for sec in guide["sections"]:
         key = str(sec["key"])
         sid = f"sec-{key}"
@@ -4584,42 +4621,6 @@ def render_guide_page(guide: dict, deals_by_id: dict, en_map: dict, today, lang:
         )
         jump_items.append((sid, _gd(sec["short"], is_en), n))
 
-    # 对比表
-    table = guide["table"]
-    rows_html = []
-    for row in table["rows"]:
-        deal, en = need(row["id"])
-        cn = deal.get("cn_usable")
-        if deal.get("id") == "firsty-free-esim-global":
-            cn_html = f'<td class="gd-no">{e(ui("gd_cn_ended"))}</td>'
-        elif cn is True:
-            cn_html = f'<td class="gd-yes">{e(ui("gd_cn"))}</td>'
-        elif cn is False:
-            cn_html = f'<td class="gd-no">{e(ui("gd_cn_no"))}</td>'
-        else:
-            cn_html = '<td class="gd-dim">—</td>'
-        rows_html.append(
-            f'<tr><td class="gd-tb-brand">'
-            f'<a href="/{e(deal_path(deal["id"], lang))}">{e(brand_name(deal, en, is_en))}</a></td>'
-            f'<td class="gd-tb-v">{e(_gd(row["value"], is_en))}</td>'
-            f'<td>{e(_gd(row["gate"], is_en))}</td>{cn_html}'
-            f'<td>{e(_gd(row["life"], is_en))}</td></tr>'
-        )
-    thead = "".join(f'<th scope="col">{e(_gd(h, is_en))}</th>' for h in table["head"])
-    # 说明文字放在滚动容器外：手机上表宽 560px，说明跟着表一起被裁掉只剩半句；
-    # 表内仍留一份读屏可读的 <caption>（视觉隐藏），表格语义不丢。
-    table_html = (
-        f'<section class="gd-sec" id="sec-{e(str(table["key"]))}">'
-        f'<h2 class="gd-h2">{e(_gd(table["h2"], is_en))}'
-        f'<span class="gd-h2-n">{len(table["rows"])}</span></h2>'
-        f'<p class="gd-sec-lead">{e(_gd(table["lead"], is_en))}</p>'
-        f'<p class="gd-table-note" id="gd-tbl-{e(str(table["key"]))}">{e(_gd(table["caption"], is_en))}</p>'
-        f'<p class="gd-table-hint">{e(ui("gd_table_hint"))}</p>'
-        f'<div class="gd-table-wrap"><table class="gd-table" aria-describedby="gd-tbl-{e(str(table["key"]))}">'
-        f'<thead><tr>{thead}</tr></thead><tbody>{"".join(rows_html)}</tbody></table></div></section>'
-    )
-    jump_items.append((f'sec-{table["key"]}', _gd(table["short"], is_en), 0))
-
     # 三条提醒
     cav = guide["caveats"]
     caveats_html = "".join(
@@ -4650,7 +4651,24 @@ def render_guide_page(guide: dict, deals_by_id: dict, en_map: dict, today, lang:
         f'<span aria-hidden="true">•••</span></button></nav>'
     )
 
-    # 文章结构化数据：Article + 三级面包屑（首页 / eSIM 分类 / 本页）
+    # 对比表里的 16 家逐条进 ItemList：name 是品牌、url 是站内详情页 /d/<id>/，
+    # 榜单可被搜索引擎与 AI 直接抽成列表；免费档不是商品，这里绝不用 Product/Offer。
+    item_list = []
+    for i, row in enumerate(table["rows"], start=1):
+        deal, en = need(row["id"])
+        item_list.append(
+            {
+                "@type": "ListItem",
+                "position": i,
+                "name": brand_name(deal, en, is_en),
+                "url": deal_url(deal["id"], lang),
+                "description": " · ".join(
+                    x for x in (_gd(row["value"], is_en), _gd(row["gate"], is_en)) if x
+                ),
+            }
+        )
+
+    # 文章结构化数据：Article + ItemList + 三级面包屑（首页 / eSIM 分类 / 本页）
     ld = json.dumps(
         [
             {
@@ -4671,8 +4689,18 @@ def render_guide_page(guide: dict, deals_by_id: dict, en_map: dict, today, lang:
                 },
                 "image": [og_image],
                 "mainEntityOfPage": {"@type": "WebPage", "@id": canon},
+                "mainEntity": {"@id": canon + "#itemlist"},
                 "isPartOf": {"@type": "WebSite", "@id": SITE_WEB_ID},
                 "articleSection": cat_label,
+            },
+            {
+                "@context": "https://schema.org",
+                "@type": "ItemList",
+                "@id": canon + "#itemlist",
+                "name": _gd(table["h2"], is_en),
+                "numberOfItems": len(item_list),
+                "itemListOrder": "https://schema.org/ItemListOrderAscending",
+                "itemListElement": item_list,
             },
             {
                 "@context": "https://schema.org",
@@ -4784,8 +4812,8 @@ def render_guide_page(guide: dict, deals_by_id: dict, en_map: dict, today, lang:
     </header>
 
     {jump_html}
-    {''.join(sections_html)}
     {table_html}
+    {''.join(sections_html)}
     {caveats_block}
 
     <nav class="gd-cta" aria-label="{e(ui('cat_aria'))}">
