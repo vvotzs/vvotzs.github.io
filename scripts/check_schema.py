@@ -7,8 +7,9 @@
   · 详情页（`d/<id>/`、`en/d/<id>/`）：必须有 Offer（name / description / url / availability），
     有参与步骤的页面还必须有 HowTo（name / description / step[] 每步为 HowToStep + text）；
   · 分类目录页（`category/<slug>/`、`en/category/<slug>/`）：CollectionPage + ItemList；
-  · 常青指南页（`guides/<slug>/`、`en/guides/<slug>/`）：Article + ItemList（推荐条目逐条带
-    position / name / url 指向站内详情页）+ BreadcrumbList，且不得出现 Product / Offer；
+  · 常青指南页（`guides/<slug>/`、`en/guides/<slug>/`）：Article + BreadcrumbList；
+    带对比表（`.gd-table`）的榜单式指南还必须有 ItemList（推荐条目逐条带 position / name /
+    url 指向站内详情页）；两种指南都不得出现 Product / Offer。
   · 首页（`/`、`/en/`）：WebSite + ItemList。
 
 为什么单独一个脚本：手写模板里少一个逗号、某个字段拼出了 `</script>`、
@@ -270,13 +271,16 @@ def check_jsonld(root: Path = ROOT, expected_howto: dict[str, bool] | None = Non
                 if wanted not in types:
                     errors.append(f"{rel}：缺 {wanted}")
         elif "/guides/" in rel or rel.startswith("guides/"):
-            # 指南页：Article + ItemList + BreadcrumbList。免费档不是商品，出现 Product/Offer 就是标错。
-            for wanted in ("Article", "ItemList", "BreadcrumbList"):
+            # 指南页：Article + BreadcrumbList 是通用要求。榜单式指南（页面上有 .gd-table）
+            # 必须带 ItemList；文章式指南（如 Wise Wisetag 操作页）没有可列的榜单，不硬塞。
+            for wanted in ("Article", "BreadcrumbList"):
                 if wanted not in types:
                     errors.append(f"{rel}：缺 {wanted}")
             for banned in ("Product", "Offer"):
                 if banned in types:
                     errors.append(f"{rel}：指南页不应带 {banned} 结构化数据")
+            if 'class="gd-table"' in text and "ItemList" not in types:
+                errors.append(f"{rel}：有对比表但缺 ItemList 结构化数据")
             lists = [n for node in objects for n in _walk_type(node, "ItemList")]
             for lst in lists:
                 errors += [f"{rel}：{msg}" for msg in _guide_itemlist_errors(lst)]
@@ -335,7 +339,7 @@ def main() -> None:
     guides = len(list(ROOT.glob("guides/*/index.html"))) + len(list(ROOT.glob("en/guides/*/index.html")))
     print(
         f"JSON-LD 全部合法：{total} 个详情页（Offer + HowTo）、{cats} 个分类目录页、"
-        f"{guides} 个常青指南页（Article + ItemList）、2 个归档列表页、2 个首页"
+        f"{guides} 个常青指南页（Article + Breadcrumb）、2 个归档列表页、2 个首页"
     )
 
 

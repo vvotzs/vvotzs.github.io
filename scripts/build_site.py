@@ -92,6 +92,7 @@ from i18n import (  # noqa: E402
     ascii_punct,
     CAT_EN,
     COST_EN,
+    GUIDE_WISE_WISETAG,
     LEGAL_LINKS,
     LEGAL_PAGES,
     LEGAL_UPDATED,
@@ -4049,24 +4050,27 @@ def order_category_deals(deals: list[dict], slug: str, today=None) -> list[dict]
     return diversity_guard([d for _, d in scored])
 
 
-def cat_guide_card(lang: str) -> str:
-    """eSIM 分类页「更多...」顶部的常青指南入口（2026-12-03 Zov 拍板）。
+# 分类页「更多...」顶部的常青指南入口（2026-12-03 Zov 拍板，先 eSIM 后银行）
+# 哪个分类挂哪份指南只在这里映一次；文案与图标放在指南自己的 card 字段里（i18n.py），
+# 不再在渲染函数里写死，第二份指南就不用复制一遍这段 HTML。整条是一张暖橙卡，
+# 不进入 cat-list，不影响卡片排序与计数。
+CAT_GUIDE_SLUG = {"esim": "free-esim-trials", "bank": "change-wise-wisetag"}
+GUIDES = {"free-esim-trials": GUIDE_FREE_ESIM, "change-wise-wisetag": GUIDE_WISE_WISETAG}
 
-    只在 /category/esim/ 与 /en/category/esim/ 出现，指向对应语言的 /guides/free-esim-trials/；
-    整条是一张暖橙卡，不进入 cat-list，不影响现有卡片排序与计数。
-    """
+
+def cat_guide_card(lang: str, slug: str) -> str:
+    """分类页「更多...」顶部的常青指南入口（只给 CAT_GUIDE_SLUG 里的分类）。"""
+    guide = GUIDES.get(CAT_GUIDE_SLUG.get(slug, ""))
+    if not guide:
+        return ""
     is_en = lang == "en"
-    g = GUIDE_FREE_ESIM
-    kicker = "2026 免费 eSIM 盘点" if not is_en else "2026 FREE ESIM GUIDE"
-    title = "常青免费流量怎么领、代价是什么" if not is_en else "What you get and what it costs"
-    desc = (
-        "零门槛试用 / 广告签到 / 会员与银行卡捆绑 / 近期变动，逐家写清额度与门槛 →"
-        if not is_en
-        else "Sign-up trials, ads, card and member bundles, recent changes, with allowances and limits →"
-    )
+    card = guide["card"]
+    kicker = card["kicker"][1] if is_en else card["kicker"][0]
+    title = card["title"][1] if is_en else card["title"][0]
+    desc = card["desc"][1] if is_en else card["desc"][0]
     return (
-        f'<a class="cat-guide" href="/{e(guide_path(str(g["slug"]), lang))}">'
-        f'<span class="cat-guide-i">{icon("esim", "cat-guide-ico")}</span>'
+        f'<a class="cat-guide" href="/{e(guide_path(str(guide["slug"]), lang))}">'
+        f'<span class="cat-guide-i">{icon(str(card["icon"]), "cat-guide-ico")}</span>'
         f'<span class="cat-guide-body">'
         f'<span class="cat-guide-k">{e(kicker)}</span>'
         f'<strong class="cat-guide-t">{e(title)}</strong>'
@@ -4258,7 +4262,7 @@ def render_category_page(
         tail_html = (
             f'<section class="cat-sec cat-sec-more" id="sec-{e(mk)}">'
             f'<h2 class="cat-h2">{e(more_sec["h2"][pick])}{more_head_n}</h2>'
-            f'{cat_guide_card(lang) if slug == "esim" else ""}'
+            f'{cat_guide_card(lang, slug)}'
             f'{more_body}{archive_line}'
             f'<p class="cat-lead cat-lead-foot">{e(lead)}</p>'
             f'{faq_html}{latest_html}</section>'
@@ -4473,7 +4477,7 @@ def write_category_pages(deals: list[dict], en_map: dict, today) -> int:
 # 这样巡检修完某条额度或停服规则，指南页不需要再改一遍代码。
 # 版式与分类页共用同一个 .dp 外壳、面包屑、页脚与胶囊跳转条；正文用 .gd-* 命名空间，
 # 按 build_assets() 的拆分规则落进 detail.min.css（首页不加载这份样式）。
-GUIDE_ICONS = ("archive", "chevron", "info", "warn", "esim")
+GUIDE_ICONS = ("archive", "chevron", "info", "warn", "esim", "bank", "send")
 
 
 def _gd(pair: tuple[str, str], is_en: bool) -> str:
@@ -4843,6 +4847,332 @@ def render_guide_page(guide: dict, deals_by_id: dict, en_map: dict, today, lang:
 """
 
 
+def _gd_block_html(block: dict, is_en: bool, lang: str, need_deal) -> str:
+    """文章式指南的一个内容块：段落 / 结论表 / 步骤 / 客服对话 / 提醒 / 要点 / 站内链接。
+
+    文案在 i18n.py 里全部成对书写（中文在前、英文在后），这里只按当前语言取一侧；
+    客服截图里的原话始终用英文原文（那是用户真会看到的字），中文页再加一行译文。
+    """
+    t = block["t"]
+    if t == "p":
+        return f'<p class="gd-p">{e(_gd(block["text"], is_en))}</p>'
+    if t == "answer":
+        rows = "".join(
+            f'<div class="gd-ans"><dt>{e(_gd(r["k"], is_en))}</dt>'
+            f'<dd>{e(_gd(r["v"], is_en))}</dd></div>'
+            for r in block["rows"]
+        )
+        return f'<dl class="gd-answers">{rows}</dl>'
+    if t == "steps":
+        lis = []
+        for i, it in enumerate(block["items"], start=1):
+            say = ""
+            if it.get("say"):
+                say = f'<span class="gd-said">{e(_gd(it["say"], is_en))}</span>'
+            lis.append(
+                f'<li class="gd-step"><span class="gd-step-n" aria-hidden="true">{i}</span>'
+                f'<span class="gd-step-t">{e(_gd(it["text"], is_en))}{say}</span></li>'
+            )
+        return f'<ol class="gd-steps">{"".join(lis)}</ol>'
+    if t == "quote":
+        bubbles = []
+        for m in block["msgs"]:
+            who = " is-me" if m.get("who") == "me" else ""
+            tr = ""
+            if not is_en and m.get("zh"):
+                tr = f'<span class="gd-bubble-tr">{e(m["zh"])}</span>'
+            bubbles.append(
+                f'<div class="gd-bubble{who}"><p>{e(m["en"])}</p>{tr}</div>'
+            )
+        return (
+            f'<div class="gd-chat"><div class="gd-chat-cap">{e(_gd(block["caption"], is_en))}</div>'
+            f'{"".join(bubbles)}</div>'
+        )
+    if t == "tip":
+        cls = " is-warn" if block.get("icon") == "warn" else ""
+        return (
+            f'<div class="gd-tip{cls}">{icon(str(block.get("icon") or "info"), "gd-tip-i")}'
+            f'<div class="gd-tip-b"><b>{e(_gd(block["title"], is_en))}</b>'
+            f'<p>{e(_gd(block["text"], is_en))}</p></div></div>'
+        )
+    if t == "list":
+        lis = "".join(
+            f'<li><b>{e(_gd(it["b"], is_en))}</b>{e(_gd(it["text"], is_en))}</li>'
+            for it in block["items"]
+        )
+        return f'<ul class="gd-points">{lis}</ul>'
+    if t == "links":
+        lis = []
+        for it in block["items"]:
+            if it["kind"] == "deal":
+                deal, _ = need_deal(it["id"])
+                href = "/" + deal_path(deal["id"], lang)
+            else:
+                href = "/" + cat_path(it["slug"], lang)
+            lis.append(
+                f'<li><a class="gd-link" href="{e(href)}">'
+                f'<span class="gd-link-b"><span class="gd-link-k">{e(_gd(it["kicker"], is_en))}</span>'
+                f'<span class="gd-link-t">{e(_gd(it["title"], is_en))}</span>'
+                f'<span class="gd-link-d">{e(_gd(it["desc"], is_en))}</span></span>'
+                f'{icon("chevron", "gd-link-i")}</a></li>'
+            )
+        return f'<ul class="gd-links">{"".join(lis)}</ul>'
+    raise SystemExit(f"指南里出现未知内容块：{t}")
+
+
+def render_prose_guide_page(guide: dict, deals_by_id: dict, en_map: dict, today, lang: str) -> str:
+    """文章式常青指南（2026-12-03 Wise Wisetag）：面包屑 + 导语 + 吸顶目录 + 分节正文 + 提醒。
+
+    复用榜单式指南的 .dp 外壳、.gd-* 样式与 jump.js；结构化数据只要 Article + Breadcrumb：
+    这页没有可列的榜单，硬塞一个 ItemList 反而会误导搜索引擎。
+    """
+    set_lang(lang)
+    is_en = lang == "en"
+    slug = str(guide["slug"])
+    cat_slug = str(guide.get("cat") or "bank")
+    h1 = _gd(guide["h1"], is_en)
+    seo_title = _gd(guide["seo_title"], is_en)
+    desc = _gd(guide["desc"], is_en)
+    lead = _gd(guide["lead"], is_en)
+    crumb = _gd(guide["crumb"], is_en)
+    site_name = "Deal Hunter" if is_en else "羊毛情报局"
+    home = "/en/" if is_en else "/"
+    canon = guide_url(slug, lang)
+    other = "zh" if is_en else "en"
+    switch_href = "/" + guide_path(slug, other)
+    switch_lang = "zh-CN" if is_en else "en"
+    switch_aria = ui("gd_switch_aria_zh") if is_en else ui("gd_switch_aria")
+    og_image = OG_IMAGE_EN if is_en else OG_IMAGE
+    og_locale = "en_US" if is_en else "zh_CN"
+    og_locale_alt = "zh_CN" if is_en else "en_US"
+    cat_label = (
+        CAT_EN.get(cat_slug, (CAT_META[cat_slug]["label"], ""))[0]
+        if is_en
+        else CAT_META[cat_slug]["label"]
+    )
+    verified = str(guide.get("verified") or today.isoformat())
+
+    def need_deal(deal_id: str) -> tuple[dict, dict]:
+        deal = deals_by_id.get(deal_id)
+        if not deal:
+            raise SystemExit(f"指南 {slug} 引用了不存在的条目：{deal_id}")
+        return deal, en_map.get(deal_id, {})
+
+    sections_html: list[str] = []
+    jump_items: list[tuple[str, str]] = []
+    for sec in guide["sections"]:
+        key = str(sec["key"])
+        sid = f"sec-{key}"
+        body = "".join(_gd_block_html(b, is_en, lang, need_deal) for b in sec["blocks"])
+        sections_html.append(
+            f'<section class="gd-sec" id="{sid}">'
+            f'<h2 class="gd-h2">{e(_gd(sec["h2"], is_en))}</h2>'
+            f'<p class="gd-sec-lead">{e(_gd(sec["lead"], is_en))}</p>{body}</section>'
+        )
+        jump_items.append((sid, _gd(sec["short"], is_en)))
+
+    cav = guide["caveats"]
+    caveats_html = "".join(
+        f'<div class="gd-caveat"><h3>{icon(str(c["icon"]), "gd-caveat-i")}'
+        f'{e(_gd(c["t"], is_en))}</h3><p>{e(_gd(c["b"], is_en))}</p></div>'
+        for c in cav["items"]
+    )
+    caveats_block = (
+        f'<section class="gd-sec" id="sec-{e(str(cav["key"]))}">'
+        f'<h2 class="gd-h2">{e(_gd(cav["h2"], is_en))}</h2>'
+        f'<div class="gd-caveats">{caveats_html}</div></section>'
+    )
+    jump_items.append((f'sec-{cav["key"]}', _gd(cav["short"], is_en)))
+
+    jump_lis = ""
+    for idx, (sid, label) in enumerate(jump_items):
+        cls = "cat-jump-a is-on" if idx == 0 else "cat-jump-a"
+        jump_lis += (
+            f'<li><a class="{cls}" href="#{e(sid)}" data-sec="{e(sid)}" '
+            f'aria-label="{e(label)}"><span class="cat-jump-t">{e(label)}</span></a></li>'
+        )
+    jump_html = (
+        f'<nav class="cat-jump" aria-label="{e(_gd(guide["jump_aria"], is_en))}">'
+        f'<ul>{jump_lis}</ul>'
+        f'<button class="cat-jump-more" type="button" '
+        f'aria-label="{e("向右看更多小节" if not is_en else "More sections")}">'
+        f'<span aria-hidden="true">•••</span></button></nav>'
+    )
+
+    # 页底 CTA 的详情页入口：取正文里第一张 deal 链接卡，没有就退回分类页。
+    cta_deal = next(
+        (it["id"] for sec in guide["sections"] for b in sec["blocks"]
+         if b["t"] == "links" for it in b["items"] if it["kind"] == "deal"),
+        None,
+    )
+    cta_deal_html = ""
+    if cta_deal:
+        cta_deal_html = (
+            f'<a href="/{e(deal_path(cta_deal, lang))}">{icon("bank", "gd-cta-i")}'
+            f'{e(_gd(guide["cta"]["deal"], is_en))}</a>'
+        )
+
+    ld = json.dumps(
+        [
+            {
+                "@context": "https://schema.org",
+                "@type": "Article",
+                "@id": canon + "#article",
+                "headline": h1,
+                "description": desc,
+                "inLanguage": "en" if is_en else "zh-CN",
+                "datePublished": verified,
+                "dateModified": verified,
+                "author": {"@type": "Organization", "name": site_name, "url": SITE_URL},
+                "publisher": {
+                    "@type": "Organization",
+                    "name": site_name,
+                    "url": SITE_URL,
+                    "logo": {"@type": "ImageObject", "url": SITE_URL + "assets/favicon-192.png"},
+                },
+                "image": [og_image],
+                "mainEntityOfPage": {"@type": "WebPage", "@id": canon},
+                "isPartOf": {"@type": "WebSite", "@id": SITE_WEB_ID},
+                "articleSection": cat_label,
+                "about": {"@type": "Thing", "name": "Wise Wisetag"},
+            },
+            {
+                "@context": "https://schema.org",
+                "@type": "BreadcrumbList",
+                "@id": canon + "#breadcrumb",
+                "itemListElement": [
+                    {"@type": "ListItem", "position": 1, "name": ui("dp_crumb_home"), "item": home},
+                    {"@type": "ListItem", "position": 2, "name": cat_label, "item": cat_url(cat_slug, lang)},
+                    {"@type": "ListItem", "position": 3, "name": h1, "item": canon},
+                ],
+            },
+        ],
+        ensure_ascii=False,
+        indent=2,
+    ).replace("</", "<\\/")
+
+    jump_js = (
+        f'<script src="/assets/js/jump.min.js?v={asset_ver("assets/js/jump.min.js")}" defer></script>'
+    )
+
+    return f"""<!DOCTYPE html>
+<html lang="{'en' if is_en else 'zh-CN'}" data-lang="{'en' if is_en else 'zh'}" data-today="{today.isoformat()}" data-consent-required="{CONSENT_REQUIRED}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<title>{e(seo_title)}</title>
+<meta name="description" content="{e(desc)}">
+<meta name="author" content="{site_name}">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#FAF4EC">
+<link rel="canonical" href="{canon}">
+<link rel="alternate" hreflang="zh-Hans" href="{guide_url(slug, 'zh')}">
+<link rel="alternate" hreflang="en" href="{guide_url(slug, 'en')}">
+<link rel="alternate" hreflang="x-default" href="{guide_url(slug, 'zh')}">
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="{site_name}">
+<meta property="og:locale" content="{og_locale}">
+<meta property="og:locale:alternate" content="{og_locale_alt}">
+<meta property="og:title" content="{e(seo_title)}">
+<meta property="og:description" content="{e(desc)}">
+<meta property="og:url" content="{canon}">
+<meta property="og:image" content="{og_image}?v={OG_IMAGE_VER}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:alt" content="{e(h1)}">
+<meta property="article:published_time" content="{verified}">
+<meta property="article:modified_time" content="{verified}">
+<meta property="article:section" content="{e(cat_label)}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{e(seo_title)}">
+<meta name="twitter:description" content="{e(desc)}">
+<meta name="twitter:image" content="{og_image}?v={OG_IMAGE_VER}">
+<meta name="twitter:image:alt" content="{e(seo_title)}">
+
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="96x96" href="/assets/favicon-96.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/assets/css/style.min.css?v={asset_ver('assets/css/style.min.css')}">
+<link rel="stylesheet" href="/assets/css/detail.min.css?v={asset_ver('assets/css/detail.min.css')}">
+{consent_css_link()}
+
+<script type="application/ld+json">
+{ld}
+</script>
+</head>
+<body class="dp cat gd">
+
+{sprite_svg(GUIDE_ICONS)}
+
+<header class="topbar">
+  <div class="shell topbar-in">
+    <a class="brand" href="{home}" {al(*U['brand_aria'])}>
+      <img class="brand-mark" src="/assets/favicon-96.png" alt=""
+           width="30" height="30" decoding="async">
+      <span class="brand-text">
+        <span class="brand-name">{ui('brand')}</span>
+        <span class="brand-sub">{ui('brand_sub')}</span>
+      </span>
+    </a>
+    <div class="dp-top">
+      <a class="dp-back" href="{home}">{icon('chevron', 'dp-back-i')}<span>{ui('dp_back')}</span></a>
+      <a class="dp-switch" href="{switch_href}" hreflang="{switch_lang}" {al(switch_aria, switch_aria)}><span lang="{switch_lang}">{ui('dp_switch')}</span></a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <div class="shell dp-wrap">
+    <nav class="dp-crumbs" {al(*U['dp_crumb_aria'])}>
+      <a href="{home}">{ui('dp_crumb_home')}</a>
+      <span class="dp-sep" aria-hidden="true">/</span>
+      <a href="/{e(cat_path(cat_slug, lang))}">{e(cat_label)}</a>
+      <span class="dp-sep" aria-hidden="true">/</span>
+      <span class="dp-cur">{e(crumb)}</span>
+    </nav>
+
+    <header class="gd-head">
+      <span class="gd-kicker">{icon(str(guide.get('icon') or 'bank'), 'gd-kicker-i')}{e(_gd(guide['kicker'], is_en))}</span>
+      <h1 class="gd-h1">{e(h1)}</h1>
+      <p class="gd-meta"><b>{ui('gd_updated', d=verified)}</b>
+        <span class="gd-dot" aria-hidden="true">·</span>
+        <span>{e(_gd(guide['meta_note'], is_en))}</span></p>
+      <p class="gd-lead">{e(lead)}</p>
+      <p class="gd-read">{e(_gd(guide['read_note'], is_en))}</p>
+    </header>
+
+    {jump_html}
+    {''.join(sections_html)}
+    {caveats_block}
+
+    <nav class="gd-cta" aria-label="{e(ui('cat_aria'))}">
+      <a class="gd-cta-main" href="/{e(cat_path(cat_slug, lang))}">{e(_gd(guide['cta']['main'], is_en))}{icon('chevron', 'gd-cta-i')}</a>
+      {cta_deal_html}
+      <a href="{home}">{e(_gd(guide['cta']['home'], is_en))}</a>
+    </nav>
+  </div>
+</main>
+
+<footer>
+  <div class="shell foot-line">
+    <span class="foot-brand">{ui('foot_brand', y=today.year)}</span>
+    {legal_footer(lang)}
+    {icp_footer()}
+  </div>
+</footer>
+
+{DP_FAV_JS}
+{jump_js}
+{consent_js()}
+</body>
+</html>
+"""
+
+
 def write_guide_pages(deals: list[dict], en_map: dict, today) -> int:
     """重建 guides/ 与 en/guides/：先整目录删掉，再按 GUIDE_SLUGS 各写中英两份。"""
     for base in (GUIDES_DIR, GUIDES_DIR_EN):
@@ -4850,17 +5180,18 @@ def write_guide_pages(deals: list[dict], en_map: dict, today) -> int:
             shutil.rmtree(base)
         base.mkdir(parents=True, exist_ok=True)
     deals_by_id = {d["id"]: d for d in deals}
-    guides = {"free-esim-trials": GUIDE_FREE_ESIM}
     count = 0
     for slug in GUIDE_SLUGS:
-        guide = guides.get(slug)
+        guide = GUIDES.get(slug)
         if not guide:
             raise SystemExit(f"GUIDE_SLUGS 里的 {slug} 在 i18n 中找不到内容")
+        # 两份指南两种版式：榜单式（表 + 卡片）与文章式（步骤 + 对话原文）。
+        render = render_prose_guide_page if guide.get("layout") == "prose" else render_guide_page
         for lang, base in (("zh", GUIDES_DIR), ("en", GUIDES_DIR_EN)):
             out = base / slug / "index.html"
             out.parent.mkdir(parents=True, exist_ok=True)
             out.write_text(
-                compact_html(render_guide_page(guide, deals_by_id, en_map, today, lang)),
+                compact_html(render(guide, deals_by_id, en_map, today, lang)),
                 encoding="utf-8",
             )
             count += 1
@@ -6163,7 +6494,7 @@ html:not(.js) .module:not(.hot-strip) .pager-bar{{ display: none; }}</style></no
     legal_pages = write_legal_pages(today)
     # 6 大类 × 中英 = 12 个静态目录页
     cat_pages = write_category_pages(deals, en_map, today)
-    # 常青指南页：/guides/<slug>/ 与 /en/guides/<slug>/（当前一份免费 eSIM 盘点）
+    # 常青指南页：/guides/<slug>/ 与 /en/guides/<slug>/（免费 eSIM 盘点 + Wise Wisetag 操作）
     guide_pages = write_guide_pages(deals, en_map, today)
     # 归档列表页：/archive/ 与 /en/archive/ 列出全部已结束条目
     arch_pages = write_archive_pages(deals, en_map, today)

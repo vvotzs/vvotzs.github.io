@@ -1123,6 +1123,16 @@ GUIDE_FREE_ESIM: dict = {
         "Allowances and limits come from official pages and our own checks; where a brand has several tiers, "
         "only the most useful one is listed.",
     ),
+    # 分类页「更多...」顶部的入口卡文案（2026-12-03）：内容跟着指南走，卡片不另写一份。
+    "card": {
+        "icon": "esim",
+        "kicker": ("2026 免费 eSIM 盘点", "2026 FREE ESIM GUIDE"),
+        "title": ("常青免费流量怎么领、代价是什么", "What you get and what it costs"),
+        "desc": (
+            "零门槛试用 / 广告签到 / 会员与银行卡捆绑 / 近期变动，逐家写清额度与门槛 →",
+            "Sign-up trials, ads, card and member bundles, recent changes, with allowances and limits →",
+        ),
+    },
     "jump_aria": ("指南目录", "Guide sections"),
     "sections": [
         {
@@ -1677,6 +1687,432 @@ GUIDE_FREE_ESIM: dict = {
                 ),
             },
         ],
+    },
+}
+
+# ---------------------------------------------------------------- 常青指南页：Wise Wisetag（2026-12-03）
+# 与免费 eSIM 盘点同一套 /guides/<slug>/ 基础设施，但内容是「怎么操作」而不是榜单：
+# layout=prose 走 build_site.py 的 render_prose_guide_page()，正文由 blocks 拼出来——
+# 段落 / 三行结论 / 编号步骤 / 客服对话原文 / 提醒卡 / 要点卡 / 站内链接卡。
+# 事实来源：Wise Help Centre「What's a Wisetag and how do I use it?」与「How do I edit my
+# personal details?」，加上 2026-12-03 三张 Chat with Wise Support 实测截图（Xz1 提供）。
+GUIDE_WISE_WISETAG: dict = {
+    "slug": "change-wise-wisetag",
+    "layout": "prose",
+    "cat": "bank",
+    "icon": "bank",
+    "verified": "2026-12-03",
+    "h1": (
+        "Wise App 如何找客服修改 Wisetag：只能重生成、不能自定义，改了就回不去",
+        "How to Change Your Wisetag: Ask Wise Support for a New One",
+    ),
+    "seo_title": (
+        "Wise Wisetag 怎么改：找客服重生成 + 中文名解法（2026 实测） · 羊毛情报局",
+        "How to Change Your Wisetag in Wise (2026 Walkthrough)",
+    ),
+    "desc": (
+        "Wisetag 不能自定义，但可以在 Wise App 内找客服重新生成：按名、姓或短名加随机数字三选一，"
+        "改完永久不可逆。中文姓名账号会拿到随机字母，解法是在同一段对话里先请客服把姓名改成拉丁字符；"
+        "附客服原话、操作路径与改前要算清的连带影响。",
+        "Wise won't customise your @Wisetag, but support can regenerate it from your name plus a "
+        "random number — permanently. Here's how, and the Chinese-name fix.",
+    ),
+    "kicker": ("Wise 实操 · 2026 实测", "WISE HOW-TO · TESTED 2026"),
+    "crumb": ("Wise Wisetag 怎么改", "Change your Wisetag"),
+    "lead": (
+        "Wisetag 就是别人在 Wise 里给你打钱时用的 @ 标签。不少人都想把它改成自己写得顺的样子——"
+        "官方的答案是：不能自定义，但可以请客服重新生成一个，代价是旧的永久作废。这一页把 App 里的"
+        "操作路径、客服会让你三选一什么、以及中文姓名账号会踩的坑一次写清，事实来自官方帮助中心与 "
+        "2026-12-03 的客服对话实测。",
+        "Your Wisetag is the @handle other Wise users type to send you money. You can't choose what it says, "
+        "but support can generate a new one from your first name, last name or a shortened name, plus a "
+        "random number — and the change is permanent. This walkthrough covers the in-app route, what support "
+        "will ask, and the Chinese-name problem we hit in testing on 3 December 2026.",
+    ),
+    "read_note": (
+        "事实来源：Wise Help Centre 的 Wisetag 与个人资料两篇帮助页，以及 2026-12-03 三张 Chat with Wise "
+        "Support 实测截图；客服口径会随地区与账户状态调整，动手时以当次对话为准。",
+        "Sources: the Wise Help Centre pages on Wisetags and personal details, plus three Chat with Wise "
+        "Support screenshots from 3 December 2026. Support wording shifts with region and account status, "
+        "so follow the chat in front of you when you actually do it.",
+    ),
+    "meta_note": (
+        "官方帮助中心 + 2026-12-03 三张客服对话实测",
+        "Official help pages + three support chats from 3 Dec 2026",
+    ),
+    "jump_aria": ("本页目录", "On this page"),
+    "card": {
+        "icon": "bank",
+        "kicker": ("Wise 实操指南", "WISE HOW-TO"),
+        "title": ("Wisetag 改不了？找客服重生成", "Wisetag stuck? Ask support to remake it"),
+        "desc": ("三选一格式、不可逆的代价、中文名先改拉丁字母 →", "Three formats, a permanent change, the Chinese-name fix →"),
+    },
+    "sections": [
+        {
+            "key": "answer",
+            "short": ("先说结论", "Answer"),
+            "h2": ("先说结论：能改，但只有一种改法", "The short answer: yes, but only one way"),
+            "lead": (
+                "不用发邮件、不用提交表单，在 App 里跟客服说一句就行；改出来的样子你没法挑。",
+                "No email and no form — one message in the app does it. You just don't get to choose how it looks.",
+            ),
+            "blocks": [
+                {
+                    "t": "answer",
+                    "rows": [
+                        {
+                            "k": ("能不能自定义", "Custom handle?"),
+                            "v": (
+                                "不能。官方原话是 “We don't offer custom Wisetags”：@ 后面的名字不能自己写。",
+                                "No. Wise's own wording is “We don't offer custom Wisetags” — you can't type the name "
+                                "after the @.",
+                            ),
+                        },
+                        {
+                            "k": ("那怎么改", "So how?"),
+                            "v": (
+                                "在 App 内联系客服，发一句 “I would like to change my Wisetag.”，客服会按名、"
+                                "姓或短名，加一串随机数字重新生成。",
+                                "Message support in the app with “I would like to change my Wisetag.” They regenerate "
+                                "it from your first name, last name or a shortened name, plus a random number.",
+                            ),
+                        },
+                        {
+                            "k": ("代价", "The catch"),
+                            "v": (
+                                "永久不可逆。客服原话：“This change is permanent, and you won't be able to restore "
+                                "your previous Wisetag.”",
+                                "It's permanent. Support's wording: “This change is permanent, and you won't be able "
+                                "to restore your previous Wisetag.”",
+                            ),
+                        },
+                    ],
+                },
+                {
+                    "t": "p",
+                    "text": (
+                        "数字也是随机的，挑不了 8888 这种好记的组合；客服动手前会先让你确认想要的格式。",
+                        "The number is random too — no picking 8888 — and support asks you to confirm the format "
+                        "before changing anything.",
+                    ),
+                },
+            ],
+        },
+        {
+            "key": "steps",
+            "short": ("操作步骤", "Steps"),
+            "h2": ("在 App 里找客服：5 步", "Finding support in the app: five steps"),
+            "lead": (
+                "iPhone 与安卓都在 Wise App 里操作，不用发邮件。",
+                "On iPhone and Android this all happens in the Wise app — no email needed.",
+            ),
+            "blocks": [
+                {
+                    "t": "steps",
+                    "items": [
+                        {
+                            "text": (
+                                "打开 Wise App，点底部 Payments，在 Payment Tools 里能看到自己的 @Wisetag；"
+                                "也可以点左上角头像/首字母，顺手确认 Wisetag 处于开启状态。",
+                                "Open the Wise app, tap Payments at the bottom and find your @Wisetag under Payment "
+                                "Tools. Your picture or initials top-left show it too — check the toggle is on "
+                                "while you're there.",
+                            ),
+                        },
+                        {
+                            "text": (
+                                "点左上角头像打开账户菜单，选 Help（帮助与支持），滑到底部点 Contact us。",
+                                "Tap your picture top-left to open the account menu, choose Help, scroll to the "
+                                "bottom and tap Contact us.",
+                            ),
+                        },
+                        {
+                            "text": (
+                                "在支持页选 Chat with Wise Support，等机器人把你转给人工客服。",
+                                "Pick Chat with Wise Support and wait for the bot to hand you to a person.",
+                            ),
+                        },
+                        {
+                            "text": ("直接发这一句，不用解释原因。", "Send this line — no explanation needed."),
+                            "say": ("I would like to change my Wisetag.", "I would like to change my Wisetag."),
+                        },
+                        {
+                            "text": (
+                                "按客服提示选名、姓或短名，确认「永久不可逆」后等它改完，回来在 Payments → "
+                                "Payment Tools 看新标签。",
+                                "Pick first name, last name or the shortened name when asked, confirm that it's "
+                                "permanent, then check Payments → Payment Tools for the new tag.",
+                            ),
+                        },
+                    ],
+                },
+                {
+                    "t": "tip",
+                    "icon": "info",
+                    "title": ("改完先把新标签发出去", "Send the new tag out first"),
+                    "text": (
+                        "新标签会同时出现在 Payment Tools 和你的资料页。旧的 @ 已经作废，把新链接或二维码"
+                        "重新发给要给你打钱的人，别等对方打不进来才发现。",
+                        "The new tag shows up in Payment Tools and on your profile. The old one is gone, so "
+                        "re-send the new link or QR code to anyone who pays you — don't wait for a failed "
+                        "transfer to notice.",
+                    ),
+                },
+            ],
+        },
+        {
+            "key": "chinese",
+            "short": ("中文名坑", "Chinese names"),
+            "h2": (
+                "中文姓名账号：先请客服改拉丁字母，再重生成",
+                "Chinese-name accounts: switch to Latin letters first",
+            ),
+            "lead": (
+                "这是实测里唯一卡住的一步，官方帮助页没有写。",
+                "This is the one step that stalls in testing, and the help pages don't mention it.",
+            ),
+            "blocks": [
+                {
+                    "t": "p",
+                    "text": (
+                        "如果 Wise 账号的姓名是中文字符，按名或姓生成的 Wisetag 不会是拼音，而是一串随机字母"
+                        "加数字。客服在实测对话里的解释与解法，原文如下：",
+                        "If the name on your Wise account is in Chinese characters, a first-name or last-name "
+                        "Wisetag comes out as random letters and numbers, not pinyin. Here is what support said "
+                        "in our test chat, verbatim:",
+                    ),
+                },
+                {
+                    "t": "quote",
+                    "caption": ("Chat with Wise Support · 2026-12-03", "Chat with Wise Support · 3 Dec 2026"),
+                    "msgs": [
+                        {
+                            "who": "me",
+                            "en": "I would like to change my Wisetag.",
+                            "zh": "我想改一下我的 Wisetag。",
+                        },
+                        {
+                            "who": "them",
+                            "en": "You can't customize your Wisetag, but you can update it on your personal "
+                            "account. The new Wisetag will be generated from your first name, last name, or a "
+                            "shortened version of your name, plus a random number.",
+                            "zh": "Wisetag 不能自定义，但个人账户可以更新。新的 Wisetag 会从你的名、姓或名字的"
+                            "缩写生成，再加一个随机数字。",
+                        },
+                        {
+                            "who": "them",
+                            "en": "This change is permanent, and you won't be able to restore your previous "
+                            "Wisetag.",
+                            "zh": "这个更改是永久的，旧的 Wisetag 无法恢复。",
+                        },
+                        {
+                            "who": "them",
+                            "en": "It seems that because your name is in Chinese character so the system shows "
+                            "random latter and number instead.",
+                            "zh": "看起来是因为你的姓名是中文字符，所以系统给出来的是随机字母加数字。",
+                        },
+                        {
+                            "who": "them",
+                            "en": "There is a solution for this matter, is to change your name from chinese "
+                            "character to latin character. If you want I can assist you to change it into latin "
+                            "character.",
+                            "zh": "这个问题有解法：把姓名从中文字符改成拉丁字符。需要的话我可以帮你改。",
+                        },
+                    ],
+                },
+                {
+                    "t": "p",
+                    "text": (
+                        "所以顺序很重要：先在同一段对话里把姓名改成与证件一致的拉丁写法，再让客服重生成 "
+                        "Wisetag。反过来做，你只会再拿到一串随机字母。",
+                        "So the order matters: get the name changed to the Latin spelling on your ID first, in "
+                        "the same chat, then ask for the Wisetag. The other way round just earns you another "
+                        "string of random letters.",
+                    ),
+                },
+                {
+                    "t": "steps",
+                    "items": [
+                        {
+                            "text": (
+                                "回客服一句并给出与护照一致的写法（例如 ZHANG SAN）：",
+                                "Reply with the spelling exactly as printed on your passport, e.g. ZHANG SAN:",
+                            ),
+                            "say": (
+                                "Could you also change my name from Chinese characters to Latin characters?",
+                                "Could you also change my name from Chinese characters to Latin characters?",
+                            ),
+                        },
+                        {
+                            "text": (
+                                "按客服要求上传证件。Wise 的法定姓名不能自己在 App 里改（字段是灰的），官方"
+                                "流程是由客服核对改名文件与新证件；证件还没验证过的，只交新证件即可。",
+                                "Upload whatever ID they ask for. A legal name can't be edited in the app — the "
+                                "field is greyed out — so Wise handles it after checking your documents: a "
+                                "name-change document plus your new ID, or just the new ID if it hasn't been "
+                                "verified yet.",
+                            ),
+                        },
+                        {
+                            "text": (
+                                "名字改好后，再请客服按名或姓生成 Wisetag。",
+                                "Once the name is updated, ask them to generate the Wisetag from your first or "
+                                "last name.",
+                            ),
+                        },
+                    ],
+                },
+                {
+                    "t": "tip",
+                    "icon": "warn",
+                    "title": ("拉丁写法必须与证件一致", "Spell it exactly as on your ID"),
+                    "text": (
+                        "Wise 用法定姓名做实名核验、发卡、开税票和收款。为了标签好读而写一个和护照对不上"
+                        "的名字，之后的验证和收款核对都可能被卡；不确定就照护照资料页抄，字母一个都别改。",
+                        "Wise uses your legal name for verification, your card, tax invoices and payments. A "
+                        "prettier spelling that doesn't match your passport will trip up verification and "
+                        "incoming transfers later; copy it from the passport data page and don't change a "
+                        "single letter.",
+                    ),
+                },
+            ],
+        },
+        {
+            "key": "before",
+            "short": ("改前算账", "Before you confirm"),
+            "h2": ("按下确认之前，先算清这几笔账", "Before you confirm, weigh these costs"),
+            "lead": (
+                "Wisetag 挂在你的收付款身份上，不只是个昵称。",
+                "A Wisetag sits on your payment identity, not just your profile.",
+            ),
+            "blocks": [
+                {
+                    "t": "list",
+                    "items": [
+                        {
+                            "b": ("旧标签永久作废", "The old tag is gone"),
+                            "text": (
+                                "客服明确写了 permanent：改完旧 @ 无法恢复，之前发出去的旧链接和二维码都要重发。",
+                                "Support calls the change permanent: the previous @ can't be restored, so every "
+                                "old link or QR code you handed out needs replacing.",
+                            ),
+                        },
+                        {
+                            "b": ("只能三选一", "Three formats only"),
+                            "text": (
+                                "名、姓、短名，各配一个随机数字。不能挑数字、不能加符号，也不保证比现在的短。",
+                                "First name, last name or a shortened name, each with a random number. No picking "
+                                "the digits, no symbols, and no promise it gets shorter.",
+                            ),
+                        },
+                        {
+                            "b": ("个人账户适用", "Personal accounts"),
+                            "text": (
+                                "客服原话限定 personal account。企业账户的 Wisetag 不一定走同一套流程，先问清楚。",
+                                "Support's wording covers personal accounts. Business accounts may not follow the "
+                                "same process, so ask before you start.",
+                            ),
+                        },
+                        {
+                            "b": ("姓名一动，全账户跟着动", "A name change follows you"),
+                            "text": (
+                                "Wise 卡、税票、转账收款人看到的都是法定姓名；改名可能触发重新核验，跨境收款方"
+                                "核对也会看到新写法。",
+                                "Your Wise card, tax invoices and the name payers see all use the legal name; "
+                                "changing it can trigger re-verification.",
+                            ),
+                        },
+                        {
+                            "b": ("只是别人搜不到你？先看开关", "Can't be found? Check the toggle"),
+                            "text": (
+                                "Wisetag 默认可被发现，但可能被自己关掉。先在资料页确认它是开启状态，不一定"
+                                "要改标签。",
+                                "Wisetags are discoverable by default but can be switched off. Make sure yours is "
+                                "on before blaming the tag.",
+                            ),
+                        },
+                    ],
+                },
+            ],
+        },
+        {
+            "key": "related",
+            "short": ("站内相关", "Related"),
+            "h2": ("站内相关：开户邀请与更多银行优惠", "Related: the Wise invite and more banking deals"),
+            "lead": (
+                "改完要收钱，这两页用得上。",
+                "Once it works, these two pages help.",
+            ),
+            "blocks": [
+                {
+                    "t": "links",
+                    "items": [
+                        {
+                            "kind": "deal",
+                            "id": "wise-invite",
+                            "kicker": ("详情页", "Detail page"),
+                            "title": (
+                                "Wise 邀请开户：免费实体卡或 £500 免手续费",
+                                "Wise invite: free card or £500 fee-free transfer",
+                            ),
+                            "desc": (
+                                "英区/欧区新人二选一，含居留证明抽查的风险提示。",
+                                "UK and EEA newcomers pick one, with the residency-check risk spelled out.",
+                            ),
+                        },
+                        {
+                            "kind": "cat",
+                            "slug": "bank",
+                            "kicker": ("专题页", "Category"),
+                            "title": ("银行 · U 卡 · 跨境汇款", "Banking, cards and transfers"),
+                            "desc": (
+                                "海外账户、虚拟卡与汇款优惠，按综合打分排序。",
+                                "Offshore accounts, virtual cards and transfer deals, ranked by our score.",
+                            ),
+                        },
+                    ],
+                },
+            ],
+        },
+    ],
+    "caveats": {
+        "key": "checks",
+        "short": ("提醒", "Checks"),
+        "h2": ("三条底线", "Three lines not to cross"),
+        "items": [
+            {
+                "icon": "info",
+                "t": ("截图是 2026-12-03 的，不是永久规则", "Chat wording is not policy"),
+                "b": (
+                    "客服话术会随地区、账户状态和政策调整；真要动手时，以当次对话和官方帮助页为准。",
+                    "Support scripts change with region, account status and policy. When you actually do it, "
+                    "follow that day's chat and the official help page.",
+                ),
+            },
+            {
+                "icon": "warn",
+                "t": ("别为了标签改身份", "Don't reshape your identity for a handle"),
+                "b": (
+                    "姓名必须与证件一致。为了好看编一个拼写，出事的是实名核验、收款和报税。",
+                    "Your name has to match your documents. A nicer spelling breaks verification, incoming "
+                    "payments and tax reporting.",
+                ),
+            },
+            {
+                "icon": "send",
+                "t": ("改完主动通知收款方", "Tell payers yourself"),
+                "b": (
+                    "旧标签不可恢复，别人存着旧链接就找不到你；改完把新标签逐个发过去。",
+                    "The old tag can't be restored, so anyone holding the old link simply won't find you. Send "
+                    "the new one out.",
+                ),
+            },
+        ],
+    },
+    "cta": {
+        "main": ("看全部银行/汇款优惠", "All banking deals"),
+        "deal": ("Wise 邀请详情", "Wise invite details"),
+        "home": ("回首页", "Home"),
     },
 }
 
