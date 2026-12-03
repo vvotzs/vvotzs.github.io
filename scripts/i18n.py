@@ -571,6 +571,16 @@ CAT_SECTIONS: dict[str, list[dict[str, object]]] = {
                 "value, with a note on whether a card is required.",
             ),
         },
+        # 2026-12-04 Zov：免费 GPU 算力从云分类挪来（Kaggle / Colab / Modal / Lightning / 魔搭 / HF ZeroGPU）。
+        {
+            "key": "gpu",
+            "h2": ("免费 GPU 算力（Notebook / 云端显卡）", "Free GPU compute"),
+            "lead": (
+                "免费可用的云端显卡：Notebook 周配额、每月算力额度与共享 GPU，留意排队、单次时长与是否绑卡。",
+                "Free cloud GPUs — weekly notebook quotas, monthly compute credits and shared GPUs; mind queues, "
+                "session limits and card requirements.",
+            ),
+        },
         {
             "key": "student",
             "h2": ("学生与教育优惠（免费 Pro / 校园认证）", "Student and education plans"),
@@ -737,47 +747,54 @@ CAT_SECTIONS: dict[str, list[dict[str, object]]] = {
         },
     ],
     "cloud": [
+        # 2026-12-04 Zov 重分节：只按业务 6 节（永久免费 / 体验金与试用 / VPS 折扣 / VPS 二手 /
+        # 免费域名与 DNS / 更多）；免费 GPU 条目整体挪到 AI 分类的「免费 GPU 算力」。
+        # 「更多」留给指南文章（CAT_GUIDE_SLUGS），优惠条目一律归进前 5 节。
         {
             "key": "always",
-            "h2": ("永久免费实例与免费套餐", "Always-free instances and free tiers"),
+            "h2": ("永久免费套餐", "Always-free tiers"),
             "lead": (
-                "AWS、GCP、Oracle、Cloudflare 这类「永久免费」额度：写清配额、闲置回收与绑卡验证规则，"
-                "长期挂着也不会突然扣费。",
-                "Always-free allowances from AWS, GCP, Oracle and Cloudflare, with quotas, idle reclamation and "
-                "card-verification rules spelled out.",
+                "不设期限的免费额度：Oracle、Cloudflare 与各家免费容器、面板机、虚拟主机，写清配额、闲置回收与是否绑卡。",
+                "Free tiers with no end date — Oracle, Cloudflare and free containers, panels and web hosting, "
+                "with quotas, idle reclamation and card rules spelled out.",
             ),
         },
         {
             "key": "credits",
-            "h2": ("云厂商体验金与试用额度", "Trial credits"),
+            "h2": ("新客体验金与试用", "New-account credits and trials"),
             "lead": (
-                "新账号注册送的体验金与 startup credits，注意有效期（常见 30–90 天）与是否要求企业资质。",
-                "Trial and startup credits for new accounts — mind the validity window (usually 30–90 days) and "
-                "whether a registered company is required.",
+                "注册送的美元额度与限时免费期（Google Cloud、Azure、Vultr 等），注意有效期与是否需绑卡验证。",
+                "Sign-up credits and time-limited free periods (Google Cloud, Azure, Vultr and more) — mind the "
+                "validity window and card verification.",
             ),
         },
         {
             "key": "hosting",
-            "h2": ("VPS 主机折扣与黑五活动", "VPS hosting deals and Black Friday"),
+            "h2": ("VPS 与主机折扣", "VPS and hosting deals"),
             "lead": (
-                "KVM 与独立服务器的年付折扣、黑五特价，按机房位置、带宽与续费价对比，别只看首年价。",
-                "Annual KVM and dedicated-server discounts, compared by location, bandwidth and renewal price — "
-                "not just the first-year figure.",
+                "商家 VPS、独服与虚拟主机的年付特价与折扣码，按机房、线路与续费价对比，别只看首年价。",
+                "Merchant VPS, dedicated and web hosting discounts and promo codes, compared by location, route "
+                "and renewal price — not just the first-year figure.",
+            ),
+        },
+        {
+            "key": "resale",
+            "h2": ("VPS 二手转让", "Second-hand VPS transfers"),
+            "lead": (
+                "社区卖家转让的在用 VPS：按剩余价值与续费价核算，交易走平台中介，留意改邮、push 费与商家清退风险。",
+                "In-use VPS resold by community members — check remaining value and renewal price, use an "
+                "escrow, and mind email-change, push fees and provider termination risk.",
             ),
         },
         {
             "key": "domain",
-            "h2": ("域名注册 / CDN / 对象存储", "Domain registrations, CDN and object storage"),
+            "h2": ("免费域名与 DNS", "Free domains and DNS"),
             "lead": (
-                "首年低价与免费域名、可接 Cloudflare 的二级域、CDN 流量与对象存储额度：看清新后缀的真实续费价、"
-                "能否转出与注册商保留权，再决定把主站押不押上去。",
-                "Cheap first-year and free domains, subdomains that can sit behind Cloudflare, plus CDN and "
-                "object storage allowances — check the real renewal price, transfer-out rules and registrar "
-                "reserve rights before putting a main site on one.",
+                "免费或首年低价域名、可接 Cloudflare 的二级域与免费 DNS / DDNS 托管；先看续费价与能否转出。",
+                "Free or cheap first-year domains, Cloudflare-ready subdomains and free DNS / DDNS hosting — "
+                "check renewal price and transfer rules first.",
             ),
         },
-        # 2026-12-03 Zov：「近期截止」整节从全站删掉（AI / 云 / Crypto / 软件 / 银行一致），
-        # 专题只按业务划分，不再让时间维度把条目从业务小节里抽走。
         {
             "key": "more",
             "h2": ("更多云与主机资源", "More cloud and hosting resources"),

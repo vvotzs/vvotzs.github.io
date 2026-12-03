@@ -4226,11 +4226,11 @@
  },
  {
   "id": "modelscope-amd-100h-gpu",
-  "dedup_key": "modelscope|cloud|cn|amd-100h-gpu",
+  "dedup_key": "modelscope|ai|cn|amd-100h-gpu",
   "title": "[中国区]魔搭×AMD开发者计划：100小时MI300X（192GB显存）免费算力",
   "brand": "ModelScope 魔搭 × AMD",
   "domain": "modelscope.cn",
-  "category": "cloud",
+  "category": "ai",
   "value": "100 小时 MI300X（约 $100）",
   "value_num": 100,
   "cost": "真正免费",
@@ -8139,7 +8139,7 @@
   "title": "[全球]Lightning AI免费档：注册送5 credits、绑卡再25，最多约50 GPU小时",
   "brand": "Lightning AI",
   "domain": "lightning.ai",
-  "category": "cloud",
+  "category": "ai",
   "value": "最多约 50 GPU 小时",
   "value_num": 30,
   "cost": "真正免费",
@@ -8175,14 +8175,14 @@
   "geo_restriction": [
    "GLOBAL"
   ],
-  "dedup_key": "lightning-ai|cloud|global|free-gpu-hours"
+  "dedup_key": "lightning-ai|ai|global|free-gpu-hours"
  },
  {
   "id": "modal-starter-30-free-compute",
   "title": "[全球]Modal Starter：每月$30免费算力，GPU按秒计费、可跑H100",
   "brand": "Modal",
   "domain": "modal.com",
-  "category": "cloud",
+  "category": "ai",
   "value": "$30/月 免费算力",
   "value_num": 30,
   "cost": "真正免费",
@@ -8218,7 +8218,7 @@
   "geo_restriction": [
    "GLOBAL"
   ],
-  "dedup_key": "modal|cloud|global|starter-30-free-compute"
+  "dedup_key": "modal|ai|global|starter-30-free-compute"
  },
  {
   "id": "qoder-cn-newuser-tmall-coffee",
@@ -13826,11 +13826,11 @@
  },
  {
   "id": "kaggle-free-gpu-30h-weekly",
-  "dedup_key": "kaggle|cloud|global|free-gpu-30h-weekly",
+  "dedup_key": "kaggle|ai|global|free-gpu-30h-weekly",
   "title": "[全球]Kaggle免费GPU：每周约30小时NVIDIA显卡，Notebook直接用",
   "brand": "Kaggle",
   "domain": "kaggle.com",
-  "category": "cloud",
+  "category": "ai",
   "value": "每周约30小时免费GPU",
   "value_num": 10,
   "cost": "真正免费",
@@ -14252,7 +14252,7 @@
   "title": "[全球]Hugging Face免费层：Space免费CPU+ZeroGPU共享卡，模型/数据集公开托管不收费",
   "brand": "Hugging Face",
   "domain": "huggingface.co",
-  "category": "cloud",
+  "category": "ai",
   "value": "免费 CPU Space + ZeroGPU",
   "value_num": 10,
   "cost": "真正免费",
@@ -14288,7 +14288,7 @@
   "geo_restriction": [
    "GLOBAL"
   ],
-  "dedup_key": "hugging-face|cloud|global|free-tier-spaces"
+  "dedup_key": "hugging-face|ai|global|free-tier-spaces"
  },
  {
   "id": "is-a-dev-free-subdomain",
@@ -15836,7 +15836,7 @@
   "title": "[全球]Google Colab免费档：T4 GPU免费用，单次最长12小时、不保证有卡",
   "brand": "Google Colab",
   "domain": "colab.research.google.com",
-  "category": "cloud",
+  "category": "ai",
   "value": "免费 T4（不保证）",
   "value_num": 6,
   "cost": "真正免费",
@@ -15872,7 +15872,7 @@
   "geo_restriction": [
    "GLOBAL"
   ],
-  "dedup_key": "google-colab|cloud|global|free-gpu"
+  "dedup_key": "google-colab|ai|global|free-gpu"
  },
  {
   "id": "dynv6-free-dynamic-dns",

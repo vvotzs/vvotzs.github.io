@@ -4128,6 +4128,7 @@ def vowifi_fact(deal: dict, is_en: bool) -> str:
 CAT_SECT_SHORT: dict[str, dict[str, tuple[tuple[str, ...], tuple[str, ...]]]] = {
     "ai": {
         "free": (("免费", "额度"), ("Free", "credits")),
+        "gpu": (("免费", "GPU"), ("Free", "GPU")),
         "student": (("学生", "优惠"), ("Students",)),
         "coding": (("编程", "工具"), ("Coding",)),
         "deposit": (("需要", "充值"), ("Top-ups",)),
@@ -4150,10 +4151,11 @@ CAT_SECT_SHORT: dict[str, dict[str, tuple[tuple[str, ...], tuple[str, ...]]]] = 
         "more": (("更多...",), ("More...",)),
     },
     "cloud": {
-        "always": (("免费", "实例"), ("Always", "free")),
-        "credits": (("体验", "金"), ("Trial", "credits")),
-        "hosting": (("VPS",), ("VPS",)),
-        "domain": (("域名", "注册"), ("Domains",)),
+        "always": (("永久", "免费"), ("Always", "free")),
+        "credits": (("体验金", "/试用"), ("Credits",)),
+        "hosting": (("VPS", "折扣"), ("VPS",)),
+        "resale": (("VPS", "二手"), ("Resale",)),
+        "domain": (("域名", "/DNS"), ("Domains",)),
         "more": (("更多...",), ("More...",)),
     },
     "crypto": {
@@ -4289,6 +4291,10 @@ SECT_PIN: dict[str, str] = {
     "trust-bank-sg-refer-and-earn": "cashback",
     # 标题只写「UOB EVOL 卡」，「信用卡」二字只在亮点里
     "uob-evol-singsaver-400-sg": "cashback",
+    # cloud（2026-12-04 重分节）：标题里的「AI额度$5」只是免费层附带的一项，整条是永久免费云资源
+    "extraorbital-free-tier-agents": "always",
+    # cloud：新客 Token 量包 30 天有效，标题没写美元额度，按新客体验金算
+    "scnet-maas-new-user-tokens": "credits",
     # 汇款产品的返现：返利网只是渠道，产品本身是汇款，归 remit
     "worldremit-quidco-uk-cashback": "remit",
     "remitly-uk-cashback": "remit",
@@ -4441,6 +4447,57 @@ def _is_domain_deal(deal: dict) -> bool:
     return min(d_pos) < min(h_pos)
 
 
+# ------------------- cloud 重分节（2026-12-04 Zov 拍板）
+# cloud 只看门面文字（title / brand / highlight）+ cost 字段判类型，不再拿全文子串匹配
+# （正文里的「黑五」「年付」「另送 $300」会把免费条目拖进 VPS / 体验金）。判定顺序：
+#   1. 二手 / 转让        → resale
+#   2. 域名 / DNS / DDNS  → domain（带免费域名的 VPS 套餐仍按主机，见 _is_domain_deal）
+#   3. 美元额度 / 限时免费 → credits（标题里有「$300额度」「首月免费」「60天」，或 cost=免费试用）
+#   4. 真正免费           → always
+#   5. 其余（要花钱）      → hosting
+# 「更多」只留给指南文章，不收优惠条目；判不准的用 SECT_PIN 点名。
+CLOUD_RESALE_HINTS: tuple[str, ...] = ("二手", "转让", "出售", "secondhand", "second-hand", "resale")
+CLOUD_DNS_HINTS: tuple[str, ...] = ("dns", "dyndns", "ddns", "二级域", "子域")
+_CLOUD_CREDIT_RE = re.compile(
+    r"[$¥€£]\s?[\d,]+\s*(?:/\s*\d+\s*天)?\s*(?:额度|体验金|试用金|算力金|赠金|优惠券|credits?|云开发机额度|云电脑额度|试用额度)"
+    r"|(?:送|最高|额度|体验金)\s*[$¥€£]\s?[\d,]+"
+    r"|[$¥€£]\s?[\d,]+\s*/\s*\d+\s*天"
+)
+_CLOUD_TRIAL_RE = re.compile(
+    r"首月免费|首\s*\d+\s*天\s*[$¥€£]?0|\d+\s*天免费|0元用\s*\d+\s*个月|免费用满一年|免费.{0,6}一年|(?<!期)限免|免费试用"
+)
+
+
+def cloud_section(deal: dict) -> str:
+    """cloud 分类页的小节 key（always / credits / hosting / resale / domain）。"""
+    title = str(deal.get("title") or "").lower()
+    head = _deal_head_text(deal)
+    if any(h in title for h in CLOUD_RESALE_HINTS):
+        return "resale"
+    if _is_domain_deal(deal) or any(h in title for h in CLOUD_DNS_HINTS):
+        return "domain"
+    cost = deal.get("cost")
+    if cost == "免费试用" or _CLOUD_CREDIT_RE.search(title) or _CLOUD_TRIAL_RE.search(title):
+        return "credits"
+    if cost == "真正免费":
+        return "always"
+    return "hosting"
+
+
+# ------------------- AI「免费 GPU 算力」小节（2026-12-04 Zov：从 cloud 挪来）
+# 标题在说「免费显卡 / Notebook GPU / H100 / MI300X」的条目；标题同时卖 API / Token 的
+# （AMD AI Developer Program 这类 API 额度礼包）仍留在「免费额度」。
+AI_GPU_HINTS: tuple[str, ...] = ("gpu", "显卡", "mi300x", "h100", "colab", "notebook")
+AI_GPU_EXCLUDE: tuple[str, ...] = ("api", "token")
+
+
+def is_ai_gpu_deal(deal: dict) -> bool:
+    title = str(deal.get("title") or "").lower()
+    if any(_has_phrase(title, w) for w in AI_GPU_EXCLUDE):
+        return False
+    return any(w in title for w in AI_GPU_HINTS)
+
+
 def sect_match(key: str, deal: dict, today, slug: str = "") -> bool:
     """分类页 H2 小节归类。结构化字段优先，关键词只做兜底。
 
@@ -4457,6 +4514,13 @@ def sect_match(key: str, deal: dict, today, slug: str = "") -> bool:
     （这类条目正文里满是「开户」「直存」「刷卡」这些达标条件，不能让 signup /
     ucard / remit / ending 先抢走）。
     """
+    if slug == "cloud":
+        return key != "more" and cloud_section(deal) == key
+    if slug == "ai":
+        if key == "gpu":
+            return is_ai_gpu_deal(deal)
+        if key != "more" and is_ai_gpu_deal(deal):
+            return False
     if slug == "bank":
         if key == "cashback":
             return is_cashback_deal(deal)
