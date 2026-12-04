@@ -362,6 +362,24 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://bricksub.com/guides/google-ai-plan-api-credits/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/guides/google-ai-plan-api-credits/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/guides/google-ai-plan-api-credits/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/guides/google-ai-plan-api-credits/"/>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bricksub.com/en/guides/google-ai-plan-api-credits/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/guides/google-ai-plan-api-credits/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/guides/google-ai-plan-api-credits/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/guides/google-ai-plan-api-credits/"/>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://bricksub.com/about/</loc>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/about/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/about/"/>
@@ -4029,24 +4047,6 @@
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/lightning-ai-free-gpu-hours/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/lightning-ai-free-gpu-hours/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/d/lightning-ai-free-gpu-hours/"/>
-    <lastmod>2026-12-03</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://bricksub.com/d/modal-starter-30-free-compute/</loc>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/modal-starter-30-free-compute/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/modal-starter-30-free-compute/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/d/modal-starter-30-free-compute/"/>
-    <lastmod>2026-12-03</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://bricksub.com/en/d/modal-starter-30-free-compute/</loc>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/modal-starter-30-free-compute/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/modal-starter-30-free-compute/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/d/modal-starter-30-free-compute/"/>
     <lastmod>2026-12-03</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>

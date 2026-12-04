@@ -7051,3 +7051,744 @@ GUIDE_CLOUD_FREE_COMPARE: dict = {
         "home": ("回首页", "Home"),
     },
 }
+
+# ---------------------------------------------------------------- 常青指南页：Google AI 订阅附带的 API 额度（2026-12-05）
+# 文章式指南（layout=prose），结构照 alwaysdata / Workspace 土区域名指南：结论 → 各档给多少 → 怎么领 →
+# 能花在哪 → 到期与发放 → 地区与账号 → 待核实 → 来源 → 站内相关。事实只取 Google 官方页面（2026-12-05 实读）：
+# Google Developer Program 权益 FAQ（各档 $10/$40/$100、按首次领取日逐月发放、美元计价、12 个月到期、
+# 适用产品、Always use this billing account、redeemPromotion 权限）、开发者计划 FAQ（不回溯、不可多订阅叠加、
+# 旧版独立 Premium 须先取消、Prepay 余额为 0 时额度暂停）、Google AI Studio「Google AI plans」文档与领取指南
+# （仅主订阅人个人 @gmail.com、单一结算账号、Plus 与家庭成员不含、$5 预充）、Gemini API Billing（Prepay 最低 $5、
+# 预充 12 个月到期不退、余额 0 返回 402、约 10 分钟计费延迟、$300 欢迎额度不能付 Gemini API）、Google 官方博客
+# （2026-11-13 领取流程并入 AI Studio）、Google One 方案页与 gemini.google 订阅页（美区价格、Plus 不含开发者额度）、
+# Google One 帮助（开发者高级权益不能家庭共享）、Gemini 方案可用地区与 Gemini API 可用地区（均不含中国大陆）、
+# Google Cloud Discount Exclusions。学生版 / 试用期是否发额度官方未写，标「待核实」。
+# 不写站长实测，不放推广 / 邀请链接。
+GUIDE_GOOGLE_AI_PLAN_CREDITS: dict = {
+    "slug": "google-ai-plan-api-credits",
+    "topic": ("AI 订阅", "AI plans"),
+    "layout": "prose",
+    "cat": "ai",
+    "icon": "ai",
+    "published": "2026-12-05",
+    "verified": "2026-12-05",
+    "h1": (
+        "Google AI 订阅里藏的免费 API 额度：Pro 每月 $10、Ultra 每月 $40/$100，怎么领、能花在哪",
+        "The Free API Credits Hidden in Your Google AI Subscription: $10 to $100 a Month",
+    ),
+    "seo_title": (
+        "Google AI 订阅里藏的 API 额度：每月$10–$100 · 羊毛情报局",
+        "The Free API Credits Hidden in Your Google AI Subscription",
+    ),
+    "desc": (
+        "订阅 Google AI Pro 每月附送 $10 Google Cloud 额度，Ultra 5x 送 $40、Ultra 20x 送 $100，经 Google 开发者计划发放，"
+        "可付 Gemini API 等费用。这页按 Google 官方页面写清怎么领、先预充 $5 的原因、能花在哪、12 个月到期与地区限制。",
+        "Google AI Pro includes $10 a month in Google Cloud credits and Ultra $40 or $100, for the Gemini API and more. "
+        "How to claim them, the $5 prepay and expiry.",
+    ),
+    "kicker": ("AI 订阅 · API 额度", "AI PLANS · API CREDITS"),
+    "crumb": ("Google AI 订阅附带的 API 额度", "Google AI plan API credits"),
+    "lead": (
+        "很多人订 Google AI Pro 或 Ultra 是为了 Gemini 应用和 5TB 云端空间，却没注意方案表里还有一行「Google 开发者计划"
+        "高级权益」：每个月发一笔 Google Cloud 额度，可以拿去付 Gemini API 这类按量计费的开销。这笔钱不会自动到账，"
+        "要先建开发者资料、再绑结算账号领取，没领的月份也不补发。这一页把各档金额、领取步骤、能花的范围和限制一次说清。",
+        "Most people sign up for Google AI Pro or Ultra for the Gemini app and the storage, and miss one line in the plan "
+        "table: Google Developer Program premium benefits, a Google Cloud credit every month that can pay for metered "
+        "usage such as the Gemini API. It doesn't land on its own: you create a developer profile and link a billing "
+        "account to claim it, and months before that aren't paid out. This page covers how much each plan gets, how to "
+        "claim it, what it can pay for, and the limits.",
+    ),
+    "read_note": (
+        "金额、规则与地区均取自 Google 开发者计划、Google AI Studio、Gemini API、Google One 与 Google Cloud 官方页面"
+        "（2026-12-05 读取）；官方没写清的地方标为「待核实」。权益随时会调整，以官方页面为准。",
+        "Amounts, rules and regions come from Google's official Developer Program, AI Studio, Gemini API, Google One and "
+        "Google Cloud pages (read 5 Dec 2026); anything they don't settle is marked as unverified. Benefits can change, "
+        "so the official pages have the final word.",
+    ),
+    "meta_note": (
+        "Google 官方页面，2026-12-05 读取",
+        "Google official pages, read 5 Dec 2026",
+    ),
+    "jump_aria": ("本页目录", "On this page"),
+    "about": ("Google AI 方案附带的 Google Cloud 额度", "Google Cloud credits included with Google AI plans"),
+    "card": {
+        "icon": "ai",
+        "kicker": ("AI 订阅指南", "AI PLANS HOW-TO"),
+        "title": (
+            "Google AI 订阅里藏的 API 额度：每月 $10–$100",
+            "Google AI plans' hidden API credits: $10–$100 a month",
+        ),
+        "desc": (
+            "各档金额、AI Studio 领取步骤、$5 预充与 12 个月到期 →",
+            "Amounts by plan, claiming in AI Studio, the $5 prepay and expiry →",
+        ),
+    },
+    "sections": [
+        {
+            "key": "answer",
+            "short": ("先说结论", "Answer"),
+            "h2": ("先说结论：订阅附带的额度，要自己领、要先预充", "The short answer: you claim it, and prepay first"),
+            "lead": (
+                "三行看完再决定要不要往下走。",
+                "Three lines, then decide whether to read on.",
+            ),
+            "blocks": [
+                {
+                    "t": "answer",
+                    "rows": [
+                        {
+                            "k": ("给什么", "What you get"),
+                            "v": (
+                                "Google AI Pro 每月 $10，Ultra 5x 每月 $40，Ultra 20x 每月 $100 的 Google Cloud 额度；"
+                                "AI Plus 没有。每笔自发放起 12 个月有效。",
+                                "Google AI Pro gets $10 a month in Google Cloud credits, Ultra 5x $40 and Ultra 20x $100; "
+                                "AI Plus gets none. Each grant is valid for 12 months.",
+                            ),
+                        },
+                        {
+                            "k": ("适合谁", "Who it suits"),
+                            "v": (
+                                "已经在订 Pro 或 Ultra、又想用 Gemini API 写脚本、接编程工具或做小应用的人；"
+                                "只为这笔额度去订阅不划算，额度只占月费的一半左右。",
+                                "People already paying for Pro or Ultra who want the Gemini API for scripts, coding tools "
+                                "or small apps; subscribing just for the credit doesn't add up, since it's about half "
+                                "the monthly price.",
+                            ),
+                        },
+                        {
+                            "k": ("最大的坑", "The big catch"),
+                            "v": (
+                                "建开发者资料之前的月份不补发；用在 Gemini API 上须先往结算账号预充至少 $5，"
+                                "预充余额归零时额度也停用。",
+                                "Months before you create a developer profile aren't paid out; on the Gemini API you must "
+                                "prepay at least $5 first, and the credit stops applying when that prepaid balance hits "
+                                "zero.",
+                            ),
+                        },
+                    ],
+                },
+            ],
+        },
+        {
+            "key": "plans",
+            "short": ("各档额度", "By plan"),
+            "h2": ("各档方案每月给多少", "How much each plan gets"),
+            "lead": (
+                "金额取自开发者计划权益 FAQ 与 Google One 方案表；月费为美区价格。",
+                "Amounts from the Developer Program benefits FAQ and the Google One plan table; prices are US prices.",
+            ),
+            "blocks": [
+                {
+                    "t": "table",
+                    "key": "plans",
+                    "caption": (
+                        "额度一律以美元发放，领取时按当时汇率换算成结算账号币种；其他地区月费以当地订阅页为准。",
+                        "Credits are granted in US dollars and converted to the billing account's currency when "
+                        "claimed; prices in other countries are on the local plan page.",
+                    ),
+                    "head": [
+                        ("方案", "Plan"),
+                        ("每月 Cloud 额度", "Monthly Cloud credit"),
+                        ("美区月费", "US price"),
+                        ("说明", "Notes"),
+                        ("来源", "Source"),
+                    ],
+                    "rows": [
+                        {
+                            "name": ("Google AI Plus", "Google AI Plus"),
+                            "value": ("无", "None"),
+                            "gate": ("$4.99/月", "$4.99 a month"),
+                            "region": (
+                                "官方写明 Plus 不含开发者计划额度",
+                                "Google says Plus includes no Developer Program credits",
+                            ),
+                            "src": [{"href": "https://aistudio.google.com/docs/google-ai-plans", "label": ("AI Studio 文档", "AI Studio docs")}],
+                        },
+                        {
+                            "id": "google-ai-studio-monthly-credits",
+                            "name": ("Google AI Pro", "Google AI Pro"),
+                            "value": ("$10", "$10"),
+                            "gate": ("$19.99/月", "$19.99 a month"),
+                            "region": (
+                                "年付 $199.99（Google One 方案页）",
+                                "$199.99 a year on the Google One plan page",
+                            ),
+                            "src": [{"href": "https://developers.google.com/profile/help/benefits", "label": ("权益 FAQ", "Benefits FAQ")}],
+                        },
+                        {
+                            "id": "google-ai-studio-monthly-credits",
+                            "name": ("Google AI Ultra 5x", "Google AI Ultra 5x"),
+                            "value": ("$40", "$40"),
+                            "gate": ("$99.99/月", "$99.99 a month"),
+                            "region": ("Ultra 只能按月付", "Ultra is billed monthly only"),
+                            "src": [{"href": "https://developers.google.com/profile/help/benefits", "label": ("权益 FAQ", "Benefits FAQ")}],
+                        },
+                        {
+                            "id": "google-ai-studio-monthly-credits",
+                            "name": ("Google AI Ultra 20x", "Google AI Ultra 20x"),
+                            "value": ("$100", "$100"),
+                            "gate": ("$199.99/月", "$199.99 a month"),
+                            "region": ("升级方案后月额度自动提高", "Upgrading the plan raises the monthly grant"),
+                            "src": [{"href": "https://developers.google.com/profile/help/benefits", "label": ("权益 FAQ", "Benefits FAQ")}],
+                        },
+                    ],
+                },
+                {
+                    "t": "p",
+                    "text": (
+                        "开发者计划本身免费，原来单独收费的 Premium 与 Enterprise 订阅已停售；现在想拿高级权益，"
+                        "官方只给 Google AI Pro、Ultra 5x、Ultra 20x 这一条路。还挂着旧版独立 Premium 的人，"
+                        "官方写明要先取消旧订阅，才能领 Google One 方案带的额度。",
+                        "The Developer Program itself costs nothing, and its standalone paid Premium and Enterprise "
+                        "subscriptions are closed. Google AI Pro, Ultra 5x and Ultra 20x are now the only way to get "
+                        "premium benefits. If you still hold a legacy standalone Premium subscription, Google says you "
+                        "must cancel it to use the credits that come with a Google One plan.",
+                    ),
+                },
+            ],
+        },
+        {
+            "key": "claim",
+            "short": ("怎么领", "How to claim"),
+            "h2": ("精简步骤：在 AI Studio 里一次领完", "The steps: claim it all inside AI Studio"),
+            "lead": (
+                "2026-11-13 起领取流程并进了 Google AI Studio；下面只标出要留神的节点。",
+                "Since 13 Nov 2026 the claim flow lives inside Google AI Studio; these are the points to watch.",
+            ),
+            "blocks": [
+                {
+                    "t": "steps",
+                    "items": [
+                        {
+                            "text": (
+                                "用订阅 Pro 或 Ultra 的那个个人 @gmail.com 账号登录 Google AI Studio；必须是主订阅人，"
+                                "家庭组成员领取会报错。",
+                                "Sign in to Google AI Studio with the personal @gmail.com account that holds the Pro or "
+                                "Ultra plan. It must be the primary subscriber; family members get an error.",
+                            ),
+                        },
+                        {
+                            "text": (
+                                "点左侧菜单的领取额度入口；还没有开发者资料的，同一个对话框会顺手建好。",
+                                "Open the claim-credits entry in the left menu; if you have no developer profile yet, the "
+                                "same dialog creates one.",
+                            ),
+                        },
+                        {
+                            "text": (
+                                "选一个 Cloud 项目和 API 密钥（也可以用自动建好的默认项目），再点设置结算，"
+                                "关联或新建 Cloud 结算账号；Prepay 账号要先买至少 $5 的预充额度。",
+                                "Pick a Cloud project and API key, or keep the default one created for you, then set up "
+                                "billing to link or create a Cloud Billing account; Prepay accounts must buy at least $5 "
+                                "of credit first.",
+                            ),
+                        },
+                        {
+                            "text": (
+                                "同意开发者计划条款后点领取，保留「以后的额度自动用到这个结算账号」的勾选，之后每月不用再手动领。",
+                                "Accept the Developer Program terms and redeem, and leave the option to auto-apply future "
+                                "credits to this billing account checked, so later months need no manual claim.",
+                            ),
+                        },
+                        {
+                            "text": (
+                                "把付费 API 密钥接到 AI Studio 或自己的程序里；余额、到期日和用量在 AI Studio 的 Billing 页查看。",
+                                "Use the paid API key in AI Studio or your own code; balance, expiry dates and usage are "
+                                "on AI Studio's Billing page.",
+                            ),
+                        },
+                        {
+                            "text": (
+                                "要交给编程代理或批处理长时间跑，先在 Spend 页给项目设每月支出上限。",
+                                "Before handing the key to a coding agent or long batch jobs, set a monthly spend cap for "
+                                "the project on the Spend page.",
+                            ),
+                        },
+                    ],
+                },
+                {
+                    "t": "tip",
+                    "icon": "info",
+                    "title": ("不用 AI Studio 也能领", "You can also claim outside AI Studio"),
+                    "text": (
+                        "在开发者计划的权益页 me.developers.google.com/benefits 也能选结算账号领取，勾「Always use this "
+                        "billing account」即每月自动入账；如果页面给的是兑换码，就到 Cloud 控制台的 Billing → Redeem 页粘贴。"
+                        "下拉列表里看不到结算账号，说明当前账号缺 billing.accounts.redeemPromotion 权限，要找结算管理员授权。",
+                        "The Developer Program benefits page at me.developers.google.com/benefits also lets you pick a "
+                        "billing account; ticking Always use this billing account applies every month automatically. If "
+                        "it shows a promo code instead, paste it on the Cloud console's Billing redeem page. If your "
+                        "billing account isn't in the list, you lack the billing.accounts.redeemPromotion role and need "
+                        "the billing admin to grant it.",
+                    ),
+                },
+            ],
+        },
+        {
+            "key": "scope",
+            "short": ("能花在哪", "What it pays for"),
+            "h2": ("能花在哪，不能花在哪", "What it can and can't pay for"),
+            "lead": (
+                "这是一笔 Google Cloud 促销额度，不是 Gemini 应用里的用量。",
+                "It's a Google Cloud promotional credit, not extra usage in the Gemini app.",
+            ),
+            "blocks": [
+                {
+                    "t": "list",
+                    "items": [
+                        {
+                            "b": ("能付", "Pays for"),
+                            "text": (
+                                "权益 FAQ 写明可用于 Google Cloud 与 Google Maps Platform 产品，点名 Gemini API、Google AI Studio、"
+                                "Firebase、Gemini Enterprise Agent Platform 和 Maps API；在 AI Studio 里订阅配额用完后，"
+                                "也可以改走付费密钥继续用。",
+                                "The benefits FAQ says it applies to Google Cloud and Google Maps Platform products, naming "
+                                "the Gemini API, Google AI Studio, Firebase, Gemini Enterprise Agent Platform and the Maps "
+                                "API; in AI Studio you can switch to the paid key once your subscription quota runs out.",
+                            ),
+                        },
+                        {
+                            "b": ("标准排除项", "Standard exclusions"),
+                            "text": (
+                                "受 Google Cloud 促销额度通用的 Discount Exclusions 约束，例如承诺使用折扣、Spot 实例、"
+                                "Marketplace、第三方授权和技术支持费。",
+                                "Google Cloud's standard Discount Exclusions for promotional credits apply, such as "
+                                "committed use discounts, Spot VMs, Marketplace, third-party licences and support fees.",
+                            ),
+                        },
+                        {
+                            "b": ("不加 Gemini 应用与 Antigravity 配额", "No extra Gemini app or Antigravity quota"),
+                            "text": (
+                                "Google One 的 AI credits 是另一套消费级额度，AI Studio 文档写明两者不重叠；订阅自带的"
+                                "每日配额也只在 AI Studio 网页内有效，Cloud 额度只抵扣付费 API 密钥的请求。",
+                                "Google One AI credits are a separate consumer system, and the AI Studio docs say they don't "
+                                "overlap; the plan's daily quota only applies inside the AI Studio web app, while the Cloud "
+                                "credit only covers requests made with a paid API key.",
+                            ),
+                        },
+                        {
+                            "b": ("不能叠加、不能转移", "No stacking, no moving"),
+                            "text": (
+                                "多个订阅账号的额度不能合并到同一个结算账号；已领到某个结算账号的额度不能再挪到别的账号。",
+                                "Credits from several subscription accounts can't be combined on one billing account, and "
+                                "credits already applied to a billing account can't be moved to another.",
+                            ),
+                        },
+                        {
+                            "b": ("别和 $300 欢迎额度混", "Not the $300 welcome credit"),
+                            "text": (
+                                "Google Cloud 新客的 $300 欢迎额度，2026-03-02 之后开的结算账号不能付 Gemini API 与 AI Studio；"
+                                "订阅附带的这笔开发者计划额度则可以。",
+                                "Google Cloud's $300 welcome credit can't pay for the Gemini API or AI Studio on billing "
+                                "accounts opened after 2 Mar 2026; the Developer Program credit from your plan can.",
+                            ),
+                        },
+                    ],
+                },
+            ],
+        },
+        {
+            "key": "rules",
+            "short": ("到期与发放", "Expiry"),
+            "h2": ("到期、滚存与 $5 预充", "Expiry, stacking and the $5 prepay"),
+            "lead": (
+                "以下来自开发者计划 FAQ、Google 官方博客与 Gemini API Billing 文档。",
+                "From the Developer Program FAQs, Google's blog post and the Gemini API billing docs.",
+            ),
+            "blocks": [
+                {
+                    "t": "list",
+                    "items": [
+                        {
+                            "b": ("每笔 12 个月", "12 months per grant"),
+                            "text": (
+                                "每月那笔额度自发放日起 12 个月内有效，月与月之间可以累积，系统先扣最早到期的；"
+                                "满一年仍没用完的部分作废，不能再顺延。",
+                                "Each monthly grant is valid for 12 months from issue, grants stack month to month and "
+                                "the earliest-expiring is spent first; whatever is left after a year expires and can't "
+                                "roll over further.",
+                            ),
+                        },
+                        {
+                            "b": ("不回溯", "Not retroactive"),
+                            "text": (
+                                "只有建好开发者资料之后才开始发，不论订阅从哪天开始；早订阅、晚建资料，中间的月份拿不到。",
+                                "Grants start only once you have a developer profile, whatever date your subscription "
+                                "began; months in between are lost.",
+                            ),
+                        },
+                        {
+                            "b": ("发放日按首次领取算", "Issued on your claim anniversary"),
+                            "text": (
+                                "每月发放日是首次在开发者计划领取并激活权益那天的月度周年日，不是自然月初，也不是 Google One 扣费日。",
+                                "New grants arrive on the monthly anniversary of the day you first claimed the benefit in "
+                                "the Developer Program, not the start of the month or your Google One billing date.",
+                            ),
+                        },
+                        {
+                            "b": ("先预充 $5", "Prepay $5 first"),
+                            "text": (
+                                "Gemini API 的 Prepay 结算账号要先有自己的余额，促销额度才会被扣；额度先扣，预充的钱后扣。"
+                                "预充余额一旦归零，额度暂停使用，该结算账号下所有 API 密钥返回 HTTP 402，直到再充值。",
+                                "On a Prepay billing account the Gemini API only draws promotional credits when there's some "
+                                "of your own balance in it; credits are spent before the prepaid money. If the prepaid "
+                                "balance hits zero, credits pause and every API key on that billing account returns HTTP "
+                                "402 until you top up.",
+                            ),
+                        },
+                        {
+                            "b": ("预充的钱也会过期", "Prepaid money expires too"),
+                            "text": (
+                                "预充额度购买后 12 个月到期、不退款，且只能用于 Gemini API；计费约有 10 分钟延迟，"
+                                "批处理和代理任务可能超出余额或项目支出上限。",
+                                "Prepaid credit expires 12 months after purchase, isn't refundable and only pays for the "
+                                "Gemini API; billing runs about 10 minutes behind, so batch jobs and agents can overshoot "
+                                "the balance or a project spend cap.",
+                            ),
+                        },
+                    ],
+                },
+            ],
+        },
+        {
+            "key": "region",
+            "short": ("地区与账号", "Regions"),
+            "h2": ("地区与账号限制", "Regions and account limits"),
+            "lead": (
+                "只写官方列表里能看到的；列表没写到的情况放在下一节。",
+                "Only what the official lists show; anything they don't cover is in the next section.",
+            ),
+            "blocks": [
+                {
+                    "t": "list",
+                    "items": [
+                        {
+                            "b": ("只限个人账号", "Personal accounts only"),
+                            "text": (
+                                "Google AI 方案只卖给个人 Google 账号，Workspace 账号不能订；领额度要用主订阅人的个人 @gmail.com 账号。",
+                                "Google AI plans are only for personal Google Accounts, not Workspace; the credit is "
+                                "claimed with the primary subscriber's personal @gmail.com account.",
+                            ),
+                        },
+                        {
+                            "b": ("不能家庭共享", "No family sharing"),
+                            "text": (
+                                "Google One 帮助写明开发者计划高级权益不能分享给家庭组成员；一个账号只发一份，只能用到一个结算账号。",
+                                "Google One help says the Developer Program premium benefit can't be shared with your "
+                                "family group; each account gets one grant, usable on one billing account.",
+                            ),
+                        },
+                        {
+                            "b": ("中国大陆", "Mainland China"),
+                            "text": (
+                                "Gemini 帮助中心列出的 Google AI Pro / Ultra 可订地区里没有中国大陆；Gemini API 与 AI Studio "
+                                "的可用地区列表里也没有中国大陆。",
+                                "Mainland China isn't on the Gemini Help Center's list of places where Google AI Pro and "
+                                "Ultra are sold, nor on the Gemini API and AI Studio available-regions list.",
+                            ),
+                        },
+                        {
+                            "b": ("香港与澳门", "Hong Kong and Macau"),
+                            "text": (
+                                "两地在 Pro / Ultra 可订地区里，但不在 Gemini API 与 AI Studio 的可用地区列表里。",
+                                "Both are on the Pro and Ultra list but not on the Gemini API and AI Studio "
+                                "available-regions list.",
+                            ),
+                        },
+                    ],
+                },
+            ],
+        },
+        {
+            "key": "caution",
+            "short": ("待核实", "Unverified"),
+            "h2": ("动手前的提醒与待核实", "Before you start, and what's unverified"),
+            "lead": (
+                "官方页面没写清的，先不当真。",
+                "Where the official pages are silent, don't assume.",
+            ),
+            "blocks": [
+                {
+                    "t": "tip",
+                    "icon": "warn",
+                    "title": ("额度用完就开始花真钱", "Once the credit is gone, it's your money"),
+                    "text": (
+                        "AI Studio 写明额度用完后请求照常执行，改从预充余额里扣；不想多花，就先设项目支出上限，"
+                        "也别开自动充值。",
+                        "AI Studio says requests keep working after the credit runs out and are charged to your prepaid "
+                        "balance; set a project spend cap and leave auto-reload off if you don't want to spend more.",
+                    ),
+                },
+                {
+                    "t": "list",
+                    "items": [
+                        {
+                            "b": ("学生版与试用期", "Student offers and trials"),
+                            "text": (
+                                "学生优惠如果给的是 AI Plus，按官方说法不含额度；学生免费 AI Pro 与 Google One 试用期是否发这笔额度，"
+                                "官方未写明，待核实。",
+                                "A student offer that gives AI Plus includes no credits, per Google; whether a free student "
+                                "AI Pro plan or a Google One trial gets the credit isn't stated, so it's unverified.",
+                            ),
+                        },
+                        {
+                            "b": ("香港 / 澳门用户", "Hong Kong and Macau users"),
+                            "text": (
+                                "能订方案、但 AI Studio 不在当地开放时，能否改从 Cloud 控制台或开发者计划权益页领取并花在其他 Cloud 产品上，待核实。",
+                                "Whether users there can claim through the Cloud console or the benefits page and spend the "
+                                "credit on other Cloud products, without AI Studio, is unverified.",
+                            ),
+                        },
+                        {
+                            "b": ("生成式 AI 与排除项", "Generative AI and the exclusions list"),
+                            "text": (
+                                "Discount Exclusions 通用列表里有「Generative AI」一项，而权益 FAQ 又点名可付 Gemini API 与 Agent "
+                                "Platform；Gemini API 以外的生成式 AI SKU 能否抵扣，待核实。",
+                                "The general Discount Exclusions list includes Generative AI, while the benefits FAQ names the "
+                                "Gemini API and Agent Platform; whether generative AI SKUs beyond the Gemini API are covered "
+                                "is unverified.",
+                            ),
+                        },
+                        {
+                            "b": ("开发者计划地区表", "Developer Program region table"),
+                            "text": (
+                                "开发者计划的可用地区页最后更新于 2025-05-05，早于权益并入 Google AI 方案；各地能否领高级权益以领取页面为准，待核实。",
+                                "The Developer Program's available-regions page was last updated on 5 May 2025, before the "
+                                "benefit moved to Google AI plans; which countries can claim premium benefits is unverified.",
+                            ),
+                        },
+                    ],
+                },
+            ],
+        },
+        {
+            "key": "sources",
+            "short": ("来源", "Sources"),
+            "h2": ("来源与参考", "Sources"),
+            "lead": (
+                "全部为 Google 官方页面。",
+                "All official Google pages.",
+            ),
+            "blocks": [
+                {
+                    "t": "refs",
+                    "items": [
+                        {
+                            "href": "https://developers.google.com/profile/help/benefits",
+                            "kicker": ("Google for Developers", "Google for Developers"),
+                            "title": ("Google Developer Program Benefits FAQ", "Google Developer Program Benefits FAQ"),
+                            "desc": (
+                                "各档 $10/$40/$100、发放日、美元计价、12 个月到期、适用产品与结算账号设置。",
+                                "$10, $40 and $100 by plan, issue dates, USD grants, 12-month expiry, eligible products and "
+                                "billing account settings.",
+                            ),
+                        },
+                        {
+                            "href": "https://developers.google.com/profile/help/faq",
+                            "kicker": ("Google for Developers", "Google for Developers"),
+                            "title": ("Google Developer Program FAQ", "Google Developer Program FAQ"),
+                            "desc": (
+                                "不回溯、不可多订阅叠加、旧版 Premium 须先取消、Prepay 余额与额度的关系。",
+                                "No retroactive grants, no stacking across subscriptions, cancelling legacy Premium, and "
+                                "how Prepay balances interact with credits.",
+                            ),
+                        },
+                        {
+                            "href": "https://aistudio.google.com/docs/google-ai-plans",
+                            "kicker": ("Google AI Studio", "Google AI Studio"),
+                            "title": ("Google AI plans", "Google AI plans"),
+                            "desc": (
+                                "AI Studio 内领取步骤、仅主订阅人、Plus 不含额度、与 Google One AI credits 不重叠。",
+                                "Claiming in AI Studio, primary subscriber only, none on Plus, separate from Google One AI "
+                                "credits.",
+                            ),
+                        },
+                        {
+                            "href": "https://aistudio.google.com/learn/claim-google-ai-plan-credits-in-ai-studio",
+                            "kicker": ("Google AI Studio", "Google AI Studio"),
+                            "title": (
+                                "Unlock Monthly API Credits Directly in AI Studio with Google AI Plans",
+                                "Unlock Monthly API Credits Directly in AI Studio with Google AI Plans",
+                            ),
+                            "desc": (
+                                "领取向导、$5 预充原因、额度用完后的扣费与家庭成员规则。",
+                                "The claim walkthrough, why $5 is needed, what happens when credits run out, and family "
+                                "members.",
+                            ),
+                        },
+                        {
+                            "href": "https://ai.google.dev/gemini-api/docs/billing",
+                            "kicker": ("Gemini API", "Gemini API"),
+                            "title": ("Billing", "Billing"),
+                            "desc": (
+                                "Prepay 最低 $5、12 个月到期不退、余额为零返回 402、计费延迟与 $300 欢迎额度不适用。",
+                                "$5 minimum Prepay, 12-month non-refundable credit, 402 at zero balance, billing latency "
+                                "and the $300 welcome credit exclusion.",
+                            ),
+                        },
+                        {
+                            "href": "https://blog.google/innovation-and-ai/technology/developers-tools/google-cloud-credits-gdp-ai-studio/",
+                            "kicker": ("Google 官方博客", "Google blog"),
+                            "title": (
+                                "Claim your Google Cloud Credits in Google AI Studio",
+                                "Claim your Google Cloud Credits in Google AI Studio",
+                            ),
+                            "desc": (
+                                "2026-11-13 宣布领取流程并入 AI Studio，说明 12 个月有效与逐月累积。",
+                                "13 Nov 2026 announcement of claiming inside AI Studio, with 12-month validity and stacking.",
+                            ),
+                        },
+                        {
+                            "href": "https://one.google.com/about/google-ai-plans/",
+                            "kicker": ("Google One", "Google One"),
+                            "title": ("Google AI plans", "Google AI plans"),
+                            "desc": (
+                                "方案对比表中的开发者计划额度一行，以及仅限个人账号的说明。",
+                                "The Developer Program credit row in the plan table, and the personal-accounts-only rule.",
+                            ),
+                        },
+                        {
+                            "href": "https://gemini.google/subscriptions/",
+                            "kicker": ("Gemini", "Gemini"),
+                            "title": ("Get more out of Gemini", "Get more out of Gemini"),
+                            "desc": (
+                                "美区月费：Plus $4.99、Pro $19.99、Ultra $99.99 / $199.99。",
+                                "US prices: Plus $4.99, Pro $19.99, Ultra $99.99 or $199.99.",
+                            ),
+                        },
+                        {
+                            "href": "https://support.google.com/googleone/answer/14534406",
+                            "kicker": ("Google One 帮助", "Google One Help"),
+                            "title": ("Use Google AI Pro benefits", "Use Google AI Pro benefits"),
+                            "desc": (
+                                "开发者计划高级权益不能分享给家庭组成员。",
+                                "The Developer Program premium benefit can't be shared with the family group.",
+                            ),
+                        },
+                        {
+                            "href": "https://support.google.com/gemini/answer/16275805",
+                            "kicker": ("Gemini 帮助", "Gemini Help"),
+                            "title": ("Google AI plans availability", "Google AI plans availability"),
+                            "desc": (
+                                "Google AI Plus、Pro、Ultra 的可订地区列表。",
+                                "Where Google AI Plus, Pro and Ultra are sold.",
+                            ),
+                        },
+                        {
+                            "href": "https://ai.google.dev/gemini-api/docs/available-regions",
+                            "kicker": ("Gemini API", "Gemini API"),
+                            "title": (
+                                "Available regions for Google AI Studio and Gemini API",
+                                "Available regions for Google AI Studio and Gemini API",
+                            ),
+                            "desc": (
+                                "Gemini API 与 AI Studio 的可用地区列表。",
+                                "Where the Gemini API and AI Studio are available.",
+                            ),
+                        },
+                        {
+                            "href": "https://cloud.google.com/skus/exclusions",
+                            "kicker": ("Google Cloud", "Google Cloud"),
+                            "title": ("Discount Exclusions", "Discount Exclusions"),
+                            "desc": (
+                                "Google Cloud 促销额度的通用排除项。",
+                                "Standard exclusions for Google Cloud promotional credits.",
+                            ),
+                        },
+                    ],
+                },
+            ],
+        },
+        {
+            "key": "related",
+            "short": ("站内相关", "Related"),
+            "h2": ("站内相关：Gemini 与 Google 的其他额度", "Related: other Gemini and Google credits"),
+            "lead": (
+                "条目页有一句话摘要和风险提示，专题页能对比其他 AI 额度。",
+                "Entries have the summary and risks; the category compares other AI credits.",
+            ),
+            "blocks": [
+                {
+                    "t": "links",
+                    "items": [
+                        {
+                            "kind": "deal",
+                            "id": "google-ai-studio-monthly-credits",
+                            "kicker": ("AI 条目", "AI entry"),
+                            "title": (
+                                "Google AI Studio 订阅者每月领 Google Cloud 额度：Pro $10、Ultra $40/$100",
+                                "Google AI Studio: monthly Cloud credits for subscribers, $10 on Pro and $40/$100 on Ultra",
+                            ),
+                            "desc": (
+                                "领取条件、步骤与风险提示。",
+                                "Requirements, steps and risks.",
+                            ),
+                        },
+                        {
+                            "kind": "deal",
+                            "id": "google-ai-student",
+                            "kicker": ("AI 条目", "AI entry"),
+                            "title": (
+                                "Google AI 学生计划：12 个月免费",
+                                "Google AI student plan: 12 months free",
+                            ),
+                            "desc": (
+                                "各地区送的是 Pro 还是 Plus、认证方式与到期续费。",
+                                "Pro or Plus by country, verification and renewal.",
+                            ),
+                        },
+                        {
+                            "kind": "deal",
+                            "id": "gemini-api-free-tier-gemini-4-live",
+                            "kicker": ("AI 条目", "AI entry"),
+                            "title": (
+                                "Gemini API 免费层：Gemini 4 Live 与 Hydrogen 输入输出 $0",
+                                "Gemini API free tier: Gemini 4 Live and Hydrogen at $0",
+                            ),
+                            "desc": (
+                                "不订阅、不绑卡也能用的免费层。",
+                                "The free tier that needs no plan or card.",
+                            ),
+                        },
+                        {
+                            "kind": "deal",
+                            "id": "gcp-300-credit",
+                            "kicker": ("云服务条目", "Cloud entry"),
+                            "title": (
+                                "Google Cloud 新客 $300/90 天",
+                                "Google Cloud $300 for new customers / 90 days",
+                            ),
+                            "desc": (
+                                "新客欢迎额度，不能付 Gemini API。",
+                                "The welcome credit, which can't pay for the Gemini API.",
+                            ),
+                        },
+                        {
+                            "kind": "guide",
+                            "slug": "free-ai-api-credits",
+                            "kicker": ("指南", "Guide"),
+                            "title": ("2026 免费 AI API 额度", "Free AI API credits in 2026"),
+                            "desc": (
+                                "不用订阅的模型与搜索 API 免费额度。",
+                                "Free model and search API credits with no subscription.",
+                            ),
+                        },
+                        {
+                            "kind": "cat",
+                            "slug": "ai",
+                            "kicker": ("专题页", "Category"),
+                            "title": ("AI 工具大全", "AI tools and credits"),
+                            "desc": (
+                                "免费额度、学生优惠与订阅附赠，按综合打分排序。",
+                                "Free credits, student offers and plan perks, ranked by our score.",
+                            ),
+                        },
+                    ],
+                },
+            ],
+        },
+    ],
+    "cta": {
+        "main": ("看全部 AI 优惠", "All AI deals"),
+        "deal": ("Google AI 额度条目详情", "Google AI credits entry"),
+    },
+}
