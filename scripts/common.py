@@ -81,6 +81,7 @@ GUIDE_SLUGS = (
     "google-ai-plan-api-credits",
     "ai-startup-credits",
     "winxdvd-christmas-giveaway",
+    "makefun-real-earnings",
 )
 
 # 合规页（AdSense 审核要求）：中文 /about/，英文 /en/about/；slug 见 i18n.LEGAL_PAGES

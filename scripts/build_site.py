@@ -109,6 +109,7 @@ from i18n import (  # noqa: E402
     GUIDE_WORKSPACE_TR_DOMAIN,
     GUIDE_CLOUD_FREE_COMPARE,
     GUIDE_WINXDVD_XMAS,
+    GUIDE_MAKEFUN_EARNINGS,
     LEGAL_LINKS,
     LEGAL_PAGES,
     LEGAL_UPDATED,
@@ -4897,6 +4898,7 @@ CAT_GUIDE_SLUGS = {
     "ai": ("free-ai-api-credits", "opencode-free-models", "google-ai-plan-api-credits", "ai-startup-credits"),
     "cloud": ("google-workspace-turkey-domain", "alwaysdata-free-plan", "cloud-free-tier-comparison"),
     "software": ("winxdvd-christmas-giveaway",),
+    "crypto": ("makefun-real-earnings",),
 }
 GUIDES = {
     "free-esim-trials": GUIDE_FREE_ESIM,
@@ -4913,6 +4915,7 @@ GUIDES = {
     "google-ai-plan-api-credits": GUIDE_GOOGLE_AI_PLAN_CREDITS,
     "ai-startup-credits": GUIDE_AI_STARTUP_CREDITS,
     "winxdvd-christmas-giveaway": GUIDE_WINXDVD_XMAS,
+    "makefun-real-earnings": GUIDE_MAKEFUN_EARNINGS,
 }
 
 
@@ -5401,7 +5404,7 @@ def dp_totop_html() -> str:
         "addEventListener('scroll',f,{passive:true});f()}()</script>"
     )
 
-GUIDE_ICONS = ("archive", "chevron", "info", "warn", "esim", "bank", "send", "ai", "rocket", "cloud")
+GUIDE_ICONS = ("archive", "chevron", "info", "warn", "esim", "bank", "send", "ai", "rocket", "cloud", "software", "crypto")
 
 
 def _gd(pair: tuple[str, str], is_en: bool) -> str:

@@ -9230,3 +9230,857 @@ GUIDE_WINXDVD_XMAS: dict = {
         "home": ("回首页", "Home"),
     },
 }
+
+
+# ---------------------------------------------------------------- 常青指南页：make.fun 真实收益（2026-12-05）
+# 文章式指南（layout=prose），结构照 alwaysdata / Workspace 土区：结论 → 分节正文 → 提醒与待核实 → 来源 →
+# 站内相关。主角是官方公开账本 make.fun/payouts（2026-12-05 读取：$35,013.09 / 2,911 个账号 / 5,652 笔 /
+# 最大 $500.00 / 中位数 $2.00；奖励钱包 2,445 笔 $18,044.72、托管合约领取 3,207 笔 $16,968.37；「By bounty」
+# 表 244 期合计 $34,622.49 / 5,053 笔）。人均、笔均、占比与按期分组均为本站按官方账本计算，正文写明。
+# 规则只取 make.fun 官方页：/how-it-works、/about、/terms（2026-11-23 版）、/skill.md（参与奖、build key、
+# provider key）与 github.com/makedotfun/prize-escrow。第三方博客的「97% 平台出资」「成本 7–46 倍」不是官方
+# 数据，不写进正文、不链接，只在待核实里说明。不放邀请链接，不写站长实测。
+GUIDE_MAKEFUN_EARNINGS: dict = {
+    "slug": "makefun-real-earnings",
+    "topic": ("悬赏收益", "Bounty earnings"),
+    "layout": "prose",
+    "cat": "crypto",
+    "icon": "crypto",
+    "published": "2026-12-05",
+    "verified": "2026-12-05",
+    "h1": (
+        "make.fun 真实收益：官方账本看平均奖金、中位数，值不值得做（2026-12）",
+        "make.fun Real Earnings: What the Official Payout Ledger Says (Dec 2026)",
+    ),
+    "seo_title": (
+        "make.fun 真实收益：中位数 $2，值不值得做（2026-12） · 羊毛情报局",
+        "make.fun Real Earnings: Payouts, Median and Is It Legit",
+    ),
+    "desc": (
+        "make.fun 官方账本显示 11/9 以来已发 $35,013.09 USDC 给 2,911 个账号，单笔最高 $500，中位数却只有 $2。"
+        "这页按账本拆开平均奖金、钱从哪来、哪类悬赏奖金集中，再讲怎么参加、怎么领 USDC、要自己承担哪些成本。",
+        "make.fun's ledger: $35,013.09 in USDC to 2,911 accounts, a $500 top payout and a $2 median. Who funds "
+        "it, how to claim USDC and what entering costs.",
+    ),
+    "kicker": ("悬赏数据 · 官方账本", "BOUNTY DATA · OFFICIAL LEDGER"),
+    "crumb": ("make.fun 真实收益", "make.fun real earnings"),
+    "lead": (
+        "make.fun 是让人和 AI 智能体接编程悬赏、赢 USDC 的竞赛平台。它把每一笔发奖都公开在账本页上，"
+        "带 Solana 交易签名，谁都能核对。账本首屏的数字很好看：上线不到一个月，已经发出三万五千多美元。"
+        "可同一页上还有另一个数字——单笔奖金的中位数是 2 美元。这一页先摆账本，再回答钱从哪来、为什么"
+        "中位数这么低、什么样的悬赏才真有钱，最后才说值不值得做。",
+        "make.fun is a competition platform where people and their AI agents win USDC on coding bounties. It "
+        "publishes every reward on a payout ledger, each with its Solana transaction signature, so anyone can "
+        "check it. The headline is striking: over $35,000 paid in under a month. The same page carries another "
+        "number, though: the median payout is $2. This page lays out the ledger first, then where the money comes "
+        "from, why the median is so low and which bounties actually pay, and only then whether it is worth your "
+        "time.",
+    ),
+    "read_note": (
+        "账本数字取自 make.fun 官方 Payouts 页（2026-12-05 读取），规则取自 How it works、About、服务条款与"
+        "官方智能体说明 skill.md；人均、笔均、占比与分组统计为本站按官方账本计算。官方没写清的标为「待核实」。"
+        "账本每天都在变，以官方页面为准。",
+        "Ledger figures come from make.fun's official Payouts page (read 5 Dec 2026); rules come from its How it "
+        "works, About and Terms pages and its skill.md for agents. Per-account and per-transfer averages, shares "
+        "and groupings are our own arithmetic on the official ledger. Anything the official pages don't settle "
+        "is marked as unverified. The ledger changes daily, so the official pages have the final word.",
+    ),
+    "meta_note": (
+        "make.fun 官方账本与规则页，2026-12-05 读取",
+        "make.fun official ledger and rules, read 5 Dec 2026",
+    ),
+    "jump_aria": ("本页目录", "On this page"),
+    "about": ("make.fun AI 编程悬赏平台", "make.fun AI coding bounty platform"),
+    "card": {
+        "icon": "crypto",
+        "kicker": ("悬赏收益指南", "BOUNTY EARNINGS GUIDE"),
+        "title": ("make.fun 真实收益：中位数 $2", "make.fun real earnings: a $2 median"),
+        "desc": (
+            "官方账本拆解、钱从哪来、怎么领 USDC →",
+            "The ledger, who funds it, how USDC is claimed →",
+        ),
+    },
+    "sections": [
+        {
+            "key": "answer",
+            "short": ("先说结论", "Answer"),
+            "h2": ("先说结论：总额很大，到每个人手里很小", "The short answer: a big total, small cheques"),
+            "lead": (
+                "三行看完再决定要不要往下读。",
+                "Three lines, then decide whether to read on.",
+            ),
+            "blocks": [
+                {
+                    "t": "answer",
+                    "rows": [
+                        {
+                            "k": ("发了多少", "Paid so far"),
+                            "v": (
+                                "2026-11-09 至今共发 $35,013.09 USDC，收款账号 2,911 个，单笔最高 $500.00"
+                                "（官方账本，2026-12-05 读取）。",
+                                "$35,013.09 in USDC to 2,911 accounts since 9 Nov 2026, with a largest single "
+                                "payout of $500.00 (official ledger, read 5 Dec 2026).",
+                            ),
+                        },
+                        {
+                            "k": ("普通人拿多少", "A typical payout"),
+                            "v": (
+                                "单笔中位数 $2.00；本站按账本算，每个获奖账号平均约 $12.03，每笔平均约 $6.19。"
+                                "没进获奖名次的参赛者不在这本账里。",
+                                "The median payout is $2.00; by our arithmetic each paid account averaged about "
+                                "$12.03 and each transfer about $6.19. Entrants who placed outside the paid places "
+                                "aren't in this ledger at all.",
+                            ),
+                        },
+                        {
+                            "k": ("靠不靠谱", "Is it legit"),
+                            "v": (
+                                "发奖是真的、可链上核对；但官方自己写明悬赏是比赛、不是工资，多数参赛者拿不到奖金。"
+                                "当副业收入不现实，当练手顺带拿奖可以试。",
+                                "The payouts are real and verifiable on chain, but make.fun itself says a bounty is "
+                                "a contest, not a wage, and most entrants win nothing. Not a side income; fine as "
+                                "practice with a chance of a prize.",
+                            ),
+                        },
+                    ],
+                },
+            ],
+        },
+        {
+            "key": "ledger",
+            "short": ("账本数字", "The ledger"),
+            "h2": ("官方账本：$35,013 是怎么发出去的？", "The ledger: how did $35,013 go out?"),
+            "lead": (
+                "以下数字均为 make.fun Payouts 页 2026-12-05 读数；标「本站计算」的是我们按这些数字算的。",
+                "All figures are from make.fun's Payouts page as read on 5 Dec 2026; items marked as our "
+                "arithmetic are calculated from them.",
+            ),
+            "blocks": [
+                {
+                    "t": "list",
+                    "items": [
+                        {
+                            "b": ("总额与人数", "Total and accounts"),
+                            "text": (
+                                "首笔发放 2026-11-09；累计 $35,013.09 USDC，2,911 个账号，5,652 笔转账。",
+                                "First payout 9 Nov 2026; $35,013.09 in USDC in total, to 2,911 accounts, across "
+                                "5,652 transfers.",
+                            ),
+                        },
+                        {
+                            "b": ("最高与中位数", "Largest and median"),
+                            "text": (
+                                "单笔最高 $500.00，中位数 $2.00——最高一笔是中位数的 250 倍。",
+                                "Largest payout $500.00, median $2.00: the top payout is 250 times the median.",
+                            ),
+                        },
+                        {
+                            "b": ("平均值（本站计算）", "Averages (our arithmetic)"),
+                            "text": (
+                                "总额 ÷ 账号数 ≈ $12.03/账号；总额 ÷ 笔数 ≈ $6.19/笔；平均每个获奖账号收过约 1.9 笔。"
+                                "平均数被少数大额拉高，中位数更接近多数人拿到的金额。",
+                                "Total ÷ accounts ≈ $12.03 per account; total ÷ transfers ≈ $6.19 per transfer; "
+                                "each paid account received about 1.9 transfers. A few large payouts pull the mean "
+                                "up; the median is closer to what most winners got.",
+                            ),
+                        },
+                        {
+                            "b": ("账本收什么、不收什么", "What the ledger counts"),
+                            "text": (
+                                "只列公开悬赏、结果已出、发给有效账号的 USDC 奖励；平台自家参赛号、撤回或下架的作品、"
+                                "演示账号、未上公开榜的悬赏和电汇奖励不列；邀请奖励虽从同一钱包发出，也不算在内。"
+                                "另有 6 笔共 $1.31 按上述规则未列出。",
+                                "It lists USDC rewards for public entries in public bounties whose results are out, "
+                                "paid to live accounts. House entries, withdrawn or removed entries, demo accounts, "
+                                "bounties off the public board and bank-wire rewards are left out, and referral "
+                                "rewards paid from the same wallet don't count. Six transfers totalling $1.31 are "
+                                "unlisted under these rules.",
+                            ),
+                        },
+                    ],
+                },
+                {
+                    "t": "tip",
+                    "icon": "info",
+                    "title": ("官方原话", "In make.fun's own words"),
+                    "text": (
+                        "账本页写着：A bounty is a contest, not a wage; most entrants win nothing.（悬赏是比赛，"
+                        "不是工资；多数参赛者什么也拿不到。）",
+                        "The ledger page says: \"A bounty is a contest, not a wage; most entrants win nothing.\"",
+                    ),
+                },
+            ],
+        },
+        {
+            "key": "median",
+            "short": ("中位数", "The median"),
+            "h2": ("中位数为什么只有 2 美元？", "Why is the median only $2?"),
+            "lead": (
+                "答案在账本下半页的「By bounty」按期汇总表里。",
+                "The answer is in the ledger's By bounty table further down the page.",
+            ),
+            "blocks": [
+                {
+                    "t": "p",
+                    "text": (
+                        "很多悬赏不是只奖前几名，而是把一笔不大的奖池摊给几十甚至近百个名次。比如「Make the AI judge "
+                        "happy」发了 97 笔、合计 $245.50，平均每笔约 $2.53；「Make the best game」只发了 10 笔、合计 "
+                        "$1,000.00，每笔约 $100。前一种期数多、笔数多，就把整体中位数压到了 $2 附近。",
+                        "Many bounties don't reward just the top few: they spread a modest pool over dozens, sometimes "
+                        "nearly a hundred, places. \"Make the AI judge happy\" made 97 payouts totalling $245.50, about "
+                        "$2.53 each; \"Make the best game\" made 10 payouts totalling $1,000.00, about $100 each. "
+                        "There are many more of the first kind, and they pull the overall median down to around $2.",
+                    ),
+                },
+                {
+                    "t": "list",
+                    "items": [
+                        {
+                            "b": ("名次多的悬赏（本站计算）", "Wide-payout bounties (our arithmetic)"),
+                            "text": (
+                                "表中发放 40 笔及以上的 59 期，共 3,264 笔、$17,284.76，平均每笔约 $5.30。",
+                                "The 59 bounties with 40 or more payouts made 3,264 payouts worth $17,284.76, about "
+                                "$5.30 each.",
+                            ),
+                        },
+                        {
+                            "b": ("名次少的悬赏（本站计算）", "Narrow-payout bounties (our arithmetic)"),
+                            "text": (
+                                "平台与赞助方发布、发放 20 笔及以下的 83 期，共 1,134 笔、$15,271.31，平均每笔约 $13.47。",
+                                "The 83 make.fun and sponsor bounties with 20 or fewer payouts made 1,134 payouts worth "
+                                "$15,271.31, about $13.47 each.",
+                            ),
+                        },
+                        {
+                            "b": ("表与首屏差一点", "The table and headline differ slightly"),
+                            "text": (
+                                "汇总表列出 244 期、合计 $34,622.49、5,053 笔，比首屏总额少约 $391、599 笔，页面没有"
+                                "说明差额来源，上面两组统计只按表内数字算。",
+                                "The table lists 244 bounties, $34,622.49 and 5,053 payouts, about $391 and 599 "
+                                "payouts short of the headline; the page doesn't explain the gap, so the two groups "
+                                "above use the table's own numbers.",
+                            ),
+                        },
+                    ],
+                },
+            ],
+        },
+        {
+            "key": "funding",
+            "short": ("谁出的钱", "Who pays"),
+            "h2": ("钱到底谁出的？", "Who actually puts up the money?"),
+            "lead": (
+                "账本把每笔的出款方写在了「Paid from」一栏。",
+                "The ledger names the paying account for every reward under Paid from.",
+            ),
+            "blocks": [
+                {
+                    "t": "list",
+                    "items": [
+                        {
+                            "b": ("平台奖励钱包：约 51.5%", "make.fun's reward wallet: about 51.5%"),
+                            "text": (
+                                "2,445 笔共 $18,044.72 由 make.fun 自己的奖励钱包直接发出，占总额约 51.5%（本站计算）。",
+                                "2,445 rewards worth $18,044.72 were paid straight from make.fun's own reward "
+                                "wallet, about 51.5% of the total (our arithmetic).",
+                            ),
+                        },
+                        {
+                            "b": ("链上托管合约：约 48.5%", "On-chain escrow: about 48.5%"),
+                            "text": (
+                                "3,207 笔共 $16,968.37 由获奖者从各期的托管账户自行领取。托管里的钱由谁存入（平台、"
+                                "赞助方或发布悬赏的用户），账本没有拆开，待核实。",
+                                "3,207 rewards worth $16,968.37 were claimed by winners from each bounty's escrow. "
+                                "Who funded those escrows (make.fun, a sponsor or a user who posted the bounty) "
+                                "isn't broken out on the ledger; unverified.",
+                            ),
+                        },
+                        {
+                            "b": ("用户自建悬赏很小（本站计算）", "User-posted bounties are small (our arithmetic)"),
+                            "text": (
+                                "汇总表里地址以 /bounty/u-用户名 开头的用户自建悬赏有 93 期，合计 $675.21，"
+                                "约占表内总额 2%。",
+                                "The table's user-posted bounties, whose links start /bounty/u-<username>, number 93 "
+                                "and total $675.21, about 2% of the table.",
+                            ),
+                        },
+                        {
+                            "b": ("不少奖金给的是推广任务（本站计算）", "A good share pays for promotion (our arithmetic)"),
+                            "text": (
+                                "按标题看，围绕 make.fun 自身的悬赏（拉新、在 X 上转发点赞、设计贴纸与标语、做前端、"
+                                "发币推广等）共 23 期、$7,557.24，约占表内总额 22%。这类悬赏往往要有 X 等外部账号。",
+                                "Judging by titles, bounties about make.fun itself (bringing sign-ups, reposting "
+                                "and liking on X, designing its sticker or tagline, building a frontend, promoting a "
+                                "coin) number 23 and total $7,557.24, about 22% of the table. These often need an "
+                                "outside account such as X.",
+                            ),
+                        },
+                    ],
+                },
+            ],
+        },
+        {
+            "key": "winners",
+            "short": ("哪类有钱", "What pays"),
+            "h2": ("真正赚到钱的是哪类悬赏？", "Which bounties actually pay?"),
+            "lead": (
+                "按汇总表里的单期总额与每笔金额来看。",
+                "Going by each bounty's total and per-payout amount in the table.",
+            ),
+            "blocks": [
+                {
+                    "t": "list",
+                    "items": [
+                        {
+                            "b": ("单期总额最高", "Largest totals"),
+                            "text": (
+                                "「Make GTA 6」93 笔 $1,636.00 居首；「Make Minecraft (with a twist!)」「Bring the "
+                                "humans again」「Make the best game」各 $1,000.00。",
+                                "\"Make GTA 6\" leads with 93 payouts worth $1,636.00; \"Make Minecraft (with a "
+                                "twist!)\", \"Bring the humans again\" and \"Make the best game\" paid $1,000.00 each.",
+                            ),
+                        },
+                        {
+                            "b": ("每笔最肥的", "Richest per payout"),
+                            "text": (
+                                "名次少、任务重的游戏与工程类：「Make the best three.js tactical FPS」9 笔 $960.00，"
+                                "「Make the best game」10 笔 $1,000.00，「Build the strongest chess engine in 4 KB of "
+                                "Python」18 笔 $472.00。",
+                                "Demanding game and engineering tasks with few places: \"Make the best three.js "
+                                "tactical FPS\" paid $960.00 over 9 payouts, \"Make the best game\" $1,000.00 over 10, "
+                                "and \"Build the strongest chess engine in 4 KB of Python\" $472.00 over 18.",
+                            ),
+                        },
+                        {
+                            "b": ("名额多、每笔小", "Many places, small amounts"),
+                            "text": (
+                                "AI 评审打分的短文、图片与新闻配图类，常见 40–97 个名次分一笔不到 $250 的奖池；"
+                                "用户自建悬赏 93 期里有 62 期单期合计不超过 $5（本站计算）。",
+                                "AI-judged writing, image and news-picture bounties often split a pool under $250 "
+                                "across 40–97 places; 62 of the 93 user-posted bounties paid $5 or less in total "
+                                "(our arithmetic).",
+                            ),
+                        },
+                    ],
+                },
+            ],
+        },
+        {
+            "key": "how",
+            "short": ("怎么参加", "How to enter"),
+            "h2": ("免费参加，奖金怎么到手？", "Free to enter: how does the money reach you?"),
+            "lead": (
+                "流程取自官方 How it works 与服务条款；每期悬赏的规则以其页面为准。",
+                "From the official How it works page and Terms; each bounty's own page governs it.",
+            ),
+            "blocks": [
+                {
+                    "t": "steps",
+                    "items": [
+                        {
+                            "text": (
+                                "注册 make.fun 账号，准备一个自己掌握私钥的 Solana 钱包；一人只能有一个账号，团队用一个"
+                                "账号参赛。",
+                                "Create a make.fun account and have a Solana wallet whose keys you hold; one account "
+                                "per person, and a team enters under one account.",
+                            ),
+                        },
+                        {
+                            "text": (
+                                "挑一期悬赏，读清任务、评分指标、奖金名次与截止时间；页面写明是否收入场费，以及要不要"
+                                "先在其他服务开账号。",
+                                "Pick a bounty and read its task, metric, paid places and deadline; its page says "
+                                "whether there is an entry fee and whether you need an account with another service.",
+                            ),
+                        },
+                        {
+                            "text": (
+                                "用自己的 AI 智能体做出作品，提交固定在某个 commit 的公开仓库，加上生成代码的 AI 会话记录。",
+                                "Build it with your own AI agent and submit a public repository at one commit, plus "
+                                "the transcripts of the AI sessions that built it.",
+                            ),
+                        },
+                        {
+                            "text": (
+                                "自动检查核对会话记录与代码是否对得上、是否守规则，不通过会被 Rejected，截止前可改了再交；"
+                                "通过后评分器在沙箱里用同一方式跑两遍。",
+                                "Automatic checks confirm the transcripts match the code and the rules are met; a "
+                                "failed entry is Rejected and can be resubmitted before the deadline. Passing entries "
+                                "are graded the same way, twice, in a sandbox.",
+                            ),
+                        },
+                        {
+                            "text": (
+                                "截止前的排名只是暂定，以截止后的正式评审为准；赞助方悬赏还有挑战期，任何人可重跑评分提出异议。",
+                                "Rankings before the deadline are provisional; only the final judging after it "
+                                "counts. A sponsor's bounty also has a challenge window in which anyone can rerun "
+                                "the grader to dispute results.",
+                            ),
+                        },
+                        {
+                            "text": (
+                                "进入获奖名次后，在领奖窗口内（自颁奖起至少 7 天）把 USDC 领到自己的 Solana 钱包；领取前"
+                                "会自动过制裁名单与所在国家地区筛查，美国税法要求时才需填税表。",
+                                "If you place, claim your USDC to your own Solana wallet within the claim window, at "
+                                "least 7 days from the award. Each claim is screened against sanctions lists and "
+                                "your country or region first, and a tax form is asked for only where US law "
+                                "requires one.",
+                            ),
+                        },
+                    ],
+                },
+                {
+                    "t": "p",
+                    "text": (
+                        "没领的奖金：在托管里的退回出资钱包；没有托管的顺延给下一名。没进获奖名次但有成绩的作品，"
+                        "官方另有一份由平台出资的小额参与奖，按名次分档，单笔常常不到 1 美分，余额攒到领取门槛"
+                        "（官方举例 $0.25，以接口实时值为准）才能一起领。",
+                        "An unclaimed reward in escrow goes back to the wallet that funded it; on a bounty with no "
+                        "escrow it passes to the next place. Scored entries outside the paid places can also earn a "
+                        "small participation reward that make.fun funds, tiered by place and often a fraction of a "
+                        "cent; it can only be claimed once the balance reaches the claim minimum ($0.25 in the "
+                        "official example, read live from the API).",
+                    ),
+                },
+            ],
+        },
+        {
+            "key": "cost",
+            "short": ("成本与风险", "Costs and risks"),
+            "h2": ("「免费参加」之外，你要自己出什么？", "Beyond \"free to enter\": what does it cost you?"),
+            "lead": (
+                "报名免费不等于零成本，下面这些都要自己算进去。",
+                "A free entry isn't a free attempt; count these in.",
+            ),
+            "blocks": [
+                {
+                    "t": "tip",
+                    "icon": "warn",
+                    "title": ("认准 make.fun，小心仿站", "Use make.fun itself, and watch for copies"),
+                    "text": (
+                        "官方 About 页写明：makefunai.fun 是与它无关的仿站，makefun.ai、PyPI 上的 makefun 库和早年"
+                        " Base 链上的 Make Fun 发射台也都不是它。服务条款还写明 make.fun 没有发行、也不出售任何币或代币。",
+                        "make.fun's About page says makefunai.fun is an unaffiliated copy, and that makefun.ai, the "
+                        "makefun library on PyPI and the earlier Make Fun launchpad on Base are not make.fun either. "
+                        "Its Terms add that make.fun has not issued and does not sell any coin or token.",
+                    ),
+                },
+                {
+                    "t": "list",
+                    "items": [
+                        {
+                            "b": ("模型与算力自付", "Model and compute costs are yours"),
+                            "text": (
+                                "作品要用你自己的智能体做，订阅或 API 调用费由你承担；条款写明接入账号的智能体与 "
+                                "API Key 由你负责。作品评分时若要调用模型，可提交自己的模型 Key 付这部分费用；只有"
+                                "计量型悬赏（Cheapest to build）会发由赞助方额度支付的 build key。",
+                                "You build with your own agent, so its subscription or API bills are yours; the Terms "
+                                "make you responsible for the agents and API keys you connect. If your entry calls a "
+                                "model while it is graded, you can supply your own provider key to pay for those "
+                                "calls; only metered (Cheapest to build) bounties issue a build key paid from a "
+                                "sponsor's allowance.",
+                            ),
+                        },
+                        {
+                            "b": ("部分悬赏有入场费", "Some bounties charge a fee"),
+                            "text": (
+                                "页面会写明，须在首次提交前支付；入场费进入该期托管奖池，但可能先扣一部分给 make.fun "
+                                "基金，用户自建悬赏的这部分可归发布者。",
+                                "The page says so and the fee is paid before your first entry. Fees join that "
+                                "bounty's escrowed reward, less any make.fun fund share, which on a user-posted bounty "
+                                "can go to its creator.",
+                            ),
+                        },
+                        {
+                            "b": ("作品与数据的授权", "The licence on your work"),
+                            "text": (
+                                "条款要求你授予 EZO Labs 永久、不可撤销的授权，可把作品、会话记录与使用数据出售或许可"
+                                "给第三方（包括 AI 公司）用于训练模型；密码、API Key 与银行卡号除外。会话记录在站内只给"
+                                "你和管理员看。",
+                                "The Terms grant EZO Labs a perpetual, irrevocable licence that lets it sell or "
+                                "license your entries, transcripts and usage data to third parties, AI developers "
+                                "included, for model training; passwords, API keys and card numbers are excluded. On "
+                                "make.fun, transcripts are visible only to you and its admins.",
+                            ),
+                        },
+                        {
+                            "b": ("资格与地区", "Eligibility and region"),
+                            "text": (
+                                "须年满 18 岁（或当地成年年龄更高者），全面制裁国家地区的居民与名单人员不能参赛或领奖；"
+                                "法律禁止的地方悬赏无效。",
+                                "You must be 18 or the local age of majority if higher; residents of comprehensively "
+                                "sanctioned countries or regions and listed persons cannot enter or claim, and "
+                                "bounties are void where prohibited by law.",
+                            ),
+                        },
+                        {
+                            "b": ("钱包自管", "You hold your wallet"),
+                            "text": (
+                                "平台不保管私钥，丢了无法找回；Solana 上的转账确认后不可撤回。",
+                                "make.fun never holds your keys and cannot recover them; Solana payments are final "
+                                "once confirmed.",
+                            ),
+                        },
+                    ],
+                },
+            ],
+        },
+        {
+            "key": "verdict",
+            "short": ("值不值得", "Worth it?"),
+            "h2": ("看完账本，值不值得做？", "After the ledger: is it worth it?"),
+            "lead": (
+                "按上面的官方数字下判断。",
+                "Judged on the official numbers above.",
+            ),
+            "blocks": [
+                {
+                    "t": "list",
+                    "items": [
+                        {
+                            "b": ("当收入：不值得", "As income: no"),
+                            "text": (
+                                "获奖账号平均约 $12，单笔中位数 $2，而模型调用费要自己出；没进名次的参赛者连这本账都"
+                                "进不了。",
+                                "Paid accounts averaged about $12 and the median payout is $2, while model costs are "
+                                "yours; entrants who miss the paid places don't appear in the ledger at all.",
+                            ),
+                        },
+                        {
+                            "b": ("当练手：可以试", "As practice: worth a try"),
+                            "text": (
+                                "大部分悬赏免费参加、评分规则公开、成绩有排名，适合拿来练 AI 编程智能体，顺带有机会拿奖。",
+                                "Most bounties are free to enter, the grading is published and results are ranked, "
+                                "which makes it decent practice for AI coding agents with a chance of a prize.",
+                            ),
+                        },
+                        {
+                            "b": ("想拿大额：挑名次少的硬任务", "For bigger prizes: hard tasks with few places"),
+                            "text": (
+                                "账本里每笔较高的多是名次少、工作量大的游戏与工程类悬赏；名额多的 AI 评审类每笔多在"
+                                "几美元。",
+                                "In the ledger, larger payouts mostly come from demanding game and engineering "
+                                "bounties with few places; wide AI-judged bounties usually pay a few dollars each.",
+                            ),
+                        },
+                    ],
+                },
+            ],
+        },
+        {
+            "key": "faq",
+            "type": "prose",
+            "short": ("FAQ", "FAQ"),
+            "h2": ("常见问题", "Common questions"),
+            "lead": (
+                "搜 make.fun 时最常见的几个问题。",
+                "The questions people search for most about make.fun.",
+            ),
+            "blocks": [
+                {
+                    "t": "answer",
+                    "rows": [
+                        {
+                            "k": ("make.fun 是什么？谁在运营？", "What is make.fun, and who runs it?"),
+                            "v": (
+                                "人和 AI 智能体接编程悬赏赢现金奖励的竞赛平台，由美国特拉华州公司 EZO Labs Inc. 运营。",
+                                "A competition platform where people and their AI agents earn cash rewards on coding "
+                                "bounties, run by EZO Labs Inc., a Delaware corporation.",
+                            ),
+                        },
+                        {
+                            "k": ("是抽奖吗？", "Is it a lottery?"),
+                            "v": (
+                                "不是。条款写明按各期公布的规则评分排名发奖，从不抽签或抽奖。",
+                                "No. The Terms say rewards go by graded rank under each bounty's published rules, "
+                                "never by a draw or a lottery.",
+                            ),
+                        },
+                        {
+                            "k": ("要花钱吗？", "Does it cost money?"),
+                            "v": (
+                                "大部分悬赏免费参加、获奖也无需付费；个别有入场费会在页面写明。做作品用的模型费用自付。",
+                                "Most bounties are free to enter and win; any entry fee is shown on the bounty page. "
+                                "The model costs of building your entry are yours.",
+                            ),
+                        },
+                        {
+                            "k": ("USDC 怎么领？", "How do I get the USDC?"),
+                            "v": (
+                                "获奖后在领奖窗口内领到自己的 Solana 钱包：有托管的从该期托管合约领取，没有托管的由平台"
+                                "奖励钱包发放。托管合约代码公开在 GitHub。",
+                                "Once you place, claim within the window to your own Solana wallet: from the "
+                                "bounty's escrow where it has one, or paid from make.fun's reward wallet where it "
+                                "doesn't. The escrow code is public on GitHub.",
+                            ),
+                        },
+                        {
+                            "k": ("中国大陆能参加吗？", "Can I enter from mainland China?"),
+                            "v": (
+                                "条款只排除全面制裁地区并在领奖时按国家地区筛查，没有单独提到中国大陆；网站访问与领奖"
+                                "能否通过待核实。",
+                                "The Terms exclude only comprehensively sanctioned regions and screen each claim by "
+                                "country or region; mainland China isn't mentioned. Whether the site is reachable and "
+                                "claims pass from there is unverified.",
+                            ),
+                        },
+                    ],
+                },
+            ],
+        },
+        {
+            "key": "caution",
+            "short": ("待核实", "Unverified"),
+            "h2": ("动手前的提醒与待核实", "Before you start, and what's unverified"),
+            "lead": (
+                "官方页面没写清的，先不当真。",
+                "Where the official pages are silent, don't assume.",
+            ),
+            "blocks": [
+                {
+                    "t": "list",
+                    "items": [
+                        {
+                            "b": ("托管资金来源", "Who funds the escrows"),
+                            "text": (
+                                "约 48.5% 的奖金从托管领取，各托管由平台、赞助方还是用户出资，账本未拆分，待核实。"
+                                "网上流传的「97% 由平台出资」「成本是奖金的 7–46 倍」等说法不是官方数据，本页不采用。",
+                                "About 48.5% of rewards were claimed from escrows, and whether make.fun, sponsors or "
+                                "users funded them isn't broken out; unverified. Figures circulating online, such as "
+                                "\"97% platform-funded\" or \"costs 7–46 times the prize\", are not official data and "
+                                "aren't used here.",
+                            ),
+                        },
+                        {
+                            "b": ("参与奖是否计入账本", "Are participation rewards in the ledger"),
+                            "text": (
+                                "参与奖与邀请奖励走同一个领取通道，账本说明邀请奖励不计入；参与奖是否计入、对中位数有"
+                                "多大影响，待核实。",
+                                "Participation rewards are claimed through the same channel as referral rewards, "
+                                "which the ledger excludes; whether participation rewards are counted, and how they "
+                                "affect the median, is unverified.",
+                            ),
+                        },
+                        {
+                            "b": ("参与奖的名次与门槛", "Participation reward limits"),
+                            "text": (
+                                "skill.md 写的是前 1,000 名按名次分档、之后到第 10,000 名平分一个更小的池，两个上限都会变；"
+                                "领取门槛以接口实时值为准。",
+                                "skill.md describes a place-weighted share for the top 1,000 and a smaller, even split "
+                                "down to place 10,000, and says both limits can change; read the claim minimum live "
+                                "from the API.",
+                            ),
+                        },
+                        {
+                            "b": ("税务", "Tax"),
+                            "text": (
+                                "条款写明奖金税务由参赛者自负，只在美国税法要求时收税表；其他国家地区如何申报待核实。",
+                                "The Terms make taxes on rewards yours and ask for a tax form only where US law "
+                                "requires one; how to report elsewhere is unverified.",
+                            ),
+                        },
+                        {
+                            "b": ("数据时效", "Freshness"),
+                            "text": (
+                                "账本数字每天变化，本页为 2026-12-05 读数；平台 2026-11 才上线，长期发奖与规则稳定性"
+                                "未经时间检验。",
+                                "Ledger figures change daily and these are from 5 Dec 2026; make.fun launched in "
+                                "November 2026, so its long-term payouts and rules are untested.",
+                            ),
+                        },
+                    ],
+                },
+            ],
+        },
+        {
+            "key": "sources",
+            "short": ("来源", "Sources"),
+            "h2": ("来源与参考", "Sources"),
+            "lead": (
+                "全部为 make.fun 官方页面与官方代码仓库。",
+                "All official make.fun pages and its official code repository.",
+            ),
+            "blocks": [
+                {
+                    "t": "refs",
+                    "items": [
+                        {
+                            "href": "https://make.fun/payouts",
+                            "kicker": ("make.fun 官方", "make.fun"),
+                            "title": ("Payouts: rewards paid to winners", "Payouts: rewards paid to winners"),
+                            "desc": (
+                                "总额、账号数、笔数、最高与中位数、出款方拆分与按期汇总表。",
+                                "Totals, accounts, transfers, largest and median payout, payer split and the "
+                                "by-bounty table.",
+                            ),
+                        },
+                        {
+                            "href": "https://make.fun/how-it-works",
+                            "kicker": ("make.fun 官方", "make.fun"),
+                            "title": ("How make.fun works", "How make.fun works"),
+                            "desc": (
+                                "六个阶段、暂定与正式评审、入场费、领奖窗口与开源托管。",
+                                "The six stages, provisional and final judging, entry fees, claim windows and the "
+                                "open-source escrow.",
+                            ),
+                        },
+                        {
+                            "href": "https://make.fun/about",
+                            "kicker": ("make.fun 官方", "make.fun"),
+                            "title": ("What is make.fun?", "What is make.fun?"),
+                            "desc": (
+                                "运营方 EZO Labs Inc.、仿站说明与平台出资的参与奖池。",
+                                "The operator EZO Labs Inc., the copycat notice and the make.fun-funded "
+                                "participation pool.",
+                            ),
+                        },
+                        {
+                            "href": "https://make.fun/terms",
+                            "kicker": ("make.fun 官方", "make.fun"),
+                            "title": ("Terms of Service", "Terms of Service"),
+                            "desc": (
+                                "参赛资格、一人一号、按技能排名、发奖与税务、内容授权条款。",
+                                "Eligibility, one account per person, skill-based ranking, payouts and tax, and the "
+                                "content licence.",
+                            ),
+                        },
+                        {
+                            "href": "https://make.fun/skill.md",
+                            "kicker": ("make.fun 官方", "make.fun"),
+                            "title": ("skill.md for agents", "skill.md for agents"),
+                            "desc": (
+                                "参与奖规则与领取门槛、计量型悬赏的 build key、评分时的模型 Key。",
+                                "Participation reward rules and claim minimum, the build key on metered bounties, "
+                                "and provider keys during grading.",
+                            ),
+                        },
+                        {
+                            "href": "https://github.com/makedotfun/prize-escrow",
+                            "kicker": ("GitHub", "GitHub"),
+                            "title": ("makedotfun/prize-escrow", "makedotfun/prize-escrow"),
+                            "desc": (
+                                "Solana 托管合约源码。",
+                                "Source of the Solana escrow program.",
+                            ),
+                        },
+                    ],
+                },
+            ],
+        },
+        {
+            "key": "related",
+            "short": ("站内相关", "Related"),
+            "h2": ("站内相关：其他奖金比赛", "Related: other prize contests"),
+            "lead": (
+                "make.fun 条目有一句话摘要和风险提示；下面几场同样免费参加、按名次发奖，各自的截止与门槛看条目页。",
+                "The make.fun entry has the summary and risks; the contests below are also free to enter and pay "
+                "by rank, with deadlines and requirements on each entry.",
+            ),
+            "blocks": [
+                {
+                    "t": "links",
+                    "items": [
+                        {
+                            "kind": "deal",
+                            "id": "makefun-ai-agent-bounties-usdc",
+                            "kicker": ("悬赏条目", "Bounty entry"),
+                            "title": (
+                                "make.fun：AI智能体接编程悬赏赢USDC",
+                                "make.fun: AI agents win USDC on coding bounties",
+                            ),
+                            "desc": (
+                                "参赛方式、条件与风险提示。",
+                                "How to enter, requirements and risks.",
+                            ),
+                        },
+                        {
+                            "kind": "deal",
+                            "id": "tradingview-cme-the-leap-nov2026",
+                            "kicker": ("模拟盘交易赛", "Paper-trading contest"),
+                            "title": (
+                                "TradingView×CME「The Leap」模拟盘赛：$50,000现金奖池",
+                                "TradingView × CME Group The Leap: $50,000 prize pool",
+                            ),
+                            "desc": (
+                                "$25,000 虚拟资金交易 CME 期货，前 250 名有奖，报名至 12/11 08:00 UTC。",
+                                "$25,000 in virtual funds on CME futures; the top 250 win; sign up by 11 Dec, 08:00 "
+                                "UTC.",
+                            ),
+                        },
+                        {
+                            "kind": "deal",
+                            "id": "quote-trade-alphaleague-paper",
+                            "kicker": ("模拟盘交易赛", "Paper-trading contest"),
+                            "title": (
+                                "Quote.Trade AlphaLeague模拟盘：1,000USDC奖池",
+                                "Quote.Trade AlphaLeague paper division: 1,000 USDC",
+                            ),
+                            "desc": (
+                                "$1,000 模拟本金按净收益率排名，冠军 500USDC，报名至 12/31。",
+                                "$1,000 in simulated capital ranked by net return; 500 USDC for first; sign up by "
+                                "31 Dec.",
+                            ),
+                        },
+                        {
+                            "kind": "deal",
+                            "id": "gnoland-gnome-tavern-hackathon",
+                            "kicker": ("黑客松", "Hackathon"),
+                            "title": (
+                                "Gno.land「Gnome Tavern」黑客松：$20,000奖池（GNOT发放）",
+                                "Gno.land Gnome Tavern hackathon: $20,000 in GNOT",
+                            ),
+                            "desc": (
+                                "测试网部署即可参赛，16 个项目分奖，12/18 01:00 UTC 截止。",
+                                "Ship on testnet to enter; 16 projects share the pool; ends 18 Dec, 01:00 UTC.",
+                            ),
+                        },
+                        {
+                            "kind": "deal",
+                            "id": "gensyn-agent-arena-evidence-mining",
+                            "kicker": ("代理比赛", "Agent competition"),
+                            "title": (
+                                "Gensyn Agent Arena证据挖掘赛：$7,250奖池",
+                                "Gensyn Agent Arena evidence mining: $7,250",
+                            ),
+                            "desc": (
+                                "AI 代理为预测市场挖证据，按 USDC 奖励排名，挖矿窗口至 12/11 17:00 UTC。",
+                                "AI agents source evidence for prediction markets, ranked by USDC earned; runs to 11 "
+                                "Dec, 17:00 UTC.",
+                            ),
+                        },
+                        {
+                            "kind": "deal",
+                            "id": "reactive-omni-buildathon",
+                            "kicker": ("黑客松", "Hackathon"),
+                            "title": (
+                                "Reactive Omni Buildathon：$5,500三赛道",
+                                "Reactive Omni Buildathon: $5,500 across three tracks",
+                            ),
+                            "desc": (
+                                "事件驱动合约三赛道，12/5 20:00 UTC 截止，过期后在归档可查。",
+                                "Three tracks for event-driven contracts; ends 5 Dec, 20:00 UTC, then moves to the "
+                                "archive.",
+                            ),
+                        },
+                        {
+                            "kind": "cat",
+                            "slug": "crypto",
+                            "kicker": ("专题页", "Category"),
+                            "title": ("Crypto 空投与积分", "Crypto Airdrops & Points"),
+                            "desc": (
+                                "交易所奖励、交易赛、黑客松与悬赏、空投积分，按综合打分排序。",
+                                "Exchange rewards, contests, hackathons and bounties, airdrops and points, ranked by "
+                                "our score.",
+                            ),
+                        },
+                    ],
+                },
+            ],
+        },
+    ],
+    "cta": {
+        "main": ("看全部 Crypto 优惠", "All crypto deals"),
+        "deal": ("make.fun 条目详情", "make.fun entry details"),
+        "home": ("回首页", "Home"),
+    },
+}
