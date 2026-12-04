@@ -598,6 +598,51 @@
   "utility": 0
  },
  {
+  "id": "aws-activate-credits",
+  "dedup_key": "amazon-web|cloud|global|aws-activate-credits",
+  "title": "[全球]AWS Activate初创额度：自筹资金最高$5,000，经投资机构申请最高$200,000（B轮前）",
+  "brand": "Amazon Web Services",
+  "domain": "aws.amazon.com",
+  "category": "cloud",
+  "value": "$1,000 起，最高 $200,000（按阶段核定）",
+  "value_num": 1000,
+  "value_expected": 1000,
+  "cost": "真正免费",
+  "highlight": "自筹资金初创直接申请Activate Founders，先给$1,000、部分可加到$5,000；拿到加速器、天使或VC等Activate Provider的Org ID可申请Activate Portfolio，最高$200,000；之后另有邀请制AI初创额度",
+  "regions": "[全球] 线上申请；须B轮前、成立10年内，不适用AWS中国区域",
+  "start": "",
+  "end": "",
+  "content": "AWS Activate按融资阶段发推广额度：Activate Founders面向自筹资金初创，起步$1,000，部分可加到$5,000；Activate Portfolio须用Activate Provider（加速器、天使投资人、VC等）给的Org ID申请，最高$200,000；超出Portfolio后另有邀请制AWS Credits for AI Startups（$200,000+）。通用门槛：B轮前（含A轮）、成立10年内、有可访问的官网或公开资料，AWS账号须在Paid Tier计划。流程是建AWS Builder ID、填Activate资料、关联AWS账号后提交，官方给的答复时间为5–10个工作日。额度有到期日，可用于多数AWS服务及Bedrock上的第三方模型。",
+  "conditions": "B轮前、成立10年内并有官网或公开资料；AWS账号须升级Paid Tier（Free plan不能领）；Portfolio需Activate Provider的Org ID，每个Org ID只能用一次；同一时间只能有一份申请；再次申请须高于已获批金额、只补差额且不超终身上限，不是每年固定可领。",
+  "steps": [
+   "打开 aws.amazon.com/startups/credits，点 Apply now 用工作邮箱建 AWS Builder ID",
+   "自筹资金选 Activate Founders；有加速器或投资机构背书的，向其索取 Org ID 申请 Activate Portfolio",
+   "填写产品、融资阶段与公司资料，关联已升级 Paid Tier 的 AWS 账号后提交",
+   "等 5–10 个工作日的邮件结果，通过后在账单控制台查看额度与到期日"
+  ],
+  "url": "https://aws.amazon.com/startups/credits",
+  "source_url": "https://aws.amazon.com/startups/credits",
+  "source": "AWS 官方 Activate Credits 页（2026-12-05 实读：Founders 起步 $1,000、最高 $5,000；Portfolio 最高 $200,000 需 Org ID；AI 初创邀请制 $200,000+；B 轮前、成立 10 年内、AWS 账号须 Paid Tier；5–10 个工作日答复）+ AWS Startups FAQ（再次申请须更高金额且只发差额、终身上限、Org ID 只能用一次、同时只能一份申请、不适用 AWS 中国区域、额度有到期日、不可转让）+ AWS Free Tier FAQ（Free plan 不能领 Activate 额度）",
+  "risk": "申请制，AWS可能核发低于申请额的金额；额度有到期日，但官网未写具体有效期（待核实）；终身上限金额官网未公布（待核实）；Free plan账号不能领，须先升级Paid Tier，额度用完照常计费；不能用于Marketplace（Bedrock第三方模型除外）、Route 53域名注册或转入、预留实例与Savings Plans预付费、挖矿；额度不可转让或出售。",
+  "verified": true,
+  "last_verified": "2026-12-05",
+  "added": "2026-12-05",
+  "added_at": "2026-12-05T02:36:00+08:00",
+  "status": "active",
+  "kyc_level": "none",
+  "utility": 0,
+  "identity_requirement": "business",
+  "residency_requirement": "none",
+  "platform_requirement": [
+   "web"
+  ],
+  "phone_requirement": "none",
+  "funding_requirement": "none",
+  "geo_restriction": [
+   "GLOBAL"
+  ]
+ },
+ {
   "id": "iflytek-spark-x26-1b-free-tokens",
   "title": "[中国区]讯飞星火Spark-X2.6：实名新号领10亿Tokens（31天有效）",
   "brand": "iFlytek",
@@ -24868,6 +24913,50 @@
   ],
   "cn_usable": false,
   "dedup_key": "vodafone|esim|de|callya-classic-esim"
+ },
+ {
+  "id": "gcp-always-free-e2-micro",
+  "dedup_key": "google|cloud|global|gcp-always-free-e2-micro",
+  "title": "[全球]Google Cloud永久免费：1台e2-micro+30GB标准盘（限3个美国区域）",
+  "brand": "Google Cloud",
+  "domain": "cloud.google.com",
+  "category": "cloud",
+  "value": "e2-micro + 30GB 标准盘 + 1GB 出站/月（$0，长期）",
+  "value_num": 0,
+  "cost": "真正免费",
+  "highlight": "Free Tier无截止日期：每月1台非抢占式e2-micro（us-west1／us-central1／us-east1任选）、30GB标准永久磁盘、1GB北美出站流量，另含Cloud Run、BigQuery、Cloud Storage 5GB等20+项每月免费额度",
+  "regions": "[全球] 需Google Cloud账单账户；e2-micro仅限俄勒冈、爱荷华、南卡罗来纳3个美国区域",
+  "start": "",
+  "end": "",
+  "content": "Google Cloud Free Tier没有截止日期，按账单账户每月计：1台非抢占式e2-micro按时长免费（当月总小时数内，三个区域合并计算）、30GB-月标准永久磁盘、每月1GB从北美到各地的出站流量（不含中国、澳大利亚）。另含Cloud Storage 5GB-月（仅us-east1／us-west1／us-central1）、Cloud Run每月200万次请求、BigQuery每月1TiB查询与10GiB存储、Cloud Shell 5GB持久盘等；GPU、TPU不在免费范围。额度不结转，超出部分按标准价计费，官方可提前30天通知调整。",
+  "conditions": "需有效且状态良好的Cloud账单账户（新客经$300试用开户时须绑信用卡或其他付款方式，部分国家还要验证银行账户，会有$0–1临时授权）；签了议价合同的账户不适用；e2-micro只能开在us-west1、us-central1、us-east1；免费额度按账单账户计、每月重置不累计。",
+  "steps": [
+   "打开 console.cloud.google.com/freetrial，用 Google 账号注册并建账单账户（需绑卡验证）",
+   "在 Compute Engine 新建实例，机型选 e2-micro，区域选 us-west1、us-central1 或 us-east1",
+   "启动盘选标准永久磁盘，总容量控制在 30GB 以内",
+   "在结算报告的「Other savings」列确认免费额度抵扣，超出部分按标准价计费"
+  ],
+  "url": "https://docs.cloud.google.com/free/docs/free-cloud-features",
+  "source_url": "https://docs.cloud.google.com/free/docs/free-cloud-features",
+  "source": "Google Cloud 官方免费计划文档 Free Google Cloud features and trial offer（2026-12-05 实读，页面更新于 2026-12-04：Free Tier 无截止日期、e2-micro 限 us-west1/us-central1/us-east1、30 GB-月标准永久磁盘、每月 1GB 北美出站不含中国与澳大利亚、Cloud Storage 5GB-月仅美国 3 区、额度不结转、提前 30 天通知可调整、开户需付款方式验证）",
+  "risk": "免费额度严格按区域、机型与磁盘类型匹配，选错区域、机型或用SSD／平衡盘都会照常计费；每月出站只有1GB且不含中国、澳大利亚目的地，超出按量收费；外部IPv4地址是否另计费，免费计划页未写明（待核实）；$300试用结束不升级付费账户，账单账户关闭、资源停止，30天宽限期后删除。",
+  "verified": true,
+  "last_verified": "2026-12-05",
+  "added": "2026-12-05",
+  "added_at": "2026-12-05T02:35:00+08:00",
+  "status": "active",
+  "kyc_level": "none",
+  "utility": 1,
+  "identity_requirement": "email",
+  "residency_requirement": "none",
+  "platform_requirement": [
+   "web"
+  ],
+  "phone_requirement": "none",
+  "funding_requirement": "existing_card",
+  "geo_restriction": [
+   "GLOBAL"
+  ]
  },
  {
   "id": "tradingview-cme-the-leap-nov2026",

@@ -105,6 +105,7 @@ from i18n import (  # noqa: E402
     GUIDE_TOPCASHBACK_LYCA_US,
     GUIDE_WISE_WISETAG,
     GUIDE_WORKSPACE_TR_DOMAIN,
+    GUIDE_CLOUD_FREE_COMPARE,
     LEGAL_LINKS,
     LEGAL_PAGES,
     LEGAL_UPDATED,
@@ -4891,7 +4892,7 @@ CAT_GUIDE_SLUGS = {
     "esim": ("free-esim-trials", "topcashback-lyca-mobile-us", "topcashback-lebara-uk-esim"),
     "bank": ("change-wise-wisetag", "maya-referral-dito", "sendwave-uk-maya-first-transfer", "topcashback-lyca-mobile-us", "topcashback-lebara-uk-esim"),
     "ai": ("free-ai-api-credits", "opencode-free-models"),
-    "cloud": ("google-workspace-turkey-domain", "alwaysdata-free-plan"),
+    "cloud": ("google-workspace-turkey-domain", "alwaysdata-free-plan", "cloud-free-tier-comparison"),
 }
 GUIDES = {
     "free-esim-trials": GUIDE_FREE_ESIM,
@@ -4904,6 +4905,7 @@ GUIDES = {
     "maya-referral-dito": GUIDE_MAYA_REFERRAL_DITO,
     "sendwave-uk-maya-first-transfer": GUIDE_SENDWAVE_UK_MAYA,
     "alwaysdata-free-plan": GUIDE_ALWAYSDATA_FREE,
+    "cloud-free-tier-comparison": GUIDE_CLOUD_FREE_COMPARE,
 }
 
 

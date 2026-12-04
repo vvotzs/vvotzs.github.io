@@ -12579,5 +12579,41 @@
   "risk": "Whether foreign passports pass video ident and whether a German address is needed at order are both to be verified; the keep-alive rule comes from the Vodafone help page as reported by third parties (a line unused for more than 90 days can be terminated, after an SMS notice with 4 weeks to object), and what counts as use is not officially listed and is to be verified; mainland China roaming rates and usability are to be verified; a user in China reported on the Vodafone forum (August 2026) that a deactivated CallYa eSIM could not be reactivated without the German hotline or post; the EUR 10 credit is only for porting a number in and cannot be withdrawn.",
   "source": "Vodafone Germany CallYa Classic official order page and Freikarten page (read 5 December 2026: EUR 0.00 every 4 weeks, no base fee, free SIM/eSIM connection and shipping, 3 cents per MB, 9 cents a minute or text, EU roaming at the same rates, Wi-Fi Calling included, EUR 10 porting credit valid 12 months) + official travel-germany-esim page (eSIM order free, costs start with the first top-up) + Vodafone official identification notes (eID, video, POSTIDENT, post office, within 30 days of ordering) + Vodafone help page as reported by third parties (termination after more than 90 days without use, 4 weeks to object after an SMS notice) + Vodafone forum thread (August 2026, a user in China could not reactivate a deactivated eSIM)",
   "cn_usable": false
+ },
+ "gcp-always-free-e2-micro": {
+  "title": "[Global] Google Cloud always free: one e2-micro VM + 30GB standard disk (three US regions only)",
+  "value": "e2-micro + 30GB standard disk + 1GB egress a month ($0, ongoing)",
+  "highlight": "No end date: one e2-micro a month in us-west1, us-central1 or us-east1, 30GB of standard disk and 1GB of North America egress. Plus 20+ other free products.",
+  "regions": "[Global] Needs a Google Cloud billing account; the e2-micro runs only in the Oregon, Iowa and South Carolina US regions",
+  "content": "The Google Cloud Free Tier has no end date and is counted per billing account each month: one non-preemptible e2-micro free by time (up to the hours in the month, combined across the three regions), 30 GB-months of standard persistent disk and 1GB of egress from North America to all destinations except China and Australia. It also covers 5 GB-months of Cloud Storage (us-east1, us-west1 and us-central1 only), 2 million Cloud Run requests, 1 TiB of BigQuery queries and 10 GiB of storage, 5GB of Cloud Shell disk and more; GPUs and TPUs are excluded. Allowances do not roll over, usage above them is billed at standard rates, and Google can change the offer with 30 days' notice.",
+  "conditions": "An active billing account in good standing (new customers opening one through the $300 trial must add a credit card or other payment method, some countries also verify a bank account, with a $0-1 temporary hold); accounts on negotiated pricing contracts are excluded; the e2-micro must run in us-west1, us-central1 or us-east1; allowances are per billing account and reset monthly without accumulating.",
+  "steps": [
+   "Open console.cloud.google.com/freetrial, sign up with a Google account and create a billing account (card verification required)",
+   "Create a Compute Engine instance with machine type e2-micro in us-west1, us-central1 or us-east1",
+   "Choose a standard persistent disk as the boot disk and keep the total within 30GB",
+   "Check the Other savings column in billing reports to confirm the free usage; anything above it is billed at standard rates"
+  ],
+  "url": "https://docs.cloud.google.com/free/docs/free-cloud-features",
+  "source_url": "https://docs.cloud.google.com/free/docs/free-cloud-features",
+  "risk": "The free usage only applies to the exact regions, machine type and disk type, so a different region, machine type or an SSD or balanced disk is billed normally; egress is only 1GB a month and excludes China and Australia, with overage billed; whether an external IPv4 address is charged is not stated on the free program page (unverified); if the $300 trial ends without upgrading to a paid account, the billing account closes, resources stop and they are deleted after a 30-day grace period.",
+  "source": "Google Cloud official Free Google Cloud features and trial offer documentation (read 2026-12-05, page updated 2026-12-04: no end date, e2-micro in us-west1/us-central1/us-east1, 30 GB-months standard persistent disk, 1GB North America egress excluding China and Australia, 5 GB-months Cloud Storage in three US regions, no rollover, changes with 30 days' notice, payment method verification at sign-up)"
+ },
+ "aws-activate-credits": {
+  "title": "[Global] AWS Activate startup credits: up to $5,000 self-funded, up to $200,000 through an investor (pre-Series B)",
+  "value": "From $1,000, up to $200,000 (set by stage)",
+  "highlight": "Self-funded startups apply for Activate Founders, from $1,000 up to $5,000. With an Org ID from an accelerator, angel or VC, Portfolio goes up to $200,000.",
+  "regions": "[Global] Applied for online; pre-Series B and founded within 10 years, not for AWS China Regions",
+  "content": "AWS Activate gives promotional credits by funding stage: Activate Founders is for self-funded startups, starting at $1,000 with up to $5,000 for some; Activate Portfolio needs an Org ID from an Activate Provider (accelerator, angel investor, VC and so on) and goes up to $200,000; beyond Portfolio there are invite-only AWS Credits for AI Startups ($200,000+). Common requirements: pre-Series B (Series A included), founded within 10 years, a working website or public profile, and an AWS account on the Paid Tier plan. You create an AWS Builder ID, complete the Activate profile, link an AWS account and submit; AWS says to expect an answer within 5-10 business days. Credits have expiration dates and cover most AWS services plus third-party models on Bedrock.",
+  "conditions": "Pre-Series B, founded within 10 years, with a website or public profile; the AWS account must be on the Paid Tier (Free plan accounts are not eligible); Portfolio needs an Activate Provider Org ID, and each Org ID works once; one application at a time; a new application must be for more than the previous award, pays only the difference and stops at a lifetime maximum, so it is not a fixed yearly grant.",
+  "steps": [
+   "Open aws.amazon.com/startups/credits, press Apply now and create an AWS Builder ID with your work email",
+   "Self-funded: choose Activate Founders; backed by an accelerator or investor: ask them for an Org ID and apply for Activate Portfolio",
+   "Fill in your product, funding stage and company details, link an AWS account already on the Paid Tier and submit",
+   "Wait 5-10 business days for the email decision, then check the credit amount and expiry in the billing console"
+  ],
+  "url": "https://aws.amazon.com/startups/credits",
+  "source_url": "https://aws.amazon.com/startups/credits",
+  "risk": "Application-based, and AWS may award less than you applied for; credits expire but the official pages do not give the validity period (unverified); the lifetime maximum is not published (unverified); Free plan accounts are not eligible, so you must upgrade to the Paid Tier and usage beyond the credits is billed; credits do not cover Marketplace (except third-party models on Bedrock), Route 53 domain registration or transfer, upfront fees for Reserved Instances or Savings Plans, or crypto mining; credits cannot be transferred or sold.",
+  "source": "AWS official Activate Credits page (read 2026-12-05: Founders from $1,000 up to $5,000; Portfolio up to $200,000 with an Org ID; invite-only AI startup credits $200,000+; pre-Series B, founded within 10 years, AWS account on the Paid Tier; answer within 5-10 business days) + AWS Startups FAQ (reapplying needs a larger amount and pays the difference, lifetime maximum, single-use Org ID, one application at a time, not for AWS China Regions, credits expire, not transferable) + AWS Free Tier FAQ (Free plan accounts cannot receive Activate credits)"
  }
 }

@@ -6407,3 +6407,647 @@ GUIDE_ALWAYSDATA_FREE: dict = {
         "home": ("回首页", "Home"),
     },
 }
+
+
+# ---------------------------------------------------------------- 常青指南页：四大云免费额度对比（2026-12-05）
+# 文章式指南（layout=prose），沿用 Workspace 土区域名指南的结构（三行结论 → 分节正文 → 注意事项 → refs 来源），
+# 三张对照表（永久免费 / 新客试用 / 初创额度）复用 OpenCode 指南的 table 块。
+# 事实只取各家官方页面（2026-12-05 实读）：Google Cloud Free Program 文档、Google for Startups Cloud Program、
+# Oracle Cloud Free Tier 页与 FAQ、oracle.com/cloud/oracle-for-startups、Oracle Startup Growth Engine 英国条款、
+# Azure 账号购买页与 FAQ、Azure for Students 页（含 Azure for Startups 卡片）、Microsoft for Startups 首页与 FAQ、
+# AWS Free Tier FAQ、AWS Activate Credits 页与 AWS Startups FAQ。官方没写的一律标「待核实」，不写任何绕过风控的做法。
+# oracle.com/startup/ 在 2026-12-05 301 跳到 /cloud/（OCI 首页），原 Oracle for Startups 独立页已不存在。
+GUIDE_CLOUD_FREE_COMPARE: dict = {
+    "slug": "cloud-free-tier-comparison",
+    "topic": ("云服务器", "Cloud servers"),
+    "layout": "prose",
+    "cat": "cloud",
+    "icon": "cloud",
+    "published": "2026-12-05",
+    "verified": "2026-12-05",
+    "h1": (
+        "AWS、Oracle、Azure、Google Cloud 免费额度对比：永久免费、新客试用与初创额度",
+        "AWS, Oracle, Azure and Google Cloud Free Tiers Compared: Always Free, Trials and Startup Credits",
+    ),
+    "seo_title": (
+        "AWS/Azure/GCP/Oracle免费额度对比 · 羊毛情报局",
+        "AWS vs Azure vs Google Cloud vs Oracle: Free Tiers Compared",
+    ),
+    "desc": (
+        "AWS、Oracle Cloud、Azure、Google Cloud 四家的免费额度分三类：永久免费、新客试用额度与初创额度。这页按各家官方页面"
+        "列出能白用多少、限哪些区域、开户要不要绑卡，以及 AWS Activate、Google、Microsoft、Oracle 初创计划的现状与门槛。",
+        "Always-free allowances, new-customer trial credits and startup programs at AWS, Oracle, Azure and Google Cloud, "
+        "with limits, card checks and who qualifies.",
+    ),
+    "kicker": ("云厂商对比 · 免费额度", "CLOUD COMPARISON · FREE TIERS"),
+    "crumb": ("四大云免费额度对比", "Cloud free tiers compared"),
+    "lead": (
+        "四家大云的「免费」其实是三种东西：不过期的永久免费额度、新账号才有的试用额度、要以公司身份申请的初创额度。"
+        "三者门槛和期限差别很大，混在一起看容易误会。这一页按这三类分开对照，每条都链到站内详情页和官方来源。",
+        "\"Free\" at the big four clouds means three different things: always-free allowances that don't expire, trial "
+        "credits for new accounts, and startup credits you apply for as a company. Their rules and time limits differ a "
+        "lot, so this page compares them in three separate blocks, each linked to our detail pages and the official source.",
+    ),
+    "read_note": (
+        "额度与规则只取四家官方页面（2026-12-05 实读）；官方没写清的标「待核实」。额度与条款随时会调整，开通前以各家页面与控制台为准。",
+        "Allowances and rules come only from the four providers' official pages (read 5 Dec 2026); anything they don't "
+        "state is marked unverified. Offers change, so check the provider's page and console before you sign up.",
+    ),
+    "meta_note": (
+        "四家官方页面 2026-12-05 实读",
+        "Four providers' official pages, read 5 Dec 2026",
+    ),
+    "jump_aria": ("本页目录", "On this page"),
+    "about": ("云服务免费额度", "Cloud free tiers"),
+    "card": {
+        "icon": "cloud",
+        "kicker": ("云厂商对比", "CLOUD COMPARISON"),
+        "title": (
+            "AWS、Oracle、Azure、Google Cloud 免费额度对比",
+            "AWS, Oracle, Azure and Google Cloud free tiers compared",
+        ),
+        "desc": (
+            "永久免费、新客试用、初创额度三类分开对照 →",
+            "Always free, trial credits and startup programs side by side →",
+        ),
+    },
+    "sections": [
+        {
+            "key": "answer",
+            "short": ("先说结论", "Answer"),
+            "h2": ("先说结论：先分清是哪一种免费", "The short answer: know which kind of free"),
+            "lead": (
+                "三行看完再往下翻表。",
+                "Three lines, then the tables.",
+            ),
+            "blocks": [
+                {
+                    "t": "answer",
+                    "rows": [
+                        {
+                            "k": ("永久免费", "Always free"),
+                            "v": (
+                                "按官方列出的数字，Oracle Always Free 的存储与出站流量最多；Google Cloud 是 1 台 e2-micro，"
+                                "只能开在 3 个美国区域；Azure 与 AWS 的永久免费以按月限额的托管服务为主，且都要转成付费账户才能长期保留。",
+                                "On the published numbers, Oracle Always Free gives the most storage and egress; Google Cloud "
+                                "gives one e2-micro in three US regions; Azure and AWS mostly offer monthly allowances on "
+                                "managed services, and both need a paid account to keep them long term.",
+                            ),
+                        },
+                        {
+                            "k": ("新客试用", "Trial credits"),
+                            "v": (
+                                "Google Cloud $300/90 天、Oracle $300/30 天、Azure $200/30 天、AWS 最高 $200/6 个月；"
+                                "在校大学生另有 Azure for Students $100（免信用卡）。",
+                                "Google Cloud $300 for 90 days, Oracle $300 for 30 days, Azure $200 for 30 days, AWS up "
+                                "to $200 over 6 months; full-time university students also get Azure for Students $100 "
+                                "with no card.",
+                            ),
+                        },
+                        {
+                            "k": ("初创额度", "Startup credits"),
+                            "v": (
+                                "AWS Activate、Google for Startups Cloud Program、Microsoft for Startups 都在官网开放申请；"
+                                "原 Oracle for Startups 页面已跳转，Oracle 新的 Startup Growth Engine 只在 Oracle 指定的国家受理。",
+                                "AWS Activate, the Google for Startups Cloud Program and Microsoft for Startups all take "
+                                "applications on their sites; the old Oracle for Startups page now redirects, and Oracle's "
+                                "new Startup Growth Engine only covers countries Oracle designates.",
+                            ),
+                        },
+                    ],
+                },
+            ],
+        },
+        {
+            "key": "always-free",
+            "short": ("永久免费", "Always free"),
+            "h2": ("永久免费：不过期，但都有条件", "Always free: no expiry, but with conditions"),
+            "lead": (
+                "点平台名进站内详情页；限额按月重置，不结转。",
+                "A linked name opens our detail page; allowances reset monthly and don't roll over.",
+            ),
+            "blocks": [
+                {
+                    "t": "table",
+                    "key": "always-free",
+                    "caption": (
+                        "「开户要求」列只写官方页面写明的内容。",
+                        "The sign-up column lists only what the official pages state.",
+                    ),
+                    "head": [
+                        ("平台", "Provider"),
+                        ("永久免费内容", "Always-free allowance"),
+                        ("限制", "Limits"),
+                        ("开户要求", "Sign-up requirements"),
+                        ("来源", "Source"),
+                    ],
+                    "rows": [
+                        {
+                            "id": "oracle-always-free",
+                            "name": ("Oracle Cloud Always Free", "Oracle Cloud Always Free"),
+                            "value": (
+                                "AMD 与 Arm 计算实例、200GB 块存储、10GB 对象存储、2 个 20GB 自治数据库、每月 10TB 出站",
+                                "AMD and Arm compute, 200GB block storage, 10GB object storage, two 20GB Autonomous "
+                                "Databases, 10TB egress a month",
+                            ),
+                            "gate": (
+                                "受容量限制，可能开不出实例；闲置 30 天以上的账号可能被停用",
+                                "Subject to capacity limits; accounts idle for 30+ days may be suspended",
+                            ),
+                            "region": (
+                                "信用卡或可当信用卡用的借记卡验证，不收 PIN 借记卡、虚拟卡与预付卡；每人限一个免费账号",
+                                "Credit card or credit-like debit card check; no PIN debit, virtual or prepaid cards; "
+                                "one free account per person",
+                            ),
+                            "src": [
+                                {"href": "https://www.oracle.com/cloud/free/", "label": ("Free Tier 页", "Free Tier page")},
+                                {"href": "https://www.oracle.com/cloud/", "label": ("OCI 首页", "OCI home")},
+                            ],
+                        },
+                        {
+                            "id": "gcp-always-free-e2-micro",
+                            "name": ("Google Cloud Free Tier", "Google Cloud Free Tier"),
+                            "value": (
+                                "1 台 e2-micro、30GB 标准永久磁盘、每月 1GB 北美出站，另有 20+ 项每月免费额度",
+                                "One e2-micro, 30GB standard persistent disk, 1GB North America egress a month, plus "
+                                "monthly free amounts on 20+ products",
+                            ),
+                            "gate": (
+                                "e2-micro 只能开在 us-west1、us-central1、us-east1；出站不含中国、澳大利亚目的地",
+                                "e2-micro only in us-west1, us-central1 and us-east1; egress excludes China and Australia",
+                            ),
+                            "region": (
+                                "需有效账单账户，开户绑信用卡或其他付款方式，有 $0–1 临时授权",
+                                "Active billing account; sign-up needs a card or other payment method, with a $0-1 "
+                                "temporary hold",
+                            ),
+                            "src": [
+                                {"href": "https://docs.cloud.google.com/free/docs/free-cloud-features", "label": ("免费计划文档", "Free Program docs")},
+                            ],
+                        },
+                        {
+                            "id": "azure-free-account-200",
+                            "name": ("Azure 永久免费服务", "Azure always-free services"),
+                            "value": (
+                                "65+ 项服务按月免费（如 Functions 每月 100 万次请求、Cosmos DB 1,000 RU/s 与 25GB）；"
+                                "新客另有 12 个月免费额度",
+                                "65+ services free monthly (such as 1 million Functions requests, Cosmos DB 1,000 RU/s "
+                                "with 25GB); new customers also get 12 months of free amounts",
+                            ),
+                            "gate": (
+                                "免费账号 30 天内或额度用完须转按量付费，才能继续享受免费服务",
+                                "A free account must move to pay-as-you-go within 30 days or when the credit runs out "
+                                "to keep the free services",
+                            ),
+                            "region": (
+                                "手机号、非预付信用卡或借记卡、Microsoft 或 GitHub 账号，可能有 $1 临时授权",
+                                "Phone number, non-prepaid credit or debit card, Microsoft or GitHub account; a $1 "
+                                "temporary hold is possible",
+                            ),
+                            "src": [
+                                {"href": "https://azure.microsoft.com/en-us/pricing/purchase-options/azure-account", "label": ("Azure 账号页", "Azure account page")},
+                            ],
+                        },
+                        {
+                            "id": "aws-free-tier-200-credits",
+                            "name": ("AWS Always Free", "AWS Always Free"),
+                            "value": (
+                                "30+ 项服务按月限额免费，Free plan 与 Paid plan 都有",
+                                "30+ services free within monthly limits on both the Free and Paid plans",
+                            ),
+                            "gate": (
+                                "Free plan 账号 6 个月或额度用完即关闭，要长期用须升级 Paid plan",
+                                "A Free plan account closes after 6 months or when credits run out; keeping it means "
+                                "upgrading to the Paid plan",
+                            ),
+                            "region": (
+                                "多数新客注册不需付款方式，个别会被要求补充付款方式验证身份",
+                                "Most new customers sign up without a payment method; some are asked for one to "
+                                "verify identity",
+                            ),
+                            "src": [
+                                {"href": "https://aws.amazon.com/free/free-tier-faqs/", "label": ("Free Tier FAQ", "Free Tier FAQ")},
+                            ],
+                        },
+                    ],
+                },
+            ],
+        },
+        {
+            "key": "trials",
+            "short": ("新客试用", "Trials"),
+            "h2": ("新客试用：额度大小与期限", "Trial credits: how much and for how long"),
+            "lead": (
+                "试用额度到期作废，不用完也不退。",
+                "Trial credits expire whether or not you use them.",
+            ),
+            "blocks": [
+                {
+                    "t": "table",
+                    "key": "trials",
+                    "caption": (
+                        "按有效期从长到短排；学生版单列一行。",
+                        "Ordered from longest validity to shortest; the student offer is listed last.",
+                    ),
+                    "head": [
+                        ("平台", "Provider"),
+                        ("试用额度", "Trial credit"),
+                        ("限制", "Limits"),
+                        ("开户要求", "Sign-up requirements"),
+                        ("来源", "Source"),
+                    ],
+                    "rows": [
+                        {
+                            "id": "aws-free-tier-200-credits",
+                            "name": ("AWS Free Tier", "AWS Free Tier"),
+                            "value": (
+                                "最高 $200（注册得 $100，试用基础服务再得最多 $100），6 个月",
+                                "Up to $200 ($100 at sign-up, up to $100 more for trying core services), 6 months",
+                            ),
+                            "gate": (
+                                "6 个月或额度用完账号自动关闭；不升级 Paid plan 不会扣费；Free plan 不能领 Activate 等其他推广额度",
+                                "The account closes after 6 months or when credits run out; no charge unless you upgrade; "
+                                "Free plan accounts can't receive other promotional credits such as Activate",
+                            ),
+                            "region": (
+                                "多数新客不需付款方式",
+                                "Most new customers need no payment method",
+                            ),
+                            "src": [
+                                {"href": "https://aws.amazon.com/free/free-tier-faqs/", "label": ("Free Tier FAQ", "Free Tier FAQ")},
+                            ],
+                        },
+                        {
+                            "id": "gcp-300-credit",
+                            "name": ("Google Cloud 免费试用", "Google Cloud Free Trial"),
+                            "value": ("$300，90 天", "$300 for 90 days"),
+                            "gate": (
+                                "从未付费使用过 Google Cloud、Maps、Firebase；2026-11-16 起开户的 $300 不能用于 Gemini 平台（原 Vertex AI）",
+                                "Never a paying Google Cloud, Maps or Firebase user; $300 from sign-ups on or after "
+                                "16 Nov 2026 can't pay for the Gemini platform (formerly Vertex AI)",
+                            ),
+                            "region": (
+                                "绑信用卡或其他付款方式，部分国家需验证银行账户",
+                                "Credit card or other payment method; some countries also verify a bank account",
+                            ),
+                            "src": [
+                                {"href": "https://docs.cloud.google.com/free/docs/free-cloud-features", "label": ("免费计划文档", "Free Program docs")},
+                            ],
+                        },
+                        {
+                            "id": "oracle-cloud-300-trial-30d",
+                            "name": ("Oracle Cloud 免费试用", "Oracle Cloud Free Trial"),
+                            "value": ("US$300，30 天", "US$300 for 30 days"),
+                            "gate": (
+                                "$300 只在部分国家发放；30 天后不升级，账号保留 Always Free",
+                                "The $300 is offered in select countries; after 30 days the account keeps Always Free if "
+                                "you do nothing",
+                            ),
+                            "region": (
+                                "同上：信用卡或可当信用卡用的借记卡，每人一个免费账号",
+                                "As above: credit card or credit-like debit card, one free account per person",
+                            ),
+                            "src": [
+                                {"href": "https://www.oracle.com/cloud/free/", "label": ("Free Tier 页", "Free Tier page")},
+                            ],
+                        },
+                        {
+                            "id": "azure-free-account-200",
+                            "name": ("Azure 免费账号", "Azure free account"),
+                            "value": ("$200，30 天", "$200 for 30 days"),
+                            "gate": (
+                                "不能用于 Marketplace；30 天内或额度用完须转按量付费，否则账号停用；每位新客限一个",
+                                "Not for Marketplace; move to pay-as-you-go within 30 days or when it runs out, or the "
+                                "account is disabled; one per new customer",
+                            ),
+                            "region": (
+                                "手机号、非预付卡、Microsoft 或 GitHub 账号",
+                                "Phone number, non-prepaid card, Microsoft or GitHub account",
+                            ),
+                            "src": [
+                                {"href": "https://azure.microsoft.com/en-us/pricing/purchase-options/azure-account", "label": ("Azure 账号页", "Azure account page")},
+                            ],
+                        },
+                        {
+                            "id": "azure-for-students-100",
+                            "name": ("Azure for Students", "Azure for Students"),
+                            "value": ("$100，12 个月内用", "$100 to use within 12 months"),
+                            "gate": (
+                                "仅全日制大学生，每人一个；在读期间每年可续；额度用完不转付费则停用",
+                                "Full-time university students only, one per person; renewable yearly while a student; "
+                                "disabled when the credit is used unless you move to pay-as-you-go",
+                            ),
+                            "region": (
+                                "学校邮箱注册，免信用卡",
+                                "School email, no credit card",
+                            ),
+                            "src": [
+                                {"href": "https://azure.microsoft.com/en-us/free/students", "label": ("学生版页", "Students page")},
+                            ],
+                        },
+                    ],
+                },
+            ],
+        },
+        {
+            "key": "startups",
+            "short": ("初创额度", "Startups"),
+            "h2": ("初创额度：要以公司身份申请", "Startup credits: you apply as a company"),
+            "lead": (
+                "四家都要审核，金额以批复为准；个人项目一般不符合。",
+                "All four review applications and set the amount; personal projects usually don't qualify.",
+            ),
+            "blocks": [
+                {
+                    "t": "table",
+                    "key": "startups",
+                    "caption": (
+                        "「现状」列是 2026-12-05 官网能看到的情况。",
+                        "The status column reflects what the official sites showed on 5 Dec 2026.",
+                    ),
+                    "head": [
+                        ("计划", "Program"),
+                        ("额度", "Credits"),
+                        ("门槛", "Eligibility"),
+                        ("现状", "Status"),
+                        ("来源", "Source"),
+                    ],
+                    "rows": [
+                        {
+                            "id": "aws-activate-credits",
+                            "name": ("AWS Activate", "AWS Activate"),
+                            "value": (
+                                "Founders 起步 $1,000、最高 $5,000；Portfolio 最高 $200,000；之后另有邀请制 AI 初创额度",
+                                "Founders from $1,000 up to $5,000; Portfolio up to $200,000; invite-only AI startup "
+                                "credits after that",
+                            ),
+                            "gate": (
+                                "B 轮前、成立 10 年内；Portfolio 需 Activate Provider 的 Org ID；AWS 账号须在 Paid Tier；再申请只补差额",
+                                "Pre-Series B, founded within 10 years; Portfolio needs an Activate Provider Org ID; AWS "
+                                "account on the Paid Tier; reapplying pays only the difference",
+                            ),
+                            "region": ("开放申请，官方称 5–10 个工作日答复", "Open; AWS says 5-10 business days"),
+                            "src": [
+                                {"href": "https://aws.amazon.com/startups/credits", "label": ("Activate 页", "Activate page")},
+                                {"href": "https://startups.aws.com/faq", "label": ("FAQ", "FAQ")},
+                            ],
+                        },
+                        {
+                            "name": ("Google for Startups Cloud Program", "Google for Startups Cloud Program"),
+                            "value": (
+                                "Start 档 $2,000；融资档（Scale、Scale AI）$200,000–$350,000，分两年发",
+                                "Start tier $2,000; funded tiers (Scale, Scale AI) $200,000-$350,000 over two years",
+                            ),
+                            "gate": (
+                                "Start：成立 2 年内、有可用 MVP；融资档：可核实的 Pre-Seed 至 A 轮融资；需与官网同域名的企业邮箱和账单账户 ID",
+                                "Start: founded within 2 years with a working MVP; funded tiers: verifiable Pre-Seed to "
+                                "Series A funding; business email on the website's domain and a billing account ID",
+                            ),
+                            "region": ("开放申请，官方称多数 5–7 天答复", "Open; most answers in 5-7 days"),
+                            "src": [
+                                {"href": "https://cloud.google.com/startup", "label": ("计划页", "Program page")},
+                            ],
+                        },
+                        {
+                            "name": ("Microsoft for Startups", "Microsoft for Startups"),
+                            "value": (
+                                "企业验证后最多 $5,000，随 Azure 持续用量逐步解锁，累计最高 $150,000；另有 Azure for Startups 新客免申请先得 $1,000",
+                                "Up to $5,000 after business verification, more unlocked with sustained Azure use, up to "
+                                "$150,000 in total; Azure for Startups also gives new customers $1,000 with no application",
+                            ),
+                            "gate": (
+                                "面向开发软件产品的早期初创，已在用其他云也可申请；Azure for Startups 额度 90 天有效（验证后 180 天），需信用卡验证身份",
+                                "Early-stage startups building software, even if already on another cloud; Azure for "
+                                "Startups credits last 90 days (180 after verification) and need a card for identity checks",
+                            ),
+                            "region": ("开放申请", "Open"),
+                            "src": [
+                                {"href": "https://www.microsoft.com/en-us/startups", "label": ("计划页", "Program page")},
+                                {"href": "https://azure.microsoft.com/en-us/free/students", "label": ("Azure for Startups 卡片", "Azure for Startups card")},
+                            ],
+                        },
+                        {
+                            "name": ("Oracle Startup Growth Engine", "Oracle Startup Growth Engine"),
+                            "value": (
+                                "入选公司获 USD 5,000–60,000 OCI 额度，12 个月有效",
+                                "USD 5,000-60,000 in OCI credits for selected companies, valid 12 months",
+                            ),
+                            "gate": (
+                                "仅限 Oracle 指定的国家/地区；须为合法注册的科技公司，并接受尽职调查",
+                                "Only in countries Oracle designates; legally registered tech companies subject to due "
+                                "diligence",
+                            ),
+                            "region": (
+                                "原 Oracle for Startups 页面已跳转到 OCI 首页；开放国家清单待核实",
+                                "The old Oracle for Startups page redirects to the OCI home page; country list unverified",
+                            ),
+                            "src": [
+                                {"href": "https://www.oracle.com/uk/artificial-intelligence/startup-growth-engine/terms/", "label": ("英国条款", "UK terms")},
+                                {"href": "https://www.oracle.com/cloud/oracle-for-startups", "label": ("初创页", "Startups page")},
+                            ],
+                        },
+                    ],
+                },
+            ],
+        },
+        {
+            "key": "caution",
+            "short": ("注意事项", "Watch-outs"),
+            "h2": ("动手前的几条提醒", "Before you sign up"),
+            "lead": (
+                "都取自官方页面。",
+                "All taken from the official pages.",
+            ),
+            "blocks": [
+                {
+                    "t": "list",
+                    "items": [
+                        {
+                            "b": ("绑卡是验证，不是扣款", "A card check isn't a charge"),
+                            "text": (
+                                "Google 会有 $0–1 临时授权，Azure 可能有 $1 临时授权，Oracle 会不定期做临时授权（通常 3–5 天释放）；"
+                                "Oracle 不收虚拟卡、预付卡和需 PIN 的借记卡。AWS 多数新客不需要付款方式。",
+                                "Google places a $0-1 temporary hold, Azure may place a $1 hold and Oracle runs periodic "
+                                "authorisation holds (usually gone in 3-5 days); Oracle doesn't take virtual, prepaid or "
+                                "PIN debit cards. Most new AWS customers need no payment method.",
+                            ),
+                        },
+                        {
+                            "b": ("永久免费也要账号一直有效", "Always free still needs a live account"),
+                            "text": (
+                                "Google Cloud 的免费额度要账单账户有效，试用结束不升级付费账户，资源会停止并在 30 天宽限期后删除；"
+                                "Azure 免费账号与 AWS Free plan 到期都要转成付费账户才能继续用。",
+                                "Google Cloud's free usage needs an active billing account; if the trial ends without an "
+                                "upgrade, resources stop and are deleted after a 30-day grace period. Azure free accounts "
+                                "and AWS Free plan accounts both need a paid account to continue.",
+                            ),
+                        },
+                        {
+                            "b": ("一人一号", "One per person"),
+                            "text": (
+                                "Oracle 每人只许一个免费账号，Azure 每位新客限一个免费账号，Google 的 $300 每位客户限一次。",
+                                "Oracle allows one free account per person, Azure one free account per new customer, and "
+                                "Google one $300 credit per customer.",
+                            ),
+                        },
+                        {
+                            "b": ("超出就按标准价计费", "Overage is billed at list price"),
+                            "text": (
+                                "转成付费账户后，超出免费限额的部分照常扣费；选错区域或机型也不算免费。",
+                                "Once on a paid account, anything beyond the free limits is billed normally, and the wrong "
+                                "region or machine type isn't free.",
+                            ),
+                        },
+                        {
+                            "b": ("初创额度不是每年白领", "Startup credits aren't a yearly grant"),
+                            "text": (
+                                "AWS Activate 再次申请须高于已获批金额、只补差额且有终身上限；Google 说明资格每年调整，往年入选不保证再入选；"
+                                "Oracle Growth Engine 额度 12 个月到期。",
+                                "AWS Activate only pays the difference on a larger new application, up to a lifetime "
+                                "maximum; Google says eligibility changes yearly and past enrolment doesn't guarantee "
+                                "another; Oracle Growth Engine credits expire after 12 months.",
+                            ),
+                        },
+                    ],
+                },
+            ],
+        },
+        {
+            "key": "sources",
+            "short": ("来源", "Sources"),
+            "h2": ("来源与参考", "Sources"),
+            "lead": (
+                "全部为官方页面，2026-12-05 实读。",
+                "All official pages, read 5 Dec 2026.",
+            ),
+            "blocks": [
+                {
+                    "t": "refs",
+                    "items": [
+                        {
+                            "href": "https://docs.cloud.google.com/free/docs/free-cloud-features",
+                            "kicker": ("Google Cloud 官方文档", "Google Cloud docs"),
+                            "title": ("Free Google Cloud features and trial offer", "Free Google Cloud features and trial offer"),
+                            "desc": (
+                                "$300/90 天试用、Free Tier 各产品月限额与 e2-micro 区域。",
+                                "The $300 90-day trial, Free Tier monthly limits and e2-micro regions.",
+                            ),
+                        },
+                        {
+                            "href": "https://cloud.google.com/startup",
+                            "kicker": ("Google Cloud 官方", "Google Cloud"),
+                            "title": ("Google for Startups Cloud Program", "Google for Startups Cloud Program"),
+                            "desc": (
+                                "Start 与融资档额度、申请所需材料与常见问题。",
+                                "Start and funded tiers, what to prepare and the FAQ.",
+                            ),
+                        },
+                        {
+                            "href": "https://www.oracle.com/cloud/free/",
+                            "kicker": ("Oracle 官方", "Oracle"),
+                            "title": ("Oracle Cloud Free Tier", "Oracle Cloud Free Tier"),
+                            "desc": (
+                                "$300/30 天试用、Always Free 服务清单、卡种与一人一号规则。",
+                                "The $300 30-day trial, Always Free services, card types and one account per person.",
+                            ),
+                        },
+                        {
+                            "href": "https://www.oracle.com/uk/artificial-intelligence/startup-growth-engine/terms/",
+                            "kicker": ("Oracle 官方条款", "Oracle terms"),
+                            "title": ("Oracle Startup Growth Engine terms and conditions", "Oracle Startup Growth Engine terms and conditions"),
+                            "desc": (
+                                "USD 5,000–60,000 额度、12 个月有效与资格限制。",
+                                "USD 5,000-60,000 credits, 12-month validity and eligibility limits.",
+                            ),
+                        },
+                        {
+                            "href": "https://azure.microsoft.com/en-us/pricing/purchase-options/azure-account",
+                            "kicker": ("Microsoft Azure 官方", "Microsoft Azure"),
+                            "title": ("Create your Azure free account or pay as you go", "Create your Azure free account or pay as you go"),
+                            "desc": (
+                                "$200/30 天、65+ 项永久免费服务、注册所需材料与 $1 临时授权。",
+                                "$200 for 30 days, 65+ always-free services, sign-up requirements and the $1 hold.",
+                            ),
+                        },
+                        {
+                            "href": "https://azure.microsoft.com/en-us/free/students",
+                            "kicker": ("Microsoft Azure 官方", "Microsoft Azure"),
+                            "title": ("Azure for Students", "Azure for Students"),
+                            "desc": (
+                                "学生版 $100 与 Azure for Startups $1,000–5,000 两张卡片。",
+                                "The student $100 offer and the Azure for Startups $1,000-5,000 card.",
+                            ),
+                        },
+                        {
+                            "href": "https://www.microsoft.com/en-us/startups",
+                            "kicker": ("Microsoft 官方", "Microsoft"),
+                            "title": ("Microsoft for Startups", "Microsoft for Startups"),
+                            "desc": (
+                                "最高 $150,000 Startup credits 与逐步解锁方式。",
+                                "Up to $150,000 in Startup credits and how they unlock.",
+                            ),
+                        },
+                        {
+                            "href": "https://aws.amazon.com/free/free-tier-faqs/",
+                            "kicker": ("AWS 官方", "AWS"),
+                            "title": ("AWS Free Tier FAQs", "AWS Free Tier FAQs"),
+                            "desc": (
+                                "$200 额度、6 个月期限、30+ 项 Always Free 与付款方式要求。",
+                                "The $200 credits, 6-month term, 30+ Always Free services and payment method rules.",
+                            ),
+                        },
+                        {
+                            "href": "https://aws.amazon.com/startups/credits",
+                            "kicker": ("AWS 官方", "AWS"),
+                            "title": ("AWS Activate Credits", "AWS Activate Credits"),
+                            "desc": (
+                                "Founders、Portfolio 与 AI 初创三档额度和申请门槛。",
+                                "Founders, Portfolio and AI startup tiers and who can apply.",
+                            ),
+                        },
+                        {
+                            "href": "https://startups.aws.com/faq",
+                            "kicker": ("AWS 官方", "AWS"),
+                            "title": ("AWS Startups FAQ", "AWS Startups FAQ"),
+                            "desc": (
+                                "再次申请、Org ID、额度到期与不可转让等规则。",
+                                "Reapplying, Org IDs, credit expiry and transfer rules.",
+                            ),
+                        },
+                    ],
+                },
+            ],
+        },
+        {
+            "key": "related",
+            "short": ("站内相关", "Related"),
+            "h2": ("站内相关：云与域名", "Related: cloud and domains"),
+            "lead": (
+                "更多免费云资源和 VPS 折扣在专题页。",
+                "More free cloud resources and VPS deals are on the category page.",
+            ),
+            "blocks": [
+                {
+                    "t": "links",
+                    "items": [
+                        {
+                            "kind": "cat",
+                            "slug": "cloud",
+                            "kicker": ("专题页", "Category"),
+                            "title": ("云服务器 · 域名 · DNS", "Cloud servers, domains and DNS"),
+                            "desc": (
+                                "免费域名、DNS、永久免费套餐与 VPS 折扣，按综合打分排序。",
+                                "Free domains, DNS, always-free tiers and VPS deals, ranked by our score.",
+                            ),
+                        },
+                    ],
+                },
+            ],
+        },
+    ],
+    "cta": {
+        "main": ("看全部云与域名优惠", "All cloud and domain deals"),
+        "deal": ("相关详情", "Related details"),
+        "home": ("回首页", "Home"),
+    },
+}

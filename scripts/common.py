@@ -62,6 +62,7 @@ GUIDES_DIR_EN = ROOT / "en" / "guides"
 # 2026-12-03 追加两份 TopCashback × SIM 返利攻略（美区 Lyca / 英区 Lebara）。
 # 2026-12-04 追加 OpenCode 免费模型指南（AI 分类）。
 # 2026-12-05 追加 alwaysdata 终身免费托管指南（云分类）。
+# 2026-12-05 追加四大云免费额度对比（cloud 分类）。
 GUIDE_SLUGS = (
     "free-esim-trials",
     "change-wise-wisetag",
@@ -73,6 +74,7 @@ GUIDE_SLUGS = (
     "maya-referral-dito",
     "sendwave-uk-maya-first-transfer",
     "alwaysdata-free-plan",
+    "cloud-free-tier-comparison",
 )
 
 # 合规页（AdSense 审核要求）：中文 /about/，英文 /en/about/；slug 见 i18n.LEGAL_PAGES
