@@ -10395,6 +10395,23 @@
   "source": "E2B official pricing page (read 2026-11-30: Hobby free tier with a one-time $100 usage credit and no card, 1-hour sessions, 10 concurrent sandboxes, per-second billing; Pro $150 a month, 24-hour sessions, 100 concurrent) plus a 2026-11-29 taofai.com test noting its earlier figure of 20 concurrent sandboxes is outdated and the current limit is 10",
   "risk": "The credit is one-time and stops when exhausted; sessions cannot exceed an hour, so it is not a always-on server; 10 concurrent sandboxes is a hard ceiling; per-second billing burns fast on long jobs; limits and prices can change."
  },
+ "daytona-200-free-compute": {
+  "title": "[Global] Daytona: $200 one-time sandbox credit, no card",
+  "brand_en": "Daytona",
+  "highlight": "Official pricing page: the free Starter tier includes a one-time $200 compute credit with no credit card required; 100 concurrent sandboxes and sessions up to 24 hours, billed per second out of the credit; free credits cannot pay for GPU sandboxes",
+  "regions": "[Global] Cloud sandboxes after sign-up; credit is for AI agents running code, not for a VPS",
+  "value": "$200 one-time credit (no card)",
+  "content": "Daytona runs isolated cloud sandboxes where AI agents execute code, on Linux, macOS and Windows. The Starter tier costs $0 a month and gives a one-time $200 compute credit without a card: up to 100 concurrent sandboxes, each up to 64 cores and 128 GiB, sessions up to 24 hours, with CPU and memory billed per second out of the credit and Linux ephemeral disk free. Free credits are spent before paid ones but cannot pay for GPU sandboxes, which need a top-up. Team starts at $250 a month with $100 of credit each month.",
+  "conditions": "One-time $200 for a new account, not replenished; usable without a card; free credits do not cover GPU sandboxes; Starter allows 24-hour sessions, 100 concurrent sandboxes and up to 3 organization members.",
+  "steps": [
+   "Sign up at app.daytona.com with email or GitHub",
+   "Check the $200 free credit on the Wallet page and open Breakdown and expiration for its expiry",
+   "Start a CPU sandbox with the SDK or CLI and run agent code",
+   "Watch the remaining credit in Wallet and decide whether to top up"
+  ],
+  "source": "Daytona official pricing page (read 2026-12-04: $200 in free compute, no credit card required, Starter $0 plus usage with $200 one-time free credits, 100 concurrent sandboxes, 24-hour sessions) plus the official Billing docs (2026-12-04: free credits pay every rate except GPUs, granted once on Starter, expiry shown in the Wallet credit breakdown)",
+  "risk": "The credit is one-time and stops when exhausted; it cannot run GPU sandboxes; no expiry is published and the date only shows in the Wallet breakdown (unverified); the docs also say personal organizations get free-credit grants on first card connection and on email verification, so whether the $200 arrives in two parts is unverified; per-second billing burns fast on long jobs; limits and prices can change."
+ },
  "stayconnected365-free-trial-esim": {
   "title": "[Global] StayConnected365 free travel eSIM trial: 500MB–1GB for 7 days in 13 destinations, mainland China not included",
   "highlight": "$0 with no card and no auto-renewal: 500MB–1GB for 7 days in 13 destinations, data only and no number, one claim per customer, email and device, and none of them is mainland China",

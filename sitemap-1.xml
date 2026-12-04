@@ -1838,6 +1838,24 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://bricksub.com/d/daytona-200-free-compute/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/daytona-200-free-compute/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/daytona-200-free-compute/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/d/daytona-200-free-compute/"/>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://bricksub.com/en/d/daytona-200-free-compute/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/daytona-200-free-compute/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/daytona-200-free-compute/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/d/daytona-200-free-compute/"/>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://bricksub.com/d/robinhood-uk-free-stock/</loc>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/robinhood-uk-free-stock/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/robinhood-uk-free-stock/"/>
@@ -4030,24 +4048,6 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/nodeseek-matrixidc-4837-1c2g-secondhand/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/d/nodeseek-matrixidc-4837-1c2g-secondhand/"/>
     <lastmod>2026-11-20</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://bricksub.com/d/genixnode-kvm-nvme-14-loc/</loc>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/genixnode-kvm-nvme-14-loc/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/genixnode-kvm-nvme-14-loc/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/d/genixnode-kvm-nvme-14-loc/"/>
-    <lastmod>2026-11-22</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://bricksub.com/en/d/genixnode-kvm-nvme-14-loc/</loc>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/genixnode-kvm-nvme-14-loc/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/genixnode-kvm-nvme-14-loc/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/d/genixnode-kvm-nvme-14-loc/"/>
-    <lastmod>2026-11-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>

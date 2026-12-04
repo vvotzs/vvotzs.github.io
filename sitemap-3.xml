@@ -2,6 +2,24 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
+    <loc>https://bricksub.com/d/stayon-free-trial-esim/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/stayon-free-trial-esim/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/stayon-free-trial-esim/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/d/stayon-free-trial-esim/"/>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://bricksub.com/en/d/stayon-free-trial-esim/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/stayon-free-trial-esim/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/stayon-free-trial-esim/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/d/stayon-free-trial-esim/"/>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://bricksub.com/d/slick-free-esim/</loc>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/slick-free-esim/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/slick-free-esim/"/>
@@ -576,24 +594,6 @@
     <lastmod>2026-12-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://bricksub.com/d/yoho-mobile-free-esim-asia/</loc>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/yoho-mobile-free-esim-asia/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/yoho-mobile-free-esim-asia/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/d/yoho-mobile-free-esim-asia/"/>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.3</priority>
-  </url>
-  <url>
-    <loc>https://bricksub.com/en/d/yoho-mobile-free-esim-asia/</loc>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/yoho-mobile-free-esim-asia/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/yoho-mobile-free-esim-asia/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/d/yoho-mobile-free-esim-asia/"/>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.3</priority>
   </url>
   <url>
     <loc>https://bricksub.com/d/simfuse-free-esim-landing/</loc>
