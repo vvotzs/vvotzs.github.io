@@ -4856,3 +4856,26 @@ html[lang="en"] .gd-tip b::after{ content: ": "; }
 .gd-fig{ margin: 4px 0 18px; }
 .gd-fig img{ display: block; width: 100%; max-width: 320px; height: auto; border: 1px solid var(--line); border-radius: 12px; background: #FFFFFF; }
 .gd-fig figcaption{ margin-top: 7px; font-size: 12.5px; line-height: 1.6; color: var(--ink-3); }
+
+/* 指南减少条条框框（2026-12-05 Jun）：链接/来源改成圆点列表「标题 — 一句说明」；
+   要点、结论、更新记录、页眉页脚的横线全部去掉，靠留白分段。桌面表格不动。 */
+.gd-links{ list-style: none; margin: 2px 0 0; padding: 0; }
+.gd-links li, .gd-links li:last-child{ position: relative; border: 0; padding: 5px 0 5px 15px; font-size: 15px; line-height: 1.75; color: #4A4038; overflow-wrap: anywhere; }
+.gd-links li::before{ content: "•"; position: absolute; left: 1px; top: 5px; color: #DDA474; }
+.gd-links .gd-link-t{ display: inline; font-size: inherit; font-weight: 600; color: var(--ink); text-decoration: underline; text-decoration-color: #E2C6AB; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.gd-links .gd-link-t:hover{ color: #C2590A; text-decoration-color: #F0B978; }
+.gd-links .gd-link-d{ display: inline; margin: 0; font-size: inherit; line-height: inherit; color: var(--ink-3); }
+.gd-links .gd-link-d::before{ content: " — "; color: var(--ink-4); }
+.gd-points li, .gd-points li:last-child{ padding: 0; margin: 0 0 12px; border: 0; }
+.gd-points b{ display: inline; margin: 0; }
+.gd-points b::after{ content: "："; }
+html[lang="en"] .gd-points b::after{ content: ": "; }
+.gd-answers{ border: 0; margin: 4px 0 18px; }
+.gd-ans{ border: 0; padding: 6px 0; }
+.gd-changes li, .gd-changes li:last-child{ border: 0; padding: 6px 0; }
+.gd-meta{ border-top: 0; padding-top: 0; margin-top: 12px; }
+.gd-end{ border-top: 0; padding-top: 0; }
+@media (max-width: 768px){
+  .gd-links li, .gd-links li:last-child{ font-size: 14.5px; padding: 4px 0 4px 13px; }
+  .gd-ans{ padding: 5px 0; }
+}

@@ -5882,12 +5882,11 @@ def _gd_block_html(block: dict, is_en: bool, lang: str, need_deal) -> str:
                 href = "/" + guide_path(str(it["slug"]), lang)
             else:
                 href = "/" + cat_path(it["slug"], lang)
+            # 2026-12-05 Jun「减少条条框框」：一行「标题链接 — 一句说明」，不要小标、箭头和分隔线；
+            # kicker 字段保留在数据里不渲染。
             lis.append(
-                f'<li><a class="gd-link" href="{e(href)}">'
-                f'<span class="gd-link-b"><span class="gd-link-k">{e(_gd(it["kicker"], is_en))}</span>'
-                f'<span class="gd-link-t">{e(_gd(it["title"], is_en))}</span>'
-                f'<span class="gd-link-d">{e(_gd(it["desc"], is_en))}</span></span>'
-                f'{icon("chevron", "gd-link-i")}</a></li>'
+                f'<li><a class="gd-link-t" href="{e(href)}">{e(_gd(it["title"], is_en))}</a>'
+                f'<span class="gd-link-d">{e(_gd(it["desc"], is_en))}</span></li>'
             )
         return f'<ul class="gd-links">{"".join(lis)}</ul>'
     if t == "table":
@@ -5933,11 +5932,9 @@ def _gd_block_html(block: dict, is_en: bool, lang: str, need_deal) -> str:
         # 来源与参考（2026-12-04 Workspace 土区域名指南）：站外官方 / 社区页面，
         # 与站内链接卡同一套 .gd-link 版式；新窗口打开，非推广链接，不加 sponsored。
         lis = "".join(
-            f'<li><a class="gd-link" href="{e(it["href"])}" target="_blank" rel="noopener noreferrer">'
-            f'<span class="gd-link-b"><span class="gd-link-k">{e(_gd(it["kicker"], is_en))}</span>'
-            f'<span class="gd-link-t">{e(_gd(it["title"], is_en))}</span>'
-            f'<span class="gd-link-d">{e(_gd(it["desc"], is_en))}</span></span>'
-            f'{icon("chevron", "gd-link-i")}</a></li>'
+            f'<li><a class="gd-link-t" href="{e(it["href"])}" target="_blank" rel="noopener noreferrer">'
+            f'{e(_gd(it["title"], is_en))}</a>'
+            f'<span class="gd-link-d">{e(_gd(it["desc"], is_en))}</span></li>'
             for it in block["items"]
         )
         return f'<ul class="gd-links gd-refs">{lis}</ul>'
