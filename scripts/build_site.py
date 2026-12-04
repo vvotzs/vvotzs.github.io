@@ -108,6 +108,7 @@ from i18n import (  # noqa: E402
     GUIDE_WISE_WISETAG,
     GUIDE_WORKSPACE_TR_DOMAIN,
     GUIDE_CLOUD_FREE_COMPARE,
+    GUIDE_WINXDVD_XMAS,
     LEGAL_LINKS,
     LEGAL_PAGES,
     LEGAL_UPDATED,
@@ -4701,7 +4702,7 @@ def esim_section(deal: dict) -> str:
 #   3. subscription：要花钱 / 要交易量 / 要邀请 / 试用（cost），或标题里有优惠码、返现、折扣、年付
 #   4. oss：门面文字写明开源许可证或 Stars；给 AI / 编码代理用的 Skill、提示词库、案例库不论是否开源都在这里
 #   5. free：其余（闭源但免费的软件、限时免费与赠品）
-# 开源与免费按许可证分，不按功能分；「更多」不收优惠条目（软件区暂无指南文章）。
+# 开源与免费按许可证分，不按功能分；「更多」不收优惠条目，只挂指南文章（2026-12-05 起有 WinXDVD 圣诞日历指南）。
 SW_STUDENT_HINTS: tuple[str, ...] = ("学生", "校园", "学籍", "教育", "student", "young adults")
 SW_DEV_HINTS: tuple[str, ...] = (
     "开发者", "developer", "api", "初创", "startup", "startups", "创业", "free edition", "sdk",
@@ -4895,6 +4896,7 @@ CAT_GUIDE_SLUGS = {
     "bank": ("change-wise-wisetag", "maya-referral-dito", "sendwave-uk-maya-first-transfer", "topcashback-lyca-mobile-us", "topcashback-lebara-uk-esim"),
     "ai": ("free-ai-api-credits", "opencode-free-models", "google-ai-plan-api-credits", "ai-startup-credits"),
     "cloud": ("google-workspace-turkey-domain", "alwaysdata-free-plan", "cloud-free-tier-comparison"),
+    "software": ("winxdvd-christmas-giveaway",),
 }
 GUIDES = {
     "free-esim-trials": GUIDE_FREE_ESIM,
@@ -4910,6 +4912,7 @@ GUIDES = {
     "cloud-free-tier-comparison": GUIDE_CLOUD_FREE_COMPARE,
     "google-ai-plan-api-credits": GUIDE_GOOGLE_AI_PLAN_CREDITS,
     "ai-startup-credits": GUIDE_AI_STARTUP_CREDITS,
+    "winxdvd-christmas-giveaway": GUIDE_WINXDVD_XMAS,
 }
 
 

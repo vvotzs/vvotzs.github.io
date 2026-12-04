@@ -8583,3 +8583,592 @@ GUIDE_AI_STARTUP_CREDITS: dict = {
         "deal": ("ElevenLabs 创业资助详情", "ElevenLabs grant details"),
     },
 }
+
+# ---------------------------------------------------------------- 常青指南页：WinXDVD 圣诞日历 2026（2026-12-05）
+# 文章式指南（layout=prose），结构照 alwaysdata / Workspace 土区：结论 → 活动怎么走 → 第一轮清单 →
+# 第二轮清单 → 领取步骤 → 限制与待核实 → 来源 → 站内相关。事实只取 Digiarty 官方活动页
+# winxdvd.com/giveaway/advent-calendar.htm（2026-12-05 实读：两轮 Dec 1–14 / Dec 15–28、13 个合作品牌
+# 20 款 + WinXDVD 自家 2 款、标称总值 $1029、截止 Monday, December 28, 2026, 11:59 p.m. PST、
+# 各赠品授权与领取说明弹窗）。限时内容：截止日写进标题与结论，口径同条目标题的「（至12/xx）」。
+# 页内 Winxvideo AI $39.95 终身版是付费促销，只点明、不放购买链接。MediaTrans 赠品版版本号、
+# WinX DVD Copy Pro 的授权条款、两轮切换的具体时刻等官方未写明的写「待核实」。不写站长实测，不放推广链接。
+GUIDE_WINXDVD_XMAS: dict = {
+    "slug": "winxdvd-christmas-giveaway",
+    "topic": ("软件限免", "Software freebies"),
+    "layout": "prose",
+    "cat": "software",
+    "icon": "software",
+    "published": "2026-12-05",
+    "verified": "2026-12-05",
+    "h1": (
+        "WinXDVD 圣诞日历 2026：22 款 Windows 软件分两轮免费领，2026-12-28 截止",
+        "WinXDVD's 2026 Christmas Giveaway: 22 Windows Apps, Ends 28 Dec",
+    ),
+    "seo_title": (
+        "WinXDVD圣诞日历2026：22款软件免费（至12/28） · 羊毛情报局",
+        "WinXDVD Christmas Giveaway 2026: 22 Free Apps Until Dec 28",
+    ),
+    "desc": (
+        "Digiarty（WinXDVD）圣诞日历 2026 联合 13 个品牌送 22 款 Windows 软件，分两轮：12/1–14 主打 WinX "
+        "MediaTrans，12/15–28 主打 WinX DVD Copy Pro，美西时间 12/28 23:59 截止。这页按官方活动页列出每款的"
+        "授权时长、更新规则与领取方式。",
+        "Digiarty's WinXDVD Christmas giveaway hands out 22 Windows apps in two rounds until 28 Dec 2026, "
+        "11:59 p.m. PST. License terms and how to claim each one.",
+    ),
+    "kicker": ("软件限免 · 限时活动", "SOFTWARE FREEBIES · LIMITED TIME"),
+    "crumb": ("WinXDVD 圣诞日历 2026", "WinXDVD Christmas giveaway"),
+    "lead": (
+        "WinXDVD 是 Digiarty 旗下做 DVD 与视频工具的品牌，每年 12 月办一次圣诞赠送。2026 年这一届和 13 个"
+        "软件品牌合作，送出 20 款合作方软件加 2 款自家软件，官方标称总值 $1029，全部截止于美西时间 "
+        "2026-12-28 23:59（北京时间 12-29 15:59）。赠品版大多不含免费升级，部分只有 6 个月或 1 年授权，"
+        "这一页按官方活动页把每款的条件摆清楚，再给领取步骤。",
+        "WinXDVD is Digiarty's brand for DVD and video tools, and it runs a Christmas giveaway every December. "
+        "The 2026 edition, with 13 partner brands, offers 20 partner apps plus 2 of its own, valued at $1,029 in "
+        "total by WinXDVD, and everything ends on 28 Dec 2026 at 11:59 p.m. PST. Most giveaway copies come "
+        "without free upgrades and some last only 6 or 12 months, so this page lists each app's terms from the "
+        "official page, then the steps.",
+    ),
+    "read_note": (
+        "赠品清单、授权条款、领取方式与截止时间均取自 WinXDVD 官方圣诞活动页（2026-12-05 读取）；官方没写清"
+        "的地方标为「待核实」。赠品与库存随时会变，以活动页为准。",
+        "The app list, license terms, claim steps and deadline come from WinXDVD's official Christmas page "
+        "(read 5 Dec 2026); anything it doesn't settle is marked as unverified. Gifts and stock can change, so "
+        "the official page has the final word.",
+    ),
+    "meta_note": (
+        "WinXDVD 官方活动页，2026-12-05 读取",
+        "WinXDVD official giveaway page, read 5 Dec 2026",
+    ),
+    "jump_aria": ("本页目录", "On this page"),
+    "about": ("WinXDVD 圣诞软件赠送活动 2026", "WinXDVD Christmas software giveaway 2026"),
+    "card": {
+        "icon": "software",
+        "kicker": ("软件限免指南", "SOFTWARE FREEBIES"),
+        "title": ("WinXDVD 圣诞日历 2026：22 款软件（至 12/28）", "WinXDVD Christmas giveaway: 22 apps (to 28 Dec)"),
+        "desc": (
+            "两轮清单、授权时长、领取步骤与截止时间 →",
+            "Both rounds, license terms, claim steps and the deadline →",
+        ),
+    },
+    "sections": [
+        {
+            "key": "answer",
+            "short": ("先说结论", "Answer"),
+            "h2": ("先说结论：12/28 前分两轮领，先看授权时长", "The short answer: two rounds, ends 28 Dec"),
+            "lead": (
+                "三行看完再决定要不要往下走。",
+                "Three lines, then decide whether to read on.",
+            ),
+            "blocks": [
+                {
+                    "t": "answer",
+                    "rows": [
+                        {
+                            "k": ("截止时间", "Deadline"),
+                            "v": (
+                                "2026-12-28 23:59 PST（北京时间 2026-12-29 15:59）；第一轮 12/1–14，第二轮 12/15–28，"
+                                "两轮的赠品不重复。",
+                                "28 Dec 2026, 11:59 p.m. PST. Round 1 runs 1–14 Dec and Round 2 runs 15–28 Dec, with "
+                                "different gifts in each.",
+                            ),
+                        },
+                        {
+                            "k": ("给什么", "What you get"),
+                            "v": (
+                                "自家 WinX MediaTrans（第一轮）与 WinX DVD Copy Pro（第二轮），外加每轮 10 款合作方软件；"
+                                "全是 Windows 软件，活动页没有 Mac 版。",
+                                "WinXDVD's own WinX MediaTrans (Round 1) and WinX DVD Copy Pro (Round 2), plus 10 partner "
+                                "apps per round; all Windows software, with no Mac versions listed.",
+                            ),
+                        },
+                        {
+                            "k": ("最大的坑", "The big catch"),
+                            "v": (
+                                "大多不含免费升级，活动结束后也不支持免费重装；Glary、Driver Booster 等只有 6–12 个月；"
+                                "每款每天限量。",
+                                "Most copies get no free upgrades and no free reinstall after the event; Glary, Driver "
+                                "Booster and a few others last only 6 to 12 months; copies are capped daily.",
+                            ),
+                        },
+                    ],
+                },
+            ],
+        },
+        {
+            "key": "how",
+            "short": ("活动规则", "The rules"),
+            "h2": ("活动怎么走：两轮、每日限量、按期激活", "How it works: two rounds, daily caps, activate in time"),
+            "lead": (
+                "以下取自活动页正文与 FAQ。",
+                "From the page itself and its FAQ.",
+            ),
+            "blocks": [
+                {
+                    "t": "list",
+                    "items": [
+                        {
+                            "b": ("两轮", "Two rounds"),
+                            "text": (
+                                "第一轮 12/1–14 主打 WinX MediaTrans，第二轮 12/15–28 主打 WinX DVD Copy Pro，每轮另有 "
+                                "10 款合作方赠品；两轮切换的具体时刻与时区页面没写，待核实。",
+                                "Round 1 (1–14 Dec) features WinX MediaTrans and Round 2 (15–28 Dec) WinX DVD Copy Pro, "
+                                "each with 10 partner gifts. The exact switch-over time and time zone aren't stated.",
+                            ),
+                        },
+                        {
+                            "b": ("每日限量", "Daily caps"),
+                            "text": (
+                                "MediaTrans 每天 1000 份，合作方赠品卡片上显示当天或总剩余份数，领完要等下一天或换下一款。",
+                                "MediaTrans has 1,000 copies a day, and each partner card shows copies left for the day "
+                                "or in stock; once they run out, wait for the next day.",
+                            ),
+                        },
+                        {
+                            "b": ("按期激活", "Activate in time"),
+                            "text": (
+                                "FAQ 要求在活动期内完成注册；Donemax Recorder 注册期限到 2027-01-05，OCR Reader 到 "
+                                "2027-01-15。活动结束后不提供免费更新与重装。",
+                                "The FAQ says to register during the campaign; Donemax Recorder allows registration until "
+                                "5 Jan 2027 and OCR Reader until 15 Jan 2027. No free updates or reinstalls afterwards.",
+                            ),
+                        },
+                        {
+                            "b": ("售后找原厂", "Support from each vendor"),
+                            "text": (
+                                "WinXDVD 只负责活动页和自家软件；合作方软件的安装、激活问题要找各自厂商。",
+                                "WinXDVD runs the page and its own apps only; installation or activation problems with "
+                                "partner apps go to that vendor.",
+                            ),
+                        },
+                        {
+                            "b": ("页内付费促销", "A paid offer on the same page"),
+                            "text": (
+                                "活动页同时在卖 Winxvideo AI 终身版（$39.95，标原价 $89.95），这是付费购买，不属于赠品，"
+                                "领取赠品也不需要买它。",
+                                "The page also sells a Winxvideo AI lifetime license ($39.95, listed down from $89.95). "
+                                "That is a paid purchase, not one of the gifts, and none of the gifts require it.",
+                            ),
+                        },
+                    ],
+                },
+            ],
+        },
+        {
+            "key": "round1",
+            "short": ("第一轮", "Round 1"),
+            "h2": ("第一轮（12/1–14）：MediaTrans 与 10 款合作方软件", "Round 1 (1–14 Dec): MediaTrans and 10 partner apps"),
+            "lead": (
+                "授权时长与更新规则按活动页卡片与弹窗说明。",
+                "License length and update terms as shown on each card and its pop-up.",
+            ),
+            "blocks": [
+                {
+                    "t": "list",
+                    "items": [
+                        {
+                            "b": ("WinX MediaTrans", "WinX MediaTrans"),
+                            "text": (
+                                "iPhone / iPad 与 Windows 电脑之间传照片、视频、音乐，不用 iTunes；终身授权、无免费更新，"
+                                "活动页直接给下载与注册码。赠品版版本号页面未写，待核实。",
+                                "Moves photos, video and music between an iPhone or iPad and a Windows PC without iTunes; "
+                                "lifetime license, no free updates, with the download and code on the page. The "
+                                "giveaway version number isn't stated.",
+                            ),
+                        },
+                        {
+                            "b": ("OnlineTV 20", "OnlineTV 20"),
+                            "text": (
+                                "电脑上看、录网络电视与电台；终身授权、无免费升级，去厂商页留邮箱，按邮件取码。",
+                                "Watch and record online TV and radio on a PC; lifetime, no free upgrade. Leave an email "
+                                "on the vendor's page and follow the email for the key.",
+                            ),
+                        },
+                        {
+                            "b": ("Glary Utilities Pro", "Glary Utilities Pro"),
+                            "text": (
+                                "系统清理与维护；1 年授权、限 3 台电脑、无免费升级，支持 Windows 11 到 XP，码在活动页上取，"
+                                "在软件里填邮箱与注册码激活。",
+                                "PC cleanup and maintenance; 1 year for 3 PCs, no free upgrade, Windows 11 back to XP. The "
+                                "code comes from the giveaway page; activate in the app with your email and code.",
+                            ),
+                        },
+                        {
+                            "b": ("Donemax Recorder（Windows）", "Donemax Recorder (Windows)"),
+                            "text": (
+                                "录屏并自动放大鼠标操作；终身授权，含后续更新，是这批里少见的带更新的一款；注册期限到 "
+                                "2027-01-05。",
+                                "Screen recorder that magnifies mouse actions; lifetime, future updates included, which is "
+                                "rare in this batch. Register by 5 Jan 2027.",
+                            ),
+                        },
+                        {
+                            "b": ("Duplicate Photo Cleaner", "Duplicate Photo Cleaner"),
+                            "text": (
+                                "找重复与相似照片；1 年授权、限 1 台电脑、无免费升级，去厂商页留邮箱取码。",
+                                "Finds duplicate and similar photos; 1 year for 1 computer, no free upgrade. Leave an "
+                                "email on the vendor's page for the key.",
+                            ),
+                        },
+                        {
+                            "b": ("Ashampoo Snap 17", "Ashampoo Snap 17"),
+                            "text": (
+                                "截图与录屏；终身授权、无免费升级。下载安装包，安装时用邮箱登录或注册 Ashampoo 账号激活。",
+                                "Screenshots and screen video; lifetime, no free upgrade. Run the installer and activate "
+                                "by signing in to, or creating, an Ashampoo account.",
+                            ),
+                        },
+                        {
+                            "b": ("Ashampoo Backup Pro 26", "Ashampoo Backup Pro 26"),
+                            "text": (
+                                "文件、分区与整机备份恢复；终身授权、无免费升级，激活方式同 Snap 17。",
+                                "Backs up and restores files, drives and the whole system; lifetime, no free upgrade, "
+                                "activated the same way as Snap 17.",
+                            ),
+                        },
+                        {
+                            "b": ("COLOR projects 6 professional", "COLOR projects 6 professional"),
+                            "text": (
+                                "照片调色与特效；终身授权、无免费升级，去厂商页留邮箱取码。",
+                                "Photo color grading and effects; lifetime, no free upgrade. Leave an email on the "
+                                "vendor's page for the key.",
+                            ),
+                        },
+                        {
+                            "b": ("Batch Picture Resizer", "Batch Picture Resizer"),
+                            "text": (
+                                "批量改尺寸、转格式；终身授权、无免费升级。在安装程序里填邮箱、姓名与国家拿激活码，"
+                                "官方提醒不要改安装文件名。",
+                                "Batch resize and convert images; lifetime, no free upgrade. Get the key inside the "
+                                "installer with your email, name and country; the page warns not to rename the file.",
+                            ),
+                        },
+                        {
+                            "b": ("Driver Booster", "Driver Booster"),
+                            "text": (
+                                "驱动检测与更新；只有 6 个月授权、无免费升级，码在活动页上取，在软件左下角 Enter Code 激活。",
+                                "Driver updater; 6 months only, no free upgrade. The code is on the giveaway page; enter "
+                                "it via Enter Code at the bottom left of the app.",
+                            ),
+                        },
+                        {
+                            "b": ("PDFolio", "PDFolio"),
+                            "text": (
+                                "PDF 合并、编辑、涂黑与转换；终身授权、无免费升级，去厂商页留邮箱取码。",
+                                "PDF merge, edit, redact and convert; lifetime, no free upgrade. Leave an email on the "
+                                "vendor's page for the key.",
+                            ),
+                        },
+                    ],
+                },
+            ],
+        },
+        {
+            "key": "round2",
+            "short": ("第二轮", "Round 2"),
+            "h2": ("第二轮（12/15–28）：DVD Copy Pro 与 10 款合作方软件", "Round 2 (15–28 Dec): DVD Copy Pro and 10 partner apps"),
+            "lead": (
+                "第二轮的合作方赠品已在活动页列出，12/15 开放领取。",
+                "Round 2's partner gifts are already listed and open on 15 Dec.",
+            ),
+            "blocks": [
+                {
+                    "t": "list",
+                    "items": [
+                        {
+                            "b": ("WinX DVD Copy Pro", "WinX DVD Copy Pro"),
+                            "text": (
+                                "第二轮主打的自家 DVD 复制软件；版本、授权时长与更新规则页面尚未写出，待核实。",
+                                "WinXDVD's own DVD copier headlines Round 2; its version, license length and update terms "
+                                "aren't on the page yet.",
+                            ),
+                        },
+                        {
+                            "b": ("XenArmor Browser Password Recovery Pro Basic Edition 2026", "XenArmor Browser Password Recovery Pro Basic Edition 2026"),
+                            "text": (
+                                "找回本机浏览器里保存的密码；1 年授权、无免费升级，厂商页留邮箱后直接显示码与下载链接。",
+                                "Recovers passwords saved in browsers on your own PC; 1 year, no free upgrade. After you "
+                                "leave an email, the vendor page shows the key and download link.",
+                            ),
+                        },
+                        {
+                            "b": ("NetOptimizer", "NetOptimizer"),
+                            "text": (
+                                "一键优化 Windows 网络设置；1 年授权、限 1 台电脑、无免费升级，厂商页留邮箱取码。",
+                                "One-click Windows network tuning; 1 year for 1 computer, no free upgrade. Leave an email "
+                                "on the vendor's page for the key.",
+                            ),
+                        },
+                        {
+                            "b": ("Easy Slideshow", "Easy Slideshow"),
+                            "text": (
+                                "带音乐与特效的幻灯片制作；不限时完整版，下载包里已含注册码。弹窗写下载或注册后 30 天内"
+                                "含免费更新与支持，卡片又写无免费升级，以实际为准。",
+                                "Slideshow maker with music and effects; unlimited-time full version, with the code "
+                                "inside the download. The pop-up says updates and support are free for 30 days after "
+                                "download or registration, while the card says no free upgrade.",
+                            ),
+                        },
+                        {
+                            "b": ("WinSysClean X12 PRO", "WinSysClean X12 PRO"),
+                            "text": (
+                                "Windows 清理与修复；终身授权，仅限 X12 PRO，不含后续大版本升级。先在厂商页留邮箱收码，"
+                                "再回活动页点 Free Download 下载。",
+                                "Windows cleaner and fixer; lifetime, valid for X12 PRO only with no major-version "
+                                "upgrades. Get the key by email from the vendor page, then download via Free Download "
+                                "on the giveaway page.",
+                            ),
+                        },
+                        {
+                            "b": ("Ashampoo WinOptimizer 28", "Ashampoo WinOptimizer 28"),
+                            "text": (
+                                "系统清理与隐私设置；终身授权、无免费升级，用 Ashampoo 账号激活。",
+                                "System cleanup and privacy settings; lifetime, no free upgrade, activated with an "
+                                "Ashampoo account.",
+                            ),
+                        },
+                        {
+                            "b": ("DENOISE projects 3 professional", "DENOISE projects 3 professional"),
+                            "text": (
+                                "照片降噪；终身授权、无免费升级，厂商页留邮箱取码。",
+                                "Photo noise reduction; lifetime, no free upgrade. Leave an email on the vendor's page "
+                                "for the key.",
+                            ),
+                        },
+                        {
+                            "b": ("OCR Reader", "OCR Reader"),
+                            "text": (
+                                "离线识别图片与 PDF 里的文字；终身授权、无免费更新，码在下载按钮上方，注册期限到 "
+                                "2027-01-15。",
+                                "Offline text recognition for images and PDFs; lifetime, no free updates. The key sits "
+                                "above the download button; register by 15 Jan 2027.",
+                            ),
+                        },
+                        {
+                            "b": ("Wise Care 365", "Wise Care 365"),
+                            "text": (
+                                "系统清理与提速；特别 PRO 版，安装即激活、不限使用时间，但无免费更新、无技术支持。",
+                                "PC cleanup and speed-up; a special pre-activated PRO build with no time limit, but no "
+                                "free updates and no tech support.",
+                            ),
+                        },
+                        {
+                            "b": ("Advanced SystemCare 20", "Advanced SystemCare 20"),
+                            "text": (
+                                "系统清理与防护；终身授权、无免费升级，码在活动页上取，软件左下角 Enter Code 激活。",
+                                "PC cleanup and protection; lifetime, no free upgrade. The code is on the giveaway page; "
+                                "enter it via Enter Code at the bottom left of the app.",
+                            ),
+                        },
+                        {
+                            "b": ("Simply Good Pictures 7", "Simply Good Pictures 7"),
+                            "text": (
+                                "照片一键增强与校色；终身授权、无免费升级，厂商页留邮箱取码。",
+                                "One-click photo enhancement and color correction; lifetime, no free upgrade. Leave an "
+                                "email on the vendor's page for the key.",
+                            ),
+                        },
+                    ],
+                },
+            ],
+        },
+        {
+            "key": "steps",
+            "short": ("步骤", "Steps"),
+            "h2": ("领取步骤", "How to claim"),
+            "lead": (
+                "每款的领取方式不同，下面是通用流程。",
+                "Each app differs a little; this is the general flow.",
+            ),
+            "blocks": [
+                {
+                    "t": "steps",
+                    "items": [
+                        {
+                            "text": (
+                                "在 Windows 电脑上打开 WinXDVD 圣诞活动页；弹出「A Season of Giving!」时填邮箱，"
+                                "点 Count me in 解锁赠品。",
+                                "Open WinXDVD's Christmas page on a Windows PC; when \"A Season of Giving!\" pops up, "
+                                "enter your email and click Count me in to unlock the gifts.",
+                            ),
+                        },
+                        {
+                            "text": (
+                                "自家软件：在主打卡片点 Get It Now、再点 Download Now 下载，用卡片上显示的注册码激活。",
+                                "WinXDVD's own app: click Get It Now, then Download Now on the featured card, and "
+                                "register with the code shown on the card.",
+                            ),
+                        },
+                        {
+                            "text": (
+                                "合作方软件：点卡片上的「$0 to Get Licensed Copy」，按厂商页面提示操作；多数要再留一次邮箱，"
+                                "注册码发到邮箱，没收到先查垃圾箱。",
+                                "Partner apps: click \"$0 to Get Licensed Copy\" and follow the vendor's page; most ask "
+                                "for an email again and send the key there, so check spam if it doesn't arrive.",
+                            ),
+                        },
+                        {
+                            "text": (
+                                "领到后尽快安装激活，把安装包和注册码存好；活动结束后官方不支持免费重装。",
+                                "Install and activate soon after claiming, and keep the installers and keys; free "
+                                "reinstalls aren't supported after the event.",
+                            ),
+                        },
+                    ],
+                },
+            ],
+        },
+        {
+            "key": "unverified",
+            "short": ("待核实", "Unverified"),
+            "h2": ("待核实与提醒", "Unverified, and worth knowing"),
+            "lead": (
+                "活动页没写清、或前后说法不一致的地方。",
+                "Points the page leaves open or states inconsistently.",
+            ),
+            "blocks": [
+                {
+                    "t": "list",
+                    "items": [
+                        {
+                            "b": ("版本号", "Version numbers"),
+                            "text": (
+                                "WinX MediaTrans 赠品版的版本号，以及 WinX DVD Copy Pro 的授权与更新条款，页面未写，待核实。",
+                                "The WinX MediaTrans giveaway version, and WinX DVD Copy Pro's license and update terms, "
+                                "aren't stated on the page.",
+                            ),
+                        },
+                        {
+                            "b": ("切换与限量的时刻", "Switch-over and cap reset times"),
+                            "text": (
+                                "第一轮何时下架、第二轮几点开放，以及每日限量按哪个时区重置，页面未写，待核实。",
+                                "When Round 1 closes, when Round 2 opens and which time zone the daily caps reset on "
+                                "aren't stated.",
+                            ),
+                        },
+                        {
+                            "b": ("平台", "Platforms"),
+                            "text": (
+                                "活动页没有列出 Mac 版；除写明 Windows 的几款外，其余赠品的系统要求以厂商页为准，待核实。",
+                                "No Mac versions are listed; apart from those marked for Windows, each gift's system "
+                                "requirements are on the vendor's page and unverified here.",
+                            ),
+                        },
+                        {
+                            "b": ("留邮箱的后果", "What the email sign-up means"),
+                            "text": (
+                                "活动页和各厂商页都要邮箱，是否会因此订阅营销邮件、能否退订，页面未写，待核实。",
+                                "The page and most vendors ask for an email; whether that signs you up for marketing "
+                                "mail, and how to opt out, isn't stated.",
+                            ),
+                        },
+                        {
+                            "b": ("截止后已领的码", "Keys claimed before the deadline"),
+                            "text": (
+                                "官方要求活动期内注册；12/28 前领到、但没来得及激活的码之后能否使用，除 Donemax Recorder "
+                                "与 OCR Reader 外，待核实。",
+                                "The page says to register during the campaign; whether keys claimed before 28 Dec but "
+                                "activated later still work is unverified, except for Donemax Recorder and OCR Reader.",
+                            ),
+                        },
+                    ],
+                },
+            ],
+        },
+        {
+            "key": "sources",
+            "short": ("来源", "Sources"),
+            "h2": ("来源与参考", "Sources"),
+            "lead": (
+                "Digiarty（WinXDVD）官方页面。",
+                "Official Digiarty (WinXDVD) pages.",
+            ),
+            "blocks": [
+                {
+                    "t": "refs",
+                    "items": [
+                        {
+                            "href": "https://www.winxdvd.com/giveaway/advent-calendar.htm",
+                            "kicker": ("WinXDVD 官方", "WinXDVD"),
+                            "title": ("WinXDVD 2026 Christmas Mega Giveaway", "WinXDVD 2026 Christmas Mega Giveaway"),
+                            "desc": (
+                                "两轮赠品清单、每款授权与领取说明、FAQ 里的截止时间与限制。",
+                                "Both rounds of gifts, each app's terms and claim steps, and the FAQ's deadline and "
+                                "limits.",
+                            ),
+                        },
+                    ],
+                },
+            ],
+        },
+        {
+            "key": "related",
+            "short": ("站内相关", "Related"),
+            "h2": ("站内相关：其他圣诞软件赠送", "Related: other Christmas software giveaways"),
+            "lead": (
+                "同一季的其他软件日历，条目页有规则摘要与风险提示。",
+                "Other software calendars this season; each entry has the rules and risks.",
+            ),
+            "blocks": [
+                {
+                    "t": "links",
+                    "items": [
+                        {
+                            "kind": "deal",
+                            "id": "videoproc-christmas-advent-2026",
+                            "kicker": ("软件条目", "Software entry"),
+                            "title": (
+                                "VideoProc 圣诞日历 2026：Converter AI V7.8 与 26 款软件（至 12/27）",
+                                "VideoProc Christmas calendar 2026: Converter AI V7.8 and 26 apps (to 27 Dec)",
+                            ),
+                            "desc": (
+                                "同属 Digiarty 的另一场圣诞赠送，独立活动页。",
+                                "Digiarty's other Christmas giveaway, on its own page.",
+                            ),
+                        },
+                        {
+                            "kind": "deal",
+                            "id": "chip-advent-calendar-2026",
+                            "kicker": ("软件条目", "Software entry"),
+                            "title": (
+                                "CHIP 下载圣诞日历 2026：每天一款付费软件免费",
+                                "CHIP download advent calendar 2026: one paid app free each day",
+                            ),
+                            "desc": (
+                                "德区下载站的每日一款。",
+                                "A German download site's app-a-day calendar.",
+                            ),
+                        },
+                        {
+                            "kind": "deal",
+                            "id": "drivermax-18-free-year",
+                            "kicker": ("软件条目", "Software entry"),
+                            "title": (
+                                "DriverMax 18 一年完整版免费（Snapfrog 圣诞日历 2026）",
+                                "DriverMax 18 free for a year (Snapfrog advent calendar 2026)",
+                            ),
+                            "desc": (
+                                "德区驱动工具一年授权。",
+                                "A one-year driver-tool license from a German calendar.",
+                            ),
+                        },
+                        {
+                            "kind": "cat",
+                            "slug": "software",
+                            "kicker": ("专题页", "Category"),
+                            "title": ("学生免费软件、开发者礼包与订阅折扣", "Student software, developer packs and subscription deals"),
+                            "desc": (
+                                "学生计划、开发者礼包、免费与限免软件，按综合打分排序。",
+                                "Student plans, developer packs and free software, ranked by our score.",
+                            ),
+                        },
+                    ],
+                },
+            ],
+        },
+    ],
+    "cta": {
+        "main": ("看全部软件优惠", "All software deals"),
+        "deal": ("相关详情", "Related details"),
+        "home": ("回首页", "Home"),
+    },
+}
