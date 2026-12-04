@@ -6631,6 +6631,64 @@ GUIDE_CLOUD_FREE_COMPARE: dict = {
                         },
                     ],
                 },
+                # 应用托管小组（2026-12-05 Jun 批准）：PaaS / 共享托管不是四大云，不进上表，单列一组；
+                # 每行只取对应条目自身字段，不加新说法。三条 id 经 _guide_deal_ids 收进详情页回链。
+                {
+                    "t": "p",
+                    "text": (
+                        "应用托管：下面三家部署代码或网站，不是 VPS，不在上表四家之列，单独列出。",
+                        "App hosting: these three run your code or site rather than giving you a VPS, so they sit "
+                        "outside the four-provider table.",
+                    ),
+                },
+                {
+                    "t": "links",
+                    "items": [
+                        {
+                            "kind": "deal",
+                            "id": "railway-free-plan",
+                            "kicker": ("详情页", "Detail page"),
+                            "title": ("Railway 免费计划", "Railway Free plan"),
+                            "desc": (
+                                "每月 $5 用量，每服务最高 1 vCPU / 0.5 GB 内存，免绑卡；5–10 分钟无出站流量即休眠。",
+                                "$5 of usage a month, up to 1 vCPU and 0.5 GB RAM per service, no card; sleeps after "
+                                "5 to 10 minutes without outbound traffic.",
+                            ),
+                        },
+                        {
+                            "kind": "deal",
+                            "id": "flyio-free-plan",
+                            "kicker": ("详情页", "Detail page"),
+                            "title": ("Fly.io 免费计划", "Fly.io Free plan"),
+                            "desc": (
+                                "最多 3 台 Machine，绑卡后每月 $5 用量；当月超过 $5，整月用量按标准价计费。",
+                                "Up to 3 Machines and $5 of usage a month once you add a card; go over $5 and the whole "
+                                "month is billed at standard prices.",
+                            ),
+                        },
+                        {
+                            "kind": "deal",
+                            "id": "alwaysdata-free-plan-for-life",
+                            "kicker": ("详情页", "Detail page"),
+                            "title": ("alwaysdata 免费档", "alwaysdata Free plan"),
+                            "desc": (
+                                "0 €/月、终身：1 GB SSD、256 MB 内存、¼ CPU，限个人用途，共享托管。",
+                                "€0 a month for life: 1 GB SSD, 256 MB RAM and a quarter CPU, personal use only, "
+                                "shared hosting.",
+                            ),
+                        },
+                        {
+                            "kind": "guide",
+                            "slug": "alwaysdata-free-plan",
+                            "kicker": ("主机实操指南", "HOSTING HOW-TO"),
+                            "title": ("alwaysdata 终身免费托管：1GB/256MB", "alwaysdata free for life: 1 GB / 256 MB"),
+                            "desc": (
+                                "能做什么、个人用途规则、注册与备份 →",
+                                "What it runs, the personal-use rules, sign-up and backups →",
+                            ),
+                        },
+                    ],
+                },
             ],
         },
         {
