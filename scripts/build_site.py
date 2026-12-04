@@ -5781,7 +5781,6 @@ def render_guide_page(guide: dict, deals_by_id: dict, en_map: dict, today, lang:
       <nav class="gd-cta" aria-label="{e(ui('cat_aria'))}">
         <a class="gd-cta-main" href="/{e(cat_path(cat_slug, lang))}">{e(_gd(cta['cat'], is_en) if cta.get('cat') else ui('gd_cta_cat'))}{icon('chevron', 'gd-cta-i')}</a>
         <a href="/{e(archive_path(lang))}">{icon('archive', 'gd-cta-i')}{e(_gd(cta['archive'], is_en) if cta.get('archive') else ui('gd_cta_archive'))}</a>
-        <a href="{home}">{e(_gd(cta['home'], is_en) if cta.get('home') else ui('gd_cta_home'))}</a>
       </nav>
     </div>
   </div>
@@ -6222,7 +6221,6 @@ def render_prose_guide_page(guide: dict, deals_by_id: dict, en_map: dict, today,
       <nav class="gd-cta" aria-label="{e(ui('cat_aria'))}">
         <a class="gd-cta-main" href="/{e(cat_path(cat_slug, lang))}">{e(_gd(guide['cta']['main'], is_en))}{icon('chevron', 'gd-cta-i')}</a>
         {cta_deal_html}
-        <a href="{home}">{e(_gd(guide['cta']['home'], is_en))}</a>
       </nav>
     </div>
   </div>
