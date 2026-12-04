@@ -393,10 +393,10 @@ U: dict[str, tuple[str, str]] = {
     # 页脚 Cookie 设置按钮（点开同意面板）与推广 / 返佣小标
     "cookie_settings": ("Cookie 设置", "Cookie Settings"),
     "cookie_settings_aria": ("打开 Cookie 设置，管理统计与广告同意", "Open Cookie Settings to manage analytics and ads consent"),
-    "aff_badge": ("推广", "Aff"),
-    "aff_badge_full": ("推广链接", "Affiliate link"),
+    "aff_badge": ("aff", "aff"),
+    "aff_badge_full": ("aff 链接", "Affiliate link"),
     "aff_note": (
-        "本条目含推广链接；通过它注册或下单不会增加你的费用。",
+        "本条目含 aff 链接；通过它注册或下单不会增加你的费用。",
         "This entry contains an affiliate link. Using it costs you nothing extra.",
     ),
 }
@@ -4949,22 +4949,22 @@ LEGAL_PAGES: dict[str, dict[str, dict]] = {
         "zh": {
             "title": "链接与收录披露 · 羊毛情报局",
             "desc": (
-                "羊毛情报局的链接与收录规则：主链接指向官方活动页，部分活动或产品链接可能包含推广/返佣链接，"
-                "一律标注「推广」并加 rel=sponsored，不增加你的任何费用；未标注的链接没有报酬关系，"
+                "羊毛情报局的链接与收录规则：主链接指向官方活动页，部分活动或产品链接可能包含 aff/返佣链接，"
+                "一律标注「aff」并加 rel=sponsored，不增加你的任何费用；未标注的链接没有报酬关系，"
                 "所有金额、资格、截止时间与发放条件都以品牌官网条款为准。"
             ),
             "h1": "链接与收录披露",
-            "lead": "主链接指向官方活动页；带推广或返佣的链接一律标注「推广」并加 rel=sponsored，不增加你的费用。",
+            "lead": "主链接指向官方活动页；带 aff 或返佣的链接一律标注「aff」并加 rel=sponsored，不增加你的费用。",
             "sections": [
                 ("收录与链接", [
                     "站内条目的主链接是官方活动页。如果活动最早来自社区（论坛、Reddit、X 等），会额外给一个"
                     "「原文链接」指向那条原帖，方便你核对信息出处。",
                 ]),
-                ("推广与返佣链接", [
-                    "部分活动或产品链接可能包含推广或返佣链接（Affiliate / Partner links）。通过这类链接注册、下单"
+                ("aff 与返佣链接", [
+                    "部分活动或产品链接可能包含 aff 或返佣链接（Affiliate / Partner links）。通过这类链接注册、下单"
                     "或充值，品牌方可能向我们支付一笔佣金；这不会增加你的任何费用，也不改变活动本身的价格、额度、"
                     "资格或条款。",
-                    "所有推广链接都会在条目里明确标注「推广 / Sponsored」，并带上 rel=\"sponsored noopener\"；"
+                    "所有 aff 链接都会在条目里明确标注「aff」，并带上 rel=\"sponsored noopener\"；"
                     "没有标注的链接，代表我们与品牌方没有报酬关系。",
                 ]),
                 ("编辑独立性", [
@@ -5002,7 +5002,7 @@ LEGAL_PAGES: dict[str, dict[str, dict]] = {
                     "Some offer or product links may be affiliate or partner links. If you sign up, buy or top up "
                     "through one of them, the brand may pay us a commission; that adds nothing to your cost and does "
                     "not change the price, amount, eligibility or terms of the offer itself.",
-                    "Every affiliate link is labelled Sponsored in the entry and marked rel=\"sponsored noopener\". "
+                    "Every affiliate link is labelled aff in the entry and marked rel=\"sponsored noopener\". "
                     "A link without that label means we are paid nothing by the brand.",
                 ]),
                 ("Editorial independence", [
@@ -5202,12 +5202,12 @@ GUIDE_MAYA_REFERRAL_DITO: dict = {
                 {
                     "t": "tip",
                     "icon": "info",
-                    "title": ("推广", "Sponsored"),
+                    "title": ("aff", "aff"),
                     "text": (
-                        "@zhangjun 是本站站长自己的 Maya 用户名。用它注册并完成条件，你拿 ₱50，站长也会拿到 "
-                        "Maya 给推荐人的奖励。填任何一个有效邀请码都能拿到这 ₱50，不想用这个就换别人的。",
-                        "@zhangjun is the site owner's own Maya username. Sign up with it and complete the steps, "
-                        "and you get ₱50 while the owner gets Maya's referrer reward. Any valid invite code gets "
+                        "@zhangjun 是我的 Maya 用户名。用它注册并完成条件，你拿 ₱50，我也会拿到 Maya 给推荐人的奖励。"
+                        "填任何一个有效邀请码都能拿到这 ₱50，不想用这个就换别人的。",
+                        "@zhangjun is my Maya username. Sign up with it and complete the steps, "
+                        "and you get ₱50 while I get Maya's referrer reward. Any valid invite code gets "
                         "you the same ₱50, so use someone else's if you prefer.",
                     ),
                 },
@@ -5570,12 +5570,12 @@ GUIDE_SENDWAVE_UK_MAYA: dict = {
                 {
                     "t": "tip",
                     "icon": "info",
-                    "title": ("推广", "Sponsored"),
+                    "title": ("aff", "aff"),
                     "text": (
-                        "JZHANG 是本站站长自己的 Sendwave 邀请码。你用它完成首笔有效汇款，站长也会拿到 Sendwave "
-                        "给推荐人的抵扣额度。填别人的有效邀请码同样能拿到首汇奖励。",
-                        "JZHANG is the site owner's own Sendwave referral code. When you complete your first "
-                        "valid transfer with it, the owner gets Sendwave's referrer credit. Anyone else's valid code "
+                        "JZHANG 是我的 Sendwave 邀请码。你用它完成首笔有效汇款，我也会拿到 Sendwave 给推荐人的转账抵扣。"
+                        "填别人的有效邀请码同样能拿到首汇奖励。",
+                        "JZHANG is my Sendwave referral code. When you complete your first "
+                        "valid transfer with it, I get Sendwave's referrer credit. Anyone else's valid code "
                         "gets you the same first-transfer reward.",
                     ),
                 },

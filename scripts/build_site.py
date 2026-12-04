@@ -5862,7 +5862,7 @@ def _gd_block_html(block: dict, is_en: bool, lang: str, need_deal) -> str:
         # 推广链接必须可见标注，不能只靠 disclosure 页。按钮与字样都是 .gd-sponsor-*，
         # 暖橙实心 + 浅桃底，和指南页其余块同一套材质。
         note = _gd(block["note"], is_en)
-        tag = "Sponsored" if is_en else "推广"
+        tag = "aff"
         return (
             f'<div class="gd-sponsor">'
             f'<a class="gd-sponsor-btn" href="{e(block["href"])}" target="_blank" '
