@@ -6044,7 +6044,8 @@ def render_prose_guide_page(guide: dict, deals_by_id: dict, en_map: dict, today,
         None,
     )
     cta_deal_html = ""
-    if cta_deal:
+    # 2026-12-05 用户：页底「相关详情」按钮全部指南统一去掉（正文条目已有链接；cta.deal 文案保留不渲染）。
+    if False and cta_deal:
         cta_deal_html = (
             f'<a href="/{e(deal_path(cta_deal, lang))}">{icon("bank", "gd-cta-i")}'
             f'{e(_gd(guide["cta"]["deal"], is_en))}</a>'

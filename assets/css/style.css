@@ -4879,3 +4879,11 @@ html[lang="en"] .gd-points b::after{ content: ": "; }
   .gd-links li, .gd-links li:last-child{ font-size: 14.5px; padding: 4px 0 4px 13px; }
   .gd-ans{ padding: 5px 0; }
 }
+
+/* 2026-12-05 用户：指南页「来源与参考」行距收紧、字号缩小（只作用于 refs 列表） */
+.gd-links.gd-refs li, .gd-links.gd-refs li:last-child{ padding: 2px 0 2px 13px; font-size: 13px; line-height: 1.55; }
+.gd-links.gd-refs li::before{ top: 2px; font-size: 11px; line-height: 1.55; }
+.gd-links.gd-refs .gd-link-t{ font-weight: 500; }
+@media (max-width: 768px){
+  .gd-links.gd-refs li, .gd-links.gd-refs li:last-child{ padding: 2px 0 2px 12px; font-size: 13px; line-height: 1.55; }
+}
