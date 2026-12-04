@@ -2756,6 +2756,24 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://bricksub.com/d/vodafone-de-callya-classic-esim/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/vodafone-de-callya-classic-esim/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/vodafone-de-callya-classic-esim/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/d/vodafone-de-callya-classic-esim/"/>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://bricksub.com/en/d/vodafone-de-callya-classic-esim/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/vodafone-de-callya-classic-esim/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/vodafone-de-callya-classic-esim/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/d/vodafone-de-callya-classic-esim/"/>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://bricksub.com/d/tradingview-cme-the-leap-nov2026/</loc>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/tradingview-cme-the-leap-nov2026/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/tradingview-cme-the-leap-nov2026/"/>
@@ -4029,24 +4047,6 @@
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/uob-evol-singsaver-400-sg/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/uob-evol-singsaver-400-sg/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/d/uob-evol-singsaver-400-sg/"/>
-    <lastmod>2026-11-28</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.3</priority>
-  </url>
-  <url>
-    <loc>https://bricksub.com/d/etrade-premium-savings-200/</loc>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/etrade-premium-savings-200/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/etrade-premium-savings-200/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/d/etrade-premium-savings-200/"/>
-    <lastmod>2026-11-28</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.3</priority>
-  </url>
-  <url>
-    <loc>https://bricksub.com/en/d/etrade-premium-savings-200/</loc>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/etrade-premium-savings-200/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/etrade-premium-savings-200/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/d/etrade-premium-savings-200/"/>
     <lastmod>2026-11-28</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>

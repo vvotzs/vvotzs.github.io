@@ -679,6 +679,11 @@ ELIG.update(
             "identity": "none", "platform": ["web"],
             "funding": "min_deposit", "geo": ["GB"],
         },
+        # 2026-12-05：Vodafone 德国 CallYa Classic（0€ 开卡、德国法定实名，护照视频认证可选）
+        "vodafone-de-callya-classic-esim": {
+            "identity": "photo_id", "platform": ["web"],
+            "funding": "min_deposit", "geo": ["DE"],
+        },
         "chattr-freedom-one-black-friday-80": {
             "identity": "email", "platform": ["web"],
             "funding": "paid_plan", "geo": ["GB"],
