@@ -14607,6 +14607,49 @@
   "cn_usable": false
  },
  {
+  "id": "taaft-free-ai-video-generator",
+  "dedup_key": "taaft|ai|global|free-ai-video-generator",
+  "title": "[全球]TAAFT免费AI视频生成器：登录每天100条、可商用（文生/图生视频，单条约8秒）",
+  "brand": "TAAFT",
+  "domain": "theresanaiforthat.com",
+  "category": "ai",
+  "value": "每天 100 条 AI 视频（单条约 8 秒）",
+  "value_num": 10,
+  "cost": "真正免费",
+  "highlight": "AI 工具目录站 There's An AI For That（TAAFT）自家的 Video generator：登录后每天免费生成 100 条约 8 秒的短视频，支持文生视频、最多 6 张参考图与配音音频，官方写明生成内容可免费商用",
+  "regions": "[全球] 用 Google 或 Facebook 登录 TAAFT 账号即可用",
+  "start": "",
+  "end": "",
+  "verified": true,
+  "last_verified": "2026-12-04",
+  "content": "TAAFT 官方迷你工具 Video generator 页面标注 Free、每天 100 条视频、需登录、可免费商用，并写明「Generated content is 100% free to use, including commercial use.」。输入文字描述或上传图片即可生成约 8 秒短视频；可上传最多 6 张参考图（PNG/JPG/WebP，单张 ≤16MB，作参考而非首帧）和 1 段 MP3/WAV 音频（≤5MB，只取前 15 秒）；Quality 模型支持用标签写台词；可选横屏或竖屏，可开 Enhance my prompt 改写提示词。生成需排队，可离开页面等通知。",
+  "conditions": "需用 Google 或 Facebook 登录 TAAFT 账号；每天最多 100 条；单条约 8 秒；带音频或台词的视频走 Quality 模型；官方适用合理使用条款，检测到自动化或违反服务条款的使用会暂停访问。",
+  "steps": [
+   "打开 TAAFT Video generator 页面（theresanaiforthat.com/@taaft/video-generator/）",
+   "用 Google 或 Facebook 登录 TAAFT 账号",
+   "写提示词，按需上传参考图或音频，选横屏或竖屏",
+   "点 Generate 排队生成，完成后下载"
+  ],
+  "url": "https://theresanaiforthat.com/@taaft/video-generator/",
+  "source": "TAAFT 官方 Video generator 页面（theresanaiforthat.com/@taaft/video-generator/，2026-12-04 实读：Free、100 videos per day、Sign-in required、Free commercial use，「Generated content is 100% free to use, including commercial use.」；6 张参考图、MP3/WAV 音频只取前 15 秒、Quality 模型台词标签、横竖屏、Enhance my prompt、单条约 8 秒、Fair use terms）+ TAAFT newsletter 2026-10-01",
+  "risk": "免费额度和规则可随时调整；单条约 8 秒；高峰排队可能较久；禁止自动化批量，违者会被暂停访问；平台提示站内生成内容是公开的，别上传隐私或敏感素材。",
+  "status": "active",
+  "added": "2026-12-04",
+  "added_at": "2026-12-04T00:00:00+08:00",
+  "kyc_level": "none",
+  "utility": 0,
+  "identity_requirement": "email",
+  "residency_requirement": "none",
+  "platform_requirement": [
+   "web"
+  ],
+  "phone_requirement": "none",
+  "funding_requirement": "none",
+  "geo_restriction": [
+   "GLOBAL"
+  ]
+ },
+ {
   "id": "touch-lebanon-magic-welcome-3gb",
   "dedup_key": "touch|esim|lb|lebanon-magic-welcome-3gb",
   "title": "[黎巴嫩]touch新卡欢迎礼：3GB/月×3个月（$7买Magic预付费卡）",

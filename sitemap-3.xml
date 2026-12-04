@@ -2,6 +2,24 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
+    <loc>https://bricksub.com/d/airtel-jio-bogo-recharge/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/airtel-jio-bogo-recharge/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/airtel-jio-bogo-recharge/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/d/airtel-jio-bogo-recharge/"/>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://bricksub.com/en/d/airtel-jio-bogo-recharge/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/airtel-jio-bogo-recharge/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/airtel-jio-bogo-recharge/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/d/airtel-jio-bogo-recharge/"/>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://bricksub.com/d/shandun-us-8off-4usd/</loc>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/shandun-us-8off-4usd/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/shandun-us-8off-4usd/"/>
@@ -4030,24 +4048,6 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/moomoo-sg-singsaver-130/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/d/moomoo-sg-singsaver-130/"/>
     <lastmod>2026-11-30</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.3</priority>
-  </url>
-  <url>
-    <loc>https://bricksub.com/d/dartnode-black-friday-giveaway/</loc>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/dartnode-black-friday-giveaway/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/dartnode-black-friday-giveaway/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/d/dartnode-black-friday-giveaway/"/>
-    <lastmod>2026-11-29</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.3</priority>
-  </url>
-  <url>
-    <loc>https://bricksub.com/en/d/dartnode-black-friday-giveaway/</loc>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/dartnode-black-friday-giveaway/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/dartnode-black-friday-giveaway/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/d/dartnode-black-friday-giveaway/"/>
-    <lastmod>2026-11-29</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>

@@ -12308,5 +12308,21 @@
   ],
   "risk": "No official offer terms: the full country list, when the 3 days start, new-user limits, and whether a number or hotspot is included are unverified; no end date, so it may disappear anytime; 1GB only covers maps and messaging.",
   "source": "BeachSIM homepage and site-wide banner (beachsim.com, read 2026-12-03: up to 1GB free for 3 days after installing the app, \"wherever you are\"; FAQ and terms carry no offer terms)"
+ },
+ "taaft-free-ai-video-generator": {
+  "title": "[Global] TAAFT free AI video generator: 100 videos a day after sign-in, commercial use allowed",
+  "highlight": "There's An AI For That (TAAFT) runs its own Video generator: sign in and make up to 100 short videos of about 8 seconds a day for free, from text, up to 6 reference images and an audio clip, and TAAFT says the output is free for commercial use",
+  "regions": "[Global] Sign in to TAAFT with Google or Facebook",
+  "value": "100 AI videos a day (about 8 seconds each)",
+  "content": "TAAFT's official Video generator mini tool is labelled Free, 100 videos per day, sign-in required and free commercial use, and states \"Generated content is 100% free to use, including commercial use.\" Describe a scene or upload pictures to get a clip of about 8 seconds; add up to 6 reference images (PNG, JPG or WebP up to 16MB each, used as references rather than the first frame) and one MP3 or WAV clip up to 5MB, of which the first 15 seconds are used. The Quality model handles spoken lines written in tags, and you can pick landscape or portrait and let Enhance my prompt rewrite the prompt. Jobs wait in a queue and you can leave the page until it is ready.",
+  "conditions": "Sign in to a TAAFT account with Google or Facebook; up to 100 videos a day, about 8 seconds each; videos with audio or speech use the Quality model; fair use terms apply and access is suspended for automation or other use that breaks the terms.",
+  "steps": [
+   "Open the TAAFT Video generator page (theresanaiforthat.com/@taaft/video-generator/)",
+   "Sign in to TAAFT with Google or Facebook",
+   "Write a prompt, add reference images or audio if needed, and choose landscape or portrait",
+   "Click Generate, wait in the queue and download the result"
+  ],
+  "risk": "The free allowance and rules can change at any time; each clip is about 8 seconds; queues can be long at busy times; automated or bulk use is banned and gets access suspended; TAAFT notes that content made on the platform is public, so keep private or sensitive material out.",
+  "source": "TAAFT official Video generator page (theresanaiforthat.com/@taaft/video-generator/, read 2026-12-04: Free, 100 videos per day, sign-in required, free commercial use, \"Generated content is 100% free to use, including commercial use.\"; 6 reference images, MP3/WAV audio with the first 15 seconds used, Quality-model speech tags, landscape or portrait, Enhance my prompt, about 8 seconds per clip, fair use terms) + TAAFT newsletter 2026-10-01"
  }
 }
