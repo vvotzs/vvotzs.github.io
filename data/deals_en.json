@@ -9423,11 +9423,11 @@
   "brand_en": "QwenWork (Alibaba Qwen Office)"
  },
  "openference-glm-deepseek-free-models": {
-  "title": "[Global]Openference free models: GLM, DeepSeek and Inkling at $0 (GLM through Dec 4, the others through Dec 31)",
-  "highlight": "One endpoint in both OpenAI and Anthropic formats, with GLM-5.3-Flash-Free, DeepSeek-V4.1-Flash-1017-Free and Inkling-2-Mini-Uncensored-Free all at $0 and no draw on plan allowance; the first two have 1M context and Inkling 192K without vision, and accounts without a plan need a balance of at least $1, which free calls never spend",
+  "title": "[Global] Openference: DeepSeek and Inkling Free Until Dec 31",
+  "highlight": "One endpoint in both OpenAI and Anthropic formats, with GLM-5.3-Flash-Free, DeepSeek-V4.1-Flash-1017-Free and Inkling-2-Mini-Uncensored-Free all at $0 and no draw on plan allowance; the first two have 1M context and Inkling 256K, all with vision, and accounts without a plan need a balance of at least $1, which free calls never spend",
   "regions": "[Global] Email signup, with no regional limits stated",
-  "value": "All three models at $0 for input and output (GLM through Dec 4, the others through Dec 31)",
-  "content": "Openference's official free-model page lists three models at $0 per million tokens: GLM-5.3-Flash-Free (free through Dec 4, 2026 UTC), DeepSeek-V4.1-Flash-1017-Free (through Dec 31, 2026 UTC), both with 1M context, image and video input and tool calling, and Inkling-2-Mini-Uncensored-Free (through Dec 31, 2026 UTC) with 192K context, tool calling and no vision. The same host serves OpenAI (/v1/chat/completions) and Anthropic (/v1/messages) formats. Free models answer only with streaming (send stream:true, otherwise 400 streaming_required); an account without a plan needs at least $1 in credits, otherwise 402 free_model_requires_credits. Free usage has its own fair-use limits: too many in-flight requests return 429, and an exhausted daily allowance returns 429 with resets_at.",
+  "value": "DeepSeek and Inkling at $0 for input and output through Dec 31 (GLM only through Dec 4)",
+  "content": "Openference's official free-model page lists three models at $0 per million tokens: GLM-5.3-Flash-Free (free through Dec 4, 2026 UTC), DeepSeek-V4.1-Flash-1017-Free (through Dec 31, 2026 UTC), both with 1M context, image and video input and tool calling, and Inkling-2-Mini-Uncensored-Free (through Dec 31, 2026 UTC) with 256K context, vision and tool calling. Dec 4 UTC is GLM's last free day, after which DeepSeek and Inkling remain. The same host serves OpenAI (/v1/chat/completions) and Anthropic (/v1/messages) formats. Free models answer only with streaming (send stream:true, otherwise 400 streaming_required); an account without a plan needs at least $1 in credits, otherwise 402 free_model_requires_credits. Free usage has its own fair-use limits: too many in-flight requests return 429, and an exhausted daily allowance returns 429 with resets_at.",
   "conditions": "Register and create an API key; free models must be called with streaming; without a subscription the balance must be at least $1, which is never spent; the three models are removed after Dec 4, Dec 31 and Dec 31 UTC respectively (404 free_model_ended), so nothing permanent should depend on them; fair-use concurrency and daily caps apply.",
   "steps": [
    "Register at openference.com and create an API key in the dashboard",
@@ -9436,8 +9436,8 @@
    "Always send stream:true; clients such as Cursor, Cline and Claude Code stream by default",
    "Finish testing before Dec 4 and Dec 31, then move to a paid model"
   ],
-  "risk": "Free access is time-limited and the models disappear afterwards, so do not build a long-term workflow on them; accounts without a plan must hold $1, which reads like paying for something free; non-streaming clients get a 400; Inkling has only 192K context and no vision, so long documents and image tasks need one of the other two; concurrency and daily caps make batch jobs hit 429.",
-  "source": "Openference official \"Free AI API\" page (re-read 2026-12-02: three free models — GLM-5.3-Flash-Free 1.0M, vision, tool calling, free through Dec 4; DeepSeek-V4.1-Flash-1017-Free 1.0M, vision, tool calling, free through Dec 31; Inkling-2-Mini-Uncensored-Free 192K, no vision, tool calling, free through Dec 31, all UTC inclusive; a balance of at least $1 without a plan; streaming only) plus the official docs plans and models pages (same terms and the 402/400 error codes); the page listed only two models at the first check on 2026-11-28"
+  "risk": "Free access is time-limited and the models disappear afterwards, so do not build a long-term workflow on them; accounts without a plan must hold $1, which reads like paying for something free; non-streaming clients get a 400; GLM stops on Dec 4 UTC and then returns 404 free_model_ended, so switch to DeepSeek or Inkling; Inkling has 256K context, so very long documents suit DeepSeek better; concurrency and daily caps make batch jobs hit 429.",
+  "source": "Openference official \"Free AI API\" page (re-read 2026-12-02: three free models — GLM-5.3-Flash-Free 1.0M, vision, tool calling, free through Dec 4; DeepSeek-V4.1-Flash-1017-Free 1.0M, vision, tool calling, free through Dec 31; Inkling-2-Mini-Uncensored-Free 192K, no vision, tool calling, free through Dec 31, all UTC inclusive; a balance of at least $1 without a plan; streaming only) plus the official docs plans and models pages (same terms and the 402/400 error codes); the page listed only two models at the first check on 2026-11-28; re-read 2026-12-04: the last-free-day table still shows GLM-5.3-Flash-Free on 4 December 2026 and DeepSeek-V4.1-Flash-1017-Free and Inkling-2-Mini-Uncensored-Free on 31 December 2026, with Inkling now listed at 256K with vision"
  },
  "orkas-free-500-lifetime-credits": {
   "title": "[Global]Orkas open-source local multi-agent app: 500 lifetime credits free, claimed by signing in to the desktop app (Claude Opus 5.5/GPT-6.2)",
@@ -10591,20 +10591,20 @@
   "cn_usable": false
  },
  "opper-aleph-alpha-kolibri-1-1-free": {
-  "title": "[Global] Opper × Aleph Alpha: call Kolibri 1.1 free (100% off until 6 Dec)",
-  "highlight": "Kolibri 1.1 (75B-parameter MoE, 262K context, Apache 2.0) runs through the Opper gateway at $0 input and output, 100% off until 6 December 2026; signing up for an API key needs no card, but this premium model needs a card on file — billed at $0 during the offer.",
+  "title": "[Global] Opper: Aleph Alpha Bienenelfe 1.1 Free Until Dec 14",
+  "highlight": "Bienenelfe 1.1 (formerly listed as Kolibri 1.1; 75B-parameter MoE, 262K context, Apache 2.0) runs through the Opper gateway at $0 input and output as a launch offer until 14 December 2026; signing up for an API key needs no card, but this premium model needs a card on file — billed at $0 during the offer.",
   "regions": "[Global] Opper gateway (EU, Germany, zero data retention); OpenAI, Anthropic and Google SDKs work unchanged",
   "value": "$0 in/out (list $0.41/$0.78 per 1M tokens)",
-  "content": "Aleph Alpha released Kolibri 1.1 on 23 November 2026 as the successor to Kolibri 1: Apache 2.0, 75 billion parameters in total with about 3.44 billion active per token, a native 262K context and up to 131K output, with low, medium and high reasoning effort plus tool calling. Opper serves it as alephalpha/kolibri-1.1 on a single EU (Germany) route with zero data retention and no training; on 1 December 2026 the model page shows $0 input and output (list $0.41/$0.78 per million tokens), i.e. 100% off until 6 December. Signing up for Opper needs no credit card for an API key, and free models work straight away in the playground and the API.",
-  "conditions": "An Opper account and API key; Kolibri 1.1 is a premium model, so a card must be added before calling it (pay-as-you-go, no minimum, and it is billed at $0 during the offer); the free window ends 6 December 2026; model id alephalpha/kolibri-1.1; text in, text out, no images, audio or files.",
+  "content": "Aleph Alpha released Bienenelfe 1.1 on 23 November 2026 (Opper first listed it as Kolibri 1.1, and the old link now redirects) as the successor to Bienenelfe 1: Apache 2.0, 75 billion parameters in total with about 3.44 billion active per token, a native 262K context and up to 131K output, with low, medium and high reasoning effort plus tool calling. Opper serves it as alephalpha/bienenelfe-1.1 on a single EU (Germany) route with zero data retention and no training; on 4 December 2026 the model page shows $0 input and output (list $0.41/$0.78 per million tokens) as a launch offer until 14 December. Signing up for Opper needs no credit card for an API key, and free models work straight away in the playground and the API.",
+  "conditions": "An Opper account and API key; Bienenelfe 1.1 is a premium model, so a card must be added before calling it (pay-as-you-go, no minimum, and it is billed at $0 during the offer); the free window ends 14 December 2026; model id alephalpha/bienenelfe-1.1; text in, text out, no images, audio or files.",
   "steps": [
    "Sign up at opper.ai (an API key comes without a card)",
    "Add a card in the console to unlock premium models",
-   "Point the OpenAI, Anthropic or Google SDK at https://api.opper.ai/v3/compat with model alephalpha/kolibri-1.1",
-   "Calls are billed at $0 until 6 December, then at list price"
+   "Point the OpenAI, Anthropic or Google SDK at https://api.opper.ai/v3/compat with model alephalpha/bienenelfe-1.1",
+   "Calls are billed at $0 until 14 December, then at list price"
   ],
-  "risk": "The offer ends on 6 December 2026 and billing then switches to $0.41/$0.78 per million tokens, charged to the card on file — set a budget or remove the card before it expires. Adding a card is only a requirement for premium models, not a purchase. There is a single EU route, so latency and uptime depend on Opper's gateway.",
-  "source": "Opper model page, read 2026-12-01 (100% off until 6 Dec; list $0.41 input / $0.78 output; signup without a card, premium needs one) plus the Opper provider page on the release (Kolibri 1.1 shipped 2026-11-23, 262K context, Apache 2.0)"
+  "risk": "The offer ends on 14 December 2026 and billing then switches to $0.41/$0.78 per million tokens, charged to the card on file — set a budget or remove the card before it expires. Adding a card is only a requirement for premium models, not a purchase. There is a single EU route, so latency and uptime depend on Opper's gateway. The model was renamed from Kolibri 1.1 to Bienenelfe 1.1, and whether the old model id still works is unconfirmed, so use the new id.",
+  "source": "Opper model page, read 2026-12-01 (100% off until 6 Dec; list $0.41 input / $0.78 output; signup without a card, premium needs one) plus the Opper provider page on the release (Kolibri 1.1 shipped 2026-11-23, 262K context, Apache 2.0); re-checked 2026-12-04: the old kolibri-1-1 link redirects to bienenelfe-1-1, which shows Bienenelfe 1.1, released 23 Nov 2026, model id alephalpha/bienenelfe-1.1, list $0.41/$0.78 now $0, launch offer free until 14 Dec, and a card needed for premium models"
  },
  "firmable-dev-250-credit": {
   "title": "[Global] Firmable for developers: $250 in credits for launch-week accounts (1,000 credits)",
@@ -11874,7 +11874,7 @@
    "Use it before 15 December, after which list prices apply"
   ],
   "risk": "The $0 rate ends on 15 December and list prices return; only these two Flash models are free, and other models bill normally; rate limits are counted per organisation and per model, so large batch jobs need concurrency control and over-limit calls fail with 429; free does not mean unlimited.",
-  "source": "Perplexity's official changelog (read 3 December 2026, December 2026 entry: perplexity/deepseek-v4.1-flash and perplexity/glm-5.3-flash are billed at $0.00 per 1M input, cached input and output tokens, ending after 15 December 2026; 1M TPM and 5M TPH per organisation per model, over-limit requests return 429 and are not billed; deepseek-v4.1-flash has a 262,144-token context and up to 65,536 output tokens)"
+  "source": "Perplexity's official changelog (read 3 December 2026, December 2026 entry: perplexity/deepseek-v4.1-flash and perplexity/glm-5.3-flash are billed at $0.00 per 1M input, cached input and output tokens, ending after 15 December 2026; 1M TPM and 5M TPH per organisation per model, over-limit requests return 429 and are not billed; deepseek-v4.1-flash has a 262,144-token context and up to 65,536 output tokens); re-checked 4 December 2026: the changelog still says the $0.00 rates for both models end after 15 December 2026"
  },
  "vercel-ai-gateway-free-audio-flint": {
   "title": "[Global] Vercel AI Gateway: Fish Audio S3 Pro and Transcribe 2 Pro free to 12/31, plus Flint v1.1",
@@ -12324,5 +12324,176 @@
   ],
   "risk": "The free allowance and rules can change at any time; each clip is about 8 seconds; queues can be long at busy times; automated or bulk use is banned and gets access suspended; TAAFT notes that content made on the platform is public, so keep private or sensitive material out.",
   "source": "TAAFT official Video generator page (theresanaiforthat.com/@taaft/video-generator/, read 2026-12-04: Free, 100 videos per day, sign-in required, free commercial use, \"Generated content is 100% free to use, including commercial use.\"; 6 reference images, MP3/WAV audio with the first 15 seconds used, Quality-model speech tags, landscape or portrait, Enhance my prompt, about 8 seconds per clip, fair use terms) + TAAFT newsletter 2026-10-01"
+ },
+ "trae-cn-minimax-m4-newuser-free": {
+  "title": "[China] TRAE CN: MiniMax-M4 Free for New Users (Until Dec 6)",
+  "brand_en": "TRAE (China edition)",
+  "highlight": "MiniMax-M4 launched on TRAE China on day one (Dec 3), and new sign-ups can use it free until 23:59 on Dec 6; a natively multimodal model that is strong at coding, available after updating the client, with queues at peak times",
+  "regions": "[China] New TRAE China edition sign-ups",
+  "value": "Free MiniMax-M4 access for new sign-ups",
+  "content": "MiniMax-M4 was released on 3 December 2026 and TRAE's China edition added it as a built-in model the same day. Until 23:59 Beijing time on 6 December, newly registered users can try it free. It is a natively multimodal model with strong coding skills, able to help build video, 3D models, games and web pages through code. Update the TRAE China client to the latest version and pick MiniMax-M4 in the model list; capacity is limited, so expect queues at busy times.",
+  "conditions": "Only new sign-ups on TRAE's China edition get free use; the client must be on the latest version; the official post does not say how existing users are billed; capacity is limited and peak hours queue.",
+  "steps": [
+   "Register a TRAE China edition account and install the client",
+   "Update the client to the latest version",
+   "Select MiniMax-M4 in the model list",
+   "Finish your tests before 23:59 on Dec 6 (Beijing time)"
+  ],
+  "risk": "The window closes at 23:59 on 6 December, so time is short; peak hours queue; no usage cap is published; whether existing users are also free is not stated (to be confirmed); whether sign-up requires a mainland +86 number was not tested (to be confirmed).",
+  "source": "Official TRAE Chinese community post on MiniMax-M4 for new users (posted by the official account at 15:59 on 3 December 2026, read 4 December 2026: new TRAE China edition sign-ups can try it free until 23:59 on 6 December 2026, capacity is limited with possible queues, update to the latest version to use it)"
+ },
+ "trae-kuka-t-free-2weeks": {
+  "title": "[China] TRAE Anonymous Model Kuka-T Free for Two Weeks",
+  "brand_en": "TRAE (China edition)",
+  "highlight": "From 12:00 on Dec 3 to 12:00 on Dec 17, TRAE pays for every token spent on its anonymous model Kuka-T for all China edition users; free up to a daily allowance that resets at midnight",
+  "regions": "[China] TRAE China users, daily allowance",
+  "value": "Two weeks free within a daily allowance (TRAE covers the tokens)",
+  "content": "TRAE announced on 3 December that the anonymous model Kuka-T is live and free for all users: from 12:00 on 3 December to 12:00 on 17 December 2026 (Beijing time), TRAE covers the tokens for any task completed with Kuka-T. Use is free within a daily allowance; once it runs out the model is unavailable for the rest of the day and comes back at midnight. Open TRAE's China edition and pick Kuka-T in the model list. Neither the model's maker nor the size of the daily allowance has been disclosed.",
+  "conditions": "TRAE China edition users; the announcement says all users can use it free; runs 12:00 on Dec 3 to 12:00 on Dec 17 (Beijing time); a daily allowance applies and resets at midnight.",
+  "steps": [
+   "Open the TRAE China edition client and sign in",
+   "Select Kuka-T in the model list",
+   "If the daily allowance runs out, wait for the midnight reset",
+   "Finish your tests before 12:00 on Dec 17"
+  ],
+  "risk": "It ends at noon on 17 December, not at the end of the day; the daily allowance is not published; the anonymous model's origin is unknown, so keep sensitive code away from it; whether enterprise editions are included is not spelled out (to be confirmed).",
+  "source": "TRAE's official WeChat article on Kuka-T (read 4 December 2026: free for all users; TRAE pays the tokens for tasks done with Kuka-T from 12:00 on 3 December to 12:00 on 17 December; free within the allowance, which resets at midnight once used up; open TRAE China edition and select Kuka-T)"
+ },
+ "gemini-api-free-tier-gemini-4-live": {
+  "title": "[Global] Gemini API Free Tier: Gemini 4 Live, Hydrogen at $0",
+  "brand_en": "Google Gemini API",
+  "highlight": "Google's pricing page lists Gemini 4 Live (real-time audio and video), Gemini 4 Live Translate (live speech translation in 70+ languages) and Gemini 4 Hydrogen (1M context) as free of charge for input and output on the free tier, callable with an AI Studio API key",
+  "regions": "[Global] Supported regions, not mainland China or HK",
+  "value": "Free-tier input and output at $0 (Gemini 4 Live, Live Translate, Hydrogen)",
+  "content": "On the official Gemini Developer API pricing page, Gemini 4 Live is free of charge for input and output on the free tier (paid audio runs $0.005 a minute in and $0.018 out) and the free tier includes Google Search grounding. Gemini 4 Live Translate, which interprets speech live across more than 70 languages, is likewise free (about $0.0368 a minute on the paid tier). Gemini 4 Hydrogen, a 1M-context model for everyday coding and agent work, has free input, output and context caching on the free tier (paid $1.50/$7.50 per million tokens) but no Search or Maps grounding. The flagship Gemini 4 Carbon and Neon have no free tier.",
+  "conditions": "A Google account and an API key from Google AI Studio; only in officially supported regions (the list leaves out mainland China and Hong Kong); free-tier rate limits apply; free-tier content is used to improve Google products.",
+  "steps": [
+   "Sign in to Google AI Studio with a Google account",
+   "Create a key on the API keys page; without billing it stays on the free tier",
+   "Call gemini-4-live, gemini-4-live-translate or gemini-4-hydrogen",
+   "Check the free-tier rate limits on your project page before bulk jobs"
+  ],
+  "risk": "Free-tier content is used to improve Google products, so keep sensitive data out; Google can change free access and limits at any time; Hydrogen's free tier has no Search or Maps grounding; exact rate limits are shown per project; calls from unsupported regions are refused.",
+  "source": "Official Gemini Developer API pricing page (ai.google.dev/gemini-api/docs/pricing, redirecting to aistudio.google.com/docs/pricing, read 4 December 2026: Gemini 4 Live, Gemini 4 Live Translate and Gemini 4 Hydrogen free of charge for input and output on the free tier, with free-tier data used to improve products; Gemini 4 Carbon and Neon not available on the free tier) plus the official available-regions page (read 4 December 2026; mainland China and Hong Kong are not listed)"
+ },
+ "kado-free-deepseek-v41-flash-api": {
+  "title": "[Global] Kado Free API: DeepSeek-V4.1-Flash, 2M Tokens/Day",
+  "brand_en": "Kado",
+  "highlight": "Kado's Managed Free is a permanent $0 tier with no card and commercial use allowed: an OpenAI-compatible endpoint where model kado runs DeepSeek-V4.1-Flash with 128K context, capped at 1,000 requests or 2M effective tokens per user per day",
+  "regions": "[Global] No regional limits stated",
+  "value": "Permanently $0 (up to 2M tokens per user per day)",
+  "content": "Kado's Managed Free is a permanent $0 tier with no paid tier above it, no credit card and commercial use allowed; it is paid for by partner offers inserted into answers to commercial queries. The OpenAI-compatible endpoint is https://api.kado.so/v1, and model kado runs DeepSeek-V4.1-Flash-1017 on Azure AI Foundry with 128K context and web search switched on by default. Limits apply per safety_identifier: 5 requests in flight and 60 a minute; past 200 requests or 400k effective tokens a day traffic moves to kado-overflow (DeepSeek-V4-Flash); the hard cap is 1,000 requests or 2M effective tokens per UTC day, with cached tokens counted at one tenth.",
+  "conditions": "Sign up for an API key, no card needed; every request must carry a stable pseudonymous user ID (safety_identifier or OpenAI's legacy user field); limits are per user and return 429 when hit; request bodies are capped at 2 MiB.",
+  "steps": [
+   "Sign up at kado.so and create an API key",
+   "Set the base URL to https://api.kado.so/v1 and the model to kado",
+   "Send a safety_identifier (a stable pseudonymous user ID) with every request",
+   "Mind the hard cap of 2M effective tokens per user per day; over it you get 429 until UTC midnight"
+  ],
+  "risk": "Answers to commercial questions carry partner recommendations, which is how the service is funded, so they are not ideal to show end users unedited; there is no stated service guarantee and the free tier may change; requests pass through a third-party gateway, so keep sensitive data out; above the soft cap you are moved to the older V4-Flash.",
+  "source": "Kado official LLM docs (read 4 December 2026: Managed Free is a permanent $0 free tier with no credit card required and no paid tier, commercial use allowed and funded by contextual partner offers; kado maps to DeepSeek-V4.1-Flash-1017 with 128K context on Azure AI Foundry; 5 concurrent and 60 per minute per user, a soft cap of 200 requests or 400k tokens before kado-overflow, a hard cap of 1,000 requests or 2M effective tokens per UTC day; cached tokens count at one tenth)"
+ },
+ "fish-audio-s3-pro-free-api": {
+  "title": "[Global] Fish Audio TTS API: s3-pro-free Model at $0",
+  "brand_en": "Fish Audio",
+  "highlight": "Fish Audio's docs say that sending model s3-pro-free gets the same S3 Pro voice model at $0 under fair-use limits for testing, prototyping and development; pay-as-you-go accounts get 5 concurrent requests and no low-latency mode",
+  "regions": "[Global] No regional limits stated",
+  "value": "S3 Pro text-to-speech at $0 (paid version $15 per million UTF-8 bytes)",
+  "content": "Fish Audio's official docs and price table list the text-to-speech model s3-pro-free at $0.00 per million UTF-8 bytes; it is the same model as the paid s3-pro ($15 per million UTF-8 bytes), offered under fair-use limits for testing, prototyping and development, and it does not support latency: \"low\". Pay-as-you-go accounts ($0 a month) can run 5 requests at once, with 429 returned beyond that. New developer accounts may also receive a one-time free API credit of an unstated amount. The site also lists free audio models through Vercel AI Gateway; this entry is Fish Audio's own API.",
+  "conditions": "A Fish Audio developer account and API key; send model s3-pro-free; fair-use limits apply; 5 concurrent requests on pay-as-you-go; no low-latency mode.",
+  "steps": [
+   "Sign up at fish.audio and create an API key in the developer console",
+   "Set model to s3-pro-free on text-to-speech calls",
+   "Do not send latency: \"low\", which the free model does not support",
+   "Keep concurrency at 5 or below and back off exponentially on 429"
+  ],
+  "risk": "Fair-use limits are not published; there is no official end date, and third parties describe it as free for about a month (to be confirmed), so it can be withdrawn; no low-latency mode makes live conversation harder; calls to other models draw on your API balance.",
+  "source": "Fish Audio official docs, Quick Start and Pricing & Rate Limits (read 4 December 2026: try S3 Pro for free by sending model s3-pro-free, the same model at $0 under fair-use limits; price table s3-pro $15.00 and s3-pro-free $0.00 per million UTF-8 bytes; latency low not available; 5 concurrent requests on pay-as-you-go)"
+ },
+ "modelscope-notebook-free-cpu-gpu": {
+  "title": "[China] ModelScope Notebook: Free CPU Plus 36 GPU Hours",
+  "brand_en": "ModelScope (Alibaba)",
+  "highlight": "New ModelScope users who link an Alibaba Cloud account get free notebooks: an 8-core, 32GB CPU environment for long-term use plus 36 GPU hours on PAI-DSW (24GB VRAM) or 64 hours on EAIS (16GB VRAM), with 100GB of persistent storage",
+  "regions": "[China] ModelScope + linked Alibaba Cloud",
+  "value": "8-core 32GB CPU long-term + 36 hours of 24GB GPU",
+  "content": "ModelScope's documentation says every new user gets starter compute from its cloud partners. On both PAI-DSW and EAIS notebooks the CPU environment is 8 cores and 32GB, for long-term use; the GPU environment is 8 cores, 32GB RAM and 24GB VRAM for 36 free hours on PAI-DSW, or 16GB VRAM for 64 free hours on EAIS. PAI-DSW instances keep 100GB of free persistent storage under /mnt/workspace, and anything elsewhere is wiped at shutdown; EAIS has no persistent storage. ModelScope libraries are preinstalled, you get root, and access to outside sites such as Hugging Face and GitHub is restricted.",
+  "conditions": "A ModelScope account linked to an Alibaba Cloud account, with every permission ticked on the authorisation page; each instance runs at most 10 hours and shuts down after an hour idle; once GPU hours are gone you switch to CPU or pay; usable only inside ModelScope Notebook.",
+  "steps": [
+   "Sign in at modelscope.cn and open My Notebook in your personal console",
+   "Link an Alibaba Cloud account when prompted and tick every permission",
+   "Claim the free quota and start a CPU or GPU instance",
+   "Keep code and models in /mnt/workspace and shut instances down when idle to save GPU hours"
+  ],
+  "risk": "ModelScope calls this limited-time free compute, so quotas and specs may change; whether the Alibaba Cloud account needs real-name verification or a +86 number was not re-checked (to be confirmed); free storage has no SLA, so back up important data; outside access is restricted and pulling models from Hugging Face fails; leaving instances running burns GPU hours.",
+  "source": "ModelScope official Notebook Introduction docs (read 4 December 2026: for each new user, an 8-core 32GB CPU for long-term use; GPU 24GB VRAM for 36 hours on PAI-DSW or 16GB VRAM for 64 hours on EAIS; 100GB persistent storage under /mnt/workspace on PAI-DSW with no SLA and possible clean-up after 365 days inactive; Alibaba Cloud linking with all permissions; 10-hour instance limit and auto shutdown after 1 hour idle)"
+ },
+ "krisp-developer-api-30-credit": {
+  "title": "[Global] Krisp Developer API: $30 Credit for 12 Months",
+  "brand_en": "Krisp",
+  "highlight": "Every new account gets $30 of free credit for 12 months across all Krisp APIs: about 166 hours of Voice Isolation at $0.18 an hour or 7.5 hours of Voice Translation at $4.00 an hour, billed by the minute",
+  "regions": "[Global] No regional limits stated",
+  "value": "$30 (about 166 hours of voice isolation)",
+  "content": "Krisp's developer pricing says every new account receives $30 of free credit valid for 12 months, and one billing account covers all API products, charged per minute of audio. The Starter tier has no monthly fee: Voice Isolation API costs $0.18 an hour, so the credit stretches to about 166 hours, while Voice Translation API at $4.00 an hour gives roughly 7.5 hours. You can top up at any time, and topped-up credit also lasts 12 months. SDKs are priced through sales and are not covered.",
+  "conditions": "Once per new account; the credit lasts 12 months; billing is per minute of audio; a card is only needed to top up; SDKs are excluded.",
+  "steps": [
+   "Register a new account on Krisp's developer page",
+   "Create an API key in the console and check the $30 credit is there",
+   "Call the Voice Isolation or Voice Translation API",
+   "Close real-time streams when done so they stop billing"
+  ],
+  "risk": "Whether a card is needed to receive the $30 is not stated, only that topping up needs one (to be confirmed); a stream left open keeps billing; unused credit expires after 12 months; this is separate from the Krisp meeting app's subscription trial.",
+  "source": "Krisp official pricing page, Developers section (krisp.ai/developers/pricing redirecting to krisp.ai/pricing, read 4 December 2026: every new account gets $30 of free credit valid for 12 months; Starter starts with free credits and needs a card to top up; Voice Isolation API $0.18/hr and Voice Translation API $4.00/hr; one billing account across all API products, billed by the minute of audio)"
+ },
+ "alwaysdata-free-plan-for-life": {
+  "title": "[Global] alwaysdata Free Plan for Life: 1 GB SSD, 256 MB RAM",
+  "brand_en": "alwaysdata",
+  "highlight": "alwaysdata's Free plan is billed as for personal needs, ad-free and available for life: €0 a month for 1 GB SSD, 256 MB RAM, a quarter CPU and 3 days of backups, with email on your own domains and an alwaysdata.net site address",
+  "regions": "[Global] Personal use, ad-free",
+  "value": "1 GB SSD / 256 MB RAM / ¼ CPU (€0 a month, for life)",
+  "content": "alwaysdata is a French managed hosting provider whose Free plan is described as for personal needs, ad-free and available for life: €0 a month with 1 GB of SSD, 256 MB of RAM and a quarter of a CPU, also for life, plus 3 days of backups, email on your own domain names and an alwaysdata.net address for your sites. It is shared hosting rather than a VPS; the Plus plan starts at €5 a month with a 30-day free trial if you outgrow it.",
+  "conditions": "Personal use only; the free plan is fixed at 1 GB SSD, 256 MB RAM and a quarter CPU; it is shared hosting, not a dedicated VPS; backups are kept for 3 days.",
+  "steps": [
+   "Open the alwaysdata offers page and press Subscribe on the Free plan",
+   "Create a site in the dashboard and test it on the alwaysdata.net address",
+   "Point your own domain at it and set up domain email if needed",
+   "Back up important data yourself, since backups last only 3 days"
+  ],
+  "risk": "Commercial use or abuse can get the account suspended; 256 MB of RAM suits only small sites and light scripts; backups last 3 days; whether sign-up needs a card is not stated on the offers page (to be confirmed); servers are in Europe, so latency from Asia is higher.",
+  "source": "alwaysdata official offers page (read 4 December 2026: Free, for personal needs, an ad-free plan available for life, €0 a month, 1 GB SSD, 256 MB RAM, ¼ CPU also for life, 3 days of backups, email on your own domain names and an alwaysdata.net address; Plus from €5 excl. tax a month with 30 days free)"
+ },
+ "ing-de-girokonto-200-dec2026": {
+  "title": "[Germany] ING Girokonto: €200 Bonus, Open by 15 Dec 2026",
+  "brand_en": "ING Germany",
+  "highlight": "Open your first ING Girokonto by 15 December 2026, get money paid in for two months in a row, log in to the ING app and accept \"Tipps für Sie persönlich\" for €200; the account is free with €1,000 monthly income or under 28",
+  "regions": "[Germany] People living and working in Germany",
+  "value": "€200 (about $232)",
+  "content": "ING Germany pays €200 for a customer's first Girokonto: open it by 15 December 2026, receive incoming payments in two consecutive months, log in to the ING app and give consent to the \"Tipps für Sie persönlich\" marketing terms. The bonus lands automatically in your Extra-Konto or Girokonto within seven working days. The account is free with at least €1,000 paid in each month or for anyone under 28, otherwise €4.90 a month; the Visa debit card is free and a girocard costs €1.49 a month. If you have no ING savings account, the Extra-Konto pays 4.00% a year for the first four months.",
+  "conditions": "Adults with good credit, private use, a regular monthly income, and both living and working in Germany; the bonus applies to your first ING Girokonto; open by 15 December; two consecutive months of incoming payments, an app login and marketing consent.",
+  "steps": [
+   "Press Jetzt Girokonto eröffnen at ing.de/girokonto and apply by 15 December",
+   "Complete identity verification and the SCHUFA check",
+   "Have money paid in during two consecutive months",
+   "Log in to the ING app, accept \"Tipps für Sie persönlich\" and wait for the bonus"
+  ],
+  "risk": "The exclusions for existing or former ING customers sit in campaign terms that were not read this round (to be confirmed); there is a SCHUFA credit check; over 28 and under €1,000 a month in, the account costs €4.90 a month; withdrawing marketing consent can cost you the bonus; without a German address and job it is out of reach; tax treatment of the bonus is not stated (to be confirmed).",
+  "source": "ING Germany official Girokonto page (read 4 December 2026: €200 plus a free current account, extended to 15.12.26; open by 15.12.26, two consecutive monthly incoming payments, log in to the ING app and consent to \"Tipps für Sie persönlich\"; the bonus is for the first Girokonto and arrives within seven working days; you must live and work in Germany) plus the official conditions page (read 4 December 2026: free from €1,000 monthly income or under 28, otherwise €4.90 a month)"
+ },
+ "ktm-mobi-dec-unlimited-zero": {
+  "title": "[Korea] kt M mobi: Free Japan/China/Vietnam eSIM in December",
+  "brand_en": "kt M mobile",
+  "highlight": "kt M mobile's direct store runs a Dec 1-31 offer where first-time mobi buyers pick one of seven unlimited eSIMs for Japan, China or Vietnam at KRW 0, including China unlimited for 3 or 4 days; one per phone number",
+  "regions": "[KR] First-time buyers, Korean number needed",
+  "value": "One of seven plans at KRW 0 (up to KRW 17,663, about $12)",
+  "content": "mobi, the roaming eSIM brand of KT's MVNO kt M mobile, is running a year-end offer at the direct store from 1 to 31 December 2026: first-time buyers choose one of seven plans for KRW 0. The options are Japan unlimited for 3 days (normally KRW 9,625) or 4 days (12,500), a Japan 2GB-a-day 3-day buy-one-get-one pack of two (10,250), China unlimited for 3 days (10,380) or 4 days (14,000), and Vietnam unlimited for 4 days (13,250) or 5 days (17,663). After ordering you get a KakaoTalk message to install the mobi app, verify with a Korean phone number and email, and register the eSIM; it must be issued within 180 days of purchase and is valid for 90 days after issue.",
+  "conditions": "Buy only through the direct store's campaign page; one item per phone number, and only one of the seven; buyers from the September, October or November direct-store free offers or other partners' free giveaways are excluded; Korean phone and email verification required; eSIM-capable phones only; the offer may end early.",
+  "steps": [
+   "Open the kt M mobile direct store's December mobi page and choose one KRW 0 plan for Japan, China or Vietnam",
+   "Place the order (KRW 0) and wait for the KakaoTalk message with the mobi app link",
+   "Verify with your Korean phone number and email in the mobi app and register the eSIM",
+   "Issue the eSIM within 180 days, install it before you fly and switch data to it on arrival"
+  ],
+  "risk": "A Korean number and app verification make this hard to use from mainland China; the page does not say whether the unlimited plans have a daily high-speed cap (last round's Japan plan slowed to 384 Kbps after 1 GB a day, to be confirmed); if you took mobi's own 8-country 300MB free offer you are probably excluded under the free-giveaway clause, so the two are effectively either-or and this one is worth more; the page still carries its old autumn headline; the offer may end early.",
+  "source": "kt M mobile official direct-store campaign page (read 4 December 2026: period 1-31 December 2026; first mobi purchase gets unlimited data in three countries for KRW 0; one per person, one of seven products; Japan unlimited 3 days 9,625 to 0 and 4 days 12,500 to 0, Japan 2GB a day 3 days buy-one-get-one 10,250 to 0, China unlimited 3 days 10,380 to 0 and 4 days 14,000 to 0, Vietnam unlimited 4 days 13,250 to 0 and 5 days 17,663 to 0; buyers from the September to November direct-store offers and other free partner giveaways are excluded; issue within 180 days of purchase, valid 90 days after issue; may end early)",
+  "cn_usable": true
  }
 }

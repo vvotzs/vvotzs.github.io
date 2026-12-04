@@ -42,7 +42,7 @@
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/category/crypto/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/category/crypto/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/category/crypto/"/>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
@@ -51,7 +51,7 @@
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/category/crypto/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/category/crypto/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/category/crypto/"/>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.7</priority>
   </url>
@@ -60,7 +60,7 @@
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/category/bank/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/category/bank/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/category/bank/"/>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
@@ -69,7 +69,7 @@
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/category/bank/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/category/bank/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/category/bank/"/>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.7</priority>
   </url>
@@ -78,7 +78,7 @@
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/category/cloud/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/category/cloud/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/category/cloud/"/>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
@@ -87,7 +87,7 @@
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/category/cloud/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/category/cloud/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/category/cloud/"/>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.7</priority>
   </url>
@@ -1618,6 +1618,24 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/ahamo-stella-ai-set-discount/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/d/ahamo-stella-ai-set-discount/"/>
     <lastmod>2026-11-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://bricksub.com/d/ing-de-girokonto-200-dec2026/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/ing-de-girokonto-200-dec2026/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/ing-de-girokonto-200-dec2026/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/d/ing-de-girokonto-200-dec2026/"/>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://bricksub.com/en/d/ing-de-girokonto-200-dec2026/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/ing-de-girokonto-200-dec2026/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/ing-de-girokonto-200-dec2026/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/d/ing-de-girokonto-200-dec2026/"/>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -3926,6 +3944,42 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://bricksub.com/d/modelscope-notebook-free-cpu-gpu/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/modelscope-notebook-free-cpu-gpu/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/modelscope-notebook-free-cpu-gpu/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/d/modelscope-notebook-free-cpu-gpu/"/>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://bricksub.com/en/d/modelscope-notebook-free-cpu-gpu/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/modelscope-notebook-free-cpu-gpu/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/modelscope-notebook-free-cpu-gpu/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/d/modelscope-notebook-free-cpu-gpu/"/>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://bricksub.com/d/krisp-developer-api-30-credit/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/krisp-developer-api-30-credit/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/krisp-developer-api-30-credit/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/d/krisp-developer-api-30-credit/"/>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://bricksub.com/en/d/krisp-developer-api-30-credit/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/krisp-developer-api-30-credit/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/krisp-developer-api-30-credit/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/d/krisp-developer-api-30-credit/"/>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://bricksub.com/d/qoder-cn-newuser-tmall-coffee/</loc>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/qoder-cn-newuser-tmall-coffee/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/qoder-cn-newuser-tmall-coffee/"/>
@@ -3994,60 +4048,6 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/genixnode-kvm-nvme-14-loc/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/d/genixnode-kvm-nvme-14-loc/"/>
     <lastmod>2026-11-22</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://bricksub.com/d/netfront-hk-kvm-1gb-bf2026/</loc>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/netfront-hk-kvm-1gb-bf2026/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/netfront-hk-kvm-1gb-bf2026/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/d/netfront-hk-kvm-1gb-bf2026/"/>
-    <lastmod>2026-12-02</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://bricksub.com/en/d/netfront-hk-kvm-1gb-bf2026/</loc>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/netfront-hk-kvm-1gb-bf2026/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/netfront-hk-kvm-1gb-bf2026/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/d/netfront-hk-kvm-1gb-bf2026/"/>
-    <lastmod>2026-12-02</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://bricksub.com/d/airvoice-us-free-trial-10gb/</loc>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/airvoice-us-free-trial-10gb/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/airvoice-us-free-trial-10gb/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/d/airvoice-us-free-trial-10gb/"/>
-    <lastmod>2026-12-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://bricksub.com/en/d/airvoice-us-free-trial-10gb/</loc>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/airvoice-us-free-trial-10gb/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/airvoice-us-free-trial-10gb/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/d/airvoice-us-free-trial-10gb/"/>
-    <lastmod>2026-12-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://bricksub.com/d/play-pl-prepaid-esim-rwk/</loc>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/play-pl-prepaid-esim-rwk/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/play-pl-prepaid-esim-rwk/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/d/play-pl-prepaid-esim-rwk/"/>
-    <lastmod>2026-12-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://bricksub.com/en/d/play-pl-prepaid-esim-rwk/</loc>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/play-pl-prepaid-esim-rwk/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/play-pl-prepaid-esim-rwk/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/d/play-pl-prepaid-esim-rwk/"/>
-    <lastmod>2026-12-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
