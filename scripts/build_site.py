@@ -96,6 +96,7 @@ from i18n import (  # noqa: E402
     GUIDE_FREE_ESIM,
     GUIDE_MAYA_REFERRAL_DITO,
     GUIDE_OPENCODE_FREE,
+    GUIDE_SENDWAVE_UK_MAYA,
     ascii_punct,
     CAT_EN,
     COST_EN,
@@ -4887,7 +4888,7 @@ def order_category_deals(deals: list[dict], slug: str, today=None) -> list[dict]
 # 所以值统一写成列表（顺序即页面上从上到下的顺序）。
 CAT_GUIDE_SLUGS = {
     "esim": ("free-esim-trials", "topcashback-lyca-mobile-us", "topcashback-lebara-uk-esim"),
-    "bank": ("change-wise-wisetag", "maya-referral-dito", "topcashback-lyca-mobile-us", "topcashback-lebara-uk-esim"),
+    "bank": ("change-wise-wisetag", "maya-referral-dito", "sendwave-uk-maya-first-transfer", "topcashback-lyca-mobile-us", "topcashback-lebara-uk-esim"),
     "ai": ("free-ai-api-credits", "opencode-free-models"),
     "cloud": ("google-workspace-turkey-domain",),
 }
@@ -4900,6 +4901,7 @@ GUIDES = {
     "google-workspace-turkey-domain": GUIDE_WORKSPACE_TR_DOMAIN,
     "opencode-free-models": GUIDE_OPENCODE_FREE,
     "maya-referral-dito": GUIDE_MAYA_REFERRAL_DITO,
+    "sendwave-uk-maya-first-transfer": GUIDE_SENDWAVE_UK_MAYA,
 }
 
 

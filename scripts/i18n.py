@@ -5386,8 +5386,8 @@ GUIDE_MAYA_REFERRAL_DITO: dict = {
         {
             "key": "related",
             "short": ("相关条目", "Related"),
-            "h2": ("相关条目", "Related"),
-            "lead": ("先把 DITO 号办好，再来注册 Maya。", "Sort out the DITO number first, then sign up for Maya."),
+            "h2": ("相关条目与指南", "Related"),
+            "lead": ("先把 DITO 号办好，再来注册 Maya；有了 Maya 还能接英区汇款奖励。", "Sort out the DITO number first, then Maya; once you have it, the UK remittance credit follows."),
             "blocks": [
                 {
                     "t": "links",
@@ -5400,6 +5400,16 @@ GUIDE_MAYA_REFERRAL_DITO: dict = {
                             "desc": (
                                 "开卡、护照实名与每年小额充值保号。",
                                 "Setup, passport registration and small yearly top-ups to keep it.",
+                            ),
+                        },
+                        {
+                            "kind": "guide",
+                            "slug": "sendwave-uk-maya-first-transfer",
+                            "kicker": ("汇款实操指南", "Remittance how-to"),
+                            "title": ("Sendwave 英区首汇送 £10，汇到 Maya", "Sendwave UK: a £10 credit on your first send to Maya"),
+                            "desc": (
+                                "有了 Maya 之后，从英区汇 £10，到账约 £20。",
+                                "Once you have Maya, send £10 from the UK and about £20 arrives.",
                             ),
                         },
                     ],
@@ -5444,6 +5454,380 @@ GUIDE_MAYA_REFERRAL_DITO: dict = {
     "cta": {
         "main": ("看全部银行/汇款优惠", "All banking deals"),
         "deal": ("DITO eSIM 详情", "DITO eSIM details"),
+        "home": ("回首页", "Home"),
+    },
+}
+
+
+# ---------------------------------------------------------------- 常青指南页：英区 Sendwave 首汇 £10 → Maya（2026-12-05）
+# Jun 2026-12-05 02:05 指令：新人英区 Sendwave 汇款到菲律宾 Maya，满 £10 得 £10 奖励（汇 £10 + £0.99 手续费，
+# Maya 到账约合 £20），挂指南页、关联 Maya 指南页下方与 bank 专题「更多」；02:07 补邀请码 JZHANG（推广，须可见标注）。
+# 机制取 Sendwave 英区官方 Promo Code 与 Referral Code 条款（2026-12-05 实读）；£10 金额与 £0.99 手续费官方未公示，
+# 来自站长本人首汇截图（10.00 GBP + Credit 10.00 GBP、手续费 0.99 GBP、1 GBP = 82.57 PHP、到账 1,652 PHP）。
+GUIDE_SENDWAVE_UK_MAYA: dict = {
+    "slug": "sendwave-uk-maya-first-transfer",
+    "topic": ("银行与汇款", "Banking"),
+    "layout": "prose",
+    "cat": "bank",
+    "icon": "bank",
+    "published": "2026-12-05",
+    "verified": "2026-12-05",
+    "h1": (
+        "英区 Sendwave 新人首汇送 £10：汇 £10 到 Maya，到账按 £20 算",
+        "Sendwave UK First Transfer: Send £10 to Maya, £20 Arrives",
+    ),
+    "seo_title": (
+        "Sendwave 英区首汇送 £10，汇到 Maya · 羊毛情报局",
+        "Sendwave UK £10 First-Transfer Credit to Maya",
+    ),
+    "desc": (
+        "英区 Sendwave 新用户在首笔汇款前填邀请码，首笔汇 £10 到菲律宾 Maya 钱包时会加上 £10 抵扣，"
+        "实付 £10.99，Maya 按 £20 收到比索。这页写清官方条款、步骤与门槛。",
+        "New Sendwave UK users who enter an invite code before their first transfer get a £10 credit added: "
+        "send £10 to a Maya wallet, pay £10.99, and £20 worth of pesos arrives. Terms, steps and catches.",
+    ),
+    "kicker": ("汇款实操 · 英区 → 菲律宾", "REMITTANCE HOW-TO · UK → PHILIPPINES"),
+    "crumb": ("Sendwave 英区首汇 £10", "Sendwave UK £10"),
+    "lead": (
+        "Sendwave 是英国 FCA 监管的汇款 App（主体 WorldRemit Ltd）。新用户在第一笔汇款前填好邀请码，"
+        "官方条款写明促销额度会加在首笔汇款的金额上。站长实测从英区汇 £10 到菲律宾 Maya：多加了 £10，"
+        "手续费 £0.99，Maya 收到 1,652 比索，约等于 £20。没有 Maya 的先看本站 Maya 开户指南。",
+        "Sendwave is an FCA-regulated remittance app (WorldRemit Ltd). Enter an invite code before your first "
+        "transfer and, per its terms, the promotional credit is added to the amount sent. Our own test from the "
+        "UK to a Philippine Maya wallet: £10 sent plus a £10 credit, a £0.99 fee, and 1,652 pesos received — "
+        "about £20. No Maya yet? Start with our Maya guide.",
+    ),
+    "read_note": (
+        "机制取自 Sendwave 英区官方 Promo Code 与 Referral Code 条款（2026-12-05 实读）；£10 金额、£0.99 手续费"
+        "与到账数来自站长本人的首汇截图，官方未公示固定金额，以 App 内显示为准。标为「常见反馈」的内容未经官方确认。",
+        "How it works comes from Sendwave UK's Promo Code and Referral Code terms (read 5 Dec 2026). The £10, the "
+        "£0.99 fee and the amount received come from the site owner's own first-transfer screenshot; Sendwave "
+        "doesn't publish a fixed amount, so the app has the final word. Items marked as common reports aren't "
+        "confirmed by Sendwave.",
+    ),
+    "meta_note": (
+        "官方条款 + 站长首汇截图，2026-12-05 复核",
+        "Official terms + our own first transfer, checked 5 Dec 2026",
+    ),
+    "jump_aria": ("本页目录", "On this page"),
+    "about": ("Sendwave 英区新用户首汇奖励", "Sendwave UK new-user first-transfer credit"),
+    "card": {
+        "icon": "bank",
+        "kicker": ("汇款实操指南", "REMITTANCE HOW-TO"),
+        "title": ("Sendwave 英区首汇送 £10，汇到 Maya", "Sendwave UK: a £10 credit on your first send to Maya"),
+        "desc": (
+            "填码、汇 £10 到 Maya、到账约 £20 与官方条款 →",
+            "Enter a code, send £10 to Maya, about £20 arrives →",
+        ),
+    },
+    "sections": [
+        {
+            "key": "answer",
+            "short": ("先说结论", "Answer"),
+            "h2": ("先说结论：实付 £10.99，到账约 £20", "The short answer: pay £10.99, about £20 arrives"),
+            "lead": ("三行看完再决定要不要往下走。", "Three lines, then decide whether to read on."),
+            "blocks": [
+                {
+                    "t": "answer",
+                    "rows": [
+                        {
+                            "k": ("能拿多少", "What you get"),
+                            "v": (
+                                "首笔汇款加 £10 抵扣（站长实测），直接算进汇出金额；金额以填码后 App 显示为准。",
+                                "A £10 credit on the first transfer (our own test), added straight to the amount "
+                                "sent; the app shows the exact amount once the code is entered.",
+                            ),
+                        },
+                        {
+                            "k": ("门槛", "What it takes"),
+                            "v": (
+                                "从没在 Sendwave 完成过交易的新用户，首笔汇款前填码；常见反馈要英国手机号、英国卡和护照。",
+                                "A new user who has never completed a Sendwave transaction, code entered before the "
+                                "first transfer; common reports say you need a UK number, a UK card and a passport.",
+                            ),
+                        },
+                        {
+                            "k": ("钱去哪", "Where it lands"),
+                            "v": (
+                                "收款选菲律宾 Maya 钱包，到账是比索；之后可以在 Maya 里给 DITO 充值或日常消费。",
+                                "Pick a Philippine Maya wallet as the recipient and it arrives in pesos, ready for "
+                                "DITO load or everyday spending in Maya.",
+                            ),
+                        },
+                    ],
+                },
+            ],
+        },
+        {
+            "key": "code",
+            "short": ("邀请码", "Invite code"),
+            "h2": ("邀请码：JZHANG", "Invite code: JZHANG"),
+            "lead": (
+                "一定要在第一笔汇款之前填，汇完再填不补。",
+                "Enter it before your first transfer; it can't be added afterwards.",
+            ),
+            "blocks": [
+                {
+                    "t": "tip",
+                    "icon": "info",
+                    "title": ("推广", "Sponsored"),
+                    "text": (
+                        "JZHANG 是本站站长自己的 Sendwave 邀请码。你用它完成首笔有效汇款，站长也会拿到 Sendwave "
+                        "给推荐人的抵扣额度。填别人的有效邀请码同样能拿到首汇奖励。",
+                        "JZHANG is the site owner's own Sendwave referral code. When you complete your first "
+                        "valid transfer with it, the owner gets Sendwave's referrer credit. Anyone else's valid code "
+                        "gets you the same first-transfer reward.",
+                    ),
+                },
+                {
+                    "t": "img",
+                    "src": "/assets/guides/sendwave-uk-maya-first-transfer.webp",
+                    "w": 640,
+                    "h": 813,
+                    "alt": (
+                        "Sendwave 汇款明细：汇款 10.00 GBP、Credit +10.00 GBP、手续费 0.99 GBP、汇率 1 GBP = 82.57 PHP、到账 1,652 PHP",
+                        "Sendwave transfer details: 10.00 GBP sent, credit +10.00 GBP, fee 0.99 GBP, 1 GBP = 82.57 PHP, 1,652 PHP received",
+                    ),
+                    "caption": (
+                        "站长的首笔汇款：汇 £10 加 £10 抵扣，手续费 £0.99，按 82.57 的汇率到账 1,652 比索。",
+                        "The site owner's first transfer: £10 plus a £10 credit, a £0.99 fee, and 1,652 pesos at "
+                        "82.57.",
+                    ),
+                },
+            ],
+        },
+        {
+            "key": "steps",
+            "short": ("步骤", "Steps"),
+            "h2": ("步骤：注册、填码、汇到 Maya", "The steps: sign up, enter the code, send to Maya"),
+            "lead": (
+                "顺序最要紧：先填码，再汇款。",
+                "Order matters most: code first, then the transfer.",
+            ),
+            "blocks": [
+                {
+                    "t": "steps",
+                    "items": [
+                        {
+                            "text": (
+                                "先有一个已注册的 Maya 钱包，记下注册用的姓名与 +63 手机号。",
+                                "Have a registered Maya wallet ready, with the name and +63 number it was opened with.",
+                            ),
+                        },
+                        {
+                            "text": (
+                                "下载 Sendwave，按英区注册并完成身份验证（常见反馈：英国手机号加护照即可）。",
+                                "Install Sendwave, sign up for the UK and complete verification (common reports: a UK "
+                                "number and a passport are enough).",
+                            ),
+                        },
+                        {
+                            "text": (
+                                "点左上角头像（👤）→ Enter promo code，输入 JZHANG，确认奖励已显示。",
+                                "Tap the profile icon (👤) → Enter promo code, type JZHANG and check the reward shows.",
+                            ),
+                        },
+                        {
+                            "text": (
+                                "添加收款人：国家选菲律宾，收款方式选 Maya，填 Maya 的姓名与 +63 号码。",
+                                "Add a recipient: Philippines, Maya as the payout method, with the Maya name and +63 number.",
+                            ),
+                        },
+                        {
+                            "text": (
+                                "汇款金额填 £10，用英国卡付款，核对页会显示 Credit +£10 与手续费，确认后提交。",
+                                "Enter £10, pay with a UK card, check that the summary shows the +£10 credit and the "
+                                "fee, then confirm.",
+                            ),
+                        },
+                        {
+                            "text": (
+                                "预计几分钟内到 Maya，到账金额按汇款加抵扣的合计换算成比索。",
+                                "It should reach Maya within minutes, converted to pesos on the sent amount plus the credit.",
+                            ),
+                        },
+                    ],
+                },
+            ],
+        },
+        {
+            "key": "rules",
+            "short": ("官方规则", "Rules"),
+            "h2": ("官方条款怎么写", "What Sendwave's terms say"),
+            "lead": (
+                "以下取自 Sendwave 英区 Promo Code 与 Referral Code 条款。",
+                "From Sendwave UK's Promo Code and Referral Code terms.",
+            ),
+            "blocks": [
+                {
+                    "t": "list",
+                    "items": [
+                        {
+                            "b": ("加在首笔汇款上", "Added to the first transfer"),
+                            "text": (
+                                "促销额度加在第一笔合格汇款的汇出金额上，自动生效；交易取消时额度退回账户，可用于以后的汇款。",
+                                "The credit is added to the amount sent on the first qualifying transfer and applies "
+                                "automatically; if the transfer is cancelled, the credit goes back to the account for "
+                                "later use.",
+                            ),
+                        },
+                        {
+                            "b": ("只给新用户，一人一次", "New users only, once per person"),
+                            "text": (
+                                "只限从未在 Sendwave 完成过交易的新用户，邀请码必须在首笔交易前填。",
+                                "Only for users who've never completed a Sendwave transaction, and the code must go in "
+                                "before the first one.",
+                            ),
+                        },
+                        {
+                            "b": ("可能有通道与金额限制", "Corridor and amount limits"),
+                            "text": (
+                                "Sendwave 可按汇出国与收款国限制使用，设置最低汇款额、要求汇款不少于抵扣额，或给活动设预算与截止日。",
+                                "Sendwave can restrict use by sending and receiving country, set a minimum send, require "
+                                "the transfer to be at least the credit, or cap the promo with a budget or end date.",
+                            ),
+                        },
+                        {
+                            "b": ("不能提现，不能叠加", "No cash-out, no stacking"),
+                            "text": (
+                                "额度不能兑现、不能转让，也不和其他优惠同时使用；Sendwave 可以先要求 KYC，发现滥用会收回。",
+                                "Credits can't be cashed out, transferred or combined with other offers; Sendwave may "
+                                "ask for KYC first and can reclaim credits it finds abused.",
+                            ),
+                        },
+                        {
+                            "b": ("推荐人额度 12 个月有效", "Referrer credit lasts 12 months"),
+                            "text": (
+                                "推荐人拿到的额度自发放起 12 个月内可用于后续汇款。",
+                                "The referrer's credit can be used on transfers for 12 months after it's issued.",
+                            ),
+                        },
+                    ],
+                },
+            ],
+        },
+        {
+            "key": "caution",
+            "short": ("注意事项", "Watch-outs"),
+            "h2": ("动手前的几条提醒", "Before you start"),
+            "lead": ("金额和费用以 App 当时显示为准。", "Amounts and fees are whatever the app shows that day."),
+            "blocks": [
+                {
+                    "t": "list",
+                    "items": [
+                        {
+                            "b": ("£10 不是官方固定金额", "£10 isn't a published amount"),
+                            "text": (
+                                "官方条款只写「App 显示的金额」，£10 是站长实测；填码后先看核对页上的 Credit 再付款。",
+                                "The terms only say the amount shown in the app; £10 is our own result, so check the "
+                                "Credit line on the summary before paying.",
+                            ),
+                        },
+                        {
+                            "b": ("手续费看当时报价", "Check the fee on the day"),
+                            "text": (
+                                "实测 £10 一笔收 £0.99；官方写手续费按币种、金额与付款方式浮动，以付款页为准。",
+                                "Our £10 transfer cost £0.99; Sendwave says the fee depends on currency, amount and "
+                                "payment method, so the checkout page decides.",
+                            ),
+                        },
+                        {
+                            "b": ("卡和号码要对得上", "Card and number should match"),
+                            "text": (
+                                "常见反馈：英国号只能付英镑、只能绑英国卡，地区混用会绑不上卡或拿不到英镑奖励。",
+                                "Common reports: a UK number pays in pounds with a UK card only; mixing regions blocks "
+                                "the card or the pound reward.",
+                            ),
+                        },
+                        {
+                            "b": ("收款人信息别填错", "Get the recipient right"),
+                            "text": (
+                                "官方提示汇错账户没有自动撤回，只能由合作方联系收款方追回，填 Maya 姓名与号码时要核对。",
+                                "Sendwave warns there's no automatic recall for a wrong account, so double-check the "
+                                "Maya name and number.",
+                            ),
+                        },
+                    ],
+                },
+            ],
+        },
+        {
+            "key": "related",
+            "short": ("相关", "Related"),
+            "h2": ("相关指南与条目", "Related"),
+            "lead": ("还没有 Maya 的，先从这里开始。", "No Maya yet? Start here."),
+            "blocks": [
+                {
+                    "t": "links",
+                    "items": [
+                        {
+                            "kind": "guide",
+                            "slug": "maya-referral-dito",
+                            "kicker": ("钱包实操指南", "Wallet how-to"),
+                            "title": ("Maya 邀请注册送 ₱50，回充 DITO", "Maya's ₱50 sign-up voucher, back into DITO"),
+                            "desc": (
+                                "用 DITO 号注册 Maya、护照升级与 ₱50 新户券。",
+                                "Register Maya with a DITO number, upgrade with a passport, get ₱50.",
+                            ),
+                        },
+                        {
+                            "kind": "deal",
+                            "id": "sendwave-referral",
+                            "kicker": ("银行条目", "Banking entry"),
+                            "title": ("Sendwave 邀请：双方各得转账抵扣", "Sendwave referral: credit for both sides"),
+                            "desc": (
+                                "各地区通道的邀请奖励与条件。",
+                                "Referral rewards and conditions by corridor.",
+                            ),
+                        },
+                    ],
+                },
+            ],
+        },
+        {
+            "key": "sources",
+            "short": ("来源", "Sources"),
+            "h2": ("来源与参考", "Sources"),
+            "lead": ("规则以官方条款为准。", "Official terms set the rules."),
+            "blocks": [
+                {
+                    "t": "refs",
+                    "items": [
+                        {
+                            "href": "https://www.sendwave.com/en-gb/terms-and-conditions/promo-code-promotion",
+                            "kicker": ("Sendwave 官方条款", "Sendwave terms"),
+                            "title": ("Promo Code Terms and Conditions", "Promo Code Terms and Conditions"),
+                            "desc": (
+                                "额度加在首笔汇款上、新用户一人一次、通道与最低金额限制。",
+                                "Credit added to the first transfer, new users once each, corridor and minimum limits.",
+                            ),
+                        },
+                        {
+                            "href": "https://www.sendwave.com/en-gb/terms-and-conditions/referral-program",
+                            "kicker": ("Sendwave 官方条款", "Sendwave terms"),
+                            "title": ("Referral Code Terms and Conditions", "Referral Code Terms and Conditions"),
+                            "desc": (
+                                "首笔交易前填码、KYC、推荐人额度 12 个月有效。",
+                                "Code before the first transaction, KYC, referrer credit valid 12 months.",
+                            ),
+                        },
+                        {
+                            "href": "https://www.sendwave.com/en-gb/countries/philippines",
+                            "kicker": ("Sendwave 官方", "Sendwave"),
+                            "title": ("Send money to the Philippines from the UK", "Send money to the Philippines from the UK"),
+                            "desc": (
+                                "英区汇菲律宾的收款方式、计价与汇错账户的处理。",
+                                "Payout options, pricing and what happens with a wrong account.",
+                            ),
+                        },
+                    ],
+                },
+            ],
+        },
+    ],
+    "cta": {
+        "main": ("看全部银行/汇款优惠", "All banking deals"),
+        "deal": ("Sendwave 邀请详情", "Sendwave referral details"),
         "home": ("回首页", "Home"),
     },
 }
