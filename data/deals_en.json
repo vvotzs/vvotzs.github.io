@@ -12005,6 +12005,22 @@
   "risk": "You need a Japanese Rakuten contract with a monthly fee, so it is not free of conditions; the first 2 GB still counts towards plan data and the uncounted 8 GB is a limited campaign with no end date; beyond 10 GB you get 128 kbps; in-flight roaming depends on the airline and aircraft; free Rakuten Link calls need setup before departure.",
   "source": "Rakuten Mobile official press release, 1 December 2026 (read 3 December 2026: Saikyo Plan and Saikyo U-NEXT overseas roaming raised from 2 GB to 10 GB a month across 100+ countries with no SIM swap or application and in-flight roaming on 17 airlines; over 10 GB drops to 128 kbps with extra data at JPY 500 per GB; the extra 8 GB does not count towards plan data during the campaign while the first 2 GB does; no campaign end date; free Rakuten Link calls from abroad need setup before departure)"
  },
+ "movistar-esimflag-bono-7-10-dias": {
+  "title": "[Spain] Movistar: free eSimFLAG, 7-10 days unlimited a year",
+  "highlight": "From 3 December 2026, each mobile line on certain miMovistar convergent plans gets a yearly eSimFLAG travel eSIM pass: 7 or 10 days of unlimited data across 170+ destinations, switching on automatically on arrival with no physical SIM swap",
+  "regions": "[ES] Requires a miMovistar convergent plan; 170+ destinations",
+  "value": "7 or 10 days unlimited a year",
+  "content": "Telefónica's press release of 3 December 2026 says Movistar now adds an eSimFLAG travel eSIM benefit to certain miMovistar convergent plans: every mobile line gets one pass a year with 7 or 10 days of unlimited data depending on the plan, usable in more than 170 destinations instead of paying data roaming on the regular line. eSimFLAG is Telefónica's pay-per-day travel eSIM for customers of any operator; you pick the destination and days on its website or iOS and Android app, and the plan activates on arrival on any eSIM-capable phone. Press reports say miMovistar Ilimitado gets 7 days and Ilimitado x2 and x4 get 10, with the code issued in the app or customer area every 1 December; the press release does not list the plans.",
+  "conditions": "Movistar customers on certain miMovistar convergent (broadband plus mobile) plans only; one pass per mobile line per year, 7 or 10 days by plan; data only; an eSIM-capable phone is needed.",
+  "steps": [
+   "Check that your miMovistar plan is included",
+   "Find the eSimFLAG code in the Mi Movistar app or web customer area",
+   "Redeem it on the eSimFLAG website or app and install the eSIM",
+   "It activates on arrival and days are used one at a time"
+  ],
+  "source": "Telefónica press release of 3 December 2026 (read 2026-12-04: one eSimFLAG pass a year per mobile line for certain convergent plans, 7 or 10 days of unlimited data in 170+ destinations by plan, effective that day) plus Xataka (4 December 2026) and bandaancha.eu (4 December 2026: Ilimitado 7 days, Ilimitado x2 and x4 10 days, codes issued each 1 December)",
+  "risk": "The press release does not say which plans get 7 or 10 days; the plan mapping and the 1 December code date come only from press reports (unverified); a Spanish broadband plus mobile contract is required and is not cheap; the pass validity and whether unused days carry over are not published (unverified)."
+ },
  "usbank-smartly-checking-450": {
   "title": "[US] U.S. Bank Smartly Checking: up to $450 for two direct deposits totalling $8,000 within 90 days (open by 12/30)",
   "highlight": "Open Smartly Checking through the official page by 30 December and make two or more direct deposits within 90 days: $2,000-4,999.99 earns $250, $5,000-7,999.99 earns $350 and $8,000+ earns $450, with online or app enrolment inside 90 days",
