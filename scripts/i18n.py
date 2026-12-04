@@ -295,7 +295,7 @@ U: dict[str, tuple[str, str]] = {
     "gd_switch_aria": ("查看这份指南的英文版", "Read this guide in English"),
     "gd_switch_aria_zh": ("查看这份指南的中文版", "Read this guide in Chinese"),
     "gd_updated": ("最后核验 {d}", "Last verified {d}"),
-    "gd_count": ("{n} 条在效免费 eSIM · 逐家可点进详情页", "{n} live free eSIM offers, each with its own page"),
+    "gd_count": ("{n} 条在效免费 eSIM", "{n} live free eSIM offers"),
     "gd_detail": ("站内详情页", "Detail page"),
     "gd_cn": ("大陆可用", "CN OK"),
     "gd_cn_no": ("不可用", "No"),
@@ -305,7 +305,7 @@ U: dict[str, tuple[str, str]] = {
     "gd_cta_archive": ("已结束的免费 eSIM", "Ended free eSIMs"),
     "gd_cta_home": ("回首页", "Home"),
     "gd_toc": ("本文目录", "Contents"),
-    "gd_src_label": ("来源与口径：", "Sources: "),
+    "gd_src_label": ("来源：", "Sources: "),
     # 指南汇总页 /guides/ 与 /en/guides/（2026-12-03 新增）：全部常青指南的父级页面
     "gi_crumb": ("实操指南", "Guides"),
     "gi_kicker": ("常青指南 · 2026", "EVERGREEN GUIDES · 2026"),
@@ -1161,6 +1161,7 @@ CAT_FAQ: dict[str, list[dict[str, tuple[str, str]]]] = {
 # 2026-12-03 Zov 拍板：标题带年份、URL 不带年份（常青）；内容全部以 data/deals.json
 # 的在效条目为准，每家都直链 /d/<id>/ 详情页，改数据时这里的事实要一起回核。
 # 每条只写「核心额度 + 真实门槛/代价」，不抄第三方旧口径；三处提醒见 caveats。
+# （原在字典内）分类页「更多...」顶部的入口卡文案（2026-12-03）：内容跟着指南走，卡片不另写一份。
 GUIDE_FREE_ESIM: dict = {
     "slug": "free-esim-trials",
     "topic": ("eSIM 流量", "eSIM data"),
@@ -1173,26 +1174,24 @@ GUIDE_FREE_ESIM: dict = {
         "Free eSIM Trials (Dec 2026): No Credit Card & Verified Picks",
     ),
     "desc": (
-        "免费 eSIM 越送越少、规则越改越勤。本页只收还在线的常青免费档，按新人零门槛试用、"
-        "看广告换流量、会员与银行卡捆绑、近期变动四类拆开，逐家写清额度、真实门槛与大陆可用情况，"
-        "并附一眼看懂的选择对比表与三条提醒；最后核验 2026-12-03。",
-        "Free eSIM trials keep shrinking. Sign-up trials, ad-for-data, card bundles and recent changes, "
-        "with real limits, mainland coverage and a comparison table.",
+        "免费 eSIM 越送越少、规则越改越勤。本页只收还在线的常青免费档，按新人零门槛试用、看广告换流量、会员与银行卡"
+        "捆绑、近期变动四类拆开，逐家写清额度、真实门槛与大陆可用情况，并附一眼看懂的选择对比表与三条提醒；最后核验"
+        " 2026-12-03。",
+        "Free eSIM trials keep shrinking. Sign-up trials, ad-for-data, card bundles and recent changes, with real l"
+        "imits, mainland coverage and a comparison table.",
     ),
     "kicker": ("常青指南 · 2026", "Evergreen guide · 2026"),
     "lead": (
-        "免费 eSIM 越送越少、规则越改越勤：有人把 500MB 砍到 250MB，有人直接停掉 26 个目的地。"
-        "这一页只收还在线的常青免费档，逐家写清能领多少、要付出什么、什么时候会变，并直接链到站内详情页。",
-        "Free eSIM allowances keep shrinking: one brand halved its gift data, another just switched off 26 "
-        "destinations. This page keeps only evergreen offers that are still live, with what you get, what it "
-        "really costs and what may change, each linked to its own detail page.",
+        "免费 eSIM 越送越少、规则越改越勤：有人把 500MB 砍到 250MB，有人直接停掉 26 个目的地。这一页只收还在线的常"
+        "青免费档，逐家写清能领多少、要付出什么、什么时候会变。",
+        "Free eSIM allowances keep shrinking: one brand halved its gift data, another just switched off 26 destinat"
+        "ions. This page keeps only evergreen offers that are still live, with what you get, what it really costs a"
+        "nd what may change.",
     ),
     "read_note": (
-        "额度与门槛取自官方页面和本站核验记录；同品牌只列最值得领的一档。",
-        "Allowances and limits come from official pages and our own checks; where a brand has several tiers, "
-        "only the most useful one is listed.",
+        "官方页面与本站核验记录；同品牌只列最值得领的一档。",
+        "Official pages and our own checks; where a brand has several tiers, only the most useful one is listed.",
     ),
-    # 分类页「更多...」顶部的入口卡文案（2026-12-03）：内容跟着指南走，卡片不另写一份。
     "card": {
         "icon": "esim",
         "kicker": ("2026 免费 eSIM 盘点", "2026 FREE ESIM GUIDE"),
@@ -1210,8 +1209,8 @@ GUIDE_FREE_ESIM: dict = {
             "h2": ("新人零门槛试用", "New-user trials with no strings"),
             "lead": (
                 "不用绑卡、不用先买东西，多数只要一个邮箱。代价是额度小、限一次，以及用完就想充钱的惯性。",
-                "No card and nothing to buy first, usually just an email address. The cost is a small "
-                "allowance, one claim per user, and the pull to top up once it runs out.",
+                "No card and nothing to buy first, usually just an email address. The cost is a small allowance, on"
+                "e claim per user, and the pull to top up once it runs out.",
             ),
             "items": [
                 {
@@ -1295,8 +1294,8 @@ GUIDE_FREE_ESIM: dict = {
             "h2": ("看广告与签到换流量", "Ads and check-ins instead of money"),
             "lead": (
                 "不要钱也不要卡，但要你每天回来看广告、打卡或签到。额度小、限速，适合落地应急与验证网络。",
-                "No money and no card, but you come back daily to watch an ad, check in or tap a reward. "
-                "Allowances are small and throttled, which suits an emergency or a network test.",
+                "No money and no card, but you come back daily to watch an ad, check in or tap a reward. Allowances"
+                " are small and throttled, which suits an emergency or a network test.",
             ),
             "items": [
                 {
@@ -1339,8 +1338,8 @@ GUIDE_FREE_ESIM: dict = {
             "h2": ("会员与银行卡捆绑权益", "Bundled with a card, a ticket or a membership"),
             "lead": (
                 "这类「免费」挂在你已经有的东西上：一张 Visa 卡、一个会员等级，或者先买一张 eSIM。",
-                "These free offers hang on something you already hold: a Visa card, a membership tier, "
-                "or an eSIM you buy first.",
+                "These free offers hang on something you already hold: a Visa card, a membership tier, or an eSIM y"
+                "ou buy first.",
             ),
             "items": [
                 {
@@ -1435,8 +1434,8 @@ GUIDE_FREE_ESIM: dict = {
             "h2": ("特殊规则与近期变动", "Special rules and recent changes"),
             "lead": (
                 "免费档最容易被悄悄改掉。下面都是这一轮核验里发现的变化，出发前值得再看一眼。",
-                "Free tiers are the first thing to change quietly. These are the differences found in this "
-                "round of checks, worth a second look before you travel.",
+                "Free tiers are the first thing to change quietly. These are the differences found in this round of"
+                " checks, worth a second look before you travel.",
             ),
             "changes": [
                 {
@@ -1446,10 +1445,10 @@ GUIDE_FREE_ESIM: dict = {
                     "text": (
                         "Firsty Free 在中国内地、埃及、沙特、阿联酋等 26 地停用，看广告不再给流量、已攒的也连不上；"
                         "港澳不在调整内。20MB/条、日限 18 条、1Mbps、余额上限 200MB 不变。",
-                        "Firsty Free stops working in mainland China, Egypt, Saudi Arabia, the UAE and 22 "
-                        "other destinations: ads no longer earn data and banked data will not connect there. "
-                        "Hong Kong and Macau are not part of the change. The 20MB per ad, 18 ads a day, "
-                        "1Mbps and 200MB cap stay as they are.",
+                        "Firsty Free stops working in mainland China, Egypt, Saudi Arabia, the UAE and 22 other des"
+                        "tinations: ads no longer earn data and banked data will not connect there. Hong Kong and M"
+                        "acau are not part of the change. The 20MB per ad, 18 ads a day, 1Mbps and 200MB cap stay a"
+                        "s they are.",
                     ),
                 },
                 {
@@ -1457,11 +1456,10 @@ GUIDE_FREE_ESIM: dict = {
                     "label": ("已结束", "Ended"),
                     "id": "sim-local-free-trial-500mb",
                     "text": (
-                        "Sim Local 公告免费试用结束，官网与 App 都没有领取入口；网传区域码 EXPERTASIA "
-                        "2026-12-03 结账实测已失效。",
-                        "Sim Local announced the end of its free trial, and neither the site nor the app has "
-                        "a claim entry any more; the circulating EXPERTASIA code failed at checkout on "
-                        "3 Dec 2026.",
+                        "Sim Local 公告免费试用结束，官网与 App 都没有领取入口；网传区域码 EXPERTASIA 2026-12-03 结"
+                        "账实测已失效。",
+                        "Sim Local announced the end of its free trial, and neither the site nor the app has a clai"
+                        "m entry any more; the circulating EXPERTASIA code failed at checkout on 3 Dec 2026.",
                     ),
                 },
                 {
@@ -1479,8 +1477,8 @@ GUIDE_FREE_ESIM: dict = {
                     "id": "povnomad-free-try-esim",
                     "text": (
                         "POVNOMAD 试用从 €0 改为 €1.49，想免费领要在 2026-12-31 前下单。",
-                        "POVNOMAD's trial moves from EUR 0 to EUR 1.49, so place the order before 31 Dec 2026 "
-                        "to get it free.",
+                        "POVNOMAD's trial moves from EUR 0 to EUR 1.49, so place the order before 31 Dec 2026 to ge"
+                        "t it free.",
                     ),
                 },
                 {
@@ -1489,8 +1487,8 @@ GUIDE_FREE_ESIM: dict = {
                     "id": "redbull-mobile-free-esim",
                     "text": (
                         "Red Bull MOBILE 改为纯数据产品，不再配奥地利号段，收不到任何验证码。",
-                        "Red Bull MOBILE is now data-only with no Austrian number, so it cannot receive any "
-                        "verification code.",
+                        "Red Bull MOBILE is now data-only with no Austrian number, so it cannot receive any verific"
+                        "ation code.",
                     ),
                 },
                 {
@@ -1499,8 +1497,8 @@ GUIDE_FREE_ESIM: dict = {
                     "id": "gigsky-visa-complimentary-data",
                     "text": (
                         "GigSky×Visa 的 U.S. Bank Altitude Connect 档从 5GB/15 天降回通用 1GB/15 天。",
-                        "The GigSky x Visa tier for U.S. Bank Altitude Connect fell from 5GB for 15 days back "
-                        "to the standard 1GB for 15 days.",
+                        "The GigSky x Visa tier for U.S. Bank Altitude Connect fell from 5GB for 15 days back to th"
+                        "e standard 1GB for 15 days.",
                     ),
                 },
                 {
@@ -1509,8 +1507,8 @@ GUIDE_FREE_ESIM: dict = {
                     "id": "eskimo-free-esim",
                     "text": (
                         "Eskimo 官方免费档从 500MB 降到 250MB，旧码 FREE500MB 已从官方页撤下。",
-                        "Eskimo cut its official free allowance from 500MB to 250MB and removed the old "
-                        "FREE500MB code from its page.",
+                        "Eskimo cut its official free allowance from 500MB to 250MB and removed the old FREE500MB c"
+                        "ode from its page.",
                     ),
                 },
             ],
@@ -1522,55 +1520,181 @@ GUIDE_FREE_ESIM: dict = {
         "h2": ("一眼看懂怎么选", "Which one to pick"),
         "lead": (
             "同一档额度下，先看门槛再比流量：不用绑卡的优先，能开热点的加分，只有几天有效期的只当落地应急。",
-            "At the same allowance, compare the strings before the gigabytes: no-card offers first, "
-            "hotspot support is a bonus, and anything valid for a few days is for arrival day only.",
+            "At the same allowance, compare the strings before the gigabytes: no-card offers first, hotspot support"
+            " is a bonus, and anything valid for a few days is for arrival day only.",
         ),
         "caption": (
             "按门槛从易到难排；「大陆」列按站内判据：允许在线开卡且漫游清单含中国内地。",
-            "Ordered from the easiest claim to the most conditional; the Mainland column follows our "
-            "rule: online activation allowed and mainland China in the roaming list.",
+            "Ordered from the easiest claim to the most conditional; the Mainland column follows our rule: online a"
+            "ctivation allowed and mainland China in the roaming list.",
         ),
-        "head": (("品牌", "Brand"), ("额度", "Allowance"), ("门槛 / 代价", "Strings attached"), ("大陆", "Mainland"), ("有效期", "Validity")),
+        "head": (
+            ("品牌", "Brand"),
+            ("额度", "Allowance"),
+            ("门槛 / 代价", "Strings attached"),
+            ("大陆", "Mainland"),
+            ("有效期", "Validity"),
+        ),
         "rows": [
-            {"id": "roamless-free-trial-500mb", "value": ("$1.25≈500MB", "$1.25 = 500MB"), "gate": ("激活即到账，不绑卡", "Credits on activation, no card"), "life": ("不过期", "No expiry")},
-            {"id": "nomad-trial-esim", "value": ("1GB", "1GB"), "gate": ("免绑卡，可热点", "No card, hotspot"), "life": ("3 天", "3 days")},
-            {"id": "eskimo-free-esim", "value": ("250MB", "250MB"), "gate": ("填码 FREE250MB", "Code FREE250MB"), "life": ("不过期", "No expiry")},
-            {"id": "gigsky-free-esim", "value": ("100MB", "100MB"), "gate": ("免绑卡，一人一次", "No card, once"), "life": ("7 天", "7 days")},
-            {"id": "povnomad-free-try-esim", "value": ("100MB", "100MB"), "gate": ("只填邮箱，含中国内地", "Email only, includes China"), "life": ("7 天", "7 days")},
-            {"id": "redbull-mobile-free-esim", "value": ("1.1GB", "1.1GB"), "gate": ("社区码 TRAVELDEALZ", "Code TRAVELDEALZ"), "life": ("约 1 年", "About a year")},
-            {"id": "gohub-free-trial-esim", "value": ("300MB", "300MB"), "gate": ("App 内领，免绑卡", "In-app claim, no card"), "life": ("1 天", "1 day")},
-            {"id": "privjet-free-esim-1gb-74", "value": ("1GB", "1GB"), "gate": ("WhatsApp 验号，免绑卡", "WhatsApp check, no card"), "life": ("7 天", "7 days")},
-            {"id": "jetfi-mgm-free-esim", "brand": ("JetFi", "JetFi"), "value": ("1GB", "1GB"), "gate": ("邮箱注册填邀请码", "Email sign-up, invite code"), "life": ("24 小时", "24 hours")},
-            {"id": "firsty-free-esim-global", "value": ("360MB/天", "360MB/day"), "gate": ("看广告，限速 1Mbps", "Ads, 1Mbps"), "life": ("余额 7 天", "Bank 7 days")},
-            {"id": "instabridge-free-esim-us", "value": ("首月 1GB", "1GB first month"), "gate": ("美国地址+验卡，号码不保证", "US address, card check, number not guaranteed"), "life": ("按账期", "Per cycle")},
-            {"id": "roam-app-quest-free-esim", "value": ("≈700MB", "About 700MB"), "gate": ("注册+打卡+广告", "Sign-up, check-in, ad"), "life": ("不过期", "No expiry")},
-            {"id": "airnova-checkin-esim-balance", "value": ("签到余额", "Check-in credit"), "gate": ("签到，细则未公开", "Check-ins, rules unpublished"), "life": ("按套餐", "Per plan")},
-            {"id": "plaza-premium-smart-traveller-free-1gb", "brand": ("环亚通 Smart Traveller", "Plaza Premium Smart Traveller"), "value": ("1GB", "1GB"), "gate": ("免费注册会员", "Free membership"), "life": ("一次性", "One-off")},
-            {"id": "kolet-virgin-atlantic-free-esim", "brand": ("Kolet × 维珍航空", "Kolet x Virgin Atlantic"), "value": ("1GB", "1GB"), "gate": ("邮箱注册+手机验证", "Email plus phone check"), "life": ("约 2 天", "About 2 days")},
-            {"id": "holafly-always-on-1gb-monthly", "value": ("1GB/月", "1GB/month"), "gate": ("先买任一 eSIM", "Buy any eSIM first"), "life": ("每 30 天", "Every 30 days")},
-            {"id": "gigsky-visa-complimentary-data", "value": ("1–3GB", "1-3GB"), "gate": ("合格 Visa 卡", "Qualifying Visa"), "life": ("15 天", "15 days")},
-            {"id": "flexiroam-mastercard-gdr-3gb", "brand": ("FlexiRoam × Mastercard", "FlexiRoam x Mastercard"), "value": ("3GB", "3GB"), "gate": ("合格万事达卡", "Qualifying Mastercard"), "life": ("15 天", "15 days")},
-            {"id": "travelgoogoo-visa-free-esim-apac", "brand": ("Travelgoogoo × Visa", "Travelgoogoo x Visa"), "value": ("1–2GB", "1-2GB"), "gate": ("亚太发行 Visa 卡", "Asia-Pacific Visa"), "life": ("365 天", "365 days")},
-            {"id": "trip-com-member-free-esim", "value": ("1GB/3天起", "From 1GB/3d"), "gate": ("白金及以上会员", "Platinum or above"), "life": ("3–5 天", "3-5 days")},
-            {"id": "klook-rewards-free-esim", "value": ("500MB–3GB", "500MB-3GB"), "gate": ("注册/等级券，需买 eSIM", "Tier voucher, with purchase"), "life": ("1–7 天", "1-7 days")},
-            {"id": "opera-android-free-esim-3gb", "value": ("3GB", "3GB"), "gate": ("11 个市场专属", "11 markets only"), "life": ("3 天", "3 days")},
-            {"id": "jetpac-eterna-free-esim", "value": ("100MB×4/年", "100MB x4/year"), "gate": ("10 国手机号接码", "Local number in 10 countries"), "life": ("长期", "Long-term")},
+            {
+                "id": "roamless-free-trial-500mb",
+                "value": ("$1.25≈500MB", "$1.25 = 500MB"),
+                "gate": ("激活即到账，不绑卡", "Credits on activation, no card"),
+                "life": ("不过期", "No expiry"),
+            },
+            {
+                "id": "nomad-trial-esim",
+                "value": ("1GB", "1GB"),
+                "gate": ("免绑卡，可热点", "No card, hotspot"),
+                "life": ("3 天", "3 days"),
+            },
+            {
+                "id": "eskimo-free-esim",
+                "value": ("250MB", "250MB"),
+                "gate": ("填码 FREE250MB", "Code FREE250MB"),
+                "life": ("不过期", "No expiry"),
+            },
+            {
+                "id": "gigsky-free-esim",
+                "value": ("100MB", "100MB"),
+                "gate": ("免绑卡，一人一次", "No card, once"),
+                "life": ("7 天", "7 days"),
+            },
+            {
+                "id": "povnomad-free-try-esim",
+                "value": ("100MB", "100MB"),
+                "gate": ("只填邮箱，含中国内地", "Email only, includes China"),
+                "life": ("7 天", "7 days"),
+            },
+            {
+                "id": "redbull-mobile-free-esim",
+                "value": ("1.1GB", "1.1GB"),
+                "gate": ("社区码 TRAVELDEALZ", "Code TRAVELDEALZ"),
+                "life": ("约 1 年", "About a year"),
+            },
+            {
+                "id": "gohub-free-trial-esim",
+                "value": ("300MB", "300MB"),
+                "gate": ("App 内领，免绑卡", "In-app claim, no card"),
+                "life": ("1 天", "1 day"),
+            },
+            {
+                "id": "privjet-free-esim-1gb-74",
+                "value": ("1GB", "1GB"),
+                "gate": ("WhatsApp 验号，免绑卡", "WhatsApp check, no card"),
+                "life": ("7 天", "7 days"),
+            },
+            {
+                "id": "jetfi-mgm-free-esim",
+                "brand": ("JetFi", "JetFi"),
+                "value": ("1GB", "1GB"),
+                "gate": ("邮箱注册填邀请码", "Email sign-up, invite code"),
+                "life": ("24 小时", "24 hours"),
+            },
+            {
+                "id": "firsty-free-esim-global",
+                "value": ("360MB/天", "360MB/day"),
+                "gate": ("看广告，限速 1Mbps", "Ads, 1Mbps"),
+                "life": ("余额 7 天", "Bank 7 days"),
+            },
+            {
+                "id": "instabridge-free-esim-us",
+                "value": ("首月 1GB", "1GB first month"),
+                "gate": ("美国地址+验卡，号码不保证", "US address, card check, number not guaranteed"),
+                "life": ("按账期", "Per cycle"),
+            },
+            {
+                "id": "roam-app-quest-free-esim",
+                "value": ("≈700MB", "About 700MB"),
+                "gate": ("注册+打卡+广告", "Sign-up, check-in, ad"),
+                "life": ("不过期", "No expiry"),
+            },
+            {
+                "id": "airnova-checkin-esim-balance",
+                "value": ("签到余额", "Check-in credit"),
+                "gate": ("签到，细则未公开", "Check-ins, rules unpublished"),
+                "life": ("按套餐", "Per plan"),
+            },
+            {
+                "id": "plaza-premium-smart-traveller-free-1gb",
+                "brand": ("环亚通 Smart Traveller", "Plaza Premium Smart Traveller"),
+                "value": ("1GB", "1GB"),
+                "gate": ("免费注册会员", "Free membership"),
+                "life": ("一次性", "One-off"),
+            },
+            {
+                "id": "kolet-virgin-atlantic-free-esim",
+                "brand": ("Kolet × 维珍航空", "Kolet x Virgin Atlantic"),
+                "value": ("1GB", "1GB"),
+                "gate": ("邮箱注册+手机验证", "Email plus phone check"),
+                "life": ("约 2 天", "About 2 days"),
+            },
+            {
+                "id": "holafly-always-on-1gb-monthly",
+                "value": ("1GB/月", "1GB/month"),
+                "gate": ("先买任一 eSIM", "Buy any eSIM first"),
+                "life": ("每 30 天", "Every 30 days"),
+            },
+            {
+                "id": "gigsky-visa-complimentary-data",
+                "value": ("1–3GB", "1-3GB"),
+                "gate": ("合格 Visa 卡", "Qualifying Visa"),
+                "life": ("15 天", "15 days"),
+            },
+            {
+                "id": "flexiroam-mastercard-gdr-3gb",
+                "brand": ("FlexiRoam × Mastercard", "FlexiRoam x Mastercard"),
+                "value": ("3GB", "3GB"),
+                "gate": ("合格万事达卡", "Qualifying Mastercard"),
+                "life": ("15 天", "15 days"),
+            },
+            {
+                "id": "travelgoogoo-visa-free-esim-apac",
+                "brand": ("Travelgoogoo × Visa", "Travelgoogoo x Visa"),
+                "value": ("1–2GB", "1-2GB"),
+                "gate": ("亚太发行 Visa 卡", "Asia-Pacific Visa"),
+                "life": ("365 天", "365 days"),
+            },
+            {
+                "id": "trip-com-member-free-esim",
+                "value": ("1GB/3天起", "From 1GB/3d"),
+                "gate": ("白金及以上会员", "Platinum or above"),
+                "life": ("3–5 天", "3-5 days"),
+            },
+            {
+                "id": "klook-rewards-free-esim",
+                "value": ("500MB–3GB", "500MB-3GB"),
+                "gate": ("注册/等级券，需买 eSIM", "Tier voucher, with purchase"),
+                "life": ("1–7 天", "1-7 days"),
+            },
+            {
+                "id": "opera-android-free-esim-3gb",
+                "value": ("3GB", "3GB"),
+                "gate": ("11 个市场专属", "11 markets only"),
+                "life": ("3 天", "3 days"),
+            },
+            {
+                "id": "jetpac-eterna-free-esim",
+                "value": ("100MB×4/年", "100MB x4/year"),
+                "gate": ("10 国手机号接码", "Local number in 10 countries"),
+                "life": ("长期", "Long-term"),
+            },
         ],
     },
     "caveats": {
         "key": "checks",
         "short": ("提醒", "Checks"),
-        "h2": ("领之前先看清这三件事", "Three things to check before you claim"),
+        "h2": ("提醒与待核实", "Caveats and open questions"),
         "items": [
             {
                 "icon": "info",
                 "t": ("纯数据，没有号码", "Data only, no number"),
                 "b": (
-                    "除 Instabridge 可能分到 +1 美国号外，上面这些免费档都是纯流量：收不到银行、微信、Telegram 的登录验证码。"
-                    "需要号码就另配一张保号卡，别拿旅行 eSIM 当主号。",
-                    "Apart from Instabridge, which may come with a +1 US number, every free offer here is data-only: no bank, "
-                    "WeChat or Telegram verification codes. Keep a separate number if you need one and do not "
-                    "use a travel eSIM as your main line.",
+                    "除 Instabridge 可能分到 +1 美国号外，上面这些免费档都是纯流量：收不到银行、微信、Telegram 的登"
+                    "录验证码。需要号码就另配一张保号卡，别拿旅行 eSIM 当主号。",
+                    "Apart from Instabridge, which may come with a +1 US number, every free offer here is data-only"
+                    ": no bank, WeChat or Telegram verification codes. Keep a separate number if you need one and d"
+                    "o not use a travel eSIM as your main line.",
                 ),
             },
             {
@@ -1579,25 +1703,26 @@ GUIDE_FREE_ESIM: dict = {
                 "b": (
                     "站内「大陆可用」的判据只有两条：允许在线开卡（云开），且漫游清单含中国内地。可用不等于能翻墙，"
                     "多数官网没说明数据是否绕开本地网络限制；国行手机多数不支持 eSIM，要写进实体 eUICC 卡。",
-                    "Our mainland-China mark needs two things: the brand allows online activation and its "
-                    "roaming list includes mainland China. Working there does not mean it bypasses local "
-                    "network restrictions, most sites do not say, and most China-market phones need a "
-                    "physical eUICC card to hold the profile.",
+                    "Our mainland-China mark needs two things: the brand allows online activation and its roaming l"
+                    "ist includes mainland China. Working there does not mean it bypasses local network restriction"
+                    "s, most sites do not say, and most China-market phones need a physical eUICC card to hold the "
+                    "profile.",
                 ),
             },
             {
                 "icon": "warn",
                 "t": ("非货币代价", "The non-cash cost"),
                 "b": (
-                    "限一次、限速 1Mbps、每天看广告、余额 7 天过期、领了试用就没有首购折扣，这些都是成本。免费档还随时"
-                    "可能改名单，Firsty 的 26 地停用就是最近的例子，出发前回官网再核一次。",
-                    "One claim per user, a 1Mbps cap, daily ads, data that expires in 7 days and losing the "
-                    "first-purchase discount are all costs. Free tiers also change their lists without notice, "
-                    "as Firsty just did in 26 places, so recheck the official page before you travel.",
+                    "限一次、限速 1Mbps、每天看广告、余额 7 天过期、领了试用就没有首购折扣，这些都是成本。免费档还"
+                    "随时可能改名单，Firsty 的 26 地停用就是最近的例子，出发前回官网再核一次。",
+                    "One claim per user, a 1Mbps cap, daily ads, data that expires in 7 days and losing the first-p"
+                    "urchase discount are all costs. Free tiers also change their lists without notice, as Firsty j"
+                    "ust did in 26 places, so recheck the official page before you travel.",
                 ),
             },
         ],
     },
+    "modified": "2026-12-05",
 }
 
 # ---------------------------------------------------------------- 常青指南页：Wise Wisetag（2026-12-03）
@@ -1622,51 +1747,43 @@ GUIDE_WISE_WISETAG: dict = {
         "How to Change Your Wisetag in Wise (2026 Walkthrough)",
     ),
     "desc": (
-        "Wisetag 不能自定义，但可以在 Wise App 内找客服重新生成：按名、姓或短名加随机数字三选一，"
-        "改完永久不可逆。中文姓名账号会拿到随机字母，解法是在同一段对话里先请客服把姓名改成拉丁字符；"
-        "附客服原话、操作路径与改前要算清的连带影响。",
-        "Wise won't customise your @Wisetag, but support can regenerate it from your name plus a "
-        "random number — permanently. Here's how, and the Chinese-name fix.",
+        "Wisetag 不能自定义，但可以在 Wise App 内找客服重新生成：按名、姓或短名加随机数字三选一，改完永久不可逆。中"
+        "文姓名账号会拿到随机字母，解法是在同一段对话里先请客服把姓名改成拉丁字符；附客服原话、操作路径与改前要算清"
+        "的连带影响。",
+        "Wise won't customise your @Wisetag, but support can regenerate it from your name plus a random number — pe"
+        "rmanently. Here's how, and the Chinese-name fix.",
     ),
     "kicker": ("Wise 实操 · 2026 实测", "WISE HOW-TO · TESTED 2026"),
     "crumb": ("Wise Wisetag 怎么改", "Change your Wisetag"),
     "lead": (
-        "Wisetag 就是别人在 Wise 里给你打钱时用的 @ 标签。不少人都想把它改成自己写得顺的样子——"
-        "官方的答案是：不能自定义，但可以请客服重新生成一个，代价是旧的永久作废。这一页把 App 里的"
-        "操作路径、客服会让你从哪三种格式里选、以及中文姓名账号会踩的坑一次写清，事实来自官方帮助"
-        "中心与 2026-12-03 的客服对话实测。",
-        "Your Wisetag is the @handle other Wise users type to send you money. You can't choose what it says, "
-        "but support can generate a new one from your first name, last name or a shortened name, plus a "
-        "random number — and the change is permanent. This walkthrough covers the in-app route, what support "
-        "will ask, and the Chinese-name problem we hit in testing on 3 December 2026.",
+        "Wisetag 就是别人在 Wise 里给你打钱时用的 @ 标签。不少人都想把它改成自己写得顺的样子——官方的答案是：不能自"
+        "定义，但可以请客服重新生成一个，代价是旧的永久作废。",
+        "Your Wisetag is the @handle other Wise users type to send you money. You can't choose what it says, but su"
+        "pport can generate a new one from your first name, last name or a shortened name, plus a random number — a"
+        "nd the change is permanent.",
     ),
     "read_note": (
-        "事实来源：Wise Help Centre 的 Wisetag 与个人资料两篇帮助页，以及 2026-12-03 三张 Chat with Wise "
-        "Support 实测截图；客服口径会随地区与账户状态调整，动手时以当次对话为准。",
-        "Sources: the Wise Help Centre pages on Wisetags and personal details, plus three Chat with Wise "
-        "Support screenshots from 3 December 2026. Support wording shifts with region and account status, "
-        "so follow the chat in front of you when you actually do it.",
+        "Wise Help Centre 的 Wisetag 与个人资料帮助页，加 2026-12-03 三次客服对话截图；客服口径随地区与账户状态变化"
+        "。",
+        "The Wise Help Centre pages on Wisetags and personal details, plus three support chats from 3 Dec 2026; sup"
+        "port wording varies by region and account status.",
     ),
-    "meta_note": (
-        "官方帮助中心 + 2026-12-03 三张客服对话实测",
-        "Official help pages + three support chats from 3 Dec 2026",
-    ),
+    "meta_note": ("官方帮助中心 + 三次客服对话", "Official help pages + three support chats"),
     "jump_aria": ("本页目录", "On this page"),
     "card": {
         "icon": "bank",
         "kicker": ("Wise 实操指南", "WISE HOW-TO"),
         "title": ("Wisetag 改不了？找客服重生成", "Wisetag stuck? Ask support to remake it"),
-        "desc": ("三选一格式、不可逆的代价、中文名先改拉丁字母 →", "Three formats, a permanent change, the Chinese-name fix →"),
+        "desc": (
+            "三选一格式、不可逆的代价、中文名先改拉丁字母 →",
+            "Three formats, a permanent change, the Chinese-name fix →",
+        ),
     },
     "sections": [
         {
             "key": "answer",
             "short": ("先说结论", "Answer"),
             "h2": ("先说结论：能改，但只有一种改法", "The short answer: yes, but only one way"),
-            "lead": (
-                "不用发邮件、不用提交表单，在 App 里跟客服说一句就行；改出来的样子你没法挑。",
-                "No email and no form — one message in the app does it. You just don't get to choose how it looks.",
-            ),
             "blocks": [
                 {
                     "t": "answer",
@@ -1675,17 +1792,17 @@ GUIDE_WISE_WISETAG: dict = {
                             "k": ("能不能自定义", "Custom handle?"),
                             "v": (
                                 "不能。官方原话是 “We don't offer custom Wisetags”：@ 后面的名字不能自己写。",
-                                "No. Wise's own wording is “We don't offer custom Wisetags” — you can't type the name "
-                                "after the @.",
+                                "No. Wise's own wording is “We don't offer custom Wisetags” — you can't type the na"
+                                "me after the @.",
                             ),
                         },
                         {
                             "k": ("那怎么改", "So how?"),
                             "v": (
-                                "在 App 内联系客服，发一句 “I would like to change my Wisetag.”，客服会按名、"
-                                "姓或短名，加一串随机数字重新生成。",
-                                "Message support in the app with “I would like to change my Wisetag.” They regenerate "
-                                "it from your first name, last name or a shortened name, plus a random number.",
+                                "在 App 内联系客服，发一句 “I would like to change my Wisetag.”，客服会按名、姓或短"
+                                "名，加一串随机数字重新生成。",
+                                "Message support in the app with “I would like to change my Wisetag.” They regenera"
+                                "te it from your first name, last name or a shortened name, plus a random number.",
                             ),
                         },
                         {
@@ -1693,19 +1810,11 @@ GUIDE_WISE_WISETAG: dict = {
                             "v": (
                                 "永久不可逆。客服原话：“This change is permanent, and you won't be able to restore "
                                 "your previous Wisetag.”",
-                                "It's permanent. Support's wording: “This change is permanent, and you won't be able "
-                                "to restore your previous Wisetag.”",
+                                "It's permanent. Support's wording: “This change is permanent, and you won't be abl"
+                                "e to restore your previous Wisetag.”",
                             ),
                         },
                     ],
-                },
-                {
-                    "t": "p",
-                    "text": (
-                        "数字也是随机的，挑不了 8888 这种好记的组合；客服动手前会先让你确认想要的格式。",
-                        "The number is random too — no picking 8888 — and support asks you to confirm the format "
-                        "before changing anything.",
-                    ),
                 },
             ],
         },
@@ -1723,18 +1832,18 @@ GUIDE_WISE_WISETAG: dict = {
                     "items": [
                         {
                             "text": (
-                                "打开 Wise App，点底部 Payments，在 Payment Tools 里能看到自己的 @Wisetag；"
-                                "也可以点左上角头像/首字母，顺手确认 Wisetag 处于开启状态。",
-                                "Open the Wise app, tap Payments at the bottom and find your @Wisetag under Payment "
-                                "Tools. Your picture or initials top-left show it too — check the toggle is on "
-                                "while you're there.",
+                                "打开 Wise App，点底部 Payments，在 Payment Tools 里能看到自己的 @Wisetag；也可以点"
+                                "左上角头像/首字母，顺手确认 Wisetag 处于开启状态。",
+                                "Open the Wise app, tap Payments at the bottom and find your @Wisetag under Payment"
+                                " Tools. Your picture or initials top-left show it too — check the toggle is on whi"
+                                "le you're there.",
                             ),
                         },
                         {
                             "text": (
                                 "点左上角头像打开账户菜单，选 Help（帮助与支持），滑到底部点 Contact us。",
-                                "Tap your picture top-left to open the account menu, choose Help, scroll to the "
-                                "bottom and tap Contact us.",
+                                "Tap your picture top-left to open the account menu, choose Help, scroll to the bot"
+                                "tom and tap Contact us.",
                             ),
                         },
                         {
@@ -1749,10 +1858,10 @@ GUIDE_WISE_WISETAG: dict = {
                         },
                         {
                             "text": (
-                                "按客服提示选名、姓或短名，确认「永久不可逆」后等它改完，回来在 Payments → "
-                                "Payment Tools 看新标签。",
-                                "Pick first name, last name or the shortened name when asked, confirm that it's "
-                                "permanent, then check Payments → Payment Tools for the new tag.",
+                                "按客服提示选名、姓或短名，确认「永久不可逆」后等它改完，回来在 Payments → Payment "
+                                "Tools 看新标签。",
+                                "Pick first name, last name or the shortened name when asked, confirm that it's per"
+                                "manent, then check Payments → Payment Tools for the new tag.",
                             ),
                         },
                     ],
@@ -1762,11 +1871,11 @@ GUIDE_WISE_WISETAG: dict = {
                     "icon": "info",
                     "title": ("改完先把新标签发出去", "Send the new tag out first"),
                     "text": (
-                        "新标签会同时出现在 Payment Tools 和你的资料页。旧的 @ 已经作废，把新链接或二维码"
-                        "重新发给要给你打钱的人，别等对方打不进来才发现。",
-                        "The new tag shows up in Payment Tools and on your profile. The old one is gone, so "
-                        "re-send the new link or QR code to anyone who pays you — don't wait for a failed "
-                        "transfer to notice.",
+                        "新标签会同时出现在 Payment Tools 和你的资料页。旧的 @ 已经作废，把新链接或二维码重新发给要"
+                        "给你打钱的人，别等对方打不进来才发现。",
+                        "The new tag shows up in Payment Tools and on your profile. The old one is gone, so re-send"
+                        " the new link or QR code to anyone who pays you — don't wait for a failed transfer to noti"
+                        "ce.",
                     ),
                 },
             ],
@@ -1786,11 +1895,11 @@ GUIDE_WISE_WISETAG: dict = {
                 {
                     "t": "p",
                     "text": (
-                        "如果 Wise 账号的姓名是中文字符，按名或姓生成的 Wisetag 不会是拼音，而是一串随机字母"
-                        "加数字。客服在实测对话里的解释与解法，原文如下：",
-                        "If the name on your Wise account is in Chinese characters, a first-name or last-name "
-                        "Wisetag comes out as random letters and numbers, not pinyin. Here is what support said "
-                        "in our test chat, verbatim:",
+                        "如果 Wise 账号的姓名是中文字符，按名或姓生成的 Wisetag 不会是拼音，而是一串随机字母加数字"
+                        "。客服在实测对话里的解释与解法，原文如下：",
+                        "If the name on your Wise account is in Chinese characters, a first-name or last-name Wiset"
+                        "ag comes out as random letters and numbers, not pinyin. Here is what support said in our t"
+                        "est chat, verbatim:",
                     ),
                 },
                 {
@@ -1804,29 +1913,36 @@ GUIDE_WISE_WISETAG: dict = {
                         },
                         {
                             "who": "them",
-                            "en": "You can't customize your Wisetag, but you can update it on your personal "
-                            "account. The new Wisetag will be generated from your first name, last name, or a "
-                            "shortened version of your name, plus a random number.",
-                            "zh": "Wisetag 不能自定义，但个人账户可以更新。新的 Wisetag 会从你的名、姓或名字的"
-                            "缩写生成，再加一个随机数字。",
+                            "en": (
+                                "You can't customize your Wisetag, but you can update it on your personal account. "
+                                "The new Wisetag will be generated from your first name, last name, or a shortened "
+                                "version of your name, plus a random number."
+                            ),
+                            "zh": (
+                                "Wisetag 不能自定义，但个人账户可以更新。新的 Wisetag 会从你的名、姓或名字的缩写生"
+                                "成，再加一个随机数字。"
+                            ),
                         },
                         {
                             "who": "them",
-                            "en": "This change is permanent, and you won't be able to restore your previous "
-                            "Wisetag.",
+                            "en": "This change is permanent, and you won't be able to restore your previous Wisetag.",
                             "zh": "这个更改是永久的，旧的 Wisetag 无法恢复。",
                         },
                         {
                             "who": "them",
-                            "en": "It seems that because your name is in Chinese character so the system shows "
-                            "random latter and number instead.",
+                            "en": (
+                                "It seems that because your name is in Chinese character so the system shows random"
+                                " latter and number instead."
+                            ),
                             "zh": "看起来是因为你的姓名是中文字符，所以系统给出来的是随机字母加数字。",
                         },
                         {
                             "who": "them",
-                            "en": "There is a solution for this matter, is to change your name from chinese "
-                            "character to latin character. If you want I can assist you to change it into latin "
-                            "character.",
+                            "en": (
+                                "There is a solution for this matter, is to change your name from chinese character"
+                                " to latin character. If you want I can assist you to change it into latin characte"
+                                "r."
+                            ),
                             "zh": "这个问题有解法：把姓名从中文字符改成拉丁字符。需要的话我可以帮你改。",
                         },
                     ],
@@ -1834,11 +1950,11 @@ GUIDE_WISE_WISETAG: dict = {
                 {
                     "t": "p",
                     "text": (
-                        "所以顺序很重要：先在同一段对话里把姓名改成与证件一致的拉丁写法，再让客服重生成 "
-                        "Wisetag。反过来做，你只会再拿到一串随机字母。",
-                        "So the order matters: get the name changed to the Latin spelling on your ID first, in "
-                        "the same chat, then ask for the Wisetag. The other way round just earns you another "
-                        "string of random letters.",
+                        "所以顺序很重要：先在同一段对话里把姓名改成与证件一致的拉丁写法，再让客服重生成 Wisetag。反"
+                        "过来做，你只会再拿到一串随机字母。",
+                        "So the order matters: get the name changed to the Latin spelling on your ID first, in the "
+                        "same chat, then ask for the Wisetag. The other way round just earns you another string of "
+                        "random letters.",
                     ),
                 },
                 {
@@ -1856,19 +1972,18 @@ GUIDE_WISE_WISETAG: dict = {
                         },
                         {
                             "text": (
-                                "按客服要求上传证件。Wise 的法定姓名不能自己在 App 里改（字段是灰的），官方"
-                                "流程是由客服核对改名文件与新证件；证件还没验证过的，只交新证件即可。",
-                                "Upload whatever ID they ask for. A legal name can't be edited in the app — the "
-                                "field is greyed out — so Wise handles it after checking your documents: a "
-                                "name-change document plus your new ID, or just the new ID if it hasn't been "
-                                "verified yet.",
+                                "按客服要求上传证件。Wise 的法定姓名不能自己在 App 里改（字段是灰的），官方流程是由"
+                                "客服核对改名文件与新证件；证件还没验证过的，只交新证件即可。",
+                                "Upload whatever ID they ask for. A legal name can't be edited in the app — the fie"
+                                "ld is greyed out — so Wise handles it after checking your documents: a name-change"
+                                " document plus your new ID, or just the new ID if it hasn't been verified yet.",
                             ),
                         },
                         {
                             "text": (
                                 "名字改好后，再请客服按名或姓生成 Wisetag。",
-                                "Once the name is updated, ask them to generate the Wisetag from your first or "
-                                "last name.",
+                                "Once the name is updated, ask them to generate the Wisetag from your first or last"
+                                " name.",
                             ),
                         },
                     ],
@@ -1878,12 +1993,11 @@ GUIDE_WISE_WISETAG: dict = {
                     "icon": "warn",
                     "title": ("拉丁写法必须与证件一致", "Spell it exactly as on your ID"),
                     "text": (
-                        "Wise 用法定姓名做实名核验、发卡、开税票和收款。为了标签好读而写一个和护照对不上"
-                        "的名字，之后的验证和收款核对都可能被卡；不确定就照护照资料页抄，字母一个都别改。",
-                        "Wise uses your legal name for verification, your card, tax invoices and payments. A "
-                        "prettier spelling that doesn't match your passport will trip up verification and "
-                        "incoming transfers later; copy it from the passport data page and don't change a "
-                        "single letter.",
+                        "Wise 用法定姓名做实名核验、发卡、开税票和收款。为了标签好读而写一个和护照对不上的名字，之"
+                        "后的验证和收款核对都可能被卡；不确定就照护照资料页抄，字母一个都别改。",
+                        "Wise uses your legal name for verification, your card, tax invoices and payments. A pretti"
+                        "er spelling that doesn't match your passport will trip up verification and incoming transf"
+                        "ers later; copy it from the passport data page and don't change a single letter.",
                     ),
                 },
             ],
@@ -1892,54 +2006,42 @@ GUIDE_WISE_WISETAG: dict = {
             "key": "before",
             "short": ("改前算账", "Before you confirm"),
             "h2": ("按下确认之前，先算清这几笔账", "Before you confirm, weigh these costs"),
-            "lead": (
-                "Wisetag 挂在你的收付款身份上，不只是个昵称。",
-                "A Wisetag sits on your payment identity, not just your profile.",
-            ),
             "blocks": [
                 {
                     "t": "list",
                     "items": [
                         {
-                            "b": ("旧标签永久作废", "The old tag is gone"),
-                            "text": (
-                                "客服明确写了 permanent：改完旧 @ 无法恢复，之前发出去的旧链接和二维码都要重发。",
-                                "Support calls the change permanent: the previous @ can't be restored, so every "
-                                "old link or QR code you handed out needs replacing.",
-                            ),
-                        },
-                        {
                             "b": ("只能三选一", "Three formats only"),
                             "text": (
                                 "名、姓、短名，各配一个随机数字。不能挑数字、不能加符号，也不保证比现在的短。",
-                                "First name, last name or a shortened name, each with a random number. No picking "
-                                "the digits, no symbols, and no promise it gets shorter.",
+                                "First name, last name or a shortened name, each with a random number. No picking t"
+                                "he digits, no symbols, and no promise it gets shorter.",
                             ),
                         },
                         {
                             "b": ("个人账户适用", "Personal accounts"),
                             "text": (
                                 "客服原话限定 personal account。企业账户的 Wisetag 不一定走同一套流程，先问清楚。",
-                                "Support's wording covers personal accounts. Business accounts may not follow the "
-                                "same process, so ask before you start.",
+                                "Support's wording covers personal accounts. Business accounts may not follow the s"
+                                "ame process, so ask before you start.",
                             ),
                         },
                         {
                             "b": ("姓名一动，全账户跟着动", "A name change follows you"),
                             "text": (
-                                "Wise 卡、税票、转账收款人看到的都是法定姓名；改名可能触发重新核验，跨境收款方"
-                                "核对也会看到新写法。",
-                                "Your Wise card, tax invoices and the name payers see all use the legal name; "
-                                "changing it can trigger re-verification.",
+                                "Wise 卡、税票、转账收款人看到的都是法定姓名；改名可能触发重新核验，跨境收款方核对"
+                                "也会看到新写法。",
+                                "Your Wise card, tax invoices and the name payers see all use the legal name; chang"
+                                "ing it can trigger re-verification.",
                             ),
                         },
                         {
                             "b": ("只是别人搜不到你？先看开关", "Can't be found? Check the toggle"),
                             "text": (
-                                "Wisetag 默认可被发现，但可能被自己关掉。先在资料页确认它是开启状态，不一定"
-                                "要改标签。",
-                                "Wisetags are discoverable by default but can be switched off. Make sure yours is "
-                                "on before blaming the tag.",
+                                "Wisetag 默认可被发现，但可能被自己关掉。先在资料页确认它是开启状态，不一定要改标签"
+                                "。",
+                                "Wisetags are discoverable by default but can be switched off. Make sure yours is o"
+                                "n before blaming the tag.",
                             ),
                         },
                     ],
@@ -1950,10 +2052,6 @@ GUIDE_WISE_WISETAG: dict = {
             "key": "related",
             "short": ("站内相关", "Related"),
             "h2": ("站内相关：开户邀请与更多银行优惠", "Related: the Wise invite and more banking deals"),
-            "lead": (
-                "改完要收钱，这两页用得上。",
-                "Once it works, these two pages help.",
-            ),
             "blocks": [
                 {
                     "t": "links",
@@ -1971,16 +2069,6 @@ GUIDE_WISE_WISETAG: dict = {
                                 "UK and EEA newcomers pick one, with the residency-check risk spelled out.",
                             ),
                         },
-                        {
-                            "kind": "cat",
-                            "slug": "bank",
-                            "kicker": ("专题页", "Category"),
-                            "title": ("银行 · U 卡 · 跨境汇款", "Banking, cards and transfers"),
-                            "desc": (
-                                "海外账户、虚拟卡与汇款优惠，按综合打分排序。",
-                                "Offshore accounts, virtual cards and transfer deals, ranked by our score.",
-                            ),
-                        },
                     ],
                 },
             ],
@@ -1991,6 +2079,7 @@ GUIDE_WISE_WISETAG: dict = {
         "deal": ("Wise 邀请详情", "Wise invite details"),
         "home": ("回首页", "Home"),
     },
+    "modified": "2026-12-05",
 }
 
 # ---------------------------------------------------------------- 常青指南页：2026 免费 AI API 额度（2026-12-03）
@@ -2003,6 +2092,7 @@ GUIDE_WISE_WISETAG: dict = {
 # 改动任何一家的额度或有效期时，这里的 value / gate / note 要一起回核。
 # OpenRouter 的 20 次/分钟、50 次/天（UTC 0 点重置，买过 $10 额度后升到 1,000 次/天）
 # 取自官方 limits 文档，数据里只写了「有速率限制」，故正文用官方数字。
+# （原在字典内）分类页「更多...」顶部的入口卡文案（2026-12-03）：与指南同一口径，卡片不另写一份。
 GUIDE_FREE_AI_API: dict = {
     "slug": "free-ai-api-credits",
     "topic": ("AI 额度", "AI credits"),
@@ -2018,31 +2108,26 @@ GUIDE_FREE_AI_API: dict = {
         "Free AI API Credits (Dec 2026): 9 No-Card & Card Picks",
     ),
     "desc": (
-        "免费 AI API 额度越送越少。本页只收 2026-12-03 仍在线的 9 个常青额度，按免绑卡 5 家与"
-        "需卡或中国区实名 4 家拆开，逐家写清能领多少、要不要绑卡、多久过期，附首屏对比表、"
-        "$0 搭 AI Agent 的组合用法与三条 FAQ，每家都标注最后核验日期。",
-        "Nine free AI API credits still live in December 2026, split into no-card and card-or-ID "
-        "tiers, with real limits, expiry dates and a $0 agent stack.",
+        "免费 AI API 额度越送越少。本页只收 2026-12-03 仍在线的 9 个常青额度，按免绑卡 5 家与需卡或中国区实名 4 家"
+        "拆开，逐家写清能领多少、要不要绑卡、多久过期，附首屏对比表、$0 搭 AI Agent 的组合用法与三条 FAQ，每家都标"
+        "注最后核验日期。",
+        "Nine free AI API credits still live in December 2026, split into no-card and card-or-ID tiers, with real l"
+        "imits, expiry dates and a $0 agent stack.",
     ),
     "kicker": ("常青指南 · 2026", "EVERGREEN GUIDE · 2026"),
     "lead": (
-        "AI 平台送额度的活动一波接一波，但多数是「一次性、要绑卡、几周就过期」。这一页只收 "
-        "2026-12-03 仍在线的 9 个常青 API 额度，把你真正要付的代价写清楚，并直接链到站内详情页。",
-        "AI platforms keep handing out credits, but most are one-off, card-gated or gone within weeks. "
-        "This page keeps only the nine evergreen API allowances still live on 3 December 2026, with "
-        "the strings attached spelled out and a link to each detail page.",
+        "AI 平台送额度的活动一波接一波，但多数是「一次性、要绑卡、几周就过期」。这一页只收 2026-12-03 仍在线的 9 个"
+        "常青 API 额度，把你真正要付的代价写清楚。",
+        "AI platforms keep handing out credits, but most are one-off, card-gated or gone within weeks. This page ke"
+        "eps only the nine evergreen API allowances still live on 3 December 2026, with the strings attached spelle"
+        "d out.",
     ),
     "read_note": (
-        "额度与门槛取自官方页面和本站核验记录；同品牌只列最值得领的一档。",
-        "Allowances and limits come from official pages and our own checks; where a brand has several "
-        "tiers, only the most useful one is listed.",
+        "官方页面与本站核验记录；同品牌只列最值得领的一档。",
+        "Official pages and our own checks; where a brand has several tiers, only the most useful one is listed.",
     ),
     "crumb": ("2026 免费 AI API 额度", "Free AI API credits 2026"),
-    "count_note": (
-        "{n} 条在效 API 额度 · {b} 个平台，逐家可点进详情页",
-        "{n} live API allowances from {b} platforms, each with its own page",
-    ),
-    # 分类页「更多...」顶部的入口卡文案（2026-12-03）：与指南同一口径，卡片不另写一份。
+    "count_note": ("{n} 条在效 API 额度 · {b} 个平台", "{n} live API allowances from {b} platforms"),
     "card": {
         "icon": "ai",
         "kicker": ("2026 免费 AI API 额度", "2026 FREE AI API CREDITS"),
@@ -2058,16 +2143,14 @@ GUIDE_FREE_AI_API: dict = {
         "short": ("怎么选", "Pick"),
         "h2": ("一眼看懂：9 个额度怎么排", "All nine at a glance"),
         "lead": (
-            "先看要不要绑卡，再看有效期：免卡、每月重置的排前面；一次性或要实名的，"
-            "按你能不能在窗口内用完来选。",
-            "Check the strings before the dollar value: no-card and monthly-resetting first, one-off "
-            "or ID-gated offers only if you can use them inside the window.",
+            "先看要不要绑卡，再看有效期：免卡、每月重置的排前面；一次性或要实名的，按你能不能在窗口内用完来选。",
+            "Check the strings before the dollar value: no-card and monthly-resetting first, one-off or ID-gated of"
+            "fers only if you can use them inside the window.",
         ),
         "caption": (
             "按门槛从易到难排；「地区」列写官方可注册范围，中国区两条要大陆手机号或微信小程序账号。",
-            "Ordered from the easiest claim to the most conditional; the Region column follows the "
-            "official sign-up scope, and the two China offers need a mainland number or a WeChat "
-            "mini-program account.",
+            "Ordered from the easiest claim to the most conditional; the Region column follows the official sign-up"
+            " scope, and the two China offers need a mainland number or a WeChat mini-program account.",
         ),
         "region": True,
         "head": [
@@ -2151,10 +2234,12 @@ GUIDE_FREE_AI_API: dict = {
             "short": ("免卡 5 家", "No card"),
             "h2": ("免绑卡就能领的 5 家", "Five you can claim without a card"),
             "lead": (
-                "这 5 家只要邮箱或 GitHub 登录，不填卡号也不会产生扣费；代价是额度一次性、"
-                "有有效期，或者每天限次数。",
-                "An email or GitHub login is all these five need, and with no card there is no surprise "
-                "charge. The cost is a one-off allowance, a hard expiry date, or a daily request cap.",
+                (
+                    "这 5 家只要邮箱或 GitHub 登录，不填卡号也不会产生扣费；代价是额度一次性、有有效期，或者每天限"
+                    "次数。"
+                ),
+                "An email or GitHub login is all these five need, and with no card there is no surprise charge. The"
+                " cost is a one-off allowance, a hard expiry date, or a daily request cap.",
             ),
             "items": [
                 {
@@ -2204,11 +2289,11 @@ GUIDE_FREE_AI_API: dict = {
             "short": ("需卡/实名", "Card/ID"),
             "h2": ("要绑卡或中国区实名的 4 家", "Four that need a card or a Chinese ID"),
             "lead": (
-                "这 4 家额度更大，但要么填卡号才发放，要么要大陆手机号与实名、微信小程序账号；"
-                "先把账单页和弹窗勾选看清楚再领。",
-                "These four are bigger, but each asks for something first: a payment method before credit "
-                "is granted, a mainland phone with real-name verification, or a WeChat mini-program "
-                "account. Read the billing page and the pop-up checkboxes before you claim.",
+                "这 4 家额度更大，但要么填卡号才发放，要么要大陆手机号与实名、微信小程序账号；先把账单页和弹窗勾选"
+                "看清楚再领。",
+                "These four are bigger, but each asks for something first: a payment method before credit is grante"
+                "d, a mainland phone with real-name verification, or a WeChat mini-program account. Read the billin"
+                "g page and the pop-up checkboxes before you claim.",
             ),
             "items": [
                 {
@@ -2253,20 +2338,20 @@ GUIDE_FREE_AI_API: dict = {
             "short": ("$0 组合", "$0 stack"),
             "h2": ("$0 搭一个 AI Agent：四块额度怎么拼", "Building an agent for $0: which four to combine"),
             "lead": (
-                "上面 9 家不必全领。把「想、搜、跑、听」四件事分别用免费额度顶上，一个能自己查资料、"
-                "写代码、转写录音的 Agent 就能零成本跑起来。",
-                "You do not need all nine. Give the agent a brain, a search tool, a place to run code and a "
-                "way to hear audio, and it runs all year at no cost.",
+                "上面 9 家不必全领。把「想、搜、跑、听」四件事分别用免费额度顶上，一个能自己查资料、写代码、转写录"
+                "音的 Agent 就能零成本跑起来。",
+                "You do not need all nine. Give the agent a brain, a search tool, a place to run code and a way to "
+                "hear audio, and it runs all year at no cost.",
             ),
             "blocks": [
                 {
                     "t": "p",
                     "text": (
-                        "四家全部免绑卡：OpenRouter 当大脑，Exa 负责查资料，E2B 给它一个能跑代码的沙盒，"
-                        "Gladia 处理录音与会议音频。一年下来账单是 $0，唯一的成本是你的时间。",
-                        "All four need no card: OpenRouter is the brain, Exa supplies search, E2B gives it a "
-                        "sandbox to run code in, and Gladia handles audio. The bill for a year is $0; the "
-                        "only cost is your time.",
+                        "四家全部免绑卡：OpenRouter 当大脑，Exa 负责查资料，E2B 给它一个能跑代码的沙盒，Gladia 处理"
+                        "录音与会议音频。一年下来账单是 $0，唯一的成本是你的时间。",
+                        "All four need no card: OpenRouter is the brain, Exa supplies search, E2B gives it a sandbo"
+                        "x to run code in, and Gladia handles audio. The bill for a year is $0; the only cost is yo"
+                        "ur time.",
                     ),
                 },
                 {
@@ -2275,36 +2360,36 @@ GUIDE_FREE_AI_API: dict = {
                         {
                             "b": ("大脑：OpenRouter 的 :free 路由", "Brain: OpenRouter's :free router"),
                             "text": (
-                                "Qwen4-Max、Hy4 Flash、Ling 3.2 Flash 轮着用，每天 50 次够跑通流程；"
-                                "1M 上下文能把整篇文档塞进去。",
-                                "Rotate Qwen4-Max, Hy4 Flash and Ling 3.2 Flash; 50 calls a day is enough to "
-                                "build and test a workflow, and 1M context swallows a whole document.",
+                                "Qwen4-Max、Hy4 Flash、Ling 3.2 Flash 轮着用，每天 50 次够跑通流程；1M 上下文能把整"
+                                "篇文档塞进去。",
+                                "Rotate Qwen4-Max, Hy4 Flash and Ling 3.2 Flash; 50 calls a day is enough to build "
+                                "and test a workflow, and 1M context swallows a whole document.",
                             ),
                         },
                         {
                             "b": ("检索：Exa 的 Search 与 Contents", "Search: Exa's Search and Contents"),
                             "text": (
-                                "按语义找人、找公司、找原文，Lite 搜索约 $4/千次；每月 $10 加两个 $20 码，"
-                                "够一个小型 Agent 跑几个月。",
-                                "Find people, companies and source pages by meaning, with Lite search around $4 "
-                                "per thousand calls; $10 a month plus two $20 codes covers months of light use.",
+                                "按语义找人、找公司、找原文，Lite 搜索约 $4/千次；每月 $10 加两个 $20 码，够一个小"
+                                "型 Agent 跑几个月。",
+                                "Find people, companies and source pages by meaning, with Lite search around $4 per"
+                                " thousand calls; $10 a month plus two $20 codes covers months of light use.",
                             ),
                         },
                         {
                             "b": ("手脚：E2B 沙盒", "Hands: the E2B sandbox"),
                             "text": (
-                                "要让 Agent 真执行代码，就给它一个最长 1 小时、10 并发的沙盒；$100 按秒计费，"
-                                "跑几百次小任务也够。",
-                                "When the agent must actually run code, give it a sandbox good for an hour at a "
-                                "time with 10 in parallel; $100 billed per second covers hundreds of small runs.",
+                                "要让 Agent 真执行代码，就给它一个最长 1 小时、10 并发的沙盒；$100 按秒计费，跑几百"
+                                "次小任务也够。",
+                                "When the agent must actually run code, give it a sandbox good for an hour at a tim"
+                                "e with 10 in parallel; $100 billed per second covers hundreds of small runs.",
                             ),
                         },
                         {
                             "b": ("耳朵：Gladia 转写", "Ears: Gladia transcription"),
                             "text": (
                                 "会议录音、播客、视频字幕都能转，€50 约 312 小时，100+ 语种并带说话人分离。",
-                                "Meetings, podcasts and video subtitles all transcribe; €50 is about 312 hours, "
-                                "across 100+ languages with speaker diarization.",
+                                "Meetings, podcasts and video subtitles all transcribe; €50 is about 312 hours, acr"
+                                "oss 100+ languages with speaker diarization.",
                             ),
                         },
                     ],
@@ -2314,12 +2399,11 @@ GUIDE_FREE_AI_API: dict = {
                     "icon": "warn",
                     "title": ("一次性额度当试跑预算", "Treat one-off credits as a trial budget"),
                     "text": (
-                        "Nebius、E2B、Gladia 都是一次性额度，用完就停；长期跑要靠每月重置的 Exa 与每天"
-                        "重置的 OpenRouter 免费次数。真要上线接客，再换付费端点，别把业务压在没有 SLA 的"
-                        "免费档上。",
-                        "Nebius, E2B and Gladia are one-off allowances that simply stop when spent; long runs "
-                        "lean on Exa's monthly reset and OpenRouter's daily free calls. Once real users depend "
-                        "on it, move to a paid endpoint rather than sitting on a free tier with no SLA.",
+                        "Nebius、E2B、Gladia 都是一次性额度，用完就停；长期跑要靠每月重置的 Exa 与每天重置的 OpenRo"
+                        "uter 免费次数。真要上线接客，再换付费端点，别把业务压在没有 SLA 的免费档上。",
+                        "Nebius, E2B and Gladia are one-off allowances that simply stop when spent; long runs lean "
+                        "on Exa's monthly reset and OpenRouter's daily free calls. Once real users depend on it, mo"
+                        "ve to a paid endpoint rather than sitting on a free tier with no SLA.",
                     ),
                 },
                 {
@@ -2329,7 +2413,10 @@ GUIDE_FREE_AI_API: dict = {
                             "kind": "guide",
                             "slug": "opencode-free-models",
                             "kicker": ("常青指南", "Guide"),
-                            "title": ("OpenCode 免费模型与免费 API 限额对照", "OpenCode free models and free LLM APIs"),
+                            "title": (
+                                "OpenCode 免费模型与免费 API 限额对照",
+                                "OpenCode free models and free LLM APIs",
+                            ),
                             "desc": (
                                 "内置限免、免费 API 与本地模型的额度、RPM/RPD 与接入步骤。",
                                 "Built-in free models, free APIs and local models: limits and setup.",
@@ -2343,7 +2430,7 @@ GUIDE_FREE_AI_API: dict = {
             "key": "faq",
             "type": "prose",
             "short": ("FAQ", "FAQ"),
-            "h2": ("三个常被问到的点", "Three questions we get every week"),
+            "h2": ("常见问题", "FAQ"),
             "blocks": [
                 {
                     "t": "answer",
@@ -2351,42 +2438,43 @@ GUIDE_FREE_AI_API: dict = {
                         {
                             "k": ("这些额度会自动续期或扣费吗？", "Do these credits renew or charge me?"),
                             "v": (
-                                "免绑卡那 5 家不会产生账单：Nebius 90 天、E2B 一次性、Gladia 一年，到期就是"
-                                "停用；Exa 的 $10 每月 1 日重置，OpenRouter 的免费次数按 UTC 每天重置。"
-                                "真正会扣钱的只有两条：Isaacus 要先绑卡才发额度，讯飞星火的领取弹窗默认勾选"
-                                "「用完转按量计费」，不取消就会按量扣费。",
-                                "The five no-card offers cannot bill you: Nebius lasts 90 days, E2B is one-off, "
-                                "Gladia a year, and when they end the API just stops. Exa's $10 resets on the "
-                                "first of each month and OpenRouter's free calls reset every UTC day. Only two "
-                                "can charge you: Isaacus needs a card before credit is granted, and iFlytek's "
-                                "claim dialog ticks pay-as-you-go by default.",
+                                "免绑卡那 5 家不会产生账单：Nebius 90 天、E2B 一次性、Gladia 一年，到期就是停用；Ex"
+                                "a 的 $10 每月 1 日重置，OpenRouter 的免费次数按 UTC 每天重置。真正会扣钱的只有两条"
+                                "：Isaacus 要先绑卡才发额度，讯飞星火的领取弹窗默认勾选「用完转按量计费」，不取消就"
+                                "会按量扣费。",
+                                "The five no-card offers cannot bill you: Nebius lasts 90 days, E2B is one-off, Gla"
+                                "dia a year, and when they end the API just stops. Exa's $10 resets on the first of"
+                                " each month and OpenRouter's free calls reset every UTC day. Only two can charge y"
+                                "ou: Isaacus needs a card before credit is granted, and iFlytek's claim dialog tick"
+                                "s pay-as-you-go by default.",
                             ),
                         },
                         {
-                            "k": ("为什么网上流传的额度和你们写的不一样？", "Why do other sites quote different limits?"),
+                            "k": (
+                                "为什么网上流传的额度和你们写的不一样？",
+                                "Why do other sites quote different limits?",
+                            ),
                             "v": (
-                                "免费额度改得比想象中勤：E2B 早前流传 20 个并发，官方定价页现在是 10；"
-                                "OpenRouter 的免费模型几乎每周增减；讯飞的 10 亿 Tokens 只有 31 天有效期。"
-                                "本站每条都标了最后核验日期，改数据时这份指南一起回核；数字对不上，以官方"
-                                "定价页当天的说法为准。",
-                                "Free allowances change faster than posts do: E2B was widely quoted at 20 "
-                                "concurrent sandboxes and its pricing page now says 10, OpenRouter adds and drops "
-                                "free models almost weekly, and the iFlytek billion tokens last 31 days. Every "
-                                "entry here carries its last-checked date and this guide is rechecked with the "
-                                "data; when a number disagrees, the official pricing page that day wins.",
+                                "免费额度改得比想象中勤：E2B 早前流传 20 个并发，官方定价页现在是 10；OpenRouter 的"
+                                "免费模型几乎每周增减；讯飞的 10 亿 Tokens 只有 31 天有效期。本站每条都标了最后核验"
+                                "日期，改数据时这份指南一起回核；数字对不上，以官方定价页当天的说法为准。",
+                                "Free allowances change faster than posts do: E2B was widely quoted at 20 concurren"
+                                "t sandboxes and its pricing page now says 10, OpenRouter adds and drops free model"
+                                "s almost weekly, and the iFlytek billion tokens last 31 days. Every entry here car"
+                                "ries its last-checked date and this guide is rechecked with the data; when a numbe"
+                                "r disagrees, the official pricing page that day wins.",
                             ),
                         },
                         {
                             "k": ("中国区那两条普通人能领吗？", "Can I claim the two China offers?"),
                             "v": (
-                                "讯飞星火要大陆手机号与身份证实名，一个号领一次；腾讯云开发那条要一个微信"
-                                "小程序账号（个人主体也能注册），报名后额度只在小程序端与云函数/云托管抵扣，"
-                                "不能当通用大模型 API 用。没有这两样就别为它折腾。",
-                                "iFlytek needs a mainland phone number plus real-name verification, once per "
-                                "account; the Tencent offer needs a WeChat mini-program account, which "
-                                "individuals can register, and the credit only applies inside mini-program, "
-                                "cloud-function and cloud-run calls, never as a general LLM API. Without those "
-                                "two, skip them.",
+                                "讯飞星火要大陆手机号与身份证实名，一个号领一次；腾讯云开发那条要一个微信小程序账号"
+                                "（个人主体也能注册），报名后额度只在小程序端与云函数/云托管抵扣，不能当通用大模型 "
+                                "API 用。没有这两样就别为它折腾。",
+                                "iFlytek needs a mainland phone number plus real-name verification, once per accoun"
+                                "t; the Tencent offer needs a WeChat mini-program account, which individuals can re"
+                                "gister, and the credit only applies inside mini-program, cloud-function and cloud-"
+                                "run calls, never as a general LLM API. Without those two, skip them.",
                             ),
                         },
                     ],
@@ -2399,6 +2487,7 @@ GUIDE_FREE_AI_API: dict = {
         "archive": ("已结束的 AI 额度", "Ended AI credits"),
         "home": ("回首页", "Home"),
     },
+    "modified": "2026-12-05",
 }
 
 # ---------------------------------------------------------------- 常青指南页：美区 TopCashback × Lyca Mobile（2026-12-03）
@@ -2425,54 +2514,46 @@ GUIDE_TOPCASHBACK_LYCA_US: dict = {
         "TopCashback US: $32 Back on a $7.50 18GB Lyca Plan (2026)",
     ),
     "desc": (
-        "TopCashback 美区把 Lyca Mobile 的佣金全额返给会员：18GB 套餐 $7.50/30 天、促销价锁 6 个月，"
-        "商家页显示 $32 返现，扣掉首月等于净赚约 $24。这一页按「注册 → 点对那档套餐 → 关自动续费 → "
-        "等追踪 → 100 天内申诉」拆成能照做的步骤，并把 One transaction per member、First Purchase Only、"
-        "空购物车、5% 监管费与优惠码限制逐条写清；金额与规则随时会变，下单前以官方页面为准。",
-        "TopCashback US pays $32 back on Lyca's 18GB plan at $7.50 per 30 days: sign up, pick that plan, "
-        "stop renewal, track it and claim within 100 days.",
+        "TopCashback 美区把 Lyca Mobile 的佣金全额返给会员：18GB 套餐 $7.50/30 天、促销价锁 6 个月，商家页显示 $32 "
+        "返现，扣掉首月等于净赚约 $24。这一页按「注册 → 点对那档套餐 → 关自动续费 → 等追踪 → 100 天内申诉」拆成能照"
+        "做的步骤，并把 One transaction per member、First Purchase Only、空购物车、5% 监管费与优惠码限制逐条写清；"
+        "金额与规则随时会变，下单前以官方页面为准。",
+        "TopCashback US pays $32 back on Lyca's 18GB plan at $7.50 per 30 days: sign up, pick that plan, stop renew"
+        "al, track it and claim within 100 days.",
     ),
     "kicker": ("TopCashback 实操 · 美区", "TOPCASHBACK HOW-TO · US"),
     "crumb": ("美区 TopCashback × Lyca 返现", "TopCashback US × Lyca Mobile"),
     "lead": (
-        "TopCashback 的模式很直接：商家付给它的佣金，它全额返给会员，所以一笔便宜套餐配上高比例返现，"
-        "就能倒赚。Lyca Mobile 是美区最好上手的例子之一——18GB 套餐 $7.50/30 天、促销价锁 6 个月，"
-        "TopCashback 商家页显示 $32 返现，扣掉首月仍有约 $24 的余量。这一页只写这一单要做的每一步和会"
-        "撞上的规则；金额随活动浮动，动手前请再看一眼页面。",
-        "TopCashback passes the whole merchant commission back to members, so a cheap plan plus a high "
-        "cashback rate can turn a profit. Lyca Mobile is one of the easiest US examples: an 18GB plan at "
-        "$7.50 per 30 days with the promo price held for six months, and $32 of cashback on the merchant "
-        "page, leaving about $24 after the first month. This page is just the steps for this order and the "
-        "rules it runs into; amounts move with each campaign, so check the page again before you buy.",
+        "TopCashback 的模式很直接：商家付给它的佣金，它全额返给会员，所以一笔便宜套餐配上高比例返现，就能倒赚。Lyca"
+        " Mobile 是美区最好上手的例子之一——18GB 套餐 $7.50/30 天、促销价锁 6 个月，TopCashback 商家页显示 $32 返现"
+        "，扣掉首月仍有约 $24 的余量。金额随活动浮动，动手前请再看一眼页面。",
+        "TopCashback passes the whole merchant commission back to members, so a cheap plan plus a high cashback rat"
+        "e can turn a profit. Lyca Mobile is one of the easiest US examples: an 18GB plan at $7.50 per 30 days with"
+        " the promo price held for six months, and $32 of cashback on the merchant page, leaving about $24 after th"
+        "e first month. Amounts move with each campaign, so check the page again before you buy.",
     ),
     "read_note": (
-        "金额与规则取自 TopCashback 美区 Lyca Mobile 商家页与 Lyca 官网套餐页的最新口径；返现是否追踪、"
-        "是否审核通过由平台与商家决定，本页只保证「页面上写的是什么」。",
-        "Amounts and rules follow the TopCashback US Lyca Mobile merchant page and Lyca's own plan page as "
-        "they stand now. Whether cashback tracks and is approved stays with the platform and the merchant; "
-        "this page only reports what those pages say.",
+        "TopCashback 美区 Lyca Mobile 商家页与 Lyca 官网套餐页；返现能否追踪、能否通过审核由平台与商家决定。",
+        "The TopCashback US Lyca Mobile merchant page and Lyca's own plan page; whether cashback tracks and is appr"
+        "oved is up to the platform and the merchant.",
     ),
-    "meta_note": (
-        "官方页面口径 · TopCashback 与 Lyca 均已核对",
-        "Official page wording · TopCashback and Lyca both checked",
-    ),
+    "meta_note": ("TopCashback 与 Lyca 页面", "TopCashback and Lyca pages"),
     "jump_aria": ("本页目录", "On this page"),
     "about": ("Lyca Mobile 返现", "Lyca Mobile cashback"),
     "card": {
         "icon": "esim",
         "kicker": ("美区返现攻略", "US CASHBACK GUIDE"),
         "title": ("Lyca 18GB $7.50：$32 返现怎么拿", "Lyca 18GB at $7.50: claim $32 back"),
-        "desc": ("注册 → 点对套餐 → 关续费 → 等追踪，四步照做 →", "Sign up, pick the right plan, stop renewal, wait for tracking →"),
+        "desc": (
+            "注册 → 点对套餐 → 关续费 → 等追踪，四步照做 →",
+            "Sign up, pick the right plan, stop renewal, wait for tracking →",
+        ),
     },
     "sections": [
         {
             "key": "answer",
             "short": ("先说结论", "Answer"),
             "h2": ("先说结论：付 $7.50，返 $32，净约 $24", "The short answer: pay $7.50, get $32 back"),
-            "lead": (
-                "先把账算清，再决定要不要开这一单。",
-                "Do the maths first, then decide whether to place the order.",
-            ),
             "blocks": [
                 {
                     "t": "answer",
@@ -2480,38 +2561,37 @@ GUIDE_TOPCASHBACK_LYCA_US: dict = {
                         {
                             "k": ("这一单要付多少", "What you pay"),
                             "v": (
-                                "$7.50 是 18GB 套餐的首月价，Lyca 官网把它标成「促销价锁 6 个月」；"
-                                "美区站点结算会另加 5% 监管费，实际扣款约 $7.88。",
-                                "$7.50 is the first month of the 18GB plan, which Lyca labels a promo price "
-                                "held for six months; the US checkout adds a 5% regulatory recovery fee, so "
-                                "about $7.88 leaves your card.",
+                                "$7.50 是 18GB 套餐的首月价，Lyca 官网把它标成「促销价锁 6 个月」；美区站点结算会另"
+                                "加 5% 监管费，实际扣款约 $7.88。",
+                                "$7.50 is the first month of the 18GB plan, which Lyca labels a promo price held fo"
+                                "r six months; the US checkout adds a 5% regulatory recovery fee, so about $7.88 le"
+                                "aves your card.",
                             ),
                         },
                         {
                             "k": ("能返多少", "What comes back"),
                             "v": (
                                 "商家页显示 $32；2026-10 的参考文章记的是 $32.32，同一条活动金额会随档期调整。",
-                                "The merchant page shows $32; the October 2026 write-up recorded $32.32, and the "
-                                "figure moves with each campaign.",
+                                "The merchant page shows $32; the October 2026 write-up recorded $32.32, and the fi"
+                                "gure moves with each campaign.",
                             ),
                         },
                         {
                             "k": ("净收益", "Net result"),
                             "v": (
-                                "约 $24（$32 − $7.88）。前提是返现正常追踪、商家审核通过；退款或没追踪上，"
-                                "就等于白付一个月。",
-                                "About $24 ($32 minus $7.88), provided the cashback tracks and is approved. A "
-                                "refund or a missed track leaves you paying for a month you didn't need.",
+                                "约 $24（$32 − $7.88）。前提是返现正常追踪、商家审核通过；退款或没追踪上，就等于白"
+                                "付一个月。",
+                                "About $24 ($32 minus $7.88), provided the cashback tracks and is approved. A refun"
+                                "d or a missed track leaves you paying for a month you didn't need.",
                             ),
                         },
                         {
                             "k": ("适合谁", "Who it suits"),
                             "v": (
-                                "需要一个美国号码收验证码、或者短期要多一点美国流量的人。卡对你没用，"
-                                "只为返现下单并不划算。",
-                                "Anyone who needs a US number for verification texts or a chunk of US data for "
-                                "a few months. If the SIM is useless to you, cashback alone isn't a reason to "
-                                "order.",
+                                "需要一个美国号码收验证码、或者短期要多一点美国流量的人。卡对你没用，只为返现下单并"
+                                "不划算。",
+                                "Anyone who needs a US number for verification texts or a chunk of US data for a fe"
+                                "w months. If the SIM is useless to you, cashback alone isn't a reason to order.",
                             ),
                         },
                     ],
@@ -2522,21 +2602,15 @@ GUIDE_TOPCASHBACK_LYCA_US: dict = {
             "key": "signup",
             "short": ("注册 TCB", "Sign up"),
             "h2": ("第一步：注册 TopCashback 美区", "Step one: open a TopCashback US account"),
-            "lead": (
-                "返现要有账号才收得到，注册免费，三分钟。",
-                "Cashback needs an account to land in, and joining is free.",
-            ),
             "blocks": [
                 {
                     "t": "p",
                     "text": (
-                        "TopCashback 把自己的模式写在页面上：商家付给它的佣金全额返给会员，它靠品牌合作与"
-                        "推广位赚钱。所以「返现比套餐还贵」不是漏洞，而是它招揽会员的方式——也正因为如此，"
-                        "金额会被随时调。",
-                        "TopCashback states its model openly: it hands 100% of the merchant commission back to "
-                        "members and earns from brand partnerships and promotions. Cashback worth more than the "
-                        "plan isn't a loophole; it's how the site recruits members, and why the numbers keep "
-                        "moving.",
+                        "TopCashback 靠品牌合作与推广位赚钱，所以「返现比套餐还贵」不是漏洞，而是它招揽会员的方式——"
+                        "也正因为如此，金额会被随时调。",
+                        "TopCashback earns from brand partnerships and promotions, so cashback worth more than the "
+                        "plan isn't a loophole; it's how the site recruits members, and why the numbers keep moving"
+                        ".",
                     ),
                 },
                 {
@@ -2544,39 +2618,41 @@ GUIDE_TOPCASHBACK_LYCA_US: dict = {
                     "items": [
                         {
                             "text": (
-                                "先关掉广告拦截（AdGuard、uBlock、Brave Shields 都算），或直接开一个干净的"
-                                "无痕窗口。返现靠 Cookie 认来源，被拦掉了就追踪不到。",
-                                "Turn off ad blockers first — AdGuard, uBlock, Brave Shields all count — or use a "
-                                "clean incognito window. Cashback is tracked by cookie, and a blocked one never "
-                                "registers.",
+                                "先关掉广告拦截（AdGuard、uBlock、Brave Shields 都算），或直接开一个干净的无痕窗口"
+                                "。返现靠 Cookie 认来源，被拦掉了就追踪不到。",
+                                "Turn off ad blockers first — AdGuard, uBlock, Brave Shields all count — or use a c"
+                                "lean incognito window. Cashback is tracked by cookie, and a blocked one never regi"
+                                "sters.",
                             ),
                         },
                         {
                             "text": (
-                                "用邀请链接注册美区账号：邮箱、密码、验证邮箱。美区账号只处理美元单，"
-                                "和英区账号不通用。",
-                                "Register the US account through an invite link: email, password, confirm the "
-                                "email. A US account only handles US orders and doesn't work on the UK site.",
+                                "用邀请链接注册美区账号：邮箱、密码、验证邮箱。美区账号只处理美元单，和英区账号不通"
+                                "用。",
+                                "Register the US account through an invite link: email, password, confirm the email"
+                                ". A US account only handles US orders and doesn't work on the UK site.",
                             ),
                         },
                         {
                             "text": (
-                                "注册完搜 Lyca Mobile，确认商家页上能看到 $32 和那条 18GB 促销；看不到就先"
-                                "别下单。",
-                                "Then search Lyca Mobile and confirm the merchant page shows $32 and the 18GB "
-                                "promo. If it doesn't, don't order yet.",
+                                "注册完搜 Lyca Mobile，确认商家页上能看到 $32 和那条 18GB 促销；看不到就先别下单。",
+                                "Then search Lyca Mobile and confirm the merchant page shows $32 and the 18GB promo"
+                                ". If it doesn't, don't order yet.",
                             ),
                         },
                     ],
                 },
                 {
                     "t": "sponsor",
-                    "label": ("通过邀请链接注册 TopCashback 美区", "Sign up at TopCashback US with the invite link"),
+                    "label": (
+                        "通过邀请链接注册 TopCashback 美区",
+                        "Sign up at TopCashback US with the invite link",
+                    ),
                     "href": "https://www.topcashback.com/ref/trzosv",
                     "note": (
                         "邀请链接：通过它注册，邀请人可能获得一笔奖励；你拿到的返现金额与下单价格不变。",
-                        "Referral link: the inviter may earn a reward when you join through it; your cashback "
-                        "and the price you pay are unchanged.",
+                        "Referral link: the inviter may earn a reward when you join through it; your cashback and t"
+                        "he price you pay are unchanged.",
                     ),
                 },
                 {
@@ -2584,11 +2660,11 @@ GUIDE_TOPCASHBACK_LYCA_US: dict = {
                     "icon": "info",
                     "title": ("追踪到账 ≠ 能提现", "Tracked is not paid"),
                     "text": (
-                        "下单后返现通常 7 天内出现在账号里，但要等退货期结束、商家确认后才变成可提现。"
-                        "提现方式与门槛在账号的 Cash Out 页面。",
-                        "Cashback usually appears in your account within seven days, but it only becomes "
-                        "withdrawable once the returns window closes and the merchant confirms. Payout methods "
-                        "and minimums sit on the Cash Out page in your account.",
+                        "下单后返现通常 7 天内出现在账号里，但要等退货期结束、商家确认后才变成可提现。提现方式与门"
+                        "槛在账号的 Cash Out 页面。",
+                        "Cashback usually appears in your account within seven days, but it only becomes withdrawab"
+                        "le once the returns window closes and the merchant confirms. Payout methods and minimums s"
+                        "it on the Cash Out page in your account.",
                     ),
                 },
             ],
@@ -2605,15 +2681,15 @@ GUIDE_TOPCASHBACK_LYCA_US: dict = {
                 {
                     "t": "p",
                     "text": (
-                        "Lyca 商家页顶部是一颗很大的 Get Cash Back 按钮，点它直接落到 Lyca 首页——买到哪一档"
-                        "全看首页当时怎么排，很容易变成 5GB 或无限量档，返现资格就和这条活动对不上。正确做法"
-                        "是往下滑到「Lyca Mobile promotions」，点 “18GB Data Plan for $7.50/Month for 6 Months” "
-                        "这一条，从它进购买流程。",
-                        "At the top of the Lyca merchant page is a big Get Cash Back button that drops you on "
-                        "Lyca's homepage, where the plan you end up with is whatever the homepage happens to "
-                        "show — often the 5GB or unlimited tier, which doesn't match this offer. Instead, scroll "
-                        "to the Lyca Mobile promotions block and start the purchase from the “18GB Data Plan "
-                        "for $7.50/Month for 6 Months” link.",
+                        "Lyca 商家页顶部是一颗很大的 Get Cash Back 按钮，点它直接落到 Lyca 首页——买到哪一档全看首页"
+                        "当时怎么排，很容易变成 5GB 或无限量档，返现资格就和这条活动对不上。正确做法是往下滑到「Lyc"
+                        "a Mobile promotions」，点 “18GB Data Plan for $7.50/Month for 6 Months” 这一条，从它进购买"
+                        "流程。",
+                        "At the top of the Lyca merchant page is a big Get Cash Back button that drops you on Lyca'"
+                        "s homepage, where the plan you end up with is whatever the homepage happens to show — ofte"
+                        "n the 5GB or unlimited tier, which doesn't match this offer. Instead, scroll to the Lyca M"
+                        "obile promotions block and start the purchase from the “18GB Data Plan for $7.50/Month for"
+                        " 6 Months” link.",
                     ),
                 },
                 {
@@ -2622,33 +2698,33 @@ GUIDE_TOPCASHBACK_LYCA_US: dict = {
                         {
                             "text": (
                                 "确认购物车是空的：TopCashback 条款要求从空购物车开始下单，否则返现可能不认。",
-                                "Start from an empty cart: TopCashback's terms require it, or the cashback may "
-                                "not count.",
+                                "Start from an empty cart: TopCashback's terms require it, or the cashback may not "
+                                "count.",
                             ),
                         },
                         {
                             "text": (
-                                "从促销位进 Lyca，选 18GB（官网标题是 $33 High Data Plan，18GB、$7.50/30 天）；"
-                                "结算时选 eSIM，二维码发邮箱，不用等邮寄。",
-                                "Enter Lyca from that link and pick 18GB — Lyca titles it the $33 High Data Plan "
-                                "at $7.50 per 30 days. Choose eSIM at checkout and the QR code arrives by email "
-                                "instead of waiting for post.",
+                                "从促销位进 Lyca，选 18GB（官网标题是 $33 High Data Plan，18GB、$7.50/30 天）；结算"
+                                "时选 eSIM，二维码发邮箱，不用等邮寄。",
+                                "Enter Lyca from that link and pick 18GB — Lyca titles it the $33 High Data Plan at"
+                                " $7.50 per 30 days. Choose eSIM at checkout and the QR code arrives by email inste"
+                                "ad of waiting for post.",
                             ),
                         },
                         {
                             "text": (
-                                "填邮编、姓名、邮箱与收货地址，验证邮箱后付款；结算页会多一行 5% 监管费，"
-                                "首月实付约 $7.88。",
-                                "Enter a zip code, name, email and address, verify the email and pay; checkout "
-                                "adds a 5% regulatory recovery fee, so the first month comes to about $7.88.",
+                                "填邮编、姓名、邮箱与收货地址，验证邮箱后付款；结算页会多一行 5% 监管费，首月实付约"
+                                " $7.88。",
+                                "Enter a zip code, name, email and address, verify the email and pay; checkout adds"
+                                " a 5% regulatory recovery fee, so the first month comes to about $7.88.",
                             ),
                         },
                         {
                             "text": (
-                                "别用商家页之外找到的优惠码：条款明确排除未在 TopCashback 展示的 code，"
-                                "用了可能整单没有返现。",
-                                "Don't add a coupon found elsewhere: codes not shown on the TopCashback page are "
-                                "excluded, and one can cost you the entire cashback.",
+                                "别用商家页之外找到的优惠码：条款明确排除未在 TopCashback 展示的 code，用了可能整单"
+                                "没有返现。",
+                                "Don't add a coupon found elsewhere: codes not shown on the TopCashback page are ex"
+                                "cluded, and one can cost you the entire cashback.",
                             ),
                         },
                     ],
@@ -2658,13 +2734,12 @@ GUIDE_TOPCASHBACK_LYCA_US: dict = {
                     "icon": "warn",
                     "title": ("促销价挂在自动续费上", "The promo price rides on auto-renewal"),
                     "text": (
-                        "Lyca 的套餐条款写明：要享受折扣价必须开启 Auto-Renewal，折扣只覆盖首月与页面标明的"
-                        "续订次数；一旦关掉续费，后续月份恢复原价。返现只认这一单，所以只买首月的人不必为它"
-                        "留着续费。",
-                        "Lyca's plan terms say the discounted price requires auto-renewal to stay switched on "
-                        "and covers the first 30 days plus the renewals listed on the page; switch it off and "
-                        "later months revert to the full price. Cashback only looks at this one order, so a "
-                        "single month doesn't need renewal left on.",
+                        "Lyca 的套餐条款写明：要享受折扣价必须开启 Auto-Renewal，折扣只覆盖首月与页面标明的续订次数"
+                        "；一旦关掉续费，后续月份恢复原价。返现只认这一单，所以只买首月的人不必为它留着续费。",
+                        "Lyca's plan terms say the discounted price requires auto-renewal to stay switched on and c"
+                        "overs the first 30 days plus the renewals listed on the page; switch it off and later mont"
+                        "hs revert to the full price. Cashback only looks at this one order, so a single month does"
+                        "n't need renewal left on.",
                     ),
                 },
             ],
@@ -2689,10 +2764,10 @@ GUIDE_TOPCASHBACK_LYCA_US: dict = {
                         },
                         {
                             "text": (
-                                "在套餐设置里把 Auto-Renew 关掉，按提示确认「到期后不续订」；页面若只给客服"
-                                "入口，就发消息写明只买首月、不要续费。",
-                                "Switch Auto-Renew off in the plan settings and confirm it ends at expiry. If the "
-                                "account only offers support, message them that you want the first month only.",
+                                "在套餐设置里把 Auto-Renew 关掉，按提示确认「到期后不续订」；页面若只给客服入口，就"
+                                "发消息写明只买首月、不要续费。",
+                                "Switch Auto-Renew off in the plan settings and confirm it ends at expiry. If the a"
+                                "ccount only offers support, message them that you want the first month only.",
                             ),
                         },
                         {
@@ -2706,11 +2781,11 @@ GUIDE_TOPCASHBACK_LYCA_US: dict = {
                 {
                     "t": "p",
                     "text": (
-                        "只买首月最省：18GB 对一张备用卡不算小，用不上就只付首月。要长期用也行，6 个月 "
-                        "$45 减 $32 返现约 $13，折合每月约 $2.2——前提是你真的用得上那些流量。",
-                        "One month is usually enough: 18GB is a lot for a backup line, so if you won't use "
-                        "it, pay the first month and stop. Keeping it isn't crazy either — six months at $45 "
-                        "minus $32 is about $13, roughly $2.20 a month — if you actually use the data.",
+                        "只买首月最省：18GB 对一张备用卡不算小，用不上就只付首月。要长期用也行，6 个月 $45 减 $32 "
+                        "返现约 $13，折合每月约 $2.2——前提是你真的用得上那些流量。",
+                        "One month is usually enough: 18GB is a lot for a backup line, so if you won't use it, pay "
+                        "the first month and stop. Keeping it isn't crazy either — six months at $45 minus $32 is a"
+                        "bout $13, roughly $2.20 a month — if you actually use the data.",
                     ),
                 },
             ],
@@ -2735,18 +2810,18 @@ GUIDE_TOPCASHBACK_LYCA_US: dict = {
                         },
                         {
                             "text": (
-                                "状态会停在 pending：要等商家确认（常与退货期挂钩）才变 payable，别把 pending "
-                                "当到账。",
-                                "It then sits at pending until the merchant confirms, which usually waits on the "
-                                "returns window; pending is not paid.",
+                                "状态会停在 pending：要等商家确认（常与退货期挂钩）才变 payable，别把 pending 当到"
+                                "账。",
+                                "It then sits at pending until the merchant confirms, which usually waits on the re"
+                                "turns window; pending is not paid.",
                             ),
                         },
                         {
                             "text": (
-                                "完全没出现就提交 Missing Cash Back Claim：条款给的窗口是下单后 100 天内，"
-                                "附订单号、下单时间、金额与确认邮件截图。",
-                                "If nothing appears, file a Missing Cash Back Claim within the 100 days the terms "
-                                "allow, with the order number, time, amount and a screenshot of the confirmation.",
+                                "完全没出现就提交 Missing Cash Back Claim：条款给的窗口是下单后 100 天内，附订单号"
+                                "、下单时间、金额与确认邮件截图。",
+                                "If nothing appears, file a Missing Cash Back Claim within the 100 days the terms a"
+                                "llow, with the order number, time, amount and a screenshot of the confirmation.",
                             ),
                         },
                     ],
@@ -2756,16 +2831,16 @@ GUIDE_TOPCASHBACK_LYCA_US: dict = {
                     "icon": "warn",
                     "title": ("退款、换套餐、乱用码都会被拒", "Refunds and stray coupons void it"),
                     "text": (
-                        "退款、改套餐或用了未经 TopCashback 展示的优惠码，返现会被拒。参考文章的评论区里就有"
-                        "人反馈下单后被退款。",
-                        "Refunded orders, plan changes and orders using a coupon TopCashback doesn't list get "
-                        "rejected — readers of the original write-up reported refunds after ordering.",
+                        "退款、改套餐或用了未经 TopCashback 展示的优惠码，返现会被拒。参考文章的评论区里就有人反馈"
+                        "下单后被退款。",
+                        "Refunded orders, plan changes and orders using a coupon TopCashback doesn't list get rejec"
+                        "ted — readers of the original write-up reported refunds after ordering.",
                     ),
                 },
             ],
         },
         {
-            "key": "rules",
+            "key": "caution",
             "short": ("硬规则", "Rules"),
             "h2": ("这一单的四条硬规则", "Four rules this order runs into"),
             "lead": (
@@ -2779,37 +2854,44 @@ GUIDE_TOPCASHBACK_LYCA_US: dict = {
                         {
                             "b": ("一位会员一单：", "One transaction per member: "),
                             "text": (
-                                "One transaction per member。参与过同一活动早期场次的账号不一定还有资格，"
-                                "平台没写明会不会追溯旧单；没参与过的账号最稳。",
-                                "One transaction per member. Accounts that joined an earlier round may not "
-                                "qualify again, and the page doesn't say whether old orders count; an account "
-                                "that never took part is the safe case.",
+                                "One transaction per member。参与过同一活动早期场次的账号不一定还有资格，平台没写明"
+                                "会不会追溯旧单；没参与过的账号最稳。",
+                                "One transaction per member. Accounts that joined an earlier round may not qualify "
+                                "again, and the page doesn't say whether old orders count; an account that never to"
+                                "ok part is the safe case.",
                             ),
                         },
                         {
                             "b": ("只认线上首单：", "Online first purchase only: "),
                             "text": (
                                 "Online Purchase – First Purchase Only。门店、电话下单、非首单都不算。",
-                                "Online Purchase – First Purchase Only: in-store, phone orders and repeat "
-                                "purchases don't count.",
+                                "Online Purchase – First Purchase Only: in-store, phone orders and repeat purchases"
+                                " don't count.",
                             ),
                         },
                         {
                             "b": ("返现不超过订单金额：", "Cashback is capped at the order: "),
                             "text": (
-                                "条款原文是 cash back cannot exceed the total purchase amount，所以最多也就"
-                                "抵掉这一单。",
-                                "The wording is that cash back cannot exceed the total purchase amount, so the "
-                                "payout can't be worth more than this one order.",
+                                "条款原文是 cash back cannot exceed the total purchase amount，所以最多也就抵掉这一"
+                                "单。",
+                                "The wording is that cash back cannot exceed the total purchase amount, so the payo"
+                                "ut can't be worth more than this one order.",
                             ),
                         },
                         {
                             "b": ("订单与优惠码限制：", "Order and coupon limits: "),
                             "text": (
-                                "$0 订单不给返现；只能用 TopCashback 页面上展示的优惠码；返现按商品价格算，"
-                                "不含税费与运费。",
-                                "A $0 order earns nothing, only coupons shown on the TopCashback page are "
-                                "allowed, and cashback covers the item price without tax or shipping.",
+                                "$0 订单不给返现；只能用 TopCashback 页面上展示的优惠码；返现按商品价格算，不含税费"
+                                "与运费。",
+                                "A $0 order earns nothing, only coupons shown on the TopCashback page are allowed, "
+                                "and cashback covers the item price without tax or shipping.",
+                            ),
+                        },
+                        {
+                            "b": ("60 天不用即失效：", "Unused for 60 days: "),
+                            "text": (
+                                "Lyca 的号码连续 60 天不用会失效。",
+                                "Lyca's SIM and number expire after 60 days of no use.",
                             ),
                         },
                     ],
@@ -2821,10 +2903,6 @@ GUIDE_TOPCASHBACK_LYCA_US: dict = {
             "short": ("接着看", "Next"),
             "jump": False,
             "h2": ("接着看：英区那条返现线", "Next: the UK cashback route"),
-            "lead": (
-                "同一套玩法在英区还有一单，链接与账号都不通用。",
-                "The same play exists in the UK, with its own links and accounts.",
-            ),
             "blocks": [
                 {
                     "t": "links",
@@ -2842,42 +2920,16 @@ GUIDE_TOPCASHBACK_LYCA_US: dict = {
                                 "Two comparison routes, plus eSIM activation and stopping renewal →",
                             ),
                         },
-                        {
-                            "kind": "cat",
-                            "slug": "bank",
-                            "kicker": ("专题", "Category"),
-                            "title": ("海外银行、返利与跨境汇款", "Banking, cashback and transfers"),
-                            "desc": (
-                                "返现平台、U 卡与汇款邀请奖励都在这一页。",
-                                "Cashback sites, virtual cards and transfer invites in one place.",
-                            ),
-                        },
-                        {
-                            "kind": "cat",
-                            "slug": "esim",
-                            "kicker": ("专题", "Category"),
-                            "title": ("免费 eSIM 与首单折扣", "Free eSIM data and first-order discounts"),
-                            "desc": (
-                                "想把这张卡换成零成本方案，先看这里。",
-                                "If you'd rather pay nothing, start here.",
-                            ),
-                        },
                     ],
                 },
             ],
         },
     ],
-    "endnote": (
-        "返现不保证到手：追踪失败、商家拒付或订单退款都可能发生，把它当成额外收益，别为它透支预算。"
-        "另外这是美区的一单（英区账号不适用这个金额），Lyca 的号码连续 60 天不用也会失效。",
-        "Cashback isn't guaranteed: tracking can fail, the merchant can decline or refund the order, so "
-        "treat it as a bonus rather than a reason to stretch a budget. This is a US order (a UK account "
-        "won't earn this amount), and Lyca's SIM and number expire after 60 days of no use.",
-    ),
     "cta": {
         "main": ("看 eSIM 专题全部在效优惠", "All live eSIM deals"),
         "home": ("回首页", "Home"),
     },
+    "modified": "2026-12-05",
 }
 
 # ---------------------------------------------------------------- 常青指南页：英区 TopCashback × Lebara eSIM（2026-12-03）
@@ -2904,52 +2956,47 @@ GUIDE_TOPCASHBACK_LEBARA_UK: dict = {
         "TopCashback UK: £26 Back on Two £1.48 Lebara eSIM Plans",
     ),
     "desc": (
-        "英区 TopCashback 上 Lebara 5GB 套餐 £1.48/月：走 Uswitch Mobile 返 £12、Confused.com 返 £14，"
-        "两单各付 £1.48，合计返 £26。这一页把「关拦截开无痕 → 两个渠道各下一单 → 选 iPhone Air 拿 eSIM → "
-        "国内模拟英国激活（WiFi Calling、5588、APN uk.lebara.mobi）→ MyLebara 关自动续费 → 追踪与 100 天"
-        "申诉」整条链路写清，并列出 18 个月一笔、只认新客、新人 £10 只能 BACS 提现这些坑。",
-        "Lebara's £1.48 5GB plan earns £12 via Uswitch and £14 via Confused.com on TopCashback UK: two "
-        "orders, the eSIM, activation steps and stopping renewal.",
+        "英区 TopCashback 上 Lebara 5GB 套餐 £1.48/月：走 Uswitch Mobile 返 £12、Confused.com 返 £14，两单各付 £1.4"
+        "8，合计返 £26。这一页把「关拦截开无痕 → 两个渠道各下一单 → 选 iPhone Air 拿 eSIM → 国内模拟英国激活（WiFi "
+        "Calling、5588、APN uk.lebara.mobi）→ MyLebara 关自动续费 → 追踪与 100 天申诉」整条链路写清，并列出 18 个月"
+        "一笔、只认新客、新人 £10 只能 BACS 提现这些坑。",
+        "Lebara's £1.48 5GB plan earns £12 via Uswitch and £14 via Confused.com on TopCashback UK: two orders, the "
+        "eSIM, activation steps and stopping renewal.",
     ),
     "kicker": ("TopCashback 实操 · 英区", "TOPCASHBACK HOW-TO · UK"),
     "crumb": ("英区 TopCashback × Lebara 返现", "TopCashback UK × Lebara"),
     "lead": (
-        "英区这单的性价比更高：Lebara 的 5GB 套餐优惠价 £1.48/月，TopCashback 上 Uswitch Mobile 与 "
-        "Confused.com 两个比价渠道各给一笔 SIM 返现，两家返现加起来 £26，成本只有两份 £1.48。真正难的不是"
-        "下单，是别掉追踪、把 eSIM 激活、再把自动续费关掉——这一页按顺序写这四件事。",
-        "The UK version pays better: Lebara's 5GB plan runs at £1.48 a month on promo, and TopCashback's two "
-        "comparison routes pay £12 from Uswitch Mobile and £14 from Confused.com. £26 back for two £1.48 "
-        "orders. The hard parts aren't ordering — they're keeping the tracking, activating the eSIM and "
-        "stopping the renewal, in that order.",
+        "英区这单的性价比更高：Lebara 的 5GB 套餐优惠价 £1.48/月，TopCashback 上 Uswitch Mobile 与 Confused.com 两"
+        "个比价渠道各给一笔 SIM 返现，两家返现加起来 £26，成本只有两份 £1.48。真正难的不是下单，是别掉追踪、把 eSIM"
+        " 激活、再把自动续费关掉。",
+        "The UK version pays better: Lebara's 5GB plan runs at £1.48 a month on promo, and TopCashback's two compar"
+        "ison routes pay £12 from Uswitch Mobile and £14 from Confused.com. £26 back for two £1.48 orders. The hard"
+        " parts aren't ordering — they're keeping the tracking, activating the eSIM and stopping the renewal, in th"
+        "at order.",
     ),
     "read_note": (
-        "金额取自 TopCashback 英区两个商家页与 Uswitch 的 Lebara 报价；eSIM 激活与 APN 是参考文章与公开实测"
-        "的写法，Lebara 官方口径仍要求在英国境内激活。",
-        "Amounts come from the two TopCashback UK merchant pages and the Uswitch Lebara listing; the "
-        "activation steps and APN follow the original write-up and public tests, while Lebara's official "
-        "line still asks for activation inside the UK.",
+        "TopCashback 英区两个商家页与 Uswitch 的 Lebara 报价；eSIM 激活与 APN 来自参考文章与公开实测，Lebara 官方仍"
+        "要求在英国境内激活。",
+        "The two TopCashback UK merchant pages and the Uswitch Lebara listing; activation steps and APN follow the "
+        "original write-up and public tests, while Lebara still asks for activation inside the UK.",
     ),
-    "meta_note": (
-        "官方页面口径 · TopCashback 英区与 Uswitch 均已核对",
-        "Official page wording · TopCashback UK and Uswitch both checked",
-    ),
+    "meta_note": ("TopCashback 英区与 Uswitch 页面", "TopCashback UK and Uswitch pages"),
     "jump_aria": ("本页目录", "On this page"),
     "about": ("Lebara UK 返现", "Lebara UK cashback"),
     "card": {
         "icon": "esim",
         "kicker": ("英区返现攻略", "UK CASHBACK GUIDE"),
         "title": ("Lebara £1.48：两单拿回 £26", "Lebara at £1.48: £26 back on two orders"),
-        "desc": ("Uswitch 与 Confused.com 各一单，附激活与关续费 →", "One order on each route, plus activation and renewal →"),
+        "desc": (
+            "Uswitch 与 Confused.com 各一单，附激活与关续费 →",
+            "One order on each route, plus activation and renewal →",
+        ),
     },
     "sections": [
         {
             "key": "answer",
             "short": ("先说结论", "Answer"),
             "h2": ("先说结论：花 £2.96，返 £26", "The short answer: spend £2.96, get £26 back"),
-            "lead": (
-                "两单独立、两家渠道各认一笔，这就是所谓「双车」。",
-                "Two separate orders, one per route — the double run.",
-            ),
             "blocks": [
                 {
                     "t": "answer",
@@ -2957,39 +3004,39 @@ GUIDE_TOPCASHBACK_LEBARA_UK: dict = {
                         {
                             "k": ("两单各付多少", "What each order costs"),
                             "v": (
-                                "£1.48 是 Lebara 5GB 套餐的优惠月价：Uswitch 现在标「前 4 个月 £1.48，之后 "
-                                "£4.95」（早前是前 3 个月，随活动变）。两单各付 £1.48，共 £2.96。",
-                                "£1.48 is the promo monthly price of Lebara's 5GB plan: Uswitch currently shows "
-                                "the first four months at £1.48 and £4.95 after that (three months in earlier "
-                                "rounds). Two orders come to £2.96.",
+                                "£1.48 是 Lebara 5GB 套餐的优惠月价：Uswitch 现在标「前 4 个月 £1.48，之后 £4.95」"
+                                "（早前是前 3 个月，随活动变）。两单各付 £1.48，共 £2.96。",
+                                "£1.48 is the promo monthly price of Lebara's 5GB plan: Uswitch currently shows the"
+                                " first four months at £1.48 and £4.95 after that (three months in earlier rounds)."
+                                " Two orders come to £2.96.",
                             ),
                         },
                         {
                             "k": ("能返多少", "What comes back"),
                             "v": (
-                                "Uswitch Mobile 的 SIM Only 返 £12，Confused.com Sim Only 返 £14。8 月那篇写的 "
-                                "£12.6 与 £17 已经下调；两笔独立，合计 £26。",
-                                "Uswitch Mobile pays £12 for a SIM-only purchase and Confused.com Sim Only £14. "
-                                "The August figures of £12.60 and £17 have come down; together they make £26.",
+                                "Uswitch Mobile 的 SIM Only 返 £12，Confused.com Sim Only 返 £14。8 月那篇写的 £12."
+                                "6 与 £17 已经下调；两笔独立，合计 £26。",
+                                "Uswitch Mobile pays £12 for a SIM-only purchase and Confused.com Sim Only £14. The"
+                                " August figures of £12.60 and £17 have come down; together they make £26.",
                             ),
                         },
                         {
                             "k": ("新人奖励", "New-member bonus"),
                             "v": (
-                                "走邀请链接注册、账上攒到 £10 返现后通常另有一笔新人奖励（口径常见 £10），"
-                                "但它一般只能 BACS 提到英国银行账户，没有英国卡就提不出来。",
-                                "Joining through an invite link and reaching £10 of tracked cashback usually "
-                                "brings a bonus (commonly £10), but it typically pays by BACS to a UK bank "
-                                "account, so it's unreachable without one.",
+                                "走邀请链接注册、账上攒到 £10 返现后通常另有一笔新人奖励（口径常见 £10），但它一般"
+                                "只能 BACS 提到英国银行账户，没有英国卡就提不出来。",
+                                "Joining through an invite link and reaching £10 of tracked cashback usually brings"
+                                " a bonus (commonly £10), but it typically pays by BACS to a UK bank account, so it"
+                                "'s unreachable without one.",
                             ),
                         },
                         {
                             "k": ("净收益", "Net result"),
                             "v": (
-                                "约 £23（£26 − £2.96）；新人奖励能提现的话上限约 £33。前提是两单都追踪成功、"
-                                "被商家确认。",
-                                "About £23 (£26 minus £2.96), up to roughly £33 if the bonus can be withdrawn, "
-                                "provided both orders track and are approved.",
+                                "约 £23（£26 − £2.96）；新人奖励能提现的话上限约 £33。前提是两单都追踪成功、被商家"
+                                "确认。",
+                                "About £23 (£26 minus £2.96), up to roughly £33 if the bonus can be withdrawn, prov"
+                                "ided both orders track and are approved.",
                             ),
                         },
                     ],
@@ -2999,22 +3046,21 @@ GUIDE_TOPCASHBACK_LEBARA_UK: dict = {
         {
             "key": "prep",
             "short": ("操作六步", "Six steps"),
-            "h2": ("第一步：关拦截、开无痕、注册英区", "Step one: block nothing, browse clean, join the UK site"),
-            "lead": (
-                "英区这单最怕「掉追踪」：单下了，返现没记上。",
-                "The UK run fails when the tracking drops: the order goes through and the cashback doesn't.",
+            "h2": (
+                "第一步：关拦截、开无痕、注册英区",
+                "Step one: block nothing, browse clean, join the UK site",
             ),
             "blocks": [
                 {
                     "t": "p",
                     "text": (
-                        "TopCashback 靠 Cookie 与跳转记住「这笔单是我带来的」。广告拦截插件、Brave 的 "
-                        "Shields、以及一部分隐私扩展会把这段链路掐断，之后再申诉很麻烦。所以先做一个干净"
-                        "环境：关掉所有拦截插件，或者开一个没装插件的无痕窗口，全程别中途换窗口。",
-                        "TopCashback records that an order came from it through cookies and redirects. Ad "
-                        "blockers, Brave Shields and some privacy extensions break that chain, and claims "
-                        "afterwards are painful. Start clean: switch every blocker off, or open an incognito "
-                        "window with none installed, and stay in it.",
+                        "TopCashback 靠 Cookie 与跳转记住「这笔单是我带来的」。广告拦截插件、Brave 的 Shields、以及"
+                        "一部分隐私扩展会把这段链路掐断，之后再申诉很麻烦。所以先做一个干净环境：关掉所有拦截插件，"
+                        "或者开一个没装插件的无痕窗口，全程别中途换窗口。",
+                        "TopCashback records that an order came from it through cookies and redirects. Ad blockers,"
+                        " Brave Shields and some privacy extensions break that chain, and claims afterwards are pai"
+                        "nful. Start clean: switch every blocker off, or open an incognito window with none install"
+                        "ed, and stay in it.",
                     ),
                 },
                 {
@@ -3022,37 +3068,32 @@ GUIDE_TOPCASHBACK_LEBARA_UK: dict = {
                     "items": [
                         {
                             "text": (
-                                "关掉广告拦截与防跟踪扩展，或直接开无痕；别用装了拦截插件的浏览器。",
-                                "Turn off ad and tracking blockers, or go incognito; don't use a browser with "
-                                "blockers installed.",
+                                "用邀请链接注册英区账号（邮箱、密码、验证邮箱），登录后确认账号里能看到 Earnings 页"
+                                "。",
+                                "Register the UK account through an invite link, confirm the email, then check the "
+                                "Earnings page is there.",
                             ),
                         },
                         {
                             "text": (
-                                "用邀请链接注册英区账号（邮箱、密码、验证邮箱），登录后确认账号里能看到 "
-                                "Earnings 页。",
-                                "Register the UK account through an invite link, confirm the email, then check "
-                                "the Earnings page is there.",
-                            ),
-                        },
-                        {
-                            "text": (
-                                "分别搜 Uswitch Mobile 与 Confused.com Sim Only，确认两个商家页都还挂着 SIM "
-                                "返现。",
-                                "Search Uswitch Mobile and Confused.com Sim Only and confirm both merchant "
-                                "pages still offer SIM cashback.",
+                                "分别搜 Uswitch Mobile 与 Confused.com Sim Only，确认两个商家页都还挂着 SIM 返现。",
+                                "Search Uswitch Mobile and Confused.com Sim Only and confirm both merchant pages st"
+                                "ill offer SIM cashback.",
                             ),
                         },
                     ],
                 },
                 {
                     "t": "sponsor",
-                    "label": ("通过邀请链接注册 TopCashback 英区", "Sign up at TopCashback UK with the invite link"),
+                    "label": (
+                        "通过邀请链接注册 TopCashback 英区",
+                        "Sign up at TopCashback UK with the invite link",
+                    ),
                     "href": "https://www.topcashback.co.uk/ref/aisuvx",
                     "note": (
                         "邀请链接：通过它注册，邀请人可能获得一笔奖励；你拿到的返现金额与下单价格不变。",
-                        "Referral link: the inviter may earn a reward when you join through it; your cashback "
-                        "and the price you pay are unchanged.",
+                        "Referral link: the inviter may earn a reward when you join through it; your cashback and t"
+                        "he price you pay are unchanged.",
                     ),
                 },
                 {
@@ -3060,11 +3101,11 @@ GUIDE_TOPCASHBACK_LEBARA_UK: dict = {
                     "icon": "info",
                     "title": ("两单要两个邮箱", "Two orders, two emails"),
                     "text": (
-                        "Lebara 用邮箱识别账户，同一个邮箱下第二单会被当成老客户，拿不到新客价也拿不到返现。"
-                        "第二单换一个没用过的邮箱（Gmail 加号别名通常也算同一个邮箱，别用）。",
-                        "Lebara identifies accounts by email, so a second order on the same address counts as "
-                        "an existing customer and loses both the price and the cashback. Use a fresh address "
-                        "for the second order — plus-aliases often count as the same mailbox, so avoid them.",
+                        "Lebara 用邮箱识别账户，同一个邮箱下第二单会被当成老客户，拿不到新客价也拿不到返现。第二单"
+                        "换一个没用过的邮箱（Gmail 加号别名通常也算同一个邮箱，别用）。",
+                        "Lebara identifies accounts by email, so a second order on the same address counts as an ex"
+                        "isting customer and loses both the price and the cashback. Use a fresh address for the sec"
+                        "ond order — plus-aliases often count as the same mailbox, so avoid them.",
                     ),
                 },
             ],
@@ -3080,12 +3121,7 @@ GUIDE_TOPCASHBACK_LEBARA_UK: dict = {
             "blocks": [
                 {
                     "t": "p",
-                    "text": (
-                        "先做 Uswitch 这单：从 TCB 商家页点 Get Cashback 跳过去，选 SIM Only deals，把 Lebara "
-                        "5GB、£1.48/月 那一档找出来。",
-                        "Start with Uswitch: press Get Cashback on the TopCashback merchant page, choose SIM Only "
-                        "deals and find Lebara's 5GB plan at £1.48 a month.",
-                    ),
+                    "text": ("先做 Uswitch 这单：", "Start with Uswitch:"),
                 },
                 {
                     "t": "steps",
@@ -3093,33 +3129,28 @@ GUIDE_TOPCASHBACK_LEBARA_UK: dict = {
                         {
                             "text": (
                                 "TCB 搜 Uswitch Mobile，进商家页点 Get Cashback（SIM Only Purchase £12）。",
-                                "Search Uswitch Mobile on TopCashback and press Get Cashback for the £12 SIM-only "
-                                "offer.",
+                                "Search Uswitch Mobile on TopCashback and press Get Cashback for the £12 SIM-only o"
+                                "ffer.",
                             ),
                         },
                         {
                             "text": (
                                 "选 Compare SIM only deals，找到 Lebara Mobile 的 5GB、£1.48/月 档。",
-                                "Choose Compare SIM only deals and find Lebara Mobile's 5GB plan at £1.48 a "
-                                "month.",
+                                "Choose Compare SIM only deals and find Lebara Mobile's 5GB plan at £1.48 a month.",
                             ),
                         },
                         {
                             "text": (
                                 "点 Buy now → Continue 跳到 Lebara 购买页；填写与付款见下一节。",
-                                "Press Buy now then Continue to reach Lebara's checkout; the form and payment "
-                                "are in the next section.",
+                                "Press Buy now then Continue to reach Lebara's checkout; the form and payment are i"
+                                "n the next section.",
                             ),
                         },
                     ],
                 },
                 {
                     "t": "p",
-                    "text": (
-                        "再做 Confused.com 这单：同样从 TCB 商家页跳转，换一个邮箱，流程一模一样。",
-                        "Then the Confused.com order: the same redirect from TopCashback, a different email, "
-                        "identical flow.",
-                    ),
+                    "text": ("再做 Confused.com 这单：", "Then the Confused.com order:"),
                 },
                 {
                     "t": "steps",
@@ -3127,8 +3158,8 @@ GUIDE_TOPCASHBACK_LEBARA_UK: dict = {
                         {
                             "text": (
                                 "TCB 搜 Confused.com，进 Sim Only 商家页点 Get Cashback（£14）。",
-                                "Search Confused.com on TopCashback and press Get Cashback for £14 on the Sim "
-                                "Only page.",
+                                "Search Confused.com on TopCashback and press Get Cashback for £14 on the Sim Only "
+                                "page.",
                             ),
                         },
                         {
@@ -3152,19 +3183,14 @@ GUIDE_TOPCASHBACK_LEBARA_UK: dict = {
             "jump": False,
             "short": ("拿 eSIM", "Get the eSIM"),
             "h2": ("第三步：选 iPhone Air 拿 eSIM", "Step three: pick the iPhone Air option for an eSIM"),
-            "lead": (
-                "Lebara 的 eSIM 现在只给「用 iPhone Air / iPhone Duo 入网的新客」开，所以这一步要选 Yes。",
-                "Lebara currently issues eSIMs only to new customers joining with an iPhone Air or iPhone "
-                "Duo, so answer yes here.",
-            ),
             "blocks": [
                 {
                     "t": "p",
                     "text": (
-                        "进 Lebara 购买页后会问到：Are you purchasing this Plan for iPhone Air?（iPhone Air 只"
-                        "支持 eSIM）。选 Yes，走的就是 eSIM，二维码发到邮箱，不用等实体卡邮寄。",
-                        "Lebara's checkout asks whether the plan is for an iPhone Air, a phone that only takes "
-                        "eSIM. Answer yes and the QR code arrives by email instead of a plastic SIM in the post.",
+                        "进 Lebara 购买页后会问到：Are you purchasing this Plan for iPhone Air?（iPhone Air 只支持 "
+                        "eSIM）。选 Yes，走的就是 eSIM，二维码发到邮箱，不用等实体卡邮寄。",
+                        "Lebara's checkout asks whether the plan is for an iPhone Air, a phone that only takes eSIM"
+                        ". Answer yes and the QR code arrives by email instead of a plastic SIM in the post.",
                     ),
                 },
                 {
@@ -3173,23 +3199,23 @@ GUIDE_TOPCASHBACK_LEBARA_UK: dict = {
                         {
                             "text": (
                                 "填邮箱（收验证码与二维码用）、名、姓、密码。",
-                                "Enter the email for the code and QR code, then first name, last name and a "
-                                "password.",
+                                "Enter the email for the code and QR code, then first name, last name and a passwor"
+                                "d.",
                             ),
                         },
                         {
                             "text": (
                                 "地址填一个真实存在的英国邮编（比价站会用它核对覆盖），门牌号写到能过校验即可。",
-                                "Use a real UK postcode — the comparison site checks coverage with it — and any "
-                                "house number that passes the form.",
+                                "Use a real UK postcode — the comparison site checks coverage with it — and any hou"
+                                "se number that passes the form.",
                             ),
                         },
                         {
                             "text": (
-                                "付款：英区 PayPal 或银行卡（AMEX / Mastercard / Visa）付 £1.48，成功后等邮件"
-                                "里的 eSIM 二维码。",
-                                "Pay £1.48 by UK PayPal or card (Amex, Mastercard, Visa) and wait for the eSIM QR "
-                                "code by email.",
+                                "付款：英区 PayPal 或银行卡（AMEX / Mastercard / Visa）付 £1.48，成功后等邮件里的 e"
+                                "SIM 二维码。",
+                                "Pay £1.48 by UK PayPal or card (Amex, Mastercard, Visa) and wait for the eSIM QR c"
+                                "ode by email.",
                             ),
                         },
                     ],
@@ -3199,13 +3225,12 @@ GUIDE_TOPCASHBACK_LEBARA_UK: dict = {
                     "icon": "info",
                     "title": ("官方写的是「在英国激活」", "Officially: activate in the UK"),
                     "text": (
-                        "Lebara 官方口径是新 eSIM 要在英国境内激活。有人在境内直接扫码也成功了（2026-11 的"
-                        "公开实测），但这属于灰区：失败就走退款，或者找在英国的人帮忙激活。别把重要号码押在"
-                        "这张卡上。",
-                        "Lebara's official line is that a new eSIM has to be activated in the UK. Some users "
-                        "report activating from abroad (a public test in November 2026), but that's a grey "
-                        "area: if it fails, refund it or have someone in the UK activate it. Don't put an "
-                        "important number on this line.",
+                        "Lebara 官方口径是新 eSIM 要在英国境内激活。有人在境内直接扫码也成功了（2026-11 的公开实测"
+                        "），但这属于灰区：失败就走退款，或者找在英国的人帮忙激活。别把重要号码押在这张卡上。",
+                        "Lebara's official line is that a new eSIM has to be activated in the UK. Some users report"
+                        " activating from abroad (a public test in November 2026), but that's a grey area: if it fa"
+                        "ils, refund it or have someone in the UK activate it. Don't put an important number on thi"
+                        "s line.",
                     ),
                 },
             ],
@@ -3226,30 +3251,31 @@ GUIDE_TOPCASHBACK_LEBARA_UK: dict = {
                         {
                             "text": (
                                 "扫码添加 eSIM，然后打开飞行模式、关闭定位。",
-                                "Add the eSIM from the QR code, then switch on airplane mode and turn location "
-                                "off.",
+                                "Add the eSIM from the QR code, then switch on airplane mode and turn location off.",
                             ),
                         },
                         {
                             "text": (
                                 "连一个英国原生 IP 的 WiFi（英国家宽或英国手机热点都行，别用机房节点）。",
-                                "Connect to Wi-Fi with a UK IP — a UK home line or a UK phone hotspot; avoid "
-                                "datacentre VPN nodes.",
+                                "Connect to Wi-Fi with a UK IP — a UK home line or a UK phone hotspot; avoid datace"
+                                "ntre VPN nodes.",
                             ),
                         },
                         {
                             "text": (
-                                "在系统设置里给这张卡打开 WiFi Calling，等状态栏出现 WiFi Call 或 Lebara WiFi "
-                                "Call。",
-                                "Turn on Wi-Fi Calling for that line in system settings and wait for WiFi Call "
-                                "or Lebara WiFi Call in the status bar.",
+                                (
+                                    "在系统设置里给这张卡打开 WiFi Calling，等状态栏出现 WiFi Call 或 Lebara WiFi C"
+                                    "all。"
+                                ),
+                                "Turn on Wi-Fi Calling for that line in system settings and wait for WiFi Call or L"
+                                "ebara WiFi Call in the status bar.",
                             ),
                         },
                         {
                             "text": (
                                 "拨 5588，听到语音提示后挂断，初始化就完成了。",
-                                "Dial 5588, listen for the recorded message and hang up; that completes "
-                                "initialisation.",
+                                "Dial 5588, listen for the recorded message and hang up; that completes initialisat"
+                                "ion.",
                             ),
                         },
                     ],
@@ -3259,10 +3285,10 @@ GUIDE_TOPCASHBACK_LEBARA_UK: dict = {
                     "icon": "info",
                     "title": ("漫游没数据就手填 APN", "No data while roaming? Set the APN"),
                     "text": (
-                        "在 APN 里手动加一条：名称 uk.lebara.mobi、用户名 wap、密码 wap。填完重启一次，"
-                        "数据与短信验证码都靠它。",
-                        "Add an APN by hand: name uk.lebara.mobi, username wap, password wap. Restart once "
-                        "afterwards; data and verification texts depend on it.",
+                        "在 APN 里手动加一条：名称 uk.lebara.mobi、用户名 wap、密码 wap。填完重启一次，数据与短信验"
+                        "证码都靠它。",
+                        "Add an APN by hand: name uk.lebara.mobi, username wap, password wap. Restart once afterwar"
+                        "ds; data and verification texts depend on it.",
                     ),
                 },
             ],
@@ -3274,8 +3300,8 @@ GUIDE_TOPCASHBACK_LEBARA_UK: dict = {
             "h2": ("第五步：进 MyLebara 关掉自动续费", "Step five: stop auto-renewal in MyLebara"),
             "lead": (
                 "£1.48 只在前几个月，之后是 £4.95，不用就一直扣；关掉续费不影响这一单的返现。",
-                "£1.48 lasts a few months, then £4.95 keeps charging until you stop it — switching renewal "
-                "off doesn't touch this order's cashback.",
+                "£1.48 lasts a few months, then £4.95 keeps charging until you stop it — switching renewal off does"
+                "n't touch this order's cashback.",
             ),
             "blocks": [
                 {
@@ -3296,8 +3322,8 @@ GUIDE_TOPCASHBACK_LEBARA_UK: dict = {
                         {
                             "text": (
                                 "弹出 You are about to cancel your plan 时选 Cancel Plan，并截图留档。",
-                                "When it asks whether you're about to cancel the plan, choose Cancel Plan and "
-                                "keep a screenshot.",
+                                "When it asks whether you're about to cancel the plan, choose Cancel Plan and keep "
+                                "a screenshot.",
                             ),
                         },
                     ],
@@ -3319,17 +3345,17 @@ GUIDE_TOPCASHBACK_LEBARA_UK: dict = {
                     "items": [
                         {
                             "text": (
-                                "下单后回 TCB 的 Earnings 看是否 tracked：两单应各出现一条（Uswitch £12、"
-                                "Confused £14）。",
-                                "Back on TopCashback's Earnings page, check both orders tracked — £12 from "
-                                "Uswitch and £14 from Confused.",
+                                "下单后回 TCB 的 Earnings 看是否 tracked：两单应各出现一条（Uswitch £12、Confused £"
+                                "14）。",
+                                "Back on TopCashback's Earnings page, check both orders tracked — £12 from Uswitch "
+                                "and £14 from Confused.",
                             ),
                         },
                         {
                             "text": (
                                 "状态会停在 pending：条款写明要过 90 天验证期才推进，商家确认后才 payable。",
-                                "They stay at pending: the terms give a 90-day validation period before the "
-                                "merchant confirms and the cashback becomes payable.",
+                                "They stay at pending: the terms give a 90-day validation period before the merchan"
+                                "t confirms and the cashback becomes payable.",
                             ),
                         },
                         {
@@ -3343,7 +3369,7 @@ GUIDE_TOPCASHBACK_LEBARA_UK: dict = {
             ],
         },
         {
-            "key": "rules",
+            "key": "caution",
             "short": ("硬规则", "Rules"),
             "h2": ("这一单的四条硬规则", "Four rules this order runs into"),
             "lead": (
@@ -3357,34 +3383,33 @@ GUIDE_TOPCASHBACK_LEBARA_UK: dict = {
                         {
                             "b": ("只认新客：", "New customers only: "),
                             "text": (
-                                "两个渠道都排除「已经是该运营商客户」的订单；手里已有 Lebara 号码的，"
-                                "这一单不算。",
-                                "Both routes exclude anyone already with the carrier, so an existing Lebara "
-                                "number doesn't qualify.",
+                                "两个渠道都排除「已经是该运营商客户」的订单；手里已有 Lebara 号码的，这一单不算。",
+                                "Both routes exclude anyone already with the carrier, so an existing Lebara number "
+                                "doesn't qualify.",
                             ),
                         },
                         {
                             "b": ("18 个月一笔：", "One per 18 months: "),
                             "text": (
                                 "同一会员账户、同一渠道 18 个月内只算一笔，重复下单没有第二笔返现。",
-                                "One transaction per member account on each route every 18 months; a repeat "
-                                "order earns nothing.",
+                                "One transaction per member account on each route every 18 months; a repeat order e"
+                                "arns nothing.",
                             ),
                         },
                         {
                             "b": ("只认线上：", "Online only: "),
                             "text": (
                                 "电话下单、线下门店与套餐升级都不算，必须是点过返现链接后在线完成的单。",
-                                "Phone orders, shops and plan upgrades don't count; the order has to be completed "
-                                "online after clicking through the cashback link.",
+                                "Phone orders, shops and plan upgrades don't count; the order has to be completed o"
+                                "nline after clicking through the cashback link.",
                             ),
                         },
                         {
                             "b": ("返现按商品价算：", "Cashback covers the item price: "),
                             "text": (
                                 "不含增值税、运费与其他费用；用了未经 TCB 展示的优惠码可能整单作废。",
-                                "Not VAT, delivery or other fees, and a coupon TopCashback doesn't list can void "
-                                "the order.",
+                                "Not VAT, delivery or other fees, and a coupon TopCashback doesn't list can void th"
+                                "e order.",
                             ),
                         },
                     ],
@@ -3396,11 +3421,6 @@ GUIDE_TOPCASHBACK_LEBARA_UK: dict = {
             "jump": False,
             "short": ("接着看", "Next"),
             "h2": ("接着看：美区那条线与长期保号", "Next: the US route and keeping the number"),
-            "lead": (
-                "这一单的卡只适合收码与短期流量；要长期保号看第三个入口。",
-                "This line suits verification texts and short-term data; the third card covers keeping a "
-                "number long-term.",
-            ),
             "blocks": [
                 {
                     "t": "links",
@@ -3431,33 +3451,17 @@ GUIDE_TOPCASHBACK_LEBARA_UK: dict = {
                                 "If £4.95 a month is too much just to keep a number, take this route →",
                             ),
                         },
-                        {
-                            "kind": "cat",
-                            "slug": "bank",
-                            "kicker": ("专题", "Category"),
-                            "title": ("海外银行、返利与跨境汇款", "Banking, cashback and transfers"),
-                            "desc": (
-                                "返现平台、U 卡与汇款邀请奖励都在这一页。",
-                                "Cashback sites, virtual cards and transfer invites in one place.",
-                            ),
-                        },
                     ],
                 },
             ],
         },
     ],
-    "endnote": (
-        "返现不保证到手：90 天验证期内可能被拒，同一运营商已有账户的单尤其容易；这张卡只当收码备用号，"
-        "激活失败就退款，别把重要号码押上去。",
-        "Cashback isn't guaranteed: it can be declined inside the 90-day check, especially where the carrier "
-        "already holds an account. Keep this line for verification texts, refund it if activation fails, "
-        "and don't move an important number onto it.",
-    ),
     "cta": {
         "main": ("看 eSIM 专题全部在效优惠", "All live eSIM deals"),
         "deal": ("Lebara 保号详情", "Lebara number-keeping details"),
         "home": ("回首页", "Home"),
     },
+    "modified": "2026-12-05",
 }
 
 # ---------------------------------------------------------------- 常青指南页：Google Workspace 土区买域名（2026-12-04）
@@ -3484,37 +3488,30 @@ GUIDE_WORKSPACE_TR_DOMAIN: dict = {
         "Google Workspace Türkiye Domain: .com for ₺75 a Year",
     ),
     "desc": (
-        "注册 Google Workspace 时把地区选为土耳其，可用 TRY 价格买到 Squarespace 注册的域名，.com 常见为 "
-        "₺75/年。这页先讲值不值与门槛，再给精简步骤，并按官方帮助页写清只能逐年续费、15 天内须验证联系信息。",
-        "Pick Türkiye as your Google Workspace region and a .com via Squarespace often costs ₺75 a year. "
-        "What it takes, the steps, and Google's renewal rules.",
+        "注册 Google Workspace 时把地区选为土耳其，可用 TRY 价格买到 Squarespace 注册的域名，.com 常见为 ₺75/年。这"
+        "页先讲值不值与门槛，再给精简步骤，并按官方帮助页写清只能逐年续费、15 天内须验证联系信息。",
+        "Pick Türkiye as your Google Workspace region and a .com via Squarespace often costs ₺75 a year. What it ta"
+        "kes, the steps, and Google's renewal rules.",
     ),
     "kicker": ("域名实操 · 土区计价", "DOMAIN HOW-TO · TÜRKIYE PRICING"),
     "crumb": ("Workspace 土区买域名", "Workspace Türkiye domain"),
     "lead": (
-        "Google Workspace 注册流程里有一个「获取新的自定义域名」选项，域名由 Squarespace 注册、Google "
-        "代收费，价格跟着你选的国家走。地区选土耳其时按 TRY 计价，.com 常见是一年 ₺75，比多数注册商"
-        "的首年价还低。它不是免费域名，而是一份每年要续的订阅；这一页先说清值不值、门槛在哪，再给"
-        "步骤，最后把官方写明的续费、取消与退款规则摆出来。",
-        "Google Workspace sign-up offers to register a new domain for you: Squarespace is the registrar, "
-        "Google bills it, and the price follows the country you pick. With Türkiye selected it is priced in "
-        "lira, and a .com often comes to ₺75 a year — cheaper than most registrars' first-year price. It is "
-        "not a free domain but a yearly subscription, so this page covers whether it's worth it, what it "
-        "takes, the steps, and the renewal, cancellation and refund rules Google publishes.",
+        "Google Workspace 注册流程里有一个「获取新的自定义域名」选项，域名由 Squarespace 注册、Google 代收费，价格"
+        "跟着你选的国家走。地区选土耳其时按 TRY 计价，.com 常见是一年 ₺75，比多数注册商的首年价还低。它不是免费域名"
+        "，而是一份每年要续的订阅。",
+        "Google Workspace sign-up offers to register a new domain for you: Squarespace is the registrar, Google bil"
+        "ls it, and the price follows the country you pick. With Türkiye selected it is priced in lira, and a .com "
+        "often comes to ₺75 a year — cheaper than most registrars' first-year price. It is not a free domain but a "
+        "yearly subscription.",
     ),
     "read_note": (
-        "续费、验证与退款规则取自 Google Workspace 帮助中心两篇域名页（2026-12-02 更新）与 Squarespace "
-        "帮助页；价格来自实购账单与社区报价，2026-12-04 复核了注册流程的选域名页。标为「常见反馈」"
-        "的内容未经官方确认，价格与流程随时会变，下单以结账页为准。",
-        "Renewal, verification and refund rules come from two Google Workspace Help pages (updated 2 Dec "
-        "2026) and a Squarespace Help article. Prices come from a real invoice and community reports, and "
-        "the domain-search step was rechecked on 4 Dec 2026. Items marked as common reports aren't "
-        "confirmed by Google; prices and the flow can change, so the checkout page has the final word.",
+        "Google Workspace 帮助中心两篇域名页（2026-12-02 更新）与 Squarespace 帮助页；价格来自实购账单与社区报价，2"
+        "026-12-04 复核选域名页；标「常见反馈」的未经官方确认。",
+        "Two Google Workspace Help pages on domains (updated 2 Dec 2026) and a Squarespace Help article; prices fro"
+        "m a real invoice and community reports, with the domain-search step rechecked on 4 Dec 2026; items marked "
+        "as common reports aren't confirmed by Google.",
     ),
-    "meta_note": (
-        "官方帮助页 + 2026-12-04 复核注册流程",
-        "Official help pages + sign-up flow rechecked 4 Dec 2026",
-    ),
+    "meta_note": ("官方帮助页 + 复核注册流程", "Official help pages + sign-up flow recheck"),
     "jump_aria": ("本页目录", "On this page"),
     "about": ("Google Workspace 域名注册", "Google Workspace domain registration"),
     "card": {
@@ -3531,10 +3528,6 @@ GUIDE_WORKSPACE_TR_DOMAIN: dict = {
             "key": "answer",
             "short": ("先说结论", "Answer"),
             "h2": ("先说结论：便宜，但它是年费订阅", "The short answer: cheap, but it's a yearly bill"),
-            "lead": (
-                "三行看完再决定要不要往下走。",
-                "Three lines, then decide whether to read on.",
-            ),
             "blocks": [
                 {
                     "t": "answer",
@@ -3542,29 +3535,29 @@ GUIDE_WORKSPACE_TR_DOMAIN: dict = {
                         {
                             "k": ("多少钱", "Price"),
                             "v": (
-                                ".com 社区报价与实购账单均为 ₺75.00 TRY/年（约合人民币 10–11 元，随汇率浮动）；"
-                                "2026-12-04 复核时 .app 显示 ₺85.00 TRY/年。价格会变，下单以结账页为准。",
-                                "A .com is ₺75.00 TRY a year in community reports and on a real invoice; on 4 Dec "
-                                "2026 a .app showed ₺85.00 TRY a year. Prices change — go by the checkout page.",
+                                ".com 社区报价与实购账单均为 ₺75.00 TRY/年（约合人民币 10–11 元，随汇率浮动）；2026"
+                                "-12-04 复核时 .app 显示 ₺85.00 TRY/年。价格会变，下单以结账页为准。",
+                                "A .com is ₺75.00 TRY a year in community reports and on a real invoice; on 4 Dec 2"
+                                "026 a .app showed ₺85.00 TRY a year. Prices change — go by the checkout page.",
                             ),
                         },
                         {
                             "k": ("适合谁", "Who it suits"),
                             "v": (
-                                "想要一个常规后缀的长期域名做邮箱、博客或接 Cloudflare，能用真实信息完成注册、"
-                                "手上有能付 TRY 的 Visa/Mastercard 的人。",
-                                "Anyone who wants a mainstream domain to keep for email, a blog or Cloudflare, "
-                                "can register with genuine details, and has a Visa or Mastercard that pays in lira.",
+                                "想要一个常规后缀的长期域名做邮箱、博客或接 Cloudflare，能用真实信息完成注册、手上"
+                                "有能付 TRY 的 Visa/Mastercard 的人。",
+                                "Anyone who wants a mainstream domain to keep for email, a blog or Cloudflare, can "
+                                "register with genuine details, and has a Visa or Mastercard that pays in lira.",
                             ),
                         },
                         {
                             "k": ("最大的坑", "The big catch"),
                             "v": (
-                                "Workspace 试用结束会按月扣费，记得只取消 Workspace、保留域名订阅；"
-                                "ICANN 联系信息 15 天内不验证，域名会被暂停。",
+                                "Workspace 试用结束会按月扣费，记得只取消 Workspace、保留域名订阅；ICANN 联系信息 1"
+                                "5 天内不验证，域名会被暂停。",
                                 "The Workspace trial turns into a monthly charge, so cancel Workspace but keep the "
-                                "domain subscription; and skip the ICANN contact check for 15 days and the domain "
-                                "is suspended.",
+                                "domain subscription; and skip the ICANN contact check for 15 days and the domain i"
+                                "s suspended.",
                             ),
                         },
                     ],
@@ -3575,21 +3568,17 @@ GUIDE_WORKSPACE_TR_DOMAIN: dict = {
             "key": "worth",
             "short": ("值不值", "Worth it?"),
             "h2": ("值不值，门槛在哪", "Is it worth it, and what it takes"),
-            "lead": (
-                "便宜的是注册费，麻烦在注册流程。",
-                "The fee is the cheap part; the sign-up is where the effort goes.",
-            ),
             "blocks": [
                 {
                     "t": "p",
                     "text": (
                         "域名在 Squarespace 名下，Google 负责扣费与续费，DNS、转出、改 NS 都在 Squarespace 后台做，"
-                        "和在普通注册商买的域名没有本质区别。差别在于：你得先开一个 Google Workspace 账号，"
-                        "地区一旦选定不能再改，续费也只能一年一年来。",
-                        "The domain sits with Squarespace as registrar while Google handles billing and renewal; "
-                        "DNS, transfers and nameservers are all managed in Squarespace, much like a domain from any "
-                        "other registrar. The differences: you need a Google Workspace account first, the country "
-                        "can't be changed once chosen, and renewal goes one year at a time.",
+                        "和在普通注册商买的域名没有本质区别。差别在于：你得先开一个 Google Workspace 账号，地区一旦"
+                        "选定不能再改，续费也只能一年一年来。",
+                        "The domain sits with Squarespace as registrar while Google handles billing and renewal; DN"
+                        "S, transfers and nameservers are all managed in Squarespace, much like a domain from any o"
+                        "ther registrar. The differences: you need a Google Workspace account first, the country ca"
+                        "n't be changed once chosen, and renewal goes one year at a time.",
                     ),
                 },
                 {
@@ -3598,44 +3587,44 @@ GUIDE_WORKSPACE_TR_DOMAIN: dict = {
                         {
                             "b": ("真实可验证的注册信息", "Genuine, verifiable details"),
                             "text": (
-                                "选域名后要填企业与注册人信息（土耳其格式的地址栏，电话预填 +90），这些交给 "
-                                "ICANN 登记，联系邮箱还要在 15 天内验证。填不出真实信息就别做这一单。",
-                                "After choosing a domain you fill in business and registrant details — Turkish-"
-                                "format address fields and a phone number prefilled with +90. They go to ICANN, "
-                                "and the contact email must be verified within 15 days. If you can't give genuine "
-                                "details, skip this one.",
+                                "选域名后要填企业与注册人信息（土耳其格式的地址栏，电话预填 +90），这些交给 ICANN "
+                                "登记，联系邮箱还要在 15 天内验证。填不出真实信息就别做这一单。",
+                                "After choosing a domain you fill in business and registrant details — Turkish-form"
+                                "at address fields and a phone number prefilled with +90. They go to ICANN, and the"
+                                " contact email must be verified within 15 days. If you can't give genuine details,"
+                                " skip this one.",
                             ),
                         },
                         {
                             "b": ("一张能付 TRY 的卡", "A card that pays in lira"),
                             "text": (
                                 "常见反馈：实体 Visa/Mastercard 较顺，部分虚拟卡会被拒。",
-                                "Common reports: physical Visa and Mastercard cards go through more easily; some "
-                                "virtual cards are declined.",
+                                "Common reports: physical Visa and Mastercard cards go through more easily; some vi"
+                                "rtual cards are declined.",
                             ),
                         },
                         {
                             "b": ("一个能收验证码的手机号", "A phone that gets the code"),
                             "text": (
                                 "注册时要手机验证。常见反馈：网络环境不理想时这一步容易失败。",
-                                "Sign-up includes phone verification. Common reports say this step often fails on "
-                                "a poor network connection.",
+                                "Sign-up includes phone verification. Common reports say this step often fails on a"
+                                " poor network connection.",
                             ),
                         },
                         {
                             "b": ("只能新注册", "New registrations only"),
                             "text": (
                                 "这个入口是买一个新域名，已经在别处的域名不能转进来享受这个价格。",
-                                "This route registers a new domain; a domain you already hold elsewhere can't be "
-                                "transferred in at this price.",
+                                "This route registers a new domain; a domain you already hold elsewhere can't be tr"
+                                "ansferred in at this price.",
                             ),
                         },
                         {
                             "b": ("中国大陆用户", "Mainland China"),
                             "text": (
                                 "注册流程、手机验证与后续管理能否顺利完成，因网络与卡而异，动手前请自行复核。",
-                                "Whether sign-up, phone verification and later management work depends on your "
-                                "network and card; recheck before you start.",
+                                "Whether sign-up, phone verification and later management work depends on your netw"
+                                "ork and card; recheck before you start.",
                             ),
                         },
                     ],
@@ -3646,28 +3635,23 @@ GUIDE_WORKSPACE_TR_DOMAIN: dict = {
             "key": "steps",
             "short": ("步骤", "Steps"),
             "h2": ("精简步骤：从注册到只留域名", "The steps: from sign-up to domain only"),
-            "lead": (
-                "按页面提示走即可，下面只标出要留神的节点。",
-                "Follow the on-screen flow; these are the points to watch.",
-            ),
             "blocks": [
                 {
                     "t": "steps",
                     "items": [
                         {
                             "text": (
-                                "打开 Google Workspace 注册页开始免费试用，员工数可选「只有你」，地区选土耳其"
-                                "（Türkiye）。地区决定计价币种，注册后不能更改；IP 与所选国家不一致时页面会出"
-                                "红字提示。",
+                                "打开 Google Workspace 注册页开始免费试用，员工数可选「只有你」，地区选土耳其（Türk"
+                                "iye）。地区决定计价币种，注册后不能更改；IP 与所选国家不一致时页面会出红字提示。",
                                 "Start a Google Workspace free trial, set the team size to just you and the region "
-                                "to Türkiye. The region sets the billing currency and can't be changed after "
-                                "sign-up; a red notice appears if your IP suggests another country.",
+                                "to Türkiye. The region sets the billing currency and can't be changed after sign-u"
+                                "p; a red notice appears if your IP suggests another country.",
                             ),
                         },
                         {
                             "text": (
-                                "到域名这一步选「获取新的自定义域名」，搜索想要的名字，确认价格列写的是 TRY/年。"
-                                "同名常用后缀显示 Unavailable 时换个名字或后缀再查。",
+                                "到域名这一步选「获取新的自定义域名」，搜索想要的名字，确认价格列写的是 TRY/年。同"
+                                "名常用后缀显示 Unavailable 时换个名字或后缀再查。",
                                 "At the domain step choose to get a new custom domain, search a name and check the "
                                 "price column reads TRY per year. If a name shows Unavailable, try another name or "
                                 "extension.",
@@ -3676,15 +3660,15 @@ GUIDE_WORKSPACE_TR_DOMAIN: dict = {
                         {
                             "text": (
                                 "填写企业与注册人信息（WHOIS 隐私默认开启），再设置管理员账号并完成手机验证。",
-                                "Enter the business and registrant details (WHOIS privacy is on by default), then "
-                                "set up the admin account and pass phone verification.",
+                                "Enter the business and registrant details (WHOIS privacy is on by default), then s"
+                                "et up the admin account and pass phone verification.",
                             ),
                         },
                         {
                             "text": (
                                 "付款。官方写明注册时立即扣满一年的域名费；域名费与对应税费可能分在不同月份扣。",
-                                "Pay. Google charges the full one-year registration right away; the fee and the tax "
-                                "on it may land in different months.",
+                                "Pay. Google charges the full one-year registration right away; the fee and the tax"
+                                " on it may land in different months.",
                             ),
                         },
                         {
@@ -3696,20 +3680,20 @@ GUIDE_WORKSPACE_TR_DOMAIN: dict = {
                         },
                         {
                             "text": (
-                                "进管理控制台「结算 → 订阅」：取消 Workspace 商务版订阅，保留「域名注册」订阅，"
-                                "需要长期持有就把它设为自动续订。",
-                                "In the Admin console go to Billing → Subscriptions: cancel the Workspace plan, keep "
-                                "the Domain Registration subscription, and set it to auto-renew if you want to keep "
-                                "the domain.",
+                                "进管理控制台「结算 → 订阅」：取消 Workspace 商务版订阅，保留「域名注册」订阅，需要"
+                                "长期持有就把它设为自动续订。",
+                                "In the Admin console go to Billing → Subscriptions: cancel the Workspace plan, kee"
+                                "p the Domain Registration subscription, and set it to auto-renew if you want to ke"
+                                "ep the domain.",
                             ),
                         },
                         {
                             "text": (
-                                "要改 DNS 或 NS（比如托管到 Cloudflare），去 Squarespace 登录页点 Continue with "
-                                "Google，用这个 Workspace 账号登录，在域名后台修改。",
-                                "To change DNS or nameservers (to Cloudflare, say), sign in at Squarespace with "
-                                "Continue with Google using the Workspace account and edit them in the domains "
-                                "dashboard.",
+                                "要改 DNS 或 NS（比如托管到 Cloudflare），去 Squarespace 登录页点 Continue with Goo"
+                                "gle，用这个 Workspace 账号登录，在域名后台修改。",
+                                "To change DNS or nameservers (to Cloudflare, say), sign in at Squarespace with Con"
+                                "tinue with Google using the Workspace account and edit them in the domains dashboa"
+                                "rd.",
                             ),
                         },
                     ],
@@ -3719,11 +3703,11 @@ GUIDE_WORKSPACE_TR_DOMAIN: dict = {
                     "icon": "info",
                     "title": ("取消 Workspace 不会连带取消域名", "Cancelling Workspace keeps the domain"),
                     "text": (
-                        "Squarespace 帮助页写明：通过 Google 取消 Workspace 账号不会自动取消域名，域名继续由 "
-                        "Google 扣费续费。常见反馈：Workspace 订阅取消后不能在同一账号加回。",
-                        "Squarespace's help page says cancelling the Google Workspace account doesn't cancel the "
-                        "domain; Google keeps billing it. Common reports add that a cancelled Workspace plan "
-                        "can't be added back to the same account.",
+                        "Squarespace 帮助页写明：通过 Google 取消 Workspace 账号不会自动取消域名，域名继续由 Google"
+                        " 扣费续费。常见反馈：Workspace 订阅取消后不能在同一账号加回。",
+                        "Squarespace's help page says cancelling the Google Workspace account doesn't cancel the do"
+                        "main; Google keeps billing it. Common reports add that a cancelled Workspace plan can't be"
+                        " added back to the same account.",
                     ),
                 },
             ],
@@ -3732,10 +3716,6 @@ GUIDE_WORKSPACE_TR_DOMAIN: dict = {
             "key": "renewal",
             "short": ("续费退款", "Renewal & refunds"),
             "h2": ("续费、取消与退款：官方怎么写", "Renewal, cancellation and refunds: Google's rules"),
-            "lead": (
-                "以下都取自 Google Workspace 帮助中心，按影响大小排。",
-                "All from Google Workspace Help, most important first.",
-            ),
             "blocks": [
                 {
                     "t": "list",
@@ -3745,45 +3725,46 @@ GUIDE_WORKSPACE_TR_DOMAIN: dict = {
                             "text": (
                                 "不能一次付多年，也不能在年度续订日之前提前续；要长期持有就在管理控制台开自动续订，"
                                 "并保证付款方式有效。",
-                                "You can't pay for several years at once or renew before the annual date. To keep "
-                                "the domain, turn on auto-renew in the Admin console and keep the payment method "
-                                "valid.",
+                                "You can't pay for several years at once or renew before the annual date. To keep t"
+                                "he domain, turn on auto-renew in the Admin console and keep the payment method val"
+                                "id.",
                             ),
                         },
                         {
                             "b": ("自动续订的时间", "When auto-renew runs"),
                             "text": (
                                 "自动续订在实际续订日前 7 天进行，续费在下个月初从主付款方式扣。",
-                                "Auto-renew runs 7 days before the renewal date, and the charge hits the primary "
-                                "payment method at the start of the following month.",
+                                "Auto-renew runs 7 days before the renewal date, and the charge hits the primary pa"
+                                "yment method at the start of the following month.",
                             ),
                         },
                         {
                             "b": ("关掉就回不来", "Off means off"),
                             "text": (
                                 "在 Workspace 里取消域名自动续订后，不能再加回这个账号；之后想续要找域名注册商。",
-                                "Once you cancel domain auto-renewal in Workspace you can't add it back to the "
-                                "account; renewing after that goes through the registrar.",
+                                "Once you cancel domain auto-renewal in Workspace you can't add it back to the acco"
+                                "unt; renewing after that goes through the registrar.",
                             ),
                         },
                         {
                             "b": ("15 天验证", "15-day verification"),
                             "text": (
-                                "购买后 15 天内不确认联系信息，注册商必须暂停域名，暂停期间 Gmail 无法收发这个域名的邮件。",
-                                "If the contact details aren't confirmed within 15 days, the registrar must suspend "
-                                "the domain, and Gmail can't send or receive mail for it.",
+                                "购买后 15 天内不确认联系信息，注册商必须暂停域名，暂停期间 Gmail 无法收发这个域名"
+                                "的邮件。",
+                                "If the contact details aren't confirmed within 15 days, the registrar must suspend"
+                                " the domain, and Gmail can't send or receive mail for it.",
                             ),
                         },
                         {
                             "b": ("退款很窄", "Refunds are narrow"),
                             "text": (
                                 "官方写明 All sales are final。自动续订后续订日已过，不退；只有在到期前 7 天内取消"
-                                "订阅、且已被扣续费，才可能联系支持申请退款。.com/.net 这类通用后缀注册后 5 天内"
-                                "取消，域名会被释放给他人注册。",
-                                "Google says all sales are final. Once an auto-renewal date passes there's no refund; "
-                                "only if you cancel within the 7 days before expiry after being charged might support "
-                                "refund it. Cancel a generic TLD such as .com or .net within 5 days of registering "
-                                "and it is released for others to register.",
+                                "订阅、且已被扣续费，才可能联系支持申请退款。.com/.net 这类通用后缀注册后 5 天内取"
+                                "消，域名会被释放给他人注册。",
+                                "Google says all sales are final. Once an auto-renewal date passes there's no refun"
+                                "d; only if you cancel within the 7 days before expiry after being charged might su"
+                                "pport refund it. Cancel a generic TLD such as .com or .net within 5 days of regist"
+                                "ering and it is released for others to register.",
                             ),
                         },
                         {
@@ -3801,21 +3782,17 @@ GUIDE_WORKSPACE_TR_DOMAIN: dict = {
             "key": "caution",
             "short": ("注意事项", "Watch-outs"),
             "h2": ("动手前的几条提醒", "Before you start"),
-            "lead": (
-                "便宜的东西规则往往更硬。",
-                "Cheap deals tend to come with stricter rules.",
-            ),
             "blocks": [
                 {
                     "t": "tip",
                     "icon": "warn",
                     "title": ("不要用虚假身份信息", "Don't use false identity details"),
                     "text": (
-                        "注册人信息要交给 ICANN 登记，联系方式必须真实可验证。信息对不上，域名可能被暂停，"
-                        "所有权争议时也难以证明域名是你的。本站不提供编造信息或绕过风控的方法。",
-                        "Registrant details go to ICANN and the contact details must be genuine and verifiable. "
-                        "Mismatched details can get the domain suspended and make ownership hard to prove in a "
-                        "dispute. We don't cover making up details or getting around risk checks.",
+                        "注册人信息要交给 ICANN 登记，联系方式必须真实可验证。信息对不上，域名可能被暂停，所有权争"
+                        "议时也难以证明域名是你的。本站不提供编造信息或绕过风控的方法。",
+                        "Registrant details go to ICANN and the contact details must be genuine and verifiable. Mis"
+                        "matched details can get the domain suspended and make ownership hard to prove in a dispute"
+                        ". We don't cover making up details or getting around risk checks.",
                     ),
                 },
                 {
@@ -3824,42 +3801,27 @@ GUIDE_WORKSPACE_TR_DOMAIN: dict = {
                         {
                             "b": ("不是免费域名", "Not a free domain"),
                             "text": (
-                                "它是每年续费的订阅，算账时按年费算；续费价以当年账单为准，汇率也会让人民币成本上下浮动。",
-                                "It's a yearly subscription, so budget it as one; the renewal price is whatever that "
-                                "year's invoice says, and exchange rates move the cost in your own currency.",
-                            ),
-                        },
-                        {
-                            "b": ("价格会变", "Prices change"),
-                            "text": (
-                                "₺75 是 .com 的常见价，不同后缀价格不同（.app 复核时为 ₺85），土区定价也可能调整。",
-                                "₺75 is the usual .com price; other extensions differ (.app showed ₺85 on recheck), "
-                                "and Türkiye pricing can be revised.",
-                            ),
-                        },
-                        {
-                            "b": ("地区选定不能改", "The country is fixed"),
-                            "text": (
-                                "账号国家决定币种和税费，注册后无法更改；IP 与所选国家不一致时页面会提示，"
-                                "账号能否通过审核由 Google 决定。",
-                                "The account country sets currency and tax and can't be changed later. The page warns "
-                                "when your IP doesn't match, and whether the account clears review is up to Google.",
+                                "它是每年续费的订阅，算账时按年费算；续费价以当年账单为准，汇率也会让人民币成本上下"
+                                "浮动。",
+                                "It's a yearly subscription, so budget it as one; the renewal price is whatever tha"
+                                "t year's invoice says, and exchange rates move the cost in your own currency.",
                             ),
                         },
                         {
                             "b": ("记下试用结束日", "Note the trial end date"),
                             "text": (
                                 "Workspace 试用 14 天后按月扣费。没取消就会多付一个月的套餐费。",
-                                "The Workspace trial runs 14 days, then bills monthly; forget to cancel and you pay "
-                                "for a month of the plan.",
+                                "The Workspace trial runs 14 days, then bills monthly; forget to cancel and you pay"
+                                " for a month of the plan.",
                             ),
                         },
                         {
                             "b": ("多人共管", "Shared admin"),
                             "text": (
-                                "常见反馈：可在管理控制台给其他账号授权管理；同一个账号也能在 Squarespace 看到这个域名。",
-                                "Common reports: you can grant other accounts admin access in the Admin console, "
-                                "and the same account sees the domain in Squarespace.",
+                                "常见反馈：可在管理控制台给其他账号授权管理；同一个账号也能在 Squarespace 看到这个"
+                                "域名。",
+                                "Common reports: you can grant other accounts admin access in the Admin console, an"
+                                "d the same account sees the domain in Squarespace.",
                             ),
                         },
                     ],
@@ -3870,16 +3832,15 @@ GUIDE_WORKSPACE_TR_DOMAIN: dict = {
             "key": "sources",
             "short": ("来源", "Sources"),
             "h2": ("来源与参考", "Sources"),
-            "lead": (
-                "规则以官方页面为准；社区文章只作价格参考。",
-                "Official pages set the rules; the community post is only a price reference.",
-            ),
             "blocks": [
                 {
                     "t": "refs",
                     "items": [
                         {
-                            "href": "https://knowledge.workspace.google.com/admin/domains/purchase-a-domain-when-you-sign-up-for-google-services",
+                            "href": (
+                                "https://knowledge.workspace.google.com/admin/domains/purchase-a-domain-when-you-si"
+                                "gn-up-for-google-services"
+                            ),
                             "kicker": ("Google 官方帮助", "Google Workspace Help"),
                             "title": (
                                 "Purchase a domain when you sign up for Google services",
@@ -3891,7 +3852,10 @@ GUIDE_WORKSPACE_TR_DOMAIN: dict = {
                             ),
                         },
                         {
-                            "href": "https://knowledge.workspace.google.com/admin/domains/manage-domain-registration-renewals",
+                            "href": (
+                                "https://knowledge.workspace.google.com/admin/domains/manage-domain-registration-re"
+                                "newals"
+                            ),
                             "kicker": ("Google 官方帮助", "Google Workspace Help"),
                             "title": ("Manage domain registration renewals", "Manage domain registration renewals"),
                             "desc": (
@@ -3900,7 +3864,10 @@ GUIDE_WORKSPACE_TR_DOMAIN: dict = {
                             ),
                         },
                         {
-                            "href": "https://support.squarespace.com/hc/en-us/articles/24615057474061-Where-do-I-update-a-Squarespace-domain-I-registered-through-Google-Workspace",
+                            "href": (
+                                "https://support.squarespace.com/hc/en-us/articles/24615057474061-Where-do-I-update"
+                                "-a-Squarespace-domain-I-registered-through-Google-Workspace"
+                            ),
                             "kicker": ("Squarespace Domains", "Squarespace Domains"),
                             "title": (
                                 "Where do I update a Squarespace domain I registered through Google Workspace?",
@@ -3915,36 +3882,14 @@ GUIDE_WORKSPACE_TR_DOMAIN: dict = {
                         {
                             "href": "https://blog.zrf.me/p/Google-Workspace-Domains/",
                             "kicker": ("社区参考", "Community post"),
-                            "title": ("blog.zrf.me 的注册与续费记录", "A sign-up and renewal write-up on blog.zrf.me"),
+                            "title": (
+                                "blog.zrf.me 的注册与续费记录",
+                                "A sign-up and renewal write-up on blog.zrf.me",
+                            ),
                             "desc": (
                                 "第二年续费账单仍为 75.00 TRY 的个人记录，仅作价格参考。",
-                                "One person's record of a second-year renewal still at 75.00 TRY; price reference only.",
-                            ),
-                        },
-                    ],
-                },
-            ],
-        },
-        {
-            "key": "related",
-            "short": ("站内相关", "Related"),
-            "h2": ("站内相关：免费域名与 DNS", "Related: free domains and DNS"),
-            "lead": (
-                "只想要个能用的二级域名，免费的也有。",
-                "If any working subdomain will do, there are free ones.",
-            ),
-            "blocks": [
-                {
-                    "t": "links",
-                    "items": [
-                        {
-                            "kind": "cat",
-                            "slug": "cloud",
-                            "kicker": ("专题页", "Category"),
-                            "title": ("云服务器 · 域名 · DNS", "Cloud servers, domains and DNS"),
-                            "desc": (
-                                "免费域名、DNS、永久免费套餐与 VPS 折扣，按综合打分排序。",
-                                "Free domains, DNS, always-free tiers and VPS deals, ranked by our score.",
+                                "One person's record of a second-year renewal still at 75.00 TRY; price reference o"
+                                "nly.",
                             ),
                         },
                     ],
@@ -3957,6 +3902,7 @@ GUIDE_WORKSPACE_TR_DOMAIN: dict = {
         "deal": ("相关详情", "Related details"),
         "home": ("回首页", "Home"),
     },
+    "modified": "2026-12-05",
 }
 
 # ---------------------------------------------------------------- 常青指南页：OpenCode 免费模型与免费 API（2026-12-04）
@@ -3986,34 +3932,26 @@ GUIDE_OPENCODE_FREE: dict = {
         "OpenCode Free Models and Free LLM APIs: Limits Compared",
     ),
     "desc": (
-        "OpenCode 自带 11 款限时免费模型，也能接 OpenRouter、NVIDIA NIM、Groq、Gemini、魔搭、智谱等免费 API "
-        "或本地 Ollama。这页按官方页面列出各家免费额度、RPM/RPD 限制与门槛，附 OpenCode 接入步骤、三种搭配与注意事项。",
-        "OpenCode ships 11 limited-time free models and can use free APIs like OpenRouter, NVIDIA NIM, Groq "
-        "and Gemini, or local Ollama. Limits, setup and caveats.",
+        "OpenCode 自带 11 款限时免费模型，也能接 OpenRouter、NVIDIA NIM、Groq、Gemini、魔搭、智谱等免费 API 或本地 "
+        "Ollama。这页按官方页面列出各家免费额度、RPM/RPD 限制与门槛，附 OpenCode 接入步骤、三种搭配与注意事项。",
+        "OpenCode ships 11 limited-time free models and can use free APIs like OpenRouter, NVIDIA NIM, Groq and Gem"
+        "ini, or local Ollama. Limits, setup and caveats.",
     ),
     "kicker": ("AI 编程 · 免费模型", "AI CODING · FREE MODELS"),
     "crumb": ("OpenCode 免费模型", "OpenCode free models"),
     "lead": (
-        "OpenCode 是开源的终端 AI 编程代理，自带一批限时免费模型，也能用 /connect 接入任何一家模型平台。"
-        "免费的路子大致三条：客户端内置的限免模型、各平台的免费 API 档、以及在自己电脑上跑的本地模型。"
-        "这一页把每条路的额度、限制和门槛摆在一起，再给接入步骤和三种搭配。",
-        "OpenCode is an open-source AI coding agent for the terminal. It ships a set of limited-time free models "
-        "and can connect to almost any model provider with /connect. There are three ways to run it for free: the "
-        "built-in free models, the free tiers of hosted APIs, and models running on your own machine. This page "
-        "puts the allowances, limits and sign-up requirements side by side, then covers setup and three "
-        "combinations.",
+        "OpenCode 是开源的终端 AI 编程代理，自带一批限时免费模型，也能用 /connect 接入任何一家模型平台。免费的路子"
+        "大致三条：客户端内置的限免模型、各平台的免费 API 档、以及在自己电脑上跑的本地模型。",
+        "OpenCode is an open-source AI coding agent for the terminal. It ships a set of limited-time free models an"
+        "d can connect to almost any model provider with /connect. There are three ways to run it for free: the bui"
+        "lt-in free models, the free tiers of hosted APIs, and models running on your own machine.",
     ),
     "read_note": (
-        "额度与限制取自各平台官方文档（2026-12-04 实读）；标「常见反馈」的内容来自社区讨论，未经官方确认；"
-        "标「待核实」的项目本站尚未核实。免费模型增减很快，以官方页面当天的说法为准。",
-        "Allowances and limits come from each provider's official docs, read on 4 Dec 2026. Items marked as "
-        "common reports come from community discussion and aren't confirmed by the provider; items marked "
-        "unverified haven't been checked by us. Free models change fast, so the official page that day wins.",
+        "各平台官方文档，2026-12-04 读取；标「常见反馈」的未经官方确认，未写明的标待核实。",
+        "Each provider's official docs, read 4 Dec 2026; items marked as common reports aren't confirmed by the pro"
+        "vider, and anything not stated is marked unverified.",
     ),
-    "meta_note": (
-        "各平台官方文档 · 2026-12-04 核验",
-        "Official provider docs · checked 4 Dec 2026",
-    ),
+    "meta_note": ("各平台官方文档", "Official provider docs"),
     "jump_aria": ("本页目录", "On this page"),
     "about": ("OpenCode 免费模型", "OpenCode free models"),
     "card": {
@@ -4029,10 +3967,9 @@ GUIDE_OPENCODE_FREE: dict = {
         {
             "key": "answer",
             "short": ("先说结论", "Answer"),
-            "h2": ("先说结论：先用内置限免，再接一家免费 API 兜底", "The short answer: built-in first, one free API as backup"),
-            "lead": (
-                "三行看完再决定要不要往下走。",
-                "Three lines, then decide whether to read on.",
+            "h2": (
+                "先说结论：先用内置限免，再接一家免费 API 兜底",
+                "The short answer: built-in first, one free API as backup",
             ),
             "blocks": [
                 {
@@ -4041,10 +3978,11 @@ GUIDE_OPENCODE_FREE: dict = {
                         {
                             "k": ("最省事", "Easiest"),
                             "v": (
-                                "装好 OpenCode 后在 /models 里直接选带 Free 的模型，官方表 2026-12-04 共 11 款，"
-                                "全部限时免费、只能在 OpenCode 客户端里用。",
-                                "Install OpenCode and pick a model marked Free in /models. The official table listed "
-                                "11 on 4 Dec 2026, all free for a limited time and only inside the OpenCode client.",
+                                "装好 OpenCode 后在 /models 里直接选带 Free 的模型，官方表 2026-12-04 共 11 款，全"
+                                "部限时免费、只能在 OpenCode 客户端里用。",
+                                "Install OpenCode and pick a model marked Free in /models. The official table liste"
+                                "d 11 on 4 Dec 2026, all free for a limited time and only inside the OpenCode clien"
+                                "t.",
                             ),
                         },
                         {
@@ -4052,18 +3990,19 @@ GUIDE_OPENCODE_FREE: dict = {
                             "v": (
                                 "OpenRouter 的 :free 模型、NVIDIA NIM、Groq Free、Gemini API 免费档按次数或 token "
                                 "限流但没有到期日；本地 Ollama 不限量，只看你的电脑。",
-                                "OpenRouter's :free models, NVIDIA NIM, Groq's Free plan and the Gemini API free tier "
-                                "are rate-limited but have no end date; local Ollama has no cap beyond your hardware.",
+                                "OpenRouter's :free models, NVIDIA NIM, Groq's Free plan and the Gemini API free ti"
+                                "er are rate-limited but have no end date; local Ollama has no cap beyond your hard"
+                                "ware.",
                             ),
                         },
                         {
                             "k": ("最大的坑", "The big catch"),
                             "v": (
-                                "限免模型随时下架，部分模型免费期会留存数据；别把公司代码或密钥交给免费档，"
-                                "关键任务留一家付费按量 API 作后备。",
+                                "限免模型随时下架，部分模型免费期会留存数据；别把公司代码或密钥交给免费档，关键任务"
+                                "留一家付费按量 API 作后备。",
                                 "Free models can disappear any day and some keep your data during the free period. "
-                                "Keep company code and secrets off free tiers, and hold a pay-as-you-go API in reserve "
-                                "for work that matters.",
+                                "Keep company code and secrets off free tiers, and hold a pay-as-you-go API in rese"
+                                "rve for work that matters.",
                             ),
                         },
                     ],
@@ -4083,11 +4022,11 @@ GUIDE_OPENCODE_FREE: dict = {
                     "t": "p",
                     "text": (
                         "RPM 是每分钟请求数，RPD 是每天请求数，TPM / TPD 是每分钟 / 每天 token 数。编程代理读文件、"
-                        "改代码、跑工具时会连续发请求，每天 50 次的额度可能一两个任务就用完；看免费档时先看 RPD 与 TPD，"
-                        "再看 RPM。",
-                        "RPM is requests per minute, RPD requests per day, and TPM / TPD tokens per minute / per day. A "
-                        "coding agent sends a stream of requests as it reads files, edits code and calls tools, so a "
-                        "50-a-day cap can be gone after one or two tasks. Check RPD and TPD first, then RPM.",
+                        "改代码、跑工具时会连续发请求，每天 50 次的额度可能一两个任务就用完；看免费档时先看 RPD 与 "
+                        "TPD，再看 RPM。",
+                        "RPM is requests per minute, RPD requests per day, and TPM / TPD tokens per minute / per da"
+                        "y. A coding agent sends a stream of requests as it reads files, edits code and calls tools"
+                        ", so a 50-a-day cap can be gone after one or two tasks. Check RPD and TPD first, then RPM.",
                     ),
                 },
                 {
@@ -4096,34 +4035,35 @@ GUIDE_OPENCODE_FREE: dict = {
                         {
                             "b": ("限时免费", "Limited-time free"),
                             "text": (
-                                "OpenCode 内置的 Free 模型、各家的新模型首发限免：不用注册别的平台，但随时可能转收费或下架。",
-                                "OpenCode's built-in Free models and launch promotions: nothing else to sign up for, "
-                                "but they can turn paid or vanish at any time.",
+                                "OpenCode 内置的 Free 模型、各家的新模型首发限免：不用注册别的平台，但随时可能转收"
+                                "费或下架。",
+                                "OpenCode's built-in Free models and launch promotions: nothing else to sign up for"
+                                ", but they can turn paid or vanish at any time.",
                             ),
                         },
                         {
                             "b": ("长期免费档", "Standing free tiers"),
                             "text": (
-                                "OpenRouter、NIM、Groq、Gemini、Cloudflare、智谱 Flash 等：没有到期日，靠 RPM / RPD / "
-                                "TPD 或每日额度限流，规则也会调整。",
-                                "OpenRouter, NIM, Groq, Gemini, Cloudflare and Zhipu's Flash models: no end date, "
-                                "capped by RPM, RPD, TPD or a daily allowance, and the rules still change.",
+                                "OpenRouter、NIM、Groq、Gemini、Cloudflare、智谱 Flash 等：没有到期日，靠 RPM / RPD"
+                                " / TPD 或每日额度限流，规则也会调整。",
+                                "OpenRouter, NIM, Groq, Gemini, Cloudflare and Zhipu's Flash models: no end date, c"
+                                "apped by RPM, RPD, TPD or a daily allowance, and the rules still change.",
                             ),
                         },
                         {
                             "b": ("一次性额度", "One-off credit"),
                             "text": (
                                 "火山方舟这类新用户赠送：用完即止，适合试跑，不适合长期当主力。",
-                                "New-user grants such as Volcengine Ark's: gone once spent, fine for a trial, not for "
-                                "everyday use.",
+                                "New-user grants such as Volcengine Ark's: gone once spent, fine for a trial, not f"
+                                "or everyday use.",
                             ),
                         },
                         {
                             "b": ("本地模型", "Local models"),
                             "text": (
                                 "Ollama 在自己电脑上跑，不限次数，代价是显存、内存和模型大小。",
-                                "Ollama runs on your own computer with no request cap; the cost is VRAM, RAM and "
-                                "model size.",
+                                "Ollama runs on your own computer with no request cap; the cost is VRAM, RAM and mo"
+                                "del size.",
                             ),
                         },
                     ],
@@ -4134,18 +4074,14 @@ GUIDE_OPENCODE_FREE: dict = {
             "key": "global",
             "short": ("海外平台", "Global"),
             "h2": ("海外平台：7 条免费路子对照", "Global providers: seven free options"),
-            "lead": (
-                "数字取自各家官方页面，点平台名可进站内详情页（有的话）。",
-                "Figures come from each provider's official page; a linked name opens our detail page.",
-            ),
             "blocks": [
                 {
                     "t": "table",
                     "key": "global",
                     "caption": (
                         "按上手难度排；「大陆可用」列只写官方写明的情况，其余标待核实。",
-                        "Ordered from easiest to set up; the sign-up notes column lists what each provider asks "
-                        "for, and anything we haven't confirmed is marked unverified.",
+                        "Ordered from easiest to set up; the sign-up notes column lists what each provider asks for"
+                        ", and anything we haven't confirmed is marked unverified.",
                     ),
                     "head": [
                         ("平台", "Provider"),
@@ -4164,7 +4100,12 @@ GUIDE_OPENCODE_FREE: dict = {
                                 "OpenCode client only; 5 of them, Big Pickle included, retain data while free",
                             ),
                             "region": ("待核实", "Login requirement unverified"),
-                            "src": [{"href": "https://opencode.ai/docs/console/models/", "label": ("OpenCode 文档", "OpenCode docs")}],
+                            "src": [
+                                {
+                                    "href": "https://opencode.ai/docs/console/models/",
+                                    "label": ("OpenCode 文档", "OpenCode docs"),
+                                },
+                            ],
                         },
                         {
                             "id": "openrouter-qwen4-max-free",
@@ -4175,52 +4116,98 @@ GUIDE_OPENCODE_FREE: dict = {
                                 "20 a minute; 50 a day under 10 credits bought, 1,000 a day at 10+",
                             ),
                             "region": ("待核实", "Account and API key"),
-                            "src": [{"href": "https://openrouter.ai/docs/api-reference/limits", "label": ("OpenRouter 限额", "OpenRouter limits")}],
+                            "src": [
+                                {
+                                    "href": "https://openrouter.ai/docs/api-reference/limits",
+                                    "label": ("OpenRouter 限额", "OpenRouter limits"),
+                                },
+                            ],
                         },
                         {
                             "name": ("NVIDIA NIM", "NVIDIA NIM"),
                             "value": ("免费原型调用，OpenAI 兼容", "Free prototyping, OpenAI-compatible"),
                             "gate": ("多数模型最高 40 次/分，免绑卡", "Most models up to 40 a minute, no card"),
                             "region": ("待核实", "No card; phone check unverified"),
-                            "src": [{"href": "https://build.nvidia.com/faq", "label": ("NVIDIA FAQ", "NVIDIA FAQ")}],
+                            "src": [
+                                {
+                                    "href": "https://build.nvidia.com/faq",
+                                    "label": ("NVIDIA FAQ", "NVIDIA FAQ"),
+                                },
+                            ],
                         },
                         {
                             "name": ("Groq Free", "Groq Free"),
-                            "value": ("gpt-oss-120b、gpt-oss-20b、qwen3.8-27b", "gpt-oss-120b, gpt-oss-20b, qwen3.8-27b"),
+                            "value": (
+                                "gpt-oss-120b、gpt-oss-20b、qwen3.8-27b",
+                                "gpt-oss-120b, gpt-oss-20b, qwen3.8-27b",
+                            ),
                             "gate": (
                                 "每款 30 次/分、1K 次/天、8K TPM、200K TPD",
                                 "Each 30 RPM, 1K RPD, 8K TPM, 200K TPD",
                             ),
                             "region": ("待核实", "No payment on the Free plan"),
-                            "src": [{"href": "https://console.groq.com/docs/rate-limits", "label": ("Groq 限额", "Groq rate limits")}],
+                            "src": [
+                                {
+                                    "href": "https://console.groq.com/docs/rate-limits",
+                                    "label": ("Groq 限额", "Groq rate limits"),
+                                },
+                            ],
                         },
                         {
                             "name": ("Gemini API 免费档", "Gemini API free tier"),
-                            "value": ("Gemini 4 Hydrogen、3.8 Flash 等 5 款", "Gemini 4 Hydrogen, 3.8 Flash and three more"),
+                            "value": (
+                                "Gemini 4 Hydrogen、3.8 Flash 等 5 款",
+                                "Gemini 4 Hydrogen, 3.8 Flash and three more",
+                            ),
                             "gate": (
                                 "4 Carbon/Neon/Argon 与 3.1 Pro Preview 不免费；免费档内容会用于改进 Google 产品",
-                                "4 Carbon/Neon/Argon and 3.1 Pro Preview aren't free; free-tier content helps "
-                                "improve Google products",
+                                "4 Carbon/Neon/Argon and 3.1 Pro Preview aren't free; free-tier content helps impro"
+                                "ve Google products",
                             ),
-                            "region": ("不支持（官方地区表不含中国大陆与香港）", "Not offered in China or Hong Kong; some projects need verification"),
+                            "region": (
+                                "不支持（官方地区表不含中国大陆与香港）",
+                                "Not offered in China or Hong Kong; some projects need verification",
+                            ),
                             "src": [
-                                {"href": "https://ai.google.dev/gemini-api/docs/pricing", "label": ("定价", "Pricing")},
-                                {"href": "https://ai.google.dev/gemini-api/docs/available-regions", "label": ("地区", "Regions")},
+                                {
+                                    "href": "https://ai.google.dev/gemini-api/docs/pricing",
+                                    "label": ("定价", "Pricing"),
+                                },
+                                {
+                                    "href": "https://ai.google.dev/gemini-api/docs/available-regions",
+                                    "label": ("地区", "Regions"),
+                                },
                             ],
                         },
                         {
                             "name": ("Cloudflare Workers AI", "Cloudflare Workers AI"),
                             "value": ("每天 10,000 Neurons", "10,000 Neurons a day"),
-                            "gate": ("DeepSeek、GLM、Kimi 等模型要付费计划", "DeepSeek, GLM and Kimi need a paid plan"),
+                            "gate": (
+                                "DeepSeek、GLM、Kimi 等模型要付费计划",
+                                "DeepSeek, GLM and Kimi need a paid plan",
+                            ),
                             "region": ("待核实", "Cloudflare account"),
-                            "src": [{"href": "https://developers.cloudflare.com/workers-ai/platform/pricing/", "label": ("Cloudflare 定价", "Cloudflare pricing")}],
+                            "src": [
+                                {
+                                    "href": "https://developers.cloudflare.com/workers-ai/platform/pricing/",
+                                    "label": ("Cloudflare 定价", "Cloudflare pricing"),
+                                },
+                            ],
                         },
                         {
                             "name": ("Ollama 本地模型", "Ollama local models"),
                             "value": ("本机运行不限次数", "Unlimited on your own machine"),
-                            "gate": ("取决于显存与内存；Ollama 云端模型收费", "Bound by your VRAM and RAM; Ollama's cloud models are paid"),
+                            "gate": (
+                                "取决于显存与内存；Ollama 云端模型收费",
+                                "Bound by your VRAM and RAM; Ollama's cloud models are paid",
+                            ),
                             "region": ("本地运行", "No account for local models"),
-                            "src": [{"href": "https://ollama.com/pricing", "label": ("Ollama 定价", "Ollama pricing")}],
+                            "src": [
+                                {
+                                    "href": "https://ollama.com/pricing",
+                                    "label": ("Ollama 定价", "Ollama pricing"),
+                                },
+                            ],
                         },
                     ],
                 },
@@ -4229,11 +4216,14 @@ GUIDE_OPENCODE_FREE: dict = {
         {
             "key": "china",
             "short": ("国内平台", "China"),
-            "h2": ("国内平台：3 家免费额度与 1 个付费参考", "China-based providers: three free options and one paid reference"),
+            "h2": (
+                "国内平台：3 家免费额度与 1 个付费参考",
+                "China-based providers: three free options and one paid reference",
+            ),
             "lead": (
                 "国内平台多数要手机号与实名；DeepSeek 不免费，列出来作按量付费的参照。",
-                "Most China-based platforms ask for a phone number and real-name ID checks; DeepSeek isn't free and "
-                "is listed as a pay-as-you-go reference.",
+                "Most China-based platforms ask for a phone number and real-name ID checks; DeepSeek isn't free and"
+                " is listed as a pay-as-you-go reference.",
             ),
             "blocks": [
                 {
@@ -4241,8 +4231,8 @@ GUIDE_OPENCODE_FREE: dict = {
                     "key": "china",
                     "caption": (
                         "额度取自官方文档；实名与手机号要求以注册页为准。",
-                        "Allowances come from official docs; check each sign-up page for its phone and ID "
-                        "requirements.",
+                        "Allowances come from official docs; check each sign-up page for its phone and ID requireme"
+                        "nts.",
                     ),
                     "head": [
                         ("平台", "Provider"),
@@ -4254,30 +4244,54 @@ GUIDE_OPENCODE_FREE: dict = {
                     "rows": [
                         {
                             "name": ("魔搭 ModelScope", "ModelScope"),
-                            "value": ("API-Inference 免费调用，OpenAI 兼容", "Free API-Inference, OpenAI-compatible"),
+                            "value": (
+                                "API-Inference 免费调用，OpenAI 兼容",
+                                "Free API-Inference, OpenAI-compatible",
+                            ),
                             "gate": (
                                 "按魔粒计，每次 0.5/1/2；每日登录 200 魔粒，绑阿里云短期再加 50",
-                                "Points per call 0.5/1/2; 200 a day for logging in, 50 more for linking Aliyun (for now)",
+                                "Points per call 0.5/1/2; 200 a day for logging in, 50 more for linking Aliyun (for"
+                                " now)",
                             ),
                             "region": ("可用；需绑阿里云账号并实名", "Aliyun account link and real-name ID check"),
-                            "src": [{"href": "https://modelscope.cn/docs/model-service/API-Inference/limits", "label": ("魔搭文档", "ModelScope docs")}],
+                            "src": [
+                                {
+                                    "href": "https://modelscope.cn/docs/model-service/API-Inference/limits",
+                                    "label": ("魔搭文档", "ModelScope docs"),
+                                },
+                            ],
                         },
                         {
                             "name": ("智谱 BigModel", "Zhipu BigModel"),
-                            "value": ("GLM-4.7-Flash（200K）等 4 款 Flash 免费", "GLM-4.7-Flash (200K) and three more Flash models"),
+                            "value": (
+                                "GLM-4.7-Flash（200K）等 4 款 Flash 免费",
+                                "GLM-4.7-Flash (200K) and three more Flash models",
+                            ),
                             "gate": (
-                                "另含 GLM-4-Flash-250414、GLM-4.6V-Flash、GLM-4.1V-Thinking-Flash；GLM-5.3-Flash 收费",
-                                "Also GLM-4-Flash-250414, GLM-4.6V-Flash, GLM-4.1V-Thinking-Flash; GLM-5.3-Flash is paid",
+                                "另含 GLM-4-Flash-250414、GLM-4.6V-Flash、GLM-4.1V-Thinking-Flash；GLM-5.3-Flash 收"
+                                "费",
+                                "Also GLM-4-Flash-250414, GLM-4.6V-Flash, GLM-4.1V-Thinking-Flash; GLM-5.3-Flash is"
+                                " paid",
                             ),
                             "region": ("可用", "BigModel account"),
-                            "src": [{"href": "https://docs.bigmodel.cn/cn/guide/start/pricing", "label": ("智谱定价", "Zhipu pricing")}],
+                            "src": [
+                                {
+                                    "href": "https://docs.bigmodel.cn/cn/guide/start/pricing",
+                                    "label": ("智谱定价", "Zhipu pricing"),
+                                },
+                            ],
                         },
                         {
                             "name": ("火山方舟", "Volcengine Ark"),
                             "value": ("新用户每个模型 50 万 tokens", "500k tokens per model for new users"),
                             "gate": ("一次性额度；要先开通模型服务", "One-off; activate the model service first"),
                             "region": ("可用；需实名", "Real-name ID check after activation"),
-                            "src": [{"href": "https://www.volcengine.com/docs/ark/free-inference-quota", "label": ("方舟文档", "Ark docs")}],
+                            "src": [
+                                {
+                                    "href": "https://www.volcengine.com/docs/ark/free-inference-quota",
+                                    "label": ("方舟文档", "Ark docs"),
+                                },
+                            ],
                         },
                         {
                             "name": ("DeepSeek API（付费参考）", "DeepSeek API (paid reference)"),
@@ -4286,8 +4300,16 @@ GUIDE_OPENCODE_FREE: dict = {
                                 "deepseek-flash input (cache miss) $0.15–0.30/M, output $0.6–1.2/M",
                             ),
                             "gate": ("不免费；错峰时段半价", "Not free; half price off-peak"),
-                            "region": ("可用；新用户赠额与实名要求待核实", "New-user credit and ID check unverified"),
-                            "src": [{"href": "https://api-docs.deepseek.com/quick_start/pricing", "label": ("DeepSeek 定价", "DeepSeek pricing")}],
+                            "region": (
+                                "可用；新用户赠额与实名要求待核实",
+                                "New-user credit and ID check unverified",
+                            ),
+                            "src": [
+                                {
+                                    "href": "https://api-docs.deepseek.com/quick_start/pricing",
+                                    "label": ("DeepSeek 定价", "DeepSeek pricing"),
+                                },
+                            ],
                         },
                     ],
                 },
@@ -4297,10 +4319,6 @@ GUIDE_OPENCODE_FREE: dict = {
             "key": "connect",
             "short": ("接入", "Setup"),
             "h2": ("在 OpenCode 里接入", "Connecting them in OpenCode"),
-            "lead": (
-                "命令与配置取自 OpenCode 官方文档。",
-                "Commands and settings come from OpenCode's official docs.",
-            ),
             "blocks": [
                 {
                     "t": "steps",
@@ -4309,34 +4327,35 @@ GUIDE_OPENCODE_FREE: dict = {
                             "text": (
                                 "内置免费模型：打开 OpenCode，运行 /models，选名称带 Free 的模型即可。是否需要登录 "
                                 "OpenCode 账号待核实。",
-                                "Built-in free models: open OpenCode, run /models and pick one marked Free. Whether an "
-                                "OpenCode sign-in is needed is unverified.",
+                                "Built-in free models: open OpenCode, run /models and pick one marked Free. Whether"
+                                " an OpenCode sign-in is needed is unverified.",
                             ),
                         },
                         {
                             "text": (
-                                "目录里已有的平台（OpenRouter、Groq、DeepSeek 等）：运行 /connect，选平台、填 API Key，"
-                                "再用 /models 选模型。OpenRouter 也可以把 OPENROUTER_API_KEY 设为环境变量。",
-                                "Providers already in the catalog (OpenRouter, Groq, DeepSeek and others): run /connect, "
-                                "choose the provider, enter its API key, then pick a model in /models. OpenRouter also "
-                                "reads OPENROUTER_API_KEY from the environment.",
+                                "目录里已有的平台（OpenRouter、Groq、DeepSeek 等）：运行 /connect，选平台、填 API K"
+                                "ey，再用 /models 选模型。OpenRouter 也可以把 OPENROUTER_API_KEY 设为环境变量。",
+                                "Providers already in the catalog (OpenRouter, Groq, DeepSeek and others): run /con"
+                                "nect, choose the provider, enter its API key, then pick a model in /models. OpenRo"
+                                "uter also reads OPENROUTER_API_KEY from the environment.",
                             ),
                         },
                         {
                             "text": (
-                                "OpenAI 兼容的平台（如 NVIDIA NIM 的 integrate.api.nvidia.com/v1、魔搭）：在 opencode.json "
-                                "的 providers 里加一个自定义平台，package 用 openai-compatible，填 baseURL 与模型 ID。",
-                                "OpenAI-compatible providers such as NVIDIA NIM (integrate.api.nvidia.com/v1) or "
-                                "ModelScope: add a custom provider under providers in opencode.json with the "
-                                "openai-compatible package, its baseURL and the model IDs.",
+                                "OpenAI 兼容的平台（如 NVIDIA NIM 的 integrate.api.nvidia.com/v1、魔搭）：在 openco"
+                                "de.json 的 providers 里加一个自定义平台，package 用 openai-compatible，填 baseURL "
+                                "与模型 ID。",
+                                "OpenAI-compatible providers such as NVIDIA NIM (integrate.api.nvidia.com/v1) or Mo"
+                                "delScope: add a custom provider under providers in opencode.json with the openai-c"
+                                "ompatible package, its baseURL and the model IDs.",
                             ),
                         },
                         {
                             "text": (
-                                "本地 Ollama：先 ollama serve 并 pull 一个模型，OpenCode 会自动探测 127.0.0.1:11434，"
-                                "模型直接出现在 /models，不用连接账号。",
-                                "Local Ollama: run ollama serve and pull a model; OpenCode probes 127.0.0.1:11434 and "
-                                "lists it in /models with no account to connect.",
+                                "本地 Ollama：先 ollama serve 并 pull 一个模型，OpenCode 会自动探测 127.0.0.1:11434"
+                                "，模型直接出现在 /models，不用连接账号。",
+                                "Local Ollama: run ollama serve and pull a model; OpenCode probes 127.0.0.1:11434 a"
+                                "nd lists it in /models with no account to connect.",
                             ),
                         },
                         {
@@ -4353,10 +4372,6 @@ GUIDE_OPENCODE_FREE: dict = {
             "key": "setups",
             "short": ("三种搭配", "Setups"),
             "h2": ("三种搭配：省事、混合、看重质量", "Three setups: easy, mixed, quality first"),
-            "lead": (
-                "按你愿意折腾的程度选一种。",
-                "Pick one by how much setup you're willing to do.",
-            ),
             "blocks": [
                 {
                     "t": "list",
@@ -4364,25 +4379,34 @@ GUIDE_OPENCODE_FREE: dict = {
                         {
                             "b": ("省事：只用内置免费模型", "Easy: built-in free models only"),
                             "text": (
-                                "不注册任何平台，/models 里换着用；某款下架或报额度用尽就换下一款。适合先试 OpenCode 好不好用。",
-                                "No other sign-ups; rotate through /models and switch when one is removed or hits its "
-                                "limit. Good for trying OpenCode out.",
+                                "不注册任何平台，/models 里换着用；某款下架或报额度用尽就换下一款。适合先试 OpenCod"
+                                "e 好不好用。",
+                                "No other sign-ups; rotate through /models and switch when one is removed or hits i"
+                                "ts limit. Good for trying OpenCode out.",
                             ),
                         },
                         {
-                            "b": ("混合：内置免费 + 一家免费 API + 本地", "Mixed: built-in, one free API and local"),
+                            "b": (
+                                "混合：内置免费 + 一家免费 API + 本地",
+                                "Mixed: built-in, one free API and local",
+                            ),
                             "text": (
-                                "日常用内置免费模型，再接 OpenRouter、Groq 或智谱 Flash 其中一家兜底；简单的改名、补注释交给本地 Ollama，省下在线额度。",
-                                "Use the built-in models day to day, connect one of OpenRouter, Groq or a Zhipu Flash "
-                                "model as backup, and hand small edits to local Ollama to save hosted quota.",
+                                "日常用内置免费模型，再接 OpenRouter、Groq 或智谱 Flash 其中一家兜底；简单的改名、"
+                                "补注释交给本地 Ollama，省下在线额度。",
+                                "Use the built-in models day to day, connect one of OpenRouter, Groq or a Zhipu Fla"
+                                "sh model as backup, and hand small edits to local Ollama to save hosted quota.",
                             ),
                         },
                         {
-                            "b": ("看重质量：付费按量为主、免费为辅", "Quality first: pay-as-you-go, free as backup"),
+                            "b": (
+                                "看重质量：付费按量为主、免费为辅",
+                                "Quality first: pay-as-you-go, free as backup",
+                            ),
                             "text": (
-                                "主力接 DeepSeek 这类按量付费 API，免费档只跑不重要的任务；账单可控、可用性有保障，也不用担心免费模型突然下架。",
-                                "Make a pay-as-you-go API such as DeepSeek the main model and keep free tiers for minor "
-                                "jobs; the bill stays predictable and a vanished free model can't stall you.",
+                                "主力接 DeepSeek 这类按量付费 API，免费档只跑不重要的任务；账单可控、可用性有保障，"
+                                "也不用担心免费模型突然下架。",
+                                "Make a pay-as-you-go API such as DeepSeek the main model and keep free tiers for m"
+                                "inor jobs; the bill stays predictable and a vanished free model can't stall you.",
                             ),
                         },
                     ],
@@ -4393,21 +4417,15 @@ GUIDE_OPENCODE_FREE: dict = {
             "key": "caution",
             "short": ("注意", "Watch-outs"),
             "h2": ("动手前的几条提醒", "Before you start"),
-            "lead": (
-                "免费档的规则比付费档硬，也变得更快。",
-                "Free tiers have stricter rules than paid ones, and they change faster.",
-            ),
             "blocks": [
                 {
                     "t": "tip",
                     "icon": "warn",
                     "title": ("按规则用，不要绕限制", "Stay within the rules"),
                     "text": (
-                        "内置免费模型官方写明只能在 OpenCode 里用，额度也按官方规则限流。本站不提供绕过限流、"
-                        "批量注册或从第三方直连免费模型的方法，这类做法可能导致账号或 IP 被封。",
-                        "OpenCode says its free models are for use inside OpenCode only, and the limits follow its "
-                        "rules. We don't cover getting around rate limits, mass sign-ups or calling the free models "
-                        "from other tools; those can get an account or IP blocked.",
+                        "本站不提供绕过限流、批量注册或从第三方直连免费模型的方法，这类做法可能导致账号或 IP 被封。",
+                        "We don't cover getting around rate limits, mass sign-ups or calling the free models from o"
+                        "ther tools; those can get an account or IP blocked.",
                     ),
                 },
                 {
@@ -4424,28 +4442,28 @@ GUIDE_OPENCODE_FREE: dict = {
                         {
                             "b": ("数据留存", "Data retention"),
                             "text": (
-                                "Big Pickle、Tidepool Alpha、Seaglass Alpha、Iceman 与 Flint 40B 免费期会留存数据"
-                                "（Flint 40B 保留 30 天）；别发公司代码、密钥和个人信息。",
-                                "Big Pickle, Tidepool Alpha, Seaglass Alpha, Iceman and Flint 40B retain data while "
-                                "free (Flint 40B for 30 days); keep company code, keys and personal data out.",
+                                "Big Pickle、Tidepool Alpha、Seaglass Alpha、Iceman 与 Flint 40B 免费期会留存数据（"
+                                "Flint 40B 保留 30 天）；别发公司代码、密钥和个人信息。",
+                                "Big Pickle, Tidepool Alpha, Seaglass Alpha, Iceman and Flint 40B retain data while"
+                                " free (Flint 40B for 30 days); keep company code, keys and personal data out.",
                             ),
                         },
                         {
                             "b": ("403 与 429", "403 and 429 errors"),
                             "text": (
-                                "常见反馈：部分网络或机房 IP 调用内置免费模型会返回 403，额度按 IP 计时会更快遇到 429；"
-                                "遇到就换一家 API 或本地模型。",
-                                "Common reports: some network or data-centre IPs get a 403 on the built-in free models, "
-                                "and per-IP limits bring 429s sooner. Switch to another API or a local model when it "
-                                "happens.",
+                                "常见反馈：部分网络或机房 IP 调用内置免费模型会返回 403，额度按 IP 计时会更快遇到 4"
+                                "29；遇到就换一家 API 或本地模型。",
+                                "Common reports: some network or data-centre IPs get a 403 on the built-in free mod"
+                                "els, and per-IP limits bring 429s sooner. Switch to another API or a local model w"
+                                "hen it happens.",
                             ),
                         },
                         {
                             "b": ("上下文可能更短", "Context may be shorter"),
                             "text": (
                                 "常见反馈：部分免费模型的上下文比付费版短（待核实），大仓库任务容易被截断。",
-                                "Common reports say some free variants have shorter context than the paid ones "
-                                "(unverified), so large-repo tasks can get cut off.",
+                                "Common reports say some free variants have shorter context than the paid ones (unv"
+                                "erified), so large-repo tasks can get cut off.",
                             ),
                         },
                         {
@@ -4459,8 +4477,8 @@ GUIDE_OPENCODE_FREE: dict = {
                             "b": ("Gemini 额度不能用 Cloud 赠金抵", "Gemini and Cloud credit"),
                             "text": (
                                 "Google Cloud 的 $300 新用户赠金不能支付 Gemini API；超出免费档要单独付费。",
-                                "Google Cloud's $300 new-user credit can't pay for the Gemini API; usage beyond the "
-                                "free tier is billed separately.",
+                                "Google Cloud's $300 new-user credit can't pay for the Gemini API; usage beyond the"
+                                " free tier is billed separately.",
                             ),
                         },
                     ],
@@ -4471,11 +4489,15 @@ GUIDE_OPENCODE_FREE: dict = {
                         {
                             "href": "https://john-walks-slow.github.io/token-speed-patrol/",
                             "kicker": ("第三方开源看板", "Third-party open-source dashboard"),
-                            "title": ("Free Token Speed（token-speed-patrol）", "Free Token Speed (token-speed-patrol)"),
+                            "title": (
+                                "Free Token Speed（token-speed-patrol）",
+                                "Free Token Speed (token-speed-patrol)",
+                            ),
                             "desc": (
-                                "社区开发者用 GitHub Actions 定时测 OpenRouter、NIM、OpenCode 等免费模型的响应与成功率；非官方数据，本站未核验。",
-                                "A community project that uses GitHub Actions to test free models on OpenRouter, NIM, "
-                                "OpenCode and others on a schedule; not official, and not checked by us.",
+                                "社区开发者用 GitHub Actions 定时测 OpenRouter、NIM、OpenCode 等免费模型的响应与成"
+                                "功率；非官方数据，本站未核验。",
+                                "A community project that uses GitHub Actions to test free models on OpenRouter, NI"
+                                "M, OpenCode and others on a schedule; not official, and not checked by us.",
                             ),
                         },
                     ],
@@ -4486,10 +4508,6 @@ GUIDE_OPENCODE_FREE: dict = {
             "key": "sources",
             "short": ("来源", "Sources"),
             "h2": ("来源与参考", "Sources"),
-            "lead": (
-                "额度与规则以官方页面为准。",
-                "Official pages set the allowances and rules.",
-            ),
             "blocks": [
                 {
                     "t": "refs",
@@ -4500,7 +4518,8 @@ GUIDE_OPENCODE_FREE: dict = {
                             "title": ("Console Models", "Console Models"),
                             "desc": (
                                 "免费模型清单、限时说明、数据留存与 OPENCODE_DISABLE_FREE_MODELS。",
-                                "Free model list, limited-time notes, data retention and OPENCODE_DISABLE_FREE_MODELS.",
+                                "Free model list, limited-time notes, data retention and OPENCODE_DISABLE_FREE_MODE"
+                                "LS.",
                             ),
                         },
                         {
@@ -4509,8 +4528,8 @@ GUIDE_OPENCODE_FREE: dict = {
                             "title": ("Providers", "Providers"),
                             "desc": (
                                 "/connect、/models、自定义 OpenAI 兼容平台、Ollama 自动发现与 OPENROUTER_API_KEY。",
-                                "/connect, /models, custom OpenAI-compatible providers, Ollama discovery and "
-                                "OPENROUTER_API_KEY.",
+                                "/connect, /models, custom OpenAI-compatible providers, Ollama discovery and OPENRO"
+                                "UTER_API_KEY.",
                             ),
                         },
                         {
@@ -4526,43 +4545,64 @@ GUIDE_OPENCODE_FREE: dict = {
                             "href": "https://console.groq.com/docs/rate-limits",
                             "kicker": ("Groq 官方文档", "Groq docs"),
                             "title": ("Rate Limits", "Rate Limits"),
-                            "desc": ("Free 计划各模型的 RPM、RPD、TPM 与 TPD。", "RPM, RPD, TPM and TPD per model on the Free plan."),
+                            "desc": (
+                                "Free 计划各模型的 RPM、RPD、TPM 与 TPD。",
+                                "RPM, RPD, TPM and TPD per model on the Free plan.",
+                            ),
                         },
                         {
                             "href": "https://ai.google.dev/gemini-api/docs/pricing",
                             "kicker": ("Google 官方文档", "Google docs"),
                             "title": ("Gemini API pricing", "Gemini API pricing"),
-                            "desc": ("哪些模型有免费档，以及免费档内容的使用方式。", "Which models have a free tier and how free-tier content is used."),
+                            "desc": (
+                                "哪些模型有免费档，以及免费档内容的使用方式。",
+                                "Which models have a free tier and how free-tier content is used.",
+                            ),
                         },
                         {
                             "href": "https://build.nvidia.com/faq",
                             "kicker": ("NVIDIA 官方", "NVIDIA"),
                             "title": ("build.nvidia.com FAQ", "build.nvidia.com FAQ"),
-                            "desc": ("免费原型调用、40 次/分与免绑卡。", "Free prototyping, 40 requests a minute and no card."),
+                            "desc": (
+                                "免费原型调用、40 次/分与免绑卡。",
+                                "Free prototyping, 40 requests a minute and no card.",
+                            ),
                         },
                         {
                             "href": "https://developers.cloudflare.com/workers-ai/platform/pricing/",
                             "kicker": ("Cloudflare 官方文档", "Cloudflare docs"),
                             "title": ("Workers AI pricing", "Workers AI pricing"),
-                            "desc": ("每天 10,000 Neurons 免费与需付费计划的模型。", "10,000 free Neurons a day and models that need a paid plan."),
+                            "desc": (
+                                "每天 10,000 Neurons 免费与需付费计划的模型。",
+                                "10,000 free Neurons a day and models that need a paid plan.",
+                            ),
                         },
                         {
                             "href": "https://modelscope.cn/docs/model-service/API-Inference/limits",
                             "kicker": ("魔搭官方文档", "ModelScope docs"),
                             "title": ("API-Inference 使用限制", "API-Inference limits"),
-                            "desc": ("魔粒计费、每日发放与阿里云账号绑定要求。", "Points per call, daily grants and the Aliyun account link."),
+                            "desc": (
+                                "魔粒计费、每日发放与阿里云账号绑定要求。",
+                                "Points per call, daily grants and the Aliyun account link.",
+                            ),
                         },
                         {
                             "href": "https://docs.bigmodel.cn/cn/guide/start/pricing",
                             "kicker": ("智谱官方文档", "Zhipu docs"),
                             "title": ("BigModel 定价", "BigModel pricing"),
-                            "desc": ("免费 Flash 模型清单与收费模型。", "Free Flash models and which ones are paid."),
+                            "desc": (
+                                "免费 Flash 模型清单与收费模型。",
+                                "Free Flash models and which ones are paid.",
+                            ),
                         },
                         {
                             "href": "https://www.volcengine.com/docs/ark/free-inference-quota",
                             "kicker": ("火山引擎官方文档", "Volcengine docs"),
                             "title": ("方舟免费推理额度", "Ark free inference quota"),
-                            "desc": ("新用户每个模型 50 万 tokens 与开通要求。", "500k tokens per model for new users and how to activate."),
+                            "desc": (
+                                "新用户每个模型 50 万 tokens 与开通要求。",
+                                "500k tokens per model for new users and how to activate.",
+                            ),
                         },
                     ],
                 },
@@ -4572,10 +4612,6 @@ GUIDE_OPENCODE_FREE: dict = {
             "key": "related",
             "short": ("站内相关", "Related"),
             "h2": ("站内相关：免费额度与限免模型", "Related: free credits and free models"),
-            "lead": (
-                "更多 API 额度与单个模型的限免详情。",
-                "More API credits and individual free-model offers.",
-            ),
             "blocks": [
                 {
                     "t": "links",
@@ -4609,28 +4645,33 @@ GUIDE_OPENCODE_FREE: dict = {
                             "id": "tokenrouter-free-model-route",
                             "kicker": ("TokenRouter", "TokenRouter"),
                             "title": ("TokenRouter 免费模型路由", "TokenRouter free model route"),
-                            "desc": ("DeepSeek V4.1 Flash 等免费模型，免绑卡。", "DeepSeek V4.1 Flash and more for $0, no card."),
+                            "desc": (
+                                "DeepSeek V4.1 Flash 等免费模型，免绑卡。",
+                                "DeepSeek V4.1 Flash and more for $0, no card.",
+                            ),
                         },
                         {
                             "kind": "deal",
                             "id": "workbuddy-deepseek-v41-flash-free",
                             "kicker": ("WorkBuddy", "WorkBuddy"),
-                            "title": ("WorkBuddy 国际版 DeepSeek V4.1 Flash 限免", "WorkBuddy: DeepSeek V4.1 Flash free"),
-                            "desc": ("12/1–12/14 限免两周，不扣积分。", "Free for two weeks, 1–14 Dec, no credits used."),
+                            "title": (
+                                "WorkBuddy 国际版 DeepSeek V4.1 Flash 限免",
+                                "WorkBuddy: DeepSeek V4.1 Flash free",
+                            ),
+                            "desc": (
+                                "12/1–12/14 限免两周，不扣积分。",
+                                "Free for two weeks, 1–14 Dec, no credits used.",
+                            ),
                         },
                         {
                             "kind": "deal",
                             "id": "workbuddy-hy4-flash-free-nov2026",
                             "kicker": ("WorkBuddy · 已结束", "WorkBuddy · ended"),
                             "title": ("WorkBuddy 混元 Hy4 Flash 限免", "WorkBuddy: Hy4 Flash free"),
-                            "desc": ("11/16–11/30 的限免活动，已结束，留作参考。", "A 16–30 Nov promotion, now ended; kept for reference."),
-                        },
-                        {
-                            "kind": "cat",
-                            "slug": "ai",
-                            "kicker": ("专题页", "Category"),
-                            "title": ("AI 工具与额度", "AI tools and credits"),
-                            "desc": ("全部在效 AI 优惠，按综合打分排序。", "Every live AI deal, ranked by our score."),
+                            "desc": (
+                                "11/16–11/30 的限免活动，已结束，留作参考。",
+                                "A 16–30 Nov promotion, now ended; kept for reference.",
+                            ),
                         },
                     ],
                 },
@@ -4642,6 +4683,7 @@ GUIDE_OPENCODE_FREE: dict = {
         "deal": ("OpenRouter 免费模型详情", "OpenRouter free models"),
         "home": ("回首页", "Home"),
     },
+    "modified": "2026-12-05",
 }
 
 # ---------------------------------------------------------------- 合规页面（AdSense）
@@ -5111,35 +5153,29 @@ GUIDE_MAYA_REFERRAL_DITO: dict = {
         "Maya Referral ₱50 Voucher With a DITO +63 Number",
     ),
     "desc": (
-        "菲律宾钱包 Maya 新户填邀请码注册、护照升级并完成一笔 ₱100 首笔交易，可得 ₱50 券。用 DITO 的 +63 "
-        "号就能注册，首笔交易本身就能是给自己的 DITO 充值。这页写清官方门槛、步骤与券的有效期。",
-        "New Maya users who sign up with an invite code, upgrade with a passport and make a ₱100 first "
-        "transaction get a ₱50 voucher. A DITO +63 number works, and that first transaction can be DITO load.",
+        "菲律宾钱包 Maya 新户填邀请码注册、护照升级并完成一笔 ₱100 首笔交易，可得 ₱50 券。用 DITO 的 +63 号就能注册"
+        "，首笔交易本身就能是给自己的 DITO 充值。这页写清官方门槛、步骤与券的有效期。",
+        "New Maya users who sign up with an invite code, upgrade with a passport and make a ₱100 first transaction "
+        "get a ₱50 voucher. A DITO +63 number works, and that first transaction can be DITO load.",
     ),
     "kicker": ("钱包实操 · 菲律宾", "WALLET HOW-TO · PHILIPPINES"),
     "crumb": ("Maya 邀请 ₱50 × DITO", "Maya ₱50 × DITO"),
     "lead": (
-        "Maya 是菲律宾的电子钱包，注册要一个能收短信的菲律宾手机号，外国人升级账户用护照。DITO 的 "
-        "eSIM 正好给你一个 +63 号，而 Maya 新户填邀请码、完成升级和第一笔交易，会拿到一张 ₱50 券。"
-        "第一笔交易可以直接是在 Maya 里给自己的 DITO 号充值，到账的 ₱50 下次再充回 DITO，保号钱就省了一截。",
-        "Maya is a Philippine e-wallet: sign-up needs a Philippine number that receives SMS, and foreigners "
-        "upgrade with a passport. A DITO eSIM gives you that +63 number, and a new Maya user who enters an "
-        "invite code, upgrades and makes a first transaction gets a ₱50 voucher. That first transaction can "
-        "be load for your own DITO number, and the ₱50 can top up DITO again later.",
+        "Maya 是菲律宾的电子钱包，注册要一个能收短信的菲律宾手机号，外国人升级账户用护照。DITO 的 eSIM 正好给你一个"
+        " +63 号，而 Maya 新户填邀请码、完成升级和第一笔交易，会拿到一张 ₱50 券。第一笔交易可以直接是在 Maya 里给自"
+        "己的 DITO 号充值，到账的 ₱50 下次再充回 DITO，保号钱就省了一截。",
+        "Maya is a Philippine e-wallet: sign-up needs a Philippine number that receives SMS, and foreigners upgrade"
+        " with a passport. A DITO eSIM gives you that +63 number, and a new Maya user who enters an invite code, up"
+        "grades and makes a first transaction gets a ₱50 voucher. That first transaction can be load for your own D"
+        "ITO number, and the ₱50 can top up DITO again later.",
     ),
     "read_note": (
-        "活动规则取自 Maya 官方推荐页 maya.ph/refer（2026-12-05 实读，活动期 2026-11-01 至 12-31）与 Maya "
-        "帮助中心的升级证件说明；截图是站长本人 2026 年 6 月那一期收到的新户券。活动按期更新，"
-        "以注册当时 App 与官方页为准。",
-        "Rules come from Maya's official referral page, maya.ph/refer (read 5 Dec 2026; promo runs 1 Nov to "
-        "31 Dec 2026), and Maya Help Center's ID list for upgrades. The screenshot is the site owner's own "
-        "new-user voucher from the June 2026 round. The promo is renewed period by period, so the app and "
-        "the official page on the day you sign up have the final word.",
+        "Maya 官方推荐页 maya.ph/refer（活动期 2026-11-01 至 12-31）与帮助中心，2026-12-05 读取；截图为 2026 年 6 "
+        "月那一期的新户券。",
+        "Maya's official referral page, maya.ph/refer (promo runs 1 Nov to 31 Dec 2026), and Help Center, read 5 De"
+        "c 2026; the screenshot is a new-user voucher from the June 2026 round.",
     ),
-    "meta_note": (
-        "官方推荐页 + 帮助中心，2026-12-05 复核",
-        "Official referral page + Help Center, checked 5 Dec 2026",
-    ),
+    "meta_note": ("官方推荐页 + 帮助中心", "Official referral page + Help Center"),
     "jump_aria": ("本页目录", "On this page"),
     "about": ("Maya 邀请注册奖励", "Maya referral reward"),
     "card": {
@@ -5156,7 +5192,6 @@ GUIDE_MAYA_REFERRAL_DITO: dict = {
             "key": "answer",
             "short": ("先说结论", "Answer"),
             "h2": ("先说结论：₱50 要先花 ₱100", "The short answer: spend ₱100 to get ₱50"),
-            "lead": ("三行看完再决定要不要往下走。", "Three lines, then decide whether to read on."),
             "blocks": [
                 {
                     "t": "answer",
@@ -5165,25 +5200,26 @@ GUIDE_MAYA_REFERRAL_DITO: dict = {
                             "k": ("能拿多少", "What you get"),
                             "v": (
                                 "新户一张 ₱50 Maya 券，领取后进钱包余额；收到后 60 天内不领会过期。",
-                                "One ₱50 Maya voucher for the new user; claimed, it goes into your wallet "
-                                "balance, and it expires if unclaimed 60 days after it arrives.",
+                                "One ₱50 Maya voucher for the new user; claimed, it goes into your wallet balance, "
+                                "and it expires if unclaimed 60 days after it arrives.",
                             ),
                         },
                         {
                             "k": ("门槛", "What it takes"),
                             "v": (
-                                "注册时填邀请码、用护照完成账户升级、做一笔合格的首笔交易（给自己充话费或流量至少 ₱100）。",
-                                "Enter an invite code at sign-up, upgrade the account with a passport, and make a "
-                                "qualifying first transaction, such as at least ₱100 of load for your own number.",
+                                "注册时填邀请码、用护照完成账户升级、做一笔合格的首笔交易（给自己充话费或流量至少 ₱"
+                                "100）。",
+                                "Enter an invite code at sign-up, upgrade the account with a passport, and make a q"
+                                "ualifying first transaction, such as at least ₱100 of load for your own number.",
                             ),
                         },
                         {
                             "k": ("和 DITO 的关系", "Where DITO fits"),
                             "v": (
-                                "DITO 的 +63 号可以用来注册 Maya；Maya 商店里 DITO 充值算合格交易，到账的 ₱50 "
-                                "也能再给 DITO 充值。",
-                                "A DITO +63 number can register Maya; DITO load in the Maya shop counts as a "
-                                "qualifying transaction, and the ₱50 can go back into DITO load.",
+                                "DITO 的 +63 号可以用来注册 Maya；Maya 商店里 DITO 充值算合格交易，到账的 ₱50 也能"
+                                "再给 DITO 充值。",
+                                "A DITO +63 number can register Maya; DITO load in the Maya shop counts as a qualif"
+                                "ying transaction, and the ₱50 can go back into DITO load.",
                             ),
                         },
                     ],
@@ -5204,11 +5240,11 @@ GUIDE_MAYA_REFERRAL_DITO: dict = {
                     "icon": "info",
                     "title": ("aff", "aff"),
                     "text": (
-                        "@zhangjun 是我的 Maya 用户名。用它注册并完成条件，你拿 ₱50，我也会拿到 Maya 给推荐人的奖励。"
-                        "填任何一个有效邀请码都能拿到这 ₱50，不想用这个就换别人的。",
-                        "@zhangjun is my Maya username. Sign up with it and complete the steps, "
-                        "and you get ₱50 while I get Maya's referrer reward. Any valid invite code gets "
-                        "you the same ₱50, so use someone else's if you prefer.",
+                        "@zhangjun 是我的 Maya 用户名。用它注册并完成条件，你拿 ₱50，我也会拿到 Maya 给推荐人的奖励"
+                        "。填任何一个有效邀请码都能拿到这 ₱50，不想用这个就换别人的。",
+                        "@zhangjun is my Maya username. Sign up with it and complete the steps, and you get ₱50 whi"
+                        "le I get Maya's referrer reward. Any valid invite code gets you the same ₱50, so use someo"
+                        "ne else's if you prefer.",
                     ),
                 },
                 {
@@ -5221,9 +5257,9 @@ GUIDE_MAYA_REFERRAL_DITO: dict = {
                         "Maya transaction: ₱50 received from Maya, noted P50 Gift Voucher New User",
                     ),
                     "caption": (
-                        "站长 2026 年 6 月那一期收到的 ₱50 新户券（券码与流水号已遮盖）。",
-                        "The site owner's ₱50 new-user voucher from the June 2026 round (code and reference "
-                        "ID hidden).",
+                        "2026 年 6 月那一期收到的 ₱50 新户券（券码与流水号已遮盖）。",
+                        "The site owner's ₱50 new-user voucher from the June 2026 round (code and reference ID hidd"
+                        "en).",
                     ),
                 },
             ],
@@ -5242,39 +5278,42 @@ GUIDE_MAYA_REFERRAL_DITO: dict = {
                     "items": [
                         {
                             "text": (
-                                "先有一个能收短信的菲律宾号。DITO eSIM 可全程线上开，₱99 拿 +63 号，详见本站 DITO 条目。",
-                                "Get a Philippine number that receives SMS. A DITO eSIM can be set up entirely "
-                                "online for ₱99; see our DITO entry.",
+                                "先有一个能收短信的菲律宾号。DITO eSIM 可全程线上开，₱99 拿 +63 号，详见本站 DITO "
+                                "条目。",
+                                "Get a Philippine number that receives SMS. A DITO eSIM can be set up entirely onli"
+                                "ne for ₱99; see our DITO entry.",
                             ),
                         },
                         {
                             "text": (
                                 "从应用商店装 Maya，用 DITO 号注册、收短信验证码，在填邀请码那一步输入 @zhangjun。",
-                                "Install Maya from your app store, register with the DITO number, confirm the SMS "
-                                "code, and enter @zhangjun at the invite-code step.",
+                                "Install Maya from your app store, register with the DITO number, confirm the SMS c"
+                                "ode, and enter @zhangjun at the invite-code step.",
                             ),
                         },
                         {
                             "text": (
-                                "升级账户：证件选外国护照（Foreign Passport），再录一段视频自拍，姓名与生日要和护照一致。",
-                                "Upgrade the account: choose Foreign Passport as the ID, record the video selfie, "
-                                "and keep your name and date of birth exactly as on the passport.",
+                                "升级账户：证件选外国护照（Foreign Passport），再录一段视频自拍，姓名与生日要和护照"
+                                "一致。",
+                                "Upgrade the account: choose Foreign Passport as the ID, record the video selfie, a"
+                                "nd keep your name and date of birth exactly as on the passport.",
                             ),
                         },
                         {
                             "text": (
-                                "往钱包里充值至少 ₱100，在 Shop 里给自己的 DITO 号买 ₱100 以上的话费或流量，作为首笔交易。",
-                                "Cash in at least ₱100, then buy ₱100 or more of load or data for your own DITO "
-                                "number in Shop as your first transaction.",
+                                "往钱包里充值至少 ₱100，在 Shop 里给自己的 DITO 号买 ₱100 以上的话费或流量，作为首"
+                                "笔交易。",
+                                "Cash in at least ₱100, then buy ₱100 or more of load or data for your own DITO num"
+                                "ber in Shop as your first transaction.",
                             ),
                         },
                         {
                             "text": (
                                 "等券到账：官方写最迟在注册当月之后 30 天内发放。到账后在首页 Vouchers 里点 Claim，"
                                 "₱50 进余额，下次给 DITO 充值时就能用。",
-                                "Wait for the voucher, which Maya says arrives within 30 days after your sign-up "
-                                "month. Tap Claim under Vouchers on the home screen; the ₱50 lands in your balance "
-                                "for the next DITO top-up.",
+                                "Wait for the voucher, which Maya says arrives within 30 days after your sign-up mo"
+                                "nth. Tap Claim under Vouchers on the home screen; the ₱50 lands in your balance fo"
+                                "r the next DITO top-up.",
                             ),
                         },
                     ],
@@ -5296,11 +5335,12 @@ GUIDE_MAYA_REFERRAL_DITO: dict = {
                         {
                             "b": ("合格的首笔交易", "Qualifying first transactions"),
                             "text": (
-                                "任选一种：Shop 里给自己充值话费或流量满 ₱100（DITO、Globe、TM、Smart、TNT、PLDT）；"
-                                "Bills Pay 满 ₱100；存入 Maya Savings 满 ₱500；Maya QR、Maya 号码付款或 Maya 卡消费满 ₱100。",
-                                "Any one of: ₱100 of self-load or data in Shop (DITO, Globe, TM, Smart, TNT, PLDT); "
-                                "₱100 via Bills Pay; ₱500 into Maya Savings; or ₱100 via Maya QR, a Maya number "
-                                "payment or a Maya card.",
+                                "任选一种：Shop 里给自己充值话费或流量满 ₱100（DITO、Globe、TM、Smart、TNT、PLDT）"
+                                "；Bills Pay 满 ₱100；存入 Maya Savings 满 ₱500；Maya QR、Maya 号码付款或 Maya 卡消"
+                                "费满 ₱100。",
+                                "Any one of: ₱100 of self-load or data in Shop (DITO, Globe, TM, Smart, TNT, PLDT);"
+                                " ₱100 via Bills Pay; ₱500 into Maya Savings; or ₱100 via Maya QR, a Maya number pa"
+                                "yment or a Maya card.",
                             ),
                         },
                         {
@@ -5313,18 +5353,18 @@ GUIDE_MAYA_REFERRAL_DITO: dict = {
                         {
                             "b": ("一人一号一机", "One person, one number, one phone"),
                             "text": (
-                                "只认用 Maya App 注册、手机号和设备都唯一的新账户；同一部手机注册多个账户会失去资格，"
-                                "已经是 Maya 用户的不算新户。",
-                                "Only new accounts made in the Maya app with a unique number and device qualify. "
-                                "Several accounts on one phone disqualify you, and existing Maya users don't count.",
+                                "只认用 Maya App 注册、手机号和设备都唯一的新账户；同一部手机注册多个账户会失去资格"
+                                "，已经是 Maya 用户的不算新户。",
+                                "Only new accounts made in the Maya app with a unique number and device qualify. Se"
+                                "veral accounts on one phone disqualify you, and existing Maya users don't count.",
                             ),
                         },
                         {
                             "b": ("券的时间", "Voucher timing"),
                             "text": (
                                 "注册当月之后 30 天内发券，收到后 60 天内不领就过期。",
-                                "Vouchers arrive within 30 days after the sign-up month and expire 60 days after "
-                                "they arrive if not claimed.",
+                                "Vouchers arrive within 30 days after the sign-up month and expire 60 days after th"
+                                "ey arrive if not claimed.",
                             ),
                         },
                         {
@@ -5342,7 +5382,6 @@ GUIDE_MAYA_REFERRAL_DITO: dict = {
             "key": "caution",
             "short": ("注意事项", "Watch-outs"),
             "h2": ("动手前的几条提醒", "Before you start"),
-            "lead": ("₱50 不多，别为它冒账户风险。", "₱50 is small; don't risk the account for it."),
             "blocks": [
                 {
                     "t": "list",
@@ -5350,10 +5389,11 @@ GUIDE_MAYA_REFERRAL_DITO: dict = {
                         {
                             "b": ("先要能往钱包里充 ₱100", "You need ₱100 in the wallet first"),
                             "text": (
-                                "首笔交易要先有余额，充值方式以 App 里的 Cash In 为准；人不在菲律宾时能用哪些渠道，官方没写，本站未核实。",
-                                "The first transaction needs a balance, so check Cash In in the app for ways to fund "
-                                "it. Maya doesn't say which channels work from outside the Philippines, and we "
-                                "haven't checked.",
+                                "首笔交易要先有余额，充值方式以 App 里的 Cash In 为准；人不在菲律宾时能用哪些渠道，"
+                                "官方没写，本站未核实。",
+                                "The first transaction needs a balance, so check Cash In in the app for ways to fun"
+                                "d it. Maya doesn't say which channels work from outside the Philippines, and we ha"
+                                "ven't checked.",
                             ),
                         },
                         {
@@ -5368,8 +5408,8 @@ GUIDE_MAYA_REFERRAL_DITO: dict = {
                             "b": ("号码要一直能收短信", "Keep the number alive"),
                             "text": (
                                 "Maya 的账号就是这个手机号，DITO 号停用后登录和找回都会出问题，记得按时充值保号。",
-                                "Your Maya account is that phone number; if the DITO line lapses, logging in and "
-                                "recovering the account get hard, so keep it topped up.",
+                                "Your Maya account is that phone number; if the DITO line lapses, logging in and re"
+                                "covering the account get hard, so keep it topped up.",
                             ),
                         },
                         {
@@ -5384,43 +5424,9 @@ GUIDE_MAYA_REFERRAL_DITO: dict = {
             ],
         },
         {
-            "key": "related",
-            "short": ("相关条目", "Related"),
-            "h2": ("相关条目与指南", "Related"),
-            "lead": ("先把 DITO 号办好，再来注册 Maya；有了 Maya 还能接英区汇款奖励。", "Sort out the DITO number first, then Maya; once you have it, the UK remittance credit follows."),
-            "blocks": [
-                {
-                    "t": "links",
-                    "items": [
-                        {
-                            "kind": "deal",
-                            "id": "dito-esim-cloud-number-63",
-                            "kicker": ("eSIM 条目", "eSIM entry"),
-                            "title": ("DITO 云开 eSIM：₱99 拿 +63 真号码", "DITO eSIM: a real +63 number for ₱99"),
-                            "desc": (
-                                "开卡、护照实名与每年小额充值保号。",
-                                "Setup, passport registration and small yearly top-ups to keep it.",
-                            ),
-                        },
-                        {
-                            "kind": "guide",
-                            "slug": "sendwave-uk-maya-first-transfer",
-                            "kicker": ("汇款实操指南", "Remittance how-to"),
-                            "title": ("Sendwave 英区首汇送 £10，汇到 Maya", "Sendwave UK: a £10 credit on your first send to Maya"),
-                            "desc": (
-                                "有了 Maya 之后，从英区汇 £10，到账约 £20。",
-                                "Once you have Maya, send £10 from the UK and about £20 arrives.",
-                            ),
-                        },
-                    ],
-                },
-            ],
-        },
-        {
             "key": "sources",
             "short": ("来源", "Sources"),
             "h2": ("来源与参考", "Sources"),
-            "lead": ("规则以官方页面为准。", "Official pages set the rules."),
             "blocks": [
                 {
                     "t": "refs",
@@ -5450,12 +5456,48 @@ GUIDE_MAYA_REFERRAL_DITO: dict = {
                 },
             ],
         },
+        {
+            "key": "related",
+            "short": ("相关条目", "Related"),
+            "h2": ("相关条目与指南", "Related"),
+            "blocks": [
+                {
+                    "t": "links",
+                    "items": [
+                        {
+                            "kind": "deal",
+                            "id": "dito-esim-cloud-number-63",
+                            "kicker": ("eSIM 条目", "eSIM entry"),
+                            "title": ("DITO 云开 eSIM：₱99 拿 +63 真号码", "DITO eSIM: a real +63 number for ₱99"),
+                            "desc": (
+                                "开卡、护照实名与每年小额充值保号。",
+                                "Setup, passport registration and small yearly top-ups to keep it.",
+                            ),
+                        },
+                        {
+                            "kind": "guide",
+                            "slug": "sendwave-uk-maya-first-transfer",
+                            "kicker": ("汇款实操指南", "Remittance how-to"),
+                            "title": (
+                                "Sendwave 英区首汇送 £10，汇到 Maya",
+                                "Sendwave UK: a £10 credit on your first send to Maya",
+                            ),
+                            "desc": (
+                                "有了 Maya 之后，从英区汇 £10，到账约 £20。",
+                                "Once you have Maya, send £10 from the UK and about £20 arrives.",
+                            ),
+                        },
+                    ],
+                },
+            ],
+        },
     ],
     "cta": {
         "main": ("看全部银行/汇款优惠", "All banking deals"),
         "deal": ("DITO eSIM 详情", "DITO eSIM details"),
         "home": ("回首页", "Home"),
     },
+    "modified": "2026-12-05",
 }
 
 
@@ -5476,39 +5518,32 @@ GUIDE_SENDWAVE_UK_MAYA: dict = {
         "英区 Sendwave 新人首汇送 £10：汇 £10 到 Maya，到账按 £20 算",
         "Sendwave UK First Transfer: Send £10 to Maya, £20 Arrives",
     ),
-    "seo_title": (
-        "Sendwave 英区首汇送 £10，汇到 Maya · 羊毛情报局",
-        "Sendwave UK £10 First-Transfer Credit to Maya",
-    ),
+    "seo_title": ("Sendwave 英区首汇送 £10，汇到 Maya · 羊毛情报局", "Sendwave UK £10 First-Transfer Credit to Maya"),
     "desc": (
-        "英区 Sendwave 新用户在首笔汇款前填邀请码，首笔汇 £10 到菲律宾 Maya 钱包时会加上 £10 抵扣，"
-        "实付 £10.99，Maya 按 £20 收到比索。这页写清官方条款、步骤与门槛。",
-        "New Sendwave UK users who enter an invite code before their first transfer get a £10 credit added: "
-        "send £10 to a Maya wallet, pay £10.99, and £20 worth of pesos arrives. Terms, steps and catches.",
+        "英区 Sendwave 新用户在首笔汇款前填邀请码，首笔汇 £10 到菲律宾 Maya 钱包时会加上 £10 抵扣，实付 £10.99，May"
+        "a 按 £20 收到比索。这页写清官方条款、步骤与门槛。",
+        "New Sendwave UK users who enter an invite code before their first transfer get a £10 credit added: send £1"
+        "0 to a Maya wallet, pay £10.99, and £20 worth of pesos arrives. Terms, steps and catches.",
     ),
     "kicker": ("汇款实操 · 英区 → 菲律宾", "REMITTANCE HOW-TO · UK → PHILIPPINES"),
     "crumb": ("Sendwave 英区首汇 £10", "Sendwave UK £10"),
     "lead": (
-        "Sendwave 是英国 FCA 监管的汇款 App（主体 WorldRemit Ltd）。新用户在第一笔汇款前填好邀请码，"
-        "官方条款写明促销额度会加在首笔汇款的金额上。站长实测从英区汇 £10 到菲律宾 Maya：多加了 £10，"
-        "手续费 £0.99，Maya 收到 1,652 比索，约等于 £20。没有 Maya 的先看本站 Maya 开户指南。",
-        "Sendwave is an FCA-regulated remittance app (WorldRemit Ltd). Enter an invite code before your first "
-        "transfer and, per its terms, the promotional credit is added to the amount sent. Our own test from the "
-        "UK to a Philippine Maya wallet: £10 sent plus a £10 credit, a £0.99 fee, and 1,652 pesos received — "
-        "about £20. No Maya yet? Start with our Maya guide.",
+        "Sendwave 是英国 FCA 监管的汇款 App（主体 WorldRemit Ltd）。新用户在第一笔汇款前填好邀请码，官方条款写明促"
+        "销额度会加在首笔汇款的金额上。实测从英区汇 £10 到菲律宾 Maya：多加了 £10，手续费 £0.99，Maya 收到 1,652 比"
+        "索，约等于 £20。没有 Maya 的先看本站 Maya 开户指南。",
+        "Sendwave is an FCA-regulated remittance app (WorldRemit Ltd). Enter an invite code before your first trans"
+        "fer and, per its terms, the promotional credit is added to the amount sent. Our own test from the UK to a "
+        "Philippine Maya wallet: £10 sent plus a £10 credit, a £0.99 fee, and 1,652 pesos received — about £20. No "
+        "Maya yet? Start with our Maya guide.",
     ),
     "read_note": (
-        "机制取自 Sendwave 英区官方 Promo Code 与 Referral Code 条款（2026-12-05 实读）；£10 金额、£0.99 手续费"
-        "与到账数来自站长本人的首汇截图，官方未公示固定金额，以 App 内显示为准。标为「常见反馈」的内容未经官方确认。",
-        "How it works comes from Sendwave UK's Promo Code and Referral Code terms (read 5 Dec 2026). The £10, the "
-        "£0.99 fee and the amount received come from the site owner's own first-transfer screenshot; Sendwave "
-        "doesn't publish a fixed amount, so the app has the final word. Items marked as common reports aren't "
-        "confirmed by Sendwave.",
+        "Sendwave 英区 Promo Code 与 Referral Code 条款，2026-12-05 读取；£10、£0.99 与到账数来自首汇截图，官方未公"
+        "示固定金额；标「常见反馈」的未经官方确认。",
+        "Sendwave UK's Promo Code and Referral Code terms, read 5 Dec 2026; the £10, the £0.99 fee and the amount r"
+        "eceived come from a first-transfer screenshot, as Sendwave publishes no fixed amount; items marked as comm"
+        "on reports aren't confirmed by Sendwave.",
     ),
-    "meta_note": (
-        "官方条款 + 站长首汇截图，2026-12-05 复核",
-        "Official terms + our own first transfer, checked 5 Dec 2026",
-    ),
+    "meta_note": ("官方条款 + 首汇截图", "Official terms + a first-transfer screenshot"),
     "jump_aria": ("本页目录", "On this page"),
     "about": ("Sendwave 英区新用户首汇奖励", "Sendwave UK new-user first-transfer credit"),
     "card": {
@@ -5525,7 +5560,6 @@ GUIDE_SENDWAVE_UK_MAYA: dict = {
             "key": "answer",
             "short": ("先说结论", "Answer"),
             "h2": ("先说结论：实付 £10.99，到账约 £20", "The short answer: pay £10.99, about £20 arrives"),
-            "lead": ("三行看完再决定要不要往下走。", "Three lines, then decide whether to read on."),
             "blocks": [
                 {
                     "t": "answer",
@@ -5533,17 +5567,19 @@ GUIDE_SENDWAVE_UK_MAYA: dict = {
                         {
                             "k": ("能拿多少", "What you get"),
                             "v": (
-                                "首笔汇款加 £10 抵扣（站长实测），直接算进汇出金额；金额以填码后 App 显示为准。",
-                                "A £10 credit on the first transfer (our own test), added straight to the amount "
-                                "sent; the app shows the exact amount once the code is entered.",
+                                "首笔汇款加 £10 抵扣（实测），直接算进汇出金额；金额以填码后 App 显示为准。",
+                                "A £10 credit on the first transfer (our own test), added straight to the amount se"
+                                "nt; the app shows the exact amount once the code is entered.",
                             ),
                         },
                         {
                             "k": ("门槛", "What it takes"),
                             "v": (
-                                "从没在 Sendwave 完成过交易的新用户，首笔汇款前填码；常见反馈要英国手机号、英国卡和护照。",
-                                "A new user who has never completed a Sendwave transaction, code entered before the "
-                                "first transfer; common reports say you need a UK number, a UK card and a passport.",
+                                "从没在 Sendwave 完成过交易的新用户，首笔汇款前填码；常见反馈要英国手机号、英国卡和"
+                                "护照。",
+                                "A new user who has never completed a Sendwave transaction, code entered before the"
+                                " first transfer; common reports say you need a UK number, a UK card and a passport"
+                                ".",
                             ),
                         },
                         {
@@ -5572,11 +5608,11 @@ GUIDE_SENDWAVE_UK_MAYA: dict = {
                     "icon": "info",
                     "title": ("aff", "aff"),
                     "text": (
-                        "JZHANG 是我的 Sendwave 邀请码。你用它完成首笔有效汇款，我也会拿到 Sendwave 给推荐人的转账抵扣。"
-                        "填别人的有效邀请码同样能拿到首汇奖励。",
-                        "JZHANG is my Sendwave referral code. When you complete your first "
-                        "valid transfer with it, I get Sendwave's referrer credit. Anyone else's valid code "
-                        "gets you the same first-transfer reward.",
+                        "JZHANG 是我的 Sendwave 邀请码。你用它完成首笔有效汇款，我也会拿到 Sendwave 给推荐人的转账"
+                        "抵扣。填别人的有效邀请码同样能拿到首汇奖励。",
+                        "JZHANG is my Sendwave referral code. When you complete your first valid transfer with it, "
+                        "I get Sendwave's referrer credit. Anyone else's valid code gets you the same first-transfe"
+                        "r reward.",
                     ),
                 },
                 {
@@ -5585,13 +5621,15 @@ GUIDE_SENDWAVE_UK_MAYA: dict = {
                     "w": 640,
                     "h": 813,
                     "alt": (
-                        "Sendwave 汇款明细：汇款 10.00 GBP、Credit +10.00 GBP、手续费 0.99 GBP、汇率 1 GBP = 82.57 PHP、到账 1,652 PHP",
-                        "Sendwave transfer details: 10.00 GBP sent, credit +10.00 GBP, fee 0.99 GBP, 1 GBP = 82.57 PHP, 1,652 PHP received",
+                        "Sendwave 汇款明细：汇款 10.00 GBP、Credit +10.00 GBP、手续费 0.99 GBP、汇率 1 GBP = 82.57 "
+                        "PHP、到账 1,652 PHP",
+                        "Sendwave transfer details: 10.00 GBP sent, credit +10.00 GBP, fee 0.99 GBP, 1 GBP = 82.57 "
+                        "PHP, 1,652 PHP received",
                     ),
                     "caption": (
-                        "站长的首笔汇款：汇 £10 加 £10 抵扣，手续费 £0.99，按 82.57 的汇率到账 1,652 比索。",
-                        "The site owner's first transfer: £10 plus a £10 credit, a £0.99 fee, and 1,652 pesos at "
-                        "82.57.",
+                        "首笔汇款：汇 £10 加 £10 抵扣，手续费 £0.99，按 82.57 的汇率到账 1,652 比索。",
+                        "The site owner's first transfer: £10 plus a £10 credit, a £0.99 fee, and 1,652 pesos at 82"
+                        ".57.",
                     ),
                 },
             ],
@@ -5600,10 +5638,6 @@ GUIDE_SENDWAVE_UK_MAYA: dict = {
             "key": "steps",
             "short": ("步骤", "Steps"),
             "h2": ("步骤：注册、填码、汇到 Maya", "The steps: sign up, enter the code, send to Maya"),
-            "lead": (
-                "顺序最要紧：先填码，再汇款。",
-                "Order matters most: code first, then the transfer.",
-            ),
             "blocks": [
                 {
                     "t": "steps",
@@ -5611,39 +5645,42 @@ GUIDE_SENDWAVE_UK_MAYA: dict = {
                         {
                             "text": (
                                 "先有一个已注册的 Maya 钱包，记下注册用的姓名与 +63 手机号。",
-                                "Have a registered Maya wallet ready, with the name and +63 number it was opened with.",
+                                "Have a registered Maya wallet ready, with the name and +63 number it was opened wi"
+                                "th.",
                             ),
                         },
                         {
                             "text": (
                                 "下载 Sendwave，按英区注册并完成身份验证（常见反馈：英国手机号加护照即可）。",
-                                "Install Sendwave, sign up for the UK and complete verification (common reports: a UK "
-                                "number and a passport are enough).",
+                                "Install Sendwave, sign up for the UK and complete verification (common reports: a "
+                                "UK number and a passport are enough).",
                             ),
                         },
                         {
                             "text": (
-                                "点左上角头像（👤）→ Enter promo code，输入 JZHANG，确认奖励已显示。",
-                                "Tap the profile icon (👤) → Enter promo code, type JZHANG and check the reward shows.",
+                                "点左上角头像→ Enter promo code，输入 JZHANG，确认奖励已显示。",
+                                "Tap the profile icon → Enter promo code, type JZHANG and check the reward shows.",
                             ),
                         },
                         {
                             "text": (
                                 "添加收款人：国家选菲律宾，收款方式选 Maya，填 Maya 的姓名与 +63 号码。",
-                                "Add a recipient: Philippines, Maya as the payout method, with the Maya name and +63 number.",
+                                "Add a recipient: Philippines, Maya as the payout method, with the Maya name and +6"
+                                "3 number.",
                             ),
                         },
                         {
                             "text": (
                                 "汇款金额填 £10，用英国卡付款，核对页会显示 Credit +£10 与手续费，确认后提交。",
-                                "Enter £10, pay with a UK card, check that the summary shows the +£10 credit and the "
-                                "fee, then confirm.",
+                                "Enter £10, pay with a UK card, check that the summary shows the +£10 credit and th"
+                                "e fee, then confirm.",
                             ),
                         },
                         {
                             "text": (
                                 "预计几分钟内到 Maya，到账金额按汇款加抵扣的合计换算成比索。",
-                                "It should reach Maya within minutes, converted to pesos on the sent amount plus the credit.",
+                                "It should reach Maya within minutes, converted to pesos on the sent amount plus th"
+                                "e credit.",
                             ),
                         },
                     ],
@@ -5654,10 +5691,6 @@ GUIDE_SENDWAVE_UK_MAYA: dict = {
             "key": "rules",
             "short": ("官方规则", "Rules"),
             "h2": ("官方条款怎么写", "What Sendwave's terms say"),
-            "lead": (
-                "以下取自 Sendwave 英区 Promo Code 与 Referral Code 条款。",
-                "From Sendwave UK's Promo Code and Referral Code terms.",
-            ),
             "blocks": [
                 {
                     "t": "list",
@@ -5665,34 +5698,38 @@ GUIDE_SENDWAVE_UK_MAYA: dict = {
                         {
                             "b": ("加在首笔汇款上", "Added to the first transfer"),
                             "text": (
-                                "促销额度加在第一笔合格汇款的汇出金额上，自动生效；交易取消时额度退回账户，可用于以后的汇款。",
-                                "The credit is added to the amount sent on the first qualifying transfer and applies "
-                                "automatically; if the transfer is cancelled, the credit goes back to the account for "
-                                "later use.",
+                                "促销额度加在第一笔合格汇款的汇出金额上，自动生效；交易取消时额度退回账户，可用于以"
+                                "后的汇款。",
+                                "The credit is added to the amount sent on the first qualifying transfer and applie"
+                                "s automatically; if the transfer is cancelled, the credit goes back to the account"
+                                " for later use.",
                             ),
                         },
                         {
                             "b": ("只给新用户，一人一次", "New users only, once per person"),
                             "text": (
                                 "只限从未在 Sendwave 完成过交易的新用户，邀请码必须在首笔交易前填。",
-                                "Only for users who've never completed a Sendwave transaction, and the code must go in "
-                                "before the first one.",
+                                "Only for users who've never completed a Sendwave transaction, and the code must go"
+                                " in before the first one.",
                             ),
                         },
                         {
                             "b": ("可能有通道与金额限制", "Corridor and amount limits"),
                             "text": (
-                                "Sendwave 可按汇出国与收款国限制使用，设置最低汇款额、要求汇款不少于抵扣额，或给活动设预算与截止日。",
-                                "Sendwave can restrict use by sending and receiving country, set a minimum send, require "
-                                "the transfer to be at least the credit, or cap the promo with a budget or end date.",
+                                "Sendwave 可按汇出国与收款国限制使用，设置最低汇款额、要求汇款不少于抵扣额，或给活"
+                                "动设预算与截止日。",
+                                "Sendwave can restrict use by sending and receiving country, set a minimum send, re"
+                                "quire the transfer to be at least the credit, or cap the promo with a budget or en"
+                                "d date.",
                             ),
                         },
                         {
                             "b": ("不能提现，不能叠加", "No cash-out, no stacking"),
                             "text": (
-                                "额度不能兑现、不能转让，也不和其他优惠同时使用；Sendwave 可以先要求 KYC，发现滥用会收回。",
-                                "Credits can't be cashed out, transferred or combined with other offers; Sendwave may "
-                                "ask for KYC first and can reclaim credits it finds abused.",
+                                "额度不能兑现、不能转让，也不和其他优惠同时使用；Sendwave 可以先要求 KYC，发现滥用"
+                                "会收回。",
+                                "Credits can't be cashed out, transferred or combined with other offers; Sendwave m"
+                                "ay ask for KYC first and can reclaim credits it finds abused.",
                             ),
                         },
                         {
@@ -5710,7 +5747,6 @@ GUIDE_SENDWAVE_UK_MAYA: dict = {
             "key": "caution",
             "short": ("注意事项", "Watch-outs"),
             "h2": ("动手前的几条提醒", "Before you start"),
-            "lead": ("金额和费用以 App 当时显示为准。", "Amounts and fees are whatever the app shows that day."),
             "blocks": [
                 {
                     "t": "list",
@@ -5718,66 +5754,34 @@ GUIDE_SENDWAVE_UK_MAYA: dict = {
                         {
                             "b": ("£10 不是官方固定金额", "£10 isn't a published amount"),
                             "text": (
-                                "官方条款只写「App 显示的金额」，£10 是站长实测；填码后先看核对页上的 Credit 再付款。",
-                                "The terms only say the amount shown in the app; £10 is our own result, so check the "
-                                "Credit line on the summary before paying.",
+                                "官方条款只写「App 显示的金额」，£10 是实测；填码后先看核对页上的 Credit 再付款。",
+                                "The terms only say the amount shown in the app; £10 is our own result, so check th"
+                                "e Credit line on the summary before paying.",
                             ),
                         },
                         {
                             "b": ("手续费看当时报价", "Check the fee on the day"),
                             "text": (
                                 "实测 £10 一笔收 £0.99；官方写手续费按币种、金额与付款方式浮动，以付款页为准。",
-                                "Our £10 transfer cost £0.99; Sendwave says the fee depends on currency, amount and "
-                                "payment method, so the checkout page decides.",
+                                "Our £10 transfer cost £0.99; Sendwave says the fee depends on currency, amount and"
+                                " payment method, so the checkout page decides.",
                             ),
                         },
                         {
                             "b": ("卡和号码要对得上", "Card and number should match"),
                             "text": (
                                 "常见反馈：英国号只能付英镑、只能绑英国卡，地区混用会绑不上卡或拿不到英镑奖励。",
-                                "Common reports: a UK number pays in pounds with a UK card only; mixing regions blocks "
-                                "the card or the pound reward.",
+                                "Common reports: a UK number pays in pounds with a UK card only; mixing regions blo"
+                                "cks the card or the pound reward.",
                             ),
                         },
                         {
                             "b": ("收款人信息别填错", "Get the recipient right"),
                             "text": (
-                                "官方提示汇错账户没有自动撤回，只能由合作方联系收款方追回，填 Maya 姓名与号码时要核对。",
-                                "Sendwave warns there's no automatic recall for a wrong account, so double-check the "
-                                "Maya name and number.",
-                            ),
-                        },
-                    ],
-                },
-            ],
-        },
-        {
-            "key": "related",
-            "short": ("相关", "Related"),
-            "h2": ("相关指南与条目", "Related"),
-            "lead": ("还没有 Maya 的，先从这里开始。", "No Maya yet? Start here."),
-            "blocks": [
-                {
-                    "t": "links",
-                    "items": [
-                        {
-                            "kind": "guide",
-                            "slug": "maya-referral-dito",
-                            "kicker": ("钱包实操指南", "Wallet how-to"),
-                            "title": ("Maya 邀请注册送 ₱50，回充 DITO", "Maya's ₱50 sign-up voucher, back into DITO"),
-                            "desc": (
-                                "用 DITO 号注册 Maya、护照升级与 ₱50 新户券。",
-                                "Register Maya with a DITO number, upgrade with a passport, get ₱50.",
-                            ),
-                        },
-                        {
-                            "kind": "deal",
-                            "id": "sendwave-referral",
-                            "kicker": ("银行条目", "Banking entry"),
-                            "title": ("Sendwave 邀请：双方各得转账抵扣", "Sendwave referral: credit for both sides"),
-                            "desc": (
-                                "各地区通道的邀请奖励与条件。",
-                                "Referral rewards and conditions by corridor.",
+                                "官方提示汇错账户没有自动撤回，只能由合作方联系收款方追回，填 Maya 姓名与号码时要核"
+                                "对。",
+                                "Sendwave warns there's no automatic recall for a wrong account, so double-check th"
+                                "e Maya name and number.",
                             ),
                         },
                     ],
@@ -5788,7 +5792,6 @@ GUIDE_SENDWAVE_UK_MAYA: dict = {
             "key": "sources",
             "short": ("来源", "Sources"),
             "h2": ("来源与参考", "Sources"),
-            "lead": ("规则以官方条款为准。", "Official terms set the rules."),
             "blocks": [
                 {
                     "t": "refs",
@@ -5799,7 +5802,8 @@ GUIDE_SENDWAVE_UK_MAYA: dict = {
                             "title": ("Promo Code Terms and Conditions", "Promo Code Terms and Conditions"),
                             "desc": (
                                 "额度加在首笔汇款上、新用户一人一次、通道与最低金额限制。",
-                                "Credit added to the first transfer, new users once each, corridor and minimum limits.",
+                                "Credit added to the first transfer, new users once each, corridor and minimum limi"
+                                "ts.",
                             ),
                         },
                         {
@@ -5814,10 +5818,51 @@ GUIDE_SENDWAVE_UK_MAYA: dict = {
                         {
                             "href": "https://www.sendwave.com/en-gb/countries/philippines",
                             "kicker": ("Sendwave 官方", "Sendwave"),
-                            "title": ("Send money to the Philippines from the UK", "Send money to the Philippines from the UK"),
+                            "title": (
+                                "Send money to the Philippines from the UK",
+                                "Send money to the Philippines from the UK",
+                            ),
                             "desc": (
                                 "英区汇菲律宾的收款方式、计价与汇错账户的处理。",
                                 "Payout options, pricing and what happens with a wrong account.",
+                            ),
+                        },
+                    ],
+                },
+            ],
+        },
+        {
+            "key": "related",
+            "short": ("相关", "Related"),
+            "h2": ("相关指南与条目", "Related"),
+            "blocks": [
+                {
+                    "t": "links",
+                    "items": [
+                        {
+                            "kind": "guide",
+                            "slug": "maya-referral-dito",
+                            "kicker": ("钱包实操指南", "Wallet how-to"),
+                            "title": (
+                                "Maya 邀请注册送 ₱50，回充 DITO",
+                                "Maya's ₱50 sign-up voucher, back into DITO",
+                            ),
+                            "desc": (
+                                "用 DITO 号注册 Maya、护照升级与 ₱50 新户券。",
+                                "Register Maya with a DITO number, upgrade with a passport, get ₱50.",
+                            ),
+                        },
+                        {
+                            "kind": "deal",
+                            "id": "sendwave-referral",
+                            "kicker": ("银行条目", "Banking entry"),
+                            "title": (
+                                "Sendwave 邀请：双方各得转账抵扣",
+                                "Sendwave referral: credit for both sides",
+                            ),
+                            "desc": (
+                                "各地区通道的邀请奖励与条件。",
+                                "Referral rewards and conditions by corridor.",
                             ),
                         },
                     ],
@@ -5830,6 +5875,7 @@ GUIDE_SENDWAVE_UK_MAYA: dict = {
         "deal": ("Sendwave 邀请详情", "Sendwave referral details"),
         "home": ("回首页", "Home"),
     },
+    "modified": "2026-12-05",
 }
 
 # ---------------------------------------------------------------- 常青指南页：alwaysdata 终身免费托管（2026-12-05）
@@ -5858,34 +5904,28 @@ GUIDE_ALWAYSDATA_FREE: dict = {
         "alwaysdata Free Plan for Life: 1 GB Disk, 256 MB RAM",
     ),
     "desc": (
-        "alwaysdata 的 Free 档写明面向个人、无广告、终身可用：0 €/月，1GB SSD、256MB 内存、¼ CPU、3 天备份，"
-        "机房在法国巴黎。这页按官方帮助页写清不能营利、站点只能用 alwaysdata.net 地址、不能跑常驻服务、"
-        "要定期登录，再给注册步骤。",
-        "alwaysdata's Free plan is ad-free and for life, for personal use: 1 GB SSD, 256 MB RAM, "
-        "3-day backups in Paris. Its rules, and how to sign up.",
+        "alwaysdata 的 Free 档写明面向个人、无广告、终身可用：0 €/月，1GB SSD、256MB 内存、¼ CPU、3 天备份，机房在"
+        "法国巴黎。这页按官方帮助页写清不能营利、站点只能用 alwaysdata.net 地址、不能跑常驻服务、要定期登录，再给注"
+        "册步骤。",
+        "alwaysdata's Free plan is ad-free and for life, for personal use: 1 GB SSD, 256 MB RAM, 3-day backups in P"
+        "aris. Its rules, and how to sign up.",
     ),
     "kicker": ("主机实操 · 终身免费", "HOSTING HOW-TO · FREE FOR LIFE"),
     "crumb": ("alwaysdata 终身免费托管", "alwaysdata free plan"),
     "lead": (
-        "alwaysdata 是一家法国的托管云服务商，价目页上的 Free 档标着 0 €/月，写明面向个人需求、无广告、"
-        "终身可用。它是共享托管，不是 VPS：给的是一个受管的 Linux 账号，能放站点、数据库和域名邮箱，"
-        "也能 SSH 登录，但没有 root。这一页先说清免费档给什么、「终身」要守哪些规则，再给注册步骤。",
-        "alwaysdata is a French managed-hosting provider whose pricing page lists a Free plan at 0 € a month, "
-        "described as ad-free, for personal needs and available for life. It is shared hosting, not a VPS: you "
-        "get a managed Linux account for sites, databases and domain email, with SSH but no root. This page "
-        "covers what the plan includes, the rules that keep it free, and how to sign up.",
+        "alwaysdata 是一家法国的托管云服务商，价目页上的 Free 档标着 0 €/月，写明面向个人需求、无广告、终身可用。它"
+        "是共享托管，不是 VPS：给的是一个受管的 Linux 账号，能放站点、数据库和域名邮箱，也能 SSH 登录，但没有 root"
+        "。",
+        "alwaysdata is a French managed-hosting provider whose pricing page lists a Free plan at 0 € a month, descr"
+        "ibed as ad-free, for personal needs and available for life. It is shared hosting, not a VPS: you get a man"
+        "aged Linux account for sites, databases and domain email, with SSH but no root.",
     ),
     "read_note": (
-        "规格、规则与限制均取自 alwaysdata 价目页、帮助中心与法律声明页（2026-12-05 读取）；官方没写清的"
-        "地方标为「待核实」。套餐与规则随时会变，以官方页面为准。",
-        "Specs, rules and limits come from alwaysdata's pricing page, help center and legal notice (read 5 Dec "
-        "2026); anything the official pages don't settle is marked as unverified. Plans and rules can change, so "
-        "the official pages have the final word.",
+        "alwaysdata 价目页、帮助中心与法律声明，2026-12-05 读取；未写明的标待核实。",
+        "alwaysdata's pricing page, help center and legal notice, read 5 Dec 2026; anything not stated is marked un"
+        "verified.",
     ),
-    "meta_note": (
-        "alwaysdata 官方页面，2026-12-05 读取",
-        "alwaysdata official pages, read 5 Dec 2026",
-    ),
+    "meta_note": ("alwaysdata 官方页面", "alwaysdata official pages"),
     "jump_aria": ("本页目录", "On this page"),
     "about": ("alwaysdata 免费托管套餐", "alwaysdata Free hosting plan"),
     "card": {
@@ -5901,10 +5941,9 @@ GUIDE_ALWAYSDATA_FREE: dict = {
         {
             "key": "answer",
             "short": ("先说结论", "Answer"),
-            "h2": ("先说结论：小而稳的个人空间，规则比配额更要紧", "The short answer: small, steady, rule-bound"),
-            "lead": (
-                "三行看完再决定要不要往下走。",
-                "Three lines, then decide whether to read on.",
+            "h2": (
+                "先说结论：小而稳的个人空间，规则比配额更要紧",
+                "The short answer: small, steady, rule-bound",
             ),
             "blocks": [
                 {
@@ -5913,27 +5952,28 @@ GUIDE_ALWAYSDATA_FREE: dict = {
                         {
                             "k": ("给什么", "What you get"),
                             "v": (
-                                "0 €/月：1GB SSD、256MB 内存、¼ CPU，每日备份留 3 天；站点挂在 alwaysdata.net 地址上，"
-                                "邮件可用自有域名。",
-                                "0 € a month: 1 GB SSD, 256 MB RAM, a quarter CPU and daily backups kept 3 days; sites "
-                                "live on an alwaysdata.net address, email can use your own domain.",
+                                "0 €/月：1GB SSD、256MB 内存、¼ CPU，每日备份留 3 天；站点挂在 alwaysdata.net 地址"
+                                "上，邮件可用自有域名。",
+                                "0 € a month: 1 GB SSD, 256 MB RAM, a quarter CPU and daily backups kept 3 days; si"
+                                "tes live on an alwaysdata.net address, email can use your own domain.",
                             ),
                         },
                         {
                             "k": ("适合谁", "Who it suits"),
                             "v": (
-                                "想要一个长期不花钱的地方放个人小站、学习项目或轻量脚本，能接受欧洲机房和较小配额的人。",
-                                "Anyone who wants a long-term, no-cost home for a personal site, a learning project or "
-                                "light scripts, and is fine with a European datacenter and small quotas.",
+                                "想要一个长期不花钱的地方放个人小站、学习项目或轻量脚本，能接受欧洲机房和较小配额的"
+                                "人。",
+                                "Anyone who wants a long-term, no-cost home for a personal site, a learning project"
+                                " or light scripts, and is fine with a European datacenter and small quotas.",
                             ),
                         },
                         {
                             "k": ("最大的坑", "The big catch"),
                             "v": (
-                                "不能营利、不能跑 24/7 常驻服务、一人只能有一个免费账户；长期不登录后台会被暂停，"
-                                "暂停 30 天后自动删除。",
-                                "No profit, no 24/7 background services, one free account per person; stop logging in "
-                                "and the profile is suspended, then deleted 30 days later.",
+                                "不能营利、不能跑 24/7 常驻服务、一人只能有一个免费账户；长期不登录后台会被暂停，暂"
+                                "停 30 天后自动删除。",
+                                "No profit, no 24/7 background services, one free account per person; stop logging "
+                                "in and the profile is suspended, then deleted 30 days later.",
                             ),
                         },
                     ],
@@ -5944,10 +5984,6 @@ GUIDE_ALWAYSDATA_FREE: dict = {
             "key": "included",
             "short": ("有什么", "What's included"),
             "h2": ("免费档里有什么", "What the Free plan includes"),
-            "lead": (
-                "以下都取自价目页和帮助中心。",
-                "All from the pricing page and help center.",
-            ),
             "blocks": [
                 {
                     "t": "list",
@@ -5962,54 +5998,54 @@ GUIDE_ALWAYSDATA_FREE: dict = {
                         {
                             "b": ("256MB 内存、¼ CPU", "256 MB RAM, a quarter CPU"),
                             "text": (
-                                "价目页写明 CPU 同样终身免费。账号之间用 cgroups 隔离，平台会把空闲账号的资源临时匀给"
-                                "正在高峰的账号。",
-                                "The pricing page says the CPU share is also for life. Accounts are isolated with "
-                                "cgroups, and the platform lends idle accounts' resources to busy ones for a while.",
+                                "价目页写明 CPU 同样终身免费。账号之间用 cgroups 隔离，平台会把空闲账号的资源临时匀"
+                                "给正在高峰的账号。",
+                                "The pricing page says the CPU share is also for life. Accounts are isolated with c"
+                                "groups, and the platform lends idle accounts' resources to busy ones for a while.",
                             ),
                         },
                         {
                             "b": ("站点与邮件", "Sites and email"),
                             "text": (
-                                "免费档的站点只能建在账号自带的 alwaysdata.net 地址上，要绑自己的域名做站点得换付费档；"
-                                "邮件可以用自有域名。",
-                                "On the Free plan, sites can only use the account's alwaysdata.net address; a custom "
-                                "domain for a site needs a paid plan. Email can use your own domain.",
+                                "免费档的站点只能建在账号自带的 alwaysdata.net 地址上，要绑自己的域名做站点得换付费"
+                                "档；邮件可以用自有域名。",
+                                "On the Free plan, sites can only use the account's alwaysdata.net address; a custo"
+                                "m domain for a site needs a paid plan. Email can use your own domain.",
                             ),
                         },
                         {
                             "b": ("语言", "Languages"),
                             "text": (
-                                "官方列出 PHP、Python、Node.js、Ruby、Go、Java、.NET、Deno、Elixir、Lua、Rust，"
-                                "其他解释器可走 user program 自己跑。",
-                                "The docs list PHP, Python, Node.js, Ruby, Go, Java, .NET, Deno, Elixir, Lua and Rust; "
-                                "other interpreters can run as a user program.",
+                                "官方列出 PHP、Python、Node.js、Ruby、Go、Java、.NET、Deno、Elixir、Lua、Rust，其他"
+                                "解释器可走 user program 自己跑。",
+                                "The docs list PHP, Python, Node.js, Ruby, Go, Java, .NET, Deno, Elixir, Lua and Ru"
+                                "st; other interpreters can run as a user program.",
                             ),
                         },
                         {
                             "b": ("SSH，但没有 root", "SSH, but no root"),
                             "text": (
                                 "所有套餐都给 SSH/SFTP，也有网页版 SSH；全部是托管环境，不提供 root。",
-                                "Every plan includes SSH/SFTP plus a browser-based SSH; all plans are managed, so there's "
-                                "no root.",
+                                "Every plan includes SSH/SFTP plus a browser-based SSH; all plans are managed, so t"
+                                "here's no root.",
                             ),
                         },
                         {
                             "b": ("备份", "Backups"),
                             "text": (
-                                "文件、数据库和邮件每天夜间（巴黎时间）备份，免费档滚动保留 3 天，存放在另一家服务商"
-                                "运营、相隔数公里的独立机房。",
-                                "Files, databases and email are backed up nightly (Paris time); the Free plan keeps a "
-                                "rolling 3 days, stored in a separate datacenter a few kilometres away, run by another "
-                                "provider.",
+                                "文件、数据库和邮件每天夜间（巴黎时间）备份，免费档滚动保留 3 天，存放在另一家服务"
+                                "商运营、相隔数公里的独立机房。",
+                                "Files, databases and email are backed up nightly (Paris time); the Free plan keeps"
+                                " a rolling 3 days, stored in a separate datacenter a few kilometres away, run by a"
+                                "nother provider.",
                             ),
                         },
                         {
                             "b": ("机房", "Datacenter"),
                             "text": (
                                 "服务器在法国巴黎地区，主机房由 Equinix 运营，自有网络 AS60362，原生支持 IPv6。",
-                                "Servers are in the Paris region of France, mainly in Equinix datacenters, on its own "
-                                "network AS60362 with native IPv6.",
+                                "Servers are in the Paris region of France, mainly in Equinix datacenters, on its o"
+                                "wn network AS60362 with native IPv6.",
                             ),
                         },
                     ],
@@ -6022,8 +6058,8 @@ GUIDE_ALWAYSDATA_FREE: dict = {
             "h2": ("「终身免费」的前提", "What keeps it free for life"),
             "lead": (
                 "这些规则来自帮助中心的账户暂停页与法律声明，违反可能被暂停或删除。",
-                "From the help center's suspension page and the legal notice; breaking them can get the account "
-                "suspended or deleted.",
+                "From the help center's suspension page and the legal notice; breaking them can get the account sus"
+                "pended or deleted.",
             ),
             "blocks": [
                 {
@@ -6043,8 +6079,8 @@ GUIDE_ALWAYSDATA_FREE: dict = {
                             "text": (
                                 "不允许开多个免费账户，在不同的 alwaysdata 资料下各开一个也不行；一个账户里站点数量"
                                 "不按个数限制。",
-                                "Several free accounts aren't allowed, including across different alwaysdata profiles; "
-                                "one account can hold as many sites as you like.",
+                                "Several free accounts aren't allowed, including across different alwaysdata profil"
+                                "es; one account can hold as many sites as you like.",
                             ),
                         },
                         {
@@ -6052,29 +6088,29 @@ GUIDE_ALWAYSDATA_FREE: dict = {
                             "text": (
                                 "不能托管无人交互、24/7 运行的通用程序，也不能跑高耗资源的应用或从服务器大量抓取。"
                                 "站点进程收到请求才启动，默认闲置 30 分钟后停止。",
-                                "No generic programs running 24/7 without user interaction, no resource-heavy apps and "
-                                "no heavy scraping. A site's process starts on the first request and, by default, stops "
-                                "after 30 idle minutes.",
+                                "No generic programs running 24/7 without user interaction, no resource-heavy apps "
+                                "and no heavy scraping. A site's process starts on the first request and, by defaul"
+                                "t, stops after 30 idle minutes.",
                             ),
                         },
                         {
                             "b": ("定期登录后台", "Log in regularly"),
                             "text": (
-                                "注册不满 1 年的每 120 天至少登录一次，1–4 年的每 6 个月一次，4 年以上每年一次；"
-                                "超期会被自动暂停，重新登录即恢复。",
-                                "Profiles under a year old must log in every 120 days, 1 to 4 years every 6 months, and "
-                                "4 years or more once a year; miss it and the profile is suspended until you log in "
-                                "again.",
+                                "注册不满 1 年的每 120 天至少登录一次，1–4 年的每 6 个月一次，4 年以上每年一次；超"
+                                "期会被自动暂停，重新登录即恢复。",
+                                "Profiles under a year old must log in every 120 days, 1 to 4 years every 6 months,"
+                                " and 4 years or more once a year; miss it and the profile is suspended until you l"
+                                "og in again.",
                             ),
                         },
                         {
                             "b": ("暂停 30 天后删除", "Deleted 30 days after suspension"),
                             "text": (
-                                "资料被暂停后 30 天会自动删除；法律声明还写明，账号合法性有疑问时可不经通知暂停或"
-                                "删除免费账户。",
+                                "资料被暂停后 30 天会自动删除；法律声明还写明，账号合法性有疑问时可不经通知暂停或删"
+                                "除免费账户。",
                                 "A suspended profile is deleted automatically after 30 days; the legal notice also "
-                                "says a free account can be suspended or deleted without notice if its legitimacy is "
-                                "disputed.",
+                                "says a free account can be suspended or deleted without notice if its legitimacy i"
+                                "s disputed.",
                             ),
                         },
                     ],
@@ -6085,10 +6121,6 @@ GUIDE_ALWAYSDATA_FREE: dict = {
             "key": "fit",
             "short": ("适不适合", "Good fit?"),
             "h2": ("适合做什么，不适合做什么", "What it's good for, and what it isn't"),
-            "lead": (
-                "按配额和上面的规则来判断。",
-                "Judged by the quotas and the rules above.",
-            ),
             "blocks": [
                 {
                     "t": "list",
@@ -6097,26 +6129,26 @@ GUIDE_ALWAYSDATA_FREE: dict = {
                             "b": ("适合", "Good for"),
                             "text": (
                                 "个人静态页、博客或作品集，PHP / Python / Node.js 学习项目，带小数据库的练手应用，"
-                                "按分钟级定时任务跑的轻量脚本（定时任务最短间隔 1 分钟），以及用自有域名收发的个人邮箱。",
-                                "A personal static site, blog or portfolio; PHP, Python or Node.js learning projects; "
-                                "practice apps with a small database; light scripts on scheduled tasks (minimum "
+                                "按分钟级定时任务跑的轻量脚本（定时任务最短间隔 1 分钟），以及用自有域名收发的个人"
+                                "邮箱。",
+                                "A personal static site, blog or portfolio; PHP, Python or Node.js learning project"
+                                "s; practice apps with a small database; light scripts on scheduled tasks (minimum "
                                 "interval 1 minute); and personal email on your own domain.",
                             ),
                         },
                         {
                             "b": ("不适合", "Not for"),
                             "text": (
-                                "要 7×24 常驻的机器人或后台进程，商用或带广告的站，必须绑自有域名的站点，流量或"
-                                "资源吃得多的应用，以及需要 root 权限的场景。",
-                                "Bots or background processes that must stay up 24/7, commercial or ad-supported sites, "
-                                "sites that must use your own domain, resource-heavy apps, and anything that needs root.",
+                                "流量或资源吃得多的应用，以及需要 root 权限的场景。",
+                                "Resource-heavy apps, and anything that needs root.",
                             ),
                         },
                         {
                             "b": ("中国大陆访问", "Access from mainland China"),
                             "text": (
                                 "机房在法国，访问延迟和可达性因网络而异，待核实。",
-                                "The servers are in France; latency and reachability vary by network and are unverified.",
+                                "The servers are in France; latency and reachability vary by network and are unveri"
+                                "fied.",
                             ),
                         },
                     ],
@@ -6127,67 +6159,65 @@ GUIDE_ALWAYSDATA_FREE: dict = {
             "key": "steps",
             "short": ("步骤", "Steps"),
             "h2": ("精简步骤：从注册到站点上线", "The steps: from sign-up to a live site"),
-            "lead": (
-                "按页面提示走即可，下面只标出要留神的节点。",
-                "Follow the on-screen flow; these are the points to watch.",
-            ),
             "blocks": [
                 {
                     "t": "steps",
                     "items": [
                         {
                             "text": (
-                                "打开 alwaysdata 价目页，在 Free 档点 Subscribe，填邮箱和密码，或用 Google / Apple 账号继续。",
-                                "Open alwaysdata's pricing page, click Subscribe under Free, and enter an email and "
-                                "password or continue with Google or Apple.",
+                                "打开 alwaysdata 价目页，在 Free 档点 Subscribe，填邮箱和密码，或用 Google / Apple "
+                                "账号继续。",
+                                "Open alwaysdata's pricing page, click Subscribe under Free, and enter an email and"
+                                " password or continue with Google or Apple.",
                             ),
                         },
                         {
                             "text": (
-                                "注册页有一栏信用卡验证，页面写明不会扣费，提示为了限制滥用需要先验证一张卡才能继续；"
-                                "支付服务商为 PayZen。",
-                                "The sign-up page includes a credit-card check; it says you won't be charged and that a "
-                                "card must be validated to continue, to limit abuse. Payments run through PayZen.",
+                                "注册页有一栏信用卡验证，页面写明不会扣费，提示为了限制滥用需要先验证一张卡才能继续"
+                                "；支付服务商为 PayZen。",
+                                "The sign-up page includes a credit-card check; it says you won't be charged and th"
+                                "at a card must be validated to continue, to limit abuse. Payments run through PayZ"
+                                "en.",
                             ),
                         },
                         {
                             "text": (
-                                "进管理后台 admin.alwaysdata.com，在 Web → Sites 添加站点，地址用账号自带的 alwaysdata.net；"
-                                "语言版本在 Environment 或站点设置里选。",
-                                "In the admin panel at admin.alwaysdata.com, add a site under Web → Sites on the "
-                                "account's alwaysdata.net address; pick language versions under Environment or in the "
-                                "site settings.",
+                                "进管理后台 admin.alwaysdata.com，在 Web → Sites 添加站点，地址用账号自带的 alwaysd"
+                                "ata.net；语言版本在 Environment 或站点设置里选。",
+                                "In the admin panel at admin.alwaysdata.com, add a site under Web → Sites on the ac"
+                                "count's alwaysdata.net address; pick language versions under Environment or in the"
+                                " site settings.",
                             ),
                         },
                         {
                             "text": (
-                                "在 Remote access → SSH/SFTP 设好用户后，用 ssh [账号]@ssh-[账号].alwaysdata.net 登录"
-                                "上传代码；也可用 SFTP。",
-                                "Set up a user under Remote access → SSH/SFTP, then connect with ssh "
-                                "[account]@ssh-[account].alwaysdata.net to upload code, or use SFTP.",
+                                "在 Remote access → SSH/SFTP 设好用户后，用 ssh [账号]@ssh-[账号].alwaysdata.net 登"
+                                "录上传代码；也可用 SFTP。",
+                                "Set up a user under Remote access → SSH/SFTP, then connect with ssh [account]@ssh-"
+                                "[account].alwaysdata.net to upload code, or use SFTP.",
                             ),
                         },
                         {
                             "text": (
                                 "需要数据库或域名邮箱就在后台对应菜单添加；记得它们和文件共用 1GB。",
-                                "Add a database or domain email from the matching menu if you need one; they share the "
-                                "1 GB with your files.",
+                                "Add a database or domain email from the matching menu if you need one; they share "
+                                "the 1 GB with your files.",
                             ),
                         },
                         {
                             "text": (
-                                "重要数据自己另存一份：平台备份在 /home/[账号]/admin/backup，只留 3 天，可在"
-                                " Advanced → Restore a backup 里恢复。",
-                                "Keep your own copy of anything important: platform backups sit in "
-                                "/home/[account]/admin/backup for just 3 days and can be restored under Advanced → "
-                                "Restore a backup.",
+                                "重要数据自己另存一份：平台备份在 /home/[账号]/admin/backup，只留 3 天，可在 Advanc"
+                                "ed → Restore a backup 里恢复。",
+                                "Keep your own copy of anything important: platform backups sit in /home/[account]/"
+                                "admin/backup for just 3 days and can be restored under Advanced → Restore a backup"
+                                ".",
                             ),
                         },
                         {
                             "text": (
                                 "在日历里记下下次登录后台的期限（首年每 120 天一次），避免被自动暂停。",
-                                "Put your next login deadline in a calendar (every 120 days in the first year) so the "
-                                "profile isn't suspended.",
+                                "Put your next login deadline in a calendar (every 120 days in the first year) so t"
+                                "he profile isn't suspended.",
                             ),
                         },
                     ],
@@ -6198,20 +6228,16 @@ GUIDE_ALWAYSDATA_FREE: dict = {
             "key": "caution",
             "short": ("待核实", "Unverified"),
             "h2": ("动手前的提醒与待核实", "Before you start, and what's unverified"),
-            "lead": (
-                "官方页面没写清的，先不当真。",
-                "Where the official pages are silent, don't assume.",
-            ),
             "blocks": [
                 {
                     "t": "tip",
                     "icon": "warn",
                     "title": ("免费不等于不受约束", "Free doesn't mean unrestricted"),
                     "text": (
-                        "注册即同意遵守法国关于数字内容的法律；发垃圾邮件、钓鱼、仿冒站点或从服务器发起入侵，"
-                        "会被立即暂停或终止。",
-                        "Signing up means agreeing to French law on digital content; spam, phishing, counterfeit sites "
-                        "or attacks launched from the servers lead to immediate suspension or termination.",
+                        "注册即同意遵守法国关于数字内容的法律；发垃圾邮件、钓鱼、仿冒站点或从服务器发起入侵，会被立"
+                        "即暂停或终止。",
+                        "Signing up means agreeing to French law on digital content; spam, phishing, counterfeit si"
+                        "tes or attacks launched from the servers lead to immediate suspension or termination.",
                     ),
                 },
                 {
@@ -6221,32 +6247,33 @@ GUIDE_ALWAYSDATA_FREE: dict = {
                             "b": ("超出配额会怎样", "Going over quota"),
                             "text": (
                                 "官方只给了私有云的超限处理，免费档 1GB 用满或内存不够时的具体处理方式待核实。",
-                                "The docs describe over-limit behaviour only for Private Cloud; what happens when the "
-                                "Free plan fills its 1 GB or runs out of memory is unverified.",
+                                "The docs describe over-limit behaviour only for Private Cloud; what happens when t"
+                                "he Free plan fills its 1 GB or runs out of memory is unverified.",
                             ),
                         },
                         {
                             "b": ("信用卡验证", "Card check"),
                             "text": (
                                 "是否每个注册者都必须验卡、哪些卡能通过，待核实。",
-                                "Whether every sign-up must pass the card check, and which cards pass, is unverified.",
+                                "Whether every sign-up must pass the card check, and which cards pass, is unverifie"
+                                "d.",
                             ),
                         },
                         {
                             "b": ("Webhook 型机器人", "Webhook-style bots"),
                             "text": (
                                 "收到请求才运行的机器人能否按站点方式长期托管，官方未单独说明，待核实。",
-                                "Whether a bot that only runs on incoming requests can be hosted long-term as a site "
-                                "isn't addressed in the docs; unverified.",
+                                "Whether a bot that only runs on incoming requests can be hosted long-term as a sit"
+                                "e isn't addressed in the docs; unverified.",
                             ),
                         },
                         {
                             "b": ("升级与降级", "Upgrading and downgrading"),
                             "text": (
-                                "Plus 年付 5 €/月起、月付 6 €/月起（不含税），价目页标有 30 天免费；从付费档改回免费档"
-                                "不退款。",
-                                "Plus starts at 5 € a month paid yearly or 6 € monthly, excluding tax, with 30 days "
-                                "free on the pricing page; moving back to the Free plan triggers no refund.",
+                                "Plus 年付 5 €/月起、月付 6 €/月起（不含税），价目页标有 30 天免费；从付费档改回免"
+                                "费档不退款。",
+                                "Plus starts at 5 € a month paid yearly or 6 € monthly, excluding tax, with 30 days"
+                                " free on the pricing page; moving back to the Free plan triggers no refund.",
                             ),
                         },
                     ],
@@ -6257,10 +6284,6 @@ GUIDE_ALWAYSDATA_FREE: dict = {
             "key": "sources",
             "short": ("来源", "Sources"),
             "h2": ("来源与参考", "Sources"),
-            "lead": (
-                "全部为 alwaysdata 官方页面。",
-                "All official alwaysdata pages.",
-            ),
             "blocks": [
                 {
                     "t": "refs",
@@ -6280,8 +6303,8 @@ GUIDE_ALWAYSDATA_FREE: dict = {
                             "title": ("Prices: Public Cloud - Plus plans", "Prices: Public Cloud - Plus plans"),
                             "desc": (
                                 "各档规格与价格；Free 不能营利、站点只能用 alwaysdata.net 地址、不能跑服务。",
-                                "Specs and prices by plan; Free can't be used for profit, sites only on alwaysdata.net, "
-                                "no services.",
+                                "Specs and prices by plan; Free can't be used for profit, sites only on alwaysdata."
+                                "net, no services.",
                             ),
                         },
                         {
@@ -6365,10 +6388,6 @@ GUIDE_ALWAYSDATA_FREE: dict = {
             "key": "related",
             "short": ("站内相关", "Related"),
             "h2": ("站内相关：长期免费套餐", "Related: long-term free tiers"),
-            "lead": (
-                "条目页有一句话摘要和风险提示，专题页能对比其他免费主机。",
-                "The entry has the summary and risks; the category compares other free hosts.",
-            ),
             "blocks": [
                 {
                     "t": "links",
@@ -6381,20 +6400,7 @@ GUIDE_ALWAYSDATA_FREE: dict = {
                                 "alwaysdata 终身免费托管：1GB SSD/256MB 内存（限个人）",
                                 "alwaysdata free hosting for life: 1 GB SSD / 256 MB RAM (personal use)",
                             ),
-                            "desc": (
-                                "规格、限制与风险提示。",
-                                "Specs, limits and risks.",
-                            ),
-                        },
-                        {
-                            "kind": "cat",
-                            "slug": "cloud",
-                            "kicker": ("专题页", "Category"),
-                            "title": ("云服务器 · 域名 · DNS", "Cloud servers, domains and DNS"),
-                            "desc": (
-                                "免费域名、DNS、永久免费套餐与 VPS 折扣，按综合打分排序。",
-                                "Free domains, DNS, always-free tiers and VPS deals, ranked by our score.",
-                            ),
+                            "desc": ("规格、限制与风险提示。", "Specs, limits and risks."),
                         },
                     ],
                 },
@@ -6406,6 +6412,7 @@ GUIDE_ALWAYSDATA_FREE: dict = {
         "deal": ("alwaysdata 免费档详情", "alwaysdata Free plan details"),
         "home": ("回首页", "Home"),
     },
+    "modified": "2026-12-05",
 }
 
 
@@ -6417,6 +6424,8 @@ GUIDE_ALWAYSDATA_FREE: dict = {
 # Azure 账号购买页与 FAQ、Azure for Students 页（含 Azure for Startups 卡片）、Microsoft for Startups 首页与 FAQ、
 # AWS Free Tier FAQ、AWS Activate Credits 页与 AWS Startups FAQ。官方没写的一律标「待核实」，不写任何绕过风控的做法。
 # oracle.com/startup/ 在 2026-12-05 301 跳到 /cloud/（OCI 首页），原 Oracle for Startups 独立页已不存在。
+# （原在字典内）应用托管小组（2026-12-05 Jun 批准）：PaaS / 共享托管不是四大云，不进上表，单列一组；
+# （原在字典内）每行只取对应条目自身字段，不加新说法。三条 id 经 _guide_deal_ids 收进详情页回链。
 GUIDE_CLOUD_FREE_COMPARE: dict = {
     "slug": "cloud-free-tier-comparison",
     "topic": ("云服务器", "Cloud servers"),
@@ -6434,29 +6443,26 @@ GUIDE_CLOUD_FREE_COMPARE: dict = {
         "AWS vs Azure vs Google Cloud vs Oracle: Free Tiers Compared",
     ),
     "desc": (
-        "AWS、Oracle Cloud、Azure、Google Cloud 四家的免费额度分三类：永久免费、新客试用额度与初创额度。这页按各家官方页面"
-        "列出能白用多少、限哪些区域、开户要不要绑卡，以及 AWS Activate、Google、Microsoft、Oracle 初创计划的现状与门槛。",
-        "Always-free allowances, new-customer trial credits and startup programs at AWS, Oracle, Azure and Google Cloud, "
-        "with limits, card checks and who qualifies.",
+        "AWS、Oracle Cloud、Azure、Google Cloud 四家的免费额度分三类：永久免费、新客试用额度与初创额度。这页按各家"
+        "官方页面列出能白用多少、限哪些区域、开户要不要绑卡，以及 AWS Activate、Google、Microsoft、Oracle 初创计划"
+        "的现状与门槛。",
+        "Always-free allowances, new-customer trial credits and startup programs at AWS, Oracle, Azure and Google C"
+        "loud, with limits, card checks and who qualifies.",
     ),
     "kicker": ("云厂商对比 · 免费额度", "CLOUD COMPARISON · FREE TIERS"),
     "crumb": ("四大云免费额度对比", "Cloud free tiers compared"),
     "lead": (
         "四家大云的「免费」其实是三种东西：不过期的永久免费额度、新账号才有的试用额度、要以公司身份申请的初创额度。"
-        "三者门槛和期限差别很大，混在一起看容易误会。这一页按这三类分开对照，每条都链到站内详情页和官方来源。",
-        "\"Free\" at the big four clouds means three different things: always-free allowances that don't expire, trial "
-        "credits for new accounts, and startup credits you apply for as a company. Their rules and time limits differ a "
-        "lot, so this page compares them in three separate blocks, each linked to our detail pages and the official source.",
+        "三者门槛和期限差别很大，混在一起看容易误会。",
+        "\"Free\" at the big four clouds means three different things: always-free allowances that don't expire, tr"
+        "ial credits for new accounts, and startup credits you apply for as a company. Their rules and time limits "
+        "differ a lot.",
     ),
     "read_note": (
-        "额度与规则只取四家官方页面（2026-12-05 实读）；官方没写清的标「待核实」。额度与条款随时会调整，开通前以各家页面与控制台为准。",
-        "Allowances and rules come only from the four providers' official pages (read 5 Dec 2026); anything they don't "
-        "state is marked unverified. Offers change, so check the provider's page and console before you sign up.",
+        "四家官方页面，2026-12-05 读取；未写明的标待核实。",
+        "The four providers' official pages, read 5 Dec 2026; anything not stated is marked unverified.",
     ),
-    "meta_note": (
-        "四家官方页面 2026-12-05 实读",
-        "Four providers' official pages, read 5 Dec 2026",
-    ),
+    "meta_note": ("四家官方页面", "Four providers' official pages"),
     "jump_aria": ("本页目录", "On this page"),
     "about": ("云服务免费额度", "Cloud free tiers"),
     "card": {
@@ -6476,10 +6482,6 @@ GUIDE_CLOUD_FREE_COMPARE: dict = {
             "key": "answer",
             "short": ("先说结论", "Answer"),
             "h2": ("先说结论：先分清是哪一种免费", "The short answer: know which kind of free"),
-            "lead": (
-                "三行看完再往下翻表。",
-                "Three lines, then the tables.",
-            ),
             "blocks": [
                 {
                     "t": "answer",
@@ -6487,31 +6489,34 @@ GUIDE_CLOUD_FREE_COMPARE: dict = {
                         {
                             "k": ("永久免费", "Always free"),
                             "v": (
-                                "按官方列出的数字，Oracle Always Free 的存储与出站流量最多；Google Cloud 是 1 台 e2-micro，"
-                                "只能开在 3 个美国区域；Azure 与 AWS 的永久免费以按月限额的托管服务为主，且都要转成付费账户才能长期保留。",
-                                "On the published numbers, Oracle Always Free gives the most storage and egress; Google Cloud "
-                                "gives one e2-micro in three US regions; Azure and AWS mostly offer monthly allowances on "
-                                "managed services, and both need a paid account to keep them long term.",
+                                "按官方列出的数字，Oracle Always Free 的存储与出站流量最多；Google Cloud 是 1 台 e2"
+                                "-micro，只能开在 3 个美国区域；Azure 与 AWS 的永久免费以按月限额的托管服务为主，且"
+                                "都要转成付费账户才能长期保留。",
+                                "On the published numbers, Oracle Always Free gives the most storage and egress; Go"
+                                "ogle Cloud gives one e2-micro in three US regions; Azure and AWS mostly offer mont"
+                                "hly allowances on managed services, and both need a paid account to keep them long"
+                                " term.",
                             ),
                         },
                         {
                             "k": ("新客试用", "Trial credits"),
                             "v": (
-                                "Google Cloud $300/90 天、Oracle $300/30 天、Azure $200/30 天、AWS 最高 $200/6 个月；"
-                                "在校大学生另有 Azure for Students $100（免信用卡）。",
-                                "Google Cloud $300 for 90 days, Oracle $300 for 30 days, Azure $200 for 30 days, AWS up "
-                                "to $200 over 6 months; full-time university students also get Azure for Students $100 "
-                                "with no card.",
+                                "Google Cloud $300/90 天、Oracle $300/30 天、Azure $200/30 天、AWS 最高 $200/6 个月"
+                                "；在校大学生另有 Azure for Students $100（免信用卡）。",
+                                "Google Cloud $300 for 90 days, Oracle $300 for 30 days, Azure $200 for 30 days, AW"
+                                "S up to $200 over 6 months; full-time university students also get Azure for Stude"
+                                "nts $100 with no card.",
                             ),
                         },
                         {
                             "k": ("初创额度", "Startup credits"),
                             "v": (
-                                "AWS Activate、Google for Startups Cloud Program、Microsoft for Startups 都在官网开放申请；"
-                                "原 Oracle for Startups 页面已跳转，Oracle 新的 Startup Growth Engine 只在 Oracle 指定的国家受理。",
-                                "AWS Activate, the Google for Startups Cloud Program and Microsoft for Startups all take "
-                                "applications on their sites; the old Oracle for Startups page now redirects, and Oracle's "
-                                "new Startup Growth Engine only covers countries Oracle designates.",
+                                "AWS Activate、Google for Startups Cloud Program、Microsoft for Startups 都在官网开"
+                                "放申请；原 Oracle for Startups 页面已跳转，Oracle 新的 Startup Growth Engine 只在 "
+                                "Oracle 指定的国家受理。",
+                                "AWS Activate, the Google for Startups Cloud Program and Microsoft for Startups all"
+                                " take applications on their sites; the old Oracle for Startups page now redirects,"
+                                " and Oracle's new Startup Growth Engine only covers countries Oracle designates.",
                             ),
                         },
                     ],
@@ -6546,22 +6551,30 @@ GUIDE_CLOUD_FREE_COMPARE: dict = {
                             "id": "oracle-always-free",
                             "name": ("Oracle Cloud Always Free", "Oracle Cloud Always Free"),
                             "value": (
-                                "AMD 与 Arm 计算实例、200GB 块存储、10GB 对象存储、2 个 20GB 自治数据库、每月 10TB 出站",
-                                "AMD and Arm compute, 200GB block storage, 10GB object storage, two 20GB Autonomous "
-                                "Databases, 10TB egress a month",
+                                "AMD 与 Arm 计算实例、200GB 块存储、10GB 对象存储、2 个 20GB 自治数据库、每月 10TB "
+                                "出站",
+                                "AMD and Arm compute, 200GB block storage, 10GB object storage, two 20GB Autonomous"
+                                " Databases, 10TB egress a month",
                             ),
                             "gate": (
                                 "受容量限制，可能开不出实例；闲置 30 天以上的账号可能被停用",
                                 "Subject to capacity limits; accounts idle for 30+ days may be suspended",
                             ),
                             "region": (
-                                "信用卡或可当信用卡用的借记卡验证，不收 PIN 借记卡、虚拟卡与预付卡；每人限一个免费账号",
-                                "Credit card or credit-like debit card check; no PIN debit, virtual or prepaid cards; "
-                                "one free account per person",
+                                "信用卡或可当信用卡用的借记卡验证，不收 PIN 借记卡、虚拟卡与预付卡；每人限一个免费"
+                                "账号",
+                                "Credit card or credit-like debit card check; no PIN debit, virtual or prepaid card"
+                                "s; one free account per person",
                             ),
                             "src": [
-                                {"href": "https://www.oracle.com/cloud/free/", "label": ("Free Tier 页", "Free Tier page")},
-                                {"href": "https://www.oracle.com/cloud/", "label": ("OCI 首页", "OCI home")},
+                                {
+                                    "href": "https://www.oracle.com/cloud/free/",
+                                    "label": ("Free Tier 页", "Free Tier page"),
+                                },
+                                {
+                                    "href": "https://www.oracle.com/cloud/",
+                                    "label": ("OCI 首页", "OCI home"),
+                                },
                             ],
                         },
                         {
@@ -6569,12 +6582,13 @@ GUIDE_CLOUD_FREE_COMPARE: dict = {
                             "name": ("Google Cloud Free Tier", "Google Cloud Free Tier"),
                             "value": (
                                 "1 台 e2-micro、30GB 标准永久磁盘、每月 1GB 北美出站，另有 20+ 项每月免费额度",
-                                "One e2-micro, 30GB standard persistent disk, 1GB North America egress a month, plus "
-                                "monthly free amounts on 20+ products",
+                                "One e2-micro, 30GB standard persistent disk, 1GB North America egress a month, plu"
+                                "s monthly free amounts on 20+ products",
                             ),
                             "gate": (
                                 "e2-micro 只能开在 us-west1、us-central1、us-east1；出站不含中国、澳大利亚目的地",
-                                "e2-micro only in us-west1, us-central1 and us-east1; egress excludes China and Australia",
+                                "e2-micro only in us-west1, us-central1 and us-east1; egress excludes China and Aus"
+                                "tralia",
                             ),
                             "region": (
                                 "需有效账单账户，开户绑信用卡或其他付款方式，有 $0–1 临时授权",
@@ -6582,22 +6596,25 @@ GUIDE_CLOUD_FREE_COMPARE: dict = {
                                 "temporary hold",
                             ),
                             "src": [
-                                {"href": "https://docs.cloud.google.com/free/docs/free-cloud-features", "label": ("免费计划文档", "Free Program docs")},
+                                {
+                                    "href": "https://docs.cloud.google.com/free/docs/free-cloud-features",
+                                    "label": ("免费计划文档", "Free Program docs"),
+                                },
                             ],
                         },
                         {
                             "id": "azure-free-account-200",
                             "name": ("Azure 永久免费服务", "Azure always-free services"),
                             "value": (
-                                "65+ 项服务按月免费（如 Functions 每月 100 万次请求、Cosmos DB 1,000 RU/s 与 25GB）；"
-                                "新客另有 12 个月免费额度",
-                                "65+ services free monthly (such as 1 million Functions requests, Cosmos DB 1,000 RU/s "
-                                "with 25GB); new customers also get 12 months of free amounts",
+                                "65+ 项服务按月免费（如 Functions 每月 100 万次请求、Cosmos DB 1,000 RU/s 与 25GB）"
+                                "；新客另有 12 个月免费额度",
+                                "65+ services free monthly (such as 1 million Functions requests, Cosmos DB 1,000 R"
+                                "U/s with 25GB); new customers also get 12 months of free amounts",
                             ),
                             "gate": (
                                 "免费账号 30 天内或额度用完须转按量付费，才能继续享受免费服务",
-                                "A free account must move to pay-as-you-go within 30 days or when the credit runs out "
-                                "to keep the free services",
+                                "A free account must move to pay-as-you-go within 30 days or when the credit runs o"
+                                "ut to keep the free services",
                             ),
                             "region": (
                                 "手机号、非预付信用卡或借记卡、Microsoft 或 GitHub 账号，可能有 $1 临时授权",
@@ -6605,7 +6622,10 @@ GUIDE_CLOUD_FREE_COMPARE: dict = {
                                 "temporary hold is possible",
                             ),
                             "src": [
-                                {"href": "https://azure.microsoft.com/en-us/pricing/purchase-options/azure-account", "label": ("Azure 账号页", "Azure account page")},
+                                {
+                                    "href": "https://azure.microsoft.com/en-us/pricing/purchase-options/azure-account",
+                                    "label": ("Azure 账号页", "Azure account page"),
+                                },
                             ],
                         },
                         {
@@ -6617,28 +6637,29 @@ GUIDE_CLOUD_FREE_COMPARE: dict = {
                             ),
                             "gate": (
                                 "Free plan 账号 6 个月或额度用完即关闭，要长期用须升级 Paid plan",
-                                "A Free plan account closes after 6 months or when credits run out; keeping it means "
-                                "upgrading to the Paid plan",
+                                "A Free plan account closes after 6 months or when credits run out; keeping it mean"
+                                "s upgrading to the Paid plan",
                             ),
                             "region": (
                                 "多数新客注册不需付款方式，个别会被要求补充付款方式验证身份",
-                                "Most new customers sign up without a payment method; some are asked for one to "
-                                "verify identity",
+                                "Most new customers sign up without a payment method; some are asked for one to ver"
+                                "ify identity",
                             ),
                             "src": [
-                                {"href": "https://aws.amazon.com/free/free-tier-faqs/", "label": ("Free Tier FAQ", "Free Tier FAQ")},
+                                {
+                                    "href": "https://aws.amazon.com/free/free-tier-faqs/",
+                                    "label": ("Free Tier FAQ", "Free Tier FAQ"),
+                                },
                             ],
                         },
                     ],
                 },
-                # 应用托管小组（2026-12-05 Jun 批准）：PaaS / 共享托管不是四大云，不进上表，单列一组；
-                # 每行只取对应条目自身字段，不加新说法。三条 id 经 _guide_deal_ids 收进详情页回链。
                 {
                     "t": "p",
                     "text": (
                         "应用托管：下面三家部署代码或网站，不是 VPS，不在上表四家之列，单独列出。",
-                        "App hosting: these three run your code or site rather than giving you a VPS, so they sit "
-                        "outside the four-provider table.",
+                        "App hosting: these three run your code or site rather than giving you a VPS, so they sit o"
+                        "utside the four-provider table.",
                     ),
                 },
                 {
@@ -6651,8 +6672,8 @@ GUIDE_CLOUD_FREE_COMPARE: dict = {
                             "title": ("Railway 免费计划", "Railway Free plan"),
                             "desc": (
                                 "每月 $5 用量，每服务最高 1 vCPU / 0.5 GB 内存，免绑卡；5–10 分钟无出站流量即休眠。",
-                                "$5 of usage a month, up to 1 vCPU and 0.5 GB RAM per service, no card; sleeps after "
-                                "5 to 10 minutes without outbound traffic.",
+                                "$5 of usage a month, up to 1 vCPU and 0.5 GB RAM per service, no card; sleeps afte"
+                                "r 5 to 10 minutes without outbound traffic.",
                             ),
                         },
                         {
@@ -6662,8 +6683,8 @@ GUIDE_CLOUD_FREE_COMPARE: dict = {
                             "title": ("Fly.io 免费计划", "Fly.io Free plan"),
                             "desc": (
                                 "最多 3 台 Machine，绑卡后每月 $5 用量；当月超过 $5，整月用量按标准价计费。",
-                                "Up to 3 Machines and $5 of usage a month once you add a card; go over $5 and the whole "
-                                "month is billed at standard prices.",
+                                "Up to 3 Machines and $5 of usage a month once you add a card; go over $5 and the w"
+                                "hole month is billed at standard prices.",
                             ),
                         },
                         {
@@ -6673,15 +6694,18 @@ GUIDE_CLOUD_FREE_COMPARE: dict = {
                             "title": ("alwaysdata 免费档", "alwaysdata Free plan"),
                             "desc": (
                                 "0 €/月、终身：1 GB SSD、256 MB 内存、¼ CPU，限个人用途，共享托管。",
-                                "€0 a month for life: 1 GB SSD, 256 MB RAM and a quarter CPU, personal use only, "
-                                "shared hosting.",
+                                "€0 a month for life: 1 GB SSD, 256 MB RAM and a quarter CPU, personal use only, sh"
+                                "ared hosting.",
                             ),
                         },
                         {
                             "kind": "guide",
                             "slug": "alwaysdata-free-plan",
                             "kicker": ("主机实操指南", "HOSTING HOW-TO"),
-                            "title": ("alwaysdata 终身免费托管：1GB/256MB", "alwaysdata free for life: 1 GB / 256 MB"),
+                            "title": (
+                                "alwaysdata 终身免费托管：1GB/256MB",
+                                "alwaysdata free for life: 1 GB / 256 MB",
+                            ),
                             "desc": (
                                 "能做什么、个人用途规则、注册与备份 →",
                                 "What it runs, the personal-use rules, sign-up and backups →",
@@ -6695,10 +6719,7 @@ GUIDE_CLOUD_FREE_COMPARE: dict = {
             "key": "trials",
             "short": ("新客试用", "Trials"),
             "h2": ("新客试用：额度大小与期限", "Trial credits: how much and for how long"),
-            "lead": (
-                "试用额度到期作废，不用完也不退。",
-                "Trial credits expire whether or not you use them.",
-            ),
+            "lead": ("试用额度到期作废，不用完也不退。", "Trial credits expire whether or not you use them."),
             "blocks": [
                 {
                     "t": "table",
@@ -6723,16 +6744,17 @@ GUIDE_CLOUD_FREE_COMPARE: dict = {
                                 "Up to $200 ($100 at sign-up, up to $100 more for trying core services), 6 months",
                             ),
                             "gate": (
-                                "6 个月或额度用完账号自动关闭；不升级 Paid plan 不会扣费；Free plan 不能领 Activate 等其他推广额度",
-                                "The account closes after 6 months or when credits run out; no charge unless you upgrade; "
-                                "Free plan accounts can't receive other promotional credits such as Activate",
+                                "6 个月或额度用完账号自动关闭；不升级 Paid plan 不会扣费；Free plan 不能领 Activate"
+                                " 等其他推广额度",
+                                "The account closes after 6 months or when credits run out; no charge unless you up"
+                                "grade; Free plan accounts can't receive other promotional credits such as Activate",
                             ),
-                            "region": (
-                                "多数新客不需付款方式",
-                                "Most new customers need no payment method",
-                            ),
+                            "region": ("多数新客不需付款方式", "Most new customers need no payment method"),
                             "src": [
-                                {"href": "https://aws.amazon.com/free/free-tier-faqs/", "label": ("Free Tier FAQ", "Free Tier FAQ")},
+                                {
+                                    "href": "https://aws.amazon.com/free/free-tier-faqs/",
+                                    "label": ("Free Tier FAQ", "Free Tier FAQ"),
+                                },
                             ],
                         },
                         {
@@ -6740,16 +6762,20 @@ GUIDE_CLOUD_FREE_COMPARE: dict = {
                             "name": ("Google Cloud 免费试用", "Google Cloud Free Trial"),
                             "value": ("$300，90 天", "$300 for 90 days"),
                             "gate": (
-                                "从未付费使用过 Google Cloud、Maps、Firebase；2026-11-16 起开户的 $300 不能用于 Gemini 平台（原 Vertex AI）",
-                                "Never a paying Google Cloud, Maps or Firebase user; $300 from sign-ups on or after "
-                                "16 Nov 2026 can't pay for the Gemini platform (formerly Vertex AI)",
+                                "从未付费使用过 Google Cloud、Maps、Firebase；2026-11-16 起开户的 $300 不能用于 Gem"
+                                "ini 平台（原 Vertex AI）",
+                                "Never a paying Google Cloud, Maps or Firebase user; $300 from sign-ups on or after"
+                                " 16 Nov 2026 can't pay for the Gemini platform (formerly Vertex AI)",
                             ),
                             "region": (
                                 "绑信用卡或其他付款方式，部分国家需验证银行账户",
                                 "Credit card or other payment method; some countries also verify a bank account",
                             ),
                             "src": [
-                                {"href": "https://docs.cloud.google.com/free/docs/free-cloud-features", "label": ("免费计划文档", "Free Program docs")},
+                                {
+                                    "href": "https://docs.cloud.google.com/free/docs/free-cloud-features",
+                                    "label": ("免费计划文档", "Free Program docs"),
+                                },
                             ],
                         },
                         {
@@ -6758,15 +6784,18 @@ GUIDE_CLOUD_FREE_COMPARE: dict = {
                             "value": ("US$300，30 天", "US$300 for 30 days"),
                             "gate": (
                                 "$300 只在部分国家发放；30 天后不升级，账号保留 Always Free",
-                                "The $300 is offered in select countries; after 30 days the account keeps Always Free if "
-                                "you do nothing",
+                                "The $300 is offered in select countries; after 30 days the account keeps Always Fr"
+                                "ee if you do nothing",
                             ),
                             "region": (
                                 "同上：信用卡或可当信用卡用的借记卡，每人一个免费账号",
                                 "As above: credit card or credit-like debit card, one free account per person",
                             ),
                             "src": [
-                                {"href": "https://www.oracle.com/cloud/free/", "label": ("Free Tier 页", "Free Tier page")},
+                                {
+                                    "href": "https://www.oracle.com/cloud/free/",
+                                    "label": ("Free Tier 页", "Free Tier page"),
+                                },
                             ],
                         },
                         {
@@ -6775,15 +6804,18 @@ GUIDE_CLOUD_FREE_COMPARE: dict = {
                             "value": ("$200，30 天", "$200 for 30 days"),
                             "gate": (
                                 "不能用于 Marketplace；30 天内或额度用完须转按量付费，否则账号停用；每位新客限一个",
-                                "Not for Marketplace; move to pay-as-you-go within 30 days or when it runs out, or the "
-                                "account is disabled; one per new customer",
+                                "Not for Marketplace; move to pay-as-you-go within 30 days or when it runs out, or "
+                                "the account is disabled; one per new customer",
                             ),
                             "region": (
                                 "手机号、非预付卡、Microsoft 或 GitHub 账号",
                                 "Phone number, non-prepaid card, Microsoft or GitHub account",
                             ),
                             "src": [
-                                {"href": "https://azure.microsoft.com/en-us/pricing/purchase-options/azure-account", "label": ("Azure 账号页", "Azure account page")},
+                                {
+                                    "href": "https://azure.microsoft.com/en-us/pricing/purchase-options/azure-account",
+                                    "label": ("Azure 账号页", "Azure account page"),
+                                },
                             ],
                         },
                         {
@@ -6792,15 +6824,15 @@ GUIDE_CLOUD_FREE_COMPARE: dict = {
                             "value": ("$100，12 个月内用", "$100 to use within 12 months"),
                             "gate": (
                                 "仅全日制大学生，每人一个；在读期间每年可续；额度用完不转付费则停用",
-                                "Full-time university students only, one per person; renewable yearly while a student; "
-                                "disabled when the credit is used unless you move to pay-as-you-go",
+                                "Full-time university students only, one per person; renewable yearly while a stude"
+                                "nt; disabled when the credit is used unless you move to pay-as-you-go",
                             ),
-                            "region": (
-                                "学校邮箱注册，免信用卡",
-                                "School email, no credit card",
-                            ),
+                            "region": ("学校邮箱注册，免信用卡", "School email, no credit card"),
                             "src": [
-                                {"href": "https://azure.microsoft.com/en-us/free/students", "label": ("学生版页", "Students page")},
+                                {
+                                    "href": "https://azure.microsoft.com/en-us/free/students",
+                                    "label": ("学生版页", "Students page"),
+                                },
                             ],
                         },
                     ],
@@ -6835,19 +6867,27 @@ GUIDE_CLOUD_FREE_COMPARE: dict = {
                             "id": "aws-activate-credits",
                             "name": ("AWS Activate", "AWS Activate"),
                             "value": (
-                                "Founders 起步 $1,000、最高 $5,000；Portfolio 最高 $200,000；之后另有邀请制 AI 初创额度",
-                                "Founders from $1,000 up to $5,000; Portfolio up to $200,000; invite-only AI startup "
-                                "credits after that",
+                                "Founders 起步 $1,000、最高 $5,000；Portfolio 最高 $200,000；之后另有邀请制 AI 初创"
+                                "额度",
+                                "Founders from $1,000 up to $5,000; Portfolio up to $200,000; invite-only AI startu"
+                                "p credits after that",
                             ),
                             "gate": (
-                                "B 轮前、成立 10 年内；Portfolio 需 Activate Provider 的 Org ID；AWS 账号须在 Paid Tier；再申请只补差额",
-                                "Pre-Series B, founded within 10 years; Portfolio needs an Activate Provider Org ID; AWS "
-                                "account on the Paid Tier; reapplying pays only the difference",
+                                "B 轮前、成立 10 年内；Portfolio 需 Activate Provider 的 Org ID；AWS 账号须在 Paid "
+                                "Tier；再申请只补差额",
+                                "Pre-Series B, founded within 10 years; Portfolio needs an Activate Provider Org ID"
+                                "; AWS account on the Paid Tier; reapplying pays only the difference",
                             ),
                             "region": ("开放申请，官方称 5–10 个工作日答复", "Open; AWS says 5-10 business days"),
                             "src": [
-                                {"href": "https://aws.amazon.com/startups/credits", "label": ("Activate 页", "Activate page")},
-                                {"href": "https://startups.aws.com/faq", "label": ("FAQ", "FAQ")},
+                                {
+                                    "href": "https://aws.amazon.com/startups/credits",
+                                    "label": ("Activate 页", "Activate page"),
+                                },
+                                {
+                                    "href": "https://startups.aws.com/faq",
+                                    "label": ("FAQ", "FAQ"),
+                                },
                             ],
                         },
                         {
@@ -6857,31 +6897,46 @@ GUIDE_CLOUD_FREE_COMPARE: dict = {
                                 "Start tier $2,000; funded tiers (Scale, Scale AI) $200,000-$350,000 over two years",
                             ),
                             "gate": (
-                                "Start：成立 2 年内、有可用 MVP；融资档：可核实的 Pre-Seed 至 A 轮融资；需与官网同域名的企业邮箱和账单账户 ID",
-                                "Start: founded within 2 years with a working MVP; funded tiers: verifiable Pre-Seed to "
-                                "Series A funding; business email on the website's domain and a billing account ID",
+                                "Start：成立 2 年内、有可用 MVP；融资档：可核实的 Pre-Seed 至 A 轮融资；需与官网同"
+                                "域名的企业邮箱和账单账户 ID",
+                                "Start: founded within 2 years with a working MVP; funded tiers: verifiable Pre-See"
+                                "d to Series A funding; business email on the website's domain and a billing accoun"
+                                "t ID",
                             ),
                             "region": ("开放申请，官方称多数 5–7 天答复", "Open; most answers in 5-7 days"),
                             "src": [
-                                {"href": "https://cloud.google.com/startup", "label": ("计划页", "Program page")},
+                                {
+                                    "href": "https://cloud.google.com/startup",
+                                    "label": ("计划页", "Program page"),
+                                },
                             ],
                         },
                         {
                             "name": ("Microsoft for Startups", "Microsoft for Startups"),
                             "value": (
-                                "企业验证后最多 $5,000，随 Azure 持续用量逐步解锁，累计最高 $150,000；另有 Azure for Startups 新客免申请先得 $1,000",
-                                "Up to $5,000 after business verification, more unlocked with sustained Azure use, up to "
-                                "$150,000 in total; Azure for Startups also gives new customers $1,000 with no application",
+                                "企业验证后最多 $5,000，随 Azure 持续用量逐步解锁，累计最高 $150,000；另有 Azure fo"
+                                "r Startups 新客免申请先得 $1,000",
+                                "Up to $5,000 after business verification, more unlocked with sustained Azure use, "
+                                "up to $150,000 in total; Azure for Startups also gives new customers $1,000 with n"
+                                "o application",
                             ),
                             "gate": (
-                                "面向开发软件产品的早期初创，已在用其他云也可申请；Azure for Startups 额度 90 天有效（验证后 180 天），需信用卡验证身份",
-                                "Early-stage startups building software, even if already on another cloud; Azure for "
-                                "Startups credits last 90 days (180 after verification) and need a card for identity checks",
+                                "面向开发软件产品的早期初创，已在用其他云也可申请；Azure for Startups 额度 90 天有"
+                                "效（验证后 180 天），需信用卡验证身份",
+                                "Early-stage startups building software, even if already on another cloud; Azure fo"
+                                "r Startups credits last 90 days (180 after verification) and need a card for ident"
+                                "ity checks",
                             ),
                             "region": ("开放申请", "Open"),
                             "src": [
-                                {"href": "https://www.microsoft.com/en-us/startups", "label": ("计划页", "Program page")},
-                                {"href": "https://azure.microsoft.com/en-us/free/students", "label": ("Azure for Startups 卡片", "Azure for Startups card")},
+                                {
+                                    "href": "https://www.microsoft.com/en-us/startups",
+                                    "label": ("计划页", "Program page"),
+                                },
+                                {
+                                    "href": "https://azure.microsoft.com/en-us/free/students",
+                                    "label": ("Azure for Startups 卡片", "Azure for Startups card"),
+                                },
                             ],
                         },
                         {
@@ -6892,16 +6947,23 @@ GUIDE_CLOUD_FREE_COMPARE: dict = {
                             ),
                             "gate": (
                                 "仅限 Oracle 指定的国家/地区；须为合法注册的科技公司，并接受尽职调查",
-                                "Only in countries Oracle designates; legally registered tech companies subject to due "
-                                "diligence",
+                                "Only in countries Oracle designates; legally registered tech companies subject to "
+                                "due diligence",
                             ),
                             "region": (
                                 "原 Oracle for Startups 页面已跳转到 OCI 首页；开放国家清单待核实",
-                                "The old Oracle for Startups page redirects to the OCI home page; country list unverified",
+                                "The old Oracle for Startups page redirects to the OCI home page; country list unve"
+                                "rified",
                             ),
                             "src": [
-                                {"href": "https://www.oracle.com/uk/artificial-intelligence/startup-growth-engine/terms/", "label": ("英国条款", "UK terms")},
-                                {"href": "https://www.oracle.com/cloud/oracle-for-startups", "label": ("初创页", "Startups page")},
+                                {
+                                    "href": "https://www.oracle.com/uk/artificial-intelligence/startup-growth-engine/terms/",
+                                    "label": ("英国条款", "UK terms"),
+                                },
+                                {
+                                    "href": "https://www.oracle.com/cloud/oracle-for-startups",
+                                    "label": ("初创页", "Startups page"),
+                                },
                             ],
                         },
                     ],
@@ -6912,10 +6974,6 @@ GUIDE_CLOUD_FREE_COMPARE: dict = {
             "key": "caution",
             "short": ("注意事项", "Watch-outs"),
             "h2": ("动手前的几条提醒", "Before you sign up"),
-            "lead": (
-                "都取自官方页面。",
-                "All taken from the official pages.",
-            ),
             "blocks": [
                 {
                     "t": "list",
@@ -6923,47 +6981,49 @@ GUIDE_CLOUD_FREE_COMPARE: dict = {
                         {
                             "b": ("绑卡是验证，不是扣款", "A card check isn't a charge"),
                             "text": (
-                                "Google 会有 $0–1 临时授权，Azure 可能有 $1 临时授权，Oracle 会不定期做临时授权（通常 3–5 天释放）；"
-                                "Oracle 不收虚拟卡、预付卡和需 PIN 的借记卡。AWS 多数新客不需要付款方式。",
-                                "Google places a $0-1 temporary hold, Azure may place a $1 hold and Oracle runs periodic "
-                                "authorisation holds (usually gone in 3-5 days); Oracle doesn't take virtual, prepaid or "
-                                "PIN debit cards. Most new AWS customers need no payment method.",
+                                "Google 会有 $0–1 临时授权，Azure 可能有 $1 临时授权，Oracle 会不定期做临时授权（通"
+                                "常 3–5 天释放）；Oracle 不收虚拟卡、预付卡和需 PIN 的借记卡。AWS 多数新客不需要付"
+                                "款方式。",
+                                "Google places a $0-1 temporary hold, Azure may place a $1 hold and Oracle runs per"
+                                "iodic authorisation holds (usually gone in 3-5 days); Oracle doesn't take virtual,"
+                                " prepaid or PIN debit cards. Most new AWS customers need no payment method.",
                             ),
                         },
                         {
                             "b": ("永久免费也要账号一直有效", "Always free still needs a live account"),
                             "text": (
-                                "Google Cloud 的免费额度要账单账户有效，试用结束不升级付费账户，资源会停止并在 30 天宽限期后删除；"
-                                "Azure 免费账号与 AWS Free plan 到期都要转成付费账户才能继续用。",
-                                "Google Cloud's free usage needs an active billing account; if the trial ends without an "
-                                "upgrade, resources stop and are deleted after a 30-day grace period. Azure free accounts "
-                                "and AWS Free plan accounts both need a paid account to continue.",
+                                "Google Cloud 的免费额度要账单账户有效，试用结束不升级付费账户，资源会停止并在 30 "
+                                "天宽限期后删除；Azure 免费账号与 AWS Free plan 到期都要转成付费账户才能继续用。",
+                                "Google Cloud's free usage needs an active billing account; if the trial ends witho"
+                                "ut an upgrade, resources stop and are deleted after a 30-day grace period. Azure f"
+                                "ree accounts and AWS Free plan accounts both need a paid account to continue.",
                             ),
                         },
                         {
                             "b": ("一人一号", "One per person"),
                             "text": (
-                                "Oracle 每人只许一个免费账号，Azure 每位新客限一个免费账号，Google 的 $300 每位客户限一次。",
-                                "Oracle allows one free account per person, Azure one free account per new customer, and "
-                                "Google one $300 credit per customer.",
+                                "Oracle 每人只许一个免费账号，Azure 每位新客限一个免费账号，Google 的 $300 每位客户"
+                                "限一次。",
+                                "Oracle allows one free account per person, Azure one free account per new customer"
+                                ", and Google one $300 credit per customer.",
                             ),
                         },
                         {
                             "b": ("超出就按标准价计费", "Overage is billed at list price"),
                             "text": (
                                 "转成付费账户后，超出免费限额的部分照常扣费；选错区域或机型也不算免费。",
-                                "Once on a paid account, anything beyond the free limits is billed normally, and the wrong "
-                                "region or machine type isn't free.",
+                                "Once on a paid account, anything beyond the free limits is billed normally, and th"
+                                "e wrong region or machine type isn't free.",
                             ),
                         },
                         {
                             "b": ("初创额度不是每年白领", "Startup credits aren't a yearly grant"),
                             "text": (
-                                "AWS Activate 再次申请须高于已获批金额、只补差额且有终身上限；Google 说明资格每年调整，往年入选不保证再入选；"
-                                "Oracle Growth Engine 额度 12 个月到期。",
-                                "AWS Activate only pays the difference on a larger new application, up to a lifetime "
-                                "maximum; Google says eligibility changes yearly and past enrolment doesn't guarantee "
-                                "another; Oracle Growth Engine credits expire after 12 months.",
+                                "AWS Activate 再次申请须高于已获批金额、只补差额且有终身上限；Google 说明资格每年调"
+                                "整，往年入选不保证再入选；Oracle Growth Engine 额度 12 个月到期。",
+                                "AWS Activate only pays the difference on a larger new application, up to a lifetim"
+                                "e maximum; Google says eligibility changes yearly and past enrolment doesn't guara"
+                                "ntee another; Oracle Growth Engine credits expire after 12 months.",
                             ),
                         },
                     ],
@@ -6974,10 +7034,6 @@ GUIDE_CLOUD_FREE_COMPARE: dict = {
             "key": "sources",
             "short": ("来源", "Sources"),
             "h2": ("来源与参考", "Sources"),
-            "lead": (
-                "全部为官方页面，2026-12-05 实读。",
-                "All official pages, read 5 Dec 2026.",
-            ),
             "blocks": [
                 {
                     "t": "refs",
@@ -6985,7 +7041,10 @@ GUIDE_CLOUD_FREE_COMPARE: dict = {
                         {
                             "href": "https://docs.cloud.google.com/free/docs/free-cloud-features",
                             "kicker": ("Google Cloud 官方文档", "Google Cloud docs"),
-                            "title": ("Free Google Cloud features and trial offer", "Free Google Cloud features and trial offer"),
+                            "title": (
+                                "Free Google Cloud features and trial offer",
+                                "Free Google Cloud features and trial offer",
+                            ),
                             "desc": (
                                 "$300/90 天试用、Free Tier 各产品月限额与 e2-micro 区域。",
                                 "The $300 90-day trial, Free Tier monthly limits and e2-micro regions.",
@@ -7006,13 +7065,19 @@ GUIDE_CLOUD_FREE_COMPARE: dict = {
                             "title": ("Oracle Cloud Free Tier", "Oracle Cloud Free Tier"),
                             "desc": (
                                 "$300/30 天试用、Always Free 服务清单、卡种与一人一号规则。",
-                                "The $300 30-day trial, Always Free services, card types and one account per person.",
+                                (
+                                    "The $300 30-day trial, Always Free services, card types and one account per pe"
+                                    "rson."
+                                ),
                             ),
                         },
                         {
                             "href": "https://www.oracle.com/uk/artificial-intelligence/startup-growth-engine/terms/",
                             "kicker": ("Oracle 官方条款", "Oracle terms"),
-                            "title": ("Oracle Startup Growth Engine terms and conditions", "Oracle Startup Growth Engine terms and conditions"),
+                            "title": (
+                                "Oracle Startup Growth Engine terms and conditions",
+                                "Oracle Startup Growth Engine terms and conditions",
+                            ),
                             "desc": (
                                 "USD 5,000–60,000 额度、12 个月有效与资格限制。",
                                 "USD 5,000-60,000 credits, 12-month validity and eligibility limits.",
@@ -7021,7 +7086,10 @@ GUIDE_CLOUD_FREE_COMPARE: dict = {
                         {
                             "href": "https://azure.microsoft.com/en-us/pricing/purchase-options/azure-account",
                             "kicker": ("Microsoft Azure 官方", "Microsoft Azure"),
-                            "title": ("Create your Azure free account or pay as you go", "Create your Azure free account or pay as you go"),
+                            "title": (
+                                "Create your Azure free account or pay as you go",
+                                "Create your Azure free account or pay as you go",
+                            ),
                             "desc": (
                                 "$200/30 天、65+ 项永久免费服务、注册所需材料与 $1 临时授权。",
                                 "$200 for 30 days, 65+ always-free services, sign-up requirements and the $1 hold.",
@@ -7076,38 +7144,13 @@ GUIDE_CLOUD_FREE_COMPARE: dict = {
                 },
             ],
         },
-        {
-            "key": "related",
-            "short": ("站内相关", "Related"),
-            "h2": ("站内相关：云与域名", "Related: cloud and domains"),
-            "lead": (
-                "更多免费云资源和 VPS 折扣在专题页。",
-                "More free cloud resources and VPS deals are on the category page.",
-            ),
-            "blocks": [
-                {
-                    "t": "links",
-                    "items": [
-                        {
-                            "kind": "cat",
-                            "slug": "cloud",
-                            "kicker": ("专题页", "Category"),
-                            "title": ("云服务器 · 域名 · DNS", "Cloud servers, domains and DNS"),
-                            "desc": (
-                                "免费域名、DNS、永久免费套餐与 VPS 折扣，按综合打分排序。",
-                                "Free domains, DNS, always-free tiers and VPS deals, ranked by our score.",
-                            ),
-                        },
-                    ],
-                },
-            ],
-        },
     ],
     "cta": {
         "main": ("看全部云与域名优惠", "All cloud and domain deals"),
         "deal": ("相关详情", "Related details"),
         "home": ("回首页", "Home"),
     },
+    "modified": "2026-12-05",
 }
 
 # ---------------------------------------------------------------- 常青指南页：Google AI 订阅附带的 API 额度（2026-12-05）
@@ -7139,34 +7182,30 @@ GUIDE_GOOGLE_AI_PLAN_CREDITS: dict = {
         "The Free API Credits Hidden in Your Google AI Subscription",
     ),
     "desc": (
-        "订阅 Google AI Pro 每月附送 $10 Google Cloud 额度，Ultra 5x 送 $40、Ultra 20x 送 $100，经 Google 开发者计划发放，"
-        "可付 Gemini API 等费用。这页按 Google 官方页面写清怎么领、先预充 $5 的原因、能花在哪、12 个月到期与地区限制。",
-        "Google AI Pro includes $10 a month in Google Cloud credits and Ultra $40 or $100, for the Gemini API and more. "
-        "How to claim them, the $5 prepay and expiry.",
+        "订阅 Google AI Pro 每月附送 $10 Google Cloud 额度，Ultra 5x 送 $40、Ultra 20x 送 $100，经 Google 开发者计"
+        "划发放，可付 Gemini API 等费用。这页按 Google 官方页面写清怎么领、先预充 $5 的原因、能花在哪、12 个月到期"
+        "与地区限制。",
+        "Google AI Pro includes $10 a month in Google Cloud credits and Ultra $40 or $100, for the Gemini API and m"
+        "ore. How to claim them, the $5 prepay and expiry.",
     ),
     "kicker": ("AI 订阅 · API 额度", "AI PLANS · API CREDITS"),
     "crumb": ("Google AI 订阅附带的 API 额度", "Google AI plan API credits"),
     "lead": (
-        "很多人订 Google AI Pro 或 Ultra 是为了 Gemini 应用和 5TB 云端空间，却没注意方案表里还有一行「Google 开发者计划"
-        "高级权益」：每个月发一笔 Google Cloud 额度，可以拿去付 Gemini API 这类按量计费的开销。这笔钱不会自动到账，"
-        "要先建开发者资料、再绑结算账号领取，没领的月份也不补发。这一页把各档金额、领取步骤、能花的范围和限制一次说清。",
-        "Most people sign up for Google AI Pro or Ultra for the Gemini app and the storage, and miss one line in the plan "
-        "table: Google Developer Program premium benefits, a Google Cloud credit every month that can pay for metered "
-        "usage such as the Gemini API. It doesn't land on its own: you create a developer profile and link a billing "
-        "account to claim it, and months before that aren't paid out. This page covers how much each plan gets, how to "
-        "claim it, what it can pay for, and the limits.",
+        "很多人订 Google AI Pro 或 Ultra 是为了 Gemini 应用和 5TB 云端空间，却没注意方案表里还有一行「Google 开发者"
+        "计划高级权益」：每个月发一笔 Google Cloud 额度，可以拿去付 Gemini API 这类按量计费的开销。这笔钱不会自动到"
+        "账，要先建开发者资料、再绑结算账号领取。",
+        "Most people sign up for Google AI Pro or Ultra for the Gemini app and the storage, and miss one line in th"
+        "e plan table: Google Developer Program premium benefits, a Google Cloud credit every month that can pay fo"
+        "r metered usage such as the Gemini API. It doesn't land on its own: you create a developer profile and lin"
+        "k a billing account to claim it.",
     ),
     "read_note": (
-        "金额、规则与地区均取自 Google 开发者计划、Google AI Studio、Gemini API、Google One 与 Google Cloud 官方页面"
-        "（2026-12-05 读取）；官方没写清的地方标为「待核实」。权益随时会调整，以官方页面为准。",
-        "Amounts, rules and regions come from Google's official Developer Program, AI Studio, Gemini API, Google One and "
-        "Google Cloud pages (read 5 Dec 2026); anything they don't settle is marked as unverified. Benefits can change, "
-        "so the official pages have the final word.",
+        "Google 开发者计划、AI Studio、Gemini API、Google One 与 Google Cloud 官方页面，2026-12-05 读取；未写明的标"
+        "待核实。",
+        "Google's official Developer Program, AI Studio, Gemini API, Google One and Google Cloud pages, read 5 Dec "
+        "2026; anything not stated is marked unverified.",
     ),
-    "meta_note": (
-        "Google 官方页面，2026-12-05 读取",
-        "Google official pages, read 5 Dec 2026",
-    ),
+    "meta_note": ("Google 官方页面", "Google official pages"),
     "jump_aria": ("本页目录", "On this page"),
     "about": ("Google AI 方案附带的 Google Cloud 额度", "Google Cloud credits included with Google AI plans"),
     "card": {
@@ -7185,10 +7224,9 @@ GUIDE_GOOGLE_AI_PLAN_CREDITS: dict = {
         {
             "key": "answer",
             "short": ("先说结论", "Answer"),
-            "h2": ("先说结论：订阅附带的额度，要自己领、要先预充", "The short answer: you claim it, and prepay first"),
-            "lead": (
-                "三行看完再决定要不要往下走。",
-                "Three lines, then decide whether to read on.",
+            "h2": (
+                "先说结论：订阅附带的额度，要自己领、要先预充",
+                "The short answer: you claim it, and prepay first",
             ),
             "blocks": [
                 {
@@ -7197,30 +7235,30 @@ GUIDE_GOOGLE_AI_PLAN_CREDITS: dict = {
                         {
                             "k": ("给什么", "What you get"),
                             "v": (
-                                "Google AI Pro 每月 $10，Ultra 5x 每月 $40，Ultra 20x 每月 $100 的 Google Cloud 额度；"
-                                "AI Plus 没有。每笔自发放起 12 个月有效。",
-                                "Google AI Pro gets $10 a month in Google Cloud credits, Ultra 5x $40 and Ultra 20x $100; "
-                                "AI Plus gets none. Each grant is valid for 12 months.",
+                                "Google AI Pro 每月 $10，Ultra 5x 每月 $40，Ultra 20x 每月 $100 的 Google Cloud 额"
+                                "度；AI Plus 没有。每笔自发放起 12 个月有效。",
+                                "Google AI Pro gets $10 a month in Google Cloud credits, Ultra 5x $40 and Ultra 20x"
+                                " $100; AI Plus gets none. Each grant is valid for 12 months.",
                             ),
                         },
                         {
                             "k": ("适合谁", "Who it suits"),
                             "v": (
-                                "已经在订 Pro 或 Ultra、又想用 Gemini API 写脚本、接编程工具或做小应用的人；"
-                                "只为这笔额度去订阅不划算，额度只占月费的一半左右。",
-                                "People already paying for Pro or Ultra who want the Gemini API for scripts, coding tools "
-                                "or small apps; subscribing just for the credit doesn't add up, since it's about half "
-                                "the monthly price.",
+                                "已经在订 Pro 或 Ultra、又想用 Gemini API 写脚本、接编程工具或做小应用的人；只为这"
+                                "笔额度去订阅不划算，额度只占月费的一半左右。",
+                                "People already paying for Pro or Ultra who want the Gemini API for scripts, coding"
+                                " tools or small apps; subscribing just for the credit doesn't add up, since it's a"
+                                "bout half the monthly price.",
                             ),
                         },
                         {
                             "k": ("最大的坑", "The big catch"),
                             "v": (
-                                "建开发者资料之前的月份不补发；用在 Gemini API 上须先往结算账号预充至少 $5，"
-                                "预充余额归零时额度也停用。",
-                                "Months before you create a developer profile aren't paid out; on the Gemini API you must "
-                                "prepay at least $5 first, and the credit stops applying when that prepaid balance hits "
-                                "zero.",
+                                "建开发者资料之前的月份不补发；用在 Gemini API 上须先往结算账号预充至少 $5，预充余"
+                                "额归零时额度也停用。",
+                                "Months before you create a developer profile aren't paid out; on the Gemini API yo"
+                                "u must prepay at least $5 first, and the credit stops applying when that prepaid b"
+                                "alance hits zero.",
                             ),
                         },
                     ],
@@ -7233,7 +7271,8 @@ GUIDE_GOOGLE_AI_PLAN_CREDITS: dict = {
             "h2": ("各档方案每月给多少", "How much each plan gets"),
             "lead": (
                 "金额取自开发者计划权益 FAQ 与 Google One 方案表；月费为美区价格。",
-                "Amounts from the Developer Program benefits FAQ and the Google One plan table; prices are US prices.",
+                "Amounts from the Developer Program benefits FAQ and the Google One plan table; prices are US price"
+                "s.",
             ),
             "blocks": [
                 {
@@ -7241,8 +7280,8 @@ GUIDE_GOOGLE_AI_PLAN_CREDITS: dict = {
                     "key": "plans",
                     "caption": (
                         "额度一律以美元发放，领取时按当时汇率换算成结算账号币种；其他地区月费以当地订阅页为准。",
-                        "Credits are granted in US dollars and converted to the billing account's currency when "
-                        "claimed; prices in other countries are on the local plan page.",
+                        "Credits are granted in US dollars and converted to the billing account's currency when cla"
+                        "imed; prices in other countries are on the local plan page.",
                     ),
                     "head": [
                         ("方案", "Plan"),
@@ -7260,7 +7299,12 @@ GUIDE_GOOGLE_AI_PLAN_CREDITS: dict = {
                                 "官方写明 Plus 不含开发者计划额度",
                                 "Google says Plus includes no Developer Program credits",
                             ),
-                            "src": [{"href": "https://aistudio.google.com/docs/google-ai-plans", "label": ("AI Studio 文档", "AI Studio docs")}],
+                            "src": [
+                                {
+                                    "href": "https://aistudio.google.com/docs/google-ai-plans",
+                                    "label": ("AI Studio 文档", "AI Studio docs"),
+                                },
+                            ],
                         },
                         {
                             "id": "google-ai-studio-monthly-credits",
@@ -7271,7 +7315,12 @@ GUIDE_GOOGLE_AI_PLAN_CREDITS: dict = {
                                 "年付 $199.99（Google One 方案页）",
                                 "$199.99 a year on the Google One plan page",
                             ),
-                            "src": [{"href": "https://developers.google.com/profile/help/benefits", "label": ("权益 FAQ", "Benefits FAQ")}],
+                            "src": [
+                                {
+                                    "href": "https://developers.google.com/profile/help/benefits",
+                                    "label": ("权益 FAQ", "Benefits FAQ"),
+                                },
+                            ],
                         },
                         {
                             "id": "google-ai-studio-monthly-credits",
@@ -7279,7 +7328,12 @@ GUIDE_GOOGLE_AI_PLAN_CREDITS: dict = {
                             "value": ("$40", "$40"),
                             "gate": ("$99.99/月", "$99.99 a month"),
                             "region": ("Ultra 只能按月付", "Ultra is billed monthly only"),
-                            "src": [{"href": "https://developers.google.com/profile/help/benefits", "label": ("权益 FAQ", "Benefits FAQ")}],
+                            "src": [
+                                {
+                                    "href": "https://developers.google.com/profile/help/benefits",
+                                    "label": ("权益 FAQ", "Benefits FAQ"),
+                                },
+                            ],
                         },
                         {
                             "id": "google-ai-studio-monthly-credits",
@@ -7287,20 +7341,25 @@ GUIDE_GOOGLE_AI_PLAN_CREDITS: dict = {
                             "value": ("$100", "$100"),
                             "gate": ("$199.99/月", "$199.99 a month"),
                             "region": ("升级方案后月额度自动提高", "Upgrading the plan raises the monthly grant"),
-                            "src": [{"href": "https://developers.google.com/profile/help/benefits", "label": ("权益 FAQ", "Benefits FAQ")}],
+                            "src": [
+                                {
+                                    "href": "https://developers.google.com/profile/help/benefits",
+                                    "label": ("权益 FAQ", "Benefits FAQ"),
+                                },
+                            ],
                         },
                     ],
                 },
                 {
                     "t": "p",
                     "text": (
-                        "开发者计划本身免费，原来单独收费的 Premium 与 Enterprise 订阅已停售；现在想拿高级权益，"
-                        "官方只给 Google AI Pro、Ultra 5x、Ultra 20x 这一条路。还挂着旧版独立 Premium 的人，"
-                        "官方写明要先取消旧订阅，才能领 Google One 方案带的额度。",
-                        "The Developer Program itself costs nothing, and its standalone paid Premium and Enterprise "
-                        "subscriptions are closed. Google AI Pro, Ultra 5x and Ultra 20x are now the only way to get "
-                        "premium benefits. If you still hold a legacy standalone Premium subscription, Google says you "
-                        "must cancel it to use the credits that come with a Google One plan.",
+                        "开发者计划本身免费，原来单独收费的 Premium 与 Enterprise 订阅已停售；现在想拿高级权益，官"
+                        "方只给 Google AI Pro、Ultra 5x、Ultra 20x 这一条路。还挂着旧版独立 Premium 的人，官方写明"
+                        "要先取消旧订阅，才能领 Google One 方案带的额度。",
+                        "The Developer Program itself costs nothing, and its standalone paid Premium and Enterprise"
+                        " subscriptions are closed. Google AI Pro, Ultra 5x and Ultra 20x are now the only way to g"
+                        "et premium benefits. If you still hold a legacy standalone Premium subscription, Google sa"
+                        "ys you must cancel it to use the credits that come with a Google One plan.",
                     ),
                 },
             ],
@@ -7319,47 +7378,50 @@ GUIDE_GOOGLE_AI_PLAN_CREDITS: dict = {
                     "items": [
                         {
                             "text": (
-                                "用订阅 Pro 或 Ultra 的那个个人 @gmail.com 账号登录 Google AI Studio；必须是主订阅人，"
-                                "家庭组成员领取会报错。",
-                                "Sign in to Google AI Studio with the personal @gmail.com account that holds the Pro or "
-                                "Ultra plan. It must be the primary subscriber; family members get an error.",
+                                "用订阅 Pro 或 Ultra 的那个个人 @gmail.com 账号登录 Google AI Studio；必须是主订阅"
+                                "人，家庭组成员领取会报错。",
+                                "Sign in to Google AI Studio with the personal @gmail.com account that holds the Pr"
+                                "o or Ultra plan. It must be the primary subscriber; family members get an error.",
                             ),
                         },
                         {
                             "text": (
                                 "点左侧菜单的领取额度入口；还没有开发者资料的，同一个对话框会顺手建好。",
-                                "Open the claim-credits entry in the left menu; if you have no developer profile yet, the "
-                                "same dialog creates one.",
+                                "Open the claim-credits entry in the left menu; if you have no developer profile ye"
+                                "t, the same dialog creates one.",
                             ),
                         },
                         {
                             "text": (
-                                "选一个 Cloud 项目和 API 密钥（也可以用自动建好的默认项目），再点设置结算，"
-                                "关联或新建 Cloud 结算账号；Prepay 账号要先买至少 $5 的预充额度。",
-                                "Pick a Cloud project and API key, or keep the default one created for you, then set up "
-                                "billing to link or create a Cloud Billing account; Prepay accounts must buy at least $5 "
-                                "of credit first.",
+                                "选一个 Cloud 项目和 API 密钥（也可以用自动建好的默认项目），再点设置结算，关联或新"
+                                "建 Cloud 结算账号；Prepay 账号要先买至少 $5 的预充额度。",
+                                "Pick a Cloud project and API key, or keep the default one created for you, then se"
+                                "t up billing to link or create a Cloud Billing account; Prepay accounts must buy a"
+                                "t least $5 of credit first.",
                             ),
                         },
                         {
                             "text": (
-                                "同意开发者计划条款后点领取，保留「以后的额度自动用到这个结算账号」的勾选，之后每月不用再手动领。",
-                                "Accept the Developer Program terms and redeem, and leave the option to auto-apply future "
-                                "credits to this billing account checked, so later months need no manual claim.",
+                                "同意开发者计划条款后点领取，保留「以后的额度自动用到这个结算账号」的勾选，之后每月"
+                                "不用再手动领。",
+                                "Accept the Developer Program terms and redeem, and leave the option to auto-apply "
+                                "future credits to this billing account checked, so later months need no manual cla"
+                                "im.",
                             ),
                         },
                         {
                             "text": (
-                                "把付费 API 密钥接到 AI Studio 或自己的程序里；余额、到期日和用量在 AI Studio 的 Billing 页查看。",
-                                "Use the paid API key in AI Studio or your own code; balance, expiry dates and usage are "
-                                "on AI Studio's Billing page.",
+                                "把付费 API 密钥接到 AI Studio 或自己的程序里；余额、到期日和用量在 AI Studio 的 Bi"
+                                "lling 页查看。",
+                                "Use the paid API key in AI Studio or your own code; balance, expiry dates and usag"
+                                "e are on AI Studio's Billing page.",
                             ),
                         },
                         {
                             "text": (
                                 "要交给编程代理或批处理长时间跑，先在 Spend 页给项目设每月支出上限。",
-                                "Before handing the key to a coding agent or long batch jobs, set a monthly spend cap for "
-                                "the project on the Spend page.",
+                                "Before handing the key to a coding agent or long batch jobs, set a monthly spend c"
+                                "ap for the project on the Spend page.",
                             ),
                         },
                     ],
@@ -7369,14 +7431,15 @@ GUIDE_GOOGLE_AI_PLAN_CREDITS: dict = {
                     "icon": "info",
                     "title": ("不用 AI Studio 也能领", "You can also claim outside AI Studio"),
                     "text": (
-                        "在开发者计划的权益页 me.developers.google.com/benefits 也能选结算账号领取，勾「Always use this "
-                        "billing account」即每月自动入账；如果页面给的是兑换码，就到 Cloud 控制台的 Billing → Redeem 页粘贴。"
-                        "下拉列表里看不到结算账号，说明当前账号缺 billing.accounts.redeemPromotion 权限，要找结算管理员授权。",
-                        "The Developer Program benefits page at me.developers.google.com/benefits also lets you pick a "
-                        "billing account; ticking Always use this billing account applies every month automatically. If "
-                        "it shows a promo code instead, paste it on the Cloud console's Billing redeem page. If your "
-                        "billing account isn't in the list, you lack the billing.accounts.redeemPromotion role and need "
-                        "the billing admin to grant it.",
+                        "在开发者计划的权益页 me.developers.google.com/benefits 也能选结算账号领取，勾「Always use "
+                        "this billing account」即每月自动入账；如果页面给的是兑换码，就到 Cloud 控制台的 Billing → "
+                        "Redeem 页粘贴。下拉列表里看不到结算账号，说明当前账号缺 billing.accounts.redeemPromotion "
+                        "权限，要找结算管理员授权。",
+                        "The Developer Program benefits page at me.developers.google.com/benefits also lets you pic"
+                        "k a billing account; ticking Always use this billing account applies every month automatic"
+                        "ally. If it shows a promo code instead, paste it on the Cloud console's Billing redeem pag"
+                        "e. If your billing account isn't in the list, you lack the billing.accounts.redeemPromotio"
+                        "n role and need the billing admin to grant it.",
                     ),
                 },
             ],
@@ -7396,48 +7459,55 @@ GUIDE_GOOGLE_AI_PLAN_CREDITS: dict = {
                         {
                             "b": ("能付", "Pays for"),
                             "text": (
-                                "权益 FAQ 写明可用于 Google Cloud 与 Google Maps Platform 产品，点名 Gemini API、Google AI Studio、"
-                                "Firebase、Gemini Enterprise Agent Platform 和 Maps API；在 AI Studio 里订阅配额用完后，"
-                                "也可以改走付费密钥继续用。",
-                                "The benefits FAQ says it applies to Google Cloud and Google Maps Platform products, naming "
-                                "the Gemini API, Google AI Studio, Firebase, Gemini Enterprise Agent Platform and the Maps "
-                                "API; in AI Studio you can switch to the paid key once your subscription quota runs out.",
+                                "权益 FAQ 写明可用于 Google Cloud 与 Google Maps Platform 产品，点名 Gemini API、Go"
+                                "ogle AI Studio、Firebase、Gemini Enterprise Agent Platform 和 Maps API；在 AI Stud"
+                                "io 里订阅配额用完后，也可以改走付费密钥继续用。",
+                                "The benefits FAQ says it applies to Google Cloud and Google Maps Platform products"
+                                ", naming the Gemini API, Google AI Studio, Firebase, Gemini Enterprise Agent Platf"
+                                "orm and the Maps API; in AI Studio you can switch to the paid key once your subscr"
+                                "iption quota runs out.",
                             ),
                         },
                         {
                             "b": ("标准排除项", "Standard exclusions"),
                             "text": (
-                                "受 Google Cloud 促销额度通用的 Discount Exclusions 约束，例如承诺使用折扣、Spot 实例、"
-                                "Marketplace、第三方授权和技术支持费。",
-                                "Google Cloud's standard Discount Exclusions for promotional credits apply, such as "
-                                "committed use discounts, Spot VMs, Marketplace, third-party licences and support fees.",
+                                "受 Google Cloud 促销额度通用的 Discount Exclusions 约束，例如承诺使用折扣、Spot 实"
+                                "例、Marketplace、第三方授权和技术支持费。",
+                                "Google Cloud's standard Discount Exclusions for promotional credits apply, such as"
+                                " committed use discounts, Spot VMs, Marketplace, third-party licences and support "
+                                "fees.",
                             ),
                         },
                         {
-                            "b": ("不加 Gemini 应用与 Antigravity 配额", "No extra Gemini app or Antigravity quota"),
+                            "b": (
+                                "不加 Gemini 应用与 Antigravity 配额",
+                                "No extra Gemini app or Antigravity quota",
+                            ),
                             "text": (
-                                "Google One 的 AI credits 是另一套消费级额度，AI Studio 文档写明两者不重叠；订阅自带的"
-                                "每日配额也只在 AI Studio 网页内有效，Cloud 额度只抵扣付费 API 密钥的请求。",
-                                "Google One AI credits are a separate consumer system, and the AI Studio docs say they don't "
-                                "overlap; the plan's daily quota only applies inside the AI Studio web app, while the Cloud "
-                                "credit only covers requests made with a paid API key.",
+                                "Google One 的 AI credits 是另一套消费级额度，AI Studio 文档写明两者不重叠；订阅自"
+                                "带的每日配额也只在 AI Studio 网页内有效，Cloud 额度只抵扣付费 API 密钥的请求。",
+                                "Google One AI credits are a separate consumer system, and the AI Studio docs say t"
+                                "hey don't overlap; the plan's daily quota only applies inside the AI Studio web ap"
+                                "p, while the Cloud credit only covers requests made with a paid API key.",
                             ),
                         },
                         {
                             "b": ("不能叠加、不能转移", "No stacking, no moving"),
                             "text": (
-                                "多个订阅账号的额度不能合并到同一个结算账号；已领到某个结算账号的额度不能再挪到别的账号。",
-                                "Credits from several subscription accounts can't be combined on one billing account, and "
-                                "credits already applied to a billing account can't be moved to another.",
+                                "多个订阅账号的额度不能合并到同一个结算账号；已领到某个结算账号的额度不能再挪到别的"
+                                "账号。",
+                                "Credits from several subscription accounts can't be combined on one billing accoun"
+                                "t, and credits already applied to a billing account can't be moved to another.",
                             ),
                         },
                         {
                             "b": ("别和 $300 欢迎额度混", "Not the $300 welcome credit"),
                             "text": (
-                                "Google Cloud 新客的 $300 欢迎额度，2026-03-02 之后开的结算账号不能付 Gemini API 与 AI Studio；"
-                                "订阅附带的这笔开发者计划额度则可以。",
-                                "Google Cloud's $300 welcome credit can't pay for the Gemini API or AI Studio on billing "
-                                "accounts opened after 2 Mar 2026; the Developer Program credit from your plan can.",
+                                "Google Cloud 新客的 $300 欢迎额度，2026-03-02 之后开的结算账号不能付 Gemini API 与"
+                                " AI Studio；订阅附带的这笔开发者计划额度则可以。",
+                                "Google Cloud's $300 welcome credit can't pay for the Gemini API or AI Studio on bi"
+                                "lling accounts opened after 2 Mar 2026; the Developer Program credit from your pla"
+                                "n can.",
                             ),
                         },
                     ],
@@ -7448,10 +7518,6 @@ GUIDE_GOOGLE_AI_PLAN_CREDITS: dict = {
             "key": "rules",
             "short": ("到期与发放", "Expiry"),
             "h2": ("到期、滚存与 $5 预充", "Expiry, stacking and the $5 prepay"),
-            "lead": (
-                "以下来自开发者计划 FAQ、Google 官方博客与 Gemini API Billing 文档。",
-                "From the Developer Program FAQs, Google's blog post and the Gemini API billing docs.",
-            ),
             "blocks": [
                 {
                     "t": "list",
@@ -7459,38 +7525,42 @@ GUIDE_GOOGLE_AI_PLAN_CREDITS: dict = {
                         {
                             "b": ("每笔 12 个月", "12 months per grant"),
                             "text": (
-                                "每月那笔额度自发放日起 12 个月内有效，月与月之间可以累积，系统先扣最早到期的；"
-                                "满一年仍没用完的部分作废，不能再顺延。",
-                                "Each monthly grant is valid for 12 months from issue, grants stack month to month and "
-                                "the earliest-expiring is spent first; whatever is left after a year expires and can't "
-                                "roll over further.",
+                                "每月那笔额度自发放日起 12 个月内有效，月与月之间可以累积，系统先扣最早到期的；满一"
+                                "年仍没用完的部分作废，不能再顺延。",
+                                "Each monthly grant is valid for 12 months from issue, grants stack month to month "
+                                "and the earliest-expiring is spent first; whatever is left after a year expires an"
+                                "d can't roll over further.",
                             ),
                         },
                         {
                             "b": ("不回溯", "Not retroactive"),
                             "text": (
-                                "只有建好开发者资料之后才开始发，不论订阅从哪天开始；早订阅、晚建资料，中间的月份拿不到。",
-                                "Grants start only once you have a developer profile, whatever date your subscription "
-                                "began; months in between are lost.",
+                                "只有建好开发者资料之后才开始发，不论订阅从哪天开始；早订阅、晚建资料，中间的月份拿"
+                                "不到。",
+                                "Grants start only once you have a developer profile, whatever date your subscripti"
+                                "on began; months in between are lost.",
                             ),
                         },
                         {
                             "b": ("发放日按首次领取算", "Issued on your claim anniversary"),
                             "text": (
-                                "每月发放日是首次在开发者计划领取并激活权益那天的月度周年日，不是自然月初，也不是 Google One 扣费日。",
-                                "New grants arrive on the monthly anniversary of the day you first claimed the benefit in "
-                                "the Developer Program, not the start of the month or your Google One billing date.",
+                                "每月发放日是首次在开发者计划领取并激活权益那天的月度周年日，不是自然月初，也不是 G"
+                                "oogle One 扣费日。",
+                                "New grants arrive on the monthly anniversary of the day you first claimed the bene"
+                                "fit in the Developer Program, not the start of the month or your Google One billin"
+                                "g date.",
                             ),
                         },
                         {
                             "b": ("先预充 $5", "Prepay $5 first"),
                             "text": (
-                                "Gemini API 的 Prepay 结算账号要先有自己的余额，促销额度才会被扣；额度先扣，预充的钱后扣。"
-                                "预充余额一旦归零，额度暂停使用，该结算账号下所有 API 密钥返回 HTTP 402，直到再充值。",
-                                "On a Prepay billing account the Gemini API only draws promotional credits when there's some "
-                                "of your own balance in it; credits are spent before the prepaid money. If the prepaid "
-                                "balance hits zero, credits pause and every API key on that billing account returns HTTP "
-                                "402 until you top up.",
+                                "Gemini API 的 Prepay 结算账号要先有自己的余额，促销额度才会被扣；额度先扣，预充的"
+                                "钱后扣。预充余额一旦归零，额度暂停使用，该结算账号下所有 API 密钥返回 HTTP 402，直"
+                                "到再充值。",
+                                "On a Prepay billing account the Gemini API only draws promotional credits when the"
+                                "re's some of your own balance in it; credits are spent before the prepaid money. I"
+                                "f the prepaid balance hits zero, credits pause and every API key on that billing a"
+                                "ccount returns HTTP 402 until you top up.",
                             ),
                         },
                         {
@@ -7498,9 +7568,9 @@ GUIDE_GOOGLE_AI_PLAN_CREDITS: dict = {
                             "text": (
                                 "预充额度购买后 12 个月到期、不退款，且只能用于 Gemini API；计费约有 10 分钟延迟，"
                                 "批处理和代理任务可能超出余额或项目支出上限。",
-                                "Prepaid credit expires 12 months after purchase, isn't refundable and only pays for the "
-                                "Gemini API; billing runs about 10 minutes behind, so batch jobs and agents can overshoot "
-                                "the balance or a project spend cap.",
+                                "Prepaid credit expires 12 months after purchase, isn't refundable and only pays fo"
+                                "r the Gemini API; billing runs about 10 minutes behind, so batch jobs and agents c"
+                                "an overshoot the balance or a project spend cap.",
                             ),
                         },
                     ],
@@ -7511,10 +7581,6 @@ GUIDE_GOOGLE_AI_PLAN_CREDITS: dict = {
             "key": "region",
             "short": ("地区与账号", "Regions"),
             "h2": ("地区与账号限制", "Regions and account limits"),
-            "lead": (
-                "只写官方列表里能看到的；列表没写到的情况放在下一节。",
-                "Only what the official lists show; anything they don't cover is in the next section.",
-            ),
             "blocks": [
                 {
                     "t": "list",
@@ -7522,34 +7588,36 @@ GUIDE_GOOGLE_AI_PLAN_CREDITS: dict = {
                         {
                             "b": ("只限个人账号", "Personal accounts only"),
                             "text": (
-                                "Google AI 方案只卖给个人 Google 账号，Workspace 账号不能订；领额度要用主订阅人的个人 @gmail.com 账号。",
-                                "Google AI plans are only for personal Google Accounts, not Workspace; the credit is "
-                                "claimed with the primary subscriber's personal @gmail.com account.",
+                                "Google AI 方案只卖给个人 Google 账号，Workspace 账号不能订；领额度要用主订阅人的个"
+                                "人 @gmail.com 账号。",
+                                "Google AI plans are only for personal Google Accounts, not Workspace; the credit i"
+                                "s claimed with the primary subscriber's personal @gmail.com account.",
                             ),
                         },
                         {
                             "b": ("不能家庭共享", "No family sharing"),
                             "text": (
-                                "Google One 帮助写明开发者计划高级权益不能分享给家庭组成员；一个账号只发一份，只能用到一个结算账号。",
-                                "Google One help says the Developer Program premium benefit can't be shared with your "
-                                "family group; each account gets one grant, usable on one billing account.",
+                                "Google One 帮助写明开发者计划高级权益不能分享给家庭组成员；一个账号只发一份，只能"
+                                "用到一个结算账号。",
+                                "Google One help says the Developer Program premium benefit can't be shared with yo"
+                                "ur family group; each account gets one grant, usable on one billing account.",
                             ),
                         },
                         {
                             "b": ("中国大陆", "Mainland China"),
                             "text": (
-                                "Gemini 帮助中心列出的 Google AI Pro / Ultra 可订地区里没有中国大陆；Gemini API 与 AI Studio "
-                                "的可用地区列表里也没有中国大陆。",
-                                "Mainland China isn't on the Gemini Help Center's list of places where Google AI Pro and "
-                                "Ultra are sold, nor on the Gemini API and AI Studio available-regions list.",
+                                "Gemini 帮助中心列出的 Google AI Pro / Ultra 可订地区里没有中国大陆；Gemini API 与 "
+                                "AI Studio 的可用地区列表里也没有中国大陆。",
+                                "Mainland China isn't on the Gemini Help Center's list of places where Google AI Pr"
+                                "o and Ultra are sold, nor on the Gemini API and AI Studio available-regions list.",
                             ),
                         },
                         {
                             "b": ("香港与澳门", "Hong Kong and Macau"),
                             "text": (
                                 "两地在 Pro / Ultra 可订地区里，但不在 Gemini API 与 AI Studio 的可用地区列表里。",
-                                "Both are on the Pro and Ultra list but not on the Gemini API and AI Studio "
-                                "available-regions list.",
+                                "Both are on the Pro and Ultra list but not on the Gemini API and AI Studio availab"
+                                "le-regions list.",
                             ),
                         },
                     ],
@@ -7560,20 +7628,17 @@ GUIDE_GOOGLE_AI_PLAN_CREDITS: dict = {
             "key": "caution",
             "short": ("待核实", "Unverified"),
             "h2": ("动手前的提醒与待核实", "Before you start, and what's unverified"),
-            "lead": (
-                "官方页面没写清的，先不当真。",
-                "Where the official pages are silent, don't assume.",
-            ),
             "blocks": [
                 {
                     "t": "tip",
                     "icon": "warn",
                     "title": ("额度用完就开始花真钱", "Once the credit is gone, it's your money"),
                     "text": (
-                        "AI Studio 写明额度用完后请求照常执行，改从预充余额里扣；不想多花，就先设项目支出上限，"
-                        "也别开自动充值。",
-                        "AI Studio says requests keep working after the credit runs out and are charged to your prepaid "
-                        "balance; set a project spend cap and leave auto-reload off if you don't want to spend more.",
+                        "AI Studio 写明额度用完后请求照常执行，改从预充余额里扣；不想多花，就先设项目支出上限，也别"
+                        "开自动充值。",
+                        "AI Studio says requests keep working after the credit runs out and are charged to your pre"
+                        "paid balance; set a project spend cap and leave auto-reload off if you don't want to spend"
+                        " more.",
                     ),
                 },
                 {
@@ -7582,36 +7647,40 @@ GUIDE_GOOGLE_AI_PLAN_CREDITS: dict = {
                         {
                             "b": ("学生版与试用期", "Student offers and trials"),
                             "text": (
-                                "学生优惠如果给的是 AI Plus，按官方说法不含额度；学生免费 AI Pro 与 Google One 试用期是否发这笔额度，"
-                                "官方未写明，待核实。",
-                                "A student offer that gives AI Plus includes no credits, per Google; whether a free student "
-                                "AI Pro plan or a Google One trial gets the credit isn't stated, so it's unverified.",
+                                "学生优惠如果给的是 AI Plus，按官方说法不含额度；学生免费 AI Pro 与 Google One 试用"
+                                "期是否发这笔额度，官方未写明，待核实。",
+                                "A student offer that gives AI Plus includes no credits, per Google; whether a free"
+                                " student AI Pro plan or a Google One trial gets the credit isn't stated, so it's u"
+                                "nverified.",
                             ),
                         },
                         {
                             "b": ("香港 / 澳门用户", "Hong Kong and Macau users"),
                             "text": (
-                                "能订方案、但 AI Studio 不在当地开放时，能否改从 Cloud 控制台或开发者计划权益页领取并花在其他 Cloud 产品上，待核实。",
-                                "Whether users there can claim through the Cloud console or the benefits page and spend the "
-                                "credit on other Cloud products, without AI Studio, is unverified.",
+                                "能订方案、但 AI Studio 不在当地开放时，能否改从 Cloud 控制台或开发者计划权益页领取"
+                                "并花在其他 Cloud 产品上，待核实。",
+                                "Whether users there can claim through the Cloud console or the benefits page and s"
+                                "pend the credit on other Cloud products, without AI Studio, is unverified.",
                             ),
                         },
                         {
                             "b": ("生成式 AI 与排除项", "Generative AI and the exclusions list"),
                             "text": (
-                                "Discount Exclusions 通用列表里有「Generative AI」一项，而权益 FAQ 又点名可付 Gemini API 与 Agent "
-                                "Platform；Gemini API 以外的生成式 AI SKU 能否抵扣，待核实。",
-                                "The general Discount Exclusions list includes Generative AI, while the benefits FAQ names the "
-                                "Gemini API and Agent Platform; whether generative AI SKUs beyond the Gemini API are covered "
-                                "is unverified.",
+                                "Discount Exclusions 通用列表里有「Generative AI」一项，而权益 FAQ 又点名可付 Gemin"
+                                "i API 与 Agent Platform；Gemini API 以外的生成式 AI SKU 能否抵扣，待核实。",
+                                "The general Discount Exclusions list includes Generative AI, while the benefits FA"
+                                "Q names the Gemini API and Agent Platform; whether generative AI SKUs beyond the G"
+                                "emini API are covered is unverified.",
                             ),
                         },
                         {
                             "b": ("开发者计划地区表", "Developer Program region table"),
                             "text": (
-                                "开发者计划的可用地区页最后更新于 2025-05-05，早于权益并入 Google AI 方案；各地能否领高级权益以领取页面为准，待核实。",
-                                "The Developer Program's available-regions page was last updated on 5 May 2025, before the "
-                                "benefit moved to Google AI plans; which countries can claim premium benefits is unverified.",
+                                "开发者计划的可用地区页最后更新于 2025-05-05，早于权益并入 Google AI 方案；各地能否"
+                                "领高级权益以领取页面为准，待核实。",
+                                "The Developer Program's available-regions page was last updated on 5 May 2025, bef"
+                                "ore the benefit moved to Google AI plans; which countries can claim premium benefi"
+                                "ts is unverified.",
                             ),
                         },
                     ],
@@ -7622,10 +7691,6 @@ GUIDE_GOOGLE_AI_PLAN_CREDITS: dict = {
             "key": "sources",
             "short": ("来源", "Sources"),
             "h2": ("来源与参考", "Sources"),
-            "lead": (
-                "全部为 Google 官方页面。",
-                "All official Google pages.",
-            ),
             "blocks": [
                 {
                     "t": "refs",
@@ -7633,11 +7698,14 @@ GUIDE_GOOGLE_AI_PLAN_CREDITS: dict = {
                         {
                             "href": "https://developers.google.com/profile/help/benefits",
                             "kicker": ("Google for Developers", "Google for Developers"),
-                            "title": ("Google Developer Program Benefits FAQ", "Google Developer Program Benefits FAQ"),
+                            "title": (
+                                "Google Developer Program Benefits FAQ",
+                                "Google Developer Program Benefits FAQ",
+                            ),
                             "desc": (
                                 "各档 $10/$40/$100、发放日、美元计价、12 个月到期、适用产品与结算账号设置。",
-                                "$10, $40 and $100 by plan, issue dates, USD grants, 12-month expiry, eligible products and "
-                                "billing account settings.",
+                                "$10, $40 and $100 by plan, issue dates, USD grants, 12-month expiry, eligible prod"
+                                "ucts and billing account settings.",
                             ),
                         },
                         {
@@ -7646,8 +7714,8 @@ GUIDE_GOOGLE_AI_PLAN_CREDITS: dict = {
                             "title": ("Google Developer Program FAQ", "Google Developer Program FAQ"),
                             "desc": (
                                 "不回溯、不可多订阅叠加、旧版 Premium 须先取消、Prepay 余额与额度的关系。",
-                                "No retroactive grants, no stacking across subscriptions, cancelling legacy Premium, and "
-                                "how Prepay balances interact with credits.",
+                                "No retroactive grants, no stacking across subscriptions, cancelling legacy Premium"
+                                ", and how Prepay balances interact with credits.",
                             ),
                         },
                         {
@@ -7656,8 +7724,8 @@ GUIDE_GOOGLE_AI_PLAN_CREDITS: dict = {
                             "title": ("Google AI plans", "Google AI plans"),
                             "desc": (
                                 "AI Studio 内领取步骤、仅主订阅人、Plus 不含额度、与 Google One AI credits 不重叠。",
-                                "Claiming in AI Studio, primary subscriber only, none on Plus, separate from Google One AI "
-                                "credits.",
+                                "Claiming in AI Studio, primary subscriber only, none on Plus, separate from Google"
+                                " One AI credits.",
                             ),
                         },
                         {
@@ -7669,8 +7737,8 @@ GUIDE_GOOGLE_AI_PLAN_CREDITS: dict = {
                             ),
                             "desc": (
                                 "领取向导、$5 预充原因、额度用完后的扣费与家庭成员规则。",
-                                "The claim walkthrough, why $5 is needed, what happens when credits run out, and family "
-                                "members.",
+                                "The claim walkthrough, why $5 is needed, what happens when credits run out, and fa"
+                                "mily members.",
                             ),
                         },
                         {
@@ -7678,13 +7746,19 @@ GUIDE_GOOGLE_AI_PLAN_CREDITS: dict = {
                             "kicker": ("Gemini API", "Gemini API"),
                             "title": ("Billing", "Billing"),
                             "desc": (
-                                "Prepay 最低 $5、12 个月到期不退、余额为零返回 402、计费延迟与 $300 欢迎额度不适用。",
-                                "$5 minimum Prepay, 12-month non-refundable credit, 402 at zero balance, billing latency "
-                                "and the $300 welcome credit exclusion.",
+                                (
+                                    "Prepay 最低 $5、12 个月到期不退、余额为零返回 402、计费延迟与 $300 欢迎额度不"
+                                    "适用。"
+                                ),
+                                "$5 minimum Prepay, 12-month non-refundable credit, 402 at zero balance, billing la"
+                                "tency and the $300 welcome credit exclusion.",
                             ),
                         },
                         {
-                            "href": "https://blog.google/innovation-and-ai/technology/developers-tools/google-cloud-credits-gdp-ai-studio/",
+                            "href": (
+                                "https://blog.google/innovation-and-ai/technology/developers-tools/google-cloud-cre"
+                                "dits-gdp-ai-studio/"
+                            ),
                             "kicker": ("Google 官方博客", "Google blog"),
                             "title": (
                                 "Claim your Google Cloud Credits in Google AI Studio",
@@ -7692,7 +7766,8 @@ GUIDE_GOOGLE_AI_PLAN_CREDITS: dict = {
                             ),
                             "desc": (
                                 "2026-11-13 宣布领取流程并入 AI Studio，说明 12 个月有效与逐月累积。",
-                                "13 Nov 2026 announcement of claiming inside AI Studio, with 12-month validity and stacking.",
+                                "13 Nov 2026 announcement of claiming inside AI Studio, with 12-month validity and "
+                                "stacking.",
                             ),
                         },
                         {
@@ -7701,7 +7776,8 @@ GUIDE_GOOGLE_AI_PLAN_CREDITS: dict = {
                             "title": ("Google AI plans", "Google AI plans"),
                             "desc": (
                                 "方案对比表中的开发者计划额度一行，以及仅限个人账号的说明。",
-                                "The Developer Program credit row in the plan table, and the personal-accounts-only rule.",
+                                "The Developer Program credit row in the plan table, and the personal-accounts-only"
+                                " rule.",
                             ),
                         },
                         {
@@ -7760,10 +7836,6 @@ GUIDE_GOOGLE_AI_PLAN_CREDITS: dict = {
             "key": "related",
             "short": ("站内相关", "Related"),
             "h2": ("站内相关：Gemini 与 Google 的其他额度", "Related: other Gemini and Google credits"),
-            "lead": (
-                "条目页有一句话摘要和风险提示，专题页能对比其他 AI 额度。",
-                "Entries have the summary and risks; the category compares other AI credits.",
-            ),
             "blocks": [
                 {
                     "t": "links",
@@ -7774,21 +7846,16 @@ GUIDE_GOOGLE_AI_PLAN_CREDITS: dict = {
                             "kicker": ("AI 条目", "AI entry"),
                             "title": (
                                 "Google AI Studio 订阅者每月领 Google Cloud 额度：Pro $10、Ultra $40/$100",
-                                "Google AI Studio: monthly Cloud credits for subscribers, $10 on Pro and $40/$100 on Ultra",
+                                "Google AI Studio: monthly Cloud credits for subscribers, $10 on Pro and $40/$100 o"
+                                "n Ultra",
                             ),
-                            "desc": (
-                                "领取条件、步骤与风险提示。",
-                                "Requirements, steps and risks.",
-                            ),
+                            "desc": ("领取条件、步骤与风险提示。", "Requirements, steps and risks."),
                         },
                         {
                             "kind": "deal",
                             "id": "google-ai-student",
                             "kicker": ("AI 条目", "AI entry"),
-                            "title": (
-                                "Google AI 学生计划：12 个月免费",
-                                "Google AI student plan: 12 months free",
-                            ),
+                            "title": ("Google AI 学生计划：12 个月免费", "Google AI student plan: 12 months free"),
                             "desc": (
                                 "各地区送的是 Pro 还是 Plus、认证方式与到期续费。",
                                 "Pro or Plus by country, verification and renewal.",
@@ -7830,16 +7897,6 @@ GUIDE_GOOGLE_AI_PLAN_CREDITS: dict = {
                                 "Free model and search API credits with no subscription.",
                             ),
                         },
-                        {
-                            "kind": "cat",
-                            "slug": "ai",
-                            "kicker": ("专题页", "Category"),
-                            "title": ("AI 工具大全", "AI tools and credits"),
-                            "desc": (
-                                "免费额度、学生优惠与订阅附赠，按综合打分排序。",
-                                "Free credits, student offers and plan perks, ranked by our score.",
-                            ),
-                        },
                     ],
                 },
             ],
@@ -7849,6 +7906,7 @@ GUIDE_GOOGLE_AI_PLAN_CREDITS: dict = {
         "main": ("看全部 AI 优惠", "All AI deals"),
         "deal": ("Google AI 额度条目详情", "Google AI credits entry"),
     },
+    "modified": "2026-12-05",
 }
 
 
@@ -7882,41 +7940,33 @@ GUIDE_AI_STARTUP_CREDITS: dict = {
         "AI Startup Credits: Which Programs Need VC Funding",
     ),
     "desc": (
-        "Claude、OpenAI、Gemini、Grok、ElevenLabs、Modal、Pinecone 等 AI 初创额度按门槛分两类：不用融资就能直接申请的，"
-        "和要经 VC 或合作方的。逐家写清额度、条件与限制，并说明 AWS、Google、Microsoft 云额度能不能花在模型上。",
-        "AI startup credits from Anthropic, OpenAI, Google, xAI, ElevenLabs, Modal and more, split into programs you "
-        "can join without funding and ones that go through a VC or partner.",
+        "Claude、OpenAI、Gemini、Grok、ElevenLabs、Modal、Pinecone 等 AI 初创额度按门槛分两类：不用融资就能直接申请"
+        "的，和要经 VC 或合作方的。逐家写清额度、条件与限制，并说明 AWS、Google、Microsoft 云额度能不能花在模型上。",
+        "AI startup credits from Anthropic, OpenAI, Google, xAI, ElevenLabs, Modal and more, split into programs yo"
+        "u can join without funding and ones that go through a VC or partner.",
     ),
     "kicker": ("初创额度 · AI 模型与基础设施", "STARTUP CREDITS · AI MODELS & INFRA"),
     "crumb": ("AI 初创额度", "AI startup credits"),
     "lead": (
-        "做 AI 产品的初创公司，能拿的免费额度大多来自两条路：一类自己用公司邮箱和官网就能申请，另一类只发给"
-        "合作 VC、加速器投过的公司。这一页按这两类分开写清每家给什么、要什么条件、额度能花在哪里；"
-        "AWS、Google、Microsoft 的云额度只讲能不能用在模型上，开户与免费套餐细节见站内的云厂商对比指南。",
-        "Most free credits for AI startups come by one of two routes: programs you apply to yourself with a company "
-        "email and website, and programs that only reach companies backed by a partner VC or accelerator. This page "
-        "splits them that way and covers what each gives, who qualifies and where the credits can be spent. For AWS, "
-        "Google and Microsoft it only covers whether cloud credits reach AI models; sign-up and free tiers are in our "
-        "cloud comparison guide.",
+        "做 AI 产品的初创公司，能拿的免费额度大多来自两条路：一类自己用公司邮箱和官网就能申请，另一类只发给合作 VC"
+        "、加速器投过的公司。AWS、Google、Microsoft 的云额度只讲能不能用在模型上，开户与免费套餐细节见站内的云厂商"
+        "对比指南。",
+        "Most free credits for AI startups come by one of two routes: programs you apply to yourself with a company"
+        " email and website, and programs that only reach companies backed by a partner VC or accelerator. For AWS,"
+        " Google and Microsoft it only covers whether cloud credits reach AI models; sign-up and free tiers are in "
+        "our cloud comparison guide.",
     ),
     "read_note": (
-        "额度与条件只取各家官方页面（2026-12-05 读取）；官方没写清的标为「待核实」。初创计划随时会改，申请前以官方页面为准。",
-        "Amounts and conditions come only from each provider's official pages (read 5 Dec 2026); anything they don't "
-        "settle is marked as unverified. Programs change often, so check the official page before applying.",
+        "各家官方初创计划页，2026-12-05 读取；未写明的标待核实。",
+        "Each provider's official startup program pages, read 5 Dec 2026; anything not stated is marked unverified.",
     ),
-    "meta_note": (
-        "各家官方初创计划页，2026-12-05 读取",
-        "Official startup program pages, read 5 Dec 2026",
-    ),
+    "meta_note": ("各家官方初创计划页", "Official startup program pages"),
     "jump_aria": ("本页目录", "On this page"),
     "about": ("AI 初创公司额度计划", "AI startup credit programs"),
     "card": {
         "icon": "ai",
         "kicker": ("AI 初创额度", "AI STARTUP CREDITS"),
-        "title": (
-            "AI 初创额度：不用融资与需 VC 两类对照",
-            "AI startup credits: no funding needed vs VC-backed",
-        ),
+        "title": ("AI 初创额度：不用融资与需 VC 两类对照", "AI startup credits: no funding needed vs VC-backed"),
         "desc": (
             "Claude、OpenAI、Gemini、Grok 等逐家写清额度与门槛 →",
             "Claude, OpenAI, Gemini, Grok and more: amounts and who qualifies →",
@@ -7927,10 +7977,6 @@ GUIDE_AI_STARTUP_CREDITS: dict = {
             "key": "answer",
             "short": ("先说结论", "Answer"),
             "h2": ("先说结论：先看自己属于哪一类", "The short answer: know which route you're on"),
-            "lead": (
-                "三行看完再决定往哪一节翻。",
-                "Three lines, then jump to the section that fits.",
-            ),
             "blocks": [
                 {
                     "t": "answer",
@@ -7938,32 +7984,34 @@ GUIDE_AI_STARTUP_CREDITS: dict = {
                         {
                             "k": ("不用融资也能申请", "No funding needed"),
                             "v": (
-                                "Google for Startups Start 档 $2,000、AWS Activate Founders 最高 $5,000、Microsoft for "
-                                "Startups 验证后 $5,000 起，以及 ElevenLabs 创业资助、NVIDIA Inception、Pinecone、"
-                                "TinyFish Tier 1；Anthropic 的直接申请当期已满员、暂停受理。",
-                                "Google for Startups Start tier ($2,000), AWS Activate Founders (up to $5,000), Microsoft "
-                                "for Startups ($5,000 after verification), plus ElevenLabs grants, NVIDIA Inception, "
-                                "Pinecone and TinyFish Tier 1. Anthropic's direct cohort is full and closed for now.",
+                                "Google for Startups Start 档 $2,000、AWS Activate Founders 最高 $5,000、Microsoft "
+                                "for Startups 验证后 $5,000 起，以及 ElevenLabs 创业资助、NVIDIA Inception、Pinecon"
+                                "e、TinyFish Tier 1；Anthropic 的直接申请当期已满员、暂停受理。",
+                                "Google for Startups Start tier ($2,000), AWS Activate Founders (up to $5,000), Mic"
+                                "rosoft for Startups ($5,000 after verification), plus ElevenLabs grants, NVIDIA In"
+                                "ception, Pinecone and TinyFish Tier 1. Anthropic's direct cohort is full and close"
+                                "d for now.",
                             ),
                         },
                         {
                             "k": ("要 VC 或合作方", "Through a VC or partner"),
                             "v": (
-                                "OpenAI 与 Anthropic 的 API 额度、Google Scale 档、AWS Activate Portfolio、Modal、"
-                                "Cloudflare 的高档位与 TinyFish Tier 2，都要求合作 VC、加速器或指定融资阶段。",
-                                "API credits from OpenAI and Anthropic, Google's Scale tiers, AWS Activate Portfolio, "
-                                "Modal, Cloudflare's higher tiers and TinyFish Tier 2 all depend on a partner VC, an "
-                                "accelerator or a set funding stage.",
+                                "OpenAI 与 Anthropic 的 API 额度、Google Scale 档、AWS Activate Portfolio、Modal、C"
+                                "loudflare 的高档位与 TinyFish Tier 2，都要求合作 VC、加速器或指定融资阶段。",
+                                "API credits from OpenAI and Anthropic, Google's Scale tiers, AWS Activate Portfoli"
+                                "o, Modal, Cloudflare's higher tiers and TinyFish Tier 2 all depend on a partner VC"
+                                ", an accelerator or a set funding stage.",
                             ),
                         },
                         {
                             "k": ("最大的坑", "The big catch"),
                             "v": (
-                                "额度不一定能花在你想用的模型上：Google 额度不含第三方模型，Anthropic 额度不能在 AWS、"
-                                "Google Cloud、Azure 上用，Cloudflare 自 12 月 1 日起新入选的 Workers AI 不在额度内。",
-                                "Credits may not reach the model you want: Google's exclude third-party models, "
-                                "Anthropic's don't work on AWS, Google Cloud or Azure, and Cloudflare's no longer cover "
-                                "Workers AI for startups joining from 1 Dec.",
+                                "额度不一定能花在你想用的模型上：Google 额度不含第三方模型，Anthropic 额度不能在 AW"
+                                "S、Google Cloud、Azure 上用，Cloudflare 自 12 月 1 日起新入选的 Workers AI 不在额"
+                                "度内。",
+                                "Credits may not reach the model you want: Google's exclude third-party models, Ant"
+                                "hropic's don't work on AWS, Google Cloud or Azure, and Cloudflare's no longer cove"
+                                "r Workers AI for startups joining from 1 Dec.",
                             ),
                         },
                     ],
@@ -7985,100 +8033,99 @@ GUIDE_AI_STARTUP_CREDITS: dict = {
                         {
                             "b": ("Google for Startups Start 档", "Google for Startups, Start tier"),
                             "text": (
-                                "最高 $2,000 Google Cloud 额度，一年有效。面向成立 24 个月内、有可用 MVP 和清晰商业模式、"
-                                "打算近期找风投的技术初创；除试用外没领过 Google Cloud 额度。官方在融资档写明额度覆盖 "
-                                "Gemini 和 Gemma，Start 档是否同样覆盖未单独写明，待核实。",
-                                "Up to $2,000 in Google Cloud credits for a year, for tech startups founded within 24 "
-                                "months with a working MVP, a clear business model and plans to raise soon, and no "
-                                "Google Cloud credits beyond the trial. Google says its funded tiers cover Gemini and "
-                                "Gemma; whether the Start tier does is not stated and is unverified.",
+                                "最高 $2,000 Google Cloud 额度，一年有效。面向成立 24 个月内、有可用 MVP 和清晰商业"
+                                "模式、打算近期找风投的技术初创；除试用外没领过 Google Cloud 额度。",
+                                "Up to $2,000 in Google Cloud credits for a year, for tech startups founded within "
+                                "24 months with a working MVP, a clear business model and plans to raise soon, and "
+                                "no Google Cloud credits beyond the trial.",
                             ),
                         },
                         {
                             "b": ("AWS Activate Founders", "AWS Activate Founders"),
                             "text": (
-                                "面向自筹资金初创，起步 $1,000，部分可加到 $5,000。要求 B 轮前、成立 10 年内、有官网，"
-                                "AWS 账号须在 Paid Tier 计划。Activate 条款写明额度可抵扣 Bedrock 上第三方基础模型的费用。",
-                                "For self-funded startups: $1,000 to start, up to $5,000 for some. Pre-Series B, founded "
-                                "within 10 years, with a website and an AWS account on the Paid Tier plan. The Activate "
-                                "terms say credits can offset third-party foundation models on Bedrock.",
+                                "面向自筹资金初创，起步 $1,000，部分可加到 $5,000。要求 B 轮前、成立 10 年内、有官"
+                                "网，AWS 账号须在 Paid Tier 计划。",
+                                "For self-funded startups: $1,000 to start, up to $5,000 for some. Pre-Series B, fo"
+                                "unded within 10 years, with a website and an AWS account on the Paid Tier plan.",
                             ),
                         },
                         {
                             "b": ("Microsoft for Startups", "Microsoft for Startups"),
                             "text": (
-                                "通过申请后先给起步额度，企业验证后最多 $5,000，随 Azure 持续用量逐步解锁，累计最高 "
-                                "$150,000。官方列出的可用范围包括 Azure OpenAI 服务、Foundry Tools 和 Azure 机器学习；"
-                                "已在用其他云也可申请。",
-                                "Starter credits on approval, up to $5,000 after business verification, and up to "
-                                "$150,000 in total as Azure usage grows. Eligible services include Azure OpenAI, Foundry "
-                                "Tools and Azure Machine Learning; startups on another cloud can still apply.",
+                                "通过申请后先给起步额度，企业验证后最多 $5,000，随 Azure 持续用量逐步解锁，累计最高"
+                                " $150,000。已在用其他云也可申请。",
+                                "Starter credits on approval, up to $5,000 after business verification, and up to $"
+                                "150,000 in total as Azure usage grows. Startups on another cloud can still apply.",
                             ),
                         },
                         {
                             "b": ("ElevenLabs 创业资助", "ElevenLabs startup grants"),
                             "text": (
-                                "12 个月 Scale 套餐加 3,300 万字符，官方折算价值 $5,500 以上。要有变现计划和公司邮箱，"
-                                "员工少于 25 人；不接受一次性项目、面向 18 岁及以下用户的产品、代理商与咨询公司；滚动受理，"
-                                "一周内答复。",
-                                "Twelve months of the Scale plan and 33 million characters, valued at over $5,500. You "
-                                "need a monetization plan, a business email and fewer than 25 staff; one-off projects, "
-                                "products for users aged 18 or under, agencies and consultancies don't qualify. Rolling review, "
-                                "answer within a week.",
+                                "12 个月 Scale 套餐加 3,300 万字符，官方折算价值 $5,500 以上。要有变现计划和公司邮"
+                                "箱，员工少于 25 人；不接受一次性项目、面向 18 岁及以下用户的产品、代理商与咨询公司"
+                                "；滚动受理，一周内答复。",
+                                "Twelve months of the Scale plan and 33 million characters, valued at over $5,500. "
+                                "You need a monetization plan, a business email and fewer than 25 staff; one-off pr"
+                                "ojects, products for users aged 18 or under, agencies and consultancies don't qual"
+                                "ify. Rolling review, answer within a week.",
                             ),
                         },
                         {
                             "b": ("NVIDIA Inception", "NVIDIA Inception"),
                             "text": (
-                                "免费加入、不分融资阶段、无截止日期。要求公司已注册、成立不满 10 年、有官网和明确的 NVIDIA "
-                                "技术用途，申请要附商业计划书；加密货币相关公司不收。福利含 NVIDIA 与合作方的免费云额度，"
-                                "具体金额官方未公开。",
-                                "Free to join at any funding stage, with no deadline. The company must be incorporated, "
-                                "under 10 years old, with a website and a clear use for NVIDIA technology, and the "
-                                "application needs a pitch deck; crypto companies are excluded. Benefits include free "
-                                "cloud credits from NVIDIA and partners; amounts aren't published.",
+                                "免费加入、不分融资阶段、无截止日期。要求公司已注册、成立不满 10 年、有官网和明确的"
+                                " NVIDIA 技术用途，申请要附商业计划书；加密货币相关公司不收。福利含 NVIDIA 与合作方"
+                                "的免费云额度，具体金额官方未公开。",
+                                "Free to join at any funding stage, with no deadline. The company must be incorpora"
+                                "ted, under 10 years old, with a website and a clear use for NVIDIA technology, and"
+                                " the application needs a pitch deck; crypto companies are excluded. Benefits inclu"
+                                "de free cloud credits from NVIDIA and partners; amounts aren't published.",
                             ),
                         },
                         {
                             "b": ("Pinecone for Startups", "Pinecone for Startups"),
                             "text": (
-                                "员工少于 100 人、A 轮或更早即可申请，给免费的 Standard 档和 Pro Support，另有用量额度与"
-                                "折扣，额度金额官方未公开。",
-                                "For companies under 100 staff at Series A or earlier: free Standard tier and Pro "
-                                "Support, plus usage credits and discounts of unpublished size.",
+                                "员工少于 100 人、A 轮或更早即可申请，给免费的 Standard 档和 Pro Support，另有用量"
+                                "额度与折扣，额度金额官方未公开。",
+                                "For companies under 100 staff at Series A or earlier: free Standard tier and Pro S"
+                                "upport, plus usage credits and discounts of unpublished size.",
                             ),
                         },
                         {
                             "b": ("TinyFish Tier 1", "TinyFish Tier 1"),
                             "text": (
-                                "面向没进加速器、没拿投资、产品还没上线的独立团队：6 个月 TinySearch 与 TinyFetch 免费且"
-                                "限速提高 4 倍，每月 $100 钱包额度共 6 个月（不结转），官方估值最高 $7,000；需验证的公司邮箱域名。",
-                                "For independent, pre-production teams with no accelerator or investors: six months of "
-                                "free TinySearch and TinyFetch at 4x rate limits and $100 of wallet credit each month for "
-                                "six months (no rollover), valued at up to $7,000. A verified business email domain is "
-                                "required.",
+                                "面向没进加速器、没拿投资、产品还没上线的独立团队：6 个月 TinySearch 与 TinyFetch "
+                                "免费且限速提高 4 倍，每月 $100 钱包额度共 6 个月（不结转），官方估值最高 $7,000；"
+                                "需验证的公司邮箱域名。",
+                                "For independent, pre-production teams with no accelerator or investors: six months"
+                                " of free TinySearch and TinyFetch at 4x rate limits and $100 of wallet credit each"
+                                " month for six months (no rollover), valued at up to $7,000. A verified business e"
+                                "mail domain is required.",
                             ),
                         },
                         {
                             "b": ("Cloudflare for Startups Tier 3", "Cloudflare for Startups Tier 3"),
                             "text": (
-                                "$10k 额度、一年有效，档位写的是自筹资金或融资不足 $1M；但同页资格清单又写「B 轮以内、近 12 个月"
-                                "内有融资」，无融资能否通过待核实。AI 方面：12 月 1 日起新入选的初创 Workers AI 不在额度内，AI "
-                                "Gateway 也不抵扣；Workers、Vectorize、D1 等仍可用。",
-                                "$10k for a year; the tier says bootstrapped or under $1M raised, but the same page's "
-                                "checklist asks for funding up to Series B within the last 12 months, so whether unfunded "
-                                "teams pass is unverified. For AI: from 1 Dec, Workers AI isn't covered for new startups "
-                                "and AI Gateway never is; Workers, Vectorize and D1 still are.",
+                                "$10k 额度、一年有效，档位写的是自筹资金或融资不足 $1M。AI 方面：12 月 1 日起新入选"
+                                "的初创 Workers AI 不在额度内，AI Gateway 也不抵扣；Workers、Vectorize、D1 等仍可用"
+                                "。",
+                                "$10k for a year; the tier says bootstrapped or under $1M raised. For AI: from 1 De"
+                                "c, Workers AI isn't covered for new startups and AI Gateway never is; Workers, Vec"
+                                "torize and D1 still are.",
                             ),
                         },
                         {
-                            "b": ("Anthropic Claude Startups（暂停申请）", "Anthropic Claude Startups (closed for now)"),
+                            "b": (
+                                "Anthropic Claude Startups（暂停申请）",
+                                "Anthropic Claude Startups (closed for now)",
+                            ),
                             "text": (
-                                "官方页写明当期已满员、暂不接受新申请，可订阅通讯等下一期开放；在册成员可用合作方工具折扣与"
-                                "额度（官方称最高价值 $45,000），并参加隔周的 Applied AI 小组答疑。",
-                                "The official page says the current cohort is full and no new applications are being "
-                                "taken; you can subscribe to hear about the next one. Members get partner discounts and "
-                                "credits (up to $45,000 in value, per Anthropic) and biweekly Applied AI group sessions.",
+                                "官方页写明当期已满员、暂不接受新申请，可订阅通讯等下一期开放；在册成员可用合作方工"
+                                "具折扣与额度（官方称最高价值 $45,000），并参加隔周的 Applied AI 小组答疑。",
+                                "The official page says the current cohort is full and no new applications are bein"
+                                "g taken; you can subscribe to hear about the next one. Members get partner discoun"
+                                "ts and credits (up to $45,000 in value, per Anthropic) and biweekly Applied AI gro"
+                                "up sessions.",
                             ),
                         },
                     ],
@@ -8100,95 +8147,98 @@ GUIDE_AI_STARTUP_CREDITS: dict = {
                         {
                             "b": ("Anthropic：VC 合作网络", "Anthropic: VC partner network"),
                             "text": (
-                                "由 Anthropic 合作网络内的 VC 投资的公司，可能另得最高 $100K API 额度，经 VC 领取。额度只用于 "
-                                "Claude Console 的一方 API，不能在 AWS、Google Cloud、Azure 等第三方平台上用。",
-                                "Companies backed by a VC in Anthropic's partner network may get up to $100K in extra API "
-                                "credits, claimed through the VC. Credits only work on the first-party API via Claude "
-                                "Console, not on AWS, Google Cloud, Azure or other platforms.",
+                                "由 Anthropic 合作网络内的 VC 投资的公司，可能另得最高 $100K API 额度，经 VC 领取。"
+                                "额度只用于 Claude Console 的一方 API，不能在 AWS、Google Cloud、Azure 等第三方平台"
+                                "上用。",
+                                "Companies backed by a VC in Anthropic's partner network may get up to $100K in ext"
+                                "ra API credits, claimed through the VC. Credits only work on the first-party API v"
+                                "ia Claude Console, not on AWS, Google Cloud, Azure or other platforms.",
                             ),
                         },
                         {
                             "b": ("OpenAI for Startups", "OpenAI for Startups"),
                             "text": (
-                                "API 额度只经合作 VC 发放，官方举例 Thrive Capital、Sequoia、a16z、Kleiner Perkins、Conviction "
-                                "Partners；申请要 VC 给的专属推荐码、产品说明、公司邮箱和融资信息，金额官方未公开。用完自动转标准"
-                                "计费；也可能拿到更高速率限额和工程师支持。",
-                                "API credits only come through partner VCs, such as Thrive Capital, Sequoia, a16z, Kleiner "
-                                "Perkins and Conviction Partners. You need the VC's unique referral code, a product "
-                                "description, a business email and funding details; amounts aren't published. When "
-                                "credits run out billing switches to standard; rate-limit upgrades and engineer time may "
-                                "also be offered.",
+                                "API 额度只经合作 VC 发放，官方举例 Thrive Capital、Sequoia、a16z、Kleiner Perkins"
+                                "、Conviction Partners；申请要 VC 给的专属推荐码、产品说明、公司邮箱和融资信息，金"
+                                "额官方未公开。用完自动转标准计费；也可能拿到更高速率限额和工程师支持。",
+                                "API credits only come through partner VCs, such as Thrive Capital, Sequoia, a16z, "
+                                "Kleiner Perkins and Conviction Partners. You need the VC's unique referral code, a"
+                                " product description, a business email and funding details; amounts aren't publish"
+                                "ed. When credits run out billing switches to standard; rate-limit upgrades and eng"
+                                "ineer time may also be offered.",
                             ),
                         },
                         {
                             "b": ("Google for Startups Scale 档", "Google for Startups, Scale tiers"),
                             "text": (
-                                "面向 Pre-Seed、Seed 在近 5 年内、A 轮在近 12 个月内的风投支持初创：第一年 100% 抵扣最高 "
-                                "$100,000（AI 初创最高 $250,000），第二年 20% 抵扣再加最高 $100,000，合计最高 $200,000，AI 初创"
-                                "最高 $350,000。额度覆盖 Gemini 和 Gemma，第三方模型（含 Model Garden 与 Marketplace 上的）另行计费。"
-                                "私募、政府补助、众筹、天使与亲友投资不算 Scale 档的融资。",
-                                "For VC-backed startups with Pre-Seed or Seed in the last 5 years or Series A in the last "
-                                "12 months: year one covers 100% up to $100,000 ($250,000 for AI startups), year two 20% "
-                                "up to another $100,000, so up to $200,000 or $350,000 for AI. Credits cover Gemini and "
-                                "Gemma; third-party models, including those in Model Garden and Marketplace, are billed "
-                                "separately. Private equity, grants, crowdfunding, angel and friends-and-family money "
-                                "don't count for Scale.",
+                                "面向 Pre-Seed、Seed 在近 5 年内、A 轮在近 12 个月内的风投支持初创：第一年 100% 抵"
+                                "扣最高 $100,000（AI 初创最高 $250,000），第二年 20% 抵扣再加最高 $100,000，合计最"
+                                "高 $200,000，AI 初创最高 $350,000。额度覆盖 Gemini 和 Gemma，第三方模型（含 Model "
+                                "Garden 与 Marketplace 上的）另行计费。私募、政府补助、众筹、天使与亲友投资不算 Sca"
+                                "le 档的融资。",
+                                "For VC-backed startups with Pre-Seed or Seed in the last 5 years or Series A in th"
+                                "e last 12 months: year one covers 100% up to $100,000 ($250,000 for AI startups), "
+                                "year two 20% up to another $100,000, so up to $200,000 or $350,000 for AI. Credits"
+                                " cover Gemini and Gemma; third-party models, including those in Model Garden and M"
+                                "arketplace, are billed separately. Private equity, grants, crowdfunding, angel and"
+                                " friends-and-family money don't count for Scale.",
                             ),
                         },
                         {
                             "b": ("AWS Activate Portfolio", "AWS Activate Portfolio"),
                             "text": (
-                                "最高 $200,000，要 Activate Provider（加速器、天使投资人、VC 等）给的 Org ID；同样要求 B 轮前、"
-                                "成立 10 年内、账号在 Paid Tier。额度可用于 Bedrock 上的第三方模型。",
-                                "Up to $200,000 with an Org ID from an Activate Provider such as an accelerator, angel or "
-                                "VC; also pre-Series B, founded within 10 years, on the Paid Tier plan. Credits can be "
-                                "used on third-party models on Bedrock.",
+                                "最高 $200,000，要 Activate Provider（加速器、天使投资人、VC 等）给的 Org ID；同样"
+                                "要求 B 轮前、成立 10 年内、账号在 Paid Tier。",
+                                "Up to $200,000 with an Org ID from an Activate Provider such as an accelerator, an"
+                                "gel or VC; also pre-Series B, founded within 10 years, on the Paid Tier plan.",
                             ),
                         },
                         {
                             "b": ("Modal for Startups", "Modal for Startups"),
                             "text": (
-                                "Seed 到 A 轮：拿过 Modal 合作网络内任一 VC 的投资，或从任意基金融资超过 $1M；B 轮后或融资超过 "
-                                "$30M 另谈。额度可用于全部算力（含 GPU），不抵团队或企业订阅费，一年有效、一次性发放，金额按融资"
-                                "与进展定；要绑支付方式。没融资的可先用 Starter 每月 $30 免费算力。",
-                                "Seed to Series A: any amount from a VC in Modal's partner network, or over $1M from any "
-                                "fund; post-Series B or $30M+ is custom. Credits cover all compute including GPUs but not "
-                                "team or enterprise fees, last a year and are granted once; the amount depends on "
-                                "funding and traction, and a payment method is required. Without funding, the Starter "
-                                "plan's $30 of monthly compute is the fallback.",
+                                "Seed 到 A 轮：拿过 Modal 合作网络内任一 VC 的投资，或从任意基金融资超过 $1M；B 轮"
+                                "后或融资超过 $30M 另谈。额度可用于全部算力（含 GPU），不抵团队或企业订阅费，一年有"
+                                "效、一次性发放，金额按融资与进展定；要绑支付方式。没融资的可先用 Starter 每月 $30 "
+                                "免费算力。",
+                                "Seed to Series A: any amount from a VC in Modal's partner network, or over $1M fro"
+                                "m any fund; post-Series B or $30M+ is custom. Credits cover all compute including "
+                                "GPUs but not team or enterprise fees, last a year and are granted once; the amount"
+                                " depends on funding and traction, and a payment method is required. Without fundin"
+                                "g, the Starter plan's $30 of monthly compute is the fallback.",
                             ),
                         },
                         {
                             "b": ("xAI Grok for Startups", "xAI Grok for Startups"),
                             "text": (
-                                "一个额度池可用于 Grok、Grok Build、Grok Bot 和 Grok API，获批先发一部分，项目跑起来再解锁后续"
-                                "额度，金额按审核结果。站内条目按 2026-11-29 官方口径写为须已获融资；当天官网 FAQ 答案未展开，"
-                                "无融资能否申请待核实。",
-                                "One credit balance across Grok, Grok Build, Grok Bot and the Grok API, part released on "
-                                "approval and more as you build; the amount is set at review. Our entry, based on the "
-                                "official page on 29 Nov 2026, lists funding as required; the FAQ answers weren't "
-                                "readable on 5 Dec, so whether unfunded teams qualify is unverified.",
+                                "一个额度池可用于 Grok、Grok Build、Grok Bot 和 Grok API，获批先发一部分，项目跑起"
+                                "来再解锁后续额度，金额按审核结果。站内条目按 2026-11-29 官方口径写为须已获融资；当"
+                                "天官网 FAQ 答案未展开，无融资能否申请待核实。",
+                                "One credit balance across Grok, Grok Build, Grok Bot and the Grok API, part releas"
+                                "ed on approval and more as you build; the amount is set at review. Our entry, base"
+                                "d on the official page on 29 Nov 2026, lists funding as required; the FAQ answers "
+                                "weren't readable on 5 Dec, so whether unfunded teams qualify is unverified.",
                             ),
                         },
                         {
                             "b": ("Cloudflare Tier 2 / Tier 1", "Cloudflare Tier 2 / Tier 1"),
                             "text": (
-                                "Tier 2 $100k（融资不足 $5M），Tier 1 $350k（融资 $5M 以上），都要求由合作投资方投资；额度一年"
-                                "有效、不能延期，Workers AI 规则同上。",
-                                "Tier 2 is $100k (under $5M raised) and Tier 1 $350k ($5M+), both requiring an affiliated "
-                                "investor; credits last a year with no extension, and the Workers AI rule above applies.",
+                                "Tier 2 $100k（融资不足 $5M），Tier 1 $350k（融资 $5M 以上），都要求由合作投资方投"
+                                "资；额度一年有效、不能延期，Workers AI 规则同上。",
+                                "Tier 2 is $100k (under $5M raised) and Tier 1 $350k ($5M+), both requiring an affi"
+                                "liated investor; credits last a year with no extension, and the Workers AI rule ab"
+                                "ove applies.",
                             ),
                         },
                         {
                             "b": ("TinyFish Tier 2", "TinyFish Tier 2"),
                             "text": (
-                                "进过加速器或拿过 VC、天使投资的团队，不限产品阶段：一年 TinySearch 与 TinyFetch 免费且限速 4 倍，"
-                                "TinyAgent 与 TinyBrowser 24 个月五折，起步钱包 $500，官方估值最高 $12,000；要提供批次页、项目"
-                                "资料或融资新闻作证明。",
-                                "For teams in an accelerator or backed by VCs or angels, at any product stage: a year of "
-                                "free TinySearch and TinyFetch at 4x limits, 50% off TinyAgent and TinyBrowser for 24 "
-                                "months and $500 in the wallet, valued at up to $12,000. Proof such as a batch page, "
-                                "program profile or funding news is required.",
+                                "进过加速器或拿过 VC、天使投资的团队，不限产品阶段：一年 TinySearch 与 TinyFetch 免"
+                                "费且限速 4 倍，TinyAgent 与 TinyBrowser 24 个月五折，起步钱包 $500，官方估值最高 $"
+                                "12,000；要提供批次页、项目资料或融资新闻作证明。",
+                                "For teams in an accelerator or backed by VCs or angels, at any product stage: a ye"
+                                "ar of free TinySearch and TinyFetch at 4x limits, 50% off TinyAgent and TinyBrowse"
+                                "r for 24 months and $500 in the wallet, valued at up to $12,000. Proof such as a b"
+                                "atch page, program profile or funding news is required.",
                             ),
                         },
                     ],
@@ -8199,51 +8249,55 @@ GUIDE_AI_STARTUP_CREDITS: dict = {
             "key": "cloud",
             "short": ("云额度与模型", "Cloud & models"),
             "h2": ("云厂商的初创额度能不能花在模型上", "Can cloud startup credits pay for models?"),
-            "lead": (
-                "只讲模型这一面；免费套餐、新客试用与开户细节见云厂商对比指南。",
-                "Only the model side here; free tiers, trials and sign-up are in the cloud comparison guide.",
-            ),
             "blocks": [
                 {
                     "t": "list",
                     "items": [
                         {
-                            "b": ("Google：Gemini 可以，第三方模型不行", "Google: Gemini yes, third-party models no"),
+                            "b": (
+                                "Google：Gemini 可以，第三方模型不行",
+                                "Google: Gemini yes, third-party models no",
+                            ),
                             "text": (
-                                "初创额度只抵 Google 自有、按量计费的 Google Cloud 产品；Gemini、Gemma 在内，Model Garden 或 "
-                                "Marketplace 上的第三方模型（例如 Claude）另行计费，订阅制产品也不抵。",
-                                "Startup credits only cover Google's own pay-as-you-go Google Cloud products. Gemini and "
-                                "Gemma count; third-party models in Model Garden or Marketplace, Claude included, are "
-                                "billed separately, as are subscription products.",
+                                "初创额度只抵 Google 自有、按量计费的 Google Cloud 产品；Gemini、Gemma 在内，Model "
+                                "Garden 或 Marketplace 上的第三方模型（例如 Claude）另行计费，订阅制产品也不抵。",
+                                "Startup credits only cover Google's own pay-as-you-go Google Cloud products. Gemin"
+                                "i and Gemma count; third-party models in Model Garden or Marketplace, Claude inclu"
+                                "ded, are billed separately, as are subscription products.",
                             ),
                         },
                         {
-                            "b": ("AWS：Bedrock 上的第三方模型可以", "AWS: third-party models on Bedrock count"),
+                            "b": (
+                                "AWS：Bedrock 上的第三方模型可以",
+                                "AWS: third-party models on Bedrock count",
+                            ),
                             "text": (
-                                "Activate 条款写明额度可抵 Bedrock 第三方基础模型经 AWS Marketplace 产生的费用，官方举例包括 "
-                                "Anthropic、OpenAI、Mistral AI、Meta 的模型。",
+                                "Activate 条款写明额度可抵 Bedrock 第三方基础模型经 AWS Marketplace 产生的费用，官"
+                                "方举例包括 Anthropic、OpenAI、Mistral AI、Meta 的模型。",
                                 "The Activate terms say credits can offset AWS Marketplace charges for third-party "
-                                "foundation models on Bedrock; AWS names models from Anthropic, OpenAI, Mistral AI and "
-                                "Meta.",
+                                "foundation models on Bedrock; AWS names models from Anthropic, OpenAI, Mistral AI "
+                                "and Meta.",
                             ),
                         },
                         {
                             "b": ("Microsoft：Azure OpenAI 与 Foundry", "Microsoft: Azure OpenAI and Foundry"),
                             "text": (
-                                "官方 FAQ 把 Foundry Tools、Azure OpenAI 服务和 Azure 机器学习列为可用范围；具体哪些模型与计费"
-                                "方式在额度内，以 Azure 控制台为准。",
-                                "The FAQ lists Foundry Tools, Azure OpenAI and Azure Machine Learning as eligible; which "
-                                "models and billing types count is best checked in the Azure portal.",
+                                "官方 FAQ 把 Foundry Tools、Azure OpenAI 服务和 Azure 机器学习列为可用范围；具体哪"
+                                "些模型与计费方式在额度内，以 Azure 控制台为准。",
+                                "The FAQ lists Foundry Tools, Azure OpenAI and Azure Machine Learning as eligible; "
+                                "which models and billing types count is best checked in the Azure portal.",
                             ),
                         },
                         {
-                            "b": ("反过来：Anthropic 额度不进云", "The other way round: Anthropic credits stay off cloud"),
+                            "b": (
+                                "反过来：Anthropic 额度不进云",
+                                "The other way round: Anthropic credits stay off cloud",
+                            ),
                             "text": (
-                                "Claude Startups 的额度只用于 Claude Console 的一方 API；想在 Bedrock 或 Google Cloud 上用 Claude，"
-                                "得靠这两家自己的初创额度，而 Google 的额度不覆盖第三方模型。",
-                                "Claude Startups credits only work on the first-party API via Claude Console. To run "
-                                "Claude on Bedrock or Google Cloud you'd rely on those clouds' own credits, and Google's "
-                                "don't cover third-party models.",
+                                "Claude Startups 的额度只用于 Claude Console 的一方 API；想在 Bedrock 或 Google Clo"
+                                "ud 上用 Claude，得靠这两家自己的初创额度。",
+                                "Claude Startups credits only work on the first-party API via Claude Console. To ru"
+                                "n Claude on Bedrock or Google Cloud you'd rely on those clouds' own credits.",
                             ),
                         },
                     ],
@@ -8254,63 +8308,60 @@ GUIDE_AI_STARTUP_CREDITS: dict = {
             "key": "steps",
             "short": ("申请前准备", "Before applying"),
             "h2": ("申请前准备：几家都会问的东西", "Before you apply: what most programs ask for"),
-            "lead": (
-                "先把这些备齐，几家可以一起申请。",
-                "Get these ready and you can apply to several at once.",
-            ),
             "blocks": [
                 {
                     "t": "steps",
                     "items": [
                         {
                             "text": (
-                                "准备与官网同域名的公司邮箱：Google、Cloudflare、ElevenLabs、TinyFish 都写明不收个人邮箱；"
-                                "Google 还要求接收额度的 Google Cloud 账号由同域名用户管理。",
-                                "Set up an email on your website's domain: Google, Cloudflare, ElevenLabs and TinyFish all "
-                                "reject personal addresses, and Google wants the receiving Google Cloud account run by a "
-                                "user on that domain.",
+                                "准备与官网同域名的公司邮箱：Google、Cloudflare、ElevenLabs、TinyFish 都写明不收个"
+                                "人邮箱；Google 还要求接收额度的 Google Cloud 账号由同域名用户管理。",
+                                "Set up an email on your website's domain: Google, Cloudflare, ElevenLabs and TinyF"
+                                "ish all reject personal addresses, and Google wants the receiving Google Cloud acc"
+                                "ount run by a user on that domain.",
                             ),
                         },
                         {
                             "text": (
-                                "让官网能访问，并写清公司、团队与产品：Google 会筛查大量 AI 生成内容的网站，空站和占位页不受理；"
-                                "Cloudflare 还要看 LinkedIn、X 或 GitHub 上的公开动态。",
-                                "Get a live website that describes the company, team and product: Google screens out "
-                                "sites heavy with AI-generated content and won't consider empty or placeholder sites; "
-                                "Cloudflare also checks for a public LinkedIn, X or GitHub presence.",
+                                "让官网能访问，并写清公司、团队与产品：Google 会筛查大量 AI 生成内容的网站，空站和"
+                                "占位页不受理；Cloudflare 还要看 LinkedIn、X 或 GitHub 上的公开动态。",
+                                "Get a live website that describes the company, team and product: Google screens ou"
+                                "t sites heavy with AI-generated content and won't consider empty or placeholder si"
+                                "tes; Cloudflare also checks for a public LinkedIn, X or GitHub presence.",
                             ),
                         },
                         {
                             "text": (
-                                "确认公司注册与成立时间：NVIDIA Inception 要求已注册且不满 10 年，Google Start 档要求成立 24 个月内。",
-                                "Check incorporation and company age: NVIDIA Inception needs an incorporated company "
-                                "under 10 years old, and Google's Start tier one founded within 24 months.",
+                                "确认公司注册与成立时间：NVIDIA Inception 要求已注册且不满 10 年，Google Start 档要"
+                                "求成立 24 个月内。",
+                                "Check incorporation and company age: NVIDIA Inception needs an incorporated compan"
+                                "y under 10 years old, and Google's Start tier one founded within 24 months.",
                             ),
                         },
                         {
                             "text": (
-                                "提前建好账单账户和支付方式：Google 额度发到你填的 18 位账单账户 ID，AWS 账号要在 Paid Tier，"
-                                "Modal 与 Cloudflare 都要求绑支付方式，额度用完或到期会转正常扣费。",
-                                "Set up billing first: Google pays credits into the 18-character billing account ID you "
-                                "enter, AWS needs the Paid Tier plan, and Modal and Cloudflare require a payment method, "
-                                "with normal billing once credits run out or expire.",
+                                "提前建好账单账户和支付方式：Google 额度发到你填的 18 位账单账户 ID，AWS 账号要在 P"
+                                "aid Tier，Modal 与 Cloudflare 都要求绑支付方式，额度用完或到期会转正常扣费。",
+                                "Set up billing first: Google pays credits into the 18-character billing account ID"
+                                " you enter, AWS needs the Paid Tier plan, and Modal and Cloudflare require a payme"
+                                "nt method, with normal billing once credits run out or expire.",
                             ),
                         },
                         {
                             "text": (
-                                "拿过投资的，先问投资方要合作凭证：OpenAI 要 VC 给的推荐码，AWS Portfolio 要 Org ID，Anthropic "
-                                "的 VC 额度经 VC 领取。",
-                                "If you're funded, ask your investor for the partner credential first: OpenAI needs the "
-                                "VC's referral code, AWS Portfolio an Org ID, and Anthropic's VC credits are claimed "
-                                "through the VC.",
+                                "拿过投资的，先问投资方要合作凭证：OpenAI 要 VC 给的推荐码，AWS Portfolio 要 Org ID"
+                                "，Anthropic 的 VC 额度经 VC 领取。",
+                                "If you're funded, ask your investor for the partner credential first: OpenAI needs"
+                                " the VC's referral code, AWS Portfolio an Org ID, and Anthropic's VC credits are c"
+                                "laimed through the VC.",
                             ),
                         },
                         {
                             "text": (
-                                "记下到期日：Cloudflare 和 Modal 的额度一年有效且不能延期，ElevenLabs 资助 12 个月后或字符用完即"
-                                "转回 Free。",
-                                "Note expiry dates: Cloudflare and Modal credits last a year with no extension, and the "
-                                "ElevenLabs grant reverts to Free after 12 months or once characters run out.",
+                                "记下到期日：Cloudflare 和 Modal 的额度一年有效且不能延期，ElevenLabs 资助 12 个月"
+                                "后或字符用完即转回 Free。",
+                                "Note expiry dates: Cloudflare and Modal credits last a year with no extension, and"
+                                " the ElevenLabs grant reverts to Free after 12 months or once characters run out.",
                             ),
                         },
                     ],
@@ -8321,10 +8372,6 @@ GUIDE_AI_STARTUP_CREDITS: dict = {
             "key": "caution",
             "short": ("待核实", "Unverified"),
             "h2": ("动手前的提醒与待核实", "Before you start, and what's unverified"),
-            "lead": (
-                "官方页面没写清的，先不当真。",
-                "Where the official pages are silent, don't assume.",
-            ),
             "blocks": [
                 {
                     "t": "tip",
@@ -8333,8 +8380,8 @@ GUIDE_AI_STARTUP_CREDITS: dict = {
                     "text": (
                         "Google、Cloudflare、ElevenLabs、TinyFish 都写明额度不得转让、拆分或转售，违反会终止额度；"
                         "一家公司通常只能申请一次。",
-                        "Google, Cloudflare, ElevenLabs and TinyFish all forbid transferring, splitting or reselling "
-                        "credits, and doing so ends them; usually each company can apply only once.",
+                        "Google, Cloudflare, ElevenLabs and TinyFish all forbid transferring, splitting or resellin"
+                        "g credits, and doing so ends them; usually each company can apply only once.",
                     ),
                 },
                 {
@@ -8343,48 +8390,49 @@ GUIDE_AI_STARTUP_CREDITS: dict = {
                         {
                             "b": ("Anthropic 的 Team 年卡与 $1,000", "Anthropic's free Team year and $1,000"),
                             "text": (
-                                "TechCrunch 2026-10-06 报道过 Claude Startups 扩容：免费一年 Claude Team（最多 5 个高级席位）加 "
-                                "$1,000 API 额度，成立 5 年内或近 2 年内融过资即可申请；2026-12-05 官方页只写当期满员、合作方"
-                                "优惠最高 $45,000，未列这些数字，下一期是否沿用待核实。",
-                                "TechCrunch reported on 6 Oct 2026 that Claude Startups added a free year of Claude Team "
-                                "(up to 5 premium seats) and $1,000 in API credits for companies founded in the last 5 "
-                                "years or funded in the last 2; the official page on 5 Dec 2026 only says the cohort is "
-                                "full and lists partner offers worth up to $45,000, so whether the next cohort keeps "
-                                "those terms is unverified.",
+                                "TechCrunch 2026-10-06 报道过 Claude Startups 扩容：免费一年 Claude Team（最多 5 个"
+                                "高级席位）加 $1,000 API 额度，成立 5 年内或近 2 年内融过资即可申请；2026-12-05 官"
+                                "方页只写当期满员、合作方优惠最高 $45,000，未列这些数字，下一期是否沿用待核实。",
+                                "TechCrunch reported on 6 Oct 2026 that Claude Startups added a free year of Claude"
+                                " Team (up to 5 premium seats) and $1,000 in API credits for companies founded in t"
+                                "he last 5 years or funded in the last 2; the official page on 5 Dec 2026 only says"
+                                " the cohort is full and lists partner offers worth up to $45,000, so whether the n"
+                                "ext cohort keeps those terms is unverified.",
                             ),
                         },
                         {
                             "b": ("Google Start 档能否用于 Gemini", "Google Start tier and Gemini"),
                             "text": (
                                 "官方只在融资档写明覆盖 Gemini 和 Gemma，Start 档未单独说明，待核实。",
-                                "Gemini and Gemma coverage is only stated for the funded tiers; the Start tier is "
-                                "unverified.",
+                                "Gemini and Gemma coverage is only stated for the funded tiers; the Start tier is u"
+                                "nverified.",
                             ),
                         },
                         {
                             "b": ("Cloudflare Tier 3 的融资要求", "Cloudflare Tier 3 funding rule"),
                             "text": (
                                 "档位写自筹资金可申请，资格清单又写近 12 个月内有融资，两处口径不一，待核实。",
-                                "The tier says bootstrapped teams qualify while the checklist asks for funding in the "
-                                "last 12 months; the two don't match and it's unverified.",
+                                "The tier says bootstrapped teams qualify while the checklist asks for funding in t"
+                                "he last 12 months; the two don't match and it's unverified.",
                             ),
                         },
                         {
                             "b": ("未公开的金额", "Unpublished amounts"),
                             "text": (
-                                "OpenAI、Modal、Pinecone、NVIDIA Inception 与 xAI 的额度金额官方未公开，以审核结果为准。",
-                                "OpenAI, Modal, Pinecone, NVIDIA Inception and xAI don't publish amounts; they're set "
-                                "at review.",
+                                "OpenAI、Modal、Pinecone、NVIDIA Inception 与 xAI 的额度金额官方未公开，以审核结果"
+                                "为准。",
+                                "OpenAI, Modal, Pinecone, NVIDIA Inception and xAI don't publish amounts; they're s"
+                                "et at review.",
                             ),
                         },
                         {
                             "b": ("中国大陆团队", "Teams in mainland China"),
                             "text": (
-                                "Google 要求所在地区已正式开通 Google Cloud，Anthropic、OpenAI 也受各自服务地区限制；大陆注册公司"
-                                "能否申请，各家均未单独说明，待核实。",
-                                "Google requires a region where Google Cloud is generally available, and Anthropic and "
-                                "OpenAI have their own supported regions; none says whether a mainland China company can "
-                                "apply, so it's unverified.",
+                                "Google 要求所在地区已正式开通 Google Cloud，Anthropic、OpenAI 也受各自服务地区限制"
+                                "；大陆注册公司能否申请，各家均未单独说明，待核实。",
+                                "Google requires a region where Google Cloud is generally available, and Anthropic "
+                                "and OpenAI have their own supported regions; none says whether a mainland China co"
+                                "mpany can apply, so it's unverified.",
                             ),
                         },
                     ],
@@ -8395,10 +8443,6 @@ GUIDE_AI_STARTUP_CREDITS: dict = {
             "key": "sources",
             "short": ("来源", "Sources"),
             "h2": ("来源与参考", "Sources"),
-            "lead": (
-                "均为各家官方页面；TechCrunch 报道只作线索。",
-                "Official pages throughout; the TechCrunch report is a lead only.",
-            ),
             "blocks": [
                 {
                     "t": "refs",
@@ -8408,9 +8452,10 @@ GUIDE_AI_STARTUP_CREDITS: dict = {
                             "kicker": ("Anthropic 官方", "Anthropic"),
                             "title": ("Claude for Startups program", "Claude for Startups program"),
                             "desc": (
-                                "当期满员暂停申请、合作方优惠最高 $45,000、VC 合作网络最高 $100K API 额度、只用于一方 API。",
-                                "Cohort full, partner offers up to $45,000, up to $100K API credits via partner VCs, "
-                                "first-party API only.",
+                                "当期满员暂停申请、合作方优惠最高 $45,000、VC 合作网络最高 $100K API 额度、只用于一"
+                                "方 API。",
+                                "Cohort full, partner offers up to $45,000, up to $100K API credits via partner VCs"
+                                ", first-party API only.",
                             ),
                         },
                         {
@@ -8425,7 +8470,10 @@ GUIDE_AI_STARTUP_CREDITS: dict = {
                         {
                             "href": "https://cloud.google.com/startup/benefits",
                             "kicker": ("Google Cloud 官方", "Google Cloud"),
-                            "title": ("Startups program eligibility and benefits", "Startups program eligibility and benefits"),
+                            "title": (
+                                "Startups program eligibility and benefits",
+                                "Startups program eligibility and benefits",
+                            ),
                             "desc": (
                                 "Start 档与 Scale 档的资格和额度，第三方模型不在额度内。",
                                 "Start and Scale tier eligibility and credits; third-party models excluded.",
@@ -8446,8 +8494,8 @@ GUIDE_AI_STARTUP_CREDITS: dict = {
                             "title": ("Microsoft for Startups", "Microsoft for Startups"),
                             "desc": (
                                 "验证后 $5,000、累计最高 $150,000，可用于 Azure OpenAI 与 Foundry Tools。",
-                                "$5,000 after verification, up to $150,000 in total, usable on Azure OpenAI and Foundry "
-                                "Tools.",
+                                "$5,000 after verification, up to $150,000 in total, usable on Azure OpenAI and Fou"
+                                "ndry Tools.",
                             ),
                         },
                         {
@@ -8539,10 +8587,6 @@ GUIDE_AI_STARTUP_CREDITS: dict = {
             "key": "related",
             "short": ("站内相关", "Related"),
             "h2": ("站内相关：初创额度与免费额度", "Related: startup and free credits"),
-            "lead": (
-                "条目页有一句话摘要和风险提示，指南能对比同类额度。",
-                "Entries carry the summary and risks; the guides compare similar credits.",
-            ),
             "blocks": [
                 {
                     "t": "links",
@@ -8575,7 +8619,10 @@ GUIDE_AI_STARTUP_CREDITS: dict = {
                                 "Modal Starter：每月 $30 免费算力",
                                 "Modal Starter: $30 of free compute a month",
                             ),
-                            "desc": ("没融资时的替代：GPU 按秒计费。", "The fallback without funding: GPUs billed by the second."),
+                            "desc": (
+                                "没融资时的替代：GPU 按秒计费。",
+                                "The fallback without funding: GPUs billed by the second.",
+                            ),
                         },
                         {
                             "kind": "deal",
@@ -8595,7 +8642,10 @@ GUIDE_AI_STARTUP_CREDITS: dict = {
                                 "Adobe for Startups：初创免费用 12 个月 Firefly Pro Plus 等",
                                 "Adobe for Startups: 12 months of Firefly Pro Plus and more",
                             ),
-                            "desc": ("同样面向初创的 AI 创作工具计划。", "Another startup program, for AI creative tools."),
+                            "desc": (
+                                "同样面向初创的 AI 创作工具计划。",
+                                "Another startup program, for AI creative tools.",
+                            ),
                         },
                         {
                             "kind": "guide",
@@ -8614,21 +8664,11 @@ GUIDE_AI_STARTUP_CREDITS: dict = {
                             "kind": "guide",
                             "slug": "free-ai-api-credits",
                             "kicker": ("AI 额度指南", "AI credits guide"),
-                            "title": (
-                                "2026 免费 AI API 额度盘点",
-                                "Free AI API credits in 2026",
-                            ),
+                            "title": ("2026 免费 AI API 额度盘点", "Free AI API credits in 2026"),
                             "desc": (
                                 "不用公司身份、个人就能领的模型 API 额度。",
                                 "Model API credits you can get as an individual.",
                             ),
-                        },
-                        {
-                            "kind": "cat",
-                            "slug": "ai",
-                            "kicker": ("专题页", "Category"),
-                            "title": ("AI 工具与额度", "AI tools and credits"),
-                            "desc": ("全部在效 AI 优惠，按综合打分排序。", "Every live AI deal, ranked by our score."),
                         },
                     ],
                 },
@@ -8640,6 +8680,7 @@ GUIDE_AI_STARTUP_CREDITS: dict = {
         "cat": ("看全部 AI 工具与额度", "All AI deals"),
         "deal": ("ElevenLabs 创业资助详情", "ElevenLabs grant details"),
     },
+    "modified": "2026-12-05",
 }
 
 # ---------------------------------------------------------------- 常青指南页：WinXDVD 圣诞日历 2026（2026-12-05）
@@ -8667,42 +8708,37 @@ GUIDE_WINXDVD_XMAS: dict = {
         "WinXDVD Christmas Giveaway 2026: 22 Free Apps Until Dec 28",
     ),
     "desc": (
-        "Digiarty（WinXDVD）圣诞日历 2026 联合 13 个品牌送 22 款 Windows 软件，分两轮：12/1–14 主打 WinX "
-        "MediaTrans，12/15–28 主打 WinX DVD Copy Pro，美西时间 12/28 23:59 截止。这页按官方活动页列出每款的"
-        "授权时长、更新规则与领取方式。",
-        "Digiarty's WinXDVD Christmas giveaway hands out 22 Windows apps in two rounds until 28 Dec 2026, "
-        "11:59 p.m. PST. License terms and how to claim each one.",
+        "Digiarty（WinXDVD）圣诞日历 2026 联合 13 个品牌送 22 款 Windows 软件，分两轮：12/1–14 主打 WinX MediaTrans"
+        "，12/15–28 主打 WinX DVD Copy Pro，美西时间 12/28 23:59 截止。这页按官方活动页列出每款的授权时长、更新规则"
+        "与领取方式。",
+        "Digiarty's WinXDVD Christmas giveaway hands out 22 Windows apps in two rounds until 28 Dec 2026, 11:59 p.m"
+        ". PST. License terms and how to claim each one.",
     ),
     "kicker": ("软件限免 · 限时活动", "SOFTWARE FREEBIES · LIMITED TIME"),
     "crumb": ("WinXDVD 圣诞日历 2026", "WinXDVD Christmas giveaway"),
     "lead": (
-        "WinXDVD 是 Digiarty 旗下做 DVD 与视频工具的品牌，每年 12 月办一次圣诞赠送。2026 年这一届和 13 个"
-        "软件品牌合作，送出 20 款合作方软件加 2 款自家软件，官方标称总值 $1029，全部截止于美西时间 "
-        "2026-12-28 23:59（北京时间 12-29 15:59）。赠品版大多不含免费升级，部分只有 6 个月或 1 年授权，"
-        "这一页按官方活动页把每款的条件摆清楚，再给领取步骤。",
-        "WinXDVD is Digiarty's brand for DVD and video tools, and it runs a Christmas giveaway every December. "
-        "The 2026 edition, with 13 partner brands, offers 20 partner apps plus 2 of its own, valued at $1,029 in "
-        "total by WinXDVD, and everything ends on 28 Dec 2026 at 11:59 p.m. PST. Most giveaway copies come "
-        "without free upgrades and some last only 6 or 12 months, so this page lists each app's terms from the "
-        "official page, then the steps.",
+        "WinXDVD 是 Digiarty 旗下做 DVD 与视频工具的品牌，每年 12 月办一次圣诞赠送。2026 年这一届和 13 个软件品牌合"
+        "作，送出 20 款合作方软件加 2 款自家软件，官方标称总值 $1029，全部截止于美西时间 2026-12-28 23:59（北京时间"
+        " 12-29 15:59）。赠品版大多不含免费升级，部分只有 6 个月或 1 年授权。",
+        "WinXDVD is Digiarty's brand for DVD and video tools, and it runs a Christmas giveaway every December. The "
+        "2026 edition, with 13 partner brands, offers 20 partner apps plus 2 of its own, valued at $1,029 in total "
+        "by WinXDVD, and everything ends on 28 Dec 2026 at 11:59 p.m. PST. Most giveaway copies come without free u"
+        "pgrades and some last only 6 or 12 months.",
     ),
     "read_note": (
-        "赠品清单、授权条款、领取方式与截止时间均取自 WinXDVD 官方圣诞活动页（2026-12-05 读取）；官方没写清"
-        "的地方标为「待核实」。赠品与库存随时会变，以活动页为准。",
-        "The app list, license terms, claim steps and deadline come from WinXDVD's official Christmas page "
-        "(read 5 Dec 2026); anything it doesn't settle is marked as unverified. Gifts and stock can change, so "
-        "the official page has the final word.",
+        "WinXDVD 官方圣诞活动页，2026-12-05 读取；未写明的标待核实。",
+        "WinXDVD's official Christmas page, read 5 Dec 2026; anything not stated is marked unverified.",
     ),
-    "meta_note": (
-        "WinXDVD 官方活动页，2026-12-05 读取",
-        "WinXDVD official giveaway page, read 5 Dec 2026",
-    ),
+    "meta_note": ("WinXDVD 官方活动页", "WinXDVD official giveaway page"),
     "jump_aria": ("本页目录", "On this page"),
     "about": ("WinXDVD 圣诞软件赠送活动 2026", "WinXDVD Christmas software giveaway 2026"),
     "card": {
         "icon": "software",
         "kicker": ("软件限免指南", "SOFTWARE FREEBIES"),
-        "title": ("WinXDVD 圣诞日历 2026：22 款软件（至 12/28）", "WinXDVD Christmas giveaway: 22 apps (to 28 Dec)"),
+        "title": (
+            "WinXDVD 圣诞日历 2026：22 款软件（至 12/28）",
+            "WinXDVD Christmas giveaway: 22 apps (to 28 Dec)",
+        ),
         "desc": (
             "两轮清单、授权时长、领取步骤与截止时间 →",
             "Both rounds, license terms, claim steps and the deadline →",
@@ -8713,10 +8749,6 @@ GUIDE_WINXDVD_XMAS: dict = {
             "key": "answer",
             "short": ("先说结论", "Answer"),
             "h2": ("先说结论：12/28 前分两轮领，先看授权时长", "The short answer: two rounds, ends 28 Dec"),
-            "lead": (
-                "三行看完再决定要不要往下走。",
-                "Three lines, then decide whether to read on.",
-            ),
             "blocks": [
                 {
                     "t": "answer",
@@ -8724,28 +8756,28 @@ GUIDE_WINXDVD_XMAS: dict = {
                         {
                             "k": ("截止时间", "Deadline"),
                             "v": (
-                                "2026-12-28 23:59 PST（北京时间 2026-12-29 15:59）；第一轮 12/1–14，第二轮 12/15–28，"
-                                "两轮的赠品不重复。",
-                                "28 Dec 2026, 11:59 p.m. PST. Round 1 runs 1–14 Dec and Round 2 runs 15–28 Dec, with "
-                                "different gifts in each.",
+                                "2026-12-28 23:59 PST（北京时间 2026-12-29 15:59）；第一轮 12/1–14，第二轮 12/15–28"
+                                "，两轮的赠品不重复。",
+                                "28 Dec 2026, 11:59 p.m. PST. Round 1 runs 1–14 Dec and Round 2 runs 15–28 Dec, wit"
+                                "h different gifts in each.",
                             ),
                         },
                         {
                             "k": ("给什么", "What you get"),
                             "v": (
-                                "自家 WinX MediaTrans（第一轮）与 WinX DVD Copy Pro（第二轮），外加每轮 10 款合作方软件；"
-                                "全是 Windows 软件，活动页没有 Mac 版。",
-                                "WinXDVD's own WinX MediaTrans (Round 1) and WinX DVD Copy Pro (Round 2), plus 10 partner "
-                                "apps per round; all Windows software, with no Mac versions listed.",
+                                "自家 WinX MediaTrans（第一轮）与 WinX DVD Copy Pro（第二轮），外加每轮 10 款合作方"
+                                "软件；全是 Windows 软件，活动页没有 Mac 版。",
+                                "WinXDVD's own WinX MediaTrans (Round 1) and WinX DVD Copy Pro (Round 2), plus 10 p"
+                                "artner apps per round; all Windows software, with no Mac versions listed.",
                             ),
                         },
                         {
                             "k": ("最大的坑", "The big catch"),
                             "v": (
-                                "大多不含免费升级，活动结束后也不支持免费重装；Glary、Driver Booster 等只有 6–12 个月；"
-                                "每款每天限量。",
-                                "Most copies get no free upgrades and no free reinstall after the event; Glary, Driver "
-                                "Booster and a few others last only 6 to 12 months; copies are capped daily.",
+                                "大多不含免费升级，活动结束后也不支持免费重装；Glary、Driver Booster 等只有 6–12 个"
+                                "月；每款每天限量。",
+                                "Most copies get no free upgrades and no free reinstall after the event; Glary, Dri"
+                                "ver Booster and a few others last only 6 to 12 months; copies are capped daily.",
                             ),
                         },
                     ],
@@ -8755,10 +8787,9 @@ GUIDE_WINXDVD_XMAS: dict = {
         {
             "key": "how",
             "short": ("活动规则", "The rules"),
-            "h2": ("活动怎么走：两轮、每日限量、按期激活", "How it works: two rounds, daily caps, activate in time"),
-            "lead": (
-                "以下取自活动页正文与 FAQ。",
-                "From the page itself and its FAQ.",
+            "h2": (
+                "活动怎么走：两轮、每日限量、按期激活",
+                "How it works: two rounds, daily caps, activate in time",
             ),
             "blocks": [
                 {
@@ -8767,18 +8798,19 @@ GUIDE_WINXDVD_XMAS: dict = {
                         {
                             "b": ("两轮", "Two rounds"),
                             "text": (
-                                "第一轮 12/1–14 主打 WinX MediaTrans，第二轮 12/15–28 主打 WinX DVD Copy Pro，每轮另有 "
-                                "10 款合作方赠品；两轮切换的具体时刻与时区页面没写，待核实。",
-                                "Round 1 (1–14 Dec) features WinX MediaTrans and Round 2 (15–28 Dec) WinX DVD Copy Pro, "
-                                "each with 10 partner gifts. The exact switch-over time and time zone aren't stated.",
+                                "第一轮 12/1–14 主打 WinX MediaTrans，第二轮 12/15–28 主打 WinX DVD Copy Pro，每轮"
+                                "另有 10 款合作方赠品。",
+                                "Round 1 (1–14 Dec) features WinX MediaTrans and Round 2 (15–28 Dec) WinX DVD Copy "
+                                "Pro, each with 10 partner gifts.",
                             ),
                         },
                         {
                             "b": ("每日限量", "Daily caps"),
                             "text": (
-                                "MediaTrans 每天 1000 份，合作方赠品卡片上显示当天或总剩余份数，领完要等下一天或换下一款。",
-                                "MediaTrans has 1,000 copies a day, and each partner card shows copies left for the day "
-                                "or in stock; once they run out, wait for the next day.",
+                                "MediaTrans 每天 1000 份，合作方赠品卡片上显示当天或总剩余份数，领完要等下一天或换"
+                                "下一款。",
+                                "MediaTrans has 1,000 copies a day, and each partner card shows copies left for the"
+                                " day or in stock; once they run out, wait for the next day.",
                             ),
                         },
                         {
@@ -8786,25 +8818,27 @@ GUIDE_WINXDVD_XMAS: dict = {
                             "text": (
                                 "FAQ 要求在活动期内完成注册；Donemax Recorder 注册期限到 2027-01-05，OCR Reader 到 "
                                 "2027-01-15。活动结束后不提供免费更新与重装。",
-                                "The FAQ says to register during the campaign; Donemax Recorder allows registration until "
-                                "5 Jan 2027 and OCR Reader until 15 Jan 2027. No free updates or reinstalls afterwards.",
+                                "The FAQ says to register during the campaign; Donemax Recorder allows registration"
+                                " until 5 Jan 2027 and OCR Reader until 15 Jan 2027. No free updates or reinstalls "
+                                "afterwards.",
                             ),
                         },
                         {
                             "b": ("售后找原厂", "Support from each vendor"),
                             "text": (
                                 "WinXDVD 只负责活动页和自家软件；合作方软件的安装、激活问题要找各自厂商。",
-                                "WinXDVD runs the page and its own apps only; installation or activation problems with "
-                                "partner apps go to that vendor.",
+                                "WinXDVD runs the page and its own apps only; installation or activation problems w"
+                                "ith partner apps go to that vendor.",
                             ),
                         },
                         {
                             "b": ("页内付费促销", "A paid offer on the same page"),
                             "text": (
-                                "活动页同时在卖 Winxvideo AI 终身版（$39.95，标原价 $89.95），这是付费购买，不属于赠品，"
-                                "领取赠品也不需要买它。",
-                                "The page also sells a Winxvideo AI lifetime license ($39.95, listed down from $89.95). "
-                                "That is a paid purchase, not one of the gifts, and none of the gifts require it.",
+                                "活动页同时在卖 Winxvideo AI 终身版（$39.95，标原价 $89.95），这是付费购买，不属于"
+                                "赠品，领取赠品也不需要买它。",
+                                "The page also sells a Winxvideo AI lifetime license ($39.95, listed down from $89."
+                                "95). That is a paid purchase, not one of the gifts, and none of the gifts require "
+                                "it.",
                             ),
                         },
                     ],
@@ -8814,10 +8848,9 @@ GUIDE_WINXDVD_XMAS: dict = {
         {
             "key": "round1",
             "short": ("第一轮", "Round 1"),
-            "h2": ("第一轮（12/1–14）：MediaTrans 与 10 款合作方软件", "Round 1 (1–14 Dec): MediaTrans and 10 partner apps"),
-            "lead": (
-                "授权时长与更新规则按活动页卡片与弹窗说明。",
-                "License length and update terms as shown on each card and its pop-up.",
+            "h2": (
+                "第一轮（12/1–14）：MediaTrans 与 10 款合作方软件",
+                "Round 1 (1–14 Dec): MediaTrans and 10 partner apps",
             ),
             "blocks": [
                 {
@@ -8826,61 +8859,62 @@ GUIDE_WINXDVD_XMAS: dict = {
                         {
                             "b": ("WinX MediaTrans", "WinX MediaTrans"),
                             "text": (
-                                "iPhone / iPad 与 Windows 电脑之间传照片、视频、音乐，不用 iTunes；终身授权、无免费更新，"
-                                "活动页直接给下载与注册码。赠品版版本号页面未写，待核实。",
-                                "Moves photos, video and music between an iPhone or iPad and a Windows PC without iTunes; "
-                                "lifetime license, no free updates, with the download and code on the page. The "
-                                "giveaway version number isn't stated.",
+                                "iPhone / iPad 与 Windows 电脑之间传照片、视频、音乐，不用 iTunes；终身授权、无免费"
+                                "更新，活动页直接给下载与注册码。",
+                                "Moves photos, video and music between an iPhone or iPad and a Windows PC without i"
+                                "Tunes; lifetime license, no free updates, with the download and code on the page.",
                             ),
                         },
                         {
                             "b": ("OnlineTV 20", "OnlineTV 20"),
                             "text": (
                                 "电脑上看、录网络电视与电台；终身授权、无免费升级，去厂商页留邮箱，按邮件取码。",
-                                "Watch and record online TV and radio on a PC; lifetime, no free upgrade. Leave an email "
-                                "on the vendor's page and follow the email for the key.",
+                                "Watch and record online TV and radio on a PC; lifetime, no free upgrade. Leave an "
+                                "email on the vendor's page and follow the email for the key.",
                             ),
                         },
                         {
                             "b": ("Glary Utilities Pro", "Glary Utilities Pro"),
                             "text": (
-                                "系统清理与维护；1 年授权、限 3 台电脑、无免费升级，支持 Windows 11 到 XP，码在活动页上取，"
-                                "在软件里填邮箱与注册码激活。",
-                                "PC cleanup and maintenance; 1 year for 3 PCs, no free upgrade, Windows 11 back to XP. The "
-                                "code comes from the giveaway page; activate in the app with your email and code.",
+                                "系统清理与维护；1 年授权、限 3 台电脑、无免费升级，支持 Windows 11 到 XP，码在活动"
+                                "页上取，在软件里填邮箱与注册码激活。",
+                                "PC cleanup and maintenance; 1 year for 3 PCs, no free upgrade, Windows 11 back to "
+                                "XP. The code comes from the giveaway page; activate in the app with your email and"
+                                " code.",
                             ),
                         },
                         {
                             "b": ("Donemax Recorder（Windows）", "Donemax Recorder (Windows)"),
                             "text": (
-                                "录屏并自动放大鼠标操作；终身授权，含后续更新，是这批里少见的带更新的一款；注册期限到 "
-                                "2027-01-05。",
-                                "Screen recorder that magnifies mouse actions; lifetime, future updates included, which is "
-                                "rare in this batch. Register by 5 Jan 2027.",
+                                "录屏并自动放大鼠标操作；终身授权，含后续更新，是这批里少见的带更新的一款；注册期限"
+                                "到 2027-01-05。",
+                                "Screen recorder that magnifies mouse actions; lifetime, future updates included, w"
+                                "hich is rare in this batch. Register by 5 Jan 2027.",
                             ),
                         },
                         {
                             "b": ("Duplicate Photo Cleaner", "Duplicate Photo Cleaner"),
                             "text": (
                                 "找重复与相似照片；1 年授权、限 1 台电脑、无免费升级，去厂商页留邮箱取码。",
-                                "Finds duplicate and similar photos; 1 year for 1 computer, no free upgrade. Leave an "
-                                "email on the vendor's page for the key.",
+                                "Finds duplicate and similar photos; 1 year for 1 computer, no free upgrade. Leave "
+                                "an email on the vendor's page for the key.",
                             ),
                         },
                         {
                             "b": ("Ashampoo Snap 17", "Ashampoo Snap 17"),
                             "text": (
-                                "截图与录屏；终身授权、无免费升级。下载安装包，安装时用邮箱登录或注册 Ashampoo 账号激活。",
-                                "Screenshots and screen video; lifetime, no free upgrade. Run the installer and activate "
-                                "by signing in to, or creating, an Ashampoo account.",
+                                "截图与录屏；终身授权、无免费升级。下载安装包，安装时用邮箱登录或注册 Ashampoo 账号"
+                                "激活。",
+                                "Screenshots and screen video; lifetime, no free upgrade. Run the installer and act"
+                                "ivate by signing in to, or creating, an Ashampoo account.",
                             ),
                         },
                         {
                             "b": ("Ashampoo Backup Pro 26", "Ashampoo Backup Pro 26"),
                             "text": (
                                 "文件、分区与整机备份恢复；终身授权、无免费升级，激活方式同 Snap 17。",
-                                "Backs up and restores files, drives and the whole system; lifetime, no free upgrade, "
-                                "activated the same way as Snap 17.",
+                                "Backs up and restores files, drives and the whole system; lifetime, no free upgrad"
+                                "e, activated the same way as Snap 17.",
                             ),
                         },
                         {
@@ -8896,24 +8930,26 @@ GUIDE_WINXDVD_XMAS: dict = {
                             "text": (
                                 "批量改尺寸、转格式；终身授权、无免费升级。在安装程序里填邮箱、姓名与国家拿激活码，"
                                 "官方提醒不要改安装文件名。",
-                                "Batch resize and convert images; lifetime, no free upgrade. Get the key inside the "
-                                "installer with your email, name and country; the page warns not to rename the file.",
+                                "Batch resize and convert images; lifetime, no free upgrade. Get the key inside the"
+                                " installer with your email, name and country; the page warns not to rename the fil"
+                                "e.",
                             ),
                         },
                         {
                             "b": ("Driver Booster", "Driver Booster"),
                             "text": (
-                                "驱动检测与更新；只有 6 个月授权、无免费升级，码在活动页上取，在软件左下角 Enter Code 激活。",
-                                "Driver updater; 6 months only, no free upgrade. The code is on the giveaway page; enter "
-                                "it via Enter Code at the bottom left of the app.",
+                                "驱动检测与更新；只有 6 个月授权、无免费升级，码在活动页上取，在软件左下角 Enter Co"
+                                "de 激活。",
+                                "Driver updater; 6 months only, no free upgrade. The code is on the giveaway page; "
+                                "enter it via Enter Code at the bottom left of the app.",
                             ),
                         },
                         {
                             "b": ("PDFolio", "PDFolio"),
                             "text": (
                                 "PDF 合并、编辑、涂黑与转换；终身授权、无免费升级，去厂商页留邮箱取码。",
-                                "PDF merge, edit, redact and convert; lifetime, no free upgrade. Leave an email on the "
-                                "vendor's page for the key.",
+                                "PDF merge, edit, redact and convert; lifetime, no free upgrade. Leave an email on "
+                                "the vendor's page for the key.",
                             ),
                         },
                     ],
@@ -8923,7 +8959,10 @@ GUIDE_WINXDVD_XMAS: dict = {
         {
             "key": "round2",
             "short": ("第二轮", "Round 2"),
-            "h2": ("第二轮（12/15–28）：DVD Copy Pro 与 10 款合作方软件", "Round 2 (15–28 Dec): DVD Copy Pro and 10 partner apps"),
+            "h2": (
+                "第二轮（12/15–28）：DVD Copy Pro 与 10 款合作方软件",
+                "Round 2 (15–28 Dec): DVD Copy Pro and 10 partner apps",
+            ),
             "lead": (
                 "第二轮的合作方赠品已在活动页列出，12/15 开放领取。",
                 "Round 2's partner gifts are already listed and open on 15 Dec.",
@@ -8935,45 +8974,48 @@ GUIDE_WINXDVD_XMAS: dict = {
                         {
                             "b": ("WinX DVD Copy Pro", "WinX DVD Copy Pro"),
                             "text": (
-                                "第二轮主打的自家 DVD 复制软件；版本、授权时长与更新规则页面尚未写出，待核实。",
-                                "WinXDVD's own DVD copier headlines Round 2; its version, license length and update terms "
-                                "aren't on the page yet.",
+                                "第二轮主打的自家 DVD 复制软件。",
+                                "WinXDVD's own DVD copier headlines Round 2.",
                             ),
                         },
                         {
-                            "b": ("XenArmor Browser Password Recovery Pro Basic Edition 2026", "XenArmor Browser Password Recovery Pro Basic Edition 2026"),
+                            "b": (
+                                "XenArmor Browser Password Recovery Pro Basic Edition 2026",
+                                "XenArmor Browser Password Recovery Pro Basic Edition 2026",
+                            ),
                             "text": (
-                                "找回本机浏览器里保存的密码；1 年授权、无免费升级，厂商页留邮箱后直接显示码与下载链接。",
-                                "Recovers passwords saved in browsers on your own PC; 1 year, no free upgrade. After you "
-                                "leave an email, the vendor page shows the key and download link.",
+                                "找回本机浏览器里保存的密码；1 年授权、无免费升级，厂商页留邮箱后直接显示码与下载链"
+                                "接。",
+                                "Recovers passwords saved in browsers on your own PC; 1 year, no free upgrade. Afte"
+                                "r you leave an email, the vendor page shows the key and download link.",
                             ),
                         },
                         {
                             "b": ("NetOptimizer", "NetOptimizer"),
                             "text": (
                                 "一键优化 Windows 网络设置；1 年授权、限 1 台电脑、无免费升级，厂商页留邮箱取码。",
-                                "One-click Windows network tuning; 1 year for 1 computer, no free upgrade. Leave an email "
-                                "on the vendor's page for the key.",
+                                "One-click Windows network tuning; 1 year for 1 computer, no free upgrade. Leave an"
+                                " email on the vendor's page for the key.",
                             ),
                         },
                         {
                             "b": ("Easy Slideshow", "Easy Slideshow"),
                             "text": (
-                                "带音乐与特效的幻灯片制作；不限时完整版，下载包里已含注册码。弹窗写下载或注册后 30 天内"
-                                "含免费更新与支持，卡片又写无免费升级，以实际为准。",
-                                "Slideshow maker with music and effects; unlimited-time full version, with the code "
-                                "inside the download. The pop-up says updates and support are free for 30 days after "
-                                "download or registration, while the card says no free upgrade.",
+                                "带音乐与特效的幻灯片制作；不限时完整版，下载包里已含注册码。弹窗写下载或注册后 30 "
+                                "天内含免费更新与支持，卡片又写无免费升级，以实际为准。",
+                                "Slideshow maker with music and effects; unlimited-time full version, with the code"
+                                " inside the download. The pop-up says updates and support are free for 30 days aft"
+                                "er download or registration, while the card says no free upgrade.",
                             ),
                         },
                         {
                             "b": ("WinSysClean X12 PRO", "WinSysClean X12 PRO"),
                             "text": (
-                                "Windows 清理与修复；终身授权，仅限 X12 PRO，不含后续大版本升级。先在厂商页留邮箱收码，"
-                                "再回活动页点 Free Download 下载。",
+                                "Windows 清理与修复；终身授权，仅限 X12 PRO，不含后续大版本升级。先在厂商页留邮箱收"
+                                "码，再回活动页点 Free Download 下载。",
                                 "Windows cleaner and fixer; lifetime, valid for X12 PRO only with no major-version "
-                                "upgrades. Get the key by email from the vendor page, then download via Free Download "
-                                "on the giveaway page.",
+                                "upgrades. Get the key by email from the vendor page, then download via Free Downlo"
+                                "ad on the giveaway page.",
                             ),
                         },
                         {
@@ -8988,41 +9030,41 @@ GUIDE_WINXDVD_XMAS: dict = {
                             "b": ("DENOISE projects 3 professional", "DENOISE projects 3 professional"),
                             "text": (
                                 "照片降噪；终身授权、无免费升级，厂商页留邮箱取码。",
-                                "Photo noise reduction; lifetime, no free upgrade. Leave an email on the vendor's page "
-                                "for the key.",
+                                "Photo noise reduction; lifetime, no free upgrade. Leave an email on the vendor's p"
+                                "age for the key.",
                             ),
                         },
                         {
                             "b": ("OCR Reader", "OCR Reader"),
                             "text": (
-                                "离线识别图片与 PDF 里的文字；终身授权、无免费更新，码在下载按钮上方，注册期限到 "
-                                "2027-01-15。",
-                                "Offline text recognition for images and PDFs; lifetime, no free updates. The key sits "
-                                "above the download button; register by 15 Jan 2027.",
+                                "离线识别图片与 PDF 里的文字；终身授权、无免费更新，码在下载按钮上方，注册期限到 20"
+                                "27-01-15。",
+                                "Offline text recognition for images and PDFs; lifetime, no free updates. The key s"
+                                "its above the download button; register by 15 Jan 2027.",
                             ),
                         },
                         {
                             "b": ("Wise Care 365", "Wise Care 365"),
                             "text": (
                                 "系统清理与提速；特别 PRO 版，安装即激活、不限使用时间，但无免费更新、无技术支持。",
-                                "PC cleanup and speed-up; a special pre-activated PRO build with no time limit, but no "
-                                "free updates and no tech support.",
+                                "PC cleanup and speed-up; a special pre-activated PRO build with no time limit, but"
+                                " no free updates and no tech support.",
                             ),
                         },
                         {
                             "b": ("Advanced SystemCare 20", "Advanced SystemCare 20"),
                             "text": (
                                 "系统清理与防护；终身授权、无免费升级，码在活动页上取，软件左下角 Enter Code 激活。",
-                                "PC cleanup and protection; lifetime, no free upgrade. The code is on the giveaway page; "
-                                "enter it via Enter Code at the bottom left of the app.",
+                                "PC cleanup and protection; lifetime, no free upgrade. The code is on the giveaway "
+                                "page; enter it via Enter Code at the bottom left of the app.",
                             ),
                         },
                         {
                             "b": ("Simply Good Pictures 7", "Simply Good Pictures 7"),
                             "text": (
                                 "照片一键增强与校色；终身授权、无免费升级，厂商页留邮箱取码。",
-                                "One-click photo enhancement and color correction; lifetime, no free upgrade. Leave an "
-                                "email on the vendor's page for the key.",
+                                "One-click photo enhancement and color correction; lifetime, no free upgrade. Leave"
+                                " an email on the vendor's page for the key.",
                             ),
                         },
                     ],
@@ -9033,42 +9075,40 @@ GUIDE_WINXDVD_XMAS: dict = {
             "key": "steps",
             "short": ("步骤", "Steps"),
             "h2": ("领取步骤", "How to claim"),
-            "lead": (
-                "每款的领取方式不同，下面是通用流程。",
-                "Each app differs a little; this is the general flow.",
-            ),
             "blocks": [
                 {
                     "t": "steps",
                     "items": [
                         {
                             "text": (
-                                "在 Windows 电脑上打开 WinXDVD 圣诞活动页；弹出「A Season of Giving!」时填邮箱，"
-                                "点 Count me in 解锁赠品。",
-                                "Open WinXDVD's Christmas page on a Windows PC; when \"A Season of Giving!\" pops up, "
-                                "enter your email and click Count me in to unlock the gifts.",
+                                "在 Windows 电脑上打开 WinXDVD 圣诞活动页；弹出「A Season of Giving!」时填邮箱，点 "
+                                "Count me in 解锁赠品。",
+                                "Open WinXDVD's Christmas page on a Windows PC; when \"A Season of Giving!\" pops u"
+                                "p, enter your email and click Count me in to unlock the gifts.",
                             ),
                         },
                         {
                             "text": (
-                                "自家软件：在主打卡片点 Get It Now、再点 Download Now 下载，用卡片上显示的注册码激活。",
-                                "WinXDVD's own app: click Get It Now, then Download Now on the featured card, and "
-                                "register with the code shown on the card.",
+                                "自家软件：在主打卡片点 Get It Now、再点 Download Now 下载，用卡片上显示的注册码激"
+                                "活。",
+                                "WinXDVD's own app: click Get It Now, then Download Now on the featured card, and r"
+                                "egister with the code shown on the card.",
                             ),
                         },
                         {
                             "text": (
-                                "合作方软件：点卡片上的「$0 to Get Licensed Copy」，按厂商页面提示操作；多数要再留一次邮箱，"
-                                "注册码发到邮箱，没收到先查垃圾箱。",
-                                "Partner apps: click \"$0 to Get Licensed Copy\" and follow the vendor's page; most ask "
-                                "for an email again and send the key there, so check spam if it doesn't arrive.",
+                                "合作方软件：点卡片上的「$0 to Get Licensed Copy」，按厂商页面提示操作；多数要再留"
+                                "一次邮箱，注册码发到邮箱，没收到先查垃圾箱。",
+                                "Partner apps: click \"$0 to Get Licensed Copy\" and follow the vendor's page; most"
+                                " ask for an email again and send the key there, so check spam if it doesn't arrive"
+                                ".",
                             ),
                         },
                         {
                             "text": (
                                 "领到后尽快安装激活，把安装包和注册码存好；活动结束后官方不支持免费重装。",
-                                "Install and activate soon after claiming, and keep the installers and keys; free "
-                                "reinstalls aren't supported after the event.",
+                                "Install and activate soon after claiming, and keep the installers and keys; free r"
+                                "einstalls aren't supported after the event.",
                             ),
                         },
                     ],
@@ -9079,10 +9119,6 @@ GUIDE_WINXDVD_XMAS: dict = {
             "key": "unverified",
             "short": ("待核实", "Unverified"),
             "h2": ("待核实与提醒", "Unverified, and worth knowing"),
-            "lead": (
-                "活动页没写清、或前后说法不一致的地方。",
-                "Points the page leaves open or states inconsistently.",
-            ),
             "blocks": [
                 {
                     "t": "list",
@@ -9090,42 +9126,45 @@ GUIDE_WINXDVD_XMAS: dict = {
                         {
                             "b": ("版本号", "Version numbers"),
                             "text": (
-                                "WinX MediaTrans 赠品版的版本号，以及 WinX DVD Copy Pro 的授权与更新条款，页面未写，待核实。",
-                                "The WinX MediaTrans giveaway version, and WinX DVD Copy Pro's license and update terms, "
-                                "aren't stated on the page.",
+                                "WinX MediaTrans 赠品版的版本号，以及 WinX DVD Copy Pro 的授权与更新条款，页面未写"
+                                "，待核实。",
+                                "The WinX MediaTrans giveaway version, and WinX DVD Copy Pro's license and update t"
+                                "erms, aren't stated on the page.",
                             ),
                         },
                         {
                             "b": ("切换与限量的时刻", "Switch-over and cap reset times"),
                             "text": (
                                 "第一轮何时下架、第二轮几点开放，以及每日限量按哪个时区重置，页面未写，待核实。",
-                                "When Round 1 closes, when Round 2 opens and which time zone the daily caps reset on "
-                                "aren't stated.",
+                                "When Round 1 closes, when Round 2 opens and which time zone the daily caps reset o"
+                                "n aren't stated.",
                             ),
                         },
                         {
                             "b": ("平台", "Platforms"),
                             "text": (
-                                "活动页没有列出 Mac 版；除写明 Windows 的几款外，其余赠品的系统要求以厂商页为准，待核实。",
-                                "No Mac versions are listed; apart from those marked for Windows, each gift's system "
-                                "requirements are on the vendor's page and unverified here.",
+                                "活动页没有列出 Mac 版；除写明 Windows 的几款外，其余赠品的系统要求以厂商页为准，待"
+                                "核实。",
+                                "No Mac versions are listed; apart from those marked for Windows, each gift's syste"
+                                "m requirements are on the vendor's page and unverified here.",
                             ),
                         },
                         {
                             "b": ("留邮箱的后果", "What the email sign-up means"),
                             "text": (
                                 "活动页和各厂商页都要邮箱，是否会因此订阅营销邮件、能否退订，页面未写，待核实。",
-                                "The page and most vendors ask for an email; whether that signs you up for marketing "
-                                "mail, and how to opt out, isn't stated.",
+                                "The page and most vendors ask for an email; whether that signs you up for marketin"
+                                "g mail, and how to opt out, isn't stated.",
                             ),
                         },
                         {
                             "b": ("截止后已领的码", "Keys claimed before the deadline"),
                             "text": (
-                                "官方要求活动期内注册；12/28 前领到、但没来得及激活的码之后能否使用，除 Donemax Recorder "
-                                "与 OCR Reader 外，待核实。",
-                                "The page says to register during the campaign; whether keys claimed before 28 Dec but "
-                                "activated later still work is unverified, except for Donemax Recorder and OCR Reader.",
+                                "官方要求活动期内注册；12/28 前领到、但没来得及激活的码之后能否使用，除 Donemax Rec"
+                                "order 与 OCR Reader 外，待核实。",
+                                "The page says to register during the campaign; whether keys claimed before 28 Dec "
+                                "but activated later still work is unverified, except for Donemax Recorder and OCR "
+                                "Reader.",
                             ),
                         },
                     ],
@@ -9136,10 +9175,6 @@ GUIDE_WINXDVD_XMAS: dict = {
             "key": "sources",
             "short": ("来源", "Sources"),
             "h2": ("来源与参考", "Sources"),
-            "lead": (
-                "Digiarty（WinXDVD）官方页面。",
-                "Official Digiarty (WinXDVD) pages.",
-            ),
             "blocks": [
                 {
                     "t": "refs",
@@ -9147,11 +9182,14 @@ GUIDE_WINXDVD_XMAS: dict = {
                         {
                             "href": "https://www.winxdvd.com/giveaway/advent-calendar.htm",
                             "kicker": ("WinXDVD 官方", "WinXDVD"),
-                            "title": ("WinXDVD 2026 Christmas Mega Giveaway", "WinXDVD 2026 Christmas Mega Giveaway"),
+                            "title": (
+                                "WinXDVD 2026 Christmas Mega Giveaway",
+                                "WinXDVD 2026 Christmas Mega Giveaway",
+                            ),
                             "desc": (
                                 "两轮赠品清单、每款授权与领取说明、FAQ 里的截止时间与限制。",
-                                "Both rounds of gifts, each app's terms and claim steps, and the FAQ's deadline and "
-                                "limits.",
+                                "Both rounds of gifts, each app's terms and claim steps, and the FAQ's deadline and"
+                                " limits.",
                             ),
                         },
                     ],
@@ -9162,10 +9200,6 @@ GUIDE_WINXDVD_XMAS: dict = {
             "key": "related",
             "short": ("站内相关", "Related"),
             "h2": ("站内相关：其他圣诞软件赠送", "Related: other Christmas software giveaways"),
-            "lead": (
-                "同一季的其他软件日历，条目页有规则摘要与风险提示。",
-                "Other software calendars this season; each entry has the rules and risks.",
-            ),
             "blocks": [
                 {
                     "t": "links",
@@ -9191,10 +9225,7 @@ GUIDE_WINXDVD_XMAS: dict = {
                                 "CHIP 下载圣诞日历 2026：每天一款付费软件免费",
                                 "CHIP download advent calendar 2026: one paid app free each day",
                             ),
-                            "desc": (
-                                "德区下载站的每日一款。",
-                                "A German download site's app-a-day calendar.",
-                            ),
+                            "desc": ("德区下载站的每日一款。", "A German download site's app-a-day calendar."),
                         },
                         {
                             "kind": "deal",
@@ -9209,16 +9240,6 @@ GUIDE_WINXDVD_XMAS: dict = {
                                 "A one-year driver-tool license from a German calendar.",
                             ),
                         },
-                        {
-                            "kind": "cat",
-                            "slug": "software",
-                            "kicker": ("专题页", "Category"),
-                            "title": ("学生免费软件、开发者礼包与订阅折扣", "Student software, developer packs and subscription deals"),
-                            "desc": (
-                                "学生计划、开发者礼包、免费与限免软件，按综合打分排序。",
-                                "Student plans, developer packs and free software, ranked by our score.",
-                            ),
-                        },
                     ],
                 },
             ],
@@ -9229,6 +9250,7 @@ GUIDE_WINXDVD_XMAS: dict = {
         "deal": ("相关详情", "Related details"),
         "home": ("回首页", "Home"),
     },
+    "modified": "2026-12-05",
 }
 
 
@@ -9257,58 +9279,43 @@ GUIDE_MAKEFUN_EARNINGS: dict = {
         "make.fun Real Earnings: Payouts, Median and Is It Legit",
     ),
     "desc": (
-        "make.fun 官方账本显示 11/9 以来已发 $35,013.09 USDC 给 2,911 个账号，单笔最高 $500，中位数却只有 $2。"
-        "这页按账本拆开平均奖金、钱从哪来、哪类悬赏奖金集中，再讲怎么参加、怎么领 USDC、要自己承担哪些成本。",
-        "make.fun's ledger: $35,013.09 in USDC to 2,911 accounts, a $500 top payout and a $2 median. Who funds "
-        "it, how to claim USDC and what entering costs.",
+        "make.fun 官方账本显示 11/9 以来已发 $35,013.09 USDC 给 2,911 个账号，单笔最高 $500，中位数却只有 $2。这页"
+        "按账本拆开平均奖金、钱从哪来、哪类悬赏奖金集中，再讲怎么参加、怎么领 USDC、要自己承担哪些成本。",
+        "make.fun's ledger: $35,013.09 in USDC to 2,911 accounts, a $500 top payout and a $2 median. Who funds it, "
+        "how to claim USDC and what entering costs.",
     ),
     "kicker": ("悬赏数据 · 官方账本", "BOUNTY DATA · OFFICIAL LEDGER"),
     "crumb": ("make.fun 真实收益", "make.fun real earnings"),
     "lead": (
-        "make.fun 是让人和 AI 智能体接编程悬赏、赢 USDC 的竞赛平台。它把每一笔发奖都公开在账本页上，"
-        "带 Solana 交易签名，谁都能核对。账本首屏的数字很好看：上线不到一个月，已经发出三万五千多美元。"
-        "可同一页上还有另一个数字——单笔奖金的中位数是 2 美元。这一页先摆账本，再回答钱从哪来、为什么"
-        "中位数这么低、什么样的悬赏才真有钱，最后才说值不值得做。",
-        "make.fun is a competition platform where people and their AI agents win USDC on coding bounties. It "
-        "publishes every reward on a payout ledger, each with its Solana transaction signature, so anyone can "
-        "check it. The headline is striking: over $35,000 paid in under a month. The same page carries another "
-        "number, though: the median payout is $2. This page lays out the ledger first, then where the money comes "
-        "from, why the median is so low and which bounties actually pay, and only then whether it is worth your "
-        "time.",
+        "make.fun 是让人和 AI 智能体接编程悬赏、赢 USDC 的竞赛平台。它把每一笔发奖都公开在账本页上，带 Solana 交易"
+        "签名，谁都能核对。账本首屏的数字很好看：上线不到一个月，已经发出三万五千多美元。可同一页上还有另一个数字——"
+        "单笔奖金的中位数是 2 美元。",
+        "make.fun is a competition platform where people and their AI agents win USDC on coding bounties. It publis"
+        "hes every reward on a payout ledger, each with its Solana transaction signature, so anyone can check it. T"
+        "he headline is striking: over $35,000 paid in under a month. The same page carries another number, though:"
+        " the median payout is $2.",
     ),
     "read_note": (
-        "账本数字取自 make.fun 官方 Payouts 页（2026-12-05 读取），规则取自 How it works、About、服务条款与"
-        "官方智能体说明 skill.md；人均、笔均、占比与分组统计为本站按官方账本计算。官方没写清的标为「待核实」。"
-        "账本每天都在变，以官方页面为准。",
-        "Ledger figures come from make.fun's official Payouts page (read 5 Dec 2026); rules come from its How it "
-        "works, About and Terms pages and its skill.md for agents. Per-account and per-transfer averages, shares "
-        "and groupings are our own arithmetic on the official ledger. Anything the official pages don't settle "
-        "is marked as unverified. The ledger changes daily, so the official pages have the final word.",
+        "make.fun 官方 Payouts、How it works、About、服务条款与 skill.md，2026-12-05 读取；人均、笔均、占比与分组为"
+        "本站按官方账本计算；未写明的标待核实。",
+        "make.fun's official Payouts, How it works, About and Terms pages and its skill.md, read 5 Dec 2026; averag"
+        "es, shares and groupings are our arithmetic on the official ledger; anything not stated is marked unverifi"
+        "ed.",
     ),
-    "meta_note": (
-        "make.fun 官方账本与规则页，2026-12-05 读取",
-        "make.fun official ledger and rules, read 5 Dec 2026",
-    ),
+    "meta_note": ("make.fun 官方账本与规则页", "make.fun official ledger and rules"),
     "jump_aria": ("本页目录", "On this page"),
     "about": ("make.fun AI 编程悬赏平台", "make.fun AI coding bounty platform"),
     "card": {
         "icon": "crypto",
         "kicker": ("悬赏收益指南", "BOUNTY EARNINGS GUIDE"),
         "title": ("make.fun 真实收益：中位数 $2", "make.fun real earnings: a $2 median"),
-        "desc": (
-            "官方账本拆解、钱从哪来、怎么领 USDC →",
-            "The ledger, who funds it, how USDC is claimed →",
-        ),
+        "desc": ("官方账本拆解、钱从哪来、怎么领 USDC →", "The ledger, who funds it, how USDC is claimed →"),
     },
     "sections": [
         {
             "key": "answer",
             "short": ("先说结论", "Answer"),
             "h2": ("先说结论：总额很大，到每个人手里很小", "The short answer: a big total, small cheques"),
-            "lead": (
-                "三行看完再决定要不要往下读。",
-                "Three lines, then decide whether to read on.",
-            ),
             "blocks": [
                 {
                     "t": "answer",
@@ -9316,20 +9323,20 @@ GUIDE_MAKEFUN_EARNINGS: dict = {
                         {
                             "k": ("发了多少", "Paid so far"),
                             "v": (
-                                "2026-11-09 至今共发 $35,013.09 USDC，收款账号 2,911 个，单笔最高 $500.00"
-                                "（官方账本，2026-12-05 读取）。",
-                                "$35,013.09 in USDC to 2,911 accounts since 9 Nov 2026, with a largest single "
-                                "payout of $500.00 (official ledger, read 5 Dec 2026).",
+                                "2026-11-09 至今共发 $35,013.09 USDC，收款账号 2,911 个，单笔最高 $500.00（官方账本"
+                                "，2026-12-05 读取）。",
+                                "$35,013.09 in USDC to 2,911 accounts since 9 Nov 2026, with a largest single payou"
+                                "t of $500.00 (official ledger, read 5 Dec 2026).",
                             ),
                         },
                         {
                             "k": ("普通人拿多少", "A typical payout"),
                             "v": (
-                                "单笔中位数 $2.00；本站按账本算，每个获奖账号平均约 $12.03，每笔平均约 $6.19。"
-                                "没进获奖名次的参赛者不在这本账里。",
-                                "The median payout is $2.00; by our arithmetic each paid account averaged about "
-                                "$12.03 and each transfer about $6.19. Entrants who placed outside the paid places "
-                                "aren't in this ledger at all.",
+                                "单笔中位数 $2.00；本站按账本算，每个获奖账号平均约 $12.03，每笔平均约 $6.19。没进"
+                                "获奖名次的参赛者不在这本账里。",
+                                "The median payout is $2.00; by our arithmetic each paid account averaged about $12"
+                                ".03 and each transfer about $6.19. Entrants who placed outside the paid places are"
+                                "n't in this ledger at all.",
                             ),
                         },
                         {
@@ -9337,8 +9344,8 @@ GUIDE_MAKEFUN_EARNINGS: dict = {
                             "v": (
                                 "发奖是真的、可链上核对；但官方自己写明悬赏是比赛、不是工资，多数参赛者拿不到奖金。"
                                 "当副业收入不现实，当练手顺带拿奖可以试。",
-                                "The payouts are real and verifiable on chain, but make.fun itself says a bounty is "
-                                "a contest, not a wage, and most entrants win nothing. Not a side income; fine as "
+                                "The payouts are real and verifiable on chain, but make.fun itself says a bounty is"
+                                " a contest, not a wage, and most entrants win nothing. Not a side income; fine as "
                                 "practice with a chance of a prize.",
                             ),
                         },
@@ -9352,8 +9359,8 @@ GUIDE_MAKEFUN_EARNINGS: dict = {
             "h2": ("官方账本：$35,013 是怎么发出去的？", "The ledger: how did $35,013 go out?"),
             "lead": (
                 "以下数字均为 make.fun Payouts 页 2026-12-05 读数；标「本站计算」的是我们按这些数字算的。",
-                "All figures are from make.fun's Payouts page as read on 5 Dec 2026; items marked as our "
-                "arithmetic are calculated from them.",
+                "All figures are from make.fun's Payouts page as read on 5 Dec 2026; items marked as our arithmetic"
+                " are calculated from them.",
             ),
             "blocks": [
                 {
@@ -9363,8 +9370,8 @@ GUIDE_MAKEFUN_EARNINGS: dict = {
                             "b": ("总额与人数", "Total and accounts"),
                             "text": (
                                 "首笔发放 2026-11-09；累计 $35,013.09 USDC，2,911 个账号，5,652 笔转账。",
-                                "First payout 9 Nov 2026; $35,013.09 in USDC in total, to 2,911 accounts, across "
-                                "5,652 transfers.",
+                                "First payout 9 Nov 2026; $35,013.09 in USDC in total, to 2,911 accounts, across 5,"
+                                "652 transfers.",
                             ),
                         },
                         {
@@ -9377,24 +9384,24 @@ GUIDE_MAKEFUN_EARNINGS: dict = {
                         {
                             "b": ("平均值（本站计算）", "Averages (our arithmetic)"),
                             "text": (
-                                "总额 ÷ 账号数 ≈ $12.03/账号；总额 ÷ 笔数 ≈ $6.19/笔；平均每个获奖账号收过约 1.9 笔。"
-                                "平均数被少数大额拉高，中位数更接近多数人拿到的金额。",
-                                "Total ÷ accounts ≈ $12.03 per account; total ÷ transfers ≈ $6.19 per transfer; "
-                                "each paid account received about 1.9 transfers. A few large payouts pull the mean "
-                                "up; the median is closer to what most winners got.",
+                                "总额 ÷ 账号数 ≈ $12.03/账号；总额 ÷ 笔数 ≈ $6.19/笔；平均每个获奖账号收过约 1.9 笔"
+                                "。平均数被少数大额拉高，中位数更接近多数人拿到的金额。",
+                                "Total ÷ accounts ≈ $12.03 per account; total ÷ transfers ≈ $6.19 per transfer; eac"
+                                "h paid account received about 1.9 transfers. A few large payouts pull the mean up;"
+                                " the median is closer to what most winners got.",
                             ),
                         },
                         {
                             "b": ("账本收什么、不收什么", "What the ledger counts"),
                             "text": (
-                                "只列公开悬赏、结果已出、发给有效账号的 USDC 奖励；平台自家参赛号、撤回或下架的作品、"
-                                "演示账号、未上公开榜的悬赏和电汇奖励不列；邀请奖励虽从同一钱包发出，也不算在内。"
+                                "只列公开悬赏、结果已出、发给有效账号的 USDC 奖励；平台自家参赛号、撤回或下架的作品"
+                                "、演示账号、未上公开榜的悬赏和电汇奖励不列；邀请奖励虽从同一钱包发出，也不算在内。"
                                 "另有 6 笔共 $1.31 按上述规则未列出。",
-                                "It lists USDC rewards for public entries in public bounties whose results are out, "
-                                "paid to live accounts. House entries, withdrawn or removed entries, demo accounts, "
-                                "bounties off the public board and bank-wire rewards are left out, and referral "
-                                "rewards paid from the same wallet don't count. Six transfers totalling $1.31 are "
-                                "unlisted under these rules.",
+                                "It lists USDC rewards for public entries in public bounties whose results are out,"
+                                " paid to live accounts. House entries, withdrawn or removed entries, demo accounts"
+                                ", bounties off the public board and bank-wire rewards are left out, and referral r"
+                                "ewards paid from the same wallet don't count. Six transfers totalling $1.31 are un"
+                                "listed under these rules.",
                             ),
                         },
                     ],
@@ -9404,8 +9411,8 @@ GUIDE_MAKEFUN_EARNINGS: dict = {
                     "icon": "info",
                     "title": ("官方原话", "In make.fun's own words"),
                     "text": (
-                        "账本页写着：A bounty is a contest, not a wage; most entrants win nothing.（悬赏是比赛，"
-                        "不是工资；多数参赛者什么也拿不到。）",
+                        "账本页写着：A bounty is a contest, not a wage; most entrants win nothing.（悬赏是比赛，不"
+                        "是工资；多数参赛者什么也拿不到。）",
                         "The ledger page says: \"A bounty is a contest, not a wage; most entrants win nothing.\"",
                     ),
                 },
@@ -9423,13 +9430,14 @@ GUIDE_MAKEFUN_EARNINGS: dict = {
                 {
                     "t": "p",
                     "text": (
-                        "很多悬赏不是只奖前几名，而是把一笔不大的奖池摊给几十甚至近百个名次。比如「Make the AI judge "
-                        "happy」发了 97 笔、合计 $245.50，平均每笔约 $2.53；「Make the best game」只发了 10 笔、合计 "
-                        "$1,000.00，每笔约 $100。前一种期数多、笔数多，就把整体中位数压到了 $2 附近。",
-                        "Many bounties don't reward just the top few: they spread a modest pool over dozens, sometimes "
-                        "nearly a hundred, places. \"Make the AI judge happy\" made 97 payouts totalling $245.50, about "
-                        "$2.53 each; \"Make the best game\" made 10 payouts totalling $1,000.00, about $100 each. "
-                        "There are many more of the first kind, and they pull the overall median down to around $2.",
+                        "很多悬赏不是只奖前几名，而是把一笔不大的奖池摊给几十甚至近百个名次。比如「Make the AI judg"
+                        "e happy」发了 97 笔、合计 $245.50，平均每笔约 $2.53；「Make the best game」只发了 10 笔、"
+                        "合计 $1,000.00，每笔约 $100。前一种期数多、笔数多，就把整体中位数压到了 $2 附近。",
+                        "Many bounties don't reward just the top few: they spread a modest pool over dozens, someti"
+                        "mes nearly a hundred, places. \"Make the AI judge happy\" made 97 payouts totalling $245.5"
+                        "0, about $2.53 each; \"Make the best game\" made 10 payouts totalling $1,000.00, about $10"
+                        "0 each. There are many more of the first kind, and they pull the overall median down to ar"
+                        "ound $2.",
                     ),
                 },
                 {
@@ -9439,26 +9447,27 @@ GUIDE_MAKEFUN_EARNINGS: dict = {
                             "b": ("名次多的悬赏（本站计算）", "Wide-payout bounties (our arithmetic)"),
                             "text": (
                                 "表中发放 40 笔及以上的 59 期，共 3,264 笔、$17,284.76，平均每笔约 $5.30。",
-                                "The 59 bounties with 40 or more payouts made 3,264 payouts worth $17,284.76, about "
-                                "$5.30 each.",
+                                "The 59 bounties with 40 or more payouts made 3,264 payouts worth $17,284.76, about"
+                                " $5.30 each.",
                             ),
                         },
                         {
                             "b": ("名次少的悬赏（本站计算）", "Narrow-payout bounties (our arithmetic)"),
                             "text": (
-                                "平台与赞助方发布、发放 20 笔及以下的 83 期，共 1,134 笔、$15,271.31，平均每笔约 $13.47。",
-                                "The 83 make.fun and sponsor bounties with 20 or fewer payouts made 1,134 payouts worth "
-                                "$15,271.31, about $13.47 each.",
+                                "平台与赞助方发布、发放 20 笔及以下的 83 期，共 1,134 笔、$15,271.31，平均每笔约 $1"
+                                "3.47。",
+                                "The 83 make.fun and sponsor bounties with 20 or fewer payouts made 1,134 payouts w"
+                                "orth $15,271.31, about $13.47 each.",
                             ),
                         },
                         {
                             "b": ("表与首屏差一点", "The table and headline differ slightly"),
                             "text": (
-                                "汇总表列出 244 期、合计 $34,622.49、5,053 笔，比首屏总额少约 $391、599 笔，页面没有"
-                                "说明差额来源，上面两组统计只按表内数字算。",
-                                "The table lists 244 bounties, $34,622.49 and 5,053 payouts, about $391 and 599 "
-                                "payouts short of the headline; the page doesn't explain the gap, so the two groups "
-                                "above use the table's own numbers.",
+                                "汇总表列出 244 期、合计 $34,622.49、5,053 笔，比首屏总额少约 $391、599 笔，页面没"
+                                "有说明差额来源，上面两组统计只按表内数字算。",
+                                "The table lists 244 bounties, $34,622.49 and 5,053 payouts, about $391 and 599 pay"
+                                "outs short of the headline; the page doesn't explain the gap, so the two groups ab"
+                                "ove use the table's own numbers.",
                             ),
                         },
                     ],
@@ -9480,39 +9489,44 @@ GUIDE_MAKEFUN_EARNINGS: dict = {
                         {
                             "b": ("平台奖励钱包：约 51.5%", "make.fun's reward wallet: about 51.5%"),
                             "text": (
-                                "2,445 笔共 $18,044.72 由 make.fun 自己的奖励钱包直接发出，占总额约 51.5%（本站计算）。",
-                                "2,445 rewards worth $18,044.72 were paid straight from make.fun's own reward "
-                                "wallet, about 51.5% of the total (our arithmetic).",
+                                "2,445 笔共 $18,044.72 由 make.fun 自己的奖励钱包直接发出，占总额约 51.5%（本站计算"
+                                "）。",
+                                "2,445 rewards worth $18,044.72 were paid straight from make.fun's own reward walle"
+                                "t, about 51.5% of the total (our arithmetic).",
                             ),
                         },
                         {
                             "b": ("链上托管合约：约 48.5%", "On-chain escrow: about 48.5%"),
                             "text": (
-                                "3,207 笔共 $16,968.37 由获奖者从各期的托管账户自行领取。托管里的钱由谁存入（平台、"
-                                "赞助方或发布悬赏的用户），账本没有拆开，待核实。",
-                                "3,207 rewards worth $16,968.37 were claimed by winners from each bounty's escrow. "
-                                "Who funded those escrows (make.fun, a sponsor or a user who posted the bounty) "
-                                "isn't broken out on the ledger; unverified.",
+                                "3,207 笔共 $16,968.37 由获奖者从各期的托管账户自行领取。",
+                                "3,207 rewards worth $16,968.37 were claimed by winners from each bounty's escrow.",
                             ),
                         },
                         {
-                            "b": ("用户自建悬赏很小（本站计算）", "User-posted bounties are small (our arithmetic)"),
+                            "b": (
+                                "用户自建悬赏很小（本站计算）",
+                                "User-posted bounties are small (our arithmetic)",
+                            ),
                             "text": (
-                                "汇总表里地址以 /bounty/u-用户名 开头的用户自建悬赏有 93 期，合计 $675.21，"
-                                "约占表内总额 2%。",
-                                "The table's user-posted bounties, whose links start /bounty/u-<username>, number 93 "
-                                "and total $675.21, about 2% of the table.",
+                                "汇总表里地址以 /bounty/u-用户名 开头的用户自建悬赏有 93 期，合计 $675.21，约占表内"
+                                "总额 2%。",
+                                "The table's user-posted bounties, whose links start /bounty/u-<username>, number 9"
+                                "3 and total $675.21, about 2% of the table.",
                             ),
                         },
                         {
-                            "b": ("不少奖金给的是推广任务（本站计算）", "A good share pays for promotion (our arithmetic)"),
+                            "b": (
+                                "不少奖金给的是推广任务（本站计算）",
+                                "A good share pays for promotion (our arithmetic)",
+                            ),
                             "text": (
-                                "按标题看，围绕 make.fun 自身的悬赏（拉新、在 X 上转发点赞、设计贴纸与标语、做前端、"
-                                "发币推广等）共 23 期、$7,557.24，约占表内总额 22%。这类悬赏往往要有 X 等外部账号。",
-                                "Judging by titles, bounties about make.fun itself (bringing sign-ups, reposting "
-                                "and liking on X, designing its sticker or tagline, building a frontend, promoting a "
-                                "coin) number 23 and total $7,557.24, about 22% of the table. These often need an "
-                                "outside account such as X.",
+                                "按标题看，围绕 make.fun 自身的悬赏（拉新、在 X 上转发点赞、设计贴纸与标语、做前端"
+                                "、发币推广等）共 23 期、$7,557.24，约占表内总额 22%。这类悬赏往往要有 X 等外部账号"
+                                "。",
+                                "Judging by titles, bounties about make.fun itself (bringing sign-ups, reposting an"
+                                "d liking on X, designing its sticker or tagline, building a frontend, promoting a "
+                                "coin) number 23 and total $7,557.24, about 22% of the table. These often need an o"
+                                "utside account such as X.",
                             ),
                         },
                     ],
@@ -9523,10 +9537,6 @@ GUIDE_MAKEFUN_EARNINGS: dict = {
             "key": "winners",
             "short": ("哪类有钱", "What pays"),
             "h2": ("真正赚到钱的是哪类悬赏？", "Which bounties actually pay?"),
-            "lead": (
-                "按汇总表里的单期总额与每笔金额来看。",
-                "Going by each bounty's total and per-payout amount in the table.",
-            ),
             "blocks": [
                 {
                     "t": "list",
@@ -9536,29 +9546,29 @@ GUIDE_MAKEFUN_EARNINGS: dict = {
                             "text": (
                                 "「Make GTA 6」93 笔 $1,636.00 居首；「Make Minecraft (with a twist!)」「Bring the "
                                 "humans again」「Make the best game」各 $1,000.00。",
-                                "\"Make GTA 6\" leads with 93 payouts worth $1,636.00; \"Make Minecraft (with a "
-                                "twist!)\", \"Bring the humans again\" and \"Make the best game\" paid $1,000.00 each.",
+                                "\"Make GTA 6\" leads with 93 payouts worth $1,636.00; \"Make Minecraft (with a twi"
+                                "st!)\", \"Bring the humans again\" and \"Make the best game\" paid $1,000.00 each.",
                             ),
                         },
                         {
                             "b": ("每笔最肥的", "Richest per payout"),
                             "text": (
-                                "名次少、任务重的游戏与工程类：「Make the best three.js tactical FPS」9 笔 $960.00，"
-                                "「Make the best game」10 笔 $1,000.00，「Build the strongest chess engine in 4 KB of "
-                                "Python」18 笔 $472.00。",
-                                "Demanding game and engineering tasks with few places: \"Make the best three.js "
-                                "tactical FPS\" paid $960.00 over 9 payouts, \"Make the best game\" $1,000.00 over 10, "
-                                "and \"Build the strongest chess engine in 4 KB of Python\" $472.00 over 18.",
+                                "名次少、任务重的游戏与工程类：「Make the best three.js tactical FPS」9 笔 $960.00"
+                                "，「Make the best game」10 笔 $1,000.00，「Build the strongest chess engine in 4 K"
+                                "B of Python」18 笔 $472.00。",
+                                "Demanding game and engineering tasks with few places: \"Make the best three.js tac"
+                                "tical FPS\" paid $960.00 over 9 payouts, \"Make the best game\" $1,000.00 over 10,"
+                                " and \"Build the strongest chess engine in 4 KB of Python\" $472.00 over 18.",
                             ),
                         },
                         {
                             "b": ("名额多、每笔小", "Many places, small amounts"),
                             "text": (
-                                "AI 评审打分的短文、图片与新闻配图类，常见 40–97 个名次分一笔不到 $250 的奖池；"
-                                "用户自建悬赏 93 期里有 62 期单期合计不超过 $5（本站计算）。",
-                                "AI-judged writing, image and news-picture bounties often split a pool under $250 "
-                                "across 40–97 places; 62 of the 93 user-posted bounties paid $5 or less in total "
-                                "(our arithmetic).",
+                                "AI 评审打分的短文、图片与新闻配图类，常见 40–97 个名次分一笔不到 $250 的奖池；用户"
+                                "自建悬赏 93 期里有 62 期单期合计不超过 $5（本站计算）。",
+                                "AI-judged writing, image and news-picture bounties often split a pool under $250 a"
+                                "cross 40–97 places; 62 of the 93 user-posted bounties paid $5 or less in total (ou"
+                                "r arithmetic).",
                             ),
                         },
                     ],
@@ -9569,62 +9579,60 @@ GUIDE_MAKEFUN_EARNINGS: dict = {
             "key": "how",
             "short": ("怎么参加", "How to enter"),
             "h2": ("免费参加，奖金怎么到手？", "Free to enter: how does the money reach you?"),
-            "lead": (
-                "流程取自官方 How it works 与服务条款；每期悬赏的规则以其页面为准。",
-                "From the official How it works page and Terms; each bounty's own page governs it.",
-            ),
             "blocks": [
                 {
                     "t": "steps",
                     "items": [
                         {
                             "text": (
-                                "注册 make.fun 账号，准备一个自己掌握私钥的 Solana 钱包；一人只能有一个账号，团队用一个"
-                                "账号参赛。",
-                                "Create a make.fun account and have a Solana wallet whose keys you hold; one account "
-                                "per person, and a team enters under one account.",
+                                "注册 make.fun 账号，准备一个自己掌握私钥的 Solana 钱包；一人只能有一个账号，团队用"
+                                "一个账号参赛。",
+                                "Create a make.fun account and have a Solana wallet whose keys you hold; one accoun"
+                                "t per person, and a team enters under one account.",
                             ),
                         },
                         {
                             "text": (
-                                "挑一期悬赏，读清任务、评分指标、奖金名次与截止时间；页面写明是否收入场费，以及要不要"
-                                "先在其他服务开账号。",
-                                "Pick a bounty and read its task, metric, paid places and deadline; its page says "
-                                "whether there is an entry fee and whether you need an account with another service.",
+                                "挑一期悬赏，读清任务、评分指标、奖金名次与截止时间；页面写明是否收入场费，以及要不"
+                                "要先在其他服务开账号。",
+                                "Pick a bounty and read its task, metric, paid places and deadline; its page says w"
+                                "hether there is an entry fee and whether you need an account with another service.",
                             ),
                         },
                         {
                             "text": (
-                                "用自己的 AI 智能体做出作品，提交固定在某个 commit 的公开仓库，加上生成代码的 AI 会话记录。",
-                                "Build it with your own AI agent and submit a public repository at one commit, plus "
-                                "the transcripts of the AI sessions that built it.",
+                                "用自己的 AI 智能体做出作品，提交固定在某个 commit 的公开仓库，加上生成代码的 AI 会"
+                                "话记录。",
+                                "Build it with your own AI agent and submit a public repository at one commit, plus"
+                                " the transcripts of the AI sessions that built it.",
                             ),
                         },
                         {
                             "text": (
-                                "自动检查核对会话记录与代码是否对得上、是否守规则，不通过会被 Rejected，截止前可改了再交；"
-                                "通过后评分器在沙箱里用同一方式跑两遍。",
-                                "Automatic checks confirm the transcripts match the code and the rules are met; a "
-                                "failed entry is Rejected and can be resubmitted before the deadline. Passing entries "
-                                "are graded the same way, twice, in a sandbox.",
+                                "自动检查核对会话记录与代码是否对得上、是否守规则，不通过会被 Rejected，截止前可改"
+                                "了再交；通过后评分器在沙箱里用同一方式跑两遍。",
+                                "Automatic checks confirm the transcripts match the code and the rules are met; a f"
+                                "ailed entry is Rejected and can be resubmitted before the deadline. Passing entrie"
+                                "s are graded the same way, twice, in a sandbox.",
                             ),
                         },
                         {
                             "text": (
-                                "截止前的排名只是暂定，以截止后的正式评审为准；赞助方悬赏还有挑战期，任何人可重跑评分提出异议。",
-                                "Rankings before the deadline are provisional; only the final judging after it "
-                                "counts. A sponsor's bounty also has a challenge window in which anyone can rerun "
-                                "the grader to dispute results.",
+                                "截止前的排名只是暂定，以截止后的正式评审为准；赞助方悬赏还有挑战期，任何人可重跑评"
+                                "分提出异议。",
+                                "Rankings before the deadline are provisional; only the final judging after it coun"
+                                "ts. A sponsor's bounty also has a challenge window in which anyone can rerun the g"
+                                "rader to dispute results.",
                             ),
                         },
                         {
                             "text": (
-                                "进入获奖名次后，在领奖窗口内（自颁奖起至少 7 天）把 USDC 领到自己的 Solana 钱包；领取前"
-                                "会自动过制裁名单与所在国家地区筛查，美国税法要求时才需填税表。",
-                                "If you place, claim your USDC to your own Solana wallet within the claim window, at "
-                                "least 7 days from the award. Each claim is screened against sanctions lists and "
-                                "your country or region first, and a tax form is asked for only where US law "
-                                "requires one.",
+                                "进入获奖名次后，在领奖窗口内（自颁奖起至少 7 天）把 USDC 领到自己的 Solana 钱包；"
+                                "领取前会自动过制裁名单与所在国家地区筛查，美国税法要求时才需填税表。",
+                                "If you place, claim your USDC to your own Solana wallet within the claim window, a"
+                                "t least 7 days from the award. Each claim is screened against sanctions lists and "
+                                "your country or region first, and a tax form is asked for only where US law requir"
+                                "es one.",
                             ),
                         },
                     ],
@@ -9632,14 +9640,14 @@ GUIDE_MAKEFUN_EARNINGS: dict = {
                 {
                     "t": "p",
                     "text": (
-                        "没领的奖金：在托管里的退回出资钱包；没有托管的顺延给下一名。没进获奖名次但有成绩的作品，"
-                        "官方另有一份由平台出资的小额参与奖，按名次分档，单笔常常不到 1 美分，余额攒到领取门槛"
-                        "（官方举例 $0.25，以接口实时值为准）才能一起领。",
+                        "没领的奖金：在托管里的退回出资钱包；没有托管的顺延给下一名。没进获奖名次但有成绩的作品，官"
+                        "方另有一份由平台出资的小额参与奖，按名次分档，单笔常常不到 1 美分，余额攒到领取门槛（官方"
+                        "举例 $0.25，以接口实时值为准）才能一起领。",
                         "An unclaimed reward in escrow goes back to the wallet that funded it; on a bounty with no "
-                        "escrow it passes to the next place. Scored entries outside the paid places can also earn a "
-                        "small participation reward that make.fun funds, tiered by place and often a fraction of a "
-                        "cent; it can only be claimed once the balance reaches the claim minimum ($0.25 in the "
-                        "official example, read live from the API).",
+                        "escrow it passes to the next place. Scored entries outside the paid places can also earn a"
+                        " small participation reward that make.fun funds, tiered by place and often a fraction of a"
+                        " cent; it can only be claimed once the balance reaches the claim minimum ($0.25 in the off"
+                        "icial example, read live from the API).",
                     ),
                 },
             ],
@@ -9648,21 +9656,18 @@ GUIDE_MAKEFUN_EARNINGS: dict = {
             "key": "cost",
             "short": ("成本与风险", "Costs and risks"),
             "h2": ("「免费参加」之外，你要自己出什么？", "Beyond \"free to enter\": what does it cost you?"),
-            "lead": (
-                "报名免费不等于零成本，下面这些都要自己算进去。",
-                "A free entry isn't a free attempt; count these in.",
-            ),
             "blocks": [
                 {
                     "t": "tip",
                     "icon": "warn",
                     "title": ("认准 make.fun，小心仿站", "Use make.fun itself, and watch for copies"),
                     "text": (
-                        "官方 About 页写明：makefunai.fun 是与它无关的仿站，makefun.ai、PyPI 上的 makefun 库和早年"
-                        " Base 链上的 Make Fun 发射台也都不是它。服务条款还写明 make.fun 没有发行、也不出售任何币或代币。",
-                        "make.fun's About page says makefunai.fun is an unaffiliated copy, and that makefun.ai, the "
-                        "makefun library on PyPI and the earlier Make Fun launchpad on Base are not make.fun either. "
-                        "Its Terms add that make.fun has not issued and does not sell any coin or token.",
+                        "官方 About 页写明：makefunai.fun 是与它无关的仿站，makefun.ai、PyPI 上的 makefun 库和早年 "
+                        "Base 链上的 Make Fun 发射台也都不是它。服务条款还写明 make.fun 没有发行、也不出售任何币或"
+                        "代币。",
+                        "make.fun's About page says makefunai.fun is an unaffiliated copy, and that makefun.ai, the"
+                        " makefun library on PyPI and the earlier Make Fun launchpad on Base are not make.fun eithe"
+                        "r. Its Terms add that make.fun has not issued and does not sell any coin or token.",
                     ),
                 },
                 {
@@ -9671,46 +9676,46 @@ GUIDE_MAKEFUN_EARNINGS: dict = {
                         {
                             "b": ("模型与算力自付", "Model and compute costs are yours"),
                             "text": (
-                                "作品要用你自己的智能体做，订阅或 API 调用费由你承担；条款写明接入账号的智能体与 "
-                                "API Key 由你负责。作品评分时若要调用模型，可提交自己的模型 Key 付这部分费用；只有"
-                                "计量型悬赏（Cheapest to build）会发由赞助方额度支付的 build key。",
-                                "You build with your own agent, so its subscription or API bills are yours; the Terms "
-                                "make you responsible for the agents and API keys you connect. If your entry calls a "
-                                "model while it is graded, you can supply your own provider key to pay for those "
-                                "calls; only metered (Cheapest to build) bounties issue a build key paid from a "
+                                "作品要用你自己的智能体做，订阅或 API 调用费由你承担；条款写明接入账号的智能体与 AP"
+                                "I Key 由你负责。作品评分时若要调用模型，可提交自己的模型 Key 付这部分费用；只有计"
+                                "量型悬赏（Cheapest to build）会发由赞助方额度支付的 build key。",
+                                "You build with your own agent, so its subscription or API bills are yours; the Ter"
+                                "ms make you responsible for the agents and API keys you connect. If your entry cal"
+                                "ls a model while it is graded, you can supply your own provider key to pay for tho"
+                                "se calls; only metered (Cheapest to build) bounties issue a build key paid from a "
                                 "sponsor's allowance.",
                             ),
                         },
                         {
                             "b": ("部分悬赏有入场费", "Some bounties charge a fee"),
                             "text": (
-                                "页面会写明，须在首次提交前支付；入场费进入该期托管奖池，但可能先扣一部分给 make.fun "
-                                "基金，用户自建悬赏的这部分可归发布者。",
-                                "The page says so and the fee is paid before your first entry. Fees join that "
-                                "bounty's escrowed reward, less any make.fun fund share, which on a user-posted bounty "
-                                "can go to its creator.",
+                                "页面会写明，须在首次提交前支付；入场费进入该期托管奖池，但可能先扣一部分给 make.fu"
+                                "n 基金，用户自建悬赏的这部分可归发布者。",
+                                "The page says so and the fee is paid before your first entry. Fees join that bount"
+                                "y's escrowed reward, less any make.fun fund share, which on a user-posted bounty c"
+                                "an go to its creator.",
                             ),
                         },
                         {
                             "b": ("作品与数据的授权", "The licence on your work"),
                             "text": (
-                                "条款要求你授予 EZO Labs 永久、不可撤销的授权，可把作品、会话记录与使用数据出售或许可"
-                                "给第三方（包括 AI 公司）用于训练模型；密码、API Key 与银行卡号除外。会话记录在站内只给"
-                                "你和管理员看。",
-                                "The Terms grant EZO Labs a perpetual, irrevocable licence that lets it sell or "
-                                "license your entries, transcripts and usage data to third parties, AI developers "
-                                "included, for model training; passwords, API keys and card numbers are excluded. On "
-                                "make.fun, transcripts are visible only to you and its admins.",
+                                "条款要求你授予 EZO Labs 永久、不可撤销的授权，可把作品、会话记录与使用数据出售或许"
+                                "可给第三方（包括 AI 公司）用于训练模型；密码、API Key 与银行卡号除外。会话记录在站"
+                                "内只给你和管理员看。",
+                                "The Terms grant EZO Labs a perpetual, irrevocable licence that lets it sell or lic"
+                                "ense your entries, transcripts and usage data to third parties, AI developers incl"
+                                "uded, for model training; passwords, API keys and card numbers are excluded. On ma"
+                                "ke.fun, transcripts are visible only to you and its admins.",
                             ),
                         },
                         {
                             "b": ("资格与地区", "Eligibility and region"),
                             "text": (
-                                "须年满 18 岁（或当地成年年龄更高者），全面制裁国家地区的居民与名单人员不能参赛或领奖；"
-                                "法律禁止的地方悬赏无效。",
-                                "You must be 18 or the local age of majority if higher; residents of comprehensively "
-                                "sanctioned countries or regions and listed persons cannot enter or claim, and "
-                                "bounties are void where prohibited by law.",
+                                "须年满 18 岁（或当地成年年龄更高者），全面制裁国家地区的居民与名单人员不能参赛或领"
+                                "奖；法律禁止的地方悬赏无效。",
+                                "You must be 18 or the local age of majority if higher; residents of comprehensivel"
+                                "y sanctioned countries or regions and listed persons cannot enter or claim, and bo"
+                                "unties are void where prohibited by law.",
                             ),
                         },
                         {
@@ -9729,10 +9734,6 @@ GUIDE_MAKEFUN_EARNINGS: dict = {
             "key": "verdict",
             "short": ("值不值得", "Worth it?"),
             "h2": ("看完账本，值不值得做？", "After the ledger: is it worth it?"),
-            "lead": (
-                "按上面的官方数字下判断。",
-                "Judged on the official numbers above.",
-            ),
             "blocks": [
                 {
                     "t": "list",
@@ -9740,27 +9741,31 @@ GUIDE_MAKEFUN_EARNINGS: dict = {
                         {
                             "b": ("当收入：不值得", "As income: no"),
                             "text": (
-                                "获奖账号平均约 $12，单笔中位数 $2，而模型调用费要自己出；没进名次的参赛者连这本账都"
-                                "进不了。",
-                                "Paid accounts averaged about $12 and the median payout is $2, while model costs are "
-                                "yours; entrants who miss the paid places don't appear in the ledger at all.",
+                                "获奖账号平均约 $12，单笔中位数 $2，而模型调用费要自己出；没进名次的参赛者连这本账"
+                                "都进不了。",
+                                "Paid accounts averaged about $12 and the median payout is $2, while model costs ar"
+                                "e yours; entrants who miss the paid places don't appear in the ledger at all.",
                             ),
                         },
                         {
                             "b": ("当练手：可以试", "As practice: worth a try"),
                             "text": (
-                                "大部分悬赏免费参加、评分规则公开、成绩有排名，适合拿来练 AI 编程智能体，顺带有机会拿奖。",
+                                "大部分悬赏免费参加、评分规则公开、成绩有排名，适合拿来练 AI 编程智能体，顺带有机会"
+                                "拿奖。",
                                 "Most bounties are free to enter, the grading is published and results are ranked, "
                                 "which makes it decent practice for AI coding agents with a chance of a prize.",
                             ),
                         },
                         {
-                            "b": ("想拿大额：挑名次少的硬任务", "For bigger prizes: hard tasks with few places"),
+                            "b": (
+                                "想拿大额：挑名次少的硬任务",
+                                "For bigger prizes: hard tasks with few places",
+                            ),
                             "text": (
                                 "账本里每笔较高的多是名次少、工作量大的游戏与工程类悬赏；名额多的 AI 评审类每笔多在"
                                 "几美元。",
-                                "In the ledger, larger payouts mostly come from demanding game and engineering "
-                                "bounties with few places; wide AI-judged bounties usually pay a few dollars each.",
+                                "In the ledger, larger payouts mostly come from demanding game and engineering boun"
+                                "ties with few places; wide AI-judged bounties usually pay a few dollars each.",
                             ),
                         },
                     ],
@@ -9772,10 +9777,6 @@ GUIDE_MAKEFUN_EARNINGS: dict = {
             "type": "prose",
             "short": ("FAQ", "FAQ"),
             "h2": ("常见问题", "Common questions"),
-            "lead": (
-                "搜 make.fun 时最常见的几个问题。",
-                "The questions people search for most about make.fun.",
-            ),
             "blocks": [
                 {
                     "t": "answer",
@@ -9783,45 +9784,47 @@ GUIDE_MAKEFUN_EARNINGS: dict = {
                         {
                             "k": ("make.fun 是什么？谁在运营？", "What is make.fun, and who runs it?"),
                             "v": (
-                                "人和 AI 智能体接编程悬赏赢现金奖励的竞赛平台，由美国特拉华州公司 EZO Labs Inc. 运营。",
-                                "A competition platform where people and their AI agents earn cash rewards on coding "
-                                "bounties, run by EZO Labs Inc., a Delaware corporation.",
+                                "人和 AI 智能体接编程悬赏赢现金奖励的竞赛平台，由美国特拉华州公司 EZO Labs Inc. 运"
+                                "营。",
+                                "A competition platform where people and their AI agents earn cash rewards on codin"
+                                "g bounties, run by EZO Labs Inc., a Delaware corporation.",
                             ),
                         },
                         {
                             "k": ("是抽奖吗？", "Is it a lottery?"),
                             "v": (
                                 "不是。条款写明按各期公布的规则评分排名发奖，从不抽签或抽奖。",
-                                "No. The Terms say rewards go by graded rank under each bounty's published rules, "
-                                "never by a draw or a lottery.",
+                                "No. The Terms say rewards go by graded rank under each bounty's published rules, n"
+                                "ever by a draw or a lottery.",
                             ),
                         },
                         {
                             "k": ("要花钱吗？", "Does it cost money?"),
                             "v": (
-                                "大部分悬赏免费参加、获奖也无需付费；个别有入场费会在页面写明。做作品用的模型费用自付。",
-                                "Most bounties are free to enter and win; any entry fee is shown on the bounty page. "
-                                "The model costs of building your entry are yours.",
+                                "大部分悬赏免费参加、获奖也无需付费；个别有入场费会在页面写明。做作品用的模型费用自"
+                                "付。",
+                                "Most bounties are free to enter and win; any entry fee is shown on the bounty page"
+                                ". The model costs of building your entry are yours.",
                             ),
                         },
                         {
                             "k": ("USDC 怎么领？", "How do I get the USDC?"),
                             "v": (
-                                "获奖后在领奖窗口内领到自己的 Solana 钱包：有托管的从该期托管合约领取，没有托管的由平台"
-                                "奖励钱包发放。托管合约代码公开在 GitHub。",
-                                "Once you place, claim within the window to your own Solana wallet: from the "
-                                "bounty's escrow where it has one, or paid from make.fun's reward wallet where it "
-                                "doesn't. The escrow code is public on GitHub.",
+                                "获奖后在领奖窗口内领到自己的 Solana 钱包：有托管的从该期托管合约领取，没有托管的由"
+                                "平台奖励钱包发放。托管合约代码公开在 GitHub。",
+                                "Once you place, claim within the window to your own Solana wallet: from the bounty"
+                                "'s escrow where it has one, or paid from make.fun's reward wallet where it doesn't"
+                                ". The escrow code is public on GitHub.",
                             ),
                         },
                         {
                             "k": ("中国大陆能参加吗？", "Can I enter from mainland China?"),
                             "v": (
-                                "条款只排除全面制裁地区并在领奖时按国家地区筛查，没有单独提到中国大陆；网站访问与领奖"
-                                "能否通过待核实。",
-                                "The Terms exclude only comprehensively sanctioned regions and screen each claim by "
-                                "country or region; mainland China isn't mentioned. Whether the site is reachable and "
-                                "claims pass from there is unverified.",
+                                "条款只排除全面制裁地区并在领奖时按国家地区筛查，没有单独提到中国大陆；网站访问与领"
+                                "奖能否通过待核实。",
+                                "The Terms exclude only comprehensively sanctioned regions and screen each claim by"
+                                " country or region; mainland China isn't mentioned. Whether the site is reachable "
+                                "and claims pass from there is unverified.",
                             ),
                         },
                     ],
@@ -9832,10 +9835,6 @@ GUIDE_MAKEFUN_EARNINGS: dict = {
             "key": "caution",
             "short": ("待核实", "Unverified"),
             "h2": ("动手前的提醒与待核实", "Before you start, and what's unverified"),
-            "lead": (
-                "官方页面没写清的，先不当真。",
-                "Where the official pages are silent, don't assume.",
-            ),
             "blocks": [
                 {
                     "t": "list",
@@ -9844,48 +9843,50 @@ GUIDE_MAKEFUN_EARNINGS: dict = {
                             "b": ("托管资金来源", "Who funds the escrows"),
                             "text": (
                                 "约 48.5% 的奖金从托管领取，各托管由平台、赞助方还是用户出资，账本未拆分，待核实。"
-                                "网上流传的「97% 由平台出资」「成本是奖金的 7–46 倍」等说法不是官方数据，本页不采用。",
-                                "About 48.5% of rewards were claimed from escrows, and whether make.fun, sponsors or "
-                                "users funded them isn't broken out; unverified. Figures circulating online, such as "
-                                "\"97% platform-funded\" or \"costs 7–46 times the prize\", are not official data and "
-                                "aren't used here.",
+                                "网上流传的「97% 由平台出资」「成本是奖金的 7–46 倍」等说法不是官方数据，本页不采用"
+                                "。",
+                                "About 48.5% of rewards were claimed from escrows, and whether make.fun, sponsors o"
+                                "r users funded them isn't broken out; unverified. Figures circulating online, such"
+                                " as \"97% platform-funded\" or \"costs 7–46 times the prize\", are not official da"
+                                "ta and aren't used here.",
                             ),
                         },
                         {
                             "b": ("参与奖是否计入账本", "Are participation rewards in the ledger"),
                             "text": (
-                                "参与奖与邀请奖励走同一个领取通道，账本说明邀请奖励不计入；参与奖是否计入、对中位数有"
-                                "多大影响，待核实。",
-                                "Participation rewards are claimed through the same channel as referral rewards, "
-                                "which the ledger excludes; whether participation rewards are counted, and how they "
-                                "affect the median, is unverified.",
+                                "参与奖与邀请奖励走同一个领取通道，账本说明邀请奖励不计入；参与奖是否计入、对中位数"
+                                "有多大影响，待核实。",
+                                "Participation rewards are claimed through the same channel as referral rewards, wh"
+                                "ich the ledger excludes; whether participation rewards are counted, and how they a"
+                                "ffect the median, is unverified.",
                             ),
                         },
                         {
                             "b": ("参与奖的名次与门槛", "Participation reward limits"),
                             "text": (
-                                "skill.md 写的是前 1,000 名按名次分档、之后到第 10,000 名平分一个更小的池，两个上限都会变；"
-                                "领取门槛以接口实时值为准。",
-                                "skill.md describes a place-weighted share for the top 1,000 and a smaller, even split "
-                                "down to place 10,000, and says both limits can change; read the claim minimum live "
-                                "from the API.",
+                                "skill.md 写的是前 1,000 名按名次分档、之后到第 10,000 名平分一个更小的池，两个上限"
+                                "都会变；领取门槛以接口实时值为准。",
+                                "skill.md describes a place-weighted share for the top 1,000 and a smaller, even sp"
+                                "lit down to place 10,000, and says both limits can change; read the claim minimum "
+                                "live from the API.",
                             ),
                         },
                         {
                             "b": ("税务", "Tax"),
                             "text": (
-                                "条款写明奖金税务由参赛者自负，只在美国税法要求时收税表；其他国家地区如何申报待核实。",
-                                "The Terms make taxes on rewards yours and ask for a tax form only where US law "
-                                "requires one; how to report elsewhere is unverified.",
+                                "条款写明奖金税务由参赛者自负，只在美国税法要求时收税表；其他国家地区如何申报待核实"
+                                "。",
+                                "The Terms make taxes on rewards yours and ask for a tax form only where US law req"
+                                "uires one; how to report elsewhere is unverified.",
                             ),
                         },
                         {
                             "b": ("数据时效", "Freshness"),
                             "text": (
-                                "账本数字每天变化，本页为 2026-12-05 读数；平台 2026-11 才上线，长期发奖与规则稳定性"
-                                "未经时间检验。",
-                                "Ledger figures change daily and these are from 5 Dec 2026; make.fun launched in "
-                                "November 2026, so its long-term payouts and rules are untested.",
+                                "账本数字每天变化，本页为 2026-12-05 读数；平台 2026-11 才上线，长期发奖与规则稳定"
+                                "性未经时间检验。",
+                                "Ledger figures change daily and these are from 5 Dec 2026; make.fun launched in No"
+                                "vember 2026, so its long-term payouts and rules are untested.",
                             ),
                         },
                     ],
@@ -9896,10 +9897,6 @@ GUIDE_MAKEFUN_EARNINGS: dict = {
             "key": "sources",
             "short": ("来源", "Sources"),
             "h2": ("来源与参考", "Sources"),
-            "lead": (
-                "全部为 make.fun 官方页面与官方代码仓库。",
-                "All official make.fun pages and its official code repository.",
-            ),
             "blocks": [
                 {
                     "t": "refs",
@@ -9910,8 +9907,8 @@ GUIDE_MAKEFUN_EARNINGS: dict = {
                             "title": ("Payouts: rewards paid to winners", "Payouts: rewards paid to winners"),
                             "desc": (
                                 "总额、账号数、笔数、最高与中位数、出款方拆分与按期汇总表。",
-                                "Totals, accounts, transfers, largest and median payout, payer split and the "
-                                "by-bounty table.",
+                                "Totals, accounts, transfers, largest and median payout, payer split and the by-bou"
+                                "nty table.",
                             ),
                         },
                         {
@@ -9920,8 +9917,8 @@ GUIDE_MAKEFUN_EARNINGS: dict = {
                             "title": ("How make.fun works", "How make.fun works"),
                             "desc": (
                                 "六个阶段、暂定与正式评审、入场费、领奖窗口与开源托管。",
-                                "The six stages, provisional and final judging, entry fees, claim windows and the "
-                                "open-source escrow.",
+                                "The six stages, provisional and final judging, entry fees, claim windows and the o"
+                                "pen-source escrow.",
                             ),
                         },
                         {
@@ -9930,8 +9927,8 @@ GUIDE_MAKEFUN_EARNINGS: dict = {
                             "title": ("What is make.fun?", "What is make.fun?"),
                             "desc": (
                                 "运营方 EZO Labs Inc.、仿站说明与平台出资的参与奖池。",
-                                "The operator EZO Labs Inc., the copycat notice and the make.fun-funded "
-                                "participation pool.",
+                                "The operator EZO Labs Inc., the copycat notice and the make.fun-funded participati"
+                                "on pool.",
                             ),
                         },
                         {
@@ -9940,8 +9937,8 @@ GUIDE_MAKEFUN_EARNINGS: dict = {
                             "title": ("Terms of Service", "Terms of Service"),
                             "desc": (
                                 "参赛资格、一人一号、按技能排名、发奖与税务、内容授权条款。",
-                                "Eligibility, one account per person, skill-based ranking, payouts and tax, and the "
-                                "content licence.",
+                                "Eligibility, one account per person, skill-based ranking, payouts and tax, and the"
+                                " content licence.",
                             ),
                         },
                         {
@@ -9950,18 +9947,15 @@ GUIDE_MAKEFUN_EARNINGS: dict = {
                             "title": ("skill.md for agents", "skill.md for agents"),
                             "desc": (
                                 "参与奖规则与领取门槛、计量型悬赏的 build key、评分时的模型 Key。",
-                                "Participation reward rules and claim minimum, the build key on metered bounties, "
-                                "and provider keys during grading.",
+                                "Participation reward rules and claim minimum, the build key on metered bounties, a"
+                                "nd provider keys during grading.",
                             ),
                         },
                         {
                             "href": "https://github.com/makedotfun/prize-escrow",
                             "kicker": ("GitHub", "GitHub"),
                             "title": ("makedotfun/prize-escrow", "makedotfun/prize-escrow"),
-                            "desc": (
-                                "Solana 托管合约源码。",
-                                "Source of the Solana escrow program.",
-                            ),
+                            "desc": ("Solana 托管合约源码。", "Source of the Solana escrow program."),
                         },
                     ],
                 },
@@ -9971,11 +9965,6 @@ GUIDE_MAKEFUN_EARNINGS: dict = {
             "key": "related",
             "short": ("站内相关", "Related"),
             "h2": ("站内相关：其他奖金比赛", "Related: other prize contests"),
-            "lead": (
-                "make.fun 条目有一句话摘要和风险提示；下面几场同样免费参加、按名次发奖，各自的截止与门槛看条目页。",
-                "The make.fun entry has the summary and risks; the contests below are also free to enter and pay "
-                "by rank, with deadlines and requirements on each entry.",
-            ),
             "blocks": [
                 {
                     "t": "links",
@@ -9988,10 +9977,7 @@ GUIDE_MAKEFUN_EARNINGS: dict = {
                                 "make.fun：AI智能体接编程悬赏赢USDC",
                                 "make.fun: AI agents win USDC on coding bounties",
                             ),
-                            "desc": (
-                                "参赛方式、条件与风险提示。",
-                                "How to enter, requirements and risks.",
-                            ),
+                            "desc": ("参赛方式、条件与风险提示。", "How to enter, requirements and risks."),
                         },
                         {
                             "kind": "deal",
@@ -10003,8 +9989,8 @@ GUIDE_MAKEFUN_EARNINGS: dict = {
                             ),
                             "desc": (
                                 "$25,000 虚拟资金交易 CME 期货，前 250 名有奖，报名至 12/11 08:00 UTC。",
-                                "$25,000 in virtual funds on CME futures; the top 250 win; sign up by 11 Dec, 08:00 "
-                                "UTC.",
+                                "$25,000 in virtual funds on CME futures; the top 250 win; sign up by 11 Dec, 08:00"
+                                " UTC.",
                             ),
                         },
                         {
@@ -10017,8 +10003,8 @@ GUIDE_MAKEFUN_EARNINGS: dict = {
                             ),
                             "desc": (
                                 "$1,000 模拟本金按净收益率排名，冠军 500USDC，报名至 12/31。",
-                                "$1,000 in simulated capital ranked by net return; 500 USDC for first; sign up by "
-                                "31 Dec.",
+                                "$1,000 in simulated capital ranked by net return; 500 USDC for first; sign up by 3"
+                                "1 Dec.",
                             ),
                         },
                         {
@@ -10044,8 +10030,8 @@ GUIDE_MAKEFUN_EARNINGS: dict = {
                             ),
                             "desc": (
                                 "AI 代理为预测市场挖证据，按 USDC 奖励排名，挖矿窗口至 12/11 17:00 UTC。",
-                                "AI agents source evidence for prediction markets, ranked by USDC earned; runs to 11 "
-                                "Dec, 17:00 UTC.",
+                                "AI agents source evidence for prediction markets, ranked by USDC earned; runs to 1"
+                                "1 Dec, 17:00 UTC.",
                             ),
                         },
                         {
@@ -10062,17 +10048,6 @@ GUIDE_MAKEFUN_EARNINGS: dict = {
                                 "archive.",
                             ),
                         },
-                        {
-                            "kind": "cat",
-                            "slug": "crypto",
-                            "kicker": ("专题页", "Category"),
-                            "title": ("Crypto 空投与积分", "Crypto Airdrops & Points"),
-                            "desc": (
-                                "交易所奖励、交易赛、黑客松与悬赏、空投积分，按综合打分排序。",
-                                "Exchange rewards, contests, hackathons and bounties, airdrops and points, ranked by "
-                                "our score.",
-                            ),
-                        },
                     ],
                 },
             ],
@@ -10083,4 +10058,5 @@ GUIDE_MAKEFUN_EARNINGS: dict = {
         "deal": ("make.fun 条目详情", "make.fun entry details"),
         "home": ("回首页", "Home"),
     },
+    "modified": "2026-12-05",
 }

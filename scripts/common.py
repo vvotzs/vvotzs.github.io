@@ -384,7 +384,9 @@ def guide_dates(guide: dict, deals_by_id: dict, today_iso: str) -> tuple[str, st
 
     - 文章式（layout == "prose"）：verified 取指南自己写的核验日；
     - 榜单式：verified 取页面引用的全部条目里最新的 last_verified；
-    - published 由指南自己给；modified = max(published, verified)，不会出现「改动早于发布」。
+    - published 由指南自己给；modified = max(published, verified, guide["modified"])，不会出现「改动早于发布」。
+    - modified（可选）：只做删改、没重新核验事实时填当天，sitemap lastmod 与 dateModified 跟着走，
+      页面上的「核验日」仍是 verified。
     """
     if guide.get("layout") == "prose":
         verified = str(guide.get("verified") or today_iso)
@@ -403,7 +405,8 @@ def guide_dates(guide: dict, deals_by_id: dict, today_iso: str) -> tuple[str, st
         dates = [d for d in dates if parse_date(d)]
         verified = max(dates) if dates else today_iso
         published = str(guide.get("published") or "2026-12-03")
-    return published, verified, max(published, verified)
+    edited = str(guide.get("modified") or "")
+    return published, verified, max(published, verified, edited if parse_date(edited) else "")
 
 
 def ensure_added_at(deals: list[dict], when: datetime | None = None) -> bool:

@@ -5954,6 +5954,26 @@ def _gd_block_html(block: dict, is_en: bool, lang: str, need_deal) -> str:
     raise SystemExit(f"指南里出现未知内容块：{t}")
 
 
+# 2026-12-05 文章式指南统一骨架：节 key → 角色；固定角色的标题在这里统一，顺序按 PROSE_GUIDE_ORDER。
+PROSE_GUIDE_ROLES = {
+    "answer": "answer",
+    "faq": "faq",
+    "caution": "caution",
+    "unverified": "caution",
+    "before": "caution",
+    "sources": "sources",
+    "related": "related",
+    "next": "related",
+}
+PROSE_GUIDE_ORDER = ("answer", "body", "faq", "caution", "sources", "related")
+PROSE_GUIDE_H2 = {
+    "faq": ("常见问题", "FAQ"),
+    "caution": ("提醒与待核实", "Caveats and open questions"),
+    "sources": ("来源与参考", "Sources"),
+    "related": ("站内相关", "Related on this site"),
+}
+
+
 def render_prose_guide_page(guide: dict, deals_by_id: dict, en_map: dict, today, lang: str) -> str:
     """文章式常青指南（2026-12-03 Wise Wisetag）：面包屑 + 导语 + 吸顶目录 + 分节正文 + 提醒。
 
@@ -5997,19 +6017,40 @@ def render_prose_guide_page(guide: dict, deals_by_id: dict, en_map: dict, today,
             raise SystemExit(f"指南 {slug} 引用了不存在的条目：{deal_id}")
         return deal, en_map.get(deal_id, {})
 
+    # 2026-12-05 指南统一骨架（见 PROSE_GUIDE_ROLES）：先说结论 → 正文各节 → 常见问题 →
+    # 提醒与待核实 → 来源与参考 → 站内相关。固定节的标题由这里给、不渲染 sec-lead；
+    # 站内相关只放条目与指南（分类页入口由页底按钮负责），去掉后为空就整节不出。
+    def sec_role(sec: dict) -> str:
+        return PROSE_GUIDE_ROLES.get(str(sec["key"]), "body")
+
+    ordered = sorted(guide["sections"], key=lambda s: PROSE_GUIDE_ORDER.index(sec_role(s)))
     sections_html: list[str] = []
     jump_items: list[tuple[str, str]] = []
-    for sec in guide["sections"]:
+    for sec in ordered:
         key = str(sec["key"])
+        role = sec_role(sec)
         sid = f"sec-{key}"
-        body = "".join(_gd_block_html(b, is_en, lang, need_deal) for b in sec["blocks"])
+        blocks = sec["blocks"]
+        if role == "related":
+            blocks = []
+            for b in sec["blocks"]:
+                if b["t"] == "links":
+                    b = {**b, "items": [it for it in b["items"] if it["kind"] in ("deal", "guide")]}
+                    if not b["items"]:
+                        continue
+                blocks.append(b)
+            if not blocks:
+                continue
+        body = "".join(_gd_block_html(b, is_en, lang, need_deal) for b in blocks)
+        h2 = _gd(PROSE_GUIDE_H2[role], is_en) if role in PROSE_GUIDE_H2 else _gd(sec["h2"], is_en)
+        sec_lead = _gd(sec["lead"], is_en) if role == "body" and sec.get("lead") else ""
+        lead_html = f'<p class="gd-sec-lead">{e(sec_lead)}</p>' if sec_lead else ""
         sections_html.append(
             f'<section class="gd-sec" id="{sid}">'
-            f'<h2 class="gd-h2">{e(_gd(sec["h2"], is_en))}</h2>'
-            f'<p class="gd-sec-lead">{e(_gd(sec["lead"], is_en))}</p>{body}</section>'
+            f'<h2 class="gd-h2">{e(h2)}</h2>{lead_html}{body}</section>'
         )
         if sec.get("jump") is not False:
-            jump_items.append((sid, _gd(sec["h2"], is_en)))
+            jump_items.append((sid, h2))
 
     # 页尾的「底线提醒」可选：Medium 改版后多数文章的提醒已经并进正文的引用块，
     # 只在真有独立事实时才留一节（旧版这里无条件读 guide["caveats"]）。
@@ -6130,10 +6171,8 @@ def render_prose_guide_page(guide: dict, deals_by_id: dict, en_map: dict, today,
     jump_js = ""  # 目录不再吸顶，指南页不加载 jump.js
 
     # 页尾一句话提醒（可选）：Medium 读到底只留一句真容易忘的事，不再推一排提醒卡。
-    endnote_html = (
-        f'<p class="gd-endnote">{e(_gd(guide["endnote"], is_en))}</p>'
-        if guide.get("endnote") else ""
-    )
+    # 2026-12-05 统一骨架：文章式指南不再渲染页尾 endnote（独有事实已并进「提醒与待核实」）。
+    endnote_html = ""
 
     return f"""<!DOCTYPE html>
 <html lang="{'en' if is_en else 'zh-CN'}" data-lang="{'en' if is_en else 'zh'}" data-today="{today.isoformat()}" data-consent-required="{CONSENT_REQUIRED}">
