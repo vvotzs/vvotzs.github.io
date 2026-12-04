@@ -19772,54 +19772,6 @@
   "cn_usable": false
  },
  {
-  "id": "yoho-mobile-free-esim-asia",
-  "title": "[多区]Yoho Mobile免费eSIM：中国600MB/日韩泰500–600MB，30天",
-  "brand": "Yoho Mobile",
-  "domain": "yohomobile.com",
-  "category": "esim",
-  "value": "最高 600MB / 30 天",
-  "value_num": 3,
-  "cost": "真正免费",
-  "highlight": "新客在 App 内领免费 eSIM，按国家给量：中国与韩国 600MB、日本与泰国 500MB、马来 300MB，最长 30 天",
-  "regions": "[多区] 中、日、韩、泰、马五国，额度每国不同",
-  "start": "",
-  "end": "",
-  "verified": true,
-  "last_verified": "2026-11-27",
-  "added": "2026-11-27",
-  "content": "Yoho Mobile 的新客免费 eSIM 按目的地给量：中国 600MB、韩国 600MB、日本 500MB、泰国 500MB、马来西亚 300MB，有效期最长 30 天，在 App 内领取，不用绑卡。额度按国家单独计算，一条免费 eSIM 只对应一个目的地，去多国要分别领，也不滚存。马来西亚 300MB 目前只对用新加坡号码登录的账号开放。免费额度到点即停，可在同一条 eSIM 上充流量继续用。",
-  "conditions": "仅限新用户，每人限领一次；须在 App 内领取，网页不发放；免费额度只对应单一目的地；马来 300MB 限新加坡号码登录账号。",
-  "steps": [
-   "下载 Yoho Mobile App（iOS / Android）并注册新账号",
-   "在免费 eSIM 入口选目的国领取（不要绑卡）",
-   "出发前在 Wi-Fi 下安装，落地启用",
-   "用完可在同一条 eSIM 上加购流量"
-  ],
-  "url": "https://yohomobile.com/en/get-a-free-esim-trial-guide",
-  "source_url": "https://yohomobile.com/en/get-a-free-esim-trial-guide",
-  "source": "Yoho Mobile 官方免费 eSIM 指南页（2026-11-27 实读，页面存在但额度只写在 App 内）+ note.com《支払いなしで試せる海外eSIM 6選》（2026-07-26：中国 600MB、日本 500MB、韩国 600MB、泰国 500MB、马来 300MB、30 天、App 领取免绑卡）+ rangka.com 八家免费 eSIM 盘点（2026-11-05：最高 600MB、最长 30 天）",
-  "risk": "官方网页没有固定写明额度，实际以 App 内显示为准；一人只能领一次，选错国家就浪费了；马来档要新加坡号码；免费量只有几百 MB，只够落地导航与消息。",
-  "kyc_level": "none",
-  "utility": 0,
-  "has_number": false,
-  "identity_requirement": "email",
-  "residency_requirement": "none",
-  "platform_requirement": [
-   "android",
-   "ios"
-  ],
-  "phone_requirement": "none",
-  "funding_requirement": "none",
-  "geo_restriction": [
-   "GLOBAL"
-  ],
-  "status": "active",
-  "dedup_key": "yoho|esim|multi|mobile-free-esim-asia",
-  "vowifi": "n/a",
-  "added_at": "2026-11-27T21:22:16+08:00",
-  "cn_usable": true
- },
- {
   "id": "simfuse-free-esim-landing",
   "dedup_key": "simfuse|esim|global|free-esim-landing",
   "title": "[全球]SimFuse免费eSIM：27国落地后领500MB/1天，每人一次",
@@ -31690,6 +31642,54 @@
    "GLOBAL"
   ],
   "dedup_key": "airtap|ai|global|invite-only-assistant"
+ },
+ {
+  "id": "yoho-mobile-free-esim-asia",
+  "title": "[多区]Yoho Mobile免费eSIM：中国600MB/日韩泰500–600MB，30天",
+  "brand": "Yoho Mobile",
+  "domain": "yohomobile.com",
+  "category": "esim",
+  "value": "最高 600MB / 30 天",
+  "value_num": 3,
+  "cost": "真正免费",
+  "highlight": "新客在 App 内领免费 eSIM，按国家给量：中国与韩国 600MB、日本与泰国 500MB、马来 300MB，最长 30 天",
+  "regions": "[多区] 中、日、韩、泰、马五国，额度每国不同",
+  "start": "",
+  "end": "2026-12-03",
+  "verified": true,
+  "last_verified": "2026-12-04",
+  "added": "2026-11-27",
+  "content": "Yoho Mobile 的新客免费 eSIM 按目的地给量：中国 600MB、韩国 600MB、日本 500MB、泰国 500MB、马来西亚 300MB，有效期最长 30 天，在 App 内领取，不用绑卡。额度按国家单独计算，一条免费 eSIM 只对应一个目的地，去多国要分别领，也不滚存。马来西亚 300MB 目前只对用新加坡号码登录的账号开放。免费额度到点即停，可在同一条 eSIM 上充流量继续用。",
+  "conditions": "仅限新用户，每人限领一次；须在 App 内领取，网页不发放；免费额度只对应单一目的地；马来 300MB 限新加坡号码登录账号。",
+  "steps": [
+   "下载 Yoho Mobile App（iOS / Android）并注册新账号",
+   "在免费 eSIM 入口选目的国领取（不要绑卡）",
+   "出发前在 Wi-Fi 下安装，落地启用",
+   "用完可在同一条 eSIM 上加购流量"
+  ],
+  "url": "https://yohomobile.com/en/get-a-free-esim-trial-guide",
+  "source_url": "https://yohomobile.com/en/get-a-free-esim-trial-guide",
+  "source": "Yoho Mobile 官方免费 eSIM 指南页（2026-11-27 实读，页面存在但额度只写在 App 内）+ note.com《支払いなしで試せる海外eSIM 6選》（2026-07-26：中国 600MB、日本 500MB、韩国 600MB、泰国 500MB、马来 300MB、30 天、App 领取免绑卡）+ rangka.com 八家免费 eSIM 盘点（2026-11-05：最高 600MB、最长 30 天）；2026-12-04 复核：官方中英文免费试用指南页均已跳转到购买页，官网首页、帮助中心与两家应用商店介绍不再提免费 eSIM，按已下线归档；中国付费套餐仍在售",
+  "risk": "2026-12-04 起官方免费试用页已跳转到购买页，免费 eSIM 视为已下线，下线确切日期不详；网上仍写 600MB / 30 天的盘点都早于 11 月初。官方网页没有固定写明额度，实际以 App 内显示为准；一人只能领一次，选错国家就浪费了；马来档要新加坡号码；免费量只有几百 MB，只够落地导航与消息。",
+  "kyc_level": "none",
+  "utility": 0,
+  "has_number": false,
+  "identity_requirement": "email",
+  "residency_requirement": "none",
+  "platform_requirement": [
+   "android",
+   "ios"
+  ],
+  "phone_requirement": "none",
+  "funding_requirement": "none",
+  "geo_restriction": [
+   "GLOBAL"
+  ],
+  "status": "expired",
+  "dedup_key": "yoho|esim|multi|mobile-free-esim-asia",
+  "vowifi": "n/a",
+  "added_at": "2026-11-27T21:22:16+08:00",
+  "cn_usable": true
  },
  {
   "id": "ubigi-blackfriday-20-unlimited",

@@ -9384,8 +9384,8 @@
    "Install on Wi-Fi before flying and enable it on arrival",
    "Top up the same eSIM when the free allowance runs out"
   ],
-  "risk": "The website does not fix the allowances, so the app decides what you get; one claim per person means a wrong country choice is wasted; the Malaysia tier needs a Singapore number; a few hundred megabytes only cover maps and messaging on arrival.",
-  "source": "Yoho Mobile official free-eSIM guide page (read 2026-11-27; allowances shown in-app) plus note.com's comparison of six no-payment eSIM trials (2026-07-26) and rangka.com's roundup (2026-11-05)"
+  "risk": "Since 2026-12-04 the official free-trial page redirects to the purchase page, so the free eSIM is treated as discontinued; the exact end date is unknown, and roundups still quoting 600MB for 30 days predate early November. The website does not fix the allowances, so the app decides what you get; one claim per person means a wrong country choice is wasted; the Malaysia tier needs a Singapore number; a few hundred megabytes only cover maps and messaging on arrival.",
+  "source": "Yoho Mobile official free-eSIM guide page (read 2026-11-27; allowances shown in-app) plus note.com's comparison of six no-payment eSIM trials (2026-07-26) and rangka.com's roundup (2026-11-05); rechecked 2026-12-04: the official free-trial guide pages in English and Chinese now redirect to the purchase page and the site and app store listings no longer mention a free eSIM, so it is archived, while paid China plans are still sold"
  },
  "liveterminal-lite-12m-free-trial": {
   "title": "[Global]LiveTerminal Lite: 12 months free on Black Friday, 4 vCPU / 8GB / 10GB NVMe with no traffic cap (sign up by Nov 30)",
