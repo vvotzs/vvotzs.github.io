@@ -2,6 +2,24 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
+    <loc>https://bricksub.com/d/qoder-cn-newuser-tmall-coffee/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/qoder-cn-newuser-tmall-coffee/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/qoder-cn-newuser-tmall-coffee/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/d/qoder-cn-newuser-tmall-coffee/"/>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://bricksub.com/en/d/qoder-cn-newuser-tmall-coffee/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/qoder-cn-newuser-tmall-coffee/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/qoder-cn-newuser-tmall-coffee/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/d/qoder-cn-newuser-tmall-coffee/"/>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://bricksub.com/d/boc-unionpay-overseas-3pct/</loc>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/boc-unionpay-overseas-3pct/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/boc-unionpay-overseas-3pct/"/>
@@ -4029,24 +4047,6 @@
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/privjet-free-esim-1gb-74/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/privjet-free-esim-1gb-74/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/d/privjet-free-esim-1gb-74/"/>
-    <lastmod>2026-12-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://bricksub.com/d/textnow-free-esim/</loc>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/textnow-free-esim/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/textnow-free-esim/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/d/textnow-free-esim/"/>
-    <lastmod>2026-12-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://bricksub.com/en/d/textnow-free-esim/</loc>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/textnow-free-esim/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/textnow-free-esim/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/d/textnow-free-esim/"/>
     <lastmod>2026-12-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>

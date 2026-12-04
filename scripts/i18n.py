@@ -5831,3 +5831,579 @@ GUIDE_SENDWAVE_UK_MAYA: dict = {
         "home": ("回首页", "Home"),
     },
 }
+
+# ---------------------------------------------------------------- 常青指南页：alwaysdata 终身免费托管（2026-12-05）
+# 文章式指南（layout=prose），结构照 Workspace 土区域名指南：结论 → 免费档有什么 → 「终身」的前提 →
+# 适合 / 不适合 → 精简步骤 → 待核实与提醒 → 来源。事实只取 alwaysdata 官方页面（2026-12-05 实读）：
+# 价目页 /en/offers/、帮助中心 Public Cloud 价格表（Free 脚注：不能营利、站点只能用 alwaysdata.net 地址、
+# 不能跑服务）、Suspended profile（免费账户登录期限、非付费客户禁止事项）、Misc（暂停 30 天后删除）、
+# Architecture（法国巴黎、Equinix）、Backups（每日备份、Free 留 3 天、异地机房、不占配额）、SSH（无 root）、
+# Languages、Limits、Sites misc（闲置 30 分钟停站）、Legal notice（免费账户可不经通知暂停或删除）、
+# 注册页（信用卡验证一栏，写明不扣费）。超额后果、验卡是否人人必填等官方未写清的写「待核实」。
+# 不写站长实测，不放推广 / 邀请链接。
+GUIDE_ALWAYSDATA_FREE: dict = {
+    "slug": "alwaysdata-free-plan",
+    "topic": ("免费主机", "Free hosting"),
+    "layout": "prose",
+    "cat": "cloud",
+    "icon": "cloud",
+    "published": "2026-12-05",
+    "verified": "2026-12-05",
+    "h1": (
+        "alwaysdata 终身免费托管：1GB 空间、256MB 内存能做什么，规则先看清",
+        "alwaysdata's Free-for-Life Plan: What 1 GB and 256 MB Get You",
+    ),
+    "seo_title": (
+        "alwaysdata 终身免费托管：1GB/256MB · 羊毛情报局",
+        "alwaysdata Free Plan for Life: 1 GB Disk, 256 MB RAM",
+    ),
+    "desc": (
+        "alwaysdata 的 Free 档写明面向个人、无广告、终身可用：0 €/月，1GB SSD、256MB 内存、¼ CPU、3 天备份，"
+        "机房在法国巴黎。这页按官方帮助页写清不能营利、站点只能用 alwaysdata.net 地址、不能跑常驻服务、"
+        "要定期登录，再给注册步骤。",
+        "alwaysdata's Free plan is ad-free and for life, for personal use: 1 GB SSD, 256 MB RAM, "
+        "3-day backups in Paris. Its rules, and how to sign up.",
+    ),
+    "kicker": ("主机实操 · 终身免费", "HOSTING HOW-TO · FREE FOR LIFE"),
+    "crumb": ("alwaysdata 终身免费托管", "alwaysdata free plan"),
+    "lead": (
+        "alwaysdata 是一家法国的托管云服务商，价目页上的 Free 档标着 0 €/月，写明面向个人需求、无广告、"
+        "终身可用。它是共享托管，不是 VPS：给的是一个受管的 Linux 账号，能放站点、数据库和域名邮箱，"
+        "也能 SSH 登录，但没有 root。这一页先说清免费档给什么、「终身」要守哪些规则，再给注册步骤。",
+        "alwaysdata is a French managed-hosting provider whose pricing page lists a Free plan at 0 € a month, "
+        "described as ad-free, for personal needs and available for life. It is shared hosting, not a VPS: you "
+        "get a managed Linux account for sites, databases and domain email, with SSH but no root. This page "
+        "covers what the plan includes, the rules that keep it free, and how to sign up.",
+    ),
+    "read_note": (
+        "规格、规则与限制均取自 alwaysdata 价目页、帮助中心与法律声明页（2026-12-05 读取）；官方没写清的"
+        "地方标为「待核实」。套餐与规则随时会变，以官方页面为准。",
+        "Specs, rules and limits come from alwaysdata's pricing page, help center and legal notice (read 5 Dec "
+        "2026); anything the official pages don't settle is marked as unverified. Plans and rules can change, so "
+        "the official pages have the final word.",
+    ),
+    "meta_note": (
+        "alwaysdata 官方页面，2026-12-05 读取",
+        "alwaysdata official pages, read 5 Dec 2026",
+    ),
+    "jump_aria": ("本页目录", "On this page"),
+    "about": ("alwaysdata 免费托管套餐", "alwaysdata Free hosting plan"),
+    "card": {
+        "icon": "cloud",
+        "kicker": ("主机实操指南", "HOSTING HOW-TO"),
+        "title": ("alwaysdata 终身免费托管：1GB/256MB", "alwaysdata free for life: 1 GB / 256 MB"),
+        "desc": (
+            "能做什么、个人用途规则、注册与备份 →",
+            "What it runs, the personal-use rules, sign-up and backups →",
+        ),
+    },
+    "sections": [
+        {
+            "key": "answer",
+            "short": ("先说结论", "Answer"),
+            "h2": ("先说结论：小而稳的个人空间，规则比配额更要紧", "The short answer: small, steady, rule-bound"),
+            "lead": (
+                "三行看完再决定要不要往下走。",
+                "Three lines, then decide whether to read on.",
+            ),
+            "blocks": [
+                {
+                    "t": "answer",
+                    "rows": [
+                        {
+                            "k": ("给什么", "What you get"),
+                            "v": (
+                                "0 €/月：1GB SSD、256MB 内存、¼ CPU，每日备份留 3 天；站点挂在 alwaysdata.net 地址上，"
+                                "邮件可用自有域名。",
+                                "0 € a month: 1 GB SSD, 256 MB RAM, a quarter CPU and daily backups kept 3 days; sites "
+                                "live on an alwaysdata.net address, email can use your own domain.",
+                            ),
+                        },
+                        {
+                            "k": ("适合谁", "Who it suits"),
+                            "v": (
+                                "想要一个长期不花钱的地方放个人小站、学习项目或轻量脚本，能接受欧洲机房和较小配额的人。",
+                                "Anyone who wants a long-term, no-cost home for a personal site, a learning project or "
+                                "light scripts, and is fine with a European datacenter and small quotas.",
+                            ),
+                        },
+                        {
+                            "k": ("最大的坑", "The big catch"),
+                            "v": (
+                                "不能营利、不能跑 24/7 常驻服务、一人只能有一个免费账户；长期不登录后台会被暂停，"
+                                "暂停 30 天后自动删除。",
+                                "No profit, no 24/7 background services, one free account per person; stop logging in "
+                                "and the profile is suspended, then deleted 30 days later.",
+                            ),
+                        },
+                    ],
+                },
+            ],
+        },
+        {
+            "key": "included",
+            "short": ("有什么", "What's included"),
+            "h2": ("免费档里有什么", "What the Free plan includes"),
+            "lead": (
+                "以下都取自价目页和帮助中心。",
+                "All from the pricing page and help center.",
+            ),
+            "blocks": [
+                {
+                    "t": "list",
+                    "items": [
+                        {
+                            "b": ("1GB SSD", "1 GB SSD"),
+                            "text": (
+                                "文件、邮件和数据库共用这 1GB；备份不计入配额。",
+                                "Files, email and databases share the 1 GB; backups don't count toward it.",
+                            ),
+                        },
+                        {
+                            "b": ("256MB 内存、¼ CPU", "256 MB RAM, a quarter CPU"),
+                            "text": (
+                                "价目页写明 CPU 同样终身免费。账号之间用 cgroups 隔离，平台会把空闲账号的资源临时匀给"
+                                "正在高峰的账号。",
+                                "The pricing page says the CPU share is also for life. Accounts are isolated with "
+                                "cgroups, and the platform lends idle accounts' resources to busy ones for a while.",
+                            ),
+                        },
+                        {
+                            "b": ("站点与邮件", "Sites and email"),
+                            "text": (
+                                "免费档的站点只能建在账号自带的 alwaysdata.net 地址上，要绑自己的域名做站点得换付费档；"
+                                "邮件可以用自有域名。",
+                                "On the Free plan, sites can only use the account's alwaysdata.net address; a custom "
+                                "domain for a site needs a paid plan. Email can use your own domain.",
+                            ),
+                        },
+                        {
+                            "b": ("语言", "Languages"),
+                            "text": (
+                                "官方列出 PHP、Python、Node.js、Ruby、Go、Java、.NET、Deno、Elixir、Lua、Rust，"
+                                "其他解释器可走 user program 自己跑。",
+                                "The docs list PHP, Python, Node.js, Ruby, Go, Java, .NET, Deno, Elixir, Lua and Rust; "
+                                "other interpreters can run as a user program.",
+                            ),
+                        },
+                        {
+                            "b": ("SSH，但没有 root", "SSH, but no root"),
+                            "text": (
+                                "所有套餐都给 SSH/SFTP，也有网页版 SSH；全部是托管环境，不提供 root。",
+                                "Every plan includes SSH/SFTP plus a browser-based SSH; all plans are managed, so there's "
+                                "no root.",
+                            ),
+                        },
+                        {
+                            "b": ("备份", "Backups"),
+                            "text": (
+                                "文件、数据库和邮件每天夜间（巴黎时间）备份，免费档滚动保留 3 天，存放在另一家服务商"
+                                "运营、相隔数公里的独立机房。",
+                                "Files, databases and email are backed up nightly (Paris time); the Free plan keeps a "
+                                "rolling 3 days, stored in a separate datacenter a few kilometres away, run by another "
+                                "provider.",
+                            ),
+                        },
+                        {
+                            "b": ("机房", "Datacenter"),
+                            "text": (
+                                "服务器在法国巴黎地区，主机房由 Equinix 运营，自有网络 AS60362，原生支持 IPv6。",
+                                "Servers are in the Paris region of France, mainly in Equinix datacenters, on its own "
+                                "network AS60362 with native IPv6.",
+                            ),
+                        },
+                    ],
+                },
+            ],
+        },
+        {
+            "key": "rules",
+            "short": ("终身的前提", "The rules"),
+            "h2": ("「终身免费」的前提", "What keeps it free for life"),
+            "lead": (
+                "这些规则来自帮助中心的账户暂停页与法律声明，违反可能被暂停或删除。",
+                "From the help center's suspension page and the legal notice; breaking them can get the account "
+                "suspended or deleted.",
+            ),
+            "blocks": [
+                {
+                    "t": "list",
+                    "items": [
+                        {
+                            "b": ("只限个人、不能营利", "Personal, not for profit"),
+                            "text": (
+                                "不能托管公司网站或公司邮箱，不能放可能带来收益的广告，也不能在站内或通过邮件直接卖"
+                                "商品或服务。",
+                                "No company website or company email, no ads that could earn money, and no selling "
+                                "goods or services on the site or by email.",
+                            ),
+                        },
+                        {
+                            "b": ("一人一个免费账户", "One free account per person"),
+                            "text": (
+                                "不允许开多个免费账户，在不同的 alwaysdata 资料下各开一个也不行；一个账户里站点数量"
+                                "不按个数限制。",
+                                "Several free accounts aren't allowed, including across different alwaysdata profiles; "
+                                "one account can hold as many sites as you like.",
+                            ),
+                        },
+                        {
+                            "b": ("不跑常驻服务", "No 24/7 services"),
+                            "text": (
+                                "不能托管无人交互、24/7 运行的通用程序，也不能跑高耗资源的应用或从服务器大量抓取。"
+                                "站点进程收到请求才启动，默认闲置 30 分钟后停止。",
+                                "No generic programs running 24/7 without user interaction, no resource-heavy apps and "
+                                "no heavy scraping. A site's process starts on the first request and, by default, stops "
+                                "after 30 idle minutes.",
+                            ),
+                        },
+                        {
+                            "b": ("定期登录后台", "Log in regularly"),
+                            "text": (
+                                "注册不满 1 年的每 120 天至少登录一次，1–4 年的每 6 个月一次，4 年以上每年一次；"
+                                "超期会被自动暂停，重新登录即恢复。",
+                                "Profiles under a year old must log in every 120 days, 1 to 4 years every 6 months, and "
+                                "4 years or more once a year; miss it and the profile is suspended until you log in "
+                                "again.",
+                            ),
+                        },
+                        {
+                            "b": ("暂停 30 天后删除", "Deleted 30 days after suspension"),
+                            "text": (
+                                "资料被暂停后 30 天会自动删除；法律声明还写明，账号合法性有疑问时可不经通知暂停或"
+                                "删除免费账户。",
+                                "A suspended profile is deleted automatically after 30 days; the legal notice also "
+                                "says a free account can be suspended or deleted without notice if its legitimacy is "
+                                "disputed.",
+                            ),
+                        },
+                    ],
+                },
+            ],
+        },
+        {
+            "key": "fit",
+            "short": ("适不适合", "Good fit?"),
+            "h2": ("适合做什么，不适合做什么", "What it's good for, and what it isn't"),
+            "lead": (
+                "按配额和上面的规则来判断。",
+                "Judged by the quotas and the rules above.",
+            ),
+            "blocks": [
+                {
+                    "t": "list",
+                    "items": [
+                        {
+                            "b": ("适合", "Good for"),
+                            "text": (
+                                "个人静态页、博客或作品集，PHP / Python / Node.js 学习项目，带小数据库的练手应用，"
+                                "按分钟级定时任务跑的轻量脚本（定时任务最短间隔 1 分钟），以及用自有域名收发的个人邮箱。",
+                                "A personal static site, blog or portfolio; PHP, Python or Node.js learning projects; "
+                                "practice apps with a small database; light scripts on scheduled tasks (minimum "
+                                "interval 1 minute); and personal email on your own domain.",
+                            ),
+                        },
+                        {
+                            "b": ("不适合", "Not for"),
+                            "text": (
+                                "要 7×24 常驻的机器人或后台进程，商用或带广告的站，必须绑自有域名的站点，流量或"
+                                "资源吃得多的应用，以及需要 root 权限的场景。",
+                                "Bots or background processes that must stay up 24/7, commercial or ad-supported sites, "
+                                "sites that must use your own domain, resource-heavy apps, and anything that needs root.",
+                            ),
+                        },
+                        {
+                            "b": ("中国大陆访问", "Access from mainland China"),
+                            "text": (
+                                "机房在法国，访问延迟和可达性因网络而异，待核实。",
+                                "The servers are in France; latency and reachability vary by network and are unverified.",
+                            ),
+                        },
+                    ],
+                },
+            ],
+        },
+        {
+            "key": "steps",
+            "short": ("步骤", "Steps"),
+            "h2": ("精简步骤：从注册到站点上线", "The steps: from sign-up to a live site"),
+            "lead": (
+                "按页面提示走即可，下面只标出要留神的节点。",
+                "Follow the on-screen flow; these are the points to watch.",
+            ),
+            "blocks": [
+                {
+                    "t": "steps",
+                    "items": [
+                        {
+                            "text": (
+                                "打开 alwaysdata 价目页，在 Free 档点 Subscribe，填邮箱和密码，或用 Google / Apple 账号继续。",
+                                "Open alwaysdata's pricing page, click Subscribe under Free, and enter an email and "
+                                "password or continue with Google or Apple.",
+                            ),
+                        },
+                        {
+                            "text": (
+                                "注册页有一栏信用卡验证，页面写明不会扣费，提示为了限制滥用需要先验证一张卡才能继续；"
+                                "支付服务商为 PayZen。",
+                                "The sign-up page includes a credit-card check; it says you won't be charged and that a "
+                                "card must be validated to continue, to limit abuse. Payments run through PayZen.",
+                            ),
+                        },
+                        {
+                            "text": (
+                                "进管理后台 admin.alwaysdata.com，在 Web → Sites 添加站点，地址用账号自带的 alwaysdata.net；"
+                                "语言版本在 Environment 或站点设置里选。",
+                                "In the admin panel at admin.alwaysdata.com, add a site under Web → Sites on the "
+                                "account's alwaysdata.net address; pick language versions under Environment or in the "
+                                "site settings.",
+                            ),
+                        },
+                        {
+                            "text": (
+                                "在 Remote access → SSH/SFTP 设好用户后，用 ssh [账号]@ssh-[账号].alwaysdata.net 登录"
+                                "上传代码；也可用 SFTP。",
+                                "Set up a user under Remote access → SSH/SFTP, then connect with ssh "
+                                "[account]@ssh-[account].alwaysdata.net to upload code, or use SFTP.",
+                            ),
+                        },
+                        {
+                            "text": (
+                                "需要数据库或域名邮箱就在后台对应菜单添加；记得它们和文件共用 1GB。",
+                                "Add a database or domain email from the matching menu if you need one; they share the "
+                                "1 GB with your files.",
+                            ),
+                        },
+                        {
+                            "text": (
+                                "重要数据自己另存一份：平台备份在 /home/[账号]/admin/backup，只留 3 天，可在"
+                                " Advanced → Restore a backup 里恢复。",
+                                "Keep your own copy of anything important: platform backups sit in "
+                                "/home/[account]/admin/backup for just 3 days and can be restored under Advanced → "
+                                "Restore a backup.",
+                            ),
+                        },
+                        {
+                            "text": (
+                                "在日历里记下下次登录后台的期限（首年每 120 天一次），避免被自动暂停。",
+                                "Put your next login deadline in a calendar (every 120 days in the first year) so the "
+                                "profile isn't suspended.",
+                            ),
+                        },
+                    ],
+                },
+            ],
+        },
+        {
+            "key": "caution",
+            "short": ("待核实", "Unverified"),
+            "h2": ("动手前的提醒与待核实", "Before you start, and what's unverified"),
+            "lead": (
+                "官方页面没写清的，先不当真。",
+                "Where the official pages are silent, don't assume.",
+            ),
+            "blocks": [
+                {
+                    "t": "tip",
+                    "icon": "warn",
+                    "title": ("免费不等于不受约束", "Free doesn't mean unrestricted"),
+                    "text": (
+                        "注册即同意遵守法国关于数字内容的法律；发垃圾邮件、钓鱼、仿冒站点或从服务器发起入侵，"
+                        "会被立即暂停或终止。",
+                        "Signing up means agreeing to French law on digital content; spam, phishing, counterfeit sites "
+                        "or attacks launched from the servers lead to immediate suspension or termination.",
+                    ),
+                },
+                {
+                    "t": "list",
+                    "items": [
+                        {
+                            "b": ("超出配额会怎样", "Going over quota"),
+                            "text": (
+                                "官方只给了私有云的超限处理，免费档 1GB 用满或内存不够时的具体处理方式待核实。",
+                                "The docs describe over-limit behaviour only for Private Cloud; what happens when the "
+                                "Free plan fills its 1 GB or runs out of memory is unverified.",
+                            ),
+                        },
+                        {
+                            "b": ("信用卡验证", "Card check"),
+                            "text": (
+                                "是否每个注册者都必须验卡、哪些卡能通过，待核实。",
+                                "Whether every sign-up must pass the card check, and which cards pass, is unverified.",
+                            ),
+                        },
+                        {
+                            "b": ("Webhook 型机器人", "Webhook-style bots"),
+                            "text": (
+                                "收到请求才运行的机器人能否按站点方式长期托管，官方未单独说明，待核实。",
+                                "Whether a bot that only runs on incoming requests can be hosted long-term as a site "
+                                "isn't addressed in the docs; unverified.",
+                            ),
+                        },
+                        {
+                            "b": ("升级与降级", "Upgrading and downgrading"),
+                            "text": (
+                                "Plus 年付 5 €/月起、月付 6 €/月起（不含税），价目页标有 30 天免费；从付费档改回免费档"
+                                "不退款。",
+                                "Plus starts at 5 € a month paid yearly or 6 € monthly, excluding tax, with 30 days "
+                                "free on the pricing page; moving back to the Free plan triggers no refund.",
+                            ),
+                        },
+                    ],
+                },
+            ],
+        },
+        {
+            "key": "sources",
+            "short": ("来源", "Sources"),
+            "h2": ("来源与参考", "Sources"),
+            "lead": (
+                "全部为 alwaysdata 官方页面。",
+                "All official alwaysdata pages.",
+            ),
+            "blocks": [
+                {
+                    "t": "refs",
+                    "items": [
+                        {
+                            "href": "https://www.alwaysdata.com/en/offers/",
+                            "kicker": ("alwaysdata 官方", "alwaysdata"),
+                            "title": ("Prices as light as air", "Prices as light as air"),
+                            "desc": (
+                                "Free 档 0 €/月、终身可用、1GB / 256MB / ¼ CPU、3 天备份。",
+                                "Free at 0 € a month for life: 1 GB, 256 MB, a quarter CPU, 3 days of backups.",
+                            ),
+                        },
+                        {
+                            "href": "https://help.alwaysdata.com/en/docs/admin-billing/billing/public-cloud-prices/",
+                            "kicker": ("alwaysdata 帮助中心", "alwaysdata Help"),
+                            "title": ("Prices: Public Cloud - Plus plans", "Prices: Public Cloud - Plus plans"),
+                            "desc": (
+                                "各档规格与价格；Free 不能营利、站点只能用 alwaysdata.net 地址、不能跑服务。",
+                                "Specs and prices by plan; Free can't be used for profit, sites only on alwaysdata.net, "
+                                "no services.",
+                            ),
+                        },
+                        {
+                            "href": "https://help.alwaysdata.com/en/docs/admin-billing/profile/suspension/",
+                            "kicker": ("alwaysdata 帮助中心", "alwaysdata Help"),
+                            "title": ("Suspended profile", "Suspended profile"),
+                            "desc": (
+                                "免费账户的登录期限，以及对非付费客户的禁止事项。",
+                                "Login deadlines for free accounts and what non-paying customers may not do.",
+                            ),
+                        },
+                        {
+                            "href": "https://help.alwaysdata.com/en/docs/admin-billing/misc/",
+                            "kicker": ("alwaysdata 帮助中心", "alwaysdata Help"),
+                            "title": ("Miscellaneous questions", "Miscellaneous questions"),
+                            "desc": (
+                                "资料暂停 30 天后自动删除。",
+                                "A suspended profile is deleted after 30 days.",
+                            ),
+                        },
+                        {
+                            "href": "https://help.alwaysdata.com/en/docs/web-hosting/backups/",
+                            "kicker": ("alwaysdata 帮助中心", "alwaysdata Help"),
+                            "title": ("Backups", "Backups"),
+                            "desc": (
+                                "每日备份、各档保留天数、异地机房与恢复入口。",
+                                "Daily backups, retention by plan, off-site storage and restores.",
+                            ),
+                        },
+                        {
+                            "href": "https://help.alwaysdata.com/en/docs/technical-specifications/architecture/",
+                            "kicker": ("alwaysdata 帮助中心", "alwaysdata Help"),
+                            "title": ("alwaysdata architecture", "alwaysdata architecture"),
+                            "desc": (
+                                "法国巴黎地区机房、Equinix、自有网络与账号隔离。",
+                                "Paris-region datacenters, Equinix, own network and account isolation.",
+                            ),
+                        },
+                        {
+                            "href": "https://help.alwaysdata.com/en/docs/web-hosting/remote-access/ssh/",
+                            "kicker": ("alwaysdata 帮助中心", "alwaysdata Help"),
+                            "title": ("SSH", "SSH"),
+                            "desc": (
+                                "所有环境都有 SSH，托管套餐不提供 root。",
+                                "SSH on every environment; managed plans have no root.",
+                            ),
+                        },
+                        {
+                            "href": "https://help.alwaysdata.com/en/docs/web-hosting/languages/",
+                            "kicker": ("alwaysdata 帮助中心", "alwaysdata Help"),
+                            "title": ("Languages", "Languages"),
+                            "desc": (
+                                "支持的语言与版本选择方式。",
+                                "Supported languages and how versions are chosen.",
+                            ),
+                        },
+                        {
+                            "href": "https://help.alwaysdata.com/en/docs/technical-specifications/limits/",
+                            "kicker": ("alwaysdata 帮助中心", "alwaysdata Help"),
+                            "title": ("Limits", "Limits"),
+                            "desc": (
+                                "站点闲置停止、定时任务最短 1 分钟等通用限制。",
+                                "General limits such as idle site stops and a 1-minute minimum for scheduled tasks.",
+                            ),
+                        },
+                        {
+                            "href": "https://www.alwaysdata.com/en/terms-and-legal/",
+                            "kicker": ("alwaysdata 官方", "alwaysdata"),
+                            "title": ("Legal notice", "Legal notice"),
+                            "desc": (
+                                "免费共享环境：账号合法性有疑问时可不经通知暂停或删除。",
+                                "Free shared environment: an account can be suspended or deleted without notice if "
+                                "its legitimacy is disputed.",
+                            ),
+                        },
+                    ],
+                },
+            ],
+        },
+        {
+            "key": "related",
+            "short": ("站内相关", "Related"),
+            "h2": ("站内相关：长期免费套餐", "Related: long-term free tiers"),
+            "lead": (
+                "条目页有一句话摘要和风险提示，专题页能对比其他免费主机。",
+                "The entry has the summary and risks; the category compares other free hosts.",
+            ),
+            "blocks": [
+                {
+                    "t": "links",
+                    "items": [
+                        {
+                            "kind": "deal",
+                            "id": "alwaysdata-free-plan-for-life",
+                            "kicker": ("云服务条目", "Cloud entry"),
+                            "title": (
+                                "alwaysdata 终身免费托管：1GB SSD/256MB 内存（限个人）",
+                                "alwaysdata free hosting for life: 1 GB SSD / 256 MB RAM (personal use)",
+                            ),
+                            "desc": (
+                                "规格、限制与风险提示。",
+                                "Specs, limits and risks.",
+                            ),
+                        },
+                        {
+                            "kind": "cat",
+                            "slug": "cloud",
+                            "kicker": ("专题页", "Category"),
+                            "title": ("云服务器 · 域名 · DNS", "Cloud servers, domains and DNS"),
+                            "desc": (
+                                "免费域名、DNS、永久免费套餐与 VPS 折扣，按综合打分排序。",
+                                "Free domains, DNS, always-free tiers and VPS deals, ranked by our score.",
+                            ),
+                        },
+                    ],
+                },
+            ],
+        },
+    ],
+    "cta": {
+        "main": ("看全部云与域名优惠", "All cloud and domain deals"),
+        "deal": ("alwaysdata 免费档详情", "alwaysdata Free plan details"),
+        "home": ("回首页", "Home"),
+    },
+}

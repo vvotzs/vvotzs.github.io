@@ -92,6 +92,7 @@ from i18n import (  # noqa: E402
     CATEGORY_PAGE,
     CAT_FAQ,
     CAT_SECTIONS,
+    GUIDE_ALWAYSDATA_FREE,
     GUIDE_FREE_AI_API,
     GUIDE_FREE_ESIM,
     GUIDE_MAYA_REFERRAL_DITO,
@@ -4890,7 +4891,7 @@ CAT_GUIDE_SLUGS = {
     "esim": ("free-esim-trials", "topcashback-lyca-mobile-us", "topcashback-lebara-uk-esim"),
     "bank": ("change-wise-wisetag", "maya-referral-dito", "sendwave-uk-maya-first-transfer", "topcashback-lyca-mobile-us", "topcashback-lebara-uk-esim"),
     "ai": ("free-ai-api-credits", "opencode-free-models"),
-    "cloud": ("google-workspace-turkey-domain",),
+    "cloud": ("google-workspace-turkey-domain", "alwaysdata-free-plan"),
 }
 GUIDES = {
     "free-esim-trials": GUIDE_FREE_ESIM,
@@ -4902,6 +4903,7 @@ GUIDES = {
     "opencode-free-models": GUIDE_OPENCODE_FREE,
     "maya-referral-dito": GUIDE_MAYA_REFERRAL_DITO,
     "sendwave-uk-maya-first-transfer": GUIDE_SENDWAVE_UK_MAYA,
+    "alwaysdata-free-plan": GUIDE_ALWAYSDATA_FREE,
 }
 
 
