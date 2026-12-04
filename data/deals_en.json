@@ -3258,6 +3258,22 @@
   "risk": "Only the 1GB / 1 day tier is free, so treat it as a test card; skip the code at checkout and you pay with no refund later. The 1GB / 3 day tier does not qualify and is easy to buy by mistake, and a local Japanese eSIM is for landing-day testing rather than your main travel data.",
   "cn_usable": false
  },
+ "simkit-free-bali-esim-500mb": {
+  "title": "[ID] SimKit free Indonesia eSIM: 500MB for 7 days, no card",
+  "highlight": "Sydney-based SimKit piloted a free Indonesia (Bali) eSIM: 500MB for 7 days, starting at first connection in Indonesia, claimed with an email and no card, one per person or device while the allocation lasted; the official page now says the offer has closed",
+  "regions": "[ID] All of Indonesia, including Bali, Lombok and the Gilis",
+  "value": "500MB for 7 days",
+  "content": "SimKit, a small Sydney travel eSIM business, posted on OzBargain as the merchant on 10 November 2026 with a pilot free Indonesia eSIM: 500MB valid for 7 days across Indonesia including Bali, Lombok and the Gili Islands, on local 4G/5G rather than Hong Kong routing. You entered an email on the site, opened the sign-in link and claimed it with no card or purchase; the 7 days started at first connection in Indonesia, and the same eSIM could be topped up with 3GB, 5GB or 10GB. It was data-only with no number and worked only in Indonesia. The official page now says the free eSIMs are all gone and new claims are closed, while claimed ones still work.",
+  "conditions": "One per person or device while the pilot allocation lasted; an unlocked eSIM-capable phone was needed; data-only with no number, Indonesia only; the 7 days start at first connection in Indonesia.",
+  "steps": [
+   "Open simkit.app/free-bali-esim and enter your email",
+   "Open the sign-in link in the email and claim the free eSIM",
+   "Install it on Wi-Fi before flying",
+   "Enable the eSIM after landing in Indonesia"
+  ],
+  "source": "OzBargain merchant post (10 November 2026: posted by SimKit's operator, 500MB for 7 days, no card, one per person or device while the pilot allocation lasted; the post is marked expired as of 13 November) plus the WhatsCheap repost (10 November 2026); rechecked 2026-12-04: the official page says the free Bali eSIM deal is over and no new claims are taken, while claimed eSIMs still work",
+  "risk": "Ended, with no new claims taken; the end date follows OzBargain's 13 November expiry mark since the official page gives none; 500MB only covers maps and messages on arrival; data-only with no number."
+ },
  "codex-students-100": {
   "title": "[US/Canada] Codex for Students: $100 of credits (2,500 credits, valid 12 months)",
   "highlight": "Students at US or Canadian degree-granting universities who live there when claiming verify with a school email through SheerID and get $100 of Codex credits on any ChatGPT plan from Free to Pro, shown as 2,500 credits on the usage page and spent on top of the plan's own Codex allowance",
