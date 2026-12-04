@@ -2,6 +2,24 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
+    <loc>https://bricksub.com/d/ghost-downloader-3/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/ghost-downloader-3/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/ghost-downloader-3/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/d/ghost-downloader-3/"/>
+    <lastmod>2026-11-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://bricksub.com/en/d/ghost-downloader-3/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/ghost-downloader-3/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/ghost-downloader-3/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/d/ghost-downloader-3/"/>
+    <lastmod>2026-11-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://bricksub.com/d/flixbus-kolet-free-1gb-esim/</loc>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/flixbus-kolet-free-1gb-esim/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/flixbus-kolet-free-1gb-esim/"/>
@@ -4030,24 +4048,6 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/polyai-dialog-rsn1-100-credit/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/d/polyai-dialog-rsn1-100-credit/"/>
     <lastmod>2026-12-01</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.3</priority>
-  </url>
-  <url>
-    <loc>https://bricksub.com/d/citizens-checking-savings-3000/</loc>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/citizens-checking-savings-3000/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/citizens-checking-savings-3000/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/d/citizens-checking-savings-3000/"/>
-    <lastmod>2026-11-28</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.3</priority>
-  </url>
-  <url>
-    <loc>https://bricksub.com/en/d/citizens-checking-savings-3000/</loc>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/citizens-checking-savings-3000/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/citizens-checking-savings-3000/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/d/citizens-checking-savings-3000/"/>
-    <lastmod>2026-11-28</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>

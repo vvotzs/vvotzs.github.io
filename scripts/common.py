@@ -64,6 +64,7 @@ GUIDES_DIR_EN = ROOT / "en" / "guides"
 # 2026-12-05 追加 alwaysdata 终身免费托管指南（云分类）。
 # 2026-12-05 追加 Google AI 订阅附带的 API 额度指南（AI 分类）。
 # 2026-12-05 追加四大云免费额度对比（cloud 分类）。
+# 2026-12-05 追加 AI 初创额度指南（AI 分类）。
 GUIDE_SLUGS = (
     "free-esim-trials",
     "change-wise-wisetag",
@@ -77,6 +78,7 @@ GUIDE_SLUGS = (
     "alwaysdata-free-plan",
     "cloud-free-tier-comparison",
     "google-ai-plan-api-credits",
+    "ai-startup-credits",
 )
 
 # 合规页（AdSense 审核要求）：中文 /about/，英文 /en/about/；slug 见 i18n.LEGAL_PAGES

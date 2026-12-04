@@ -7792,3 +7792,794 @@ GUIDE_GOOGLE_AI_PLAN_CREDITS: dict = {
         "deal": ("Google AI 额度条目详情", "Google AI credits entry"),
     },
 }
+
+
+# ---------------------------------------------------------------- 常青指南页：AI 初创额度（2026-12-05）
+# 文章式指南（layout=prose），结构照 alwaysdata / Workspace 土区域名指南：结论 → 不需要融资可申请 →
+# 需要 VC 或合作方 → 云厂商额度怎么花在模型上 → 申请前准备 → 待核实 → 来源 → 站内相关。
+# 事实只取各家官方页面（2026-12-05 实读）：claude.com/programs/startups（当期满员、暂停申请；合作方优惠最高
+# $45,000；VC 合作网络最高 $100K API 额度；额度只用于 Claude Console 一方 API）、openai.com/startups（只经 VC
+# 合作方发放、金额未公开）、cloud.google.com/startup 与 /startup/benefits（Start $2,000、Scale 最高 $200,000、
+# AI 初创最高 $350,000；第三方模型不在额度内）、microsoft.com/startups（验证后 $5,000、累计最高 $150,000，可用于
+# Azure OpenAI 与 Foundry Tools）、AWS Activate 额度页与 Activate Terms（Founders/Portfolio、Bedrock 第三方模型
+# 可抵扣）、cloudflare.com/forstartups（Tier 3 $10k；12-01 起新入选 Workers AI 不在额度内）、elevenlabs.io/startup-grants、
+# modal.com/startups、pinecone.io/startup-program、nvidia.com/startups（Inception）、x.ai/startups、tinyfish.ai/startups。
+# 线索清单参考过 tinyfish.ai/blog/ai-credits-for-startups，文字与结构均未沿用。TechCrunch 2026-10-06 报道的
+# Claude Team 一年 + $1,000 API 等口径官方页当天未列，写「待核实」。云厂商额度数字与云对比指南、条目页一致。
+# 不写站长实测，不放推广 / 邀请链接。
+GUIDE_AI_STARTUP_CREDITS: dict = {
+    "slug": "ai-startup-credits",
+    "topic": ("AI 额度", "AI credits"),
+    "layout": "prose",
+    "cat": "ai",
+    "icon": "ai",
+    "published": "2026-12-05",
+    "verified": "2026-12-05",
+    "h1": (
+        "AI 初创额度：哪些不用融资就能申请，哪些要走 VC 或合作方",
+        "AI Startup Credits: Which Programs Need VC Funding and Which Don't",
+    ),
+    "seo_title": (
+        "AI 初创额度：不用融资与需 VC 两类对照 · 羊毛情报局",
+        "AI Startup Credits: Which Programs Need VC Funding",
+    ),
+    "desc": (
+        "Claude、OpenAI、Gemini、Grok、ElevenLabs、Modal、Pinecone 等 AI 初创额度按门槛分两类：不用融资就能直接申请的，"
+        "和要经 VC 或合作方的。逐家写清额度、条件与限制，并说明 AWS、Google、Microsoft 云额度能不能花在模型上。",
+        "AI startup credits from Anthropic, OpenAI, Google, xAI, ElevenLabs, Modal and more, split into programs you "
+        "can join without funding and ones that go through a VC or partner.",
+    ),
+    "kicker": ("初创额度 · AI 模型与基础设施", "STARTUP CREDITS · AI MODELS & INFRA"),
+    "crumb": ("AI 初创额度", "AI startup credits"),
+    "lead": (
+        "做 AI 产品的初创公司，能拿的免费额度大多来自两条路：一类自己用公司邮箱和官网就能申请，另一类只发给"
+        "合作 VC、加速器投过的公司。这一页按这两类分开写清每家给什么、要什么条件、额度能花在哪里；"
+        "AWS、Google、Microsoft 的云额度只讲能不能用在模型上，开户与免费套餐细节见站内的云厂商对比指南。",
+        "Most free credits for AI startups come by one of two routes: programs you apply to yourself with a company "
+        "email and website, and programs that only reach companies backed by a partner VC or accelerator. This page "
+        "splits them that way and covers what each gives, who qualifies and where the credits can be spent. For AWS, "
+        "Google and Microsoft it only covers whether cloud credits reach AI models; sign-up and free tiers are in our "
+        "cloud comparison guide.",
+    ),
+    "read_note": (
+        "额度与条件只取各家官方页面（2026-12-05 读取）；官方没写清的标为「待核实」。初创计划随时会改，申请前以官方页面为准。",
+        "Amounts and conditions come only from each provider's official pages (read 5 Dec 2026); anything they don't "
+        "settle is marked as unverified. Programs change often, so check the official page before applying.",
+    ),
+    "meta_note": (
+        "各家官方初创计划页，2026-12-05 读取",
+        "Official startup program pages, read 5 Dec 2026",
+    ),
+    "jump_aria": ("本页目录", "On this page"),
+    "about": ("AI 初创公司额度计划", "AI startup credit programs"),
+    "card": {
+        "icon": "ai",
+        "kicker": ("AI 初创额度", "AI STARTUP CREDITS"),
+        "title": (
+            "AI 初创额度：不用融资与需 VC 两类对照",
+            "AI startup credits: no funding needed vs VC-backed",
+        ),
+        "desc": (
+            "Claude、OpenAI、Gemini、Grok 等逐家写清额度与门槛 →",
+            "Claude, OpenAI, Gemini, Grok and more: amounts and who qualifies →",
+        ),
+    },
+    "sections": [
+        {
+            "key": "answer",
+            "short": ("先说结论", "Answer"),
+            "h2": ("先说结论：先看自己属于哪一类", "The short answer: know which route you're on"),
+            "lead": (
+                "三行看完再决定往哪一节翻。",
+                "Three lines, then jump to the section that fits.",
+            ),
+            "blocks": [
+                {
+                    "t": "answer",
+                    "rows": [
+                        {
+                            "k": ("不用融资也能申请", "No funding needed"),
+                            "v": (
+                                "Google for Startups Start 档 $2,000、AWS Activate Founders 最高 $5,000、Microsoft for "
+                                "Startups 验证后 $5,000 起，以及 ElevenLabs 创业资助、NVIDIA Inception、Pinecone、"
+                                "TinyFish Tier 1；Anthropic 的直接申请当期已满员、暂停受理。",
+                                "Google for Startups Start tier ($2,000), AWS Activate Founders (up to $5,000), Microsoft "
+                                "for Startups ($5,000 after verification), plus ElevenLabs grants, NVIDIA Inception, "
+                                "Pinecone and TinyFish Tier 1. Anthropic's direct cohort is full and closed for now.",
+                            ),
+                        },
+                        {
+                            "k": ("要 VC 或合作方", "Through a VC or partner"),
+                            "v": (
+                                "OpenAI 与 Anthropic 的 API 额度、Google Scale 档、AWS Activate Portfolio、Modal、"
+                                "Cloudflare 的高档位与 TinyFish Tier 2，都要求合作 VC、加速器或指定融资阶段。",
+                                "API credits from OpenAI and Anthropic, Google's Scale tiers, AWS Activate Portfolio, "
+                                "Modal, Cloudflare's higher tiers and TinyFish Tier 2 all depend on a partner VC, an "
+                                "accelerator or a set funding stage.",
+                            ),
+                        },
+                        {
+                            "k": ("最大的坑", "The big catch"),
+                            "v": (
+                                "额度不一定能花在你想用的模型上：Google 额度不含第三方模型，Anthropic 额度不能在 AWS、"
+                                "Google Cloud、Azure 上用，Cloudflare 自 12 月 1 日起新入选的 Workers AI 不在额度内。",
+                                "Credits may not reach the model you want: Google's exclude third-party models, "
+                                "Anthropic's don't work on AWS, Google Cloud or Azure, and Cloudflare's no longer cover "
+                                "Workers AI for startups joining from 1 Dec.",
+                            ),
+                        },
+                    ],
+                },
+            ],
+        },
+        {
+            "key": "nofund",
+            "short": ("不用融资", "No funding"),
+            "h2": ("不需要融资也能申请的", "Programs you can join without funding"),
+            "lead": (
+                "大多要求公司邮箱、能访问的官网，部分要求公司已注册。",
+                "Most want a company email and a live website; some want the company incorporated.",
+            ),
+            "blocks": [
+                {
+                    "t": "list",
+                    "items": [
+                        {
+                            "b": ("Google for Startups Start 档", "Google for Startups, Start tier"),
+                            "text": (
+                                "最高 $2,000 Google Cloud 额度，一年有效。面向成立 24 个月内、有可用 MVP 和清晰商业模式、"
+                                "打算近期找风投的技术初创；除试用外没领过 Google Cloud 额度。官方在融资档写明额度覆盖 "
+                                "Gemini 和 Gemma，Start 档是否同样覆盖未单独写明，待核实。",
+                                "Up to $2,000 in Google Cloud credits for a year, for tech startups founded within 24 "
+                                "months with a working MVP, a clear business model and plans to raise soon, and no "
+                                "Google Cloud credits beyond the trial. Google says its funded tiers cover Gemini and "
+                                "Gemma; whether the Start tier does is not stated and is unverified.",
+                            ),
+                        },
+                        {
+                            "b": ("AWS Activate Founders", "AWS Activate Founders"),
+                            "text": (
+                                "面向自筹资金初创，起步 $1,000，部分可加到 $5,000。要求 B 轮前、成立 10 年内、有官网，"
+                                "AWS 账号须在 Paid Tier 计划。Activate 条款写明额度可抵扣 Bedrock 上第三方基础模型的费用。",
+                                "For self-funded startups: $1,000 to start, up to $5,000 for some. Pre-Series B, founded "
+                                "within 10 years, with a website and an AWS account on the Paid Tier plan. The Activate "
+                                "terms say credits can offset third-party foundation models on Bedrock.",
+                            ),
+                        },
+                        {
+                            "b": ("Microsoft for Startups", "Microsoft for Startups"),
+                            "text": (
+                                "通过申请后先给起步额度，企业验证后最多 $5,000，随 Azure 持续用量逐步解锁，累计最高 "
+                                "$150,000。官方列出的可用范围包括 Azure OpenAI 服务、Foundry Tools 和 Azure 机器学习；"
+                                "已在用其他云也可申请。",
+                                "Starter credits on approval, up to $5,000 after business verification, and up to "
+                                "$150,000 in total as Azure usage grows. Eligible services include Azure OpenAI, Foundry "
+                                "Tools and Azure Machine Learning; startups on another cloud can still apply.",
+                            ),
+                        },
+                        {
+                            "b": ("ElevenLabs 创业资助", "ElevenLabs startup grants"),
+                            "text": (
+                                "12 个月 Scale 套餐加 3,300 万字符，官方折算价值 $5,500 以上。要有变现计划和公司邮箱，"
+                                "员工少于 25 人；不接受一次性项目、面向 18 岁及以下用户的产品、代理商与咨询公司；滚动受理，"
+                                "一周内答复。",
+                                "Twelve months of the Scale plan and 33 million characters, valued at over $5,500. You "
+                                "need a monetization plan, a business email and fewer than 25 staff; one-off projects, "
+                                "products for users aged 18 or under, agencies and consultancies don't qualify. Rolling review, "
+                                "answer within a week.",
+                            ),
+                        },
+                        {
+                            "b": ("NVIDIA Inception", "NVIDIA Inception"),
+                            "text": (
+                                "免费加入、不分融资阶段、无截止日期。要求公司已注册、成立不满 10 年、有官网和明确的 NVIDIA "
+                                "技术用途，申请要附商业计划书；加密货币相关公司不收。福利含 NVIDIA 与合作方的免费云额度，"
+                                "具体金额官方未公开。",
+                                "Free to join at any funding stage, with no deadline. The company must be incorporated, "
+                                "under 10 years old, with a website and a clear use for NVIDIA technology, and the "
+                                "application needs a pitch deck; crypto companies are excluded. Benefits include free "
+                                "cloud credits from NVIDIA and partners; amounts aren't published.",
+                            ),
+                        },
+                        {
+                            "b": ("Pinecone for Startups", "Pinecone for Startups"),
+                            "text": (
+                                "员工少于 100 人、A 轮或更早即可申请，给免费的 Standard 档和 Pro Support，另有用量额度与"
+                                "折扣，额度金额官方未公开。",
+                                "For companies under 100 staff at Series A or earlier: free Standard tier and Pro "
+                                "Support, plus usage credits and discounts of unpublished size.",
+                            ),
+                        },
+                        {
+                            "b": ("TinyFish Tier 1", "TinyFish Tier 1"),
+                            "text": (
+                                "面向没进加速器、没拿投资、产品还没上线的独立团队：6 个月 TinySearch 与 TinyFetch 免费且"
+                                "限速提高 4 倍，每月 $100 钱包额度共 6 个月（不结转），官方估值最高 $7,000；需验证的公司邮箱域名。",
+                                "For independent, pre-production teams with no accelerator or investors: six months of "
+                                "free TinySearch and TinyFetch at 4x rate limits and $100 of wallet credit each month for "
+                                "six months (no rollover), valued at up to $7,000. A verified business email domain is "
+                                "required.",
+                            ),
+                        },
+                        {
+                            "b": ("Cloudflare for Startups Tier 3", "Cloudflare for Startups Tier 3"),
+                            "text": (
+                                "$10k 额度、一年有效，档位写的是自筹资金或融资不足 $1M；但同页资格清单又写「B 轮以内、近 12 个月"
+                                "内有融资」，无融资能否通过待核实。AI 方面：12 月 1 日起新入选的初创 Workers AI 不在额度内，AI "
+                                "Gateway 也不抵扣；Workers、Vectorize、D1 等仍可用。",
+                                "$10k for a year; the tier says bootstrapped or under $1M raised, but the same page's "
+                                "checklist asks for funding up to Series B within the last 12 months, so whether unfunded "
+                                "teams pass is unverified. For AI: from 1 Dec, Workers AI isn't covered for new startups "
+                                "and AI Gateway never is; Workers, Vectorize and D1 still are.",
+                            ),
+                        },
+                        {
+                            "b": ("Anthropic Claude Startups（暂停申请）", "Anthropic Claude Startups (closed for now)"),
+                            "text": (
+                                "官方页写明当期已满员、暂不接受新申请，可订阅通讯等下一期开放；在册成员可用合作方工具折扣与"
+                                "额度（官方称最高价值 $45,000），并参加隔周的 Applied AI 小组答疑。",
+                                "The official page says the current cohort is full and no new applications are being "
+                                "taken; you can subscribe to hear about the next one. Members get partner discounts and "
+                                "credits (up to $45,000 in value, per Anthropic) and biweekly Applied AI group sessions.",
+                            ),
+                        },
+                    ],
+                },
+            ],
+        },
+        {
+            "key": "vc",
+            "short": ("需 VC", "VC-backed"),
+            "h2": ("需要 VC、加速器或合作方的", "Programs that go through a VC, accelerator or partner"),
+            "lead": (
+                "不确定自己的投资方在不在合作名单里，直接问投资方最快。",
+                "If you're unsure whether your investor is a partner, asking them is fastest.",
+            ),
+            "blocks": [
+                {
+                    "t": "list",
+                    "items": [
+                        {
+                            "b": ("Anthropic：VC 合作网络", "Anthropic: VC partner network"),
+                            "text": (
+                                "由 Anthropic 合作网络内的 VC 投资的公司，可能另得最高 $100K API 额度，经 VC 领取。额度只用于 "
+                                "Claude Console 的一方 API，不能在 AWS、Google Cloud、Azure 等第三方平台上用。",
+                                "Companies backed by a VC in Anthropic's partner network may get up to $100K in extra API "
+                                "credits, claimed through the VC. Credits only work on the first-party API via Claude "
+                                "Console, not on AWS, Google Cloud, Azure or other platforms.",
+                            ),
+                        },
+                        {
+                            "b": ("OpenAI for Startups", "OpenAI for Startups"),
+                            "text": (
+                                "API 额度只经合作 VC 发放，官方举例 Thrive Capital、Sequoia、a16z、Kleiner Perkins、Conviction "
+                                "Partners；申请要 VC 给的专属推荐码、产品说明、公司邮箱和融资信息，金额官方未公开。用完自动转标准"
+                                "计费；也可能拿到更高速率限额和工程师支持。",
+                                "API credits only come through partner VCs, such as Thrive Capital, Sequoia, a16z, Kleiner "
+                                "Perkins and Conviction Partners. You need the VC's unique referral code, a product "
+                                "description, a business email and funding details; amounts aren't published. When "
+                                "credits run out billing switches to standard; rate-limit upgrades and engineer time may "
+                                "also be offered.",
+                            ),
+                        },
+                        {
+                            "b": ("Google for Startups Scale 档", "Google for Startups, Scale tiers"),
+                            "text": (
+                                "面向 Pre-Seed、Seed 在近 5 年内、A 轮在近 12 个月内的风投支持初创：第一年 100% 抵扣最高 "
+                                "$100,000（AI 初创最高 $250,000），第二年 20% 抵扣再加最高 $100,000，合计最高 $200,000，AI 初创"
+                                "最高 $350,000。额度覆盖 Gemini 和 Gemma，第三方模型（含 Model Garden 与 Marketplace 上的）另行计费。"
+                                "私募、政府补助、众筹、天使与亲友投资不算 Scale 档的融资。",
+                                "For VC-backed startups with Pre-Seed or Seed in the last 5 years or Series A in the last "
+                                "12 months: year one covers 100% up to $100,000 ($250,000 for AI startups), year two 20% "
+                                "up to another $100,000, so up to $200,000 or $350,000 for AI. Credits cover Gemini and "
+                                "Gemma; third-party models, including those in Model Garden and Marketplace, are billed "
+                                "separately. Private equity, grants, crowdfunding, angel and friends-and-family money "
+                                "don't count for Scale.",
+                            ),
+                        },
+                        {
+                            "b": ("AWS Activate Portfolio", "AWS Activate Portfolio"),
+                            "text": (
+                                "最高 $200,000，要 Activate Provider（加速器、天使投资人、VC 等）给的 Org ID；同样要求 B 轮前、"
+                                "成立 10 年内、账号在 Paid Tier。额度可用于 Bedrock 上的第三方模型。",
+                                "Up to $200,000 with an Org ID from an Activate Provider such as an accelerator, angel or "
+                                "VC; also pre-Series B, founded within 10 years, on the Paid Tier plan. Credits can be "
+                                "used on third-party models on Bedrock.",
+                            ),
+                        },
+                        {
+                            "b": ("Modal for Startups", "Modal for Startups"),
+                            "text": (
+                                "Seed 到 A 轮：拿过 Modal 合作网络内任一 VC 的投资，或从任意基金融资超过 $1M；B 轮后或融资超过 "
+                                "$30M 另谈。额度可用于全部算力（含 GPU），不抵团队或企业订阅费，一年有效、一次性发放，金额按融资"
+                                "与进展定；要绑支付方式。没融资的可先用 Starter 每月 $30 免费算力。",
+                                "Seed to Series A: any amount from a VC in Modal's partner network, or over $1M from any "
+                                "fund; post-Series B or $30M+ is custom. Credits cover all compute including GPUs but not "
+                                "team or enterprise fees, last a year and are granted once; the amount depends on "
+                                "funding and traction, and a payment method is required. Without funding, the Starter "
+                                "plan's $30 of monthly compute is the fallback.",
+                            ),
+                        },
+                        {
+                            "b": ("xAI Grok for Startups", "xAI Grok for Startups"),
+                            "text": (
+                                "一个额度池可用于 Grok、Grok Build、Grok Bot 和 Grok API，获批先发一部分，项目跑起来再解锁后续"
+                                "额度，金额按审核结果。站内条目按 2026-11-29 官方口径写为须已获融资；当天官网 FAQ 答案未展开，"
+                                "无融资能否申请待核实。",
+                                "One credit balance across Grok, Grok Build, Grok Bot and the Grok API, part released on "
+                                "approval and more as you build; the amount is set at review. Our entry, based on the "
+                                "official page on 29 Nov 2026, lists funding as required; the FAQ answers weren't "
+                                "readable on 5 Dec, so whether unfunded teams qualify is unverified.",
+                            ),
+                        },
+                        {
+                            "b": ("Cloudflare Tier 2 / Tier 1", "Cloudflare Tier 2 / Tier 1"),
+                            "text": (
+                                "Tier 2 $100k（融资不足 $5M），Tier 1 $350k（融资 $5M 以上），都要求由合作投资方投资；额度一年"
+                                "有效、不能延期，Workers AI 规则同上。",
+                                "Tier 2 is $100k (under $5M raised) and Tier 1 $350k ($5M+), both requiring an affiliated "
+                                "investor; credits last a year with no extension, and the Workers AI rule above applies.",
+                            ),
+                        },
+                        {
+                            "b": ("TinyFish Tier 2", "TinyFish Tier 2"),
+                            "text": (
+                                "进过加速器或拿过 VC、天使投资的团队，不限产品阶段：一年 TinySearch 与 TinyFetch 免费且限速 4 倍，"
+                                "TinyAgent 与 TinyBrowser 24 个月五折，起步钱包 $500，官方估值最高 $12,000；要提供批次页、项目"
+                                "资料或融资新闻作证明。",
+                                "For teams in an accelerator or backed by VCs or angels, at any product stage: a year of "
+                                "free TinySearch and TinyFetch at 4x limits, 50% off TinyAgent and TinyBrowser for 24 "
+                                "months and $500 in the wallet, valued at up to $12,000. Proof such as a batch page, "
+                                "program profile or funding news is required.",
+                            ),
+                        },
+                    ],
+                },
+            ],
+        },
+        {
+            "key": "cloud",
+            "short": ("云额度与模型", "Cloud & models"),
+            "h2": ("云厂商的初创额度能不能花在模型上", "Can cloud startup credits pay for models?"),
+            "lead": (
+                "只讲模型这一面；免费套餐、新客试用与开户细节见云厂商对比指南。",
+                "Only the model side here; free tiers, trials and sign-up are in the cloud comparison guide.",
+            ),
+            "blocks": [
+                {
+                    "t": "list",
+                    "items": [
+                        {
+                            "b": ("Google：Gemini 可以，第三方模型不行", "Google: Gemini yes, third-party models no"),
+                            "text": (
+                                "初创额度只抵 Google 自有、按量计费的 Google Cloud 产品；Gemini、Gemma 在内，Model Garden 或 "
+                                "Marketplace 上的第三方模型（例如 Claude）另行计费，订阅制产品也不抵。",
+                                "Startup credits only cover Google's own pay-as-you-go Google Cloud products. Gemini and "
+                                "Gemma count; third-party models in Model Garden or Marketplace, Claude included, are "
+                                "billed separately, as are subscription products.",
+                            ),
+                        },
+                        {
+                            "b": ("AWS：Bedrock 上的第三方模型可以", "AWS: third-party models on Bedrock count"),
+                            "text": (
+                                "Activate 条款写明额度可抵 Bedrock 第三方基础模型经 AWS Marketplace 产生的费用，官方举例包括 "
+                                "Anthropic、OpenAI、Mistral AI、Meta 的模型。",
+                                "The Activate terms say credits can offset AWS Marketplace charges for third-party "
+                                "foundation models on Bedrock; AWS names models from Anthropic, OpenAI, Mistral AI and "
+                                "Meta.",
+                            ),
+                        },
+                        {
+                            "b": ("Microsoft：Azure OpenAI 与 Foundry", "Microsoft: Azure OpenAI and Foundry"),
+                            "text": (
+                                "官方 FAQ 把 Foundry Tools、Azure OpenAI 服务和 Azure 机器学习列为可用范围；具体哪些模型与计费"
+                                "方式在额度内，以 Azure 控制台为准。",
+                                "The FAQ lists Foundry Tools, Azure OpenAI and Azure Machine Learning as eligible; which "
+                                "models and billing types count is best checked in the Azure portal.",
+                            ),
+                        },
+                        {
+                            "b": ("反过来：Anthropic 额度不进云", "The other way round: Anthropic credits stay off cloud"),
+                            "text": (
+                                "Claude Startups 的额度只用于 Claude Console 的一方 API；想在 Bedrock 或 Google Cloud 上用 Claude，"
+                                "得靠这两家自己的初创额度，而 Google 的额度不覆盖第三方模型。",
+                                "Claude Startups credits only work on the first-party API via Claude Console. To run "
+                                "Claude on Bedrock or Google Cloud you'd rely on those clouds' own credits, and Google's "
+                                "don't cover third-party models.",
+                            ),
+                        },
+                    ],
+                },
+            ],
+        },
+        {
+            "key": "steps",
+            "short": ("申请前准备", "Before applying"),
+            "h2": ("申请前准备：几家都会问的东西", "Before you apply: what most programs ask for"),
+            "lead": (
+                "先把这些备齐，几家可以一起申请。",
+                "Get these ready and you can apply to several at once.",
+            ),
+            "blocks": [
+                {
+                    "t": "steps",
+                    "items": [
+                        {
+                            "text": (
+                                "准备与官网同域名的公司邮箱：Google、Cloudflare、ElevenLabs、TinyFish 都写明不收个人邮箱；"
+                                "Google 还要求接收额度的 Google Cloud 账号由同域名用户管理。",
+                                "Set up an email on your website's domain: Google, Cloudflare, ElevenLabs and TinyFish all "
+                                "reject personal addresses, and Google wants the receiving Google Cloud account run by a "
+                                "user on that domain.",
+                            ),
+                        },
+                        {
+                            "text": (
+                                "让官网能访问，并写清公司、团队与产品：Google 会筛查大量 AI 生成内容的网站，空站和占位页不受理；"
+                                "Cloudflare 还要看 LinkedIn、X 或 GitHub 上的公开动态。",
+                                "Get a live website that describes the company, team and product: Google screens out "
+                                "sites heavy with AI-generated content and won't consider empty or placeholder sites; "
+                                "Cloudflare also checks for a public LinkedIn, X or GitHub presence.",
+                            ),
+                        },
+                        {
+                            "text": (
+                                "确认公司注册与成立时间：NVIDIA Inception 要求已注册且不满 10 年，Google Start 档要求成立 24 个月内。",
+                                "Check incorporation and company age: NVIDIA Inception needs an incorporated company "
+                                "under 10 years old, and Google's Start tier one founded within 24 months.",
+                            ),
+                        },
+                        {
+                            "text": (
+                                "提前建好账单账户和支付方式：Google 额度发到你填的 18 位账单账户 ID，AWS 账号要在 Paid Tier，"
+                                "Modal 与 Cloudflare 都要求绑支付方式，额度用完或到期会转正常扣费。",
+                                "Set up billing first: Google pays credits into the 18-character billing account ID you "
+                                "enter, AWS needs the Paid Tier plan, and Modal and Cloudflare require a payment method, "
+                                "with normal billing once credits run out or expire.",
+                            ),
+                        },
+                        {
+                            "text": (
+                                "拿过投资的，先问投资方要合作凭证：OpenAI 要 VC 给的推荐码，AWS Portfolio 要 Org ID，Anthropic "
+                                "的 VC 额度经 VC 领取。",
+                                "If you're funded, ask your investor for the partner credential first: OpenAI needs the "
+                                "VC's referral code, AWS Portfolio an Org ID, and Anthropic's VC credits are claimed "
+                                "through the VC.",
+                            ),
+                        },
+                        {
+                            "text": (
+                                "记下到期日：Cloudflare 和 Modal 的额度一年有效且不能延期，ElevenLabs 资助 12 个月后或字符用完即"
+                                "转回 Free。",
+                                "Note expiry dates: Cloudflare and Modal credits last a year with no extension, and the "
+                                "ElevenLabs grant reverts to Free after 12 months or once characters run out.",
+                            ),
+                        },
+                    ],
+                },
+            ],
+        },
+        {
+            "key": "caution",
+            "short": ("待核实", "Unverified"),
+            "h2": ("动手前的提醒与待核实", "Before you start, and what's unverified"),
+            "lead": (
+                "官方页面没写清的，先不当真。",
+                "Where the official pages are silent, don't assume.",
+            ),
+            "blocks": [
+                {
+                    "t": "tip",
+                    "icon": "warn",
+                    "title": ("额度只能自己用", "Credits are for your own use"),
+                    "text": (
+                        "Google、Cloudflare、ElevenLabs、TinyFish 都写明额度不得转让、拆分或转售，违反会终止额度；"
+                        "一家公司通常只能申请一次。",
+                        "Google, Cloudflare, ElevenLabs and TinyFish all forbid transferring, splitting or reselling "
+                        "credits, and doing so ends them; usually each company can apply only once.",
+                    ),
+                },
+                {
+                    "t": "list",
+                    "items": [
+                        {
+                            "b": ("Anthropic 的 Team 年卡与 $1,000", "Anthropic's free Team year and $1,000"),
+                            "text": (
+                                "TechCrunch 2026-10-06 报道过 Claude Startups 扩容：免费一年 Claude Team（最多 5 个高级席位）加 "
+                                "$1,000 API 额度，成立 5 年内或近 2 年内融过资即可申请；2026-12-05 官方页只写当期满员、合作方"
+                                "优惠最高 $45,000，未列这些数字，下一期是否沿用待核实。",
+                                "TechCrunch reported on 6 Oct 2026 that Claude Startups added a free year of Claude Team "
+                                "(up to 5 premium seats) and $1,000 in API credits for companies founded in the last 5 "
+                                "years or funded in the last 2; the official page on 5 Dec 2026 only says the cohort is "
+                                "full and lists partner offers worth up to $45,000, so whether the next cohort keeps "
+                                "those terms is unverified.",
+                            ),
+                        },
+                        {
+                            "b": ("Google Start 档能否用于 Gemini", "Google Start tier and Gemini"),
+                            "text": (
+                                "官方只在融资档写明覆盖 Gemini 和 Gemma，Start 档未单独说明，待核实。",
+                                "Gemini and Gemma coverage is only stated for the funded tiers; the Start tier is "
+                                "unverified.",
+                            ),
+                        },
+                        {
+                            "b": ("Cloudflare Tier 3 的融资要求", "Cloudflare Tier 3 funding rule"),
+                            "text": (
+                                "档位写自筹资金可申请，资格清单又写近 12 个月内有融资，两处口径不一，待核实。",
+                                "The tier says bootstrapped teams qualify while the checklist asks for funding in the "
+                                "last 12 months; the two don't match and it's unverified.",
+                            ),
+                        },
+                        {
+                            "b": ("未公开的金额", "Unpublished amounts"),
+                            "text": (
+                                "OpenAI、Modal、Pinecone、NVIDIA Inception 与 xAI 的额度金额官方未公开，以审核结果为准。",
+                                "OpenAI, Modal, Pinecone, NVIDIA Inception and xAI don't publish amounts; they're set "
+                                "at review.",
+                            ),
+                        },
+                        {
+                            "b": ("中国大陆团队", "Teams in mainland China"),
+                            "text": (
+                                "Google 要求所在地区已正式开通 Google Cloud，Anthropic、OpenAI 也受各自服务地区限制；大陆注册公司"
+                                "能否申请，各家均未单独说明，待核实。",
+                                "Google requires a region where Google Cloud is generally available, and Anthropic and "
+                                "OpenAI have their own supported regions; none says whether a mainland China company can "
+                                "apply, so it's unverified.",
+                            ),
+                        },
+                    ],
+                },
+            ],
+        },
+        {
+            "key": "sources",
+            "short": ("来源", "Sources"),
+            "h2": ("来源与参考", "Sources"),
+            "lead": (
+                "均为各家官方页面；TechCrunch 报道只作线索。",
+                "Official pages throughout; the TechCrunch report is a lead only.",
+            ),
+            "blocks": [
+                {
+                    "t": "refs",
+                    "items": [
+                        {
+                            "href": "https://claude.com/programs/startups",
+                            "kicker": ("Anthropic 官方", "Anthropic"),
+                            "title": ("Claude for Startups program", "Claude for Startups program"),
+                            "desc": (
+                                "当期满员暂停申请、合作方优惠最高 $45,000、VC 合作网络最高 $100K API 额度、只用于一方 API。",
+                                "Cohort full, partner offers up to $45,000, up to $100K API credits via partner VCs, "
+                                "first-party API only.",
+                            ),
+                        },
+                        {
+                            "href": "https://openai.com/startups/",
+                            "kicker": ("OpenAI 官方", "OpenAI"),
+                            "title": ("OpenAI for Startups", "OpenAI for Startups"),
+                            "desc": (
+                                "API 额度经合作 VC 发放，申请所需材料。",
+                                "API credits through partner VCs and what the application asks for.",
+                            ),
+                        },
+                        {
+                            "href": "https://cloud.google.com/startup/benefits",
+                            "kicker": ("Google Cloud 官方", "Google Cloud"),
+                            "title": ("Startups program eligibility and benefits", "Startups program eligibility and benefits"),
+                            "desc": (
+                                "Start 档与 Scale 档的资格和额度，第三方模型不在额度内。",
+                                "Start and Scale tier eligibility and credits; third-party models excluded.",
+                            ),
+                        },
+                        {
+                            "href": "https://cloud.google.com/startup",
+                            "kicker": ("Google Cloud 官方", "Google Cloud"),
+                            "title": ("Google for Startups Cloud Program", "Google for Startups Cloud Program"),
+                            "desc": (
+                                "FAQ：额度可用范围、账单账户、公司邮箱与官网要求。",
+                                "FAQ: what credits cover, billing accounts, email and website rules.",
+                            ),
+                        },
+                        {
+                            "href": "https://www.microsoft.com/en-us/startups",
+                            "kicker": ("Microsoft 官方", "Microsoft"),
+                            "title": ("Microsoft for Startups", "Microsoft for Startups"),
+                            "desc": (
+                                "验证后 $5,000、累计最高 $150,000，可用于 Azure OpenAI 与 Foundry Tools。",
+                                "$5,000 after verification, up to $150,000 in total, usable on Azure OpenAI and Foundry "
+                                "Tools.",
+                            ),
+                        },
+                        {
+                            "href": "https://aws.amazon.com/startups/credits/",
+                            "kicker": ("AWS 官方", "AWS"),
+                            "title": ("AWS Activate Credits", "AWS Activate Credits"),
+                            "desc": (
+                                "Founders 与 Portfolio 两档的额度和通用门槛。",
+                                "Founders and Portfolio amounts and common eligibility.",
+                            ),
+                        },
+                        {
+                            "href": "https://aws.amazon.com/activate/terms",
+                            "kicker": ("AWS 官方", "AWS"),
+                            "title": ("Activate Terms", "Activate Terms"),
+                            "desc": (
+                                "额度可抵 Bedrock 第三方基础模型费用。",
+                                "Credits can offset third-party foundation models on Bedrock.",
+                            ),
+                        },
+                        {
+                            "href": "https://www.cloudflare.com/forstartups/",
+                            "kicker": ("Cloudflare 官方", "Cloudflare"),
+                            "title": ("Cloudflare for Startups", "Cloudflare for Startups"),
+                            "desc": (
+                                "三档额度与资格，Workers AI 与 AI Gateway 不在额度内。",
+                                "Three tiers and eligibility; Workers AI and AI Gateway not covered.",
+                            ),
+                        },
+                        {
+                            "href": "https://elevenlabs.io/startup-grants",
+                            "kicker": ("ElevenLabs 官方", "ElevenLabs"),
+                            "title": ("ElevenLabs Grants", "ElevenLabs Grants"),
+                            "desc": (
+                                "12 个月 Scale、3,300 万字符与申请资格。",
+                                "Twelve months of Scale, 33M characters and eligibility.",
+                            ),
+                        },
+                        {
+                            "href": "https://modal.com/startups",
+                            "kicker": ("Modal 官方", "Modal"),
+                            "title": ("Modal for Startups", "Modal for Startups"),
+                            "desc": (
+                                "融资门槛、VC 合作名单、额度一年有效。",
+                                "Funding requirements, partner VCs, one-year credits.",
+                            ),
+                        },
+                        {
+                            "href": "https://www.pinecone.io/startup-program/",
+                            "kicker": ("Pinecone 官方", "Pinecone"),
+                            "title": ("Pinecone for Startups", "Pinecone for Startups"),
+                            "desc": (
+                                "员工少于 100 人、A 轮或更早，免费 Standard 档与 Pro Support。",
+                                "Under 100 staff, Series A or earlier; free Standard tier and Pro Support.",
+                            ),
+                        },
+                        {
+                            "href": "https://www.nvidia.com/en-us/startups/",
+                            "kicker": ("NVIDIA 官方", "NVIDIA"),
+                            "title": ("NVIDIA Inception", "NVIDIA Inception"),
+                            "desc": (
+                                "免费加入、不分融资阶段，入会条件与不受理的公司类型。",
+                                "Free at any funding stage; criteria and excluded company types.",
+                            ),
+                        },
+                        {
+                            "href": "https://x.ai/startups",
+                            "kicker": ("xAI 官方", "xAI"),
+                            "title": ("Grok for Startups", "Grok for Startups"),
+                            "desc": (
+                                "一个额度池覆盖 Grok 全系产品，获批后分批发放。",
+                                "One credit balance across Grok products, released in stages.",
+                            ),
+                        },
+                        {
+                            "href": "https://www.tinyfish.ai/startups",
+                            "kicker": ("TinyFish 官方", "TinyFish"),
+                            "title": ("TinyFish for Startups", "TinyFish for Startups"),
+                            "desc": (
+                                "Tier 1 与 Tier 2 的资格、额度与细则。",
+                                "Tier 1 and Tier 2 eligibility, credits and fine print.",
+                            ),
+                        },
+                    ],
+                },
+            ],
+        },
+        {
+            "key": "related",
+            "short": ("站内相关", "Related"),
+            "h2": ("站内相关：初创额度与免费额度", "Related: startup and free credits"),
+            "lead": (
+                "条目页有一句话摘要和风险提示，指南能对比同类额度。",
+                "Entries carry the summary and risks; the guides compare similar credits.",
+            ),
+            "blocks": [
+                {
+                    "t": "links",
+                    "items": [
+                        {
+                            "kind": "deal",
+                            "id": "elevenlabs-startup-grants",
+                            "kicker": ("AI 条目", "AI entry"),
+                            "title": (
+                                "ElevenLabs 创业资助：12 个月 Scale + 3,300 万字符",
+                                "ElevenLabs startup grants: 12 months of Scale + 33M characters",
+                            ),
+                            "desc": ("资格、到期规则与风险提示。", "Eligibility, expiry and risks."),
+                        },
+                        {
+                            "kind": "deal",
+                            "id": "xai-grok-startups",
+                            "kicker": ("AI 条目", "AI entry"),
+                            "title": (
+                                "xAI Grok for Startups：按融资阶段核定额度",
+                                "xAI Grok for Startups: credits set by funding stage",
+                            ),
+                            "desc": ("额度覆盖范围与申请材料。", "What the credits cover and what to submit."),
+                        },
+                        {
+                            "kind": "deal",
+                            "id": "modal-starter-30-free-compute",
+                            "kicker": ("AI 条目", "AI entry"),
+                            "title": (
+                                "Modal Starter：每月 $30 免费算力",
+                                "Modal Starter: $30 of free compute a month",
+                            ),
+                            "desc": ("没融资时的替代：GPU 按秒计费。", "The fallback without funding: GPUs billed by the second."),
+                        },
+                        {
+                            "kind": "deal",
+                            "id": "aws-activate-credits",
+                            "kicker": ("云服务条目", "Cloud entry"),
+                            "title": (
+                                "AWS Activate 初创额度：自筹最高 $5,000，经投资机构最高 $200,000",
+                                "AWS Activate: up to $5,000 self-funded, up to $200,000 through an investor",
+                            ),
+                            "desc": ("两档门槛与申请流程。", "Both tiers and how to apply."),
+                        },
+                        {
+                            "kind": "deal",
+                            "id": "adobe-for-startups-12m",
+                            "kicker": ("软件条目", "Software entry"),
+                            "title": (
+                                "Adobe for Startups：初创免费用 12 个月 Firefly Pro Plus 等",
+                                "Adobe for Startups: 12 months of Firefly Pro Plus and more",
+                            ),
+                            "desc": ("同样面向初创的 AI 创作工具计划。", "Another startup program, for AI creative tools."),
+                        },
+                        {
+                            "kind": "guide",
+                            "slug": "cloud-free-tier-comparison",
+                            "kicker": ("云厂商对比", "Cloud comparison"),
+                            "title": (
+                                "AWS、Oracle、Azure、Google Cloud 免费额度对比",
+                                "AWS, Oracle, Azure and Google Cloud free tiers compared",
+                            ),
+                            "desc": (
+                                "永久免费、新客试用与初创额度的完整对照。",
+                                "Always free, trial credits and startup programs in full.",
+                            ),
+                        },
+                        {
+                            "kind": "guide",
+                            "slug": "free-ai-api-credits",
+                            "kicker": ("AI 额度指南", "AI credits guide"),
+                            "title": (
+                                "2026 免费 AI API 额度盘点",
+                                "Free AI API credits in 2026",
+                            ),
+                            "desc": (
+                                "不用公司身份、个人就能领的模型 API 额度。",
+                                "Model API credits you can get as an individual.",
+                            ),
+                        },
+                        {
+                            "kind": "cat",
+                            "slug": "ai",
+                            "kicker": ("专题页", "Category"),
+                            "title": ("AI 工具与额度", "AI tools and credits"),
+                            "desc": ("全部在效 AI 优惠，按综合打分排序。", "Every live AI deal, ranked by our score."),
+                        },
+                    ],
+                },
+            ],
+        },
+    ],
+    "cta": {
+        "main": ("看全部 AI 工具与额度", "All AI deals"),
+        "cat": ("看全部 AI 工具与额度", "All AI deals"),
+        "deal": ("ElevenLabs 创业资助详情", "ElevenLabs grant details"),
+    },
+}

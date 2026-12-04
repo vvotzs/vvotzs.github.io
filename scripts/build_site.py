@@ -92,6 +92,7 @@ from i18n import (  # noqa: E402
     CATEGORY_PAGE,
     CAT_FAQ,
     CAT_SECTIONS,
+    GUIDE_AI_STARTUP_CREDITS,
     GUIDE_ALWAYSDATA_FREE,
     GUIDE_FREE_AI_API,
     GUIDE_GOOGLE_AI_PLAN_CREDITS,
@@ -4892,7 +4893,7 @@ def order_category_deals(deals: list[dict], slug: str, today=None) -> list[dict]
 CAT_GUIDE_SLUGS = {
     "esim": ("free-esim-trials", "topcashback-lyca-mobile-us", "topcashback-lebara-uk-esim"),
     "bank": ("change-wise-wisetag", "maya-referral-dito", "sendwave-uk-maya-first-transfer", "topcashback-lyca-mobile-us", "topcashback-lebara-uk-esim"),
-    "ai": ("free-ai-api-credits", "opencode-free-models", "google-ai-plan-api-credits"),
+    "ai": ("free-ai-api-credits", "opencode-free-models", "google-ai-plan-api-credits", "ai-startup-credits"),
     "cloud": ("google-workspace-turkey-domain", "alwaysdata-free-plan", "cloud-free-tier-comparison"),
 }
 GUIDES = {
@@ -4908,6 +4909,7 @@ GUIDES = {
     "alwaysdata-free-plan": GUIDE_ALWAYSDATA_FREE,
     "cloud-free-tier-comparison": GUIDE_CLOUD_FREE_COMPARE,
     "google-ai-plan-api-credits": GUIDE_GOOGLE_AI_PLAN_CREDITS,
+    "ai-startup-credits": GUIDE_AI_STARTUP_CREDITS,
 }
 
 
