@@ -254,6 +254,42 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://bricksub.com/d/railway-free-plan/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/railway-free-plan/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/railway-free-plan/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/d/railway-free-plan/"/>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://bricksub.com/en/d/railway-free-plan/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/railway-free-plan/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/railway-free-plan/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/d/railway-free-plan/"/>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://bricksub.com/d/flyio-free-plan/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/flyio-free-plan/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/flyio-free-plan/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/d/flyio-free-plan/"/>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://bricksub.com/en/d/flyio-free-plan/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/flyio-free-plan/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/flyio-free-plan/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/d/flyio-free-plan/"/>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://bricksub.com/d/yahoo-japan-agent-i-stamp-rally/</loc>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/yahoo-japan-agent-i-stamp-rally/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/yahoo-japan-agent-i-stamp-rally/"/>
@@ -4012,42 +4048,6 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/tastytrade-sweetbonus-2000/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/d/tastytrade-sweetbonus-2000/"/>
     <lastmod>2026-11-28</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.3</priority>
-  </url>
-  <url>
-    <loc>https://bricksub.com/d/raisin-stack-welcome-bonus-1000/</loc>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/raisin-stack-welcome-bonus-1000/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/raisin-stack-welcome-bonus-1000/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/d/raisin-stack-welcome-bonus-1000/"/>
-    <lastmod>2026-11-28</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.3</priority>
-  </url>
-  <url>
-    <loc>https://bricksub.com/en/d/raisin-stack-welcome-bonus-1000/</loc>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/raisin-stack-welcome-bonus-1000/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/raisin-stack-welcome-bonus-1000/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/d/raisin-stack-welcome-bonus-1000/"/>
-    <lastmod>2026-11-28</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.3</priority>
-  </url>
-  <url>
-    <loc>https://bricksub.com/d/ethena-pay-black-friday-50-cashback/</loc>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/ethena-pay-black-friday-50-cashback/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/ethena-pay-black-friday-50-cashback/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/d/ethena-pay-black-friday-50-cashback/"/>
-    <lastmod>2026-11-29</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.3</priority>
-  </url>
-  <url>
-    <loc>https://bricksub.com/en/d/ethena-pay-black-friday-50-cashback/</loc>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/ethena-pay-black-friday-50-cashback/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/ethena-pay-black-friday-50-cashback/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/d/ethena-pay-black-friday-50-cashback/"/>
-    <lastmod>2026-11-29</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>
