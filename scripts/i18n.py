@@ -2322,6 +2322,21 @@ GUIDE_FREE_AI_API: dict = {
                         "on it, move to a paid endpoint rather than sitting on a free tier with no SLA.",
                     ),
                 },
+                {
+                    "t": "links",
+                    "items": [
+                        {
+                            "kind": "guide",
+                            "slug": "opencode-free-models",
+                            "kicker": ("常青指南", "Guide"),
+                            "title": ("OpenCode 免费模型与免费 API 限额对照", "OpenCode free models and free LLM APIs"),
+                            "desc": (
+                                "内置限免、免费 API 与本地模型的额度、RPM/RPD 与接入步骤。",
+                                "Built-in free models, free APIs and local models: limits and setup.",
+                            ),
+                        },
+                    ],
+                },
             ],
         },
         {
@@ -3940,6 +3955,691 @@ GUIDE_WORKSPACE_TR_DOMAIN: dict = {
     "cta": {
         "main": ("看全部云与域名优惠", "All cloud and domain deals"),
         "deal": ("相关详情", "Related details"),
+        "home": ("回首页", "Home"),
+    },
+}
+
+# ---------------------------------------------------------------- 常青指南页：OpenCode 免费模型与免费 API（2026-12-04）
+# 文章式指南（layout=prose），新增 table 内容块（两张对照表：海外平台 7 家、国内平台 4 家）。
+# 额度与限制只取官方页面（2026-12-04 实读）：OpenCode Console Models（11 款限时免费模型、
+# OPENCODE_DISABLE_FREE_MODELS、免费期数据留存）、OpenCode Providers（/connect、/models、Ollama
+# 自动发现、OPENROUTER_API_KEY）、OpenRouter limits、build.nvidia.com FAQ、Groq rate limits、
+# Gemini API pricing 与 available regions、Cloudflare Workers AI pricing、Ollama pricing、
+# 魔搭 API-Inference limits、智谱 BigModel 定价、火山方舟免费推理额度、DeepSeek 定价。
+# 社区帖只取结构与常见坑，标「常见反馈」；不写测速数字，不写任何绕过限制的方法。
+# 第 4 列：中文「大陆可用」，英文「Sign-up notes」（英文页不写大陆可用口径）。
+# 详情页 opencode-zen-free-models 仍写 12 款（含 Beam Free），官方表 12-04 只剩 11 款，待维护者确认后再改数据。
+GUIDE_OPENCODE_FREE: dict = {
+    "slug": "opencode-free-models",
+    "topic": ("AI 编程", "AI coding"),
+    "layout": "prose",
+    "cat": "ai",
+    "icon": "ai",
+    "published": "2026-12-04",
+    "verified": "2026-12-04",
+    "h1": (
+        "OpenCode 免费模型怎么用：内置限免、免费 API 与本地模型的限额对照",
+        "Free Models in OpenCode: Built-in Freebies, Free APIs and Local Models",
+    ),
+    "seo_title": (
+        "OpenCode 免费模型与免费 API 限额对照 · 羊毛情报局",
+        "OpenCode Free Models and Free LLM APIs: Limits Compared",
+    ),
+    "desc": (
+        "OpenCode 自带 11 款限时免费模型，也能接 OpenRouter、NVIDIA NIM、Groq、Gemini、魔搭、智谱等免费 API "
+        "或本地 Ollama。这页按官方页面列出各家免费额度、RPM/RPD 限制与门槛，附 OpenCode 接入步骤、三种搭配与注意事项。",
+        "OpenCode ships 11 limited-time free models and can use free APIs like OpenRouter, NVIDIA NIM, Groq "
+        "and Gemini, or local Ollama. Limits, setup and caveats.",
+    ),
+    "kicker": ("AI 编程 · 免费模型", "AI CODING · FREE MODELS"),
+    "crumb": ("OpenCode 免费模型", "OpenCode free models"),
+    "lead": (
+        "OpenCode 是开源的终端 AI 编程代理，自带一批限时免费模型，也能用 /connect 接入任何一家模型平台。"
+        "免费的路子大致三条：客户端内置的限免模型、各平台的免费 API 档、以及在自己电脑上跑的本地模型。"
+        "这一页把每条路的额度、限制和门槛摆在一起，再给接入步骤和三种搭配。",
+        "OpenCode is an open-source AI coding agent for the terminal. It ships a set of limited-time free models "
+        "and can connect to almost any model provider with /connect. There are three ways to run it for free: the "
+        "built-in free models, the free tiers of hosted APIs, and models running on your own machine. This page "
+        "puts the allowances, limits and sign-up requirements side by side, then covers setup and three "
+        "combinations.",
+    ),
+    "read_note": (
+        "额度与限制取自各平台官方文档（2026-12-04 实读）；标「常见反馈」的内容来自社区讨论，未经官方确认；"
+        "标「待核实」的项目本站尚未核实。免费模型增减很快，以官方页面当天的说法为准。",
+        "Allowances and limits come from each provider's official docs, read on 4 Dec 2026. Items marked as "
+        "common reports come from community discussion and aren't confirmed by the provider; items marked "
+        "unverified haven't been checked by us. Free models change fast, so the official page that day wins.",
+    ),
+    "meta_note": (
+        "各平台官方文档 · 2026-12-04 核验",
+        "Official provider docs · checked 4 Dec 2026",
+    ),
+    "jump_aria": ("本页目录", "On this page"),
+    "about": ("OpenCode 免费模型", "OpenCode free models"),
+    "card": {
+        "icon": "ai",
+        "kicker": ("OpenCode 免费模型指南", "OPENCODE FREE MODELS"),
+        "title": ("内置限免、免费 API 与本地模型怎么选", "Built-in, free APIs or local models"),
+        "desc": (
+            "11 家平台的免费额度与 RPM/RPD 限制，附接入步骤 →",
+            "Free allowances and rate limits across 11 providers, plus setup →",
+        ),
+    },
+    "sections": [
+        {
+            "key": "answer",
+            "short": ("先说结论", "Answer"),
+            "h2": ("先说结论：先用内置限免，再接一家免费 API 兜底", "The short answer: built-in first, one free API as backup"),
+            "lead": (
+                "三行看完再决定要不要往下走。",
+                "Three lines, then decide whether to read on.",
+            ),
+            "blocks": [
+                {
+                    "t": "answer",
+                    "rows": [
+                        {
+                            "k": ("最省事", "Easiest"),
+                            "v": (
+                                "装好 OpenCode 后在 /models 里直接选带 Free 的模型，官方表 2026-12-04 共 11 款，"
+                                "全部限时免费、只能在 OpenCode 客户端里用。",
+                                "Install OpenCode and pick a model marked Free in /models. The official table listed "
+                                "11 on 4 Dec 2026, all free for a limited time and only inside the OpenCode client.",
+                            ),
+                        },
+                        {
+                            "k": ("长期免费", "Longer-term free"),
+                            "v": (
+                                "OpenRouter 的 :free 模型、NVIDIA NIM、Groq Free、Gemini API 免费档按次数或 token "
+                                "限流但没有到期日；本地 Ollama 不限量，只看你的电脑。",
+                                "OpenRouter's :free models, NVIDIA NIM, Groq's Free plan and the Gemini API free tier "
+                                "are rate-limited but have no end date; local Ollama has no cap beyond your hardware.",
+                            ),
+                        },
+                        {
+                            "k": ("最大的坑", "The big catch"),
+                            "v": (
+                                "限免模型随时下架，部分模型免费期会留存数据；别把公司代码或密钥交给免费档，"
+                                "关键任务留一家付费按量 API 作后备。",
+                                "Free models can disappear any day and some keep your data during the free period. "
+                                "Keep company code and secrets off free tiers, and hold a pay-as-you-go API in reserve "
+                                "for work that matters.",
+                            ),
+                        },
+                    ],
+                },
+            ],
+        },
+        {
+            "key": "limits",
+            "short": ("读懂限额", "Limits"),
+            "h2": ("先读懂限额：RPM、RPD 与 TPD", "Reading the limits: RPM, RPD and TPD"),
+            "lead": (
+                "免费档几乎都按这几种口径限流，编程代理一次任务会连发很多请求。",
+                "Free tiers almost all limit by these measures, and a coding agent fires many requests per task.",
+            ),
+            "blocks": [
+                {
+                    "t": "p",
+                    "text": (
+                        "RPM 是每分钟请求数，RPD 是每天请求数，TPM / TPD 是每分钟 / 每天 token 数。编程代理读文件、"
+                        "改代码、跑工具时会连续发请求，每天 50 次的额度可能一两个任务就用完；看免费档时先看 RPD 与 TPD，"
+                        "再看 RPM。",
+                        "RPM is requests per minute, RPD requests per day, and TPM / TPD tokens per minute / per day. A "
+                        "coding agent sends a stream of requests as it reads files, edits code and calls tools, so a "
+                        "50-a-day cap can be gone after one or two tasks. Check RPD and TPD first, then RPM.",
+                    ),
+                },
+                {
+                    "t": "list",
+                    "items": [
+                        {
+                            "b": ("限时免费", "Limited-time free"),
+                            "text": (
+                                "OpenCode 内置的 Free 模型、各家的新模型首发限免：不用注册别的平台，但随时可能转收费或下架。",
+                                "OpenCode's built-in Free models and launch promotions: nothing else to sign up for, "
+                                "but they can turn paid or vanish at any time.",
+                            ),
+                        },
+                        {
+                            "b": ("长期免费档", "Standing free tiers"),
+                            "text": (
+                                "OpenRouter、NIM、Groq、Gemini、Cloudflare、智谱 Flash 等：没有到期日，靠 RPM / RPD / "
+                                "TPD 或每日额度限流，规则也会调整。",
+                                "OpenRouter, NIM, Groq, Gemini, Cloudflare and Zhipu's Flash models: no end date, "
+                                "capped by RPM, RPD, TPD or a daily allowance, and the rules still change.",
+                            ),
+                        },
+                        {
+                            "b": ("一次性额度", "One-off credit"),
+                            "text": (
+                                "火山方舟这类新用户赠送：用完即止，适合试跑，不适合长期当主力。",
+                                "New-user grants such as Volcengine Ark's: gone once spent, fine for a trial, not for "
+                                "everyday use.",
+                            ),
+                        },
+                        {
+                            "b": ("本地模型", "Local models"),
+                            "text": (
+                                "Ollama 在自己电脑上跑，不限次数，代价是显存、内存和模型大小。",
+                                "Ollama runs on your own computer with no request cap; the cost is VRAM, RAM and "
+                                "model size.",
+                            ),
+                        },
+                    ],
+                },
+            ],
+        },
+        {
+            "key": "global",
+            "short": ("海外平台", "Global"),
+            "h2": ("海外平台：7 条免费路子对照", "Global providers: seven free options"),
+            "lead": (
+                "数字取自各家官方页面，点平台名可进站内详情页（有的话）。",
+                "Figures come from each provider's official page; a linked name opens our detail page.",
+            ),
+            "blocks": [
+                {
+                    "t": "table",
+                    "key": "global",
+                    "caption": (
+                        "按上手难度排；「大陆可用」列只写官方写明的情况，其余标待核实。",
+                        "Ordered from easiest to set up; the sign-up notes column lists what each provider asks "
+                        "for, and anything we haven't confirmed is marked unverified.",
+                    ),
+                    "head": [
+                        ("平台", "Provider"),
+                        ("免费内容", "Free allowance"),
+                        ("限制", "Limits"),
+                        ("大陆可用", "Sign-up notes"),
+                        ("来源", "Source"),
+                    ],
+                    "rows": [
+                        {
+                            "id": "opencode-zen-free-models",
+                            "name": ("OpenCode 内置免费模型", "OpenCode built-in free models"),
+                            "value": ("11 款限时免费模型", "11 limited-time free models"),
+                            "gate": (
+                                "只能在 OpenCode 客户端内用；Big Pickle 等 5 款免费期留存数据",
+                                "OpenCode client only; 5 of them, Big Pickle included, retain data while free",
+                            ),
+                            "region": ("待核实", "Login requirement unverified"),
+                            "src": [{"href": "https://opencode.ai/docs/console/models/", "label": ("OpenCode 文档", "OpenCode docs")}],
+                        },
+                        {
+                            "id": "openrouter-qwen4-max-free",
+                            "name": ("OpenRouter :free 模型", "OpenRouter :free models"),
+                            "value": ("模型名带 :free 即 $0", "$0 on any :free model"),
+                            "gate": (
+                                "20 次/分；买过不足 10 credits 每天 50 次，满 10 credits 每天 1,000 次",
+                                "20 a minute; 50 a day under 10 credits bought, 1,000 a day at 10+",
+                            ),
+                            "region": ("待核实", "Account and API key"),
+                            "src": [{"href": "https://openrouter.ai/docs/api-reference/limits", "label": ("OpenRouter 限额", "OpenRouter limits")}],
+                        },
+                        {
+                            "name": ("NVIDIA NIM", "NVIDIA NIM"),
+                            "value": ("免费原型调用，OpenAI 兼容", "Free prototyping, OpenAI-compatible"),
+                            "gate": ("多数模型最高 40 次/分，免绑卡", "Most models up to 40 a minute, no card"),
+                            "region": ("待核实", "No card; phone check unverified"),
+                            "src": [{"href": "https://build.nvidia.com/faq", "label": ("NVIDIA FAQ", "NVIDIA FAQ")}],
+                        },
+                        {
+                            "name": ("Groq Free", "Groq Free"),
+                            "value": ("gpt-oss-120b、gpt-oss-20b、qwen3.8-27b", "gpt-oss-120b, gpt-oss-20b, qwen3.8-27b"),
+                            "gate": (
+                                "每款 30 次/分、1K 次/天、8K TPM、200K TPD",
+                                "Each 30 RPM, 1K RPD, 8K TPM, 200K TPD",
+                            ),
+                            "region": ("待核实", "No payment on the Free plan"),
+                            "src": [{"href": "https://console.groq.com/docs/rate-limits", "label": ("Groq 限额", "Groq rate limits")}],
+                        },
+                        {
+                            "name": ("Gemini API 免费档", "Gemini API free tier"),
+                            "value": ("Gemini 4 Hydrogen、3.8 Flash 等 5 款", "Gemini 4 Hydrogen, 3.8 Flash and three more"),
+                            "gate": (
+                                "4 Carbon/Neon/Argon 与 3.1 Pro Preview 不免费；免费档内容会用于改进 Google 产品",
+                                "4 Carbon/Neon/Argon and 3.1 Pro Preview aren't free; free-tier content helps "
+                                "improve Google products",
+                            ),
+                            "region": ("不支持（官方地区表不含中国大陆与香港）", "Not offered in China or Hong Kong; some projects need verification"),
+                            "src": [
+                                {"href": "https://ai.google.dev/gemini-api/docs/pricing", "label": ("定价", "Pricing")},
+                                {"href": "https://ai.google.dev/gemini-api/docs/available-regions", "label": ("地区", "Regions")},
+                            ],
+                        },
+                        {
+                            "name": ("Cloudflare Workers AI", "Cloudflare Workers AI"),
+                            "value": ("每天 10,000 Neurons", "10,000 Neurons a day"),
+                            "gate": ("DeepSeek、GLM、Kimi 等模型要付费计划", "DeepSeek, GLM and Kimi need a paid plan"),
+                            "region": ("待核实", "Cloudflare account"),
+                            "src": [{"href": "https://developers.cloudflare.com/workers-ai/platform/pricing/", "label": ("Cloudflare 定价", "Cloudflare pricing")}],
+                        },
+                        {
+                            "name": ("Ollama 本地模型", "Ollama local models"),
+                            "value": ("本机运行不限次数", "Unlimited on your own machine"),
+                            "gate": ("取决于显存与内存；Ollama 云端模型收费", "Bound by your VRAM and RAM; Ollama's cloud models are paid"),
+                            "region": ("本地运行", "No account for local models"),
+                            "src": [{"href": "https://ollama.com/pricing", "label": ("Ollama 定价", "Ollama pricing")}],
+                        },
+                    ],
+                },
+            ],
+        },
+        {
+            "key": "china",
+            "short": ("国内平台", "China"),
+            "h2": ("国内平台：3 家免费额度与 1 个付费参考", "China-based providers: three free options and one paid reference"),
+            "lead": (
+                "国内平台多数要手机号与实名；DeepSeek 不免费，列出来作按量付费的参照。",
+                "Most China-based platforms ask for a phone number and real-name ID checks; DeepSeek isn't free and "
+                "is listed as a pay-as-you-go reference.",
+            ),
+            "blocks": [
+                {
+                    "t": "table",
+                    "key": "china",
+                    "caption": (
+                        "额度取自官方文档；实名与手机号要求以注册页为准。",
+                        "Allowances come from official docs; check each sign-up page for its phone and ID "
+                        "requirements.",
+                    ),
+                    "head": [
+                        ("平台", "Provider"),
+                        ("免费内容", "Free allowance"),
+                        ("限制", "Limits"),
+                        ("大陆可用", "Sign-up notes"),
+                        ("来源", "Source"),
+                    ],
+                    "rows": [
+                        {
+                            "name": ("魔搭 ModelScope", "ModelScope"),
+                            "value": ("API-Inference 免费调用，OpenAI 兼容", "Free API-Inference, OpenAI-compatible"),
+                            "gate": (
+                                "按魔粒计，每次 0.5/1/2；每日登录 200 魔粒，绑阿里云短期再加 50",
+                                "Points per call 0.5/1/2; 200 a day for logging in, 50 more for linking Aliyun (for now)",
+                            ),
+                            "region": ("可用；需绑阿里云账号并实名", "Aliyun account link and real-name ID check"),
+                            "src": [{"href": "https://modelscope.cn/docs/model-service/API-Inference/limits", "label": ("魔搭文档", "ModelScope docs")}],
+                        },
+                        {
+                            "name": ("智谱 BigModel", "Zhipu BigModel"),
+                            "value": ("GLM-4.7-Flash（200K）等 4 款 Flash 免费", "GLM-4.7-Flash (200K) and three more Flash models"),
+                            "gate": (
+                                "另含 GLM-4-Flash-250414、GLM-4.6V-Flash、GLM-4.1V-Thinking-Flash；GLM-5.3-Flash 收费",
+                                "Also GLM-4-Flash-250414, GLM-4.6V-Flash, GLM-4.1V-Thinking-Flash; GLM-5.3-Flash is paid",
+                            ),
+                            "region": ("可用", "BigModel account"),
+                            "src": [{"href": "https://docs.bigmodel.cn/cn/guide/start/pricing", "label": ("智谱定价", "Zhipu pricing")}],
+                        },
+                        {
+                            "name": ("火山方舟", "Volcengine Ark"),
+                            "value": ("新用户每个模型 50 万 tokens", "500k tokens per model for new users"),
+                            "gate": ("一次性额度；要先开通模型服务", "One-off; activate the model service first"),
+                            "region": ("可用；需实名", "Real-name ID check after activation"),
+                            "src": [{"href": "https://www.volcengine.com/docs/ark/free-inference-quota", "label": ("方舟文档", "Ark docs")}],
+                        },
+                        {
+                            "name": ("DeepSeek API（付费参考）", "DeepSeek API (paid reference)"),
+                            "value": (
+                                "deepseek-flash 输入（未命中缓存）$0.15–0.30/M，输出 $0.6–1.2/M",
+                                "deepseek-flash input (cache miss) $0.15–0.30/M, output $0.6–1.2/M",
+                            ),
+                            "gate": ("不免费；错峰时段半价", "Not free; half price off-peak"),
+                            "region": ("可用；新用户赠额与实名要求待核实", "New-user credit and ID check unverified"),
+                            "src": [{"href": "https://api-docs.deepseek.com/quick_start/pricing", "label": ("DeepSeek 定价", "DeepSeek pricing")}],
+                        },
+                    ],
+                },
+            ],
+        },
+        {
+            "key": "connect",
+            "short": ("接入", "Setup"),
+            "h2": ("在 OpenCode 里接入", "Connecting them in OpenCode"),
+            "lead": (
+                "命令与配置取自 OpenCode 官方文档。",
+                "Commands and settings come from OpenCode's official docs.",
+            ),
+            "blocks": [
+                {
+                    "t": "steps",
+                    "items": [
+                        {
+                            "text": (
+                                "内置免费模型：打开 OpenCode，运行 /models，选名称带 Free 的模型即可。是否需要登录 "
+                                "OpenCode 账号待核实。",
+                                "Built-in free models: open OpenCode, run /models and pick one marked Free. Whether an "
+                                "OpenCode sign-in is needed is unverified.",
+                            ),
+                        },
+                        {
+                            "text": (
+                                "目录里已有的平台（OpenRouter、Groq、DeepSeek 等）：运行 /connect，选平台、填 API Key，"
+                                "再用 /models 选模型。OpenRouter 也可以把 OPENROUTER_API_KEY 设为环境变量。",
+                                "Providers already in the catalog (OpenRouter, Groq, DeepSeek and others): run /connect, "
+                                "choose the provider, enter its API key, then pick a model in /models. OpenRouter also "
+                                "reads OPENROUTER_API_KEY from the environment.",
+                            ),
+                        },
+                        {
+                            "text": (
+                                "OpenAI 兼容的平台（如 NVIDIA NIM 的 integrate.api.nvidia.com/v1、魔搭）：在 opencode.json "
+                                "的 providers 里加一个自定义平台，package 用 openai-compatible，填 baseURL 与模型 ID。",
+                                "OpenAI-compatible providers such as NVIDIA NIM (integrate.api.nvidia.com/v1) or "
+                                "ModelScope: add a custom provider under providers in opencode.json with the "
+                                "openai-compatible package, its baseURL and the model IDs.",
+                            ),
+                        },
+                        {
+                            "text": (
+                                "本地 Ollama：先 ollama serve 并 pull 一个模型，OpenCode 会自动探测 127.0.0.1:11434，"
+                                "模型直接出现在 /models，不用连接账号。",
+                                "Local Ollama: run ollama serve and pull a model; OpenCode probes 127.0.0.1:11434 and "
+                                "lists it in /models with no account to connect.",
+                            ),
+                        },
+                        {
+                            "text": (
+                                "不想看到内置免费模型：设置环境变量 OPENCODE_DISABLE_FREE_MODELS=1。",
+                                "To hide the built-in free models, set OPENCODE_DISABLE_FREE_MODELS=1.",
+                            ),
+                        },
+                    ],
+                },
+            ],
+        },
+        {
+            "key": "setups",
+            "short": ("三种搭配", "Setups"),
+            "h2": ("三种搭配：省事、混合、看重质量", "Three setups: easy, mixed, quality first"),
+            "lead": (
+                "按你愿意折腾的程度选一种。",
+                "Pick one by how much setup you're willing to do.",
+            ),
+            "blocks": [
+                {
+                    "t": "list",
+                    "items": [
+                        {
+                            "b": ("省事：只用内置免费模型", "Easy: built-in free models only"),
+                            "text": (
+                                "不注册任何平台，/models 里换着用；某款下架或报额度用尽就换下一款。适合先试 OpenCode 好不好用。",
+                                "No other sign-ups; rotate through /models and switch when one is removed or hits its "
+                                "limit. Good for trying OpenCode out.",
+                            ),
+                        },
+                        {
+                            "b": ("混合：内置免费 + 一家免费 API + 本地", "Mixed: built-in, one free API and local"),
+                            "text": (
+                                "日常用内置免费模型，再接 OpenRouter、Groq 或智谱 Flash 其中一家兜底；简单的改名、补注释交给本地 Ollama，省下在线额度。",
+                                "Use the built-in models day to day, connect one of OpenRouter, Groq or a Zhipu Flash "
+                                "model as backup, and hand small edits to local Ollama to save hosted quota.",
+                            ),
+                        },
+                        {
+                            "b": ("看重质量：付费按量为主、免费为辅", "Quality first: pay-as-you-go, free as backup"),
+                            "text": (
+                                "主力接 DeepSeek 这类按量付费 API，免费档只跑不重要的任务；账单可控、可用性有保障，也不用担心免费模型突然下架。",
+                                "Make a pay-as-you-go API such as DeepSeek the main model and keep free tiers for minor "
+                                "jobs; the bill stays predictable and a vanished free model can't stall you.",
+                            ),
+                        },
+                    ],
+                },
+            ],
+        },
+        {
+            "key": "caution",
+            "short": ("注意", "Watch-outs"),
+            "h2": ("动手前的几条提醒", "Before you start"),
+            "lead": (
+                "免费档的规则比付费档硬，也变得更快。",
+                "Free tiers have stricter rules than paid ones, and they change faster.",
+            ),
+            "blocks": [
+                {
+                    "t": "tip",
+                    "icon": "warn",
+                    "title": ("按规则用，不要绕限制", "Stay within the rules"),
+                    "text": (
+                        "内置免费模型官方写明只能在 OpenCode 里用，额度也按官方规则限流。本站不提供绕过限流、"
+                        "批量注册或从第三方直连免费模型的方法，这类做法可能导致账号或 IP 被封。",
+                        "OpenCode says its free models are for use inside OpenCode only, and the limits follow its "
+                        "rules. We don't cover getting around rate limits, mass sign-ups or calling the free models "
+                        "from other tools; those can get an account or IP blocked.",
+                    ),
+                },
+                {
+                    "t": "list",
+                    "items": [
+                        {
+                            "b": ("限免会下架", "Free models get pulled"),
+                            "text": (
+                                "官方表里的免费模型全部标注限时，常见反馈是某款会在几周到几个月后停止免费。",
+                                "Every free model in OpenCode's table is marked limited-time; common reports say a "
+                                "given model stops being free after weeks or months.",
+                            ),
+                        },
+                        {
+                            "b": ("数据留存", "Data retention"),
+                            "text": (
+                                "Big Pickle、Tidepool Alpha、Seaglass Alpha、Iceman 与 Flint 40B 免费期会留存数据"
+                                "（Flint 40B 保留 30 天）；别发公司代码、密钥和个人信息。",
+                                "Big Pickle, Tidepool Alpha, Seaglass Alpha, Iceman and Flint 40B retain data while "
+                                "free (Flint 40B for 30 days); keep company code, keys and personal data out.",
+                            ),
+                        },
+                        {
+                            "b": ("403 与 429", "403 and 429 errors"),
+                            "text": (
+                                "常见反馈：部分网络或机房 IP 调用内置免费模型会返回 403，额度按 IP 计时会更快遇到 429；"
+                                "遇到就换一家 API 或本地模型。",
+                                "Common reports: some network or data-centre IPs get a 403 on the built-in free models, "
+                                "and per-IP limits bring 429s sooner. Switch to another API or a local model when it "
+                                "happens.",
+                            ),
+                        },
+                        {
+                            "b": ("上下文可能更短", "Context may be shorter"),
+                            "text": (
+                                "常见反馈：部分免费模型的上下文比付费版短（待核实），大仓库任务容易被截断。",
+                                "Common reports say some free variants have shorter context than the paid ones "
+                                "(unverified), so large-repo tasks can get cut off.",
+                            ),
+                        },
+                        {
+                            "b": ("OpenRouter 余额为负", "Negative OpenRouter balance"),
+                            "text": (
+                                "官方写明账户余额为负时，连 :free 模型也会返回 402。",
+                                "OpenRouter says a negative balance returns 402 even on :free models.",
+                            ),
+                        },
+                        {
+                            "b": ("Gemini 额度不能用 Cloud 赠金抵", "Gemini and Cloud credit"),
+                            "text": (
+                                "Google Cloud 的 $300 新用户赠金不能支付 Gemini API；超出免费档要单独付费。",
+                                "Google Cloud's $300 new-user credit can't pay for the Gemini API; usage beyond the "
+                                "free tier is billed separately.",
+                            ),
+                        },
+                    ],
+                },
+                {
+                    "t": "refs",
+                    "items": [
+                        {
+                            "href": "https://john-walks-slow.github.io/token-speed-patrol/",
+                            "kicker": ("第三方开源看板", "Third-party open-source dashboard"),
+                            "title": ("Free Token Speed（token-speed-patrol）", "Free Token Speed (token-speed-patrol)"),
+                            "desc": (
+                                "社区开发者用 GitHub Actions 定时测 OpenRouter、NIM、OpenCode 等免费模型的响应与成功率；非官方数据，本站未核验。",
+                                "A community project that uses GitHub Actions to test free models on OpenRouter, NIM, "
+                                "OpenCode and others on a schedule; not official, and not checked by us.",
+                            ),
+                        },
+                    ],
+                },
+            ],
+        },
+        {
+            "key": "sources",
+            "short": ("来源", "Sources"),
+            "h2": ("来源与参考", "Sources"),
+            "lead": (
+                "额度与规则以官方页面为准。",
+                "Official pages set the allowances and rules.",
+            ),
+            "blocks": [
+                {
+                    "t": "refs",
+                    "items": [
+                        {
+                            "href": "https://opencode.ai/docs/console/models/",
+                            "kicker": ("OpenCode 官方文档", "OpenCode docs"),
+                            "title": ("Console Models", "Console Models"),
+                            "desc": (
+                                "免费模型清单、限时说明、数据留存与 OPENCODE_DISABLE_FREE_MODELS。",
+                                "Free model list, limited-time notes, data retention and OPENCODE_DISABLE_FREE_MODELS.",
+                            ),
+                        },
+                        {
+                            "href": "https://opencode.ai/docs/providers/",
+                            "kicker": ("OpenCode 官方文档", "OpenCode docs"),
+                            "title": ("Providers", "Providers"),
+                            "desc": (
+                                "/connect、/models、自定义 OpenAI 兼容平台、Ollama 自动发现与 OPENROUTER_API_KEY。",
+                                "/connect, /models, custom OpenAI-compatible providers, Ollama discovery and "
+                                "OPENROUTER_API_KEY.",
+                            ),
+                        },
+                        {
+                            "href": "https://openrouter.ai/docs/api-reference/limits",
+                            "kicker": ("OpenRouter 官方文档", "OpenRouter docs"),
+                            "title": ("API Rate Limits", "API Rate Limits"),
+                            "desc": (
+                                ":free 模型 20 次/分、每天 50 或 1,000 次与余额为负返回 402。",
+                                ":free models at 20 a minute, 50 or 1,000 a day, and 402 on a negative balance.",
+                            ),
+                        },
+                        {
+                            "href": "https://console.groq.com/docs/rate-limits",
+                            "kicker": ("Groq 官方文档", "Groq docs"),
+                            "title": ("Rate Limits", "Rate Limits"),
+                            "desc": ("Free 计划各模型的 RPM、RPD、TPM 与 TPD。", "RPM, RPD, TPM and TPD per model on the Free plan."),
+                        },
+                        {
+                            "href": "https://ai.google.dev/gemini-api/docs/pricing",
+                            "kicker": ("Google 官方文档", "Google docs"),
+                            "title": ("Gemini API pricing", "Gemini API pricing"),
+                            "desc": ("哪些模型有免费档，以及免费档内容的使用方式。", "Which models have a free tier and how free-tier content is used."),
+                        },
+                        {
+                            "href": "https://build.nvidia.com/faq",
+                            "kicker": ("NVIDIA 官方", "NVIDIA"),
+                            "title": ("build.nvidia.com FAQ", "build.nvidia.com FAQ"),
+                            "desc": ("免费原型调用、40 次/分与免绑卡。", "Free prototyping, 40 requests a minute and no card."),
+                        },
+                        {
+                            "href": "https://developers.cloudflare.com/workers-ai/platform/pricing/",
+                            "kicker": ("Cloudflare 官方文档", "Cloudflare docs"),
+                            "title": ("Workers AI pricing", "Workers AI pricing"),
+                            "desc": ("每天 10,000 Neurons 免费与需付费计划的模型。", "10,000 free Neurons a day and models that need a paid plan."),
+                        },
+                        {
+                            "href": "https://modelscope.cn/docs/model-service/API-Inference/limits",
+                            "kicker": ("魔搭官方文档", "ModelScope docs"),
+                            "title": ("API-Inference 使用限制", "API-Inference limits"),
+                            "desc": ("魔粒计费、每日发放与阿里云账号绑定要求。", "Points per call, daily grants and the Aliyun account link."),
+                        },
+                        {
+                            "href": "https://docs.bigmodel.cn/cn/guide/start/pricing",
+                            "kicker": ("智谱官方文档", "Zhipu docs"),
+                            "title": ("BigModel 定价", "BigModel pricing"),
+                            "desc": ("免费 Flash 模型清单与收费模型。", "Free Flash models and which ones are paid."),
+                        },
+                        {
+                            "href": "https://www.volcengine.com/docs/ark/free-inference-quota",
+                            "kicker": ("火山引擎官方文档", "Volcengine docs"),
+                            "title": ("方舟免费推理额度", "Ark free inference quota"),
+                            "desc": ("新用户每个模型 50 万 tokens 与开通要求。", "500k tokens per model for new users and how to activate."),
+                        },
+                    ],
+                },
+            ],
+        },
+        {
+            "key": "related",
+            "short": ("站内相关", "Related"),
+            "h2": ("站内相关：免费额度与限免模型", "Related: free credits and free models"),
+            "lead": (
+                "更多 API 额度与单个模型的限免详情。",
+                "More API credits and individual free-model offers.",
+            ),
+            "blocks": [
+                {
+                    "t": "links",
+                    "items": [
+                        {
+                            "kind": "guide",
+                            "slug": "free-ai-api-credits",
+                            "kicker": ("常青指南", "Guide"),
+                            "title": ("2026 免费 AI API 额度盘点", "Free AI API credits in 2026"),
+                            "desc": (
+                                "9 家模型与搜索 API 的额度、绑卡与有效期。",
+                                "Nine model and search APIs: allowances, card checks and expiry.",
+                            ),
+                        },
+                        {
+                            "kind": "deal",
+                            "id": "openrouter-qwen4-max-free",
+                            "kicker": ("OpenRouter", "OpenRouter"),
+                            "title": ("Qwen4-Max / Hy4 Flash 免费端点", "Qwen4-Max and Hy4 Flash free endpoints"),
+                            "desc": ("100 万上下文，$0 API。", "1M context, $0 API."),
+                        },
+                        {
+                            "kind": "deal",
+                            "id": "openrouter-flint-v1-1-free",
+                            "kicker": ("OpenRouter", "OpenRouter"),
+                            "title": ("Flint 1.1 编程模型免费", "Flint 1.1 coding model, free"),
+                            "desc": ("262K 上下文，输入输出 $0。", "262K context, $0 in and out."),
+                        },
+                        {
+                            "kind": "deal",
+                            "id": "tokenrouter-free-model-route",
+                            "kicker": ("TokenRouter", "TokenRouter"),
+                            "title": ("TokenRouter 免费模型路由", "TokenRouter free model route"),
+                            "desc": ("DeepSeek V4.1 Flash 等免费模型，免绑卡。", "DeepSeek V4.1 Flash and more for $0, no card."),
+                        },
+                        {
+                            "kind": "deal",
+                            "id": "workbuddy-deepseek-v41-flash-free",
+                            "kicker": ("WorkBuddy", "WorkBuddy"),
+                            "title": ("WorkBuddy 国际版 DeepSeek V4.1 Flash 限免", "WorkBuddy: DeepSeek V4.1 Flash free"),
+                            "desc": ("12/1–12/14 限免两周，不扣积分。", "Free for two weeks, 1–14 Dec, no credits used."),
+                        },
+                        {
+                            "kind": "deal",
+                            "id": "workbuddy-hy4-flash-free-nov2026",
+                            "kicker": ("WorkBuddy · 已结束", "WorkBuddy · ended"),
+                            "title": ("WorkBuddy 混元 Hy4 Flash 限免", "WorkBuddy: Hy4 Flash free"),
+                            "desc": ("11/16–11/30 的限免活动，已结束，留作参考。", "A 16–30 Nov promotion, now ended; kept for reference."),
+                        },
+                        {
+                            "kind": "cat",
+                            "slug": "ai",
+                            "kicker": ("专题页", "Category"),
+                            "title": ("AI 工具与额度", "AI tools and credits"),
+                            "desc": ("全部在效 AI 优惠，按综合打分排序。", "Every live AI deal, ranked by our score."),
+                        },
+                    ],
+                },
+            ],
+        },
+    ],
+    "cta": {
+        "main": ("看全部 AI 工具与额度", "All AI deals"),
+        "deal": ("OpenRouter 免费模型详情", "OpenRouter free models"),
         "home": ("回首页", "Home"),
     },
 }

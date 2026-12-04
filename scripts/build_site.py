@@ -94,6 +94,7 @@ from i18n import (  # noqa: E402
     CAT_SECTIONS,
     GUIDE_FREE_AI_API,
     GUIDE_FREE_ESIM,
+    GUIDE_OPENCODE_FREE,
     ascii_punct,
     CAT_EN,
     COST_EN,
@@ -4886,7 +4887,7 @@ def order_category_deals(deals: list[dict], slug: str, today=None) -> list[dict]
 CAT_GUIDE_SLUGS = {
     "esim": ("free-esim-trials", "topcashback-lyca-mobile-us", "topcashback-lebara-uk-esim"),
     "bank": ("change-wise-wisetag", "topcashback-lyca-mobile-us", "topcashback-lebara-uk-esim"),
-    "ai": ("free-ai-api-credits",),
+    "ai": ("free-ai-api-credits", "opencode-free-models"),
     "cloud": ("google-workspace-turkey-domain",),
 }
 GUIDES = {
@@ -4896,6 +4897,7 @@ GUIDES = {
     "topcashback-lyca-mobile-us": GUIDE_TOPCASHBACK_LYCA_US,
     "topcashback-lebara-uk-esim": GUIDE_TOPCASHBACK_LEBARA_UK,
     "google-workspace-turkey-domain": GUIDE_WORKSPACE_TR_DOMAIN,
+    "opencode-free-models": GUIDE_OPENCODE_FREE,
 }
 
 
@@ -5884,6 +5886,37 @@ def _gd_block_html(block: dict, is_en: bool, lang: str, need_deal) -> str:
                 f'{icon("chevron", "gd-link-i")}</a></li>'
             )
         return f'<ul class="gd-links">{"".join(lis)}</ul>'
+    if t == "table":
+        # 文章式指南里的对照表（2026-12-04 OpenCode 免费模型指南）：沿用榜单式指南的
+        # .gd-table 版式（手机上第 4、5 列收起），第一列有 id 就链到站内详情页，
+        # 最后一列放官方来源外链（新窗口、非推广）。行里的 id 会被 _guide_deal_ids 收进回链。
+        head = block["head"]
+        rows_html = []
+        for row in block["rows"]:
+            name = e(_gd(row["name"], is_en))
+            if row.get("id"):
+                deal, _ = need_deal(row["id"])
+                name = f'<a href="/{e(deal_path(deal["id"], lang))}">{name}</a>'
+            sep = ", " if is_en else "、"
+            srcs = sep.join(
+                f'<a href="{e(s["href"])}" target="_blank" rel="noopener noreferrer">'
+                f'{e(_gd(s["label"], is_en))}</a>'
+                for s in row.get("src", [])
+            )
+            rows_html.append(
+                f'<tr><td class="gd-tb-brand">{name}</td>'
+                f'<td>{e(_gd(row["value"], is_en))}</td>'
+                f'<td>{e(_gd(row["gate"], is_en))}</td>'
+                f'<td data-label="{e(_gd(head[3], is_en))}">{e(_gd(row["region"], is_en))}</td>'
+                f'<td data-label="{e(_gd(head[4], is_en))}">{srcs or "—"}</td></tr>'
+            )
+        thead = "".join(f'<th scope="col">{e(_gd(h, is_en))}</th>' for h in head)
+        key = e(str(block["key"]))
+        return (
+            f'<p class="gd-table-note" id="gd-tbl-{key}">{e(_gd(block["caption"], is_en))}</p>'
+            f'<div class="gd-table-wrap"><table class="gd-table" aria-describedby="gd-tbl-{key}">'
+            f'<thead><tr>{thead}</tr></thead><tbody>{"".join(rows_html)}</tbody></table></div>'
+        )
     if t == "refs":
         # 来源与参考（2026-12-04 Workspace 土区域名指南）：站外官方 / 社区页面，
         # 与站内链接卡同一套 .gd-link 版式；新窗口打开，非推广链接，不加 sponsored。
@@ -5995,6 +6028,41 @@ def render_prose_guide_page(guide: dict, deals_by_id: dict, en_map: dict, today,
             f'{e(_gd(guide["cta"]["deal"], is_en))}</a>'
         )
 
+    # 文章式指南里的 table 块（2026-12-04 OpenCode 免费模型指南）：页面上有 .gd-table 时
+    # check_schema 要求带 ItemList。只收表里带站内详情页 id 的行（ItemList 每条必须落到 /d/），
+    # 按表内出现顺序、同一条只计一次；没有任何 id 行时不出 ItemList。
+    pl_items: list[dict] = []
+    pl_seen: set[str] = set()
+    for sec in guide["sections"]:
+        for b in sec["blocks"]:
+            if b["t"] != "table":
+                continue
+            for row in b["rows"]:
+                rid = row.get("id")
+                if not rid or rid in pl_seen:
+                    continue
+                pl_seen.add(rid)
+                deal, _ = need_deal(rid)
+                pl_items.append({
+                    "@type": "ListItem",
+                    "position": len(pl_items) + 1,
+                    "name": _gd(row["name"], is_en),
+                    "url": deal_url(deal["id"], lang),
+                    "description": " · ".join(
+                        x for x in (_gd(row["value"], is_en), _gd(row["gate"], is_en)) if x
+                    ),
+                })
+    prose_itemlist: list[dict] = []
+    if pl_items:
+        prose_itemlist.append({
+            "@context": "https://schema.org",
+            "@type": "ItemList",
+            "@id": canon + "#itemlist",
+            "name": h1,
+            "numberOfItems": len(pl_items),
+            "itemListElement": pl_items,
+        })
+
     ld = json.dumps(
         [
             {
@@ -6019,6 +6087,7 @@ def render_prose_guide_page(guide: dict, deals_by_id: dict, en_map: dict, today,
                 "articleSection": cat_label,
                 **({"about": about_ld} if about_ld else {}),
             },
+            *prose_itemlist,
             {
                 "@context": "https://schema.org",
                 "@type": "BreadcrumbList",
