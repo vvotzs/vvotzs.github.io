@@ -12544,5 +12544,22 @@
   "risk": "A Korean number and app verification make this hard to use from mainland China; the page does not say whether the unlimited plans have a daily high-speed cap (last round's Japan plan slowed to 384 Kbps after 1 GB a day, to be confirmed); if you took mobi's own 8-country 300MB free offer you are probably excluded under the free-giveaway clause, so the two are effectively either-or and this one is worth more; the page still carries its old autumn headline; the offer may end early.",
   "source": "kt M mobile official direct-store campaign page (read 4 December 2026: period 1-31 December 2026; first mobi purchase gets unlimited data in three countries for KRW 0; one per person, one of seven products; Japan unlimited 3 days 9,625 to 0 and 4 days 12,500 to 0, Japan 2GB a day 3 days buy-one-get-one 10,250 to 0, China unlimited 3 days 10,380 to 0 and 4 days 14,000 to 0, Vietnam unlimited 4 days 13,250 to 0 and 5 days 17,663 to 0; buyers from the September to November direct-store offers and other free partner giveaways are excluded; issue within 180 days of purchase, valid 90 days after issue; may end early)",
   "cn_usable": true
+ },
+ "cloudways-managed-ai-agents-5-day-trial": {
+  "title": "[Global]Cloudways: free 5-day AI agent server, no card",
+  "highlight": "Cloudways Managed AI Agents now has a free trial: launch one Hermes or OpenClaw server without a card, on Scout (1 vCPU, 2GB) or Operator (2 vCPU, 4GB), with every feature unlocked for 5 days; a free OpenRouter model keeps model costs at zero",
+  "regions": "[Global] No card; one agent server per account",
+  "value": "5 days, 2 vCPU/4GB",
+  "content": "Cloudways (part of DigitalOcean) announced on 2 December 2026 that Managed AI Agents are now in its free trial: 5 days, no card, on Scout (1 vCPU, 2GB) or Operator (2 vCPU, 4GB), running Hermes or OpenClaw. The help center says every feature is unlocked during the trial, including the Setup Wizard, messaging channels, MCP, SSH package installs and IP allowlisting; you get one agent server; you can move up from Scout to Operator but not below the plan you started on, and upgrading does not restart the 5 days. Model usage is billed by the LLM provider; Cloudways suggests a free OpenRouter model, and Anthropic, Gemini, OpenAI, DigitalOcean and ChatGPT subscription OAuth are also supported. Regular pricing is $9.99 a month for Scout and $19.99 for Operator.",
+  "conditions": "One trial agent server per account; the 5 days run from launch and upgrading does not extend them; model usage is billed separately by the LLM provider.",
+  "steps": [
+   "Create an OpenRouter account and API key before starting the trial clock",
+   "Sign up at Cloudways, open AI Agents in the left menu, click Launch your Agent and pick the free trial",
+   "Choose Hermes or OpenClaw, a region and Scout or Operator, then click Start Free Trial",
+   "Paste the OpenRouter key in the Setup Wizard, pick a free model and connect Telegram, Slack or another channel",
+   "To avoid charges, do not add a card; on day 5 the server and its data are deleted"
+  ],
+  "source": "Cloudways help center, How to Start a Free Trial of Managed AI Agents (read 2026-12-04: 5 days, no payment method, one server, all features, auto-upgrade with a card, server and data deleted without one, LLM costs separate) plus the Cloudways blog of 2 December 2026 (Scout 1 vCPU/2GB, Operator 2 vCPU/4GB, free OpenRouter models) and the help center price table (Scout $9.99 a month, Operator $19.99)",
+  "risk": "With a card on file the trial converts to a paid plan when it ends (from $9.99 a month for Scout); without one, the server and data are deleted on day 5 and cannot be recovered; model usage costs extra, and free OpenRouter models are rate-limited and tend to stall on long tasks; launching on Operator means you cannot drop back to Scout."
  }
 }
