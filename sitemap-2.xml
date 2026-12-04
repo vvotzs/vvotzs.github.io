@@ -2,6 +2,24 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
+    <loc>https://bricksub.com/d/nodeseek-matrixidc-4837-1c2g-secondhand/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/nodeseek-matrixidc-4837-1c2g-secondhand/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/nodeseek-matrixidc-4837-1c2g-secondhand/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/d/nodeseek-matrixidc-4837-1c2g-secondhand/"/>
+    <lastmod>2026-11-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://bricksub.com/en/d/nodeseek-matrixidc-4837-1c2g-secondhand/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/nodeseek-matrixidc-4837-1c2g-secondhand/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/nodeseek-matrixidc-4837-1c2g-secondhand/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/d/nodeseek-matrixidc-4837-1c2g-secondhand/"/>
+    <lastmod>2026-11-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://bricksub.com/d/genixnode-kvm-nvme-14-loc/</loc>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/genixnode-kvm-nvme-14-loc/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/genixnode-kvm-nvme-14-loc/"/>
@@ -4030,24 +4048,6 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/roameogo-free-1gb/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/d/roameogo-free-1gb/"/>
     <lastmod>2026-12-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://bricksub.com/d/natvps-cybermonday-cm30/</loc>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/natvps-cybermonday-cm30/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/natvps-cybermonday-cm30/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/d/natvps-cybermonday-cm30/"/>
-    <lastmod>2026-11-30</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://bricksub.com/en/d/natvps-cybermonday-cm30/</loc>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/natvps-cybermonday-cm30/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/natvps-cybermonday-cm30/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/d/natvps-cybermonday-cm30/"/>
-    <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>

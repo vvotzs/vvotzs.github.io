@@ -5087,3 +5087,363 @@ def load_en() -> dict:
 
 def save_en(data: dict) -> None:
     EN_DATA.write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+
+# ---------------------------------------------------------------- 常青指南页：Maya 邀请注册 ₱50 × DITO（2026-12-05）
+# Jun 2026-12-05 01:59 指令：写一篇 Maya 新户走邀请拿 ₱50 的文章，挂指南页、关联 DITO 详情页，
+# 并写上站长本人的邀请码 @zhangjun（推广，页面上必须可见标注）。逻辑：DITO +63 号可以注册 Maya，
+# 新户 ₱50 券又能回头给 DITO 充值。规则只取 maya.ph/refer（2026-12-05 实读，活动期 2026-11-01
+# 至 12-31）与 Maya 帮助中心「Can I upgrade my Maya account without a PhilSys ID?」（外国护照）；
+# 截图为站长本人 2026-06 那一期收到的 ₱50 新户券，券码与流水号已遮盖。
+GUIDE_MAYA_REFERRAL_DITO: dict = {
+    "slug": "maya-referral-dito",
+    "topic": ("银行与汇款", "Banking"),
+    "layout": "prose",
+    "cat": "bank",
+    "icon": "bank",
+    "published": "2026-12-05",
+    "verified": "2026-12-05",
+    "h1": (
+        "Maya 邀请注册送 ₱50：用 DITO 号开户，再拿去充 DITO 话费",
+        "Maya's ₱50 Sign-Up Bonus With a DITO Number",
+    ),
+    "seo_title": (
+        "Maya 邀请注册送 ₱50，回充 DITO 话费 · 羊毛情报局",
+        "Maya Referral ₱50 Voucher With a DITO +63 Number",
+    ),
+    "desc": (
+        "菲律宾钱包 Maya 新户填邀请码注册、护照升级并完成一笔 ₱100 首笔交易，可得 ₱50 券。用 DITO 的 +63 "
+        "号就能注册，首笔交易本身就能是给自己的 DITO 充值。这页写清官方门槛、步骤与券的有效期。",
+        "New Maya users who sign up with an invite code, upgrade with a passport and make a ₱100 first "
+        "transaction get a ₱50 voucher. A DITO +63 number works, and that first transaction can be DITO load.",
+    ),
+    "kicker": ("钱包实操 · 菲律宾", "WALLET HOW-TO · PHILIPPINES"),
+    "crumb": ("Maya 邀请 ₱50 × DITO", "Maya ₱50 × DITO"),
+    "lead": (
+        "Maya 是菲律宾的电子钱包，注册要一个能收短信的菲律宾手机号，外国人升级账户用护照。DITO 的 "
+        "eSIM 正好给你一个 +63 号，而 Maya 新户填邀请码、完成升级和第一笔交易，会拿到一张 ₱50 券。"
+        "第一笔交易可以直接是在 Maya 里给自己的 DITO 号充值，到账的 ₱50 下次再充回 DITO，保号钱就省了一截。",
+        "Maya is a Philippine e-wallet: sign-up needs a Philippine number that receives SMS, and foreigners "
+        "upgrade with a passport. A DITO eSIM gives you that +63 number, and a new Maya user who enters an "
+        "invite code, upgrades and makes a first transaction gets a ₱50 voucher. That first transaction can "
+        "be load for your own DITO number, and the ₱50 can top up DITO again later.",
+    ),
+    "read_note": (
+        "活动规则取自 Maya 官方推荐页 maya.ph/refer（2026-12-05 实读，活动期 2026-11-01 至 12-31）与 Maya "
+        "帮助中心的升级证件说明；截图是站长本人 2026 年 6 月那一期收到的新户券。活动按期更新，"
+        "以注册当时 App 与官方页为准。",
+        "Rules come from Maya's official referral page, maya.ph/refer (read 5 Dec 2026; promo runs 1 Nov to "
+        "31 Dec 2026), and Maya Help Center's ID list for upgrades. The screenshot is the site owner's own "
+        "new-user voucher from the June 2026 round. The promo is renewed period by period, so the app and "
+        "the official page on the day you sign up have the final word.",
+    ),
+    "meta_note": (
+        "官方推荐页 + 帮助中心，2026-12-05 复核",
+        "Official referral page + Help Center, checked 5 Dec 2026",
+    ),
+    "jump_aria": ("本页目录", "On this page"),
+    "about": ("Maya 邀请注册奖励", "Maya referral reward"),
+    "card": {
+        "icon": "bank",
+        "kicker": ("钱包实操指南", "WALLET HOW-TO"),
+        "title": ("Maya 邀请注册送 ₱50，回充 DITO", "Maya's ₱50 sign-up voucher, back into DITO"),
+        "desc": (
+            "DITO 号注册、护照升级、首笔 ₱100 交易与券的有效期 →",
+            "Sign up with DITO, upgrade with a passport, first ₱100 transaction →",
+        ),
+    },
+    "sections": [
+        {
+            "key": "answer",
+            "short": ("先说结论", "Answer"),
+            "h2": ("先说结论：₱50 要先花 ₱100", "The short answer: spend ₱100 to get ₱50"),
+            "lead": ("三行看完再决定要不要往下走。", "Three lines, then decide whether to read on."),
+            "blocks": [
+                {
+                    "t": "answer",
+                    "rows": [
+                        {
+                            "k": ("能拿多少", "What you get"),
+                            "v": (
+                                "新户一张 ₱50 Maya 券，领取后进钱包余额；收到后 60 天内不领会过期。",
+                                "One ₱50 Maya voucher for the new user; claimed, it goes into your wallet "
+                                "balance, and it expires if unclaimed 60 days after it arrives.",
+                            ),
+                        },
+                        {
+                            "k": ("门槛", "What it takes"),
+                            "v": (
+                                "注册时填邀请码、用护照完成账户升级、做一笔合格的首笔交易（给自己充话费或流量至少 ₱100）。",
+                                "Enter an invite code at sign-up, upgrade the account with a passport, and make a "
+                                "qualifying first transaction, such as at least ₱100 of load for your own number.",
+                            ),
+                        },
+                        {
+                            "k": ("和 DITO 的关系", "Where DITO fits"),
+                            "v": (
+                                "DITO 的 +63 号可以用来注册 Maya；Maya 商店里 DITO 充值算合格交易，到账的 ₱50 "
+                                "也能再给 DITO 充值。",
+                                "A DITO +63 number can register Maya; DITO load in the Maya shop counts as a "
+                                "qualifying transaction, and the ₱50 can go back into DITO load.",
+                            ),
+                        },
+                    ],
+                },
+            ],
+        },
+        {
+            "key": "code",
+            "short": ("邀请码", "Invite code"),
+            "h2": ("邀请码：@zhangjun", "Invite code: @zhangjun"),
+            "lead": (
+                "注册页「Invite Code」一栏填它，新户的 ₱50 才会记上。",
+                "Put it in the Invite Code field at sign-up so the new-user ₱50 is tracked.",
+            ),
+            "blocks": [
+                {
+                    "t": "tip",
+                    "icon": "info",
+                    "title": ("推广", "Sponsored"),
+                    "text": (
+                        "@zhangjun 是本站站长自己的 Maya 用户名。用它注册并完成条件，你拿 ₱50，站长也会拿到 "
+                        "Maya 给推荐人的奖励。填任何一个有效邀请码都能拿到这 ₱50，不想用这个就换别人的。",
+                        "@zhangjun is the site owner's own Maya username. Sign up with it and complete the steps, "
+                        "and you get ₱50 while the owner gets Maya's referrer reward. Any valid invite code gets "
+                        "you the same ₱50, so use someone else's if you prefer.",
+                    ),
+                },
+                {
+                    "t": "img",
+                    "src": "/assets/guides/maya-referral-voucher.webp",
+                    "w": 640,
+                    "h": 638,
+                    "alt": (
+                        "Maya 交易记录：收到 Maya 发放的 ₱50，备注 P50 Gift Voucher New User",
+                        "Maya transaction: ₱50 received from Maya, noted P50 Gift Voucher New User",
+                    ),
+                    "caption": (
+                        "站长 2026 年 6 月那一期收到的 ₱50 新户券（券码与流水号已遮盖）。",
+                        "The site owner's ₱50 new-user voucher from the June 2026 round (code and reference "
+                        "ID hidden).",
+                    ),
+                },
+            ],
+        },
+        {
+            "key": "steps",
+            "short": ("步骤", "Steps"),
+            "h2": ("步骤：从 DITO 号到 ₱50 到账", "The steps: from DITO number to ₱50"),
+            "lead": (
+                "升级和首笔交易不分先后，但都要在注册后完成。",
+                "Upgrade and the first transaction can go in either order, but both come after sign-up.",
+            ),
+            "blocks": [
+                {
+                    "t": "steps",
+                    "items": [
+                        {
+                            "text": (
+                                "先有一个能收短信的菲律宾号。DITO eSIM 可全程线上开，₱99 拿 +63 号，详见本站 DITO 条目。",
+                                "Get a Philippine number that receives SMS. A DITO eSIM can be set up entirely "
+                                "online for ₱99; see our DITO entry.",
+                            ),
+                        },
+                        {
+                            "text": (
+                                "从应用商店装 Maya，用 DITO 号注册、收短信验证码，在填邀请码那一步输入 @zhangjun。",
+                                "Install Maya from your app store, register with the DITO number, confirm the SMS "
+                                "code, and enter @zhangjun at the invite-code step.",
+                            ),
+                        },
+                        {
+                            "text": (
+                                "升级账户：证件选外国护照（Foreign Passport），再录一段视频自拍，姓名与生日要和护照一致。",
+                                "Upgrade the account: choose Foreign Passport as the ID, record the video selfie, "
+                                "and keep your name and date of birth exactly as on the passport.",
+                            ),
+                        },
+                        {
+                            "text": (
+                                "往钱包里充值至少 ₱100，在 Shop 里给自己的 DITO 号买 ₱100 以上的话费或流量，作为首笔交易。",
+                                "Cash in at least ₱100, then buy ₱100 or more of load or data for your own DITO "
+                                "number in Shop as your first transaction.",
+                            ),
+                        },
+                        {
+                            "text": (
+                                "等券到账：官方写最迟在注册当月之后 30 天内发放。到账后在首页 Vouchers 里点 Claim，"
+                                "₱50 进余额，下次给 DITO 充值时就能用。",
+                                "Wait for the voucher, which Maya says arrives within 30 days after your sign-up "
+                                "month. Tap Claim under Vouchers on the home screen; the ₱50 lands in your balance "
+                                "for the next DITO top-up.",
+                            ),
+                        },
+                    ],
+                },
+            ],
+        },
+        {
+            "key": "rules",
+            "short": ("官方规则", "Rules"),
+            "h2": ("官方规则：哪些交易算数", "Maya's rules: what counts"),
+            "lead": (
+                "以下取自 maya.ph/refer 的活动细则，当前一期为 2026-11-01 至 12-31。",
+                "From the mechanics on maya.ph/refer; the current round runs 1 Nov to 31 Dec 2026.",
+            ),
+            "blocks": [
+                {
+                    "t": "list",
+                    "items": [
+                        {
+                            "b": ("合格的首笔交易", "Qualifying first transactions"),
+                            "text": (
+                                "任选一种：Shop 里给自己充值话费或流量满 ₱100（DITO、Globe、TM、Smart、TNT、PLDT）；"
+                                "Bills Pay 满 ₱100；存入 Maya Savings 满 ₱500；Maya QR、Maya 号码付款或 Maya 卡消费满 ₱100。",
+                                "Any one of: ₱100 of self-load or data in Shop (DITO, Globe, TM, Smart, TNT, PLDT); "
+                                "₱100 via Bills Pay; ₱500 into Maya Savings; or ₱100 via Maya QR, a Maya number "
+                                "payment or a Maya card.",
+                            ),
+                        },
+                        {
+                            "b": ("充值必须给自己", "Load must be for yourself"),
+                            "text": (
+                                "Shop 买的话费与流量要充到自己的号，送人的不算。",
+                                "Load and data bought in Shop must go to your own number; gifts don't count.",
+                            ),
+                        },
+                        {
+                            "b": ("一人一号一机", "One person, one number, one phone"),
+                            "text": (
+                                "只认用 Maya App 注册、手机号和设备都唯一的新账户；同一部手机注册多个账户会失去资格，"
+                                "已经是 Maya 用户的不算新户。",
+                                "Only new accounts made in the Maya app with a unique number and device qualify. "
+                                "Several accounts on one phone disqualify you, and existing Maya users don't count.",
+                            ),
+                        },
+                        {
+                            "b": ("券的时间", "Voucher timing"),
+                            "text": (
+                                "注册当月之后 30 天内发券，收到后 60 天内不领就过期。",
+                                "Vouchers arrive within 30 days after the sign-up month and expire 60 days after "
+                                "they arrive if not claimed.",
+                            ),
+                        },
+                        {
+                            "b": ("交易撤销会收回", "Reversals claw it back"),
+                            "text": (
+                                "首笔交易被取消或拒付，Maya 可以收回已发的奖励。",
+                                "If the first transaction is cancelled or declined, Maya can take the reward back.",
+                            ),
+                        },
+                    ],
+                },
+            ],
+        },
+        {
+            "key": "caution",
+            "short": ("注意事项", "Watch-outs"),
+            "h2": ("动手前的几条提醒", "Before you start"),
+            "lead": ("₱50 不多，别为它冒账户风险。", "₱50 is small; don't risk the account for it."),
+            "blocks": [
+                {
+                    "t": "list",
+                    "items": [
+                        {
+                            "b": ("先要能往钱包里充 ₱100", "You need ₱100 in the wallet first"),
+                            "text": (
+                                "首笔交易要先有余额，充值方式以 App 里的 Cash In 为准；人不在菲律宾时能用哪些渠道，官方没写，本站未核实。",
+                                "The first transaction needs a balance, so check Cash In in the app for ways to fund "
+                                "it. Maya doesn't say which channels work from outside the Philippines, and we "
+                                "haven't checked.",
+                            ),
+                        },
+                        {
+                            "b": ("护照升级可能要等审核", "Passport upgrades can be reviewed"),
+                            "text": (
+                                "帮助中心把外国护照列为可用证件，但能否一次通过由 Maya 审核决定。",
+                                "Maya's Help Center lists a foreign passport as an accepted ID, but approval is up "
+                                "to Maya's review.",
+                            ),
+                        },
+                        {
+                            "b": ("号码要一直能收短信", "Keep the number alive"),
+                            "text": (
+                                "Maya 的账号就是这个手机号，DITO 号停用后登录和找回都会出问题，记得按时充值保号。",
+                                "Your Maya account is that phone number; if the DITO line lapses, logging in and "
+                                "recovering the account get hard, so keep it topped up.",
+                            ),
+                        },
+                        {
+                            "b": ("活动按期更新", "The promo is renewed by period"),
+                            "text": (
+                                "当前一期到 2026-12-31，之后的金额与门槛以新一期细则为准。",
+                                "This round ends 31 Dec 2026; later rounds may change the amount and the rules.",
+                            ),
+                        },
+                    ],
+                },
+            ],
+        },
+        {
+            "key": "related",
+            "short": ("相关条目", "Related"),
+            "h2": ("相关条目", "Related"),
+            "lead": ("先把 DITO 号办好，再来注册 Maya。", "Sort out the DITO number first, then sign up for Maya."),
+            "blocks": [
+                {
+                    "t": "links",
+                    "items": [
+                        {
+                            "kind": "deal",
+                            "id": "dito-esim-cloud-number-63",
+                            "kicker": ("eSIM 条目", "eSIM entry"),
+                            "title": ("DITO 云开 eSIM：₱99 拿 +63 真号码", "DITO eSIM: a real +63 number for ₱99"),
+                            "desc": (
+                                "开卡、护照实名与每年小额充值保号。",
+                                "Setup, passport registration and small yearly top-ups to keep it.",
+                            ),
+                        },
+                    ],
+                },
+            ],
+        },
+        {
+            "key": "sources",
+            "short": ("来源", "Sources"),
+            "h2": ("来源与参考", "Sources"),
+            "lead": ("规则以官方页面为准。", "Official pages set the rules."),
+            "blocks": [
+                {
+                    "t": "refs",
+                    "items": [
+                        {
+                            "href": "https://www.maya.ph/refer",
+                            "kicker": ("Maya 官方", "Maya"),
+                            "title": ("Member Get Member（Refer & Earn）", "Member Get Member (Refer & Earn)"),
+                            "desc": (
+                                "活动期、新户 ₱50、合格交易清单、发券与过期时间。",
+                                "Promo period, the new-user ₱50, qualifying transactions, voucher timing.",
+                            ),
+                        },
+                        {
+                            "href": "https://support.maya.ph/s/article/Can-I-upgrade-my-Maya-account-without-a-PhilSys-ID",
+                            "kicker": ("Maya 帮助中心", "Maya Help Center"),
+                            "title": (
+                                "Can I upgrade my Maya account without a PhilSys ID?",
+                                "Can I upgrade my Maya account without a PhilSys ID?",
+                            ),
+                            "desc": (
+                                "升级可用证件清单，含外国护照（Foreign Passport）。",
+                                "Accepted upgrade IDs, including a foreign passport.",
+                            ),
+                        },
+                    ],
+                },
+            ],
+        },
+    ],
+    "cta": {
+        "main": ("看全部银行/汇款优惠", "All banking deals"),
+        "deal": ("DITO eSIM 详情", "DITO eSIM details"),
+        "home": ("回首页", "Home"),
+    },
+}

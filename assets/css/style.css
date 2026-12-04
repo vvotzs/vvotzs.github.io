@@ -4851,3 +4851,8 @@ html[lang="en"] .gd-tip b::after{ content: ": "; }
   .dp-actions .dp-copy{ height: 30px; padding: 0 10px; font-size: 11.5px; }
 }
 
+
+/* 指南截图（2026-12-05 Maya 邀请指南）：窄图居中、细边圆角，说明文字与正文同色系 */
+.gd-fig{ margin: 4px 0 18px; }
+.gd-fig img{ display: block; width: 100%; max-width: 320px; height: auto; border: 1px solid var(--line); border-radius: 12px; background: #FFFFFF; }
+.gd-fig figcaption{ margin-top: 7px; font-size: 12.5px; line-height: 1.6; color: var(--ink-3); }

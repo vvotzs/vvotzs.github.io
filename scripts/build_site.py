@@ -94,6 +94,7 @@ from i18n import (  # noqa: E402
     CAT_SECTIONS,
     GUIDE_FREE_AI_API,
     GUIDE_FREE_ESIM,
+    GUIDE_MAYA_REFERRAL_DITO,
     GUIDE_OPENCODE_FREE,
     ascii_punct,
     CAT_EN,
@@ -4886,7 +4887,7 @@ def order_category_deals(deals: list[dict], slug: str, today=None) -> list[dict]
 # 所以值统一写成列表（顺序即页面上从上到下的顺序）。
 CAT_GUIDE_SLUGS = {
     "esim": ("free-esim-trials", "topcashback-lyca-mobile-us", "topcashback-lebara-uk-esim"),
-    "bank": ("change-wise-wisetag", "topcashback-lyca-mobile-us", "topcashback-lebara-uk-esim"),
+    "bank": ("change-wise-wisetag", "maya-referral-dito", "topcashback-lyca-mobile-us", "topcashback-lebara-uk-esim"),
     "ai": ("free-ai-api-credits", "opencode-free-models"),
     "cloud": ("google-workspace-turkey-domain",),
 }
@@ -4898,6 +4899,7 @@ GUIDES = {
     "topcashback-lebara-uk-esim": GUIDE_TOPCASHBACK_LEBARA_UK,
     "google-workspace-turkey-domain": GUIDE_WORKSPACE_TR_DOMAIN,
     "opencode-free-models": GUIDE_OPENCODE_FREE,
+    "maya-referral-dito": GUIDE_MAYA_REFERRAL_DITO,
 }
 
 
@@ -5916,6 +5918,14 @@ def _gd_block_html(block: dict, is_en: bool, lang: str, need_deal) -> str:
             f'<p class="gd-table-note" id="gd-tbl-{key}">{e(_gd(block["caption"], is_en))}</p>'
             f'<div class="gd-table-wrap"><table class="gd-table" aria-describedby="gd-tbl-{key}">'
             f'<thead><tr>{thead}</tr></thead><tbody>{"".join(rows_html)}</tbody></table></div>'
+        )
+    if t == "img":
+        # 指南里的截图（2026-12-05 Maya 邀请指南，站长本人截图、敏感字段已遮盖）：
+        # 图放 assets/guides/（guides/ 每次构建会整目录重建），懒加载、写死宽高防布局抖动。
+        return (
+            f'<figure class="gd-fig"><img src="{e(block["src"])}" width="{int(block["w"])}" '
+            f'height="{int(block["h"])}" loading="lazy" decoding="async" alt="{e(_gd(block["alt"], is_en))}">'
+            f'<figcaption>{e(_gd(block["caption"], is_en))}</figcaption></figure>'
         )
     if t == "refs":
         # 来源与参考（2026-12-04 Workspace 土区域名指南）：站外官方 / 社区页面，
