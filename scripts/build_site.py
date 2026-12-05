@@ -1941,6 +1941,36 @@ def cf_excerpt(text: str, is_en: bool) -> str:
     return cut + "..."
 
 
+# 首页卡片展开区的「怎么参与」（2026-12-05 用户）：参与条件 + 参与步骤合成一节，与详情页
+# 「怎么参与」同一思路——编号步骤；资格限制并进第 1 步，排除项压成一行「注意：…」；无框无底色。
+_HOW_EXCL_ZH = re.compile(r"不计|不返|不再|不含|不包括|不适用|不可|不能|不支持|不得|无法|除外|排除|不参与|不叠加|不退")
+_HOW_EXCL_EN = re.compile(r"\b(?:not|no|nothing|never|stops?|except|excluded?|cannot|can't|won't|ineligible|without)\b", re.I)
+
+
+def how_merged_html(conditions: str, steps: list[str], is_en: bool) -> str:
+    """把条件拆成「资格」（并进第 1 步）与「注意」（一行），步骤原样保留、编号列出。"""
+    conditions = (conditions or "").strip()
+    parts = _split_prose_bullets(conditions) or ([conditions] if conditions else [])
+    excl_re = _HOW_EXCL_EN if is_en else _HOW_EXCL_ZH
+    elig = [x.strip() for x in parts if x.strip() and not excl_re.search(x)]
+    notes = [x.strip() for x in parts if x.strip() and excl_re.search(x)]
+    sep = "; " if is_en else "；"
+    steps = [x for x in (steps or []) if str(x).strip()] or [ui("see_official")]
+    lis = []
+    for i, st in enumerate(steps):
+        text = _bold_amounts(e(st))
+        if i == 0 and elig:
+            label = "Eligibility: " if is_en else "资格："
+            end = "" if re.search(r"[.。!！?？）)]$", elig[-1]) else ("." if is_en else "。")
+            text = f'{text}<span class="how-elig"><b>{label}</b>{_bold_amounts(e(sep.join(elig)))}{end}</span>'
+        lis.append(f"<li>{text}</li>")
+    note = ""
+    if notes:
+        label = "Note: " if is_en else "注意："
+        note = f'<p class="how-note"><b>{label}</b>{_bold_amounts(e(sep.join(notes)))}</p>'
+    return f'<ol class="how-steps">{"".join(lis)}</ol>{note}'
+
+
 def card(deal: dict, en: dict, today) -> str:
     cost = deal.get("cost", "")
     cost_cls = COST_CLASS.get(cost, "cost-invite")
@@ -1948,9 +1978,8 @@ def card(deal: dict, en: dict, today) -> str:
     classes = "card is-expired" if expired else "card"
 
     steps_src = (en.get("steps") or []) if CUR_LANG == "en" else deal.get("steps", [])
-    steps = "".join(f"<li>{e(s)}</li>" for s in steps_src)
-    if not steps:
-        steps = f"<li>{e(U['see_official'][1] if CUR_LANG == 'en' else U['see_official'][0])}</li>"
+    cond_src = (en.get("conditions") or deal["conditions"]) if CUR_LANG == "en" else deal["conditions"]
+    how_html = how_merged_html(cond_src, steps_src, CUR_LANG == "en")
 
     value_cls = "value gold" if value_num_live(deal) >= 100 else "value"
     v_zh, v_en = value_pair(deal, en)
@@ -2064,12 +2093,11 @@ def card(deal: dict, en: dict, today) -> str:
         </button>
         <div class="cf-body" hidden>{bi(e(deal['content']), e(en.get('content') or deal['content']))}</div>
       </div>
-      <div class="field wide"><dt>{ui("f_conditions")}</dt><dd>{bi(e(deal['conditions']), e(en.get('conditions') or deal['conditions']))}</dd></div>
+      <div class="field wide how-field"><dt>{ui("dp_how")}</dt><dd>{how_html}</dd></div>
       <div class="field wide"><dt>{ui("f_regions")}</dt><dd>{bi(e(deal['regions']), e(en.get('regions') or deal['regions']))}</dd></div>
       <div class="field"><dt>{ui("f_period")}</dt><dd>{period}</dd></div>
       <div class="field"><dt>{ui("f_link")}</dt>
         <dd>{url_dd}</dd></div>
-      <div class="field wide"><dt>{ui("f_steps")}</dt><dd><ol>{steps}</ol></dd></div>
       </dl>
       <div class="risk">
         {icon('warn')}
@@ -7560,12 +7588,14 @@ def main() -> None:
 
         # tab 上的计数：不再占行内宽度，改成贴按钮右上角悬浮的小胶囊（见 CSS .hot-tab b）。
         # 标签文字在前、数字在后，读屏仍是「新收录 10」。
+        # 2026-12-05 用户：切换标签是 <button role="tab">，不是锚点链接——点了只在原地换面板，
+        # 不写 hash、不滚动、不整页重载（老链接 /#rank 等仍在加载时打开对应标签，见 app.js）。
         def hot_tab(anchor: str, key: str, on: bool) -> str:
             cls = "hot-tab on" if on else "hot-tab"
-            cur = ' aria-current="true"' if on else ""
             return (
-                f'<a class="{cls}" href="#{anchor}" data-tab="{anchor}"{cur}>'
-                f'{ui(key)}<b data-tabcount="{anchor}">{tab_counts[anchor]}</b></a>'
+                f'<button class="{cls}" type="button" role="tab" aria-selected="{"true" if on else "false"}" '
+                f'aria-controls="{anchor}" data-tab="{anchor}">'
+                f'{ui(key)}<b data-tabcount="{anchor}">{tab_counts[anchor]}</b></button>'
             )
 
         # 「即将截止」tab：标签 + 一颗迷你日历小标。
@@ -7583,24 +7613,24 @@ def main() -> None:
 
         def closing_tab(key: str, on: bool) -> str:
             cls = "hot-tab on" if on else "hot-tab"
-            cur = ' aria-current="true"' if on else ""
             return (
                 '<span class="hot-tab-unit">'
-                f'<a class="{cls}" href="#closing" data-tab="closing"{cur}>'
-                f'{ui(key)}<b data-tabcount="closing">{tab_counts["closing"]}</b></a>'
+                f'<button class="{cls}" type="button" role="tab" aria-selected="{"true" if on else "false"}" '
+                f'aria-controls="closing" data-tab="closing">'
+                f'{ui(key)}<b data-tabcount="closing">{tab_counts["closing"]}</b></button>'
                 f'{info_btn}</span>'
             )
 
         hot_board = f"""
       <div class="hot-board" id="hot" data-hot-board>
-        <div class="hot-tabs-mobile" role="group" {al(*U['hot_aria'])}>
+        <div class="hot-tabs-mobile" role="tablist" {al(*U['hot_aria'])}>
           {hot_tab('fresh', 'tab_fresh', True)}
           {hot_tab('rank', 'tab_rank', False)}
           {closing_tab('tab_closing', False)}
           {hot_tab('lottery', 'tab_lottery', False)}
         </div>
         <div class="hot-panel hot-panel-main">
-          <div class="hot-tablist">
+          <div class="hot-tablist" role="tablist">
             {hot_tab('fresh', 'tab_fresh_long', True)}
             {hot_tab('rank', 'tab_rank_long', False)}
           </div>
@@ -7610,7 +7640,7 @@ def main() -> None:
           </div>
         </div>
         <div class="hot-panel hot-panel-alt">
-          <div class="hot-tablist">
+          <div class="hot-tablist" role="tablist">
             {closing_tab('tab_closing_long', True)}
             {hot_tab('lottery', 'tab_lottery_long', False)}
           </div>

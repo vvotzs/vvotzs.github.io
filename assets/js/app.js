@@ -855,8 +855,7 @@
 
   function markTab(tab, on) {
     tab.classList.toggle("on", !!on);
-    if (on) tab.setAttribute("aria-current", "true");
-    else tab.removeAttribute("aria-current");
+    tab.setAttribute("aria-selected", on ? "true" : "false");
   }
 
   /* 手机：4 个 tab 共用一个 active；桌面：两块板各看各的 */
@@ -912,11 +911,15 @@
       '[data-tab], a[href="#fresh"], a[href="#rank"], a[href="#closing"], a[href="#lottery"], a[href="#expiring"]'
     );
     if (!link || link.closest("[data-jump]")) return;
+    var isTab = link.hasAttribute("data-tab");
     var id = link.dataset.tab || (link.getAttribute("href") || "").slice(1);
     if (id === "expiring") id = "closing";
     if (!panelOf(id)) return;
     if (!showTab(id)) return;
     ev.preventDefault();
+    /* 切换标签（<button role="tab">）只在原地换面板：不滚动、不写 hash（2026-12-05 用户）。
+       页面别处指向 #rank 之类的普通锚点链接才把看板带进视野并记下 hash。 */
+    if (isTab) return;
     scrollToBoard();
     if (history.replaceState) history.replaceState(null, "", "#" + id);
   });

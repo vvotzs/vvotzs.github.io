@@ -1824,6 +1824,11 @@ html.cf-open, html.cf-open body{ overflow: hidden; }
    右侧的 --tab-badge-space 是给它的站位，选中的下划线也只画到文字为止。 */
 .hot-tab{
   --tab-badge-space: 17px;
+  /* 2026-12-05 起是 <button role="tab">：清掉按钮默认外观，样子与原链接版一致 */
+  -webkit-appearance: none; appearance: none;
+  margin: 0; border: 0; background: none; border-radius: 0;
+  font-family: inherit; line-height: inherit; text-align: inherit; cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
   position: relative;
   display: inline-flex;
   align-items: center;
@@ -4906,3 +4911,21 @@ html[lang="en"] .gd-points b::after{ content: ": "; }
   .dp-chip{ font-size: 11.2px; padding: 2.5px 8px; }
   .dp-req-list{ font-size: 11.8px; }
 }
+
+/* 2026-12-05 用户：顶部 4 个切换标签四等分（桌面两块板各两格、手机一行四格），文字在格内居中、不换行 */
+.hot-tablist{ display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); justify-items: center; gap: 0; padding-left: 0; }
+.hot-tablist > .hot-tab, .hot-tablist > .hot-tab-unit{ max-width: 100%; }
+@media (max-width: 768px){
+  .hot-tabs-mobile{ display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); justify-items: center; gap: 0; }
+  .hot-tabs-mobile > .hot-tab, .hot-tabs-mobile > .hot-tab-unit{ max-width: 100%; }
+}
+
+/* 首页卡片展开区「怎么参与」（2026-12-05 用户）：编号步骤 + 一行注意，无框无底色 */
+.how-field .how-steps{ margin: 0; padding-left: 18px; }
+.how-field .how-steps li{ margin: 0 0 4px; line-height: 1.6; }
+.how-field .how-steps li::marker{ color: var(--ink-3); font-weight: 600; }
+.how-field .how-elig{ color: var(--ink-2); font-weight: inherit; }
+.how-field .how-elig b, .how-field .how-note b{ font-weight: 650; color: var(--ink-2); }
+.how-field .how-note{ margin: 4px 0 0; font-size: 12.5px; line-height: 1.55; color: var(--ink-3); }
+
+.how-steps .how-elig{display:block;margin-top:2px;font-size:.92em;color:var(--muted,#7a6f66)}
