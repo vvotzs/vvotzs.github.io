@@ -379,7 +379,7 @@ U: dict[str, tuple[str, str]] = {
     "alt_head": ("该活动已结束，推荐查看同类最新替代优惠",
                  "This offer has ended — check out active alternatives in the same category"),
     "alt_aria": ("同类替代优惠", "Alternative offers in the same category"),
-    "dp_deadline_left": ("{d} 截止 · 剩 {n} 天", "Ends {d} · {n} days left"),
+    "dp_deadline_left": ("{d} 截止 · 剩{n}天", "Ends {d} · {n} days left"),
     "dp_deadline_only": ("{d} 截止", "Ends {d}"),
     "dp_deadline_ended": ("已于 {d} 结束", "Ended {d}"),
     # 页脚

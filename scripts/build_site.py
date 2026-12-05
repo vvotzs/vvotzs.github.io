@@ -1262,7 +1262,7 @@ def deadline_html(deal: dict, today) -> str:
     if left <= 30:
         return (
             f'<span class="deadline hot">{hg}'
-            f'{bi(f"剩 {left} 天 · {end_day(deal, today)[0]}", f"{left} days left · {end_day(deal, today)[1]}")}</span>'
+            f'{bi(f"剩{left}天 · {end_day(deal, today)[0]}", f"{left} days left · {end_day(deal, today)[1]}")}</span>'
         )
     dz, de = end_day(deal, today)
     return f'<span class="deadline">{hg}{bi(dz + " 截止", "Ends " + de)}</span>'
@@ -1309,7 +1309,7 @@ def short_deadline(deal: dict, today) -> tuple[str, str]:
     if left == 1:
         return U["ends_tomorrow"]
     if left <= 30:
-        return (f"剩 {left} 天", f"{left}d left")
+        return (f"剩{left}天", f"{left}d left")
     return end_day(deal, today)
 
 
@@ -2424,8 +2424,20 @@ def dp_when(deal: dict, today) -> str:
             zh, en = f"{start.year}年{zh}", f"{en}, {start.year}"
         d = en if CUR_LANG == "en" else zh
         return f'<b class="dp-dl">{hg}{e(ui("dp_from", d=d))} · {e(ui("ongoing"))}</b>'
-    return (f'<b>{dp_period(deal)}</b>'
-            f'<em class="dp-dl-sub">{e(dp_deadline(deal, today))}</em>')
+    # 起止块里已经写了截止日，下面一行只留剩余天数，不再重复「12月14日 截止」（2026-12-05 用户）。
+    left = (end - today).days
+    if left < 0:
+        sub = bi(*U["ended_word"])
+    elif left == 0:
+        sub = ui("ends_today")
+    elif left == 1:
+        sub = ui("ends_tomorrow")
+    elif left <= 60:
+        sub = bi(f"剩{left}天", f"{left} days left")
+    else:
+        sub = ""
+    sub_html = f'<em class="dp-dl-sub">{e(sub)}</em>' if sub else ""
+    return f'<b>{dp_period(deal)}</b>{sub_html}'
 
 
 def _bigrams(text: str) -> set[str]:
