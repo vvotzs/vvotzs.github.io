@@ -10168,8 +10168,8 @@ GUIDE_WAJO_OG_FO: dict = {
                     "href": "https://wajo.ai/join?code=9RZJ5H5Z&utm_source=referral&utm_medium=invite_link&wajo_invite=personal",
                     "label": ("用 OG Fo 邀请注册 Wajo", "Join Wajo with an OG Fo invite"),
                     "note": (
-                        "这是站长本人的邀请链接，账号在 OG Fo 档。任何 OG Fo 用户的邀请效果一样，不想用这个就换别人的。",
-                        "This is the site owner's own invite link, from an OG Fo account. Any OG Fo member's "
+                        "这是本站自己的邀请链接，账号在 OG Fo 档。任何 OG Fo 用户的邀请效果一样，不想用这个就换别人的。",
+                        "This is our own invite link, from an OG Fo account. Any OG Fo member's "
                         "invite works the same, so use someone else's if you prefer.",
                     ),
                 },
