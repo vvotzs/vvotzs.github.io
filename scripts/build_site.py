@@ -2678,7 +2678,6 @@ def render_deal_page(deal: dict, en: dict, lang: str, today, en_map: dict, relat
             "inLanguage": "en" if is_en else "zh-CN",
             "isPartOf": {"@type": "WebSite", "@id": SITE_WEB_ID},
             "breadcrumb": {"@id": canon + "#breadcrumb"},
-            "mainEntity": {"@id": canon + "#product"},
             "datePublished": added_day(deal, today),
             "dateModified": lastmod_of(deal, added_day(deal, today)),
             "primaryImageOfPage": {"@type": "ImageObject", "url": og_image},
@@ -2705,83 +2704,10 @@ def render_deal_page(deal: dict, en: dict, lang: str, today, en_map: dict, relat
         },
     ]
 
-    # ---- Product + Offer（2026-12-01 SEO 一期，Zov 拍板；2026-12-02 复核保留）
-    # 旧写法把 Offer 直接挂在 WebPage.mainEntity 下，而且 1,302 条全部缺 price /
-    # priceCurrency、用了 Offer 没有的 validThrough —— Google 一律判「缺少必填字段」。
-    # 现在：Offer 收进 Product.offers，截止日改 priceValidUntil；门槛靠 priceSpecification 区分。
-    # 2026-12-03 审计 S-H1：付费条目（需要充值 / 需要交易量）以前一律写 price 0，和页面上的
-    # 可见价格对不上。现在只有数据里给了可解析的价格（price + price_currency）才输出真实价格；
-    # 付费条目没有可靠数值价格时整段 Product/Offer 不输出（WebPage 不再挂 mainEntity），
-    # 免费 / 试用 / 邀请类条目仍是 price 0（用户确实不花钱，门槛写在 priceSpecification）。
-    cost_raw = str(deal.get("cost") or "")
-    free_offer = cost_raw in ("真正免费", "免费试用")
-    paid_offer = cost_raw in PAID_COSTS
-    brand_txt = brand_name(deal, en, is_en) or site_name
-    real_price = offer_price(deal)
-    if paid_offer and real_price is None:
-        ld[0].pop("mainEntity", None)
-    else:
-        price, currency = real_price if real_price else (0, "USD")
-        tag_m = re.match(r"^\s*[\[【]([^\]】]+)[\]】]", regions or "")
-        region_tag = (tag_m.group(1).strip() if tag_m else "") or rtag
-        offer = {
-            "@type": "Offer",
-            "@id": canon + "#offer",
-            "name": title_text,
-            "description": highlight or content or title_text,
-            "url": copy_url(official) or canon,
-            "price": price,
-            "priceCurrency": currency,
-            "availability": "https://schema.org/Discontinued" if expired else "https://schema.org/InStock",
-            "itemCondition": "https://schema.org/NewCondition",
-        }
-        # areaServed 只写简明区服标签（regions 开头的 [美区] / [US]），
-        # 不再把整段参与条件塞进去（审计 S-L4）；具体国家代号另走 eligibleRegion
-        if region_tag:
-            offer["areaServed"] = region_tag
-        offer["seller"] = {"@type": "Organization", "name": brand_txt}
-        if not free_offer and not real_price:
-            # 赠送 / 返现本身 0 元，但要被邀请——门槛写在 priceSpecification，
-            # 不把门槛伪装成售价，也不让 Google 看到一条没有价格的 Offer。
-            offer["priceSpecification"] = {
-                "@type": "PriceSpecification",
-                "price": 0,
-                "priceCurrency": "USD",
-                "description": (COST_EN.get(cost_raw, cost_raw) if is_en else cost_raw),
-            }
-        eligible_region, ineligible_region = geo_ld(deal)
-        if eligible_region:
-            offer["eligibleRegion"] = eligible_region
-        if ineligible_region:
-            offer["ineligibleRegion"] = ineligible_region
-        if deal.get("end"):
-            offer["priceValidUntil"] = str(deal["end"]) + "T23:59:59+08:00"
-        # validFrom：Google Merchant listings 的必填项。取条目自己的明确开始日（start）与
-        # 入库日（added）里更早的那天；两者都没解析出合法日期时才退回今天，避免写出非 ISO 串。
-        # 再与截止日（end）取小：入库晚于截止日时（补录已结束的活动），validFrom 不能晚于
-        # priceValidUntil（审计 S-L5）。
-        valid_from = ""
-        for raw in (deal.get("start"), added_day(deal, today), deal.get("end")):
-            text = str(raw or "").strip()[:10]
-            if text and parse_date(text):
-                if not valid_from or text < valid_from:
-                    valid_from = text
-        if not valid_from:
-            valid_from = today.isoformat()
-        offer["validFrom"] = valid_from + "T00:00:00+08:00"
-        ld.append({
-            "@context": "https://schema.org",
-            "@type": "Product",
-            "@id": canon + "#product",
-            "name": title_text,
-            "description": highlight or content or title_text,
-            "url": canon,
-            "image": [og_image],
-            "brand": {"@type": "Brand", "name": brand_txt},
-            "category": CAT_LD.get(cat, CAT_LD["software"]),
-            "offers": [offer],
-        })
-    # HowTo：只要这一条有参与步骤就额外输出一份（与 Offer 并列，不抢它的位置）。
+    # 2026-12-05 GSC「商家信息」报错：优惠详情页不是在售商品，不再输出 Product / Offer
+    # （以前是 price 0、没有运费 / 退货政策，Merchant listings 一律判错）。
+    # 保留 WebPage（name / description）+ BreadcrumbList + HowTo。
+    # HowTo：只要这一条有参与步骤就额外输出一份。
     # step 里的 text 用同一条清洗过的步骤文案；整段 JSON 最后统一把 `</` 转成 `<\/`，
     # 所以步骤里出现 `</script>` 之类也不会提前结束 JSON-LD 块。
     howto_steps = [re.sub(r"\s+", " ", str(s)).strip() for s in steps if str(s).strip()]
@@ -5975,7 +5901,7 @@ def render_guide_page(guide: dict, deals_by_id: dict, en_map: dict, today, lang:
                 "@type": "BreadcrumbList",
                 "@id": canon + "#breadcrumb",
                 "itemListElement": [
-                    {"@type": "ListItem", "position": 1, "name": ui("dp_crumb_home"), "item": home},
+                    {"@type": "ListItem", "position": 1, "name": ui("dp_crumb_home"), "item": SITE_URL + ("en/" if is_en else "")},
                     {"@type": "ListItem", "position": 2, "name": ui("gi_crumb"),
                      "item": guides_index_url(lang)},
                     {"@type": "ListItem", "position": 3, "name": h1, "item": canon},
@@ -6497,7 +6423,7 @@ def render_prose_guide_page(guide: dict, deals_by_id: dict, en_map: dict, today,
                 "@type": "BreadcrumbList",
                 "@id": canon + "#breadcrumb",
                 "itemListElement": [
-                    {"@type": "ListItem", "position": 1, "name": ui("dp_crumb_home"), "item": home},
+                    {"@type": "ListItem", "position": 1, "name": ui("dp_crumb_home"), "item": SITE_URL + ("en/" if is_en else "")},
                     {"@type": "ListItem", "position": 2, "name": ui("gi_crumb"),
                      "item": guides_index_url(lang)},
                     {"@type": "ListItem", "position": 3, "name": h1, "item": canon},
@@ -6787,7 +6713,7 @@ def render_guides_index_page(today, lang: str, deals_by_id: dict | None = None, 
                 "@type": "BreadcrumbList",
                 "@id": canon + "#breadcrumb",
                 "itemListElement": [
-                    {"@type": "ListItem", "position": 1, "name": ui("dp_crumb_home"), "item": home},
+                    {"@type": "ListItem", "position": 1, "name": ui("dp_crumb_home"), "item": SITE_URL + ("en/" if is_en else "")},
                     {"@type": "ListItem", "position": 2, "name": ui("gi_crumb"), "item": guides_index_url(lang)},
                 ],
             },

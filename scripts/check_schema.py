@@ -4,12 +4,10 @@
 构建产物里每一段 `<script type="application/ld+json">` 都必须是合法 JSON，
 而且关键类型的字段要齐：
 
-  · 详情页（`d/<id>/`、`en/d/<id>/`）：必须有 WebPage + BreadcrumbList；免费 / 试用 / 邀请类条目
-    必须有 Product + Offer（name / description / url / availability / price / priceCurrency / validFrom，
-    价格为 0）；付费条目（需要充值 / 需要交易量）只有数据里给了真实售价才输出 Offer，不许再写 price 0
-    （2026-12-03 审计 S-H1 起不再要求一律 price=0）。Offer 的价格必须是非负数、币种是 ISO 4217
-    三位大写字母，validFrom / priceValidUntil 是 ISO-8601 且 validFrom 不晚于 priceValidUntil；
+  · 详情页（`d/<id>/`、`en/d/<id>/`）：必须有 WebPage + BreadcrumbList；2026-12-05 起**不得**出现
+    Product / Offer（优惠不是在售商品，GSC 商家信息会报缺运费 / 退货政策）；
     有参与步骤的页面还必须有 HowTo（name / description / step[] 每步为 HowToStep + text）；
+  · 全站：任何页面都不得出现 Product / Offer；BreadcrumbList 每项 item 必须以 https://bricksub.com/ 开头；
   · 分类目录页（`category/<slug>/`、`en/category/<slug>/`）：CollectionPage + ItemList；
   · 常青指南页（`guides/<slug>/`、`en/guides/<slug>/`）：Article + BreadcrumbList；
     带对比表（`.gd-table`）的榜单式指南还必须有 ItemList（推荐条目逐条带 position / name /
@@ -34,6 +32,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 if str(ROOT / "scripts") not in sys.path:
     sys.path.insert(0, str(ROOT / "scripts"))
+
+BREADCRUMB_PREFIX = "https://bricksub.com/"
 
 _LD_RE = re.compile(
     r'<script type="application/ld\+json">(.*?)</script>', re.S
@@ -277,8 +277,7 @@ def check_jsonld(
 ) -> list[str]:
     """扫全部生成的 HTML，返回错误列表（空列表 = 全部通过）。
 
-    expected_offer：详情页 → "free"（必须有 Product + price 0 的 Offer）或 "paid"
-    （付费条目：可以没有 Offer；有的话价格不能是 0）。不给时只校验已有 Offer 的字段。
+    expected_offer：保留参数以兼容调用方；2026-12-05 起详情页一律不得有 Product / Offer，不再按免费 / 付费区分。
     """
     expected = expected_howto or {}
     offer_kind = expected_offer or {}
@@ -341,32 +340,35 @@ def check_jsonld(
         for node in objects:
             types |= _types(node)
 
+        # 全站：任何页面都不得输出 Product / Offer（2026-12-05 GSC 商家信息报错）
+        for banned in ("Product", "Offer"):
+            if banned in types and not rel.startswith(("d/", "en/d/")):
+                errors.append(f"{rel}：不应带 {banned} 结构化数据")
+        # 全站：BreadcrumbList 每一项的 item 必须是 https://bricksub.com/ 开头的完整网址
+        # （2026-12-05 GSC 面包屑报错：首页项曾是相对地址 "/" / "/en/"）。没有 item 的末项不查。
+        for crumb in [n for node in objects for n in _walk_type(node, "BreadcrumbList")]:
+            elems = crumb.get("itemListElement")
+            for el in elems if isinstance(elems, list) else []:
+                if not isinstance(el, dict) or "item" not in el:
+                    continue
+                item = el["item"]
+                url = item.get("@id", "") if isinstance(item, dict) else str(item or "")
+                if not url.startswith(BREADCRUMB_PREFIX):
+                    errors.append(
+                        f"{rel}：BreadcrumbList 第 {el.get('position')} 项的 item 不是完整网址：{url!r}"
+                    )
+
         if rel.startswith(("d/", "en/d/")):
-            kind = offer_kind.get(rel, "")
-            offers = [n for node in objects for n in _walk_type(node, "Offer")]
-            products = [n for node in objects for n in _walk_type(node, "Product")]
-            if kind == "free":
-                if not offers:
-                    errors.append(f"{rel}：缺 Offer 结构化数据")
-                if not products:
-                    errors.append(f"{rel}：缺 Product 结构化数据")
-            if kind == "paid":
-                for offer in offers:
-                    if offer.get("price") == 0:
-                        errors.append(f"{rel}：付费条目的 Offer 写了 price 0（没有真实售价就不输出 Offer）")
-            if offers and not products:
-                errors.append(f"{rel}：Offer 没有挂在 Product 下")
-            if products and not offers:
-                errors.append(f"{rel}：Product 没有 Offer")
-            for offer in offers:
-                errors += [f"{rel}：{msg}" for msg in _offer_errors(offer)]
-            for product in products:
-                errors += [f"{rel}：{msg}" for msg in _product_errors(product)]
+            # 2026-12-05 GSC「商家信息」：优惠详情页不是在售商品，不得出现 Product / Offer，
+            # WebPage.mainEntity 也不能再指向 #product。
+            for banned in ("Product", "Offer"):
+                if banned in types:
+                    errors.append(f"{rel}：详情页不应带 {banned} 结构化数据")
             for page_node in [n for node in objects for n in _walk_type(node, "WebPage")]:
-                ref = (page_node.get("mainEntity") or {}).get("@id", "") if isinstance(
-                    page_node.get("mainEntity"), dict) else ""
-                if ref.endswith("#product") and not products:
-                    errors.append(f"{rel}：WebPage.mainEntity 指向不存在的 Product")
+                main = page_node.get("mainEntity")
+                ref = main.get("@id", "") if isinstance(main, dict) else ""
+                if ref.endswith("#product"):
+                    errors.append(f"{rel}：WebPage.mainEntity 仍指向 #product")
             if "WebPage" not in types:
                 errors.append(f"{rel}：缺 WebPage")
             howtos = [n for node in objects for n in _walk_type(node, "HowTo")]
@@ -477,7 +479,7 @@ def main() -> None:
     cats = len(list(ROOT.glob("category/*/index.html"))) + len(list(ROOT.glob("en/category/*/index.html")))
     guides = len(list(ROOT.glob("guides/*/index.html"))) + len(list(ROOT.glob("en/guides/*/index.html")))
     print(
-        f"JSON-LD 全部合法：{total} 个详情页（WebPage + Breadcrumb，免费类 Offer + HowTo）、{cats} 个分类目录页、"
+        f"JSON-LD 全部合法：{total} 个详情页（WebPage + Breadcrumb + HowTo，无 Product/Offer）、{cats} 个分类目录页、"
         f"{guides} 个常青指南页（Article + Breadcrumb）、2 个指南汇总页（CollectionPage + ItemList）、"
         f"2 个归档列表页、2 个首页"
     )
