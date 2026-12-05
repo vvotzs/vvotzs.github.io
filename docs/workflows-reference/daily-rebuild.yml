@@ -59,20 +59,47 @@ jobs:
         run: python3 scripts/pages_cms_options.py
 
       - name: Commit changes
+        # 2026-12-05 审计两处修正：
+        # 1) 只有「最后更新时间」变了（data/meta.json 的 last_updated、首页 hero / 页脚时间）不算内容变化，
+        #    直接丢弃改动、不提交，免得每跑一次就多一个空提交；
+        # 2) 推送被拒（运行期间 main 有新提交）时，生成文件几乎必然和对方冲突，原样 rebase 重试只会再失败；
+        #    改成丢掉本次产物、对齐最新 main、整套重建一遍再提交推送，最多 3 轮。
         run: |
-          if [ -z "$(git status --porcelain)" ]; then
-            echo "没有变化，跳过提交"
-            exit 0
-          fi
+          rebuild() {
+            python3 scripts/md_deals.py
+            python3 scripts/maintain_deals.py
+            python3 scripts/build_site.py
+            python3 scripts/pages_cms_options.py
+          }
+          only_timestamp() {
+            [ -z "$(git ls-files --others --exclude-standard)" ] || return 1
+            git diff --quiet \
+              -I '"last_updated' \
+              -I 'class="hm-long"' \
+              -I 'class="foot-up"'
+          }
           git config user.name "deal-bot"
           git config user.email "deal-bot@users.noreply.github.com"
-          git add -A
-          git commit -m "chore: 每日重建（状态刷新 / 图标缓存 / index.html）"
-          # 运行期间有人推送时直接 push 会被拒、当天重建白跑：先 rebase 到最新 main 再推，失败再试一次
-          for i in 1 2; do
-            git pull --rebase --no-edit origin "${GITHUB_REF_NAME}" && git push && exit 0
-            echo "推送失败，第 ${i} 次重试前等待 10 秒"
-            git rebase --abort 2>/dev/null || true
+          for i in 1 2 3; do
+            if [ -z "$(git status --porcelain)" ]; then
+              echo "没有变化，跳过提交"
+              exit 0
+            fi
+            if only_timestamp; then
+              echo "只有更新时间变了，丢弃改动、跳过提交"
+              git checkout -- .
+              exit 0
+            fi
+            git add -A
+            git commit -q -m "chore: 每日重建（状态刷新 / 图标缓存 / index.html）"
+            if git push origin "HEAD:${GITHUB_REF_NAME}"; then
+              exit 0
+            fi
+            echo "第 ${i} 次推送被拒：对齐最新 main 后整套重建"
             sleep 10
+            git fetch origin "${GITHUB_REF_NAME}"
+            git reset --hard "origin/${GITHUB_REF_NAME}"
+            git clean -fdq
+            rebuild
           done
           exit 1
