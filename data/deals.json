@@ -1,5 +1,47 @@
 [
  {
+  "id": "manus-mexico-app-of-day-100k",
+  "dedup_key": "manus|ai|mx|app-of-the-day-202612",
+  "title": "[墨西哥]Manus墨西哥App of the Day：活动期加赠100,000 credits（至12/7 23:00）",
+  "brand": "Manus",
+  "domain": "manus.im",
+  "category": "ai",
+  "value": "加赠 100,000 credits",
+  "value_num": 0,
+  "value_expected": 0,
+  "cost": "真正免费",
+  "highlight": "Manus 墨西哥站活动，活动页点 Claim now 领 100,000 免费 credits，北京时间 12 月 7 日 23:00 截止",
+  "regions": "[墨西哥] 活动页标 Online - Mexico；官方未说明按 IP、账号地区还是居住地判断",
+  "start": "2026-12-04",
+  "end": "2026-12-07",
+  "content": "Manus「Mexico App of the Day」活动：2026-12-04 15:00 至 12-07 15:00（UTC，即北京时间 12/4 23:00 至 12/7 23:00），活动期间加赠 100,000 credits。官方没写 credits 折合多少钱，网传的「$500」未经核实。",
+  "conditions": "活动页标「Online - Mexico」，社区反馈需要墨西哥 IP，但官方没说明是 IP、账号注册地区还是居住地；需登录 Manus 账号领取。",
+  "steps": [
+   "打开 manus.im/events/mexico-app-of-the-day-202612",
+   "登录 Manus 账号",
+   "点 Claim now 领取 credits",
+   "到账户里确认 credits 是否到账"
+  ],
+  "url": "https://manus.im/events/mexico-app-of-the-day-202612",
+  "source": "Manus 官方活动页 2026-12-05 实读：Mexico App of the Day，2026-12-04 15:00–12-07 15:00 UTC，Online - Mexico，活动期加赠 100,000 credits",
+  "risk": "地区限制口径不明，非墨西哥用户可能领不到；credits 价值与有效期官方未写；用代理改 IP 可能违反服务条款。",
+  "added_at": "Sat 2026-12-05 5:40 PM (UTC+08:00)",
+  "verified": true,
+  "last_verified": "2026-12-05",
+  "added": "2026-12-05",
+  "status": "active",
+  "kyc_level": "none",
+  "utility": 1,
+  "identity_requirement": "email",
+  "residency_requirement": "none",
+  "platform_requirement": [],
+  "phone_requirement": "none",
+  "funding_requirement": "none",
+  "geo_restriction": [
+   "MX"
+  ]
+ },
+ {
   "id": "gnoland-gnome-tavern-hackathon",
   "dedup_key": "gno-land|crypto|global|gnome-tavern-hackathon",
   "title": "[全球]Gno.land「Gnome Tavern」黑客松：$20,000奖池（GNOT发放）",
