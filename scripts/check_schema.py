@@ -94,108 +94,6 @@ def _types(node: object) -> set[str]:
     return found
 
 
-# eligibleRegion / ineligibleRegion 只允许 ISO 3166-1 alpha-2 与四个区域代号
-_ISO_ALPHA2 = re.compile(r"^[A-Z]{2}$")
-_ISO_DT = re.compile(r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}([+-]\d{2}:\d{2}|Z)$")
-_HTML_ENTITY = re.compile(r"&(?:[a-zA-Z]+|#\d+);")
-_REGION_TOKENS = {"EEA", "EU", "APAC", "ASIA", "SEA"}
-
-
-def _region_errors(node: dict) -> list[str]:
-    errs: list[str] = []
-    for key in ("eligibleRegion", "ineligibleRegion"):
-        if key not in node:
-            continue
-        value = node[key]
-        if not isinstance(value, list) or not value:
-            errs.append(f"Offer 的 {key} 必须是非空数组")
-            continue
-        for code in value:
-            if not isinstance(code, str) or not (
-                _ISO_ALPHA2.match(code) or code in _REGION_TOKENS
-            ):
-                errs.append(f"Offer 的 {key} 出现非法地区代号 {code!r}")
-    both = set(node.get("eligibleRegion") or []) & set(node.get("ineligibleRegion") or [])
-    if both:
-        errs.append(f"Offer 的 eligibleRegion 与 ineligibleRegion 重复：{sorted(both)}")
-    return errs
-
-
-_CURRENCY = re.compile(r"^[A-Z]{3}$")
-
-
-def _price_errors(node: dict, label: str) -> list[str]:
-    """price 必须是非负数字（不能是字符串 / 布尔），priceCurrency 必须是 ISO 4217 三位大写。"""
-    errs: list[str] = []
-    if "price" not in node:
-        errs.append(f"{label} 缺字段 price")
-    else:
-        price = node["price"]
-        if isinstance(price, bool) or not isinstance(price, (int, float)):
-            errs.append(f"{label} 的 price 不是数字：{price!r}")
-        elif price < 0 or price != price:
-            errs.append(f"{label} 的 price 不合法：{price!r}")
-    cur = node.get("priceCurrency")
-    if not cur:
-        errs.append(f"{label} 缺字段 priceCurrency")
-    elif not isinstance(cur, str) or not _CURRENCY.match(cur):
-        errs.append(f"{label} 的 priceCurrency 不是 ISO 4217 代码：{cur!r}")
-    return errs
-
-
-def _offer_errors(node: dict) -> list[str]:
-    errs: list[str] = []
-    for key in ("name", "description", "url", "availability"):
-        if not str(node.get(key) or "").strip():
-            errs.append(f"Offer 缺字段 {key}")
-    errs += _price_errors(node, "Offer")
-    spec = node.get("priceSpecification")
-    if spec is not None:
-        if not isinstance(spec, dict):
-            errs.append("Offer 的 priceSpecification 不是对象")
-        else:
-            errs += _price_errors(spec, "priceSpecification")
-    valid_from = str(node.get("validFrom") or "").strip()
-    if not valid_from:
-        errs.append("Offer 缺字段 validFrom")
-    elif not _ISO_DT.match(valid_from):
-        errs.append(f"Offer 的 validFrom 不是 ISO-8601：{valid_from!r}")
-    until = str(node.get("priceValidUntil") or "").strip()
-    if until and not _ISO_DT.match(until):
-        errs.append(f"Offer 的 priceValidUntil 不是 ISO-8601：{until!r}")
-    # 两个时间都带同一个 +08:00 偏移，按字符串比较就是按时间先后比较
-    if until and valid_from and _ISO_DT.match(until) and _ISO_DT.match(valid_from):
-        if valid_from[:10] > until[:10]:
-            errs.append(f"Offer 的 validFrom（{valid_from[:10]}）晚于 priceValidUntil（{until[:10]}）")
-    area = node.get("areaServed")
-    if isinstance(area, str) and len(area) > 50:
-        errs.append(f"Offer 的 areaServed 不是简明区服（{len(area)} 字）：{area[:30]!r}…")
-    errs += _region_errors(node)
-    return errs
-
-
-def _product_errors(node: dict) -> list[str]:
-    """Product.category 必须是纯文本英文层级路径（`Software > AI Tools`）。
-
-    Google 会因为中文分类名或 HTML 实体（`&gt;`）报 Invalid value in field "category"，
-    所以这里硬性要求 ASCII、带 ` > ` 分隔且不含实体。
-    """
-    errs: list[str] = []
-    cat = str(node.get("category") or "").strip()
-    if not cat:
-        errs.append("Product 缺字段 category")
-    elif _HTML_ENTITY.search(cat) or "<" in cat or ">" in cat.replace(" > ", ""):
-        errs.append(f"Product 的 category 含 HTML 实体 / 标签：{cat!r}")
-    elif " > " not in cat:
-        errs.append(f"Product 的 category 不是层级路径：{cat!r}")
-    elif not cat.isascii():
-        errs.append(f"Product 的 category 含非 ASCII 字符：{cat!r}")
-    offers = node.get("offers")
-    if not isinstance(offers, list) or not offers:
-        errs.append("Product 没有 offers 数组")
-    return errs
-
-
 def _howto_errors(node: dict) -> list[str]:
     errs: list[str] = []
     for key in ("name", "description"):
@@ -313,7 +211,6 @@ def check_jsonld(
     expected_offer：保留参数以兼容调用方；2026-12-05 起详情页一律不得有 Product / Offer，不再按免费 / 付费区分。
     """
     expected = expected_howto or {}
-    offer_kind = expected_offer or {}
     errors: list[str] = []
 
     pages: list[Path] = []

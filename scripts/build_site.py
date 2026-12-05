@@ -124,8 +124,8 @@ from i18n import (  # noqa: E402
     short_date_en,
     upair,
 )
-from check_schema import PAID_COSTS, check_jsonld, expected_howto, expected_offer  # noqa: E402
-from eligibility import eligibility_entries, geo_ld, unknown_platforms  # noqa: E402
+from check_schema import check_jsonld, expected_howto, expected_offer  # noqa: E402
+from eligibility import eligibility_entries, unknown_platforms  # noqa: E402
 
 # 英文版页面：/en/index.html（纯英文 DOM），中文首页 /index.html（纯中文 DOM）。
 # 两页各自独立，语言切换直接跳转；老外链 /?lang=en 由 <head> 里的极短脚本转到 /en/。
@@ -1389,11 +1389,6 @@ def _paren_estimate(raw: str) -> tuple[str | None, str]:
     return label, new.strip()
 
 
-def value_display(deal: dict) -> str:
-    """统一成「≈$25 · 最高 $2,000」这种可比格式。"""
-    return value_text((deal.get("value") or "").strip(), deal)
-
-
 def value_text(raw: str, deal: dict) -> str:
     """对任意语言的 value 原文做同一套折算：
     括号里的折算值提前、非美元金额补 ≈$ 对照、上限型补期望值。"""
@@ -1455,8 +1450,6 @@ _VAL_PAREN_RE = re.compile(r"[（(][^（）()]*[）)]")
 # 句末逗号只认「全角，」和「后面跟空格的半角 ,」——“100,000”里的千位逗号不能当分句
 _VAL_CLAUSE_RE = re.compile(r"\s*(?:[；;，]|,(?=\s)).*$")
 _VAL_EDGE_RE = re.compile(r"^[\s/／·→+、]+|[\s/／·→+、]+$")
-# 句子切分：中英文句末标点后切开（保留标点），给详情页描述拼句子用
-_SENT_SPLIT_RE = re.compile(r"(?<=[。！？；!?;])\s*|(?<=[.])\s+")
 
 
 # 英文徽标的长度预算：手机端卡片胶囊内容宽约 109px（.value 的 max-width:46% +
@@ -1890,11 +1883,6 @@ def main_link_kind(deal: dict) -> tuple[str, str]:
     if dom and (host == dom or host.endswith("." + dom)):
         return "official", official
     return "source", official
-
-
-def main_link(deal: dict) -> str:
-    """卡片主按钮的去向：抓取来源优先，没有就回官网活动页。"""
-    return main_link_kind(deal)[1]
 
 
 def deal_affiliate(deal: dict) -> tuple[bool, str]:
@@ -2350,28 +2338,10 @@ def compact_html(page: str) -> str:
 # 挂一条归档提示，这样当年发出去的链接永远能打开。
 CAT_ICON = {"ai": "ai", "crypto": "crypto", "bank": "bank", "cloud": "cloud", "esim": "esim", "software": "software"}
 
-# 结构化数据的 Product.category：固定英文层级路径（纯文本 `>`），
-# 不跟页面可见分类名走。Google 那边报 `Invalid value in field "category"`
-# 就是因为中文页塞中文名、之前还出现过 HTML 实体 `&gt;`；
-# 这里只用于 JSON-LD，页面展示与 CAT_META / CAT_EN 一概不动（2026-12-02 Zov 拍板方案 A）。
-CAT_LD = {
-    "ai": "Software > AI Tools",
-    "crypto": "Finance > Cryptocurrency",
-    "bank": "Finance > Banking & Cards",
-    "cloud": "Cloud Computing > VPS & Domains",
-    "esim": "Telecommunications > eSIM & Mobile",
-    "software": "Software > Digital Services",
-}
 DP_FAV_JS = (
     "<script>window.__favFallback=function(i){i.style.display='none';"
     "var f=i.nextElementSibling;if(f&&f.classList.contains('fav-fallback'))f.style.display='grid';};</script>"
 )
-
-DP_ICONS = (
-    "external", "archive", "chevron",
-    *[v for v in CAT_ICON.values() if v],
-)
-
 
 _PD_RE = re.compile(r"^(\d{4})-(\d{2})-(\d{2})(?:[T ](\d{2}):(\d{2}))?$")
 
@@ -2494,30 +2464,6 @@ def dp_status(deal: dict) -> tuple[str, str]:
     if state == "expiring_soon":
         return ui("dp_status_soon"), "is-soon"
     return ui("dp_status_active"), "is-live"
-
-
-# 需要花钱的两类门槛（PAID_COSTS，定义在 check_schema）：没有可靠数值价格时不输出
-# Product/Offer（不再一律写 price 0）
-_CURRENCY_RE = re.compile(r"^[A-Z]{3}$")
-
-
-def offer_price(deal: dict) -> tuple[float | int, str] | None:
-    """条目数据里显式给出的售价：`price`（数字或数字字符串）+ `price_currency`（ISO 4217）。
-
-    deals.json 目前没有任何条目带这两个字段（value 是「到手价值」不是售价，不能拿来当 price），
-    所以现阶段付费条目都会走「不输出 Offer」；以后给条目补上真实售价即可自动输出。
-    """
-    raw = deal.get("price")
-    cur = str(deal.get("price_currency") or "").strip().upper()
-    if raw is None or raw == "" or not _CURRENCY_RE.match(cur):
-        return None
-    try:
-        num = float(str(raw).replace(",", "").strip())
-    except ValueError:
-        return None
-    if num < 0 or math.isnan(num) or math.isinf(num):
-        return None
-    return (int(num) if num.is_integer() else round(num, 2)), cur
 
 
 def render_deal_page(deal: dict, en: dict, lang: str, today, en_map: dict, related: list[dict],
@@ -3882,36 +3828,6 @@ def cat_row(deal: dict, en: dict, lang: str, today, ended_label: bool = False) -
     )
 
 
-def is_global_deal(deal: dict) -> bool:
-    """全球通用条目：regions 里写了“全球”，或标题以 [全球 开头。"""
-    regions = str(deal.get("regions") or "")
-    title = str(deal.get("title") or "").lstrip()
-    return ("全球" in regions) or title.startswith("[全球")
-
-
-# 需要本地身份 / 税号 / 高资产门槛才能开的银行类关键词（命中则放银行分区中后段）
-BANK_LOCAL_ID_KEYS = (
-    "SSN", "ITIN", "美国身份", "美国居民", "英国居民", "本地身份",
-    "当地税号", "居民身份", "绿卡", "永居", "高额资产", "资产门槛", "年薪",
-    "国籍", "公民", "国民",
-)
-BANK_LOCAL_ID_NEGATIONS = (
-    "无需 SSN", "无需SSN", "不需要 SSN", "不需要SSN", "免 SSN", "免SSN",
-    "不需 SSN", "不需SSN", "无需 ITIN", "无需ITIN", "不需要 ITIN", "不需要ITIN",
-    "无需美国身份", "不需要美国身份", "无资产门槛", "无需资产",
-)
-
-
-def bank_needs_local_identity(deal: dict) -> bool:
-    """US Bank 这类要 SSN / ITIN / 当地身份 / 高资产才开的优惠，普适性低，排到银行分区中部。"""
-    text = " ".join(
-        str(deal.get(k) or "") for k in ("title", "conditions", "highlight", "risk", "regions")
-    )
-    for neg in BANK_LOCAL_ID_NEGATIONS:
-        text = text.replace(neg, "")
-    return any(key in text for key in BANK_LOCAL_ID_KEYS)
-
-
 def is_backlogged_deal(deal: dict) -> bool:
     """低通过率 / 长期积压的申请类条目：热度不高、几乎没人成功，排到同分类最后。"""
     text = " ".join(
@@ -4574,10 +4490,6 @@ def _deal_head_text(deal: dict) -> str:
 # 「域名注册 / CDN / 对象存储」小节，不再被 hosting 的「黑五 / 年付 / 主机」关键词抢先收走
 # （2026-12-02 用户指出域名优惠错桶）。标题里同时出现 VPS / 主机 / 服务器 / hosting /
 # 容器这类词时，仍按主机处理——「含 1 年免费域名」的 VPS 套餐不是域名优惠。
-DOMAIN_TITLE_HINTS: tuple[str, ...] = (
-    "域名", "domain", "子域", "subdomain", ".com", ".net", ".xyz", ".io", ".me",
-    ".co", ".asia", ".app", ".dev", ".org", ".ggff", ".dpdns", ".qzz", ".us.ci",
-)
 HOSTING_TITLE_HINTS: tuple[str, ...] = (
     "vps", "主机", "hosting", "服务器", "容器", "container", "kvm", "独服", "面板机", "二手", "1c1g", "bgp",
 )
