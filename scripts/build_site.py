@@ -1248,7 +1248,7 @@ def deadline_html(deal: dict, today) -> str:
     hg = icon3d("hourglass", "hg-i dl-hg")
     end = parse_date(deal.get("end", ""))
     if not end:
-        return f'<span class="deadline">{hg}{ui("ongoing")}</span>'
+        return f'<span class="deadline dl-live">{hg}{ui("ongoing")}</span>'
     if end < today:
         dz, de = end_day(deal, today)
         return f'<span class="deadline">{hg}{bi(dz + "结束", "Ended " + de)}</span>'
@@ -1256,16 +1256,16 @@ def deadline_html(deal: dict, today) -> str:
     # 原来写成 left <= 1 会把「明天截止」也说成今天，用户会当成最后一天。
     left = (end - today).days
     if left == 0:
-        return f'<span class="deadline hot">{hg}{ui("ends_today")}</span>'
+        return f'<span class="deadline dl-live hot">{hg}{ui("ends_today")}</span>'
     if left == 1:
-        return f'<span class="deadline hot">{hg}{ui("ends_tomorrow")}</span>'
+        return f'<span class="deadline dl-live hot">{hg}{ui("ends_tomorrow")}</span>'
     if left <= 30:
         return (
-            f'<span class="deadline hot">{hg}'
+            f'<span class="deadline dl-live hot">{hg}'
             f'{bi(f"剩{left}天 · {end_day(deal, today)[0]}", f"{left} days left · {end_day(deal, today)[1]}")}</span>'
         )
     dz, de = end_day(deal, today)
-    return f'<span class="deadline">{hg}{bi(dz + "截止", "Ends " + de)}</span>'
+    return f'<span class="deadline dl-live">{hg}{bi(dz + "截止", "Ends " + de)}</span>'
 
 
 def added_day(deal: dict, today) -> str:
@@ -1557,6 +1557,88 @@ def title_parts(raw_title: str) -> tuple[str, str]:
 def strip_region_bracket(value: str) -> str:
     """卡片第三行的地区说明去掉 [美区] 这类前缀——标题前的胶囊已经有了。"""
     return re.sub(r"^\s*\[[^\]]{1,24}\]\s*", "", (value or "").strip())
+
+
+# ------------------------------------------------------------------ 地区代码
+# 2026-12-05 Jun：「适用地区」显示改成大写英文地区代码（[美区] → US、[美/加区] → US / CA）。
+# 只在渲染层换显示，data 文件里的方括号原文不动：cn_badge / strip_region_bracket /
+# _region_key 等仍按方括号原文判定。整标签优先查 REGION_TAG_CODE，查不到再按「/」拆开逐段查
+# REGION_TOKEN_CODE（去掉「区 / 站 / 版 / 为主」后缀再查一次）；任何一段查不到就保留原中文。
+REGION_TAG_CODE = {
+    "美股": "US",                 # RackNerd 美国机房，实为美区
+    "非美47国": "EX-US",
+    "亚洲12国": "ASIA",
+    "北欧": "NORDIC",
+    "亚太区发卡": "APAC",
+    "亚太发卡": "APAC",
+    "欧洲+英国": "EU / UK",
+    "欧区17国": "EU",
+    "全球/按发卡地": "GLOBAL",
+    "美/澳/德/港/新马泰/台韩等13国": "MULTI",
+    "美/日/港等多区": "MULTI",
+    "仅限美国": "US",
+}
+REGION_TOKEN_CODE = {
+    "全球": "GLOBAL", "国际": "GLOBAL", "多": "MULTI",
+    "中国": "CN", "中国大陆": "CN", "大陆": "CN",
+    "美": "US", "美国": "US", "加": "CA", "加拿大": "CA", "墨": "MX", "墨西哥": "MX",
+    "英": "UK", "英国": "UK", "欧": "EU", "EEA欧": "EEA", "德": "DE", "德国": "DE",
+    "法": "FR", "法国": "FR", "荷": "NL", "荷兰": "NL", "意": "IT", "西": "ES",
+    "波": "PL", "波兰": "PL", "爱尔兰": "IE", "瑞士": "CH", "奥地利": "AT",
+    "克": "HR", "罗": "RO", "北欧": "NORDIC",
+    "日": "JP", "日本": "JP", "韩": "KR", "韩国": "KR", "台": "TW", "台湾": "TW",
+    "港": "HK", "香港": "HK", "澳门": "MO", "新": "SG", "新加坡": "SG",
+    "泰": "TH", "泰国": "TH", "马": "MY", "马来": "MY", "马来西亚": "MY",
+    "越": "VN", "越南": "VN", "印尼": "ID", "菲": "PH", "菲律宾": "PH",
+    "缅": "MM", "缅甸": "MM", "印": "IN", "印度": "IN", "土": "TR",
+    "澳": "AU", "澳洲": "AU", "阿联酋": "AE", "卡塔尔": "QA", "沙特": "SA",
+    "黎巴嫩": "LB", "哈萨克斯坦": "KZ", "巴西": "BR", "秘鲁": "PE", "萨摩亚": "WS",
+}
+REGION_CODE_MAX = 4   # 超过 4 个地区写 MULTI，标题前的小标签不被撑长
+
+
+def region_code(tag: str) -> str:
+    """方括号地区标签 → 大写英文代码；无法确定时原样返回。"""
+    tag = (tag or "").strip()
+    if not tag:
+        return ""
+    if tag in REGION_TAG_CODE:
+        return REGION_TAG_CODE[tag]
+    codes: list[str] = []
+    for part in re.split(r"\s*/\s*", tag):
+        if part in REGION_TAG_CODE:
+            code = REGION_TAG_CODE[part]
+        else:
+            base = re.sub(r"(为主)$", "", part)
+            base2 = re.sub(r"(区|站|版)$", "", base)
+            code = REGION_TOKEN_CODE.get(base) or REGION_TOKEN_CODE.get(base2) or ""
+        if not code:
+            return tag
+        for c in code.split(" / "):
+            if c not in codes:
+                codes.append(c)
+    if len(codes) > REGION_CODE_MAX:
+        return "MULTI"
+    return " / ".join(codes)
+
+
+def region_bracket(value: str) -> str:
+    """regions 字段开头的方括号标签原文（没有就空）。"""
+    m = re.match(r"^\s*\[([^\]]{1,24})\]", str(value or ""))
+    return m.group(1) if m else ""
+
+
+def region_code_of(deal: dict) -> str:
+    """一条 deal 的地区代码：按中文 regions 的方括号算，中英两端一致。"""
+    return region_code(region_bracket(deal.get("regions", "")))
+
+
+def region_value_html(code: str, note: str) -> str:
+    """「适用地区」格：代码作主值，方括号后的说明挪到下方灰色小字。"""
+    out = f'<span class="rg-code">{e(code)}</span>' if code else ""
+    if note:
+        out += f'<span class="rg-note">{e(note)}</span>'
+    return out
 
 
 def is_high_cap(deal: dict) -> bool:
@@ -1990,7 +2072,7 @@ def card(deal: dict, en: dict, today) -> str:
     rtag, title_text = title_parts(
         (en.get("title") or deal.get("title", "")) if CUR_LANG == "en" else deal.get("title", "")
     )
-    title_html = f'<span class="rtag">{e(rtag)}</span>' if rtag else ""
+    title_html = f'<span class="rtag">{e(region_code(rtag))}</span>' if rtag else ""
     title_html += e(title_text)
 
     hl_zh = e(deal.get("highlight", ""))
@@ -2088,7 +2170,7 @@ def card(deal: dict, en: dict, today) -> str:
         <div class="cf-body" hidden>{bi(e(deal['content']), e(en.get('content') or deal['content']))}</div>
       </div>
       <div class="field wide how-field"><dt>{ui("dp_how")}</dt><dd>{how_html}</dd></div>
-      <div class="field wide"><dt>{ui("f_regions")}</dt><dd>{bi(e(deal['regions']), e(en.get('regions') or deal['regions']))}</dd></div>
+      <div class="field wide"><dt>{ui("f_regions")}</dt><dd class="rg-dd">{region_value_html(region_code_of(deal), region_text_en if CUR_LANG == "en" else region_text_zh)}</dd></div>
       <div class="field"><dt>{ui("f_period")}</dt><dd>{period}</dd></div>
       <div class="field"><dt>{ui("f_link")}</dt>
         <dd>{url_dd}</dd></div>
@@ -2138,8 +2220,8 @@ def jump_card(deal: dict, en: dict, today, rank: int | None = None) -> str:
         rank_html = f'<span class="{rank_cls}"><i>#</i>{rank}</span>'
     # 截止提示放前面：窄条里被截断时先舍地区，不舍截止
     sd_zh, sd_en = short_deadline(deal, today)
-    meta_zh = sd_zh + (f" · {rtag_zh}" if rtag_zh else "")
-    meta_en = sd_en + (f" · {rtag_en}" if rtag_en else "")
+    meta_zh = sd_zh + (f" · {region_code(rtag_zh)}" if rtag_zh else "")
+    meta_en = sd_en + (f" · {region_code(rtag_zh or rtag_en)}" if (rtag_zh or rtag_en) else "")
     value_cls = "value gold" if value_num_live(deal) >= 100 else "value"
     v_zh, v_en = value_pair(deal, en)
     tag_zh, tag_en = CAT_TAG.get(deal.get("category") or "", ("", ""))
@@ -2400,6 +2482,30 @@ def dp_deadline(deal: dict, today) -> str:
     return ui("dp_deadline_only", d=day)
 
 
+def dp_days_html(deal: dict, today) -> str:
+    """详情页会标正下方的剩余天数：「9天 / 9d」「今天 / Today」「明天 / Tomorrow」。
+
+    ≤30 天用 hot 强调色，其余灰色；无截止 / 长期有效 / 已结束不显示（2026-12-05 Jun）。
+    """
+    if deal.get("status") == "expired":
+        return ""
+    end = parse_date(deal.get("end", ""))
+    if not end:
+        return ""
+    left = (end - today).days
+    if left < 0:
+        return ""
+    if left == 0:
+        txt = bi("今天", "Today")
+    elif left == 1:
+        txt = bi("明天", "Tomorrow")
+    else:
+        txt = bi(f"{left}天", f"{left}d")
+    cls = "dp-days hot" if left <= 30 else "dp-days"
+    tip = bi(f"剩余{left}天", f"{left} days left")
+    return f'<span class="{cls}" title="{e(tip)}">{e(txt)}</span>'
+
+
 def dp_period(deal: dict) -> str:
     """开始 → 截止：与展开卡同一套三列对称块。"""
     return period_block(deal)
@@ -2417,7 +2523,11 @@ def dp_when(deal: dict, today) -> str:
     if not start and not end:
         return f'<b class="dp-dl">{hg}{e(ui("ongoing"))}</b>'
     if not start:
-        return f'<b class="dp-dl">{hg}{e(dp_deadline(deal, today))}</b>'
+        # 剩余天数已挪到页顶会标下（dp_days_html），这里不再写「X截止 · 剩N天」；
+        # 只有截止日时用起止块展示日期，已结束仍写「已于X结束」（2026-12-05 Jun）。
+        if end < today:
+            return f'<b class="dp-dl">{hg}{e(dp_deadline(deal, today))}</b>'
+        return f'<b>{dp_period(deal)}</b>'
     if not end:
         zh, en = short_date(deal["start"]), short_date_en(start)
         if start.year != today.year:
@@ -2425,17 +2535,9 @@ def dp_when(deal: dict, today) -> str:
         d = en if CUR_LANG == "en" else zh
         return f'<b class="dp-dl">{hg}{e(ui("dp_from", d=d))} · {e(ui("ongoing"))}</b>'
     # 起止块里已经写了截止日，下面一行只留剩余天数，不再重复「12月14日 截止」（2026-12-05 用户）。
+    # 剩余天数挪到页顶会标下（2026-12-05 Jun），这里只保留「已结束」。
     left = (end - today).days
-    if left < 0:
-        sub = bi(*U["ended_word"])
-    elif left == 0:
-        sub = ui("ends_today")
-    elif left == 1:
-        sub = ui("ends_tomorrow")
-    elif left <= 60:
-        sub = bi(f"剩{left}天", f"{left} days left")
-    else:
-        sub = ""
+    sub = bi(*U["ended_word"]) if left < 0 else ""
     sub_html = f'<em class="dp-dl-sub">{e(sub)}</em>' if sub else ""
     return f'<b>{dp_period(deal)}</b>{sub_html}'
 
@@ -2602,7 +2704,7 @@ def render_deal_page(deal: dict, en: dict, lang: str, today, en_map: dict, relat
         # 详情页的「实际价值」跟卡片用同一套收窄，符号两侧的松散空格一致
         f'<li><span>{ui("dp_facts_value")}</span><b class="dp-val">{e(_tight_value(value_now, CUR_LANG))}</b></li>',
         f'<li><span>{ui("dp_facts_period")}</span>{dp_when(deal, today)}</li>',
-        f'<li><span>{ui("f_regions")}</span><b>{e(regions)}</b></li>',
+        f'<li class="dp-rg"><span>{ui("f_regions")}</span><b>{region_value_html(region_code_of(deal), strip_region_bracket(regions))}</b></li>',
         f'<li><span>{ui("dp_facts_cost")}</span><b><span class="dtag {cost_cls}">{e(cost_label)}</span></b></li>',
     ]
     minor: list[tuple[str, str]] = []
@@ -2778,7 +2880,7 @@ def render_deal_page(deal: dict, en: dict, lang: str, today, en_map: dict, relat
             f"</section>"
         )
 
-    title_tag = f'<span class="rtag">{e(rtag)}</span>' if rtag else ""
+    title_tag = f'<span class="rtag">{e(region_code(rtag))}</span>' if rtag else ""
 
     return f"""<!DOCTYPE html>
 <html lang="{'en' if is_en else 'zh-CN'}" data-lang="{'en' if is_en else 'zh'}" data-today="{today.isoformat()}" data-consent-required="{CONSENT_REQUIRED}">
@@ -2863,7 +2965,7 @@ def render_deal_page(deal: dict, en: dict, lang: str, today, en_map: dict, relat
 
     <article class="dp-card" data-key="{e(deal_id)}" data-cat="{e(cat)}">
       <div class="dp-head">
-        {fav_html(deal, 44, en)}
+        <div class="dp-ico-col">{fav_html(deal, 44, en)}{dp_days_html(deal, today)}</div>
         <div class="dp-hgroup">
           <h1 class="dp-title">{title_tag} {e(title_text)}</h1>
           <div class="dp-badges">
@@ -3845,7 +3947,7 @@ def cat_row(deal: dict, en: dict, lang: str, today, ended_label: bool = False) -
     is_en = lang == "en"
     raw = (en.get("title") or deal.get("title", "")) if is_en else deal.get("title", "")
     rtag, title = title_parts(raw)
-    tag = f'<i>{e(rtag)}</i>' if rtag else ""
+    tag = f'<i>{e(region_code(rtag))}</i>' if rtag else ""
     value_now = value_pair(deal, en)[1 if is_en else 0]
     cost = deal.get("cost", "")
     cost_cls = COST_CLASS.get(cost, "cost-invite")
@@ -3853,6 +3955,8 @@ def cat_row(deal: dict, en: dict, lang: str, today, ended_label: bool = False) -
     highlight = (en.get("highlight") or deal.get("highlight") or "") if is_en else (deal.get("highlight") or "")
     regions = (en.get("regions") or deal.get("regions", "")) if is_en else deal.get("regions", "")
     regions = strip_region_bracket(regions)
+    rcode = region_code_of(deal)
+    rcode_html = f'<b class="cr-code">{e(rcode)}</b>' if rcode else ""
     dl = short_deadline(deal, today)[1 if is_en else 0]
     end = parse_date(deal.get("end", ""))
     if ended_label and end:
@@ -3863,10 +3967,10 @@ def cat_row(deal: dict, en: dict, lang: str, today, ended_label: bool = False) -
     cn_html = cn_badge(deal, is_en, sep=False)
     if cn_html:
         # 地区文字可省略号截断，「· 大陆可用」固定不缩，永远看得见
-        region_line = (f'<span class="cat-region has-cn"><span class="cr-t">{e(regions)}</span>'
+        region_line = (f'<span class="cat-region has-cn">{rcode_html}<span class="cr-t">{e(regions)}</span>'
                        f'{cn_html}</span>')
     else:
-        region_line = f'<span class="cat-region">{e(regions)}</span>'
+        region_line = f'<span class="cat-region">{rcode_html}{e(regions)}</span>'
     return (
         f'<li><a class="cat-card" href="/{e(deal_path(deal["id"], lang))}">'
         f'<span class="cat-crow"><span class="ico-col cat-ico-col">{fav_html(deal, 26, en)}</span><span class="cat-cmain">'

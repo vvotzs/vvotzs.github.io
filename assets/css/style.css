@@ -1109,6 +1109,10 @@ html:not(.js) .module:not(.hot-strip) .pager-bar{
 }
 .row3 .sep{ opacity: .5; }
 .deadline{ white-space: nowrap; }
+/* 2026-12-05 Jun：收起态卡片不显示剩余天数 / 截止日（只有已结束的「X结束」保留）；
+   展开后照旧出现在第 3 行。.dl-live 后面紧跟的「·」分隔符一起藏，地区说明顶到行首。 */
+.card:not(.open) .row3 .dl-live,
+.card:not(.open) .row3 .dl-live + .sep{ display: none; }
 .deadline.hot{ color: var(--warn-text); font-weight: 600; }
 .row3 .grow{ flex: 1 1 auto; min-width: 6px; }
 
@@ -1266,6 +1270,7 @@ html:not(.js) .module:not(.hot-strip) .pager-bar{
   overflow-wrap: anywhere;
 }
 .field dd strong{ color: var(--ink); font-weight: 650; }
+.field .rg-code{ display: block; color: var(--ink); font-weight: 650; letter-spacing: .02em; }
 
 /* 「开始及截止时间」三列对称块（展开卡 + 详情页共用）：左「开始」| 中「至」| 右「截止」。
    三行分别是年份（小号浅灰）/ MM-DD（主字号）/ 时间（该侧有时分才显示）。 */
@@ -3472,6 +3477,20 @@ display:block 会盖掉 hidden 属性，所以下面这条 [hidden] 必须留着
   width: 40px; height: 40px; margin-top: 0; padding: 3px;
   border-radius: 12px; font-size: 16px;
 }
+/* 详情页会标列：会标 + 正下方剩余天数（2026-12-05 Jun）。宽度跟会标走，不撑高标题区 */
+.dp-ico-col{ flex: none; display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.dp-days{
+  display: block; max-width: 56px; text-align: center; white-space: nowrap;
+  font-size: 10.5px; line-height: 1.2; font-weight: 600; color: var(--ink-4);
+  font-feature-settings: "tnum";
+}
+.dp-days.hot{ color: var(--warn-text); }
+/* 「适用地区」：大写地区代码作主值，方括号后的说明在下方灰色小字 */
+.dp-facts .rg-code{ display: block; letter-spacing: .02em; }
+.rg-note{
+  display: block; margin-top: 2px; color: var(--ink-4);
+  font-size: 11px; line-height: 1.45; font-weight: 400;
+}
 .dp-hgroup{ flex: 1 1 auto; min-width: 0; }
 .dp-title{
   margin: 0; color: var(--ink);
@@ -3789,6 +3808,7 @@ display:block 会盖掉 hidden 属性，所以下面这条 [hidden] 必须留着
   color: var(--ink-4); font-size: 10.8px; line-height: 1.5;
   overflow: hidden; white-space: nowrap; text-overflow: ellipsis;
 }
+.cat-region .cr-code{ flex: none; margin-right: 5px; color: var(--ink-3); font-weight: 650; letter-spacing: .02em; }
 .cat-empty{ padding: 18px 4px; color: var(--ink-3); font-size: 12.5px; }
 /* ------- 分类页 H2 子主题 / 底部 FAQ / 最近收录（2026-12-01 增量 SEO）
    列表不再是一大块，按子主题拆成若干小节；卡片（.cat-card）本身一个像素都没改，
