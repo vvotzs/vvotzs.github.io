@@ -64,6 +64,7 @@ content:
         options:
           placeholder: 搜索或选择条目
           values:
+            - { value: "ashampoo-backup-pro-26-free", label: "[全球]Ashampoo Backup Pro 26：官方限免完整版（Win10/11 64位… · ashampoo-backup-pro-26-free" }
             - { value: "cloudflare-workers-ai-free-10k-neurons", label: "[全球]Cloudflare Workers AI免费层：每天10,000 Neurons，跑… · cloudflare-workers-ai-free-10k-neurons" }
             - { value: "flyio-free-plan", label: "[全球]Fly.io免费计划：最多3台Machine，绑卡后每月$5用量 · flyio-free-plan" }
             - { value: "railway-free-plan", label: "[全球]Railway免费计划：每月$5用量，免绑卡、不过期（1核/0.5GB） · railway-free-plan" }

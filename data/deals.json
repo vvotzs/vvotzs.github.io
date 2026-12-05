@@ -1,49 +1,5 @@
 [
  {
-  "id": "ashampoo-backup-pro-26-free",
-  "dedup_key": "ashampoo|software|global|backup-pro-26-free",
-  "title": "[全球]Ashampoo Backup Pro 26：官方限免完整版（Win10/11 64位，约1/14截止）",
-  "brand": "Ashampoo",
-  "domain": "ashampoo.com",
-  "category": "software",
-  "value": "完整版授权",
-  "value_num": 0,
-  "cost": "真正免费",
-  "highlight": "Ashampoo 官方注册页限时 100% 免费送 Backup Pro 26 完整版，填邮箱并登录免费 myAshampoo 账号就能拿授权，不绑卡",
-  "regions": "[全球] 线上领取，需邮箱与 myAshampoo 账号；仅 Windows 11/10 64 位，不支持 ARM",
-  "start": "2026-12-06",
-  "end": "2027-01-14",
-  "content": "Ashampoo 官方注册页把 Backup Pro 26 标为「100% FREE · Limited offer」，2026-12-06 页面倒计时还剩 39 天（约到 2027-01-14，以页面倒计时为准）。Backup Pro 26 可做整机、分区和文件的定时备份与还原，支持外接硬盘、网盘等目标，并能做救援盘。版本为 26.03，官方只送 26 版，当前在售新版不在本次赠送内。官方页没有写原价。",
-  "conditions": "需有效邮箱并注册或登录免费 myAshampoo 账号；仅 Windows 11/10 64 位，不支持 ARM；不支持 8 TB 以上的磁盘；截止以官方页倒计时为准（2026-12-06 显示约 39 天）；官方未写授权期限。",
-  "steps": [
-   "打开 Ashampoo 官方 Backup Pro 26 免费注册页",
-   "填邮箱，登录或注册免费 myAshampoo 账号",
-   "在账号里确认拿到 Backup Pro 26 授权",
-   "从 Ashampoo 官网下载 26 版安装包，安装后用同一账号激活"
-  ],
-  "url": "https://www.ashampoo.com/frontend/registration/php/trial_step1.php?edition_id=03xSUuaiEcvhUAJFMU1JWP30E3GCWKLo",
-  "source_url": "https://www.techno360.in/",
-  "source": "Ashampoo 官方注册页 2026-12-06 实读（100% FREE、Limited offer、剩 39 天）｜线索：Techno360（版本 26.03、Win11/10 64 位、不支持 ARM 与 8 TB 以上磁盘）；COMPUTER BILD 2026-12-05 同步提供免费完整版下载",
-  "risk": "需要登录 myAshampoo 账号，可能收到营销邮件；只送 26 版，不含后续大版本升级；仅 Windows 64 位；倒计时可能提前结束；只从官网下载，别用第三方修改版；备份软件请先小范围测试还原再依赖。",
-  "added_at": "Sun 2026-12-06 1:10 AM (UTC+08:00)",
-  "verified": true,
-  "last_verified": "2026-12-06",
-  "added": "2026-12-06",
-  "status": "active",
-  "kyc_level": "none",
-  "utility": 1,
-  "identity_requirement": "email",
-  "residency_requirement": "none",
-  "platform_requirement": [
-   "windows"
-  ],
-  "phone_requirement": "none",
-  "funding_requirement": "none",
-  "geo_restriction": [
-   "GLOBAL"
-  ]
- },
- {
   "id": "gnoland-gnome-tavern-hackathon",
   "dedup_key": "gno-land|crypto|global|gnome-tavern-hackathon",
   "title": "[全球]Gno.land「Gnome Tavern」黑客松：$20,000奖池（GNOT发放）",
@@ -21375,6 +21331,50 @@
   "last_verified": "2026-12-02",
   "added": "2026-12-02",
   "added_at": "2026-12-02T13:33:08+08:00"
+ },
+ {
+  "id": "ashampoo-backup-pro-26-free",
+  "dedup_key": "ashampoo|software|global|backup-pro-26-free",
+  "title": "[全球]Ashampoo Backup Pro 26：官方限免完整版（Win10/11 64位，约1/14截止）",
+  "brand": "Ashampoo",
+  "domain": "ashampoo.com",
+  "category": "software",
+  "value": "完整版授权",
+  "value_num": 0,
+  "cost": "真正免费",
+  "highlight": "Ashampoo 官方注册页限时 100% 免费送 Backup Pro 26 完整版，填邮箱并登录免费 myAshampoo 账号就能拿授权，不绑卡",
+  "regions": "[全球] 线上领取，需邮箱与 myAshampoo 账号；仅 Windows 11/10 64 位，不支持 ARM",
+  "start": "2026-12-06",
+  "end": "2027-01-14",
+  "content": "Ashampoo 官方注册页把 Backup Pro 26 标为「100% FREE · Limited offer」，2026-12-06 页面倒计时还剩 39 天（约到 2027-01-14，以页面倒计时为准）。Backup Pro 26 可做整机、分区和文件的定时备份与还原，支持外接硬盘、网盘等目标，并能做救援盘。版本为 26.03，官方只送 26 版，当前在售新版不在本次赠送内。官方页没有写原价。",
+  "conditions": "需有效邮箱并注册或登录免费 myAshampoo 账号；仅 Windows 11/10 64 位，不支持 ARM；不支持 8 TB 以上的磁盘；截止以官方页倒计时为准（2026-12-06 显示约 39 天）；官方未写授权期限。",
+  "steps": [
+   "打开 Ashampoo 官方 Backup Pro 26 免费注册页",
+   "填邮箱，登录或注册免费 myAshampoo 账号",
+   "在账号里确认拿到 Backup Pro 26 授权",
+   "从 Ashampoo 官网下载 26 版安装包，安装后用同一账号激活"
+  ],
+  "url": "https://www.ashampoo.com/frontend/registration/php/trial_step1.php?edition_id=03xSUuaiEcvhUAJFMU1JWP30E3GCWKLo",
+  "source_url": "https://www.techno360.in/",
+  "source": "Ashampoo 官方注册页 2026-12-06 实读（100% FREE、Limited offer、剩 39 天）｜线索：Techno360（版本 26.03、Win11/10 64 位、不支持 ARM 与 8 TB 以上磁盘）；COMPUTER BILD 2026-12-05 同步提供免费完整版下载",
+  "risk": "需要登录 myAshampoo 账号，可能收到营销邮件；只送 26 版，不含后续大版本升级；仅 Windows 64 位；倒计时可能提前结束；只从官网下载，别用第三方修改版；备份软件请先小范围测试还原再依赖。",
+  "added_at": "2026-12-06T00:00:00+08:00",
+  "verified": true,
+  "last_verified": "2026-12-06",
+  "added": "2026-12-06",
+  "status": "active",
+  "kyc_level": "none",
+  "utility": 1,
+  "identity_requirement": "email",
+  "residency_requirement": "none",
+  "platform_requirement": [
+   "windows"
+  ],
+  "phone_requirement": "none",
+  "funding_requirement": "none",
+  "geo_restriction": [
+   "GLOBAL"
+  ]
  },
  {
   "id": "xserver-vpscloud-3m-extend",
