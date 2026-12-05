@@ -4711,7 +4711,7 @@ html[lang="en"] .gd-tip b::after{ content: ": "; }
 /* 长页回到顶部（指南页 / 分类页）：样式照搬右下角语言圆钮，火箭图标同首页滑轨「顶部」；
    滚过一屏才淡入（.is-on），平时不占视线。
    位置：叠在右下角 EN 语言圆钮正上方、同一竖列（2026-12-04 EN 从顶栏挪到底部后改）。 */
-.dp-totop{
+.to-top{
   position: fixed;
   /* 2026-12-04：EN 圆钮从顶栏挪到右下角（与首页 .lang-switch 同一位置）后，
      火箭改为叠在 EN 正上方、同一竖列：EN 底 26 + 高 36 + 间距 10 = 72（手机见下方断点） */
@@ -4734,14 +4734,14 @@ html[lang="en"] .gd-tip b::after{ content: ": "; }
   transform: translateY(6px);
   transition: opacity .2s ease, transform .2s ease, visibility .2s, background .16s ease;
 }
-.dp-totop.is-on{ opacity: 1; visibility: visible; transform: none; }
-.dp-totop svg{ width: 18px; height: 18px; display: block; }
-.dp-totop:hover{ background: #FFFFFF; }
-.dp-totop:focus-visible{ outline: 2px solid rgba(243,128,32,.55); outline-offset: 2px; }
+.to-top.is-on{ opacity: 1; visibility: visible; transform: none; }
+.to-top svg{ width: 18px; height: 18px; display: block; }
+.to-top:hover{ background: #FFFFFF; }
+.to-top:focus-visible{ outline: 2px solid rgba(243,128,32,.55); outline-offset: 2px; }
 @media (max-width: 768px){
   /* 手机：EN 圆钮 right 7 / bottom 30 / 32 高，火箭叠在它正上方（30 + 32 + 8 = 70） */
-  .dp-totop{ right: 7px; bottom: calc(30px + env(safe-area-inset-bottom, 0px)); width: 32px; height: 32px; }
-  .dp-totop svg{ width: 16px; height: 16px; }
+  .to-top{ right: 7px; bottom: calc(30px + env(safe-area-inset-bottom, 0px)); width: 32px; height: 32px; }
+  .to-top svg{ width: 16px; height: 16px; }
 }
 
 /* 2026-12-04 Jun 首页体检「标题几乎全被截断」「每卡太吵、价签卖货感」：
@@ -5279,11 +5279,11 @@ body.gd-ix .dp-wrap > .gd-cta{ margin-top: auto; padding-top: 28px; padding-bott
 
 /* 内页右下角浮钮：EN 圆钮沿用首页 .lang-switch；回到顶部叠在它正上方同一竖列
    （桌面 26 + 36 + 10 = 72，手机 30 + 32 + 8 = 70）。手机上向下读时两颗都收起，往回滑或到页尾再出现（L2）。 */
-.dp-totop{ bottom: calc(72px + env(safe-area-inset-bottom, 0px)); }
+.to-top{ bottom: calc(72px + env(safe-area-inset-bottom, 0px)); }
 .lang-switch.dp-lang{ transition: opacity .2s ease, transform .2s ease, visibility .2s, background .16s ease; }
 .lang-switch.dp-lang.is-hide{ opacity: 0; visibility: hidden; transform: translateY(6px); }
 @media (max-width: 768px){
-  .dp-totop{ bottom: calc(70px + env(safe-area-inset-bottom, 0px)); }
+  .to-top{ bottom: calc(70px + env(safe-area-inset-bottom, 0px)); }
 }
 /* 内页正文到页脚：手机端按正常节奏留 ~24–32px（2026-12-05 站长：原 56px 浮钮预留让指南合集、
    分类页、详情页页尾多出一大段空白；浮钮到页尾会重新出现，落在页脚右侧留白里，不挡正文） */
@@ -5356,3 +5356,127 @@ html[lang="en"] .gd .gd-steps{ max-width: 68ch; }
 
 /* 2026-12-05 批次 5：过长英文段落按句拆开后，行内容器（列表项 / 答案行 / 步骤 / 提示框）里的第二段起另起一块 */
 .gd-para{ display: block; margin-top: .55em; }
+
+/* ---------------------------------------------------------------- 顶栏右组（2026-12-05 站长）
+   首页、6 个分类页、指南合集、指南文章页统一成 [Telegram 圆钮] [搜索圆钮] [指南胶囊]（合集页最后一枚是回首页圆钮）。
+   绝对定位在顶栏（sticky 的 .topbar 就是定位容器）右侧、垂直居中：右缘与详情页 .dp-top 的胶囊同一根竖线
+   （手机 14px；桌面 = 1120 内容区右内距 20px），各页位置、尺寸、垂直中线完全一致。
+   选择器都带 header，压过 detail.min.css 里 .dp-top .top-guides 的同权重规则。 */
+.top-right{
+  position: absolute;
+  top: 50%;
+  right: max(20px, calc((100% - 1120px) / 2 + 20px));
+  transform: translateY(-50%);
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+header .top-right .top-guides{
+  position: relative; top: auto; right: auto; transform: none; z-index: auto; flex: none;
+  height: 34px; padding: 0 12px 0 9px; font-size: 11.5px;
+}
+header .top-right .search-btn{
+  width: 34px; height: 34px; padding: 0; flex: 0 0 34px;
+  justify-content: center; border-radius: 999px; margin: 0;
+}
+header .top-right .search-btn .sb-text, header .top-right .search-btn kbd{ display: none; }
+header .top-right .search-btn .sb-q{ gap: 0; }
+.top-tg, .top-home{
+  flex: 0 0 34px; width: 34px; height: 34px;
+  display: inline-grid; place-items: center;
+  border-radius: 999px; text-decoration: none;
+  box-shadow: var(--shadow-1);
+  transition: box-shadow .18s ease, transform .18s ease;
+}
+.top-tg:hover, .top-home:hover{ box-shadow: var(--shadow-2); }
+.top-tg:focus-visible, .top-home:focus-visible{ outline: 2px solid rgba(243,128,32,.6); outline-offset: 2px; }
+.top-tg .top-tg-i{ width: 100%; height: 100%; display: block; }
+.top-home{
+  border: 1px solid #FDE4D0;
+  background: rgba(255,253,251,.86);
+  color: #9A4A10;
+}
+.top-home svg{ width: 16px; height: 16px; display: block; }
+@media (max-width: 768px){
+  .top-right{ right: 14px; gap: 6px; }
+  header .top-right .top-guides{ height: 28px; padding: 0 9px; font-size: 11px; }
+  header .top-right .search-btn{ width: 30px; height: 30px; flex-basis: 30px; }
+  .top-tg, .top-home{ flex-basis: 30px; width: 30px; height: 30px; }
+  .top-home svg{ width: 15px; height: 15px; }
+  /* 站名在窄屏只缩不折行：右组占位后剩余宽度不够时省略号收尾 */
+  .topbar-in .brand{ flex: 0 1 auto; max-width: calc(100% - 130px); }
+  html[lang="en"] .topbar-in .brand{ max-width: calc(100% - 146px); }
+}
+
+/* 首页：「进行中 / 即将截止 / 已归档」统计胶囊从顶栏挪到首屏导语那一格（原 .hero-tag 的位置），样式不变；
+   顶栏时代给「指南」胶囊让位的 margin-right 在这里清零 */
+.hero .topbar-stats{ flex: 1 1 auto; min-width: 0; margin-right: 0; }
+html[lang="en"] .hero .topbar-stats{ margin-right: 0; }
+@media (max-width: 768px){
+  /* 手机：AI 打分小字仍挂在胶囊正下方，改为随文档流（不再绝对定位压到下方标签栏） */
+  .hero .topbar-stats{ flex-direction: column; align-items: flex-start; padding-top: 6px; }
+  .hero .topbar-stats .topbar-rank-note{ position: static; margin-top: 3px; }
+}
+
+/* 分类页搜索弹窗：外观沿用首页 .modal / .sheet / .input-wrap，结果是本页卡片的克隆 */
+.cs-modal .cs-sheet{ display: flex; flex-direction: column; height: min(520px, calc(100dvh - 24px)); }
+.cs-modal .cs-res{ flex: 1 1 auto; min-height: 0; overflow-y: auto; margin: 10px 0 0; padding: 2px 2px 14px; list-style: none; }
+.cs-modal .cs-empty{ margin: 18px 16px; color: var(--ink-3); font-size: 13px; }
+/* 指南合集搜索弹窗（只搜指南） */
+.gi-modal .sheet{ display: flex; flex-direction: column; height: min(460px, calc(100dvh - 24px)); }
+.gi-modal .gi-res{ flex: 1 1 auto; min-height: 0; overflow-y: auto; margin: 10px 0 0; padding: 2px 2px 14px; grid-template-columns: 1fr; align-content: start; gap: 8px; }
+.gi-modal .gi-empty{ margin: 18px 16px; color: var(--ink-3); font-size: 13px; }
+
+/* 指南文章页「页内查找」：吸在顶栏正下方（手机键盘在下方弹出，不会挡住输入框） */
+.gf-bar{
+  position: fixed; left: 0; right: 0; top: var(--topbar); z-index: 59;
+  background: rgba(255,253,251,.96);
+  -webkit-backdrop-filter: blur(12px) saturate(125%); backdrop-filter: blur(12px) saturate(125%);
+  border-bottom: 1px solid rgba(239,228,216,.9);
+  box-shadow: 0 6px 16px -12px rgba(60,40,20,.35);
+}
+.gf-bar[hidden]{ display: none; }
+.gf-in{ display: flex; align-items: center; gap: 6px; padding-top: 8px; padding-bottom: 8px; max-width: 720px; margin: 0 auto; }
+.gf-bar .input-wrap{ flex: 1 1 auto; min-width: 0; margin: 0; }
+.gf-n{ flex: none; min-width: 40px; text-align: center; font-family: var(--mono); font-size: 12px; color: var(--ink-2); }
+.gf-b{
+  flex: none; width: 32px; height: 32px; display: inline-grid; place-items: center;
+  border-radius: 999px; border: 1px solid var(--line); background: #FFFFFF; color: #9A4A10;
+  cursor: pointer; font-size: 13px; padding: 0;
+}
+.gf-b svg{ width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+mark.gf-hit{ background: #FDE4D0; color: inherit; border-radius: 2px; padding: 0 1px; box-shadow: 0 0 0 1px #F5C79E; }
+mark.gf-hit.is-cur{ background: #F9B97F; box-shadow: 0 0 0 2px #E06D0E; }
+body.gf-on{ scroll-padding-top: calc(var(--topbar) + 60px); }
+
+/* 指南合集分类筛选：桌面一行放下全部分类、不换行；手机固定两行（前 4 后 3，.gi-f-br 是换行点），不留孤行 */
+.gd-ix .gi-f-br{ display: none; }
+@media (min-width: 769px){
+  .gd-ix .gi-filter{ flex-wrap: nowrap; }
+}
+@media (max-width: 768px){
+  .gd-ix .gi-f-br{ display: block; flex: 0 0 100%; height: 0; }
+}
+
+/* 「指南 / Guides」胶囊双端一致（2026-12-05 站长）：桌面也只显示短词「指南」，手机也带折页图标；
+   aria-label / title 仍是完整说法「实操指南」。高度随断点（桌面 34 / 手机 28）与同排圆钮一致。 */
+.top-guides .top-guides-t{ display: none; }
+.top-guides .top-guides-s{ display: block; }
+@media (max-width: 768px){
+  .top-guides{ gap: 5px; }
+  .top-guides .top-guides-i{ display: block; width: 14px; height: 14px; }
+}
+/* 首屏统计胶囊只作数字展示（span，不是链接）：默认光标、无悬停位移 */
+.hero .stats-pill{ cursor: default; }
+/* 页内查找输入框：外观同首页搜索框 #q；手机 16px 字号，iOS 聚焦时不自动放大页面 */
+#gf-q{
+  width: 100%; height: 36px; border-radius: 10px;
+  border: 1px solid rgba(28,25,23,.12); background: #FFFFFF; color: var(--ink);
+  font-family: inherit; font-size: 14px; padding: 0 10px 0 32px; outline: none;
+  box-shadow: inset 0 1px 2px rgba(28,25,23,.03);
+  transition: border-color .18s ease, box-shadow .18s ease; caret-color: #F38020;
+}
+#gf-q:focus{ border-color: #F38020; box-shadow: 0 0 0 3px rgba(243,128,32,.16); }
+#gf-q::placeholder{ color: var(--ink-4); }
+@media (max-width: 768px){ #gf-q{ font-size: 16px; } }

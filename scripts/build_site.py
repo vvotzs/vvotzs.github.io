@@ -551,41 +551,27 @@ def telegram_svg(cls: str = "") -> str:
     )
 
 
-# 首屏行内的「Telegram 交流群」群聊徽标（Jun 发来的原始 SVG，viewBox 0 0 12 12）：
-# 2026-12-01 Jun #28539「按新风格网页元素标准重绘」：原来两枚 #191919 纯黑实心气泡
-# 改成 orange-cloud 焦糖双色——后一枚 #9A4A10（焦糖），前一枚 #F38020（暖橙），
-# 底色透明，靠两档色差读出「两层气泡」；12×12 图形按 1:1 缩到桌面 20px / 手机 18px。
-# 原文件的 <clipPath id="clip0"> 改成页面里唯一的 `hero-tg-clip`：clipPath 的 id 是
-# 全文档作用域，跟别的 SVG（Pickle 精灵、3D 蓝盾等）撞名会让其中一枚被裁没。
-def hero_tg_badge() -> str:
+def tg_logo_svg() -> str:
+    """Telegram 官方标志（蓝色圆底 + 白色纸飞机，形状取自 Telegram 品牌资源 / Simple Icons 同一路径）。
+
+    2026-12-05 站长：首页 TG 入口挪进顶栏、只留图标，与搜索按钮同尺寸的圆钮。
+    渐变 id 在页面里唯一（top-tg-g），首页只出现一次。
+    """
     return (
-        '<svg class="hero-tg-b" viewBox="0 0 12 12" aria-hidden="true" focusable="false">'
-        '<defs><clipPath id="hero-tg-clip"><path d="M-.001 0h12v12h-12z"/></clipPath></defs>'
-        '<g clip-path="url(#hero-tg-clip)">'
-        '<path d="M7.289 1.233C6.169 1.233 5.143 1.578 4.343 2.149C6.746 2.29 8.654 4.072 8.654 6.249'
-        'C8.654 7.42 8.099 8.476 7.214 9.226C7.239 9.226 7.264 9.228 7.289 9.228C7.6 9.228 7.904 9.201'
-        ' 8.198 9.15L9.852 10.213C10 10.298 10.184 10.192 10.184 10.021V8.349C11.241 7.616 11.917 6.492'
-        ' 11.917 5.231C11.917 3.023 9.845 1.233 7.289 1.233Z" fill="#9A4A10"/>'
-        '<path d="M4.035 3.063C3.808 3.063 3.586 3.084 3.37 3.118C1.651 3.389 .347 4.686 .347 6.249'
-        'C.347 7.254 .886 8.15 1.728 8.734V10.066C1.728 10.09 1.733 10.111 1.741 10.13'
-        'C1.743 10.135 1.744 10.139 1.746 10.143C1.756 10.162 1.767 10.179 1.781 10.193L1.783 10.194'
-        'C1.797 10.207 1.814 10.218 1.832 10.226C1.835 10.228 1.84 10.229 1.844 10.231'
-        'C1.863 10.238 1.883 10.243 1.903 10.243C1.91 10.243 1.917 10.241 1.923 10.24'
-        'C1.932 10.239 1.94 10.239 1.948 10.237C1.961 10.234 1.974 10.228 1.987 10.221'
-        'C1.988 10.22 1.99 10.22 1.992 10.219L3.31 9.372C3.544 9.413 3.787 9.434 4.035 9.434'
-        'C4.957 9.434 5.798 9.14 6.444 8.657C6.542 8.584 6.636 8.507 6.724 8.425'
-        'C7.343 7.856 7.724 7.091 7.724 6.249C7.724 4.49 6.072 3.063 4.035 3.063Z" fill="#F38020"/>'
-        '</g></svg>'
+        '<svg class="top-tg-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false">'
+        '<defs><linearGradient id="top-tg-g" x1="12" y1="0" x2="12" y2="24" gradientUnits="userSpaceOnUse">'
+        '<stop offset="0" stop-color="#2AABEE"/><stop offset="1" stop-color="#229ED9"/></linearGradient></defs>'
+        '<circle cx="12" cy="12" r="12" fill="url(#top-tg-g)"/>'
+        '<path fill="#FFFFFF" d="M16.906 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472'
+        '-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653'
+        '-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212'
+        's-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865'
+        '-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332'
+        '-1.386 4.025-1.627 4.476-1.635z"/>'
+        '</svg>'
     )
 
 
-# 右上角的「实操指南」胶囊（2026-12-03 Zov 指令：把原来的 Blogger 徽标整体换成指南汇总页入口）。
-# 只在中英首页（/、/en/）的顶栏右上角挂这一枚 —— 与旧 Blogger 徽标同一个位置、同一个尺寸档，
-# 中英各自跳本语言的汇总页（/guides/ 与 /en/guides/）；其余页面的入口在页脚与子指南面包屑里。
-# 造型沿用 orange-cloud：浅桃磨砂底 + 亮橙描边 + 焦糖棕字，宽度只跟文案走（实测 84px / 手机 58px），
-# 不换行、不撑高顶栏；扫光仍由 CSS 伪元素做（纯 transform，不参与布局）。
-# 图标是自制的折页手册：浅桃 #FDE4D0 页身、亮橙 #F38020 折角与描边、焦糖棕 #9A4A10 书签与条目线，
-# 24×24 viewBox、1.7 描边，缩到 15px 仍然认得出是「一本翻开的指南」。
 def guides_icon() -> str:
     """「实操指南」胶囊左侧的自制小图标：一页折角的手册 + 两条正文线。
 
@@ -609,25 +595,11 @@ def guides_icon() -> str:
     )
 
 
-def guides_badge() -> str:
-    """顶栏右上角的「实操指南 / Guides」胶囊（2026-12-03 替换 Blogger 徽标）。"""
-    label = ui("top_guides")
-    short = ui("top_guides_short")
-    aria_zh, aria_en = U["top_guides_aria"]
-    return (
-        f'<a class="top-guides" href="/{e(guides_index_path(CUR_LANG))}" '
-        f'{al(aria_zh, aria_en)} {tt(aria_zh, aria_en)}>'
-        f'{guides_icon()}'
-        f'<span class="top-guides-t">{e(label)}</span>'
-        # 手机端只显示这两字的短胶囊（桌面隐藏；桌面显示上面的「实操指南」）
-        f'<span class="top-guides-s">{e(short)}</span></a>'
-    )
-
-
 def dp_guides_pill(current: bool = False) -> str:
     """非首页顶栏右组里的「实操指南 / Guides」胶囊（2026-12-04：页脚入口下线后挪到这里）。
 
-    与首页 guides_badge() 同一套标记与样式（折页图标 + 实操指南；手机只留「指南」短胶囊），
+    首页与分类页顶栏右组 .top-right 里也用它（2026-12-05 起两处同一套标记，位置像素级一致）；
+    折页图标 + 实操指南，手机只留「指南」短胶囊，
     放在 .dp-top 里随 flex 排布（样式见 .dp-top .top-guides）；EN 语言圆钮 2026-12-05 审计起与首页同位，在右下角（dp_float_html）。
     汇总页 /guides/ 自身传 current=True：不自链，改成带 aria-current 的静态胶囊。
     """
@@ -3828,7 +3800,7 @@ def write_redirect_stubs(live_ids: set[str], today) -> int:
 # 12 个纯静态目录页（6 大分类 × 中英各一份）：给「AI 工具有哪些免费额度」这类
 # 分类级搜索一个独立落地页，也给详情页面包屑一个比首页锚点更准的去处。
 # 页面结构与详情页同源（同一个 .dp 窄容器、同一套 token），只是把单条内容换成列表。
-CAT_PAGE_ICONS = ("external", "archive", "chevron", "rocket", *CAT_ICON.values())
+CAT_PAGE_ICONS = ("external", "archive", "chevron", "rocket", "search", *CAT_ICON.values())
 
 
 def cn_badge(deal: dict, is_en: bool, sep: bool = True) -> str:
@@ -5128,6 +5100,7 @@ def render_category_page(
     set_lang(lang)
     is_en = lang == "en"
     pick = 1 if is_en else 0
+    cs_btn, cs_modal = cat_search_parts(lang)
     meta = CATEGORY_PAGE[slug]
     h1 = meta["h1"][pick]
     seo_title = list_title(meta["title"][pick], is_en)
@@ -5437,10 +5410,8 @@ def render_category_page(
         <span class="brand-sub">{ui('brand_sub')}</span>
       </span>
     </a>
-    <div class="dp-top">
-      {dp_guides_pill()}
-    </div>
   </div>
+  <div class="top-right">{cs_btn}{dp_guides_pill()}</div>
 </header>
 {dp_float_html(switch_href, switch_lang, switch_aria)}
 
@@ -5484,6 +5455,7 @@ def render_category_page(
 {jump_js}
 {consent_js()}
 <script src="/assets/js/votes.min.js?v={asset_ver('assets/js/votes.min.js')}" defer></script>
+{cs_modal}
 </body>
 </html>
 """
@@ -5523,14 +5495,167 @@ def write_category_pages(deals: list[dict], en_map: dict, today) -> int:
 # 内页右下角浮钮（2026-12-05 审计统一）：EN / 中文 语言圆钮与首页 .lang-switch 同位同形（右下角），
 # 回到顶部火箭叠在它正上方同一竖列；滚过一屏才出现（JS 加 .is-on），无 JS 时不显示。
 # 放在 </header> 之后：顶栏有 backdrop-filter，固定定位的子元素会被它困住。
+# ── 顶栏右组 .top-right（2026-12-05 站长）：首页 [TG][搜索][指南]、指南合集 [TG][搜索][回首页]、
+#    6 个分类页与指南文章页 [搜索][指南]（TG 圆钮只在首页与合集页），绝对定位在顶栏右侧，
+#    各页右缘、尺寸、垂直中线完全一致（样式见 style.css「顶栏右组」）。 ──────────────
+def top_tg_html() -> str:
+    """Telegram 交流群圆钮：官方标志、只留图标，与搜索圆钮同尺寸；链接沿用首页原 TG 徽标的群链接。"""
+    return (
+        f'<a class="top-tg" href="{TG_GROUP_URL}" target="_blank" rel="noopener noreferrer" '
+        f'{al(*U["submit_tg_aria"])} {tt(*U["submit_tg_aria"])}>{tg_logo_svg()}</a>'
+    )
+
+
+def top_home_html(lang: str) -> str:
+    """指南合集页右组最后一枚：回首页圆钮（房子图标），占其它页「指南」胶囊的位置。"""
+    href = "/en/" if lang == "en" else "/"
+    return (
+        f'<a class="top-home" href="{href}" {al("回首页", "Back to home")} {tt("回首页", "Back to home")}>'
+        '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" '
+        'stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'
+        '<path d="M3.5 10.6 12 3.8l8.5 6.8"/><path d="M5.8 9v10.7h12.4V9"/><path d="M10 19.7v-5.4h4v5.4"/></svg></a>'
+    )
+
+
+def top_search_btn(btn_id: str, aria: str, text: str) -> str:
+    """顶栏搜索圆钮：标记与首页 .search-btn 同一套（放大镜 + 文案 + ⌘K），在 .top-right 里只显示放大镜。"""
+    return (
+        f'<button class="search-btn top-search" id="{btn_id}" type="button" aria-haspopup="dialog" '
+        f'aria-label="{e(aria)}"><span class="sb-q">{icon("search")}<span class="sb-text">{e(text)}</span></span>'
+        f'<kbd>⌘K</kbd></button>'
+    )
+
+
+def cat_search_parts(lang: str) -> tuple[str, str]:
+    """分类页搜索：只搜本页条目（2026-12-05 站长）。
+
+    按钮与弹窗沿用首页的 .search-btn / .modal / .sheet / .input-wrap 与同一套文案（搜索优惠 / 占位提示 /
+    该分类暂无符合条件的优惠）；结果直接克隆本页 .cat-list 里的卡片（同一条只出现一次），不另取索引。
+    """
+    btn = top_search_btn("open-search", ui("search_open_aria"), ui("search_open"))
+    title = ui("search_field_aria")
+    modal = f"""<div class="modal cs-modal" id="search-modal" role="dialog" aria-modal="true" aria-hidden="true" aria-label="{e(title)}">
+  <div class="modal-bg" data-close></div>
+  <div class="sheet cs-sheet">
+    <div class="sheet-top"><h2>{e(title)}</h2><button class="sheet-close" type="button" data-close aria-label="{e(ui('close'))}">✕</button></div>
+    <div class="input-wrap">{icon('search')}<input id="q" type="search" placeholder="{e(ui('search_ph'))}" aria-label="{e(title)}" autocomplete="off" spellcheck="false"></div>
+    <ul class="cat-list cs-res" id="cs-res"></ul>
+    <p class="cs-empty" id="cs-empty" hidden>{e(ui('mod_empty'))}</p>
+  </div>
+</div>
+<script>
+(function(){{
+  var m=document.getElementById('search-modal'),q=document.getElementById('q'),res=document.getElementById('cs-res'),
+      emp=document.getElementById('cs-empty'),last=null,seen={{}},items=[];
+  [].forEach.call(document.querySelectorAll('main .cat-list > li'),function(li){{
+    var a=li.querySelector('a'),h=a&&a.getAttribute('href');if(!h||seen[h])return;seen[h]=1;
+    items.push({{li:li,t:li.textContent.toLowerCase()}});
+  }});
+  function draw(){{
+    var ws=q.value.toLowerCase().trim().split(/\\s+/).filter(Boolean),n=0;res.innerHTML='';
+    if(!ws.length){{emp.hidden=true;return;}}
+    items.forEach(function(x){{if(ws.every(function(w){{return x.t.indexOf(w)>=0;}})){{res.appendChild(x.li.cloneNode(true));n++;}}}});
+    emp.hidden=n>0;
+  }}
+  function open(){{last=document.activeElement;m.classList.add('on');m.setAttribute('aria-hidden','false');setTimeout(function(){{q.focus();}},30);}}
+  function close(){{m.classList.remove('on');m.setAttribute('aria-hidden','true');if(last)last.focus();}}
+  document.getElementById('open-search').addEventListener('click',open);
+  m.addEventListener('click',function(ev){{if(ev.target.closest('[data-close]'))close();}});
+  q.addEventListener('input',draw);
+  document.addEventListener('keydown',function(ev){{
+    if((ev.metaKey||ev.ctrlKey)&&ev.key.toLowerCase()==='k'){{ev.preventDefault();m.classList.contains('on')?close():open();}}
+    else if(ev.key==='Escape'&&m.classList.contains('on'))close();
+  }});
+}})();
+</script>"""
+    return btn, modal
+
+
+def guide_find_parts(lang: str) -> tuple[str, str]:
+    """指南文章页的「页内查找」（2026-12-05 站长）：顶栏放大镜打开吸顶查找条，
+    高亮正文全部匹配（<mark class="gf-hit">），显示 n/m，上一个 / 下一个（Enter = 下一个、Shift+Enter = 上一个），
+    当前项滚到屏幕中间；落在收起的 <details>（本文目录等）里就自动展开；Esc / 关闭清掉高亮。"""
+    is_en = lang == "en"
+    ph = "Find in this guide" if is_en else "在本文中查找"
+    prev_l, next_l, close_l = ("Previous", "Next", "Close") if is_en else ("上一个", "下一个", "关闭")
+    btn = top_search_btn("gf-open", ph, ph)
+    bar = f"""<div class="gf-bar" id="gf-bar" role="search" hidden>
+  <div class="shell gf-in">
+    <div class="input-wrap">{icon('search')}<input id="gf-q" type="search" placeholder="{e(ph)}" aria-label="{e(ph)}" autocomplete="off" spellcheck="false" enterkeyhint="next"></div>
+    <span class="gf-n" id="gf-n" aria-live="polite">0/0</span>
+    <button class="gf-b" type="button" id="gf-prev" aria-label="{e(prev_l)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg></button>
+    <button class="gf-b" type="button" id="gf-next" aria-label="{e(next_l)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+    <button class="gf-b gf-x" type="button" id="gf-close" aria-label="{e(close_l)}">✕</button>
+  </div>
+</div>
+<script>
+(function(){{
+  var bar=document.getElementById('gf-bar'),q=document.getElementById('gf-q'),out=document.getElementById('gf-n'),
+      root=document.querySelector('main'),hits=[],cur=-1,tm=null;
+  function clear(){{
+    hits.forEach(function(m){{var p=m.parentNode;if(!p)return;p.replaceChild(document.createTextNode(m.textContent),m);p.normalize();}});
+    hits=[];cur=-1;out.textContent='0/0';
+  }}
+  function run(){{
+    clear();var w=q.value.trim().toLowerCase();if(!w)return;
+    var tw=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{{acceptNode:function(n){{
+      var p=n.parentNode;if(!p||/^(SCRIPT|STYLE|NOSCRIPT|TEXTAREA|INPUT)$/.test(p.nodeName))return 2;
+      return n.nodeValue.toLowerCase().indexOf(w)<0?2:1;}}}}),ns=[],n;
+    while((n=tw.nextNode()))ns.push(n);
+    ns.forEach(function(node){{
+      var t=node.nodeValue,lt=t.toLowerCase(),i=0,j,f=document.createDocumentFragment();
+      while((j=lt.indexOf(w,i))>=0){{
+        if(j>i)f.appendChild(document.createTextNode(t.slice(i,j)));
+        var m=document.createElement('mark');m.className='gf-hit';m.textContent=t.slice(j,j+w.length);f.appendChild(m);hits.push(m);i=j+w.length;
+      }}
+      if(i<t.length)f.appendChild(document.createTextNode(t.slice(i)));
+      node.parentNode.replaceChild(f,node);
+    }});
+    if(hits.length)go(0);else out.textContent='0/0';
+  }}
+  function go(k){{
+    if(!hits.length)return;
+    if(cur>=0&&hits[cur])hits[cur].classList.remove('is-cur');
+    cur=(k+hits.length)%hits.length;var m=hits[cur];m.classList.add('is-cur');
+    for(var d=m.parentNode;d&&d!==root;d=d.parentNode)if(d.nodeName==='DETAILS')d.open=true;
+    out.textContent=(cur+1)+'/'+hits.length;
+    m.scrollIntoView({{block:'center',behavior:'smooth'}});
+  }}
+  function open(){{bar.hidden=false;document.body.classList.add('gf-on');setTimeout(function(){{q.focus();q.select();}},30);}}
+  function close(){{clear();q.value='';bar.hidden=true;document.body.classList.remove('gf-on');}}
+  document.getElementById('gf-open').addEventListener('click',function(){{bar.hidden?open():close();}});
+  document.getElementById('gf-close').addEventListener('click',close);
+  document.getElementById('gf-prev').addEventListener('click',function(){{go(cur-1);}});
+  document.getElementById('gf-next').addEventListener('click',function(){{go(cur+1);}});
+  q.addEventListener('input',function(){{clearTimeout(tm);tm=setTimeout(run,180);}});
+  q.addEventListener('keydown',function(ev){{
+    if(ev.key==='Enter'){{ev.preventDefault();if(cur<0)run();else go(ev.shiftKey?cur-1:cur+1);}}
+    else if(ev.key==='Escape'){{close();}}
+  }});
+  document.addEventListener('keydown',function(ev){{
+    if((ev.metaKey||ev.ctrlKey)&&ev.key.toLowerCase()==='f'&&bar.hidden){{ev.preventDefault();open();}}
+    else if(ev.key==='Escape'&&!bar.hidden)close();
+  }});
+}})();
+</script>"""
+    return btn, bar
+
+
 def dp_float_html(switch_href: str, switch_lang: str, switch_aria: str) -> str:
     return (
         f'<a class="lang-switch dp-lang" id="lang-switch" href="{switch_href}" hreflang="{switch_lang}" '
         f'{al(switch_aria, switch_aria)}><span lang="{switch_lang}">{ui("dp_switch")}</span></a>'
-        f'<a class="dp-totop" href="#top" {al("回到顶部", "Back to top")}>{icon("rocket")}</a>'
+        + totop_html()
+    )
+
+
+def totop_html() -> str:
+    """右下角「回到顶部」火箭（叠在 EN 圆钮正上方）+ 显隐脚本；内页与首页（2026-12-05 起）共用。"""
+    return (
+        f'<a class="to-top" href="#top" {al("回到顶部", "Back to top")}>{icon("rocket")}</a>'
         # 桌面：滚过一屏就显示火箭。手机（≤768）：往下读时火箭与 EN 都收起，往回滑 / 到页尾 / 回到顶部附近再出现，
         # 不在阅读时压住正文右侧（2026-12-05 审计 L2）。
-        "<script>!function(){var t=document.querySelector('.dp-totop'),l=document.querySelector('.dp-lang'),"
+        "<script>!function(){var t=document.querySelector('.to-top'),l=document.querySelector('.dp-lang'),"
         "m=matchMedia('(max-width: 768px)'),y=scrollY,v=!0;"
         "var f=function(){var c=scrollY,d=document.documentElement,end=innerHeight+c>=d.scrollHeight-90;"
         "if(m.matches){if(c>y+4&&!end)v=!1;else if(c<y-4||end)v=!0}else v=!0;"
@@ -5539,7 +5664,8 @@ def dp_float_html(switch_href: str, switch_lang: str, switch_aria: str) -> str:
         "addEventListener('scroll',f,{passive:true});f()}()</script>"
     )
 
-GUIDE_ICONS = ("archive", "chevron", "info", "warn", "esim", "bank", "send", "ai", "rocket", "cloud", "software", "crypto")
+
+GUIDE_ICONS = ("archive", "chevron", "info", "warn", "esim", "bank", "send", "ai", "rocket", "cloud", "software", "crypto", "search")
 
 
 def _gd(pair: tuple[str, str], is_en: bool) -> str:
@@ -5668,16 +5794,63 @@ def gi_data_url(lang: str) -> str:
     return gi_url
 
 
-def gi_loader_js(url: str) -> str:
-    """合集页专题筛选用的数据加载器 window.__giLoad：第一次点专题时才取全部指南的轻量数据。"""
-    return (
-        "<script>\n(function(){var data=null,req=null;\n"
-        "  window.__giLoad=function(){\n"
-        "    if(data)return Promise.resolve(data);\n"
-        f"    if(!req)req=fetch({json.dumps(url)}).then(function(r){{return r.json();}})"
-        ".then(function(j){data=j;return j;}).catch(function(){req=null;return [];});\n"
-        "    return req;\n  };\n})();\n</script>"
+def gi_search_parts(lang: str) -> tuple[str, str]:
+    """指南合集页顶栏「只搜指南」圆钮 + 弹窗 / 脚本（2026-12-05 站长：只留合集页，文章页不放）。
+
+    数据走 gi_data_url() 写出的 /data/guides.<lang>.json；脚本同时定义 window.__giLoad，专题筛选也用它。
+    """
+    is_en = lang == "en"
+    gi_url = gi_data_url(lang)
+    ph = "Search guides, platforms, topics…" if is_en else "搜索指南、平台、主题…"
+    title = "Search guides" if is_en else "搜索指南"
+    empty = "No guide matches. Try another word." if is_en else "没有匹配的指南，换个词试试。"
+    close = "Close" if is_en else "关闭"
+    btn = (
+        f'<button class="search-btn gi-search-btn top-search" id="gi-open" type="button" aria-haspopup="dialog" aria-label="{e(title)}">'
+        f'<span class="sb-q">{icon("search")}<span class="sb-text">{e(ph)}</span></span><kbd>⌘K</kbd></button>'
     )
+    # 内联脚本里的 window.__giLoad：全部指南的轻量数据，第一次点搜索 / 专题筛选时才取（专题筛选脚本也走这里）。
+    # 注释留在 Python 里，不进产物（2026-12-05 审计：英文页内联 JS 不留中文注释）。
+    modal = f"""<div class="modal gi-modal" id="gi-modal" role="dialog" aria-modal="true" aria-hidden="true" aria-label="{e(title)}" data-src="{gi_url}">
+  <div class="modal-bg" data-close></div>
+  <div class="sheet">
+    <div class="sheet-top"><h2>{e(title)}</h2><button class="sheet-close" type="button" data-close aria-label="{e(close)}">✕</button></div>
+    <div class="input-wrap">{icon('search')}<input id="q" type="search" placeholder="{e(ph)}" aria-label="{e(title)}" autocomplete="off" spellcheck="false"></div>
+    <ul class="gd-links gd-cards gi-res" id="gi-res"></ul>
+    <p class="gi-empty" id="gi-empty" hidden>{e(empty)}</p>
+  </div>
+</div>
+<script>
+(function(){{
+  var m=document.getElementById('gi-modal'),q=document.getElementById('q'),res=document.getElementById('gi-res'),
+      emp=document.getElementById('gi-empty'),data=null,req=null,last=null;
+  window.__giLoad=function(){{
+    if(data)return Promise.resolve(data);
+    if(!req)req=fetch(m.getAttribute('data-src')).then(function(r){{return r.json();}}).then(function(j){{data=j;return j;}}).catch(function(){{req=null;return [];}});
+    return req;
+  }};
+  function esc(t){{return t.replace(/[&<>"]/g,function(c){{return {{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}}[c];}});}}
+  function draw(){{
+    if(!data){{window.__giLoad().then(draw);return;}}
+    var ws=q.value.toLowerCase().trim().split(/\\s+/).filter(Boolean),h='',n=0;
+    data.forEach(function(g){{
+      if(ws.every(function(w){{return g.q.indexOf(w)>-1;}})){{n++;
+        h+='<li><a class="gd-link-card is-mini" href="'+esc(g.u)+'"><span class="gd-link-b"><span class="gd-link-k">'+esc(g.k)+'</span><span class="gd-link-t">'+esc(g.t)+'</span></span></a></li>';}}
+    }});
+    res.innerHTML=h;emp.hidden=n>0;
+  }}
+  function open(){{last=document.activeElement;m.classList.add('on');m.setAttribute('aria-hidden','false');draw();setTimeout(function(){{q.focus();}},30);}}
+  function close(){{m.classList.remove('on');m.setAttribute('aria-hidden','true');if(last)last.focus();}}
+  document.getElementById('gi-open').addEventListener('click',open);
+  m.addEventListener('click',function(ev){{if(ev.target.closest('[data-close]'))close();}});
+  q.addEventListener('input',draw);
+  document.addEventListener('keydown',function(ev){{
+    if((ev.metaKey||ev.ctrlKey)&&ev.key.toLowerCase()==='k'){{ev.preventDefault();m.classList.contains('on')?close():open();}}
+    else if(ev.key==='Escape'&&m.classList.contains('on'))close();
+  }});
+}})();
+</script>"""
+    return btn, modal
 
 
 GI_FILTER_CATS = ("ai", "crypto", "bank", "cloud", "esim", "software")
@@ -5705,6 +5878,10 @@ def gi_filter_parts(lang: str) -> tuple[str, str]:
         f'<button type="button" class="gi-f" aria-pressed="false" data-k="{c}">{e(GI_FILTER_LABEL[c][1 if is_en else 0])}</button>'
         for c in cats
     ]
+    # 2026-12-05 站长：手机端固定两行、前多后少（7 个 → 4 + 3），不留孤行；桌面一行（换行点只在 ≤768 生效）
+    if len(btns) > 4:
+        cut = (len(btns) + 1) // 2
+        btns.insert(cut, '<span class="gi-f-br" aria-hidden="true"></span>')
     nav = f'<div class="gi-filter" id="gi-filter" role="group" aria-label="{aria}">{"".join(btns)}</div>'
     js = f"""<script>
 (function(){{
@@ -5818,6 +5995,7 @@ def render_guide_page(guide: dict, deals_by_id: dict, en_map: dict, today, lang:
     """
     set_lang(lang)
     is_en = lang == "en"
+    gf_btn, gf_bar = guide_find_parts(lang)
     slug = str(guide["slug"])
     cat_slug = str(guide.get("cat") or "esim")
     h1 = _gd(guide["h1"], is_en)
@@ -6118,10 +6296,8 @@ def render_guide_page(guide: dict, deals_by_id: dict, en_map: dict, today, lang:
         <span class="brand-sub">{ui('brand_sub')}</span>
       </span>
     </a>
-    <div class="dp-top">
-      {dp_guides_pill()}
-    </div>
   </div>
+  <div class="top-right">{gf_btn}{dp_guides_pill()}</div>
 </header>
 {dp_float_html(switch_href, switch_lang, switch_aria)}
 
@@ -6168,6 +6344,7 @@ def render_guide_page(guide: dict, deals_by_id: dict, en_map: dict, today, lang:
 {DP_FAV_JS}
 {jump_js}
 {consent_js()}
+{gf_bar}
 </body>
 </html>
 """
@@ -6353,6 +6530,7 @@ def render_prose_guide_page(guide: dict, deals_by_id: dict, en_map: dict, today,
     """
     set_lang(lang)
     is_en = lang == "en"
+    gf_btn, gf_bar = guide_find_parts(lang)
     slug = str(guide["slug"])
     cat_slug = str(guide.get("cat") or "bank")
     h1 = _gd(guide["h1"], is_en)
@@ -6626,10 +6804,8 @@ def render_prose_guide_page(guide: dict, deals_by_id: dict, en_map: dict, today,
         <span class="brand-sub">{ui('brand_sub')}</span>
       </span>
     </a>
-    <div class="dp-top">
-      {dp_guides_pill()}
-    </div>
   </div>
+  <div class="top-right">{gf_btn}{dp_guides_pill()}</div>
 </header>
 {dp_float_html(switch_href, switch_lang, switch_aria)}
 
@@ -6674,6 +6850,7 @@ def render_prose_guide_page(guide: dict, deals_by_id: dict, en_map: dict, today,
 {DP_FAV_JS}
 {jump_js}
 {consent_js()}
+{gf_bar}
 </body>
 </html>
 """
@@ -6806,7 +6983,7 @@ def render_guides_index_page(today, lang: str, deals_by_id: dict | None = None, 
         gi_alt_links += f'<link rel="next" href="{SITE_URL + gi_page_path(lang, page + 1)}">\n'
     pager = gi_pager(page, total_pages, lang)
     # 2026-12-05 用户：合集页顶栏加首页同款搜索按钮，但只搜指南（全部页）；标题下纯文字专题筛选读同一份数据
-    gi_loader = gi_loader_js(gi_data_url(lang))
+    gi_btn, gi_modal = gi_search_parts(lang)
     gi_filter, gi_filter_js = gi_filter_parts(lang)
 
     ld = json.dumps(
@@ -6905,9 +7082,8 @@ def render_guides_index_page(today, lang: str, deals_by_id: dict | None = None, 
         <span class="brand-sub">{ui('brand_sub')}</span>
       </span>
     </a>
-    <div class="dp-top">
-    </div>
   </div>
+  <div class="top-right">{top_tg_html()}{gi_btn}{top_home_html(lang)}</div>
 </header>
 {dp_float_html(switch_href, switch_lang, switch_aria)}
 
@@ -6946,7 +7122,7 @@ def render_guides_index_page(today, lang: str, deals_by_id: dict | None = None, 
   </div>
 </footer>
 
-{gi_loader}
+{gi_modal}
 {gi_filter_js}
 {consent_js()}
 </body>
@@ -7886,11 +8062,7 @@ def main() -> None:
             f"<span>{ui(key)}</span></a>"
             for anchor, key, icon_key in NAV
         )
-        rail += (
-            '<div class="rail-sep" aria-hidden="true"></div>'
-            f'<a class="rail-top" href="#top" {al("回到顶部", "Back to top")}>{icon("rocket")}'
-            f"<span>{ui('nav_top')}</span></a>"
-        )
+        # 2026-12-05 站长：滑轨里的「顶部」火箭下线，改用内页同款右下角 .to-top（见 totop_html）
         board = {
             "fresh": module_html(
                 "fresh", "today", U["mod_fresh"], upair("mod_fresh_desc", h=TODAY_WINDOW_DAYS * 24),
@@ -8163,10 +8335,6 @@ def main() -> None:
         switch_href = "/" if is_en else "/en/"
         switch_hreflang = "zh-CN" if is_en else "en"
 
-        # 首屏导语：一行静态短句（2026-12-02 去掉走马灯），放不下就省略号截断。
-        # 文案仍是真文本节点，SEO 照扣。
-        hero_tag_text = ui("hero_tag")
-        hero_tag_html = f'<p class="hero-tag">{e(hero_tag_text)}</p>'
 
         head = f"""<!DOCTYPE html>
 <html lang="{'en' if is_en else 'zh-CN'}" data-lang="{'en' if is_en else 'zh'}" data-today="{today.isoformat()}" data-consent-required="{CONSENT_REQUIRED}">
@@ -8234,33 +8402,23 @@ html:not(.js) .module:not(.hot-strip) .pager-bar{{ display: none; }}</style></no
         <span class="brand-sub">{ui('brand_sub')}</span>
       </span>
     </a>
-    <button class="search-btn" id="open-search" type="button" aria-haspopup="dialog"
-            {al(*U['search_open_aria'])}>
-      <span class="sb-q">
-        {icon('search')}
-        <span class="sb-text">{ui('search_open')}</span>
-      </span>
-      <kbd>⌘K</kbd>
-    </button>
-    <div class="topbar-stats">
-      <div class="topbar-pills">
-        <a class="stats-pill mint" href="#fresh" {tt(*upair('stat_active_hint', d=EXPIRING_DAYS, n=counts['expiring']))}>{ui('stat_active')} <b>{counts['active']}</b></a>
-        <a class="stats-pill amber" href="#closing">{icon3d('hourglass', 'hg-i')}{ui('stat_expiring')} <b>{counts['expiring']}</b></a>
-        <a class="stats-pill stone" href="#archive">{ui('stat_archived')} <b>{counts['expired']}</b></a>
-      </div>
-      <span class="topbar-rank-note">{ui('stat_rank_note')}</span>
-    </div>
   </div>
-  {guides_badge()}
+  <div class="top-right">{top_tg_html()}<button class="search-btn top-search" id="open-search" type="button" aria-haspopup="dialog"
+            {al(*U['search_open_aria'])}><span class="sb-q">{icon('search')}<span class="sb-text">{ui('search_open')}</span></span><kbd>⌘K</kbd></button>{dp_guides_pill()}</div>
 </header>
 
 <main id="top">
   <div class="shell">
     <section class="hero">
       <h1>{ui('hero_h1')}</h1>
-      {hero_tag_html}
-      <a class="hero-tg" href="{TG_GROUP_URL}" target="_blank" rel="noopener noreferrer"
-         {al(*U['submit_tg_aria'])} {tt(*U['submit_tg_aria'])}>{hero_tg_badge()}</a>
+      <div class="topbar-stats">
+        <div class="topbar-pills">
+          <span class="stats-pill mint" {tt(*upair('stat_active_hint', d=EXPIRING_DAYS, n=counts['expiring']))}>{ui('stat_active')} <b>{counts['active']}</b></span>
+          <span class="stats-pill amber">{icon3d('hourglass', 'hg-i')}{ui('stat_expiring')} <b>{counts['expiring']}</b></span>
+          <span class="stats-pill stone">{ui('stat_archived')} <b>{counts['expired']}</b></span>
+        </div>
+        <span class="topbar-rank-note">{ui('stat_rank_note')}</span>
+      </div>
       <p class="hero-meta"><span class="dot" aria-hidden="true"></span><span class="hm-long">{ui('updated', t=e(beijing_time))}</span><span class="hm-short">{ui('updated_short', t=e(beijing_short))}</span><span class="hm-rank">{ui('hero_rank_note')}</span></p>
     </section>
 
@@ -8288,6 +8446,7 @@ html:not(.js) .module:not(.hot-strip) .pager-bar{{ display: none; }}</style></no
 <!-- 语言徽标：lang 只挂在内部可见文字的 <span> 上，<a> 本身不声明 lang，
      否则读屏会把整条链接按目标语言念（例如中文页把「EN」念成英文单词）。 -->
 <a class="lang-switch" id="lang-switch" href="{switch_href}" hreflang="{switch_hreflang}" {al(*U['lang_switch_aria'])}><span lang="{switch_hreflang}">{ui('lang_switch')}</span></a>
+{totop_html()}
 
 <!-- 「即将截止」口径吐司：点 tab 上那颗迷你日历显示，3.5 秒自动消失，点空白 / 再点一次也关。
      固定定位 + JS 量位置，不占文档流，手机 375px 下也不会挤出横向滚动条。 -->
