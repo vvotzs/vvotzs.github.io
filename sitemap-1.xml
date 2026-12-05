@@ -182,6 +182,42 @@
     <priority>0.4</priority>
   </url>
   <url>
+    <loc>https://bricksub.com/guides/page/3/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/guides/page/3/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/guides/page/3/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/guides/page/3/"/>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://bricksub.com/en/guides/page/3/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/guides/page/3/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/guides/page/3/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/guides/page/3/"/>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://bricksub.com/guides/bank-bonus-roundup-2026-12/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/guides/bank-bonus-roundup-2026-12/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/guides/bank-bonus-roundup-2026-12/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/guides/bank-bonus-roundup-2026-12/"/>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bricksub.com/en/guides/bank-bonus-roundup-2026-12/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/guides/bank-bonus-roundup-2026-12/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/guides/bank-bonus-roundup-2026-12/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/guides/bank-bonus-roundup-2026-12/"/>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://bricksub.com/guides/free-esim-trials/</loc>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/guides/free-esim-trials/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/guides/free-esim-trials/"/>
@@ -4012,42 +4048,6 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/makefun-ai-agent-bounties-usdc/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/d/makefun-ai-agent-bounties-usdc/"/>
     <lastmod>2026-11-21</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://bricksub.com/d/paypal-uk-25-invite/</loc>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/paypal-uk-25-invite/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/paypal-uk-25-invite/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/d/paypal-uk-25-invite/"/>
-    <lastmod>2026-11-26</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://bricksub.com/en/d/paypal-uk-25-invite/</loc>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/paypal-uk-25-invite/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/paypal-uk-25-invite/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/d/paypal-uk-25-invite/"/>
-    <lastmod>2026-11-26</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://bricksub.com/d/tsb-uk-25-amazon-gift-card/</loc>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/tsb-uk-25-amazon-gift-card/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/tsb-uk-25-amazon-gift-card/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/d/tsb-uk-25-amazon-gift-card/"/>
-    <lastmod>2026-11-20</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://bricksub.com/en/d/tsb-uk-25-amazon-gift-card/</loc>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/tsb-uk-25-amazon-gift-card/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/tsb-uk-25-amazon-gift-card/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/d/tsb-uk-25-amazon-gift-card/"/>
-    <lastmod>2026-11-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
