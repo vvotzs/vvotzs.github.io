@@ -5159,3 +5159,7 @@ a.gd-pg-n:hover{ color: var(--caramel, #B45309); }
 /* 2026-12-05 用户：翻页到头时箭头要有暗色，表示不可点 */
 .gd-pager .gd-pg-n.is-off{ background: #F1ECE6; color: #C9BDB1; box-shadow: none; cursor: default; pointer-events: none; }
 .gd-pager .gd-pg-n.is-off svg, .gd-pager .gd-pg-n.is-off svg *{ color: #C9BDB1; stroke: #C9BDB1; opacity: .7; }
+/* 2026-12-05 用户：内容少时页脚贴到底部，不悬在页面中间 */
+body.dp{ min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; }
+body.dp > main{ flex: 1 0 auto; width: 100%; box-sizing: border-box; }
+body.dp > header, body.dp > footer{ width: 100%; box-sizing: border-box; flex-shrink: 0; }
