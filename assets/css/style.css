@@ -5297,3 +5297,10 @@ body.gd-ix .dp-wrap > .gd-cta{ margin-top: auto; padding-top: 28px; padding-bott
 .gd-ix .gi-f{ color: #7A5A3E; text-decoration: underline; text-decoration-color: #E8CDB0; text-decoration-thickness: 1px; text-underline-offset: 4px; }
 .gd-ix .gi-f:hover{ color: #9A4A10; text-decoration-color: #D9A06B; }
 .gd-ix .gi-f.is-on{ text-decoration-color: currentColor; text-decoration-thickness: 2px; }
+/* 2026-12-05 用户：桌面合集面包屑与大标题之间空太多 → 收紧 */
+@media (min-width: 769px){
+  body.gd-ix .gd-ix-head{ margin-top: 2px; }
+  body.gd-ix .gd-ix-head .gd-h1{ margin-top: 2px; }
+}
+/* 2026-12-05 用户：归档图标歪了（误用了箭头的旋转）→ 不旋转、与文字居中对齐 */
+.gd-cta-i.is-arc{ transform: none; width: 13px; height: 13px; flex: none; }

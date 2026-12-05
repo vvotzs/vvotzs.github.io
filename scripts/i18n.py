@@ -337,7 +337,7 @@ U: dict[str, tuple[str, str]] = {
         "the official page once more before you act.",
     ),
     "gi_cta_home": ("回首页看全部优惠", "Back to live offers"),
-    "gi_cta_archive": ("已结束活动查档", "Ended offers archive"),
+    "gi_cta_archive": ("怀旧小屋·已结束", "Archive · Ended offers"),
     "gi_switch_aria": ("查看指南汇总页的英文版", "Read the guides index in English"),
     "gi_switch_aria_zh": ("查看指南汇总页的中文版", "Read the guides index in Chinese"),
     # 顶栏右上角的「实操指南」胶囊（2026-12-03 换掉 Blogger 徽标）

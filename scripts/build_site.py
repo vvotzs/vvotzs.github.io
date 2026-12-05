@@ -6893,7 +6893,7 @@ def render_guides_index_page(today, lang: str, deals_by_id: dict | None = None, 
 
     <nav class="gd-cta" aria-label="{e(ui('cat_aria'))}">
       <a class="gd-cta-main" href="{home}">{ui('gi_cta_home')}{icon('chevron', 'gd-cta-i')}</a>
-      <a href="/{e(archive_path(lang))}">{icon('archive', 'gd-cta-i')}{ui('gi_cta_archive')}</a>
+      <a href="/{e(archive_path(lang))}">{icon('archive', 'gd-cta-i is-arc')}{ui('gi_cta_archive')}</a>
     </nav>
   </div>
 </main>
