@@ -40,6 +40,39 @@ _LD_RE = re.compile(
 )
 
 
+_DESC_RE = re.compile(r'<meta name="description" content="([^"]*)"')
+_DATE_RE = re.compile(
+    r"20\d\d-\d\d-\d\d|\b\d{1,2} (?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]* 20\d\d"
+)
+# 截止 / 起止日属于优惠事实，允许写进描述；核验日、「某天仍在线」这类会过期的日期不允许
+_DEADLINE_CUE = re.compile(r"(至|截至|截止|到|前|起|until|till|through|ends?|by|before|from)\s*$", re.I)
+
+
+def desc_date_issues(root: Path = ROOT) -> tuple[list[str], list[str]]:
+    """meta description 里写死的日期（2026-12-05 审计 M3）。
+
+    返回 (errors, warnings)：指南 / 分类 / 首页 / 归档 / 合规页出现非截止类日期 → error（构建失败）；
+    详情页里的日期多是活动起止日（事实），只统计为 warning，供人工抽查。
+    """
+    errors: list[str] = []
+    warnings: list[str] = []
+    for page in sorted(root.glob("**/index.html")):
+        rel = page.relative_to(root).as_posix()
+        if rel.startswith(("scripts/", "docs/", "content/", "reports/", ".")):
+            continue
+        m = _DESC_RE.search(page.read_text(encoding="utf-8"))
+        if not m:
+            continue
+        text = m.group(1)
+        for hit in _DATE_RE.finditer(text):
+            if _DEADLINE_CUE.search(text[max(0, hit.start() - 12): hit.start()]):
+                continue
+            msg = f"{rel}：meta description 写死了日期 {hit.group(0)}（改从 verified 渲染或删掉）"
+            (warnings if rel.startswith(("d/", "en/d/")) else errors).append(msg)
+            break
+    return errors, warnings
+
+
 def ld_blocks(page_html: str) -> list[str]:
     return _LD_RE.findall(page_html)
 
@@ -426,6 +459,7 @@ def check_jsonld(
                 if wanted not in types:
                     errors.append(f"{rel}：缺 {wanted}")
 
+    errors += desc_date_issues(root)[0]
     return errors
 
 
@@ -470,6 +504,9 @@ def main() -> None:
                 except json.JSONDecodeError:
                     kinds.add("（解析失败）")
             print(f"  {page.relative_to(ROOT).as_posix()}：{', '.join(sorted(kinds))}")
+    date_warn = desc_date_issues(ROOT)[1]
+    if date_warn:
+        print(f"  ! 详情页描述里带日期（多为活动起止日，仅提示）：{len(date_warn)} 页，例 {date_warn[0]}")
     if errors:
         print(f"结构化数据体检未通过：{len(errors)} 个问题", file=sys.stderr)
         for line in errors[:40]:

@@ -11,4 +11,7 @@ Disallow: /scripts/
 Disallow: /docs/
 Disallow: /.notes/
 
+# 手机写作的 Markdown 原稿（content/guides/*.md）原样发布，渲染后的文章在 /guides/<slug>/，原稿不进索引
+Disallow: /content/
+
 Sitemap: https://bricksub.com/sitemap.xml

@@ -143,6 +143,10 @@ def guides_index_path(lang: str = "zh") -> str:
     return ("en/" if lang == "en" else "") + "guides/"
 
 
+# 指南合集页每页几篇（build_site.GI_PER_PAGE 引用这里，sitemap 按同一口径列出 /guides/page/N/）
+GUIDES_PER_PAGE = 8
+
+
 def guides_index_url(lang: str = "zh") -> str:
     return SITE_URL + guides_index_path(lang)
 
@@ -210,6 +214,23 @@ def _sitemap_groups(deals: list[dict], today_iso: str) -> list[list[dict]]:
         {"loc": gi_zh, "alts": gi_alts, "lastmod": hub_last, "freq": "weekly", "prio": "0.9"},
         {"loc": gi_en, "alts": gi_alts, "lastmod": hub_last, "freq": "weekly", "prio": "0.8"},
     ])
+
+    # 合集分页 /guides/page/N/（index, follow + 自指 canonical，2026-12-05 审计 L1 补进 sitemap）；
+    # hreflang 只在对方语言也有同一页时才写，与页面 <head> 一致
+    n_pages = {
+        "zh": max(1, -(-len(GUIDE_SLUGS) // GUIDES_PER_PAGE)),
+        "en": max(1, -(-sum(1 for s in GUIDE_SLUGS if guide_has_en(s)) // GUIDES_PER_PAGE)),
+    }
+    for n in range(2, max(n_pages.values()) + 1):
+        zh_p = gi_zh + f"page/{n}/" if n <= n_pages["zh"] else ""
+        en_p = gi_en + f"page/{n}/" if n <= n_pages["en"] else ""
+        alts = [("zh-CN", zh_p), ("en", en_p), ("x-default", zh_p)] if zh_p and en_p else []
+        grp = []
+        if zh_p:
+            grp.append({"loc": zh_p, "alts": alts, "lastmod": hub_last, "freq": "weekly", "prio": "0.5"})
+        if en_p:
+            grp.append({"loc": en_p, "alts": alts, "lastmod": hub_last, "freq": "weekly", "prio": "0.4"})
+        groups.append(grp)
 
     for slug in GUIDE_SLUGS:
         zh_url, en_url = guide_url(slug, "zh"), guide_url(slug, "en")
@@ -432,7 +453,10 @@ def guide_dates(guide: dict, deals_by_id: dict, today_iso: str) -> tuple[str, st
       页面上的「核验日」仍是 verified。
     """
     if guide.get("layout") == "prose":
-        verified = str(guide.get("verified") or today_iso)
+        verified = str(guide.get("verified") or "")
+        if not parse_date(verified):
+            # 2026-12-05 审计 M3：文章式指南的核验日必须写明，不再回退成构建当天
+            raise SystemExit(f"✗ 指南 {guide.get('slug')} 缺少有效的 verified（YYYY-MM-DD）")
         published = str(guide.get("published") or verified)
     else:
         ids: list[str] = []

@@ -24,15 +24,15 @@ content:
         order: desc
     fields:
       - name: title
-        label: 🔍 标题（页面 H1 和搜索标题，建议 30 字内）
+        label: 标题（页面 H1 和搜索标题，建议 30 字内）
         type: string
         required: true
       - name: url
-        label: 🔍 网址名（只用英文小写、数字和 -，例：wise-card-guide，发布后别改）
+        label: 网址名（只用英文小写、数字和 -，例：wise-card-guide，发布后别改）
         type: string
         required: true
       - name: description
-        label: 🔍 描述（搜索结果里的那段话，建议 70–120 字；不填就取正文第一段）
+        label: 描述（搜索结果里的那段话，120–156 字；不要写日期；不填就取正文第一段）
         type: text
       - name: category
         label: 分类
@@ -54,6 +54,9 @@ content:
         label: 发布日期
         type: date
         required: true
+      - name: verified
+        label: 最后核验（重新核对过事实时改成当天；不填等于发布日期）
+        type: date
       # >>> deal-options（scripts/pages_cms_options.py 每次重建自动生成，别手改这一段）
       - name: deal
         label: 关联条目（可选，选了文章和条目详情页互相链接）
@@ -685,21 +688,21 @@ content:
         type: boolean
         default: false
       - name: body
-        label: 正文（🔍 第一段是导语，搜索引擎最看重；用「标题 2」分小节）
+        label: 正文（第一段是导语，搜索引擎最看重；用「标题 2」分小节）
         type: rich-text
         options:
           media: false
       - name: title_en
-        label: "🔍 EN · Title (H1 + search title, under 60 chars; fill Title and Body to publish the English page)"
+        label: "EN · Title (H1 + search title, under 60 chars; fill Title and Body to publish the English page)"
         type: string
       - name: kicker_en
         label: "EN · Kicker (optional, e.g. US CASHBACK GUIDE)"
         type: string
       - name: description_en
-        label: "🔍 EN · Description (search snippet, 120–155 chars)"
+        label: "EN · Description (search snippet, 120–155 chars)"
         type: text
       - name: body_en
-        label: "EN · Body (🔍 first paragraph is the intro; same sections as Chinese)"
+        label: "EN · Body (first paragraph is the intro; same sections as Chinese)"
         type: rich-text
         options:
           media: false
@@ -716,11 +719,11 @@ content:
       fields: [title, category, end, draft]
     fields:
       - name: title
-        label: 🔍 标题（页面 H1 和搜索标题，例：[全球]Wajo：走邀请链接免费解锁 OG Fo）
+        label: 标题（页面 H1 和搜索标题，例：[全球]Wajo：走邀请链接免费解锁 OG Fo）
         type: string
         required: true
       - name: url
-        label: 🔍 网址名（英文小写、数字和 -，例：wajo-og-fo-invite；发布后别改）
+        label: 网址名（英文小写、数字和 -，例：wajo-og-fo-invite；发布后别改）
         type: string
         required: true
         pattern:
@@ -756,7 +759,7 @@ content:
         options:
           values: [真正免费, 免费试用, 需要充值, 需要交易量, 需要邀请条件]
       - name: highlight
-        label: 🔍 一句话亮点（卡片和搜索描述都用它）
+        label: 一句话亮点（卡片和搜索描述都用它）
         type: text
         required: true
       - name: regions
@@ -770,7 +773,7 @@ content:
         label: 截止日期（长期有效就留空）
         type: date
       - name: body
-        label: 🔍 详细介绍（正文第一段）
+        label: 详细介绍（正文第一段）
         type: text
         required: true
       - name: conditions
@@ -794,19 +797,19 @@ content:
         default: false
       # 英文版：全部写齐才上线（英文页不能出现中文）；不会写就留空，交给 Hark 补
       - name: title_en
-        label: "🔍 EN · Title (H1 + search title; all EN fields needed to publish, leave blank for Hark)"
+        label: "EN · Title (H1 + search title; all EN fields needed to publish, leave blank for Hark)"
         type: string
       - name: value_en
         label: "EN · Value"
         type: string
       - name: highlight_en
-        label: "🔍 EN · Highlight (card + search description)"
+        label: "EN · Highlight (card + search description)"
         type: text
       - name: regions_en
         label: "EN · Regions"
         type: string
       - name: body_en
-        label: "🔍 EN · Body (intro paragraph)"
+        label: "EN · Body (intro paragraph)"
         type: text
       - name: conditions_en
         label: "EN · Requirements"

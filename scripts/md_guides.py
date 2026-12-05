@@ -10,7 +10,8 @@ content/guides/<slug>.md，daily-rebuild 工作流随即重建。这里把每篇
     title: 标题（必填）
     description: 摘要，建议 120–156 字（搜索结果里显示的那段）
     category: ai | cloud | esim | bank | software | crypto
-    date: 2026-12-05
+    date: 2026-12-05（必填；缺了或格式不对构建失败，草稿除外）
+    verified: 2026-12-05（可选，「最后核验」；不填等于发布日。旧字段 updated 仍兼容）
     deal: 关联条目 id（可选；填了就在指南底部挂详情页，详情页也会链回本文）
     draft: false
     title_en / description_en / body_en: 英文版（可选；不写就只出中文页，不生成 /en/ 页）
@@ -246,6 +247,24 @@ def _deal_index() -> dict[str, dict]:
     return {str(d.get("id")): d for d in deals if isinstance(d, dict)}
 
 
+def _deal_index_en() -> dict[str, dict]:
+    """英文标题在 data/deals_en.json（按 id 对应），deals.json 里没有 title_en（审计 L7）。"""
+    try:
+        deals = json.loads((ROOT / "data" / "deals_en.json").read_text(encoding="utf-8"))
+    except Exception:
+        return {}
+    if isinstance(deals, dict):
+        return {str(k): v for k, v in deals.items() if isinstance(v, dict)}
+    return {str(d.get("id")): d for d in deals if isinstance(d, dict)}
+
+
+def _iso_ok(text: str) -> bool:
+    try:
+        return bool(re.match(r"^\d{4}-\d{2}-\d{2}$", text)) and date.fromisoformat(text) is not None
+    except ValueError:
+        return False
+
+
 def _cut(text: str, limit: int) -> str:
     text = text.strip()
     if len(text) <= limit:
@@ -271,7 +290,14 @@ def load_one(path: Path, deals: dict[str, dict]) -> dict | None:
         return None
     cat = _s(meta.get("category")).lower()
     cat = cat if cat in CATS else "ai"
-    day = _s(meta.get("date"))[:10] or date.today().isoformat()
+    # 日期诚实（2026-12-05 审计 M3）：发布日 / 核验日绝不回退成构建当天；缺了或写错直接让构建失败
+    day = _s(meta.get("date"))[:10]
+    if not _iso_ok(day):
+        raise SystemExit(f"✗ {path.name}：发布日期 date 缺失或不是 YYYY-MM-DD（{day or '空'}）；草稿请设 draft: true")
+    checked = _s(meta.get("verified") or meta.get("updated"))[:10]
+    if checked and not _iso_ok(checked):
+        raise SystemExit(f"✗ {path.name}：最后核验 verified 不是 YYYY-MM-DD（{checked}）")
+    checked = max(checked, day) if checked else day
     deal_id = _s(meta.get("deal"))
     if deal_id and deal_id not in deals:
         print(f"  ! {path.name}：关联条目 {deal_id} 不存在，已忽略")
@@ -312,7 +338,7 @@ def load_one(path: Path, deals: dict[str, dict]) -> dict | None:
             "key": "related", "short": P("相关条目", "Related"), "h2": P("站内相关", "Related"),
             "blocks": [{"t": "links", "items": [{
                 "kind": "deal", "id": deal_id, "kicker": P("条目", "Entry"),
-                "title": P(_s(d.get("title")) or deal_id, _s(d.get("title_en")) or title_en),
+                "title": P(_s(d.get("title")) or deal_id, _s((_deal_index_en().get(deal_id) or {}).get("title")) or title_en),
                 "desc": P("条目详情：额度、条件、步骤与风险。", "Entry details: value, conditions, steps and risks."),
             }]}],
         })
@@ -334,8 +360,8 @@ def load_one(path: Path, deals: dict[str, dict]) -> dict | None:
         "cat": cat,
         "icon": cat,
         "published": day,
-        "verified": _s(meta.get("updated"))[:10] or day,
-        "modified": _s(meta.get("updated"))[:10] or day,
+        "verified": checked,
+        "modified": checked,
         "h1": P(title, title_en),
         "seo_title": P(f"{title} · 羊毛情报局", title_en),
         "desc": P(desc, desc_en),

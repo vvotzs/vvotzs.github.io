@@ -40,6 +40,7 @@ if str(ROOT / "scripts") not in sys.path:
     sys.path.insert(0, str(ROOT / "scripts"))
 
 from common import (  # noqa: E402
+    GUIDES_PER_PAGE,
     BANNED_WORDS,
     guide_dates,
     value_num_live,
@@ -2656,8 +2657,8 @@ def render_deal_page(deal: dict, en: dict, lang: str, today, en_map: dict, relat
     switch_aria = ui("dp_switch_aria_zh") if is_en else ui("dp_switch_aria")
     canon = deal_url(deal_id, lang)
     site_name = "Deal Hunter" if is_en else "羊毛情报局"
-    page_title = _SHORT_TITLES.get((lang, deal_id)) or short_title(title_text, is_en)
-    seo_title = f"{page_title} · {site_name}"
+    page_title = _SHORT_TITLES.get((lang, deal_id)) or titled(title_text, is_en)
+    seo_title = page_title
 
     desc = seo_description(highlight, content, conditions, strip_region_bracket(regions))
     if not desc:
@@ -3508,10 +3509,11 @@ def _is_cjk(ch: str) -> bool:
     return bool(ch) and unicodedata.east_asian_width(ch) in "WF" and ch not in _TITLE_OPENERS + "）)】]」』”" + _TITLE_SEPS
 
 
-def short_title(text: str, is_en: bool) -> str:
-    """把详情页标题收短到 _TITLE_MAX 以内（标点 / 词边界收口，括号成对）；本来就短的原样返回。"""
+def short_title(text: str, is_en: bool, limit: float | None = None) -> str:
+    """把详情页标题收短到 limit（默认 _TITLE_MAX）以内（标点 / 词边界收口，括号成对）；本来就短的原样返回。"""
     text = re.sub(r"\s+", " ", str(text or "")).strip()
-    limit = _TITLE_MAX["en" if is_en else "zh"]
+    if limit is None:
+        limit = _TITLE_MAX["en" if is_en else "zh"]
     if _title_width(text, is_en) <= limit:
         return text
     clause_cuts: list[int] = []
@@ -3578,6 +3580,40 @@ def short_title(text: str, is_en: bool) -> str:
     return word or clause or text
 
 
+# 2026-12-05 审计 L5：整条 <title>（含「 · 站名」后缀）也守 _TITLE_MAX（中文显示宽度 34 / 英文 60 字符），
+# 否则搜索结果把后缀截掉。做法是改后缀策略而不是手改标题：先给正文留出后缀的宽度再收短；
+# 收短后正文剩不到上限的六成（只剩品牌名）时宁可不带后缀，正文按原上限收。
+_SITE_NAMES = {"en": "Deal Hunter", "zh": "羊毛情报局"}
+
+
+def _suffix(is_en: bool) -> str:
+    return " · " + _SITE_NAMES["en" if is_en else "zh"]
+
+
+def titled(body_full: str, is_en: bool) -> str:
+    """详情页 <title>：在总宽度上限内尽量带站名后缀。"""
+    cap = _TITLE_MAX["en" if is_en else "zh"]
+    budget = cap - _title_width(_suffix(is_en), is_en)
+    body = short_title(body_full, is_en, budget)
+    if _title_width(body, is_en) <= budget and _title_width(body, is_en) >= 0.6 * min(
+        budget, _title_width(re.sub(r"\s+", " ", body_full).strip(), is_en)
+    ):
+        return body + _suffix(is_en)
+    return short_title(body_full, is_en)
+
+
+def brand_title(body: str, site_name: str, is_en: bool) -> str:
+    """手写标题（指南）：自带后缀但整条超宽时去掉后缀，正文不动。"""
+    body = re.sub(r"\s+", " ", str(body or "")).strip()
+    suffix = f" · {site_name}"
+    if body.endswith(suffix):
+        body = body[: -len(suffix)].rstrip()
+    full = body + suffix
+    if _title_width(full, is_en) <= _TITLE_MAX["en" if is_en else "zh"]:
+        return full
+    return body
+
+
 def prepare_short_titles(deals: list[dict], en_map: dict) -> None:
     """全量预算短标题；收短后撞名的几条退回完整标题（全站 <title> 不许重复）。"""
     _SHORT_TITLES.clear()
@@ -3590,7 +3626,7 @@ def prepare_short_titles(deals: list[dict], en_map: dict) -> None:
             raw = (en.get("title") or deal.get("title") or "") if is_en else (deal.get("title") or "")
             body = re.sub(r"\s+", " ", title_parts(raw)[1]).strip()
             full[deal["id"]] = body
-            picked[deal["id"]] = short_title(body, is_en)
+            picked[deal["id"]] = titled(body, is_en)
         seen = Counter(picked.values())
         for deal_id, short in picked.items():
             _SHORT_TITLES[(lang, deal_id)] = short if seen[short] == 1 else full[deal_id]
@@ -5695,7 +5731,7 @@ def render_guide_page(guide: dict, deals_by_id: dict, en_map: dict, today, lang:
     slug = str(guide["slug"])
     cat_slug = str(guide.get("cat") or "esim")
     h1 = _gd(guide["h1"], is_en)
-    seo_title = _gd(guide["seo_title"], is_en)
+    seo_title = brand_title(_gd(guide["seo_title"], is_en), "Deal Hunter" if is_en else "羊毛情报局", is_en)
     desc = fit_description(_gd(guide["desc"], is_en))
     lead = _gd(guide["lead"], is_en)
     site_name = "Deal Hunter" if is_en else "羊毛情报局"
@@ -6235,7 +6271,7 @@ def render_prose_guide_page(guide: dict, deals_by_id: dict, en_map: dict, today,
     slug = str(guide["slug"])
     cat_slug = str(guide.get("cat") or "bank")
     h1 = _gd(guide["h1"], is_en)
-    seo_title = _gd(guide["seo_title"], is_en)
+    seo_title = brand_title(_gd(guide["seo_title"], is_en), "Deal Hunter" if is_en else "羊毛情报局", is_en)
     desc = fit_description(_gd(guide["desc"], is_en))
     lead = _gd(guide["lead"], is_en)
     crumb = _gd(guide["crumb"], is_en)
@@ -6563,7 +6599,7 @@ def render_prose_guide_page(guide: dict, deals_by_id: dict, en_map: dict, today,
 """
 
 
-GI_PER_PAGE = 8  # 2026-12-05 用户：指南合集页一页 8 条（曾短暂改为 10），底部博客式翻页
+GI_PER_PAGE = GUIDES_PER_PAGE  # common.GUIDES_PER_PAGE = 8； 2026-12-05 用户：指南合集页一页 8 条（曾短暂改为 10），底部博客式翻页
 
 
 def gi_page_path(lang: str, n: int) -> str:

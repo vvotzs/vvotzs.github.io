@@ -1178,8 +1178,8 @@ GUIDE_FREE_ESIM: dict = {
     ),
     "desc": (
         "免费 eSIM 越送越少、规则越改越勤。本页只收还在线的常青免费档，按新人零门槛试用、看广告换流量、会员与银行卡"
-        "捆绑、近期变动四类拆开，逐家写清额度、真实门槛与大陆可用情况，并附一眼看懂的选择对比表与三条提醒；最后核验"
-        " 2026-12-03。",
+        "捆绑、近期变动四类拆开，逐家写清额度、真实门槛与大陆可用情况，并附一眼看懂的选择对比表、三条提醒与每家的"
+        "最后核验日期，规则一变就跟着回核。",
         "Free eSIM trials keep shrinking. Sign-up trials, ad-for-data, card bundles and recent changes, with real l"
         "imits, mainland coverage and a comparison table.",
     ),
@@ -2111,19 +2111,19 @@ GUIDE_FREE_AI_API: dict = {
         "Free AI API Credits (Dec 2026): 9 No-Card & Card Picks",
     ),
     "desc": (
-        "免费 AI API 额度越送越少。本页只收 2026-12-03 仍在线的 9 个常青额度，按免绑卡 5 家与需卡或中国区实名 4 家"
+        "免费 AI API 额度越送越少。本页只收最近一次核验仍在线的 9 个常青额度，按免绑卡 5 家与需卡或中国区实名 4 家"
         "拆开，逐家写清能领多少、要不要绑卡、多久过期，附首屏对比表、$0 搭 AI Agent 的组合用法与三条 FAQ，每家都标"
         "注最后核验日期。",
-        "Nine free AI API credits still live in December 2026, split into no-card and card-or-ID tiers, with real l"
+        "Nine free AI API credits still live at our latest check, split into no-card and card-or-ID tiers, with real l"
         "imits, expiry dates and a $0 agent stack.",
     ),
     "kicker": ("常青指南 · 2026", "EVERGREEN GUIDE · 2026"),
     "lead": (
-        "AI 平台送额度的活动一波接一波，但多数是「一次性、要绑卡、几周就过期」。这一页只收 2026-12-03 仍在线的 9 个"
+        "AI 平台送额度的活动一波接一波，但多数是「一次性、要绑卡、几周就过期」。这一页只收最近一次核验仍在线的 9 个"
         "常青 API 额度，把你真正要付的代价写清楚。",
         "AI platforms keep handing out credits, but most are one-off, card-gated or gone within weeks. This page ke"
-        "eps only the nine evergreen API allowances still live on 3 December 2026, with the strings attached spelle"
-        "d out.",
+        "eps only the nine evergreen API allowances still live at our latest check (date above), with the strings "
+        "attached spelled out.",
     ),
     "read_note": (
         "官方页面与本站核验记录；同品牌只列最值得领的一档。",
