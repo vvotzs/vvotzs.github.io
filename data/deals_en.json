@@ -12761,5 +12761,38 @@
   ],
   "risk": "OpenCSG does not state voucher validity (the submission says 3 months, unconfirmed); review and delivery time for the 20-token hackathon voucher is not stated (the submission says 3 days, unconfirmed), and the event page says amounts and validity follow the official issuing page, with vouchers queued by application completion time; whether verification requires a mainland China ID or phone number is unconfirmed; eligible models are not listed, so check the voucher in the console (unconfirmed); the exact CSGLite tier and benefits are unconfirmed (the site lists Enterprise monthly at CNY 39); the 30 yuan new-user offer appears only in the Nov 13 announcement and the homepage banner now promotes the hackathon instead, so whether it is still issued is unconfirmed; API calls hit 429 queueing in November.",
   "source": "OpenCSG official apology and remedy announcement (Nov 13, 2026: item 7 gives verified new users a 30 yuan token voucher plus one-month CSGLite, list price CNY 39, credited instantly; item 6 explains CSGLite; API address) + homepage banner and Yancheng hackathon page (read Dec 5, 2026: 20 tokens for registering; event Dec 3, 2026 to Jan 8, 2027 18:00 Beijing time; individuals or teams of 2-4; CNY 500,000 pre-tax prizes) + official docs Billing (model voucher rules) and Profile (real-name verification) + visitor submission (Dec 5, 2026, invite parameter removed)"
+ },
+ "devin-for-startups-15k-credits": {
+  "title": "[Global] Devin for Startups: $15,000 in credits when approved, plus up to $50,000 in 1:1 matching",
+  "value": "$15,000 credits + up to $50,000 match",
+  "highlight": "Startups that apply to Devin for Startups get $15,000 in Devin credits the day they are approved, with no expiry; Teams top-ups are matched 1:1 up to $50,000",
+  "regions": "[Global] Online application; no region limit stated, aimed at startups and early-stage teams",
+  "content": "Cognition's AI coding agent Devin has a startup program: approved teams get $15,000 in Devin credits the same day, and the credits never expire. After that, every dollar you buy on the Teams plan (top-up or auto-reload) is matched 1:1, up to $50,000, for a total of up to $65,000. Accepted startups are also invited to founder meetups and office hours; attending office hours in SF or NYC adds $1,000 in DoorDash credit.",
+  "conditions": "The form asks for company details, website, funding stage and location; no minimum funding or team size is published. Credits can only be claimed by an account signed in with the application email, so apply with the email of whoever will set up Devin for the team. Reviews are rolling and answered by email.",
+  "steps": [
+   "Open devin.ai/startups and tap Apply now",
+   "Fill in your company, website and funding stage, using the email of the person who will set up Devin",
+   "Wait for the review email",
+   "Once approved, sign in with that email; the $15,000 lands the same day",
+   "Top up on the Teams plan when you need more, and Devin matches it 1:1"
+  ],
+  "risk": "Application-only, so individuals and projects without a company will likely be turned down; the match only applies to money you pay in first; no deadline or review criteria are published.",
+  "source": "Official Devin for Startups page, read 2026-12-05: $15K credits on approval, no expiry; 1:1 Teams match up to $50K; rolling review"
+ },
+ "grok-builders-ultra": {
+  "title": "[Global] xAI Grok for Builders: developers and open source maintainers can apply for a free Ultra subscription",
+  "value": "Grok Ultra subscription (length not stated)",
+  "highlight": "Developers and open source maintainers building with Grok can apply; everyone accepted gets Ultra, one usage pool across Grok Build, Grok API, chat, images, voice, Grok Bot and X perks, plus early access to new models",
+  "regions": "[Global] Online application; no region limit stated",
+  "content": "xAI's Grok for Builders program is for developers and open source maintainers building with Grok. Every member gets an Ultra subscription with one shared usage pool covering the Grok Build coding agent, the Grok API (text, code, images, video, voice), Grok chat and Imagine, Grok Bot and X benefits. Members also try new models and features early and get a direct line to the Grok team.",
+  "conditions": "You apply after signing in to a Grok account. xAI does not publish selection criteria, seats, a deadline, or how long Ultra lasts.",
+  "steps": [
+   "Open grok.com/builders",
+   "Tap Sign in to apply and sign in to Grok",
+   "Submit the Builders application",
+   "If accepted, check that Ultra is active on your account"
+  ],
+  "risk": "Application-only with unclear criteria, so acceptance is not guaranteed; xAI does not say how long Ultra lasts or whether it renews as a paid plan, so watch your billing.",
+  "source": "Official Grok for Builders page, read 2026-12-05: for developers and open source maintainers; members get Ultra including Grok Build, Grok API, Grok, Grok Bot and X benefits"
  }
 }
