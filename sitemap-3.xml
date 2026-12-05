@@ -1388,6 +1388,24 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://bricksub.com/d/moontel-survey-free-esim/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/moontel-survey-free-esim/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/moontel-survey-free-esim/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/d/moontel-survey-free-esim/"/>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://bricksub.com/en/d/moontel-survey-free-esim/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/moontel-survey-free-esim/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/moontel-survey-free-esim/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/d/moontel-survey-free-esim/"/>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://bricksub.com/d/worklittle-jobs-api-free-quota/</loc>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/worklittle-jobs-api-free-quota/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/worklittle-jobs-api-free-quota/"/>
@@ -4030,24 +4048,6 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/dxo-black-friday-2026/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/d/dxo-black-friday-2026/"/>
     <lastmod>2026-11-29</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.3</priority>
-  </url>
-  <url>
-    <loc>https://bricksub.com/d/saily-black-friday-20/</loc>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/saily-black-friday-20/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/saily-black-friday-20/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/d/saily-black-friday-20/"/>
-    <lastmod>2026-11-28</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.3</priority>
-  </url>
-  <url>
-    <loc>https://bricksub.com/en/d/saily-black-friday-20/</loc>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/saily-black-friday-20/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/saily-black-friday-20/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/d/saily-black-friday-20/"/>
-    <lastmod>2026-11-28</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>
