@@ -1,5 +1,50 @@
 [
  {
+  "id": "cuniq-esim-new-user-hk3-500mb",
+  "title": "[全球]CUniq eSIM新用户HK$3买500MB全球多地体验卡（1天，至12/31）",
+  "brand": "CUniq",
+  "domain": "cuniq.com",
+  "category": "esim",
+  "value": "500MB/1天 · HK$3",
+  "value_num": 2,
+  "cost": "需要充值",
+  "highlight": "中国联通香港旗下CUniq eSIM迎新：新用户首张全球多地eSIM（80+地区）只要HK$3，500MB用1天",
+  "regions": "[全球] 80多个国家和地区",
+  "start": "",
+  "end": "2026-12-31",
+  "content": "CUniq eSIM（中国联通香港）迎新活动：活动期内新客户可通过CUniqGO App或官网，以HK$3购买第一张500MB全球多地eSIM（覆盖80多个地区，1天有效）。每位客户限以优惠价购买一次，不可与其他优惠同用。",
+  "conditions": "仅限新客户，每人限购一次；手机须支持eSIM；不可与其他优惠同时使用。",
+  "steps": [
+   "打开活动页或CUniqGO App，注册新账号",
+   "选「全球多地数据卡（80+地区）1天/500MB」，以HK$3下单",
+   "按指引安装eSIM，到达目的地后开启使用"
+  ],
+  "url": "https://esim.cuniq.com/en/activity/new-user/MA20260811161005637",
+  "source": "CUniq eSIM活动页条款（esim.cuniq.com，2026-12-05实读：新客户首张500MB全球多地eSIM HK$3、每人一次、有效至2026-12-31）",
+  "risk": "要付HK$3并绑支付方式；500MB只有1天，只够应急；官方可随时终止或修改条款。",
+  "verified": true,
+  "last_verified": "2026-12-05",
+  "added": "2026-12-05",
+  "status": "active",
+  "kyc_level": "none",
+  "vowifi": "n/a",
+  "utility": 0,
+  "platform_requirement": [
+   "web",
+   "android",
+   "ios"
+  ],
+  "geo_restriction": [
+   "GLOBAL"
+  ],
+  "identity_requirement": "email",
+  "residency_requirement": "none",
+  "phone_requirement": "none",
+  "funding_requirement": "purchase",
+  "added_at": "Sat 2026-12-05 03:36 PM (UTC+08:00)",
+  "dedup_key": "cuniq|esim|global|new-user-hk3-500mb"
+ },
+ {
   "id": "gnoland-gnome-tavern-hackathon",
   "dedup_key": "gno-land|crypto|global|gnome-tavern-hackathon",
   "title": "[全球]Gno.land「Gnome Tavern」黑客松：$20,000奖池（GNOT发放）",
