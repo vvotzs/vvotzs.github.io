@@ -65,6 +65,7 @@ GUIDES_DIR_EN = ROOT / "en" / "guides"
 # 2026-12-05 追加 Google AI 订阅附带的 API 额度指南（AI 分类）。
 # 2026-12-05 追加四大云免费额度对比（cloud 分类）。
 # 2026-12-05 追加 AI 初创额度指南（AI 分类）。
+# 2026-12-05 追加 Wajo Fo OG Fo 邀请指南（AI 分类，含站长推广链接）。
 # 2026-12-05 追加 WinXDVD 圣诞日历 2026 指南（软件分类，限时活动，至 2026-12-28 PST）。
 GUIDE_SLUGS = (
     "free-esim-trials",
@@ -82,6 +83,7 @@ GUIDE_SLUGS = (
     "ai-startup-credits",
     "winxdvd-christmas-giveaway",
     "makefun-real-earnings",
+    "wajo-og-fo-invite",
 )
 
 # 合规页（AdSense 审核要求）：中文 /about/，英文 /en/about/；slug 见 i18n.LEGAL_PAGES

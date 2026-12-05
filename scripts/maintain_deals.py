@@ -289,6 +289,9 @@ def main() -> int:
     for deal in deals:
         # 去重键每轮重算：手工追加的条目不用记着填，改了品牌 / 分类 / 区域也会自动跟上
         deal["dedup_key"] = dedup_key(deal)
+        # 无截止日统一写空串（历史数据里混着 "" 与 null 两种写法，解析结果一样，但口径不一）
+        if deal.get("end") is None:
+            deal["end"] = ""
         deal.setdefault("last_verified", "待核实")
         # 过期条目的 value_num 不再改写成 0（原值保留）：排序 / 排名 / gold 样式
         # 统一走 common.value_num_live()，按 status 把已结束条目当 0 处理。

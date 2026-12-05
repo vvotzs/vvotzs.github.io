@@ -10060,3 +10060,335 @@ GUIDE_MAKEFUN_EARNINGS: dict = {
     },
     "modified": "2026-12-05",
 }
+
+
+# ---------------------------------------------------------------- 常青指南页：Wajo Fo 走 OG Fo 邀请升级（2026-12-05）
+# Jun 2026-12-05 13:20 指令：网站收录 Wajo 条目，写一篇走邀请可以升级会员的指南，关联到 Wajo 条目详情页下方；
+# 13:21 确认站长账号本身是 OG Fo（只有 OG Fo 及以上用户的邀请才能让对方直接进 OG Fo）。
+# 规则只取 wajo.ai 定价区与 wajo.ai/help「Plans and invites」（2026-12-05 实读）与邀请落地页
+# （OG Fo – the invite-only plan · code 9RZJ5H5Z applied · no waitlist）；推广链接页面上必须可见标注。
+GUIDE_WAJO_OG_FO: dict = {
+    "slug": "wajo-og-fo-invite",
+    "topic": ("AI 工具", "AI tools"),
+    "layout": "prose",
+    "cat": "ai",
+    "icon": "ai",
+    "published": "2026-12-05",
+    "verified": "2026-12-05",
+    "h1": (
+        "Wajo Fo 邀请升级 OG Fo：免费解锁不限任务与通话的 AI 代办助理",
+        "Wajo Fo Invite: Get OG Fo Free, With No Task or Call Limits",
+    ),
+    "seo_title": (
+        "Wajo Fo 邀请升级 OG Fo，免费不限任务 · 羊毛情报局",
+        "Wajo Fo Invite Link: Join OG Fo Free",
+    ),
+    "desc": (
+        "Wajo 的 AI 代办助理 Fo 有两个免费档：直接注册是每天 1000 个任务的 Fo Mini，OG Fo 不限任务与通话但只能靠邀"
+        "请进。用 OG Fo 用户的邀请链接注册就直接是 OG Fo，本页写清两档区别、注册步骤，以及群聊名额与美国号码等限制。",
+        "Wajo's AI errand agent Fo has two free plans: plain sign-up gives Fo Mini at 1,000 tasks a day, while OG Fo "
+        "has no task or call limits but is invite-only. Join through an OG member's link to start on OG Fo.",
+    ),
+    "kicker": ("AI 工具实操", "AI TOOL HOW-TO"),
+    "crumb": ("Wajo OG Fo 邀请", "Wajo OG Fo invite"),
+    "lead": (
+        "Fo 是 Wajo 做的 AI 代办助理：替你打电话、发邮件、在群聊里协调、上网填表、用一次性卡下单，难办时转给真人"
+        "助理。它现在两档都免费，差别在额度：直接注册只有 Fo Mini，每天 1000 个任务；OG Fo 不限任务和通话，但只"
+        "开放给受邀用户。邀请链接是谁发的决定你进哪一档，用 OG Fo 用户的链接注册就直接进 OG Fo。",
+        "Fo is Wajo's AI errand agent: it makes calls, sends emails, coordinates in group chats, fills in web forms "
+        "and pays with single-use cards, bringing in a human assistant when needed. Both plans are free today; the "
+        "difference is the allowance. Plain sign-up gives Fo Mini with 1,000 tasks a day, while OG Fo has no task "
+        "or call limits but is invite-only. Who sent your invite decides your plan: an OG Fo member's link puts you "
+        "on OG Fo.",
+    ),
+    "read_note": (
+        "Wajo 官网定价区与帮助中心「Plans and invites」，2026-12-05 读取。",
+        "Wajo's pricing section and Help \"Plans and invites\", read 5 Dec 2026.",
+    ),
+    "meta_note": ("官网定价区 + 帮助中心", "Official pricing + Help"),
+    "jump_aria": ("本页目录", "On this page"),
+    "about": ("Wajo Fo 的 OG Fo 邀请", "Wajo Fo OG Fo invite"),
+    "card": {
+        "icon": "ai",
+        "kicker": ("AI 工具实操", "AI TOOL HOW-TO"),
+        "title": ("Wajo Fo 走邀请免费升级 OG Fo", "Wajo Fo: join OG Fo free with an invite"),
+        "desc": (
+            "Fo Mini 与 OG Fo 的区别、邀请链接与注册步骤 →",
+            "Fo Mini vs OG Fo, the invite link and the steps →",
+        ),
+    },
+    "sections": [
+        {
+            "key": "answer",
+            "short": ("先说结论", "Answer"),
+            "h2": ("先说结论：邀请人是 OG Fo，你就是 OG Fo", "The short answer: an OG inviter makes you OG"),
+            "blocks": [
+                {
+                    "t": "answer",
+                    "rows": [
+                        {
+                            "k": ("能拿到什么", "What you get"),
+                            "v": (
+                                "OG Fo：免费，不限任务与通话时长，支持群聊，还能把 Fo 接进 Claude、ChatGPT、Claude Code。",
+                                "OG Fo: free, with unlimited tasks and call time, group chats, and Fo inside Claude, "
+                                "ChatGPT and Claude Code.",
+                            ),
+                        },
+                        {
+                            "k": ("不走邀请", "Without an invite"),
+                            "v": (
+                                "直接注册是 Fo Mini，每天 1000 个任务，每日重置，不能接入 Claude。",
+                                "Plain sign-up gives Fo Mini: 1,000 tasks a day, reset daily, and no Claude connector.",
+                            ),
+                        },
+                        {
+                            "k": ("关键条件", "What matters"),
+                            "v": (
+                                "邀请链接必须来自 OG Fo 或更高档的用户；Fo mini 用户发的邀请只给 Fo mini。",
+                                "The link must come from someone on OG Fo or higher; an invite from a Fo mini user "
+                                "gives Fo mini.",
+                            ),
+                        },
+                    ],
+                },
+            ],
+        },
+        {
+            "key": "code",
+            "short": ("邀请链接", "Invite link"),
+            "h2": ("邀请链接：9RZJ5H5Z（OG Fo）", "Invite link: 9RZJ5H5Z (OG Fo)"),
+            "lead": (
+                "打开后页面会写「OG Fo – the invite-only plan · code 9RZJ5H5Z applied · no waitlist」，说明邀请码已带上、免排队。",
+                "The page shows \"OG Fo – the invite-only plan · code 9RZJ5H5Z applied · no waitlist\", so the "
+                "code is applied and there is no waitlist.",
+            ),
+            "blocks": [
+                {
+                    "t": "sponsor",
+                    "href": "https://wajo.ai/join?code=9RZJ5H5Z&utm_source=referral&utm_medium=invite_link&wajo_invite=personal",
+                    "label": ("用 OG Fo 邀请注册 Wajo", "Join Wajo with an OG Fo invite"),
+                    "note": (
+                        "这是站长本人的邀请链接，账号在 OG Fo 档。任何 OG Fo 用户的邀请效果一样，不想用这个就换别人的。",
+                        "This is the site owner's own invite link, from an OG Fo account. Any OG Fo member's "
+                        "invite works the same, so use someone else's if you prefer.",
+                    ),
+                },
+            ],
+        },
+        {
+            "key": "steps",
+            "short": ("步骤", "Steps"),
+            "h2": ("步骤：从注册到确认 OG Fo", "The steps: from sign-up to OG Fo"),
+            "blocks": [
+                {
+                    "t": "steps",
+                    "items": [
+                        {
+                            "text": (
+                                "打开上面的邀请链接，确认页面顶部写着 OG Fo 和 code applied。",
+                                "Open the invite link above and check that the top of the page says OG Fo and "
+                                "code applied.",
+                            ),
+                        },
+                        {
+                            "text": (
+                                "用 Google、Microsoft、Apple 账号或邮箱注册。注册邮箱之后不能改，选常用的那个。",
+                                "Sign up with Google, Microsoft, Apple or email. The sign-in email can't be "
+                                "changed later, so use the one you'll keep.",
+                            ),
+                        },
+                        {
+                            "text": (
+                                "进设置看套餐是不是 OG Fo。没显示的话，把邀请链接直接发给 Fo，官方说这样也能升级。",
+                                "Check in settings that your plan is OG Fo. If it isn't, send the invite link to "
+                                "Fo, which Wajo says upgrades you.",
+                            ),
+                        },
+                        {
+                            "text": (
+                                "要它代付时，在 Settings > Payments 用 Stripe 表单绑卡；默认每笔付款前都会先问你商品、金额和商家。",
+                                "Before Fo pays for anything, add a card on the Stripe form under Settings > "
+                                "Payments; by default it confirms the item, total and store before each payment.",
+                            ),
+                        },
+                        {
+                            "text": (
+                                "想在 Claude 里用 Fo：网页版 Settings > Fo MCP，按页面把它加成自定义连接器。",
+                                "To use Fo in Claude, open Settings > Fo MCP on the web and add it as a custom "
+                                "connector as the page shows.",
+                            ),
+                        },
+                    ],
+                },
+            ],
+        },
+        {
+            "key": "plans",
+            "short": ("两档对比", "Plans"),
+            "h2": ("Fo Mini 和 OG Fo 差在哪", "Fo Mini vs OG Fo"),
+            "lead": (
+                "以下取自官网定价区与帮助中心，Pro 只写了即将推出。",
+                "From the pricing section and Help; Pro is only listed as coming soon.",
+            ),
+            "blocks": [
+                {
+                    "t": "list",
+                    "items": [
+                        {
+                            "b": ("Fo Mini（免费）", "Fo Mini (free)"),
+                            "text": (
+                                "直接注册即得，每天 1000 个任务，额度每天重置；不能接入 Claude 等外部 AI 工具。",
+                                "Anyone can sign up: 1,000 tasks a day, reset daily, with no connector for "
+                                "Claude or other AI tools.",
+                            ),
+                        },
+                        {
+                            "b": ("OG Fo（免费，仅限邀请）", "OG Fo (free, invite-only)"),
+                            "text": (
+                                "不限任务、不限通话时长，可以把 Fo 拉进群聊，可以通过 MCP 在 Claude、ChatGPT、Claude Code 里用。",
+                                "Unlimited tasks and call time, Fo in group chats, and Fo through MCP in Claude, "
+                                "ChatGPT and Claude Code.",
+                            ),
+                        },
+                        {
+                            "b": ("进 OG Fo 的两条路", "Two ways onto OG Fo"),
+                            "text": (
+                                "用 OG Fo 用户的邀请链接注册；或者在社交平台发帖讲 Fo 帮你办了什么，再把帖子链接发给 Fo。",
+                                "Join through an OG Fo member's invite link, or post on social about what Fo did "
+                                "for you and send the link to Fo.",
+                            ),
+                        },
+                        {
+                            "b": ("你自己的邀请链接", "Your own invite link"),
+                            "text": (
+                                "在 Settings > Invites，链接不过期，用完会自动补充；你在 OG Fo，被你邀请的人也进 OG Fo。",
+                                "It's under Settings > Invites, never expires and refills when used up; if you're "
+                                "on OG Fo, people you invite start on OG Fo.",
+                            ),
+                        },
+                        {
+                            "b": ("Pro", "Pro"),
+                            "text": (
+                                "标注即将推出，面向更重的工作量与自定义 Agent，没有价格和日期。",
+                                "Listed as coming soon for heavier workloads and custom agents, with no price or date.",
+                            ),
+                        },
+                    ],
+                },
+            ],
+        },
+        {
+            "key": "caution",
+            "short": ("注意事项", "Watch-outs"),
+            "h2": ("动手前的几条提醒", "Before you start"),
+            "blocks": [
+                {
+                    "t": "list",
+                    "items": [
+                        {
+                            "b": ("alpha 期免费", "Free during alpha"),
+                            "text": (
+                                "官方写 Fo 处于 alpha 期免费，套餐名称、额度和免费范围以后可能调整。",
+                                "Wajo says Fo is free while in alpha, so plan names, limits and what's free may "
+                                "change.",
+                            ),
+                        },
+                        {
+                            "b": ("OG Fo 也有上限", "OG Fo still has limits"),
+                            "text": (
+                                "群聊短信最多替你联系 8 位不在 Wajo 上的人，名额不会重置，也不能加。",
+                                "In group texts Fo can reach at most 8 people who aren't on Wajo; the count never "
+                                "resets and can't be raised.",
+                            ),
+                        },
+                        {
+                            "b": ("美国号码", "US numbers"),
+                            "text": (
+                                "Fo 用美国号码打电话发短信，打海外号码可能被拒接；短信群聊只支持美国和加拿大号码，其他地区要对方用 iMessage。",
+                                "Fo calls and texts from US numbers, so calls abroad may be rejected; SMS group "
+                                "texts only work with US and Canadian numbers, elsewhere only iMessage.",
+                            ),
+                        },
+                        {
+                            "b": ("平台", "Where it runs"),
+                            "text": (
+                                "网页、安卓 App、邮件、Telegram、iMessage 和短信可用；暂无 iPhone App，不支持 WhatsApp。",
+                                "Web, the Android app, email, Telegram, iMessage and SMS; no iPhone app and no "
+                                "WhatsApp yet.",
+                            ),
+                        },
+                        {
+                            "b": ("待核实", "Unverified"),
+                            "text": (
+                                "中国大陆网络下能否正常注册和使用，本站未核实。",
+                                "We haven't checked whether sign-up and use work on mainland China networks.",
+                            ),
+                        },
+                    ],
+                },
+            ],
+        },
+        {
+            "key": "sources",
+            "short": ("来源", "Sources"),
+            "h2": ("来源与参考", "Sources"),
+            "blocks": [
+                {
+                    "t": "refs",
+                    "items": [
+                        {
+                            "href": "https://wajo.ai/",
+                            "kicker": ("Wajo 官方", "Wajo"),
+                            "title": ("Pricing", "Pricing"),
+                            "desc": (
+                                "Fo Mini 每天 1000 任务；OG Fo 免费、仅限邀请；Pro 即将推出。",
+                                "Fo Mini at 1,000 tasks a day; OG Fo free and invite-only; Pro coming soon.",
+                            ),
+                        },
+                        {
+                            "href": "https://wajo.ai/help",
+                            "kicker": ("Wajo 帮助中心", "Wajo Help"),
+                            "title": ("Plans and invites", "Plans and invites"),
+                            "desc": (
+                                "进 OG Fo 的两条路、邀请决定档位、群聊与美国号码的限制。",
+                                "The two ways onto OG Fo, how invites set your plan, group text and US number "
+                                "limits.",
+                            ),
+                        },
+                    ],
+                },
+            ],
+        },
+        {
+            "key": "related",
+            "short": ("相关条目", "Related"),
+            "h2": ("相关条目与指南", "Related"),
+            "blocks": [
+                {
+                    "t": "links",
+                    "items": [
+                        {
+                            "kind": "deal",
+                            "id": "wajo-og-fo-invite",
+                            "kicker": ("AI 条目", "AI entry"),
+                            "title": (
+                                "Wajo Fo：走 OG Fo 邀请免费解锁不限任务",
+                                "Wajo Fo: OG Fo free through an invite",
+                            ),
+                            "desc": (
+                                "条目详情：额度、条件、步骤与风险。",
+                                "Entry details: allowance, conditions, steps and risks.",
+                            ),
+                        },
+                    ],
+                },
+            ],
+        },
+    ],
+    "cta": {
+        "main": ("看全部 AI 优惠", "All AI deals"),
+        "deal": ("Wajo 条目详情", "Wajo entry details"),
+        "home": ("回首页", "Home"),
+    },
+    "modified": "2026-12-05",
+}

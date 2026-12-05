@@ -508,7 +508,8 @@
   "verified": true,
   "last_verified": "2026-12-02",
   "added": "2026-12-02",
-  "added_at": "2026-12-02T13:33:08+08:00"
+  "added_at": "2026-12-02T13:33:08+08:00",
+  "end": ""
  },
  {
   "id": "quote-trade-alphaleague-paper",
@@ -785,7 +786,8 @@
   "added_at": "2026-11-21T16:47:00+08:00",
   "kyc_level": "foreign_only",
   "kyc_note": "需海外合资格高校研究型教职/博后",
-  "utility": 0
+  "utility": 0,
+  "end": ""
  },
  {
   "id": "scotiabank-cash-bonus-bundle-1000",
@@ -1187,7 +1189,7 @@
   "highlight": "新企业客户在参与活动的加州网点当面开商业支票（Marketplace／Community Business／Analyzed），$10,000在开户10天内入账并保持90天（或90天日均$15,000），90天内做一次线下Business Wellness Review，奖$500",
   "regions": "[美区] 仅限参与活动的加利福尼亚州网点，须当面开户",
   "start": null,
-  "end": null,
+  "end": "",
   "verified": true,
   "last_verified": "2026-11-29",
   "added": "2026-11-29",
@@ -2425,7 +2427,7 @@
   "highlight": "用 CASS 把别家活期账户全转到 RBS Select 或 Reward，60 天内入金 £1,250 并留存 24 小时、登录一次手机银行，£200 在 30 天内到账",
   "regions": "[英区] 仅英国居民18+；2026-05-06当天未持有RBS活期账户",
   "start": "2026-09-01",
-  "end": null,
+  "end": "",
   "content": "申请Select或Reward活期账户，通过CASS把别家活期账户整体转入即进入£200通道；转户后60天内向账户存入£1,250（可多笔，但须一次性在账上停留24小时以上）并登录一次Royal Bank手机银行App，£200在30天内打入。同页另有Premier账户£500开户礼，需满足Premier收入/资产门槛。",
   "conditions": "英国居民、18岁以上；须开Select或Reward并完成CASS全转（不能用部分转户或手工搬直扣）；60天内入金£1,250并留存24小时、登录App；你或账户上任何人此前拿过NatWest集团现金转户奖，或从NatWest/Ulster转出，均不合格；Reward月费£2。",
   "steps": [
@@ -2470,7 +2472,7 @@
   "highlight": "新客经推荐链接开户并投入 £100，双方各得一笔随机奖励：75% 概率 £20–£24、15% £28–£34、5% £42–£56、3% £75–£100、2% £150–£200",
   "regions": "[英区] 仅英国居民；InvestEngine新客户（企业账户另需LEI）",
   "start": "2026-05-01",
-  "end": null,
+  "end": "",
   "content": "从推荐链接注册，开ISA/GIA/SIPP任一账户并投入£100以上，双方各得一笔随机奖励并直接加进组合：£20–24占75%、£28–34占15%、£42–56占5%、£75–100占3%、£150–200占2%，企业账户对应£100–400。奖励到账后双方都须再保持12个月投资，账户净投入不低于£100+奖励金额，否则奖励被收回。推荐人须自己先投入£100才能发链接，最多25个有效推荐。",
   "conditions": "英国居民、InvestEngine新客户（从未注册）；须从推荐链接注册；在ISA/GIA/SIPP投入£100以上；领取后保持12个月投资、净投入≥£100+奖励；不能自我推荐。",
   "steps": [
@@ -3520,7 +3522,8 @@
   "added": "2026-11-20",
   "status": "active",
   "kyc_level": "none",
-  "utility": 0
+  "utility": 0,
+  "end": ""
  },
  {
   "id": "teleai-xing41-preview-1b-tokens",
@@ -3710,7 +3713,8 @@
   "funding_requirement": "min_deposit",
   "geo_restriction": [
    "GB"
-  ]
+  ],
+  "end": ""
  },
  {
   "id": "uq-mobile-sim-debut-20000",
@@ -3846,7 +3850,7 @@
   "highlight": "英国税务居民经推荐链接开户、完成 W-8BEN 并存入净 £50，30 天内到账一只随机碎股，面值 £10–£100（多数在 £10 档）",
   "regions": "[英区] 仅英国税务居民；Freetrade新客户，排除美国国籍/双国籍",
   "start": null,
-  "end": null,
+  "end": "",
   "content": "用推荐链接注册、通过开户审核、填好W-8BEN，并在30个日历日内把账户净现金补到至少£50，就能和推荐人各得一只随机碎股，发放时价值£10–£100，价格越高的股票概率越低。碎股通常在成功推荐后28个工作日内发放，卖出所得要等发放日起180个日历日后才能提现。推荐人推荐时账户净入金也须≥£50，每月最多拿10只；推荐链接不能公开发布，只能发给家人朋友。",
   "conditions": "英国税务居民、18岁以上；Freetrade新客户（现有或曾开过户的都不算）；通过推荐链接注册并完成KYC与W-8BEN；30天内账户净现金达£50；美国国籍或英美双国籍的英国居民不能参加；链接不能发公开社媒或论坛。",
   "steps": [
@@ -3890,7 +3894,7 @@
   "highlight": "新客经推荐链接注册后，把第一个储蓄账户开成 1 年期以上定存并存入 £10,000（单笔、不可拆分），28 天内双方各得 £100",
   "regions": "[英区] 仅英国居民18岁以上；Raisin UK新客户（未注册过）",
   "start": null,
-  "end": null,
+  "end": "",
   "content": "从推荐链接注册后，把在Raisin上的第一个储蓄账户开成1年期以上定存（fixed rate bond）并存入至少£10,000，自己和推荐人各得£100，打进各自Transaction Account，通常在开户并到账后28天内支付。£10,000必须全部投在同一个定存账户，不能拆到几个储蓄账户；第一个储蓄账户就必须是这个定存；注册后365天内完成开户与入金；不能与其他新客注册码叠加。",
   "conditions": "英国居民、18岁以上，Raisin UK新客户；须通过推荐链接注册；第一个储蓄账户必须是1年期以上定存、单笔存入£10,000以上（不可拆分）；注册后365天内完成开户与入金；不能与其他新客优惠码叠加。",
   "steps": [
@@ -3930,7 +3934,7 @@
   "highlight": "经推荐链接开户，用一次性 £5,000 以上开 S&S ISA、SIPP 或投资账户并通过验证，双方各得 £100 亚马逊礼品卡",
   "regions": "[英区] 仅英国居民18岁以上；Fidelity新客户（此前未持有其投资账户）",
   "start": null,
-  "end": null,
+  "end": "",
   "content": "被推荐人从推荐链接进入，开一个Stocks & Shares ISA、Self-Invested Personal Pension（SIPP）或投资账户，并以一次性£5,000以上入金，账户开好并通过验证后，双方各得一张£100的Amazon.co.uk礼品卡。入金低于£5,000不符合；奖励为礼品卡而非现金。",
   "conditions": "英国居民、18岁以上；Fidelity新客户（此前没有其投资账户）；须通过推荐链接开户；一次性投入£5,000以上到S&S ISA、SIPP或投资账户；账户需通过验证。",
   "steps": [
@@ -5369,7 +5373,7 @@
   "highlight": "2025-12-03 之后没申请过 Chase 的新客，App 的 Rewards 里填推荐码、30 天内累计存入 £1,000，自己和推荐人各得 £50 奖励余额",
   "regions": "[英区] 仅英国居民18岁以上；Chase新客（2025-12-03前申请过的不算）",
   "start": null,
-  "end": null,
+  "end": "",
   "content": "下载App开好第一个Chase账户后，在App的Rewards页填入推荐码与推荐人绑定，并在开户后30天内累计存入£1,000，双方各得£50，直接进Rewards余额（可转入活期或储蓄后提现）。£1,000可多笔累计。奖励到账前不要关掉最后一个Chase账户或停用Rewards；每码每人一次，一个推荐人最多生成5个码。",
   "conditions": "英国居民、18岁以上、有英国手机号、英国税务居民并通过软查询；未在2025-12-03前申请过Chase；开户后30天内用码并累计存入£1,000；JPMorgan集团员工与其客户不能互推。",
   "steps": [
@@ -5414,7 +5418,7 @@
   "highlight": "被推荐的新客存满 £1,000 到任一合格 Chip 账户并保持 90 天，双方各拿 £50；从被推荐起 120 天内要全部满足",
   "regions": "[英区] 仅英国居民18岁以上、英国税务居民；Chip新客户",
   "start": null,
-  "end": null,
+  "end": "",
   "content": "用推荐链接注册，在任一合格Chip账户存入至少£1,000并保持余额90个日历日，双方各得£50。合格账户含Smart Cash ISA、Instant Access、Prize Savings、Everyday Saver、General Investment Account、Stocks & Shares ISA，Chip Pension不算；£1,000可拆到多个账户，但90天内余额不得低于£1,000。奖励进Instant Access或Prize Savings账户（没有则无法发放），提现到绑定卡最多5个工作日。",
   "conditions": "英国居民、18岁以上、英国税务居民；须为Chip新客户（从未持有账户）；通过推荐链接注册（App 4.56.0以上）；存入£1,000并保持90天；全部条件在被推荐后120天内完成。",
   "steps": [
@@ -5458,7 +5462,7 @@
   "highlight": "经推荐链接开户，在 S&S ISA 或 Junior ISA 投 £1,000（GIA / SIPP 为 £5,000），首次投入后再保持 6 个月，双方各得 £50",
   "regions": "[英区] 仅英国居民18岁以上；Wealthify新客户，需风险测评与身份审核",
   "start": null,
-  "end": null,
+  "end": "",
   "content": "通过专属链接开户，6个月内完成首次投入：Stocks & Shares ISA或Junior ISA至少£1,000，General Investment Account或SIPP至少£5,000，并在首次投入后再保持同样余额6个月，双方各得£50，直接打进各自投资计划。链接是唯一归因方式；推荐码可反复用，最多50次成功推荐。",
   "conditions": "英国居民、18岁以上，Wealthify新客户；必须经推荐链接开户；S&S ISA/Junior ISA至少£1,000，GIA/SIPP至少£5,000；首次投入后再保持6个月余额；奖励为投资款而非现金。",
   "steps": [
@@ -6283,7 +6287,8 @@
   "verified": true,
   "last_verified": "2026-12-02",
   "added": "2026-12-02",
-  "added_at": "2026-12-02T13:33:08+08:00"
+  "added_at": "2026-12-02T13:33:08+08:00",
+  "end": ""
  },
  {
   "id": "revolut-referral",
@@ -6524,7 +6529,8 @@
   "added": "2026-11-20",
   "status": "active",
   "kyc_level": "none",
-  "utility": 0
+  "utility": 0,
+  "end": ""
  },
  {
   "id": "raksmart-black-friday-2026-vps",
@@ -7284,7 +7290,8 @@
   "added": "2026-11-20",
   "status": "active",
   "kyc_level": "none",
-  "utility": 0
+  "utility": 0,
+  "end": ""
  },
  {
   "id": "vodafone-de-try-for-free-esim",
@@ -7388,7 +7395,7 @@
   "highlight": "被推荐的新客开一个 OakNorth 个人储蓄账户、14 天内存入 £2,000 并保持 30 天，双方各得 £30，60 天内到账",
   "regions": "[英区] 仅英国居民18岁以上；OakNorth个人储蓄新客户",
   "start": null,
-  "end": null,
+  "end": "",
   "content": "填推荐表（写推荐人姓名与注册邮箱），开新的个人储蓄账户，14天内存入至少£2,000并保持30个日历日，双方各得£30，满足后60个日历日内打进各自账户（或指定关联账户）。90天内再开第二个合格账户，双方各多£10。推荐人最多拿10次（£300），最多50位被推荐人能拿到奖励；官方称暂无截止日期，可随时调整。",
   "conditions": "英国居民（英格兰、苏格兰、威尔士、北爱）、18岁以上，未申请过OakNorth个人储蓄账户；须由现有客户推荐；14天内存£2,000并保持30天；第二个账户须90天内开立；同一人只能作为被推荐人拿一次。",
   "steps": [
@@ -7428,7 +7435,7 @@
   "highlight": "Lloyds 全新客户（名下没有任何 Lloyds 产品）用推荐链接在 App 开一个单人活期账户、留到奖励到账即可，£30 以现金入账（App 内条款写 35 个日历日内）",
   "regions": "[英区] 仅英国居民18岁以上；须是全新Lloyds客户（无任何Lloyds产品）",
   "start": null,
-  "end": null,
+  "end": "",
   "content": "被推荐人用推荐链接下载Lloyds App，在App内开一个新的单人活期账户（Classic或合格Club Lloyds等），不转户、不存指定金额、不需要直扣，账户留到奖励到账，£30以cash credit打进新账户（条款写35个日历日内），推荐人同得£30。推荐链接自生成起14天内有效（过期仍能开户但拿不到钱）；只限单人账户；Under 19s、Smart Start、Student、Money Smart、Expresscash等不参加。",
   "conditions": "英国居民、18岁以上；名下没有任何Lloyds活期、储蓄、信用卡、贷款或房贷（全新客户）；须从推荐链接进入App内开户，单人账户（联名不算）；账户保持到奖励到账；已拿过本推荐奖励的不能再拿。",
   "steps": [
@@ -12048,7 +12055,7 @@
   "highlight": "用亲友链接申请 Currensea 旅行借记卡，境外消费满 £100 后双方各得 £10，活动写到「另行通知前有效」",
   "regions": "[英区] 仅英国居民18岁以上；须持有英国银行活期账户",
   "start": "2026-06-29",
-  "end": null,
+  "end": "",
   "content": "Currensea是一张绑定英国活期账户的旅行借记卡，刷卡用实时汇率、不额外收手续费，可省掉传统银行卡的境外交易费。Refer a friend：被推荐人通过链接申请，在境外消费累计满£100后，双方各得£10。免费档Essential只收£4.95一次性寄卡费，Pro/Elite是年费档，奖励规则相同。页面写「You'll both get £10 when you spend £100 abroad」，活动自2026-06-29 12:00 BST起、至撤回为止。",
   "conditions": "英国居民、18岁以上，持有英国活期账户；须通过推荐链接申请；用Currensea卡在境外消费累计满£100；活动可能随时撤下，以申请时页面为准。",
   "steps": [
@@ -13723,7 +13730,8 @@
   "added": "2026-11-20",
   "status": "active",
   "kyc_level": "none",
-  "utility": 1
+  "utility": 1,
+  "end": ""
  },
  {
   "id": "infomaniak-ai-1m-credits",
@@ -14876,7 +14884,8 @@
    "ios",
    "macos"
   ],
-  "kyc_level": "none"
+  "kyc_level": "none",
+  "end": ""
  },
  {
   "verified": true,
@@ -14941,7 +14950,8 @@
   "geo_restriction": [
    "JP"
   ],
-  "cn_usable": false
+  "cn_usable": false,
+  "end": ""
  },
  {
   "id": "movistar-esimflag-bono-7-10-dias",
@@ -14988,7 +14998,8 @@
   "geo_restriction": [
    "ES"
   ],
-  "cn_usable": false
+  "cn_usable": false,
+  "end": ""
  },
  {
   "id": "taaft-free-ai-video-generator",
@@ -15314,7 +15325,8 @@
   "geo_restriction": [
    "MX"
   ],
-  "cn_usable": false
+  "cn_usable": false,
+  "end": ""
  },
  {
   "id": "doubao-work-luckin-1000",
@@ -15976,7 +15988,7 @@
   "highlight": "App Store里YouPlay的「Premium Lifetime」内购黑五限时从$6.99降为$0.00：装好App点左上角皇冠图标选终身档，Apple确认页显示0.00就白拿，广告拦截、后台播放、画中画永久解锁",
   "regions": "[多区] 全球App Store（美/英/澳/韩/荷/波等区实测可领），仅iPhone/iPad",
   "start": "2026-11-26",
-  "end": null,
+  "end": "",
   "verified": true,
   "last_verified": "2026-11-28",
   "added": "2026-11-28",
@@ -20138,7 +20150,8 @@
   "platform_requirement": [
    "web"
   ],
-  "geo_restriction": []
+  "geo_restriction": [],
+  "end": ""
  },
  {
   "id": "true-tat-asean-tourist-sim-8gb",
@@ -21067,7 +21080,8 @@
   "geo_restriction": [
    "KR"
   ],
-  "cn_usable": true
+  "cn_usable": true,
+  "end": ""
  },
  {
   "id": "almond-esim-free-1gb-jp",
@@ -21485,7 +21499,8 @@
   "verified": true,
   "last_verified": "2026-12-02",
   "added": "2026-12-02",
-  "added_at": "2026-12-02T13:33:08+08:00"
+  "added_at": "2026-12-02T13:33:08+08:00",
+  "end": ""
  },
  {
   "id": "waymatrix-free-matrix-api",
@@ -21524,7 +21539,8 @@
   "verified": true,
   "last_verified": "2026-12-02",
   "added": "2026-12-02",
-  "added_at": "2026-12-02T13:33:08+08:00"
+  "added_at": "2026-12-02T13:33:08+08:00",
+  "end": ""
  },
  {
   "id": "github-copilot-free",
@@ -21784,7 +21800,8 @@
   "added": "2026-11-20",
   "status": "active",
   "kyc_level": "none",
-  "utility": 0
+  "utility": 0,
+  "end": ""
  },
  {
   "id": "neevcloud-1500-sandbox-min",
@@ -21816,7 +21833,8 @@
   "added": "2026-11-20",
   "status": "active",
   "kyc_level": "cn_ok",
-  "utility": 0
+  "utility": 0,
+  "end": ""
  },
  {
   "id": "freebuff-free-coding-agent",
@@ -21848,7 +21866,8 @@
   "added": "2026-11-20",
   "status": "active",
   "kyc_level": "none",
-  "utility": 0
+  "utility": 0,
+  "end": ""
  },
  {
   "id": "xiaomi-mimo-tts-free-api",
@@ -23244,7 +23263,7 @@
   "highlight": "腾讯云发布稿称普通用户在混元3D创作引擎每天可免费生成5次；开发者开通混元生3D后一次性领100积分、1年有效（专业版20积分/次、极速版15积分/次），新模型限时8折0.12元/积分",
   "regions": "[中国区] 腾讯云中国站账号；3D创作引擎网页版登录即用，API需实名开通混元生3D",
   "start": "2026-11-27",
-  "end": null,
+  "end": "",
   "verified": true,
   "last_verified": "2026-11-29",
   "added": "2026-11-29",
@@ -23464,7 +23483,8 @@
   "added": "2026-12-02",
   "added_at": "2026-12-02T07:20:31+08:00",
   "status": "active",
-  "dedup_key": "nevtan-mail|software|global|free-10-mailboxes"
+  "dedup_key": "nevtan-mail|software|global|free-10-mailboxes",
+  "end": ""
  },
  {
   "id": "aws-amplify-basic-free",
@@ -24297,7 +24317,8 @@
   "source_url": "https://vercel.com/changelog/fish-audio-s3-pro-and-transcribe-2-pro-now-available-on-ai-gateway-for-free",
   "source": "Vercel 官方 Changelog（2026-12-03 实读）：《Fish Audio S3 Pro and Transcribe 2 Pro now available on AI Gateway for free》2026-12-02，两款模型免费到 12 月 31 日，s3-pro-free 为免费端点；《Flint v1.1 now available on AI Gateway for free》2026-12-02，recursive/flint-v1.1 免费并取代 flint-v1，39.8B/2.5B 激活、262K 上下文；AI Gateway 按供应商原价、不加价不收平台费",
   "risk": "Fish Audio 两款 12/31 后转收费；s3-pro-free 更慢且无 SLA，不适合实时语音；Transcribe 2 Pro 免费额度未写上限但受速率限制；Flint v1.1 的免费没有截止日，随时可能变；AI Gateway 不加价但供应商侧仍会限流。",
-  "kyc_level": "none"
+  "kyc_level": "none",
+  "end": ""
  },
  {
   "verified": true,
@@ -24333,7 +24354,8 @@
    "macos",
    "windows"
   ],
-  "kyc_level": "none"
+  "kyc_level": "none",
+  "end": ""
  },
  {
   "verified": true,
@@ -24371,7 +24393,8 @@
   "platform_requirement": [
    "web"
   ],
-  "kyc_level": "none"
+  "kyc_level": "none",
+  "end": ""
  },
  {
   "verified": true,
@@ -24409,7 +24432,8 @@
   "platform_requirement": [
    "web"
   ],
-  "kyc_level": "none"
+  "kyc_level": "none",
+  "end": ""
  },
  {
   "verified": true,
@@ -24447,7 +24471,8 @@
   "platform_requirement": [
    "web"
   ],
-  "kyc_level": "none"
+  "kyc_level": "none",
+  "end": ""
  },
  {
   "verified": true,
@@ -24485,7 +24510,8 @@
   "platform_requirement": [
    "web"
   ],
-  "kyc_level": "none"
+  "kyc_level": "none",
+  "end": ""
  },
  {
   "verified": true,
@@ -24523,7 +24549,8 @@
   "platform_requirement": [
    "macos"
   ],
-  "kyc_level": "none"
+  "kyc_level": "none",
+  "end": ""
  },
  {
   "id": "amobile-a-smart-20gb-100min",
@@ -25036,6 +25063,54 @@
   ],
   "phone_requirement": "none",
   "funding_requirement": "existing_card",
+  "geo_restriction": [
+   "GLOBAL"
+  ]
+ },
+ {
+  "id": "wajo-og-fo-invite",
+  "dedup_key": "wajo|ai|global|og-fo-invite",
+  "title": "[全球]Wajo Fo AI代办助理：走OG Fo邀请链接免费解锁不限任务与通话",
+  "brand": "Wajo",
+  "domain": "wajo.ai",
+  "category": "ai",
+  "value": "OG Fo 免费（不限任务）",
+  "value_num": 0,
+  "cost": "需要邀请条件",
+  "highlight": "会打电话、发邮件、进群聊、代下单的 AI 代办助理；OG Fo 免费但仅限邀请，用 OG 用户的邀请链接注册免排队直接进 OG Fo，不限任务与通话、可群聊、可接入 Claude，普通注册只有每天 1000 任务的 Fo Mini",
+  "regions": "[全球] 网页注册；Fo 只用美国号码打电话",
+  "start": "",
+  "end": "",
+  "content": "Wajo（旧金山）出的 AI 代办助理 Fo：替你打电话、发邮件、在群聊里协调、上网填表，用一次性卡代下单，难办时转真人助理。免费分两档：Fo Mini 每天 1000 个任务、每日重置；OG Fo 同样免费但仅限邀请，不限任务与通话时长，支持群聊，还能以 MCP 接入 Claude、ChatGPT 与 Claude Code。用 OG Fo 用户的邀请链接注册直接进 OG Fo、免排队；Fo mini 用户的邀请只给 Fo mini。Pro 标注即将推出、未定价。",
+  "conditions": "须用 OG Fo 用户发出的邀请链接注册才直接是 OG Fo；Google、Microsoft、Apple 或邮箱注册；网页、安卓 App、邮件、Telegram、iMessage/短信可用，暂无 iPhone App；Fo 用美国号码外呼。",
+  "steps": [
+   "打开本条邀请链接，页面显示「OG Fo – the invite-only plan · code 9RZJ5H5Z applied · no waitlist」",
+   "用 Google / Microsoft / Apple 账号或邮箱注册",
+   "注册后在设置里确认套餐是 OG Fo；没显示就把邀请链接直接发给 Fo",
+   "要代付先在 Settings > Payments 用 Stripe 表单绑卡，默认每笔付款前都会问你",
+   "想在 Claude 里用：Settings > Fo MCP 按页面添加连接器"
+  ],
+  "url": "https://wajo.ai/",
+  "aff_url": "https://wajo.ai/join?code=9RZJ5H5Z&utm_source=referral&utm_medium=invite_link&wajo_invite=personal",
+  "affiliate": true,
+  "source_url": "https://wajo.ai/help",
+  "source": "Wajo 官网定价区与帮助中心「Plans and invites」2026-12-05 实读（Fo Mini 免费、1000 任务/天、每日重置；OG Fo 免费、Invite only、不限任务与通话；OG Fo 及以上用户邀请的人直接进 OG Fo，Fo mini 用户邀请只给 Fo mini；Pro Coming soon）+ 邀请落地页（OG Fo – the invite-only plan · code applied · no waitlist）",
+  "risk": "官方写 Fo 处于 alpha 期免费，套餐名称与额度可能调整；OG Fo 也有上限，群聊短信最多替你联系 8 位非 Wajo 用户且不重置；Fo 用美国号码，打海外电话可能被拒接，短信群聊只支持美加号码；暂无 iPhone App、不支持 WhatsApp；中国大陆网络能否正常使用未核实（待核实）；代下单前核对商品、金额与商家。",
+  "verified": true,
+  "last_verified": "2026-12-05",
+  "added": "2026-12-05",
+  "added_at": "2026-12-05T00:00:00+08:00",
+  "status": "active",
+  "kyc_level": "none",
+  "utility": 0,
+  "identity_requirement": "email",
+  "residency_requirement": "none",
+  "platform_requirement": [
+   "web",
+   "android"
+  ],
+  "phone_requirement": "none",
+  "funding_requirement": "none",
   "geo_restriction": [
    "GLOBAL"
   ]

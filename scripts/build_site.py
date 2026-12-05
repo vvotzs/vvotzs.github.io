@@ -110,6 +110,7 @@ from i18n import (  # noqa: E402
     GUIDE_CLOUD_FREE_COMPARE,
     GUIDE_WINXDVD_XMAS,
     GUIDE_MAKEFUN_EARNINGS,
+    GUIDE_WAJO_OG_FO,
     LEGAL_LINKS,
     LEGAL_PAGES,
     LEGAL_UPDATED,
@@ -2571,7 +2572,7 @@ def render_deal_page(deal: dict, en: dict, lang: str, today, en_map: dict, relat
         )
     # 2026-12-03：被常青指南收录的条目，在详情页底部挂回对应指南（沿用分类页 .cat-guide 入口卡），
     # 让指南从「只链出」变成主题中心页；收录关系从指南数据里自动推出，不另维护名单。
-    guide_back_html = deal_guide_cards(deal_id, lang)
+    guide_back_html = deal_guide_cards(deal_id, lang, deal, today)
     rel_html = ""
     if rel_items:
         rel_html = (
@@ -3421,7 +3422,8 @@ def _region_key(deal: dict) -> str:
     return m.group(1) if m else ""
 
 
-def related_deals(deal: dict, by_cat: dict[str, list[dict]], by_region: dict[str, list[dict]]) -> list[dict]:
+def related_deals(deal: dict, by_cat: dict[str, list[dict]], by_region: dict[str, list[dict]],
+                  by_sect: dict[tuple[str, str], list[dict]] | None = None, today=None) -> list[dict]:
     """详情页底部内链：同分类里相邻的 4 条 + 同地区 2 条，按条目 id 轮转。
 
     老版本按价值取同类前 4，结果 220 个页面里只有 30 个能从其他详情页拿到入链，
@@ -3453,6 +3455,12 @@ def related_deals(deal: dict, by_cat: dict[str, list[dict]], by_region: dict[str
     reg_list = by_region.get(_region_key(deal), [])
     # 2026-12-04 体检 #10：同类优先（前后由近及远轮转），同类不够才用同地区补，
     # 不再让 eSIM 页推银行开户
+    # 2026-12-05：同小节优先（Kimi 科研计划先推同属「学生与科研」「API与Token」的条目，
+    # 不再按 id 字母顺序推到 Keenable / Klistra），小节内仍按 id 轮转、入链照样拉平；
+    # 同小节不足再用同类、同地区补。
+    if by_sect is not None:
+        sect = deal_section_key(deal, today or today_local())
+        take(by_sect.get((str(deal.get("category") or ""), sect), []), (1, -1, 2, -2, 3, -3, 4, -4))
     take(cat_list, (1, 2, -1, -2, 3, -3, 4, -4, 5, -5, 6, -6))
     take(reg_list, (1, -1, 2, -2, 3, -3))
     return picks
@@ -3622,10 +3630,14 @@ def write_deal_pages(deals: list[dict], en_map: dict, today) -> int:
         if key:
             by_region.setdefault(key, []).append(deal)
 
+    by_sect: dict[tuple[str, str], list[dict]] = {}
+    for deal in sorted(deals, key=lambda d: d["id"]):
+        by_sect.setdefault((str(deal.get("category") or ""), deal_section_key(deal, today)), []).append(deal)
+
     prepare_short_titles(deals, en_map)
     count = 0
     for deal in deals:
-        related = related_deals(deal, by_cat, by_region)
+        related = related_deals(deal, by_cat, by_region, by_sect, today)
         alternatives = alternative_deals(deal, by_cat)
         en = en_map.get(deal["id"], {})
         for lang, base in (("zh", DEALS_DIR), ("en", DEALS_DIR_EN)):
@@ -4547,7 +4559,6 @@ _CLOUD_TRIAL_RE = re.compile(
 def cloud_section(deal: dict) -> str:
     """cloud 分类页的小节 key（always / credits / hosting / resale / domain）。"""
     title = str(deal.get("title") or "").lower()
-    head = _deal_head_text(deal)
     if any(h in title for h in CLOUD_RESALE_HINTS):
         return "resale"
     if _is_domain_deal(deal) or any(h in title for h in CLOUD_DNS_HINTS):
@@ -4895,7 +4906,7 @@ def order_category_deals(deals: list[dict], slug: str, today=None) -> list[dict]
 CAT_GUIDE_SLUGS = {
     "esim": ("free-esim-trials", "topcashback-lyca-mobile-us", "topcashback-lebara-uk-esim"),
     "bank": ("change-wise-wisetag", "maya-referral-dito", "sendwave-uk-maya-first-transfer", "topcashback-lyca-mobile-us", "topcashback-lebara-uk-esim"),
-    "ai": ("free-ai-api-credits", "opencode-free-models", "google-ai-plan-api-credits", "ai-startup-credits"),
+    "ai": ("free-ai-api-credits", "opencode-free-models", "google-ai-plan-api-credits", "ai-startup-credits", "wajo-og-fo-invite"),
     "cloud": ("google-workspace-turkey-domain", "alwaysdata-free-plan", "cloud-free-tier-comparison"),
     "software": ("winxdvd-christmas-giveaway",),
     "crypto": ("makefun-real-earnings",),
@@ -4916,6 +4927,7 @@ GUIDES = {
     "ai-startup-credits": GUIDE_AI_STARTUP_CREDITS,
     "winxdvd-christmas-giveaway": GUIDE_WINXDVD_XMAS,
     "makefun-real-earnings": GUIDE_MAKEFUN_EARNINGS,
+    "wajo-og-fo-invite": GUIDE_WAJO_OG_FO,
 }
 
 
@@ -4958,9 +4970,47 @@ def _guide_deal_ids(node, out: list[str]) -> None:
 
 _DEAL_GUIDES: dict[str, list[str]] | None = None
 
+# 2026-12-05：详情页「所在指南」兜底。没被任何指南点名收录的条目，按它在分类页所在的小节
+# 挂一张该主题的常青指南（每页最多 1 张），让 700 多个详情页都能链回主题中心页。
+# 只给有「主题汇总型」指南的分类配兜底：bank / crypto / software 现有指南都是单个活动的
+# 实操（Maya 邀请、WinXDVD 日历……），硬挂到不相干的条目上反而像推广，等有汇总指南再加。
+# 键是 split_cat_sections 的小节 key；只列主题与指南确实对得上的小节，没列的小节不挂兜底
+# （如 ai/apps、cloud/domain、esim/deposit：现有指南讲的不是这些，硬挂会文不对题）。
+SECTION_GUIDE_FALLBACK: dict[str, dict[str, tuple[str, ...]]] = {
+    "ai": {"api": ("free-ai-api-credits",), "coding": ("opencode-free-models",)},
+    "cloud": {"always": ("cloud-free-tier-comparison",), "credits": ("cloud-free-tier-comparison",)},
+    "esim": {"free": ("free-esim-trials",)},
+}
 
-def deal_guide_cards(deal_id: str, lang: str) -> str:
-    """详情页底部的「所在指南」入口卡：哪些指南引用了这条，就按 GUIDES 顺序挂哪几张。"""
+_DEAL_SECTION: dict[str, str] = {}
+
+
+def deal_section_key(deal: dict, today) -> str:
+    """条目在分类页落在哪个 H2 小节（与 split_cat_sections 同一套判定，含 SECT_PIN）。"""
+    did = str(deal.get("id") or "")
+    if did in _DEAL_SECTION:
+        return _DEAL_SECTION[did]
+    key = ""
+    for meta, items in split_cat_sections(str(deal.get("category") or ""), [deal], today):
+        if items:
+            key = str(meta["key"])
+            break
+    _DEAL_SECTION[did] = key
+    return key
+
+
+def fallback_guide_slugs(deal: dict, today) -> list[str]:
+    rules = SECTION_GUIDE_FALLBACK.get(str(deal.get("category") or ""))
+    if not rules:
+        return []
+    sect = deal_section_key(deal, today)
+    slugs = rules.get(sect, ())
+    return [s for s in slugs if s in GUIDES][:1]
+
+
+def deal_guide_cards(deal_id: str, lang: str, deal: dict | None = None, today=None) -> str:
+    """详情页底部的「所在指南」入口卡：哪些指南引用了这条，就按 GUIDES 顺序挂哪几张；
+    一篇都没引用时，按小节兜底挂 1 张主题指南（SECTION_GUIDE_FALLBACK）。"""
     global _DEAL_GUIDES
     if _DEAL_GUIDES is None:
         _DEAL_GUIDES = {}
@@ -4971,6 +5021,8 @@ def deal_guide_cards(deal_id: str, lang: str) -> str:
             for ref in dict.fromkeys(ids):
                 _DEAL_GUIDES.setdefault(ref, []).append(guide_slug)
     slugs = _DEAL_GUIDES.get(deal_id, [])
+    if not slugs and deal is not None:
+        slugs = fallback_guide_slugs(deal, today or today_local())
     if not slugs:
         return ""
     is_en = lang == "en"
@@ -5477,7 +5529,6 @@ def render_guide_page(guide: dict, deals_by_id: dict, en_map: dict, today, lang:
         if is_en
         else CAT_META[cat_slug]["label"]
     )
-    kicker_icon = str(guide.get("icon") or CAT_ICON.get(cat_slug, "esim"))
     crumb = _gd(guide["crumb"], is_en) if guide.get("crumb") else ui("gd_crumb")
     cta = guide.get("cta") or {}
 
@@ -7139,10 +7190,17 @@ def main() -> None:
     check_descriptions(deals, load_en())
 
     # 图标：构建时落地到 assets/fav/，页面不再请求 google.com
+    # 同一域名只试一次：原来按条目循环，下载失败的域名（如 ahamo.com 有 2 条）每条都重新
+    # 走一遍全部候选地址，报告里也会重复列出。
     missing = []
+    fav_tried: set[str] = set()
     for deal in deals:
-        if not ensure_favicon(deal.get("domain", "")):
-            missing.append(deal.get("domain", "?"))
+        dom = deal.get("domain", "")
+        if dom in fav_tried:
+            continue
+        fav_tried.add(dom)
+        if not ensure_favicon(dom):
+            missing.append(dom or "?")
 
     load_votes_snapshot()
     active = [d for d in deals if d["status"] != "expired"]
