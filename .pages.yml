@@ -674,6 +674,7 @@ content:
             - { value: "desec-free-dns-dedyn", label: "[德区]deSEC免费DNS托管：DNSSEC/API，.dedyn.io已暂停注册 · desec-free-dns-dedyn" }
             - { value: "google-colab-free-gpu", label: "[全球]Google Colab免费档：T4 GPU免费用，单次最长12小时、不保证有卡 · google-colab-free-gpu" }
             - { value: "dynv6-free-dynamic-dns", label: "[全球]dynv6免费动态DNS：dynv6.net等后缀，IPv4/IPv6双栈更新 · dynv6-free-dynamic-dns" }
+            - { value: "serv00-free-hosting", label: "[全球]Serv00免费主机：3GB SSD＋512MB内存、100个网站、16个数据库，免广… · serv00-free-hosting" }
             - { value: "cloudflare-workers-free", label: "[全球]Cloudflare Workers免费层 · cloudflare-workers-free" }
             - { value: "netlify-server-free-early-access", label: "[全球]Netlify Server Early Access期间免费：常驻Node服务、We… · netlify-server-free-early-access" }
             - { value: "aws-amplify-basic-free", label: "[全球]AWS Amplify Basic永久免费档：25个应用＋2个后端，用满暂停不扣费 · aws-amplify-basic-free" }

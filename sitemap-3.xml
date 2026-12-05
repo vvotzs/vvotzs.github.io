@@ -1424,6 +1424,24 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://bricksub.com/d/serv00-free-hosting/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/serv00-free-hosting/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/serv00-free-hosting/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/d/serv00-free-hosting/"/>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://bricksub.com/en/d/serv00-free-hosting/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/serv00-free-hosting/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/serv00-free-hosting/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/d/serv00-free-hosting/"/>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://bricksub.com/d/cloudflare-workers-ai-free-10k-neurons/</loc>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/cloudflare-workers-ai-free-10k-neurons/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/cloudflare-workers-ai-free-10k-neurons/"/>
@@ -4030,24 +4048,6 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/airhub-free-trial-200mb/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/d/airhub-free-trial-200mb/"/>
     <lastmod>2026-11-28</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.3</priority>
-  </url>
-  <url>
-    <loc>https://bricksub.com/d/expressvpn-topcashback-130/</loc>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/expressvpn-topcashback-130/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/expressvpn-topcashback-130/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/d/expressvpn-topcashback-130/"/>
-    <lastmod>2026-11-27</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.3</priority>
-  </url>
-  <url>
-    <loc>https://bricksub.com/en/d/expressvpn-topcashback-130/</loc>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/expressvpn-topcashback-130/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/expressvpn-topcashback-130/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/d/expressvpn-topcashback-130/"/>
-    <lastmod>2026-11-27</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>
