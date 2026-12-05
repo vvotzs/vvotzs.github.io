@@ -12681,5 +12681,20 @@
   ],
   "risk": "Data amounts are not published and vary; survey supply varies and you may be screened out after spending time; surveys collect personal data.",
   "source": "Moontel How it works page and FAQ (moontel.net/how-it-works, read 2026-12-05: a matched survey unlocks a permanent eSIM, you may be screened out, 218 countries, allowance varies by destination)"
+ },
+ "cuniq-esim-new-user-hk3-500mb": {
+  "title": "[Global] CUniq eSIM new users: 500MB global multi-area trial for HK$3 (1 day, until 12/31)",
+  "highlight": "China Unicom Hong Kong's CUniq eSIM welcome offer: new users get their first global multi-area eSIM (80+ areas) for HK$3, 500MB for 1 day",
+  "regions": "[Global] 80+ countries and areas",
+  "value": "500MB / 1 day · HK$3",
+  "content": "CUniq eSIM (China Unicom Hong Kong) welcome offer: during the promotion, new customers can buy their first 500MB Global Multi-Area eSIM (80+ areas, valid 1 day) for HK$3 through the CUniqGO app or website. One promotional purchase per customer; cannot be combined with other offers.",
+  "conditions": "New customers only, one purchase each; phone must support eSIM; cannot be combined with other offers.",
+  "steps": [
+   "Open the offer page or the CUniqGO app and create a new account",
+   "Pick the Global Multi-area Data Card (80+ areas) 1 day / 500MB and pay HK$3",
+   "Install the eSIM as guided and switch it on when you arrive"
+  ],
+  "risk": "Costs HK$3 and needs a payment method; 500MB for 1 day only covers emergencies; terms can change or end anytime.",
+  "source": "CUniq eSIM offer page terms (esim.cuniq.com, read 2026-12-05: first 500MB Global Multi-Area eSIM for HK$3, once per new customer, valid until 2026-12-31)"
  }
 }
