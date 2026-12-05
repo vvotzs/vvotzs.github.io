@@ -24,15 +24,15 @@ content:
         order: desc
     fields:
       - name: title
-        label: 标题
+        label: 🔍 标题（页面 H1 和搜索标题，建议 30 字内）
         type: string
         required: true
       - name: url
-        label: 网址名（只用英文小写、数字和 -，例：wise-card-guide，发布后别改）
+        label: 🔍 网址名（只用英文小写、数字和 -，例：wise-card-guide，发布后别改）
         type: string
         required: true
       - name: description
-        label: 摘要（搜索结果里显示，建议 120–156 字；不填就取正文第一段）
+        label: 🔍 描述（搜索结果里的那段话，建议 70–120 字；不填就取正文第一段）
         type: text
       - name: category
         label: 分类
@@ -680,21 +680,21 @@ content:
         type: boolean
         default: false
       - name: body
-        label: 正文（第一段是导语；用「标题 2」分小节）
+        label: 正文（🔍 第一段是导语，搜索引擎最看重；用「标题 2」分小节）
         type: rich-text
         options:
           media: false
       - name: title_en
-        label: 英文标题（可选，和英文正文都填才出英文页）
+        label: "🔍 EN · Title (H1 + search title, under 60 chars; fill Title and Body to publish the English page)"
         type: string
       - name: kicker_en
-        label: 英文小标签（可选，例：US CASHBACK GUIDE）
+        label: "EN · Kicker (optional, e.g. US CASHBACK GUIDE)"
         type: string
       - name: description_en
-        label: 英文摘要（可选）
+        label: "🔍 EN · Description (search snippet, 120–155 chars)"
         type: text
       - name: body_en
-        label: 英文正文（可选，小节结构要和中文一致）
+        label: "EN · Body (🔍 first paragraph is the intro; same sections as Chinese)"
         type: rich-text
         options:
           media: false
@@ -711,11 +711,11 @@ content:
       fields: [title, category, end, draft]
     fields:
       - name: title
-        label: 标题（例：[全球]Wajo：走邀请链接免费解锁 OG Fo）
+        label: 🔍 标题（页面 H1 和搜索标题，例：[全球]Wajo：走邀请链接免费解锁 OG Fo）
         type: string
         required: true
       - name: url
-        label: 网址名（英文小写、数字和 -，例：wajo-og-fo-invite；发布后别改）
+        label: 🔍 网址名（英文小写、数字和 -，例：wajo-og-fo-invite；发布后别改）
         type: string
         required: true
         pattern:
@@ -751,7 +751,7 @@ content:
         options:
           values: [真正免费, 免费试用, 需要充值, 需要交易量, 需要邀请条件]
       - name: highlight
-        label: 一句话亮点（卡片上显示）
+        label: 🔍 一句话亮点（卡片和搜索描述都用它）
         type: text
         required: true
       - name: regions
@@ -765,7 +765,7 @@ content:
         label: 截止日期（长期有效就留空）
         type: date
       - name: body
-        label: 详细介绍
+        label: 🔍 详细介绍（正文第一段）
         type: text
         required: true
       - name: conditions
@@ -789,27 +789,27 @@ content:
         default: false
       # 英文版：全部写齐才上线（英文页不能出现中文）；不会写就留空，交给 Hark 补
       - name: title_en
-        label: 英文标题（英文这几项写齐才上线，留空等 Hark 补）
+        label: "🔍 EN · Title (H1 + search title; all EN fields needed to publish, leave blank for Hark)"
         type: string
       - name: value_en
-        label: 英文到手价值
+        label: "EN · Value"
         type: string
       - name: highlight_en
-        label: 英文亮点
+        label: "🔍 EN · Highlight (card + search description)"
         type: text
       - name: regions_en
-        label: 英文适用地区
+        label: "EN · Regions"
         type: string
       - name: body_en
-        label: 英文介绍
+        label: "🔍 EN · Body (intro paragraph)"
         type: text
       - name: conditions_en
-        label: 英文参与条件
+        label: "EN · Requirements"
         type: text
       - name: steps_en
-        label: 英文步骤（每步一项）
+        label: "EN · Steps (one per item)"
         type: string
         list: true
       - name: risk_en
-        label: 英文风险与注意
+        label: "EN · Risks"
         type: text
