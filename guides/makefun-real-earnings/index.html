@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <title>make.fun 真实收益：中位数 $2，值不值得做（2026-12） · 羊毛情报局</title>
-<meta name="description" content="make.fun 官方账本显示 11/9 以来已发 $35,013.09 USDC 给 2,911 个账号，单笔最高 $500，中位数却只有 $2。这页按账本拆开平均奖金、钱从哪来、哪类悬赏奖金集中，再讲怎么参加、怎么领 USDC、要自己承担哪些成本。">
+<meta name="description" content="make.fun 官方账本显示累计已发 $35,013.09 USDC 给 2,911 个账号，单笔最高 $500，中位数却只有 $2。这页按账本拆开平均奖金、钱从哪来、哪类悬赏奖金集中，再讲怎么参加、怎么领 USDC、要自己承担哪些成本。">
 <meta name="author" content="羊毛情报局">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="theme-color" content="#FAF4EC">
@@ -17,7 +17,7 @@
 <meta property="og:locale" content="zh_CN">
 <meta property="og:locale:alternate" content="en_US">
 <meta property="og:title" content="make.fun 真实收益：中位数 $2，值不值得做（2026-12） · 羊毛情报局">
-<meta property="og:description" content="make.fun 官方账本显示 11/9 以来已发 $35,013.09 USDC 给 2,911 个账号，单笔最高 $500，中位数却只有 $2。这页按账本拆开平均奖金、钱从哪来、哪类悬赏奖金集中，再讲怎么参加、怎么领 USDC、要自己承担哪些成本。">
+<meta property="og:description" content="make.fun 官方账本显示累计已发 $35,013.09 USDC 给 2,911 个账号，单笔最高 $500，中位数却只有 $2。这页按账本拆开平均奖金、钱从哪来、哪类悬赏奖金集中，再讲怎么参加、怎么领 USDC、要自己承担哪些成本。">
 <meta property="og:url" content="https://bricksub.com/guides/makefun-real-earnings/">
 <meta property="og:image" content="https://bricksub.com/assets/og/guides/makefun-real-earnings.jpg?v=6beb0fd0">
 <meta property="og:image:width" content="1200">
@@ -29,7 +29,7 @@
 <meta property="article:section" content="Crypto 空投与积分">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="make.fun 真实收益：中位数 $2，值不值得做（2026-12） · 羊毛情报局">
-<meta name="twitter:description" content="make.fun 官方账本显示 11/9 以来已发 $35,013.09 USDC 给 2,911 个账号，单笔最高 $500，中位数却只有 $2。这页按账本拆开平均奖金、钱从哪来、哪类悬赏奖金集中，再讲怎么参加、怎么领 USDC、要自己承担哪些成本。">
+<meta name="twitter:description" content="make.fun 官方账本显示累计已发 $35,013.09 USDC 给 2,911 个账号，单笔最高 $500，中位数却只有 $2。这页按账本拆开平均奖金、钱从哪来、哪类悬赏奖金集中，再讲怎么参加、怎么领 USDC、要自己承担哪些成本。">
 <meta name="twitter:image" content="https://bricksub.com/assets/og/guides/makefun-real-earnings.jpg?v=6beb0fd0">
 <meta name="twitter:image:alt" content="make.fun 真实收益：中位数 $2，值不值得做（2026-12） · 羊毛情报局">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
@@ -47,7 +47,7 @@
 "@type": "Article",
 "@id": "https://bricksub.com/guides/makefun-real-earnings/#article",
 "headline": "make.fun 真实收益：官方账本看平均奖金、中位数，值不值得做（2026-12）",
-"description": "make.fun 官方账本显示 11/9 以来已发 $35,013.09 USDC 给 2,911 个账号，单笔最高 $500，中位数却只有 $2。这页按账本拆开平均奖金、钱从哪来、哪类悬赏奖金集中，再讲怎么参加、怎么领 USDC、要自己承担哪些成本。",
+"description": "make.fun 官方账本显示累计已发 $35,013.09 USDC 给 2,911 个账号，单笔最高 $500，中位数却只有 $2。这页按账本拆开平均奖金、钱从哪来、哪类悬赏奖金集中，再讲怎么参加、怎么领 USDC、要自己承担哪些成本。",
 "inLanguage": "zh-CN",
 "datePublished": "2026-12-05",
 "dateModified": "2026-12-05",
@@ -173,7 +173,6 @@ width="30" height="30" decoding="async">
 (function(){
 var m=document.getElementById('gi-modal'),q=document.getElementById('q'),res=document.getElementById('gi-res'),
 emp=document.getElementById('gi-empty'),data=null,req=null,last=null;
-/* 全部指南的轻量数据：第一次点搜索 / 专题筛选时才取（专题筛选脚本也走这里） */
 window.__giLoad=function(){
 if(data)return Promise.resolve(data);
 if(!req)req=fetch(m.getAttribute('data-src')).then(function(r){return r.json();}).then(function(j){data=j;return j;}).catch(function(){req=null;return [];});

@@ -6,7 +6,8 @@
 
   · 详情页（`d/<id>/`、`en/d/<id>/`）：必须有 WebPage + BreadcrumbList；2026-12-05 起**不得**出现
     Product / Offer（优惠不是在售商品，GSC 商家信息会报缺运费 / 退货政策）；
-    有参与步骤的页面还必须有 HowTo（name / description / step[] 每步为 HowToStep + text）；
+    有参与步骤的进行中页面还必须有 HowTo（name / description / step[] 每步为 HowToStep + text），
+    已归档页面不得带 HowTo（2026-12-05 起）；
   · 全站：任何页面都不得出现 Product / Offer；BreadcrumbList 每项 item 必须以 https://bricksub.com/ 开头；
   · 分类目录页（`category/<slug>/`、`en/category/<slug>/`）：CollectionPage + ItemList；
   · 常青指南页（`guides/<slug>/`、`en/guides/<slug>/`）：Article + BreadcrumbList；
@@ -41,8 +42,18 @@ _LD_RE = re.compile(
 
 
 _DESC_RE = re.compile(r'<meta name="description" content="([^"]*)"')
+_MONTH = (
+    r"(?:Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|June?|July?|Aug(?:ust)?"
+    r"|Sep(?:t|tember)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)"
+)
+# 2026-12-05 审计：只抓 2026-12-28 会漏掉 12/28、12 月 28 日、28 Dec / Dec 28 这几种写法，一并收进来。
+# M/D 前后不能贴着数字、斜杠、小数点或货币符号（「$7.50/30 天」「24/7」「5/10/15GB」「40/43」不算日期）。
 _DATE_RE = re.compile(
-    r"20\d\d-\d\d-\d\d|\b\d{1,2} (?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]* 20\d\d"
+    r"20\d\d-\d\d-\d\d"
+    r"|(?<![\d/.$£€¥])(?:0?[1-9]|1[0-2])/(?:0?[1-9]|[12]\d|3[01])(?![\d/%])"
+    r"|\d{1,2}\s*月\s*\d{1,2}\s*[日号]"
+    r"|\b\d{1,2} " + _MONTH + r"\b"
+    r"|\b" + _MONTH + r"\.? \d{1,2}(?![\d:])\b"
 )
 # 截止 / 起止日属于优惠事实，允许写进描述；核验日、「某天仍在线」这类会过期的日期不允许
 _DEADLINE_CUE = re.compile(r"(至|截至|截止|到|前|起|until|till|through|ends?|by|before|from)\s*$", re.I)
@@ -279,6 +290,9 @@ def check_jsonld(
         for crumb in [n for node in objects for n in _walk_type(node, "BreadcrumbList")]:
             elems = crumb.get("itemListElement")
             for el in elems if isinstance(elems, list) else []:
+                if isinstance(el, dict) and "item" not in el and rel.startswith(("d/", "en/d/")):
+                    # 2026-12-05 审计：详情页面包屑末项也要带 item（当前页网址）
+                    errors.append(f"{rel}：BreadcrumbList 第 {el.get('position')} 项缺 item")
                 if not isinstance(el, dict) or "item" not in el:
                     continue
                 item = el["item"]
@@ -304,6 +318,8 @@ def check_jsonld(
             howtos = [n for node in objects for n in _walk_type(node, "HowTo")]
             if expected.get(rel) and not howtos:
                 errors.append(f"{rel}：有参与步骤但没有 HowTo 结构化数据")
+            if rel in expected and not expected[rel] and howtos and "dp-note is-archive" in text:
+                errors.append(f"{rel}：已归档条目不应再带 HowTo")
             for howto in howtos:
                 errors += [f"{rel}：{msg}" for msg in _howto_errors(howto)]
             if "BreadcrumbList" not in types:
@@ -361,13 +377,17 @@ def check_jsonld(
 
 
 def expected_howto(deals: list[dict], en_map: dict) -> dict[str, bool]:
-    """哪些详情页应当带 HowTo：中文看 steps，英文看翻译（缺翻译时回退中文）。"""
+    """哪些详情页应当带 HowTo：中文看 steps，英文看翻译（缺翻译时回退中文）。
+
+    已归档条目（status == expired）2026-12-05 起不输出 HowTo：值为 False 且不得出现 HowTo。
+    """
     out: dict[str, bool] = {}
     for deal in deals:
         deal_id = deal["id"]
-        out[f"d/{deal_id}/index.html"] = bool(deal.get("steps"))
+        live = deal.get("status") != "expired"
+        out[f"d/{deal_id}/index.html"] = live and bool(deal.get("steps"))
         en_steps = en_map.get(deal_id, {}).get("steps") or deal.get("steps")
-        out[f"en/d/{deal_id}/index.html"] = bool(en_steps)
+        out[f"en/d/{deal_id}/index.html"] = live and bool(en_steps)
     return out
 
 

@@ -196,7 +196,6 @@ width="30" height="30" decoding="async">
 (function(){
 var m=document.getElementById('gi-modal'),q=document.getElementById('q'),res=document.getElementById('gi-res'),
 emp=document.getElementById('gi-empty'),data=null,req=null,last=null;
-/* 全部指南的轻量数据：第一次点搜索 / 专题筛选时才取（专题筛选脚本也走这里） */
 window.__giLoad=function(){
 if(data)return Promise.resolve(data);
 if(!req)req=fetch(m.getAttribute('data-src')).then(function(r){return r.json();}).then(function(j){data=j;return j;}).catch(function(){req=null;return [];});

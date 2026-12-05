@@ -1835,6 +1835,24 @@ def brand_name(deal: dict, en: dict | None = None, is_en: bool = False) -> str:
     return re.sub(r"\s*\(([^()]*)\)", r" (\1)", raw).strip()
 
 
+def search_brand_en(deal: dict, en: dict | None = None) -> str:
+    """英文搜索索引里的品牌词（2026-12-05 审计：英文索引不留全角括号与韩文商户名）。
+
+    有 brand_en 用 brand_en；否则把品牌名按括号拆开（全角括号先统一成半角），只留纯 ASCII 的段：
+    「mobi（kt M모바일）」→「mobi」，「우리WON모바일 (Woori Bank)」→「Woori Bank」，
+    「Cloady（NeptoLab）」→「Cloady (NeptoLab)」。一段都不剩（「A모바일（에이모바일）」）就不写品牌，
+    英文标题里本来就有英文名（A Mobile）。
+    """
+    if (en or {}).get("brand_en"):
+        return brand_name(deal, en, True)
+    raw = str(ascii_punct(str(deal.get("brand") or "")))
+    segs = [x.strip() for x in re.split(r"[()]", raw) if x.strip()]
+    keep = [x for x in segs if all(0x20 <= ord(ch) < 0x7F for ch in x)]
+    if not keep:
+        return ""
+    return keep[0] + "".join(f" ({x})" for x in keep[1:])
+
+
 def fav_html(deal: dict, size: int, en: dict | None = None) -> str:
     """站点图标：构建时已落地的用 <img>（WebP）；个别域名下载不到就直接给字母块，避免页面上出现 404。"""
     name = fav_name(deal.get("domain", ""))
@@ -2712,7 +2730,8 @@ def render_deal_page(deal: dict, en: dict, lang: str, today, en_map: dict, relat
                     "name": cat_plain,
                     "item": cat_url(cat, lang) if cat in CAT_META else SITE_URL + ("en/" if is_en else "") + "#" + cat,
                 },
-                {"@type": "ListItem", "position": 3, "name": title_text},
+                # 2026-12-05 审计：末项也带 item（当前页规范网址），GSC 面包屑不再报缺 item
+                {"@type": "ListItem", "position": 3, "name": title_text, "item": canon},
             ],
         },
     ]
@@ -2720,11 +2739,13 @@ def render_deal_page(deal: dict, en: dict, lang: str, today, en_map: dict, relat
     # 2026-12-05 GSC「商家信息」报错：优惠详情页不是在售商品，不再输出 Product / Offer
     # （以前是 price 0、没有运费 / 退货政策，Merchant listings 一律判错）。
     # 保留 WebPage（name / description）+ BreadcrumbList + HowTo。
-    # HowTo：只要这一条有参与步骤就额外输出一份。
+    # HowTo：只要这一条有参与步骤就额外输出一份；已归档条目不再输出（2026-12-05 审计：
+    # 活动已结束，「怎么参加」的步骤不再成立。Google 自 2023-09 起已不展示 HowTo 富结果，
+    # 进行中条目是否也去掉待站长定）。
     # step 里的 text 用同一条清洗过的步骤文案；整段 JSON 最后统一把 `</` 转成 `<\/`，
     # 所以步骤里出现 `</script>` 之类也不会提前结束 JSON-LD 块。
     howto_steps = [re.sub(r"\s+", " ", str(s)).strip() for s in steps if str(s).strip()]
-    if howto_steps:
+    if howto_steps and not expired:
         ld.append(
             {
                 "@context": "https://schema.org",
@@ -3069,6 +3090,36 @@ def _desc_repair(text: str, end: str) -> str:
     return _desc_close(_desc_finish(text, end), end)
 
 
+# 2026-12-05 审计：中文详情页描述里的 ISO 日期（2026-11-12 / 11-30）改写成站内惯用的 M/D
+# （「11/12–11/30」「12/18 前」）；当年的日期省掉年份，跨年的写成 2027/2/1。只改描述素材，
+# 页面正文、起止时间块、JSON-LD 的 datePublished / dateModified 照旧用 ISO。
+_DESC_ISO_RE = re.compile(r"(?<![\d/])(20\d\d)-(\d\d)-(\d\d)(?![\d])")
+# 区间后半截只写了「MM-DD」（「11/12 12:00至11-30 23:59」）
+_DESC_RANGE_MD_RE = re.compile(
+    r"((?<![\d/])\d{1,2}/\d{1,2}(?: \d{1,2}:\d\d)?\s*(?:至|到|–|—|~)\s*)(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])(?![\d-])"
+)
+# 单写的「11-18 起」「12-03 宣布」：只认后面紧跟起止词 / 时刻的，避开「10-12 周」这类区间
+_DESC_BARE_MD_RE = re.compile(
+    r"(?<![\d\-/.:])(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])(?=\s*(?:起|前|至|到|截止|宣布|发布|上线|\d{1,2}:\d\d))"
+)
+
+
+def zh_desc_dates(text: str) -> str:
+    """中文描述素材里的 ISO 日期改成 M/D（同年省年份）。"""
+    if not text:
+        return text
+    year = today_local().year
+
+    def iso(m: re.Match) -> str:
+        y, mo, d = m.groups()
+        md = f"{int(mo)}/{int(d)}"
+        return md if int(y) == year else f"{y}/{md}"
+
+    text = _DESC_ISO_RE.sub(iso, text)
+    text = _DESC_RANGE_MD_RE.sub(lambda m: f"{m.group(1)}{int(m.group(2))}/{int(m.group(3))}", text)
+    return _DESC_BARE_MD_RE.sub(lambda m: f"{int(m.group(1))}/{int(m.group(2))}", text)
+
+
 def seo_description(*parts: str) -> str:
     """详情页 meta description：导语打头，补到 120–156 字并以句末标点收尾。
 
@@ -3083,6 +3134,8 @@ def seo_description(*parts: str) -> str:
     """
     is_en = CUR_LANG == "en"
     end = "." if is_en else "。"
+    if not is_en:
+        parts = tuple(zh_desc_dates(x) for x in parts)
     kept = [c for c in (_desc_finish(x, end) for x in _desc_chunks(parts, is_en)) if c]
     if not kept:
         return ""
@@ -3599,16 +3652,31 @@ def _suffix(is_en: bool) -> str:
     return " · " + _SITE_NAMES["en" if is_en else "zh"]
 
 
-def titled(body_full: str, is_en: bool) -> str:
+def titled(body_full: str, is_en: bool, cap: float | None = None) -> str:
     """详情页 <title>：在总宽度上限内尽量带站名后缀。"""
-    cap = _TITLE_MAX["en" if is_en else "zh"]
+    if cap is None:
+        cap = _TITLE_MAX["en" if is_en else "zh"]
     budget = cap - _title_width(_suffix(is_en), is_en)
     body = short_title(body_full, is_en, budget)
     if _title_width(body, is_en) <= budget and _title_width(body, is_en) >= 0.6 * min(
         budget, _title_width(re.sub(r"\s+", " ", body_full).strip(), is_en)
     ):
         return body + _suffix(is_en)
-    return short_title(body_full, is_en)
+    return short_title(body_full, is_en, cap)
+
+
+def list_title(full: str, is_en: bool, prefix: str = "") -> str:
+    """分类页 / 指南汇总（含分页）/ 归档页的 <title>：与详情页同一套 _TITLE_MAX 收口（2026-12-05 审计）。
+
+    文案里自带「 · 站名」后缀的走 titled()（放不下就去后缀、正文按词收短）；不带后缀的只收短正文。
+    分页前缀（「第 2 页 · 」/「Page 2 · 」）先占宽度，保证各页标题互不重复。
+    """
+    full = re.sub(r"\s+", " ", str(full or "")).strip()
+    cap = _TITLE_MAX["en" if is_en else "zh"] - _title_width(prefix, is_en)
+    suffix = _suffix(is_en)
+    if full.endswith(suffix):
+        return prefix + titled(full[: -len(suffix)].rstrip(), is_en, cap)
+    return prefix + short_title(full, is_en, cap)
 
 
 def brand_title(body: str, site_name: str, is_en: bool) -> str:
@@ -4980,6 +5048,10 @@ SECTION_GUIDE_FALLBACK: dict[str, dict[str, tuple[str, ...]]] = {
     "esim": {"free": ("free-esim-trials",)},
 }
 
+# 2026-12-05 站长：eSIM 分类的每个详情页（中英、含归档）都挂「免费 eSIM 盘点」指南；
+# 已被别的指南点名或已按小节兜底的，追加在后面（去重），不替换原有的那张。
+CATEGORY_GUIDE_ALWAYS: dict[str, tuple[str, ...]] = {"esim": ("free-esim-trials",)}
+
 _DEAL_SECTION: dict[str, str] = {}
 
 
@@ -5008,7 +5080,8 @@ def fallback_guide_slugs(deal: dict, today) -> list[str]:
 
 def deal_guide_cards(deal_id: str, lang: str, deal: dict | None = None, today=None) -> str:
     """详情页底部的「所在指南」入口卡：哪些指南引用了这条，就按 GUIDES 顺序挂哪几张；
-    一篇都没引用时，按小节兜底挂 1 张主题指南（SECTION_GUIDE_FALLBACK）。"""
+    一篇都没引用时，按小节兜底挂 1 张主题指南（SECTION_GUIDE_FALLBACK）；
+    CATEGORY_GUIDE_ALWAYS 里的分类指南再追加在后面（去重）。"""
     global _DEAL_GUIDES
     if _DEAL_GUIDES is None:
         _DEAL_GUIDES = {}
@@ -5018,9 +5091,13 @@ def deal_guide_cards(deal_id: str, lang: str, deal: dict | None = None, today=No
             _guide_deal_ids(guide.get("table", []), ids)
             for ref in dict.fromkeys(ids):
                 _DEAL_GUIDES.setdefault(ref, []).append(guide_slug)
-    slugs = _DEAL_GUIDES.get(deal_id, [])
+    slugs = list(_DEAL_GUIDES.get(deal_id, []))
     if not slugs and deal is not None:
         slugs = fallback_guide_slugs(deal, today or today_local())
+    if deal is not None:
+        for extra in CATEGORY_GUIDE_ALWAYS.get(str(deal.get("category") or ""), ()):
+            if extra in GUIDES and extra not in slugs:
+                slugs.append(extra)
     if not slugs:
         return ""
     is_en = lang == "en"
@@ -5053,7 +5130,7 @@ def render_category_page(
     pick = 1 if is_en else 0
     meta = CATEGORY_PAGE[slug]
     h1 = meta["h1"][pick]
-    seo_title = meta["title"][pick]
+    seo_title = list_title(meta["title"][pick], is_en)
     lead = meta["lead"][pick]
     desc = fit_description(meta["desc"][pick])
     # 面包屑的当前页用「短分类名」，避免和下面一模一样的 H1 长尾标题重复
@@ -5595,6 +5672,8 @@ def gi_search_parts(lang: str) -> tuple[str, str]:
         f'<button class="search-btn gi-search-btn" id="gi-open" type="button" aria-haspopup="dialog" aria-label="{e(title)}">'
         f'<span class="sb-q">{icon("search")}<span class="sb-text">{e(ph)}</span></span><kbd>⌘K</kbd></button>'
     )
+    # 内联脚本里的 window.__giLoad：全部指南的轻量数据，第一次点搜索 / 专题筛选时才取（专题筛选脚本也走这里）。
+    # 注释留在 Python 里，不进产物（2026-12-05 审计：英文页内联 JS 不留中文注释）。
     modal = f"""<div class="modal gi-modal" id="gi-modal" role="dialog" aria-modal="true" aria-hidden="true" aria-label="{e(title)}" data-src="{gi_url}">
   <div class="modal-bg" data-close></div>
   <div class="sheet">
@@ -5608,7 +5687,6 @@ def gi_search_parts(lang: str) -> tuple[str, str]:
 (function(){{
   var m=document.getElementById('gi-modal'),q=document.getElementById('q'),res=document.getElementById('gi-res'),
       emp=document.getElementById('gi-empty'),data=null,req=null,last=null;
-  /* 全部指南的轻量数据：第一次点搜索 / 专题筛选时才取（专题筛选脚本也走这里） */
   window.__giLoad=function(){{
     if(data)return Promise.resolve(data);
     if(!req)req=fetch(m.getAttribute('data-src')).then(function(r){{return r.json();}}).then(function(j){{data=j;return j;}}).catch(function(){{req=null;return [];}});
@@ -6708,11 +6786,11 @@ def render_guides_index_page(today, lang: str, deals_by_id: dict | None = None, 
     og_image = OG_IMAGE_EN if is_en else OG_IMAGE
     og_locale = "en_US" if is_en else "zh_CN"
     og_locale_alt = "zh_CN" if is_en else "en_US"
-    seo_title = ui("gi_title")
+    seo_title = list_title(ui("gi_title"), is_en)
     desc = fit_description(ui("gi_desc"))
     if page > 1:
         pg = f"Page {page}" if is_en else f"第 {page} 页"
-        seo_title = f"{pg} · {seo_title}"
+        seo_title = list_title(ui("gi_title"), is_en, f"{pg} · ")
         desc = fit_description(f"{pg} · {ui('gi_desc')}")
     h1 = ui("gi_h1")
     # dateModified：各篇指南 dateModified 里最晚的一天（与 sitemap lastmod 一致），不再写「今天」
@@ -6973,7 +7051,7 @@ def render_archive_page(archived: list[dict], en_map: dict, today, lang: str) ->
     is_en = lang == "en"
     pick = 1 if is_en else 0
     n = len(archived)
-    seo_title = U["archive_title"][pick]
+    seo_title = list_title(U["archive_title"][pick], is_en)
     h1 = U["archive_h1"][pick]
     lead = U["archive_lead"][pick].format(n=n)
     desc = fit_description(U["archive_desc"][pick])
@@ -7991,7 +8069,7 @@ def main() -> None:
             if is_en:
                 title = en.get("title") or deal.get("title", "")
                 words = (
-                    en.get("brand_en") or deal.get("brand", ""),
+                    search_brand_en(deal, en),
                     en.get("regions") or deal.get("regions", ""),
                     COST_EN.get(deal.get("cost", ""), ""),
                     (en.get("highlight") or "")[:SEARCH_HIGHLIGHT_CHARS],

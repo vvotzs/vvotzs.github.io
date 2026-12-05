@@ -8694,7 +8694,8 @@ GUIDE_AI_STARTUP_CREDITS: dict = {
 # 第二轮清单 → 领取步骤 → 限制与待核实 → 来源 → 站内相关。事实只取 Digiarty 官方活动页
 # winxdvd.com/giveaway/advent-calendar.htm（2026-12-05 实读：两轮 Dec 1–14 / Dec 15–28、13 个合作品牌
 # 20 款 + WinXDVD 自家 2 款、标称总值 $1029、截止 Monday, December 28, 2026, 11:59 p.m. PST、
-# 各赠品授权与领取说明弹窗）。限时内容：截止日写进标题与结论，口径同条目标题的「（至12/xx）」。
+# 各赠品授权与领取说明弹窗）。限时内容：截止日写进标题与结论，口径同条目标题的「（至12/xx）」；
+# meta description 不写死日期（2026-12-05 审计：日期只放标题 / 正文 / 日期字段）。
 # 页内 Winxvideo AI $39.95 终身版是付费促销，只点明、不放购买链接。MediaTrans 赠品版版本号、
 # WinX DVD Copy Pro 的授权条款、两轮切换的具体时刻等官方未写明的写「待核实」。不写站长实测，不放推广链接。
 GUIDE_WINXDVD_XMAS: dict = {
@@ -8714,11 +8715,10 @@ GUIDE_WINXDVD_XMAS: dict = {
         "WinXDVD Christmas Giveaway 2026: 22 Free Apps Until Dec 28",
     ),
     "desc": (
-        "Digiarty（WinXDVD）圣诞日历 2026 联合 13 个品牌送 22 款 Windows 软件，分两轮：12/1–14 主打 WinX MediaTrans"
-        "，12/15–28 主打 WinX DVD Copy Pro，美西时间 12/28 23:59 截止。这页按官方活动页列出每款的授权时长、更新规则"
-        "与领取方式。",
-        "Digiarty's WinXDVD Christmas giveaway hands out 22 Windows apps in two rounds until 28 Dec 2026, 11:59 p.m"
-        ". PST. License terms and how to claim each one.",
+        "Digiarty（WinXDVD）圣诞日历 2026 联合 13 个品牌送 22 款 Windows 软件，分两轮：第一轮主打 WinX MediaTrans"
+        "，第二轮主打 WinX DVD Copy Pro。这页按官方活动页列出每款的授权时长、更新规则与领取方式。",
+        "Digiarty's WinXDVD Christmas giveaway hands out 22 Windows apps from 13 brands in two rounds. License terms "
+        "and how to claim each one.",
     ),
     "kicker": ("软件限免 · 限时活动", "SOFTWARE FREEBIES · LIMITED TIME"),
     "crumb": ("WinXDVD 圣诞日历 2026", "WinXDVD Christmas giveaway"),
@@ -9285,7 +9285,7 @@ GUIDE_MAKEFUN_EARNINGS: dict = {
         "make.fun Real Earnings: Payouts, Median and Is It Legit",
     ),
     "desc": (
-        "make.fun 官方账本显示 11/9 以来已发 $35,013.09 USDC 给 2,911 个账号，单笔最高 $500，中位数却只有 $2。这页"
+        "make.fun 官方账本显示累计已发 $35,013.09 USDC 给 2,911 个账号，单笔最高 $500，中位数却只有 $2。这页"
         "按账本拆开平均奖金、钱从哪来、哪类悬赏奖金集中，再讲怎么参加、怎么领 USDC、要自己承担哪些成本。",
         "make.fun's ledger: $35,013.09 in USDC to 2,911 accounts, a $500 top payout and a $2 median. Who funds it, "
         "how to claim USDC and what entering costs.",
