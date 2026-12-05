@@ -2057,7 +2057,7 @@ def card(deal: dict, en: dict, today) -> str:
     # 2026-12-05 Jun：首页卡片不再显示地区说明（region_text_* 只给展开详情里的「适用地区」用），
     # 收起态只留亮点；地区代码仍在标题小标里。row3 只剩截止（归档条目）+ 大陆可用 + 官网/原文 + 详情，靠右。
     dl_html = deadline_html(deal, today)
-    # 2026-12-05 Jun：「官网 / 原文 ↗」挪到金额正下方（.vcol），「详情 ⌄」按钮删除（点卡片头部开合），
+    # 2026-12-05 Jun（20:58 更正）：「官网 / 原文 ↗」放在金额正上方、与标题首行对齐（.vcol），「详情 ⌄」按钮删除（点卡片头部开合），
     # 「大陆可用」并进第 2 行门槛小标后；第 3 行只剩归档条目的截止字样，其余卡片没有第 3 行。
     row3_html = f'<div class="row3">{dl_html}</div>' if dl_html else ""
 
@@ -2134,7 +2134,7 @@ def card(deal: dict, en: dict, today) -> str:
       <div class="card-body">
         <div class="row1">
           <h3>{title_html}</h3>
-          <div class="vcol">{badge_html}{go_html}</div>
+          <div class="vcol">{go_html}{badge_html}</div>
         </div>
         <p class="row2"><span class="tag {cost_cls}">{bi(e(cost), e(COST_EN.get(cost, cost)))}</span>{cn_badge(deal, CUR_LANG == 'en', sep=False, bare=True)}{aff_html}{caut_html(deal)}{bi(hl_zh, hl_en)}</p>
         {row3_html}
