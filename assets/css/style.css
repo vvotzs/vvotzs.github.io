@@ -1109,10 +1109,6 @@ html:not(.js) .module:not(.hot-strip) .pager-bar{
 }
 .row3 .sep{ opacity: .5; }
 .deadline{ white-space: nowrap; }
-/* 2026-12-05 Jun：收起态卡片不显示剩余天数 / 截止日（只有已结束的「X结束」保留）；
-   展开后照旧出现在第 3 行。.dl-live 后面紧跟的「·」分隔符一起藏，地区说明顶到行首。 */
-.card:not(.open) .row3 .dl-live,
-.card:not(.open) .row3 .dl-live + .sep{ display: none; }
 .deadline.hot{ color: var(--warn-text); font-weight: 600; }
 .row3 .grow{ flex: 1 1 auto; min-width: 6px; }
 
@@ -1208,39 +1204,6 @@ html:not(.js) .module:not(.hot-strip) .pager-bar{
 .detail-tags .dcheck.wait{ color: var(--ink-4); }
 .detail-tags .dcheck .ic3d{ width: 12.5px; height: 12.5px; vertical-align: -2.5px; margin-right: 2px; }
 
-/* 实际价值：小字标签后紧跟金额，宽度随内容收缩（长串也不越过右边框）；
-   金额只在「/」「·」「→」「；」「（」处折行，单个金额不拆开 */
-.dval{
-  grid-column: 1 / -1;
-  justify-self: start;
-  max-width: 100%;
-  min-width: 0;
-  font-family: var(--mono);
-  font-size: 10.5px;
-  line-height: 1.32;
-  padding: 2px 8px;
-  border-radius: 11px;
-  color: #E65100;
-  background: #FFF1E6;
-  border: 1px solid #FFCBA8;
-  white-space: normal;
-  word-break: normal;
-  overflow-wrap: break-word;
-  font-feature-settings: "tnum";
-}
-.dval-k{
-  font-family: var(--font);
-  font-size: 9px;
-  color: var(--accent-text);
-  opacity: .9;
-  white-space: nowrap;
-  margin-right: 3px;
-}
-.dval strong{ font-weight: 700; color: #E65100; }
-/* 单个价值块：块内空格是 nbsp（构建时焊死），所以优先整块挪到下一行，
-   只有当整块本身比气泡还宽（英文长句说明、无空格长串）时才在块内折行 */
-.dval-t{ white-space: normal; word-break: normal; overflow-wrap: break-word; }
-.dval-s{ opacity: .45; }
 
 /* 卡片行内的截止沙漏：只在展开态出现。收起态连占位都没有（display:none），
    所以首屏行高、行宽、换行位置与原来一模一样。 */
@@ -2605,13 +2568,9 @@ footer{
     font-size: 13px;
     line-height: 1.4;
   }
-  /* 手机端徽标条更紧凑：类别 / 实际价值 / 门槛 挤得进一行多一点，
-     多币种价值在气泡内部换行，不越过卡片右边界 */
+  /* 手机端徽标条更紧凑：类别 / 门槛 / 核验挤得进一行 */
   .detail-tags{ gap: 4px 6px; }
   .detail-tags .dtag{ font-size: 11px; padding: 2px 7px; }
-  .dval{ font-size: 11.5px; padding: 2px 7px; line-height: 1.35; }
-  .dval-k{ font-size: 10px; margin-right: 3px; }
-  .dval strong{ font-size: 12px; }
   .detail-tags .dcheck{ font-size: 11px; }
   .detail-tags .dcheck .ic3d{ width: 12.5px; height: 12.5px; vertical-align: -3px; margin-right: 2px; }
   .field dt{ font-size: 10.5px; margin-bottom: 1px; }
@@ -3540,7 +3499,6 @@ display:block 会盖掉 hidden 属性，所以下面这条 [hidden] 必须留着
   border: 1px solid #FCD9B6; background: #FFF1E6; color: #9A4A10;
   font-size: 10px; font-weight: 600;
 }
-.dp-val{ color: var(--accent-text); font-size: 12px; }
 .dp-ok{ color: var(--caramel); }
 .dp-wait{ color: var(--ink-4); }
 /* 详情页「截止时间」前的 3D 沙漏：行内排字块，与 12.3px 的日期基线对齐 */

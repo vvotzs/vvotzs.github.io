@@ -1243,29 +1243,18 @@ def end_day(deal: dict, today=None) -> tuple[str, str]:
 
 
 def deadline_html(deal: dict, today) -> str:
-    # 行内那枚 3D 沙漏只在卡片展开后才出现（CSS `.card.open .dl-hg`）：
-    # 收起态的行高与行宽保持原样，首屏零增高，也不会把「剩余天数」挤到换行。
-    hg = icon3d("hourglass", "hg-i dl-hg")
+    """首页卡片第 3 行的截止信息。
+
+    2026-12-05 Jun：首页卡片收起、展开都不再显示截止日 / 剩余天数 / 长期有效
+    （剩余天数挪到详情页会标下）。只有已结束的条目保留「X结束 / Ended X」，归档卡照旧。
+    行内 3D 沙漏只在卡片展开后出现（CSS `.card.open .dl-hg`）。
+    """
     end = parse_date(deal.get("end", ""))
-    if not end:
-        return f'<span class="deadline dl-live">{hg}{ui("ongoing")}</span>'
-    if end < today:
-        dz, de = end_day(deal, today)
-        return f'<span class="deadline">{hg}{bi(dz + "结束", "Ended " + de)}</span>'
-    # left 是「今天之后还剩几个自然日」：0 = 今天截止、1 = 明天截止。
-    # 原来写成 left <= 1 会把「明天截止」也说成今天，用户会当成最后一天。
-    left = (end - today).days
-    if left == 0:
-        return f'<span class="deadline dl-live hot">{hg}{ui("ends_today")}</span>'
-    if left == 1:
-        return f'<span class="deadline dl-live hot">{hg}{ui("ends_tomorrow")}</span>'
-    if left <= 30:
-        return (
-            f'<span class="deadline dl-live hot">{hg}'
-            f'{bi(f"剩{left}天 · {end_day(deal, today)[0]}", f"{left} days left · {end_day(deal, today)[1]}")}</span>'
-        )
+    if not end or end >= today:
+        return ""
+    hg = icon3d("hourglass", "hg-i dl-hg")
     dz, de = end_day(deal, today)
-    return f'<span class="deadline dl-live">{hg}{bi(dz + "截止", "Ends " + de)}</span>'
+    return f'<span class="deadline">{hg}{bi(dz + "结束", "Ended " + de)}</span>'
 
 
 def added_day(deal: dict, today) -> str:
@@ -1633,6 +1622,11 @@ def region_code_of(deal: dict) -> str:
     return region_code(region_bracket(deal.get("regions", "")))
 
 
+def title_region_code(deal: dict) -> str:
+    """标题前地区小标签的代码：一律按中文标题的方括号算，英文页（[Global] / [Japan]…）同样出代码。"""
+    return region_code(title_parts(deal.get("title", ""))[0])
+
+
 def region_value_html(code: str, note: str) -> str:
     """「适用地区」格：代码作主值，方括号后的说明挪到下方灰色小字。"""
     out = f'<span class="rg-code">{e(code)}</span>' if code else ""
@@ -1840,17 +1834,14 @@ def detail_tags(deal: dict, en: dict) -> str:
         check = f'<span class="dcheck ok">{icon3d("verified-shield", "vs-i")}{ui("verified")}</span>'
     else:
         check = f'<span class="dcheck wait">{ui("unverified")}</span>'
-    v_zh, v_en = value_pair(deal, en)
-    # 一行紧凑标签：分类、门槛、核验状态。实际价值另起一个气泡放在下面，
-    # 不再自已占三层，省掉两行上下留白。
+    # 一行紧凑标签：分类、门槛、核验状态。展开后的「实际价值」气泡已下线（2026-12-05 Jun），
+    # 金额只留卡片右上角的价值徽标。
     return (
         '<div class="detail-tags">'
         f'<span class="dtag cat">{bi(e(cat_zh), e(cat_en))}</span>'
         f'<span class="dtag tag {cost_cls}">{bi(e(cost), e(cost_en))}</span>'
         f"{check}"
         "</div>"
-        f'<div class="dval"><span class="dval-k">{ui("actual_value")}</span>'
-        f"<strong>{value_tokens(bi(v_zh, v_en), CUR_LANG)}</strong></div>"
     )
 
 
@@ -2062,17 +2053,20 @@ def card(deal: dict, en: dict, today) -> str:
 
     region_text_zh = strip_region_bracket(deal["regions"])
     region_text_en = strip_region_bracket(en.get("regions") or deal["regions"])
+    # 第 3 行打头是截止信息（只有已结束条目才有）；没有它时地区说明顶到行首，不留孤立的「·」
+    dl_html = deadline_html(deal, today)
+    lead_sep = '<span class="sep">·</span>' if dl_html else ""
     region_html = ""
     if region_text_zh:
         region_html = (
-            f'<span class="sep">·</span><span class="region">'
+            f'{lead_sep}<span class="region">'
             f"{bi(e(region_text_zh), e(region_text_en))}</span>"
         )
 
     rtag, title_text = title_parts(
         (en.get("title") or deal.get("title", "")) if CUR_LANG == "en" else deal.get("title", "")
     )
-    title_html = f'<span class="rtag">{e(region_code(rtag))}</span>' if rtag else ""
+    title_html = f'<span class="rtag">{e(title_region_code(deal) or rtag)}</span>' if rtag else ""
     title_html += e(title_text)
 
     hl_zh = e(deal.get("highlight", ""))
@@ -2146,8 +2140,8 @@ def card(deal: dict, en: dict, today) -> str:
         </div>
         <p class="row2"><span class="tag {cost_cls}">{bi(e(cost), e(COST_EN.get(cost, cost)))}</span>{aff_html}{caut_html(deal)}{bi(hl_zh, hl_en)}</p>
         <div class="row3">
-          {deadline_html(deal, today)}
-          {region_html}{cn_badge(deal, CUR_LANG == 'en')}
+          {dl_html}
+          {region_html}{cn_badge(deal, CUR_LANG == 'en', sep=bool(dl_html or region_text_zh))}
           <span class="grow"></span>
           {go_html}
           <button class="toggle" type="button" aria-expanded="false" aria-controls="detail-{deal_id}"
@@ -2702,7 +2696,6 @@ def render_deal_page(deal: dict, en: dict, lang: str, today, en_map: dict, relat
     # 取值未知的项不各占一格，收成一行灰字「未确认：VoWiFi、长期保号」。
     facts = [
         # 详情页的「实际价值」跟卡片用同一套收窄，符号两侧的松散空格一致
-        f'<li><span>{ui("dp_facts_value")}</span><b class="dp-val">{e(_tight_value(value_now, CUR_LANG))}</b></li>',
         f'<li><span>{ui("dp_facts_period")}</span>{dp_when(deal, today)}</li>',
         f'<li class="dp-rg"><span>{ui("f_regions")}</span><b>{region_value_html(region_code_of(deal), strip_region_bracket(regions))}</b></li>',
         f'<li><span>{ui("dp_facts_cost")}</span><b><span class="dtag {cost_cls}">{e(cost_label)}</span></b></li>',
@@ -2880,7 +2873,7 @@ def render_deal_page(deal: dict, en: dict, lang: str, today, en_map: dict, relat
             f"</section>"
         )
 
-    title_tag = f'<span class="rtag">{e(region_code(rtag))}</span>' if rtag else ""
+    title_tag = f'<span class="rtag">{e(title_region_code(deal) or rtag)}</span>' if rtag else ""
 
     return f"""<!DOCTYPE html>
 <html lang="{'en' if is_en else 'zh-CN'}" data-lang="{'en' if is_en else 'zh'}" data-today="{today.isoformat()}" data-consent-required="{CONSENT_REQUIRED}">
@@ -3947,7 +3940,7 @@ def cat_row(deal: dict, en: dict, lang: str, today, ended_label: bool = False) -
     is_en = lang == "en"
     raw = (en.get("title") or deal.get("title", "")) if is_en else deal.get("title", "")
     rtag, title = title_parts(raw)
-    tag = f'<i>{e(region_code(rtag))}</i>' if rtag else ""
+    tag = f'<i>{e(title_region_code(deal) or rtag)}</i>' if rtag else ""
     value_now = value_pair(deal, en)[1 if is_en else 0]
     cost = deal.get("cost", "")
     cost_cls = COST_CLASS.get(cost, "cost-invite")
