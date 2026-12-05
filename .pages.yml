@@ -64,6 +64,7 @@ content:
         options:
           placeholder: 搜索或选择条目
           values:
+            - { value: "cloudflare-workers-ai-free-10k-neurons", label: "[全球]Cloudflare Workers AI免费层：每天10,000 Neurons，跑… · cloudflare-workers-ai-free-10k-neurons" }
             - { value: "flyio-free-plan", label: "[全球]Fly.io免费计划：最多3台Machine，绑卡后每月$5用量 · flyio-free-plan" }
             - { value: "railway-free-plan", label: "[全球]Railway免费计划：每月$5用量，免绑卡、不过期（1核/0.5GB） · railway-free-plan" }
             - { value: "aws-activate-credits", label: "[全球]AWS Activate初创额度：自筹资金最高$5,000，经投资机构申请最高$200… · aws-activate-credits" }
@@ -169,9 +170,9 @@ content:
             - { value: "deluxhost-deals-vps-from-5eur", label: "[荷兰/德国]DeluxHost 网络星期一特价 VPS：€5/年起（1核512MB+10GB… · deluxhost-deals-vps-from-5eur" }
             - { value: "isaacus-100-api-credits", label: "[全球]Isaacus新用户$100 API额度：法律AI Kanon模型，需绑卡、2个月内用完 · isaacus-100-api-credits" }
             - { value: "workbuddy-deepseek-v41-flash-free", label: "[国际版]WorkBuddy国际版：DeepSeek V4.1 Flash限免两周（12/1–… · workbuddy-deepseek-v41-flash-free" }
-            - { value: "doubao-work-luckin-1000", label: "[中国区]豆包工作×瑞幸「入职礼」：口令领1000额度（11/30–12/13，限1次） · doubao-work-luckin-1000" }
             - { value: "cottage-5-credit-trial", label: "[全球]Cottage新账号送$5试用金：117款开源App托管$1.50/月起、按小时计费 · cottage-5-credit-trial" }
             - { value: "orbister-free-trial-esim", label: "[全球]Orbister免费试用eSIM：500MB或1GB/激活后24小时，欧美澳新39国 · orbister-free-trial-esim" }
+            - { value: "doubao-work-luckin-1000", label: "[中国区]豆包工作×瑞幸「入职礼」：口令领1000额度（11/30–12/13，限1次） · doubao-work-luckin-1000" }
             - { value: "vodafone-de-try-for-free-esim", label: "[德区]Vodafone德国Try For Free：30天无限流量+德国通话Flat，0€ · vodafone-de-try-for-free-esim" }
             - { value: "localpay-free-esim-5gb", label: "[越南/印尼/菲]LocalPay新客免费5GB eSIM：30天、三选一（需KYC+余额$1） · localpay-free-esim-5gb" }
             - { value: "jetfi-mgm-free-esim", label: "[全球]JetFi新会员免费110国eSIM（24小时1GB起）+全站7折券 · jetfi-mgm-free-esim" }
@@ -260,7 +261,6 @@ content:
             - { value: "clodhost-free-vps-beta", label: "[全球]ClodHost Beta：首台2核4GB/40GB NVMe VPS永久免费，含1年… · clodhost-free-vps-beta" }
             - { value: "coinsbee-nectar-hunt-bf-2026", label: "[全球]CoinsBee黑五Nectar Hunt：免费玩合并游戏解锁礼品卡折扣码（11/23… · coinsbee-nectar-hunt-bf-2026" }
             - { value: "sony-bank-wallet-ps-8000", label: "[日区]Sony Bank WALLET PlayStation设计开户送8,000日元：判定… · sony-bank-wallet-ps-8000" }
-            - { value: "skyla-visa-signature-4pct-250", label: "[美区]Skyla Visa Signature限时4%全场返现：11/22–12/5不限额度… · skyla-visa-signature-4pct-250" }
             - { value: "cloudflare-email-sending-free", label: "[全球]Cloudflare Email Sending免费：Workers免费计划可向已验证… · cloudflare-email-sending-free" }
             - { value: "cloudcone-black-friday-2026", label: "[全球]CloudCone黑五VPS：存储型年付$12.24、纯SSD$13.89，终身续费同价 · cloudcone-black-friday-2026" }
             - { value: "hsbc-us-premier-3000", label: "[美区]HSBC Premier支票新客最高$3,000：存$5万得$1,000（12/31前… · hsbc-us-premier-3000" }
@@ -327,7 +327,6 @@ content:
             - { value: "quote-trade-alphaleague-paper", label: "[全球]Quote.Trade AlphaLeague模拟盘：1,000USDC奖池 · quote-trade-alphaleague-paper" }
             - { value: "tradingview-cme-the-leap-nov2026", label: "[全球]TradingView×CME「The Leap」模拟盘赛：$50,000现金奖池 · tradingview-cme-the-leap-nov2026" }
             - { value: "gensyn-agent-arena-evidence-mining", label: "[全球]Gensyn Agent Arena证据挖掘赛：$7,250奖池 · gensyn-agent-arena-evidence-mining" }
-            - { value: "reactive-omni-buildathon", label: "[全球]Reactive Omni Buildathon：$5,500三赛道 · reactive-omni-buildathon" }
             - { value: "opencode-zen-free-models", label: "[全球]OpenCode客户端12款免费模型：Seaglass Alpha 1M上下文、Dee… · opencode-zen-free-models" }
             - { value: "google-ai-pro-coursera-3m", label: "[全球]Coursera×Google：报职业证书课送3个月Google AI Pro · google-ai-pro-coursera-3m" }
             - { value: "akamai-linode-100-credit", label: "[全球]Akamai Cloud（原Linode）新客$100额度：60天有效，需绑卡 · akamai-linode-100-credit" }
@@ -588,7 +587,6 @@ content:
             - { value: "unicom-cloud-free-ai-desktop", label: "[中国区]联通云新客：0元用1个月AI云桌面（4核8G+千问办公） · unicom-cloud-free-ai-desktop" }
             - { value: "openrouter-qwen4-max-free", label: "[全球]OpenRouter免费旗舰模型：Qwen4-Max/Hy4 Flash（100万上下… · openrouter-qwen4-max-free" }
             - { value: "tencent-tokenhub-new-user-pack", label: "[中国区]腾讯云TokenHub新人免费包：每个模型100万Tokens（1年有效） · tencent-tokenhub-new-user-pack" }
-            - { value: "databasemart-black-friday-vps", label: "[全球]Database Mart 网一 VPS：Lite Linux $0.99/月（36 … · databasemart-black-friday-vps" }
             - { value: "flexiroam-mastercard-gdr-3gb", label: "[全球]FlexiRoam×Mastercard免费3GB/15天全球漫游eSIM · flexiroam-mastercard-gdr-3gb" }
             - { value: "xl-indonesia-free-esim-5gb", label: "[印尼]XL免费eSIM：5GB/7天+Gemini 3.1 Pro与400GB云盘 · xl-indonesia-free-esim-5gb" }
             - { value: "garuda-esim-free-2gb", label: "[全球]Garuda eSIM（Yoowifi）：鹰航乘客免费2GB/7天（160+国） · garuda-esim-free-2gb" }
@@ -666,7 +664,6 @@ content:
             - { value: "holafly-always-on-1gb-monthly", label: "[全球]Holafly Always On：买一次eSIM后每月送1GB备用流量（150+目的… · holafly-always-on-1gb-monthly" }
             - { value: "lightning-ai-free-gpu-hours", label: "[全球]Lightning AI免费档：注册送5 credits、绑卡再25，最多约50 GP… · lightning-ai-free-gpu-hours" }
             - { value: "modal-starter-30-free-compute", label: "[全球]Modal Starter：每月$30免费算力，GPU按秒计费、可跑H100 · modal-starter-30-free-compute" }
-            - { value: "youtrip-au-esim-launch-10gb", label: "[澳区]YouTrip澳洲免费10GB eSIM：充A$100抢前100名，亚太/欧洲各100… · youtrip-au-esim-launch-10gb" }
             - { value: "pp-ua-free-domain", label: "[全球]pp.ua免费域名：0元注册与续期，短信/Telegram激活（每30天限3个） · pp-ua-free-domain" }
             - { value: "huggingface-free-tier-spaces", label: "[全球]Hugging Face免费层：Space免费CPU+ZeroGPU共享卡，模型/数据… · huggingface-free-tier-spaces" }
             - { value: "is-a-dev-free-subdomain", label: "[全球]is-a.dev免费二级域名：GitHub提PR审核，可托管Cloudflare · is-a-dev-free-subdomain" }
@@ -684,6 +681,7 @@ content:
             - { value: "instinct-free-ai-agent", label: "[全球]Instinct免费AI助理：内测期0月费，自带云电脑与电话线 · instinct-free-ai-agent" }
             - { value: "google-ai-edge-gallery", label: "[全球]Google AI Edge Gallery：官方本地大模型试验场，离线聊天/识图/转… · google-ai-edge-gallery" }
             - { value: "fathom-free-meeting-notes", label: "[全球]Fathom免费版：会议录制与转写不限时长，送即时AI纪要（高级摘要限量） · fathom-free-meeting-notes" }
+            - { value: "youtrip-au-esim-launch-10gb", label: "[澳区]YouTrip澳洲免费10GB eSIM：充A$100抢前100名，亚太/欧洲各100… · youtrip-au-esim-launch-10gb" }
       # <<< deal-options
       - name: draft
         label: 草稿（打开就不上线）
