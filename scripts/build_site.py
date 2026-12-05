@@ -418,6 +418,21 @@ TG_GROUP_URL = "https://t.me/+aAqP0DbW_YMxMmNh"
 OG_IMAGE_VER = "20261202b"
 
 
+# 2026-12-05 每篇指南独立分享图：assets/og/guides/<slug>.jpg（中文）与 <slug>-en.jpg（英文），
+# 1200×630。文件存在就用它（?v= 取文件内容哈希，换图即刷新缓存），没有就回退全站封面。
+GUIDE_OG_DIR = ROOT / "assets" / "og" / "guides"
+
+
+def guide_og_image(slug: str, is_en: bool) -> tuple[str, str]:
+    """返回 (绝对图片 URL, 缓存参数)。"""
+    name = f"{slug}-en.jpg" if is_en else f"{slug}.jpg"
+    path = GUIDE_OG_DIR / name
+    if path.is_file():
+        ver = hashlib.md5(path.read_bytes()).hexdigest()[:8]
+        return SITE_URL + "assets/og/guides/" + name, ver
+    return (OG_IMAGE_EN if is_en else OG_IMAGE), OG_IMAGE_VER
+
+
 def sprite_svg(keys: tuple[str, ...] | None = None) -> str:
     """整页共用的一份图标 sprite：<symbol> 定义一次，各处 <use> 引用。
 
@@ -5862,7 +5877,7 @@ def render_guide_page(guide: dict, deals_by_id: dict, en_map: dict, today, lang:
     switch_href = "/" + guide_path(slug, other)
     switch_lang = "zh-CN" if is_en else "en"
     switch_aria = ui("gd_switch_aria_zh") if is_en else ui("gd_switch_aria")
-    og_image = OG_IMAGE_EN if is_en else OG_IMAGE
+    og_image, og_ver = guide_og_image(slug, is_en)
     og_locale = "en_US" if is_en else "zh_CN"
     og_locale_alt = "zh_CN" if is_en else "en_US"
     cat_label = (
@@ -6109,7 +6124,7 @@ def render_guide_page(guide: dict, deals_by_id: dict, en_map: dict, today, lang:
 <meta property="og:title" content="{e(seo_title)}">
 <meta property="og:description" content="{e(desc)}">
 <meta property="og:url" content="{canon}">
-<meta property="og:image" content="{og_image}?v={OG_IMAGE_VER}">
+<meta property="og:image" content="{og_image}?v={og_ver}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:type" content="image/jpeg">
@@ -6120,7 +6135,7 @@ def render_guide_page(guide: dict, deals_by_id: dict, en_map: dict, today, lang:
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{e(seo_title)}">
 <meta name="twitter:description" content="{e(desc)}">
-<meta name="twitter:image" content="{og_image}?v={OG_IMAGE_VER}">
+<meta name="twitter:image" content="{og_image}?v={og_ver}">
 <meta name="twitter:image:alt" content="{e(seo_title)}">
 
 <link rel="icon" href="/favicon.ico" sizes="48x48">
@@ -6405,7 +6420,7 @@ def render_prose_guide_page(guide: dict, deals_by_id: dict, en_map: dict, today,
         switch_href = "/en/guides/"
     switch_lang = "zh-CN" if is_en else "en"
     switch_aria = ui("gd_switch_aria_zh") if is_en else ui("gd_switch_aria")
-    og_image = OG_IMAGE_EN if is_en else OG_IMAGE
+    og_image, og_ver = guide_og_image(slug, is_en)
     og_locale = "en_US" if is_en else "zh_CN"
     og_locale_alt = "zh_CN" if is_en else "en_US"
     cat_label = (
@@ -6620,7 +6635,7 @@ def render_prose_guide_page(guide: dict, deals_by_id: dict, en_map: dict, today,
 <meta property="og:title" content="{e(seo_title)}">
 <meta property="og:description" content="{e(desc)}">
 <meta property="og:url" content="{canon}">
-<meta property="og:image" content="{og_image}?v={OG_IMAGE_VER}">
+<meta property="og:image" content="{og_image}?v={og_ver}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:type" content="image/jpeg">
@@ -6631,7 +6646,7 @@ def render_prose_guide_page(guide: dict, deals_by_id: dict, en_map: dict, today,
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{e(seo_title)}">
 <meta name="twitter:description" content="{e(desc)}">
-<meta name="twitter:image" content="{og_image}?v={OG_IMAGE_VER}">
+<meta name="twitter:image" content="{og_image}?v={og_ver}">
 <meta name="twitter:image:alt" content="{e(seo_title)}">
 
 <link rel="icon" href="/favicon.ico" sizes="48x48">
