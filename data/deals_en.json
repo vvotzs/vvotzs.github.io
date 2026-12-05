@@ -15,20 +15,20 @@
   "source": "Coinbase official offer page (the terms state an average reward of about $25)"
  },
  "usbank-business-checking-1500": {
-  "title": "[US] U.S. Bank business checking: up to $1,500 bonus + $250 Bill Pay",
-  "highlight": "Platinum Business Checking: deposit $25k of new money, hold it to day 60 and make 6 qualifying transactions — $1,200 on the official page, $1,500 with code Q4BUS26; another $250 on top with Bill Pay for Business",
+  "title": "[US] U.S. Bank business checking: $1,200 for $25,000 of new money, $400 for $5,000 (by 2027-01-13)",
+  "highlight": "Deposit $25,000 of new money into business checking within 30 days, hold it to day 60 and make 6 qualifying transactions for $1,200; the same on $5,000 pays $400, with code Q4DIG26 applied automatically",
   "regions": "[US] US businesses (SSN/EIN) in a state with U.S. Bank branches or with an existing relationship",
-  "value": "Up to $1,500 (+$250)",
-  "content": "Open online with at least $25, then hold $25,000 in new money in Platinum Business Checking within 30 days, keep the daily balance through day 60 and make six qualifying transactions in 60 days to earn the bonus. The official page shows Platinum $1,200 and Essentials $400 with code Q4DIG26; the tested code Q4BUS26 pays Platinum $1,500, Gold $900 with $10k, and Essentials $500 with $5k. Add $250 from Bill Pay for Business by enrolling and making five qualifying bill payments within 60 days. Bonuses post within 30 days after the qualifying month ends and are reported on a 1099-INT.",
+  "value": "$1,200 / $400",
+  "content": "Open online with at least $25, deposit new money within 30 days, keep the daily balance through day 60 and make six qualifying transactions in 60 days. The official offer page (rechecked 2026-12-05) now shows two tiers: $1,200 for $25,000 and $400 for $5,000, with code Q4DIG26 applied automatically, ending 2027-01-13. The Q4BUS26 code ($1,500) and the $250 Bill Pay for Business add-on reported earlier no longer appear on the official page, so they are not listed. Bonuses post within 30 days after the qualifying month ends and are reported on a 1099-INT.",
   "conditions": "A US business with an SSN or EIN; enroll in Business Online Banking within 30 days of opening; fund within 30 days, hold through day 60 and complete six qualifying transactions; one bonus per business, and anyone with a business checking account in the past 12 months or a recently closed one is excluded; Platinum has a $30 monthly fee waived with a $25k average balance.",
   "steps": [
-   "Open Platinum Business Checking online at the U.S. Bank business page with code Q4BUS26 (or the default code), depositing at least $25",
-   "Move $25,000 of new money in from outside the bank within 30 days (internal transfers don't count)",
+   "Open online from the U.S. Bank business offer page (code Q4DIG26 applies automatically) with at least $25",
+   "Move $25,000 (for $1,200) or $5,000 (for $400) of new money in from outside the bank within 30 days",
    "Keep the daily balance until day 60 and make 6 qualifying transactions (ACH/Zelle/debit card/cheques)",
-   "Enrol in Business Online Banking within 30 days; for the extra $250, enrol in Bill Pay for Business and make 5 bill payments"
+   "Enrol in Business Online Banking within 30 days"
   ],
-  "risk": "Ties up $25,000 for about 60 days and requires a US business entity; the $1,500 tier comes from invite code Q4BUS26 (the official page shows $1,200 and the code changes the amount); the $30 monthly fee needs a balance waiver; bonuses are taxable interest.",
-  "source": "U.S. Bank official Business Checking and Online Banking Bonus page (terms to 2027-01-13) + Doctor of Credit, updated 2026-09-29 + US card forum data point, 2026-11-18"
+  "risk": "Ties up $5,000 to $25,000 for about 60 days and requires a US business entity; the $30 Platinum monthly fee needs a balance waiver; bonuses are taxable interest; the official page's current amounts apply.",
+  "source": "U.S. Bank official Business Checking Bonus page (rechecked 2026-12-05: $1,200 for $25,000, $400 for $5,000, code Q4DIG26, to 2027-01-13)"
  },
  "binance-lite-vouchers": {
   "title": "[Global] Binance new-user tasks: up to $1,100 in fee vouchers",
@@ -172,7 +172,7 @@
    "Check the £240 around 90 days later; if it's missing call 0330 9123123"
   ],
   "risk": "The headline £240 needs the switch, 2 household Direct Debits, £1,500 of deposits and £200 into a Regular Saver — miss one and there's nothing; the £1,500 and £200 are your own money (you can take them back out, but they must still be there on payout day); the switch closes your old account, so check salary and subscriptions can move; the bank can withdraw the offer at any time (applications already submitted are still paid if eligible).",
-  "source": "Santander UK official switch page \"Switch. Save. Get £240.\" + official £240 Switcher T&Cs (2026-10 edition, offer from 2026-10-27) + official press release (2026-09-01)"
+  "source": "Santander UK official switch page \"Switch. Save. Get £240.\" + official £240 Switcher T&Cs (2026-10 edition, offer from 2026-10-27; rechecked 2026-12-05: ends 9 December 2026) + official press release (2026-09-01)"
  },
  "ally-spending-300": {
   "title": "[US]Ally Spending Account $300: $1,000 of direct deposits a month for six months (code ALLY300, now to 12/10)",
@@ -4333,20 +4333,20 @@
   "source": "Lloyds Bank official joint accounts page and Refer a Friend entry (£30 confirmed, checked 21 November 2026; the dedicated terms page intermittently errors) plus the in-app referral terms (third-party review, October 2026) and the original listing on My Side Gig"
  },
  "fidelity-uk-refer-100-amazon": {
-  "title": "[UK] Fidelity referral: £100 Amazon gift card each for a £5,000 lump sum into an ISA, SIPP or investment account",
-  "highlight": "Open through a referral link and put a £5,000 lump sum into a Stocks and Shares ISA, SIPP or investment account that passes validation, and both sides get a £100 Amazon.co.uk gift card",
+  "title": "[UK] Fidelity referral: £150 Amazon gift card each for a £7,000 lump sum into an ISA, SIPP or investment account",
+  "highlight": "Open through a referral link and put a £7,000 lump sum into a Stocks and Shares ISA, SIPP or investment account that passes validation, and both sides get a £150 Amazon.co.uk gift card",
   "regions": "[UK] UK residents 18+ who are new to Fidelity and hold no investment account there",
-  "value": "£100 Amazon.co.uk gift card (≈$130)",
-  "content": "The referred customer enters through the referral link, opens a Stocks and Shares ISA, Self-Invested Personal Pension or investment account and funds it with a £5,000 lump sum, and once the account is open and verified both sides get a £100 Amazon.co.uk gift card. Deposits under £5,000 do not qualify, and the reward is a gift card rather than cash.",
-  "conditions": "UK resident, 18+; new to Fidelity with no prior investment account; open through the referral link; one lump sum of £5,000+ into a Stocks and Shares ISA, SIPP or investment account; the account must pass verification.",
+  "value": "£150 Amazon.co.uk gift card (≈$195)",
+  "content": "The referred customer enters through the referral link, opens a Stocks and Shares ISA, Self-Invested Personal Pension or investment account and funds it with a £7,000 lump sum, and once the account is open and verified both sides get a £150 Amazon.co.uk gift card. Deposits under £7,000 do not qualify, and the reward is a gift card rather than cash.",
+  "conditions": "UK resident, 18+; new to Fidelity with no prior investment account; open through the referral link; one lump sum of £7,000+ into a Stocks and Shares ISA, SIPP or investment account; the account must pass verification.",
   "steps": [
    "Register through a friend's Fidelity referral link",
-   "Open a Stocks and Shares ISA, SIPP or investment account and pay in a £5,000 lump sum",
+   "Open a Stocks and Shares ISA, SIPP or investment account and pay in a £7,000 lump sum",
    "Complete account validation, including identity and source-of-funds checks",
-   "Both sides receive a £100 Amazon.co.uk gift card once the account is validated"
+   "Both sides receive a £150 Amazon.co.uk gift card once the account is validated"
   ],
-  "risk": "The £5,000 threshold only makes sense if you were investing anyway; the reward is a gift card, not cash; investments can fall; funding below £5,000, or in several payments, may not qualify.",
-  "source": "Fidelity UK official Refer a friend page (£100 / £5,000; checked 21 November 2026); original listing on My Side Gig"
+  "risk": "The £7,000 threshold only makes sense if you were investing anyway; the reward is a gift card, not cash; investments can fall; funding below £7,000, or in several payments, may not qualify.",
+  "source": "Fidelity UK official Refer a friend page (rechecked 5 December 2026: £150 Amazon gift card each, £7,000 lump sum); original listing on My Side Gig"
  },
  "currensea-referral-10": {
   "title": "[UK] Currensea referral: £10 each when you spend £100 abroad, free-tier card included",
@@ -4378,7 +4378,7 @@
    "HSBC credits the £500 once the conditions are met; the income or savings test can be completed within 90 days"
   ],
   "risk": "The bar is high: either £100,000 of income or £100,000 sitting with HSBC, which most people cannot meet; HSBC can withdraw the offer at any time and the payout timing follows its terms; a full switch closes the old account and moves direct debits, so check salary and bills first; the travel insurance and health benefits only apply once applied for.",
-  "source": "HSBC UK Premier Bank Account page (£500 and Current Account Switch Service conditions, checked 21 November 2026) plus the TopReferrals UK banking bonus table"
+  "source": "HSBC UK Premier Bank Account page (£500 and Current Account Switch Service conditions; rechecked 5 December 2026: offer ends 10 December 2026) plus the TopReferrals UK banking bonus table"
  },
  "tide-business-referral-100": {
   "title": "[UK] Tide business account referral: £100 each after £500 of card spend in three months",
@@ -5318,20 +5318,20 @@
   "brand_en": "Mercury"
  },
  "boa-advantage-tiered-1000": {
-  "title": "[US] Bank of America Advantage tiered bonus: up to $500 publicly, $1,000 on a targeted invite (open by 31 January 2027)",
-  "highlight": "Open an Advantage checking account from the offer page and take $2,000, $5,000 or $10,000 in qualifying direct deposits within 90 days for $100, $300 or $500; a targeted version pays $1,000 on $15,000",
+  "title": "[US] Bank of America Advantage tiered bonus: $100 to $1,000 for $2,000 to $15,000 in direct deposits (open by 31 January 2027)",
+  "highlight": "Open an Advantage checking account from the offer page and take $2,000, $5,000, $10,000 or $15,000 in qualifying direct deposits within 90 days for $100, $300, $500 or $1,000",
   "regions": "[US] US residents with an SSN/ITIN and a US address",
-  "value": "$100 to $500 publicly; $1,000 on a targeted invite",
-  "content": "Open Advantage SafeBalance, Plus or Relationship personal checking through the offer page by 31 January 2027 and receive qualifying direct deposits within 90 days: $2,000–4,999 pays $100, $5,000–9,999 pays $300 and $10,000+ pays $500, based on the 90-day total. A targeted version (a direct BofA invitation or an in-app offer) pays $1,000 for $15,000+ and is not visible to everyone. Bonuses post within 60 days of qualifying, and community reports often show one to two weeks. Monthly fees are $4.95, $12 (rising to $15 from 19 February 2027) and $25, waivable with direct deposits, balances or Preferred Rewards.",
-  "conditions": "New checking customers only; anyone who held or co-held a BofA personal checking account in the past 12 months is out; enrol through the offer page or a BofA/Merrill employee, and Family Banking SafeBalance does not qualify; qualifying direct deposits are only wages, pensions and Social Security pushed by an employer or payer with the account and routing numbers, not teller deposits, wires, debit transfers, ATM, online transfers, brokerage or Merrill transfers; the $1,000 tier needs a targeted invite; once per person, not combinable with other checking offers.",
+  "value": "$100 to $1,000",
+  "content": "Open Advantage SafeBalance, Plus or Relationship personal checking through the offer page by 31 January 2027 and receive qualifying direct deposits within 90 days: $2,000–4,999 pays $100, $5,000–9,999 pays $300, $10,000–14,999 pays $500 and $15,000+ pays $1,000, as listed publicly on the offer page (rechecked 5 December 2026). Bonuses post within 60 days of qualifying. Monthly fees are $4.95, $12 (rising to $15 from 19 February 2027) and $25, waivable with direct deposits, balances or Preferred Rewards.",
+  "conditions": "New checking customers only; anyone who held or co-held a BofA personal checking account in the past 12 months is out; open through the offer page, and Family Banking SafeBalance does not qualify; qualifying direct deposits are only wages, pensions and Social Security pushed by an employer or payer with the account and routing numbers, not teller deposits, wires, debit transfers, ATM, online transfers, brokerage or Merrill transfers; once per person, not combinable with other checking offers.",
   "steps": [
    "Enrol and open an Advantage account through the offer page or with a Bank of America or Merrill associate, confirming the offer code is attached",
    "Route salary or other qualifying direct deposits into the new account within 90 days to reach your tier",
    "Keep the account in good standing while the bonus is paid within 60 days after the 90-day period",
    "Meet the chosen account's fee waiver so the $4.95 to $25 monthly fee does not eat the bonus"
   ],
-  "risk": "The $1,000 tier requires a direct invitation and the public offer tops out at $500; any Bank of America checking account in the past 12 months disqualifies you; direct deposit rules are strict and transfers or Zelle do not count; an unwaived monthly fee takes a chunk of the bonus; the bonus is taxable interest reported on a 1099-INT.",
-  "source": "Bank of America's official offer page and terms (read 21 November 2026: open by 31 January 2027, 90-day direct deposits, paid within 60 days, targeted version described) plus USCard.io (13 October 2026 bonus chart check), usdailyrewards' bonus roundup (18 November 2026) and yunjumin (16 October 2026, including the $1,000 targeted tier and ITIN experience)",
+  "risk": "Any Bank of America checking account in the past 12 months disqualifies you; direct deposit rules are strict and transfers or Zelle do not count; the $1,000 tier needs $15,000 of direct deposits within 90 days; an unwaived monthly fee takes a chunk of the bonus; the bonus is taxable interest reported on a 1099-INT.",
+  "source": "Bank of America's official offer page and terms (rechecked 5 December 2026: four tiers of $100/$300/$500/$1,000 for $2,000/$5,000/$10,000/$15,000 in direct deposits, open by 31 January 2027, paid within 60 days)",
   "brand_en": "Bank of America"
  },
  "pnc-virtual-wallet-400": {
@@ -6191,7 +6191,7 @@
    "After the first eligible Qantas spend, use the A$450 travel credit through Amex Travel and collect the lounge invitations",
    "Spend another A$5,000 in the first three months of year two for the extra 25,000 points, and consider downgrading before the second annual fee if you do not plan to keep the card"
   ],
-  "risk": "A credit card application leaves a hard inquiry that affects later borrowing and mortgage approval; the A$5,000 spend is a hard threshold, so falling short means paying the A$450 fee for nothing; the valuation assumes 1.5 Australian cents per point and actual value depends on redemptions, with Classic Flight Reward seats limited; the A$450 travel credit only applies to Qantas flights booked through Amex Travel at A$450 or more; avoid overspending just for Status Credits, and foreign-currency transactions carry a conversion fee.",
+  "risk": "On 2026-12-05 the official Amex card page no longer showed the 75,000-point offer, so it is treated as withdrawn and archived. A credit card application leaves a hard inquiry that affects later borrowing and mortgage approval; the A$5,000 spend is a hard threshold, so falling short means paying the A$450 fee for nothing; the valuation assumes 1.5 Australian cents per point and actual value depends on redemptions, with Classic Flight Reward seats limited; the A$450 travel credit only applies to Qantas flights booked through Amex Travel at A$450 or more; avoid overspending just for Status Credits, and foreign-currency transactions carry a conversion fee.",
   "source": "Amex Australia Qantas Ultimate product page and Qantas card comparison page (captured 2026-11-22: 75,000 points plus 50 Status Credits, apply by 2027-04-06, A$5,000 spend within three months, another A$5,000 in year two for 25,000 points, A$450 annual fee, A$450 yearly travel credit, 18-month new-customer limit, 1.25 points per A$1) + OzBargain thread of 2026-11-22"
  },
  "quppy-gb-iban-usdt-2026": {
@@ -10287,7 +10287,7 @@
   ],
   "url": "https://www.huntington.com/business/checking",
   "source": "HustlerMoneyBlog Huntington promotions roundup updated 2026-11-25 (read 2026-11-30: Unlimited Plus Business Checking $1,000, $20,000 new money within 30 days, $20,000 daily balance for 60 days, paid within 14 days, expires 02/11/2027; Unlimited Business Checking $400; availability CO/IL/IN/KY/MI/MN/OH/PA/WV/WI; soft ChexSystems pull; 1099-INT)",
-  "risk": "No independent community datapoint yet, only the aggregator page; a US business entity and address in one of the ten states are required, and $20,000 must be new money locked for 60 days; the $40 monthly fee needs $50,000 in relationship balances to waive; the bonus is taxable interest and branch verification may be requested."
+  "risk": "On 2026-12-05 the official page returned 404, so the offer is treated as withdrawn and archived. No independent community datapoint yet, only the aggregator page; a US business entity and address in one of the ten states are required, and $20,000 must be new money locked for 60 days; the $40 monthly fee needs $50,000 in relationship balances to waive; the bonus is taxable interest and branch verification may be requested."
  },
  "cornerstone-community-fcu-250": {
   "title": "[US] Cornerstone Community FCU $250 checking bonus: two direct deposits totaling $250 (New York, to 12/9)",
