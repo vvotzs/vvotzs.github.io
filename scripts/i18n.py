@@ -27,7 +27,7 @@ U: dict[str, tuple[str, str]] = {
     "stat_active": ("进行中", "Live"),
     # 顶栏胶囊只数 status=active；7 天内到期的那批单独算在「即将截止」里，
     # 悬停 / 读屏能看到这个口径，三个数字相加才等于全站条目数。
-    "stat_active_hint": ("不含 {d} 天内即将截止的 {n} 条", "Excludes the {n} ending within {d} days"),
+    "stat_active_hint": ("含 {d} 天内即将截止的 {n} 条", "Includes the {n} ending within {d} days"),
     "stat_expiring": ("即将截止", "Ending"),
     "stat_archived": ("已归档", "Archived"),
     # 胶囊组正下方那行 10px 小字：说明站内排序是 AI 综合打分的结果（不另起区块）

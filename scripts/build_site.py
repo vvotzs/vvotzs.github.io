@@ -613,7 +613,7 @@ def dp_guides_pill(current: bool = False) -> str:
     """非首页顶栏右组里的「实操指南 / Guides」胶囊（2026-12-04：页脚入口下线后挪到这里）。
 
     与首页 guides_badge() 同一套标记与样式（折页图标 + 实操指南；手机只留「指南」短胶囊），
-    放在 .dp-top 里，右边紧跟 EN 语言胶囊（.dp-switch；2026-12-05 起内页 EN 回到顶栏，不再浮在右下角压正文）、随 flex 排布（样式见 .dp-top .top-guides）。
+    放在 .dp-top 里随 flex 排布（样式见 .dp-top .top-guides）；EN 语言圆钮 2026-12-05 审计起与首页同位，在右下角（dp_float_html）。
     汇总页 /guides/ 自身传 current=True：不自链，改成带 aria-current 的静态胶囊。
     """
     label = ui("top_guides")
@@ -2243,10 +2243,13 @@ def module_html(
             )
         else:
             tail = f'<a class="see-all" href="{e(ap)}" {see_aria}>{ui("archive_see_all", n=total)}</a>'
+    # 2026-12-05 审计 M6：分区徽标显示全库总数，与底部「查看全部 N 条」同一个数（不是首页内联了几张）；
+    # 搜索 / 筛选时 app.js 改成命中数，回到默认状态再恢复 data-total。
+    badge_n = total if total is not None and (cat_slug or anchor == "archive") else count
     head_html = f"""
     <header class="module-head">
       <span class="module-badge" aria-hidden="true">{icon(icon_key)}</span>
-      <h2><span class="mh-t">{bi(*title)}</span> <span class="count" data-count>{count}</span></h2>
+      <h2><span class="mh-t">{bi(*title)}</span> <span class="count" data-count data-total="{badge_n}">{badge_n}</span></h2>
       {desc_html}
     </header>"""
     # 首帧就按「翻页条 + 查看全部同行」摆好：有 tail 且会出翻页条时先带 has-pager，
@@ -2826,12 +2829,11 @@ def render_deal_page(deal: dict, en: dict, lang: str, today, en_map: dict, relat
       </span>
     </a>
     <div class="dp-top">
-      <a class="dp-back" href="{home}">{icon('chevron', 'dp-back-i')}<span>{ui('dp_back')}</span></a>
       {dp_guides_pill()}
-      <a class="dp-switch" id="lang-switch" href="{switch_href}" hreflang="{switch_lang}" {al(switch_aria, switch_aria)}><span lang="{switch_lang}">{ui('dp_switch')}</span></a>
     </div>
   </div>
 </header>
+{dp_float_html(switch_href, switch_lang, switch_aria)}
 
 <main id="top">
   <div class="shell dp-wrap">
@@ -2896,7 +2898,6 @@ def render_deal_page(deal: dict, en: dict, lang: str, today, en_map: dict, relat
 </footer>
 
 {DP_FAV_JS}
-{dp_totop_html()}
 {consent_js()}
 <script src="/assets/js/votes.min.js?v={asset_ver('assets/js/votes.min.js')}" defer></script>
 </body>
@@ -3331,12 +3332,11 @@ def render_legal_page(kind: str, lang: str, today) -> str:
       </span>
     </a>
     <div class="dp-top">
-      <a class="dp-back" href="{home}">{icon('chevron', 'dp-back-i')}<span>{ui('dp_back')}</span></a>
       {dp_guides_pill()}
-      <a class="dp-switch" id="lang-switch" href="{switch_href}" hreflang="{switch_lang}" {al(switch_aria, switch_aria)}><span lang="{switch_lang}">{ui('dp_switch')}</span></a>
     </div>
   </div>
 </header>
+{dp_float_html(switch_href, switch_lang, switch_aria)}
 
 <main id="top">
   <div class="shell dp-wrap">
@@ -5386,12 +5386,11 @@ def render_category_page(
       </span>
     </a>
     <div class="dp-top">
-      <a class="dp-back" href="{home}">{icon('chevron', 'dp-back-i')}<span>{ui('dp_back')}</span></a>
       {dp_guides_pill()}
-      <a class="dp-switch" id="lang-switch" href="{switch_href}" hreflang="{switch_lang}" {al(switch_aria, switch_aria)}><span lang="{switch_lang}">{ui('dp_switch')}</span></a>
     </div>
   </div>
 </header>
+{dp_float_html(switch_href, switch_lang, switch_aria)}
 
 <main id="top">
   <div class="shell dp-wrap">
@@ -5416,7 +5415,7 @@ def render_category_page(
     <nav class="cat-switch" aria-label="{e(ui('cat_aria'))}">
       <h2>{ui('cat_other')}</h2>
       <div class="cat-chips">{''.join(chips)}</div>
-      <a class="cat-home" href="{home}">{ui('cat_all_home')}{icon('chevron', 'cat-home-i')}</a>
+      <a class="cat-home" href="{home}">{ui('cat_all_home')}<span class="cta-arr" aria-hidden="true">→</span></a>
     </nav>
   </div>
 </main>
@@ -5431,7 +5430,6 @@ def render_category_page(
 
 {DP_FAV_JS}
 {jump_js}
-{dp_totop_html()}
 {consent_js()}
 <script src="/assets/js/votes.min.js?v={asset_ver('assets/js/votes.min.js')}" defer></script>
 </body>
@@ -5470,13 +5468,22 @@ def write_category_pages(deals: list[dict], en_map: dict, today) -> int:
 # 版式与分类页共用同一个 .dp 外壳、面包屑、页脚与胶囊跳转条；正文用 .gd-* 命名空间，
 # 按 build_assets() 的拆分规则落进 detail.min.css（首页不加载这份样式）。
 
-# 长页回到顶部：指南页 / 分类页右下角的小圆钮，样式同首页语言圆钮，火箭图标同首页滑轨「顶部」。
-# 滚过一屏才出现（JS 加 .is-on）；无 JS 时不显示，不影响阅读。
-def dp_totop_html() -> str:
+# 内页右下角浮钮（2026-12-05 审计统一）：EN / 中文 语言圆钮与首页 .lang-switch 同位同形（右下角），
+# 回到顶部火箭叠在它正上方同一竖列；滚过一屏才出现（JS 加 .is-on），无 JS 时不显示。
+# 放在 </header> 之后：顶栏有 backdrop-filter，固定定位的子元素会被它困住。
+def dp_float_html(switch_href: str, switch_lang: str, switch_aria: str) -> str:
     return (
+        f'<a class="lang-switch dp-lang" id="lang-switch" href="{switch_href}" hreflang="{switch_lang}" '
+        f'{al(switch_aria, switch_aria)}><span lang="{switch_lang}">{ui("dp_switch")}</span></a>'
         f'<a class="dp-totop" href="#top" {al("回到顶部", "Back to top")}>{icon("rocket")}</a>'
-        "<script>!function(){var b=document.querySelector('.dp-totop');if(!b)return;"
-        "var f=function(){b.classList.toggle('is-on',scrollY>innerHeight*.8)};"
+        # 桌面：滚过一屏就显示火箭。手机（≤768）：往下读时火箭与 EN 都收起，往回滑 / 到页尾 / 回到顶部附近再出现，
+        # 不在阅读时压住正文右侧（2026-12-05 审计 L2）。
+        "<script>!function(){var t=document.querySelector('.dp-totop'),l=document.querySelector('.dp-lang'),"
+        "m=matchMedia('(max-width: 768px)'),y=scrollY,v=!0;"
+        "var f=function(){var c=scrollY,d=document.documentElement,end=innerHeight+c>=d.scrollHeight-90;"
+        "if(m.matches){if(c>y+4&&!end)v=!1;else if(c<y-4||end)v=!0}else v=!0;"
+        "if(t)t.classList.toggle('is-on',c>innerHeight*.8&&v);"
+        "if(l)l.classList.toggle('is-hide',m.matches&&!v&&c>120);y=c};"
         "addEventListener('scroll',f,{passive:true});f()}()</script>"
     )
 
@@ -5532,10 +5539,10 @@ def gi_card_html(slug: str, lang: str) -> str:
         f'<li><a class="gd-ix-card" href="/{e(guide_path(slug, lang))}">'
         # 2026-12-05 用户（二改）：回到线上卡片样式，只把发布日期放到顶行最右端
         f'<span class="gd-ix-top">'
+        # 2026-12-05 审计 N4：顶行只留「专题 + 日期」（副标题和专题重复，删掉）；L9：标题用 h2，读屏有大纲
         f'<span class="gd-ix-topic">{e(_gd(guide["topic"], is_en))}</span>'
-        f'<span class="gd-ix-kick">{e(_gd(card["kicker"], is_en))}</span>'
         f'<time class="gd-ix-date" datetime="{e(iso)}">{e(gd_date_label(iso, is_en))}</time></span>'
-        f'<strong class="gd-ix-t">{e(title)}</strong>'
+        f'<h2 class="gd-ix-t">{e(title)}</h2>'
         + (f'<span class="gd-ix-x">{e(excerpt)}</span>' if excerpt else "")
         + f'<span class="gd-ix-more">{ui("gi_read")}{icon("chevron", "gd-ix-arr")}</span>'
         f'</a></li>'
@@ -5545,8 +5552,9 @@ def gi_card_html(slug: str, lang: str) -> str:
 def gi_search_parts(lang: str) -> tuple[str, str]:
     """顶栏「只搜指南」按钮 + 弹窗 / 数据 / 脚本（合集页与文章页共用）。
 
-    数据是全部指南（不是当前页那 10 条）的轻量 JSON，合集页的专题筛选也读这一份：
-    u 链接、t 标题、k 专题、c 副标题、d 发布日期（已按语言格式化）、i ISO 日期、x 导语、q 检索串。
+    数据是全部指南（不是当前页那 GI_PER_PAGE = 8 条）的轻量 JSON，合集页的专题筛选也读这一份：
+    u 链接、t 标题、k 专题、g 所属分类（ai / crypto / bank / cloud / esim / software，筛选用）、
+    d 发布日期（已按语言格式化）、i ISO 日期、x 导语、q 检索串。
     """
     is_en = lang == "en"
     rows = []
@@ -5557,7 +5565,7 @@ def gi_search_parts(lang: str) -> tuple[str, str]:
             "u": "/" + guide_path(s_, lang),
             "t": _gd(g["card"]["title"], is_en),
             "k": _gd(g["topic"], is_en),
-            "c": _gd(g["card"]["kicker"], is_en),
+            "g": str(g.get("cat") or "esim"),
             "i": iso,
             "d": gd_date_label(iso, is_en),
             "x": _gd(g["lead"], is_en).strip() if g.get("lead") else "",
@@ -5616,6 +5624,13 @@ def gi_search_parts(lang: str) -> tuple[str, str]:
     return btn, modal
 
 
+GI_FILTER_CATS = ("ai", "crypto", "bank", "cloud", "esim", "software")
+GI_FILTER_LABEL = {
+    "ai": ("AI 工具", "AI tools"), "crypto": ("加密货币", "Crypto"), "bank": ("海外卡与汇款", "Banking"),
+    "cloud": ("云服务", "Cloud"), "esim": ("eSIM", "eSIM"), "software": ("软件", "Software"),
+}
+
+
 def gi_filter_parts(lang: str) -> tuple[str, str]:
     """合集页标题下的纯文字专题筛选（「全部」+ 各专题），以及它的脚本。
 
@@ -5624,32 +5639,33 @@ def gi_filter_parts(lang: str) -> tuple[str, str]:
     无 JS 时由 <head> 里的 <noscript> 样式藏掉整行，页面就是普通分页列表。
     """
     is_en = lang == "en"
-    topics: list[str] = []
-    for s_ in gi_ordered(lang):
-        t = _gd(GUIDES[s_]["topic"], is_en)
-        if t not in topics:
-            topics.append(t)
+    # 2026-12-05 审计 N2：12 个细专题（9 个只有 1 篇）改成全站 6 个分类，没有文章的分类不显示
+    present = {str(GUIDES[s_].get("cat") or "esim") for s_ in gi_ordered(lang)}
+    cats = [c for c in GI_FILTER_CATS if c in present]
     all_l = "All" if is_en else "全部"
-    aria = "Filter by topic" if is_en else "按专题筛选"
+    aria = "Filter by category" if is_en else "按分类筛选"
     btns = [f'<button type="button" class="gi-f is-on" aria-pressed="true" data-k="">{all_l}</button>']
-    btns += [f'<button type="button" class="gi-f" aria-pressed="false" data-k="{e(t)}">{e(t)}</button>' for t in topics]
+    btns += [
+        f'<button type="button" class="gi-f" aria-pressed="false" data-k="{c}">{e(GI_FILTER_LABEL[c][1 if is_en else 0])}</button>'
+        for c in cats
+    ]
     nav = f'<div class="gi-filter" id="gi-filter" role="group" aria-label="{aria}">{"".join(btns)}</div>'
     js = f"""<script>
 (function(){{
   var bar=document.getElementById('gi-filter'),list=document.getElementById('gi-list'),flt=document.getElementById('gi-flt'),
       pager=document.querySelector('.gd-pager'),data=JSON.parse(document.getElementById('gi-data').textContent),
-      more={json.dumps(ui('gi_read'), ensure_ascii=False)};
+      more={json.dumps(ui('gi_read'), ensure_ascii=False)},arr={json.dumps(icon("chevron", "gd-ix-arr"), ensure_ascii=False)};
   if(!bar||!list||!flt)return;
   function esc(t){{return String(t).replace(/[&<>"]/g,function(c){{return {{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}}[c];}});}}
   function pick(k){{
     [].forEach.call(bar.querySelectorAll('.gi-f'),function(b){{var on=b.getAttribute('data-k')===k;b.classList.toggle('is-on',on);b.setAttribute('aria-pressed',on?'true':'false');}});
     if(!k){{flt.hidden=true;flt.innerHTML='';list.hidden=false;if(pager)pager.hidden=false;return;}}
     var h='';
-    data.forEach(function(g){{if(g.k!==k)return;
+    data.forEach(function(g){{if(g.g!==k)return;
       h+='<li><a class="gd-ix-card" href="'+esc(g.u)+'">'+
-         '<span class="gd-ix-top"><span class="gd-ix-topic">'+esc(g.k)+'</span><span class="gd-ix-kick">'+esc(g.c||'')+'</span>'+
-         '<time class="gd-ix-date" datetime="'+esc(g.i)+'">'+esc(g.d)+'</time></span><strong class="gd-ix-t">'+esc(g.t)+'</strong>'+
-         (g.x?'<span class="gd-ix-x">'+esc(g.x)+'</span>':'')+'<span class="gd-ix-more">'+esc(more)+'</span></a></li>';}});
+         '<span class="gd-ix-top"><span class="gd-ix-topic">'+esc(g.k)+'</span>'+
+         '<time class="gd-ix-date" datetime="'+esc(g.i)+'">'+esc(g.d)+'</time></span><h2 class="gd-ix-t">'+esc(g.t)+'</h2>'+
+         (g.x?'<span class="gd-ix-x">'+esc(g.x)+'</span>':'')+'<span class="gd-ix-more">'+esc(more)+arr+'</span></a></li>';}});
     flt.innerHTML=h;flt.hidden=false;list.hidden=true;if(pager)pager.hidden=true;
   }}
   bar.addEventListener('click',function(ev){{var b=ev.target.closest('.gi-f');if(b)pick(b.getAttribute('data-k'));}});
@@ -5659,13 +5675,28 @@ def gi_filter_parts(lang: str) -> tuple[str, str]:
 
 
 def gd_toc_html(aria: str, jump_items: list, is_en: bool) -> str:
-    """「本文目录」：<details>，手机默认收起（summary 写节数），桌面由紧随其后的脚本展开。"""
-    lis = "".join(f'<li><a href="#{e(sid)}">{e(label)}</a></li>' for sid, label, *_ in jump_items)
+    """「本文目录」：<details>，手机默认收起（summary 写节数），桌面由紧随其后的脚本展开。
+
+    2026-12-05 审计：手机端目录只列正文各节；常见问题 / 提醒 / 站内相关 / 来源（jump_items 第 3 项
+    为 "x"）带 .gd-toc-x，手机隐藏，节数也分手机 / 桌面两份。"""
+    lis = "".join(
+        f'<li{" class=\"gd-toc-x\"" if len(it) > 2 and it[2] == "x" else ""}>'
+        f'<a href="#{e(it[0])}">{e(it[1])}</a></li>'
+        for it in jump_items
+    )
+
+    def cnt(n: int) -> str:
+        return (f"{n} section" + ("" if n == 1 else "s")) if is_en else f"{n} 节"
+
     n = len(jump_items)
-    cnt = (f"{n} section" + ("" if n == 1 else "s")) if is_en else f"{n} 节"
+    n_body = sum(1 for it in jump_items if not (len(it) > 2 and it[2] == "x")) or n
+    n_html = (
+        f'<span class="gd-toc-n gd-toc-nd">{e(cnt(n))}</span>'
+        + (f'<span class="gd-toc-n gd-toc-nm">{e(cnt(n_body))}</span>' if n_body != n else "")
+    )
     return (
-        f'<details class="gd-toc" id="gd-toc"><summary class="gd-toc-k">'
-        f'<span>{e(ui("gd_toc"))}</span><span class="gd-toc-n">{e(cnt)}</span></summary>'
+        f'<details class="gd-toc{" has-x" if n_body != n else ""}" id="gd-toc"><summary class="gd-toc-k">'
+        f'<span>{e(ui("gd_toc"))}</span>{n_html}</summary>'
         f'<nav aria-label="{e(aria)}"><ol>{lis}</ol></nav></details>'
         "<script>(function(){var d=document.getElementById('gd-toc');"
         "if(d&&window.matchMedia&&matchMedia('(min-width: 769px)').matches)d.open=true;})();</script>"
@@ -5874,7 +5905,7 @@ def render_guide_page(guide: dict, deals_by_id: dict, en_map: dict, today, lang:
             f'<div class="gd-caveats">{caveats_html}</div></section>'
         )
         if cav.get("jump") is not False:
-            jump_items.append((f'sec-{cav["key"]}', _gd(cav["h2"], is_en), 0))
+            jump_items.append((f'sec-{cav["key"]}', _gd(cav["h2"], is_en), "x"))
 
     # 2026-12-03：吸顶胶囊条改成导语下方一份不吸顶的「本文目录」（Medium 式），
     # 目录项用小节完整 H2，锚点不变，搜索结果的「跳至」链接也能直接取用。
@@ -6031,12 +6062,11 @@ def render_guide_page(guide: dict, deals_by_id: dict, en_map: dict, today, lang:
     </a>
     {gi_btn}
     <div class="dp-top">
-      <a class="dp-back" href="{home}">{icon('chevron', 'dp-back-i')}<span>{ui('dp_back')}</span></a>
       {dp_guides_pill()}
-      <a class="dp-switch" id="lang-switch" href="{switch_href}" hreflang="{switch_lang}" {al(switch_aria, switch_aria)}><span lang="{switch_lang}">{ui('dp_switch')}</span></a>
     </div>
   </div>
 </header>
+{dp_float_html(switch_href, switch_lang, switch_aria)}
 
 <main id="top">
   <div class="shell dp-wrap">
@@ -6063,7 +6093,7 @@ def render_guide_page(guide: dict, deals_by_id: dict, en_map: dict, today, lang:
     <div class="gd-end">
       {endnote_html}
       <nav class="gd-cta" aria-label="{e(ui('cat_aria'))}">
-        <a class="gd-cta-main" href="/{e(cat_path(cat_slug, lang))}">{e(_gd(cta['cat'], is_en) if cta.get('cat') else ui('gd_cta_cat'))}{icon('chevron', 'gd-cta-i')}</a>
+        <a class="gd-cta-main" href="/{e(cat_path(cat_slug, lang))}">{e(_gd(cta['cat'], is_en) if cta.get('cat') else ui('gd_cta_cat'))}<span class="cta-arr" aria-hidden="true">→</span></a>
         <a href="/{e(archive_path(lang))}">{icon('archive', 'gd-cta-i')}{e(_gd(cta['archive'], is_en) if cta.get('archive') else ui('gd_cta_archive'))}</a>
       </nav>
     </div>
@@ -6080,7 +6110,6 @@ def render_guide_page(guide: dict, deals_by_id: dict, en_map: dict, today, lang:
 
 {DP_FAV_JS}
 {jump_js}
-{dp_totop_html()}
 {gi_modal}
 {consent_js()}
 </body>
@@ -6348,7 +6377,7 @@ def render_prose_guide_page(guide: dict, deals_by_id: dict, en_map: dict, today,
             f'<h2 class="gd-h2">{e(h2)}</h2>{lead_html}{body}</section>'
         )
         if sec.get("jump") is not False:
-            jump_items.append((sid, h2))
+            jump_items.append((sid, h2, "x" if role in ("faq", "caution", "related", "sources") else ""))
         if role in ("related", "sources") and appx_at is None:
             appx_at = len(sections_html) - 1
 
@@ -6368,7 +6397,7 @@ def render_prose_guide_page(guide: dict, deals_by_id: dict, en_map: dict, today,
             f'<div class="gd-caveats">{caveats_html}</div></section>'
         )
         if cav.get("jump") is not False:
-            jump_items.append((f'sec-{cav["key"]}', _gd(cav["h2"], is_en)))
+            jump_items.append((f'sec-{cav["key"]}', _gd(cav["h2"], is_en), "x"))
 
     if caveats_block:
         # 顺序：正文 → 提醒 → 站内相关 → 来源与参考
@@ -6544,12 +6573,11 @@ def render_prose_guide_page(guide: dict, deals_by_id: dict, en_map: dict, today,
     </a>
     {gi_btn}
     <div class="dp-top">
-      <a class="dp-back" href="{home}">{icon('chevron', 'dp-back-i')}<span>{ui('dp_back')}</span></a>
       {dp_guides_pill()}
-      <a class="dp-switch" id="lang-switch" href="{switch_href}" hreflang="{switch_lang}" {al(switch_aria, switch_aria)}><span lang="{switch_lang}">{ui('dp_switch')}</span></a>
     </div>
   </div>
 </header>
+{dp_float_html(switch_href, switch_lang, switch_aria)}
 
 <main id="top">
   <div class="shell dp-wrap">
@@ -6574,7 +6602,7 @@ def render_prose_guide_page(guide: dict, deals_by_id: dict, en_map: dict, today,
     <div class="gd-end">
       {endnote_html}
       <nav class="gd-cta" aria-label="{e(ui('cat_aria'))}">
-        <a class="gd-cta-main" href="/{e(cat_path(cat_slug, lang))}">{e(_gd(guide['cta']['main'], is_en))}{icon('chevron', 'gd-cta-i')}</a>
+        <a class="gd-cta-main" href="/{e(cat_path(cat_slug, lang))}">{e(_gd(guide['cta']['main'], is_en))}<span class="cta-arr" aria-hidden="true">→</span></a>
         {cta_deal_html}
       </nav>
     </div>
@@ -6591,7 +6619,6 @@ def render_prose_guide_page(guide: dict, deals_by_id: dict, en_map: dict, today,
 
 {DP_FAV_JS}
 {jump_js}
-{dp_totop_html()}
 {gi_modal}
 {consent_js()}
 </body>
@@ -6827,11 +6854,10 @@ def render_guides_index_page(today, lang: str, deals_by_id: dict | None = None, 
     </a>
     {gi_btn}
     <div class="dp-top">
-      <a class="dp-back" href="{home}">{icon('chevron', 'dp-back-i')}<span>{ui('dp_back')}</span></a>
-      <a class="dp-switch" id="lang-switch" href="{switch_href}" hreflang="{switch_lang}" {al(switch_aria, switch_aria)}><span lang="{switch_lang}">{ui('dp_switch')}</span></a>
     </div>
   </div>
 </header>
+{dp_float_html(switch_href, switch_lang, switch_aria)}
 
 <main id="top">
   <div class="shell dp-wrap">
@@ -6854,7 +6880,7 @@ def render_guides_index_page(today, lang: str, deals_by_id: dict | None = None, 
     {pager}
 
     <nav class="gd-cta" aria-label="{e(ui('cat_aria'))}">
-      <a class="gd-cta-main" href="{home}">{ui('gi_cta_home')}{icon('chevron', 'gd-cta-i')}</a>
+      <a class="gd-cta-main" href="{home}">{ui('gi_cta_home')}<span class="cta-arr" aria-hidden="true">→</span></a>
       <a href="/{e(archive_path(lang))}">{icon('archive', 'gd-cta-i is-arc')}{ui('gi_cta_archive')}</a>
     </nav>
   </div>
@@ -7079,12 +7105,11 @@ def render_archive_page(archived: list[dict], en_map: dict, today, lang: str) ->
       </span>
     </a>
     <div class="dp-top">
-      <a class="dp-back" href="{home}">{icon('chevron', 'dp-back-i')}<span>{ui('dp_back')}</span></a>
       {dp_guides_pill()}
-      <a class="dp-switch" id="lang-switch" href="{switch_href}" hreflang="{switch_lang}" {al(switch_aria, switch_aria)}><span lang="{switch_lang}">{ui('dp_switch')}</span></a>
     </div>
   </div>
 </header>
+{dp_float_html(switch_href, switch_lang, switch_aria)}
 
 <main id="top">
   <div class="shell dp-wrap">
@@ -7109,7 +7134,7 @@ def render_archive_page(archived: list[dict], en_map: dict, today, lang: str) ->
     <nav class="cat-switch" aria-label="{e(ui('cat_aria'))}">
       <h2>{ui('cat_other')}</h2>
       <div class="cat-chips">{''.join(chips)}</div>
-      <a class="cat-home" href="{home}">{ui('archive_home_link')}{icon('chevron', 'cat-home-i')}</a>
+      <a class="cat-home" href="{home}">{ui('archive_home_link')}<span class="cta-arr" aria-hidden="true">→</span></a>
     </nav>
   </div>
 </main>
@@ -7784,7 +7809,9 @@ def main() -> None:
         # 三个胶囊对应详情页上的三种状态，相加正好等于全站条目数：
         #   active（进行中）+ expiring_soon（7 天内到期）+ expired（已归档）。
         # 以前 active 用的是「未过期」全量（含 expiring_soon），219+8+3=228 与 220 对不上。
-        "active": len([d for d in active if d["status"] == "active"]),
+        # 2026-12-05 审计 M6：顶栏「进行中」与分类页「N 条进行中」同一口径——含 7 天内即将截止的；
+        # 「即将截止」胶囊是其中的子集（hint 写明「含」）。
+        "active": len(active),
         "expiring": len(closing_pool),
         "expired": len(expired),
         "total": len(deals),

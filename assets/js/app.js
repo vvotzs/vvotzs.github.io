@@ -721,7 +721,8 @@
         });
       }
 
-      if (m.countEl) m.countEl.textContent = visible.length;
+      /* 徽标默认显示全库总数（data-total，与「查看全部 N 条」一致），搜索 / 筛选时改成命中数 */
+      if (m.countEl) m.countEl.textContent = deep ? visible.length : (m.countEl.dataset.total || visible.length);
       (TABCOUNT[m.anchor] || []).forEach(function (el) {
         el.textContent = visible.length;
       });
