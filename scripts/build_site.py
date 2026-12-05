@@ -59,6 +59,7 @@ from common import (  # noqa: E402
     GUIDE_SLUGS,
     guide_has_en,
     load_md_guides,
+    md_guide_slugs,
     GUIDES_DIR,
     GUIDES_DIR_EN,
     META,
@@ -6396,7 +6397,15 @@ def render_guides_index_page(today, lang: str, deals_by_id: dict | None = None) 
 
     cards = []
     items = []
-    for i, slug in enumerate((s for s in GUIDE_SLUGS if not is_en or guide_has_en(s)), start=1):
+    # 2026-12-05 Jun：新文章靠前。按首发日期倒序，同一天的后加的在前（GUIDE_SLUGS 里越靠后越新；手机文章本身已按日期排）
+    _order = {s: n for n, s in enumerate(GUIDE_SLUGS)}
+    _md = set(md_guide_slugs(()))
+    ordered = sorted(
+        (s for s in GUIDE_SLUGS if not is_en or guide_has_en(s)),
+        key=lambda s: (str(GUIDES[s].get("published") or "2026-12-03"), s in _md, -_order[s] if s in _md else _order[s]),
+        reverse=True,
+    )
+    for i, slug in enumerate(ordered, start=1):
         guide = GUIDES[slug]
         card = guide["card"]
         topic = _gd(guide["topic"], is_en)
