@@ -233,7 +233,7 @@ U: dict[str, tuple[str, str]] = {
                  "Search index did not load — searching this page only"),
     "idx_retry": ("重试", "Retry"),
     # 单条独立详情页（/d/<id>/ 与 /en/d/<id>/）
-    "dp_back": ("返回首页", "Back to home"),
+    "dp_back": ("首页", "Home"),
     "dp_back_aria": ("返回羊毛情报局首页", "Back to the Deal Hunter home page"),
     "dp_crumb_aria": ("面包屑", "Breadcrumb"),
     "dp_crumb_home": ("首页", "Home"),

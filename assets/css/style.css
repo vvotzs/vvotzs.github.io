@@ -5275,3 +5275,25 @@ body.gd:not(.gd-ix) .dp-wrap{ max-width: 680px; }
 body.gd-ix > main{ display: flex; flex-direction: column; }
 body.gd-ix > main > .dp-wrap{ flex: 1 0 auto; display: flex; flex-direction: column; width: 100%; box-sizing: border-box; }
 body.gd-ix .dp-wrap > .gd-cta{ margin-top: auto; padding-top: 28px; padding-bottom: 14px; }
+/* 指南合集手机端：顶栏与面包屑之间再收紧 */
+@media (max-width: 640px){
+  body.gd-ix .dp-wrap{ padding-top: 0; }
+  body.gd-ix .dp-crumbs{ margin-top: 4px; margin-bottom: 2px; }
+}
+/* 指南合集分类行：收紧行距，减少空白 */
+.gd-ix .gi-filter{ row-gap: 0; margin-top: 8px; }
+.gd-ix .gi-f{ line-height: 1.35; padding: 1px 0; }
+.gd-ix .gd-ix-head + .gd-ix-list, .gd-ix .gd-ix-head ~ .gd-ix-list{ margin-top: 12px; }
+@media (max-width: 768px){
+  .gd-ix .gi-filter{ row-gap: 0; margin-top: 6px; column-gap: 13px; }
+  .gd-ix .gd-lead{ margin-bottom: 0; }
+  .gd-ix .gd-ix-head ~ .gd-ix-list{ margin-top: 10px; }
+}
+/* 2026-12-05 用户：桌面端卡片统一高度、摘要多放一些（3 行，不足 3 行也占满 3 行高度） */
+@media (min-width: 769px){
+  .gd-ix .gd-ix-x{ -webkit-line-clamp: 3; font-size: 14px; line-height: 1.7; height: calc(14px * 1.7 * 3); }
+}
+/* 2026-12-05 用户：分类看不出能点 → 浅色下划线提示可点，选中项加粗+深色下划线 */
+.gd-ix .gi-f{ color: #7A5A3E; text-decoration: underline; text-decoration-color: #E8CDB0; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.gd-ix .gi-f:hover{ color: #9A4A10; text-decoration-color: #D9A06B; }
+.gd-ix .gi-f.is-on{ text-decoration-color: currentColor; text-decoration-thickness: 2px; }

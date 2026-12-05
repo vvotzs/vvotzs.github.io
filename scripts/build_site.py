@@ -6866,7 +6866,6 @@ def render_guides_index_page(today, lang: str, deals_by_id: dict | None = None, 
     {gi_btn}
     <div class="dp-top">
       <a class="dp-back" href="{home}">{icon('chevron', 'dp-back-i')}<span>{ui('dp_back')}</span></a>
-      {dp_guides_pill(current=True)}
       <a class="dp-switch" id="lang-switch" href="{switch_href}" hreflang="{switch_lang}" {al(switch_aria, switch_aria)}><span lang="{switch_lang}">{ui('dp_switch')}</span></a>
     </div>
   </div>
