@@ -2445,11 +2445,10 @@ GUIDE_FREE_AI_API: dict = {
                                 "a 的 $10 每月 1 日重置，OpenRouter 的免费次数按 UTC 每天重置。真正会扣钱的只有两条"
                                 "：Isaacus 要先绑卡才发额度，讯飞星火的领取弹窗默认勾选「用完转按量计费」，不取消就"
                                 "会按量扣费。",
-                                "The five no-card offers cannot bill you: Nebius lasts 90 days, E2B is one-off, Gla"
-                                "dia a year, and when they end the API just stops. Exa's $10 resets on the first of"
-                                " each month and OpenRouter's free calls reset every UTC day. Only two can charge y"
-                                "ou: Isaacus needs a card before credit is granted, and iFlytek's claim dialog tick"
-                                "s pay-as-you-go by default.",
+                                "The five no-card offers cannot bill you: Nebius lasts 90 days, E2B is one-off, Gladia a year, and wh"
+                                "en they end the API just stops.\n\nExa's $10 resets on the first of each month and OpenRouter's free c"
+                                "alls reset every UTC day. Only two can charge you: Isaacus needs a card before credit is granted, an"
+                                "d iFlytek's claim dialog ticks pay-as-you-go by default.",
                             ),
                         },
                         {
@@ -2461,11 +2460,10 @@ GUIDE_FREE_AI_API: dict = {
                                 "免费额度改得比想象中勤：E2B 早前流传 20 个并发，官方定价页现在是 10；OpenRouter 的"
                                 "免费模型几乎每周增减；讯飞的 10 亿 Tokens 只有 31 天有效期。本站每条都标了最后核验"
                                 "日期，改数据时这份指南一起回核；数字对不上，以官方定价页当天的说法为准。",
-                                "Free allowances change faster than posts do: E2B was widely quoted at 20 concurren"
-                                "t sandboxes and its pricing page now says 10, OpenRouter adds and drops free model"
-                                "s almost weekly, and the iFlytek billion tokens last 31 days. Every entry here car"
-                                "ries its last-checked date and this guide is rechecked with the data; when a numbe"
-                                "r disagrees, the official pricing page that day wins.",
+                                "Free allowances change faster than posts do: E2B was widely quoted at 20 concurrent sandboxes and it"
+                                "s pricing page now says 10, OpenRouter adds and drops free models almost weekly, and the iFlytek bil"
+                                "lion tokens last 31 days.\n\nEvery entry here carries its last-checked date and this guide is rechecke"
+                                "d with the data; when a number disagrees, the official pricing page that day wins.",
                             ),
                         },
                         {
@@ -2530,10 +2528,11 @@ GUIDE_TOPCASHBACK_LYCA_US: dict = {
         "TopCashback 的模式很直接：商家付给它的佣金，它全额返给会员，所以一笔便宜套餐配上高比例返现，就能倒赚。Lyca"
         " Mobile 是美区最好上手的例子之一——18GB 套餐 $7.50/30 天、促销价锁 6 个月，TopCashback 商家页显示 $32 返现"
         "，扣掉首月仍有约 $24 的余量。金额随活动浮动，动手前请再看一眼页面。",
-        "TopCashback passes the whole merchant commission back to members, so a cheap plan plus a high cashback rat"
-        "e can turn a profit. Lyca Mobile is one of the easiest US examples: an 18GB plan at $7.50 per 30 days with"
-        " the promo price held for six months, and $32 of cashback on the merchant page, leaving about $24 after th"
-        "e first month. Amounts move with each campaign, so check the page again before you buy.",
+        "TopCashback passes the whole merchant commission back to members, so a cheap plan plus a high cashba"
+        "ck rate can turn a profit.\n\nLyca Mobile is one of the easiest US examples: an 18GB plan at $7.50 per"
+        " 30 days with the promo price held for six months, and $32 of cashback on the merchant page, leaving"
+        " about $24 after the first month. Amounts move with each campaign, so check the page again before yo"
+        "u buy.",
     ),
     "read_note": (
         "TopCashback 美区 Lyca Mobile 商家页与 Lyca 官网套餐页；返现能否追踪、能否通过审核由平台与商家决定。",
@@ -2688,11 +2687,10 @@ GUIDE_TOPCASHBACK_LYCA_US: dict = {
                         "当时怎么排，很容易变成 5GB 或无限量档，返现资格就和这条活动对不上。正确做法是往下滑到「Lyc"
                         "a Mobile promotions」，点 “18GB Data Plan for $7.50/Month for 6 Months” 这一条，从它进购买"
                         "流程。",
-                        "At the top of the Lyca merchant page is a big Get Cash Back button that drops you on Lyca'"
-                        "s homepage, where the plan you end up with is whatever the homepage happens to show — ofte"
-                        "n the 5GB or unlimited tier, which doesn't match this offer. Instead, scroll to the Lyca M"
-                        "obile promotions block and start the purchase from the “18GB Data Plan for $7.50/Month for"
-                        " 6 Months” link.",
+                        "At the top of the Lyca merchant page is a big Get Cash Back button that drops you on Lyca's homepage"
+                        ", where the plan you end up with is whatever the homepage happens to show — often the 5GB or unlimit"
+                        "ed tier, which doesn't match this offer.\n\nInstead, scroll to the Lyca Mobile promotions block and st"
+                        "art the purchase from the “18GB Data Plan for $7.50/Month for 6 Months” link.",
                     ),
                 },
                 {
@@ -3950,9 +3948,9 @@ GUIDE_OPENCODE_FREE: dict = {
         "lt-in free models, the free tiers of hosted APIs, and models running on your own machine.",
     ),
     "read_note": (
-        "各平台官方文档，2026-12-04 读取；标「常见反馈」的未经官方确认，未写明的标待核实。",
+        "各平台官方文档，2026-12-04 读取；标「常见反馈」的未经官方确认，未写明的汇总在「提醒与待核实」。",
         "Each provider's official docs, read 4 Dec 2026; items marked as common reports aren't confirmed by the pro"
-        "vider, and anything not stated is marked unverified.",
+        "vider, and anything not stated is collected under Caveats and open questions.",
     ),
     "meta_note": ("各平台官方文档", "Official provider docs"),
     "jump_aria": ("本页目录", "On this page"),
@@ -4082,9 +4080,9 @@ GUIDE_OPENCODE_FREE: dict = {
                     "t": "table",
                     "key": "global",
                     "caption": (
-                        "按上手难度排；「大陆可用」列只写官方写明的情况，其余标待核实。",
+                        "按上手难度排；「大陆可用」列只写官方写明的情况，标 — 的为官方未写明，汇总在「提醒与待核实」。",
                         "Ordered from easiest to set up; the sign-up notes column lists what each provider asks for"
-                        ", and anything we haven't confirmed is marked unverified.",
+                        ", and anything we haven't confirmed is collected under Caveats and open questions.",
                     ),
                     "head": [
                         ("平台", "Provider"),
@@ -4102,7 +4100,7 @@ GUIDE_OPENCODE_FREE: dict = {
                                 "只能在 OpenCode 客户端内用；Big Pickle 等 5 款免费期留存数据",
                                 "OpenCode client only; 5 of them, Big Pickle included, retain data while free",
                             ),
-                            "region": ("待核实", "Login requirement unverified"),
+                            "region": ("—", "Login requirement not stated"),
                             "src": [
                                 {
                                     "href": "https://opencode.ai/docs/console/models/",
@@ -4118,7 +4116,7 @@ GUIDE_OPENCODE_FREE: dict = {
                                 "20 次/分；买过不足 10 credits 每天 50 次，满 10 credits 每天 1,000 次",
                                 "20 a minute; 50 a day under 10 credits bought, 1,000 a day at 10+",
                             ),
-                            "region": ("待核实", "Account and API key"),
+                            "region": ("—", "Account and API key"),
                             "src": [
                                 {
                                     "href": "https://openrouter.ai/docs/api-reference/limits",
@@ -4130,7 +4128,7 @@ GUIDE_OPENCODE_FREE: dict = {
                             "name": ("NVIDIA NIM", "NVIDIA NIM"),
                             "value": ("免费原型调用，OpenAI 兼容", "Free prototyping, OpenAI-compatible"),
                             "gate": ("多数模型最高 40 次/分，免绑卡", "Most models up to 40 a minute, no card"),
-                            "region": ("待核实", "No card; phone check unverified"),
+                            "region": ("—", "No card; phone check not stated"),
                             "src": [
                                 {
                                     "href": "https://build.nvidia.com/faq",
@@ -4148,7 +4146,7 @@ GUIDE_OPENCODE_FREE: dict = {
                                 "每款 30 次/分、1K 次/天、8K TPM、200K TPD",
                                 "Each 30 RPM, 1K RPD, 8K TPM, 200K TPD",
                             ),
-                            "region": ("待核实", "No payment on the Free plan"),
+                            "region": ("—", "No payment on the Free plan"),
                             "src": [
                                 {
                                     "href": "https://console.groq.com/docs/rate-limits",
@@ -4189,7 +4187,7 @@ GUIDE_OPENCODE_FREE: dict = {
                                 "DeepSeek、GLM、Kimi 等模型要付费计划",
                                 "DeepSeek, GLM and Kimi need a paid plan",
                             ),
-                            "region": ("待核实", "Cloudflare account"),
+                            "region": ("—", "Cloudflare account"),
                             "src": [
                                 {
                                     "href": "https://developers.cloudflare.com/workers-ai/platform/pricing/",
@@ -4304,8 +4302,8 @@ GUIDE_OPENCODE_FREE: dict = {
                             ),
                             "gate": ("不免费；错峰时段半价", "Not free; half price off-peak"),
                             "region": (
-                                "可用；新用户赠额与实名要求待核实",
-                                "New-user credit and ID check unverified",
+                                "可用；新用户赠额与实名要求未写明",
+                                "New-user credit and ID check not stated",
                             ),
                             "src": [
                                 {
@@ -4328,10 +4326,8 @@ GUIDE_OPENCODE_FREE: dict = {
                     "items": [
                         {
                             "text": (
-                                "内置免费模型：打开 OpenCode，运行 /models，选名称带 Free 的模型即可。是否需要登录 "
-                                "OpenCode 账号待核实。",
-                                "Built-in free models: open OpenCode, run /models and pick one marked Free. Whether"
-                                " an OpenCode sign-in is needed is unverified.",
+                                "内置免费模型：打开 OpenCode，运行 /models，选名称带 Free 的模型即可。",
+                                "Built-in free models: open OpenCode, run /models and pick one marked Free.",
                             ),
                         },
                         {
@@ -4464,9 +4460,20 @@ GUIDE_OPENCODE_FREE: dict = {
                         {
                             "b": ("上下文可能更短", "Context may be shorter"),
                             "text": (
-                                "常见反馈：部分免费模型的上下文比付费版短（待核实），大仓库任务容易被截断。",
-                                "Common reports say some free variants have shorter context than the paid ones (unv"
-                                "erified), so large-repo tasks can get cut off.",
+                                "常见反馈：部分免费模型的上下文比付费版短，大仓库任务容易被截断。",
+                                "Common reports say some free variants have shorter context than the paid ones, so "
+                                "large-repo tasks can get cut off.",
+                            ),
+                        },
+                        {
+                            "b": ("待核实", "Not yet confirmed"),
+                            "text": (
+                                "官方没有写明的几项：OpenCode 内置免费模型、OpenRouter、NVIDIA NIM、Groq、Cloudflar"
+                                "e Workers AI 在中国大陆能否使用；内置免费模型是否需要登录 OpenCode 账号；DeepSeek "
+                                "新用户赠额与实名要求；以及上面「上下文可能更短」一条。",
+                                "Not stated by the providers: whether OpenCode's built-in free models need an OpenC"
+                                "ode sign-in, whether NVIDIA NIM asks for a phone check, and DeepSeek's new-user cr"
+                                "edit and ID check. The shorter-context reports above are also unconfirmed.",
                             ),
                         },
                         {
@@ -5167,10 +5174,10 @@ GUIDE_MAYA_REFERRAL_DITO: dict = {
         "Maya 是菲律宾的电子钱包，注册要一个能收短信的菲律宾手机号，外国人升级账户用护照。DITO 的 eSIM 正好给你一个"
         " +63 号，而 Maya 新户填邀请码、完成升级和第一笔交易，会拿到一张 ₱50 券。第一笔交易可以直接是在 Maya 里给自"
         "己的 DITO 号充值，到账的 ₱50 下次再充回 DITO，保号钱就省了一截。",
-        "Maya is a Philippine e-wallet: sign-up needs a Philippine number that receives SMS, and foreigners upgrade"
-        " with a passport. A DITO eSIM gives you that +63 number, and a new Maya user who enters an invite code, up"
-        "grades and makes a first transaction gets a ₱50 voucher. That first transaction can be load for your own D"
-        "ITO number, and the ₱50 can top up DITO again later.",
+        "Maya is a Philippine e-wallet: sign-up needs a Philippine number that receives SMS, and foreigners u"
+        "pgrade with a passport.\n\nA DITO eSIM gives you that +63 number, and a new Maya user who enters an in"
+        "vite code, upgrades and makes a first transaction gets a ₱50 voucher. That first transaction can be "
+        "load for your own DITO number, and the ₱50 can top up DITO again later.",
     ),
     "read_note": (
         "Maya 官方推荐页 maya.ph/refer（活动期 2026-11-01 至 12-31）与帮助中心，2026-12-05 读取；截图为 2026 年 6 "
@@ -5534,10 +5541,10 @@ GUIDE_SENDWAVE_UK_MAYA: dict = {
         "Sendwave 是英国 FCA 监管的汇款 App（主体 WorldRemit Ltd）。新用户在第一笔汇款前填好邀请码，官方条款写明促"
         "销额度会加在首笔汇款的金额上。实测从英区汇 £10 到菲律宾 Maya：多加了 £10，手续费 £0.99，Maya 收到 1,652 比"
         "索，约等于 £20。没有 Maya 的先看本站 Maya 开户指南。",
-        "Sendwave is an FCA-regulated remittance app (WorldRemit Ltd). Enter an invite code before your first trans"
-        "fer and, per its terms, the promotional credit is added to the amount sent. Our own test from the UK to a "
-        "Philippine Maya wallet: £10 sent plus a £10 credit, a £0.99 fee, and 1,652 pesos received — about £20. No "
-        "Maya yet? Start with our Maya guide.",
+        "Sendwave is an FCA-regulated remittance app (WorldRemit Ltd). Enter an invite code before your first"
+        " transfer and, per its terms, the promotional credit is added to the amount sent.\n\nOur own test from"
+        " the UK to a Philippine Maya wallet: £10 sent plus a £10 credit, a £0.99 fee, and 1,652 pesos receiv"
+        "ed — about £20. No Maya yet? Start with our Maya guide.",
     ),
     "read_note": (
         "Sendwave 英区 Promo Code 与 Referral Code 条款，2026-12-05 读取；£10、£0.99 与到账数来自首汇截图，官方未公"
@@ -6001,10 +6008,10 @@ GUIDE_ALWAYSDATA_FREE: dict = {
                         {
                             "b": ("256MB 内存、¼ CPU", "256 MB RAM, a quarter CPU"),
                             "text": (
-                                "价目页写明 CPU 同样终身免费。账号之间用 cgroups 隔离，平台会把空闲账号的资源临时匀"
+                                "价目页写明 CPU 同样终身免费。资源按账号隔离，平台会把空闲账号的资源临时匀"
                                 "给正在高峰的账号。",
-                                "The pricing page says the CPU share is also for life. Accounts are isolated with c"
-                                "groups, and the platform lends idle accounts' resources to busy ones for a while.",
+                                "The pricing page says the CPU share is also for life. Resources are isolated per a"
+                                "ccount, and the platform lends idle accounts' resources to busy ones for a while.",
                             ),
                         },
                         {
@@ -6046,9 +6053,9 @@ GUIDE_ALWAYSDATA_FREE: dict = {
                         {
                             "b": ("机房", "Datacenter"),
                             "text": (
-                                "服务器在法国巴黎地区，主机房由 Equinix 运营，自有网络 AS60362，原生支持 IPv6。",
-                                "Servers are in the Paris region of France, mainly in Equinix datacenters, on its o"
-                                "wn network AS60362 with native IPv6.",
+                                "服务器在法国巴黎地区，主要放在第三方专业机房；alwaysdata 运营自己的网络，原生支持 IPv6。",
+                                "Servers are in the Paris region of France, mainly in third-party professional data"
+                                "centers; alwaysdata runs its own network, with native IPv6.",
                             ),
                         },
                     ],
@@ -6342,8 +6349,8 @@ GUIDE_ALWAYSDATA_FREE: dict = {
                             "kicker": ("alwaysdata 帮助中心", "alwaysdata Help"),
                             "title": ("alwaysdata architecture", "alwaysdata architecture"),
                             "desc": (
-                                "法国巴黎地区机房、Equinix、自有网络与账号隔离。",
-                                "Paris-region datacenters, Equinix, own network and account isolation.",
+                                "法国巴黎地区机房、自有网络与按账号隔离资源。",
+                                "Paris-region datacenters, its own network and per-account isolation.",
                             ),
                         },
                         {
@@ -6495,7 +6502,7 @@ GUIDE_CLOUD_FREE_COMPARE: dict = {
                                 "按官方列出的数字，Oracle Always Free 的存储与出站流量最多；Google Cloud 是 1 台 e2"
                                 "-micro，只能开在 3 个美国区域；Azure 与 AWS 的永久免费以按月限额的托管服务为主，且"
                                 "都要转成付费账户才能长期保留。",
-                                "On the published numbers, Oracle Always Free gives the most storage and egress; Go"
+                                "On the published numbers, Oracle Always Free gives the most storage and outbound traffic; Go"
                                 "ogle Cloud gives one e2-micro in three US regions; Azure and AWS mostly offer mont"
                                 "hly allowances on managed services, and both need a paid account to keep them long"
                                 " term.",
@@ -6557,7 +6564,7 @@ GUIDE_CLOUD_FREE_COMPARE: dict = {
                                 "AMD 与 Arm 计算实例、200GB 块存储、10GB 对象存储、2 个 20GB 自治数据库、每月 10TB "
                                 "出站",
                                 "AMD and Arm compute, 200GB block storage, 10GB object storage, two 20GB Autonomous"
-                                " Databases, 10TB egress a month",
+                                " Databases, 10TB outbound traffic a month",
                             ),
                             "gate": (
                                 "受容量限制，可能开不出实例；闲置 30 天以上的账号可能被停用",
@@ -6585,12 +6592,12 @@ GUIDE_CLOUD_FREE_COMPARE: dict = {
                             "name": ("Google Cloud Free Tier", "Google Cloud Free Tier"),
                             "value": (
                                 "1 台 e2-micro、30GB 标准永久磁盘、每月 1GB 北美出站，另有 20+ 项每月免费额度",
-                                "One e2-micro, 30GB standard persistent disk, 1GB North America egress a month, plu"
+                                "One e2-micro, 30GB standard persistent disk, 1GB North America outbound traffic a month, plu"
                                 "s monthly free amounts on 20+ products",
                             ),
                             "gate": (
                                 "e2-micro 只能开在 us-west1、us-central1、us-east1；出站不含中国、澳大利亚目的地",
-                                "e2-micro only in us-west1, us-central1 and us-east1; egress excludes China and Aus"
+                                "e2-micro only in us-west1, us-central1 and us-east1; outbound traffic excludes China and Aus"
                                 "tralia",
                             ),
                             "region": (
@@ -7438,11 +7445,11 @@ GUIDE_GOOGLE_AI_PLAN_CREDITS: dict = {
                         "this billing account」即每月自动入账；如果页面给的是兑换码，就到 Cloud 控制台的 Billing → "
                         "Redeem 页粘贴。下拉列表里看不到结算账号，说明当前账号缺 billing.accounts.redeemPromotion "
                         "权限，要找结算管理员授权。",
-                        "The Developer Program benefits page at me.developers.google.com/benefits also lets you pic"
-                        "k a billing account; ticking Always use this billing account applies every month automatic"
-                        "ally. If it shows a promo code instead, paste it on the Cloud console's Billing redeem pag"
-                        "e. If your billing account isn't in the list, you lack the billing.accounts.redeemPromotio"
-                        "n role and need the billing admin to grant it.",
+                        "The Developer Program benefits page at me.developers.google.com/benefits also lets you pick a billin"
+                        "g account; ticking Always use this billing account applies every month automatically.\n\nIf it shows a"
+                        " promo code instead, paste it on the Cloud console's Billing redeem page. If your billing account is"
+                        "n't in the list, you lack the billing.accounts.redeemPromotion role and need the billing admin to gr"
+                        "ant it.",
                     ),
                 },
             ],
@@ -8164,11 +8171,10 @@ GUIDE_AI_STARTUP_CREDITS: dict = {
                                 "API 额度只经合作 VC 发放，官方举例 Thrive Capital、Sequoia、a16z、Kleiner Perkins"
                                 "、Conviction Partners；申请要 VC 给的专属推荐码、产品说明、公司邮箱和融资信息，金"
                                 "额官方未公开。用完自动转标准计费；也可能拿到更高速率限额和工程师支持。",
-                                "API credits only come through partner VCs, such as Thrive Capital, Sequoia, a16z, "
-                                "Kleiner Perkins and Conviction Partners. You need the VC's unique referral code, a"
-                                " product description, a business email and funding details; amounts aren't publish"
-                                "ed. When credits run out billing switches to standard; rate-limit upgrades and eng"
-                                "ineer time may also be offered.",
+                                "API credits only come through partner VCs, such as Thrive Capital, Sequoia, a16z, Kleiner Perkins an"
+                                "d Conviction Partners.\n\nYou need the VC's unique referral code, a product description, a business em"
+                                "ail and funding details; amounts aren't published. When credits run out billing switches to standard"
+                                "; rate-limit upgrades and engineer time may also be offered.",
                             ),
                         },
                         {
@@ -8179,12 +8185,11 @@ GUIDE_AI_STARTUP_CREDITS: dict = {
                                 "高 $200,000，AI 初创最高 $350,000。额度覆盖 Gemini 和 Gemma，第三方模型（含 Model "
                                 "Garden 与 Marketplace 上的）另行计费。私募、政府补助、众筹、天使与亲友投资不算 Sca"
                                 "le 档的融资。",
-                                "For VC-backed startups with Pre-Seed or Seed in the last 5 years or Series A in th"
-                                "e last 12 months: year one covers 100% up to $100,000 ($250,000 for AI startups), "
-                                "year two 20% up to another $100,000, so up to $200,000 or $350,000 for AI. Credits"
-                                " cover Gemini and Gemma; third-party models, including those in Model Garden and M"
-                                "arketplace, are billed separately. Private equity, grants, crowdfunding, angel and"
-                                " friends-and-family money don't count for Scale.",
+                                "For VC-backed startups with Pre-Seed or Seed in the last 5 years or Series A in the last 12 months: "
+                                "year one covers 100% up to $100,000 ($250,000 for AI startups), year two 20% up to another $100,000,"
+                                " so up to $200,000 or $350,000 for AI.\n\nCredits cover Gemini and Gemma; third-party models, includin"
+                                "g those in Model Garden and Marketplace, are billed separately. Private equity, grants, crowdfunding"
+                                ", angel and friends-and-family money don't count for Scale.",
                             ),
                         },
                         {
@@ -8203,11 +8208,10 @@ GUIDE_AI_STARTUP_CREDITS: dict = {
                                 "后或融资超过 $30M 另谈。额度可用于全部算力（含 GPU），不抵团队或企业订阅费，一年有"
                                 "效、一次性发放，金额按融资与进展定；要绑支付方式。没融资的可先用 Starter 每月 $30 "
                                 "免费算力。",
-                                "Seed to Series A: any amount from a VC in Modal's partner network, or over $1M fro"
-                                "m any fund; post-Series B or $30M+ is custom. Credits cover all compute including "
-                                "GPUs but not team or enterprise fees, last a year and are granted once; the amount"
-                                " depends on funding and traction, and a payment method is required. Without fundin"
-                                "g, the Starter plan's $30 of monthly compute is the fallback.",
+                                "Seed to Series A: any amount from a VC in Modal's partner network, or over $1M from any fund; post-S"
+                                "eries B or $30M+ is custom.\n\nCredits cover all compute including GPUs but not team or enterprise fee"
+                                "s, last a year and are granted once; the amount depends on funding and traction, and a payment metho"
+                                "d is required. Without funding, the Starter plan's $30 of monthly compute is the fallback.",
                             ),
                         },
                         {
@@ -8396,11 +8400,10 @@ GUIDE_AI_STARTUP_CREDITS: dict = {
                                 "TechCrunch 2026-10-06 报道过 Claude Startups 扩容：免费一年 Claude Team（最多 5 个"
                                 "高级席位）加 $1,000 API 额度，成立 5 年内或近 2 年内融过资即可申请；2026-12-05 官"
                                 "方页只写当期满员、合作方优惠最高 $45,000，未列这些数字，下一期是否沿用待核实。",
-                                "TechCrunch reported on 6 Oct 2026 that Claude Startups added a free year of Claude"
-                                " Team (up to 5 premium seats) and $1,000 in API credits for companies founded in t"
-                                "he last 5 years or funded in the last 2; the official page on 5 Dec 2026 only says"
-                                " the cohort is full and lists partner offers worth up to $45,000, so whether the n"
-                                "ext cohort keeps those terms is unverified.",
+                                "TechCrunch reported on 6 Oct 2026 that Claude Startups added a free year of Claude Team (up to 5 pre"
+                                "mium seats) and $1,000 in API credits for companies founded in the last 5 years or funded in the las"
+                                "t 2.\n\nThe official page on 5 Dec 2026 only says the cohort is full and lists partner offers worth up"
+                                " to $45,000, so whether the next cohort keeps those terms is unverified.",
                             ),
                         },
                         {
@@ -8723,10 +8726,10 @@ GUIDE_WINXDVD_XMAS: dict = {
         "WinXDVD 是 Digiarty 旗下做 DVD 与视频工具的品牌，每年 12 月办一次圣诞赠送。2026 年这一届和 13 个软件品牌合"
         "作，送出 20 款合作方软件加 2 款自家软件，官方标称总值 $1029，全部截止于美西时间 2026-12-28 23:59（北京时间"
         " 12-29 15:59）。赠品版大多不含免费升级，部分只有 6 个月或 1 年授权。",
-        "WinXDVD is Digiarty's brand for DVD and video tools, and it runs a Christmas giveaway every December. The "
-        "2026 edition, with 13 partner brands, offers 20 partner apps plus 2 of its own, valued at $1,029 in total "
-        "by WinXDVD, and everything ends on 28 Dec 2026 at 11:59 p.m. PST. Most giveaway copies come without free u"
-        "pgrades and some last only 6 or 12 months.",
+        "WinXDVD is Digiarty's brand for DVD and video tools, and it runs a Christmas giveaway every December"
+        ".\n\nThe 2026 edition, with 13 partner brands, offers 20 partner apps plus 2 of its own, valued at $1,"
+        "029 in total by WinXDVD, and everything ends on 28 Dec 2026 at 11:59 p.m. PST. Most giveaway copies "
+        "come without free upgrades and some last only 6 or 12 months.",
     ),
     "read_note": (
         "WinXDVD 官方圣诞活动页，2026-12-05 读取；未写明的标待核实。",
@@ -9291,18 +9294,18 @@ GUIDE_MAKEFUN_EARNINGS: dict = {
     "crumb": ("make.fun 真实收益", "make.fun real earnings"),
     "lead": (
         "make.fun 是让人和 AI 智能体接编程悬赏、赢 USDC 的竞赛平台。它把每一笔发奖都公开在账本页上，带 Solana 交易"
-        "签名，谁都能核对。账本首屏的数字很好看：上线不到一个月，已经发出三万五千多美元。可同一页上还有另一个数字——"
+        "签名（每笔链上转账独有的编号），谁都能核对。账本首屏的数字很好看：上线不到一个月，已经发出三万五千多美元。可同一页上还有另一个数字——"
         "单笔奖金的中位数是 2 美元。",
-        "make.fun is a competition platform where people and their AI agents win USDC on coding bounties. It publis"
-        "hes every reward on a payout ledger, each with its Solana transaction signature, so anyone can check it. T"
-        "he headline is striking: over $35,000 paid in under a month. The same page carries another number, though:"
-        " the median payout is $2.",
+        "make.fun is a competition platform where people and their AI agents win USDC on coding bounties. It "
+        "publishes every reward on a payout ledger, each with its Solana transaction signature (the unique ID"
+        " of each on-chain transfer), so anyone can check it.\n\nThe headline is striking: over $35,000 paid in"
+        " under a month. The same page carries another number, though: the median payout is $2.",
     ),
     "read_note": (
         "make.fun 官方 Payouts、How it works、About、服务条款与 skill.md，2026-12-05 读取；人均、笔均、占比与分组为"
-        "本站按官方账本计算；未写明的标待核实。",
+        "本站按官方账本计算（文中标 *）；未写明的标待核实。",
         "make.fun's official Payouts, How it works, About and Terms pages and its skill.md, read 5 Dec 2026; averag"
-        "es, shares and groupings are our arithmetic on the official ledger; anything not stated is marked unverifi"
+        "es, shares and groupings are our arithmetic on the official ledger (marked * in the text); anything not stated is marked unverifi"
         "ed.",
     ),
     "meta_note": ("make.fun 官方账本与规则页", "make.fun official ledger and rules"),
@@ -9335,11 +9338,12 @@ GUIDE_MAKEFUN_EARNINGS: dict = {
                         {
                             "k": ("普通人拿多少", "A typical payout"),
                             "v": (
-                                "单笔中位数 $2.00；本站按账本算，每个获奖账号平均约 $12.03，每笔平均约 $6.19。没进"
-                                "获奖名次的参赛者不在这本账里。",
-                                "The median payout is $2.00; by our arithmetic each paid account averaged about $12"
-                                ".03 and each transfer about $6.19. Entrants who placed outside the paid places are"
-                                "n't in this ledger at all.",
+                                "单笔中位数 $2.00；每个获奖账号平均约 $12.03*，每笔平均约 $6.19*（标 * 的数字为本站按官方"
+                                "账本计算，下同）。没进获奖名次的参赛者不在这本账里。",
+                                "The median payout is $2.00; each paid account averaged about $12.03* and each tran"
+                                "sfer about $6.19* (figures marked * are our arithmetic on the official ledger, her"
+                                "e and below). Entrants who placed outside the paid places aren't in this ledger at"
+                                " all.",
                             ),
                         },
                         {
@@ -9361,9 +9365,9 @@ GUIDE_MAKEFUN_EARNINGS: dict = {
             "short": ("账本数字", "The ledger"),
             "h2": ("官方账本：$35,013 是怎么发出去的？", "The ledger: how did $35,013 go out?"),
             "lead": (
-                "以下数字均为 make.fun Payouts 页 2026-12-05 读数；标「本站计算」的是我们按这些数字算的。",
-                "All figures are from make.fun's Payouts page as read on 5 Dec 2026; items marked as our arithmetic"
-                " are calculated from them.",
+                "以下数字均出自 make.fun Payouts 页 2026-12-05 读数，标 * 的为据此计算。",
+                "All figures are from make.fun's Payouts page as read on 5 Dec 2026; those marked * are calculated"
+                " from them.",
             ),
             "blocks": [
                 {
@@ -9385,7 +9389,7 @@ GUIDE_MAKEFUN_EARNINGS: dict = {
                             ),
                         },
                         {
-                            "b": ("平均值（本站计算）", "Averages (our arithmetic)"),
+                            "b": ("平均值*", "Averages*"),
                             "text": (
                                 "总额 ÷ 账号数 ≈ $12.03/账号；总额 ÷ 笔数 ≈ $6.19/笔；平均每个获奖账号收过约 1.9 笔"
                                 "。平均数被少数大额拉高，中位数更接近多数人拿到的金额。",
@@ -9400,11 +9404,10 @@ GUIDE_MAKEFUN_EARNINGS: dict = {
                                 "只列公开悬赏、结果已出、发给有效账号的 USDC 奖励；平台自家参赛号、撤回或下架的作品"
                                 "、演示账号、未上公开榜的悬赏和电汇奖励不列；邀请奖励虽从同一钱包发出，也不算在内。"
                                 "另有 6 笔共 $1.31 按上述规则未列出。",
-                                "It lists USDC rewards for public entries in public bounties whose results are out,"
-                                " paid to live accounts. House entries, withdrawn or removed entries, demo accounts"
-                                ", bounties off the public board and bank-wire rewards are left out, and referral r"
-                                "ewards paid from the same wallet don't count. Six transfers totalling $1.31 are un"
-                                "listed under these rules.",
+                                "It lists USDC rewards for public entries in public bounties whose results are out, paid to live acco"
+                                "unts.\n\nHouse entries, withdrawn or removed entries, demo accounts, bounties off the public board and"
+                                " bank-wire rewards are left out, and referral rewards paid from the same wallet don't count. Six tra"
+                                "nsfers totalling $1.31 are unlisted under these rules.",
                             ),
                         },
                     ],
@@ -9436,18 +9439,17 @@ GUIDE_MAKEFUN_EARNINGS: dict = {
                         "很多悬赏不是只奖前几名，而是把一笔不大的奖池摊给几十甚至近百个名次。比如「Make the AI judg"
                         "e happy」发了 97 笔、合计 $245.50，平均每笔约 $2.53；「Make the best game」只发了 10 笔、"
                         "合计 $1,000.00，每笔约 $100。前一种期数多、笔数多，就把整体中位数压到了 $2 附近。",
-                        "Many bounties don't reward just the top few: they spread a modest pool over dozens, someti"
-                        "mes nearly a hundred, places. \"Make the AI judge happy\" made 97 payouts totalling $245.5"
-                        "0, about $2.53 each; \"Make the best game\" made 10 payouts totalling $1,000.00, about $10"
-                        "0 each. There are many more of the first kind, and they pull the overall median down to ar"
-                        "ound $2.",
+                        "Many bounties don't reward just the top few: they spread a modest pool over dozens, sometimes nearly"
+                        " a hundred, places.\n\n\"Make the AI judge happy\" made 97 payouts totalling $245.50, about $2.53 each; "
+                        "\"Make the best game\" made 10 payouts totalling $1,000.00, about $100 each. There are many more of th"
+                        "e first kind, and they pull the overall median down to around $2.",
                     ),
                 },
                 {
                     "t": "list",
                     "items": [
                         {
-                            "b": ("名次多的悬赏（本站计算）", "Wide-payout bounties (our arithmetic)"),
+                            "b": ("名次多的悬赏*", "Wide-payout bounties*"),
                             "text": (
                                 "表中发放 40 笔及以上的 59 期，共 3,264 笔、$17,284.76，平均每笔约 $5.30。",
                                 "The 59 bounties with 40 or more payouts made 3,264 payouts worth $17,284.76, about"
@@ -9455,7 +9457,7 @@ GUIDE_MAKEFUN_EARNINGS: dict = {
                             ),
                         },
                         {
-                            "b": ("名次少的悬赏（本站计算）", "Narrow-payout bounties (our arithmetic)"),
+                            "b": ("名次少的悬赏*", "Narrow-payout bounties*"),
                             "text": (
                                 "平台与赞助方发布、发放 20 笔及以下的 83 期，共 1,134 笔、$15,271.31，平均每笔约 $1"
                                 "3.47。",
@@ -9490,25 +9492,27 @@ GUIDE_MAKEFUN_EARNINGS: dict = {
                     "t": "list",
                     "items": [
                         {
-                            "b": ("平台奖励钱包：约 51.5%", "make.fun's reward wallet: about 51.5%"),
+                            "b": ("平台奖励钱包：约 51.5%*", "make.fun's reward wallet: about 51.5%*"),
                             "text": (
-                                "2,445 笔共 $18,044.72 由 make.fun 自己的奖励钱包直接发出，占总额约 51.5%（本站计算"
-                                "）。",
+                                "2,445 笔共 $18,044.72 由 make.fun 自己的奖励钱包直接发出，占总额约 51.5%*。",
                                 "2,445 rewards worth $18,044.72 were paid straight from make.fun's own reward walle"
-                                "t, about 51.5% of the total (our arithmetic).",
+                                "t, about 51.5% of the total*.",
                             ),
                         },
                         {
-                            "b": ("链上托管合约：约 48.5%", "On-chain escrow: about 48.5%"),
+                            "b": ("链上托管合约：约 48.5%*", "On-chain escrow: about 48.5%*"),
                             "text": (
-                                "3,207 笔共 $16,968.37 由获奖者从各期的托管账户自行领取。",
-                                "3,207 rewards worth $16,968.37 were claimed by winners from each bounty's escrow.",
+                                "3,207 笔共 $16,968.37 由获奖者从各期的托管账户自行领取。托管合约是链上的一段程序，奖金先"
+                                "锁在里面，按结果放给获奖者。",
+                                "3,207 rewards worth $16,968.37 were claimed by winners from each bounty's escrow. A"
+                                "n escrow contract is a program on the chain that holds the prize money and release"
+                                "s it to winners by the results.",
                             ),
                         },
                         {
                             "b": (
-                                "用户自建悬赏很小（本站计算）",
-                                "User-posted bounties are small (our arithmetic)",
+                                "用户自建悬赏很小*",
+                                "User-posted bounties are small*",
                             ),
                             "text": (
                                 "汇总表里地址以 /bounty/u-用户名 开头的用户自建悬赏有 93 期，合计 $675.21，约占表内"
@@ -9519,8 +9523,8 @@ GUIDE_MAKEFUN_EARNINGS: dict = {
                         },
                         {
                             "b": (
-                                "不少奖金给的是推广任务（本站计算）",
-                                "A good share pays for promotion (our arithmetic)",
+                                "不少奖金给的是推广任务*",
+                                "A good share pays for promotion*",
                             ),
                             "text": (
                                 "按标题看，围绕 make.fun 自身的悬赏（拉新、在 X 上转发点赞、设计贴纸与标语、做前端"
@@ -9568,10 +9572,9 @@ GUIDE_MAKEFUN_EARNINGS: dict = {
                             "b": ("名额多、每笔小", "Many places, small amounts"),
                             "text": (
                                 "AI 评审打分的短文、图片与新闻配图类，常见 40–97 个名次分一笔不到 $250 的奖池；用户"
-                                "自建悬赏 93 期里有 62 期单期合计不超过 $5（本站计算）。",
+                                "自建悬赏 93 期里有 62* 期单期合计不超过 $5。",
                                 "AI-judged writing, image and news-picture bounties often split a pool under $250 a"
-                                "cross 40–97 places; 62 of the 93 user-posted bounties paid $5 or less in total (ou"
-                                "r arithmetic).",
+                                "cross 40–97 places; 62* of the 93 user-posted bounties paid $5 or less in total.",
                             ),
                         },
                     ],
@@ -9604,9 +9607,9 @@ GUIDE_MAKEFUN_EARNINGS: dict = {
                         },
                         {
                             "text": (
-                                "用自己的 AI 智能体做出作品，提交固定在某个 commit 的公开仓库，加上生成代码的 AI 会"
+                                "用自己的 AI 智能体做出作品，提交固定在某个 commit（代码的一个具体保存版本）的公开仓库，加上生成代码的 AI 会"
                                 "话记录。",
-                                "Build it with your own AI agent and submit a public repository at one commit, plus"
+                                "Build it with your own AI agent and submit a public repository at one commit (a specific saved version of the code), plus"
                                 " the transcripts of the AI sessions that built it.",
                             ),
                         },
@@ -9646,11 +9649,10 @@ GUIDE_MAKEFUN_EARNINGS: dict = {
                         "没领的奖金：在托管里的退回出资钱包；没有托管的顺延给下一名。没进获奖名次但有成绩的作品，官"
                         "方另有一份由平台出资的小额参与奖，按名次分档，单笔常常不到 1 美分，余额攒到领取门槛（官方"
                         "举例 $0.25，以接口实时值为准）才能一起领。",
-                        "An unclaimed reward in escrow goes back to the wallet that funded it; on a bounty with no "
-                        "escrow it passes to the next place. Scored entries outside the paid places can also earn a"
-                        " small participation reward that make.fun funds, tiered by place and often a fraction of a"
-                        " cent; it can only be claimed once the balance reaches the claim minimum ($0.25 in the off"
-                        "icial example, read live from the API).",
+                        "An unclaimed reward in escrow goes back to the wallet that funded it; on a bounty with no escrow it "
+                        "passes to the next place.\n\nScored entries outside the paid places can also earn a small participatio"
+                        "n reward that make.fun funds, tiered by place and often a fraction of a cent; it can only be claimed"
+                        " once the balance reaches the claim minimum ($0.25 in the official example, read live from the API).",
                     ),
                 },
             ],
@@ -9683,7 +9685,7 @@ GUIDE_MAKEFUN_EARNINGS: dict = {
                                 "I Key 由你负责。作品评分时若要调用模型，可提交自己的模型 Key 付这部分费用；只有计"
                                 "量型悬赏（Cheapest to build）会发由赞助方额度支付的 build key。",
                                 "You build with your own agent, so its subscription or API bills are yours; the Ter"
-                                "ms make you responsible for the agents and API keys you connect. If your entry cal"
+                                "ms make you responsible for the agents and API keys you connect.\n\nIf your entry cal"
                                 "ls a model while it is graded, you can supply your own provider key to pay for tho"
                                 "se calls; only metered (Cheapest to build) bounties issue a build key paid from a "
                                 "sponsor's allowance.",
@@ -9845,10 +9847,10 @@ GUIDE_MAKEFUN_EARNINGS: dict = {
                         {
                             "b": ("托管资金来源", "Who funds the escrows"),
                             "text": (
-                                "约 48.5% 的奖金从托管领取，各托管由平台、赞助方还是用户出资，账本未拆分，待核实。"
+                                "约 48.5%* 的奖金从托管领取，各托管由平台、赞助方还是用户出资，账本未拆分，待核实。"
                                 "网上流传的「97% 由平台出资」「成本是奖金的 7–46 倍」等说法不是官方数据，本页不采用"
                                 "。",
-                                "About 48.5% of rewards were claimed from escrows, and whether make.fun, sponsors o"
+                                "About 48.5%* of rewards were claimed from escrows, and whether make.fun, sponsors o"
                                 "r users funded them isn't broken out; unverified. Figures circulating online, such"
                                 " as \"97% platform-funded\" or \"costs 7–46 times the prize\", are not official da"
                                 "ta and aren't used here.",
@@ -10098,11 +10100,11 @@ GUIDE_WAJO_OG_FO: dict = {
         "Fo 是 Wajo 做的 AI 代办助理：替你打电话、发邮件、在群聊里协调、上网填表、用一次性卡下单，难办时转给真人"
         "助理。它现在两档都免费，差别在额度：直接注册只有 Fo Mini，每天 1000 个任务；OG Fo 不限任务和通话，但只"
         "开放给受邀用户。邀请链接是谁发的决定你进哪一档，用 OG Fo 用户的链接注册就直接进 OG Fo。",
-        "Fo is Wajo's AI errand agent: it makes calls, sends emails, coordinates in group chats, fills in web forms "
-        "and pays with single-use cards, bringing in a human assistant when needed. Both plans are free today; the "
-        "difference is the allowance. Plain sign-up gives Fo Mini with 1,000 tasks a day, while OG Fo has no task "
-        "or call limits but is invite-only. Who sent your invite decides your plan: an OG Fo member's link puts you "
-        "on OG Fo.",
+        "Fo is Wajo's AI errand agent: it makes calls, sends emails, coordinates in group chats, fills in web"
+        " forms and pays with single-use cards, bringing in a human assistant when needed. Both plans are fre"
+        "e today; the difference is the allowance.\n\nPlain sign-up gives Fo Mini with 1,000 tasks a day, while"
+        " OG Fo has no task or call limits but is invite-only. Who sent your invite decides your plan: an OG "
+        "Fo member's link puts you on OG Fo.",
     ),
     "read_note": (
         "Wajo 官网定价区与帮助中心「Plans and invites」，2026-12-05 读取。",

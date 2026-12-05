@@ -5357,3 +5357,6 @@ html[lang="en"] .gd .gd-steps{ max-width: 68ch; }
 .d-loading a{ color: var(--accent-text); text-decoration: underline; text-underline-offset: 2px; }
 .ns-detail{ margin: 6px 0 0; font-size: 12.5px; }
 .ns-detail a{ color: var(--accent-text); }
+
+/* 2026-12-05 批次 5：过长英文段落按句拆开后，行内容器（列表项 / 答案行 / 步骤 / 提示框）里的第二段起另起一块 */
+.gd-para{ display: block; margin-top: .55em; }

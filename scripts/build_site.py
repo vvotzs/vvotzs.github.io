@@ -5542,6 +5542,33 @@ def _gd(pair: tuple[str, str], is_en: bool) -> str:
     return pair[1] if is_en else pair[0]
 
 
+# 2026-12-05 批次 5（可读性）：指南文案里用「\n\n」标段落分界，只为把过长的英文段落按句拆开、
+# 不改措辞。正文 p / 导语拆成多个 <p>；列表项、答案行、步骤、提示框里拆成块级 .gd-para。
+# 摘要 / 搜索数据走 _gd_flat，分界折成空格。
+_GD_PARA_RE = re.compile(r"\s*\n\n\s*")
+
+
+def _gd_flat(pair: tuple[str, str], is_en: bool) -> str:
+    return _GD_PARA_RE.sub(" ", _gd(pair, is_en))
+
+
+def _gd_paras(text: str) -> list[str]:
+    return [x for x in _GD_PARA_RE.split(text) if x]
+
+
+def _gd_ps(text: str, cls: str) -> str:
+    """一段或多段 → 多个 <p class=cls>。"""
+    return "".join(f'<p class="{cls}">{e(x)}</p>' for x in _gd_paras(text))
+
+
+def _gd_inline(text: str) -> str:
+    """行内容器里的多段：第一段照常，其余包成块级 .gd-para。"""
+    parts = _gd_paras(text)
+    if not parts:
+        return ""
+    return e(parts[0]) + "".join(f'<span class="gd-para">{e(x)}</span>' for x in parts[1:])
+
+
 # ── 指南合集 / 文章页共用部件（2026-12-05 用户：合集卡片换发布日期、专题文字筛选；
 #    文章页目录可折叠、核验日期并成一行、顶栏同款「只搜指南」按钮） ──────────────────
 _EN_MON = ("Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec")
@@ -5580,7 +5607,7 @@ def gi_card_html(slug: str, lang: str) -> str:
     is_en = lang == "en"
     guide = GUIDES[slug]
     card = guide["card"]
-    excerpt = _gd(guide["lead"], is_en).strip() if guide.get("lead") else ""
+    excerpt = _gd_flat(guide["lead"], is_en).strip() if guide.get("lead") else ""
     title = _gd(card["title"], is_en)
     iso = gd_published(slug)
     return (
@@ -5616,13 +5643,13 @@ def gi_search_parts(lang: str) -> tuple[str, str]:
             "g": str(g.get("cat") or "esim"),
             "i": iso,
             "d": gd_date_label(iso, is_en),
-            "x": _gd(g["lead"], is_en).strip() if g.get("lead") else "",
+            "x": _gd_flat(g["lead"], is_en).strip() if g.get("lead") else "",
             "q": " ".join(
                 x for x in (
                     _gd(g["card"]["title"], is_en), _gd(g["topic"], is_en),
                     _gd(g["card"]["kicker"], is_en), _gd(g["card"]["desc"], is_en),
                     _gd(g["h1"], is_en) if g.get("h1") else "",
-                    _gd(g["lead"], is_en) if g.get("lead") else "",
+                    _gd_flat(g["lead"], is_en) if g.get("lead") else "",
                 ) if x
             ).lower(),
         })
@@ -6144,7 +6171,7 @@ def render_guide_page(guide: dict, deals_by_id: dict, en_map: dict, today, lang:
     <header class="gd-head">
       <h1 class="gd-h1">{e(h1)}</h1>
       {gd_meta_html(published, _gd(guide['topic'], is_en), verified, is_en)}
-      <p class="gd-lead">{e(lead)}</p>
+      {_gd_ps(lead, "gd-lead")}
     </header>
 
     {jump_html}
@@ -6188,11 +6215,11 @@ def _gd_block_html(block: dict, is_en: bool, lang: str, need_deal) -> str:
     """
     t = block["t"]
     if t == "p":
-        return f'<p class="gd-p">{e(_gd(block["text"], is_en))}</p>'
+        return _gd_ps(_gd(block["text"], is_en), "gd-p")
     if t == "answer":
         rows = "".join(
             f'<div class="gd-ans"><dt>{e(_gd(r["k"], is_en))}</dt>'
-            f'<dd>{e(_gd(r["v"], is_en))}</dd></div>'
+            f'<dd>{_gd_inline(_gd(r["v"], is_en))}</dd></div>'
             for r in block["rows"]
         )
         return f'<dl class="gd-answers">{rows}</dl>'
@@ -6204,7 +6231,7 @@ def _gd_block_html(block: dict, is_en: bool, lang: str, need_deal) -> str:
                 say = f'<span class="gd-said">{e(_gd(it["say"], is_en))}</span>'
             lis.append(
                 f'<li class="gd-step"><span class="gd-step-n" aria-hidden="true">{i}</span>'
-                f'<span class="gd-step-t">{e(_gd(it["text"], is_en))}{say}</span></li>'
+                f'<span class="gd-step-t">{_gd_inline(_gd(it["text"], is_en))}{say}</span></li>'
             )
         return f'<ol class="gd-steps">{"".join(lis)}</ol>'
     if t == "quote":
@@ -6226,11 +6253,11 @@ def _gd_block_html(block: dict, is_en: bool, lang: str, need_deal) -> str:
         return (
             f'<div class="gd-tip{cls}">{icon(str(block.get("icon") or "info"), "gd-tip-i")}'
             f'<div class="gd-tip-b"><b>{e(_gd(block["title"], is_en))}</b>'
-            f'<p>{e(_gd(block["text"], is_en))}</p></div></div>'
+            f'<p>{_gd_inline(_gd(block["text"], is_en))}</p></div></div>'
         )
     if t == "list":
         lis = "".join(
-            f'<li><b>{e(_gd(it["b"], is_en).rstrip("：:").rstrip())}</b>{e(_gd(it["text"], is_en))}</li>'
+            f'<li><b>{_gd_inline(_gd(it["b"], is_en).rstrip("：:").rstrip())}</b>{_gd_inline(_gd(it["text"], is_en))}</li>'
             for it in block["items"]
         )
         return f'<ul class="gd-points">{lis}</ul>'
@@ -6655,7 +6682,7 @@ def render_prose_guide_page(guide: dict, deals_by_id: dict, en_map: dict, today,
     <header class="gd-head">
       <h1 class="gd-h1">{e(h1)}</h1>
       {gd_meta_html(published, _gd(guide['topic'], is_en), verified, is_en)}
-      <p class="gd-lead">{e(lead)}</p>
+      {_gd_ps(lead, "gd-lead")}
     </header>
 
     {jump_html}
