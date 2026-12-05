@@ -2485,13 +2485,7 @@ def render_deal_page(deal: dict, en: dict, lang: str, today, en_map: dict, relat
         )
     if not acts:
         acts.append(f'<span class="dp-btn ghost">{ui("see_official")}</span>')
-    # 官方活动链接：不再单列一行网址，收成操作行里的一枚小号「复制链接」幽灵按钮（体检 #4）；
-    # class 带 url-copy + data-copy，复用 copy.js 的点按复制与吐司。
-    if official:
-        acts.append(
-            f'<button class="dp-btn ghost dp-copy url-copy" type="button" data-copy="{e(copy_url(official))}" '
-            f'{al(*U["url_copy_aria"])}>{icon("copy", "dp-ico")}{e(ui("dp_copy_link"))}</button>'
-        )
+    # 2026-12-05 用户：详情页「复制链接」按钮删掉（中英），只留跳转按钮。
     url_copy_html = ""
 
     def block(title: str, body: str, cls: str = "") -> str:
@@ -2853,8 +2847,6 @@ def render_deal_page(deal: dict, en: dict, lang: str, today, en_map: dict, relat
 <link rel="stylesheet" href="/assets/css/detail.min.css?v={asset_ver('assets/css/detail.min.css')}">
 {consent_css_link()}
 <meta name="dh-votes-base" content="{SUBMIT_ENDPOINT}">
-<meta name="dh-copy" content="{e(ui('copy_done'))}|{e(ui('copy_manual'))}">
-<script src="/assets/js/copy.min.js?v={asset_ver('assets/js/copy.min.js')}" defer></script>
 
 <script type="application/ld+json">
 {jsonld}
@@ -2947,6 +2939,7 @@ def render_deal_page(deal: dict, en: dict, lang: str, today, en_map: dict, relat
 </footer>
 
 {DP_FAV_JS}
+{dp_totop_html()}
 {consent_js()}
 <script src="/assets/js/votes.min.js?v={asset_ver('assets/js/votes.min.js')}" defer></script>
 </body>

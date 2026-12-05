@@ -4833,11 +4833,6 @@ html[lang="en"] .gd-tip b::after{ content: ": "; }
 .dp-facts-2 .dp-wait{ color: var(--ink-4); }
 .dp-unk{ margin: 8px 0 0; font-size: 11px; line-height: 1.5; color: var(--ink-4); }
 .dp-dl-sub{ display: block; margin-top: 3px; font-style: normal; font-size: 11px; font-weight: 500; color: var(--ink-3); }
-.dp-actions .dp-copy{
-  height: 32px; padding: 0 12px; align-self: center;
-  font-size: 12px; font-weight: 550; color: var(--ink-3);
-}
-.dp-actions .dp-copy .dp-ico{ width: 12px; height: 12px; }
 .dp-sec.is-risk p,
 .dp-sec.is-risk .dp-list{ color: var(--ink-2); }
 .dp-risk-list li::marker{ color: #F97316; }
@@ -4849,7 +4844,6 @@ html[lang="en"] .gd-tip b::after{ content: ": "; }
   .dp-facts-2{ grid-template-columns: 1fr 1fr; gap: 6px 12px; }
   .dp-facts-2 b{ font-size: 11.4px; }
   .dp-facts li > span, .dp-meta i{ font-size: 11px; }
-  .dp-actions .dp-copy{ height: 30px; padding: 0 10px; font-size: 11.5px; }
 }
 
 
