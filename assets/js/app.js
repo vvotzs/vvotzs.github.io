@@ -231,7 +231,7 @@
 
   /* 一条「首页没内联」的搜索结果行：图标 + 标题 + 价值 / 门槛 / 截止，点进独立详情页。
      字段顺序见 build_site.py 的 search_p：[cat, cost, verified, added_at, end,
-     value_exp, fav, monogram, value_text, deadline, score, added_ts, ended]。
+     value_exp, fav, monogram, value_text, deadline, score, added_ts, ended, cost_slug]。
      最后三个是「综合推荐 / 最新」排序用的数字（S 分、入库毫秒时间戳）
      与已结束标记（1 = 已归档，行上加虚线框，截止文字本来就是「已结束」）。 */
   function hitEl(id) {
@@ -243,7 +243,7 @@
     a.href = DETAIL_BASE + encodeURIComponent(id) + "/";
     a.dataset.key = id;
     a.dataset.cat = d[0];
-    a.dataset.cost = d[1];
+    a.dataset.cost = d[13] || d[1];
     a.dataset.verified = d[2];
     a.dataset.addedAt = d[3];
     a.dataset.added = String(d[3] || "").slice(0, 10);
@@ -1393,6 +1393,8 @@
   /* ------------------------------------------- URL 同步：?q=&cat=&cost=… */
   var URL_KEYS = ["cat", "cost", "verify", "time", "sort"];
   var DEFAULTS = { time: "all", cat: "all", cost: "all", verify: "all", sort: "value" };
+  /* 2026-12-05 起 cost 用英文代号；旧分享链接里的中文值照样认 */
+  var COST_LEGACY = { "真正免费": "free", "免费试用": "trial", "需要充值": "deposit", "需要交易量": "volume", "需要邀请条件": "invite" };
 
   function syncURL() {
     if (!history.replaceState) return;
@@ -1424,6 +1426,7 @@
     }
     URL_KEYS.forEach(function (k) {
       var v = params.get(k);
+      if (k === "cost" && COST_LEGACY[v]) v = COST_LEGACY[v];
       if (!v || v === DEFAULTS[k]) return;
       /* setChips 会顺带把对应 chip 点亮；值不在这一组里就当没写（保持默认） */
       if (setChips(k, v)) state[k] = v;

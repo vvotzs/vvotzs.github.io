@@ -40,6 +40,8 @@ from common import (  # noqa: E402
     compute_status,
     dedup_key,
     ensure_added_at,
+    has_banned,
+    scrub_banned,
     now_local,
     parse_date,
     sitemap_shards,
@@ -270,6 +272,19 @@ def main() -> int:
     today = today_local()
     deals = json.loads(DATA.read_text(encoding="utf-8"))
     before = len(deals)
+
+    # 违禁词兜底（2026-12-05）：数据被旧快照整份覆盖时，「站长」会跟着回来；这里按固定表改写。
+    scrubbed = 0
+    for deal in deals:
+        for key, val in list(deal.items()):
+            if isinstance(val, str) and has_banned(val):
+                deal[key] = scrub_banned(val)
+                scrubbed += 1
+            elif isinstance(val, list) and any(isinstance(x, str) and has_banned(x) for x in val):
+                deal[key] = [scrub_banned(x) if isinstance(x, str) else x for x in val]
+                scrubbed += 1
+    if scrubbed:
+        print(f"  ! 违禁词：改写了 {scrubbed} 个字段里的「站长」")
 
     deals, dropped = dedupe(deals)
 

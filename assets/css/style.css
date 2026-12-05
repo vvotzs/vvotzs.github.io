@@ -3473,6 +3473,7 @@ display:block 会盖掉 hidden 属性，所以下面这条 [hidden] 必须留着
 @media (max-width: 768px){
   .dp-top{ gap: 6px; }
   .dp-top .top-guides{ height: 28px; padding: 0 9px; font-size: 11px; }
+  .dp-switch{ height: 28px; min-width: 32px; padding: 0 8px; font-size: 11px; }
 }
 
 .dp-crumbs{
@@ -4749,7 +4750,7 @@ html[lang="en"] .gd-tip b::after{ content: ": "; }
   /* 2026-12-04：EN 圆钮从顶栏挪到右下角（与首页 .lang-switch 同一位置）后，
      火箭改为叠在 EN 正上方、同一竖列：EN 底 26 + 高 36 + 间距 10 = 72（手机见下方断点） */
   right: 14px;
-  bottom: calc(72px + env(safe-area-inset-bottom, 0px));
+  bottom: calc(26px + env(safe-area-inset-bottom, 0px));
   z-index: 70;
   width: 36px;
   height: 36px;
@@ -4773,7 +4774,7 @@ html[lang="en"] .gd-tip b::after{ content: ": "; }
 .dp-totop:focus-visible{ outline: 2px solid rgba(243,128,32,.55); outline-offset: 2px; }
 @media (max-width: 768px){
   /* 手机：EN 圆钮 right 7 / bottom 30 / 32 高，火箭叠在它正上方（30 + 32 + 8 = 70） */
-  .dp-totop{ right: 7px; bottom: calc(70px + env(safe-area-inset-bottom, 0px)); width: 32px; height: 32px; }
+  .dp-totop{ right: 7px; bottom: calc(30px + env(safe-area-inset-bottom, 0px)); width: 32px; height: 32px; }
   .dp-totop svg{ width: 16px; height: 16px; }
 }
 

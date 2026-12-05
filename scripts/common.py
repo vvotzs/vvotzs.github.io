@@ -343,6 +343,29 @@ CAT_META = {
 }
 
 
+# ---------------------------------------------------------------- 违禁词
+# 2026-12-05 用户：任何页面都不能出现「站长」。构建产物里出现就停站（build_site.check_banned_words），
+# 数据层面由 maintain_deals 先按下表改写（防止 deals-kb 快照或旧数据整份覆盖回来）。
+BANNED_WORDS = ("站长",)
+BANNED_REWRITE = (
+    ("站长指示", "编辑决定"),
+    ("站长本人", "编辑本人"),
+    ("的站长", "的站点运营者"),
+    ("站长", "编辑"),
+)
+
+
+def scrub_banned(text: str) -> str:
+    """把一段文字里的违禁词按 BANNED_REWRITE 改写（先长后短）。"""
+    for old, new in BANNED_REWRITE:
+        text = text.replace(old, new)
+    return text
+
+
+def has_banned(text: object) -> bool:
+    return any(w in str(text or "") for w in BANNED_WORDS)
+
+
 def today_local() -> date:
     """北京时间下的“今天”。"""
     return datetime.now(TZ).date()

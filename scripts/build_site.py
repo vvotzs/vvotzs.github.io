@@ -40,6 +40,7 @@ if str(ROOT / "scripts") not in sys.path:
     sys.path.insert(0, str(ROOT / "scripts"))
 
 from common import (  # noqa: E402
+    BANNED_WORDS,
     guide_dates,
     value_num_live,
     ARCHIVE_DIR,
@@ -439,6 +440,26 @@ def sprite_svg(keys: tuple[str, ...] | None = None) -> str:
     return "".join(parts)
 
 
+_SPRITE_USE_RE = re.compile(r'<use href="#i-([a-z0-9-]+)"')
+_SPRITE_DEF_RE = re.compile(r'<symbol id="i-([a-z0-9-]+)"')
+
+
+def ensure_sprite(page: str) -> str:
+    """页面里 <use> 引用到、但精简 sprite 没带的图标补进第一份 sprite（防止出现空图标）。"""
+    i = page.find('<svg class="sprite"')
+    if i < 0:
+        return page
+    j = page.find("</svg>", i)
+    have = set(_SPRITE_DEF_RE.findall(page[i:j]))
+    miss = [k for k in dict.fromkeys(_SPRITE_USE_RE.findall(page))
+            if k not in have and (k in _SYMBOLS or k in _DP_SYMBOLS)]
+    if not miss:
+        return page
+    extra = sprite_svg(tuple(miss))
+    extra = extra[extra.index(">") + 1:-len("</svg>")]
+    return page[:j] + extra + page[j:]
+
+
 def icon(key: str, cls: str = "") -> str:
     return f'<svg class="i{" " + cls if cls else ""}" aria-hidden="true"><use href="#i-{key}"/></svg>'
 
@@ -591,7 +612,7 @@ def dp_guides_pill(current: bool = False) -> str:
     """非首页顶栏右组里的「实操指南 / Guides」胶囊（2026-12-04：页脚入口下线后挪到这里）。
 
     与首页 guides_badge() 同一套标记与样式（折页图标 + 实操指南；手机只留「指南」短胶囊），
-    放在 .dp-top 里「返回首页」右边（EN 语言圆钮已挪到右下角 .lang-switch，与首页同位）、随 flex 排布，不再绝对定位（样式见 .dp-top .top-guides）。
+    放在 .dp-top 里，右边紧跟 EN 语言胶囊（.dp-switch；2026-12-05 起内页 EN 回到顶栏，不再浮在右下角压正文）、随 flex 排布（样式见 .dp-top .top-guides）。
     汇总页 /guides/ 自身传 current=True：不自链，改成带 aria-current 的静态胶囊。
     """
     label = ui("top_guides")
@@ -639,6 +660,9 @@ NAV = [
     ("software", "nav_software", "software"),
     ("archive", "nav_archive", "archive"),
 ]
+
+# 成本门槛的英文代号：页面 data-cost、筛选按钮与搜索索引都用它（中英页一致，英文页不出中文）
+COST_SLUG = {"真正免费": "free", "免费试用": "trial", "需要充值": "deposit", "需要交易量": "volume", "需要邀请条件": "invite"}
 
 COST_CLASS = {
     "真正免费": "cost-free",
@@ -2004,7 +2028,7 @@ def card(deal: dict, en: dict, today) -> str:
     # 是惰性的，不在文档树里，不参与样式计算与布局，document.querySelectorAll('*') 也数不到；
     # 展开时由 app.js 的 mountDetail() 把整棵子树搬进 .detail-in，之后的 DOM 与搬迁前
     # 完全一致（0fr→1fr 展开动画、点按复制、赞踩、优惠内容浮层都走原来的选择器）。
-    return f"""<article class="{classes}" id="deal-{deal_id}" data-cat="{e(deal.get('category'))}" data-cost="{e(cost)}"
+    return f"""<article class="{classes}" id="deal-{deal_id}" data-cat="{e(deal.get('category'))}" data-cost="{e(COST_SLUG.get(cost, 'invite'))}"
     data-verified="{1 if deal.get('verified') else 0}" data-end="{e(deal.get('end', ''))}"
     data-added="{e(added_day(deal, today))}" data-added-at="{e(deal.get('added_at') or added_day(deal, today))}"
     data-val-exp="{value_expected(deal):g}" data-key="{deal_id}">
@@ -2100,7 +2124,7 @@ def jump_card(deal: dict, en: dict, today, rank: int | None = None) -> str:
     cat_tag_html = f'<span class="jump-cat">{bi(e(tag_zh), e(tag_en))}</span>' if tag_zh else ""
 
     return f"""<a class="jump" href="#deal-{deal_id}" data-jump="deal-{deal_id}"
-    data-cat="{e(deal.get('category'))}" data-cost="{e(cost)}"
+    data-cat="{e(deal.get('category'))}" data-cost="{e(COST_SLUG.get(cost, 'invite'))}"
     data-verified="{1 if deal.get('verified') else 0}" data-end="{e(deal.get('end', ''))}"
     data-added="{e(added_day(deal, today))}" data-added-at="{e(deal.get('added_at') or added_day(deal, today))}"
     data-val-exp="{value_expected(deal):g}" data-key="{deal_id}">
@@ -2220,6 +2244,7 @@ def module_html(
 
 def compact_html(page: str) -> str:
     """去掉每行缩进和空行：生成物小一大截，源码可读性交给生成器。"""
+    page = ensure_sprite(page)
     page = re.sub(r"\n[ \t]+", "\n", page)
     return re.sub(r"\n{2,}", "\n", page)
 
@@ -2853,10 +2878,10 @@ def render_deal_page(deal: dict, en: dict, lang: str, today, en_map: dict, relat
     <div class="dp-top">
       <a class="dp-back" href="{home}">{icon('chevron', 'dp-back-i')}<span>{ui('dp_back')}</span></a>
       {dp_guides_pill()}
+      <a class="dp-switch" id="lang-switch" href="{switch_href}" hreflang="{switch_lang}" {al(switch_aria, switch_aria)}><span lang="{switch_lang}">{ui('dp_switch')}</span></a>
     </div>
   </div>
 </header>
-<a class="lang-switch" id="lang-switch" href="{switch_href}" hreflang="{switch_lang}" {al(switch_aria, switch_aria)}><span lang="{switch_lang}">{ui('dp_switch')}</span></a>
 
 <main id="top">
   <div class="shell dp-wrap">
@@ -3358,10 +3383,10 @@ def render_legal_page(kind: str, lang: str, today) -> str:
     <div class="dp-top">
       <a class="dp-back" href="{home}">{icon('chevron', 'dp-back-i')}<span>{ui('dp_back')}</span></a>
       {dp_guides_pill()}
+      <a class="dp-switch" id="lang-switch" href="{switch_href}" hreflang="{switch_lang}" {al(switch_aria, switch_aria)}><span lang="{switch_lang}">{ui('dp_switch')}</span></a>
     </div>
   </div>
 </header>
-<a class="lang-switch" id="lang-switch" href="{switch_href}" hreflang="{switch_lang}" {al(switch_aria, switch_aria)}><span lang="{switch_lang}">{ui('dp_switch')}</span></a>
 
 <main id="top">
   <div class="shell dp-wrap">
@@ -5383,10 +5408,10 @@ def render_category_page(
     <div class="dp-top">
       <a class="dp-back" href="{home}">{icon('chevron', 'dp-back-i')}<span>{ui('dp_back')}</span></a>
       {dp_guides_pill()}
+      <a class="dp-switch" id="lang-switch" href="{switch_href}" hreflang="{switch_lang}" {al(switch_aria, switch_aria)}><span lang="{switch_lang}">{ui('dp_switch')}</span></a>
     </div>
   </div>
 </header>
-<a class="lang-switch" id="lang-switch" href="{switch_href}" hreflang="{switch_lang}" {al(switch_aria, switch_aria)}><span lang="{switch_lang}">{ui('dp_switch')}</span></a>
 
 <main id="top">
   <div class="shell dp-wrap">
@@ -5829,10 +5854,10 @@ def render_guide_page(guide: dict, deals_by_id: dict, en_map: dict, today, lang:
     <div class="dp-top">
       <a class="dp-back" href="{home}">{icon('chevron', 'dp-back-i')}<span>{ui('dp_back')}</span></a>
       {dp_guides_pill()}
+      <a class="dp-switch" id="lang-switch" href="{switch_href}" hreflang="{switch_lang}" {al(switch_aria, switch_aria)}><span lang="{switch_lang}">{ui('dp_switch')}</span></a>
     </div>
   </div>
 </header>
-<a class="lang-switch" id="lang-switch" href="{switch_href}" hreflang="{switch_lang}" {al(switch_aria, switch_aria)}><span lang="{switch_lang}">{ui('dp_switch')}</span></a>
 
 <main id="top">
   <div class="shell dp-wrap">
@@ -6314,10 +6339,10 @@ def render_prose_guide_page(guide: dict, deals_by_id: dict, en_map: dict, today,
     <div class="dp-top">
       <a class="dp-back" href="{home}">{icon('chevron', 'dp-back-i')}<span>{ui('dp_back')}</span></a>
       {dp_guides_pill()}
+      <a class="dp-switch" id="lang-switch" href="{switch_href}" hreflang="{switch_lang}" {al(switch_aria, switch_aria)}><span lang="{switch_lang}">{ui('dp_switch')}</span></a>
     </div>
   </div>
 </header>
-<a class="lang-switch" id="lang-switch" href="{switch_href}" hreflang="{switch_lang}" {al(switch_aria, switch_aria)}><span lang="{switch_lang}">{ui('dp_switch')}</span></a>
 
 <main id="top">
   <div class="shell dp-wrap">
@@ -6542,10 +6567,10 @@ def render_guides_index_page(today, lang: str, deals_by_id: dict | None = None) 
     <div class="dp-top">
       <a class="dp-back" href="{home}">{icon('chevron', 'dp-back-i')}<span>{ui('dp_back')}</span></a>
       {dp_guides_pill(current=True)}
+      <a class="dp-switch" id="lang-switch" href="{switch_href}" hreflang="{switch_lang}" {al(switch_aria, switch_aria)}><span lang="{switch_lang}">{ui('dp_switch')}</span></a>
     </div>
   </div>
 </header>
-<a class="lang-switch" id="lang-switch" href="{switch_href}" hreflang="{switch_lang}" {al(switch_aria, switch_aria)}><span lang="{switch_lang}">{ui('dp_switch')}</span></a>
 
 <main id="top">
   <div class="shell dp-wrap">
@@ -6783,10 +6808,10 @@ def render_archive_page(archived: list[dict], en_map: dict, today, lang: str) ->
     <div class="dp-top">
       <a class="dp-back" href="{home}">{icon('chevron', 'dp-back-i')}<span>{ui('dp_back')}</span></a>
       {dp_guides_pill()}
+      <a class="dp-switch" id="lang-switch" href="{switch_href}" hreflang="{switch_lang}" {al(switch_aria, switch_aria)}><span lang="{switch_lang}">{ui('dp_switch')}</span></a>
     </div>
   </div>
 </header>
-<a class="lang-switch" id="lang-switch" href="{switch_href}" hreflang="{switch_lang}" {al(switch_aria, switch_aria)}><span lang="{switch_lang}">{ui('dp_switch')}</span></a>
 
 <main id="top">
   <div class="shell dp-wrap">
@@ -6911,6 +6936,28 @@ def check_en_pages(paths: list[Path]) -> None:
                 hits.append(f"{rel}：可见文字里有{kind}…{snippet}…")
     if hits:
         print("英文页里还有中文 / 全角标点残留，已停止构建：", file=sys.stderr)
+        for line in hits[:20]:
+            print("  · " + line, file=sys.stderr)
+        raise SystemExit(1)
+
+
+def check_banned_words() -> None:
+    """全部生成页（中英 HTML）与搜索索引里不能出现违禁词（BANNED_WORDS，现为「站长」）：命中即停站。"""
+    skip = {".git", "reports", "docs", "scripts", "content", "node_modules"}
+    files = [
+        p for p in ROOT.rglob("*.html")
+        if not (set(p.relative_to(ROOT).parts[:-1]) & skip)
+    ] + sorted((ROOT / "data").glob("search-index.*.json"))
+    hits: list[str] = []
+    for path in files:
+        text = path.read_text(encoding="utf-8", errors="ignore")
+        for word in BANNED_WORDS:
+            i = text.find(word)
+            if i >= 0:
+                snippet = re.sub(r"\s+", " ", text[max(0, i - 20): i + 20])
+                hits.append(f"{path.relative_to(ROOT)}：「{word}」…{snippet}…")
+    if hits:
+        print("页面里出现违禁词，已停止构建：", file=sys.stderr)
         for line in hits[:20]:
             print("  · " + line, file=sys.stderr)
         raise SystemExit(1)
@@ -7662,6 +7709,7 @@ def main() -> None:
                 search_score[deal["id"]],
                 added_epoch_ms(deal),
                 1 if deal.get("status") == "expired" else 0,
+                COST_SLUG.get(str(deal.get("cost") or ""), "invite"),
             ]
         search_c = {
             slug: (f"{CAT_EN.get(slug, ('', ''))[0]} {CAT_EN.get(slug, ('', ''))[1]}" if is_en
@@ -7946,11 +7994,11 @@ html:not(.js) .module:not(.hot-strip) .pager-bar{{ display: none; }}</style></no
       <div class="filter-label">{ui('f_cost')}</div>
       <div class="chips" data-group="cost">
         <button class="chip on" type="button" data-value="all">{ui('all')}</button>
-        <button class="chip" type="button" data-value="真正免费">{bi('免费', 'Free')}</button>
-        <button class="chip" type="button" data-value="免费试用">{bi('试用', 'Trial')}</button>
-        <button class="chip" type="button" data-value="需要充值">{bi('充值', 'Deposit')}</button>
-        <button class="chip" type="button" data-value="需要交易量">{bi('交易量', 'Volume')}</button>
-        <button class="chip" type="button" data-value="需要邀请条件">{bi('邀请', 'Invite')}</button>
+        <button class="chip" type="button" data-value="free">{bi('免费', 'Free')}</button>
+        <button class="chip" type="button" data-value="trial">{bi('试用', 'Trial')}</button>
+        <button class="chip" type="button" data-value="deposit">{bi('充值', 'Deposit')}</button>
+        <button class="chip" type="button" data-value="volume">{bi('交易量', 'Volume')}</button>
+        <button class="chip" type="button" data-value="invite">{bi('邀请', 'Invite')}</button>
       </div>
     </div>
 
@@ -8124,6 +8172,8 @@ html:not(.js) .module:not(.hot-strip) .pager-bar{{ display: none; }}</style></no
         + [GUIDES_DIR_EN / "index.html"]
         + [ROOT / "en" / kind / "index.html" for kind in LEGAL_PAGES]
     )
+    # 违禁词（「站长」）：全部中英生成页与搜索索引零容忍
+    check_banned_words()
     # 描述体检扩到全部页面类型：首页 / 分类 / 指南 / 汇总 / 归档 / 合规页的 meta description
     check_page_descriptions()
     # 结构化数据体检：每一段 ld+json 必须是合法 JSON，Offer / HowTo 字段齐全
