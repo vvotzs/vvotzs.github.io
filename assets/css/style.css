@@ -5077,3 +5077,45 @@ html[lang="en"] .gd-points b::after{ content: ": "; }
   .gd-links.gd-cards .is-key .gd-link-t{ font-size: 15px; }
   .dp-more ul.gd-cards{ grid-template-columns: 1fr; }
 }
+
+/* 指南合集页（2026-12-05 用户）：手机和桌面都单列、一页 8 条；桌面多显示一段导语；底部博客式翻页 */
+.gd-ix .gd-ix-list{ grid-template-columns: 1fr; gap: 12px; }
+.gd-ix-x{
+  display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+  margin: 8px 0 0; color: var(--ink-3); font-size: 12.4px; line-height: 1.7;
+}
+@media (min-width: 769px){
+  .gd-ix .gd-ix-card{ padding: 18px 20px 16px; }
+  .gd-ix .gd-ix-t{ font-size: 16px; }
+  .gd-ix .gd-ix-d{ font-size: 12.8px; }
+}
+@media (max-width: 768px){ .gd-ix-x{ display: none; } }
+.gd-pager{
+  display: flex; justify-content: center; align-items: center; flex-wrap: wrap;
+  gap: 8px; margin: 26px 0 6px;
+}
+.gd-pg-n{
+  display: inline-grid; place-items: center; min-width: 40px; height: 40px; padding: 0 10px;
+  border-radius: 10px; background: #FFFFFF; color: var(--ink);
+  font-size: 15px; font-weight: 600; text-decoration: none;
+  box-shadow: 0 1px 3px rgba(60,40,20,.08), 0 3px 10px rgba(60,40,20,.05);
+}
+a.gd-pg-n:hover{ color: var(--caramel, #B45309); }
+.gd-pg-n.is-cur{ background: var(--amber, #F38020); color: #FFFFFF; box-shadow: 0 4px 14px rgba(243,128,32,.35); }
+.gd-pg-n.is-off{ color: var(--ink-4, #c9bdb1); box-shadow: 0 1px 3px rgba(60,40,20,.05); }
+.gd-pg-gap{ color: var(--ink-3); font-size: 14px; padding: 0 2px; }
+.gd-pg-i{ width: 13px; height: 13px; transform: rotate(-90deg); }
+.gd-pg-i.is-prev{ transform: rotate(90deg); }
+@media (max-width: 768px){ .gd-pg-n{ min-width: 36px; height: 36px; font-size: 14px; } .gd-pager{ gap: 6px; } }
+
+/* 内页（详情 / 分类 / 指南 / 合集）桌面端页脚收到正文同宽（2026-12-05 用户：页脚太长） */
+@media (min-width: 769px){
+  .dp footer .shell{ max-width: 800px; }
+  .dp.gd footer .shell{ max-width: 720px; }
+}
+
+/* 指南合集页搜索（2026-12-05）：沿用首页 .search-btn 与 .modal/.sheet，结果复用 .gd-link-card.is-mini */
+.gd-ix .gi-search-btn{ margin-left: auto; margin-right: 10px; min-width: 0; }
+.gd-ix .gi-modal .sheet{ display: flex; flex-direction: column; height: min(460px, calc(100dvh - 24px)); }
+.gd-ix .gi-res{ flex: 1 1 auto; min-height: 0; overflow-y: auto; margin: 10px 0 0; padding: 2px 2px 14px; grid-template-columns: 1fr; align-content: start; gap: 8px; }
+.gd-ix .gi-empty{ margin: 18px 16px; color: var(--ink-3); font-size: 13px; }

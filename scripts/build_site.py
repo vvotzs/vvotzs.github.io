@@ -6445,7 +6445,49 @@ def render_prose_guide_page(guide: dict, deals_by_id: dict, en_map: dict, today,
 """
 
 
-def render_guides_index_page(today, lang: str, deals_by_id: dict | None = None) -> str:
+GI_PER_PAGE = 8  # 2026-12-05 用户：指南合集页手机和桌面都一页 8 条，底部博客式翻页
+
+
+def gi_page_path(lang: str, n: int) -> str:
+    """指南合集第 n 页的站内路径：第 1 页就是 guides/，之后 guides/page/<n>/。"""
+    return guides_index_path(lang) + ("" if n <= 1 else f"page/{n}/")
+
+
+def gi_pager(cur: int, total: int, lang: str) -> str:
+    """底部翻页：‹ 1 2 3 … N ›；首尾、当前页前后各一页，其余收成省略号。"""
+    if total <= 1:
+        return ""
+    is_en = lang == "en"
+    show = sorted({1, total, cur - 1, cur, cur + 1} & set(range(1, total + 1)))
+    parts, last = [], 0
+    for n in show:
+        if n - last > 1:
+            parts.append('<span class="gd-pg-gap" aria-hidden="true">…</span>')
+        if n == cur:
+            parts.append(f'<span class="gd-pg-n is-cur" aria-current="page">{n}</span>')
+        else:
+            parts.append(f'<a class="gd-pg-n" href="/{e(gi_page_path(lang, n))}">{n}</a>')
+        last = n
+    prev_l = "Previous page" if is_en else "上一页"
+    next_l = "Next page" if is_en else "下一页"
+    if cur > 1:
+        prev = f'<a class="gd-pg-n gd-pg-arr" href="/{e(gi_page_path(lang, cur - 1))}" rel="prev" aria-label="{prev_l}">{icon("chevron", "gd-pg-i is-prev")}</a>'
+    else:
+        prev = f'<span class="gd-pg-n gd-pg-arr is-off" aria-hidden="true">{icon("chevron", "gd-pg-i is-prev")}</span>'
+    if cur < total:
+        nxt = f'<a class="gd-pg-n gd-pg-arr" href="/{e(gi_page_path(lang, cur + 1))}" rel="next" aria-label="{next_l}">{icon("chevron", "gd-pg-i")}</a>'
+    else:
+        nxt = f'<span class="gd-pg-n gd-pg-arr is-off" aria-hidden="true">{icon("chevron", "gd-pg-i")}</span>'
+    aria = "Pagination" if is_en else "翻页"
+    return f'<nav class="gd-pager" aria-label="{aria}">{prev}{"".join(parts)}{nxt}</nav>'
+
+
+def gi_total_pages(lang: str) -> int:
+    n = sum(1 for s in GUIDE_SLUGS if lang != "en" or guide_has_en(s))
+    return max(1, -(-n // GI_PER_PAGE))
+
+
+def render_guides_index_page(today, lang: str, deals_by_id: dict | None = None, page: int = 1) -> str:
     """指南汇总页（单语）：全部常青指南一页列完，作为所有子指南的正式父级页面。
 
     2026-12-03 Zov 拍板：5 篇不多，不做花哨的分组架子，一屏内把每篇的「所属专题 + 标题 +
@@ -6458,9 +6500,11 @@ def render_guides_index_page(today, lang: str, deals_by_id: dict | None = None) 
     is_en = lang == "en"
     site_name = "Deal Hunter" if is_en else "羊毛情报局"
     home = "/en/" if is_en else "/"
-    canon = guides_index_url(lang)
+    total_pages = gi_total_pages(lang)
+    canon = SITE_URL + gi_page_path(lang, page)
     other = "zh" if is_en else "en"
-    switch_href = "/" + guides_index_path(other)
+    other_page = page if page <= gi_total_pages(other) else 1
+    switch_href = "/" + gi_page_path(other, other_page)
     switch_lang = "zh-CN" if is_en else "en"
     switch_aria = ui("gi_switch_aria_zh") if is_en else ui("gi_switch_aria")
     og_image = OG_IMAGE_EN if is_en else OG_IMAGE
@@ -6468,6 +6512,10 @@ def render_guides_index_page(today, lang: str, deals_by_id: dict | None = None) 
     og_locale_alt = "zh_CN" if is_en else "en_US"
     seo_title = ui("gi_title")
     desc = fit_description(ui("gi_desc"))
+    if page > 1:
+        pg = f"Page {page}" if is_en else f"第 {page} 页"
+        seo_title = f"{pg} · {seo_title}"
+        desc = fit_description(f"{pg} · {ui('gi_desc')}")
     h1 = ui("gi_h1")
     # dateModified：各篇指南 dateModified 里最晚的一天（与 sitemap lastmod 一致），不再写「今天」
     hub_modified = max(
@@ -6486,10 +6534,13 @@ def render_guides_index_page(today, lang: str, deals_by_id: dict | None = None) 
         key=lambda s: (str(GUIDES[s].get("published") or "2026-12-03"), s in _md, -_order[s] if s in _md else _order[s]),
         reverse=True,
     )
-    for i, slug in enumerate(ordered, start=1):
+    start = (page - 1) * GI_PER_PAGE
+    for i, slug in enumerate(ordered[start:start + GI_PER_PAGE], start=start + 1):
         guide = GUIDES[slug]
         card = guide["card"]
         topic = _gd(guide["topic"], is_en)
+        # 桌面端多放一段导语（取指南 lead，CSS 限 3 行；手机隐藏）
+        excerpt = _gd(guide["lead"], is_en).strip() if guide.get("lead") else ""
         title = _gd(card["title"], is_en)
         summary = _gd(card["desc"], is_en).strip()
         # 分类页那张入口卡的摘要以「→」收尾（那里整卡就是一个箭头入口），
@@ -6504,7 +6555,8 @@ def render_guides_index_page(today, lang: str, deals_by_id: dict | None = None) 
             f'<span class="gd-ix-kick">{e(_gd(card["kicker"], is_en))}</span></span>'
             f'<strong class="gd-ix-t">{e(title)}</strong>'
             f'<span class="gd-ix-d">{e(summary)}</span>'
-            f'<span class="gd-ix-more">{ui("gi_read")}{icon("chevron", "gd-ix-arr")}</span>'
+            + (f'<span class="gd-ix-x">{e(excerpt)}</span>' if excerpt else "")
+            + f'<span class="gd-ix-more">{ui("gi_read")}{icon("chevron", "gd-ix-arr")}</span>'
             f'</a></li>'
         )
         items.append(
@@ -6516,6 +6568,52 @@ def render_guides_index_page(today, lang: str, deals_by_id: dict | None = None) 
                 "description": f"{topic} · {summary}",
             }
         )
+
+    # hreflang：两种语言都有这一页才互指；第 2 页起只在对方也有同页时才写
+    if page == 1:
+        gi_alt_links = (
+            f'<link rel="alternate" hreflang="zh-CN" href="{guides_index_url("zh")}">\n'
+            f'<link rel="alternate" hreflang="en" href="{guides_index_url("en")}">\n'
+            f'<link rel="alternate" hreflang="x-default" href="{guides_index_url("zh")}">\n'
+        )
+    elif page <= gi_total_pages(other):
+        zh_u, en_u = SITE_URL + gi_page_path("zh", page), SITE_URL + gi_page_path("en", page)
+        gi_alt_links = (
+            f'<link rel="alternate" hreflang="zh-CN" href="{zh_u}">\n'
+            f'<link rel="alternate" hreflang="en" href="{en_u}">\n'
+            f'<link rel="alternate" hreflang="x-default" href="{zh_u}">\n'
+        )
+    else:
+        gi_alt_links = ""
+    if page > 1:
+        gi_alt_links += f'<link rel="prev" href="{SITE_URL + gi_page_path(lang, page - 1)}">\n'
+    if page < total_pages:
+        gi_alt_links += f'<link rel="next" href="{SITE_URL + gi_page_path(lang, page + 1)}">\n'
+    pager = gi_pager(page, total_pages, lang)
+    # 2026-12-05 用户：合集页顶栏加首页同款搜索按钮，但只搜指南（全部页，不是当前页的 8 条）
+    gi_data = json.dumps(
+        [
+            {
+                "u": "/" + guide_path(s_, lang),
+                "t": _gd(GUIDES[s_]["card"]["title"], is_en),
+                "k": _gd(GUIDES[s_]["topic"], is_en),
+                "q": " ".join(
+                    x for x in (
+                        _gd(GUIDES[s_]["card"]["title"], is_en), _gd(GUIDES[s_]["topic"], is_en),
+                        _gd(GUIDES[s_]["card"]["kicker"], is_en), _gd(GUIDES[s_]["card"]["desc"], is_en),
+                        _gd(GUIDES[s_]["h1"], is_en) if GUIDES[s_].get("h1") else "",
+                        _gd(GUIDES[s_]["lead"], is_en) if GUIDES[s_].get("lead") else "",
+                    ) if x
+                ).lower(),
+            }
+            for s_ in ordered
+        ],
+        ensure_ascii=False,
+    ).replace("</", "<\\/")
+    gi_s_ph = "Search guides, platforms, topics…" if is_en else "搜索指南、平台、主题…"
+    gi_s_title = "Search guides" if is_en else "搜索指南"
+    gi_s_empty = "No guide matches. Try another word." if is_en else "没有匹配的指南，换个词试试。"
+    gi_s_close = "Close" if is_en else "关闭"
 
     ld = json.dumps(
         [
@@ -6538,7 +6636,7 @@ def render_guides_index_page(today, lang: str, deals_by_id: dict | None = None) 
                 "@id": canon + "#breadcrumb",
                 "itemListElement": [
                     {"@type": "ListItem", "position": 1, "name": ui("dp_crumb_home"), "item": home},
-                    {"@type": "ListItem", "position": 2, "name": ui("gi_crumb"), "item": canon},
+                    {"@type": "ListItem", "position": 2, "name": ui("gi_crumb"), "item": guides_index_url(lang)},
                 ],
             },
             {
@@ -6566,10 +6664,7 @@ def render_guides_index_page(today, lang: str, deals_by_id: dict | None = None) 
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="theme-color" content="#FAF4EC">
 <link rel="canonical" href="{canon}">
-<link rel="alternate" hreflang="zh-CN" href="{guides_index_url('zh')}">
-<link rel="alternate" hreflang="en" href="{guides_index_url('en')}">
-<link rel="alternate" hreflang="x-default" href="{guides_index_url('zh')}">
-
+{gi_alt_links}
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="{site_name}">
 <meta property="og:locale" content="{og_locale}">
@@ -6603,7 +6698,7 @@ def render_guides_index_page(today, lang: str, deals_by_id: dict | None = None) 
 </head>
 <body class="dp cat gd gd-ix">
 
-{sprite_svg(GUIDE_ICONS)}
+{sprite_svg(GUIDE_ICONS + ("search",))}
 
 <header class="topbar">
   <div class="shell topbar-in">
@@ -6615,6 +6710,9 @@ def render_guides_index_page(today, lang: str, deals_by_id: dict | None = None) 
         <span class="brand-sub">{ui('brand_sub')}</span>
       </span>
     </a>
+    <button class="search-btn gi-search-btn" id="gi-open" type="button" aria-haspopup="dialog" aria-label="{e(gi_s_title)}">
+      <span class="sb-q">{icon('search')}<span class="sb-text">{e(gi_s_ph)}</span></span><kbd>⌘K</kbd>
+    </button>
     <div class="dp-top">
       <a class="dp-back" href="{home}">{icon('chevron', 'dp-back-i')}<span>{ui('dp_back')}</span></a>
       {dp_guides_pill(current=True)}
@@ -6639,6 +6737,7 @@ def render_guides_index_page(today, lang: str, deals_by_id: dict | None = None) 
     <ul class="gd-ix-list" {al(*U['gi_aria'])}>
       {''.join(cards)}
     </ul>
+    {pager}
 
     <nav class="gd-cta" aria-label="{e(ui('cat_aria'))}">
       <a class="gd-cta-main" href="{home}">{ui('gi_cta_home')}{icon('chevron', 'gd-cta-i')}</a>
@@ -6655,6 +6754,40 @@ def render_guides_index_page(today, lang: str, deals_by_id: dict | None = None) 
   </div>
 </footer>
 
+<div class="modal gi-modal" id="gi-modal" role="dialog" aria-modal="true" aria-hidden="true" aria-label="{e(gi_s_title)}">
+  <div class="modal-bg" data-close></div>
+  <div class="sheet">
+    <div class="sheet-top"><h2>{e(gi_s_title)}</h2><button class="sheet-close" type="button" data-close aria-label="{e(gi_s_close)}">✕</button></div>
+    <div class="input-wrap">{icon('search')}<input id="q" type="search" placeholder="{e(gi_s_ph)}" aria-label="{e(gi_s_title)}" autocomplete="off" spellcheck="false"></div>
+    <ul class="gd-links gd-cards gi-res" id="gi-res"></ul>
+    <p class="gi-empty" id="gi-empty" hidden>{e(gi_s_empty)}</p>
+  </div>
+</div>
+<script type="application/json" id="gi-data">{gi_data}</script>
+<script>
+(function(){{
+  var m=document.getElementById('gi-modal'),q=document.getElementById('q'),res=document.getElementById('gi-res'),
+      emp=document.getElementById('gi-empty'),data=JSON.parse(document.getElementById('gi-data').textContent),last=null;
+  function esc(t){{return t.replace(/[&<>"]/g,function(c){{return {{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}}[c];}});}}
+  function draw(){{
+    var ws=q.value.toLowerCase().trim().split(/\s+/).filter(Boolean),h='',n=0;
+    data.forEach(function(g){{
+      if(ws.every(function(w){{return g.q.indexOf(w)>-1;}})){{n++;
+        h+='<li><a class="gd-link-card is-mini" href="'+esc(g.u)+'"><span class="gd-link-b"><span class="gd-link-k">'+esc(g.k)+'</span><span class="gd-link-t">'+esc(g.t)+'</span></span></a></li>';}}
+    }});
+    res.innerHTML=h;emp.hidden=n>0;
+  }}
+  function open(){{last=document.activeElement;m.classList.add('on');m.setAttribute('aria-hidden','false');draw();setTimeout(function(){{q.focus();}},30);}}
+  function close(){{m.classList.remove('on');m.setAttribute('aria-hidden','true');if(last)last.focus();}}
+  document.getElementById('gi-open').addEventListener('click',open);
+  m.addEventListener('click',function(ev){{if(ev.target.closest('[data-close]'))close();}});
+  q.addEventListener('input',draw);
+  document.addEventListener('keydown',function(ev){{
+    if((ev.metaKey||ev.ctrlKey)&&ev.key.toLowerCase()==='k'){{ev.preventDefault();m.classList.contains('on')?close():open();}}
+    else if(ev.key==='Escape'&&m.classList.contains('on'))close();
+  }});
+}})();
+</script>
 {consent_js()}
 </body>
 </html>
@@ -6694,6 +6827,13 @@ def write_guide_pages(deals: list[dict], en_map: dict, today) -> int:
         (base / "index.html").write_text(
             compact_html(render_guides_index_page(today, lang, deals_by_id)), encoding="utf-8"
         )
+        # 第 2 页起：guides/page/<n>/（2026-12-05 每页 8 条）
+        for n in range(2, gi_total_pages(lang) + 1):
+            out = base / "page" / str(n) / "index.html"
+            out.parent.mkdir(parents=True, exist_ok=True)
+            out.write_text(
+                compact_html(render_guides_index_page(today, lang, deals_by_id, page=n)), encoding="utf-8"
+            )
     return count
 
 
