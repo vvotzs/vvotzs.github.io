@@ -1,5 +1,48 @@
 [
  {
+  "id": "moontel-survey-free-esim",
+  "title": "[全球]Moontel做问卷换免费流量：完成首份问卷解锁永久eSIM",
+  "brand": "Moontel",
+  "domain": "moontel.net",
+  "category": "esim",
+  "value": "问卷换流量（额度未公开）",
+  "value_num": 0,
+  "cost": "真正免费",
+  "highlight": "意大利新创eSIM：注册后完成一份匹配问卷即解锁永久eSIM，之后继续做问卷赚流量，免绑卡",
+  "regions": "[全球] 官方称218个国家和地区可用",
+  "start": "",
+  "end": "",
+  "content": "Moontel把问卷变成免费流量：建账号、完成一份与你资料匹配的问卷，确认后解锁一张永久有效的eSIM，之后在App里继续做问卷赚流量。eSIM不过期，可作为主卡旁的备用数据线路；官方称覆盖218个国家和地区，也可付费买一次性或月付流量。",
+  "conditions": "需建账号，手机须支持eSIM且无锁；问卷按资料匹配，可能做到一半被筛掉；每份问卷换多少流量官网未写明。",
+  "steps": [
+   "确认手机支持eSIM且未锁网，打开Moontel网页版 app.moontel.net 注册账号",
+   "完成第一份匹配问卷，等待确认后安装永久eSIM",
+   "之后继续在App里做问卷，确认后流量自动加到这张eSIM"
+  ],
+  "url": "https://moontel.net/how-it-works",
+  "source": "Moontel官网 How it works 与FAQ（moontel.net/how-it-works，2026-12-05实读：完成匹配问卷解锁永久eSIM、可能被筛掉、218个国家和地区、额度因目的地而异）",
+  "risk": "流量额度官网没写，结果因人而异；问卷可用数量看当时供给，可能被筛掉白花时间；问卷会收集个人资料。",
+  "verified": true,
+  "last_verified": "2026-12-05",
+  "added": "2026-12-05",
+  "status": "active",
+  "kyc_level": "none",
+  "vowifi": "n/a",
+  "utility": 0,
+  "platform_requirement": [
+   "web"
+  ],
+  "geo_restriction": [
+   "GLOBAL"
+  ],
+  "identity_requirement": "email",
+  "residency_requirement": "none",
+  "phone_requirement": "none",
+  "funding_requirement": "none",
+  "added_at": "Sat 2026-12-05 03:30 PM (UTC+08:00)",
+  "dedup_key": "moontel|esim|global|survey-data"
+ },
+ {
   "id": "gnoland-gnome-tavern-hackathon",
   "dedup_key": "gno-land|crypto|global|gnome-tavern-hackathon",
   "title": "[全球]Gno.land「Gnome Tavern」黑客松：$20,000奖池（GNOT发放）",
