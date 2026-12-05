@@ -2053,15 +2053,10 @@ def card(deal: dict, en: dict, today) -> str:
 
     region_text_zh = strip_region_bracket(deal["regions"])
     region_text_en = strip_region_bracket(en.get("regions") or deal["regions"])
-    # 第 3 行打头是截止信息（只有已结束条目才有）；没有它时地区说明顶到行首，不留孤立的「·」
+    # 第 3 行打头是截止信息（只有已结束条目才有）。
+    # 2026-12-05 Jun：首页卡片不再显示地区说明（region_text_* 只给展开详情里的「适用地区」用），
+    # 收起态只留亮点；地区代码仍在标题小标里。row3 只剩截止（归档条目）+ 大陆可用 + 官网/原文 + 详情，靠右。
     dl_html = deadline_html(deal, today)
-    lead_sep = '<span class="sep">·</span>' if dl_html else ""
-    region_html = ""
-    if region_text_zh:
-        region_html = (
-            f'{lead_sep}<span class="region">'
-            f"{bi(e(region_text_zh), e(region_text_en))}</span>"
-        )
 
     rtag, title_text = title_parts(
         (en.get("title") or deal.get("title", "")) if CUR_LANG == "en" else deal.get("title", "")
@@ -2141,8 +2136,8 @@ def card(deal: dict, en: dict, today) -> str:
         <p class="row2"><span class="tag {cost_cls}">{bi(e(cost), e(COST_EN.get(cost, cost)))}</span>{aff_html}{caut_html(deal)}{bi(hl_zh, hl_en)}</p>
         <div class="row3">
           {dl_html}
-          {region_html}{cn_badge(deal, CUR_LANG == 'en', sep=bool(dl_html or region_text_zh))}
           <span class="grow"></span>
+          {cn_badge(deal, CUR_LANG == 'en', sep=False, bare=True)}
           {go_html}
           <button class="toggle" type="button" aria-expanded="false" aria-controls="detail-{deal_id}"
                   {al('展开详情', 'Expand details')}>{ui("detail_open")}
@@ -2712,11 +2707,12 @@ def render_deal_page(deal: dict, en: dict, lang: str, today, en_map: dict, relat
             unknown.append(label)
         else:
             minor_html.append(f'<li><span>{e(label)}</span><b>{e(value)}</b></li>')
-    minor_html.append(
-        f'<li><span>{ui("dp_facts_check")}</span><b class="{"dp-ok" if deal.get("verified") else "dp-wait"}">'
-        f'{icon3d("verified-shield", "vs-i") + ui("verified") if deal.get("verified") else ui("unverified")}</b></li>'
+    # 2026-12-05 Jun：核验状态不再占字段格，挪到标题下胶囊行（状态胶囊后），图标与配色照旧。
+    verify_badge_html = (
+        f'<span class="dp-vf dp-ok">{icon3d("verified-shield", "vs-i")}{ui("verified")}</span>'
+        if deal.get("verified") else f'<span class="dp-vf dp-wait">{ui("unverified")}</span>'
     )
-    facts2_html = f'<ul class="dp-facts dp-facts-2">{"".join(minor_html)}</ul>'
+    facts2_html = f'<ul class="dp-facts dp-facts-2">{"".join(minor_html)}</ul>' if minor_html else ""
     if unknown:
         sep = ", " if is_en else "、"
         colon = ": " if is_en else "："
@@ -2964,6 +2960,7 @@ def render_deal_page(deal: dict, en: dict, lang: str, today, en_map: dict, relat
           <div class="dp-badges">
             <span class="dtag cat">{icon(cat_icon, 'dp-cat-i')}{cat_label}</span>
             <span class="dp-st {st_cls}">{st_label}</span>
+            {verify_badge_html}
             {aff_badge_html}
             {caut_html(deal, "dtag caution")}
           </div>
@@ -3910,7 +3907,7 @@ def write_redirect_stubs(live_ids: set[str], today) -> int:
 CAT_PAGE_ICONS = ("external", "archive", "chevron", "rocket", "search", *CAT_ICON.values())
 
 
-def cn_badge(deal: dict, is_en: bool, sep: bool = True) -> str:
+def cn_badge(deal: dict, is_en: bool, sep: bool = True, bare: bool = False) -> str:
     """eSIM 卡第 3 行地区后的「· 大陆可用 / · CN OK」小字（2026-12-04 Jun 改：
     原先图标列下的 2×2 方印下线，改成单行绿字，无边框，保留 title 提示）。
 
@@ -3926,6 +3923,9 @@ def cn_badge(deal: dict, is_en: bool, sep: bool = True) -> str:
         return ""
     tip = "Data works in mainland China" if is_en else "含中国大陆数据覆盖"
     label = U["gd_cn"][1 if is_en else 0]
+    if bare:
+        # 首页卡片 row3：地区说明已下线，「大陆可用」单独靠右挂在官网/原文胶囊前，不带「·」
+        return f'<span class="cn-ok" title="{e(tip)}">{e(label)}</span>'
     if sep:
         return f'<span class="sep">·</span><span class="cn-ok" title="{e(tip)}">{e(label)}</span>'
     return f'<span class="cn-ok" title="{e(tip)}">· {e(label)}</span>'
@@ -5762,13 +5762,13 @@ def totop_html() -> str:
     """右下角「回到顶部」火箭（叠在 EN 圆钮正上方）+ 显隐脚本；内页与首页（2026-12-05 起）共用。"""
     return (
         f'<a class="to-top" href="#top" {al("回到顶部", "Back to top")}>{icon("rocket")}</a>'
-        # 桌面：滚过一屏就显示火箭。手机（≤768）：往下读时火箭与 EN 都收起，往回滑 / 到页尾 / 回到顶部附近再出现，
-        # 不在阅读时压住正文右侧（2026-12-05 审计 L2）。
+        # 桌面与手机：滚过约一屏就显示火箭（2026-12-05 Jun：手机往下读时火箭也要在，不再随下滑收起）。
+        # 手机（≤768）上只有内页 EN 圆钮在往下读时收起，往回滑 / 到页尾 / 回到顶部附近再出现（审计 L2）。
         "<script>!function(){var t=document.querySelector('.to-top'),l=document.querySelector('.dp-lang'),"
         "m=matchMedia('(max-width: 768px)'),y=scrollY,v=!0;"
         "var f=function(){var c=scrollY,d=document.documentElement,end=innerHeight+c>=d.scrollHeight-90;"
         "if(m.matches){if(c>y+4&&!end)v=!1;else if(c<y-4||end)v=!0}else v=!0;"
-        "if(t)t.classList.toggle('is-on',c>innerHeight*.8&&v);"
+        "if(t)t.classList.toggle('is-on',c>innerHeight*.8);"
         "if(l)l.classList.toggle('is-hide',m.matches&&!v&&c>120);y=c};"
         "addEventListener('scroll',f,{passive:true});f()}()</script>"
     )

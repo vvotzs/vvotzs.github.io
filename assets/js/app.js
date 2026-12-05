@@ -1165,7 +1165,9 @@
   function syncNav() {
     if (!navLinks.length) return;
     if (performance.now() < navJumpUntil) return;
-    var probe = window.scrollY + (mqMobile.matches ? 72 : 76);
+    /* 探针放在视口约 40% 处（不低于顶栏高度）：上一分区只剩翻页条 / 尾巴、下一分区标题已进入上半屏时，
+       高亮就切到下一分区，不再等标题顶到顶栏下沿（2026-12-05 Jun）。 */
+    var probe = window.scrollY + Math.max(mqMobile.matches ? 72 : 76, window.innerHeight * 0.4);
     var visible = sections.filter(function (sec) { return !sec.hidden; });
     if (!visible.length) return;
     var current = null;

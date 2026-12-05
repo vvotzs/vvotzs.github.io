@@ -1814,12 +1814,14 @@ html.cf-open, html.cf-open body{ overflow: hidden; }
    日历框里直接印 7 / 30（暖橙 = 这批全部落在七天窗口，薄荷绿 = 用到三十天窗口补足），
    点它就是口径吐司；不再额外写「30天 / 30d」或单独一颗 ⓘ，占地不到 20px。
    这颗小标的右上角就是整组 tab（标签 + 日历）的计数角标位置。 */
-.hot-tab-unit{ --cal-space: 36px; --unit-badge: 19px; position: relative; display: inline-flex; align-items: stretch; gap: 3px; min-width: 0; padding-right: var(--unit-badge); }
-/* 日历的 <a> 不再单独定位：角标站在整组最右的留白里，下划线以整组为准 */
-.hot-tab-unit > .hot-tab{ position: static; --tab-badge-space: 1px; padding-right: 1px; }
-.hot-tab-unit > .hot-tab b{ top: -1px; right: 0; }
+/* 2026-12-05 Jun：日历紧贴文字（不留间隙）；角标以日历右缘为基准往右放，
+   与其它 tab「角标贴文字末尾」的相对位置一致（--b-gap 同普通 tab 的文字→角标距离），
+   不再从整组右缘倒推——整组在窄格里被压缩时角标也不会压到日历上。 */
+.hot-tab-unit{ --cal-w: 16px; --b-gap: .4px; --unit-badge: 17px; position: relative; display: inline-flex; align-items: stretch; gap: 0; min-width: 0; padding-right: var(--unit-badge); }
+.hot-tab-unit > .hot-tab{ position: relative; --tab-badge-space: 0px; padding-right: 0; }
+.hot-tab-unit > .hot-tab b{ top: -1px; right: auto; left: calc(100% + var(--cal-w) + var(--b-gap)); }
 /* 下划线画到日历为止，不伸进右侧那格角标留白 */
-.hot-tab-unit > .hot-tab.on::after{ right: calc(var(--unit-badge) + 1px); }
+.hot-tab-unit > .hot-tab.on::after{ right: calc(-1 * var(--cal-w)); }
 .closing-cal{
   position: relative;
   /* 标签文字是单行 CJK，排版盒里字形重心比盒子中心高约 2px，所以日历要往上提 */
@@ -2636,9 +2638,9 @@ footer{
     font-size: 12.5px;
   }
   .hot-tabs-mobile .hot-tab b{ min-width: 12px; height: 12.5px; padding: 0 2px; font-size: 8px; top: -1px; }
-  .hot-tabs-mobile .hot-tab-unit{ --unit-badge: 17px; --cal-space: 35px; flex: 0 0 auto; gap: 3px; }
-  .hot-tabs-mobile .hot-tab-unit > .hot-tab{ flex: 0 0 auto; --tab-badge-space: 1px; padding-right: 1px; }
-  .hot-tabs-mobile .hot-tab-unit > .hot-tab b{ top: -1px; right: 0; }
+  .hot-tabs-mobile .hot-tab-unit{ --unit-badge: 15px; --cal-w: 15px; --b-gap: 1.4px; flex: 0 0 auto; gap: 0; }
+  .hot-tabs-mobile .hot-tab-unit > .hot-tab{ flex: 0 0 auto; --tab-badge-space: 0px; padding-right: 0; }
+  .hot-tabs-mobile .hot-tab-unit > .hot-tab b{ top: -1px; right: auto; }
   /* 日历小标在手机上再收半号，但仍保持两数位可读 */
   .hot-tabs-mobile .closing-cal{ width: 15px; height: 15px; top: -2.6px; }
   .hot-tabs-mobile .closing-cal .cal{ width: 14px; height: 15px; }
@@ -2905,6 +2907,7 @@ footer{
   .topbar-stats .stats-pill{ padding-left: 4px; padding-right: 4px; }
   /* 「即将截止」现在只有一颗迷你日历，窄屏上把 tab 字号收半号，四个 tab 一行不换不溢 */
   .hot-tabs-mobile .hot-tab{ font-size: 12px; --tab-badge-space: 14px; }
+  .hot-tabs-mobile .hot-tab-unit{ --unit-badge: 14px; --b-gap: .4px; }
 }
 
 /* 手机页脚的字号：平板（481～768）留得下，保持 12.2 / 9 / 9；
@@ -3477,6 +3480,13 @@ display:block 会盖掉 hidden 属性，所以下面这条 [hidden] 必须留着
 .dp-st.is-live{ color: #065F46; background: #ECFDF5; border-color: #BBF7D0; }
 .dp-st.is-soon{ color: #9A4A10; background: #FFF1E6; border-color: #FCD9B6; }
 .dp-st.is-old{ color: #6E6259; background: #F6F1E8; border-color: #E7E2D8; }
+/* 核验徽章：跟在状态胶囊后，同高（同 padding / 透明边框 / 行高），无底色无边框，盾牌与配色沿用 .dp-ok / .dp-wait */
+.dp-vf{
+  display: inline-flex; align-items: center; gap: 3px; padding: 2px 2px;
+  border: 1px solid transparent; font-size: 10.5px; font-weight: 600;
+  line-height: 1.45; white-space: nowrap;
+}
+.dp-vf .ic3d{ width: 12.5px; height: 12.5px; flex: none; }
 
 .dp-facts{
   list-style: none; margin: 14px 0 0; padding: 12px 0 0;
@@ -3503,7 +3513,6 @@ display:block 会盖掉 hidden 属性，所以下面这条 [hidden] 必须留着
 .dp-wait{ color: var(--ink-4); }
 /* 详情页「截止时间」前的 3D 沙漏：行内排字块，与 12.3px 的日期基线对齐 */
 .dp-dl .ic3d{ width: 12.5px; height: 12.5px; vertical-align: -2px; margin-right: 4px; }
-/* 详情页「核验状态」前的 3D 蓝盾 */
 .dp-facts .ic3d{ width: 12.5px; height: 12.5px; vertical-align: -2.5px; margin-right: 4px; }
 
 .dp-actions{ display: flex; flex-wrap: wrap; gap: 8px; margin-top: 15px; }
@@ -3647,6 +3656,7 @@ display:block 会盖掉 hidden 属性，所以下面这条 [hidden] 必须留着
   .dp-title{ font-size: 16.5px; }
   .dp-facts{ grid-template-columns: 1fr 1fr; }
   .dp-badges .dtag, .dp-st{ font-size: 10px; padding: 1px 6px; }
+  .dp-vf{ font-size: 10px; padding: 1px 2px; }
 }
 
 /* ==========================================================================
@@ -4773,8 +4783,6 @@ html[lang="en"] .gd-tip b::after{ content: ": "; }
 }
 .dp-facts-2 li > span{ font-size: 10.8px; font-weight: 550; }
 .dp-facts-2 b{ font-size: 11.8px; font-weight: 550; color: var(--ink-2); }
-.dp-facts-2 .dp-ok{ color: var(--caramel); }
-.dp-facts-2 .dp-wait{ color: var(--ink-4); }
 .dp-unk{ margin: 8px 0 0; font-size: 11px; line-height: 1.5; color: var(--ink-4); }
 .dp-dl-sub{ display: block; margin-top: 3px; font-style: normal; font-size: 11px; font-weight: 500; color: var(--ink-3); }
 .dp-sec.is-risk p,
@@ -5292,7 +5300,7 @@ body.gd-ix .gd-ix-head .gd-h1{ font-size: 21px; line-height: 1.3; font-weight: 7
 @media (max-width: 768px){
   .gd-ix .gd-ix-topic, .gd-ix .gd-ix-date, .gd-ix .gd-ix-top .gd-ix-date{ font-size: 11px; }
   .gd-link-k, .cat-cv, .cat-cv i, .cat-region, .cat-cdl, .cat-h2-n, .cat-guide-k, .cat-guide-d,
-  .cat-list .tag, .dp-st, .dp .dtag{ font-size: 11px; }
+  .cat-list .tag, .dp-st, .dp-vf, .dp .dtag{ font-size: 11px; }
   .cl-d, .dtag{ font-size: 11px; }
 }
 
@@ -5458,3 +5466,23 @@ body.gf-on{ scroll-padding-top: calc(var(--topbar) + 60px); }
 #gf-q:focus{ border-color: #F38020; box-shadow: 0 0 0 3px rgba(243,128,32,.16); }
 #gf-q::placeholder{ color: var(--ink-4); }
 @media (max-width: 768px){ #gf-q{ font-size: 16px; } }
+
+/* 2026-12-05 Jun：首页卡片统一高度——地区说明已从首页卡片下线，第 2 行（门槛小标 + 亮点）放开到最多两行省略；
+   收起态标题、亮点都固定占两行高（不足补留白），同一分区里每张收起的卡片一样高；展开态不受影响。双端同口径。 */
+.row2{
+  white-space: normal; text-overflow: clip;
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2;
+  overflow: hidden; overflow-wrap: anywhere;
+}
+.card:not(.open) .row1 h3{ min-height: calc(2em * 1.4); }
+.card:not(.open) .row2{ height: calc(2em * 1.55); }
+@media (max-width: 768px){
+  /* 两行标题的首行带地区小标（18.5px 高，比 13px×1.3 的行高多 2px），留白按带小标的两行算 */
+  .card:not(.open) .row1 h3{ min-height: calc(2em * 1.3 + 2px); }
+  /* 首行带门槛小标会多出约 1px，同理补 1px，第二行不被削边 */
+  .card:not(.open) .row2{ height: calc(2em * 1.4 + 1px); }
+  /* 第 3 行：「大陆可用」/ 归档截止字样比胶囊高 0.4px，统一按较高者留，避免卡片差半像素 */
+  .card:not(.open) .row3{ min-height: 17.1px; }
+  /* 「官网 / 原文 ↗」胶囊压矮：上下内距 3 → 1px，与「真正免费 / GLOBAL」小标签同一高度档；字号与左右内距不变 */
+  .row3 .go{ padding-top: 1px; padding-bottom: 1px; }
+}
