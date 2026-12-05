@@ -12728,5 +12728,21 @@
   ],
   "risk": "Each app has only a 3-day window; some licenses are 1-year and need timely activation; requires a social share; Windows only.",
   "source": "Official WiseCleaner giveaway page, read 2026-12-05: 11 apps, $435.63, share then email, ends 2027-01-02; WiseCleaner on X announced gift #2 Hasleo WinToUSB (Dec 4–6) on Dec 4"
+ },
+ "manus-mexico-app-of-day-100k": {
+  "title": "[Mexico] Manus Mexico App of the Day: 100,000 bonus credits (until Dec 7, 15:00 UTC)",
+  "value": "100,000 bonus credits",
+  "highlight": "Manus event for Mexico: tap Claim now on the event page for 100,000 free credits; ends Dec 7, 15:00 UTC",
+  "regions": "[Mexico] The event page says Online - Mexico; Manus does not say whether it checks IP, account region or residence",
+  "content": "Manus \"Mexico App of the Day\": Dec 4, 2026 15:00 to Dec 7, 15:00 UTC, with 100,000 extra credits during the event. Manus does not say what the credits are worth; the \"$500\" figure circulating online is unverified.",
+  "conditions": "The page says \"Online - Mexico\" and users report a Mexican IP is needed, but Manus does not say whether it checks IP, account region or residence; you need a Manus account to claim.",
+  "steps": [
+   "Open manus.im/events/mexico-app-of-the-day-202612",
+   "Sign in to your Manus account",
+   "Tap Claim now",
+   "Check that the credits appear in your account"
+  ],
+  "risk": "Unclear region rules, so users outside Mexico may not qualify; value and expiry of the credits are not stated; changing your IP with a proxy may break the terms of service.",
+  "source": "Official Manus event page, read 2026-12-05: Mexico App of the Day, Dec 4 15:00 to Dec 7 15:00 UTC, Online - Mexico, 100,000 extra credits"
  }
 }
