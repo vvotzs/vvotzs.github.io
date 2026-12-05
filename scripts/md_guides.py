@@ -1,0 +1,393 @@
+"""手机写作入口：content/guides/*.md → 文章式常青指南（2026-12-05 Jun：只有手机，要能自己写文章）。
+
+Jun 在 Pages CMS（pagescms.org，配置见仓库根 .pages.yml）里写 Markdown，保存即提交到
+content/guides/<slug>.md，daily-rebuild 工作流随即重建。这里把每篇翻译成 i18n.py 里
+文章式指南（layout prose）同一份数据结构，交给 render_prose_guide_page 渲染：
+版式、样式、结构化数据与手写指南完全一致，不另起模板。
+
+文件格式：
+    ---
+    title: 标题（必填）
+    description: 摘要，建议 120–156 字（搜索结果里显示的那段）
+    category: ai | cloud | esim | bank | software | crypto
+    date: 2026-12-05
+    deal: 关联条目 id（可选；填了就在指南底部挂详情页，详情页也会链回本文）
+    draft: false
+    title_en / description_en / body_en: 英文版（可选；不写就只出中文页，不生成 /en/ 页）
+    ---
+    正文 Markdown。第一段是导语；「## 小标题」分节；「- 」要点；「1. 」步骤；
+    「> 」提醒框；单独一行的 ![说明](图片) 插图；整段都是链接的列表变成「来源与参考」。
+    行内的 [文字](链接) 只保留文字（站内样式不渲染行内链接）。
+
+只依赖标准库（PyYAML 有就用，没有就用下面的简易解析），i18n / common / build_site 都能直接导入。
+"""
+from __future__ import annotations
+
+import json
+import re
+from datetime import date
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+CONTENT_DIR = ROOT / "content" / "guides"
+CATS = ("ai", "cloud", "esim", "bank", "software", "crypto")
+CAT_ZH = {"ai": "AI 工具", "cloud": "云服务", "esim": "eSIM", "bank": "海外卡与汇款",
+          "software": "软件", "crypto": "加密货币"}
+CAT_EN = {"ai": "AI tools", "cloud": "Cloud", "esim": "eSIM", "bank": "Banking",
+          "software": "Software", "crypto": "Crypto"}
+SLUG_RE = re.compile(r"^[a-z0-9][a-z0-9-]{1,79}$")
+LINK_RE = re.compile(r"\[([^\]]+)\]\(([^)\s]+)\)")
+IMG_RE = re.compile(r"^!\[([^\]]*)\]\(([^)\s]+)\)$")
+
+
+# ------------------------------------------------------------------ front matter
+def _parse_front(text: str) -> tuple[dict, str]:
+    if not text.startswith("---"):
+        return {}, text
+    parts = text.split("\n---", 1)
+    if len(parts) < 2:
+        return {}, text
+    head = parts[0][3:]
+    body = parts[1].split("\n", 1)[1] if "\n" in parts[1] else ""
+    try:
+        import yaml  # type: ignore
+
+        meta = yaml.safe_load(head) or {}
+    except Exception:
+        meta = {}
+        key = None
+        for line in head.splitlines():
+            if not line.strip():
+                continue
+            m = re.match(r"^([A-Za-z_]+):\s*(.*)$", line)
+            if m:
+                key, val = m.group(1), m.group(2).strip()
+                if val in ("|", ">", "|-", ">-"):
+                    meta[key] = ""
+                    continue
+                meta[key] = val.strip("'\"")
+            elif key:
+                meta[key] = (str(meta.get(key) or "") + "\n" + line.strip()).strip()
+    return {k: v for k, v in meta.items()}, body
+
+
+def _s(v) -> str:
+    if v is None:
+        return ""
+    if isinstance(v, date):
+        return v.isoformat()
+    return str(v).strip()
+
+
+def _plain(text: str) -> str:
+    """行内 Markdown 收成纯文字：链接留文字、去粗斜体与代码标记。"""
+    text = LINK_RE.sub(r"\1", text)
+    text = re.sub(r"\*\*(.+?)\*\*|__(.+?)__", lambda m: m.group(1) or m.group(2), text)
+    text = re.sub(r"(?<![\w*])\*(?!\s)(.+?)(?<!\s)\*(?![\w*])", r"\1", text)
+    text = text.replace("`", "")
+    return re.sub(r"\s+", " ", text).strip()
+
+
+# ------------------------------------------------------------------ body → blocks
+def _img_size(src: str) -> tuple[int, int]:
+    path = ROOT / src.lstrip("/")
+    try:
+        from PIL import Image  # type: ignore
+
+        with Image.open(path) as im:
+            return im.size
+    except Exception:
+        return 1200, 800
+
+
+def _blocks(lines: list[str], pair, deal_ids: set[str]) -> list[dict]:
+    """一节的正文行 → 内容块列表。pair(text) 生成 (中文, 英文) 对。"""
+    out: list[dict] = []
+    i = 0
+    n = len(lines)
+    while i < n:
+        line = lines[i].rstrip()
+        s = line.strip()
+        if not s:
+            i += 1
+            continue
+        m = IMG_RE.match(s)
+        if m:
+            alt, src = m.group(1).strip(), m.group(2)
+            w, h = _img_size(src)
+            out.append({"t": "img", "src": src, "w": w, "h": h,
+                        "alt": pair(alt or "插图"), "caption": pair(alt)})
+            i += 1
+            continue
+        if re.match(r"^[-*+]\s+", s):
+            items = []
+            while i < n and re.match(r"^\s*[-*+]\s+", lines[i]):
+                items.append(re.sub(r"^\s*[-*+]\s+", "", lines[i]).strip())
+                i += 1
+            links = [LINK_RE.fullmatch(_strip_tail(it)) for it in items]
+            if all(links):
+                deal_items, refs = [], []
+                for lm, raw in zip(links, items):
+                    title, href = lm.group(1).strip(), lm.group(2)
+                    desc = raw[lm.end():].lstrip(" ：:—-").strip() if lm.end() < len(raw) else ""
+                    dm = re.match(r"^(?:https?://(?:www\.)?bricksub\.com)?/d/([a-z0-9-]+)/?$", href)
+                    if dm and dm.group(1) in deal_ids:
+                        deal_items.append({"kind": "deal", "id": dm.group(1), "kicker": pair(""),
+                                           "title": pair(title), "desc": pair(desc)})
+                    else:
+                        refs.append({"href": href, "kicker": pair(""), "title": pair(title),
+                                     "desc": pair(desc)})
+                if deal_items:
+                    out.append({"t": "links", "items": deal_items})
+                if refs:
+                    out.append({"t": "refs", "items": refs})
+                continue
+            parsed = []
+            for it in items:
+                bm = re.match(r"^\*\*(.+?)\*\*\s*[：:]?\s*(.*)$", it)
+                if bm:
+                    parsed.append({"b": pair(_plain(bm.group(1))), "text": pair(_plain(bm.group(2)))})
+                else:
+                    parsed.append({"b": pair(""), "text": pair(_plain(it))})
+            out.append({"t": "list", "items": parsed})
+            continue
+        if re.match(r"^\d+[.)、]\s*", s):
+            steps = []
+            while i < n and re.match(r"^\s*\d+[.)、]\s*", lines[i]):
+                steps.append({"text": pair(_plain(re.sub(r"^\s*\d+[.)、]\s*", "", lines[i])))})
+                i += 1
+            out.append({"t": "steps", "items": steps})
+            continue
+        if s.startswith(">"):
+            buf = []
+            while i < n and lines[i].strip().startswith(">"):
+                buf.append(lines[i].strip().lstrip(">").strip())
+                i += 1
+            kind = ""
+            if buf and re.match(r"^\[!(\w+)\]$", buf[0]):  # GitHub 提示框：> [!WARNING]
+                kind = buf.pop(0)[2:-1].upper()
+            text = _plain(" ".join(b for b in buf if b))
+            title, _, rest = text.partition("：") if "：" in text[:20] else ("", "", text)
+            warn = kind in ("WARNING", "CAUTION", "IMPORTANT") or any(
+                k in text[:12] for k in ("注意", "警告", "风险"))
+            out.append({"t": "tip", "icon": "warn" if warn else "info",
+                        "title": pair(title or ("注意" if warn else "提示")), "text": pair(rest or text)})
+            continue
+        buf = []
+        while i < n and lines[i].strip() and not _starts_block(lines[i].strip()):
+            buf.append(lines[i].strip())
+            i += 1
+        if buf:
+            out.append({"t": "p", "text": pair(_plain(" ".join(buf)))})
+    return out
+
+
+def _strip_tail(item: str) -> str:
+    m = LINK_RE.match(item)
+    return item[: m.end()] if m else item
+
+
+def _starts_block(s: str) -> bool:
+    return bool(IMG_RE.match(s) or re.match(r"^([-*+]\s+|\d+[.)、]\s*|>|#)", s))
+
+
+def _sections(body: str) -> tuple[str, list[tuple[str, list[str]]]]:
+    """正文 → (导语, [(小标题, 行)])。第一个 ## 之前的第一段做导语，其余并成「正文」节。"""
+    lines = body.replace("\r\n", "\n").split("\n")
+    lines = [ln for ln in lines if not re.match(r"^#\s", ln)]  # 正文里的一级标题忽略（页面已有 H1）
+    secs: list[tuple[str, list[str]]] = [("", [])]
+    for ln in lines:
+        m = re.match(r"^#{2,3}\s+(.+)$", ln.strip())
+        if m:
+            secs.append((_plain(m.group(1)), []))
+        else:
+            secs[-1][1].append(ln)
+    intro = secs[0][1]
+    lead_lines: list[str] = []
+    rest: list[str] = []
+    started = False
+    for ln in intro:
+        if not started and not ln.strip():
+            continue
+        if not started and _starts_block(ln.strip()):
+            rest = intro[intro.index(ln):]
+            break
+        if ln.strip():
+            started = True
+            lead_lines.append(ln.strip())
+        else:
+            rest = intro[intro.index(ln):]
+            break
+    out = []
+    if any(x.strip() for x in rest):
+        out.append(("", rest))
+    out += [s for s in secs[1:]]
+    return _plain(" ".join(lead_lines)), out
+
+
+def _sec_key(h2: str, idx: int) -> str:
+    if any(k in h2 for k in ("常见问题", "FAQ", "问答")):
+        return "faq"
+    if any(k in h2 for k in ("注意", "提醒", "风险", "待核实")):
+        return "caution"
+    if any(k in h2 for k in ("来源", "参考")):
+        return "sources"
+    return f"s{idx}"
+
+
+# ------------------------------------------------------------------ 一篇 → 指南数据
+def _deal_index() -> dict[str, dict]:
+    try:
+        deals = json.loads((ROOT / "data" / "deals.json").read_text(encoding="utf-8"))
+    except Exception:
+        return {}
+    if isinstance(deals, dict):
+        deals = deals.get("deals") or []
+    return {str(d.get("id")): d for d in deals if isinstance(d, dict)}
+
+
+def _cut(text: str, limit: int) -> str:
+    text = text.strip()
+    if len(text) <= limit:
+        return text
+    for p in "。！？；.!?;":
+        k = text.rfind(p, 0, limit)
+        if k >= limit // 2:
+            return text[: k + 1]
+    return text[:limit]
+
+
+def load_one(path: Path, deals: dict[str, dict]) -> dict | None:
+    meta, body = _parse_front(path.read_text(encoding="utf-8"))
+    slug = path.stem.lower()
+    if not SLUG_RE.match(slug):
+        print(f"  ! 跳过 {path.name}：文件名只能用小写字母、数字和连字符")
+        return None
+    if str(meta.get("draft")).lower() in ("true", "1", "yes"):
+        return None
+    title = _s(meta.get("title"))
+    if not title or not body.strip():
+        print(f"  ! 跳过 {path.name}：缺标题或正文")
+        return None
+    cat = _s(meta.get("category")).lower()
+    cat = cat if cat in CATS else "ai"
+    day = _s(meta.get("date"))[:10] or date.today().isoformat()
+    deal_id = _s(meta.get("deal"))
+    if deal_id and deal_id not in deals:
+        print(f"  ! {path.name}：关联条目 {deal_id} 不存在，已忽略")
+        deal_id = ""
+
+    body_en = _s(meta.get("body_en"))
+    title_en = _s(meta.get("title_en"))
+    zh_only = not (body_en and title_en)
+
+    lead, secs = _sections(body)
+    lead_en, secs_en = _sections(body_en) if not zh_only else ("", [])
+    desc = _s(meta.get("description")) or _cut(lead, 150)
+    desc_en = _s(meta.get("description_en")) or _cut(lead_en, 155)
+
+    def P(zh: str, en: str | None = None) -> tuple[str, str]:
+        return (zh, zh if zh_only or en is None else en)
+
+    deal_ids = set(deals)
+    sections = []
+    for idx, (h2, lines) in enumerate(secs, start=1):
+        en_lines = secs_en[idx - 1][1] if not zh_only and idx - 1 < len(secs_en) else None
+        en_h2 = secs_en[idx - 1][0] if en_lines is not None else None
+        zh_blocks = _blocks(lines, lambda t: (t, t), deal_ids)
+        if en_lines is not None:
+            en_blocks = _blocks(en_lines, lambda t: (t, t), deal_ids)
+            zh_blocks = _merge(zh_blocks, en_blocks)
+        if not zh_blocks:
+            continue
+        sections.append({
+            "key": _sec_key(h2, idx),
+            "short": P(h2 or "正文", en_h2 or "Guide"),
+            "h2": P(h2 or "正文", en_h2 or "Guide"),
+            "blocks": zh_blocks,
+        })
+    if deal_id:
+        d = deals[deal_id]
+        sections.append({
+            "key": "related", "short": P("相关条目", "Related"), "h2": P("站内相关", "Related"),
+            "blocks": [{"t": "links", "items": [{
+                "kind": "deal", "id": deal_id, "kicker": P("条目", "Entry"),
+                "title": P(_s(d.get("title")) or deal_id, _s(d.get("title_en")) or title_en),
+                "desc": P("条目详情：额度、条件、步骤与风险。", "Entry details: value, conditions, steps and risks."),
+            }]}],
+        })
+    if not sections:
+        sections.append({"key": "s1", "short": P("正文", "Guide"), "h2": P("正文", "Guide"),
+                         "blocks": [{"t": "p", "text": P(lead, lead_en)}]})
+
+    card_desc = _cut(desc, 40).rstrip("。") + " →"
+    card_desc_en = _cut(desc_en or title_en, 60).rstrip(".") + " →"
+    return {
+        "slug": slug,
+        "source": "md",
+        "zh_only": zh_only,
+        "topic": P(CAT_ZH[cat], CAT_EN[cat]),
+        "layout": "prose",
+        "cat": cat,
+        "icon": cat,
+        "published": day,
+        "verified": _s(meta.get("updated"))[:10] or day,
+        "modified": _s(meta.get("updated"))[:10] or day,
+        "h1": P(title, title_en),
+        "seo_title": P(f"{title} · 羊毛情报局", title_en),
+        "desc": P(desc, desc_en),
+        "kicker": P("站长手记", "FIELD NOTES"),
+        "crumb": P(_cut(title, 18), _cut(title_en, 40)),
+        "lead": P(lead or desc, lead_en or desc_en),
+        "read_note": P(f"站长 {day} 撰写。", f"Written by the site owner, {day}."),
+        "meta_note": P("站长手记", "Field notes"),
+        "jump_aria": P("本页目录", "On this page"),
+        "about": P(title, title_en),
+        "card": {"icon": cat, "kicker": P("站长手记", "FIELD NOTES"),
+                 "title": P(title, title_en), "desc": P(card_desc, card_desc_en)},
+        "sections": sections,
+        "cta": {"main": P(f"看全部{CAT_ZH[cat]}优惠", f"All {CAT_EN[cat]} deals"),
+                "deal": P("条目详情", "Entry details"), "home": P("回首页", "Home")},
+    }
+
+
+def _merge(zh: list[dict], en: list[dict]) -> list[dict]:
+    """中英两份块逐个对齐，把英文填进每个 (中文, 英文) 对的第二位；结构对不上时英文退回中文。"""
+    if [b["t"] for b in zh] != [b["t"] for b in en]:
+        return zh
+
+    def fill(a, b):
+        if isinstance(a, tuple) and isinstance(b, tuple):
+            return (a[0], b[0])
+        if isinstance(a, dict) and isinstance(b, dict):
+            return {k: fill(v, b.get(k)) if k in b else v for k, v in a.items()}
+        if isinstance(a, list) and isinstance(b, list) and len(a) == len(b):
+            return [fill(x, y) for x, y in zip(a, b)]
+        return a
+
+    return [fill(a, b) for a, b in zip(zh, en)]
+
+
+_CACHE: dict[str, dict] | None = None
+
+
+def load_md_guides() -> dict[str, dict]:
+    """slug → 指南数据（按发布日期升序，新的排在汇总页后面）。"""
+    global _CACHE
+    if _CACHE is not None:
+        return _CACHE
+    out: dict[str, dict] = {}
+    if CONTENT_DIR.exists():
+        deals = _deal_index()
+        for path in sorted(CONTENT_DIR.glob("*.md")):
+            if path.name.startswith(("_", ".")) or path.stem.lower() == "readme":
+                continue
+            g = load_one(path, deals)
+            if g:
+                out[g["slug"]] = g
+    _CACHE = dict(sorted(out.items(), key=lambda kv: (kv[1]["published"], kv[0])))
+    return _CACHE
+
+
+def md_guide_slugs(reserved: tuple[str, ...] = ()) -> tuple[str, ...]:
+    return tuple(s for s in load_md_guides() if s not in reserved)

@@ -57,6 +57,8 @@ from common import (  # noqa: E402
     FRESH_PER_CATEGORY,
     FRESH_SLOTS,
     GUIDE_SLUGS,
+    guide_has_en,
+    load_md_guides,
     GUIDES_DIR,
     GUIDES_DIR_EN,
     META,
@@ -4929,6 +4931,11 @@ GUIDES = {
     "makefun-real-earnings": GUIDE_MAKEFUN_EARNINGS,
     "wajo-og-fo-invite": GUIDE_WAJO_OG_FO,
 }
+# 手机写作入口（content/guides/*.md，见 md_guides.py）：同名时手写指南优先；按分类挂进分类页「更多」小节。
+for _slug, _g in load_md_guides().items():
+    if _slug not in GUIDES:
+        GUIDES[_slug] = _g
+        CAT_GUIDE_SLUGS[_g["cat"]] = tuple(CAT_GUIDE_SLUGS.get(_g["cat"], ())) + (_slug,)
 
 
 def cat_guide_card(lang: str, slug: str) -> str:
@@ -4937,7 +4944,7 @@ def cat_guide_card(lang: str, slug: str) -> str:
     html = []
     for guide_slug in CAT_GUIDE_SLUGS.get(slug, ()):
         guide = GUIDES.get(guide_slug)
-        if not guide:
+        if not guide or (is_en and not guide_has_en(guide_slug)):
             continue
         card = guide["card"]
         kicker = card["kicker"][1] if is_en else card["kicker"][0]
@@ -5028,6 +5035,8 @@ def deal_guide_cards(deal_id: str, lang: str, deal: dict | None = None, today=No
     is_en = lang == "en"
     cards = []
     for guide_slug in slugs:
+        if is_en and not guide_has_en(guide_slug):
+            continue
         guide = GUIDES[guide_slug]
         card = guide["card"]
         kicker = card["kicker"][1] if is_en else card["kicker"][0]
@@ -5042,6 +5051,10 @@ def deal_guide_cards(deal_id: str, lang: str, deal: dict | None = None, today=No
             f'<span class="cat-guide-d">{e(desc)}</span></span>'
             f'{icon("chevron", "cat-guide-arr")}</a>'
         )
+    if not cards:
+        return ""
+    if not cards:
+        return ""
     return f'<div class="dp-guides">{"".join(cards)}</div>'
 
 
@@ -6045,6 +6058,10 @@ def render_prose_guide_page(guide: dict, deals_by_id: dict, en_map: dict, today,
     canon = guide_url(slug, lang)
     other = "zh" if is_en else "en"
     switch_href = "/" + guide_path(slug, other)
+    has_en = guide_has_en(slug)
+    if not has_en:
+        # 只有中文的 Markdown 指南：没有英文页可切，切换按钮去英文版指南汇总页
+        switch_href = "/en/guides/"
     switch_lang = "zh-CN" if is_en else "en"
     switch_aria = ui("gd_switch_aria_zh") if is_en else ui("gd_switch_aria")
     og_image = OG_IMAGE_EN if is_en else OG_IMAGE
@@ -6237,7 +6254,7 @@ def render_prose_guide_page(guide: dict, deals_by_id: dict, en_map: dict, today,
 <meta name="theme-color" content="#FAF4EC">
 <link rel="canonical" href="{canon}">
 <link rel="alternate" hreflang="zh-CN" href="{guide_url(slug, 'zh')}">
-<link rel="alternate" hreflang="en" href="{guide_url(slug, 'en')}">
+{f'<link rel="alternate" hreflang="en" href="{guide_url(slug, "en")}">' if has_en else ''}
 <link rel="alternate" hreflang="x-default" href="{guide_url(slug, 'zh')}">
 
 <meta property="og:type" content="article">
@@ -6379,7 +6396,7 @@ def render_guides_index_page(today, lang: str, deals_by_id: dict | None = None) 
 
     cards = []
     items = []
-    for i, slug in enumerate(GUIDE_SLUGS, start=1):
+    for i, slug in enumerate((s for s in GUIDE_SLUGS if not is_en or guide_has_en(s)), start=1):
         guide = GUIDES[slug]
         card = guide["card"]
         topic = _gd(guide["topic"], is_en)
@@ -6573,6 +6590,8 @@ def write_guide_pages(deals: list[dict], en_map: dict, today) -> int:
         # 两份指南两种版式：榜单式（表 + 卡片）与文章式（步骤 + 对话原文）。
         render = render_prose_guide_page if guide.get("layout") == "prose" else render_guide_page
         for lang, base in (("zh", GUIDES_DIR), ("en", GUIDES_DIR_EN)):
+            if lang == "en" and not guide_has_en(slug):
+                continue
             out = base / slug / "index.html"
             out.parent.mkdir(parents=True, exist_ok=True)
             out.write_text(
@@ -7137,7 +7156,7 @@ def check_page_descriptions() -> None:
              GUIDES_DIR / "index.html", GUIDES_DIR_EN / "index.html"]
     pages += sorted(CATEGORY_DIR.glob("*/index.html")) + sorted(CATEGORY_DIR_EN.glob("*/index.html"))
     pages += [GUIDES_DIR / s / "index.html" for s in GUIDE_SLUGS]
-    pages += [GUIDES_DIR_EN / s / "index.html" for s in GUIDE_SLUGS]
+    pages += [GUIDES_DIR_EN / s / "index.html" for s in GUIDE_SLUGS if guide_has_en(s)]
     pages += [ROOT / k / "index.html" for k in LEGAL_PAGES]
     pages += [ROOT / "en" / k / "index.html" for k in LEGAL_PAGES]
     bad: list[str] = []
@@ -8079,7 +8098,7 @@ html:not(.js) .module:not(.hot-strip) .pager-bar{{ display: none; }}</style></no
         + sorted(DEALS_DIR_EN.glob("*/index.html"))
         + sorted(CATEGORY_DIR_EN.glob("*/index.html"))
         + [ARCHIVE_DIR_EN / "index.html"]
-        + [GUIDES_DIR_EN / slug / "index.html" for slug in GUIDE_SLUGS]
+        + [GUIDES_DIR_EN / slug / "index.html" for slug in GUIDE_SLUGS if guide_has_en(slug)]
         + [GUIDES_DIR_EN / "index.html"]
         + [ROOT / "en" / kind / "index.html" for kind in LEGAL_PAGES]
     )

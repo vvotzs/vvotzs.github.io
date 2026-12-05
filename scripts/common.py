@@ -86,6 +86,17 @@ GUIDE_SLUGS = (
     "wajo-og-fo-invite",
 )
 
+# 2026-12-05 手机写作入口：content/guides/*.md（Pages CMS 写入）排在手写指南之后，见 md_guides.py。
+from md_guides import load_md_guides, md_guide_slugs  # noqa: E402
+
+GUIDE_SLUGS = GUIDE_SLUGS + md_guide_slugs(GUIDE_SLUGS)
+
+
+def guide_has_en(slug: str) -> bool:
+    """Markdown 指南没写英文版时只出中文页（不生成 /en/guides/<slug>/，sitemap 与 hreflang 也不列）。"""
+    g = load_md_guides().get(slug)
+    return not (g and g.get("zh_only"))
+
 # 合规页（AdSense 审核要求）：中文 /about/，英文 /en/about/；slug 见 i18n.LEGAL_PAGES
 LEGAL_SLUGS = ("about", "privacy", "disclosure")
 
@@ -181,6 +192,8 @@ def _sitemap_groups(deals: list[dict], today_iso: str) -> list[list[dict]]:
         v["slug"]: v for k, v in vars(i18n).items()
         if k.startswith("GUIDE_") and isinstance(v, dict) and "slug" in v
     }
+    for _slug, _g in load_md_guides().items():
+        GUIDES.setdefault(_slug, _g)
     LEGAL_UPDATED = i18n.LEGAL_UPDATED
 
     deals_by_id = {str(d.get("id") or ""): d for d in deals}
@@ -201,6 +214,10 @@ def _sitemap_groups(deals: list[dict], today_iso: str) -> list[list[dict]]:
         zh_url, en_url = guide_url(slug, "zh"), guide_url(slug, "en")
         alts = [("zh-CN", zh_url), ("en", en_url), ("x-default", zh_url)]
         g_last = guide_mods.get(slug, today_iso)
+        if not guide_has_en(slug):
+            alts = [("zh-CN", zh_url), ("x-default", zh_url)]
+            groups.append([{"loc": zh_url, "alts": alts, "lastmod": g_last, "freq": "monthly", "prio": "0.8"}])
+            continue
         groups.append([
             {"loc": zh_url, "alts": alts, "lastmod": g_last, "freq": "monthly", "prio": "0.8"},
             {"loc": en_url, "alts": alts, "lastmod": g_last, "freq": "monthly", "prio": "0.7"},
