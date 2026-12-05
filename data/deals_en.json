@@ -12666,5 +12666,20 @@
   ],
   "source": "Wajo's pricing section and Help \"Plans and invites\", read 2026-12-05 (Fo Mini free, 1,000 tasks a day, daily reset; OG Fo free, invite only, unlimited tasks and call time; people invited by OG Fo or higher join on OG Fo, invites from Fo mini give Fo mini; Pro coming soon) plus the invite landing page (OG Fo – the invite-only plan · code applied · no waitlist)",
   "risk": "Wajo says Fo is free while in alpha, so plan names and limits may change. OG Fo still has limits: in group texts Fo can reach at most 8 people who aren't on Wajo, and that count never resets. Fo uses US numbers, so calls abroad may be rejected, and SMS group texts only work with US and Canadian numbers. There is no iPhone app and no WhatsApp. Whether it works on mainland China networks is unverified. Check the item, total and store before Fo buys anything."
+ },
+ "moontel-survey-free-esim": {
+  "title": "[Global] Moontel: free data for surveys, first matched survey unlocks a permanent eSIM",
+  "highlight": "Italian eSIM startup: complete one matched survey to unlock a permanent eSIM, then keep doing surveys for more data; no card needed",
+  "regions": "[Global] Officially 218 countries and destinations",
+  "value": "Data for surveys (amount not stated)",
+  "content": "Moontel turns surveys into free mobile data: create an account and complete a survey that matches your profile; once confirmed, a permanent eSIM unlocks, and further surveys in the app add more data. The eSIM never expires and works as a backup data line next to your main SIM; Moontel says it covers 218 countries and destinations, with optional one-time or monthly paid plans.",
+  "conditions": "Account required; phone must support eSIM and be unlocked; surveys are matched to your profile and may screen you out midway; data per survey is not stated.",
+  "steps": [
+   "Check your phone supports eSIM and is unlocked, then sign up in the Moontel web app at app.moontel.net",
+   "Complete your first matched survey and install the permanent eSIM once it is confirmed",
+   "Keep doing surveys in the app; confirmed ones add data to the same eSIM"
+  ],
+  "risk": "Data amounts are not published and vary; survey supply varies and you may be screened out after spending time; surveys collect personal data.",
+  "source": "Moontel How it works page and FAQ (moontel.net/how-it-works, read 2026-12-05: a matched survey unlocks a permanent eSIM, you may be screened out, 218 countries, allowance varies by destination)"
  }
 }
