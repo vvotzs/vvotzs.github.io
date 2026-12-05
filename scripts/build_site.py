@@ -169,7 +169,7 @@ SITE_WEB_ALT = ["Deal Hunter", "羊毛情报局 · 全球优惠情报", "bricksu
 # 四个聚合分区（新收录 / 高价值榜 / 即将截止 / 抽奖）用到的条目另外并入对应分类，
 # 保证点跳转卡一定能滚到那张卡（#deal-<id> 必须存在）。
 # 验收口径：首页 gzip ≤ 250KB、DOM ≤ 1.3 万、CLS = 0。
-HOME_CAT_CARDS = 8
+HOME_CAT_CARDS = 24
 HOME_ARCHIVE_CARDS = 8
 
 # 搜索索引里只收导语的头一小段：整段导语占 ~30K 字、gzip 多 +20KB，而常见关键词
@@ -1076,6 +1076,21 @@ def safe_url(value: object) -> str:
     return ""
 
 
+def display_url(value: object) -> str:
+    """页面「给人看」的网址：把 %E7%89%A1... 这类百分号编码还原成中文原字。
+
+    工行那类中文路径存下来就是 388 个字符的编码串，直接印在页面上没法看、也没法
+    抄给别人。展示文本一律过这里；href / JSON-LD / 剪贴板仍用原始地址（见 copy_url）。
+    """
+    s = ("" if value is None else str(value)).strip()
+    if not s:
+        return ""
+    try:
+        return urllib.parse.unquote(s)
+    except Exception:
+        return s
+
+
 def copy_url(value: object) -> str:
     """写进剪贴板的地址：只把非 ASCII 字符按 UTF-8 百分号编码。
 
@@ -1751,6 +1766,31 @@ def caut_html(deal: dict, cls: str = "caution-tag") -> str:
     return f'<span class="{cls}">{bi(e(zh), e(en))}</span>'
 
 
+def detail_tags(deal: dict, en: dict) -> str:
+    cat = deal.get("category", "")
+    cat_zh = CAT_META.get(cat, {"label": cat})["label"]
+    cat_en = CAT_EN.get(cat, (cat, ""))[0]
+    cost = deal.get("cost", "")
+    cost_cls = COST_CLASS.get(cost, "cost-invite")
+    cost_en = COST_EN.get(cost, cost)
+    if deal.get("verified"):
+        check = f'<span class="dcheck ok">{icon3d("verified-shield", "vs-i")}{ui("verified")}</span>'
+    else:
+        check = f'<span class="dcheck wait">{ui("unverified")}</span>'
+    v_zh, v_en = value_pair(deal, en)
+    # 一行紧凑标签：分类、门槛、核验状态。实际价值另起一个气泡放在下面，
+    # 不再自已占三层，省掉两行上下留白。
+    return (
+        '<div class="detail-tags">'
+        f'<span class="dtag cat">{bi(e(cat_zh), e(cat_en))}</span>'
+        f'<span class="dtag tag {cost_cls}">{bi(e(cost), e(cost_en))}</span>'
+        f"{check}"
+        "</div>"
+        f'<div class="dval"><span class="dval-k">{ui("actual_value")}</span>'
+        f"<strong>{value_tokens(bi(v_zh, v_en), CUR_LANG)}</strong></div>"
+    )
+
+
 # 「直达」按钮指向抓取来源（nodeseek / nodeloc / linux.do / Reddit 等原帖），
 # 只有条目显式给了 source_url，或 source 里写了原帖链接时才切换；官网链接始终留在详情里。
 _SRC_URL_RE = re.compile(r"https?://[^\s）)，,；;】]+")
@@ -1865,16 +1905,52 @@ def official_link(deal: dict) -> str:
     return safe_url(deal.get("url"))
 
 
-def card(deal: dict, en: dict, today) -> str:
-    """首页分类卡：一行标题 + 一行亮点 + 一行截止/地区/直达按钮；整张卡点进 /d/<id>/ 详情页。
+def url_copy_button(url: object, cls: str = "") -> str:
+    """「官方活动链接」那一行的网址：点按复制，不再跳转。
 
-    2026-12-05 起首页不再内嵌第二套详情（原 <template class="d-tpl"> 展开面板），
-    详情只在详情页渲染一份；标题链接用 .card-link::after 撑满整卡，直达按钮叠在上面单独可点。
+    2026-11-23 Jun 要求：卡片上的网址只用来抄走，不再当作另一个跳转入口（要跳转用右上 /
+    底部的官网 ↗、原文 ↗ 按钮）。所以这里是个 <button>：data-copy 里放纯 ASCII 的地址，
+    可见文字是人能读的原始网址（中文路径已由 display_url 还原）。
     """
+    shown = display_url(url)
+    if not shown:
+        return ""
+    payload = copy_url(url)
+    classes = "url-link url-copy" + ((" " + cls) if cls else "")
+    aria = al(*U["url_copy_aria"])
+    return (
+        f'<button class="{classes}" type="button" data-copy="{e(payload)}" {aria} '
+        f'{tt(*U["url_copy_aria"])}><span class="uc-text">{e(shown)}{icon("copy", "uc-i")}</span>'
+        f'</button>'
+    )
+
+
+def cf_excerpt(text: str, is_en: bool) -> str:
+    """展开卡里的「优惠内容」只露开头：中文前 50 字、英文前约 120 字符（尽量落在词边界），
+    超出补 ...；完整正文另存在 .cf-body 里，点一下弹浮层看全文。"""
+    t = (text or "").strip()
+    limit = 120 if is_en else 50
+    if len(t) <= limit:
+        return t
+    cut = t[:limit]
+    if is_en:
+        sp = cut.rfind(" ")
+        if sp >= int(limit * 0.6):
+            cut = cut[:sp]
+        cut = cut.rstrip(" ,.;:—-")
+    return cut + "..."
+
+
+def card(deal: dict, en: dict, today) -> str:
     cost = deal.get("cost", "")
     cost_cls = COST_CLASS.get(cost, "cost-invite")
     expired = bool(deal.get("status") == "expired")
     classes = "card is-expired" if expired else "card"
+
+    steps_src = (en.get("steps") or []) if CUR_LANG == "en" else deal.get("steps", [])
+    steps = "".join(f"<li>{e(s)}</li>" for s in steps_src)
+    if not steps:
+        steps = f"<li>{e(U['see_official'][1] if CUR_LANG == 'en' else U['see_official'][0])}</li>"
 
     value_cls = "value gold" if value_num_live(deal) >= 100 else "value"
     v_zh, v_en = value_pair(deal, en)
@@ -1925,7 +2001,19 @@ def card(deal: dict, en: dict, today) -> str:
     else:
         go_html = f'<span class="go">{go_short}</span>'
 
+    official = safe_url(deal.get("url"))
+    if official:
+        url_dd = url_copy_button(official)
+    else:
+        url_dd = e(display_url(deal.get("url", "")))
+
+    period = period_block(deal)
+
+    _cf_text = (en.get("content") or deal["content"]) if CUR_LANG == "en" else deal["content"]
+    cf_ex = cf_excerpt(_cf_text, CUR_LANG == "en")
+
     badge_zh, badge_en = value_badge(v_zh), value_badge(v_en, "en")
+    cf_badge = badge_en if CUR_LANG == "en" else badge_zh
     badge_html = (
         f'<span class="{value_cls}">{bi(e(badge_zh), e(badge_en))}</span>'
         if (badge_zh or badge_en) else ""
@@ -1934,8 +2022,12 @@ def card(deal: dict, en: dict, today) -> str:
         f'<span class="aff-tag" {tt(*U["aff_badge_full"])}>{ui("aff_badge")}</span>'
         if aff else ""
     )
-    href = "/" + deal_path(deal["id"], CUR_LANG)
 
+    # 展开后才看得到的详情面板不进首屏 DOM：一张卡 60+ 个节点，178 张就是 1.1 万个，
+    # 首页 18k 的节点数大半出自这里。放进 <template class="d-tpl">：template 的 content
+    # 是惰性的，不在文档树里，不参与样式计算与布局，document.querySelectorAll('*') 也数不到；
+    # 展开时由 app.js 的 mountDetail() 把整棵子树搬进 .detail-in，之后的 DOM 与搬迁前
+    # 完全一致（0fr→1fr 展开动画、点按复制、赞踩、优惠内容浮层都走原来的选择器）。
     return f"""<article class="{classes}" id="deal-{deal_id}" data-cat="{e(deal.get('category'))}" data-cost="{e(COST_SLUG.get(cost, 'invite'))}"
     data-verified="{1 if deal.get('verified') else 0}" data-end="{e(deal.get('end', ''))}"
     data-added="{e(added_day(deal, today))}" data-added-at="{e(deal.get('added_at') or added_day(deal, today))}"
@@ -1944,7 +2036,7 @@ def card(deal: dict, en: dict, today) -> str:
       <div class="ico-col">{fav_html(deal, 24, en)}</div>
       <div class="card-body">
         <div class="row1">
-          <h3><a class="card-link" href="{href}">{title_html}</a></h3>
+          <h3>{title_html}</h3>
           {badge_html}
         </div>
         <p class="row2"><span class="tag {cost_cls}">{bi(e(cost), e(COST_EN.get(cost, cost)))}</span>{aff_html}{caut_html(deal)}{bi(hl_zh, hl_en)}</p>
@@ -1953,9 +2045,47 @@ def card(deal: dict, en: dict, today) -> str:
           {region_html}{cn_badge(deal, CUR_LANG == 'en')}
           <span class="grow"></span>
           {go_html}
+          <button class="toggle" type="button" aria-expanded="false" aria-controls="detail-{deal_id}"
+                  {al('展开详情', 'Expand details')}>{ui("detail_open")}
+            {icon('chevron')}
+          </button>
         </div>
       </div>
     </div>
+    <div class="detail" id="detail-{deal_id}"><div class="detail-in"><template class="d-tpl"><div class="detail-body">
+      {detail_tags(deal, en)}
+      <dl class="detail-fields">
+      <div class="field wide cf-field" data-cf-title="{e(title_text)}"
+           data-cf-value="{e(cf_badge)}" data-cf-foot="{ui('cf_foot')}">
+        <button class="cf-btn" type="button" aria-expanded="false"
+                {al('查看完整优惠内容', 'View full description')}>
+          <span class="cf-row"><span class="cf-kind">{ui("f_what")}</span><span class="cf-more">{ui("cf_full")} ›</span></span>
+          <span class="cf-ex">{e(cf_ex)}</span>
+        </button>
+        <div class="cf-body" hidden>{bi(e(deal['content']), e(en.get('content') or deal['content']))}</div>
+      </div>
+      <div class="field wide"><dt>{ui("f_conditions")}</dt><dd>{bi(e(deal['conditions']), e(en.get('conditions') or deal['conditions']))}</dd></div>
+      <div class="field wide"><dt>{ui("f_regions")}</dt><dd>{bi(e(deal['regions']), e(en.get('regions') or deal['regions']))}</dd></div>
+      <div class="field"><dt>{ui("f_period")}</dt><dd>{period}</dd></div>
+      <div class="field"><dt>{ui("f_link")}</dt>
+        <dd>{url_dd}</dd></div>
+      <div class="field wide"><dt>{ui("f_steps")}</dt><dd><ol>{steps}</ol></dd></div>
+      </dl>
+      <div class="risk">
+        {icon('warn')}
+        <span>{bi(e(deal['risk']), e(en.get('risk') or deal['risk']))}</span>
+      </div>
+      <div class="detail-foot">
+        <div class="df-top">
+          <a class="dlink" href="/{deal_path(deal_id, CUR_LANG)}"
+             {al(*upair('dp_permalink_aria', t=title_text))}>{ui("dp_permalink")} \u2197</a>
+          <div class="vote-row">{vote_bar(deal_id)}</div>
+        </div>
+        <span>{bi(e(f"{U['f_source'][0]} · {clean_source_label(deal['source'])}"), e(f"{U['f_source'][1]} · {clean_source_label(en.get('source') or deal['source'])}"))}</span>
+        <span>{bi(e(f"{U['f_last_verified'][0]} · {deal['last_verified']}"), e(f"{U['f_last_verified'][1]} · {deal['last_verified']}"))}</span>
+        <span>{bi(e(f"{U['f_added'][0]} · {added_day(deal, today)}"), e(f"{U['f_added'][1]} · {added_day(deal, today)}"))}</span>
+      </div>
+    </div></template></div></div>
   </article>"""
 
 
@@ -1971,7 +2101,7 @@ CAT_TAG = {
 
 
 def jump_card(deal: dict, en: dict, today, rank: int | None = None) -> str:
-    """热榜跳转卡：点一下进 /d/<id>/ 详情页（2026-12-05 起首页不再内嵌详情）。
+    """精简跳转卡：点一下滚到 #deal-<id> 并展开，详情只存一份。
 
     标题独占第一行；价值徽标与地区/截止信息放第二行，标题能用到整行宽度。
     """
@@ -1993,7 +2123,7 @@ def jump_card(deal: dict, en: dict, today, rank: int | None = None) -> str:
     tag_zh, tag_en = CAT_TAG.get(deal.get("category") or "", ("", ""))
     cat_tag_html = f'<span class="jump-cat">{bi(e(tag_zh), e(tag_en))}</span>' if tag_zh else ""
 
-    return f"""<a class="jump" href="/{deal_path(deal["id"], CUR_LANG)}"
+    return f"""<a class="jump" href="#deal-{deal_id}" data-jump="deal-{deal_id}"
     data-cat="{e(deal.get('category'))}" data-cost="{e(COST_SLUG.get(cost, 'invite'))}"
     data-verified="{1 if deal.get('verified') else 0}" data-end="{e(deal.get('end', ''))}"
     data-added="{e(added_day(deal, today))}" data-added-at="{e(deal.get('added_at') or added_day(deal, today))}"
@@ -2043,8 +2173,8 @@ def module_html(
     # 分类内左右横滑翻页：手机一页 5 张（一屏装得下）、桌面双列一页 8 张；热榜跳转卡不翻页
     # per / per_lg 可单独指定：首页归档区手机一页 3 张（3·3·2）；桌面（≥769）一页 4 张＝与分类区同款双列 2×2，
     # 8 张分 2 页，翻页条 +「查看全部 M 条 →」与分类区同一行同一套（2026-12-04 Jun，撤回 4×2 一次铺完）
-    per_page = per or (6 if jump else HOME_CAT_CARDS)
-    per_page_lg = per_lg or (6 if jump else HOME_CAT_CARDS)
+    per_page = per or (6 if jump else 5)
+    per_page_lg = per_lg or (6 if jump else 8)
     pages = max(1, -(-count // per_page))
     # 说明文字统一留在标题行里（热榜条没有标题行，跟着一起隐藏），
     # 手机端「即将截止」的口径改由 tab 上的 ⓘ 吐司说明，不再占一行高度。
@@ -7353,9 +7483,20 @@ def main() -> None:
         for k in CAT_META
     }
 
-    # 首页每个分类只内联按 S 分排序的前 HOME_CAT_CARDS 条（2026-12-05：6–8 条），其余交给分类目录页；
-    # 热榜跳转卡直接进 /d/<id>/，不再要求条目在首页有一张真卡。
-    home_by_cat: dict[str, list[dict]] = {slug: ordered[:HOME_CAT_CARDS] for slug, ordered in by_cat.items()}
+    # 首页只内联「四个聚合分区用到的卡 + 每个分类按 S 前 HOME_CAT_CARDS 条」：
+    #   · 聚合分区用的是跳转卡，点下去要滚到 #deal-<id>，所以它用到的条目必须有一张真卡在页上；
+    #   · 其余按 S 分排好序取前 24 条，剩下的全部交给分类目录页。
+    # 并入的聚合条目按它原本的 S 名次插回去，不堆到末尾，分类内仍是「好条目在前」。
+    agg_ids = {d["id"] for d in (*fresh, *leaderboard, *closing, *lottery)}
+    home_by_cat: dict[str, list[dict]] = {}
+    for slug, ordered in by_cat.items():
+        pos = {d["id"]: i for i, d in enumerate(ordered)}
+        keep = ordered[:HOME_CAT_CARDS]
+        keep_ids = {d["id"] for d in keep}
+        merged = keep + [d for d in ordered if d["id"] in agg_ids and d["id"] not in keep_ids]
+        if len(merged) > len(keep):
+            merged.sort(key=lambda d: pos[d["id"]])
+        home_by_cat[slug] = merged
     # 内联条目的 id：搜索索引只给「没内联的」条目出轻量结果行，避免同一张卡两处出现
     inline_ids = {d["id"] for lst in home_by_cat.values() for d in lst}
     # 归档区没有独立页面，超过上限就只列最近的 24 条（当前全站只有 4 条过期条目）
@@ -7714,6 +7855,8 @@ def main() -> None:
 <link rel="stylesheet" href="/assets/css/style.min.css?v={asset_ver('assets/css/style.min.css')}">
 {consent_css_link()}
 <meta name="dh-votes-base" content="{SUBMIT_ENDPOINT}">
+<meta name="dh-copy" content="{e(ui('copy_done'))}|{e(ui('copy_manual'))}">
+<script src="/assets/js/copy.min.js?v={asset_ver('assets/js/copy.min.js')}" defer></script>
 <noscript><style>.module:not(.hot-strip) .track > .card:nth-child(n + 6){{ display: block; }}
 html:not(.js) .module:not(.hot-strip) .pager-bar{{ display: none; }}</style></noscript>
 
@@ -7992,6 +8135,7 @@ html:not(.js) .module:not(.hot-strip) .pager-bar{{ display: none; }}</style></no
 
 <script src="/assets/js/app.min.js?v={asset_ver('assets/js/app.min.js')}" defer></script>
 {consent_js()}
+<script src="/assets/js/votes.min.js?v={asset_ver('assets/js/votes.min.js')}" defer></script>
 </body>
 </html>
 """

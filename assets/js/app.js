@@ -994,8 +994,110 @@
     }, true);
   }
 
-  /* 2026-12-05：首页卡片不再内嵌详情（原折叠面板 / 优惠内容浮层整套删除），
-     卡片与热榜跳转卡都是指向 /d/<id>/ 的普通链接，不需要脚本接管。 */
+  /* ------------------------------------------------------------ accordion */
+  /* 折叠卡的详情面板在 HTML 里只是一个 <template class="d-tpl">（惰性内容，不进文档树，
+     不占节点、不参与样式计算）。第一次展开时把整棵子树搬进 .detail-in，之后 Dom 与
+     以前完全一样。赞踩胶囊是后插进来的，votes.js 在首屏就 index 过一遍节点，
+     所以搬完要叫它按快照重画一次（票数与已投状态）。 */
+  function mountDetail(card) {
+    var box = card.querySelector(".detail-in");
+    if (!box) return;
+    var tpl = box.querySelector("template.d-tpl");
+    if (!tpl) return;
+    box.appendChild(tpl.content);   /* 一次性搬移整棵子树，模板就地清空 */
+    box.removeChild(tpl);
+    if (window.__dhVotes && window.__dhVotes.paint) window.__dhVotes.paint(box);
+  }
+
+  function setOpen(card, open) {
+    if (open) {
+      mountDetail(card);
+      void card.offsetHeight;   /* 先让内容落进布局，grid-template-rows 0fr→1fr 才有过渡 */
+    }
+    card.classList.toggle("open", open);
+    var toggle = $(".toggle", card);
+    if (toggle) {
+      toggle.setAttribute("aria-expanded", open ? "true" : "false");
+      toggle.setAttribute("aria-label", LANG === "en"
+        ? (open ? "Collapse details" : "Expand details")
+        : (open ? "收起详情" : "展开详情"));
+    }
+  }
+
+  function closeAll(except) {
+    $$(".card.open").forEach(function (card) {
+      if (card !== except) setOpen(card, false);
+    });
+  }
+
+  function openCard(card) {
+    ensurePaged(card);
+    closeAll(card);
+    setOpen(card, true);
+    syncNav();
+  }
+
+  /* 点卡片头部或「详情」按钮开合；手机端整张卡都能点开 */
+  document.addEventListener("click", function (ev) {
+    var card = ev.target.closest(".card");
+    if (!card) return;
+    if (ev.target.closest(".go") || ev.target.closest(".url-link") || ev.target.closest(".dlink")) return; // 直达链接 / 详情页链接不触发折叠
+    if (ev.target.closest(".cf-btn") || ev.target.closest(".cf-sheet") || cfLocked()) return; // 优惠内容按钮 / 吐司不触发折叠
+    var head = ev.target.closest(".card-head");
+    var toggle = ev.target.closest(".toggle");
+    if (!head && !toggle) {
+      // 手机端：没有「详情」按钮了，点卡片任意位置就展开（收起仍走头部，避免误触）
+      if (!(mqMobile.matches && !card.classList.contains("open"))) return;
+    }
+    ev.preventDefault();
+    if (card.classList.contains("open")) setOpen(card, false);
+    else openCard(card);
+  });
+
+  /* 把某张卡带到视野中央：先切到它所在的那一页（手机 / 桌面） */
+  function revealDeal(target, behavior, offset) {
+    ensurePaged(target);   /* 分区还没排过就先排：不然卡片还藏在「只留第 1 页」里 */
+    var track = target.closest("[data-track]");
+    var page = target.closest(".page");
+    if (track && page) {
+      var m = modules.filter(function (x) { return x.track === track; })[0];
+      if (m) {
+        var pages = $$(".page", track);
+        var idx = pages.indexOf(page);
+        if (idx >= 0) showPage(m, idx);
+      }
+    }
+    var rect = target.getBoundingClientRect();
+    var top = window.scrollY + rect.top - (offset == null ? 80 : offset);
+    window.scrollTo({ top: Math.max(top, 0), behavior: behavior || "auto" });
+  }
+
+  /* 跳转卡：翻到卡片所在页、滚到它并展开 */
+  document.addEventListener("click", function (ev) {
+    var jump = ev.target.closest("[data-jump]");
+    if (!jump) return;
+    var key = jump.dataset.jump;
+    var target = document.getElementById(key);
+    if (!target) return;
+    ev.preventDefault();
+
+    openCard(target);
+    revealDeal(target, scrollBehavior(), 90);
+    target.classList.remove("flash");
+    void target.offsetWidth;
+    target.classList.add("flash");
+    if (history.replaceState) history.replaceState(null, "", "#" + key);
+  });
+
+  /* 点空白处（卡片与跳转卡之外）收起已展开的卡片 */
+  document.addEventListener("click", function (ev) {
+    if (ev.target.closest && ev.target.closest(".card.open")) return;
+    if (ev.target.closest && ev.target.closest("[data-jump]")) return;
+    if (ev.target.closest && ev.target.closest(".modal.on")) return;
+    if (ev.target.closest && ev.target.closest(".cf-sheet")) return; // 点吐司（含遮罩）只收吐司，不折叠卡片
+    if (cfLocked()) return;  // 吐司刚收起的那一次点击不再连锁收起卡片
+    closeAll(null);
+  });
 
   /* ------------------------------------------------------------ 滑轨高亮 */
   var navLinks = $$(".rail a[data-target]");
@@ -1347,13 +1449,26 @@
     if (slot.children.length > 0) slot.style.display = "block";
   });
 
-  /* ------------------------------------------- 深链接：老链接 /#deal-<id> 一律落到详情页 */
+  /* ------------------------------------------- 深链接：/ #deal-<id> 直接展开 */
   function openFromHash() {
     var m = /^#deal-(.+)$/.exec(location.hash || "");
     if (!m) return false;
     var key = m[1];
     try { key = decodeURIComponent(key); } catch (err) { /* 不是编码过的就算了 */ }
-    location.replace(DETAIL_BASE + encodeURIComponent(key) + "/");
+    var target = document.getElementById("deal-" + key);
+    if (!target) {
+      /* 首页只内联每类前 24 条：老链接 /#deal-<id> 指向没内联的条目时，
+         直接落到它的独立详情页，不会变成一次「点了没反应」。 */
+      location.replace(DETAIL_BASE + encodeURIComponent(key) + "/");
+      return true;
+    }
+    document.documentElement.classList.add("deep-link");
+    openCard(target);
+    revealDeal(target, "auto", 80);
+    requestAnimationFrame(function () {
+      revealDeal(target, "auto", 80);
+      setTimeout(function () { document.documentElement.classList.remove("deep-link"); }, 80);
+    });
     return true;
   }
 
@@ -1671,6 +1786,104 @@
       });
     });
   }
+
+  /* -------------------------------------------------- 优惠内容浮层（卡片展开区） */
+  /* 卡片里只留一颗胶囊，正文存在 .cf-body（display:none，SEO 照样能读到）；
+     点开在浮层里显示全文：正文区自己滚动，点遮罩 / 关闭键 / Esc 收起。 */
+  var cfSheet = null;
+  var cfLastBtn = null;
+  var cfTimer = null;
+  /* 吐司开合后的 350ms 内，卡片折叠 / 空白收起一律不响应：
+     同一次点击冒泡到 document 上的其它监听时，不会连锁把卡片折起来。 */
+  var cfLockUntil = 0;
+  function cfLocked() { return Date.now() < cfLockUntil; }
+  function cfLock() { cfLockUntil = Date.now() + 350; }
+  /* 优惠内容浮层停留 15 秒（普通小吐司是 2.5–3 秒）：长文有足够时间读；
+     点遮罩、点浮层本身、Esc 或关闭键都能提前收起，收起时清掉定时器。 */
+  var CF_MS = 15000;
+
+  function cfClose() {
+    clearTimeout(cfTimer);
+    cfTimer = null;
+    cfLock();
+    if (!cfSheet || cfSheet.hidden) return;
+    cfSheet.hidden = true;
+    document.documentElement.classList.remove("cf-open");
+    if (cfLastBtn) {
+      cfLastBtn.setAttribute("aria-expanded", "false");
+      try { cfLastBtn.focus({ preventScroll: true }); } catch (err) { cfLastBtn.focus(); }
+    }
+    cfLastBtn = null;
+  }
+
+  function cfEnsure() {
+    if (cfSheet) return cfSheet;
+    var wrap = document.createElement("div");
+    wrap.className = "cf-sheet";
+    wrap.hidden = true;
+    wrap.innerHTML =
+      '<div class="cf-card" role="dialog" aria-modal="true" aria-labelledby="cf-title">' +
+        '<div class="cf-head">' +
+          '<div class="cf-hmain"><span class="cf-eyebrow"></span>' +
+            '<h2 class="cf-title" id="cf-title"></h2><span class="cf-badge" hidden></span></div>' +
+          '<button class="cf-close" type="button" aria-label="' + (LANG === "en" ? "Close" : "关闭") + '">\u00d7</button>' +
+        '</div>' +
+        '<div class="cf-text"></div>' +
+        '<div class="cf-foot"><span class="cf-foot-dot" aria-hidden="true"></span><span class="cf-foot-t"></span></div>' +
+      '</div>';
+    document.body.appendChild(wrap);
+    wrap.addEventListener("click", function (ev) {
+      var text = ev.target.closest ? ev.target.closest(".cf-text") : null;
+      /* 正文还能滚（长文）时点正文不算关闭，免得起手就收起；短到不用滚就随手关掉 */
+      if (text && text.scrollHeight > text.clientHeight + 2) return;
+      cfClose();
+    });
+    wrap.querySelector(".cf-close").addEventListener("click", cfClose);
+    cfSheet = wrap;
+    return wrap;
+  }
+
+  function cfOpen(btn) {
+    var field = btn.closest(".cf-field");
+    var body = field && field.querySelector(".cf-body");
+    if (!body) return;
+    var sheet = cfEnsure();
+    var field2 = btn.closest(".cf-field") || field;
+    var kind = btn.querySelector(".cf-kind");
+    sheet.querySelector(".cf-eyebrow").textContent = kind ? kind.textContent : "";
+    sheet.querySelector(".cf-title").textContent = field2.getAttribute("data-cf-title") || "";
+    var badge = sheet.querySelector(".cf-badge");
+    var bv = field2.getAttribute("data-cf-value") || "";
+    badge.textContent = bv;
+    badge.hidden = !bv;
+    sheet.querySelector(".cf-foot-t").textContent = field2.getAttribute("data-cf-foot") || "";
+    var text = sheet.querySelector(".cf-text");
+    text.textContent = (body.textContent || "").trim();
+    text.scrollTop = 0;
+    sheet.hidden = false;
+    document.documentElement.classList.add("cf-open");
+    btn.setAttribute("aria-expanded", "true");
+    cfLastBtn = btn;
+    clearTimeout(cfTimer);
+    cfLock();
+    cfTimer = setTimeout(cfClose, CF_MS);
+    try { sheet.querySelector(".cf-close").focus({ preventScroll: true }); } catch (err) { /* 老浏览器 */ }
+  }
+
+  /* 捕获阶段先拦下：既不触发展开卡折叠，也不让点击冒到卡片头部 */
+  document.addEventListener("click", function (ev) {
+    var btn = ev.target.closest ? ev.target.closest(".cf-btn") : null;
+    if (!btn) return;
+    ev.preventDefault();
+    /* 同一个节点（document）上还挂着卡片折叠的监听：必须 stopImmediatePropagation，
+       只 stopPropagation 拦不住同节点的其它监听，展开卡会在点开吐司的瞬间被折起来。 */
+    ev.stopImmediatePropagation();
+    cfOpen(btn);
+  }, true);
+
+  document.addEventListener("keydown", function (ev) {
+    if (ev.key === "Escape") cfClose();
+  });
 
   initFiltersFromURL();   /* ?q= / ?cat= / ?cost= … 链接打开即生效 */
   if (langBtn) langBtn.setAttribute("href", otherLangHref());
