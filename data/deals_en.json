@@ -12827,5 +12827,21 @@
   ],
   "risk": "The allowance is small, enough for light testing or personal tools; large models burn Neurons quickly; the popular new models are not available on a free account; token counts are estimates from official rates, so the usage page is what counts.",
   "source": "Cloudflare's official Workers AI Pricing docs (marked updated 2026-11-18, read 2026-12-06: 10,000 free Neurons a day, $0.011 per 1,000 Neurons, 00:00 UTC reset, some models need a paid account)"
+ },
+ "serv00-free-hosting": {
+  "title": "[Global] Serv00 free hosting: 3 GB SSD, 512 MB RAM, 100 websites and 16 databases with no ads (deleted after 90 days without login)",
+  "value": "3 GB, 512 MB RAM (100 sites, $0)",
+  "highlight": "A non-profit free host run by ADMIN.NET.PL in Poland: 3 GB SSD, unlimited transfer, 100 websites, 10 MySQL plus 3 PostgreSQL plus 3 MongoDB databases, 512 MB RAM, 15 processes, 3 TCP/UDP ports and SSH, with no ads; an account not logged into through the panel or SSH for 90 days is deleted with no recovery; sign-ups are manually reviewed (up to 72 hours) and capped in total",
+  "regions": "[Global] The sign-up form lists most countries; servers are in the European Union and the operator is in Poland",
+  "content": "Classic shared hosting with the DevilWEB panel and SSH, not a container PaaS: processes keep running and do not sleep, within process and memory caps. Free account: 3 GB SSD, unlimited monthly transfer, 100 websites, 10 MySQL, 3 PostgreSQL and 3 MongoDB databases, 3 Git/SVN/Mercurial repositories, 3 TCP/UDP ports, 3 PHP interpreters, 15 system processes, 512 MB RAM, 7 days of backups, EU servers, a free login.serv00.net subdomain, forum-only support and no SLA; SSH and SSH tunneling, remote database access, Let's Encrypt certificates, PHP 5.6 to 8.5, Node.js, Python, Ruby, Java, Go, Rust and more, with a 180-second PHP execution limit. Sign-up asks a check question and is then reviewed by hand, usually within a few hours and up to 72. The site's counter showed 167,675 of a 170,000 account limit on 6 December 2026, so registration is open but places are limited. Operator: ADMIN.NET.PL S.C. (a partnership of Tomasz Rzepka and Arkadiusz Nowara in Tarnow, Poland), whose paid brand is hostUNO.com.",
+  "conditions": "One account per person and no automated sign-ups; accounts not logged into via the DevilWEB panel or SSH for 90 days are deleted with no recovery; only website, email and code repository hosting is allowed; proxies, VPNs, tunneling software, Alist, Nezha, Hikka, game fastdownload files and random or mismatched binary names are banned; content illegal under Polish or EU law (warez, adult, P2P) and network attacks are banned; Serv00 may block or delete accounts without giving a reason; registering opts you into marketing email.",
+  "steps": [
+   "Open Register account on serv00.com, pick your country, answer the check question and accept the terms",
+   "Wait for manual review (a few hours to 72 hours), then sign in to the DevilWEB panel from the email",
+   "Add websites, databases and SSL in the panel; use SSH and the devil command for long-running programs within the 15-process cap",
+   "Set a reminder to sign in to the panel or SSH at least every 90 days so the account is not deleted"
+  ],
+  "risk": "The account cap is nearly reached (167,675 of 170,000), so registration could close at any time; 90 days without login deletes the account for good; the operator can delete accounts without explanation; common uses such as proxies, VPNs, tunnels and Nezha probes are banned and get accounts blocked; support is forum-only with no SLA; the homepage's 170,000 active users figure and the counter measure different things, so trust the counter.",
+  "source": "serv00.com homepage and offer table, registration page and Terms of Service, read 6 December 2026: FREE, 3 GB, unlimited transfer, 100 websites, 10 MySQL, 3 PostgreSQL and 3 MongoDB, 512 MB RAM, 15 processes, 3 ports, 7-day backups, EU servers, forum-only support; manual sign-up review up to 72 hours; count.serv00.com showing 167,675 of 170,000 accounts; deletion after 90 days without login, one account per person, proxies, VPNs, tunnels, Alist, Nezha and Hikka banned; operated by ADMIN.NET.PL S.C. (Tarnow, Poland); sign-up tested and approved on 6 December 2026 | Lead: editorial pick"
  }
 }
