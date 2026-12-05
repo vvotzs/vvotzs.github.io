@@ -3521,7 +3521,7 @@ display:block 会盖掉 hidden 属性，所以下面这条 [hidden] 必须留着
   border: 1px solid #FCD9B6; background: #FFF1E6; color: #9A4A10;
   font-size: 10px; font-weight: 600;
 }
-.dp-val{ color: var(--accent-text); font-family: var(--mono); font-size: 12px; }
+.dp-val{ color: var(--accent-text); font-size: 12px; }
 .dp-ok{ color: var(--caramel); }
 .dp-wait{ color: var(--ink-4); }
 /* 详情页「截止时间」前的 3D 沙漏：行内排字块，与 12.3px 的日期基线对齐 */

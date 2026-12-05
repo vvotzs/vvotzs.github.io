@@ -247,7 +247,7 @@ U: dict[str, tuple[str, str]] = {
     "dp_status_soon": ("即将截止", "Ending soon"),
     "dp_status_expired": ("已结束 · 归档", "Ended · archived"),
     "dp_archived": (
-        "已归档：活动已于 {d} 结束，本页内容仅作查档参考，官方入口可能已失效。",
+        "已归档：活动已于{d}结束，本页内容仅作查档参考，官方入口可能已失效。",
         "Archived: this offer ended on {d}. Details are kept for reference and the official page may no longer work.",
     ),
     "dp_facts_status": ("状态", "Status"),
@@ -379,9 +379,9 @@ U: dict[str, tuple[str, str]] = {
     "alt_head": ("该活动已结束，推荐查看同类最新替代优惠",
                  "This offer has ended — check out active alternatives in the same category"),
     "alt_aria": ("同类替代优惠", "Alternative offers in the same category"),
-    "dp_deadline_left": ("{d} 截止 · 剩{n}天", "Ends {d} · {n} days left"),
-    "dp_deadline_only": ("{d} 截止", "Ends {d}"),
-    "dp_deadline_ended": ("已于 {d} 结束", "Ended {d}"),
+    "dp_deadline_left": ("{d}截止 · 剩{n}天", "Ends {d} · {n} days left"),
+    "dp_deadline_only": ("{d}截止", "Ends {d}"),
+    "dp_deadline_ended": ("已于{d}结束", "Ended {d}"),
     # 页脚
     "foot_brand": ("羊毛情报局 · © {y}", "Deal Hunter · © {y}"),
     "foot_updated": ("更新 {t}", "Updated {t}"),

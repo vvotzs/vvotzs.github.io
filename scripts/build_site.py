@@ -1251,7 +1251,7 @@ def deadline_html(deal: dict, today) -> str:
         return f'<span class="deadline">{hg}{ui("ongoing")}</span>'
     if end < today:
         dz, de = end_day(deal, today)
-        return f'<span class="deadline">{hg}{bi(dz + " 结束", "Ended " + de)}</span>'
+        return f'<span class="deadline">{hg}{bi(dz + "结束", "Ended " + de)}</span>'
     # left 是「今天之后还剩几个自然日」：0 = 今天截止、1 = 明天截止。
     # 原来写成 left <= 1 会把「明天截止」也说成今天，用户会当成最后一天。
     left = (end - today).days
@@ -1265,7 +1265,7 @@ def deadline_html(deal: dict, today) -> str:
             f'{bi(f"剩{left}天 · {end_day(deal, today)[0]}", f"{left} days left · {end_day(deal, today)[1]}")}</span>'
         )
     dz, de = end_day(deal, today)
-    return f'<span class="deadline">{hg}{bi(dz + " 截止", "Ends " + de)}</span>'
+    return f'<span class="deadline">{hg}{bi(dz + "截止", "Ends " + de)}</span>'
 
 
 def added_day(deal: dict, today) -> str:
@@ -3856,7 +3856,7 @@ def cat_row(deal: dict, en: dict, lang: str, today, ended_label: bool = False) -
     dl = short_deadline(deal, today)[1 if is_en else 0]
     end = parse_date(deal.get("end", ""))
     if ended_label and end:
-        dl = ("Ended " + end_day(deal, today)[1]) if is_en else (end_day(deal, today)[0] + " 结束")
+        dl = ("Ended " + end_day(deal, today)[1]) if is_en else (end_day(deal, today)[0] + "结束")
     hot = " hot" if end and 0 <= (end - today).days <= EXPIRING_DAYS else ""
     aff, _ = deal_affiliate(deal)
     aff_tag = f'<span class="aff-tag">{e(U["aff_badge"][1 if is_en else 0])}</span>' if aff else ""
