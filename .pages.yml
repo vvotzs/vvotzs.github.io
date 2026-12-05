@@ -64,7 +64,6 @@ content:
             - { value: "gcp-always-free-e2-micro", label: "[全球]Google Cloud永久免费：1台e2-micro+30GB标准盘（限3个美国区域） · gcp-always-free-e2-micro" }
             - { value: "vodafone-de-callya-classic-esim", label: "[德区]Vodafone德国CallYa Classic预付eSIM：0€开卡、0月租、+49… · vodafone-de-callya-classic-esim" }
             - { value: "wajo-og-fo-invite", label: "[全球]Wajo Fo AI代办助理：走OG Fo邀请链接免费解锁不限任务与通话 · wajo-og-fo-invite" }
-            - { value: "test-phone-deal", label: "[全球]测试条目：手机录入 · test-phone-deal" }
             - { value: "ing-de-girokonto-200-dec2026", label: "[德区]ING Girokonto开户奖€200：连续2个月入账（12/15前开户） · ing-de-girokonto-200-dec2026" }
             - { value: "daytona-200-free-compute", label: "[全球]Daytona新号送$200沙盒额度：免绑卡、一次性 · daytona-200-free-compute" }
             - { value: "modelscope-notebook-free-cpu-gpu", label: "[中国区]魔搭Notebook免费算力：CPU长期免费＋GPU 36小时 · modelscope-notebook-free-cpu-gpu" }

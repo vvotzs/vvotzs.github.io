@@ -164,6 +164,24 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://bricksub.com/guides/test-txt/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/guides/test-txt/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/guides/test-txt/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/guides/test-txt/"/>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bricksub.com/en/guides/test-txt/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/guides/test-txt/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/guides/test-txt/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/guides/test-txt/"/>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://bricksub.com/guides/free-esim-trials/</loc>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/guides/free-esim-trials/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/guides/free-esim-trials/"/>
@@ -447,24 +465,6 @@
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/guides/wajo-og-fo-invite/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/guides/wajo-og-fo-invite/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/guides/wajo-og-fo-invite/"/>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://bricksub.com/guides/test-txt/</loc>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/guides/test-txt/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/guides/test-txt/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/guides/test-txt/"/>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://bricksub.com/en/guides/test-txt/</loc>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/guides/test-txt/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/guides/test-txt/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/guides/test-txt/"/>
     <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
