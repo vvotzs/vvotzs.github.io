@@ -5132,3 +5132,17 @@ a.gd-pg-n:hover{ color: var(--caramel, #B45309); }
 .gd-ix .gd-ix-topic{ border: 1px solid #E7E2D8; background: #F6F1E8; color: #6E6259; }
 .gd-ix .gd-ix-kick{ color: var(--ink-3); }
 .gd-ix .gd-ix-more{ color: var(--caramel); }
+
+/* 合集卡片收紧（2026-12-05 用户：太大太空）：去掉「阅读全文」行（整卡可点），
+   手机也显示 2 行导语，桌面 2 行；内边距、标题与图标都缩一档 */
+.gd-ix .gd-ix-list{ gap: 10px; }
+.gd-ix .gd-ix-card{ padding: 12px 14px; border-radius: 14px; }
+.gd-ix .gd-ix-more{ display: none; }
+.gd-ix .gd-ix-i{ width: 22px; height: 22px; border-radius: 7px; }
+.gd-ix .gd-ix-ico{ width: 13px; height: 13px; }
+.gd-ix .gd-ix-t{ margin-top: 6px; font-size: 14.5px; }
+.gd-ix .gd-ix-x{ display: -webkit-box; -webkit-line-clamp: 2; margin-top: 4px; font-size: 12.4px; line-height: 1.6; }
+@media (min-width: 769px){
+  .gd-ix .gd-ix-card{ padding: 14px 18px; }
+  .gd-ix .gd-ix-t{ font-size: 15.5px; }
+}
