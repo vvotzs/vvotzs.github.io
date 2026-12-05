@@ -158,7 +158,7 @@ U: dict[str, tuple[str, str]] = {
     "detail_open": ("详情", "Details"),
     "detail_expand": ("展开详情", "Expand details"),
     "detail_collapse": ("收起详情", "Collapse details"),
-    "go_full": ("原文链接", "Source"),
+    "go_full": ("原文", "Source"),
     "go_short": ("原文", "Source"),
     "go_aria": ("原文链接", "Open the source link"),
     "go_official_full": ("官网", "Official"),
@@ -440,7 +440,7 @@ CATEGORY_PAGE: dict[str, dict[str, tuple[str, str]]] = {
         ),
         "desc": (
             "AI 工具大全：ChatGPT、Gemini、Claude、Cursor、Copilot 等 AI 工具与智能代理的免费额度、学生优惠和"
-            "限时折扣，逐条核验后收录，标清实际到手价值、可用地区与截止时间。列表按 AI 综合打分排序，"
+            "限时折扣，逐条核验后收录，标清实际到手价值、可用地区与截止时间，"
             "涵盖 API 额度、订阅减免与新品首发活动。",
             "AI Tools & Credits: free tiers, student plans and discounts for ChatGPT, Gemini, Claude, Cursor and "
             "Copilot, each verified with value and deadline.",

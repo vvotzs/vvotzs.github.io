@@ -2057,6 +2057,9 @@ def card(deal: dict, en: dict, today) -> str:
     # 2026-12-05 Jun：首页卡片不再显示地区说明（region_text_* 只给展开详情里的「适用地区」用），
     # 收起态只留亮点；地区代码仍在标题小标里。row3 只剩截止（归档条目）+ 大陆可用 + 官网/原文 + 详情，靠右。
     dl_html = deadline_html(deal, today)
+    # 2026-12-05 Jun：「官网 / 原文 ↗」挪到金额正下方（.vcol），「详情 ⌄」按钮删除（点卡片头部开合），
+    # 「大陆可用」并进第 2 行门槛小标后；第 3 行只剩归档条目的截止字样，其余卡片没有第 3 行。
+    row3_html = f'<div class="row3">{dl_html}</div>' if dl_html else ""
 
     rtag, title_text = title_parts(
         (en.get("title") or deal.get("title", "")) if CUR_LANG == "en" else deal.get("title", "")
@@ -2131,19 +2134,10 @@ def card(deal: dict, en: dict, today) -> str:
       <div class="card-body">
         <div class="row1">
           <h3>{title_html}</h3>
-          {badge_html}
+          <div class="vcol">{badge_html}{go_html}</div>
         </div>
-        <p class="row2"><span class="tag {cost_cls}">{bi(e(cost), e(COST_EN.get(cost, cost)))}</span>{aff_html}{caut_html(deal)}{bi(hl_zh, hl_en)}</p>
-        <div class="row3">
-          {dl_html}
-          <span class="grow"></span>
-          {cn_badge(deal, CUR_LANG == 'en', sep=False, bare=True)}
-          {go_html}
-          <button class="toggle" type="button" aria-expanded="false" aria-controls="detail-{deal_id}"
-                  {al('展开详情', 'Expand details')}>{ui("detail_open")}
-            {icon('chevron')}
-          </button>
-        </div>
+        <p class="row2"><span class="tag {cost_cls}">{bi(e(cost), e(COST_EN.get(cost, cost)))}</span>{cn_badge(deal, CUR_LANG == 'en', sep=False, bare=True)}{aff_html}{caut_html(deal)}{bi(hl_zh, hl_en)}</p>
+        {row3_html}
       </div>
     </div>
     <div class="detail" id="detail-{deal_id}"><div class="detail-in"><template class="d-tpl"><div class="detail-body">
@@ -5583,9 +5577,7 @@ def render_category_page(
 
     <header class="cat-head">
       <h1 class="cat-h1"><span class="cat-h1-i" aria-hidden="true">{icon(cat_icon)}</span>{e(h1)}</h1>
-      <p class="cat-meta"><span class="cat-count">{ui('cat_count', n=len(cat_deals))}</span>
-        <span class="cat-dot" aria-hidden="true">·</span>
-        <span class="cat-sortnote">{ui('cat_sort_note')}</span></p>
+      <p class="cat-meta"><span class="cat-count">{ui('cat_count', n=len(cat_deals))}</span></p>
     </header>
 
     {jump_html}
@@ -5807,15 +5799,13 @@ def dp_float_html(switch_href: str, switch_lang: str, switch_aria: str) -> str:
     )
 
 
-def totop_html(button: bool = True) -> str:
-    """右下角「回到顶部」火箭（叠在 EN 圆钮正上方）+ 显隐脚本；内页共用。
-    首页 button=False：火箭在滑轨底部（.rail-top），只挂显隐脚本。"""
-    btn = f'<a class="to-top" href="#top" {al("回到顶部", "Back to top")}>{icon("rocket")}</a>' if button else ""
+def totop_html() -> str:
+    """右下角「回到顶部」火箭（叠在 EN 圆钮正上方）+ 显隐脚本；内页与首页共用。"""
     return (
-        btn +
+        f'<a class="to-top" href="#top" {al("回到顶部", "Back to top")}>{icon("rocket")}</a>'
         # 桌面与手机：滚过约一屏就显示火箭（2026-12-05 Jun：手机往下读时火箭也要在，不再随下滑收起）。
         # 手机（≤768）上只有内页 EN 圆钮在往下读时收起，往回滑 / 到页尾 / 回到顶部附近再出现（审计 L2）。
-        "<script>!function(){var t=document.querySelectorAll('.to-top,.rail-top'),l=document.querySelector('.dp-lang'),"
+        "<script>!function(){var t=document.querySelectorAll('.to-top'),l=document.querySelector('.dp-lang'),"
         "m=matchMedia('(max-width: 768px)'),y=scrollY,v=!0;"
         "var f=function(){var c=scrollY,d=document.documentElement,end=innerHeight+c>=d.scrollHeight-90;"
         "if(m.matches){if(c>y+4&&!end)v=!1;else if(c<y-4||end)v=!0}else v=!0;"
@@ -7067,6 +7057,7 @@ def render_guides_index_page(today, lang: str, deals_by_id: dict | None = None, 
     结构化数据：CollectionPage + ItemList（5 条，指向 /guides/<slug>/）+ 两级面包屑；
     不用 Article —— 这一页本身不是文章，只是目录。
     """
+    # 2026-12-05 Jun：底部 .gd-cta 不放「回首页看全部优惠」（指南页底部一律不回首页），只留怀旧小屋。
     set_lang(lang)
     is_en = lang == "en"
     site_name = "Deal Hunter" if is_en else "羊毛情报局"
@@ -7268,7 +7259,6 @@ def render_guides_index_page(today, lang: str, deals_by_id: dict | None = None, 
     {pager}
 
     <nav class="gd-cta" aria-label="{e(ui('cat_aria'))}">
-      <a class="gd-cta-main" href="{home}">{ui('gi_cta_home')}<span class="cta-arr" aria-hidden="true">→</span></a>
       <a href="/{e(archive_path(lang))}">{icon('archive', 'gd-cta-i is-arc')}{ui('gi_cta_archive')}</a>
     </nav>
   </div>
@@ -8222,13 +8212,7 @@ def main() -> None:
             f"<span>{ui(key)}</span></a>"
             for anchor, key, icon_key in NAV
         )
-        # 2026-12-05 Jun：滑轨底部「顶部」火箭恢复（首页不再挂右下角 .to-top，避免两颗火箭）；
-        # 滚过约一屏才显示（totop_html 的脚本给 .rail-top 加 .is-on），未显示时仍占位，滑轨不跳动。
-        rail += (
-            '<div class="rail-sep" aria-hidden="true"></div>'
-            f'<a class="rail-top" href="#top" {al("回到顶部", "Back to top")}>{icon("rocket")}'
-            f"<span>{ui('nav_top')}</span></a>"
-        )
+        # 2026-12-05 Jun：滑轨里不放「顶部」火箭；首页用内页同款右下角 .to-top（叠在 EN 上方，滚过约一屏出现，见 totop_html）
         board = {
             "fresh": module_html(
                 "fresh", "today", U["mod_fresh"], upair("mod_fresh_desc", h=TODAY_WINDOW_DAYS * 24),
@@ -8558,7 +8542,7 @@ html:not(.js) .module:not(.hot-strip) .pager-bar{{ display: none; }}</style></no
 {sprite_svg()}
 {vector_defs()}
 
-<header class="topbar topbar-noted">
+<header class="topbar">
   <div class="shell topbar-in">
     <a class="brand" href="{home}" {al(*U['brand_aria'])}>
       <img class="brand-mark" src="/assets/favicon-96.png" alt=""
@@ -8571,7 +8555,6 @@ html:not(.js) .module:not(.hot-strip) .pager-bar{{ display: none; }}</style></no
   </div>
   <div class="top-right">{top_tg_html()}<button class="search-btn top-search" id="open-search" type="button" aria-haspopup="dialog"
             {al(*U['search_open_aria'])}><span class="sb-q">{icon('search')}<span class="sb-text">{ui('search_open')}</span></span><kbd>⌘K</kbd></button>{dp_guides_pill()}</div>
-  <span class="top-rank-note">{ui('stat_rank_note')}</span>
 </header>
 
 <main id="top">
@@ -8612,7 +8595,7 @@ html:not(.js) .module:not(.hot-strip) .pager-bar{{ display: none; }}</style></no
 <!-- 语言徽标：lang 只挂在内部可见文字的 <span> 上，<a> 本身不声明 lang，
      否则读屏会把整条链接按目标语言念（例如中文页把「EN」念成英文单词）。 -->
 <a class="lang-switch" id="lang-switch" href="{switch_href}" hreflang="{switch_hreflang}" {al(*U['lang_switch_aria'])}><span lang="{switch_hreflang}">{ui('lang_switch')}</span></a>
-{totop_html(button=False)}
+{totop_html()}
 
 <!-- 「即将截止」口径吐司：点 tab 上那颗迷你日历显示，3.5 秒自动消失，点空白 / 再点一次也关。
      固定定位 + JS 量位置，不占文档流，手机 375px 下也不会挤出横向滚动条。 -->
