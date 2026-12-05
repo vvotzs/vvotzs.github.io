@@ -1,0 +1,158 @@
+"""手机录入条目：content/deals/<id>.md → data/deals.json（2026-12-05 Jun：只有手机，要能自己加条目）。
+
+Jun 在 Pages CMS（.pages.yml 的「条目」集合）里填表单，保存即提交 content/deals/<id>.md，
+daily-rebuild 工作流先跑本脚本把它并入 data/deals.json，再走 maintain_deals / build_site。
+
+规则：
+- 文件是这条的唯一来源：每次重建都按文件覆盖 deals.json 里同 id 条目的表单字段，
+  表单没有的字段（dedup_key、added_at、筛选字段等）保留 / 由 maintain_deals 补。
+  所以 deal-bot 或 deals-kb 同步把 deals.json 整体换掉，下次重建也会补回来。
+- 只追加 / 更新，不删除：删掉 md 文件不会删条目（条目永久保留，过期进归档）。
+- draft: true 的文件跳过。
+- 英文：英文页不允许出现中文，英文字段（标题、价值、亮点、地区、介绍、条件、步骤、风险）没写齐的条目先不并入，
+  等补齐（Jun 自己写或交给 Hark 补）后下次重建自动上线。
+- 新条目插到列表最前（新收录排序看 added_at，不看下标）。
+"""
+from __future__ import annotations
+
+import json
+import re
+import sys
+from datetime import date
+from pathlib import Path
+from urllib.parse import urlparse
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from md_guides import _parse_front, _s  # noqa: E402
+
+ROOT = Path(__file__).resolve().parent.parent
+SRC = ROOT / "content" / "deals"
+DATA = ROOT / "data" / "deals.json"
+DATA_EN = ROOT / "data" / "deals_en.json"
+CATS = {"ai", "cloud", "esim", "bank", "software", "crypto"}
+COSTS = ("真正免费", "免费试用", "需要充值", "需要交易量", "需要邀请条件")  # 与 build_site.COST_CLASS 一致
+NEED = ("value", "cost", "highlight", "regions", "conditions", "risk")  # 缺了会让整站构建停下
+ID_RE = re.compile(r"^[a-z0-9][a-z0-9-]{2,80}$")
+
+
+def _num(text: str) -> float:
+    m = re.search(r"(\d[\d,]*(?:\.\d+)?)", text or "")
+    return float(m.group(1).replace(",", "")) if m else 0.0
+
+
+def _steps(v) -> list[str]:
+    if isinstance(v, list):
+        items = [_s(x) for x in v]
+    else:
+        items = [re.sub(r"^\s*(?:\d+[.、)]|[-*•])\s*", "", x) for x in _s(v).splitlines()]
+    return [x.strip() for x in items if x and x.strip()]
+
+
+def load_md_deals() -> list[tuple[dict, dict]]:
+    out = []
+    if not SRC.is_dir():
+        return out
+    for p in sorted(SRC.glob("*.md")):
+        if p.name.lower() == "readme.md":
+            continue
+        meta, body = _parse_front(p.read_text(encoding="utf-8"))
+        if meta.get("draft") in (True, "true", "True"):
+            continue
+        did = _s(meta.get("url")) or p.stem
+        title = _s(meta.get("title"))
+        cat = _s(meta.get("category"))
+        url = _s(meta.get("link"))
+        if not (ID_RE.match(did) and title and cat in CATS and url.startswith("http")):
+            print(f"! 跳过 {p.name}：网址名 / 标题 / 分类 / 官网链接 缺失或不合法", file=sys.stderr)
+            continue
+        miss = [k for k in NEED if not _s(meta.get(k))] + ([] if body.strip() else ["body"])
+        if miss or _s(meta.get("cost")) not in COSTS:
+            print(f"! 跳过 {p.name}：缺 {miss} 或成本门槛不在选项内（{_s(meta.get('cost'))}）", file=sys.stderr)
+            continue
+        bad_date = [k for k in ("start", "end") if _s(meta.get(k)) and not re.match(r"^\d{4}-\d{2}-\d{2}$", _s(meta.get(k)))]
+        aff = _s(meta.get("aff_url"))
+        if bad_date or (aff and not aff.startswith("http")):
+            print(f"! 跳过 {p.name}：日期格式或推广链接不对", file=sys.stderr)
+            continue
+        value = _s(meta.get("value"))
+        today = date.today().isoformat()
+        zh = {
+            "id": did,
+            "title": title,
+            "brand": _s(meta.get("brand")) or (urlparse(url).hostname or "").removeprefix("www.").split(".")[0].title(),
+            "domain": (urlparse(url).hostname or "").removeprefix("www."),
+            "category": cat,
+            "value": value,
+            "value_num": float(meta["value_num"]) if _s(meta.get("value_num")) else _num(value),
+            "cost": _s(meta.get("cost")),
+            "highlight": _s(meta.get("highlight")),
+            "regions": _s(meta.get("regions")),
+            "start": _s(meta.get("start")),
+            "end": _s(meta.get("end")),
+            "content": re.sub(r"\s+\n", "\n", body).strip(),
+            "conditions": _s(meta.get("conditions")),
+            "steps": _steps(meta.get("steps")),
+            "url": url,
+            "aff_url": aff,
+            "affiliate": bool(aff),
+            "source_url": _s(meta.get("source_url")) or url,
+            "source": _s(meta.get("source")) or f"本站 {today} 手机录入",
+            "source_auto": not _s(meta.get("source")),
+            "last_verified_auto": not _s(meta.get("last_verified")),
+            "risk": _s(meta.get("risk")),
+            "verified": True,
+            "origin": "phone",
+            "last_verified": _s(meta.get("last_verified")) or today,
+        }
+        en = {k: _s(meta.get(k + "_en")) for k in ("title", "highlight", "value", "conditions", "regions", "risk")}
+        en["content"] = _s(meta.get("body_en"))
+        en["steps"] = _steps(meta.get("steps_en"))
+        lack = [k for k, v in en.items() if not v and not (k == "steps" and not zh["steps"])]
+        if lack:
+            # 英文页不允许出现中文（build_site 会停站），英文没写齐的条目先不上线，补齐后自动并入
+            print(f"… 待补英文 {p.name}：{lack}")
+            continue
+        en = {k: v for k, v in en.items() if v}
+        en["source"] = _s(meta.get("source_en")) or f"Added by the site editor, {today}"
+        if re.search(r"[\u3000-\u9fff\uff00-\uffef]", zh["brand"]):
+            en["brand_en"] = (urlparse(url).hostname or "").removeprefix("www.").split(".")[0].title()
+        out.append((zh, en))
+    return out
+
+
+def main() -> int:
+    items = load_md_deals()
+    if not items:
+        print("content/deals：没有手机录入的条目")
+        return 0
+    deals = json.loads(DATA.read_text(encoding="utf-8"))
+    en_map = json.loads(DATA_EN.read_text(encoding="utf-8")) if DATA_EN.exists() else {}
+    by_id = {d.get("id"): d for d in deals}
+    added = updated = 0
+    for zh, en in items:
+        cur = by_id.get(zh["id"])
+        if cur is None:
+            zh.pop("source_auto", None)
+            zh.pop("last_verified_auto", None)
+            zh["added"] = date.today().isoformat()
+            deals.insert(0, zh)
+            added += 1
+        else:
+            before = json.dumps(cur, ensure_ascii=False, sort_keys=True)
+            # 表单没填核验日 / 来源时沿用已有值，免得每天重建都把日期刷成今天
+            for k in ("last_verified", "source"):
+                if zh.pop(k + "_auto", False) and cur.get(k):
+                    zh[k] = cur[k]
+            cur.update(zh)
+            if json.dumps(cur, ensure_ascii=False, sort_keys=True) != before:
+                updated += 1
+        if en:
+            en_map[zh["id"]] = {**en_map.get(zh["id"], {}), **en}
+    DATA.write_text(json.dumps(deals, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    DATA_EN.write_text(json.dumps(en_map, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    print(f"content/deals：新增 {added} 条，更新 {updated} 条")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

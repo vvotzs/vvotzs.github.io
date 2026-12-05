@@ -45,11 +45,17 @@ jobs:
         # 没有 rjsmin 时 build_site.py 会静默退回不压缩的 JS，这里必须装上
         run: pip install --disable-pip-version-check pillow rjsmin pyyaml
 
+      - name: 并入手机录入的条目（content/deals/*.md → data/deals.json）
+        run: python3 scripts/md_deals.py
+
       - name: Maintain data (dedupe / status / archive / sitemap)
         run: python3 scripts/maintain_deals.py
 
       - name: Build site
         run: python3 scripts/build_site.py
+
+      - name: 刷新手机面板的「关联条目」下拉选项（.pages.yml）
+        run: python3 scripts/pages_cms_options.py
 
       - name: Commit changes
         run: |

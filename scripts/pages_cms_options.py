@@ -1,0 +1,56 @@
+"""把条目清单写进 .pages.yml，让手机写文章时「关联条目」能直接点选（2026-12-05）。
+
+只列在效 / 即将结束的条目，最新收录在前；标签是「标题 · id」，方便在下拉框里搜。
+.pages.yml 里 `# >>> deal-options` 与 `# <<< deal-options` 之间整段重写，其余不动。
+"""
+from __future__ import annotations
+
+import json
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+CFG = ROOT / ".pages.yml"
+DATA = ROOT / "data" / "deals.json"
+START, END = "# >>> deal-options", "# <<< deal-options"
+
+
+def _q(s: str) -> str:
+    return '"' + s.replace("\\", "\\\\").replace('"', '\\"') + '"'
+
+
+def main() -> int:
+    text = CFG.read_text(encoding="utf-8")
+    if START not in text or END not in text:
+        print("! .pages.yml 缺少 deal-options 标记，跳过")
+        return 0
+    deals = json.loads(DATA.read_text(encoding="utf-8"))
+    live = [d for d in deals if d.get("status", "active") != "expired" and d.get("id")]
+    live.sort(key=lambda d: str(d.get("added_at") or d.get("added") or ""), reverse=True)
+    i = text.index(START)
+    indent = text[text.rfind("\n", 0, i) + 1:i]
+    lines = [
+        START + "（scripts/pages_cms_options.py 每次重建自动生成，别手改这一段）",
+        "- name: deal",
+        "  label: 关联条目（可选，选了文章和条目详情页互相链接）",
+        "  type: select",
+        "  options:",
+        "    placeholder: 搜索或选择条目",
+        "    values:",
+    ]
+    for d in live:
+        title = " ".join(str(d.get("title") or d["id"]).split())
+        if len(title) > 48:
+            title = title[:47] + "…"
+        lines.append(f"      - {{ value: {_q(d['id'])}, label: {_q(title + ' · ' + d['id'])} }}")
+    lines.append(END)
+    block = "\n".join(indent + l if n else l for n, l in enumerate(lines))
+    j = text.index(END) + len(END)
+    new = text[:i] + block + text[j:]
+    if new != text:
+        CFG.write_text(new, encoding="utf-8")
+    print(f".pages.yml：关联条目选项 {len(live)} 条")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

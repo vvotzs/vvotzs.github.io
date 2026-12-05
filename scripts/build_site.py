@@ -7062,7 +7062,7 @@ def validate(deals: list[dict], en_map: dict) -> None:
     # 英文卡片的价值胶囊：手机端只有 109px，超过 18 个字符就被省略号截断
     for deal in deals:
         badge = value_badge(value_pair(deal, en_map.get(deal["id"], {}))[1], "en")
-        if len(badge) > _EN_BADGE_BUDGET:
+        if len(badge) > _EN_BADGE_BUDGET and deal.get("origin") != "phone":
             errors.append(
                 f"{deal['id']}: 英文价值徽标 {len(badge)} 字符，超出手机端 {_EN_BADGE_BUDGET} 字符预算（{badge}）"
             )
@@ -7108,6 +7108,7 @@ def check_descriptions(deals: list[dict], en_map: dict) -> None:
     不过就不发布（Hark 复查的那 303 条硬切就是这么被钉住的）。
     """
     bad: list[str] = []
+    soft: list[str] = []
     _DESC_STATS.update({"sentence": 0, "clause": 0, "word": 0})
     for lang in ("zh", "en"):
         set_lang(lang)
@@ -7132,9 +7133,16 @@ def check_descriptions(deals: list[dict], en_map: dict) -> None:
             if not _desc_balanced(desc):
                 problems.append("括号引号不成对")
             if problems:
-                bad.append(f"{lang} {deal['id']}：{"、".join(problems)} → …{desc[-24:]}")
+                line = f"{lang} {deal['id']}：{"、".join(problems)} → …{desc[-24:]}"
+                # 手机录入的条目（content/deals，md_deals.py 标 origin: phone）只提示不阻断：
+                # 一条写短了不该让整站停更，事后人工补长
+                (soft if deal.get("origin") == "phone" else bad).append(line)
     set_lang("zh")
     _DESC_STATS.update({"sentence": 0, "clause": 0, "word": 0})
+    if soft:
+        print(f"  ! 手机录入条目的 meta description 不达标 {len(soft)} 页（不阻断，请补长内容 / 英文）：", file=sys.stderr)
+        for line in soft[:20]:
+            print("    · " + line, file=sys.stderr)
     if bad:
         print(f"meta description 体检未通过（{len(bad)} 页），已停止构建：", file=sys.stderr)
         for line in bad[:20]:

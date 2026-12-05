@@ -390,4 +390,8 @@ def load_md_guides() -> dict[str, dict]:
 
 
 def md_guide_slugs(reserved: tuple[str, ...] = ()) -> tuple[str, ...]:
-    return tuple(s for s in load_md_guides() if s not in reserved)
+    gs = load_md_guides()
+    slugs = [s for s in gs if s not in reserved]
+    # 新写的在前：按发布日期倒序
+    slugs.sort(key=lambda s: str(gs[s].get("published") or ""), reverse=True)
+    return tuple(slugs)

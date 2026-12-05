@@ -89,7 +89,8 @@ GUIDE_SLUGS = (
 # 2026-12-05 手机写作入口：content/guides/*.md（Pages CMS 写入）排在手写指南之后，见 md_guides.py。
 from md_guides import load_md_guides, md_guide_slugs  # noqa: E402
 
-GUIDE_SLUGS = GUIDE_SLUGS + md_guide_slugs(GUIDE_SLUGS)
+# 手机写的文章排在最前（新文章先看到），手写指南顺序不变
+GUIDE_SLUGS = md_guide_slugs(GUIDE_SLUGS) + GUIDE_SLUGS
 
 
 def guide_has_en(slug: str) -> bool:
