@@ -985,19 +985,8 @@ html:not(.js) .module:not(.hot-strip) .pager-bar{
   box-shadow: var(--shadow-2);
   transform: translateY(-1px);
 }
-.card.open{
-  border-color: rgba(245,158,11,.5);
-  box-shadow: 0 2px 6px rgba(28,25,23,.05), 0 20px 44px -22px rgba(120,70,10,.35);
-  grid-column: 1 / -1;
-  transform: none;
-}
-.card.open::after{
-  content: "";
-  position: absolute;
-  inset: 0 0 auto 0;
-  height: 3px;
-  background: linear-gradient(90deg, #FBBF24, #F59E0B 45%, #EA580C);
-}
+
+
 
 .card-head{
   display: flex;
@@ -1163,145 +1152,53 @@ html:not(.js) .module:not(.hot-strip) .pager-bar{
 .go svg{ width: 10px; height: 10px; }
 .go-short{ display: none; }
 
-.toggle{
-  display: inline-flex;
-  align-items: center;
-  gap: 3px;
-  border: 0;
-  background: transparent;
-  color: var(--ink-4);
-  font-size: 11.3px;
-  padding: 2px 3px;
-  cursor: pointer;
-  white-space: nowrap;
-  border-radius: 5px;
-}
-.toggle:hover{ color: var(--ink-2); }
-.toggle svg{
-  width: 10px; height: 10px;
-  transition: transform .22s ease;
-}
-.card.open .toggle svg{ transform: rotate(180deg); }
+
+
+
+
 
 /* detail panel — 一条紧凑的「徽标条 + 双列字段」 */
 
-.detail{
-  display: grid;
-  grid-template-rows: 0fr;
-  transition: grid-template-rows .3s cubic-bezier(.32,.72,.28,1);
-}
-.card.open .detail{ grid-template-rows: 1fr; }
-.detail-in{ overflow: hidden; min-height: 0; padding: 0; }
-.detail-body{
-  border-top: 1px solid var(--line);
-  padding: 10px 12px 11px;
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0,1fr));
-  gap: 7px 12px;
-  background: var(--paper);
-  border-radius: 0 0 var(--r-md) var(--r-md);
-  font-size: 11.8px;
-  line-height: 1.45;
-}
+
+
+
+
 
 /* dt/dd 必须有 <dl> 父元素，而标签条 / 风险条 / 页脚不是描述项，不能放进 dl。
    所以 dl 只包字段，用 display:contents 把自身盒子去掉——字段仍是 .detail-body
    这个网格的直接项目，栅格与间距跟原来一模一样。 */
-.detail-fields{
-  display: contents;
-  margin: 0;
-}
+
 
 /* 展开卡顶部一行紧凑标签：类别 + 门槛 + 核验（已核验靠右），
    实际价值另起一条气泡跟在下面——不再分三层，省掉两行上下留白 */
-.detail-tags{
-  grid-column: 1 / -1;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 4px 6px;
-  margin-bottom: -1px;
-}
-.detail-tags .dtag{
-  font-size: 10px;
-  line-height: 1.45;
-  padding: 1px 7px;
-  border-radius: 999px;
-  border: 1px solid transparent;
-  font-weight: 600;
-  /* 窄屏兜底：类别标签宁可折一行，也不越过卡片右边界被裁掉 */
-  max-width: 100%;
-  white-space: normal;
-  overflow-wrap: anywhere;
-}
-.detail-tags .dtag.cat{ color: #6E6259; background: #F6F1E8; border-color: #E7E2D8; }
-.detail-tags .dcheck{ margin-left: auto; font-size: 10px; font-weight: 600; white-space: nowrap; }
-.detail-tags .dcheck.ok{ color: var(--caramel); }
-.detail-tags .dcheck.wait{ color: var(--ink-4); }
-.detail-tags .dcheck .ic3d{ width: 12.5px; height: 12.5px; vertical-align: -2.5px; margin-right: 2px; }
+
+
+
+
+
+
+
 
 /* 实际价值：小字标签后紧跟金额，宽度随内容收缩（长串也不越过右边框）；
    金额只在「/」「·」「→」「；」「（」处折行，单个金额不拆开 */
-.dval{
-  grid-column: 1 / -1;
-  justify-self: start;
-  max-width: 100%;
-  min-width: 0;
-  font-family: var(--mono);
-  font-size: 10.5px;
-  line-height: 1.32;
-  padding: 2px 8px;
-  border-radius: 11px;
-  color: #E65100;
-  background: #FFF1E6;
-  border: 1px solid #FFCBA8;
-  white-space: normal;
-  word-break: normal;
-  overflow-wrap: break-word;
-  font-feature-settings: "tnum";
-}
-.dval-k{
-  font-family: var(--font);
-  font-size: 9px;
-  color: #C2410C;
-  opacity: .9;
-  white-space: nowrap;
-  margin-right: 3px;
-}
-.dval strong{ font-weight: 700; color: #E65100; }
+
+
+
 /* 单个价值块：块内空格是 nbsp（构建时焊死），所以优先整块挪到下一行，
    只有当整块本身比气泡还宽（英文长句说明、无空格长串）时才在块内折行 */
-.dval-t{ white-space: normal; word-break: normal; overflow-wrap: break-word; }
+
 .dval-s{ opacity: .45; }
 
 /* 卡片行内的截止沙漏：只在展开态出现。收起态连占位都没有（display:none），
    所以首屏行高、行宽、换行位置与原来一模一样。 */
 .deadline .dl-hg{ display: none; }
-.card.open .deadline .dl-hg{
-  display: inline-block;
-  width: 11px; height: 11px;
-  vertical-align: -1.5px;
-  margin-right: 2px;
-}
 
-.field{ min-width: 0; }
-.field.wide{ grid-column: 1 / -1; }
-.field dt{
-  font-size: 9.5px;
-  letter-spacing: .1em;
-  text-transform: uppercase;
-  color: var(--ink-4);
-  margin-bottom: 1px;
-  font-family: var(--mono);
-}
-.field dd{
-  margin: 0;
-  font-size: 11.8px;
-  line-height: 1.45;
-  color: var(--ink-2);
-  overflow-wrap: anywhere;
-}
-.field dd strong{ color: var(--ink); font-weight: 650; }
+
+
+
+
+
+
 
 /* 「开始及截止时间」三列对称块（展开卡 + 详情页共用）：左「开始」| 中「至」| 右「截止」。
    三行分别是年份（小号浅灰）/ MM-DD（主字号）/ 时间（该侧有时分才显示）。 */
@@ -1352,67 +1249,21 @@ html:not(.js) .module:not(.hot-strip) .pager-bar{
 /* 展开卡里的「优惠内容」不再平铺大段正文：露前 50 字（英文约 120 字符）+ ...，
    整块可点，点开在浮层里看全文。完整正文仍写在 .cf-body 里（display:none），
    搜索引擎照样抓得到，独立详情页也照旧整段展示。 */
-.cf-field{ align-content: start; }
-.cf-btn{
-  display: block;
-  width: 100%;
-  padding: 7px 9px 8px;
-  border: 1px dashed rgba(28,25,23,.16);
-  border-radius: 10px;
-  background: #FFFDF9;
-  color: var(--ink-2);
-  font-family: var(--font);
-  text-align: left;
-  cursor: pointer;
-  -webkit-tap-highlight-color: transparent;
-  transition: background .15s ease, border-color .15s ease;
-}
-.cf-btn:hover{ background: var(--amber-soft); border-color: var(--amber-line); }
-.cf-btn:focus-visible{ outline: 2px solid var(--amber-line); outline-offset: 1px; }
-.cf-row{
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  margin-bottom: 3px;
-}
-.cf-kind{
-  font-size: 10.5px;
-  font-weight: 600;
-  letter-spacing: .02em;
-  color: var(--ink-4);
-}
-.cf-more{
-  flex: none;
-  font-size: 10px;
-  font-weight: 600;
-  color: var(--caramel);
-}
-.cf-ex{
-  display: block;
-  font-size: 12px;
-  line-height: 1.45;
-  color: var(--ink-2);
-  overflow-wrap: anywhere;
-}
-.cf-body{ display: none; }
+
+
+
+
+
+
+
+
+
 
 /* 优惠内容浮层：暖米白卡纸感的一张「精华卡」，桌面居中、手机近全宽。
    顶部条目标题 + 价值徽标，中间正文自滚动，底部一行极克制落款；
    长文不截断、不溢出屏幕，关闭键始终在最上面。 */
-.cf-sheet{
-  position: fixed;
-  inset: 0;
-  z-index: 120;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 16px;
-  background: rgba(28,25,23,.34);
-  backdrop-filter: blur(3px);
-  -webkit-backdrop-filter: blur(3px);
-}
-.cf-sheet[hidden]{ display: none; }
+
+
 .cf-card{
   width: min(520px, 100%);
   max-height: min(70vh, 540px);
@@ -1443,75 +1294,16 @@ html:not(.js) .module:not(.hot-strip) .pager-bar{
   align-items: center;
   gap: 3px 8px;
 }
-.cf-eyebrow{
-  order: 0;
-  flex: 1 1 100%;
-  font-size: 10px;
-  font-weight: 600;
-  letter-spacing: .08em;
-  text-transform: uppercase;
-  color: var(--caramel);
-  opacity: .9;
-}
-.cf-title{
-  order: 1;
-  margin: 0;
-  flex: 0 1 auto;
-  min-width: 0;
-  font-size: 14px;
-  font-weight: 700;
-  line-height: 1.35;
-  letter-spacing: -.01em;
-  color: var(--ink);
-}
-.cf-badge{
-  order: 2;
-  flex: none;
-  padding: 2px 8px;
-  border-radius: 999px;
-  border: 1px solid var(--amber-line, #F5D9A8);
-  background: var(--amber-soft, #FFF6E5);
-  color: #9A4A10;
-  font-family: var(--mono);
-  font-size: 11px;
-  font-weight: 700;
-  line-height: 1.35;
-  white-space: nowrap;
-}
-.cf-badge[hidden]{ display: none; }
-.cf-close{
-  flex: none;
-  width: 28px;
-  height: 28px;
-  display: grid;
-  place-items: center;
-  padding: 0;
-  border: 1px solid rgba(28,25,23,.1);
-  border-radius: 999px;
-  background: #FFFFFF;
-  color: var(--ink-3);
-  font-size: 17px;
-  line-height: 1;
-  cursor: pointer;
-  -webkit-tap-highlight-color: transparent;
-}
-.cf-close:hover{ background: #F6F1E8; color: var(--ink); }
-.cf-close:focus-visible{ outline: 2px solid var(--amber-line); outline-offset: 1px; }
-.cf-text{
-  flex: 1 1 auto;
-  min-height: 0;
-  overflow-y: auto;
-  overscroll-behavior: contain;
-  padding: 13px 16px 14px;
-  font-size: 13.2px;
-  line-height: 1.68;
-  color: var(--ink-2);
-  white-space: pre-line;
-  overflow-wrap: anywhere;
-  -webkit-overflow-scrolling: touch;
-}
-.cf-text::-webkit-scrollbar{ width: 6px; }
-.cf-text::-webkit-scrollbar-thumb{ background: rgba(28,25,23,.16); border-radius: 3px; }
+
+
+
+
+
+
+
+
+
+
 /* 落款：一行克制的域名，给转发的截图留个来源 */
 .cf-foot{
   flex: none;
@@ -1532,66 +1324,23 @@ html:not(.js) .module:not(.hot-strip) .pager-bar{
   background: #F38020;
   opacity: .55;
 }
-html.cf-open, html.cf-open body{ overflow: hidden; }
-.field ol{
-  margin: 0;
-  padding-left: 15px;
-  font-size: 11.8px;
-  line-height: 1.5;
-  color: var(--ink-2);
-}
-.field ol li{ margin-bottom: 1px; }
-.field ol li::marker{ color: var(--amber-deep); font-weight: 600; }
+
+
+
+
 
 /* 官方链接：小一号、可任意断行，绝不撑破右边框 */
-.url-link{
-  display: block;
-  font-size: 11px;
-  line-height: 1.3;
-  opacity: .85;
-  overflow-wrap: anywhere;
-  word-break: break-all;
-  color: var(--terra);
-}
-.url-link:hover{ opacity: 1; text-decoration: underline; text-underline-offset: 2px; }
+
+
 /* 同一个 .url-link，但现在是「点按复制」的按钮（2026-11-23）：长得仍像原来的网址，
    只多一条虚线底边 + 小复制图标，说明点它不会跳走。跳转交给官网 ↗ / 原文 ↗。 */
-.url-link.url-copy{
-  display: block;
-  width: 100%;
-  max-width: 100%;
-  margin: 0;
-  padding: 0;
-  border: 0;
-  background: none;
-  -webkit-appearance: none;
-  appearance: none;
-  font-family: inherit;
-  font-weight: inherit;
-  letter-spacing: inherit;
-  text-align: left;
-  text-decoration: none;
-  cursor: copy;
-  -webkit-tap-highlight-color: transparent;
-}
-.url-copy .uc-i{
-  display: inline-block;   /* 基础 .i 是 display:block，放进行内文字里会另起一行 */
-  width: 9px;
-  height: 9px;
-  margin-left: 4px;
-  vertical-align: -1px;
-  opacity: .6;
-}
+
+
 /* 图标就贴在网址末尾（长网址换行时落在最后一行行尾），不会被挤到下一行 */
-.field .url-copy{ position: relative; }
+
 /* 虚线只划在网址文字上（放在块级按钮上会横贯整行） */
-.url-copy .uc-text{
-  text-decoration: underline;
-  text-decoration-style: dotted;
-  text-decoration-color: rgba(176, 87, 47, .45);
-  text-underline-offset: 2px;
-}
-.url-copy:hover .uc-text{ text-decoration-style: solid; }
+
+
 .url-copy:active{ opacity: .55; }
 
 /* 详情页靠上那一行：标签 + 可复制的官方网址（一行标题、最多两行地址） */
@@ -1607,55 +1356,20 @@ html.cf-open, html.cf-open body{ overflow: hidden; }
   line-height: 1.35;
   color: var(--ink-3);
 }
-.dp-urlcopy .url-link{
-  display: -webkit-box;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
-  overflow: hidden;
-  min-width: 0;
-}
-/* 这一行已经有「官方活动链接」标签 + 虚线底边，再加小图标会顶进行尾把省略号挤歪 */
-.dp-urlcopy .uc-i{ display: none; }
 
-.risk{
-  grid-column: 1 / -1;
-  display: flex;
-  gap: 7px;
-  padding: 7px 9px;
-  border-radius: 10px;
-  background: #FEF6F3;
-  border: 1px solid #FADCD3;
-  font-size: 11.2px;
-  line-height: 1.45;
-  color: #9A3412;
-}
-.risk svg{ width: 12px; height: 12px; flex: none; margin-top: 2px; opacity: .75; }
+/* 这一行已经有「官方活动链接」标签 + 虚线底边，再加小图标会顶进行尾把省略号挤歪 */
+
+
+
+
 
 /* 展开面板底部不再放重复的直达按钮（卡片顶部已有「原文链接 / Source」） */
-.detail-foot{
-  grid-column: 1 / -1;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 3px 10px;
-  padding-top: 6px;
-  border-top: 1px dashed rgba(28,25,23,.1);
-  font-size: 10.3px;
-  line-height: 1.4;
-  color: var(--ink-4);
-}
-.detail-foot .verified{ color: var(--caramel); font-weight: 600; }
+
+
 /* 「详情页 ↗」+ 👍 / 👎 同一行（双端统一）：详情页在左、赞踩靠右，
    来源 / 最后验证 / 收录落到下一行。它是 .detail-foot 里独占一行的第一行。 */
-.df-top{
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 4px 10px;
-  width: 100%;
-}
-.df-top .vote-row{ margin-top: 0; }
+
+
 
 /* expired cards muted：归档卡片用暖灰虚线框，与进行中活动的实线卡片一眼区分。
    2026-12-01 换成纯 CSS 虚线：之前靠卡片里那张内联 SVG 描边（.card-dash，
@@ -1669,14 +1383,14 @@ html.cf-open, html.cf-open body{ overflow: hidden; }
   border: 1.5px dashed #CFC7BA;
 }
 .card.is-expired:hover{ border-color: #B5AC9D; }
-.card.is-expired.open{ border-color: #F59E0B; }
+
 .card.is-expired .row1 h3{ color: #5E5952; }
 .card.is-expired .row1 h3 .rtag{ color: #8A857D; background: #F4F1EA; border-color: #E7E2D8; }
 .card.is-expired .row2{ color: #A89A88; }
 .card.is-expired .row2 .tag{ color: #6B6560; background: #F6F1E8; border-color: rgba(28,25,23,.07); }
 .card.is-expired .row3{ color: #A89A88; }
 .card.is-expired .go{ color: #B3A695; }
-.card.is-expired .toggle{ color: #C4B7A5; }
+
 .card.is-expired .value{ color: var(--ink-3); background: #F5F1E9; border-color: rgba(28,25,23,.08); }
 
 /* ------------------------------------------------------- jump cards (slim) */
@@ -1784,10 +1498,10 @@ html.cf-open, html.cf-open body{ overflow: hidden; }
 .jump:hover .jump-arrow{ color: var(--terra); }
 
 /* 深链接首次展开不做 0.3s 动画，定位一次到位 */
-.deep-link .detail{ transition: none; }
+
 
 /* 从跳转卡落到详情卡时轻轻亮一下，确认位置 */
-.card.flash{ animation: cardFlash 1.1s ease; }
+
 @keyframes cardFlash{
   0%{ box-shadow: 0 0 0 3px rgba(245,158,11,.35); }
   100%{ box-shadow: 0 0 0 0 rgba(245,158,11,0); }
@@ -2580,7 +2294,7 @@ footer{
     overflow: hidden;
     text-overflow: ellipsis;
   }
-  .card.open .row1 h3{ white-space: normal; }
+  
   .value{ font-size: 10px; padding: 0 4px; margin-top: 0; max-width: 46%; }
   .row2{ font-size: 11.5px; line-height: 1.4; margin-top: 2px; }
   .row2 .tag{ font-size: 9px; padding: 0 4px; margin-right: 4px; }
@@ -2607,7 +2321,7 @@ footer{
   .row3 .grow{ flex: 1 1 auto; min-width: 2px; }
 
   /* 手机端：整卡点击展开；底部只留「直达 ↗」紧凑胶囊，不占整行 */
-  .toggle{ display: none; }
+  
   .go-full{ display: none; }
   .go-short{ display: inline; }
   .row3 .go{
@@ -2628,53 +2342,47 @@ footer{
   .row3 .go:hover{ text-decoration: none; background: #FFF1E6; }
 
   /* 展开态：地区 / 时间并排，正文与步骤整行 */
-  .detail-body{
-    grid-template-columns: repeat(2, minmax(0,1fr));
-    gap: 9px 10px;
-    padding: 10px 11px 11px;
-    font-size: 13px;
-    line-height: 1.4;
-  }
+  
   /* 手机端徽标条更紧凑：类别 / 实际价值 / 门槛 挤得进一行多一点，
      多币种价值在气泡内部换行，不越过卡片右边界 */
-  .detail-tags{ gap: 4px 6px; }
-  .detail-tags .dtag{ font-size: 11px; padding: 2px 7px; }
-  .dval{ font-size: 11.5px; padding: 2px 7px; line-height: 1.35; }
-  .dval-k{ font-size: 10px; margin-right: 3px; }
-  .dval strong{ font-size: 12px; }
-  .detail-tags .dcheck{ font-size: 11px; }
-  .detail-tags .dcheck .ic3d{ width: 12.5px; height: 12.5px; vertical-align: -3px; margin-right: 2px; }
-  .field dt{ font-size: 10.5px; margin-bottom: 1px; }
-  .field dd, .field ol{ font-size: 13px; line-height: 1.4; }
+  
+  
+  
+  
+  
+  
+  
+  
+  
   /* 三列时间块在手机半栏里再收一号：09/21 与 至 与 10/28 单行不挤 */
   .pd{ grid-template-columns: minmax(40px, auto) auto minmax(40px, auto); column-gap: 5px; }
   .pd-md{ font-size: 12px; }
   .pd-y, .pd-to{ font-size: 10px; }
   .pd-t{ font-size: 10px; }
-  .field ol{ padding-left: 16px; }
+  
   /* 官方活动链接这列：与左边「开始及截止时间」三列块同一号小字（10px / 1.25），
      长网址贴紧不松、窄列里也不再抢正文的重心 */
-  .url-link{ font-size: 10px; line-height: 1.25; letter-spacing: -.005em; }
+  
   /* 手机上半栏只有 150 来 px，网址正好占满一行，小图标会被挤到下一行变成孤立小方块：
      手机上干脆不画图标，靠虚线底边 + 点按后的「已复制链接」吐司就够了 */
-  .url-copy .uc-i{ display: none; }
+  
   .dp-urlcopy{ margin: 7px 0 0; gap: 6px; }
   .dp-urlcopy-k{ font-size: 10px; }
-  .dp-urlcopy .url-link{ font-size: 10px; line-height: 1.3; }
-  .risk{ font-size: 12.5px; line-height: 1.38; padding: 7px 9px; }
-  .detail-foot{ font-size: 11px; line-height: 1.38; gap: 3px 9px; }
+  
+  
+  
   /* 手机端底部第一行与桌面同一套：「详情页 ↗」在左、👍 / 👎 靠右；
      赞踩仍挂在原来的 [data-vote] 上，点击与数字回填不受影响。 */
-  .df-top{ gap: 4px 8px; }
-  .cf-btn{ padding: 6px 9px 7px; }
-  .cf-ex{ font-size: 11.6px; line-height: 1.45; }
-  .cf-sheet{ padding: 12px; }
+  
+  
+  
+  
   .cf-card{ max-height: min(72vh, 100%); border-radius: 18px; }
   .cf-head{ padding: 12px 10px 9px 14px; }
-  .cf-title{ font-size: 13.5px; }
-  .cf-text{ padding: 11px 14px 13px; font-size: 12.8px; line-height: 1.66; }
+  
+  
   .cf-foot{ padding: 8px 14px 11px; }
-  .card.open{ grid-column: auto; }
+  
 
   /* ---- 热榜：单板 4 tab，板内不再固定高度 ---- */
   .hot-board{
@@ -3673,12 +3381,8 @@ display:block 会盖掉 hidden 属性，所以下面这条 [hidden] 必须留着
 .dp-nav .dp-nav-home{ color: #9A4A10; border-color: #FDE4D0; background: #FFEAD9; font-weight: 600; }
 
 /* 首页卡片展开区里的「详情页 ↗」：放在折叠面板内，不影响 81px 折叠高度 */
-.detail-foot .dlink{
-  color: var(--terra); font-weight: 650; white-space: nowrap;
-  padding: 2px 8px; border-radius: 999px;
-  background: #FFF1E6; border: 1px solid #FFCBA8;
-}
-.detail-foot .dlink:hover{ text-decoration: underline; text-underline-offset: 2px; }
+
+
 
 @media (max-width: 768px){
   .dp .shell{ padding: 0 14px; }
@@ -4561,7 +4265,7 @@ body.gd .dp-wrap{ max-width: 720px; margin-left: auto; margin-right: auto; }
 /* ------------------------------------------------ 赞 / 踩（卡片展开区 + 详情页） */
 /* 只放在普通卡片展开区底部与独立详情页；收起态卡片与顶部聚合分区不带按钮。
    数字用 3ch 固定宽度 + tabular-nums，点按前后不抖动。 */
-.vote-row{ grid-column: 1 / -1; display: flex; align-items: center; margin-top: 3px; }
+
 .dp-vote{ display: flex; align-items: center; margin-top: 12px; }
 .vote-bar{ display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
 .vb{
@@ -4792,7 +4496,7 @@ html[lang="en"] .gd-tip b::after{ content: ": "; }
   overflow: hidden;
   text-overflow: clip;
 }
-.card.open .row1 h3{ display: block; -webkit-line-clamp: unset; line-clamp: unset; }
+
 .value,
 .value.gold{ background: none; border-color: transparent; padding-left: 0; padding-right: 0; line-height: 1.4; }
 @media (max-width: 768px){
@@ -4912,3 +4616,11 @@ html[lang="en"] .gd-points b::after{ content: ": "; }
   .dp-chip{ font-size: 11.2px; padding: 2.5px 8px; }
   .dp-req-list{ font-size: 11.8px; }
 }
+
+/* 2026-12-05 首页卡片直达详情页：标题链接撑满整卡（直达按钮叠在上面单独可点） */
+.card{ position: relative; }
+.card-link{ color: inherit; text-decoration: none; }
+.card-link::after{ content: ""; position: absolute; inset: 0; z-index: 1; border-radius: inherit; }
+.card-link:focus-visible{ outline: none; }
+.card-link:focus-visible::after{ outline: 2px solid rgba(243,128,32,.6); outline-offset: -2px; }
+.card .go, .card .cn-badge, .card .aff-tag{ position: relative; z-index: 2; }
