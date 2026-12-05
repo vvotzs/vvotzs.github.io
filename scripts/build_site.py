@@ -6554,7 +6554,7 @@ def render_guides_index_page(today, lang: str, deals_by_id: dict | None = None, 
             f'<span class="gd-ix-topic">{e(topic)}</span>'
             f'<span class="gd-ix-kick">{e(_gd(card["kicker"], is_en))}</span></span>'
             f'<strong class="gd-ix-t">{e(title)}</strong>'
-            f'<span class="gd-ix-d">{e(summary)}</span>'
+            # 2026-12-05 用户：卡片删掉副标题那行（card.desc），摘要只留在 ItemList 结构化数据里
             + (f'<span class="gd-ix-x">{e(excerpt)}</span>' if excerpt else "")
             + f'<span class="gd-ix-more">{ui("gi_read")}{icon("chevron", "gd-ix-arr")}</span>'
             f'</a></li>'

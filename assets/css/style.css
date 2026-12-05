@@ -5119,3 +5119,16 @@ a.gd-pg-n:hover{ color: var(--caramel, #B45309); }
 .gd-ix .gi-modal .sheet{ display: flex; flex-direction: column; height: min(460px, calc(100dvh - 24px)); }
 .gd-ix .gi-res{ flex: 1 1 auto; min-height: 0; overflow-y: auto; margin: 10px 0 0; padding: 2px 2px 14px; grid-template-columns: 1fr; align-content: start; gap: 8px; }
 .gd-ix .gi-empty{ margin: 18px 16px; color: var(--ink-3); font-size: 13px; }
+
+/* 指南合集卡片改用首页 .card 配色（2026-12-05 用户）：奶白底 + 浅暖灰描边 + 轻阴影；
+   专题胶囊用首页分类标签的暖灰，图标框跟首页一样浅底，「阅读全文」保留焦糖色 */
+.gd-ix .gd-ix-card{
+  border: 1px solid var(--line); border-radius: var(--r-md);
+  background: var(--card); box-shadow: var(--shadow-1);
+  transition: border-color .2s ease, box-shadow .2s ease, transform .2s ease;
+}
+.gd-ix .gd-ix-card:hover{ border-color: rgba(28,25,23,.13); box-shadow: var(--shadow-2); transform: translateY(-1px); }
+.gd-ix .gd-ix-i{ border-color: var(--line); background: var(--panel-2); color: var(--caramel); }
+.gd-ix .gd-ix-topic{ border: 1px solid #E7E2D8; background: #F6F1E8; color: #6E6259; }
+.gd-ix .gd-ix-kick{ color: var(--ink-3); }
+.gd-ix .gd-ix-more{ color: var(--caramel); }
