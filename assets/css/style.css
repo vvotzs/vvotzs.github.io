@@ -5150,3 +5150,9 @@ a.gd-pg-n:hover{ color: var(--caramel, #B45309); }
 /* 2026-12-05 用户：合集卡片去掉方形图标；导语手机 2 行、桌面 4 行（同一段文字，手机少显示一些） */
 .gd-ix .gd-ix-i{ display: none; }
 @media (min-width: 769px){ .gd-ix .gd-ix-x{ -webkit-line-clamp: 4; } }
+/* 2026-12-05 用户：桌面端卡片文字放大 */
+@media (min-width: 769px){
+  .gd-ix .gd-ix-t{ font-size: 17px; }
+  .gd-ix .gd-ix-x{ font-size: 14px; line-height: 1.7; margin-top: 6px; }
+  .gd-ix .gd-ix-topic, .gd-ix .gd-ix-kick{ font-size: 12.5px; }
+}
