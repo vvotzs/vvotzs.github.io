@@ -322,6 +322,9 @@ def load_one(path: Path, deals: dict[str, dict]) -> dict | None:
 
     card_desc = _cut(desc, 40).rstrip("。") + " →"
     card_desc_en = _cut(desc_en or title_en, 60).rstrip(".") + " →"
+    # 卡片 / 标题上方的小标签：表单「小标签」可自定义，不填用「实操笔记」
+    kick = _s(meta.get("kicker")) or "实操笔记"
+    kick_en = _s(meta.get("kicker_en")) or "FIELD NOTES"
     return {
         "slug": slug,
         "source": "md",
@@ -336,14 +339,14 @@ def load_one(path: Path, deals: dict[str, dict]) -> dict | None:
         "h1": P(title, title_en),
         "seo_title": P(f"{title} · 羊毛情报局", title_en),
         "desc": P(desc, desc_en),
-        "kicker": P("实操笔记", "FIELD NOTES"),
+        "kicker": P(kick, kick_en),
         "crumb": P(_cut(title, 18), _cut(title_en, 40)),
         "lead": P(lead or desc, lead_en or desc_en),
         "read_note": P(f"本站 {day} 撰写。", f"Written by Deal Hunter, {day}."),
-        "meta_note": P("实操笔记", "Field notes"),
+        "meta_note": P(kick, kick_en.capitalize() if kick_en.isupper() else kick_en),
         "jump_aria": P("本页目录", "On this page"),
         "about": P(title, title_en),
-        "card": {"icon": cat, "kicker": P("实操笔记", "FIELD NOTES"),
+        "card": {"icon": cat, "kicker": P(kick, kick_en),
                  "title": P(title, title_en), "desc": P(card_desc, card_desc_en)},
         "sections": sections,
         "cta": {"main": P(f"看全部{CAT_ZH[cat]}优惠", f"All {CAT_EN[cat]} deals"),
