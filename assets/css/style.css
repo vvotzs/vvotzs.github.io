@@ -4859,13 +4859,13 @@ html[lang="en"] .gd-tip b::after{ content: ": "; }
 
 /* 指南减少条条框框（2026-12-05 Jun）：链接/来源改成圆点列表「标题 — 一句说明」；
    要点、结论、更新记录、页眉页脚的横线全部去掉，靠留白分段。桌面表格不动。 */
-.gd-links{ list-style: none; margin: 2px 0 0; padding: 0; }
-.gd-links li, .gd-links li:last-child{ position: relative; border: 0; padding: 5px 0 5px 15px; font-size: 15px; line-height: 1.75; color: #4A4038; overflow-wrap: anywhere; }
-.gd-links li::before{ content: "•"; position: absolute; left: 1px; top: 5px; color: #DDA474; }
-.gd-links .gd-link-t{ display: inline; font-size: inherit; font-weight: 600; color: var(--ink); text-decoration: underline; text-decoration-color: #E2C6AB; text-decoration-thickness: 1px; text-underline-offset: 3px; }
-.gd-links .gd-link-t:hover{ color: #C2590A; text-decoration-color: #F0B978; }
-.gd-links .gd-link-d{ display: inline; margin: 0; font-size: inherit; line-height: inherit; color: var(--ink-3); }
-.gd-links .gd-link-d::before{ content: " — "; color: var(--ink-4); }
+.gd-links{ list-style: none; margin: 2px 0 0; padding: 0; display: grid; gap: 8px; }
+.gd-links li, .gd-links li:last-child{ position: relative; margin: 0; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: #FFFFFF; font-size: 14px; line-height: 1.5; color: #4A4038; overflow-wrap: anywhere; }
+.gd-links li::before{ content: none; }
+.gd-links .gd-link-t{ display: block; font-size: 15px; font-weight: 700; line-height: 1.45; color: #B4530A; text-decoration: none; }
+.gd-links .gd-link-t:hover{ color: #8F3F05; text-decoration: none; }
+.gd-links .gd-link-d{ display: block; margin: 3px 0 0; font-size: 13px; line-height: 1.55; color: var(--ink-3); }
+.gd-links .gd-link-d::before{ content: none; }
 .gd-points li, .gd-points li:last-child{ padding: 0; margin: 0 0 12px; border: 0; }
 .gd-points b{ display: inline; margin: 0; }
 .gd-points b::after{ content: "："; }
@@ -4876,16 +4876,24 @@ html[lang="en"] .gd-points b::after{ content: ": "; }
 .gd-meta{ border-top: 0; padding-top: 0; margin-top: 12px; }
 .gd-end{ border-top: 0; padding-top: 0; }
 @media (max-width: 768px){
-  .gd-links li, .gd-links li:last-child{ font-size: 14.5px; padding: 4px 0 4px 13px; }
+  .gd-links li, .gd-links li:last-child{ padding: 9px 11px; }
+  .gd-links .gd-link-t{ font-size: 14.5px; }
+  .gd-links .gd-link-d{ font-size: 12.5px; }
   .gd-ans{ padding: 5px 0; }
 }
 
 /* 2026-12-05 用户：指南页「来源与参考」行距收紧、字号缩小（只作用于 refs 列表） */
-.gd-links.gd-refs li, .gd-links.gd-refs li:last-child{ padding: 2px 0 2px 13px; font-size: 13px; line-height: 1.55; }
-.gd-links.gd-refs li::before{ top: 2px; font-size: 11px; line-height: 1.55; }
-.gd-links.gd-refs .gd-link-t{ font-weight: 500; }
+.gd-links.gd-refs{ display: block; }
+.gd-links.gd-refs li, .gd-links.gd-refs li:last-child{ margin: 0; padding: 2px 0 2px 13px; border: 0; border-radius: 0; background: none; font-size: 13px; line-height: 1.55; }
+.gd-links.gd-refs li::before{ content: "•"; position: absolute; left: 1px; top: 2px; font-size: 11px; line-height: 1.55; color: #DDA474; }
+.gd-links.gd-refs .gd-link-t{ display: inline; font-size: inherit; font-weight: 500; line-height: inherit; color: var(--ink); text-decoration: underline; text-decoration-color: #E2C6AB; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.gd-links.gd-refs .gd-link-t:hover{ color: #C2590A; text-decoration-color: #F0B978; }
+.gd-links.gd-refs .gd-link-d{ display: inline; margin: 0; font-size: inherit; line-height: inherit; color: var(--ink-3); }
+.gd-links.gd-refs .gd-link-d::before{ content: " — "; color: var(--ink-4); }
 @media (max-width: 768px){
   .gd-links.gd-refs li, .gd-links.gd-refs li:last-child{ padding: 2px 0 2px 12px; font-size: 13px; line-height: 1.55; }
+  .gd-links.gd-refs .gd-link-t{ font-size: inherit; }
+  .gd-links.gd-refs .gd-link-d{ font-size: inherit; }
 }
 
 /* 2026-12-05 详情页「怎么参与」：条件 + 步骤合成一张卡，资格收成一行小标签，条件压成小字 */

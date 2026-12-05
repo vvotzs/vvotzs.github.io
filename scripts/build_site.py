@@ -5935,7 +5935,7 @@ def _gd_block_html(block: dict, is_en: bool, lang: str, need_deal) -> str:
         )
     if t == "list":
         lis = "".join(
-            f'<li><b>{e(_gd(it["b"], is_en))}</b>{e(_gd(it["text"], is_en))}</li>'
+            f'<li><b>{e(_gd(it["b"], is_en).rstrip("：:").rstrip())}</b>{e(_gd(it["text"], is_en))}</li>'
             for it in block["items"]
         )
         return f'<ul class="gd-points">{lis}</ul>'
