@@ -2624,7 +2624,7 @@ def render_deal_page(deal: dict, en: dict, lang: str, today, en_map: dict, relat
         rel_kick = " · ".join(x for x in (rel_rtag, value_badge(rel_v, lang)) if x)
         rel_kick_html = f'<span class="gd-link-k">{e(rel_kick)}</span>' if rel_kick else ""
         rel_items.append(
-            f'<li><a class="gd-link-card" href="/{e(deal_path(rel_deal["id"], lang))}">'
+            f'<li><a class="gd-link-card is-mini" href="/{e(deal_path(rel_deal["id"], lang))}">'
             f'<span class="gd-link-b">{rel_kick_html}<span class="gd-link-t">{e(rel_title)}</span></span>'
             f'{icon("chevron", "gd-link-i")}</a></li>'
         )
@@ -5095,21 +5095,16 @@ def deal_guide_cards(deal_id: str, lang: str, deal: dict | None = None, today=No
         card = guide["card"]
         kicker = card["kicker"][1] if is_en else card["kicker"][0]
         title = card["title"][1] if is_en else card["title"][0]
-        desc = card["desc"][1] if is_en else card["desc"][0]
+        # 2026-12-05 用户：关联挂件（本条所属指南）比普通推荐高亮，统一用 .gd-link-card.is-key。
         cards.append(
-            f'<a class="cat-guide" href="/{e(guide_path(str(guide["slug"]), lang))}">'
-            f'<span class="cat-guide-i">{icon(str(card["icon"]), "cat-guide-ico")}</span>'
-            f'<span class="cat-guide-body">'
-            f'<span class="cat-guide-k">{e(kicker)}</span>'
-            f'<strong class="cat-guide-t">{e(title)}</strong>'
-            f'<span class="cat-guide-d">{e(desc)}</span></span>'
-            f'{icon("chevron", "cat-guide-arr")}</a>'
+            f'<li><a class="gd-link-card is-key" href="/{e(guide_path(str(guide["slug"]), lang))}">'
+            f'<span class="gd-link-b"><span class="gd-link-k">{e(kicker)}</span>'
+            f'<span class="gd-link-t">{e(title)}</span></span>'
+            f'{icon("chevron", "gd-link-i")}</a></li>'
         )
     if not cards:
         return ""
-    if not cards:
-        return ""
-    return f'<div class="dp-guides">{"".join(cards)}</div>'
+    return f'<ul class="dp-guides gd-links gd-cards">{"".join(cards)}</ul>'
 
 
 def render_category_page(
@@ -6026,11 +6021,14 @@ def _gd_block_html(block: dict, is_en: bool, lang: str, need_deal) -> str:
             # 轻阴影卡片，整张可点：小标签 + 标题 + 箭头；一句说明保留在数据里不渲染。
             kick = _gd(it["kicker"], is_en) if it.get("kicker") else ""
             kick_html = f'<span class="gd-link-k">{e(kick)}</span>' if kick else ""
+            # 2026-12-05 用户：关联挂件（本指南讲的条目）高亮，普通推荐（其他指南）做小，排在后面。
+            mod = "is-key" if it["kind"] == "deal" else "is-mini"
             lis.append(
-                f'<li><a class="gd-link-card" href="{e(href)}"><span class="gd-link-b">{kick_html}'
+                f'<li><a class="gd-link-card {mod}" href="{e(href)}"><span class="gd-link-b">{kick_html}'
                 f'<span class="gd-link-t">{e(_gd(it["title"], is_en))}</span></span>'
                 f'{icon("chevron", "gd-link-i")}</a></li>'
             )
+        lis.sort(key=lambda x: "is-mini" in x)  # 关联挂件在前，稳定排序保留原顺序
         return f'<ul class="gd-links gd-cards">{"".join(lis)}</ul>'
     if t == "table":
         # 文章式指南里的对照表（2026-12-04 OpenCode 免费模型指南）：沿用榜单式指南的

@@ -5050,10 +5050,30 @@ html[lang="en"] .gd-points b::after{ content: ": "; }
 .gd-sec:not(.gd-appx) .gd-h2{ font-size: 17px; font-weight: 750; line-height: 1.4; color: var(--ink); letter-spacing: 0; }
 @media (max-width: 560px){ .gd-sec:not(.gd-appx) .gd-h2{ font-size: 16px; } }
 
-/* 详情页底部相关推荐沿用 .gd-link-card；清掉旧 .dp-more a 的覆盖 */
-.dp-more ul.gd-cards{ display: grid; }
-.dp-more a.gd-link-card{ min-height: 60px; padding: 12px 14px; }
-.dp-more .gd-link-k{ display: block; margin: 0 0 3px; font-size: 11.5px; font-weight: 650; color: var(--caramel, #B45309); }
-.dp-more .gd-link-t{ display: block; font-size: 14px; font-weight: 650; line-height: 1.45; color: var(--ink); overflow-wrap: anywhere;
-  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-@media (max-width: 768px){ .dp-more ul.gd-cards{ grid-template-columns: 1fr; } }
+/* 关联挂件 vs 普通推荐（2026-12-05 用户）：同一组件 .gd-link-card 两档。
+   is-key = 关联挂件（详情页→所属指南、指南页→所讲条目）：暖色底、标题大一号、箭头橙色。
+   is-mini = 普通推荐（详情页→同类条目、指南页→其他指南）：紧凑、标题一行、阴影更轻。 */
+.dp-guides.gd-cards{ margin: 22px 0 0; padding: 0; }
+.dp-more ul.gd-cards{ display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 8px; }
+.gd-link-card.is-key{
+  padding: 16px 16px; background: #FFF1DF;
+  box-shadow: 0 1px 3px rgba(180,83,9,.10), 0 6px 18px rgba(180,83,9,.10);
+}
+.gd-links.gd-cards .is-key .gd-link-k{ font-size: 12px; }
+.gd-links.gd-cards .is-key .gd-link-t{ font-size: 15.5px; font-weight: 750; }
+.gd-link-card.is-key .gd-link-i{ width: 13px; height: 13px; color: var(--caramel, #B45309); }
+.gd-link-card.is-mini{
+  min-height: 0; padding: 9px 12px; border-radius: 12px;
+  box-shadow: 0 1px 2px rgba(60,40,20,.05), 0 2px 8px rgba(60,40,20,.04);
+}
+.gd-links.gd-cards .is-mini .gd-link-k{ margin: 0 0 1px; font-size: 10.5px; }
+.gd-links.gd-cards .is-mini .gd-link-t{
+  font-size: 13px; font-weight: 600; line-height: 1.4;
+  display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.gd-link-card.is-mini .gd-link-i{ width: 9px; height: 9px; }
+@media (max-width: 768px){
+  .gd-links.gd-cards .is-mini .gd-link-t{ font-size: 13px; }
+  .gd-links.gd-cards .is-key .gd-link-t{ font-size: 15px; }
+  .dp-more ul.gd-cards{ grid-template-columns: 1fr; }
+}
