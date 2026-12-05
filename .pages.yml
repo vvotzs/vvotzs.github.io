@@ -71,6 +71,7 @@ content:
             - { value: "cuniq-esim-new-user-hk3-500mb", label: "[全球]CUniq eSIM新用户HK$3买500MB全球多地体验卡（1天，至12/31） · cuniq-esim-new-user-hk3-500mb" }
             - { value: "moontel-survey-free-esim", label: "[全球]Moontel做问卷换免费流量：完成首份问卷解锁永久eSIM · moontel-survey-free-esim" }
             - { value: "wajo-og-fo-invite", label: "[全球]Wajo Fo AI代办助理：走OG Fo邀请链接免费解锁不限任务与通话 · wajo-og-fo-invite" }
+            - { value: "manus-mexico-app-of-day-100k", label: "[墨西哥]Manus墨西哥App of the Day：活动期加赠100,000 credit… · manus-mexico-app-of-day-100k" }
             - { value: "ing-de-girokonto-200-dec2026", label: "[德区]ING Girokonto开户奖€200：连续2个月入账（12/15前开户） · ing-de-girokonto-200-dec2026" }
             - { value: "daytona-200-free-compute", label: "[全球]Daytona新号送$200沙盒额度：免绑卡、一次性 · daytona-200-free-compute" }
             - { value: "modelscope-notebook-free-cpu-gpu", label: "[中国区]魔搭Notebook免费算力：CPU长期免费＋GPU 36小时 · modelscope-notebook-free-cpu-gpu" }
