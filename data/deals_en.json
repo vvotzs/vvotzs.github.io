@@ -12794,5 +12794,22 @@
   ],
   "risk": "Application-only with unclear criteria, so acceptance is not guaranteed; xAI does not say how long Ultra lasts or whether it renews as a paid plan, so watch your billing.",
   "source": "Official Grok for Builders page, read 2026-12-05: for developers and open source maintainers; members get Ultra including Grok Build, Grok API, Grok, Grok Bot and X benefits"
+ },
+ "fireworks-nexus-pro-free-week": {
+  "title": "[Global] Fireworks Nexus Pro: one free week through a friend's invite (model routing for Claude Code/Codex), then $8/month",
+  "value": "1 free week of Nexus Pro (normally $8/month)",
+  "highlight": "Fireworks' model router Nexus: with a friend's invite you get a week of Pro free; Nexus Auto sends easy turns to open models hosted by Fireworks and hard ones to your own Claude or ChatGPT subscription",
+  "regions": "[Global] No region limit stated; you need an invite from a paying Nexus Pro user",
+  "content": "Nexus is Fireworks' model routing service. You connect coding tools such as Claude Code, Codex or Cursor through the Nexus CLI or Nexus Desktop and pick Nexus Auto, which chooses a model by difficulty: open-model turns count against the plan's included usage (a rolling window plus a monthly reset, paused when used up), while Anthropic and OpenAI turns use your own subscription or API billing. The Pro plan is $8/month for one seat. Fireworks' docs say a friend who claims your invitation gets a free week of Nexus Pro. This site does not provide an invite code.",
+  "conditions": "The free week is only available through someone's Invite & Earn link; there is no public claim page. Nexus accounts are separate from Fireworks platform accounts. Third-party pages say the trial needs a card and renews at $8/month unless cancelled in Billing.",
+  "steps": [
+   "Ask a paying Nexus Pro user for an invite link",
+   "Open it to claim the free week and create a Nexus account",
+   "Install the Nexus CLI or Nexus Desktop and run nexus login",
+   "Connect your coding tool and choose Nexus Auto",
+   "To avoid renewal, cancel under Billing at nexus.fireworks.ai"
+  ],
+  "risk": "You need someone else's invite; a card is required and it renews at $8/month if you forget to cancel; Pro does not let you pick open models directly, only through Nexus Auto; Claude and ChatGPT still need your own subscription.",
+  "source": "Official Fireworks docs, Plans and Accounts, read 2026-12-05: Pro $8/month, 1 seat; invited friends get a free week of Nexus Pro; cancelled plans run to the end of the period"
  }
 }
