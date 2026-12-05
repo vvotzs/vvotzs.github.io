@@ -2936,11 +2936,10 @@ def render_deal_page(deal: dict, en: dict, lang: str, today, en_map: dict, relat
 
       <div class="dp-actions">
         {''.join(acts)}
+        <div class="dp-vote">{vote_bar(deal_id)}</div>
         {aff_note_html}
       </div>
       {url_copy_html}
-
-      <div class="dp-vote">{vote_bar(deal_id)}</div>
     </article>
 
     {''.join(secs)}

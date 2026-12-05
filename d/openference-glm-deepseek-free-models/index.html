@@ -35,7 +35,7 @@
 <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="stylesheet" href="/assets/css/style.min.css?v=abd00d1e">
-<link rel="stylesheet" href="/assets/css/detail.min.css?v=2110333e">
+<link rel="stylesheet" href="/assets/css/detail.min.css?v=0290798d">
 <link rel="stylesheet" href="/assets/css/consent.min.css?v=acf6efb7">
 <meta name="dh-votes-base" content="https://script.google.com/macros/s/AKfycbytBigdTS4LTwtRh6K_jiTPXHOf-6MvljhVuYFDZ9VLfUuTmzgNqNATK_oX2UELJzCJTg/exec">
 <script type="application/ld+json">
@@ -168,8 +168,8 @@ width="30" height="30" decoding="async">
 <ul class="dp-facts dp-facts-2"><li><span>KYC 门槛</span><b>免 KYC</b></li><li><span>核验状态</span><b class="dp-ok"><svg class="ic3d vs-i" aria-hidden="true"><use href="#i-verified-shield"/></svg>已核验</b></li></ul>
 <div class="dp-actions">
 <a class="dp-btn mint" href="https://openference.com/free-ai-api" target="_blank" rel="noopener nofollow">前往官方活动页<svg class="i dp-ico" aria-hidden="true"><use href="#i-external"/></svg></a>
-</div>
 <div class="dp-vote"><div class="vote-bar" data-vote="openference-glm-deepseek-free-models"><button class="vb up" type="button" data-v="1" aria-pressed="false" aria-label="这条优惠有用"><span aria-hidden="true">👍</span><span class="vb-n" data-n="up"></span></button><button class="vb down" type="button" data-v="-1" aria-pressed="false" aria-label="这条优惠没用"><span aria-hidden="true">👎</span><span class="vb-n" data-n="down"></span></button></div></div>
+</div>
 </article>
 <section class="dp-sec"><h2>优惠内容</h2><ul class="dp-list"><li>Openference 官方免费模型页写明：GLM-5.3-Flash-Free（免费到 2026-12-04 UTC）与 DeepSeek-V4.1-Flash-1017-Free（免费到 2026-12-31 UTC）按每百万 token <strong>$0</strong> 计价，1M 上下文，支持图像/视频输入与工具调用</li><li>第三个 Inkling-2-Mini-Uncensored-Free 是 256K 上下文、支持图像与工具调用、免费到 2026-12-31 UTC。GLM 今天（12-04 UTC）是最后一天，之后只剩 DeepSeek 与 Inkling 两个免费模型。调用不吃套餐额度也不动余额。同一端点兼容 OpenAI（/v1/chat/completions）与 Anthropic（/v1/messages）两种格式。免费模型只接受流式请求（须带 stream:true，否则 400 streaming_required）</li><li>非订阅账户需余额至少 <strong>$1</strong>，否则 402 free_model_requires_credits。免费额度受独立 fair-use 限速，并发超限 429，每日额度用完返回 429 与 resets_at。</li></ul></section><section class="dp-sec is-how"><h2>怎么参与</h2><ul class="dp-chips" aria-label="参与资格"><li class="dp-chip"><span>可用平台</span><span class="dp-plats"><span class="dp-plat"><svg class="dp-plat-i" aria-hidden="true"><use href="#i-plat-web"/></svg>网页端</span></span></li><li class="dp-chip"><span>入金/消费</span><b>card</b></li></ul><ol class="dp-steps"><li>到 openference.com 注册账号，在控制台建 API Key</li><li>无订阅计划的话先充至少 $1 余额（免费调用不消耗）</li><li>把 base_url 设为 https://api.openference.com/v1，填 Key 后选 GLM-5.3-Flash-Free 或 DeepSeek-V4.1-Flash-1017-Free</li><li>请求务必带 stream:true（Cursor、Cline、Claude Code 等客户端默认流式）</li><li>12/4 与 12/31 前把要测的流程跑完，之后换付费模型</li></ol><div class="dp-req"><h3>前提条件</h3><ul class="dp-list dp-req-list"><li>需注册账号并建 API Key</li><li>免费模型必须流式调用</li><li>无订阅计划时账户余额须 ≥<strong>$1</strong>（不扣费，仅作门槛）</li><li>三个模型分别在 12/4、12/31、12/31 UTC 后下架（404 free_model_ended），不能长期依赖</li><li>受 fair-use 并发与每日上限限制。</li></ul></div></section><section class="dp-sec is-risk"><h2>风险提示</h2><ul class="dp-list dp-risk-list"><li>免费是限时的，到期模型直接下架，别把长期流程押在上面</li><li>无计划账户要先放 $1 余额，容易被误以为免费也要付费</li><li>只支持流式，非流式客户端会 400</li><li>GLM 只到 12/4 UTC，之后调用返回 404 free_model_ended，要换 DeepSeek 或 Inkling</li><li>Inkling 上下文 256K，超长文档用 DeepSeek</li><li>有并发与每日上限，批量跑任务容易撞 429</li></ul></section>
 <section class="dp-sec dp-meta-sec">

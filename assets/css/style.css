@@ -4929,3 +4929,6 @@ html[lang="en"] .gd-points b::after{ content: ": "; }
 .how-field .how-note{ margin: 4px 0 0; font-size: 12.5px; line-height: 1.55; color: var(--ink-3); }
 
 .how-steps .how-elig{display:block;margin-top:2px;font-size:.92em;color:var(--muted,#7a6f66)}
+/* 详情页：赞/踩与「前往官方活动页」并排（2026-12-05 用户） */
+.dp-actions{ align-items: center; }
+.dp-actions .dp-vote{ margin-top: 0; }

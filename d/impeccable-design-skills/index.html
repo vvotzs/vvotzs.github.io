@@ -35,7 +35,7 @@
 <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="stylesheet" href="/assets/css/style.min.css?v=abd00d1e">
-<link rel="stylesheet" href="/assets/css/detail.min.css?v=2110333e">
+<link rel="stylesheet" href="/assets/css/detail.min.css?v=0290798d">
 <link rel="stylesheet" href="/assets/css/consent.min.css?v=acf6efb7">
 <meta name="dh-votes-base" content="https://script.google.com/macros/s/AKfycbytBigdTS4LTwtRh6K_jiTPXHOf-6MvljhVuYFDZ9VLfUuTmzgNqNATK_oX2UELJzCJTg/exec">
 <script type="application/ld+json">
@@ -201,8 +201,8 @@ width="30" height="30" decoding="async">
 <ul class="dp-facts dp-facts-2"><li><span>KYC 门槛</span><b>免 KYC</b></li><li><span>核验状态</span><b class="dp-ok"><svg class="ic3d vs-i" aria-hidden="true"><use href="#i-verified-shield"/></svg>已核验</b></li></ul>
 <div class="dp-actions">
 <a class="dp-btn mint" href="https://github.com/pbakaus/impeccable" target="_blank" rel="noopener nofollow">前往官方活动页<svg class="i dp-ico" aria-hidden="true"><use href="#i-external"/></svg></a>
-</div>
 <div class="dp-vote"><div class="vote-bar" data-vote="impeccable-design-skills"><button class="vb up" type="button" data-v="1" aria-pressed="false" aria-label="这条优惠有用"><span aria-hidden="true">👍</span><span class="vb-n" data-n="up"></span></button><button class="vb down" type="button" data-v="-1" aria-pressed="false" aria-label="这条优惠没用"><span aria-hidden="true">👎</span><span class="vb-n" data-n="down"></span></button></div></div>
+</div>
 </article>
 <section class="dp-sec"><h2>优惠内容</h2><p>Impeccable 是给编码代理用的设计词汇表：在项目根目录跑 npx impeccable install，重载代理后执行 /impeccable init，它会读代码并写出 PRODUCT.md，之后的每条指令都按这份上下文工作。24 个指令分四组：steer（bolder、quieter、distill、colorize、typeset、layout、animate、delight、overdrive）、review（critique、audit）、finish（polish、harden、clarify、adapt、optimize、onboard）、iterate（live、generate）与 setup（shape、init、document、extract）。62 条确定性规则专门抓 Inter 字体、紫蓝渐变、卡片套卡片、彩色底灰字这类 AI 模板味，也查内边距过窄与标题跳级，纯规则、不用 LLM。CLI 可单独跑：npx impeccable detect src/ 或直接扫线上页面，支持 --json、--github 与 --sarif。</p></section><section class="dp-sec is-how"><h2>怎么参与</h2><ul class="dp-chips" aria-label="参与资格"><li class="dp-chip"><span>身份验证</span><b>无需身份资料</b></li><li class="dp-chip"><span>可用平台</span><span class="dp-plats"><span class="dp-plat"><svg class="dp-plat-i" aria-hidden="true"><use href="#i-plat-desktop"/></svg>桌面端</span></span></li></ul><ol class="dp-steps"><li>在项目根目录运行 npx impeccable install，重载编码工具</li><li>在代理里跑 /impeccable init，按提示补齐 PRODUCT.md</li><li>用 /impeccable critique、audit 出评分与 P0–P3 问题，再 polish</li><li>要在 CI 拦住新问题就跑 npx impeccable detect --sarif src/</li></ol><div class="dp-req"><h3>前提条件</h3><ul class="dp-list dp-req-list"><li>要有 Node/npx 与支持的编码代理（Claude Code、Cursor、Codex CLI、Copilot、Gemini CLI、OpenCode 等）</li><li>install 会改项目配置并装 hook，先看清它写了什么</li><li>live 模式只在本地 checkout 用，别注入线上站</li><li>62 条规则是启发式，误报要人工判断。</li></ul></div></section><section class="dp-sec is-risk"><h2>风险提示</h2><ul class="dp-list dp-risk-list"><li>安装会写入技能与 hook 配置，先看清改动再提交</li><li>62 条规则是静态启发式，会有误报，最终仍要人看</li><li>live 模式只改本地 checkout，别对线上站开</li><li>项目迭代快，指令与规则数量会变</li></ul></section>
 <section class="dp-sec dp-meta-sec">

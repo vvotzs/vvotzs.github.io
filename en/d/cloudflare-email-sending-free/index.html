@@ -35,7 +35,7 @@
 <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="stylesheet" href="/assets/css/style.min.css?v=abd00d1e">
-<link rel="stylesheet" href="/assets/css/detail.min.css?v=2110333e">
+<link rel="stylesheet" href="/assets/css/detail.min.css?v=0290798d">
 <link rel="stylesheet" href="/assets/css/consent.min.css?v=acf6efb7">
 <meta name="dh-votes-base" content="https://script.google.com/macros/s/AKfycbytBigdTS4LTwtRh6K_jiTPXHOf-6MvljhVuYFDZ9VLfUuTmzgNqNATK_oX2UELJzCJTg/exec">
 <script type="application/ld+json">
@@ -201,8 +201,8 @@ width="30" height="30" decoding="async">
 <ul class="dp-facts dp-facts-2"><li><span>KYC</span><b>No KYC</b></li><li><span>Verification</span><b class="dp-ok"><svg class="ic3d vs-i" aria-hidden="true"><use href="#i-verified-shield"/></svg>Verified</b></li></ul>
 <div class="dp-actions">
 <a class="dp-btn mint" href="https://developers.cloudflare.com/email-service/platform/pricing/" target="_blank" rel="noopener nofollow">Open the official offer<svg class="i dp-ico" aria-hidden="true"><use href="#i-external"/></svg></a><a class="dp-btn ghost" href="https://developers.cloudflare.com/changelog/post/2026-11-24-email-sending-workers-free/" target="_blank" rel="noopener noreferrer">Source post<svg class="i dp-ico" aria-hidden="true"><use href="#i-external"/></svg></a>
-</div>
 <div class="dp-vote"><div class="vote-bar" data-vote="cloudflare-email-sending-free"><button class="vb up" type="button" data-v="1" aria-pressed="false" aria-label="This deal is useful"><span aria-hidden="true">👍</span><span class="vb-n" data-n="up"></span></button><button class="vb down" type="button" data-v="-1" aria-pressed="false" aria-label="This deal is not useful"><span aria-hidden="true">👎</span><span class="vb-n" data-n="down"></span></button></div></div>
+</div>
 </article>
 <section class="dp-sec"><h2>What you get</h2><ul class="dp-list"><li>Since 24 November 2026 Email Sending is available on the Workers Free plan: onboard a sending domain to Email Service, then send to verified destination addresses in your account through the Workers binding, REST API or SMTP for alerts, reports and notifications without paying or adding a card. Sends to verified addresses are free on every plan and do not count toward the monthly quota or daily limit</li><li>sending to unverified recipients requires Workers Paid (3,000 emails a month included, then <strong>$0.35</strong> per 1,000).</li></ul></section><section class="dp-sec is-how"><h2>How to join</h2><ol class="dp-steps"><li>Register with Cloudflare and onboard a sending domain to Email Service</li><li>Verify your own destination addresses in the account</li><li>Send with env.EMAIL.send() in a Worker, the REST API or SMTP</li><li>Upgrade to Workers Paid when you need to email any user</li></ol><div class="dp-req"><h3>Requirements</h3><ul class="dp-list dp-req-list"><li>On the free plan only verified destination addresses in the account receive mail</li><li>one unverified address in to/cc/bcc rejects the whole message (E_RECIPIENT_PLAN_RESTRICTED / 403 / 550 5.7.1)</li><li>arbitrary recipients need Workers Paid.</li></ul></div></section><section class="dp-sec is-risk"><h2>Watch out</h2><ul class="dp-list dp-risk-list"><li>Only addresses you verified can receive mail, so user-facing notifications need a paid plan</li><li>No delivery SLA on the free tier</li><li>Cloudflare forbids bulk spam and suspends abusers</li><li>One unverified recipient fails the whole message</li></ul></section>
 <section class="dp-sec dp-meta-sec">
