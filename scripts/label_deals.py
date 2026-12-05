@@ -136,6 +136,7 @@ KYC.update(
         "lg-exaone-25-free-api": "cn_ok_extra",
         "pickle-ai-free-agent-jpkr": "cn_ok_extra",
         "qiniu-conatus-free-100m-daily": "cn_ok",
+        "opencsg-newuser-30-token-voucher": "cn_ok",
         "baidu-qianfan-1m-free-tokens": "cn_ok",
         "qianfan-20-voucher-nov2026": "cn_ok",
         "tencent-tokenhub-new-user-pack": "cn_ok",

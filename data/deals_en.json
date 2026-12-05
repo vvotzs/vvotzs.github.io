@@ -12744,5 +12744,22 @@
   ],
   "risk": "Unclear region rules, so users outside Mexico may not qualify; value and expiry of the credits are not stated; changing your IP with a proxy may break the terms of service.",
   "source": "Official Manus event page, read 2026-12-05: Mexico App of the Day, Dec 4 15:00 to Dec 7 15:00 UTC, Online - Mexico, 100,000 extra credits"
+ },
+ "opencsg-newuser-30-token-voucher": {
+  "title": "[China]OpenCSG community: 30 yuan token voucher + one-month CSGLite for verified new users, plus 20 tokens for joining the Yancheng hackathon (by Jan 8)",
+  "brand_en": "OpenCSG",
+  "highlight": "Register and pass real-name verification to get a 30 yuan token voucher and a one-month CSGLite subscription automatically; signing up for the Yancheng hackathon adds a 20-token voucher; vouchers pay for model API calls on the OpenAI-compatible gateway",
+  "regions": "[China] Chinese platform, real-name verification required (ID requirements unconfirmed)",
+  "value": "30 yuan token voucher + one-month CSGLite subscription (list price CNY 39 per OpenCSG), plus a 20-token voucher for joining the hackathon",
+  "content": "OpenCSG offers two token vouchers. New users who register and pass real-name verification automatically get a 30 yuan token voucher and a one-month CSGLite subscription (list price CNY 39 per OpenCSG); the announcement gives no end date. Registering for the Open Gravity OPC Pioneer Challenge (Yancheng) adds a 20-token voucher; it is open nationwide to individuals or teams of 2-4, with registration closing at 18:00 Beijing time. Token vouchers are model vouchers: they cover model API calls by validity, remaining credit and eligible models, not dedicated-instance compute. The gateway is OpenAI-compatible at https://opencsg.com/aigateway/v1. CSGLite is a desktop tool for running models locally.",
+  "conditions": "The new-user voucher requires passing real-name verification under Account Settings; the hackathon voucher requires signing in, registering, binding a project main account and submitting team details plus a 300-500 character project brief, with incomplete applications queued for vouchers by the time they are completed; bulk sign-ups with disposable email addresses are excluded.",
+  "steps": [
+   "Open opencsg.com and register via Login/Register in the top right",
+   "Complete real-name verification under Account Settings; the 30 yuan voucher and one-month CSGLite subscription arrive automatically once approved",
+   "Optional: sign in, register on the Yancheng hackathon page, bind a project main account and submit team details and a 300-500 character brief to get the 20-token registration voucher",
+   "Create an API key (prefix gw-sk-) under Account Settings -> API Keys, set the base URL to https://opencsg.com/aigateway/v1 and copy the model name from the example request in the API market"
+  ],
+  "risk": "OpenCSG does not state voucher validity (the submission says 3 months, unconfirmed); review and delivery time for the 20-token hackathon voucher is not stated (the submission says 3 days, unconfirmed), and the event page says amounts and validity follow the official issuing page, with vouchers queued by application completion time; whether verification requires a mainland China ID or phone number is unconfirmed; eligible models are not listed, so check the voucher in the console (unconfirmed); the exact CSGLite tier and benefits are unconfirmed (the site lists Enterprise monthly at CNY 39); the 30 yuan new-user offer appears only in the Nov 13 announcement and the homepage banner now promotes the hackathon instead, so whether it is still issued is unconfirmed; API calls hit 429 queueing in November.",
+  "source": "OpenCSG official apology and remedy announcement (Nov 13, 2026: item 7 gives verified new users a 30 yuan token voucher plus one-month CSGLite, list price CNY 39, credited instantly; item 6 explains CSGLite; API address) + homepage banner and Yancheng hackathon page (read Dec 5, 2026: 20 tokens for registering; event Dec 3, 2026 to Jan 8, 2027 18:00 Beijing time; individuals or teams of 2-4; CNY 500,000 pre-tax prizes) + official docs Billing (model voucher rules) and Profile (real-name verification) + visitor submission (Dec 5, 2026, invite parameter removed)"
  }
 }

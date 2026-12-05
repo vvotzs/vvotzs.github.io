@@ -971,6 +971,7 @@ KEEP_EXTRA = {
     "rikkahub-android-llm-client",
     "simhub-esim-reader-vowifi",
     "ipv64-free-dyndns", "kiroween-2026-4000-credits",
+    "opencsg-newuser-30-token-voucher",
     # 2026-12-03 软件 / 云 / AI 条目（平台徽标与资格字段需保留）
     "microsoft-ai-agents-for-beginners", "anthropics-agent-skills-repo",
     "wallstreet-explainer-skill", "pocketpal-ai-offline",
