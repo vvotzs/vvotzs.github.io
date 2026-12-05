@@ -1,93 +1,5 @@
 [
  {
-  "id": "winxdvd-christmas-giveaway-2026",
-  "dedup_key": "winxdvd|software|global|christmas-giveaway-2026",
-  "title": "[全球]WinXDVD圣诞赠送2026：22款正版软件免费领（$1,029，两轮至12/28）",
-  "brand": "WinXDVD",
-  "domain": "winxdvd.com",
-  "category": "software",
-  "value": "22 款软件总值 $1,029",
-  "value_num": 1029,
-  "value_expected": 1029,
-  "cost": "真正免费",
-  "highlight": "Digiarty 联合 13 个品牌分两轮送 22 款 Windows 软件，填邮箱就领授权；每款每天限 1,000 份",
-  "regions": "[全球] 线上领取，需有效邮箱；Windows 软件",
-  "start": "2026-12-01",
-  "end": "2026-12-28",
-  "content": "WinXDVD（Digiarty）2026 圣诞大赠送：和 13 个软件品牌一起送 22 款正版 Windows 软件，官方标称总值 $1,029。第一轮 12/1–12/14（WinX MediaTrans 终身版、Glary Utilities Pro、Ashampoo Backup Pro 26、Ashampoo Snap 17、Driver Booster、PDFolio 等 11 款），第二轮 12/15–12/28 上新（头牌 WinX DVD Copy Pro）。页面上的 $39.95 Winxvideo AI 是付费促销，不用买。",
-  "conditions": "填有效邮箱解锁；每款每天限量（MediaTrans 每天 1,000 份），先到先得；多数赠品无免费升级，部分授权只有 6 或 12 个月。",
-  "steps": [
-   "电脑打开 winxdvd.com/giveaway/advent-calendar.htm",
-   "填邮箱解锁活动，挑想要的软件点领取",
-   "按页面或邮件给的授权码下载安装，第三方软件按其注册页激活",
-   "12/15 再回来领第二轮"
-  ],
-  "url": "https://www.winxdvd.com/giveaway/advent-calendar.htm",
-  "source": "WinXDVD 官方圣诞赠送页 2026-12-05 实读：22 款、$1,029、13 个合作品牌、第一轮 12/1–14 进行中、第二轮 12/15–28；MediaTrans 每天 1,000 份",
-  "risk": "赠品版一般不含免费升级；部分授权有期限；领取会收营销邮件；只限 Windows。",
-  "added_at": "Sat 2026-12-05 4:35 PM (UTC+08:00)",
-  "verified": true,
-  "last_verified": "2026-12-05",
-  "added": "2026-12-05",
-  "status": "active",
-  "kyc_level": "none",
-  "utility": 2,
-  "identity_requirement": "email",
-  "residency_requirement": "none",
-  "platform_requirement": [
-   "windows"
-  ],
-  "phone_requirement": "none",
-  "funding_requirement": "none",
-  "geo_restriction": [
-   "GLOBAL"
-  ]
- },
- {
-  "id": "wisecleaner-christmas-giveaway-2026",
-  "dedup_key": "wisecleaner|software|global|christmas-giveaway-2026",
-  "title": "[全球]WiseCleaner圣诞赠送2026：11款付费软件每3天送一款（$435.63，至2027/1/2）",
-  "brand": "WiseCleaner",
-  "domain": "wisecleaner.com",
-  "category": "software",
-  "value": "11 款软件总值 $435.63",
-  "value_num": 435,
-  "value_expected": 435,
-  "cost": "真正免费",
-  "highlight": "WiseCleaner 联合 11 个品牌，每 3 天放一款付费 Windows 软件，分享活动页后填邮箱领授权",
-  "regions": "[全球] 线上领取，需有效邮箱；Windows 软件",
-  "start": "2026-12-01",
-  "end": "2027-01-02",
-  "content": "WiseCleaner 2026 圣诞赠送：和 11 个软件品牌合作送 11 款付费 Windows 软件，官方标称总值 $435.63。每 3 天换一款，只能在当期窗口领：12/1–3 Ashampoo Snap 17，12/4–6 Hasleo WinToUSB，之后还有 Magic Recovery Key、AOMEI Backupper、VideoProc Converter AI 等。授权发到邮箱。",
-  "conditions": "需先点 Facebook 或 X 分享活动页，再选当期软件填邮箱；每款只在自己的 3 天窗口内可领；部分授权为 1 年版，需在指定日期前激活。",
-  "steps": [
-   "打开 wisecleaner.com/cp/christmas2026/xmasgw.html",
-   "点 Facebook 或 X 按钮分享活动页",
-   "选当期可领的软件，填邮箱收授权",
-   "每 3 天回来领下一款，收到后按邮件期限激活"
-  ],
-  "url": "https://www.wisecleaner.com/cp/christmas2026/xmasgw.html",
-  "source": "WiseCleaner 官方圣诞赠送页 2026-12-05 实读：11 款、$435.63、分享后填邮箱、活动至 2027-01-02；WiseCleaner X 账号 12/4 公布第 2 款 Hasleo WinToUSB（12/4–6）",
-  "risk": "每款只有 3 天窗口，错过不补；部分为 1 年授权且须按期激活；需要用社交账号分享；只限 Windows。",
-  "added_at": "Sat 2026-12-05 4:35 PM (UTC+08:00)",
-  "verified": true,
-  "last_verified": "2026-12-05",
-  "added": "2026-12-05",
-  "status": "active",
-  "kyc_level": "none",
-  "utility": 1,
-  "identity_requirement": "email",
-  "residency_requirement": "none",
-  "platform_requirement": [
-   "windows"
-  ],
-  "phone_requirement": "none",
-  "funding_requirement": "none",
-  "geo_restriction": [
-   "GLOBAL"
-  ]
- },
- {
   "id": "gnoland-gnome-tavern-hackathon",
   "dedup_key": "gno-land|crypto|global|gnome-tavern-hackathon",
   "title": "[全球]Gno.land「Gnome Tavern」黑客松：$20,000奖池（GNOT发放）",
@@ -598,6 +510,50 @@
   "added": "2026-12-02",
   "added_at": "2026-12-02T13:33:08+08:00",
   "end": ""
+ },
+ {
+  "id": "winxdvd-christmas-giveaway-2026",
+  "dedup_key": "winxdvd|software|global|christmas-giveaway-2026",
+  "title": "[全球]WinXDVD圣诞赠送2026：22款正版软件免费领（$1,029，两轮至12/28）",
+  "brand": "WinXDVD",
+  "domain": "winxdvd.com",
+  "category": "software",
+  "value": "22 款软件总值 $1,029",
+  "value_num": 1029,
+  "value_expected": 1029,
+  "cost": "真正免费",
+  "highlight": "Digiarty 联合 13 个品牌分两轮送 22 款 Windows 软件，填邮箱就领授权；每款每天限 1,000 份",
+  "regions": "[全球] 线上领取，需有效邮箱；Windows 软件",
+  "start": "2026-12-01",
+  "end": "2026-12-28",
+  "content": "WinXDVD（Digiarty）2026 圣诞大赠送：和 13 个软件品牌一起送 22 款正版 Windows 软件，官方标称总值 $1,029。第一轮 12/1–12/14（WinX MediaTrans 终身版、Glary Utilities Pro、Ashampoo Backup Pro 26、Ashampoo Snap 17、Driver Booster、PDFolio 等 11 款），第二轮 12/15–12/28 上新（头牌 WinX DVD Copy Pro）。页面上的 $39.95 Winxvideo AI 是付费促销，不用买。",
+  "conditions": "填有效邮箱解锁；每款每天限量（MediaTrans 每天 1,000 份），先到先得；多数赠品无免费升级，部分授权只有 6 或 12 个月。",
+  "steps": [
+   "电脑打开 winxdvd.com/giveaway/advent-calendar.htm",
+   "填邮箱解锁活动，挑想要的软件点领取",
+   "按页面或邮件给的授权码下载安装，第三方软件按其注册页激活",
+   "12/15 再回来领第二轮"
+  ],
+  "url": "https://www.winxdvd.com/giveaway/advent-calendar.htm",
+  "source": "WinXDVD 官方圣诞赠送页 2026-12-05 实读：22 款、$1,029、13 个合作品牌、第一轮 12/1–14 进行中、第二轮 12/15–28；MediaTrans 每天 1,000 份",
+  "risk": "赠品版一般不含免费升级；部分授权有期限；领取会收营销邮件；只限 Windows。",
+  "added_at": "2026-12-05T00:00:00+08:00",
+  "verified": true,
+  "last_verified": "2026-12-05",
+  "added": "2026-12-05",
+  "status": "active",
+  "kyc_level": "none",
+  "utility": 2,
+  "identity_requirement": "email",
+  "residency_requirement": "none",
+  "platform_requirement": [
+   "windows"
+  ],
+  "phone_requirement": "none",
+  "funding_requirement": "none",
+  "geo_restriction": [
+   "GLOBAL"
+  ]
  },
  {
   "id": "quote-trade-alphaleague-paper",
@@ -1385,6 +1341,50 @@
    "US"
   ],
   "utility": 0
+ },
+ {
+  "id": "wisecleaner-christmas-giveaway-2026",
+  "dedup_key": "wisecleaner|software|global|christmas-giveaway-2026",
+  "title": "[全球]WiseCleaner圣诞赠送2026：11款付费软件每3天送一款（$435.63，至2027/1/2）",
+  "brand": "WiseCleaner",
+  "domain": "wisecleaner.com",
+  "category": "software",
+  "value": "11 款软件总值 $435.63",
+  "value_num": 435,
+  "value_expected": 435,
+  "cost": "真正免费",
+  "highlight": "WiseCleaner 联合 11 个品牌，每 3 天放一款付费 Windows 软件，分享活动页后填邮箱领授权",
+  "regions": "[全球] 线上领取，需有效邮箱；Windows 软件",
+  "start": "2026-12-01",
+  "end": "2027-01-02",
+  "content": "WiseCleaner 2026 圣诞赠送：和 11 个软件品牌合作送 11 款付费 Windows 软件，官方标称总值 $435.63。每 3 天换一款，只能在当期窗口领：12/1–3 Ashampoo Snap 17，12/4–6 Hasleo WinToUSB，之后还有 Magic Recovery Key、AOMEI Backupper、VideoProc Converter AI 等。授权发到邮箱。",
+  "conditions": "需先点 Facebook 或 X 分享活动页，再选当期软件填邮箱；每款只在自己的 3 天窗口内可领；部分授权为 1 年版，需在指定日期前激活。",
+  "steps": [
+   "打开 wisecleaner.com/cp/christmas2026/xmasgw.html",
+   "点 Facebook 或 X 按钮分享活动页",
+   "选当期可领的软件，填邮箱收授权",
+   "每 3 天回来领下一款，收到后按邮件期限激活"
+  ],
+  "url": "https://www.wisecleaner.com/cp/christmas2026/xmasgw.html",
+  "source": "WiseCleaner 官方圣诞赠送页 2026-12-05 实读：11 款、$435.63、分享后填邮箱、活动至 2027-01-02；WiseCleaner X 账号 12/4 公布第 2 款 Hasleo WinToUSB（12/4–6）",
+  "risk": "每款只有 3 天窗口，错过不补；部分为 1 年授权且须按期激活；需要用社交账号分享；只限 Windows。",
+  "added_at": "2026-12-05T00:00:00+08:00",
+  "verified": true,
+  "last_verified": "2026-12-05",
+  "added": "2026-12-05",
+  "status": "active",
+  "kyc_level": "none",
+  "utility": 1,
+  "identity_requirement": "email",
+  "residency_requirement": "none",
+  "platform_requirement": [
+   "windows"
+  ],
+  "phone_requirement": "none",
+  "funding_requirement": "none",
+  "geo_restriction": [
+   "GLOBAL"
+  ]
  },
  {
   "id": "okx-new-user-bonus",
