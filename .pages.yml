@@ -69,9 +69,13 @@ content:
             - { value: "aws-activate-credits", label: "[全球]AWS Activate初创额度：自筹资金最高$5,000，经投资机构申请最高$200… · aws-activate-credits" }
             - { value: "gcp-always-free-e2-micro", label: "[全球]Google Cloud永久免费：1台e2-micro+30GB标准盘（限3个美国区域） · gcp-always-free-e2-micro" }
             - { value: "vodafone-de-callya-classic-esim", label: "[德区]Vodafone德国CallYa Classic预付eSIM：0€开卡、0月租、+49… · vodafone-de-callya-classic-esim" }
+            - { value: "devin-for-startups-15k-credits", label: "[全球]Devin for Startups：初创申请通过送$15,000额度，另有最高$50… · devin-for-startups-15k-credits" }
             - { value: "winxdvd-christmas-giveaway-2026", label: "[全球]WinXDVD圣诞赠送2026：22款正版软件免费领（$1,029，两轮至12/28） · winxdvd-christmas-giveaway-2026" }
             - { value: "wisecleaner-christmas-giveaway-2026", label: "[全球]WiseCleaner圣诞赠送2026：11款付费软件每3天送一款（$435.63，至… · wisecleaner-christmas-giveaway-2026" }
+            - { value: "opencsg-newuser-30-token-voucher", label: "[中国区]OpenCSG传神社区：新用户实名送30元Token券+CSGLite月订阅，报名盐… · opencsg-newuser-30-token-voucher" }
             - { value: "cuniq-esim-new-user-hk3-500mb", label: "[全球]CUniq eSIM新用户HK$3买500MB全球多地体验卡（1天，至12/31） · cuniq-esim-new-user-hk3-500mb" }
+            - { value: "fireworks-nexus-pro-free-week", label: "[全球]Fireworks Nexus Pro：好友邀请可免费用一周（模型路由，接Claude… · fireworks-nexus-pro-free-week" }
+            - { value: "grok-builders-ultra", label: "[全球]xAI「Grok for Builders」：开发者与开源维护者申请，入选送Ultra… · grok-builders-ultra" }
             - { value: "moontel-survey-free-esim", label: "[全球]Moontel做问卷换免费流量：完成首份问卷解锁永久eSIM · moontel-survey-free-esim" }
             - { value: "wajo-og-fo-invite", label: "[全球]Wajo Fo AI代办助理：走OG Fo邀请链接免费解锁不限任务与通话 · wajo-og-fo-invite" }
             - { value: "manus-mexico-app-of-day-100k", label: "[墨西哥]Manus墨西哥App of the Day：活动期加赠100,000 credit… · manus-mexico-app-of-day-100k" }
@@ -395,7 +399,7 @@ content:
             - { value: "bot-hosting-net-free-panel", label: "[全球]bot-hosting.net免费面板机：256MB/任意运行时（Node、Pytho… · bot-hosting-net-free-panel" }
             - { value: "saily-us-number-annual", label: "[美区]Saily美国+1号码：年付$11.99起，收短信不限量（App内云开） · saily-us-number-annual" }
             - { value: "sosim-hk-esim-33-number", label: "[香港]3HK SoSIM eSIM：HK$33云开+852号码（50GB/30天），保号增值… · sosim-hk-esim-33-number" }
-            - { value: "dito-esim-cloud-number-63", label: "[菲区]DITO可云开eSIM：₱99拿+63真号码，年保号约₱10–20（大陆可收短信） · dito-esim-cloud-number-63" }
+            - { value: "dito-esim-cloud-number-63", label: "[菲区]DITO可云开eSIM：₱99拿+63实体号码，年保号约₱10–20（大陆可收短信） · dito-esim-cloud-number-63" }
             - { value: "singlife-nomad-free-1gb-esim", label: "[新加坡]Singlife旅险×Nomad：投保免费送1GB全球eSIM（至12/31） · singlife-nomad-free-1gb-esim" }
             - { value: "wio-creators-12-months-free", label: "[阿联酋]Wio「创作者套餐」：商业账户12个月免月费（促销码WIOCREATE） · wio-creators-12-months-free" }
             - { value: "adcb-emirati-youth-ai-cashback", label: "[阿联酋]ADCB Emirati Youth：AI订阅返现最高AED 400+迎新AED 3… · adcb-emirati-youth-ai-cashback" }
