@@ -2483,8 +2483,9 @@ def render_deal_page(deal: dict, en: dict, lang: str, today, en_map: dict, relat
         secs.append(block(ui("dp_highlight"), f'<p class="dp-lead">{e(highlight)}</p>'))
     if content:
         secs.append(block(ui("dp_content"), prose_html(content)))
-    cond_html = prose_html(conditions) if conditions else ""
-    # 参与资格：Bank / eSIM 的行内资格字段渲染成 <dl>，只出非默认值；
+    # 2026-12-05 Jun：「参与条件」「参与步骤」两张卡合成一张「怎么参与」，避免元素轰炸——
+    # 先一行资格小标签（原 <dl> 表格），再步骤，条件压成小字「前提」要点放最后。
+    # 参与资格：Bank / eSIM 的行内资格字段，只出非默认值；
     # 标签与取值都走 scripts/eligibility.py 的枚举表，英文页天然零 CJK。
     elig_entries = eligibility_entries(deal, is_en)
     # 平台徽标只在该页真的用到时才塞进 sprite，其余详情页一张不增
@@ -2493,18 +2494,22 @@ def render_deal_page(deal: dict, en: dict, lang: str, today, en_map: dict, relat
         "plat-" + key for _, _, badges in elig_entries if badges for key, _ in badges
     ))
     dp_icon_keys += used_plats
+    how_html = ""
     if elig_entries:
-        rows_html = []
+        chips = []
         for label, value, badges in elig_entries:
-            # 可用平台：有徽标就把「图标 + 文字」紧挨排成一行，其余行仍是纯文字
-            cell = f'<span class="dp-plats">{plat_badges(badges)}</span>' if badges else e(value)
-            rows_html.append(f'<div class="dp-elig-row"><dt>{e(label)}</dt><dd>{cell}</dd></div>')
-        elig_html = "".join(rows_html)
-        cond_html += f'<dl class="dp-elig">{elig_html}</dl>'
-    # 参与条件文字 + 参与资格清单合成一张「参与条件」卡（体检 #6）
-    if cond_html:
-        secs.append(block(ui("f_conditions"), cond_html, "is-elig" if elig_entries else ""))
-    secs.append(block(ui("f_steps"), f'<ol class="dp-steps">{steps_html}</ol>'))
+            cell = f'<span class="dp-plats">{plat_badges(badges)}</span>' if badges else f"<b>{e(value)}</b>"
+            chips.append(f'<li class="dp-chip"><span>{e(label)}</span>{cell}</li>')
+        how_html += f'<ul class="dp-chips" {al(*U["dp_elig_aria"])}>{"".join(chips)}</ul>'
+    how_html += f'<ol class="dp-steps">{steps_html}</ol>'
+    if conditions:
+        reqs = _split_prose_bullets(conditions) or [conditions]
+        if len(reqs) == 1 and len(conditions) > 60:
+            # 只用句号串起来的长段：按句切
+            reqs = [r for r in re.split(r"(?<=[。！？])|(?<=[a-z0-9)%]\.)\s+(?=[A-Z])", conditions) if r and r.strip()]
+        lis = "".join(f"<li>{_bold_amounts(e(r.strip()))}</li>" for r in reqs)
+        how_html += f'<div class="dp-req"><h3>{ui("dp_req")}</h3><ul class="dp-list dp-req-list">{lis}</ul></div>'
+    secs.append(block(ui("dp_how"), how_html, "is-how"))
     if risk:
         # 风险提示按「；」拆成要点，正文用常规色（体检 #7）
         risk_parts = [r.strip(" 。.") for r in re.split(r"[；;]", risk) if r.strip(" 。.")]

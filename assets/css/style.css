@@ -4887,3 +4887,19 @@ html[lang="en"] .gd-points b::after{ content: ": "; }
 @media (max-width: 768px){
   .gd-links.gd-refs li, .gd-links.gd-refs li:last-child{ padding: 2px 0 2px 12px; font-size: 13px; line-height: 1.55; }
 }
+
+/* 2026-12-05 详情页「怎么参与」：条件 + 步骤合成一张卡，资格收成一行小标签，条件压成小字 */
+.dp-chips{ list-style: none; margin: 0 0 9px; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.dp-chip{ display: inline-flex; align-items: center; gap: 5px; padding: 3px 9px; border-radius: 999px;
+  background: var(--amber-soft, #FFF4E5); border: 1px solid var(--line); font-size: 11.6px; line-height: 1.5; color: var(--ink-3, #8a7a6a); }
+.dp-chip b{ font-weight: 600; color: var(--ink); }
+.dp-chip .dp-plats{ padding: 0; gap: 4px; }
+.dp-req{ margin-top: 10px; padding-top: 8px; border-top: 1px dashed var(--line); }
+.dp-req h3{ margin: 0 0 3px; font-size: 11.6px; font-weight: 650; color: var(--ink-3, #8a7a6a); letter-spacing: .02em; }
+.dp-req-list{ margin: 0; padding-left: 16px; font-size: 12.2px; color: var(--ink-3, #8a7a6a); }
+.dp-req-list li{ line-height: 1.6; margin-bottom: 1px; }
+.dp-req-list li strong{ color: var(--ink-2); font-weight: 600; }
+@media (max-width: 480px){
+  .dp-chip{ font-size: 11.2px; padding: 2.5px 8px; }
+  .dp-req-list{ font-size: 11.8px; }
+}

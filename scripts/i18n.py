@@ -175,6 +175,9 @@ U: dict[str, tuple[str, str]] = {
     "f_regions": ("适用地区", "Regions"),
     "f_period": ("开始及截止时间", "Starts & ends"),
     "f_steps": ("参与步骤", "Steps"),
+    "dp_how": ("怎么参与", "How to join"),
+    "dp_req": ("前提条件", "Requirements"),
+    "dp_elig_aria": ("参与资格", "Eligibility"),
     "f_link": ("官方活动链接", "Official link"),
     # 「官方活动链接」那一行：网址本身改成点按复制（2026-11-23），这三个是它的无障碍名与吐司文案
     "url_copy_aria": ("点按复制官方活动链接", "Tap to copy the official link"),
