@@ -12685,10 +12685,10 @@
  "cuniq-esim-new-user-hk3-500mb": {
   "title": "[Global] CUniq eSIM new users: 500MB global multi-area trial for HK$3 (1 day, until 12/31)",
   "highlight": "China Unicom Hong Kong's CUniq eSIM welcome offer: new users get their first global multi-area eSIM (80+ areas) for HK$3, 500MB for 1 day",
-  "regions": "[Global] 80+ countries and areas",
+  "regions": "[Global] 80+ countries and areas (not mainland China)",
   "value": "500MB / 1 day · HK$3",
   "content": "CUniq eSIM (China Unicom Hong Kong) welcome offer: during the promotion, new customers can buy their first 500MB Global Multi-Area eSIM (80+ areas, valid 1 day) for HK$3 through the CUniqGO app or website. One promotional purchase per customer; cannot be combined with other offers.",
-  "conditions": "New customers only, one purchase each; phone must support eSIM; cannot be combined with other offers.",
+  "conditions": "New customers only, one purchase each; phone must support eSIM; cannot be combined with other offers. Does not work in mainland China.",
   "steps": [
    "Open the offer page or the CUniqGO app and create a new account",
    "Pick the Global Multi-area Data Card (80+ areas) 1 day / 500MB and pay HK$3",
