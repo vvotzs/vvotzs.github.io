@@ -4982,3 +4982,78 @@ html[lang="en"] .gd-points b::after{ content: ": "; }
   .dp-actions .dp-btn{ padding: 0 13px; font-size: 12.5px; height: 38px; min-width: 0; }
   .dp-actions .dp-btn.ghost{ flex: 0 1 auto; overflow: hidden; }
 }
+
+/* 指南文章页对齐详情页规矩（2026-12-05 用户）：
+   1) 正文各节不套卡片，节标题与详情页 .dp-sec 同一档灰色小字，靠留白与字号分段，
+      不用边框 / 分隔线 / 胶囊 / 底色块；
+   2) 关联条目 / 指南链接（含文末「站内相关」）做成与详情页 .dp-more / .dp-guides 同款的
+      白底无边框轻阴影卡片：手机单列，桌面 auto-fill minmax(260px, 1fr)；
+   3) 顺序：正文 → 站内相关 → 来源与参考（来源只一处，附录同样灰色小标题，多一档上边距）。 */
+.gd-sec{ margin-top: 30px; }
+.gd-h2{
+  display: block; gap: 0; margin: 0 0 8px; padding: 0; border: 0; background: none;
+  font-size: 12px; line-height: 1.5; font-weight: 650; letter-spacing: 0; color: var(--ink-3);
+}
+.gd-h2::before, .gd-h2::after{ content: none; display: none; }
+.gd-h2-n{ margin-left: 6px; font-size: 11px; font-weight: 500; color: var(--ink-4, #9a8d80); }
+.gd-sec-lead{ font-size: 13.5px; }
+.gd-sec.gd-appx{ margin-top: 38px; }
+.gd-sec.gd-appx + .gd-sec.gd-appx{ margin-top: 28px; }
+.gd-appx .gd-p, .gd-appx .gd-points li, .gd-appx .gd-tip-b, .gd-appx .gd-tip b,
+.gd-appx .gd-tip p, .gd-appx .gd-caveat h3, .gd-appx .gd-caveat p{ font-size: 14px; }
+.gd-src-note{ margin: 8px 0 0; font-size: 12.5px; line-height: 1.65; color: var(--ink-3); overflow-wrap: anywhere; }
+.gd-end{ margin-top: 26px; border-top: 0; padding-top: 0; }
+.gd-endnote{ padding: 0; border-left: 0; }
+/* 剩余的线与底色块：结论、更新记录、要点、引用原话、对话气泡、手机版对照表 */
+.gd-answers, .gd-ans, .gd-changes li, .gd-changes li:last-child,
+.gd-points li, .gd-points li:last-child{ border: 0; }
+.gd-said{ padding: 0; border: 0; border-radius: 0; background: none; color: var(--ink-3); }
+.gd-bubble, .gd-bubble.is-me{ border: 0; }
+
+/* 关联卡片 */
+.gd-links.gd-cards{
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 10px;
+  margin: 4px 0 0; padding: 0; list-style: none;
+}
+.gd-links.gd-cards li, .gd-links.gd-cards li:last-child{
+  min-width: 0; margin: 0; padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none;
+}
+.gd-links.gd-cards li::before{ content: none; }
+.gd-link-card{
+  display: flex; align-items: center; gap: 10px; height: 100%; min-height: 60px;
+  padding: 12px 14px; border: 0; border-radius: 14px; background: #FFFFFF; color: inherit;
+  text-decoration: none;
+  box-shadow: 0 1px 3px rgba(60,40,20,.06), 0 4px 14px rgba(60,40,20,.05);
+}
+.gd-link-card:hover{ box-shadow: 0 2px 6px rgba(60,40,20,.08), 0 8px 20px rgba(60,40,20,.08); }
+.gd-link-card:focus-visible{ outline: 2px solid rgba(243,128,32,.55); outline-offset: 2px; }
+.gd-link-card .gd-link-b{ display: block; flex: 1 1 auto; min-width: 0; }
+.gd-links.gd-cards .gd-link-k{
+  display: block; margin: 0 0 3px; padding: 0; background: none; border: 0;
+  font-size: 11.5px; font-weight: 650; letter-spacing: 0; text-transform: none; color: var(--caramel, #B45309);
+}
+.gd-links.gd-cards .gd-link-t{
+  display: block; margin: 0; font-size: 14px; font-weight: 650; line-height: 1.45; color: var(--ink);
+  text-decoration: none; overflow-wrap: anywhere;
+}
+.gd-link-card:hover .gd-link-t{ color: var(--caramel, #B45309); }
+.gd-link-card .gd-link-i{ flex: 0 0 auto; width: 11px; height: 11px; color: var(--ink-4, #9a8d80); transform: rotate(-90deg); }
+@media (max-width: 768px){
+  .gd-sec{ margin-top: 26px; }
+  .gd-h2{ font-size: 12px; }
+  .gd-sec.gd-appx{ margin-top: 34px; }
+  .gd-links.gd-cards{ grid-template-columns: 1fr; }
+  .gd-links.gd-cards .gd-link-t{ font-size: 14px; }
+  .gd-table tr, .gd-table tr:last-child{ border: 0; padding: 5px 0; }
+}
+/* 指南正文节标题保持可扫读；只有附录（站内相关/来源）用灰色小标题 */
+.gd-sec:not(.gd-appx) .gd-h2{ font-size: 17px; font-weight: 750; line-height: 1.4; color: var(--ink); letter-spacing: 0; }
+@media (max-width: 560px){ .gd-sec:not(.gd-appx) .gd-h2{ font-size: 16px; } }
+
+/* 详情页底部相关推荐沿用 .gd-link-card；清掉旧 .dp-more a 的覆盖 */
+.dp-more ul.gd-cards{ display: grid; }
+.dp-more a.gd-link-card{ min-height: 60px; padding: 12px 14px; }
+.dp-more .gd-link-k{ display: block; margin: 0 0 3px; font-size: 11.5px; font-weight: 650; color: var(--caramel, #B45309); }
+.dp-more .gd-link-t{ display: block; font-size: 14px; font-weight: 650; line-height: 1.45; color: var(--ink); overflow-wrap: anywhere;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+@media (max-width: 768px){ .dp-more ul.gd-cards{ grid-template-columns: 1fr; } }

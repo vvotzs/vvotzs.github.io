@@ -2619,11 +2619,14 @@ def render_deal_page(deal: dict, en: dict, lang: str, today, en_map: dict, relat
         rel_raw = (rel_en.get("title") or rel_deal.get("title", "")) if is_en else rel_deal.get("title", "")
         rel_rtag, rel_title = title_parts(rel_raw)
         rel_v = (value_pair(rel_deal, rel_en)[1] if is_en else value_pair(rel_deal, rel_en)[0])
-        rel_rtag_html = f'<i>{e(rel_rtag)}</i>' if rel_rtag else ""
+        # 2026-12-05 用户：详情页底部卡片与指南文章页「站内相关」卡片同款
+        # （.gd-link-card：小标签 + 标题 + 箭头）；小标签 = 地区 · 价值。
+        rel_kick = " · ".join(x for x in (rel_rtag, value_badge(rel_v, lang)) if x)
+        rel_kick_html = f'<span class="gd-link-k">{e(rel_kick)}</span>' if rel_kick else ""
         rel_items.append(
-            f'<li><a href="/{e(deal_path(rel_deal["id"], lang))}">'
-            f'<span class="dp-rel-t">{rel_rtag_html}{e(rel_title)}</span>'
-            f'<span class="dp-rel-v">{e(value_badge(rel_v, lang))}</span></a></li>'
+            f'<li><a class="gd-link-card" href="/{e(deal_path(rel_deal["id"], lang))}">'
+            f'<span class="gd-link-b">{rel_kick_html}<span class="gd-link-t">{e(rel_title)}</span></span>'
+            f'{icon("chevron", "gd-link-i")}</a></li>'
         )
     # 2026-12-03：被常青指南收录的条目，在详情页底部挂回对应指南（沿用分类页 .cat-guide 入口卡），
     # 让指南从「只链出」变成主题中心页；收录关系从指南数据里自动推出，不另维护名单。
@@ -2632,7 +2635,7 @@ def render_deal_page(deal: dict, en: dict, lang: str, today, en_map: dict, relat
     if rel_items:
         rel_html = (
             f'<section class="dp-more" aria-label="{e(ui("dp_related_aria"))}">'
-            f'<h2>{ui("dp_more")}</h2><ul>{"".join(rel_items)}</ul></section>'
+            f'<h2>{ui("dp_more")}</h2><ul class="gd-links gd-cards">{"".join(rel_items)}</ul></section>'
         )
 
     aff_badge_html = (
@@ -5718,7 +5721,7 @@ def render_guide_page(guide: dict, deals_by_id: dict, en_map: dict, today, lang:
             for c in cav["items"]
         )
         caveats_block = (
-            f'<section class="gd-sec" id="sec-{e(str(cav["key"]))}">'
+            f'<section class="gd-sec gd-appx" id="sec-{e(str(cav["key"]))}">'
             f'<h2 class="gd-h2">{e(_gd(cav["h2"], is_en))}</h2>'
             f'<div class="gd-caveats">{caveats_html}</div></section>'
         )
@@ -5799,6 +5802,13 @@ def render_guide_page(guide: dict, deals_by_id: dict, en_map: dict, today, lang:
         ensure_ascii=False,
         indent=2,
     ).replace("</", "<\\/")
+
+    # 2026-12-05 用户：来源只出现一处，作为文末附录「来源与参考」（灰色小标题，不加分隔线）。
+    sources_block = (
+        f'<section class="gd-sec gd-appx" id="sec-sources">'
+        f'<h2 class="gd-h2">{e(_gd(PROSE_GUIDE_H2["sources"], is_en))}</h2>'
+        f'<p class="gd-src-note">{e(_gd(guide["read_note"], is_en))}</p></section>'
+    ) if guide.get("read_note") else ""
 
     jump_js = ""  # 目录不再吸顶，指南页不加载 jump.js
 
@@ -5901,10 +5911,10 @@ def render_guide_page(guide: dict, deals_by_id: dict, en_map: dict, today, lang:
     {table_html}
     {''.join(sections_html)}
     {caveats_block}
+    {sources_block}
 
     <div class="gd-end">
       {endnote_html}
-      <p class="gd-src"><span class="gd-src-k">{ui('gd_src_label')}</span>{e(_gd(guide['read_note'], is_en))}</p>
       <nav class="gd-cta" aria-label="{e(ui('cat_aria'))}">
         <a class="gd-cta-main" href="/{e(cat_path(cat_slug, lang))}">{e(_gd(cta['cat'], is_en) if cta.get('cat') else ui('gd_cta_cat'))}{icon('chevron', 'gd-cta-i')}</a>
         <a href="/{e(archive_path(lang))}">{icon('archive', 'gd-cta-i')}{e(_gd(cta['archive'], is_en) if cta.get('archive') else ui('gd_cta_archive'))}</a>
@@ -6012,11 +6022,16 @@ def _gd_block_html(block: dict, is_en: bool, lang: str, need_deal) -> str:
                 href = "/" + cat_path(it["slug"], lang)
             # 2026-12-05 Jun「减少条条框框」：一行「标题链接 — 一句说明」，不要小标、箭头和分隔线；
             # kicker 字段保留在数据里不渲染。
+            # 2026-12-05 用户（对齐详情页「相关推荐 / 相关指南」）：关联条目与指南做成白底无边框
+            # 轻阴影卡片，整张可点：小标签 + 标题 + 箭头；一句说明保留在数据里不渲染。
+            kick = _gd(it["kicker"], is_en) if it.get("kicker") else ""
+            kick_html = f'<span class="gd-link-k">{e(kick)}</span>' if kick else ""
             lis.append(
-                f'<li><a class="gd-link-t" href="{e(href)}">{e(_gd(it["title"], is_en))}</a>'
-                f'<span class="gd-link-d">{e(_gd(it["desc"], is_en))}</span></li>'
+                f'<li><a class="gd-link-card" href="{e(href)}"><span class="gd-link-b">{kick_html}'
+                f'<span class="gd-link-t">{e(_gd(it["title"], is_en))}</span></span>'
+                f'{icon("chevron", "gd-link-i")}</a></li>'
             )
-        return f'<ul class="gd-links">{"".join(lis)}</ul>'
+        return f'<ul class="gd-links gd-cards">{"".join(lis)}</ul>'
     if t == "table":
         # 文章式指南里的对照表（2026-12-04 OpenCode 免费模型指南）：沿用榜单式指南的
         # .gd-table 版式（手机上第 4、5 列收起），第一列有 id 就链到站内详情页，
@@ -6080,7 +6095,11 @@ PROSE_GUIDE_ROLES = {
     "related": "related",
     "next": "related",
 }
-PROSE_GUIDE_ORDER = ("answer", "body", "faq", "caution", "sources", "related")
+# 2026-12-05 用户（指南对齐详情页规矩）：正文 → 常见问题 → 附录（提醒与待核实 → 站内相关 → 来源与参考）。
+# 来源只出现一处：页尾「来源：…」一句并进「来源与参考」节末尾。附录三节同正文一样用灰色小标题，
+# 只多加一档上边距（.gd-appx），不加分隔线、不加框。
+PROSE_GUIDE_ORDER = ("answer", "body", "faq", "caution", "related", "sources")
+PROSE_GUIDE_APPENDIX = ("caution", "related", "sources")
 PROSE_GUIDE_H2 = {
     "faq": ("常见问题", "FAQ"),
     "caution": ("提醒与待核实", "Caveats and open questions"),
@@ -6143,8 +6162,13 @@ def render_prose_guide_page(guide: dict, deals_by_id: dict, en_map: dict, today,
         return PROSE_GUIDE_ROLES.get(str(sec["key"]), "body")
 
     ordered = sorted(guide["sections"], key=lambda s: PROSE_GUIDE_ORDER.index(sec_role(s)))
+    # 页尾「来源：…」一句并进「来源与参考」节末尾（来源只出现一处）；没有来源节就补一个只含这句的。
+    read_note = _gd(guide.get("read_note") or ("", ""), is_en)
+    if read_note and not any(sec_role(x) == "sources" for x in ordered):
+        ordered.append({"key": "sources", "h2": PROSE_GUIDE_H2["sources"], "blocks": [], "jump": False})
     sections_html: list[str] = []
     jump_items: list[tuple[str, str]] = []
+    appx_at: int | None = None  # 「站内相关 / 来源与参考」第一节的位置，页尾提醒插在它前面
     for sec in ordered:
         key = str(sec["key"])
         role = sec_role(sec)
@@ -6161,15 +6185,20 @@ def render_prose_guide_page(guide: dict, deals_by_id: dict, en_map: dict, today,
             if not blocks:
                 continue
         body = "".join(_gd_block_html(b, is_en, lang, need_deal) for b in blocks)
+        if role == "sources" and read_note:
+            body += f'<p class="gd-src-note">{e(read_note)}</p>'
         h2 = _gd(PROSE_GUIDE_H2[role], is_en) if role in PROSE_GUIDE_H2 else _gd(sec["h2"], is_en)
         sec_lead = _gd(sec["lead"], is_en) if role == "body" and sec.get("lead") else ""
         lead_html = f'<p class="gd-sec-lead">{e(sec_lead)}</p>' if sec_lead else ""
+        appx = " gd-appx" if role in PROSE_GUIDE_APPENDIX else ""
         sections_html.append(
-            f'<section class="gd-sec" id="{sid}">'
+            f'<section class="gd-sec{appx}" id="{sid}">'
             f'<h2 class="gd-h2">{e(h2)}</h2>{lead_html}{body}</section>'
         )
         if sec.get("jump") is not False:
             jump_items.append((sid, h2))
+        if role in ("related", "sources") and appx_at is None:
+            appx_at = len(sections_html) - 1
 
     # 页尾的「底线提醒」可选：Medium 改版后多数文章的提醒已经并进正文的引用块，
     # 只在真有独立事实时才留一节（旧版这里无条件读 guide["caveats"]）。
@@ -6182,12 +6211,17 @@ def render_prose_guide_page(guide: dict, deals_by_id: dict, en_map: dict, today,
             for c in cav["items"]
         )
         caveats_block = (
-            f'<section class="gd-sec" id="sec-{e(str(cav["key"]))}">'
+            f'<section class="gd-sec gd-appx" id="sec-{e(str(cav["key"]))}">'
             f'<h2 class="gd-h2">{e(_gd(cav["h2"], is_en))}</h2>'
             f'<div class="gd-caveats">{caveats_html}</div></section>'
         )
         if cav.get("jump") is not False:
             jump_items.append((f'sec-{cav["key"]}', _gd(cav["h2"], is_en)))
+
+    if caveats_block:
+        # 顺序：正文 → 提醒 → 站内相关 → 来源与参考
+        sections_html.insert(len(sections_html) if appx_at is None else appx_at, caveats_block)
+        caveats_block = ""
 
     # 2026-12-03：吸顶胶囊条改成导语下方一份不吸顶的「本文目录」（Medium 式），
     # 目录项用小节完整 H2，锚点不变，搜索结果的「跳至」链接也能直接取用。
@@ -6388,7 +6422,6 @@ def render_prose_guide_page(guide: dict, deals_by_id: dict, en_map: dict, today,
 
     <div class="gd-end">
       {endnote_html}
-      <p class="gd-src"><span class="gd-src-k">{ui('gd_src_label')}</span>{e(_gd(guide['read_note'], is_en))}</p>
       <nav class="gd-cta" aria-label="{e(ui('cat_aria'))}">
         <a class="gd-cta-main" href="/{e(cat_path(cat_slug, lang))}">{e(_gd(guide['cta']['main'], is_en))}{icon('chevron', 'gd-cta-i')}</a>
         {cta_deal_html}
