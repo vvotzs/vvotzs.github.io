@@ -6445,7 +6445,7 @@ def render_prose_guide_page(guide: dict, deals_by_id: dict, en_map: dict, today,
 """
 
 
-GI_PER_PAGE = 8  # 2026-12-05 用户：指南合集页手机和桌面都一页 8 条，底部博客式翻页
+GI_PER_PAGE = 10  # 2026-12-05 用户：指南合集页手机和桌面都一页 10 条，底部博客式翻页
 
 
 def gi_page_path(lang: str, n: int) -> str:
