@@ -12781,7 +12781,7 @@
  },
  "grok-builders-ultra": {
   "title": "[Global] xAI Grok for Builders: developers and open source maintainers can apply for a free Ultra subscription",
-  "value": "Grok Ultra subscription (length not stated)",
+  "value": "Grok Ultra (length not stated)",
   "highlight": "Developers and open source maintainers building with Grok can apply; everyone accepted gets Ultra, one usage pool across Grok Build, Grok API, chat, images, voice, Grok Bot and X perks, plus early access to new models",
   "regions": "[Global] Online application; no region limit stated",
   "content": "xAI's Grok for Builders program is for developers and open source maintainers building with Grok. Every member gets an Ultra subscription with one shared usage pool covering the Grok Build coding agent, the Grok API (text, code, images, video, voice), Grok chat and Imagine, Grok Bot and X benefits. Members also try new models and features early and get a direct line to the Grok team.",
@@ -12797,7 +12797,7 @@
  },
  "fireworks-nexus-pro-free-week": {
   "title": "[Global] Fireworks Nexus Pro: one free week through a friend's invite (model routing for Claude Code/Codex), then $8/month",
-  "value": "1 free week of Nexus Pro (normally $8/month)",
+  "value": "1 free week (Nexus Pro, normally $8/month)",
   "highlight": "Fireworks' model router Nexus: with a friend's invite you get a week of Pro free; Nexus Auto sends easy turns to open models hosted by Fireworks and hard ones to your own Claude or ChatGPT subscription",
   "regions": "[Global] No region limit stated; you need an invite from a paying Nexus Pro user",
   "content": "Nexus is Fireworks' model routing service. You connect coding tools such as Claude Code, Codex or Cursor through the Nexus CLI or Nexus Desktop and pick Nexus Auto, which chooses a model by difficulty: open-model turns count against the plan's included usage (a rolling window plus a monthly reset, paused when used up), while Anthropic and OpenAI turns use your own subscription or API billing. The Pro plan is $8/month for one seat. Fireworks' docs say a friend who claims your invitation gets a free week of Nexus Pro. This site does not provide an invite code.",
