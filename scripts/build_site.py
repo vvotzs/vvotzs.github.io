@@ -6550,7 +6550,6 @@ def render_guides_index_page(today, lang: str, deals_by_id: dict | None = None, 
         cards.append(
             f'<li><a class="gd-ix-card" href="/{e(guide_path(slug, lang))}">'
             f'<span class="gd-ix-top">'
-            f'<span class="gd-ix-i">{icon(str(card["icon"]), "gd-ix-ico")}</span>'
             f'<span class="gd-ix-topic">{e(topic)}</span>'
             f'<span class="gd-ix-kick">{e(_gd(card["kicker"], is_en))}</span></span>'
             f'<strong class="gd-ix-t">{e(title)}</strong>'

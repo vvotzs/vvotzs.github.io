@@ -5146,3 +5146,7 @@ a.gd-pg-n:hover{ color: var(--caramel, #B45309); }
   .gd-ix .gd-ix-card{ padding: 14px 18px; }
   .gd-ix .gd-ix-t{ font-size: 15.5px; }
 }
+
+/* 2026-12-05 用户：合集卡片去掉方形图标；导语手机 2 行、桌面 4 行（同一段文字，手机少显示一些） */
+.gd-ix .gd-ix-i{ display: none; }
+@media (min-width: 769px){ .gd-ix .gd-ix-x{ -webkit-line-clamp: 4; } }
