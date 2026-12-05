@@ -4932,3 +4932,34 @@ html[lang="en"] .gd-points b::after{ content: ": "; }
 /* 详情页：赞/踩与「前往官方活动页」并排（2026-12-05 用户） */
 .dp-actions{ align-items: center; }
 .dp-actions .dp-vote{ margin-top: 0; }
+
+/* 详情页去「元素轰炸」（2026-12-05 用户）：正文各节不再各套一张卡；
+   标题去色条改灰色小字；风险提示去底色；指南卡变成一行链接；相关推荐变纯列表。 */
+.dp-sec, .dp-sec.is-risk{
+  margin-top: 22px; padding: 0 4px;
+  border: 0; border-radius: 0; background: none; box-shadow: none;
+}
+.dp-sec h2, .dp-sec.is-risk h2{ gap: 0; margin: 0 0 6px; font-size: 12px; font-weight: 650; color: var(--ink-3); }
+.dp-sec h2::before, .dp-sec.is-risk h2::before{ content: none; display: none; }
+.dp-req{ border-top: 0; padding-top: 0; margin-top: 12px; }
+.dp-guides{ margin-top: 22px; padding: 0 4px; }
+.dp-guides .cat-guide{
+  display: block; padding: 0; margin: 0 0 6px; border: 0; border-radius: 0;
+  background: none; box-shadow: none;
+}
+.dp-guides .cat-guide-i, .dp-guides .cat-guide-arr, .dp-guides .cat-guide-d{ display: none; }
+.dp-guides .cat-guide-body{ display: block; }
+.dp-guides .cat-guide-k{
+  display: inline; padding: 0; margin: 0 6px 0 0; border-radius: 0; background: none;
+  font-size: 12px; font-weight: 650; color: var(--ink-3);
+}
+.dp-guides .cat-guide-t{ display: inline; font-size: 13.2px; font-weight: 600; color: var(--caramel, #B45309); }
+.dp-guides .cat-guide-t::after{ content: " →"; }
+.dp-more{ margin-top: 24px; padding: 0 4px; }
+.dp-more h2{ font-size: 12px; font-weight: 650; color: var(--ink-3); }
+.dp-more ul{ display: block; }
+.dp-more a{
+  padding: 7px 0; border: 0; border-radius: 0; background: none; box-shadow: none;
+}
+.dp-more a:hover .dp-rel-t{ color: var(--caramel, #B45309); }
+.dp-rel-t i{ padding: 0; background: none; color: var(--ink-4, #9a8d80); }
