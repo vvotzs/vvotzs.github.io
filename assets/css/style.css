@@ -5114,11 +5114,11 @@ a.gd-pg-n:hover{ color: var(--caramel, #B45309); }
   .dp.gd footer .shell{ max-width: 720px; }
 }
 
-/* 指南合集页搜索（2026-12-05）：沿用首页 .search-btn 与 .modal/.sheet，结果复用 .gd-link-card.is-mini */
-.gd-ix .gi-search-btn{ margin-left: auto; margin-right: 10px; min-width: 0; }
-.gd-ix .gi-modal .sheet{ display: flex; flex-direction: column; height: min(460px, calc(100dvh - 24px)); }
-.gd-ix .gi-res{ flex: 1 1 auto; min-height: 0; overflow-y: auto; margin: 10px 0 0; padding: 2px 2px 14px; grid-template-columns: 1fr; align-content: start; gap: 8px; }
-.gd-ix .gi-empty{ margin: 18px 16px; color: var(--ink-3); font-size: 13px; }
+/* 指南合集页 + 文章页搜索（2026-12-05）：沿用首页 .search-btn 与 .modal/.sheet，结果复用 .gd-link-card.is-mini */
+.dp.gd .gi-search-btn{ margin-left: auto; margin-right: 10px; min-width: 0; }
+.dp.gd .gi-modal .sheet{ display: flex; flex-direction: column; height: min(460px, calc(100dvh - 24px)); }
+.dp.gd .gi-res{ flex: 1 1 auto; min-height: 0; overflow-y: auto; margin: 10px 0 0; padding: 2px 2px 14px; grid-template-columns: 1fr; align-content: start; gap: 8px; }
+.dp.gd .gi-empty{ margin: 18px 16px; color: var(--ink-3); font-size: 13px; }
 
 /* 指南合集卡片改用首页 .card 配色（2026-12-05 用户）：奶白底 + 浅暖灰描边 + 轻阴影；
    专题胶囊用首页分类标签的暖灰，图标框跟首页一样浅底，「阅读全文」保留焦糖色 */
@@ -5170,3 +5170,108 @@ body.dp > header, body.dp > footer{ width: 100%; box-sizing: border-box; flex-sh
   body.gd-ix .gd-ix-head .gd-h1{ margin: 0 0 4px; font-size: 22px; line-height: 1.3; }
   body.gd-ix .gd-ix-head .gd-lead{ margin: 0; font-size: 13.5px; line-height: 1.5; }
 }
+
+/* ── 2026-12-05 用户：指南合集专题筛选 + 发布日期 ─────────────────────────────
+   筛选是一行纯文字（不要胶囊 / 边框 / 底色块），只靠字号、字重和颜色区分当前项。 */
+.gd-ix .gi-filter{ display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px; margin: 12px 0 0; padding: 0; }
+.gd-ix .gi-f{
+  appearance: none; -webkit-appearance: none; margin: 0; padding: 2px 0; border: 0; border-radius: 0;
+  background: none; box-shadow: none; cursor: pointer;
+  font: inherit; font-size: 13.5px; line-height: 1.5; font-weight: 500; color: var(--ink-3);
+  -webkit-tap-highlight-color: transparent;
+}
+.gd-ix .gi-f:hover{ color: var(--ink); }
+.gd-ix .gi-f.is-on{ font-size: 14.5px; font-weight: 750; color: var(--caramel, #B45309); }
+.gd-ix .gi-f:focus-visible{ outline: 2px solid rgba(243,128,32,.55); outline-offset: 2px; border-radius: 4px; }
+.gd-ix .gd-ix-date{ font-variant-numeric: tabular-nums; font-size: 12px; letter-spacing: 0; color: var(--ink-3); white-space: nowrap; }
+.gd-ix .gd-ix-list[hidden], .gd-ix .gd-pager[hidden]{ display: none; }
+@media (max-width: 768px){
+  .gd-ix .gi-filter{ margin-top: 10px; gap: 2px 14px; }
+  .gd-ix .gi-f{ font-size: 13px; }
+  .gd-ix .gi-f.is-on{ font-size: 14px; }
+  .gd-ix .gd-ix-date{ font-size: 11.5px; }
+}
+
+
+/* ── 2026-12-05 用户：指南文章页排版收一档 ───────────────────────────────────
+   正文手机 14.5px / 1.72（原 15px / 1.75–1.8），桌面 15px / 1.75；正文节 h2 与正文拉开（手机 17、桌面 18）。
+   「提醒与待核实」（.gd-sec-cav 与 prose 的 caution 节）归正文，用同一种 h2；
+   只有附录（站内相关、来源与参考，.gd-appx）保持灰色小标题。 */
+.gd .gd-p, .gd .gd-points li, .gd .gd-step-t{ font-size: 15px; line-height: 1.75; }
+.gd .gd-ans dd{ font-size: 14.5px; line-height: 1.7; }
+.gd .gd-tip p, .gd .gd-caveat p{ font-size: 14.5px; line-height: 1.7; }
+.gd-sec:not(.gd-appx) .gd-h2{ font-size: 18px; line-height: 1.4; margin-bottom: 10px; }
+.gd-sec.gd-sec-cav{ margin-top: 30px; }
+@media (max-width: 768px){
+  .gd .gd-p, .gd .gd-points li, .gd .gd-step-t{ font-size: 14.5px; line-height: 1.72; }
+  .gd .gd-points li, .gd .gd-points li:last-child{ margin-bottom: 10px; }
+  .gd .gd-ans dd{ font-size: 14px; line-height: 1.68; }
+  .gd .gd-tip p, .gd .gd-caveat p{ font-size: 14px; line-height: 1.68; }
+  .gd .gd-lead{ font-size: 14px; line-height: 1.68; }
+  .gd-sec:not(.gd-appx) .gd-h2{ font-size: 17px; margin-bottom: 8px; }
+}
+@media (max-width: 560px){ .gd-sec:not(.gd-appx) .gd-h2{ font-size: 17px; } }
+
+/* 页头核验日期与来源说明并成一行小字 */
+.gd-meta.gd-meta-1{
+  display: block; margin: 10px 0 0; padding: 0; border: 0;
+  font-size: 12px; line-height: 1.6; color: var(--ink-3); overflow-wrap: anywhere;
+}
+.gd-meta-1 .gd-meta-d{ color: #9A4A10; font-weight: 600; }
+.gd-meta-1 .gd-meta-n{ display: inline; margin: 0; }
+.gd-meta-1 .gd-dot{ display: inline; margin: 0 5px; opacity: .5; }
+
+/* 本文目录：<details>，手机默认收起（summary「本文目录 · N 节」），桌面脚本展开；链接不要粗下划线 */
+.gd-toc{ margin: 16px 0 0; }
+.gd-toc > summary.gd-toc-k{
+  display: inline-flex; align-items: baseline; gap: 8px; margin: 0; padding: 2px 0;
+  list-style: none; cursor: pointer; font-size: 13px; font-weight: 700; color: var(--ink-2, #4A4038);
+  -webkit-tap-highlight-color: transparent;
+}
+.gd-toc > summary::-webkit-details-marker{ display: none; }
+.gd-toc > summary.gd-toc-k::after{
+  content: ""; width: 6px; height: 6px; margin-left: 2px; align-self: center;
+  border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor;
+  transform: translateY(-2px) rotate(45deg); transition: transform .15s ease; opacity: .6;
+}
+.gd-toc[open] > summary.gd-toc-k::after{ transform: translateY(1px) rotate(-135deg); }
+.gd-toc .gd-toc-n{ font-size: 12px; font-weight: 500; color: var(--ink-3); }
+.gd-toc ol{ margin: 6px 0 0; }
+.gd-toc a{ text-decoration: none; color: #4A4038; }
+.gd-toc a:hover{ color: #C2590A; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+@media (max-width: 768px){
+  .gd-toc{ margin-top: 12px; }
+  .gd-toc ol{ font-size: 13.5px; line-height: 1.75; }
+}
+
+/* 文章页顶栏的搜索按钮：手机空间紧，只留放大镜（合集页同款逻辑） */
+@media (max-width: 768px){
+  .dp.gd:not(.gd-ix) .gi-search-btn{ margin-right: 8px; }
+}
+/* 附录（站内相关、来源与参考）正文仍比正文小一号 */
+.gd .gd-appx .gd-p, .gd .gd-appx .gd-points li{ font-size: 14px; }
+@media (max-width: 768px){ .gd .gd-appx .gd-p, .gd .gd-appx .gd-points li{ font-size: 13.5px; } }
+
+/* ── 2026-12-05 用户（二改）：合集页回到线上卡片样式 ─────────────────────────
+   顶行：专题胶囊 + 灰色副标题，发布日期小字靠右；下面粗体标题 + 2 行摘要（…）。 */
+.gd-ix .gd-ix-top{ display: flex; align-items: center; gap: 7px; min-width: 0; }
+.gd-ix .gd-ix-topic{ flex: none; }
+.gd-ix .gd-ix-kick{ flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.gd-ix .gd-ix-top .gd-ix-date{ flex: none; margin-left: auto; padding-left: 6px; font-size: 11.5px; line-height: 1.4; color: var(--ink-3); }
+.gd-ix .gd-ix-x{ -webkit-box-orient: vertical; overflow: hidden; color: var(--ink-3); }
+.gd-ix .gd-ix-x{ -webkit-line-clamp: 2; }
+@media (min-width: 769px){ .gd-ix .gd-ix-top .gd-ix-date{ font-size: 12.5px; } }
+
+/* ── 2026-12-05 用户：文章页 = 博客文章 ──────────────────────────────────────
+   标题 → 一行小字（日期 · 专题 · 最后核验）→ 导语 → 目录 → 正文；桌面阅读宽度收到 680px。 */
+body.gd:not(.gd-ix) .dp-wrap{ max-width: 680px; }
+@media (min-width: 769px){ .dp.gd:not(.gd-ix) footer .shell{ max-width: 680px; } }
+.gd-head .gd-meta.gd-meta-1{ margin: 8px 0 0; }
+.gd-head .gd-meta-1 + .gd-lead{ margin-top: 12px; }
+.gd-meta-1 .gd-meta-d, .gd-meta-1 .gd-meta-k, .gd-meta-1 .gd-meta-n{ color: var(--ink-3); font-weight: 500; }
+.gd-meta-1 .gd-meta-k{ color: var(--caramel, #B45309); }
+
+/* 指南合集：回首页/查档链接沉到页面底部（短页面紧贴页脚上方） */
+body.gd-ix > main{ display: flex; flex-direction: column; }
+body.gd-ix > main > .dp-wrap{ flex: 1 0 auto; display: flex; flex-direction: column; width: 100%; box-sizing: border-box; }
+body.gd-ix .dp-wrap > .gd-cta{ margin-top: auto; padding-top: 28px; padding-bottom: 14px; }

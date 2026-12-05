@@ -5525,6 +5525,202 @@ def _gd(pair: tuple[str, str], is_en: bool) -> str:
     return pair[1] if is_en else pair[0]
 
 
+# ── 指南合集 / 文章页共用部件（2026-12-05 用户：合集卡片换发布日期、专题文字筛选；
+#    文章页目录可折叠、核验日期并成一行、顶栏同款「只搜指南」按钮） ──────────────────
+_EN_MON = ("Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec")
+
+
+def gd_published(slug: str) -> str:
+    """指南首发日期（ISO）；没写 published 的老指南按合集排序同一口径记 2026-12-03。"""
+    return str(GUIDES[slug].get("published") or "2026-12-03")
+
+
+def gd_date_label(iso: str, is_en: bool) -> str:
+    """中文页直接用 ISO（2026-12-05），英文页写成 Dec 5, 2026。"""
+    if not is_en:
+        return iso
+    try:
+        y, m, d = (int(x) for x in iso.split("-"))
+        return f"{_EN_MON[m - 1]} {d}, {y}"
+    except (ValueError, IndexError):
+        return iso
+
+
+def gi_ordered(lang: str) -> list[str]:
+    """合集页的指南顺序：首发日期倒序，同一天后加的在前（与 render_guides_index_page 原逻辑一致）。"""
+    is_en = lang == "en"
+    order = {s: n for n, s in enumerate(GUIDE_SLUGS)}
+    md = set(md_guide_slugs(()))
+    return sorted(
+        (s for s in GUIDE_SLUGS if not is_en or guide_has_en(s)),
+        key=lambda s: (gd_published(s), s in md, -order[s] if s in md else order[s]),
+        reverse=True,
+    )
+
+
+def gi_card_html(slug: str, lang: str) -> str:
+    """合集页的一条（卡片）：顶行「专题胶囊 + 灰色副标题 …… 发布日期（右端）」→ 粗体标题 → 导语摘要（CSS 限 2 行）。"""
+    is_en = lang == "en"
+    guide = GUIDES[slug]
+    card = guide["card"]
+    excerpt = _gd(guide["lead"], is_en).strip() if guide.get("lead") else ""
+    title = _gd(card["title"], is_en)
+    iso = gd_published(slug)
+    return (
+        f'<li><a class="gd-ix-card" href="/{e(guide_path(slug, lang))}">'
+        # 2026-12-05 用户（二改）：回到线上卡片样式，只把发布日期放到顶行最右端
+        f'<span class="gd-ix-top">'
+        f'<span class="gd-ix-topic">{e(_gd(guide["topic"], is_en))}</span>'
+        f'<span class="gd-ix-kick">{e(_gd(card["kicker"], is_en))}</span>'
+        f'<time class="gd-ix-date" datetime="{e(iso)}">{e(gd_date_label(iso, is_en))}</time></span>'
+        f'<strong class="gd-ix-t">{e(title)}</strong>'
+        + (f'<span class="gd-ix-x">{e(excerpt)}</span>' if excerpt else "")
+        + f'<span class="gd-ix-more">{ui("gi_read")}{icon("chevron", "gd-ix-arr")}</span>'
+        f'</a></li>'
+    )
+
+
+def gi_search_parts(lang: str) -> tuple[str, str]:
+    """顶栏「只搜指南」按钮 + 弹窗 / 数据 / 脚本（合集页与文章页共用）。
+
+    数据是全部指南（不是当前页那 10 条）的轻量 JSON，合集页的专题筛选也读这一份：
+    u 链接、t 标题、k 专题、c 副标题、d 发布日期（已按语言格式化）、i ISO 日期、x 导语、q 检索串。
+    """
+    is_en = lang == "en"
+    rows = []
+    for s_ in gi_ordered(lang):
+        g = GUIDES[s_]
+        iso = gd_published(s_)
+        rows.append({
+            "u": "/" + guide_path(s_, lang),
+            "t": _gd(g["card"]["title"], is_en),
+            "k": _gd(g["topic"], is_en),
+            "c": _gd(g["card"]["kicker"], is_en),
+            "i": iso,
+            "d": gd_date_label(iso, is_en),
+            "x": _gd(g["lead"], is_en).strip() if g.get("lead") else "",
+            "q": " ".join(
+                x for x in (
+                    _gd(g["card"]["title"], is_en), _gd(g["topic"], is_en),
+                    _gd(g["card"]["kicker"], is_en), _gd(g["card"]["desc"], is_en),
+                    _gd(g["h1"], is_en) if g.get("h1") else "",
+                    _gd(g["lead"], is_en) if g.get("lead") else "",
+                ) if x
+            ).lower(),
+        })
+    gi_data = json.dumps(rows, ensure_ascii=False).replace("</", "<\\/")
+    ph = "Search guides, platforms, topics…" if is_en else "搜索指南、平台、主题…"
+    title = "Search guides" if is_en else "搜索指南"
+    empty = "No guide matches. Try another word." if is_en else "没有匹配的指南，换个词试试。"
+    close = "Close" if is_en else "关闭"
+    btn = (
+        f'<button class="search-btn gi-search-btn" id="gi-open" type="button" aria-haspopup="dialog" aria-label="{e(title)}">'
+        f'<span class="sb-q">{icon("search")}<span class="sb-text">{e(ph)}</span></span><kbd>⌘K</kbd></button>'
+    )
+    modal = f"""<div class="modal gi-modal" id="gi-modal" role="dialog" aria-modal="true" aria-hidden="true" aria-label="{e(title)}">
+  <div class="modal-bg" data-close></div>
+  <div class="sheet">
+    <div class="sheet-top"><h2>{e(title)}</h2><button class="sheet-close" type="button" data-close aria-label="{e(close)}">✕</button></div>
+    <div class="input-wrap">{icon('search')}<input id="q" type="search" placeholder="{e(ph)}" aria-label="{e(title)}" autocomplete="off" spellcheck="false"></div>
+    <ul class="gd-links gd-cards gi-res" id="gi-res"></ul>
+    <p class="gi-empty" id="gi-empty" hidden>{e(empty)}</p>
+  </div>
+</div>
+<script type="application/json" id="gi-data">{gi_data}</script>
+<script>
+(function(){{
+  var m=document.getElementById('gi-modal'),q=document.getElementById('q'),res=document.getElementById('gi-res'),
+      emp=document.getElementById('gi-empty'),data=JSON.parse(document.getElementById('gi-data').textContent),last=null;
+  function esc(t){{return t.replace(/[&<>"]/g,function(c){{return {{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}}[c];}});}}
+  function draw(){{
+    var ws=q.value.toLowerCase().trim().split(/\\s+/).filter(Boolean),h='',n=0;
+    data.forEach(function(g){{
+      if(ws.every(function(w){{return g.q.indexOf(w)>-1;}})){{n++;
+        h+='<li><a class="gd-link-card is-mini" href="'+esc(g.u)+'"><span class="gd-link-b"><span class="gd-link-k">'+esc(g.k)+'</span><span class="gd-link-t">'+esc(g.t)+'</span></span></a></li>';}}
+    }});
+    res.innerHTML=h;emp.hidden=n>0;
+  }}
+  function open(){{last=document.activeElement;m.classList.add('on');m.setAttribute('aria-hidden','false');draw();setTimeout(function(){{q.focus();}},30);}}
+  function close(){{m.classList.remove('on');m.setAttribute('aria-hidden','true');if(last)last.focus();}}
+  document.getElementById('gi-open').addEventListener('click',open);
+  m.addEventListener('click',function(ev){{if(ev.target.closest('[data-close]'))close();}});
+  q.addEventListener('input',draw);
+  document.addEventListener('keydown',function(ev){{
+    if((ev.metaKey||ev.ctrlKey)&&ev.key.toLowerCase()==='k'){{ev.preventDefault();m.classList.contains('on')?close():open();}}
+    else if(ev.key==='Escape'&&m.classList.contains('on'))close();
+  }});
+}})();
+</script>"""
+    return btn, modal
+
+
+def gi_filter_parts(lang: str) -> tuple[str, str]:
+    """合集页标题下的纯文字专题筛选（「全部」+ 各专题），以及它的脚本。
+
+    点专题：用 #gi-data（全部指南，不止当前页）按同样的卡片结构渲染所有匹配项，
+    隐藏原分页列表与翻页条；点「全部」恢复。button 元素，不改 hash、不滚动。
+    无 JS 时由 <head> 里的 <noscript> 样式藏掉整行，页面就是普通分页列表。
+    """
+    is_en = lang == "en"
+    topics: list[str] = []
+    for s_ in gi_ordered(lang):
+        t = _gd(GUIDES[s_]["topic"], is_en)
+        if t not in topics:
+            topics.append(t)
+    all_l = "All" if is_en else "全部"
+    aria = "Filter by topic" if is_en else "按专题筛选"
+    btns = [f'<button type="button" class="gi-f is-on" aria-pressed="true" data-k="">{all_l}</button>']
+    btns += [f'<button type="button" class="gi-f" aria-pressed="false" data-k="{e(t)}">{e(t)}</button>' for t in topics]
+    nav = f'<div class="gi-filter" id="gi-filter" role="group" aria-label="{aria}">{"".join(btns)}</div>'
+    js = f"""<script>
+(function(){{
+  var bar=document.getElementById('gi-filter'),list=document.getElementById('gi-list'),flt=document.getElementById('gi-flt'),
+      pager=document.querySelector('.gd-pager'),data=JSON.parse(document.getElementById('gi-data').textContent),
+      more={json.dumps(ui('gi_read'), ensure_ascii=False)};
+  if(!bar||!list||!flt)return;
+  function esc(t){{return String(t).replace(/[&<>"]/g,function(c){{return {{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}}[c];}});}}
+  function pick(k){{
+    [].forEach.call(bar.querySelectorAll('.gi-f'),function(b){{var on=b.getAttribute('data-k')===k;b.classList.toggle('is-on',on);b.setAttribute('aria-pressed',on?'true':'false');}});
+    if(!k){{flt.hidden=true;flt.innerHTML='';list.hidden=false;if(pager)pager.hidden=false;return;}}
+    var h='';
+    data.forEach(function(g){{if(g.k!==k)return;
+      h+='<li><a class="gd-ix-card" href="'+esc(g.u)+'">'+
+         '<span class="gd-ix-top"><span class="gd-ix-topic">'+esc(g.k)+'</span><span class="gd-ix-kick">'+esc(g.c||'')+'</span>'+
+         '<time class="gd-ix-date" datetime="'+esc(g.i)+'">'+esc(g.d)+'</time></span><strong class="gd-ix-t">'+esc(g.t)+'</strong>'+
+         (g.x?'<span class="gd-ix-x">'+esc(g.x)+'</span>':'')+'<span class="gd-ix-more">'+esc(more)+'</span></a></li>';}});
+    flt.innerHTML=h;flt.hidden=false;list.hidden=true;if(pager)pager.hidden=true;
+  }}
+  bar.addEventListener('click',function(ev){{var b=ev.target.closest('.gi-f');if(b)pick(b.getAttribute('data-k'));}});
+}})();
+</script>"""
+    return nav, js
+
+
+def gd_toc_html(aria: str, jump_items: list, is_en: bool) -> str:
+    """「本文目录」：<details>，手机默认收起（summary 写节数），桌面由紧随其后的脚本展开。"""
+    lis = "".join(f'<li><a href="#{e(sid)}">{e(label)}</a></li>' for sid, label, *_ in jump_items)
+    n = len(jump_items)
+    cnt = (f"{n} section" + ("" if n == 1 else "s")) if is_en else f"{n} 节"
+    return (
+        f'<details class="gd-toc" id="gd-toc"><summary class="gd-toc-k">'
+        f'<span>{e(ui("gd_toc"))}</span><span class="gd-toc-n">{e(cnt)}</span></summary>'
+        f'<nav aria-label="{e(aria)}"><ol>{lis}</ol></nav></details>'
+        "<script>(function(){var d=document.getElementById('gd-toc');"
+        "if(d&&window.matchMedia&&matchMedia('(min-width: 769px)').matches)d.open=true;})();</script>"
+    )
+
+
+def gd_meta_html(published: str, topic: str, verified: str, is_en: bool) -> str:
+    """标题下一行小字（博客文章惯例，2026-12-05 用户）：「发布日期 · 专题 · 最后核验 日期」。"""
+    dot = '<span class="gd-dot" aria-hidden="true">·</span>'
+    return (
+        f'<p class="gd-meta gd-meta-1">'
+        f'<time class="gd-meta-d" datetime="{e(published)}">{e(gd_date_label(published, is_en))}</time>{dot}'
+        f'<span class="gd-meta-k">{e(topic)}</span>{dot}'
+        f'<span class="gd-meta-n">{ui("gd_updated", d=gd_date_label(verified, is_en))}</span></p>'
+    )
+
+
 def guide_entry_card(deal: dict, en: dict, item: dict, lang: str) -> str:
     """指南里的一家：Medium 式无序列表的一行（2026-12-03 晚二次压缩）。
 
@@ -5610,18 +5806,13 @@ def render_guide_page(guide: dict, deals_by_id: dict, en_map: dict, today, lang:
     feat_ids = list(dict.fromkeys(card_ids + change_ids))
     for deal_id in feat_ids:
         need(deal_id)
-    brands = {brand_name(*need(i), is_en) for i in card_ids}
     # 结构化数据里的两个日期：发布时间由指南自己给，修改时间不能早于它。
     # （AI 指南引用的 9 条里最新实核日是 12-02，而指南本身 12-03 才发布，
     #   直接拿 verified 当 dateModified 会让 Google 看到「改动早于发布」。）
     # 与 sitemap 的 lastmod 同一口径：common.guide_dates()。
     published, verified, modified = guide_dates(guide, deals_by_id, today.isoformat())
-    # 页头计数一句话：指南自己给了文案就用它（占位符 {n} / {b} 照旧），否则沿用 eSIM 那句
-    count_note = (
-        _gd(guide["count_note"], is_en).format(n=len(card_ids), b=len(brands))
-        if guide.get("count_note")
-        else ui("gd_count", n=len(card_ids), b=len(brands))
-    )
+    # 2026-12-05 用户（博客文章写法）：页头只留「发布日期 · 专题 · 最后核验」一行，
+    # 计数一句（count_note / gd_count）不再渲染，文案保留在数据里。
 
     # 对比表（2026-12-03 Zov 拍板：从正文末尾提到四个分类小节之前，紧接导语与吸顶条，
     # 首屏就能看到 16 家的完整对照，搜索引擎与 AI 抓摘要时也不必先翻完长文）
@@ -5716,7 +5907,7 @@ def render_guide_page(guide: dict, deals_by_id: dict, en_map: dict, today, lang:
             for c in cav["items"]
         )
         caveats_block = (
-            f'<section class="gd-sec gd-appx" id="sec-{e(str(cav["key"]))}">'
+            f'<section class="gd-sec gd-sec-cav" id="sec-{e(str(cav["key"]))}">'
             f'<h2 class="gd-h2">{e(_gd(cav["h2"], is_en))}</h2>'
             f'<div class="gd-caveats">{caveats_html}</div></section>'
         )
@@ -5725,11 +5916,8 @@ def render_guide_page(guide: dict, deals_by_id: dict, en_map: dict, today, lang:
 
     # 2026-12-03：吸顶胶囊条改成导语下方一份不吸顶的「本文目录」（Medium 式），
     # 目录项用小节完整 H2，锚点不变，搜索结果的「跳至」链接也能直接取用。
-    toc_lis = "".join(f'<li><a href="#{e(sid)}">{e(label)}</a></li>' for sid, label, *_ in jump_items)
-    jump_html = (
-        f'<nav class="gd-toc" aria-label="{e(_gd(guide["jump_aria"], is_en))}">'
-        f'<p class="gd-toc-k">{e(ui("gd_toc"))}</p><ol>{toc_lis}</ol></nav>'
-    )
+    # 2026-12-05 用户：目录改 <details>，手机默认收起、桌面展开（gd_toc_html）
+    jump_html = gd_toc_html(_gd(guide["jump_aria"], is_en), jump_items, is_en)
 
     # 对比表里的 16 家逐条进 ItemList：name 是品牌、url 是站内详情页 /d/<id>/，
     # 榜单可被搜索引擎与 AI 直接抽成列表；免费档不是商品，这里绝不用 Product/Offer。
@@ -5813,6 +6001,9 @@ def render_guide_page(guide: dict, deals_by_id: dict, en_map: dict, today, lang:
         if guide.get("endnote") else ""
     )
 
+    # 2026-12-05 用户：文章页顶栏补上合集页同款「只搜指南」按钮
+    gi_btn, gi_modal = gi_search_parts(lang)
+
     return f"""<!DOCTYPE html>
 <html lang="{'en' if is_en else 'zh-CN'}" data-lang="{'en' if is_en else 'zh'}" data-today="{today.isoformat()}" data-consent-required="{CONSENT_REQUIRED}">
 <head>
@@ -5864,7 +6055,7 @@ def render_guide_page(guide: dict, deals_by_id: dict, en_map: dict, today, lang:
 </head>
 <body class="dp cat gd">
 
-{sprite_svg(GUIDE_ICONS)}
+{sprite_svg(GUIDE_ICONS + ("search",))}
 
 <header class="topbar">
   <div class="shell topbar-in">
@@ -5876,6 +6067,7 @@ def render_guide_page(guide: dict, deals_by_id: dict, en_map: dict, today, lang:
         <span class="brand-sub">{ui('brand_sub')}</span>
       </span>
     </a>
+    {gi_btn}
     <div class="dp-top">
       <a class="dp-back" href="{home}">{icon('chevron', 'dp-back-i')}<span>{ui('dp_back')}</span></a>
       {dp_guides_pill()}
@@ -5895,11 +6087,9 @@ def render_guide_page(guide: dict, deals_by_id: dict, en_map: dict, today, lang:
     </nav>
 
     <header class="gd-head">
-      <p class="gd-kicker">{e(_gd(guide['kicker'], is_en))}</p>
       <h1 class="gd-h1">{e(h1)}</h1>
+      {gd_meta_html(published, _gd(guide['topic'], is_en), verified, is_en)}
       <p class="gd-lead">{e(lead)}</p>
-      <p class="gd-meta"><b>{ui('gd_updated', d=verified)}</b>
-        <span class="gd-meta-n"><span class="gd-dot" aria-hidden="true">·</span>{e(count_note)}</span></p>
     </header>
 
     {jump_html}
@@ -5929,6 +6119,7 @@ def render_guide_page(guide: dict, deals_by_id: dict, en_map: dict, today, lang:
 {DP_FAV_JS}
 {jump_js}
 {dp_totop_html()}
+{gi_modal}
 {consent_js()}
 </body>
 </html>
@@ -6097,7 +6288,8 @@ PROSE_GUIDE_ROLES = {
 # 来源只出现一处：页尾「来源：…」一句并进「来源与参考」节末尾。附录三节同正文一样用灰色小标题，
 # 只多加一档上边距（.gd-appx），不加分隔线、不加框。
 PROSE_GUIDE_ORDER = ("answer", "body", "faq", "caution", "related", "sources")
-PROSE_GUIDE_APPENDIX = ("caution", "related", "sources")
+# 2026-12-05 用户：灰色小标题只留给真正的附录（站内相关、来源与参考）；「提醒与待核实」属正文，用正文 h2。
+PROSE_GUIDE_APPENDIX = ("related", "sources")
 PROSE_GUIDE_H2 = {
     "faq": ("常见问题", "FAQ"),
     "caution": ("提醒与待核实", "Caveats and open questions"),
@@ -6209,7 +6401,7 @@ def render_prose_guide_page(guide: dict, deals_by_id: dict, en_map: dict, today,
             for c in cav["items"]
         )
         caveats_block = (
-            f'<section class="gd-sec gd-appx" id="sec-{e(str(cav["key"]))}">'
+            f'<section class="gd-sec gd-sec-cav" id="sec-{e(str(cav["key"]))}">'
             f'<h2 class="gd-h2">{e(_gd(cav["h2"], is_en))}</h2>'
             f'<div class="gd-caveats">{caveats_html}</div></section>'
         )
@@ -6223,11 +6415,8 @@ def render_prose_guide_page(guide: dict, deals_by_id: dict, en_map: dict, today,
 
     # 2026-12-03：吸顶胶囊条改成导语下方一份不吸顶的「本文目录」（Medium 式），
     # 目录项用小节完整 H2，锚点不变，搜索结果的「跳至」链接也能直接取用。
-    toc_lis = "".join(f'<li><a href="#{e(sid)}">{e(label)}</a></li>' for sid, label, *_ in jump_items)
-    jump_html = (
-        f'<nav class="gd-toc" aria-label="{e(_gd(guide["jump_aria"], is_en))}">'
-        f'<p class="gd-toc-k">{e(ui("gd_toc"))}</p><ol>{toc_lis}</ol></nav>'
-    )
+    # 2026-12-05 用户：目录改 <details>，手机默认收起、桌面展开（gd_toc_html）
+    jump_html = gd_toc_html(_gd(guide["jump_aria"], is_en), jump_items, is_en)
 
     # 页底 CTA 的详情页入口：取正文里第一张 deal 链接卡，没有就退回分类页。
     cta_deal = next(
@@ -6325,6 +6514,9 @@ def render_prose_guide_page(guide: dict, deals_by_id: dict, en_map: dict, today,
     # 2026-12-05 统一骨架：文章式指南不再渲染页尾 endnote（独有事实已并进「提醒与待核实」）。
     endnote_html = ""
 
+    # 2026-12-05 用户：文章页顶栏补上合集页同款「只搜指南」按钮
+    gi_btn, gi_modal = gi_search_parts(lang)
+
     return f"""<!DOCTYPE html>
 <html lang="{'en' if is_en else 'zh-CN'}" data-lang="{'en' if is_en else 'zh'}" data-today="{today.isoformat()}" data-consent-required="{CONSENT_REQUIRED}">
 <head>
@@ -6376,7 +6568,7 @@ def render_prose_guide_page(guide: dict, deals_by_id: dict, en_map: dict, today,
 </head>
 <body class="dp cat gd">
 
-{sprite_svg(GUIDE_ICONS)}
+{sprite_svg(GUIDE_ICONS + ("search",))}
 
 <header class="topbar">
   <div class="shell topbar-in">
@@ -6388,6 +6580,7 @@ def render_prose_guide_page(guide: dict, deals_by_id: dict, en_map: dict, today,
         <span class="brand-sub">{ui('brand_sub')}</span>
       </span>
     </a>
+    {gi_btn}
     <div class="dp-top">
       <a class="dp-back" href="{home}">{icon('chevron', 'dp-back-i')}<span>{ui('dp_back')}</span></a>
       {dp_guides_pill()}
@@ -6407,11 +6600,9 @@ def render_prose_guide_page(guide: dict, deals_by_id: dict, en_map: dict, today,
     </nav>
 
     <header class="gd-head">
-      <p class="gd-kicker">{e(_gd(guide['kicker'], is_en))}</p>
       <h1 class="gd-h1">{e(h1)}</h1>
+      {gd_meta_html(published, _gd(guide['topic'], is_en), verified, is_en)}
       <p class="gd-lead">{e(lead)}</p>
-      <p class="gd-meta"><b>{ui('gd_updated', d=verified)}</b>
-        <span class="gd-meta-n"><span class="gd-dot" aria-hidden="true">·</span>{e(_gd(guide['meta_note'], is_en))}</span></p>
     </header>
 
     {jump_html}
@@ -6439,13 +6630,14 @@ def render_prose_guide_page(guide: dict, deals_by_id: dict, en_map: dict, today,
 {DP_FAV_JS}
 {jump_js}
 {dp_totop_html()}
+{gi_modal}
 {consent_js()}
 </body>
 </html>
 """
 
 
-GI_PER_PAGE = 10  # 2026-12-05 用户：指南合集页手机和桌面都一页 10 条，底部博客式翻页
+GI_PER_PAGE = 8  # 2026-12-05 用户：指南合集页一页 8 条（曾短暂改为 10），底部博客式翻页
 
 
 def gi_page_path(lang: str, n: int) -> str:
@@ -6526,38 +6718,20 @@ def render_guides_index_page(today, lang: str, deals_by_id: dict | None = None, 
 
     cards = []
     items = []
-    # 2026-12-05 Jun：新文章靠前。按首发日期倒序，同一天的后加的在前（GUIDE_SLUGS 里越靠后越新；手机文章本身已按日期排）
-    _order = {s: n for n, s in enumerate(GUIDE_SLUGS)}
-    _md = set(md_guide_slugs(()))
-    ordered = sorted(
-        (s for s in GUIDE_SLUGS if not is_en or guide_has_en(s)),
-        key=lambda s: (str(GUIDES[s].get("published") or "2026-12-03"), s in _md, -_order[s] if s in _md else _order[s]),
-        reverse=True,
-    )
+    # 2026-12-05 Jun：新文章靠前（排序见 gi_ordered）
+    ordered = gi_ordered(lang)
     start = (page - 1) * GI_PER_PAGE
     for i, slug in enumerate(ordered[start:start + GI_PER_PAGE], start=start + 1):
         guide = GUIDES[slug]
         card = guide["card"]
         topic = _gd(guide["topic"], is_en)
-        # 桌面端多放一段导语（取指南 lead，CSS 限 3 行；手机隐藏）
-        excerpt = _gd(guide["lead"], is_en).strip() if guide.get("lead") else ""
         title = _gd(card["title"], is_en)
         summary = _gd(card["desc"], is_en).strip()
-        # 分类页那张入口卡的摘要以「→」收尾（那里整卡就是一个箭头入口），
-        # 汇总页另有「阅读全文 →」一行，这里把尾巴收干净，只保留「注册 → 点套餐」这种正文箭头。
+        # 分类页那张入口卡的摘要以「→」收尾，这里把尾巴收干净（摘要只进 ItemList 结构化数据）
         while summary.endswith("→"):
             summary = summary[:-1].rstrip()
-        cards.append(
-            f'<li><a class="gd-ix-card" href="/{e(guide_path(slug, lang))}">'
-            f'<span class="gd-ix-top">'
-            f'<span class="gd-ix-topic">{e(topic)}</span>'
-            f'<span class="gd-ix-kick">{e(_gd(card["kicker"], is_en))}</span></span>'
-            f'<strong class="gd-ix-t">{e(title)}</strong>'
-            # 2026-12-05 用户：卡片删掉副标题那行（card.desc），摘要只留在 ItemList 结构化数据里
-            + (f'<span class="gd-ix-x">{e(excerpt)}</span>' if excerpt else "")
-            + f'<span class="gd-ix-more">{ui("gi_read")}{icon("chevron", "gd-ix-arr")}</span>'
-            f'</a></li>'
-        )
+        # 2026-12-05 用户：卡片顶部小字由 kicker（与专题标签重复）换成发布日期
+        cards.append(gi_card_html(slug, lang))
         items.append(
             {
                 "@type": "ListItem",
@@ -6589,30 +6763,9 @@ def render_guides_index_page(today, lang: str, deals_by_id: dict | None = None, 
     if page < total_pages:
         gi_alt_links += f'<link rel="next" href="{SITE_URL + gi_page_path(lang, page + 1)}">\n'
     pager = gi_pager(page, total_pages, lang)
-    # 2026-12-05 用户：合集页顶栏加首页同款搜索按钮，但只搜指南（全部页，不是当前页的 8 条）
-    gi_data = json.dumps(
-        [
-            {
-                "u": "/" + guide_path(s_, lang),
-                "t": _gd(GUIDES[s_]["card"]["title"], is_en),
-                "k": _gd(GUIDES[s_]["topic"], is_en),
-                "q": " ".join(
-                    x for x in (
-                        _gd(GUIDES[s_]["card"]["title"], is_en), _gd(GUIDES[s_]["topic"], is_en),
-                        _gd(GUIDES[s_]["card"]["kicker"], is_en), _gd(GUIDES[s_]["card"]["desc"], is_en),
-                        _gd(GUIDES[s_]["h1"], is_en) if GUIDES[s_].get("h1") else "",
-                        _gd(GUIDES[s_]["lead"], is_en) if GUIDES[s_].get("lead") else "",
-                    ) if x
-                ).lower(),
-            }
-            for s_ in ordered
-        ],
-        ensure_ascii=False,
-    ).replace("</", "<\\/")
-    gi_s_ph = "Search guides, platforms, topics…" if is_en else "搜索指南、平台、主题…"
-    gi_s_title = "Search guides" if is_en else "搜索指南"
-    gi_s_empty = "No guide matches. Try another word." if is_en else "没有匹配的指南，换个词试试。"
-    gi_s_close = "Close" if is_en else "关闭"
+    # 2026-12-05 用户：合集页顶栏加首页同款搜索按钮，但只搜指南（全部页）；标题下纯文字专题筛选读同一份数据
+    gi_btn, gi_modal = gi_search_parts(lang)
+    gi_filter, gi_filter_js = gi_filter_parts(lang)
 
     ld = json.dumps(
         [
@@ -6690,6 +6843,7 @@ def render_guides_index_page(today, lang: str, deals_by_id: dict | None = None, 
 <link rel="stylesheet" href="/assets/css/style.min.css?v={asset_ver('assets/css/style.min.css')}">
 <link rel="stylesheet" href="/assets/css/detail.min.css?v={asset_ver('assets/css/detail.min.css')}">
 {consent_css_link()}
+<noscript><style>.gi-filter{{display:none}}</style></noscript>
 
 <script type="application/ld+json">
 {ld}
@@ -6709,9 +6863,7 @@ def render_guides_index_page(today, lang: str, deals_by_id: dict | None = None, 
         <span class="brand-sub">{ui('brand_sub')}</span>
       </span>
     </a>
-    <button class="search-btn gi-search-btn" id="gi-open" type="button" aria-haspopup="dialog" aria-label="{e(gi_s_title)}">
-      <span class="sb-q">{icon('search')}<span class="sb-text">{e(gi_s_ph)}</span></span><kbd>⌘K</kbd>
-    </button>
+    {gi_btn}
     <div class="dp-top">
       <a class="dp-back" href="{home}">{icon('chevron', 'dp-back-i')}<span>{ui('dp_back')}</span></a>
       {dp_guides_pill(current=True)}
@@ -6731,11 +6883,13 @@ def render_guides_index_page(today, lang: str, deals_by_id: dict | None = None, 
     <header class="gd-head gd-ix-head">
       <h1 class="gd-h1">{e(h1)}</h1>
       <p class="gd-lead">{e(lead)}</p>
+      {gi_filter}
     </header>
 
-    <ul class="gd-ix-list" {al(*U['gi_aria'])}>
+    <ul class="gd-ix-list" id="gi-list" {al(*U['gi_aria'])}>
       {''.join(cards)}
     </ul>
+    <ul class="gd-ix-list" id="gi-flt" {al(*U['gi_aria'])} hidden></ul>
     {pager}
 
     <nav class="gd-cta" aria-label="{e(ui('cat_aria'))}">
@@ -6753,40 +6907,8 @@ def render_guides_index_page(today, lang: str, deals_by_id: dict | None = None, 
   </div>
 </footer>
 
-<div class="modal gi-modal" id="gi-modal" role="dialog" aria-modal="true" aria-hidden="true" aria-label="{e(gi_s_title)}">
-  <div class="modal-bg" data-close></div>
-  <div class="sheet">
-    <div class="sheet-top"><h2>{e(gi_s_title)}</h2><button class="sheet-close" type="button" data-close aria-label="{e(gi_s_close)}">✕</button></div>
-    <div class="input-wrap">{icon('search')}<input id="q" type="search" placeholder="{e(gi_s_ph)}" aria-label="{e(gi_s_title)}" autocomplete="off" spellcheck="false"></div>
-    <ul class="gd-links gd-cards gi-res" id="gi-res"></ul>
-    <p class="gi-empty" id="gi-empty" hidden>{e(gi_s_empty)}</p>
-  </div>
-</div>
-<script type="application/json" id="gi-data">{gi_data}</script>
-<script>
-(function(){{
-  var m=document.getElementById('gi-modal'),q=document.getElementById('q'),res=document.getElementById('gi-res'),
-      emp=document.getElementById('gi-empty'),data=JSON.parse(document.getElementById('gi-data').textContent),last=null;
-  function esc(t){{return t.replace(/[&<>"]/g,function(c){{return {{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}}[c];}});}}
-  function draw(){{
-    var ws=q.value.toLowerCase().trim().split(/\s+/).filter(Boolean),h='',n=0;
-    data.forEach(function(g){{
-      if(ws.every(function(w){{return g.q.indexOf(w)>-1;}})){{n++;
-        h+='<li><a class="gd-link-card is-mini" href="'+esc(g.u)+'"><span class="gd-link-b"><span class="gd-link-k">'+esc(g.k)+'</span><span class="gd-link-t">'+esc(g.t)+'</span></span></a></li>';}}
-    }});
-    res.innerHTML=h;emp.hidden=n>0;
-  }}
-  function open(){{last=document.activeElement;m.classList.add('on');m.setAttribute('aria-hidden','false');draw();setTimeout(function(){{q.focus();}},30);}}
-  function close(){{m.classList.remove('on');m.setAttribute('aria-hidden','true');if(last)last.focus();}}
-  document.getElementById('gi-open').addEventListener('click',open);
-  m.addEventListener('click',function(ev){{if(ev.target.closest('[data-close]'))close();}});
-  q.addEventListener('input',draw);
-  document.addEventListener('keydown',function(ev){{
-    if((ev.metaKey||ev.ctrlKey)&&ev.key.toLowerCase()==='k'){{ev.preventDefault();m.classList.contains('on')?close():open();}}
-    else if(ev.key==='Escape'&&m.classList.contains('on'))close();
-  }});
-}})();
-</script>
+{gi_modal}
+{gi_filter_js}
 {consent_js()}
 </body>
 </html>
