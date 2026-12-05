@@ -313,15 +313,15 @@ U: dict[str, tuple[str, str]] = {
     "gi_crumb": ("实操指南", "Guides"),
     "gi_kicker": ("常青指南 · 2026", "EVERGREEN GUIDES · 2026"),
     "gi_title": (
-        "实操指南与避坑攻略：免费 eSIM、返现与 AI 额度怎么领 · 羊毛情报局",
-        "Verified Guides & Playbooks: eSIM, Cashback and AI Credits · Deal Hunter",
+        "实操指南与避坑攻略：AI 额度、云服务、eSIM 与返现怎么领 · 羊毛情报局",
+        "Verified Guides: AI Credits, Free Cloud Tiers, eSIM & Cashback · Deal Hunter",
     ),
+    # 2026-12-05 用户：描述覆盖现有全部专题（AI、云与托管、eSIM 流量、汇款返现、软件限免）
     "gi_desc": (
-        "羊毛情报局的全部实操指南：免费 eSIM 盘点、TopCashback 美区与英区返现、Wise Wisetag 修改、"
-        "免费 AI API 额度。每篇都按官方页面逐条核验，写清额度、真实门槛、失败原因与替代方案，"
-        "点进去就能照着做。",
-        "Every Deal Hunter playbook in one place: free eSIM trials, TopCashback cashback in the US and "
-        "UK, changing a Wise Wisetag and free AI API credits, each checked against official pages.",
+        "羊毛情报局的全部实操指南：AI 订阅与免费 API 额度、AWS 等云服务与终身免费托管、"
+        "免费 eSIM 与流量、汇款与充值返现、软件限免。每篇按官方页面核验，写清额度、门槛、失败原因与替代方案。",
+        "Every Deal Hunter playbook: AI subscriptions and free API credits, free cloud tiers and hosting, "
+        "free eSIM data, remittance and top-up cashback, and software giveaways, each checked against official pages.",
     ),
     "gi_h1": ("实操指南与避坑攻略", "Verified Guides & Playbooks"),
     "gi_lead": (

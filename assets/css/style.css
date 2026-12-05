@@ -5156,3 +5156,6 @@ a.gd-pg-n:hover{ color: var(--caramel, #B45309); }
   .gd-ix .gd-ix-x{ font-size: 14px; line-height: 1.7; margin-top: 6px; }
   .gd-ix .gd-ix-topic, .gd-ix .gd-ix-kick{ font-size: 12.5px; }
 }
+/* 2026-12-05 用户：翻页到头时箭头要有暗色，表示不可点 */
+.gd-pager .gd-pg-n.is-off{ background: #F1ECE6; color: #C9BDB1; box-shadow: none; cursor: default; pointer-events: none; }
+.gd-pager .gd-pg-n.is-off svg, .gd-pager .gd-pg-n.is-off svg *{ color: #C9BDB1; stroke: #C9BDB1; opacity: .7; }
