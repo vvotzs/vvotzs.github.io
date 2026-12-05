@@ -383,7 +383,7 @@ U: dict[str, tuple[str, str]] = {
     "dp_deadline_only": ("{d}截止", "Ends {d}"),
     "dp_deadline_ended": ("已于{d}结束", "Ended {d}"),
     # 页脚
-    "foot_brand": ("羊毛情报局 · © {y}", "Deal Hunter · © {y}"),
+    "foot_brand": ("羊毛情报局©{y}", "Deal Hunter © {y}"),
     "foot_updated": ("更新 {t}", "Updated {t}"),
     "foot_top": ("回到顶部 ↑", "Back to top ↑"),
     # 页脚只加这三个词，不做免责长句（Jun 的偏好：页脚保持紧凑）
@@ -5478,7 +5478,7 @@ GUIDE_MAYA_REFERRAL_DITO: dict = {
                             "kind": "deal",
                             "id": "dito-esim-cloud-number-63",
                             "kicker": ("eSIM 条目", "eSIM entry"),
-                            "title": ("DITO 云开 eSIM：₱99 拿 +63 真号码", "DITO eSIM: a real +63 number for ₱99"),
+                            "title": ("DITO 云开 eSIM：₱99 拿 +63 实体号码", "DITO eSIM: a real +63 number for ₱99"),
                             "desc": (
                                 "开卡、护照实名与每年小额充值保号。",
                                 "Setup, passport registration and small yearly top-ups to keep it.",

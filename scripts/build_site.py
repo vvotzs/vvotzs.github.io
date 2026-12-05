@@ -2544,6 +2544,27 @@ def highlight_redundant(highlight: str, content: str, cutoff: float = 0.6) -> bo
     return len(hb & _bigrams(content)) / len(hb) >= cutoff
 
 
+_DP_TAIL_NOTE_RE = re.compile(r"^(.+?)(\s*[（(][^（）()]{5,}[）)])$")
+
+
+def _dp_note_html(text: str) -> str:
+    """详情页字段值：句末 5 字以上的括号说明包成 <small class="dp-fnote">（2026-12-05 Jun）。
+
+    桌面端 .dp-fnote 行内继承字体，看上去与原来一字不差；≤768px 的 eSIM 详情页
+    把它挪到值下方作灰色小字。句中括号（如「实体卡（官方暂无eSIM）；…」）不动。
+    """
+    t = text or ""
+    m = _DP_TAIL_NOTE_RE.match(t)
+    if not m:
+        return e(t)
+    note = m.group(2)
+    lead = note[: len(note) - len(note.lstrip())]
+    body = note.strip()
+    # 括号本身包进 .dp-np：桌面照常显示，手机端说明另起一行时收掉括号（文字不删）
+    return (f'{e(m.group(1))}<small class="dp-fnote">{e(lead)}<span class="dp-np">{e(body[0])}</span>'
+            f'{e(body[1:-1])}<span class="dp-np">{e(body[-1])}</span></small>')
+
+
 def _is_unknown(value: str) -> bool:
     v = (value or "").strip()
     return v in ("未确认", "未标定", "Unconfirmed", "Not labelled", "VoWiFi 未确认", "VoWiFi unconfirmed")
@@ -2702,21 +2723,49 @@ def render_deal_page(deal: dict, en: dict, lang: str, today, en_map: dict, relat
         minor.append(("VoWiFi", vowifi_fact(deal, is_en)))
         minor.extend(esim_comm_facts(deal, is_en))
     minor_html = []
+    # 2026-12-05 Jun：eSIM 详情页手机端单列（CSS 只作用于 ≤768px 的 data-cat="esim"）：
+    # 全是「可」的几项手机端并成一行 .dp-yes-all（桌面仍逐项）；带说明的「VoWiFi 未确认」
+    # 手机端不再单列、并进「未确认」行；句末长括号说明拆到值下方灰色小字（.dp-fnote）。
+    yes_word = "Yes" if is_en else "可"
+    yes_labels = [lb for lb, v in minor if v == yes_word]
+    merged_done = False
+    unknown_m: list[str] = []
     for label, value in minor:
         if _is_unknown(value):
             unknown.append(label)
+        elif value == yes_word and len(yes_labels) >= 2:
+            if not merged_done:
+                first = yes_labels[0]
+                short = [first] + [
+                    (lb[2:] if (not is_en and first.startswith("大陆") and lb.startswith("大陆")) else lb)
+                    for lb in yes_labels[1:]
+                ]
+                minor_html.append(
+                    f'<li class="dp-yes-all"><span>{e(" · ".join(short))}</span><b>{e(yes_word)}</b></li>')
+                merged_done = True
+            minor_html.append(f'<li class="dp-yes"><span>{e(label)}</span><b>{e(value)}</b></li>')
+        elif label == "VoWiFi" and value.startswith(("VoWiFi 未确认", "VoWiFi unconfirmed")):
+            unknown_m.append(value[len("VoWiFi 未确认" if not is_en else "VoWiFi unconfirmed"):].strip().strip("（）()"))
+            minor_html.append(f'<li class="dp-mdup"><span>{e(label)}</span><b>{_dp_note_html(value)}</b></li>')
         else:
-            minor_html.append(f'<li><span>{e(label)}</span><b>{e(value)}</b></li>')
+            minor_html.append(f'<li><span>{e(label)}</span><b>{_dp_note_html(value)}</b></li>')
     # 2026-12-05 Jun：核验状态不再占字段格，挪到标题下胶囊行（状态胶囊后），图标与配色照旧。
     verify_badge_html = (
         f'<span class="dp-vf dp-ok">{icon3d("verified-shield", "vs-i")}{ui("verified")}</span>'
         if deal.get("verified") else f'<span class="dp-vf dp-wait">{ui("unverified")}</span>'
     )
     facts2_html = f'<ul class="dp-facts dp-facts-2">{"".join(minor_html)}</ul>' if minor_html else ""
+    sep = ", " if is_en else "、"
+    colon = ": " if is_en else "："
     if unknown:
-        sep = ", " if is_en else "、"
-        colon = ": " if is_en else "："
-        facts2_html += f'<p class="dp-unk">{e(ui("dp_unconfirmed"))}{colon}{e(sep.join(unknown))}</p>'
+        extra = ""
+        if unknown_m:
+            extra = (f'<span class="dp-unk-mx">{e(sep)}VoWiFi</span>'
+                     + "".join(f'<small class="dp-fnote dp-unk-mx">{e(n)}</small>' for n in unknown_m if n))
+        facts2_html += f'<p class="dp-unk">{e(ui("dp_unconfirmed"))}{colon}{e(sep.join(unknown))}{extra}</p>'
+    elif unknown_m:
+        notes = "".join(f'<small class="dp-fnote">{e(n)}</small>' for n in unknown_m if n)
+        facts2_html += f'<p class="dp-unk dp-unk-m">{e(ui("dp_unconfirmed"))}{colon}VoWiFi{notes}</p>'
 
     # 内链：给搜索引擎更多可爬路径，也给读者一个继续逛的入口
     rel_items = []
@@ -4242,7 +4291,7 @@ def esim_comm_facts(deal: dict, is_en: bool) -> list[tuple[str, str]]:
     rows: list[tuple[str, str]] = []
     prefix = deal.get("phone_number") or ""
     rows.append(("号码" if not is_en else "Number",
-                 (f"{prefix} 真号" if not is_en else f"Real {prefix} number") if prefix
+                 (f"{prefix} 实体号" if not is_en else f"Real {prefix} number") if prefix
                  else ("有" if not is_en else "Yes")))
     rows.append(("大陆漫游" if not is_en else "Roam in China", _yn3(deal.get("cn_roaming"), is_en)))
     rows.append(("大陆收短信" if not is_en else "Free SMS in China", _yn3(deal.get("free_sms_roam"), is_en)))
@@ -4815,14 +4864,14 @@ def ai_section(deal: dict) -> str:
 # 混进日本转网、沙特银行卡）与「eUICC 写卡」（被前面的节抢到只剩 2 条）两节撤掉：
 # 「大陆可用」照旧以绿色标注挂在卡片上，eUICC 实测仍写在每张卡片里，分节不再看这两个字段。
 # 只看标题 / 品牌 / 亮点 + cost，判定顺序（与页面顺序无关），先中先得：
-#   1. 长期保号 keep：保号、0 月租、+区号号码、真号、365 天有效期……（排除转网、无号码、N 个月月租促销）
+#   1. 长期保号 keep：保号、0 月租、+区号号码、实体号（旧写法真号）、365 天有效期……（排除转网、无号码、N 个月月租促销）
 #   2. 会员赠送与首单折扣 deposit：需要邀请条件，或标题 / 品牌里有联名「×」、会员、乘客、持卡、
 #      航空、保单、银行、首单、邀请、码 XXX（标题有转网 / 合约 / 月租的除外，那是当地运营商活动）
 #   3. 免费流量 free：真正免费 / 免费试用（「前 N 个月 0 元」「通话满送」这类合约促销除外）
 #   4. 按目的地 destinations：其余，即要当地号码或身份的运营商套餐、转网礼与充值赠送
 # 「更多」只挂指南文章；判不准的用 SECT_PIN 点名。
 ESIM_KEEP_RE = re.compile(
-    r"保号|0月租|月租0|基本料0|\+\d{1,4}\s*(?:真)?号码|\+\d{1,4}号|真号|号码有效|自带[^，,；;]{0,12}余额|365天有效期"
+    r"保号|0月租|月租0|基本料0|\+\d{1,4}\s*(?:真|实体)?号码|\+\d{1,4}号|真号|实体号|号码有效|自带[^，,；;]{0,12}余额|365天有效期"
 )
 ESIM_KEEP_EXCLUDE_RE = re.compile(r"无号码|携号转网|号码转入|他社转网|\d+个月月租")
 ESIM_PERK_RE = re.compile(
@@ -5520,7 +5569,7 @@ def render_category_page(
       </span>
     </a>
   </div>
-  <div class="top-right">{cs_btn}{dp_guides_pill()}</div>
+  <div class="top-right">{top_tg_html()}{cs_btn}{dp_guides_pill()}</div>
 </header>
 {dp_float_html(switch_href, switch_lang, switch_aria)}
 
@@ -5605,7 +5654,7 @@ def write_category_pages(deals: list[dict], en_map: dict, today) -> int:
 # 回到顶部火箭叠在它正上方同一竖列；滚过一屏才出现（JS 加 .is-on），无 JS 时不显示。
 # 放在 </header> 之后：顶栏有 backdrop-filter，固定定位的子元素会被它困住。
 # ── 顶栏右组 .top-right（2026-12-05 站长）：首页 [TG][搜索][指南]、指南合集 [TG][搜索][回首页]、
-#    6 个分类页与指南文章页 [搜索][指南]（TG 圆钮只在首页与合集页），绝对定位在顶栏右侧，
+#    6 个分类页与指南文章页 [TG][搜索][指南]（2026-12-05 Jun 起分类页与文章页也挂 TG），绝对定位在顶栏右侧，
 #    各页右缘、尺寸、垂直中线完全一致（样式见 style.css「顶栏右组」）。 ──────────────
 def top_tg_html() -> str:
     """Telegram 交流群圆钮：官方标志、只留图标，与搜索圆钮同尺寸；链接沿用首页原 TG 徽标的群链接。"""
@@ -5758,17 +5807,19 @@ def dp_float_html(switch_href: str, switch_lang: str, switch_aria: str) -> str:
     )
 
 
-def totop_html() -> str:
-    """右下角「回到顶部」火箭（叠在 EN 圆钮正上方）+ 显隐脚本；内页与首页（2026-12-05 起）共用。"""
+def totop_html(button: bool = True) -> str:
+    """右下角「回到顶部」火箭（叠在 EN 圆钮正上方）+ 显隐脚本；内页共用。
+    首页 button=False：火箭在滑轨底部（.rail-top），只挂显隐脚本。"""
+    btn = f'<a class="to-top" href="#top" {al("回到顶部", "Back to top")}>{icon("rocket")}</a>' if button else ""
     return (
-        f'<a class="to-top" href="#top" {al("回到顶部", "Back to top")}>{icon("rocket")}</a>'
+        btn +
         # 桌面与手机：滚过约一屏就显示火箭（2026-12-05 Jun：手机往下读时火箭也要在，不再随下滑收起）。
         # 手机（≤768）上只有内页 EN 圆钮在往下读时收起，往回滑 / 到页尾 / 回到顶部附近再出现（审计 L2）。
-        "<script>!function(){var t=document.querySelector('.to-top'),l=document.querySelector('.dp-lang'),"
+        "<script>!function(){var t=document.querySelectorAll('.to-top,.rail-top'),l=document.querySelector('.dp-lang'),"
         "m=matchMedia('(max-width: 768px)'),y=scrollY,v=!0;"
         "var f=function(){var c=scrollY,d=document.documentElement,end=innerHeight+c>=d.scrollHeight-90;"
         "if(m.matches){if(c>y+4&&!end)v=!1;else if(c<y-4||end)v=!0}else v=!0;"
-        "if(t)t.classList.toggle('is-on',c>innerHeight*.8);"
+        "t.forEach(function(x){x.classList.toggle('is-on',c>innerHeight*.8)});"
         "if(l)l.classList.toggle('is-hide',m.matches&&!v&&c>120);y=c};"
         "addEventListener('scroll',f,{passive:true});f()}()</script>"
     )
@@ -6406,7 +6457,7 @@ def render_guide_page(guide: dict, deals_by_id: dict, en_map: dict, today, lang:
       </span>
     </a>
   </div>
-  <div class="top-right">{gf_btn}{dp_guides_pill()}</div>
+  <div class="top-right">{top_tg_html()}{gf_btn}{dp_guides_pill()}</div>
 </header>
 {dp_float_html(switch_href, switch_lang, switch_aria)}
 
@@ -6914,7 +6965,7 @@ def render_prose_guide_page(guide: dict, deals_by_id: dict, en_map: dict, today,
       </span>
     </a>
   </div>
-  <div class="top-right">{gf_btn}{dp_guides_pill()}</div>
+  <div class="top-right">{top_tg_html()}{gf_btn}{dp_guides_pill()}</div>
 </header>
 {dp_float_html(switch_href, switch_lang, switch_aria)}
 
@@ -8171,7 +8222,13 @@ def main() -> None:
             f"<span>{ui(key)}</span></a>"
             for anchor, key, icon_key in NAV
         )
-        # 2026-12-05 站长：滑轨里的「顶部」火箭下线，改用内页同款右下角 .to-top（见 totop_html）
+        # 2026-12-05 Jun：滑轨底部「顶部」火箭恢复（首页不再挂右下角 .to-top，避免两颗火箭）；
+        # 滚过约一屏才显示（totop_html 的脚本给 .rail-top 加 .is-on），未显示时仍占位，滑轨不跳动。
+        rail += (
+            '<div class="rail-sep" aria-hidden="true"></div>'
+            f'<a class="rail-top" href="#top" {al("回到顶部", "Back to top")}>{icon("rocket")}'
+            f"<span>{ui('nav_top')}</span></a>"
+        )
         board = {
             "fresh": module_html(
                 "fresh", "today", U["mod_fresh"], upair("mod_fresh_desc", h=TODAY_WINDOW_DAYS * 24),
@@ -8501,7 +8558,7 @@ html:not(.js) .module:not(.hot-strip) .pager-bar{{ display: none; }}</style></no
 {sprite_svg()}
 {vector_defs()}
 
-<header class="topbar">
+<header class="topbar topbar-noted">
   <div class="shell topbar-in">
     <a class="brand" href="{home}" {al(*U['brand_aria'])}>
       <img class="brand-mark" src="/assets/favicon-96.png" alt=""
@@ -8514,6 +8571,7 @@ html:not(.js) .module:not(.hot-strip) .pager-bar{{ display: none; }}</style></no
   </div>
   <div class="top-right">{top_tg_html()}<button class="search-btn top-search" id="open-search" type="button" aria-haspopup="dialog"
             {al(*U['search_open_aria'])}><span class="sb-q">{icon('search')}<span class="sb-text">{ui('search_open')}</span></span><kbd>⌘K</kbd></button>{dp_guides_pill()}</div>
+  <span class="top-rank-note">{ui('stat_rank_note')}</span>
 </header>
 
 <main id="top">
@@ -8526,9 +8584,8 @@ html:not(.js) .module:not(.hot-strip) .pager-bar{{ display: none; }}</style></no
           <span class="stats-pill amber">{icon3d('hourglass', 'hg-i')}{ui('stat_expiring')} <b>{counts['expiring']}</b></span>
           <span class="stats-pill stone">{ui('stat_archived')} <b>{counts['expired']}</b></span>
         </div>
-        <span class="topbar-rank-note">{ui('stat_rank_note')}</span>
       </div>
-      <p class="hero-meta"><span class="dot" aria-hidden="true"></span><span class="hm-long">{ui('updated', t=e(beijing_time))}</span><span class="hm-short">{ui('updated_short', t=e(beijing_short))}</span><span class="hm-rank">{ui('hero_rank_note')}</span></p>
+      <p class="hero-meta"><span class="dot" aria-hidden="true"></span><span class="hm-long">{ui('updated', t=e(beijing_time))}</span><span class="hm-short">{ui('updated_short', t=e(beijing_short))}</span></p>
     </section>
 
     <div class="ad-slot" data-ad="top" aria-hidden="true"><!-- AdSense：顶部 / 桌面横幅 --></div>
@@ -8555,7 +8612,7 @@ html:not(.js) .module:not(.hot-strip) .pager-bar{{ display: none; }}</style></no
 <!-- 语言徽标：lang 只挂在内部可见文字的 <span> 上，<a> 本身不声明 lang，
      否则读屏会把整条链接按目标语言念（例如中文页把「EN」念成英文单词）。 -->
 <a class="lang-switch" id="lang-switch" href="{switch_href}" hreflang="{switch_hreflang}" {al(*U['lang_switch_aria'])}><span lang="{switch_hreflang}">{ui('lang_switch')}</span></a>
-{totop_html()}
+{totop_html(button=False)}
 
 <!-- 「即将截止」口径吐司：点 tab 上那颗迷你日历显示，3.5 秒自动消失，点空白 / 再点一次也关。
      固定定位 + JS 量位置，不占文档流，手机 375px 下也不会挤出横向滚动条。 -->

@@ -2040,6 +2040,9 @@ html.js .module.hot-strip.is-empty{ min-height: 0; padding-top: 0; padding-botto
 .rail a.rail-top{ color: var(--ink-3); }
 .rail a.rail-top svg{ width: 17px; height: 17px; }
 .rail a.rail-top:hover{ color: var(--accent-text); background: rgba(234,88,12,.08); }
+/* 2026-12-05 Jun：火箭滚过约一屏才出现（脚本加 .is-on）；未出现时透明但占位，滑轨高度不跳；无 JS 时一直显示 */
+html.js .rail a.rail-top:not(.is-on){ opacity: 0; visibility: hidden; pointer-events: none; }
+html.js .rail a.rail-top{ transition: opacity .2s ease, visibility .2s; }
 
 /* 桌面端滑轨放大一档（仅 >768px，手机仍是 38px 窄条）：
    整条 60 → 68px，单格 48×46 → 56×52，图标同步 +2px；
@@ -2309,14 +2312,14 @@ footer{
 .foot-legal{
   display: inline-flex;
   align-items: center;
-  gap: 4px;
+  gap: 0; /* 2026-12-05 Jun：「关于·隐私·披露·Cookie」点号两侧不留空 */
   font-size: 11px;
   color: var(--ink-3);
   white-space: nowrap;
 }
 .foot-legal a{ color: inherit; text-decoration: none; }
 .foot-legal a:hover{ color: var(--ink); text-decoration: underline; text-underline-offset: 2px; }
-.foot-legal-sep{ color: var(--ink-4); }
+.foot-legal-sep{ margin: 0; color: var(--ink-4); }
 /* 页脚「Cookie 设置」：与旁边三个链接同一号小字，按钮壳清零，不额外占高度 */
 .foot-cookie{
   font: inherit;
@@ -2882,7 +2885,7 @@ footer{
      与 8.78px 小字刚好收下；更窄的屏只缩字，不换行。 */
   .foot-line{ gap: 5px; row-gap: 0; font-size: 10.6px; flex-wrap: nowrap; white-space: nowrap; }
   .foot-up{ display: none; }
-  .foot-legal{ gap: 1px; font-size: 8.78px; }
+  .foot-legal{ gap: 0; font-size: 8.78px; }
   .foot-legal-sep{ margin: 0; }
   .foot-icp{ flex-basis: auto; font-size: 8.78px; }
   /* 手机端两个 .shell 各带 4px 底边距（共 8px），页脚再让 4px，档案区到页脚收到 ~12px */
@@ -5253,7 +5256,7 @@ body.gd-ix .dp-wrap > .gd-cta{ margin-top: auto; padding-top: 28px; padding-bott
   /* 页脚：允许折成两行，换来 11px；右侧给右下角圆钮让出 46px，不压字 */
   .foot-line{ flex-wrap: wrap; white-space: normal; row-gap: 2px; column-gap: 8px; font-size: 11px; }
   .foot-legal, .foot-icp, .foot-cookie{ font-size: 11px; }
-  .foot-legal{ gap: 3px; }
+  .foot-legal{ gap: 0; }
   footer .shell{ padding-right: 46px; }
 }
 @media (max-width: 480px){
@@ -5485,4 +5488,50 @@ body.gf-on{ scroll-padding-top: calc(var(--topbar) + 60px); }
   .card:not(.open) .row3{ min-height: 17.1px; }
   /* 「官网 / 原文 ↗」胶囊压矮：上下内距 3 → 1px，与「真正免费 / GLOBAL」小标签同一高度档；字号与左右内距不变 */
   .row3 .go{ padding-top: 1px; padding-bottom: 1px; }
+}
+
+/* 2026-12-05 Jun：eSIM 详情页手机端字段单列（只改 ≤768px，桌面两列/网格不变）：
+   · 每行「标签 — 值」，标签灰色小字在左；句末长括号说明 .dp-fnote 挪到值下方灰色小字；
+   · 值全是「可」的几项在手机端并成一行 .dp-yes-all，桌面仍逐项显示；
+   · 带说明的「VoWiFi 未确认」手机端不再单列，并进「未确认」行（.dp-mdup / .dp-unk-m）。 */
+.dp-fnote{ font: inherit; color: inherit; }
+.dp-yes-all, .dp-unk-m, .dp-unk-mx{ display: none; }
+@media (max-width: 768px){
+  .dp-card[data-cat="esim"] .dp-facts{ display: block; padding-top: 4px; }
+  .dp-card[data-cat="esim"] .dp-facts-2{ margin-top: 8px; padding-top: 4px; }
+  .dp-card[data-cat="esim"] .dp-facts li{
+    display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: 10px; align-items: baseline;
+    padding: 6px 0; border-top: 1px solid var(--line);
+  }
+  .dp-card[data-cat="esim"] .dp-facts li:first-child{ border-top: 0; }
+  .dp-card[data-cat="esim"] .dp-facts li > span{ margin: 0; font-size: 11px; line-height: 1.45; }
+  .dp-card[data-cat="esim"] .dp-facts b{ font-size: 12.4px; }
+  .dp-card[data-cat="esim"] .dp-facts .dp-fnote,
+  .dp-card[data-cat="esim"] .dp-unk .dp-fnote{
+    display: block; margin-top: 2px; font-family: var(--font); font-size: 11px; line-height: 1.5;
+    font-weight: 400; color: var(--ink-4);
+  }
+  .dp-card[data-cat="esim"] .dp-facts li.dp-yes,
+  .dp-card[data-cat="esim"] .dp-facts li.dp-mdup{ display: none; }
+  .dp-card[data-cat="esim"] .dp-facts .dp-np{ display: none; }
+  .dp-card[data-cat="esim"] .dp-facts li.dp-yes-all{ display: grid; grid-template-columns: auto minmax(0, 1fr); }
+  .dp-card[data-cat="esim"] .dp-unk-m{ display: block; }
+  .dp-card[data-cat="esim"] .dp-unk-mx{ display: inline; }
+  .dp-card[data-cat="esim"] small.dp-unk-mx{ display: block; }
+}
+
+/* 2026-12-05 Jun：首页「排序由 AI 综合打分生成」挪进顶栏：挂在 [TG][搜索][指南] 正下方、右对齐到按钮组右缘，
+   随顶栏一起吸顶。顶栏底部只加 8px，站名与按钮组仍在原 --topbar 高度内居中对齐；
+   原首屏胶囊下方（手机）与更新时间后（桌面）两处已删。 */
+.topbar-noted{ padding-bottom: 8px; }
+.topbar-noted .top-right{ top: calc(50% - 4px); }
+.top-rank-note{
+  position: absolute;
+  right: max(20px, calc((100% - 1120px) / 2 + 20px));
+  top: calc(50% - 4px + 17px + 3px);
+  font-size: 10.5px; line-height: 1; letter-spacing: .01em;
+  color: var(--ink-3); white-space: nowrap; pointer-events: none;
+}
+@media (max-width: 768px){
+  .top-rank-note{ right: 14px; top: calc(50% - 4px + 15px + 3px); font-size: 10px; }
 }
