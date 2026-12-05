@@ -37,8 +37,8 @@
 <link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
 <link rel="manifest" href="/manifest.webmanifest">
-<link rel="stylesheet" href="/assets/css/style.min.css?v=66aced5d">
-<link rel="stylesheet" href="/assets/css/detail.min.css?v=392416ad">
+<link rel="stylesheet" href="/assets/css/style.min.css?v=08f0cc72">
+<link rel="stylesheet" href="/assets/css/detail.min.css?v=30119503">
 <link rel="stylesheet" href="/assets/css/consent.min.css?v=cd64dec0">
 <script type="application/ld+json">
 [
@@ -292,7 +292,6 @@ width="30" height="30" decoding="async">
 <span class="brand-sub">全球优惠 · 每日核验</span>
 </span>
 </a>
-<button class="search-btn gi-search-btn" id="gi-open" type="button" aria-haspopup="dialog" aria-label="搜索指南"><span class="sb-q"><svg class="i" aria-hidden="true"><use href="#i-search"/></svg><span class="sb-text">搜索指南、平台、主题…</span></span><kbd>⌘K</kbd></button>
 <div class="dp-top">
 <a class="top-guides" href="/guides/" aria-label="打开实操指南汇总页：全部常青攻略" title="打开实操指南汇总页：全部常青攻略"><svg class="top-guides-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.1 3.4h8.1l4.1 4.1v13.1H6.1z" fill="#FFFFFF" stroke="#F38020" stroke-width="1.9" stroke-linejoin="round"/><path d="M14.2 3.4v4.1h4.1" fill="#FDE4D0" stroke="#F38020" stroke-width="1.9" stroke-linejoin="round"/><path d="M9.1 12.6h6.1M9.1 16.3h4.2" stroke="#F38020" stroke-width="1.9" stroke-linecap="round"/></svg><span class="top-guides-t">实操指南</span><span class="top-guides-s">指南</span></a>
 </div>
@@ -334,45 +333,6 @@ width="30" height="30" decoding="async">
 </div>
 </footer>
 <script>window.__favFallback=function(i){i.style.display='none';var f=i.nextElementSibling;if(f&&f.classList.contains('fav-fallback'))f.style.display='grid';};</script>
-<div class="modal gi-modal" id="gi-modal" role="dialog" aria-modal="true" aria-hidden="true" aria-label="搜索指南" data-src="/data/guides.zh.json?v=1887c727">
-<div class="modal-bg" data-close></div>
-<div class="sheet">
-<div class="sheet-top"><h2>搜索指南</h2><button class="sheet-close" type="button" data-close aria-label="关闭">✕</button></div>
-<div class="input-wrap"><svg class="i" aria-hidden="true"><use href="#i-search"/></svg><input id="q" type="search" placeholder="搜索指南、平台、主题…" aria-label="搜索指南" autocomplete="off" spellcheck="false"></div>
-<ul class="gd-links gd-cards gi-res" id="gi-res"></ul>
-<p class="gi-empty" id="gi-empty" hidden>没有匹配的指南，换个词试试。</p>
-</div>
-</div>
-<script>
-(function(){
-var m=document.getElementById('gi-modal'),q=document.getElementById('q'),res=document.getElementById('gi-res'),
-emp=document.getElementById('gi-empty'),data=null,req=null,last=null;
-window.__giLoad=function(){
-if(data)return Promise.resolve(data);
-if(!req)req=fetch(m.getAttribute('data-src')).then(function(r){return r.json();}).then(function(j){data=j;return j;}).catch(function(){req=null;return [];});
-return req;
-};
-function esc(t){return t.replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
-function draw(){
-if(!data){window.__giLoad().then(draw);return;}
-var ws=q.value.toLowerCase().trim().split(/\s+/).filter(Boolean),h='',n=0;
-data.forEach(function(g){
-if(ws.every(function(w){return g.q.indexOf(w)>-1;})){n++;
-h+='<li><a class="gd-link-card is-mini" href="'+esc(g.u)+'"><span class="gd-link-b"><span class="gd-link-k">'+esc(g.k)+'</span><span class="gd-link-t">'+esc(g.t)+'</span></span></a></li>';}
-});
-res.innerHTML=h;emp.hidden=n>0;
-}
-function open(){last=document.activeElement;m.classList.add('on');m.setAttribute('aria-hidden','false');draw();setTimeout(function(){q.focus();},30);}
-function close(){m.classList.remove('on');m.setAttribute('aria-hidden','true');if(last)last.focus();}
-document.getElementById('gi-open').addEventListener('click',open);
-m.addEventListener('click',function(ev){if(ev.target.closest('[data-close]'))close();});
-q.addEventListener('input',draw);
-document.addEventListener('keydown',function(ev){
-if((ev.metaKey||ev.ctrlKey)&&ev.key.toLowerCase()==='k'){ev.preventDefault();m.classList.contains('on')?close():open();}
-else if(ev.key==='Escape'&&m.classList.contains('on'))close();
-});
-})();
-</script>
 <script src="/assets/js/consent.min.js?v=b104c78f" defer></script>
 </body>
 </html>

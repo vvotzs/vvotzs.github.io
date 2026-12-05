@@ -331,6 +331,10 @@ button{ font-family: inherit; }
   .top-guides-i{ display: none; }
   .top-guides-t{ display: none; }
   .top-guides-s{ display: block; }
+  /* 2026-12-05 站长手机截图：胶囊里字消失、只剩一块糊掉的图形。手机上底色本身近乎不透明，
+     毛玻璃没有可见作用，却是安卓上 backdrop-filter + overflow:hidden 叠层把文字画坏的常见诱因，
+     这里关掉毛玻璃与悬停滤镜，只留纯色渐变底 */
+  .top-guides, .top-guides:hover{ -webkit-backdrop-filter: none; backdrop-filter: none; filter: none; }
   /* 统计胶囊给胶囊让出净空（中文 39+5 / 英文 Guides 52+5），否则会压在「即将截止」上 */
   .topbar-stats{ margin-right: 50px; }
   html[lang="en"] .topbar-stats{ margin-right: 62px; }
@@ -5071,12 +5075,6 @@ a.gd-pg-n:hover{ color: var(--accent-text); }
   .dp.gd footer .shell{ max-width: 720px; }
 }
 
-/* 指南合集页 + 文章页搜索（2026-12-05）：沿用首页 .search-btn 与 .modal/.sheet，结果复用 .gd-link-card.is-mini */
-.dp.gd .gi-search-btn{ margin-left: auto; margin-right: 10px; min-width: 0; }
-.dp.gd .gi-modal .sheet{ display: flex; flex-direction: column; height: min(460px, calc(100dvh - 24px)); }
-.dp.gd .gi-res{ flex: 1 1 auto; min-height: 0; overflow-y: auto; margin: 10px 0 0; padding: 2px 2px 14px; grid-template-columns: 1fr; align-content: start; gap: 8px; }
-.dp.gd .gi-empty{ margin: 18px 16px; color: var(--ink-3); font-size: 13px; }
-
 /* 指南合集卡片改用首页 .card 配色（2026-12-05 用户）：奶白底 + 浅暖灰描边 + 轻阴影；
    专题胶囊用首页分类标签的暖灰，图标框跟首页一样浅底，「阅读全文」保留焦糖色 */
 .gd-ix .gd-ix-card{
@@ -5201,10 +5199,6 @@ body.dp > header, body.dp > footer{ width: 100%; box-sizing: border-box; flex-sh
   .gd-toc ol{ font-size: 13.5px; line-height: 1.75; }
 }
 
-/* 文章页顶栏的搜索按钮：手机空间紧，只留放大镜（合集页同款逻辑） */
-@media (max-width: 768px){
-  .dp.gd:not(.gd-ix) .gi-search-btn{ margin-right: 8px; }
-}
 /* 附录（站内相关、来源与参考）正文仍比正文小一号 */
 .gd .gd-appx .gd-p, .gd .gd-appx .gd-points li{ font-size: 14px; }
 @media (max-width: 768px){ .gd .gd-appx .gd-p, .gd .gd-appx .gd-points li{ font-size: 13.5px; } }
@@ -5291,9 +5285,11 @@ body.gd-ix .dp-wrap > .gd-cta{ margin-top: auto; padding-top: 28px; padding-bott
 @media (max-width: 768px){
   .dp-totop{ bottom: calc(70px + env(safe-area-inset-bottom, 0px)); }
 }
-/* 内页正文底部留出浮钮的高度，页尾最后一行不被盖住 */
+/* 内页正文到页脚：手机端按正常节奏留 ~24–32px（2026-12-05 站长：原 56px 浮钮预留让指南合集、
+   分类页、详情页页尾多出一大段空白；浮钮到页尾会重新出现，落在页脚右侧留白里，不挡正文） */
 @media (max-width: 768px){
-  body.dp > main{ padding-bottom: 56px; }
+  body.dp > main{ padding-bottom: 20px; }
+  body.gd-ix .dp-wrap > .gd-cta{ padding-top: 20px; padding-bottom: 4px; }
 }
 
 /* 顶栏「实操指南」胶囊：内页与首页同高（桌面 34、手机 28），手机字号 11px */

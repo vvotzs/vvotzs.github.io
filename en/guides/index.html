@@ -35,8 +35,8 @@
 <link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
 <link rel="manifest" href="/manifest.webmanifest">
-<link rel="stylesheet" href="/assets/css/style.min.css?v=66aced5d">
-<link rel="stylesheet" href="/assets/css/detail.min.css?v=392416ad">
+<link rel="stylesheet" href="/assets/css/style.min.css?v=08f0cc72">
+<link rel="stylesheet" href="/assets/css/detail.min.css?v=30119503">
 <link rel="stylesheet" href="/assets/css/consent.min.css?v=cd64dec0">
 <noscript><style>.gi-filter{display:none}</style></noscript>
 <script type="application/ld+json">
@@ -161,7 +161,6 @@ width="30" height="30" decoding="async">
 <span class="brand-sub">Global deals · verified daily</span>
 </span>
 </a>
-<button class="search-btn gi-search-btn" id="gi-open" type="button" aria-haspopup="dialog" aria-label="Search guides"><span class="sb-q"><svg class="i" aria-hidden="true"><use href="#i-search"/></svg><span class="sb-text">Search guides, platforms, topics…</span></span><kbd>⌘K</kbd></button>
 <div class="dp-top">
 </div>
 </div>
@@ -197,43 +196,13 @@ width="30" height="30" decoding="async">
 <span class="foot-icp"><a href="https://icp.gov.moe/?keyword=20260970" target="_blank" rel="noopener noreferrer">萌ICP备20260970号</a></span>
 </div>
 </footer>
-<div class="modal gi-modal" id="gi-modal" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Search guides" data-src="/data/guides.en.json?v=6a54297f">
-<div class="modal-bg" data-close></div>
-<div class="sheet">
-<div class="sheet-top"><h2>Search guides</h2><button class="sheet-close" type="button" data-close aria-label="Close">✕</button></div>
-<div class="input-wrap"><svg class="i" aria-hidden="true"><use href="#i-search"/></svg><input id="q" type="search" placeholder="Search guides, platforms, topics…" aria-label="Search guides" autocomplete="off" spellcheck="false"></div>
-<ul class="gd-links gd-cards gi-res" id="gi-res"></ul>
-<p class="gi-empty" id="gi-empty" hidden>No guide matches. Try another word.</p>
-</div>
-</div>
 <script>
-(function(){
-var m=document.getElementById('gi-modal'),q=document.getElementById('q'),res=document.getElementById('gi-res'),
-emp=document.getElementById('gi-empty'),data=null,req=null,last=null;
+(function(){var data=null,req=null;
 window.__giLoad=function(){
 if(data)return Promise.resolve(data);
-if(!req)req=fetch(m.getAttribute('data-src')).then(function(r){return r.json();}).then(function(j){data=j;return j;}).catch(function(){req=null;return [];});
+if(!req)req=fetch("/data/guides.en.json?v=6a54297f").then(function(r){return r.json();}).then(function(j){data=j;return j;}).catch(function(){req=null;return [];});
 return req;
 };
-function esc(t){return t.replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
-function draw(){
-if(!data){window.__giLoad().then(draw);return;}
-var ws=q.value.toLowerCase().trim().split(/\s+/).filter(Boolean),h='',n=0;
-data.forEach(function(g){
-if(ws.every(function(w){return g.q.indexOf(w)>-1;})){n++;
-h+='<li><a class="gd-link-card is-mini" href="'+esc(g.u)+'"><span class="gd-link-b"><span class="gd-link-k">'+esc(g.k)+'</span><span class="gd-link-t">'+esc(g.t)+'</span></span></a></li>';}
-});
-res.innerHTML=h;emp.hidden=n>0;
-}
-function open(){last=document.activeElement;m.classList.add('on');m.setAttribute('aria-hidden','false');draw();setTimeout(function(){q.focus();},30);}
-function close(){m.classList.remove('on');m.setAttribute('aria-hidden','true');if(last)last.focus();}
-document.getElementById('gi-open').addEventListener('click',open);
-m.addEventListener('click',function(ev){if(ev.target.closest('[data-close]'))close();});
-q.addEventListener('input',draw);
-document.addEventListener('keydown',function(ev){
-if((ev.metaKey||ev.ctrlKey)&&ev.key.toLowerCase()==='k'){ev.preventDefault();m.classList.contains('on')?close():open();}
-else if(ev.key==='Escape'&&m.classList.contains('on'))close();
-});
 })();
 </script>
 <script>

@@ -5628,10 +5628,11 @@ def gi_card_html(slug: str, lang: str) -> str:
     )
 
 
-def gi_search_parts(lang: str) -> tuple[str, str]:
-    """顶栏「只搜指南」按钮 + 弹窗 / 数据 / 脚本（合集页与文章页共用）。
+def gi_data_url(lang: str) -> str:
+    """写 /data/guides.<lang>.json 并返回带内容哈希的地址（合集页专题筛选按需 fetch）。
 
-    数据是全部指南（不是当前页那 GI_PER_PAGE = 8 条）的轻量 JSON，合集页的专题筛选也读这一份：
+    2026-12-05 站长：指南合集与文章页去掉顶栏「只搜指南」按钮与弹窗，这份数据只剩专题筛选在用。
+    数据是全部指南（不是当前页那 GI_PER_PAGE = 8 条）的轻量 JSON：
     u 链接、t 标题、k 专题、g 所属分类（ai / crypto / bank / cloud / esim / software，筛选用）、
     d 发布日期（已按语言格式化）、i ISO 日期、x 导语、q 检索串。
     """
@@ -5664,56 +5665,19 @@ def gi_search_parts(lang: str) -> tuple[str, str]:
     if not gi_file.exists() or gi_file.read_bytes() != gi_bytes:
         gi_file.write_bytes(gi_bytes)
     gi_url = f"/data/guides.{lang}.json?v={hashlib.sha1(gi_bytes).hexdigest()[:8]}"
-    ph = "Search guides, platforms, topics…" if is_en else "搜索指南、平台、主题…"
-    title = "Search guides" if is_en else "搜索指南"
-    empty = "No guide matches. Try another word." if is_en else "没有匹配的指南，换个词试试。"
-    close = "Close" if is_en else "关闭"
-    btn = (
-        f'<button class="search-btn gi-search-btn" id="gi-open" type="button" aria-haspopup="dialog" aria-label="{e(title)}">'
-        f'<span class="sb-q">{icon("search")}<span class="sb-text">{e(ph)}</span></span><kbd>⌘K</kbd></button>'
+    return gi_url
+
+
+def gi_loader_js(url: str) -> str:
+    """合集页专题筛选用的数据加载器 window.__giLoad：第一次点专题时才取全部指南的轻量数据。"""
+    return (
+        "<script>\n(function(){var data=null,req=null;\n"
+        "  window.__giLoad=function(){\n"
+        "    if(data)return Promise.resolve(data);\n"
+        f"    if(!req)req=fetch({json.dumps(url)}).then(function(r){{return r.json();}})"
+        ".then(function(j){data=j;return j;}).catch(function(){req=null;return [];});\n"
+        "    return req;\n  };\n})();\n</script>"
     )
-    # 内联脚本里的 window.__giLoad：全部指南的轻量数据，第一次点搜索 / 专题筛选时才取（专题筛选脚本也走这里）。
-    # 注释留在 Python 里，不进产物（2026-12-05 审计：英文页内联 JS 不留中文注释）。
-    modal = f"""<div class="modal gi-modal" id="gi-modal" role="dialog" aria-modal="true" aria-hidden="true" aria-label="{e(title)}" data-src="{gi_url}">
-  <div class="modal-bg" data-close></div>
-  <div class="sheet">
-    <div class="sheet-top"><h2>{e(title)}</h2><button class="sheet-close" type="button" data-close aria-label="{e(close)}">✕</button></div>
-    <div class="input-wrap">{icon('search')}<input id="q" type="search" placeholder="{e(ph)}" aria-label="{e(title)}" autocomplete="off" spellcheck="false"></div>
-    <ul class="gd-links gd-cards gi-res" id="gi-res"></ul>
-    <p class="gi-empty" id="gi-empty" hidden>{e(empty)}</p>
-  </div>
-</div>
-<script>
-(function(){{
-  var m=document.getElementById('gi-modal'),q=document.getElementById('q'),res=document.getElementById('gi-res'),
-      emp=document.getElementById('gi-empty'),data=null,req=null,last=null;
-  window.__giLoad=function(){{
-    if(data)return Promise.resolve(data);
-    if(!req)req=fetch(m.getAttribute('data-src')).then(function(r){{return r.json();}}).then(function(j){{data=j;return j;}}).catch(function(){{req=null;return [];}});
-    return req;
-  }};
-  function esc(t){{return t.replace(/[&<>"]/g,function(c){{return {{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}}[c];}});}}
-  function draw(){{
-    if(!data){{window.__giLoad().then(draw);return;}}
-    var ws=q.value.toLowerCase().trim().split(/\\s+/).filter(Boolean),h='',n=0;
-    data.forEach(function(g){{
-      if(ws.every(function(w){{return g.q.indexOf(w)>-1;}})){{n++;
-        h+='<li><a class="gd-link-card is-mini" href="'+esc(g.u)+'"><span class="gd-link-b"><span class="gd-link-k">'+esc(g.k)+'</span><span class="gd-link-t">'+esc(g.t)+'</span></span></a></li>';}}
-    }});
-    res.innerHTML=h;emp.hidden=n>0;
-  }}
-  function open(){{last=document.activeElement;m.classList.add('on');m.setAttribute('aria-hidden','false');draw();setTimeout(function(){{q.focus();}},30);}}
-  function close(){{m.classList.remove('on');m.setAttribute('aria-hidden','true');if(last)last.focus();}}
-  document.getElementById('gi-open').addEventListener('click',open);
-  m.addEventListener('click',function(ev){{if(ev.target.closest('[data-close]'))close();}});
-  q.addEventListener('input',draw);
-  document.addEventListener('keydown',function(ev){{
-    if((ev.metaKey||ev.ctrlKey)&&ev.key.toLowerCase()==='k'){{ev.preventDefault();m.classList.contains('on')?close():open();}}
-    else if(ev.key==='Escape'&&m.classList.contains('on'))close();
-  }});
-}})();
-</script>"""
-    return btn, modal
 
 
 GI_FILTER_CATS = ("ai", "crypto", "bank", "cloud", "esim", "software")
@@ -6090,7 +6054,6 @@ def render_guide_page(guide: dict, deals_by_id: dict, en_map: dict, today, lang:
     )
 
     # 2026-12-05 用户：文章页顶栏补上合集页同款「只搜指南」按钮
-    gi_btn, gi_modal = gi_search_parts(lang)
 
     return f"""<!DOCTYPE html>
 <html lang="{'en' if is_en else 'zh-CN'}" data-lang="{'en' if is_en else 'zh'}" data-today="{today.isoformat()}" data-consent-required="{CONSENT_REQUIRED}">
@@ -6155,7 +6118,6 @@ def render_guide_page(guide: dict, deals_by_id: dict, en_map: dict, today, lang:
         <span class="brand-sub">{ui('brand_sub')}</span>
       </span>
     </a>
-    {gi_btn}
     <div class="dp-top">
       {dp_guides_pill()}
     </div>
@@ -6205,7 +6167,6 @@ def render_guide_page(guide: dict, deals_by_id: dict, en_map: dict, today, lang:
 
 {DP_FAV_JS}
 {jump_js}
-{gi_modal}
 {consent_js()}
 </body>
 </html>
@@ -6601,7 +6562,6 @@ def render_prose_guide_page(guide: dict, deals_by_id: dict, en_map: dict, today,
     endnote_html = ""
 
     # 2026-12-05 用户：文章页顶栏补上合集页同款「只搜指南」按钮
-    gi_btn, gi_modal = gi_search_parts(lang)
 
     return f"""<!DOCTYPE html>
 <html lang="{'en' if is_en else 'zh-CN'}" data-lang="{'en' if is_en else 'zh'}" data-today="{today.isoformat()}" data-consent-required="{CONSENT_REQUIRED}">
@@ -6666,7 +6626,6 @@ def render_prose_guide_page(guide: dict, deals_by_id: dict, en_map: dict, today,
         <span class="brand-sub">{ui('brand_sub')}</span>
       </span>
     </a>
-    {gi_btn}
     <div class="dp-top">
       {dp_guides_pill()}
     </div>
@@ -6714,7 +6673,6 @@ def render_prose_guide_page(guide: dict, deals_by_id: dict, en_map: dict, today,
 
 {DP_FAV_JS}
 {jump_js}
-{gi_modal}
 {consent_js()}
 </body>
 </html>
@@ -6848,7 +6806,7 @@ def render_guides_index_page(today, lang: str, deals_by_id: dict | None = None, 
         gi_alt_links += f'<link rel="next" href="{SITE_URL + gi_page_path(lang, page + 1)}">\n'
     pager = gi_pager(page, total_pages, lang)
     # 2026-12-05 用户：合集页顶栏加首页同款搜索按钮，但只搜指南（全部页）；标题下纯文字专题筛选读同一份数据
-    gi_btn, gi_modal = gi_search_parts(lang)
+    gi_loader = gi_loader_js(gi_data_url(lang))
     gi_filter, gi_filter_js = gi_filter_parts(lang)
 
     ld = json.dumps(
@@ -6947,7 +6905,6 @@ def render_guides_index_page(today, lang: str, deals_by_id: dict | None = None, 
         <span class="brand-sub">{ui('brand_sub')}</span>
       </span>
     </a>
-    {gi_btn}
     <div class="dp-top">
     </div>
   </div>
@@ -6989,7 +6946,7 @@ def render_guides_index_page(today, lang: str, deals_by_id: dict | None = None, 
   </div>
 </footer>
 
-{gi_modal}
+{gi_loader}
 {gi_filter_js}
 {consent_js()}
 </body>
