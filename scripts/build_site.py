@@ -2056,10 +2056,11 @@ def card(deal: dict, en: dict, today) -> str:
     # 第 3 行打头是截止信息（只有已结束条目才有）。
     # 2026-12-05 Jun：首页卡片不再显示地区说明（region_text_* 只给展开详情里的「适用地区」用），
     # 收起态只留亮点；地区代码仍在标题小标里。row3 只剩截止（归档条目）+ 大陆可用 + 官网/原文 + 详情，靠右。
-    dl_html = deadline_html(deal, today)
+    # 首页卡片不再显示截止 / 结束字样（deadline_html 保留给其他调用方）。
     # 2026-12-05 Jun（20:58 更正）：「官网 / 原文 ↗」放在金额正上方、与标题首行对齐（.vcol），「详情 ⌄」按钮删除（点卡片头部开合），
     # 「大陆可用」并进第 2 行门槛小标后；第 3 行只剩归档条目的截止字样，其余卡片没有第 3 行。
-    row3_html = f'<div class="row3">{dl_html}</div>' if dl_html else ""
+    # 2026-12-05 21:06 Jun：归档卡底部的「X结束」行也去掉，首页所有卡片都没有第 3 行。
+    row3_html = ""
 
     rtag, title_text = title_parts(
         (en.get("title") or deal.get("title", "")) if CUR_LANG == "en" else deal.get("title", "")
