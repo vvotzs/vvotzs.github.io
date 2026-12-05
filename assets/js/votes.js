@@ -66,7 +66,7 @@
   /* 首页的赞踩胶囊在折叠卡的 <template class="d-tpl"> 里，首屏 [data-vote] 可能一个都没有；
      这时直接 return 的话，展开后新搬进来的胶囊永远拿不到票数、点了也没反应。
      所以只在「既没有胶囊也没有待展开面板」的页面上才提前收工。 */
-  if (!document.querySelector("[data-vote], template.d-tpl")) return;
+  if (!document.querySelector("[data-vote], template.d-tpl, body[data-details]")) return;  /* 2026-12-05：首页详情改为按需 fetch（body[data-details]） */
 
   var counts = {}; // id -> {up, down}
 

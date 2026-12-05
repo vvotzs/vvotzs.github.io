@@ -2274,6 +2274,54 @@ def module_html(
   </section>"""
 
 
+# ── 首页卡片「详情」按需加载（2026-12-05 审计 M4）────────────────────────────────────────
+# 首页 157 张卡的详情 <template> 占 HTML 的 58%（约 51 万字符），首屏只显示每区 5–8 张。
+# 构建时把每张卡的 template 内容按分类切成 /data/details/<lang>-<cat>.json（{id: 详情 HTML}），
+# 首页只在 <body data-details> 上挂各分类文件的地址（带内容哈希）；app.js 第一次展开某张卡时
+# 再 fetch 它所在分类那一份，插入后与原来的 DOM 完全一样（赞踩、复制、优惠内容浮层照旧）。
+# 无 JS 时卡片本来就展不开，改给一条 <noscript> 链接去独立详情页。
+DETAILS_DIR = ROOT / "data" / "details"
+_DETAIL_TPL_RE = re.compile(
+    r'<article class="[^"]*" id="deal-([^"]+)" data-cat="([^"]*)"(.*?)<div class="detail" id="detail-\1">'
+    r'<div class="detail-in"><template class="d-tpl">(.*?)</template>',
+    re.S,
+)
+
+
+def split_home_details(page_html: str, lang: str) -> str:
+    chunks: dict[str, dict[str, str]] = {}
+    pre = "/en/d/" if lang == "en" else "/d/"
+    label = "Full details →" if lang == "en" else "查看详情页 →"
+
+    def cut(m: re.Match) -> str:
+        deal_id, cat, mid, inner = m.group(1), m.group(2), m.group(3), m.group(4)
+        chunks.setdefault(cat or "misc", {})[deal_id] = inner
+        return (
+            f'<article class="{m.group(0).split(chr(34))[1]}" id="deal-{deal_id}" data-cat="{cat}"{mid}'
+            f'<noscript><p class="ns-detail"><a href="{pre}{deal_id}/">{label}</a></p></noscript>'
+            f'<div class="detail" id="detail-{deal_id}"><div class="detail-in">'
+        )
+
+    out = _DETAIL_TPL_RE.sub(cut, page_html)
+    if "template class=\"d-tpl\"" in out:
+        raise SystemExit("✗ 首页还有没切出去的详情 <template>（卡片结构变了，更新 _DETAIL_TPL_RE）")
+    DETAILS_DIR.mkdir(parents=True, exist_ok=True)
+    urls: dict[str, str] = {}
+    for cat, items in sorted(chunks.items()):
+        data = json.dumps(items, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
+        name = f"{lang}-{cat}.json"
+        (DETAILS_DIR / name).write_bytes(data)
+        urls[cat] = f"/data/details/{name}?v={hashlib.sha1(data).hexdigest()[:8]}"
+    # 分类变少时删掉上一轮留下的旧文件
+    for old in DETAILS_DIR.glob(f"{lang}-*.json"):
+        if old.stem.split("-", 1)[1] not in chunks:
+            old.unlink()
+    attr = html.escape(json.dumps(urls, separators=(",", ":")), quote=True)
+    if "<body>" not in out:
+        raise SystemExit("✗ 首页找不到 <body>，无法挂 data-details")
+    return out.replace("<body>", f'<body data-details="{attr}">', 1)
+
+
 def compact_html(page: str) -> str:
     """去掉每行缩进和空行：生成物小一大截，源码可读性交给生成器。"""
     page = ensure_sprite(page)
@@ -5578,7 +5626,13 @@ def gi_search_parts(lang: str) -> tuple[str, str]:
                 ) if x
             ).lower(),
         })
-    gi_data = json.dumps(rows, ensure_ascii=False).replace("</", "<\\/")
+    # 2026-12-05 审计 N1：不再每页内联（17KB，且随篇数增长），写成 /data/guides.<lang>.json，
+    # 点开搜索或点专题筛选时才 fetch；地址带内容哈希。
+    gi_bytes = json.dumps(rows, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
+    gi_file = ROOT / "data" / f"guides.{lang}.json"
+    if not gi_file.exists() or gi_file.read_bytes() != gi_bytes:
+        gi_file.write_bytes(gi_bytes)
+    gi_url = f"/data/guides.{lang}.json?v={hashlib.sha1(gi_bytes).hexdigest()[:8]}"
     ph = "Search guides, platforms, topics…" if is_en else "搜索指南、平台、主题…"
     title = "Search guides" if is_en else "搜索指南"
     empty = "No guide matches. Try another word." if is_en else "没有匹配的指南，换个词试试。"
@@ -5587,7 +5641,7 @@ def gi_search_parts(lang: str) -> tuple[str, str]:
         f'<button class="search-btn gi-search-btn" id="gi-open" type="button" aria-haspopup="dialog" aria-label="{e(title)}">'
         f'<span class="sb-q">{icon("search")}<span class="sb-text">{e(ph)}</span></span><kbd>⌘K</kbd></button>'
     )
-    modal = f"""<div class="modal gi-modal" id="gi-modal" role="dialog" aria-modal="true" aria-hidden="true" aria-label="{e(title)}">
+    modal = f"""<div class="modal gi-modal" id="gi-modal" role="dialog" aria-modal="true" aria-hidden="true" aria-label="{e(title)}" data-src="{gi_url}">
   <div class="modal-bg" data-close></div>
   <div class="sheet">
     <div class="sheet-top"><h2>{e(title)}</h2><button class="sheet-close" type="button" data-close aria-label="{e(close)}">✕</button></div>
@@ -5596,13 +5650,19 @@ def gi_search_parts(lang: str) -> tuple[str, str]:
     <p class="gi-empty" id="gi-empty" hidden>{e(empty)}</p>
   </div>
 </div>
-<script type="application/json" id="gi-data">{gi_data}</script>
 <script>
 (function(){{
   var m=document.getElementById('gi-modal'),q=document.getElementById('q'),res=document.getElementById('gi-res'),
-      emp=document.getElementById('gi-empty'),data=JSON.parse(document.getElementById('gi-data').textContent),last=null;
+      emp=document.getElementById('gi-empty'),data=null,req=null,last=null;
+  /* 全部指南的轻量数据：第一次点搜索 / 专题筛选时才取（专题筛选脚本也走这里） */
+  window.__giLoad=function(){{
+    if(data)return Promise.resolve(data);
+    if(!req)req=fetch(m.getAttribute('data-src')).then(function(r){{return r.json();}}).then(function(j){{data=j;return j;}}).catch(function(){{req=null;return [];}});
+    return req;
+  }};
   function esc(t){{return t.replace(/[&<>"]/g,function(c){{return {{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}}[c];}});}}
   function draw(){{
+    if(!data){{window.__giLoad().then(draw);return;}}
     var ws=q.value.toLowerCase().trim().split(/\\s+/).filter(Boolean),h='',n=0;
     data.forEach(function(g){{
       if(ws.every(function(w){{return g.q.indexOf(w)>-1;}})){{n++;
@@ -5634,7 +5694,7 @@ GI_FILTER_LABEL = {
 def gi_filter_parts(lang: str) -> tuple[str, str]:
     """合集页标题下的纯文字专题筛选（「全部」+ 各专题），以及它的脚本。
 
-    点专题：用 #gi-data（全部指南，不止当前页）按同样的卡片结构渲染所有匹配项，
+    点专题：用 /data/guides.<lang>.json（window.__giLoad 按需取，全部指南，不止当前页）按同样的卡片结构渲染所有匹配项，
     隐藏原分页列表与翻页条；点「全部」恢复。button 元素，不改 hash、不滚动。
     无 JS 时由 <head> 里的 <noscript> 样式藏掉整行，页面就是普通分页列表。
     """
@@ -5653,13 +5713,15 @@ def gi_filter_parts(lang: str) -> tuple[str, str]:
     js = f"""<script>
 (function(){{
   var bar=document.getElementById('gi-filter'),list=document.getElementById('gi-list'),flt=document.getElementById('gi-flt'),
-      pager=document.querySelector('.gd-pager'),data=JSON.parse(document.getElementById('gi-data').textContent),
+      pager=document.querySelector('.gd-pager'),
       more={json.dumps(ui('gi_read'), ensure_ascii=False)},arr={json.dumps(icon("chevron", "gd-ix-arr"), ensure_ascii=False)};
   if(!bar||!list||!flt)return;
   function esc(t){{return String(t).replace(/[&<>"]/g,function(c){{return {{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}}[c];}});}}
   function pick(k){{
     [].forEach.call(bar.querySelectorAll('.gi-f'),function(b){{var on=b.getAttribute('data-k')===k;b.classList.toggle('is-on',on);b.setAttribute('aria-pressed',on?'true':'false');}});
     if(!k){{flt.hidden=true;flt.innerHTML='';list.hidden=false;if(pager)pager.hidden=false;return;}}
+    window.__giLoad().then(function(data){{
+    if(bar.querySelector('.gi-f.is-on').getAttribute('data-k')!==k)return;
     var h='';
     data.forEach(function(g){{if(g.g!==k)return;
       h+='<li><a class="gd-ix-card" href="'+esc(g.u)+'">'+
@@ -5667,6 +5729,7 @@ def gi_filter_parts(lang: str) -> tuple[str, str]:
          '<time class="gd-ix-date" datetime="'+esc(g.i)+'">'+esc(g.d)+'</time></span><h2 class="gd-ix-t">'+esc(g.t)+'</h2>'+
          (g.x?'<span class="gd-ix-x">'+esc(g.x)+'</span>':'')+'<span class="gd-ix-more">'+esc(more)+arr+'</span></a></li>';}});
     flt.innerHTML=h;flt.hidden=false;list.hidden=true;if(pager)pager.hidden=true;
+    }});
   }}
   bar.addEventListener('click',function(ev){{var b=ev.target.closest('.gi-f');if(b)pick(b.getAttribute('data-k'));}});
 }})();
@@ -7245,7 +7308,8 @@ def check_banned_words() -> None:
     files = [
         p for p in ROOT.rglob("*.html")
         if not (set(p.relative_to(ROOT).parts[:-1]) & skip)
-    ] + sorted((ROOT / "data").glob("search-index.*.json"))
+    ] + sorted((ROOT / "data").glob("search-index.*.json")) + sorted(DETAILS_DIR.glob("*.json")) \
+        + sorted((ROOT / "data").glob("guides.*.json"))
     hits: list[str] = []
     for path in files:
         text = path.read_text(encoding="utf-8", errors="ignore")
@@ -8445,6 +8509,7 @@ html:not(.js) .module:not(.hot-strip) .pager-bar{{ display: none; }}</style></no
 
     for lang in ("zh", "en"):
         page_html, index_name, index_bytes = render_page(lang)
+        page_html = split_home_details(page_html, lang)
         target = OUT if lang == "zh" else EN_OUT
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_text(page_html, encoding="utf-8")
@@ -8464,9 +8529,19 @@ html:not(.js) .module:not(.hot-strip) .pager-bar{{ display: none; }}</style></no
     arch_pages = write_archive_pages(deals, en_map, today)
     # 自定义 404（GitHub Pages 自动接管未知路径）
     nf_pages = write_404_page(today)
+    # 英文首页的卡片详情已切到 data/details/en-*.json：拼成一份临时 HTML（reports/，不上线）一起过英文冒烟
+    en_det = ROOT / "reports" / "en-home-details.html"
+    en_det.parent.mkdir(parents=True, exist_ok=True)
+    en_det.write_text(
+        "<body>" + "".join(
+            v for f in sorted(DETAILS_DIR.glob("en-*.json"))
+            for v in json.loads(f.read_text(encoding="utf-8")).values()
+        ) + "</body>",
+        encoding="utf-8",
+    )
     # 英文产物冒烟：任何中日文残留都要在这里拦住，不带上线
     check_en_pages(
-        [EN_OUT]
+        [EN_OUT, en_det]
         + sorted(DEALS_DIR_EN.glob("*/index.html"))
         + sorted(CATEGORY_DIR_EN.glob("*/index.html"))
         + [ARCHIVE_DIR_EN / "index.html"]

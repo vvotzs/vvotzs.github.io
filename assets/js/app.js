@@ -1003,15 +1003,64 @@
      不占节点、不参与样式计算）。第一次展开时把整棵子树搬进 .detail-in，之后 Dom 与
      以前完全一样。赞踩胶囊是后插进来的，votes.js 在首屏就 index 过一遍节点，
      所以搬完要叫它按快照重画一次（票数与已投状态）。 */
-  function mountDetail(card) {
-    var box = card.querySelector(".detail-in");
-    if (!box) return;
-    var tpl = box.querySelector("template.d-tpl");
-    if (!tpl) return;
-    box.appendChild(tpl.content);   /* 一次性搬移整棵子树，模板就地清空 */
-    box.removeChild(tpl);
+  /* 2026-12-05 审计 M4：首页不再内联 template，详情 HTML 按分类放在 /data/details/<lang>-<cat>.json，
+     地址（带内容哈希）挂在 <body data-details>；第一次展开某张卡时 fetch 它所在分类那一份。
+     旧产物里仍有 template 时照旧就地搬移（兼容缓存里的老 HTML）。 */
+  var DETAIL_URLS = (function () {
+    try { return JSON.parse(document.body.getAttribute("data-details") || "{}"); } catch (e) { return {}; }
+  })();
+  var DETAIL_DATA = {}, DETAIL_REQ = {};
+  function loadDetails(cat) {
+    if (DETAIL_DATA[cat]) return Promise.resolve(DETAIL_DATA[cat]);
+    if (DETAIL_REQ[cat]) return DETAIL_REQ[cat];
+    var url = DETAIL_URLS[cat];
+    if (!url || !window.fetch) return Promise.resolve({});
+    DETAIL_REQ[cat] = fetch(url, { credentials: "same-origin" })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function (j) { DETAIL_DATA[cat] = j; return j; })
+      .catch(function () { DETAIL_REQ[cat] = null; return {}; });
+    return DETAIL_REQ[cat];
+  }
+  function fillDetail(box, htmlText) {
+    if (box.hasAttribute("data-filled")) return;
+    var wait = box.querySelector(".d-loading");
+    if (wait) box.removeChild(wait);
+    box.insertAdjacentHTML("beforeend", htmlText);
+    box.setAttribute("data-filled", "1");
     if (window.__dhVotes && window.__dhVotes.paint) window.__dhVotes.paint(box);
   }
+  function mountDetail(card) {
+    var box = card.querySelector(".detail-in");
+    if (!box || box.hasAttribute("data-filled")) return;
+    var tpl = box.querySelector("template.d-tpl");
+    if (tpl) {
+      box.appendChild(tpl.content);   /* 一次性搬移整棵子树，模板就地清空 */
+      box.removeChild(tpl);
+      box.setAttribute("data-filled", "1");
+      if (window.__dhVotes && window.__dhVotes.paint) window.__dhVotes.paint(box);
+      return;
+    }
+    var key = card.dataset.key, cat = card.dataset.cat;
+    if (DETAIL_DATA[cat]) { if (DETAIL_DATA[cat][key]) fillDetail(box, DETAIL_DATA[cat][key]); return; }
+    if (!box.querySelector(".d-loading")) {
+      box.insertAdjacentHTML("beforeend", '<p class="d-loading">' + (LANG === "en" ? "Loading…" : "加载中…") + "</p>");
+    }
+    loadDetails(cat).then(function (d) {
+      if (d[key]) fillDetail(box, d[key]);
+      else {
+        var wait = box.querySelector(".d-loading");
+        if (wait) wait.innerHTML = '<a href="' + (LANG === "en" ? "/en/d/" : "/d/") + key + '/">' +
+          (LANG === "en" ? "Open the full details page →" : "打开详情页 →") + "</a>";
+      }
+    });
+  }
+  /* 手指 / 鼠标一碰到卡片就预取它那一类的详情，展开时多半已经到了 */
+  ["pointerdown", "touchstart", "mouseover"].forEach(function (t) {
+    document.addEventListener(t, function (ev) {
+      var c = ev.target.closest && ev.target.closest(".card[data-cat]");
+      if (c && !DETAIL_DATA[c.dataset.cat]) loadDetails(c.dataset.cat);
+    }, { passive: true });
+  });
 
   function setOpen(card, open) {
     if (open) {

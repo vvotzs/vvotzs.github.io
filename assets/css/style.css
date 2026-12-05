@@ -5351,3 +5351,9 @@ html[lang="en"] .gd .gd-steps{ max-width: 68ch; }
   .row1 h3 .rtag, .module h2 .count{ font-size: 11px; }
   .cat-ct i, .gd-links.gd-cards .is-mini .gd-link-k{ font-size: 11px; }
 }
+
+/* M4：首页详情按需加载时的占位与无 JS 兜底链接 */
+.d-loading{ margin: 10px 12px 12px; font-size: 12.5px; color: var(--ink-3); }
+.d-loading a{ color: var(--accent-text); text-decoration: underline; text-underline-offset: 2px; }
+.ns-detail{ margin: 6px 0 0; font-size: 12.5px; }
+.ns-detail a{ color: var(--accent-text); }
