@@ -139,9 +139,16 @@ def dedupe(deals: list[dict], apply: bool = False) -> tuple[list[dict], list[str
                     seen_title[title_key] = existing_idx
                 if url_key:
                     seen_url[url_key] = existing_idx
+            else:
+                # 报告模式：一条都不删，重复项也原样留在返回列表里
+                kept.append(deal)
         else:
             dropped.append(f"{deal['id']}（重复于 {old['id']}）")
             pairs.append((deal["id"], old["id"]))
+            if not apply:
+                # 同上：不带 --dedupe 时这里只是「报告」，调用方按返回值回写数据，
+                # 少了这一行就会在报告模式下照样删掉重复项（2026-12-06 修复）。
+                kept.append(deal)
     return kept, dropped, pairs
 
 
