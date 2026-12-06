@@ -1,6 +1,12 @@
 # Pages CMS 配置（2026-12-05）：站长在手机浏览器里打开 https://app.pagescms.org 写文章。
 # 每篇存成 content/guides/<网址名>.md，保存即提交到 main，daily-rebuild 自动重建上线。
 # 渲染规则见 scripts/md_guides.py；版式与手写指南一致。
+# 表单没列的键（如 crumb、deals、brand、source、last_verified）保存时原样保留；
+# Pages CMS 默认只写表单里有的键，手写或 Hark 补的字段会在手机上改一次就丢（2026-12-06）
+settings:
+  content:
+    merge: true
+
 media:
   input: assets/guides/uploads
   output: /assets/guides/uploads
@@ -31,6 +37,9 @@ content:
         label: 网址名（只用英文小写、数字和 -，例：wise-card-guide，发布后别改）
         type: string
         required: true
+        pattern:
+          regex: "^[a-z0-9][a-z0-9-]{1,79}$"
+          message: 只能用英文小写、数字和 -，至少 2 个字符
       - name: description
         label: 描述（搜索结果里的那段话，120–156 字；不要写日期；不填就取正文第一段）
         type: text
@@ -49,6 +58,9 @@ content:
             - { value: crypto, label: 加密货币 }
       - name: kicker
         label: 小标签（分类旁边那行字，例：美区返现攻略；不填显示「实操笔记」）
+        type: string
+      - name: crumb
+        label: 面包屑短标题（可选，例：2026 免费 VPS 盘点；不填取标题前 18 字）
         type: string
       - name: date
         label: 发布日期
@@ -713,11 +725,14 @@ content:
       - name: kicker_en
         label: "EN · Kicker (optional, e.g. US CASHBACK GUIDE)"
         type: string
+      - name: crumb_en
+        label: "EN · Breadcrumb (optional, e.g. Free VPS in 2026; defaults to the first 40 chars of the title)"
+        type: string
       - name: description_en
         label: "EN · Description (search snippet, 120–155 chars)"
         type: text
       - name: body_en
-        label: "EN · Body (first paragraph is the intro; same sections as Chinese)"
+        label: "EN · Body (first paragraph is the intro; same sections, paragraphs and list items as Chinese, otherwise only the Chinese page is published)"
         type: rich-text
         options:
           media: false
@@ -734,7 +749,7 @@ content:
       fields: [title, category, end, draft]
     fields:
       - name: title
-        label: 标题（页面 H1 和搜索标题，例：[全球]Wajo：走邀请链接免费解锁 OG Fo）
+        label: 标题（页面 H1 和搜索标题，例：[全球]Wajo Fo AI代办助理：走OG Fo邀请链接免费解锁不限任务与通话）
         type: string
         required: true
       - name: url
@@ -760,9 +775,18 @@ content:
         label: 官网 / 活动页链接
         type: string
         required: true
+        pattern:
+          regex: "^https?://\\S+$"
+          message: 以 http:// 或 https:// 开头的完整链接
+      - name: brand
+        label: 品牌名（可选，例：Google Cloud；不填取官网域名第一段）
+        type: string
       - name: aff_url
         label: 我的邀请 / 推广链接（可选；填了会自动标「推广」）
         type: string
+        pattern:
+          regex: "^(https?://\\S+)?$"
+          message: 以 http:// 或 https:// 开头的完整链接
       - name: value
         label: 到手价值（例：$300 额度、免费 1 年）
         type: string
@@ -784,15 +808,17 @@ content:
       - name: start
         label: 开始日期（可选）
         type: date
+        default: ""
       - name: end
         label: 截止日期（长期有效就留空）
         type: date
+        default: ""
       - name: body
-        label: 详细介绍（正文第一段）
+        label: 详细介绍（正文第一段，约 100–220 字）
         type: text
         required: true
       - name: conditions
-        label: 参与条件
+        label: 参与条件（约 40–100 字，只写参与前提与硬门槛）
         type: text
         required: true
       - name: steps
@@ -800,12 +826,19 @@ content:
         type: string
         list: true
       - name: risk
-        label: 风险与注意
+        label: 风险与注意（不确定的写「待核实」）
         type: text
         required: true
       - name: source_url
         label: 来源链接（可选，不填就用官网链接）
         type: string
+        pattern:
+          regex: "^(https?://\\S+)?$"
+          message: 以 http:// 或 https:// 开头的完整链接
+      - name: last_verified
+        label: 最后核验（重新核对过事实时改成当天；不填沿用上次，新条目记为录入当天）
+        type: date
+        default: ""
       - name: draft
         label: 草稿（打开就不上线）
         type: boolean

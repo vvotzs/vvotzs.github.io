@@ -85,7 +85,7 @@ def load_md_deals() -> list[tuple[dict, dict]]:
             "domain": (urlparse(url).hostname or "").removeprefix("www."),
             "category": cat,
             "value": value,
-            "value_num": float(meta["value_num"]) if _s(meta.get("value_num")) else _num(value),
+            "value_num": _num(_s(meta.get("value_num")) or value),
             "cost": _s(meta.get("cost")),
             "highlight": _s(meta.get("highlight")),
             "regions": _s(meta.get("regions")),

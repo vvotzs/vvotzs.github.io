@@ -102,8 +102,11 @@ def _img_size(src: str) -> tuple[int, int]:
         return 1200, 800
 
 
-def _blocks(lines: list[str], pair, deal_ids: set[str]) -> list[dict]:
-    """一节的正文行 → 内容块列表。pair(text) 生成 (中文, 英文) 对。"""
+def _blocks(lines: list[str], pair, deal_ids: set[str], en: bool = False) -> list[dict]:
+    """一节的正文行 → 内容块列表。pair(text) 生成 (中文, 英文) 对。
+
+    en=True 解析英文正文：提示框标题按半角「: 」拆、缺省标题与插图说明用英文，
+    免得英文页漏出「提示 / 注意 / 插图」被 check_en_pages 拦下、整站停更（2026-12-06）。"""
     out: list[dict] = []
     i = 0
     n = len(lines)
@@ -118,7 +121,7 @@ def _blocks(lines: list[str], pair, deal_ids: set[str]) -> list[dict]:
             alt, src = m.group(1).strip(), m.group(2)
             w, h = _img_size(src)
             out.append({"t": "img", "src": src, "w": w, "h": h,
-                        "alt": pair(alt or "插图"), "caption": pair(alt)})
+                        "alt": pair(alt or ("Illustration" if en else "插图")), "caption": pair(alt)})
             i += 1
             continue
         if re.match(r"^[-*+]\s+", s):
@@ -169,11 +172,13 @@ def _blocks(lines: list[str], pair, deal_ids: set[str]) -> list[dict]:
             if buf and re.match(r"^\[!(\w+)\]$", buf[0]):  # GitHub 提示框：> [!WARNING]
                 kind = buf.pop(0)[2:-1].upper()
             text = _plain(" ".join(b for b in buf if b))
-            title, _, rest = text.partition("：") if "：" in text[:20] else ("", "", text)
+            sep = ": " if en else "："
+            title, _, rest = text.partition(sep) if sep in text[:20] else ("", "", text)
             warn = kind in ("WARNING", "CAUTION", "IMPORTANT") or any(
-                k in text[:12] for k in ("注意", "警告", "风险"))
+                k in text[:12] for k in (("Warning", "Caution", "Risk") if en else ("注意", "警告", "风险")))
+            dflt = ("Warning" if warn else "Note") if en else ("注意" if warn else "提示")
             out.append({"t": "tip", "icon": "warn" if warn else "info",
-                        "title": pair(title or ("注意" if warn else "提示")), "text": pair(rest or text)})
+                        "title": pair(title.strip() or dflt), "text": pair(rest or text)})
             continue
         buf = []
         while i < n and lines[i].strip() and not _starts_block(lines[i].strip()):
@@ -208,23 +213,44 @@ def _sections(body: str) -> tuple[str, list[tuple[str, list[str]]]]:
     lead_lines: list[str] = []
     rest: list[str] = []
     started = False
-    for ln in intro:
+    # 用下标切片，不用 intro.index(ln)：正文开头有空行时（手机编辑器常见），index 会找到最前面那个空行，
+    # 把导语再当成一段正文重复渲染一遍（2026-12-06）。
+    for k, ln in enumerate(intro):
         if not started and not ln.strip():
             continue
         if not started and _starts_block(ln.strip()):
-            rest = intro[intro.index(ln):]
+            rest = intro[k:]
             break
         if ln.strip():
             started = True
             lead_lines.append(ln.strip())
         else:
-            rest = intro[intro.index(ln):]
+            rest = intro[k:]
             break
     out = []
     if any(x.strip() for x in rest):
         out.append(("", rest))
     out += [s for s in secs[1:]]
     return _plain(" ".join(lead_lines)), out
+
+
+SPECIAL_KEYS = ("faq", "caution", "sources", "related")
+
+
+def _shape(blocks: list[dict]) -> list[tuple[str, int]]:
+    return [(b["t"], len(b.get("items") or ())) for b in blocks]
+
+
+def _same_shape(lead: str, secs, lead_en: str, secs_en, deal_ids: set[str]) -> bool:
+    """中英正文能否逐块对齐：导语都有、小节数相同、每节的块类型与条数一致。"""
+    if bool(lead) != bool(lead_en) or len(secs) != len(secs_en):
+        return False
+    for (_, zl), (eh, el) in zip(secs, secs_en):
+        z = _shape(_blocks(zl, lambda t: (t, t), deal_ids))
+        e = _shape(_blocks(el, lambda t: (t, t), deal_ids, en=True))
+        if z != e:
+            return False
+    return True
 
 
 def _sec_key(h2: str, idx: int) -> str:
@@ -314,20 +340,26 @@ def load_one(path: Path, deals: dict[str, dict]) -> dict | None:
 
     lead, secs = _sections(body)
     lead_en, secs_en = _sections(body_en) if not zh_only else ("", [])
+    deal_ids = set(deals)
+    if not zh_only and not _same_shape(lead, secs, lead_en, secs_en, deal_ids):
+        # 英文结构和中文对不上时，按块对齐会把中文原文填进英文页，check_en_pages 随即让整站构建失败。
+        # 照 md_deals 的做法：英文没写齐先不出 /en/ 页，中文照常上线，补齐后下次重建自动生成（2026-12-06）。
+        print(f"  ! {path.name}：英文正文的小节 / 段落 / 列表条数和中文对不上，本次只出中文页")
+        zh_only = True
+        lead_en, secs_en = "", []
     desc = _s(meta.get("description")) or _cut(lead, 150)
     desc_en = _s(meta.get("description_en")) or _cut(lead_en, 155)
 
     def P(zh: str, en: str | None = None) -> tuple[str, str]:
         return (zh, zh if zh_only or en is None else en)
 
-    deal_ids = set(deals)
     sections = []
     for idx, (h2, lines) in enumerate(secs, start=1):
         en_lines = secs_en[idx - 1][1] if not zh_only and idx - 1 < len(secs_en) else None
         en_h2 = secs_en[idx - 1][0] if en_lines is not None else None
         zh_blocks = _blocks(lines, lambda t: (t, t), deal_ids)
         if en_lines is not None:
-            en_blocks = _blocks(en_lines, lambda t: (t, t), deal_ids)
+            en_blocks = _blocks(en_lines, lambda t: (t, t), deal_ids, en=True)
             zh_blocks = _merge(zh_blocks, en_blocks)
         if not zh_blocks:
             continue
@@ -337,16 +369,33 @@ def load_one(path: Path, deals: dict[str, dict]) -> dict | None:
             "h2": P(h2 or "正文", en_h2 or "Guide"),
             "blocks": zh_blocks,
         })
+    # 同一种附录节（常见问题 / 提醒 / 来源 / 站内相关）写了两个小标题时并成一节：
+    # 页面按节的 key 生成锚点 sec-<key>，两节同 key 会出现重复 id、目录里两条同名（2026-12-06）。
+    merged: list[dict] = []
+    by_key: dict[str, dict] = {}
+    for sec in sections:
+        if sec["key"] in SPECIAL_KEYS and sec["key"] in by_key:
+            by_key[sec["key"]]["blocks"] += sec["blocks"]
+            continue
+        by_key[sec["key"]] = sec
+        merged.append(sec)
+    sections = merged
     if deal_id:
         d = deals[deal_id]
-        sections.append({
-            "key": "related", "short": P("相关条目", "Related"), "h2": P("站内相关", "Related"),
-            "blocks": [{"t": "links", "items": [{
-                "kind": "deal", "id": deal_id, "kicker": P("条目", "Entry"),
-                "title": P(_s(d.get("title")) or deal_id, _s((_deal_index_en().get(deal_id) or {}).get("title")) or title_en),
-                "desc": P("条目详情：额度、条件、步骤与风险。", "Entry details: value, conditions, steps and risks."),
-            }]}],
-        })
+        link = {"t": "links", "items": [{
+            "kind": "deal", "id": deal_id, "kicker": P("条目", "Entry"),
+            "title": P(_s(d.get("title")) or deal_id, _s((_deal_index_en().get(deal_id) or {}).get("title")) or title_en),
+            "desc": P("条目详情：额度、条件、步骤与风险。", "Entry details: value, conditions, steps and risks."),
+        }]}
+        rel = by_key.get("related")
+        if rel is None:
+            sections.append({
+                "key": "related", "short": P("相关条目", "Related"), "h2": P("站内相关", "Related"),
+                "blocks": [link],
+            })
+        elif not any(it.get("id") == deal_id for b in rel["blocks"] if b["t"] == "links" for it in b["items"]):
+            # 正文已有「站内相关」节：关联条目并进去，不再另起一节
+            rel["blocks"].insert(0, link)
     if not sections:
         sections.append({"key": "s1", "short": P("正文", "Guide"), "h2": P("正文", "Guide"),
                          "blocks": [{"t": "p", "text": P(lead, lead_en)}]})

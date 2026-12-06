@@ -1,5 +1,6 @@
 ---
 title: "2026 年真正免费的 VPS：只剩 Oracle 和 Google Cloud 两家"
+url: free-vps-2026
 description: "2026 年还能不过期用的免费 VPS 只剩 Oracle 和 Google Cloud 两家：前者折合 2 核 12GB、200GB 磁盘、10TB 出站，后者只给美国三区的 1GB 小机；AWS 与 Azure 已改成限时额度。本文按官方页面逐条核对，重点写验卡、公网 IPv4 和超量扣费这几处坑。"
 category: cloud
 kicker: "永久免费 VPS"
