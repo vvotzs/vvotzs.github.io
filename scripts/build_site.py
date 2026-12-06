@@ -4157,9 +4157,12 @@ def brand_title(body: str, site_name: str, is_en: bool) -> str:
 def prepare_short_titles(deals: list[dict], en_map: dict) -> None:
     """全量预算短标题；收短后撞名的几条退回完整标题（全站 <title> 不许重复）。
 
-    2026-12-06：已结束条目的 <title> 前面加「已结束 · 」/「Ended · 」，让搜索结果
+    2026-12-06：归档条目的 <title> 前面加「截止 · 」/「Ended · 」，让搜索结果
     一眼看出这是归档页；前缀也占标题宽度，所以和正文一起走 titled() 的预算，
     不另外硬拼（否则整条 <title> 会超 _TITLE_MAX）。
+    中文用「截止」而不是「已结束」：少一个全角字，中文标题能多留一点正文（站长口径
+    2026-12-06：「中文 title 写 截止，英文 Ended」）。meta description 的「已结束。」
+    不跟着改，站长只说了 title。
     """
     _SHORT_TITLES.clear()
     for lang in ("zh", "en"):
@@ -4172,7 +4175,7 @@ def prepare_short_titles(deals: list[dict], en_map: dict) -> None:
             body = re.sub(r"\s+", " ", title_parts(raw)[1]).strip()
             prefix = ""
             if deal.get("status") == "expired":
-                prefix = "Ended · " if is_en else "已结束 · "
+                prefix = "Ended · " if is_en else "截止 · "
             full[deal["id"]] = prefix + body
             picked[deal["id"]] = titled(full[deal["id"]], is_en)
         seen = Counter(picked.values())
