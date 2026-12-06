@@ -509,6 +509,9 @@ def load_md_guides() -> dict[str, dict]:
 def md_guide_slugs(reserved: tuple[str, ...] = ()) -> tuple[str, ...]:
     gs = load_md_guides()
     slugs = [s for s in gs if s not in reserved]
+    for s in gs:
+        if s in reserved:  # 手写指南优先，手机文章不会出页面：明确提示改文件名（2026-12-06 审计）
+            print(f"  ! content/guides/{s}.md 与手写指南同名，本篇不会发布，请改文件名", file=sys.stderr)
     # 新写的在前：按发布日期倒序
     slugs.sort(key=lambda s: str(gs[s].get("published") or ""), reverse=True)
     return tuple(slugs)

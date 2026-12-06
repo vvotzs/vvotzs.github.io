@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import json
 import re
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -58,6 +59,9 @@ def main() -> int:
     block = "\n".join(indent + l if n else l for n, l in enumerate(lines))
     j = text.index(END) + len(END)
     new = text[:i] + block + text[j:]
+    if "--check" in sys.argv[1:]:  # 只比较不写入：有差异退出码 1（2026-12-06 审计 L5）
+        print(".pages.yml 关联条目选项" + ("需要更新" if new != text else "已是最新"))
+        return 1 if new != text else 0
     if new != text:
         CFG.write_text(new, encoding="utf-8")
     print(f".pages.yml：关联条目选项 {len(live)} 条")

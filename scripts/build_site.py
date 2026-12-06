@@ -1892,7 +1892,13 @@ def _same_site(host: str, domain: str) -> bool:
         return False
     if host == domain or host.endswith("." + domain) or domain.endswith("." + host):
         return True
-    return host.split(".")[-2:] == domain.split(".")[-2:]
+    # 同一注册域：比较最后两级；co.uk / com.cn 这类两级公共后缀要比最后三级（2026-12-06 审计）
+    h, d = host.split("."), domain.split(".")
+    n = 3 if len(d) >= 3 and len(d[-1]) == 2 and d[-2] in _SLD_SUFFIX else 2
+    return len(h) >= n and h[-n:] == d[-n:]
+
+
+_SLD_SUFFIX = {"co", "com", "net", "org", "gov", "edu", "ac", "or", "ne", "go", "gob", "nic"}
 
 
 def _icon_from_homepage(domain: str) -> bytes | None:
@@ -8486,7 +8492,25 @@ def _swap_outputs(stage: Path) -> None:
 
 
 def staged_build() -> int:
-    """在 ROOT/build/stage 里跑一次完整构建；全部通过才换入，否则原样保留线上产物。"""
+    """在 ROOT/build/stage 里跑一次完整构建；全部通过才换入，否则原样保留线上产物。
+
+    同一目录同时跑两次构建会互删 stage / 备份，用 build/build.lock 互斥（2026-12-06 审计）。"""
+    import fcntl
+    (ROOT / "build").mkdir(parents=True, exist_ok=True)
+    lock = open(ROOT / "build" / "build.lock", "w")
+    try:
+        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except OSError:
+        print("另一个构建正在这个目录里跑，请等它结束再构建", file=sys.stderr)
+        return 1
+    try:
+        return _staged_build_locked()
+    finally:
+        fcntl.flock(lock, fcntl.LOCK_UN)
+        lock.close()
+
+
+def _staged_build_locked() -> int:
     if _STAGE_DIR.exists():
         shutil.rmtree(_STAGE_DIR)
     _STAGE_DIR.parent.mkdir(parents=True, exist_ok=True)
