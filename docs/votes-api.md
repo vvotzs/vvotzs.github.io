@@ -165,7 +165,7 @@ GET {base}?r=export&token=<EXPORT_TOKEN>
 
 例：`["2026-11-21T09:12:33.123Z","dito-esim-cloud-number-63","9f2c…","1","none","zh",1]`
 
-只导「真正改了票」的事件：`reason_change`、`noop` 与投稿事件留在表里给作者看，不进导出。
+只导「真正改了票」的事件：`reason_change` 与投稿事件留在表里给作者看（`noop` 根本不记事件），都不进导出。
 
 `EXPORT_TOKEN` 只存在 GAS 脚本属性里，不写进仓库；构建任务把导出结果去重后写入
 `data/votes_snapshot.json`，构建只读这份快照。令牌不对返回 `{"ok": false, "error": "forbidden"}`。
