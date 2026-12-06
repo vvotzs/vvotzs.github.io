@@ -8010,7 +8010,7 @@ def check_en_pages(paths: list[Path]) -> None:
 
 def check_banned_words() -> None:
     """全部生成页（中英 HTML）与搜索索引里不能出现违禁词（BANNED_WORDS，现为「站长」）：命中即停站。"""
-    skip = {".git", "reports", "docs", "scripts", "content", "node_modules"}
+    skip = {".git", "build", "reports", "docs", "scripts", "content", "node_modules"}
     files = [
         p for p in ROOT.rglob("*.html")
         if not (set(p.relative_to(ROOT).parts[:-1]) & skip)

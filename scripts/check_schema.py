@@ -64,6 +64,10 @@ _DATE_RE = re.compile(
 )
 # 截止 / 起止日属于优惠事实，允许写进描述；核验日、「某天仍在线」这类会过期的日期不允许
 _DEADLINE_CUE = re.compile(r"(至|截至|截止|到|前|起|until|till|through|ends?|by|before|from)\s*$", re.I)
+# 全树扫描（**/index.html、rglob 之类）要跳过的目录。
+# build/ 是 staged 构建的临时树：慢机器上构建被杀会留下 build/stage/，它整份是站点产物的副本，
+# 扫进来只会报一堆指向副本的假错误（2026-12-06 两个任务都撞上过）。
+_SCAN_SKIP = ("build/", "scripts/", "docs/", "content/", "reports/", ".")
 
 
 def desc_date_issues(root: Path = ROOT) -> tuple[list[str], list[str]]:
@@ -76,7 +80,7 @@ def desc_date_issues(root: Path = ROOT) -> tuple[list[str], list[str]]:
     warnings: list[str] = []
     for page in sorted(root.glob("**/index.html")):
         rel = page.relative_to(root).as_posix()
-        if rel.startswith(("scripts/", "docs/", "content/", "reports/", ".")):
+        if rel.startswith(_SCAN_SKIP):
             continue
         m = _DESC_RE.search(page.read_text(encoding="utf-8"))
         if not m:
