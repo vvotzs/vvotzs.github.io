@@ -12976,5 +12976,107 @@
    "Install UnHackMe and enter the key"
   ],
   "source": "Snapfrog campaign page read 2026-12-06 (UnHackMe full version, UVP 24.95 EUR, no time limit, virus database keeps updating, no reinstall or upgrade, private use only, only until 07.12.2026; day deals can be activated within four days of publication)"
+ },
+ "tencentcloud-openclaw-free-30d": {
+  "title": "[CN] Tencent Cloud OpenClaw server: 30 days free (2 vCPU/4GB, 1,000 AI credits, normally CNY 90/mo)",
+  "brand_en": "Tencent Cloud",
+  "highlight": "One free month of the AI-type plan for real-name users on the China site: 2 vCPU, 4 GB RAM, 3 Mbps, 50 GB SSD and 1,000 AI credits a month (normally CNY 90), plus 3 more months free after a successful QClaw data migration; 100 units a day, Shanghai, Guangzhou and Beijing only.",
+  "regions": "[CN] Tencent Cloud China site with real-name verification; Shanghai, Guangzhou or Beijing regions only",
+  "value": "30 days free (normally CNY 90/mo), plus 3 months after migration",
+  "content": "Tencent Cloud's OpenClaw server page is a move-in offer for QClaw users: a real-name account on the China site claims one month of the AI-type plan - 2 vCPU, 4 GB RAM, 3 Mbps, 50 GB SSD and 1,000 AI credits a month, normally CNY 90 - then claims three more free months after moving QClaw data to the new server, four months in total. One claim per person, 100 units a day, until 24 December 2026, in Shanghai, Guangzhou or Beijing only.",
+  "conditions": "A Tencent Cloud China-site account with personal real-name verification; one claim per person with 100 units a day; the extra three months must be claimed after a successful migration; Shanghai, Guangzhou or Beijing only.",
+  "steps": [
+   "Open cloud.tencent.com/act/pro/datamigration and sign in with a real-name Tencent Cloud account",
+   "Click the free claim, choose Shanghai, Guangzhou or Beijing, and open the AI-type plan (2 vCPU/4 GB/3 Mbps)",
+   "Follow the four steps on the page to migrate QClaw data to the new server",
+   "After a successful migration, click Claim reward to extend three months"
+  ],
+  "risk": "Only 100 units a day, so they can run out; the three extra months require a successful migration; the offer ends 24 December 2026 and renews at CNY 90 a month; three regions only.",
+  "source": "Tencent Cloud OpenClaw server page (read 6 December 2026: one free month, 3 more months after a successful migration, daily quota) plus the page's activity rules (2 vCPU/4 GB/3 Mbps, 50 GB SSD, 1,000 AI credits, normally CNY 90 a month, one claim per person, 100 units a day, until 24 December 2026, Shanghai/Guangzhou/Beijing only)"
+ },
+ "priorlabs-tabpfn-free-api": {
+  "title": "[Global] Prior Labs TabPFN-4-Plus: 5M free tokens daily (new accounts get 20M for 14 days)",
+  "brand_en": "Prior Labs",
+  "highlight": "Prior Labs' Free plan includes the latest TabPFN-4-Plus with Thinking, the Python SDK, REST API and MCP: 5 million compute tokens a day, a 20 million monthly pool for the first 14 days on a new account and 5 million a month after that, resetting on UTC, with HTTP 429 when you exceed either budget.",
+  "regions": "[Global] priorlabs.ai, sign up and create an API key; the Free plan needs no payment",
+  "value": "5M compute tokens a day, 5M-20M monthly pool",
+  "content": "Prior Labs' metering docs: predictions and Thinking fits draw on the same daily and monthly token budgets, and TabPFN-4 standard predictions share the pool with Thinking. Defaults are 5,000,000 tokens a day (midnight UTC) and 5,000,000 a month; a new standard account gets a 20,000,000 monthly pool for the first 14 days, then 5,000,000, with tokens already used that month still counting. The estimated cost is reserved up front and the unused part returned, the minimum is 10,000 tokens per operation, and exceeding either remaining budget returns HTTP 429 with the reset time; a warning email goes out at 70%. The Free plan covers TabPFN-4-Plus with Thinking, the Python SDK, REST API and MCP.",
+  "conditions": "Register a Prior Labs account and create an API key; limits are per account, daily and monthly, resetting at midnight UTC and on the 1st; running out does not switch to paid usage, it returns 429.",
+  "steps": [
+   "Register at priorlabs.ai and open the platform console",
+   "Create an API key and install tabpfn_client or call the REST API",
+   "Call TabPFN-4-Plus with model_version=\"v4\"; Thinking shares the same token pool",
+   "Watch daily and monthly usage on the Usage page; a warning email arrives at 70%"
+  ],
+  "risk": "Tokens measure computation, so large datasets or high n_estimators burn them fast; after a 429 you can only wait for the reset; the docs say accounts may have custom limits, so the Usage page is authoritative.",
+  "source": "Prior Labs pricing page (read 6 December 2026: Free plan includes TabPFN-4-Plus with Thinking, Python SDK, REST API and MCP) plus the official metering docs at docs.priorlabs.ai/api/metering (5M daily, 20M monthly pool for the first 14 days, then 5M, UTC reset, 429, 70% warning)"
+ },
+ "createos-sandbox-500-credits": {
+  "title": "[Global] CreateOS Sandbox: 500 free credits for new accounts (Firecracker micro-VMs, per-second billing, $0 egress)",
+  "brand_en": "CreateOS",
+  "highlight": "CreateOS Sandbox states that new accounts start with 500 free credits: every sandbox is a Firecracker micro-VM with its own kernel, billed per second for vCPU and memory, with no per-GB egress fee; the Free plan allows 1 running sandbox and 10 created per rolling 24 hours.",
+  "regions": "[Global] createos.sh, sign up and go; EU and US isolated regions",
+  "value": "500 credits for new accounts (USD value not published)",
+  "content": "CreateOS Sandbox runs each workload in a Firecracker micro-VM with its own kernel; the official FAQ says new accounts start with 500 free credits. Billing is per second: $0.03616363 per vCPU-hour, $0.01159025 per GiB-hour of memory and $0.0001584 per GB-hour of storage, with no per-GB egress fee (each sandbox gets a 50 GiB outbound budget); a paused sandbox stops vCPU billing while memory and disk keep charging. The Free plan allows one running sandbox and 10 created per rolling 24 hours; CreateOS publishes no credits-to-dollar rate, so how long 500 credits last depends on your bill.",
+  "conditions": "Register a CreateOS account for the 500 credits; the Free plan allows 1 running sandbox and 10 per 24 hours; outbound is open by default until you set an egress allowlist.",
+  "steps": [
+   "Register at createos.sh and create an API key",
+   "Install @nodeops-createos/sandbox, or use the REST API or CLI",
+   "Create a sandbox such as s-4vcpu-4gb with the devbox:1 image",
+   "Destroy it when done so per-second billing stops"
+  ],
+  "risk": "CreateOS does not publish how many dollars 500 credits are worth, so check the bill; paused sandboxes still pay for memory and disk; the Free plan is one sandbox at a time and 10 a day; no SLA is published.",
+  "source": "CreateOS Sandbox product page and FAQ (read 6 December 2026: new accounts start with 500 free credits, Firecracker micro-VMs, per-second billing, $0 egress, Free plan 1 running / 10 created per 24 hours) plus the official pricing page (per vCPU-hour $0.03616363, memory $0.01159025, storage $0.0001584)"
+ },
+ "glen-team-memory-free": {
+  "title": "[Global] Glen team memory: first 15,000 memories free for teams of up to 3 (shared by Claude Code, Codex and Cursor)",
+  "brand_en": "Glen",
+  "highlight": "Glen records coding-agent sessions and injects relevant context: the free tier gives 15,000 memories for teams of up to 3, shared across Claude Code, Codex, Cursor, Pi and your own agent, and Glen says it processes over 1 million messages a month.",
+  "regions": "[Global] tryglen.com, sign up and go, no card required",
+  "value": "15,000 memories free (teams up to 3)",
+  "content": "Glen records sessions from Claude Code, Codex, Cursor, Pi and other agents into a shared team memory that gets recalled while an agent works; you paste one prompt to connect the agent you already use instead of switching tools. The personal free tier gives 15,000 memories and the free team tier up to 3 people, while paid personal plans start at 250,000 memories and team plans are unlimited. Glen says it processes over 1 million messages a month and quotes its own replay of 100 merged pull requests: 21% faster merges and 29% fewer tokens per task. You can import the last 30 days of sessions, ask questions from Slack, any MCP client or the web app with sources, and keep a session out of the store with incognito.",
+  "conditions": "Register a Glen workspace for the free tier with no card; the free team is capped at 3 people and 15,000 memories; beyond that needs a paid plan.",
+  "steps": [
+   "Register a workspace at tryglen.com",
+   "Pick Claude Code, Codex, Cursor or another agent and paste the prompt to connect it",
+   "Optionally import the last 30 days of sessions so memory starts with content",
+   "Invite up to 2 teammates into the free team (3 people in total)"
+  ],
+  "risk": "15,000 memories can run out in a month or two of heavy use; the free team is only 3 people; the 21%/29% figures are Glen's own replay, not your repository; memory reads public team Slack channels and shared sessions, so keep sensitive work in incognito.",
+  "source": "Glen homepage (read 6 December 2026: Free 15,000 memories, Free up to 3 people, processing over 1M messages a month, Claude Code/Codex/Cursor/Pi integrations, 100-PR replay with 21% faster merge and 29% fewer tokens)"
+ },
+ "youcom-api-100-credits": {
+  "title": "[Global] You.com API: $100 in credits on signup, no card (startup grants up to $1,000)",
+  "brand_en": "You.com",
+  "highlight": "You.com's startup page states $100 in free API credits on signup with no credit card required, plus a startup grant of up to $1,000 covering the Web Search, Contents and Research APIs including Deep, with most decisions within 48 hours.",
+  "regions": "[Global] you.com, sign up and go; the $1,000 grant needs a corporate email, under 25 staff and pre-seed to Series A",
+  "value": "$100 signup credit, no card (up to $1,000 grant)",
+  "content": "A You.com account comes with $100 in free API credits, no card needed, usable on Web Search ($5 per 1,000 calls), Contents ($1 per 1,000 pages) and the Research API. The startup grant adds up to $1,000 in credits, higher concurrency, a shared Slack channel and co-marketing for companies with fewer than 25 employees at pre-seed to Series A that build AI-native products, applied for with a corporate email; credits expire after six months and usage then moves to standard pay-as-you-go pricing. Companies in YC, Techstars, NVIDIA Inception, AI Grant or similar accelerators get priority review.",
+  "conditions": "Register a You.com account for the $100 with no card; the $1,000 grant needs a corporate email, under 25 employees and pre-seed to Series A, reviewed in about 48 hours.",
+  "steps": [
+   "Register at you.com and create an API key",
+   "Call the Web Search, Contents or Research API on the $100 credit",
+   "If eligible, apply at you.com/startup-grant for up to $1,000",
+   "Use the credits within six months, then standard pricing applies"
+  ],
+  "risk": "The $1,000 grant is reviewed, not automatic; both the $100 and the grant expire after six months; usage rolls into pay-as-you-go billing, so set a spend cap; applications with personal email addresses are rejected.",
+  "source": "You.com startup grant page (read 6 December 2026: $100 free credits on signup, no credit card required, up to $1,000, fewer than 25 employees, pre-seed to Series A, corporate email, six-month validity) plus the same page's FAQ (credits expire in six months, Web Search $5/1k calls, Contents $1/1k pages)"
+ },
+ "aliyun-wanzhizhi-ai-site-15": {
+  "title": "[CN] Alibaba Cloud Wanzhizhi: CNY 15 first month, free .CN domain",
+  "brand_en": "Alibaba Cloud",
+  "highlight": "Alibaba Cloud's Wanwang benefits centre: new customers pay CNY 15 for the first month of the Wanzhizhi AI site builder (normally CNY 30 a month) with standard cloud resources and 2,000 inspiration points, and each order also gets a .CN domain free for the first year, saving CNY 38, until 31 December.",
+  "regions": "[CN] Alibaba Cloud China site (Wanwang), real-name account required",
+  "value": "about CNY 53 saved (CNY 15 on the first month, CNY 38 on the .CN domain)",
+  "content": "The Wanwang benefits centre's newcomer gift: the Wanzhizhi AI site builder costs CNY 15 for the first month (normally CNY 30 a month) and includes standard cloud resources and 2,000 inspiration points, enough to generate and publish a site without writing code. The domain perk runs until 31 December 2026: buy or renew Wanzhizhi (trial edition excluded) or Cloud Enterprise Website and each order gets one .CN domain free for the first year, to be claimed in the site-builder console within 14 calendar days or it lapses. The page counts down to 31 December and also lists CNY 1 domains, half-price transfers and a domain-plus-host bundle at 0.3 of the price.",
+  "conditions": "CNY 15 is the new-customer first-month price and needs a real-name Alibaba Cloud account and online payment; one .CN domain per order, claimed within 14 days and not combined with other offers; a refund deletes the free domain.",
+  "steps": [
+   "Open wanwang.aliyun.com/newactivity/benefits and pick the CNY 15 site builder",
+   "Order the Wanzhizhi AI site builder and check the first-month price and cloud resources",
+   "Claim the .CN domain in the site-builder console within 14 days",
+   "Generate the site with the 2,000 inspiration points and publish"
+  ],
+  "risk": "CNY 15 covers only the first month and renews at CNY 30 a month; the .CN domain must be claimed within 14 days or it lapses; the domain perk ends 31 December; a refund deletes the free domain; the trial edition does not include a domain.",
+  "source": "Alibaba Cloud Wanwang benefits centre (read 6 December 2026: CNY 15 AI site builder, standard cloud resources plus 2,000 inspiration points, free .CN domain with each order, domain perk until 31 December 2026, one per order, claim within 14 days, countdown to 31 December) plus the page's activity rules (CNY 15 first month for new customers, normally CNY 30 a month)"
  }
 }

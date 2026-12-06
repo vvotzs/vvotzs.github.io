@@ -2720,6 +2720,24 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://bricksub.com/d/youcom-api-100-credits/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/youcom-api-100-credits/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/youcom-api-100-credits/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/d/youcom-api-100-credits/"/>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://bricksub.com/en/d/youcom-api-100-credits/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/youcom-api-100-credits/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/youcom-api-100-credits/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/d/youcom-api-100-credits/"/>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://bricksub.com/d/shopify-uk-1-pound-3-months/</loc>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/shopify-uk-1-pound-3-months/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/shopify-uk-1-pound-3-months/"/>
@@ -4030,24 +4048,6 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/paypal-uk-25-invite/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/d/paypal-uk-25-invite/"/>
     <lastmod>2026-11-26</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://bricksub.com/d/tsb-uk-25-amazon-gift-card/</loc>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/tsb-uk-25-amazon-gift-card/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/tsb-uk-25-amazon-gift-card/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/d/tsb-uk-25-amazon-gift-card/"/>
-    <lastmod>2026-11-20</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://bricksub.com/en/d/tsb-uk-25-amazon-gift-card/</loc>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/tsb-uk-25-amazon-gift-card/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/tsb-uk-25-amazon-gift-card/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/d/tsb-uk-25-amazon-gift-card/"/>
-    <lastmod>2026-11-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
