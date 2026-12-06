@@ -20,6 +20,7 @@ from __future__ import annotations
 import json
 import re
 import sys
+from datetime import date
 from pathlib import Path
 from urllib.parse import urlparse
 
@@ -38,6 +39,17 @@ NEED = ("value", "cost", "highlight", "regions", "conditions", "risk")  # 缺了
 KYC = ("none", "cn_ok", "cn_ok_extra", "foreign_only")  # 与 build_site.kyc_fact 一致
 IDENTITY, RESIDENCY, PHONE, FUNDING = IDENTITY_LABELS, RESIDENCY_LABELS, PHONE_LABELS, FUNDING_LABELS
 ID_RE = re.compile(r"^[a-z0-9][a-z0-9-]{2,80}$")
+
+
+def _real_date(text: str) -> bool:
+    """YYYY-MM-DD 且确有其日：2026-02-30 这种格式对、日子不存在的，会让 build_site 数据校验失败、整站停更（2026-12-06）。"""
+    if not re.match(r"^\d{4}-\d{2}-\d{2}$", text):
+        return False
+    try:
+        date.fromisoformat(text)
+        return True
+    except ValueError:
+        return False
 
 
 def _num(text: str) -> float:
@@ -74,7 +86,7 @@ def load_md_deals() -> list[tuple[dict, dict]]:
         if miss or _s(meta.get("cost")) not in COSTS:
             print(f"! 跳过 {p.name}：缺 {miss} 或成本门槛不在选项内（{_s(meta.get('cost'))}）", file=sys.stderr)
             continue
-        bad_date = [k for k in ("start", "end") if _s(meta.get(k)) and not re.match(r"^\d{4}-\d{2}-\d{2}$", _s(meta.get(k)))]
+        bad_date = [k for k in ("start", "end", "last_verified") if _s(meta.get(k)) and not _real_date(_s(meta.get(k)))]
         aff = _s(meta.get("aff_url"))
         if bad_date or (aff and not aff.startswith("http")):
             print(f"! 跳过 {p.name}：日期格式或推广链接不对", file=sys.stderr)
@@ -101,6 +113,7 @@ def load_md_deals() -> list[tuple[dict, dict]]:
             "aff_url": aff,
             "affiliate": bool(aff),
             "source_url": _s(meta.get("source_url")) or url,
+            "source_url_auto": not _s(meta.get("source_url")),
             "source": _s(meta.get("source")) or f"本站 {today} 手机录入",
             "source_auto": not _s(meta.get("source")),
             "last_verified_auto": not _s(meta.get("last_verified")),
@@ -163,6 +176,7 @@ def main() -> int:
         if cur is None:
             zh.pop("source_auto", None)
             zh.pop("last_verified_auto", None)
+            zh.pop("source_url_auto", None)
             zh["added"] = today_local().isoformat()
             deals.insert(0, zh)
             added += 1
@@ -172,6 +186,15 @@ def main() -> int:
             for k in ("last_verified", "source"):
                 if zh.pop(k + "_auto", False) and cur.get(k):
                     zh[k] = cur[k]
+            # 同 id 已有条目：表单留空的字段不覆盖原值（步骤、推广链接、来源链接等），
+            # 也不改 origin——否则手机上改一条老条目会冲掉数据、并跳过英文徽标检查（2026-12-06）
+            zh.pop("origin", None)
+            if not zh.get("aff_url"):
+                zh.pop("aff_url", None)
+                zh.pop("affiliate", None)
+            if zh.pop("source_url_auto", False):
+                zh.pop("source_url", None)
+            zh = {k: v for k, v in zh.items() if v not in ("", [], None)}
             cur.update(zh)
             if json.dumps(cur, ensure_ascii=False, sort_keys=True) != before:
                 updated += 1
