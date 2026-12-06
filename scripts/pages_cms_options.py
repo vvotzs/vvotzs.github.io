@@ -21,6 +21,26 @@ def _q(s: str) -> str:
     return '"' + s.replace("\\", "\\\\").replace('"', '\\"') + '"'
 
 
+_FRONT_RE = re.compile(r"\A---[ \t]*\n(.*?)\n---[ \t]*(?:\n|\Z)", re.S)
+_ID_TOKEN = r"['\"]?([a-z0-9][a-z0-9-]*)['\"]?"
+
+
+def linked_deal_ids(text: str) -> set[str]:
+    """一篇文章 front matter 里关联的条目 id：单数 `deal: <id>`，以及复数 `deals:`
+    的 YAML 列表项（`  - <id>`）或行内列表（`deals: [a, b]`）（2026-12-06 第三轮复检 1.7）。"""
+    m = _FRONT_RE.match(text)
+    front = m.group(1) if m else text
+    ids: set[str] = set()
+    for hit in re.finditer(r"^deal:[ \t]*" + _ID_TOKEN, front, re.M):
+        ids.add(hit.group(1))
+    for hit in re.finditer(r"^deals:[ \t]*(.*)\n?((?:[ \t]+-.*(?:\n|$)|[ \t]*#.*(?:\n|$))*)", front, re.M):
+        inline, items = hit.group(1).strip(), hit.group(2)
+        if inline.startswith("["):
+            ids.update(re.findall(r"[a-z0-9][a-z0-9-]*", inline.strip("[]")))
+        ids.update(re.findall(r"^[ \t]+-[ \t]*" + _ID_TOKEN, items, re.M))
+    return ids
+
+
 def main() -> int:
     text = CFG.read_text(encoding="utf-8")
     if START not in text or END not in text:
@@ -33,9 +53,7 @@ def main() -> int:
     # 否则 CMS 保存那篇文章时校验不过，只能删掉关联（2026-12-06 审计 M3）。
     linked = set()
     for md in GUIDES.glob("*.md") if GUIDES.exists() else []:
-        m = re.search(r"^deal:\s*['\"]?([a-z0-9-]+)", md.read_text(encoding="utf-8"), re.M)
-        if m:
-            linked.add(m.group(1))
+        linked |= linked_deal_ids(md.read_text(encoding="utf-8"))
     archived = [d for d in deals if d.get("status") == "expired" and d.get("id") in linked]
     i = text.index(START)
     indent = text[text.rfind("\n", 0, i) + 1:i]

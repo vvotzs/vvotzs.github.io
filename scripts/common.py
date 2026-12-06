@@ -153,14 +153,20 @@ def guides_index_url(lang: str = "zh") -> str:
     return SITE_URL + guides_index_path(lang)
 
 
-def _sitemap_groups(deals: list[dict], today_iso: str) -> list[list[dict]]:
+def _sitemap_groups(deals: list[dict], today_iso: str, zh_only: set[str] | frozenset = frozenset()) -> list[list[dict]]:
     """把全站 URL 按「互为 hreflang 变体的一组」分组。
+
+    zh_only：英文侧被 build_site.hold_back_broken 暂停的条目 id——只列中文详情页 URL，
+    hreflang 只写 zh-CN + x-default（与页面 <head> 一致）；首页 / 分类 / 归档的 lastmod
+    只按中英都发布的条目算（它们不出现在那些列表里）。
 
     每一组里的中英两版 URL 必须落在同一个分片文件里：Google 对 sitemap index
     的要求是，被引用页面与它的 alternate 页面要在同一份 sitemap 中，
     否则这些 xhtml:link 注解会被整体忽略。分组后按组装箱，就不会把一对拆开。
     """
     groups: list[list[dict]] = []
+    all_deals = deals
+    deals = [d for d in deals if str(d.get("id") or "") not in zh_only]
 
     def add_pair(zh: str, en: str, lastmod: str, freq: str, prio_zh: str, prio_en: str) -> None:
         alts = [("zh-CN", zh), ("en", en), ("x-default", zh)]
@@ -203,7 +209,8 @@ def _sitemap_groups(deals: list[dict], today_iso: str) -> list[list[dict]]:
         GUIDES.setdefault(_slug, _g)
     LEGAL_UPDATED = i18n.LEGAL_UPDATED
 
-    deals_by_id = {str(d.get("id") or ""): d for d in deals}
+    # 指南页渲染时拿得到 zh_only 条目（中文指南照常链过去），dateModified 同口径
+    deals_by_id = {str(d.get("id") or ""): d for d in all_deals}
     guide_mods = {
         slug: guide_dates(GUIDES[slug], deals_by_id, today_iso)[2]
         for slug in GUIDE_SLUGS
@@ -254,7 +261,7 @@ def _sitemap_groups(deals: list[dict], today_iso: str) -> list[list[dict]]:
             LEGAL_UPDATED, "monthly", "0.4", "0.3",
         )
 
-    for deal in deals:
+    for deal in all_deals:
         deal_id = str(deal.get("id") or "").strip()
         if not deal_id:
             continue
@@ -262,6 +269,11 @@ def _sitemap_groups(deals: list[dict], today_iso: str) -> list[list[dict]]:
         lastmod = lastmod_of(deal, today_iso)
         expired = deal.get("status") == "expired"
         freq, prio = ("yearly", "0.3") if expired else ("weekly", "0.6")
+        if deal_id in zh_only:
+            zh = deal_url(deal_id, "zh")
+            groups.append([{"loc": zh, "alts": [("zh-CN", zh), ("x-default", zh)],
+                            "lastmod": lastmod, "freq": freq, "prio": prio}])
+            continue
         add_pair(deal_url(deal_id, "zh"), deal_url(deal_id, "en"), lastmod, freq, prio, prio)
 
     return groups
@@ -296,7 +308,8 @@ def _urlset_xml(entries: list[dict]) -> str:
     return "".join(parts)
 
 
-def write_sitemap(deals: list[dict], today: date | None = None) -> Path:
+def write_sitemap(deals: list[dict], today: date | None = None,
+                  zh_only: set[str] | frozenset = frozenset()) -> Path:
     """写根 sitemap.xml（sitemap index）+ 分片 sitemap-N.xml + 精简版 sitemap-plain.xml。
 
     根 sitemap.xml 只做索引，指向 sitemap-1.xml、sitemap-2.xml…（每片 <= 450 条 URL），
@@ -311,7 +324,7 @@ def write_sitemap(deals: list[dict], today: date | None = None) -> Path:
     """
     day = today or today_local()
     today_iso = day.isoformat()
-    groups = _sitemap_groups(deals, today_iso)
+    groups = _sitemap_groups(deals, today_iso, zh_only)
 
     # 按组装箱：呼应同一页面的中英两版不会被拆到两片
     shards: list[list[dict]] = [[]]

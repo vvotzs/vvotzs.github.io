@@ -38,7 +38,7 @@ COSTS = ("真正免费", "免费试用", "需要充值", "需要交易量", "需
 NEED = ("value", "cost", "highlight", "regions", "conditions", "risk")  # 缺了会让整站构建停下
 KYC = ("none", "cn_ok", "cn_ok_extra", "foreign_only")  # 与 build_site.kyc_fact 一致
 IDENTITY, RESIDENCY, PHONE, FUNDING = IDENTITY_LABELS, RESIDENCY_LABELS, PHONE_LABELS, FUNDING_LABELS
-ID_RE = re.compile(r"^[a-z0-9][a-z0-9-]{2,80}$")
+ID_RE = re.compile(r"^[a-z0-9][a-z0-9-]{2,63}$")  # 3–64 字符，与 build_site._ID_RE 同一规则（2026-12-06 第三轮复检 3.4）
 
 
 def _real_date(text: str) -> bool:

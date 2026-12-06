@@ -3064,6 +3064,11 @@ def render_deal_page(deal: dict, en: dict, lang: str, today, en_map: dict, relat
     cat_href = "/" + cat_path(cat, lang) if cat in CAT_META else home + "#" + cat
     other = "/d/" if is_en else "/en/d/"
     switch_href = other + deal_id + "/"
+    # 英文侧暂停的条目（hold_back_broken）：中文页不写 en hreflang，语言钮去英文分类页
+    # （/en/d/<id>/ 只是指回本页的跳转占位，点过去会绕回来）
+    en_held = not is_en and deal_id in _EN_HELD
+    if en_held:
+        switch_href = "/" + cat_path(cat, "en") if cat in CAT_META else "/en/"
     switch_lang = "zh-CN" if is_en else "en"
     switch_aria = ui("dp_switch_aria_zh") if is_en else ui("dp_switch_aria")
     canon = deal_url(deal_id, lang)
@@ -3078,11 +3083,15 @@ def render_deal_page(deal: dict, en: dict, lang: str, today, en_map: dict, relat
     if expired:
         ended_prefix = "Ended. " if is_en else "已结束。"
         desc_parts = (ended_prefix + desc_parts[0],) + desc_parts[1:]
-    # 英文前缀 7 个字符不挤占正文 120–156 的预算：归档页允许 156 + 前缀长度，
-    # 否则「Ended.」会把原本刚好 156 的完整句挤掉，描述被迫从正文中段起头。
+    # 英文前缀 7 个字符先不挤占正文 120–156 的预算（否则「Ended.」会把原本刚好 156 的完整句挤掉，
+    # 描述被迫从正文中段起头）；拼好后再按整句 / 分句 / 词边界收回预算之内。
+    # 2026-12-06 第三轮复检 4.2：原来到这里就输出，32–73 页英文 desc 到 157–166，SERP 截掉的正好是
+    # 金额 / 门槛。体检 check_descriptions 仍按不带前缀的正文校验（不会因为前缀让整站停更）。
     desc = seo_description(*desc_parts, budget_extra=len(ended_prefix) if is_en else 0)
     if not desc:
         desc = re.sub(r"\s+", " ", title_text).strip()
+    if ended_prefix:
+        desc = desc_fit_budget(desc, _DESC_LIMITS["en" if is_en else "zh"][1], is_en)
 
     og_image = OG_IMAGE_EN if is_en else OG_IMAGE
     og_locale = "en_US" if is_en else "zh_CN"
@@ -3198,7 +3207,11 @@ def render_deal_page(deal: dict, en: dict, lang: str, today, en_map: dict, relat
 
     # 归档条目不在投票白名单（data/deal-ids.json）里，GAS 回 unknown_id、按钮点了又弹回：
     # 已结束的详情页不出赞/踩（2026-12-06 体检 #2）
-    vote_html = "" if deal.get("status") == "expired" else f'<div class="dp-vote">{vote_bar(deal_id)}</div>'
+    # 英文侧暂停的条目（_EN_HELD）同样不在投票清单里，中文页也不出赞/踩
+    vote_html = (
+        "" if deal.get("status") == "expired" or deal_id in _EN_HELD
+        else f'<div class="dp-vote">{vote_bar(deal_id)}</div>'
+    )
     return f"""<!DOCTYPE html>
 <html lang="{'en' if is_en else 'zh-CN'}" data-lang="{'en' if is_en else 'zh'}" data-today="{today.isoformat()}" data-consent-required="{CONSENT_REQUIRED}">
 <head>
@@ -3212,7 +3225,7 @@ def render_deal_page(deal: dict, en: dict, lang: str, today, en_map: dict, relat
 <meta name="theme-color" content="#FAF4EC">
 <link rel="canonical" href="{canon}">
 <link rel="alternate" hreflang="zh-CN" href="{deal_url(deal_id, 'zh')}">
-<link rel="alternate" hreflang="en" href="{deal_url(deal_id, 'en')}">
+{'' if en_held else f'<link rel="alternate" hreflang="en" href="{deal_url(deal_id, "en")}">'}
 <link rel="alternate" hreflang="x-default" href="{deal_url(deal_id, 'zh')}">
 
 <meta property="og:type" content="article">
@@ -3681,6 +3694,36 @@ def seo_description(*parts: str, budget_extra: int = 0) -> str:
         desc = _desc_render(chunks if len(kept) < len(chunks) else kept, is_en, dmin, dmax,
                             count=False, allow_fragments=True)
     return desc
+
+
+def desc_fit_budget(desc: str, dmax: int, is_en: bool) -> str:
+    """兜底：描述超过上限时收进预算，开头不变，只去掉尾部（不出省略号、不切半词）。
+
+    依次试：最后一个整句 → 最后一个完整分句（跳过千分位 / 时刻）→ 完整词；
+    取第一个不短于下限的结果，都不够下限就取其中最长的。英文句点只认后面是空格的
+    （$0.5、btc.com 里的点不是句末）。"""
+    if len(desc) <= dmax:
+        return desc
+    end = "." if is_en else "。"
+    dmin = _DESC_LIMITS["en" if is_en else "zh"][0]
+    cands: list[str] = []
+    ends = [
+        i for i in range(min(len(desc), dmax))
+        if desc[i] in _DESC_ENDERS and (not is_en or desc[i] not in ".!?" or desc[i + 1: i + 2] in (" ", ""))
+    ]
+    if ends:
+        cands.append(_desc_repair(desc[: ends[-1] + 1], end))
+    marks = [m.start() for m in _desc_clause_cuts(desc[: dmax - len(end)])]
+    if marks:
+        cands.append(_desc_repair(desc[: marks[-1]].rstrip(), end))
+    cands.append(_desc_repair(_desc_soft_cut(desc, dmax - len(end), end), end))
+    cands = [c for c in cands if c and len(c) <= dmax]
+    if not cands:
+        return desc[: dmax]
+    for c in cands:
+        if len(c) >= dmin:
+            return c
+    return max(cands, key=len)
 
 
 def fit_description(text: str) -> str:
@@ -4274,8 +4317,13 @@ def prepare_short_titles(deals: list[dict], en_map: dict) -> None:
             _SHORT_TITLES[(lang, deal_id)] = short if seen[short] == 1 else full[deal_id]
 
 
-def write_deal_pages(deals: list[dict], en_map: dict, today) -> int:
-    """重建 d/ 与 en/d/：先整个删掉旧目录（清掉已不存在条目的残留），再逐条写。"""
+def write_deal_pages(deals: list[dict], en_map: dict, today, zh_only: list[dict] | None = None) -> int:
+    """重建 d/ 与 en/d/：先整个删掉旧目录（清掉已不存在条目的残留），再逐条写。
+
+    zh_only：英文侧暂停的条目（hold_back_broken）——只写中文详情页；/en/d/<id>/ 写 noindex
+    跳转占位页指回中文详情页（不留 404，也不出带中文的英文页）。它们不进内链池，
+    别的详情页的相关推荐不会链到它们。"""
+    zh_only = zh_only or []
     for base in (DEALS_DIR, DEALS_DIR_EN):
         if base.exists():
             shutil.rmtree(base)
@@ -4294,21 +4342,24 @@ def write_deal_pages(deals: list[dict], en_map: dict, today) -> int:
     for deal in sorted(deals, key=lambda d: d["id"]):
         by_sect.setdefault((str(deal.get("category") or ""), deal_section_key(deal, today)), []).append(deal)
 
-    prepare_short_titles(deals, en_map)
+    prepare_short_titles(deals + zh_only, en_map)
     count = 0
-    for deal in deals:
+    for deal in deals + zh_only:
         related = related_deals(deal, by_cat, by_region, by_sect, today)
         alternatives = alternative_deals(deal, by_cat)
         en = en_map.get(deal["id"], {})
         for lang, base in (("zh", DEALS_DIR), ("en", DEALS_DIR_EN)):
             out = base / deal["id"] / "index.html"
             out.parent.mkdir(parents=True, exist_ok=True)
-            out.write_text(
-                compact_html(render_deal_page(deal, en, lang, today, en_map, related, alternatives)),
-                encoding="utf-8",
-            )
+            if lang == "en" and deal["id"] in _EN_HELD:
+                out.write_text(redirect_stub(deal_url(deal["id"], "zh"), "en"), encoding="utf-8")
+            else:
+                out.write_text(
+                    compact_html(render_deal_page(deal, en, lang, today, en_map, related, alternatives)),
+                    encoding="utf-8",
+                )
             count += 1
-    write_redirect_stubs({d["id"] for d in deals}, today)
+    write_redirect_stubs({d["id"] for d in deals + zh_only}, today)
     return count
 
 
@@ -6590,6 +6641,21 @@ def guide_entry_card(deal: dict, en: dict, item: dict, lang: str) -> str:
     )
 
 
+_EN_HELD_WARNED: set[tuple[str, str]] = set()
+
+
+def en_guide_skips(slug: str, deal_id: str, is_en: bool) -> bool:
+    """英文指南遇到英文侧暂停的条目（_EN_HELD）：这一行跳过 / 渲染成不可点文字，stderr 提示一次。
+
+    中文指南照常链到中文详情页；真正不存在的 id 仍由 need / need_deal 停止构建。"""
+    if not (is_en and deal_id in _EN_HELD):
+        return False
+    if (slug, deal_id) not in _EN_HELD_WARNED:
+        _EN_HELD_WARNED.add((slug, deal_id))
+        print(f"  ! 英文指南 {slug} 引用的 {deal_id} 英文侧暂停中：英文页跳过该条 / 只留文字", file=sys.stderr)
+    return True
+
+
 def render_guide_page(guide: dict, deals_by_id: dict, en_map: dict, today, lang: str) -> str:
     """一份榜单式指南（单语）：面包屑 + 标题导语 + 吸顶胶囊 + 对比表 + 若干小节。
 
@@ -6629,6 +6695,7 @@ def render_guide_page(guide: dict, deals_by_id: dict, en_map: dict, today, lang:
         deal = deals_by_id.get(deal_id)
         if not deal:
             raise SystemExit(f"指南 {slug} 引用了不存在的条目：{deal_id}")
+        en_guide_skips(slug, deal_id, is_en)  # 英文侧暂停的只提示；各渲染点按 _EN_HELD 跳过
         return deal, en_map.get(deal_id, {})
 
     # 页面上的条数、品牌数与核验日期都从数据算，不写死在文案里
@@ -6656,6 +6723,8 @@ def render_guide_page(guide: dict, deals_by_id: dict, en_map: dict, today, lang:
     rows_html = []
     for row in table["rows"]:
         deal, en = need(row["id"])
+        if en_guide_skips(slug, deal["id"], is_en):
+            continue
         if table.get("region"):
             # 非 eSIM 榜单：这一列写「地区」（全球 / 中国区），不搬「大陆可用」的绿章
             region = _gd(row["region"], is_en) if row.get("region") else "—"
@@ -6684,7 +6753,7 @@ def render_guide_page(guide: dict, deals_by_id: dict, en_map: dict, today, lang:
     table_html = (
         f'<section class="gd-sec" id="{table_id}">'
         f'<h2 class="gd-h2">{e(_gd(table["h2"], is_en))}'
-        f'<span class="gd-h2-n">{len(table["rows"])}</span></h2>'
+        f'<span class="gd-h2-n">{len(rows_html)}</span></h2>'
         f'<p class="gd-sec-lead">{e(_gd(table["lead"], is_en))}</p>'
         f'<p class="gd-table-note" id="gd-tbl-{e(str(table["key"]))}">{e(_gd(table["caption"], is_en))}</p>'
         f'<div class="gd-table-wrap"><table class="gd-table" aria-describedby="gd-tbl-{e(str(table["key"]))}">'
@@ -6708,6 +6777,8 @@ def render_guide_page(guide: dict, deals_by_id: dict, en_map: dict, today, lang:
             lis = []
             for ch in sec["changes"]:
                 deal, en = need(ch["id"])
+                if en_guide_skips(slug, deal["id"], is_en):
+                    continue
                 lis.append(
                     f'<li><span class="gd-when">{e(ch["when"])}'
                     f'<span>{e(_gd(ch["label"], is_en))}</span></span>'
@@ -6716,13 +6787,14 @@ def render_guide_page(guide: dict, deals_by_id: dict, en_map: dict, today, lang:
                     f'{e(ui("dp_permalink"))}</a></p></li>'
                 )
             body = f'<ul class="gd-changes">{"".join(lis)}</ul>'
-            n = len(sec["changes"])
+            n = len(lis)
         else:
             lis = [
                 guide_entry_card(*need(it["id"]), it, lang) for it in sec["items"]
+                if not en_guide_skips(slug, need(it["id"])[0]["id"], is_en)
             ]
             body = f'<ul class="gd-list">{"".join(lis)}</ul>'
-            n = len(sec["items"])
+            n = len(lis)
         n_html = f'<span class="gd-h2-n">{n}</span>' if n else ""
         sections_html.append(
             f'<section class="gd-sec" id="{sid}">'
@@ -6757,12 +6829,14 @@ def render_guide_page(guide: dict, deals_by_id: dict, en_map: dict, today, lang:
     # 对比表里的 16 家逐条进 ItemList：name 是品牌、url 是站内详情页 /d/<id>/，
     # 榜单可被搜索引擎与 AI 直接抽成列表；免费档不是商品，这里绝不用 Product/Offer。
     item_list = []
-    for i, row in enumerate(table["rows"], start=1):
+    for row in table["rows"]:
         deal, en = need(row["id"])
+        if en_guide_skips(slug, deal["id"], is_en):
+            continue
         item_list.append(
             {
                 "@type": "ListItem",
-                "position": i,
+                "position": len(item_list) + 1,
                 "name": brand_name(deal, en, is_en) if not row.get("brand") else _gd(row["brand"], is_en),
                 "url": deal_url(deal["id"], lang),
                 "description": " · ".join(
@@ -7018,9 +7092,13 @@ def _gd_block_html(block: dict, is_en: bool, lang: str, need_deal) -> str:
         # 暖橙实心 + 浅桃底，和指南页其余块同一套材质。
         note = _gd(block["note"], is_en)
         tag = "aff"
+        # href 与 refs 同一道协议白名单：javascript: 之类不放行，按钮整块不出（2026-12-06 第三轮复检 1.6）
+        sp_href = safe_url(block.get("href"))
+        if not sp_href:
+            return ""
         return (
             f'<div class="gd-sponsor">'
-            f'<a class="gd-sponsor-btn" href="{e(block["href"])}" target="_blank" '
+            f'<a class="gd-sponsor-btn" href="{e(sp_href)}" target="_blank" '
             f'rel="sponsored noopener noreferrer">{e(_gd(block["label"], is_en))}'
             f'{icon("chevron", "gd-sponsor-i")}</a>'
             f'<p class="gd-sponsor-note"><span class="gd-sponsor-tag">{e(tag)}</span>'
@@ -7031,6 +7109,8 @@ def _gd_block_html(block: dict, is_en: bool, lang: str, need_deal) -> str:
         for it in block["items"]:
             if it["kind"] == "deal":
                 deal, _ = need_deal(it["id"])
+                if is_en and deal["id"] in _EN_HELD:  # 英文侧暂停：英文页不出这张卡
+                    continue
                 href = "/" + deal_path(deal["id"], lang)
             elif it["kind"] == "guide":
                 # 指南之间互链（2026-12-03）：美区那篇与英区那篇要能互相跳。
@@ -7050,6 +7130,8 @@ def _gd_block_html(block: dict, is_en: bool, lang: str, need_deal) -> str:
                 f'<span class="gd-link-t">{e(_gd(it["title"], is_en))}</span></span>'
                 f'{icon("chevron", "gd-link-i")}</a></li>'
             )
+        if block["items"] and not lis:  # 全是英文侧暂停的条目：英文页整块不出
+            return ""
         lis.sort(key=lambda x: "is-mini" in x)  # 关联挂件在前，稳定排序保留原顺序
         return f'<ul class="gd-links gd-cards">{"".join(lis)}</ul>'
     if t == "table":
@@ -7062,11 +7144,14 @@ def _gd_block_html(block: dict, is_en: bool, lang: str, need_deal) -> str:
             name = e(_gd(row["name"], is_en))
             if row.get("id"):
                 deal, _ = need_deal(row["id"])
-                name = f'<a href="/{e(deal_path(deal["id"], lang))}">{name}</a>'
+                if not (is_en and deal["id"] in _EN_HELD):  # 英文侧暂停：英文页只留文字
+                    name = f'<a href="/{e(deal_path(deal["id"], lang))}">{name}</a>'
             sep = ", " if is_en else "、"
+            # 来源外链过 safe_url（与 refs 同一函数）：不合规的协议降级成不可点的文字（第三轮复检 1.6）
             srcs = sep.join(
-                f'<a href="{e(s["href"])}" target="_blank" rel="noopener noreferrer">'
+                f'<a href="{e(safe_url(s.get("href")))}" target="_blank" rel="noopener noreferrer">'
                 f'{e(_gd(s["label"], is_en))}</a>'
+                if safe_url(s.get("href")) else e(_gd(s["label"], is_en))
                 for s in row.get("src", [])
             )
             rows_html.append(
@@ -7182,6 +7267,7 @@ def render_prose_guide_page(guide: dict, deals_by_id: dict, en_map: dict, today,
         deal = deals_by_id.get(deal_id)
         if not deal:
             raise SystemExit(f"指南 {slug} 引用了不存在的条目：{deal_id}")
+        en_guide_skips(slug, deal_id, is_en)  # 英文侧暂停的只提示；块渲染里按 _EN_HELD 降级
         return deal, en_map.get(deal_id, {})
 
     # 2026-12-05 指南统一骨架（见 PROSE_GUIDE_ROLES）：先说结论 → 正文各节 → 常见问题 →
@@ -7286,6 +7372,8 @@ def render_prose_guide_page(guide: dict, deals_by_id: dict, en_map: dict, today,
                     continue
                 pl_seen.add(rid)
                 deal, _ = need_deal(rid)
+                if is_en and deal["id"] in _EN_HELD:
+                    continue
                 pl_items.append({
                     "@type": "ListItem",
                     "position": len(pl_items) + 1,
@@ -8094,9 +8182,15 @@ def check_en_pages(paths: list[Path]) -> None:
         # 不能翻译也不能省略：和语言切换徽标一样按白名单剔掉，其余正文仍零容忍。
         body = body.replace(ICP_BEIAN_TEXT, "")
         for needle, kind in ((_EN_CJK_RE, "中文 / 日文 / 韩文"), (_EN_FW_RE, "全角标点")):
+            last = -1
             for m in needle.finditer(body):
+                if last >= 0 and m.start() < last + 30:  # 同一段连续命中只报一次
+                    continue
+                last = m.start()
                 snippet = re.sub(r"\s+", " ", body[max(0, m.start() - 30): m.start() + 30]).strip()
                 hits.append(f"{rel}：可见文字里有{kind}…{snippet}…")
+    # 按（文件, 片段）去重：同一句在一页里出现多次只列一次（2026-12-06 第三轮复检 1.3）
+    hits = list(dict.fromkeys(hits))
     if hits:
         print("英文页里还有中文 / 全角标点残留，已停止构建：", file=sys.stderr)
         for line in hits[:20]:
@@ -8287,13 +8381,16 @@ def validate(deals: list[dict], en_map: dict) -> None:
             errors.append(f"deals_en: 多出未对应的 id {key}")
     # 英文卡片的价值胶囊：手机端只有 109px，超过 18 个字符就被省略号截断
     for deal in deals:
+        if deal["id"] in _EN_HELD:  # 英文侧暂停的条目不出英文卡片
+            continue
         badge = value_badge(value_pair(deal, en_map.get(deal["id"], {}))[1], "en")
         if len(badge) > _EN_BADGE_BUDGET and deal.get("origin") != "phone":
             errors.append(
                 f"{deal['id']}: 英文价值徽标 {len(badge)} 字符，超出手机端 {_EN_BADGE_BUDGET} 字符预算（{badge}）"
             )
     # 中英卡面「≈$」折算值必须同源一致（2026-12-06 H1：英文曾自己折算，同一条差出 20 倍）
-    for line in check_value_estimates(deals, en_map):
+    en_deals = [d for d in deals if d["id"] not in _EN_HELD]
+    for line in check_value_estimates(en_deals, en_map):
         errors.append(f"中英 ≈$ 估值不一致 {line}")
     # 参与资格：Bank / eSIM 必填 geo_restriction（标定脚本每次都写），漏填不阻断构建，
     # 但要报出来——否则新条目会悄悄少掉详情页的「参与资格」区块（见 docs/eligibility-fields.md）
@@ -8309,7 +8406,7 @@ def validate(deals: list[dict], en_map: dict) -> None:
         )
 
     # 中英数值 / 优惠码一致性：启发式比对，误报难免，只警告不阻断（见 check_zh_en_facts）
-    fact_warn = check_zh_en_facts(deals, en_map)
+    fact_warn = check_zh_en_facts(en_deals, en_map)
     if fact_warn:
         print(
             f"  ! 中英数值 / 优惠码可能不一致 {len(fact_warn)} 处（启发式，多为写法差异；请人工核对）：",
@@ -8344,6 +8441,8 @@ def check_descriptions(deals: list[dict], en_map: dict) -> None:
         dmin, dmax = _DESC_LIMITS[lang]
         set_lang(lang)
         for deal in deals:
+            if lang == "en" and deal["id"] in _EN_HELD:  # 英文侧暂停：不出英文详情页
+                continue
             en = en_map.get(deal["id"], {}) if lang == "en" else {}
             pick = (
                 (lambda key: en.get(key) or deal.get(key) or "")
@@ -8533,35 +8632,64 @@ def _staged_build_locked() -> int:
     return 0
 
 
-_ID_RE = re.compile(r"^[a-z0-9][a-z0-9-]{0,63}$")
+_ID_RE = re.compile(r"^[a-z0-9][a-z0-9-]{2,63}$")  # 与 md_deals.py 同一规则（2026-12-06 第三轮复检 3.4）
 _EN_KEYS = ("title", "highlight", "content", "conditions", "risk", "regions", "source", "steps")
 
+# 只暂停英文侧的条目 id（hold_back_broken 填）：中文详情页照出、英文 /en/d/<id>/ 只写跳转占位，
+# 英文首页 / 分类 / 归档 / 搜索索引 / 投票清单 / sitemap 英文 URL 都不列；英文指南跳过这一行。
+_EN_HELD: set[str] = set()
 
-def hold_back_broken(deals: list[dict], en_map: dict) -> list[dict]:
-    """返回可以发布的条目；有问题的本次构建跳过并打印原因，数据文件不动。
 
-    英文字段只在中文同字段有内容时才要求有。被指南引用的条目若被跳过，
-    指南会照旧报「引用了不存在的条目」，提示补英文。"""
-    keep, held = [], []
+def _en_text(value: object) -> str:
+    if isinstance(value, (list, tuple)):
+        return " ".join(_en_text(v) for v in value)
+    if isinstance(value, dict):
+        return " ".join(_en_text(v) for v in value.values())
+    return str(value or "")
+
+
+def hold_back_broken(deals: list[dict], en_map: dict) -> tuple[list[dict], list[dict]]:
+    """返回（可完整发布的条目, 只发布中文侧的条目）；有问题的本次构建暂停并打印原因，数据文件不动。
+
+    · id 不合规（会被当目录名 / URL）→ 整条暂停，中英都不出；
+    · 缺英文翻译 / 英文缺字段（只在中文同字段有内容时才要求）/ 英文字段里混了中文或全角标点
+      → 只暂停英文侧：中文详情页与中文 sitemap URL 照出，英文侧不出（2026-12-06 第三轮复检 1.2 / 1.3）。"""
+    keep, zh_only, held, en_held = [], [], [], []
+    _EN_HELD.clear()
     for deal in deals:
         did = str(deal.get("id", ""))
         if not _ID_RE.match(did):
-            held.append(f"{did!r}：id 只能用小写字母、数字、连字符")
+            held.append(f"{did!r}：id 只能用小写字母、数字、连字符，3–64 个字符")
             continue
         en = en_map.get(did)
+        reason = ""
         if en is None:
-            held.append(f"{did}：缺英文翻译（deals_en.json）")
-            continue
-        gaps = [k for k in _EN_KEYS if deal.get(k) and not en.get(k)]
-        if gaps:
-            held.append(f"{did}：英文缺 {', '.join(gaps)}")
+            reason = "缺英文翻译（deals_en.json）"
+        else:
+            gaps = [k for k in _EN_KEYS if deal.get(k) and not en.get(k)]
+            mixed = [
+                k for k in _EN_KEYS
+                if en.get(k) and (_EN_CJK_RE.search(_en_text(en[k])) or _EN_FW_RE.search(_en_text(en[k])))
+            ]
+            if gaps:
+                reason = f"英文缺 {', '.join(gaps)}"
+            elif mixed:
+                reason = f"英文 {', '.join(mixed)} 里有中文 / 全角标点"
+        if reason:
+            en_held.append(f"{did}：{reason}")
+            _EN_HELD.add(did)
+            zh_only.append(deal)
             continue
         keep.append(deal)
     if held:
-        print(f"  ! 本次暂不发布 {len(held)} 条（补齐后下次构建自动恢复）：", file=sys.stderr)
+        print(f"  ! 本次暂不发布 {len(held)} 条（中英都不出，修好后下次构建自动恢复）：", file=sys.stderr)
         for line in held:
             print("    · " + line, file=sys.stderr)
-    return keep
+    if en_held:
+        print(f"  ! 本次只发布中文详情页、暂停英文侧 {len(en_held)} 条（补齐英文后下次构建自动恢复）：", file=sys.stderr)
+        for line in en_held:
+            print("    · " + line, file=sys.stderr)
+    return keep, zh_only
 
 
 def main() -> None:
@@ -8578,21 +8706,23 @@ def main() -> None:
         deal["status"] = compute_status(deal, today)
 
     # 单条数据有问题只暂停这一条，不拖停整站（2026-12-06 审计）：
-    # id 不合规则（会被当目录名 / URL）或英文翻译缺失 / 缺字段（英文页会混中文被拦）。
+    # id 不合规则（会被当目录名 / URL）整条暂停；英文翻译缺失 / 缺字段 / 混中文只暂停英文侧，
+    # 中文详情页照出（zh_only，2026-12-06 第三轮复检 1.2）。
+    # deals 仍只放中英都能发布的条目：首页 / 分类 / 归档 / 搜索索引 / 投票清单都只列它们。
     all_deals = deals  # 回写数据文件时用全量，跳过的条目不能被删
-    deals = hold_back_broken(deals, load_en())
+    deals, zh_only = hold_back_broken(deals, load_en())
 
     # 数据体检：外链协议、必填字段、日期、枚举；不通过直接拒绝构建。
-    validate(deals, load_en())
+    validate(deals + zh_only, load_en())
     # 描述体检：452 个详情页的 meta description 必须 120–156 字、整句收尾
-    check_descriptions(deals, load_en())
+    check_descriptions(deals + zh_only, load_en())
 
     # 图标：构建时落地到 assets/fav/，页面不再请求 google.com
     # 同一域名只试一次：原来按条目循环，下载失败的域名（如 ahamo.com 有 2 条）每条都重新
     # 走一遍全部候选地址，报告里也会重复列出。
     missing = []
     fav_tried: set[str] = set()
-    for deal in deals:
+    for deal in deals + zh_only:
         dom = deal.get("domain", "")
         if dom in fav_tried:
             continue
@@ -8607,7 +8737,7 @@ def main() -> None:
     idx_of = {d["id"]: i for i, d in enumerate(deals)}
 
     # 手动追加条目、只跑 build_site 的路径也要有入库时间：缺的补上并回写数据文件
-    if ensure_added_at(deals):
+    if ensure_added_at(deals + zh_only):
         # 与 maintain_deals.py / label_*.py 保持一致用 indent=1：否则一旦补写 added_at，
         # 整个数据文件会从头格式化一遍，diff 里全是无关的空格改动。
         DATA.write_text(json.dumps(all_deals, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
@@ -9474,13 +9604,13 @@ html:not(.js) .module:not(.hot-strip) .pager-bar{{ display: none; }}</style></no
 
     # 单条独立页：每条一份中文 /d/<id>/、一份英文 /en/d/<id>/（含已归档条目）
     set_lang("zh")
-    pages = write_deal_pages(deals, en_map, today)
+    pages = write_deal_pages(deals, en_map, today, zh_only)
     # 6 个合规页：/about/ /privacy/ /disclosure/ 与 /en/ 下的三份
     legal_pages = write_legal_pages(today)
     # 6 大类 × 中英 = 12 个静态目录页
     cat_pages = write_category_pages(deals, en_map, today)
     # 常青指南页：/guides/ 与 /en/guides/ 汇总页 + /guides/<slug>/ 与 /en/guides/<slug>/ 各篇
-    guide_pages = write_guide_pages(deals, en_map, today)
+    guide_pages = write_guide_pages(deals + zh_only, en_map, today)
     # 归档列表页：/archive/ 与 /en/archive/ 列出全部已结束条目
     arch_pages = write_archive_pages(deals, en_map, today)
     # 自定义 404（GitHub Pages 自动接管未知路径）
@@ -9510,15 +9640,20 @@ html:not(.js) .module:not(.hot-strip) .pager-bar{{ display: none; }}</style></no
     # 描述体检扩到全部页面类型：首页 / 分类 / 指南 / 汇总 / 归档 / 合规页的 meta description
     check_page_descriptions()
     # 结构化数据体检：每一段 ld+json 必须是合法 JSON；详情页 Article 字段齐全、全站无 Product/Offer
-    schema_errors = check_jsonld(ROOT, expected_article(deals, en_map), expected_offer(deals))
+    schema_errors = check_jsonld(
+        ROOT, expected_article(deals + zh_only, en_map), expected_offer(deals + zh_only)
+    )
     if schema_errors:
         print("JSON-LD 体检未通过，已停止构建：", file=sys.stderr)
         for line in schema_errors[:20]:
             print("  · " + line, file=sys.stderr)
         raise SystemExit(1)
     # sitemap 与详情页同时生成，保证「数据里有几条」与「站点上有几页」永远对得上
-    write_sitemap(deals, today)
+    write_sitemap(deals + zh_only, today, zh_only={d["id"] for d in zh_only})
     print(f"index.html + en/index.html written · {len(active)} active / {len(expired)} expired / {len(fresh)} fresh")
+    if zh_only:
+        print(f"  只出中文详情页 {len(zh_only)} 条（英文 /en/d/<id>/ 为 noindex 跳转占位）："
+              + ", ".join(d["id"] for d in zh_only[:12]) + (" …" if len(zh_only) > 12 else ""))
     print(f"  单条详情页：{pages} 个（d/ 与 en/d/ 各 {pages // 2} 个）· sitemap.xml 索引 + {len(sitemap_shards())} 分片（sitemap-plain.xml 只写 reports/，不上线）")
     print(f"  分类目录页：{cat_pages} 个（category/ 与 en/category/ 各 {cat_pages // 2} 个）")
     print(f"  常青指南页：{guide_pages} 个（guides/ 与 en/guides/ 各 {guide_pages // 2} 个）"
