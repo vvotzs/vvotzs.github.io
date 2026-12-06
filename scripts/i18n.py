@@ -14553,3 +14553,527 @@ GUIDE_GEMINI_RESET: dict = {
     },
     "modified": "2026-12-07",
 }
+
+
+# ---------------------------------------------------------------- 常青指南页：Claude Code 用量限制（2026-12-07）
+# 文章式指南（layout=prose）：结论 → 各档方案（Free/Pro/Max/Ultra）→ 5 小时限额怎么算 → 每周限额（固定时间重置，
+# 非滚动）→ 撞限额时（wrap-up、可选做法、API Key 环境变量的坑）→ 省用量（/clear、/compact、/usage、/model、
+# permissions.deny）→ 提醒与待核实 → 站内相关 → 来源。事实只取 Anthropic 官方页（2026-12-07 实读）：support.claude.com
+# 11145838（Pro/Max/Ultra 用 Claude Code、限额共享、wrap-up、撞限额选项、ANTHROPIC_API_KEY）、11647753（5 小时从第一条
+# 消息起算、每周固定时间重置、Settings > Usage）、8325606（Pro）、11049741（Max 5x、仅月付）、17728952（Ultra 10x/周、
+# 验证账号无 5 小时限额、仅月付）、claude.com/pricing（Pro $17/月年付即 $200 预付或 $20 月付、Free 无 Claude Code、
+# Max Fable 最多占每周限额一半）、code.claude.com/docs costs（/usage、/clear、/compact、/model）与 settings
+# （permissions.deny 的 Read 规则）。草稿的 .claudeignore（非官方功能）、「每周滚动上限」（官方为固定时间）、
+# 「省 2–3 倍」、API 档 RPM/TPM 描述、点名第三方编码工具等均删去。
+GUIDE_CLAUDE_CODE_LIMITS: dict = {
+    "slug": "claude-code-usage-limits",
+    "topic": ("AI 订阅", "AI plans"),
+    "layout": "prose",
+    "cat": "ai",
+    "icon": "ai",
+    "published": "2026-12-07",
+    "verified": "2026-12-07",
+    "h1": (
+        "Claude Code 用量限制：5 小时限额、每周限额怎么算，撞上了怎么办",
+        "Claude Code Usage Limits: How the 5-Hour and Weekly Limits Work, and What to Do",
+    ),
+    "seo_title": (
+        "Claude Code 用量限制：5 小时与每周 · 羊毛情报局",
+        "Claude Code Usage Limits: 5-Hour and Weekly, Explained",
+    ),
+    "desc": (
+        "Claude Code 和 Claude 网页、桌面、手机端共用同一套用量限制：Pro 与 Max 有 5 小时限额和每周限额，Ultra 验证"
+        "账号没有 5 小时限额。本文按 Anthropic 官方帮助页写清各档倍数与价格、两种限额何时重置、撞限额后的选项，以及"
+        "官方文档里的省用量做法。",
+        "Claude Code shares usage limits with Claude. Pro and Max have a 5-hour and a weekly limit; verified Ultra has "
+        "no 5-hour limit. Resets, options and saving usage.",
+    ),
+    "kicker": ("AI 订阅 · 用量", "AI PLANS · USAGE"),
+    "crumb": ("Claude Code 用量限制", "Claude Code usage limits"),
+    "lead": (
+        "用 Claude Code 改到一半弹出用量上限，是订阅用户最常遇到的打断。弄清三件事就不容易被打个措手不及：Claude Code "
+        "和 Claude 聊天共用一份额度；Pro 和 Max 同时有 5 小时与每周两层限额；每周限额在账号固定的时间点重置，不是"
+        "从你开始用的那一刻往后滚动。下面按 Anthropic 官方页面逐条说明。",
+        "Hitting a usage limit halfway through a Claude Code task is the most common interruption for subscribers. "
+        "Three facts help: Claude Code and Claude chat draw on the same allowance; Pro and Max have both a 5-hour and "
+        "a weekly limit; and the weekly limit resets at a fixed time assigned to your account, not on a rolling "
+        "basis from when you started. The details below come from Anthropic's own pages.",
+    ),
+    "read_note": (
+        "Claude 帮助中心、claude.com 定价页与 Claude Code 官方文档，2026-12-07 读取；未写明的标待核实。",
+        "Claude Help Center, the claude.com pricing page and the Claude Code docs, read 7 Dec 2026; anything not "
+        "stated there is marked unverified.",
+    ),
+    "meta_note": ("Anthropic 官方页面", "Anthropic official pages"),
+    "jump_aria": ("本页目录", "On this page"),
+    "about": ("Claude Code 订阅用量限制", "Claude Code subscription usage limits"),
+    "card": {
+        "icon": "ai",
+        "kicker": ("AI 编程工具", "AI CODING TOOLS"),
+        "title": (
+            "Claude Code 用量限制：5 小时与每周怎么算",
+            "Claude Code limits: 5-hour and weekly",
+        ),
+        "desc": (
+            "各档倍数、重置时间、撞限额后的选项与省用量 →",
+            "Plan multiples, reset times, options and saving usage →",
+        ),
+    },
+    "sections": [
+        {
+            "key": "answer",
+            "short": ("先说结论", "Answer"),
+            "h2": ("先说结论：一份额度，两层限额", "The short answer: one allowance, two limits"),
+            "blocks": [
+                {
+                    "t": "answer",
+                    "rows": [
+                        {
+                            "k": ("共用", "Shared"),
+                            "v": (
+                                "Claude 网页、桌面、手机端和 Claude Code（含 IDE 插件）的用量都算进同一套限额。",
+                                "Usage in Claude on the web, desktop and mobile and in Claude Code, IDE extensions "
+                                "included, counts against the same limits.",
+                            ),
+                        },
+                        {
+                            "k": ("两层", "Two limits"),
+                            "v": (
+                                "5 小时限额从你发出第一条消息起算、5 小时后整额恢复；每周限额在账号固定的日期和时间重置。"
+                                "Ultra 验证账号没有 5 小时限额。",
+                                "The 5-hour limit starts with your first message and resets in full five hours "
+                                "later; the weekly limit resets at a fixed day and time assigned to your account. "
+                                "Verified Ultra accounts have no 5-hour limit.",
+                            ),
+                        },
+                        {
+                            "k": ("在哪看", "Where to check"),
+                            "v": (
+                                "claude.ai 的 Settings > Usage 显示本轮已用和下次重置时间；Claude Code 里可以用 /usage。",
+                                "Settings > Usage on claude.ai shows the current session and the next reset; in "
+                                "Claude Code, use /usage.",
+                            ),
+                        },
+                    ],
+                },
+            ],
+        },
+        {
+            "key": "plans",
+            "short": ("各档方案", "By plan"),
+            "h2": ("各档方案的用量与价格", "Usage and price by plan"),
+            "lead": (
+                "价格为 claude.com 定价页的美元网页订阅价，手机应用内价格可能不同；Anthropic 不公布固定条数，只给相对 Pro 的倍数。",
+                "Prices are US web prices from claude.com; in-app prices can differ. Anthropic gives multiples of Pro "
+                "rather than fixed message counts.",
+            ),
+            "blocks": [
+                {
+                    "t": "list",
+                    "items": [
+                        {
+                            "b": ("Free（$0）", "Free ($0)"),
+                            "text": (
+                                "每 5 小时和每周都有限额；定价页的 Free 档不含 Claude Code。",
+                                "Limited usage every five hours and every week; the Free plan on the pricing page "
+                                "doesn't include Claude Code.",
+                            ),
+                        },
+                        {
+                            "b": ("Pro（$20/月，年付折合 $17/月）", "Pro ($20 a month, or $17 a month billed yearly)"),
+                            "text": (
+                                "年付一次付 $200。有 5 小时限额和覆盖所有模型的每周限额；Fable 要用 usage credits 付费。",
+                                "The annual plan is $200 billed up front. It has a 5-hour limit and a weekly limit "
+                                "across all models; Fable is paid with usage credits.",
+                            ),
+                        },
+                        {
+                            "b": ("Max（$100/月）", "Max ($100 a month)"),
+                            "text": (
+                                "每 5 小时和每周都是 Pro 的 5 倍，只能按月付。另有单独的 Fable 每周限额（定价页写明 Fable "
+                                "最多占每周限额的一半）。",
+                                "Five times Pro every five hours and every week, monthly billing only. There's a "
+                                "separate weekly Fable limit (the pricing page says Fable can use up to half your "
+                                "weekly limit).",
+                            ),
+                        },
+                        {
+                            "b": ("Ultra（$200/月）", "Ultra ($200 a month)"),
+                            "text": (
+                                "每周是 Pro 的 10 倍，只能按月付；原 Max 20x 已改名 Ultra。验证过的账号没有 5 小时限额，"
+                                "未验证前适用临时限额；同样有单独的 Fable 每周限额。",
+                                "Ten times Pro every week, monthly billing only; Max 20x is now called Ultra. "
+                                "Verified accounts have no 5-hour limit, and a temporary limit applies until "
+                                "verification; there's also a separate weekly Fable limit.",
+                            ),
+                        },
+                    ],
+                },
+                {
+                    "t": "tip",
+                    "icon": "info",
+                    "title": ("Ultra 是否已验证", "Is your Ultra account verified?"),
+                    "text": (
+                        "Anthropic 按账号和付款记录等自动验证，无需手动操作；打开 Settings > Usage，看不到 Current "
+                        "session 进度条就说明已验证。结账时验证手机号是另一回事，不会解除临时限额。",
+                        "Anthropic verifies accounts automatically using factors like account and payment history. "
+                        "Open Settings > Usage: if there's no Current session bar, you're verified. Verifying a phone "
+                        "number at checkout is separate and doesn't lift the temporary limit.",
+                    ),
+                },
+            ],
+        },
+        {
+            "key": "five",
+            "short": ("5 小时限额", "5-hour limit"),
+            "h2": ("5 小时限额怎么算", "How the 5-hour limit works"),
+            "blocks": [
+                {
+                    "t": "list",
+                    "items": [
+                        {
+                            "b": ("起点", "When it starts"),
+                            "text": (
+                                "从你发出第一条消息开始计时，5 小时后整额恢复；中途用完，就等到恢复时间再用。",
+                                "The period starts when you send your first message and resets in full five hours "
+                                "later. If you run out sooner, you wait until it resets.",
+                            ),
+                        },
+                        {
+                            "b": ("什么影响消耗", "What uses it up"),
+                            "text": (
+                                "官方列出的因素有：对话长度和复杂度、用到的功能、所选模型和 effort 档位；附件越长、当前对话"
+                                "越长，能发的消息越少。",
+                                "Anthropic lists conversation length and complexity, the features you use, the model "
+                                "and the effort level; longer attachments and longer conversations mean fewer "
+                                "messages.",
+                            ),
+                        },
+                        {
+                            "b": ("换模型无效", "Switching models doesn't help"),
+                            "text": (
+                                "Claude Code 文档写明，订阅的会话和每周额度跨所有模型共用，撞限额后用 /model 换模型恢复不了。",
+                                "The Claude Code docs say the session and weekly windows are shared across all "
+                                "models, so /model won't restore access after a limit.",
+                            ),
+                        },
+                    ],
+                },
+            ],
+        },
+        {
+            "key": "weekly",
+            "short": ("每周限额", "Weekly limit"),
+            "h2": ("每周限额：固定时间重置，不是滚动", "The weekly limit resets at a fixed time, not on a rolling basis"),
+            "blocks": [
+                {
+                    "t": "p",
+                    "text": (
+                        "每周限额覆盖所有模型，在分配给你账号的固定时间每周重置一次。重置的星期几和时间不随你何时开始使用、"
+                        "何时开始订阅而变化，每个周期都给满额。下次重置时间在 Settings > Usage 里看。",
+                        "The weekly limit covers all models and resets once a week at a fixed time assigned to your "
+                        "account. The day and time don't change with when you start using Claude or when your "
+                        "subscription began, and you get the full allowance each cycle. Settings > Usage shows the "
+                        "next reset.",
+                    ),
+                },
+                {
+                    "t": "tip",
+                    "icon": "warn",
+                    "title": ("聊天也在花同一份", "Chat spends the same allowance"),
+                    "text": (
+                        "在网页端跑长对话、长任务，同样会减少这一周留给 Claude Code 的余量。Anthropic 也保留按容量调整限额、"
+                        "另设每周或每月上限的权利。",
+                        "Long chats and tasks on the web reduce what's left for Claude Code that week. Anthropic also "
+                        "reserves the right to adjust limits for capacity, including extra weekly or monthly caps.",
+                    ),
+                },
+            ],
+        },
+        {
+            "key": "hit",
+            "short": ("撞限额时", "At the limit"),
+            "h2": ("撞到限额时会发生什么、能怎么办", "What happens at the limit, and your options"),
+            "blocks": [
+                {
+                    "t": "list",
+                    "items": [
+                        {
+                            "b": ("收尾额度", "Wrap-up allowance"),
+                            "text": (
+                                "回答写到一半撞上 5 小时限额时，Claude Code 可能显示「Usage limit reached · wrapping up」，"
+                                "把当前这一步做完；这部分很小、有上限，并计入每周限额。Pro 每个每周周期最多一次，Max 每次"
+                                "撞 5 小时限额都可能触发。该功能逐步推出。",
+                                "If you hit the 5-hour limit mid-response, Claude Code may show \"Usage limit "
+                                "reached · wrapping up\" and finish the step in progress. The allowance is small, "
+                                "capped and counts toward your weekly limit. On Pro it applies up to once per weekly "
+                                "period; on Max it can apply each time you hit a 5-hour limit. It's rolling out "
+                                "gradually.",
+                            ),
+                        },
+                        {
+                            "b": ("开 usage credits", "Turn on usage credits"),
+                            "text": (
+                                "Pro、Max、Ultra 都可以开启 usage credits，在限额之后继续用，按量另计费；在 Claude Code 里运行 "
+                                "/usage-credits 会打开 claude.ai 的 Settings > Usage。",
+                                "Pro, Max and Ultra can turn on usage credits to keep working past the limit at extra "
+                                "cost; /usage-credits in Claude Code opens Settings > Usage on claude.ai.",
+                            ),
+                        },
+                        {
+                            "b": ("改用 Console API", "Use the Console API"),
+                            "text": (
+                                "官方列出的另一种做法是切到 Claude Console 账号购买 API 额度，按标准 API 费率计费。注意 Max 和 "
+                                "Ultra 附送的每月 API 额度不能用在 Claude Code 或 Claude 应用里。",
+                                "Another option Anthropic lists is switching to a Claude Console account and buying "
+                                "API credits at standard API rates. The monthly API credits that come with Max and "
+                                "Ultra can't be used in Claude Code or the Claude apps.",
+                            ),
+                        },
+                        {
+                            "b": ("升级或等待", "Upgrade or wait"),
+                            "text": (
+                                "经常撞限额可以考虑升级（Pro 到 Max、Max 到 Ultra），或者等限额重置。",
+                                "If you hit limits often, consider upgrading (Pro to Max, Max to Ultra), or wait for "
+                                "the reset.",
+                            ),
+                        },
+                    ],
+                },
+                {
+                    "t": "tip",
+                    "icon": "warn",
+                    "title": ("检查 ANTHROPIC_API_KEY", "Check ANTHROPIC_API_KEY"),
+                    "text": (
+                        "系统里设了 ANTHROPIC_API_KEY 环境变量时，Claude Code 会用这个 Key 认证，产生 API 费用，而不是用订阅"
+                        "额度。想留在订阅额度内，遇到 API 额度选项时拒绝，并用 /status 查看剩余额度。",
+                        "If the ANTHROPIC_API_KEY environment variable is set, Claude Code authenticates with that key "
+                        "and you're billed for API usage instead of using your subscription. To stay within the plan, "
+                        "decline the API credit option and check what's left with /status.",
+                    ),
+                },
+            ],
+        },
+        {
+            "key": "save",
+            "short": ("省用量", "Save usage"),
+            "h2": ("Claude Code 官方文档里的省用量做法", "Ways to save usage from the Claude Code docs"),
+            "lead": (
+                "Claude Code 文档说，token 消耗随上下文大小增加；以下做法都出自官方文档。",
+                "The Claude Code docs say token use grows with context size; each of these comes from the official "
+                "docs.",
+            ),
+            "blocks": [
+                {
+                    "t": "list",
+                    "items": [
+                        {
+                            "b": ("换任务就 /clear", "Use /clear between tasks"),
+                            "text": (
+                                "切到不相关的工作时用 /clear 重新开始，旧上下文会在之后每条消息里白白消耗 token；想回头找，先 "
+                                "/rename 再清，之后用 /resume。",
+                                "Start fresh with /clear when you switch to unrelated work, since stale context costs "
+                                "tokens on every later message. Use /rename first so you can come back with /resume.",
+                            ),
+                        },
+                        {
+                            "b": ("/compact 带上指示", "/compact with instructions"),
+                            "text": (
+                                "/compact 后面写明要保留什么，例如只保留代码示例和 API 用法；也可以在项目 CLAUDE.md 里写压缩"
+                                "说明。",
+                                "Add what to keep after /compact, such as code samples and API usage, or put "
+                                "compaction instructions in your project's CLAUDE.md.",
+                            ),
+                        },
+                        {
+                            "b": ("用 /usage 找大头", "Find the big users with /usage"),
+                            "text": (
+                                "订阅用户在 /usage 里能看到技能、子代理、插件、MCP 服务器各占多少，以及逐条建议。",
+                                "On a subscription, /usage shows how much skills, subagents, plugins and MCP servers "
+                                "account for, with suggested changes.",
+                            ),
+                        },
+                        {
+                            "b": ("按任务选模型", "Pick the model for the task"),
+                            "text": (
+                                "文档建议大多数编码任务用 Sonnet，复杂架构和多步推理再用 Opus，用 /model 随时切换。",
+                                "The docs suggest Sonnet for most coding and Opus for complex architecture or "
+                                "multi-step reasoning; switch with /model.",
+                            ),
+                        },
+                        {
+                            "b": ("不让它读的文件用 deny 规则", "Block files with deny rules"),
+                            "text": (
+                                "Claude Code 没有官方的 .claudeignore；官方方式是在 settings.json 的 permissions.deny 里写 "
+                                "Read 规则，例如 Read(./.env)。这首先是权限控制，能否明显省用量官方没写（待核实）。",
+                                "Claude Code has no official .claudeignore. The documented way is a Read rule under "
+                                "permissions.deny in settings.json, such as Read(./.env). It's a permission control "
+                                "first; the docs don't say how much usage it saves (unverified).",
+                            ),
+                        },
+                    ],
+                },
+            ],
+        },
+        {
+            "key": "caution",
+            "short": ("提醒与待核实", "Caveats"),
+            "h2": ("提醒与待核实", "Caveats and open questions"),
+            "blocks": [
+                {
+                    "t": "list",
+                    "items": [
+                        {
+                            "b": ("具体条数", "Exact message counts"),
+                            "text": (
+                                "Anthropic 不公布每档能发多少条或能跑多久，只给倍数；网上的具体数字都不是官方口径。",
+                                "Anthropic doesn't publish message counts or hours per plan, only multiples; specific "
+                                "numbers you see elsewhere aren't official.",
+                            ),
+                        },
+                        {
+                            "b": ("限额会调整", "Limits can change"),
+                            "text": (
+                                "官方写明可能按容量调整限额、不保证不中断服务，价格和方案也可能变化，以官方页面为准。",
+                                "Anthropic says it may adjust limits for capacity and doesn't guarantee uninterrupted "
+                                "service; prices and plans can change too.",
+                            ),
+                        },
+                        {
+                            "b": ("团队与企业版", "Team and Enterprise"),
+                            "text": (
+                                "本文只讲个人 Pro、Max、Ultra；Team 和 Enterprise 的规则见官方另一篇帮助文章。",
+                                "This page covers individual Pro, Max and Ultra plans; Team and Enterprise have their "
+                                "own help article.",
+                            ),
+                        },
+                    ],
+                },
+            ],
+        },
+        {
+            "key": "related",
+            "short": ("站内相关", "Related"),
+            "h2": ("站内相关", "Related on this site"),
+            "blocks": [
+                {
+                    "t": "p",
+                    "text": (
+                        "Max、Ultra 每月附送的 API 额度不能用在 Claude Code 里，但可以绑 Console 组织另作他用，详见条目页。"
+                        "想在额度之外找免费模型，看站内的免费 AI API 与 OpenCode 两篇。",
+                        "The monthly API credits on Max and Ultra can't be used in Claude Code but can go to a Console "
+                        "organization; see the entry. For free models beyond your plan, see the free AI API and "
+                        "OpenCode guides.",
+                    ),
+                },
+                {
+                    "t": "links",
+                    "items": [
+                        {
+                            "kind": "deal",
+                            "id": "claude-max-monthly-api-credits",
+                            "kicker": ("详情页", "Detail page"),
+                            "title": (
+                                "Claude Max/Ultra 每月送 API 额度",
+                                "Claude Max/Ultra monthly API credits",
+                            ),
+                            "desc": ("各档金额与绑定 Console 组织的方法。", "Amounts by plan and linking a Console organization."),
+                        },
+                        {
+                            "kind": "guide",
+                            "slug": "free-ai-api-credits",
+                            "kicker": ("2026 免费 AI API 额度", "2026 FREE AI API CREDITS"),
+                            "title": (
+                                "9 家模型与搜索 API：免卡 5 家、需卡或实名 4 家",
+                                "9 APIs, with or without a card",
+                            ),
+                            "desc": ("逐家写清额度、绑卡与有效期 →", "Allowances, card checks and expiry →"),
+                        },
+                        {
+                            "kind": "guide",
+                            "slug": "opencode-free-models",
+                            "kicker": ("OpenCode 免费模型指南", "OPENCODE FREE MODELS"),
+                            "title": ("内置限免、免费 API 与本地模型怎么选", "Built-in, free APIs or local models"),
+                            "desc": ("各平台免费额度与速率限制 →", "Free allowances and rate limits →"),
+                        },
+                    ],
+                },
+            ],
+        },
+        {
+            "key": "sources",
+            "short": ("来源与参考", "Sources"),
+            "h2": ("来源与参考", "Sources"),
+            "blocks": [
+                {
+                    "t": "refs",
+                    "items": [
+                        {
+                            "href": "https://support.claude.com/en/articles/11145838",
+                            "kicker": ("Claude 帮助中心", "Claude Help Center"),
+                            "title": (
+                                "Use Claude Code with your Pro, Max, or Ultra plan",
+                                "Use Claude Code with your Pro, Max, or Ultra plan",
+                            ),
+                            "desc": (
+                                "限额共享、收尾额度、撞限额后的选项与 ANTHROPIC_API_KEY。",
+                                "Shared limits, the wrap-up allowance, options at the limit and ANTHROPIC_API_KEY.",
+                            ),
+                        },
+                        {
+                            "href": "https://support.claude.com/en/articles/11647753",
+                            "kicker": ("Claude 帮助中心", "Claude Help Center"),
+                            "title": ("How do usage and length limits work?", "How do usage and length limits work?"),
+                            "desc": (
+                                "5 小时限额的起算、每周固定时间重置与影响消耗的因素。",
+                                "When the 5-hour limit starts, the fixed weekly reset and what affects usage.",
+                            ),
+                        },
+                        {
+                            "href": "https://support.claude.com/en/articles/8325606",
+                            "kicker": ("Claude 帮助中心", "Claude Help Center"),
+                            "title": ("What is the Pro plan?", "What is the Pro plan?"),
+                            "desc": ("Pro 的价格、年付与限额。", "Pro pricing, annual billing and limits."),
+                        },
+                        {
+                            "href": "https://support.claude.com/en/articles/11049741",
+                            "kicker": ("Claude 帮助中心", "Claude Help Center"),
+                            "title": ("What is the Max plan?", "What is the Max plan?"),
+                            "desc": ("Max 的 5 倍用量、Fable 每周限额与仅月付。", "Max's 5x usage, weekly Fable limit and monthly billing."),
+                        },
+                        {
+                            "href": "https://support.claude.com/en/articles/17728952",
+                            "kicker": ("Claude 帮助中心", "Claude Help Center"),
+                            "title": ("What is the Ultra plan?", "What is the Ultra plan?"),
+                            "desc": ("Ultra 的 10 倍每周用量、验证账号与临时限额。", "Ultra's 10x weekly usage, verified accounts and temporary limits."),
+                        },
+                        {
+                            "href": "https://claude.com/pricing",
+                            "kicker": ("Claude 定价", "Claude pricing"),
+                            "title": ("Plans & pricing", "Plans & pricing"),
+                            "desc": ("各档价格、年付 $200 与 Free 档包含的功能。", "Prices, the $200 annual plan and what Free includes."),
+                        },
+                        {
+                            "href": "https://code.claude.com/docs/en/costs",
+                            "kicker": ("Claude Code 文档", "Claude Code docs"),
+                            "title": ("Manage costs effectively", "Manage costs effectively"),
+                            "desc": ("/usage、/clear、/compact、/model 与 usage credits。", "/usage, /clear, /compact, /model and usage credits."),
+                        },
+                        {
+                            "href": "https://code.claude.com/docs/en/settings",
+                            "kicker": ("Claude Code 文档", "Claude Code docs"),
+                            "title": ("Settings files and precedence", "Settings files and precedence"),
+                            "desc": ("settings.json 位置与 permissions.deny 的 Read 规则示例。", "Where settings.json lives and a permissions.deny Read example."),
+                        },
+                    ],
+                },
+            ],
+        },
+    ],
+    "cta": {
+        "main": ("看全部 AI 优惠", "All AI deals"),
+        "deal": ("相关详情", "Related details"),
+        "home": ("回首页", "Home"),
+    },
+    "modified": "2026-12-07",
+}

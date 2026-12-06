@@ -668,6 +668,24 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://bricksub.com/guides/claude-code-usage-limits/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/guides/claude-code-usage-limits/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/guides/claude-code-usage-limits/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/guides/claude-code-usage-limits/"/>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bricksub.com/en/guides/claude-code-usage-limits/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/guides/claude-code-usage-limits/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/guides/claude-code-usage-limits/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/guides/claude-code-usage-limits/"/>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://bricksub.com/about/</loc>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/about/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/about/"/>
@@ -4030,24 +4048,6 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/ctexcel-uk-bf-half-6m/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/d/ctexcel-uk-bf-half-6m/"/>
     <lastmod>2026-11-26</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://bricksub.com/d/ymobile-sim-trial-two-months-free/</loc>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/ymobile-sim-trial-two-months-free/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/ymobile-sim-trial-two-months-free/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/d/ymobile-sim-trial-two-months-free/"/>
-    <lastmod>2026-12-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://bricksub.com/en/d/ymobile-sim-trial-two-months-free/</loc>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/ymobile-sim-trial-two-months-free/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/ymobile-sim-trial-two-months-free/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/d/ymobile-sim-trial-two-months-free/"/>
-    <lastmod>2026-12-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
