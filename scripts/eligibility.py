@@ -155,6 +155,8 @@ REGION_NAMES = {
     "QA": ("卡塔尔", "Qatar"),
     "AE": ("阿联酋", "United Arab Emirates"),
     "SA": ("沙特", "Saudi Arabia"),
+    "DO": ("多米尼加", "Dominican Republic"),
+    "AR": ("阿根廷", "Argentina"),
     "IL": ("以色列", "Israel"),
     "AU": ("澳洲", "Australia"),
     "NZ": ("新西兰", "New Zealand"),
