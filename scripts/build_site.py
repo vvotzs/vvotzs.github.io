@@ -2936,6 +2936,11 @@ def render_deal_page(deal: dict, en: dict, lang: str, today, en_map: dict, relat
             f"</section>"
         )
 
+    # 2026-12-06 站长定：归档页「先看档案，再看推荐」——替代卡区块从正文前挪到正文后
+    # （渲染点见模板：导流块之后、相关推荐之前）。alt_slot 恒为空串，只占住正文前原来
+    # 那一行的位置，让在架页（本来就不渲染这个区块）的 HTML 逐字节不变。
+    alt_slot = ""
+
     title_tag = f'<span class="rtag">{e(title_region_code(deal) or rtag)}</span>' if rtag else ""
 
     return f"""<!DOCTYPE html>
@@ -3018,7 +3023,7 @@ def render_deal_page(deal: dict, en: dict, lang: str, today, en_map: dict, relat
 
     {archive_html}
 
-    {alt_html}
+    {alt_slot}
 
     <article class="dp-card" data-key="{e(deal_id)}" data-cat="{e(cat)}">
       <div class="dp-head">
@@ -3056,6 +3061,8 @@ def render_deal_page(deal: dict, en: dict, lang: str, today, en_map: dict, relat
     </section>
 
     {guide_back_html}
+
+    {alt_html}
 
     {rel_html}
 
