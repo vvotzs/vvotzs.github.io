@@ -89,33 +89,39 @@
 },
 {
 "@context": "https://schema.org",
-"@type": "HowTo",
-"name": "Worklittle Jobs API：搜职位/公司/薪资接口免费用，每月1,000条职位返回",
+"@type": "Article",
+"@id": "https://bricksub.com/d/worklittle-jobs-api-free-quota/#article",
+"headline": "Worklittle Jobs API：搜职位/公司/薪资接口免费用，每月1,000条职位返回",
 "description": "API key 免费。职位搜索每月 1,000 条、职位详情 10,000 次、公司 1,000 条、薪资均值与地图各 1,000 次、统计 100 次，超额只返回 429 不扣钱。只有「代投递」按 $0.20/次收费。Worklittle 官方文档的定价页写明：API key 免费，搜索、职位详情、公司。",
 "inLanguage": "zh-CN",
-"mainEntityOfPage": "https://bricksub.com/d/worklittle-jobs-api-free-quota/",
-"step": [
-{
-"@type": "HowToStep",
-"position": 1,
-"text": "到 docs.worklittle.com 注册并在控制台创建个人 API key"
+"datePublished": "2026-12-02",
+"dateModified": "2026-12-02",
+"author": {
+"@type": "Organization",
+"name": "羊毛情报局",
+"url": "https://bricksub.com/"
 },
-{
-"@type": "HowToStep",
-"position": 2,
-"text": "调 GET https://api.worklittle.com/jobs?q=…&location=… 搜职位，注意 limit 越大消耗配额越多"
-},
-{
-"@type": "HowToStep",
-"position": 3,
-"text": "需要详情时调 /jobs/{id}，需要市场面调用 /jobs/stats（每月 100 次，省着用）"
-},
-{
-"@type": "HowToStep",
-"position": 4,
-"text": "看响应里的 meta.quota 与 /usage 控制用量，别碰 POST /v1/apply（收费）"
+"publisher": {
+"@type": "Organization",
+"name": "羊毛情报局",
+"url": "https://bricksub.com/",
+"logo": {
+"@type": "ImageObject",
+"url": "https://bricksub.com/assets/favicon-192.png"
 }
-]
+},
+"image": [
+"https://bricksub.com/assets/og-cover.jpg"
+],
+"mainEntityOfPage": {
+"@type": "WebPage",
+"@id": "https://bricksub.com/d/worklittle-jobs-api-free-quota/"
+},
+"isPartOf": {
+"@type": "WebSite",
+"@id": "https://bricksub.com/#website"
+},
+"articleSection": "软件与数字服务"
 }
 ]
 </script>
@@ -184,7 +190,7 @@ width="30" height="30" decoding="async">
 </div>
 </footer>
 <script>window.__favFallback=function(i){i.style.display='none';var f=i.nextElementSibling;if(f&&f.classList.contains('fav-fallback'))f.style.display='grid';};</script>
-<script src="/assets/js/consent.min.js?v=b104c78f" defer></script>
+<script src="/assets/js/consent.min.js?v=d3cba178" defer></script>
 <script src="/assets/js/votes.min.js?v=6b3bab16" defer></script>
 </body>
 </html>
