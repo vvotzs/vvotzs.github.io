@@ -128,6 +128,7 @@ from i18n import (  # noqa: E402
     GUIDE_CLAUDE_CODE_LIMITS,
     GUIDE_WISE_DEACTIVATED,
     GUIDE_CRYPTO_NOT_CREDITED,
+    GUIDE_GITHUB_STUDENT_REJECTED,
     LEGAL_LINKS,
     LEGAL_PAGES,
     LEGAL_UPDATED,
@@ -5603,7 +5604,7 @@ CAT_GUIDE_SLUGS = {
     "bank": ("change-wise-wisetag", "maya-referral-dito", "sendwave-uk-maya-first-transfer", "topcashback-lyca-mobile-us", "topcashback-lebara-uk-esim", "topcashback-asda-mobile-uk-esim", "wise-account-deactivated"),
     "ai": ("free-ai-api-credits", "opencode-free-models", "google-ai-plan-api-credits", "ai-startup-credits", "wajo-og-fo-invite", "chatgpt-subscription-api-credits", "google-ai-region-not-available", "reset-gemini-app-history", "claude-code-usage-limits"),
     "cloud": ("google-workspace-turkey-domain", "alwaysdata-free-plan", "cloud-free-tier-comparison"),
-    "software": ("winxdvd-christmas-giveaway",),
+    "software": ("winxdvd-christmas-giveaway", "github-student-pack-rejected"),
     "crypto": ("makefun-real-earnings", "crypto-deposit-not-credited"),
 }
 GUIDES = {
@@ -5633,6 +5634,7 @@ GUIDES = {
     "claude-code-usage-limits": GUIDE_CLAUDE_CODE_LIMITS,
     "wise-account-deactivated": GUIDE_WISE_DEACTIVATED,
     "crypto-deposit-not-credited": GUIDE_CRYPTO_NOT_CREDITED,
+    "github-student-pack-rejected": GUIDE_GITHUB_STUDENT_REJECTED,
 }
 # 手机写作入口（content/guides/*.md，见 md_guides.py）：同名时手写指南优先；按分类挂进分类页「更多」小节。
 for _slug, _g in load_md_guides().items():

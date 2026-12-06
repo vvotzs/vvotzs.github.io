@@ -16140,3 +16140,459 @@ GUIDE_CRYPTO_NOT_CREDITED: dict = {
     },
     "modified": "2026-12-07",
 }
+
+
+# ---------------------------------------------------------------- 常青指南页：GitHub 学生包申请被拒（2026-12-07）
+# 文章式指南（layout=prose）：结论 → 资格（docs.github.com）→ 被拒常见原因（docs.github.com 排障页）→ 学校邮箱要求 →
+# 姓名、所在位置与拍照（GitHub 社区维护者发布的官方申请 FAQ）→ 重新申请 → 提醒与待核实 → 站内相关 → 来源。
+# 事实只取 GitHub 官方页（2026-12-07 实读）：docs.github.com「Apply to GitHub Education as a student」（学位或文凭课程、
+# 年满 13 岁、个人账号、四类证明）与「Solving problems with your GitHub Education access」（材料不清或日期不符、未验证域名、
+# 宽松邮箱政策、邮箱已被用过、不合格身份、重申步骤、不可转移），github.com/orgs/community/discussions/111352
+# （GitHub Education 维护者的申请 FAQ：须核实在校区附近或属可核实的远程学习项目、远程学生附带官方注明日期的远程学习证明、
+# 现场拍照而非上传、账单信息与证明上的姓名准确、重申前检查账单信息与双重验证、只有改过资料才重申、通过后 72 小时内生效）。
+# 「PDF 不被接受」在 docs 页面现行版本未见原文，写待核实；「无等待期 / 可立即重申」无官方出处，删去；
+# 不写 VPN / 代理建议，所在位置只按 GitHub 的说法写。
+GUIDE_GITHUB_STUDENT_REJECTED: dict = {
+    "slug": "github-student-pack-rejected",
+    "topic": ("开发者福利", "Developer perks"),
+    "layout": "prose",
+    "cat": "software",
+    "icon": "software",
+    "published": "2026-12-07",
+    "verified": "2026-12-07",
+    "h1": (
+        "GitHub 学生包申请被拒：常见原因与重新申请前要改的地方",
+        "GitHub Student Developer Pack Rejected: Common Reasons and What to Fix Before Reapplying",
+    ),
+    "seo_title": (
+        "GitHub 学生包被拒：原因与改法 · 羊毛情报局",
+        "GitHub Student Pack Rejected? Reasons and Fixes",
+    ),
+    "desc": (
+        "GitHub Student Developer Pack 申请被拒，多半是证明材料没有清晰日期、学校邮箱域名未验证、姓名与账单信息不一致，"
+        "或无法核实你在校区附近、又没有远程学习证明。本文按 GitHub 官方文档与申请 FAQ 逐条写清资格、被拒原因和重新申请"
+        "前要改的地方。",
+        "GitHub Student Developer Pack denied? Undated proof, unverified school email, name mismatch or campus location. "
+        "Eligibility, reasons and fixes from GitHub's docs.",
+    ),
+    "kicker": ("开发者福利 · GitHub", "DEVELOPER PERKS · GITHUB"),
+    "crumb": ("GitHub 学生包申请被拒", "GitHub Student Pack rejected"),
+    "lead": (
+        "GitHub Student Developer Pack 的审核大部分是自动的，被拒邮件会列出具体原因，比如证明材料看不到日期、姓名对不上、"
+        "看起来不在学校附近。照着原因改，比原样再交一次有用得多。下面先确认你符不符合资格，再按 GitHub 官方文档列出的"
+        "原因逐条对照。",
+        "GitHub Student Developer Pack reviews are largely automatic, and the rejection lists specific reasons, such "
+        "as no visible date on your proof, a name that doesn't match or not appearing to be near campus. Fixing the "
+        "stated reason works far better than resubmitting the same thing. First check you're eligible, then go "
+        "through the reasons GitHub documents one by one.",
+    ),
+    "read_note": (
+        "docs.github.com 与 GitHub Education 社区维护者发布的申请 FAQ，2026-12-07 读取；未写明的标待核实。",
+        "docs.github.com and the application FAQ posted by GitHub Education's community maintainers, read 7 Dec "
+        "2026; anything not stated is marked unverified.",
+    ),
+    "meta_note": ("GitHub 官方文档", "GitHub docs"),
+    "jump_aria": ("本页目录", "On this page"),
+    "about": ("GitHub Education 学生申请与被拒处理", "GitHub Education student applications and rejections"),
+    "card": {
+        "icon": "software",
+        "kicker": ("开发者福利", "DEVELOPER PERKS"),
+        "title": (
+            "GitHub 学生包被拒：原因与改法",
+            "GitHub Student Pack rejected: reasons and fixes",
+        ),
+        "desc": (
+            "资格、带日期的证明、学校邮箱、姓名与校区位置 →",
+            "Eligibility, dated proof, school email, name and campus →",
+        ),
+    },
+    "sections": [
+        {
+            "key": "answer",
+            "short": ("先说结论", "Answer"),
+            "h2": ("先说结论：照着被拒原因改，再重新申请", "The short answer: fix the stated reason, then reapply"),
+            "blocks": [
+                {
+                    "t": "answer",
+                    "rows": [
+                        {
+                            "k": ("最常见", "Most common"),
+                            "v": (
+                                "证明材料模糊、看不到至少一个日期，或日期不符合资格要求；GitHub 要求重申时换一份清楚显示至少"
+                                "一个日期的学生证、成绩单或其他在读证明。",
+                                "Proof that's blurry, shows no date or shows dates that don't fit. GitHub asks for a "
+                                "school ID, transcript or other proof that clearly shows at least one date.",
+                            ),
+                        },
+                        {
+                            "k": ("另外两项", "Two more"),
+                            "v": (
+                                "姓名：账单信息和证明上的姓名要准确，别用变体或昵称。位置：GitHub 要能核实你在校区附近，或属于"
+                                "可核实的远程学习项目。",
+                                "Name: your billing information and the name on your proof must be accurate, without "
+                                "variations or nicknames. Location: GitHub must be able to verify you're near campus or "
+                                "in a verifiable distance learning programme.",
+                            ),
+                        },
+                        {
+                            "k": ("重申前", "Before reapplying"),
+                            "v": (
+                                "GitHub 的 FAQ 说只在改过资料、证明或申请内容后再申请，并先检查账单信息和双重验证。",
+                                "GitHub's FAQ says reapply only after changing your profile, proof or application, and "
+                                "check billing information and two-factor authentication first.",
+                            ),
+                        },
+                    ],
+                },
+            ],
+        },
+        {
+            "key": "eligible",
+            "short": ("资格", "Eligibility"),
+            "h2": ("先确认资格", "First, check you're eligible"),
+            "blocks": [
+                {
+                    "t": "list",
+                    "items": [
+                        {
+                            "b": ("谁符合", "Who qualifies"),
+                            "text": (
+                                "就读于授予学位或文凭的项目（高中、学院、大学或在家教育），能提供当前在读证明，拥有 GitHub "
+                                "个人账号，年满 13 岁。",
+                                "Enrolled in a degree- or diploma-granting programme (high school, college, university "
+                                "or homeschool), able to prove current student status, with a GitHub personal account, "
+                                "and at least 13.",
+                            ),
+                        },
+                        {
+                            "b": ("谁不符合", "Who doesn't"),
+                            "text": (
+                                "只上不属于 GitHub Campus Program、也不授予学位或文凭的非正式课程；所读学位在本学期结束；"
+                                "未满 13 岁。编程学校或训练营加入 GitHub Campus Program 后，学生才有资格。",
+                                "Informal programmes outside the GitHub Campus Program that grant no degree or diploma; "
+                                "a degree ending this academic session; under 13. Coding school or bootcamp students "
+                                "qualify once the school joins the GitHub Campus Program.",
+                            ),
+                        },
+                        {
+                            "b": ("可用的证明", "Accepted proof"),
+                            "text": (
+                                "带当前在读日期的学生证照片、课表、成绩单、在读或学籍证明信。",
+                                "A photo of your school ID with a current enrollment date, your class schedule, your "
+                                "transcript, or an affiliation or enrollment verification letter.",
+                            ),
+                        },
+                    ],
+                },
+            ],
+        },
+        {
+            "key": "reasons",
+            "short": ("被拒原因", "Reasons"),
+            "h2": ("GitHub 文档列出的被拒原因", "Rejection reasons in GitHub's docs"),
+            "blocks": [
+                {
+                    "t": "list",
+                    "items": [
+                        {
+                            "b": ("材料不清楚", "Unclear documents"),
+                            "text": (
+                                "图片里的日期或课表不符合资格要求，或无法清楚看出当前在读身份、图片模糊。重申时上传能清楚显示"
+                                "至少一个日期的学生证、成绩单或其他在读证明。",
+                                "Dates or schedules in the image don't fit the criteria, or the image doesn't clearly "
+                                "show current status or is blurry. Reapply with a school ID, transcript or other proof "
+                                "clearly showing at least one date.",
+                            ),
+                        },
+                        {
+                            "b": ("学校邮箱域名未验证", "Unverified email domain"),
+                            "text": (
+                                "学校邮箱的域名未经验证时需要额外证明，同样附上带日期的在读材料。",
+                                "If your school email domain is unverified, GitHub needs more proof; add a dated "
+                                "document.",
+                            ),
+                        },
+                        {
+                            "b": ("学校发邮箱的政策宽松", "Lax school email policy"),
+                            "text": (
+                                "学校在学生缴费注册前就发邮箱时，邮箱本身不足以证明，要补带日期的材料；对域名有疑问可请学校 IT "
+                                "联系 GitHub。",
+                                "If the school issues email before paid enrollment, the address alone isn't enough; add "
+                                "dated proof, and ask school IT to contact GitHub about the domain if needed.",
+                            ),
+                        },
+                        {
+                            "b": ("学校邮箱已被用过", "Email already used"),
+                            "text": (
+                                "同一个学校邮箱已为另一个 GitHub 账号申请过，就不能再用。GitHub 条款不允许一人持有多个个人账号，"
+                                "有多个的要合并，保留拿到优惠的那个。",
+                                "An academic email already used for another GitHub account can't be reused. GitHub's "
+                                "terms don't allow more than one personal account; merge them and keep the one that "
+                                "got the discount.",
+                            ),
+                        },
+                    ],
+                },
+            ],
+        },
+        {
+            "key": "email",
+            "short": ("学校邮箱", "School email"),
+            "h2": ("被要求学校邮箱时怎么办", "When the application asks for a school email"),
+            "blocks": [
+                {
+                    "t": "p",
+                    "text": (
+                        "GitHub 的审核按学校区别处理：系统发现同校近期申请者用学校邮箱验证成功后，之后同校申请者也必须用学校邮箱。",
+                        "GitHub tailors verification per school: once recent applicants from your school verified "
+                        "with an academic email, later applicants from that school must use one too.",
+                    ),
+                },
+                {
+                    "t": "list",
+                    "items": [
+                        {
+                            "b": ("先在账号里添加并验证", "Add and verify it first"),
+                            "text": (
+                                "申请前把学校邮箱加到 GitHub 账号并完成验证；邮箱要全小写，不要用加号别名（如 "
+                                "user+school@example.com），必要时在 Settings > Emails 删除后重新添加。",
+                                "Add and verify the academic email on your account before applying; keep it lowercase "
+                                "and don't use plus-addressing (such as user+school@example.com). If needed, delete and "
+                                "re-add it under Settings > Emails.",
+                            ),
+                        },
+                        {
+                            "b": ("学校不发邮箱", "School has no email"),
+                            "text": (
+                                "提供学校网页或学校抬头信等官方文件说明这一政策，再重新申请。",
+                                "Provide official documentation, such as a school webpage or a letter on school "
+                                "letterhead, explaining the policy, then reapply.",
+                            ),
+                        },
+                        {
+                            "b": ("域名不被识别", "Domain not recognised"),
+                            "text": (
+                                "联系 GitHub Education Support，写明学校全称、官网地址和你要用的邮箱域名。",
+                                "Contact GitHub Education Support with the school's full name, website URL and the "
+                                "domain you're using.",
+                            ),
+                        },
+                    ],
+                },
+            ],
+        },
+        {
+            "key": "faq",
+            "short": ("姓名与位置", "Name and location"),
+            "h2": ("姓名、所在位置与拍照：申请 FAQ 怎么说", "Name, location and photos: what the application FAQ says"),
+            "lead": (
+                "以下出自 GitHub Education 社区维护者发布的 Student Developer Pack 申请 FAQ。",
+                "From the Student Developer Pack application FAQ posted by GitHub Education's community maintainers.",
+            ),
+            "blocks": [
+                {
+                    "t": "list",
+                    "items": [
+                        {
+                            "b": ("姓名", "Name"),
+                            "text": (
+                                "账单信息和学籍材料上的身份信息要准确，不要用名字变体或昵称；材料经过翻译时，账号上的姓名可能"
+                                "也要和译文一致。",
+                                "Your billing information and the identification on your proof must be accurate, "
+                                "without name variations or nicknames; with a translated document, your account name "
+                                "may need to match the translation.",
+                            ),
+                        },
+                        {
+                            "b": ("所在位置", "Location"),
+                            "text": (
+                                "GitHub 必须能核实你在校区附近，或属于可核实的远程学习项目；在学校里申请成功率最高，浏览器询问"
+                                "时要允许获取位置。远程学生重申时附上官方、注明日期、写明远程学习的证明。",
+                                "GitHub must be able to verify you're near your campus or in a verifiable distance "
+                                "learning programme; applying from campus works best, and allow the browser's location "
+                                "prompt. Distance learners should attach official, dated proof of distance learning when "
+                                "they reapply.",
+                            ),
+                        },
+                        {
+                            "b": ("学校信息有误", "School details wrong"),
+                            "text": (
+                                "认为学校的域名或校区位置信息有误，向 Education Support 提交工单，选「My selected school has "
+                                "incorrect or incomplete information」，并附上证据。",
+                                "If the school's domains or campus location are wrong, open an Education Support ticket "
+                                "with \"My selected school has incorrect or incomplete information\" and include "
+                                "evidence.",
+                            ),
+                        },
+                        {
+                            "b": ("现场拍照", "Live photos"),
+                            "text": (
+                                "GitHub 要求提交证明的现场照片而不是上传文件；提示「证明已被使用过」时，重新拍一张。一张照片里可以"
+                                "放多份材料，例如学生证加注明日期的课表；非英文材料可与打印的英文译文并排拍。",
+                                "GitHub asks for a live photo of your proof rather than an upload; if told the proof was "
+                                "used before, take a new one. One photo can hold several documents, such as an ID card "
+                                "next to a dated schedule; non-English proof can sit beside a typed English translation.",
+                            ),
+                        },
+                    ],
+                },
+            ],
+        },
+        {
+            "key": "reapply",
+            "short": ("重新申请", "Reapply"),
+            "h2": ("重新申请的步骤", "How to reapply"),
+            "blocks": [
+                {
+                    "t": "steps",
+                    "items": [
+                        {"text": ("登录 GitHub 账号。", "Sign in to your GitHub account.")},
+                        {
+                            "text": (
+                                "打开 Education benefits 设置，在 GitHub Education 下点 Start an application。",
+                                "Open your Education benefits settings and click Start an application under GitHub "
+                                "Education.",
+                            ),
+                        },
+                        {
+                            "text": (
+                                "按被拒原因改好资料和证明后填写表单，点 Submit application。",
+                                "Fix your details and proof for the stated reasons, complete the form and click Submit "
+                                "application.",
+                            ),
+                        },
+                        {
+                            "text": (
+                                "通过后到 GitHub Education 门户领取权益；FAQ 说验证成功后 72 小时内生效。",
+                                "Once approved, use your benefits from the GitHub Education portal; the FAQ says they "
+                                "activate within 72 hours of verification.",
+                            ),
+                        },
+                    ],
+                },
+                {
+                    "t": "tip",
+                    "icon": "info",
+                    "title": ("优惠不能转移", "Discounts can't be transferred"),
+                    "text": (
+                        "学生权益不能从一个账号转到另一个；到期后仍符合资格可以再申请，但部分合作方优惠不能续期。",
+                        "Benefits can't move between accounts. When access expires you can reapply if still "
+                        "eligible, though some partner offers can't renew.",
+                    ),
+                },
+            ],
+        },
+        {
+            "key": "caution",
+            "short": ("提醒与待核实", "Caveats"),
+            "h2": ("提醒与待核实", "Caveats and open questions"),
+            "blocks": [
+                {
+                    "t": "list",
+                    "items": [
+                        {
+                            "b": ("PDF 文件", "PDF files"),
+                            "text": (
+                                "FAQ 要求现场拍照而非上传，但 docs 现行页面没有「不接受 PDF」的原话，待核实。",
+                                "The FAQ asks for a live photo rather than an upload, but the current docs don't say "
+                                "PDFs are rejected in those words (unverified).",
+                            ),
+                        },
+                        {
+                            "b": ("重申间隔", "Waiting between attempts"),
+                            "text": (
+                                "官方没写被拒后要等多久才能再申请，只说改过资料再申请；「可立即重申」一类说法没有官方出处。",
+                                "GitHub doesn't state a waiting period, only that you should reapply after making "
+                                "changes; claims that you can reapply immediately have no official source.",
+                            ),
+                        },
+                        {
+                            "b": ("材料要真实", "Use genuine documents"),
+                            "text": (
+                                "只提交学校出具的真实材料；修改或伪造证明违反 GitHub 条款。",
+                                "Submit only genuine documents issued by your school; altering proof breaks GitHub's "
+                                "terms.",
+                            ),
+                        },
+                    ],
+                },
+            ],
+        },
+        {
+            "key": "related",
+            "short": ("站内相关", "Related"),
+            "h2": ("站内相关", "Related on this site"),
+            "blocks": [
+                {
+                    "t": "p",
+                    "text": (
+                        "学生包通过后能领什么，以及 JetBrains 的学生授权，见下面两条详情。",
+                        "What the pack includes once approved, and JetBrains' student licence, are in the entries "
+                        "below.",
+                    ),
+                },
+                {
+                    "t": "links",
+                    "items": [
+                        {
+                            "kind": "deal",
+                            "id": "github-student-pack",
+                            "kicker": ("详情页", "Detail page"),
+                            "title": ("GitHub Student Developer Pack", "GitHub Student Developer Pack"),
+                            "desc": ("学生包包含的工具与领取方式。", "What the pack includes and how to claim it."),
+                        },
+                        {
+                            "kind": "deal",
+                            "id": "jetbrains-student-pack",
+                            "kicker": ("详情页", "Detail page"),
+                            "title": ("JetBrains 学生包：全家桶免费", "JetBrains student pack: all IDEs free"),
+                            "desc": ("JetBrains 学生授权的申请条件。", "Eligibility for JetBrains' student licence."),
+                        },
+                    ],
+                },
+            ],
+        },
+        {
+            "key": "sources",
+            "short": ("来源与参考", "Sources"),
+            "h2": ("来源与参考", "Sources"),
+            "blocks": [
+                {
+                    "t": "refs",
+                    "items": [
+                        {
+                            "href": "https://docs.github.com/en/education/about-github-education/github-education-for-students/apply-to-github-education-as-a-student",
+                            "kicker": ("GitHub Docs", "GitHub Docs"),
+                            "title": ("Apply to GitHub Education as a student", "Apply to GitHub Education as a student"),
+                            "desc": ("资格、可用证明、学校邮箱要求与申请步骤。", "Eligibility, accepted proof, school email rules and steps."),
+                        },
+                        {
+                            "href": "https://docs.github.com/en/education/about-github-education/github-education-for-students/solving-problems-with-your-github-education-access",
+                            "kicker": ("GitHub Docs", "GitHub Docs"),
+                            "title": (
+                                "Solving problems with your GitHub Education access",
+                                "Solving problems with your GitHub Education access",
+                            ),
+                            "desc": ("被拒常见原因、不合格身份、转移与续期。", "Common rejection reasons, ineligibility, transfers and renewal."),
+                        },
+                        {
+                            "href": "https://github.com/orgs/community/discussions/111352",
+                            "kicker": ("GitHub Education 社区（维护者）", "GitHub Education community (maintainer)"),
+                            "title": (
+                                "Student Developer Pack Application + Copilot Student FAQs",
+                                "Student Developer Pack Application + Copilot Student FAQs",
+                            ),
+                            "desc": ("校区位置与远程学习、现场拍照、姓名与 72 小时生效。", "Campus location and distance learning, live photos, names and 72-hour activation."),
+                        },
+                    ],
+                },
+            ],
+        },
+    ],
+    "cta": {
+        "main": ("看全部软件优惠", "All software deals"),
+        "deal": ("相关详情", "Related details"),
+        "home": ("回首页", "Home"),
+    },
+    "modified": "2026-12-07",
+}
