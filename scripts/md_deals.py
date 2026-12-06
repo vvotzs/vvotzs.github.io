@@ -26,6 +26,7 @@ from urllib.parse import urlparse
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from common import today_local  # noqa: E402
 from md_guides import _parse_front, _s  # noqa: E402
+from eligibility import FUNDING_LABELS, IDENTITY_LABELS, PHONE_LABELS, PLATFORMS, RESIDENCY_LABELS  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "content" / "deals"
@@ -34,6 +35,8 @@ DATA_EN = ROOT / "data" / "deals_en.json"
 CATS = {"ai", "cloud", "esim", "bank", "software", "crypto"}
 COSTS = ("真正免费", "免费试用", "需要充值", "需要交易量", "需要邀请条件")  # 与 build_site.COST_CLASS 一致
 NEED = ("value", "cost", "highlight", "regions", "conditions", "risk")  # 缺了会让整站构建停下
+KYC = ("none", "cn_ok", "cn_ok_extra", "foreign_only")  # 与 build_site.kyc_fact 一致
+IDENTITY, RESIDENCY, PHONE, FUNDING = IDENTITY_LABELS, RESIDENCY_LABELS, PHONE_LABELS, FUNDING_LABELS
 ID_RE = re.compile(r"^[a-z0-9][a-z0-9-]{2,80}$")
 
 
@@ -106,6 +109,27 @@ def load_md_deals() -> list[tuple[dict, dict]]:
             "origin": "phone",
             "last_verified": _s(meta.get("last_verified")) or today,
         }
+        # 参与资格：表单里没选的不写，沿用 deals.json 已有值（2026-12-06 加入表单）
+        cn = _s(meta.get("cn_usable")).lower()
+        if cn in ("yes", "true"):
+            zh["cn_usable"] = True
+        elif cn in ("no", "false"):
+            zh["cn_usable"] = False
+        for k, ok in (("kyc_level", KYC), ("identity_requirement", IDENTITY), ("residency_requirement", RESIDENCY),
+                      ("phone_requirement", PHONE), ("funding_requirement", FUNDING)):
+            v = _s(meta.get(k))
+            if v in ok:
+                zh[k] = v
+            elif v:
+                print(f"! {p.name}：{k} 不在选项内（{v}），未写入", file=sys.stderr)
+        if _s(meta.get("kyc_note")):
+            zh["kyc_note"] = _s(meta.get("kyc_note"))
+        plats = [x for x in (_s(v) for v in (meta.get("platform_requirement") or [])) if x in PLATFORMS]
+        if plats:
+            zh["platform_requirement"] = plats
+        geo = [x.upper() for x in (_s(v) for v in (meta.get("geo_restriction") or [])) if re.match(r"^-?[A-Za-z]{2,6}$", x)]
+        if geo:
+            zh["geo_restriction"] = geo
         en = {k: _s(meta.get(k + "_en")) for k in ("title", "highlight", "value", "conditions", "regions", "risk")}
         en["content"] = _s(meta.get("body_en"))
         en["steps"] = _steps(meta.get("steps_en"))

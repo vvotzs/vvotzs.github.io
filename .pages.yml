@@ -1,6 +1,8 @@
 # Pages CMS 配置（2026-12-05）：站长在手机浏览器里打开 https://app.pagescms.org 写文章。
 # 每篇存成 content/guides/<网址名>.md，保存即提交到 main，daily-rebuild 自动重建上线。
 # 渲染规则见 scripts/md_guides.py；版式与手写指南一致。
+# 正文插图（2026-12-06 开）：上传到 assets/guides/uploads，图单独占一行，「说明」写在图片的替代文字里；
+# 构建时超过 300 KB 的 jpg/png 自动压成同名 .webp（最宽 1600），页面引用压缩版。
 # 表单没列的键（如 crumb、deals、brand、source、last_verified）保存时原样保留；
 # Pages CMS 默认只写表单里有的键，手写或 Hark 补的字段会在手机上改一次就丢（2026-12-06）
 settings:
@@ -718,7 +720,7 @@ content:
         label: 正文（第一段是导语，搜索引擎最看重；用「标题 2」分小节）
         type: rich-text
         options:
-          media: false
+          media: true
       - name: title_en
         label: "EN · Title (H1 + search title, under 60 chars; fill Title and Body to publish the English page)"
         type: string
@@ -735,7 +737,7 @@ content:
         label: "EN · Body (first paragraph is the intro; same sections, paragraphs and list items as Chinese, otherwise only the Chinese page is published)"
         type: rich-text
         options:
-          media: false
+          media: true
 
   - name: deals
     label: 条目
@@ -805,6 +807,93 @@ content:
         label: 适用地区（例：[全球]、[美国] 需美国手机号）
         type: string
         required: true
+      # 参与资格（2026-12-06 加入表单）：都可不填，不填沿用已有值；口径见 scripts/eligibility.py
+      - name: cn_usable
+        label: 大陆可用（拿不准就选未确认）
+        type: select
+        options:
+          values:
+            - { value: "", label: 未确认 }
+            - { value: "yes", label: 可用 }
+            - { value: "no", label: 不可用 }
+      - name: kyc_level
+        label: 实名门槛
+        type: select
+        options:
+          values:
+            - { value: "", label: 不改 / 未标 }
+            - { value: none, label: 免 KYC }
+            - { value: cn_ok, label: 大陆证件可 KYC }
+            - { value: cn_ok_extra, label: 大陆证件 + 海外条件 }
+            - { value: foreign_only, label: 需当地身份/居留 }
+      - name: kyc_note
+        label: 实名卡点（可选，一句话，例：需美国 SSN）
+        type: string
+      - name: identity_requirement
+        label: 身份资料
+        type: select
+        options:
+          values:
+            - { value: "", label: 不改 / 未标 }
+            - { value: none, label: 无需身份资料 }
+            - { value: email, label: 邮箱注册 }
+            - { value: phone, label: 手机号验证 }
+            - { value: photo_id, label: 护照/证件 + 人脸 }
+            - { value: local_id, label: 当地证件/税号 }
+            - { value: student, label: 学生身份认证 }
+            - { value: business, label: 企业资料 }
+      - name: residency_requirement
+        label: 居住地
+        type: select
+        options:
+          values:
+            - { value: "", label: 不改 / 未标 }
+            - { value: none, label: 无居住地要求 }
+            - { value: local_address, label: 需当地地址 }
+            - { value: local_resident, label: 需当地居民/居留 }
+            - { value: citizen_only, label: 仅本国公民 }
+      - name: phone_requirement
+        label: 手机号
+        type: select
+        options:
+          values:
+            - { value: "", label: 不改 / 未标 }
+            - { value: none, label: 无需手机号 }
+            - { value: any_number, label: 任意号码（含 +86） }
+            - { value: local_number, label: 须当地号码 }
+            - { value: specific_country, label: 须指定国家号码 }
+      - name: funding_requirement
+        label: 资金
+        type: select
+        options:
+          values:
+            - { value: "", label: 不改 / 未标 }
+            - { value: none, label: 无需入金 }
+            - { value: min_deposit, label: 需入金/存款 }
+            - { value: direct_deposit, label: 需工资/政府直存 }
+            - { value: purchase, label: 需先消费/购买 }
+            - { value: paid_plan, label: 需订购付费套餐 }
+            - { value: existing_card, label: 需已持指定卡/账户 }
+      - name: platform_requirement
+        label: 可用平台（可多选；不限平台就不选）
+        type: select
+        options:
+          multiple: true
+          values:
+            - { value: ios, label: iOS App }
+            - { value: android, label: Android App }
+            - { value: web, label: 网页端 }
+            - { value: macos, label: macOS }
+            - { value: windows, label: Windows }
+            - { value: linux, label: Linux }
+            - { value: desktop, label: 桌面端 }
+      - name: geo_restriction
+        label: 可参与国家/地区代码（每项一个，例：US、GB、GLOBAL；排除写 -US；全球不限就不填）
+        type: string
+        list: true
+        pattern:
+          regex: "^-?[A-Z]{2,6}$"
+          message: 大写国家代码，如 US、JP、GLOBAL，排除加 -
       - name: start
         label: 开始日期（可选）
         type: date

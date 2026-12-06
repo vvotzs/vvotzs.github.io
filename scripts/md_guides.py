@@ -27,6 +27,7 @@ from __future__ import annotations
 
 import json
 import re
+import sys
 from datetime import date
 from pathlib import Path
 
@@ -39,7 +40,7 @@ CAT_EN = {"ai": "AI tools", "cloud": "Cloud", "esim": "eSIM", "bank": "Banking",
           "software": "Software", "crypto": "Crypto"}
 SLUG_RE = re.compile(r"^[a-z0-9][a-z0-9-]{1,79}$")
 LINK_RE = re.compile(r"\[([^\]]+)\]\(([^)\s]+)\)")
-IMG_RE = re.compile(r"^!\[([^\]]*)\]\(([^)\s]+)\)$")
+IMG_RE = re.compile(r"^!\[([^\]]*)\]\(<?([^)\s>]+)>?(?:\s+\"[^\"]*\")?\)$")  # Pages CMS 可能带 "标题"
 
 
 # ------------------------------------------------------------------ front matter
@@ -91,6 +92,39 @@ def _plain(text: str) -> str:
 
 
 # ------------------------------------------------------------------ body → blocks
+UPLOADS = "/assets/guides/uploads/"
+IMG_MAX_W = 1600  # 正文栏最宽 ~720px，2 倍屏够用
+IMG_MAX_BYTES = 300_000
+
+
+def _shrink(src: str) -> str:
+    """手机上传的原图（常见 3–5 MB）→ 同目录 <名>.webp（最宽 1600、去掉 EXIF），页面引用压缩版。
+
+    只处理 Pages CMS 上传目录里的 jpg / png；原图不动（2026-12-06 开正文插图）。"""
+    if not src.startswith(UPLOADS) or not re.search(r"\.(jpe?g|png)$", src, re.I):
+        return src
+    path = ROOT / src.lstrip("/")
+    out = path.with_suffix(".webp")
+    if out.exists():
+        return src.rsplit(".", 1)[0] + ".webp"
+    try:
+        if path.stat().st_size <= IMG_MAX_BYTES:
+            return src
+        from PIL import Image, ImageOps  # type: ignore
+
+        with Image.open(path) as im:
+            im = ImageOps.exif_transpose(im)
+            if im.width > IMG_MAX_W:
+                im = im.resize((IMG_MAX_W, round(im.height * IMG_MAX_W / im.width)), Image.LANCZOS)
+            if im.mode not in ("RGB", "RGBA"):
+                im = im.convert("RGBA" if "A" in im.getbands() else "RGB")
+            im.save(out, "WEBP", quality=80, method=6)
+        return src.rsplit(".", 1)[0] + ".webp"
+    except Exception as exc:  # 图坏了也不停站，照原样引用
+        print(f"  ! 插图压缩失败 {src}：{exc}", file=sys.stderr)
+        return src
+
+
 def _img_size(src: str) -> tuple[int, int]:
     path = ROOT / src.lstrip("/")
     try:
@@ -118,7 +152,7 @@ def _blocks(lines: list[str], pair, deal_ids: set[str], en: bool = False) -> lis
             continue
         m = IMG_RE.match(s)
         if m:
-            alt, src = m.group(1).strip(), m.group(2)
+            alt, src = m.group(1).strip(), _shrink(m.group(2))
             w, h = _img_size(src)
             out.append({"t": "img", "src": src, "w": w, "h": h,
                         "alt": pair(alt or ("Illustration" if en else "插图")), "caption": pair(alt)})
