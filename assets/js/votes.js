@@ -151,8 +151,8 @@
   };
 
   var LABELS = isEn
-    ? { claimed: "Got it", useless: "Useless", expired: "Expired", inaccurate: "Inaccurate" }
-    : { claimed: "已领到", useless: "没用", expired: "已失效", inaccurate: "信息不准" };
+    ? { claimed: "Got it", useless: "Useless", expired: "Expired", inaccurate: "Inaccurate", rateLimited: "Too many votes, try again later" }
+    : { claimed: "已领到", useless: "没用", expired: "已失效", inaccurate: "信息不准", rateLimited: "投票太频繁，请稍后再试" };
 
   function showWhy(bar, v, reason) {
     var why = whyOf(bar);
@@ -168,6 +168,35 @@
       why.appendChild(chip);
     });
     why.hidden = false;
+  }
+
+  /* 服务端明确说被限流时才提示：其余失败（网络、忙、写失败）照旧静默回滚，不吓人。 */
+  var LIMIT_CODES = { rate_limited: 1, id_rate_limited: 1, daily_limit: 1 };
+  function isLimit(code) {
+    return !!LIMIT_CODES[code];
+  }
+  function noteLimit(id) {
+    box(id).forEach(function (bar) {
+      var why = whyOf(bar);
+      why.textContent = "";
+      /* 不依赖 CSS：直接给一句灰字，4 秒后自己收回去 */
+      var note = document.createElement("span");
+      note.className = "vote-why-note";
+      note.style.cssText = "font-size:11px;line-height:1.35;color:var(--ink-3,#8A8175)";
+      note.textContent = LABELS.rateLimited;
+      why.appendChild(note);
+      why.hidden = false;
+      clearTimeout(bar.__limitTimer);
+      bar.__limitTimer = setTimeout(function () {
+        var state = myVotes[id] || { v: 0, reason: "none" };
+        if (state.v === 0) {
+          why.hidden = true;
+          why.textContent = "";
+        } else {
+          paintPressed(id);      /* 有票就把「已领到 / 已失效…」的小胶囊画回来 */
+        }
+      }, 4000);
+    });
   }
 
   function optimistic(id, nextV) {
@@ -223,6 +252,7 @@
         paintPressed(id);
         if (beforeCounts) setCount(id, beforeCounts.up, beforeCounts.down);
         else clearCount(id);
+        if (data && isLimit(data.error)) noteLimit(id);
         return;
       }
       if (typeof data.up === "number" && typeof data.down === "number") {
@@ -246,6 +276,7 @@
       paintPressed(id);
       post(id, state.v, reason, function (err, data) {
         if (!err && data && typeof data.up === "number") setCount(id, data.up, data.down);
+        else if (data && isLimit(data.error)) noteLimit(id);
       });
       return;
     }

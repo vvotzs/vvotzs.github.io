@@ -1809,16 +1809,34 @@
       writeSentAt(Date.now());
       sendBtn.disabled = true;
       clearBad();
-      var finish = function (ok) {
+      /* ok=false 时按服务端回来的错误码选文案：太频繁 / 忙 / 太快 → 「请等几秒」；
+         网络断、邮件额度、服务端异常 → 「没发出去，检查网络再试一次」。 */
+      var finish = function (ok, code) {
         sending = false;
         sendBtn.disabled = false;
-        if (!ok) { writeSentAt(0); showErr(null, msg("failed")); return; }   /* 失败允许立即重试 */
+        if (!ok) {
+          writeSentAt(0);                 /* 失败允许立即重试 */
+          var wait = code === "rate_limited" || code === "busy" || code === "too_fast";
+          showErr(null, (wait && msg("wait")) || msg("failed"));
+          return;
+        }
         showDone(mode);
       };
-      if (!GAS_URL) { finish(false); return; }
-      fetch(GAS_URL, { method: "POST", mode: "no-cors", body: body })
-        .then(function () { finish(true); })
-        .catch(function () { finish(false); });
+      if (!GAS_URL) { finish(false, "no_endpoint"); return; }
+      /* 旧写法 mode:"no-cors" 读不到响应：只要 fetch 没抛错就当「已发送」，限流 / 额度 /
+         服务端拒绝全被显示成成功。改成 text/plain 的简单请求（不触发 CORS 预检）+ cors，
+         就能读回 GAS 的 JSON：只有 {ok:true} 才算真的发出去了。
+         代价：请求其实到达、只是响应被网络掐断时也会显示失败；服务端对同一链接有 30 分钟
+         去重，用户重试不会重复发信（返回 dup:true 直接算成功）。 */
+      fetch(GAS_URL, {
+        method: "POST",
+        mode: "cors",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: body.toString(),
+      })
+        .then(function (r) { return r.json(); })
+        .then(function (data) { finish(!!(data && data.ok), data && data.error); })
+        .catch(function () { finish(false, "network"); });
     };
 
     /* 发送：按钮点击（type="button"）；单行的三个框按 Enter 也发。
