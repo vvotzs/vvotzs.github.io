@@ -8337,6 +8337,7 @@ _STAGE_FILES = (
     "assets/js/app.min.js", "assets/js/copy.min.js", "assets/js/votes.min.js",
     "assets/js/jump.min.js", "assets/js/consent.min.js",
     "data/search-index.zh.json", "data/search-index.en.json",
+    "data/deal-ids.json",
     "data/guides.zh.json", "data/guides.en.json", "data/deals.json",
 )
 
@@ -9284,6 +9285,23 @@ html:not(.js) .module:not(.hot-strip) .pager-bar{{ display: none; }}</style></no
         # 搜索索引：首页只留地址，真正的数据落在这里（要提交，GitHub Pages 才发得出去）
         (ROOT / "data" / index_name).write_bytes(index_bytes)
 
+    # 投票白名单清单 /data/deal-ids.json：只列「在售」条目（进行中 + 7 天内即将截止），
+    # 给已部署的 vote-guard GAS 当每日清单源（它的 MANIFEST_SOURCES 优先取这份几 KB 的小文件，
+    # 拿不到才回退 2.4 MB 的 deals.json）。纯附加数据文件：没有任何页面引用它，也不进 sitemap。
+    # 归档条目不进清单——GAS 端对「历史上已有票」的 id 照旧放行，条目到期从清单消失不会让老票作废。
+    # 格式对齐 GAS 的 extractIds_（schema 1 的 {schema, ids}）；id 一律小写、排序固定，方便 diff。
+    manifest_ids = sorted(str(d["id"]).lower() for d in active)
+    manifest = {
+        "schema": 1,
+        "count": len(manifest_ids),
+        "generated_at": now_local().isoformat(timespec="seconds"),
+        "ids": manifest_ids,
+    }
+    (ROOT / "data" / "deal-ids.json").write_text(
+        json.dumps(manifest, ensure_ascii=False, separators=(",", ":")) + "\n",
+        encoding="utf-8",
+    )
+
     # 单条独立页：每条一份中文 /d/<id>/、一份英文 /en/d/<id>/（含已归档条目）
     set_lang("zh")
     pages = write_deal_pages(deals, en_map, today)
@@ -9338,6 +9356,7 @@ html:not(.js) .module:not(.hot-strip) .pager-bar{{ display: none; }}</style></no
     print(f"  归档列表页：{arch_pages} 个（/archive/ 与 /en/archive/，共 {len([d for d in deals if d.get('status') == 'expired'])} 条已结束）")
     print(f"  合规页：{legal_pages} 个（about / privacy / disclosure 中英各一份）")
     print(f"  404 页：{nf_pages} 个（/404.html，GitHub Pages 自动接管未知路径）")
+    print(f"  投票清单：data/deal-ids.json（{len(manifest_ids)} 条在售 id，不含归档）")
     print(
         "  meta description：整句收口 {sentence} 页 · 完整分句收口 {clause} 页 · "
         "英文按词收边补足 {word} 页；零省略号、零半词".format(**_DESC_STATS)
