@@ -15593,3 +15593,550 @@ GUIDE_WISE_DEACTIVATED: dict = {
     },
     "modified": "2026-12-07",
 }
+
+
+# ---------------------------------------------------------------- 常青指南页：转出方显示完成、接收方未到账（2026-12-07）
+# 文章式指南（layout=prose）：结论 → 「完成」与「到账」不是一回事 → 第一步拿 TxID → 第二步在区块浏览器看状态 →
+# 确认数（只写 Kraken、Binance 官方页写明的，注明日期）→ Memo/Tag → 网络或地址选错 → 比特币交易卡住与 RBF →
+# 提醒与待核实 → 站内相关 → 来源。事实只取官方页（2026-12-07 实读）：Binance FAQ（Why Hasn't My Deposit Been Credited、
+# How to Check Transaction Status on Blockchain、Incorrect Deposits，页面更新 2025-12）、Kraken 支持（deposit processing
+# times 与 deposit is missing，2026-10-22 更新；TxID 查找 2026-12-01 更新）、Coinbase 帮助（destination tag/memo）、
+# ethereum.org（12 秒 slot）、developer.bitcoin.org（每 2,016 块约两周调整难度）、bitcoincore.org Opt-in RBF FAQ。
+# 用户草稿文件未在工作区找到，结构按派单要求编排；不写平均到账时间列、不推荐「最快 / 最稳」网络，不提投资，
+# 不放交易所邀请链接；TRON 出块时间未在官方文档核到原文，不写。
+GUIDE_CRYPTO_NOT_CREDITED: dict = {
+    "slug": "crypto-deposit-not-credited",
+    "topic": ("加密货币", "Crypto"),
+    "layout": "prose",
+    "cat": "crypto",
+    "icon": "crypto",
+    "published": "2026-12-07",
+    "verified": "2026-12-07",
+    "h1": (
+        "转账显示「已完成」但对方没到账：用 TxID 查清卡在哪一步",
+        "Crypto Transfer \"Completed\" but Not Credited: Use the TxID to Find Where It's Stuck",
+    ),
+    "seo_title": (
+        "转出已完成、对方未到账怎么查 · 羊毛情报局",
+        "Crypto Sent as Completed but Not Credited? How to Check",
+    ),
+    "desc": (
+        "转出平台显示已完成，接收方却还在确认中或迟迟不入账，通常卡在区块确认数、Memo/Tag、网络或地址上。本文按 "
+        "Binance、Kraken、Coinbase 官方帮助页写清怎么找 TxID、在区块浏览器里看什么、各平台的确认要求，以及漏填 Memo "
+        "或选错网络后找谁处理。",
+        "Sender says Completed, receiver says confirming or nothing? Find the TxID, read the explorer, check "
+        "confirmations, memo/tag and network, per exchange help pages.",
+    ),
+    "kicker": ("加密货币 · 转账排障", "CRYPTO · TRANSFERS"),
+    "crumb": ("转出已完成、对方未到账", "Completed but not credited"),
+    "lead": (
+        "提币页面写着「已完成」，收款的交易所却显示「确认中」，或者干脆查不到这笔入账。这两边说的其实不是同一件事："
+        "转出方的「已完成」一般只表示它已经把交易发出去，接收方要等链上确认数够了、地址和 Memo 对得上，才会记到你的"
+        "账户里。下面按 TxID、区块浏览器、确认数、Memo/Tag、网络与地址的顺序排查。",
+        "The withdrawal page says Completed, but the receiving exchange shows Confirming, or nothing at all. The two "
+        "sides mean different things: the sender's Completed usually just means it has sent the transaction, while "
+        "the receiver credits your account only once there are enough confirmations on chain and the address and "
+        "memo match. Work through the TxID, the block explorer, confirmations, memo or tag, and network and address, "
+        "in that order.",
+    ),
+    "read_note": (
+        "Binance、Kraken、Coinbase 官方帮助页与 ethereum.org、Bitcoin 开发者文档、Bitcoin Core FAQ，2026-12-07 读取；"
+        "确认数会变，以各平台当前页面为准。",
+        "Official Binance, Kraken and Coinbase help pages, ethereum.org, the Bitcoin developer docs and the Bitcoin "
+        "Core FAQ, read 7 Dec 2026; confirmation counts change, so check each platform's current page.",
+    ),
+    "meta_note": ("交易所官方帮助页", "Exchange help pages"),
+    "jump_aria": ("本页目录", "On this page"),
+    "about": ("加密货币充值未到账的排查", "Troubleshooting crypto deposits that haven't been credited"),
+    "card": {
+        "icon": "crypto",
+        "kicker": ("加密货币排障", "CRYPTO TROUBLESHOOTING"),
+        "title": (
+            "转出已完成、对方未到账：按 TxID 排查",
+            "Completed but not credited: check by TxID",
+        ),
+        "desc": (
+            "区块浏览器状态、确认数、Memo/Tag 与网络选错 →",
+            "Explorer status, confirmations, memo/tag and wrong networks →",
+        ),
+    },
+    "sections": [
+        {
+            "key": "answer",
+            "short": ("先说结论", "Answer"),
+            "h2": ("先说结论：先拿 TxID，再看链上状态", "The short answer: get the TxID, then check the chain"),
+            "blocks": [
+                {
+                    "t": "answer",
+                    "rows": [
+                        {
+                            "k": ("为什么", "Why"),
+                            "v": (
+                                "接收方要等交易达到它规定的最少确认数才入账，每个币种和网络要求不同；漏填 Memo/Tag、选了不支持"
+                                "的网络、低于最低充值额、钱包维护，也都会让钱不入账。",
+                                "The receiver credits a deposit only after the minimum confirmations it sets, which "
+                                "differ by coin and network. A missing memo or tag, an unsupported network, an amount "
+                                "under the minimum or wallet maintenance can also stop it.",
+                            ),
+                        },
+                        {
+                            "k": ("先做", "Do first"),
+                            "v": (
+                                "在转出平台的提币记录里复制 TxID，到对应网络的区块浏览器查状态、确认数和收款地址。",
+                                "Copy the TxID from the sender's withdrawal history and look up its status, "
+                                "confirmations and receiving address on that network's block explorer.",
+                            ),
+                        },
+                        {
+                            "k": ("找谁", "Who to contact"),
+                            "v": (
+                                "链上失败找转出方；链上成功但没入账，找接收方，按它的充值找回流程提交。",
+                                "If it failed on chain, contact the sender. If it succeeded but wasn't credited, "
+                                "contact the receiver and use its deposit recovery process.",
+                            ),
+                        },
+                    ],
+                },
+            ],
+        },
+        {
+            "key": "txid",
+            "short": ("找 TxID", "Find the TxID"),
+            "h2": ("第一步：在转出平台找到 TxID", "Step 1: find the TxID on the sending platform"),
+            "blocks": [
+                {
+                    "t": "p",
+                    "text": (
+                        "TxID（交易哈希）是每笔上链交易的唯一编号，可以查到发送和接收地址、金额、时间和确认数。Binance 和 "
+                        "Kraken 都说明：充值没到账时，到你提币的那个平台查 TxID。",
+                        "A TxID, or transaction hash, is the unique ID of each on-chain transaction; it shows the "
+                        "sending and receiving addresses, amount, time and confirmations. Binance and Kraken both say "
+                        "to get the TxID from the platform you withdrew from when a deposit hasn't arrived.",
+                    ),
+                },
+                {
+                    "t": "list",
+                    "items": [
+                        {
+                            "b": ("Binance", "Binance"),
+                            "text": (
+                                "资产 > 总览 > 交易历史，点开这笔记录，TxID 链接会跳到对应网络的区块浏览器（如 ERC20 跳 "
+                                "Etherscan，BEP20 跳 BscScan）。",
+                                "Assets > Overview > Transaction History, open the record and follow the TxID link to the "
+                                "network's explorer (Etherscan for ERC20, BscScan for BEP20).",
+                            ),
+                        },
+                        {
+                            "b": ("Kraken", "Kraken"),
+                            "text": (
+                                "Kraken Pro 的 Portfolio > Spot，在 Funding transactions 里点开这笔，弹窗里可复制 TxID。",
+                                "In Kraken Pro, Portfolio > Spot, open the entry under Funding transactions and copy the "
+                                "TxID from the pop-up.",
+                            ),
+                        },
+                        {
+                            "b": ("Coinbase", "Coinbase"),
+                            "text": (
+                                "在 Transactions 里选中资产和这笔交易，点 View on block explorer；查哈希时要用该币所在网络的"
+                                "浏览器。",
+                                "Under Transactions, pick the asset and transaction and choose View on block explorer; "
+                                "use the explorer for that coin's network.",
+                            ),
+                        },
+                    ],
+                },
+            ],
+        },
+        {
+            "key": "explorer",
+            "short": ("看链上状态", "Read the explorer"),
+            "h2": ("第二步：在区块浏览器里看懂状态", "Step 2: read the status on the block explorer"),
+            "lead": (
+                "以下状态含义取自 Binance 帮助页的示例。",
+                "These meanings come from Binance's help page examples.",
+            ),
+            "blocks": [
+                {
+                    "t": "list",
+                    "items": [
+                        {
+                            "b": ("以太坊 / BNB 链：Fail", "Ethereum / BNB Chain: Fail"),
+                            "text": (
+                                "交易失败，只能找发送方或你发起提币的平台，接收方帮不上忙。",
+                                "The transaction failed; only the sender or the platform you withdrew from can help, "
+                                "not the receiver.",
+                            ),
+                        },
+                        {
+                            "b": ("Dropped & Replaced", "Dropped & Replaced"),
+                            "text": (
+                                "因拥堵被一笔更高 Gas 的新交易替换，向转出方要新的 TxID 再查。",
+                                "It was replaced by a new transaction with a higher gas fee during congestion; ask the "
+                                "sender for the new TxID.",
+                            ),
+                        },
+                        {
+                            "b": ("Success 但没入账", "Success but not credited"),
+                            "text": (
+                                "链上已完成，到接收平台查；Binance 用户可走自助找回（Self-Service Recovery）。",
+                                "It's done on chain; check with the receiving platform. On Binance, use Self-Service "
+                                "Recovery.",
+                            ),
+                        },
+                        {
+                            "b": ("比特币：未完全确认", "Bitcoin: not fully confirmed"),
+                            "text": (
+                                "看接收方要求的最少确认数，等确认够了再查余额。",
+                                "Check the receiver's minimum confirmations and wait until they're reached.",
+                            ),
+                        },
+                        {
+                            "b": ("TRON（TRC20）：CONFIRMED + FAIL", "TRON (TRC20): CONFIRMED + FAIL"),
+                            "text": (
+                                "交易已上链但资金没能记到收款地址，找发送方或转出平台；结果为 SUCCESS 才是成功。",
+                                "The transaction is on chain but the funds couldn't reach the address; contact the "
+                                "sender. Only SUCCESS means it worked.",
+                            ),
+                        },
+                    ],
+                },
+                {
+                    "t": "tip",
+                    "icon": "info",
+                    "title": ("顺便核对收款地址", "Check the receiving address too"),
+                    "text": (
+                        "浏览器上的收款地址要和接收平台给你的充值地址一字不差；Kraken 的排查清单也列了「是否打到了已过期的"
+                        "地址」。",
+                        "The receiving address on the explorer must match the deposit address the platform gave you "
+                        "exactly; Kraken's checklist also asks whether you sent to an expired address.",
+                    ),
+                },
+            ],
+        },
+        {
+            "key": "confirm",
+            "short": ("确认数", "Confirmations"),
+            "h2": ("第三步：确认数够了没有", "Step 3: are there enough confirmations?"),
+            "blocks": [
+                {
+                    "t": "p",
+                    "text": (
+                        "确认数指这笔交易所在区块之后又产生了多少个区块。每个平台为安全自定最少确认数，要求不同、也会调整。"
+                        "出块速度方面，以太坊每 12 秒一个 slot、正常情况下每个 slot 出一个块（ethereum.org）；比特币每 "
+                        "2,016 个区块按约两周调整一次难度，即平均约 10 分钟一个块（Bitcoin 开发者文档）。",
+                        "Confirmations are the blocks added after the one holding your transaction. Each platform sets "
+                        "its own minimum for safety, and the numbers differ and change. For pace, Ethereum has a "
+                        "12-second slot with normally one block per slot (ethereum.org); Bitcoin retargets difficulty "
+                        "so 2,016 blocks take about two weeks, about 10 minutes a block on average (Bitcoin developer "
+                        "docs).",
+                    ),
+                },
+                {
+                    "t": "list",
+                    "items": [
+                        {
+                            "b": ("Binance（FAQ 2025-12-19 更新）", "Binance (FAQ updated 19 Dec 2025)"),
+                            "text": (
+                                "以 BTC 为例：网络最少 1 个确认，Binance 为安全要求至少 2 个确认才解锁入账；其他币种的要求在"
+                                "充值页面查看。未确认的充值还可能影响提币和账户内划转。",
+                                "Its BTC example: the network minimum is 1 confirmation, but Binance requires at least 2 "
+                                "before unlocking the deposit; other coins are shown on the deposit page. An unconfirmed "
+                                "deposit can also affect withdrawals and internal transfers.",
+                            ),
+                        },
+                        {
+                            "b": ("Kraken（处理时间页 2026-10-22 更新）", "Kraken (processing times updated 22 Oct 2026)"),
+                            "text": (
+                                "Bitcoin（BTC）3 个确认；Litecoin（LTC）12 个；TRON（TRX）与 Tron 网络上的 USDT 各 20 个；"
+                                "Solana 与 XRP 标为 N/A。完整列表见 Kraken 页面。",
+                                "Bitcoin (BTC) 3 confirmations; Litecoin (LTC) 12; TRON (TRX) and USDT on Tron 20 each; "
+                                "Solana and XRP are listed as N/A. The full list is on Kraken's page.",
+                            ),
+                        },
+                    ],
+                },
+                {
+                    "t": "tip",
+                    "icon": "warn",
+                    "title": ("以接收平台当前页面为准", "Go by the receiver's current page"),
+                    "text": (
+                        "看的是收款那一方的要求，不是转出方的；数字会改，充值前到接收平台的充值页或说明页再看一眼。",
+                        "What matters is the receiver's requirement, not the sender's, and the numbers change; check "
+                        "the receiving platform's deposit page before you send.",
+                    ),
+                },
+            ],
+        },
+        {
+            "key": "memo",
+            "short": ("Memo/Tag", "Memo/Tag"),
+            "h2": ("第四步：需要 Memo/Tag 的币种有没有填对", "Step 4: is the memo or tag right for coins that need one?"),
+            "blocks": [
+                {
+                    "t": "list",
+                    "items": [
+                        {
+                            "b": ("为什么要填", "Why it's needed"),
+                            "text": (
+                                "Coinbase 解释：交易所让很多用户共用一个地址，靠 Memo 或 Destination Tag 分到具体账户。漏填或"
+                                "填错会延迟到账，甚至丢失资金。XRP 用 Tag，XLM、ATOM、EOS、STX 等用 Memo；Binance 还提到 TON。",
+                                "Coinbase explains that exchanges share one address across customers and use the memo or "
+                                "destination tag to route deposits. Leaving it out or getting it wrong can delay funds or "
+                                "lose them. XRP uses a tag; XLM, ATOM, EOS, STX and others use a memo; Binance also lists "
+                                "TON.",
+                            ),
+                        },
+                        {
+                            "b": ("Binance 漏填或填错", "Binance: missing or wrong memo"),
+                            "text": (
+                                "不会自动入账，可通过 Unknown Memo/Tag Recovery 申请找回，需填币种、金额和 TxID；找回后只退回"
+                                "原发送地址，不支持改退款地址。若是你在提币时把对方地址或 Memo 填错，Binance 无法协助，要找"
+                                "转出平台。",
+                                "It won't be credited; apply through Unknown Memo/Tag Recovery with the coin, amount and "
+                                "TxID. Recovered funds go back only to the source address. If you entered the wrong "
+                                "address or memo when withdrawing elsewhere, Binance can't help; contact the sending "
+                                "platform.",
+                            ),
+                        },
+                        {
+                            "b": ("Coinbase 与 Kraken", "Coinbase and Kraken"),
+                            "text": (
+                                "Coinbase：充值时填错 Tag，联系客服并提供交易哈希，可能可以找回；从 Coinbase 发出时漏填，Coinbase "
+                                "无法追回，要找接收方。Kraken：XRP、XLM、STX、EOS 充值须带 Tag/Memo。",
+                                "Coinbase: if you used the wrong tag depositing, contact support with the transaction "
+                                "hash and it may be recoverable; if you left it out sending from Coinbase, Coinbase can't "
+                                "retrieve it, so contact the receiver. Kraken: XRP, XLM, STX and EOS deposits need the "
+                                "tag or memo.",
+                            ),
+                        },
+                    ],
+                },
+            ],
+        },
+        {
+            "key": "network",
+            "short": ("网络与地址", "Network and address"),
+            "h2": ("第五步：网络、币种和最低额度对不对", "Step 5: right network, coin and minimum?"),
+            "blocks": [
+                {
+                    "t": "list",
+                    "items": [
+                        {
+                            "b": ("网络不支持", "Unsupported network"),
+                            "text": (
+                                "Binance 写明：充值不在支持列表里的代币或通过不支持的网络，资产可能丢失且无法找回；对大额误充，"
+                                "Binance 可能酌情协助，但不保证成功。",
+                                "Binance says deposits of unlisted tokens or over unsupported networks may be lost for "
+                                "good; for significant losses it may help at its discretion, with no guarantee.",
+                            ),
+                        },
+                        {
+                            "b": ("打到非本平台地址", "Sent to an address not on the platform"),
+                            "text": (
+                                "地址不属于 Binance 时它无法协助，只能联系地址所属的平台或持有人。",
+                                "If the address isn't Binance's, it can't help; contact whoever owns the address.",
+                            ),
+                        },
+                        {
+                            "b": ("低于最低充值额", "Under the minimum"),
+                            "text": (
+                                "Binance 与 Kraken 都把它列为不入账原因；Binance 说低于最低额的充值无法找回。",
+                                "Both Binance and Kraken list this as a reason; Binance says deposits below the minimum "
+                                "can't be retrieved.",
+                            ),
+                        },
+                        {
+                            "b": ("币种打错、维护中", "Wrong coin or maintenance"),
+                            "text": (
+                                "Kraken 举例：把 LTC 打到 BTC 地址。钱包维护时充值会暂停，Kraken 建议先看 status.kraken.com。",
+                                "Kraken's example is sending LTC to a BTC address. Deposits pause during wallet "
+                                "maintenance; Kraken suggests checking status.kraken.com.",
+                            ),
+                        },
+                    ],
+                },
+            ],
+        },
+        {
+            "key": "rbf",
+            "short": ("比特币卡住", "Stuck Bitcoin"),
+            "h2": ("比特币交易一直未确认：RBF 是什么", "A Bitcoin transaction won't confirm: what RBF is"),
+            "blocks": [
+                {
+                    "t": "p",
+                    "text": (
+                        "Bitcoin Core 的说明：Opt-in RBF（Replace-by-Fee）允许把交易标记为「可替换」，在确认前用付更高手续费的"
+                        "新交易替换它，帮助更快确认。只有发送时已标记为可替换、且钱包支持的交易才能这样做，一旦确认就不再"
+                        "适用。另一种做法 CPFP 由接收方发起。",
+                        "Bitcoin Core explains that opt-in Replace-by-Fee lets a transaction be flagged as replaceable "
+                        "so it can be replaced, before it confirms, by one paying a higher fee, which may help it "
+                        "confirm faster. It only works for transactions flagged when sent and wallets that support it, "
+                        "and not after confirmation. CPFP is the alternative a recipient can use.",
+                    ),
+                },
+                {
+                    "t": "tip",
+                    "icon": "info",
+                    "title": ("从交易所提币时", "Withdrawing from an exchange"),
+                    "text": (
+                        "交易所提币由平台签名广播，你自己能否加速，各平台官方页未写明（待核实），一般要联系转出平台。",
+                        "Exchange withdrawals are signed and broadcast by the platform; whether you can speed one up "
+                        "isn't stated on their pages (unverified), so contact the sending platform.",
+                    ),
+                },
+            ],
+        },
+        {
+            "key": "caution",
+            "short": ("提醒与待核实", "Caveats"),
+            "h2": ("提醒与待核实", "Caveats and open questions"),
+            "blocks": [
+                {
+                    "t": "list",
+                    "items": [
+                        {
+                            "b": ("到账时间", "Arrival times"),
+                            "text": (
+                                "本文不给平均到账时间：它取决于网络拥堵、手续费和平台处理，各家估算口径不同。",
+                                "This page gives no average arrival times: they depend on congestion, fees and platform "
+                                "processing, and estimates differ by platform.",
+                            ),
+                        },
+                        {
+                            "b": ("确认数会变", "Confirmation counts change"),
+                            "text": (
+                                "上面的数字只代表所注日期的官方页面；Kraken 以太坊等资产的确认数在页面上未显示具体数字，本文不写。",
+                                "The numbers above reflect the official pages on the dates given; Kraken's page shows no "
+                                "number for Ethereum and some other assets, so they're left out.",
+                            ),
+                        },
+                        {
+                            "b": ("谨防冒充客服", "Beware of fake support"),
+                            "text": (
+                                "只通过平台官网或 App 内的入口提交找回申请，不要把助记词或私钥交给任何人。",
+                                "Submit recovery requests only through the platform's own site or app, and never share "
+                                "your seed phrase or private keys.",
+                            ),
+                        },
+                    ],
+                },
+            ],
+        },
+        {
+            "key": "related",
+            "short": ("站内相关", "Related"),
+            "h2": ("站内相关", "Related on this site"),
+            "blocks": [
+                {
+                    "t": "p",
+                    "text": (
+                        "站内另一篇加密货币指南拆解了 make.fun 的真实收益与 USDC 领取方式。",
+                        "Our other crypto guide breaks down make.fun's real earnings and how USDC is claimed.",
+                    ),
+                },
+                {
+                    "t": "links",
+                    "items": [
+                        {
+                            "kind": "guide",
+                            "slug": "makefun-real-earnings",
+                            "kicker": ("悬赏收益指南", "BOUNTY EARNINGS GUIDE"),
+                            "title": ("make.fun 真实收益：中位数 $2", "make.fun real earnings: a $2 median"),
+                            "desc": ("官方账本拆解、怎么领 USDC →", "The ledger and how USDC is claimed →"),
+                        },
+                    ],
+                },
+            ],
+        },
+        {
+            "key": "sources",
+            "short": ("来源与参考", "Sources"),
+            "h2": ("来源与参考", "Sources"),
+            "blocks": [
+                {
+                    "t": "refs",
+                    "items": [
+                        {
+                            "href": "https://www.binance.com/en/support/faq/detail/115003736451",
+                            "kicker": ("Binance 帮助", "Binance Support"),
+                            "title": ("Why Hasn't My Deposit Been Credited?", "Why Hasn't My Deposit Been Credited?"),
+                            "desc": ("确认数、网络、Memo、最低额与维护五种原因。", "Confirmations, networks, memos, minimums and maintenance."),
+                        },
+                        {
+                            "href": "https://www.binance.com/en/support/faq/detail/a6f58adc6f5640f8af08aa70a55760f7",
+                            "kicker": ("Binance 帮助", "Binance Support"),
+                            "title": (
+                                "How to Check Cryptocurrency Transaction Status on Blockchain?",
+                                "How to Check Cryptocurrency Transaction Status on Blockchain?",
+                            ),
+                            "desc": ("以太坊、BNB 链、比特币、TRON 的状态含义。", "Status meanings on Ethereum, BNB Chain, Bitcoin and TRON."),
+                        },
+                        {
+                            "href": "https://www.binance.com/en/support/faq/detail/115003798632",
+                            "kicker": ("Binance 帮助", "Binance Support"),
+                            "title": ("Frequently Asked Questions on Incorrect Deposits", "Frequently Asked Questions on Incorrect Deposits"),
+                            "desc": ("Memo 找回只退原地址、误充与最低额。", "Memo recovery to the source address, wrong deposits and minimums."),
+                        },
+                        {
+                            "href": "https://support.kraken.com/articles/203325283-cryptocurrency-deposit-processing-times",
+                            "kicker": ("Kraken 支持", "Kraken Support"),
+                            "title": ("Cryptocurrency deposit processing times", "Cryptocurrency deposit processing times"),
+                            "desc": ("各资产与网络的确认要求（2026-10-22 更新）。", "Confirmations by asset and network (updated 22 Oct 2026)."),
+                        },
+                        {
+                            "href": "https://support.kraken.com/articles/360001488126-cryptocurrency-deposit-is-missing",
+                            "kicker": ("Kraken 支持", "Kraken Support"),
+                            "title": ("Cryptocurrency deposit is missing", "Cryptocurrency deposit is missing"),
+                            "desc": ("充值不到账的排查清单。", "The checklist for missing deposits."),
+                        },
+                        {
+                            "href": "https://support.kraken.com/articles/9117474833044-how-to-find-a-deposit-or-withdrawal-blockchain-transaction-id-or-hash",
+                            "kicker": ("Kraken 支持", "Kraken Support"),
+                            "title": (
+                                "How to find a deposit or withdrawal blockchain transaction ID or hash",
+                                "How to find a deposit or withdrawal blockchain transaction ID or hash",
+                            ),
+                            "desc": ("在 Kraken Pro 里找 TxID。", "Finding the TxID in Kraken Pro."),
+                        },
+                        {
+                            "href": "https://help.coinbase.com/en/coinbase/trading-and-funding/sending-or-receiving-cryptocurrency/destination-tag-memo-faq",
+                            "kicker": ("Coinbase 帮助", "Coinbase Help"),
+                            "title": ("Destination tags and memos", "Destination tags and memos"),
+                            "desc": ("需要 Tag/Memo 的币种与填错后的处理。", "Coins needing a tag or memo, and what to do if it's wrong."),
+                        },
+                        {
+                            "href": "https://help.coinbase.com/en/coinbase/getting-started/crypto-education/what-is-a-transaction-hash-hash-id",
+                            "kicker": ("Coinbase 帮助", "Coinbase Help"),
+                            "title": ("What is a transaction hash/hash ID?", "What is a transaction hash/hash ID?"),
+                            "desc": ("交易哈希能查什么、在 Coinbase 哪里看。", "What a hash shows and where to find it on Coinbase."),
+                        },
+                        {
+                            "href": "https://ethereum.org/en/developers/docs/blocks/",
+                            "kicker": ("ethereum.org", "ethereum.org"),
+                            "title": ("Blocks", "Blocks"),
+                            "desc": ("12 秒 slot 与出块时间。", "The 12-second slot and block time."),
+                        },
+                        {
+                            "href": "https://developer.bitcoin.org/devguide/block_chain.html",
+                            "kicker": ("Bitcoin 开发者文档", "Bitcoin developer docs"),
+                            "title": ("Block Chain", "Block Chain"),
+                            "desc": ("每 2,016 个区块约两周的难度调整。", "Difficulty retargeting every 2,016 blocks, about two weeks."),
+                        },
+                        {
+                            "href": "https://bitcoincore.org/en/faq/optin_rbf/",
+                            "kicker": ("Bitcoin Core", "Bitcoin Core"),
+                            "title": ("Opt-in RBF FAQ", "Opt-in RBF FAQ"),
+                            "desc": ("RBF 的作用、前提与 CPFP。", "What RBF does, its conditions, and CPFP."),
+                        },
+                    ],
+                },
+            ],
+        },
+    ],
+    "cta": {
+        "main": ("看全部 Crypto 优惠", "All crypto deals"),
+        "deal": ("相关详情", "Related details"),
+        "home": ("回首页", "Home"),
+    },
+    "modified": "2026-12-07",
+}

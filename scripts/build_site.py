@@ -127,6 +127,7 @@ from i18n import (  # noqa: E402
     GUIDE_GEMINI_RESET,
     GUIDE_CLAUDE_CODE_LIMITS,
     GUIDE_WISE_DEACTIVATED,
+    GUIDE_CRYPTO_NOT_CREDITED,
     LEGAL_LINKS,
     LEGAL_PAGES,
     LEGAL_UPDATED,
@@ -5603,7 +5604,7 @@ CAT_GUIDE_SLUGS = {
     "ai": ("free-ai-api-credits", "opencode-free-models", "google-ai-plan-api-credits", "ai-startup-credits", "wajo-og-fo-invite", "chatgpt-subscription-api-credits", "google-ai-region-not-available", "reset-gemini-app-history", "claude-code-usage-limits"),
     "cloud": ("google-workspace-turkey-domain", "alwaysdata-free-plan", "cloud-free-tier-comparison"),
     "software": ("winxdvd-christmas-giveaway",),
-    "crypto": ("makefun-real-earnings",),
+    "crypto": ("makefun-real-earnings", "crypto-deposit-not-credited"),
 }
 GUIDES = {
     "free-esim-trials": GUIDE_FREE_ESIM,
@@ -5631,6 +5632,7 @@ GUIDES = {
     "reset-gemini-app-history": GUIDE_GEMINI_RESET,
     "claude-code-usage-limits": GUIDE_CLAUDE_CODE_LIMITS,
     "wise-account-deactivated": GUIDE_WISE_DEACTIVATED,
+    "crypto-deposit-not-credited": GUIDE_CRYPTO_NOT_CREDITED,
 }
 # 手机写作入口（content/guides/*.md，见 md_guides.py）：同名时手写指南优先；按分类挂进分类页「更多」小节。
 for _slug, _g in load_md_guides().items():
