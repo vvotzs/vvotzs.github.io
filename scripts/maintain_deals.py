@@ -393,7 +393,7 @@ def main() -> int:
         if parse_date(d.get("end", "")) and 0 <= (parse_date(d["end"]) - today).days <= CLOSING_WINDOW_DAYS
     ]
 
-    # 排序：进行中按价值降序，即将截止紧随其后，过期按结束日期降序
+    # 排序：进行中按价值降序，即将截止紧随其后，过期按结束日期升序（页面上的归档区会自己倒序重排）
     deals.sort(
         key=lambda d: (
             {"active": 0, "expiring_soon": 1, "expired": 2}[d["status"]],

@@ -4511,7 +4511,11 @@ def load_votes_snapshot() -> None:
         items = snap.get("items") or {}
         for deal_id, pair in items.items():
             if isinstance(pair, list) and len(pair) >= 2:
-                up, down = int(pair[0]), int(pair[1])
+                try:  # 单条坏值只丢这一条，不清零全站（2026-12-06 审计 L2）
+                    up, down = int(pair[0]), int(pair[1])
+                except (TypeError, ValueError):
+                    print(f"  ! votes_snapshot：{deal_id} 票数不是数字，跳过", file=sys.stderr)
+                    continue
                 VOTE_ITEMS[str(deal_id)] = [max(0, up), max(0, down)]
         VOTE_TOTAL = sum(u + d for u, d in VOTE_ITEMS.values())
     except Exception as err:  # noqa: BLE001 - 快照坏了也照常建站
@@ -7073,6 +7077,9 @@ def _gd_block_html(block: dict, is_en: bool, lang: str, need_deal) -> str:
             f'<thead><tr>{thead}</tr></thead><tbody>{"".join(rows_html)}</tbody></table></div>'
         )
     if t == "img":
+        src = str(block.get("src") or "")
+        if not (src.startswith("/") and not src.startswith("//")) and not safe_url(src):
+            return ""  # 只放行站内路径与 http(s) 图片（2026-12-06 审计 L1）
         # 指南里的截图（2026-12-05 Maya 邀请指南，站长本人截图、敏感字段已遮盖）：
         # 图放 assets/guides/（guides/ 每次构建会整目录重建），懒加载、写死宽高防布局抖动。
         return (
@@ -7083,12 +7090,16 @@ def _gd_block_html(block: dict, is_en: bool, lang: str, need_deal) -> str:
     if t == "refs":
         # 来源与参考（2026-12-04 Workspace 土区域名指南）：站外官方 / 社区页面，
         # 与站内链接卡同一套 .gd-link 版式；新窗口打开，非推广链接，不加 sponsored。
-        lis = "".join(
-            f'<li><a class="gd-link-t" href="{e(it["href"])}" target="_blank" rel="noopener noreferrer">'
-            f'{e(_gd(it["title"], is_en))}</a>'
-            f'<span class="gd-link-d">{e(_gd(it["desc"], is_en))}</span></li>'
-            for it in block["items"]
-        )
+        # href 过 safe_url：javascript: 之类的协议降级成不可点的文字（2026-12-06 审计 L1）。
+        def ref_li(it: dict) -> str:
+            href, title = safe_url(it.get("href")), e(_gd(it["title"], is_en))
+            head = (
+                f'<a class="gd-link-t" href="{e(href)}" target="_blank" rel="noopener noreferrer">{title}</a>'
+                if href else f'<span class="gd-link-t">{title}</span>'
+            )
+            return f'<li>{head}<span class="gd-link-d">{e(_gd(it["desc"], is_en))}</span></li>'
+
+        lis = "".join(ref_li(it) for it in block["items"])
         return f'<ul class="gd-links gd-refs">{lis}</ul>'
     raise SystemExit(f"指南里出现未知内容块：{t}")
 
@@ -8263,8 +8274,9 @@ def validate(deals: list[dict], en_map: dict) -> None:
             errors.append(
                 f"{tag}: platform_requirement 含未定义平台 {unknown}（见 scripts/eligibility.py 的 PLATFORMS）"
             )
+    all_ids = {str(x.get("id", "")) for x in json.loads(DATA.read_text(encoding="utf-8"))}
     for key in en_map:
-        if key not in seen:
+        if key not in seen and key not in all_ids:  # 被 hold_back_broken 跳过的不算多出
             errors.append(f"deals_en: 多出未对应的 id {key}")
     # 英文卡片的价值胶囊：手机端只有 109px，超过 18 个字符就被省略号截断
     for deal in deals:
@@ -8496,6 +8508,37 @@ def staged_build() -> int:
     return 0
 
 
+_ID_RE = re.compile(r"^[a-z0-9][a-z0-9-]{0,63}$")
+_EN_KEYS = ("title", "highlight", "content", "conditions", "risk", "regions", "source", "steps")
+
+
+def hold_back_broken(deals: list[dict], en_map: dict) -> list[dict]:
+    """返回可以发布的条目；有问题的本次构建跳过并打印原因，数据文件不动。
+
+    英文字段只在中文同字段有内容时才要求有。被指南引用的条目若被跳过，
+    指南会照旧报「引用了不存在的条目」，提示补英文。"""
+    keep, held = [], []
+    for deal in deals:
+        did = str(deal.get("id", ""))
+        if not _ID_RE.match(did):
+            held.append(f"{did!r}：id 只能用小写字母、数字、连字符")
+            continue
+        en = en_map.get(did)
+        if en is None:
+            held.append(f"{did}：缺英文翻译（deals_en.json）")
+            continue
+        gaps = [k for k in _EN_KEYS if deal.get(k) and not en.get(k)]
+        if gaps:
+            held.append(f"{did}：英文缺 {', '.join(gaps)}")
+            continue
+        keep.append(deal)
+    if held:
+        print(f"  ! 本次暂不发布 {len(held)} 条（补齐后下次构建自动恢复）：", file=sys.stderr)
+        for line in held:
+            print("    · " + line, file=sys.stderr)
+    return keep
+
+
 def main() -> None:
     if os.environ.get("BRICKSUB_BUILD_STAGE") != "1":
         raise SystemExit(staged_build())
@@ -8508,6 +8551,11 @@ def main() -> None:
 
     for deal in deals:
         deal["status"] = compute_status(deal, today)
+
+    # 单条数据有问题只暂停这一条，不拖停整站（2026-12-06 审计）：
+    # id 不合规则（会被当目录名 / URL）或英文翻译缺失 / 缺字段（英文页会混中文被拦）。
+    all_deals = deals  # 回写数据文件时用全量，跳过的条目不能被删
+    deals = hold_back_broken(deals, load_en())
 
     # 数据体检：外链协议、必填字段、日期、枚举；不通过直接拒绝构建。
     validate(deals, load_en())
@@ -8537,7 +8585,7 @@ def main() -> None:
     if ensure_added_at(deals):
         # 与 maintain_deals.py / label_*.py 保持一致用 indent=1：否则一旦补写 added_at，
         # 整个数据文件会从头格式化一遍，diff 里全是无关的空格改动。
-        DATA.write_text(json.dumps(deals, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+        DATA.write_text(json.dumps(all_deals, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
         print(f"已为缺入库时间的条目补写 added_at 并回写 {DATA.name}")
 
     # 新收录：最近 48 小时按「入库先后」倒序。

@@ -6,11 +6,13 @@
 from __future__ import annotations
 
 import json
+import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 CFG = ROOT / ".pages.yml"
 DATA = ROOT / "data" / "deals.json"
+GUIDES = ROOT / "content" / "guides"
 START, END = "# >>> deal-options", "# <<< deal-options"
 
 
@@ -26,6 +28,14 @@ def main() -> int:
     deals = json.loads(DATA.read_text(encoding="utf-8"))
     live = [d for d in deals if d.get("status", "active") != "expired" and d.get("id")]
     live.sort(key=lambda d: str(d.get("added_at") or d.get("added") or ""), reverse=True)
+    # 已结束的条目若有文章关联着，也留在下拉里并标「已归档」：
+    # 否则 CMS 保存那篇文章时校验不过，只能删掉关联（2026-12-06 审计 M3）。
+    linked = set()
+    for md in GUIDES.glob("*.md") if GUIDES.exists() else []:
+        m = re.search(r"^deal:\s*['\"]?([a-z0-9-]+)", md.read_text(encoding="utf-8"), re.M)
+        if m:
+            linked.add(m.group(1))
+    archived = [d for d in deals if d.get("status") == "expired" and d.get("id") in linked]
     i = text.index(START)
     indent = text[text.rfind("\n", 0, i) + 1:i]
     lines = [
@@ -37,10 +47,12 @@ def main() -> int:
         "    placeholder: 搜索或选择条目",
         "    values:",
     ]
-    for d in live:
+    for d in live + archived:
         title = " ".join(str(d.get("title") or d["id"]).split())
         if len(title) > 48:
             title = title[:47] + "…"
+        if d.get("status") == "expired":
+            title = "[已归档] " + title
         lines.append(f"      - {{ value: {_q(d['id'])}, label: {_q(title + ' · ' + d['id'])} }}")
     lines.append(END)
     block = "\n".join(indent + l if n else l for n, l in enumerate(lines))
