@@ -1672,6 +1672,7 @@ def strip_region_bracket(value: str) -> str:
 # 只在渲染层换显示，data 文件里的方括号原文不动：cn_badge / strip_region_bracket /
 # _region_key 等仍按方括号原文判定。整标签优先查 REGION_TAG_CODE，查不到再按「/」拆开逐段查
 # REGION_TOKEN_CODE（去掉「区 / 站 / 版 / 为主」后缀再查一次）；任何一段查不到就保留原中文。
+# 2026-12-06 Jun：地区小标签 GLOBAL 太长，缩成 GLO（中英两站一起改，只是显示层缩写）。
 REGION_TAG_CODE = {
     "美股": "US",                 # RackNerd 美国机房，实为美区
     "非美47国": "EX-US",
@@ -1681,13 +1682,13 @@ REGION_TAG_CODE = {
     "亚太发卡": "APAC",
     "欧洲+英国": "EU / UK",
     "欧区17国": "EU",
-    "全球/按发卡地": "GLOBAL",
+    "全球/按发卡地": "GLO",
     "美/澳/德/港/新马泰/台韩等13国": "MULTI",
     "美/日/港等多区": "MULTI",
     "仅限美国": "US",
 }
 REGION_TOKEN_CODE = {
-    "全球": "GLOBAL", "国际": "GLOBAL", "多": "MULTI",
+    "全球": "GLO", "国际": "GLO", "多": "MULTI",
     "中国": "CN", "中国大陆": "CN", "大陆": "CN",
     "美": "US", "美国": "US", "加": "CA", "加拿大": "CA", "墨": "MX", "墨西哥": "MX",
     "英": "UK", "英国": "UK", "欧": "EU", "EEA欧": "EEA", "德": "DE", "德国": "DE",
@@ -1744,6 +1745,11 @@ def region_code_of(deal: dict) -> str:
 def title_region_code(deal: dict) -> str:
     """标题前地区小标签的代码：一律按中文标题的方括号算，英文页（[Global] / [Japan]…）同样出代码。"""
     return region_code(title_parts(deal.get("title", ""))[0])
+
+
+def region_label_text(tag: str) -> str:
+    """标题方括号原文直接当小标签用时（关联卡「地区 · 价值」）：GLOBAL 与地区标签同一缩写口径。"""
+    return "GLO" if (tag or "").strip().upper() == "GLOBAL" else tag
 
 
 def region_value_html(code: str, note: str) -> str:
@@ -2945,7 +2951,7 @@ def render_deal_page(deal: dict, en: dict, lang: str, today, en_map: dict, relat
         rel_v = (value_pair(rel_deal, rel_en)[1] if is_en else value_pair(rel_deal, rel_en)[0])
         # 2026-12-05 用户：详情页底部卡片与指南文章页「站内相关」卡片同款
         # （.gd-link-card：小标签 + 标题 + 箭头）；小标签 = 地区 · 价值。
-        rel_kick = " · ".join(x for x in (rel_rtag, value_badge(rel_v, lang)) if x)
+        rel_kick = " · ".join(x for x in (region_label_text(rel_rtag), value_badge(rel_v, lang)) if x)
         rel_kick_html = f'<span class="gd-link-k">{e(rel_kick)}</span>' if rel_kick else ""
         rel_items.append(
             f'<li><a class="gd-link-card is-mini" href="/{e(deal_path(rel_deal["id"], lang))}">'
