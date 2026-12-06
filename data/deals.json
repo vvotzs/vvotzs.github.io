@@ -21626,6 +21626,49 @@
   "kyc_level": "none"
  },
  {
+  "verified": true,
+  "last_verified": "2026-12-06",
+  "added": "2026-12-06",
+  "added_at": "2026-12-06T00:00:00+08:00",
+  "status": "active",
+  "utility": 0,
+  "id": "bradley-travelstore-esim-5gb",
+  "brand": "Bradley Travelstore",
+  "domain": "bradleytravelstore.com",
+  "category": "esim",
+  "geo_restriction": [
+   "GB"
+  ],
+  "platform_requirement": [
+   "android",
+   "ios"
+  ],
+  "has_number": false,
+  "value_num": 0,
+  "cost": "需要交易量",
+  "kyc_level": "none",
+  "identity_requirement": "email",
+  "funding_requirement": "purchase",
+  "title": "[英区]Bradley Travelstore：网上订度假套餐或酒店送5GB eSIM（码ESIM2026）",
+  "value": "5GB流量，可开热点",
+  "highlight": "2026-01-28 至 12-31 在 Bradley Travelstore 网上订度假套餐或纯酒店，下单时填 ESIM2026 送一张 5GB eSIM，可开热点给同行人共用，出发前 7 天发到主乘客邮箱",
+  "regions": "[英区] Bradley Travelstore 网上订单；目的地范围与有效期官方页未写",
+  "start": "2026-01-28",
+  "end": "2026-12-31",
+  "content": "英国旅行社 Bradley Travelstore 的订单福利：2026-01-28 至 12-31 期间网上订度假套餐或纯酒店，下单时填优惠码 ESIM2026，每单送一张 5GB eSIM，可开热点给多台设备免费共用。出发前 7 天把激活码和安装链接发到主乘客邮箱，装好即用，不换号码；加购流量要在办公时间联系预订部。",
+  "conditions": "网上订度假套餐或纯酒店，下单时填 ESIM2026；每单一张；手机须支持 eSIM，不提供实体卡；只能在一台设备激活，卸载后无法恢复；商家可随时撤回活动。",
+  "steps": [
+   "在 Bradley Travelstore 网上订度假套餐或纯酒店",
+   "下单时填优惠码 ESIM2026",
+   "出发前 7 天在主乘客邮箱收激活码和安装链接",
+   "安装后落地即用，可开热点给同行人"
+  ],
+  "url": "https://www.bradleytravelstore.com/free-esim",
+  "source": "Bradley Travelstore 官方活动页（2026-12-06 实读：5GB、2026-01-28 至 2026-12-31 网上订度假套餐或纯酒店、填 ESIM2026、每单一张、出发前 7 天发给主乘客、可开热点、条款 12 条）",
+  "risk": "必须先订旅行或酒店；可用目的地与 5GB 有效期官方页未写，待核实；激活即同意商家查看用量数据；商家可随时撤回。",
+  "dedup_key": "bradley|esim|gb|travelstore-esim-5gb"
+ },
+ {
   "id": "zapier-mcp-free-tool-calls-2027",
   "dedup_key": "zapier|ai|global|mcp-free-tool-calls-2027",
   "title": "[全球]Zapier MCP 限时免任务：成功调用不计任务数（至2027-01-05）",
@@ -25844,7 +25887,7 @@
   "identity_requirement": "local_id",
   "residency_requirement": "local_resident",
   "funding_requirement": "none",
-  "dedup_key": "bbva|esim|multi|ar-esim-1gb-yearly"
+  "dedup_key": "bbva|esim|ar|ar-esim-1gb-yearly"
  },
  {
   "verified": true,
@@ -25888,7 +25931,7 @@
   "kyc_level": "none",
   "identity_requirement": "email",
   "phone_requirement": "any_number",
-  "dedup_key": "simlimites|esim|multi|aerodom-simlimites-aila-24h-free"
+  "dedup_key": "simlimites|esim|do|aerodom-simlimites-aila-24h-free"
  },
  {
   "verified": true,
@@ -25934,7 +25977,7 @@
   "residency_requirement": "local_resident",
   "funding_requirement": "paid_plan",
   "phone_requirement": "local_number",
-  "dedup_key": "ndermobil|esim|multi|trondermobil-reisebanken-kolet"
+  "dedup_key": "ndermobil|esim|no|trondermobil-reisebanken-kolet"
  },
  {
   "verified": true,
@@ -25978,6 +26021,136 @@
   "kyc_level": "none",
   "identity_requirement": "email",
   "dedup_key": "just-esim|esim|global|scat-justesim-250mb-gift"
+ },
+ {
+  "verified": true,
+  "last_verified": "2026-12-06",
+  "added": "2026-12-06",
+  "added_at": "2026-12-06T00:00:00+08:00",
+  "status": "active",
+  "utility": 0,
+  "id": "manulife-ca-travelgoogoo-esim-1gb",
+  "brand": "Manulife",
+  "domain": "manulife.com",
+  "category": "esim",
+  "geo_restriction": [
+   "CA"
+  ],
+  "platform_requirement": [
+   "android",
+   "ios"
+  ],
+  "has_number": false,
+  "value_num": 0,
+  "cost": "需要交易量",
+  "kyc_level": "none",
+  "identity_requirement": "email",
+  "funding_requirement": "purchase",
+  "title": "[加区]Manulife旅行险×Travelgoogoo：投保送一年全球eSIM会员（1GB高速+无限消息）",
+  "value": "1GB全球高速+12个月无限消息",
+  "highlight": "买合资格的 Manulife 加拿大旅行险即送 Travelgoogoo 一年 eSIM 会员：1GB 全球高速数据、WhatsApp/iMessage/微信等无限消息，120 多国可用，加购流量 8 折",
+  "regions": "[加区] Manulife 加拿大合资格旅行险投保人；eSIM 在 120 多个国家可用",
+  "start": "2026-10-15",
+  "end": "",
+  "content": "Manulife 加拿大 2026-10-15 宣布与新加坡 Travelgoogoo 合作，作为 Manulife Travel Advantage 的新福利：购买合资格旅行险后会收到邮件，按指引激活免费一年 eSIM 会员。包含 1GB 全球高速数据，WhatsApp、iMessage、Facebook Messenger、微信等无限消息，120 多国 Always-On 连接，加购 4G/5G 流量享 8 折，24 小时客服；eSIM 自激活起 12 个月有效，可跨多次旅行使用。",
+  "conditions": "须购买合资格的 Manulife 加拿大旅行险，投保后按邮件激活；手机须支持 eSIM；1GB 用完要另购（8 折）。",
+  "steps": [
+   "购买合资格的 Manulife 加拿大旅行险",
+   "收到邮件后按指引在 Travelgoogoo 激活 eSIM 会员",
+   "出行时用 1GB 高速数据与无限消息",
+   "不够用时在 Travelgoogoo 以 8 折加购流量"
+  ],
+  "url": "https://www.manulife.com/ca/en/about-us/news/manulife-canada-introduces-complimentary-esim",
+  "source": "Manulife 加拿大官方新闻 2026-10-15《Travel protected. Stay connected. Manulife Canada introduces complimentary eSIM》（2026-12-06 实读：合资格旅行险送一年 eSIM 会员、1GB 全球高速、无限消息、120+ 国、加购 8 折、激活起 12 个月有效）",
+  "risk": "必须先买 Manulife 加拿大旅行险，哪些保单合资格官方新闻未列，待核实；投保通常要求加拿大居民，待核实；1GB 是一年的总额。",
+  "residency_requirement": "local_resident",
+  "dedup_key": "manulife|esim|multi|travelgoogoo-esim-1gb"
+ },
+ {
+  "verified": true,
+  "last_verified": "2026-12-06",
+  "added": "2026-12-06",
+  "added_at": "2026-12-06T00:00:00+08:00",
+  "status": "active",
+  "utility": 0,
+  "id": "dertour-buddysim-esim-1gb",
+  "brand": "DERTOUR",
+  "domain": "dertour.de",
+  "category": "esim",
+  "geo_restriction": [
+   "DE"
+  ],
+  "platform_requirement": [
+   "android",
+   "ios"
+  ],
+  "has_number": false,
+  "value_num": 0,
+  "cost": "需要交易量",
+  "kyc_level": "none",
+  "identity_requirement": "email",
+  "funding_requirement": "purchase",
+  "title": "[德区]DERTOUR×BuddySIM：订旅行送1GB eSIM（190+目的地，7天有效）",
+  "value": "1GB，7天",
+  "highlight": "DERTOUR 已订行程的客户出发前会收到专属 voucher 码，在 esim.dertour.de 兑换 BuddySIM eSIM：自选 190 多个目的地之一，1GB，激活起 7 天有效",
+  "regions": "[德区] DERTOUR 已订行程客户；目的地 190 多个可选（含欧洲）",
+  "start": "",
+  "end": "",
+  "content": "德国旅行社 DERTOUR 与 BuddySIM 合作的 MyDERTOUR 福利：订了 DERTOUR 行程的客户出发前会另收一封含 eSIM voucher 码的邮件，在 esim.dertour.de 输入码、选目的地并填姓名邮箱，即收到带二维码的 eSIM。1GB 数据，激活起 7 天有效；码收到后 60 天内要兑换，兑换后 60 天内要激活。不够用可在页面或 BuddySIM App 给同一张 eSIM 加购。",
+  "conditions": "仅限持 DERTOUR 个人 voucher 码的已订行程客户；码只能用一次，目的地兑换后不能改；收到码后 60 天内兑换、兑换后 60 天内激活；手机须支持 eSIM 且无锁；未用流量不退不折现。",
+  "steps": [
+   "预订 DERTOUR 行程，出发前留意含 eSIM 码的邮件",
+   "在 esim.dertour.de 输入码、选目的地、填姓名邮箱",
+   "在家用 Wi-Fi 扫码装好 eSIM，到目的地再激活",
+   "7 天内用完，不够用在 BuddySIM App 加购"
+  ],
+  "url": "https://esim.dertour.de/",
+  "source": "BuddySIM × DERTOUR 官方兑换页 esim.dertour.de（2026-12-06 实读：1 GB gratis、190+ Reiseziele、仅限持 voucher 的 DERTOUR 客户、激活起 7 天有效、收码 60 天内兑换、兑换后 60 天内激活、码一次性）",
+  "risk": "必须先订 DERTOUR 行程才有码；1GB 只有 7 天；目的地兑换后不能改；未写活动截止日期。",
+  "dedup_key": "dertour|esim|de|buddysim-esim-1gb"
+ },
+ {
+  "verified": true,
+  "last_verified": "2026-12-06",
+  "added": "2026-12-06",
+  "added_at": "2026-12-06T00:00:00+08:00",
+  "status": "active",
+  "utility": 0,
+  "id": "adventure-people-hubby-esim-1gb",
+  "brand": "The Adventure People",
+  "domain": "theadventurepeople.com",
+  "category": "esim",
+  "geo_restriction": [
+   "GB"
+  ],
+  "platform_requirement": [
+   "android",
+   "ios"
+  ],
+  "has_number": false,
+  "value_num": 0,
+  "cost": "需要交易量",
+  "kyc_level": "none",
+  "identity_requirement": "email",
+  "funding_requirement": "purchase",
+  "title": "[英区]The Adventure People×Hubby：每单旅行送1GB目的地eSIM",
+  "value": "1GB目的地流量",
+  "highlight": "在 The Adventure People 订的每个行程都送一张 Hubby eSIM，含 1GB 目的地流量，已有未来行程的客户也能领；非洲和太平洋等约 80 个目的地不在内",
+  "regions": "[英区] The Adventure People 订单客户；按目的地发放，约 80 个国家地区除外",
+  "start": "",
+  "end": "",
+  "content": "英国旅行社 The Adventure People 给每个行程附送 Hubby eSIM：出发前邮件发个人码，在 Hubby App 兑换，在家装好、落地激活，含 1GB 目的地流量，只有数据、不带号码；不够用在 Hubby App 加购。已订未来行程的客户同样可领。阿富汗、古巴、伊朗、肯尼亚、马尔代夫、毛里求斯、蒙古、缅甸、坦桑尼亚、委内瑞拉等约 80 个目的地暂不提供。",
+  "conditions": "须在 The Adventure People 订行程且目的地不在排除名单；在 Hubby App 兑换；手机须支持 eSIM 且无锁；只含数据；目的地与额度可能调整。",
+  "steps": [
+   "在 The Adventure People 订行程",
+   "出发前在邮箱收个人 eSIM 码",
+   "在 Hubby App 兑换并在家装好",
+   "落地后激活使用 1GB，不够用在 App 加购"
+  ],
+  "url": "https://theadventurepeople.com/free-esim",
+  "source": "The Adventure People 官方活动页（2026-12-06 实读：每单附 Hubby eSIM、1GB 目的地流量、只含数据、已订未来行程也可领、约 80 个目的地除外、目的地与额度可能调整）",
+  "risk": "必须先订行程；1GB 的有效期官方页未写，待核实；约 80 个目的地不提供，出发前先查排除名单；未写截止日期。",
+  "dedup_key": "the|esim|gb|adventure-people-hubby-esim-1gb"
  },
  {
   "id": "tradingview-cme-the-leap-nov2026",
