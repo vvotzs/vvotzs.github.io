@@ -170,10 +170,10 @@ CONSENT_REQUIRED = "1"
 # Google 打架时直接退回平台名 GitHub）。改主名只需要动这三行。
 SITE_WEB_ID = SITE_URL + "#website"
 SITE_WEB_NAME = "羊毛情报局"
-# 备用名：英文名在前；最后一条是 Google 站点名文档 troubleshooting 里建议的
-# 「把子域名当备用名」兜底（必须全小写）。宁可显示 bricksub.com，
-# 也比被回退成平台名 GitHub 好。
-SITE_WEB_ALT = ["Deal Hunter", "羊毛情报局 · 全球优惠情报", "bricksub.com"]
+# 备用名只留英文名（2026-12-06）：搜索结果已回退显示成 bricksub.com，说明 Google 采用了原兜底项；
+# 「羊毛情报局 · 全球优惠情报」是带描述的写法，Google 不接受描述性站点名，反而拉低主名可信度。
+# 自定义域名后不会再回退成 GitHub，域名兜底不必写。
+SITE_WEB_ALT = ["Deal Hunter"]
 
 # ------------------------------------------------ 首页瘦身（2026-11-21 第七轮定稿）
 # 分类区只内联按 S 分排序的前 N 条，其余全部交给分类目录页 /category/<slug>/ 承接；
