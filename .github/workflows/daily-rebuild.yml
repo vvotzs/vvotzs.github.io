@@ -34,16 +34,16 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4
 
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065  # v5
         with:
           python-version: "3.12"
 
       - name: Install Pillow (favicon / OG 图处理) + rjsmin (JS 压缩)
         # 没有 rjsmin 时 build_site.py 会静默退回不压缩的 JS，这里必须装上
-        run: pip install --disable-pip-version-check pillow rjsmin pyyaml
+        run: pip install --disable-pip-version-check pillow==13.0.0 rjsmin==1.3.0 pyyaml==6.0.3
 
       - name: 并入手机录入的条目（content/deals/*.md → data/deals.json）
         run: python3 scripts/md_deals.py
