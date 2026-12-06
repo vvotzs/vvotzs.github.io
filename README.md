@@ -56,7 +56,7 @@ docs/workflows-reference/daily-rebuild.yml  # 每日重建工作流模板（2026
 .github/workflows/daily-rebuild.yml         # 每日 06:10（北京时间）跑 maintain_deals + build_site 并提交（推送需要带 workflow 权限的凭据）
 data/redirects.json            # 改名 / 删除条目的旧 id → 去处（现存条目 id 或站内路径如 "/category/cloud/"）；构建时给旧地址写 noindex + canonical + meta refresh 跳转页，不进 sitemap
 .nojekyll                      # 关掉 GitHub Pages 的 Jekyll：/docs/*.md 等不再被渲染成可索引的 HTML 页面
-ads.txt                        # AdSense 发布商授权文件（当前只有注释，拿到 pub-… 后取消注释填 ID）
+ads.txt                        # AdSense 发布商授权文件（pub-6092071115962598）
 robots.txt                     # Sitemap: https://bricksub.com/sitemap.xml（索引）
 sitemap.xml                    # sitemap index，只列 sitemap-1.xml …（不进页面、由脚本生成）
 sitemap-N.xml                  # 分片（每片 ≤ 450 条 URL，中英两版同片，带 xhtml:link 与 lastmod）
@@ -289,10 +289,15 @@ CLS **0**、零横向溢出、展开 / 复制 / 赞踩 / 浮层全部正常；�
 
 ## 日常维护
 
+环境要求：Python >= 3.12（GitHub Actions 用 3.12）。构建依赖 `pillow==13.0.0`、`rjsmin==1.3.0`、`pyyaml==6.0.3`（工作流已锁版本）；缺 rjsmin 时 JS 不压缩，缺 Pillow 时图标退化为字母块。
+
 ```bash
 python3 scripts/maintain_deals.py   # 先维护数据（去重 / 标记到期 / 归档，过期条目永久保留）
 python3 scripts/build_site.py       # 再生成中英两个页面（会顺便把新域名图标下载成 assets/fav/*.webp）
 ```
+
+去重默认只报告、不删除；确认清单后加 `--dedupe` 才会删，并同时写 `data/redirects.json`、清 `data/deals_en.json` 里对应的 id。
+`build_site.py` 先复制到 `build/stage/` 构建，全部校验通过才把产物换入根目录；失败时线上产物不动。
 
 新增一条优惠：往 `data/deals.json` 里追加一个对象（字段说明见现有条目），再往 `data/deals_en.json` 补同样的英文，两条命令跑一遍即可。
 “最高 $2,000”这类抽奖或阶梯奖励，请同时填 `value_expected`（实际到手期望值），排行榜按它排序。

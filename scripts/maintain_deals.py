@@ -3,6 +3,8 @@
 
 做四件事：
   1. 去重：同一活动（同标题或同链接）只保留信息更全 / 更新更近的一条；
+     默认只报告、不删除（2026-12-06）；确认后加 `--dedupe` 才会删，并把旧 id 写进
+     data/redirects.json、从 deals_en.json 同步删掉，避免旧链接 404 与构建报「多出 id」；
   2. 状态：按截止时间标记 active / expiring_soon(<=7 天) / expired；
   3. 归档：过期条目全部归入档案并永久保留（供 SEO 长尾收录与查档，不再按天数清理）；
   4. 输出：回写 data/deals.json、更新 data/meta.json 与 sitemap.xml。
@@ -17,6 +19,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import re
 import sys
 import time
@@ -82,14 +85,23 @@ def completeness(deal: dict) -> int:
     return score
 
 
-def dedupe(deals: list[dict]) -> tuple[list[dict], list[str]]:
+def dedupe(deals: list[dict], apply: bool = False) -> tuple[list[dict], list[str], list[tuple[str, str]]]:
     """同标题 + 同区域，或同官方链接 + 同区域才算重复，保留更完整的一条。
 
     区域参与判重：TopCashback 美区/英区/德区、Sendwave 美区/欧区这类同名活动
     必须各自保留。
+
+    2026-12-06：默认**只报告不删除**。以前这里静默丢掉重复条目，旧 id 的页面直接 404
+    （没有 redirects），deals_en.json 里还会留下没有对应中文的 id，下一次构建直接停站。
+    现在把「删谁、留谁」列出来；确认后再跑 `--dedupe`，才会同时：
+      · 从 deals.json 删掉重复条目；
+      · 从 deals_en.json 删掉同一批 id（否则 validate 会报「多出未对应的 id」）；
+      · 在 data/redirects.json 给旧 id 写一跳（旧 id → 保留的 id），构建时生成跳转占位页。
+    三份文件先写临时文件再 os.replace，避免一半新一半旧。
     """
     kept: list[dict] = []
     dropped: list[str] = []
+    pairs: list[tuple[str, str]] = []
     seen_title: dict[str, int] = {}
     seen_url: dict[str, int] = {}
 
@@ -119,15 +131,18 @@ def dedupe(deals: list[dict]) -> tuple[list[dict], list[str]]:
 
         old = kept[existing_idx]
         if completeness(deal) > completeness(old):
-            dropped.append(f"{old['id']}（重复，保留更完整的 {deal['id']}）")
-            kept[existing_idx] = deal
-            if title_key:
-                seen_title[title_key] = existing_idx
-            if url_key:
-                seen_url[url_key] = existing_idx
+            dropped.append(f"{old['id']}（重复；更完整的是 {deal['id']}）")
+            pairs.append((old["id"], deal["id"]))
+            if apply:
+                kept[existing_idx] = deal
+                if title_key:
+                    seen_title[title_key] = existing_idx
+                if url_key:
+                    seen_url[url_key] = existing_idx
         else:
             dropped.append(f"{deal['id']}（重复于 {old['id']}）")
-    return kept, dropped
+            pairs.append((deal["id"], old["id"]))
+    return kept, dropped, pairs
 
 
 # ---------------------------------------------------------- 官网活动页状态码排查
@@ -248,9 +263,60 @@ def verify_urls(deals: list[dict], limit: int = 0, timeout: float = 6.0, workers
     }
 
 
+DATA_EN = ROOT / "data" / "deals_en.json"
+REDIRECTS = ROOT / "data" / "redirects.json"
+
+
+def _write_json_atomic(path: Path, value, indent: int = 1) -> None:
+    """先写同目录临时文件再 os.replace：中途失败不会留下写了一半的 JSON。"""
+    tmp = path.with_name(path.name + ".tmp")
+    tmp.write_text(json.dumps(value, ensure_ascii=False, indent=indent) + "\n", encoding="utf-8")
+    os.replace(tmp, path)
+
+
+def _dedupe_side_effects(pairs: list[tuple[str, str]]) -> tuple[dict, dict]:
+    """--dedupe 的连带清理：英文翻译同步删 id，旧 id 写 redirects；冲突时停手。
+
+    返回 (deals_en, redirects)，两个都要写盘。任何一步不成立就 SystemExit(1)，
+    在写 deals.json 之前退出，三份文件不会一半新一半旧。
+    """
+    en_map = json.loads(DATA_EN.read_text(encoding="utf-8")) if DATA_EN.exists() else {}
+    if not isinstance(en_map, dict):
+        raise SystemExit(f"{DATA_EN.name} 必须是 {{id: 翻译}} 对象，已停止")
+    redirects = json.loads(REDIRECTS.read_text(encoding="utf-8")) if REDIRECTS.exists() else {}
+    if not isinstance(redirects, dict):
+        raise SystemExit(f"{REDIRECTS.name} 必须是 {{旧 id: 去处}} 对象，已停止")
+    # 三条同源条目可能形成 A→B、B→C 的链：跳转必须落到最终保留的那条，
+    # 否则占位页会指向一个也刚被删掉的 id（构建会报「去处不存在」）。
+    raw_map = {loser: winner for loser, winner in pairs}
+    resolved: dict[str, str] = {}
+    for loser in raw_map:
+        target, seen = raw_map[loser], {loser}
+        while target in raw_map and target not in seen:
+            seen.add(target)
+            target = raw_map[target]
+        resolved[loser] = target
+    for loser, winner in resolved.items():
+        if not loser or not winner or loser == winner:
+            raise SystemExit(f"去重结果异常：{loser!r} → {winner!r}")
+        en_map.pop(loser, None)
+        old_target = redirects.get(loser)
+        if old_target and old_target != winner:
+            raise SystemExit(
+                f"{loser} 已有跳转指向 {old_target}，与本次去重的去处 {winner} 冲突；"
+                "请先人工确认 data/redirects.json"
+            )
+        redirects[loser] = winner
+    return en_map, redirects
+
+
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--dry-run", action="store_true", help="只打印结果，不写文件")
+    parser.add_argument(
+        "--dedupe", action="store_true",
+        help="真正删除重复条目（同时清 deals_en.json 并给旧 id 写 redirects；默认只报告）",
+    )
     parser.add_argument(
         "--verify-urls", action="store_true",
         help="顺带排查官方活动页状态码（只出报告，不改数据、不自动归档）",
@@ -286,7 +352,7 @@ def main() -> int:
     if scrubbed:
         print(f"  ! 违禁词：改写了 {scrubbed} 个字段里的「站长」")
 
-    deals, dropped = dedupe(deals)
+    deals, dropped, dup_pairs = dedupe(deals, apply=args.dedupe)
 
     archived, pruned = 0, []
     for deal in deals:
@@ -352,6 +418,13 @@ def main() -> int:
     print(f"载入 {before} 条 → 去重后 {len(deals)} 条")
     for line in dropped:
         print(f"  - 去重：{line}")
+    if dropped and not args.dedupe:
+        print(
+            f"  ! 发现 {len(dropped)} 条重复，本次未删除（保持数据与英文翻译一致）。"
+            "确认后运行 python3 scripts/maintain_deals.py --dedupe 清理："
+            "会同时写 redirects 并同步 deals_en.json。",
+            file=sys.stderr,
+        )
     print(f"  状态：进行中 {meta['counts']['active']}（其中 7 天内截止 {len(expiring)}）· 已归档 {len(expired)}")
     if pruned:
         for pid in pruned:
@@ -365,8 +438,14 @@ def main() -> int:
             verify_urls(deals, limit=args.verify_limit, timeout=args.verify_timeout)
         return 0
 
-    DATA.write_text(json.dumps(deals, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
-    META.write_text(json.dumps(meta, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    en_map = redirects = None
+    if dup_pairs and args.dedupe:
+        en_map, redirects = _dedupe_side_effects(dup_pairs)
+    _write_json_atomic(DATA, deals, 1)
+    if en_map is not None and redirects is not None:
+        _write_json_atomic(DATA_EN, en_map, 1)
+        _write_json_atomic(REDIRECTS, redirects, 1)
+    _write_json_atomic(META, meta, 2)
     write_sitemap(deals, today)
     print(f"已写入 {DATA.name}、{META.name}、sitemap.xml（索引 + {len(sitemap_shards())} 个分片 + sitemap-plain.xml）")
     if args.verify_urls:

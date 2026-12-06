@@ -4702,6 +4702,8 @@ GUIDE_OPENCODE_FREE: dict = {
 # 不往页脚里塞免责长句（Jun 的要求：页脚保持紧凑、不撑高）。
 # 文案里的事实（纯静态无后端、无自有推广链接、投稿字段）跟实现一致，改实现时同步改这里。
 LEGAL_UPDATED = "2026-12-03"
+# 单页可以带 "updated": "YYYY-MM-DD" 覆盖这里（现只有隐私页 2026-12-06：加入 AdSense 披露）；
+# 其余合规页仍显示各自真正的最后更新日。
 
 LEGAL_PAGES: dict[str, dict[str, dict]] = {
     "about": {
@@ -4783,27 +4785,34 @@ LEGAL_PAGES: dict[str, dict[str, dict]] = {
     "privacy": {
         "zh": {
             "title": "隐私政策 · 羊毛情报局",
+            "updated": "2026-12-06",
             "desc": (
-                "羊毛情报局是纯静态站点，没有账号也没有后端数据库。本页完整说明本站当前使用的 Cookie 与本地存储、"
-                "Google Analytics 4 统计、EU/EEA/UK GDPR 与加州 CCPA/CPRA 赋予你的权利、同意管理与随时撤回的方式，"
-                "以及如何联系我们。"
+                "羊毛情报局是纯静态站点，没有账号也没有后端数据库。本页说明本站使用的 Cookie 与本地存储、"
+                "Google Analytics 4 统计、Google AdSense 广告与同意方式、GDPR 与 CCPA/CPRA 权利，以及如何联系我们。"
             ),
             "h1": "隐私政策",
-            "lead": "本页是纯静态站点：没有账号、没有后端存储；统计只用 Google Analytics 4，且在你允许之前不会加载。",
+            "lead": "本页是纯静态站点：没有账号、没有后端存储；统计用 Google Analytics 4，广告用 Google AdSense，"
+                    "在你允许「统计」「广告」之前都不做个性化追踪。",
             "sections": [
                 ("本站不收集登录信息", [
                     "羊毛情报局是纯静态站点：没有账号、没有登录，也没有后端数据库。所有页面在发布前就构建成 HTML，"
                     "浏览本站不需要注册，也不需要提交任何个人信息。",
                 ]),
                 ("当前实际使用的存储", [
-                    "截至本页标注的更新日期，本站的第三方脚本只有 Google Analytics 4 一项，没有广告或其他追踪脚本；"
-                    "它按下面「统计：Google Analytics 4」一节的规则加载，并在你允许统计时写入 _ga 与 _ga_6VNXQT4Z4Y 两份 Cookie。",
-                    "浏览器里还会用到两处本地存储，都属于必要项：一是标签页级别的 sessionStorage（键名 ydj_last_sent），"
-                    "只记录投稿按钮 5 秒防重复的发送时间，关闭标签页即清除；二是本站域名下的 localStorage"
-                    "（键名 dh_consent_v1），只在你调整页脚「Cookie 设置」时写入，内容是必要项、统计与广告两个开关"
-                    "的状态和同意时间。",
-                    "这两处本地存储只存在于你的浏览器里，不会上传到本站（本站没有可以接收它们的服务器）。"
-                    "清除浏览器数据即可一并删除。",
+                    "截至本页标注的更新日期，本站加载两类第三方脚本：Google Analytics 4（统计，衡量 ID G-6VNXQT4Z4Y）"
+                    "与 Google AdSense（广告，发布商 ID ca-pub-6092071115962598）。两者都由 Google 提供；AdSense 的 "
+                    "loader 在每页 <head> 异步加载，但页面会在它之前先把 Consent Mode v2 的默认值设为全部 denied"
+                    "（ad_storage、ad_user_data、ad_personalization、analytics_storage），所以在你允许「广告」之前，"
+                    "它不会写入广告 Cookie，也不会投放个性化广告。",
+                    "浏览器里还会用到四处本地存储，都属于必要项或只用于去重：一是标签页级别的 sessionStorage"
+                    "（键名 ydj_last_sent），只记录投稿按钮 5 秒防重复的发送时间，关闭标签页即清除；二是本站域名下的 "
+                    "localStorage，键名 dh_consent_v1 保存页脚「Cookie 设置」里必要项、统计与广告三个开关的状态和"
+                    "同意时间；键名 dh_vid 保存一个随机生成的 32 位访客编号，只用于赞 / 踩去重，不含任何个人信息；"
+                    "键名 dh_votes 保存你在本机对各条优惠投过的赞 / 踩，避免重复提交。",
+                    "这四处只存在于你的浏览器里，清除浏览器数据即可一并删除。点「赞 / 踩」或提交投稿时，浏览器会把"
+                    "随机访客编号、条目编号与投票选项，或投稿表单里的名称、链接、地区与说明，直接 POST 到我们的"
+                    "Google Apps Script Web App（script.google.com），由它记录票数或用 Gmail 发到我们的邮箱；"
+                    "本站没有自己的服务器，也不接收这些数据。",
                 ]),
                 ("统计：Google Analytics 4", [
                     "本站用 Google Analytics 4（衡量 ID G-6VNXQT4Z4Y，由 Google LLC 提供）了解有多少人读站、"
@@ -4820,14 +4829,19 @@ LEGAL_PAGES: dict[str, dict[str, dict]] = {
                     "页脚的「Cookie 设置」可以随时打开同意面板：选择「仅必要」，或分别允许统计与广告，之后随时回来修改。"
                     "面板固定悬浮在页面底部，不占用正文空间。",
                     "在你同意之前，需要同意的地区不会加载 GA4；撤回同意后，GA4 会立即停止写入 Cookie 并清掉已写入的"
-                    "_ga Cookie，下次刷新页面也不再加载。",
+                    "_ga Cookie，下次刷新页面也不再加载。同意「广告」后，Consent Mode 会把广告相关的四项更新为 granted；"
+                    "撤回后立即恢复 denied。",
                     "用浏览器隐私模式或禁用本地存储时，本站照常可以阅读，只是同意选择不会跨页面保存（这类环境里"
                     "默认只加载必要项，不加载统计）。",
                 ]),
-                ("以后可能的广告", [
-                    "目前站内没有任何广告脚本。如果以后投放 Google AdSense，它只会在你同意「广告」后加载，"
-                    "Google 及其合作伙伴可能通过 Cookie 或类似技术，根据你此前对本站或其他网站的访问投放广告，"
-                    "并收集页面、来源、设备类型与大致地区这类匿名数据。",
+                ("广告：Google AdSense", [
+                    "本站已接入 Google AdSense（发布商 ID ca-pub-6092071115962598），由 Google 的 "
+                    "pagead2.googlesyndication.com 脚本加载。页面启动时以 Consent Mode v2 全部 denied 为默认："
+                    "在你允许「广告」之前，Google 不使用广告 Cookie，也不按你的跨站浏览行为做个性化投放，"
+                    "只会按页面内容请求非个性化广告。",
+                    "允许「广告」后，Google 及其合作伙伴可能通过 Cookie 或类似技术，根据你此前对本站或其他网站的访问"
+                    "投放个性化广告，并收集页面、来源、设备类型与大致地区这类数据；这些数据由 Google 按自己的政策处理，"
+                    "详见 policies.google.com/technologies/ads 与 policies.google.com/privacy。",
                     "你可以在 Google 广告设置（google.com/settings/ads）停用个性化广告，也可以在页脚「Cookie 设置」里"
                     "撤回同意；这不会影响你阅读本站内容。",
                 ]),
@@ -4846,11 +4860,14 @@ LEGAL_PAGES: dict[str, dict[str, dict]] = {
                     "再延长两个月并告知原因。行使权利不收费。",
                 ]),
                 ("加州居民（CCPA/CPRA）", [
-                    "本站不出售个人信息，也不为跨情境行为广告而共享（share）个人信息；过去 12 个月没有出售或共享，"
-                    "也没有此类计划。本站不建立用户账号，不收集加州法律定义的敏感个人信息，也不掌握客户名单或支付信息。",
+                    "本站不出售个人信息。广告默认按非个性化方式投放；只有你主动允许「广告」后，Google 才可能把广告数据"
+                    "用于个性化（跨情境行为广告），你可以随时在「Cookie 设置」撤回，或在 Google 广告设置里停用个性化广告。"
+                    "过去 12 个月本站没有出售个人信息，也没有在默认设置下共享；页面不建立用户账号，不收集加州法律定义的"
+                    "敏感个人信息，也不掌握客户名单或支付信息。",
                     "加州居民有权：知情（我们收集的信息类别、来源与用途）、要求删除、要求更正、选择退出出售或共享、"
-                    "限制敏感个人信息的使用，以及不因行使这些权利而受到歧视。由于本站不出售也不共享个人信息，"
-                    "无需另行提供「Do Not Sell or Share My Personal Information」入口；如你仍希望提出请求，直接写信即可。",
+                    "限制敏感个人信息的使用，以及不因行使这些权利而受到歧视。由于本站不出售个人信息，个性化广告也需要你"
+                    "主动允许并可随时撤回，无需另行提供「Do Not Sell or Share My Personal Information」入口；"
+                    "如你仍希望提出请求，直接写信即可。",
                     "提出请求请写信到 vvotzs@gmail.com，标题写「CCPA request」，说明你想要知情、删除还是更正；"
                     "我们会在 45 天内答复，必要时再延长 45 天并说明原因。你也可以委托授权代理人提出请求，需要提供"
                     "书面授权。本站不面向 16 岁以下用户，也不会有意收集儿童的个人信息。",
@@ -4859,18 +4876,20 @@ LEGAL_PAGES: dict[str, dict[str, dict]] = {
                     "通过投稿表单或邮件投稿时，我们只会收到你填写的名称、链接、地区、说明，以及发件邮箱。这些信息"
                     "仅用于核验活动和必要时联系你，不会公开你的邮箱，也不会用于广告画像；投稿记录保留到核验完成并"
                     "归档后 24 个月，你可以随时来信要求提前删除。",
+                    "赞 / 踩只发送随机访客编号、条目编号、投票选项与来源语言，不发送姓名、邮箱或账号信息。",
                 ]),
                 ("托管与跨境传输", [
                     "本站由 GitHub Pages 托管（GitHub, Inc.，美国）。访问时 GitHub 会按自己的日志政策处理 IP 地址、"
                     "请求时间等技术数据，这部分不受本站控制，详见 GitHub 隐私声明（docs.github.com/site-policy）。"
+                    "统计、广告与投稿 / 投票接口由 Google LLC（美国）提供，数据按 Google 的隐私政策处理。"
                     "如果这构成向美国传输数据，依据是提供你请求的页面所必需，或你对统计、广告的同意。",
                 ]),
                 ("外部链接", [
                     "站内链接指向品牌官网或社区原帖，这些网站的隐私做法由它们自己负责，请查看各自的隐私政策。",
                 ]),
                 ("政策更新", [
-                    "本页顶部的日期是最后更新时间。如果以后开启统计或广告、或改变处理方式，我们会先更新本页并调整同意"
-                    "设置，重大变更会在页首注明。",
+                    "本页顶部的日期是最后更新时间。如果以后改变统计或广告的接入方式、或改变处理方式，我们会先更新本页并"
+                    "调整同意设置，重大变更会在页首注明。",
                 ]),
                 ("联系", [
                     "隐私相关的问题、访问或删除请求，请写信到 vvotzs@gmail.com。",
@@ -4879,28 +4898,37 @@ LEGAL_PAGES: dict[str, dict[str, dict]] = {
         },
         "en": {
             "title": "Privacy policy · Deal Hunter",
+            "updated": "2026-12-06",
             "desc": (
-                "Deal Hunter is a static site with no accounts. This policy covers cookies and storage, "
-                "Google Analytics 4, GDPR and CCPA/CPRA rights, and consent choices."
+                "Deal Hunter is a static site with no accounts. It covers cookies and storage, Google "
+                "Analytics 4, Google AdSense, GDPR and CCPA rights, and consent choices."
             ),
             "h1": "Privacy policy",
-            "lead": "A static site with no accounts and no server-side storage. Analytics is Google Analytics 4 only, and it follows your consent choice.",
+            "lead": "A static site with no accounts and no server-side storage. Analytics is Google Analytics 4 and ads are Google AdSense; neither is personalised until you allow it.",
             "sections": [
                 ("No sign-in data", [
                     "Deal Hunter is a static site: there are no accounts, no sign-in and no backend database. Every page "
                     "is built as plain HTML before publishing, so reading the site needs no sign-up and no personal details.",
                 ]),
                 ("What we actually store", [
-                    "As of the update date shown on this page, the only third-party script on the site is Google "
-                    "Analytics 4: no advertising or other tracking scripts. It loads under the rules in Analytics: "
-                    "Google Analytics 4 below, and when analytics is allowed it writes the _ga and _ga_6VNXQT4Z4Y cookies.",
-                    "Two local values are used too, both necessary: a tab-level sessionStorage entry (key ydj_last_sent) "
-                    "that only records when you last sent a submission, so the button ignores double taps for 5 seconds "
-                    "and expires when the tab closes; and a localStorage entry on this site (key dh_consent_v1) written "
-                    "only when you change Cookie Settings, holding the necessary flag, your analytics and ads switches, "
-                    "and the time you chose.",
-                    "Those two local values stay in your browser and are never uploaded here, because there is no server "
-                    "to receive them. Clearing your browser data deletes them.",
+                    "As of the update date shown on this page, the site loads two third-party scripts: Google "
+                    "Analytics 4 (measurement ID G-6VNXQT4Z4Y) and Google AdSense (publisher ID "
+                    "ca-pub-6092071115962598). Both come from Google. The AdSense loader is loaded asynchronously in "
+                    "every page head, but the page sets Consent Mode v2 defaults to denied for ad_storage, "
+                    "ad_user_data, ad_personalization and analytics_storage before it runs, so until you allow ads it "
+                    "sets no advertising cookies and serves no personalised ads.",
+                    "Four local values are used too, all necessary or only for de-duplication: a tab-level "
+                    "sessionStorage entry (key ydj_last_sent) that only records when you last sent a submission, so "
+                    "the button ignores double taps for 5 seconds and expires when the tab closes; and three "
+                    "localStorage entries on this site: dh_consent_v1 holds your Cookie Settings switches for "
+                    "analytics and ads plus the time you chose; dh_vid holds a random 32-character visitor ID used "
+                    "only to de-duplicate votes and containing no personal details; dh_votes remembers which offers "
+                    "you voted on in this browser so a vote is not sent twice.",
+                    "Those four values stay in your browser and clearing browser data deletes them. When you vote or "
+                    "send a submission, the browser POSTs either the random visitor ID, the offer ID and your vote, "
+                    "or the name, link, region and note you typed, straight to our Google Apps Script web app "
+                    "(script.google.com), which records the vote or emails it to us through Gmail; the site has no "
+                    "server of its own and never receives that data.",
                 ]),
                 ("Analytics: Google Analytics 4", [
                     "The site uses Google Analytics 4 (measurement ID G-6VNXQT4Z4Y, provided by Google LLC) to see how "
@@ -4923,15 +4951,20 @@ LEGAL_PAGES: dict[str, dict[str, dict]] = {
                     "the page and takes no space in the layout.",
                     "Before you agree, GA4 does not load in regions that require consent; after you withdraw consent "
                     "it stops writing cookies immediately, deletes the _ga cookie it set, and is not loaded on the next "
-                    "page load.",
+                    "page load. Allowing ads updates the four ad signals in Consent Mode to granted; withdrawing them "
+                    "sets them back to denied immediately.",
                     "With private browsing or storage disabled the site still reads normally; your choice is just not "
                     "kept between pages, and in that case only necessary storage is used and analytics is not loaded.",
                 ]),
-                ("Ads, if we add them", [
-                    "No advertising script runs on the site today. If Google AdSense ads are added later they will load "
-                    "only after you allow ads; Google and its partners may then use cookies or similar technologies to "
-                    "serve ads based on your earlier visits to this or other websites, and may collect anonymous data "
-                    "such as page, referrer, device type and rough region.",
+                ("Advertising: Google AdSense", [
+                    "Google AdSense runs on the site (publisher ID ca-pub-6092071115962598), loaded from Google's "
+                    "pagead2.googlesyndication.com script. Pages start with Consent Mode v2 set to denied: until you "
+                    "allow ads, Google sets no advertising cookies and does not personalise ads from your browsing "
+                    "across sites; it only requests non-personalised ads for the page content.",
+                    "After you allow ads, Google and its partners may use cookies or similar technologies to serve ads "
+                    "based on your earlier visits to this or other websites, and may collect data such as page, "
+                    "referrer, device type and rough region; Google processes that under its own policies, see "
+                    "policies.google.com/technologies/ads and policies.google.com/privacy.",
                     "You can turn off personalised advertising in Google Ads Settings (google.com/settings/ads), or "
                     "withdraw consent in Cookie Settings. Either way the site stays readable.",
                 ]),
@@ -4955,15 +4988,18 @@ LEGAL_PAGES: dict[str, dict[str, dict]] = {
                     "with an explanation. Exercising your rights is free.",
                 ]),
                 ("California residents (CCPA/CPRA)", [
-                    "We do not sell personal information, and we do not share it for cross-context behavioural "
-                    "advertising; we have not done so in the past 12 months and have no plans to. The site has no user "
-                    "accounts, collects no sensitive personal information as defined by California law, and holds no "
-                    "customer lists or payment details.",
+                    "We do not sell personal information. Ads are non-personalised by default; only after you allow ads "
+                    "may Google use ad data for personalisation (cross-context behavioural advertising), and you can "
+                    "withdraw at any time in Cookie Settings or turn off personalised ads in Google Ads Settings. We "
+                    "have not sold personal information in the past 12 months and do not share it under the default "
+                    "settings. The site has no user accounts, collects no sensitive personal information as defined by "
+                    "California law, and holds no customer lists or payment details.",
                     "California residents have the right to know (the categories of information collected, their sources "
                     "and purposes), to delete, to correct, to opt out of sale or sharing, to limit the use of sensitive "
                     "personal information, and not to be discriminated against for exercising these rights. Because we "
-                    "neither sell nor share personal information, a separate Do Not Sell or Share My Personal "
-                    "Information link is not required; you can still send a request by email.",
+                    "do not sell personal information, and sharing for personalised ads needs your opt-in and can be "
+                    "withdrawn, a separate Do Not Sell or Share My Personal Information link is not required; you can "
+                    "still send a request by email.",
                     "To make a request, write to vvotzs@gmail.com with the subject CCPA request and say whether you want "
                     "to know, delete or correct. We answer within 45 days, and may extend once by a further 45 days with "
                     "an explanation. You may use an authorised agent with written permission. The site is not directed "
@@ -4974,22 +5010,25 @@ LEGAL_PAGES: dict[str, dict[str, dict]] = {
                     "note you enter, plus your sending address. That is used to verify the offer and to reply if "
                     "needed; your address is never published and never used for ad profiling. Submission records are "
                     "kept for 24 months after verification and archiving, and you can ask us to delete them sooner.",
+                    "Votes send only the random visitor ID, the offer ID, your vote and the source language; no name, "
+                    "email or account details.",
                 ]),
                 ("Hosting and international transfers", [
                     "The site is hosted on GitHub Pages (GitHub, Inc., United States). GitHub processes technical data "
                     "such as IP address and request time under its own logging policy, which is outside our control; see "
                     "the GitHub Privacy Statement (docs.github.com/site-policy). Where that amounts to a transfer to the "
                     "United States, it rests on providing the pages you requested or on your consent for analytics and "
-                    "ads.",
+                    "ads. Analytics, ads and the submission and vote endpoints are provided by Google LLC (United "
+                    "States) and processed under Google's privacy policy.",
                 ]),
                 ("External links", [
                     "Links here point to brand sites or community posts. Their privacy practices are their own; please "
                     "read their policies.",
                 ]),
                 ("Changes to this policy", [
-                    "The date at the top of this page is the last update. If analytics or ads are switched on, or our "
-                    "processing changes, we will update this page and the consent settings first, and note material "
-                    "changes at the top.",
+                    "The date at the top of this page is the last update. If the way analytics or ads are loaded, "
+                    "or our processing, changes, we will update this page and the consent settings first, and note "
+                    "material changes at the top.",
                 ]),
                 ("Contact", [
                     "Privacy questions, access or deletion requests: vvotzs@gmail.com.",

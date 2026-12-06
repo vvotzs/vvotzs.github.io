@@ -8,6 +8,8 @@ daily-rebuild 工作流先跑本脚本把它并入 data/deals.json，再走 main
   表单没有的字段（dedup_key、added_at、筛选字段等）保留 / 由 maintain_deals 补。
   所以 deal-bot 或 deals-kb 同步把 deals.json 整体换掉，下次重建也会补回来。
 - 只追加 / 更新，不删除：删掉 md 文件不会删条目（条目永久保留，过期进归档）。
+- 日期一律按北京时间（common.today_local）：GitHub Actions 在 22:10 UTC 跑，用 date.today() 会写成前一天。
+- 表单没填英文来源时沿用译文里已有的 source，不每天刷成当天日期（避免空提交）。
 - draft: true 的文件跳过。
 - 英文：英文页不允许出现中文，英文字段（标题、价值、亮点、地区、介绍、条件、步骤、风险）没写齐的条目先不并入，
   等补齐（Jun 自己写或交给 Hark 补）后下次重建自动上线。
@@ -18,11 +20,11 @@ from __future__ import annotations
 import json
 import re
 import sys
-from datetime import date
 from pathlib import Path
 from urllib.parse import urlparse
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from common import today_local  # noqa: E402
 from md_guides import _parse_front, _s  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -75,7 +77,7 @@ def load_md_deals() -> list[tuple[dict, dict]]:
             print(f"! 跳过 {p.name}：日期格式或推广链接不对", file=sys.stderr)
             continue
         value = _s(meta.get("value"))
-        today = date.today().isoformat()
+        today = today_local().isoformat()
         zh = {
             "id": did,
             "title": title,
@@ -114,6 +116,9 @@ def load_md_deals() -> list[tuple[dict, dict]]:
             continue
         en = {k: v for k, v in en.items() if v}
         en["source"] = _s(meta.get("source_en")) or f"Added by the site editor, {today}"
+        # 表单没填英文来源时沿用已有译文里的 source：以前每天重建都把日期刷成今天，
+        # 即使正文一个字没改也会产生一次提交（2026-12-06）。
+        en["_source_auto"] = not _s(meta.get("source_en"))
         if re.search(r"[\u3000-\u9fff\uff00-\uffef]", zh["brand"]):
             en["brand_en"] = (urlparse(url).hostname or "").removeprefix("www.").split(".")[0].title()
         out.append((zh, en))
@@ -134,7 +139,7 @@ def main() -> int:
         if cur is None:
             zh.pop("source_auto", None)
             zh.pop("last_verified_auto", None)
-            zh["added"] = date.today().isoformat()
+            zh["added"] = today_local().isoformat()
             deals.insert(0, zh)
             added += 1
         else:
@@ -147,7 +152,13 @@ def main() -> int:
             if json.dumps(cur, ensure_ascii=False, sort_keys=True) != before:
                 updated += 1
         if en:
-            en_map[zh["id"]] = {**en_map.get(zh["id"], {}), **en}
+            source_auto = en.pop("_source_auto", False)
+            cur_en = en_map.get(zh["id"], {})
+            if source_auto and cur_en.get("source"):
+                en["source"] = cur_en["source"]
+            merged_en = {**cur_en, **en}
+            if merged_en != cur_en:
+                en_map[zh["id"]] = merged_en
     DATA.write_text(json.dumps(deals, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     DATA_EN.write_text(json.dumps(en_map, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     print(f"content/deals：新增 {added} 条，更新 {updated} 条")

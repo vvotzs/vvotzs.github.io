@@ -25,14 +25,16 @@ import html
 import io
 import json
 import math
+import os
 import re
 import shutil
+import subprocess
 import sys
 import unicodedata
 import urllib.parse
 import urllib.request
 from collections import Counter
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -142,6 +144,12 @@ FAV_UA = "Mozilla/5.0 (compatible; YangMaoBot/1.0; +https://bricksub.com/)"
 FAV_SIZE = 48
 FAV_QUALITY = 82
 FAV_METHOD = 6
+
+# 图标失败缓存（2026-12-06）：下载失败的域名每轮都会重走全部候选地址 + 首页解析，
+# 一轮白等约 24 秒。失败结果记在 assets/fav/.failed.json（随仓库提交，CI 才能复用），
+# 7 天内不再重试；成功或 TTL 到期后自动清掉重试。
+FAV_FAIL_CACHE = FAV_DIR / ".failed.json"
+FAV_FAIL_TTL_HOURS = 24 * 7
 
 # 不用站点图标的域名：它自己的 favicon 不是自己的 Logo。nodaroo.com 首页把
 # <link rel="icon"> 指向 horizon.embernix.org（另一家主机商 Horizon Hosting），
@@ -1479,6 +1487,12 @@ _EST_PREFIX_RE = re.compile(r"^[≈约]\s*\$\s*(\d[\d,]*(?:\.\d+)?)")
 _BADGE_MONEY_RE = re.compile(
     r"(?:US|HK|A|C|NZ)?\$\s*\d[\d,]*(?:\.\d+)?"
     r"|[£€¥₹₩]\s*\d[\d,]*(?:\.\d+)?"
+    # 2026-12-06：币种代码写在金额前也算（CNY 150,000 / PLN 1,300 / JPY 20,000）。
+    # 以前只认「金额 + 代码」和后缀代码，这三条英文卡在去掉括号后就找不到金额，
+    # 退到介词前收口只剩一个「Up」。
+    r"|(?:USD|USDT|CNY|RMB|JPY|KRW|EUR|GBP|HKD|AUD|CAD|SGD|NZD|CHF|TWD|THB|MYR|RM|INR"
+    r"|AED|SAR|PLN|CZK|HUF|RON|SEK|NOK|DKK|BRL|MXN|ZAR|TRY|IDR|PHP|VND|ILS|EGP|PKR)"
+    r"\s?\d[\d,]*(?:\.\d+)?"
     r"|\d[\d,]*(?:\.\d+)?\s*(?:USDT|USD|HKD|AUD|CAD|EUR|GBP)"
 )
 # 紧跟在金额后面的型号 / 规格记号（GLM-5.3、GPT-5、H100、v2）：带着它才说得清
@@ -1505,6 +1519,8 @@ _EN_BADGE_BUDGET = 18
 # 英文长徽标的等价短写：只在超预算时才用，改完仍是完整的说法
 _EN_BADGE_SHORT = (
     (r"^Free for a limited time$", "Free (limited)"),
+    (r"^Free and open source$", "Free & open source"),
+    (r"^A year of (.+)$", r"\1 1yr"),
     (r"^Unlimited for (\d+) hours?$", r"\1h unlimited"),
     (r"\bsandbox minutes\b", "sandbox min"),
     (r"\bwon Naver Pay$", "won"),
@@ -1558,6 +1574,11 @@ def value_badge(text: str, lang: str = "zh") -> str:
             return re.sub(r"((?:US|HK|A|C|NZ)?\$|[£€¥₹₩])\s+", r"\1", match.group(0))
 
         core = _cash(amounts[0])
+        # 「Up to …」开头的英文价值：金额本身就是核心，前缀能放下就一起留（与短徽标口径一致）
+        up_prefix = ""
+        if lang == "en" and re.match(r"(?i)^up to\b", t):
+            if _val_width("Up to " + core) <= budget:
+                up_prefix = "Up to "
         period = _VAL_PERIOD_RE.search(t)
         if period:
             # 期间词只属于离它最近的那个金额。原文「$40 兑换码 + 每月 $10」里 /月 是 $10 的，
@@ -1581,9 +1602,13 @@ def value_badge(text: str, lang: str = "zh") -> str:
             # 只收带数字的型号记号（GLM-5.3 / GPT-5 / H100）；「monthly」「Go」这类词不算
             if model and re.search(r"\d", model.group(1)):
                 core = f"{core} {model.group(1)}"
-            return f"{core}{unit}"
-        return core
-    # 没有金额（免费 / 流量 / 名额类）：先把开头的时间状语收成后缀
+            return f"{up_prefix}{core}{unit}"
+        return f"{up_prefix}{core}"
+    # 没有金额（免费 / 流量 / 名额类）：英文先把千分位收成 K（90,000 → 90K），
+    # 再按介词断句——「90K Qantas points plus 50 status credits」才能在 plus 前收口。
+    if lang == "en":
+        t = re.sub(r"(\d{1,3}),000\b", r"\1K", t)
+    # 先把开头的时间状语收成后缀
     # （「每月 100,000 次请求」→「100,000 次请求/月」），再从分隔符或介词前收住
     suffix = ""
     for pre, suf in (("每月", "/月"), ("每年", "/年"), ("每日", "/日"), ("每周", "/周"), ("每晚", "/晚")):
@@ -1604,16 +1629,26 @@ def value_badge(text: str, lang: str = "zh") -> str:
             t = sym[0].strip()
             continue
         if _val_width(t + suffix) > (budget if lang == "en" else 23):
-            cut = re.split(
+            # 在所有介词 / 连词断点里挑「最长的、仍然放得下」的那一段：
+            # 不能像以前那样 re.split()[0] 取第一个断点——「Up to 600MB for 30 days」
+            # 的第一个断点是 to，会把徽标收成只剩一个「Up」。
+            best_cut = ""
+            for m in re.finditer(
                 r"\s+\b(?:for|on|with|plus|from|after|that|when|and|of|at|to)\b\s*", t
-            )[0].strip()
-            if cut and cut != t:
-                t = cut
+            ):
+                piece = t[: m.start()].strip()
+                if not piece or (not re.search(r"\d", piece) and _val_width(piece) < 8):
+                    continue
+                if _val_width(piece) <= (budget if lang == "en" else 23):
+                    best_cut = piece
+            if best_cut:
+                t = best_cut
                 continue
         break
-    # 英文还超预算：千分位收成 K（100,000 requests → 100K requests）
+    # 英文还超预算：先去掉「Up to 」这种前缀（金额已经在前面优先保留了），
+    # 再把千分位收成 K（100,000 requests → 100K requests）
     if lang == "en" and _val_width(t + suffix) > budget:
-        t = re.sub(r"(\d{1,3}),000\b", r"\1K", t)
+        t = re.sub(r"(?i)^up to\s+", "", t).strip()
     # 加了单位仍放不下：宁可留着完整短语，也不要半截单位
     if lang == "en" and _val_width(t + suffix) > budget:
         return _VAL_EDGE_RE.sub("", t)
@@ -1801,8 +1836,52 @@ def _icon_from_homepage(domain: str) -> bytes | None:
     return None
 
 
+_FAV_FAILURES: dict[str, str] | None = None
+
+
+def _fav_failures() -> dict[str, str]:
+    """读失败缓存；只保留 TTL 内的条目（过期的当作没失败过，允许重试）。"""
+    global _FAV_FAILURES
+    if _FAV_FAILURES is not None:
+        return _FAV_FAILURES
+    _FAV_FAILURES = {}
+    try:
+        raw = json.loads(FAV_FAIL_CACHE.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return _FAV_FAILURES
+    if not isinstance(raw, dict):
+        return _FAV_FAILURES
+    now = datetime.now(timezone.utc)
+    for dom, stamp in raw.items():
+        try:
+            at = datetime.fromisoformat(str(stamp))
+        except ValueError:
+            continue
+        if at.tzinfo is None:
+            at = at.replace(tzinfo=timezone.utc)
+        if (now - at).total_seconds() < FAV_FAIL_TTL_HOURS * 3600:
+            _FAV_FAILURES[str(dom)] = at.isoformat()
+    return _FAV_FAILURES
+
+
+def _fav_save_failures() -> None:
+    if _FAV_FAILURES is None:
+        return
+    try:
+        FAV_DIR.mkdir(parents=True, exist_ok=True)
+        FAV_FAIL_CACHE.write_text(
+            json.dumps(_FAV_FAILURES, ensure_ascii=False, indent=0, sort_keys=True) + "\n",
+            encoding="utf-8",
+        )
+    except OSError:
+        pass
+
+
 def ensure_favicon(domain: str) -> bool:
-    """把域名图标缓存成 assets/fav/<domain>.webp；有缓存就直接复用。"""
+    """把域名图标缓存成 assets/fav/<domain>.webp；有缓存就直接复用。
+
+    失败的域名写进 assets/fav/.failed.json，TTL 内直接返回 False，不再重走网络。
+    """
     if not domain:
         return False
     if domain in FAV_SKIP:
@@ -1812,6 +1891,9 @@ def ensure_favicon(domain: str) -> bool:
     dest = FAV_DIR / f"{fav_name(domain)}.webp"
     if dest.exists() and dest.stat().st_size > 100:
         return True
+    failures = _fav_failures()
+    if domain in failures:
+        return False
     if Image is None:
         return False
 
@@ -1828,10 +1910,18 @@ def ensure_favicon(domain: str) -> bool:
         ]
     for url in candidates:
         if _save_icon(_download(url) or b"", dest):
+            failures.pop(domain, None)
+            _fav_save_failures()
             return True
 
     raw = _icon_from_homepage(domain)
-    return _save_icon(raw or b"", dest)
+    if _save_icon(raw or b"", dest):
+        failures.pop(domain, None)
+        _fav_save_failures()
+        return True
+    failures[domain] = datetime.now(timezone.utc).isoformat()
+    _fav_save_failures()
+    return False
 
 
 # --------------------------------------------------------------------- cards
@@ -2893,7 +2983,16 @@ def render_deal_page(deal: dict, en: dict, lang: str, today, en_map: dict, relat
     page_title = _SHORT_TITLES.get((lang, deal_id)) or titled(title_text, is_en)
     seo_title = page_title
 
-    desc = seo_description(highlight, content, conditions, strip_region_bracket(regions))
+    # 已结束条目的 meta description 以「已结束。」/「Ended.」开头（与 <title> 的前缀一致），
+    # 前缀算在 60–85 / 120–156 的预算里，不另外超长。
+    desc_parts: tuple[str, ...] = (highlight, content, conditions, strip_region_bracket(regions))
+    ended_prefix = ""
+    if expired:
+        ended_prefix = "Ended. " if is_en else "已结束。"
+        desc_parts = (ended_prefix + desc_parts[0],) + desc_parts[1:]
+    # 英文前缀 7 个字符不挤占正文 120–156 的预算：归档页允许 156 + 前缀长度，
+    # 否则「Ended.」会把原本刚好 156 的完整句挤掉，描述被迫从正文中段起头。
+    desc = seo_description(*desc_parts, budget_extra=len(ended_prefix) if is_en else 0)
     if not desc:
         desc = re.sub(r"\s+", " ", title_text).strip()
 
@@ -3155,7 +3254,10 @@ def render_deal_page(deal: dict, en: dict, lang: str, today, en_map: dict, relat
 
 # SEO 描述：整句收尾，120–156 字。切句只认句末标点，整句放不下才退到逗号 / 分号边界，
 # 绝不出现早先 `desc[:152] + "…"` 那种切在词中间的半句（Hark 复查数出 303 条）。
+# 2026-12-06：中文按显示宽度另用 60–85 字预算——Google 中文结果描述约 78 个全角字截断，
+# 原来的 120–156 让 765 条中文描述被 SERP 截掉；英文的 120–156 不变（仍按英文字符计）。
 _DESC_MIN, _DESC_MAX = 120, 156
+_DESC_LIMITS = {"zh": (60, 85), "en": (_DESC_MIN, _DESC_MAX)}
 _DESC_ENDERS = "。！？…」』.!?"
 _DESC_CLAUSE_MARKS = "，,；;、：:"
 # 补句时最小增量：太短的分句残头（「ahamo。」）不加，凑不出 120 字宁可短一点也不写废话
@@ -3239,7 +3341,7 @@ _EN_TAIL_WORD_RE = re.compile(
 _ZH_TAIL_WORD_RE = re.compile(r"(?:以及|或者|并且|而且|还有|和|与|及|或|并)\s*$")
 
 
-def _desc_soft_cut(text: str, room: int, end: str) -> str:
+def _desc_soft_cut(text: str, room: int, end: str, clause_only: bool = False) -> str:
     """把一句话按词收短到 room 字以内：括号引号成对，末尾不留连词 / 介词 / 半截词。"""
     limit = min(room, len(text))
     head = text[:limit]
@@ -3254,6 +3356,28 @@ def _desc_soft_cut(text: str, room: int, end: str) -> str:
             piece = trimmed.rstrip(" ，,、·")
         return piece
 
+    # 英文先找「连词前」的完整分句（USIM is free / and the fee is refunded）：
+    # 按词硬切容易留下「…eSIM fee.」这种没有谓语的半句。
+    if end == ".":
+        for m in reversed(list(re.finditer(
+            r"\s+(?=(?:and|but|while|once|which|that|because|so|although|though|unless|until|if|when)\b)",
+            head,
+        ))):
+            cut = tidy(head[: m.start()])
+            if cut and _desc_balanced(cut) and re.search(r"[A-Za-z0-9)\]]$", cut):
+                return _desc_finish(cut, end)
+    if clause_only:
+        # 只收在分句标点上，宁可短一点也不留「…eSIM fee.」这种没有谓语的半句
+        best = ""
+        for m in re.finditer(f"[{_DESC_CLAUSE_MARKS}]", head):
+            cut = tidy(head[: m.end()])
+            if _desc_balanced(cut) and _val_width(cut) > _val_width(best):
+                best = cut
+        if best:
+            return _desc_finish(best, end)
+        if _desc_balanced(tidy(head)) and _val_width(tidy(head)) >= _val_width(text.rstrip(" ，,、·")):
+            return _desc_finish(tidy(head), end)
+        return ""
     # 从长到短找空格收口：落在括号引号成对的位置，绝不在英文词中间切开
     for m in reversed(list(re.finditer(r"\s", head))):
         cut = tidy(head[: m.start()])
@@ -3268,21 +3392,28 @@ def _desc_soft_cut(text: str, room: int, end: str) -> str:
     return _desc_finish(tidy(head), end)
 
 
-def _desc_fill(base: str, chunk: str, end: str, is_en: bool) -> tuple[str, bool]:
+def _desc_fill(base: str, chunk: str, end: str, is_en: bool, dmax: int, strict_zh: bool = False) -> tuple[str, bool]:
     """把 chunk 接到 base 后面：整句装得下就整句，装不下就用它最长的完整分句。
 
     返回 (接完的文本, 是否用了分句)；一点都接不上就原样返回 base。
     """
     cand = _desc_close(_desc_join(base, chunk, end, is_en), end)
-    if len(cand) <= _DESC_MAX:
+    if len(cand) <= dmax:
         return cand, False
     best = base
     for m in _desc_clause_cuts(chunk):
         head = chunk[: m.end()]
         if not _desc_balanced(head):
             continue
+        # 中文列举行不能当句尾（「把 A、B、」读不通）；开头第一个分句太短也跳过，
+        # 否则描述会以「新加坡 … 的 Agnes AI，」这种半句开头，后面接不上。
+        if not is_en and strict_zh:
+            if head.rstrip().endswith("、"):
+                continue
+            if not base and len(_desc_finish(head, end)) < 45:
+                continue
         cand = _desc_close(_desc_join(base, _desc_finish(head, end), end, is_en), end)
-        if len(cand) > _DESC_MAX:
+        if len(cand) > dmax:
             break
         # 只加「有内容」的分句：像「ahamo。」这种两三个字的残头宁可不要
         if len(cand) - len(base) >= _DESC_ADD_CLAUSE and len(cand) > len(best):
@@ -3338,64 +3469,72 @@ def zh_desc_dates(text: str) -> str:
     return _DESC_BARE_MD_RE.sub(lambda m: f"{int(m.group(1))}/{int(m.group(2))}", text)
 
 
-def seo_description(*parts: str) -> str:
-    """详情页 meta description：导语打头，补到 120–156 字并以句末标点收尾。
+def _desc_dup(chunk: str, used: list[str]) -> bool:
+    """新句子是不是已用句子的重复：字符二元组包含度 ≥ 0.8 视为同一句。
 
-    1. 素材按句末标点切句，整句往描述里加，最后一整句使总长超过 156 字就停在那里；
-    2. 不足 120 字就往后再补：整句装得下用整句，装不下用那一句最长的完整分句
-       （括号、引号内部不切）；
-    3. 仍然不到 120 字才按词收边（英文落在完整词上，末尾虚词去掉），绝不出省略号；
-    4. 结尾一律是句末标点，中文的「；」「：」换成「。」。
-
-    早先的做法是 `desc[:152].rstrip("，；") + "…"`，全站 303 页描述因此截在词中间
-    （Hark 复查点名）。
+    描述素材来自 highlight / content / conditions，同一件事常被两处各写一遍
+    （「Join the AMD AI Developer Program free.」紧跟在带金额的同一句后面），
+    以前直接拼接，SERP 描述里就出现重复句。只跟已经收进描述的句子比：
+    短句完全被长句包含、或两句话几乎一字不差时才丢，正常的补充条件不受影响。
     """
-    is_en = CUR_LANG == "en"
-    end = "." if is_en else "。"
-    if not is_en:
-        parts = tuple(zh_desc_dates(x) for x in parts)
-    kept = [c for c in (_desc_finish(x, end) for x in _desc_chunks(parts, is_en)) if c]
-    if not kept:
-        return ""
+    cur = _bigrams(chunk)
+    if len(cur) < 8:
+        return False
+    for prev in used:
+        prev_bg = _bigrams(prev)
+        # 太短的句子（「Ended.」）跟任何长句都容易「包含」，不足以判重
+        if len(prev_bg) < 8:
+            continue
+        if len(cur & prev_bg) / min(len(cur), len(prev_bg)) >= 0.8:
+            return True
+    return False
 
+
+def _desc_render(chunks: list[str], is_en: bool, dmin: int, dmax: int, count: bool = True,
+                 allow_fragments: bool = False) -> str:
+    """把已切好的句子拼成描述（整句 → 完整分句 → 完整词），不负责去重。"""
+    end = "." if is_en else "。"
+    if not chunks:
+        return ""
     desc = ""
     used = 0
-    for chunk in kept:
+    for chunk in chunks:
         cand = _desc_close(_desc_join(desc, chunk, end, is_en), end)
-        if len(cand) > _DESC_MAX:
+        if len(cand) > dmax:
             break
         desc, used = cand, used + 1
-    if used >= len(kept) or len(desc) >= _DESC_MAX:
-        _DESC_STATS["sentence"] += 1
-        return _desc_repair(desc or kept[0][: _DESC_MAX - 1], end)
+    if used >= len(chunks) or len(desc) >= dmax:
+        if count:
+            _DESC_STATS["sentence"] += 1
+        return _desc_repair(desc or chunks[0][: dmax - 1], end)
 
-    # 整句补到 120 字：能整句装下就整句，装不下用这一句最长的完整分句（括号引号内不切）
+    # 整句补到下限：能整句装下就整句，装不下用这一句最长的完整分句（括号引号内不切）
     idx = used
     clause_at = None
-    while idx < len(kept) and len(desc) < _DESC_MIN:
-        desc, used_clause = _desc_fill(desc, kept[idx], end, is_en)
+    while idx < len(chunks) and len(desc) < dmin:
+        desc, used_clause = _desc_fill(desc, chunks[idx], end, is_en, dmax, strict_zh=True)
         if used_clause and clause_at is None:
             clause_at = idx
         idx += 1
-        if len(desc) >= _DESC_MIN:
-            _DESC_STATS["clause" if used_clause else "sentence"] += 1
+        if len(desc) >= dmin:
+            if count:
+                _DESC_STATS["clause" if used_clause else "sentence"] += 1
             return _desc_repair(desc, end)
     # 词边界补用哪一句：用过分句的话，从它的下一句起（避免把同一句的开头再写一遍）；
     # 一句都没用上就从第一句装不下的那句起
     idx = (clause_at + 1) if clause_at is not None else used
 
-    # 还不到 120 字：按词收边补足。从第一句没能整句塞进去的那句起往后找，
-    # 先要求「有内容」的增量，
-    # 仍不到 120 字再放宽到任意增量（都落在完整词上，末尾虚词已去掉）
+    # 还不到下限：按词收边补足。从第一句没能整句塞进去的那句起往后找，
+    # 先要求「有内容」的增量，仍不到下限再放宽到任意增量（都落在完整词上，末尾虚词已去掉）
     word_used = False
     for min_add in (_DESC_ADD_WORD, 1):
-        for j in range(max(idx, 0), len(kept)):
-            if len(desc) >= _DESC_MIN:
+        for j in range(max(idx, 0), len(chunks)):
+            if len(desc) >= dmin:
                 break
-            room = _DESC_MAX - (len(desc) + len(end) + (1 if is_en else 0))
+            room = dmax - (len(desc) + len(end) + (1 if is_en else 0))
             if room < 8:
                 break
-            piece = _desc_soft_cut(kept[j], room, end)
+            piece = _desc_soft_cut(chunks[j], room, end, clause_only=not allow_fragments)
             core = piece.strip(" 。.，,")
             if not core or core in desc:
                 continue
@@ -3403,10 +3542,54 @@ def seo_description(*parts: str) -> str:
             if len(cand) - len(desc) >= min_add and len(cand) > len(desc):
                 desc = cand
                 word_used = True
-        if len(desc) >= _DESC_MIN:
+        if len(desc) >= dmin:
             break
-    _DESC_STATS["word" if word_used else "sentence"] += 1
+    if count:
+        _DESC_STATS["word" if word_used else "sentence"] += 1
     return _desc_repair(desc, end)
+
+
+def seo_description(*parts: str, budget_extra: int = 0) -> str:
+    """详情页 meta description：导语打头，补到该语言的预算并以句末标点收尾。
+
+    中文预算 60–85 字（Google 中文 SERP 约 78 个全角字就截断），英文 120–156 字符；
+    句子里重复的内容先按 _desc_dup() 去掉，再按整句 / 完整分句 / 完整词收口。
+
+    1. 素材按句末标点切句，整句往描述里加，最后一整句使总长超过上限就停在那里；
+    2. 不足下限就往后再补：整句装得下用整句，装不下用那一句最长的完整分句
+       （括号、引号内部不切）；
+    3. 仍然不到下限才按词收边（英文落在完整词上，末尾虚词去掉），绝不出省略号；
+    4. 结尾一律是句末标点，中文的「；」「：」换成「。」。
+
+    素材本来就是「亮点 + 正文」，同一件事常被两处各写一遍；先去掉近似重复句。
+    去掉之后如果凑不够下限（有的归档条目全文只有两句），再退回未去重的素材，
+    宁可重复一句也不能把描述写成半句。
+    """
+    is_en = CUR_LANG == "en"
+    end = "." if is_en else "。"
+    dmin, dmax = _DESC_LIMITS["en" if is_en else "zh"]
+    dmax += budget_extra
+    if not is_en:
+        parts = tuple(zh_desc_dates(x) for x in parts)
+    chunks = [c for c in (_desc_finish(x, end) for x in _desc_chunks(parts, is_en)) if c]
+    if not chunks:
+        return ""
+    # 第一句是导语（highlight），永远保留：它决定了描述的开头，也是搜索摘要里最该出现的一句。
+    # 只去掉后面与它重复的正文句；反过来把导语当重复删掉，描述会从正文中段起头。
+    kept: list[str] = [chunks[0]]
+    for chunk in chunks[1:]:
+        if not _desc_dup(chunk, kept):
+            kept.append(chunk)
+    desc = _desc_render(kept, is_en, dmin, dmax)
+    if len(desc) < dmin and len(kept) < len(chunks):
+        alt = _desc_render(chunks, is_en, dmin, dmax, count=False)
+        if len(alt) > len(desc):
+            desc = alt
+    if len(desc) < dmin:
+        # 连完整分句都凑不齐时才退到按词收边（可能留下半句，但总比空描述好）
+        desc = _desc_render(chunks if len(kept) < len(chunks) else kept, is_en, dmin, dmax,
+                            count=False, allow_fragments=True)
+    return desc
 
 
 def fit_description(text: str) -> str:
@@ -3434,7 +3617,7 @@ def fit_description(text: str) -> str:
     # 不足 120 字时只用下一句里「完整的分句」补（括号引号内不切），不按词硬切：
     # 「这一页把。」这种半截宁可不要，短一点只在构建里提示
     if len(desc) < _DESC_MIN and idx < len(kept):
-        desc, _ = _desc_fill(desc, kept[idx], end, is_en)
+        desc, _ = _desc_fill(desc, kept[idx], end, is_en, _DESC_MAX)
     if not desc:
         desc = _desc_soft_cut(kept[0], _DESC_MAX - 1, end) if kept else ""
     return _desc_repair(desc, end)
@@ -3530,7 +3713,7 @@ def render_legal_page(kind: str, lang: str, today) -> str:
                 "inLanguage": "en" if is_en else "zh-CN",
                 "isPartOf": {"@type": "WebSite", "@id": SITE_WEB_ID},
                 "breadcrumb": {"@id": canon + "#breadcrumb"},
-                "dateModified": LEGAL_UPDATED,
+                "dateModified": page.get("updated") or LEGAL_UPDATED,
             },
             {
                 "@context": "https://schema.org",
@@ -3631,7 +3814,7 @@ def render_legal_page(kind: str, lang: str, today) -> str:
     <article class="dp-card">
       <h1 class="dp-title">{e(page["h1"])}</h1>
       <p class="legal-lead">{e(page["lead"])}</p>
-      <p class="legal-stamp">{ui('legal_updated', d=LEGAL_UPDATED)}</p>
+      <p class="legal-stamp">{ui('legal_updated', d=page.get('updated') or LEGAL_UPDATED)}</p>
     </article>
 
     {sections}
@@ -3972,7 +4155,12 @@ def brand_title(body: str, site_name: str, is_en: bool) -> str:
 
 
 def prepare_short_titles(deals: list[dict], en_map: dict) -> None:
-    """全量预算短标题；收短后撞名的几条退回完整标题（全站 <title> 不许重复）。"""
+    """全量预算短标题；收短后撞名的几条退回完整标题（全站 <title> 不许重复）。
+
+    2026-12-06：已结束条目的 <title> 前面加「已结束 · 」/「Ended · 」，让搜索结果
+    一眼看出这是归档页；前缀也占标题宽度，所以和正文一起走 titled() 的预算，
+    不另外硬拼（否则整条 <title> 会超 _TITLE_MAX）。
+    """
     _SHORT_TITLES.clear()
     for lang in ("zh", "en"):
         is_en = lang == "en"
@@ -3982,8 +4170,11 @@ def prepare_short_titles(deals: list[dict], en_map: dict) -> None:
             en = en_map.get(deal["id"], {})
             raw = (en.get("title") or deal.get("title") or "") if is_en else (deal.get("title") or "")
             body = re.sub(r"\s+", " ", title_parts(raw)[1]).strip()
-            full[deal["id"]] = body
-            picked[deal["id"]] = titled(body, is_en)
+            prefix = ""
+            if deal.get("status") == "expired":
+                prefix = "Ended · " if is_en else "已结束 · "
+            full[deal["id"]] = prefix + body
+            picked[deal["id"]] = titled(full[deal["id"]], is_en)
         seen = Counter(picked.values())
         for deal_id, short in picked.items():
             _SHORT_TITLES[(lang, deal_id)] = short if seen[short] == 1 else full[deal_id]
@@ -7724,7 +7915,10 @@ def write_archive_pages(deals: list[dict], en_map: dict, today) -> int:
 
 
 # 英文页里的中文兜底扫描：CJK 汉字 + 日文假名 + 全角标点（英文页里一律不许出现）
-_EN_CJK_RE = re.compile(r"[\u3040-\u30ff\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff]")
+_EN_CJK_RE = re.compile(
+    r"[\u3040-\u30ff\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff"
+    r"\uac00-\ud7af\u1100-\u11ff\u3130-\u318f\ua960-\ua97f\ud7b0-\ud7ff]"
+)
 _EN_FW_RE = re.compile(r"[\uff00-\uffef\u3000-\u303f]")
 
 
@@ -7756,6 +7950,20 @@ def check_en_pages(paths: list[Path]) -> None:
         rel = path.relative_to(ROOT)
         text = path.read_text(encoding="utf-8")
 
+        # 0) 搜索索引等 JSON 产物：按字段扫一遍（索引里的标题会直接出现在首页搜索弹窗）
+        if path.suffix == ".json":
+            try:
+                parsed_json = json.loads(text)
+            except json.JSONDecodeError:
+                hits.append(f"{rel}：JSON 解析失败，无法检查语言残留")
+                continue
+            for field, value in _json_strings(parsed_json):
+                for needle, kind in ((_EN_CJK_RE, "中文 / 日文 / 韩文"), (_EN_FW_RE, "全角标点")):
+                    m = needle.search(value)
+                    if m:
+                        hits.append(f"{rel}：{field} 里有{kind}「{value[max(0, m.start() - 12): m.start() + 12]}」")
+            continue
+
         # 1) JSON-LD：解析后逐字段扫（不可见，但结构化数据里出现中文同样算漏翻）
         for block in re.findall(r'<script type="application/ld\+json">(.*?)</script>', text, re.S):
             try:
@@ -7763,7 +7971,7 @@ def check_en_pages(paths: list[Path]) -> None:
             except json.JSONDecodeError:
                 continue
             for field, value in _json_strings(parsed):
-                for needle, kind in ((_EN_CJK_RE, "中文"), (_EN_FW_RE, "全角标点")):
+                for needle, kind in ((_EN_CJK_RE, "中文 / 日文 / 韩文"), (_EN_FW_RE, "全角标点")):
                     m = needle.search(value)
                     if m:
                         hits.append(f"{rel}：JSON-LD {field} 里有{kind}「{value[max(0, m.start() - 12): m.start() + 12]}」")
@@ -7780,7 +7988,7 @@ def check_en_pages(paths: list[Path]) -> None:
         # 页脚备案号是登记机关给定的专有名称（「萌ICP备20260970号」），中英页共用同一串，
         # 不能翻译也不能省略：和语言切换徽标一样按白名单剔掉，其余正文仍零容忍。
         body = body.replace(ICP_BEIAN_TEXT, "")
-        for needle, kind in ((_EN_CJK_RE, "中文 / 日文"), (_EN_FW_RE, "全角标点")):
+        for needle, kind in ((_EN_CJK_RE, "中文 / 日文 / 韩文"), (_EN_FW_RE, "全角标点")):
             for m in needle.finditer(body):
                 snippet = re.sub(r"\s+", " ", body[max(0, m.start() - 30): m.start() + 30]).strip()
                 hits.append(f"{rel}：可见文字里有{kind}…{snippet}…")
@@ -8014,7 +8222,8 @@ def validate(deals: list[dict], en_map: dict) -> None:
 
 
 def check_descriptions(deals: list[dict], en_map: dict) -> None:
-    """详情页 meta description 体检：120–156 字、不以省略号收尾、括号引号成对。
+    """详情页 meta description 体检：按语言预算（中文 60–85、英文 120–156）、
+    不以省略号收尾、括号引号成对。
 
     描述是按数据拼出来的，新条目一多就可能又拼出半句；这里在构建时全量跑一遍，
     不过就不发布（Hark 复查的那 303 条硬切就是这么被钉住的）。
@@ -8023,6 +8232,7 @@ def check_descriptions(deals: list[dict], en_map: dict) -> None:
     soft: list[str] = []
     _DESC_STATS.update({"sentence": 0, "clause": 0, "word": 0})
     for lang in ("zh", "en"):
+        dmin, dmax = _DESC_LIMITS[lang]
         set_lang(lang)
         for deal in deals:
             en = en_map.get(deal["id"], {}) if lang == "en" else {}
@@ -8036,8 +8246,8 @@ def check_descriptions(deals: list[dict], en_map: dict) -> None:
                 strip_region_bracket(pick("regions")),
             )
             problems = []
-            if not (_DESC_MIN <= len(desc) <= _DESC_MAX):
-                problems.append(f"{len(desc)} 字")
+            if not (dmin <= len(desc) <= dmax):
+                problems.append(f"{len(desc)} 字（预算 {dmin}–{dmax}）")
             if desc.endswith("…"):
                 problems.append("以省略号结尾")
             if desc[-1:] in "；：;:，,":
@@ -8112,7 +8322,92 @@ def check_page_descriptions() -> None:
         raise SystemExit(1)
 
 
+# ------------------------------------------------ 原子构建（staging → 全量校验 → 换入）
+# 2026-12-06：以前直接往站点根目录写，校验（英文冒烟 / JSON-LD / sitemap）在页面写完之后才跑，
+# 一旦某一步失败就留下「一半新、一半旧」的产物。现在先把整棵树复制到 build/stage/ 里构建，
+# 子进程退出码为 0（全部校验通过）才把生成的产物换回根目录；失败时线上产物一个字节都不动。
+_STAGE_DIR = ROOT / "build" / "stage"
+_STAGE_DIRS = (
+    "d", "en", "category", "archive", "guides",
+    "about", "privacy", "disclosure", "data/details", "assets/fav",
+)
+_STAGE_FILES = (
+    "index.html", "404.html",
+    "assets/css/style.min.css", "assets/css/detail.min.css", "assets/css/consent.min.css",
+    "assets/js/app.min.js", "assets/js/copy.min.js", "assets/js/votes.min.js",
+    "assets/js/jump.min.js", "assets/js/consent.min.js",
+    "data/search-index.zh.json", "data/search-index.en.json",
+    "data/guides.zh.json", "data/guides.en.json", "data/deals.json",
+)
+
+
+def _swap_outputs(stage: Path) -> None:
+    """把 staging 里的生成产物换到站点根目录（逐路径 rename，同盘原子）。"""
+    backup = ROOT / "build" / "swap-backup"
+    if backup.exists():
+        shutil.rmtree(backup)
+    backup.mkdir(parents=True, exist_ok=True)
+
+    def replace_dir(rel: str) -> None:
+        src, dst = stage / rel, ROOT / rel
+        if not src.is_dir():
+            return
+        if dst.exists():
+            held = backup / rel
+            held.parent.mkdir(parents=True, exist_ok=True)
+            os.replace(dst, held)
+        dst.parent.mkdir(parents=True, exist_ok=True)
+        os.replace(src, dst)
+
+    def replace_file(rel: str) -> None:
+        src, dst = stage / rel, ROOT / rel
+        if not src.is_file():
+            return
+        dst.parent.mkdir(parents=True, exist_ok=True)
+        os.replace(src, dst)
+
+    for rel in _STAGE_DIRS:
+        replace_dir(rel)
+    for rel in _STAGE_FILES:
+        replace_file(rel)
+
+    # sitemap：索引 + 分片；staging 里没再写的旧分片一并删掉
+    new_maps = {p.name for p in stage.glob("sitemap*.xml") if p.is_file()}
+    for name in sorted(new_maps):
+        replace_file(name)
+    for old in ROOT.glob("sitemap-*.xml"):
+        if old.name not in new_maps:
+            old.unlink()
+
+    shutil.rmtree(backup, ignore_errors=True)
+
+
+def staged_build() -> int:
+    """在 ROOT/build/stage 里跑一次完整构建；全部通过才换入，否则原样保留线上产物。"""
+    if _STAGE_DIR.exists():
+        shutil.rmtree(_STAGE_DIR)
+    _STAGE_DIR.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copytree(
+        ROOT, _STAGE_DIR,
+        ignore=shutil.ignore_patterns(".git", "build", "reports", "__pycache__", "*.pyc", "tmp"),
+    )
+    env = dict(os.environ, BRICKSUB_BUILD_STAGE="1")
+    proc = subprocess.run(
+        [sys.executable, str(_STAGE_DIR / "scripts" / "build_site.py"), *sys.argv[1:]],
+        cwd=_STAGE_DIR, env=env,
+    )
+    if proc.returncode != 0:
+        print("构建失败：站点产物保持原样（staging 未换入，可用 build/stage 排查）", file=sys.stderr)
+        return proc.returncode or 1
+    _swap_outputs(_STAGE_DIR)
+    shutil.rmtree(_STAGE_DIR, ignore_errors=True)
+    print("构建通过：staging 产物已换入站点根目录")
+    return 0
+
+
 def main() -> None:
+    if os.environ.get("BRICKSUB_BUILD_STAGE") != "1":
+        raise SystemExit(staged_build())
     # 静态资源先压好再排版页面：模板里的 ?v= 要取到刚写出来的 style.min.css /
     # detail.min.css / app.min.js 的内容哈希，才谈得上「改一处就换一次缓存」。
     build_assets()
@@ -9012,9 +9307,9 @@ html:not(.js) .module:not(.hot-strip) .pager-bar{{ display: none; }}</style></no
         ) + "</body>",
         encoding="utf-8",
     )
-    # 英文产物冒烟：任何中日文残留都要在这里拦住，不带上线
+    # 英文产物冒烟：任何中日韩文字残留都要在这里拦住，不带上线
     check_en_pages(
-        [EN_OUT, en_det]
+        [EN_OUT, en_det, ROOT / "data" / "search-index.en.json"]
         + sorted(DEALS_DIR_EN.glob("*/index.html"))
         + sorted(CATEGORY_DIR_EN.glob("*/index.html"))
         + [ARCHIVE_DIR_EN / "index.html"]
@@ -9100,6 +9395,17 @@ def render_404_page(today) -> str:
         for slug, zh, en_lbl in cats
     )
     en_title = "Page not found · Deal Hunter"
+    # GitHub Pages 全站只有一个 404.html，服务端拿不到 /en/ 前缀，所以语言只能由 URL 判断；
+    # 这段放在 <head> 里，先改 <html lang> / <title> / description，再让页面末尾的脚本换正文，
+    # 英文路径的标签页标题与语言不再停到中文。正文按原样保留双语元素，不动布局。
+    nf_head_script = (
+        "<script>(function(){if(!/^\\/en(\\/|$)/.test(location.pathname))return;"
+        "var r=document.documentElement;r.lang='en';r.setAttribute('data-lang','en');"
+        f"document.title={json.dumps(en_title)};"
+        "var m=document.querySelector('meta[name=\"description\"]');"
+        "if(m)m.setAttribute('content','This page is gone. Try the homepage, the search box, a category, or the archive of ended offers.');"
+        "})();</script>"
+    )
     nf_script = (
         "<script>(function(){if(!/^\\/en(\\/|$)/.test(location.pathname))return;"
         "var d=document,r=d.documentElement;r.lang='en';r.setAttribute('data-lang','en');"
@@ -9119,6 +9425,7 @@ def render_404_page(today) -> str:
 {security_meta()}
 <title>{e("页面走丢了 · 羊毛情报局")}</title>
 <meta name="description" content="{e("这个页面不存在：链接可能已过期或活动已下架。回到羊毛情报局首页、站内搜索、分类目录或怀旧小屋继续找在架的免费资源与优惠。")}">
+{nf_head_script}
 <meta name="robots" content="noindex, follow">
 <meta name="theme-color" content="#FAF4EC">
 
