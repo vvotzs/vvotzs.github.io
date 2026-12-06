@@ -67,6 +67,7 @@ GUIDES_DIR_EN = ROOT / "en" / "guides"
 # 2026-12-05 追加 AI 初创额度指南（AI 分类）。
 # 2026-12-05 追加 Wajo Fo OG Fo 邀请指南（AI 分类，含站长推广链接）。
 # 2026-12-05 追加 WinXDVD 圣诞日历 2026 指南（软件分类，限时活动，至 2026-12-28 PST）。
+# 2026-12-07 追加 eSIM 提示 PDP 认证失败排障指南（eSIM 分类）。
 GUIDE_SLUGS = (
     "topcashback-asda-mobile-uk-esim",
     "chatgpt-subscription-api-credits",
@@ -86,6 +87,7 @@ GUIDE_SLUGS = (
     "winxdvd-christmas-giveaway",
     "makefun-real-earnings",
     "wajo-og-fo-invite",
+    "esim-pdp-authentication-failure",
 )
 
 # 2026-12-05 手机写作入口：content/guides/*.md（Pages CMS 写入）排在手写指南之后，见 md_guides.py。
