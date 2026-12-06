@@ -13429,3 +13429,579 @@ GUIDE_ESIM_TEST_QR: dict = {
     },
     "modified": "2026-12-07",
 }
+
+
+# ---------------------------------------------------------------- 常青指南页：Google AI 提示地区不可用（2026-12-07）
+# 文章式指南（layout=prose）：结论 → 三个「地区」各管什么 → 怎么查 → 服务条款国家怎么定、怎么申请更正 →
+# Google Play 国家怎么改 → 各服务的地区名单 → 提醒与待核实 → 站内相关 → 来源。事实只取 Google 官方页（2026-12-07 实读）：
+# Google 隐私权与条款 FAQ（账号为何关联地区、新建账号按创建地、满一年按常用地、搬家约一年更新、VPN 等原因、
+# 更正表单）、Google 服务条款（国家/地区版本）、Google Play 帮助 7431675（首次设定及每次更改间隔至少 90 天、须身在
+# 新国家并有当地付款方式、家庭组不能改、余额/积分/订阅的去向、最长 48 小时）、Gemini 帮助（网页版可用地区、登录
+# 要求、Google AI 方案可用地区）、Google One 帮助（AI Plus 须为可用地区居民、出境或用不受支持的 VPN 时功能可能不可用、
+# 学生优惠排除香港/澳门/突尼斯）、Google AI Studio 可用地区与排障页（须身处支持地区、403 原因）。
+# 用户草稿里的「每 12 个月改一次」已过时（官方现为 90 天）；「几天到两周生效」「ToS 国家最常拦截 AI」
+# 「新注册账号立即绑定」等无官方出处，删去或标待核实。不写节点 / 换 IP / 新号建议，不放 FAQPage。
+GUIDE_GOOGLE_AI_REGION: dict = {
+    "slug": "google-ai-region-not-available",
+    "topic": ("AI 订阅", "AI plans"),
+    "layout": "prose",
+    "cat": "ai",
+    "icon": "ai",
+    "published": "2026-12-07",
+    "verified": "2026-12-07",
+    "h1": (
+        "Google AI 提示地区不可用：分清所在地、服务条款国家与 Google Play 国家",
+        "Google AI \"Not Available in Your Country\": Location, Terms Country and Play Country",
+    ),
+    "seo_title": (
+        "Google AI 地区不可用：三种地区怎么查 · 羊毛情报局",
+        "Google AI Not Available in Your Country? Three Settings",
+    ),
+    "desc": (
+        "Gemini、Google AI 方案或 AI Studio 提示所在国家/地区不可用时，涉及三样东西：你当前所在的位置、Google 账号"
+        "关联的服务条款国家、Google Play 国家。本文按 Google 官方页面写清三者各管什么、怎么查、怎么申请更正，以及"
+        "Play 国家 90 天才能改一次的限制。",
+        "Gemini, Google AI plans or AI Studio not available? Three settings are involved: your location, your account's "
+        "terms country and your Play country. How to check each.",
+    ),
+    "kicker": ("AI 订阅 · 地区", "AI PLANS · REGION"),
+    "crumb": ("Google AI 地区不可用", "Google AI region not available"),
+    "lead": (
+        "订 Google AI Pro、打开 Gemini 或 Google AI Studio 时看到「所在国家/地区不可用」，很多人第一反应是查网络。"
+        "其实 Google 账号身上至少挂着三样和地区有关的设置：你此刻所在的位置、账号关联的服务条款国家、Google Play "
+        "国家。它们互不联动，改了一个不会带动另外两个。下面先讲清各自管什么，再讲怎么查、哪些能按官方流程更正。",
+        "When Google AI Pro, Gemini or Google AI Studio says it isn't available in your country, most people look at "
+        "their connection first. A Google Account actually carries at least three region settings: where you are "
+        "right now, the country your account is associated with in the Terms of Service, and your Google Play "
+        "country. They don't move together, and changing one leaves the other two alone. This page covers what each "
+        "one controls, how to check it, and which ones Google lets you correct.",
+    ),
+    "read_note": (
+        "Google 隐私权与条款、Google Play、Gemini、Google One 与 Google AI Studio 官方页面，2026-12-07 读取；未写明的"
+        "标待核实。",
+        "Google's official Privacy & Terms, Google Play, Gemini, Google One and Google AI Studio pages, read 7 Dec "
+        "2026; anything not stated there is marked unverified.",
+    ),
+    "meta_note": ("Google 官方页面", "Google official pages"),
+    "jump_aria": ("本页目录", "On this page"),
+    "about": ("Google 账号关联地区与 Google AI 服务可用性", "Google Account region and Google AI availability"),
+    "card": {
+        "icon": "ai",
+        "kicker": ("AI 订阅排障", "AI PLANS TROUBLESHOOTING"),
+        "title": (
+            "Google AI 地区不可用：三种地区怎么分",
+            "Google AI not available: three region settings",
+        ),
+        "desc": (
+            "所在地、服务条款国家、Play 国家各管什么、怎么查 →",
+            "Location, terms country and Play country, and how to check →",
+        ),
+    },
+    "sections": [
+        {
+            "key": "answer",
+            "short": ("先说结论", "Answer"),
+            "h2": ("先说结论：三个地区互不联动", "The short answer: three settings that don't move together"),
+            "blocks": [
+                {
+                    "t": "answer",
+                    "rows": [
+                        {
+                            "k": ("是什么", "What it is"),
+                            "v": (
+                                "Google 会看你所在的位置、账号关联的服务条款国家和 Google Play 国家；三者各管一摊，"
+                                "具体哪项服务看哪一个，Google 没有公开完整对照。",
+                                "Google looks at where you are, the country tied to your account in its Terms of "
+                                "Service, and your Google Play country. Each covers different things, and Google "
+                                "doesn't publish a full map of which service checks which.",
+                            ),
+                        },
+                        {
+                            "k": ("先查", "Check first"),
+                            "v": (
+                                "登录后打开 Google 服务条款页，看「国家/地区版本」；再对照这项服务的官方可用地区名单。",
+                                "Sign in and open Google's Terms of Service to read the Country version line, then "
+                                "compare it with the service's official list of available countries.",
+                            ),
+                        },
+                        {
+                            "k": ("能改什么", "What you can change"),
+                            "v": (
+                                "服务条款国家与实际居住地不符时，可提交 Google 的更正申请；Google Play 国家须人在当地、"
+                                "有当地付款方式，且每次更改至少间隔 90 天。",
+                                "If the terms country doesn't match where you live, you can ask Google to correct "
+                                "it. A Play country change needs you to be there with a local payment method, and "
+                                "changes must be at least 90 days apart.",
+                            ),
+                        },
+                    ],
+                },
+            ],
+        },
+        {
+            "key": "layers",
+            "short": ("三种地区", "Three settings"),
+            "h2": ("三种「地区」各管什么", "What each region setting controls"),
+            "blocks": [
+                {
+                    "t": "list",
+                    "items": [
+                        {
+                            "b": ("你当前所在的位置", "Where you are right now"),
+                            "text": (
+                                "Google AI Studio 的说明写明须身处支持的国家或地区；Google One 也提醒，只在部分国家提供"
+                                "的功能，出境旅行或使用不受支持的 VPN 时可能用不了。未登录时，服务条款的国家/地区版本"
+                                "同样按你使用服务时所在的地点确定。",
+                                "Google AI Studio says you must be located in a supported region. Google One warns "
+                                "that features offered only in some countries may not work if you travel abroad or "
+                                "use an unsupported VPN. When you are signed out, the Terms of Service country "
+                                "version is also set by where you are using Google services.",
+                            ),
+                        },
+                        {
+                            "b": ("服务条款国家（账号关联地区）", "Terms of Service country (account region)"),
+                            "text": (
+                                "Google 用它决定由哪家关联公司向你提供服务并处理你的信息、适用哪个版本的条款，以及当地"
+                                "的区域性要求。一般而言，欧洲经济区和瑞士由 Google Ireland Limited 提供，其他地区由 "
+                                "Google LLC 提供。",
+                                "Google uses it to decide which affiliate provides the services and processes your "
+                                "information, which version of the terms applies, and which region-specific "
+                                "requirements apply. Generally that's Google Ireland Limited for the European "
+                                "Economic Area and Switzerland, and Google LLC everywhere else.",
+                            ),
+                        },
+                        {
+                            "b": ("Google Play 国家", "Google Play country"),
+                            "text": (
+                                "决定你在 Play 商店和应用里看到的内容；Google Play 余额、Play 积分和通过 Play 付费的订阅"
+                                "都挂在这个国家的付款资料下。",
+                                "It decides what you see in the Play Store and in apps. Your Google Play balance, "
+                                "Play Points and subscriptions paid through Play sit under that country's payments "
+                                "profile.",
+                            ),
+                        },
+                    ],
+                },
+                {
+                    "t": "tip",
+                    "icon": "info",
+                    "title": ("改 Play 国家不等于改账号地区", "Changing Play country isn't changing the account region"),
+                    "text": (
+                        "Google Play 国家和服务条款国家是两套设置，官方帮助页分开写，更改方式也不同。",
+                        "Your Google Play country and your Terms of Service country are separate settings. Google "
+                        "documents them on different pages, and they change in different ways.",
+                    ),
+                },
+            ],
+        },
+        {
+            "key": "check",
+            "short": ("怎么查", "How to check"),
+            "h2": ("怎么查自己的三个地区", "How to check all three"),
+            "blocks": [
+                {
+                    "t": "list",
+                    "items": [
+                        {
+                            "b": ("服务条款国家", "Terms of Service country"),
+                            "text": (
+                                "登录要查的那个账号，打开 policies.google.com/terms，页面顶部「国家/地区版本」后面写的"
+                                "就是账号关联的国家或地区。同时登录多个账号时，先确认当前是哪一个。",
+                                "Sign in to the account, open policies.google.com/terms and read the Country "
+                                "version line near the top. If several accounts are signed in, make sure the right "
+                                "one is active.",
+                            ),
+                        },
+                        {
+                            "b": ("Google Play 国家", "Google Play country"),
+                            "text": (
+                                "安卓手机打开 Play 商店，右上角头像 > 设置 > 常规 > 帐号和设备偏好设置 > 国家/地区和"
+                                "个人资料（中文菜单名以手机实际显示为准）。",
+                                "On Android, open the Play Store, tap your profile icon, then Settings > General > "
+                                "Account and device preferences > Country and profiles.",
+                            ),
+                        },
+                        {
+                            "b": ("付款资料国家", "Payments profile country"),
+                            "text": (
+                                "电脑登录 payments.google.com，进入设置，在「付款资料」下看国家/地区；Google Play 帮助"
+                                "说这里显示的就是当前的 Play 国家。",
+                                "Sign in at payments.google.com, open Settings and find Country/Region under "
+                                "Payments profile. Google Play Help says this shows your current Play country.",
+                            ),
+                        },
+                    ],
+                },
+            ],
+        },
+        {
+            "key": "tos",
+            "short": ("服务条款国家", "Terms country"),
+            "h2": ("服务条款国家怎么定、怎么申请更正", "How the terms country is set, and how to correct it"),
+            "blocks": [
+                {
+                    "t": "list",
+                    "items": [
+                        {
+                            "b": ("新账号", "New accounts"),
+                            "text": (
+                                "按创建 Google 账号时所在的地区关联。",
+                                "Associated with the region where the account was created.",
+                            ),
+                        },
+                        {
+                            "b": ("满一年的账号", "Accounts a year or older"),
+                            "text": (
+                                "按你通常使用 Google 服务的地区，一般是过去一年里待得最久的地方。经常出差旅行一般不影响；"
+                                "搬到新地区后，大约要一年才会更新。",
+                                "Based on where you usually use Google services, typically where you spent the most "
+                                "time in the past year. Frequent travel generally doesn't change it; after a move it "
+                                "can take about a year to update.",
+                            ),
+                        },
+                        {
+                            "b": ("为什么会和居住地不一致", "Why it can differ from where you live"),
+                            "text": (
+                                "Google 列出的原因包括：工作地和居住地不同、装了 VPN 掩盖 IP 地址、住在边境附近。",
+                                "Google lists a different country of work and residence, a VPN masking your IP "
+                                "address, or living near a border.",
+                            ),
+                        },
+                        {
+                            "b": ("申请更正", "Asking for a correction"),
+                            "text": (
+                                "如果不同意账号关联的地区，可以登录后通过隐私权与条款 FAQ 里的链接（policies.google.com/"
+                                "country-association-form）提交更改请求。官方页面没有写审核要多久、需要什么材料，也没有"
+                                "承诺一定通过（待核实）。",
+                                "If you disagree with your account's region, sign in and submit a request through "
+                                "the link in the Privacy & Terms FAQ (policies.google.com/country-association-form). "
+                                "Google doesn't say how long review takes, what evidence it wants, or that requests "
+                                "will be approved (unverified).",
+                            ),
+                        },
+                    ],
+                },
+                {
+                    "t": "tip",
+                    "icon": "warn",
+                    "title": ("这是更正，不是自选", "It's a correction, not a choice"),
+                    "text": (
+                        "Google 的说法是「如果关联地区与你的居住地不符」，表单用来纠正错误，不是随意挑一个服务更多的国家。",
+                        "Google frames it around a region that doesn't match where you live. The form is for "
+                        "fixing a mistake, not for picking a country with more features.",
+                    ),
+                },
+            ],
+        },
+        {
+            "key": "play",
+            "short": ("Play 国家", "Play country"),
+            "h2": ("Google Play 国家怎么改、改了会怎样", "Changing your Google Play country, and what happens"),
+            "blocks": [
+                {
+                    "t": "list",
+                    "items": [
+                        {
+                            "b": ("前提", "Requirements"),
+                            "text": (
+                                "要设新的国家或地区，你必须身在当地，并有该国家或地区的付款方式。",
+                                "To set up a new country or region, you must be in that location and have a payment "
+                                "method from there.",
+                            ),
+                        },
+                        {
+                            "b": ("90 天间隔", "90-day wait"),
+                            "text": (
+                                "首次设定 Play 国家后至少等 90 天才能更改，之后每次更改也至少间隔 90 天，部分情况还有额外"
+                                "限制。（常见说法「一年只能改一次」是旧规则。）",
+                                "After first setting your Play country you must wait at least 90 days to change it, "
+                                "and at least 90 days between later changes; extra restrictions can apply. (The "
+                                "once-a-year rule you may have read is out of date.)",
+                            ),
+                        },
+                        {
+                            "b": ("家庭组", "Family groups"),
+                            "text": (
+                                "Google 家庭组成员不能更改 Play 国家，要先退出家庭组；家庭组管理员要先删除家庭组。",
+                                "Members of a Google family group can't change their Play country and must leave "
+                                "the group first; a family manager must delete the group.",
+                            ),
+                        },
+                        {
+                            "b": ("余额、积分与订阅", "Balance, points and subscriptions"),
+                            "text": (
+                                "旧国家的 Play 余额留在旧国家，改回去才能用；Play 积分清零、等级不继承；现有订阅仍挂在旧"
+                                "付款资料上，要在新国家用须先取消再重新订阅，部分订阅在新国家可能不提供。",
+                                "Your old country's Play balance stays there and works again only if you switch "
+                                "back; Play Points are lost and your level doesn't carry over; existing "
+                                "subscriptions stay on the old payments profile, so you cancel and resubscribe to use "
+                                "them in the new country, and some may not be offered there.",
+                            ),
+                        },
+                        {
+                            "b": ("生效时间", "How long it takes"),
+                            "text": ("资料更新最长可能要 48 小时。", "The profile can take up to 48 hours to update."),
+                        },
+                    ],
+                },
+            ],
+        },
+        {
+            "key": "lists",
+            "short": ("各服务名单", "Service lists"),
+            "h2": ("各项服务的可用地区要分开看", "Each service has its own country list"),
+            "lead": (
+                "以下名单取自各服务的官方页面（2026-12-07 读取），会随时调整，以页面为准。",
+                "These lists come from each service's official page (read 7 Dec 2026) and change over time.",
+            ),
+            "blocks": [
+                {
+                    "t": "list",
+                    "items": [
+                        {
+                            "b": ("Gemini 网页版", "Gemini web app"),
+                            "text": (
+                                "官方写明覆盖 230 多个国家和地区，名单含香港、澳门、台湾；中国大陆标注为仅限 Workspace。"
+                                "手机 App 的可用地区另有一页。个人账号须满 13 岁（或当地规定年龄）。",
+                                "Google says it covers over 230 countries and territories, including Hong Kong, "
+                                "Macau and Taiwan; mainland China is listed as Workspace only. The mobile app has "
+                                "its own list. Personal accounts must be 13 or the local minimum age.",
+                            ),
+                        },
+                        {
+                            "b": ("Google AI Plus / Pro / Ultra", "Google AI Plus / Pro / Ultra"),
+                            "text": (
+                                "Gemini 帮助页分别列出三档方案的可用地区，名单含香港、澳门、台湾，不含中国大陆。AI Plus "
+                                "的 Google One 帮助页写明须为可用地区的居民。从可用地区去到不可用地区时，Ultra 要回到可用"
+                                "地区才能升级或使用。",
+                                "Gemini Help lists the countries for each plan; the lists include Hong Kong, Macau and "
+                                "Taiwan but not mainland China. Google One's AI Plus page says you must be a resident "
+                                "of an available country. If you travel to a country without Ultra, you can't upgrade "
+                                "or use it until you return.",
+                            ),
+                        },
+                        {
+                            "b": ("Google AI Studio 与 Gemini API", "Google AI Studio and Gemini API"),
+                            "text": (
+                                "有单独的可用地区名单，目前不含香港、澳门与中国大陆。打开 AI Studio 报 403 Access "
+                                "Restricted 时，官方列出的原因有：所在地区不受支持或经 VPN/代理绕到不受支持的地区、账号"
+                                "服务条款问题、浏览器里同时登录多个账号；另须满 18 岁。",
+                                "It has its own list, which currently excludes Hong Kong, Macau and mainland China. "
+                                "For a 403 Access Restricted error, Google lists an unsupported region or VPN/proxy "
+                                "routing through one, a Terms of Service issue, or several accounts signed in at "
+                                "once; you also need to be 18 or over.",
+                            ),
+                        },
+                        {
+                            "b": ("学生优惠", "Student offers"),
+                            "text": (
+                                "Google One 学生优惠要求就读院校位于 AI Plus 与 AI Pro 的可用地区，但排除香港、澳门和"
+                                "突尼斯。",
+                                "Google One student offers need a school in a country where AI Plus and AI Pro are "
+                                "available, excluding Hong Kong, Macau and Tunisia.",
+                            ),
+                        },
+                    ],
+                },
+            ],
+        },
+        {
+            "key": "caution",
+            "short": ("提醒与待核实", "Caveats"),
+            "h2": ("提醒与待核实", "Caveats and open questions"),
+            "blocks": [
+                {
+                    "t": "list",
+                    "items": [
+                        {
+                            "b": ("哪项服务看哪个地区", "Which service checks which setting"),
+                            "text": (
+                                "Google 没有公布 Gemini 或 Google AI 方案具体按所在地、服务条款国家还是 Play 国家判断"
+                                "资格，网上「服务条款国家才是关键」一类说法没有官方出处，待核实。",
+                                "Google doesn't say whether Gemini or the Google AI plans decide eligibility by "
+                                "location, terms country or Play country. Claims that the terms country is what "
+                                "matters have no official source; unverified.",
+                            ),
+                        },
+                        {
+                            "b": ("更正申请的时长", "Correction timing"),
+                            "text": (
+                                "提交后多久有结果、会不会要求证明材料，官方页面未写，待核实。",
+                                "How long a correction takes, and whether proof is requested, isn't stated; "
+                                "unverified.",
+                            ),
+                        },
+                        {
+                            "b": ("条款与当地法律", "Terms and local law"),
+                            "text": (
+                                "账号地区关系到适用哪国的条款与隐私规则，请按真实居住地填写，并遵守当地法律与 Google 条款。",
+                                "Your account region decides which terms and privacy rules apply. Give your real "
+                                "country of residence and follow local law and Google's terms.",
+                            ),
+                        },
+                        {
+                            "b": ("菜单名", "Menu names"),
+                            "text": (
+                                "Play 商店路径按 Google 英文帮助页写，中文系统里的显示名可能不同。",
+                                "The Play Store path follows Google's English help page; names can differ by "
+                                "language and app version.",
+                            ),
+                        },
+                    ],
+                },
+            ],
+        },
+        {
+            "key": "related",
+            "short": ("站内相关", "Related"),
+            "h2": ("站内相关", "Related on this site"),
+            "blocks": [
+                {
+                    "t": "p",
+                    "text": (
+                        "已经订了 Google AI Pro 或 Ultra，可以看看方案里每月附带的 Google Cloud 额度怎么领；想先找不受这些"
+                        "限制的免费模型额度，看免费 AI API 那篇。",
+                        "If you already pay for Google AI Pro or Ultra, see how to claim the monthly Google Cloud "
+                        "credit that comes with it. For free model credits elsewhere, see the free AI API guide.",
+                    ),
+                },
+                {
+                    "t": "links",
+                    "items": [
+                        {
+                            "kind": "guide",
+                            "slug": "google-ai-plan-api-credits",
+                            "kicker": ("AI 订阅指南", "AI PLANS HOW-TO"),
+                            "title": (
+                                "Google AI 订阅里藏的 API 额度：每月 $10–$100",
+                                "Google AI plans' hidden API credits: $10–$100 a month",
+                            ),
+                            "desc": (
+                                "各档金额、AI Studio 领取步骤与 12 个月到期 →",
+                                "Amounts by plan, claiming in AI Studio and expiry →",
+                            ),
+                        },
+                        {
+                            "kind": "guide",
+                            "slug": "free-ai-api-credits",
+                            "kicker": ("2026 免费 AI API 额度", "2026 FREE AI API CREDITS"),
+                            "title": (
+                                "9 家模型与搜索 API：免卡 5 家、需卡或实名 4 家",
+                                "9 APIs, with or without a card",
+                            ),
+                            "desc": (
+                                "逐家写清额度、绑卡与有效期 →",
+                                "Allowances, card checks and expiry →",
+                            ),
+                        },
+                    ],
+                },
+            ],
+        },
+        {
+            "key": "sources",
+            "short": ("来源与参考", "Sources"),
+            "h2": ("来源与参考", "Sources"),
+            "blocks": [
+                {
+                    "t": "refs",
+                    "items": [
+                        {
+                            "href": "https://policies.google.com/faq",
+                            "kicker": ("Google 隐私权与条款", "Google Privacy & Terms"),
+                            "title": ("Why is my account associated with a region?", "Why is my account associated with a region?"),
+                            "desc": (
+                                "账号关联地区的用途、判定规则与更正申请入口。",
+                                "What the account region is for, how it's set and where to ask for a change.",
+                            ),
+                        },
+                        {
+                            "href": "https://policies.google.com/terms",
+                            "kicker": ("Google 隐私权与条款", "Google Privacy & Terms"),
+                            "title": ("Google 服务条款", "Google Terms of Service"),
+                            "desc": (
+                                "「国家/地区版本」一行与未登录时的判定方式。",
+                                "The Country version line and how it's set when signed out.",
+                            ),
+                        },
+                        {
+                            "href": "https://support.google.com/googleplay/answer/7431675?hl=en",
+                            "kicker": ("Google Play 帮助", "Google Play Help"),
+                            "title": ("How to change your Google Play country", "How to change your Google Play country"),
+                            "desc": (
+                                "90 天间隔、当地付款方式、家庭组限制与余额、积分、订阅的去向。",
+                                "The 90-day wait, local payment, family groups, and balance, points and subscriptions.",
+                            ),
+                        },
+                        {
+                            "href": "https://support.google.com/gemini/answer/13575153?hl=en",
+                            "kicker": ("Gemini 帮助", "Gemini Apps Help"),
+                            "title": ("Where you can use the Gemini web app", "Where you can use the Gemini web app"),
+                            "desc": ("Gemini 网页版支持的语言与国家和地区。", "Supported languages and countries for the web app."),
+                        },
+                        {
+                            "href": "https://support.google.com/gemini/answer/13278668?hl=en",
+                            "kicker": ("Gemini 帮助", "Gemini Apps Help"),
+                            "title": ("What you need to sign in to Gemini Apps", "What you need to sign in to Gemini Apps"),
+                            "desc": ("账号类型、年龄要求与登录失败的提示。", "Account types, age rules and sign-in errors."),
+                        },
+                        {
+                            "href": "https://support.google.com/gemini/answer/16275805?hl=en",
+                            "kicker": ("Gemini 帮助", "Gemini Apps Help"),
+                            "title": ("Gemini Apps limits & feature availability", "Gemini Apps limits & feature availability"),
+                            "desc": (
+                                "Google AI Plus、Pro、Ultra 各自的可用地区与年龄要求。",
+                                "Where Google AI Plus, Pro and Ultra are available, and age rules.",
+                            ),
+                        },
+                        {
+                            "href": "https://support.google.com/googleone/answer/16548195?hl=en",
+                            "kicker": ("Google One 帮助", "Google One Help"),
+                            "title": ("Get a Google AI Plus membership", "Get a Google AI Plus membership"),
+                            "desc": ("须为可用地区居民的资格要求。", "The requirement to live in an available country."),
+                        },
+                        {
+                            "href": "https://support.google.com/googleone/answer/16105039?hl=en",
+                            "kicker": ("Google One 帮助", "Google One Help"),
+                            "title": ("Google One benefit restrictions", "Google One benefit restrictions"),
+                            "desc": (
+                                "出境旅行或使用不受支持的 VPN 时，地区限定功能可能不可用。",
+                                "Country-limited features may not work abroad or over an unsupported VPN.",
+                            ),
+                        },
+                        {
+                            "href": "https://support.google.com/googleone/answer/17422238?hl=en",
+                            "kicker": ("Google One 帮助", "Google One Help"),
+                            "title": ("Claim a Google One student offer", "Claim a Google One student offer"),
+                            "desc": ("学生优惠的地区要求与排除地区。", "Where student offers apply and the exclusions."),
+                        },
+                        {
+                            "href": "https://ai.google.dev/gemini-api/docs/available-regions",
+                            "kicker": ("Google AI for Developers", "Google AI for Developers"),
+                            "title": (
+                                "Available regions for Google AI Studio and Gemini API",
+                                "Available regions for Google AI Studio and Gemini API",
+                            ),
+                            "desc": ("AI Studio 与 Gemini API 的可用地区名单。", "Where AI Studio and the Gemini API work."),
+                        },
+                        {
+                            "href": "https://ai.google.dev/gemini-api/docs/troubleshoot-ai-studio",
+                            "kicker": ("Google AI for Developers", "Google AI for Developers"),
+                            "title": ("Troubleshoot Google AI Studio", "Troubleshoot Google AI Studio"),
+                            "desc": (
+                                "403 Access Restricted 的原因与访问要求。",
+                                "Causes of 403 Access Restricted and the access requirements.",
+                            ),
+                        },
+                    ],
+                },
+            ],
+        },
+    ],
+    "cta": {
+        "main": ("看全部 AI 优惠", "All AI deals"),
+        "deal": ("相关详情", "Related details"),
+        "home": ("回首页", "Home"),
+    },
+    "modified": "2026-12-07",
+}

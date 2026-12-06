@@ -90,6 +90,7 @@ GUIDE_SLUGS = (
     "esim-pdp-authentication-failure",
     "fix-esim-activation-errors-3-8-timeout",
     "free-test-esim-qr-codes",
+    "google-ai-region-not-available",
 )
 
 # 2026-12-05 手机写作入口：content/guides/*.md（Pages CMS 写入）排在手写指南之后，见 md_guides.py。
