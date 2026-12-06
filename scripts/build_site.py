@@ -108,8 +108,10 @@ from i18n import (  # noqa: E402
     ascii_punct,
     CAT_EN,
     COST_EN,
+    GUIDE_TOPCASHBACK_ASDA_UK,
     GUIDE_TOPCASHBACK_LEBARA_UK,
     GUIDE_TOPCASHBACK_LYCA_US,
+    GUIDE_OPENAI_API_CREDITS,
     GUIDE_WISE_WISETAG,
     GUIDE_WORKSPACE_TR_DOMAIN,
     GUIDE_CLOUD_FREE_COMPARE,
@@ -124,7 +126,7 @@ from i18n import (  # noqa: E402
     short_date_en,
     upair,
 )
-from check_schema import check_jsonld, expected_howto, expected_offer  # noqa: E402
+from check_schema import check_jsonld, expected_article, expected_offer  # noqa: E402
 from eligibility import eligibility_entries, unknown_platforms  # noqa: E402
 
 # 英文版页面：/en/index.html（纯英文 DOM），中文首页 /index.html（纯中文 DOM）。
@@ -2857,28 +2859,33 @@ def render_deal_page(deal: dict, en: dict, lang: str, today, en_map: dict, relat
 
     # 2026-12-05 GSC「商家信息」报错：优惠详情页不是在售商品，不再输出 Product / Offer
     # （以前是 price 0、没有运费 / 退货政策，Merchant listings 一律判错）。
-    # 保留 WebPage（name / description）+ BreadcrumbList + HowTo。
-    # HowTo：只要这一条有参与步骤就额外输出一份；已归档条目不再输出（2026-12-05 审计：
-    # 活动已结束，「怎么参加」的步骤不再成立。Google 自 2023-09 起已不展示 HowTo 富结果，
-    # 进行中条目是否也去掉待站长定）。
-    # step 里的 text 用同一条清洗过的步骤文案；整段 JSON 最后统一把 `</` 转成 `<\/`，
-    # 所以步骤里出现 `</script>` 之类也不会提前结束 JSON-LD 块。
-    howto_steps = [re.sub(r"\s+", " ", str(s)).strip() for s in steps if str(s).strip()]
-    if howto_steps and not expired:
-        ld.append(
-            {
-                "@context": "https://schema.org",
-                "@type": "HowTo",
-                "name": title_text,
-                "description": desc,
-                "inLanguage": "en" if is_en else "zh-CN",
-                "mainEntityOfPage": canon,
-                "step": [
-                    {"@type": "HowToStep", "position": i, "text": text}
-                    for i, text in enumerate(howto_steps, start=1)
-                ],
-            }
-        )
+    # 2026-12-06 站长确认：全站不卖东西，彻底不出现 Product；详情页由 HowTo 改为
+    # Article（Google 2023-09 已下线 HowTo 富结果），让每条优惠以「编辑文章」的语义
+    # 参与索引，author / publisher 沿用指南页的 Organization 写法。已归档条目也输出，
+    # 因为页面本身仍然是一篇可读的优惠记录。
+    ld.append(
+        {
+            "@context": "https://schema.org",
+            "@type": "Article",
+            "@id": canon + "#article",
+            "headline": title_text,
+            "description": desc,
+            "inLanguage": "en" if is_en else "zh-CN",
+            "datePublished": added_day(deal, today),
+            "dateModified": lastmod_of(deal, added_day(deal, today)),
+            "author": {"@type": "Organization", "name": site_name, "url": SITE_URL},
+            "publisher": {
+                "@type": "Organization",
+                "name": site_name,
+                "url": SITE_URL,
+                "logo": {"@type": "ImageObject", "url": SITE_URL + "assets/favicon-192.png"},
+            },
+            "image": [og_image],
+            "mainEntityOfPage": {"@type": "WebPage", "@id": canon},
+            "isPartOf": {"@type": "WebSite", "@id": SITE_WEB_ID},
+            "articleSection": cat_plain,
+        }
+    )
     jsonld = json.dumps(ld, ensure_ascii=False, indent=2).replace("</", "<\\/")
 
     archive_html = ""
@@ -3668,6 +3675,18 @@ _TITLE_CUT_BEFORE = re.compile(
     re.I,
 )
 _TITLE_DANGLING_ZH = "每第约近最共各按满至从于在为的了个次天月年元"
+# 2026-12-06 审计 M2：金额与单位不能被切开。英文的「up to JPY」「invest GBP」是
+# 币种代码被单独留在标题尾部；中文的「最高2万」是量词留在尾部、单位被切掉。
+# 这里只做尾部分类，真正的收口救回在 short_title(avoid_risky=True) / titled()。
+_TITLE_CUR_SYMBOLS = "$€£¥₩₹฿₫₱₪₺₽"
+_TITLE_CUR_CODES = (
+    "USD|JPY|KRW|EUR|GBP|HKD|AUD|CAD|SGD|NZD|CHF|CNY|TWD|THB|MYR|INR|AED|SAR|QAR"
+    "|SEK|NOK|DKK|PLN|BRL|MXN|ZAR|TRY|IDR|PHP|VND|NTD|HUF|CZK|ILS|EGP|PKR"
+)
+_TITLE_CUR = "[" + _TITLE_CUR_SYMBOLS + "]"
+_TITLE_CUR_AMOUNT = re.compile(r"(?:(?:" + _TITLE_CUR_CODES + r")\s?|" + _TITLE_CUR + r")\s?\d[\d.,]*")
+_TITLE_CUR_AMOUNT_END = re.compile(_TITLE_CUR_AMOUNT.pattern + r"$")
+_TITLE_WEIGHT_ZH = "万亿億千百萬"
 _SHORT_TITLES: dict[tuple[str, str], str] = {}
 
 
@@ -3691,7 +3710,35 @@ def _is_cjk(ch: str) -> bool:
     return bool(ch) and unicodedata.east_asian_width(ch) in "WF" and ch not in _TITLE_OPENERS + "）)】]」』”" + _TITLE_SEPS
 
 
-def short_title(text: str, is_en: bool, limit: float | None = None) -> str:
+def _title_tail_risky(piece: str, is_en: bool) -> bool:
+    """标题尾部是不是半截金额 / 孤立币种：这种收口宁可再往上找一个完整断点。"""
+    p = piece.rstrip(_TITLE_TRIM)
+    if not p:
+        return False
+    # 孤立的币种代码："up to JPY"、"invest GBP"；"0 KRW" 前面有数字，是完整金额
+    m = re.search(r"\b(" + _TITLE_CUR_CODES + r")$", p)
+    if m:
+        return not re.search(r"\d[\d.,]*\s*$", p[: m.start()])
+    if p[-1] in _TITLE_CUR_SYMBOLS:
+        return True
+    if _TITLE_CUR_AMOUNT_END.search(p):
+        return False
+    money = bool(re.search(_TITLE_CUR + r"|\b(?:" + _TITLE_CUR_CODES + r")\b", p))
+    if not is_en and p[-1] in _TITLE_WEIGHT_ZH:
+        # "C$10万" 是完整的；"最高2万" 不是
+        return not re.search(
+            r"(?:[A-Z]{0,3}" + _TITLE_CUR + r"|\b(?:" + _TITLE_CUR_CODES + r")\s?)\d[\d.,]*" + p[-1] + r"$", p
+        )
+    # 裸数字结尾（前面不是字母数字，排除优惠码 ALBA35 这类）：只有同一句里出现
+    # 过币种时才当作金额半截，避免把「RPM 100」「V4.1」这类型号误判。
+    if re.search(r"(?<![A-Za-z0-9])\d[\d.,]*$", p):
+        return money and not _TITLE_CUR_AMOUNT_END.search(p)
+    return False
+
+
+def short_title(
+    text: str, is_en: bool, limit: float | None = None, avoid_risky: bool = False, natural_only: bool = False
+) -> str:
     """把详情页标题收短到 limit（默认 _TITLE_MAX）以内（标点 / 词边界收口，括号成对）；本来就短的原样返回。"""
     text = re.sub(r"\s+", " ", str(text or "")).strip()
     if limit is None:
@@ -3732,10 +3779,19 @@ def short_title(text: str, is_en: bool, limit: float | None = None) -> str:
         piece = _title_tidy(text[:cut], is_en)
         if not piece or _title_width(piece, is_en) > limit or not _desc_balanced(piece):
             return ""
-        # 不留半截数量：「for 7 days in 52」「…Flash每」这种收口宁可不要
+        # 不留半截数量：「for 7 days in 52」「…Flash每」这种收口宁可不要；
+        # 但「JPY 20,000」「$500」是完整金额，尾部数字前面有币种代码/符号时放行。
         if is_en and re.search(r"\s[\d.,]+$", piece):
-            return ""
+            if not re.search(r"(?:" + _TITLE_CUR_CODES + r")\s?\d[\d.,]*$", piece) and not re.search(
+                _TITLE_CUR + r"\d[\d.,]*$", piece
+            ):
+                return ""
         if not is_en and piece[-1] in _TITLE_DANGLING_ZH:
+            return ""
+        # 救回收口：只接受完整金额/单位的尾部，且不能停在「GLM」后被数字接着的半个型号上
+        if avoid_risky and _title_tail_risky(piece, is_en):
+            return ""
+        if avoid_risky and re.match(r"\s*\d", text[cut:]):
             return ""
         return piece
 
@@ -3750,11 +3806,14 @@ def short_title(text: str, is_en: bool, limit: float | None = None) -> str:
     clause = best(clause_cuts)
     word = best(word_cuts + clause_cuts)
     # 短语边界凑不出上限的一半（只剩品牌名）时，英文再放宽到任意空格；
-    # 中文在两个汉字之间硬切容易切开词（「2万日|元」），只在连 40% 都凑不出来时才用
-    if is_en and _title_width(word, is_en) < limit * 0.5:
-        word = best(word_cuts + clause_cuts + loose_cuts)
-    if not is_en and _title_width(word, is_en) < limit * 0.4:
-        word = best(word_cuts + clause_cuts + char_cuts)
+    # 中文在两个汉字之间硬切容易切开词（「2万日|元」），只在连 40% 都凑不出来时才用。
+    # natural_only 是「金额救回」专用：只认标点 / 空格断点，不用汉字硬切，
+    # 免得从「最高2万」救成「…同济每周1亿、北」这种更碎的半句。
+    if not natural_only:
+        if is_en and _title_width(word, is_en) < limit * 0.5:
+            word = best(word_cuts + clause_cuts + loose_cuts)
+        if not is_en and _title_width(word, is_en) < limit * 0.4:
+            word = best(word_cuts + clause_cuts + char_cuts)
     # 优先在标点处收口（整段语义完整）；标点收口比按词收口少掉四分之一以上信息时改用按词收口，
     # 免得只剩品牌名（「Bank of China UnionPay credit cards」丢了「3% cashback」）
     if clause and _title_width(clause, is_en) >= 0.75 * _title_width(word, is_en):
@@ -3778,6 +3837,14 @@ def titled(body_full: str, is_en: bool, cap: float | None = None) -> str:
         cap = _TITLE_MAX["en" if is_en else "zh"]
     budget = cap - _title_width(_suffix(is_en), is_en)
     body = short_title(body_full, is_en, budget)
+    # 预算内收口切在金额/单位中间时，放宽到整条上限再找一个完整断点；找得到就
+    # 优先保住完整金额（必要时让出品牌后缀），找不到再按原样收。
+    if body and _title_tail_risky(body, is_en):
+        alt = short_title(body_full, is_en, cap, avoid_risky=True, natural_only=True)
+        if alt and _title_width(alt, is_en) >= 0.75 * _title_width(body, is_en):
+            if _title_width(alt, is_en) + _title_width(_suffix(is_en), is_en) <= cap:
+                return alt + _suffix(is_en)
+            return alt
     if _title_width(body, is_en) <= budget and _title_width(body, is_en) >= 0.6 * min(
         budget, _title_width(re.sub(r"\s+", " ", body_full).strip(), is_en)
     ):
@@ -5090,9 +5157,9 @@ def order_category_deals(deals: list[dict], slug: str, today=None) -> list[dict]
 # 2026-12-03 晚：一份分类可以挂多篇（eSIM / bank 同时挂两篇 TopCashback 提醒卡），
 # 所以值统一写成列表（顺序即页面上从上到下的顺序）。
 CAT_GUIDE_SLUGS = {
-    "esim": ("free-esim-trials", "topcashback-lyca-mobile-us", "topcashback-lebara-uk-esim"),
-    "bank": ("change-wise-wisetag", "maya-referral-dito", "sendwave-uk-maya-first-transfer", "topcashback-lyca-mobile-us", "topcashback-lebara-uk-esim"),
-    "ai": ("free-ai-api-credits", "opencode-free-models", "google-ai-plan-api-credits", "ai-startup-credits", "wajo-og-fo-invite"),
+    "esim": ("free-esim-trials", "topcashback-lyca-mobile-us", "topcashback-lebara-uk-esim", "topcashback-asda-mobile-uk-esim"),
+    "bank": ("change-wise-wisetag", "maya-referral-dito", "sendwave-uk-maya-first-transfer", "topcashback-lyca-mobile-us", "topcashback-lebara-uk-esim", "topcashback-asda-mobile-uk-esim"),
+    "ai": ("free-ai-api-credits", "opencode-free-models", "google-ai-plan-api-credits", "ai-startup-credits", "wajo-og-fo-invite", "chatgpt-subscription-api-credits"),
     "cloud": ("google-workspace-turkey-domain", "alwaysdata-free-plan", "cloud-free-tier-comparison"),
     "software": ("winxdvd-christmas-giveaway",),
     "crypto": ("makefun-real-earnings",),
@@ -5103,6 +5170,8 @@ GUIDES = {
     "free-ai-api-credits": GUIDE_FREE_AI_API,
     "topcashback-lyca-mobile-us": GUIDE_TOPCASHBACK_LYCA_US,
     "topcashback-lebara-uk-esim": GUIDE_TOPCASHBACK_LEBARA_UK,
+    "topcashback-asda-mobile-uk-esim": GUIDE_TOPCASHBACK_ASDA_UK,
+    "chatgpt-subscription-api-credits": GUIDE_OPENAI_API_CREDITS,
     "google-workspace-turkey-domain": GUIDE_WORKSPACE_TR_DOMAIN,
     "opencode-free-models": GUIDE_OPENCODE_FREE,
     "maya-referral-dito": GUIDE_MAYA_REFERRAL_DITO,
@@ -8851,8 +8920,8 @@ html:not(.js) .module:not(.hot-strip) .pager-bar{{ display: none; }}</style></no
     check_banned_words()
     # 描述体检扩到全部页面类型：首页 / 分类 / 指南 / 汇总 / 归档 / 合规页的 meta description
     check_page_descriptions()
-    # 结构化数据体检：每一段 ld+json 必须是合法 JSON，Offer / HowTo 字段齐全
-    schema_errors = check_jsonld(ROOT, expected_howto(deals, en_map), expected_offer(deals))
+    # 结构化数据体检：每一段 ld+json 必须是合法 JSON；详情页 Article 字段齐全、全站无 Product/Offer
+    schema_errors = check_jsonld(ROOT, expected_article(deals, en_map), expected_offer(deals))
     if schema_errors:
         print("JSON-LD 体检未通过，已停止构建：", file=sys.stderr)
         for line in schema_errors[:20]:

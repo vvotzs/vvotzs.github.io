@@ -98,6 +98,7 @@
     catch (err) { /* 隐私模式存不了：本次会话仍按内存里的选择生效 */ }
     emit();
     syncAnalytics();
+    syncConsent();
     return snapshot();
   }
 
@@ -131,13 +132,49 @@
   }
 
   var gaLoaded = false;
+  var consentDefaulted = false;
+
+  /* Consent Mode v2：默认全部 denied，且必须在任何 gtag('config') 之前入队。
+     放在脚本启动时执行（不等到 loadGA），这样即使这次不加载 GA，队列里也先有
+     default；接受后才 update。gtag.js 是异步注入的，dataLayer 里的顺序就是生效顺序。 */
+  function ensureGtag() {
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
+    if (!consentDefaulted) {
+      consentDefaulted = true;
+      window.gtag("consent", "default", {
+        ad_storage: "denied",
+        ad_user_data: "denied",
+        ad_personalization: "denied",
+        analytics_storage: "denied"
+      });
+    }
+  }
+
+  /* 当前该给 Google 的同意状态：统计按既有口径（同意地区要明确同意，其他地区没选过
+     也允许统计）；广告只有面板里打开过才 granted。 */
+  function consentState() {
+    var ads = !!(state && state.ads === true);
+    return {
+      ad_storage: ads ? "granted" : "denied",
+      ad_user_data: ads ? "granted" : "denied",
+      ad_personalization: ads ? "granted" : "denied",
+      analytics_storage: analyticsAllowed() ? "granted" : "denied"
+    };
+  }
+
+  function syncConsent() {
+    if (!window.gtag) return;
+    window.gtag("consent", "update", consentState());
+  }
 
   /* 只加载一次：gtag.js 异步引入，gtag() 在脚本到位前的调用会进 dataLayer 排队。 */
   function loadGA() {
     if (gaLoaded) return;
+    ensureGtag();
     gaLoaded = true;
-    window.dataLayer = window.dataLayer || [];
-    window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
+    // 先按当前选择 update，再 config：Consent Mode v2 要求 default 在 config 前
+    syncConsent();
     window.gtag("js", new Date());
     window.gtag("config", GA_ID, { send_page_view: true });
     var s = document.createElement("script");
@@ -326,7 +363,9 @@
   });
 
   /* ------------------------------------------------------------ 启动 */
-  /* GA4 先按同意状态决定这一次要不要加载（同意地区又没做过选择的先不加载，首访面板会来问）。 */
+  /* Consent Mode v2：先把 default=denied 入队（必须早于 config），再按同意状态决定
+     这一次要不要加载 GA（同意地区又没做过选择的先不加载，首访面板会来问）。 */
+  ensureGtag();
   syncAnalytics();
 
   /* 首访自动弹出：只有构建时把 CONSENT_REQUIRED 改成 "1"（真的接了统计 / 广告）才会走到这里；

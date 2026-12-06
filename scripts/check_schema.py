@@ -105,22 +105,32 @@ def _types(node: object) -> set[str]:
     return found
 
 
-def _howto_errors(node: dict) -> list[str]:
+def _article_errors(node: dict) -> list[str]:
+    """详情页 Article：GSC 的文章富结果要求 headline / 日期 / 作者 / 发布者 / 主实体。"""
     errs: list[str] = []
-    for key in ("name", "description"):
+    for key in ("headline", "description"):
         if not str(node.get(key) or "").strip():
-            errs.append(f"HowTo 缺字段 {key}")
-    steps = node.get("step")
-    if not isinstance(steps, list) or not steps:
-        return errs + ["HowTo 没有 step 数组"]
-    for i, step in enumerate(steps, start=1):
-        if not isinstance(step, dict):
-            errs.append(f"HowTo 第 {i} 步不是对象")
-            continue
-        if step.get("@type") != "HowToStep":
-            errs.append(f"HowTo 第 {i} 步 @type 不是 HowToStep")
-        if not str(step.get("text") or "").strip():
-            errs.append(f"HowTo 第 {i} 步缺 text")
+            errs.append(f"Article 缺字段 {key}")
+    for key in ("datePublished", "dateModified"):
+        if not re.match(r"^\d{4}-\d{2}-\d{2}$", str(node.get(key) or "")):
+            errs.append(f"Article 的 {key} 不是 YYYY-MM-DD")
+    for key in ("author", "publisher"):
+        org = node.get(key)
+        if (
+            not isinstance(org, dict)
+            or org.get("@type") != "Organization"
+            or not str(org.get("name") or "").strip()
+        ):
+            errs.append(f"Article 的 {key} 不是 Organization 或缺 name")
+    pub = node.get("publisher")
+    if isinstance(pub, dict):
+        logo = pub.get("logo")
+        if not (isinstance(logo, dict) and str(logo.get("url") or "").startswith("https://")):
+            errs.append("Article 的 publisher 缺 https logo")
+    me = node.get("mainEntityOfPage")
+    me_url = me.get("@id") if isinstance(me, dict) else str(me or "")
+    if not str(me_url).startswith("https://"):
+        errs.append("Article 的 mainEntityOfPage 不是完整网址")
     return errs
 
 
@@ -214,14 +224,15 @@ def _walk_type(node: object, wanted: str) -> list[dict]:
 
 def check_jsonld(
     root: Path = ROOT,
-    expected_howto: dict[str, bool] | None = None,
+    expected_article: dict[str, bool] | None = None,
     expected_offer: dict[str, str] | None = None,
 ) -> list[str]:
     """扫全部生成的 HTML，返回错误列表（空列表 = 全部通过）。
 
     expected_offer：保留参数以兼容调用方；2026-12-05 起详情页一律不得有 Product / Offer，不再按免费 / 付费区分。
+    2026-12-06 起详情页必须带 Article（不再是 HowTo）。
     """
-    expected = expected_howto or {}
+    expected = expected_article or {}
     errors: list[str] = []
 
     pages: list[Path] = []
@@ -315,13 +326,15 @@ def check_jsonld(
                     errors.append(f"{rel}：WebPage.mainEntity 仍指向 #product")
             if "WebPage" not in types:
                 errors.append(f"{rel}：缺 WebPage")
-            howtos = [n for node in objects for n in _walk_type(node, "HowTo")]
-            if expected.get(rel) and not howtos:
-                errors.append(f"{rel}：有参与步骤但没有 HowTo 结构化数据")
-            if rel in expected and not expected[rel] and howtos and "dp-note is-archive" in text:
-                errors.append(f"{rel}：已归档条目不应再带 HowTo")
-            for howto in howtos:
-                errors += [f"{rel}：{msg}" for msg in _howto_errors(howto)]
+            # 2026-12-06 站长要求：详情页不再输出 HowTo（Google 已下线 HowTo 富结果），
+            # 统一改成 Article；Product / Offer 继续全站禁止。
+            if "HowTo" in types:
+                errors.append(f"{rel}：详情页不应再带 HowTo 结构化数据")
+            articles = [n for node in objects for n in _walk_type(node, "Article")]
+            if expected.get(rel) and not articles:
+                errors.append(f"{rel}：详情页缺少 Article 结构化数据")
+            for article in articles:
+                errors += [f"{rel}：{msg}" for msg in _article_errors(article)]
             if "BreadcrumbList" not in types:
                 errors.append(f"{rel}：缺 BreadcrumbList")
         elif rel.split("/")[0] in ("about", "privacy", "disclosure") or (
@@ -376,18 +389,13 @@ def check_jsonld(
     return errors
 
 
-def expected_howto(deals: list[dict], en_map: dict) -> dict[str, bool]:
-    """哪些详情页应当带 HowTo：中文看 steps，英文看翻译（缺翻译时回退中文）。
-
-    已归档条目（status == expired）2026-12-05 起不输出 HowTo：值为 False 且不得出现 HowTo。
-    """
+def expected_article(deals: list[dict], en_map: dict) -> dict[str, bool]:
+    """每个详情页（中文 + 英文、在架 + 已归档）都必须带 Article。"""
     out: dict[str, bool] = {}
     for deal in deals:
         deal_id = deal["id"]
-        live = deal.get("status") != "expired"
-        out[f"d/{deal_id}/index.html"] = live and bool(deal.get("steps"))
-        en_steps = en_map.get(deal_id, {}).get("steps") or deal.get("steps")
-        out[f"en/d/{deal_id}/index.html"] = live and bool(en_steps)
+        out[f"d/{deal_id}/index.html"] = True
+        out[f"en/d/{deal_id}/index.html"] = True
     return out
 
 

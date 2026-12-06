@@ -10397,3 +10397,1026 @@ GUIDE_WAJO_OG_FO: dict = {
     },
     "modified": "2026-12-05",
 }
+
+# ---------------------------------------------------------------- 常青指南页：英区 TopCashback × Asda Mobile eSIM（2026-12-06）
+# 结构与 Tone 完全沿用前两篇 TopCashback 实操（GUIDE_TOPCASHBACK_LYCA_US / GUIDE_TOPCASHBACK_LEBARA_UK）：
+# 先说结论 → 注册 TCB → 比价渠道下单 → 结算选 eSIM → 保号/漫游 → 追踪申诉 → 接着看。
+# 事实只取 Asda Mobile 官方页（£5/3GB 套餐、eSIM 结算选项、Wi-Fi Calling、180 天保号、World Group 1 漫游）
+# 与 TopCashback 英区 Confused.com Sim Only 商家页（SIM Purchase £14）；社区口径（追踪时长、审核 2–4 个月）单独标注。
+GUIDE_TOPCASHBACK_ASDA_UK: dict = {
+    "slug": "topcashback-asda-mobile-uk-esim",
+    "topic": ("返现与返利", "Cashback"),
+    "layout": "prose",
+    "cat": "esim",
+    "icon": "esim",
+    "published": "2026-12-06",
+    "verified": "2026-12-06",
+    "h1": (
+        "英区 TopCashback × Asda Mobile：£5 的 3GB eSIM，返 £14 后净约 £9",
+        "TopCashback UK × Asda Mobile: A £5 3GB eSIM With £14 Back",
+    ),
+    "seo_title": (
+        "TopCashback 英区：Asda Mobile £5 3GB eSIM 拿 £14 返现（实操） · 羊毛情报局",
+        "TopCashback UK: £14 Back on a £5 Asda Mobile 3GB eSIM",
+    ),
+    "desc": (
+        "Asda Mobile 的 3GB/1 个月套餐 £5，跑 Vodafone 网络，结算时可选 eSIM；走 TopCashback 英区的 Confused.com "
+        "Sim Only 商家页有 £14 返现，净约 £9。这一页按「注册 → 比价页下单 → 结算选 eSIM → 关自动续费 → 保号与"
+        "中国漫游 → 追踪申诉」拆开，并写清新客、18 个月一单、90 天验证这些硬规则，以及 eSIM 选项时开时关、"
+        "看不到 £5/3GB 档就不要换套餐的注意点。",
+        "Asda Mobile's 3GB one-month plan costs £5 on Vodafone, with an eSIM option at checkout; TopCashback UK pays "
+        "£14 through Confused.com Sim Only, leaving about £9. The order, eSIM, keep-alive and claim steps.",
+    ),
+    "kicker": ("TopCashback 实操 · 英区", "TOPCASHBACK HOW-TO · UK"),
+    "crumb": ("英区 TopCashback × Asda Mobile 返现", "TopCashback UK × Asda Mobile"),
+    "lead": (
+        "这单比 Lebara 那条更简单：Asda Mobile 的 3GB/1 个月套餐固定 £5、没有合约，结算时能直接选 eSIM；"
+        "TopCashback 英区的 Confused.com Sim Only 商家页挂 £14 返现，扣掉套餐净约 £9。真正要小心的是三件事："
+        "从返现链接进比价页、别中途关页，结算时确认选的是 eSIM，以及买完把 Recurring bundle 关掉。",
+        "This one is simpler than the Lebara route: Asda Mobile's 3GB one-month plan is a flat £5 with no contract, "
+        "and checkout offers an eSIM. TopCashback UK lists £14 on the Confused.com Sim Only merchant page, leaving "
+        "about £9 after the plan. Three things decide it: enter the comparison from the cashback link, don't close "
+        "pages mid-flow, and pick eSIM at checkout.",
+    ),
+    "read_note": (
+        "Asda Mobile 官方 £5/3GB 套餐页、eSIM 结算选项、Wi-Fi Calling、充值/180 天规则与漫游费率页，以及 TopCashback "
+        "英区 Confused.com Sim Only 商家页；追踪时长与审核周期来自社区反馈，非官方承诺。",
+        "Asda Mobile's official £5/3GB plan page, eSIM checkout option, Wi-Fi Calling, top-up/180-day rules and "
+        "roaming rates, plus the TopCashback UK Confused.com Sim Only merchant page; tracking and approval timings "
+        "come from community reports, not an official promise.",
+    ),
+    "meta_note": ("Asda Mobile 与 TopCashback 页面", "Asda Mobile and TopCashback pages"),
+    "jump_aria": ("本页目录", "On this page"),
+    "about": ("Asda Mobile eSIM 返现", "Asda Mobile eSIM cashback"),
+    "card": {
+        "icon": "esim",
+        "kicker": ("英区返现攻略", "UK CASHBACK GUIDE"),
+        "title": ("Asda Mobile £5/3GB：返 £14，净约 £9", "Asda Mobile £5/3GB: £14 back, about £9 net"),
+        "desc": (
+            "Confused.com Sim Only 渠道，附 eSIM 与保号 →",
+            "Through Confused.com Sim Only, with eSIM and keep-alive →",
+        ),
+    },
+    "sections": [
+        {
+            "key": "answer",
+            "short": ("先说结论", "Answer"),
+            "h2": ("先说结论：付 £5，返 £14，净约 £9", "The short answer: pay £5, get £14 back"),
+            "blocks": [
+                {
+                    "t": "answer",
+                    "rows": [
+                        {
+                            "k": ("这一单要付多少", "What you pay"),
+                            "v": (
+                                "£5 是 Asda Mobile 3GB/1 个月的套餐价，含无限通话与短信、无合约；结算时选 eSIM，"
+                                "二维码在在线账户里下载。",
+                                "£5 is the one-month 3GB plan, with unlimited calls and texts and no contract. "
+                                "Choose eSIM at checkout and download the QR code from the online account.",
+                            ),
+                        },
+                        {
+                            "k": ("能返多少", "What comes back"),
+                            "v": (
+                                "TopCashback 英区 Confused.com Sim Only 商家页写 SIM Purchase £14；金额会随档期调整，"
+                                "下单前再看一眼商家页。",
+                                "TopCashback UK's Confused.com Sim Only page shows £14 for a SIM purchase; the "
+                                "figure moves with each campaign, so check it again before ordering.",
+                            ),
+                        },
+                        {
+                            "k": ("净收益", "Net result"),
+                            "v": (
+                                "约 £9（£14 − £5），前提是返现追踪并被批准。没追踪上就是 £5 买了一个月 3GB，"
+                                "号码本身仍然能用。",
+                                "About £9 (£14 minus £5), provided the cashback tracks and is approved. If it "
+                                "doesn't, you still have a month of 3GB and a working UK number for £5.",
+                            ),
+                        },
+                        {
+                            "k": ("适合谁", "Who it suits"),
+                            "v": (
+                                "想要一个长期英国号收短信、偶尔用一点流量的人；也适合需要英国号码注册服务、"
+                                "但不想每月付月租的人。只要返现、不用号码并不划算。",
+                                "Anyone who wants a long-lived UK number for texts and a little data, or needs a "
+                                "UK number for sign-ups without a monthly bill. Cashback alone isn't a reason to "
+                                "order if the line is useless to you.",
+                            ),
+                        },
+                    ],
+                },
+            ],
+        },
+        {
+            "key": "prep",
+            "short": ("注册 TCB", "Sign up"),
+            "h2": ("第一步：关拦截、开无痕、注册英区", "Step one: clean browser, then join the UK site"),
+            "blocks": [
+                {
+                    "t": "p",
+                    "text": (
+                        "TopCashback 靠 Cookie 和跳转记住「这笔单是我带来的」。广告拦截、Brave Shields、部分隐私扩展"
+                        "会把这段链路掐断，之后再申诉很麻烦。先关掉所有拦截插件，或开一个干净的无痕窗口，全程别换窗口。",
+                        "TopCashback records that an order came from it through cookies and redirects. Ad blockers, "
+                        "Brave Shields and some privacy extensions break that chain, and claims afterwards are "
+                        "painful. Switch blockers off, or use a clean incognito window and stay in it.",
+                    ),
+                },
+                {
+                    "t": "steps",
+                    "items": [
+                        {
+                            "text": (
+                                "用邀请链接注册英区账号：邮箱、密码、验证邮箱，登录后确认能看到 Earnings 页。",
+                                "Register the UK account through an invite link, confirm the email and check the "
+                                "Earnings page exists.",
+                            ),
+                        },
+                        {
+                            "text": (
+                                "搜 Confused.com Sim Only，确认商家页还挂着 £14 的 SIM Purchase 返现；看不到就先别下单。",
+                                "Search Confused.com Sim Only and confirm the merchant page still shows £14 for a SIM "
+                                "purchase. If it doesn't, don't order yet.",
+                            ),
+                        },
+                        {
+                            "text": (
+                                "全程尽量用英国 IP（英国宽带、英国手机热点或可信的英国节点），比价页与结算页对"
+                                "非英国流量更严。",
+                                "Use a UK IP throughout where you can — a UK home line, a UK phone hotspot or a "
+                                "trusted UK node; the comparison and checkout pages are stricter with non-UK traffic.",
+                            ),
+                        },
+                    ],
+                },
+                {
+                    "t": "sponsor",
+                    "label": (
+                        "通过邀请链接注册 TopCashback 英区",
+                        "Sign up at TopCashback UK with the invite link",
+                    ),
+                    "href": "https://www.topcashback.co.uk/ref/aisuvx",
+                    "note": (
+                        "邀请链接：通过它注册，邀请人可能获得一笔奖励；你拿到的返现金额与下单价格不变。",
+                        "Referral link: the inviter may earn a reward when you join through it; your cashback and "
+                        "the price you pay are unchanged.",
+                    ),
+                },
+                {
+                    "t": "tip",
+                    "icon": "info",
+                    "title": ("先别关页，也别换设备", "Don't close the page or switch devices"),
+                    "text": (
+                        "从 TCB 点进 Confused.com 后，选套餐、进 ASDA、结算要在同一条链路里完成。中途关页、换浏览器、"
+                        "换设备或先去做别的事，都可能让最后那笔单脱离返现链接。",
+                        "Once you leave TopCashback for Confused.com, choose the plan, reach ASDA and check out in "
+                        "the same chain. Closing the page, switching browsers or devices, or doing something else "
+                        "first can detach the final order from the cashback link.",
+                    ),
+                },
+            ],
+        },
+        {
+            "key": "route",
+            "short": ("比价下单", "Order"),
+            "h2": ("第二步：Confused.com Sim Only → ASDA Mobile £5/3GB", "Step two: Confused.com Sim Only → Asda £5/3GB"),
+            "lead": (
+                "顺序别乱：TCB 商家页 → Get £14 Cashback → Compare SIM only deals → ASDA Mobile → Buy now。",
+                "Keep the order: merchant page → Get £14 Cashback → Compare SIM only deals → Asda Mobile → Buy now.",
+            ),
+            "blocks": [
+                {
+                    "t": "steps",
+                    "items": [
+                        {
+                            "text": (
+                                "在 TCB 搜 Confused.com Sim Only，进商家页点 Get £14 Cashback（页面写 SIM Purchase）。",
+                                "Search Confused.com Sim Only on TopCashback, open the merchant page and press Get "
+                                "£14 Cashback (the page says SIM Purchase).",
+                            ),
+                        },
+                        {
+                            "text": (
+                                "在比价页选 Compare SIM only deals，按 1 个月/30 天、3GB 筛，找到 ASDA Mobile 的"
+                                "£5、3GB、1 个月档。",
+                                "On the comparison page choose Compare SIM only deals, filter to one month/30 days "
+                                "and 3GB, and find Asda Mobile's £5 3GB one-month plan.",
+                            ),
+                        },
+                        {
+                            "text": (
+                                "点 Buy now 进 ASDA Mobile 结算；如果结果里没有 £5/3GB 这一档，先停下，不要拿别的"
+                                "套餐凑单——返现资格按这一单算。",
+                                "Press Buy now to reach Asda Mobile's checkout. If the £5/3GB plan isn't in the "
+                                "results, stop rather than substituting another plan; the cashback is tied to this "
+                                "order.",
+                            ),
+                        },
+                        {
+                            "text": (
+                                "结算时在 SIM 类型里选 eSIM（不是 Physical SIM），填英国邮编与地址，用英国地址"
+                                "登记的 Visa/Mastercard 付款 £5。",
+                                "At checkout choose eSIM rather than Physical SIM, enter a UK postcode and address, "
+                                "and pay £5 with a Visa or Mastercard registered to a UK address.",
+                            ),
+                        },
+                    ],
+                },
+                {
+                    "t": "tip",
+                    "icon": "warn",
+                    "title": ("比价结果按邮编浮动", "Results vary by postcode"),
+                    "text": (
+                        "Confused.com 的 SIM only 结果会按邮编、库存与活动变化，ASDA Mobile 的 £5/3GB 不保证每次"
+                        "都在列表里。看不到就换一个真实英国邮编再试，仍没有就等下一轮，不要买别的档位。",
+                        "Confused.com's SIM only results vary with postcode, stock and campaigns, so the Asda "
+                        "£5/3GB plan isn't guaranteed to appear. Try another real UK postcode; if it still isn't "
+                        "there, wait for the next round rather than buying a different tier.",
+                    ),
+                },
+            ],
+        },
+        {
+            "key": "esim",
+            "jump": False,
+            "short": ("拿 eSIM", "Get the eSIM"),
+            "h2": ("第三步：结算选 eSIM，二维码在在线账户", "Step three: pick eSIM, then take the QR code from the account"),
+            "blocks": [
+                {
+                    "t": "p",
+                    "text": (
+                        "Asda Mobile 的 1 个月 PAYG 套餐现在可以在结算时选 eSIM（2026-12-06 实测购物车同时给出"
+                        "Physical SIM 与 eSIM），不用等实体卡邮寄。这个选项时开时关，最终以结算页有没有 eSIM 为准。",
+                        "Asda Mobile's one-month PAYG plan now offers eSIM at checkout (on 6 December 2026 the "
+                        "basket showed both Physical SIM and eSIM), so there's no post to wait for. The option "
+                        "opens and closes intermittently; the checkout page is the final word.",
+                    ),
+                },
+                {
+                    "t": "steps",
+                    "items": [
+                        {
+                            "text": (
+                                "付款成功后登录 Asda Mobile 在线账户（My Account），在订单/激活入口找到 eSIM 二维码。",
+                                "After paying, sign in to the Asda Mobile online account and find the eSIM QR code "
+                                "in the order or activation area.",
+                            ),
+                        },
+                        {
+                            "text": (
+                                "用手机设置里的「添加 eSIM」扫码安装；二维码只能扫一次，先确认手机支持 eSIM。",
+                                "Add the eSIM from the phone's settings; the QR code scans once, so check the phone "
+                                "supports eSIM first.",
+                            ),
+                        },
+                        {
+                            "text": (
+                                "换手机时先在旧机删除 eSIM 配置文件，再登录在线账户用同一个二维码在新机重新安装。",
+                                "To move phones, delete the eSIM profile on the old device, then sign in and install "
+                                "it again from the QR code in the online account.",
+                            ),
+                        },
+                    ],
+                },
+                {
+                    "t": "tip",
+                    "icon": "info",
+                    "title": ("Wi-Fi Calling 不是立刻可用", "Wi-Fi Calling isn't instant"),
+                    "text": (
+                        "Asda Mobile 官方写 Wi-Fi Calling 对所有客户免费，但新客户要激活 7 天后才能用；在设置里"
+                        "打开 Wi-Fi Calling，等状态栏出现运营商标识再试。",
+                        "Asda Mobile says Wi-Fi Calling is free for all customers, but new customers can use it "
+                        "seven days after activation. Switch it on in settings and wait for the carrier label.",
+                    ),
+                },
+            ],
+        },
+        {
+            "key": "keep",
+            "jump": False,
+            "short": ("保号与漫游", "Keep & roam"),
+            "h2": ("第四步：关自动续费，按 180 天规则保号", "Step four: stop auto-renewal and keep the line on the 180-day rule"),
+            "lead": (
+                "£5 只买一个月；想只留号码，就把 Recurring bundle 关掉，别让它每月自动扣。",
+                "£5 buys one month; if you only want the number, switch the Recurring bundle off so it doesn't charge monthly.",
+            ),
+            "blocks": [
+                {
+                    "t": "steps",
+                    "items": [
+                        {
+                            "text": (
+                                "登录 My Account，在套餐/账单里找到 Recurring bundle（自动续订），按提示取消；"
+                                "截图保存取消成功的页面。",
+                                "Sign in to My Account, find the Recurring bundle in plans or billing and cancel it; "
+                                "screenshot the confirmation.",
+                            ),
+                        },
+                        {
+                            "text": (
+                                "保号规则：每 180 天内至少充值或买一次套餐（官方条款写单笔最低 £5，另有页面写低至 £1，"
+                                "以结账页为准），或者有一次可计费的通话/短信；每做一次，180 天重新计时。",
+                                "Keep-alive: within every 180 days, top up or buy a plan (the terms give a £5 "
+                                "minimum per top-up, while another page says from £1 — the checkout is "
+                                "authoritative), or make one chargeable call or text. Each one resets the 180 days.",
+                            ),
+                        },
+                        {
+                            "text": (
+                                "180 天没有任何动作会进入限制状态（能接听、收短信，但不能外拨）；再过 90 天号码与"
+                                "余额会被清除。别把重要账号只绑在这个号上。",
+                                "After 180 days of no activity the line is restricted (inbound calls and texts "
+                                "still work, outbound doesn't); another 90 days and the number and credit are "
+                                "gone. Don't tie an important account to this number alone.",
+                            ),
+                        },
+                        {
+                            "text": (
+                                "在中国漫游属 World Group 1：数据 £1.00/MB、接电话 £1.40/分钟、发短信 £0.20/条。"
+                                "务必关闭数据漫游，只用来收短信或配合 Wi-Fi Calling。",
+                                "In China the line roams in World Group 1: data £1.00/MB, incoming calls "
+                                "£1.40/min, texts £0.20 each. Turn data roaming off and use it only for inbound "
+                                "texts or with Wi-Fi Calling.",
+                            ),
+                        },
+                    ],
+                },
+            ],
+        },
+        {
+            "key": "track",
+            "jump": False,
+            "short": ("追踪申诉", "Tracking"),
+            "h2": ("第五步：追踪、90 天验证与 100 天申诉", "Step five: tracking, the 90-day check and the 100-day claim"),
+            "blocks": [
+                {
+                    "t": "steps",
+                    "items": [
+                        {
+                            "text": (
+                                "下单后回 TCB 的 Earnings 看这笔是否 tracked；社区反馈通常 1 天内出现，慢的会更久。",
+                                "Check Earnings on TopCashback to see the order track; community reports usually "
+                                "see it within a day, sometimes longer.",
+                            ),
+                        },
+                        {
+                            "text": (
+                                "状态会停在 pending：商家页条款写 90 天验证期，之后才可能变成 payable。",
+                                "It then sits at pending: the merchant terms give a 90-day validation period "
+                                "before it can become payable.",
+                            ),
+                        },
+                        {
+                            "text": (
+                                "超过 3 天还没出现就提 Missing Cashback Claim，窗口是下单后 100 天内；附订单号、"
+                                "金额、时间与确认邮件截图。",
+                                "If nothing appears after three days, file a Missing Cashback Claim within 100 days "
+                                "of the order, with the order number, amount, time and confirmation screenshot.",
+                            ),
+                        },
+                    ],
+                },
+                {
+                    "t": "tip",
+                    "icon": "warn",
+                    "title": ("最终能不能到账由 TCB 审核", "Approval is up to TopCashback"),
+                    "text": (
+                        "社区反馈从 tracked 到可提现常见 2–4 个月，也有被拒的案例；这不是官方承诺的到账时间。"
+                        "别为了返现先垫一大笔钱，这一单最多只花 £5。",
+                        "Community reports put the wait from tracked to withdrawable at two to four months, and "
+                        "some claims are declined; that isn't an official timeline. Don't spend big to chase the "
+                        "cashback — this order costs £5 at most.",
+                    ),
+                },
+            ],
+        },
+        {
+            "key": "caution",
+            "short": ("硬规则", "Rules"),
+            "h2": ("这一单的五条硬规则", "Five rules this order runs into"),
+            "lead": (
+                "都在 TCB 商家页的 Cashback terms 里，逐条对上再下单。",
+                "All five sit in the merchant page's cashback terms; check each before ordering.",
+            ),
+            "blocks": [
+                {
+                    "t": "list",
+                    "items": [
+                        {
+                            "b": ("只认新客：", "New customers only: "),
+                            "text": (
+                                "已经是 ASDA Mobile 客户的订单不返；手里有 ASDA 号码的，这一单不算。",
+                                "Orders from existing Asda Mobile customers don't qualify; an existing Asda "
+                                "number doesn't count.",
+                            ),
+                        },
+                        {
+                            "b": ("18 个月一单：", "One per 18 months: "),
+                            "text": (
+                                "同一会员账户 18 个月内只算一笔，重复下单没有第二笔返现。",
+                                "One transaction per member account every 18 months; a repeat earns nothing.",
+                            ),
+                        },
+                        {
+                            "b": ("只认线上：", "Online only: "),
+                            "text": (
+                                "电话下单、门店办理与套餐升级都不算，必须是点过返现链接后在线完成的单。",
+                                "Phone orders, shops and plan upgrades don't count; the order must be completed "
+                                "online after clicking through.",
+                            ),
+                        },
+                        {
+                            "b": ("别用外面的码：", "No outside codes: "),
+                            "text": (
+                                "条款排除未经 TCB 展示的优惠码；用了可能整单没有返现。",
+                                "Codes not shown on TopCashback are excluded and can void the entire cashback.",
+                            ),
+                        },
+                        {
+                            "b": ("返现按商品价算：", "Cashback covers the item price: "),
+                            "text": (
+                                "不含增值税、运费与其他费用；退款或取消订单同样会让返现作废。",
+                                "Not VAT, delivery or other fees; a refund or cancellation also voids it.",
+                            ),
+                        },
+                    ],
+                },
+            ],
+        },
+        {
+            "key": "next",
+            "jump": False,
+            "short": ("接着看", "Next"),
+            "h2": ("接着看：站内条目与另外两条 TopCashback 线", "Next: the site entry and two more TopCashback routes"),
+            "blocks": [
+                {
+                    "t": "links",
+                    "items": [
+                        {
+                            "kind": "deal",
+                            "id": "asda-mobile-esim-3gb-5-tcb-14",
+                            "kicker": ("站内条目", "On the site"),
+                            "title": (
+                                "Asda Mobile eSIM：£5 3GB 一个月，TopCashback 返 £14",
+                                "Asda Mobile eSIM: £5 for 3GB, £14 back via TopCashback",
+                            ),
+                            "desc": (
+                                "额度、门槛、步骤与风险都在这条 →",
+                                "The allowance, conditions, steps and risks are here →",
+                            ),
+                        },
+                        {
+                            "kind": "guide",
+                            "slug": "topcashback-lebara-uk-esim",
+                            "kicker": ("英区攻略", "UK GUIDE"),
+                            "title": (
+                                "英区 TopCashback × Lebara：两单 £1.48 拿回 £26",
+                                "TopCashback UK × Lebara: £26 back on two £1.48 orders",
+                            ),
+                            "desc": (
+                                "想一次做两条渠道、把返现叠起来 →",
+                                "If you want two routes and stacked cashback →",
+                            ),
+                        },
+                        {
+                            "kind": "guide",
+                            "slug": "topcashback-lyca-mobile-us",
+                            "kicker": ("美区攻略", "US GUIDE"),
+                            "title": (
+                                "美区 TopCashback × Lyca：$7.50 套餐返 $32",
+                                "TopCashback US × Lyca: $32 back on a $7.50 plan",
+                            ),
+                            "desc": (
+                                "同一种玩法换到美区 →",
+                                "The same play in the US →",
+                            ),
+                        },
+                    ],
+                },
+            ],
+        },
+    ],
+    "cta": {
+        "main": ("看 eSIM 专题全部在效优惠", "All live eSIM deals"),
+        "deal": ("Asda Mobile 条目详情", "Asda Mobile entry details"),
+        "home": ("回首页", "Home"),
+    },
+    "modified": "2026-12-06",
+}
+
+# ---------------------------------------------------------------- 常青指南页：ChatGPT 订阅附赠 API 额度（2026-12-06）
+# 事实只取 OpenAI 官方帮助页 20001626（2026-12-06 实读）：Pro 100/200/500 三档按月等额、
+# Business 按 Standard $20 / Premium $100 每席合并、每工作区每月封顶 $500；须付费满 7 天；
+# 首期按剩余天数折算、当期结束作废、不结转；年付 Business 一次发全年、封顶 $6,000。
+# 站内已有条目 chatgpt-pro-business-api-credits，指南与条目双向关联。
+GUIDE_OPENAI_API_CREDITS: dict = {
+    "slug": "chatgpt-subscription-api-credits",
+    "topic": ("AI 额度", "AI credits"),
+    "layout": "prose",
+    "cat": "ai",
+    "icon": "ai",
+    "published": "2026-12-06",
+    "verified": "2026-12-06",
+    "h1": (
+        "ChatGPT Pro/Business 别漏领：每月 $100–$500 的 API 额度，领取条件与避坑",
+        "Don't Miss the API Credit on ChatGPT Pro/Business: $100–$500 a Month",
+    ),
+    "seo_title": (
+        "ChatGPT Pro/Business 别漏领：每月 $100–$500 API 额度（条件与避坑） · 羊毛情报局",
+        "ChatGPT Pro/Business: $100–$500 API Credit a Month (Rules and Pitfalls)",
+    ),
+    "desc": (
+        "OpenAI 给付费 ChatGPT Pro 与 Business 订阅附赠 API 额度：Pro 100/200/500 三档每月分别 $100/$200/$500，"
+        "Business 按 Standard $20、Premium $100 每席合并、每工作区每月封顶 $500。这一页写清谁有资格、7 天等待、"
+        "怎么在 ChatGPT 或 API 后台绑定组织、首期折算与当期作废，以及哪些套餐不算。",
+        "OpenAI adds API credits to paid ChatGPT Pro and Business: $100/$200/$500 on the three Pro tiers, and $20 "
+        "per Standard or $100 per Premium Business seat, capped at $500 a workspace. Eligibility, the 7-day wait, "
+        "linking an organization and expiry.",
+    ),
+    "kicker": ("AI 额度 · 官方规则", "AI CREDITS · OFFICIAL RULES"),
+    "crumb": ("ChatGPT 订阅附赠 API 额度", "ChatGPT subscription API credits"),
+    "lead": (
+        "这不是免费额度，而是付费订阅的附加权益：Pro 100/200/500 三档按月把等额美元打进一个绑定的 API 组织，"
+        "Business 按付费席位合并、每工作区每月封顶 $500。它不提高 ChatGPT 或 Codex 的使用上限，也不进个人"
+        "usage-credit 余额；用之前先把「绑哪个组织、当月不用会怎样」想清楚。",
+        "This isn't free credit but a benefit attached to a paid subscription: Pro 100/200/500 each month grants "
+        "the same dollar amount to one linked API organization, while Business pools paid seats up to $500 a "
+        "workspace. It doesn't raise ChatGPT or Codex limits and doesn't go into a personal usage-credit balance, "
+        "so decide which organization to link and what happens to unused credit first.",
+    ),
+    "read_note": (
+        "OpenAI 官方帮助页「API credits benefit for eligible ChatGPT subscriptions」（2026-12-06 实读）与 API 文档"
+        "；金额、资格与有效期以该页为准，站内条目只做摘要。",
+        "OpenAI's official help page “API credits benefit for eligible ChatGPT subscriptions” (read 6 December "
+        "2026) and the API docs; the page governs amounts, eligibility and expiry, while the site entry is a "
+        "summary.",
+    ),
+    "meta_note": ("OpenAI 官方帮助页", "OpenAI official help page"),
+    "jump_aria": ("本页目录", "On this page"),
+    "about": ("ChatGPT 订阅 API 额度", "ChatGPT subscription API credits"),
+    "card": {
+        "icon": "ai",
+        "kicker": ("AI 额度攻略", "AI CREDITS GUIDE"),
+        "title": ("ChatGPT Pro/Business：每月 $100–$500 API 额度", "ChatGPT Pro/Business: $100–$500 API credit a month"),
+        "desc": (
+            "资格、绑定组织与当期作废规则 →",
+            "Eligibility, linking an organization and expiry →",
+        ),
+    },
+    "sections": [
+        {
+            "key": "answer",
+            "short": ("先说结论", "Answer"),
+            "h2": ("先说结论：钱跟着订阅走，只进一个 API 组织", "The short answer: the credit follows the subscription into one API organization"),
+            "blocks": [
+                {
+                    "t": "answer",
+                    "rows": [
+                        {
+                            "k": ("哪些订阅有", "Which plans qualify"),
+                            "v": (
+                                "ChatGPT Pro 100、Pro 200、Pro 500，以及有付费 Standard / Premium 席位的 Business "
+                                "工作区；Plus、Free、免费试用、Enterprise、Edu 与旧 Codex 席位都不算。",
+                                "ChatGPT Pro 100, Pro 200 and Pro 500, plus Business workspaces with paid Standard "
+                                "or Premium seats. Plus, Free, free trials, Enterprise, Edu and legacy Codex seats "
+                                "don't qualify.",
+                            ),
+                        },
+                        {
+                            "k": ("每月多少", "How much"),
+                            "v": (
+                                "Pro 三档每月分别 $100 / $200 / $500；Business 每席 Standard $20、Premium $100，"
+                                "按付费席位合并，每工作区每月封顶 $500。",
+                                "The three Pro tiers grant $100 / $200 / $500 a month; Business adds $20 per "
+                                "Standard seat and $100 per Premium seat, pooled and capped at $500 a workspace.",
+                            ),
+                        },
+                        {
+                            "k": ("什么时候能领", "When you can claim"),
+                            "v": (
+                                "付费订阅须连续有效满 7 天才能领；换 Pro 档位可能被计费方当成新订阅，7 天重新"
+                                "计算。",
+                                "The paid subscription must have been active for seven days. Changing Pro tiers "
+                                "can create a new subscription with the billing provider, restarting the wait.",
+                            ),
+                        },
+                        {
+                            "k": ("会不会自动续", "Does it renew"),
+                            "v": (
+                                "绑定成功后每个计费周期自动发，不用每月手动领；但当月没用完的额度在周期结束作废，"
+                                "不结转到下月。",
+                                "Once linked, it is granted automatically each billing period; unused credit "
+                                "expires at the end of the cycle and does not roll over.",
+                            ),
+                        },
+                    ],
+                },
+            ],
+        },
+        {
+            "key": "eligibility",
+            "short": ("资格", "Eligibility"),
+            "h2": ("第一步：先确认订阅与席位算不算", "Step one: check the subscription and seat qualify"),
+            "blocks": [
+                {
+                    "t": "p",
+                    "text": (
+                        "官方把「有资格的计划」写得很窄：Pro 100/200/500，以及有付费 Standard 或 Premium 席位的 "
+                        "Business 工作区。Business 的额度按席位池化：5 个 Standard + 3 个 Premium = $100 + $300 = "
+                        "$400；10 个 Standard + 4 个 Premium 名义 $600，但工作区封顶 $500。",
+                        "The official list is narrow: Pro 100/200/500 and Business workspaces with paid Standard or "
+                        "Premium seats. Business credit pools by seat: five Standard plus three Premium is $100 + "
+                        "$300 = $400; ten Standard plus four Premium would be $600 but the workspace cap makes it "
+                        "$500.",
+                    ),
+                },
+                {
+                    "t": "list",
+                    "items": [
+                        {
+                            "b": ("不算的计划：", "Not eligible: "),
+                            "text": (
+                                "Plus、Free、免费试用、Enterprise、Edu、旧 Codex 席位，以及任何不是 Pro/Business "
+                                "付费订阅的账号。",
+                                "Plus, Free, free trials, Enterprise, Edu, legacy Codex seats and any account "
+                                "without a paid Pro or Business subscription.",
+                            ),
+                        },
+                        {
+                            "b": ("7 天等待：", "Seven-day wait: "),
+                            "text": (
+                                "从订阅被计费方确认生效的时间起算满 7 天；中途换档可能重新起算。",
+                                "Seven days from when the billing provider confirms the subscription started; "
+                                "changing tiers can restart the clock.",
+                            ),
+                        },
+                        {
+                            "b": ("一个订阅只绑一个组织：", "One subscription, one organization: "),
+                            "text": (
+                                "一个符合条件的订阅/工作区只能绑一个 API 组织，一个 API 组织也只能有一个这样的"
+                                "有效绑定。",
+                                "One eligible subscription or workspace links to one API organization, and an "
+                                "organization can hold only one such active link.",
+                            ),
+                        },
+                    ],
+                },
+            ],
+        },
+        {
+            "key": "claim",
+            "short": ("领取", "Claim"),
+            "h2": ("第二步：在 ChatGPT 或 API 后台绑定组织", "Step two: link the organization in ChatGPT or the API platform"),
+            "lead": (
+                "两条入口都可以，关键是两边邮箱一致、你同时是订阅所有者和 API 组织所有者。",
+                "Either entry works; the keys are the same email and owning both the subscription and the API organization.",
+            ),
+            "blocks": [
+                {
+                    "t": "steps",
+                    "items": [
+                        {
+                            "text": (
+                                "ChatGPT 路径：用持有 Pro 的账号登录，Pro 进 Settings → Billing，Business 进工作区"
+                                "账单设置，找到「API credits」权益并开始领取。",
+                                "ChatGPT route: sign in with the account holding Pro, open Settings → Billing for "
+                                "Pro or the workspace billing settings for Business, and start the API credits "
+                                "claim.",
+                            ),
+                        },
+                        {
+                            "text": (
+                                "API 平台路径：用订阅邮箱登录 API Platform，选一个你拥有的组织，进 Billing 找到"
+                                "同一项权益，选订阅或工作区确认。",
+                                "API route: sign in to the API Platform with the subscription email, choose an "
+                                "organization you own, open Billing and pick the subscription or workspace.",
+                            ),
+                        },
+                        {
+                            "text": (
+                                "确认接收额度的组织名称与 ID：额度一旦发出不能转到别的组织，解除绑定会立刻失去"
+                                "未用的促销额度。",
+                                "Check the receiving organization's name and ID: granted credit cannot move to "
+                                "another organization, and unlinking immediately loses unused promotional credit.",
+                            ),
+                        },
+                        {
+                            "text": (
+                                "绑定后到 API Billing → Credit grants 确认额度到账，再用该组织的 Key 调用。",
+                                "After linking, check API Billing → Credit grants, then call with that "
+                                "organization's key.",
+                            ),
+                        },
+                    ],
+                },
+                {
+                    "t": "tip",
+                    "icon": "info",
+                    "title": ("第一次可能只发一部分", "The first grant can be partial"),
+                    "text": (
+                        "首期按当前计费周期剩余天数折算：$100 的档位在周期过一半时首次激活，大约只到 $50；"
+                        "下个周期自动发全额。年付 Business 一次发全年、封顶 $6,000。",
+                        "The first grant is prorated for the days left in the current cycle: a $100 tier activated "
+                        "halfway through gets about $50, with the full amount next cycle. Annual Business gets the "
+                        "year upfront, capped at $6,000.",
+                    ),
+                },
+            ],
+        },
+        {
+            "key": "use",
+            "short": ("怎么用", "Using it"),
+            "h2": ("第三步：额度能付什么，不能付什么", "Step three: what the credit pays for, and what it doesn't"),
+            "blocks": [
+                {
+                    "t": "p",
+                    "text": (
+                        "额度只作用于绑定的那个 API 组织的付费 API 用量，包括 Responses、Chat Completions、Agents、"
+                        "Decisions、GPT-Live、Realtime 等按量计费；促销额度会先用，再扣你买的 API 余额。它不提高 "
+                        "ChatGPT 或登录版 Codex 的使用上限，也不进 ChatGPT 的个人 usage-credit 或 Business "
+                        "工作区额度。",
+                        "The credit covers paid API usage billed to the linked organization, including Responses, "
+                        "Chat Completions, Agents, Decisions, GPT-Live and Realtime. Promotional credit is used "
+                        "before purchased API balance. It doesn't raise ChatGPT or signed-in Codex limits and "
+                        "doesn't feed ChatGPT's personal usage-credit or Business workspace balance.",
+                    ),
+                },
+                {
+                    "t": "list",
+                    "items": [
+                        {
+                            "b": ("ChatGPT 与 API 分开计费：", "ChatGPT and API bill separately: "),
+                            "text": (
+                                "订阅费付给 ChatGPT，API 用量按组织账单结算；额度只抵后者。",
+                                "The subscription is billed by ChatGPT and API usage by the organization; the "
+                                "credit only offsets the latter.",
+                            ),
+                        },
+                        {
+                            "b": ("Codex 用 API Key 的消耗：", "Codex via API key: "),
+                            "text": (
+                                "官方说明这部分不适用该额度；别把它当成 Codex 的加量包。",
+                                "OpenAI says this usage isn't covered; don't treat it as extra Codex capacity.",
+                            ),
+                        },
+                        {
+                            "b": ("团队成员要单独授权：", "Teammates need separate access: "),
+                            "text": (
+                                "Business 席位不会自动给同事 API 组织或项目权限，需要单独邀请。",
+                                "A Business seat doesn't grant API organization or project access; invite "
+                                "teammates separately.",
+                            ),
+                        },
+                    ],
+                },
+            ],
+        },
+        {
+            "key": "expiry",
+            "jump": False,
+            "short": ("有效期", "Expiry"),
+            "h2": ("第四步：当月不用就作废，别囤", "Step four: unused credit expires with the cycle"),
+            "blocks": [
+                {
+                    "t": "list",
+                    "items": [
+                        {
+                            "b": ("按月清零：", "Monthly expiry: "),
+                            "text": (
+                                "每月赠款在订阅计费周期结束时作废，未用部分不结转；年付 Business 的全年额度在年度"
+                                "周期结束时作废。",
+                                "Monthly grants expire at the end of the subscription billing cycle with no "
+                                "rollover; annual Business credit expires at the end of the annual cycle.",
+                            ),
+                        },
+                        {
+                            "b": ("权益可能变：", "The benefit can change: "),
+                            "text": (
+                                "官方写明该权益未来可能调整或取消，自动续发取决于权益仍然存在且订阅仍有资格。",
+                                "OpenAI says the benefit may change or be removed, and automatic grants depend on "
+                                "it remaining available and the subscription staying eligible.",
+                            ),
+                        },
+                        {
+                            "b": ("换档/退订：", "Tier changes and cancellations: "),
+                            "text": (
+                                "换 Pro 档位可能生成新订阅并重新计算 7 天；退订后不再续发，未用额度按周期结束作废。",
+                                "Changing Pro tiers can create a new subscription and restart the seven days; "
+                                "after cancelling, grants stop and unused credit expires with the cycle.",
+                            ),
+                        },
+                    ],
+                },
+            ],
+        },
+        {
+            "key": "worth",
+            "jump": False,
+            "short": ("值不值", "Worth it?"),
+            "h2": ("第五步：为了这笔额度升级 Pro，值不值？", "Step five: is upgrading to Pro for the credit worth it?"),
+            "blocks": [
+                {
+                    "t": "p",
+                    "text": (
+                        "把账算直白：Pro 100 每月付 $100、送 $100 API 额度，200 档 $200/$200，500 档 $500/$500，"
+                        "比例都是 1:1。如果你本来每月就要花掉这么多 API 费用，额度用满等于 API 这部分由订阅买单；"
+                        "但额度当月不用就作废，不能提现、不能转到别的组织，也不会提高 ChatGPT 或 Codex 的使用上限。",
+                        "The arithmetic is simple: Pro 100 costs $100 a month and grants $100 of API credit, "
+                        "the 200 tier is $200/$200 and the 500 tier $500/$500 — always 1:1. If you already spend "
+                        "that much on the API each month, using the full credit means the subscription covers "
+                        "your API bill. But unused credit expires with the cycle, can't be cashed out or moved to "
+                        "another organization, and doesn't raise ChatGPT or Codex limits.",
+                    ),
+                },
+                {
+                    "t": "list",
+                    "items": [
+                        {
+                            "b": ("本来就用 API：", "You already use the API: "),
+                            "text": (
+                                "每月 API 支出稳定达到订阅价，升到对应档位相当于「ChatGPT 免费用」，前提是每月"
+                                "都能把额度花完。",
+                                "If your monthly API spend reliably matches the subscription price, the matching "
+                                "tier effectively makes ChatGPT free — provided you use the full credit each month.",
+                            ),
+                        },
+                        {
+                            "b": ("只为额度：", "Only for the credit: "),
+                            "text": (
+                                "每月 API 用不到订阅价，差额就是净支出；不要为了「看起来送钱」升级。",
+                                "If your API spend is below the subscription price, the difference is a net cost; "
+                                "don't upgrade because the credit looks like free money.",
+                            ),
+                        },
+                        {
+                            "b": ("团队看席位：", "Teams: look at seats: "),
+                            "text": (
+                                "Business 按付费席位池化、每工作区每月封顶 $500；先算清团队真实 API 用量，"
+                                "再决定要不要加席。",
+                                "Business pools paid seats up to $500 a workspace a month; work out the team's real "
+                                "API usage before adding seats.",
+                            ),
+                        },
+                    ],
+                },
+            ],
+        },
+        {
+            "key": "compare",
+            "jump": False,
+            "short": ("对比 Google", "Vs Google"),
+            "h2": ("第六步：和 Google AI Pro 的 AI Studio 额度比", "Step six: how it compares with Google AI Pro's AI Studio credit"),
+            "blocks": [
+                {
+                    "t": "p",
+                    "text": (
+                        "两家都是「订阅附赠 API 额度」，但口径不同：OpenAI 是订阅价等额、按月发放、当周期作废；"
+                        "Google AI Pro 是每月 $10 Google Cloud 额度（Ultra 5x $40、Ultra 20x $100），需要在 AI "
+                        "Studio 自己领，单笔额度 12 个月内有效。Google 的金额小、有效期长；OpenAI 的比例高、"
+                        "但必须当月用掉。",
+                        "Both attach API credit to a subscription, but differently: OpenAI grants the subscription "
+                        "price in credit each month and it expires with the cycle; Google AI Pro grants $10 a month "
+                        "in Google Cloud credit ($40 on Ultra 5x, $100 on Ultra 20x), claimed in AI Studio and valid "
+                        "for 12 months per grant. Google's amount is smaller and lasts longer; OpenAI's ratio is "
+                        "higher but the credit must be used that month.",
+                    ),
+                },
+                {
+                    "t": "list",
+                    "items": [
+                        {
+                            "b": ("每月额度：", "Monthly credit: "),
+                            "text": (
+                                "OpenAI 是 Pro 三档 $100/$200/$500（Business 池化封顶 $500）；Google 是 $10，"
+                                "Ultra 5x $40、Ultra 20x $100。",
+                                "OpenAI grants $100/$200/$500 on the three Pro tiers (Business pools to $500); "
+                                "Google grants $10, $40 on Ultra 5x and $100 on Ultra 20x.",
+                            ),
+                        },
+                        {
+                            "b": ("有效期：", "Validity: "),
+                            "text": (
+                                "OpenAI 当月计费周期结束作废、不结转；Google 每笔 12 个月有效。",
+                                "OpenAI expires at the end of the billing cycle with no rollover; each Google "
+                                "grant lasts 12 months.",
+                            ),
+                        },
+                        {
+                            "b": ("领取方式：", "How to claim: "),
+                            "text": (
+                                "OpenAI 在 ChatGPT Billing 或 API Platform 绑定一个组织，两边邮箱一致；Google 在 "
+                                "AI Studio 里领，需先有开发者资料。",
+                                "OpenAI links one organization in ChatGPT Billing or the API Platform with the "
+                                "same email; Google is claimed in AI Studio and needs a developer profile.",
+                            ),
+                        },
+                        {
+                            "b": ("怎么选：", "Which to pick: "),
+                            "text": (
+                                "本来每月 API 支出就到 Pro 订阅价，OpenAI 的 1:1 额度更值；用量小、想留一年慢慢用，"
+                                "Google 的 12 个月有效期更合适。两边规则独立，别混算。",
+                                "If your monthly API spend already matches a Pro price, OpenAI's 1:1 credit is "
+                                "worth more; for small usage you want to keep for a year, Google's 12-month "
+                                "validity suits better. The rules are separate, so don't mix them.",
+                            ),
+                        },
+                    ],
+                },
+                {
+                    "t": "tip",
+                    "icon": "info",
+                    "title": ("Google 的规则看另一篇", "Google's rules live in the other guide"),
+                    "text": (
+                        "Google 这边的金额、领取与 12 个月有效期，来自本站另一篇按 Google 官方页写的指南；"
+                        "两边规则独立，别把有效期混在一起算。",
+                        "The Google amounts, claim path and 12-month validity come from our other guide, written "
+                        "against Google's official pages; the two sets of rules are separate, so don't mix up "
+                        "their expiry.",
+                    ),
+                },
+            ],
+        },
+        {
+            "key": "faq",
+            "jump": False,
+            "short": ("FAQ", "FAQ"),
+            "h2": ("常见问题", "FAQ"),
+            "blocks": [
+                {
+                    "t": "list",
+                    "items": [
+                        {
+                            "b": ("ChatGPT Plus 有吗？", "Does ChatGPT Plus qualify? "),
+                            "text": ("没有。官方只列 Pro 100/200/500 与有付费 Standard/Premium 席位的 Business；Plus、Free、免费试用都不算。", "No. The official list is Pro 100/200/500 and Business with paid Standard or Premium seats; Plus, Free and free trials are excluded."),
+                        },
+                        {
+                            "b": ("7 天从哪天算？", "When do the seven days start? "),
+                            "text": ("从计费方确认订阅生效的时间算；中途换 Pro 档位可能生成新订阅，7 天重新计算。", "From when the billing provider confirms the subscription started; changing Pro tiers can create a new subscription and restart the seven days."),
+                        },
+                        {
+                            "b": ("额度能提现或转组织吗？", "Can credit be cashed out or moved? "),
+                            "text": ("不能。额度只进绑定的那个 API 组织，解除绑定会立刻失去未用的促销额度。", "No. It only goes to the linked API organization, and unlinking immediately loses unused promotional credit."),
+                        },
+                        {
+                            "b": ("当月没用完怎么办？", "What if I don't use it all? "),
+                            "text": ("周期结束作废，不结转到下月；年付 Business 的全年额度也是年度周期结束作废。", "It expires at the end of the cycle with no rollover; annual Business credit expires at the end of the annual cycle."),
+                        },
+                        {
+                            "b": ("会影响 Codex 或 ChatGPT 限额吗？", "Does it change Codex or ChatGPT limits? "),
+                            "text": ("不会。官方写明不提高 ChatGPT 或登录版 Codex 的使用上限，用 API Key 的 Codex 消耗也不适用。", "No. OpenAI says it doesn't raise ChatGPT or signed-in Codex limits, and Codex usage via API key isn't covered."),
+                        },
+                        {
+                            "b": ("团队成员自动有 API 权限吗？", "Do teammates get API access? "),
+                            "text": ("没有。Business 席位不给 API 组织或项目权限，要单独邀请。", "No. A Business seat doesn't grant API organization or project access; invite them separately."),
+                        },
+                    ],
+                },
+            ],
+        },
+        {
+            "key": "next",
+            "jump": False,
+            "short": ("接着看", "Next"),
+            "h2": ("接着看：站内条目与其他订阅附赠额度", "Next: the site entry and other subscription credits"),
+            "blocks": [
+                {
+                    "t": "links",
+                    "items": [
+                        {
+                            "kind": "deal",
+                            "id": "chatgpt-pro-business-api-credits",
+                            "kicker": ("站内条目", "On the site"),
+                            "title": (
+                                "ChatGPT Pro/Business 订阅附赠 API 额度：每月最高 $500",
+                                "ChatGPT Pro/Business API credits: up to $500 a month",
+                            ),
+                            "desc": (
+                                "额度、门槛与步骤的条目版 →",
+                                "The entry version with allowance, conditions and steps →",
+                            ),
+                        },
+                        {
+                            "kind": "guide",
+                            "slug": "google-ai-plan-api-credits",
+                            "kicker": ("同类攻略", "RELATED GUIDE"),
+                            "title": (
+                                "Google AI 套餐附赠 Cloud 额度：Pro $10、Ultra $40/$100",
+                                "Google AI plans and Cloud credit: Pro $10, Ultra $40/$100",
+                            ),
+                            "desc": (
+                                "同样是订阅附赠，换成 Google Cloud →",
+                                "The same subscription-benefit idea at Google Cloud →",
+                            ),
+                        },
+                    ],
+                },
+            ],
+        },
+    ],
+    "cta": {
+        "main": ("看全部 AI 优惠", "All AI deals"),
+        "deal": ("ChatGPT API 额度条目", "ChatGPT API credits entry"),
+        "home": ("回首页", "Home"),
+    },
+    "modified": "2026-12-06",
+}

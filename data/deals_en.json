@@ -9506,19 +9506,19 @@
  },
  "linemo-5th-anniversary-paypay-20000": {
   "title": "[Japan]LINEMO 5th-anniversary week 4: up to JPY 20,000 PayPay for porting or a new number on Best Plan V, no activation fee (apply Nov 23 - Dec 6)",
-  "highlight": "LINEMO's site lists PayPay JPY 12,000 for new subscribers, and this week adds a limited JPY 8,000 on top, so Best Plan V by port-in or new number reaches JPY 20,000; the JPY 3,850 activation fee is waived in the same window, and both eSIM and physical SIM qualify",
+  "highlight": "LINEMO's standard perk pays PayPay JPY 12,000 on Best Plan V by port-in (JPY 6,000 for a new number), and this week adds a limited JPY 8,000 on top, so Best Plan V by port-in reaches JPY 20,000; the JPY 3,850 activation fee is waived in the same window, and both eSIM and physical SIM qualify",
   "regions": "[Japan] Inside Japan, needs a Japanese address and ID documents",
   "value": "Up to JPY 20,000 in PayPay (about $130), plus the JPY 3,850 activation fee waived",
-  "content": "LINEMO's 5th-anniversary campaign, fourth week: apply Nov 23 - Dec 6, 2026 and activate by the end of the month after applying. The site lists PayPay JPY 12,000 (or Visa JPY 7,000) for new subscribers, and this week adds a limited JPY 8,000 on Best Plan V or JPY 4,000 on Best Plan for port-ins and new numbers, for up to JPY 20,000 on Best Plan V and JPY 16,000 on Best Plan. The JPY 3,850 activation fee is waived and deducted on the first bill; Best Plan V is 30GB for JPY 2,970 a month and Best Plan starts at 3GB for JPY 990.",
-  "conditions": "Apply for Best Plan or Best Plan V by port-in or new number and activate by the end of the month after applying; port-ins from SoftBank, LINEMO or Y!mobile lines do not get the usual benefit; the PayPay code arrives by SMS and expires if not charged in time; a Japanese address and ID documents are required, and eSIM or physical SIM both work.",
+  "content": "LINEMO's 5th-anniversary campaign, fourth week: apply Nov 23 - Dec 6, 2026 and activate by the end of the month after applying. The standard perk pays PayPay JPY 12,000 on Best Plan V by port-in (JPY 10,000 on Best Plan; JPY 6,000 / JPY 3,000 for a new number), and this week adds a limited JPY 8,000 on Best Plan V or JPY 4,000 on Best Plan, for up to JPY 20,000 on Best Plan V and JPY 14,000 on Best Plan by port-in. The JPY 3,850 activation fee is waived and deducted on the first bill; Best Plan V is 30GB for JPY 2,970 a month and Best Plan starts at 3GB for JPY 990.",
+  "conditions": "Apply for Best Plan or Best Plan V by port-in or new number and activate by the end of the month after applying; port-ins from SoftBank, LINEMO or Y!mobile lines do not get the usual benefit; the JPY 20,000 tier on Best Plan V requires keeping that plan until six months after the activation month; the PayPay code is emailed to the address registered in My Menu and must be charged within 30 days of receipt; a Japanese address and ID documents are required, and eSIM or physical SIM both work.",
   "steps": [
    "On linemo.jp choose Best Plan V (30GB, JPY 2,970) or Best Plan, with eSIM or a physical SIM",
    "Apply by port-in (MNP) or with a new number, remembering SoftBank-group port-ins lose the usual benefit",
    "Activate by the end of the month after applying; the JPY 3,850 activation fee is deducted on the first bill",
-   "Charge the PayPay code sent by SMS around two months after activation before it expires"
+   "In the early part of the seventh month after activation, the PayPay code is emailed to the address in My Menu (not by SMS); charge it within 30 days"
   ],
-  "risk": "The reward is PayPay points, not cash, usable only inside PayPay; the code comes by SMS with a charging deadline and is not reissued; SoftBank, LINEMO and Y!mobile port-ins do not qualify for the usual benefit; a Japanese address and ID are required so short-term visitors cannot apply; you still pay the monthly fee, so the JPY 20,000 offsets it rather than being free money.",
-  "source": "LINEMO official press release Nov 23, 2026 (read Nov 28, 2026: PayPay add-on JPY 8,000 on Best Plan V and JPY 4,000 on Best Plan, apply Nov 23 - Dec 6, activation by the month after, activation fee JPY 3,850 to 0) plus the site header (new subscribers PayPay JPY 12,000 / Visa JPY 7,000) and an All Connect roundup on Nov 27, 2026 for plan prices; re-checked 2026-12-01 19:20: press release 26112302 is still live with apply 11/23-12/6, JPY 8,000 on Best Plan V and JPY 4,000 on Best Plan, the JPY 3,850 activation fee at zero and Best Plan V 30GB at JPY 2,970",
+  "risk": "The reward is PayPay points, not cash, usable only inside PayPay; the code is emailed to the My Menu address with a 30-day charging deadline and is not reissued; SoftBank, LINEMO and Y!mobile port-ins do not qualify for the usual benefit; a Japanese address and ID are required so short-term visitors cannot apply; you still pay the monthly fee, so the JPY 20,000 offsets it rather than being free money.",
+  "source": "LINEMO official press release Nov 23, 2026 (read Nov 28, 2026: PayPay add-on JPY 8,000 on Best Plan V and JPY 4,000 on Best Plan, apply Nov 23 - Dec 6, activation by the month after, activation fee JPY 3,850 to 0) plus the standard perk tiers (JPY 12,000 on Best Plan V and JPY 10,000 on Best Plan by port-in; JPY 6,000 / JPY 3,000 for a new number) and an All Connect roundup on Nov 27, 2026 for plan prices; re-checked 2026-12-01 19:20: press release 26112302 is still live with apply 11/23-12/6, JPY 8,000 on Best Plan V and JPY 4,000 on Best Plan, the JPY 3,850 activation fee at zero and Best Plan V 30GB at JPY 2,970; re-checked 2026-12-06 against the official campaign page: the code is emailed to the My Menu address in the early part of the seventh month after activation (not by SMS); the earlier figures have been corrected to the official new-number tiers of JPY 6,000 / JPY 3,000; the JPY 20,000 tier on Best Plan V requires keeping the plan until six months after activation",
   "cn_usable": false
  },
  "tencent-cloudbase-miniprogram-ai-pack": {
@@ -12380,33 +12380,33 @@
   "highlight": "MiniMax-M4 launched on TRAE China on day one (Dec 3), and new sign-ups can use it free until 23:59 on Dec 6; a natively multimodal model that is strong at coding, available after updating the client, with queues at peak times",
   "regions": "[China] New TRAE China edition sign-ups",
   "value": "Free MiniMax-M4 access for new sign-ups",
-  "content": "MiniMax-M4 was released on 3 December 2026 and TRAE's China edition added it as a built-in model the same day. Until 23:59 Beijing time on 6 December, newly registered users can try it free. It is a natively multimodal model with strong coding skills, able to help build video, 3D models, games and web pages through code. Update the TRAE China client to the latest version and pick MiniMax-M4 in the model list; capacity is limited, so expect queues at busy times.",
-  "conditions": "Only new sign-ups on TRAE's China edition get free use; the client must be on the latest version; the official post does not say how existing users are billed; capacity is limited and peak hours queue.",
+  "content": "MiniMax-M4 was released on 3 December 2026 and TRAE's China edition added it as a built-in model the same day. From 21:00 Beijing time on 3 December to 23:59 on 6 December, newly registered users can try it free within a daily allowance. It is a natively multimodal model with strong coding skills, able to help build video, 3D models, games and web pages through code. Update the TRAE China client to the latest version and pick MiniMax-M4 in the model list; capacity is limited, so expect queues at busy times.",
+  "conditions": "Only new sign-ups on TRAE's China edition get free use during the campaign; existing users are billed at a 0.37x rate, not free (official post of 4 December); the client must be on the latest version; the daily allowance resets at midnight Beijing time; capacity is limited and peak hours queue.",
   "steps": [
    "Register a TRAE China edition account and install the client",
    "Update the client to the latest version",
    "Select MiniMax-M4 in the model list",
    "Finish your tests before 23:59 on Dec 6 (Beijing time)"
   ],
-  "risk": "The window closes at 23:59 on 6 December, so time is short; peak hours queue; no usage cap is published; whether existing users are also free is not stated (to be confirmed); whether sign-up requires a mainland +86 number was not tested (to be confirmed).",
-  "source": "Official TRAE Chinese community post on MiniMax-M4 for new users (posted by the official account at 15:59 on 3 December 2026, read 4 December 2026: new TRAE China edition sign-ups can try it free until 23:59 on 6 December 2026, capacity is limited with possible queues, update to the latest version to use it)"
+  "risk": "The window closes at 23:59 on 6 December, so time is short; peak hours queue; no usage cap is published; existing users pay a 0.37x rate rather than using it free (official post of 4 December); whether sign-up requires a mainland +86 number was not tested (to be confirmed).",
+  "source": "Official TRAE Chinese community post on MiniMax-M4 for new users (posted by the official account at 15:59 on 3 December 2026, read 4 December 2026: new TRAE China edition sign-ups can try it free until 23:59 on 6 December 2026, capacity is limited with possible queues, update to the latest version to use it); re-checked 2026-12-06: the official docs page ide_minimax-model-new-user-free-trial gives 21:00 on 3 December to 23:59 on 6 December, first-time registrations only, daily allowance reset at midnight; the official community post of 4 December (topic/608932) states existing users are billed at a 0.37x rate, not free"
  },
  "trae-kuka-t-free-2weeks": {
   "title": "[China] TRAE Anonymous Model Kuka-T Free for Two Weeks",
   "brand_en": "TRAE (China edition)",
-  "highlight": "From 12:00 on Dec 3 to 12:00 on Dec 17, TRAE pays for every token spent on its anonymous model Kuka-T for all China edition users; free up to a daily allowance that resets at midnight",
+  "highlight": "From 12:00 on Dec 3 to 12:00 on Dec 17, TRAE pays for every token spent on its anonymous model Kuka-T for all personal-edition users in the China edition, new or existing; free up to a daily allowance that resets at midnight and does not carry over",
   "regions": "[China] TRAE China users, daily allowance",
   "value": "Two weeks free within a daily allowance (TRAE covers the tokens)",
-  "content": "TRAE announced on 3 December that the anonymous model Kuka-T is live and free for all users: from 12:00 on 3 December to 12:00 on 17 December 2026 (Beijing time), TRAE covers the tokens for any task completed with Kuka-T. Use is free within a daily allowance; once it runs out the model is unavailable for the rest of the day and comes back at midnight. Open TRAE's China edition and pick Kuka-T in the model list. Neither the model's maker nor the size of the daily allowance has been disclosed.",
-  "conditions": "TRAE China edition users; the announcement says all users can use it free; runs 12:00 on Dec 3 to 12:00 on Dec 17 (Beijing time); a daily allowance applies and resets at midnight.",
+  "content": "TRAE announced on 3 December that the anonymous model Kuka-T is live and free: from 12:00 on 3 December to 12:00 on 17 December 2026 (Beijing time), all personal-edition users of TRAE's China edition can use it free within a daily allowance, regardless of when they registered or whether they pay; the enterprise edition does not offer the model and is not part of the campaign. Within the allowance, requests deduct 0 credits and do not consume the plan's quota. The daily count is shared across devices and sessions, resets at midnight Beijing time and does not roll over. Paying only affects queue priority, not the daily count. Open TRAE's China edition and pick Kuka-T in the model list. Neither the model's maker nor the size of the daily allowance has been disclosed. This is in-client model access, not a separate API allowance.",
+  "conditions": "All personal-edition users of TRAE's China edition (new or existing, paying or not; the enterprise edition is excluded); runs 12:00 on Dec 3 to 12:00 on Dec 17 (Beijing time); a daily count applies, shared across devices and sessions, reset at midnight Beijing time with no rollover; paying only raises queue priority and does not add daily uses; in-client only, no separate API quota.",
   "steps": [
    "Open the TRAE China edition client and sign in",
    "Select Kuka-T in the model list",
    "If the daily allowance runs out, wait for the midnight reset",
    "Finish your tests before 12:00 on Dec 17"
   ],
-  "risk": "It ends at noon on 17 December, not at the end of the day; the daily allowance is not published; the anonymous model's origin is unknown, so keep sensitive code away from it; whether enterprise editions are included is not spelled out (to be confirmed).",
-  "source": "TRAE's official WeChat article on Kuka-T (read 4 December 2026: free for all users; TRAE pays the tokens for tasks done with Kuka-T from 12:00 on 3 December to 12:00 on 17 December; free within the allowance, which resets at midnight once used up; open TRAE China edition and select Kuka-T)"
+  "risk": "It ends at noon on 17 December, not at the end of the day; the daily allowance is not published; the enterprise edition does not offer the model and is not part of the campaign; the anonymous model's origin is unknown, so keep sensitive code away from it; this is in-client use, not a separate API allowance.",
+  "source": "TRAE's official WeChat article on Kuka-T (read 4 December 2026: free for all users; TRAE pays the tokens for tasks done with Kuka-T from 12:00 on 3 December to 12:00 on 17 December; free within the allowance, which resets at midnight once used up; open TRAE China edition and select Kuka-T); re-checked 2026-12-06 against the official docs page docs.trae.cn/ide_kuka-t-model-two-week-free-trial: all personal-edition users (new or existing, paying or not), enterprise edition excluded; 12:00 on 3 December to 12:00 on 17 December; daily count resets at midnight with no rollover; paying only affects queue priority; 0 credits within the allowance; in-client only, no API"
  },
  "gemini-api-free-tier-gemini-4-live": {
   "title": "[Global] Gemini API Free Tier: Gemini 4 Live, Hydrogen at $0",
@@ -12859,5 +12859,23 @@
   ],
   "risk": "Requires a myAshampoo account and may bring marketing email; only version 26, with no major upgrades; Windows 64-bit only; the offer may end early; download only from the official site, not modified third-party copies; test a restore before relying on any backup tool.",
   "source": "Ashampoo official registration page read on 6 December 2026 (100% FREE, Limited offer, 39 days left) | Lead: Techno360 (version 26.03, Win 11/10 64-bit, no ARM or disks over 8 TB); COMPUTER BILD also offered the free full version on 5 December 2026"
+ },
+ "asda-mobile-esim-3gb-5-tcb-14": {
+  "title": "[UK] Asda Mobile eSIM: £5 for 3GB, £14 back via TopCashback",
+  "brand_en": "Asda Mobile",
+  "highlight": "A 3GB one-month plan for £5 on Vodafone, with eSIM offered at checkout; TopCashback UK's Confused.com Sim Only page pays £14, leaving about £9; one top-up or plan every 180 days keeps the number",
+  "regions": "[UK] Needs a UK address/postcode and a UK-registered card; eSIM for phones only, not tablets or watches",
+  "value": "£14 cashback minus the £5 plan, about £9 net",
+  "content": "Asda Mobile is a UK MVNO on Vodafone: the 3GB one-month plan costs £5 with unlimited calls and texts, no contract, 5G and up to 5GB of EU roaming. Checkout offers an eSIM (on 6 December 2026 the basket showed both Physical SIM and eSIM), with the QR code in the online account. TopCashback UK's Confused.com Sim Only page shows £14 for a SIM purchase: enter the comparison from the cashback link, pick the Asda 3GB one-month plan at £5 and order, leaving about £9. To keep the number, top up or buy a plan at least every 180 days (the terms give a £5 minimum top-up), or make one chargeable call or text; after 180 days of no activity the line is restricted, and after another 90 days the number and credit are removed. China is World Group 1 at £1/MB for data, so turn data roaming off.",
+  "conditions": "A UK address/postcode and a Visa or Mastercard registered to a UK address are required; TopCashback counts new customers only, online orders only, one per member every 18 months; eSIM is for phones only; keep the line alive with a top-up or plan purchase or one chargeable action every 180 days; Wi-Fi Calling is free but new customers get it seven days after activation; China roaming data is £1/MB and incoming calls £1.40/min.",
+  "steps": [
+   "On TopCashback UK's Confused.com Sim Only merchant page press Get £14 Cashback and enter the comparison",
+   "Filter to one month/30 days and 3GB, pick the Asda Mobile £5 plan and press Buy now",
+   "At checkout choose eSIM, enter a UK postcode and address and pay £5 with a UK-registered card",
+   "Download the eSIM QR code in My Account and cancel the Recurring bundle so it doesn't charge monthly",
+   "Top up or make a chargeable action every 180 days to keep the number; check TopCashback tracking and claim within 100 days"
+  ],
+  "risk": "Cashback has to track and pass TopCashback's approval, and community reports include Asda Mobile cashback that never paid; comparison results vary by postcode and stock, so don't substitute another plan if the £5/3GB tier is missing; the eSIM option opens and closes, so the checkout page decides; after 180 days without a top-up or chargeable action the line is restricted, and after 270 days the number is deleted; China roaming data is £1/MB, so disable data roaming; Wi-Fi Calling starts seven days after activation for new customers.",
+  "source": "NodeLoc community tutorial (5 December 2026, used as a lead only; its TopCashback link is the author's referral link and was not used) plus Asda Mobile's official £5/3GB plan page, basket eSIM option, Wi-Fi Calling, top-up/180-day rules and World Group 1 roaming rates (read 6 December 2026), and the TopCashback UK Confused.com Sim Only merchant page (read 6 December 2026: £14 SIM purchase, new customers, one per 18 months, 90-day validation, 100-day claim window)"
  }
 }

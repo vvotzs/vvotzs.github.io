@@ -68,6 +68,8 @@ GUIDES_DIR_EN = ROOT / "en" / "guides"
 # 2026-12-05 追加 Wajo Fo OG Fo 邀请指南（AI 分类，含站长推广链接）。
 # 2026-12-05 追加 WinXDVD 圣诞日历 2026 指南（软件分类，限时活动，至 2026-12-28 PST）。
 GUIDE_SLUGS = (
+    "topcashback-asda-mobile-uk-esim",
+    "chatgpt-subscription-api-credits",
     "free-esim-trials",
     "change-wise-wisetag",
     "free-ai-api-credits",
