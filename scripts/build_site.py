@@ -1406,6 +1406,7 @@ _USD_RATE = {
     "¥": 0.14,
     "HKD": 0.128,
     "₹": 0.0119,
+    "JPY": 0.0065,  # 「¥」在日区条目里是日元（见 _yen_is_jpy），按数据里各条「≈$」的口径约 1 USD ≈ 154 JPY
 }
 _MONEY_RE = re.compile(r"(USDT|USD|HKD|[$€£¥₹])\s*([\d,]+(?:\.\d+)?)")
 _MONEY_SUFFIX_RE = re.compile(r"([\d,]+(?:\.\d+)?)\s*(USDT|USD|HKD)")
@@ -1447,6 +1448,11 @@ def value_text(raw: str, deal: dict) -> str:
     括号里的折算值提前、非美元金额补 ≈$ 对照、上限型补期望值。"""
     exp = value_expected(deal)
 
+    # 原文自己就以「≈$67 / 约 $1,200」开头：它就是作者给的折算值，不再去括号里另抽一个
+    # （「≈$67 返现（…倒赚约 $11）」以前会被抽成 ≈$11，2026-12-06 修）
+    if _EST_PREFIX_RE.match(raw):
+        return raw
+
     est, rest = _paren_estimate(raw)
     if est is not None:
         return f"≈{est} · {rest}" if rest else f"≈{est}"
@@ -1465,6 +1471,8 @@ def value_text(raw: str, deal: dict) -> str:
     if cur and num:
         if cur in ("$", "USD", "USDT"):
             return raw  # 本来就是美元，不用再折一次
+        if cur == "¥" and _yen_is_jpy(raw, deal):
+            cur = "JPY"
         usd = float(num.replace(",", "")) * _USD_RATE.get(cur, 1.0)
         return f"≈${usd:,.0f} · {raw}"
 
@@ -1473,10 +1481,74 @@ def value_text(raw: str, deal: dict) -> str:
     return f"≈${exp:,.0f} · {raw}" if raw else f"≈${exp:,.0f}"
 
 
+_JPY_HINT_RE = re.compile(r"日元|円|日本|JPY|\byen\b", re.I)
+
+
+def _yen_is_jpy(raw: str, deal: dict) -> bool:
+    """「¥」中日两用：原文写了日元 / 円 / 日本，或条目区服是日区时按日元折算，其余仍按人民币。"""
+    if _JPY_HINT_RE.search(raw):
+        return True
+    return bool(re.match(r"\s*\[(?:日区|日本区|日本)\]", str(deal.get("regions") or "")))
+
+
+# 中文价值文案开头的折算值：「≈$22 · …」「≈$60/年 · …」「≈$119.88（…）」「约 $1,200+（…）」
+_ZH_LEAD_EST_RE = re.compile(
+    r"^[≈约]\s*\$\s*(\d[\d,]*(?:\.\d+)?(?:–\d[\d,]*(?:\.\d+)?)?)(/[^\s·（(，,；;]{1,2})?"
+)
+_EST_UNIT_EN = {"月": "/mo", "年": "/yr", "天": "/day", "日": "/day", "周": "/wk", "季": "/qtr"}
+# 英文原文里作者手写的折算值（about / approx. / roughly / ~ / ≈ + $金额 + 可选周期）
+_EN_EST_CORE = (
+    r"(?:about|approx\.?|approximately|roughly|around|~|≈)\s*(?:US)?\$\s*\d[\d,]*(?:\.\d+)?"
+    r"(?:\s*[–-]\s*\$?\s*\d[\d,]*(?:\.\d+)?)?"
+    r"(?:\s*/\s*[A-Za-z]{1,5}\b|\s+(?:a|per)\s+(?:month|year|day|week)|\s+monthly|\s+yearly)?"
+)
+_EN_EST_LEAD_RE = re.compile(rf"^{_EN_EST_CORE}", re.I)
+_EN_EST_PAREN_RE = re.compile(rf"\s*[（(]\s*{_EN_EST_CORE}\s*[)）]", re.I)
+_EN_EST_PAREN_HEAD_RE = re.compile(rf"([（(])\s*{_EN_EST_CORE}\s*[,;，；]\s*", re.I)
+_EN_EST_PAREN_TAIL_RE = re.compile(rf"\s*[,;，；]\s*{_EN_EST_CORE}\s*(?=[)）])", re.I)
+_EN_EST_TAIL_RE = re.compile(rf"\s*[,;，；]\s*{_EN_EST_CORE}\s*$", re.I)
+
+
+def _en_value_text(raw_en: str, deal: dict) -> str:
+    """英文价值文案：折算值一律用中文那边算好的（value_estimate），英文原文里手写的折算值去掉，免得两个数打架。"""
+    zh_txt = value_text((deal.get("value") or "").strip(), deal)
+    m = _ZH_LEAD_EST_RE.match(zh_txt)
+    if not m:
+        return raw_en
+    unit = m.group(2) or ""
+    if unit:
+        unit = _EST_UNIT_EN.get(unit.lstrip("/／")[:1], "")
+    est = f"≈${m.group(1)}{unit}"
+    lead = _EN_EST_LEAD_RE.match(raw_en)
+    if lead:
+        return est + raw_en[lead.end():]
+    rest = _EN_EST_PAREN_RE.sub("", raw_en)
+    rest = _EN_EST_PAREN_HEAD_RE.sub(r"\1", rest)
+    rest = _EN_EST_PAREN_TAIL_RE.sub("", rest)
+    rest = _EN_EST_TAIL_RE.sub("", rest)
+    rest = " ".join(rest.split())
+    return f"{est} · {rest}" if rest else est
+
+
 def value_pair(deal: dict, en: dict) -> tuple[str, str]:
-    """卡面价值徽标：中文取 value，英文取 value_en（缺字段时退回原文）。"""
+    """卡面价值徽标：中文取 value，英文取 value_en（缺字段时退回原文）；「≈$」折算值两边同源。"""
     raw_en = (en.get("value") or "").strip() or (deal.get("value") or "").strip()
-    return value_text((deal.get("value") or "").strip(), deal), value_text(raw_en, deal)
+    return value_text((deal.get("value") or "").strip(), deal), _en_value_text(raw_en, deal)
+
+
+def check_value_estimates(deals: list[dict], en_map: dict) -> list[str]:
+    """中英卡面「≈$」必须一致：完整价值文案开头的折算值、折叠卡胶囊里的 ≈$ 都比一遍。"""
+    out: list[str] = []
+    for deal in deals:
+        v_zh, v_en = value_pair(deal, en_map.get(deal["id"], {}))
+        mz, me = _ZH_LEAD_EST_RE.match(v_zh), _ZH_LEAD_EST_RE.match(v_en)
+        a, b = (mz.group(1) if mz else None), (me.group(1) if me else None)
+        bz, be = value_badge(v_zh, "zh"), value_badge(v_en, "en")
+        bz_est = bz if bz.startswith("≈") else None
+        be_est = be if be.startswith("≈") else None
+        if a != b or bz_est != be_est:
+            out.append(f"{deal['id']}: 中文 {v_zh[:40]!r}（胶囊 {bz}） / 英文 {v_en[:40]!r}（胶囊 {be}）")
+    return out
 
 
 # ------------------------------------------------------- 收起态价值胶囊
@@ -1527,6 +1599,7 @@ _EN_BADGE_SHORT = (
     (r"\btokens a night$", "tokens/night"),
     (r"^(\d+) fractional shares$", r"\1 free shares"),
     (r"^(\d+) hours of (.+)$", r"\1h \2"),
+    (r"^(.+) daily$", r"\1/day"),
 )
 
 
@@ -3114,6 +3187,9 @@ def render_deal_page(deal: dict, en: dict, lang: str, today, en_map: dict, relat
 
     title_tag = f'<span class="rtag">{e(title_region_code(deal) or rtag)}</span>' if rtag else ""
 
+    # 归档条目不在投票白名单（data/deal-ids.json）里，GAS 回 unknown_id、按钮点了又弹回：
+    # 已结束的详情页不出赞/踩（2026-12-06 体检 #2）
+    vote_html = "" if deal.get("status") == "expired" else f'<div class="dp-vote">{vote_bar(deal_id)}</div>'
     return f"""<!DOCTYPE html>
 <html lang="{'en' if is_en else 'zh-CN'}" data-lang="{'en' if is_en else 'zh'}" data-today="{today.isoformat()}" data-consent-required="{CONSENT_REQUIRED}">
 <head>
@@ -3219,7 +3295,7 @@ def render_deal_page(deal: dict, en: dict, lang: str, today, en_map: dict, relat
 
       <div class="dp-actions">
         {''.join(acts)}
-        <div class="dp-vote">{vote_bar(deal_id)}</div>
+        {vote_html}
         {aff_note_html}
       </div>
       {url_copy_html}
@@ -8195,6 +8271,9 @@ def validate(deals: list[dict], en_map: dict) -> None:
             errors.append(
                 f"{deal['id']}: 英文价值徽标 {len(badge)} 字符，超出手机端 {_EN_BADGE_BUDGET} 字符预算（{badge}）"
             )
+    # 中英卡面「≈$」折算值必须同源一致（2026-12-06 H1：英文曾自己折算，同一条差出 20 倍）
+    for line in check_value_estimates(deals, en_map):
+        errors.append(f"中英 ≈$ 估值不一致 {line}")
     # 参与资格：Bank / eSIM 必填 geo_restriction（标定脚本每次都写），漏填不阻断构建，
     # 但要报出来——否则新条目会悄悄少掉详情页的「参与资格」区块（见 docs/eligibility-fields.md）
     missing_elig = [
@@ -9299,11 +9378,18 @@ html:not(.js) .module:not(.hot-strip) .pager-bar{{ display: none; }}</style></no
     # 拿不到才回退 2.4 MB 的 deals.json）。纯附加数据文件：没有任何页面引用它，也不进 sitemap。
     # 归档条目不进清单——GAS 端对「历史上已有票」的 id 照旧放行，条目到期从清单消失不会让老票作废。
     # 格式对齐 GAS 的 extractIds_（schema 1 的 {schema, ids}）；id 一律小写、排序固定，方便 diff。
+    # generated_at 取数据里最新的 last_verified（当天 00:00 北京时间），不用构建时刻：
+    # 否则每次重建这份单行文件都会变，每日工作流「只改了时间戳就跳过」永远不成立，天天空提交。
+    # GAS 端只读 schema / ids，清单新旧按它自己的 fetched_at 判断（docs/votes-api.md §3）。
     manifest_ids = sorted(str(d["id"]).lower() for d in active)
+    data_day = max(
+        (str(d.get("last_verified") or "")[:10] for d in deals if parse_date(str(d.get("last_verified") or "")[:10])),
+        default="",
+    ) or today_local().isoformat()
     manifest = {
         "schema": 1,
         "count": len(manifest_ids),
-        "generated_at": now_local().isoformat(timespec="seconds"),
+        "generated_at": f"{data_day}T00:00:00+08:00",
         "ids": manifest_ids,
     }
     (ROOT / "data" / "deal-ids.json").write_text(
