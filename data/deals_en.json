@@ -2260,7 +2260,7 @@
   "source": "Woori WON Mobile official event page EVT0014805 (2026-11-01 to 11-30, checked 2026-11-19) plus Woori Bank's 2026-11-09 press release and Korean press coverage"
  },
  "yahoo-japan-agent-i-stamp-rally": {
-  "title": "[JP] Yahoo! JAPAN Agent i rally: up to ¥550 PayPay, five lottery draws, first 20,000",
+  "title": "[JP] Yahoo! JAPAN Agent i rally: up to ¥550 PayPay, five lottery draws plus ¥50 for finishing, first 20,000",
   "highlight": "Sign in with a Yahoo! JAPAN ID, open each Agent i page from the buttons on the event page and collect 10 stamps. Draw at 1, 3, 5, 7 and 9 stamps (up to five draws: ¥500 × 200, ¥10 × 20,000, ¥1 × 200,000) and finish all 10 for ¥50 PayPay, limited to the first 20,000 finishers.",
   "regions": "[JP] Residents of Japan with a Yahoo! JAPAN ID",
   "value": "Up to ¥550 in PayPay (≈$3.6)",
@@ -3957,7 +3957,7 @@
   "source": "NodeSeek trade thread (posted 20 Nov 2026, status and replies rechecked 21 Nov 2026 at 01:45) + submitted tip (21 Nov 2026, 00:36)"
  },
  "nodeseek-recloud-de-9929-2c2g-secondhand": {
-  "title": "[Germany] NodeSeek second-hand: ReCloud ¥120, 2C2G/4TB, renews ¥30/mo, expires 25 Dec",
+  "title": "[Germany] NodeSeek second-hand: ReCloud ¥120, Germany 9929, 2C2G/4TB, renews ¥30/mo, expires 25 Dec",
   "highlight": "A ReCloud German box with 2 cores, 2GB, 10GB and 300Mbps on 4TB bidirectional, returning via Unicom AS9929 and AS10099 over a 91Telecom upstream, renewing at ¥30 a month, expiring on 25 December 2026 and sold by nhnhnh000 with the original email, price negotiable",
   "regions": "[DE] Germany (ReCloud, upstream 91Telecom AS197213); sold on NodeSeek's trading board",
   "value": "¥120 with the original email (renews at ¥30 a month)",
@@ -5576,7 +5576,7 @@
   "cn_usable": false
  },
  "ctexcel-hk-gba-prepaid": {
-  "title": "[Hong Kong] China Telecom HK GBA card: HK$100 face value, +852 number, HK$50 every 180 days to keep it",
+  "title": "[Hong Kong] China Telecom HK GBA card: HK$100 face value, +852 number, HK$50 every 180 days to keep it (eSIM only in person in HK)",
   "brand_en": "China Telecom HK CTExcel",
   "highlight": "No monthly fee and a real +852 number, with data shared across mainland China, Hong Kong and Macau, and an official rule that HK$50 every 180 days extends the number another 180 days. Since November 2026 prepaid cards support eSIM, but only on Hong Kong and Macau model phones and only in person at the Wan Chai service counter.",
   "regions": "[HK] +852 number; real-name registration with a HK ID or eligible travel document, BN(O) excluded",
@@ -7511,7 +7511,7 @@
   "source": "eSimNote claim page and inline JS read on 25 Nov 2026 (fake share check, 30-second progress bar, `// Generate Dummy QR`, api.qrserver.com payload, no backend) + Ur.io team's test reporting the download fails, relayed by their assistant (25 Nov 2026)"
  },
  "travelkon-bfcm-50off-esim": {
-  "title": "[Global] TravelKon Black Friday: 50% off one eSIM each day, 30% off sitewide until 11/30",
+  "title": "[Global] TravelKon Black Friday: 50% off one eSIM each day, 30% off sitewide until 11/30 (Vietnam, Japan, Europe, SEA)",
   "highlight": "One 50%-off eSIM per day from 11/26 to 11/30: Vietnam Viettel 5GB/day for 7 days at A$9.50, Japan KDDI unlimited 3 days at A$9.50, Orange Global 180+ countries 30 days at A$29.50, Europe Llamaya 25GB at A$12.50, Southeast Asia 5 countries 300GB at A$22.50; everything else is 30% off, applied automatically at checkout, and vouchers can be activated within six months",
   "regions": "[Global] TravelKon's Australian store and app, priced in AUD; the daily 50% deal lasts 24 hours, the rest of the site is 30% off",
   "value": "50% off one eSIM per day (Japan unlimited 3 days A$9.50, Europe 25GB A$12.50); 30% off everything else",
