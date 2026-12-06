@@ -342,6 +342,14 @@
     (TABCOUNT[k] = TABCOUNT[k] || []).push(el);
   });
   var RESULT_ELS = $$("[data-result]");
+  /* 页头「进行中 N」是全站在架库存（构建时按 deals 状态统计，与归档数同一口径）。
+     搜索面板未筛选时「匹配 N 条」要报这个数：只数首页内联的百来张卡，
+     用户会把「匹配 156 条」当成全站库存（实际 620+ 条）。 */
+  var LIVE_TOTAL = (function () {
+    var el = $(".stats-pill.mint b");
+    var n = el ? parseInt(el.textContent, 10) : 0;
+    return n > 0 ? n : 0;
+  })();
 
   /* --------------------------------------------------------------- state */
   var state = { q: "", time: "all", cat: "all", cost: "all", verify: "all", sort: "value" };
@@ -439,7 +447,14 @@
         var eb = b.dataset.end || "9999-12-31";
         return ea.localeCompare(eb);
       }
-      /* 默认「综合推荐」：构建顺序就是 score_deal 的结论（已含 AI 打分、
+      if (by === "value") {
+        /* 「价值」按构建期算好的可预期到手价值（data-val-exp）降序，
+           大额条目不会被编辑评分压到后面；同额再按 S 分、构建序稳定收口。 */
+        return (+b.dataset.valExp || 0) - (+a.dataset.valExp || 0) ||
+               (+b.dataset.score || 0) - (+a.dataset.score || 0) ||
+               (+a.dataset.buildIdx || 0) - (+b.dataset.buildIdx || 0);
+      }
+      /* 其余值（URL 里不认识的排序）落回「综合推荐」：构建顺序就是 score_deal 的结论（已含 AI 打分、
          门槛/低通过率沉底、同源分散），卡片按构建索引还原；
          搜索补进来的 .hit 行没有 buildIdx，排在卡片之后、彼此按索引里的 S 分排，
          不再像以前那样整批丢到 1e9 后面（那时候它们之间永远是乱序的）。 */
@@ -742,7 +757,11 @@
       });
     });
 
-    RESULT_ELS.forEach(function (el) { el.textContent = matchedTotal; });
+    RESULT_ELS.forEach(function (el) {
+      /* 未筛选（面板全是「全部」）时没有筛选可言，报全站在架库存；
+         有筛选才报本轮命中的条数。 */
+      el.textContent = deep ? matchedTotal : (LIVE_TOTAL || matchedTotal);
+    });
 
     /* 桌面端的板内高度锁在 .hot-panel-body（308px）：过滤后左右两块板都没有可见条目时，
        这一块 308px 的空白要一起收起来（手机端高度本来就跟内容，不受影响）。 */
