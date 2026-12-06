@@ -994,6 +994,72 @@ def adsense_head() -> str:
     )
 
 
+# 2026-12-06 安全 meta：全站每一页都在 <head> 前部带 referrer 策略与 CSP。
+# 静态托管（GitHub Pages + Cloudflare 代理）给不了响应头，只能走 <meta>；
+# 因此 frame-ancestors 不写（规范里在 meta 中会被忽略，防点击劫持留给 Cloudflare 头）。
+#
+# CSP 白名单的每一条都有出处（2026-12-06 用 headless Chromium 实测线上首页/详情页/
+# 指南页/英文首页，抓到的第三方请求 + Google 官方 AdSense/GA4 CSP 文档）：
+#   pagead2.googlesyndication.com   AdSense loader / show_ads_impl / bg 脚本、SODAR 像素
+#   *.googlesyndication.com         tpc（广告位 iframe）、其它广告子域（官方文档）
+#   *.doubleclick.net               广告 iframe（googleads.g / bid.g）、GA 的 g.doubleclick
+#   *.adtrafficquality.google       ep1/ep2 SODAR 脚本、iframe、图片、xhr
+#   *.google.com / *.gstatic.com    广告与 GA 的脚本/图片/连通（含 recaptcha aframe）
+#   www.googletagmanager.com        gtag.js（GA4 唯一加载入口）
+#   *.google-analytics.com / *.analytics.google.com  GA4 收集端点
+#   script.google.com              投票 / 提交 API（fetch）
+#   *.googleusercontent.com         上面 Apps Script 的 302 落地域
+#   static.cloudflareinsights.com   Cloudflare 在边缘注入的 Web Analytics beacon
+#   csp.withgoogle.com              Google 广告用来探测 frame-ancestors 的 iframe 探针
+#                                   （线上实测出现），拦了会影响广告位判定
+#   站内：6553 段内联 script、8 段 <style>、5127 个行内 style、3450 个 onerror 兜底
+#   → 只能 'unsafe-inline'（不为了 CSP 去重构脚本）；'unsafe-eval' 按 AdSense 官方
+#   严格 CSP 模板带上，避免广告脚本静默失效。
+#   img-src 放开 https:：广告素材/统计像素来自轮换的 Google 域（含各地区 google.* TLD，
+#   CSP 不支持 google.* 通配），图片不能执行脚本，漏放一个域就是静默没广告。
+#   upgrade-insecure-requests 不加：站内有 2 条指向 www.ftoday.co.kr 的 http:// 外链，
+#   强行升级可能把「原文」链接打不开。
+SECURITY_CSP = " ".join([
+    "default-src 'self';",
+    "base-uri 'self';",
+    "object-src 'none';",
+    "form-action 'self';",
+    "script-src 'self' 'unsafe-inline' 'unsafe-eval'"
+    " https://pagead2.googlesyndication.com https://*.googlesyndication.com"
+    " https://*.doubleclick.net https://*.g.doubleclick.net"
+    " https://*.adtrafficquality.google"
+    " https://www.googletagmanager.com https://*.googletagmanager.com"
+    " https://*.google-analytics.com https://*.analytics.google.com"
+    " https://*.googleadservices.com https://*.googletagservices.com"
+    " https://adservice.google.com https://*.gstatic.com"
+    " https://static.cloudflareinsights.com;",
+    "style-src 'self' 'unsafe-inline';",
+    "img-src 'self' data: https:;",
+    "font-src 'self' data:;",
+    "media-src 'self';",
+    "connect-src 'self' https://script.google.com https://*.googleusercontent.com"
+    " https://pagead2.googlesyndication.com https://*.googlesyndication.com"
+    " https://*.doubleclick.net https://*.g.doubleclick.net"
+    " https://*.adtrafficquality.google https://*.google.com"
+    " https://www.googletagmanager.com https://*.googletagmanager.com"
+    " https://*.google-analytics.com https://*.analytics.google.com"
+    " https://*.googleadservices.com https://*.gstatic.com"
+    " https://cloudflareinsights.com;",
+    "frame-src 'self' https://*.googlesyndication.com https://*.doubleclick.net"
+    " https://*.adtrafficquality.google https://*.google.com"
+    " https://www.googletagmanager.com https://*.googleadservices.com"
+    " https://*.googletagservices.com https://*.2mdn.net https://csp.withgoogle.com;",
+    "worker-src 'self' blob:;",
+    "manifest-src 'self'",
+])
+
+
+def security_meta() -> str:
+    """所有页面 <head> 前部：referrer 策略 + CSP（meta 下发，静态托管没有响应头）。"""
+    return ('<meta name="referrer" content="strict-origin-when-cross-origin">\n'
+            f'<meta http-equiv="Content-Security-Policy" content="{SECURITY_CSP}">')
+
+
 def _js_minify(src: str) -> tuple[str, str]:
     """压 JS：优先 rjsmin（PyPI，纯 Python），并用 quickjs 真编译一遍确认语法零错误；
     两个都没装就原样输出（页面照常工作，只是不省字节）。返回 (代码, 说明)。"""
@@ -2948,6 +3014,7 @@ def render_deal_page(deal: dict, en: dict, lang: str, today, en_map: dict, relat
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+{security_meta()}
 <title>{e(seo_title)}</title>
 <meta name="description" content="{e(desc)}">
 <meta name="author" content="{site_name}">
@@ -3489,6 +3556,7 @@ def render_legal_page(kind: str, lang: str, today) -> str:
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+{security_meta()}
 <title>{e(page["title"])}</title>
 <meta name="description" content="{e(page["desc"])}">
 <meta name="author" content="{site_name}">
@@ -3983,6 +4051,7 @@ def redirect_stub(target: str, lang: str) -> str:
 <html lang="{'en' if is_en else 'zh-CN'}">
 <head>
 <meta charset="utf-8">
+{security_meta()}
 <title>{e(target)}</title>
 <meta name="robots" content="noindex, follow">
 <link rel="canonical" href="{e(target)}">
@@ -5601,6 +5670,7 @@ def render_category_page(
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+{security_meta()}
 <title>{e(seo_title)}</title>
 <meta name="description" content="{e(desc)}">
 <meta name="author" content="{site_name}">
@@ -6484,6 +6554,7 @@ def render_guide_page(guide: dict, deals_by_id: dict, en_map: dict, today, lang:
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+{security_meta()}
 <title>{e(seo_title)}</title>
 <meta name="description" content="{e(desc)}">
 <meta name="author" content="{site_name}">
@@ -6993,6 +7064,7 @@ def render_prose_guide_page(guide: dict, deals_by_id: dict, en_map: dict, today,
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+{security_meta()}
 <title>{e(seo_title)}</title>
 <meta name="description" content="{e(desc)}">
 <meta name="author" content="{site_name}">
@@ -7278,6 +7350,7 @@ def render_guides_index_page(today, lang: str, deals_by_id: dict | None = None, 
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+{security_meta()}
 <title>{e(seo_title)}</title>
 <meta name="description" content="{e(desc)}">
 <meta name="author" content="{site_name}">
@@ -7525,6 +7598,7 @@ def render_archive_page(archived: list[dict], en_map: dict, today, lang: str) ->
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+{security_meta()}
 <title>{e(seo_title)}</title>
 <meta name="description" content="{e(desc)}">
 <meta name="author" content="{site_name}">
@@ -8591,6 +8665,7 @@ def main() -> None:
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+{security_meta()}
 {LANG_BOOT}
 <title>{title}</title>
 <meta name="description" content="{desc}">
@@ -9041,6 +9116,7 @@ def render_404_page(today) -> str:
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+{security_meta()}
 <title>{e("页面走丢了 · 羊毛情报局")}</title>
 <meta name="description" content="{e("这个页面不存在：链接可能已过期或活动已下架。回到羊毛情报局首页、站内搜索、分类目录或怀旧小屋继续找在架的免费资源与优惠。")}">
 <meta name="robots" content="noindex, follow">
