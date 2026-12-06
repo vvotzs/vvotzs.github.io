@@ -142,6 +142,8 @@
     window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
     if (!consentDefaulted) {
       consentDefaulted = true;
+      // 页面 <head> 已经内联过 default（AdSense loader 之前）就不再重复入队
+      if (window.__dhConsentDefault) return;
       window.gtag("consent", "default", {
         ad_storage: "denied",
         ad_user_data: "denied",

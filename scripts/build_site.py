@@ -978,6 +978,22 @@ def consent_js() -> str:
             f'?v={asset_ver("assets/js/consent.min.js")}" defer></script>')
 
 
+
+# 2026-12-06 AdSense 站点验证：所有内容页 <head> 末尾加载官方 loader。
+# 顺序要求：先内联 Consent Mode v2 的 default=denied，再加载 adsbygoogle.js；
+# 这样广告脚本读取同意状态时默认值已经在 dataLayer 里。consent.js 稍后加载时看到
+# window.__dhConsentDefault 就不会重复入队 default，只做 update。
+def adsense_head() -> str:
+    return (
+        "<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}"
+        "window.__dhConsentDefault=true;"
+        'gtag("consent","default",{ad_storage:"denied",ad_user_data:"denied",'
+        'ad_personalization:"denied",analytics_storage:"denied"});</script>\n'
+        '<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6092071115962598" '
+        'crossorigin="anonymous"></script>'
+    )
+
+
 def _js_minify(src: str) -> tuple[str, str]:
     """压 JS：优先 rjsmin（PyPI，纯 Python），并用 quickjs 真编译一遍确认语法零错误；
     两个都没装就原样输出（页面照常工作，只是不省字节）。返回 (代码, 说明)。"""
@@ -2968,6 +2984,7 @@ def render_deal_page(deal: dict, en: dict, lang: str, today, en_map: dict, relat
 <script type="application/ld+json">
 {jsonld}
 </script>
+{adsense_head()}
 </head>
 <body class="dp">
 
@@ -3504,6 +3521,7 @@ def render_legal_page(kind: str, lang: str, today) -> str:
 <script type="application/ld+json">
 {ld}
 </script>
+{adsense_head()}
 </head>
 <body class="dp">
 
@@ -5617,6 +5635,7 @@ def render_category_page(
 <script type="application/ld+json">
 {ld}
 </script>
+{adsense_head()}
 </head>
 <body class="dp cat">
 
@@ -6501,6 +6520,7 @@ def render_guide_page(guide: dict, deals_by_id: dict, en_map: dict, today, lang:
 <script type="application/ld+json">
 {ld}
 </script>
+{adsense_head()}
 </head>
 <body class="dp cat gd">
 
@@ -7009,6 +7029,7 @@ def render_prose_guide_page(guide: dict, deals_by_id: dict, en_map: dict, today,
 <script type="application/ld+json">
 {ld}
 </script>
+{adsense_head()}
 </head>
 <body class="dp cat gd">
 
@@ -7288,6 +7309,7 @@ def render_guides_index_page(today, lang: str, deals_by_id: dict | None = None, 
 <script type="application/ld+json">
 {ld}
 </script>
+{adsense_head()}
 </head>
 <body class="dp cat gd gd-ix">
 
@@ -7537,6 +7559,7 @@ def render_archive_page(archived: list[dict], en_map: dict, today, lang: str) ->
 <script type="application/ld+json">
 {ld}
 </script>
+{adsense_head()}
 </head>
 <body class="dp cat">
 
@@ -8606,6 +8629,7 @@ html:not(.js) .module:not(.hot-strip) .pager-bar{{ display: none; }}</style></no
 <script type="application/ld+json">
 {jsonld}
 </script>
+{adsense_head()}
 </head>
 <body>
 
