@@ -5966,17 +5966,17 @@ def dp_float_html(switch_href: str, switch_lang: str, switch_aria: str) -> str:
 
 
 def totop_html() -> str:
-    """右下角「回到顶部」火箭（叠在 EN 圆钮正上方）+ 显隐脚本；内页与首页共用。"""
+    """右下角「回到顶部」火箭（叠在语言圆钮正上方）+ 显隐脚本；内页与首页共用。
+
+    2026-12-06 站长：语言切换圆钮（.lang-switch）常显，不加动画、不做显隐特效，
+    所以这里只剩火箭自己的逻辑 —— 滚过约一屏就出现，行为与改前完全一致
+    （原来两者共用一个滚动控制器，现在解耦，火箭不看滚动方向、不随语言圆钮变）。
+    """
     return (
         f'<a class="to-top" href="#top" {al("回到顶部", "Back to top")}>{icon("rocket")}</a>'
-        # 桌面与手机：滚过约一屏就显示火箭（2026-12-05 Jun：手机往下读时火箭也要在，不再随下滑收起）。
-        # 手机（≤768）上只有内页 EN 圆钮在往下读时收起，往回滑 / 到页尾 / 回到顶部附近再出现（审计 L2）。
-        "<script>!function(){var t=document.querySelectorAll('.to-top'),l=document.querySelector('.dp-lang'),"
-        "m=matchMedia('(max-width: 768px)'),y=scrollY,v=!0;"
-        "var f=function(){var c=scrollY,d=document.documentElement,end=innerHeight+c>=d.scrollHeight-90;"
-        "if(m.matches){if(c>y+4&&!end)v=!1;else if(c<y-4||end)v=!0}else v=!0;"
-        "t.forEach(function(x){x.classList.toggle('is-on',c>innerHeight*.8)});"
-        "if(l)l.classList.toggle('is-hide',m.matches&&!v&&c>120);y=c};"
+        "<script>!function(){var t=document.querySelectorAll('.to-top');"
+        "var f=function(){var c=scrollY;"
+        "t.forEach(function(x){x.classList.toggle('is-on',c>innerHeight*.8)})};"
         "addEventListener('scroll',f,{passive:true});f()}()</script>"
     )
 
