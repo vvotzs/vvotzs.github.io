@@ -2,6 +2,24 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
+    <loc>https://bricksub.com/d/deapi-5-free-credits/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/deapi-5-free-credits/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/deapi-5-free-credits/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/d/deapi-5-free-credits/"/>
+    <lastmod>2026-11-21</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://bricksub.com/en/d/deapi-5-free-credits/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/deapi-5-free-credits/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/deapi-5-free-credits/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/d/deapi-5-free-credits/"/>
+    <lastmod>2026-11-21</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://bricksub.com/d/mixroute-5-free-credits/</loc>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/mixroute-5-free-credits/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/mixroute-5-free-credits/"/>
@@ -4030,24 +4048,6 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/giffgaff-200gb-12-18m-bf/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/d/giffgaff-200gb-12-18m-bf/"/>
     <lastmod>2026-12-04</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://bricksub.com/d/colorfulbox-bf2026-55off/</loc>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/colorfulbox-bf2026-55off/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/colorfulbox-bf2026-55off/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/d/colorfulbox-bf2026-55off/"/>
-    <lastmod>2026-12-03</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://bricksub.com/en/d/colorfulbox-bf2026-55off/</loc>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/colorfulbox-bf2026-55off/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/colorfulbox-bf2026-55off/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/d/colorfulbox-bf2026-55off/"/>
-    <lastmod>2026-12-03</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>

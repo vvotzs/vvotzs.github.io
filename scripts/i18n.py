@@ -11994,8 +11994,8 @@ GUIDE_ESIM_PDP_AUTH: dict = {
                 {
                     "t": "p",
                     "text": (
-                        "如果问题出在更早一步，eSIM 根本下载不下来或装不上，报错里带 Reason Code 3.8、Read timed out 之类，看报错全解那篇。",
-                        "If the trouble starts earlier and the eSIM will not download or install, with errors such as Reason Code 3.8 or Read timed out, see the activation errors guide.",
+                        "如果问题出在更早一步，eSIM 根本下载不下来或装不上，报错里带 Reason Code 3.8、Read timed out 之类，看报错全解那篇；想先确认手机本身能不能下载 eSIM，用公开的测试二维码试一次。",
+                        "If the trouble starts earlier and the eSIM will not download or install, with errors such as Reason Code 3.8 or Read timed out, see the activation errors guide. To check whether the phone itself can download an eSIM, try a public test QR code.",
                     ),
                 },
                 {
@@ -12010,6 +12010,13 @@ GUIDE_ESIM_PDP_AUTH: dict = {
                                 "eSIM activation errors: 3.8, timeouts, full eUICC",
                             ),
                             "desc": ("SGP.22 状态码对照与逐条处理 →", "SGP.22 status codes and what to do for each →"),
+                        },
+                        {
+                            "kind": "guide",
+                            "slug": "free-test-esim-qr-codes",
+                            "kicker": ("eSIM 排障", "ESIM TROUBLESHOOTING"),
+                            "title": ("公开 eSIM 测试二维码：先测手机能不能装", "Test eSIM QR codes: check your phone first"),
+                            "desc": ("BetterRoaming 与 Maya 公开码、单机安装办法 →", "BetterRoaming and Maya codes, single-phone steps →"),
                         },
                     ],
                 },
@@ -12777,14 +12784,23 @@ GUIDE_ESIM_ACTIVATION_ERRORS: dict = {
                 {
                     "t": "p",
                     "text": (
-                        "已经装上、有信号，却提示 PDP 认证失败、连不上数据，按 PDP 那篇的六步排查。",
-                        "If the eSIM is installed and has signal but shows PDP authentication failure and no data, "
-                        "work through the six checks in the PDP guide.",
+                        "网络和存储空间都排除了还是装不上，用公开的测试二维码试一次，分清是手机的问题还是码的问题；已经装上、有信号，"
+                        "却提示 PDP 认证失败、连不上数据，按 PDP 那篇的六步排查。",
+                        "If you have ruled out the network and storage and it still fails, try a public test QR code to "
+                        "tell a phone problem from a code problem. If the eSIM is installed and has signal but shows PDP "
+                        "authentication failure and no data, work through the six checks in the PDP guide.",
                     ),
                 },
                 {
                     "t": "links",
                     "items": [
+                        {
+                            "kind": "guide",
+                            "slug": "free-test-esim-qr-codes",
+                            "kicker": ("eSIM 排障", "ESIM TROUBLESHOOTING"),
+                            "title": ("公开 eSIM 测试二维码：先测手机能不能装", "Test eSIM QR codes: check your phone first"),
+                            "desc": ("BetterRoaming 与 Maya 公开码、单机安装办法 →", "BetterRoaming and Maya codes, single-phone steps →"),
+                        },
                         {
                             "kind": "guide",
                             "slug": "esim-pdp-authentication-failure",
@@ -12945,6 +12961,461 @@ GUIDE_ESIM_ACTIVATION_ERRORS: dict = {
                             "kicker": ("三星官网", "Samsung"),
                             "title": ("Why is my Galaxy phone network locked?", "Why is my Galaxy phone network locked?"),
                             "desc": ("网络锁的原因与向原运营商申请解锁。", "Why phones are locked and getting an unlock code."),
+                        },
+                    ],
+                },
+            ],
+        },
+    ],
+    "cta": {
+        "main": ("看 eSIM 专题全部在效优惠", "All live eSIM deals"),
+        "deal": ("eSIM 条目", "eSIM entries"),
+        "home": ("回首页", "Home"),
+    },
+    "modified": "2026-12-07",
+}
+
+
+# ---------------------------------------------------------------- 常青指南页：公开 eSIM 测试二维码（2026-12-07）
+# 文章式指南（layout=prose）：用途 → BetterRoaming 明文码（官方支持页，2026-12-07 读取）→ Maya MWC 2026 活动码
+# （官方页只有二维码图形，archive 2026-06-09 存档；明文由本站从发行方二维码解出，待核实）→ 只有一台手机怎么装
+# （Apple 118669：iOS 17.4+ 长按浏览器里的二维码、手动输入；三星 SG：Enter activation code）→ 提醒与待核实 →
+# 站内相关 → 来源。两张二维码 PNG 由本站用 python qrcode 按明文生成并解码核对，不用用户截图。
+# 相册识别二维码 Apple/Google 官方页均未写，标待核实。用户给的 BetterRoaming 码（…EARDCMRCPU）官方页上没有，不用。
+GUIDE_ESIM_TEST_QR: dict = {
+    "slug": "free-test-esim-qr-codes",
+    "topic": ("eSIM 流量", "eSIM data"),
+    "layout": "prose",
+    "cat": "esim",
+    "icon": "esim",
+    "published": "2026-12-07",
+    "verified": "2026-12-07",
+    "h1": (
+        "公开的 eSIM 测试二维码：先确认手机能不能下载 eSIM",
+        "Public Test eSIM QR Codes: Check Whether Your Phone Can Download an eSIM",
+    ),
+    "seo_title": (
+        "免费 eSIM 测试二维码：检查手机能否下载 eSIM · 羊毛情报局",
+        "Free Test eSIM QR Codes to Check Your Phone",
+    ),
+    "desc": (
+        "买的 eSIM 装不上，是手机的问题还是码的问题？用发行方公开的测试二维码（BetterRoaming、Maya）扫一次就能分开。"
+        "附明文激活码、只有一台手机时的安装办法，以及测完要删的提醒。",
+        "Is it the phone or the code? Scan a public test eSIM QR code from BetterRoaming or Maya to find out. "
+        "Includes text codes and single-phone steps.",
+    ),
+    "kicker": ("eSIM 排障", "ESIM TROUBLESHOOTING"),
+    "crumb": ("公开 eSIM 测试二维码", "Test eSIM QR codes"),
+    "lead": (
+        "eSIM 装不上时，最难分清的是：手机本身下载不了配置文件，还是这张码有问题。办法是换一张已知能用的码试一次。"
+        "下面两张是发行方公开发布的 eSIM 二维码，扫码能装上，说明手机的 eSIM 下载功能正常，问题多半在原来那张码或它的商家。",
+        "When an eSIM will not install, the hard part is telling whether the phone cannot download profiles or the "
+        "code is at fault. The fix is to try a code known to work. The two below were published by their issuers; "
+        "if one installs, your phone's eSIM download works and the problem most likely lies with the original code "
+        "or its seller.",
+    ),
+    "read_note": (
+        "BetterRoaming 支持页、Maya 活动页存档与 Apple、三星官方帮助页，2026-12-07 读取；未写明的标待核实。",
+        "BetterRoaming's support page, an archive of Maya's event page and Apple and Samsung help pages, read 7 Dec "
+        "2026; anything not stated there is marked unverified.",
+    ),
+    "meta_note": ("发行方公开码与官方帮助页", "Issuer-published codes and official help pages"),
+    "jump_aria": ("本页目录", "On this page"),
+    "about": ("测试手机能否下载 eSIM", "Testing whether a phone can download an eSIM"),
+    "card": {
+        "icon": "esim",
+        "kicker": ("eSIM 排障", "ESIM TROUBLESHOOTING"),
+        "title": ("公开 eSIM 测试二维码：先测手机能不能装", "Test eSIM QR codes: check your phone first"),
+        "desc": (
+            "BetterRoaming 与 Maya 公开码、单机安装办法 →",
+            "BetterRoaming and Maya codes, single-phone steps →",
+        ),
+    },
+    "sections": [
+        {
+            "key": "answer",
+            "short": ("先说结论", "In short"),
+            "h2": ("先说结论", "In short"),
+            "blocks": [
+                {
+                    "t": "answer",
+                    "rows": [
+                        {
+                            "k": ("能装上", "It installs"),
+                            "v": (
+                                "手机的 eSIM 下载功能正常。回头找原来那张码的商家，带上报错原文和 EID。",
+                                "The phone can download eSIMs. Go back to the seller of the original code with the "
+                                "exact error and your EID.",
+                            ),
+                        },
+                        {
+                            "k": ("两张都装不上", "Neither installs"),
+                            "v": (
+                                "先排除网络和存储空间，再看手机是否有网络锁、是否支持 eSIM。测试码本身也可能已下线，"
+                                "所以装不上不能直接断定是手机坏了。",
+                                "Rule out the network and storage first, then check for a carrier lock and eSIM "
+                                "support. A test code can also go offline, so a failure does not by itself prove the "
+                                "phone is at fault.",
+                            ),
+                        },
+                        {
+                            "k": ("测完", "Afterwards"),
+                            "v": (
+                                "测试 eSIM 会占一个位置，确认结果后删掉。",
+                                "A test eSIM takes up a slot; delete it once you have your answer.",
+                            ),
+                        },
+                    ],
+                },
+            ],
+        },
+        {
+            "key": "betterroaming",
+            "short": ("BetterRoaming", "BetterRoaming"),
+            "h2": ("BetterRoaming：官方支持页公开的明文激活码", "BetterRoaming: a text code on its support page"),
+            "blocks": [
+                {
+                    "t": "p",
+                    "text": (
+                        "BetterRoaming 在「My QR code isn't working」支持页上写出了手动安装用的 SM-DP+ 地址和激活码。下面的二维码"
+                        "由本站按这段明文生成，内容与官方给 Android 填写的完整激活码一致。",
+                        "BetterRoaming lists the SM-DP+ address and activation code for manual setup on its \"My QR code "
+                        "isn't working\" support page. The QR code below was generated by us from that text and matches "
+                        "the full activation code the page gives for Android.",
+                    ),
+                },
+                {
+                    "t": "img",
+                    "src": "/assets/guides/uploads/esim-test-qr-betterroaming.png",
+                    "w": 370,
+                    "h": 370,
+                    "alt": (
+                        "BetterRoaming eSIM 测试二维码，内容为 LPA:1$smdp.io$QR-G-5C-KR-1PCDWP9",
+                        "BetterRoaming test eSIM QR code encoding LPA:1$smdp.io$QR-G-5C-KR-1PCDWP9",
+                    ),
+                    "caption": (
+                        "本站按 BetterRoaming 支持页明文生成的二维码。",
+                        "QR code generated by us from the text on BetterRoaming's support page.",
+                    ),
+                },
+                {
+                    "t": "answer",
+                    "rows": [
+                        {"k": ("SM-DP+ 地址", "SM-DP+ address"), "v": ("smdp.io", "smdp.io")},
+                        {"k": ("激活码", "Activation code"), "v": ("QR-G-5C-KR-1PCDWP9", "QR-G-5C-KR-1PCDWP9")},
+                        {
+                            "k": ("完整激活码", "Full activation code"),
+                            "v": ("LPA:1$smdp.io$QR-G-5C-KR-1PCDWP9", "LPA:1$smdp.io$QR-G-5C-KR-1PCDWP9"),
+                        },
+                    ],
+                },
+                {
+                    "t": "list",
+                    "items": [
+                        {
+                            "b": ("官方页写明的", "What the page says"),
+                            "text": (
+                                "同一时间只能装一张 BetterRoaming eSIM，重复扫码会看到「Unable to Activate eSIM」，要先删掉已装的；"
+                                "安装需要稳定的网络，最好用 Wi-Fi；手机要无锁；装好后会收到短信，链接用来订购漫游套餐。",
+                                "Only one BetterRoaming eSIM can be installed at a time, and scanning again shows \"Unable "
+                                "to Activate eSIM\" until the old one is deleted; installing needs a stable connection, "
+                                "ideally Wi-Fi; the phone must be unlocked; after installing you get a text with a link "
+                                "to book a roaming package.",
+                            ),
+                        },
+                        {
+                            "b": ("页面没写的", "What it does not say"),
+                            "text": (
+                                "装好后是否自带流量、这段码会公开多久，页面都没写（待核实）。本文只用它测试手机能否下载 eSIM。",
+                                "Whether the installed eSIM includes any data, and how long the code will stay public, "
+                                "are not stated (unverified). Here it is only used to test whether a phone can download "
+                                "an eSIM.",
+                            ),
+                        },
+                    ],
+                },
+            ],
+        },
+        {
+            "key": "maya",
+            "short": ("Maya", "Maya"),
+            "h2": ("Maya：MWC 2026 活动页上的二维码", "Maya: the QR code from its MWC 2026 page"),
+            "blocks": [
+                {
+                    "t": "p",
+                    "text": (
+                        "Maya Mobile 为 MWC 2026 做过一个活动页，标题是「Power your MWC26 experience instantly with Maya」。"
+                        "按 2026 年 6 月 9 日的存档，页面写的是 15GB 流量、7 天有效、50 多个国家可用。页面上的码只有二维码图形，"
+                        "没有明文；原站目前打不开。",
+                        "Maya Mobile ran an MWC 2026 page titled \"Power your MWC26 experience instantly with Maya\". An "
+                        "archive from 9 June 2026 shows 15GB of data, 7-day validity and 50+ countries. The code appeared "
+                        "only as a QR image with no text, and the live page no longer loads.",
+                    ),
+                },
+                {
+                    "t": "img",
+                    "src": "/assets/guides/uploads/esim-test-qr-maya.png",
+                    "w": 410,
+                    "h": 410,
+                    "alt": (
+                        "Maya eSIM 测试二维码，内容为 LPA:1$consumer.e-sim.global$VPWAKDZRFPKIQGJUBBGZRNSX",
+                        "Maya test eSIM QR code encoding LPA:1$consumer.e-sim.global$VPWAKDZRFPKIQGJUBBGZRNSX",
+                    ),
+                    "caption": (
+                        "本站按解出的明文重新生成的二维码。来源：发行方公开二维码，官方页未见明文，待核实。",
+                        "QR code regenerated by us from the decoded text. Source: the issuer's public QR code; no text "
+                        "version on the official page, unverified.",
+                    ),
+                },
+                {
+                    "t": "answer",
+                    "rows": [
+                        {"k": ("SM-DP+ 地址", "SM-DP+ address"), "v": ("consumer.e-sim.global", "consumer.e-sim.global")},
+                        {
+                            "k": ("激活码", "Activation code"),
+                            "v": ("VPWAKDZRFPKIQGJUBBGZRNSX", "VPWAKDZRFPKIQGJUBBGZRNSX"),
+                        },
+                        {
+                            "k": ("完整激活码", "Full activation code"),
+                            "v": (
+                                "LPA:1$consumer.e-sim.global$VPWAKDZRFPKIQGJUBBGZRNSX",
+                                "LPA:1$consumer.e-sim.global$VPWAKDZRFPKIQGJUBBGZRNSX",
+                            ),
+                        },
+                    ],
+                },
+                {
+                    "t": "tip",
+                    "title": ("活动码可能已失效", "An event code may have expired"),
+                    "text": (
+                        "这是一次活动的码。现在还能不能装、装上后还给不给流量，都待核实；装不上时先试 BetterRoaming 那张。",
+                        "This code came from a one-off event. Whether it still installs, and whether it still carries "
+                        "data, is unverified; if it fails, try the BetterRoaming code first.",
+                    ),
+                },
+            ],
+        },
+        {
+            "key": "single",
+            "short": ("只有一台手机", "One phone only"),
+            "h2": ("只有一台手机时怎么扫", "If you only have one phone"),
+            "blocks": [
+                {
+                    "t": "p",
+                    "text": (
+                        "二维码就显示在要装 eSIM 的这台手机上时，相机扫不到自己的屏幕。官方写明的办法有两种。",
+                        "When the QR code is on the same phone you want to install it on, the camera cannot scan its own "
+                        "screen. The makers document two ways round this.",
+                    ),
+                },
+                {
+                    "t": "list",
+                    "items": [
+                        {
+                            "b": ("iPhone：长按二维码", "iPhone: touch and hold the QR code"),
+                            "text": (
+                                "Apple：iOS 17.4 或更高版本，在默认邮件 App 或浏览器里收到的二维码，长按后轻点「添加 eSIM」。"
+                                "用浏览器打开本页，长按上面的二维码图片即可。",
+                                "Apple: on iOS 17.4 or later, touch and hold a QR code shown in the default Mail app or a "
+                                "browser, then tap Add eSIM. Open this page in a browser and touch and hold the QR image "
+                                "above.",
+                            ),
+                        },
+                        {
+                            "b": ("iPhone：手动输入", "iPhone: enter it manually"),
+                            "text": (
+                                "设置 > 蜂窝网络 > 添加蜂窝网络套餐，轻点屏幕底部的「手动输入详细信息」，填上面的 SM-DP+ 地址和激活码。",
+                                "Settings > Cellular > Add Cellular Plan, tap Enter Details Manually at the bottom, and "
+                                "type the SM-DP+ address and activation code above.",
+                            ),
+                        },
+                        {
+                            "b": ("三星：输入激活码", "Samsung: enter the activation code"),
+                            "text": (
+                                "Settings > Connections > SIM manager > Add eSIM > Scan QR code，再点 Enter activation code，"
+                                "填上面的完整激活码。",
+                                "Settings > Connections > SIM manager > Add eSIM > Scan QR code, then Enter activation code "
+                                "and type the full activation code above.",
+                            ),
+                        },
+                        {
+                            "b": ("从相册识别", "Scanning from the photo library"),
+                            "text": (
+                                "把二维码截图后从相册识别，Apple 和 Google 的官方帮助页都没有写到，能否用于添加 eSIM 待核实。",
+                                "Saving the QR code as a screenshot and reading it from the photo library is not covered "
+                                "on Apple's or Google's help pages; whether it can add an eSIM is unverified.",
+                            ),
+                        },
+                    ],
+                },
+            ],
+        },
+        {
+            "key": "caution",
+            "short": ("提醒与待核实", "Caveats"),
+            "h2": ("提醒与待核实", "Caveats and open questions"),
+            "blocks": [
+                {
+                    "t": "list",
+                    "items": [
+                        {
+                            "b": ("占位置", "It takes a slot"),
+                            "text": (
+                                "每张测试 eSIM 都会占用一个 eSIM 位置。三星说明实际能装多少由芯片容量决定，国行 Galaxy 最多 2 个；"
+                                "测完删掉，别让它挤掉正式要用的那张。",
+                                "Each test eSIM uses a slot. Samsung says chip capacity sets the real limit, and Galaxy "
+                                "phones bought in mainland China hold at most 2; delete it after testing so it does not "
+                                "crowd out the one you need.",
+                            ),
+                        },
+                        {
+                            "b": ("可能失效", "It may stop working"),
+                            "text": (
+                                "公开码可能随时下线、额度用完，或受地区、机型限制，装不上时不能单凭这一次就判定手机有问题。",
+                                "Public codes can go offline, run out, or be limited by region or device, so one failed "
+                                "attempt does not prove the phone is faulty.",
+                            ),
+                        },
+                        {
+                            "b": ("只用来测试", "Testing only"),
+                            "text": (
+                                "这两张码只用来确认手机能否下载 eSIM，不是推荐购买任何套餐。",
+                                "These codes are only for checking whether the phone can download an eSIM, not a "
+                                "recommendation to buy a plan.",
+                            ),
+                        },
+                        {
+                            "b": ("来路不明的码别扫", "Do not scan unknown codes"),
+                            "text": (
+                                "只扫发行方或商家给的码。本文两张码的来源都写在上面，Maya 那张的明文未在官方页核到。",
+                                "Only scan codes from the issuer or your seller. The source of each code is given above; "
+                                "the Maya code's text could not be confirmed on an official page.",
+                            ),
+                        },
+                    ],
+                },
+            ],
+        },
+        {
+            "key": "related",
+            "short": ("站内相关", "Related"),
+            "h2": ("站内相关", "Related on this site"),
+            "blocks": [
+                {
+                    "t": "p",
+                    "text": (
+                        "测试码装上了、能上网，正式那张却提示 PDP 认证失败，看 PDP 那篇；扫码报 Reason Code 3.8 或 Read timed out，"
+                        "看报错全解；想找还在送流量的免费 eSIM，看站内的免费 eSIM 盘点。",
+                        "If the test code works but your real eSIM shows PDP authentication failure, see the PDP guide. "
+                        "If scanning reports Reason Code 3.8 or Read timed out, see the activation errors guide. For free "
+                        "eSIMs that still include data, see our free eSIM roundup.",
+                    ),
+                },
+                {
+                    "t": "links",
+                    "items": [
+                        {
+                            "kind": "guide",
+                            "slug": "esim-pdp-authentication-failure",
+                            "kicker": ("eSIM 排障", "ESIM TROUBLESHOOTING"),
+                            "title": (
+                                "eSIM 提示 PDP 认证失败：6 步排查",
+                                "eSIM PDP authentication failure: six checks",
+                            ),
+                            "desc": ("有信号却连不上数据 →", "Signal but no data →"),
+                        },
+                        {
+                            "kind": "guide",
+                            "slug": "fix-esim-activation-errors-3-8-timeout",
+                            "kicker": ("eSIM 排障", "ESIM TROUBLESHOOTING"),
+                            "title": (
+                                "eSIM 激活失败报错全解：3.8、超时、空间不足",
+                                "eSIM activation errors: 3.8, timeouts, full eUICC",
+                            ),
+                            "desc": ("SGP.22 状态码对照与逐条处理 →", "SGP.22 status codes and what to do for each →"),
+                        },
+                        {
+                            "kind": "guide",
+                            "slug": "free-esim-trials",
+                            "kicker": ("eSIM 指南", "ESIM GUIDE"),
+                            "title": (
+                                "2026 免费 eSIM 盘点：常青免费流量怎么领、代价是什么",
+                                "Best free eSIM trials in 2026: what you get and what it costs",
+                            ),
+                            "desc": ("各家免费额度与门槛 →", "Free allowances and conditions →"),
+                        },
+                    ],
+                },
+            ],
+        },
+        {
+            "key": "sources",
+            "short": ("来源与参考", "Sources"),
+            "h2": ("来源与参考", "Sources"),
+            "blocks": [
+                {
+                    "t": "refs",
+                    "items": [
+                        {
+                            "href": "https://www.betterroaming.com/support/my-qr-code-isn-t-working-smartphone/",
+                            "kicker": ("BetterRoaming", "BetterRoaming"),
+                            "title": ("My QR code isn't working", "My QR code isn't working"),
+                            "desc": (
+                                "手动安装用的 SM-DP+ 地址与激活码、一次只能装一张、需无锁与稳定网络。",
+                                "The SM-DP+ address and code for manual setup, one eSIM at a time, unlock and network "
+                                "requirements.",
+                            ),
+                        },
+                        {
+                            "href": "https://web.archive.org/web/20260609201813/https://mwc-2026.maya.net/",
+                            "kicker": ("Maya Mobile（存档）", "Maya Mobile (archive)"),
+                            "title": (
+                                "Power your MWC26 experience instantly with Maya",
+                                "Power your MWC26 experience instantly with Maya",
+                            ),
+                            "desc": (
+                                "2026-06-09 存档：15GB、7 天、50 多个国家；码只有二维码图形。",
+                                "Archived 9 June 2026: 15GB, 7 days, 50+ countries; code shown only as a QR image.",
+                            ),
+                        },
+                        {
+                            "href": "https://support.apple.com/zh-cn/118669",
+                            "kicker": ("Apple 支持", "Apple Support"),
+                            "title": ("在 iPhone 上设置 eSIM", "Set up eSIM on iPhone"),
+                            "desc": (
+                                "iOS 17.4 起长按邮件或浏览器里的二维码，以及手动输入详细信息。",
+                                "Touch and hold a QR code in Mail or a browser on iOS 17.4+, and manual entry.",
+                            ),
+                        },
+                        {
+                            "href": "https://www.samsung.com/sg/support/mobile-devices/galaxy-esim-and-supported-network-carriers/",
+                            "kicker": ("三星官网", "Samsung"),
+                            "title": ("Galaxy eSIM and supported network carriers", "Galaxy eSIM and supported network carriers"),
+                            "desc": ("扫码与手动输入激活码的路径。", "Scanning a QR code and entering a code by hand."),
+                        },
+                        {
+                            "href": "https://www.samsung.com/ae/support/mobile-devices/what-is-the-maximum-number-of-esim-profiles-for-my-galaxy-device/",
+                            "kicker": ("三星官网", "Samsung"),
+                            "title": ("What is the maximum number of eSIM profiles", "What is the maximum number of eSIM profiles"),
+                            "desc": (
+                                "最多 20 个配置文件，实际数量受芯片容量限制。",
+                                "Up to 20 profiles, limited in practice by chip memory.",
+                            ),
+                        },
+                        {
+                            "href": "https://www.samsung.com.cn/support/mobile-devices/how-to-use-esim-on-a-samsung-galaxy-device-in-mainland-china/",
+                            "kicker": ("三星官网", "Samsung"),
+                            "title": ("如何在中国大陆的三星 Galaxy 手机上使用 eSIM", "Using eSIM on a Galaxy in mainland China"),
+                            "desc": ("国行最多 2 个 eSIM。", "Two eSIMs at most on mainland models."),
+                        },
+                        {
+                            "href": "https://www.gsma.com/solutions-and-impact/technologies/esim/gsma_resources/sgp-22-technical-specification-v2-6-1",
+                            "kicker": ("GSMA", "GSMA"),
+                            "title": ("SGP.22 RSP Technical Specification v2.6.1", "SGP.22 RSP Technical Specification v2.6.1"),
+                            "desc": (
+                                "激活码格式（第 4.1 节）：1$SM-DP+ 地址$Matching ID，二维码前加 LPA:。",
+                                "Activation code format (section 4.1): 1$SM-DP+ address$Matching ID, with LPA: in QR codes.",
+                            ),
                         },
                     ],
                 },
