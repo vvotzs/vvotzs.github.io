@@ -686,6 +686,24 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://bricksub.com/guides/wise-account-deactivated/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/guides/wise-account-deactivated/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/guides/wise-account-deactivated/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/guides/wise-account-deactivated/"/>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bricksub.com/en/guides/wise-account-deactivated/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/guides/wise-account-deactivated/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/guides/wise-account-deactivated/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/guides/wise-account-deactivated/"/>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://bricksub.com/about/</loc>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/about/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/about/"/>
@@ -4030,24 +4048,6 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/lloyds-uk-refer-friend-30/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/d/lloyds-uk-refer-friend-30/"/>
     <lastmod>2026-11-21</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://bricksub.com/d/ctexcel-uk-bf-half-6m/</loc>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/ctexcel-uk-bf-half-6m/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/ctexcel-uk-bf-half-6m/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/d/ctexcel-uk-bf-half-6m/"/>
-    <lastmod>2026-11-26</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://bricksub.com/en/d/ctexcel-uk-bf-half-6m/</loc>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/ctexcel-uk-bf-half-6m/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/ctexcel-uk-bf-half-6m/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/d/ctexcel-uk-bf-half-6m/"/>
-    <lastmod>2026-11-26</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>

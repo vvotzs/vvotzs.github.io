@@ -93,6 +93,7 @@ GUIDE_SLUGS = (
     "google-ai-region-not-available",
     "reset-gemini-app-history",
     "claude-code-usage-limits",
+    "wise-account-deactivated",
 )
 
 # 2026-12-05 手机写作入口：content/guides/*.md（Pages CMS 写入）排在手写指南之后，见 md_guides.py。
