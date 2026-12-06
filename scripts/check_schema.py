@@ -40,8 +40,8 @@ BREADCRUMB_PREFIX = "https://bricksub.com/"
 # 站点名（Google SERP 的站点名）：只在根首页声明一个 WebSite 节点，@id 固定；其余页面只能引用。
 # 与 build_site.py 的 SITE_WEB_ID / SITE_WEB_NAME / SITE_WEB_ALT 保持一致，改动两边一起改。
 WEB_ID = BREADCRUMB_PREFIX + "#website"
-WEB_NAME = "羊毛情报局"
-WEB_ALT = ("Deal Hunter",)
+WEB_NAME = "BrickSub"
+WEB_ALT = ("羊毛情报局", "Deal Hunter")
 
 _LD_RE = re.compile(
     r'<script type="application/ld\+json">(.*?)</script>', re.S
@@ -496,7 +496,7 @@ def main() -> None:
     print(
         f"JSON-LD 全部合法：{total} 个详情页（WebPage + Article + Breadcrumb，无 HowTo/Product/Offer）、{cats} 个分类目录页、"
         f"{guides} 个常青指南页（Article + Breadcrumb）、2 个指南汇总页（CollectionPage + ItemList）、"
-        f"2 个归档列表页、2 个首页（站点名 羊毛情报局 / Deal Hunter 由根域唯一 WebSite 节点承担）"
+        f"2 个归档列表页、2 个首页（站点名 BrickSub（备用 羊毛情报局 / Deal Hunter） 由根域唯一 WebSite 节点承担）"
     )
 
 

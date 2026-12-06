@@ -169,11 +169,13 @@ CONSENT_REQUIRED = "1"
 # /en/ 不再单独声明 "Deal Hunter" 版 WebSite（那会跟根域的站点名互相打架，
 # Google 打架时直接退回平台名 GitHub）。改主名只需要动这三行。
 SITE_WEB_ID = SITE_URL + "#website"
-SITE_WEB_NAME = "羊毛情报局"
+# 2026-12-06 Jun：站点名改英文 BrickSub（与域名一致，中英设备都看得懂；Google 每个域名只认一个站点名）。
+# 中文页标题与 og:site_name 仍用「羊毛情报局」，作为备用名列出。
+SITE_WEB_NAME = "BrickSub"
 # 备用名只留英文名（2026-12-06）：搜索结果已回退显示成 bricksub.com，说明 Google 采用了原兜底项；
 # 「羊毛情报局 · 全球优惠情报」是带描述的写法，Google 不接受描述性站点名，反而拉低主名可信度。
 # 自定义域名后不会再回退成 GitHub，域名兜底不必写。
-SITE_WEB_ALT = ["Deal Hunter"]
+SITE_WEB_ALT = ["羊毛情报局", "Deal Hunter"]
 
 # ------------------------------------------------ 首页瘦身（2026-11-21 第七轮定稿）
 # 分类区只内联按 S 分排序的前 N 条，其余全部交给分类目录页 /category/<slug>/ 承接；
