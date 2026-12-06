@@ -1152,7 +1152,7 @@
   "source": "Sendwave official campaign terms (promotion period specified)"
  },
  "databasemart-black-friday-vps": {
-  "title": "[Global] Database Mart Cyber Monday VPS: Lite Linux from $0.99/mo on 36-month billing ($35.64), up to 80% off until Dec 5",
+  "title": "[Global] Database Mart Cyber Monday VPS: from $0.99/mo, $35.64 on 36 months, up to 80% off until Dec 5",
   "highlight": "Cyber Monday runs to 2026-12-05 23:59 CST: Lite Linux VPS with 1 core, 1GB, 30GB and unmetered 50Mbps at $0.99/mo on a 36-month prepay ($35.64), Lite dedicated E3-1220 at $19.60/mo, 8-core E5-2670 at $39.50/mo and a P1000 GPU server at $33.30/mo, with lifetime pricing",
   "regions": "[Global] Database Mart (US datacenters), Visa/Mastercard/Amex/PayPal",
   "value": "From $0.99 a month",
@@ -1483,7 +1483,7 @@
   "source": "A US card forum hands-on thread of 2026-09 (with install steps and data points from several countries); the promo-code field in the official app; rechecked 2026-12-01: DealDoktor's German deal page (updated 23 September 2026) still lists TMX for 1GB of global data, while Red Bull's official pages publish no code"
  },
  "moneygram-uk-invite-friends": {
-  "title": "[UK] MoneyGram invite friends: a discount on a new customer's first transfer (about £10, to be confirmed)",
+  "title": "[UK] MoneyGram invite friends: about £10, a new customer's first transfer discount (to be confirmed)",
   "highlight": "Existing customers send a personal link or code from Refer and Earn in the app or site, and a new customer uses it on their first online international transfer; the official wording only says the discount and minimum are whatever the Refer and Earn page shows, while third parties put it at £10",
   "regions": "[UK] UK, with transfers through moneygram.com or the MoneyGram app",
   "value": "About £10 (to be confirmed)",
@@ -1617,7 +1617,7 @@
   "cn_usable": false
  },
  "simular-box-free": {
-  "title": "[Global] box by Simular: a free cloud Linux desktop (5,000 credits ≈ 50 hours / 90 days)",
+  "title": "[Global] box by Simular: 5,000 free credits (about 50 hours), a free cloud Linux desktop, 90 days",
   "highlight": "Sign up for 5,000 credits (1,000 credits = $1) and give an AI a real cloud Linux desktop: it can open a browser, click, read the screen and run commands",
   "regions": "[Global] Register online; connect over remote MCP to Claude, ChatGPT, Cursor, Codex and other clients",
   "value": "5,000 credits (≈$5, about 50 hours)",
@@ -2172,7 +2172,7 @@
   "source": "NestDaddy official MCP page (checked 2026-11-19), the Product Hunt launch post and the DEV launch write-up (PH50 until 11-24)"
  },
  "rankspot-1-credit": {
-  "title": "[Global] RankSpot: an SEO execution layer for agents — $1 of credit at sign-up, no subscription",
+  "title": "[Global] RankSpot: $1 credit at sign-up for an agent SEO layer, no subscription",
   "highlight": "Connect its MCP to Claude or ChatGPT and the agent does the work per action: write and publish an article $3, an AI-visibility check $0.004, a keyword update $0.15, an outreach email found $0.065. Sign-up gives $1, reading your data is free, top-ups start at $10 and roll over.",
   "regions": "[Global] Any MCP-capable agent (Claude, ChatGPT, Cursor, n8n); works on a site's data in Google and AI search",
   "value": "$1 of starter credit + free data reads",
@@ -2260,7 +2260,7 @@
   "source": "Woori WON Mobile official event page EVT0014805 (2026-11-01 to 11-30, checked 2026-11-19) plus Woori Bank's 2026-11-09 press release and Korean press coverage"
  },
  "yahoo-japan-agent-i-stamp-rally": {
-  "title": "[JP] Yahoo! JAPAN Agent i stamp rally: five lottery draws plus ¥50 PayPay for finishing (first 20,000)",
+  "title": "[JP] Yahoo! JAPAN Agent i rally: up to ¥550 PayPay, five lottery draws, first 20,000",
   "highlight": "Sign in with a Yahoo! JAPAN ID, open each Agent i page from the buttons on the event page and collect 10 stamps. Draw at 1, 3, 5, 7 and 9 stamps (up to five draws: ¥500 × 200, ¥10 × 20,000, ¥1 × 200,000) and finish all 10 for ¥50 PayPay, limited to the first 20,000 finishers.",
   "regions": "[JP] Residents of Japan with a Yahoo! JAPAN ID",
   "value": "Up to ¥550 in PayPay (≈$3.6)",
@@ -3398,7 +3398,7 @@
   "source": "EasySIM official claim page (read 20 Nov 2026) + khabr.news coverage (17 and 19 Nov 2026) + our own endpoint test on 22 Nov 2026 (405 Method Not Allowed)"
  },
  "airtel-jio-bogo-recharge": {
-  "title": "[India] Airtel and Jio buy-one-get-one recharge: ₹349 and ₹399 plans doubled to 56 days",
+  "title": "[India] Airtel and Jio 1+1 free recharge: ₹349/₹399, validity doubled to 56 days",
   "highlight": "Airtel and Jio are rolling out a buy-one-get-one to selected prepaid users: recharge the 28-day ₹349 or ₹399 plan in the Airtel Thanks or MyJio app and qualifying accounts get a second recharge of the same plan, doubling validity to 56 days and cutting the effective monthly cost to ₹175 or ₹200",
   "regions": "[IN] Indian prepaid numbers only, rolled out by account rather than to everyone",
   "value": "About ₹349–₹399 (≈$4–5)",
@@ -3941,7 +3941,7 @@
   "source": "ByteVirt official JP-China Optimized store page (read 21 Nov 2026 at 01:40, 17 available) + submitted tip (21 Nov 2026, 00:38) + VPSRig evening benchmark (18 Sep 2026) + stock tracking"
  },
  "nodeseek-bandwagon-20g-cn2gia-secondhand": {
-  "title": "[US] NodeSeek second-hand: BandwagonHost SPECIAL 20G CN2 GIA ECOMMERCE at $50 a quarter, asking ¥120, email change only",
+  "title": "[US] NodeSeek second-hand: BandwagonHost ¥120, 20G CN2 GIA, renews $50 a quarter, email change only",
   "highlight": "A whole BandwagonHost CN2 GIA ECOMMERCE 20G box (SPECIAL 20G KVM PROMO V5) renewing at $50 a quarter, sold by pineappleall for ¥120 total, deliverable only by changing the account email since the seller keeps the original, with an escrow agent already replying in the thread",
   "regions": "[US] BandwagonHost's CN2 GIA datacentre in the US; sold on NodeSeek's trading board",
   "value": "¥120 (renews at $50 a quarter)",
@@ -3957,7 +3957,7 @@
   "source": "NodeSeek trade thread (posted 20 Nov 2026, status and replies rechecked 21 Nov 2026 at 01:45) + submitted tip (21 Nov 2026, 00:36)"
  },
  "nodeseek-recloud-de-9929-2c2g-secondhand": {
-  "title": "[Germany] NodeSeek second-hand: ReCloud Germany 9929 2C2G/4TB, ¥120 with original email (renews at ¥30 a month, expires 25 Dec)",
+  "title": "[Germany] NodeSeek second-hand: ReCloud ¥120, 2C2G/4TB, renews ¥30/mo, expires 25 Dec",
   "highlight": "A ReCloud German box with 2 cores, 2GB, 10GB and 300Mbps on 4TB bidirectional, returning via Unicom AS9929 and AS10099 over a 91Telecom upstream, renewing at ¥30 a month, expiring on 25 December 2026 and sold by nhnhnh000 with the original email, price negotiable",
   "regions": "[DE] Germany (ReCloud, upstream 91Telecom AS197213); sold on NodeSeek's trading board",
   "value": "¥120 with the original email (renews at ¥30 a month)",
@@ -4554,7 +4554,7 @@
   "source": "Shopify UK pricing and free-trial pages (£1 a month for three months, three-day trial, standard prices, checked 21 November 2026) plus the TopReferrals Shopify entry"
  },
  "names-free-co-uk-domain": {
-  "title": "[UK] Names.co.uk: a free .co.uk domain for a year (and a .com for £1.99)",
+  "title": "[UK] Names.co.uk: free .co.uk domain, 1 year (about £10), .com for £1.99",
   "highlight": "Names.co.uk gives new customers one .co.uk domain free for a year and lets them add a .com for £1.99, both on annual registration paid online; renewal then follows the standard price",
   "regions": "[UK/Global] New Names.co.uk customers; online payment verification; some suffixes need a UK presence",
   "value": "Free for a year (≈£10)",
@@ -5505,7 +5505,7 @@
   "source": "A1 Hrvatska official SIM-promo page and the Uvjeti korištenja A1 usluge na bonove effective 1 December 2025 + official roaming tariff and partner network pages (checked 21 November 2026: China Mobile and China Unicom as partners in China, received SMS not charged) + Digital Residents forum thread on the Croatian A1 eSIM (2 April 2026)"
  },
  "vodafone-nl-prepaid-esim": {
-  "title": "[Netherlands] Vodafone Netherlands prepaid eSIM: a Dutch number from EUR 14 with no monthly fee, kept alive by one paid action every 6 months",
+  "title": "[Netherlands] Vodafone NL prepaid eSIM: EUR 14, Dutch number, no monthly fee, keep alive every 6 months",
   "brand_en": "Vodafone Netherlands",
   "highlight": "Buy a prepaid eSIM on act.vodafone.nl: 7 days of unlimited data for EUR 14 (down from EUR 24), 14 days for EUR 24, 30 days for EUR 44, including a Dutch number that can receive SMS. Afterwards there is no monthly fee, and one paid use or top-up every 6 months keeps the number.",
   "regions": "[NL] A +31 number bought online with no ID; 2GB a day roaming in the EU",
@@ -5576,7 +5576,7 @@
   "cn_usable": false
  },
  "ctexcel-hk-gba-prepaid": {
-  "title": "[Hong Kong] China Telecom HK Greater Bay Area stored-value card: a HK$100 face value and a +852 number, kept alive with HK$50 every 180 days (eSIM only in person in Hong Kong)",
+  "title": "[Hong Kong] China Telecom HK GBA card: HK$100 face value, +852 number, HK$50 every 180 days to keep it",
   "brand_en": "China Telecom HK CTExcel",
   "highlight": "No monthly fee and a real +852 number, with data shared across mainland China, Hong Kong and Macau, and an official rule that HK$50 every 180 days extends the number another 180 days. Since November 2026 prepaid cards support eSIM, but only on Hong Kong and Macau model phones and only in person at the Wan Chai service counter.",
   "regions": "[HK] +852 number; real-name registration with a HK ID or eligible travel document, BN(O) excluded",
@@ -5848,7 +5848,7 @@
   "cn_usable": false
  },
  "norma-connect-start-esim": {
-  "title": "[DE] NORMA connect Start eSIM: no monthly fee, EUR 2.99 starter pack with EUR 10 credit (a real German Telekom number, passport accepted)",
+  "title": "[DE] NORMA connect Start eSIM: EUR 2.99 with EUR 10 credit, no monthly fee (German Telekom number)",
   "brand_en": "NORMA connect",
   "highlight": "A no-monthly-fee prepaid card on the Telekom 5G network: the Start plan charges 9 euro cents a minute or text. During Black Week the starter pack drops from EUR 9.95 to EUR 2.99 and activating Start returns EUR 10 of credit, so the pack nets about EUR 7; the eSIM arrives by email, Wi-Fi Calling works and top-up credit never expires.",
   "regions": "[DE] A +49 German number on Telekom; EU/EEA plus UK, Norway, Iceland and Liechtenstein roam at home rates",
@@ -6332,7 +6332,7 @@
   "source": "AvaHost homepage (read 2026-11-23) + NodeSeek Black Friday post and comments (2026-11-19) | Re-checked 27 Nov 2026: ava.hosting still shows the Black Friday VPS Nano at EUR 11/yr (1 vCPU, 512MB, 20GB NVMe, IPv4, code BFAVA for 20% off) with 768 of 1,024 left and the countdown to 2 Dec 2026 Re-checked 2026-12-02 08:15: the site still shows the Black Friday VPS Nano at EUR 11 a year, 617 of 1,024 left and Until 2 Dec / 2 Dec 2026, the 1 vCPU, 512MB, 20GB NVMe and IPv4 spec is unchanged, and the page now explicitly says code BFAVA is not valid for VPS Nano"
  },
  "avoro-black-week-vps": {
-  "title": "[DE] AVORO Black Week VPS: Frankfurt Nano 1 vCPU/1GB from EUR 2.24 a month quarterly",
+  "title": "[DE] AVORO Black Week VPS: EUR 2.24/mo quarterly, Frankfurt Nano 1C1G; 4C16G EUR 10.92/mo",
   "highlight": "Frankfurt Nano: 1 vCPU, 1GB, 15GB NVMe, 1TB traffic, 500Mbit for EUR 2.24 a month paid quarterly; Allrounder 4 vCPU/16GB/60GB EUR 10.92 a month, Storage 4 vCPU/16GB/500GB EUR 19.75, all before VAT, until 30 November",
   "regions": "[DE] Frankfurt, Germany; prices exclude VAT",
   "value": "EUR 2.24 a month (quarterly, about EUR 6.72 a quarter, before VAT)",
@@ -7008,7 +7008,7 @@
   "source": "Rev AI official pricing page (verified 24 November 2026: free credits equal to 5 hours of Reverb ASR, valid on all products, full rate card) + visitor submission email (24 November 2026, 09:03)"
  },
  "luckysim-hk-3y-138": {
-  "title": "[Hong Kong] Lucky SIM three-year number keeper: HKD 138 for 30GB of Hong Kong data and 2,000 minutes, eSIM included",
+  "title": "[Hong Kong] Lucky SIM 3-year keeper: HKD 138, 30GB Hong Kong data and 2,000 minutes, eSIM included",
   "highlight": "A three-year prepaid card on the CSL network: HKD 138 buys a +852 number with 30GB of Hong Kong data at 42Mbps and 2,000 local minutes over 1,095 days, as a physical SIM or an eSIM",
   "regions": "[Hong Kong] A +852 number on the CSL network; the plan covers Hong Kong data and calls only and roaming is bought separately",
   "value": "HKD 138 for three years (about $18)",
@@ -7381,7 +7381,7 @@
   "source": "Viktor official pricing page read on 25 November 2026 ($0 free plan, up to $100 in credits, no card, no expiry, all features unlocked) + Product Hunt launch on 24 November 2026 (#5 that day, with the same up-to-$100 credits statement in the official reply)"
  },
  "infini-card-ai-50-cashback": {
-  "title": "[Multi-region] Infini card: first card free to open, 30-50% cashback on AI subscriptions and API top-ups, capped at $10 a month ($100 for Elite)",
+  "title": "[Multi-region] Infini card: 30-50% cashback on AI subscriptions, $10/mo cap ($100 for Elite), first card free",
   "highlight": "No card-opening fee on the first card and no monthly or annual fee, from a US$10 minimum top-up; direct charges at about 60 AI merchants such as ChatGPT, Claude and Cursor earn 30% (Standard) or 50% (Professional/Elite) back, plus 1.5% or more on ordinary spending",
   "regions": "[Multi-region] Personal users worldwide (Max cannot be opened in the EU); a channel report says mainland China users can open with a passport plus overseas address proof, which the official site does not state",
   "value": "30-50% AI cashback, capped at $10 a month ($100 for Elite)",
@@ -7511,7 +7511,7 @@
   "source": "eSimNote claim page and inline JS read on 25 Nov 2026 (fake share check, 30-second progress bar, `// Generate Dummy QR`, api.qrserver.com payload, no backend) + Ur.io team's test reporting the download fails, relayed by their assistant (25 Nov 2026)"
  },
  "travelkon-bfcm-50off-esim": {
-  "title": "[Global] TravelKon Black Friday: one travel eSIM at 50% off each day, 30% off sitewide until 11/30 (Vietnam/Japan/Europe/SEA)",
+  "title": "[Global] TravelKon Black Friday: 50% off one eSIM each day, 30% off sitewide until 11/30",
   "highlight": "One 50%-off eSIM per day from 11/26 to 11/30: Vietnam Viettel 5GB/day for 7 days at A$9.50, Japan KDDI unlimited 3 days at A$9.50, Orange Global 180+ countries 30 days at A$29.50, Europe Llamaya 25GB at A$12.50, Southeast Asia 5 countries 300GB at A$22.50; everything else is 30% off, applied automatically at checkout, and vouchers can be activated within six months",
   "regions": "[Global] TravelKon's Australian store and app, priced in AUD; the daily 50% deal lasts 24 hours, the rest of the site is 30% off",
   "value": "50% off one eSIM per day (Japan unlimited 3 days A$9.50, Europe 25GB A$12.50); 30% off everything else",
@@ -7965,7 +7965,7 @@
   "cn_usable": false
  },
  "tokenrouter-free-model-route": {
-  "title": "[Global] TokenRouter free model route: DeepSeek V4.1 Flash at $0 in and out (plus two more free models, no card)",
+  "title": "[Global] TokenRouter: DeepSeek V4.1 Flash at $0 in and out, plus two more free models, no card",
   "highlight": "Register, create a key and switch the model name to deepseek/deepseek-v4.1-flash-1017-free: input and output both bill at $0. stealth/union-alpha and NVIDIA Nemotron sit on free routes in the same default group, and the vendor states no end date.",
   "regions": "[Global] A TokenRouter account; sign-ups are not accepted from Russia, Iran, Belarus, Syria, Cuba or North Korea",
   "value": "Free API (DeepSeek V4.1 Flash at $0 per million tokens)",
@@ -8174,7 +8174,7 @@
   "source": "Truist official Truist Checking $500 Offer terms (read on truist.com 2026-11-26: open 7/14/26–2/2/27, two $2,000 direct deposits plus 20 debit purchases within 120 days, 17 states plus DC, terms updated 2026-10-14); Hustler Money Blog 2026-11-18 notes the raise from $400 to $500"
  },
  "dynadot-black-friday-domains-2026": {
-  "title": "[Global] Dynadot Black Friday domains: .com registration $8.99 (code 899COM), transfer $10.49 (code BFCOM26), .io $21.40",
+  "title": "[Global] Dynadot Black Friday domains: .com $8.99 (code 899COM), transfer $10.49 (code BFCOM26), .io $21.40",
   "highlight": ".com registration drops to $8.99 and .com transfer to $10.49, both codes valid through 12/1 00:00 UTC; plus .net $7.49, .io $21.40, some extensions at $1.99 and a .com+.org+.net bundle for $19.99",
   "regions": "[Global] Available worldwide in USD, credit card or PayPal",
   "value": "Save $2.63 (.com first year $8.99, regular $11.62)",
@@ -8347,7 +8347,7 @@
   "source": "preisjaeger.at community post (read 2026-11-26, quoting Shoop terms: 100% on the Basis net price, new customers only, one order per account, limited voucher, USD settlement within 10%) + NordVPN Germany Black Friday pricing (2026-11-26: Basic €2.99/month net, €80.73 net / about €96 with VAT for 27 months, offer to 12/9) + NETZWELT 2026-11-19 and PC-WELT 2026-11-22 price checks; Shoop's partner page blocks direct fetching, so confirm the rate and voucher before ordering Re-checked 2026-12-02 08:17: Shoop Germany's NordVPN partner page is back to 20% cashback (new customers only, one order per Shoop account, Basis plan only, NordPass, NordLayer, NordLocker, Incogni and dedicated IP excluded, USD settlement with up to 10% drift), and both the 100% net refund and the EUR 10 voucher are gone. Archived as ended: the portal gave no end time, so the recorded end is 12-01 (100% was last confirmed on 11-26); only the regular 20% cashback remains."
  },
  "cloudcone-black-friday-2026": {
-  "title": "[Global] CloudCone Black Friday VPS: storage from $12.24/yr, pure SSD from $13.89/yr, lifetime recurring price",
+  "title": "[Global] CloudCone Black Friday VPS: $12.24/yr storage, $13.89 pure SSD, lifetime recurring",
   "brand_en": "CloudCone",
   "highlight": "All three lines are marked Lifetime Recurring: storage at $12.24/yr for 1 core / 1GB / 50GB SSD-cached / 3TB, pure SSD at $13.89/yr for 1 core / 1GB / 20GB / 3TB, and Premium SC2 at $29.82/yr for 3 cores / 2GB / 60GB with snapshots and backups; every plan gets a 1Gbps port, one dedicated IPv4 plus three IPv6 and full KVM root",
   "regions": "[Global] Los Angeles DC4 and St. Louis DC1 in the US; the SSD line is $1 apart between the two",
@@ -8817,7 +8817,7 @@
   "risk": "The entry bar is a $100 top-up and what you get is prepaid balance, not cash; the $98.60 starting price is a full bare metal server, so it is not for people who only want free resources; flash-sale models are limited and sell out; how the $25 back is paid and whether it can be withdrawn is restricted; the 50% flash-sale price does not stack with term discounts, so confirm the final and renewal price at checkout."
  },
  "sensenova-token-plan-free-beta": {
-  "title": "[China] SenseTime SenseNova Token Plan free in beta: CNY 0/month API keys, OpenAI-compatible",
+  "title": "[China] SenseTime SenseNova Token Plan: CNY 0/month in beta, up to 20 API keys, OpenAI-compatible",
   "brand_en": "SenseTime SenseNova",
   "highlight": "The beta Free tier is CNY 0/month: a general credit pool of 120,000 per rolling five hours and 1.2 million per week, plus a Flash-Lite pool of 60,000 and 600,000, with one key covering SenseNova 6.8 Flash Lite and U1 Fast over OpenAI and Anthropic compatible endpoints",
   "regions": "[China] Registration needs a mainland Chinese phone number and real-name verification; the endpoint is https://token.sensenova.cn/v1 and access from outside China is not verified",
@@ -9573,7 +9573,7 @@
   "cn_usable": false
  },
  "halo-post-training-competition-2026": {
-  "title": "[Global]Halo post-training contest: free entry, $1.5M compute and API credits plus $200k cash (apply by Nov 30)",
+  "title": "[Global]Halo post-training contest: $1.5M compute, $200k cash, free entry (apply by Nov 30)",
   "highlight": "Held online 1-10 December with free applications, 17 tracks share $200,000 in cash (30k, 15k and 10k overall) and accepted teams divide $1.5M in compute and API credits from OpenAI, Google DeepMind, Mistral, NVIDIA, Modal, AWS and others; submit the form by 30 November",
   "regions": "[Global] Online; not open to residents of Russia, Belarus or US-sanctioned regions",
   "value": "$200k cash + $1.5M credits",
@@ -9641,7 +9641,7 @@
   "cn_usable": false
  },
  "youplay-adblock-lifetime-free": {
-  "title": "[Multi-region]YouPlay ad-block video browser: iOS lifetime Premium in-app price now $0.00 (was $6.99, iOS 18+)",
+  "title": "[Multi-region]YouPlay browser: iOS lifetime Premium $0 (was $6.99), ad-block video, iOS 18+",
   "highlight": "The YouPlay Premium Lifetime in-app purchase in the App Store is temporarily $0.00 instead of $6.99 for Black Friday: install the app, tap the crown icon, pick the lifetime tier and confirm the Apple sheet shows 0.00 to keep ad blocking, background playback and picture-in-picture for good",
   "regions": "[Multi-region] App Store worldwide (claimed in US/GB/AU/KR/NL/PL stores), iPhone and iPad only",
   "value": "About $6.99 (the lifetime Premium in-app purchase drops to $0.00)",
@@ -10064,7 +10064,7 @@
   "source": "xAI official Grok for Startups page (read 2026-11-29: credits across Grok, Grok Build, Grok Bot, the Grok API and Cursor; 6-12 month target; 20% on approval and 80% later; company-domain email and Team ID required; company and funding verified) + hands-on thread by @xleeking on X (2026-11-29)"
  },
  "qoder-research-program-20000": {
-  "title": "[Global] Qoder Research Program: grad students and researchers get 20,000 credits free (25 Nov - 20 Dec)",
+  "title": "[Global] Qoder Research Program: 20,000 credits free for grad students and researchers (25 Nov - 20 Dec)",
   "highlight": "Master's and PhD students, postdocs, faculty and research-institute staff who register the international Qoder account with a school or institute email and pass review get 20,000 frontier-model credits with no card; applications run 25 November to 20 December, reviewed in order, and first-round credits all expire on 25 December",
   "regions": "[Global] Enrolled master's and PhD students, postdocs, faculty and research-institute staff; the international qoder.com account must use a school or institute email, and accounts registered on the China edition receive nothing",
   "value": "20,000 Credits (about one month of Ultra, roughly $200)",
@@ -10165,7 +10165,7 @@
   "source": "Dots platform pricing page (official wording: free trial for now, no charge; any change announced on the site and API pages, relayed and verified by Mozhenzhen on 6 November 2026, Lanmao on 2 November 2026 and AI Yangmao on 4 November 2026) + ITIMO (2 November 2026)"
  },
  "ccode-free-10-monthly-credits": {
-  "title": "[Global] CCode terminal coding agent: free tier with $10 a month of usage, GitHub sign-in and no card",
+  "title": "[Global] CCode coding agent: $10/month free tier, GitHub sign-in, no card",
   "brand_en": "CCode",
   "highlight": "CCode's pricing page lists a free tier at $0 a month with $10 of usage, seven open models and no card, activated by linking GitHub. It covers DeepSeek V4.1 Flash, GLM-5.3 and 5.3-Flash, Kimi K3.1 Pro and Qwen 3.8 Max, metered in three caps of $2 per 5 hours, $5 a week and $10 a month, with up to four parallel sessions.",
   "regions": "[Global] CCode site and CLI (macOS, Linux, Windows), GitHub account required",
@@ -10554,7 +10554,7 @@
   "source": "WorkBuddy official X @WorkBuddy_AI (read 2026-12-01: DeepSeek V4.1 Flash is FREE on WorkBuddy from Dec 1 to Dec 14) + WorkBuddy International pricing page (2026-12-01: Free $0, Pro $7 first month, only some models free) + AI Promo Now summary of 2026-11-30 (international edition, no credits deducted, extras still billed)"
  },
  "doubao-work-luckin-1000": {
-  "title": "[CN] Doubao Work × Luckin onboarding gift: 1,000 credits with a passphrase (11/30–12/13, once per account)",
+  "title": "[CN] Doubao Work × Luckin: 1,000 credits with a passphrase, 11/30–12/13, once per account",
   "brand_en": "Doubao Work",
   "highlight": "Send the campaign passphrase in a Doubao desktop chat (the Chinese phrase shown on the page; pinyin Rui Xing Dou Bao Gong Zuo Ru Zhi Li) to claim 1,000 Doubao Work credits, once per account and no card needed; invite one new Doubao desktop user to finish a task and both sides get a Luckin coffee voucher",
   "regions": "[CN] Mainland China Doubao accounts; the campaign page only opens inside the Doubao desktop app",
@@ -10656,7 +10656,7 @@
   "source": "Firmable developer pricing page, read 2026-12-01 (launch week: $250 of credits = 1,000 credits; $100 for accounts opened afterwards; 40 extra credits on the 1st of each month that lapse at month end; 1 credit = $0.25; 15 calls a second)"
  },
  "deluxhost-deals-vps-from-5eur": {
-  "title": "[NL/DE] DeluxHost Cyber Monday VPS deals: from €5 a year (1 vCore, 512MB, 10GB NVMe, unmetered)",
+  "title": "[NL/DE] DeluxHost Cyber Monday VPS: from EUR 5 a year, 1 vCore 512MB 10GB NVMe, unmetered",
   "highlight": "Yearly small boxes in Amsterdam and Germany: ALPHA/K/M at €5.00 a year, BETA and GAMMA at €5.50, DELTA (Ryzen 9 with DDR5) at €7.00 — 1 vCore, 512MB, 1Gbit/s unmetered on fair use; several tiers show Out of stock, so buy the ones in stock.",
   "regions": "[NL/DE] Amsterdam (Nikhef, Qupra DC1) and Germany (iNTERWERK); 1Gbit/s unmetered on fair use",
   "value": "€5 a year (about $5.4)",
@@ -10688,7 +10688,7 @@
   "source": "Prized billing docs, read 2026-12-01 (new workspaces get $30 of free credit once per person with no card; no refill; 2-hour idle auto-pause; Nano/Micro/XS/Small and one box at a time on credit; 30-minute full-CPU review; sandboxes 10 × 2 vCPU/4GB/60 min)"
  },
  "hostdare-la-25-recurring-2026": {
-  "title": "[US] HostDare Los Angeles NVMe VPS: 25% recurring code XY604XMHXK, from $19.49/yr plus double RAM and bandwidth",
+  "title": "[US] HostDare Los Angeles NVMe VPS: from $19.49/yr with 25% recurring code XY604XMHXK plus double RAM and bandwidth",
   "highlight": "Annual and multi-year orders take 25% off with XY604XMHXK and renew at the same rate; reply to the official thread or open a ticket with your order number for double RAM and double monthly bandwidth on ASSD/SSD/HDD plans for the first three billing terms",
   "regions": "[US] Los Angeles (Japan and Bulgaria lines are on the same page with their own codes); 1 IPv4 plus a /64 IPv6",
   "value": "$19.49 a year (was $25.99, recurring)",
@@ -10993,7 +10993,7 @@
   "source": "Fab official Limited-Time Free page read on 2 December 2026 (three titles and the 'Until December 15 at 9:59 AM ET' deadline) + Preisjager post dated 1 December 2026"
  },
  "hostnamaste-bf2026-kvm-1gb": {
-  "title": "[Global] HostNamaste Black Friday KVM: 1GB from $14.99/yr with an extra 1GB RAM (Los Angeles, Toronto, Netherlands)",
+  "title": "[Global] HostNamaste KVM: 1GB for $14.99/yr, plus a free 1GB RAM (LA, Toronto, Netherlands)",
   "highlight": "Black Friday page: KVM with 1GB RAM, 20GB NVMe and 2TB bandwidth from $14.99 a year, plus a free extra 1GB RAM on every plan; Linux shared hosting is $5 a year with code 5PERYEARSHAREDHOSTING",
   "regions": "[Global] Los Angeles, Toronto and the Netherlands; self-managed KVM with no managed support",
   "value": "$14.99 a year (1GB RAM plus a free 1GB, so 2GB)",
@@ -11585,7 +11585,7 @@
   "source": "Saient official site and Android page"
  },
  "box-simular-cloud-desktop": {
-  "title": "[Global] box by Simular: a cloud Linux desktop for your AI, $5 free (about 25 hours, 4C8G)",
+  "title": "[Global] box by Simular: $5 free (about 25 hours, 4C8G), a cloud Linux desktop for your AI",
   "highlight": "Add one remote MCP server to Claude, ChatGPT, Claude Code, Codex or Cursor and your AI can drive a 4 vCPU/8GB cloud Linux desktop: open a browser, click, read the screen and run commands. Signup gives 3,000 credits plus 2,000 after the first AI call, USD 5 in total.",
   "regions": "[Global] Cloud Linux desktop; the MCP endpoint works worldwide with a Simular account",
   "value": "$5 (~25 hours)",
@@ -11894,7 +11894,7 @@
   "source": "Bait's official Politica de Uso Justo at mibait.com/politica-de-uso-justo (read 3 December 2026: Mi Bait $100 Portabilidad for 30 days, unlimited data on seven social apps, calls and SMS in Mexico and to the US and Canada, activated by a MXN 100 top-up plus a successful port-in, benefits continuing for 11 more months, Altán-network users excluded, no end date given) + Bait's official eSIM purchase page (the MXN 100 pack is quoted as 5 GB; a replacement eSIM costs MXN 100 and explicitly excludes plan benefits) + the authorised reseller M4PRO product page (9,216 MB, port within five days, MXN 200 for 36 GB, read 3 December 2026) + the descuento.com.mx post (dated 22 December 2026 5:59, headlined Gratis though the plan costs MXN 100) + the Promodescuentos thread from 21 September 2026 and its comments (9,216 MB; one user reports renewals giving only 5 GB for 15 days); baitesim.mx (read in a browser on 3 December 2026: $100 struck through to $0, 9 GB*/30 days, IMEI form, footnote Aplica al completarse la portabilidad con éxito; a React SPA with a dalefon-omv backend and OpenPay payments, with no company or privacy page, judged a third-party sales page rather than official Bait, and baitesim.mx is already on this site's do-not-source list)"
  },
  "perplexity-orchestrator-free-flash-models": {
-  "title": "[Global] Perplexity Orchestrator: two Flash models at $0, DeepSeek V4.1 Flash and GLM 5.3 Flash free until 12/15",
+  "title": "[Global] Perplexity Orchestrator: $0 Flash models, DeepSeek V4.1 and GLM 5.3 free until 12/15",
   "highlight": "On the Orchestrator API, perplexity/deepseek-v4.1-flash and perplexity/glm-5.3-flash are billed at $0.00 per 1M tokens for input, cached input and output until 15 December 2026; each organisation gets 1M TPM and 5M TPH per model, and requests over the limit return 429 and are not billed",
   "regions": "[Global] Perplexity API accounts (Orchestrator API); limits apply per organisation and per model",
   "value": "Both models free (input, cached input and output at $0)",
@@ -11942,7 +11942,7 @@
   "source": "LynxOffice official product page (read 3 December 2026): made by KDAN, free with no subscription or account, macOS 13 Ventura+ (universal binary) and Windows 10 1809+ 64-bit, on the Mac App Store and Microsoft Store; supports .docx, .xlsx, .xlsm, .pptx, .pdf, .rtf, .txt, .md and images, offline PDF OCR in Traditional Chinese and English, 22 local MCP tools and a CLI on Mac; the official comparison notes no macros, collaboration, mobile or web version in this early release"
  },
  "supershot-pro-lifetime-free": {
-  "title": "[Global] SuperShot long-screenshot app: Pro lifetime in-app purchase free for a limited time (annual $9.99)",
+  "title": "[Global] SuperShot app: Pro lifetime in-app $0 (annual $9.99), long screenshots",
   "highlight": "Live on the US App Store: SuperShot Pro Lifetime is $0.00 (annual $9.99); it unlocks long-screenshot stitching, full-resolution exports, PDF and slice exports, batch and automation tools, and the app itself is free",
   "regions": "[Global] US App Store account; iPhone and iPad need iOS 18 or later, and a Mac version exists",
   "value": "Pro lifetime for $0 (annual $9.99)",
@@ -12563,7 +12563,7 @@
   "risk": "With a card on file the trial converts to a paid plan when it ends (from $9.99 a month for Scout); without one, the server and data are deleted on day 5 and cannot be recovered; model usage costs extra, and free OpenRouter models are rate-limited and tend to stall on long tasks; launching on Operator means you cannot drop back to Scout."
  },
  "vodafone-de-callya-classic-esim": {
-  "title": "[DE] Vodafone Germany CallYa Classic prepaid eSIM: EUR 0 to start, no monthly fee, a +49 number, 3 cents per MB pay-as-you-go",
+  "title": "[DE] Vodafone DE CallYa Classic eSIM: EUR 0, no monthly fee, +49 number, 3c/MB",
   "brand_en": "Vodafone Germany",
   "highlight": "Vodafone Germany's own prepaid card: SIM or eSIM, connection and shipping all free, no monthly fee and no starting credit, with pay-as-you-go at 3 cents per MB and 9 cents a minute or text, EU roaming at the same rates and Wi-Fi Calling included. German statutory ID verification is required (passport video ident is an option), and a line unused for more than 90 days can be terminated.",
   "regions": "[DE] A +49 German number on Vodafone; EU roaming at the same rates",
@@ -12796,7 +12796,7 @@
   "source": "Official Grok for Builders page, read 2026-12-05: for developers and open source maintainers; members get Ultra including Grok Build, Grok API, Grok, Grok Bot and X benefits"
  },
  "fireworks-nexus-pro-free-week": {
-  "title": "[Global] Fireworks Nexus Pro: one free week through a friend's invite (model routing for Claude Code/Codex), then $8/month",
+  "title": "[Global] Fireworks Nexus Pro: one week free, $8/mo after, via a friend's invite (model routing for Claude Code/Codex)",
   "value": "1 free week (Nexus Pro, normally $8/month)",
   "highlight": "Fireworks' model router Nexus: with a friend's invite you get a week of Pro free; Nexus Auto sends easy turns to open models hosted by Fireworks and hard ones to your own Claude or ChatGPT subscription",
   "regions": "[Global] No region limit stated; you need an invite from a paying Nexus Pro user",

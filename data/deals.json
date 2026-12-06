@@ -13361,7 +13361,7 @@
  {
   "id": "moneygram-uk-invite-friends",
   "dedup_key": "moneygram|bank|gb|invite-friends",
-  "title": "[英区]MoneyGram邀请好友：新客首笔汇款折扣（约£10，金额待核实）",
+  "title": "[英区]MoneyGram邀请好友：约£10，新客首笔汇款折扣（金额待核实）",
   "brand": "MoneyGram",
   "domain": "moneygram.com",
   "category": "bank",
@@ -16818,7 +16818,7 @@
  {
   "id": "simular-box-free",
   "dedup_key": "box-by|ai|global|simular-box-free",
-  "title": "[全球]box by Simular：免费云端Linux桌面（5,000credits≈50小时/90天）",
+  "title": "[全球]box by Simular：5,000credits≈50小时（≈$5），免费云端Linux桌面（90天）",
   "brand": "box by Simular",
   "domain": "simular.ai",
   "category": "ai",
@@ -18615,7 +18615,7 @@
  },
  {
   "id": "box-simular-cloud-desktop",
-  "title": "[全球]box by Simular：给AI接一台云端Linux桌面，新用户送$5约25小时（4C8G）",
+  "title": "[全球]box by Simular：新用户送$5约25小时（4C8G），给AI接一台云端Linux桌面",
   "brand": "box by Simular",
   "domain": "box.simular.ai",
   "category": "cloud",
@@ -21605,7 +21605,7 @@
  {
   "id": "fireworks-nexus-pro-free-week",
   "dedup_key": "fireworks-ai|ai|global|nexus-pro-free-week",
-  "title": "[全球]Fireworks Nexus Pro：好友邀请可免费用一周（模型路由，接Claude Code/Codex），之后$8/月",
+  "title": "[全球]Fireworks Nexus Pro：好友邀请免费用一周（原价$8/月），模型路由接Claude Code/Codex",
   "brand": "Fireworks AI",
   "domain": "fireworks.ai",
   "category": "ai",
@@ -31182,7 +31182,7 @@
  {
   "id": "halo-post-training-competition-2026",
   "dedup_key": "white-circle|ai|global|halo-post-training-competition-2026",
-  "title": "[全球]White Circle Halo后训练大赛：免费参赛，$150万算力与API额度+$20万现金（11/30报名截止）",
+  "title": "[全球]White Circle Halo后训练大赛：$150万算力+API额度，$20万现金，免费参赛（11/30截止）",
   "brand": "White Circle",
   "domain": "whitecircle.com",
   "category": "ai",
@@ -32932,7 +32932,7 @@
  {
   "id": "databasemart-black-friday-vps",
   "dedup_key": "database|cloud|global|databasemart-black-friday-vps",
-  "title": "[全球]Database Mart 网一 VPS：Lite Linux $0.99/月（36 个月付 $35.64），最高 80% off，至 12/5",
+  "title": "[全球]Database Mart 网一 VPS：$0.99/月起（36 个月付 $35.64），最高 80% off，至 12/5",
   "brand": "Database Mart",
   "domain": "databasemart.com",
   "category": "cloud",
