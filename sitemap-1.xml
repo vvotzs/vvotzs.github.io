@@ -200,6 +200,24 @@
     <priority>0.4</priority>
   </url>
   <url>
+    <loc>https://bricksub.com/guides/page/4/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/guides/page/4/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/guides/page/4/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/guides/page/4/"/>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://bricksub.com/en/guides/page/4/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/guides/page/4/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/guides/page/4/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/guides/page/4/"/>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
     <loc>https://bricksub.com/guides/free-vps-2026/</loc>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/guides/free-vps-2026/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/guides/free-vps-2026/"/>
@@ -627,6 +645,24 @@
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/guides/google-ai-region-not-available/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/guides/google-ai-region-not-available/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/guides/google-ai-region-not-available/"/>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://bricksub.com/guides/reset-gemini-app-history/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/guides/reset-gemini-app-history/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/guides/reset-gemini-app-history/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/guides/reset-gemini-app-history/"/>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bricksub.com/en/guides/reset-gemini-app-history/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/guides/reset-gemini-app-history/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/guides/reset-gemini-app-history/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/guides/reset-gemini-app-history/"/>
     <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -4012,42 +4048,6 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/ymobile-sim-trial-two-months-free/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/d/ymobile-sim-trial-two-months-free/"/>
     <lastmod>2026-12-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://bricksub.com/d/revolut-mobile-ireland/</loc>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/revolut-mobile-ireland/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/revolut-mobile-ireland/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/d/revolut-mobile-ireland/"/>
-    <lastmod>2026-12-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://bricksub.com/en/d/revolut-mobile-ireland/</loc>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/revolut-mobile-ireland/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/revolut-mobile-ireland/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/d/revolut-mobile-ireland/"/>
-    <lastmod>2026-12-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://bricksub.com/d/panstarcloud-festival-de-hk-annual/</loc>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/panstarcloud-festival-de-hk-annual/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/panstarcloud-festival-de-hk-annual/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/d/panstarcloud-festival-de-hk-annual/"/>
-    <lastmod>2026-11-28</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://bricksub.com/en/d/panstarcloud-festival-de-hk-annual/</loc>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/panstarcloud-festival-de-hk-annual/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/panstarcloud-festival-de-hk-annual/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/d/panstarcloud-festival-de-hk-annual/"/>
-    <lastmod>2026-11-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>

@@ -13859,10 +13859,11 @@ GUIDE_GOOGLE_AI_REGION: dict = {
                 {
                     "t": "p",
                     "text": (
-                        "已经订了 Google AI Pro 或 Ultra，可以看看方案里每月附带的 Google Cloud 额度怎么领；想先找不受这些"
-                        "限制的免费模型额度，看免费 AI API 那篇。",
+                        "已经订了 Google AI Pro 或 Ultra，可以看看方案里每月附带的 Google Cloud 额度怎么领；想先找别家的"
+                        "免费模型额度，看免费 AI API 那篇；想把 Gemini 的本机数据和云端历史清干净，看重置那篇。",
                         "If you already pay for Google AI Pro or Ultra, see how to claim the monthly Google Cloud "
-                        "credit that comes with it. For free model credits elsewhere, see the free AI API guide.",
+                        "credit that comes with it. For free model credits elsewhere, see the free AI API guide. To "
+                        "clear Gemini's app data and cloud history, see the reset guide.",
                     ),
                 },
                 {
@@ -13893,6 +13894,33 @@ GUIDE_GOOGLE_AI_REGION: dict = {
                                 "逐家写清额度、绑卡与有效期 →",
                                 "Allowances, card checks and expiry →",
                             ),
+                        },
+                        {
+                            "kind": "guide",
+                            "slug": "reset-gemini-app-history",
+                            "kicker": ("AI 隐私设置", "AI PRIVACY SETTINGS"),
+                            "title": (
+                                "重置 Gemini：本机数据、云端历史与三处遗漏",
+                                "Reset Gemini: app data, history and what's left",
+                            ),
+                            "desc": (
+                                "清除存储、删除历史、关闭 History 与保留期限 →",
+                                "Clearing storage, deleting history, History off and retention →",
+                            ),
+                        },
+                        {
+                            "kind": "deal",
+                            "id": "google-ai-student",
+                            "kicker": ("详情页", "Detail page"),
+                            "title": ("Google AI 学生计划：12 个月免费", "Google AI for students: 12 months free"),
+                            "desc": ("按院校所在地区区分 AI Pro 与 AI Plus。", "AI Pro or AI Plus depending on the country."),
+                        },
+                        {
+                            "kind": "deal",
+                            "id": "gemini-api-free-tier-gemini-4-live",
+                            "kicker": ("详情页", "Detail page"),
+                            "title": ("Gemini API 免费层", "Gemini API free tier"),
+                            "desc": ("免费层可用模型；须在 AI Studio 可用地区。", "Free-tier models; needs an AI Studio region."),
                         },
                     ],
                 },
@@ -13992,6 +14020,526 @@ GUIDE_GOOGLE_AI_REGION: dict = {
                                 "403 Access Restricted 的原因与访问要求。",
                                 "Causes of 403 Access Restricted and the access requirements.",
                             ),
+                        },
+                    ],
+                },
+            ],
+        },
+    ],
+    "cta": {
+        "main": ("看全部 AI 优惠", "All AI deals"),
+        "deal": ("相关详情", "Related details"),
+        "home": ("回首页", "Home"),
+    },
+    "modified": "2026-12-07",
+}
+
+
+# ---------------------------------------------------------------- 常青指南页：重置 Gemini 本机数据与云端历史（2026-12-07）
+# 文章式指南（layout=prose）：结论 → 本机数据（Android 清除存储 / iPhone 删除 App 与卸载 App 的区别）→ 云端
+# Gemini 历史（删除范围、关闭 History、自动删除）→ 删了历史仍保留的数据（约两个月、人工审核 3 年）→ 另外要单独
+# 清的：指示（Saved info）与 Memory、公开链接、关联应用 → 提醒与待核实 → 站内相关 → 来源。事实只取官方页（2026-12-07
+# 实读）：Gemini 帮助 13278892（删除/关闭 History/自动删除 3、18、36 个月；关闭后约保存两个月；删共享聊天不删公开链接）、
+# Gemini Apps 隐私中心 13594961（人工审核的对话与历史分开保存最长 3 年；指示在部分地区叫 Saved info，保存到你删除为止）、
+# Google 官方博客 2026-11-16（新 History 设置、关闭后约两个月、未来几周逐步推出）、Gemini 帮助 16598469（Memory 开关，
+# 页面仍写旧名 Keep Activity）、16598625（Instructions for Gemini 增删、最长保留 18 个月）、13743730（公开链接）、
+# 13695044（Connectors 断开）、Pixel 帮助 2840863（清除缓存 / 清除存储）、Apple 108429（卸载 App 保留文稿与数据，删除 App
+# 一并删除）。草稿的「关闭后保留 72 小时」已过时，改为约两个月；Gems 删除步骤、手机 App 内历史入口未核到官方原文，不写或标待核实。
+GUIDE_GEMINI_RESET: dict = {
+    "slug": "reset-gemini-app-history",
+    "topic": ("AI 订阅", "AI plans"),
+    "layout": "prose",
+    "cat": "ai",
+    "icon": "ai",
+    "published": "2026-12-07",
+    "verified": "2026-12-07",
+    "h1": (
+        "彻底重置 Gemini：清本机 App 数据、删云端历史，还有三处要单独清",
+        "Reset Gemini Completely: App Data, Cloud History and Three Places History Doesn't Cover",
+    ),
+    "seo_title": (
+        "重置 Gemini：清 App 数据与云端历史 · 羊毛情报局",
+        "Reset Gemini: Clear App Data and Cloud History",
+    ),
+    "desc": (
+        "清掉 Gemini App 的本机数据不会删云端对话，删了 Gemini 历史也不会删指示、公开链接和关联应用。本文按 Google、"
+        "Apple 官方帮助页写清 Android 与 iPhone 怎么清本机数据、网页端怎么删历史和关闭 History，以及关闭后对话仍约保存"
+        "两个月、人工审核过的对话最长保留三年。",
+        "Clearing the Gemini app doesn't delete cloud chats, and deleting history leaves instructions, public links "
+        "and connected apps. What to clear, and what Google keeps.",
+    ),
+    "kicker": ("AI 订阅 · 隐私", "AI PLANS · PRIVACY"),
+    "crumb": ("重置 Gemini 数据与历史", "Reset Gemini data and history"),
+    "lead": (
+        "想让 Gemini 从头开始，常见做法是清 App 缓存或重装，但那只动了手机上的一层。对话记录存在 Google 账号里，"
+        "你让 Gemini 记住的指示、发出去的公开链接、连上的 Gmail 或云端硬盘，又各自单独保存。下面按本机、云端历史、"
+        "其余三处的顺序走一遍，并写清删完之后 Google 还会保留什么。",
+        "To give Gemini a fresh start, most people clear the app's cache or reinstall it, but that only touches the "
+        "phone. Your chats live in your Google Account, and the instructions you gave Gemini, the public links you "
+        "shared and the apps you connected are each stored separately. This page goes through the phone, the cloud "
+        "history and those three other places in order, and says what Google still keeps afterwards.",
+    ),
+    "read_note": (
+        "Gemini 帮助与隐私中心、Google 官方博客、Pixel 帮助与 Apple 支持页面，2026-12-07 读取；未写明的标待核实。",
+        "Gemini Help and Privacy Hub, Google's official blog, Pixel Help and Apple Support, read 7 Dec 2026; anything "
+        "not stated there is marked unverified.",
+    ),
+    "meta_note": ("Google 与 Apple 官方页面", "Google and Apple official pages"),
+    "jump_aria": ("本页目录", "On this page"),
+    "about": ("Gemini 应用数据与 Gemini 历史的删除", "Deleting Gemini app data and Gemini history"),
+    "card": {
+        "icon": "ai",
+        "kicker": ("AI 隐私设置", "AI PRIVACY SETTINGS"),
+        "title": (
+            "重置 Gemini：本机数据、云端历史与三处遗漏",
+            "Reset Gemini: app data, history and what's left",
+        ),
+        "desc": (
+            "清除存储、删除历史、关闭 History 与保留期限 →",
+            "Clearing storage, deleting history, History off and retention →",
+        ),
+    },
+    "sections": [
+        {
+            "key": "answer",
+            "short": ("先说结论", "Answer"),
+            "h2": ("先说结论：本机和云端要分开清", "The short answer: the phone and the cloud are separate"),
+            "blocks": [
+                {
+                    "t": "answer",
+                    "rows": [
+                        {
+                            "k": ("本机", "On the phone"),
+                            "v": (
+                                "Android 清除存储会永久删掉 App 的本机数据；iPhone 要选删除 App，卸载 App 会保留文稿与"
+                                "数据。两者都不动云端对话。",
+                                "On Android, Clear storage permanently deletes the app's data on the phone. On iPhone, "
+                                "choose Delete App, because Offload App keeps documents and data. Neither touches "
+                                "your cloud chats.",
+                            ),
+                        },
+                        {
+                            "k": ("云端", "In the cloud"),
+                            "v": (
+                                "在 Gemini 历史里选删除 > 全部时间；不想再保存就关闭 History。关闭后新对话仍会随账号保存"
+                                "约两个月，只是不出现在历史里。",
+                                "In Gemini History choose Delete > All time, and turn History off to stop saving. "
+                                "With History off, new chats are still kept with your account for around two months; "
+                                "they just don't appear in your history.",
+                            ),
+                        },
+                        {
+                            "k": ("别漏掉", "Don't miss"),
+                            "v": (
+                                "给 Gemini 的指示（部分地区叫 Saved info）、公开链接、关联应用都要各自去设置里清。",
+                                "Your instructions for Gemini (Saved info in some regions), public links and "
+                                "connected apps each have to be cleared in their own settings.",
+                            ),
+                        },
+                    ],
+                },
+            ],
+        },
+        {
+            "key": "device",
+            "short": ("本机数据", "App data"),
+            "h2": ("第一步：清手机上的 App 数据", "Step 1: clear the app's data on your phone"),
+            "blocks": [
+                {
+                    "t": "list",
+                    "items": [
+                        {
+                            "b": ("Android（Pixel 路径）", "Android (Pixel path)"),
+                            "text": (
+                                "设置 > 应用 > 查看全部应用 > Gemini > 存储和缓存。清除缓存只删临时数据，下次打开可能"
+                                "稍慢；清除存储会永久删除这个 App 的全部数据，Google 建议先在 App 内删除。其他品牌菜单名"
+                                "可能不同。",
+                                "Settings > Apps > See all apps > Gemini > Storage & cache. Clear cache removes "
+                                "temporary data and the app may be slower next time; Clear storage permanently "
+                                "deletes all of the app's data, and Google suggests deleting inside the app first. "
+                                "Other brands may name the menus differently.",
+                            ),
+                        },
+                        {
+                            "b": ("iPhone 与 iPad", "iPhone and iPad"),
+                            "text": (
+                                "设置 > 通用 > iPhone 储存空间 > Gemini。Apple 写明：卸载 App 只释放 App 占用的空间，保留"
+                                "其文稿与数据；删除 App 会把 App 和相关数据一起删掉。要重置就选删除 App，再从 App Store 装回。",
+                                "Settings > General > iPhone Storage > Gemini. Apple says Offload App frees the space "
+                                "the app uses but keeps its documents and data, while Delete App removes the app and "
+                                "its related data. To reset, choose Delete App and reinstall from the App Store.",
+                            ),
+                        },
+                    ],
+                },
+                {
+                    "t": "tip",
+                    "icon": "info",
+                    "title": ("本机清完，云端还在", "Cleared on the phone, still in the cloud"),
+                    "text": (
+                        "Gemini 帮助写明，登录且 History 开着时，Gemini 历史存在你的 Google 账号里。重新登录后对话列表会"
+                        "照样出现，要删得去第二步。",
+                        "Gemini Help says that when you're signed in with History on, your Gemini history is stored "
+                        "in your Google Account. Sign back in and the chats are still there; step 2 deletes them.",
+                    ),
+                },
+            ],
+        },
+        {
+            "key": "history",
+            "short": ("云端历史", "Cloud history"),
+            "h2": ("第二步：删除云端 Gemini 历史", "Step 2: delete your Gemini history in the cloud"),
+            "blocks": [
+                {
+                    "t": "p",
+                    "text": (
+                        "电脑打开 gemini.google.com，在底部点设置 > Gemini 历史，也可以直接打开 "
+                        "myactivity.google.com/product/gemini。手机浏览器打开同一个地址也能操作。",
+                        "On a computer, go to gemini.google.com and click Settings > Gemini History at the bottom, "
+                        "or open myactivity.google.com/product/gemini directly. The same address works in a phone "
+                        "browser.",
+                    ),
+                },
+                {
+                    "t": "list",
+                    "items": [
+                        {
+                            "b": ("全部删除", "Everything"),
+                            "text": ("在历史上方点删除 > 全部时间。", "Above your history, click Delete > All time."),
+                        },
+                        {
+                            "b": ("只删一段", "Part of it"),
+                            "text": (
+                                "删除 > 过去一小时、过去一天或自定义范围；也可以按某一天或单条删除。",
+                                "Delete > Last hour, Last day or Custom range, or delete a single day or a single "
+                                "item.",
+                            ),
+                        },
+                        {
+                            "b": ("Gemini Live", "Gemini Live"),
+                            "text": (
+                                "删除一条 Gemini Live 历史，相关的音频、转写、视频和屏幕共享会一起删除。",
+                                "Deleting a Gemini Live item also deletes its audio, transcript, video and screen "
+                                "shares.",
+                            ),
+                        },
+                    ],
+                },
+            ],
+        },
+        {
+            "key": "off",
+            "short": ("关闭 History", "History off"),
+            "h2": ("不想再保存：关闭 History 或改自动删除", "To stop saving: turn History off or change auto-delete"),
+            "blocks": [
+                {
+                    "t": "p",
+                    "text": (
+                        "这个开关现在叫 History（Gemini 历史）。Google 在 2026-11-16 的博客里宣布新 History 设置，并说未来"
+                        "几周在全球逐步推出，所以部分账号和帮助页仍显示旧名「Keep Activity」（保留活动记录）。",
+                        "The switch is now called History (Gemini History). Google announced the new History setting "
+                        "on its blog on 16 November 2026 and said it would roll out globally over the coming weeks, so "
+                        "some accounts and help pages still show the old name, Keep Activity.",
+                    ),
+                },
+                {
+                    "t": "list",
+                    "items": [
+                        {
+                            "b": ("关闭", "Turn it off"),
+                            "text": (
+                                "在 Gemini 历史页顶部点开启 > 关闭，或关闭并删除历史。年满 18 岁的账号默认开启。",
+                                "On the Gemini History page, click On near the top, then Turn off or Turn off and "
+                                "delete history. It's on by default if you're 18 or over.",
+                            ),
+                        },
+                        {
+                            "b": ("自动删除", "Auto-delete"),
+                            "text": (
+                                "默认自动删除 18 个月以前的历史，可改为 3 个月或 36 个月，或不自动删除。",
+                                "History older than 18 months is deleted by default; you can change it to 3 or 36 "
+                                "months, or turn auto-delete off.",
+                            ),
+                        },
+                        {
+                            "b": ("关闭后的代价", "What you lose"),
+                            "text": (
+                                "History 关闭时，只有设备辅助、Gemini Notebook、信息、电话、WhatsApp 这几个应用可用；"
+                                "Memory 也需要 History 开着；Google One 页面写明指派 Tasks 也须开启 History。",
+                                "With History off, only Device assistance, Gemini Notebook, Messages, Phone and "
+                                "WhatsApp are available as apps; Memory needs History on, and Google One says Tasks "
+                                "in Gemini need it too.",
+                            ),
+                        },
+                    ],
+                },
+            ],
+        },
+        {
+            "key": "kept",
+            "short": ("删后仍保留", "What's kept"),
+            "h2": ("删了、关了，Google 仍会保留什么", "What Google keeps even after you delete or turn off"),
+            "blocks": [
+                {
+                    "t": "list",
+                    "items": [
+                        {
+                            "b": ("关闭后约两个月", "Around two months with History off"),
+                            "text": (
+                                "History 关闭时，对话仍随账号保存约两个月，用于提供服务、处理反馈和安全保护，不会出现在"
+                                "Gemini 历史里。（早先说法是 72 小时，已按官方新规更新。）",
+                                "With History off, chats are still saved with your account for around two months to "
+                                "provide the service, process feedback and keep things safe, without appearing in "
+                                "Gemini History. (The older 72-hour figure is out of date.)",
+                            ),
+                        },
+                        {
+                            "b": ("人工审核过的对话最长 3 年", "Up to three years for reviewed chats"),
+                            "text": (
+                                "隐私中心写明：经人工审核的对话及相关数据（如语言、设备类型、位置信息或反馈）不会因删除"
+                                "历史而删除，与账号断开后最长保留三年。",
+                                "The Privacy Hub says chats reviewed by human reviewers, with related data such as "
+                                "language, device type, location info or feedback, aren't deleted when you delete "
+                                "your history; they're kept, separated from your account, for up to three years.",
+                            ),
+                        },
+                        {
+                            "b": ("工作或学校账号", "Work or school accounts"),
+                            "text": (
+                                "由 Google Workspace 管理员控制 Gemini 历史设置，你可能改不了保留期限。",
+                                "Your Google Workspace administrator controls Gemini History settings, and you may "
+                                "not be able to change retention.",
+                            ),
+                        },
+                    ],
+                },
+            ],
+        },
+        {
+            "key": "extra",
+            "short": ("三处单独清", "Three more places"),
+            "h2": ("第三步：删历史不会顺带清掉的三处", "Step 3: three places history deletion doesn't cover"),
+            "blocks": [
+                {
+                    "t": "list",
+                    "items": [
+                        {
+                            "b": ("指示（Saved info）与 Memory", "Instructions (Saved info) and Memory"),
+                            "text": (
+                                "隐私中心说，给 Gemini 的指示在部分地区叫 Saved info，会一直保存到你删除为止。网页端菜单 > "
+                                "设置 > Personal Intelligence > Instructions for Gemini，逐条点更多 > 删除，或在顶部整体关闭；"
+                                "同一页可关闭 Memory。Gemini 记住的事实来自过往对话，要删得把相关对话从历史里删掉。",
+                                "The Privacy Hub says your instructions for Gemini, called Saved info in some regions, "
+                                "stay saved until you delete them. On the web: Menu > Settings > Personal "
+                                "Intelligence > Instructions for Gemini, then More > Delete on each, or turn them off "
+                                "at the top; Memory has its own switch there. Facts Gemini remembers come from past "
+                                "chats, so delete those chats from your history.",
+                            ),
+                        },
+                        {
+                            "b": ("公开链接", "Public links"),
+                            "text": (
+                                "删除共享过的聊天不会删除它的公开链接。gemini.google.com 底部设置 > 你的公开链接，可逐条删或"
+                                "点删除所有链接；删除后打开链接会提示聊天已不存在，但你在第三方网站发过的帖子、别人继续过"
+                                "的聊天不受影响。",
+                                "Deleting a shared chat doesn't delete its public link. At the bottom of "
+                                "gemini.google.com, open Settings > Your public links and delete them one by one or "
+                                "with Delete all links. The link then says the chat no longer exists, but posts on "
+                                "other sites and chats others continued aren't affected.",
+                            ),
+                        },
+                        {
+                            "b": ("关联应用", "Connected apps"),
+                            "text": (
+                                "gemini.google.com 侧栏点 Customize（找不到就先点更多）> Connectors，找到应用后点更多选项 > "
+                                "Disconnect。断开只停止 Gemini 访问，不删除这些应用自己保存的活动记录。",
+                                "In the gemini.google.com sidebar, click Customize (or More first) > Connectors, then "
+                                "More options > Disconnect on the app. Disconnecting stops Gemini's access; it doesn't "
+                                "delete activity those services keep themselves.",
+                            ),
+                        },
+                    ],
+                },
+            ],
+        },
+        {
+            "key": "caution",
+            "short": ("提醒与待核实", "Caveats"),
+            "h2": ("提醒与待核实", "Caveats and open questions"),
+            "blocks": [
+                {
+                    "t": "list",
+                    "items": [
+                        {
+                            "b": ("名称在过渡期", "Names are changing"),
+                            "text": (
+                                "History、Keep Activity、Saved info、Instructions for Gemini 在不同账号和地区显示不一，以你"
+                                "页面上的实际名称为准。",
+                                "History, Keep Activity, Saved info and Instructions for Gemini show differently by "
+                                "account and region; go by what your screen says.",
+                            ),
+                        },
+                        {
+                            "b": ("手机 App 内的入口", "Paths inside the mobile app"),
+                            "text": (
+                                "本文的历史与公开链接路径按网页端官方说明写；手机 App 里的对应入口官方页未逐一写明，待核实。",
+                                "History and public link paths here follow Google's web instructions; the matching "
+                                "paths in the mobile app aren't all documented (unverified).",
+                            ),
+                        },
+                        {
+                            "b": ("Gems", "Gems"),
+                            "text": (
+                                "隐私中心把 Gems 里的指示列为单独的数据，删除历史是否连带删除、具体删除步骤，本文未核到官方"
+                                "原文，待核实。",
+                                "The Privacy Hub lists instructions in Gems as separate data; whether deleting history "
+                                "removes them, and the exact steps, weren't confirmed in an official page "
+                                "(unverified).",
+                            ),
+                        },
+                        {
+                            "b": ("重置不改地区", "A reset doesn't change your region"),
+                            "text": (
+                                "清数据和删历史不会改变账号关联的国家或地区；提示地区不可用要看下面那篇地区指南。",
+                                "Clearing data and history doesn't change your account's country; for a "
+                                "not-available message, see the region guide below.",
+                            ),
+                        },
+                    ],
+                },
+            ],
+        },
+        {
+            "key": "related",
+            "short": ("站内相关", "Related"),
+            "h2": ("站内相关", "Related on this site"),
+            "blocks": [
+                {
+                    "t": "p",
+                    "text": (
+                        "如果你是因为提示所在国家/地区不可用才想重置，先看地区那篇，弄清是哪一种地区在起作用。",
+                        "If you're resetting because Gemini says it isn't available in your country, read the "
+                        "region guide first to see which setting is involved.",
+                    ),
+                },
+                {
+                    "t": "links",
+                    "items": [
+                        {
+                            "kind": "guide",
+                            "slug": "google-ai-region-not-available",
+                            "kicker": ("AI 订阅排障", "AI PLANS TROUBLESHOOTING"),
+                            "title": (
+                                "Google AI 地区不可用：三种地区怎么分",
+                                "Google AI not available: three region settings",
+                            ),
+                            "desc": (
+                                "所在地、服务条款国家、Play 国家各管什么、怎么查 →",
+                                "Location, terms country and Play country, and how to check →",
+                            ),
+                        },
+                        {
+                            "kind": "deal",
+                            "id": "gemini-tasks-free-jpkr",
+                            "kicker": ("详情页", "Detail page"),
+                            "title": (
+                                "Gemini「Tasks」免费开放（需开启 History）",
+                                "Tasks in Gemini, now free (needs History on)",
+                            ),
+                            "desc": (
+                                "开放地区、免费档模型与使用方式。",
+                                "Where it's open, the free model and how to use it.",
+                            ),
+                        },
+                    ],
+                },
+            ],
+        },
+        {
+            "key": "sources",
+            "short": ("来源与参考", "Sources"),
+            "h2": ("来源与参考", "Sources"),
+            "blocks": [
+                {
+                    "t": "refs",
+                    "items": [
+                        {
+                            "href": "https://support.google.com/gemini/answer/13278892?hl=en",
+                            "kicker": ("Gemini 帮助", "Gemini Apps Help"),
+                            "title": ("Manage & delete your history in Gemini Apps", "Manage & delete your history in Gemini Apps"),
+                            "desc": (
+                                "删除范围、关闭 History、约两个月保存与自动删除选项。",
+                                "Deletion options, turning History off, the two-month window and auto-delete.",
+                            ),
+                        },
+                        {
+                            "href": "https://support.google.com/gemini/answer/13594961?hl=en",
+                            "kicker": ("Gemini 隐私中心", "Gemini Apps Privacy Hub"),
+                            "title": ("Gemini Apps Privacy Hub", "Gemini Apps Privacy Hub"),
+                            "desc": (
+                                "人工审核对话最长保留 3 年、指示（Saved info）与 Memory 的说明。",
+                                "Three-year retention for reviewed chats, instructions (Saved info) and Memory.",
+                            ),
+                        },
+                        {
+                            "href": "https://blog.google/innovation-and-ai/products/gemini-app/updated-controls/",
+                            "kicker": ("Google 官方博客", "Google blog"),
+                            "title": ("We're updating controls in the Gemini app", "We're updating controls in the Gemini app"),
+                            "desc": (
+                                "2026-11-16：新 History 设置、关闭后约保存两个月、逐步推出。",
+                                "16 Nov 2026: the new History setting, two months with it off, gradual rollout.",
+                            ),
+                        },
+                        {
+                            "href": "https://support.google.com/gemini/answer/16598469?hl=en",
+                            "kicker": ("Gemini 帮助", "Gemini Apps Help"),
+                            "title": (
+                                "Get personalization with memory of your past Gemini chats",
+                                "Get personalization with memory of your past Gemini chats",
+                            ),
+                            "desc": ("Memory 开关与删除记住的内容。", "The Memory switch and deleting what it remembers."),
+                        },
+                        {
+                            "href": "https://support.google.com/gemini/answer/16598625?hl=en",
+                            "kicker": ("Gemini 帮助", "Gemini Apps Help"),
+                            "title": (
+                                "Manage what Gemini remembers about you and customize responses",
+                                "Manage what Gemini remembers about you and customize responses",
+                            ),
+                            "desc": ("Instructions for Gemini 的查看、编辑与删除。", "Viewing, editing and deleting your instructions."),
+                        },
+                        {
+                            "href": "https://support.google.com/gemini/answer/13743730?hl=en",
+                            "kicker": ("Gemini 帮助", "Gemini Apps Help"),
+                            "title": ("Share your chats from Gemini Apps", "Share your chats from Gemini Apps"),
+                            "desc": ("删除公开链接与删除后的效果。", "Deleting public links and what that does."),
+                        },
+                        {
+                            "href": "https://support.google.com/gemini/answer/13695044?hl=en",
+                            "kicker": ("Gemini 帮助", "Gemini Apps Help"),
+                            "title": ("Use & manage Connected Apps in Gemini", "Use & manage Connected Apps in Gemini"),
+                            "desc": ("在 Connectors 里断开应用。", "Disconnecting apps under Connectors."),
+                        },
+                        {
+                            "href": "https://support.google.com/googleone/answer/16105039?hl=en",
+                            "kicker": ("Google One 帮助", "Google One Help"),
+                            "title": ("Google One benefit restrictions", "Google One benefit restrictions"),
+                            "desc": ("Tasks in Gemini 须开启 History。", "Tasks in Gemini need History on."),
+                        },
+                        {
+                            "href": "https://support.google.com/pixelphone/answer/2840863?hl=en",
+                            "kicker": ("Pixel 帮助", "Pixel Help"),
+                            "title": ("Free up space on a Pixel phone", "Free up space on a Pixel phone"),
+                            "desc": ("清除缓存与清除存储的区别和路径。", "Clear cache versus Clear storage, and where they are."),
+                        },
+                        {
+                            "href": "https://support.apple.com/en-us/108429",
+                            "kicker": ("Apple 支持", "Apple Support"),
+                            "title": (
+                                "How to check the storage on your iPhone and iPad",
+                                "How to check the storage on your iPhone and iPad",
+                            ),
+                            "desc": ("卸载 App 与删除 App 的区别。", "Offload App versus Delete App."),
                         },
                     ],
                 },

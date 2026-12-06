@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-lang="zh" data-today="2026-12-07" data-consent-required="1">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.doubleclick.net https://*.g.doubleclick.net https://*.adtrafficquality.google https://www.googletagmanager.com https://*.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://*.googleadservices.com https://*.googletagservices.com https://adservice.google.com https://*.gstatic.com https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; media-src 'self'; connect-src 'self' https://script.google.com https://*.googleusercontent.com https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.doubleclick.net https://*.g.doubleclick.net https://*.adtrafficquality.google https://*.google.com https://www.googletagmanager.com https://*.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://*.googleadservices.com https://*.gstatic.com https://cloudflareinsights.com; frame-src 'self' https://*.googlesyndication.com https://*.doubleclick.net https://*.adtrafficquality.google https://*.google.com https://www.googletagmanager.com https://*.googleadservices.com https://*.googletagservices.com https://*.2mdn.net https://csp.withgoogle.com; worker-src 'self' blob:; manifest-src 'self'">
+<title>重置 Gemini：清 App 数据与云端历史 · 羊毛情报局</title>
+<meta name="description" content="清掉 Gemini App 的本机数据不会删云端对话，删了 Gemini 历史也不会删指示、公开链接和关联应用。本文按 Google、Apple 官方帮助页写清 Android 与 iPhone 怎么清本机数据、网页端怎么删历史和关闭 History，以及关闭后对话仍约保存两个月、人工审核过的对话最长保留三年。">
+<meta name="author" content="羊毛情报局">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#FAF4EC">
+<link rel="canonical" href="https://bricksub.com/guides/reset-gemini-app-history/">
+<link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/guides/reset-gemini-app-history/">
+<link rel="alternate" hreflang="en" href="https://bricksub.com/en/guides/reset-gemini-app-history/">
+<link rel="alternate" hreflang="x-default" href="https://bricksub.com/guides/reset-gemini-app-history/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="羊毛情报局">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:title" content="重置 Gemini：清 App 数据与云端历史 · 羊毛情报局">
+<meta property="og:description" content="清掉 Gemini App 的本机数据不会删云端对话，删了 Gemini 历史也不会删指示、公开链接和关联应用。本文按 Google、Apple 官方帮助页写清 Android 与 iPhone 怎么清本机数据、网页端怎么删历史和关闭 History，以及关闭后对话仍约保存两个月、人工审核过的对话最长保留三年。">
+<meta property="og:url" content="https://bricksub.com/guides/reset-gemini-app-history/">
+<meta property="og:image" content="https://bricksub.com/assets/og-cover.jpg?v=20261202b">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:alt" content="彻底重置 Gemini：清本机 App 数据、删云端历史，还有三处要单独清">
+<meta property="article:published_time" content="2026-12-07">
+<meta property="article:modified_time" content="2026-12-07">
+<meta property="article:section" content="AI 工具大全">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="重置 Gemini：清 App 数据与云端历史 · 羊毛情报局">
+<meta name="twitter:description" content="清掉 Gemini App 的本机数据不会删云端对话，删了 Gemini 历史也不会删指示、公开链接和关联应用。本文按 Google、Apple 官方帮助页写清 Android 与 iPhone 怎么清本机数据、网页端怎么删历史和关闭 History，以及关闭后对话仍约保存两个月、人工审核过的对话最长保留三年。">
+<meta name="twitter:image" content="https://bricksub.com/assets/og-cover.jpg?v=20261202b">
+<meta name="twitter:image:alt" content="重置 Gemini：清 App 数据与云端历史 · 羊毛情报局">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="96x96" href="/assets/favicon-96.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/assets/css/style.min.css?v=b537bcef">
+<link rel="stylesheet" href="/assets/css/detail.min.css?v=47a03b34">
+<link rel="stylesheet" href="/assets/css/consent.min.css?v=cd64dec0">
+<script type="application/ld+json">
+[
+{
+"@context": "https://schema.org",
+"@type": "Article",
+"@id": "https://bricksub.com/guides/reset-gemini-app-history/#article",
+"headline": "彻底重置 Gemini：清本机 App 数据、删云端历史，还有三处要单独清",
+"description": "清掉 Gemini App 的本机数据不会删云端对话，删了 Gemini 历史也不会删指示、公开链接和关联应用。本文按 Google、Apple 官方帮助页写清 Android 与 iPhone 怎么清本机数据、网页端怎么删历史和关闭 History，以及关闭后对话仍约保存两个月、人工审核过的对话最长保留三年。",
+"inLanguage": "zh-CN",
+"datePublished": "2026-12-07",
+"dateModified": "2026-12-07",
+"author": {
+"@type": "Organization",
+"name": "羊毛情报局",
+"url": "https://bricksub.com/"
+},
+"publisher": {
+"@type": "Organization",
+"name": "羊毛情报局",
+"url": "https://bricksub.com/",
+"logo": {
+"@type": "ImageObject",
+"url": "https://bricksub.com/assets/favicon-192.png"
+}
+},
+"image": [
+"https://bricksub.com/assets/og-cover.jpg"
+],
+"mainEntityOfPage": {
+"@type": "WebPage",
+"@id": "https://bricksub.com/guides/reset-gemini-app-history/"
+},
+"isPartOf": {
+"@type": "WebSite",
+"@id": "https://bricksub.com/#website"
+},
+"articleSection": "AI 工具大全",
+"about": {
+"@type": "Thing",
+"name": "Gemini 应用数据与 Gemini 历史的删除"
+}
+},
+{
+"@context": "https://schema.org",
+"@type": "BreadcrumbList",
+"@id": "https://bricksub.com/guides/reset-gemini-app-history/#breadcrumb",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "首页",
+"item": "https://bricksub.com/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "实操指南",
+"item": "https://bricksub.com/guides/"
+},
+{
+"@type": "ListItem",
+"position": 3,
+"name": "彻底重置 Gemini：清本机 App 数据、删云端历史，还有三处要单独清",
+"item": "https://bricksub.com/guides/reset-gemini-app-history/"
+}
+]
+}
+]
+</script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}window.__dhConsentDefault=true;gtag("consent","default",{ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied",analytics_storage:"denied"});</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6092071115962598" crossorigin="anonymous"></script>
+</head>
+<body class="dp cat gd">
+<svg class="sprite" style="display:none" aria-hidden="true" focusable="false"><symbol id="i-archive" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.3 21 10.5H3L12 3.3Z" fill="currentColor" fill-opacity=".38"/><path d="M5.1 10.5h13.8v9.2a1.5 1.5 0 0 1-1.5 1.5H6.6a1.5 1.5 0 0 1-1.5-1.5v-9.2Z" fill="currentColor" fill-opacity=".12"/><path d="M16.2 6.2h2.3v4.3"/><rect x="10.6" y="15.2" width="2.8" height="6" rx=".9" fill="currentColor" fill-opacity=".55" stroke="none"/></symbol><symbol id="i-chevron" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m2.5 4.5 3.5 3.5 3.5-3.5"/></symbol><symbol id="i-info" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="6.3"/><path d="M8 7.3v4.1"/><path d="M8 4.8v.1"/></symbol><symbol id="i-warn" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2.6 14.2 13H1.8L8 2.6Z"/><path d="M8 6.6v3.1M8 11.6v.1"/></symbol><symbol id="i-esim" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7.3 3.3h6.15l4.35 4.35v12.1a2 2 0 0 1-2 2H7.3a2 2 0 0 1-2-2V5.3a2 2 0 0 1 2-2Z" fill="currentColor" fill-opacity=".14"/><rect x="8.15" y="11.5" width="6.5" height="5.5" rx="1.3" fill="currentColor" fill-opacity=".3" stroke="none"/><path d="M9.4 8.8h2.1"/></symbol><symbol id="i-bank" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5.2" width="19" height="13.6" rx="3.3" fill="currentColor" fill-opacity=".14"/><path d="M2.5 9.5h19" stroke-width="2.2"/><rect x="5.3" y="12.3" width="4.7" height="3.5" rx="1.1" fill="currentColor" fill-opacity=".34" stroke="none"/><path d="M12.6 14h5.6"/></symbol><symbol id="i-send" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 3.5 3.6 10.6c-.9.4-.9 1.6 0 1.9l5.5 2 2 5.5c.4.9 1.6.9 1.9 0l7.1-17.2c.3-.8-.5-1.6-1.3-1.3Z" fill="#FDBA74"/><path d="M9.1 14.5 20.3 4.1" stroke="#FFFFFF" stroke-opacity=".85"/><path d="M11.2 13.9l-2.1 4.6" stroke="#C2410C" stroke-opacity=".55"/></symbol><symbol id="i-ai" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4.7" y="4.7" width="14.6" height="14.6" rx="4.3" fill="currentColor" fill-opacity=".12"/><rect x="4.7" y="4.7" width="14.6" height="14.6" rx="4.3"/><path d="M12 8.35c.5 2.05 1.25 2.8 3.3 3.3-2.05.5-2.8 1.25-3.3 3.3-.5-2.05-1.25-2.8-3.3-3.3 2.05-.5 2.8-1.25 3.3-3.3Z" fill="currentColor" fill-opacity=".5" stroke="none"/><path d="M9.15 2.8v1.9M12 2.8v1.9M14.85 2.8v1.9M9.15 19.3v1.9M12 19.3v1.9M14.85 19.3v1.9" stroke-width="1.5"/><path d="M2.8 9.15h1.9M2.8 12h1.9M2.8 14.85h1.9M19.3 9.15h1.9M19.3 12h1.9M19.3 14.85h1.9" stroke-width="1.5"/></symbol><symbol id="i-rocket" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.8c2.9 2.3 4.5 5.6 4.5 9.1 0 2-.55 3.85-1.6 5.3H9.1c-1.05-1.45-1.6-3.3-1.6-5.3 0-3.5 1.6-6.8 4.5-9.1Z" fill="currentColor" fill-opacity=".16"/><circle cx="12" cy="10.1" r="1.85" fill="currentColor" fill-opacity=".34" stroke="none"/><path d="M9.1 17.2 6.7 19.7c.1-1.8.55-3.15 1.4-4.15"/><path d="M14.9 17.2l2.4 2.5c-.1-1.8-.55-3.15-1.4-4.15"/><path d="M12 20.6c-.85 0-1.5-.7-1.5-1.6h3c0 .9-.65 1.6-1.5 1.6Z" fill="currentColor" fill-opacity=".32" stroke="none"/></symbol><symbol id="i-cloud" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7.4 17.9h9.2a3.5 3.5 0 0 0 .35-6.98A5.35 5.35 0 0 0 7.1 10.25 3.85 3.85 0 0 0 7.4 17.9Z" fill="currentColor" fill-opacity=".16"/></symbol><symbol id="i-software" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.4" y="3.4" width="7.4" height="7.4" rx="2.1" fill="currentColor" fill-opacity=".32" stroke="none"/><rect x="13.2" y="3.4" width="7.4" height="7.4" rx="2.1"/><rect x="3.4" y="13.2" width="7.4" height="7.4" rx="2.1"/><rect x="13.2" y="13.2" width="7.4" height="7.4" rx="2.1" fill="currentColor" fill-opacity=".32" stroke="none"/></symbol><symbol id="i-crypto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.7" fill="currentColor" fill-opacity=".16"/><path d="M10.2 7.7v8.6" stroke-width="1.9"/><path d="M10.2 7.9h3a2 2 0 0 1 0 4h-3" stroke-width="1.8"/><path d="M10.2 11.9h3.3a2.05 2.05 0 0 1 0 4.1h-3.3" stroke-width="1.8"/><path d="M11.4 6.4v1.3M11.4 16.3v1.3" stroke-width="1.6"/></symbol><symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.4" cy="10.4" r="6.7" fill="#F38020" fill-opacity=".18"/><circle cx="10.4" cy="10.4" r="6.7"/><path d="m15.4 15.4 4.7 4.7" stroke-width="2.1"/></symbol></svg>
+<header class="topbar">
+<div class="shell topbar-in">
+<a class="brand" href="/" aria-label="羊毛情报局 首页">
+<img class="brand-mark" src="/assets/favicon-96.png" alt=""
+width="30" height="30" decoding="async">
+<span class="brand-text">
+<span class="brand-name">羊毛情报局</span>
+<span class="brand-sub">全球优惠 · 每日核验</span>
+</span>
+</a>
+</div>
+<div class="top-right"><a class="top-tg" href="https://t.me/+aAqP0DbW_YMxMmNh" target="_blank" rel="noopener noreferrer" aria-label="加入 Telegram 交流群" title="加入 Telegram 交流群"><svg class="top-tg-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><defs><linearGradient id="top-tg-g" x1="12" y1="0" x2="12" y2="24" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#2AABEE"/><stop offset="1" stop-color="#229ED9"/></linearGradient></defs><circle cx="12" cy="12" r="12" fill="url(#top-tg-g)"/><path fill="#FFFFFF" d="M16.906 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg></a><button class="search-btn top-search" id="gf-open" type="button" aria-haspopup="dialog" aria-label="在本文中查找"><span class="sb-q"><svg class="i" aria-hidden="true"><use href="#i-search"/></svg><span class="sb-text">在本文中查找</span></span><kbd>⌘K</kbd></button><a class="top-guides" href="/guides/" aria-label="打开实操指南汇总页：全部常青攻略" title="打开实操指南汇总页：全部常青攻略"><svg class="top-guides-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.1 3.4h8.1l4.1 4.1v13.1H6.1z" fill="#FFFFFF" stroke="#F38020" stroke-width="1.9" stroke-linejoin="round"/><path d="M14.2 3.4v4.1h4.1" fill="#FDE4D0" stroke="#F38020" stroke-width="1.9" stroke-linejoin="round"/><path d="M9.1 12.6h6.1M9.1 16.3h4.2" stroke="#F38020" stroke-width="1.9" stroke-linecap="round"/></svg><span class="top-guides-t">实操指南</span><span class="top-guides-s">指南</span></a></div>
+</header>
+<a class="lang-switch dp-lang" id="lang-switch" href="/en/guides/reset-gemini-app-history/" hreflang="en" aria-label="查看这份指南的英文版"><span lang="en">EN</span></a><a class="to-top" href="#top" aria-label="回到顶部"><svg class="i" aria-hidden="true"><use href="#i-rocket"/></svg></a><script>!function(){var t=document.querySelectorAll('.to-top');var f=function(){var c=scrollY;t.forEach(function(x){x.classList.toggle('is-on',c>innerHeight*.8)})};addEventListener('scroll',f,{passive:true});f()}()</script>
+<main id="top">
+<div class="shell dp-wrap">
+<nav class="dp-crumbs" aria-label="面包屑">
+<a href="/">首页</a>
+<span class="dp-sep" aria-hidden="true">/</span>
+<a href="/guides/">实操指南</a>
+<span class="dp-sep" aria-hidden="true">/</span>
+<span class="dp-cur">重置 Gemini 数据与历史</span>
+</nav>
+<header class="gd-head">
+<h1 class="gd-h1">彻底重置 Gemini：清本机 App 数据、删云端历史，还有三处要单独清</h1>
+<p class="gd-meta gd-meta-1"><time class="gd-meta-d" datetime="2026-12-07">2026-12-07</time><span class="gd-dot" aria-hidden="true">·</span><span class="gd-meta-k">AI 订阅</span><span class="gd-dot" aria-hidden="true">·</span><span class="gd-meta-n">最后核验 2026-12-07</span></p>
+<p class="gd-lead">想让 Gemini 从头开始，常见做法是清 App 缓存或重装，但那只动了手机上的一层。对话记录存在 Google 账号里，你让 Gemini 记住的指示、发出去的公开链接、连上的 Gmail 或云端硬盘，又各自单独保存。下面按本机、云端历史、其余三处的顺序走一遍，并写清删完之后 Google 还会保留什么。</p>
+</header>
+<details class="gd-toc has-x" id="gd-toc"><summary class="gd-toc-k"><span>本文目录</span><span class="gd-toc-n gd-toc-nd">9 节</span><span class="gd-toc-n gd-toc-nm">6 节</span></summary><nav aria-label="本页目录"><ol><li><a href="#sec-answer">先说结论：本机和云端要分开清</a></li><li><a href="#sec-device">第一步：清手机上的 App 数据</a></li><li><a href="#sec-history">第二步：删除云端 Gemini 历史</a></li><li><a href="#sec-off">不想再保存：关闭 History 或改自动删除</a></li><li><a href="#sec-kept">删了、关了，Google 仍会保留什么</a></li><li><a href="#sec-extra">第三步：删历史不会顺带清掉的三处</a></li><li class="gd-toc-x"><a href="#sec-caution">提醒与待核实</a></li><li class="gd-toc-x"><a href="#sec-related">站内相关</a></li><li class="gd-toc-x"><a href="#sec-sources">来源与参考</a></li></ol></nav></details><script>(function(){var d=document.getElementById('gd-toc');if(d&&window.matchMedia&&matchMedia('(min-width: 769px)').matches)d.open=true;})();</script>
+<section class="gd-sec" id="sec-answer"><h2 class="gd-h2">先说结论：本机和云端要分开清</h2><dl class="gd-answers"><div class="gd-ans"><dt>本机</dt><dd>Android 清除存储会永久删掉 App 的本机数据；iPhone 要选删除 App，卸载 App 会保留文稿与数据。两者都不动云端对话。</dd></div><div class="gd-ans"><dt>云端</dt><dd>在 Gemini 历史里选删除 &gt; 全部时间；不想再保存就关闭 History。关闭后新对话仍会随账号保存约两个月，只是不出现在历史里。</dd></div><div class="gd-ans"><dt>别漏掉</dt><dd>给 Gemini 的指示（部分地区叫 Saved info）、公开链接、关联应用都要各自去设置里清。</dd></div></dl></section><section class="gd-sec" id="sec-device"><h2 class="gd-h2">第一步：清手机上的 App 数据</h2><ul class="gd-points"><li><b>Android（Pixel 路径）</b>设置 &gt; 应用 &gt; 查看全部应用 &gt; Gemini &gt; 存储和缓存。清除缓存只删临时数据，下次打开可能稍慢；清除存储会永久删除这个 App 的全部数据，Google 建议先在 App 内删除。其他品牌菜单名可能不同。</li><li><b>iPhone 与 iPad</b>设置 &gt; 通用 &gt; iPhone 储存空间 &gt; Gemini。Apple 写明：卸载 App 只释放 App 占用的空间，保留其文稿与数据；删除 App 会把 App 和相关数据一起删掉。要重置就选删除 App，再从 App Store 装回。</li></ul><div class="gd-tip"><svg class="i gd-tip-i" aria-hidden="true"><use href="#i-info"/></svg><div class="gd-tip-b"><b>本机清完，云端还在</b><p>Gemini 帮助写明，登录且 History 开着时，Gemini 历史存在你的 Google 账号里。重新登录后对话列表会照样出现，要删得去第二步。</p></div></div></section><section class="gd-sec" id="sec-history"><h2 class="gd-h2">第二步：删除云端 Gemini 历史</h2><p class="gd-p">电脑打开 gemini.google.com，在底部点设置 &gt; Gemini 历史，也可以直接打开 myactivity.google.com/product/gemini。手机浏览器打开同一个地址也能操作。</p><ul class="gd-points"><li><b>全部删除</b>在历史上方点删除 &gt; 全部时间。</li><li><b>只删一段</b>删除 &gt; 过去一小时、过去一天或自定义范围；也可以按某一天或单条删除。</li><li><b>Gemini Live</b>删除一条 Gemini Live 历史，相关的音频、转写、视频和屏幕共享会一起删除。</li></ul></section><section class="gd-sec" id="sec-off"><h2 class="gd-h2">不想再保存：关闭 History 或改自动删除</h2><p class="gd-p">这个开关现在叫 History（Gemini 历史）。Google 在 2026-11-16 的博客里宣布新 History 设置，并说未来几周在全球逐步推出，所以部分账号和帮助页仍显示旧名「Keep Activity」（保留活动记录）。</p><ul class="gd-points"><li><b>关闭</b>在 Gemini 历史页顶部点开启 &gt; 关闭，或关闭并删除历史。年满 18 岁的账号默认开启。</li><li><b>自动删除</b>默认自动删除 18 个月以前的历史，可改为 3 个月或 36 个月，或不自动删除。</li><li><b>关闭后的代价</b>History 关闭时，只有设备辅助、Gemini Notebook、信息、电话、WhatsApp 这几个应用可用；Memory 也需要 History 开着；Google One 页面写明指派 Tasks 也须开启 History。</li></ul></section><section class="gd-sec" id="sec-kept"><h2 class="gd-h2">删了、关了，Google 仍会保留什么</h2><ul class="gd-points"><li><b>关闭后约两个月</b>History 关闭时，对话仍随账号保存约两个月，用于提供服务、处理反馈和安全保护，不会出现在Gemini 历史里。（早先说法是 72 小时，已按官方新规更新。）</li><li><b>人工审核过的对话最长 3 年</b>隐私中心写明：经人工审核的对话及相关数据（如语言、设备类型、位置信息或反馈）不会因删除历史而删除，与账号断开后最长保留三年。</li><li><b>工作或学校账号</b>由 Google Workspace 管理员控制 Gemini 历史设置，你可能改不了保留期限。</li></ul></section><section class="gd-sec" id="sec-extra"><h2 class="gd-h2">第三步：删历史不会顺带清掉的三处</h2><ul class="gd-points"><li><b>指示（Saved info）与 Memory</b>隐私中心说，给 Gemini 的指示在部分地区叫 Saved info，会一直保存到你删除为止。网页端菜单 &gt; 设置 &gt; Personal Intelligence &gt; Instructions for Gemini，逐条点更多 &gt; 删除，或在顶部整体关闭；同一页可关闭 Memory。Gemini 记住的事实来自过往对话，要删得把相关对话从历史里删掉。</li><li><b>公开链接</b>删除共享过的聊天不会删除它的公开链接。gemini.google.com 底部设置 &gt; 你的公开链接，可逐条删或点删除所有链接；删除后打开链接会提示聊天已不存在，但你在第三方网站发过的帖子、别人继续过的聊天不受影响。</li><li><b>关联应用</b>gemini.google.com 侧栏点 Customize（找不到就先点更多）&gt; Connectors，找到应用后点更多选项 &gt; Disconnect。断开只停止 Gemini 访问，不删除这些应用自己保存的活动记录。</li></ul></section><section class="gd-sec" id="sec-caution"><h2 class="gd-h2">提醒与待核实</h2><ul class="gd-points"><li><b>名称在过渡期</b>History、Keep Activity、Saved info、Instructions for Gemini 在不同账号和地区显示不一，以你页面上的实际名称为准。</li><li><b>手机 App 内的入口</b>本文的历史与公开链接路径按网页端官方说明写；手机 App 里的对应入口官方页未逐一写明，待核实。</li><li><b>Gems</b>隐私中心把 Gems 里的指示列为单独的数据，删除历史是否连带删除、具体删除步骤，本文未核到官方原文，待核实。</li><li><b>重置不改地区</b>清数据和删历史不会改变账号关联的国家或地区；提示地区不可用要看下面那篇地区指南。</li></ul></section><section class="gd-sec gd-appx" id="sec-related"><h2 class="gd-h2">站内相关</h2><p class="gd-p">如果你是因为提示所在国家/地区不可用才想重置，先看地区那篇，弄清是哪一种地区在起作用。</p><ul class="gd-links gd-cards"><li><a class="gd-link-card is-key" href="/d/gemini-tasks-free-jpkr/"><span class="gd-link-b"><span class="gd-link-k">详情页</span><span class="gd-link-t">Gemini「Tasks」免费开放（需开启 History）</span></span><svg class="i gd-link-i" aria-hidden="true"><use href="#i-chevron"/></svg></a></li><li><a class="gd-link-card is-mini" href="/guides/google-ai-region-not-available/"><span class="gd-link-b"><span class="gd-link-k">AI 订阅排障</span><span class="gd-link-t">Google AI 地区不可用：三种地区怎么分</span></span><svg class="i gd-link-i" aria-hidden="true"><use href="#i-chevron"/></svg></a></li></ul></section><section class="gd-sec gd-appx" id="sec-sources"><h2 class="gd-h2">来源与参考</h2><ul class="gd-links gd-refs"><li><a class="gd-link-t" href="https://support.google.com/gemini/answer/13278892?hl=en" target="_blank" rel="noopener noreferrer">Manage &amp; delete your history in Gemini Apps</a><span class="gd-link-d">删除范围、关闭 History、约两个月保存与自动删除选项。</span></li><li><a class="gd-link-t" href="https://support.google.com/gemini/answer/13594961?hl=en" target="_blank" rel="noopener noreferrer">Gemini Apps Privacy Hub</a><span class="gd-link-d">人工审核对话最长保留 3 年、指示（Saved info）与 Memory 的说明。</span></li><li><a class="gd-link-t" href="https://blog.google/innovation-and-ai/products/gemini-app/updated-controls/" target="_blank" rel="noopener noreferrer">We&#x27;re updating controls in the Gemini app</a><span class="gd-link-d">2026-11-16：新 History 设置、关闭后约保存两个月、逐步推出。</span></li><li><a class="gd-link-t" href="https://support.google.com/gemini/answer/16598469?hl=en" target="_blank" rel="noopener noreferrer">Get personalization with memory of your past Gemini chats</a><span class="gd-link-d">Memory 开关与删除记住的内容。</span></li><li><a class="gd-link-t" href="https://support.google.com/gemini/answer/16598625?hl=en" target="_blank" rel="noopener noreferrer">Manage what Gemini remembers about you and customize responses</a><span class="gd-link-d">Instructions for Gemini 的查看、编辑与删除。</span></li><li><a class="gd-link-t" href="https://support.google.com/gemini/answer/13743730?hl=en" target="_blank" rel="noopener noreferrer">Share your chats from Gemini Apps</a><span class="gd-link-d">删除公开链接与删除后的效果。</span></li><li><a class="gd-link-t" href="https://support.google.com/gemini/answer/13695044?hl=en" target="_blank" rel="noopener noreferrer">Use &amp; manage Connected Apps in Gemini</a><span class="gd-link-d">在 Connectors 里断开应用。</span></li><li><a class="gd-link-t" href="https://support.google.com/googleone/answer/16105039?hl=en" target="_blank" rel="noopener noreferrer">Google One benefit restrictions</a><span class="gd-link-d">Tasks in Gemini 须开启 History。</span></li><li><a class="gd-link-t" href="https://support.google.com/pixelphone/answer/2840863?hl=en" target="_blank" rel="noopener noreferrer">Free up space on a Pixel phone</a><span class="gd-link-d">清除缓存与清除存储的区别和路径。</span></li><li><a class="gd-link-t" href="https://support.apple.com/en-us/108429" target="_blank" rel="noopener noreferrer">How to check the storage on your iPhone and iPad</a><span class="gd-link-d">卸载 App 与删除 App 的区别。</span></li></ul><p class="gd-src-note">Gemini 帮助与隐私中心、Google 官方博客、Pixel 帮助与 Apple 支持页面，2026-12-07 读取；未写明的标待核实。</p></section>
+<div class="gd-end">
+<nav class="gd-cta" aria-label="分类目录">
+<a class="gd-cta-main" href="/category/ai/">看全部 AI 优惠<span class="cta-arr" aria-hidden="true">→</span></a>
+</nav>
+</div>
+</div>
+</main>
+<footer>
+<div class="shell foot-line">
+<span class="foot-brand">羊毛情报局©2026</span>
+<span class="foot-legal" aria-label="站点信息页面"><a href="/about/">关于</a><span class="foot-legal-sep" aria-hidden="true">·</span><a href="/privacy/">隐私</a><span class="foot-legal-sep" aria-hidden="true">·</span><a href="/disclosure/">披露</a><span class="foot-legal-sep" aria-hidden="true">·</span><button class="foot-cookie" type="button" data-consent-open aria-label="打开 Cookie 设置，管理统计与广告同意">Cookie 设置</button></span>
+<span class="foot-icp"><a href="https://icp.gov.moe/?keyword=20260970" target="_blank" rel="noopener noreferrer">萌ICP备20260970号</a></span>
+</div>
+</footer>
+<script>window.__favFallback=function(i){i.style.display='none';var f=i.nextElementSibling;if(f&&f.classList.contains('fav-fallback'))f.style.display='grid';};</script>
+<script src="/assets/js/consent.min.js?v=8c524ac5" defer></script>
+<div class="gf-bar" id="gf-bar" role="search" hidden>
+<div class="shell gf-in">
+<div class="input-wrap"><svg class="i" aria-hidden="true"><use href="#i-search"/></svg><input id="gf-q" type="search" placeholder="在本文中查找" aria-label="在本文中查找" autocomplete="off" spellcheck="false" enterkeyhint="next"></div>
+<span class="gf-n" id="gf-n" aria-live="polite">0/0</span>
+<button class="gf-b" type="button" id="gf-prev" aria-label="上一个"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg></button>
+<button class="gf-b" type="button" id="gf-next" aria-label="下一个"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+<button class="gf-b gf-x" type="button" id="gf-close" aria-label="关闭">✕</button>
+</div>
+</div>
+<script>
+(function(){
+var bar=document.getElementById('gf-bar'),q=document.getElementById('gf-q'),out=document.getElementById('gf-n'),
+root=document.querySelector('main'),hits=[],cur=-1,tm=null;
+function clear(){
+hits.forEach(function(m){var p=m.parentNode;if(!p)return;p.replaceChild(document.createTextNode(m.textContent),m);p.normalize();});
+hits=[];cur=-1;out.textContent='0/0';
+}
+function run(){
+clear();var w=q.value.trim().toLowerCase();if(!w)return;
+var tw=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:function(n){
+var p=n.parentNode;if(!p||/^(SCRIPT|STYLE|NOSCRIPT|TEXTAREA|INPUT)$/.test(p.nodeName))return 2;
+return n.nodeValue.toLowerCase().indexOf(w)<0?2:1;}}),ns=[],n;
+while((n=tw.nextNode()))ns.push(n);
+ns.forEach(function(node){
+var t=node.nodeValue,lt=t.toLowerCase(),i=0,j,f=document.createDocumentFragment();
+while((j=lt.indexOf(w,i))>=0){
+if(j>i)f.appendChild(document.createTextNode(t.slice(i,j)));
+var m=document.createElement('mark');m.className='gf-hit';m.textContent=t.slice(j,j+w.length);f.appendChild(m);hits.push(m);i=j+w.length;
+}
+if(i<t.length)f.appendChild(document.createTextNode(t.slice(i)));
+node.parentNode.replaceChild(f,node);
+});
+if(hits.length)go(0);else out.textContent='0/0';
+}
+function go(k){
+if(!hits.length)return;
+if(cur>=0&&hits[cur])hits[cur].classList.remove('is-cur');
+cur=(k+hits.length)%hits.length;var m=hits[cur];m.classList.add('is-cur');
+for(var d=m.parentNode;d&&d!==root;d=d.parentNode)if(d.nodeName==='DETAILS')d.open=true;
+out.textContent=(cur+1)+'/'+hits.length;
+m.scrollIntoView({block:'center',behavior:'smooth'});
+}
+function open(){bar.hidden=false;document.body.classList.add('gf-on');setTimeout(function(){q.focus();q.select();},30);}
+function close(){clear();q.value='';bar.hidden=true;document.body.classList.remove('gf-on');}
+document.getElementById('gf-open').addEventListener('click',function(){bar.hidden?open():close();});
+document.getElementById('gf-close').addEventListener('click',close);
+document.getElementById('gf-prev').addEventListener('click',function(){go(cur-1);});
+document.getElementById('gf-next').addEventListener('click',function(){go(cur+1);});
+q.addEventListener('input',function(){clearTimeout(tm);tm=setTimeout(run,180);});
+q.addEventListener('keydown',function(ev){
+if(ev.key==='Enter'){ev.preventDefault();if(cur<0)run();else go(ev.shiftKey?cur-1:cur+1);}
+else if(ev.key==='Escape'){close();}
+});
+document.addEventListener('keydown',function(ev){
+if((ev.metaKey||ev.ctrlKey)&&ev.key.toLowerCase()==='f'&&bar.hidden){ev.preventDefault();open();}
+else if(ev.key==='Escape'&&!bar.hidden)close();
+});
+})();
+</script>
+</body>
+</html>
