@@ -12379,7 +12379,7 @@
   "brand_en": "TRAE (China edition)",
   "highlight": "MiniMax-M4 launched on TRAE China on day one (Dec 3), and new sign-ups can use it free until 23:59 on Dec 6; a natively multimodal model that is strong at coding, available after updating the client, with queues at peak times",
   "regions": "[China] New TRAE China edition sign-ups",
-  "value": "Free MiniMax-M4 access for new sign-ups",
+  "value": "Free MiniMax-M4",
   "content": "MiniMax-M4 was released on 3 December 2026 and TRAE's China edition added it as a built-in model the same day. From 21:00 Beijing time on 3 December to 23:59 on 6 December, newly registered users can try it free within a daily allowance. It is a natively multimodal model with strong coding skills, able to help build video, 3D models, games and web pages through code. Update the TRAE China client to the latest version and pick MiniMax-M4 in the model list; capacity is limited, so expect queues at busy times.",
   "conditions": "Only new sign-ups on TRAE's China edition get free use during the campaign; existing users are billed at a 0.37x rate, not free (official post of 4 December); the client must be on the latest version; the daily allowance resets at midnight Beijing time; capacity is limited and peak hours queue.",
   "steps": [
