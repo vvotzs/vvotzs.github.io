@@ -15,6 +15,7 @@ content/guides/<slug>.md，daily-rebuild 工作流随即重建。这里把每篇
     deal: 关联条目 id（可选；填了就在指南底部挂详情页，详情页也会链回本文）
     draft: false
     title_en / description_en / body_en: 英文版（可选；不写就只出中文页，不生成 /en/ 页）
+    crumb / crumb_en: 面包屑里的短标题（可选；不写按标题前 18 / 40 字截）
     ---
     正文 Markdown。第一段是导语；「## 小标题」分节；「- 」要点；「1. 」步骤；
     「> 」提醒框；单独一行的 ![说明](图片) 插图；整段都是链接的列表变成「来源与参考」。
@@ -233,6 +234,10 @@ def _sec_key(h2: str, idx: int) -> str:
         return "caution"
     if any(k in h2 for k in ("来源", "参考")):
         return "sources"
+    # 2026-12-06：手机写作入口也认「站内相关 / 相关条目」，走既有附录版式（灰色小标题、排在常见问题之后），
+    # 免得同一站两套顺序；正文里没有这个标题的旧文章不受影响。
+    if any(k in h2 for k in ("站内相关", "相关条目")):
+        return "related"
     return f"s{idx}"
 
 
@@ -366,7 +371,7 @@ def load_one(path: Path, deals: dict[str, dict]) -> dict | None:
         "seo_title": P(f"{title} · 羊毛情报局", title_en),
         "desc": P(desc, desc_en),
         "kicker": P(kick, kick_en),
-        "crumb": P(_cut(title, 18), _cut(title_en, 40)),
+        "crumb": P(_s(meta.get("crumb")) or _cut(title, 18), _s(meta.get("crumb_en")) or _cut(title_en, 40)),
         "lead": P(lead or desc, lead_en or desc_en),
         "read_note": P(f"本站 {day} 撰写。", f"Written by Deal Hunter, {day}."),
         "meta_note": P(kick, kick_en.capitalize() if kick_en.isupper() else kick_en),

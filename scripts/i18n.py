@@ -7077,6 +7077,24 @@ GUIDE_CLOUD_FREE_COMPARE: dict = {
                         },
                     ],
                 },
+                {
+                    "t": "links",
+                    "items": [
+                        {
+                            "kind": "guide",
+                            "slug": "free-vps-2026",
+                            "kicker": ("VPS 专题", "Free VPS"),
+                            "title": (
+                                "2026 年真正免费的 VPS：只剩 Oracle 和 Google Cloud 两家",
+                                "Free VPS in 2026: only Oracle and Google Cloud still give you one",
+                            ),
+                            "desc": (
+                                "只讲能开机器的那部分：额度、抢机、验卡与扣费。",
+                                "The machine part only: allowances, capacity, card checks and bills.",
+                            ),
+                        },
+                    ],
+                },
             ],
         },
         {
