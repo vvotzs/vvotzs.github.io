@@ -84,11 +84,11 @@ body_en: |
 
   ## FAQ
 
-  - **Is there a free VPS without a credit card?** Not at the big clouds: Oracle, Google and Azure all verify a card. Only AWS skips the payment method for most new accounts, may still ask for one, and gives 6 months. Anything advertised as no card and no verification is an unknown host.
-  - **Which one is the best value in 2026?** On paper, Oracle: 2 OCPUs and 12 GB, 200 GB of storage, 10 TB of outbound. The price is a fixed region, A1 stockouts and a possible reclaim after 7 idle days. For one small 1 GB service, Google is simpler, but budget about $3.60 a month for the public IPv4.
-  - **Can it run a Minecraft server or a bot?** A Telegram or Discord bot fits on Google's 1 GB. A Minecraft server wants 4 GB or more, so only Oracle's A1 is enough, if you can get the capacity and keep it busy.
-  - **Will an idle machine be reclaimed, and how do I keep it?** Oracle only calls it idle when CPU at the 95th percentile, network and memory are all under 20% over 7 days. There is no official keep-alive script; serving real traffic is enough. Google has no such rule, but a stopped machine that keeps a static IP is still billed at $0.005 an hour.
-  - **What happens when the free traffic runs out?** Google bills usage above the free limits at standard rates. AWS draws on the credits, then requires an upgrade to the Paid plan. Oracle's free account cannot provision beyond its allowance, and billing starts after an upgrade. The lines that appear out of nowhere are Google's IP charge and small outbound amounts.
+  - **A free VPS without a credit card** Not at the big clouds: Oracle, Google and Azure all verify a card. Only AWS skips the payment method for most new accounts, may still ask for one, and gives 6 months. Anything advertised as no card and no verification is an unknown host.
+  - **Best value in 2026** On paper, Oracle: 2 OCPUs and 12 GB, 200 GB of storage, 10 TB of outbound. The price is a fixed region, A1 stockouts and a possible reclaim after 7 idle days. For one small 1 GB service, Google is simpler, but budget about $3.60 a month for the public IPv4.
+  - **Minecraft servers and bots** A Telegram or Discord bot fits on Google's 1 GB. A Minecraft server wants 4 GB or more, so only Oracle's A1 is enough, if you can get the capacity and keep it busy.
+  - **Idle reclaim and keep-alive** Oracle only calls it idle when CPU at the 95th percentile, network and memory are all under 20% over 7 days. There is no official keep-alive script; serving real traffic is enough. Google has no such rule, but a stopped machine that keeps a static IP is still billed at $0.005 an hour.
+  - **Running out of free traffic** Google bills usage above the free limits at standard rates. AWS draws on the credits, then requires an upgrade to the Paid plan. Oracle's free account cannot provision beyond its allowance, and billing starts after an upgrade. The lines that appear out of nowhere are Google's IP charge and small outbound amounts.
 
   ## Related entries
 
@@ -185,11 +185,11 @@ Google 的免费机器小，规则反而简单，适合挂个小服务、机器�
 
 ## 常见问题
 
-- **有没有不用信用卡的免费 VPS？** 大厂里基本没有：Oracle、Google、Azure 都要验卡，只有 AWS 多数新号注册不用付款方式，但可能被要求补卡，而且只给 6 个月。说「不用卡、不用验证」就能给的，基本是野鸡站。
-- **2026 年哪家最值？** 只看规格是 Oracle：折合 2 OCPU + 12GB 内存、200GB 存储、10TB 出站。代价是区域固定、A1 缺货、7 天闲置可能被回收。只挂个 1GB 小服务，GCP 更省心，但记得算上约 $3.6/月的公网 IPv4。
-- **能开 Minecraft 服或挂机器人吗？** 挂 Telegram、Discord 机器人，GCP 的 1GB 机器够用。开 Minecraft 服一般要 4GB 以上，只有 Oracle 的 A1 撑得住，前提是抢到容量、别让它闲下来。
-- **闲置会被回收吗，怎么保活？** Oracle 只在 7 天里 CPU 95 分位、网络、内存三项都低于 20% 时才判闲置；官方没有「保活脚本」，正常提供服务就不会中。GCP 没有这条，但停机的机器如果还挂着静态 IP，照样按 $0.005/小时收。
-- **免费流量用完了会怎样？** GCP 写明超出免费额度按标准价计费；AWS 先扣额度，扣完必须升级 Paid plan；Oracle 免费账号开不出超过额度的资源，升级付费后才按量收。真正容易突然冒出来的，是 GCP 的 IP 费和小额出站。
+- **不用信用卡的免费 VPS** 大厂里基本没有：Oracle、Google、Azure 都要验卡，只有 AWS 多数新号注册不用付款方式，但可能被要求补卡，而且只给 6 个月。说「不用卡、不用验证」就能给的，基本是野鸡站。
+- **2026 年最值的一家** 只看规格是 Oracle：折合 2 OCPU + 12GB 内存、200GB 存储、10TB 出站。代价是区域固定、A1 缺货、7 天闲置可能被回收。只挂个 1GB 小服务，GCP 更省心，但记得算上约 $3.6/月的公网 IPv4。
+- **Minecraft 服与挂机** 挂 Telegram、Discord 机器人，GCP 的 1GB 机器够用。开 Minecraft 服一般要 4GB 以上，只有 Oracle 的 A1 撑得住，前提是抢到容量、别让它闲下来。
+- **闲置回收与保活** Oracle 只在 7 天里 CPU 95 分位、网络、内存三项都低于 20% 时才判闲置；官方没有「保活脚本」，正常提供服务就不会中。GCP 没有这条，但停机的机器如果还挂着静态 IP，照样按 $0.005/小时收。
+- **免费流量用完以后** GCP 写明超出免费额度按标准价计费；AWS 先扣额度，扣完必须升级 Paid plan；Oracle 免费账号开不出超过额度的资源，升级付费后才按量收。真正容易突然冒出来的，是 GCP 的 IP 费和小额出站。
 
 ## 站内相关条目
 
