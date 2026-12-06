@@ -33409,5 +33409,46 @@
   "added_at": "2026-11-19T03:23:12+08:00",
   "kyc_level": "none",
   "utility": 0
+ },
+ {
+  "verified": true,
+  "last_verified": "2026-12-06",
+  "added": "2026-12-06",
+  "added_at": "2026-12-06T00:00:00+08:00",
+  "status": "expired",
+  "utility": 0,
+  "id": "esimigo-free-trial-100mb",
+  "title": "[全球]esimigo免费试用eSIM：100MB/7天，41个目的地可选（免绑卡）",
+  "brand": "esimigo",
+  "domain": "esimigo.com",
+  "category": "esim",
+  "value": "100MB/7天试用流量",
+  "value_num": 0,
+  "cost": "真正免费",
+  "highlight": "注册并验证邮箱后选目的地点「Get free eSIM」，得 100MB、7 天有效的试用 eSIM，41 个国家和地区可选（含中国大陆、香港、日本、美国），免信用卡、无订阅",
+  "regions": "[全球] esimigo.com 注册即可，试用限 41 个目的地",
+  "start": "",
+  "end": "2026-12-05",
+  "content": "esimigo 提供免费试用 eSIM：注册账号并确认邮箱，选目的地后点「Get free eSIM」，一键安装即得 100MB 流量，从在目的地首次连网起算 7 天有效。官方称用来测试手机是否支持 eSIM、落地叫车、加载地图和发消息；试用后可直接给这张 eSIM 充值或另买套餐。",
+  "conditions": "注册并确认邮箱；每人每邮箱限一次；只限官方列出的 41 个目的地；7 天从在目的地首次连网起算。",
+  "steps": [
+   "在 esimigo.com 注册账号并确认邮箱",
+   "选目的地，点「Get free eSIM」",
+   "一键安装试用 eSIM，100MB、7 天有效"
+  ],
+  "url": "https://esimigo.com/en/free-esim",
+  "source_url": "https://esimigo.com/en/free-esim",
+  "source": "esimigo 官方 Free eSIM 页（2026-12-06 实读：100 MB for €0、valid for 7 days、41 countries、once per person and email address、no credit card, no subscription）；同日官网顶部公告 Purchases and top-ups are temporarily unavailable",
+  "risk": "【已归档】2026-12-06 收录即归档，截止日为归档日期、非官方截止；当日官网公告维护中，购买与充值暂停，试用是否照常发放待核实。100MB 只够测试安装和落地应急；每人只能领一次。",
+  "geo_restriction": [
+   "GLOBAL"
+  ],
+  "platform_requirement": [
+   "android",
+   "ios"
+  ],
+  "kyc_level": "none",
+  "identity_requirement": "email",
+  "dedup_key": "esimigo|esim|global|free-trial-100mb"
  }
 ]

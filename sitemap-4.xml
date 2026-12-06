@@ -2647,4 +2647,22 @@
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>
+  <url>
+    <loc>https://bricksub.com/d/esimigo-free-trial-100mb/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/esimigo-free-trial-100mb/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/esimigo-free-trial-100mb/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/d/esimigo-free-trial-100mb/"/>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://bricksub.com/en/d/esimigo-free-trial-100mb/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/esimigo-free-trial-100mb/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/esimigo-free-trial-100mb/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/d/esimigo-free-trial-100mb/"/>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
 </urlset>
