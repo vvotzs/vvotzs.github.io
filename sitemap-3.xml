@@ -1568,6 +1568,24 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://bricksub.com/d/edgeone-free-plan-aapanel/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/edgeone-free-plan-aapanel/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/edgeone-free-plan-aapanel/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/d/edgeone-free-plan-aapanel/"/>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://bricksub.com/en/d/edgeone-free-plan-aapanel/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/edgeone-free-plan-aapanel/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/edgeone-free-plan-aapanel/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/d/edgeone-free-plan-aapanel/"/>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://bricksub.com/d/zapier-mcp-free-tool-calls-2027/</loc>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/zapier-mcp-free-tool-calls-2027/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/zapier-mcp-free-tool-calls-2027/"/>
@@ -4030,24 +4048,6 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/simkit-free-bali-esim-500mb/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/d/simkit-free-bali-esim-500mb/"/>
     <lastmod>2026-12-04</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.3</priority>
-  </url>
-  <url>
-    <loc>https://bricksub.com/d/gcp-gemini-credit-expired/</loc>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/gcp-gemini-credit-expired/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/gcp-gemini-credit-expired/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/d/gcp-gemini-credit-expired/"/>
-    <lastmod>2026-11-19</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.3</priority>
-  </url>
-  <url>
-    <loc>https://bricksub.com/en/d/gcp-gemini-credit-expired/</loc>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/gcp-gemini-credit-expired/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/gcp-gemini-credit-expired/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/d/gcp-gemini-credit-expired/"/>
-    <lastmod>2026-11-19</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>
