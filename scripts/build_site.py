@@ -121,6 +121,7 @@ from i18n import (  # noqa: E402
     GUIDE_MAKEFUN_EARNINGS,
     GUIDE_WAJO_OG_FO,
     GUIDE_ESIM_PDP_AUTH,
+    GUIDE_ESIM_ACTIVATION_ERRORS,
     LEGAL_LINKS,
     LEGAL_PAGES,
     LEGAL_UPDATED,
@@ -5592,7 +5593,7 @@ def order_category_deals(deals: list[dict], slug: str, today=None) -> list[dict]
 # 2026-12-03 晚：一份分类可以挂多篇（eSIM / bank 同时挂两篇 TopCashback 提醒卡），
 # 所以值统一写成列表（顺序即页面上从上到下的顺序）。
 CAT_GUIDE_SLUGS = {
-    "esim": ("free-esim-trials", "topcashback-lyca-mobile-us", "topcashback-lebara-uk-esim", "topcashback-asda-mobile-uk-esim", "esim-pdp-authentication-failure"),
+    "esim": ("free-esim-trials", "topcashback-lyca-mobile-us", "topcashback-lebara-uk-esim", "topcashback-asda-mobile-uk-esim", "esim-pdp-authentication-failure", "fix-esim-activation-errors-3-8-timeout"),
     "bank": ("change-wise-wisetag", "maya-referral-dito", "sendwave-uk-maya-first-transfer", "topcashback-lyca-mobile-us", "topcashback-lebara-uk-esim", "topcashback-asda-mobile-uk-esim"),
     "ai": ("free-ai-api-credits", "opencode-free-models", "google-ai-plan-api-credits", "ai-startup-credits", "wajo-og-fo-invite", "chatgpt-subscription-api-credits"),
     "cloud": ("google-workspace-turkey-domain", "alwaysdata-free-plan", "cloud-free-tier-comparison"),
@@ -5619,6 +5620,7 @@ GUIDES = {
     "makefun-real-earnings": GUIDE_MAKEFUN_EARNINGS,
     "wajo-og-fo-invite": GUIDE_WAJO_OG_FO,
     "esim-pdp-authentication-failure": GUIDE_ESIM_PDP_AUTH,
+    "fix-esim-activation-errors-3-8-timeout": GUIDE_ESIM_ACTIVATION_ERRORS,
 }
 # 手机写作入口（content/guides/*.md，见 md_guides.py）：同名时手写指南优先；按分类挂进分类页「更多」小节。
 for _slug, _g in load_md_guides().items():
