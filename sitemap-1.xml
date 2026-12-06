@@ -740,6 +740,24 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://bricksub.com/guides/topcashback-missing-cashback-claim/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/guides/topcashback-missing-cashback-claim/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/guides/topcashback-missing-cashback-claim/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/guides/topcashback-missing-cashback-claim/"/>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bricksub.com/en/guides/topcashback-missing-cashback-claim/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/guides/topcashback-missing-cashback-claim/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/guides/topcashback-missing-cashback-claim/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/guides/topcashback-missing-cashback-claim/"/>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://bricksub.com/about/</loc>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/about/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/about/"/>
@@ -4030,24 +4048,6 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/vodafone-de-try-for-free-esim/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/d/vodafone-de-try-for-free-esim/"/>
     <lastmod>2026-12-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://bricksub.com/d/amazon-music-unlimited-3m-free/</loc>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/amazon-music-unlimited-3m-free/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/amazon-music-unlimited-3m-free/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/d/amazon-music-unlimited-3m-free/"/>
-    <lastmod>2026-11-20</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://bricksub.com/en/d/amazon-music-unlimited-3m-free/</loc>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/amazon-music-unlimited-3m-free/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/amazon-music-unlimited-3m-free/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/d/amazon-music-unlimited-3m-free/"/>
-    <lastmod>2026-11-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>

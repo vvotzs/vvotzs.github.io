@@ -16596,3 +16596,555 @@ GUIDE_GITHUB_STUDENT_REJECTED: dict = {
     },
     "modified": "2026-12-07",
 }
+
+
+# ---------------------------------------------------------------- 常青指南页：TopCashback 返现没追踪到，怎么补登（2026-12-07）
+# 文章式指南（layout=prose），英区与美区合一页：结论 → 英美差异小表 → 先等 7 天 → 英区：提交、时限、处理时长、
+# Compare 保险、被拒后的 Declined Cashback Claim → 美区：提交、超 100 天、处理时长、6 个月未付可关闭 → 提高追踪率
+# （英区官方清单）→ 提醒与待核实 → 站内相关 → 来源。事实只取 TopCashback 官方页（2026-12-07 实读）：
+# 英区 help/why-didnt-my-purchase-track、lodge-a-missing-cashback-claim、i-have-lodged-...-to-process、
+# why-hasnt-my-cashback-tracked-to-my-account、why-has-my-cashback-been-declined；美区 help/transaction-not-showing、
+# over-100-days-claim、missing-cash-back-claim 与 topcashback.com/terms（2025-03 版：人工补登 6 个月未付可关闭；
+# 部分商家按含税/运费金额计、部分不含）。关闭 VPN 等追踪建议照 TopCashback 英区原话并注明出处（站长已同意保留）。
+# 草稿里的菜单路径、「填不含 VAT/运费的小计」、「先加购物车会丢单」、礼品卡付款、「99%」、点名其他返现插件删去；
+# 英区页面写有「不直接回复 claim nudge」，按站长删除清单未写入（见交付报告）。表格行 id 仅英区一行挂
+# topcashback-uk-signup-10（check_schema 要求表格带站内条目），美区无同产品条目。不放推广 / 邀请链接。
+GUIDE_TCB_MISSING_CLAIM: dict = {
+    "slug": "topcashback-missing-cashback-claim",
+    "topic": ("返现与返利", "Cashback"),
+    "layout": "prose",
+    "cat": "bank",
+    "icon": "bank",
+    "published": "2026-12-07",
+    "verified": "2026-12-07",
+    "h1": (
+        "TopCashback 返现没追踪到：英区与美区怎么提交补登申请",
+        "TopCashback Didn't Track Your Cashback: Missing Claims on the UK and US Sites",
+    ),
+    "seo_title": (
+        "TopCashback 返现没到账：英区美区补登 · 羊毛情报局",
+        "TopCashback Missing Cashback Claim: UK and US Sites",
+    ),
+    "desc": (
+        "TopCashback 下单后返现迟迟不出现，英区和美区都是先等 7 天，再提交 Missing Cashback Claim。本文按两站官方帮助页"
+        "写清提交时限（通常约 100 天）、处理要多久、被拒后怎么申诉，以及英区官方列出的提高追踪成功率的做法。",
+        "TopCashback cashback not showing? Wait 7 days, then file a Missing Cashback Claim. Deadlines, processing times "
+        "and declines on the UK and US sites.",
+    ),
+    "kicker": ("返现与返利 · TopCashback", "CASHBACK · TOPCASHBACK"),
+    "crumb": ("TopCashback 返现补登", "TopCashback missing cashback claim"),
+    "lead": (
+        "通过 TopCashback 下单，几天后收益页还是空的，这在返现站很常见：商家或其联盟网络没把这笔订单回传过来。英区"
+        "（topcashback.co.uk）和美区（topcashback.com）是两个独立站点，但处理思路一样：先等 7 天，再在账户里提交"
+        "补登申请，把订单信息交给商家核实。下面先用一张小表列出两站的差别，再分开讲。",
+        "You bought through TopCashback and days later your earnings page is still empty. It's common on cashback "
+        "sites: the retailer or its affiliate network hasn't reported the order. The UK site (topcashback.co.uk) and "
+        "the US site (topcashback.com) are separate, but the approach is the same: wait 7 days, then submit a claim "
+        "from your account so the retailer can check the order. A small table shows how the two sites differ, then "
+        "each gets its own section.",
+    ),
+    "read_note": (
+        "TopCashback 英区与美区官方帮助页及美区条款，2026-12-07 读取；各商家时限以其返现页条款为准。",
+        "TopCashback's official UK and US help pages and US terms, read 7 Dec 2026; each retailer's limits are in its "
+        "offer terms.",
+    ),
+    "meta_note": ("TopCashback 官方帮助页", "TopCashback help pages"),
+    "jump_aria": ("本页目录", "On this page"),
+    "about": ("TopCashback 返现补登（Missing Cashback Claim）", "TopCashback Missing Cashback Claims"),
+    "card": {
+        "icon": "bank",
+        "kicker": ("返现攻略", "CASHBACK GUIDE"),
+        "title": (
+            "TopCashback 返现没追踪到：英区美区补登",
+            "TopCashback missing cashback: UK and US claims",
+        ),
+        "desc": (
+            "等 7 天、约 100 天时限、处理时长与被拒申诉 →",
+            "The 7-day wait, ~100-day limit, timings and declines →",
+        ),
+    },
+    "sections": [
+        {
+            "key": "answer",
+            "short": ("先说结论", "Answer"),
+            "h2": ("先说结论：等 7 天，再补登", "The short answer: wait 7 days, then claim"),
+            "blocks": [
+                {
+                    "t": "answer",
+                    "rows": [
+                        {
+                            "k": ("何时提交", "When to claim"),
+                            "v": (
+                                "英区和美区都写明：交易最多 7 天才会出现，超过 7 天仍没有，再提交 Missing Cashback Claim。",
+                                "Both sites say transactions can take up to 7 days to appear; if it's still missing "
+                                "after that, submit a Missing Cashback Claim.",
+                            ),
+                        },
+                        {
+                            "k": ("别拖", "Don't wait too long"),
+                            "v": (
+                                "多数商家的补登时限约为购买后 100 天，具体写在该商家返现页的条款里。",
+                                "Most retailers allow claims for about 100 days from purchase; the exact limit is in "
+                                "the retailer's terms on its offer page.",
+                            ),
+                        },
+                        {
+                            "k": ("要有耐心", "Be patient"),
+                            "v": (
+                                "英区说通常 1–3 个月，美区说 2–3 个月，都要等商家和联盟网络核实。",
+                                "The UK site says usually 1 to 3 months and the US site 2 to 3 months, while the "
+                                "retailer and its network check the order.",
+                            ),
+                        },
+                    ],
+                },
+            ],
+        },
+        {
+            "key": "compare",
+            "short": ("英美差异", "UK vs US"),
+            "h2": ("英区与美区的差别", "How the UK and US sites differ"),
+            "blocks": [
+                {
+                    "t": "table",
+                    "key": "tcb-uk-us",
+                    "caption": (
+                        "按两站官方帮助页与美区条款整理（2026-12-07）；具体商家的时限以其返现页条款为准。",
+                        "From each site's help pages and the US terms (7 Dec 2026); a retailer's own limits are in "
+                        "its offer terms.",
+                    ),
+                    "head": [
+                        ("站点", "Site"),
+                        ("多久后可补登", "Claim after"),
+                        ("提交时限", "Claim window"),
+                        ("处理时长与说明", "Processing and notes"),
+                        ("来源", "Source"),
+                    ],
+                    "rows": [
+                        {
+                            "id": "topcashback-uk-signup-10",
+                            "name": ("TopCashback 英区", "TopCashback UK"),
+                            "value": ("7 天", "7 days"),
+                            "gate": ("通常约 100 天；表单选不了日期就开工单", "Usually about 100 days; ticket if the form won't take the date"),
+                            "region": (
+                                "每隔几周分批提交，通常 1–3 个月；Compare 车险/家财险 8 周、宠物险 12 周才追踪",
+                                "Sent in batches every few weeks, usually 1 to 3 months; Compare car/home insurance "
+                                "tracks in 8 weeks, pet in 12",
+                            ),
+                            "src": [
+                                {
+                                    "href": "https://www.topcashback.co.uk/help/lodge-a-missing-cashback-claim/",
+                                    "label": ("英区帮助", "UK help"),
+                                },
+                            ],
+                        },
+                        {
+                            "name": ("TopCashback 美区", "TopCashback US"),
+                            "value": ("7 天", "7 days"),
+                            "gate": ("超过 100 天有时不能受理，可联系争取例外", "Over 100 days may not be reviewed; ask about exceptions"),
+                            "region": (
+                                "通常 2–3 个月；人工补登 6 个月仍未获商家支付，TopCashback 保留关闭的权利",
+                                "Usually 2 to 3 months; TopCashback may close a manual claim the retailer still hasn't "
+                                "paid after six months",
+                            ),
+                            "src": [
+                                {
+                                    "href": "https://www.topcashback.com/help/missing-cash-back-claim/",
+                                    "label": ("美区帮助", "US help"),
+                                },
+                            ],
+                        },
+                    ],
+                },
+            ],
+        },
+        {
+            "key": "uk",
+            "short": ("英区", "UK"),
+            "h2": ("英区：提交、时限与处理", "UK: submitting, limits and processing"),
+            "blocks": [
+                {
+                    "t": "list",
+                    "items": [
+                        {
+                            "b": ("提交", "Submitting"),
+                            "text": (
+                                "超过 7 天仍未追踪，在帮助页的 Lodge Missing Cashback Claim 入口提交，填写订单信息供 TopCashback "
+                                "转给商家；信息有误可能导致被拒。",
+                                "If it hasn't tracked after 7 days, use the Lodge Missing Cashback Claim link on the help "
+                                "page and give your order details for TopCashback to send to the retailer; wrong details "
+                                "can get the claim rejected.",
+                            ),
+                        },
+                        {
+                            "b": ("超过约 100 天", "Past about 100 days"),
+                            "text": (
+                                "多数商家时限约为购买后 100 天，写在商家返现页条款里。表单选不了你的购买日期时，提交工单，"
+                                "TopCashback 会问商家和联盟网络还能否受理。",
+                                "Most retailers allow about 100 days, stated in the offer terms. If the form won't let "
+                                "you pick your purchase date, open a support ticket and TopCashback will check whether "
+                                "the retailer and network can still accept it.",
+                            ),
+                        },
+                        {
+                            "b": ("为什么慢", "Why it's slow"),
+                            "text": (
+                                "提交后先检查表单是否完整，缺订单号或邮箱会联系你补；补登每隔几周分批发出，发出时会通知你；之后"
+                                "等联盟网络和商家处理，通常 1–3 个月，有时更久。",
+                                "TopCashback first checks the form and contacts you if the order number or email is "
+                                "missing. Claims go out in batches every few weeks, with a message when yours is sent; "
+                                "then the network and retailer process it, usually in 1 to 3 months, sometimes longer.",
+                            ),
+                        },
+                        {
+                            "b": ("Compare 保险追踪更慢", "Compare insurance tracks later"),
+                            "text": (
+                                "经 TopCashback Compare 买保险：厢式车、摩托车、汽车、家财险要 8 周，宠物险 12 周；旅行险、能源、"
+                                "宽带、手机最多 7 天。",
+                                "Insurance through TopCashback Compare: van, motorbike, car and home take 8 weeks, pet "
+                                "12 weeks; travel, energy, broadband and mobile up to 7 days.",
+                            ),
+                        },
+                        {
+                            "b": ("误关了申请", "Closed a claim by mistake"),
+                            "text": ("提交工单说明是哪一条，TopCashback 会重新打开。", "Open a ticket naming the claim and it will be reopened."),
+                        },
+                    ],
+                },
+            ],
+        },
+        {
+            "key": "declined",
+            "short": ("英区被拒", "UK declines"),
+            "h2": ("英区：返现被划掉（Declined）怎么办", "UK: what to do when cashback is declined"),
+            "blocks": [
+                {
+                    "t": "p",
+                    "text": (
+                        "返现被划掉，表示商家认定这笔不符合返现条件；有时也会显示为可提现但金额 £0.00。TopCashback 不一定"
+                        "知道原因，官方列出的常见原因如下。",
+                        "Crossed-out cashback means the retailer marked the purchase ineligible; sometimes it shows as "
+                        "available to pay out at £0.00. TopCashback isn't always told why; these are the common "
+                        "reasons it lists.",
+                    ),
+                },
+                {
+                    "t": "list",
+                    "items": [
+                        {
+                            "b": ("订单有变动", "Order changes"),
+                            "text": ("取消、修改或退回全部或部分订单。", "Cancelling, amending or returning all or part of the order."),
+                        },
+                        {
+                            "b": ("用了未列出的优惠码", "Unlisted codes"),
+                            "text": (
+                                "使用了 TopCashback 页面没显示的优惠券、折扣或促销码。",
+                                "Using a voucher, discount or promo code not shown on TopCashback.",
+                            ),
+                        },
+                        {
+                            "b": ("没有在线完成购买", "Not completed online"),
+                            "text": (
+                                "只拿报价或访问不下单、用保存或续期的报价成交、改为电话下单。",
+                                "Only getting a quote or visiting without buying, using a saved or renewed quote, or "
+                                "finishing by phone.",
+                            ),
+                        },
+                        {
+                            "b": ("不满足商家条款", "Retailer terms"),
+                            "text": (
+                                "不符合商家的返现排除项与条款，或优惠仅限新客；TopCashback 也可能不是你下单前最后访问的网站。",
+                                "Not meeting the retailer's exclusions and terms, or a new-customer-only offer; or "
+                                "TopCashback wasn't the last site you visited before buying.",
+                            ),
+                        },
+                    ],
+                },
+                {
+                    "t": "tip",
+                    "icon": "info",
+                    "title": ("不同意可以申诉", "You can challenge it"),
+                    "text": (
+                        "认为不该被拒，在同一个补登入口提交 Declined Cashback Claim，请 TopCashback 代你向商家申诉。",
+                        "If you disagree, submit a Declined Cashback Claim from the same claims page and TopCashback will "
+                        "challenge it with the retailer.",
+                    ),
+                },
+            ],
+        },
+        {
+            "key": "us",
+            "short": ("美区", "US"),
+            "h2": ("美区：提交、超 100 天与处理", "US: submitting, past 100 days and processing"),
+            "blocks": [
+                {
+                    "t": "list",
+                    "items": [
+                        {
+                            "b": ("先自查", "Check first"),
+                            "text": (
+                                "交易最多 7 天才出现。超过 7 天，先确认下单前刚从 TopCashback.com 点进商家，并且没用 TopCashback "
+                                "未认可的其他优惠券或促销；都没问题就在账户里提交 Missing Cash Back Claim。",
+                                "Transactions can take up to 7 days. After that, confirm you clicked through "
+                                "TopCashback.com just before buying and used no coupons or promotions TopCashback hadn't "
+                                "approved; if all is fine, file a Missing Cash Back Claim from your account.",
+                            ),
+                        },
+                        {
+                            "b": ("超过 100 天", "Over 100 days"),
+                            "text": (
+                                "受商家规则限制，超过 100 天的购买有时无法受理，但仍可以联系，TopCashback 可能按商家政策例外处理；"
+                                "近期被拒且已超 100 天的，同样可以发送详情。",
+                                "Retailer rules sometimes stop claims older than 100 days, but you can still get in "
+                                "touch and TopCashback may make exceptions under the retailer's policy, including for "
+                                "recently declined purchases.",
+                            ),
+                        },
+                        {
+                            "b": ("处理时长", "Processing time"),
+                            "text": (
+                                "TopCashback 检查信息后提交给商家的联盟网络调查，需要两到三个月，期间会通知进展。",
+                                "TopCashback checks the claim and sends it to the retailer's affiliate network, which "
+                                "takes two to three months; it keeps you updated.",
+                            ),
+                        },
+                        {
+                            "b": ("条款里的规则", "What the terms say"),
+                            "text": (
+                                "补登获付时金额可能低于预期，可以提出疑问；人工补登 6 个月仍未获商家支付，TopCashback 保留关闭的权利。"
+                                "条款还写明返现确认可能要购买后 30 天以上，且有的商家按含税、含运费金额计算，有的不含。",
+                                "A paid claim may come in lower than expected, which you can query; TopCashback may close "
+                                "a manual claim unpaid after six months. The terms also say confirmation can take 30 days "
+                                "or more, and some retailers include tax and delivery in the cashback base while others "
+                                "don't.",
+                            ),
+                        },
+                    ],
+                },
+            ],
+        },
+        {
+            "key": "tips",
+            "short": ("提高追踪率", "Better tracking"),
+            "h2": ("下次怎么减少丢单：英区官方清单", "Fewer missed orders next time: the UK site's checklist"),
+            "lead": (
+                "以下是 TopCashback 英区帮助页「Why didn't my purchase track?」列出的做法，照原意转述。",
+                "These come from the UK help page \"Why didn't my purchase track?\", paraphrased.",
+            ),
+            "blocks": [
+                {
+                    "t": "list",
+                    "items": [
+                        {
+                            "b": ("关掉干扰追踪的软件", "Turn off software that blocks tracking"),
+                            "text": (
+                                "TopCashback 的原话：关闭 VPN、广告拦截和隐私软件，它们可能让商家认不出你来自 TopCashback。",
+                                "In TopCashback's words: disable VPNs, ad blockers and privacy software, as they can stop "
+                                "the retailer recognising your visit from TopCashback.",
+                            ),
+                        },
+                        {
+                            "b": ("浏览器与缓存", "Browser and cache"),
+                            "text": (
+                                "尽量用 Google Chrome（TopCashback 测试中追踪成功率最高）；购物前清除缓存和 Cookie。",
+                                "Use Google Chrome where possible (highest tracking rate in TopCashback's testing), and "
+                                "clear cache and cookies before shopping.",
+                            ),
+                        },
+                        {
+                            "b": ("只留一个返现或优惠券插件", "One cashback or voucher extension"),
+                            "text": (
+                                "用 TopCashback 插件时，退出其他返现或优惠券插件，免得点击记录被覆盖。",
+                                "If you use the TopCashback extension, log out of other cashback or coupon extensions so "
+                                "they don't override your click.",
+                            ),
+                        },
+                        {
+                            "b": ("点击后立即下单", "Buy straight after clicking"),
+                            "text": (
+                                "下单前才从 TopCashback 点进去，中途不访问其他网站或比价站；只开一个商家标签页；从空购物车开始。",
+                                "Click through just before buying without visiting other sites or comparison sites; "
+                                "keep one retailer tab open; start with an empty basket.",
+                            ),
+                        },
+                        {
+                            "b": ("多单各点一次", "One click per order"),
+                            "text": (
+                                "分几单下时，每单之前都要点一次 Get Cashback；下单前看商家返现页条款确认符合条件。",
+                                "For several orders, click Get Cashback before each one, and check the offer terms first.",
+                            ),
+                        },
+                    ],
+                },
+            ],
+        },
+        {
+            "key": "caution",
+            "short": ("提醒与待核实", "Caveats"),
+            "h2": ("提醒与待核实", "Caveats and open questions"),
+            "blocks": [
+                {
+                    "t": "list",
+                    "items": [
+                        {
+                            "b": ("美区的追踪建议", "US tracking tips"),
+                            "text": (
+                                "上面的清单出自英区帮助页；美区帮助页只写了刚点击后下单、不用未认可优惠券两条，其余是否同样适用待核实。",
+                                "The checklist is from the UK help page; the US page only mentions clicking through just "
+                                "before buying and avoiding unapproved coupons, so the rest is unverified for the US.",
+                            ),
+                        },
+                        {
+                            "b": ("结果由商家决定", "The retailer decides"),
+                            "text": (
+                                "美区条款写明，TopCashback、商家或其追踪机构的决定为最终决定；补登成功与否、金额多少都不保证。",
+                                "The US terms say the decision of TopCashback, the retailer or its tracking agent is "
+                                "final; neither success nor the amount is guaranteed.",
+                            ),
+                        },
+                        {
+                            "b": ("其他站点", "Other sites"),
+                            "text": (
+                                "本文只讲英区和美区；澳区等其他 TopCashback 站点规则以各自帮助页为准。",
+                                "This page covers the UK and US sites only; other TopCashback sites have their own help "
+                                "pages.",
+                            ),
+                        },
+                    ],
+                },
+            ],
+        },
+        {
+            "key": "related",
+            "short": ("站内相关", "Related"),
+            "h2": ("站内相关", "Related on this site"),
+            "blocks": [
+                {
+                    "t": "p",
+                    "text": (
+                        "站内三篇 TopCashback 实操都要等追踪，丢单时按本文补登；英区新会员注册奖励见条目页。",
+                        "Our three TopCashback walkthroughs all depend on tracking; if an order goes missing, claim as "
+                        "described here. The UK new-member bonus is in its entry.",
+                    ),
+                },
+                {
+                    "t": "links",
+                    "items": [
+                        {
+                            "kind": "guide",
+                            "slug": "topcashback-asda-mobile-uk-esim",
+                            "kicker": ("英区返现攻略", "UK CASHBACK GUIDE"),
+                            "title": ("Asda Mobile £5/3GB：返 £14，净约 £9", "Asda Mobile £5/3GB: £14 back, about £9 net"),
+                            "desc": ("Confused.com Sim Only 渠道 →", "Through Confused.com Sim Only →"),
+                        },
+                        {
+                            "kind": "guide",
+                            "slug": "topcashback-lebara-uk-esim",
+                            "kicker": ("英区返现攻略", "UK CASHBACK GUIDE"),
+                            "title": ("Lebara £1.48：两单拿回 £26", "Lebara at £1.48: £26 back on two orders"),
+                            "desc": ("Uswitch 与 Confused.com 各一单 →", "One order on each route →"),
+                        },
+                        {
+                            "kind": "guide",
+                            "slug": "topcashback-lyca-mobile-us",
+                            "kicker": ("美区返现攻略", "US CASHBACK GUIDE"),
+                            "title": ("Lyca 18GB $7.50：$32 返现怎么拿", "Lyca 18GB at $7.50: claim $32 back"),
+                            "desc": ("注册、点对套餐、关续费、等追踪 →", "Sign up, pick the plan, stop renewal, wait →"),
+                        },
+                        {
+                            "kind": "deal",
+                            "id": "topcashback-uk-signup-10",
+                            "kicker": ("详情页", "Detail page"),
+                            "title": ("TopCashback UK 新会员 £10 注册奖励", "TopCashback UK £10 new-member bonus"),
+                            "desc": ("活动条件与时间（已结束条目）。", "Conditions and dates (ended offer)."),
+                        },
+                    ],
+                },
+            ],
+        },
+        {
+            "key": "sources",
+            "short": ("来源与参考", "Sources"),
+            "h2": ("来源与参考", "Sources"),
+            "blocks": [
+                {
+                    "t": "refs",
+                    "items": [
+                        {
+                            "href": "https://www.topcashback.co.uk/help/why-didnt-my-purchase-track/",
+                            "kicker": ("TopCashback 英区", "TopCashback UK"),
+                            "title": ("Why didn't my purchase track?", "Why didn't my purchase track?"),
+                            "desc": ("7 天后补登与提高追踪率的清单。", "The 7-day rule and the tracking checklist."),
+                        },
+                        {
+                            "href": "https://www.topcashback.co.uk/help/lodge-a-missing-cashback-claim/",
+                            "kicker": ("TopCashback 英区", "TopCashback UK"),
+                            "title": ("I need to submit a missing cashback claim", "I need to submit a missing cashback claim"),
+                            "desc": ("提交入口、约 100 天时限与超期开工单。", "Where to claim, the ~100-day limit and tickets."),
+                        },
+                        {
+                            "href": "https://www.topcashback.co.uk/help/i-have-lodged-a-missing-cashback-claim-why-is-it-taking-so-long-for-you-to-process/",
+                            "kicker": ("TopCashback 英区", "TopCashback UK"),
+                            "title": (
+                                "I have lodged a 'missing cashback' claim; why is it taking so long for you to process?",
+                                "I have lodged a 'missing cashback' claim; why is it taking so long for you to process?",
+                            ),
+                            "desc": ("分批提交与通常 1–3 个月。", "Batches and the usual 1 to 3 months."),
+                        },
+                        {
+                            "href": "https://www.topcashback.co.uk/help/why-hasnt-my-cashback-tracked-to-my-account/",
+                            "kicker": ("TopCashback 英区", "TopCashback UK"),
+                            "title": ("Why hasn't my cashback tracked to my account?", "Why hasn't my cashback tracked to my account?"),
+                            "desc": ("Compare 保险 8 周与 12 周的追踪时间。", "Compare insurance tracking at 8 and 12 weeks."),
+                        },
+                        {
+                            "href": "https://www.topcashback.co.uk/help/why-has-my-cashback-been-declined/",
+                            "kicker": ("TopCashback 英区", "TopCashback UK"),
+                            "title": ("Why has my cashback been declined?", "Why has my cashback been declined?"),
+                            "desc": ("被拒常见原因与 Declined Cashback Claim。", "Common decline reasons and the Declined Cashback Claim."),
+                        },
+                        {
+                            "href": "https://www.topcashback.com/help/transaction-not-showing/",
+                            "kicker": ("TopCashback 美区", "TopCashback US"),
+                            "title": (
+                                "Why is my transaction not showing on my Earnings page?",
+                                "Why is my transaction not showing on my Earnings page?",
+                            ),
+                            "desc": ("7 天与未认可优惠券。", "The 7 days and unapproved coupons."),
+                        },
+                        {
+                            "href": "https://www.topcashback.com/help/over-100-days-claim/",
+                            "kicker": ("TopCashback 美区", "TopCashback US"),
+                            "title": (
+                                "Can I still submit a claim if my purchase is over 100 days old?",
+                                "Can I still submit a claim if my purchase is over 100 days old?",
+                            ),
+                            "desc": ("超过 100 天的处理方式。", "What happens past 100 days."),
+                        },
+                        {
+                            "href": "https://www.topcashback.com/help/missing-cash-back-claim/",
+                            "kicker": ("TopCashback 美区", "TopCashback US"),
+                            "title": (
+                                "What happens after I submit a Missing Cash Back Claim?",
+                                "What happens after I submit a Missing Cash Back Claim?",
+                            ),
+                            "desc": ("提交后的流程与两到三个月。", "The process and two to three months."),
+                        },
+                        {
+                            "href": "https://www.topcashback.com/terms/",
+                            "kicker": ("TopCashback 美区条款", "TopCashback US terms"),
+                            "title": ("Terms and Conditions", "Terms and Conditions"),
+                            "desc": ("人工补登 6 个月未付可关闭、返现确认时间。", "Closing manual claims after six months, confirmation timing."),
+                        },
+                    ],
+                },
+            ],
+        },
+    ],
+    "cta": {
+        "main": ("看全部银行/汇款优惠", "All banking deals"),
+        "deal": ("相关详情", "Related details"),
+        "home": ("回首页", "Home"),
+    },
+    "modified": "2026-12-07",
+}
