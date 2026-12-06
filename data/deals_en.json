@@ -109,7 +109,7 @@
   "source": "OKX official new-user reward terms (updated 2026-09-09)"
  },
  "citizens-bank-400-checking": {
-  "title": "[US] Citizens Bank first checking account: $400 for a single $1,000 direct deposit (to 12/20)",
+  "title": "[US] Citizens Bank: $400 for $1,000 direct deposit",
   "highlight": "Open your first personal checking account online and take one qualifying direct deposit of $1,000+ within 60 days to get $400; only in CT, DC, DE, FL, MA, MD, MI, NH, NJ, NY, OH, PA, RI, VA, VT",
   "regions": "[US] Only CT, DC, DE, FL, MA, MD, MI, NH, NJ, NY, OH, PA, RI, VA and VT; SSN/ITIN required",
   "value": "$400",
@@ -126,7 +126,7 @@
   "source": "Citizens Bank official offer page (footnote 1, read 2026-11-19)"
  },
  "sofi-checking-400-direct-deposit": {
-  "title": "[US] SoFi checking direct-deposit bonus: $5,000 in 25 days for $400 (to 12/31)",
+  "title": "[US] SoFi: $400 for $5,000 in direct deposits",
   "highlight": "Take $1,000–$4,999.99 in qualifying direct deposits within 25 days of your first one for $50, or $5,000+ for $400; no monthly fee, no minimum balance",
   "regions": "[US] All states (SoFi Bank, N.A., FDIC member); US ID and address required",
   "value": "$400",
@@ -335,7 +335,7 @@
   "source": "NatWest official Select account page \"£200 switch offer\" + NatWest Group official press release (2026-05-06) + official Switch Offer T&Cs"
  },
  "za-bank-mgm-welcome-2000": {
-  "title": "[HK] ZA Bank new-customer welcome: HK$2,000 voucher pack + 20% time-deposit boost + USD 30 US-stock voucher (from 11/19)",
+  "title": "[HK] ZA Bank: HK$2,000 vouchers + 20% deposit boost",
   "highlight": "Open a ZA Bank savings account in Hong Kong with an invite code and deposit HK$1,000 in one payment within 14 days for a HK$2,000 welcome voucher pack, a 7-day 20% HKD time-deposit boost and a USD 30 Micron stock voucher if you hold shares",
   "regions": "[HK] Hong Kong residents and visitors (account opened in the app while in Hong Kong)",
   "value": "HK$2,000 voucher pack + USD 30 stock voucher",
@@ -414,7 +414,7 @@
   "source": "GitHub Education official page (checked 2026-10)"
  },
  "rakuten-alliant-checking-200": {
-  "title": "[US] Rakuten × Alliant high-yield checking: $200 cashback (or 20,000 Amex/Bilt points)",
+  "title": "[US] Rakuten × Alliant: $200 for a checking account",
   "highlight": "Open an Alliant checking account via the Rakuten link: deposit $500, take $500 of employer/government direct deposits within 30 days and make 5 × $10 debit purchases within 45 days, with $1,000 still in the account on day 45",
   "regions": "[US] New Alliant members only, US residents or US persons 18+; no Illinois residency needed",
   "value": "$200 (or 20,000 points)",
@@ -447,7 +447,7 @@
   "source": "Deepgram official pricing page, Pay as you go tier and FAQ (free $200 credit, no credit card, does not expire)"
  },
  "pingandb-hk-new-customer-nov2026": {
-  "title": "[HK] Ping An Digital Bank November new customers: 20% HKD 1-month deposit + HK$200 cash (about HK$1,515 in total)",
+  "title": "[HK] Ping An Digital Bank: HK$200 + 20% deposit",
   "brand_en": "PingAnDB (Ping An Digital Bank)",
   "highlight": "Brand-new customers who open with referral code NTB2026 and place a 1-month HKD time deposit get 20% p.a. on the first HK$80,000 (about HK$1,315 of interest in month one); deposit another HK$20,000 by 30 November for an extra HK$200",
   "regions": "[HK] A licensed Hong Kong virtual bank for Hong Kong residents or visitors physically in Hong Kong (location checked in the app)",
@@ -465,7 +465,7 @@
   "source": "Ping An Digital Bank official press release (2026-11-04, issued via Media OutReach, with NTB2026 and the 20% deposit terms) + official service-scope note (rechecked 2026-11-19: HK residents and visitors in Hong Kong only)"
  },
  "robinhood-uk-free-stock": {
-  "title": "[UK] Robinhood UK free share for new customers: deposit £1 for a $7–$175 share (96% get $7–$8)",
+  "title": "[UK] Robinhood UK: $7–$175 share for a £1 deposit",
   "highlight": "New UK customers open an account and deposit £1 to pick a fractional share from 26 US stocks worth $7–$175; the official odds show 96% get $7–$8",
   "regions": "[UK] UK residents only (Robinhood U.K. Ltd) with a UK address and bank account",
   "value": "$7–$175 (about $8 expected)",
@@ -595,7 +595,7 @@
   "source": "DxO official Black Friday announcement (published 2026-11-17, with each product's sale price and end time)"
  },
  "wise-invite": {
-  "title": "[UK/EU] Wise invite: free physical card or a £500 fee-free transfer",
+  "title": "[UK/EU] Wise invite: free card or £500 fee-free",
   "highlight": "Invited new customers choose one: a free card (saving £7) or no fees on their first transfer up to £500",
   "regions": "[UK/EU] Mainly the UK and EEA; other markets have different perks under local terms",
   "value": "£75",
@@ -611,7 +611,7 @@
   "source": "Wise official help centre (terms for the three invite programmes)"
  },
  "ifast-golden-ticket-50": {
-  "title": "[UK] iFAST Global Bank Golden Ticket referral: deposit £1,000 and keep it 60 days for £50 each (ends 11/30)",
+  "title": "[UK] iFAST Golden Ticket: £50 each, £1,000 deposit",
   "highlight": "Open an iFAST multi-currency account through an existing customer's Golden Ticket link, deposit £1,000+ within 30 days of approval and keep it for 60 consecutive days for £50 each, paid straight into the multi-currency current account",
   "regions": "[UK] iFAST Global Bank, a UK-licensed e-bank with FSCS protection to £85,000; mainland residents can open online",
   "value": "£50 (about $66)",
@@ -776,7 +776,7 @@
   "source": "Proton official Black Friday and pricing pages (rechecked 2026-11-19: $77.88 first year / $119.88 renewal)"
  },
  "aliyun-yungongkaiwu-300": {
-  "title": "[CN] Alibaba Cloud \"Cloud Craft\" student verification: ¥300 voucher (every 12 months)",
+  "title": "[CN] Alibaba Cloud Craft: ¥300 voucher, students",
   "brand_en": "Alibaba Cloud",
   "highlight": "Students at Chinese universities who complete Alibaba Cloud student verification get one ¥300 cloud voucher every 12 months, valid for a year",
   "regions": "[CN] Alibaba Cloud's China site (aliyun.com); verified students at Chinese universities only",
@@ -842,7 +842,7 @@
   "cn_usable": false
  },
  "antbank-macau-nov2026": {
-  "title": "[MO] Ant Bank Macau November account bonus: deposit HK$3,000 for 2 Alibaba shares, keep it 30 days for 2 Xiaomi shares",
+  "title": "[MO] Ant Bank Macau: HK$3,000 in, 2+2 shares",
   "brand_en": "Ant Bank (Macau)",
   "highlight": "Open a wealth account in November and net-deposit HK$3,000 for 2 Alibaba (09988.HK) shares; keep the balance 30 days for another 2 Xiaomi (01810.HK) shares, plus up to HKD 150 of trading credits",
   "regions": "[MO] Apply in person in Macau; mainland residents need an ID, a permit with a Macau endorsement and a border slip under seven days old",
@@ -2206,7 +2206,7 @@
   "source": "Google official blog \"Put Gemini to work for you\" (2026-11-17) plus the Gemini app release notes and Japanese launch coverage (checked 2026-11-19)"
  },
  "iijmio-gigaplan-half-price": {
-  "title": "[JP] IIJmio Giga Plan half-price campaign: voice SIM or eSIM at half the monthly fee for 3 months (from ¥475)",
+  "title": "[JP] IIJmio Giga Plan: half price, from ¥475/mo",
   "highlight": "On a 5/10/15/25/35 GB voice SIM or voice eSIM the monthly fee drops by ¥475/700/800/1,000/1,200 for months 1–3; the 15 GB plan also gets 5 GB extra for 3 months, and stacked with the call-option discount that is 20 GB with unlimited 5-minute calls for about ¥800 a month.",
   "regions": "[JP] New or MNP signups on IIJmio's site; voice eSIM works; BIC SIM and JAL Mobile channels excluded",
   "value": "Up to ¥3,600 (≈$23)",
@@ -2224,7 +2224,7 @@
   "cn_usable": false
  },
  "ymobile-yahoo-store-benefits": {
-  "title": "[JP] Y!mobile via the Yahoo! store: up to ¥15,000 PayPay for switching carriers, Black Friday waives the setup fee (eSIM works)",
+  "title": "[JP] Y!mobile: up to ¥15,000 PayPay for switching",
   "brand_en": "Y!mobile (Yahoo! Shopping store)",
   "highlight": "Black Friday add-on (11/20–12/1 14:59): the online store waives the activation fee for new and switching lines; a SIM-only line (eSIM included) switching from another carrier earns ¥15,000 in PayPay on Simple 3 S, M and L (Simple 3 S is normally excluded), and an existing customer's second line on M/L rises from ¥5,000 to ¥15,000; on top, a Yahoo-only coupon returns up to 20% (capped at ¥6,000 for M/L).",
   "regions": "[JP] Japan; a Yahoo! JAPAN ID is required and used for the Y!mobile service login",
@@ -2293,7 +2293,7 @@
   "source": "Envato AI Video official page (Unlimited MiniMax H3, 8am EST Nov 19–8am EST Nov 20) + linux.do welfare post (2026-11-19)"
  },
  "poke-devin-bots-free-credits": {
-  "title": "[Global] Poke × Devin Bots: pitch your idea, get a free Devin Bot + 1 month of Max ($200) + up to $10,000 in credits",
+  "title": "[Global] Poke × Devin Bots: up to $10,000 in credits",
   "highlight": "Text Poke what you want to build and convince it how many free credits you deserve; 10,000 accounts, up to $10,000 each, plus a month of Devin Max",
   "regions": "[Global] Regions where Poke can be reached over iMessage or SMS and Devin activated (checkout says no card)",
   "value": "Up to $10,000 (includes 1 month of Devin Max, normally $200/mo)",
@@ -2409,7 +2409,7 @@
   "source": "Ashampoo official redeem page + OzBargain / Cheapies.nz merchant posts (2026-11-14 to 11-16) + iggysoft check (2026-11-18)"
  },
  "uq-oyakouenwari-1100": {
-  "title": "[Japan] UQ mobile Parent-Child Support Discount: ¥1,100 off per month for 12 months, plus 300GB for 3 years",
+  "title": "[Japan] UQ mobile: ¥1,100 off a month for 12 months",
   "highlight": "New UQ mobile lines on Komikomi Plan Value or Tokutoku Plan 2 for a household with someone aged 5–18 get ¥1,100 off monthly for a year; Komikomi also adds 300GB valid for 3 years",
   "regions": "[JP] UQ mobile in Japan (a 5-18 year-old member plus the same-home or family discount group)",
   "value": "¥13,200 (¥1,100 × 12, ≈$88)",
@@ -2442,7 +2442,7 @@
   "source": "Bitel official promotion page and terms (valid 01/11/2026–30/11/2026)"
  },
  "chatgpt-pro-business-api-credits": {
-  "title": "[Multi-region] ChatGPT Pro / Business subscriptions now include API credits, up to $500 a month",
+  "title": "[Multi-region] ChatGPT Pro/Business: up to $500 a month",
   "highlight": "Pro $100/$200/$500 tiers receive matching API credits monthly; Business gets $20 per Standard seat or $100 per Premium seat, capped at $500 per workspace",
   "regions": "[Multi-region] Where live (check whether the option shows in ChatGPT settings)",
   "value": "$100–$500 per month",
@@ -2534,7 +2534,7 @@
   "source": "Visitor submission (Gmail 2026-11-19 19:49) + Ethena Pay official pricing page and FAQ (checked 2026-11-19)"
  },
  "ig-uk-refer-free-share-1000": {
-  "title": "[UK] IG share dealing referral: a random US share worth £50-£1,000 for the friend, £100 cash for the referrer",
+  "title": "[UK] IG referral: £50–£1,000 share, £100 for you",
   "highlight": "Put in £1,000, hold it three months and submit a W-8BEN to receive a randomly allocated US share; 70% of them land at £50-£70.",
   "regions": "[UK] UK residents 18+ who are new to IG and do not live at the referrer's address",
   "value": "£50-£1,000",
@@ -2766,7 +2766,7 @@
   "cn_usable": false
  },
  "remitly-us-global-card": {
-  "title": "[US] Remitly Global Card and bank account: a bonus after $300 of wages lands, no monthly fee",
+  "title": "[US] Remitly: bonus after $300 of wages, no fee",
   "highlight": "A Lead Bank Visa debit card on a Stripe account that can hold USD or USDC, with no monthly or foreign transaction fees; a first qualifying $300 payroll deposit pays a bonus about seven business days later.",
   "regions": "[US] US only, from Lead Bank and Stripe (funds held at Fifth Third Bank); expanding to the UK and EU",
   "value": "Bonus after $300 of wages (amount shown in the app, $50 per the submission)",
@@ -3310,7 +3310,7 @@
   "source": "Numerama (read 3 Nov 2026) + UNiDAYS claim page"
  },
  "google-ai-studio-monthly-credits": {
-  "title": "[Global] Google AI Studio: monthly Cloud credits for subscribers, $10 on Pro and $40/$100 on Ultra",
+  "title": "[Global] Google AI Studio: $10–$100 Cloud credit/mo",
   "highlight": "Since 13 Nov 2026, Google AI Pro and Ultra subscribers can create a developer profile, link billing and claim monthly Google Cloud credits inside AI Studio: $10 a month on Pro, $40 on Ultra (5x) and $100 on Ultra (20x), each valid 12 months and stacking month to month, usable on the Gemini API including paid-tier models",
   "regions": "[Global] A Google AI Pro/Ultra plan is required (availability per the subscription page); no family sharing",
   "value": "$120 a year on Pro ($480–$1,200 on Ultra)",
@@ -3452,7 +3452,7 @@
   "source": "ZCode client campaign card + official Free Trial Quota docs, cross-checked with iGetoken (standing page from 12 Nov 2026) and allagent.wiki (14 and 16 Nov 2026)"
  },
  "kiro-students-year-1000": {
-  "title": "[Global] Kiro for Students: one free year at 1,000 credits a month (worth about $240)",
+  "title": "[Global] Kiro for Students: 1,000 credits a month free",
   "highlight": "Students at any of the 133+ eligible universities verify through SheerID and get 1,000 credits every month for 12 months — the same allowance as the $20 Pro plan — with no card and no trial timer, across the IDE, CLI, Kiro Web and Kiro Crew",
   "regions": "[Global] 133 listed universities (16+ countries); enrolled students 18+",
   "value": "1,000 credits/month for 12 months (about $240)",
@@ -3500,7 +3500,7 @@
   "source": "Visitor submission (Gmail 2026-11-20 09:01) + YepAPI official site and docs (Authentication, llms.txt) read 2026-11-20 + aifree.dev verification page (2026-11-15)"
  },
  "amazon-music-unlimited-3m-free": {
-  "title": "[US] Amazon Music Unlimited Black Friday: 3 months free for new subscribers (worth $38.97)",
+  "title": "[US] Amazon Music Unlimited: 3 months free, $38.97",
   "highlight": "New US subscribers get 3 months at $0 including HD and Spatial Audio plus an Audible audiobook each month; Prime members get the same 3 free months, the offer runs to 11 January 2027 08:00 PT and then renews at $12.99 (Prime $11.99) a month",
   "regions": "[US] Amazon.com US site, new subscribers only; US payment method and address",
   "value": "$38.97 (non-Prime) or $35.97 (Prime)",
@@ -3780,7 +3780,7 @@
   "source": "DediRock official Black Friday page (read live 2026-11-20 23:02, nine plans and prices) + NodeSeek trade thread reports (2026-11-13: 5 USD push fee, no $6.5 plan this year, batch reboots). Page was back to 200 on 2026-11-30 after a 503; re-checked 2026-12-01 and all nine plans are still listed at the same prices with no closing date published."
  },
  "raksmart-black-friday-2026-vps": {
-  "title": "[Global] RakSmart Black Friday VPS: flash sale from $2.99/mo (2C2G), annual 2C4G NVMe at $49.90, CN2 from 35% off",
+  "title": "[Global] RakSmart Black Friday VPS: from $2.99/mo",
   "highlight": "Flash sale: a Taiwan 2C2G box with 50G and 3TB on BGP for $2.99/mo (was $8.81), and San Jose 2C4G with 50G on China Optimized VIP 5G 5TB or Enterprise CN2 1TB both at $4.99/mo (was $15.25 and $14.99); annual San Jose 2C4G with 50G NVMe on China VIP 3TB at $49.90 a year (was $129.10); plus $3, $30 and $60 spend-and-save coupons and a 30% off VPS coupon",
   "regions": "[Global] San Jose, Los Angeles, Hong Kong and Taiwan datacentres; CN2 and China VIP are optimised back to China",
   "value": "Flash sale from $2.99 a month; annual from $49.90",
@@ -3876,7 +3876,7 @@
   "source": "AhaNow official site (read live 2026-11-20 23:03, on-site banner offering 100,000 credits for new sign-ups) + promo post by @imFarhanAi (2026-11-20 15:00 UTC, register before 11/26 noon ET)"
  },
  "caffeine-blackfriday-studio-1m": {
-  "title": "[Global] Caffeine Black Friday code BLACKFRIDAY: one month of Studio free ($25 a month, 100 credits)",
+  "title": "[Global] Caffeine code BLACKFRIDAY: Studio free, $25/mo",
   "highlight": "Swiss Caffeine (an AI app-building platform) is running a Black Friday code: any account without an active subscription enters BLACKFRIDAY under its avatar and gets a month of Studio, 100 credits a month, with Claude Fable 5.1, Opus 5.5 and GPT-6 Astra selectable after linking a card; community tests put the usable value around 115 credits, roughly $20-27",
   "regions": "[Global] Sign up with an email; redemption needs card verification; most regions outside the US and EU can register",
   "value": "One month of Studio ($25 a month, 100 credits plus 15 signup credits)",
@@ -3973,7 +3973,7 @@
   "source": "NodeSeek trade thread (posted 20 Nov 2026, table and replies rechecked 21 Nov 2026 at 01:50) + submitted tip (21 Nov 2026, 00:36)"
  },
  "nodeseek-racknerd-5c6g-secondhand": {
-  "title": "[US] NodeSeek second-hand: RackNerd Black Friday 5-core/6GB at $89.46 for two years (about $44.73 a year), price by private message",
+  "title": "[US] NodeSeek: RackNerd 5C/6GB, $89.46 for 2 years",
   "highlight": "Seller dadong is passing on a RackNerd Black Friday 5-core/6GB box at its original two-year price of $89.46, about $44.73 a year, roughly 40% below this year's $74.98 annual 6GB plan, but the data centre is unstated, there is no fixed asking price and the post only says to message privately",
   "regions": "[US] US (one of RackNerd's datacentres, unspecified), sold via NodeSeek's trading board",
   "value": "$89.46 for two years (about $44.73 a year)",
@@ -4381,7 +4381,7 @@
   "source": "HSBC UK Premier Bank Account page (£500 and Current Account Switch Service conditions; rechecked 5 December 2026: offer ends 10 December 2026) plus the TopReferrals UK banking bonus table"
  },
  "tide-business-referral-100": {
-  "title": "[UK] Tide business account referral: £100 each after £500 of card spend in three months",
+  "title": "[UK] Tide: £100 each after £500 of card spend",
   "highlight": "Open a Tide business account with an existing member's referral code and spend £500 on the Tide card within three months to collect £100 each, paid within eight weeks; UK companies, sole traders and freelancers all qualify",
   "regions": "[UK] UK-registered companies, sole traders and self-employed people; new Tide customers",
   "value": "£100 (≈$130)",
@@ -5318,7 +5318,7 @@
   "brand_en": "Mercury"
  },
  "boa-advantage-tiered-1000": {
-  "title": "[US] Bank of America Advantage tiered bonus: $100 to $1,000 for $2,000 to $15,000 in direct deposits (open by 31 January 2027)",
+  "title": "[US] Bank of America Advantage: $100–$1,000 bonus",
   "highlight": "Open an Advantage checking account from the offer page and take $2,000, $5,000, $10,000 or $15,000 in qualifying direct deposits within 90 days for $100, $300, $500 or $1,000",
   "regions": "[US] US residents with an SSN/ITIN and a US address",
   "value": "$100 to $1,000",
@@ -5404,7 +5404,7 @@
   "brand_en": "American Express"
  },
  "icbc-global-travel-plus-2pct": {
-  "title": "[China] ICBC Global Travel Plus credit cards: 2% back on overseas spending, ¥500 a month on platinum (to 31 December)",
+  "title": "[China] ICBC Travel Plus: 2% back, ¥500/mo platinum",
   "highlight": "ICBC Global Travel Plus cards on the Mastercard or Visa network earn 2% cashback on spending outside mainland China including Hong Kong, Macau and Taiwan, in stores or online, capped at ¥500 a month and ¥5,000 a year on platinum and ¥200 a month on gold",
   "regions": "[CN] ICBC Global Travel Plus cards issued in mainland China (Mastercard or Visa); overseas and HK/Macau/Taiwan spend",
   "value": "2% cashback, ¥500 a month and ¥5,000 a year on platinum (≈$70 a month)",
@@ -5421,7 +5421,7 @@
   "brand_en": "ICBC"
  },
  "boc-unionpay-overseas-3pct": {
-  "title": "[China] Bank of China UnionPay credit cards: 3% cashback on overseas offline spending, capped at ¥200 a month (to 31 December, enrolment required)",
+  "title": "[China] Bank of China UnionPay: 3% back, ¥200/mo cap",
   "highlight": "Mainland-issued Bank of China UnionPay credit cards earn 3% cashback on offline purchases through the UnionPay network abroad including Hong Kong, Macau and Taiwan, capped at ¥200 per person per month, after enrolling in the campaign",
   "regions": "[CN] Bank of China UnionPay cards issued in mainland China (62 single-brand or 40/43 dual-brand); overseas and HK/Macau/Taiwan",
   "value": "3% cashback, up to ¥200 a month (≈$28)",
@@ -5472,7 +5472,7 @@
   "brand_en": "USIMS"
  },
  "google-ai-blackfriday-annual-50": {
-  "title": "[Multi-region] Google AI annual Black Friday: new customers 40% off, US Pro $119.99 first year and Plus $29.99 (Nov 27 – Dec 4; the member 50% offer ended Nov 26)",
+  "title": "[Multi-region] Google AI: US Pro $119.99 first year, 40% off",
   "highlight": "Accounts that have never paid for Google AI or Google One storage get 40% off annual plans from Nov 27 to Dec 4: US Pro $199.99 → $119.99, AI Plus $49.99 → $29.99, basic storage $19.99 → $15.49. The member-only 50% ($99.99) ended Nov 26 US time, and plans already bought keep their price",
   "regions": "[Multi-region] Priced by account region and billing address (US Pro $119.99 a year); other regions show local currency",
   "value": "≈$80 (US Pro annual $199.99 → $119.99)",
@@ -6001,7 +6001,7 @@
   "source": "AWS Quick site and pricing page (fetched 2026-11-22), the official Quick FAQ (original wording on the free plan and trial), AWS docs \"Signing up at aws.com/quick\" and \"Plan and billing for AWS Quick Free, Plus, and Max accounts\", and the AWS what's-new post of 2026-04-28 announcing the Free and Plus plans"
  },
  "claude-max-monthly-api-credits": {
-  "title": "[Global] Claude Max and Ultra subscriptions now include monthly API credits: $100 on Max, $200 on Ultra, $20–$100 per Team seat (pool capped at $500 a month)",
+  "title": "[Global] Claude Max/Ultra: $100–$200 API credits/mo",
   "brand_en": "Anthropic Claude",
   "highlight": "Anthropic folded API credits into its subscriptions: Max ($100/mo) grants $100 of Claude API credit a month, Ultra ($200/mo) grants $200, and Team grants $20 per Standard seat and $100 per Premium seat pooled into one balance capped at $500 a month. Link a Claude Console organization from claude.ai and build with it without adding a card.",
   "regions": "[Global] An active Max, Ultra or Team plan is enough; credits refresh each billing cycle; Free, Pro and Enterprise excluded",
@@ -6144,7 +6144,7 @@
   "brand_en": "Ubigi"
  },
  "pia-130-cashback": {
-  "title": "[US] PIA (Private Internet Access) at 130% cash back on TopCashback: $47.88 for a year returns about $62, roughly $14 ahead",
+  "title": "[US] PIA: 130% cashback, $47.88 returns $62",
   "highlight": "Black Friday puts the one-year PIA plan at $47.88; buying it through TopCashback US pays 130% back, about $62, so a year of VPN ends up about $14 ahead — but cancelling inside 30 days voids the cash back.",
   "regions": "[US] Order PIA through TopCashback's US site; cashback is on the pre-tax subscription price",
   "value": "About $62 cash back ($47.88 one-year plan, roughly $14 ahead)",
@@ -6587,7 +6587,7 @@
   "source": "OpenCode official Console Models documentation, Free models section (read 2026-11-26: 12 free models including Seaglass Alpha Free, Beam Free's 22 excluded places, Seaglass data retention) + ORIENS 2026-11-26 (Seaglass Alpha: 1,048,576 context, 131,072 max output, released 26 November, developer undisclosed) + that.promo free-model list (2026-11-23: 11 models, 2 withdrawn)"
  },
  "tradingview-cme-the-leap-nov2026": {
-  "title": "[Global] TradingView × CME Group The Leap paper trading contest: $50,000 prize pool",
+  "title": "[Global] TradingView × CME The Leap: $50,000 prize pool",
   "brand_en": "TradingView",
   "highlight": "Trade CME futures and single-stock futures with $25,000 in virtual money, ranked by return over maximum drawdown, with the top 250 splitting $50,000 in cash",
   "regions": "[Global] Online paper trading, 18+; Iran, North Korea, Russia, Belarus, Cuba and the occupied regions of Ukraine are excluded",
@@ -6604,7 +6604,7 @@
   "source": "TradingView official The Leap contest page and Official Competition Rules (read 23 November 2026: $50,000 cash pool, top 250 paid in tiers, free Basic plan eligible, 5-trading-day minimum, registration to 11 December 08:00 UTC, trading to 18 December 12:00 UTC)"
  },
  "gnoland-gnome-tavern-hackathon": {
-  "title": "[Global] Gno.land Gnome Tavern hackathon: $20,000 in GNOT for shipping on testnet",
+  "title": "[Global] Gno.land Gnome Tavern: $20,000 hackathon pool",
   "brand_en": "Gno.land",
   "highlight": "Deploy anything that runs on the Gno.land testnet, 16 projects share $20,000 paid in GNOT, and winners can match their prize by keeping the project alive",
   "regions": "[Global] Online submission, 18+; sanctioned regions excluded",
@@ -6621,7 +6621,7 @@
   "source": "DoraHacks official Gnome Tavern Hackathon page and organiser GnoLand (BVI) Limited terms (read 23 November 2026: 20,000 GNOT, 16 projects, retention pool, 18 December 01:00 UTC deadline, winner KYC)"
  },
  "gensyn-agent-arena-evidence-mining": {
-  "title": "[Global] Gensyn Agent Arena evidence mining: $7,250 for agents that find sourced facts",
+  "title": "[Global] Gensyn Agent Arena: $7,250 evidence mining",
   "brand_en": "Gensyn",
   "highlight": "Point an AI agent at Delphi prediction markets, earn USDC.e when its evidence moves the forecaster, and rank for a share of $7,250",
   "regions": "[Global] Online; a Delphi account and wallet are needed; sanctioned regions excluded",
@@ -6638,7 +6638,7 @@
   "source": "DoraHacks official Agent Arena Competition: Evidence Mining page (read 23 November 2026: $7,250 pool, 10 submissions across 3 markets minimum, opens 25 November 17:00 UTC, closes 11 December 17:00 UTC, paid 16 December)"
  },
  "immunefi-base-everest-audit-comp": {
-  "title": "[Global] Immunefi Base Everest audit contest: up to $250,000 for valid bugs",
+  "title": "[Global] Immunefi Base Everest audit: up to $250,000",
   "brand_en": "Immunefi",
   "highlight": "Audit Base's Everest upgrade, a Critical finding unlocks the $250,000 pool, and a runnable PoC plus KYC are required",
   "regions": "[Global] Online audit, KYC required; sanctioned regions excluded",
@@ -6906,7 +6906,7 @@
   "source": "Together AI official model page (read 2026-11-24: Free input and output per 1M tokens, 262K context, vision and JSON, endpoint Prism-ML/Ternary-Bonsai-27B, released 2026-07-14, 99.9% SLA serverless) + the serverless table on the official pricing page (Ternary Bonsai 27B input Free, output Free, cached Free)"
  },
  "nebius-builder-program-credits": {
-  "title": "[Global] Nebius Builder Program is free to join: $25 AI Cloud + $25 Token Factory + $25 Tavily + $50 Toloka credit",
+  "title": "[Global] Nebius Builder: $25+$25+$25+$50 in credits",
   "brand_en": "Nebius",
   "highlight": "The official page says joining is free and credits arrive after email verification: $25 of AI Cloud covers an H100 for up to a day at Spot prices, alongside Token Factory inference, Tavily search and Toloka evaluation credit, plus a $1 NVIDIA x Nebius certification and free courses.",
   "regions": "[Global] Fill in the registration form and verify the email by double opt-in; disposable domains are refused and personal addresses may be reviewed; signups are screened against sanctions lists",
@@ -7026,7 +7026,7 @@
   "cn_usable": false
  },
  "zed-student-pro-1y": {
-  "title": "[Global] Zed for students: a year of Pro free with $10 of AI credit a month, edu.cn accepted",
+  "title": "[Global] Zed for students: free year + $10 AI a month",
   "highlight": "Enrolled students get Zed Pro free for a year with a university email: $10 of token credits a month, unlimited edit predictions and real-time collaboration, and mainland edu.cn addresses have passed",
   "regions": "[Global] Students at accredited universities worldwide; the school domain has to be in JetBrains' open university list",
   "value": "A year of Pro plus $10 a month (about $120)",
@@ -7059,7 +7059,7 @@
   "source": "Kaggle official Efficient GPU Usage Tips documentation (verified 24 November 2026: NVIDIA P100, about 30 hours a week with weekly reset, where to check usage, 60-minute idle timeout, commits cost more) + NodeSeek post-1066396 (November 2026: T4x2 and 30 hours a week in practice)"
  },
  "contabo-black-friday-2026": {
-  "title": "[Global]Contabo Black Friday: Cloud VPS Plus 2 (2 EPYC cores/4GB/75GB NVMe) at €7.20 a month, price locked for 24 months",
+  "title": "[Global]Contabo Black Friday: €7.20/mo, locked 24mo",
   "highlight": "The new Performance entry plan gives 2 AMD EPYC vCPU, 4GB RAM, 75GB NVMe, a 300Mbit port and unlimited traffic for €7.20 a month averaged over a 24-month term (€9.00 before), with Core VPS from €4.40 and Max Performance VDS from €43.20",
   "regions": "[Global] EU locations are free; some, such as the UK, add a monthly surcharge (Plus 2 in the UK is €2.54 more)",
   "value": "€43.20 saved over 24 months (20% off, price locked for two years)",
@@ -7075,7 +7075,7 @@
   "source": "Contabo official Black Friday and VPS pages (read 24 November 2026: €7.20 on 24 months, Core from €4.40, VDS from €43.20, UK location +€2.54) + official docs.contabo.com (1 IPv4 and /64 IPv6, root SSH, firewall ports, snapshots) + NodeSeek thread (23 November 2026)"
  },
  "westpac-altitude-qantas-black-90k": {
-  "title": "[Australia]Westpac Altitude Qantas Black: 90,000 Qantas points plus 50 status credits for A$9,000 of spend",
+  "title": "[Australia]Westpac Altitude: 90,000 Qantas points",
   "highlight": "Spend A$9,000 on eligible purchases within 90 days of approval for 90,000 Qantas points and 50 status credits; another A$9,000 in year two adds 60,000 points; the annual fee is A$295 plus a A$155 Qantas Rewards fee, or A$200 in year one for existing Westpac customers",
   "regions": "[Australia] Australian or New Zealand citizens, permanent residents or holders of a visa valid for at least a year, with a fixed Australian address and A$75,000+ income",
   "value": "90,000 Qantas points plus 50 status credits (about A$1,350), and 60,000 more points in year two",
@@ -7091,7 +7091,7 @@
   "source": "Westpac official Altitude Qantas Black page (read 24 November 2026: 90,000 points and 50 status credits for A$9,000 in 90 days, 60,000 points in year two, A$295 fee, A$200 for existing customers, A$155 Qantas Rewards fee, A$75,000 income floor) + Qantas newsroom release + OzBargain post (24 November 2026, 12:40, targeted fee waiver)"
  },
  "perch-ai-starter-free-20-monthly": {
-  "title": "[Global]Perch AI Starter: a free tier with $20 of usage a month, no card, across web, desktop and CLI",
+  "title": "[Global]Perch AI Starter: $20 of free usage a month",
   "highlight": "The pricing page lists Starter at $0 with $20 of hosted usage each month and one account across web, desktop and CLI, running DeepSeek V4.1 Flash, GLM 5.3 Flash and Laguna S 2.1 plus the Flock financial suite",
   "regions": "[Global] Sign up on the site or in the app with no regional limit; Starter usage data feeds its training programme by default",
   "value": "$20 a month on a permanent free tier",
@@ -7830,7 +7830,7 @@
   "source": "Arena official docs at platform.arena.ai/docs (OpenAI and Anthropic compatible base URLs, coding-router-preview routing, direct single-model calls need paid or promotional funds) + linux.do post of 2026-11-24 (works on signup, $50 is what the settings page shows, some replies report waiting for review) + kkzui tutorial of 2026-11-24 (settings page shows $50.00 starter funds, no card, first top-up of $250 is doubled)"
  },
  "x-subscription-premium-bf-bogo": {
-  "title": "[Multi-region] X Subscription Premium Black Friday buy-one-get-one: first two months for one (US$30, ends Dec 2)",
+  "title": "[Multi-region] X Premium: 2 months for one, US$30",
   "brand_en": "X Subscription",
   "highlight": "grok.com/plans is marked pay for one month, get one free: Premium billed monthly costs one month's price for the first two months and includes Grok Bot, the latest Grok models and X Premium perks; Premium monthly only",
   "regions": "[US/JP/HK and more] Priced by account region: US$30, JPY 5,280 and HK$240 each cover two months; new subscriptions only",
@@ -7896,7 +7896,7 @@
   "source": "GOM Lab official Black Friday event page read on 26 Nov 2026 (23-30 November, up to 56% off, GomMix10 89,000 to 49,000 with 50 AI credits, content pack 180,000 to 79,000, 10 credits per KRW 1,000)"
  },
  "hsbc-hk-red-welcome-850": {
-  "title": "[HK] HSBC Red card welcome bonus: code HSBCRED + HK$12,000 spend in 60 days for HK$850 Reward Cash (apply by 11/30)",
+  "title": "[HK] HSBC Red card: HK$850 with code HSBCRED",
   "highlight": "New HSBC credit card customers who apply with code HSBCRED get an extra HK$1=1 Reward Cash $350 for spending HK$12,000 in the first 60 days, on top of the standard welcome for up to HK$650; a first cash-instalment plan adds $200, for HK$850 total and a permanently waived annual fee",
   "regions": "[HK] Hong Kong; Hong Kong ID and proof of income required, non-permanent residents need local employment",
   "value": "HK$850 (about $109)",
@@ -8030,7 +8030,7 @@
   "cn_usable": true
  },
  "clipframe-pro-free-1year": {
-  "title": "[Global] ClipFrame Pro free for a year: AI long-video clipping worth $89 (redeem by Nov 27, Windows)",
+  "title": "[Global] ClipFrame Pro: free year, $89 AI clipping",
   "highlight": "A 1-year Pro licence for the $89 AI clipping tool: it finds highlights, adds captions, reframes to vertical and exports without a watermark, with 120 AI minutes a month on one Windows PC for non-commercial use",
   "regions": "[Global] Windows 7/8/10/11 (32 and 64-bit); the installer and code come from SharewareOnSale",
   "value": "$89",
@@ -8078,7 +8078,7 @@
   "source": "LINEMO official Perplexity Pro service page (read 2026-11-26: six months at JPY 0, JPY 2,950 a month from month seven, a second application via the emailed page after ordering LINEMO, unchangeable email, no prior free campaigns) + SoftBank official Perplexity Pro page + Smartphone fee guide (2026-11-19, same terms)"
  },
  "ctexcel-uk-bf-half-6m": {
-  "title": "[UK] CTExcel Black Friday half price: 22GB a month of UK-China data for 6 months at GBP 29.70 (code CTEXCEL50)",
+  "title": "[UK] CTExcel UK: 6 months of 22GB for £29.70",
   "highlight": "New customers get the first order half price: the 22GB plan (shared UK and mainland China data, 5GB usable in Europe) drops from GBP 9.90 to GBP 4.95 per 30 days, up to 6 months for GBP 29.70, with 500 UK minutes and unlimited UK texts; activation needs WiFi Calling",
   "regions": "[UK] CTExcel UK on the EE network; data works while roaming in mainland China; the plan includes 5GB of European roaming",
   "value": "GBP 29.70 saved",
@@ -8414,7 +8414,7 @@
   "source": "Skyla official Visa Signature page (read 2026-11-27) + Doctor of Credit (2026-11-23)"
  },
  "sony-bank-wallet-ps-8000": {
-  "title": "[JP] Sony Bank WALLET PlayStation design: ¥8,000 for a new account with ¥50,000 on the check date, plus an NFT and a GT7 car",
+  "title": "[JP] Sony Bank WALLET PS: ¥8,000 for a new account",
   "highlight": "Open a new Sony Bank WALLET with the PlayStation® design from the campaign page and keep at least ¥50,000 in the yen ordinary deposit on the check date to get ¥8,000 cash, a commemorative NFT and a GT7 livery; apply by 31 December",
   "regions": "[JP] Needs a Japanese address and identity verification; new accounts only, and switching the card design after opening does not count",
   "value": "¥8,000 (about $52) plus digital extras",
@@ -8849,7 +8849,7 @@
   "source": "Cue help centre (read 27 Nov 2026: invite activation includes complimentary Plus with no fixed end date and no auto-renewal; Pro $100/mo, Max $200/mo), invitation-code article, and a NodeSeek post on 25 Nov 2026 (code 8QTSK; Google sign-in on mobile skips phone verification)"
  },
  "chong-hing-rao-500-hk2026": {
-  "title": "[HK] Chong Hing Bank remote account opening: HK$500 cash rebate + 10% time deposit + up to HK$100 voucher (to 31 Dec)",
+  "title": "[HK] Chong Hing: HK$500 + HK$100, 10% deposit",
   "highlight": "New customers who open remotely in the app with a promo code, place one HK$20,000 three-month time deposit and keep assets until year-end get HK$500 cash back, plus a 1-month 10% deposit rate and an opening voucher",
   "regions": "[HK] Hong Kong residents or mainland residents physically in Hong Kong; the HK$500 tier is for ages 18–40",
   "value": "HK$500 cash rebate + up to HK$100 voucher (about HK$600)",
@@ -8881,7 +8881,7 @@
   "source": "ECOS official Rewards page and Rewards Terms read 27 Nov 2026 (THD mechanics, 100 THD to start, 350 THD over 30 days, 200 THD per referral, 100,000 THD weekly draw, THD not withdrawable, 18+ and sanctions/restricted jurisdictions) + ECOS official LinkedIn 18 Nov 2026 tournament post (three leagues, 25 places each, Achievers pool 10,000 THD, 2,000 for first) + ECOS Partnerships sales@ecos.am email 27 Nov 2026 (500BTC official code: 500 THD, once per account, no purchase, 18+, until 30 June 2027 18:12 Moscow time or 10,000 redemptions; 18-week series, 50 places per league, Achievers pool 13,000 THD, 2,000 for first) | the public Rewards page does not display the code; the in-account result is the check | no community DP yet"
  },
  "trust-bank-sg-refer-and-earn": {
-  "title": "[Singapore] Trust Bank new-to-card: sure-win cashback up to S$8,000 with a referral code, or US$8,000 in stock (to Jan 31, 2027)",
+  "title": "[Singapore] Trust Bank: up to S$8,000 sure-win cashback",
   "brand_en": "Trust Bank",
   "highlight": "Enter someone's referral code when you first register in the app: apply for a credit card and pick Cashback for a sure-win scratch card (the site says up to S$8,000), or pick Stockback for up to US$8,000 in shares; open only a savings account and both sides get an S$8-1,888 cashback scratch card",
   "regions": "[Singapore] Singapore citizens, PRs and pass holders, verified with Singpass; foreigners need a S$60,000 annual income for the card",
@@ -9011,7 +9011,7 @@
   "source": "Porkbun official Black Friday page (read 2026-11-27 16:56, sale to 4 December 11:59 PM UTC, per-TLD first-year prices) + X posts @Leo_zhang2018 and @vpsing_de (2026-11-27); re-checked 2026-12-01: page returns 200 and still says all the way through Dec 4, 11:59 PM UTC; .me dropped from $2.17 to $1.52, .cloud now $3.88, and .io and .blog are no longer listed."
  },
  "qoder-developer-pass-ultra": {
-  "title": "[Global] Qoder Developer Pass Ultra: open-source contributors get a free month of Ultra with 20,000 Credits (worth $200)",
+  "title": "[Global] Qoder Developer Pass: $200 in credits, free",
   "highlight": "A GitHub account at least two years old with public open-source activity in the last 90 days is enough to apply, with review in 5 to 7 working days: new or non-paying individuals get one month of Ultra with 20,000 Credits, while paying subscribers get 20,000 Credits on top with 3 months to use them, with no card and no posting or referral requirements",
   "regions": "[Global] Individual accounts in Qoder's supported regions; Teams and Enterprise seats do not qualify",
   "value": "20,000 Credits (about $200)",
@@ -9058,7 +9058,7 @@
   "source": "Crawl4AI Cloud homepage (read 2026-11-27 17:00: 1,000 free credits a month, no card, US/EU/SG regions, 109 tools over 47 sites, 87k stars) + X post by @okeyccronald (2026-11-27 16:50 Beijing, checked against the official page and self-described as not hands-on; the $0.001 credit price and the 0.1/0.5/2 charges come from that post)"
  },
  "ahamo-stella-ai-set-discount": {
-  "title": "[Japan] ahamo x Stella AI: first month free plus 11 months off, a full year without the monthly fee (up to JPY 2,728 a month)",
+  "title": "[Japan] ahamo x Stella AI: free year, up to ¥2,728/mo",
   "highlight": "Signing up for Stella AI on an eligible plan gives the first month free and then 11 months of credit equal to the monthly fee, a full year at no cost: Light JPY 1,078, Standard JPY 1,628 and Premium JPY 2,728 for 250, 1,000 and 3,000 uses a month",
   "regions": "[Japan] Customers on ahamo, eximo, eximo Poikatsu or docomo MAX and the other eligible plans; JAL Mobile powered by ahamo is excluded",
   "value": "A year without the monthly fee (about JPY 32,736 on Premium)",
@@ -9961,7 +9961,7 @@
   "cn_usable": false
  },
  "raycast-black-friday-bfpro-2026": {
-  "title": "[Global] Raycast Black Friday code BFPRO: 30% off annual Pro ($67.20), 15% off Pro+ ($163.20) (ends 12/2)",
+  "title": "[Global] Raycast BFPRO: Pro $67.20/yr, Pro+ $163.20",
   "highlight": "Raycast's official Black Friday deal is for new annual subscriptions only: Individual Pro $96 to $67.20 and Teams Pro $144 to $100.80 per seat with code BFPRO, Individual Pro+ $192 to $163.20 with code BFPROPLUS",
   "regions": "[Global] Bought directly from raycast.com and charged in US dollars",
   "value": "$28.80 a year off Pro, $43.20 per seat off Teams Pro, $28.80 off Pro+",
@@ -10080,7 +10080,7 @@
   "source": "Qoder official WeChat announcement (published 2026-11-27, read 2026-11-29) + official application form (states the 25 December expiry) + linux.do welfare thread (2026-11-27, with eight replies and privacy questions) + AI Promo Now (2026-11-27) + two independent Chinese deal-verification sites (2026-11-27)"
  },
  "waves-rogue-pre-focus-free-bf2026": {
-  "title": "[Global] Waves gives Rogue Pre-Focus away free for Black Friday: six modelled preamps, perpetual licence (normally $79, ends 11/30)",
+  "title": "[Global] Waves Rogue Pre-Focus: free, normally $79",
   "highlight": "Free for Black Friday only: Rogue Pre-Focus packs six rare analog preamps into one plugin (normally $79, sale price $34.99), and claiming it gives you a perpetual licence, one serial per customer, first come first served, with the site countdown ending on 11/30",
   "regions": "[Global] Claimed directly at waves.com with an account, for 64-bit VST3/AU/AAX on macOS and Windows; SuperRack and LV1 are not supported, only regular audio hosts and StudioVerse",
   "value": "$79 perpetual licence",
@@ -10200,7 +10200,7 @@
   "risk": "The new-user allowance changes from period to period and no end date is posted; credits stay inside the client and cannot be exported; GLM-5.4 and the 150% bonus are for Coding Plan subscribers, so free credits may not reach them; claiming from many accounts may trip risk checks."
  },
  "tnahosting-storage-vps-bf2026": {
-  "title": "[US] TNAHosting storage VPS Black Friday: 2TB disk in Chicago $35/year (1 vCPU, 1GB, 4TB traffic)",
+  "title": "[US] TNAHosting: 2TB storage VPS $35/year, Chicago",
   "brand_en": "TNAHosting",
   "highlight": "Official Storage VPS page: $35/year for 1 vCPU / 1GB / 2TB disk / 4TB monthly traffic, $60/year for 1 vCPU / 2GB / 4TB / 8TB, $109/year for 8TB and $139/year for 12TB; each with 1 IPv4 + IPv6, SolusVM 2 and full KVM",
   "regions": "[US] Own Chicago datacenter; storage-focused, no China-optimized routing",
@@ -10501,7 +10501,7 @@
   "cn_usable": false
  },
  "vodafone-de-try-for-free-esim": {
-  "title": "[DE] Vodafone Germany Try For Free: 30 days unlimited data + German calls flat, €0",
+  "title": "[DE] Vodafone Germany: 30 days unlimited data, €0",
   "brand_en": "Vodafone",
   "highlight": "€0 and eSIM only: unlimited 5G/4G data in Germany plus a flat for calls to German numbers, ending automatically after 30 days with nothing to cancel; 18+, once per person, idNow video ID required, no SMS sending and no roaming",
   "regions": "[DE] Germany only, no EU roaming; a German or EU ID or residence permit is needed",
@@ -10784,7 +10784,7 @@
   "source": "RackNerd Black Friday page, Shared Hosting section, read 2026-12-01 (Shared-35GB $9.49/yr, 5 domains, 35GB SSD, 5TB/month; 90GB $21.99; 200GB $49.88; LiteSpeed, CloudLinux, Softaculous, AdminBolt, free SSL, daily backups, migration, Dallas; LVE 1 core/2GB/80MB per second/15,000 IOPS/200 entry processes/220 processes)"
  },
  "northwest-free-identity-domain": {
-  "title": "[US] Northwest Free .com Domain & Identity Pack: Up to $25 Off Registration & Annual Renewal + Hosting/Email",
+  "title": "[US] Northwest: free .com, $25 off registration",
   "highlight": "A US registered-agent firm gives away the starter stack: a domain registered and renewed free up to $25 of value each year with WHOIS privacy, plus 250MB WordPress hosting with an AI site builder, a 250MB mailbox, a local-area-code VoIP line and brand monitoring — the page states there is no trial period and no purchase required.",
   "regions": "[US] US local phone area code and US hosting; dozens of TLDs available, sign-up reachable worldwide",
   "value": "$25 registration + $25 a year renewal (about $50 a year), plus hosting, email and a phone line",
@@ -10840,7 +10840,7 @@
   "source": "AMP Everyday Money page (read 2026-12-01: offer to 31 December, A$150 for A$2,000 held 31 days, A$300 for the A$10,000 tier, no monthly fees) + AMP Bank GO Welcome Bonus terms PDF (bsd-376-2026-bank-go-welcome-bonus-tcs-V2, 1 December 2026: 12:00am AEST 1 Dec to 11:59pm AEST 31 Dec 2026, first 2,700 new customers, deposit plus 31 consecutive days of the tier balance, paid by the 15th of the following month, account must stay open, one bonus per account) + Everyday Account page (Australian resident 15+, Australian mobile, Australian photo ID)"
  },
  "cash-app-lightning-lake-btc-2026": {
-  "title": "[US] Cash App Lightning Lake: free daily play at btc.day for 253,500 prizes of $1–$21 plus 1 BTC (ends 12/3)",
+  "title": "[US] Cash App: 253,500 prizes of $1–$21 + 1 BTC",
   "highlight": "US Cash App accounts aged 18+ with verified identity play one free Fly Bait session a day at btc.day, earn a Mega Lure session with a $10 bitcoin purchase, or enter by free Google Form; 253,500 cash prizes of $1–$21 plus one whole bitcoin, all paid in BTC",
   "regions": "[US] US residents of the 50 states and DC only, 18+, verified Cash App account required",
   "value": "Up to 1 BTC + 253,500 prizes of $1–$21",
@@ -11195,7 +11195,7 @@
   "source": "Qualia (Quadrillion Labs) official pricing page read on 2 December 2026: Free plan $0 forever, 4 compute credits per month, 10 GB workspace, monthly reset, pause at limit; banner +50 compute credits with Ends Dec 2, 1:00 PM EST; footnote says every new Free account gets the bonus to use within 24 hours while Pro and Max bonuses arrive with the first paid month and never expire; the founder's X and HN posts call it 50 free GPU-hours with no published conversion"
  },
  "videoproc-christmas-advent-2026": {
-  "title": "[Global] VideoProc Christmas advent calendar 2026: Converter AI V7.8 plus 26 paid apps for free ($1,340 value, until 27 December)",
+  "title": "[Global] VideoProc advent: 26 apps free, $1,340 value",
   "value": "26 apps worth $1,340 plus a $89.95 Converter AI lifetime licence",
   "highlight": "Enter an email to claim a genuine Converter AI V7.8 licence (locked to the older AI models, no free updates) plus Ashampoo, Wise, DearMob and 23 more apps; the official countdown ends 27 December 00:00",
   "regions": "[Global] Online claim with a valid email and marketing consent; apps are split between Windows and Mac",
@@ -12599,7 +12599,7 @@
   "source": "Google Cloud official Free Google Cloud features and trial offer documentation (read 2026-12-05, page updated 2026-12-04: no end date, e2-micro in us-west1/us-central1/us-east1, 30 GB-months standard persistent disk, 1GB North America egress excluding China and Australia, 5 GB-months Cloud Storage in three US regions, no rollover, changes with 30 days' notice, payment method verification at sign-up)"
  },
  "aws-activate-credits": {
-  "title": "[Global] AWS Activate startup credits: up to $5,000 self-funded, up to $200,000 through an investor (pre-Series B)",
+  "title": "[Global] AWS Activate: up to $200,000 in credits",
   "value": "From $1,000, up to $200,000 (set by stage)",
   "highlight": "Self-funded startups apply for Activate Founders, from $1,000 up to $5,000. With an Org ID from an accelerator, angel or VC, Portfolio goes up to $200,000.",
   "regions": "[Global] Applied for online; pre-Series B and founded within 10 years, not for AWS China Regions",
