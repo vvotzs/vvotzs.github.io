@@ -134,6 +134,8 @@ body_en: |
 
   > [!WARNING]
   > **The non-cash cost**: One claim per user, a 1Mbps cap, daily ads, data that expires in 7 days and losing the first-purchase discount are all costs. Free tiers also change their lists without notice, as Firsty just did in 26 places, so recheck the official page before you travel.
+all_deals_in:
+  - esim
 ---
 免费 eSIM 越送越少、规则越改越勤：有人把 500MB 砍到 250MB，有人直接停掉 26 个目的地。这一页只收还在线的常青免费档，逐家写清能领多少、要付出什么、什么时候会变。
 

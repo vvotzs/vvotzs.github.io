@@ -760,6 +760,30 @@ content:
           value: "{fields.url}"
           label: "{fields.title} · {fields.url}"
           search: title,url
+      - name: show_in_categories
+        label: 还放进哪些分类页（可选，多选；出现在这些分类页「更多」末尾，要排前去「分类页文章」调。本文所属分类总会出现，不用勾）
+        type: select
+        options:
+          multiple: true
+          values:
+            - { value: ai, label: AI 工具 }
+            - { value: cloud, label: 云服务 }
+            - { value: esim, label: eSIM }
+            - { value: bank, label: 海外卡与汇款 }
+            - { value: software, label: 软件 }
+            - { value: crypto, label: 加密货币 }
+      - name: all_deals_in
+        label: 这些分类的详情页全挂本文（可选，多选；所选分类下每个详情页底部都出本文入口，以后新条目也自动挂）
+        type: select
+        options:
+          multiple: true
+          values:
+            - { value: ai, label: AI 工具 }
+            - { value: cloud, label: 云服务 }
+            - { value: esim, label: eSIM }
+            - { value: bank, label: 海外卡与汇款 }
+            - { value: software, label: 软件 }
+            - { value: crypto, label: 加密货币 }
       - name: modified
         label: 最后改动（可选；只删改文字、没重新核验事实时填当天，搜索引擎看到的更新日期跟着走）
         type: date

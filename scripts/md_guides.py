@@ -643,6 +643,8 @@ def load_one(path: Path, deals: dict[str, dict]) -> dict | None:
         # 分享封面（2026-12-08）：中英各自一张，不互相顶替；没传由 build_site 回退默认封面
         "cover": P(_s(meta.get("cover")), _s(meta.get("cover_en"))),
         "_rel_guides": rel_guides,
+        "show_in": _cat_list(meta.get("show_in_categories"), path, "还放进哪些分类页"),
+        "always_in": _cat_list(meta.get("all_deals_in"), path, "这些分类的详情页全挂本文"),
     }
 
 
@@ -653,6 +655,19 @@ def _str_list(v) -> list[str]:
     if not isinstance(v, list):
         v = [v]
     return [s for s in (_s(x) for x in v) if s]
+
+
+_CATS = ("ai", "cloud", "esim", "bank", "software", "crypto")
+
+
+def _cat_list(v, path, label: str) -> list[str]:
+    out: list[str] = []
+    for c in _str_list(v):
+        if c not in _CATS:
+            print(f"  ! {path.name}：{label} 里的 {c} 不是站内分类，已忽略")
+        elif c not in out:
+            out.append(c)
+    return out
 
 
 def _collect_ids(node, out: list[str]) -> None:

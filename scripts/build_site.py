@@ -5698,6 +5698,11 @@ for _c, _v in CAT_GUIDE_SLUGS.items():
             print(f"  ! 分类页文章：{_c} 里的 {_s} 没有这篇文章（或未上线），已跳过", file=sys.stderr)
 CAT_GUIDE_SLUGS = {c: tuple(s for s in v if s in GUIDES) for c, v in CAT_GUIDE_SLUGS.items()}
 _PLACED = {s for v in CAT_GUIDE_SLUGS.values() for s in v}
+# 文章表单「还放进哪些分类页」：没在该分类列表里的追加到末尾（2026-12-08）
+for _slug, _g in GUIDES.items():
+    for _c in _g.get("show_in") or ():
+        if _c in CAT_GUIDE_SLUGS and _slug not in CAT_GUIDE_SLUGS[_c]:
+            CAT_GUIDE_SLUGS[_c] = tuple(CAT_GUIDE_SLUGS[_c]) + (_slug,)
 for _slug, _g in GUIDES.items():
     if _slug not in _PLACED:
         CAT_GUIDE_SLUGS[_g["cat"]] = tuple(CAT_GUIDE_SLUGS.get(_g["cat"], ())) + (_slug,)
@@ -5756,7 +5761,11 @@ SECTION_GUIDE_FALLBACK: dict[str, dict[str, tuple[str, ...]]] = {
 
 # 2026-12-05 站长：eSIM 分类的每个详情页（中英、含归档）都挂「免费 eSIM 盘点」指南；
 # 已被别的指南点名或已按小节兜底的，追加在后面（去重），不替换原有的那张。
-CATEGORY_GUIDE_ALWAYS: dict[str, tuple[str, ...]] = {"esim": ("free-esim-trials",)}
+# 整类详情页必挂的文章：来自文章表单「这些分类的详情页全挂本文」（all_deals_in），按 GUIDES 顺序（2026-12-08 起不再写死）
+CATEGORY_GUIDE_ALWAYS: dict[str, tuple[str, ...]] = {}
+for _slug, _g in GUIDES.items():
+    for _c in _g.get("always_in") or ():
+        CATEGORY_GUIDE_ALWAYS[_c] = CATEGORY_GUIDE_ALWAYS.get(_c, ()) + (_slug,)
 
 _DEAL_SECTION: dict[str, str] = {}
 
