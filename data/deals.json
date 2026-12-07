@@ -38,7 +38,9 @@
   ],
   "geo_restriction": [
    "GLOBAL"
-  ]
+  ],
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "devin-for-startups-15k-credits",
@@ -84,7 +86,9 @@
   "funding_requirement": "none",
   "geo_restriction": [
    "GLOBAL"
-  ]
+  ],
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "clearstreet-3pct-cash-match",
@@ -126,7 +130,9 @@
   "funding_requirement": "min_deposit",
   "geo_restriction": [
    "US"
-  ]
+  ],
+  "value_tier": "high",
+  "backlogged": false
  },
  {
   "id": "elevenlabs-startup-grants",
@@ -159,7 +165,9 @@
   "status": "active",
   "added_at": "2026-11-26T04:53:30+08:00",
   "kyc_level": "none",
-  "utility": 0
+  "utility": 0,
+  "value_tier": "high",
+  "backlogged": false
  },
  {
   "id": "hsbc-us-premier-3000",
@@ -199,7 +207,9 @@
   "geo_restriction": [
    "US"
   ],
-  "utility": 0
+  "utility": 0,
+  "value_tier": "high",
+  "backlogged": false
  },
  {
   "id": "claude-duet-promo-credit",
@@ -242,7 +252,9 @@
   "funding_requirement": "existing_card",
   "geo_restriction": [
    "US"
-  ]
+  ],
+  "value_tier": "high",
+  "backlogged": false
  },
  {
   "id": "bmo-relationship-checking-2000",
@@ -284,7 +296,9 @@
   "funding_requirement": "direct_deposit",
   "geo_restriction": [
    "US"
-  ]
+  ],
+  "value_tier": "high",
+  "backlogged": false
  },
  {
   "id": "coinbase-new-user-bonus",
@@ -317,7 +331,9 @@
   "status": "active",
   "added_at": "2026-11-19T01:20:37+08:00",
   "kyc_level": "foreign_only",
-  "utility": 0
+  "utility": 0,
+  "value_tier": "mid",
+  "backlogged": false
  },
  {
   "id": "simplii-hisa-5pct-5months",
@@ -361,7 +377,9 @@
   ],
   "geo_restriction": [
    "CA"
-  ]
+  ],
+  "value_tier": "high",
+  "backlogged": false
  },
  {
   "id": "videoproc-christmas-advent-2026",
@@ -395,7 +413,7 @@
   "added": "2026-12-02",
   "status": "active",
   "kyc_level": "none",
-  "utility": 2,
+  "utility": 1,
   "identity_requirement": "email",
   "residency_requirement": "none",
   "platform_requirement": [
@@ -405,7 +423,9 @@
   "funding_requirement": "none",
   "geo_restriction": [
    "GLOBAL"
-  ]
+  ],
+  "value_tier": "high",
+  "backlogged": false
  },
  {
   "id": "usbank-business-checking-1500",
@@ -446,7 +466,9 @@
   "funding_requirement": "min_deposit",
   "geo_restriction": [
    "US"
-  ]
+  ],
+  "value_tier": "high",
+  "backlogged": false
  },
  {
   "id": "lenny-product-pass-2026",
@@ -481,7 +503,9 @@
   "added": "2026-11-21",
   "status": "active",
   "kyc_level": "none",
-  "utility": 0
+  "utility": 0,
+  "value_tier": "high",
+  "backlogged": false
  },
  {
   "id": "binance-lite-vouchers",
@@ -515,7 +539,10 @@
   "status": "active",
   "added_at": "2026-11-18T00:00:00+08:00",
   "kyc_level": "foreign_only",
-  "utility": 0
+  "utility": 0,
+  "value_tier": "high",
+  "reputation": "disputed",
+  "backlogged": false
  },
  {
   "id": "citi-strata-elite-75k-rakuten-300",
@@ -555,7 +582,9 @@
   "last_verified": "2026-12-02",
   "added": "2026-12-02",
   "added_at": "2026-12-02T13:33:08+08:00",
-  "end": ""
+  "end": "",
+  "value_tier": "high",
+  "backlogged": false
  },
  {
   "id": "winxdvd-christmas-giveaway-2026",
@@ -589,7 +618,7 @@
   "added": "2026-12-05",
   "status": "active",
   "kyc_level": "none",
-  "utility": 2,
+  "utility": 1,
   "identity_requirement": "email",
   "residency_requirement": "none",
   "platform_requirement": [
@@ -599,7 +628,9 @@
   "funding_requirement": "none",
   "geo_restriction": [
    "GLOBAL"
-  ]
+  ],
+  "value_tier": "high",
+  "backlogged": false
  },
  {
   "id": "quote-trade-alphaleague-paper",
@@ -645,7 +676,9 @@
    "-KP",
    "-SD",
    "-SY"
-  ]
+  ],
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "boa-advantage-tiered-1000",
@@ -687,7 +720,9 @@
   "funding_requirement": "direct_deposit",
   "geo_restriction": [
    "US"
-  ]
+  ],
+  "value_tier": "high",
+  "backlogged": false
  },
  {
   "id": "aws-activate-credits",
@@ -732,7 +767,9 @@
   "funding_requirement": "none",
   "geo_restriction": [
    "GLOBAL"
-  ]
+  ],
+  "value_tier": "high",
+  "backlogged": false
  },
  {
   "id": "iflytek-spark-x26-1b-free-tokens",
@@ -768,7 +805,9 @@
   "status": "active",
   "kyc_level": "cn_ok",
   "utility": 0,
-  "dedup_key": "iflytek|ai|cn|spark-x26-1b-free-tokens"
+  "dedup_key": "iflytek|ai|cn|spark-x26-1b-free-tokens",
+  "value_tier": "high",
+  "backlogged": false
  },
  {
   "id": "jetbrains-student-pack",
@@ -800,7 +839,9 @@
   "status": "active",
   "added_at": "2026-11-18T00:00:00+08:00",
   "kyc_level": "cn_ok",
-  "utility": 0
+  "utility": 0,
+  "value_tier": "high",
+  "backlogged": false
  },
  {
   "id": "openai-academic-researchers-plus-2026",
@@ -836,7 +877,9 @@
   "kyc_level": "foreign_only",
   "kyc_note": "需海外合资格高校研究型教职/博后",
   "utility": 0,
-  "end": ""
+  "end": "",
+  "value_tier": "high",
+  "backlogged": false
  },
  {
   "id": "scotiabank-cash-bonus-bundle-1000",
@@ -880,7 +923,9 @@
   ],
   "geo_restriction": [
    "CA"
-  ]
+  ],
+  "value_tier": "high",
+  "backlogged": false
  },
  {
   "id": "westpac-altitude-qantas-black-90k",
@@ -921,7 +966,9 @@
   "utility": 0,
   "status": "active",
   "added": "2026-11-24",
-  "added_at": "2026-11-24T11:08:00+08:00"
+  "added_at": "2026-11-24T11:08:00+08:00",
+  "value_tier": "high",
+  "backlogged": false
  },
  {
   "id": "wells-fargo-everyday-checking-325",
@@ -963,7 +1010,9 @@
   "funding_requirement": "direct_deposit",
   "geo_restriction": [
    "US"
-  ]
+  ],
+  "value_tier": "high",
+  "backlogged": false
  },
  {
   "id": "truist-one-checking-500",
@@ -1004,7 +1053,9 @@
   "funding_requirement": "direct_deposit",
   "geo_restriction": [
    "US"
-  ]
+  ],
+  "value_tier": "high",
+  "backlogged": false
  },
  {
   "id": "bybit-referral-tasks",
@@ -1038,7 +1089,10 @@
   "status": "active",
   "added_at": "2026-11-19T01:20:37+08:00",
   "kyc_level": "foreign_only",
-  "utility": 0
+  "utility": 0,
+  "value_tier": "mid",
+  "reputation": "disputed",
+  "backlogged": false
  },
  {
   "id": "chatgpt-pro-business-api-credits",
@@ -1073,7 +1127,9 @@
   "added": "2026-11-19",
   "status": "active",
   "kyc_level": "none",
-  "utility": 0
+  "utility": 0,
+  "value_tier": "high",
+  "backlogged": false
  },
  {
   "id": "upcloud-blackfriday-500-trial",
@@ -1108,7 +1164,9 @@
   "added": "2026-11-24",
   "status": "active",
   "kyc_level": "none",
-  "utility": 0
+  "utility": 0,
+  "value_tier": "high",
+  "backlogged": false
  },
  {
   "id": "columbia-bank-business-checking-500",
@@ -1149,7 +1207,9 @@
    "US"
   ],
   "kyc_note": "需美国企业主体与加州网点现场办理",
-  "utility": 0
+  "utility": 0,
+  "value_tier": "high",
+  "backlogged": false
  },
  {
   "verified": true,
@@ -1189,7 +1249,9 @@
   "funding_requirement": "direct_deposit",
   "geo_restriction": [
    "US"
-  ]
+  ],
+  "value_tier": "high",
+  "backlogged": false
  },
  {
   "id": "fifth-third-momentum-checking-450",
@@ -1230,7 +1292,9 @@
   "geo_restriction": [
    "US"
   ],
-  "utility": 0
+  "utility": 0,
+  "value_tier": "high",
+  "backlogged": false
  },
  {
   "id": "wisecleaner-christmas-giveaway-2026",
@@ -1274,7 +1338,9 @@
   "funding_requirement": "none",
   "geo_restriction": [
    "GLOBAL"
-  ]
+  ],
+  "value_tier": "high",
+  "backlogged": false
  },
  {
   "id": "okx-new-user-bonus",
@@ -1308,7 +1374,10 @@
   "status": "active",
   "added_at": "2026-11-13T00:00:00+08:00",
   "kyc_level": "foreign_only",
-  "utility": 0
+  "utility": 0,
+  "value_tier": "high",
+  "reputation": "disputed",
+  "backlogged": false
  },
  {
   "id": "chroma-awards-s2-partner-credit-pack",
@@ -1358,7 +1427,9 @@
    "-IR",
    "-KP",
    "-SY"
-  ]
+  ],
+  "value_tier": "high",
+  "backlogged": false
  },
  {
   "id": "adcb-emirati-youth-ai-cashback",
@@ -1402,7 +1473,9 @@
   "funding_requirement": "min_deposit",
   "geo_restriction": [
    "AE"
-  ]
+  ],
+  "value_tier": "high",
+  "backlogged": false
  },
  {
   "id": "citizens-bank-400-checking",
@@ -1444,7 +1517,9 @@
   "funding_requirement": "direct_deposit",
   "geo_restriction": [
    "US"
-  ]
+  ],
+  "value_tier": "high",
+  "backlogged": false
  },
  {
   "id": "sofi-checking-400-direct-deposit",
@@ -1485,7 +1560,9 @@
   "funding_requirement": "direct_deposit",
   "geo_restriction": [
    "US"
-  ]
+  ],
+  "value_tier": "high",
+  "backlogged": false
  },
  {
   "id": "regions-lifegreen-checking-400",
@@ -1529,7 +1606,9 @@
   "funding_requirement": "direct_deposit",
   "geo_restriction": [
    "US"
-  ]
+  ],
+  "value_tier": "high",
+  "backlogged": false
  },
  {
   "id": "pnc-virtual-wallet-400",
@@ -1571,7 +1650,9 @@
   "funding_requirement": "direct_deposit",
   "geo_restriction": [
    "US"
-  ]
+  ],
+  "value_tier": "high",
+  "backlogged": false
  },
  {
   "id": "etrade-max-rate-checking-400",
@@ -1613,7 +1694,9 @@
   "funding_requirement": "direct_deposit",
   "geo_restriction": [
    "US"
-  ]
+  ],
+  "value_tier": "high",
+  "backlogged": false
  },
  {
   "id": "chase-total-checking-400",
@@ -1654,7 +1737,9 @@
   "funding_requirement": "direct_deposit",
   "geo_restriction": [
    "US"
-  ]
+  ],
+  "value_tier": "high",
+  "backlogged": false
  },
  {
   "id": "kiro-paid-subscribers-10k-credits-dec2026",
@@ -1700,7 +1785,9 @@
   ],
   "geo_restriction": [
    "GLOBAL"
-  ]
+  ],
+  "value_tier": "high",
+  "backlogged": false
  },
  {
   "id": "snowflake-trial-400",
@@ -1742,7 +1829,9 @@
   "funding_requirement": "none",
   "geo_restriction": [
    "GLOBAL"
-  ]
+  ],
+  "value_tier": "high",
+  "backlogged": false
  },
  {
   "id": "barclays-uk-switch-300",
@@ -1787,7 +1876,9 @@
   "funding_requirement": "direct_deposit",
   "geo_restriction": [
    "GB"
-  ]
+  ],
+  "value_tier": "high",
+  "backlogged": false
  },
  {
   "id": "mbank-ekonto-biedronka-1300",
@@ -1835,7 +1926,9 @@
   "funding_requirement": "purchase",
   "geo_restriction": [
    "PL"
-  ]
+  ],
+  "value_tier": "high",
+  "backlogged": false
  },
  {
   "id": "citic-visa-30pct-overseas-2026h2",
@@ -1874,7 +1967,9 @@
   "funding_requirement": "purchase",
   "geo_restriction": [
    "CN"
-  ]
+  ],
+  "value_tier": "high",
+  "backlogged": false
  },
  {
   "id": "amp-bank-go-welcome-bonus-150-300",
@@ -1917,7 +2012,9 @@
   "added": "2026-12-01",
   "added_at": "2026-12-01T16:40:00+08:00",
   "status": "active",
-  "dedup_key": "amp-bank|bank|au|go-welcome-bonus-150-300"
+  "dedup_key": "amp-bank|bank|au|go-welcome-bonus-150-300",
+  "value_tier": "high",
+  "backlogged": false
  },
  {
   "id": "td-bank-checking-300",
@@ -1958,7 +2055,9 @@
   "funding_requirement": "direct_deposit",
   "geo_restriction": [
    "US"
-  ]
+  ],
+  "value_tier": "high",
+  "backlogged": false
  },
  {
   "id": "amex-rewards-checking-300",
@@ -2000,7 +2099,9 @@
   "funding_requirement": "existing_card",
   "geo_restriction": [
    "US"
-  ]
+  ],
+  "value_tier": "high",
+  "backlogged": false
  },
  {
   "id": "oracle-always-free",
@@ -2034,7 +2135,9 @@
   "added_at": "2026-11-19T01:20:37+08:00",
   "source_url": "https://community.oracle.com/customerconnect/discussion/970310/oci-always-free-updated-ampere-a1-compute-allocation",
   "kyc_level": "none",
-  "utility": 1
+  "utility": 1,
+  "value_tier": "high",
+  "backlogged": false
  },
  {
   "id": "gcp-300-credit",
@@ -2067,7 +2170,9 @@
   "status": "active",
   "added_at": "2026-11-17T00:00:00+08:00",
   "kyc_level": "none",
-  "utility": 0
+  "utility": 0,
+  "value_tier": "high",
+  "backlogged": false
  },
  {
   "id": "vultr-credit",
@@ -2099,7 +2204,9 @@
   "status": "active",
   "added_at": "2026-11-13T00:00:00+08:00",
   "kyc_level": "none",
-  "utility": 0
+  "utility": 0,
+  "value_tier": "high",
+  "backlogged": false
  },
  {
   "id": "google-antigravity-science-free",
@@ -2142,7 +2249,9 @@
   "geo_restriction": [
    "GLOBAL"
   ],
-  "dedup_key": "google|ai|global|antigravity-science-free"
+  "dedup_key": "google|ai|global|antigravity-science-free",
+  "value_tier": "high",
+  "backlogged": false
  },
  {
   "id": "lovable-linkedin-premium-year",
@@ -2188,7 +2297,9 @@
    "CA",
    "AU"
   ],
-  "dedup_key": "lovable|ai|au|linkedin-premium-year"
+  "dedup_key": "lovable|ai|au|linkedin-premium-year",
+  "value_tier": "high",
+  "backlogged": false
  },
  {
   "id": "oracle-cloud-300-trial-30d",
@@ -2222,7 +2333,9 @@
   "added": "2026-11-18",
   "status": "active",
   "kyc_level": "none",
-  "utility": 0
+  "utility": 0,
+  "value_tier": "high",
+  "backlogged": false
  },
  {
   "id": "hsbc-uk-bank-account-switch-220",
@@ -2266,7 +2379,9 @@
   "funding_requirement": "min_deposit",
   "geo_restriction": [
    "GB"
-  ]
+  ],
+  "value_tier": "high",
+  "backlogged": false
  },
  {
   "id": "club-lloyds-switch-200",
@@ -2304,7 +2419,9 @@
   "residency_requirement": "local_resident",
   "geo_restriction": [
    "GB"
-  ]
+  ],
+  "value_tier": "high",
+  "backlogged": false
  },
  {
   "id": "natwest-select-switch-200",
@@ -2349,7 +2466,9 @@
   "funding_requirement": "min_deposit",
   "geo_restriction": [
    "GB"
-  ]
+  ],
+  "value_tier": "high",
+  "backlogged": false
  },
  {
   "id": "rbs-select-reward-switch-200",
@@ -2393,7 +2512,9 @@
   "funding_requirement": "min_deposit",
   "geo_restriction": [
    "GB"
-  ]
+  ],
+  "value_tier": "high",
+  "backlogged": false
  },
  {
   "id": "investengine-referral-20-200",
@@ -2434,7 +2555,9 @@
   "funding_requirement": "min_deposit",
   "geo_restriction": [
    "GB"
-  ]
+  ],
+  "value_tier": "mid",
+  "backlogged": false
  },
  {
   "id": "za-bank-mgm-welcome-2000",
@@ -2478,7 +2601,9 @@
   "funding_requirement": "min_deposit",
   "geo_restriction": [
    "HK"
-  ]
+  ],
+  "value_tier": "mid",
+  "backlogged": false
  },
  {
   "id": "docker-agentic-platform-250-sandbox-credit",
@@ -2522,7 +2647,9 @@
   "funding_requirement": "none",
   "geo_restriction": [
    "GLOBAL"
-  ]
+  ],
+  "value_tier": "high",
+  "backlogged": false
  },
  {
   "id": "coop-bank-switch-200",
@@ -2561,7 +2688,9 @@
   "funding_requirement": "min_deposit",
   "geo_restriction": [
    "GB"
-  ]
+  ],
+  "value_tier": "high",
+  "backlogged": false
  },
  {
   "id": "firmable-dev-250-credit",
@@ -2604,7 +2733,9 @@
   "funding_requirement": "none",
   "identity_requirement": "email",
   "residency_requirement": "none",
-  "vowifi": "n/a"
+  "vowifi": "n/a",
+  "value_tier": "high",
+  "backlogged": false
  },
  {
   "id": "google-ai-student",
@@ -2639,7 +2770,9 @@
   "source_url": "https://blog.google/innovation-and-ai/products/gemini-app/student-offer-google-ai/",
   "kyc_level": "cn_ok_extra",
   "utility": 0,
-  "kyc_note": "需学生认证与非大陆区账号环境"
+  "kyc_note": "需学生认证与非大陆区账号环境",
+  "value_tier": "high",
+  "backlogged": false
  },
  {
   "id": "thai-aipass-free-ai-models",
@@ -2673,7 +2806,9 @@
   "status": "active",
   "kyc_level": "foreign_only",
   "utility": 0,
-  "kyc_note": "仅泰国国籍，需 ThaID 实名"
+  "kyc_note": "仅泰国国籍，需 ThaID 实名",
+  "value_tier": "high",
+  "backlogged": false
  },
  {
   "id": "kiro-students-year-1000",
@@ -2708,7 +2843,9 @@
   "added_at": "2026-11-20T09:26:00+08:00",
   "kyc_level": "foreign_only",
   "utility": 0,
-  "kyc_note": "名单内 133 所海外院校"
+  "kyc_note": "名单内 133 所海外院校",
+  "value_tier": "high",
+  "backlogged": false
  },
  {
   "id": "wio-creators-12-months-free",
@@ -2750,7 +2887,10 @@
   ],
   "geo_restriction": [
    "AE"
-  ]
+  ],
+  "value_tier": "high",
+  "reputation": "disputed",
+  "backlogged": false
  },
  {
   "id": "nationwide-flexaccount-switch-175",
@@ -2789,7 +2929,9 @@
   "funding_requirement": "min_deposit",
   "geo_restriction": [
    "GB"
-  ]
+  ],
+  "value_tier": "high",
+  "backlogged": false
  },
  {
   "id": "visible-plus-pro-annual-225",
@@ -2851,7 +2993,9 @@
   "comm_note_en": "US number with port-in; unlimited data but hotspot capped at 15Mbps; roaming in Mexico and Canada is included, elsewhere it uses Global Pass (24 days a year on the annual plan).",
   "comm_source": "Visible官方plans/annual与visible.com/plans（2026-11-27）+ visible.com/globalpass（140国、每天2GB后降3G）",
   "comm_verified": "2026-11-27",
-  "cn_usable": false
+  "cn_usable": false,
+  "value_tier": "high",
+  "backlogged": false
  },
  {
   "id": "ahamo-stella-ai-set-discount",
@@ -2885,7 +3029,9 @@
   "added": "2026-11-27",
   "added_at": "2026-11-27T17:02:00+08:00",
   "kyc_level": "none",
-  "utility": 0
+  "utility": 0,
+  "value_tier": "high",
+  "backlogged": false
  },
  {
   "id": "qoder-research-program-20000",
@@ -2929,7 +3075,9 @@
   "geo_restriction": [
    "GLOBAL"
   ],
-  "utility": 0
+  "utility": 0,
+  "value_tier": "high",
+  "backlogged": false
  },
  {
   "id": "onepay-50-signup-bonus",
@@ -2975,7 +3123,9 @@
   "funding_requirement": "direct_deposit",
   "geo_restriction": [
    "US"
-  ]
+  ],
+  "value_tier": "high",
+  "backlogged": false
  },
  {
   "id": "consorsbank-girokonto-200",
@@ -3022,7 +3172,9 @@
   "funding_requirement": "min_deposit",
   "geo_restriction": [
    "DE"
-  ]
+  ],
+  "value_tier": "high",
+  "backlogged": false
  },
  {
   "id": "netspend-200-dd-400",
@@ -3064,7 +3216,10 @@
   "funding_requirement": "direct_deposit",
   "geo_restriction": [
    "US"
-  ]
+  ],
+  "value_tier": "high",
+  "reputation": "disputed",
+  "backlogged": false
  },
  {
   "id": "github-student-pack",
@@ -3096,7 +3251,9 @@
   "status": "active",
   "added_at": "2026-11-15T00:00:00+08:00",
   "kyc_level": "cn_ok",
-  "utility": 0
+  "utility": 0,
+  "value_tier": "high",
+  "backlogged": false
  },
  {
   "id": "rakuten-alliant-checking-200",
@@ -3138,7 +3295,9 @@
   "funding_requirement": "direct_deposit",
   "geo_restriction": [
    "US"
-  ]
+  ],
+  "value_tier": "high",
+  "backlogged": false
  },
  {
   "id": "deepgram-200-free-credit",
@@ -3171,7 +3330,9 @@
   "status": "active",
   "added_at": "2026-11-19T03:32:43+08:00",
   "kyc_level": "none",
-  "utility": 0
+  "utility": 0,
+  "value_tier": "high",
+  "backlogged": false
  },
  {
   "id": "alibabacloud-intl-200-credit",
@@ -3206,7 +3367,9 @@
   "status": "active",
   "added_at": "2026-11-21T06:38:00+08:00",
   "kyc_level": "none",
-  "utility": 0
+  "utility": 0,
+  "value_tier": "high",
+  "backlogged": false
  },
  {
   "id": "aws-free-tier-200-credits",
@@ -3242,7 +3405,9 @@
   "added_at": "2026-11-18T12:00:00+08:00",
   "status": "active",
   "kyc_level": "none",
-  "utility": 0
+  "utility": 0,
+  "value_tier": "high",
+  "backlogged": false
  },
  {
   "id": "azure-free-account-200",
@@ -3278,7 +3443,9 @@
   "added_at": "2026-11-18T12:00:00+08:00",
   "status": "active",
   "kyc_level": "none",
-  "utility": 0
+  "utility": 0,
+  "value_tier": "high",
+  "backlogged": false
  },
  {
   "id": "qoder-developer-pass-ultra",
@@ -3312,7 +3479,9 @@
   "added": "2026-11-27",
   "added_at": "2026-11-27T16:58:00+08:00",
   "kyc_level": "none",
-  "utility": 0
+  "utility": 0,
+  "value_tier": "high",
+  "backlogged": false
  },
  {
   "id": "daytona-200-free-compute",
@@ -3347,7 +3516,9 @@
   "status": "active",
   "kyc_level": "none",
   "utility": 0,
-  "geo_restriction": []
+  "geo_restriction": [],
+  "value_tier": "high",
+  "backlogged": false
  },
  {
   "id": "fidelity-uk-refer-100-amazon",
@@ -3387,7 +3558,9 @@
   "funding_requirement": "min_deposit",
   "geo_restriction": [
    "GB"
-  ]
+  ],
+  "value_tier": "high",
+  "backlogged": false
  },
  {
   "id": "robinhood-uk-free-stock",
@@ -3431,7 +3604,9 @@
   "funding_requirement": "min_deposit",
   "geo_restriction": [
    "GB"
-  ]
+  ],
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "amd-ai-developer-program-credits",
@@ -3464,7 +3639,9 @@
   "status": "active",
   "added_at": "2026-11-19T11:52:23+08:00",
   "kyc_level": "none",
-  "utility": 0
+  "utility": 0,
+  "value_tier": "high",
+  "backlogged": false
  },
  {
   "id": "reducto-150-free-usage",
@@ -3497,7 +3674,9 @@
   "status": "active",
   "kyc_level": "none",
   "utility": 0,
-  "end": ""
+  "end": "",
+  "value_tier": "high",
+  "backlogged": false
  },
  {
   "id": "ymobile-yahoo-store-benefits",
@@ -3558,7 +3737,9 @@
   "geo_restriction": [
    "JP"
   ],
-  "cn_usable": true
+  "cn_usable": true,
+  "value_tier": "mid",
+  "backlogged": false
  },
  {
   "id": "bybit-eu-card-welcome-120",
@@ -3605,7 +3786,10 @@
   "geo_restriction": [
    "EEA",
    "-MT"
-  ]
+  ],
+  "value_tier": "mid",
+  "reputation": "disputed",
+  "backlogged": false
  },
  {
   "id": "quilter-invest-isa-100",
@@ -3644,7 +3828,9 @@
   "geo_restriction": [
    "GB"
   ],
-  "end": ""
+  "end": "",
+  "value_tier": "high",
+  "backlogged": false
  },
  {
   "id": "uq-mobile-sim-debut-20000",
@@ -3704,7 +3890,9 @@
   "geo_restriction": [
    "JP"
   ],
-  "cn_usable": true
+  "cn_usable": true,
+  "value_tier": "high",
+  "backlogged": false
  },
  {
   "id": "ahamo-mnp-20000-points",
@@ -3764,7 +3952,9 @@
   "geo_restriction": [
    "JP"
   ],
-  "cn_usable": true
+  "cn_usable": true,
+  "value_tier": "high",
+  "backlogged": false
  },
  {
   "id": "freetrade-free-share-10-100",
@@ -3809,7 +3999,9 @@
   "funding_requirement": "min_deposit",
   "geo_restriction": [
    "GB"
-  ]
+  ],
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "raisin-uk-refer-friend-100",
@@ -3849,7 +4041,9 @@
   "funding_requirement": "min_deposit",
   "geo_restriction": [
    "GB"
-  ]
+  ],
+  "value_tier": "high",
+  "backlogged": false
  },
  {
   "id": "tide-business-referral-100",
@@ -3893,7 +4087,9 @@
   "funding_requirement": "purchase",
   "geo_restriction": [
    "GB"
-  ]
+  ],
+  "value_tier": "high",
+  "backlogged": false
  },
  {
   "id": "nebius-builder-program-credits",
@@ -3927,7 +4123,9 @@
   "status": "active",
   "kyc_level": "none",
   "utility": 1,
-  "dedup_key": "nebius|ai|global|builder-program-credits"
+  "dedup_key": "nebius|ai|global|builder-program-credits",
+  "value_tier": "high",
+  "backlogged": false
  },
  {
   "id": "hellomobile-foreigner-180k-naverpay",
@@ -3987,7 +4185,9 @@
   "geo_restriction": [
    "KR"
   ],
-  "cn_usable": false
+  "cn_usable": false,
+  "value_tier": "high",
+  "backlogged": false
  },
  {
   "id": "tencent-cloudbase-miniprogram-ai-pack",
@@ -4031,7 +4231,9 @@
   ],
   "geo_restriction": [
    "CN"
-  ]
+  ],
+  "value_tier": "high",
+  "backlogged": false
  },
  {
   "id": "notion-education",
@@ -4063,7 +4265,9 @@
   "status": "active",
   "added_at": "2026-11-13T00:00:00+08:00",
   "kyc_level": "none",
-  "utility": 0
+  "utility": 0,
+  "value_tier": "high",
+  "backlogged": false
  },
  {
   "id": "google-ai-studio-monthly-credits",
@@ -4097,7 +4301,9 @@
   "added": "2026-11-20",
   "status": "active",
   "kyc_level": "none",
-  "utility": 0
+  "utility": 0,
+  "value_tier": "high",
+  "backlogged": false
  },
  {
   "id": "zed-student-pro-1y",
@@ -4130,7 +4336,9 @@
   "added": "2026-11-24",
   "status": "active",
   "kyc_level": "none",
-  "utility": 0
+  "utility": 0,
+  "value_tier": "high",
+  "backlogged": false
  },
  {
   "id": "autoclaw-new-user-200m-tokens",
@@ -4167,7 +4375,9 @@
   "utility": 0,
   "geo_restriction": [
    "CN"
-  ]
+  ],
+  "value_tier": "high",
+  "backlogged": false
  },
  {
   "id": "linemo-perplexity-pro-6m-free",
@@ -4209,7 +4419,10 @@
   ],
   "geo_restriction": [
    "JP"
-  ]
+  ],
+  "value_tier": "high",
+  "utility": 0,
+  "backlogged": false
  },
  {
   "id": "mistral-pro-education-student",
@@ -4243,7 +4456,9 @@
   "added_at": "2026-11-27T15:52:00+08:00",
   "added": "2026-11-27",
   "kyc_level": "cn_ok",
-  "utility": 0
+  "utility": 0,
+  "value_tier": "high",
+  "backlogged": false
  },
  {
   "id": "maxlayer-100-credit-free",
@@ -4287,7 +4502,9 @@
   ],
   "geo_restriction": [
    "GLOBAL"
-  ]
+  ],
+  "value_tier": "high",
+  "backlogged": false
  },
  {
   "id": "modelscope-amd-100h-gpu",
@@ -4321,7 +4538,9 @@
   "status": "active",
   "added_at": "2026-11-19T07:58:34+08:00",
   "kyc_level": "cn_ok",
-  "utility": 0
+  "utility": 0,
+  "value_tier": "high",
+  "backlogged": false
  },
  {
   "id": "ethena-pay-virtual-visa-4pct",
@@ -4354,7 +4573,9 @@
   "added": "2026-11-19",
   "status": "active",
   "kyc_level": "cn_ok_extra",
-  "utility": 0
+  "utility": 0,
+  "value_tier": "high",
+  "backlogged": false
  },
  {
   "id": "schwab-referral-brokerage-1000",
@@ -4394,7 +4615,9 @@
   "funding_requirement": "min_deposit",
   "geo_restriction": [
    "US"
-  ]
+  ],
+  "value_tier": "high",
+  "backlogged": false
  },
  {
   "id": "chatgpt-business-plugin-credits",
@@ -4429,7 +4652,9 @@
   "status": "active",
   "added_at": "2026-11-20T03:35:00+08:00",
   "kyc_level": "none",
-  "utility": 0
+  "utility": 0,
+  "value_tier": "high",
+  "backlogged": false
  },
  {
   "id": "codex-students-100",
@@ -4464,7 +4689,9 @@
   "status": "active",
   "kyc_level": "foreign_only",
   "utility": 0,
-  "kyc_note": "仅美/加在读学生"
+  "kyc_note": "仅美/加在读学生",
+  "value_tier": "high",
+  "backlogged": false
  },
  {
   "id": "upsolve-free-1000-credits",
@@ -4499,7 +4726,9 @@
   "added": "2026-11-20",
   "status": "active",
   "kyc_level": "none",
-  "utility": 0
+  "utility": 0,
+  "value_tier": "high",
+  "backlogged": false
  },
  {
   "id": "azure-for-students-100",
@@ -4534,7 +4763,9 @@
   "added": "2026-11-21",
   "status": "active",
   "kyc_level": "cn_ok",
-  "utility": 0
+  "utility": 0,
+  "value_tier": "high",
+  "backlogged": false
  },
  {
   "id": "claude-max-monthly-api-credits",
@@ -4577,7 +4808,9 @@
   "geo_restriction": [
    "GLOBAL"
   ],
-  "dedup_key": "anthropic|ai|global|claude-max-monthly-api-credits"
+  "dedup_key": "anthropic|ai|global|claude-max-monthly-api-credits",
+  "value_tier": "high",
+  "backlogged": false
  },
  {
   "id": "akamai-linode-100-credit",
@@ -4612,7 +4845,9 @@
   "status": "active",
   "kyc_level": "none",
   "utility": 0,
-  "dedup_key": "akamai|cloud|global|linode-100-credit"
+  "dedup_key": "akamai|cloud|global|linode-100-credit",
+  "value_tier": "high",
+  "backlogged": false
  },
  {
   "id": "viktor-code-100-credits",
@@ -4647,7 +4882,9 @@
   "added": "2026-11-25",
   "status": "active",
   "kyc_level": "none",
-  "utility": 0
+  "utility": 0,
+  "value_tier": "high",
+  "backlogged": false
  },
  {
   "id": "e2b-hobby-100-sandbox-credits",
@@ -4682,7 +4919,9 @@
   "status": "active",
   "kyc_level": "none",
   "utility": 0,
-  "geo_restriction": []
+  "geo_restriction": [],
+  "value_tier": "high",
+  "backlogged": false
  },
  {
   "id": "isaacus-100-api-credits",
@@ -4724,7 +4963,9 @@
   "geo_restriction": [
    "GLOBAL"
   ],
-  "dedup_key": "isaacus|ai|global|100-api-credits"
+  "dedup_key": "isaacus|ai|global|100-api-credits",
+  "value_tier": "high",
+  "backlogged": false
  },
  {
   "id": "youcom-api-100-credits",
@@ -4757,7 +4998,9 @@
   "kyc_level": "none",
   "utility": 0,
   "added_at": "2026-12-06T16:48:43+08:00",
-  "dedup_key": "you-com|ai|global|api-100-credits"
+  "dedup_key": "you-com|ai|global|api-100-credits",
+  "value_tier": "high",
+  "backlogged": false
  },
  {
   "id": "shopify-uk-1-pound-3-months",
@@ -4791,7 +5034,9 @@
   "added": "2026-11-21",
   "status": "active",
   "kyc_level": "cn_ok_extra",
-  "utility": 0
+  "utility": 0,
+  "value_tier": "mid",
+  "backlogged": false
  },
  {
   "id": "amazon-prime-young-adults",
@@ -4824,7 +5069,9 @@
   "status": "active",
   "added_at": "2026-11-19T02:16:53+08:00",
   "kyc_level": "foreign_only",
-  "utility": 0
+  "utility": 0,
+  "value_tier": "mid",
+  "backlogged": false
  },
  {
   "id": "uq-oyakouenwari-1100",
@@ -4884,7 +5131,9 @@
   "geo_restriction": [
    "JP"
   ],
-  "cn_usable": true
+  "cn_usable": true,
+  "value_tier": "mid",
+  "backlogged": false
  },
  {
   "id": "ymobile-parent-child-discount",
@@ -4943,7 +5192,9 @@
   "geo_restriction": [
    "JP"
   ],
-  "cn_usable": true
+  "cn_usable": true,
+  "value_tier": "mid",
+  "backlogged": false
  },
  {
   "id": "rakuten-mobile-mikitani-13000",
@@ -4989,7 +5240,9 @@
   "geo_restriction": [
    "JP"
   ],
-  "cn_usable": false
+  "cn_usable": false,
+  "value_tier": "mid",
+  "backlogged": false
  },
  {
   "id": "tencent-lighthouse-4c4g-109",
@@ -5023,7 +5276,9 @@
   "added": "2026-11-20",
   "added_at": "2026-11-20T09:28:40+08:00",
   "kyc_level": "cn_ok",
-  "utility": 0
+  "utility": 0,
+  "value_tier": "mid",
+  "backlogged": false
  },
  {
   "id": "chong-hing-rao-500-hk2026",
@@ -5067,7 +5322,9 @@
   "funding_requirement": "min_deposit",
   "geo_restriction": [
    "HK"
-  ]
+  ],
+  "value_tier": "mid",
+  "backlogged": false
  },
  {
   "id": "wise-invite",
@@ -5107,7 +5364,9 @@
    "EEA",
    "GB"
   ],
-  "residency_requirement": "local_address"
+  "residency_requirement": "local_address",
+  "value_tier": "mid",
+  "backlogged": false
  },
  {
   "id": "icbc-global-travel-plus-2pct",
@@ -5149,7 +5408,9 @@
   "funding_requirement": "purchase",
   "geo_restriction": [
    "CN"
-  ]
+  ],
+  "value_tier": "mid",
+  "backlogged": false
  },
  {
   "id": "amazon-prime-uk-young-adults-6m",
@@ -5183,7 +5444,9 @@
   "added": "2026-11-21",
   "status": "active",
   "kyc_level": "foreign_only",
-  "utility": 0
+  "utility": 0,
+  "value_tier": "mid",
+  "backlogged": false
  },
  {
   "id": "cyberghost-120-cashback",
@@ -5218,7 +5481,9 @@
   "status": "active",
   "added_at": "2026-11-22T14:14:05+08:00",
   "added": "2026-11-22",
-  "dedup_key": "cyberghost|software|us|120-cashback"
+  "dedup_key": "cyberghost|software|us|120-cashback",
+  "value_tier": "mid",
+  "backlogged": false
  },
  {
   "id": "surfshark-rakuten-100-cashback",
@@ -5260,7 +5525,9 @@
   ],
   "platform_requirement": [
    "web"
-  ]
+  ],
+  "value_tier": "mid",
+  "backlogged": false
  },
  {
   "id": "att-us-free-trial-30d",
@@ -5325,7 +5592,9 @@
   "geo_restriction": [
    "US"
   ],
-  "cn_usable": false
+  "cn_usable": false,
+  "value_tier": "mid",
+  "backlogged": false
  },
  {
   "id": "chase-uk-referral-50",
@@ -5370,7 +5639,9 @@
   "funding_requirement": "min_deposit",
   "geo_restriction": [
    "GB"
-  ]
+  ],
+  "value_tier": "mid",
+  "backlogged": false
  },
  {
   "id": "chip-uk-referral-50",
@@ -5414,7 +5685,9 @@
   "funding_requirement": "min_deposit",
   "geo_restriction": [
    "GB"
-  ]
+  ],
+  "value_tier": "mid",
+  "backlogged": false
  },
  {
   "id": "wealthify-referral-50",
@@ -5454,7 +5727,9 @@
   "funding_requirement": "min_deposit",
   "geo_restriction": [
    "GB"
-  ]
+  ],
+  "value_tier": "mid",
+  "backlogged": false
  },
  {
   "id": "pia-130-cashback",
@@ -5489,7 +5764,9 @@
   "status": "active",
   "added_at": "2026-11-22T14:14:05+08:00",
   "added": "2026-11-22",
-  "dedup_key": "pia|software|us|130-cashback"
+  "dedup_key": "pia|software|us|130-cashback",
+  "value_tier": "mid",
+  "backlogged": false
  },
  {
   "id": "google-ai-pro-coursera-3m",
@@ -5525,7 +5802,9 @@
   "status": "active",
   "kyc_level": "none",
   "utility": 0,
-  "dedup_key": "google|ai|global|ai-pro-coursera-3m"
+  "dedup_key": "google|ai|global|ai-pro-coursera-3m",
+  "value_tier": "mid",
+  "backlogged": false
  },
  {
   "id": "xiaomi-india-google-ai-pro-3m",
@@ -5559,7 +5838,9 @@
   "status": "active",
   "added_at": "2026-11-19T03:23:12+08:00",
   "kyc_level": "none",
-  "utility": 0
+  "utility": 0,
+  "value_tier": "mid",
+  "backlogged": false
  },
  {
   "id": "asus-google-ai-pro-3m",
@@ -5594,7 +5875,9 @@
   "status": "active",
   "added_at": "2026-11-29T18:50:03+08:00",
   "kyc_level": "none",
-  "utility": 0
+  "utility": 0,
+  "value_tier": "mid",
+  "backlogged": false
  },
  {
   "id": "zalando-plus-spotify-duolingo",
@@ -5628,7 +5911,9 @@
   "added_at": "2026-11-19T05:49:57+08:00",
   "source_url": "https://corporate.zalando.com/en/technology/fashion-speaks-many-languages-zalando-plus-teams-duolingo",
   "kyc_level": "none",
-  "utility": 0
+  "utility": 0,
+  "value_tier": "mid",
+  "backlogged": false
  },
  {
   "id": "vercel-ai-gateway-5-monthly",
@@ -5661,7 +5946,9 @@
   "added": "2026-11-20",
   "status": "active",
   "kyc_level": "none",
-  "utility": 0
+  "utility": 0,
+  "value_tier": "mid",
+  "backlogged": false
  },
  {
   "id": "nodeseek-legend-sg-2c2g-secondhand",
@@ -5695,7 +5982,9 @@
   "added_at": "2026-11-20T23:16:00+08:00",
   "added": "2026-11-20",
   "kyc_level": "none",
-  "utility": 0
+  "utility": 0,
+  "value_tier": "mid",
+  "backlogged": false
  },
  {
   "id": "simba-16-recharge-roamfree-500",
@@ -5743,7 +6032,9 @@
   "geo_restriction": [
    "SG"
   ],
-  "cn_usable": true
+  "cn_usable": true,
+  "value_tier": "mid",
+  "backlogged": false
  },
  {
   "id": "freeai-free-tokens-30k-daily",
@@ -5785,7 +6076,9 @@
   "funding_requirement": "none",
   "geo_restriction": [
    "GLOBAL"
-  ]
+  ],
+  "value_tier": "mid",
+  "backlogged": false
  },
  {
   "id": "ecos-trial-mining-s21xp-30d",
@@ -5826,7 +6119,10 @@
   "geo_restriction": [
    "GLOBAL"
   ],
-  "utility": 0
+  "utility": 0,
+  "value_tier": "mid",
+  "reputation": "poor",
+  "backlogged": false
  },
  {
   "id": "paradev-pro-bfcm2026-90d",
@@ -5871,7 +6167,9 @@
   "identity_requirement": "email",
   "geo_restriction": [
    "GLOBAL"
-  ]
+  ],
+  "value_tier": "mid",
+  "backlogged": false
  },
  {
   "id": "solid-card-referral-10-60",
@@ -5924,7 +6222,9 @@
    "-RU",
    "-TR",
    "-VN"
-  ]
+  ],
+  "value_tier": "mid",
+  "backlogged": false
  },
  {
   "id": "surfshark-cashbackxl-100-nl",
@@ -5966,7 +6266,9 @@
   "platform_requirement": [],
   "geo_restriction": [
    "NL"
-  ]
+  ],
+  "value_tier": "mid",
+  "backlogged": false
  },
  {
   "id": "lemfi-eu-referral-50",
@@ -6012,7 +6314,10 @@
   "funding_requirement": "min_deposit",
   "geo_restriction": [
    "EEA"
-  ]
+  ],
+  "value_tier": "low",
+  "reputation": "disputed",
+  "backlogged": false
  },
  {
   "id": "chatgpt-student-credits-fr",
@@ -6046,7 +6351,9 @@
   "status": "active",
   "kyc_level": "foreign_only",
   "utility": 0,
-  "kyc_note": "仅法国在读学生"
+  "kyc_note": "仅法国在读学生",
+  "value_tier": "mid",
+  "backlogged": false
  },
  {
   "id": "sony-bank-wallet-ps-8000",
@@ -6086,7 +6393,9 @@
   "funding_requirement": "min_deposit",
   "geo_restriction": [
    "JP"
-  ]
+  ],
+  "value_tier": "mid",
+  "backlogged": false
  },
  {
   "id": "purevpn-130-cashback-topcashback-au",
@@ -6127,7 +6436,9 @@
   "geo_restriction": [
    "AU"
   ],
-  "utility": 0
+  "utility": 0,
+  "value_tier": "mid",
+  "backlogged": false
  },
  {
   "id": "remitly-us-global-card",
@@ -6169,7 +6480,9 @@
   "funding_requirement": "direct_deposit",
   "geo_restriction": [
    "US"
-  ]
+  ],
+  "value_tier": "mid",
+  "backlogged": false
  },
  {
   "id": "opencsg-newuser-30-token-voucher",
@@ -6210,7 +6523,9 @@
   "geo_restriction": [
    "CN"
   ],
-  "dedup_key": "opencsg|ai|cn|newuser-30-token-voucher"
+  "dedup_key": "opencsg|ai|cn|newuser-30-token-voucher",
+  "value_tier": "mid",
+  "backlogged": false
  },
  {
   "id": "trust-bank-sg-refer-and-earn",
@@ -6255,7 +6570,9 @@
   "geo_restriction": [
    "SG"
   ],
-  "utility": 0
+  "utility": 0,
+  "value_tier": "mid",
+  "backlogged": false
  },
  {
   "id": "klarna-uk-card-referral-40-10",
@@ -6296,7 +6613,9 @@
   "last_verified": "2026-12-02",
   "added": "2026-12-02",
   "added_at": "2026-12-02T13:33:08+08:00",
-  "end": ""
+  "end": "",
+  "value_tier": "mid",
+  "backlogged": false
  },
  {
   "id": "revolut-referral",
@@ -6345,7 +6664,9 @@
    "GB",
    "SG",
    "US"
-  ]
+  ],
+  "value_tier": "mid",
+  "backlogged": false
  },
  {
   "id": "worldremit-quidco-uk-cashback",
@@ -6387,7 +6708,10 @@
   "funding_requirement": "min_deposit",
   "geo_restriction": [
    "GB"
-  ]
+  ],
+  "value_tier": "mid",
+  "reputation": "disputed",
+  "backlogged": false
  },
  {
   "id": "lemfi-uk-referral-50",
@@ -6432,7 +6756,10 @@
   "funding_requirement": "min_deposit",
   "geo_restriction": [
    "GB"
-  ]
+  ],
+  "value_tier": "low",
+  "reputation": "disputed",
+  "backlogged": false
  },
  {
   "id": "ig-uk-refer-free-share-1000",
@@ -6470,7 +6797,9 @@
   "funding_requirement": "min_deposit",
   "geo_restriction": [
    "GB"
-  ]
+  ],
+  "value_tier": "mid",
+  "backlogged": false
  },
  {
   "id": "sspace-30day-max-trial",
@@ -6505,7 +6834,9 @@
   "status": "active",
   "added_at": "2026-11-20T03:35:00+08:00",
   "kyc_level": "none",
-  "utility": 0
+  "utility": 0,
+  "value_tier": "mid",
+  "backlogged": false
  },
  {
   "id": "lindy-50-free-credits",
@@ -6538,7 +6869,9 @@
   "status": "active",
   "kyc_level": "none",
   "utility": 0,
-  "end": ""
+  "end": "",
+  "value_tier": "mid",
+  "backlogged": false
  },
  {
   "id": "raksmart-black-friday-2026-vps",
@@ -6572,7 +6905,9 @@
   "added_at": "2026-11-20T23:08:00+08:00",
   "added": "2026-11-20",
   "kyc_level": "none",
-  "utility": 0
+  "utility": 0,
+  "value_tier": "mid",
+  "backlogged": false
  },
  {
   "id": "rime-free-50-monthly",
@@ -6606,7 +6941,9 @@
   "added": "2026-11-21",
   "status": "active",
   "kyc_level": "none",
-  "utility": 0
+  "utility": 0,
+  "value_tier": "mid",
+  "backlogged": false
  },
  {
   "id": "arena-ai-50-starter-credits",
@@ -6647,7 +6984,9 @@
   ],
   "geo_restriction": [
    "GLOBAL"
-  ]
+  ],
+  "value_tier": "mid",
+  "backlogged": false
  },
  {
   "id": "rarecloud-black-friday-2026",
@@ -6689,7 +7028,9 @@
   "identity_requirement": "email",
   "geo_restriction": [
    "EU"
-  ]
+  ],
+  "value_tier": "mid",
+  "backlogged": false
  },
  {
   "id": "tmobile-trial-30d",
@@ -6750,7 +7091,9 @@
   "dedup_key": "tmobile|esim|us|trial-30d",
   "vowifi": "unknown",
   "added_at": "2026-11-27T21:22:16+08:00",
-  "cn_usable": false
+  "cn_usable": false,
+  "value_tier": "mid",
+  "backlogged": false
  },
  {
   "id": "northwest-free-identity-domain",
@@ -6796,7 +7139,9 @@
   "funding_requirement": "card",
   "identity_requirement": "email",
   "residency_requirement": "none",
-  "vowifi": "n/a"
+  "vowifi": "n/a",
+  "value_tier": "mid",
+  "backlogged": false
  },
  {
   "id": "gladia-50-eur-credit",
@@ -6837,7 +7182,9 @@
   "last_verified": "2026-12-02",
   "added": "2026-12-02",
   "added_at": "2026-12-02T10:25:00+08:00",
-  "status": "active"
+  "status": "active",
+  "value_tier": "mid",
+  "backlogged": false
  },
  {
   "id": "racknerd-adminbolt-100-free-vps",
@@ -6879,7 +7226,9 @@
   ],
   "geo_restriction": [
    "US"
-  ]
+  ],
+  "value_tier": "mid",
+  "backlogged": false
  },
  {
   "id": "nodeseek-racknerd-5c6g-secondhand",
@@ -6913,7 +7262,9 @@
   "added_at": "2026-11-21T01:58:00+08:00",
   "added": "2026-11-21",
   "kyc_level": "none",
-  "utility": 0
+  "utility": 0,
+  "value_tier": "mid",
+  "backlogged": false
  },
  {
   "id": "starryblu-60sgd-signup",
@@ -6958,7 +7309,10 @@
   "phone_requirement": "any_number",
   "geo_restriction": [
    "GLOBAL"
-  ]
+  ],
+  "value_tier": "mid",
+  "reputation": "disputed",
+  "backlogged": false
  },
  {
   "id": "contabo-black-friday-2026",
@@ -6992,7 +7346,9 @@
   "added": "2026-11-24",
   "added_at": "2026-11-24T11:05:00+08:00",
   "kyc_level": "none",
-  "utility": 0
+  "utility": 0,
+  "value_tier": "mid",
+  "backlogged": false
  },
  {
   "id": "aliyun-yungongkaiwu-300",
@@ -7025,7 +7381,9 @@
   "status": "active",
   "added_at": "2026-11-19T02:16:53+08:00",
   "kyc_level": "cn_ok",
-  "utility": 0
+  "utility": 0,
+  "value_tier": "mid",
+  "backlogged": false
  },
  {
   "id": "unicom-esim-xianxian-2026",
@@ -7085,7 +7443,9 @@
   "geo_restriction": [
    "CN"
   ],
-  "cn_usable": true
+  "cn_usable": true,
+  "value_tier": "mid",
+  "backlogged": false
  },
  {
   "id": "articul8-bivia-1b-tokens",
@@ -7127,7 +7487,9 @@
   "geo_restriction": [
    "GLOBAL"
   ],
-  "dedup_key": "articul8|ai|global|bivia-1b-tokens"
+  "dedup_key": "articul8|ai|global|bivia-1b-tokens",
+  "value_tier": "mid",
+  "backlogged": false
  },
  {
   "id": "perplexity-nvidia-rtx",
@@ -7159,7 +7521,9 @@
   "status": "active",
   "added_at": "2026-11-18T00:00:00+08:00",
   "kyc_level": "none",
-  "utility": 0
+  "utility": 0,
+  "value_tier": "mid",
+  "backlogged": false
  },
  {
   "id": "youtrip-my-beta-3pct-cashback",
@@ -7205,7 +7569,9 @@
   ],
   "geo_restriction": [
    "MY"
-  ]
+  ],
+  "value_tier": "mid",
+  "backlogged": false
  },
  {
   "id": "verizon-free-trial-30d",
@@ -7266,7 +7632,9 @@
   "geo_restriction": [
    "US"
   ],
-  "cn_usable": false
+  "cn_usable": false,
+  "value_tier": "mid",
+  "backlogged": false
  },
  {
   "id": "exa-api-40-credits-codes",
@@ -7299,7 +7667,9 @@
   "status": "active",
   "kyc_level": "none",
   "utility": 0,
-  "end": ""
+  "end": "",
+  "value_tier": "mid",
+  "backlogged": false
  },
  {
   "id": "vodafone-de-try-for-free-esim",
@@ -7354,7 +7724,9 @@
   "geo_restriction": [
    "DE"
   ],
-  "cn_usable": false
+  "cn_usable": false,
+  "value_tier": "mid",
+  "backlogged": false
  },
  {
   "id": "amazon-music-unlimited-3m-free",
@@ -7388,7 +7760,9 @@
   "added": "2026-11-20",
   "added_at": "2026-11-20T09:27:00+08:00",
   "kyc_level": "none",
-  "utility": 0
+  "utility": 0,
+  "value_tier": "mid",
+  "backlogged": false
  },
  {
   "id": "oaknorth-referral-30",
@@ -7428,7 +7802,9 @@
   "funding_requirement": "min_deposit",
   "geo_restriction": [
    "GB"
-  ]
+  ],
+  "value_tier": "mid",
+  "backlogged": false
  },
  {
   "id": "lloyds-uk-refer-friend-30",
@@ -7471,7 +7847,9 @@
   ],
   "geo_restriction": [
    "GB"
-  ]
+  ],
+  "value_tier": "mid",
+  "backlogged": false
  },
  {
   "id": "ctexcel-uk-bf-half-6m",
@@ -7533,7 +7911,9 @@
   "comm_note_en": "Shared UK and mainland China data, with 5GB of the 22GB usable in Europe; in the mainland, incoming SMS is free, outgoing SMS costs GBP 0.1 and calls GBP 0.2 a minute; first activation needs a UK/EU network or WiFi Calling.",
   "comm_source": "CTExcel 官方订购页（2026-11-26）+ SimDirs CTExcel UK 评测（2026-09-25：保号、漫游、激活口径）+ NodeSeek post-662295 激活教程",
   "comm_verified": "2026-11-26",
-  "cn_usable": true
+  "cn_usable": true,
+  "value_tier": "mid",
+  "backlogged": false
  },
  {
   "id": "ymobile-sim-trial-two-months-free",
@@ -7595,7 +7975,9 @@
   "geo_restriction": [
    "JP"
   ],
-  "cn_usable": false
+  "cn_usable": false,
+  "value_tier": "mid",
+  "backlogged": false
  },
  {
   "id": "revolut-mobile-ireland",
@@ -7657,7 +8039,9 @@
   "geo_restriction": [
    "IE"
   ],
-  "cn_usable": false
+  "cn_usable": false,
+  "value_tier": "mid",
+  "backlogged": false
  },
  {
   "id": "panstarcloud-festival-de-hk-annual",
@@ -7691,7 +8075,9 @@
   "status": "active",
   "added_at": "2026-11-28T15:20:00+08:00",
   "kyc_level": "none",
-  "utility": 0
+  "utility": 0,
+  "value_tier": "mid",
+  "backlogged": false
  },
  {
   "id": "holafly-always-on-1gb-monthly",
@@ -7756,7 +8142,9 @@
    "GLOBAL"
   ],
   "cn_usable": true,
-  "dedup_key": "holafly|esim|global|always-on-1gb-monthly"
+  "dedup_key": "holafly|esim|global|always-on-1gb-monthly",
+  "value_tier": "mid",
+  "backlogged": false
  },
  {
   "id": "makefun-ai-agent-bounties-usdc",
@@ -7790,7 +8178,9 @@
   "added": "2026-11-21",
   "status": "active",
   "kyc_level": "none",
-  "utility": 0
+  "utility": 0,
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "paypal-uk-25-invite",
@@ -7829,7 +8219,9 @@
   "funding_requirement": "purchase",
   "geo_restriction": [
    "GB"
-  ]
+  ],
+  "value_tier": "mid",
+  "backlogged": false
  },
  {
   "id": "tsb-uk-25-amazon-gift-card",
@@ -7870,7 +8262,9 @@
   "funding_requirement": "purchase",
   "geo_restriction": [
    "GB"
-  ]
+  ],
+  "value_tier": "mid",
+  "backlogged": false
  },
  {
   "id": "satispay-alba35-35-bonus",
@@ -7918,7 +8312,9 @@
    "IT",
    "DE"
   ],
-  "utility": 0
+  "utility": 0,
+  "value_tier": "mid",
+  "backlogged": false
  },
  {
   "id": "inception-mercury-100m-free-tokens",
@@ -7951,7 +8347,9 @@
   "added": "2026-11-20",
   "status": "active",
   "kyc_level": "none",
-  "utility": 0
+  "utility": 0,
+  "value_tier": "mid",
+  "backlogged": false
  },
  {
   "id": "ultrapic-pro-plus-5000-credits",
@@ -7994,7 +8392,9 @@
   "geo_restriction": [
    "GLOBAL"
   ],
-  "dedup_key": "ultrapic|software|global|pro-plus-5000-credits"
+  "dedup_key": "ultrapic|software|global|pro-plus-5000-credits",
+  "value_tier": "mid",
+  "backlogged": false
  },
  {
   "id": "krungthai-wealth-gother-esim-10gb",
@@ -8061,7 +8461,9 @@
    "HK",
    "TW"
   ],
-  "cn_usable": true
+  "cn_usable": true,
+  "value_tier": "mid",
+  "backlogged": false
  },
  {
   "id": "alrajhi-gigsky-free-unlimited-esim",
@@ -8106,7 +8508,9 @@
   "geo_restriction": [
    "SA"
   ],
-  "cn_usable": true
+  "cn_usable": true,
+  "value_tier": "mid",
+  "backlogged": false
  },
  {
   "id": "ebs-aisoop-free-ai-kr",
@@ -8150,7 +8554,9 @@
   ],
   "geo_restriction": [
    "KR"
-  ]
+  ],
+  "value_tier": "mid",
+  "backlogged": false
  },
  {
   "id": "cn-university-free-token-2026",
@@ -8195,7 +8601,9 @@
   "geo_restriction": [
    "CN"
   ],
-  "added_at": "2026-11-28T15:50:00+08:00"
+  "added_at": "2026-11-28T15:50:00+08:00",
+  "value_tier": "mid",
+  "backlogged": false
  },
  {
   "id": "prized-cloud-dev-credit-30",
@@ -8238,7 +8646,9 @@
   "geo_restriction": [
    "GLOBAL"
   ],
-  "vowifi": "n/a"
+  "vowifi": "n/a",
+  "value_tier": "mid",
+  "backlogged": false
  },
  {
   "id": "lightning-ai-free-gpu-hours",
@@ -8281,7 +8691,9 @@
   "geo_restriction": [
    "GLOBAL"
   ],
-  "dedup_key": "lightning-ai|ai|global|free-gpu-hours"
+  "dedup_key": "lightning-ai|ai|global|free-gpu-hours",
+  "value_tier": "mid",
+  "backlogged": false
  },
  {
   "id": "modal-starter-30-free-compute",
@@ -8324,7 +8736,9 @@
   "geo_restriction": [
    "GLOBAL"
   ],
-  "dedup_key": "modal|ai|global|starter-30-free-compute"
+  "dedup_key": "modal|ai|global|starter-30-free-compute",
+  "value_tier": "mid",
+  "backlogged": false
  },
  {
   "id": "modelscope-notebook-free-cpu-gpu",
@@ -8364,7 +8778,9 @@
   ],
   "geo_restriction": [
    "CN"
-  ]
+  ],
+  "value_tier": "mid",
+  "backlogged": false
  },
  {
   "id": "krisp-developer-api-30-credit",
@@ -8405,7 +8821,9 @@
   ],
   "geo_restriction": [
    "GLOBAL"
-  ]
+  ],
+  "value_tier": "mid",
+  "backlogged": false
  },
  {
   "id": "glary-malware-hunter-pro-1year-free",
@@ -8446,7 +8864,9 @@
   ],
   "geo_restriction": [
    "GLOBAL"
-  ]
+  ],
+  "value_tier": "mid",
+  "backlogged": false
  },
  {
   "id": "qoder-cn-newuser-tmall-coffee",
@@ -8484,7 +8904,9 @@
   "last_verified": "2026-12-02",
   "added": "2026-12-02",
   "added_at": "2026-12-02T10:25:00+08:00",
-  "status": "active"
+  "status": "active",
+  "value_tier": "mid",
+  "backlogged": false
  },
  {
   "id": "boc-unionpay-overseas-3pct",
@@ -8526,7 +8948,9 @@
   "funding_requirement": "purchase",
   "geo_restriction": [
    "CN"
-  ]
+  ],
+  "value_tier": "mid",
+  "backlogged": false
  },
  {
   "id": "nodeseek-matrixidc-4837-1c2g-secondhand",
@@ -8560,7 +8984,9 @@
   "added_at": "2026-11-20T23:14:00+08:00",
   "added": "2026-11-20",
   "kyc_level": "none",
-  "utility": 0
+  "utility": 0,
+  "value_tier": "mid",
+  "backlogged": false
  },
  {
   "id": "genixnode-kvm-nvme-14-loc",
@@ -8600,7 +9026,9 @@
    "web"
   ],
   "geo_restriction": [],
-  "dedup_key": "genixnode|cloud|global|kvm-nvme-14-loc"
+  "dedup_key": "genixnode|cloud|global|kvm-nvme-14-loc",
+  "value_tier": "mid",
+  "backlogged": false
  },
  {
   "id": "netfront-hk-kvm-1gb-bf2026",
@@ -8635,7 +9063,7 @@
   "added": "2026-12-02",
   "status": "active",
   "kyc_level": "none",
-  "utility": 2,
+  "utility": 1,
   "identity_requirement": "email",
   "residency_requirement": "none",
   "platform_requirement": [
@@ -8645,7 +9073,9 @@
   "funding_requirement": "purchase",
   "geo_restriction": [
    "GLOBAL"
-  ]
+  ],
+  "value_tier": "mid",
+  "backlogged": false
  },
  {
   "id": "airvoice-us-free-trial-10gb",
@@ -8706,7 +9136,9 @@
   "geo_restriction": [
    "US"
   ],
-  "cn_usable": false
+  "cn_usable": false,
+  "value_tier": "mid",
+  "backlogged": false
  },
  {
   "id": "play-pl-prepaid-esim-rwk",
@@ -8768,7 +9200,9 @@
   "geo_restriction": [
    "PL"
   ],
-  "cn_usable": false
+  "cn_usable": false,
+  "value_tier": "mid",
+  "backlogged": false
  },
  {
   "id": "mufg-emutoku-4000",
@@ -8813,7 +9247,9 @@
   "funding_requirement": "none",
   "geo_restriction": [
    "JP"
-  ]
+  ],
+  "value_tier": "mid",
+  "backlogged": false
  },
  {
   "id": "voxi-friends-with-benefits-20",
@@ -8880,7 +9316,9 @@
   "geo_restriction": [
    "GB"
   ],
-  "cn_usable": false
+  "cn_usable": false,
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "zopa-biscuit-20-referral",
@@ -8926,7 +9364,9 @@
   "funding_requirement": "purchase",
   "geo_restriction": [
    "GB"
-  ]
+  ],
+  "value_tier": "mid",
+  "backlogged": false
  },
  {
   "id": "airtel-postpaid-free-roaming",
@@ -8989,7 +9429,9 @@
   "geo_restriction": [
    "IN"
   ],
-  "cn_usable": false
+  "cn_usable": false,
+  "value_tier": "mid",
+  "backlogged": false
  },
  {
   "id": "gigsky-visa-complimentary-data",
@@ -9033,7 +9475,9 @@
   "geo_restriction": [
    "GLOBAL"
   ],
-  "cn_usable": true
+  "cn_usable": true,
+  "value_tier": "mid",
+  "backlogged": false
  },
  {
   "id": "telnyx-pretrial-25-ai",
@@ -9067,7 +9511,9 @@
   "added": "2026-11-20",
   "status": "active",
   "kyc_level": "none",
-  "utility": 0
+  "utility": 0,
+  "value_tier": "mid",
+  "backlogged": false
  },
  {
   "id": "caffeine-blackfriday-studio-1m",
@@ -9101,7 +9547,9 @@
   "added_at": "2026-11-21T01:58:00+08:00",
   "added": "2026-11-21",
   "kyc_level": "none",
-  "utility": 0
+  "utility": 0,
+  "value_tier": "mid",
+  "backlogged": false
  },
  {
   "id": "aws-quick-free-plus-trial",
@@ -9147,7 +9595,9 @@
   "geo_restriction": [
    "GLOBAL"
   ],
-  "utility": 0
+  "utility": 0,
+  "value_tier": "mid",
+  "backlogged": false
  },
  {
   "id": "atom-flexi-friday-100gb-spin",
@@ -9209,7 +9659,9 @@
   "geo_restriction": [
    "MM"
   ],
-  "cn_usable": false
+  "cn_usable": false,
+  "value_tier": "mid",
+  "backlogged": false
  },
  {
   "id": "voyage-ai-200m-free-embedding-tokens",
@@ -9250,7 +9702,9 @@
   "geo_restriction": [
    "GLOBAL"
   ],
-  "added_at": "2026-11-28T15:41:00+08:00"
+  "added_at": "2026-11-28T15:41:00+08:00",
+  "value_tier": "mid",
+  "backlogged": false
  },
  {
   "id": "unicom-cloud-free-ai-desktop",
@@ -9285,7 +9739,9 @@
   "added_at": "2026-11-19T03:23:12+08:00",
   "source_url": "https://www.aipromonow.com/promos/cucloud-ai-desktop-free-month-token-plan-lite",
   "kyc_level": "cn_ok",
-  "utility": 0
+  "utility": 0,
+  "value_tier": "mid",
+  "backlogged": false
  },
  {
   "id": "iijmio-gigaplan-half-price",
@@ -9330,7 +9786,9 @@
   "geo_restriction": [
    "JP"
   ],
-  "cn_usable": false
+  "cn_usable": false,
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "talkmobile-150gb-half-price-3m",
@@ -9374,7 +9832,9 @@
   "geo_restriction": [
    "GB"
   ],
-  "cn_usable": false
+  "cn_usable": false,
+  "value_tier": "mid",
+  "backlogged": false
  },
  {
   "id": "razer-gold-8th-anniversary-bonus",
@@ -9434,7 +9894,9 @@
    "BR",
    "AE"
   ],
-  "dedup_key": "razer-gold|software|multi|8th-anniversary-bonus"
+  "dedup_key": "razer-gold|software|multi|8th-anniversary-bonus",
+  "value_tier": "mid",
+  "backlogged": false
  },
  {
   "id": "povo-sukatto-park-esim-ticket",
@@ -9480,7 +9942,9 @@
   "geo_restriction": [
    "JP"
   ],
-  "cn_usable": false
+  "cn_usable": false,
+  "value_tier": "mid",
+  "backlogged": false
  },
  {
   "id": "povo-fukusen-new-line-data-bonus",
@@ -9529,7 +9993,9 @@
   ],
   "vowifi": "n/a",
   "utility": 0,
-  "cn_usable": false
+  "cn_usable": false,
+  "value_tier": "mid",
+  "backlogged": false
  },
  {
   "id": "vps-taxi-24-softbank-secondhand",
@@ -9563,7 +10029,9 @@
   "added": "2026-11-21",
   "status": "active",
   "kyc_level": "none",
-  "utility": 0
+  "utility": 0,
+  "value_tier": "mid",
+  "backlogged": false
  },
  {
   "id": "glm-coding-plan-flash-double",
@@ -9608,7 +10076,9 @@
   "identity_requirement": "phone",
   "geo_restriction": [
    "GLOBAL"
-  ]
+  ],
+  "value_tier": "mid",
+  "backlogged": false
  },
  {
   "id": "taptap-send-uk-first-transfer",
@@ -9652,7 +10122,9 @@
   "funding_requirement": "min_deposit",
   "geo_restriction": [
    "GB"
-  ]
+  ],
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "revolut-uk-signup-20",
@@ -9698,7 +10170,9 @@
   "geo_restriction": [
    "EEA",
    "GB"
-  ]
+  ],
+  "value_tier": "mid",
+  "backlogged": false
  },
  {
   "id": "vercel-parallel-search-free",
@@ -9732,7 +10206,9 @@
   "status": "active",
   "added_at": "2026-11-20T03:35:00+08:00",
   "kyc_level": "none",
-  "utility": 0
+  "utility": 0,
+  "value_tier": "mid",
+  "backlogged": false
  },
  {
   "id": "l53-ggff-free-domain-2y-2026",
@@ -9767,7 +10243,9 @@
   "status": "active",
   "added_at": "2026-11-21T06:38:00+08:00",
   "kyc_level": "none",
-  "utility": 1
+  "utility": 1,
+  "value_tier": "mid",
+  "backlogged": false
  },
  {
   "id": "remitly-first-transfer",
@@ -9814,7 +10292,9 @@
    "EEA",
    "GB",
    "US"
-  ]
+  ],
+  "value_tier": "mid",
+  "backlogged": false
  },
  {
   "id": "sendwave-referral",
@@ -9858,7 +10338,9 @@
   "geo_restriction": [
    "EEA",
    "US"
-  ]
+  ],
+  "value_tier": "mid",
+  "backlogged": false
  },
  {
   "id": "gigsky-free-esim",
@@ -9901,7 +10383,9 @@
   "geo_restriction": [
    "GLOBAL"
   ],
-  "cn_usable": true
+  "cn_usable": true,
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "worldremit-uk-refer-a-friend",
@@ -9941,7 +10425,10 @@
   "funding_requirement": "min_deposit",
   "geo_restriction": [
    "GB"
-  ]
+  ],
+  "value_tier": "low",
+  "reputation": "disputed",
+  "backlogged": false
  },
  {
   "id": "ria-uk-refer-a-friend-20",
@@ -9986,7 +10473,9 @@
   "funding_requirement": "min_deposit",
   "geo_restriction": [
    "GB"
-  ]
+  ],
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "lg-exaone-25-free-api",
@@ -10021,7 +10510,9 @@
   "source_url": "https://www.lgresearch.ai/news/view?seq=755",
   "kyc_level": "cn_ok_extra",
   "utility": 0,
-  "kyc_note": "中国大陆访问受限"
+  "kyc_note": "中国大陆访问受限",
+  "value_tier": "mid",
+  "backlogged": false
  },
  {
   "id": "aws-kiro-free-500-trial-credits",
@@ -10056,7 +10547,9 @@
   "added_at": "2026-11-19T14:30:41+08:00",
   "source_url": "https://kiro.dev/blog/kiros-new-free-trial-gives-you-500-extra-credits/",
   "kyc_level": "none",
-  "utility": 0
+  "utility": 0,
+  "value_tier": "mid",
+  "backlogged": false
  },
  {
   "id": "dusk-bot-free",
@@ -10091,7 +10584,9 @@
   "status": "active",
   "added_at": "2026-11-19T14:51:35+08:00",
   "kyc_level": "none",
-  "utility": 0
+  "utility": 0,
+  "value_tier": "mid",
+  "backlogged": false
  },
  {
   "id": "scalekit-agentkit-free-tier",
@@ -10126,7 +10621,9 @@
   "status": "active",
   "added_at": "2026-11-19T14:51:35+08:00",
   "kyc_level": "none",
-  "utility": 0
+  "utility": 0,
+  "value_tier": "mid",
+  "backlogged": false
  },
  {
   "id": "gemini-tasks-free-jpkr",
@@ -10160,7 +10657,9 @@
   "status": "active",
   "added_at": "2026-11-19T14:51:35+08:00",
   "kyc_level": "none",
-  "utility": 0
+  "utility": 0,
+  "value_tier": "mid",
+  "backlogged": false
  },
  {
   "id": "jetbrains-junie-lite-free",
@@ -10193,7 +10692,9 @@
   "added": "2026-11-20",
   "status": "active",
   "kyc_level": "none",
-  "utility": 0
+  "utility": 0,
+  "value_tier": "mid",
+  "backlogged": false
  },
  {
   "id": "railway-referral-20",
@@ -10227,7 +10728,9 @@
   "added": "2026-11-21",
   "status": "active",
   "kyc_level": "none",
-  "utility": 0
+  "utility": 0,
+  "value_tier": "mid",
+  "backlogged": false
  },
  {
   "id": "wawo-hk-simple-1g-secondhand",
@@ -10261,7 +10764,9 @@
   "added": "2026-11-21",
   "status": "active",
   "kyc_level": "none",
-  "utility": 0
+  "utility": 0,
+  "value_tier": "mid",
+  "backlogged": false
  },
  {
   "id": "dtcpay-esim-5gb-6m",
@@ -10324,7 +10829,9 @@
    "GLOBAL"
   ],
   "dedup_key": "dtcpay|esim|sg|esim-5gb-6m",
-  "cn_usable": true
+  "cn_usable": true,
+  "value_tier": "mid",
+  "backlogged": false
  },
  {
   "id": "sie-serverless-free-credits",
@@ -10368,7 +10875,9 @@
   "funding_requirement": "none",
   "geo_restriction": [
    "GLOBAL"
-  ]
+  ],
+  "value_tier": "mid",
+  "backlogged": false
  },
  {
   "id": "videodb-20-free-credits",
@@ -10402,7 +10911,9 @@
   "added": "2026-11-24",
   "status": "active",
   "kyc_level": "none",
-  "utility": 0
+  "utility": 0,
+  "value_tier": "mid",
+  "backlogged": false
  },
  {
   "id": "perch-ai-starter-free-20-monthly",
@@ -10436,7 +10947,9 @@
   "added": "2026-11-24",
   "added_at": "2026-11-24T11:12:00+08:00",
   "kyc_level": "none",
-  "utility": 0
+  "utility": 0,
+  "value_tier": "mid",
+  "backlogged": false
  },
  {
   "id": "regolo-free-30-day-1m-tokens",
@@ -10479,7 +10992,9 @@
   ],
   "geo_restriction": [
    "GLOBAL"
-  ]
+  ],
+  "value_tier": "mid",
+  "backlogged": false
  },
  {
   "id": "factory-droid-free-plan",
@@ -10521,7 +11036,9 @@
   ],
   "geo_restriction": [
    "GLOBAL"
-  ]
+  ],
+  "value_tier": "mid",
+  "backlogged": false
  },
  {
   "id": "povo2-povo-ai-chatgpt55-free",
@@ -10564,7 +11081,9 @@
   ],
   "geo_restriction": [
    "JP"
-  ]
+  ],
+  "value_tier": "mid",
+  "backlogged": false
  },
  {
   "id": "modelbest-minicpm-v47-free-api",
@@ -10608,7 +11127,9 @@
   ],
   "geo_restriction": [
    "GLOBAL"
-  ]
+  ],
+  "value_tier": "mid",
+  "backlogged": false
  },
  {
   "id": "doubao-xiaodou-public-beta",
@@ -10653,7 +11174,9 @@
   ],
   "geo_restriction": [
    "CN"
-  ]
+  ],
+  "value_tier": "mid",
+  "backlogged": false
  },
  {
   "id": "zhipu-glm-coding-trial-2000",
@@ -10696,7 +11219,9 @@
   "geo_restriction": [
    "CN"
   ],
-  "vowifi": "n/a"
+  "vowifi": "n/a",
+  "value_tier": "mid",
+  "backlogged": false
  },
  {
   "id": "runable-free-1500-daily-credits",
@@ -10729,7 +11254,9 @@
   "utility": 0,
   "dedup_key": "runable|ai|global|free-1500-daily-credits",
   "added_at": "2026-12-06T16:20:00+08:00",
-  "status": "active"
+  "status": "active",
+  "value_tier": "mid",
+  "backlogged": false
  },
  {
   "id": "octopus-mobile-welcome-150",
@@ -10775,7 +11302,9 @@
   "funding_requirement": "purchase",
   "geo_restriction": [
    "HK"
-  ]
+  ],
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "hostdare-la-25-recurring-2026",
@@ -10820,7 +11349,9 @@
    "JP",
    "BG"
   ],
-  "vowifi": "n/a"
+  "vowifi": "n/a",
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "luckysim-hk-3y-138",
@@ -10883,7 +11414,9 @@
   "comm_source": "shop.luckysim.com.hk 商品页与漫游组合页（2026-11-24）+ 步步網解说（2026-04-01，代理商口径）",
   "comm_verified": "2026-11-24",
   "utility": 0,
-  "cn_usable": false
+  "cn_usable": false,
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "intern-inkstone-modian-monthly",
@@ -10927,7 +11460,9 @@
   "geo_restriction": [
    "CN"
   ],
-  "dedup_key": "intern|ai|cn|inkstone-modian-monthly"
+  "dedup_key": "intern|ai|cn|inkstone-modian-monthly",
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "baidu-qianfan-1m-free-tokens",
@@ -10961,7 +11496,9 @@
   "added_at": "2026-11-20T16:23:00+08:00",
   "source_url": "https://www.tgjai.cn/article/free-ai-quota-20261109.html",
   "kyc_level": "cn_ok",
-  "utility": 0
+  "utility": 0,
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "bytevirt-tokyo-512m-premium",
@@ -10995,7 +11532,9 @@
   "added_at": "2026-11-21T01:58:00+08:00",
   "added": "2026-11-21",
   "kyc_level": "none",
-  "utility": 0
+  "utility": 0,
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "nodeseek-bandwagon-20g-cn2gia-secondhand",
@@ -11029,7 +11568,9 @@
   "added_at": "2026-11-21T01:58:00+08:00",
   "added": "2026-11-21",
   "kyc_level": "none",
-  "utility": 0
+  "utility": 0,
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "knowroaming-visa-france-esim",
@@ -11087,7 +11628,9 @@
   "geo_restriction": [
    "FR"
   ],
-  "cn_usable": true
+  "cn_usable": true,
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "umobile-ultra5g-tourist-esim-my",
@@ -11130,7 +11673,9 @@
   "geo_restriction": [
    "MY"
   ],
-  "cn_usable": false
+  "cn_usable": false,
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "openference-glm-deepseek-free-models",
@@ -11173,7 +11718,9 @@
   "platform_requirement": [
    "web"
   ],
-  "geo_restriction": []
+  "geo_restriction": [],
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "airalo-first-order",
@@ -11213,7 +11760,9 @@
    "GLOBAL"
   ],
   "source_url": "https://traviva.com/us/esim/airalo-review/",
-  "cn_usable": true
+  "cn_usable": true,
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "webull-uk-5-free-shares",
@@ -11256,7 +11805,9 @@
   "funding_requirement": "min_deposit",
   "geo_restriction": [
    "GB"
-  ]
+  ],
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "flexiroam-mastercard-gdr-3gb",
@@ -11301,7 +11852,9 @@
   "geo_restriction": [
    "GLOBAL"
   ],
-  "cn_usable": true
+  "cn_usable": true,
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "openrouter-qwen4-max-free",
@@ -11334,7 +11887,9 @@
   "status": "active",
   "added_at": "2026-11-19T03:23:12+08:00",
   "kyc_level": "none",
-  "utility": 0
+  "utility": 0,
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "cricket-free-trial-14d",
@@ -11395,7 +11950,9 @@
   "geo_restriction": [
    "US"
   ],
-  "cn_usable": false
+  "cn_usable": false,
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "spellar-chrome-300-minutes",
@@ -11429,7 +11986,9 @@
   "added": "2026-11-20",
   "status": "active",
   "kyc_level": "none",
-  "utility": 0
+  "utility": 0,
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "racknerd-black-friday-2026",
@@ -11463,7 +12022,9 @@
   "added": "2026-11-20",
   "added_at": "2026-11-20T09:28:00+08:00",
   "kyc_level": "none",
-  "utility": 0
+  "utility": 0,
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "openrouter-ling32-ernie55-free",
@@ -11496,7 +12057,9 @@
   "added_at": "2026-11-21T04:06:00+08:00",
   "added": "2026-11-21",
   "kyc_level": "none",
-  "utility": 0
+  "utility": 0,
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "mistral-vibe-pro-mistralvibe-1m",
@@ -11530,7 +12093,9 @@
   "added": "2026-11-24",
   "status": "active",
   "kyc_level": "none",
-  "utility": 0
+  "utility": 0,
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "etihad-abu-dhabi-pass-free-sim",
@@ -11575,7 +12140,9 @@
   "geo_restriction": [
    "AE"
   ],
-  "cn_usable": false
+  "cn_usable": false,
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "localpay-free-esim-5gb",
@@ -11622,7 +12189,9 @@
   "geo_restriction": [
    "GLOBAL"
   ],
-  "cn_usable": false
+  "cn_usable": false,
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "hostnamaste-bf2026-kvm-1gb",
@@ -11657,7 +12226,7 @@
   "added": "2026-12-02",
   "status": "active",
   "kyc_level": "none",
-  "utility": 2,
+  "utility": 1,
   "identity_requirement": "email",
   "residency_requirement": "none",
   "platform_requirement": [
@@ -11667,7 +12236,9 @@
   "funding_requirement": "purchase",
   "geo_restriction": [
    "GLOBAL"
-  ]
+  ],
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "subquadratic-subq-savant-15-free",
@@ -11710,7 +12281,9 @@
   "funding_requirement": "none",
   "residency_requirement": "none",
   "phone_requirement": "none",
-  "added_at": "2026-12-03T20:58:08+08:00"
+  "added_at": "2026-12-03T20:58:08+08:00",
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "smarthost-las-vegas-x3700",
@@ -11743,7 +12316,9 @@
   "added": "2026-11-21",
   "status": "active",
   "kyc_level": "none",
-  "utility": 0
+  "utility": 0,
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "vodafone-nl-prepaid-esim",
@@ -11807,7 +12382,9 @@
   "geo_restriction": [
    "NL"
   ],
-  "cn_usable": false
+  "cn_usable": false,
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "klistra-free-350-credits",
@@ -11851,7 +12428,9 @@
   "funding_requirement": "none",
   "geo_restriction": [
    "GLOBAL"
-  ]
+  ],
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "tencentcloud-openclaw-free-30d",
@@ -11884,7 +12463,9 @@
   "kyc_level": "cn_ok",
   "utility": 0,
   "added_at": "2026-12-06T16:48:43+08:00",
-  "dedup_key": "tencentcloud|cloud|cn|openclaw-free-30d"
+  "dedup_key": "tencentcloud|cloud|cn|openclaw-free-30d",
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "paypay-super-matsuri-scratch-2026",
@@ -11919,7 +12500,9 @@
   "added": "2026-11-20",
   "added_at": "2026-11-20T09:27:40+08:00",
   "kyc_level": "foreign_only",
-  "utility": 0
+  "utility": 0,
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "ecos-rewards-500thd-500btc",
@@ -11964,7 +12547,10 @@
   ],
   "kyc_note": "仅需邮箱注册即可赚THD；领加密奖品或大额奖品前才可能要求KYC（条款10.5）",
   "residency_requirement": "none",
-  "phone_requirement": "none"
+  "phone_requirement": "none",
+  "value_tier": "low",
+  "reputation": "poor",
+  "backlogged": false
  },
  {
   "id": "skrill-uk-raf-10-off-100",
@@ -12006,7 +12592,10 @@
   "funding_requirement": "min_deposit",
   "geo_restriction": [
    "GB"
-  ]
+  ],
+  "value_tier": "low",
+  "reputation": "disputed",
+  "backlogged": false
  },
  {
   "id": "nodeseek-ytnet-hk-bgp-secondhand",
@@ -12040,7 +12629,9 @@
   "added_at": "2026-11-21T04:06:00+08:00",
   "added": "2026-11-21",
   "kyc_level": "cn_ok",
-  "utility": 0
+  "utility": 0,
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "whatnot-uk-credit-10-200",
@@ -12074,7 +12665,9 @@
   "added_at": "2026-11-21T04:06:00+08:00",
   "added": "2026-11-21",
   "kyc_level": "foreign_only",
-  "utility": 0
+  "utility": 0,
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "currensea-referral-10",
@@ -12118,7 +12711,9 @@
   "funding_requirement": "purchase",
   "geo_restriction": [
    "GB"
-  ]
+  ],
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "quidco-refer-10",
@@ -12157,7 +12752,9 @@
   "funding_requirement": "purchase",
   "geo_restriction": [
    "GB"
-  ]
+  ],
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "clearpay-invite-10",
@@ -12201,7 +12798,9 @@
   "funding_requirement": "purchase",
   "geo_restriction": [
    "GB"
-  ]
+  ],
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "names-free-co-uk-domain",
@@ -12235,7 +12834,9 @@
   "added": "2026-11-21",
   "status": "active",
   "kyc_level": "cn_ok_extra",
-  "utility": 0
+  "utility": 0,
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "ctexcel-hk-gba-prepaid",
@@ -12293,7 +12894,9 @@
   "geo_restriction": [
    "HK"
   ],
-  "cn_usable": true
+  "cn_usable": true,
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "visible-us-free-trial-15d",
@@ -12339,7 +12942,9 @@
   ],
   "dedup_key": "visible|esim|us|free-trial-15d",
   "vowifi": "n/a",
-  "cn_usable": false
+  "cn_usable": false,
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "extraorbital-free-tier-agents",
@@ -12381,7 +12986,9 @@
   "geo_restriction": [
    "GLOBAL"
   ],
-  "added_at": "2026-11-28T15:44:00+08:00"
+  "added_at": "2026-11-28T15:44:00+08:00",
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "ktm-mobi-dec-unlimited-zero",
@@ -12427,7 +13034,9 @@
   "geo_restriction": [
    "KR"
   ],
-  "cn_usable": true
+  "cn_usable": true,
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "etisalat-wasel-flexi-10gb-esim",
@@ -12489,7 +13098,9 @@
   "geo_restriction": [
    "AE"
   ],
-  "cn_usable": false
+  "cn_usable": false,
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "du-uae-free-tourist-esim",
@@ -12533,7 +13144,9 @@
   "geo_restriction": [
    "AE"
   ],
-  "cn_usable": false
+  "cn_usable": false,
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "eand-uae-free-visitor-line-esim",
@@ -12593,7 +13206,9 @@
   "geo_restriction": [
    "AE"
   ],
-  "cn_usable": false
+  "cn_usable": false,
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "nestdaddy-mcp-free",
@@ -12628,7 +13243,9 @@
   "status": "active",
   "added_at": "2026-11-19T14:51:35+08:00",
   "kyc_level": "none",
-  "utility": 0
+  "utility": 0,
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "saily-us-number-annual",
@@ -12673,7 +13290,9 @@
   "geo_restriction": [
    "GLOBAL"
   ],
-  "cn_usable": true
+  "cn_usable": true,
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "cloudcone-black-friday-2026",
@@ -12711,7 +13330,9 @@
   "residency_requirement": "none",
   "funding_requirement": "purchase",
   "utm": null,
-  "utility": 0
+  "utility": 0,
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "google-fi-free-trial-7d",
@@ -12771,7 +13392,9 @@
   "dedup_key": "googlefi|esim|us|free-trial-7d",
   "vowifi": "unknown",
   "added_at": "2026-11-27T21:22:16+08:00",
-  "cn_usable": false
+  "cn_usable": false,
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "klarmobil-100gb-bf2026",
@@ -12836,7 +13459,9 @@
   "geo_restriction": [
    "DE"
   ],
-  "cn_usable": false
+  "cn_usable": false,
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "pp-ua-free-domain",
@@ -12880,7 +13505,9 @@
   "funding_requirement": "none",
   "geo_restriction": [
    "GLOBAL"
-  ]
+  ],
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "nuyek-black-friday-11-vps",
@@ -12915,7 +13542,9 @@
   "added_at": "2026-11-23T13:38:00+08:00",
   "status": "active",
   "kyc_level": "none",
-  "utility": 0
+  "utility": 0,
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "trae-kuka-t-free-2weeks",
@@ -12955,7 +13584,9 @@
   ],
   "geo_restriction": [
    "CN"
-  ]
+  ],
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "pelago-krisflyer-esim",
@@ -12997,7 +13628,9 @@
   "geo_restriction": [
    "GLOBAL"
   ],
-  "cn_usable": false
+  "cn_usable": false,
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "tencent-tokenhub-new-user-pack",
@@ -13030,7 +13663,9 @@
   "status": "active",
   "added_at": "2026-11-19T03:23:12+08:00",
   "kyc_level": "cn_ok",
-  "utility": 0
+  "utility": 0,
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "klook-data-bank-gift",
@@ -13079,7 +13714,9 @@
    "TW",
    "VN"
   ],
-  "cn_usable": false
+  "cn_usable": false,
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "wechat-miniapp-ai-growth-10b-tokens",
@@ -13114,7 +13751,9 @@
   "status": "active",
   "kyc_level": "none",
   "utility": 0,
-  "dedup_key": "wechat|ai|cn|miniapp-ai-growth-10b-tokens"
+  "dedup_key": "wechat|ai|cn|miniapp-ai-growth-10b-tokens",
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "taptap-send-referral",
@@ -13163,7 +13802,9 @@
    "IT",
    "NL",
    "US"
-  ]
+  ],
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "nomad-trial-esim",
@@ -13205,7 +13846,9 @@
   "geo_restriction": [
    "GLOBAL"
   ],
-  "cn_usable": true
+  "cn_usable": true,
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "beachsim-app-free-1gb",
@@ -13250,7 +13893,9 @@
   "funding_requirement": "none",
   "cn_usable": true,
   "added_at": "2026-12-03T22:29:09+08:00",
-  "dedup_key": "beachsim|esim|global|free-1gb"
+  "dedup_key": "beachsim|esim|global|free-1gb",
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "saily-referral",
@@ -13293,7 +13938,9 @@
   "geo_restriction": [
    "GLOBAL"
   ],
-  "cn_usable": true
+  "cn_usable": true,
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "ubigi-welcome",
@@ -13335,7 +13982,9 @@
   "geo_restriction": [
    "GLOBAL"
   ],
-  "cn_usable": false
+  "cn_usable": false,
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "redbull-mobile-free-esim",
@@ -13380,7 +14029,9 @@
    "GLOBAL"
   ],
   "cn_usable": true,
-  "has_number": false
+  "has_number": false,
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "moneygram-uk-invite-friends",
@@ -13424,7 +14075,9 @@
   "funding_requirement": "min_deposit",
   "geo_restriction": [
    "GB"
-  ]
+  ],
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "opera-android-free-esim-3gb",
@@ -13477,7 +14130,9 @@
    "SE",
    "US"
   ],
-  "cn_usable": false
+  "cn_usable": false,
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "remitly-uk-cashback",
@@ -13517,7 +14172,9 @@
   "funding_requirement": "min_deposit",
   "geo_restriction": [
    "GB"
-  ]
+  ],
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "hoody-free-cloud-computers",
@@ -13550,7 +14207,9 @@
   "added_at": "2026-11-19T07:58:34+08:00",
   "added": "2026-11-19",
   "kyc_level": "none",
-  "utility": 1
+  "utility": 1,
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "hark-pro-free-agent",
@@ -13586,7 +14245,9 @@
   "source_url": "https://hark.com/articles/introducing-hark-pro",
   "kyc_level": "cn_ok_extra",
   "utility": 0,
-  "kyc_note": "仅美/英/欧盟区 App Store"
+  "kyc_note": "仅美/英/欧盟区 App Store",
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "payangel-referral-10",
@@ -13633,7 +14294,9 @@
    "EEA",
    "GB",
    "US"
-  ]
+  ],
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "agnes-ai-flash-free-api",
@@ -13667,7 +14330,9 @@
   "status": "active",
   "added_at": "2026-11-20T03:35:00+08:00",
   "kyc_level": "none",
-  "utility": 0
+  "utility": 0,
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "gravatar-free-domain-1y",
@@ -13700,7 +14365,9 @@
   "status": "active",
   "kyc_level": "none",
   "utility": 1,
-  "end": ""
+  "end": "",
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "infomaniak-ai-1m-credits",
@@ -13734,7 +14401,9 @@
   "added": "2026-11-20",
   "status": "active",
   "kyc_level": "none",
-  "utility": 0
+  "utility": 0,
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "zcode-daily-build-cards",
@@ -13768,7 +14437,9 @@
   "added": "2026-11-20",
   "status": "active",
   "kyc_level": "none",
-  "utility": 0
+  "utility": 0,
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "google-flow-daily-50-credits",
@@ -13802,7 +14473,9 @@
   "added": "2026-11-20",
   "added_at": "2026-11-20T09:26:20+08:00",
   "kyc_level": "none",
-  "utility": 0
+  "utility": 0,
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "altare-always-free-container",
@@ -13836,7 +14509,9 @@
   "added": "2026-11-20",
   "added_at": "2026-11-20T09:28:20+08:00",
   "kyc_level": "none",
-  "utility": 1
+  "utility": 1,
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "dedirock-black-friday-2026",
@@ -13869,7 +14544,9 @@
   "added_at": "2026-11-20T23:06:00+08:00",
   "added": "2026-11-20",
   "kyc_level": "none",
-  "utility": 0
+  "utility": 0,
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "dstatus-f1x-1yuan-lifetime",
@@ -13903,7 +14580,9 @@
   "added_at": "2026-11-21T04:06:00+08:00",
   "added": "2026-11-21",
   "kyc_level": "none",
-  "utility": 0
+  "utility": 0,
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "rebtel-invite-10",
@@ -13949,7 +14628,9 @@
   "geo_restriction": [
    "GLOBAL"
   ],
-  "cn_usable": false
+  "cn_usable": false,
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "digitalplat-freedomain-dpdns",
@@ -13982,7 +14663,9 @@
   "added": "2026-11-21",
   "status": "active",
   "kyc_level": "none",
-  "utility": 1
+  "utility": 1,
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "zcode-new-user-5day-8m",
@@ -14024,7 +14707,9 @@
   "geo_restriction": [
    "GLOBAL"
   ],
-  "dedup_key": "zcode|ai|global|new-user-5day-8m"
+  "dedup_key": "zcode|ai|global|new-user-5day-8m",
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "tencent-lightvela-free-month",
@@ -14068,7 +14753,9 @@
   "geo_restriction": [
    "CN"
   ],
-  "dedup_key": "lightvela|cloud|cn|tencent-lightvela-free-month"
+  "dedup_key": "lightvela|cloud|cn|tencent-lightvela-free-month",
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "one-ai-api-key-free-10usd",
@@ -14102,7 +14789,9 @@
   "status": "active",
   "kyc_level": "none",
   "utility": 0,
-  "dedup_key": "one-ai|ai|global|api-key-free-10usd"
+  "dedup_key": "one-ai|ai|global|api-key-free-10usd",
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "together-ternary-bonsai-27b-free",
@@ -14136,7 +14825,9 @@
   "status": "active",
   "kyc_level": "none",
   "utility": 1,
-  "dedup_key": "together-ai|ai|global|ternary-bonsai-27b-free"
+  "dedup_key": "together-ai|ai|global|ternary-bonsai-27b-free",
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "kaggle-free-gpu-30h-weekly",
@@ -14170,7 +14861,9 @@
   "added": "2026-11-24",
   "status": "active",
   "kyc_level": "none",
-  "utility": 0
+  "utility": 0,
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "infini-card-ai-50-cashback",
@@ -14215,7 +14908,10 @@
   ],
   "geo_restriction": [
    "GLOBAL"
-  ]
+  ],
+  "value_tier": "low",
+  "reputation": "disputed",
+  "backlogged": false
  },
  {
   "id": "freedns-my-free-domains-permanent",
@@ -14258,7 +14954,9 @@
   "geo_restriction": [
    "GLOBAL"
   ],
-  "cost": "真正免费"
+  "cost": "真正免费",
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "tokenrouter-free-model-route",
@@ -14301,7 +14999,9 @@
   ],
   "geo_restriction": [
    "GLOBAL"
-  ]
+  ],
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "nubank-nucel-free-trial-10d",
@@ -14363,7 +15063,10 @@
   "geo_restriction": [
    "BR"
   ],
-  "cn_usable": false
+  "cn_usable": false,
+  "value_tier": "low",
+  "reputation": "disputed",
+  "backlogged": false
  },
  {
   "id": "ai21-free-trial-10-credits",
@@ -14407,7 +15110,9 @@
   "funding_requirement": "none",
   "geo_restriction": [
    "GLOBAL"
-  ]
+  ],
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "instabridge-free-esim-us",
@@ -14471,7 +15176,9 @@
   "euicc_note_en": "Community report: the profile installed on a 5ber card once support issued a QR code (2026-07-17).",
   "euicc_source": "https://www.uscardforum.com/t/topic/519240",
   "added_at": "2026-11-28T10:03:29+08:00",
-  "cn_usable": false
+  "cn_usable": false,
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "dots-studio-dots3-note-free-api",
@@ -14515,7 +15222,9 @@
   "geo_restriction": [
    "CN"
   ],
-  "dedup_key": "dots-studio|ai|cn|dots3-note-free-api"
+  "dedup_key": "dots-studio|ai|cn|dots3-note-free-api",
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "ccode-free-10-monthly-credits",
@@ -14559,7 +15268,9 @@
   "geo_restriction": [
    "GLOBAL"
   ],
-  "dedup_key": "ccode|ai|global|free-10-monthly-credits"
+  "dedup_key": "ccode|ai|global|free-10-monthly-credits",
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "huggingface-free-tier-spaces",
@@ -14602,7 +15313,9 @@
   "geo_restriction": [
    "GLOBAL"
   ],
-  "dedup_key": "hugging-face|ai|global|free-tier-spaces"
+  "dedup_key": "hugging-face|ai|global|free-tier-spaces",
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "is-a-dev-free-subdomain",
@@ -14645,7 +15358,9 @@
   "status": "active",
   "verified": true,
   "start": "",
-  "end": ""
+  "end": "",
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "stackryze-free-subdomains",
@@ -14688,7 +15403,9 @@
   "status": "active",
   "verified": true,
   "start": "",
-  "end": ""
+  "end": "",
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "cloudns-free-zone-subdomain",
@@ -14731,7 +15448,9 @@
   "status": "active",
   "verified": true,
   "start": "",
-  "end": ""
+  "end": "",
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "js-org-free-subdomain",
@@ -14774,7 +15493,9 @@
   "status": "active",
   "verified": true,
   "start": "",
-  "end": ""
+  "end": "",
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "he-net-free-dns-ipv6-tunnel",
@@ -14817,7 +15538,9 @@
   "status": "active",
   "verified": true,
   "start": "",
-  "end": ""
+  "end": "",
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "verified": true,
@@ -14854,7 +15577,9 @@
    "macos"
   ],
   "kyc_level": "none",
-  "end": ""
+  "end": "",
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "verified": true,
@@ -14920,7 +15645,9 @@
    "JP"
   ],
   "cn_usable": false,
-  "end": ""
+  "end": "",
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "movistar-esimflag-bono-7-10-dias",
@@ -14968,7 +15695,10 @@
    "ES"
   ],
   "cn_usable": false,
-  "end": ""
+  "end": "",
+  "value_tier": "low",
+  "utility": 0,
+  "backlogged": false
  },
  {
   "id": "taaft-free-ai-video-generator",
@@ -15011,7 +15741,9 @@
   "funding_requirement": "none",
   "geo_restriction": [
    "GLOBAL"
-  ]
+  ],
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "gemini-api-free-tier-gemini-4-live",
@@ -15052,7 +15784,9 @@
   ],
   "geo_restriction": [
    "GLOBAL"
-  ]
+  ],
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "kado-free-deepseek-v41-flash-api",
@@ -15094,7 +15828,9 @@
   ],
   "geo_restriction": [
    "GLOBAL"
-  ]
+  ],
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "agentbarn-free-10-usage",
@@ -15127,7 +15863,9 @@
   "utility": 0,
   "dedup_key": "agent-barn|ai|global|free-10-usage",
   "added_at": "2026-12-06T16:20:00+08:00",
-  "status": "active"
+  "status": "active",
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "openrouter-tinsel-alpha-free",
@@ -15160,7 +15898,9 @@
   "utility": 0,
   "dedup_key": "openrouter|ai|global|tinsel-alpha-free",
   "added_at": "2026-12-06T16:20:00+08:00",
-  "status": "active"
+  "status": "active",
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "landingai-1000-free-credits",
@@ -15193,7 +15933,9 @@
   "utility": 0,
   "dedup_key": "landingai|ai|global|1000-free-credits",
   "added_at": "2026-12-06T16:20:00+08:00",
-  "status": "active"
+  "status": "active",
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "meta-muse-referral-1b-tokens",
@@ -15227,7 +15969,9 @@
   "added_at": "2026-11-19T14:30:41+08:00",
   "source_url": "https://x.com/Muse/status/2100268557229531376",
   "kyc_level": "none",
-  "utility": 0
+  "utility": 0,
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "racknerd-shared-hosting-bf2026",
@@ -15270,7 +16014,9 @@
   "geo_restriction": [
    "US"
   ],
-  "vowifi": "n/a"
+  "vowifi": "n/a",
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "bait-mx-esim-portabilidad-9gb",
@@ -15336,7 +16082,9 @@
    "MX"
   ],
   "cn_usable": false,
-  "end": ""
+  "end": "",
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "asda-mobile-esim-3gb-5-tcb-14",
@@ -15397,7 +16145,9 @@
   "comm_note_en": "Runs on Vodafone UK; Wi-Fi Calling is free and available to new customers seven days after activation; China is World Group 1 at GBP 1/MB for data and GBP 1.40/min to receive calls; the official page does not state whether inbound SMS is free.",
   "comm_source": "Asda Mobile official Wi-Fi Calling, top-up/180-day, roaming rate pages (2026-12-06)",
   "comm_verified": "2026-12-06",
-  "cn_usable": false
+  "cn_usable": false,
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "chip-advent-calendar-2026",
@@ -15441,7 +16191,9 @@
   "geo_restriction": [
    "DE"
   ],
-  "vowifi": "n/a"
+  "vowifi": "n/a",
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "sun-phuquoc-free-esim-5gb",
@@ -15486,7 +16238,9 @@
   "geo_restriction": [
    "GLOBAL"
   ],
-  "cn_usable": false
+  "cn_usable": false,
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "teleagent-free-cloud-pc",
@@ -15520,7 +16274,9 @@
   "added_at": "2026-11-19T02:20:21+08:00",
   "source_url": "https://www.nodeloc.com/t/topic/118405",
   "kyc_level": "none",
-  "utility": 0
+  "utility": 0,
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "a1-croatia-prepaid-esim",
@@ -15582,7 +16338,9 @@
   "geo_restriction": [
    "HR"
   ],
-  "cn_usable": true
+  "cn_usable": true,
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "trip-com-member-free-esim",
@@ -15626,7 +16384,9 @@
   "geo_restriction": [
    "GLOBAL"
   ],
-  "cn_usable": false
+  "cn_usable": false,
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "norma-connect-start-esim",
@@ -15687,7 +16447,9 @@
    "DE"
   ],
   "dedup_key": "norma|esim|de|connect-start-esim",
-  "cn_usable": true
+  "cn_usable": true,
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "merkium-free-llm-api",
@@ -15731,7 +16493,9 @@
   "added": "2026-11-23",
   "added_at": "2026-11-23T19:46:47+08:00",
   "status": "active",
-  "dedup_key": "merkium|ai|global|free-llm-api"
+  "dedup_key": "merkium|ai|global|free-llm-api",
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "uppcoder-free-spark-paas",
@@ -15774,7 +16538,9 @@
   ],
   "geo_restriction": [
    "GLOBAL"
-  ]
+  ],
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "tim-test-drive-esim-30gb",
@@ -15835,7 +16601,9 @@
   "dedup_key": "tim|esim|br|test-drive-esim-30gb",
   "vowifi": "unknown",
   "added_at": "2026-11-27T21:22:16+08:00",
-  "cn_usable": false
+  "cn_usable": false,
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "orkas-free-500-lifetime-credits",
@@ -15878,7 +16646,9 @@
   "platform_requirement": [
    "web"
   ],
-  "geo_restriction": []
+  "geo_restriction": [],
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "desec-free-dns-dedyn",
@@ -15921,7 +16691,9 @@
   "status": "active",
   "verified": true,
   "start": "",
-  "end": ""
+  "end": "",
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "aliyun-wanzhizhi-ai-site-15",
@@ -15954,7 +16726,9 @@
   "kyc_level": "cn_ok",
   "utility": 0,
   "added_at": "2026-12-06T16:48:43+08:00",
-  "dedup_key": "aliyun|ai|cn|wanzhizhi-ai-site-15"
+  "dedup_key": "aliyun|ai|cn|wanzhizhi-ai-site-15",
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "spaceship-com-3-60-com67",
@@ -15989,7 +16763,9 @@
   "added": "2026-11-21",
   "status": "active",
   "kyc_level": "none",
-  "utility": 0
+  "utility": 0,
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "youplay-adblock-lifetime-free",
@@ -16033,7 +16809,9 @@
   ],
   "geo_restriction": [
    "GLOBAL"
-  ]
+  ],
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "yesim-promo-codes-nov2026",
@@ -16098,7 +16876,9 @@
   "geo_restriction": [
    "GLOBAL"
   ],
-  "cn_usable": true
+  "cn_usable": true,
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "singlife-nomad-free-1gb-esim",
@@ -16142,7 +16922,9 @@
   "geo_restriction": [
    "SG"
   ],
-  "cn_usable": true
+  "cn_usable": true,
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "vodafone-samoa-ding-tuesday-data",
@@ -16192,7 +16974,9 @@
    "WS"
   ],
   "dedup_key": "vodafone|esim|multi|samoa-ding-tuesday-data",
-  "cn_usable": false
+  "cn_usable": false,
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "cloady-free-tier",
@@ -16226,7 +17010,9 @@
   "added_at": "2026-11-19T05:49:57+08:00",
   "source_url": "https://1a2x.com/t/762",
   "kyc_level": "none",
-  "utility": 1
+  "utility": 1,
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "smarterasp-60-day-free-windows",
@@ -16260,7 +17046,9 @@
   "added": "2026-11-21",
   "status": "active",
   "kyc_level": "none",
-  "utility": 0
+  "utility": 0,
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "sas-travel-esim-hubby",
@@ -16304,7 +17092,9 @@
   "geo_restriction": [
    "GLOBAL"
   ],
-  "cn_usable": false
+  "cn_usable": false,
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "hahasim-hk-prepaid-number",
@@ -16365,7 +17155,9 @@
   "comm_note_en": "Mainland roaming: incoming SMS free, outgoing SMS HKD 3.5, incoming calls HKD 8 a minute, calls to Hong Kong HKD 8 a minute, calls to the mainland HKD 6 a minute; mainland day passes commonly HKD 10 a day.",
   "comm_source": "haha TRAVEL App 资费页与丰泽商品页（2026-11 社区逐条转述）+ 优哥跨境 2026-09-26",
   "comm_verified": "2026-11-22",
-  "cn_usable": true
+  "cn_usable": true,
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "baidu-miaoda-free-points",
@@ -16410,7 +17202,9 @@
   "geo_restriction": [
    "CN"
   ],
-  "vowifi": "n/a"
+  "vowifi": "n/a",
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "google-colab-free-gpu",
@@ -16453,7 +17247,9 @@
   "geo_restriction": [
    "GLOBAL"
   ],
-  "dedup_key": "google-colab|ai|global|free-gpu"
+  "dedup_key": "google-colab|ai|global|free-gpu",
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "dynv6-free-dynamic-dns",
@@ -16496,7 +17292,9 @@
   "status": "active",
   "verified": true,
   "start": "",
-  "end": ""
+  "end": "",
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "codsim-checkin-free-esim",
@@ -16565,7 +17363,9 @@
   "geo_restriction": [
    "GLOBAL"
   ],
-  "cn_usable": true
+  "cn_usable": true,
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "berry-esim-jmb-700-coupon-2026",
@@ -16612,7 +17412,9 @@
   "funding_requirement": "purchase",
   "geo_restriction": [
    "JP"
-  ]
+  ],
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "woori-bank-esim-1gb",
@@ -16658,7 +17460,9 @@
   "geo_restriction": [
    "KR"
   ],
-  "cn_usable": false
+  "cn_usable": false,
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "bait-mx-qr-free-esim-2gb",
@@ -16717,7 +17521,9 @@
   "geo_restriction": [
    "MX"
   ],
-  "cn_usable": false
+  "cn_usable": false,
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "jetfi-mgm-free-esim",
@@ -16764,7 +17570,9 @@
   "geo_restriction": [
    "GLOBAL"
   ],
-  "cn_usable": true
+  "cn_usable": true,
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "plaza-premium-smart-traveller-free-1gb",
@@ -16828,7 +17636,9 @@
   "geo_restriction": [
    "GLOBAL"
   ],
-  "cn_usable": false
+  "cn_usable": false,
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "snoop-uk-invite-5-amazon",
@@ -16869,7 +17679,9 @@
   "verified": true,
   "last_verified": "2026-12-02",
   "added": "2026-12-02",
-  "added_at": "2026-12-02T13:33:08+08:00"
+  "added_at": "2026-12-02T13:33:08+08:00",
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "firefox-builtin-vpn-unlimited-2027",
@@ -16903,7 +17715,9 @@
   "added": "2026-11-19",
   "status": "active",
   "kyc_level": "none",
-  "utility": 0
+  "utility": 0,
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "dewlance-free-web-hosting",
@@ -16937,7 +17751,9 @@
   "status": "active",
   "added_at": "2026-11-28T15:32:00+08:00",
   "kyc_level": "none",
-  "utility": 0
+  "utility": 0,
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "simular-box-free",
@@ -16970,7 +17786,9 @@
   "status": "active",
   "added_at": "2026-11-19T02:16:53+08:00",
   "kyc_level": "none",
-  "utility": 0
+  "utility": 0,
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "horizon-free-europe-esim",
@@ -17017,7 +17835,9 @@
    "EEA",
    "GB"
   ],
-  "cn_usable": false
+  "cn_usable": false,
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "kolet-virgin-atlantic-free-esim",
@@ -17061,7 +17881,9 @@
   "geo_restriction": [
    "GLOBAL"
   ],
-  "cn_usable": true
+  "cn_usable": true,
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "nala-uk-first-transfer-5",
@@ -17107,7 +17929,9 @@
   "funding_requirement": "min_deposit",
   "geo_restriction": [
    "GB"
-  ]
+  ],
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "xl-indonesia-free-esim-5gb",
@@ -17168,7 +17992,9 @@
   "geo_restriction": [
    "ID"
   ],
-  "cn_usable": false
+  "cn_usable": false,
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "garuda-esim-free-2gb",
@@ -17210,7 +18036,9 @@
   "geo_restriction": [
    "GLOBAL"
   ],
-  "cn_usable": true
+  "cn_usable": true,
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "sesame-voice-ai-free",
@@ -17245,7 +18073,9 @@
   "added_at": "2026-11-19T14:44:04+08:00",
   "kyc_level": "cn_ok_extra",
   "utility": 0,
-  "kyc_note": "App 未上架中国大陆与香港"
+  "kyc_note": "App 未上架中国大陆与香港",
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "monzo-uk-referral-bonus",
@@ -17289,7 +18119,9 @@
   "funding_requirement": "purchase",
   "geo_restriction": [
    "GB"
-  ]
+  ],
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "bitrefill-free-1gb-esim",
@@ -17331,7 +18163,9 @@
   "geo_restriction": [
    "GLOBAL"
   ],
-  "cn_usable": false
+  "cn_usable": false,
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "starryblu-free-virtual-card",
@@ -17375,7 +18209,10 @@
   "phone_requirement": "any_number",
   "geo_restriction": [
    "GLOBAL"
-  ]
+  ],
+  "value_tier": "low",
+  "reputation": "disputed",
+  "backlogged": false
  },
  {
   "id": "onlook-free-designer-desktop",
@@ -17409,7 +18246,9 @@
   "status": "active",
   "added_at": "2026-11-20T03:35:00+08:00",
   "kyc_level": "none",
-  "utility": 0
+  "utility": 0,
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "foxl-200-credits",
@@ -17443,7 +18282,9 @@
   "added": "2026-11-20",
   "status": "active",
   "kyc_level": "none",
-  "utility": 0
+  "utility": 0,
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "yepapi-5-free-credit",
@@ -17477,7 +18318,9 @@
   "added": "2026-11-20",
   "added_at": "2026-11-20T09:26:40+08:00",
   "kyc_level": "none",
-  "utility": 0
+  "utility": 0,
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "uupay-new-user-1usdt-card",
@@ -17517,7 +18360,9 @@
   "funding_requirement": "min_deposit",
   "geo_restriction": [
    "GLOBAL"
-  ]
+  ],
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "celesto-5-trial-credit",
@@ -17552,7 +18397,9 @@
   "added": "2026-11-20",
   "status": "active",
   "kyc_level": "none",
-  "utility": 0
+  "utility": 0,
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "nodeseek-dedirock-1c2g-2t-secondhand",
@@ -17586,7 +18433,9 @@
   "added_at": "2026-11-20T23:12:00+08:00",
   "added": "2026-11-20",
   "kyc_level": "none",
-  "utility": 0
+  "utility": 0,
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "deapi-5-free-credits",
@@ -17620,7 +18469,9 @@
   "added": "2026-11-21",
   "status": "active",
   "kyc_level": "none",
-  "utility": 0
+  "utility": 0,
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "mixroute-5-free-credits",
@@ -17654,7 +18505,9 @@
   "added": "2026-11-21",
   "status": "active",
   "kyc_level": "none",
-  "utility": 0
+  "utility": 0,
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "urnetwork-free-tier-30gib",
@@ -17692,7 +18545,9 @@
    "android",
    "ios",
    "web"
-  ]
+  ],
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "klook-rewards-free-esim",
@@ -17737,7 +18592,9 @@
   "geo_restriction": [
    "GLOBAL"
   ],
-  "cn_usable": true
+  "cn_usable": true,
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "airfrance-klm-kolet-free-1gb",
@@ -17782,7 +18639,9 @@
   "geo_restriction": [
    "GLOBAL"
   ],
-  "cn_usable": true
+  "cn_usable": true,
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "air-india-kolet-free-1gb",
@@ -17827,7 +18686,9 @@
   "geo_restriction": [
    "GLOBAL"
   ],
-  "cn_usable": true
+  "cn_usable": true,
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "tarom-ubigi-free-1gb",
@@ -17872,7 +18733,9 @@
   "geo_restriction": [
    "GLOBAL"
   ],
-  "cn_usable": false
+  "cn_usable": false,
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "agoda-vip-diamond-free-esim",
@@ -17916,7 +18779,9 @@
   "geo_restriction": [
    "GLOBAL"
   ],
-  "cn_usable": false
+  "cn_usable": false,
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "omio-kolet-free-1gb",
@@ -17962,7 +18827,9 @@
   "geo_restriction": [
    "GLOBAL"
   ],
-  "cn_usable": true
+  "cn_usable": true,
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "databricks-free-edition",
@@ -18004,7 +18871,9 @@
   "geo_restriction": [
    "GLOBAL"
   ],
-  "dedup_key": "databricks|software|global|free-edition"
+  "dedup_key": "databricks|software|global|free-edition",
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "leaflow-free-monitoring",
@@ -18038,7 +18907,9 @@
   "status": "active",
   "added_at": "2026-11-24T04:47:00+08:00",
   "kyc_level": "none",
-  "utility": 1
+  "utility": 1,
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "ipv64-free-dyndns",
@@ -18080,7 +18951,9 @@
   "funding_requirement": "none",
   "geo_restriction": [
    "GLOBAL"
-  ]
+  ],
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "volcano-kong-hobby-free",
@@ -18122,7 +18995,9 @@
   ],
   "geo_restriction": [
    "GLOBAL"
-  ]
+  ],
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "ghost-downloader-3",
@@ -18166,7 +19041,9 @@
   ],
   "geo_restriction": [
    "GLOBAL"
-  ]
+  ],
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "flixbus-kolet-free-1gb-esim",
@@ -18214,7 +19091,9 @@
   "geo_restriction": [
    "GLOBAL"
   ],
-  "cn_usable": true
+  "cn_usable": true,
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "cosim-free-esim-1gb",
@@ -18259,7 +19138,9 @@
    "GLOBAL"
   ],
   "vowifi": "n/a",
-  "cn_usable": true
+  "cn_usable": true,
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "privjet-free-esim-1gb-74",
@@ -18307,7 +19188,9 @@
    "GLOBAL"
   ],
   "vowifi": "n/a",
-  "cn_usable": true
+  "cn_usable": true,
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "textnow-free-esim",
@@ -18368,7 +19251,9 @@
   "dedup_key": "textnow|esim|us|free-esim",
   "vowifi": "unknown",
   "added_at": "2026-11-27T21:22:16+08:00",
-  "cn_usable": false
+  "cn_usable": false,
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "roameogo-free-1gb",
@@ -18415,7 +19300,9 @@
   "dedup_key": "roameogo|esim|global|free-1gb",
   "vowifi": "n/a",
   "added_at": "2026-11-27T21:22:16+08:00",
-  "cn_usable": false
+  "cn_usable": false,
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "natvps-cybermonday-cm30",
@@ -18450,7 +19337,9 @@
   "added_at": "2026-11-30T06:43:00+08:00",
   "kyc_level": "none",
   "utility": 0,
-  "geo_restriction": []
+  "geo_restriction": [],
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "stayconnected365-free-trial-esim",
@@ -18514,7 +19403,9 @@
   "geo_restriction": [
    "GLOBAL"
   ],
-  "cn_usable": false
+  "cn_usable": false,
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "stayon-free-trial-esim",
@@ -18560,7 +19451,9 @@
   "geo_restriction": [
    "GLOBAL"
   ],
-  "cn_usable": false
+  "cn_usable": false,
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "slick-free-esim",
@@ -18606,7 +19499,9 @@
   "geo_restriction": [
    "GLOBAL"
   ],
-  "cn_usable": false
+  "cn_usable": false,
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "cottage-5-credit-trial",
@@ -18648,7 +19543,9 @@
   "geo_restriction": [
    "GLOBAL"
   ],
-  "dedup_key": "cottage|cloud|global|5-credit-trial"
+  "dedup_key": "cottage|cloud|global|5-credit-trial",
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "deluxhost-deals-vps-from-5eur",
@@ -18692,7 +19589,9 @@
   "funding_requirement": "card",
   "identity_requirement": "email",
   "residency_requirement": "none",
-  "vowifi": "n/a"
+  "vowifi": "n/a",
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "drivermax-18-free-year",
@@ -18736,7 +19635,9 @@
   "geo_restriction": [
    "DE"
   ],
-  "vowifi": "n/a"
+  "vowifi": "n/a",
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "box-simular-cloud-desktop",
@@ -18779,7 +19680,9 @@
   "geo_restriction": [
    "GLOBAL"
   ],
-  "dedup_key": "box-by|cloud|global|simular-cloud-desktop"
+  "dedup_key": "box-by|cloud|global|simular-cloud-desktop",
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "fish-audio-s3-pro-free-api",
@@ -18820,7 +19723,9 @@
   ],
   "geo_restriction": [
    "GLOBAL"
-  ]
+  ],
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "alwaysdata-free-plan-for-life",
@@ -18861,7 +19766,9 @@
   ],
   "geo_restriction": [
    "GLOBAL"
-  ]
+  ],
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "railway-free-plan",
@@ -18902,7 +19809,9 @@
   ],
   "geo_restriction": [
    "GLOBAL"
-  ]
+  ],
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "flyio-free-plan",
@@ -18943,7 +19852,9 @@
   ],
   "geo_restriction": [
    "GLOBAL"
-  ]
+  ],
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "jetpac-eterna-free-esim",
@@ -18998,7 +19909,9 @@
    "NZ",
    "US"
   ],
-  "cn_usable": true
+  "cn_usable": true,
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "pickle-ai-free-agent-jpkr",
@@ -19034,7 +19947,9 @@
   "added_at": "2026-11-19T14:30:41+08:00",
   "kyc_level": "cn_ok_extra",
   "utility": 0,
-  "kyc_note": "日/韩/土/新/港手机号可注册"
+  "kyc_note": "日/韩/土/新/港手机号可注册",
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "hpc-ai-model-apis-2-credit",
@@ -19067,7 +19982,9 @@
   "added": "2026-11-20",
   "status": "active",
   "kyc_level": "none",
-  "utility": 0
+  "utility": 0,
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "airtel-jio-bogo-recharge",
@@ -19114,7 +20031,9 @@
   "geo_restriction": [
    "IN"
   ],
-  "cn_usable": false
+  "cn_usable": false,
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "shandun-us-8off-4usd",
@@ -19148,7 +20067,9 @@
   "added_at": "2026-11-21T01:58:00+08:00",
   "added": "2026-11-21",
   "kyc_level": "none",
-  "utility": 0
+  "utility": 0,
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "mypal-kolet-free-1gb-esim",
@@ -19190,7 +20111,9 @@
   "geo_restriction": [
    "GLOBAL"
   ],
-  "cn_usable": true
+  "cn_usable": true,
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "sosim-hk-esim-33-number",
@@ -19252,7 +20175,9 @@
   "geo_restriction": [
    "HK"
   ],
-  "cn_usable": true
+  "cn_usable": true,
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "umobile-ultra5g-trial-7d",
@@ -19313,7 +20238,9 @@
   "dedup_key": "umobile|esim|my|ultra5g-trial-7d",
   "vowifi": "unknown",
   "added_at": "2026-11-27T21:22:16+08:00",
-  "cn_usable": false
+  "cn_usable": false,
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "scnet-maas-new-user-tokens",
@@ -19348,7 +20275,9 @@
   "added": "2026-11-19",
   "status": "active",
   "kyc_level": "cn_ok",
-  "utility": 0
+  "utility": 0,
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "esim-san-japan-free-1gb",
@@ -19390,7 +20319,9 @@
   "geo_restriction": [
    "JP"
   ],
-  "cn_usable": false
+  "cn_usable": false,
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "scaledown-five-models-free-december",
@@ -19430,7 +20361,9 @@
   "added": "2026-12-02",
   "added_at": "2026-12-02T07:20:31+08:00",
   "status": "active",
-  "dedup_key": "scaledown|ai|global|five-models-free-december"
+  "dedup_key": "scaledown|ai|global|five-models-free-december",
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "verified": true,
@@ -19470,7 +20403,9 @@
   "platform_requirement": [
    "web"
   ],
-  "kyc_level": "none"
+  "kyc_level": "none",
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "gohub-free-trial-esim",
@@ -19513,7 +20448,9 @@
   "geo_restriction": [
    "ASIA"
   ],
-  "cn_usable": true
+  "cn_usable": true,
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "gomoworld-free-trial-esim",
@@ -19556,7 +20493,9 @@
   "geo_restriction": [
    "GLOBAL"
   ],
-  "cn_usable": true
+  "cn_usable": true,
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "roroesim-cs-trial-300mb",
@@ -19599,7 +20538,9 @@
   "geo_restriction": [
    "GLOBAL"
   ],
-  "cn_usable": true
+  "cn_usable": true,
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "ooredoo-qatar-easysim-welcome",
@@ -19660,7 +20601,9 @@
   "geo_restriction": [
    "QA"
   ],
-  "cn_usable": false
+  "cn_usable": false,
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "iroamly-free-500mb-trial",
@@ -19703,7 +20646,9 @@
   "geo_restriction": [
    "GLOBAL"
   ],
-  "cn_usable": true
+  "cn_usable": true,
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "tabstack-free-10k-credits",
@@ -19737,7 +20682,9 @@
   "status": "active",
   "added_at": "2026-11-20T03:35:00+08:00",
   "kyc_level": "none",
-  "utility": 0
+  "utility": 0,
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "esimgg-estonia-372-number",
@@ -19801,7 +20748,9 @@
   "euicc_compat": "works",
   "euicc_note": "二进制博客 2026-10-16 用 eSTKme Plus+ 外置卡写入成功；官方要求删除配置必须走系统原生 eSIM 设置，用 STK 删除可能导致要付费补发二维码。",
   "euicc_note_en": "The nbvil blog installed it on an eSTKme Plus+ card in October 2026; the vendor requires deleting the profile from native eSIM settings because deleting via STK can lock it and force a paid QR replacement.",
-  "cn_usable": true
+  "cn_usable": true,
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "roam-app-quest-free-esim",
@@ -19863,7 +20812,9 @@
   "geo_restriction": [
    "GLOBAL"
   ],
-  "cn_usable": false
+  "cn_usable": false,
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "plugsky-free-llm-api",
@@ -19907,7 +20858,9 @@
   "added": "2026-11-23",
   "added_at": "2026-11-23T19:46:47+08:00",
   "status": "active",
-  "dedup_key": "plugsky|ai|global|free-llm-api"
+  "dedup_key": "plugsky|ai|global|free-llm-api",
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "simhub-esim-reader-vowifi",
@@ -19949,7 +20902,9 @@
   "added_at": "2026-11-18T12:00:00+08:00",
   "status": "active",
   "dedup_key": "simhub|software|global|esim-reader-vowifi",
-  "kyc_note": "无账号无实名，卡资料只存本机；走 GitHub 自签安装"
+  "kyc_note": "无账号无实名，卡资料只存本机；走 GitHub 自签安装",
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "1free-eu-host-vps",
@@ -19982,7 +20937,9 @@
   "status": "active",
   "added_at": "2026-11-19T02:16:53+08:00",
   "kyc_level": "none",
-  "utility": 0
+  "utility": 0,
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "mobifone-vietnam-free-esim-10gb",
@@ -20042,7 +20999,9 @@
   "dedup_key": "mobifone|esim|vn|vietnam-free-esim-10gb",
   "vowifi": "unknown",
   "added_at": "2026-11-27T21:22:16+08:00",
-  "cn_usable": false
+  "cn_usable": false,
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "simfuse-free-esim-landing",
@@ -20114,7 +21073,9 @@
    "VN"
   ],
   "added_at": "2026-11-28T23:25:00+08:00",
-  "cn_usable": false
+  "cn_usable": false,
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "orbister-free-trial-esim",
@@ -20160,7 +21121,9 @@
    "GLOBAL"
   ],
   "dedup_key": "orbister|esim|global|free-trial-esim",
-  "cn_usable": false
+  "cn_usable": false,
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "cloudways-managed-ai-agents-5-day-trial",
@@ -20203,7 +21166,9 @@
    "web"
   ],
   "geo_restriction": [],
-  "end": ""
+  "end": "",
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "cuniq-esim-new-user-hk3-500mb",
@@ -20249,7 +21214,9 @@
   "funding_requirement": "purchase",
   "added_at": "2026-12-05T00:00:00+08:00",
   "dedup_key": "cuniq|esim|global|esim-new-user-hk3-500mb",
-  "cn_usable": false
+  "cn_usable": false,
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "true-tat-asean-tourist-sim-8gb",
@@ -20311,7 +21278,9 @@
    "IN",
    "SEA"
   ],
-  "cn_usable": false
+  "cn_usable": false,
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "eskimo-free-esim",
@@ -20354,7 +21323,9 @@
   "geo_restriction": [
    "GLOBAL"
   ],
-  "cn_usable": true
+  "cn_usable": true,
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "eskimo-referral-500mb",
@@ -20396,7 +21367,9 @@
   "geo_restriction": [
    "GLOBAL"
   ],
-  "cn_usable": true
+  "cn_usable": true,
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "roamless-free-trial-500mb",
@@ -20438,7 +21411,9 @@
   "geo_restriction": [
    "GLOBAL"
   ],
-  "cn_usable": true
+  "cn_usable": true,
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "sakura-ai-engine-glm-deepseek-free",
@@ -20473,7 +21448,9 @@
   "status": "active",
   "kyc_level": "cn_ok_extra",
   "utility": 0,
-  "kyc_note": "需日本手机号与信用卡"
+  "kyc_note": "需日本手机号与信用卡",
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "dito-esim-cloud-number-63",
@@ -20535,7 +21512,9 @@
   "geo_restriction": [
    "PH"
   ],
-  "cn_usable": true
+  "cn_usable": true,
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "clubsim-hk-prepaid-number",
@@ -20599,7 +21578,9 @@
   "euicc_compat": "works",
   "euicc_note": "NodeSeek 2026-11-19 实测：二维码写进第三方白卡（EasyEUICC）可用；顺序别错——先在 Club SIM App 里扫码启用，再用 EasyEUICC 重写白卡，否则 App 显示未启用。",
   "euicc_note_en": "NodeSeek test on 2026-11-19: the QR code writes into a third-party card via EasyEUICC. Activate in the Club SIM app first, then rewrite the card, or the app reports the profile as not activated.",
-  "cn_usable": true
+  "cn_usable": true,
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "wanderly-free-esim-trial-500mb",
@@ -20664,7 +21645,9 @@
    "GLOBAL"
   ],
   "dedup_key": "wanderly|esim|global|free-esim-trial-500mb",
-  "cn_usable": true
+  "cn_usable": true,
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "povnomad-free-try-esim",
@@ -20730,7 +21713,9 @@
   "geo_restriction": [
    "GLOBAL"
   ],
-  "cn_usable": true
+  "cn_usable": true,
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "mpt-po-pyaw-po-ya-10x-data",
@@ -20788,7 +21773,9 @@
   "geo_restriction": [
    "MM"
   ],
-  "cn_usable": false
+  "cn_usable": false,
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "roami-free-100mb-esim",
@@ -20831,7 +21818,9 @@
   "geo_restriction": [
    "GLOBAL"
   ],
-  "cn_usable": true
+  "cn_usable": true,
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "keepgo-free-trial-100mb",
@@ -20874,7 +21863,9 @@
   "geo_restriction": [
    "GLOBAL"
   ],
-  "cn_usable": false
+  "cn_usable": false,
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "firsty-free-esim-global",
@@ -20919,7 +21910,9 @@
   "comm_note": "Firsty Free 是纯流量、无号码；2026-12-04 起中国内地等 26 地停用，港澳不受影响。",
   "comm_note_en": "Firsty Free is data-only with no number; from 4 December 2026 it stops working in mainland China and 25 other destinations, while Hong Kong and Macau are not part of that change.",
   "comm_source": "intercom.help/firstyapp/en/articles/10503784-what-is-firsty-free（2026-12-03）",
-  "comm_verified": "2026-12-03"
+  "comm_verified": "2026-12-03",
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "call-e-free-credits",
@@ -20954,7 +21947,9 @@
   "status": "active",
   "added_at": "2026-11-19T14:51:35+08:00",
   "kyc_level": "none",
-  "utility": 0
+  "utility": 0,
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "rankspot-1-credit",
@@ -20989,7 +21984,9 @@
   "status": "active",
   "added_at": "2026-11-19T14:51:35+08:00",
   "kyc_level": "none",
-  "utility": 0
+  "utility": 0,
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "lebara-uk-payg-esim",
@@ -21051,7 +22048,9 @@
   "geo_restriction": [
    "GB"
   ],
-  "cn_usable": false
+  "cn_usable": false,
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "rev-ai-5h-free-credits",
@@ -21084,7 +22083,9 @@
   "added": "2026-11-24",
   "status": "active",
   "kyc_level": "none",
-  "utility": 0
+  "utility": 0,
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "crawl4ai-cloud-free-credits",
@@ -21117,7 +22118,9 @@
   "added": "2026-11-27",
   "added_at": "2026-11-27T17:00:00+08:00",
   "kyc_level": "none",
-  "utility": 0
+  "utility": 0,
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "mobi-year-end-8country-300mb-free",
@@ -21179,7 +22182,9 @@
    "KR"
   ],
   "cn_usable": true,
-  "end": ""
+  "end": "",
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "almond-esim-free-1gb-jp",
@@ -21224,7 +22229,9 @@
   "geo_restriction": [
    "JP"
   ],
-  "cn_usable": false
+  "cn_usable": false,
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "esimcircle-free-100mb",
@@ -21287,7 +22294,9 @@
   "geo_restriction": [
    "GLOBAL"
   ],
-  "cn_usable": false
+  "cn_usable": false,
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "packet-token-factory-free-models",
@@ -21332,7 +22341,9 @@
   ],
   "geo_restriction": [
    "GLOBAL"
-  ]
+  ],
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "qiniu-conatus-free-100m-daily",
@@ -21365,7 +22376,9 @@
   "added": "2026-11-20",
   "status": "active",
   "kyc_level": "cn_ok",
-  "utility": 0
+  "utility": 0,
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "verified": true,
@@ -21405,7 +22418,9 @@
   "platform_requirement": [
    "web"
   ],
-  "kyc_level": "none"
+  "kyc_level": "none",
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "verified": true,
@@ -21448,7 +22463,9 @@
   "url": "https://www.bradleytravelstore.com/free-esim",
   "source": "Bradley Travelstore 官方活动页（2026-12-06 实读：5GB、2026-01-28 至 2026-12-31 网上订度假套餐或纯酒店、填 ESIM2026、每单一张、出发前 7 天发给主乘客、可开热点、条款 12 条）",
   "risk": "必须先订旅行或酒店；可用目的地与 5GB 有效期官方页未写，待核实；激活即同意商家查看用量数据；商家可随时撤回。",
-  "dedup_key": "bradley|esim|gb|travelstore-esim-5gb"
+  "dedup_key": "bradley|esim|gb|travelstore-esim-5gb",
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "zapier-mcp-free-tool-calls-2027",
@@ -21487,7 +22504,9 @@
   "verified": true,
   "last_verified": "2026-12-02",
   "added": "2026-12-02",
-  "added_at": "2026-12-02T13:33:08+08:00"
+  "added_at": "2026-12-02T13:33:08+08:00",
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "ashampoo-backup-pro-26-free",
@@ -21531,7 +22550,9 @@
   "funding_requirement": "none",
   "geo_restriction": [
    "GLOBAL"
-  ]
+  ],
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "xserver-vpscloud-3m-extend",
@@ -21565,7 +22586,9 @@
   "status": "active",
   "kyc_level": "none",
   "utility": 0,
-  "geo_restriction": []
+  "geo_restriction": [],
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "verified": true,
@@ -21609,7 +22632,9 @@
   "kyc_level": "none",
   "identity_requirement": "email",
   "funding_requirement": "purchase",
-  "dedup_key": "esim-square|esim|jp|niigata-seoul-esim-square-free"
+  "dedup_key": "esim-square|esim|jp|niigata-seoul-esim-square-free",
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "travelgoogoo-visa-free-esim-apac",
@@ -21652,7 +22677,9 @@
   "geo_restriction": [
    "APAC"
   ],
-  "cn_usable": true
+  "cn_usable": true,
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "start": "",
@@ -21696,7 +22723,9 @@
   "utility": 1,
   "identity_requirement": "email",
   "phone_requirement": "not_stated",
-  "funding_requirement": "none"
+  "funding_requirement": "none",
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "cloudflare-workers-ai-free-10k-neurons",
@@ -21740,7 +22769,9 @@
   "funding_requirement": "none",
   "geo_restriction": [
    "GLOBAL"
-  ]
+  ],
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "fireworks-nexus-pro-free-week",
@@ -21786,7 +22817,9 @@
   "funding_requirement": "card",
   "geo_restriction": [
    "GLOBAL"
-  ]
+  ],
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "grok-builders-ultra",
@@ -21831,7 +22864,9 @@
   "funding_requirement": "none",
   "geo_restriction": [
    "GLOBAL"
-  ]
+  ],
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "moontel-survey-free-esim",
@@ -21874,7 +22909,9 @@
   "phone_requirement": "none",
   "funding_requirement": "none",
   "added_at": "2026-12-05T00:00:00+08:00",
-  "dedup_key": "moontel|esim|global|survey-free-esim"
+  "dedup_key": "moontel|esim|global|survey-free-esim",
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "worklittle-jobs-api-free-quota",
@@ -21913,7 +22950,9 @@
   "last_verified": "2026-12-02",
   "added": "2026-12-02",
   "added_at": "2026-12-02T13:33:08+08:00",
-  "end": ""
+  "end": "",
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "waymatrix-free-matrix-api",
@@ -21953,7 +22992,9 @@
   "last_verified": "2026-12-02",
   "added": "2026-12-02",
   "added_at": "2026-12-02T13:33:08+08:00",
-  "end": ""
+  "end": "",
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "github-copilot-free",
@@ -21985,7 +23026,9 @@
   "status": "active",
   "added_at": "2026-11-16T00:00:00+08:00",
   "kyc_level": "none",
-  "utility": 0
+  "utility": 0,
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "cursor-free-plan",
@@ -22017,7 +23060,9 @@
   "status": "active",
   "added_at": "2026-11-14T00:00:00+08:00",
   "kyc_level": "none",
-  "utility": 0
+  "utility": 0,
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "cloudflare-workers-free",
@@ -22049,7 +23094,9 @@
   "status": "active",
   "added_at": "2026-10-01T09:00:00+08:00",
   "kyc_level": "none",
-  "utility": 1
+  "utility": 1,
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "capy-free-local-agent",
@@ -22082,7 +23129,9 @@
   "added": "2026-11-19",
   "status": "active",
   "kyc_level": "none",
-  "utility": 0
+  "utility": 0,
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "tesseract-free-desktop-agent",
@@ -22115,7 +23164,9 @@
   "added": "2026-11-19",
   "status": "active",
   "kyc_level": "none",
-  "utility": 0
+  "utility": 0,
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "pollyreach-free-credits-number",
@@ -22148,7 +23199,9 @@
   "added": "2026-11-19",
   "status": "active",
   "kyc_level": "none",
-  "utility": 0
+  "utility": 0,
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "instabox-free-cloud-machine",
@@ -22181,7 +23234,9 @@
   "added": "2026-11-19",
   "status": "active",
   "kyc_level": "none",
-  "utility": 1
+  "utility": 1,
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "keenable-100k-search-free",
@@ -22214,7 +23269,9 @@
   "status": "active",
   "kyc_level": "none",
   "utility": 0,
-  "end": ""
+  "end": "",
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "neevcloud-1500-sandbox-min",
@@ -22247,7 +23304,9 @@
   "status": "active",
   "kyc_level": "cn_ok",
   "utility": 0,
-  "end": ""
+  "end": "",
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "freebuff-free-coding-agent",
@@ -22280,7 +23339,9 @@
   "status": "active",
   "kyc_level": "none",
   "utility": 0,
-  "end": ""
+  "end": "",
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "xiaomi-mimo-tts-free-api",
@@ -22314,7 +23375,9 @@
   "added_at": "2026-11-20T16:22:00+08:00",
   "source_url": "https://mimo.mi.com/docs/zh-CN/quick-start/usage-guide/audio/speech-synthesis-v2.5",
   "kyc_level": "cn_ok",
-  "utility": 0
+  "utility": 0,
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "netlify-server-free-early-access",
@@ -22348,7 +23411,9 @@
   "added_at": "2026-10-01T09:00:00+08:00",
   "source_url": "https://www.netlify.com/changelog/2026-11-10-netlify-server-early-access/",
   "kyc_level": "none",
-  "utility": 0
+  "utility": 0,
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "wispr-flow-free-dictation",
@@ -22382,7 +23447,9 @@
   "added": "2026-11-21",
   "status": "active",
   "kyc_level": "none",
-  "utility": 0
+  "utility": 0,
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "lxi-be-free-hosting-5gb",
@@ -22416,7 +23483,9 @@
   "added": "2026-11-21",
   "status": "active",
   "kyc_level": "none",
-  "utility": 1
+  "utility": 1,
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "antideploy-free-1vcpu-1gb",
@@ -22450,7 +23519,9 @@
   "added": "2026-11-21",
   "status": "active",
   "kyc_level": "none",
-  "utility": 1
+  "utility": 1,
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "trae-oneclick-deploy-free",
@@ -22484,7 +23555,9 @@
   "added": "2026-11-21",
   "status": "active",
   "kyc_level": "none",
-  "utility": 0
+  "utility": 0,
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "bot-hosting-net-free-panel",
@@ -22517,7 +23590,9 @@
   "added": "2026-11-21",
   "status": "active",
   "kyc_level": "none",
-  "utility": 0
+  "utility": 0,
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "katabump-free-pterodactyl-panel",
@@ -22550,7 +23625,9 @@
   "added": "2026-11-21",
   "status": "active",
   "kyc_level": "none",
-  "utility": 0
+  "utility": 0,
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "waifly-free-nodejs-panel",
@@ -22583,7 +23660,9 @@
   "added": "2026-11-21",
   "status": "active",
   "kyc_level": "none",
-  "utility": 0
+  "utility": 0,
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "wispbyte-free-24-7-panel",
@@ -22616,7 +23695,9 @@
   "added": "2026-11-21",
   "status": "active",
   "kyc_level": "none",
-  "utility": 0
+  "utility": 0,
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "vyce-cloud-free-vps",
@@ -22649,7 +23730,9 @@
   "added": "2026-11-21",
   "status": "active",
   "kyc_level": "none",
-  "utility": 1
+  "utility": 1,
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "quppy-gb-iban-usdt-2026",
@@ -22695,7 +23778,10 @@
    "-GB"
   ],
   "added_at": "2026-11-22T15:12:03+08:00",
-  "added": "2026-11-22"
+  "added": "2026-11-22",
+  "value_tier": "low",
+  "reputation": "disputed",
+  "backlogged": false
  },
  {
   "id": "opencode-zen-free-models",
@@ -22730,7 +23816,9 @@
   "status": "active",
   "kyc_level": "none",
   "utility": 0,
-  "dedup_key": "opencode|ai|global|zen-free-models"
+  "dedup_key": "opencode|ai|global|zen-free-models",
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "rikkahub-android-llm-client",
@@ -22774,7 +23862,9 @@
   "geo_restriction": [
    "GLOBAL"
   ],
-  "dedup_key": "rikkahub|software|global|android-llm-client"
+  "dedup_key": "rikkahub|software|global|android-llm-client",
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "autoclip-open-source-video-clipping",
@@ -22808,7 +23898,9 @@
   "status": "active",
   "kyc_level": "none",
   "utility": 0,
-  "dedup_key": "autoclip|software|global|open-source-video-clipping"
+  "dedup_key": "autoclip|software|global|open-source-video-clipping",
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "vpsfree-io-free-nat-vps",
@@ -22842,7 +23934,9 @@
   "added": "2026-11-24",
   "status": "active",
   "kyc_level": "none",
-  "utility": 0
+  "utility": 0,
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "aicomics-300-signup-credits",
@@ -22875,7 +23969,9 @@
   "added": "2026-11-24",
   "status": "active",
   "kyc_level": "none",
-  "utility": 0
+  "utility": 0,
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "quadcode-ai-1000-credits",
@@ -22909,7 +24005,9 @@
   "added": "2026-11-25",
   "status": "active",
   "kyc_level": "none",
-  "utility": 0
+  "utility": 0,
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "cli-anything-open-source",
@@ -22943,7 +24041,9 @@
   "risk": "迭代很快、issue多，接口与harness可能变动；CLI-Hub里的第三方harness未逐一审计，运行前先看代码；部分软件需正版授权才能跑。",
   "status": "active",
   "kyc_level": "none",
-  "utility": 0
+  "utility": 0,
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "affine-open-source-workspace",
@@ -22987,7 +24087,9 @@
   ],
   "geo_restriction": [
    "GLOBAL"
-  ]
+  ],
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "adobe-for-startups-12m",
@@ -23029,7 +24131,9 @@
   "funding_requirement": "none",
   "geo_restriction": [
    "GLOBAL"
-  ]
+  ],
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "cloudflare-email-sending-free",
@@ -23063,7 +24167,9 @@
   "status": "active",
   "added_at": "2026-11-27T00:50:00+08:00",
   "kyc_level": "none",
-  "utility": 1
+  "utility": 1,
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "clodhost-free-vps-beta",
@@ -23105,7 +24211,9 @@
   ],
   "geo_restriction": [
    "GLOBAL"
-  ]
+  ],
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "google-workspace-mcp-free-tier",
@@ -23147,7 +24255,9 @@
   ],
   "geo_restriction": [
    "GLOBAL"
-  ]
+  ],
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "cfe-internet-mx-free-esim",
@@ -23209,7 +24319,9 @@
   "geo_restriction": [
    "MX"
   ],
-  "cn_usable": false
+  "cn_usable": false,
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "gomo-th-annual-99-esim",
@@ -23270,7 +24382,9 @@
   "geo_restriction": [
    "TH"
   ],
-  "cn_usable": false
+  "cn_usable": false,
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "sandscale-free-tier",
@@ -23311,7 +24425,9 @@
    "web"
   ],
   "funding_requirement": "none",
-  "geo_restriction": []
+  "geo_restriction": [],
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "eivi-500-credits-eivi500",
@@ -23351,7 +24467,9 @@
   "geo_restriction": [
    "GLOBAL"
   ],
-  "utility": 0
+  "utility": 0,
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "sensenova-token-plan-free-beta",
@@ -23392,7 +24510,9 @@
   "geo_restriction": [
    "CN"
   ],
-  "utility": 0
+  "utility": 0,
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "cue-manus-invite-plus-free",
@@ -23433,7 +24553,9 @@
    "web"
   ],
   "funding_requirement": "none",
-  "geo_restriction": []
+  "geo_restriction": [],
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "maaltalknow-free-1gb-esim",
@@ -23495,7 +24617,9 @@
    "GLOBAL",
    "-KR"
   ],
-  "cn_usable": true
+  "cn_usable": true,
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "pexx-free-1gb-esim",
@@ -23556,7 +24680,9 @@
   "geo_restriction": [
    "GLOBAL"
   ],
-  "cn_usable": false
+  "cn_usable": false,
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "thomas-cook-kolet-free-1gb",
@@ -23617,7 +24743,9 @@
   "geo_restriction": [
    "GB"
   ],
-  "cn_usable": true
+  "cn_usable": true,
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "hub-icons8-agent-dispatcher",
@@ -23661,7 +24789,9 @@
   "geo_restriction": [
    "GLOBAL"
   ],
-  "added_at": "2026-11-28T15:47:00+08:00"
+  "added_at": "2026-11-28T15:47:00+08:00",
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "tencent-hunyuan-hy3d-3-6-free",
@@ -23701,7 +24831,9 @@
   "geo_restriction": [
    "CN"
   ],
-  "utility": 1
+  "utility": 1,
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "xai-grok-startups",
@@ -23745,7 +24877,9 @@
   "geo_restriction": [
    "GLOBAL"
   ],
-  "utility": 0
+  "utility": 0,
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "liteserver-bf2026-nvme-40",
@@ -23780,7 +24914,9 @@
   "added_at": "2026-11-30T06:43:30+08:00",
   "kyc_level": "none",
   "utility": 0,
-  "geo_restriction": []
+  "geo_restriction": [],
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "heygen-voice-turbo-free",
@@ -23814,7 +24950,9 @@
   "added": "2026-11-20",
   "status": "active",
   "kyc_level": "none",
-  "utility": 0
+  "utility": 0,
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "neoheberg-free-vps-ipv6",
@@ -23858,7 +24996,9 @@
   "funding_requirement": "none",
   "identity_requirement": "email",
   "residency_requirement": "none",
-  "vowifi": "n/a"
+  "vowifi": "n/a",
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "nevtan-mail-free-10-mailboxes",
@@ -23897,7 +25037,9 @@
   "added_at": "2026-12-02T07:20:31+08:00",
   "status": "active",
   "dedup_key": "nevtan-mail|software|global|free-10-mailboxes",
-  "end": ""
+  "end": "",
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "aws-amplify-basic-free",
@@ -23931,7 +25073,7 @@
   "added": "2026-10-01",
   "status": "active",
   "kyc_level": "none",
-  "utility": 2,
+  "utility": 1,
   "identity_requirement": "email",
   "residency_requirement": "none",
   "platform_requirement": [
@@ -23941,7 +25083,9 @@
   "funding_requirement": "none",
   "geo_restriction": [
    "GLOBAL"
-  ]
+  ],
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "microsoft-ai-agents-for-beginners",
@@ -23984,7 +25128,9 @@
   "geo_restriction": [
    "GLOBAL"
   ],
-  "dedup_key": "microsoft|software|global|ai-agents-for-beginners"
+  "dedup_key": "microsoft|software|global|ai-agents-for-beginners",
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "anthropics-agent-skills-repo",
@@ -24028,7 +25174,9 @@
   "geo_restriction": [
    "GLOBAL"
   ],
-  "dedup_key": "anthropic|software|global|anthropics-agent-skills-repo"
+  "dedup_key": "anthropic|software|global|anthropics-agent-skills-repo",
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "wallstreet-explainer-skill",
@@ -24071,7 +25219,9 @@
   "geo_restriction": [
    "GLOBAL"
   ],
-  "dedup_key": "wallstreet|software|global|explainer-skill"
+  "dedup_key": "wallstreet|software|global|explainer-skill",
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "pocketpal-ai-offline",
@@ -24115,7 +25265,9 @@
   "geo_restriction": [
    "GLOBAL"
   ],
-  "dedup_key": "pocketpal-ai|software|global|offline"
+  "dedup_key": "pocketpal-ai|software|global|offline",
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "chatterui-android-local-llm",
@@ -24158,7 +25310,9 @@
   "geo_restriction": [
    "GLOBAL"
   ],
-  "dedup_key": "chatterui|software|global|android-local-llm"
+  "dedup_key": "chatterui|software|global|android-local-llm",
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "vercel-labs-skills-cli",
@@ -24201,7 +25355,9 @@
   "geo_restriction": [
    "GLOBAL"
   ],
-  "dedup_key": "vercel|software|global|labs-skills-cli"
+  "dedup_key": "vercel|software|global|labs-skills-cli",
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "nutlope-hallmark-design-skill",
@@ -24244,7 +25400,9 @@
   "geo_restriction": [
    "GLOBAL"
   ],
-  "dedup_key": "hallmark|software|global|nutlope-hallmark-design-skill"
+  "dedup_key": "hallmark|software|global|nutlope-hallmark-design-skill",
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "ai-website-cloner-template",
@@ -24287,7 +25445,9 @@
   "geo_restriction": [
    "GLOBAL"
   ],
-  "dedup_key": "ai-website|software|global|cloner-template"
+  "dedup_key": "ai-website|software|global|cloner-template",
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "privro-local-transcribe-captions-voice",
@@ -24330,7 +25490,9 @@
   "geo_restriction": [
    "GLOBAL"
   ],
-  "dedup_key": "privro-ai|software|global|local-transcribe-captions-voice"
+  "dedup_key": "privro-ai|software|global|local-transcribe-captions-voice",
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "agentusecases-ai-library",
@@ -24373,7 +25535,9 @@
   "geo_restriction": [
    "GLOBAL"
   ],
-  "dedup_key": "agent-use|software|global|agentusecases-ai-library"
+  "dedup_key": "agent-use|software|global|agentusecases-ai-library",
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "saient-local-ai-workshop",
@@ -24418,7 +25582,9 @@
   "geo_restriction": [
    "GLOBAL"
   ],
-  "dedup_key": "saient|software|global|local-ai-workshop"
+  "dedup_key": "saient|software|global|local-ai-workshop",
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "sansa-temple-3d",
@@ -24461,7 +25627,9 @@
   "geo_restriction": [
    "GLOBAL"
   ],
-  "dedup_key": "sansa-temple|software|global|3d"
+  "dedup_key": "sansa-temple|software|global|3d",
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "motion-prompt-library",
@@ -24505,7 +25673,9 @@
   "geo_restriction": [
    "GLOBAL"
   ],
-  "dedup_key": "motion|software|global|prompt-library"
+  "dedup_key": "motion|software|global|prompt-library",
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "newsnow-realtime-news-aggregator",
@@ -24548,7 +25718,9 @@
   "geo_restriction": [
    "GLOBAL"
   ],
-  "dedup_key": "newsnow|software|global|realtime-news-aggregator"
+  "dedup_key": "newsnow|software|global|realtime-news-aggregator",
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "airnova-checkin-esim-balance",
@@ -24613,7 +25785,9 @@
   "geo_restriction": [
    "GLOBAL"
   ],
-  "cn_usable": true
+  "cn_usable": true,
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "instinct-free-ai-agent",
@@ -24658,7 +25832,9 @@
   "status": "active",
   "verified": true,
   "start": "",
-  "end": ""
+  "end": "",
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "nodaroo-free-container-host",
@@ -24698,7 +25874,9 @@
   "geo_restriction": [
    "GLOBAL"
   ],
-  "dedup_key": "nodaroo|cloud|eea|free-container-host"
+  "dedup_key": "nodaroo|cloud|eea|free-container-host",
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "verified": true,
@@ -24731,7 +25909,9 @@
   "source": "Vercel 官方 Changelog（2026-12-03 实读）：《Fish Audio S3 Pro and Transcribe 2 Pro now available on AI Gateway for free》2026-12-02，两款模型免费到 12 月 31 日，s3-pro-free 为免费端点；《Flint v1.1 now available on AI Gateway for free》2026-12-02，recursive/flint-v1.1 免费并取代 flint-v1，39.8B/2.5B 激活、262K 上下文；AI Gateway 按供应商原价、不加价不收平台费",
   "risk": "Fish Audio 两款 12/31 后转收费；s3-pro-free 更慢且无 SLA，不适合实时语音；Transcribe 2 Pro 免费额度未写上限但受速率限制；Flint v1.1 的免费没有截止日，随时可能变；AI Gateway 不加价但供应商侧仍会限流。",
   "kyc_level": "none",
-  "end": ""
+  "end": "",
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "verified": true,
@@ -24768,7 +25948,9 @@
    "windows"
   ],
   "kyc_level": "none",
-  "end": ""
+  "end": "",
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "verified": true,
@@ -24807,7 +25989,9 @@
    "web"
   ],
   "kyc_level": "none",
-  "end": ""
+  "end": "",
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "verified": true,
@@ -24846,7 +26030,9 @@
    "web"
   ],
   "kyc_level": "none",
-  "end": ""
+  "end": "",
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "verified": true,
@@ -24885,7 +26071,9 @@
    "web"
   ],
   "kyc_level": "none",
-  "end": ""
+  "end": "",
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "verified": true,
@@ -24924,7 +26112,9 @@
    "web"
   ],
   "kyc_level": "none",
-  "end": ""
+  "end": "",
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "verified": true,
@@ -24963,7 +26153,9 @@
    "macos"
   ],
   "kyc_level": "none",
-  "end": ""
+  "end": "",
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "amobile-a-smart-20gb-100min",
@@ -25026,7 +26218,9 @@
   "geo_restriction": [
    "KR"
   ],
-  "cn_usable": false
+  "cn_usable": false,
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "edgi-offline-ai-android",
@@ -25069,7 +26263,9 @@
   "geo_restriction": [
    "GLOBAL"
   ],
-  "dedup_key": "edgi|software|global|offline-ai-android"
+  "dedup_key": "edgi|software|global|offline-ai-android",
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "box-offline-ai-android",
@@ -25112,7 +26308,9 @@
   "geo_restriction": [
    "GLOBAL"
   ],
-  "dedup_key": "box|software|global|offline-ai-android"
+  "dedup_key": "box|software|global|offline-ai-android",
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "yourdevice-browser-ai-toolbox",
@@ -25155,7 +26353,9 @@
   "geo_restriction": [
    "GLOBAL"
   ],
-  "dedup_key": "yourdevice|software|global|browser-ai-toolbox"
+  "dedup_key": "yourdevice|software|global|browser-ai-toolbox",
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "prompt-motion-ai-motion-library",
@@ -25198,7 +26398,9 @@
   "geo_restriction": [
    "GLOBAL"
   ],
-  "dedup_key": "prompt|software|global|motion-ai-motion-library"
+  "dedup_key": "prompt|software|global|motion-ai-motion-library",
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "google-ai-edge-gallery",
@@ -25243,7 +26445,9 @@
   "geo_restriction": [
    "GLOBAL"
   ],
-  "dedup_key": "google-ai|software|global|edge-gallery"
+  "dedup_key": "google-ai|software|global|edge-gallery",
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "fathom-free-meeting-notes",
@@ -25287,7 +26491,9 @@
   "geo_restriction": [
    "GLOBAL"
   ],
-  "dedup_key": "fathom|software|global|free-meeting-notes"
+  "dedup_key": "fathom|software|global|free-meeting-notes",
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "impeccable-design-skills",
@@ -25330,7 +26536,9 @@
   "geo_restriction": [
    "GLOBAL"
   ],
-  "dedup_key": "impeccable|software|global|design-skills"
+  "dedup_key": "impeccable|software|global|design-skills",
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "follow-builders-digest-skill",
@@ -25373,7 +26581,9 @@
   "geo_restriction": [
    "GLOBAL"
   ],
-  "dedup_key": "follow|software|global|builders-digest-skill"
+  "dedup_key": "follow|software|global|builders-digest-skill",
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "vodafone-de-callya-classic-esim",
@@ -25434,7 +26644,9 @@
    "DE"
   ],
   "cn_usable": false,
-  "dedup_key": "vodafone|esim|de|callya-classic-esim"
+  "dedup_key": "vodafone|esim|de|callya-classic-esim",
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "gcp-always-free-e2-micro",
@@ -25478,7 +26690,9 @@
   "funding_requirement": "existing_card",
   "geo_restriction": [
    "GLOBAL"
-  ]
+  ],
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "wajo-og-fo-invite",
@@ -25526,7 +26740,9 @@
   "funding_requirement": "none",
   "geo_restriction": [
    "GLOBAL"
-  ]
+  ],
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "priorlabs-tabpfn-free-api",
@@ -25559,7 +26775,9 @@
   "kyc_level": "none",
   "utility": 0,
   "added_at": "2026-12-06T16:48:43+08:00",
-  "dedup_key": "prior-labs|ai|global|tabpfn-free-api"
+  "dedup_key": "prior-labs|ai|global|tabpfn-free-api",
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "createos-sandbox-500-credits",
@@ -25592,7 +26810,9 @@
   "kyc_level": "none",
   "utility": 0,
   "added_at": "2026-12-06T16:48:43+08:00",
-  "dedup_key": "createos|cloud|global|sandbox-500-credits"
+  "dedup_key": "createos|cloud|global|sandbox-500-credits",
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "glen-team-memory-free",
@@ -25625,7 +26845,9 @@
   "kyc_level": "none",
   "utility": 0,
   "added_at": "2026-12-06T16:48:43+08:00",
-  "dedup_key": "glen|ai|global|team-memory-free"
+  "dedup_key": "glen|ai|global|team-memory-free",
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "verified": true,
@@ -25669,7 +26891,9 @@
   "identity_requirement": "local_id",
   "residency_requirement": "local_resident",
   "funding_requirement": "none",
-  "dedup_key": "bbva|esim|ar|ar-esim-1gb-yearly"
+  "dedup_key": "bbva|esim|ar|ar-esim-1gb-yearly",
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "verified": true,
@@ -25713,7 +26937,9 @@
   "kyc_level": "none",
   "identity_requirement": "email",
   "phone_requirement": "any_number",
-  "dedup_key": "simlimites|esim|do|aerodom-simlimites-aila-24h-free"
+  "dedup_key": "simlimites|esim|do|aerodom-simlimites-aila-24h-free",
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "verified": true,
@@ -25759,7 +26985,9 @@
   "residency_requirement": "local_resident",
   "funding_requirement": "paid_plan",
   "phone_requirement": "local_number",
-  "dedup_key": "ndermobil|esim|no|trondermobil-reisebanken-kolet"
+  "dedup_key": "ndermobil|esim|no|trondermobil-reisebanken-kolet",
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "verified": true,
@@ -25802,7 +27030,9 @@
   "risk": "官方页写是给 SCAT 乘客的礼物，但未写是否校验机票，非乘客能否领待核实；250MB 的有效期与可用国家官方页未写，待核实；未写截止日期；领取后 App 会推付费套餐。",
   "kyc_level": "none",
   "identity_requirement": "email",
-  "dedup_key": "just-esim|esim|global|scat-justesim-250mb-gift"
+  "dedup_key": "just-esim|esim|global|scat-justesim-250mb-gift",
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "verified": true,
@@ -25846,7 +27076,9 @@
   "source": "Manulife 加拿大官方新闻 2026-10-15《Travel protected. Stay connected. Manulife Canada introduces complimentary eSIM》（2026-12-06 实读：合资格旅行险送一年 eSIM 会员、1GB 全球高速、无限消息、120+ 国、加购 8 折、激活起 12 个月有效）",
   "risk": "必须先买 Manulife 加拿大旅行险，哪些保单合资格官方新闻未列，待核实；投保通常要求加拿大居民，待核实；1GB 是一年的总额。",
   "residency_requirement": "local_resident",
-  "dedup_key": "manulife|esim|multi|travelgoogoo-esim-1gb"
+  "dedup_key": "manulife|esim|multi|travelgoogoo-esim-1gb",
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "verified": true,
@@ -25889,7 +27121,9 @@
   "url": "https://esim.dertour.de/",
   "source": "BuddySIM × DERTOUR 官方兑换页 esim.dertour.de（2026-12-06 实读：1 GB gratis、190+ Reiseziele、仅限持 voucher 的 DERTOUR 客户、激活起 7 天有效、收码 60 天内兑换、兑换后 60 天内激活、码一次性）",
   "risk": "必须先订 DERTOUR 行程才有码；1GB 只有 7 天；目的地兑换后不能改；未写活动截止日期。",
-  "dedup_key": "dertour|esim|de|buddysim-esim-1gb"
+  "dedup_key": "dertour|esim|de|buddysim-esim-1gb",
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "verified": true,
@@ -25932,7 +27166,9 @@
   "url": "https://theadventurepeople.com/free-esim",
   "source": "The Adventure People 官方活动页（2026-12-06 实读：每单附 Hubby eSIM、1GB 目的地流量、只含数据、已订未来行程也可领、约 80 个目的地除外、目的地与额度可能调整）",
   "risk": "必须先订行程；1GB 的有效期官方页未写，待核实；约 80 个目的地不提供，出发前先查排除名单；未写截止日期。",
-  "dedup_key": "the|esim|gb|adventure-people-hubby-esim-1gb"
+  "dedup_key": "the|esim|gb|adventure-people-hubby-esim-1gb",
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "fortytwo-deepseek-v4-1-flash-free",
@@ -25976,7 +27212,9 @@
   "funding_requirement": "none",
   "geo_restriction": [
    "GLOBAL"
-  ]
+  ],
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "surething-500-credits-free",
@@ -26020,7 +27258,9 @@
   "funding_requirement": "none",
   "geo_restriction": [
    "GLOBAL"
-  ]
+  ],
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "coarena-free-key-24-models",
@@ -26064,7 +27304,9 @@
   "funding_requirement": "none",
   "geo_restriction": [
    "GLOBAL"
-  ]
+  ],
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "tradingview-cme-the-leap-nov2026",
@@ -26110,7 +27352,9 @@
    "-IR",
    "-KP",
    "-RU"
-  ]
+  ],
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "kimi-for-science-2026",
@@ -26144,7 +27388,9 @@
   "added": "2026-11-27",
   "added_at": "2026-11-27T16:59:00+08:00",
   "kyc_level": "none",
-  "utility": 0
+  "utility": 0,
+  "value_tier": "high",
+  "backlogged": false
  },
  {
   "id": "gensyn-agent-arena-evidence-mining",
@@ -26185,7 +27431,9 @@
   ],
   "geo_restriction": [
    "GLOBAL"
-  ]
+  ],
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "apple-card-double-daily-cash",
@@ -26225,7 +27473,9 @@
   "identity_requirement": "local_id",
   "geo_restriction": [
    "US"
-  ]
+  ],
+  "value_tier": "high",
+  "backlogged": false
  },
  {
   "id": "hsbc-premier-switch-500",
@@ -26266,7 +27516,9 @@
   "funding_requirement": "min_deposit",
   "geo_restriction": [
    "GB"
-  ]
+  ],
+  "value_tier": "high",
+  "backlogged": false
  },
  {
   "id": "hostinger-black-friday",
@@ -26298,7 +27550,9 @@
   "status": "expiring_soon",
   "added_at": "2026-11-18T00:00:00+08:00",
   "kyc_level": "none",
-  "utility": 0
+  "utility": 0,
+  "value_tier": "high",
+  "backlogged": false
  },
  {
   "id": "keybank-checking-300-500-nov2026",
@@ -26338,7 +27592,9 @@
   "geo_restriction": [
    "US"
   ],
-  "utility": 0
+  "utility": 0,
+  "value_tier": "high",
+  "backlogged": false
  },
  {
   "id": "capital-one-360-checking-400",
@@ -26380,7 +27636,9 @@
   "funding_requirement": "direct_deposit",
   "geo_restriction": [
    "US"
-  ]
+  ],
+  "value_tier": "high",
+  "backlogged": false
  },
  {
   "id": "santander-everyday-switch-240",
@@ -26421,7 +27679,9 @@
   "funding_requirement": "min_deposit",
   "geo_restriction": [
    "GB"
-  ]
+  ],
+  "value_tier": "high",
+  "backlogged": false
  },
  {
   "id": "bforbank-bforzen-330-2026",
@@ -26468,7 +27728,10 @@
    "FR"
   ],
   "status": "expiring_soon",
-  "utility": 0
+  "utility": 0,
+  "value_tier": "high",
+  "reputation": "disputed",
+  "backlogged": false
  },
  {
   "id": "ally-spending-300",
@@ -26509,7 +27772,9 @@
   "funding_requirement": "direct_deposit",
   "geo_restriction": [
    "US"
-  ]
+  ],
+  "value_tier": "high",
+  "backlogged": false
  },
  {
   "id": "cornerstone-community-fcu-250",
@@ -26550,7 +27815,9 @@
    "US"
   ],
   "kyc_note": "需纽约州地址与SSN/ITIN",
-  "utility": 0
+  "utility": 0,
+  "value_tier": "high",
+  "backlogged": false
  },
  {
   "id": "nordvpn-black-friday-2026",
@@ -26584,7 +27851,9 @@
   "added": "2026-11-21",
   "status": "expiring_soon",
   "kyc_level": "none",
-  "utility": 0
+  "utility": 0,
+  "value_tier": "high",
+  "backlogged": false
  },
  {
   "id": "trading212-au-bonus-shares",
@@ -26624,7 +27893,9 @@
   "funding_requirement": "min_deposit",
   "geo_restriction": [
    "AU"
-  ]
+  ],
+  "value_tier": "mid",
+  "backlogged": false
  },
  {
   "id": "ing-de-girokonto-200-dec2026",
@@ -26671,7 +27942,9 @@
   "funding_requirement": "min_deposit",
   "geo_restriction": [
    "DE"
-  ]
+  ],
+  "value_tier": "high",
+  "backlogged": false
  },
  {
   "id": "teleai-xing41-preview-1b-tokens",
@@ -26715,7 +27988,9 @@
   "geo_restriction": [
    "CN"
   ],
-  "dedup_key": "ai|ai|cn|teleai-xing41-preview-1b-tokens"
+  "dedup_key": "ai|ai|cn|teleai-xing41-preview-1b-tokens",
+  "value_tier": "high",
+  "backlogged": false
  },
  {
   "id": "devin-swe2-free-nov2026",
@@ -26750,7 +28025,9 @@
   "added_at": "2026-11-23T13:51:00+08:00",
   "status": "expiring_soon",
   "kyc_level": "none",
-  "utility": 1
+  "utility": 1,
+  "value_tier": "mid",
+  "backlogged": false
  },
  {
   "id": "synthmaster-2-free-until-dec14",
@@ -26793,7 +28070,9 @@
   ],
   "geo_restriction": [
    "GLOBAL"
-  ]
+  ],
+  "value_tier": "mid",
+  "backlogged": false
  },
  {
   "id": "gate-us-35-usdt-new-user",
@@ -26829,7 +28108,9 @@
   "status": "expiring_soon",
   "kyc_level": "foreign_only",
   "kyc_note": "需美国支持州地址与 KYC，纽约等地不可参加",
-  "utility": 0
+  "utility": 0,
+  "value_tier": "mid",
+  "backlogged": false
  },
  {
   "id": "workbuddy-deepseek-v41-flash-free",
@@ -26874,7 +28155,9 @@
   "geo_restriction": [
    "GLOBAL"
   ],
-  "dedup_key": "workbuddy|ai|multi|deepseek-v41-flash-free"
+  "dedup_key": "workbuddy|ai|multi|deepseek-v41-flash-free",
+  "value_tier": "mid",
+  "backlogged": false
  },
  {
   "id": "kast-5pct-fiat-funding-nov2026",
@@ -26917,7 +28200,10 @@
   "funding_requirement": "min_deposit",
   "geo_restriction": [
    "GLOBAL"
-  ]
+  ],
+  "value_tier": "low",
+  "reputation": "disputed",
+  "backlogged": false
  },
  {
   "id": "youtrip-au-esim-launch-10gb",
@@ -26982,7 +28268,9 @@
   "geo_restriction": [
    "AU"
   ],
-  "cn_usable": false
+  "cn_usable": false,
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "touch-lebanon-magic-welcome-3gb",
@@ -27040,7 +28328,9 @@
   "geo_restriction": [
    "LB"
   ],
-  "cn_usable": false
+  "cn_usable": false,
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "doubao-work-luckin-1000",
@@ -27085,7 +28375,9 @@
   "geo_restriction": [
    "CN"
   ],
-  "dedup_key": "doubao|ai|cn|work-luckin-1000"
+  "dedup_key": "doubao|ai|cn|work-luckin-1000",
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "opper-aleph-alpha-kolibri-1-1-free",
@@ -27128,7 +28420,9 @@
   "funding_requirement": "card",
   "identity_requirement": "none",
   "residency_requirement": "none",
-  "vowifi": "n/a"
+  "vowifi": "n/a",
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "yahoo-japan-agent-i-stamp-rally",
@@ -27162,7 +28456,9 @@
   "status": "expiring_soon",
   "added_at": "2026-11-19T14:51:35+08:00",
   "kyc_level": "foreign_only",
-  "utility": 0
+  "utility": 0,
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "colorfulbox-bf2026-55off",
@@ -27197,7 +28493,9 @@
   "status": "expiring_soon",
   "kyc_level": "none",
   "utility": 0,
-  "geo_restriction": []
+  "geo_restriction": [],
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "coinsbee-nectar-hunt-bf-2026",
@@ -27238,7 +28536,9 @@
   ],
   "geo_restriction": [
    "GLOBAL"
-  ]
+  ],
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "stepfun-step-code-step5-free",
@@ -27273,7 +28573,7 @@
   "added": "2026-12-02",
   "status": "expiring_soon",
   "kyc_level": "cn_ok",
-  "utility": 2,
+  "utility": 1,
   "identity_requirement": "email",
   "residency_requirement": "none",
   "platform_requirement": [
@@ -27283,7 +28583,9 @@
   "funding_requirement": "none",
   "geo_restriction": [
    "GLOBAL"
-  ]
+  ],
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "fab-limited-time-free-dec2026",
@@ -27318,7 +28620,7 @@
   "added": "2026-12-02",
   "status": "expiring_soon",
   "kyc_level": "none",
-  "utility": 2,
+  "utility": 1,
   "identity_requirement": "email",
   "residency_requirement": "none",
   "platform_requirement": [
@@ -27328,7 +28630,9 @@
   "funding_requirement": "none",
   "geo_restriction": [
    "GLOBAL"
-  ]
+  ],
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "verified": true,
@@ -27361,7 +28665,9 @@
   "source_url": "https://docs.perplexity.ai/changelog",
   "source": "Perplexity 官方 Changelog（2026-12-03 实读，December 2026 条目：perplexity/deepseek-v4.1-flash 与 perplexity/glm-5.3-flash 输入/缓存输入/输出均 $0.00/1M tokens，2026-12-15 后结束；每组织每款 1M TPM / 5M TPH，超限 429 不计费；deepseek-v4.1-flash 262,144 上下文、最多 65,536 输出）｜2026-12-04 复核：Changelog 仍写 The $0.00 rates for both models end after December 15, 2026，补填截止日 12-15",
   "risk": "只到 12/15，之后恢复原价；$0 仅限这两款 Flash，其他模型正常计费；速率限制按组织、按模型分别算，批量任务要控并发，超限直接 429；免费不等于无限量。",
-  "kyc_level": "none"
+  "kyc_level": "none",
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "ubigi-cnet-free-500mb",
@@ -27400,7 +28706,9 @@
   "geo_restriction": [
    "GLOBAL"
   ],
-  "dedup_key": "ubigi|esim|global|cnet-free-500mb"
+  "dedup_key": "ubigi|esim|global|cnet-free-500mb",
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "sim-local-free-trial-500mb",
@@ -27465,7 +28773,9 @@
   "geo_restriction": [
    "GLOBAL"
   ],
-  "cn_usable": true
+  "cn_usable": true,
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "jegotrip-cmlink-free-20gb-uk",
@@ -27512,7 +28822,9 @@
   ],
   "has_number": true,
   "free_sms_roam": true,
-  "long_term_keep": true
+  "long_term_keep": true,
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "vodafone-london-network-trial-esim",
@@ -27571,7 +28883,9 @@
   "geo_restriction": [
    "GB"
   ],
-  "dedup_key": "vodafone|esim|gb|london-network-trial-esim"
+  "dedup_key": "vodafone|esim|gb|london-network-trial-esim",
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "eu-org-free-domain",
@@ -27614,7 +28928,9 @@
   "geo_restriction": [
    "GLOBAL"
   ],
-  "dedup_key": "org|cloud|global|free-domain"
+  "dedup_key": "org|cloud|global|free-domain",
+  "value_tier": "low",
+  "backlogged": true
  },
  {
   "id": "jio-google-ai-pro-expired",
@@ -27644,7 +28960,9 @@
   "status": "expired",
   "added_at": "2026-11-17T00:00:00+08:00",
   "kyc_level": "none",
-  "utility": 0
+  "utility": 0,
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "simkit-free-bali-esim-500mb",
@@ -27688,7 +29006,9 @@
   "geo_restriction": [
    "ID"
   ],
-  "cn_usable": false
+  "cn_usable": false,
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "gcp-gemini-credit-expired",
@@ -27719,7 +29039,9 @@
   "added_at": "2026-11-16T00:00:00+08:00",
   "source_url": "https://www.aipromonow.com/en/promos/google-cloud-300-credit-gemini-platform-upgrade",
   "kyc_level": "none",
-  "utility": 0
+  "utility": 0,
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "mistral-vibe-pro-lechonk-3m",
@@ -27754,7 +29076,9 @@
   "source_url": "https://www.nodeseek.com/post-1064326-1",
   "kyc_level": "cn_ok_extra",
   "utility": 0,
-  "kyc_note": "需欧洲 IP"
+  "kyc_note": "需欧洲 IP",
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "envato-minimax-h3-unlimited-24h",
@@ -27788,7 +29112,9 @@
   "added": "2026-11-19",
   "status": "expired",
   "kyc_level": "none",
-  "utility": 0
+  "utility": 0,
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "usims-free-esim-1gb",
@@ -27835,7 +29161,9 @@
   "geo_restriction": [
    "GLOBAL"
   ],
-  "end": "2026-11-21"
+  "end": "2026-11-21",
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "easysim-free-1gb-esim",
@@ -27878,7 +29206,9 @@
   "phone_requirement": "any_number",
   "geo_restriction": [
    "GLOBAL"
-  ]
+  ],
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "roam-esim-bot-drei-1gb",
@@ -27941,7 +29271,9 @@
    "GLOBAL"
   ],
   "caution_badge": "谨慎使用第三方机器人",
-  "caution_badge_en": "Caution: Third-party bot"
+  "caution_badge_en": "Caution: Third-party bot",
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "opencode-go-glm500-usage",
@@ -27975,7 +29307,9 @@
   "added": "2026-11-20",
   "status": "expired",
   "kyc_level": "none",
-  "utility": 0
+  "utility": 0,
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "autoclaw-weekly-100m-tokens",
@@ -28008,7 +29342,9 @@
   "status": "expired",
   "added_at": "2026-11-19T03:23:12+08:00",
   "kyc_level": "cn_ok",
-  "utility": 0
+  "utility": 0,
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "poke-devin-bots-free-credits",
@@ -28043,7 +29379,9 @@
   "added": "2026-11-19",
   "status": "expired",
   "kyc_level": "none",
-  "utility": 0
+  "utility": 0,
+  "value_tier": "high",
+  "backlogged": false
  },
  {
   "id": "stepfun-stepaudio3-free-preview",
@@ -28076,7 +29414,9 @@
   "added": "2026-11-20",
   "status": "expired",
   "kyc_level": "cn_ok",
-  "utility": 0
+  "utility": 0,
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "nous-portal-qwen4-max-free",
@@ -28109,7 +29449,9 @@
   "added": "2026-11-20",
   "status": "expired",
   "kyc_level": "none",
-  "utility": 0
+  "utility": 0,
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "esimnote-free-1gb-esim",
@@ -28154,7 +29496,9 @@
   "geo_restriction": [
    "GLOBAL"
   ],
-  "dedup_key": "esimnote|esim|global|free-1gb-esim"
+  "dedup_key": "esimnote|esim|global|free-1gb-esim",
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "kite-bitrefill-3pct-kite",
@@ -28189,7 +29533,9 @@
   "added_at": "2026-11-21T01:58:00+08:00",
   "added": "2026-11-21",
   "kyc_level": "none",
-  "utility": 0
+  "utility": 0,
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "huawei-codearts-200-voucher",
@@ -28224,7 +29570,9 @@
   "added_at": "2026-11-19T05:49:57+08:00",
   "source_url": "https://bbs.huaweicloud.com/blogs/534936",
   "kyc_level": "cn_ok",
-  "utility": 0
+  "utility": 0,
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "gate-convert-new-user-20usdt",
@@ -28258,7 +29606,9 @@
   "status": "expired",
   "added_at": "2026-11-20T03:35:00+08:00",
   "kyc_level": "cn_ok",
-  "utility": 0
+  "utility": 0,
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "ahanow-100k-credits-nov2026",
@@ -28292,7 +29642,9 @@
   "added_at": "2026-11-20T23:20:00+08:00",
   "added": "2026-11-20",
   "kyc_level": "none",
-  "utility": 0
+  "utility": 0,
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "airvoy-free-data-tasks",
@@ -28339,7 +29691,9 @@
   "status": "expired",
   "dedup_key": "airvoy|esim|global|free-data-tasks",
   "vowifi": "n/a",
-  "added_at": "2026-11-27T21:22:16+08:00"
+  "added_at": "2026-11-27T21:22:16+08:00",
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "airhub-free-trial-200mb",
@@ -28399,7 +29753,9 @@
   "funding_requirement": "none",
   "geo_restriction": [
    "GLOBAL"
-  ]
+  ],
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "expressvpn-topcashback-130",
@@ -28441,7 +29797,9 @@
   ],
   "platform_requirement": [
    "web"
-  ]
+  ],
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "topcashback-au-apple-10pct-cashback",
@@ -28481,7 +29839,9 @@
   "utility": 0,
   "geo_restriction": [
    "AU"
-  ]
+  ],
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "clipframe-pro-free-1year",
@@ -28520,7 +29880,9 @@
   "funding_requirement": "none",
   "geo_restriction": [
    "GLOBAL"
-  ]
+  ],
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "nodeseek-blackfriday-lottery-2026",
@@ -28555,7 +29917,9 @@
   "added_at": "2026-11-21T04:06:00+08:00",
   "added": "2026-11-21",
   "kyc_level": "none",
-  "utility": 0
+  "utility": 0,
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "qatar-visit-saudi-holiday-free-esim",
@@ -28615,7 +29979,9 @@
   ],
   "geo_restriction": [
    "QA"
-  ]
+  ],
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "sendwave-latam-tshirt",
@@ -28658,7 +30024,9 @@
   "funding_requirement": "min_deposit",
   "geo_restriction": [
    "US"
-  ]
+  ],
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "usmart-singsaver-s150",
@@ -28700,7 +30068,9 @@
   "funding_requirement": "min_deposit",
   "geo_restriction": [
    "SG"
-  ]
+  ],
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "dxo-black-friday-2026",
@@ -28733,7 +30103,9 @@
   "added_at": "2026-11-19T07:58:34+08:00",
   "added": "2026-11-19",
   "kyc_level": "none",
-  "utility": 0
+  "utility": 0,
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "saily-black-friday-20",
@@ -28777,7 +30149,9 @@
   "geo_restriction": [
    "GLOBAL"
   ],
-  "identity_requirement": "none"
+  "identity_requirement": "none",
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "amazon-apple-gift-card-15-bf2026",
@@ -28817,7 +30191,9 @@
   "geo_restriction": [
    "US"
   ],
-  "utility": 0
+  "utility": 0,
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "topcashback-uk-signup-10",
@@ -28855,7 +30231,9 @@
   "funding_requirement": "purchase",
   "geo_restriction": [
    "GB"
-  ]
+  ],
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "autoclaw-weekly-100m-tokens-nov23",
@@ -28889,7 +30267,9 @@
   "added_at": "2026-11-24T08:52:00+08:00",
   "status": "expired",
   "kyc_level": "cn_ok",
-  "utility": 0
+  "utility": 0,
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "polyai-dialog-rsn1-100-credit",
@@ -28924,7 +30304,9 @@
   "status": "expired",
   "kyc_level": "none",
   "utility": 0,
-  "dedup_key": "polyai|ai|global|dialog-rsn1-100-credit"
+  "dedup_key": "polyai|ai|global|dialog-rsn1-100-credit",
+  "value_tier": "high",
+  "backlogged": false
  },
  {
   "id": "citizens-checking-savings-3000",
@@ -28965,7 +30347,9 @@
   "funding_requirement": "direct_deposit",
   "geo_restriction": [
    "US"
-  ]
+  ],
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "tastytrade-sweetbonus-2000",
@@ -29007,7 +30391,9 @@
   "funding_requirement": "min_deposit",
   "geo_restriction": [
    "US"
-  ]
+  ],
+  "value_tier": "high",
+  "backlogged": false
  },
  {
   "id": "raisin-stack-welcome-bonus-1000",
@@ -29050,7 +30436,9 @@
   "funding_requirement": "min_deposit",
   "geo_restriction": [
    "US"
-  ]
+  ],
+  "value_tier": "mid",
+  "backlogged": false
  },
  {
   "id": "ethena-pay-black-friday-50-cashback",
@@ -29086,7 +30474,9 @@
   "kyc_note": "需非美人士与海外证件/地址；美国、英国、欧盟居民不可用，中国大陆与台湾暂未开放",
   "utility": 0,
   "dedup_key": "ethena-pay|crypto|multi|black-friday-50-cashback",
-  "value_expected": 5
+  "value_expected": 5,
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "futuur-midterms-2026",
@@ -29127,7 +30517,9 @@
   ],
   "geo_restriction": [
    "GLOBAL"
-  ]
+  ],
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "mercury-business-checking-500",
@@ -29169,7 +30561,9 @@
   "funding_requirement": "min_deposit",
   "geo_restriction": [
    "US"
-  ]
+  ],
+  "value_tier": "high",
+  "backlogged": false
  },
  {
   "id": "longbridge-sg-singsaver-438",
@@ -29211,7 +30605,9 @@
   "funding_requirement": "min_deposit",
   "geo_restriction": [
    "SG"
-  ]
+  ],
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "uob-evol-singsaver-400-sg",
@@ -29255,7 +30651,9 @@
   ],
   "geo_restriction": [
    "SG"
-  ]
+  ],
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "etrade-premium-savings-200",
@@ -29295,7 +30693,9 @@
   "funding_requirement": "min_deposit",
   "geo_restriction": [
    "US"
-  ]
+  ],
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "pingandb-hk-new-customer-nov2026",
@@ -29340,7 +30740,9 @@
   "funding_requirement": "min_deposit",
   "geo_restriction": [
    "HK"
-  ]
+  ],
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "webull-sg-singsaver-260",
@@ -29381,7 +30783,9 @@
   "funding_requirement": "min_deposit",
   "geo_restriction": [
    "SG"
-  ]
+  ],
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "hsbc-my-ringgitplus-tng-800",
@@ -29427,7 +30831,9 @@
   "geo_restriction": [
    "MY"
   ],
-  "phone_requirement": "local_number"
+  "phone_requirement": "local_number",
+  "value_tier": "high",
+  "backlogged": false
  },
  {
   "id": "wooriwon-mobile-black-friday",
@@ -29487,7 +30893,9 @@
   "funding_requirement": "paid_plan",
   "geo_restriction": [
    "KR"
-  ]
+  ],
+  "value_tier": "mid",
+  "backlogged": false
  },
  {
   "id": "jpm-personal-investing-invest-1000-100",
@@ -29527,7 +30935,9 @@
   "funding_requirement": "min_deposit",
   "geo_restriction": [
    "GB"
-  ]
+  ],
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "chatgpt-business-first-month-free-5seats",
@@ -29571,7 +30981,9 @@
   ],
   "geo_restriction": [
    "GLOBAL"
-  ]
+  ],
+  "value_tier": "high",
+  "backlogged": false
  },
  {
   "id": "liveterminal-lite-12m-free-trial",
@@ -29614,7 +31026,9 @@
   "platform_requirement": [
    "web"
   ],
-  "geo_restriction": []
+  "geo_restriction": [],
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "uu-remote-vip-annual-half-2026",
@@ -29649,7 +31063,9 @@
   "added": "2026-11-21",
   "status": "expired",
   "kyc_level": "none",
-  "utility": 0
+  "utility": 0,
+  "value_tier": "high",
+  "backlogged": false
  },
  {
   "id": "typingmind-blackfriday-lifetime-60",
@@ -29695,7 +31111,9 @@
   ],
   "geo_restriction": [
    "GLOBAL"
-  ]
+  ],
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "hsbc-hk-red-welcome-850",
@@ -29743,7 +31161,9 @@
   "funding_requirement": "purchase",
   "geo_restriction": [
    "HK"
-  ]
+  ],
+  "value_tier": "high",
+  "backlogged": false
  },
  {
   "id": "disney-hulu-black-friday-2026",
@@ -29783,7 +31203,9 @@
   "funding_requirement": "purchase",
   "geo_restriction": [
    "US"
-  ]
+  ],
+  "value_tier": "mid",
+  "backlogged": false
  },
  {
   "id": "moomoo-sg-singsaver-130",
@@ -29825,7 +31247,9 @@
   "funding_requirement": "min_deposit",
   "geo_restriction": [
    "SG"
-  ]
+  ],
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "dartnode-black-friday-giveaway",
@@ -29859,7 +31283,9 @@
   "added_at": "2026-11-27T15:52:00+08:00",
   "added": "2026-11-27",
   "kyc_level": "none",
-  "utility": 0
+  "utility": 0,
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "waves-rogue-pre-focus-free-bf2026",
@@ -29902,7 +31328,9 @@
   "identity_requirement": "email",
   "geo_restriction": [
    "GLOBAL"
-  ]
+  ],
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "uob-my-ringgitplus-tng-300",
@@ -29946,7 +31374,9 @@
   ],
   "geo_restriction": [
    "MY"
-  ]
+  ],
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "kazakhstan-eresidency-freedom-49",
@@ -29989,7 +31419,9 @@
   "geo_restriction": [
    "KZ"
   ],
-  "utility": 0
+  "utility": 0,
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "gomlab-blackfriday-2026",
@@ -30030,7 +31462,9 @@
   "funding_requirement": "purchase",
   "geo_restriction": [
    "KR"
-  ]
+  ],
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "ifast-golden-ticket-50",
@@ -30072,7 +31506,9 @@
   "funding_requirement": "min_deposit",
   "geo_restriction": [
    "GLOBAL"
-  ]
+  ],
+  "value_tier": "mid",
+  "backlogged": false
  },
  {
   "id": "hbomax-black-friday-2026",
@@ -30111,7 +31547,9 @@
   "funding_requirement": "purchase",
   "geo_restriction": [
    "US"
-  ]
+  ],
+  "value_tier": "mid",
+  "backlogged": false
  },
  {
   "id": "maribank-sg-referral-nov2026",
@@ -30152,7 +31590,9 @@
   "geo_restriction": [
    "SG"
   ],
-  "utility": 0
+  "utility": 0,
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "queryra-black-friday-club",
@@ -30186,7 +31626,9 @@
   "added": "2026-11-24",
   "added_at": "2026-11-24T11:50:00+08:00",
   "kyc_level": "none",
-  "utility": 0
+  "utility": 0,
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "peacock-black-friday-2026",
@@ -30225,7 +31667,9 @@
   "funding_requirement": "purchase",
   "geo_restriction": [
    "US"
-  ]
+  ],
+  "value_tier": "mid",
+  "backlogged": false
  },
  {
   "id": "skt-air-friends-84000p",
@@ -30281,7 +31725,9 @@
   ],
   "geo_restriction": [
    "KR"
-  ]
+  ],
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "moomoo-us-black-friday-2026",
@@ -30327,7 +31773,9 @@
   "funding_requirement": "min_deposit",
   "geo_restriction": [
    "US"
-  ]
+  ],
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "x-money-card-black-friday-5pct",
@@ -30370,7 +31818,9 @@
   "funding_requirement": "purchase",
   "geo_restriction": [
    "US"
-  ]
+  ],
+  "value_tier": "mid",
+  "backlogged": false
  },
  {
   "id": "ig-uk-shares1knov-500",
@@ -30415,7 +31865,9 @@
   "funding_requirement": "min_deposit",
   "geo_restriction": [
    "GB"
-  ]
+  ],
+  "value_tier": "mid",
+  "backlogged": false
  },
  {
   "id": "ambank-my-ringgitplus-tng-200",
@@ -30459,7 +31911,9 @@
   ],
   "geo_restriction": [
    "MY"
-  ]
+  ],
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "proton-black-friday-2026",
@@ -30492,7 +31946,9 @@
   "added_at": "2026-11-19T07:58:34+08:00",
   "added": "2026-11-19",
   "kyc_level": "none",
-  "utility": 0
+  "utility": 0,
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "ashampoo-photo-optimizer-11-free",
@@ -30526,7 +31982,9 @@
   "added": "2026-11-19",
   "status": "expired",
   "kyc_level": "none",
-  "utility": 0
+  "utility": 0,
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "povo2-hapitas-esim-6500",
@@ -30586,7 +32044,9 @@
   "comm_note": "日本本地号，只有通话＋数据档带号码；eSIM在线开通但要过日本本人确认；无中国大陆漫游，回国后靠定期买流量包保号。",
   "comm_note_en": "Japanese local number available on the voice plus data plan only; the eSIM is issued online but needs Japanese identity verification; no mainland China roaming, so keeping the line means buying a top-up periodically.",
   "comm_source": "Hapitas案件页与povo官方套餐页（2026-11-27）；180天不购买流量包会停用的规则见レクターのお得研究所（2026-11-20）转述官方FAQ",
-  "comm_verified": "2026-11-27"
+  "comm_verified": "2026-11-27",
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "antbank-macau-nov2026",
@@ -30629,7 +32089,9 @@
   "funding_requirement": "min_deposit",
   "geo_restriction": [
    "MO"
-  ]
+  ],
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "tnahosting-storage-vps-bf2026",
@@ -30664,7 +32126,9 @@
   "added_at": "2026-11-30T06:42:30+08:00",
   "kyc_level": "none",
   "utility": 0,
-  "geo_restriction": []
+  "geo_restriction": [],
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "olive-smart-touch-vpoint-5000",
@@ -30709,7 +32173,9 @@
   "funding_requirement": "none",
   "geo_restriction": [
    "JP"
-  ]
+  ],
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "gigsky-usbank-altitude",
@@ -30754,7 +32220,9 @@
   "funding_requirement": "existing_card",
   "geo_restriction": [
    "US"
-  ]
+  ],
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "shopback-30-signup-bonus-bf",
@@ -30805,7 +32273,9 @@
    "TW",
    "TH",
    "VN"
-  ]
+  ],
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "uplus-umobile-8month-free-code",
@@ -30853,7 +32323,9 @@
   ],
   "geo_restriction": [
    "KR"
-  ]
+  ],
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "bitget-wallet-card-usdc",
@@ -30888,7 +32360,9 @@
   "added_at": "2026-11-19T02:16:53+08:00",
   "kyc_level": "foreign_only",
   "utility": 0,
-  "source_url": "https://shuzijumin.com/thread-10377-1-1.html"
+  "source_url": "https://shuzijumin.com/thread-10377-1-1.html",
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "airalo-black25-unlimited",
@@ -30926,7 +32400,9 @@
   "funding_requirement": "purchase",
   "geo_restriction": [
    "GLOBAL"
-  ]
+  ],
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "fireworks-glimmer-free-training",
@@ -30961,7 +32437,9 @@
   "status": "expired",
   "added_at": "2026-11-20T03:35:00+08:00",
   "kyc_level": "none",
-  "utility": 0
+  "utility": 0,
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "qwen4-max-token-plan-half-price",
@@ -30997,7 +32475,9 @@
   "status": "expired",
   "kyc_level": "cn_ok",
   "utility": 0,
-  "dedup_key": "alibaba|ai|cn|qwen4-max-token-plan-half-price"
+  "dedup_key": "alibaba|ai|cn|qwen4-max-token-plan-half-price",
+  "value_tier": "mid",
+  "backlogged": false
  },
  {
   "id": "nodeseek-recloud-de-9929-2c2g-secondhand",
@@ -31031,7 +32511,9 @@
   "added_at": "2026-11-21T01:58:00+08:00",
   "added": "2026-11-21",
   "kyc_level": "none",
-  "utility": 0
+  "utility": 0,
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "ktm-mobi-japan-esim-1plus1-zero",
@@ -31075,7 +32557,9 @@
   "funding_requirement": "purchase",
   "geo_restriction": [
    "KR"
-  ]
+  ],
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "qoder-hungerg-free-model",
@@ -31109,7 +32593,9 @@
   "status": "expired",
   "added_at": "2026-11-24T06:55:00+08:00",
   "kyc_level": "none",
-  "utility": 0
+  "utility": 0,
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "chattr-freedom-one-black-friday-80",
@@ -31170,7 +32656,9 @@
   ],
   "geo_restriction": [
    "GB"
-  ]
+  ],
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "things3-black-friday-30",
@@ -31205,7 +32693,9 @@
   "added": "2026-11-24",
   "status": "expired",
   "kyc_level": "none",
-  "utility": 0
+  "utility": 0,
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "travelkon-bfcm-50off-esim",
@@ -31252,7 +32742,9 @@
   "geo_restriction": [
    "GLOBAL"
   ],
-  "dedup_key": "travelkon|esim|global|bfcm-50off-esim"
+  "dedup_key": "travelkon|esim|global|bfcm-50off-esim",
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "zilch-refer-5",
@@ -31296,7 +32788,9 @@
   "funding_requirement": "purchase",
   "geo_restriction": [
    "GB"
-  ]
+  ],
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "ace-money-transfer-uk-india-10",
@@ -31339,7 +32833,9 @@
    "CA",
    "EEA",
    "GB"
-  ]
+  ],
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "bitel-peru-esim-7days-unlimited",
@@ -31402,7 +32898,9 @@
   "funding_requirement": "paid_plan",
   "geo_restriction": [
    "PE"
-  ]
+  ],
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "doubao-work-30day-sub",
@@ -31436,7 +32934,9 @@
   "added": "2026-11-20",
   "status": "expired",
   "kyc_level": "none",
-  "utility": 0
+  "utility": 0,
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "dartnode-black-friday-vps-10",
@@ -31470,7 +32970,9 @@
   "added_at": "2026-11-27T15:52:00+08:00",
   "added": "2026-11-27",
   "kyc_level": "none",
-  "utility": 0
+  "utility": 0,
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "cloudnium-black-friday-079",
@@ -31504,7 +33006,9 @@
   "added_at": "2026-11-27T15:52:00+08:00",
   "added": "2026-11-27",
   "kyc_level": "none",
-  "utility": 0
+  "utility": 0,
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "sosim-hk-33-100gb-esim",
@@ -31566,7 +33070,9 @@
   "funding_requirement": "min_deposit",
   "geo_restriction": [
    "HK"
-  ]
+  ],
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "bnesim-sg-50gb-noexpiry-bf",
@@ -31606,7 +33112,9 @@
   "geo_restriction": [
    "SG"
   ],
-  "identity_requirement": "none"
+  "identity_requirement": "none",
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "avoro-black-week-vps",
@@ -31641,7 +33149,9 @@
   "added_at": "2026-11-23T13:44:00+08:00",
   "status": "expired",
   "kyc_level": "none",
-  "utility": 0
+  "utility": 0,
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "eskimo-gift-1gb-code",
@@ -31684,7 +33194,9 @@
   ],
   "geo_restriction": [
    "GLOBAL"
-  ]
+  ],
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "mobiesim-japan-3day-unlimited-free",
@@ -31746,7 +33258,9 @@
   ],
   "geo_restriction": [
    "KR"
-  ]
+  ],
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "workbuddy-hy4-flash-free-nov2026",
@@ -31780,7 +33294,9 @@
   "added": "2026-11-19",
   "status": "expired",
   "kyc_level": "none",
-  "utility": 0
+  "utility": 0,
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "qianfan-20-voucher-nov2026",
@@ -31814,7 +33330,9 @@
   "added": "2026-11-21",
   "status": "expired",
   "kyc_level": "cn_ok",
-  "utility": 0
+  "utility": 0,
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "dahl-inference-100m-tokens",
@@ -31857,7 +33375,9 @@
   "geo_restriction": [
    "GLOBAL"
   ],
-  "dedup_key": "dahl|ai|global|inference-100m-tokens"
+  "dedup_key": "dahl|ai|global|inference-100m-tokens",
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "walutomat-esim-1grosz",
@@ -31904,7 +33424,9 @@
   "status": "expired",
   "dedup_key": "walutomat|esim|pl|esim-1grosz",
   "vowifi": "n/a",
-  "added_at": "2026-11-27T21:22:16+08:00"
+  "added_at": "2026-11-27T21:22:16+08:00",
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "wpos-black-friday-15000-credits",
@@ -31937,7 +33459,9 @@
   "added": "2026-11-24",
   "status": "expired",
   "kyc_level": "none",
-  "utility": 0
+  "utility": 0,
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "bt-panel-new-user-free-dv-ssl",
@@ -31982,7 +33506,9 @@
   ],
   "geo_restriction": [
    "CN"
-  ]
+  ],
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "halo-post-training-competition-2026",
@@ -32026,7 +33552,9 @@
    "GLOBAL",
    "-RU",
    "-BY"
-  ]
+  ],
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "clouvider-bf2026-vps-codes",
@@ -32061,7 +33589,9 @@
   "status": "expired",
   "kyc_level": "none",
   "utility": 0,
-  "geo_restriction": []
+  "geo_restriction": [],
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "nordvpn-de-shoop-100-cashback",
@@ -32095,7 +33625,9 @@
   "added": "2026-11-26",
   "added_at": "2026-11-26T21:50:00+08:00",
   "kyc_level": "none",
-  "utility": 0
+  "utility": 0,
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "immunefi-base-everest-audit-comp",
@@ -32136,7 +33668,9 @@
   ],
   "geo_restriction": [
    "GLOBAL"
-  ]
+  ],
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "surfshark-black-friday",
@@ -32169,7 +33703,9 @@
   "added_at": "2026-11-18T00:00:00+08:00",
   "source_url": "https://cybernews.com/vpn-news/surfshark-black-friday-deal-2026-is-live-sale-88-off-3-extra-months/",
   "kyc_level": "none",
-  "utility": 0
+  "utility": 0,
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "ovhcloud-public-cloud-200-credit",
@@ -32205,7 +33741,9 @@
   "status": "expired",
   "kyc_level": "none",
   "utility": 0,
-  "dedup_key": "ovhcloud|cloud|us|public-cloud-200-credit"
+  "dedup_key": "ovhcloud|cloud|us|public-cloud-200-credit",
+  "value_tier": "high",
+  "backlogged": false
  },
  {
   "id": "elevenlabs-black-friday-creator",
@@ -32238,7 +33776,9 @@
   "status": "expired",
   "added_at": "2026-11-19T03:23:12+08:00",
   "kyc_level": "none",
-  "utility": 0
+  "utility": 0,
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "kiroween-2026-4000-credits",
@@ -32288,7 +33828,9 @@
    "-PH",
    "-RU",
    "-AE"
-  ]
+  ],
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "ovhcloud-black-friday-2026",
@@ -32323,7 +33865,9 @@
   "status": "expired",
   "added_at": "2026-11-21T06:38:00+08:00",
   "kyc_level": "none",
-  "utility": 0
+  "utility": 0,
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "suno-black-friday-2026",
@@ -32356,7 +33900,9 @@
   "added": "2026-11-27",
   "added_at": "2026-11-27T09:58:00+08:00",
   "kyc_level": "none",
-  "utility": 0
+  "utility": 0,
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "raycast-black-friday-bfpro-2026",
@@ -32401,7 +33947,9 @@
   "identity_requirement": "email",
   "geo_restriction": [
    "GLOBAL"
-  ]
+  ],
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "starz-black-friday-2026",
@@ -32440,7 +33988,9 @@
   "funding_requirement": "purchase",
   "geo_restriction": [
    "US"
-  ]
+  ],
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "dynadot-black-friday-domains-2026",
@@ -32475,7 +34025,9 @@
   "source_url": "https://www.rangka.com/163.html",
   "kyc_level": "none",
   "utility": 0,
-  "funding_requirement": "paid_plan"
+  "funding_requirement": "paid_plan",
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "asda-mobile-payg-esim",
@@ -32520,7 +34072,9 @@
   "geo_restriction": [
    "GB"
   ],
-  "cn_usable": false
+  "cn_usable": false,
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "bamboosim-bfcm-45off",
@@ -32559,7 +34113,9 @@
   "geo_restriction": [
    "GLOBAL"
   ],
-  "cn_usable": false
+  "cn_usable": false,
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "usmobile-bf-18mo-unlimited-288",
@@ -32606,7 +34162,9 @@
   "geo_restriction": [
    "US"
   ],
-  "cn_usable": false
+  "cn_usable": false,
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "roamless-blackfriday50-5off",
@@ -32650,7 +34208,9 @@
   "geo_restriction": [
    "GLOBAL"
   ],
-  "cn_usable": true
+  "cn_usable": true,
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "skt-air-musinsa-zero-won-12m",
@@ -32709,7 +34269,9 @@
   "geo_restriction": [
    "KR"
   ],
-  "cn_usable": false
+  "cn_usable": false,
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "first-direct-1st-account-switch-210",
@@ -32748,7 +34310,9 @@
   "funding_requirement": "min_deposit",
   "geo_restriction": [
    "GB"
-  ]
+  ],
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "jetbrains-black-friday-bf2026",
@@ -32793,7 +34357,9 @@
   "identity_requirement": "email",
   "geo_restriction": [
    "GLOBAL"
-  ]
+  ],
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "zenlayer-black-friday-2026",
@@ -32833,7 +34399,9 @@
   "geo_restriction": [
    "GLOBAL"
   ],
-  "utility": 0
+  "utility": 0,
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "x-subscription-premium-bf-bogo",
@@ -32875,7 +34443,9 @@
   "funding_requirement": "paid_plan",
   "geo_restriction": [
    "GLOBAL"
-  ]
+  ],
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "maya-mobile-black-friday-bogo-esim",
@@ -32921,7 +34491,9 @@
   "geo_restriction": [
    "GLOBAL"
   ],
-  "cn_usable": false
+  "cn_usable": false,
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "swarms-cloud-black-friday",
@@ -32954,7 +34526,9 @@
   "added_at": "2026-11-19T07:58:34+08:00",
   "added": "2026-11-19",
   "kyc_level": "none",
-  "utility": 0
+  "utility": 0,
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "ava-hosting-nano-11-eur",
@@ -32989,7 +34563,9 @@
   "added_at": "2026-11-23T13:41:00+08:00",
   "status": "expired",
   "kyc_level": "none",
-  "utility": 0
+  "utility": 0,
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "qwenwork-minimax-m31-flash-free",
@@ -33035,7 +34611,9 @@
   ],
   "geo_restriction": [
    "CN"
-  ]
+  ],
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "meshy-black-friday-2026",
@@ -33069,7 +34647,9 @@
   "added": "2026-11-27",
   "added_at": "2026-11-27T09:46:00+08:00",
   "kyc_level": "none",
-  "utility": 0
+  "utility": 0,
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "qualia-50-compute-credits-launch",
@@ -33103,7 +34683,7 @@
   "added": "2026-12-02",
   "status": "expired",
   "kyc_level": "none",
-  "utility": 2,
+  "utility": 1,
   "identity_requirement": "email",
   "residency_requirement": "none",
   "platform_requirement": [
@@ -33113,7 +34693,9 @@
   "funding_requirement": "none",
   "geo_restriction": [
    "GLOBAL"
-  ]
+  ],
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "roamless-traveldlz35-35off",
@@ -33157,7 +34739,9 @@
   "geo_restriction": [
    "GLOBAL"
   ],
-  "cn_usable": true
+  "cn_usable": true,
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "airtap-invite-only-assistant",
@@ -33199,7 +34783,9 @@
   "geo_restriction": [
    "GLOBAL"
   ],
-  "dedup_key": "airtap|ai|global|invite-only-assistant"
+  "dedup_key": "airtap|ai|global|invite-only-assistant",
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "yoho-mobile-free-esim-asia",
@@ -33247,7 +34833,9 @@
   "dedup_key": "yoho|esim|multi|mobile-free-esim-asia",
   "vowifi": "n/a",
   "added_at": "2026-11-27T21:22:16+08:00",
-  "cn_usable": true
+  "cn_usable": true,
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "ubigi-blackfriday-20-unlimited",
@@ -33295,7 +34883,9 @@
    "GLOBAL"
   ],
   "vowifi": "n/a",
-  "cn_usable": false
+  "cn_usable": false,
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "cash-app-lightning-lake-btc-2026",
@@ -33331,7 +34921,9 @@
   "added": "2026-12-01",
   "added_at": "2026-12-01T16:41:00+08:00",
   "status": "expired",
-  "dedup_key": "cash-app|crypto|us|lightning-lake-btc-2026"
+  "dedup_key": "cash-app|crypto|us|lightning-lake-btc-2026",
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "verified": true,
@@ -33370,7 +34962,9 @@
   "platform_requirement": [
    "web"
   ],
-  "kyc_level": "none"
+  "kyc_level": "none",
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "thai-aipass-gemini-enterprise-free",
@@ -33413,7 +35007,9 @@
   ],
   "geo_restriction": [
    "TH"
-  ]
+  ],
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "verified": true,
@@ -33453,7 +35049,9 @@
   "platform_requirement": [
    "web"
   ],
-  "kyc_level": "none"
+  "kyc_level": "none",
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "huntington-business-checking-1000",
@@ -33494,7 +35092,9 @@
    "US"
   ],
   "kyc_note": "需美国企业主体与十州之一的企业地址",
-  "utility": 0
+  "utility": 0,
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "qantas-amex-ultimate-75k",
@@ -33536,7 +35136,9 @@
   "status": "expired",
   "added_at": "2026-11-22T14:14:05+08:00",
   "added": "2026-11-22",
-  "dedup_key": "qantas|bank|au|amex-ultimate-75k"
+  "dedup_key": "qantas|bank|au|amex-ultimate-75k",
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "google-ai-blackfriday-annual-50",
@@ -33572,7 +35174,9 @@
   "added_at": "2026-11-21T16:44:00+08:00",
   "kyc_level": "cn_ok_extra",
   "kyc_note": "需已有付费订阅与可用的 Google 支付方式",
-  "utility": 0
+  "utility": 0,
+  "value_tier": "mid",
+  "backlogged": false
  },
  {
   "id": "nomad-black-friday-2026",
@@ -33617,7 +35221,9 @@
   "geo_restriction": [
    "GLOBAL"
   ],
-  "cn_usable": true
+  "cn_usable": true,
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "porkbun-black-friday-2026",
@@ -33651,7 +35257,9 @@
   "added": "2026-11-27",
   "added_at": "2026-11-27T16:57:00+08:00",
   "kyc_level": "none",
-  "utility": 0
+  "utility": 0,
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "reactive-omni-buildathon",
@@ -33692,7 +35300,9 @@
   ],
   "geo_restriction": [
    "GLOBAL"
-  ]
+  ],
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "skyla-visa-signature-4pct-250",
@@ -33732,7 +35342,9 @@
   "funding_requirement": "purchase",
   "geo_restriction": [
    "US"
-  ]
+  ],
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "databasemart-black-friday-vps",
@@ -33765,7 +35377,9 @@
   "status": "expired",
   "added_at": "2026-11-19T03:23:12+08:00",
   "kyc_level": "none",
-  "utility": 0
+  "utility": 0,
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "verified": true,
@@ -33806,7 +35420,9 @@
   ],
   "kyc_level": "none",
   "identity_requirement": "email",
-  "dedup_key": "esimigo|esim|global|free-trial-100mb"
+  "dedup_key": "esimigo|esim|global|free-trial-100mb",
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "linemo-5th-anniversary-paypay-20000",
@@ -33851,7 +35467,9 @@
   "geo_restriction": [
    "JP"
   ],
-  "cn_usable": false
+  "cn_usable": false,
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "trae-cn-minimax-m4-newuser-free",
@@ -33891,7 +35509,9 @@
   ],
   "geo_restriction": [
    "CN"
-  ]
+  ],
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "virgin-red-rewards-mastercard-75k",
@@ -33931,7 +35551,9 @@
   "verified": true,
   "last_verified": "2026-12-02",
   "added": "2026-12-02",
-  "added_at": "2026-12-02T13:33:08+08:00"
+  "added_at": "2026-12-02T13:33:08+08:00",
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "grubhub-plus-free-year-2026",
@@ -33974,7 +35596,9 @@
   ],
   "geo_restriction": [
    "US"
-  ]
+  ],
+  "value_tier": "mid",
+  "backlogged": false
  },
  {
   "id": "eyes-mobile-l-special-7gb-zero-7m",
@@ -34037,7 +35661,9 @@
   "geo_restriction": [
    "KR"
   ],
-  "cn_usable": false
+  "cn_usable": false,
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "unhackme-full-version-free",
@@ -34081,7 +35707,9 @@
   "vowifi": "n/a",
   "dedup_key": "unhackme|software|de|full-version-free",
   "added_at": "2026-12-06T16:20:00+08:00",
-  "status": "expired"
+  "status": "expired",
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "zcode-weekend-glm54-100m",
@@ -34115,7 +35743,9 @@
   "utility": 0,
   "dedup_key": "zcode|ai|global|weekend-glm54-100m",
   "added_at": "2026-12-06T16:20:00+08:00",
-  "status": "expired"
+  "status": "expired",
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "manus-mexico-app-of-day-100k",
@@ -34157,7 +35787,9 @@
   "funding_requirement": "none",
   "geo_restriction": [
    "MX"
-  ]
+  ],
+  "value_tier": "low",
+  "backlogged": false
  },
  {
   "id": "giffgaff-200gb-12-18m-bf",
@@ -34217,6 +35849,8 @@
   "comm_note_en": "UK number on an 18-month contract; 5GB of EU roaming across 37 destinations, no mainland China roaming; heavy use outside the UK is limited by the fair use policy.",
   "comm_source": "giffgaff官方SIM only页（2026-11-27：合约长度、流量加码、5GB欧盟37地漫游）",
   "comm_verified": "2026-11-27",
-  "cn_usable": true
+  "cn_usable": true,
+  "value_tier": "low",
+  "backlogged": false
  }
 ]
