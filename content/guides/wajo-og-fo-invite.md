@@ -35,7 +35,7 @@ body_en: |
 
   The page shows "OG Fo – the invite-only plan · code 9RZJ5H5Z applied · no waitlist", so the code is applied and there is no waitlist.
 
-  - [Join Wajo with an OG Fo invite](https://wajo.ai/join?code=9RZJ5H5Z&utm_source=referral&utm_medium=invite_link&wajo_invite=personal): This is our own invite link, from an OG Fo account. Any OG Fo member's invite works the same, so use someone else's if you prefer.
+  - [Join Wajo with an OG Fo invite](https://wajo.ai/join?code=9RZJ5H5Z&utm_source=referral&utm_medium=invite_link&wajo_invite=personal): Referral link: this is our own invite, from an OG Fo account. Any OG Fo member's invite works the same, so use someone else's if you prefer.
 
   ## The steps: from sign-up to OG Fo
 
@@ -91,7 +91,7 @@ Fo 是 Wajo 做的 AI 代办助理：替你打电话、发邮件、在群聊里�
 
 打开后页面会写「OG Fo – the invite-only plan · code 9RZJ5H5Z applied · no waitlist」，说明邀请码已带上、免排队。
 
-- [用 OG Fo 邀请注册 Wajo](https://wajo.ai/join?code=9RZJ5H5Z&utm_source=referral&utm_medium=invite_link&wajo_invite=personal)：这是本站自己的邀请链接，账号在 OG Fo 档。任何 OG Fo 用户的邀请效果一样，不想用这个就换别人的。
+- [用 OG Fo 邀请注册 Wajo](https://wajo.ai/join?code=9RZJ5H5Z&utm_source=referral&utm_medium=invite_link&wajo_invite=personal)：邀请链接：本站自己的邀请，账号在 OG Fo 档。任何 OG Fo 用户的邀请效果一样，不想用这个就换别人的。
 
 ## 步骤：从注册到确认 OG Fo
 

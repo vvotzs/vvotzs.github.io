@@ -7085,11 +7085,17 @@ def _gd_block_html(block: dict, is_en: bool, lang: str, need_deal) -> str:
             if isinstance(raw_href, (tuple, list)):  # 手机写作入口：href 成对（中 / 英）
                 raw_href = raw_href[1] if is_en else raw_href[0]
             href, title = safe_url(raw_href), e(_gd(it["title"], is_en))
+            desc = _gd(it["desc"], is_en)
+            # 邀请 / 推广链接（说明以「邀请链接」或 "Referral link" 开头）：rel 加 sponsored，
+            # 说明前挂 aff 小标——全站推广链接必须可见标注（2026-12-08 指南并入 CMS 后补回）。
+            aff = str(desc).lstrip().startswith(("邀请链接", "Referral link"))
+            rel = "sponsored noopener noreferrer" if aff else "noopener noreferrer"
             head = (
-                f'<a class="gd-link-t" href="{e(href)}" target="_blank" rel="noopener noreferrer">{title}</a>'
+                f'<a class="gd-link-t" href="{e(href)}" target="_blank" rel="{rel}">{title}</a>'
                 if href else f'<span class="gd-link-t">{title}</span>'
             )
-            return f'<li>{head}<span class="gd-link-d">{e(_gd(it["desc"], is_en))}</span></li>'
+            tag = '<span class="gd-sponsor-tag">aff</span>' if aff else ""
+            return f'<li>{head}<span class="gd-link-d">{tag}{e(desc)}</span></li>'
 
         lis = "".join(ref_li(it) for it in block["items"])
         return f'<ul class="gd-links gd-refs">{lis}</ul>'
