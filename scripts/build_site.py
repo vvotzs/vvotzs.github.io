@@ -7325,7 +7325,10 @@ def _gd_block_html(block: dict, is_en: bool, lang: str, need_deal) -> str:
         # 与站内链接卡同一套 .gd-link 版式；新窗口打开，非推广链接，不加 sponsored。
         # href 过 safe_url：javascript: 之类的协议降级成不可点的文字（2026-12-06 审计 L1）。
         def ref_li(it: dict) -> str:
-            href, title = safe_url(it.get("href")), e(_gd(it["title"], is_en))
+            raw_href = it.get("href")
+            if isinstance(raw_href, (tuple, list)):  # 手机写作入口：href 成对（中 / 英）
+                raw_href = raw_href[1] if is_en else raw_href[0]
+            href, title = safe_url(raw_href), e(_gd(it["title"], is_en))
             head = (
                 f'<a class="gd-link-t" href="{e(href)}" target="_blank" rel="noopener noreferrer">{title}</a>'
                 if href else f'<span class="gd-link-t">{title}</span>'

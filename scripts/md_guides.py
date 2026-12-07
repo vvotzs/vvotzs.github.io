@@ -174,7 +174,8 @@ def _blocks(lines: list[str], pair, deal_ids: set[str], en: bool = False) -> lis
                         deal_items.append({"kind": "deal", "id": dm.group(1), "kicker": pair(""),
                                            "title": pair(title), "desc": pair(desc)})
                     else:
-                        refs.append({"href": href, "kicker": pair(""), "title": pair(title),
+                        # href 也成对：英文正文里写 /en/ 版本的站内链接时，英文页用英文地址（2026-12-07 双语指南互链）。
+                        refs.append({"href": pair(href), "kicker": pair(""), "title": pair(title),
                                      "desc": pair(desc)})
                 if deal_items:
                     out.append({"t": "links", "items": deal_items})
