@@ -7,6 +7,9 @@ kicker: "限时攻略 · 圣诞抽奖"
 crumb: "POVNOMAD 圣诞 eSIM 抽奖"
 date: 2026-12-07
 verified: 2026-12-07
+end: 2026-12-24
+ended_title: "这场抽奖已经在 2026-12-24 12:00 结束"
+ended_note: "转盘不再开奖，没在 1 月 31 日前选目的地国家的奖品按条款作废。POVNOMAD 常驻的 100MB/7 天免费试用还在，入口在本页「站内相关」。"
 draft: false
 seo_title: "POVNOMAD 圣诞抽奖：94.2% 空奖、12/24 止"
 topic: "eSIM 流量"
@@ -21,6 +24,8 @@ seo_title_en: "POVNOMAD eSIM Draw: 94.2% Blank, Ends 24 Dec"
 topic_en: "eSIM data"
 card_title_en: "POVNOMAD advent eSIM draw: 37 countries, 94.2% blank"
 card_desc_en: "Who can enter, the odds, 24 days of spins and the deadlines →"
+ended_title_en: "This draw closed on 24 December 2026"
+ended_note_en: "The wheel is closed, and prizes not assigned to a destination country by 31 January are forfeited under the terms. POVNOMAD's standing 100MB/7-day free trial is still live under Related on this page."
 read_note_en: "POVNOMAD's official advent calendar page and its 2026 terms of participation (version of 3 December 2026, German version binding), both read in full on 7 December 2026; lists and figures follow the official text, and the expected values are our own calculation from the published odds."
 body_en: |
   From 1 December POVNOMAD opens one door a day: a single spin, a travel eSIM of 1 to 50GB, 444 of them in total worldwide. No purchase and no card, but a high chance of nothing — 94.2% on a normal day. This page checks the eligibility list, the six prize tiers, the daily caps and the claim timeline against the official terms, then works out what ten seconds a day is actually worth.

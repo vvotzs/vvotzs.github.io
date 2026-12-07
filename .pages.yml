@@ -79,6 +79,15 @@ content:
       - name: verified
         label: 最后核验（重新核对过事实时改成当天；不填等于发布日期）
         type: date
+      - name: end
+        label: 活动截止日期（限时活动才填；过了这天页面顶部自动显示「活动已结束」）
+        type: date
+      - name: ended_title
+        label: 结束提示标题（可选；不填显示「这场活动已于 截止日期 结束」）
+        type: string
+      - name: ended_note
+        label: 结束提示说明（可选，一两句：之后还能做什么）
+        type: text
       # >>> deal-options（scripts/pages_cms_options.py 每次重建自动生成，别手改这一段）
       - name: deal
         label: 关联条目（可选，选了文章和条目详情页互相链接）
@@ -784,6 +793,12 @@ content:
       - name: read_note_en
         label: "EN · Source note (optional, last line of Sources)"
         type: string
+      - name: ended_title_en
+        label: "EN · Ended notice title (optional; defaults to 'This offer ended on <end date>')"
+        type: string
+      - name: ended_note_en
+        label: "EN · Ended notice text (optional, one or two sentences)"
+        type: text
       - name: body_en
         label: "EN · Body (first paragraph is the intro; same sections, paragraphs and list items as Chinese, otherwise only the Chinese page is published)"
         type: rich-text

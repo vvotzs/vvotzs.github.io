@@ -7262,7 +7262,8 @@ def render_prose_guide_page(guide: dict, deals_by_id: dict, en_map: dict, today,
         ended_html = (
             f'<div class="gd-tip is-warn">{icon("warn", "gd-tip-i")}'
             f'<div class="gd-tip-b"><b>{e(_gd(guide["ended_t"], is_en))}</b>'
-            f'<p>{_gd_inline(_gd(guide["ended_b"], is_en))}</p></div></div>'
+            + (f'<p>{_gd_inline(_gd(guide["ended_b"], is_en))}</p>' if _gd(guide.get("ended_b") or ("", ""), is_en) else "")
+            + '</div></div>'
         )
 
     # 页底 CTA 的详情页入口：取正文里第一张 deal 链接卡，没有就退回分类页。

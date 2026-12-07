@@ -562,6 +562,17 @@ def load_one(path: Path, deals: dict[str, dict]) -> dict | None:
     # 卡片 / 标题上方的小标签：表单「小标签」可自定义，不填用「实操笔记」
     kick = _s(meta.get("kicker")) or "实操笔记"
     kick_en = _s(meta.get("kicker_en")) or "FIELD NOTES"
+    # 限时指南（2026-12-08 补回）：表单「活动截止日期」end + 结束提示标题/说明（中英各一）。
+    # 过了 end 当天，每日重建自动在正文顶上挂「活动已结束」提示；不填 end 的指南输出不变。
+    end_d = _s(meta.get("end"))[:10]
+    ended = {}
+    if _iso_ok(end_d):
+        et = _s(meta.get("ended_title")) or f"这场活动已于 {end_d} 结束"
+        et_en = _s(meta.get("ended_title_en")) or f"This offer ended on {end_d}"
+        ended = {"end": end_d, "ended_t": P(et, et_en),
+                 "ended_b": P(_s(meta.get("ended_note")), _s(meta.get("ended_note_en")))}
+    elif end_d:
+        _ann(f"content/guides/{path.name}", f"{path.name}：活动截止日期 end 不是 YYYY-MM-DD，已忽略")
     return {
         "slug": slug,
         "source": "md",
@@ -589,6 +600,7 @@ def load_one(path: Path, deals: dict[str, dict]) -> dict | None:
         "sections": sections,
         "cta": {"main": P(f"看全部{CAT_ZH[cat]}优惠", f"All {CAT_EN[cat]} deals"),
                 "deal": P("条目详情", "Entry details"), "home": P("回首页", "Home")},
+        **ended,
     }
 
 
