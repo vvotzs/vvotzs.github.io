@@ -11,6 +11,8 @@ cost: 真正免费
 value_tier: low
 utility: false
 backlogged: false
+caution_badge: 验证银行卡
+caution_badge_en: Card verification
 highlight: 新用户在 Wanderly App 里选 1 个目的地就能领 500MB / 7 天（中国大陆、香港、日韩、新马泰、美英等 24 地）；领取时要在 Stripe 页做一次性验卡，不扣费、不开订阅
 regions: '[全球] 103个免费目的地分三档，含中国大陆、香港、日韩、新马泰、美英等'
 cn_usable: 'yes'
@@ -22,6 +24,24 @@ platform_requirement:
 - ios
 geo_restriction:
 - GLOBAL
+vowifi: n/a
+has_number: false
+phone_number: ''
+cn_roaming: true
+free_sms_roam: false
+long_term_keep: false
+annual_keep_cost: 0（纯流量无号码，无月费）
+annual_keep_cost_en: Zero (data only, no number and no monthly fee)
+online_activation: cloud
+local_kyc: false
+euicc_compat: unknown
+euicc_note: 官方只要求 eSIM 兼容且无锁的手机，没有说明能否写入 eSTK / 9eSIM 等实体 eUICC，社区也暂无实测，按未确认处理。
+euicc_note_en: The official requirement is an eSIM-capable, carrier-unlocked phone; nothing says whether a physical eUICC such as eSTK or 9eSIM can take the profile, and the community has no test, so it stays unconfirmed.
+euicc_source: 未找到（2026-11-23）
+comm_note: 纯数据旅行 eSIM：没有号码，不能打电话、收短信，VoWiFi 不适用；目的地含中国大陆，官方 500MB / 7 天档明确列有 China (mainland)，落地连上当地网络即算激活；能否写入 eSTK / 9eSIM 这类第三方实体 eUICC 官方与社区都没有实测。
+comm_note_en: 'A data-only travel eSIM: no number, no calls or SMS, so VoWiFi does not apply. Mainland China is on the 500MB / 7-day list as China (mainland), and the plan starts when it first connects to a local network. Nothing official or from the community covers writing it to a third-party eUICC such as eSTK or 9eSIM.'
+comm_source: getwanderly.com/free-esim（2026-11-23）
+comm_verified: '2026-11-23'
 start: ''
 end: ''
 conditions: 仅限首次使用Wanderly的新用户：一个账号、一台设备终身各一次，另有每日总额上限；只能App内领取；App可能要求一次性验卡（不扣费、不开订阅），验卡通过也不等于获批；每次只能选1个目的地；需eSIM兼容且无锁的手机；纯流量无号码；1天档从落地联网起算。

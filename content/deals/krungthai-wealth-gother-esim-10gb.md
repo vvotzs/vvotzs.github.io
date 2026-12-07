@@ -28,6 +28,23 @@ geo_restriction:
 - KR
 - HK
 - TW
+vowifi: n/a
+vowifi_note: 纯流量 eSIM，无号码，不涉及 Wi-Fi Calling
+has_number: false
+phone_number: ''
+cn_roaming: true
+free_sms_roam: false
+long_term_keep: false
+annual_keep_cost: 不适用（一次性 7 天试用）
+annual_keep_cost_en: Not applicable (one-off 7-day package)
+online_activation: cloud
+local_kyc: true
+euicc_compat: unknown
+euicc_note: 官方未提 eSTK / 9eSIM 等实体 eUICC，社区无实测；QR 码安装，理论上支持写入实体 eUICC 但未验证。
+euicc_source: 无实测（2026-11-27）
+comm_note: Gother 提供的纯流量 eSIM，10GB/7天，可用于日本、中国、韩国、香港、台湾（含中国大陆漫游），无本地号码、不能收发短信。
+comm_source: Krungthai WEALTH 官方活动页 eSIM 条款（2026-11-27，列明五地适用范围与 7 天有效期）
+comm_verified: '2026-11-27'
 start: '2026-10-20'
 end: '2026-12-31'
 conditions: 须为 Krungthai WEALTH 客户且资产达银行门槛；须用 KTC-KRUNGTHAI ICONIC / PRECIOUS+ / PRIVATE BANKING VISA INFINITE 全额支付 Gother 预订；须提前 15 个工作日联系 Gother（02-001-5855）办理预订并告知领取码；每笔预订限领 1 次，eSIM 不可转让、不可换现金；限量 3,000 张。

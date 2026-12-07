@@ -11,6 +11,8 @@ cost: 真正免费
 value_tier: low
 utility: false
 backlogged: false
+caution_badge: 谨慎使用第三方机器人
+caution_badge_en: 'Caution: Third-party bot'
 highlight: 【已归档】2026-11-23实测已无信号：此前装好的1GB大陆漫游与奥地利Drei +43号码已连不上网（社区曾实测联通4G、出口英国IP91.223.100.36），故下架归档。它本是第三方Telegram机器人：每天/checkin签到1分、每邀1人+1分，满5分换一张1GB大陆漫游配+43号码的eSIM；库存掉得快，实际要靠邀1–3人凑分或1USDT直购；官网只认领@WeRoamXYZ与@WeRoamCN，此机器人不是官网直链。详情页留档备查
 regions: '[奥地利] 1GB在大陆漫游（实测联通4G，出口英国IP）；号码为Drei +43 0678号段'
 kyc_level: none
@@ -20,6 +22,24 @@ platform_requirement:
 - ios
 geo_restriction:
 - GLOBAL
+vowifi: unknown
+has_number: true
+phone_number: '+43'
+cn_roaming: true
+free_sms_roam: unknown
+long_term_keep: false
+annual_keep_cost: 无保号方案：签到 5 天换一张或 1 USDT 直购，号码有效期不明
+annual_keep_cost_en: 'No way to keep it: five days of check-ins or a 1 USDT purchase per card, and the number''s lifetime is unknown'
+online_activation: cloud
+local_kyc: false
+euicc_compat: unknown
+euicc_note: 社区只在原生 eSIM 手机上装过，写进 eSTK / 9eSIM 等实体 eUICC 没有实测。
+euicc_note_en: Community reports installed it on phones with native eSIM only; no report covers writing it to a physical eUICC such as eSTK or 9eSIM.
+euicc_source: 无实测（2026-11-23）
+comm_note: 社区实测 1GB 在陆走中国联通 4G，出口 IP 91.223.100.36（英国）；号码是奥地利 Drei 0678 号段，卡由 simlessly 下发 LPA。号码与流量有效期、能否在大陆收短信、是否支持 Wi-Fi Calling 均未实锤。
+comm_note_en: Community tests put the 1GB on China Unicom 4G with a UK exit IP of 91.223.100.36; the number is an Austrian Drei 0678 line and the profile is issued as a SIMlessly LPA. How long the number and data last, whether SMS arrives in mainland China and whether Wi-Fi Calling works are all unconfirmed.
+comm_source: NodeSeek post-1072454-1 + 奶昔论坛 thread-16608（2026-11-22）
+comm_verified: '2026-11-23'
 start: ''
 end: '2026-11-22'
 conditions: 需Telegram账号；按提示先加入指定频道与讨论群（约30秒后生效）再/checkin；每天签到1分、每邀1人+1分（受邀者也要进群签到），满5分免费兑换——但库存消耗快，实际基本要靠邀1–3人或/buy 1USDT直购（/shop 6USDT选靓号）；库存有限，随时可能改规则或清零。

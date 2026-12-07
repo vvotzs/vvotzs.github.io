@@ -20,6 +20,7 @@ platform_requirement:
 - ios
 geo_restriction:
 - GLOBAL
+vowifi: n/a
 start: ''
 end: ''
 conditions: 仅限iRoamly新客户，一人一次；需eSIM兼容且未锁网的手机；1天有效期从抵达目的地联网起算；同一设备/邮箱重复领取会被拦。

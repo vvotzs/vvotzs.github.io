@@ -22,6 +22,7 @@ platform_requirement:
 - web
 geo_restriction:
 - GB
+vowifi: 'true'
 start: ''
 end: '2026-12-01'
 conditions: eSIM需下单时选择（仅手机，平板手表不支持），二维码在在线账户下载；按量15p/分、10p/条、10p/MB，无月租；保号需每180天一次付费使用或充值，过期后90天内可补救；充值仅接受英国地址登记的Visa/Mastercard；Wi-Fi通话免费、新客户激活7天后可用；欧盟46国漫游随套餐，中国大陆属World Group，接听£1.40/分、发短信£0.20/条。

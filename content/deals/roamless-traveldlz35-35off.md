@@ -21,6 +21,7 @@ platform_requirement:
 - ios
 geo_restriction:
 - GLOBAL
+vowifi: n/a
 start: '2026-11-20'
 end: '2026-12-02'
 conditions: 结算时填码才生效，事后不能补；仅 2026-12-02 当天有效；折扣只减套餐价、不减服务费；不能与其他促销码叠加；需 eSIM 兼容且无锁设备。

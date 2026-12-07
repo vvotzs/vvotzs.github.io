@@ -22,6 +22,7 @@ platform_requirement:
 geo_restriction:
 - NL
 - DE
+vowifi: n/a
 start: '2026-11-30'
 end: ''
 conditions: 特价（Deal）机型固定配置，不能加 RAM/IP/存储，需要可扩的选常规套餐；年付计价、按 € 结算可能另加税；库存按档位显示，Out of stock 的档位下不了单；不限流量受合理使用条款约束。

@@ -22,6 +22,7 @@ platform_requirement:
 - ios
 geo_restriction:
 - SG
+vowifi: n/a
 start: '2026-06-19'
 end: '2026-12-31'
 conditions: 活动期至2026-12-31；须以本人名义购买合格旅险；每份保单兑1份1GB eSIM、可累计；保单须有效且保费已缴清；兑换邮件在生效后7–10天发出。

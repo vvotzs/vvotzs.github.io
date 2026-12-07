@@ -24,6 +24,25 @@ platform_requirement:
 - android
 geo_restriction:
 - AU
+vowifi: n/a
+vowifi_note: 纯流量卡无号码，无法注册 Wi-Fi Calling。
+has_number: false
+phone_number: ''
+cn_roaming: false
+free_sms_roam: false
+long_term_keep: false
+annual_keep_cost: ''
+annual_keep_cost_en: ''
+online_activation: cloud
+local_kyc: true
+euicc_compat: unknown
+euicc_note: 条款未提第三方实体 eUICC（eSTK／9eSIM）能否写入，社区暂无实测。
+euicc_note_en: The terms do not say whether a third-party physical eUICC (eSTK, 9eSIM) can hold the profile, and no community test was found.
+euicc_source: 无（未找到实测）
+comm_note: 纯流量 eSIM，无号码；免费的是 10GB 亚太或欧洲套餐，条款只写「仅限海外使用、不能连澳洲本地网络」，没有列出亚太套餐是否含中国大陆，也没写云开与激活细则，按「云开 + 含大陆」双条件判为大陆不可用。
+comm_note_en: Data-only eSIM with no number; the free item is a 10GB Asia Pacific or Europe plan, and the terms only say it is for overseas use and cannot connect to Australian networks, without listing whether the Asia Pacific plan covers mainland China or how installation and activation work, so it fails the two-part test for mainland China use.
+comm_source: you.co/au/tcs-esim-launch-campaign（2026-12-03）
+comm_verified: '2026-12-03'
 start: '2026-11-30'
 end: '2026-12-13'
 conditions: 先要有澳洲 YouTrip 账户：18 岁以上、澳洲公民／永居或持有效澳洲居留签证、有澳洲住址，开户时按法例要做身份验证；活动本身要求在 App 活动页点 Join Now 并单笔充值至少 A$100，按完成时间排名；一人全程限一张；到账后 60 天内激活；eSIM 只限海外使用，不能在澳洲本地网络使用；手机要支持 eSIM 且未锁网。

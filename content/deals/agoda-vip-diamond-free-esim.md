@@ -22,6 +22,7 @@ platform_requirement:
 - ios
 geo_restriction:
 - GLOBAL
+vowifi: n/a
 start: ''
 end: ''
 conditions: 需为AgodaVIP Diamond会员（按预订与消费累计，官方未公开门槛）；只能在Agoda App内领取激活；覆盖目的地有限，以下单页可选清单为准；1GB/7天用完后自费加购；纯数据卡、无号码。

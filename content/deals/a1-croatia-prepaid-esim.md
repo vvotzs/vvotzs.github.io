@@ -22,6 +22,24 @@ platform_requirement:
 - web
 geo_restriction:
 - HR
+vowifi: 'false'
+has_number: true
+phone_number: '+385'
+cn_roaming: true
+free_sms_roam: true
+long_term_keep: true
+annual_keep_cost: 约 €8/年（每 92 天充 €2）
+annual_keep_cost_en: About EUR 8/year (EUR 2 every 92 days)
+online_activation: cloud
+local_kyc: false
+euicc_compat: partial
+euicc_note: 2026-07 社区实测：9eSIM 能写入但不兼容，联网不可用，建议换 eSTK。
+euicc_note_en: 'Community test in July 2026: 9eSIM can write the profile but it is incompatible and will not go online, so use eSTK.'
+euicc_source: nodeseek.com/post-848446-1（2026-07-30）
+comm_note: A1 客服书面确认预付卡因市场决策关闭 VoLTE，VoWiFi 仅 Biz 企业资费；漫游伙伴含中国移动/联通，收短信免费。
+comm_note_en: A1 support confirmed in writing that prepaid lines have VoLTE disabled for marketing reasons and VoWiFi exists only on business tariffs; roaming partners include China Mobile and China Unicom with free inbound SMS.
+comm_source: a1.hr Biz VoWiFi uvjeti + 客服答复 + bug.hr 论坛 2026-11-21
+comm_verified: '2026-11-21'
 start: ''
 end: ''
 conditions: 官网SIM-promo页线上买eSIM：€3，二维码与号码邮件交付，€3以话费返还；境外只能买eSIM（实体SIM仅寄克罗地亚地址）；有效期按官方条款：激活180天，充值2–14€/92天、15–29€/120天、30–49€/180天、50–100€/360天，过期270天内补充值可保留；需支持eSIM且未锁网的手机；付款需国际卡；下单不需上传护照（社区实测），但克法律有登记要求，以页面为准；€3返还是促销，可能随时结束。

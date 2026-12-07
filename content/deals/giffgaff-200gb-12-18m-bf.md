@@ -23,6 +23,21 @@ platform_requirement:
 - web
 geo_restriction:
 - GB
+vowifi: unknown
+has_number: true
+phone_number: '+44'
+cn_roaming: unknown
+free_sms_roam: unknown
+long_term_keep: true
+annual_keep_cost: £144/年（£12×12，合约期内）
+annual_keep_cost_en: GBP 144 a year (GBP 12 a month for the contract term)
+online_activation: cloud
+local_kyc: false
+euicc_compat: unknown
+comm_note: 英国本地号，18个月合约档；含5GB欧盟37地漫游，不含中国大陆漫游；长期在英国境外使用受公平使用政策限制。
+comm_note_en: UK number on an 18-month contract; 5GB of EU roaming across 37 destinations, no mainland China roaming; heavy use outside the UK is limited by the fair use policy.
+comm_source: giffgaff官方SIM only页（2026-11-27：合约长度、流量加码、5GB欧盟37地漫游）
+comm_verified: '2026-11-27'
 start: '2026-11-24'
 end: '2026-12-07'
 conditions: 18个月合约期；需英国地址与18岁以上；2026-12-07 23:59前激活；200GB与不限量都是促销额度，合约期满回落；老用户须在App内opt-in。

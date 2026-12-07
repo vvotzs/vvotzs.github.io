@@ -24,6 +24,23 @@ platform_requirement:
 - ios
 geo_restriction:
 - AE
+vowifi: unknown
+has_number: true
+phone_number: '+971'
+cn_roaming: true
+free_sms_roam: true
+long_term_keep: true
+annual_keep_cost: 按 Wasel 充值周期（金额与周期以 e& 现行规则为准）
+annual_keep_cost_en: Per Wasel recharge cycle (amounts per e&'s current rules)
+online_activation: cloud
+local_kyc: true
+euicc_compat: unknown
+euicc_note: 未查到实体 eUICC 写入实测。
+euicc_note_en: No third-party eUICC test found.
+comm_note: 官方 Wasel FAQ：漫游可免费收短信，漫游伙伴含 China Mobile / China Unicom；VoWiFi 未见官方页面。
+comm_note_en: e&'s Wasel FAQ states inbound SMS while roaming are free and the partner list includes China Mobile and China Unicom; no official VoWiFi page.
+comm_source: eand.ae Wasel FAQ + Standard roaming rates + Preferred Roaming Partners PDF 2026-11-21
+comm_verified: '2026-11-21'
 start: ''
 end: ''
 conditions: 必须是新开Wasel Flexi线路且激活时选eSIM（实体SIM、或实体换eSIM都不适用）；须在同一笔购买里订阅套餐；需手动在App领取；仅限阿联酋境内使用；每位客户一次。

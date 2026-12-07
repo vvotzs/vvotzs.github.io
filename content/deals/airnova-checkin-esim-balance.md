@@ -24,6 +24,25 @@ platform_requirement:
 - android
 geo_restriction:
 - GLOBAL
+vowifi: n/a
+vowifi_note: 纯流量卡无号码，无法注册 Wi-Fi Calling。
+has_number: false
+phone_number: ''
+cn_roaming: true
+free_sms_roam: false
+long_term_keep: false
+annual_keep_cost: ''
+annual_keep_cost_en: ''
+online_activation: cloud
+local_kyc: false
+euicc_compat: unknown
+euicc_note: 官网未提第三方实体 eUICC（eSTK／9eSIM）能否写入，社区暂无实测。
+euicc_note_en: The official pages do not say whether a third-party physical eUICC (eSTK, 9eSIM) can hold the profile, and no community test was found.
+euicc_source: 无（未找到实测）
+comm_note: 纯流量 eSIM，无号码；有中国内地单国套餐（US$4.50 起），落地连 China Unicom 与 China Telecom 的 5G/4G，官网未说明数据是否绕开本地网络限制。
+comm_note_en: Data-only eSIM with no number; a single-country mainland China plan exists (from US$4.50) and runs on China Unicom and China Telecom 5G/4G, but the site does not say whether its routing bypasses local network restrictions.
+comm_source: airnova.app/en/products/china-esim（2026-12-03）
+comm_verified: '2026-12-03'
 start: ''
 end: ''
 conditions: 要装 iOS（15.1 起）或 Android App 并注册账号；签到与兑换规则只在 App 内，官网与帮助中心未公开；余额只能站内消费，不能提现、转让或换现金；手机须支持 eSIM 且没有运营商锁，中国内地行货机型大多不支持（官网专门挂了一页提醒）；生效时间按各套餐说明，有的装卡即开始计时。

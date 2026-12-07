@@ -24,6 +24,19 @@ platform_requirement:
 - ios
 geo_restriction:
 - MX
+vowifi: unknown
+has_number: true
+phone_number: '+52'
+cn_roaming: false
+free_sms_roam: unknown
+long_term_keep: false
+annual_keep_cost: 免费7天；续用需$100 MXN起/15天
+annual_keep_cost_en: Free for 7 days; from MXN 100 per 15 days after
+online_activation: on_site
+local_kyc: true
+euicc_compat: unknown
+comm_note: Altán红网预付费eSIM，含墨西哥号与本地分钟短信；仅墨西哥境内使用，7天后失效。
+comm_note_en: Altán-network prepaid eSIM with a Mexican number and local minutes and SMS; works in Mexico only and expires after 7 days.
 start: '2026-11-01'
 end: '2026-12-31'
 conditions: 需墨西哥CURP实名登记（运营商代为上报CRT）；必须在指定门店或官方线上店扫QR激活，无法远程网开；一人一张，7天到期不续；超出套餐流量需另行充值。

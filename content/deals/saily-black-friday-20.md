@@ -21,6 +21,7 @@ platform_requirement:
 - ios
 geo_restriction:
 - GLOBAL
+vowifi: n/a
 start: '2026-11-23'
 end: '2026-11-29'
 conditions: 须在saily.com或App结账页手动输入Sailybf26，系统不会自动打折；折扣按原价计算、每单一个码，不与推荐码及账户余额叠加；购买后须在180天内激活，逾期自动启用；Ultra为订阅，扣费与取消按其条款。

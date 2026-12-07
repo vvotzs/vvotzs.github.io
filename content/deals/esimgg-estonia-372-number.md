@@ -24,6 +24,25 @@ platform_requirement:
 - ios
 geo_restriction:
 - GLOBAL
+vowifi: unknown
+vowifi_note: 官网未提 Wi-Fi Calling，社区也没有实测；别把它当成能在大陆拉起 VoWiFi 的卡
+vowifi_note_en: The site does not mention Wi-Fi Calling and no community test exists; do not count on it working from mainland China
+has_number: true
+phone_number: '+372'
+cn_roaming: true
+free_sms_roam: true
+long_term_keep: true
+annual_keep_cost: 每年一次有效活动（约 €0.24 一条短信，或少量流量）
+annual_keep_cost_en: One qualifying activity a year (about EUR 0.24 for one SMS, or a little data)
+online_activation: cloud
+local_kyc: false
+euicc_compat: works
+euicc_note: 二进制博客 2026-10-16 用 eSTKme Plus+ 外置卡写入成功；官方要求删除配置必须走系统原生 eSIM 设置，用 STK 删除可能导致要付费补发二维码。
+euicc_note_en: The nbvil blog installed it on an eSTKme Plus+ card in October 2026; the vendor requires deleting the profile from native eSIM settings because deleting via STK can lock it and force a paid QR replacement.
+comm_note: 官网费率页（2026-11-21）：中国大陆经中国联通，数据 €4.7/GB、收短信免费、发短信 €0.24/条、语音不可用。
+comm_note_en: 'Official rate table (2026-11-21): in mainland China via China Unicom, data costs EUR 4.7/GB, incoming SMS is free, outgoing SMS is EUR 0.24 each, and voice is unavailable.'
+comm_source: esim.gg/rates/world-map（全球产品 / 中国 2026-11-21）+ esim.gg FAQ「How do I keep my eSIM.GG number active?」
+comm_verified: '2026-11-22'
 start: ''
 end: ''
 conditions: 官网esim.gg在线购买，号码€2.99起（部分号码另需预存）；无月租、无需实名，付款后立刻出安装码；保号须365天内有任意一次有效活动；手机须无锁且支持eSIM或配合eSTK/eSIM.me；第三方平台验证码送达不作保证。

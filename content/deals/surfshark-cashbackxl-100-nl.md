@@ -18,6 +18,7 @@ identity_requirement: email
 funding_requirement: purchase
 geo_restriction:
 - NL
+vowifi: n/a
 start: '2026-11-27'
 end: ''
 conditions: 仅新客户，续费不返；必须从CashbackXL链接跳转、关闭广告拦截并允许cookie，否则追踪失败；返现按不含VAT的欧元金额算；Surfshark不接受申诉，漏单无法补；到账约需2个月。

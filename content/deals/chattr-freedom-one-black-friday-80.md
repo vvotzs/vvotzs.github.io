@@ -21,6 +21,25 @@ platform_requirement:
 - web
 geo_restriction:
 - GB
+vowifi: unknown
+vowifi_note: 官网与帮助中心未提 Wi-Fi 通话，O2 母网支持而 MVNO 是否开放未确认
+vowifi_note_en: No Wi-Fi calling statement on the site or help centre; O2 supports it but the MVNO may not offer it
+has_number: true
+phone_number: '+44'
+cn_roaming: false
+free_sms_roam: false
+long_term_keep: true
+annual_keep_cost: £15/月（第 6 次续费 £14、第 12 次 £13），约 ¥136/月
+annual_keep_cost_en: GBP 15/month (GBP 14 from the 6th renewal, GBP 13 from the 12th), about CNY 136/month
+online_activation: cloud
+local_kyc: false
+euicc_compat: unknown
+euicc_note: 官方未提第三方 eUICC；O2 系 MVNO 常见 EID 白名单，未见逐品牌实测。
+euicc_note_en: No mention of third-party eUICC support; O2-based MVNOs often use EID whitelists, with no per-brand test found.
+comm_note: 官方漫游名单只有欧洲 Zone 1/2（EU 加冰岛、挪威、列支敦士登、瑞士、海峡群岛），中国不在内；条款未公布名单外费率，等于大陆用不了。
+comm_note_en: Official roaming covers Europe Zone 1/2 only (EU plus Iceland, Norway, Liechtenstein, Switzerland, the Channel Islands); China is not included and no out-of-zone rates are published.
+comm_source: chattr.co.uk/terms 2026-11-24
+comm_verified: '2026-11-24'
 start: '2026-11-20'
 end: '2026-11-30'
 conditions: 18 岁以上；线上开户并绑卡付款，首月费用下单即扣，下一期在一个月零三天后；BLACKCHATTR80 仅首月 8 折、每单限一码、须在 11/30 前使用；£14/£13 忠诚价要求保持自动续费且不漏付；无中国大陆漫游；eSIM 须手机支持并扫码安装。

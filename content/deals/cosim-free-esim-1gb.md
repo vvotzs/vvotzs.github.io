@@ -22,6 +22,7 @@ platform_requirement:
 - ios
 geo_restriction:
 - GLOBAL
+vowifi: n/a
 start: ''
 end: ''
 conditions: 仅限新用户；需有效银行卡做一次验证（$0、不扣费）；每个目的地限领一次；须30天内安装，激活后7天有效；纯流量，无号码、收不了短信。

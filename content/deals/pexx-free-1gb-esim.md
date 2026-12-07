@@ -23,6 +23,23 @@ platform_requirement:
 - ios
 geo_restriction:
 - GLOBAL
+vowifi: n/a
+vowifi_note: 纯流量 eSIM，无号码，无法注册 Wi-Fi Calling。
+has_number: false
+phone_number: ''
+cn_roaming: unknown
+free_sms_roam: false
+long_term_keep: false
+annual_keep_cost: ''
+annual_keep_cost_en: ''
+online_activation: cloud
+local_kyc: true
+euicc_compat: unknown
+euicc_note: 官方未提 eSTK／9eSIM 等实体 eUICC 兼容性，社区无实测。
+euicc_source: 无实测（2026-11-27）
+comm_note: 数据-only eSIM，无号码；1GB 免费，每邀请1位完成 KYC 的好友得 2GB 数据券；覆盖 120+ 目的地，清单在 App 内。
+comm_source: PEXX 官方帮助中心条款与「What Is the PEXX eSIM service」（2026-05-15）
+comm_verified: '2026-11-27'
 start: ''
 end: ''
 conditions: 需注册 PEXX 账号并完成 KYC；1GB 要在 App 内激活 PEXX eSIM 才发放；邀请奖励以好友完成 KYC 为准；一人一号，多号或刷邀请会被取消资格。

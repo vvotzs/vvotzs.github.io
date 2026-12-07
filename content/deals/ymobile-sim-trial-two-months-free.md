@@ -23,6 +23,24 @@ platform_requirement:
 - ios
 geo_restriction:
 - JP
+vowifi: unknown
+has_number: true
+phone_number: '+81'
+cn_roaming: true
+free_sms_roam: true
+long_term_keep: true
+annual_keep_cost: 前 2 个月 0 日元，之后 4,378 日元/月（≈¥200）
+annual_keep_cost_en: Free for 2 months, then JPY 4,378/month
+online_activation: cloud
+local_kyc: true
+euicc_compat: unknown
+euicc_note: 日本运营商普遍有 EID 白名单（社区资料），本条未见逐条实测。
+euicc_note_en: Japanese carriers generally use EID whitelists; no per-brand test found.
+euicc_source: iecho.cc（2025-02 更新）
+comm_note: 官网漫游页把中国列入定額国L，语音/短信可漫游、SMS 受信免费；仅新 SIM-only 契约的前 4 个月不能用海外数据。VoWiFi 无官方页面。
+comm_note_en: The official roaming page lists China and allows voice and SMS roaming with free inbound SMS; only overseas data is blocked for the first four months of a new SIM-only contract. No official VoWiFi page.
+comm_source: ymobile.jp/service/global_roaming/ 2026-11-21
+comm_verified: '2026-11-21'
 start: '2026-10-08'
 end: ''
 conditions: 从指定页面线上申办Simple 3 M纯SIM/eSIM（新规、MNP或号码转移）；需日本地址、本人确认证件与支付方式；同一名义仅1回线；用过旧版SIMトライアル或本特典者不可；第3个月自动按¥4,378/月计费；语音短信可漫游（SMS受信免费），新SIM-only契约头4个月不能用海外数据。

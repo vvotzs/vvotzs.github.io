@@ -24,6 +24,21 @@ platform_requirement:
 - ios
 geo_restriction:
 - US
+vowifi: unknown
+has_number: true
+phone_number: '+1'
+cn_roaming: false
+free_sms_roam: false
+long_term_keep: false
+annual_keep_cost: 试用期 $0；30 天后结束，临时号不可保留
+annual_keep_cost_en: $0 for the trial; the line ends after 30 days and the temporary number cannot be kept
+online_activation: cloud
+local_kyc: false
+euicc_compat: unknown
+comm_note: 试用只含美国境内数据，不含国际漫游；T-Mobile 官方支持 Wi-Fi 通话，但试用副线是否开放未在条款中写明。
+comm_note_en: The trial covers US data only with no international roaming; T-Mobile supports Wi-Fi Calling generally, but the trial line's access is not stated in the terms.
+comm_source: t-mobile.com/offers/free-trial（2026-11-27）
+comm_verified: '2026-11-27'
 start: ''
 end: ''
 conditions: 需人在美国或波多黎各；12 个月内没参加过 Trial/Network Pass；90 天内非 T-Mobile/Metro 用户；手机须无锁并支持 eSIM；每人限一次。

@@ -23,6 +23,21 @@ platform_requirement:
 - web
 geo_restriction:
 - GB
+vowifi: 'true'
+has_number: true
+phone_number: '+44'
+cn_roaming: true
+free_sms_roam: unknown
+long_term_keep: true
+annual_keep_cost: 每 180 天至少充值/买套餐一次（官方条款单笔最低 £5）或一次计费通话/短信
+annual_keep_cost_en: At least one top-up or plan purchase every 180 days (the terms give a GBP 5 minimum per top-up), or one chargeable call or text
+online_activation: cloud
+local_kyc: false
+euicc_compat: unknown
+comm_note: 跑 Vodafone 英国网；官方确认 Wi-Fi Calling 免费、新客户激活 7 天后可用；中国属 World Group 1，数据 £1/MB、接听 £1.40/分；收短信是否免费官网未单列。
+comm_note_en: Runs on Vodafone UK; Wi-Fi Calling is free and available to new customers seven days after activation; China is World Group 1 at GBP 1/MB for data and GBP 1.40/min to receive calls; the official page does not state whether inbound SMS is free.
+comm_source: Asda Mobile official Wi-Fi Calling, top-up/180-day, roaming rate pages (2026-12-06)
+comm_verified: '2026-12-06'
 start: '2026-12-06'
 end: ''
 conditions: 需英国地址/邮编与英国地址登记的 Visa/Mastercard；TopCashback 只认新客、线上单，同一会员 18 个月一笔；eSIM 只支持手机；保号每 180 天一次充值/买套餐或计费动作；Wi-Fi Calling 对所有客户免费，新客户激活 7 天后可用；中国漫游数据 £1/MB、接听 £1.40/分。

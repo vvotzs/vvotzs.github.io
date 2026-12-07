@@ -22,6 +22,23 @@ platform_requirement:
 - ios
 geo_restriction:
 - US
+vowifi: 'true'
+has_number: true
+phone_number: '+1'
+cn_roaming: unknown
+free_sms_roam: unknown
+long_term_keep: true
+annual_keep_cost: 30 天后 $27/月（$324/年）
+annual_keep_cost_en: USD 27/month after 30 days (USD 324/year)
+online_activation: cloud
+local_kyc: false
+euicc_compat: unknown
+euicc_note: 未查到实体 eUICC 写入实测；美系 MVNO 多沿用 EID 白名单。
+euicc_note_en: No third-party eUICC test found; US MVNOs often inherit EID whitelists.
+comm_note: 官方 FAQ 明确支持 Wi-Fi Calling（可配合收验证码）；国际漫游与中国漫游资费未公开。
+comm_note_en: The official FAQ confirms Wi-Fi Calling, which can carry verification codes; international roaming, including China, is not published.
+comm_source: airvoicewireless.com/plans + /device-troubleshooting/wifi 2026-11-21
+comm_verified: '2026-11-21'
 start: ''
 end: ''
 conditions: 从未用过AirVoice或6个月内没参加过试用；手机解锁且支持eSIM（实体卡另付$3.99运费）；需有效银行卡验证；一号一人，同一IMEI只能激活一次；试用30天或10GB用完即止。

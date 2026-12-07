@@ -21,6 +21,7 @@ platform_requirement:
 - web
 geo_restriction:
 - MY
+vowifi: n/a
 start: '2026-02-12'
 end: '2026-12-31'
 conditions: 仅限非马来西亚籍外国护照持有人，每人一生一次；必须在4个机场到达区现场扫官方二维码，网页端领不到；需护照+人脸核验；只能用eSIM，手机须支持且未锁网；仅马来西亚本地数据，不支持中国大陆漫游；活动至2026-12-31。

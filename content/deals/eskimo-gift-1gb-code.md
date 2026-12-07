@@ -19,6 +19,7 @@ platform_requirement:
 - ios
 geo_restriction:
 - GLOBAL
+vowifi: n/a
 start: ''
 end: '2026-11-30'
 conditions: 仅限Eskimo新用户；须在App注册时填码（已注册可在Vouchers/Gifts页补填），一账号一次；手机需支持eSIM且未锁网；覆盖国家以App内清单为准（新加坡不在内）；官方标注活动到2026-11-30，兑换总量有上限。

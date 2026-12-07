@@ -23,6 +23,7 @@ platform_requirement:
 - ios
 geo_restriction:
 - GLOBAL
+vowifi: n/a
 start: ''
 end: ''
 conditions: 必须是Rebtel新用户（现在不是、过去也不是）；须通过现有用户邀请链接注册；完成一笔至少$1（帮助中心）/$5（法律条款）的付款；信用只能用于Rebtel通话与充值，12个月无活动过期，不可转让或提现；每人最多邀请50位。

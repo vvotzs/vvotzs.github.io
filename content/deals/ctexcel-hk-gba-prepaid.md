@@ -20,6 +20,23 @@ identity_requirement: local_id
 funding_requirement: min_deposit
 geo_restriction:
 - HK
+vowifi: unknown
+has_number: true
+phone_number: '+852'
+cn_roaming: true
+free_sms_roam: true
+long_term_keep: true
+annual_keep_cost: HK$100/年（每 180 天充 HK$50）
+annual_keep_cost_en: HKD 100/year (HKD 50 top-up every 180 days)
+online_activation: on_site
+local_kyc: true
+euicc_compat: unknown
+euicc_note: 未查到实体 eUICC 写入实测；蓝卡本身要线下办 eSIM，写卡路径未验证。
+euicc_note_en: No third-party eUICC test found; the blue card's eSIM is issued in store, so the blank-card route is unverified.
+comm_note: 内地可漫游用数据并免费接收香港短信（官方与渠道口径一致）；VoWiFi 无官方说明；eSIM 须到香港服务点线下办理。
+comm_note_en: Roaming in the mainland works and inbound Hong Kong SMS are free; VoWiFi is not documented; the eSIM must be issued at the Hong Kong service counter.
+comm_source: ctexcel.com.hk + 官方卡款说明 2026-11-21
+comm_verified: '2026-11-21'
 start: ''
 end: ''
 conditions: 官网储值卡页下单（常见HK$100面值）；香港本地服务须实名；每180天内充HK$50续180天；eSIM仅港澳版机型、须到香港湾仔服务点线下开通；年卡与部分漫游卡不支持eSIM；不算云开，主要靠实体卡，丢了要补卡费。

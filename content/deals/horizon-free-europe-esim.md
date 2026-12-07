@@ -24,6 +24,7 @@ geo_restriction:
 - CH
 - EEA
 - GB
+vowifi: n/a
 start: ''
 end: ''
 conditions: 仅限App领取（iOS 15+/Android）；需支持eSIM且无运营商锁的手机，国行iPhone要核对境外eSIM安装限制；必须验证邮箱与WhatsApp号码；每账户+号码一次；只领免费套餐不用卡，同单加购付费包则照常扣款；纯流量无号码。

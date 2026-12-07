@@ -22,6 +22,7 @@ platform_requirement:
 - web
 geo_restriction:
 - GLOBAL
+vowifi: n/a
 start: ''
 end: ''
 conditions: 需建账号，手机须支持eSIM且无锁；问卷按资料匹配，可能做到一半被筛掉；每份问卷换多少流量官网未写明。

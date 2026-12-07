@@ -21,6 +21,25 @@ platform_requirement:
 - web
 geo_restriction:
 - HK
+vowifi: 'true'
+vowifi_note: 仅香港境内
+vowifi_note_en: Hong Kong only
+has_number: true
+phone_number: '+852'
+cn_roaming: true
+free_sms_roam: true
+long_term_keep: true
+annual_keep_cost: 约 HK$60/年（社区口径，增值延期，最低 HK$20/次）
+annual_keep_cost_en: About HKD 60/year by community reports; validity extends with a top-up from HKD 20
+online_activation: cloud
+local_kyc: true
+euicc_compat: unknown
+euicc_note: 未查到 SoSIM 逐条写卡实测；香港卡普遍可用第三方 eUICC，但未验证。
+euicc_note_en: No SoSIM-specific write test found; Hong Kong cards usually accept third-party eUICCs, but this is unverified.
+comm_note: 官方 VoLTE/VoWi-Fi 教学与收费表均在，但写明 VoWi-Fi 只适用于香港；实名后在內地上网卡有效期内可免费收短信。
+comm_note_en: The official VoLTE/VoWi-Fi guide and price list exist but state VoWi-Fi works only inside Hong Kong; after registration inbound SMS are free while the mainland data card is valid.
+comm_source: sosimhk.com VoLTE/VoWi-Fi 教学 + 服務收費 + 常見問題 2026-11-21
+comm_verified: '2026-11-21'
 start: '2026-09-01'
 end: '2026-11-30'
 conditions: 香港使用必须实名登记；卡须购买后60日内启用、启用后有效期120日；额外50GB只在11-30前启用的新卡、且默认组合选50GB香港数据时生效；eSIM需设备支持；外游版要开卡48小时内转换。

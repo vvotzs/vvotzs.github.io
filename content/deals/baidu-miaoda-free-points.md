@@ -23,6 +23,7 @@ platform_requirement:
 - ios
 geo_restriction:
 - CN
+vowifi: n/a
 start: ''
 end: ''
 conditions: 手机号注册百度账号即可，免绑卡；免费秒点 15 天有效；免费额度只在个人空间生效；秒点不可退款、不可转让、不可提现；付费订阅与加油包另计。

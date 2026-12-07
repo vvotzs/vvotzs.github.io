@@ -25,6 +25,25 @@ platform_requirement:
 - web
 geo_restriction:
 - GLOBAL
+vowifi: n/a
+vowifi_note: 纯流量卡无号码，无法注册 Wi-Fi Calling。
+has_number: false
+phone_number: ''
+cn_roaming: true
+free_sms_roam: false
+long_term_keep: false
+annual_keep_cost: ''
+annual_keep_cost_en: ''
+online_activation: cloud
+local_kyc: false
+euicc_compat: unknown
+euicc_note: 官网未提第三方实体eUICC（eSTK／9eSIM）能否写入，社区暂无实测。
+euicc_note_en: The official pages do not say whether a third-party physical eUICC (eSTK, 9eSIM) can hold the profile, and no community test was found.
+euicc_source: 无（未找到实测）
+comm_note: 纯流量eSIM，无号码；可选中国内地套餐，在大陆能联网，但官网未说明数据是否绕开本地网络限制。
+comm_note_en: Data-only eSIM with no number; the mainland China plan works there, but the site does not say whether its data routing bypasses local network restrictions.
+comm_source: povnomad.com/en/try-esim（2026-12-02）
+comm_verified: '2026-12-02'
 start: ''
 end: '2026-12-31'
 conditions: 每人限一次免费测试；需未锁网、支持eSIM的手机；只填邮箱，不要支付信息；流量只在所选国家生效；2026-12-31前免费。

@@ -22,6 +22,7 @@ platform_requirement:
 - windows
 geo_restriction:
 - DE
+vowifi: n/a
 start: '2026-12-01'
 end: '2026-12-28'
 conditions: 需在 CHIP 免费注册（不注册 9 点后才能下、也拿不到 8 份额外赠品）；激活截止 2026-12-28；多数软件为德语、Windows 版；单个厂商可能提前下线或因 Abo 模式只给 1 年授权。

@@ -21,6 +21,24 @@ phone_requirement: local_number
 funding_requirement: existing_card
 geo_restriction:
 - CN
+vowifi: unknown
+has_number: true
+phone_number: '+86'
+cn_roaming: true
+free_sms_roam: true
+long_term_keep: true
+annual_keep_cost: 按套餐月租（eSIM 开通免费）
+annual_keep_cost_en: Plan monthly fee (eSIM activation free)
+online_activation: cloud
+local_kyc: true
+euicc_compat: blocked
+euicc_note: 第三方 eUICC（eSTK / 9eSIM）没有国内运营商 CI 证书，且国内 eSIM 要求机卡锁定并报备 IMEI-EID，写不进去。
+euicc_note_en: Third-party eUICCs (eSTK, 9eSIM) lack the Chinese carrier CI certificates, and mainland eSIM requires device-card locking with IMEI-EID registration, so they cannot be written.
+euicc_source: iecho.cc + 中国移动 5G 手机白皮书（2026 版）报道
+comm_note: 本地号码，无漫游概念；收短信免费。VoWiFi 仅在京/津/豫/皖/琼对受邀用户试用且需联通 App，短信仍走蜂窝，故记未确认。
+comm_note_en: A domestic number, so roaming does not apply, and inbound SMS are free. VoWiFi is a pilot for invited users in five provinces through the Unicom app only and does not carry SMS, so it stays unconfirmed.
+comm_source: 10010.com / ithome.com VoWiFi 报道 2026-11-21
+comm_verified: '2026-11-21'
 start: '2026-09-09'
 end: ''
 conditions: 需联通号码并办理eSIM（手机在联通适配清单且为大陆入网版）；30天内通过联通App、营业厅海报二维码或统一供应终端包装卡片二维码领取；国内流量仅限统一供应机型，已办互斥资费或达量限速套餐的号码无效；eSIM独立号码占「一证五户」名额，每终端跨运营商最多同时2个eSIM号码；第三方实体eUICC无国内CI证书且需机卡锁定、报备IMEI+EID，无法写入。

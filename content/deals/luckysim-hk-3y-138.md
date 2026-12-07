@@ -22,6 +22,25 @@ platform_requirement:
 - web
 geo_restriction:
 - HK
+vowifi: unknown
+vowifi_note: 官网商品页写明支持 VoLTE，但没有提 VoWiFi，社区也没找到大陆可用实测
+vowifi_note_en: The product page lists VoLTE but says nothing about Wi-Fi Calling, and no mainland test was found
+has_number: true
+phone_number: '+852'
+cn_roaming: false
+free_sms_roam: unknown
+long_term_keep: true
+annual_keep_cost: HK$46/年（HK$138 一次性预付 3 年）
+annual_keep_cost_en: HKD 46 a year (HKD 138 prepaid for three years)
+online_activation: cloud
+local_kyc: true
+euicc_compat: unknown
+euicc_note: 官方只发自家 eSIM 二维码，能否写进 eSTK/9eSIM 这类第三方实体卡没有实测；官网提供 SIM 与 eSIM 互转，但不是第三方 eUICC 兼容性证据。
+euicc_note_en: The vendor only issues its own eSIM QR code and no one has reported writing it into a third-party card such as eSTK or 9eSIM; the SIM-to-eSIM conversion service is not evidence of eUICC compatibility.
+comm_note: 本套餐只含香港本地 30GB 与 2,000 分钟；境外上网须另购漫游数据组合（官方商城如 2 年 17 国 24GB 含中国 HK$150）；语音漫游按漫游资费扣本地分钟；海外收 SMS 是否免费官方未明示，代理商口径为免费（待核实）。
+comm_note_en: The plan covers only 30GB and 2,000 minutes in Hong Kong; data abroad needs a separate roaming bundle (for example 24GB across 17 countries including China for HKD 150 over two years), roaming voice deducts local minutes, and the vendor does not state whether receiving SMS abroad is free, though resellers say it is.
+comm_source: shop.luckysim.com.hk 商品页与漫游组合页（2026-11-24）+ 步步網解说（2026-04-01，代理商口径）
+comm_verified: '2026-11-24'
 start: ''
 end: ''
 conditions: 走官方商城或授权代理买卡（HK$138，海外邮寄另计）；必须实名登记（护照或香港身份证）后才生效；eSIM 只能安装一次、不退款；号码随机、不能选号；漫游数据需另购组合。

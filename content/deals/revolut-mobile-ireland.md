@@ -24,6 +24,23 @@ platform_requirement:
 - ios
 geo_restriction:
 - IE
+vowifi: unknown
+has_number: true
+phone_number: '+353'
+cn_roaming: false
+free_sms_roam: false
+long_term_keep: true
+annual_keep_cost: €9.99/月（优惠价）→ €119.88/年
+annual_keep_cost_en: EUR 9.99/month intro (EUR 119.88/year)
+online_activation: cloud
+local_kyc: true
+euicc_compat: unknown
+euicc_note: 未查到实体 eUICC 写入实测；App 内激活流程可能只认原生 eSIM。
+euicc_note_en: No third-party eUICC test found; the in-app activation may only accept native eSIM.
+comm_note: 官方未列 VoWiFi：Revolut 波兰版明确回复无 Wi-Fi Calling，爱尔兰版仅媒体转述支持；EEA 外语音短信不提供（Messaging Pass 只有数据）。
+comm_note_en: 'VoWiFi is not on any official page: Revolut told a Polish customer the plans have no Wi-Fi Calling, and the Irish support claim comes only from press. Voice and SMS stop outside the EEA; the Messaging Pass is data only.'
+comm_source: revolut.com/mobile-plans/ + gsmonline.pl 2026-01-09 2026-11-21
+comm_verified: '2026-11-21'
 start: '2026-11-09'
 end: '2027-01-31'
 conditions: 需Revolut爱尔兰账户（Revolut Bank UAB爱尔兰分行）与爱尔兰号码；18岁以上；€9.99只给前2.5万名或至2027-01-31；公平使用政策限制热点与滥用；eSIM需设备支持。

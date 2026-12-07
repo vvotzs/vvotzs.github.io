@@ -25,6 +25,24 @@ platform_requirement:
 - web
 geo_restriction:
 - GLOBAL
+vowifi: n/a
+has_number: false
+phone_number: ''
+cn_roaming: unknown
+free_sms_roam: false
+long_term_keep: false
+annual_keep_cost: 无月租，按行程买套餐；不适合长期保号
+annual_keep_cost_en: No monthly fee; plans are bought per trip and unsuitable for long-term number keeping
+online_activation: cloud
+local_kyc: false
+euicc_compat: unknown
+euicc_note: 没有 Yesim 在第三方实体 eUICC 上的写卡实测，兼容性未确认。
+euicc_note_en: No Yesim test on a third-party physical eUICC was found, so compatibility is unconfirmed.
+euicc_source: 无（未找到实测）
+comm_note: 纯流量旅行eSIM，不含手机号；活动是套餐折扣码，能否在中国大陆使用取决于所选目的地套餐（中国套餐另售），未按单个套餐逐一核。
+comm_note_en: Data-only travel eSIM with no phone number; this is a plan discount code, and whether it works in mainland China depends on the destination plan chosen (China plans are sold separately).
+comm_source: technovice.net/post/yesim-promo-code（2026-11-23 实测）
+comm_verified: '2026-11-30'
 start: ''
 end: ''
 conditions: 在结算页 Promo code 一栏填码；只对固定套餐与无限量套餐生效，Pay&Fly 不可用；一次只能用一个码；第三方码可能随时被收回；价格与币种随目的地变化。

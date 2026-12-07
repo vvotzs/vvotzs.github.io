@@ -20,6 +20,7 @@ platform_requirement:
 - ios
 geo_restriction:
 - GLOBAL
+has_number: false
 start: ''
 end: ''
 conditions: 通过 SCAT 官网按钮进入 Just eSIM 网页版并登录领取；手机须支持 eSIM；250MB 用完后要另购套餐。

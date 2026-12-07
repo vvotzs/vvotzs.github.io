@@ -20,6 +20,7 @@ platform_requirement:
 - ios
 geo_restriction:
 - GLOBAL
+vowifi: n/a
 start: ''
 end: ''
 conditions: 新用户一次（同一用户/设备）；需装Roami App或走网页领取，邮箱收二维码；eSIM兼容且解锁的手机；有效期从首次联网起算，以App内为准；纯流量无号码。

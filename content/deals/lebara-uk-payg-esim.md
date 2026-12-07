@@ -22,6 +22,24 @@ platform_requirement:
 - web
 geo_restriction:
 - GB
+vowifi: 'true'
+has_number: true
+phone_number: '+44'
+cn_roaming: true
+free_sms_roam: true
+long_term_keep: true
+annual_keep_cost: 约 £0.76/年（每 90 天发 1 条 19p 短信）
+annual_keep_cost_en: About GBP 0.76/year (one 19p text every 90 days)
+online_activation: cloud
+local_kyc: false
+euicc_compat: unknown
+euicc_note: 跑 Vodafone 英国网，白卡写 Vodafone 系配置易与 ARA-M 冲突，但无 Lebara 逐条实测。
+euicc_note_en: Runs on Vodafone UK; blank cards often conflict with ARA-M on Vodafone profiles, but no Lebara-specific test found.
+euicc_source: nodeseek 沃达丰写卡讨论（2026-06）
+comm_note: 官方帮助页与客服 FAQ 确认支持 Wi-Fi Calling（需 Vodafone 支持机型）；中国为 PAYG 漫游，收短信免费、发 49p。
+comm_note_en: Lebara's help page and FAQ confirm Wi-Fi Calling on supported handsets; China is PAYG roaming with free inbound SMS and 49p to send.
+comm_source: community.lebara.co.uk wifi calling guide + ispreview 2022-06-29 + PAYG 页面 2026-11-21
+comm_verified: '2026-11-21'
 start: ''
 end: ''
 conditions: PAYG无月租，25p/分、19p/条、9p/MB；保号须每90天一次付费动作，停用后365天内可恢复，逾期永久注销；eSIM需下单时选、二维码30天内激活，供应与机型支持有限；非英国卡付款易被拒。

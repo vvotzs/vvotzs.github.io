@@ -23,6 +23,8 @@ platform_requirement:
 - ios
 geo_restriction:
 - GLOBAL
+vowifi: n/a
+has_number: false
 start: ''
 end: '2026-12-31'
 conditions: 限活动期内首次注册的新会员，每设备/账户一次；须App内邮箱注册并填码，Google登录与官网不能填码；券到12/31，兑换后180天内开通；纯流量无号码；港/澳/中国大陆版部分iPhone不支持eSIM。

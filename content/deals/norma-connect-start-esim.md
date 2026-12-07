@@ -21,6 +21,24 @@ platform_requirement:
 - web
 geo_restriction:
 - DE
+vowifi: 'true'
+has_number: true
+phone_number: '+49'
+cn_roaming: true
+free_sms_roam: true
+long_term_keep: true
+annual_keep_cost: 0 月租、余额不过期；社区做法每 12–15 个月充 5 €（约 4 €/年）
+annual_keep_cost_en: No monthly fee and credit never expires; users top up EUR 5 every 12-15 months (about EUR 4 a year)
+online_activation: cloud
+local_kyc: true
+euicc_compat: unknown
+euicc_note: 跑德国电信网，社区没有 NORMA connect 写卡实测，实体 eUICC 兼容性未确认。
+euicc_note_en: Runs on the Telekom network; no NORMA connect test on a physical eUICC was found, so compatibility is unconfirmed.
+euicc_source: 无（未找到实测）
+comm_note: 支持 Wi-Fi Calling（sim.gratis 比价页 2026-11-22 与 X 实测口径）；中国大陆为非欧盟漫游，收短信实测免费、发短信与上网按漫游价另计，官方价目表未单列收短信费率。
+comm_note_en: Wi-Fi Calling is supported per the sim.gratis comparison page (22 Nov 2026) and user reports; mainland China is non-EU roaming where received SMS are reported free, with sending and data at roaming rates (the official price list does not list inbound SMS separately).
+comm_source: sim.gratis/ratgeber/prepaid-ohne-grundgebuehr (Stand 22.11.2026) + x.com/nmyx888 2026-11-22 + 访客投稿 2026-11-22
+comm_verified: '2026-11-22'
 start: ''
 end: ''
 conditions: 开卡需§172 TKG身份核验（护照可行，实测一次通过）；黑五2.99€到2026-11-29，之后恢复9.95€（NORMA Plus App内1.99€）；0月租但通话/短信各9欧分、无自带流量；eSIM需手机支持（*#06#看EID）；10€只能抵话费不能提现；非欧盟地区通话与上网按漫游价另计。

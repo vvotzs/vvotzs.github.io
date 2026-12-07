@@ -22,6 +22,7 @@ platform_requirement:
 - ios
 geo_restriction:
 - KR
+vowifi: n/a
 start: '2026-11-24'
 end: '2026-11-30'
 conditions: 仅mobi首次购买用户、一人一次，两款只能选一款；需在直营店下单并用韩国手机号+邮箱在App验证；仅日本境内数据、不支持中国大陆漫游；180天内发行、发行后90天内使用；库存售完提前结束。

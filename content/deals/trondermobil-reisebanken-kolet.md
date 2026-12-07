@@ -23,6 +23,7 @@ platform_requirement:
 - ios
 geo_restriction:
 - 'NO'
+has_number: false
 start: '2026-11-10'
 end: ''
 conditions: 须是 Trøndermobil 套餐客户，按完整月累计、上限 10GB；只用于欧盟/欧洲经济区以外（欧盟内本身漫游免费）；每次提取 10 天有效；需安装 Kolet App。

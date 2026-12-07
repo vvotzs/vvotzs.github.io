@@ -24,6 +24,21 @@ platform_requirement:
 - ios
 geo_restriction:
 - MY
+vowifi: unknown
+has_number: true
+phone_number: '+60'
+cn_roaming: false
+free_sms_roam: false
+long_term_keep: false
+annual_keep_cost: 7 天后结束，转 ULTRA 后付费套餐另付费
+annual_keep_cost_en: Ends after 7 days; keeping service means a paid ULTRA postpaid plan
+online_activation: cloud
+local_kyc: true
+euicc_compat: unknown
+comm_note: 含全网络无限本地通话，仅马来西亚境内使用。
+comm_note_en: Includes unlimited local calls to all networks, inside Malaysia only.
+comm_source: u.com.my/en/personal/ultra5g-trial（2026-11-27）
+comm_verified: '2026-11-27'
 start: '2026-04-07'
 end: ''
 conditions: 须持 MyKad/MyKAS/MyPR/MyTentera；非 U Mobile 现有或历史用户；5G 且支持 eSIM 的手机；MyUMobile App 3.13.11 以上；终身一次。

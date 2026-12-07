@@ -23,6 +23,7 @@ platform_requirement:
 - ios
 geo_restriction:
 - GLOBAL
+vowifi: n/a
 start: '2026-09-20'
 end: '2026-11-21'
 conditions: 【已结束归档，现需付费】历史条件：需eSIM机型与非+86真实号码收验证码；首1GB只给新注册账号；低速免费档是另开数据包、不等于1GB高速；激活后若看不到卡等一两分钟再开App。

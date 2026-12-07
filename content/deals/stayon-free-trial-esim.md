@@ -23,6 +23,8 @@ platform_requirement:
 - ios
 geo_restriction:
 - GLOBAL
+vowifi: n/a
+has_number: false
 start: ''
 end: ''
 conditions: 无 StayOn 付费记录的新客；常规邮箱（临时邮箱不算）；eSIM兼容且未锁网手机＋App；一人一机一张、每日限量；纯流量无号码；不含中国大陆。

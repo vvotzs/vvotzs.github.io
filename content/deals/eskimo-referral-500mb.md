@@ -20,6 +20,7 @@ platform_requirement:
 - ios
 geo_restriction:
 - GLOBAL
+vowifi: n/a
 start: ''
 end: ''
 conditions: 仅限Eskimo新用户；必须在注册时或注册后24小时内填入邀请码；需eSIM兼容且解锁的手机；一台设备一个账号；邀请奖励上限与有效期以App内邀请页为准（待核实）。

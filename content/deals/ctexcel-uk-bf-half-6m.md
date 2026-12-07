@@ -23,6 +23,23 @@ platform_requirement:
 - android
 geo_restriction:
 - GB
+vowifi: 'yes'
+vowifi_note: 官方支持 WiFi Calling；社区实测可在非英国/欧盟环境下拉起 VoWiFi 完成激活，并靠它拨打 888 与含中国大陆在内的 15 个方向
+vowifi_note_en: WiFi Calling is officially supported; community reports activate it outside the UK/EU and use it to dial 888 and 15 international destinations including mainland China
+has_number: true
+phone_number: +44（英国本地号，10 位）
+cn_roaming: true
+free_sms_roam: true
+long_term_keep: true
+annual_keep_cost: ≈£0.2/年（180 天内发 1 条 £0.1 短信即可保号）
+annual_keep_cost_en: About GBP 0.2 a year (send one GBP 0.1 SMS within 180 days)
+online_activation: cloud
+local_kyc: false
+euicc_compat: unknown
+comm_note: 英国+中国大陆共享流量，22GB 档其中 5GB 可在欧洲漫游；漫游大陆收短信免费、发短信 £0.1/条、打电话 £0.2/分钟；初次激活须英国/欧盟网络或 WiFi Calling。
+comm_note_en: Shared UK and mainland China data, with 5GB of the 22GB usable in Europe; in the mainland, incoming SMS is free, outgoing SMS costs GBP 0.1 and calls GBP 0.2 a minute; first activation needs a UK/EU network or WiFi Calling.
+comm_source: CTExcel 官方订购页（2026-11-26）+ SimDirs CTExcel UK 评测（2026-09-25：保号、漫游、激活口径）+ NodeSeek post-662295 激活教程
+comm_verified: '2026-11-26'
 start: '2026-11-25'
 end: '2026-12-16'
 conditions: 新用户专享，老用户不能叠加、只能开新卡；£4.9 档不参加半价；结算页必须填 CTEXCEL50，最多 6 个月；首次激活需英国/欧盟网络或拉起 WiFi Calling 后拨 888，激活后 10 天内要有使用记录；支持 eSIM 与实体卡，无合约。

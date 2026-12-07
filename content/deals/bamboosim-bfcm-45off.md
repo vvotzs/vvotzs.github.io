@@ -18,6 +18,7 @@ kyc_level: none
 funding_requirement: purchase
 geo_restriction:
 - GLOBAL
+vowifi: n/a
 start: '2026-11-17'
 end: '2026-12-01'
 conditions: 结账时输入 BFCMC50；两张及以上需在同一订单里才享 50% off；免费过境 eSIM 限过去 12 个月下过单的账号、共 100 张，且只在后台出现生日横幅时可领；活动到 2026-12-01 10:59（澳东时间）。

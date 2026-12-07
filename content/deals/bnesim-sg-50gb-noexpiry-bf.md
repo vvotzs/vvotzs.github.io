@@ -18,6 +18,7 @@ identity_requirement: none
 funding_requirement: purchase
 geo_restriction:
 - SG
+vowifi: n/a
 start: '2026-11-23'
 end: '2026-11-30'
 conditions: 需在BNEesim官网或App注册后购买；BLACK30仅10GB及以上数据套餐适用、每客户限一次、不适用于预约激活套餐；折后价以结账页显示为准；不含号码与短信。

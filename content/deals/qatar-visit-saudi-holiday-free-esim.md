@@ -21,6 +21,23 @@ platform_requirement:
 - ios
 geo_restriction:
 - QA
+vowifi: n/a
+has_number: false
+phone_number: ''
+cn_roaming: unknown
+free_sms_roam: unknown
+long_term_keep: false
+annual_keep_cost: 不适用（活动赠送的旅行用卡，无保号方案）
+annual_keep_cost_en: Not applicable (campaign travel SIM, no keep-alive plan)
+online_activation: pre_registration
+local_kyc: false
+euicc_compat: unknown
+euicc_note: 官方未公布实体eUICC写入限制。
+euicc_note_en: No third-party eUICC restriction published.
+comm_note: 活动赠送卡是否含本地号码官方未写明，按旅行上网用途发放；无公开VoWiFi说明。
+comm_note_en: The official page does not say whether the giveaway card carries a local number and positions it for travel data; no public VoWiFi documentation.
+comm_source: visitqatar.com Saudi Holiday Escape 活动页 2026-11-24
+comm_verified: '2026-11-24'
 start: '2026-11-20'
 end: '2026-11-27'
 conditions: 必须自驾经陆路入境卡塔尔且车牌非卡塔尔牌照；须在活动页完成登记并确认收到邮件；油券与eSIM按登记信息发放、名额有限；活动不替代签证、车险等入境手续。

@@ -23,6 +23,16 @@ platform_requirement:
 - ios
 geo_restriction:
 - KR
+vowifi: unknown
+has_number: true
+phone_number: '+82'
+cn_roaming: unknown
+free_sms_roam: unknown
+long_term_keep: unknown
+online_activation: unknown
+local_kyc: true
+comm_note: SKT网알뜰폰，含韩国手机号；本轮未逐条实读韩国漫游与VoWiFi条款，9维参数中漫游/VoWiFi/保号项待补。
+comm_note_en: An MVNO on SKT's network with a Korean number; roaming and VoWiFi terms were not read line by line this round, so those eSIM parameters stay unknown.
 start: '2026-11-01'
 end: '2026-11-30'
 conditions: 韩国19岁以上本人实名开通；必须010新号或从他社（KT/LG U+/알뜰폰）携号转入；必须在 air App 内开通，网页等其它渠道不算；好友代码需在开通前登记，一人只能登记一个且之后不能更换；与其他开通促销（如시크릿 코드）不叠加；发积分时号码须正常在用。

@@ -21,6 +21,23 @@ phone_requirement: local_number
 funding_requirement: min_deposit
 geo_restriction:
 - LB
+vowifi: unknown
+has_number: true
+phone_number: '+961'
+cn_roaming: unknown
+free_sms_roam: unknown
+long_term_keep: true
+annual_keep_cost: 预付卡 $7 起，按充值续期
+annual_keep_cost_en: Prepaid card from USD 7, renewed by top-up
+online_activation: cloud
+local_kyc: true
+euicc_compat: unknown
+euicc_note: 未查到实体 eUICC 写入实测。
+euicc_note_en: No third-party eUICC test found.
+comm_note: 官网无 VoWiFi 页面，漫游条款未逐项公开，均记未确认。
+comm_note_en: No VoWiFi page and no itemised roaming terms on the official site, so both stay unconfirmed.
+comm_source: touch.com.lb 2026-11-21
+comm_verified: '2026-11-21'
 start: ''
 end: '2026-12-14'
 conditions: 需新购Magic预付费卡（$7，不含税）；赠送流量按月发放，须在活动期内开卡；线上eSIM开户仅限黎巴嫩护照持有人（国民身份证后续才支持）；到实体门店开卡所需证件以门店规定为准（待核实）。

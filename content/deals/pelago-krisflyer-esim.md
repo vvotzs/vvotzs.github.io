@@ -20,6 +20,7 @@ platform_requirement:
 - ios
 geo_restriction:
 - GLOBAL
+vowifi: n/a
 start: '2026-11-12'
 end: '2026-12-31'
 conditions: 需为KrisFlyer会员；需有2027-03-31（含）前出发的新航/酷航航班并绑定KrisFlyer；仅限Pelago App内下单；每人最多2次；其他常旅客计划（含星空联盟）订单不适用；eSIM仅含数据。

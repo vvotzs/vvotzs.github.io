@@ -24,6 +24,21 @@ platform_requirement:
 - ios
 geo_restriction:
 - BR
+vowifi: unknown
+has_number: true
+phone_number: '+55'
+cn_roaming: false
+free_sms_roam: false
+long_term_keep: false
+annual_keep_cost: 试用 30 天后结束，转正式套餐另付费
+annual_keep_cost_en: The trial ends after 30 days; keeping the line means a paid plan
+online_activation: cloud
+local_kyc: true
+euicc_compat: unknown
+comm_note: 试用含本地通话与短信，仅巴西境内；不含国际漫游。
+comm_note_en: The trial includes local calls and SMS inside Brazil; no international roaming.
+comm_source: tim.com.br/para-voce/test-drive-tim（2026-11-27）
+comm_verified: '2026-11-27'
 start: ''
 end: ''
 conditions: 需巴西 CPF、人脸识别与 Meu TIM App；手机须无锁并支持 eSIM；近期（3–6 个月，按活动条款）非 TIM 用户；每人一次。

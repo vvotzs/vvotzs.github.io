@@ -22,6 +22,23 @@ platform_requirement:
 - ios
 geo_restriction:
 - GLOBAL
+vowifi: n/a
+vowifi_note: 纯流量卡无号码，无法注册 Wi-Fi Calling。
+has_number: false
+phone_number: ''
+cn_roaming: unknown
+free_sms_roam: false
+long_term_keep: false
+annual_keep_cost: ''
+annual_keep_cost_en: ''
+online_activation: cloud
+local_kyc: false
+euicc_compat: unknown
+euicc_note: 官方未提实体 eUICC 兼容性，社区无实测。
+euicc_source: 无实测（2026-11-27）
+comm_note: 数据-only eSIM，无号码，不能打电话收短信；试用 200MB／3 天，覆盖 101+ 国家，邮箱即可领。
+comm_source: Airhub 官方免费试用说明与 vs Saily 对比文（2026-10 更新）
+comm_verified: '2026-11-27'
 start: ''
 end: '2026-11-27'
 conditions: 需 eSIM 兼容且未锁网的手机与一个可用邮箱；200MB 用完或满 3 天任一先到即结束；每人的领取次数官方未明写，以领取页为准。

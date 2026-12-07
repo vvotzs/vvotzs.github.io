@@ -23,6 +23,23 @@ platform_requirement:
 - ios
 geo_restriction:
 - MX
+vowifi: unknown
+vowifi_note: 官网未提 Wi-Fi Calling，社区也无实测
+has_number: true
+phone_number: '+52'
+cn_roaming: false
+free_sms_roam: false
+long_term_keep: true
+annual_keep_cost: 约420比索/年（35比索×12），按期充值即保留号码
+annual_keep_cost_en: About MXN 420 a year (MXN 35 a month), renewed to keep the number
+online_activation: cloud
+local_kyc: true
+euicc_compat: unknown
+euicc_note: 官网只要求「墨西哥市场机型」，未提 eSTK / 9eSIM 等实体 eUICC，社区也无安装实测。
+euicc_source: 无实测（2026-11-27）
+comm_note: 含墨西哥本地号码，可在境内通话与收发短信；套餐明确不含境外使用，出墨西哥无服务，也无 Wi-Fi Calling 说明。
+comm_source: CFE Internet 官网套餐页（2026-11-27）+ Promodescuentos 帖与评论区（2026-11-26，「sin costo por la SIM, solo pagas el paquete」）
+comm_verified: '2026-11-27'
 start: ''
 end: ''
 conditions: 须在获批的低连通性邮区下单；设备须为墨西哥市场版本并支持 Band 28；注册要墨西哥官方证件与住址、CURP；eSIM 需联网激活，付款支持卡与 OXXO 等现金渠道。

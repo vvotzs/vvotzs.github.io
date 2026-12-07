@@ -20,6 +20,7 @@ platform_requirement:
 - ios
 geo_restriction:
 - GLOBAL
+vowifi: n/a
 start: ''
 end: ''
 conditions: 必须用官方App；需关闭VPN/私密中继；每账号一次、不可转让；目的地名单随活动变化；此前买过或领过eSIM的账号不能再领。

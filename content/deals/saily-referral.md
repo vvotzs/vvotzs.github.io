@@ -21,6 +21,7 @@ platform_requirement:
 - ios
 geo_restriction:
 - GLOBAL
+vowifi: n/a
 start: '2024-06-01'
 end: ''
 conditions: 仅限新用户首次购买；订单金额需高于最低门槛（约$5.60）；不能与优惠码叠加；自己不能用自己的码。

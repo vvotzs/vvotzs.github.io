@@ -20,6 +20,8 @@ platform_requirement:
 - ios
 geo_restriction:
 - GLOBAL
+vowifi: n/a
+has_number: false
 start: ''
 end: ''
 conditions: 需支持eSIM的手机；仅需邮箱注册；优惠码在App设置里添加；纯数据、不含号码、通话与短信；连续约6个月不使用会失效；每个账号/设备一次；TRAVELDEALZ 失效时可试 TMX（第三方站所列，官方未公示）。

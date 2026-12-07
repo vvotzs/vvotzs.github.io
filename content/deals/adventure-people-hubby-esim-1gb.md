@@ -21,6 +21,7 @@ platform_requirement:
 - ios
 geo_restriction:
 - GB
+has_number: false
 start: ''
 end: ''
 conditions: 须在 The Adventure People 订行程且目的地不在排除名单；在 Hubby App 兑换；手机须支持 eSIM 且无锁；只含数据；目的地与额度可能调整。

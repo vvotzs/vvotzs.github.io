@@ -23,6 +23,7 @@ platform_requirement:
 - web
 geo_restriction:
 - GLOBAL
+vowifi: n/a
 start: ''
 end: ''
 conditions: 需有TAROM机票订单（入口只在订票完成页/My Booking/在线值机三处）；每位旅客1GB，用完自费加购；需eSIM兼容且解锁的手机；纯数据服务、没有本地号码。

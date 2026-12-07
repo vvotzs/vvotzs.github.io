@@ -25,6 +25,25 @@ platform_requirement:
 - android
 geo_restriction:
 - MX
+vowifi: unknown
+vowifi_note: 官网与PUJ未提Wi-Fi Calling，墨西哥预付费一般不开放。
+has_number: true
+phone_number: '+52'
+cn_roaming: false
+free_sms_roam: false
+long_term_keep: true
+annual_keep_cost: MXN 100/30天（≈MXN 1,200/年）
+annual_keep_cost_en: MXN 100 per 30 days (about MXN 1,200 a year)
+online_activation: partial
+local_kyc: true
+euicc_compat: unknown
+euicc_note: 未找到第三方实体eUICC（eSTK/9eSIM）写入实测；官方要求IMEI兼容eSIM。
+euicc_note_en: No test of writing the profile to a third-party physical eUICC (eSTK, 9eSIM) was found; Bait requires an eSIM-capable IMEI.
+euicc_source: 无（未找到实测）
+comm_note: Altán红网预付费号，含墨西哥号码与本地/美加通话短信；9GB及社媒无限仅墨西哥（另少量美加漫游），不漫游中国大陆。
+comm_note_en: Prepaid line on Mexico's Altán network with a Mexican number and calls/SMS within Mexico and to the US and Canada; the 9 GB and unlimited social data work in Mexico (plus a small US/Canada roaming allowance) and do not roam in mainland China.
+comm_source: mibait.com/politica-de-uso-justo（2026-12-03）
+comm_verified: '2026-12-03'
 start: ''
 end: ''
 conditions: 需持墨西哥本地号码并完成携号转网：先买Bait SIM/eSIM，发NIP短信到051取授权，5天内转网；手机需支持eSIM（拨*#06#查IMEI）且原运营商不使用Altán网络；需按墨西哥规定登记线路；转出Bait即失去后续权益。

@@ -21,6 +21,7 @@ platform_requirement:
 - ios
 geo_restriction:
 - GLOBAL
+vowifi: n/a
 start: '2026-12-01'
 end: '2026-12-01'
 conditions: 仅2026-12-01当天（官方未标时区）；只在结算页填码生效，事后不能补；单笔上限$25（约消费$83打满）；不能与其他码叠加；FLEX余额连续12个月无使用会失效。

@@ -19,6 +19,23 @@ identity_requirement: none
 funding_requirement: existing_card
 geo_restriction:
 - FR
+vowifi: n/a
+has_number: false
+phone_number: ''
+cn_roaming: true
+free_sms_roam: false
+long_term_keep: false
+annual_keep_cost: 0（每年 1 次免费包，无月费；加购按 KnowRoaming 套餐价，25% 折扣每年 3 次）
+annual_keep_cost_en: Zero (one free pack a year, no monthly fee)
+online_activation: cloud
+euicc_compat: unknown
+euicc_note: 官方只给 App 内安装或二维码，没有写入 9eSIM / Xesim 等实体 eUICC 的说明与实测。
+euicc_note_en: The site only describes in-app install or a QR code; no documentation or community test for writing it to a physical eUICC such as 9eSIM or Xesim.
+euicc_source: 无实测（2026-12-02）
+comm_note: 纯流量旅行 eSIM，无号码、不能收发短信或打电话；官方 Global 套餐覆盖 155 个目的地并单列中国大陆（CN 在覆盖清单上），大陆境内受网络层限制，Google、Gmail、WhatsApp 等需自备 VPN；Visa 包的逐国清单在验证码后的 Coverage 按钮里查。
+comm_note_en: Data-only travel eSIM with no number and no SMS; the official Global plan covers 155 destinations including mainland China (CN is on the list) and the site warns that mainland networks block Google, Gmail and WhatsApp whichever plan you use, so bring a VPN. The Visa pack's per-country list sits under the Coverage button after voucher validation.
+comm_source: knowroaming.com/plans/global 与 /terms-conditions（2026-12-02）
+comm_verified: '2026-12-02'
 start: '2026-10-01'
 end: '2027-09-30'
 conditions: 须持法国发行的有效 Visa Infinite / Platinum / Premier；先在 MyVisa.fr 领码，再在 KnowRoaming 官网或 App 注册账号并填码；手机须支持 eSIM 且未锁网；数据包必须在离开本国后首次联网才激活，连续 30 天、不结转；每人每年 1 次；25% 折扣只能用 3 次并须以合资格法国卡付款；不可与其他促销或折扣叠加；权益视供应情况而定，官方可随时调整或终止。

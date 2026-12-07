@@ -26,6 +26,7 @@ platform_requirement:
 - web
 geo_restriction:
 - JP
+vowifi: n/a
 start: '2026-06-19'
 end: ''
 conditions: 需13岁以上、日本身份与地址；必须在申请开始画面填码并在活动期内激活SIM（建议9:30–20:00激活）；同一名义多条线只算首条；促销码须在SIM激活日次月末前输入；数据专用套餐仅eSIM。

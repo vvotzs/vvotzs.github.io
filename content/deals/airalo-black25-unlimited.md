@@ -17,6 +17,7 @@ kyc_level: none
 funding_requirement: purchase
 geo_restriction:
 - GLOBAL
+vowifi: n/a
 start: '2026-11-13'
 end: '2026-11-30'
 conditions: 仅限官方活动页标注eligible的Unlimited套餐（固定流量、区域、全球套餐通常不在内）；必须手动输入BLACK25；一单只能用一个码，不能与推荐码、账户余额、其他优惠叠加；不追溯已完成的订单；以结账页折后价为准。

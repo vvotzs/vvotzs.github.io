@@ -22,6 +22,7 @@ platform_requirement:
 - ios
 geo_restriction:
 - GLOBAL
+vowifi: n/a
 start: ''
 end: ''
 conditions: 持有效且符合条件的Mastercard（World Elite为3GB/15天标准权益，部分World卡或联名卡档位不同）；每卡账户每自然年1次；验证时有约US$1预授权（随后释放）；需eSIM兼容且未锁网的手机。

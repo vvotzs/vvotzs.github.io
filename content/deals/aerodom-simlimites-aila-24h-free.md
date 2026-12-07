@@ -21,6 +21,7 @@ platform_requirement:
 - ios
 geo_restriction:
 - DO
+has_number: false
 start: '2026-08-21'
 end: ''
 conditions: 面向抵达 AILA 的国际旅客与旅居海外的多米尼加人；领取需填姓名、邮箱、WhatsApp 号；手机须支持 eSIM 且无运营商锁；只在多米尼加境内可用。

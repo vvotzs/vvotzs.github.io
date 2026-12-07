@@ -25,6 +25,25 @@ platform_requirement:
 - web
 geo_restriction:
 - GLOBAL
+vowifi: n/a
+vowifi_note: 纯流量卡无号码，无法注册 Wi-Fi Calling。
+has_number: false
+phone_number: ''
+cn_roaming: true
+free_sms_roam: false
+long_term_keep: false
+annual_keep_cost: ''
+annual_keep_cost_en: ''
+online_activation: cloud
+local_kyc: false
+euicc_compat: unknown
+euicc_note: 官网未提第三方实体 eUICC（eSTK／9eSIM）能否写入，社区暂无实测。
+euicc_note_en: The official pages do not say whether a third-party physical eUICC (eSTK, 9eSIM) can hold the profile, and no community test was found.
+euicc_source: 无（未找到实测）
+comm_note: 纯流量无号码；Always On 覆盖清单含中国内地，但需先购买套餐，且官网未说明大陆数据是否绕开本地网络限制。
+comm_note_en: Data-only with no number. Always On covers mainland China, but you must buy a plan first and Holafly does not say whether the data bypasses local network restrictions there.
+comm_source: esim.holafly.com/always-on（2026-12-03）
+comm_verified: '2026-12-03'
 start: ''
 end: ''
 conditions: 需先在官网购买任一 Holafly eSIM（按天或月付）并安装；保持 eSIM 安装、不删除；仅原设备个人使用，不能热点共享；每 30 天重置、未用流量不累积；备用流量在主套餐结束后才生效。

@@ -22,6 +22,26 @@ platform_requirement:
 - web
 geo_restriction:
 - NL
+vowifi: 'true'
+vowifi_note: 仅荷兰 IP，海外不可用
+vowifi_note_en: Dutch IP only, not from abroad
+has_number: true
+phone_number: '+31'
+cn_roaming: true
+free_sms_roam: true
+long_term_keep: true
+annual_keep_cost: 约 €1.2–5/年（每 6 个月一次付费动作）
+annual_keep_cost_en: About EUR 1.2-5/year (one paid action every 6 months)
+online_activation: cloud
+local_kyc: false
+euicc_compat: blocked
+euicc_note: 社区 2026-09 实测：荷兰 Vodafone 这张卡 9eSIM 写不了，需 eSTK 等卡。
+euicc_note_en: 'Community test in September 2026: 9eSIM cannot write this Dutch Vodafone card; an eSTK-class card is needed.'
+euicc_source: nodeseek.com/post-956192-1（2026-09-29）
+comm_note: 官方预付费价目：海外（含中国）收短信免费、发 €0.60。Wi-Fi Calling 官方支持但要求荷兰 IP，官方明确海外不可用。
+comm_note_en: The official prepaid tariff charges nothing to receive SMS abroad including China and EUR 0.60 to send. Wi-Fi Calling needs a Dutch IP and the operator states it does not work from abroad.
+comm_source: cdn.vodafoneziggo.nl tarievenoverzicht_prepaid.pdf + Vodafone community 2026-11-21
+comm_verified: '2026-11-21'
 start: ''
 end: ''
 conditions: 线上付款需国际卡（VISA实测可过，部分卡被风控）；套餐含荷兰号码可接听收短信，去电去短信需先充值；有效期自首次连网起算、不自动续费；保号须每6个月至少一次付费使用或充值；需eSIM兼容且未锁网手机；无需上传证件；Wi-Fi Calling需荷兰IP、海外不可用；中国漫游收短信免费、发€0.60。

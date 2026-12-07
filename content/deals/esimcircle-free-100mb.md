@@ -23,6 +23,25 @@ platform_requirement:
 - web
 geo_restriction:
 - GLOBAL
+vowifi: n/a
+vowifi_note: 纯流量卡无号码，无法注册 Wi-Fi Calling。
+has_number: false
+phone_number: ''
+cn_roaming: false
+free_sms_roam: false
+long_term_keep: false
+annual_keep_cost: ''
+annual_keep_cost_en: ''
+online_activation: cloud
+local_kyc: false
+euicc_compat: unknown
+euicc_note: 官网未提第三方实体eUICC（eSTK／9eSIM）能否写入，社区暂无实测。
+euicc_note_en: The official pages do not say whether a third-party physical eUICC (eSTK, 9eSIM) can hold the profile, and no community test was found.
+euicc_source: 无（未找到实测）
+comm_note: 纯流量eSIM，无号码；100MB／7天只作装机与信号测试，合资格目的地里是否含中国内地未公布。
+comm_note_en: Data-only eSIM with no number; the 100MB for 7 days is meant for installation and signal testing, and the site does not publish whether mainland China is among the eligible destinations.
+comm_source: esimcircle.com 帮助中心与 free-esim-trial 文（2026-11-16）
+comm_verified: '2026-12-02'
 start: ''
 end: ''
 conditions: 仅限合资格目的地与100MB／7天套餐；码每账号限用一次；需未锁网、支持eSIM的手机；只填邮箱，无需信用卡与证件；7天自首次连上支持的网络起算。

@@ -22,6 +22,24 @@ platform_requirement:
 - ios
 geo_restriction:
 - US
+vowifi: unknown
+has_number: true
+phone_number: '+1'
+cn_roaming: false
+free_sms_roam: false
+long_term_keep: false
+annual_keep_cost: 试用期 $0；试用号不可保留
+annual_keep_cost_en: $0 for the trial; the trial number cannot be kept
+online_activation: cloud
+local_kyc: false
+euicc_compat: whitelist
+euicc_note: 美系运营商普遍采用 EID 白名单，第三方 eUICC 需客服登记 IMEI+EID。
+euicc_note_en: US carriers generally use EID whitelists; a third-party eUICC needs its IMEI and EID registered.
+euicc_source: iecho.cc（2025-02 更新）
+comm_note: Verizon 官方：试用仅限美国境内通话，国际服务不在试用内；Wi-Fi Calling 是套餐功能，试用线未明确支持。
+comm_note_en: Verizon states the trial includes domestic calling only with no international services; Wi-Fi Calling is a plan feature not confirmed for trial lines.
+comm_source: verizon.com/support/verizon-free-trial-faqs/ + /support/wifi-calling-faqs/ 2026-11-21
+comm_verified: '2026-11-21'
 start: ''
 end: ''
 conditions: 仅限美国境内；手机支持eSIM且未锁网；现有Verizon、Visible、TracFone客户不可参加；12个月内没参加过Verizon试用；只含美国境内通话；临时号码不能保留或携转；第三方实体卡需客服登记IMEI+EID。

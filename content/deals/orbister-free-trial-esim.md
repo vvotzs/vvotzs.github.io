@@ -23,6 +23,8 @@ platform_requirement:
 - ios
 geo_restriction:
 - GLOBAL
+vowifi: n/a
+has_number: false
 start: ''
 end: ''
 conditions: 需姓名+可验证邮箱+reCAPTCHA；每个邮箱或设备一次；需eSIM兼容未锁网手机与Orbister App；仅欧美澳新39国，不含中国大陆及亚洲；24小时从目的地首次激活起算。

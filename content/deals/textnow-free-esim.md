@@ -24,6 +24,21 @@ platform_requirement:
 - ios
 geo_restriction:
 - US
+vowifi: unknown
+has_number: true
+phone_number: '+1'
+cn_roaming: false
+free_sms_roam: true
+long_term_keep: true
+annual_keep_cost: $0/月（看应用内广告维持）
+annual_keep_cost_en: USD 0 a month, kept free by in-app ads
+online_activation: cloud
+local_kyc: false
+euicc_compat: unknown
+comm_note: 免费电话短信含加拿大、墨西哥与英国；无热点；国际长途另计。
+comm_note_en: Free calling and texting covers Canada, Mexico and the UK; no hotspot; international calls are charged separately.
+comm_source: textnow.com/wireless + textnow.com/blog/how-is-textnow-free（2026-11-27）
+comm_verified: '2026-11-27'
 start: ''
 end: ''
 conditions: 需美国地址选号并连接美国 5G 网络；手机须无锁且支持 eSIM；免费档不含热点；Data Pass 单独付费。

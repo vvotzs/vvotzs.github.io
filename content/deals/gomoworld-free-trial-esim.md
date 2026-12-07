@@ -20,6 +20,7 @@ platform_requirement:
 - ios
 geo_restriction:
 - GLOBAL
+vowifi: n/a
 start: ''
 end: ''
 conditions: 仅App内领取，额度按所选目的地显示；新用户一次；需eSIM兼容且解锁的手机；只有1天有效期，定位是落地当天应急；官方未单独公布试用条款页，领取前以App内显示为准。

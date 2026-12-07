@@ -20,6 +20,11 @@ platform_requirement:
 - ios
 geo_restriction:
 - GLOBAL
+vowifi: n/a
+comm_note: Firsty Free 是纯流量、无号码；2026-12-04 起中国内地等 26 地停用，港澳不受影响。
+comm_note_en: Firsty Free is data-only with no number; from 4 December 2026 it stops working in mainland China and 25 other destinations, while Hong Kong and Macau are not part of that change.
+comm_source: intercom.help/firstyapp/en/articles/10503784-what-is-firsty-free（2026-12-03）
+comm_verified: '2026-12-03'
 start: ''
 end: ''
 conditions: 需支持 eSIM 且未锁网的手机；注册手机号须来自 Firsty 支持的国家（中国大陆号码不在名单）；免费档每天 18 条广告＝360MB、限速 1Mbps、余额上限 200MB、流量 7 天有效；不含通话，仅数据。

@@ -24,6 +24,25 @@ platform_requirement:
 - ios
 geo_restriction:
 - HK
+vowifi: unknown
+vowifi_note: 官方支持 VoWiFi / VoLTE，但话音组合不含漫游语音，内地能否靠 VoWiFi 通话没有实锤
+vowifi_note_en: VoWiFi and VoLTE are offered, but voice packs exclude roaming calls and no test confirms calling from mainland China over Wi-Fi
+has_number: true
+phone_number: '+852'
+cn_roaming: true
+free_sms_roam: true
+long_term_keep: true
+annual_keep_cost: HK$15/年（买最便宜的亚洲 24 小时通行证）
+annual_keep_cost_en: HKD 15 a year (cheapest Asia 24-hour pass)
+online_activation: cloud
+local_kyc: true
+euicc_compat: works
+euicc_note: NodeSeek 2026-11-19 实测：二维码写进第三方白卡（EasyEUICC）可用；顺序别错——先在 Club SIM App 里扫码启用，再用 EasyEUICC 重写白卡，否则 App 显示未启用。
+euicc_note_en: 'NodeSeek test on 2026-11-19: the QR code writes into a third-party card via EasyEUICC. Activate in the Club SIM app first, then rewrite the card, or the app reports the profile as not activated.'
+comm_note: 官方：全球免费接收短信；内地不可打电话、不可主动发短信；漫游数据另买（内地及澳门 1GB HK$38 / 3GB HK$88，90 天）。
+comm_note_en: 'Official terms: receiving SMS is free worldwide; from mainland China you cannot call or send SMS; roaming data is sold separately (mainland and Macao 1GB for HKD 38 or 3GB for HKD 88, valid 90 days).'
+comm_source: clubsim.com.hk 组合页与常见问题（2026-11-22）+ NodeSeek post-1064567（2026-11-19 实测）
+comm_verified: '2026-11-22'
 start: ''
 end: ''
 conditions: 线上下单买eSIM，首单合计须满HK$50；香港本地服务必须先实名（护照或港澳通行证，不支持内地身份证），未实名不能打电话发短信；保号须365天内再买任意组合，现最低HK$15亚洲通行证；组合有独立有效期（如90天），与号码有效期分开；号码过期后缓冲期很短。

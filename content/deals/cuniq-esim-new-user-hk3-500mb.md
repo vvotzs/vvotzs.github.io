@@ -25,6 +25,7 @@ platform_requirement:
 - ios
 geo_restriction:
 - GLOBAL
+vowifi: n/a
 start: ''
 end: '2026-12-31'
 conditions: 仅限新客户，每人限购一次；手机须支持eSIM；不可与其他优惠同时使用；中国大陆用不了。

@@ -24,6 +24,8 @@ platform_requirement:
 - android
 geo_restriction:
 - GLOBAL
+vowifi: n/a
+has_number: false
 start: '2026-09-15'
 end: ''
 conditions: 需经FlixBus渠道（车内Wi-Fi门户、App/官网或车窗码）进合作页；需支持eSIM的手机；一人一单。

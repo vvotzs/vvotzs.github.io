@@ -21,6 +21,7 @@ platform_requirement:
 - ios
 geo_restriction:
 - GB
+has_number: false
 start: '2026-01-28'
 end: '2026-12-31'
 conditions: 网上订度假套餐或纯酒店，下单时填 ESIM2026；每单一张；手机须支持 eSIM，不提供实体卡；只能在一台设备激活，卸载后无法恢复；商家可随时撤回活动。

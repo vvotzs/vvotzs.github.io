@@ -24,6 +24,26 @@ platform_requirement:
 - ios
 geo_restriction:
 - GB
+vowifi: 'true'
+vowifi_note: 漫游时禁止使用
+vowifi_note_en: not allowed while roaming
+has_number: true
+phone_number: '+44'
+cn_roaming: unknown
+free_sms_roam: unknown
+long_term_keep: true
+annual_keep_cost: £10/月起（£120/年）
+annual_keep_cost_en: From GBP 10/month (GBP 120/year)
+online_activation: cloud
+local_kyc: true
+euicc_compat: unknown
+euicc_note: Vodafone 英国系配置写白卡易与 ARA-M 冲突，但无 VOXI 逐条实测。
+euicc_note_en: Writing Vodafone UK family profiles to blank cards often conflicts with ARA-M, but no VOXI-specific test found.
+euicc_source: nodeseek 沃达丰写卡讨论（2026-06）
+comm_note: 官方帮助页确认 VOXI 含 Wi-Fi Calling，但条款明确漫游时禁止使用；中国漫游资费与收短信未列明。
+comm_note_en: VOXI's help page confirms Wi-Fi Calling is included, but the terms prohibit it while roaming; China roaming rates and inbound SMS are not listed.
+comm_source: voxi.co.uk/help/network/how-to-get-wifi-calling + WiFi Calling terms PDF 2026-11-21
+comm_verified: '2026-11-21'
 start: ''
 end: ''
 conditions: 英国居民；VOXI新客户须购£10及以上套餐；60天内连续付满2个月、期间不能暂停；结账不得用任何促销码或学生免费码；双方领奖时都要有有效套餐；90天内领卡；每人每年奖励上限£2,000。

@@ -24,6 +24,23 @@ platform_requirement:
 - ios
 geo_restriction:
 - KR
+vowifi: n/a
+has_number: false
+phone_number: ''
+cn_roaming: unknown
+free_sms_roam: unknown
+long_term_keep: false
+annual_keep_cost: 不适用（1天旅行数据包，用完即止）
+annual_keep_cost_en: Not applicable (one-day travel data pack)
+online_activation: cloud
+local_kyc: false
+euicc_compat: unknown
+euicc_note: 官方未公布第三方eUICC写入限制。
+euicc_note_en: No third-party eUICC restriction published.
+comm_note: 纯数据无号码，官方未提供VoWiFi；APN mobile.three.com.hk，漫游由3HK/CSL与Plus提供，落地自动接当地网络；속도 저속 무제한指300MB高速后384Kbps不限量。
+comm_note_en: Data only with no number and no VoWiFi; APN mobile.three.com.hk with 3HK/CSL and Plus as roaming providers; the low-speed unlimited badge means 384Kbps after the 300MB high-speed allowance.
+comm_source: mobiesim.co.kr 商品页 2026-11-28
+comm_verified: '2026-11-28'
 start: ''
 end: ''
 conditions: 需韩国手机号收短信验证，海外号码能否收码官方未写明；宣传为限量先到先得、官方未标注结束日；纯数据无号码，不支持通话短信；300MB用完限速384Kbps，不可加购、不可退；设备须无锁且未绑定过其他手机。

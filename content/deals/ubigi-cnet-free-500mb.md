@@ -16,6 +16,8 @@ regions: '[全球] 200+国家/地区，其中60+有5G；纯数据eSIM、没有�
 kyc_level: none
 geo_restriction:
 - GLOBAL
+vowifi: n/a
+has_number: false
 start: '2025-06-27'
 end: '2025-09-30'
 conditions: 【已结束归档】新注册账号首次领取；500MB激活后48小时有效；10%折扣只适用一次性数据套餐、不含月付；不可叠加；条款有效期至2025-09-30；需eSIM兼容且未锁网手机，纯数据无号码。

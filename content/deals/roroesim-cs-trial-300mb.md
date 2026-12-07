@@ -20,6 +20,7 @@ platform_requirement:
 - ios
 geo_restriction:
 - GLOBAL
+vowifi: n/a
 start: ''
 end: ''
 conditions: 需先注册Roro账号（邮箱即可，QQ邮箱也行）并主动找在线客服申请，名额有限先到先得；手机支持eSIM或可写小白卡；纯流量、无号码、不能收验证码；同一张eSIM支持约10次换机。

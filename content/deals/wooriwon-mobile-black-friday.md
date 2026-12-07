@@ -20,6 +20,23 @@ phone_requirement: local_number
 funding_requirement: paid_plan
 geo_restriction:
 - KR
+vowifi: unknown
+has_number: true
+phone_number: '+82'
+cn_roaming: true
+free_sms_roam: true
+long_term_keep: true
+annual_keep_cost: 月租 4,700 韩元起（≈¥24/月）
+annual_keep_cost_en: From KRW 4,700/month
+online_activation: cloud
+local_kyc: true
+euicc_compat: unknown
+euicc_note: 未查到该品牌实体 eUICC 写入实测。
+euicc_note_en: No third-party eUICC test found for this brand.
+comm_note: LGU+ 合作网漫游含中国，海外收短信免费（韩国运营商通用口径）；VoWiFi 官网未见支持说明。
+comm_note_en: Roaming runs on the LGU+ partner network and covers China; inbound SMS abroad are free. No official VoWiFi page found.
+comm_source: 우리WON모바일 로밍 안내（LGU+ 파트너망, 83 개국）/ KT 로밍 FAQ（문자 수신 무료）2026-11-21
+comm_verified: '2026-11-21'
 start: '2026-11-01'
 end: '2026-11-30'
 conditions: 19歳以上、活动期内开通（新开或携号转网）并在活动页完成应募；需保持开通、套餐不变、不暂停不转名，且持续同意营销与短信；꿀머니从开通次次月（2027-01）起每月末发共6个月，需加入우리WON멤버스；每人1回线；Npay 2027-03-18前发；券60天有效。

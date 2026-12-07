@@ -20,6 +20,7 @@ platform_requirement:
 - ios
 geo_restriction:
 - GLOBAL
+vowifi: n/a
 start: ''
 end: ''
 conditions: 仅限Roamless新用户，一个账号/设备一次；需下载App、注册并安装eSIM；免费额度在激活eSIM后自动到账；少数目的地不开放免费额度。

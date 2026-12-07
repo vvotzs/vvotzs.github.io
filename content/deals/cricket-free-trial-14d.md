@@ -22,6 +22,24 @@ platform_requirement:
 - ios
 geo_restriction:
 - US
+vowifi: 'true'
+has_number: true
+phone_number: '+1'
+cn_roaming: false
+free_sms_roam: false
+long_term_keep: false
+annual_keep_cost: 试用 $0；转正式 $30/月起
+annual_keep_cost_en: $0 trial; from USD 30/month as a paid plan
+online_activation: cloud
+local_kyc: false
+euicc_compat: whitelist
+euicc_note: 跑 AT&T 网络，美系 EID 白名单同样适用，第三方 eUICC 需客服登记。
+euicc_note_en: Runs on AT&T, so the same US EID whitelist applies and a third-party eUICC needs registration.
+euicc_source: iecho.cc（2025-02 更新）
+comm_note: Wi-Fi Calling 为 Cricket 官方套餐功能（试用号同网络）；试用无国际漫游、无国际通话。
+comm_note_en: Wi-Fi Calling is an official Cricket feature on the same network as the trial number; the trial has no international roaming or calling.
+comm_source: cricketwireless.com/support/mobile-wifi/wifi-calling + /free-trial.html 2026-11-21
+comm_verified: '2026-11-21'
 start: ''
 end: ''
 conditions: 仅限美国境内；手机未锁网且支持eSIM；每人限一次、每个地址最多5次；临时号码属Cricket，不能携转或保留；不含国际通话；跑AT&T网络，受eUICC EID白名单约束，第三方实体卡需客服登记。

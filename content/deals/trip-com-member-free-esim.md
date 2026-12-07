@@ -22,6 +22,7 @@ platform_requirement:
 - ios
 geo_restriction:
 - GLOBAL
+vowifi: n/a
 start: ''
 end: ''
 conditions: 需先达到对应会员等级；仅限App内下单并套用权益；只对带会员标签的eSIM产品生效，额度与目的地以产品页为准；订单可免费取消则配额退回，不可取消则作废；数据卡无号码。

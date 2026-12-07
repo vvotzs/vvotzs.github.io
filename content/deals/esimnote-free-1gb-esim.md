@@ -21,6 +21,8 @@ platform_requirement:
 - ios
 geo_restriction:
 - GLOBAL
+vowifi: n/a
+has_number: false
 start: ''
 end: '2026-11-24'
 conditions: 【已归档，无法领取】历史条件：需支持 eSIM 的手机（页面自列 iPhone XS–14、三星 S20–S23、Pixel 3–7、华为 P40 等）；流程要求先把链接分享给 1 位好友才解锁二维码；12 个目的地均不含中国大陆。

@@ -23,6 +23,12 @@ platform_requirement:
 - ios
 geo_restriction:
 - WS
+vowifi: n/a
+has_number: false
+free_sms_roam: unknown
+long_term_keep: unknown
+online_activation: web
+local_kyc: false
 start: '2026-11-10'
 end: '2027-02-10'
 conditions: 必须是Vodafone Samoa预付用户；必须在周二当天通过Ding渠道充值≥$10；其他日子或其他渠道不参与；赠送流量2天内用完；Vodafone Samoa可随时调整或结束。

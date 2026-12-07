@@ -23,6 +23,24 @@ platform_requirement:
 - ios
 geo_restriction:
 - GLOBAL
+vowifi: 'false'
+has_number: false
+phone_number: ''
+cn_roaming: true
+free_sms_roam: false
+long_term_keep: true
+annual_keep_cost: 0（免费流量包之外无月费；账户无月租）
+annual_keep_cost_en: Zero (no monthly fee on the account beyond the free data packs)
+online_activation: cloud
+local_kyc: true
+euicc_compat: works
+euicc_note: 社区多篇实测写入 9eSIM / Xesim 后可正常上网；换机在 App 内重新启用，不用重领。
+euicc_note_en: Several community reports confirm writing it to 9eSIM or Xesim and getting data; when changing phones, re-enable it in the app instead of claiming a new one.
+euicc_source: macin.top 2026-09-02 + 云居民论坛 2026-08-08
+comm_note: 纯数据 eSIM，无号码、无短信、无 Wi-Fi Calling；97 国漫游含中国大陆，出口为新加坡 Singtel 原生住宅 IP。
+comm_note_en: Data-only eSIM with no number, no SMS and no Wi-Fi Calling; it roams in 97 countries including mainland China with a Singapore Singtel residential IP exit.
+comm_source: dtcpay 官网 eSIM 段 + macin.top 实测（2026-09-02）+ 云居民论坛（2026-08-08）
+comm_verified: '2026-11-22'
 start: ''
 end: ''
 conditions: 需护照KYC+海外地址证明（3–6个月内账单，地址国家与所选居住地一致）+非+86手机号；机审常拒地址证明，社区经验是同一张照片再交一次往往能过，审核1–3个工作日；eSIM只含流量、不能接码；免费流量包份数与时长随账户和活动变化；账户可再免费开Visa虚拟卡，充值用USDT/USDC或外币。

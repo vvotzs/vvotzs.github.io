@@ -22,6 +22,7 @@ platform_requirement:
 - web
 geo_restriction:
 - US
+vowifi: n/a
 start: ''
 end: ''
 conditions: 需注册 Northwest 账号并通过支付卡验证（只做零扣款验卡、不扣费，个别卡可能验证不通过，换一张再试）；$25 以上域名自补差价；主机 250MB/128MB 只够静态站或轻量 WordPress；续费免单限同一域名每年 $25 内。

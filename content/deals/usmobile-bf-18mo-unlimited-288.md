@@ -23,6 +23,8 @@ platform_requirement:
 - web
 geo_restriction:
 - US
+vowifi: unknown
+has_number: true
 start: '2026-11-27'
 end: '2026-12-01'
 conditions: 仅新客且须携号转入，VoIP号不算；每户限4份套餐、1台手机；$288一次付清，18个月后按$390/年续费；优惠在11/30 23:59 ET截止。

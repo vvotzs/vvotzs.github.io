@@ -25,6 +25,24 @@ platform_requirement:
 - web
 geo_restriction:
 - DE
+vowifi: unknown
+has_number: true
+phone_number: '+49'
+cn_roaming: false
+free_sms_roam: false
+long_term_keep: true
+annual_keep_cost: 月付€9.99、可随时解约，年成本约€120（无涨价条款）
+annual_keep_cost_en: EUR 9.99 a month, cancellable monthly, about EUR 120 a year with no price step-up
+online_activation: cloud
+local_kyc: true
+euicc_compat: unknown
+euicc_note: 官方提供eSIM，但没有第三方实体 eUICC（eSTK／9eSIM）写卡实测，兼容性未确认。
+euicc_note_en: An eSIM option is offered, but no test on a third-party physical eUICC (eSTK, 9eSIM) was found, so compatibility is unconfirmed.
+euicc_source: 无（未找到实测）
+comm_note: 德国合约卡（Vodafone网），官方未公开支持Wi-Fi Calling，按 unknown 记；中国大陆属非EU漫游，收短信与上网均按漫游价另计，官网未列免费收短信。
+comm_note_en: German postpaid line on the Vodafone network; Wi-Fi Calling is not documented officially, so it is recorded as unknown. Mainland China is non-EU roaming with SMS and data billed at roaming rates; inbound SMS are not listed as free.
+comm_source: klarmobil.de 档位页（2026-11-30）+ DealDoktor 黑五文（2026-11-29）
+comm_verified: '2026-11-30'
 start: ''
 end: ''
 conditions: 德国合约卡：需德国收货／账单地址与身份核验（德国通行 PostIdent 或 Video-Ident，护照是否受理以核验商为准）；付款需德国 SEPA 或信用卡（以下单页为准）；流量上限100Mbit/s、超量64kbit/s；同网 klarmobil 内不能携号。

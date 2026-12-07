@@ -23,6 +23,23 @@ platform_requirement:
 - ios
 geo_restriction:
 - PE
+vowifi: unknown
+has_number: true
+phone_number: '+51'
+cn_roaming: unknown
+free_sms_roam: unknown
+long_term_keep: true
+annual_keep_cost: Plan Flash S/29.90 起/月（后付费）
+annual_keep_cost_en: From PEN 29.90/month postpaid
+online_activation: cloud
+local_kyc: true
+euicc_compat: unknown
+euicc_note: 未查到实体 eUICC 写入实测。
+euicc_note_en: No third-party eUICC test found.
+comm_note: 官方只列 VoLTE，无 VoWiFi；漫游与中国漫游收短信政策均未公开。
+comm_note_en: The official site lists VoLTE only with no VoWiFi; roaming and inbound SMS policy are not published.
+comm_source: bitel.com.pe/volte-bitel 2026-11-21
+comm_verified: '2026-11-21'
 start: '2026-11-01'
 end: '2026-11-30'
 conditions: 仅限新eSIM线（新客或老客新开一条均可）；必须通过Mi Bitel App办理并签后付费套餐；每客户仅1次、不可累积转让；不含携号转网线、eSIM补卡、国际漫游与国际通话；需支持eSIM的Android/iOS设备。

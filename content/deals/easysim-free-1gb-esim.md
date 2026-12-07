@@ -21,6 +21,7 @@ platform_requirement:
 - ios
 geo_restriction:
 - GLOBAL
+vowifi: n/a
 start: ''
 end: '2026-11-21'
 conditions: 【2026-11-22起领取接口405，已无法完成领取，本条归档】需安装EasySIM App并用手机号注册；每个手机号限领一次；数量有限送完即止；具体可用国家、有效天数以App内激活页为准。

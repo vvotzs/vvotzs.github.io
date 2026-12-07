@@ -24,6 +24,25 @@ platform_requirement:
 - ios
 geo_restriction:
 - GLOBAL
+vowifi: n/a
+vowifi_note: 纯流量卡无号码，无法注册 Wi-Fi Calling。
+has_number: false
+phone_number: ''
+cn_roaming: false
+free_sms_roam: false
+long_term_keep: false
+annual_keep_cost: ''
+annual_keep_cost_en: ''
+online_activation: cloud
+local_kyc: false
+euicc_compat: unknown
+euicc_note: 官方未提第三方实体 eUICC（eSTK／9eSIM）能否写入，社区暂无实测。
+euicc_note_en: The official pages do not say whether a third-party physical eUICC (eSTK, 9eSIM) can hold the profile, and no community test was found.
+euicc_source: 无（未找到实测）
+comm_note: 纯流量 eSIM，无号码、不含通话短信；13 个可选目的地里没有中国大陆，因此在大陆无法联网；试用 500MB 或 1GB／7 天，同一张 eSIM 不能充值。
+comm_note_en: Data-only eSIM with no number and no calls or texts; none of the 13 destinations is mainland China, so it cannot connect there; the trial gives 500MB or 1GB for 7 days and the same eSIM cannot be topped up.
+comm_source: stayconnected365.com/free-trial 与官方 Free trial terms（2026-11-30）
+comm_verified: '2026-11-30'
 start: ''
 end: ''
 conditions: 限无付费购买记录的新客，每账号／邮箱／已验证设备全站一次；需 eSIM 兼容且未锁网的手机与最新 App，验证码发到账号邮箱；纯流量、无号码；配额用尽或暂停就领不到，网站选中不占额度。

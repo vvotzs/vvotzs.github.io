@@ -22,6 +22,23 @@ platform_requirement:
 - ios
 geo_restriction:
 - AE
+vowifi: unknown
+has_number: true
+phone_number: '+971'
+cn_roaming: false
+free_sms_roam: false
+long_term_keep: false
+annual_keep_cost: AED 0（24 小时）；续用 AED 46.66/4GB/28 天
+annual_keep_cost_en: AED 0 for 24 hours; AED 46.66 for 4GB/28 days to continue
+online_activation: on_arrival
+local_kyc: true
+euicc_compat: unknown
+euicc_note: 未查到实体 eUICC 写入实测；需现场人脸核验，写卡路径未验证。
+euicc_note_en: No third-party eUICC test found; on-site face checks make the blank-card route unverified.
+comm_note: 仅阿联酋本地、24 小时有效，须入境后领取；无漫游与 VoWiFi。
+comm_note_en: Local UAE only and valid 24 hours after arrival; no roaming and no VoWiFi.
+comm_source: eand.ae Visitor Line 页面 2026-11-21
+comm_verified: '2026-11-21'
 start: '2024-09-16'
 end: ''
 conditions: 仅限入境阿联酋游客，18岁以上，持有效护照与签证/入境记录；同一护照最多2条Visitor Line；数据仅限阿联酋本地；eSIM须在阿联酋境内申请（漫游状态不能申请）；手机需支持eSIM且未锁网。

@@ -24,6 +24,23 @@ platform_requirement:
 - ios
 geo_restriction:
 - KR
+vowifi: unknown
+has_number: true
+phone_number: '+82'
+cn_roaming: false
+free_sms_roam: unknown
+long_term_keep: true
+annual_keep_cost: 7个月共70韩元，之后23,090韩元/月（≈¥118/月）
+annual_keep_cost_en: KRW 70 for 7 months, then KRW 23,090/month
+online_activation: cloud
+local_kyc: true
+euicc_compat: unknown
+euicc_note: 官方未公布第三方eUICC写入限制。
+euicc_note_en: No third-party eUICC restriction published.
+comm_note: 20GB高速用尽后按22.53韩元/MB计费（不是限速）；100分钟/100条；eSIM线上开通；海外使用按roaming另计费。
+comm_note_en: After the 20GB the plan bills KRW 22.53/MB instead of throttling; 100 minutes and 100 SMS; eSIM activation is online; overseas use is billed as separate roaming.
+comm_source: amobile.co.kr/plan/81937 2026-12-03
+comm_verified: '2026-12-03'
 start: ''
 end: ''
 conditions: 需韩国本人认证（本人名义号码或公认证书/信用卡认证）与本人名义；同一运营商180天内线路数有限（个人3条、外国人2条）；月中开通或解约按日折算，解约、换套餐即停止折扣；手机需支持eSIM且无运营商锁。

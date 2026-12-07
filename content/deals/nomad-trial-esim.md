@@ -20,6 +20,7 @@ platform_requirement:
 - ios
 geo_restriction:
 - GLOBAL
+vowifi: n/a
 start: '2024-09-01'
 end: ''
 conditions: 仅限首次使用Nomad的用户；每台设备、每个账号只能领一次；领取后不再享有其他首购优惠或推荐码折扣。

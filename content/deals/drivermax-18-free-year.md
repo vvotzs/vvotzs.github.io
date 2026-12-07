@@ -22,6 +22,7 @@ platform_requirement:
 - windows
 geo_restriction:
 - DE
+vowifi: n/a
 start: ''
 end: ''
 conditions: 填姓名与邮箱即可，无需付款；须勾选数据同意与营销邮件同意；免费版不含技术支持与更新；活动页未写截止日期；序列号只发到所填邮箱。

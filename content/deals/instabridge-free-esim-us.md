@@ -24,6 +24,24 @@ platform_requirement:
 - ios
 geo_restriction:
 - US
+vowifi: unknown
+has_number: true
+phone_number: '+1'
+cn_roaming: false
+free_sms_roam: false
+long_term_keep: unknown
+annual_keep_cost: 0（每月完成看广告/小游戏等奖励动作即可续用 Free 套餐）
+annual_keep_cost_en: USD 0, kept by completing the ad and game rewards each month
+online_activation: cloud
+local_kyc: false
+euicc_compat: works
+euicc_note: 社区实测：向客服提供账号信息要到二维码后，5ber 可写入并使用（2026-07-17）。
+euicc_note_en: 'Community report: the profile installed on a 5ber card once support issued a QR code (2026-07-17).'
+euicc_source: https://www.uscardforum.com/t/topic/519240
+comm_note: 号码不保证：官方写 Free 档含美国号，但社区反馈新账号可能只分到纯流量方案；美国号只在美国本土可用，无国际漫游；条款写明 Free 套餐不含热点（帮助中心另一处写可共享，冲突）；VoWiFi 官方未说明；第三方实体 eUICC 有 2026-07 向客服要二维码后用 5ber 写入成功的实测。
+comm_note_en: 'The number is not guaranteed: some new accounts only get the data-only plan. The US number only works on US networks, with no international roaming; the terms exclude hotspot on the Free plan while a help article says it can be shared; VoWiFi is not documented; one July 2026 user wrote the profile to a 5ber card after support sent a QR code.'
+comm_source: instabridge.com/terms-of-service 13.b.1 / 13.c（2026-11-28 实读）+ help.instabridge.com Instabridge mobile US 系列 + 美卡论坛 2026-07-17 实测帖
+comm_verified: '2026-11-28'
 start: ''
 end: ''
 conditions: 需美国地址与一张可验证的银行卡（仅核验，不扣款）；只在美国本土使用；手机无锁且支持 eSIM；条款写明 Free 套餐不含热点。

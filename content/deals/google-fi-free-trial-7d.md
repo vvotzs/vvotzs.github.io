@@ -23,6 +23,21 @@ platform_requirement:
 - android
 geo_restriction:
 - US
+vowifi: unknown
+has_number: true
+phone_number: '+1'
+cn_roaming: true
+free_sms_roam: false
+long_term_keep: true
+annual_keep_cost: $600/年（试用后 Unlimited Standard $50/月）
+annual_keep_cost_en: USD 600 a year (Unlimited Standard at USD 50 a month after the trial)
+online_activation: cloud
+local_kyc: false
+euicc_compat: unknown
+comm_note: Fi 的付费套餐含 200+ 国漫游，但免费试用只覆盖美国；试用号不能携号转出。
+comm_note_en: Paid Fi plans roam in 200+ countries, but the free trial covers the US only; the trial number cannot be ported out.
+comm_source: fi.google.com/about/free-trial（2026-11-27）
+comm_verified: '2026-11-27'
 start: ''
 end: ''
 conditions: 须为 Google Fi 新用户、18 岁以上美国居民；需 Google 账号、信用卡与无锁 eSIM 手机（以 Android 为主）；手机首次激活必须在美国境内。

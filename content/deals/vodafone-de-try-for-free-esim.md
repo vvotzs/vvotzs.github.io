@@ -25,6 +25,15 @@ platform_requirement:
 - web
 geo_restriction:
 - DE
+vowifi: unknown
+has_number: true
+phone_number: ''
+cn_roaming: false
+free_sms_roam: false
+long_term_keep: false
+online_activation: cloud
+local_kyc: true
+euicc_compat: unknown
 start: ''
 end: ''
 conditions: 18岁以上、每人一次；需能过 idNow 实名（非欧盟公民要有效居留卡）；官网FAQ说现有Vodafone客户也可参加，官方说明文却写需当前无有效Vodafone手机合约；仅eSIM、仅德国境内。

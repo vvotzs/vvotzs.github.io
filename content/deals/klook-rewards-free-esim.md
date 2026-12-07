@@ -23,6 +23,7 @@ platform_requirement:
 - web
 geo_restriction:
 - GLOBAL
+vowifi: n/a
 start: ''
 end: ''
 conditions: 需注册并登录Klook账户；券按当前等级发放，升级才有更高档；必须在Klook购买合格eSIM产品并于结账时套用，不能提现、转赠或单独当流量卡；Gold/Platinum门槛按过去12个月已完成订单金额，取消单不计；券有使用期限。

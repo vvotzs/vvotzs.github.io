@@ -21,6 +21,7 @@ platform_requirement:
 - web
 geo_restriction:
 - US
+vowifi: n/a
 start: ''
 end: ''
 conditions: 年付一次性付款；共享主机不给 root，不能装 Docker 或自建常驻服务；35GB 档只含 5 个托管域名；资源受 CloudLinux LVE 上限约束；机房固定达拉斯。

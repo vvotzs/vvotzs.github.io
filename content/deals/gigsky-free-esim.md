@@ -20,6 +20,7 @@ platform_requirement:
 - ios
 geo_restriction:
 - GLOBAL
+vowifi: n/a
 start: '2025-01-01'
 end: ''
 conditions: 一人一次；需eSIM兼容且已解锁的手机；Visa档需卡片符合发卡行资格；免费额度用完即停止。

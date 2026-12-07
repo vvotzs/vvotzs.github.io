@@ -22,6 +22,25 @@ platform_requirement:
 geo_restriction:
 - IN
 - SEA
+vowifi: 'true'
+vowifi_note: 须在泰国完成实名后开启
+vowifi_note_en: enable in Thailand after the ID check
+has_number: true
+phone_number: '+66'
+cn_roaming: false
+free_sms_roam: false
+long_term_keep: false
+annual_keep_cost: 免费 1 天；续用按游客套餐（฿450 起）
+annual_keep_cost_en: Free for one day; from THB 450 for tourist packages
+online_activation: on_arrival
+local_kyc: true
+euicc_compat: unknown
+euicc_note: 未查到实体 eUICC 写入实测；实为机场柜台实体卡。
+euicc_note_en: No third-party eUICC test found; this is a physical SIM handed out at the airport.
+comm_note: True 预付卡官方支持 VoWiFi，但须在泰国境内完成 NBTC 实名后启用并保持开启；游客卡限泰国本地、1 天有效。
+comm_note_en: True officially supports VoWiFi on prepaid, but it must be enabled in Thailand after the NBTC identity check; the tourist card is Thailand-only and valid one day.
+comm_source: true.th True-dtac Wi-Fi Calling 设置页 2026-11-21
+comm_verified: '2026-11-21'
 start: '2026-10-26'
 end: '2026-12-31'
 conditions: 仅限东盟成员国与印度护照持有人；先在aseanindiashopper.com登记领券（截至2026-11-28），再到参与机场的True dtac shop现场领卡（可用至2026-12-31）；8GB仅1天有效；泰国本地数据，不支持中国大陆漫游；需护照实名登记，同品牌每人最多3张，单张最长60天。

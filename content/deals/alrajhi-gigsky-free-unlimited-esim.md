@@ -23,6 +23,7 @@ platform_requirement:
 - ios
 geo_restriction:
 - SA
+vowifi: n/a
 start: ''
 end: '2027-04-13'
 conditions: 仅限沙特Al Rajhi合格信用卡（Infinite/Signature/Platinum）与预付卡持卡人；每365天一次；免费数据自激活起算、一年未激活自动激活；可用目的地受Visa Destinations清单约束；GigSky本身覆盖中国大陆（中国联通），但本档是否含中国大陆待官方清单确认。

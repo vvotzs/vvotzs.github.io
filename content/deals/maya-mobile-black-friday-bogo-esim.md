@@ -22,6 +22,8 @@ platform_requirement:
 - web
 geo_restriction:
 - GLOBAL
+vowifi: n/a
+has_number: false
 start: '2026-11-23'
 end: '2026-12-02'
 conditions: 需在官网或App直购指定14天或30天套餐；必须先激活已购套餐才发免费码；免费码3个月内兑换、只能用于下一单；每个账号一次；3天/7天套餐、转售渠道、其它促销码均不参加。

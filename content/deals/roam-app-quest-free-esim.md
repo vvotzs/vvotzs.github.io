@@ -21,6 +21,24 @@ platform_requirement:
 - ios
 geo_restriction:
 - GLOBAL
+vowifi: n/a
+has_number: false
+phone_number: ''
+cn_roaming: unknown
+free_sms_roam: false
+long_term_keep: false
+annual_keep_cost: 0（免费流量不过期、无月费；Premium eSIM 另计）
+annual_keep_cost_en: Zero (free data does not expire and there is no monthly fee; the Premium eSIM is billed separately)
+online_activation: cloud
+local_kyc: false
+euicc_compat: unknown
+euicc_note: 官方没有说明能否写入 eSTK / 9eSIM 这类第三方实体 eUICC，社区也暂无实测，按未确认处理。
+euicc_note_en: Nothing official or from the community confirms writing it to a third-party eUICC such as eSTK or 9eSIM, so it stays unconfirmed.
+euicc_source: 未找到（2026-11-23）
+comm_note: 纯数据 Global eSIM：没有号码、不能收发短信，Wi-Fi Calling 不适用；官方口径 180+ 国，但没有逐国列出是否含中国大陆漫游；能否写入第三方实体 eUICC 官方无说明。
+comm_note_en: 'Data-only Global eSIM: no number, no SMS and no Wi-Fi Calling; the official claim is 180+ countries but no country list confirms mainland China roaming, and nothing official covers third-party eUICC support.'
+comm_source: weroam.xyz/use/global-esim-mobile + user.weroam.xyz/app（2026-11-23）
+comm_verified: '2026-11-23'
 start: ''
 end: ''
 conditions: 仅限Roam新用户，一个账号/设备一次；需官方iOS/Android App，邮箱、Apple、Google、Facebook或钱包登录；首次打卡要求附近有Roam/OpenRoaming热点；看广告与邀请任务额度由官方随时调整；Premium eSIM不在免费范围。

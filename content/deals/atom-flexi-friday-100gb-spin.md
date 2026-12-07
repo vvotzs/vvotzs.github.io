@@ -24,6 +24,23 @@ platform_requirement:
 - ios
 geo_restriction:
 - MM
+vowifi: unknown
+has_number: true
+phone_number: '+95'
+cn_roaming: false
+free_sms_roam: false
+long_term_keep: true
+annual_keep_cost: 按 FlexiPlan 包（999 缅币起）
+annual_keep_cost_en: FlexiPlan packs from MMK 999
+online_activation: cloud
+local_kyc: true
+euicc_compat: unknown
+euicc_note: 未查到实体 eUICC 写入实测。
+euicc_note_en: No third-party eUICC test found.
+comm_note: 缅甸本地活动，官方无中国漫游与 VoWiFi 说明，按不支持处理。
+comm_note_en: A Myanmar-only promotion; no official China roaming or VoWiFi, treated as unsupported.
+comm_source: atom.com.mm Flexi Friday 页面 2026-11-21
+comm_verified: '2026-11-21'
 start: '2026-10-23'
 end: ''
 conditions: 仅ATOM预付费用户；必须在每周五通过ATOM Store App购买999缅币以上FlexiPlan包；转盘机会当天有效；USSD或线下渠道不参加；缅甸本地流量，不支持中国大陆漫游。

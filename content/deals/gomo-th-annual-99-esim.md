@@ -23,6 +23,23 @@ platform_requirement:
 - ios
 geo_restriction:
 - TH
+vowifi: unknown
+vowifi_note: AIS 部分套餐支持 Wi-Fi Calling，但 GOMO 页面未提，社区也无实测
+has_number: true
+phone_number: '+66'
+cn_roaming: false
+free_sms_roam: false
+long_term_keep: true
+annual_keep_cost: 99泰铢/年（约$3.1），再买年包即续期
+annual_keep_cost_en: THB 99 a year (about $3.1), renewed by buying the annual pack again
+online_activation: cloud
+local_kyc: true
+euicc_compat: unknown
+euicc_note: 官方只说支持 eSIM 设备，未提 eSTK / 9eSIM 等实体 eUICC，社区无实测。
+euicc_source: 无实测（2026-11-27）
+comm_note: 含泰国本地号码，可跨网通话与收发短信；流量只在泰国境内，无漫游说明；开卡需泰国身份证。
+comm_source: AIS 官方 GOMO 页面与 AIS Official Shopee 商品条款（2026-11-27，注明 Thai only、30 天内激活、365 天有效期）
+comm_verified: '2026-11-27'
 start: ''
 end: ''
 conditions: 只限持泰国身份证的客户（官方商品页写 Thai only）；购卡后 30 天内须在 GOMO Thailand App 内联网激活；年包流量只在泰国使用、不结转；eSIM 需手机支持。

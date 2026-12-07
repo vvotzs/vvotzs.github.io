@@ -24,6 +24,7 @@ platform_requirement:
 - web
 geo_restriction:
 - GLOBAL
+vowifi: n/a
 start: ''
 end: ''
 conditions: 需有Omio账户与一笔已完成订单；免费额度只给首次使用Kolet的新用户；必须通过订单邮件或Manage My Booking入口领取；1GB有效期按Kolet免费试用口径（激活后约2天）；纯数据卡、无号码。

@@ -23,6 +23,7 @@ platform_requirement:
 - web
 geo_restriction:
 - GLOBAL
+vowifi: n/a
 start: ''
 end: ''
 conditions: 仅限从未用过Kolet的新用户；需装Kolet App或走荷航Flying Blue专属门户，用邮箱注册；想攒里程要在付款前绑定Flying Blue会员号；1GB免费额度2天；纯数据卡、无号码；9折不含月付套餐，也不能与其它促销叠加。

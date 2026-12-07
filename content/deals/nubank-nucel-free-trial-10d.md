@@ -24,6 +24,23 @@ platform_requirement:
 - ios
 geo_restriction:
 - BR
+vowifi: unknown
+vowifi_note: NuCel 走 Claro 网络（MVNO），官方条款未提 Wi-Fi Calling，社区无实测
+has_number: true
+phone_number: '+55'
+cn_roaming: false
+free_sms_roam: false
+long_term_keep: false
+annual_keep_cost: 试用免费；保留需转 NuCel 25GB 套餐，R$45/月起
+annual_keep_cost_en: Free for the trial; keeping it means moving to the NuCel 25GB plan from BRL 45 a month
+online_activation: cloud
+local_kyc: true
+euicc_compat: unknown
+euicc_note: 官方只说明支持 eSIM 设备或免费寄实体卡，未提 eSTK / 9eSIM 等实体 eUICC，社区无实测。
+euicc_source: 无实测（2026-11-27）
+comm_note: 含巴西临时本地号码（试用期为临时号），可无限拨打巴西本地固话与手机、发 1,100 条国内短信；仅巴西境内使用，无国际漫游说明；开卡需 CPF + Nubank 账户。
+comm_source: Nubank 官方 Oferta Teste de NuCel 条款（2026-11-27 实读：5GB、WhatsApp 免流、无限本地通话、1,100 SMS、临时号码）
+comm_verified: '2026-11-27'
 start: '2026-11-16'
 end: ''
 conditions: 需有 Nubank 账户与巴西 CPF，且从未开通过 NuCel（每 CPF 一次）；全程在 Nubank App 内办理并绑定有效支付方式；eSIM 从领取当刻开始计时（10 天内未激活会自动转付费套餐），实体卡从激活开始计时（30 天内未激活则取消）；试用期内不能加购流量包、不能携号转入；须在试用结束前在 App 内取消，否则按 NuCel 25GB 套餐自动扣费。

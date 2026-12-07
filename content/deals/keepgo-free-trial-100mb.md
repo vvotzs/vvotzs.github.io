@@ -20,6 +20,7 @@ platform_requirement:
 - ios
 geo_restriction:
 - GLOBAL
+vowifi: n/a
 start: '2026-11-18'
 end: ''
 conditions: 仅限Keepgo新用户，一个账号一次；必须下载Keepgo App；$0结算需绑卡确认（不扣费）；领取后24小时内安装；试用套餐有指定地区范围，需选覆盖目的地的那个。

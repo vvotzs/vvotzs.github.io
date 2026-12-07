@@ -22,6 +22,7 @@ platform_requirement:
 - ios
 geo_restriction:
 - GLOBAL
+vowifi: n/a
 start: '2026-11-25'
 end: '2026-12-04'
 conditions: 须在nomadesim.com或App结账页手动输入FRIDAY30，系统不自动打折；不适用于已打折套餐、定价低于$5的套餐、无限量套餐及部分特价区域套餐；美区加赠仅限美国30天10GB及以上套餐，需同单购买；一单一个码，不与推荐码、积分或区域折扣叠加。

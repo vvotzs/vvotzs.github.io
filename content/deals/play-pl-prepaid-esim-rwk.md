@@ -22,6 +22,24 @@ platform_requirement:
 - web
 geo_restriction:
 - PL
+vowifi: 'true'
+has_number: true
+phone_number: '+48'
+cn_roaming: true
+free_sms_roam: true
+long_term_keep: true
+annual_keep_cost: 约 20–100 zł/年（20 zł 延长服务或 100 zł 365 天档）
+annual_keep_cost_en: About PLN 20-100/year (PLN 20 extension or PLN 100 for 365 days)
+online_activation: cloud
+local_kyc: true
+euicc_compat: blocked
+euicc_note: 社区 2026-09 实测：Play 屏蔽 9eSIM 的 EID，需换 eSTK（G+D 芯片）等卡才能写入。
+euicc_note_en: 'Community test in September 2026: Play blocks the 9eSIM EID; an eSTK (G+D chip) card is needed.'
+euicc_source: nodeseek.com/post-956192-1（2026-09-29）
+comm_note: Wi-Fi Calling 官方支持预付卡，全球可用且可收发短信；中国漫游收短信免费（按官方价目整理的第三方表）。
+comm_note_en: Wi-Fi Calling is officially available on prepaid, works worldwide for calls and SMS, and inbound SMS roaming in China are free in the published rate tables.
+comm_source: play.pl/uslugi/wifi-calling-volte + Regulamin Wi-Fi Calling 2026-11-21
+comm_verified: '2026-11-21'
 start: ''
 end: ''
 conditions: 线上购买须实名：护照/身份证+人脸拍照，或银行/mojeID，需PESEL或证件号；未实名不能使用；eSIM激活免费，实体卡换eSIM门店免费；欧盟漫游随套餐；Wi-Fi Calling官方支持预付卡且全球可用；中国漫游收短信免费；需支持eSIM且未锁网的手机。

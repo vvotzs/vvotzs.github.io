@@ -23,6 +23,8 @@ platform_requirement:
 - ios
 geo_restriction:
 - GLOBAL
+vowifi: n/a
+has_number: false
 start: ''
 end: ''
 conditions: 仅限从未领过 Slick 免费 eSIM 的账号；需装 App 且首页出现领取横幅；每账号一次；eSIM兼容未锁网手机；纯流量无号码；不含中国大陆。

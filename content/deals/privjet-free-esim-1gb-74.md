@@ -24,6 +24,7 @@ platform_requirement:
 - ios
 geo_restriction:
 - GLOBAL
+vowifi: n/a
 start: ''
 end: ''
 conditions: 18岁以上、一个账号一次；先在应用商店评价App并上传截图，审核通过才发卡；App内领取并WhatsApp/语音验号（不收虚拟号与接码号）；须同意接收短信/WhatsApp推广；每日每国限量；出行前领取、7天内安装，落地后7天有效；纯流量无号码，收不了短信。

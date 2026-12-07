@@ -21,6 +21,7 @@ platform_requirement:
 - web
 geo_restriction:
 - GLOBAL
+vowifi: n/a
 start: '2026-11-24'
 end: ''
 conditions: 须新建 Firmable 开发者账号（App 席位账号的额度不通用）；$250 只给发布周内创建的账号，之后为 $100；credit 预付制、每次调用扣额度；每月 40 credits 不累积；每 key 15 次/秒限速；价格以 USD 计、不含税。

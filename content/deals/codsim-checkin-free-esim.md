@@ -12,6 +12,8 @@ cost: 真正免费
 value_tier: low
 utility: false
 backlogged: false
+caution_badge: 谨慎使用第三方机器人
+caution_badge_en: 'Caution: Third-party bot'
 highlight: CodSIM 签到福利：官方 Telegram 群每天 /checkin 攒 MB，App 换真 eSIM，100MB/7天起、最高 China 10GB/30天。慢炖非即送，库存看 App
 regions: '[全球] 190+国预付费旅行eSIM，中国/日本/新马泰$0.49起；签到可兑China、Asia 12国等档'
 cn_usable: 'yes'
@@ -24,6 +26,25 @@ platform_requirement:
 - android
 geo_restriction:
 - GLOBAL
+vowifi: n/a
+vowifi_note: 纯流量卡无号码，无法注册 Wi-Fi Calling。
+has_number: false
+phone_number: ''
+cn_roaming: true
+free_sms_roam: false
+long_term_keep: false
+annual_keep_cost: 0（签到免费；兑换档 1GB 无有效期按 3650 天，无月费）
+annual_keep_cost_en: Zero (check-ins are free; the no-expiry 1GB tier is listed at 3650 days with no monthly fee)
+online_activation: cloud
+local_kyc: false
+euicc_compat: unknown
+euicc_note: 官网未提 eSTK / 9eSIM 这类第三方实体 eUICC 能否写入，社区暂无实测。
+euicc_note_en: The official pages do not say whether a third-party physical eUICC such as eSTK or 9eSIM can hold the profile, and no community test was found.
+euicc_source: 无（未找到实测，2026-12-07）
+comm_note: 纯流量 eSIM，无号码；China 档走 China Telecom / China Unicom / China Mobile，出口按档标新加坡或香港；兑换所得档位与出口以 App 内为准，能否写入第三方实体 eUICC 官方没有说明。
+comm_note_en: Data-only eSIM with no number; China plans run on China Telecom, China Unicom or China Mobile with a Singapore or Hong Kong exit depending on the tier, and both the exchanged tier and its routing follow the app. Nothing official covers third-party physical eUICC support.
+comm_source: codsim.cc/en/esim/china（2026-12-07）
+comm_verified: '2026-12-07'
 start: ''
 end: ''
 conditions: 需 Telegram 账号并绑定 CodSIM 账户，签到在官方华语群发 /checkin（群声明仅供非大陆居民身份的华语用户）；没有使用中的 eSIM 时签到有日/周/月上限，买过才解除；一人一号，档位与库存看 App。

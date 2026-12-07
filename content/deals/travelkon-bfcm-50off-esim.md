@@ -23,6 +23,8 @@ platform_requirement:
 - web
 geo_restriction:
 - GLOBAL
+vowifi: n/a
+has_number: false
 start: '2026-11-26'
 end: '2026-11-30'
 conditions: 5折仅限当日那款、每款只卖 24 小时（AWST），错日买按7折；需无锁 eSIM 机型；澳元结算，海外卡可能加货币转换费；兑换码不过期，但二维码兑换后 60 天内要用；纯数据套餐不含号码与通话。

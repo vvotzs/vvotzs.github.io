@@ -20,6 +20,7 @@ platform_requirement:
 - ios
 geo_restriction:
 - GLOBAL
+vowifi: n/a
 start: ''
 end: ''
 conditions: 仅限Eskimo新用户；须在App注册时填码（漏填可于注册后24小时内补）；每账号一次；流量不过期，但账号连续约2年不用会被注销；不支持原生eSIM的国行手机需联系客服索要二维码，写入小白卡（APN选Singtel Postpaid、安装后勿删）。

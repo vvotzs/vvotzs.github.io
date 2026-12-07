@@ -24,6 +24,7 @@ platform_requirement:
 - ios
 geo_restriction:
 - IN
+vowifi: n/a
 start: ''
 end: ''
 conditions: 仅限印度预付用户；按账号灰度，需在Airtel Thanks/MyJio App内看到对应标签；只适用₹349/₹399两档28天套餐；Jio赠送以voucher发放，需7天后到Vouchers手动兑换；不可与部分其他优惠叠加。

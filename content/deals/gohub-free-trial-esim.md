@@ -20,6 +20,7 @@ platform_requirement:
 - ios
 geo_restriction:
 - ASIA
+vowifi: n/a
 start: ''
 end: ''
 conditions: 仅限GoHub新用户，一人一份；需支持eSIM且已解锁的手机（国行iPhone多数不支持，可写小白卡）；仅限App内领取；领取后30天内要安装激活；1天有效期从目的地首次联网算起，不是安装时间；纯流量无号码。

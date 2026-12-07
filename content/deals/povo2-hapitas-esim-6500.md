@@ -23,6 +23,21 @@ platform_requirement:
 - ios
 geo_restriction:
 - JP
+vowifi: unknown
+has_number: true
+phone_number: '+81'
+cn_roaming: unknown
+free_sms_roam: unknown
+long_term_keep: true
+annual_keep_cost: ≈660円/年（每180天买1次330円流量包保号）
+annual_keep_cost_en: About JPY 660 a year (one JPY 330 top-up every 180 days)
+online_activation: cloud
+local_kyc: true
+euicc_compat: unknown
+comm_note: 日本本地号，只有通话＋数据档带号码；eSIM在线开通但要过日本本人确认；无中国大陆漫游，回国后靠定期买流量包保号。
+comm_note_en: Japanese local number available on the voice plus data plan only; the eSIM is issued online but needs Japanese identity verification; no mainland China roaming, so keeping the line means buying a top-up periodically.
+comm_source: Hapitas案件页与povo官方套餐页（2026-11-27）；180天不购买流量包会停用的规则见レクターのお得研究所（2026-11-20）转述官方FAQ
+comm_verified: '2026-11-27'
 start: ''
 end: '2026-11-30'
 conditions: 须从Hapitas案件页跳转申请并选eSIM；曾申请过povo2.0的（含已解约）不算；物理SIM与官网/App直申不算；激活当天起3天内完成付费流量包购买；约90天判定；需日本身份证明与地址。

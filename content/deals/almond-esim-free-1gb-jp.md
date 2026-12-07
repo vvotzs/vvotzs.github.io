@@ -21,6 +21,8 @@ platform_requirement:
 - ios
 geo_restriction:
 - JP
+vowifi: n/a
+has_number: false
 start: '2026-03-03'
 end: ''
 conditions: 仅官方App新注册用户，每人一次；纯数据、无号码，只在日本境内上网；eSIM发行后90天内须安装，删除后不能自行重装；1GB以余额形式发放，活动加赠的bonus余额需完成一次充值后才可用。

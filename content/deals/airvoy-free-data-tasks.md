@@ -23,6 +23,8 @@ platform_requirement:
 - ios
 geo_restriction:
 - GLOBAL
+vowifi: n/a
+has_number: false
 start: ''
 end: '2026-11-27'
 conditions: 需 WhatsApp 或可收短信的号码注册；一条 eSIM 通用于所有支持国家，装过一次就不能重发；免费档限速 512kbps，任务数按目的地不同。

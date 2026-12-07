@@ -23,6 +23,8 @@ platform_requirement:
 - web
 geo_restriction:
 - GLOBAL
+vowifi: n/a
+has_number: false
 start: ''
 end: ''
 conditions: 仅限新客，一客一次（多渠道申请会被拒）；需邮箱验证码与可用的 eSIM 手机；申请到发放有 12–24 小时审核期。

@@ -18,6 +18,7 @@ kyc_level: none
 funding_requirement: purchase
 geo_restriction:
 - GLOBAL
+vowifi: n/a
 start: '2026-07-01'
 end: '2027-01-01'
 conditions: 仅限首次下单的新账号；一个订单只能用一个码，不能与Airmoney推荐码叠加；用码订单不累积Airmoney；折扣以结账页实际金额为准；官方可在滥用或多账号时撤销代码。

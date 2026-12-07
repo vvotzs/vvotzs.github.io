@@ -26,6 +26,7 @@ geo_restriction:
 - TH
 - TW
 - VN
+vowifi: n/a
 start: '2026-11-16'
 end: '2026-12-31'
 conditions: 仅限台湾、泰国、马来西亚、越南居住的Klook账户；每账户只能领1次；Data Bank数据必须叠加在购买的合格eSIM上，不能单独当免费eSIM；不能与优惠码/券同单叠加；本国/本市场eSIM不可用；阿根廷、文莱、中南美、关岛、马尔代夫、蒙古等目的地不支持。

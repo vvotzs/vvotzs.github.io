@@ -24,6 +24,8 @@ platform_requirement:
 - ios
 geo_restriction:
 - GLOBAL
+vowifi: n/a
+has_number: false
 start: ''
 end: ''
 conditions: 从未在 LocalPay 付过款的新客（充值不算付款）；需证件+自拍 KYC 与至少$1余额；每账户一张；仅越南、印尼、菲律宾三选一；纯流量无号码；删档不可重装。

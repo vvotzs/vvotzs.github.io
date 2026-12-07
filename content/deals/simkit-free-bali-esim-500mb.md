@@ -20,6 +20,8 @@ platform_requirement:
 - web
 geo_restriction:
 - ID
+vowifi: n/a
+has_number: false
 start: '2026-11-10'
 end: '2026-11-13'
 conditions: 每人/每台设备限一份，试点名额发完即止；需解锁且支持 eSIM 的手机；纯流量、无号码，只能在印尼用；7 天从在印尼首次联网起算。

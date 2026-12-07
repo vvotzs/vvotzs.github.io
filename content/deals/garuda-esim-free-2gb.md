@@ -20,6 +20,7 @@ platform_requirement:
 - ios
 geo_restriction:
 - GLOBAL
+vowifi: n/a
 start: '2026-10-01'
 end: ''
 conditions: 需有Garuda Indonesia有效机票订单（以领取页校验为准，可能需订单号/PNR，待核实）；新用户一次；eSIM兼容且未锁网；安装需Wi-Fi，抵达后开启数据漫游。

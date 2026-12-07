@@ -24,6 +24,8 @@ platform_requirement:
 - web
 geo_restriction:
 - GLOBAL
+vowifi: n/a
+has_number: false
 start: '2026-11-19'
 end: '2026-12-03'
 conditions: 须在Ubigi官网或App下单，并在结账页填入BLACKFRIDAY；仅指定Unlimited数据套餐参与，单码限一单；自备支持eSIM且未锁网的手机；最终折扣以结账页金额为准。

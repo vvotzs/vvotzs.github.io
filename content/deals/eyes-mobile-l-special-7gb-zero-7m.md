@@ -24,6 +24,23 @@ platform_requirement:
 - ios
 geo_restriction:
 - KR
+vowifi: unknown
+has_number: true
+phone_number: '+82'
+cn_roaming: false
+free_sms_roam: unknown
+long_term_keep: true
+annual_keep_cost: 7个月0韩元，之后20,400韩元/月（≈¥105/月）
+annual_keep_cost_en: Free for 7 months, then KRW 20,400/month
+online_activation: cloud
+local_kyc: true
+euicc_compat: unknown
+euicc_note: 官方未公布第三方eUICC写入限制。
+euicc_note_en: No third-party eUICC restriction published.
+comm_note: LTE（LG U+ 网），7GB高速后限速1Mbps，부가통화300分钟；eSIM/유심卡费全免；海外使用按roaming另计费，不是漫游套餐。
+comm_note_en: LTE on LG U+ with 1Mbps after the 7GB; 300 included call minutes; eSIM and USIM fees are waived; overseas use is billed as separate roaming, not a travel plan.
+comm_source: uplusmvno.com 商品页 2026-12-03
+comm_verified: '2026-12-03'
 start: '2026-12-01'
 end: '2026-12-07'
 conditions: 需韩国本人认证与本人名义号码，外国人需外国人登录证；开通后90天内须有语音15分钟或数据100MB以上使用，否则折扣可能失效；换套餐、改名、暂停或解约即失去折扣与赠品；已是아이즈모바일LG U+网用户不能转入此促销。

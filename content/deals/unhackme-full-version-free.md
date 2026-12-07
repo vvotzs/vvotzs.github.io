@@ -22,6 +22,7 @@ platform_requirement:
 - windows
 geo_restriction:
 - DE
+vowifi: n/a
 start: '2026-12-05'
 end: '2026-12-07'
 conditions: 需在 Snapfrog 活动页注册（姓名+邮箱，德语页面）；授权仅私人使用；不可重装与升级；活动页写只到 2026-12-07。

@@ -21,6 +21,7 @@ phone_requirement: local_number
 funding_requirement: paid_plan
 geo_restriction:
 - JP
+vowifi: n/a
 start: '2026-11-05'
 end: ''
 conditions: 须在活动期内申请5/10/15/25/35GB音声SIM或音声eSIM并完成开通；开通后保持同一容量档到特典结束，中途改容量、改数据/SMS专用或解约即失去折扣（SIM⇄eSIM形状变更可继续）；25GB用本活动后不能叠加25ギガプランお試し割；BIC SIM、JALモバイル渠道与在用ギガプラン的单纯容量变更不适用。

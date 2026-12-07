@@ -22,6 +22,7 @@ platform_requirement:
 - ios
 geo_restriction:
 - GLOBAL
+vowifi: n/a
 start: ''
 end: ''
 conditions: 需持Visa卡（借记/信用卡视发卡行），并在App内用卡号验证；须为GigSky新用户；流量在覆盖国落地连网后自动激活，须在有效期内用完；同一卡/同一用户只能领一次；卡关闭或失效时权益可能收回；不含本国、邮轮、机上与海上网络。

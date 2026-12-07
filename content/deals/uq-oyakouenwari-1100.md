@@ -20,6 +20,24 @@ residency_requirement: local_resident
 funding_requirement: paid_plan
 geo_restriction:
 - JP
+vowifi: unknown
+has_number: true
+phone_number: '+81'
+cn_roaming: true
+free_sms_roam: true
+long_term_keep: true
+annual_keep_cost: 月租 3,828 日元起（≈¥175/月）
+annual_keep_cost_en: From JPY 3,828/month
+online_activation: cloud
+local_kyc: true
+euicc_compat: unknown
+euicc_note: 日本运营商普遍有 EID 白名单（社区资料），本条未见逐条实测。
+euicc_note_en: Japanese carriers generally use EID whitelists; no per-brand test found.
+euicc_source: iecho.cc（2025-02 更新）
+comm_note: 同 UQ mobile：中国漫游可通话/短信，SMS 受信免费；VoWiFi 无官方页面。
+comm_note_en: 'Same as UQ mobile: China roaming for voice and SMS with free inbound SMS; no official VoWiFi page.'
+comm_source: uqwimax.jp/mobile/plan/option/global/ 2026-11-21
+comm_verified: '2026-11-21'
 start: '2026-11-19'
 end: ''
 conditions: 受付2026-11-19起、结束时间未公布；须新办/转网/改套餐到対象料金プラン；组内需有5–18岁成员；1回线仅1次；与「5GB以下利用割」不叠加（親子応援割优先）；月末办理可能延后适用。

@@ -25,6 +25,25 @@ platform_requirement:
 - web
 geo_restriction:
 - GLOBAL
+vowifi: n/a
+vowifi_note: 纯流量卡无号码，无法注册 Wi-Fi Calling。
+has_number: false
+phone_number: ''
+cn_roaming: true
+free_sms_roam: false
+long_term_keep: false
+annual_keep_cost: ''
+annual_keep_cost_en: ''
+online_activation: cloud
+local_kyc: false
+euicc_compat: unknown
+euicc_note: 官网未提第三方实体 eUICC（eSTK／9eSIM）能否写入，社区暂无实测。
+euicc_note_en: The official pages do not say whether a third-party physical eUICC (eSTK, 9eSIM) can hold the profile, and no community test was found.
+euicc_source: 无（未找到实测）
+comm_note: 纯流量 eSIM，无号码；免费的试用已下线，但同平台的亚洲包仍含中国内地（China Unicom / China Telecom）且可先买后装、落地首次连网才计时，故标为大陆可用（按现售付费套餐口径）。
+comm_note_en: Data-only eSIM with no number; the free trial is gone, but the platform's Asia plan still covers mainland China through China Unicom and China Telecom and can be installed before travel with the clock starting at the first connection, so it is marked usable in mainland China on the current paid-plan basis.
+comm_source: simlocal.com/esim/sim-local/asia-1-gb-for-3-days/ESFX-1705-SL1（2026-12-03）
+comm_verified: '2026-12-03'
 start: ''
 end: '2026-05-06'
 conditions: 免费试用已在 2026-05-06 结束，本条不再有任何领取方式，只作记录与查档；要买它的付费套餐则按正常流程下单（邮箱收安装信息，不需要当地身份），手机需支持 eSIM 且未锁网。

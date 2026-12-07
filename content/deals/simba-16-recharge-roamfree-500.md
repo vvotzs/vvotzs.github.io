@@ -24,6 +24,8 @@ platform_requirement:
 - web
 geo_restriction:
 - SG
+vowifi: unknown
+has_number: true
 start: ''
 end: ''
 conditions: 需已开通SIMBA移动套餐（含商务与纯数据卡）；充值金额必须正好S$16，充$18或以上、或走新签/续费都不算；同一时间只能有一张500 Pack生效，换套餐或销号当日失效。

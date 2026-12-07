@@ -25,6 +25,21 @@ platform_requirement:
 - web
 geo_restriction:
 - US
+vowifi: unknown
+has_number: true
+phone_number: '+1'
+cn_roaming: unknown
+free_sms_roam: unknown
+long_term_keep: true
+annual_keep_cost: $225/年（年付同价自动续）
+annual_keep_cost_en: USD 225 a year (the discounted annual rate renews automatically)
+online_activation: cloud
+local_kyc: false
+euicc_compat: unknown
+comm_note: 美国本地号，可携号转入；无限流量但热点限15Mbps；美加墨漫游包含，其他地区走Global Pass（年付送24天）。
+comm_note_en: US number with port-in; unlimited data but hotspot capped at 15Mbps; roaming in Mexico and Canada is included, elsewhere it uses Global Pass (24 days a year on the annual plan).
+comm_source: Visible官方plans/annual与visible.com/plans（2026-11-27）+ visible.com/globalpass（140国、每天2GB后降3G）
+comm_verified: '2026-11-27'
 start: ''
 end: ''
 conditions: 仅限新用户；年付不参加HOLIDAYHACK；一次付清、激活后不退款；降档或停服则优惠终止；年付价含税费；美国境外下单与激活容易被风控。

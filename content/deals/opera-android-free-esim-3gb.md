@@ -30,6 +30,7 @@ geo_restriction:
 - PL
 - SE
 - US
+vowifi: n/a
 start: '2026-09-29'
 end: ''
 conditions: 必须是从Google Play安装的Opera for Android（Opera Mini、Opera GX手机版不行），Android 10以上，手机支持eSIM且未锁网；免费3GB只发给上述11个国家/地区定位的用户；一台手机一张eSIM；目的地须在47地名单内。

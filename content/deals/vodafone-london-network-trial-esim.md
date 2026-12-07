@@ -21,6 +21,22 @@ platform_requirement:
 - web
 geo_restriction:
 - GB
+vowifi: unknown
+vowifi_note: 官方只对正式 Pay as you go Plus 套餐说明 Wi-Fi Calling，试用套餐未单独说明
+has_number: true
+phone_number: '+44'
+cn_roaming: false
+free_sms_roam: false
+long_term_keep: false
+online_activation: cloud
+local_kyc: false
+euicc_compat: unknown
+euicc_note: 社区建议用一次性小白卡承接以免主力机 EID 被封；Vodafone UK 系配置写入空白 eUICC 常与 ARA-M 冲突（同门 VOXI 条目有记录），未逐卡实测，按 unknown 处理。
+euicc_note_en: The community advises writing the profile to a disposable blank eUICC so the main phone's EID is not banned. Vodafone UK profiles often clash with ARA-M on blank cards (as noted on the VOXI entry), with no per-card test, so this stays unknown.
+comm_note: 试用 eSIM 自带一个 +44 英国号码，可收短信；试用期内不能漫游，在英国以外不能通话或收发短信；官方未对试用套餐单独说明 VoWiFi，按 unknown 处理；号码随 7 天试用结束回收，不能保号。
+comm_note_en: The trial eSIM comes with its own +44 UK number that can receive texts. Roaming is not allowed during the trial, so calls and texts do not work outside the UK. Vodafone does not document Wi-Fi Calling for the trial plan specifically, so it is marked unknown. The number is recycled when the 7-day trial ends and cannot be kept.
+comm_source: Vodafone 官方新闻稿注脚（50GB / 500 分钟 / 500 条，英国境内、7 天、需伦敦定位）+ network-trial-april-2025.pdf 第 4、10 条
+comm_verified: '2026-11-22'
 start: '2025-05-06'
 end: '2026-09-30'
 conditions: 【已结束归档】下单须定位伦敦；须是Vodafone新客户、邮箱没用过其试用或账号；每设备一次；联系号码不能用VOXI/Vodafone号；需eSIM机型且未锁网；7天试用不能漫游；每日名额上限，表单8:00–22:00。

@@ -21,6 +21,11 @@ platform_requirement:
 - ios
 geo_restriction:
 - GB
+vowifi: 'true'
+vowifi_note: 社区反馈靠 Wi-Fi Calling 可在境外激活，2026 下半年通道时好时坏
+has_number: true
+free_sms_roam: true
+long_term_keep: true
 start: ''
 end: '2026-07-31'
 conditions: 【归档】必须用英国手机号注册登录；每设备/每账号限领1次；激活须在内地以外；1年内激活、20GB有效28天；号码只能收短信；限量补货先到先得。

@@ -23,6 +23,21 @@ platform_requirement:
 - web
 geo_restriction:
 - VN
+vowifi: unknown
+has_number: true
+phone_number: '+84'
+cn_roaming: false
+free_sms_roam: false
+long_term_keep: false
+annual_keep_cost: 免费 24 小时后按套餐充值，无免费续期
+annual_keep_cost_en: After the free 24 hours you top up a paid pack; no free renewal
+online_activation: partial
+local_kyc: true
+euicc_compat: unknown
+comm_note: 免费档只给数据，本地号可收短信；打电话与发短信要买 FR10/FR30。
+comm_note_en: The free tier is data only; the local number can receive SMS, while calls and outgoing texts need an FR10/FR30 add-on.
+comm_source: mobifone.vn/travel + vietnamtravelesim.com（2026-10-25 实读）
+comm_verified: '2026-11-27'
 start: ''
 end: ''
 conditions: 需护照号与 e-visa 申请号（无 e-visa 走机场扫码并拍照核验）；落地后拨 900 激活；24 小时内未完成注册会被暂停；一护照仅一张。

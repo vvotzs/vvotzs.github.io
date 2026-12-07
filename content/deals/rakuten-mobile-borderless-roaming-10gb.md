@@ -25,6 +25,25 @@ platform_requirement:
 - android
 geo_restriction:
 - JP
+vowifi: unknown
+vowifi_note: 官方未宣传 VoWiFi；Rakuten Link 是 App 通话，不等于运营商 VoWiFi。
+has_number: true
+phone_number: '+81'
+cn_roaming: false
+free_sms_roam: false
+long_term_keep: true
+annual_keep_cost: 最強プラン月费 ¥1,078 起（含漫游 10GB）
+annual_keep_cost_en: From JPY 1,078 a month for the Saikyo Plan (includes 10 GB roaming)
+online_activation: partial
+local_kyc: true
+euicc_compat: unknown
+euicc_note: 未找到第三方实体 eUICC（eSTK/9eSIM）写入实测。
+euicc_note_en: No test of writing the profile to a third-party physical eUICC (eSTK, 9eSIM) was found.
+euicc_source: 无（未找到实测）
+comm_note: 日本 Rakuten 本地号，海外漫游含 10GB/月高速数据；不漫游中国大陆（中国不在其漫游覆盖内）。
+comm_note_en: A Japanese Rakuten number with 10 GB a month of high-speed roaming abroad; it does not roam in mainland China, which is not in the roaming list.
+comm_source: corp.mobile.rakuten.co.jp/news/press/2026/1201_01（2026-12-03）
+comm_verified: '2026-12-03'
 start: '2026-12-01'
 end: ''
 conditions: 需日本手机号与在留资格办 Rakuten 最強プラン（含数据型）或最強U-NEXT；无需申请自动适用；10GB 上限、超出降速；机内漫游视航司、机型与电波；Rakuten Link 需出境前初始化。

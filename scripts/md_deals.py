@@ -41,6 +41,21 @@ COSTS = ("真正免费", "免费试用", "需要充值", "需要交易量", "需
 NEED = ("value", "cost", "highlight", "regions", "conditions", "risk")  # 缺了会让整站构建停下
 KYC = ("none", "cn_ok", "cn_ok_extra", "foreign_only")  # 与 build_site.kyc_fact 一致
 IDENTITY, RESIDENCY, PHONE, FUNDING = IDENTITY_LABELS, RESIDENCY_LABELS, PHONE_LABELS, FUNDING_LABELS
+# 通信参数：选项字段（值 → 允许集合）、按布尔存的字段、自由文本字段（2026-12-08 进表单）
+COMM_CHOICE = {
+    "vowifi": ("true", "false", "unknown", "n/a", "yes"),
+    "has_number": ("true", "false"),
+    "cn_roaming": ("true", "false", "unknown"),
+    "free_sms_roam": ("true", "false", "unknown"),
+    "long_term_keep": ("true", "false", "unknown"),
+    "local_kyc": ("true", "false"),
+    "online_activation": ("cloud", "partial", "on_site", "on_arrival", "web", "sim", "pre_registration", "unknown"),
+    "euicc_compat": ("works", "partial", "blocked", "whitelist", "unknown"),
+}
+COMM_BOOL = {"has_number", "cn_roaming", "free_sms_roam", "long_term_keep", "local_kyc"}
+COMM_TEXT = ("vowifi_note", "vowifi_note_en", "phone_number", "annual_keep_cost", "annual_keep_cost_en",
+             "euicc_note", "euicc_note_en", "euicc_source", "comm_note", "comm_note_en", "comm_source", "comm_verified",
+             "caution_badge", "caution_badge_en")  # 风控小徽标也按「写了才覆盖」处理
 ID_RE = re.compile(r"^[a-z0-9][a-z0-9-]{2,63}$")  # 3–64 字符，与 build_site._ID_RE 同一规则（2026-12-06 第三轮复检 3.4）
 
 
@@ -181,6 +196,19 @@ def load_md_deals() -> list[tuple[dict, dict, dict]]:
                 zh[k] = int(flag) if k == "utility" else flag
         if _s(meta.get("kyc_note")):
             zh["kyc_note"] = _s(meta.get("kyc_note"))
+        # 通信参数（2026-12-08 进表单）：md 里写了才覆盖，没写沿用 deals.json；
+        # 选项留空 = 不改。类型与 build_site.esim_comm_facts / vowifi_fact 读取的一致。
+        for k, ok in COMM_CHOICE.items():
+            if k not in meta or _s(meta.get(k)) == "":
+                continue
+            v = _s(meta.get(k)).lower()
+            if v not in ok:
+                print(f"! {p.name}：{k} 不在选项内（{v}），未写入", file=sys.stderr)
+                continue
+            zh[k] = {"true": True, "false": False}.get(v, v) if k in COMM_BOOL else v
+        for k in COMM_TEXT:
+            if k in meta:
+                zh[k] = _s(meta.get(k))
         for k in ("platform_requirement", "geo_restriction"):
             if meta.get(k) not in (None, "", []) and not isinstance(meta.get(k), list):
                 # CMS 误存成单个字符串时不逐字拆开、悄悄变空，先提示（2026-12-08 审计）

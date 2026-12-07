@@ -22,6 +22,7 @@ platform_requirement:
 - ios
 geo_restriction:
 - AE
+vowifi: n/a
 start: ''
 end: ''
 conditions: 仅限入境阿联酋的游客，18岁以上，持有效护照与入境章/签证；同一护照最多2张du卡；数据仅限阿联酋本地；需eSIM兼容且未锁网手机；须在阿联酋境内激活。

@@ -24,6 +24,25 @@ platform_requirement:
 - ios
 geo_restriction:
 - IN
+vowifi: 'true'
+vowifi_note: 国际漫游不可用
+vowifi_note_en: not available on international roaming
+has_number: true
+phone_number: '+91'
+cn_roaming: true
+free_sms_roam: true
+long_term_keep: true
+annual_keep_cost: ₹499/月起（₹5,988/年）
+annual_keep_cost_en: From INR 499/month (INR 5,988/year)
+online_activation: cloud
+local_kyc: true
+euicc_compat: unknown
+euicc_note: 未查到实体 eUICC 写入实测。
+euicc_note_en: No third-party eUICC test found.
+comm_note: Airtel 官方 Wi-Fi Calling 支持但不适用于国际漫游；免费漫游覆盖 180+ 目的地且含免费收短信。
+comm_note_en: Airtel's official Wi-Fi Calling page excludes international roaming; the free roaming pack covers 180+ destinations with free inbound SMS.
+comm_source: airtel.in/wifi-calling/faqs + 2026-10-07 新闻稿 2026-11-21
+comm_verified: '2026-11-21'
 start: '2026-10-08'
 end: ''
 conditions: 需为Airtel印度后付费用户（新办或从预付升级）；每年一次；5天有效，需自行在App激活；家庭套餐成员各享一份；漫游包只覆盖Airtel合作网络。

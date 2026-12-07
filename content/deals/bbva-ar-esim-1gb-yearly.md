@@ -22,6 +22,7 @@ platform_requirement:
 - ios
 geo_restriction:
 - AR
+has_number: false
 start: '2026-11-10'
 end: ''
 conditions: 须是 BBVA 阿根廷 App 用户；赠送额度为每年 1GB；到目的地后要在手机里开数据漫游；超出部分在 App 内按价加购（1GB 到 20GB）。

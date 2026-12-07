@@ -23,6 +23,7 @@ platform_requirement:
 - web
 geo_restriction:
 - GLOBAL
+vowifi: n/a
 start: '2026-09-01'
 end: '2027-08-31'
 conditions: 必须是乘该航司国际航班入境越南的旅客，退票/无效订座/作弊不适用；同一护照30天内只能领1张；需eKYC上传护照页与本人照片；设备须解锁且支持eSIM；24小时或5GB先到先停；加购部分自费。

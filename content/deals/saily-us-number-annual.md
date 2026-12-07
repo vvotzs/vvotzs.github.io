@@ -23,6 +23,7 @@ platform_requirement:
 - ios
 geo_restriction:
 - GLOBAL
+vowifi: 'false'
 start: ''
 end: ''
 conditions: 需在Saily App内购买；月付$0.99起或年付$11.99（以App实时价为准）；收短信免费，发短信与通话另买包；购买后须完成护照/证件+人脸KYC；号码不含流量；订阅中断即失去号码；部分平台识别为VoIP。

@@ -48,6 +48,8 @@ geo_restriction:
 - GB
 - US
 - VN
+vowifi: n/a
+has_number: false
 start: ''
 end: ''
 conditions: 已到达目的地国境内才可领；必须用SimFuse App且用社交账号登录（纯邮箱不算）；需绑定卡或Apple/Google Pay完成验证（不扣款）；每人一次、不可转赠，一个账号绑定一个目的地；批次限量，随时可能售罄；不含通话短信，纯流量。

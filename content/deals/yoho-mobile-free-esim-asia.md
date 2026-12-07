@@ -24,6 +24,8 @@ platform_requirement:
 - ios
 geo_restriction:
 - GLOBAL
+vowifi: n/a
+has_number: false
 start: ''
 end: '2026-12-03'
 conditions: 仅限新用户，每人限领一次；须在 App 内领取，网页不发放；免费额度只对应单一目的地；马来 300MB 限新加坡号码登录账号。

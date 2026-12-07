@@ -21,6 +21,7 @@ platform_requirement:
 - ios
 geo_restriction:
 - GLOBAL
+vowifi: n/a
 start: '2025-01-01'
 end: ''
 conditions: 仅限首次购买；月付套餐不参与；不能与UbiCoins同用；邀请奖励条款因地区而变。

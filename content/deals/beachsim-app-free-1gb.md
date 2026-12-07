@@ -24,6 +24,7 @@ platform_requirement:
 - ios
 geo_restriction:
 - GLOBAL
+vowifi: n/a
 start: ''
 end: ''
 conditions: 需下载官方App领取；新用户限制、每账号/设备次数、是否需绑卡官方均未写明（待核实）。

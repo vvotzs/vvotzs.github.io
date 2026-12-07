@@ -21,6 +21,7 @@ platform_requirement:
 - web
 geo_restriction:
 - GLOBAL
+vowifi: n/a
 start: ''
 end: ''
 conditions: 注册免绑卡但要用户名＋邮箱＋密码并过人机验证；只能 IPv6，要 IPv4 另付 €1.50/月；容器不是完整虚拟机，不能自定义内核；250GB/月流量、25% vCPU，只够小站与机器人。

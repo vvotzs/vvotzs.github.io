@@ -21,6 +21,7 @@ platform_requirement:
 - ios
 geo_restriction:
 - JP
+has_number: false
 start: '2026-10-25'
 end: '2027-03-27'
 conditions: 期间往返新潟＝首尔（仁川）线；出发当天在新潟机场大韩航空柜台申请，无需事先报名；先到先得 1,000 名；须先注册 eSIM square 会员（游客购买不适用）；券不可转让或转卖。

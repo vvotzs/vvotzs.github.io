@@ -21,6 +21,23 @@ phone_requirement: local_number
 funding_requirement: existing_card
 geo_restriction:
 - MM
+vowifi: unknown
+has_number: true
+phone_number: '+95'
+cn_roaming: false
+free_sms_roam: false
+long_term_keep: true
+annual_keep_cost: 按套餐充值（MPT 预付）
+annual_keep_cost_en: Per plan top-up (MPT prepaid)
+online_activation: on_site
+local_kyc: true
+euicc_compat: unknown
+euicc_note: 未查到实体 eUICC 写入实测。
+euicc_note_en: No third-party eUICC test found.
+comm_note: 仅缅甸本地在网用户活动，无中国漫游与 VoWiFi。
+comm_note_en: An on-net Myanmar promotion only, with no China roaming or VoWiFi.
+comm_source: mpt.com.mm Po Pyaw Po Ya 页面 2026-11-21
+comm_verified: '2026-11-21'
 start: '2026-11-01'
 end: '2027-01-31'
 conditions: 仅MPT GSM/WCDMA预付费在网用户；需*7711#免费登记一次；只算PAYG本地通话、单通≥5分钟；流量2天有效、可合并顺延；语音套餐余额未用完前不计入；缅甸本地使用，不支持中国大陆漫游；后付费、CDMA、Base Tariff与非在网用户不参加。

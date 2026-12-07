@@ -22,6 +22,7 @@ platform_requirement:
 - ios
 geo_restriction:
 - GLOBAL
+vowifi: n/a
 start: ''
 end: ''
 conditions: 需EuroBonus账户并在SAS App登录；只对「符合条件（eligible）」的SAS机票发放，官方未定义哪些订单合格，首发以欧盟以外机票为主；免费部分只有2天，后续加购自费；纯数据卡，原号码保留；安装需Wi-Fi。

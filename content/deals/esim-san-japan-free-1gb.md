@@ -19,6 +19,7 @@ platform_requirement:
 - web
 geo_restriction:
 - JP
+vowifi: n/a
 start: ''
 end: '2026-12-31'
 conditions: 每人限一次；只限「日本eSIM 1GB/1日」，1GB/3日及海外目的地套餐不适用；必须在结账页输入LINE取到的折扣码，未输入不返款；需能收到esim-san.jp邮件（运营商邮箱要解域名限制）；活动期写到2026-12-31，随时可能提前结束。

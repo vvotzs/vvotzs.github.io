@@ -20,6 +20,7 @@ platform_requirement:
 - ios
 geo_restriction:
 - GLOBAL
+vowifi: n/a
 start: '2025-10-28'
 end: ''
 conditions: 需持有效菲航国际航班订单（不限舱位与目的地）；邮箱注册Kolet或用促销码FLYPAL；每人只能领一次1GB；领取后7天内必须激活，激活后48小时有效；仅数据无号码；手机须支持eSIM且未锁网；大陆漫游可用但国行iPhone多数不支持eSIM。

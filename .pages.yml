@@ -907,6 +907,12 @@ content:
             - { value: normal, label: 正常 }
             - { value: disputed, label: 有争议 }
             - { value: poor, label: 差 }
+      - name: caution_badge
+        label: 风控提示徽标（可选，例：谨慎使用第三方机器人；详情页和分类页卡片显示，首页不显示）
+        type: string
+      - name: caution_badge_en
+        label: 风控提示徽标（英文）
+        type: string
       - name: highlight
         label: 一句话亮点（卡片和搜索描述都用它）
         type: text
@@ -1003,6 +1009,113 @@ content:
         pattern:
           regex: "^-?[A-Z]{2,6}$"
           message: 大写国家代码，如 US、JP、GLOBAL，排除加 -
+      - name: vowifi
+        label: 通信 · VoWiFi（eSIM 详情页显示；非 eSIM 选「不适用」或留空）
+        type: select
+        options:
+          values:
+            - { value: "true", label: 运营商支持 }
+            - { value: "false", label: 不支持 }
+            - { value: "unknown", label: 未确认 }
+            - { value: "n/a", label: 不适用 }
+      - name: vowifi_note
+        label: 通信 · VoWiFi 补充说明（括号里显示，可选）
+        type: string
+      - name: vowifi_note_en
+        label: 通信 · VoWiFi 补充说明（英文）
+        type: string
+      - name: has_number
+        label: 通信 · 有无号码（选「否」则下面的号码类参数都不显示）
+        type: select
+        options:
+          values:
+            - { value: "true", label: 有号码 }
+            - { value: "false", label: 纯流量无号码 }
+      - name: phone_number
+        label: 通信 · 号码前缀（例：+44；不填显示「有」）
+        type: string
+      - name: cn_roaming
+        label: 通信 · 大陆漫游
+        type: select
+        options:
+          values:
+            - { value: "true", label: 是 }
+            - { value: "false", label: 否 }
+            - { value: "unknown", label: 未确认 }
+      - name: free_sms_roam
+        label: 通信 · 大陆免费收短信
+        type: select
+        options:
+          values:
+            - { value: "true", label: 是 }
+            - { value: "false", label: 否 }
+            - { value: "unknown", label: 未确认 }
+      - name: long_term_keep
+        label: 通信 · 可长期保号
+        type: select
+        options:
+          values:
+            - { value: "true", label: 是 }
+            - { value: "false", label: 否 }
+            - { value: "unknown", label: 未确认 }
+      - name: annual_keep_cost
+        label: 通信 · 年保号成本（例：约 £0.20/年）
+        type: string
+      - name: annual_keep_cost_en
+        label: 通信 · 年保号成本（英文）
+        type: string
+      - name: online_activation
+        label: 通信 · 开通方式
+        type: select
+        options:
+          values:
+            - { value: "cloud", label: 云开（线上） }
+            - { value: "partial", label: 部分线上 }
+            - { value: "on_site", label: 需到店 }
+            - { value: "on_arrival", label: 需落地 }
+            - { value: "web", label: 网页开通（不显示） }
+            - { value: "sim", label: 实体卡（不显示） }
+            - { value: "pre_registration", label: 预登记（不显示） }
+            - { value: "unknown", label: 未确认（不显示） }
+      - name: local_kyc
+        label: 通信 · 当地实名
+        type: select
+        options:
+          values:
+            - { value: "true", label: 需要 }
+            - { value: "false", label: 不需要 }
+      - name: euicc_compat
+        label: 通信 · 实体 eUICC 写入
+        type: select
+        options:
+          values:
+            - { value: "works", label: 可写入 }
+            - { value: "partial", label: 写入不兼容 }
+            - { value: "blocked", label: 会被拒 }
+            - { value: "whitelist", label: 需 EID 白名单 }
+            - { value: "unknown", label: 未确认 }
+      - name: euicc_note
+        label: 通信 · eUICC 说明（内部备注，页面不显示）
+        type: string
+      - name: euicc_note_en
+        label: 通信 · eUICC 说明（英文，内部备注）
+        type: string
+      - name: euicc_source
+        label: 通信 · eUICC 出处（内部备注）
+        type: string
+      - name: comm_note
+        label: 通信 · 参数备注（内部，页面不显示）
+        type: text
+      - name: comm_note_en
+        label: 通信 · 参数备注（英文，内部）
+        type: text
+      - name: comm_source
+        label: 通信 · 参数出处（官网页面 + 日期）
+        type: string
+      - name: comm_verified
+        label: 通信 · 参数核验日
+        type: date
+        default: ""
       - name: start
         label: 开始日期（可选）
         type: date

@@ -22,6 +22,24 @@ platform_requirement:
 - web
 geo_restriction:
 - DE
+vowifi: 'true'
+has_number: true
+phone_number: '+49'
+cn_roaming: unknown
+free_sms_roam: unknown
+long_term_keep: true
+annual_keep_cost: 0 月租；保号口径待核实（超 90 天未使用可被停卡，何为「使用」官方未列明）
+annual_keep_cost_en: No monthly fee; keep-alive terms to be verified (a line unused for more than 90 days can be terminated, and what counts as use is not officially listed)
+online_activation: cloud
+local_kyc: true
+euicc_compat: unknown
+euicc_note: 跑 Vodafone 德国网，社区没有 CallYa 写卡实测，实体 eUICC 兼容性未确认。
+euicc_note_en: Runs on Vodafone Germany; no CallYa test on a physical eUICC was found, so compatibility is unconfirmed.
+euicc_source: 无（未找到实测）
+comm_note: 官方页写明含 WiFi Calling，欧盟漫游与德国境内同价；中国大陆漫游资费与收短信是否免费未核实。
+comm_note_en: The official page includes Wi-Fi Calling and charges EU roaming at German rates; mainland China roaming rates and whether incoming SMS are free are unverified.
+comm_source: vodafone.de/freikarten/callya-classic（2026-12-05）
+comm_verified: '2026-12-05'
 start: ''
 end: ''
 conditions: 下单后30天内完成德国法定实名（eID、视频认证用身份证或护照、POSTIDENT自拍Auto-ID或邮局）；首次充值后才能使用；外国护照视频认证能否通过、下单是否需德国地址待核实；超90天未使用可被停卡。

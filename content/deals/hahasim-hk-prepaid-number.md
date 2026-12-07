@@ -24,6 +24,22 @@ platform_requirement:
 - ios
 geo_restriction:
 - HK
+vowifi: unknown
+vowifi_note: 官方未宣传 VoWiFi，社区也没找到大陆可用的实测
+vowifi_note_en: No Wi-Fi Calling is advertised and no mainland test was found
+has_number: true
+phone_number: '+852'
+cn_roaming: true
+free_sms_roam: true
+long_term_keep: true
+annual_keep_cost: HK$10/年（充值，App 常见最低档为 HK$20）
+annual_keep_cost_en: HKD 10 a year by top-up (the app often starts at HKD 20)
+online_activation: sim
+local_kyc: false
+comm_note: 大陆漫游：收短信免费、发 HK$3.5/条、接听 HK$8/分钟、打回香港 HK$8/分钟、打大陆 HK$6/分钟；内地日包常见 HK$10/天。 2026-12-03 Zov 破例批准：纯实体卡（不能云开）仍挂「大陆可用」绿章，理由是大中华区线下可买到、插卡即用，且大陆漫游收短信免费。
+comm_note_en: 'Mainland roaming: incoming SMS free, outgoing SMS HKD 3.5, incoming calls HKD 8 a minute, calls to Hong Kong HKD 8 a minute, calls to the mainland HKD 6 a minute; mainland day passes commonly HKD 10 a day.'
+comm_source: haha TRAVEL App 资费页与丰泽商品页（2026-11 社区逐条转述）+ 优哥跨境 2026-09-26
+comm_verified: '2026-11-22'
 start: ''
 end: ''
 conditions: 在丰泽或3HK渠道买实体卡（HK$50，含HK$50余额），包装最后启用日期前首次插卡；保号须每12个月充值≥HK$10，买流量包不算；仅香港本地服务需实名，纯大陆漫游可免；官方不提供eSIM，手机须有无锁实体卡槽；号码随机不能选号。

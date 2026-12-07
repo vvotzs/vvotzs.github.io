@@ -22,6 +22,25 @@ platform_requirement:
 - web
 geo_restriction:
 - HK
+vowifi: 'true'
+vowifi_note: 仅香港境内
+vowifi_note_en: Hong Kong only
+has_number: true
+phone_number: '+852'
+cn_roaming: true
+free_sms_roam: true
+long_term_keep: true
+annual_keep_cost: 约 HK$60/年（社区口径，增值延期，最低 HK$20/次）
+annual_keep_cost_en: About HKD 60/year by community reports; validity extends with a top-up from HKD 20
+online_activation: cloud
+local_kyc: true
+euicc_compat: unknown
+euicc_note: 未查到 SoSIM 逐条写卡实测；香港卡普遍可用第三方 eUICC，但未验证。
+euicc_note_en: No SoSIM-specific write test found; Hong Kong cards usually accept third-party eUICCs, but this is unverified.
+comm_note: 官方 Vo-Wi-Fi 仅限香港境内；官方 FAQ 写明实名后在內地上网卡有效期内可免费接收短信。
+comm_note_en: Official Vo-Wi-Fi works inside Hong Kong only; the official FAQ says registered users receive SMS free abroad while the mainland data card is valid.
+comm_source: sosimhk.com 教學/常見問題/新卡變身 2026-11-21
+comm_verified: '2026-11-21'
 start: ''
 end: ''
 conditions: 全新客户在SoSIM网页商店或微信小程序买eSIM，HK$33起；付款后须在60天内扫码安装并启用；香港本地使用须先实名（审核最长48小时），仅外游数据可不登记；号码有效期120天起，增值≥HK$20或购指定服务可延长；大陆漫游收短信视套餐状态。

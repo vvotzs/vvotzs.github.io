@@ -22,6 +22,7 @@ phone_requirement: local_number
 funding_requirement: paid_plan
 geo_restriction:
 - GB
+vowifi: n/a
 start: ''
 end: ''
 conditions: 英国地址与英国银行卡；新开12个月SIM-only合约，需通过信用检查；半价仅前3个月，2027-02-20起按£9.95（100GB）/£11.95（150GB）计费；中途解约需付剩余月费；EU漫游47国、流量5GB公平使用上限。

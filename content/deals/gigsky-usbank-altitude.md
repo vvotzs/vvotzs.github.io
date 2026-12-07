@@ -22,6 +22,7 @@ platform_requirement:
 - ios
 geo_restriction:
 - US
+vowifi: n/a
 start: '2025-01-01'
 end: '2026-11-30'
 conditions: 需持本人名下且状态正常的 Altitude Connect 卡，并在 GigSky App 里把该卡设为默认支付方式；5GB档已于2026-11-30停止领取；已领5GB须365天内激活；1GB档每卡一次。

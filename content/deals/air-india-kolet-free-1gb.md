@@ -23,6 +23,7 @@ platform_requirement:
 - web
 geo_restriction:
 - GLOBAL
+vowifi: n/a
 start: ''
 end: ''
 conditions: 需先免费注册对应航司常旅客计划（Maharaja Club/Lotusmiles等）；只能走各航司co-branded链接或Kolet App内对应入口；限首次使用Kolet的新用户；免费额度约1GB、2天；纯数据卡、无号码；不能与其它折扣叠加。

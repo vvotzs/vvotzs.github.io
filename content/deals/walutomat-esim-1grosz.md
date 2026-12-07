@@ -23,6 +23,8 @@ platform_requirement:
 - ios
 geo_restriction:
 - PL
+vowifi: n/a
+has_number: false
 start: '2026-08-18'
 end: '2026-11-30'
 conditions: 需注册 Walutomat 账户并通过身份验证（账户状态需可交易）、钱包内有余额；每账户限购 1 个体验包；每个国家限 50 个名额，售完即止。

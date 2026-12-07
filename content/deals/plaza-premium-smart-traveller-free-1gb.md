@@ -24,6 +24,25 @@ platform_requirement:
 - ios
 geo_restriction:
 - GLOBAL
+vowifi: n/a
+vowifi_note: 纯流量卡无号码，无法注册 Wi-Fi Calling。
+has_number: false
+phone_number: ''
+cn_roaming: false
+free_sms_roam: false
+long_term_keep: false
+annual_keep_cost: ''
+annual_keep_cost_en: ''
+online_activation: cloud
+local_kyc: false
+euicc_compat: unknown
+euicc_note: 官网未提第三方实体eUICC（eSTK／9eSIM）能否写入，社区暂无实测。
+euicc_note_en: The official pages do not say whether a third-party physical eUICC (eSTK, 9eSIM) can hold the profile, and no community test was found.
+euicc_source: 无（未找到实测）
+comm_note: 纯流量eSIM，无号码；1GB全球漫游一次性发放，官网未公布覆盖国家，也未见大陆漫游说明。
+comm_note_en: Data-only eSIM with no number; the 1GB global roaming allowance is granted once, the site does not publish the covered countries and says nothing about roaming in mainland China.
+comm_source: plazapremiumlounge.com Smart Traveller 欢迎礼与 eSIM 兑换页（2026-12-02）
+comm_verified: '2026-12-02'
 start: ''
 end: '2026-12-31'
 conditions: 须在2026-12-31（GMT+8）前注册并激活会员；每人一个账号，姓名须与旅行证件一致；每会员只能领一次；须用最新版Smart Traveller App。

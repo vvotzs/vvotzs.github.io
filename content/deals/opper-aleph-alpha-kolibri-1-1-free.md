@@ -21,6 +21,7 @@ platform_requirement:
 - web
 geo_restriction:
 - GLOBAL
+vowifi: n/a
 start: '2026-11-30'
 end: '2026-12-14'
 conditions: 需注册 Opper 账号取得 API key；Bienenelfe 1.1 属 premium 模型，调用前须先加一张卡（不扣最低消费，按 0 计价）；免费期到 2026-12-14 止；模型 id alephalpha/bienenelfe-1.1；输入只支持文本，不支持图片/音频/文件。

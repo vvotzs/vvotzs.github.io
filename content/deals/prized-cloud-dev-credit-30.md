@@ -21,6 +21,7 @@ platform_requirement:
 - web
 geo_restriction:
 - GLOBAL
+vowifi: n/a
 start: ''
 end: ''
 conditions: 每人一次，同邮箱、同 Google/GitHub 账号、同机器、同网络（近 30 天登过别人拿过额度的账号）都会判重，删掉工作区也不重发；免费额度只能开四档小机、同时 1 台；Medium 及以上要付费计划（API 返回 409 tier_unavailable）；非开发用途的长时间满 CPU 会被暂停工作区。

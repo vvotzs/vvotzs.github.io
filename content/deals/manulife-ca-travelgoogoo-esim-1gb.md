@@ -22,6 +22,7 @@ platform_requirement:
 - ios
 geo_restriction:
 - CA
+has_number: false
 start: '2026-10-15'
 end: ''
 conditions: 须购买合资格的 Manulife 加拿大旅行险，投保后按邮件激活；手机须支持 eSIM；1GB 用完要另购（8 折）。

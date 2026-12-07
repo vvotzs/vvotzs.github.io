@@ -32,6 +32,7 @@ geo_restriction:
 - NL
 - NZ
 - US
+vowifi: n/a
 start: ''
 end: ''
 conditions: 仅面向美、英、澳、加、德、西、意、荷、新西兰、法的合资格用户，注册需填这些国家手机号接码（实测Google Voice可过）；必须用Jetpac App安装；不能当国内流量；一人一账户；已有付费套餐要等结束后才能领；换机/重装先联系客服。

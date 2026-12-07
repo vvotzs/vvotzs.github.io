@@ -21,6 +21,24 @@ phone_requirement: local_number
 funding_requirement: paid_plan
 geo_restriction:
 - JP
+vowifi: unknown
+has_number: true
+phone_number: '+81'
+cn_roaming: true
+free_sms_roam: true
+long_term_keep: true
+annual_keep_cost: 月租 3,278 日元起（≈¥150/月）
+annual_keep_cost_en: From JPY 3,278/month
+online_activation: cloud
+local_kyc: true
+euicc_compat: unknown
+euicc_note: 日本运营商普遍有 EID 白名单（社区资料），本条未见逐条实测。
+euicc_note_en: Japanese carriers generally use EID whitelists; no per-brand test found.
+euicc_source: iecho.cc/eSIM 转 SIM 实体卡（2025-02 更新）
+comm_note: Y!mobile 国际漫游含中国，SMS 受信免费（官方）；VoWiFi 未见官方支持页面。
+comm_note_en: Official roaming covers China with free inbound SMS; no official VoWiFi page.
+comm_source: ymobile.jp/service/global_roaming/ 2026-11-21
+comm_verified: '2026-11-21'
 start: ''
 end: ''
 conditions: 必须从指定页面申请并在申办时同时加入データ増量オプション，否则拿不到任何点数；SIM单独合约，须在申办次月末前完成Y!mobile服务初始登录；1回线1次；他社转网不含SoftBank/LINEMO/SoftBank回线MVNO；PayPayポイント不可提现转让，需Yahoo! JAPAN ID与PayPay账号关联；限定券须申办前领取，只对第4个月有效；黑五档须走线上店（店头不适用），第2回线加码仅限本人名下シンプル3 M/L。

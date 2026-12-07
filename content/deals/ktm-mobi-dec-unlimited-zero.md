@@ -23,6 +23,7 @@ platform_requirement:
 - ios
 geo_restriction:
 - KR
+vowifi: n/a
 start: '2026-12-01'
 end: '2026-12-31'
 conditions: 只能从直营店活动页购买；按手机号每人限 1 件，7 款只能选 1 款；9、10、11 月直营店免费活动买过的、或参加过其他合作方免费赠送活动的用户不能买；需韩国手机号＋邮箱验证；只限支持 eSIM 的机型；可能提前结束。

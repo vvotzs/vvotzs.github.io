@@ -23,6 +23,23 @@ platform_requirement:
 - ios
 geo_restriction:
 - QA
+vowifi: unknown
+has_number: true
+phone_number: '+974'
+cn_roaming: true
+free_sms_roam: unknown
+long_term_keep: true
+annual_keep_cost: 按 Hala 充值续期（周期以 Ooredoo 规则为准）
+annual_keep_cost_en: Per Hala recharge cycle (period per Ooredoo rules)
+online_activation: cloud
+local_kyc: true
+euicc_compat: unknown
+euicc_note: 未查到实体 eUICC 写入实测。
+euicc_note_en: No third-party eUICC test found.
+comm_note: 漫游伙伴含中国联通；预付费漫游收短信是否免费官方价目未列明；无 VoWiFi 页面。
+comm_note_en: Roaming partners include China Unicom; whether inbound SMS are free on prepaid roaming is not itemised in the tariff, and there is no VoWiFi page.
+comm_source: ooredoo.qa General Tariff C11-01 + Roaming Rates PDF 2026-11-21
+comm_verified: '2026-11-21'
 start: ''
 end: ''
 conditions: 需新开一条Ooredoo卡塔尔线路并完成实名（卡塔尔身份证或护照，视渠道而定）；300MB与通话仅限卡塔尔本地；3天有效、不累积；需eSIM兼容且未锁网的手机。

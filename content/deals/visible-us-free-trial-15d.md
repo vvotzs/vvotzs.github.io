@@ -22,6 +22,7 @@ platform_requirement:
 - ios
 geo_restriction:
 - US
+vowifi: n/a
 start: ''
 end: ''
 conditions: 仅限从未用过Visible、且过去12个月不是Visible用户的美国新客；须在美国境内用eSIM手机注册；到期不转会直接停，不扣费。

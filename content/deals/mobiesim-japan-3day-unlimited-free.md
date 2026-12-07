@@ -23,6 +23,23 @@ platform_requirement:
 - ios
 geo_restriction:
 - KR
+vowifi: n/a
+has_number: false
+phone_number: ''
+cn_roaming: unknown
+free_sms_roam: unknown
+long_term_keep: false
+annual_keep_cost: 不适用（3天旅行数据包，用完即止）
+annual_keep_cost_en: Not applicable (three-day travel data pack)
+online_activation: cloud
+local_kyc: false
+euicc_compat: unknown
+euicc_note: 官方未公布第三方eUICC写入限制。
+euicc_note_en: No third-party eUICC restriction published.
+comm_note: 纯数据无号码，官方未提供VoWiFi；每日高速1GB后降速继续不限量；购买后180天内发码、发码后90天有效。
+comm_note_en: Data only with no number and no VoWiFi; unlimited at reduced speed after 1GB of daily high-speed data; the voucher is issued within 180 days of purchase and valid for 90 days.
+comm_source: ktmmobile.com 活动页 2026-11-30
+comm_verified: '2026-11-30'
 start: '2026-11-24'
 end: '2026-11-30'
 conditions: 仅限mobi首购会员一次，已领过其他渠道mobi免费福利的不能再领；需在kt M모바일直营店下单并用韩国手机号完成认证；0元商品售完即提前结束；eSIM须支持机型。

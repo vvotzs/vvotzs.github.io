@@ -23,6 +23,24 @@ platform_requirement:
 - ios
 geo_restriction:
 - PH
+vowifi: unknown
+has_number: true
+phone_number: '+63'
+cn_roaming: true
+free_sms_roam: true
+long_term_keep: true
+annual_keep_cost: 首年 ₱99，之后每年 ₱10–20 小额充值
+annual_keep_cost_en: PHP 99 first year, then PHP 10-20 top-ups a year
+online_activation: cloud
+local_kyc: true
+euicc_compat: works
+euicc_note: 9eSIM V3、Xesim 均有写入成功实测；写入后仍要在 DITO App 完成护照实名。
+euicc_note_en: 9eSIM V3 and Xesim both write DITO successfully; passport registration in the DITO app is still required afterwards.
+euicc_source: rinfinity.net DITO 教程（2026-10）+ 0xmason.com 实测（2026-09）
+comm_note: VoWiFi 无官方页面、按机型差异大（社区实测部分机型可用）；大陆收短信为社区实测，非官方承诺。
+comm_note_en: No official VoWiFi page and support varies by handset; mainland SMS reception is community-tested, not promised officially.
+comm_source: dito.ph/esim + phcorner 社区实测 2026-11-21
+comm_verified: '2026-11-21'
 start: ''
 end: ''
 conditions: 需DITO eShop或App线上购买（₱99起，含9GB/15天）；须在DITO App内用护照完成实名；受RA 11934约束，外国游客一般需护照+菲律宾地址+返程票，旅游身份SIM原则30天；eSIM需手机支持且未锁网；大陆漫游收短信为实测，官方未逐项承诺。

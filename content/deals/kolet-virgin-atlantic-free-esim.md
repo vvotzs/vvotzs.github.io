@@ -21,6 +21,7 @@ platform_requirement:
 - ios
 geo_restriction:
 - GLOBAL
+vowifi: n/a
 start: ''
 end: ''
 conditions: 需装Kolet App、邮箱注册并通过手机号验证；eSIM兼容且解锁的手机；同一EID/设备只能领一次（重复领第二张会没信号）；1GB约2天有效；纯流量无号码。

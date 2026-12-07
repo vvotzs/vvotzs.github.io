@@ -22,6 +22,7 @@ platform_requirement:
 - android
 geo_restriction:
 - JP
+vowifi: n/a
 start: '2026-11-28'
 end: '2027-01-31'
 conditions: 需本人到日本会场（横滨BASEGATE关内11/28–29 11:00–18:00，其余城市时间未定）；仅povo2.0新规注册可用，已有回线不适用；兑换码须在SIM激活次月末前输入；不限量在拥塞、视频与云游戏时可能限速；特典数量限定，发完即止。

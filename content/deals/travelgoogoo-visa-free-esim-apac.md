@@ -21,6 +21,7 @@ platform_requirement:
 - web
 geo_restriction:
 - APAC
+vowifi: n/a
 start: '2025-12-10'
 end: '2028-09-30'
 conditions: 仅亚太地区发行的Visa Infinite/Signature/Platinum；每张卡号、每个手机号每年限兑1次，至2028-09-30最多2次（实际按卡号、邮箱、手机号判）；需eSIM手机（iPhone XS之后或2019年后旗舰安卓）；纯数据卡无本地号码，通话靠通讯软件（免流）；兑换时需用该卡做预授权验证。

@@ -21,6 +21,7 @@ platform_requirement:
 - ios
 geo_restriction:
 - DE
+has_number: false
 start: ''
 end: ''
 conditions: 仅限持 DERTOUR 个人 voucher 码的已订行程客户；码只能用一次，目的地兑换后不能改；收到码后 60 天内兑换、兑换后 60 天内激活；手机须支持 eSIM 且无锁；未用流量不退不折现。

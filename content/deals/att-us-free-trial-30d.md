@@ -22,6 +22,26 @@ platform_requirement:
 - ios
 geo_restriction:
 - US
+vowifi: 'true'
+vowifi_note: 官方列中国不可用
+vowifi_note_en: China excluded by AT&T
+has_number: true
+phone_number: '+1'
+cn_roaming: false
+free_sms_roam: false
+long_term_keep: false
+annual_keep_cost: 试用期 $0；试用号不可保留
+annual_keep_cost_en: $0 for the trial; the trial number cannot be kept
+online_activation: cloud
+local_kyc: false
+euicc_compat: whitelist
+euicc_note: 美系运营商普遍采用 EID 白名单，第三方 eUICC 写入前要联系客服登记 IMEI+EID（社区资料）。
+euicc_note_en: US carriers generally use EID whitelists, so a third-party eUICC needs its IMEI and EID registered with customer service first.
+euicc_source: iecho.cc（2025-02 更新）
+comm_note: AT&T 官方支持 Wi-Fi Calling，但同一帮助页明确列中国为不可用地区；试用仅含美/加/墨通话短信，无国际漫游。
+comm_note_en: AT&T supports Wi-Fi Calling officially, but the same help page lists China as excluded; the trial covers talk and text in the US, Canada and Mexico only, with no international roaming.
+comm_source: att.com/support/article/wireless/KM1063258/ + att.com/wireless/free-trial/ 2026-11-21
+comm_verified: '2026-11-21'
 start: '2024-10-22'
 end: ''
 conditions: 仅限AT&T新客户；手机须无锁且支持eSIM（iPhone XR及以上或兼容Android）；每人每设备一次；试用结束不自动转付费套餐；部分地区与网络制式受限，以App资格检查为准；美国运营商普遍用eUICC EID白名单，第三方实体卡写入前需联系客服登记IMEI+EID。

@@ -21,6 +21,7 @@ platform_requirement:
 - web
 geo_restriction:
 - CN
+vowifi: n/a
 start: ''
 end: ''
 conditions: 从未订阅过 GLM Coding Plan 的账号；每人限领一次；领取后 7 天内有效，积分到期作废；只能配 Coding Plan 支持的工具，标准 API 不可用；不可提现、转赠、兑换。

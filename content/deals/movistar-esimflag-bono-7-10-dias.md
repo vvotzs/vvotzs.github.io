@@ -25,6 +25,8 @@ platform_requirement:
 - web
 geo_restriction:
 - ES
+vowifi: n/a
+has_number: false
 start: '2026-12-03'
 end: ''
 conditions: 只限签了特定 miMovistar 融合套餐（宽带＋手机）的 Movistar 客户；每条移动线路每年一份，7 或 10 天视套餐；只有数据；需支持 eSIM 的手机。

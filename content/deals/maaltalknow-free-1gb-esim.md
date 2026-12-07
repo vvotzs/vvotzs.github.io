@@ -24,6 +24,23 @@ platform_requirement:
 geo_restriction:
 - GLOBAL
 - -KR
+vowifi: n/a
+vowifi_note: 纯流量卡无号码，无法注册 Wi-Fi Calling，官方亦未提及。
+has_number: false
+phone_number: ''
+cn_roaming: unknown
+free_sms_roam: false
+long_term_keep: false
+annual_keep_cost: ''
+annual_keep_cost_en: ''
+online_activation: cloud
+local_kyc: false
+euicc_compat: unknown
+euicc_note: 官方未说明是否支持 eSTK／9eSIM 等实体 eUICC，社区暂无实测。
+euicc_source: 无实测（2026-11-27）
+comm_note: 纯数据 eSIM，无号码，不能打电话与收发短信；流量只在境外目的地可用，领取后1年内激活。
+comm_source: MaaltalkNow 官方免费 eSIM 页（2026-11-27）
+comm_verified: '2026-11-27'
 start: ''
 end: ''
 conditions: 需 eSIM 兼容且未锁网的手机；用 Google 或 Apple 账号注册后仅在 App 内领取；韩国用户不适用；每账号限一次；领取后 1 年内须激活。

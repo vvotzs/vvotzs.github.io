@@ -23,6 +23,7 @@ platform_requirement:
 - ios
 geo_restriction:
 - KR
+vowifi: n/a
 start: '2026-11-17'
 end: '2026-12-31'
 conditions: 须为友利银行客户并用우리WON뱅킹完成환전주머니换汇；前20,000名、送完即止；需另装THE LOUNGE App领取；手机须支持eSIM；每人限1次；数据券不可转让。

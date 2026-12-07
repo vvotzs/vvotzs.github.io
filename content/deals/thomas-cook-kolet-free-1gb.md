@@ -23,6 +23,23 @@ platform_requirement:
 - ios
 geo_restriction:
 - GB
+vowifi: n/a
+vowifi_note: 纯流量 eSIM，无号码，无法注册 Wi-Fi Calling。
+has_number: false
+phone_number: ''
+cn_roaming: unknown
+free_sms_roam: false
+long_term_keep: false
+annual_keep_cost: ''
+annual_keep_cost_en: ''
+online_activation: cloud
+local_kyc: false
+euicc_compat: unknown
+euicc_note: 官方未说明是否支持 eSTK／9eSIM 等实体 eUICC；同品牌其他联名活动的社区实测只提到可写入小白卡，未逐国验证。
+euicc_source: 同品牌社区帖提及可写入实体 eUICC（nodeseek 2026-11），未官方确认
+comm_note: 数据-only eSIM，无号码；1GB 在落地后 48 小时内有效，190+ 国家通用，须先有 Thomas Cook 套餐游订单。
+comm_source: Thomas Cook 官方新闻稿（2026-07-28）与 Kolet 官网（190+ 国家）
+comm_verified: '2026-11-27'
 start: '2026-07-28'
 end: ''
 conditions: 须在英国 Thomas Cook 预订套餐游（package holiday），单订机票或单订酒店不算；仅限首次使用 Kolet 的用户；兑换链接在出发前 72 小时邮件发送，建议登机前装好 eSIM。

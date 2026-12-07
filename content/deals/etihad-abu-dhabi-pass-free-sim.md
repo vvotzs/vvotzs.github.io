@@ -21,6 +21,7 @@ platform_requirement:
 - web
 geo_restriction:
 - AE
+vowifi: n/a
 start: '2025-03-06'
 end: ''
 conditions: 需持Etihad机票抵达或经停阿布扎比；用收票邮箱做OTP验证领取；实体SIM要落地后到机场柜台或市区指定点凭pass换；eSIM口径见领取页；通票有效期Etihad页写激活后14天、Pass站写60天，以邮件为准；数量与领取点以官方页为准。
