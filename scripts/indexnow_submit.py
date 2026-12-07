@@ -16,7 +16,9 @@
 基线（比较对象）按优先级：
   1. `--since <git 版本>`：取该版本里提交过的 sitemap 分片；
   2. `reports/indexnow-last.json`：上一次成功提交后写下的「URL → lastmod」快照（本地文件，不进仓库）；
-  3. 都没有时取 git `HEAD` 里的 sitemap 分片（即「本次构建相对上次提交的变化」）。
+  3. 都没有时取 git `HEAD~1`（上一个提交）。默认口径在 2026-12-07 从 HEAD 改成 HEAD~1：
+     站点是「构建产物一提交就上线」，所以推送后跑时 HEAD 里已经是刚生成的新 sitemap，
+     拿 HEAD 做基线永远 0 条；HEAD~1 才是「这次提交改了什么」。HEAD~1 不存在时退回 HEAD。
   成功提交（非 --dry-run）后会刷新第 2 项的快照。
 
 规则：
@@ -33,6 +35,7 @@ import json
 import re
 import subprocess
 import sys
+import time
 import urllib.error
 import urllib.request
 from pathlib import Path
@@ -107,8 +110,11 @@ def baseline(since: str | None) -> tuple[dict[str, str], str]:
             return json.loads(STATE.read_text(encoding="utf-8")), STATE.relative_to(ROOT).as_posix()
         except (OSError, ValueError):
             pass
-    got = git_lastmods("HEAD")
-    return (got or {}), "git HEAD"
+    got = git_lastmods("HEAD~1")
+    if got is None:  # 仓库只有一个提交 / 浅克隆取不到父提交：退回 HEAD
+        got = git_lastmods("HEAD")
+        return (got or {}), "git HEAD"
+    return got, "git HEAD~1（上一个提交）"
 
 
 def changed_urls(now: dict[str, str], base: dict[str, str]) -> list[str]:
@@ -178,25 +184,40 @@ def submit(urls: list[str], endpoint: str = ENDPOINT) -> int:
             endpoint, data=body, method="POST",
             headers={
                 "Content-Type": "application/json; charset=utf-8",
-                # 站长口径：对外请求一律带浏览器 UA，别用 urllib 默认的 Python-urllib/3.x
-                "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
-                              "(KHTML, like Gecko) Chrome/120.0 Safari/537.36",
+                # 2026-12-07 站长口径：别伪装浏览器 UA，用自己的产品署名（IndexNow 不要求 UA）
+                "User-Agent": "BrickSubIndexNow/1.0",
             },
         )
-        try:
-            with urllib.request.urlopen(req, timeout=60) as resp:
-                code = resp.status
-        except urllib.error.HTTPError as exc:  # 200/202 之外都算失败
-            code = exc.code
-        except Exception as exc:  # 网络问题
-            print(f"  批次 {i // BATCH + 1}：请求失败 {exc}")
-            fails += 1
-            continue
+        code, retry_after = _post(req)
+        attempt = 0
+        # 429 = 被限流（IndexNow 对短时间大量提交会拒）：按 Retry-After / 指数退避重试，
+        # 最多 3 次（服务器给了 Retry-After 就用它的值，上限 60s；没给就 5s → 15s → 30s）。
+        while code == 429 and attempt < 3:
+            wait = min(retry_after, 60) if retry_after else (5, 15, 30)[attempt]
+            attempt += 1
+            print(f"  批次 {i // BATCH + 1}：429 限流，{wait:g}s 后第 {attempt} 次重试")
+            time.sleep(wait)
+            code, retry_after = _post(req)
         ok = code in (200, 202)
         if not ok:
             fails += 1
         print(f"  批次 {i // BATCH + 1}：{len(chunk)} 条 → HTTP {code}{'' if ok else '（失败）'}")
     return fails
+
+
+def _post(req: urllib.request.Request) -> tuple[int, float]:
+    """发一次，返回 (状态码, Retry-After 秒数)。网络错误也归成状态码：-1。"""
+    try:
+        with urllib.request.urlopen(req, timeout=60) as resp:
+            return resp.status, 0.0
+    except urllib.error.HTTPError as exc:  # 200/202 之外都算失败
+        try:
+            return exc.code, float(exc.headers.get("Retry-After") or 0)
+        except (TypeError, ValueError):
+            return exc.code, 0.0
+    except Exception as exc:  # 网络问题
+        print(f"  请求失败 {exc}")
+        return -1, 0.0
 
 
 def parse_args(argv: list[str]) -> argparse.Namespace:

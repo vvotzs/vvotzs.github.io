@@ -26,6 +26,7 @@ content/guides/<slug>.md，daily-rebuild 工作流随即重建。这里把每篇
 from __future__ import annotations
 
 import json
+import os
 import re
 import sys
 from datetime import date
@@ -331,6 +332,22 @@ def _iso_ok(text: str) -> bool:
         return False
 
 
+def _ann(where: str, msg: str) -> None:
+    """Actions 注解（::warning）：只在实际构建进程里打一次。
+
+    build_site 分两段跑：父进程只做 staging 复制、然后以 BRICKSUB_BUILD_STAGE=1 起子进程。
+    两端都会 import 本模块，注解于是在日志里出现两次，白吃 Actions 的注解额度
+    （2026-12-07 低危批 #12）。子进程才是真正的构建，注解只由它发；父进程改成普通日志。
+    按 Actions 规范转义：% → %25、\r → %0D、\n → %0A（否则多行 / 百分号消息会被截断）。
+    """
+    if os.environ.get("BRICKSUB_BUILD_STAGE") == "1":
+        safe = msg.replace("%", "%25").replace("\r", "%0D").replace("\n", "%0A")
+        head = f"::warning file={where}::" if where else "::warning::"
+        print(head + safe, file=sys.stderr)
+    else:
+        print(f"  ! {msg}", file=sys.stderr)
+
+
 def _cut(text: str, limit: int) -> str:
     text = text.strip()
     if len(text) <= limit:
@@ -352,7 +369,7 @@ def load_one(path: Path, deals: dict[str, dict]) -> dict | None:
         return None
     title = _s(meta.get("title"))
     if not title or not body.strip():
-        print(f"::warning file=content/guides/{path.name}::跳过 {path.name}：缺少标题或正文（本篇本次不上线）")
+        _ann(f"content/guides/{path.name}", f"跳过 {path.name}：缺少标题或正文（本篇本次不上线）")
         return None
     cat = _s(meta.get("category")).lower()
     cat = cat if cat in CATS else "ai"
@@ -362,18 +379,20 @@ def load_one(path: Path, deals: dict[str, dict]) -> dict | None:
     day = _s(meta.get("date"))[:10]
     if not _iso_ok(day):
         print(
-            f"::warning::✗ content/guides/{path.name}：发布日期 date 缺失或不是 YYYY-MM-DD"
+            f"  ! ✗ content/guides/{path.name}：发布日期 date 缺失或不是 YYYY-MM-DD"
             f"（{day or '空'}），本篇本次不上线（其它内容照常发布）；草稿请设 draft: true",
             file=sys.stderr,
         )
+        _ann("", f"✗ content/guides/{path.name}：发布日期 date 缺失或不是 YYYY-MM-DD（{day or '空'}）")
         return None
     checked = _s(meta.get("verified") or meta.get("updated"))[:10]
     if checked and not _iso_ok(checked):
         print(
-            f"::warning::✗ content/guides/{path.name}：最后核验 verified 不是 YYYY-MM-DD（{checked}），"
+            f"  ! ✗ content/guides/{path.name}：最后核验 verified 不是 YYYY-MM-DD（{checked}），"
             "本篇本次不上线（其它内容照常发布）；改成 YYYY-MM-DD 或删掉该行后下次重建自动上线",
             file=sys.stderr,
         )
+        _ann("", f"✗ content/guides/{path.name}：最后核验 verified 不是 YYYY-MM-DD（{checked}）")
         return None
     checked = max(checked, day) if checked else day
     deal_id = _s(meta.get("deal"))

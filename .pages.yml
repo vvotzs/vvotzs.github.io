@@ -82,7 +82,7 @@ content:
             - { value: "fortytwo-deepseek-v4-1-flash-free", label: "[全球]Fortytwo免费调DeepSeek V4.1 Flash，100万上下文 · fortytwo-deepseek-v4-1-flash-free" }
             - { value: "surething-500-credits-free", label: "[全球]Surething送500积分：每月最多5天刷回150 · surething-500-credits-free" }
             - { value: "coarena-free-key-24-models", label: "[全球]Coarena免费Key：一个Key调24款模型 · coarena-free-key-24-models" }
-            - { value: "glary-malware-hunter-pro-1year-free", label: "[全球]Glary Malware Hunter Pro免费1年（12/30截止） · glary-malware-hunter-pro-1year-free" }
+            - { value: "glary-malware-hunter-pro-1year-free", label: "[全球]Glary Malware Hunter Pro免费1年（洛杉矶12/30截止） · glary-malware-hunter-pro-1year-free" }
             - { value: "youcom-api-100-credits", label: "[全球]You.com API注册送$100额度：免绑卡，最高$1,000创业额度 · youcom-api-100-credits" }
             - { value: "tencentcloud-openclaw-free-30d", label: "[中国区]腾讯云OpenClaw云服务器免费30天（日常¥90/月） · tencentcloud-openclaw-free-30d" }
             - { value: "aliyun-wanzhizhi-ai-site-15", label: "[中国区]阿里云万小智AI建站首月15元：送2000灵感值+1年.CN域名（日常¥30/月） · aliyun-wanzhizhi-ai-site-15" }

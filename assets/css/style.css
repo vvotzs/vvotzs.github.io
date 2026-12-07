@@ -4058,30 +4058,10 @@ body.gd .dp-wrap{ max-width: 720px; margin-left: auto; margin-right: auto; }
 .gd-changes p{ flex: 1 1 auto; min-width: 0; margin: 0; font-size: 14.5px; line-height: 1.72; color: var(--gd-ink); }
 .gd-ch-link{ font-weight: 700; color: #9A4A10; text-decoration: underline; text-underline-offset: 2px; white-space: nowrap; }
 
-/* 对比表：保留（这是读者最需要一眼扫完的东西），只把盒子做薄 */
-.gd-table-wrap{
-  overflow-x: auto; -webkit-overflow-scrolling: touch;
-  border: 1px solid var(--line); border-radius: 10px;
-  background: var(--paper); box-shadow: none;
-}
+/* 指南表格的样式已在 2026-12-07 删除（低危批 #7）：当天全站指南由 <table> 改成
+   「条目名领头 + 小标签」清单，产物里 0 个 <table>、.gd-table / .gd-tb-* / .gd-yes / .gd-no /
+   .gd-dim / .gd-reg 也 0 处引用（构建器只留 .gd-table-note 当清单上方的说明小字）。 */
 .gd-table-note{ margin: 0 0 8px; font-size: 12.5px; line-height: 1.6; color: var(--ink-3); }
-.gd-table-hint{ display: none; }
-.gd-table{ width: 100%; min-width: 620px; border-collapse: collapse; font-size: 12.5px; }
-.gd-table caption{ caption-side: top; padding: 9px 11px; text-align: left; font-size: 11px; line-height: 1.5; color: var(--ink-3); }
-.gd-table th{
-  padding: 9px 11px; text-align: left; white-space: nowrap;
-  font-size: 11px; font-weight: 700; color: #9A4A10;
-  background: #FFF7EE; border-bottom: 1px solid var(--line);
-}
-.gd-table td{ padding: 9px 11px; border-bottom: 1px solid #F4ECE3; color: var(--ink-2); line-height: 1.55; vertical-align: top; }
-.gd-table tr:last-child td{ border-bottom: 0; }
-.gd-tb-brand{ font-weight: 700; color: var(--ink); white-space: nowrap; }
-.gd-tb-brand a{ color: inherit; text-decoration: underline; text-decoration-color: #E2C6AB; text-underline-offset: 2px; }
-.gd-tb-v{ font-family: var(--mono); font-size: 11px; font-weight: 700; color: var(--accent-text); white-space: nowrap; }
-.gd-yes{ color: #047857 !important; font-weight: 700; white-space: nowrap; }
-.gd-no{ color: var(--accent-text) !important; font-weight: 700; white-space: nowrap; }
-.gd-dim{ color: var(--ink-3) !important; }
-.gd-reg{ color: var(--ink-2); white-space: nowrap; }
 
 /* 提醒组 / 引用块：一条 3px 亮橙左边框 + 透明底，不用白卡 */
 .gd-caveats{ display: block; border-left: 3px solid var(--amber); padding: 2px 0 2px 16px; }
@@ -4292,8 +4272,6 @@ body.gd .dp-wrap{ max-width: 720px; margin-left: auto; margin-right: auto; }
   .gd-brand{ font-size: 14px; }
   .gd-value{ font-size: 11.5px; }
   .gd-gate{ font-size: 13.5px; }
-  .gd-table{ min-width: 560px; }
-  .gd-table-hint{ display: block; margin: 6px 0 0; font-size: 11px; line-height: 1.5; color: var(--ink-3); }
   .gd-changes li{ gap: 10px; padding: 10px 0; }
   .gd-when{ width: 66px; font-size: 10.5px; }
   .gd-when span{ font-size: 9.5px; }
@@ -4590,23 +4568,11 @@ body.nf-page .nf-card{ width: 100%; margin: 0 auto; text-align: center; }
 .gd-toc a{ color: var(--gd-ink); text-decoration: underline; text-decoration-color: #E2C6AB; text-underline-offset: 3px; }
 .gd-toc a:hover{ color: var(--accent-text); text-decoration-color: #F0B978; }
 
-/* 手机端对比表不再横滑（2026-12-03）：HTML 仍是 <table>，每行折成「品牌 + 额度 / 门槛 / 大陆或地区 · 有效期」 */
+/* 手机端对比表的折行规则随表格一起删除（2026-12-07 低危批 #7）：指南正文已是清单，
+   这里只留下 .gd-toc 的手机间距。 */
 @media (max-width: 768px){
   .gd-toc{ margin-top: 15px; }
   .gd-toc ol{ font-size: 13.5px; line-height: 1.75; }
-  .gd-table-wrap{ overflow: visible; border: 0; border-radius: 0; background: none; }
-  .gd-table, .gd-table tbody{ display: block; width: 100%; min-width: 0; }
-  .gd-table thead{ position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-  .gd-table tr{ display: block; padding: 7px 0; border-top: 1px solid var(--line); line-height: 1.65; }
-  .gd-table tr:last-child{ border-bottom: 1px solid var(--line); }
-  .gd-table td{ display: inline; padding: 0; border: 0; font-size: 13.5px; color: var(--ink-3); font-weight: 400; white-space: normal; }
-  .gd-table td:nth-child(1){ font-weight: 500; }
-  .gd-table td:nth-child(1) a{ color: var(--gd-ink); }
-  .gd-table td:nth-child(2){ font-family: inherit; }
-  .gd-table td:nth-child(2)::before{ content: " — "; }
-  .gd-table td:nth-child(3)::before{ content: "，"; }
-  .gd-table td:nth-child(4), .gd-table td:nth-child(5){ display: none; }
-  html[lang="en"] .gd-table td:nth-child(3)::before{ content: ", "; }
 }
 
 /* 2026-12-04 指南正文去价签感（双端）：条目 =「品牌链接 · 大陆可用 — 额度，一句说明」普通文字；

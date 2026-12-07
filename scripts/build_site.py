@@ -1022,19 +1022,28 @@ def consent_js() -> str:
 # 顺序要求：先内联 Consent Mode v2 的 default=denied，再加载 adsbygoogle.js；
 # 这样广告脚本读取同意状态时默认值已经在 dataLayer 里。consent.js 稍后加载时看到
 # window.__dhConsentDefault 就不会重复入队 default，只做 update。
+#
+# 调试免统计（noga，2026-12-07 站长令「把自己的调试IP屏蔽后台统计」）：出口 IP
+# 拿不到且会轮换，所以用 localStorage 标记代替。?noga=1 打开时写入标记，?noga=0
+# 清除（留一个解除口）；带标记时 consent.js 整条 GA 链路短路——不加载 gtag.js、
+# 不发 config、同意项一律保持 denied（见 assets/js/consent.js 的 NOGA）。这里是
+# 最早的一段，保证标记在任何 defer 脚本之前就落盘并交给 window.__dhNoGA。
+# 无标记时这段只是多读一次 localStorage，后面的行为与以前逐字一致。
+# AdSense loader 不在这个开关的范围，仍然照旧加载、默认仍全部 denied。
+#
+# 拆成模块级常量：404 页不挂 AdSense（noindex 错误页不需要广告），但也需要同一段 noga，
+# 否则在那里 ?noga=1 只能靠 consent.js 自己兜底（2026-12-07 低危批 #11）。
+_NOGA_INLINE = (
+    "(function(){var m=/[?&]noga=([01])(?:&|$)/.exec(location.search),v=m?m[1]:\"\",n=false;"
+    "try{if(v===\"1\")localStorage.setItem(\"noga\",\"1\");else if(v===\"0\")localStorage.removeItem(\"noga\");"
+    "n=v===\"1\"||localStorage.getItem(\"noga\")===\"1\";}catch(e){n=v===\"1\";}"
+    "if(n)window.__dhNoGA=1;})();"
+)
+
+
 def adsense_head() -> str:
     return (
-        # 调试免统计（noga，2026-12-07 站长令「把自己的调试IP屏蔽后台统计」）：出口 IP
-        # 拿不到且会轮换，所以用 localStorage 标记代替。?noga=1 打开时写入标记，?noga=0
-        # 清除（留一个解除口）；带标记时 consent.js 整条 GA 链路短路——不加载 gtag.js、
-        # 不发 config、同意项一律保持 denied（见 assets/js/consent.js 的 NOGA）。这里是
-        # 最早的一段，保证标记在任何 defer 脚本之前就落盘并交给 window.__dhNoGA。
-        # 无标记时这段只是多读一次 localStorage，后面的行为与以前逐字一致。
-        # AdSense loader（下一行）不在这个开关的范围，仍然照旧加载、默认仍全部 denied。
-        "<script>(function(){var m=/[?&]noga=([01])(?:&|$)/.exec(location.search),v=m?m[1]:\"\",n=false;"
-        "try{if(v===\"1\")localStorage.setItem(\"noga\",\"1\");else if(v===\"0\")localStorage.removeItem(\"noga\");"
-        "n=v===\"1\"||localStorage.getItem(\"noga\")===\"1\";}catch(e){n=v===\"1\";}"
-        "if(n)window.__dhNoGA=1;})();"
+        "<script>" + _NOGA_INLINE +
         "window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}"
         "window.__dhConsentDefault=true;"
         'gtag("consent","default",{ad_storage:"denied",ad_user_data:"denied",'
@@ -8004,7 +8013,14 @@ def write_guide_pages(deals: list[dict], en_map: dict, today) -> int:
     # 传进来的除发布条目外还有本次整条暂停的条目（指南引用到时跳过），其中可能包含
     # 完全没有 id 的条目（hold_back_broken 对空 id 也按暂停处理）：跳过没有 id 的，
     # 否则 d["id"] 直接 KeyError 停全站（2026-12-07 补漏）。
-    deals_by_id = {d["id"]: d for d in deals if d.get("id")}
+    # 同 id 时**先出现的优先**（2026-12-07 低危批 #1）：deal 列表按「已发布 → 只中文 → 本次暂停」
+    # 排列，暂停的重复条目只会出现在最后，用 setdefault 才不会把在架那条覆盖成暂停条目的
+    # 名称 / 额度（指南引用处曾因此显示错名称）。
+    deals_by_id: dict[str, dict] = {}
+    for d in deals:
+        did = d.get("id")
+        if did:
+            deals_by_id.setdefault(did, d)
     count = 0
     for slug in GUIDE_SLUGS:
         guide = GUIDES.get(slug)
@@ -8738,7 +8754,7 @@ _STAGE_FILES = (
     "assets/js/app.min.js", "assets/js/copy.min.js", "assets/js/votes.min.js",
     "assets/js/jump.min.js", "assets/js/consent.min.js",
     "data/search-index.zh.json", "data/search-index.en.json",
-    "data/deal-ids.json",
+    "data/deal-ids.json", "data/meta.json",
     "data/guides.zh.json", "data/guides.en.json", "data/deals.json",
 )
 
@@ -8914,7 +8930,9 @@ def hold_back_broken(deals: list[dict], en_map: dict) -> tuple[list[dict], list[
             did = str(deal.get("id") or "（无 id）")
             print(f"    · {did}：{reason}", file=sys.stderr)
             # Actions 注解：暂停以前只打普通日志，CI 全绿、没人看得见（2026-12-07 审计 N-P1-B）
-            print(f"::warning file=data/deals.json::条目 {did} 本次暂停（中英都不出，页面不下线更新）：{reason}",
+            # 措辞要说实话：「页面不下线更新」是旧的错口径——整条暂停的条目这次不生成详情页，
+            # 线上原来的 /d/<id>/ 会在本次发布的产物里消失变成 404（2026-12-07 低危批 #3）。
+            print(f"::warning file=data/deals.json::条目 {did} 本次暂停（中英都不出，详情页不再生成）：{reason}",
                   file=sys.stderr)
     if en_held:
         print(f"  ! 本次只发布中文详情页、暂停英文侧 {len(en_held)} 条（补齐英文后下次构建自动恢复）：", file=sys.stderr)
@@ -8970,7 +8988,23 @@ def main() -> None:
     # 静态资源先压好再排版页面：模板里的 ?v= 要取到刚写出来的 style.min.css /
     # detail.min.css / app.min.js 的内容哈希，才谈得上「改一处就换一次缓存」。
     build_assets()
-    deals = json.loads(DATA.read_text(encoding="utf-8"))
+    raw_deals = json.loads(DATA.read_text(encoding="utf-8"))
+    if not isinstance(raw_deals, list):
+        raise SystemExit("data/deals.json 顶层必须是条目数组")
+    # 载入就把「不是 {字段: 值} 对象」的条目摘出来（2026-12-07 低危批 #2）：
+    # compute_status 在暂停步骤之前跑，一条字符串 / null 混进来就是整站停构建。
+    # 摘出来的条目只提示、不进发布流程；回写数据文件时仍按原样带上，不静默删掉数据。
+    deals = [item for item in raw_deals if isinstance(item, dict)]
+    junk = [item for item in raw_deals if not isinstance(item, dict)]
+    if junk:
+        print(
+            f"  ! data/deals.json 混进 {len(junk)} 条不是 {{字段: 值}} 对象的条目，本次忽略："
+            + ", ".join(repr(item)[:40] for item in junk[:8])
+            + (" …" if len(junk) > 8 else ""),
+            file=sys.stderr,
+        )
+        for item in junk[:8]:
+            print(f"::warning file=data/deals.json::非对象条目本次忽略（请修掉）：{repr(item)[:80]}", file=sys.stderr)
     meta = json.loads(META.read_text(encoding="utf-8")) if META.exists() else {}
     today = today_local()
 
@@ -8981,11 +9015,11 @@ def main() -> None:
     # 数据硬伤（枚举 / 必填 / 日期 / 外链协议 / steps 类型）与描述不合格 → 整条暂停（中英都不出）；
     # 英文翻译缺失 / 缺字段 / 混中文 → 只暂停英文侧，中文详情页照出（zh_only）。
     # deals 只放中英都能发布的条目：首页 / 分类 / 归档 / 搜索索引 / 投票清单都只列它们。
-    all_deals = deals  # 回写数据文件时用全量，跳过的条目不能被删
+    all_deals = raw_deals  # 回写数据文件时用全量（含本次跳过的与非对象条目），跳过的条目不能被删
     # deals_en.json 里没有对应条目的 id（翻译文件里的孤儿键）：剔除 + 警告，不当作停站条件（#2）。
     # 旧口径下它是 validate 的硬错误——一条孤立的键就足以让整站停更。
     en_map = load_en()
-    known_ids = {str(d.get("id")) for d in all_deals}
+    known_ids = {str(d.get("id")) for d in deals}
     extra_en = [str(k) for k in en_map if str(k) not in known_ids]
     if extra_en:
         print(
@@ -9019,7 +9053,7 @@ def main() -> None:
 
     # 熔断：一次构建暂停太多条（>20 条或 >10%）多半是系统性坏数据，
     # 宁可停站让人看见，也不要以 EXIT=0 发布一个几乎空的首页（比停站更隐蔽）
-    check_hold_limit(held, len(all_deals))
+    check_hold_limit(held, len(raw_deals))
     if held:
         print(f"  · 本次整条暂停 {len(held)} 条：" + ", ".join(str(d.get("id") or "?") for d, _ in held[:12])
               + (" …" if len(held) > 12 else ""))
@@ -9050,8 +9084,6 @@ def main() -> None:
     #   · 只暂停英文侧的条目（zh_only）中文详情页仍在架，仍算进行中；
     #   · 三个胶囊相加仍等于在这个站上能打开的条目数。
     published = deals + zh_only
-    active_published = [d for d in published if d["status"] != "expired"]
-    expired_published = [d for d in published if d["status"] == "expired"]
     # 入库时在 deals.json 里的位置（仅用作同一时刻入库的条目之间的稳定次序）
     idx_of = {d["id"]: i for i, d in enumerate(deals)}
 
@@ -9268,20 +9300,53 @@ def main() -> None:
     beijing_time = last_updated if re.match(r"^\d{4}-\d{2}-\d{2}", last_updated) else now_local().strftime("%Y-%m-%d %H:%M")
     # 手机首屏只放一行：更新时间的短写法（11-19 03:20）免得挤占卡片宽度
     beijing_short = beijing_time[5:] if re.match(r"^\d{4}-\d{2}-\d{2}", beijing_time) else beijing_time
-    counts = {
-        # 三个胶囊对应详情页上的三种状态，相加正好等于全站条目数：
-        #   active（进行中）+ expiring_soon（7 天内到期）+ expired（已归档）。
-        # 以前 active 用的是「未过期」全量（含 expiring_soon），219+8+3=228 与 220 对不上。
-        # 2026-12-05 审计 M6：顶栏「进行中」与分类页「N 条进行中」同一口径——含 7 天内即将截止的；
-        # 「即将截止」胶囊是其中的子集（hint 写明「含」）。
-        "active": len(active_published),
-        "expiring": len([
-            d for d in active_published
-            if parse_date(d.get("end", "")) and 0 <= (parse_date(d["end"]) - today).days <= EXPIRING_DAYS
-        ]),
-        "expired": len(expired_published),
-        "total": len(published),
+    def page_counts(pool: list[dict]) -> dict[str, int]:
+        """一组已发布条目的胶囊计数（active 含 7 天内到期、expired 已归档）。"""
+        live = [d for d in pool if d["status"] != "expired"]
+        return {
+            # 三个胶囊对应详情页上的三种状态，相加正好等于这一组条目数：
+            #   active（进行中）+ expiring_soon（7 天内到期）+ expired（已归档）。
+            # 以前 active 用的是「未过期」全量（含 expiring_soon），219+8+3=228 与 220 对不上。
+            # 2026-12-05 审计 M6：顶栏「进行中」与分类页「N 条进行中」同一口径——含 7 天内即将截止的；
+            # 「即将截止」胶囊是其中的子集（hint 写明「含」）。
+            "active": len(live),
+            "expiring": len([
+                d for d in live
+                if parse_date(d.get("end", "")) and 0 <= (parse_date(d["end"]) - today).days <= EXPIRING_DAYS
+            ]),
+            "expiring_30d": len([
+                d for d in live
+                if parse_date(d.get("end", "")) and 0 <= (parse_date(d["end"]) - today).days <= CLOSING_WINDOW_DAYS
+            ]),
+            "expired": len([d for d in pool if d["status"] == "expired"]),
+            "total": len(pool),
+        }
+
+    # 英文首页的胶囊不能把「英文侧暂停（zh_only）」的条目算进去（2026-12-07 低危批 #4）：
+    # 这些条目在英文站没有任何入口，算进去会让计数与英文分类页的条数对不上。
+    # 中文页用 deals + zh_only（两边的中文详情页都在架），英文页只用 deals。
+    counts_zh = page_counts(published)
+    counts_en = page_counts(deals)
+
+    # data/meta.json 的公开计数按「已发布」写（2026-12-07 低危批 #7）：
+    # maintain_deals 在分流前统计，会把本次暂停的条目也算进 total/active（803/646 vs 实际 799/642）。
+    # 页面上没有引用这份文件，但它是对外可读的，口径应与站上一致。
+    try:
+        meta_doc = json.loads(META.read_text(encoding="utf-8")) if META.exists() else {}
+    except json.JSONDecodeError:
+        meta_doc = {}
+    meta_doc["counts"] = {
+        "total": counts_zh["total"],
+        "active": counts_zh["active"],
+        "expiring_soon": counts_zh["expiring"],
+        "closing_30d": counts_zh["expiring_30d"],
+        "expired": counts_zh["expired"],
     }
+    meta_doc["categories"] = {
+        key: len([d for d in published if d.get("status") != "expired" and d.get("category") == key])
+        for key in CAT_META
+    }
+    META.write_text(json.dumps(meta_doc, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
     # en_map 已在 main 开头读过一次并剔除孤儿键（#2），这里直接用，不再重读第二份
     missing_en = [d["id"] for d in deals if d["id"] not in en_map]
@@ -9293,6 +9358,7 @@ def main() -> None:
         返回（页面 HTML, 搜索索引文件名, 索引内容）：索引不再内嵌，由调用方写进 data/。"""
         set_lang(lang)
         is_en = lang == "en"
+        counts = counts_en if is_en else counts_zh
 
         rail = "".join(
             f'<a href="#{anchor}" data-target="{anchor}" {al(U[key][0], U[key][1])}>{icon(icon_key)}'
@@ -9914,7 +9980,9 @@ html:not(.js) .module:not(.hot-strip) .pager-bar{{ display: none; }}</style></no
     # generated_at 取数据里最新的 last_verified（当天 00:00 北京时间），不用构建时刻：
     # 否则每次重建这份单行文件都会变，每日工作流「只改了时间戳就跳过」永远不成立，天天空提交。
     # GAS 端只读 schema / ids，清单新旧按它自己的 fetched_at 判断（docs/votes-api.md §3）。
-    manifest_ids = sorted(str(d["id"]).lower() for d in active)
+    # 中文详情页在架的都算（含只发中文的 zh_only）：投票按钮就在这些页面上，
+    # 清单漏了它们投票会被 vote-guard 拒掉（2026-12-07 低危批 #7：642 vs 641）
+    manifest_ids = sorted(str(d["id"]).lower() for d in published if d["status"] != "expired")
     data_day = max(
         (str(d.get("last_verified") or "")[:10] for d in deals if parse_date(str(d.get("last_verified") or "")[:10])),
         default="",
@@ -9940,8 +10008,7 @@ html:not(.js) .module:not(.hot-strip) .pager-bar{{ display: none; }}</style></no
     # 常青指南页：/guides/ 与 /en/guides/ 汇总页 + /guides/<slug>/ 与 /en/guides/<slug>/ 各篇
     # 指南渲染也要拿到本次整条暂停的条目：指南里引用到它们时按 _HELD_IDS 跳过该行，
     # 不能因为「引用了不存在的条目」把整站停掉（2026-12-07 #2）
-    guide_pages = write_guide_pages(deals + zh_only + [d for d, _ in held], en_map, today)
-    # 归档列表页：/archive/ 与 /en/archive/ 列出全部已结束条目
+    guide_pages = write_guide_pages(deals + zh_only + [d for d, _ in held], en_map, today)    # 归档列表页：/archive/ 与 /en/archive/ 列出全部已结束条目
     arch_pages = write_archive_pages(deals, en_map, today)
     # 自定义 404（GitHub Pages 自动接管未知路径）
     nf_pages = write_404_page(today)
@@ -10108,6 +10175,7 @@ def render_404_page(today) -> str:
 <link rel="stylesheet" href="/assets/css/style.min.css?v={asset_ver('assets/css/style.min.css')}">
 <link rel="stylesheet" href="/assets/css/detail.min.css?v={asset_ver('assets/css/detail.min.css')}">
 {consent_css_link()}
+<script>{_NOGA_INLINE}</script>
 </head>
 <body class="dp nf-page">
 

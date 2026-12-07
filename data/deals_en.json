@@ -2252,7 +2252,7 @@
   "steps": [
    "Pick an event plan on the Woori WON Mobile site or in the Woori WON banking app (work out monthly fee minus Kkul Money minus coupons first)",
    "Choose eSIM (the ₩2,750 fee is refunded) or a free USIM and complete Korean identity verification",
-   "Enter the ★ Black Friday event on the event page and keep marketing/SMS consent on",
+   "Enter the Black Friday event on the event page and keep marketing/SMS consent on",
    "Join Woori WON Members, claim the ₩5,000 coupon each month, and watch for Kkul Money from January 2027",
    "Keep the plan and line until the six months are paid out; inviting a friend earns ₩10,000 of Kkul Money each"
   ],
@@ -2585,7 +2585,7 @@
   "value": "2GB global + 2GB APAC (Infinite); 1GB + 1GB (Signature); 1GB global (Platinum)",
   "content": "A Visa cardholder benefit with Travelgoogoo: enter a qualifying APAC-issued Visa card number at travelgoogoo.com/en/visa to claim a free 365-day eSIM annual plan. Reports from three communities on 2026-11-27 put the tiers at 2GB global + 2GB APAC for Infinite, 1GB global + 1GB APAC for Signature and 1GB global for Platinum, and the redemption page is the final word. Unlimited messaging covers text, photos and voice calls in WhatsApp, Telegram, LINE, WeChat, iMessage and Zalo, while video calls use data. Data validity starts at the first connection abroad and lasts one year; the offer runs until 30 September 2028.",
   "conditions": "Only Visa Infinite, Signature or Platinum issued in Asia-Pacific. One redemption per card number and phone number per year, at most two by 2028-09-30. An eSIM-capable phone is required (iPhone XS or later, or a 2019 or newer flagship Android). It is a data-only plan with no local number, and calls go through messaging apps, which are unmetered. A pre-authorisation on the card is required during redemption.",
-  "risk": "Only APAC-issued Visa cards work, and European or US cards do not. Allowances follow what the redemption page shows after the card number is entered. The pre-auth is about NT$30 (some banks show US$1 to US$10), frozen and then returned. Some users report Telegram is not actually unmetered. Data is small, so heavy users need a separate plan, and the redemption page sometimes returns a 500 error from mainland China. A linux.do thread on 26 Nov 2026 reports uneven card acceptance: a CITIC Visa debit card passed, while Bank of Communications and ICBC Constellation cards were rejected; the page checks the card number before the authorization hold.",
+  "risk": "Only APAC-issued Visa cards work, and European or US cards do not. Allowances follow what the redemption page shows after the card number is entered. The pre-auth is about NT$30 (some banks show US$1 to US$10), frozen and then returned. The official page lists Telegram among the unmetered messaging apps, while some PTT users say LINE sometimes only shows a \"coming soon\" notice. Data is small, so heavy users need a separate plan, and the redemption page sometimes returns a 500 error from mainland China. A linux.do thread on 26 Nov 2026 reports uneven card acceptance: a CITIC Visa debit card passed, while Bank of Communications and ICBC Constellation cards were rejected; the page checks the card number before the authorization hold.",
   "source": "Travelgoogoo x Visa official redemption page + The MileLion (2026-09-13, 4GB + 4GB) + NodeSeek post-1084058 and NodeLoc t/119603 (2026-11-26 to 27 tests: Infinite 2G + 2G, Signature 1G + 1G, Platinum 1G, $1-$10 pre-auth) + several X reports on 2026-11-27; the official page is a JS app that cannot be read directly, so the redemption page governs; re-checked 2026-12-07: the Visa benefits page (my.visa.com/sg_en/benefits/travelgoogoo/1119) states 10 December 2025 to 30 September 2028 and 123 destinations, while the offer page and PTT say 120+ countries, and Japan-issued Platinum has its own wording, so trust the plan the redemption page returns",
   "steps": [
    "Open travelgoogoo.com/en/visa, click Redeem Now and enter your 16-digit Visa card number",
@@ -13255,7 +13255,7 @@
   "source": "The Adventure People official offer page (read 6 December 2026: Hubby eSIM with every booking, 1 GB at destination, data only, existing future bookings eligible, about 80 destinations excluded, destinations and allowances may change)"
  },
  "glary-malware-hunter-pro-1year-free": {
-  "title": "Glary Malware Hunter Pro free 1 year to Dec 30",
+  "title": "Glary Malware Hunter Pro free 1 year to Dec 30 (LA)",
   "highlight": "Glarysoft gives Malware Hunter Pro free for a year: it clears stubborn malware and speeds up Windows, and an email plus a human check gets the key.",
   "regions": "[Global] Online, valid email needed; Windows software",
   "value": "1-year licence ($29.95 value)",

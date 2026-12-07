@@ -8457,7 +8457,7 @@
  {
   "id": "glary-malware-hunter-pro-1year-free",
   "dedup_key": "glarysoft|software|global|malware-hunter-pro-1year-free",
-  "title": "[全球]Glary Malware Hunter Pro免费1年（12/30截止）",
+  "title": "[全球]Glary Malware Hunter Pro免费1年（洛杉矶12/30截止）",
   "brand": "Glarysoft",
   "domain": "glarysoft.com",
   "category": "software",
@@ -9180,7 +9180,7 @@
   "url": "https://aws.amazon.com/quick/",
   "source": "AWS Quick 官网与定价页实抓（2026-11-22）+ Quick 官方 FAQ（免费版与试用的原始口径）+ AWS 文档《Signing up at aws.com/quick》《Plan and billing for AWS Quick Free/Plus/Max》+ AWS 2026-04-28 发布说明《Start using Amazon Quick for free in minutes with Free and Plus pricing plans》",
   "source_url": "https://aws.amazon.com/quick/",
-  "risk": "注册和试用都不绑卡，所以放着不管不会被扣钱；但为了继续用 Plus 去升级时要绑卡，按 $25/人/月自动续费（年付 $20 折算，年付中途不能退）。账单设置里可以开启「超额用量」，开了之后超出每月 agent hours、索引存储（$5/GB/月）就会实际计费，别开。官网有两处自相矛盾，实际以登录后 Manage plan 页面为准：定价页比对表把「从桌面应用使用 Quick」在 Free 一栏打了 ✓，FAQ 却写桌面应用只给 Plus / Professional / Enterprise（含 30 天试用）；浏览器与 Microsoft 365 扩展也是比对表 Free 为空、FAQ 说免费版含扩展。Free 与 Plus 每月 agent hours 额度官网没公布数字（只有企业版写了 1 / 8 / 18 小时），重度使用可能很快见顶，标「待核实」；官方没写同一个人重复注册还能不能再拿试用，按「新账号一次」理解（标待核实）。",
+  "risk": "注册和试用都不绑卡，所以放着不管不会被扣钱；但为了继续用 Plus 去升级时要绑卡，按 $25/人/月自动续费（年付 $20 折算，年付中途不能退）。账单设置里可以开启「超额用量」，开了之后超出每月 agent hours、索引存储（$5/GB/月）就会实际计费，别开。官网有两处自相矛盾，实际以登录后 Manage plan 页面为准：定价页比对表把「从桌面应用使用 Quick」在 Free 一栏打了勾，FAQ 却写桌面应用只给 Plus / Professional / Enterprise（含 30 天试用）；浏览器与 Microsoft 365 扩展也是比对表 Free 为空、FAQ 说免费版含扩展。Free 与 Plus 每月 agent hours 额度官网没公布数字（只有企业版写了 1 / 8 / 18 小时），重度使用可能很快见顶，标「待核实」；官方没写同一个人重复注册还能不能再拿试用，按「新账号一次」理解（标待核实）。",
   "status": "active",
   "added_at": "2026-11-22T12:33:08+08:00",
   "kyc_level": "none",
@@ -20663,8 +20663,8 @@
   "euicc_note": "官方只要求 eSIM 兼容且无锁的手机，没有说明能否写入 eSTK / 9eSIM 等实体 eUICC，社区也暂无实测，按未确认处理。",
   "euicc_note_en": "The official requirement is an eSIM-capable, carrier-unlocked phone; nothing says whether a physical eUICC such as eSTK or 9eSIM can take the profile, and the community has no test, so it stays unconfirmed.",
   "euicc_source": "未找到（2026-11-23）",
-  "caution_badge": "⚠️验证银行卡",
-  "caution_badge_en": "⚠️Card verification",
+  "caution_badge": "验证银行卡",
+  "caution_badge_en": "Card verification",
   "identity_requirement": "email",
   "platform_requirement": [
    "android",
@@ -21724,7 +21724,7 @@
   "url": "https://travelgoogoo.com/en/visa",
   "source_url": "https://milelion.com/2026/09/13/visa-offering-free-travelgoogoo-esim-data-and-messaging-plans/",
   "source": "Travelgoogoo × Visa 官方兑换页 + The MileLion（2026-09-13，4GB+4GB口径）+ NodeSeek post-1084058 与 NodeLoc t/119603（2026-11-26–27 实测：Infinite 2G+2G／Signature 1G+1G／Platinum 1G，验卡$1–10）+ X 2026-11-27 多条实测；官网为JS页无法直读，额度以兑换页为准；linux.do t/3252647（2026-11-26 20 楼实测：中信Visa借记卡可、交行/工行星座卡不行）；2026-11-29 复核：X 与 NodeSeek（2026-11-27/28）多条中文实测显示招行 Visa Signature 领取成功——1GB 全球+1GB 亚太+365 天通讯免流，iPhone 显示 Singtel eSIM，验卡 $1 且带 3DS；另有用户称招行 Visa 白金卡可领，与官方 Platinum 1GB 全球档口径一致；2026-12-01 复核：Travelgoogoo×Visa 的 Global 套餐（123 国）与 APAC 套餐（23 地）国家清单均含 China，故标 cn_usable；2026-12-07 复核：Visa 权益页（my.visa.com/sg_en/benefits/travelgoogoo/1119）写明活动期 2025-12-10 至 2028-09-30、123 destinations，官方活动页与 PTT 原帖写 120 多国；日本发行白金卡另有专属口径（Visa 页列 1GB 亚太），一律以兑换页按卡号带出的方案为准",
-  "risk": "只认亚太区发卡的 Visa，欧美卡无效；各档额度以兑换页显示为准；验卡预授权约NT$30（部分银行显示$1–10），先冻结后退，不实际扣款；有实测反馈Telegram并不在免流名单；数据量小，重度上网需另买套餐；兑换页国内直连偶发500；linux.do 2026-11-26 帖实测各行受理不一：中信 Visa 借记卡通过、交行与工行星座卡被拒、普通招行卡未见成功，兑换页会先验卡号再预授权。",
+  "risk": "只认亚太区发卡的 Visa，欧美卡无效；各档额度以兑换页显示为准；验卡预授权约NT$30（部分银行显示$1–10），先冻结后退，不实际扣款；官方页把 Telegram 列在无限消息 App 里（免流）；PTT 网友反馈 LINE 有时只显示 coming soon；数据量小，重度上网需另买套餐；兑换页国内直连偶发500；linux.do 2026-11-26 帖实测各行受理不一：中信 Visa 借记卡通过、交行与工行星座卡被拒、普通招行卡未见成功，兑换页会先验卡号再预授权。",
   "added_at": "2026-11-19T21:32:40+08:00",
   "verified": true,
   "last_verified": "2026-12-07",
@@ -28109,8 +28109,8 @@
   "geo_restriction": [
    "GLOBAL"
   ],
-  "caution_badge": "⚠️谨慎使用第三方机器人",
-  "caution_badge_en": "⚠️Caution: Third-party bot"
+  "caution_badge": "谨慎使用第三方机器人",
+  "caution_badge_en": "Caution: Third-party bot"
  },
  {
   "id": "opencode-go-glm500-usage",
@@ -29621,7 +29621,7 @@
   "steps": [
    "在 우리WON모바일 官网或 우리WON뱅킹 app 选活动套餐（建议先算清 월요금 − 꿀머니 − 券 的实际支出）",
    "开通时 SIM 形态选 eSIM（2,750 韩元开通费以账单折扣全返）或 USIM（免费），完成本人认证",
-   "开通后到活动页「★ 블랙프라이데이」点应募，维持营销/短信同意",
+   "开通后到活动页「블랙프라이데이」点应募，维持营销/短信同意",
    "加入 우리WON멤버스，之后每月到会员页领 5,000 韩元券；2027-01 起查收 꿀머니",
    "保持套餐与线路至少到期满（想拿满 6 个月就别中途改套餐/解约）；邀请朋友可各得 1 万 꿀머니"
   ],

@@ -53,9 +53,9 @@ body_en: |
   4. The QR code arrives by email; install it over Wi-Fi.
   5. Turn on data roaming for this eSIM when you travel (traffic routes through Singapore); the 365 days start at first connection.
 
-  ## Four traps seen in real use
+  ## Four traps PTT users hit
 
-  - **Debit and business cards fail**: only personal credit cards issued in Asia-Pacific qualify. Visa Debit and cards marked Business, Signature Business included, were rejected in tests.
+  - **Debit and business cards fail**: only personal credit cards issued in Asia-Pacific qualify. Visa Debit and cards marked Business, Signature Business included, were rejected in PTT users' tests.
   - **Issuers differ**: on PTT some cards from Taiwanese banks such as Union, E.Sun and SinoPac were refused while others worked. Try another card before giving up.
   - **LINE may say coming soon**: some users found only WhatsApp certain to work, others had LINE working. The usage check is WhatsApp only.
   - **A hold is not a charge**: the roughly NT$30 verification is cancelled; money only leaves when you buy an add-on, and add-ons are non-refundable.
@@ -71,12 +71,12 @@ body_en: |
   ## FAQ
 
   - **How do I check the 1GB from the Travelgoogoo × Visa offer?** Travelgoogoo messages you on WhatsApp after activation; send Usage in that chat for the used and remaining high-speed data and the expiry date. If nothing arrives, message +65 8089 0082 yourself.
-  - **Why did my Visa card fail at Travelgoogoo?** Only personal credit cards issued in Asia-Pacific qualify: Platinum, Signature and Infinite. Visa Debit and cards marked Business were rejected in tests, and some issuers' cards are blocked too; try another card.
+  - **Why did my Visa card fail at Travelgoogoo?** Only personal credit cards issued in Asia-Pacific qualify: Platinum, Signature and Infinite. Visa Debit and cards marked Business were rejected in PTT users' tests, and some issuers' cards are blocked too; try another card.
   - **Does the eSIM still work after the 1GB is used?** General browsing stops, but text, photos and voice calls on WhatsApp, LINE, iMessage, Telegram, WeChat and Zalo stay free for 365 days. To browse again, send Boost in WhatsApp for a 20% off add-on.
 
   ## Caveats and open questions
 
-  - **Mainland China use**: the PTT author's guess is that Singapore roaming means WhatsApp and LINE work there without a VPN. That is an inference, not a test; check with a small amount of data before relying on it.
+  - **Mainland China use**: with traffic routed through Singapore, PTT users report that WhatsApp and LINE work in mainland China. That is readers' feedback, not our own test, so check with a small amount of data before relying on it.
   - **Video and hotspot are not free**: video calls, streaming and large downloads draw on the high-speed data. Travelgoogoo support advised buying data for those in a third-party Q&A; hotspot is not documented, so do not count on it.
   - **123 versus 120+**: the Visa benefits page says 123 destinations while the offer page and PTT say more than 120 countries. This guide uses 120+ and leaves the list to the redemption page.
   - **Terms can change**: allowances, the hold and the messaging scope are all the operator's to change; re-read both pages before redeeming.
@@ -140,9 +140,9 @@ body_en: |
 4. 邮箱收到 eSIM 二维码，先连 Wi-Fi 扫码安装。
 5. 出发后给这张 eSIM 打开数据漫游（流量走新加坡的漫游通道），首次连网起算 365 天。
 
-## 实测最容易踩的四个坑
+## PTT 网友实测最容易踩的四个坑
 
-- **借记卡与商务卡不行**：只认亚太区发行的个人信用卡；Visa Debit 借记卡、卡面带 Business 的商务卡（含 Signature Business）实测都被拒。
+- **借记卡与商务卡不行**：只认亚太区发行的个人信用卡；Visa Debit 借记卡、卡面带 Business 的商务卡（含 Signature Business）在 PTT 网友的实测里都被拒。
 - **发卡行也有差异**：PTT 上有联邦、玉山、永丰等台湾银行的部分卡被拒、别家能过的记录；被拒先换一张卡试，不是所有白金卡都一样。
 - **LINE 等可能显示 coming soon**：有人兑换后只有 WhatsApp 确定可用，也有人 LINE 正常；查流量只认 WhatsApp 这条通道。
 - **预授权不是扣款**：约 NT$30 的验证金额会自动取消；真正扣钱只发生在你主动加购流量时，而且加购不可退款。
@@ -158,12 +158,12 @@ body_en: |
 ## 常见问题
 
 - **Travelgoogoo × Visa 送的 1GB 流量怎么通过 WhatsApp 查余额？** 开通后 Travelgoogoo 会用 WhatsApp 主动联系你，在对话里发 Usage，就返回当前高速套餐的已用、剩余与到期日；没收到消息就自己发给客服号 +65 8089 0082。
-- **为什么我的 Visa 卡在 Travelgoogoo 验证失败？** 只限亚太区发行的 Visa 个人信用卡：Platinum、Signature、Infinite。Visa Debit 借记卡与卡面带 Business 的商务卡实测被拒，个别发卡行的卡也会被挡，换一张卡再试。
+- **为什么我的 Visa 卡在 Travelgoogoo 验证失败？** 只限亚太区发行的 Visa 个人信用卡：Platinum、Signature、Infinite。Visa Debit 借记卡与卡面带 Business 的商务卡在 PTT 网友的实测里被拒，个别发卡行的卡也会被挡，换一张卡再试。
 - **送的 1GB 通用流量用完后，这张 eSIM 还能用吗？** 一般上网（网页、地图、视频、后台更新）会停，但 365 天内 WhatsApp、LINE、iMessage、Telegram、微信、Zalo 的文字、图片与语音通话继续免流；要再上网就在 WhatsApp 发 Boost 加购，会员 8 折。
 
 ## 提醒与待核实
 
-- **内地能不能直接用**：PTT 作者推断走新加坡漫游，在内地用 WhatsApp、LINE 不需要另外翻墙；这是推断不是实测，出发前先用少量流量验证。
+- **内地能不能直接用**：经新加坡漫游，PTT 网友反馈在内地可直接用 WhatsApp、LINE；这是网友的说法、不是本站实测，出发前先用少量流量验证。
 - **视频与热点不在免流内**：视频通话、视频流、大文件下载按一般流量计；Travelgoogoo 客服在第三方问答里也建议这类用途另买高速流量，热点是否免流官方没写，别赌。
 - **123 与 120+ 的口径**：Visa 权益页写 123 个目的地，活动页与 PTT 写 120 多国，本文按 120+ 写，覆盖清单以兑换页为准。
 - **条款随时可能改**：额度、预授权方式、免流范围都是官方说改就改，兑换前重读活动页与 Visa 权益页。
