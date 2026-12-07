@@ -5842,7 +5842,7 @@ GUIDE_MATCH_SECTIONS: dict[str, tuple[str, ...]] = {
     "topcashback-asda-mobile-uk-esim": ("free", "destinations", "keep"),
     "topcashback-lyca-mobile-us": ("free", "destinations", "keep"),
     "topcashback-lebara-uk-esim": ("free", "destinations", "keep"),
-    "change-wise-wisetag": ("remit", "signup"),
+    "change-wise-wisetag": ("remit",),  # Wisetag 只出现在汇款类页面，别挂到开户奖励上
     "maya-referral-dito": ("signup",),
     "sendwave-uk-maya-first-transfer": ("remit",),
     "alwaysdata-free-plan": ("hosting", "always"),
