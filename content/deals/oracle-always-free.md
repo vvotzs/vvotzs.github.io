@@ -8,6 +8,9 @@ brand: Oracle
 value: $300 额度
 value_num: 300
 cost: 真正免费
+value_tier: high
+utility: true
+backlogged: false
 highlight: 长期免费 2 OCPU/12GB ARM 或 2 台 AMD 小机，另送 $300/30 天
 regions: '[全球] 全球商业区域（美国政府云不适用）；A1仅限主区域，韩国春川不可用'
 kyc_level: none

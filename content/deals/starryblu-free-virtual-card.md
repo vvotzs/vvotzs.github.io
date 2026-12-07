@@ -8,6 +8,10 @@ brand: Starryblu
 value: 虚拟卡免费（实体卡 $9.9 邮寄，会员 $9.99–19.99/月）
 value_num: 5
 cost: 真正免费
+value_tier: low
+utility: true
+backlogged: false
+reputation: disputed
 highlight: 熊猫速汇姐妹品牌、MAS 大型支付机构牌照、资金 OCBC 隔离托管；免费档就能开新加坡 BIN 228001 的 Mastercard，实测可付 Claude
 regions: '[全球] 大陆护照+国内地址证明可注册（实测）；卡为新加坡发行（BIN 228001）'
 kyc_level: cn_ok

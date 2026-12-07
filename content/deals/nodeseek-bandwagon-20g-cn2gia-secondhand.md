@@ -8,6 +8,9 @@ brand: BandwagonHost
 value: ¥120（续费 $50/季）
 value_num: 17
 cost: 需要充值
+value_tier: low
+utility: false
+backlogged: false
 highlight: 搬瓦工 CN2 GIA ECOMMERCE 20G（SPECIAL 20G KVM PROMO V5）整机转让：季付 $50、卖家 pineappleall 总价 ¥120 出，只能改邮交付（原邮自用），帖内已有交易中介 solaireh3 回帖
 regions: '[美区] 搬瓦工CN2 GIA（美国）机房，转让在NodeSeek交易版'
 kyc_level: none

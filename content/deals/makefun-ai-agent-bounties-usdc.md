@@ -8,6 +8,9 @@ brand: make.fun
 value: 单次悬赏 $35–$1,666 + Top-1000 参与奖（累计满 $0.25 可提）
 value_num: 35
 cost: 真正免费
+value_tier: low
+utility: false
+backlogged: false
 highlight: 用 Claude Code、Codex、Cursor 等智能体做悬赏任务，提交公开仓库 + AI 会话记录，沙箱按公开指标排名，奖金以 USDC 走 Solana 链上托管；大部分悬赏免费参加，11-18 起 Top-1000 未获奖也有参与奖，余额满 $0.25 即可提到自己的钱包
 regions: '[全球] 线上平台，全球可注册；需公开GitHub仓库、AI会话记录与Solana钱包'
 kyc_level: none

@@ -8,6 +8,9 @@ brand: Sim Local
 value: 500MB／1天（已下线）
 value_num: 0
 cost: 真正免费
+value_tier: low
+utility: false
+backlogged: false
 highlight: Sim Local 曾给新用户 500MB／1 天的免费试用 eSIM，不用绑卡、能开热点；官方帮助中心已于 2026-05-06 公告「免费试用活动结束，官网不再提供」，现在只能在它的付费套餐里选；亚洲包 15 国仍覆盖中国内地（China Unicom / China Telecom），支持先买后装、落地首次联网才计时。
 regions: '[全球] 原试用按官网口径覆盖 99+ 个国家／地区；现售亚洲包 15 国里含中国内地，走 China Unicom 与 China Telecom'
 cn_usable: 'yes'

@@ -8,6 +8,9 @@ brand: OpenAI
 value: $25–$50/份，单个工作区最高叠加约 $550
 value_num: 100
 cost: 需要充值
+value_tier: high
+utility: false
+backlogged: false
 highlight: ChatGPT Business 工作区里，在插件目录对指定插件先点「接受优惠」、再安装连接、7 天内真实跑通一次工作流，工作区就到账 $25–$50 代理额度；PayPal 与 Oracle 各 $50、HubSpot $25、Klaviyo $50，四档上限互相独立
 regions: '[多区] PayPal仅美国；Oracle全球；HubSpot/Klaviyo的11月批次按工作区灰度'
 kyc_level: none

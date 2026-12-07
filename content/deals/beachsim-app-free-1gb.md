@@ -8,6 +8,9 @@ brand: BeachSIM
 value: 1GB 流量
 value_num: 10
 cost: 真正免费
+value_tier: low
+utility: false
+backlogged: false
 highlight: 香港Beach SIM新出的旅行eSIM App，安装App即可领最高1GB、3天的免费试用流量
 regions: '[全球] 官方称任何地方都可用'
 cn_usable: 'yes'

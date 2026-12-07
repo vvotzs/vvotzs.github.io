@@ -8,6 +8,9 @@ brand: AWS Amplify
 value: 每月 $0：25 个应用、2 个后端、100GB 流量
 value_num: 0
 cost: 真正免费
+value_tier: low
+utility: true
+backlogged: false
 highlight: 托管、PostgreSQL 数据库、登录与 Data API 全在 Basic 里；额度用尽资源暂停到下月，官方写明 Basic 永不产生费用
 regions: '[全球] 线上，需 AWS 账号（注册通常要信用卡验证）'
 kyc_level: none

@@ -8,6 +8,9 @@ brand: Trading 212
 value: 最高 A$200（约 $130）
 value_num: 200
 cost: 需要交易量
+value_tier: mid
+utility: false
+backlogged: false
 highlight: 用老客户邀请链接（或开户后填 Referral ID）开 Invest 账户，10 天内入金并投资满 A$100，双方各得随机 A$20–A$200 免费碎股；80% 概率落在 A$20–50
 regions: '[澳区] 仅限澳洲居民；Trading 212 AU Pty Ltd（AFSL 541122）'
 kyc_level: foreign_only

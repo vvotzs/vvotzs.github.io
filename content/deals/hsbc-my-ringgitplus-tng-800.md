@@ -8,6 +8,9 @@ brand: HSBC Malaysia
 value: RM800（≈$170）；Live+/TravelOne为RM500
 value_num: 170
 cost: 需要交易量
+value_tier: high
+utility: false
+backlogged: false
 highlight: RinggitPlus本周闪促：经其入口申请HSBC Visa Signature，核准后60天内消费满RM1,000即保底RM800 Touch 'n Go电子钱包额度；Live+/TravelOne为RM500，另设最高RM5,555额度与iPad Air M4抽奖
 regions: '[马来] 仅限持马来西亚MyKad的新客，须经RinggitPlus入口申请'
 kyc_level: foreign_only

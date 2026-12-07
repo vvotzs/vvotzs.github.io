@@ -8,6 +8,9 @@ brand: Huntington Bank
 value: $1,000（Unlimited Plus）／$400（Unlimited）
 value_num: 1000
 cost: 需要充值
+value_tier: low
+utility: false
+backlogged: false
 highlight: 新企业客户开 Unlimited Plus Business Checking：开户30天内累计存入新钱$20,000，再保持每日余额$20,000满60天，奖$1,000；Unlimited Business Checking 同条件小额档奖$400；ChexSystems软查询
 regions: '[美区] 限CO、IL、IN、KY、MI、MN、OH、PA、WV、WI十州'
 kyc_level: foreign_only

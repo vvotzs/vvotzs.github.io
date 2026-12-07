@@ -8,6 +8,9 @@ brand: Woori Bank
 value: 1GB eSIM（约 $5）
 value_num: 5
 cost: 需要充值
+value_tier: low
+utility: false
+backlogged: false
 highlight: 用「환전주머니」在手机银行先换汇（金额与币种不限），前 2 万名可免费领 1GB 海外数据 eSIM，覆盖 130+ 国、注册后 1 年有效
 regions: '[韩区] 韩国友利银行（우리WON뱅킹）用户；eSIM可用于海外130余国'
 cn_usable: 'no'

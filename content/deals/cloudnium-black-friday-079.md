@@ -8,6 +8,9 @@ brand: Cloudnium
 value: 月付$0.79（≈年$9.48），原价$3.99/月
 value_num: 9
 cost: 需要充值
+value_tier: low
+utility: false
+backlogged: false
 highlight: 黑五首档Basic-1：2 vCPU／2GB／20GB SSD／1TB月流量，结账填码BFVPS从$3.99砍到$0.79/月，可选达拉斯、西雅图、洛杉矶、芝加哥、多伦多五机房；开抢后官网被挤爆，社区实测多帖口径一致
 regions: '[美/加区] 美国达拉斯／西雅图／洛杉矶／芝加哥，加拿大多伦多；结账支持支付宝与信用卡'
 kyc_level: none

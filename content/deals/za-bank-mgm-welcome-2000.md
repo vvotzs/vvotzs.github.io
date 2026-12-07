@@ -8,6 +8,9 @@ brand: ZA Bank
 value: 价值 HK$2,000 券包 + USD 30 股票券
 value_num: 257
 cost: 需要邀请条件
+value_tier: mid
+utility: false
+backlogged: false
 highlight: 人在香港用邀请码开 ZA Bank 储蓄账户，14 天内单笔存 HK$1,000 即得 HK$2,000 迎新券包与 7 天 20% 港元定存加息券，再满足股票持仓可领 USD 30 美光股票券
 regions: '[香港] 香港居民与访港旅客（须在港境内用App开户）'
 kyc_level: cn_ok

@@ -8,6 +8,9 @@ brand: AutoClip
 value: 完全免费（MIT开源，云端模型自付）
 value_num: 0
 cost: 真正免费
+value_tier: low
+utility: false
+backlogged: false
 highlight: 贴一条播客/访谈/课程链接，按平台画幅自动切出至多10条竖版或横版短片，每条带封面、标题、简介、话题与ZIP发布包；本机剪辑渲染，17,543 Stars、MIT。
 regions: '[全球] 桌面版与CLI/MCP开源免费，无地区限制；云端分析与生图按所选服务商计费'
 kyc_level: none

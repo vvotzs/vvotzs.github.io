@@ -8,6 +8,9 @@ brand: Amazon
 value: 6 个月免费（值约 £54）
 value_num: 70
 cost: 免费试用
+value_tier: mid
+utility: false
+backlogged: false
 highlight: 英国 Amazon 给在读学生与 18–24 岁用户 6 个月 Prime 免费试用，之后按 £4.49/月（原价 £8.99 的一半）续，学生可用到毕业或最多 4 年，18–24 岁用到 25 岁
 regions: '[英区] 英国或爱尔兰在读高教学生，或18–24岁英国用户'
 kyc_level: foreign_only

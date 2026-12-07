@@ -8,6 +8,9 @@ brand: Cloudways
 value: 5 天托管 Agent 服务器（最高 2核4G，原价 $19.99/月）
 value_num: 3
 cost: 免费试用
+value_tier: low
+utility: false
+backlogged: false
 highlight: Cloudways 托管 AI Agent 进入免费试用：不绑卡开一台 Hermes 或 OpenClaw 服务器，Scout 1核2G 或 Operator 2核4G，全部功能开放 5 天；接 OpenRouter 免费模型就不产生模型费
 regions: '[全球] 免绑卡；每账号限1台'
 kyc_level: none

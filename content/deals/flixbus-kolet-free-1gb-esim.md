@@ -8,6 +8,9 @@ brand: FlixBus × Kolet
 value: 1GB / 2天（≈$5）
 value_num: 5
 cost: 真正免费
+value_tier: low
+utility: false
+backlogged: false
 highlight: 官方合作：从车内Wi-Fi门户、Flix App/官网或国际线路车窗码进合作页，结账显示Total Free，2天最多1GB，190+国落地即用
 regions: '[全球] 190+国家/地区，含欧洲、南美、印度、澳洲；纯流量，中国大陆漫游未标注'
 cn_usable: 'yes'

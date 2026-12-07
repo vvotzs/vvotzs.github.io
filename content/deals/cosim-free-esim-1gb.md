@@ -8,6 +8,9 @@ brand: co:sim
 value: 1GB / 7天（≈$5）
 value_num: 5
 cost: 真正免费
+value_tier: low
+utility: false
+backlogged: false
 highlight: 纯流量无号码：按目的地各领1GB/7天，结账显示$0；要一张有效银行卡验卡、不扣费，新用户每目的地限一次，覆盖200+目的地
 regions: '[全球] 200+目的地（泰国、新马、日韩、香港、土耳其与多数欧洲国家等）；中国大陆漫游未标注'
 cn_usable: 'yes'

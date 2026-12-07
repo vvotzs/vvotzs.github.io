@@ -8,6 +8,9 @@ brand: PIA
 value: ≈$62 返现（1 年 $47.88，倒赚约 $14）
 value_num: 62
 cost: 需要充值
+value_tier: mid
+utility: false
+backlogged: false
 highlight: 黑五 PIA 1 年计划 $47.88，从 TopCashback 美国站跳过去下单返 130%，约 $62，等于白用一年还倒赚约 $14；30 天内退订不给返现
 regions: '[美区] TopCashback美国站跳转PIA官网下单，返现按不含税订阅价'
 kyc_level: none

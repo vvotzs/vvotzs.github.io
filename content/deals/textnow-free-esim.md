@@ -8,6 +8,9 @@ brand: TextNow
 value: 0 月租（约 $5/月）
 value_num: 5
 cost: 真正免费
+value_tier: low
+utility: false
+backlogged: false
 highlight: 美国免费 eSIM：免费本地号或携号转入，全国 5G 通话短信不限量，精选应用流量按 FCC 标签每月 550MB
 regions: '[美区] 仅限美国 5G 网络，eSIM 免开通费'
 cn_usable: 'no'

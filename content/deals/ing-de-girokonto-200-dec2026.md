@@ -8,6 +8,9 @@ brand: ING Deutschland
 value: €200（约 $232）
 value_num: 200
 cost: 需要交易量
+value_tier: high
+utility: false
+backlogged: false
 highlight: 2026-12-15 前开 ING 首个 Girokonto，连续 2 个月每月有入账、登录 ING App 并同意「Tipps für Sie persönlich」，即得 €200；每月入账满 €1,000 或 28 岁以下免月费
 regions: '[德区] 在德国居住并工作的个人'
 kyc_level: foreign_only

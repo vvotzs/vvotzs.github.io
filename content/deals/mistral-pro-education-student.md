@@ -8,6 +8,9 @@ brand: Mistral
 value: 年省约$108，另含每月$165额度（$150 Vibe Code＋$15 API）
 value_num: 110
 cost: 需要充值
+value_tier: high
+utility: false
+backlogged: false
 highlight: 官方定价页写明认证学生可$5.99/月订Pro（原$14.99），最长12个月；机构邮箱即学生身份，Gmail/Outlook一律不认。Pro订阅页另显示每月$150 Vibe Code＋$15 API额度，社区实测国内教育邮箱可过、国内Visa可付
 regions: '[全球] 官网按美元／欧元区计价；学生身份只看学校签发的机构邮箱域名'
 kyc_level: cn_ok

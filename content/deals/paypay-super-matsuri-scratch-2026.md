@@ -8,6 +8,9 @@ brand: PayPay
 value: 抽奖最高 100% 返还（上限 10 万ポイント/回・期间）
 value_num: 13
 cost: 需要交易量
+value_tier: low
+utility: false
+backlogged: false
 highlight: 今天开跑：单笔满 200 円用 PayPay 付款就出刮刮卡，1 等返全额、2 等 5%、3 等 0.5%；余额支付 4 次中 1 次、PayPay Credit / PayPay 卡 2 次中 1 次，卡绑 Apple Pay / Google Pay 碰一碰必中；另有介绍各 500 ポイント
 regions: '[日区] 日本国内门店与线上加盟店；需本人确认（eKYC）済み'
 kyc_level: foreign_only

@@ -8,6 +8,9 @@ brand: MUFG
 value: 4,000日元（≈$26）
 value_num: 26
 cost: 真正免费
+value_tier: mid
+utility: false
+backlogged: false
 highlight: 2026-04-01时点15–29岁、首次用スマート口座開設或MDC App开普通存款账户，开户次月底前于三菱UFJダイレクト登记，即得giftee Box Select 4,000积分，可换餐饮与流媒体订阅券
 regions: '[日区] 仅居住日本者；需日本在留资格与本人身份证明'
 kyc_level: foreign_only

@@ -8,6 +8,9 @@ brand: TRAE
 value: 新注册用户限期免费体验 MiniMax-M4
 value_num: 5
 cost: 真正免费
+value_tier: low
+utility: false
+backlogged: false
 highlight: MiniMax-M4 于 12/3 在 TRAE 中国版 Day 0 首发，即日起至 12/6 23:59 新注册用户免费体验；原生多模态、编程能力较强，升级到最新版客户端即可选用，资源有限高峰要排队
 regions: '[中国区] TRAE中国版新注册用户'
 kyc_level: cn_ok

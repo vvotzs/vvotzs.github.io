@@ -8,6 +8,9 @@ brand: KnowRoaming × Visa
 value: 免费 1–3GB / 30 天（约 $16）
 value_num: 16
 cost: 真正免费
+value_tier: low
+utility: false
+backlogged: false
 highlight: 法国发行的 Visa Infinite / Platinum / Premier 持卡人可在 MyVisa.fr 领码，回 KnowRoaming 兑换免费全球漫游 eSIM：Infinite 3GB、Platinum 2GB、Premier 1GB，境外首次联网起 30 天有效，每人每年 1 次，另享最多 3 次 25% 折扣
 regions: '[法区] 仅限法国发行的 Visa Infinite / Platinum / Premier 卡；eSIM 可在 150+ 国家与地区漫游，官方 Global 套餐覆盖中国大陆'
 cn_usable: 'yes'

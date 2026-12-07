@@ -8,6 +8,9 @@ brand: PawnHoster
 value: 首30天$0（3年付约$1.99/月）
 value_num: 3
 cost: 真正免费
+value_tier: low
+utility: false
+backlogged: false
 highlight: 12 月内下单 Pawn Hosting 月付套餐，结账填码 30 DAYS FREE 首月 $0：1 个网站、10GB NVMe、cPanel、LiteSpeed、CloudLinux、免费 SSL、月备份、Imunify360；需在 LET 帖回复发票号人工开通
 regions: '[全球] 德国机房；下单后需在 LowEndTalk 帖内回帖发票号'
 kyc_level: none

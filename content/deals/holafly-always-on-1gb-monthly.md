@@ -8,6 +8,9 @@ brand: Holafly
 value: 1GB/30天（年12GB）
 value_num: 36
 cost: 需要充值
+value_tier: mid
+utility: false
+backlogged: false
 highlight: 买任一 Holafly 无限流量 eSIM（按天或月付）并保持安装不删，主套餐到期后每 30 天自动送 1GB，覆盖 150+ 目的地，含中国内地、港澳台、美国、英国、日本；不支持热点、不滚存
 regions: '[全球] 150+ 目的地可用（含中国内地、香港、澳门、台湾、美国、英国、日本）；需先在官网买任一 eSIM'
 cn_usable: 'yes'

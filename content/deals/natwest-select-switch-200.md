@@ -8,6 +8,9 @@ brand: NatWest
 value: £200 现金（≈$266）
 value_num: 266
 cost: 需要交易量
+value_tier: high
+utility: false
+backlogged: false
 highlight: 把别家账户整体转到 NatWest Select（免月费）或 Reward，60 天内存入 £1,250（每笔留 24 小时）并登录 App，30 天内发 £200，不要求 Direct Debit
 regions: '[英区] 英国居民18+；NatWest Select或Reward账户'
 kyc_level: foreign_only

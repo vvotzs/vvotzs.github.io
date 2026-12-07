@@ -8,6 +8,9 @@ brand: Airtap
 value: 邀请制（无公开额度）
 value_num: 0
 cost: 需要邀请条件
+value_tier: low
+utility: false
+backlogged: false
 highlight: 像发短信一样派活：搜索、预订、写作、跟进，做完再回你；但官网只写 invite only，没有公开注册、价格或免费额度，邀请码极难拿到
 regions: '[全球] 邀请制；官网无公开注册入口'
 kyc_level: none

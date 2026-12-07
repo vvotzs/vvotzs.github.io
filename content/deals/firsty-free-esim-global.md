@@ -8,6 +8,9 @@ brand: Firsty
 value: 每天最高 360MB（约 $1/天）
 value_num: 1
 cost: 真正免费
+value_tier: low
+utility: false
+backlogged: false
 highlight: 免费档看 1 条广告得 20MB、每天最多 18 条＝360MB、限速 1Mbps，未用流量最多存 200MB、7 天有效；2026-12-04 起中国内地、埃及、摩洛哥、沙特、阿联酋等 26 个国家和地区停用 Firsty Free，已攒的免费流量在当地也连不上，香港、澳门不受这次调整影响（澳门在表内标不可用）
 regions: '[全球] Firsty Free 仅在部分目的地可用（比付费少）；2026-12-04 起中国内地等 26 地停用，港澳不在调整内（澳门标不可用）'
 cn_usable: 'no'

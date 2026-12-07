@@ -8,6 +8,9 @@ brand: Reducto
 value: $150 额度（Standard 按量付费档）
 value_num: 150
 cost: 免费试用
+value_tier: high
+utility: false
+backlogged: false
 highlight: 给 AI 代理读 PDF / 表格 / 扫描件的解析与结构化抽取 API，Standard 按量付费档自带 $150 免费额度，用完才按页计费（r-1 mini 解析 $1 / 千页起）
 regions: '[全球] 官方未写国家限制；是否需绑卡以注册/控制台提示为准'
 kyc_level: none

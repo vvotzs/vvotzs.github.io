@@ -8,6 +8,9 @@ brand: Anthropic Claude
 value: $100–$200/月 API 额度（Team 池上限 $500/月）
 value_num: 100
 cost: 需要充值
+value_tier: high
+utility: false
+backlogged: false
 highlight: Anthropic 官方把 API 额度做进订阅里：Max（$100/月）每月送 $100、Ultra（$200/月）每月 $200，Team 按 Standard 席 $20、Premium 席 $100 合并成一个池、上限 $500/月；在 claude.ai 里把 Claude Console 组织关联过去就能拿去写应用，不用另外绑卡
 regions: '[全球] 有Max/Ultra/Team有效订阅即可，额度每计费周期刷新；免费版、Pro、Enterprise不在范围'
 kyc_level: none

@@ -8,6 +8,9 @@ brand: TAAFT
 value: 每天 100 条 AI 视频（单条约 8 秒）
 value_num: 10
 cost: 真正免费
+value_tier: low
+utility: false
+backlogged: false
 highlight: AI 工具目录站 There's An AI For That（TAAFT）自家的 Video generator：登录后每天免费生成 100 条约 8 秒的短视频，支持文生视频、最多 6 张参考图与配音音频，官方写明生成内容可免费商用
 regions: '[全球] 用 Google 或 Facebook 登录 TAAFT 账号即可用'
 kyc_level: none

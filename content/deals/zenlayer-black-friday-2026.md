@@ -8,6 +8,9 @@ brand: Zenlayer
 value: +$50 余额 + 新客返 $25
 value_num: 75
 cost: 需要充值
+value_tier: low
+utility: false
+backlogged: false
 highlight: 单笔充$100账户直接显示$150，老账号也能充、赠金不过期；新账号首次充值并下单48小时内再返$25；11/23–12/1指定裸金属独服5折、流量6折，月付$98.60起
 regions: '[全球] 全球注册；闪购机房含胡志明、新加坡、雅加达、马尼拉、东京、香港、法兰克福、伦敦、迪拜、迈阿密、洛杉矶、芝加哥'
 kyc_level: none

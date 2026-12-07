@@ -8,6 +8,9 @@ brand: PayPal
 value: £25（约 $33）
 value_num: 33
 cost: 需要邀请条件
+value_tier: mid
+utility: false
+backlogged: false
 highlight: 英国新用户通过邀请注册、绑卡并验证手机，30 天内有一笔 £10 以上的合格付款，双方各得 £25 结账抵扣金
 regions: '[英区] 仅英国居民与英国个人PayPal账户；奖励为英镑结账抵扣'
 kyc_level: foreign_only

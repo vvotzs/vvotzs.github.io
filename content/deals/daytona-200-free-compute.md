@@ -8,6 +8,9 @@ brand: Daytona
 value: 一次性 $200 用量额度（免绑卡）
 value_num: 200
 cost: 真正免费
+value_tier: high
+utility: false
+backlogged: false
 highlight: 官网定价页实读：Starter 免费档给一次性 $200 用量额度、不需要信用卡；100 个并发沙盒、单次最长 24 小时，按秒计费从额度里扣；免费额度不能用在 GPU 沙盒上
 regions: '[全球] 云端沙盒，邮箱或GitHub注册即可'
 kyc_level: none

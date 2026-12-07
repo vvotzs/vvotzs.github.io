@@ -8,6 +8,9 @@ brand: Isaacus
 value: $100 API额度
 value_num: 100
 cost: 免费试用
+value_tier: high
+utility: true
+backlogged: false
 highlight: 注册 Isaacus 平台并添加付款方式，立即到账$100 API额度、2个月内用完；Kanon 2.5 Embedder/Reranker、Universal Classifier、Answer Extractor、Enricher 按token计费，主打法律文档检索与抽取
 regions: '[全球] 线上自助注册，需添加付款方式（发放额度时不扣费）；按token计费、美元结算'
 kyc_level: none

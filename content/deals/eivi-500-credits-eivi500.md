@@ -8,6 +8,9 @@ brand: EIVI
 value: 500 Credits（平台生成额度）
 value_num: 0
 cost: 真正免费
+value_tier: low
+utility: false
+backlogged: false
 highlight: 注册后在 Credits 页的 Coupon Code 输入 EIVI500 即得500积分，不用绑卡、不用先买套餐；目前只支持 Google 关联登录
 regions: '[全球] 全球可注册；目前仅支持 Google 账号关联登录'
 kyc_level: none

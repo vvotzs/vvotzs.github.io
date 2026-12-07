@@ -8,6 +8,9 @@ brand: Horizon eSIM
 value: 1GB / 30 天（约 €5）
 value_num: 5
 cost: 真正免费
+value_tier: low
+utility: false
+backlogged: false
 highlight: 新老用户都可领一次：欧洲 33 国共用 1GB，30 天有效，App 内领取，不绑卡
 regions: '[欧洲+英国] 33国：欧盟多数+英国、瑞士、挪威、冰岛、列支敦士登、乌克兰等；不含土耳其、塞尔维亚等'
 cn_usable: 'no'

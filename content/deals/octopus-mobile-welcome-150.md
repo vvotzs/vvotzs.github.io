@@ -8,6 +8,9 @@ brand: 八达通 Octopus
 value: HK$150（≈$19）
 value_num: 19
 cost: 需要交易量
+value_tier: low
+utility: false
+backlogged: false
 highlight: 推广期内首次把八达通加进手机（iPhone / Apple Watch、Android 版、Samsung Pay、华为钱包、Citi 八达通），单笔消费满 HK$100 并在活动页登记，7 天后可领 HK$150 增值额，另送一张自选卡面
 regions: '[香港] 手机八达通（iPhone/Apple Watch、Android版、Samsung Pay、华为钱包、Citi八达通）'
 kyc_level: cn_ok_extra

@@ -8,6 +8,9 @@ brand: Ashampoo
 value: 完整版授权
 value_num: 0
 cost: 真正免费
+value_tier: low
+utility: true
+backlogged: false
 highlight: Ashampoo 官方注册页限时 100% 免费送 Backup Pro 26 完整版，填邮箱并登录免费 myAshampoo 账号就能拿授权，不绑卡
 regions: '[全球] 线上领取，需邮箱与 myAshampoo 账号；仅 Windows 11/10 64 位，不支持 ARM'
 kyc_level: none

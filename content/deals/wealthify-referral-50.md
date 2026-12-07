@@ -8,6 +8,9 @@ brand: Wealthify
 value: £50（约 $65）
 value_num: 65
 cost: 需要充值
+value_tier: mid
+utility: false
+backlogged: false
 highlight: 经推荐链接开户，在 S&S ISA 或 Junior ISA 投 £1,000（GIA / SIPP 为 £5,000），首次投入后再保持 6 个月，双方各得 £50
 regions: '[英区] 仅英国居民18岁以上；Wealthify新客户，需风险测评与身份审核'
 kyc_level: foreign_only

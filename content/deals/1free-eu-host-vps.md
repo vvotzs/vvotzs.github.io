@@ -8,6 +8,9 @@ brand: 1Free.eu
 value: $0 永久免费主机（1GB空间+无限流量）
 value_num: 3
 cost: 真正免费
+value_tier: low
+utility: false
+backlogged: false
 highlight: 官网首页仍写「免费、无广告、永远」：1GB空间、无限流量、5个MySQL库、10个邮箱、2个域名、PHP 5.6–8.4并含免费SSL；原先VPS S 30天免费已撤，VPS改为2,50兹罗提起的付费方案。
 regions: '[全球] 在线注册免费账号即可（服务商位于波兰）；免费主机1GB空间/2个域名'
 kyc_level: none

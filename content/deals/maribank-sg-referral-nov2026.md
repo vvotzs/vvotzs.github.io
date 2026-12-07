@@ -8,6 +8,9 @@ brand: MariBank
 value: 推荐现金 S$8–15 + 新卡礼最高 S$80
 value_num: 65
 cost: 需要邀请条件
+value_tier: low
+utility: false
+backlogged: false
 highlight: 11/1–11/30 用他人推荐码在首次申请时开户：储蓄或投资组合得S$8、信用卡或即时贷款组合得S$15，现金即时到账；信用卡组合另可拿S$30迎新返现与S$50 Shopee券包
 regions: '[新加坡] 仅新加坡公民、PR 或持有效准证者，Singpass 验证；限前 10,000 名成功推荐'
 kyc_level: foreign_only

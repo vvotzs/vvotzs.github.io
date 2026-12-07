@@ -8,6 +8,9 @@ brand: 阿里云国际站
 value: $200（≈¥1,430）
 value_num: 200
 cost: 真正免费
+value_tier: high
+utility: false
+backlogged: false
 highlight: 2025-04-01 后注册、无任何付费记录的阿里云国际站账号，在首次购买前提交业务说明申请，审核通过即得 $200 抵扣金（无最低消费、60 天有效），另可叠加最多 3 个月的消费返额
 regions: '[全球/国际站] 阿里云国际站alibabacloud.com（与国内站独立），注册晚于2025-04-01且零付费'
 kyc_level: none

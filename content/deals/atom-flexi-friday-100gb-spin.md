@@ -8,6 +8,9 @@ brand: ATOM
 value: 最高 100GB / 3 天（约 $24）
 value_num: 24
 cost: 需要充值
+value_tier: mid
+utility: false
+backlogged: false
 highlight: 每逢周五在 ATOM Store App 买 999 缅币以上的 FlexiPlan 包，按金额得 1–10 次转盘机会，必出流量奖励（200MB–100GB，3 天有效），另送 ATOM STAR 积分；仅缅甸本地使用，不支持中国大陆漫游
 regions: '[缅甸] 仅ATOM预付费用户，须在App内购买；缅甸本地流量，不支持大陆漫游'
 cn_usable: 'no'

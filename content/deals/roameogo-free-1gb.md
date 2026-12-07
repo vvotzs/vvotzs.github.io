@@ -8,6 +8,9 @@ brand: RoameoGo
 value: 1GB / 7 天（约 $5）
 value_num: 5
 cost: 真正免费
+value_tier: low
+utility: false
+backlogged: false
 highlight: 只填邮箱收六位验证码就能申请，不收集卡与 PayPal，审核 12–24 小时通过后发安装信息
 regions: '[全球] 部分目的地可选，一客一次'
 cn_usable: 'no'

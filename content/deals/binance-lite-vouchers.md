@@ -8,6 +8,10 @@ brand: Binance
 value: $1,100
 value_num: 1100
 cost: 需要交易量
+value_tier: high
+utility: false
+backlogged: false
+reputation: disputed
 highlight: 首笔 $50 法币/卡/P2P 买入 + $100 现货交易量，换两档返佣券
 regions: '[全球站] Binance全球站支持地区（各地实体条款不同）'
 kyc_level: foreign_only

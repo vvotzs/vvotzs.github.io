@@ -8,6 +8,9 @@ brand: Databricks
 value: 永久免费（个人学习用）：Notebook / AI 助手 / Agent / ETL / 模型部署 / Academy 课程
 value_num: 5
 cost: 真正免费
+value_tier: low
+utility: false
+backlogged: false
 highlight: Databricks 官方 Free Edition：注册即可用，含 Notebook、AI 助手、Agent 搭建、机器学习训练与 API 部署、ETL 管道、Genie 自然语言 BI 和免费 Academy 课程；官方 FAQ 写明对所有用户永久免费，只限个人使用、不能商用
 regions: '[全球] 云端工作区，注册即可用；仅限个人学习与非商业用途'
 kyc_level: none

@@ -8,6 +8,9 @@ brand: Roam eSIM Bot
 value: 1GB 大陆漫游流量 + 奥地利 Drei +43 号码（约 $4）
 value_num: 4
 cost: 真正免费
+value_tier: low
+utility: false
+backlogged: false
 highlight: 【已归档】2026-11-23实测已无信号：此前装好的1GB大陆漫游与奥地利Drei +43号码已连不上网（社区曾实测联通4G、出口英国IP91.223.100.36），故下架归档。它本是第三方Telegram机器人：每天/checkin签到1分、每邀1人+1分，满5分换一张1GB大陆漫游配+43号码的eSIM；库存掉得快，实际要靠邀1–3人凑分或1USDT直购；官网只认领@WeRoamXYZ与@WeRoamCN，此机器人不是官网直链。详情页留档备查
 regions: '[奥地利] 1GB在大陆漫游（实测联通4G，出口英国IP）；号码为Drei +43 0678号段'
 kyc_level: none

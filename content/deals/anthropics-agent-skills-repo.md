@@ -8,6 +8,9 @@ brand: Anthropic
 value: 免费（多数 Apache-2.0）
 value_num: 0
 cost: 真正免费
+value_tier: low
+utility: false
+backlogged: false
 highlight: Claude 官方 203k Stars 技能仓库：创意设计、开发测试、企业通信、文档四类技能，含 docx／pdf／pptx／xlsx 生产级技能，多数 Apache-2.0，Claude Code 一条命令装
 regions: '[全球] 在线取用；Claude Code、Claude.ai 与 API 三端可用'
 kyc_level: none

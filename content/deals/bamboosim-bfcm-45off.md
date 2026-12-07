@@ -8,6 +8,9 @@ brand: BambooSIM
 value: 45% off / 两张 50% off
 value_num: 0
 cost: 需要充值
+value_tier: low
+utility: false
+backlogged: false
 highlight: 码 BFCMC50（旅行 eSIM 与实体卡通用、人人可享）：单张 45% off、同一订单两张及以上每件 50% off；过去 12 个月内下过单的老客还能在账户里领 1 张免费过境 eSIM（共 100 张）
 regions: '[全球] 200+个国家与地区的旅行eSIM；免费过境eSIM仅限过去一年下过单的老客'
 cn_usable: 'no'

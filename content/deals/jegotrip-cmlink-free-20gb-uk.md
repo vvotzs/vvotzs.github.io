@@ -8,6 +8,9 @@ brand: CMLink
 value: 20GB + 英国号码（约 £9 / $12）
 value_num: 12
 cost: 真正免费
+value_tier: low
+utility: false
+backlogged: false
 highlight: 活动已结束并转入归档：2026-07 之后不再补货，2026-11-21 有访客反馈已失效，官网下载页 500、Google Play 只剩笼统文案；详情页保留备查，替代方案见页面顶部的同分类推荐
 regions: '[英区] 中国移动国际CMLink英国卡，流量限英国本土；App需英国等四国手机号注册'
 kyc_level: cn_ok_extra

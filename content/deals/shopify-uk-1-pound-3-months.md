@@ -8,6 +8,9 @@ brand: Shopify
 value: 省约 £72（约 $94）
 value_num: 94
 cost: 需要充值
+value_tier: mid
+utility: false
+backlogged: false
 highlight: Shopify 英国站新商家 3 天免费试用后，前 3 个月每月只要 £1（Basic 月付原价 £25），等于省下约 £72；试用期不绑卡，但正式开店和收款要选付费计划
 regions: '[英区] shopify.com/uk新商家；需英国业务信息与可付£1的信用卡'
 kyc_level: cn_ok_extra

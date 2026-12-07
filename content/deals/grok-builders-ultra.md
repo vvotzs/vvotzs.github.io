@@ -8,6 +8,9 @@ brand: xAI
 value: Grok Ultra 订阅（时长未公布）
 value_num: 0
 cost: 真正免费
+value_tier: low
+utility: false
+backlogged: false
 highlight: 用 Grok 做开发的开发者和开源维护者可申请，入选人人送 Ultra：一个用量池覆盖 Grok Build、Grok API、聊天生图语音、Grok Bot 与 X 权益，还能抢先试新模型
 regions: '[全球] 线上申请；官方未限定地区'
 kyc_level: none

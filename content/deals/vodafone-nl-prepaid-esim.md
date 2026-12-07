@@ -8,6 +8,9 @@ brand: Vodafone Netherlands
 value: €14 起（7 天无限流量 + 荷兰号码）
 value_num: 14
 cost: 需要充值
+value_tier: low
+utility: false
+backlogged: false
 highlight: act.vodafone.nl 线上买预付 eSIM：7 天无限流量 €14（原价 €24）、14 天 €24、30 天 €44，含荷兰号码可接听与收短信；之后 0 月租，官方口径每 6 个月有一次付费使用或充值就能留住号码
 regions: '[荷兰] +31号码；线上购买、免证件；欧盟漫游每日2GB'
 cn_usable: 'no'

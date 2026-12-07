@@ -8,6 +8,9 @@ brand: Raisin
 value: 最高 $1,000
 value_num: 1000
 cost: 需要充值
+value_tier: mid
+utility: false
+backlogged: false
 highlight: 填码 STACK，11/30 前首笔入金、14 天内累计存 $10,000 并锁 90 天得 $40–$900，叠加 CD 档最高 $1,000
 regions: '[美区] 美国居民（Raisin US新客，需SSN/ITIN与美国银行账户）'
 kyc_level: foreign_only

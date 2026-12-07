@@ -8,6 +8,9 @@ brand: 百度智能云千帆
 value: ¥20（≈$2.8，到账后 1 个月有效）
 value_num: 3
 cost: 真正免费
+value_tier: low
+utility: false
+backlogged: false
 highlight: 首次注册千帆平台并完成实名认证，直接到 20 元无门槛代金券，可抵 DeepSeek-V4.1、GLM-5.3、ERNIE 等主流模型的在线推理费用，属于「智聚 11.11 年终钜惠」的新客档
 regions: '[中国区] 需百度智能云账号+大陆实名认证；券在千帆控制台调用/部署模型时抵扣'
 kyc_level: cn_ok

@@ -8,6 +8,9 @@ brand: Notion
 value: $120/年
 value_num: 120
 cost: 真正免费
+value_tier: high
+utility: false
+backlogged: false
 highlight: 学校邮箱验证即得单成员 Plus，含 100 位访客与 30 天历史
 regions: '[全球] 学校需在WHED高等教育数据库内'
 kyc_level: none

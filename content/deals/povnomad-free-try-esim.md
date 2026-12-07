@@ -8,6 +8,9 @@ brand: POVNOMAD
 value: 100MB / 7天（约 €1.49）
 value_num: 1.6
 cost: 真正免费
+value_tier: low
+utility: false
+backlogged: false
 highlight: €0领取、不填支付信息，每人一次：52个单国套餐各100MB／7天，含中国内地、香港、日本、韩国、新加坡、泰国、英国与加拿大，不含美国与欧盟国家；同一张卡可续5／10／20GB
 regions: '[多区] 52个单国套餐可选，含中国内地与香港，不含美国与欧盟国家'
 cn_usable: 'yes'

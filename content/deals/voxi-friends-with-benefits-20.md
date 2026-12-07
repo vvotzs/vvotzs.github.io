@@ -8,6 +8,9 @@ brand: VOXI
 value: 最高 £20（约 $26，多数落在 £10 档）
 value_num: 26
 cost: 需要交易量
+value_tier: low
+utility: false
+backlogged: false
 highlight: VOXI 新用户走好友的 Friends with Benefits 链接入网，付满 2 个月账单后，双方各得一张按套餐分档的礼品卡（£10/£15/£20，可选 Amazon、Just Eat 或 PayPal 现金），促销期还会翻倍到最高 £40
 regions: '[英区] 英国居民；VOXI新客户，须选£10及以上套餐'
 cn_usable: 'no'

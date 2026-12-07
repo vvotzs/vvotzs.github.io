@@ -8,6 +8,9 @@ brand: NordVPN
 value: 省约 $232（27 个月 $80.73）
 value_num: 232
 cost: 需要充值
+value_tier: high
+utility: false
+backlogged: false
 highlight: 黑五 2 年期最高 78% off 再送 3 个月：Basic 折 $2.99/月、27 个月一次付 $80.73，Complete $3.99/月，Prime $6.99/月，活动到 12 月 9 日，30 天退款保证
 regions: '[全球] NordVPN官网下单；各区折扣不同（日本79%、英美法德78%、加澳等77%）'
 kyc_level: none

@@ -8,6 +8,9 @@ brand: UQ mobile（KDDI）
 value: 13,200 円（1,100×12，约 $88）
 value_num: 88
 cost: 需要充值
+value_tier: mid
+utility: false
+backlogged: false
 highlight: 家里有 5–18 岁成员：新办 UQ mobile 次月起 12 个月每月减 1,100 円，コミコミ 另送 3 年有效的 300GB
 regions: '[日区] 日本UQ mobile（需5–18岁成员+同一自宅/家族セット割组）'
 cn_usable: 'yes'

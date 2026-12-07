@@ -8,6 +8,9 @@ brand: Freedom Bank
 value: 省$71（$49 vs 直办$120）；另获当地银行账户+多币种万事达卡
 value_num: 71
 cost: 需要充值
+value_tier: low
+utility: false
+backlogged: false
 highlight: 从Freedom Banker App走「Стать клиентом → 申请eResidency」通道，运营商服务费一次性$49（直装eResidency App为$120），护照NFC+人脸线上办完，回国后0费用开当地银行账户与万事达卡，卡和账户不依赖续费
 regions: '[哈萨克斯坦] 线上办理，18岁以上持NFC芯片护照（有效期≥6个月）；需+86手机号与邮箱即可，大陆网络更易过审'
 kyc_level: cn_ok_extra

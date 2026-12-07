@@ -8,6 +8,9 @@ brand: TapTap Send
 value: £5–£20
 value_num: 20
 cost: 需要邀请条件
+value_tier: low
+utility: false
+backlogged: false
 highlight: 新客首笔汇款前填邀请码，首笔 ≥£25 得 £5 抵扣；Budgetfitter 另挂「汇土耳其 £20」专属码（2026-12-31 到期）。奖励是转账额度不是现金，90 天内要用掉
 regions: '[英区] 英国（美/欧/加/澳/阿联酋亦可发送）；土耳其线有专属码'
 kyc_level: foreign_only

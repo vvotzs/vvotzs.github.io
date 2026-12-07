@@ -8,6 +8,9 @@ brand: Whatnot
 value: £10–£200 购物额度（约 95% < £20，0.2% 才拿 £200）
 value_num: 13
 cost: 真正免费
+value_tier: low
+utility: false
+backlogged: false
 highlight: 英国手机号注册并验证即随机送 £10–£200 平台额度，金额注册时揭晓；没有最低消费，只抵商品小计，运费自付（约 £3.38 起），90 天有效
 regions: '[英区] 英国居民+英国手机号；额度只能用于GBP结算的卖家商品'
 kyc_level: foreign_only

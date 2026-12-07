@@ -8,6 +8,9 @@ brand: 天翼AI开放平台
 value: ¥999（10亿Tokens资源包，用券0元开通）
 value_num: 140
 cost: 真正免费
+value_tier: high
+utility: false
+backlogged: false
 highlight: 中国电信天翼AI开放平台首页横幅限时发券：领券后在星辰MaaS把原价¥999的Xing4.1-Preview 10亿Tokens资源包按0元核销，11/27–12/15每账号限领一次，领券后10天内须核销，开通后30天有效
 regions: '[中国区] 天翼AI开放平台（teleai.com.cn），仅中国大陆账号'
 kyc_level: cn_ok

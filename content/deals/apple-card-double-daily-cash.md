@@ -8,6 +8,9 @@ brand: Apple Card（Goldman Sachs 发行）
 value: 最高 $1,000 额外返现
 value_num: 1000
 cost: 需要交易量
+value_tier: high
+utility: false
+backlogged: false
 highlight: 12/10 前通过专属活动链接申请并开卡，首 12 个月返现翻倍：Apple 及指定商户 6%、Apple Pay 4%、实体卡 2%，额外返现合计最多 $1,000
 regions: '[美区] 仅限美国合格申请人（需美国信用记录与SSN/ITIN）'
 kyc_level: foreign_only

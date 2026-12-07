@@ -8,6 +8,9 @@ brand: Anthropic
 value: $3,000
 value_num: 3000
 cost: 需要邀请条件
+value_tier: high
+utility: false
+backlogged: false
 highlight: 11/23 前已同时开通 Claude Duet 与美区付费套餐的账号自动分批到账：每周 $500、总计最多 $3,000，无需领取，每周重置未用完清零
 regions: '[美区] 仅账单国家为美国或美国领地的个人 Pro / Max / Ultra 与 Team；Enterprise、政府及公共部门 Team 不含'
 kyc_level: none

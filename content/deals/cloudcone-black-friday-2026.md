@@ -8,6 +8,9 @@ brand: CloudCone
 value: 年付 $12.24 起（≈$1.02/月）
 value_num: 12
 cost: 需要充值
+value_tier: low
+utility: false
+backlogged: false
 highlight: 黑五三条线都标 Lifetime Recurring：存储型 $12.24/年给 1核/1GB/50GB SSD缓存/3TB，纯SSD $13.89/年给 1核/1GB/20GB/3TB，Premium SC2 $29.82/年给 3核/2GB/60GB+快照备份；全系 1Gbps、独立IPv4+3个IPv6、KVM 完整 root
 regions: '[全球] 美国洛杉矶DC4与圣路易斯DC1；SSD线两地差$1'
 kyc_level: none

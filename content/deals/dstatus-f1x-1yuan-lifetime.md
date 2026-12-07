@@ -8,6 +8,9 @@ brand: DStatus
 value: 原价 ¥69 → ¥1（永久 10 台授权，约省 ¥68 / $9.5）
 value_num: 10
 cost: 需要充值
+value_tier: low
+utility: false
+backlogged: false
 highlight: 开发者被破解后办的活动：个人版用码 F1x 从 69 元降到 1 元、永久 10 台正版授权，限量 200 份；不想花钱也能注册领 5 节点永久免费版，探针功能与 AI 运维基本全放
 regions: '[全球] 自部署探针（需自有Linux/群晖/OpenWrt/macOS/Windows机器）'
 kyc_level: none

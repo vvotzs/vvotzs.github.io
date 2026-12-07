@@ -8,6 +8,9 @@ brand: Nous Research
 value: 5 天 0 元（付费 $1.43/$4.28 每百万 token）
 value_num: 20
 cost: 真正免费
+value_tier: low
+utility: false
+backlogged: false
 highlight: 阿里旗舰 Qwen4-Max 在 Nous Portal 限时免费，模型 ID qwen/qwen4-max:free，与 Inferact、vLLM 合作供算力
 regions: '[全球] 注册Nous Portal免费账号即可；免费计划只含免费模型+标准速率限制'
 kyc_level: none

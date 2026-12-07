@@ -8,6 +8,9 @@ brand: Onlook
 value: 免费开源（Apache-2.0），云端协作功能后续收费
 value_num: 5
 cost: 真正免费
+value_tier: low
+utility: false
+backlogged: false
 highlight: 在设计画布上直接改真实代码库：Onlook 把画布盖在你的 repo 上，点中元素说一句「改成卡片布局」，它驱动机器上已有的 Claude Code 或 Codex 产出 git diff / PR，桌面版免费且开源
 regions: '[全球] macOS/Windows/Linux桌面端；需自备Claude Code或Codex订阅'
 kyc_level: none

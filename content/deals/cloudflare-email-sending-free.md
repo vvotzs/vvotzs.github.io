@@ -8,6 +8,9 @@ brand: Cloudflare
 value: 免费（已验证地址不限量）
 value_num: 0
 cost: 真正免费
+value_tier: low
+utility: true
+backlogged: false
 highlight: Workers Free 计划也能用 Email Sending：接入发信域名后，用 Workers 绑定、REST API 或 SMTP 向账号内已验证的目的地址免费发信，不计月配额与每日上限；只有发往任意地址才需升级 Paid
 regions: '[全球] Cloudflare 账号 + 已接入 Workers 的域名；已验证地址收信不限地区'
 kyc_level: none

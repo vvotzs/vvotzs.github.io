@@ -8,6 +8,9 @@ brand: Saily
 value: US$11.99/年的 +1 号码（月付 $0.99 起）
 value_num: 12
 cost: 需要充值
+value_tier: low
+utility: false
+backlogged: false
 highlight: Nord Security 旗下 Saily 在 App 内就能加一个美国 +1 号码：号码月付 $0.99–1.99、年付 $11.99，收短信免费不限量、不必买通话包；开号后要在 App 内做护照 + 人脸 KYC，保号等于保持订阅
 regions: '[美区] 美国+1号码，全球任何地方均可在Saily App开通，不需美国地址或运营商'
 cn_usable: 'yes'

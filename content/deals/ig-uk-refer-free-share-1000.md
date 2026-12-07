@@ -8,6 +8,9 @@ brand: IG
 value: £50–£1,000
 value_num: 50
 cost: 需要交易量
+value_tier: mid
+utility: false
+backlogged: false
 highlight: 投 £1,000 并持有 3 个月，抽一只 £50–£1,000 美股（七成只有 £50–£70），须交 W-8BEN；邀请人拿 £100
 regions: '[英区] 仅英国居民18岁以上、IG全新客户；不能与邀请人同住'
 kyc_level: foreign_only

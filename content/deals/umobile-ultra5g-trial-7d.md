@@ -8,6 +8,9 @@ brand: U Mobile
 value: 10GB / 7 天（约 RM15）
 value_num: 4
 cost: 真正免费
+value_tier: low
+utility: false
+backlogged: false
 highlight: 马来西亚人用 MyUMobile App 开 7 天免费 eSIM：10GB 5G 高速＋全网络无限本地通话，RM0
 regions: '[马来] 仅限马来西亚公民与 MyKad/MyKAS/MyPR/MyTentera 持有者'
 cn_usable: 'no'

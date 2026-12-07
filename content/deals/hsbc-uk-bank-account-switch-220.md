@@ -8,6 +8,9 @@ brand: HSBC UK
 value: £220 现金（≈$293）
 value_num: 293
 cost: 需要交易量
+value_tier: high
+utility: false
+backlogged: false
 highlight: 只在 HSBC 手机 App 里开 Bank Account 才算，60 天内 CASS 整体转入（含 2 个 Direct Debit）、存入 £2,000、用 HSBC 借记卡消费 £500，奖励 60 天内到账
 regions: '[英区] 英国居民；HSBC Bank Account（Basic Bank Account不参加）'
 kyc_level: foreign_only

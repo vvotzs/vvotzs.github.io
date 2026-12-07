@@ -8,6 +8,9 @@ brand: StayConnected365
 value: 500MB–1GB / 7天（约 $5）
 value_num: 5
 cost: 真正免费
+value_tier: low
+utility: false
+backlogged: false
 highlight: $0、不绑卡、无自动续费：13 个目的地各 500MB–1GB／7 天，纯流量无号码，新客每账号／邮箱／设备限领一次，全部不含中国大陆
 regions: '[全球] 13 个单目的地套餐可选，不含中国大陆'
 cn_usable: 'no'

@@ -8,6 +8,9 @@ brand: VideoDB
 value: $20 免费额度
 value_num: 20
 cost: 真正免费
+value_tier: mid
+utility: false
+backlogged: false
 highlight: 官方写明新账号 $20 credits、免信用卡；作为 Claude/ChatGPT 插件或 MCP 服务接上后，贴个链接就能让 AI 找片段、剪好并回传可播放链接
 regions: '[全球] 官网注册，无地区限制；插件需有可用的 Claude 或 ChatGPT 账号'
 kyc_level: none

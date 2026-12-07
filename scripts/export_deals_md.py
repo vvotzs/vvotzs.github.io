@@ -5,6 +5,9 @@ import json, sys
 from pathlib import Path
 import yaml
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from build_site import is_backlogged_deal, value_tier  # noqa: E402
+
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "content" / "deals"
 
@@ -27,6 +30,11 @@ def main():
              "brand": d.get("brand", ""), "aff_url": d.get("aff_url", ""),
              "value": d["value"], "value_num": d.get("value_num"), "cost": d["cost"],
              "highlight": d["highlight"], "regions": d["regions"]}
+        # 排序字段（2026-12-08）：价值档 / 刚需 / 积压难通过
+        m["value_tier"] = value_tier(d)
+        m["utility"] = bool(d.get("utility"))
+        m["backlogged"] = is_backlogged_deal(d)
+        m["reputation"] = d.get("reputation") or "normal"
         if "cn_usable" in d:
             m["cn_usable"] = "yes" if d["cn_usable"] else "no"
         for k in ("kyc_level", "kyc_note", "identity_requirement", "residency_requirement",

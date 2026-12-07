@@ -8,6 +8,9 @@ brand: AWS Quick
 value: 永久免费 + 30天Plus试用($25)
 value_num: 25
 cost: 真正免费
+value_tier: mid
+utility: false
+backlogged: false
 highlight: 用个人邮箱或 Google / Apple / GitHub / Amazon 账号在 aws.amazon.com/quick 注册，直接开通 $0 单用户免费版（1GB 索引、AI 对话、Research 深度研究、Spaces、自定义 Agent、Flows、一句话生成 Web 应用，可接 Slack / M365 / Google / QuickBooks），注册当场自动带 30 天 Plus 试用（月付 $25/人），全程不要 AWS 账号、不要信用卡。
 regions: '[全球] 在aws.amazon.com/quick用邮箱或Google/Apple/GitHub/Amazon账号注册，不需AWS账号与信用卡'
 kyc_level: none

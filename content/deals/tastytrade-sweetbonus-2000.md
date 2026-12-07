@@ -8,6 +8,9 @@ brand: tastytrade
 value: 最高 $2,000
 value_num: 2000
 cost: 需要充值
+value_tier: high
+utility: false
+backlogged: false
 highlight: 新户填码 SWEETBONUS，首笔入金后 30 天内净入金 $2,500 / $5,000 / $25,000 / $100,000 分别得 $50 / $100 / $500 / $2,000，入金与奖励都要放满 12 个月
 regions: '[美区] 美国合法居民、18岁以上；仅限个人现金/保证金/Portfolio Margin账户'
 kyc_level: foreign_only

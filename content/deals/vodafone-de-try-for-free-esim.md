@@ -8,6 +8,9 @@ brand: Vodafone
 value: 30天无限流量（约€40）
 value_num: 40
 cost: 真正免费
+value_tier: mid
+utility: false
+backlogged: false
 highlight: 0€、只有eSIM：德国境内无限5G/4G流量＋德国境内通话Flat，30天到期自动结束、不用取消；18+、每人一次、需idNow视频实名，不含短信发送与境外漫游
 regions: '[德区] 仅德国境内使用，无欧盟漫游；需德国/欧盟证件或居留'
 cn_usable: 'no'

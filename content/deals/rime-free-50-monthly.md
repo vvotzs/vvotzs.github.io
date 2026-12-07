@@ -8,6 +8,9 @@ brand: Rime
 value: $50/月（≈1,667 分钟 Mist v3 合成）
 value_num: 50
 cost: 真正免费
+value_tier: mid
+utility: false
+backlogged: false
 highlight: 注册就送每月 $50 用量、不用绑卡，覆盖 Prism 语音到语音（$0.08/分）、Coda v2（$0.05/分）、Mist v3（$0.03/分）与 Rime STT（$0.002/分），按语音分钟扣额度，等于每月免费合成约 1,667 分钟低延迟语音
 regions: '[全球] 任何能访问rime.ai的地区，在app.rime.ai注册；音色以英文为主'
 kyc_level: none

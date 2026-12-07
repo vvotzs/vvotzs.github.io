@@ -8,6 +8,9 @@ brand: NewsNow
 value: 免费（MIT 开源）
 value_num: 0
 cost: 真正免费
+value_tier: low
+utility: false
+backlogged: false
 highlight: 干净实时热点阅读器：聚合多个资讯源、默认 30 分钟缓存、GitHub 登录同步订阅源，支持 MCP server；fork 后导进 Cloudflare Pages／Vercel 即可零成本自部署
 regions: '[全球] 官方站在线用；自部署可选 Cloudflare Pages／Vercel'
 kyc_level: none

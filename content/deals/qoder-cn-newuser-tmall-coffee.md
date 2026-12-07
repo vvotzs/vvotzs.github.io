@@ -8,6 +8,9 @@ brand: Qoder
 value: 10元猫超卡+18元咖啡卡
 value_num: 28
 cost: 真正免费
+value_tier: mid
+utility: false
+backlogged: false
 highlight: 11/20 12:00–12/21 23:59首次注册Qoder CN个人版，在桌面端做任务就能领：Word+Excel两个插件任务给10元天猫超市卡，连续3天消耗Credits+PPT+建自动化再给18元淘宝闪购咖啡免单卡；5项全做完自动进iPhone 18 Pro抽奖
 regions: '[中国大陆] 仅Qoder CN个人版桌面端；活动期内首次注册的新用户'
 kyc_level: cn_ok

@@ -8,6 +8,9 @@ brand: Kimi
 value: 最高 ¥150,000（≈$20,000）API 额度
 value_num: 20000
 cost: 需要邀请条件
+value_tier: high
+utility: false
+backlogged: false
 highlight: 面向自然科学、工程学及交叉学科的科研人员与团队，按研究需求评审发额度：最高 15 万元 Kimi API（约 70 亿 tokens，不是现金），另给技术支持、新模型优先体验与长期合作机会；首期 12/8 截止，可多次提交以最后一次为准
 regions: '[全球] 线上提交，面向高校与科研机构的自然科学、工程学科人员；额度按评审结果分配'
 kyc_level: none

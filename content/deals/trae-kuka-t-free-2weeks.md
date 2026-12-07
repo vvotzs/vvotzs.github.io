@@ -8,6 +8,9 @@ brand: TRAE
 value: 两周内每日限额内免费（Token 由 TRAE 承担）
 value_num: 10
 cost: 真正免费
+value_tier: low
+utility: false
+backlogged: false
 highlight: 12/3 12:00 至 12/17 12:00，TRAE 中国版个人版全体用户（新老用户均可）用匿名模型 Kuka-T 完成任务所耗 Token 全由 TRAE 承担；按每日限额免费，当天用完次日 0 点恢复，未用次数不结转
 regions: '[中国区] TRAE中国版用户，每日限额'
 kyc_level: cn_ok

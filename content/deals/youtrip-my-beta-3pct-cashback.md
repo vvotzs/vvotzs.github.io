@@ -8,6 +8,9 @@ brand: YouTrip
 value: 最高 RM175 返现（≈$40）
 value_num: 40
 cost: 需要交易量
+value_tier: mid
+utility: false
+backlogged: false
 highlight: 马来西亚YouTrip首批5,000名公测：免开户费/年费/换汇费、免费寄实体Mastercard（支持Apple/Google Pay）；KYC获批起6个月，海外线下非MYR消费返3%（含绑定Alipay的卡消费），每月上限RM25、最高RM175，单笔满RM1
 regions: '[马区] 仅限马来西亚YouTrip账户（18岁以上，公民/PR或持6个月内马来西亚地址证明的外国人）；返现只算海外线下非MYR消费'
 kyc_level: foreign_only

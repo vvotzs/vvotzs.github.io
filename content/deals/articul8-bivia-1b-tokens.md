@@ -8,6 +8,9 @@ brand: Articul8
 value: 最高 10 亿 tokens（按 $0.042/百万输入 ≈ $42）
 value_num: 42
 cost: 真正免费
+value_tier: mid
+utility: false
+backlogged: false
 highlight: Intel 投资的 Articul8 上线决策模型 Bivia：不做文本生成，只输出带置信度的结构化判断（选择、布尔、打分、抽取等 9 种），输出 token 计费为 0、输入 $0.042/百万；官方首发活动前 1 万名早鸟送最高 10 亿 tokens，无需订阅
 regions: '[全球] 官方开放注册；额度只用于Bivia/Articul8平台推理'
 kyc_level: none

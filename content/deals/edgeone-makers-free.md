@@ -8,6 +8,9 @@ brand: Tencent EdgeOne
 value: 50万tokens/月＋全套构建额度
 value_num: 0
 cost: 真正免费
+value_tier: low
+utility: false
+backlogged: false
 highlight: 免费版：内置模型 50 万 tokens/月、40 个项目、500 次构建/月、300 万次 Edge Functions、100 万次 Cloud Functions，KV/Blob 各 1GB、200 个自定义域名＋免费 SSL；官方 FAQ 称免信用卡
 regions: '[全球] EdgeOne 账号（中国站/国际站）激活 Makers 即可；构建与函数按账号配额'
 kyc_level: none

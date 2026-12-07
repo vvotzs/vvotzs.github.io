@@ -8,6 +8,9 @@ brand: ChatterUI
 value: 完全免费（AGPL-3.0）
 value_num: 0
 cost: 真正免费
+value_tier: low
+utility: false
+backlogged: false
 highlight: 安卓原生 LLM 前端：本地模式用 llama.cpp 跑 GGUF，远程模式接 OpenAI 等 API；支持角色卡 v2、TTS、采样器细调，2,965 Stars
 regions: '[全球] 仅 Android（iOS 暂无）；GitHub Releases 直装 APK'
 kyc_level: none

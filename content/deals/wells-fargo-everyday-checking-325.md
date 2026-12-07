@@ -8,6 +8,9 @@ brand: Wells Fargo
 value: $500
 value_num: 500
 cost: 需要交易量
+value_tier: high
+utility: false
+backlogged: false
 highlight: 从官方 welcomebonus 活动页线上开户自动带 offer code，90 天内累计 $1,000 合格电子存款即得 $500（史高档），达标后 30 天内到账；月费 $15 可用 $500 月存款或 $1,500 日余额免除
 regions: '[美区] 美国居民（需SSN/税号），排除签W-8的非居民与外国实体'
 kyc_level: foreign_only

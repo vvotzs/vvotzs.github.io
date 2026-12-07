@@ -8,6 +8,9 @@ brand: AMD
 value: $150 额度（$100 云 + $50 Fireworks）
 value_num: 150
 cost: 真正免费
+value_tier: high
+utility: false
+backlogged: false
 highlight: 免费加入 AMD AI Developer Program，可领 $100 AMD Developer Cloud（MI300X）额度、$50 Fireworks AI 额度，或以 Token Lab 直接免费用 DeepSeek V4 / Qwen3.8 / Gemma 4 等开放模型 API
 regions: '[全球] 有AMD账号的开发者（需填用途与公开主页供审核）'
 kyc_level: none

@@ -8,6 +8,10 @@ brand: Starryblu
 value: 最高 S$60 消费券（约 $45）
 value_num: 45
 cost: 真正免费
+value_tier: mid
+utility: false
+backlogged: false
+reputation: disputed
 highlight: 官方 X 账号 2026-11-19 仍在推「注册最高得 S$60 奖励」；大陆护照 + 中国大陆手机号（+86） + 身份证地址证明即可注册，券在 App 的 My Vouchers 里，按消费自动抵扣
 regions: '[全球] 大陆护照+大陆手机号+身份证地址证明即可注册；账户由新加坡Wotransfer发行'
 kyc_level: cn_ok

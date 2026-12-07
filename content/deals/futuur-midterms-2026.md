@@ -8,6 +8,9 @@ brand: Futuur
 value: 550 USDC
 value_num: 550
 cost: 真正免费
+value_tier: low
+utility: false
+backlogged: false
 highlight: 只用免费 Ooms 玩钱预测美国中期选举，至少 10 个市场起排名，前五名分 550USDC
 regions: '[全球] Ooms 模拟盘全球可玩，领奖需核验身份'
 kyc_level: cn_ok

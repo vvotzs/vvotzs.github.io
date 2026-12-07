@@ -8,6 +8,9 @@ brand: JetFi Mobile
 value: 1GB/24h+7折券（约$4+）
 value_num: 5
 cost: 真正免费
+value_tier: low
+utility: false
+backlogged: false
 highlight: App 内用邮箱注册并填邀请码，新会员得一张110国任选一地的免费eSIM（日/韩/中/港/澳/美等1GB，台/加/欧500MB，海湾/墨300MB，落地起24小时）＋全站eSIM 7折券，券到12/31
 regions: '[全球] 110个国家和地区任选一地，含中国大陆；须在App内兑换'
 cn_usable: 'yes'

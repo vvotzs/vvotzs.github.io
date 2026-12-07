@@ -8,6 +8,9 @@ brand: Agent Use Cases
 value: 完全免费（免登录）
 value_num: 0
 cost: 真正免费
+value_tier: low
+utility: false
+backlogged: false
 highlight: 每天从 Reddit／X／HN／博客抓真实 Agent 实战案例：退税、砍账单、电商自动化、股票研报、开发，按用途分类，每条附可复制 Prompt，免登录无付费墙
 regions: '[全球] 网页直接看；案例来自英文社区，界面为英文'
 kyc_level: none

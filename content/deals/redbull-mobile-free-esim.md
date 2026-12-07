@@ -8,6 +8,9 @@ brand: Red Bull MOBILE
 value: 1.1GB（约 $10）
 value_num: 10
 cost: 真正免费
+value_tier: low
+utility: false
+backlogged: false
 highlight: 注册即送 100MB 全球流量，在 App 设置里输入活动码 TRAVELDEALZ 再免费领 1GB，合计 1.1GB，有效期约 1 年、无需信用卡与 KYC
 regions: '[全球] 全球漫游数据（奥地利运营商，需开数据漫游）；中国大陆实测可激活'
 cn_usable: 'yes'

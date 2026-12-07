@@ -8,6 +8,9 @@ brand: ReCloud
 value: ¥120（原邮交付，续费 ¥30/月）
 value_num: 17
 cost: 需要充值
+value_tier: low
+utility: false
+backlogged: false
 highlight: ReCloud 德国机房：2 核／2GB／10GB／300Mbps／4TB 双向，联通 AS9929 + AS10099 回程（网络上游 91Telecom），续费 ¥30/月，到期 2026-12-25，卖家 nhnhnh000 原邮交付、价格可谈
 regions: '[德区] 德国机房（ReCloud，上游91Telecom AS197213），NodeSeek交易版'
 kyc_level: none

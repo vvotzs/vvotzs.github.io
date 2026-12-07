@@ -8,6 +8,9 @@ brand: SKT air
 value: 84,000 air积分（≈$58，分12个月发放）
 value_num: 58
 cost: 需要交易量
+value_tier: low
+utility: false
+backlogged: false
 highlight: 在 air App 里先登记好友代码，再按010新号或从他社携号转入开通，自开通次月15日起每月7,000P、共12个月领满84,000 air积分，可直接抵月租
 regions: '[韩区] 需韩国本人实名（19岁以上）；010新号或KT/LG U+/알뜰폰携号转入'
 kyc_level: foreign_only

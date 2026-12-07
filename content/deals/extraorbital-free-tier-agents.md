@@ -8,6 +8,9 @@ brand: ExtraOrbital
 value: ≈$13（$5 AI额度+数据库/存储/向量免费额度）
 value_num: 13
 cost: 真正免费
+value_tier: low
+utility: true
+backlogged: false
 highlight: 一条 npx 命令给项目配齐数据库与对象存储：MongoDB 512MB、Redis 256MB/50万命令每月、S3 1GB、Postgres 1个、向量库1GB，凭证直接写进 .env；免注册、免绑卡、无签名表单
 regions: '[全球] 纯API/CLI开通，无需地区证明；单可用区，无SLA'
 kyc_level: none

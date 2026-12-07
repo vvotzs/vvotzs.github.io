@@ -8,6 +8,9 @@ brand: Klarna
 value: £40 + £10
 value_num: 50
 cost: 需要交易量
+value_tier: mid
+utility: false
+backlogged: false
 highlight: 用邀请链接开 Klarna Card，30 天内刷 3 笔 ≥£5 的卡消费，新客拿 £10、推荐人拿 £40；同一位推荐人最多 10 位（合计 £400）
 regions: '[英区] 英国 18+，需 Klarna App 与 Klarna balance'
 kyc_level: foreign_only

@@ -8,6 +8,9 @@ brand: Roamless
 value: 最高$25（7折上限）
 value_num: 25
 cost: 需要交易量
+value_tier: low
+utility: false
+backlogged: false
 highlight: 结算时填 CYBERMONDAY30，所有数据产品（含FLEX随用随充）一律7折、单笔上限$25，新老用户都能用；官方页写着今天最后一天
 regions: '[全球] Roamless App与官网，覆盖200+目的地；需eSIM兼容且无锁设备'
 cn_usable: 'yes'

@@ -31,10 +31,10 @@ U: dict[str, tuple[str, str]] = {
     "stat_active_hint": ("含 {d} 天内即将截止的 {n} 条", "Includes the {n} ending within {d} days"),
     "stat_expiring": ("即将截止", "Ending"),
     "stat_archived": ("已归档", "Archived"),
-    # 胶囊组正下方那行 10px 小字：说明站内排序是 AI 综合打分的结果（不另起区块）
-    "stat_rank_note": ("排序由 AI 综合打分生成", "Ranked by AI scoring"),
+    # 胶囊组正下方那行 10px 小字：说明站内排序口径（2026-12-08 改分层排序，不再叫 AI 打分）
+    "stat_rank_note": ("按门槛与价值综合排序", "Ranked by ease and value"),
     # 桌面端（≥769）同一句说明改挂在首屏更新时间之后；手机仍用上面那行小字
-    "hero_rank_note": ("· AI 综合打分排序", "· AI-ranked"),
+    "hero_rank_note": ("· 综合排序", "· Ease-ranked"),
     "lang_switch": ("EN", "中文"),
     "lang_switch_aria": ("切换为英文版", "Switch to Chinese"),
     # 首屏
@@ -278,7 +278,7 @@ U: dict[str, tuple[str, str]] = {
     "dp_related_aria": ("相关推荐", "Related deals"),
     # 分类目录页（/category/<slug>/ 与 /en/category/<slug>/）
     "cat_count": ("{n} 条进行中的优惠", "{n} live offers"),
-    "cat_sort_note": ("分区内按 AI 综合打分排序", "Ranked by AI scoring within each section"),
+    "cat_sort_note": ("分区内按门槛与价值综合排序", "Ranked by ease and value within each section"),
     "cat_other": ("浏览其他分类", "Browse other categories"),
     "cat_aria": ("分类目录", "Category contents"),
     "cat_all_home": ("首页看全部优惠", "All deals on the home page"),

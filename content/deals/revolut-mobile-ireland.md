@@ -8,6 +8,9 @@ brand: Revolut
 value: 省 €3/月（≈€36/年）
 value_num: 36
 cost: 需要充值
+value_tier: mid
+utility: false
+backlogged: false
 highlight: 爱尔兰不限量 5G 数据 + 英国/EEA 20GB 漫游 + 120 国 1GB Messaging Pass + 免费 NordVPN，eSIM App 内秒开、无合约
 regions: '[爱尔兰] 仅爱尔兰号码与Revolut爱尔兰账户；漫游覆盖英国与EEA'
 cn_usable: 'no'

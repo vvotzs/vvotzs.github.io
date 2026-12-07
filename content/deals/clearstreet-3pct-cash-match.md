@@ -8,6 +8,9 @@ brand: Clear Street
 value: 最高 $10,000
 value_num: 10000
 cost: 需要充值
+value_tier: high
+utility: false
+backlogged: false
 highlight: 11/9–12/31 开户首存，14 天内净入金 $5,000 起给 3% 现金配比（上限 $10,000），配比与本金须留存 5 年
 regions: '[美区] 美国居民（18岁以上，需美国税号与住址）'
 kyc_level: foreign_only

@@ -8,6 +8,9 @@ brand: Tencent EdgeOne
 value: 不限流量CDN＋DDoS防护
 value_num: 0
 cost: 真正免费
+value_tier: low
+utility: false
+backlogged: false
 highlight: 免费套餐：不计量 CDN 流量与 DDoS 防护、通用 SSL 证书、自定义 WAF 规则 5 条、速率限制规则 1 条、边缘函数、Pages、站点与 DNS 分析；开通后长期有效，除非主动销毁
 regions: '[全球] 登录 EdgeOne 账号即可领取，仅主账号；已备案域名才含中国大陆加速'
 kyc_level: none

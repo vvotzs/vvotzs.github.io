@@ -8,6 +8,9 @@ brand: Charles Schwab
 value: $100–$1,000
 value_num: 100
 cost: 需要充值
+value_tier: high
+utility: false
+backlogged: false
 highlight: 用推荐码开券商账户、45 天内净入金 $25,000 起，按档送 $100–$1,000；净入金要在 Schwab 留存一年
 regions: '[美区] 仅美国居民（含美国居民身份的外籍人士），不含美国属地'
 kyc_level: foreign_only

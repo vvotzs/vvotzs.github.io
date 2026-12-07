@@ -8,6 +8,9 @@ brand: Akamai
 value: $100（60天）
 value_num: 100
 cost: 免费试用
+value_tier: high
+utility: false
+backlogged: false
 highlight: 原Linode的$100新客额度：绑卡验身份不扣费，60天内可用于多数Compute套餐、对象存储、块存储与NodeBalancer，GPU套餐除外
 regions: '[全球] 邮箱或Google/GitHub登录；需绑定支付方式'
 kyc_level: none

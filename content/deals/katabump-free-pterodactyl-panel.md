@@ -8,6 +8,9 @@ brand: KataBump
 value: 308MB 内存 + 716MB NVMe，永久免费（付费 €1.50/月起）
 value_num: 0
 cost: 真正免费
+value_tier: low
+utility: false
+backlogged: false
 highlight: Pterodactyl（翼龙）系面板主机，免费档 308MB 内存、716MB NVMe、25% CPU，免信用卡；支持 Node.js / Python 常驻、SFTP、网页 ZIP 上传与 git clone，启动命令可自行修改
 regions: '[全球] 网页面板注册，机房在法国等地；免费档无需信用卡，每4天手动续期'
 kyc_level: none

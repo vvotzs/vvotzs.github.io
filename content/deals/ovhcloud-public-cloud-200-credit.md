@@ -8,6 +8,9 @@ brand: OVHcloud
 value: 最高$300（$200建项目+$100建库）
 value_num: 200
 cost: 需要充值
+value_tier: high
+utility: false
+backlogged: false
 highlight: 首次建Public Cloud项目并实付$0.99，30天内到账$200；再买首个Managed Databases另加$100。额度90天有效，Compute、Local Zones、对象存储、托管K8s都能抵
 regions: '[美区] 仅限OVHcloud美国机房；全球站另用FREETRIAL码'
 kyc_level: none

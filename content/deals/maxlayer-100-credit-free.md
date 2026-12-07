@@ -8,6 +8,9 @@ brand: Maxlayer
 value: $100 云额度（应用+托管数据库）
 value_num: 100
 cost: 真正免费
+value_tier: high
+utility: false
+backlogged: false
 highlight: Maxlayer Cloud 新客送 $100 云额度，链接自带码、免绑卡，邮箱确认后入账；按小时抵应用与托管数据库，30 天内用完，到期收回未用部分
 regions: '[全球] 邮箱注册 maxlayer.cloud；页面未列地区限制'
 kyc_level: none

@@ -8,6 +8,9 @@ brand: Cloudflare
 value: 免费
 value_num: 0
 cost: 真正免费
+value_tier: low
+utility: true
+backlogged: false
 highlight: 每天 10 万请求 + 100 个 Worker + 静态资源无限，免信用卡
 regions: '[全球] 边缘网络节点（无需备案）'
 kyc_level: none

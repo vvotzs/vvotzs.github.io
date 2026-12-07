@@ -8,6 +8,9 @@ brand: Altare
 value: 6 GB RAM / 150% CPU / 10 GB 磁盘（$0，永久）
 value_num: 10
 cost: 真正免费
+value_tier: low
+utility: true
+backlogged: false
 highlight: 官方帮助中心写明 Always Free 无试用期、不过期、不绑卡：6 GB 内存、1.5 核、10 GB 磁盘、最多 4 台服务器，外加 10 GB U3 对象存储与 1 GB KV；闲置不休眠，可跑 Node / Bun / Python 与 Docker 镜像
 regions: '[全球] 官网英文站注册，邮箱即可；中国大陆直连偶有522/注册报错'
 kyc_level: none

@@ -8,6 +8,9 @@ brand: Edgi
 value: 完全免费（无内购）
 value_num: 0
 cost: 真正免费
+value_tier: low
+utility: false
+backlogged: false
 highlight: NNOpt 出的安卓离线 AI 应用：SmolLM2、Granite、Qwen2.5、Bonsai 1-bit 等模型下载后纯本地跑，覆盖聊天、看图、Whisper 转写、离线配音、音乐、语音翻译、声音克隆与深度估计，免账号、无广告、不上传
 regions: '[全球] 仅 Android 8.0+（无 iOS/桌面版）；Google Play 安装，高通 Adreno GPU 机型体验最好，大模型要 6GB 以上内存'
 kyc_level: none

@@ -8,6 +8,9 @@ brand: AVORO
 value: €2.24/月（季付，≈€6.72/季，不含税）
 value_num: 7
 cost: 需要充值
+value_tier: low
+utility: false
+backlogged: false
 highlight: 法兰克福 Nano：1 vCPU／1GB／15GB NVMe／1TB 流量／500Mbit，季付 €2.24/月；Allrounder 4C／16GB／60GB €10.92/月，Storage 4C／16GB／500GB €19.75/月，均不含税，到 11/30
 regions: '[德区] 德国法兰克福机房；价格不含增值税'
 kyc_level: none

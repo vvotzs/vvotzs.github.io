@@ -8,6 +8,9 @@ brand: Snowflake
 value: $400（30天）
 value_num: 400
 cost: 免费试用
+value_tier: high
+utility: false
+backlogged: false
 highlight: 工作邮箱注册即得$400额度与30天使用权，AWS/Azure/GCP任选；可装载查询、跑Snowpark与Streamlit，AI功能要加卡才开
 regions: '[全球] 需有效工作邮箱；云平台、区域与版本注册后不可更改'
 kyc_level: none

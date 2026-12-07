@@ -8,6 +8,10 @@ brand: WorldRemit
 value: £10 券（邀请人 £20）
 value_num: 20
 cost: 需要邀请条件
+value_tier: low
+utility: false
+backlogged: false
+reputation: disputed
 highlight: 新客用推荐链接或推荐码注册，首笔汇款 ≥£30 后双方各得汇款券：英国新客 £10、邀请人 £20；券只能抵下一笔汇款且受最低汇款额限制
 regions: '[英区] 英国↔多数收款国（英国→澳/加纳/印度/尼日利亚/巴基斯坦/美国/孟加拉除外）'
 kyc_level: foreign_only

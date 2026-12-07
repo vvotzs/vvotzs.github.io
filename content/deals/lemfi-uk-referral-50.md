@@ -8,6 +8,10 @@ brand: LemFi
 value: £50 LemFi Cash
 value_num: 50
 cost: 需要邀请条件
+value_tier: low
+utility: false
+backlogged: false
+reputation: disputed
 highlight: 英国新客用推荐码注册即得 £50 LemFi Cash，好友单笔汇 ≥£50 后邀请人同得 £50；这笔钱不能提现，只能在每笔 ≥£50 的汇款里抵 £5、每月最多 3 笔
 regions: '[英区] 英国注册用户（美/加/澳/欧另有等值本币版本）'
 kyc_level: foreign_only

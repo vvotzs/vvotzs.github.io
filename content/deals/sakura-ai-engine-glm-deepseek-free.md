@@ -8,6 +8,9 @@ brand: さくらのAI Engine
 value: 月 3,000 次（超量 输入 ¥0.4／万 token）
 value_num: 2
 cost: 免费试用
+value_tier: low
+utility: false
+backlogged: false
 highlight: 日本境内数据中心跑的 GLM-5.3-Flash 与 DeepSeek-V4.1-Flash 公共预览，Chat Completions 每月 3,000 次免费，两个模型都能读图（GLM 还能读视频），OpenAI 兼容调用，适合要数据不出日本的项目
 regions: '[日本区] 需日本手机号电话认证+信用卡登记；推理在日本国内数据中心，入力数据不留存'
 kyc_level: cn_ok_extra

@@ -8,6 +8,9 @@ brand: povo2.0 (KDDI)
 value: ≈$20/月（比照 ChatGPT Plus；Pro 档更贵）
 value_num: 20
 cost: 真正免费
+value_tier: mid
+utility: true
+backlogged: false
 highlight: 基本料 0 日元的 povo2.0，在 povo AI 里追加 ChatGPT 5.5、5.5 Pro、5.5 Thinking 三个模型，追加料金なし・使い放題；图片生成 Nano Banana 2 每日 3 次，前提是账户里还有数据余额
 regions: '[日区] 日本 povo2.0 契约者（au 回线，需日本身份与支付方式）'
 kyc_level: foreign_only

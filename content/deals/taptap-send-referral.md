@@ -8,6 +8,9 @@ brand: Taptap Send
 value: $10
 value_num: 10
 cost: 需要邀请条件
+value_tier: low
+utility: false
+backlogged: false
 highlight: 首笔汇款前填邀请码，双方各得抵扣，需汇给非邀请人
 regions: '[多区] 美/英/德/法/西/意/荷等发送国，各区最低汇款额不同'
 kyc_level: foreign_only

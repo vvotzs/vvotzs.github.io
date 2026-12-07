@@ -8,6 +8,9 @@ brand: Contabo
 value: 24个月省€43.20（20%off，锁价两年）
 value_num: 43
 cost: 需要充值
+value_tier: mid
+utility: false
+backlogged: false
 highlight: 新推的 Performance 入门款 2 AMD EPYC vCPU / 4GB / 75GB NVMe / 300Mbit / 不限流量，24 个月合约 €7.20 月均（不含税，原 €9.00）；Core VPS 4 起 €4.40、Max Performance VDS 起 €43.20
 regions: '[全球] 欧盟机房免费，英国等部分机房另加月费（Plus 2 选英国 +€2.54/月）'
 kyc_level: none

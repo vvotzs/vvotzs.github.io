@@ -8,6 +8,9 @@ brand: Prompt Motion
 value: 免费（免登录）
 value_num: 0
 cost: 真正免费
+value_tier: low
+utility: false
+backlogged: false
 highlight: 2026-10-05 上线的 AI 动效案例库：每条先放一段用 Claude Opus 做出的动效视频，再给做出它的完整 Prompt；标 Skill 的给可安装的技能，视频注明 X 作者并链回原帖，全站免费浏览与复制、免登录
 regions: '[全球] 浏览器打开即看；复制 Prompt 后要复现需自备 Claude 与 Remotion／HyperFrames 等渲染工具'
 kyc_level: none

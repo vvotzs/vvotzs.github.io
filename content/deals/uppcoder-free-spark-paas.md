@@ -8,6 +8,9 @@ brand: Uppcoder
 value: 免费PaaS容器（$0，无时间限制）
 value_num: 8
 cost: 真正免费
+value_tier: low
+utility: true
+backlogged: false
 highlight: 官方计价页写明 Free（Spark）层没有时间限制、不要卡：每台 Stack 自带云端编辑器、终端、可从本机编辑器直连的 SSH、自动 TLS 与每日备份；模板涵盖 PostgreSQL/MySQL/MariaDB、WordPress、Gitea、n8n、Django/FastAPI/Next.js
 regions: '[全球] 邮箱或 GitHub 注册，免绑卡；官网英文站，中国大陆可直连'
 kyc_level: none

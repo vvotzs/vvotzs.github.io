@@ -8,6 +8,9 @@ brand: Rebtel
 value: $10
 value_num: 10
 cost: 需要充值
+value_tier: low
+utility: false
+backlogged: false
 highlight: 好友用你的 Rebtel 邀请链接注册并完成一笔至少 $1 的充值，双方各得 $10 通话信用，可打国际电话也可给海外号码充值；一个人最多邀请 50 位
 regions: '[全球] Rebtel新用户；App或官网注册，需能接收验证码'
 cn_usable: 'no'

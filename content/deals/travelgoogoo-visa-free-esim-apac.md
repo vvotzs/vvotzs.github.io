@@ -8,6 +8,9 @@ brand: Travelgoogoo
 value: Infinite 2GB全球+2GB亚太；Signature 1GB全球+1GB亚太；Platinum 1GB全球
 value_num: 0
 cost: 真正免费
+value_tier: low
+utility: false
+backlogged: false
 highlight: 亚太发行的Visa卡输16位卡号即领365天eSIM，按卡等级给1–2GB全球流量+同量亚太流量+全年通讯软件免流；需约NT$30验卡预授权（不实际扣款）
 regions: '[亚太区发卡] 仅限亚太地区发行的Visa Infinite/Signature/Platinum；流量覆盖120多国'
 cn_usable: 'yes'

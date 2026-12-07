@@ -8,6 +8,9 @@ brand: ColorfulBox
 value: 首期55%OFF；BOX2 36个月月¥436（原¥968）＋迁移代行¥14,080全免
 value_num: 0
 cost: 需要充值
+value_tier: low
+utility: false
+backlogged: false
 highlight: 官网实读：11/24 11:00–12/8 23:59，BOX2–BOX8 的12个月以上新规首期55%OFF；他社WordPress迁移代行从¥14,080降到0（码WPMOVEBF26，1人1站）；BOX2以上12个月契约送免费域名
 regions: '[日区] 日本国内共享服务器（LiteSpeed），面向日本WordPress站点'
 kyc_level: none

@@ -8,6 +8,9 @@ brand: JS.ORG
 value: 免费二级域名（$0/年）
 value_num: 10
 cost: 真正免费
+value_tier: low
+utility: true
+backlogged: false
 highlight: 2015 年至今的 JS 社区后缀、已进 PSL：内容必须与 JavaScript 生态直接相关（npm 包、JS 工具、文档站），仓库加 CNAME 再提 PR，通常 24 小时内生效，DNS 由 Cloudflare 免费支撑
 regions: '[全球] GitHub账号；内容须属JavaScript生态'
 kyc_level: none

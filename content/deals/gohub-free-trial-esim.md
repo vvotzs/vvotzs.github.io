@@ -8,6 +8,9 @@ brand: GoHub
 value: 300MB / 1 天（约 $3）
 value_num: 3
 cost: 真正免费
+value_tier: low
+utility: false
+backlogged: false
 highlight: 新用户 App 内领 300MB 高速流量，1 天有效；覆盖中国、日韩、新马泰等 12 个亚洲目的地，不用绑卡
 regions: '[亚洲12国] 中国、日本、韩国、泰国、新加坡、马来西亚、越南、印尼、菲律宾、香港、台湾、印度'
 cn_usable: 'yes'

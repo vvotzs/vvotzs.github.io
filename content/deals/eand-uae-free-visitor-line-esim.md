@@ -8,6 +8,9 @@ brand: e& UAE
 value: 10GB / 24 小时（约 $12）
 value_num: 12
 cost: 真正免费
+value_tier: low
+utility: false
+backlogged: false
 highlight: AED 0 还含一个新号，刷脸自助激活，阿布扎比/沙迦机场入境后立刻能用
 regions: '[阿联酋] 仅阿联酋本地数据；阿布扎比扎耶德机场、沙迦机场入境及e&官网线上'
 cn_usable: 'no'

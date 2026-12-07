@@ -8,6 +8,9 @@ brand: Gate US
 value: 35 USDT 代金券 + 每日 BTC 交易奖励最高 40 USDT
 value_num: 35
 cost: 需要交易量
+value_tier: mid
+utility: false
+backlogged: false
 highlight: 新客完成 KYC 得 5 USDT、首次净入金 $50 得 15 USDT、首笔现货成交 $50 再得 15 USDT；新老用户每天现货交易还能领最多 40 USDT 等值 BTC
 regions: '[美区] 美国支持州（纽约等不支持），需 KYC'
 kyc_level: foreign_only

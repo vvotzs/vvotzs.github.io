@@ -8,6 +8,9 @@ brand: RakSmart
 value: 秒杀 $2.99/月起；年付 $49.90 起
 value_num: 50
 cost: 需要充值
+value_tier: mid
+utility: false
+backlogged: false
 highlight: 限时秒杀：台湾 2C2G／50G／3TB BGP 只要 $2.99/月（原价 $8.81），圣何塞 2C4G／50G 走 China Optimized VIP 5G 5TB 或 Enterprise CN2 1TB 都是 $4.99/月（原价 $15.25／$14.99）；年付 2C4G／50G NVMe 圣何塞 China VIP 3TB $49.90/年（原价 $129.10）；另有 $3／$30／$60 满减券与 VPS 7 折券
 regions: '[全球] 美国圣何塞/洛杉矶、香港、台湾等机房；CN2为回国优化线路'
 kyc_level: none

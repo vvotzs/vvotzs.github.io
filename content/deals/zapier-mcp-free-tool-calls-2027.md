@@ -8,6 +8,9 @@ brand: Zapier
 value: 不限次数的免费工具调用
 value_num: 0
 cost: 真正免费
+value_tier: low
+utility: false
+backlogged: false
 highlight: 2026-11-23 12:00 ET 至 2027-01-05 12:00 ET，通过 Zapier MCP 服务器成功的工具调用一律 0 任务，失败调用也不计；每次会话调用数、每个服务器的工具数都不设上限
 regions: '[全球] 线上，需一个 Zapier 账号（免费档即可）'
 kyc_level: none

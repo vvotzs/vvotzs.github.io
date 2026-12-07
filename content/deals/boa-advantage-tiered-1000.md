@@ -8,6 +8,9 @@ brand: Bank of America
 value: $100–$1,000
 value_num: 1000
 cost: 需要交易量
+value_tier: high
+utility: false
+backlogged: false
 highlight: 从活动页开 Advantage 支票账户，90 天内合格直存合计 $2,000 / $5,000 / $10,000 / $15,000 得 $100 / $300 / $500 / $1,000
 regions: '[美区] 美国居民（需SSN/ITIN与美国地址）'
 kyc_level: foreign_only

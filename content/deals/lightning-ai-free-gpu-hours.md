@@ -8,6 +8,9 @@ brand: Lightning AI
 value: 最多约 50 GPU 小时
 value_num: 30
 cost: 真正免费
+value_tier: mid
+utility: false
+backlogged: false
 highlight: 免费档送 5 credits，绑卡再加 25（共约 $30），在可中断机器上约 50 GPU 小时；另送 1 个 24/7 CPU Studio，T4 $0.55/小时
 regions: '[全球] 浏览器 Studio；需手机号验证，部分地区不可用'
 kyc_level: none

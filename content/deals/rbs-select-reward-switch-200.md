@@ -8,6 +8,9 @@ brand: Royal Bank of Scotland
 value: £200（约 $260）
 value_num: 260
 cost: 需要充值
+value_tier: high
+utility: false
+backlogged: false
 highlight: 用 CASS 把别家活期账户全转到 RBS Select 或 Reward，60 天内入金 £1,250 并留存 24 小时、登录一次手机银行，£200 在 30 天内到账
 regions: '[英区] 仅英国居民18+；2026-05-06当天未持有RBS活期账户'
 kyc_level: foreign_only

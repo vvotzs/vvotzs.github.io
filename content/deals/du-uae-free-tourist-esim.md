@@ -8,6 +8,9 @@ brand: du
 value: 10GB / 24 小时（约 $12）
 value_num: 12
 cost: 真正免费
+value_tier: low
+utility: false
+backlogged: false
 highlight: 入境迪拜/阿布扎比后扫码领取，10GB 本地流量免费用 24 小时，不用买套餐、不用换号
 regions: '[阿联酋] 仅阿联酋本地数据（不可漫游）；迪拜、阿布扎比、沙迦机场入境后领取'
 cn_usable: 'no'

@@ -8,6 +8,9 @@ brand: eSimNote
 value: 1GB / 10天流量（≈$5，实测领不到）
 value_num: 0
 cost: 真正免费
+value_tier: low
+utility: false
+backlogged: false
 highlight: 实测无法领取并转入归档：2026-11-25 实读 claim.php 与内联 JS，分享解锁只是打开分享窗后 2 秒无条件显示「Share Verified!」，30 秒进度条走完由 「// Generate Dummy QR」 用 api.qrserver.com 现画一张二维码，内容是编造的 「LPA:1$esimnote.com$TRIAL-<时间戳>」，页面没有任何 form、fetch 或后端接口，扫码装不上；详情页保留备查，替代方案见页面顶部的同分类推荐
 regions: '[全球] 12个目的地：美国、欧洲33国、英国、德国、法国、西班牙、意大利、加拿大、澳大利亚、日本、土耳其、新加坡；不含中国大陆（首页付费套餐才有中国 $2.50/GB）'
 kyc_level: none

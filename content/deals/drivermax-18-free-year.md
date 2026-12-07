@@ -8,6 +8,9 @@ brand: DriverMax
 value: 1 年完整版授权
 value_num: 5
 cost: 真正免费
+value_tier: low
+utility: false
+backlogged: false
 highlight: Snapfrog 圣诞日历送的 DriverMax 18 一年授权：填姓名 + 邮箱就发序列号，不用付款；页内 €19.99 是「再送 2 年」的付费升级，不要误付
 regions: '[德区] drivermax.de（PohlMedia / Snapfrog 活动页），德语'
 kyc_level: none

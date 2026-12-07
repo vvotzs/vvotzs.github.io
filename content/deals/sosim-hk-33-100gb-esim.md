@@ -8,6 +8,9 @@ brand: SoSIM（和记电讯 3HK）
 value: HK$33 得 100GB / 30 日（≈¥30）
 value_num: 8
 cost: 需要充值
+value_tier: low
+utility: false
+backlogged: false
 highlight: 3HK 旗下储值卡，HK$33 一张、eSIM 网店即买即扫 10 分钟开卡，新卡再送 50GB（共 100GB）+ 免费 SIM 转 eSIM 券
 regions: '[香港] 香港本地30日50GB+新客额外50GB+1,500分钟本地通话；香港使用须实名'
 kyc_level: cn_ok

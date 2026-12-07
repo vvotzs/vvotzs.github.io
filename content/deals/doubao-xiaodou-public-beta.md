@@ -8,6 +8,9 @@ brand: 豆包
 value: 公测期免费额度（付费档社区称标准¥68/月，待核实）
 value_num: 20
 cost: 免费试用
+value_tier: mid
+utility: false
+backlogged: false
 highlight: 字节豆包的手机端个人智能体，输邀请码即可公测；能结合已连接应用主动提醒、跟进度，代你打电话问商家并回看通话记录，授权后可读抖音、飞书、日历、联系人；后台有隔离沙箱终端
 regions: '[中国区] 邀请制公测，需中国手机号与豆包账号；客户端iOS/安卓（鸿蒙经卓易通）'
 kyc_level: none

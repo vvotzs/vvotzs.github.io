@@ -8,6 +8,9 @@ brand: OpenCSG 传神社区
 value: 30元Token券+CSGLite一个月订阅（官方称原价¥39），报名黑客松另加20 Token券
 value_num: 50
 cost: 真正免费
+value_tier: mid
+utility: false
+backlogged: false
 highlight: 注册并通过实名认证后系统自动派发30元Token券与CSGLite一个月订阅；报名盐城黑客松另领20 Token券；Token券直接抵扣OpenAI兼容网关的模型API调用
 regions: '[中国区] 国内平台，需实名认证（证件要求待核实）'
 kyc_level: cn_ok

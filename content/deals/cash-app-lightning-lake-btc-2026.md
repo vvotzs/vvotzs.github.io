@@ -8,6 +8,9 @@ brand: Cash App
 value: 最高1 BTC + 253,500份$1–$21奖金
 value_num: 21
 cost: 真正免费
+value_tier: low
+utility: false
+backlogged: false
 highlight: 美国18+实名Cash App账户在btc.day每天免费玩一次Fly Bait，买$10 BTC再得Mega Lure一次，也可走免购买表单；奖池253,500份$1–$21现金加1枚BTC，全以BTC发放
 regions: '[美区] 仅美国50州与DC居民，18+，需实名Cash App账户'
 kyc_level: foreign_only

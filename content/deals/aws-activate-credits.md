@@ -8,6 +8,9 @@ brand: Amazon Web Services
 value: $1,000 起，最高 $200,000（按阶段核定）
 value_num: 1000
 cost: 真正免费
+value_tier: high
+utility: false
+backlogged: false
 highlight: 自筹资金初创直接申请Activate Founders，先给$1,000、部分可加到$5,000；拿到加速器、天使或VC等Activate Provider的Org ID可申请Activate Portfolio，最高$200,000；之后另有邀请制AI初创额度
 regions: '[全球] 线上申请；须B轮前、成立10年内，不适用AWS中国区域'
 kyc_level: none

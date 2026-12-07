@@ -8,6 +8,9 @@ brand: ExpressVPN
 value: ≈$254 返现（2 年 Pro $195.72，倒赚约 $59）
 value_num: 254
 cost: 需要充值
+value_tier: low
+utility: false
+backlogged: false
 highlight: 黑五2年+4个月：Basic $78.12、Advanced $111.72、Pro $195.72；TopCashback美国站新客任意套餐返130%，Pro返约$254、倒赚约$59，商家页倒计时显示加码约11-27 16:00（北京时间）结束
 regions: '[美区] TopCashback美国站跳转ExpressVPN官网下单；返现只给新客首单，按不含税的订阅价算'
 kyc_level: none

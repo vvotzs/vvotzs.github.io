@@ -8,6 +8,9 @@ brand: Surething
 value: 500 积分 + 每月最多 750 刷新积分
 value_num: 0
 cost: 真正免费
+value_tier: low
+utility: false
+backlogged: false
 highlight: Surething 新用户注册即得 500 积分、不用绑卡；Free 档每个账单周期最多 5 天可把余额刷新回 150 积分（合计 750），是跑营销、社媒、销售与运营的 AI Agent 平台。
 regions: '[全球] surething.io，注册即用，免绑卡'
 kyc_level: none

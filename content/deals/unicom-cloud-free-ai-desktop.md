@@ -8,6 +8,9 @@ brand: 联通云（CUCloud）
 value: ¥164.67（约 $23）
 value_num: 23
 cost: 真正免费
+value_tier: mid
+utility: false
+backlogged: false
 highlight: 双 11 算力狂欢：新客 0 元开 1 个月 4 核 8G / 80G 系统盘 AI 云桌面，预置千问办公；选「OpenClaw 虾壳版」镜像再送 Token Plan Lite
 regions: '[中国区] 联通云（cucloud.cn）；需实名（国内扫脸/海外护照），新客专享'
 kyc_level: cn_ok

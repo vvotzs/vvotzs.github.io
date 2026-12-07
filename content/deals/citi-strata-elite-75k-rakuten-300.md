@@ -8,6 +8,9 @@ brand: Citi
 value: 75,000 点 + 最高 $300
 value_num: 1050
 cost: 需要交易量
+value_tier: high
+utility: false
+backlogged: false
 highlight: 开卡 3 个月内刷 $6,000 得 75,000 ThankYou 点（官方称价值近 $1,500）；经 Rakuten 申请另得最高 $300 现金/Bilt 点（按账户不同，有人只看到 $220/$225），$595 年费
 regions: '[美区] 美国地址 + SSN/ITIN'
 kyc_level: foreign_only

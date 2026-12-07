@@ -8,6 +8,9 @@ brand: Names.co.uk
 value: 免费 1 年（约 £10）
 value_num: 13
 cost: 真正免费
+value_tier: low
+utility: false
+backlogged: false
 highlight: Names.co.uk 给新客户免费注册一个 .co.uk 域名一年，同时可以用 £1.99 加一个 .com；只要在线付款、按年注册，续费再按官网标准价
 regions: '[英区/全球] Names.co.uk新客户；需在线支付方式验证；部分后缀限英国本地使用'
 kyc_level: cn_ok_extra

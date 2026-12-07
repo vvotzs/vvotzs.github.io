@@ -8,6 +8,9 @@ brand: NodeSeek
 value: MEGABOX-PRO 一年（约 $49）+ MALIBU 一年使用权 + 16 × MeowBox-Dallas Lite（1C/512M/7G/512G）
 value_num: 49
 cost: 真正免费
+value_tier: low
+utility: false
+backlogged: false
 highlight: 回复口令即可参与，黑五（11-27）当天开奖：第一弹 16 台达拉斯 MeowBox Lite 一年、第二弹 LAX.AN4.Pro MALIBU 一年 root 使用权、第三弹搬瓦工 MEGABOX 一年
 regions: '[中国区] NodeSeek论坛帖内抽奖（需账号）；奖品为美国达拉斯/洛杉矶机房VPS'
 kyc_level: none

@@ -8,6 +8,9 @@ brand: Paradev
 value: Pro免费3个月（省$60）
 value_num: 60
 cost: 免费试用
+value_tier: mid
+utility: false
+backlogged: false
 highlight: 原 Superset、MIT 开源的多代理工作台：结账填 BFCM2026，Pro（月付 $20）连用 3 个月实付 $0；不含模型额度，需自备 Claude Code / Codex 的 Key；仅 macOS/Linux 桌面端
 regions: '[全球] 桌面端仅 macOS / Linux；iOS / Android App 可遥控本机代理'
 kyc_level: none

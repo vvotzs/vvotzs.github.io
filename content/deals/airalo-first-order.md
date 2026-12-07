@@ -8,6 +8,9 @@ brand: Airalo
 value: 15% off（上限$100）
 value_num: 15
 cost: 需要充值
+value_tier: low
+utility: false
+backlogged: false
 highlight: Airalo官方合作新客码NEWTOAIRALO15：首张eSIM 15%off、折扣上限$100，官方条款写到2027-01-01（用完即止）；黑五另有BLACK25的Unlimited套餐25%off，见另一条
 regions: '[全球] 200+国家/地区的本地、区域与全球套餐'
 cn_usable: 'yes'

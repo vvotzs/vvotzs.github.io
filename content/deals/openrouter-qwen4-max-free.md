@@ -8,6 +8,9 @@ brand: OpenRouter
 value: 免费 API（1M 上下文）
 value_num: 15
 cost: 真正免费
+value_tier: low
+utility: false
+backlogged: false
 highlight: 阿里 Qwen4-Max（11/16 发布）与腾讯 Hy4 Flash 在 OpenRouter 上以 :free 端点开放，输入输出 $0，1M 上下文，限速调用
 regions: '[全球] OpenRouter账号可用；免费端点有速率限制，Qwen4-Max暂不支持EU区内路由'
 kyc_level: none

@@ -8,6 +8,9 @@ brand: 中国工商银行
 value: 消费 2% 返现，白金卡每月 ¥500 / 每年 ¥5,000（≈$70/月）
 value_num: 70
 cost: 需要交易量
+value_tier: mid
+utility: false
+backlogged: false
 highlight: 持万事达或 Visa 品牌的工银环球旅行 Plus 卡，在中国境外（含港澳台）线上线下的万事达 / Visa 网络消费返 2%，白金卡每月上限 ¥500、每年 ¥5,000，金卡每月 ¥200
 regions: '[中国区] 工行境内发行的环球旅行Plus信用卡（万事达/Visa）；境外及港澳台消费'
 kyc_level: cn_ok

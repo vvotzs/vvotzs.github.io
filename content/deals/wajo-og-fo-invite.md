@@ -9,6 +9,9 @@ aff_url: https://wajo.ai/join?code=9RZJ5H5Z&utm_source=referral&utm_medium=invit
 value: OG Fo 免费（不限任务）
 value_num: 0
 cost: 需要邀请条件
+value_tier: low
+utility: false
+backlogged: false
 highlight: 会打电话、发邮件、进群聊、代下单的 AI 代办助理；OG Fo 免费但仅限邀请，用 OG 用户的邀请链接注册免排队直接进 OG Fo，不限任务与通话、可群聊、可接入 Claude，普通注册只有每天 1000 任务的 Fo Mini
 regions: '[全球] 网页注册；Fo 只用美国号码打电话'
 kyc_level: none

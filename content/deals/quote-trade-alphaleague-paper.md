@@ -8,6 +8,9 @@ brand: Quote.Trade
 value: 1,000 USDC
 value_num: 1000
 cost: 真正免费
+value_tier: low
+utility: false
+backlogged: false
 highlight: 免费模拟盘，$1,000 虚拟本金按净收益率排名，冠军 500USDC，钱包从未入金即可参加
 regions: '[全球] 线上模拟盘，美国用户仅限 Paper；受制裁地区除外'
 kyc_level: cn_ok

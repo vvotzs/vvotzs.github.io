@@ -8,6 +8,9 @@ brand: E2B
 value: 一次性 $100 用量额度（免绑卡）
 value_num: 100
 cost: 真正免费
+value_tier: high
+utility: false
+backlogged: false
 highlight: 官网定价页实读：Hobby 免费档给一次性 $100 用量额度、不需要信用卡；单次沙盒最长跑1小时、10个并发，默认CPU/RAM，按秒计费从额度里扣
 regions: '[全球] 云端沙盒，邮箱或GitHub注册即可；额度用给AI Agent跑代码，不是VPS'
 kyc_level: none

@@ -8,6 +8,9 @@ brand: TRAE
 value: 单站 10GB/日 + 100 QPS（限免，$0）
 value_num: 0
 cost: 免费试用
+value_tier: low
+utility: false
+backlogged: false
 highlight: 用 TRAE 的「一键部署」把页面或 Node 应用直接发到公网：限免期间站点运行不扣积分，单站 10GB/日、100 QPS，自带子域名与 HTTPS
 regions: '[中国区] TRAE国内版客户端（Agent窗口→我的站点），手机号注册'
 kyc_level: none

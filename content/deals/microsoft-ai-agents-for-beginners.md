@@ -8,6 +8,9 @@ brand: Microsoft
 value: 18堂课（$0，MIT）
 value_num: 0
 cost: 真正免费
+value_tier: low
+utility: false
+backlogged: false
 highlight: 微软官方开源课：18 堂课讲工具调用、规划、多代理、MCP、记忆管理与 Computer Use，配视频和 Python 示例，50+ 语言含简体与繁体中文，MIT 协议
 regions: '[全球] 在线免费；GitHub 与微软 Learn 都能看，部分示例需 Azure／Foundry'
 kyc_level: none

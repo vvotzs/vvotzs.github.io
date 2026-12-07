@@ -8,6 +8,10 @@ brand: LemFi
 value: €50 LemFi Cash（≈$54）
 value_num: 54
 cost: 需要邀请条件
+value_tier: low
+utility: false
+backlogged: false
+reputation: disputed
 highlight: 在欧洲注册 LemFi 用推荐码即得 €50；被邀请人首笔汇 ≥€50 到欧洲以外国家后邀请人同得 €50，每笔抵 €5、每月最多 €15
 regions: '[欧区] 欧洲（如德国）注册的LemFi用户；英国另有£50版本'
 kyc_level: foreign_only

@@ -8,6 +8,9 @@ brand: Saily
 value: $10
 value_num: 10
 cost: 需要邀请条件
+value_tier: low
+utility: false
+backlogged: false
 highlight: 首单立减 $5（Ultra $10），推荐人得等额积分
 regions: '[全球] 150+目的地（按套餐标注可用国家）'
 cn_usable: 'yes'

@@ -8,6 +8,9 @@ brand: Vyce.cloud
 value: 1 核 / 2GB / 6GB 的 root VPS（付费 $1.99/月起）
 value_num: 0
 cost: 真正免费
+value_tier: low
+utility: true
+backlogged: false
 highlight: 免绑卡的免费 KVM/容器 VPS：1 核、2GB 内存、6GB 盘、root SSH、公网 IPv6 与浏览器终端，约 2 分钟开机；从面板手动续期保活，停机 3 天会被删除，免费名额先到先得
 regions: '[全球] 官网标注欧洲与亚洲两个在线地区（美国即将上线）；需注册满30天的GitHub账号'
 kyc_level: none

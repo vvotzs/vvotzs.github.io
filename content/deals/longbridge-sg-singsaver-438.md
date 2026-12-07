@@ -8,6 +8,9 @@ brand: Longbridge SG
 value: S$438 现金（约 $325）；低档 S$210（约 $156）
 value_num: 325
 cost: 需要充值
+value_tier: low
+utility: false
+backlogged: false
 highlight: 11/23–11/30 经 SingSaver 新开 Longbridge SG，单笔入金 S$10,000 留 90 天并做 3 笔交易，可选 S$438 现金、S$470 Grab 券或 S$444 苹果套装
 regions: '[新加坡] 仅限新加坡公民/PR/EP、S Pass、工作准证持有者；交易美股、港股、新加坡股'
 kyc_level: foreign_only

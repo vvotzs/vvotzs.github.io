@@ -8,6 +8,9 @@ brand: CALL-E (AI Rudder)
 value: 100 credits（≈$1，约 15 通 30 秒电话）
 value_num: 1
 cost: 真正免费
+value_tier: low
+utility: false
+backlogged: false
 highlight: 把「得打个电话」的事交给 ChatGPT / Claude / Muse / Claude Code：它先出通话计划，你确认后拨真实美加号码，穿过语音菜单与等待，回传摘要、逐字稿和结构化结果。
 regions: '[美/加区] 拨号目的地为美国、加拿大真实号码；另有约20国国际号码主要供开发测试'
 kyc_level: none

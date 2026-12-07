@@ -8,6 +8,9 @@ brand: Raisin UK
 value: £100（约 $130）
 value_num: 130
 cost: 需要充值
+value_tier: high
+utility: false
+backlogged: false
 highlight: 新客经推荐链接注册后，把第一个储蓄账户开成 1 年期以上定存并存入 £10,000（单笔、不可拆分），28 天内双方各得 £100
 regions: '[英区] 仅英国居民18岁以上；Raisin UK新客户（未注册过）'
 kyc_level: foreign_only

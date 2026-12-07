@@ -8,6 +8,9 @@ brand: LXI.be
 value: 5GB 空间 + 无限流量（Pro 同档 €9.99/月）
 value_num: 0
 cost: 真正免费
+value_tier: low
+utility: true
+backlogged: false
 highlight: 德国 LXI.be 免费档 €0 永久：5GB 空间、流量不限、PHP 8.3 + MariaDB、5 个 .lxi.be 子域名、免费 SSL、无广告，另送 5,000 启动 AI 积分
 regions: '[全球] 服务器在欧盟（德国慕尼黑公司运营），免绑卡免合同；后台为德文'
 kyc_level: none

@@ -8,6 +8,9 @@ brand: Webull
 value: 5 股碎股（约 $15，单股 $3–$300，多数为最低档）
 value_num: 15
 cost: 需要充值
+value_tier: low
+utility: false
+backlogged: false
 highlight: Webull 英国新客一次性入金 £500 并持有 60 天，可在奖励中心领 5 股美国碎股，单股 $3–$300，另送 12 个月 Nasdaq TotalView Level 2 行情与 90 天英股免佣卡
 regions: '[英区] 仅Webull英国新客户，需英国身份验证与本地银行入金'
 kyc_level: foreign_only

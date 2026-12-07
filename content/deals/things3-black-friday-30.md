@@ -8,6 +8,9 @@ brand: Things 3
 value: iOS省$3、Mac省$15
 value_num: 15
 cost: 需要充值
+value_tier: low
+utility: false
+backlogged: false
 highlight: 官方黑五周11/23–11/30，Things 3全平台-30%，App Store现价已含折扣：iPhone $6.99（原$9.99）、Mac $34.99（原$49.99），不用优惠码
 regions: '[全球] App Store各地店面按当地定价打折'
 kyc_level: none

@@ -8,6 +8,9 @@ brand: PingVitals
 value: 限时免费（原价未公布）
 value_num: 0
 cost: 真正免费
+value_tier: low
+utility: false
+backlogged: false
 highlight: Mac 原生网络监测：7×24 追踪多个目标的 RTT、抖动与丢包，24 小时热力条与趋势图、最近 200 条探测明细；纯本地、无需 root、开发者声明不收集数据；现免费，开发者称限免几天
 regions: '[全球] Mac App Store（中国区可下）；需 macOS 15.0+ 与 M1 及以上芯片'
 kyc_level: none

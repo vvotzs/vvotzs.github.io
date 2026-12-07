@@ -8,6 +8,9 @@ brand: InstaBox
 value: 4 vCPU / 8 GiB（$0/月）
 value_num: 0
 cost: 真正免费
+value_tier: low
+utility: true
+backlogged: false
 highlight: 免费 1 台 4 vCPU / 8 GiB 云电脑，预装 Claude Code 与 Codex，GitHub 登录即可开，闲置自动暂停不计费
 regions: '[全球] 机器开在美国机房；免费版1台，闲置30分钟自动暂停、1秒内恢复'
 kyc_level: none

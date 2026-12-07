@@ -8,6 +8,9 @@ brand: Raycast
 value: Pro省$28.80/年、Teams Pro省$43.20/席、Pro+省$28.80
 value_num: 29
 cost: 需要充值
+value_tier: low
+utility: false
+backlogged: false
 highlight: Raycast官方黑五只给新订年付：Individual Pro $96→$67.20、Teams Pro $144→$100.80/席（码BFPRO），Individual Pro+ $192→$163.20（码BFPROPLUS）
 regions: '[全球] 官网直购，美元结算'
 kyc_level: none

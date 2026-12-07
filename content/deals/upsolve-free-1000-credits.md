@@ -8,6 +8,9 @@ brand: Upsolve AI
 value: 1,000 Credits（≈$100）
 value_num: 100
 cost: 真正免费
+value_tier: high
+utility: false
+backlogged: false
 highlight: 注册即得 $0 免费版：1000 一次性 Credits（按超量价 $0.10/credit 折合约 $100），不用信用卡；CLI 与远程 MCP 服务器都能直接挂到 Claude / Cursor / Codex
 regions: '[全球] upsolve.ai英文站，Google/GitHub/邮箱注册；需接入自己的数据库'
 kyc_level: none

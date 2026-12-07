@@ -8,6 +8,9 @@ brand: GigSky
 value: 最高 5GB
 value_num: 20
 cost: 真正免费
+value_tier: low
+utility: false
+backlogged: false
 highlight: 不绑卡领 100MB；印度 500MB；Visa 卡最高 5GB / 15 天
 regions: '[多区] 125国基础额度；印度500MB；欧区最高500MB；Visa持卡人175+目的地'
 cn_usable: 'yes'

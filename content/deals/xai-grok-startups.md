@@ -8,6 +8,9 @@ brand: xAI
 value: 待核实（按融资阶段核定，目标6–12个月用量）
 value_num: 0
 cost: 真正免费
+value_tier: low
+utility: false
+backlogged: false
 highlight: 一个额度池同时覆盖Grok、Grok Build、Grok Bot、Grok API与Cursor；官方按公司阶段与现有用量核定、目标顶6–12个月真实使用量，获批先发20%，项目跑起来后自动解锁剩余80%
 regions: '[全球] 线上申请；须为已获融资的初创公司，用公司域名邮箱与Team ID提交'
 kyc_level: cn_ok_extra

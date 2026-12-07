@@ -8,6 +8,9 @@ brand: Hugging Face
 value: 免费 CPU Space + ZeroGPU
 value_num: 10
 cost: 真正免费
+value_tier: low
+utility: false
+backlogged: false
 highlight: 免费账号可开 CPU Basic Space（2 vCPU／16GB 内存）、用 ZeroGPU 共享 RTX Pro 6000（48GB／96GB，配额内免费）、公开模型与数据集免托管费，私有仓库送 100GB；免费用户没有每月推理额度
 regions: '[全球] 在线；ZeroGPU 需 Gradio SDK，部分模型有地区限制'
 kyc_level: none

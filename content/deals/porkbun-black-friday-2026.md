@@ -8,6 +8,9 @@ brand: Porkbun
 value: 首年 $1.03 起（.asia），.com 常驻 $11.81
 value_num: 1
 cost: 需要充值
+value_tier: low
+utility: false
+backlogged: false
 highlight: 官方黑五专页开到12/4 23:59 UTC：.asia $1.03、.xyz $1.29、.me $1.52、.one $1.53、.icu $1.54、.shop $2.06、.co $2.37、.cloud $3.88全是首年价，注册即送免费WHOIS隐私与免费SSL
 regions: '[全球] Porkbun 全站，按后缀分别定价；支持信用卡与 PayPal 结算'
 kyc_level: none

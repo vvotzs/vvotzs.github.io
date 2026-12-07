@@ -8,6 +8,9 @@ brand: OpenRouter
 value: 免费调用（$0）
 value_num: 0
 cost: 真正免费
+value_tier: low
+utility: false
+backlogged: false
 highlight: recursive/flint-v1.1:free：39.8B 总参/约 2.5B 激活的 MoE 编程 Agent 模型，262K 上下文，输入输出均 Free；OpenAI 兼容，换 base URL 即可用，同一模型在 Vercel AI Gateway 也免费
 regions: '[全球] OpenRouter 账号即可，不限地区'
 kyc_level: none

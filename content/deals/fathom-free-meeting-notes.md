@@ -8,6 +8,9 @@ brand: Fathom
 value: 录制转写不限时长
 value_num: 0
 cost: 真正免费
+value_tier: low
+utility: false
+backlogged: false
 highlight: 个人免费层不限会议录制与转写时长，送即时 AI 会议纪要、片段与跨会议搜索，可选无机器人录制（Mac Beta）；高级摘要、AI 行动项、Ask Fathom 等标 Limited use
 regions: '[全球] 线上注册；免费层面向个人，团队工作区与 CRM 同步要付费；Mac 的无机器人录制为 Beta'
 kyc_level: none

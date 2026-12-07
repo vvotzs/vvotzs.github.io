@@ -8,6 +8,9 @@ brand: Crawl4AI
 value: 每月 1,000 credits（≈1 万个普通页面）
 value_num: 1
 cost: 真正免费
+value_tier: low
+utility: false
+backlogged: false
 highlight: Crawl4AI 官方托管 API：邮箱验证即发 key、每月 1,000 credits 不用绑卡；普通页面 0.1 credit、需真浏览器的 0.5、难站 2，失败调用不计费；一个 key 通 109 个工具、覆盖 47 个站点与任意网页
 regions: '[全球] 托管版分 US／EU（德国）／新加坡三区；邮箱验证领 key，无需信用卡'
 kyc_level: none

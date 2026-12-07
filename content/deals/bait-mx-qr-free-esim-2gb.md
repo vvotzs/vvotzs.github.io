@@ -8,6 +8,9 @@ brand: Bait
 value: 2GB/7天（约$5）
 value_num: 5
 cost: 真正免费
+value_tier: low
+utility: false
+backlogged: false
 highlight: 在沃尔玛、Bodega Aurrera、Mi Bodega、Sam's Club 等门店或其线上店扫Bait专用QR码，可激活一张免费eSIM：2,048MB（1,638MB墨西哥＋410MB美加墨）＋社媒流量＋本地分钟短信，7天有效，每人限一次
 regions: '[墨区] 需墨西哥CURP实名；指定门店扫QR激活'
 cn_usable: 'no'

@@ -8,6 +8,9 @@ brand: Hallmark
 value: 免费（MIT 开源）
 value_num: 0
 cost: 真正免费
+value_tier: low
+utility: false
+backlogged: false
 highlight: Together AI 出品的网页设计 Skill：从 50 套主题里选材质、按访客任务排版，并用真浏览器审查 AI 味，65,023 Stars
 regions: '[全球] 装进 Claude Code／Codex／Cursor／OpenCode；本机 Node 与浏览器'
 kyc_level: none

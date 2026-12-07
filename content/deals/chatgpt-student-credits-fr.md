@@ -8,6 +8,9 @@ brand: OpenAI
 value: €50（≈1,250 credits）
 value_num: 54
 cost: 真正免费
+value_tier: mid
+utility: false
+backlogged: false
 highlight: 法国在读学生用学校邮箱在 UNiDAYS 完成认证，即可领 €50 ChatGPT 额度，不需要付费订阅；额度主要用在 Codex 等 agent 功能上，在套餐自带额度用完之后才扣
 regions: '[法区] 仅限法国在读学生，走UNiDAYS认证'
 kyc_level: foreign_only

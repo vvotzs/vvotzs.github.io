@@ -8,6 +8,9 @@ brand: LandingAI
 value: 1,000 credits（≈$10，按 $1=100 credits）
 value_num: 10
 cost: 免费试用
+value_tier: low
+utility: false
+backlogged: false
 highlight: LandingAI 的 DPT-3 文档解析 API 新账号送 1,000 credits（$1=100 credits，约 $10），够解析 600 多页普通业务文档
 regions: '[全球] landing.ai，英文界面，线上注册'
 kyc_level: none

@@ -8,6 +8,9 @@ brand: Ria Money Transfer
 value: £20（叠加最高 £30）
 value_num: 20
 cost: 需要充值
+value_tier: low
+utility: false
+backlogged: false
 highlight: 新客在注册时填邀请人的码，App 内首笔汇 ≥£50 就能抵 £20；邀请人同得 £20。首笔在 12/31 前下单还能再拿第二、三笔各 £4 / £6 加码，叠 HELLORIA 首笔 0 手续费
 regions: '[英区] 英国注册、App下单；加码促销收款国不含菲律宾'
 kyc_level: foreign_only

@@ -8,6 +8,9 @@ brand: HostDare
 value: $19.49/年（原价 $25.99，循环折扣）
 value_num: 19
 cost: 需要充值
+value_tier: low
+utility: true
+backlogged: false
 highlight: 年付及以上用 XY604XMHXK 打 75 折、每次续费同价；ASSD/SSD/HDD 线下单后按官方帖回订单号或开工单，可领双倍内存 + 双倍月流量（前三个付款周期）
 regions: '[美区] 洛杉矶（同页另有日本与保加利亚线，折扣码各自不同）；1 IPv4 + /64 IPv6'
 kyc_level: none

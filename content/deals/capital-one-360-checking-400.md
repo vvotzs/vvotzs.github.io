@@ -8,6 +8,9 @@ brand: Capital One
 value: $400
 value_num: 400
 cost: 需要交易量
+value_tier: high
+utility: false
+backlogged: false
 highlight: 用码 MAKE400 新开 360 Checking，75 天内两笔各 $500 以上合格直存即得 $400；无月费、无最低余额，另一个 CHECKING250 档只给 $250
 regions: '[美区] 美国公民或绿卡持有人，50州/DC地址+美国手机号+SSN/ITIN'
 kyc_level: foreign_only

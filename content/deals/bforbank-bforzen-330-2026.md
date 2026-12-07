@@ -8,6 +8,10 @@ brand: BforBank
 value: 最高€330（€80现金＋€250电子礼卡）
 value_num: 330
 cost: 需要交易量
+value_tier: high
+utility: false
+backlogged: false
+reputation: disputed
 highlight: 12/11前注册窗口内新开BforZEN活期：90天内刷15笔累计满€150送€80现金；再用免费的全额转户服务（mobilité bancaire）把至少1个定期扣款或转账落到该账户，另得€250电子礼卡；无收入门槛
 regions: '[法区] 法国BforBank线上开户；须居住在欧盟且名下无BforBank活期账户'
 kyc_level: foreign_only

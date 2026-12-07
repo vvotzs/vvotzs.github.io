@@ -8,6 +8,9 @@ brand: Sony Bank
 value: 8,000日元（≈$52）+数字特典
 value_num: 52
 cost: 需要充值
+value_tier: mid
+utility: false
+backlogged: false
 highlight: 从活动页选 PlayStation® 设计开 Sony Bank WALLET 新户，余额判定日円普通預金 ≥5 万円即送 8,000 日元现金，另送大会纪念 NFT 与《GT7》限定车；申请截止 12/31
 regions: '[日区] 需日本住所并通过本人确认；新户限定，已持有 Sony Bank 账户或开户后再改卡面都不算'
 kyc_level: foreign_only

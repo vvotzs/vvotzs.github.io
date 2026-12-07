@@ -8,6 +8,9 @@ brand: UpCloud
 value: $500云额度（30天）
 value_num: 500
 cost: 免费试用
+value_tier: high
+utility: false
+backlogged: false
 highlight: 2026黑五新账号注册即给$500试用额度、首30天有效，可开Cloud Server、托管Kubernetes、块存储、对象存储与托管数据库；卡只做$0/$1预授权，试用前中后都不扣费
 regions: '[全球] 美元站$500、欧区站€500；机房以账号可用区为准，试用不含Windows与按需GPU'
 kyc_level: none

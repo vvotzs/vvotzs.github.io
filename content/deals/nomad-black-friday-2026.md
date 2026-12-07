@@ -8,6 +8,9 @@ brand: Nomad
 value: 全站30%off；美区30天10GB+套餐再送同量（约$25）
 value_num: 25
 cost: 需要充值
+value_tier: low
+utility: false
+backlogged: false
 highlight: 官网首页现行两档：结账输FRIDAY30全站7折；美区买30天10GB以上套餐再免费送同规格流量包，可叠加使用
 regions: '[全球] 全站200+目的地套餐；美区加赠仅限美国30天10GB及以上套餐'
 cn_usable: 'yes'

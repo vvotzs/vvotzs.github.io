@@ -8,6 +8,9 @@ brand: Lloyds Bank
 value: £30（约 $39）
 value_num: 39
 cost: 需要邀请条件
+value_tier: mid
+utility: false
+backlogged: false
 highlight: Lloyds 全新客户（名下没有任何 Lloyds 产品）用推荐链接在 App 开一个单人活期账户、留到奖励到账即可，£30 以现金入账（App 内条款写 35 个日历日内）
 regions: '[英区] 仅英国居民18岁以上；须是全新Lloyds客户（无任何Lloyds产品）'
 kyc_level: foreign_only

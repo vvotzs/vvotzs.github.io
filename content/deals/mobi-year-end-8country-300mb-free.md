@@ -8,6 +8,9 @@ brand: mobi（kt M모바일）
 value: 8国各1张300MB/1天（面值1,000韩元/张）
 value_num: 1
 cost: 真正免费
+value_tier: low
+utility: false
+backlogged: false
 highlight: mobi「提前收到的年末礼物」：日本、泰国、美国、越南、香港·澳门、印尼、中国、菲律宾8个目的地各有1张「300MB/1天」纯数据eSIM从1,000韩元直降0韩元，下单只要手机号收码、不用注册会员
 regions: '[韩区] 下单需韩国手机号收短信验证；8国各自当地使用，纯数据无号码'
 cn_usable: 'yes'

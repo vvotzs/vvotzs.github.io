@@ -8,6 +8,9 @@ brand: Foxl
 value: 200 credits（+100/邀请）
 value_num: 5
 cost: 真正免费
+value_tier: low
+utility: false
+backlogged: false
 highlight: Foxl 0.10.7 起所有账号都能直接用 Foxl 自家模型对话，额度走 Foxl credits——新账号 200 credits、无需 API Key 也无需订阅；好友用你的邀请链接注册并在两个不同 UTC 日各用一次，你再得 100 credits；免费账号原有的每日 200 次请求上限已取消，改为每天 1,500 次安全上限
 regions: '[全球] 下载桌面端/手机端即可注册；同一网络每天最多5个新账号入账'
 kyc_level: none

@@ -874,17 +874,44 @@ content:
         type: string
         required: true
       - name: cost
-        label: 成本门槛
+        label: 成本门槛 · 影响排序
         type: select
         required: true
         options:
           values: [真正免费, 免费试用, 需要充值, 需要交易量, 需要邀请条件]
+      # 排序字段（2026-12-08 分层排序）：门槛层 → 价值档 → 7 天内到期 → 刚需 → 新收录
+      - name: value_tier
+        label: 价值档 · 影响排序（按个人实际能拿到的算；奖池、抽奖、「最高」按期望值）
+        type: select
+        required: true
+        options:
+          values:
+            - { value: high, label: 高（≥ $100） }
+            - { value: mid, label: 中（$20–100） }
+            - { value: low, label: 低（< $20 或估不出） }
+      - name: utility
+        label: 刚需 · 影响排序（免费域名、容器、云电脑、接码保号这类长期有用的）
+        type: boolean
+        default: false
+      - name: backlogged
+        label: 积压难通过 · 影响排序（勾上排到本分类最后）
+        type: boolean
+        default: false
+      - name: reputation
+        label: 口碑 · 影响排序，页面不显示（有争议降两档；差排到本分类最后）
+        type: select
+        default: normal
+        options:
+          values:
+            - { value: normal, label: 正常 }
+            - { value: disputed, label: 有争议 }
+            - { value: poor, label: 差 }
       - name: highlight
         label: 一句话亮点（卡片和搜索描述都用它）
         type: text
         required: true
       - name: regions
-        label: 适用地区（例：[全球]、[美国] 需美国手机号）
+        label: 适用地区（例：[全球]、[美国] 需美国手机号；eSIM 影响排序）
         type: string
         required: true
       # 参与资格（2026-12-06 加入表单）：都可不填，不填沿用已有值；口径见 scripts/eligibility.py
@@ -897,11 +924,11 @@ content:
             - { value: "yes", label: 可用 }
             - { value: "no", label: 不可用 }
       - name: kyc_level
-        label: 实名门槛
+        label: 实名门槛 · 影响排序
         type: select
+        required: true
         options:
           values:
-            - { value: "", label: 不改 / 未标 }
             - { value: none, label: 免 KYC }
             - { value: cn_ok, label: 大陆证件可 KYC }
             - { value: cn_ok_extra, label: 大陆证件 + 海外条件 }
@@ -979,7 +1006,7 @@ content:
         type: date
         default: ""
       - name: end
-        label: 截止日期（长期有效就留空）
+        label: 截止日期 · 影响排序（7 天内到期的上浮；长期有效就留空）
         type: date
         default: ""
       - name: body
@@ -1005,7 +1032,7 @@ content:
           regex: "^(https?://\\S+)?$"
           message: 以 http:// 或 https:// 开头的完整链接
       - name: last_verified
-        label: 最后核验（重新核对过事实时改成当天；不填沿用上次，新条目记为录入当天）
+        label: 最后核验 · 影响排序（超 90 天未核验降一档；重新核对过事实时改成当天，不填沿用上次）
         type: date
         default: ""
       - name: draft

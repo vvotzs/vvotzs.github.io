@@ -8,6 +8,9 @@ brand: Trust Bank
 value: 信用卡必中券最高 S$8,000（多数≤S$888）；储蓄账户双方各 S$8–1,888
 value_num: 50
 cost: 需要邀请条件
+value_tier: mid
+utility: false
+backlogged: false
 highlight: 在 App 首次注册时填他人推荐码：新客申请信用卡选 Cashback 拿必中返现刮刮卡（官方写最高 S$8,000），选 Stockback 则发最高 US$8,000 股票；只开储蓄账户则双方各得 S$8–1,888 返现刮刮卡
 regions: '[新加坡] 新加坡公民/PR/EP 等，Singpass 验证；信用卡外国人需年收入 S$60,000'
 kyc_level: foreign_only

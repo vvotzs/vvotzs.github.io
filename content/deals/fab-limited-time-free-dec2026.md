@@ -8,6 +8,9 @@ brand: Fab
 value: 3 款素材限时 $0（加购后永久保留）
 value_num: 0
 cost: 真正免费
+value_tier: low
+utility: true
+backlogged: false
 highlight: Epic 的 Fab 商城每周换一批「Limited-Time Free」：本轮 3 款 Unreal/Unity 通用素材在 12/15 09:59 ET 前 0 元入库，之后恢复原价
 regions: '[全球] 线上领取，Epic 账号即可；素材按各自页面授权，多数允许商用'
 kyc_level: none

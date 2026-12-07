@@ -8,6 +8,9 @@ brand: Nationwide
 value: £175 现金（≈$233）
 value_num: 233
 cost: 需要交易量
+value_tier: high
+utility: false
+backlogged: false
 highlight: 转到 FlexDirect / FlexAccount / FlexPlus，28 天内完成整体转户（带 2 个直扣），31 天内存入 £1,000 并刷一笔借记卡，10 天内发 £175，速度最快
 regions: '[英区] 英国居民；FlexDirect/FlexAccount/FlexPlus'
 kyc_level: foreign_only

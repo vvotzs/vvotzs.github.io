@@ -8,6 +8,9 @@ brand: Zopa
 value: £20（约 $26）
 value_num: 26
 cost: 需要交易量
+value_tier: mid
+utility: false
+backlogged: false
 highlight: 用现有客户的 Refer a Friend 链接开 Biscuit 活期账户，30 天内刷 3 笔卡，双方各得 £20；账户免月费，可选 3% AER 利息或账单/餐饮 3% 返现，每月再送一杯 Caffè Nero
 regions: '[英区] 英国居民、18 岁以上、英国税务居民（非美国公民），且从未使用过 Zopa'
 kyc_level: foreign_only

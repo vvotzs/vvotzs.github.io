@@ -8,6 +8,9 @@ brand: U.S. Bank
 value: $450
 value_num: 450
 cost: 需要交易量
+value_tier: high
+utility: false
+backlogged: false
 highlight: 12/30 前从官方页面开 Smartly Checking，90 天内完成 2 笔以上直存：合计 $2,000–4,999.99 得 $250、$5,000–7,999.99 得 $350、$8,000 以上得 $450；同时 90 天内注册网银/App
 regions: '[美区] 全美线上开户；纽约、佛州等无网点州需已有 U.S. Bank 关系'
 kyc_level: foreign_only

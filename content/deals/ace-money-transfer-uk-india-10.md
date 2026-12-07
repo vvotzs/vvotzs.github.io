@@ -8,6 +8,9 @@ brand: ACE Money Transfer
 value: £10
 value_num: 10
 cost: 需要充值
+value_tier: low
+utility: false
+backlogged: false
 highlight: 从未注册过 ACE 的新客，用活动页的促销码完成首笔汇往印度的汇款（≥£100 或等值 €100），£10 直接抵在付款金额里；条款写活动至 11/30
 regions: '[英区] 英国（澳洲、加拿大、部分欧洲国家同样适用）；收款国仅限印度'
 kyc_level: foreign_only

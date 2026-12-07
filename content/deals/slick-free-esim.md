@@ -8,6 +8,9 @@ brand: Slick
 value: 最高1GB/7天（约$5）
 value_num: 5
 cost: 真正免费
+value_tier: low
+utility: false
+backlogged: false
 highlight: 没领过 Slick 免费eSIM 的账号（买过付费套餐也算）在 App 顶部点「Claim Your Free eSIM」横幅即可领：75个目的地，1GB/500MB/100MB、7天，含澳门不含中国大陆
 regions: '[全球] 75个单目的地，含澳门，不含中国大陆'
 cn_usable: 'no'

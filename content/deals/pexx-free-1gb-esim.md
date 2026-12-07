@@ -8,6 +8,9 @@ brand: PEXX
 value: 1GB 免费 + 每邀请1人2GB
 value_num: 0
 cost: 真正免费
+value_tier: low
+utility: false
+backlogged: false
 highlight: 跨境支付App自带的旅行eSIM：激活即送1GB，不用推荐码也不用消费；每邀请1位完成KYC的好友，自己再得一张2GB数据券
 regions: '[全球] App内120+目的地，具体可用国家以App显示为准'
 cn_usable: 'no'

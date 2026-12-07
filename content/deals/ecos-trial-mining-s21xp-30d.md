@@ -8,6 +8,10 @@ brand: ECOS
 value: 30天270TH/s矿力（官方估最高$300，实际不保证）
 value_num: 60
 cost: 真正免费
+value_tier: mid
+utility: false
+backlogged: false
+reputation: poor
 highlight: 注册后在仪表盘激活Trial Mining，免费用30天Bitmain S21 XP 270TH/s（13.5J/TH），不绑卡、第30天自动结束不续费不扣款；产量随全网难度与币价浮动
 regions: '[全球] 线上注册即可，矿机在亚美尼亚机房；提现前需在账户内完成KYC'
 kyc_level: cn_ok_extra

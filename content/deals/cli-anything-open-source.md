@@ -8,6 +8,9 @@ brand: CLI-Anything
 value: 开源免费（GitHub 6.5万星）
 value_num: 0
 cost: 真正免费
+value_tier: low
+utility: false
+backlogged: false
 highlight: 港大HKUDS出品：为CAD、3D、Office等软件生成命令行封装，Claude Code/Codex等代理可直接调用；CLI-Hub一条命令装，Apache-2.0
 regions: '[全球] GitHub公开仓库，无地区限制'
 kyc_level: none

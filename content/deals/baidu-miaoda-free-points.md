@@ -8,6 +8,9 @@ brand: Baidu Miaoda
 value: 600 秒点起步 + 每日 100
 value_num: 6
 cost: 真正免费
+value_tier: low
+utility: true
+backlogged: false
 highlight: 免绑卡的常态免费额度：新用户注册得 300 秒点、首次登录秒哒 App 再得 300、每天登录再得 100；免费秒点 15 天有效，发布应用 20 秒点/个、下载源码 300 秒点/次
 regions: '[中国大陆] 百度智能云/秒哒账号（手机号注册）'
 kyc_level: cn_ok

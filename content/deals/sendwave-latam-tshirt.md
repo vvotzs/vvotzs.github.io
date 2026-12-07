@@ -8,6 +8,9 @@ brand: Sendwave
 value: 实物奖励
 value_num: 15
 cost: 需要邀请条件
+value_tier: low
+utility: false
+backlogged: false
 highlight: 10/10–11/28 内成功邀请 3 位巴西/拉美新客，得纪念 T 恤
 regions: '[仅限美国] 美国50州居民（邀请人）'
 kyc_level: foreign_only

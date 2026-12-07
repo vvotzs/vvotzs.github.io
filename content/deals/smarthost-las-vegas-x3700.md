@@ -8,6 +8,9 @@ brand: SmartHost
 value: $13.95/年（≈$1.16/月）
 value_num: 14
 cost: 需要充值
+value_tier: low
+utility: false
+backlogged: false
 highlight: KVM + Ryzen 的拉斯维加斯 X3700 机型：1 核／1G／20G NVMe／2T 月流量／500Mbps，带 IPv4 + IPv6，年付 $13.95，折合每月约 $1.16，适合做备份、监控与海外小站
 regions: '[美区] 美国拉斯维加斯（X3700机房）；普通国际线路，未标注大陆优化'
 kyc_level: none

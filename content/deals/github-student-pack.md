@@ -8,6 +8,9 @@ brand: GitHub
 value: $200+
 value_num: 200
 cost: 真正免费
+value_tier: high
+utility: false
+backlogged: false
 highlight: 学生认证后白拿 Pro、Copilot 学生版、域名、云额度等 80+ 项
 regions: '[全球] 13岁以上、在读学位/文凭项目'
 kyc_level: cn_ok

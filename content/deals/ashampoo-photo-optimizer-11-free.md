@@ -8,6 +8,9 @@ brand: Ashampoo
 value: $40
 value_num: 40
 cost: 真正免费
+value_tier: low
+utility: false
+backlogged: false
 highlight: 兑换码 PO11_free 领取完整版终身授权（1 台 PC），只需免费 Ashampoo 账号 + 订阅邮件列表
 regions: '[全球] Windows 10/11（x64与ARM）'
 kyc_level: none

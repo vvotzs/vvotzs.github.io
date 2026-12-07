@@ -8,6 +8,9 @@ brand: CyberGhost
 value: ≈$67 返现（2 年 + 4 个月 $55.72，倒赚约 $11）
 value_num: 67
 cost: 需要充值
+value_tier: mid
+utility: false
+backlogged: false
 highlight: 黑五 CyberGhost 2 年 + 4 个月 $55.72（$1.99/月），从 TopCashback 美国站跳过去下单返 120%，约 $66.9，用 28 个月 VPN 还倒赚约 $11
 regions: '[美区] TopCashback美国站跳转CyberGhost官网下单；返现只给新客的1/2/3年订阅'
 kyc_level: none

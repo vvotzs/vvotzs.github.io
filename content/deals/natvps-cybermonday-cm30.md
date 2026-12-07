@@ -8,6 +8,9 @@ brand: natvps.cc
 value: 首期7折，最低$7.50/年→$5.25/首年
 value_num: 5
 cost: 需要充值
+value_tier: low
+utility: false
+backlogged: false
 highlight: 官网首页横幅实读「Cyber Monday 30% off your first billing cycle… promo code CM30」：NAT-256起价$0.62/月、年付$7.50，折后$5.25/首年；美国Tampa、立陶宛Vilnius、芬兰三地同价
 regions: '[全球] 美国Tampa／立陶宛Vilnius／芬兰三机房；NAT共享IPv4+20端口与80/443反代'
 kyc_level: none

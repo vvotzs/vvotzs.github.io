@@ -8,6 +8,9 @@ brand: Viktor
 value: 最高 $100 credits（免绑卡、不过期）
 value_num: 100
 cost: 真正免费
+value_tier: high
+utility: false
+backlogged: false
 highlight: 免费档直接给最高 $100 credits、不绑卡、功能与集成都开放，credits 不过期；接 GitHub/GitLab/Bitbucket 与 Slack/Teams/Discord 后，丢一个业务目标给它，它自己开 PR 并回传待审
 regions: '[全球] 注册即用；免费档不绑卡，需接自有代码仓库与团队沟通工具'
 kyc_level: none

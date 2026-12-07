@@ -8,6 +8,9 @@ brand: Dahl Inference
 value: 1 亿 tokens（≈$2）+ 充值 5 折
 value_num: 2
 cost: 真正免费
+value_tier: low
+utility: false
+backlogged: false
 highlight: OpenAI 兼容的开源模型推理网关（GLM-5.3-Flash、DeepSeek V4 Flash、MiniMax M2.7）：注册就把 1 亿 tokens 放进账户池，不用邮箱、不用绑卡；11/6–11/30 21:00 UTC 期间充值半价 $0.01/百万 tokens，等于套餐里面的 token 翻倍
 regions: '[全球] 网页注册即可，接口OpenAI兼容；额度只用于Dahl自家推理服务'
 kyc_level: none

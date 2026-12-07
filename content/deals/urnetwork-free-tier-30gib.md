@@ -8,6 +8,9 @@ brand: URnetwork（BringYour）
 value: ≈ $5/月（对标 UR Pro）
 value_num: 5
 cost: 真正免费
+value_tier: low
+utility: false
+backlogged: false
 highlight: 邮箱 / Google / Apple 注册就每天领 30 GiB（约 900 GiB/月）免费额度，免绑卡、不是试用，Android / iOS / Windows / macOS / Linux 全端可用，最多 2 台设备同时连，出口是 108 个国家和地区的成员住宅节点。
 regions: '[全球] 全平台通用，一账号全端；出口为108个国家/地区的成员住宅节点'
 kyc_level: none

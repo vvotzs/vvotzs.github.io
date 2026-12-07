@@ -8,6 +8,9 @@ brand: OpenAI
 value: 每月 $100–$500
 value_num: 500
 cost: 需要充值
+value_tier: high
+utility: false
+backlogged: false
 highlight: Pro $100/$200/$500 档每月分别送等额 API credits，Business 按付费席位算（Standard $20/席、Premium $100/席），封顶 $500/工作区
 regions: '[多区] 已开放地区（以ChatGPT设置是否显示该入口为准）'
 kyc_level: none

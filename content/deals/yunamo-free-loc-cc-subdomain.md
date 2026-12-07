@@ -9,6 +9,9 @@ aff_url: https://yunamo.com/register
 value: 1 个二级域名（日常 100 能量/年）
 value_num: 3
 cost: 真正免费
+value_tier: low
+utility: false
+backlogged: false
 highlight: 12/3 当天在 Yunamo 用码 FORFREEDOM，loc.cc / abc.sd / vvpp.cc 三个后缀都可不花能量免费注册；loc.cc 已进 PSL、Cloudflare 可托管，支持 A/AAAA/CNAME/MX/TXT 与自定义 NS、DNSSEC
 regions: '[全球] 线上注册，任意地区可申请；域名解析走 Yunamo 默认 NS 或自备 NS'
 kyc_level: none

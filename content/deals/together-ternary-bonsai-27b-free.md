@@ -8,6 +8,9 @@ brand: Together AI
 value: $0（输入与输出均0，27B级推理模型）
 value_num: 10
 cost: 真正免费
+value_tier: low
+utility: true
+backlogged: false
 highlight: 官方模型页与定价页都写明输入 $0、输出 $0、缓存输入 $0：PrismML把Qwen3.6 27B压成三元权重（1.71 bit/权重，体积约FP16的1/9.4），仍保留95%精度、262K上下文并支持图片输入与JSON模式。
 regions: '[全球] Together AI账号+API Key即可调用Serverless端点；官方未公布速率限制、免费次数上限与地区限制'
 kyc_level: none

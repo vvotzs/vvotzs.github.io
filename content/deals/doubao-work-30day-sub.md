@@ -8,6 +8,9 @@ brand: 豆包
 value: 30 天标准订阅（¥68/月档）+ 签到 30 天 8,800 额度
 value_num: 10
 cost: 免费试用
+value_tier: low
+utility: false
+backlogged: false
 highlight: 豆包工作电脑版新用户直接领 30 天订阅权益、不用绑卡；左下角每日签到 200 额度（周一翻倍）+ 500/2000/5000 三档里程碑，连签 30 天共 8,800 额度，比标准套餐 8,400 还多
 regions: '[中国区] 豆包/豆包工作电脑版（Windows/macOS）登录，手机端没有该入口'
 kyc_level: none

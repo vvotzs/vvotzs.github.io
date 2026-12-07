@@ -8,6 +8,9 @@ brand: Ubigi
 value: 1GB 免费（约 $5）+ 首单 30% off
 value_num: 5
 cost: 真正免费
+value_tier: low
+utility: false
+backlogged: false
 highlight: 订完 TAROM 机票，在订单确认页、我的预订或在线值机的 eSIM 横幅里直接领 1GB 免费流量，200+ 目的地，一张 eSIM 以后还能接着用
 regions: '[罗区] 持有TAROM机票订单的旅客；Ubigi覆盖200+目的地'
 cn_usable: 'no'

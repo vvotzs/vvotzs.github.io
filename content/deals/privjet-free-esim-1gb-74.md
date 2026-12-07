@@ -8,6 +8,9 @@ brand: PrivJet
 value: 1GB / 7天（≈$5）
 value_num: 5
 cost: 真正免费
+value_tier: low
+utility: false
+backlogged: false
 highlight: 私人包机平台送的纯流量eSIM：每个账号1GB/7天、74国可选，不绑卡；先在应用商店评价App并上传截图，审核通过才发卡，手机号要WhatsApp或语音验号，每天每国限量
 regions: '[全球] 74国可领（日韩、新马泰菲越、港澳门、美英德法意西、土耳其、哈萨克等）；手机号所属国与当前所在国除外'
 cn_usable: 'yes'

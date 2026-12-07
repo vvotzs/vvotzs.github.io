@@ -8,6 +8,9 @@ brand: OpenCode
 value: $500 GLM-5.3 月用量（Go 实付 $10/月；Go Plus 实付 $40 → $1,000）
 value_num: 490
 cost: 需要充值
+value_tier: low
+utility: false
+backlogged: false
 highlight: 官方「Operation GLM」第二阶段：Go 套餐 GLM-5.3 的月用量上限临时提到 $500（原 $200），Go Plus 提到 $1,000，新老订阅用户都能用，官方文档写明只到 2026-11-22
 regions: '[全球] 面向国际用户；OpenCode Console订阅Go/Go Plus需绑支付方式'
 kyc_level: none

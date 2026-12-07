@@ -8,6 +8,9 @@ brand: Superlinked
 value: $20注册额度（免绑卡）+可申请$500启动额度
 value_num: 20
 cost: 真正免费
+value_tier: mid
+utility: false
+backlogged: false
 highlight: 任务专用小模型托管推理：新账号$20额度免绑卡，约合5.3亿embedding Token或1,000万生成Token；团队另可申请$500启动额度，同一套调用可直接迁到自建集群
 regions: '[全球] 控制台OAuth登录即可；官网未列地区限制'
 kyc_level: none

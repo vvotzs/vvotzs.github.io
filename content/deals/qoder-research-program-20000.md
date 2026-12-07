@@ -8,6 +8,9 @@ brand: Qoder
 value: 20,000 Credits（≈1个月Ultra，约$200）
 value_num: 200
 cost: 真正免费
+value_tier: high
+utility: false
+backlogged: false
 highlight: 在读硕博、博士后、高校教职与科研机构研究人员用学校或机构邮箱注册Qoder国际版并通过审核，直接发20,000顶级模型积分，免绑卡；11/25–12/20申请、按提交顺序审核，第一期积分12/25统一到期
 regions: '[全球] 在读硕博／博后与高校、科研机构人员；须学校或机构邮箱注册qoder.com国际版，中国版账号不发'
 kyc_level: cn_ok_extra

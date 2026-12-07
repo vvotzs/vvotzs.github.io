@@ -8,6 +8,9 @@ brand: Amazon Web Services
 value: 最高 $200（$100 立得 + $100 做任务）
 value_num: 200
 cost: 真正免费
+value_tier: high
+utility: false
+backlogged: false
 highlight: 新版注册用 Google／GitHub／Apple／Amazon 账号直接登，多数新客免信用卡；立得 $100，再试用 EC2、RDS、Lambda、Bedrock、Budgets 等基础服务补满 $100，额度 6 个月或用完即止
 regions: '[全球] AWS 新版注册（Sign up for AWS）；仅限从未有过 AWS 账号的新客'
 kyc_level: none

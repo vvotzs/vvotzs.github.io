@@ -8,6 +8,9 @@ brand: Satispay
 value: €35（约$38，净赚约€30）
 value_num: 30
 cost: 需要交易量
+value_tier: mid
+utility: false
+backlogged: false
 highlight: 注册填公码ALBA35、设好Budget、30天内用App消费满€5，€35直接入账可继续消费；中国护照NFC扫芯片能过KYC，但要意大利税号+地址
 regions: '[意区/德区] 需意大利税号与地址；欧盟手机号收码'
 kyc_level: foreign_only

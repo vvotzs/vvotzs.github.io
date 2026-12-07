@@ -8,6 +8,9 @@ brand: DERTOUR
 value: 1GB，7天
 value_num: 0
 cost: 需要交易量
+value_tier: low
+utility: false
+backlogged: false
 highlight: DERTOUR 已订行程的客户出发前会收到专属 voucher 码，在 esim.dertour.de 兑换 BuddySIM eSIM：自选 190 多个目的地之一，1GB，激活起 7 天有效
 regions: '[德区] DERTOUR 已订行程客户；目的地 190 多个可选（含欧洲）'
 kyc_level: none

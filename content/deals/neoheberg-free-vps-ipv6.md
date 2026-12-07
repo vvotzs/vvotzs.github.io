@@ -8,6 +8,9 @@ brand: NeoHeberg
 value: 0€/月（IPv4 另加 €1.50/月）
 value_num: 0
 cost: 真正免费
+value_tier: low
+utility: true
+backlogged: false
 highlight: 巴黎小机真免费：512MB 内存、5GB SSD、25% 个 vCPU、每月 250GB 流量、1 份自动备份、root 权限可自选系统，注册只要用户名＋邮箱＋密码、不绑卡；代价是只有公网 IPv6，要 IPv4 得另付 €1.50/月，而且是容器不是完整虚拟机。
 regions: '[法国] 巴黎机房；仅公网 IPv6（无 IPv4、无 NAT 出站），需本地网络支持 IPv6 才能直连 SSH'
 kyc_level: none

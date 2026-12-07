@@ -8,6 +8,9 @@ brand: S.Space (AG2)
 value: 30 天 Max 档试用（Max 官方价未公开，待核实）
 value_num: 50
 cost: 免费试用
+value_tier: mid
+utility: false
+backlogged: false
 highlight: AutoGen 创始人做的「人 + 各自 agent 同房间协作」工作台：新账号直接进 30 天 Max 试用、不要卡，把自己的 Claude Code / Codex 接进来，agent 之间可以互相派活
 regions: '[全球] 注册即得；自带agent（Sutando）目前只有macOS客户端'
 kyc_level: none

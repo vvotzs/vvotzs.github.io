@@ -8,6 +8,9 @@ brand: Roamless
 value: 全场 35% off（无上限）
 value_num: 0
 cost: 需要交易量
+value_tier: low
+utility: false
+backlogged: false
 highlight: 结算页填 TRAVELDLZ35，Credits、固定套餐与 Unlimited 一律减 35%，折扣只作用于套餐价、不含服务费
 regions: '[全球] Roamless App 与网页结算，覆盖 200+ 目的地'
 cn_usable: 'yes'

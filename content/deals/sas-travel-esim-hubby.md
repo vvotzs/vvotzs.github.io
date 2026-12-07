@@ -8,6 +8,9 @@ brand: SAS
 value: 2 天流量（约 $5–10）
 value_num: 6
 cost: 真正免费
+value_tier: low
+utility: false
+backlogged: false
 highlight: 符合条件的 SAS 机票在 App 的 My trip 里直接躺着一张免费 eSIM，落地就有 2 天流量、190+ 国可用，不用另买本地卡
 regions: '[北欧] SAS执飞的国际航班（首发重点为欧盟以外），覆盖190+国家/目的地'
 cn_usable: 'no'

@@ -8,6 +8,9 @@ brand: WorkBuddy
 value: 2周免费调用（不扣积分）
 value_num: 20
 cost: 真正免费
+value_tier: mid
+utility: true
+backlogged: false
 highlight: WorkBuddy 国际版把 DeepSeek V4.1 Flash 设为12/1–12/14免费：在模型列表选中它，对话、写代码、跑文档任务都不扣积分，下载客户端登录即用、不用绑卡
 regions: '[国际版] 仅 WorkBuddy 国际版（workbuddy.ai）；国内版 workbuddy.cn 规则不同'
 kyc_level: none

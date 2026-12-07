@@ -8,6 +8,9 @@ brand: 中国科大等高校
 value: 中科大每天1亿tokens；同济/上财每周1亿；北大3,000credits/月
 value_num: 30
 cost: 真正免费
+value_tier: mid
+utility: true
+backlogged: false
 highlight: 在校师生用统一身份认证就能领，不花钱、不用买API Key：中科大「词元计划」每人每天1亿Token、次日0点重置，DeepSeek/GLM/千问等主流模型兼容OpenAI与Anthropic协议
 regions: '[中国大陆] 仅限各校在校师生；中科大等平台限校园网IP，校外需连iWAN/学校VPN'
 kyc_level: cn_ok

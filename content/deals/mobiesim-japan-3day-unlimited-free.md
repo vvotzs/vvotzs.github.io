@@ -8,6 +8,9 @@ brand: mobi（kt M모바일）
 value: 日本3天不限量（原价9,625韩元）
 value_num: 7
 cost: 真正免费
+value_tier: low
+utility: false
+backlogged: false
 highlight: kt M모바일直营店活动页实读：mobi首次购买用户，日本「每日高速1GB后降速不限量」3天包由9,625韩元降到0元；同页中国／台湾／香港澳门／越南无限量3–4天29–36%折扣
 regions: '[韩区] 需韩国手机号认证下单；eSIM在日本落地使用，纯数据无号码'
 kyc_level: cn_ok_extra

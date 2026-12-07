@@ -8,6 +8,9 @@ brand: Nodaroo
 value: 2C4G50G VPS 或 2C6G 容器（$0）
 value_num: 0
 cost: 真正免费
+value_tier: low
+utility: false
+backlogged: false
 highlight: 2026-12-02重开免费机：洛杉矶AMD 9950X的2C4G50G KVM（带root、只给IPv6）或2C6G50G容器，Discord登录免绑卡；IPv4需2,500积分，容器与VPS共用一个免费名额，数量有限先到先得
 regions: '[美/欧区] 免费机在洛杉矶、芝加哥与阿姆斯特丹节点，面板自动分配；德国节点已不再提供'
 kyc_level: none

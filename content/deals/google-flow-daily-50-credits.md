@@ -8,6 +8,9 @@ brand: Google Flow
 value: 每日 50 credits（≈5 条 8 秒 720p 视频）
 value_num: 10
 cost: 真正免费
+value_tier: low
+utility: false
+backlogged: false
 highlight: Google 官方帮助中心写明：订阅与否每天都发 50 个 Flow credits；Veo 3.1 Lite 一次 10 credits（8 秒 720p），也就是一天 5 条、约 40 秒成片，还能用 Nano Banana 系列出分镜图，免绑卡
 regions: '[全球] 18岁以上、所在地区在支持名单内（日本、美国等在列；中国大陆不在）'
 kyc_level: none

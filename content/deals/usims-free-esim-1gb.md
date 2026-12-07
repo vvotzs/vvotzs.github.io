@@ -8,6 +8,9 @@ brand: USIMS
 value: ≈$5（首 1GB；活动已结束，现需付费使用）
 value_num: 5
 cost: 真正免费
+value_tier: low
+utility: false
+backlogged: false
 highlight: 免费首 1GB 活动已结束并转入归档：2026-11-22 复核 usims.com，Data Plans 页只卖付费套餐，最低 $9（法国 / 英国 10GB / 10 天），多数国家 $10 起，现在 USIMS 需充值 / 付费购买套餐才能使用；详情页保留备查，替代方案见页面顶部的同分类推荐
 regions: '[全球] 覆盖120+国家/地区（美英法德日韩、东南亚、中东等）；注册需非+86号码'
 kyc_level: cn_ok_extra

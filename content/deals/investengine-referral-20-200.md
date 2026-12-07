@@ -8,6 +8,9 @@ brand: InvestEngine
 value: £20–£200（约 $26–$260，期望约 £26）
 value_num: 260
 cost: 需要充值
+value_tier: mid
+utility: false
+backlogged: false
 highlight: 新客经推荐链接开户并投入 £100，双方各得一笔随机奖励：75% 概率 £20–£24、15% £28–£34、5% £42–£56、3% £75–£100、2% £150–£200
 regions: '[英区] 仅英国居民；InvestEngine新客户（企业账户另需LEI）'
 kyc_level: foreign_only

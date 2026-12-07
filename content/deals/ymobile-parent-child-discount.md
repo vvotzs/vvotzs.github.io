@@ -8,6 +8,9 @@ brand: Y!mobile
 value: 12 个月共约 13,200 日元（≈$86）
 value_num: 86
 cost: 需要交易量
+value_tier: mid
+utility: false
+backlogged: false
 highlight: 2026-11-18 起，5–18 岁用户或其家人新签/转网 Y!mobile「シンプル3 M/L」，从申请次月起 12 个月月租直减 1,000 日元（含税 1,100），与 PayPay カード割（含 200 日元增额）、おうち割 光セット 可叠加，シンプル3 M（30GB）最低可到 858 日元/月
 regions: '[日区] 需日本在住、5–18岁使用者及其家人；部分旧活动叠加有排除'
 cn_usable: 'yes'

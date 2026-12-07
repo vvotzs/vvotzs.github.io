@@ -8,6 +8,9 @@ brand: Tabstack
 value: 10,000 credits（≈ 1,000 次网页转 Markdown 或 40 次 Fast Research）
 value_num: 3
 cost: 真正免费
+value_tier: low
+utility: false
+backlogged: false
 highlight: Mozilla 做的 agent 联网 API：新账号直接给 10,000 credits、不要卡，够跑 1,000 次网页转 Markdown 或 40 次带引用的 Fast Research；试用额度用完就停，不会转成账单
 regions: '[全球] 注册即得，无需信用卡'
 kyc_level: none

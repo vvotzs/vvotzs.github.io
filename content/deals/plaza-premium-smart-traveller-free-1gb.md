@@ -8,6 +8,9 @@ brand: Plaza Premium
 value: 1GB（约 $5）
 value_num: 5
 cost: 真正免费
+value_tier: low
+utility: false
+backlogged: false
 highlight: 环亚通免费注册会员即领1GB全球漫游eSIM，在App首页横幅选目的地一键领取；2026-12-31前注册有效、每会员一次，另送150积分、贵宾室加时1小时与同行5折券
 regions: '[全球] 全球漫游1GB，可领目的地以Smart Traveller App领取页为准（官网未公布国家名单）'
 cn_usable: 'no'

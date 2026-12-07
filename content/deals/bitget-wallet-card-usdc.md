@@ -8,6 +8,9 @@ brand: Bitget Wallet
 value: 最高 $25
 value_num: 25
 cost: 需要充值
+value_tier: low
+utility: false
+backlogged: false
 highlight: 11/12–11/30 用邀请码 Bitget2026 首次申领 Bitget Wallet Card 并累计消费满 $5，得 5 USDC，可叠加原有最高 $20 新客奖励；另有 500 USDC 抽奖
 regions: '[多区] 覆盖50+国家和地区（欧洲、拉美、亚太、非洲、南亚等）；美国、中国大陆等受限地区不可用'
 kyc_level: foreign_only

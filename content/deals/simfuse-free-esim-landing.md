@@ -8,6 +8,9 @@ brand: SimFuse
 value: 500MB × 1–2天（同类套餐约€3起）
 value_num: 3
 cost: 真正免费
+value_tier: low
+utility: false
+backlogged: false
 highlight: 真实预付套餐而非试用：抵达27个目的地后在App内领500MB、1–2天有效；社交账号登录+绑卡验证（不扣款），本批100张发完就暂停
 regions: '[全球] 27个目的地国境内领取使用；中国大陆、摩洛哥、阿联酋不在名单，只能买€3.39起的付费套餐'
 cn_usable: 'no'

@@ -8,6 +8,9 @@ brand: Impeccable
 value: 免费开源（Apache-2.0）
 value_num: 0
 cost: 真正免费
+value_tier: low
+utility: false
+backlogged: false
 highlight: 一条 npx impeccable install 装进 Claude Code、Cursor、Codex CLI、Copilot、Gemini CLI 或 OpenCode：24 个设计指令（polish、bolder、critique、audit 等）加 62 条确定性 AI 模板味检测规则，不需要 LLM 与 API Key
 regions: '[全球] 本机 Node/npx 与一个支持的编码代理；CLI 检测也可单独在终端或 CI 跑'
 kyc_level: none

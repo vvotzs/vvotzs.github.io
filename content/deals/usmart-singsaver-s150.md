@@ -8,6 +8,9 @@ brand: uSMART SG
 value: S$150 现金（约 $115）／9,000 Max Miles／AirPods 5（S$199）三选一
 value_num: 115
 cost: 需要充值
+value_tier: low
+utility: false
+backlogged: false
 highlight: 11/23–11/29 经 SingSaver 新开 uSMART SG 账户，单笔存入 S$1,000 并留存 30 天，可选 S$150 PayNow 现金、9,000 Max Miles 或 AirPods 5（每天仅 5 台），不用交易
 regions: '[新加坡] 仅限新加坡公民/PR/EP、S Pass、工作准证持有者'
 kyc_level: foreign_only

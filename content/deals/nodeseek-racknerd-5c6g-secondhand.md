@@ -8,6 +8,9 @@ brand: RackNerd
 value: $89.46/两年（≈$44.73/年）
 value_num: 45
 cost: 需要充值
+value_tier: mid
+utility: false
+backlogged: false
 highlight: 卖家 dadong 出 RackNerd 黑五款 5 核／6GB，按原价两年付 $89.46（年化 $44.73）转，比今年官网 6GB 档 $74.98/年便宜约四成；机房未注明、无明盘价，只写「有意私聊」
 regions: '[美区] 美国（RackNerd多机房，具体未注明），转让在NodeSeek交易版'
 kyc_level: none

@@ -8,6 +8,9 @@ brand: Lebara UK
 value: 0 月租；保号 19p/90 天（约 £0.80/年）
 value_num: 1
 cost: 需要充值
+value_tier: low
+utility: false
+backlogged: false
 highlight: Vodafone 网络的英国预付卡：0 月租、25p/分、19p/条短信、9p/MB；90 天内有一次付费通话、短信或上网就行，停用后还有 365 天可救；eSIM 需下单时选，供应与机型支持有限
 regions: '[英区] +44号码，Vodafone网络；eSIM下单时选择（供应与机型支持有限）'
 cn_usable: 'no'

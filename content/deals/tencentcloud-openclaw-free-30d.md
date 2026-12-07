@@ -8,6 +8,9 @@ brand: 腾讯云
 value: 免费30天（日常¥90/月），迁移成功再免3个月
 value_num: 13
 cost: 免费试用
+value_tier: low
+utility: false
+backlogged: false
 highlight: 国内站实名用户每人限领1次：AI型套餐2核4G3M/50GB SSD/每月1000AI积分，免费用30天（日常¥90/月），完成QClaw数据迁移再免费续3个月；每日100台，限上海/广州/北京。
 regions: '[中国区] 腾讯云国内站实名账号；仅上海/广州/北京地域'
 kyc_level: cn_ok

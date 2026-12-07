@@ -8,6 +8,9 @@ brand: Tesseract
 value: 软件永久免费（自带 AI 订阅即 $0）
 value_num: 0
 cost: 真正免费
+value_tier: low
+utility: false
+backlogged: false
 highlight: 不卖订阅：挂自己的 Claude / ChatGPT 订阅就免费用，一句话直接出 PPT、网站、Logo 与视频
 regions: '[全球] macOS/Windows/Linux桌面端；有Claude、ChatGPT等订阅时软件完全免费'
 kyc_level: none

@@ -8,6 +8,9 @@ brand: Docker
 value: $250 云 sandbox 算力（平常 $25）
 value_num: 250
 cost: 真正免费
+value_tier: high
+utility: false
+backlogged: false
 highlight: Docker Agentic Platform 新注册一次性送 $250 云 sandbox 算力额度，顶替平常的 $25；需绑有效信用卡，额度内不扣卡，按秒计费、从启动算到停止。
 regions: '[全球] docker.com 线上注册；官方写 Void where prohibited（部分地区不适用）'
 kyc_level: none

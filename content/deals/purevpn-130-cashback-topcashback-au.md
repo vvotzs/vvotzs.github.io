@@ -8,6 +8,9 @@ brand: PureVPN
 value: 返130%（2年Max实付US$95.85、返A$179.17，倒赚约A$80）
 value_num: 52
 cost: 需要充值
+value_tier: mid
+utility: false
+backlogged: false
 highlight: 经TopCashback AU跳转新开PureVPN账号，1年/2年/月付Standard/Plus/Max一律返130%；社区实测2年Max实付US$95.85、18分钟跟踪到A$179.17
 regions: '[澳区] 走TopCashback AU（澳洲站）账户，PureVPN全球可用；返现按澳元结算'
 kyc_level: cn_ok_extra

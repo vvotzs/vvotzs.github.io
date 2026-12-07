@@ -8,6 +8,9 @@ brand: LiteServer
 value: NVMe VPS减40%、虚拟主机减60%
 value_num: 0
 cost: 需要充值
+value_tier: low
+utility: false
+backlogged: false
 highlight: 官网黑五页实读：BF2026-NVME 对全部NVMe VPS减40%（限年付及以上）、BF2026-WEB 对虚拟主机与分销减60%（同样限年付及以上），另有不限流量带宽特价档（Economy SSD／Ryzen 9950X／HDD存储）
 regions: '[荷兰区] 荷兰Alkmaar机房、面向欧洲，欧盟客户价格另加VAT'
 kyc_level: none

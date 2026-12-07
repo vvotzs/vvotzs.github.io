@@ -8,6 +8,9 @@ brand: GoMoWorld
 value: 最高 1GB / 1 天（约 $3）
 value_num: 3
 cost: 真正免费
+value_tier: low
+utility: false
+backlogged: false
 highlight: 爱尔兰 eir 旗下旅行 eSIM，按目的地送 200MB–1GB 试用，只有 1 天有效期，不用绑卡；论坛实测中国大陆可领约 100MB
 regions: '[多区] 200+目的地；试用额度按目的地分档（西英法意爱越1GB、加印德500MB、土200MB）'
 cn_usable: 'yes'

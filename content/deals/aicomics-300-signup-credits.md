@@ -8,6 +8,9 @@ brand: AIComics
 value: 300credits（注册即送，原500）
 value_num: 0
 cost: 真正免费
+value_tier: low
+utility: false
+backlogged: false
 highlight: 官方11月19日起把注册礼从500降为300credits，但仍是注册就能用；邀请奖励同步改成250credits充值券
 regions: '[全球] 任何地区新账号；网页版使用'
 kyc_level: none

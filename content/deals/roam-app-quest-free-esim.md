@@ -8,6 +8,9 @@ brand: Roam
 value: 注册 500MB + 首次打卡 100MB + 首次看广告 100MB，一次约 700MB 全球流量（约 $3）
 value_num: 3
 cost: 真正免费
+value_tier: low
+utility: false
+backlogged: false
 highlight: Roam 官方 App 的 Quest 里，新用户注册直接领 500MB 全球 eSIM 流量，首次 Wi-Fi 打卡 +100MB、首次看完广告再 +100MB，一次约 700MB，180+ 国通用、纯数据，不用绑卡、不用 KYC
 regions: '[全球] 180+国家共用一张Global eSIM，纯数据无号码；是否含中国大陆以App覆盖列表为准'
 cn_usable: 'no'

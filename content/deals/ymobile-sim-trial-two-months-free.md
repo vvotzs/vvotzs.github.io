@@ -8,6 +8,9 @@ brand: Y!mobile
 value: 2 个月共 60GB + 手续费 3,850 円全免（约 $37）
 value_num: 37
 cost: 免费试用
+value_tier: mid
+utility: false
+backlogged: false
 highlight: 线上申办 Simple 3 M（30GB/月），基本费第 2 个月之前 0 円、事务手续费 3,850 円也全免，解约无违约金；第 3 个月起 4,378 円/月；仅日本本地网络，不支持中国大陆漫游
 regions: '[日区] 日本本地号码与网络；需日本地址与本人确认，不支持大陆漫游数据'
 cn_usable: 'no'

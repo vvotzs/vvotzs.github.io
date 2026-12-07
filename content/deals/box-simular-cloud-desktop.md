@@ -8,6 +8,9 @@ brand: box by Simular
 value: $5（约25小时 4C8G）
 value_num: 5
 cost: 免费试用
+value_tier: low
+utility: false
+backlogged: false
 highlight: 把一个远程 MCP 服务器接进 Claude／ChatGPT／Claude Code／Codex／Cursor，AI 就能操作一台 4 vCPU／8GB 的云 Linux 桌面：开浏览器、点按、读屏、跑命令；注册送 3,000＋首次调用再送 2,000 credits（共 $5）
 regions: '[全球] 云端 Linux 桌面；MCP 地址全球可用，需 Simular 账号'
 kyc_level: none

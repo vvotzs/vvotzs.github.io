@@ -8,6 +8,9 @@ brand: IIJmio
 value: 最高 ¥3,600（约 $23）
 value_num: 23
 cost: 需要充值
+value_tier: low
+utility: false
+backlogged: false
 highlight: 5/10/15/25/35GB 语音 SIM 或语音 eSIM，开通后第 1–3 个月月租直减 475/700/800/1,000/1,200 円；15GB 再送 5GB×3 个月，叠加通话定额减免后 20GB + 5 分钟无限通话约 800 円/月。
 regions: '[日区] 日本IIJmio官网新规或MNP；音声eSIM可；BIC SIM/JALモバイル渠道不适用'
 cn_usable: 'no'

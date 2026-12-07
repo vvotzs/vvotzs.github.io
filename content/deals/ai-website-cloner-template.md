@@ -8,6 +8,9 @@ brand: AI Website Cloner
 value: 免费（MIT 开源）
 value_num: 0
 cost: 真正免费
+value_tier: low
+utility: false
+backlogged: false
 highlight: 40,306 Stars 的代理模板：把网址交给 Claude Code／Codex／Cursor，自动抓取并重建成干净的 Next.js 项目；MIT 协议
 regions: '[全球] 本机 Node 与编码代理；Claude Code + Opus 效果最好'
 kyc_level: none

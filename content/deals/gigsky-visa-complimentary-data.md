@@ -8,6 +8,9 @@ brand: GigSky × Visa
 value: ≈ $25（1–3GB 全球流量 + 指定目的地无限流量）
 value_num: 25
 cost: 真正免费
+value_tier: mid
+utility: false
+backlogged: false
 highlight: 在 GigSky App 里输入自己的 Visa 卡号验证资格，合格卡可领最高 3GB 全球流量（175+ 国），部分目的地还有最多 7 天无限流量与全场套餐 8 折起
 regions: '[全球/按发卡地] 按Visa发卡地查看权益（美/加/日/港澳/拉美等），部分发卡行有专属加码'
 cn_usable: 'yes'

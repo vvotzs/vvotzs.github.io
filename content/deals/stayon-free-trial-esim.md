@@ -8,6 +8,9 @@ brand: StayOn
 value: 500MB–1GB/7天（约$5）
 value_num: 5
 cost: 真正免费
+value_tier: low
+utility: false
+backlogged: false
 highlight: 新客首张eSIM免费：20个目的地各500MB／7天，土耳其1GB／7天，不绑卡、无订阅、不扣费；一人一机一张、每日限量，须App内领，7天从落地首次连网起算
 regions: '[全球] 20个单目的地（含港/澳/日/韩/新/马/泰/英/美/土），不含中国大陆'
 cn_usable: 'no'

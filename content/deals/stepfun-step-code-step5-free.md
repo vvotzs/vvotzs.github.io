@@ -8,6 +8,9 @@ brand: 阶跃星辰 StepFun
 value: Step 5 免费额度（应用内活动，至 12/8 13:00）
 value_num: 0
 cost: 真正免费
+value_tier: low
+utility: true
+backlogged: false
 highlight: Step Code 桌面端/终端把 Step 5 接进 Step Plan：应用内活动页限时免费，官方页确认深度集成与活动入口，截止时间只在应用内标示（待核实）
 regions: '[全球] 桌面端 macOS/Windows 与终端；需阶跃星辰账号，免绑卡'
 kyc_level: cn_ok

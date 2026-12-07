@@ -8,6 +8,9 @@ brand: Jio
 value: ₹35,100
 value_num: 0
 cost: 需要邀请条件
+value_tier: low
+utility: false
+backlogged: false
 highlight: 印度 Jio 5G 套餐送 18 个月 AI Pro，新领已于 2026-10-29 关闭
 regions: '[印度区] Jio无限5G套餐₹349及以上（2026-02起放宽到₹299及以上）'
 kyc_level: none

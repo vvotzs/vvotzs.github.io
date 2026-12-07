@@ -8,6 +8,9 @@ brand: Eskimo
 value: 1GB（约$7）
 value_num: 7
 cost: 真正免费
+value_tier: low
+utility: false
+backlogged: false
 highlight: 新用户注册时填礼品码 ESIMKART1GB，账户直接进 1GB 全球流量（约值 $7），不用买套餐、不绑卡
 regions: '[全球] 120+国家/地区（新加坡等个别国家不在覆盖内）；仅限新用户'
 kyc_level: none

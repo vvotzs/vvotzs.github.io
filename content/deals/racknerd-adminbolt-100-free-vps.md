@@ -8,6 +8,9 @@ brand: RackNerd
 value: ≈$48–95（同等配置年付 $47.98 起）
 value_num: 48
 cost: 真正免费
+value_tier: mid
+utility: true
+backlogged: false
 highlight: RackNerd 与主机面板 AdminBolt 联名送 100 台 VPS 免费用满一年：3 vCPU、4GB 内存、60GB SSD、每月 7TB 流量、1Gbps、独立 IPv4、完整 root，不要付款方式、无续费义务；名额分批在该 LowEndTalk 帖放，跟帖关键词随机抽
 regions: '[美股] RackNerd 美国机房（另有多机房可选）；1Gbps、独立 IPv4、完整 root、SSH 可直连'
 kyc_level: none

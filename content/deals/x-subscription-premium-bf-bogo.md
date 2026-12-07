@@ -8,6 +8,9 @@ brand: X Subscription
 value: $30（省 1 个月月费）
 value_num: 30
 cost: 需要充值
+value_tier: low
+utility: false
+backlogged: false
 highlight: grok.com/plans 黑五标「付 1 个月送 1 个月」：Premium 月付首 2 个月只收 1 个月的钱，含 Grok Bot、最新 Grok 模型与 X Premium 权益；仅 Premium 月付参加
 regions: '[美/日/港等多区] 按账号地区计价：美区 $30、日本 ¥5,280、香港 HK$240 均为 2 个月总价；仅新订阅用户'
 kyc_level: none

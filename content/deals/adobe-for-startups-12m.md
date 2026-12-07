@@ -8,6 +8,9 @@ brand: Adobe
 value: 免费12个月（最多5席）
 value_num: 0
 cost: 免费试用
+value_tier: low
+utility: false
+backlogged: false
 highlight: 成立5年内、融资低于$1,500万且已有官网与企业邮箱的初创，可免费用Firefly Pro Plus、Acrobat Studio（含Express Premium）与Semrush整12个月，最多5席
 regions: '[全球] 需公司官网与企业邮箱；条款与国家/地区可用性以Adobe审核为准'
 kyc_level: none

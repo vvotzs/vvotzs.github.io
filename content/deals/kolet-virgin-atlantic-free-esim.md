@@ -8,6 +8,9 @@ brand: Kolet
 value: 1GB / 约 2 天（约 $5）
 value_num: 5
 cost: 真正免费
+value_tier: low
+utility: false
+backlogged: false
 highlight: 维珍航空合作页直接领 1GB，约 2 天用量，不用绑卡，覆盖 190 国；同一设备只能领一次
 regions: '[全球] 190个国家/地区；论坛实测中国大陆可用（漫游移动/联通）'
 cn_usable: 'yes'

@@ -8,6 +8,9 @@ brand: IPv64.net
 value: 3个免费域名（长期）
 value_num: 5
 cost: 真正免费
+value_tier: low
+utility: true
+backlogged: false
 highlight: 德国Prox IT UG运营的免费DynDNS：注册即免费，每账号3个DynDNS域名，可选ipv64.net、ipv64.de、home64.de、nas64.de、vpn64.de等19个后缀；支持DynDNS2、A/AAAA分开更新与IPv6前缀，可用acme.sh/Certbot签Let's Encrypt证书
 regions: '[德区] 德国Prox IT UG（Mülheim an der Ruhr）运营，全球可注册；免费版每账号3个DynDNS域名'
 kyc_level: none

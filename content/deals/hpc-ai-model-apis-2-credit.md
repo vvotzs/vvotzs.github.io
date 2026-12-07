@@ -8,6 +8,9 @@ brand: HPC-AI
 value: $4（含邀请码）
 value_num: 4
 cost: 真正免费
+value_tier: low
+utility: false
+backlogged: false
 highlight: Kimi K2.5、MiniMax M2.5 等 20+ 模型走 OpenAI 兼容接口，首充前 5 请求/分钟也能跑 agent
 regions: '[全球] 除中国大陆（官方条款明确不向Mainland China用户提供）'
 kyc_level: none

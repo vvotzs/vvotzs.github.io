@@ -8,6 +8,9 @@ brand: Google Colab
 value: 免费 T4（不保证）
 value_num: 6
 cost: 真正免费
+value_tier: low
+utility: false
+backlogged: false
 highlight: 免费 Jupyter 云笔记本：有 T4 级 GPU 可用但不保证、单次最长 12 小时、闲置断线；不用绑卡，Google 账号即可
 regions: '[全球] 浏览器在线；部分地区访问不稳'
 kyc_level: none

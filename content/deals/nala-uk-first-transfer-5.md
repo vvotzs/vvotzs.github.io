@@ -8,6 +8,9 @@ brand: NALA
 value: £5
 value_num: 5
 cost: 需要充值
+value_tier: low
+utility: false
+backlogged: false
 highlight: 英区新客用邀请码注册、首笔汇满 £50，奖励进 Reward Wallet，可下一笔全额抵扣、零手续费；奖励 11 月起从 £10 降到 £5
 regions: '[英区] 英国注册（英区IP+英国手机号+英区卡+护照KYC）；常见收款为菲律宾Maya等'
 kyc_level: foreign_only

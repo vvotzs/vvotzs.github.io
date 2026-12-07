@@ -8,6 +8,9 @@ brand: Stackryze
 value: 免费二级域名（$0/年）
 value_num: 10
 cost: 真正免费
+value_tier: low
+utility: true
+backlogged: false
 highlight: 免绑卡免手机：GitHub 登录并给仓库点 Star 解锁申请，.indevs.in、.sryze.cc、.ryzedns.org、.nx.kg、.ryzn.pro 每个后缀可领 1 个；.indevs.in 与 .sryze.cc 已进 PSL，能整域接进 Cloudflare
 regions: '[全球] 印度 Stackryze 运营；网页注册，全球可用'
 kyc_level: none

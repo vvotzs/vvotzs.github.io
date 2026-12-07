@@ -8,6 +8,9 @@ brand: BBVA Argentina
 value: 每年1GB境外流量
 value_num: 0
 cost: 真正免费
+value_tier: low
+utility: false
+backlogged: false
 highlight: BBVA 阿根廷全体个人客户可在 App「Viajes」里免费申请旅行 eSIM：每年送 1GB 境外数据，访问 BBVA App 不限量；同一张 eSIM 长期保留，下次出行直接续用
 regions: '[阿根廷] 仅 BBVA 阿根廷 App 用户；境外目的地按 App 内列表'
 kyc_level: foreign_only

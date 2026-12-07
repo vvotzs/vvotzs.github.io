@@ -8,6 +8,9 @@ brand: povo
 value: 10次24小时不限量+0.1GB（约3,300円，≈$22）
 value_num: 22
 cost: 真正免费
+value_tier: mid
+utility: false
+backlogged: false
 highlight: povo2.0五周年巡回活动，入场免费：到场每人一张eSIM票，含0.1GB／24小时（激活即生效）与10份24小时数据不限量兑换码；仅限新规注册povo2.0时使用
 regions: '[日区] 需到日本5城会场现场：横滨11/28–29、札幌12/5–6、神户12/19–20、福冈2027/1/16–17、仙台1/30–31'
 cn_usable: 'no'

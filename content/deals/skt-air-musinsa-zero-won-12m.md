@@ -8,6 +8,9 @@ brand: SKT air
 value: 最高约49万韩元（≈$360）
 value_num: 360
 cost: 需要交易量
+value_tier: low
+utility: false
+backlogged: false
 highlight: 11/22–12/2从무진장活动页开010新号或携号转入，7/15/30/71GB四档靠보너스팩积分＋计步签到等福利计划抵扣后，12个月月租实付0元；另有1万Musinsa머니、15%券2张与限量波士顿包
 regions: '[韩区] 需韩国19岁以上本人实名；限010新号或他网携入'
 cn_usable: 'no'

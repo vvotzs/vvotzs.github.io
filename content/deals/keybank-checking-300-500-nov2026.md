@@ -8,6 +8,9 @@ brand: KeyBank
 value: $300 或 $500（二档互斥）
 value_num: 500
 cost: 需要交易量
+value_tier: high
+utility: false
+backlogged: false
 highlight: Key Smart Checking 用码 KDMA0526 开户、90天内累计$2,000合格直存得$300；Key Select Checking 用码 KDMB0526、$5,000直存得$500，奖励达标后60天内入账
 regions: '[美区] 限网点覆盖州：AK/CO/CT/ID/IN/ME/MA/MI/NY/OH/OR/PA/UT/VT/WA'
 kyc_level: foreign_only

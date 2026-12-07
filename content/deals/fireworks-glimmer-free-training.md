@@ -8,6 +8,9 @@ brand: Fireworks AI
 value: 免训练费（LoRA SFT 原价 $3/百万训练 tokens）
 value_num: 20
 cost: 真正免费
+value_tier: low
+utility: false
+backlogged: false
 highlight: Fireworks 的 Free Weights Club 首期：多模态 Muse Glimmer 30B 用 SFT、DPO、RL 训练都不要钱，到 2026-11-30 截止，免绑卡；拿来跑自己的 LoRA 微调实验够了
 regions: '[全球] 注册Fireworks账号即可，无卡要求'
 kyc_level: none

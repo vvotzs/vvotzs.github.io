@@ -8,6 +8,9 @@ brand: E*TRADE
 value: $400
 value_num: 400
 cost: 需要交易量
+value_tier: high
+utility: false
+backlogged: false
 highlight: 线上开 Max-Rate Checking 时填码 MAXRATE26，90 天内收到两笔各 $1,500 以上的 Direct Deposit 即得 $400，约开户后第 120 天到账；无月费、无最低余额、全球 ATM 手续费退还
 regions: '[美区] 全美线上（Morgan Stanley Private Bank，FDIC），需美国税号与地址'
 kyc_level: foreign_only

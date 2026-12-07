@@ -8,6 +8,9 @@ brand: Agent Barn
 value: $10 一次性用量（免费档 $0）
 value_num: 10
 cost: 真正免费
+value_tier: low
+utility: false
+backlogged: false
 highlight: Agent Barn 的 Free 档 $0：只给 1 个现成 Telegram agent，附 $10 用量、只给一次，用完不补
 regions: '[全球] agentbarn.dev，英文界面，线上注册'
 kyc_level: none

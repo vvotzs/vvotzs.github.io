@@ -8,6 +8,9 @@ brand: Kite × Bitrefill
 value: 3% 返现（上限 $5/人）+ 抽 5 人全额返（上限 $100/人）
 value_num: 100
 cost: 需要充值
+value_tier: low
+utility: false
+backlogged: false
 highlight: Kite 出 $1,000 奖池：用 Kite Agent Passport 让 AI 代理在 Bitrefill 下单，合格订单返 3% $KITE（每人上限 $5），另抽 5 人把中奖订单全额退成 $KITE（每人上限 $100），订单只算 11-19 20:00 UTC 至 11-24 08:00 UTC
 regions: '[全球] 需Kite Agent Passport（AI代理身份+支付）+ Bitrefill账号；奖励以$KITE发放'
 kyc_level: none

@@ -8,6 +8,9 @@ brand: Chong Hing Bank
 value: HK$500现金回赠+最高HK$100礼券（约HK$600）
 value_num: 77
 cost: 需要充值
+value_tier: mid
+utility: false
+backlogged: false
 highlight: 全新客户在App遥距开户并填码，存一笔HK$20,000三个月定存并维持资产到年底，可拿HK$500现金回赠，另享1个月10%定存与开户礼券
 regions: '[香港] 香港居民或身处香港的内地居民；HK$500档限18–40岁'
 kyc_level: cn_ok_extra

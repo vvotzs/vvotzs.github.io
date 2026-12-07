@@ -8,6 +8,9 @@ brand: Razer Gold
 value: 最高 ¥3,412（≈$22）/ 美区 $21 Bonus Gold
 value_num: 22
 cost: 需要充值
+value_tier: mid
+utility: false
+backlogged: false
 highlight: 用 Razer Gold 钱包单笔充值游戏 / 娱乐，按单笔金额返 9–10% Bonus Gold，四档各一次、全达成合计 ¥3,412
 regions: '[多区] 仅美、加、港、中、台、日、韩、泰、新、马、印尼、菲、越、巴、孟、土、沙、埃及、巴西、阿联酋账号'
 kyc_level: none

@@ -8,6 +8,9 @@ brand: Capy
 value: 免费版 $0（100 审查/月）
 value_num: 0
 cost: 真正免费
+value_tier: low
+utility: false
+backlogged: false
 highlight: 免费版在自己电脑上跑代理，每月 100 次代码审查，Particle-1 / DeepSeek V4.1 Flash / GLM 5.3 三款模型随便用
 regions: '[全球] 免费版在你自己的电脑上跑；云端机器与Capy托管模型才需付费'
 kyc_level: none

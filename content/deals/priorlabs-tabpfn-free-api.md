@@ -8,6 +8,9 @@ brand: Prior Labs
 value: 每日500万计算Token，月池500万–2000万
 value_num: 0
 cost: 真正免费
+value_tier: low
+utility: false
+backlogged: false
 highlight: Prior Labs定价页Free档含最新TabPFN-4-Plus（含Thinking）与Python SDK/REST/MCP：每日500万计算Token，新账号前14天月度池2000万，之后每月500万，按UTC重置，超限直接429。
 regions: '[全球] priorlabs.ai，注册建Key即可，Free档无需付费'
 kyc_level: none

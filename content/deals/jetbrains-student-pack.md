@@ -8,6 +8,9 @@ brand: JetBrains
 value: $800/年
 value_num: 800
 cost: 真正免费
+value_tier: high
+utility: false
+backlogged: false
 highlight: 全系 IDE + Ultimate 订阅免费，每年续期，毕业再 40% off 两年
 regions: '[全球] 认证院校在读学生与教师'
 kyc_level: cn_ok

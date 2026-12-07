@@ -8,6 +8,9 @@ brand: Regions Bank
 value: $400
 value_num: 400
 cost: 需要充值
+value_tier: high
+utility: false
+backlogged: false
 highlight: 先登记再开户：12/31前登记、2027-01-31前开LifeGreen Checking，90天内到账$1,000合格ACH直存即得$400，达标后60天入账；仅东南部15州
 regions: '[美区] 仅AL、AR、FL、GA、IL、IN、IA、KY、LA、MS、MO、NC、SC、TN、TX15州'
 kyc_level: foreign_only

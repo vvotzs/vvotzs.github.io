@@ -8,6 +8,9 @@ brand: CHIP
 value: 每天一款完整版（24 门）
 value_num: 8
 cost: 真正免费
+value_tier: low
+utility: true
+backlogged: false
 highlight: 德国 CHIP 的下载圣诞日历：12 月每天开一门、送一款原付费软件的完整版；第 1 天是 Franzis HDR projects 10 professional 完整版（含 3 个预设、574MB、Win10/11、德语界面），激活说明在压缩包里的 TXT
 regions: '[德区] chip.de 官网；软件多为德语界面、Windows'
 kyc_level: none

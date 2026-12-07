@@ -8,6 +8,9 @@ brand: wallstreet-explainer
 value: 免费（MIT 开源）
 value_num: 0
 cost: 真正免费
+value_tier: low
+utility: false
+backlogged: false
 highlight: 给选题或一段口播，AI 自动写脚本、找素材、截新闻、配音、剪辑与混音，出 16:9 或 9:16 成片；四种模式，1,461 Stars，MIT 协议
 regions: '[全球] 本机安装，Claude Code／Codex 驱动；需 Python 3.10+、Node 18+、ffmpeg'
 kyc_level: none

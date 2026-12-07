@@ -8,6 +8,9 @@ brand: STARZ
 value: $12/年（约$1/月）
 value_num: 12
 cost: 需要充值
+value_tier: low
+utility: false
+backlogged: false
 highlight: STARZ官网首页标「Best Deal of the Year」：一次付$12看一整年，折合约$1/月，点「Claim Special Offer」注册即享；往年12/1结束，官网未写明确截止日（待核实）
 regions: '[美区] 美国；须在Starz官网直订，App Store/Google Play/有线电视渠道一般无此价'
 kyc_level: none

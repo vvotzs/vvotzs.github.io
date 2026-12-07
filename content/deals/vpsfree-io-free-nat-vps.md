@@ -8,6 +8,9 @@ brand: VPSFree.io
 value: 10天免费服务器，续期免费（跳过赞助步骤$0.29/30天）
 value_num: 0
 cost: 真正免费
+value_tier: low
+utility: false
+backlogged: false
 highlight: 邮箱注册、免绑卡免KYC的荷兰LXC小机，root可SSH、端口只开20个NAT，每10天做一次赞助步骤即可一直续
 regions: '[全球] 邮箱注册即可；机房只有阿姆斯特丹与法兰克福'
 kyc_level: none

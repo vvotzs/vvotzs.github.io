@@ -8,6 +8,9 @@ brand: SoFi
 value: $400
 value_num: 400
 cost: 需要交易量
+value_tier: high
+utility: false
+backlogged: false
 highlight: 首次设置合格直存后 25 个自然日内累计 $1,000–$4,999.99 得 $50，累计 $5,000 以上得 $400；无月费、无最低余额
 regions: '[美区] 全美（SoFi Bank, N.A.，FDIC成员），需美国身份与地址'
 kyc_level: foreign_only

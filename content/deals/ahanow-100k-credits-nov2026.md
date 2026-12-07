@@ -8,6 +8,9 @@ brand: AhaNow
 value: 100,000 Credits（新号赠送）
 value_num: 10
 cost: 真正免费
+value_tier: low
+utility: false
+backlogged: false
 highlight: 面向无脸解说／白板／Vox 风视频的 AI 工作室：把截图、脚本或链接丢进去，约 3 分钟出成片；现在新注册直接送 100,000 Credits，官方推广称 11 月 26 日美东中午前注册可领
 regions: '[全球] app.ahanow.ai，邮箱或Google注册，无需绑卡'
 kyc_level: none

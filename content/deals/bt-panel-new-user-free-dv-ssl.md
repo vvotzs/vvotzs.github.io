@@ -8,6 +8,9 @@ brand: 宝塔面板
 value: 一年期DV单域名商用证书1张（同类约¥100/年）
 value_num: 0
 cost: 真正免费
+value_tier: low
+utility: false
+backlogged: false
 highlight: 新注册宝塔账号首次安装并登录Linux面板正式版13.2.0，在「SSL→证书管理→商用SSL」点领取即可，限量4,000张；签发截止12/30，领了不必马上签发
 regions: '[中国区] 宝塔官网新注册账号；需一台可root的Linux服务器装面板'
 kyc_level: none

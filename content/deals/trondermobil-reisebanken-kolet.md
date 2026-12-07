@@ -8,6 +8,9 @@ brand: Trøndermobil
 value: 每月1GB，最多攒10GB
 value_num: 0
 cost: 需要充值
+value_tier: low
+utility: false
+backlogged: false
 highlight: Trøndermobil 客户每满一个月存入 1GB 旅行流量，最多攒 10GB；去欧盟/欧洲经济区以外旅行前按需提取 1–10GB，以 Kolet eSIM 发放，免费使用，每次提取 10 天有效
 regions: '[挪威] Trøndermobil 套餐客户；流量用于欧盟/欧洲经济区以外，经 Kolet eSIM'
 kyc_level: foreign_only

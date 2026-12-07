@@ -8,6 +8,9 @@ brand: DeluxHost
 value: €5/年（≈$5.4）
 value_num: 5
 cost: 需要充值
+value_tier: low
+utility: true
+backlogged: false
 highlight: 阿姆斯特丹与德国机房的特价年付小机：ALPHA/K/M 档 €5.00/年、BETA 与 GAMMA €5.50/年、DELTA（Ryzen 9 + DDR5）€7.00/年，1 核 512MB、1Gbit/s 不限流量（fair use）；多档显示 Out of stock，看到有货再下单。
 regions: '[荷兰/德国] 阿姆斯特丹 Nikhef/Qupra DC1 与德国 iNTERWERK；1Gbit/s 不限流量（合理使用）'
 kyc_level: none

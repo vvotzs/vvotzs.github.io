@@ -8,6 +8,9 @@ brand: GOMO by AIS
 value: 99铢/年（约$3.1）换10GB全年流量+365天保号
 value_num: 0
 cost: 需要充值
+value_tier: low
+utility: false
+backlogged: false
 highlight: AIS 旗下 GOMO 年付 99 铢：全年 10GB 5G 满速流量、10 分钟跨网通话、不限量 AIS Super WiFi，号码有效 365 天、无月租无合约，可在 AIS 线上商店直接选 eSIM
 regions: '[泰国] 仅泰国；只卖给持泰国身份证的客户；流量只在泰国境内'
 cn_usable: 'no'

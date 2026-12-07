@@ -8,6 +8,9 @@ brand: AWS Kiro
 value: 500 trial credits
 value_num: 20
 cost: 免费试用
+value_tier: mid
+utility: false
+backlogged: false
 highlight: Kiro Free 长期免费：不用绑卡，每月 50 credits，可用 Claude Sonnet 4.5 与 DeepSeek 3.2 / MiniMax M2.5 / GLM-5 / Qwen3 Coder Next 等开放权重模型；2026-11-01 起首次升级 Pro，当月剩余天数按秒折算全免，再送 500 trial credits（≈$20，12 个月有效），解锁 Claude Opus 5.5 / GPT-5.6 Sol / Grok 4.7。
 regions: '[全球] Free档用GitHub/Google/AWS Builder ID登录，不需AWS账号；付费档账单地址须在AWS支持国家'
 kyc_level: none

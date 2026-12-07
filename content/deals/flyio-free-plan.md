@@ -8,6 +8,9 @@ brand: Fly.io
 value: 每月 $5 用量 / 最多 3 台 Machine（$0/月，需绑卡）
 value_num: 5
 cost: 真正免费
+value_tier: low
+utility: true
+backlogged: false
 highlight: 官方文档写明新账号默认进 Free 计划、不过期：不绑卡只有一次性 $1 额度（7 天过期），绑卡后每月 $5 用量，可抵 Machine、卷、流量与 $4 的 Managed Postgres Developer 档；最多 3 台 Machine，最小常驻机 256MB 约 $2.19/30 天
 regions: '[全球] 仅限个人组织（personal organization）'
 kyc_level: none

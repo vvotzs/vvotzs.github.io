@@ -8,6 +8,9 @@ brand: Quidco
 value: £10（约 $13）
 value_num: 13
 cost: 需要邀请条件
+value_tier: low
+utility: false
+backlogged: false
 highlight: 用好友的专属推荐链接注册 Quidco，在 180 天内攒到 £5 已确认返现，£10 推荐奖自动进账；朋友一侧的金额按会员等级是 £20 或 £25
 regions: '[英区] 仅英国站quidco.com；新会员须通过专属推荐链接注册'
 kyc_level: foreign_only

@@ -8,6 +8,9 @@ brand: NeevCloud
 value: 每月 1,500 沙箱分钟（2 vCPU / 4 GB 内全包，含磁盘）
 value_num: 0
 cost: 真正免费
+value_tier: low
+utility: false
+backlogged: false
 highlight: 11 月大版本上线的新免费层：账号完成认证后每月自动到账 1,500 分钟沙箱时长，2 vCPU / 4 GB 以内完全覆盖、沙箱磁盘也免费，预置 Claude Code、Codex CLI、opencode、OpenClaw、Hermes 模板
 regions: '[全球] 需完成账号认证（个人KYC），官方写明no card required'
 kyc_level: cn_ok

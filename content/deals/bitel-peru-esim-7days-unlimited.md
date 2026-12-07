@@ -8,6 +8,9 @@ brand: Bitel
 value: 7 天全免（再送 30 天套餐期）
 value_num: 10
 cost: 需要充值
+value_tier: low
+utility: false
+backlogged: false
 highlight: 11 月内激活秘鲁 Bitel 后付费 eSIM 新线，额外送 7 天无限流量 + 无限本地通话短信，叠在原 30 天套餐上
 regions: '[秘鲁] 秘鲁本地Bitel后付费新eSIM用户（需秘鲁本地身份/支付方式，待核实）'
 kyc_level: foreign_only

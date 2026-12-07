@@ -8,6 +8,9 @@ brand: ClouDNS
 value: 免费二级域名（$0/年）
 value_num: 10
 cost: 真正免费
+value_tier: low
+utility: true
+backlogged: false
 highlight: 老牌 DNS 商的 Free Zone：邮箱注册就能免费建 1 个区，建区时从官方下拉列表挑一个免费后缀（近年是 .abrdns.com 与 .cloud-ip.cc），送 50 条记录、每月 50 万次查询、1 条动态 DNS 与邮件转发
 regions: '[全球] 保加利亚 ClouDNS；邮箱注册即可'
 kyc_level: none

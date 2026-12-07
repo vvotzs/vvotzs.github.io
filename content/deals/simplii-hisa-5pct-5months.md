@@ -8,6 +8,9 @@ brand: Simplii Financial
 value: 最高约C$2,096利息（≈$1,500）
 value_num: 1500
 cost: 需要充值
+value_tier: high
+utility: false
+backlogged: false
 highlight: Simplii新客首次开高息储蓄账户（HISA）并入金，即享5.00%年利率×153天（约5个月），计息上限C$10万；无月费、无交易费、无最低余额、无锁定期，随时可取
 regions: '[加区] 限加拿大居民：需加拿大地址与SIN/身份验证；与Simplii无任何既往关系的新客'
 kyc_level: foreign_only

@@ -8,6 +8,9 @@ brand: Garuda Indonesia × Yoowifi
 value: 2GB / 7 天（约 $5）
 value_num: 5
 cost: 需要邀请条件
+value_tier: low
+utility: false
+backlogged: false
 highlight: 订了鹰航机票就能在 Garuda eSIM 里领 2GB / 7 天，出发前装好、落地即用
 regions: '[全球] 160+国家/地区（含沙特、东南亚、欧洲、中日韩等）；需鹰航机票订单'
 cn_usable: 'yes'

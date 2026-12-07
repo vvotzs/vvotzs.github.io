@@ -8,6 +8,9 @@ brand: Hostinger
 value: $528
 value_num: 528
 cost: 需要充值
+value_tier: high
+utility: false
+backlogged: false
 highlight: 48 个月套餐 85% off，含免费域名、SSL、双倍 AI 积分
 regions: '[全球] 价格按国家/币种略有差异'
 kyc_level: none

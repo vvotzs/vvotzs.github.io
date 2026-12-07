@@ -8,6 +8,9 @@ brand: EasySIM
 value: 1GB 全球流量（≈$5）
 value_num: 5
 cost: 真正免费
+value_tier: low
+utility: false
+backlogged: false
 highlight: 活动已失效并转入归档：2026-11-22 实测打开 love.easysim.ai/claim 仍显示「免费领 1GB eSIM」，但点击 Claim 提交到 /claim/process-welcome 返回 405 Method Not Allowed，前端只弹一句「Network error」，领取流程走不通；详情页保留备查，替代方案见页面顶部的同分类推荐
 regions: '[全球] 190+国家可用；按手机号限制领取次数'
 kyc_level: none

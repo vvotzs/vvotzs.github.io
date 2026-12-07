@@ -8,6 +8,9 @@ brand: 中国银行
 value: 3% 消费金，每月最高 ¥200（≈$28）
 value_num: 28
 cost: 需要交易量
+value_tier: mid
+utility: false
+backlogged: false
 highlight: 境内发行的中行银联信用卡（62 单标或 40/43 双标），报名后在境外及港澳台走银联清算网络线下消费，每笔有机会返 3% 消费金，每人每月最高 ¥200
 regions: '[中国区] 中行境内发行的银联信用卡（62单标/40·43双标）；境外及港澳台'
 kyc_level: cn_ok

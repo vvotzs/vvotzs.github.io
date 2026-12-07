@@ -8,6 +8,9 @@ brand: RackNerd
 value: $9.49/年
 value_num: 9
 cost: 需要充值
+value_tier: low
+utility: false
+backlogged: false
 highlight: 达拉斯 LiteSpeed 共享主机：35GB SSD + 5 个托管域名 + 5TB 月流量 + AdminBolt 面板 + 免费 SSL/每日备份/免费迁移，$9.49 年付；90GB 版 $21.99、200GB 版 $49.88
 regions: '[美区] 达拉斯机房；共享主机无 root、不能装 Docker'
 kyc_level: none

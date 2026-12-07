@@ -8,6 +8,9 @@ brand: Columbia Bank
 value: $500
 value_num: 500
 cost: 需要充值
+value_tier: high
+utility: false
+backlogged: false
 highlight: 新企业客户在参与活动的加州网点当面开商业支票（Marketplace／Community Business／Analyzed），$10,000在开户10天内入账并保持90天（或90天日均$15,000），90天内做一次线下Business Wellness Review，奖$500
 regions: '[美区] 仅限参与活动的加利福尼亚州网点，须当面开户'
 kyc_level: foreign_only

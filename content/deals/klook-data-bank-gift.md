@@ -8,6 +8,9 @@ brand: Klook
 value: 0.5–50GB 免费数据
 value_num: 10
 cost: 需要充值
+value_tier: low
+utility: false
+backlogged: false
 highlight: Klook 账户在台湾/泰国/马来西亚/越南可开一个神秘数据礼盒（0.5–50GB），存进 Data Bank 后可叠在下次买的 eSIM 上，或转赠 2–5 位朋友
 regions: '[台/泰/马/越] 仅账户居住地为台湾、泰国、马来西亚、越南的Klook用户'
 cn_usable: 'no'

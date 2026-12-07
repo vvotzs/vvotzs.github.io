@@ -8,6 +8,9 @@ brand: Voyage AI
 value: ≈$12–24（2亿tokens按voyage-4 $0.06–0.12/百万折算）
 value_num: 24
 cost: 真正免费
+value_tier: mid
+utility: false
+backlogged: false
 highlight: 每个账号前2亿tokens免费，覆盖voyage-4-large/4/4-lite、context-4、code-4与rerank-3，多模态另有2亿文本tokens+1500亿像素免费；建向量库、RAG检索不用先掏钱
 regions: '[全球] Voyage AI官网注册即可，按账号计（不是按模型各发一份）；纯API，无地区限制'
 kyc_level: none

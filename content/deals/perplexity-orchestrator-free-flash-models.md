@@ -8,6 +8,9 @@ brand: Perplexity
 value: 两款模型 token 全免（输入/缓存/输出均 $0）
 value_num: 0
 cost: 真正免费
+value_tier: low
+utility: false
+backlogged: false
 highlight: Orchestrator API 里 perplexity/deepseek-v4.1-flash 与 perplexity/glm-5.3-flash 的输入、缓存输入、输出全部按 $0.00/1M tokens 计费，2026-12-15 后恢复原价；每组织每款模型限 1M TPM / 5M TPH，超限 429 且不计费
 regions: '[全球] Perplexity API 账号（Orchestrator API），限额按组织、按模型分别计算'
 kyc_level: none

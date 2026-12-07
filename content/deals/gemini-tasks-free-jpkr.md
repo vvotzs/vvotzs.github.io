@@ -8,6 +8,9 @@ brand: Google Gemini
 value: 免费（原是 $19.99/月 AI Pro 专属）
 value_num: 20
 cost: 真正免费
+value_tier: mid
+utility: false
+backlogged: false
 highlight: Gemini app 首页把 Chat 拨到 Task，就能把多步骤、可重复的事交给它后台跑：跨 Gmail 与日历做晨报、排旅行行程、盯长期调研，跑完通知你。2026-11-17 起在日、韩、美、加、澳、印免费。
 regions: '[日/韩/美/加/澳/印] 六市场免费（免费档Gemini 4 Hydrogen）；电话代打等仅美国'
 kyc_level: none

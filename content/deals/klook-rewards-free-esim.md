@@ -8,6 +8,9 @@ brand: Klook
 value: 500MB–6GB 免费 eSIM
 value_num: 5
 cost: 真正免费
+value_tier: low
+utility: false
+backlogged: false
 highlight: 注册 Klook 就送 1 张 500MB / 1 天 eSIM 券，不用下单；年消费满 US$500 升黄金再送 2×1GB（7 天），白金 2×3GB，结账时全额抵扣
 regions: '[全球] 覆盖100+目的地；按Klook Rewards等级（Explorer注册即得、Gold US$500、Platinum US$1,500）'
 cn_usable: 'yes'

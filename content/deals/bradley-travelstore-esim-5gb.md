@@ -8,6 +8,9 @@ brand: Bradley Travelstore
 value: 5GB流量，可开热点
 value_num: 0
 cost: 需要交易量
+value_tier: low
+utility: false
+backlogged: false
 highlight: 2026-01-28 至 12-31 在 Bradley Travelstore 网上订度假套餐或纯酒店，下单时填 ESIM2026 送一张 5GB eSIM，可开热点给同行人共用，出发前 7 天发到主乘客邮箱
 regions: '[英区] Bradley Travelstore 网上订单；目的地范围与有效期官方页未写'
 kyc_level: none

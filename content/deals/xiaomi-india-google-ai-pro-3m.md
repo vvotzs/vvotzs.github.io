@@ -8,6 +8,9 @@ brand: Xiaomi × Google
 value: $60（3 × $19.99）
 value_num: 60
 cost: 免费试用
+value_tier: mid
+utility: false
+backlogged: false
 highlight: 在印度买并激活符合条件的Xiaomi/红米设备，登录 Gemini 或 Google One App 就能领3个月 Google AI Pro；到期不取消会按月扣费
 regions: '[印度区] 印度市场销售的小米/红米指定机型；需印度区Google账号'
 kyc_level: none

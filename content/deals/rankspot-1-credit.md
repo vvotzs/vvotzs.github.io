@@ -8,6 +8,9 @@ brand: RankSpot
 value: $1 启动额度 + 免费读数据
 value_num: 1
 cost: 真正免费
+value_tier: low
+utility: false
+backlogged: false
 highlight: 把 MCP 接进 Claude 或 ChatGPT，agent 就能按动作干活：写并发布文章 $3/篇、AI 可见度检查 $0.004/次、关键词 $0.15/次、外链邮箱 $0.065/个；注册送 $1，账号与读数据免费，充值 $10 起、余额可结转、不自动续费。
 regions: '[全球] 任何支持MCP的agent（Claude、ChatGPT、Cursor、n8n）；针对Google与AI搜索里的站点数据'
 kyc_level: none

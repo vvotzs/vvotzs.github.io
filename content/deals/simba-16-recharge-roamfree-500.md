@@ -8,6 +8,9 @@ brand: SIMBA Telecom
 value: 500GB中日韩漫游+$16余额（≈$60）
 value_num: 60
 cost: 需要充值
+value_tier: mid
+utility: false
+backlogged: false
 highlight: 一次充正好S$16即可：S$16全额进SIMBA余额，同时插一张免费RoamFree 500 Pack（中日韩500GB漫游、自充值日起360天）；充多充少都不算，$18以上新签/续费也不触发
 regions: '[新加坡] 仅新加坡SIMBA在网号码（后付费/预付/商务/纯数据卡）；漫游包只能在中国、日本、韩国使用'
 cn_usable: 'yes'

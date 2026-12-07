@@ -8,6 +8,9 @@ brand: Kado
 value: 永久 $0（每用户每天最多 2M tokens）
 value_num: 10
 cost: 真正免费
+value_tier: low
+utility: false
+backlogged: false
 highlight: 官方写明 Managed Free 是永久 $0 免费档、不要信用卡、允许商用：OpenAI 兼容接口，model 填 kado 即调 DeepSeek-V4.1-Flash（128K 上下文），每用户每天硬上限 1,000 次或 2M effective tokens
 regions: '[全球] 官方未写地区限制'
 kyc_level: none

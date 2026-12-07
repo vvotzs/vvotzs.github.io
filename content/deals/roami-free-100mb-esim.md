@@ -8,6 +8,9 @@ brand: Roami
 value: 100MB / 7 天
 value_num: 1
 cost: 真正免费
+value_tier: low
+utility: false
+backlogged: false
 highlight: 选国家后邮箱收二维码，100MB / 7 天，不用绑卡，覆盖 200+ 国家/地区
 regions: '[全球] 200+国家/地区；官方免费页列有中国，但论坛实测称大陆不在免费名单'
 cn_usable: 'yes'

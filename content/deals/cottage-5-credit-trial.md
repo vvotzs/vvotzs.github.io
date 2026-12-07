@@ -8,6 +8,9 @@ brand: Cottage
 value: $5（约¥36）
 value_num: 5
 cost: 免费试用
+value_tier: low
+utility: true
+backlogged: false
 highlight: 确认邮箱即得$5试用金、不用绑卡，90天内有效；117款开源App（Immich、Vaultwarden、Nextcloud等）托管在美东弗吉尼亚，按小时从余额扣、最小$1.50/月，每晚加密备份
 regions: '[全球] 服务在美东弗吉尼亚（OVHcloud）；充值$10起、买来的额度不过期'
 kyc_level: none

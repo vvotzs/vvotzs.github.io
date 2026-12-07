@@ -8,6 +8,9 @@ brand: Quadcode AI
 value: 1,000 credits + 7 天 $0 试用
 value_num: 0
 cost: 免费试用
+value_tier: low
+utility: false
+backlogged: false
 highlight: 把代码、设计、视频、音频与 3D 生成放进同一个 agent 工作区的桌面客户端，注册即送 1,000 credits，另有 1,000 credits 推广码可私信申请；官方未公布 credits 单价与活动截止日
 regions: '[全球] macOS/Windows 桌面端；注册邮箱即可，推广码需私信官方人工审核'
 kyc_level: none

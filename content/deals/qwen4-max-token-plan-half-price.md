@@ -8,6 +8,9 @@ brand: Alibaba Cloud
 value: 首月半价：Lite¥19.5、Essential¥39.5
 value_num: 20
 cost: 需要充值
+value_tier: mid
+utility: false
+backlogged: false
 highlight: 百炼Token Plan个人版新客限时价：Lite¥39→¥19.5/月（2万Credits）、Essential¥79→¥39.5/月（4.5万）；活动期qwen4-max消耗低至2折，夜间再4折
 regions: '[中国区] 大陆实名账号；套餐仅限交互式工具内使用'
 kyc_level: cn_ok

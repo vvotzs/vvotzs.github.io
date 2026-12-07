@@ -8,6 +8,9 @@ brand: Glen
 value: 免费15,000条记忆（团队≤3人）
 value_num: 0
 cost: 真正免费
+value_tier: low
+utility: false
+backlogged: false
 highlight: Glen记录编码代理的会话并注入相关上下文：免费档15,000条记忆、团队最多3人，Claude Code、Codex、Cursor、Pi与自有代理共用同一份团队记忆，官方称每月处理超100万条消息。
 regions: '[全球] tryglen.com，注册即用、免绑卡'
 kyc_level: none

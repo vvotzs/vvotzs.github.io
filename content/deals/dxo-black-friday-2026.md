@@ -8,6 +8,9 @@ brand: DxO
 value: 最高省 $75
 value_num: 75
 cost: 需要充值
+value_tier: low
+utility: false
+backlogged: false
 highlight: PhotoLab 10 $199.99（省 $50）、FilmPack 8 $74.99（省 $75）、Nik Collection 9 $149.99（省 $30）、PureRAW 6 与 ViewPoint 6 各 $99.99，无需优惠码，黑五价自动生效
 regions: '[全球] DxO官网，按地区显示美元/欧元/英镑/日元/人民币价格'
 kyc_level: none

@@ -8,6 +8,9 @@ brand: Ethena Pay
 value: $1,000×10名（抽奖）
 value_num: 1000
 cost: 真正免费
+value_tier: low
+utility: false
+backlogged: false
 highlight: 官方条款已写明两档50%返现全部关闭：3.1档11/27 13:50提前结束、3.2延长档预算也已用尽；仍开放Weekend Draw——10名各$1,000，任一天刷满$200自动入抽，也可直接填免费报名表，至12/1 00:00（UTC+8）
 regions: '[非美47国] 与 Ethena Pay 开卡地区一致：美国、英国、欧盟居民不可用，中国大陆与台湾暂未开放；需海外证件'
 kyc_level: foreign_only

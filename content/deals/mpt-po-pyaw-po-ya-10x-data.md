@@ -8,6 +8,9 @@ brand: MPT
 value: 每分钟通话换 10MB，流量 2 天有效（单次约 $0.5）
 value_num: 1
 cost: 真正免费
+value_tier: low
+utility: false
+backlogged: false
 highlight: 缅甸电信 MPT 预付费用户免费拨 *7711# 登记一次，之后所有按量计费的本地通话只要超过 5 分钟，从第 5 分钟起按通话时长的 10 倍送流量（6 分钟 = 60MB，8 分钟 = 80MB），流量 2 天有效可叠加
 regions: '[缅甸] 仅MPT预付费在网用户（Swe Thahar），限缅甸本地通话；不支持大陆漫游'
 cn_usable: 'no'

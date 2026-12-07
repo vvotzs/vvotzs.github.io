@@ -8,6 +8,9 @@ brand: follow-builders
 value: 免费（Agent Skill）
 value_num: 0
 cost: 真正免费
+value_tier: low
+utility: false
+backlogged: false
 highlight: 面向 OpenClaw、Claude Code 等代理的免费 Skill：服务端每天抓 6 档 AI 播客、26 位 AI Builder 的 X 动态与 Anthropic Engineering／Claude Blog，用户端不用配 X/YouTube API Key 就能生成中／英／双语日报或周报
 regions: '[全球] 在 OpenClaw 或 Claude Code 里装 Skill；要联网拉中心 feed，投递支持 Telegram、Discord、WhatsApp、邮件或对话内'
 kyc_level: none

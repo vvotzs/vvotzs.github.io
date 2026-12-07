@@ -8,6 +8,9 @@ brand: 中信银行
 value: 笔笔随机最高 30%（单笔满 $50）+ 阶梯/机酒/留学返，每户每月合计上限 $300
 value_num: 300
 cost: 需要交易量
+value_tier: high
+utility: false
+backlogged: false
 highlight: 境外（含港澳台）走 Visa 通道单笔满 $50 随机返现最高 30%，另有月累计满 $8,000 后返 10%、机酒满 $1,000 后返 10%、留学缴费满 $5,000 后返 10%，四类合并每月最高 $300；苹果 Pay 首绑再返 $5
 regions: '[中国区] 中国大陆发行的中信Visa信用卡；境外及港澳台Visa通道'
 kyc_level: cn_ok

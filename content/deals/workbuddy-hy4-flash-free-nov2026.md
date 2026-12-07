@@ -8,6 +8,9 @@ brand: 腾讯云 WorkBuddy
 value: 免费额度每日发放（限免期 0 积分）
 value_num: 5
 cost: 真正免费
+value_tier: low
+utility: false
+backlogged: false
 highlight: 混元 Hy4 flash 首发接入，11/30 23:59 前在模型列表选它即不计积分；每日额度用完后转按积分计费
 regions: '[中国区/国际版] WorkBuddy国内版（workbuddy.cn）与国际版（workbuddy.ai）'
 kyc_level: none

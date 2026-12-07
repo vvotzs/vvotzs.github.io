@@ -8,6 +8,9 @@ brand: OpenAI
 value: ≈$720（3 席 × $20/月 × 12 个月）
 value_num: 720
 cost: 真正免费
+value_tier: high
+utility: false
+backlogged: false
 highlight: 大学研究型教职或博后 11/23 起先到先得申请，一份覆盖本人 + 2 名同校合作者（研究生可当合作者）各一个 Plus 席位、免费 12 个月，不含 API 额度
 regions: '[多区] 除中国大陆与香港外的合资格高校'
 kyc_level: foreign_only

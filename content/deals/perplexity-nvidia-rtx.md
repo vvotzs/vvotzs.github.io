@@ -8,6 +8,9 @@ brand: Perplexity
 value: $40+
 value_num: 40
 cost: 免费试用
+value_tier: mid
+utility: false
+backlogged: false
 highlight: 买指定 RTX Spark 笔记本，Windows 应用内领 2 个月 Pro，免绑卡
 regions: '[美区] 美国等NVIDIA RTX Spark笔记本销售地区（以官方条款为准）'
 kyc_level: none

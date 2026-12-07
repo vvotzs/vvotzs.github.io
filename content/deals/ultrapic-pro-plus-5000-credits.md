@@ -8,6 +8,9 @@ brand: UltraPic (AOMEI)
 value: 5000 credits（≈ 一个月 Pro+，$29.99）
 value_num: 30
 cost: 真正免费
+value_tier: mid
+utility: false
+backlogged: false
 highlight: AOMEI 的网页版 AI 修图工具 UltraPic 又放了一轮赠品：在官方 App 里输入激活码 9E17-BB65-F4B6-F363，就能拿到 5000 credits 并解锁 Pro+ 全部功能（抠图、AI 换背景、批量处理、2–8 倍放大、魔法橡皮、水印移除），码标称用到 2026-12-31
 regions: '[全球] 纯网页工具，注册后个人中心输入激活码；个人非商用授权'
 kyc_level: none

@@ -8,6 +8,9 @@ brand: Worklittle
 value: 每月1,000条职位+10,000次详情
 value_num: 0
 cost: 真正免费
+value_tier: low
+utility: false
+backlogged: false
 highlight: API key 免费；职位搜索每月 1,000 条、职位详情 10,000 次、公司 1,000 条、薪资均值与地图各 1,000 次、统计 100 次，超额只返回 429 不扣钱；只有「代投递」按 $0.20/次收费
 regions: '[全球] 线上注册即可，免费创建个人 API key'
 kyc_level: none

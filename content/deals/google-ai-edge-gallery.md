@@ -8,6 +8,9 @@ brand: Google AI Edge Gallery
 value: 免费开源（Apache-2.0）
 value_num: 0
 cost: 真正免费
+value_tier: low
+utility: false
+backlogged: false
 highlight: Research at Google 出品、25,558 Stars 的官方 App：在手机上本地跑 Gemma 4、EmbeddingGemma 2 与自定义模型，支持离线聊天、Agent Skills、相册搜索、视频定位、识图、实时语音转写翻译与 Prompt Lab，模型下载一次后 100% 离线
 regions: '[全球] Android 12+ / iOS 17+ / macOS；Google Play、App Store、macOS 下载或 GitHub Releases 的 APK'
 kyc_level: none

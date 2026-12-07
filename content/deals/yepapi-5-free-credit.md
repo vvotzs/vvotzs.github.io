@@ -8,6 +8,9 @@ brand: YepAPI
 value: $5 额度（约 500 次 $0.01 调用）
 value_num: 5
 cost: 真正免费
+value_tier: low
+utility: false
+backlogged: false
 highlight: 用 Google / GitHub 注册立刻到账 $5，不需要信用卡；同一把 API Key 能打 SERP、爬虫、YouTube / TikTok / Reddit / X 数据共 184–190 个端点，每次 $0.01 起，失败不扣费、余额不过期
 regions: '[全球] 官网英文站，Google/GitHub注册；AI模型端点需首次充值后才解锁'
 kyc_level: none

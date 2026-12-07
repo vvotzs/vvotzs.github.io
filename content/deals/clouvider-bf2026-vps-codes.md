@@ -8,6 +8,9 @@ brand: Clouvider
 value: 年付首期减半，或每期减10%（续费同享）
 value_num: 0
 cost: 需要充值
+value_tier: low
+utility: false
+backlogged: false
 highlight: 官网黑五页实读：VPS50BF26 对年付与两年付的 VPS 首期减50%，VPS10BF26 对任何计费周期的每一期减10%并随续费长期有效；活动11/24–11/30 23:59 GMT，另有13台固定价独服 $84/月起、续费同价
 regions: '[全球区] 伦敦、曼彻斯特、阿姆斯特丹、法兰克福与美区7城共11个机房；英国客户另加20% VAT'
 kyc_level: none

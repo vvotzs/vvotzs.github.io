@@ -8,6 +8,9 @@ brand: Chip
 value: £50（约 $65）
 value_num: 65
 cost: 需要充值
+value_tier: mid
+utility: false
+backlogged: false
 highlight: 被推荐的新客存满 £1,000 到任一合格 Chip 账户并保持 90 天，双方各拿 £50；从被推荐起 120 天内要全部满足
 regions: '[英区] 仅英国居民18岁以上、英国税务居民；Chip新客户'
 kyc_level: foreign_only

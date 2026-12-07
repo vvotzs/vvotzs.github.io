@@ -8,6 +8,9 @@ brand: Meta
 value: 10 亿 Tokens
 value_num: 9
 cost: 真正免费
+value_tier: low
+utility: false
+backlogged: false
 highlight: Meta 的个人 AI 代理 Muse 自带云端 Linux 电脑＋完整浏览器，能自己上网比价、订位、发邮件、下单；新用户注册后 48 小时内在 Settings 填朋友的邀请码，你和对方各得 1,000,000,000 Tokens，叠加在每周免费额度之上。
 regions: '[美/加/日/新/墨/澳] 仅开放市场可用（美9/8、加9/18、日10/23、新10/27、墨11/5、澳11/17）'
 kyc_level: none

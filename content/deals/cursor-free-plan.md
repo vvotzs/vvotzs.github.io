@@ -8,6 +8,9 @@ brand: Cursor
 value: 免费
 value_num: 0
 cost: 真正免费
+value_tier: low
+utility: false
+backlogged: false
 highlight: Agent、Chat、Tab 补全都能用，只是每月额度有限
 regions: '[全球] 全球可用（免费档额度按国家/地区一致）'
 kyc_level: none

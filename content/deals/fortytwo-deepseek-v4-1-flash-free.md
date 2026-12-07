@@ -8,6 +8,9 @@ brand: Fortytwo
 value: $0 调用（任何余额可用）
 value_num: 0
 cost: 真正免费
+value_tier: low
+utility: false
+backlogged: false
 highlight: Fortytwo 平台模型 ID 带 :free 的请求一律不计费：DeepSeek V4.1 Flash 1017 免费用，100 万 tokens 上下文，注册建 Key 即可、不用绑卡。
 regions: '[全球] platform.fortytwo.network，邮箱注册建 Key，免绑卡'
 kyc_level: none

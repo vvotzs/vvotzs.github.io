@@ -8,6 +8,9 @@ brand: 腾讯云
 value: 首年 109 元（≈$15），同档年付约 ¥660
 value_num: 77
 cost: 需要充值
+value_tier: mid
+utility: false
+backlogged: false
 highlight: 轻量应用服务器专场：4 核 4G 3M / 300GB 月流量新用户首年 109 元；另 2 核 2G 3M 68 元/年、2 核 4G 6M 199 元/年（新购+续费同价）、2 核 2G 4M 99 元/年买 1 年送 3 个月，活动到 2026-12-30
 regions: '[中国区] 腾讯云国内站，需个人/企业实名；部分档位限北京/上海/广州'
 kyc_level: cn_ok

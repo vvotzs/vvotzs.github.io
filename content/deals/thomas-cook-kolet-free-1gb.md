@@ -8,6 +8,9 @@ brand: Thomas Cook
 value: 1GB / 48小时（约 $5）
 value_num: 0
 cost: 免费试用
+value_tier: low
+utility: false
+backlogged: false
 highlight: 英国OTA与法国eSIM品牌Kolet的合作：订任意套餐游就送1GB流量，出发前72小时邮件发专属兑换链接，落地即可用48小时
 regions: '[英区] 英国Thomas Cook套餐游订单，目的地覆盖72国'
 cn_usable: 'yes'

@@ -8,6 +8,9 @@ brand: bot-hosting.net
 value: 256MB 内存 + 512MB 存储，永久免费（付费 $2.29/月起）
 value_num: 0
 cost: 真正免费
+value_tier: low
+utility: false
+backlogged: false
 highlight: 免信用卡的免费容器：256MB 内存、25% CPU、512MB 存储、1 个部署，支持 Node.js / Python / Go / Rust 等任意运行时，给自定义端口 + 静态 IP 与免费 HTTPS 子域名，官方写明不休眠
 regions: '[全球] 面板在网页端，全球可注册；免费档无需信用卡，但每4天手动续期'
 kyc_level: none

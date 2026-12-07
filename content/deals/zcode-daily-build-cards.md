@@ -8,6 +8,9 @@ brand: ZCode
 value: 每晚 3 亿 Token（周末 5 亿），约等于 $10 级算力
 value_num: 10
 cost: 真正免费
+value_tier: low
+utility: false
+backlogged: false
 highlight: 智谱 ZCode 客户端每晚 19:00 发「GLOBAL BUILD」卡，工作日 3 亿、周末 5 亿 GLM-5.3-Flash Token，23:00 生效、次日 09:00（周末延到周一 09:00）清零；免费账号也能领、不用绑卡，新用户另有 5 天试用（每天 800 万 Token）
 regions: '[全球/中国区] 国内账号走BigModel、海外走Z.ai登录；额度仅限ZCode客户端内使用'
 kyc_level: none

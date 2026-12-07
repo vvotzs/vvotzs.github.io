@@ -8,6 +8,9 @@ brand: Modal
 value: $30/月 免费算力
 value_num: 30
 cost: 真正免费
+value_tier: mid
+utility: false
+backlogged: false
 highlight: Starter 计划 $0 月费、每月含 $30 compute，GPU／CPU／内存按秒计费，超出才付；可开 250 个容器、10 张并发 GPU
 regions: '[全球] 云端 Python；需绑支付方式'
 kyc_level: none

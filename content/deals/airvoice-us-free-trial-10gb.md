@@ -8,6 +8,9 @@ brand: AirVoice Wireless
 value: 10GB / 30 天（约 $27）
 value_num: 27
 cost: 免费试用
+value_tier: mid
+utility: false
+backlogged: false
 highlight: eSIM 首月 $0：10GB 高速流量 + 无限美国通话短信 + 200+ 国国际长途，可开热点
 regions: '[美区] 美国本地网络与美国号码；中国内地无信号，可配合Wi-Fi通话收验证码（待核实）'
 cn_usable: 'no'

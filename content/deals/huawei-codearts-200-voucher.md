@@ -8,6 +8,9 @@ brand: 华为云 CodeArts
 value: ¥200（≈$28）
 value_num: 28
 cost: 真正免费
+value_tier: low
+utility: false
+backlogged: false
 highlight: 实名主账号报名 2026 华为开发者大赛·小红书 Skill 创新赛，再在码道 CodeArts 里发口令领取 ¥200 无门槛云资源券，工作日 10:00 每天放 1000 张
 regions: '[中国区] 华为云；需中国大陆实名认证的华为云主账号（子账号领不到）'
 kyc_level: cn_ok

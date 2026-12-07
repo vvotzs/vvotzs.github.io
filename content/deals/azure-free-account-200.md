@@ -8,6 +8,9 @@ brand: Microsoft Azure
 value: $200 额度 + 12 个月免费虚拟机
 value_num: 200
 cost: 真正免费
+value_tier: high
+utility: false
+backlogged: false
 highlight: 注册送 $200 额度用于任意服务 30 天；12 个月内每月各 750 小时 B1s／B2pts v2／B2ats v2 突发型虚拟机（Linux 或 Windows），另有 20+ 项热门服务免费、65+ 项永久免费
 regions: '[全球] 需账单地址所在国在支持列表；中国、印度直接注册按量付费不享 12 个月免费'
 kyc_level: none

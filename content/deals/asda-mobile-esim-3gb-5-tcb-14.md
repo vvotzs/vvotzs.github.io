@@ -8,6 +8,9 @@ brand: Asda Mobile
 value: 净约 £9（£14 返现 − £5 套餐）
 value_num: 9
 cost: 需要充值
+value_tier: low
+utility: false
+backlogged: false
 highlight: 3GB/1 个月套餐 £5、Vodafone 网络、结算可选 eSIM；走 TopCashback 英区 Confused.com Sim Only 商家页返 £14，净约 £9；每 180 天一次充值/买套餐或计费动作即可保号
 regions: '[英区] 需英国地址/邮编与英国登记的银行卡；eSIM 仅手机，平板手表不支持'
 cn_usable: 'no'

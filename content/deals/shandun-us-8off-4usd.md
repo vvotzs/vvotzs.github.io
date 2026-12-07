@@ -8,6 +8,9 @@ brand: ShanDun
 value: $4/月（8 折，原价 $4.99）
 value_num: 4
 cost: 需要充值
+value_tier: low
+utility: false
+backlogged: false
 highlight: 美国三款统一 8 折 $4/月：US Premium China Route（CN2+9929+CMIN2 三网优化，1C1G/30G/30Mbps）、US 9929 Anti-DDoS（200G 防御）、US 4837 ISP（双 ISP 伪家宽，1C1G/10G/1TB/1Gbps）；复核时 Premium 缺货，9929 与 4837 有货
 regions: '[美区] 美国洛杉矶；中文控制台+支付宝/信用卡，商家为较新的华人小厂'
 kyc_level: none

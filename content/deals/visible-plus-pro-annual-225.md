@@ -8,6 +8,9 @@ brand: Visible
 value: 省$225/年，3年共省$675
 value_num: 225
 cost: 需要充值
+value_tier: high
+utility: false
+backlogged: false
 highlight: Verizon旗下Visible：Visible+ Pro年付原$450，结算填BLACKFRIDAY只付$225开首年，第2、3年续费仍按$225自动续；含无限Premium流量、15Mbps热点、4K视频、每年24天Global Pass与免费智能手表线
 regions: '[美区] 仅限美国新用户，需美国地址与可解锁手机'
 cn_usable: 'no'

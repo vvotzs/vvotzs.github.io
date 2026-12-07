@@ -8,6 +8,9 @@ brand: Zhipu AI (BigModel)
 value: 2,000 积分（7 天）
 value_num: 20
 cost: 真正免费
+value_tier: mid
+utility: true
+backlogged: false
 highlight: 从没订阅过 GLM Coding Plan 的用户可领一张 7 天体验卡，含 2,000 积分；积分只能给 Coding Plan 支持的工具用（Claude Code、Codex、Cursor、ZCode、OpenClaw 等），不能拿来调标准 API
 regions: '[中国区] bigmodel.cn 账号；领取需登录，实名/手机号按平台规则'
 kyc_level: cn_ok

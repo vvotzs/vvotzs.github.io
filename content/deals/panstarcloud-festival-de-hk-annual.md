@@ -8,6 +8,9 @@ brand: PanstarCloud
 value: 德国 $47.88/年、香港 $99/年（月均 $3.99／$8.25）
 value_num: 36
 cost: 需要充值
+value_tier: mid
+utility: false
+backlogged: false
 highlight: 官方商品页在售：法兰克福 DEPro Festival 1核/1GB/10GB、1Gbps、2TiB 双向月流量、IPv4+IPv6，$47.88/年；香港 HKPro Festival 1核/512MB/5GB、100Mbps、384GiB/月、仅 IPv4，$99/年；无需优惠码，库存 Available
 regions: '[德区/香港] 德国法兰克福（三网回程 AS9929）、香港（电信 163PP／联通 4837·10099／移动 CMI），面向中国大陆访问优化'
 kyc_level: none

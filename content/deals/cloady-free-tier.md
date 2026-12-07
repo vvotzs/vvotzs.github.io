@@ -8,6 +8,9 @@ brand: Cloady（NeptoLab）
 value: ≈ $5–7/月（0.5 vCPU + 1GB + 5GB）
 value_num: 6
 cost: 真正免费
+value_tier: low
+utility: true
+backlogged: false
 highlight: 邮箱验证码登录即可开一个免费工作区，跑博客、Bot、小型 API、监控探针，自带 TLS 与 xxx.cloady.io 子域名，全程不绑卡
 regions: '[全球] 免费档可用区EU1德国、USE1美东、USW1美西（日本区暂不接新免费应用）'
 kyc_level: none

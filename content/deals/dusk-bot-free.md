@@ -8,6 +8,9 @@ brand: dusk bot
 value: 免费（含 $20/月 Plus 档的全部 app 功能）
 value_num: 20
 cost: 真正免费
+value_tier: mid
+utility: false
+backlogged: false
 highlight: 每个 bot 有自己的电脑（浏览器 + 桌面）、可编辑的记忆和排程，多个 bot 能在同一线程里互相交接；个人自用免费、免绑卡、不用新建账号，直接登录你已有的 ChatGPT / Claude / Gemini / Grok 即可。
 regions: '[全球] 桌面app装在自己电脑（或自建服务器）；需已有其一订阅或自备API key'
 kyc_level: none

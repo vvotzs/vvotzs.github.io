@@ -8,6 +8,9 @@ brand: Fireworks AI
 value: Nexus Pro 免费 1 周（原价 $8/月）
 value_num: 0
 cost: 需要邀请条件
+value_tier: low
+utility: false
+backlogged: false
 highlight: Fireworks 的模型路由服务 Nexus：领到好友邀请即可免费用一周 Pro，Nexus Auto 按难度把简单任务交给 Fireworks 托管的开源模型，难任务转给你自己的 Claude/ChatGPT 订阅
 regions: '[全球] 官方未限定地区；需要已付费 Nexus Pro 用户发出的邀请'
 kyc_level: none

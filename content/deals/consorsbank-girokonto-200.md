@@ -8,6 +8,9 @@ brand: Consorsbank
 value: €200（约 $232）
 value_num: 200
 cost: 需要交易量
+value_tier: high
+utility: false
+backlogged: false
 highlight: 2027-01-31 前首次申请、02-20 前开户，前 4 个月内连续 3 个月每月从他行转入≥€1,500，并在第 3 个月前同意营销邮件
 regions: '[德区] 德国境内个人新客，需德国地址与 Schufa 审核'
 kyc_level: foreign_only

@@ -8,6 +8,9 @@ brand: Dots Studio
 value: 预览期免费（官方定价$0.14/百万输入、$0.28/百万输出）
 value_num: 10
 cost: 免费试用
+value_tier: low
+utility: false
+backlogged: false
 highlight: 小红书Dots开放平台的dots3-note-prev（约280B MoE、激活约16B、512K上下文，支持文本/图片/视频/音频输入）官方标注「当前免费体验，暂不收费」；小红书扫码或+86手机号登录建Key即用，兼容OpenAI与Anthropic格式，单Key限流60 RPM／150万TPM
 regions: '[中国区] Dots开放平台（dots.ai/platform），小红书账号或+86手机号'
 kyc_level: none

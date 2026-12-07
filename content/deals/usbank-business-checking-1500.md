@@ -8,6 +8,9 @@ brand: U.S. Bank
 value: $1,200 / $400
 value_num: 1200
 cost: 需要充值
+value_tier: high
+utility: false
+backlogged: false
 highlight: Platinum Business Checking 30 天内存入 $25,000 新资金、保持到第 60 天并完成 6 笔合格交易得 $1,200；同样条件存 $5,000 得 $400，码 Q4DIG26 自动套用
 regions: '[美区] 美国企业（SSN/EIN），限U.S. Bank网点所在州或有该行关系'
 kyc_level: foreign_only

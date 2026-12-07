@@ -8,6 +8,9 @@ brand: Lloyds Bank
 value: £200 现金（≈$266）
 value_num: 266
 cost: 需要交易量
+value_tier: high
+utility: false
+backlogged: false
 highlight: 开新Club Lloyds并用CASS全额转户、带入3个有效直扣，无需存入；12/5前开始转户才能赶在圣诞前拿到£200（12/6起开始的排到节后，优惠整体到2027-01-08）
 regions: '[英区] 英国居民；Club Lloyds/Silver/Platinum或Lloyds Premier'
 kyc_level: foreign_only

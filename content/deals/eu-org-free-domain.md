@@ -8,6 +8,9 @@ brand: EU.org
 value: 免费域名（$0/年）
 value_num: 12
 cost: 真正免费
+value_tier: low
+utility: false
+backlogged: true
 highlight: 非营利组织与个人可免费注册 EU.org 下的二级域名，注册与续费都是 0 元；但 2023 年后基本停批、只有偶发的积压补批，新申请等待以月甚至年计且不可控，所以转为归档只作查档，不再当可立即拿到的免费资源推荐。
 regions: '[全球] 个人与非营利组织为主；非欧洲站点也接受'
 kyc_level: none

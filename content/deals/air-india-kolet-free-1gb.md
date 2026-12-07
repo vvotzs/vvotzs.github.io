@@ -8,6 +8,9 @@ brand: Kolet
 value: 1GB / 2 天（约 $5）
 value_num: 5
 cost: 真正免费
+value_tier: low
+utility: false
+backlogged: false
 highlight: Maharaja Club 会员在 airindia.shop.kolet.com 领 1GB、2 天免费流量，190 国可用；越南航空、Corendon 走同一模板，TAAG 2026-07 也已上线
 regions: '[印度区为主] 印度航空Maharaja Club会员；越南航空Lotusmiles、Corendon、TAAG同模板，覆盖190+目的地'
 cn_usable: 'yes'

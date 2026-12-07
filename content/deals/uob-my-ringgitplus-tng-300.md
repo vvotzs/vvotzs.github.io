@@ -8,6 +8,9 @@ brand: UOB Malaysia
 value: RM300（≈$72）或RM188（≈$45），另设RM5,555/RM1,888最高消费奖
 value_num: 72
 cost: 需要交易量
+value_tier: low
+utility: false
+backlogged: false
 highlight: RinggitPlus黑五档：11/16–11/30经链接申请UOB马来西亚卡，12/30前批卡激活并在60天内刷满RM400（白金级）或RM200（其余卡），即得RM300或RM188的TNG电子钱包额；两档另各设1名最高消费奖RM5,555与RM1,888
 regions: '[马来西亚] 仅UOB新卡户、21岁以上；须马来西亚地址与本地手机号'
 kyc_level: foreign_only

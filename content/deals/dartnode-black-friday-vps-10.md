@@ -8,6 +8,9 @@ brand: DartNode
 value: 年付$10（≈$0.83/月），加IPv4再$2/年
 value_num: 10
 cost: 需要充值
+value_tier: low
+utility: false
+backlogged: false
 highlight: 黑五基石款：1 vCPU／1GB／10GB SSD、原生IPv6、1Gbps（AS399646），年付$10且续费同价；要IPv4结账时加$2/年，官方写不限量供应，到11/30 11:59 PM CT 结束
 regions: '[美区] 美国多地机房，按余量分配；官网标1Gbps / AS399646'
 kyc_level: none

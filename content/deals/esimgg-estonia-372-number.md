@@ -8,6 +8,9 @@ brand: eSIM.GG
 value: €2.99 开卡 + 0 月租
 value_num: 3
 cost: 需要充值
+value_tier: low
+utility: true
+backlogged: false
 highlight: €2.99 买一张带 +372 爱沙尼亚号码的 eSIM，无月租、余额不过期，365 天内任意一次有效活动就续一年；大陆漫游走中国联通，数据 €4.7/GB、收短信免费，只是境内不能打电话
 regions: '[全球] +372爱沙尼亚号码，154+国家可用；大陆漫游走中国联通，语音在境内不可用'
 cn_usable: 'yes'

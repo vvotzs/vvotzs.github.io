@@ -8,6 +8,9 @@ brand: EBS AI이솦
 value: 5款商用模型免费用，每人每日4万token（无截止日）
 value_num: 30
 cost: 真正免费
+value_tier: mid
+utility: true
+backlogged: false
 highlight: 韩国教育广播公社EBS的全民AI学习平台，一次手机实名后能免费使用ChatGPT、Gemini、Claude、LG EXAONE与Upstage Solar，五个模型合计每天4万token；12/16前做完AI能力诊断还送GS25 5,000韩元券
 regions: '[韩区] 韩国境内，需韩国手机号实名'
 kyc_level: foreign_only

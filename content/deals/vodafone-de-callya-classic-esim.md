@@ -8,6 +8,9 @@ brand: Vodafone Germany
 value: 0 € 开卡、0 月租（携号转入另送 10 € 话费）
 value_num: 0
 cost: 需要充值
+value_tier: low
+utility: false
+backlogged: false
 highlight: Vodafone 德国自营预付卡：SIM/eSIM、开通与寄送全免，0 月租、无开卡余额，按量 3 ct/MB、9 ct/分钟或短信，欧盟漫游同价、含 WiFi Calling；需德国法定实名（可用护照视频认证），超 90 天未使用可能被停卡
 regions: '[德区] +49德国号，Vodafone网络；欧盟漫游同价'
 cn_usable: 'no'

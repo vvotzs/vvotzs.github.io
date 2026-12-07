@@ -8,6 +8,9 @@ brand: Zhipu AutoClaw
 value: 2亿 Tokens（价值 ¥120）
 value_num: 120
 cost: 真正免费
+value_tier: high
+utility: false
+backlogged: false
 highlight: 官网首页实读「新用户注册领取福利：领取2亿tokens，价值120元」；下载客户端用智谱或Z.ai账号登录即领，免绑卡、免订阅，额度在客户端内调用GLM系列模型
 regions: '[中国区/全球] 国内用智谱账号、海外走Z.ai；额度限AutoClaw客户端内使用'
 kyc_level: cn_ok

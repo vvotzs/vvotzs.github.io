@@ -8,6 +8,9 @@ brand: Kaggle
 value: 每周约30小时免费GPU
 value_num: 10
 cost: 真正免费
+value_tier: low
+utility: false
+backlogged: false
 highlight: 只要一个邮箱注册的免费 Kaggle 账号，就能在 Notebook 里开 NVIDIA P100 / T4×2，每周配额约 30 小时，配额每周重置
 regions: '[全球] 在线使用，无地区限制；中国大陆直连不稳，需要自备网络'
 kyc_level: none

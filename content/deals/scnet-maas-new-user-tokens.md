@@ -8,6 +8,9 @@ brand: 超算互联网 SCNet
 value: 约 ¥20.5（5000 万 Token 包 ¥0.1）+ 1000 万 Token（约 $3）
 value_num: 3
 cost: 真正免费
+value_tier: low
+utility: false
+backlogged: false
 highlight: 活动期新注册手机号账号即领 1000 万 Token 量包（30 天有效），每天 10:00 还能 ¥0.1 抢 DeepSeek-V4.1-Flash-1017 / GLM-5.3-Flash 5000 万 Token
 regions: '[中国区] 超算互联网平台（手机号注册+实名认证，纯新户）'
 kyc_level: cn_ok

@@ -8,6 +8,9 @@ brand: Coinbase
 value: 最高 $2,000
 value_num: 2000
 cost: 需要充值
+value_tier: mid
+utility: false
+backlogged: false
 highlight: 注册后首笔买入满 $50，随机发放 $3–$2,000 比特币，平均约 $25
 regions: '[美区] 美国及Coinbase支持开户的国家/地区（以注册页为准）'
 kyc_level: foreign_only

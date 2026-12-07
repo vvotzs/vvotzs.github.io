@@ -8,6 +8,9 @@ brand: Singlife
 value: 1GB 全球 eSIM（约 $6）
 value_num: 6
 cost: 需要交易量
+value_tier: low
+utility: false
+backlogged: false
 highlight: 在新加坡 Singlife 买单次或年度旅游险，保单生效后 7–10 天收到兑换邮件，每份保单可换 1 份 Nomad 1GB 全球 eSIM，多买多送；中国大陆可用
 regions: '[新加坡] 仅Singlife旅险保单持有人（个人单次/年度或企业旅险）'
 cn_usable: 'yes'

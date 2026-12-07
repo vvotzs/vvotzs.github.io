@@ -8,6 +8,9 @@ brand: SmarterASP.NET
 value: 60 天免费（付费 $2.95/月起）
 value_num: 6
 cost: 免费试用
+value_tier: low
+utility: false
+backlogged: false
 highlight: 免信用卡 60 天 Windows 共享主机：ASP.NET 到 .NET 10、Node.js、MSSQL/MySQL/PostgreSQL，免费临时域名 + SSL，GitHub 自动部署
 regions: '[全球] 美国/荷兰机房；邮箱或GitHub注册，全程不绑卡'
 kyc_level: none

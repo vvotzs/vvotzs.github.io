@@ -8,6 +8,9 @@ brand: Chase
 value: $400
 value_num: 400
 cost: 需要充值
+value_tier: high
+utility: false
+backlogged: false
 highlight: 开新户 + 90 天内 $1,000 直存，奖励 15 天内到账
 regions: '[仅限美国] 线上不含阿拉斯加、夏威夷、波多黎各'
 kyc_level: foreign_only

@@ -8,6 +8,9 @@ brand: 千问办公
 value: 7 天文本推理不计积分（附加能力照扣）
 value_num: 8
 cost: 真正免费
+value_tier: low
+utility: true
+backlogged: false
 highlight: 11/26 11:00–12/2 23:59 在千问办公选带「限免」标识的 MiniMax M3.1 Flash，对话、创作、办公任务的文本推理都不扣积分；联网搜索、多模态、请求总结等附加能力照常扣
 regions: '[中国区] 千问办公个人版、企业标准版；国际版与企业旗舰版不参与'
 kyc_level: none

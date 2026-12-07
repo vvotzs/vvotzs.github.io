@@ -8,6 +8,9 @@ brand: Walutomat
 value: 1GB（约 $1.5）
 value_num: 2
 cost: 免费试用
+value_tier: low
+utility: false
+backlogged: false
 highlight: 波兰换汇平台把 Nomad 的 1GB eSIM 做成 0.01 PLN 体验包，16 个热门目的地任选一个
 regions: '[波区] 16 个目的地：中、日、泰、新、越、英、美、墨、土、埃等'
 kyc_level: cn_ok_extra

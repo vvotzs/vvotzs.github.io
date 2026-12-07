@@ -8,6 +8,9 @@ brand: giffgaff
 value: 前18个月每月200GB（原50GB）
 value_num: 0
 cost: 需要充值
+value_tier: low
+utility: false
+backlogged: false
 highlight: giffgaff黑五把18个月合约流量加码：£12/月档从50GB变200GB（前18个月），£15/月档给18个月不限量；含5GB欧盟37地漫游、支持热点、无信用审查，12/723:59前激活
 regions: '[英区] 英国本地使用为主，含5GB欧盟37地漫游'
 cn_usable: 'yes'

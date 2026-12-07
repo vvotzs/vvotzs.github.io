@@ -8,6 +8,9 @@ brand: 우리WON모바일 (Woori Bank)
 value: 最高约 20.7 万韩元（约 $143）
 value_num: 143
 cost: 需要充值
+value_tier: mid
+utility: false
+backlogged: false
 highlight: 友利银行 MVNO 黑五：活动期内开通指定套餐并在活动页应募，6 个月每月领 10,500–29,500 꿀머니（1꿀=1 韩元）+ 每月 5,000 韩元会员券；3 款性价比套餐再送 Naver Pay 5 万韩元，青年梦想套餐送炸鸡券；USIM 免费、eSIM 2,750 韩元开通费返还。
 regions: '[韩区] 韩国（需韩国本人认证与支付方式；外国人需外国人登录证）；新开号码或携号转网'
 kyc_level: foreign_only

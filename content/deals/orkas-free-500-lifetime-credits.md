@@ -8,6 +8,9 @@ brand: Orkas
 value: 500 终身积分（约350次对话／76张图／2,000次搜索）
 value_num: 8
 cost: 真正免费
+value_tier: low
+utility: true
+backlogged: false
 highlight: MIT 开源的本地优先多智能体桌面 App，免费档给 500 点终身积分：只在桌面 App 内登录才到账，可调 Claude Opus 5.5、GPT-6.2 Sol、Kimi K3，也能挂 Claude Code/Codex 等本机 agent，数据默认存在本机
 regions: '[全球] macOS 与 Windows 桌面端；网页登录不发放积分'
 kyc_level: none

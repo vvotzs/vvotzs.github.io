@@ -8,6 +8,9 @@ brand: Asda Mobile
 value: 0 月租；保号 10p/180 天（约 £0.20/年）
 value_num: 1
 cost: 需要充值
+value_tier: low
+utility: false
+backlogged: false
 highlight: Asda Mobile 的 eSIM 只给 12/24 个月 SIM-only 合约套餐，1 个月 PAYG 一律不给开 eSIM（官方 eSIM 页只写 SIM-only contract plans）；实体卡照卖，但 eSIM-only 手机用不了
 regions: '[英区] +44号码，Vodafone网络；eSIM仅限手机，不支持平板手表'
 cn_usable: 'no'

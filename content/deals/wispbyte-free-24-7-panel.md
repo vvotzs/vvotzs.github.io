@@ -8,6 +8,9 @@ brand: Wispbyte
 value: 512MB 内存 + 1GB 硬盘，永久免费（付费 €4.99/年起）
 value_num: 0
 cost: 真正免费
+value_tier: low
+utility: false
+backlogged: false
 highlight: 官网写「Free hosting forever，no renewals, no credits needed」：512MB 内存、1GB 硬盘、一台常驻不休眠的服务器，免信用卡；每 14 天登录面板一次保活即可，2026-10-31 起统一迁到自家客户端面板
 regions: '[全球] 网上面板注册（wispbyte.com/client），支持Discord快速登录；免信用卡'
 kyc_level: none

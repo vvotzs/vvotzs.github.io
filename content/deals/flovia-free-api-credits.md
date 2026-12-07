@@ -8,6 +8,9 @@ brand: Flovia
 value: 上线初期免费额度（未公布金额）
 value_num: 0
 cost: 真正免费
+value_tier: low
+utility: false
+backlogged: false
 highlight: 上线初期免费：免费额度内由 Flovia 代付 API 调用费，按类似 Claude 的 5 小时/周/月三窗口限流；合作方含 OpenAI、MiniMax（视频＋图像）、ElevenLabs、Exa、Firecrawl、SerpApi、CoinGecko 等
 regions: '[全球] 注册 console.flovia.dev 即可；按账号共享免费额度'
 kyc_level: none

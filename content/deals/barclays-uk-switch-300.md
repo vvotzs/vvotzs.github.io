@@ -8,6 +8,9 @@ brand: Barclays
 value: 最高 £300（£150 + £30×5）
 value_num: 380
 cost: 需要交易量
+value_tier: high
+utility: false
+backlogged: false
 highlight: 英国当前最高的转户奖励：CASS 转入 3 个直扣 + 首月 £2,000 工资到账拿 £150，之后每月刷 10 笔 + 工资 £2,000 再各拿 £30
 regions: '[英区] 仅英国居民18+，须用Barclays App开个人账户'
 kyc_level: foreign_only

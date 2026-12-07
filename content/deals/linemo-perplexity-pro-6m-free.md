@@ -8,6 +8,9 @@ brand: LINEMO (SoftBank)
 value: 6个月Perplexity Pro（约¥17,700）
 value_num: 110
 cost: 需要充值
+value_tier: high
+utility: false
+backlogged: false
 highlight: LINEMO 用户以选项订购 Perplexity Pro for SoftBank，前 6 个月 ¥0，第 7 个月起 ¥2,950/月自动续订；条件是没加入过 Perplexity Pro for SoftBank、也没用过其他 Perplexity Pro 免费活动
 regions: '[日区] 仅限 LINEMO 日本回线用户；签约需日本身份与地址，境外无法办理'
 kyc_level: foreign_only

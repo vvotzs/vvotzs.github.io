@@ -8,6 +8,9 @@ brand: Nomad
 value: 1GB 流量
 value_num: 10
 cost: 真正免费
+value_tier: low
+utility: false
+backlogged: false
 highlight: 76 个国家/地区可领，不用绑卡，App 内一键安装
 regions: '[全球] 76个热门目的地；出发前15天内安装'
 cn_usable: 'yes'

@@ -8,6 +8,9 @@ brand: Inception Labs
 value: 1 亿 tokens（一次性）
 value_num: 30
 cost: 真正免费
+value_tier: mid
+utility: false
+backlogged: false
 highlight: 注册即送 1 亿 tokens、不用付款信息，扩散式推理延迟低；注意 Mercury API 将于 2026-12-28 关停
 regions: '[全球] 注册Inception Platform即可，无需付款信息'
 kyc_level: none

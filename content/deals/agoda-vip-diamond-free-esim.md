@@ -8,6 +8,9 @@ brand: Agoda
 value: 1GB / 7 天（约 $5）
 value_num: 5
 cost: 真正免费
+value_tier: low
+utility: false
+backlogged: false
 highlight: Agoda App 里 VIP Diamond 会员可直接激活 1GB / 7 天免费 eSIM，合格目的地都能用，出发前装好落地就有网
 regions: '[全球] AgodaVIP Diamond会员；eSIM覆盖多个合格目的地，以App内可选项为准'
 cn_usable: 'no'

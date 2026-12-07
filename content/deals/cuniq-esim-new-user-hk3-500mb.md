@@ -8,6 +8,9 @@ brand: CUniq
 value: 500MB/1天 · HK$3
 value_num: 2
 cost: 需要充值
+value_tier: low
+utility: false
+backlogged: false
 highlight: 中国联通香港旗下CUniq eSIM迎新：新用户首张全球多地eSIM（80+地区）只要HK$3，500MB用1天
 regions: '[全球] 80多个国家和地区（中国大陆不可用）'
 cn_usable: 'no'

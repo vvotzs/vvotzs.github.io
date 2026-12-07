@@ -8,6 +8,9 @@ brand: Santander UK
 value: £240 现金 + £25 礼品卡（≈$350）
 value_num: 350
 cost: 需要交易量
+value_tier: high
+utility: false
+backlogged: false
 highlight: 用 CASS 把别家账户整体转到 Santander Everyday，60 天内完成转户、2 个家庭类 Direct Debit、存入 £1,500 并往 Regular Saver 存 £200，约 90 天后拿 £240 现金；2026-11-25 15:00 前经 MSE 指定链接开户，再叠一张 £25 Amazon 礼品卡
 regions: '[英区] 英国居民，从其他英国银行/建房互助会转入'
 kyc_level: foreign_only

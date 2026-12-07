@@ -8,6 +8,9 @@ brand: UUPAY
 value: 开卡费 1 USDT 全额返还 + 0% 充值费
 value_num: 5
 cost: 需要充值
+value_tier: low
+utility: false
+backlogged: false
 highlight: 虚拟卡开卡只要 1 USDT、系统立刻返 1 USDT，等于零成本开卡；USDT 充值 TRC-20 / BEP-20 / ERC-20 全 0 手续费，无月费、无年费，邀请返佣最高 50%（限时活动，截止日官方未标注）
 regions: '[全球] 官网uupay.com；分级KYC，护照/身份证/驾照可申（港澳台与大陆证件在列表）'
 kyc_level: cn_ok

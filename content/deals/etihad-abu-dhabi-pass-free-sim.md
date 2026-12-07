@@ -8,6 +8,9 @@ brand: Etihad Airways
 value: 10GB旅游流量（≈$15）+免费观光巴士与景点折扣
 value_num: 15
 cost: 需要交易量
+value_tier: low
+utility: false
+backlogged: false
 highlight: 订Etihad飞阿布扎比的机票（含stopover）即可免费领官方城市通票：Etihad页写含10GB数据旅游SIM（扎耶德机场或市区门店领取）、免费观光接驳与最高15%景点折扣；Pass站称含免费旅游eSIM扫码即用
 regions: '[阿联酋] 限乘Etihad抵达阿布扎比（含stopover）；SIM需在扎耶德国际机场或市区指定点领取'
 cn_usable: 'no'

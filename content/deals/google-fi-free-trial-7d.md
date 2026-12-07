@@ -8,6 +8,9 @@ brand: Google Fi
 value: 7 天（10GB 高速，约 $12）
 value_num: 12
 cost: 免费试用
+value_tier: low
+utility: false
+backlogged: false
 highlight: Google 账号加一张卡在 Fi App 开 eSIM，7 天美国无限通话短信、10GB 高速数据、热点连 10 台设备
 regions: '[美区] 仅限美国居民，在美国境内激活'
 cn_usable: 'no'

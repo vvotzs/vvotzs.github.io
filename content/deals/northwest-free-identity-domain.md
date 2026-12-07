@@ -8,6 +8,9 @@ brand: Northwest Registered Agent
 value: $25注册+$25/年续费（≈$50/年），另含主机、邮箱与电话线
 value_num: 50
 cost: 真正免费
+value_tier: mid
+utility: false
+backlogged: false
 highlight: 美国注册代理公司送建站全家桶：域名注册与每年续费各按不超过 $25 免单、附 WHOIS 隐私，再加 WordPress 模板＋AI 建站器的 250MB 主机、1 个 250MB 邮箱、本地区号 VoIP 电话线与品牌监测；官网写明没有试用期、也不用先买东西。
 regions: '[美区] 美国本地电话区号与美国机房；域名可选数十个 TLD，注册入口全球可开'
 kyc_level: cn_ok_extra

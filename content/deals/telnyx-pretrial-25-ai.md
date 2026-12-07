@@ -8,6 +8,9 @@ brand: Telnyx
 value: $25 AI 额度
 value_num: 25
 cost: 真正免费
+value_tier: mid
+utility: false
+backlogged: false
 highlight: 用邮箱注册 Telnyx 的 Pretrial 账号即自动到账 $25 AI 额度，不用绑卡、不用充值，可调 Kimi K3、GLM-5.3、DeepSeek V4.1 Flash、MiniMax-M3 等开源模型，走 OpenAI 兼容接口（base URL api.telnyx.com/v2/ai/openai），另送 1 个美国本地号码
 regions: '[全球] 邮箱注册即可；额度只覆盖AI产品'
 kyc_level: none

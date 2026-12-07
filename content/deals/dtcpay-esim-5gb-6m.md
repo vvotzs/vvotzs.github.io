@@ -8,6 +8,9 @@ brand: dtcpay
 value: 6 个月 × 5GB 全球流量（约 30GB，97 国），eSIM 10 年有效
 value_num: 20
 cost: 真正免费
+value_tier: mid
+utility: true
+backlogged: false
 highlight: 新加坡 MAS 持牌支付机构 dtcpay：KYC 通过后在 App 里免费领 eSIM，社区实测每月 5GB、连送 6 个月，覆盖 97 国、出口是新加坡原生住宅 IP；同一账户还能免费开 Visa 铂金虚拟卡，eSIM 本身约 10 年有效、只上网不能通话短信
 regions: '[新加坡] 账户主体在新加坡；eSIM可用于97国（含中国大陆），出口为新加坡住宅IP'
 cn_usable: 'yes'

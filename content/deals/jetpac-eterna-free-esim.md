@@ -8,6 +8,9 @@ brand: Jetpac
 value: 100MB × 4 次/年（约 $4/年）
 value_num: 4
 cost: 真正免费
+value_tier: low
+utility: false
+backlogged: false
 highlight: 一次领取终身有效，每次出行 100MB、每年最多 4 次（间隔 2 个月）；WhatsApp / Google 地图 / Uber / Grab 免流（限速 1Mbps）
 regions: '[全球] 国际漫游（实测中国大陆漫游移动/联通，出口新加坡IP）；仅限10国合资格用户'
 cn_usable: 'yes'

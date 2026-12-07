@@ -8,6 +8,9 @@ brand: White Circle
 value: $20万现金+$150万额度池
 value_num: 0
 cost: 真正免费
+value_tier: low
+utility: false
+backlogged: false
 highlight: 12/1–12/10线上举行、免费报名，17个赛道总奖池$20万现金（总榜3万/1.5万/1万），入选者另分OpenAI、Google DeepMind、Mistral、NVIDIA、Modal、AWS等共$150万算力与API额度；11/30前交报名表
 regions: '[全球] 线上；俄、白俄及美国制裁地区除外'
 kyc_level: none

@@ -8,6 +8,9 @@ brand: U Mobile
 value: 100GB / 24 小时（约 $15）
 value_num: 15
 cost: 真正免费
+value_tier: low
+utility: false
+backlogged: false
 highlight: 外国护照旅客在吉隆坡 KLIA T1/T2、亚庇、兰卡威机场到达区扫官方二维码，MyUMobile App 内完成护照 + 人脸核验即得 100GB 不限速 5G eSIM 用 24 小时；仅马来西亚本地网络，不支持中国大陆漫游
 regions: '[马来] 仅马来西亚本地U Mobile 5G/4G；须在KLIA T1/T2、亚庇、兰卡威机场扫码'
 cn_usable: 'no'

@@ -8,6 +8,9 @@ brand: 七牛云
 value: 1 亿 Token/日（充 ¥100 升 10 亿）
 value_num: 0
 cost: 真正免费
+value_tier: low
+utility: false
+backlogged: false
 highlight: 1024 程序员节限时活动：实名认证后每天 1 亿 Token，OpenAI SDK / Claude Code / Codex 直接接，额度用完不扣钱
 regions: '[中国区] 七牛云账号并完成实名认证；未认证不发放额度也无法调用'
 kyc_level: cn_ok

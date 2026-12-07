@@ -8,6 +8,9 @@ brand: RareCloud
 value: 充值最高翻倍；VPS 最高省 50%
 value_num: 50
 cost: 需要充值
+value_tier: mid
+utility: false
+backlogged: false
 highlight: 官网黑五横幅现行：KVM VPS 最高 5 折（3 年付低至 €1.56/月、11 个机房、NVMe 全 root）；充值按档加赠 +50% / +75% / 2×，入口在控制台 Add credit
 regions: '[欧区] 欧元结算，11 个机房（含香港、东京与欧美节点）'
 kyc_level: none

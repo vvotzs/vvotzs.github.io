@@ -8,6 +8,9 @@ brand: Caffeine
 value: 1 个月 Studio（$25/月，100 credits + 注册 15 credits）
 value_num: 25
 cost: 免费试用
+value_tier: mid
+utility: false
+backlogged: false
 highlight: 瑞士 Caffeine（AI 建站 / AIware 平台）黑五码：任何当前没有在订订阅的账号在头像里输 BLACKFRIDAY，即得 Studio 一个月——每月 100 credits，绑卡后能选 Claude Fable 5.1、Opus 5.5、GPT-6 Astra 等模型，社区实测总额度约 115 credits（≈$20–27）
 regions: '[全球] 邮箱注册即可；兑换要验卡；美国、欧盟之外多数地区可注册'
 kyc_level: none

@@ -8,6 +8,9 @@ brand: Regolo
 value: 30天×每日100万token（约3,000万token）
 value_num: 20
 cost: 免费试用
+value_tier: mid
+utility: false
+backlogged: false
 highlight: 注册即得30天试用，每天100万token、全部Core模型可调、不用信用卡；欧盟机房零数据留存，OpenAI兼容端点换个base_url就能接
 regions: '[全球] Regolo官网注册；算力在欧盟（意大利）机房，全球可访问'
 kyc_level: none

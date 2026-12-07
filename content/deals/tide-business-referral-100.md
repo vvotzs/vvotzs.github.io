@@ -8,6 +8,9 @@ brand: Tide
 value: £100（约 $130）
 value_num: 130
 cost: 需要交易量
+value_tier: high
+utility: false
+backlogged: false
 highlight: 用现有会员的推荐码开 Tide 企业账户，3 个月内在 Tide 卡上刷满 £500，双方各拿 £100 现金，官方写明最迟 8 周内入账；英国公司、个体户与自雇都能开
 regions: '[英区] 在英国注册的公司、个体户与自雇；Tide新客户'
 kyc_level: foreign_only

@@ -8,6 +8,9 @@ brand: PollyReach
 value: 200 credits + 1 个免费号码
 value_num: 0
 cost: 免费试用
+value_tier: low
+utility: false
+backlogged: false
 highlight: 注册即送 200 credits + 一个免费美国号码，不绑卡；AI 代理能自己打电话订位、过 IVR，附录音与逐字稿
 regions: '[全球] 支持50+种语言通话；免费号码为美国号码，接打按credits计费'
 kyc_level: none

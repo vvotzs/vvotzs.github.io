@@ -8,6 +8,9 @@ brand: Lovable
 value: 1 年 Pro Lite + 300 credits（≈$300）
 value_num: 300
 cost: 需要充值
+value_tier: high
+utility: false
+backlogged: false
 highlight: LinkedIn 与 Lovable 的官方合作：只要是 LinkedIn Premium 付费会员、账号在美/英/加/澳，就能在 LinkedIn 的 Premium perks 页领 Lovable 一年 Pro Lite（全部 Pro 功能 + 每天 5 个 bonus credits）外加一次性 300 credits；Lovable 侧必须用新工作区或免费工作区
 regions: '[美区/英区/加区/澳区] LinkedIn账号所在地须为美/英/加/澳且有Premium订阅'
 kyc_level: none

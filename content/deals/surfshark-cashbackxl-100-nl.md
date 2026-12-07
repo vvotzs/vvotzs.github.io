@@ -8,6 +8,9 @@ brand: Surfshark
 value: €53.73全返（≈$58）
 value_num: 58
 cost: 需要交易量
+value_tier: mid
+utility: false
+backlogged: false
 highlight: CashbackXL荷兰站对surfshark.com挂「最高100%」返现，按不含VAT订单额全额返；配黑五27个月Starter€53.73（One €61.83）即可整套收回，仅限新客户、续费不返
 regions: '[荷区] CashbackXL荷兰站＋surfshark.com；仅新客户'
 kyc_level: none

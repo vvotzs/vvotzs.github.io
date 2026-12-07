@@ -8,6 +8,9 @@ brand: ByteVirt
 value: $16.88/半年（≈$2.81/月）
 value_num: 17
 cost: 需要充值
+value_tier: low
+utility: false
+backlogged: false
 highlight: VPS-512-KVM-Premium-JP 补货：1 核／512MB／15GB NVMe／500GB 月流量／500Mbps，东京 DC1 与 DC3 可选，Premium 网络（IPv6 回程能识别 CN2GIA / 4837 / CMIN2），实读时 17 台可用
 regions: '[日本区] 日本东京（ByteVirt，PayPal/信用卡），中国优化走回程'
 kyc_level: none

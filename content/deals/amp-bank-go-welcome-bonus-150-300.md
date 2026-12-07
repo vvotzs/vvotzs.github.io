@@ -8,6 +8,9 @@ brand: AMP Bank
 value: 最高A$300（存A$10,000档），A$2,000档为A$150
 value_num: 300
 cost: 需要充值
+value_tier: high
+utility: false
+backlogged: false
 highlight: 12/1–12/31（AEST）新开AMP Bank GO Everyday：12/31前入金A$2,000并连续31天日终余额≥A$2,000得A$150，A$10,000档得A$300；限前2,700名新客，账户零月费
 regions: '[澳区] 仅澳洲居民，需澳洲手机号与澳洲驾照/护照'
 kyc_level: foreign_only

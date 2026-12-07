@@ -8,6 +8,9 @@ brand: Privro AI
 value: 完全免费（本地不限次）
 value_num: 0
 cost: 真正免费
+value_tier: low
+utility: false
+backlogged: false
 highlight: 浏览器里本地跑 Whisper 转写、Caption Studio 字幕与卡拉OK特效、本地 AI 配音；免注册、免 API Key、本地使用不限次数，音视频不上传
 regions: '[全球] 浏览器直接用；首次打开需联网加载模型，速度看本机算力'
 kyc_level: none

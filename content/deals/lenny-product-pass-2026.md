@@ -8,6 +8,9 @@ brand: Lenny's Product Pass
 value: 约 $1,200+（Insider 独有工具合计；官方宣称 $40,000+）
 value_num: 1200
 cost: 需要充值
+value_tier: high
+utility: false
+backlogged: false
 highlight: 订阅 Lenny's Newsletter 年付 $200 或 Insider $400，按档领 34 款工具一年免费或大额折扣；Insider 独有的 Cursor Pro、Google AI Pro、Supabase Pro、ElevenLabs 等合计已超 $1,200
 regions: '[全球] 需Substack付费年付或Insider订阅，支持国际信用卡'
 kyc_level: none

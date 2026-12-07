@@ -8,6 +8,9 @@ brand: mBank
 value: 最高 1,300 zł（约 $360）：1,000 zł 现金＋300 zł Biedronka 购物券
 value_num: 360
 cost: 需要交易量
+value_tier: high
+utility: false
+backlogged: false
 highlight: 12/1 起的新版「Zyskuj z kontem」：开户＋3 个整月每月 2,000 zł 进账与 350 zł 卡消费，现金最多 1,000 zł；另在 Biedronka 页先登记再开户，同一套条件再领 6 张 50 zł 券
 regions: '[波区] 波兰境内个人新客；线上开户需波兰证件与 PESEL，外国人通常要到网点'
 kyc_level: foreign_only

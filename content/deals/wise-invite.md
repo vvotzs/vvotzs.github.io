@@ -8,6 +8,9 @@ brand: Wise
 value: £75
 value_num: 75
 cost: 需要邀请条件
+value_tier: mid
+utility: false
+backlogged: false
 highlight: 受邀新人二选一：免费卡（省 £7）或首笔 £500 内转账免手续费
 regions: '[英区/欧区] 英国与EEA为主，其他市场礼遇不同（按注册区条款为准）'
 kyc_level: foreign_only

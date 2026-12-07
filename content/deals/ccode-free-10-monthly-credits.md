@@ -8,6 +8,9 @@ brand: CCode
 value: $10/月额度（约$120/年）
 value_num: 10
 cost: 真正免费
+value_tier: low
+utility: false
+backlogged: false
 highlight: CCode官方定价页写明Free档$0/月、含每月$10用量、7款开源模型、无需信用卡，绑GitHub即激活；可用DeepSeek V4.1 Flash、GLM-5.3/5.3-Flash、Kimi K3.1 Pro、Qwen 3.8 Max等，额度按5小时$2／每周$5／每月$10三档刷新，最多4路并发
 regions: '[全球] CCode官网与CLI（macOS/Linux/Windows），需GitHub账号'
 kyc_level: none

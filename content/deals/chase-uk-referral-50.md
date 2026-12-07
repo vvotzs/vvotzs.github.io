@@ -8,6 +8,9 @@ brand: Chase UK
 value: £50（约 $65）
 value_num: 65
 cost: 需要充值
+value_tier: mid
+utility: false
+backlogged: false
 highlight: 2025-12-03 之后没申请过 Chase 的新客，App 的 Rewards 里填推荐码、30 天内累计存入 £1,000，自己和推荐人各得 £50 奖励余额
 regions: '[英区] 仅英国居民18岁以上；Chase新客（2025-12-03前申请过的不算）'
 kyc_level: foreign_only

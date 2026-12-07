@@ -8,6 +8,9 @@ brand: Freetrade
 value: £10–£100 的随机碎股（约 $13–$130）
 value_num: 130
 cost: 需要充值
+value_tier: low
+utility: false
+backlogged: false
 highlight: 英国税务居民经推荐链接开户、完成 W-8BEN 并存入净 £50，30 天内到账一只随机碎股，面值 £10–£100（多数在 £10 档）
 regions: '[英区] 仅英国税务居民；Freetrade新客户，排除美国国籍/双国籍'
 kyc_level: foreign_only

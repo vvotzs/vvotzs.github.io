@@ -8,6 +8,9 @@ brand: Supabase
 value: 餐饮＋Supabase credits（额度未写）
 value_num: 0
 cost: 真正免费
+value_tier: low
+utility: false
+backlogged: false
 highlight: 新加坡 Temus 线下活动，12/3 17:30–20:30 SGT，AI Tinkerers Singapore 主办；现场签到送餐饮与 Supabase credits（额度未公布），需报名并经主办方审核；页面已显示场地满员（246+ 人）
 regions: '[新加坡] 仅限新加坡线下到场：Temus，80 Pasir Panjang Rd #22-81, Singapore 117372'
 kyc_level: none

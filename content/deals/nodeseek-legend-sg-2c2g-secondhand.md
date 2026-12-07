@@ -8,6 +8,9 @@ brand: Legend VPS
 value: ¥400（剩 614 天，约 ¥20/月）
 value_num: 60
 cost: 需要充值
+value_tier: mid
+utility: false
+backlogged: false
 highlight: SG-Evo-2-2G：2 核／2GB／20GB，KVM，新加坡原生 IP（IP 质量：IP2Location 3 分、Scamalytics 0 分、AbuseIPDB 0），剩余 614 天，明盘 400 元、口令交易；附硬件与 IP 质量完整跑分
 regions: '[新加坡] 新加坡机房（AS209699 Coaxial Cable LLC），原生SG IP'
 kyc_level: none

@@ -8,6 +8,9 @@ brand: Visible
 value: 15天无限流量+美国号（约$13）
 value_num: 13
 cost: 免费试用
+value_tier: low
+utility: false
+backlogged: false
 highlight: Verizon旗下Visible预付卡：15天不限量流量、通话、短信与热点，eSIM开通临时美国号；不填卡、不自动续订，试用结束想留号再转付费
 regions: '[美区] 仅限美国境内激活，需解锁的eSIM手机'
 cn_usable: 'no'

@@ -8,6 +8,9 @@ brand: UOB
 value: S$400（≈$300）或保底S$80（≈$60）
 value_num: 300
 cost: 需要交易量
+value_tier: low
+utility: false
+backlogged: false
 highlight: SingSaver黑五闪购：11/3–11/30经SingSaver申请UOB EVOL信用卡，每天14:00前3名申请并在批卡30天内消费S$500，可得S$400现金（PayNow发放）；其余合格申请者保底S$80，可与UOB官方开户礼叠加
 regions: '[新加坡] 仅新客户（new-to-UOB信用卡持有人）、21岁以上、年收入≥S$30,000；须用新加坡地址与本地手机号申请'
 kyc_level: foreign_only

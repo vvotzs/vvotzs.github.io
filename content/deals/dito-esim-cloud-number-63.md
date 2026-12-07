@@ -8,6 +8,9 @@ brand: DITO Telecommunity
 value: ₱99 开卡含 9GB / 15 天（约 $2）
 value_num: 2
 cost: 需要充值
+value_tier: low
+utility: true
+backlogged: false
 highlight: DITO 官网 eShop / App 线上买 eSIM，二维码邮件送达，扫码即装，DITO App 实名后得到 +63 运营商号；开卡 ₱99 含 9GB/15 天，之后每年小额充值约 ₱10–20 就能保号，社区实测在中国大陆可持续收短信
 regions: '[菲律宾] +63运营商号码，全程线上开卡；受SIM实名法约束，需护照登记'
 cn_usable: 'yes'

@@ -8,6 +8,9 @@ brand: Waifly
 value: 300MB 内存 + 1GB 存储 + MySQL，永久 €0（付费 €4/月起）
 value_num: 0
 cost: 真正免费
+value_tier: low
+utility: false
+backlogged: false
 highlight: 法国巴黎的 Pterodactyl 面板主机，免费档永久 €0、免绑卡、不限时长：300MB 内存、30% vCPU、1GB 存储、1 个 MySQL 库与 1 个端口，有实时控制台、网页文件管理、SFTP、计划任务与备份；服务器离线满 3 天会被暂停
 regions: '[全球] 网上面板注册（dash.waifly.com），机房在法国巴黎FR1/FR2'
 kyc_level: none

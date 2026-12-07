@@ -8,6 +8,9 @@ brand: Merkium
 value: 免费 API（7 款模型永久 $0、无日额度上限）
 value_num: 8
 cost: 真正免费
+value_tier: low
+utility: false
+backlogged: false
 highlight: 7 款模型永久免费、免绑卡：旗舰 ganymede-1.1 有 1M 上下文与 16384 Token 输出，接口兼容 OpenAI（base_url https://chat.merkium.nl/api/v1），每 Key 30 次/分且严格每 2 秒 1 次，官方写明无日额度上限。
 regions: '[全球] 邮箱注册即可，免绑卡；官网未列地区限制'
 kyc_level: none

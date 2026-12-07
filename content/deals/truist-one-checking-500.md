@@ -8,6 +8,9 @@ brand: Truist
 value: $500
 value_num: 500
 cost: 需要交易量
+value_tier: high
+utility: false
+backlogged: false
 highlight: 开新的Truist One或Marquee支票账户，120天内两笔合格ACH直存合计≥$2,000、借记卡刷满20笔，就给$500；促销码必须在开户时填、事后不能补
 regions: '[美区] 仅限AL/AR/FL/GA/IN/KY/MD/MS/NC/NJ/OH/PA/SC/TN/TX/VA/WV/DC居民'
 kyc_level: foreign_only

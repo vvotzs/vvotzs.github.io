@@ -8,6 +8,9 @@ brand: OVHcloud
 value: 首年省 $43 + 免装费 $24
 value_num: 67
 cost: 需要充值
+value_tier: low
+utility: false
+backlogged: false
 highlight: OVHcloud 美国站黑五：KS-1-B 独立服务器（Xeon D-2123IT / 32GB ECC / 2×500GB SSD NVMe（可升2×960GB）/ 500Mbps公网带宽）首年 $20.40/月、$24 安装费全免，指定独服最高 8 折，另送最高 $300 公共云额度
 regions: '[美区] OVHcloud US（与欧洲站不通用）；特价仅限弗吉尼亚Vint Hill与俄勒冈Hillsboro'
 kyc_level: none

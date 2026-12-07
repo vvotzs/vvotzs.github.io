@@ -8,6 +8,9 @@ brand: Mozilla Firefox
 value: 免费（原 50GB/月上限取消）
 value_num: 5
 cost: 真正免费
+value_tier: low
+utility: false
+backlogged: false
 highlight: 登录 Mozilla 账号后，Firefox 桌面版与 Android 内置 VPN 从 11/10 起不限流量，原 50GB/月上限到 2027-02-01 才恢复
 regions: '[全球] 已开放内置VPN的地区（桌面版+Android；iOS尚未上线）'
 kyc_level: none

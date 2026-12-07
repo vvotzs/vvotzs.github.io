@@ -8,6 +8,9 @@ brand: AFFiNE
 value: 免费开源（云端Basic免费100GB）
 value_num: 0
 cost: 真正免费
+value_tier: low
+utility: false
+backlogged: false
 highlight: 文档、白板、知识库三合一的本地优先工作区：MIT 编辑器＋可自托管后端，自托管不限空间不限人数；云端 Basic 免费含 100GB、单文件 100MB、10人协作
 regions: '[全球] 自托管无地区限制；云端免费档每工作区10人'
 kyc_level: none

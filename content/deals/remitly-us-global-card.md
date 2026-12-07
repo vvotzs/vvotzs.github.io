@@ -8,6 +8,9 @@ brand: Remitly
 value: $300 工资入账送奖励（金额见 App，投稿称 $50）
 value_num: 50
 cost: 需要交易量
+value_tier: mid
+utility: false
+backlogged: false
 highlight: Lead Bank 发行的 Visa 借记卡 + Stripe 账户，可持 USD 或 USDC，无月费无外币手续费；首笔 ≥$300 合规工资 ACH 入账约 7 个工作日发奖励
 regions: '[美区] 仅美国，Lead Bank/Stripe提供（资金存Fifth Third Bank）；正扩展英欧'
 kyc_level: foreign_only

@@ -8,6 +8,9 @@ brand: VPS.taxi
 value: ¥150.85（≈$21，剩 343 天）
 value_num: 21
 cost: 需要充值
+value_tier: mid
+utility: false
+backlogged: false
 highlight: 卖家实付 ¥150.85 原价出（不溢价），续费 $24/年、到期 2027-10-30 剩约 343 天；洛杉矶侧带 V6 的三网 9929，另可选日本软银线路，适合联通／移动方向
 regions: '[美区/日本] 洛杉矶三网9929（含IPv6）与日本SoftBank两条线路；NodeSeek交易区'
 kyc_level: none

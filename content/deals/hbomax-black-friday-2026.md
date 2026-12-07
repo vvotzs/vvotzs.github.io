@@ -8,6 +8,9 @@ brand: HBO Max
 value: $66（12个月省，原价$10.99/月）
 value_num: 66
 cost: 需要充值
+value_tier: mid
+utility: false
+backlogged: false
 highlight: HBO Max Basic（含广告）黑五价$5.49/月、锁12个月，原价$10.99/月，一年省$66；11/23开跑、11/30截止，须在max.com官网直订，App Store / Google Play / 有线电视渠道一般拿不到
 regions: '[美区] 美国；新用户与合格回流用户，现役付费用户不可，需美国支付方式'
 kyc_level: none

@@ -8,6 +8,9 @@ brand: Plugsky
 value: 免费 API（新号每天 100 次 / 5 万 Token）
 value_num: 3
 cost: 真正免费
+value_tier: low
+utility: false
+backlogged: false
 highlight: 免绑卡注册即得 2 把 Key，OpenAI 兼容接口可调 plugsky-micro / plugsky-lite；2026-11-02 起的新号每天 100 次 / 5 万 Token、1 并发，此前注册的老号仍保留 500 次 / 25 万 Token、2 并发，两档均为 30 RPM。
 regions: '[全球] 邮箱注册即可，免绑卡；官网未列地区限制'
 kyc_level: none

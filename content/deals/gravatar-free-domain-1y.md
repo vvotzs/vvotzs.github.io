@@ -8,6 +8,9 @@ brand: Gravatar
 value: 首年免费域名（续费 $9+/年）
 value_num: 10
 cost: 真正免费
+value_tier: low
+utility: true
+backlogged: false
 highlight: Gravatar 账号里直接领一个 .bio / .link / .social 等后缀的一级域名，首年 $0、自动配好跳转到你的 Gravatar 主页，还能当 Bluesky 的自定义 handle 和自定义邮箱地址
 regions: '[全球] 有Gravatar（WordPress.com）账号即可，无需信用卡'
 kyc_level: none

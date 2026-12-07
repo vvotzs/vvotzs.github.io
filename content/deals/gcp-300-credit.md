@@ -8,6 +8,9 @@ brand: Google Cloud
 value: $300
 value_num: 300
 cost: 免费试用
+value_tier: high
+utility: false
+backlogged: false
 highlight: 90 天随便用不扣款，另含 20+ 产品永久免费额度
 regions: '[全球] 需支持的国家/地区账单地址'
 kyc_level: none

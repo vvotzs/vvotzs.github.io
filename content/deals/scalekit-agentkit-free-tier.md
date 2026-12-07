@@ -8,6 +8,9 @@ brand: Scalekit
 value: 免费 10,000 次工具调用/月
 value_num: 20
 cost: 真正免费
+value_tier: mid
+utility: false
+backlogged: false
 highlight: 一个 MCP 网关接上 1,100+ 连接器、5.5 万+ 工具（Salesforce、GitHub、Slack、Google Drive…），agent 以「提问的那个人」的身份、在你授予的范围内执行；免费层含每月 1 万次工具调用与 1 万次触发器事件。
 regions: '[全球] 开发者/团队SaaS账号；Free层无需付费，Growth $99/月'
 kyc_level: none

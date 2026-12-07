@@ -8,6 +8,9 @@ brand: Surfshark
 value: ≈$67 返现（2 年 One $67.23 全返）
 value_num: 67
 cost: 需要充值
+value_tier: mid
+utility: false
+backlogged: false
 highlight: 黑五2年（首期27个月）Starter与One同价$67.23，One+ $107.73；Rakuten新客首单返现由平时20%加到100%，$67.23全退；90天内累计消费满$50还能再拿$50新户奖励
 regions: '[美区] Rakuten美国站跳转Surfshark官网下单；只限新客首次购买，返现按税前金额算'
 kyc_level: none

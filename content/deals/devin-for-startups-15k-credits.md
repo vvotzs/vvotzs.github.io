@@ -8,6 +8,9 @@ brand: Cognition
 value: $15,000 额度 + 最高 $50,000 配赠
 value_num: 15000
 cost: 真正免费
+value_tier: low
+utility: false
+backlogged: false
 highlight: 初创团队申请 Devin for Startups，审核通过当天到账 $15,000 Devin 额度，不过期；Teams 套餐每充值 1 美元另配 1 美元，累计最高 $50,000
 regions: '[全球] 线上申请；官方未限定地区，面向初创与早期团队'
 kyc_level: none

@@ -8,6 +8,9 @@ brand: Airnova
 value: 签到余额抵套餐（额度 App 内见）
 value_num: 0
 cost: 真正免费
+value_tier: low
+utility: false
+backlogged: false
 highlight: BluePeak Dev LLC（美国怀俄明州）出的旅行 eSIM App：在 App 内签到送余额，攒够就能抵旅行套餐（每天给多少、多少天能抵一张，官网上没有，只能进 App 看）；套餐覆盖 87 个目的地／地区，中国内地 US$4.50 起，日本与泰国 US$3 起，全球套餐 US$5 起。
 regions: '[全球] 87 个目的地／地区（单国、区域与全球套餐），含中国内地、香港、澳门、台湾'
 cn_usable: 'yes'

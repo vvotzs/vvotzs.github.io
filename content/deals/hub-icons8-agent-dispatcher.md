@@ -8,6 +8,9 @@ brand: Hub (Icons8)
 value: 免费（Apache-2.0，自带Claude/ChatGPT订阅即可）
 value_num: 0
 cost: 真正免费
+value_tier: low
+utility: true
+backlogged: false
 highlight: 一条命令装在自己电脑或服务器上，浏览器或Telegram里说目标，协调器把活拆给多个agent，短任务各自在独立git worktree里跑完汇报；只把需要你拍板的问题推回来，软件本身不收钱
 regions: '[全球] macOS 13.5+、Linux(glibc 2.28+)、Windows 10/11；默认只听 127.0.0.1:8787'
 kyc_level: none

@@ -8,6 +8,9 @@ brand: Cornerstone Community Federal Credit Union
 value: $250
 value_num: 250
 cost: 需要充值
+value_tier: high
+utility: false
+backlogged: false
 highlight: 纽约州Cornerstone Community FCU新开支票账户，完成两笔合计$250以上的direct deposit并开通eStatements，奖$250；软查询、无月费、无提前销户罚金
 regions: '[美区] 限纽约州（Niagara及周边县服务区）'
 kyc_level: foreign_only

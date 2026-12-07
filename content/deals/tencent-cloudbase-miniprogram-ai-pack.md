@@ -8,6 +8,9 @@ brand: 腾讯云开发 CloudBase
 value: 10亿Token+10万张生图额度，另送6个月个人版云开发环境（或¥120代金券）
 value_num: 120
 cost: 真正免费
+value_tier: high
+utility: true
+backlogged: false
 highlight: 微信公众平台报名即发混元Token与生图资源包，自申请成功起6个月有效；文本可调hy4、hy4-flash、hy3、deepseek-v4.1-flash，额度只在小程序端与云函数/云托管抵扣
 regions: '[中国区] 中国内地微信生态，需微信小程序账号（个人主体可办）'
 kyc_level: cn_ok

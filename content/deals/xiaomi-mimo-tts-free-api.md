@@ -8,6 +8,9 @@ brand: Xiaomi MiMo
 value: 限时免费
 value_num: 0
 cost: 真正免费
+value_tier: low
+utility: false
+backlogged: false
 highlight: mimo-v2.5-tts（预置精品音色）、-voicedesign（一句话设计音色）、-voiceclone（少样本复刻）三个语音合成模型 API 限时免费，不消耗 Token Plan 的 Credit，单模型 RPM 100 / TPM 10M
 regions: '[全球/中国区] 小米MiMo开放平台（国内站与海外站分开计费与注册）'
 kyc_level: cn_ok

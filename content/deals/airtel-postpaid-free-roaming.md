@@ -8,6 +8,9 @@ brand: Airtel
 value: 5GB + 60 分钟（约 $25）
 value_num: 25
 cost: 需要充值
+value_tier: mid
+utility: false
+backlogged: false
 highlight: 2026-10-08 起的新后付费套餐内置每年一次免费国际漫游包：5GB 数据、60 分钟通话、25 条短信，5 天有效，可自选激活时间
 regions: '[印度区] 印度Airtel后付费用户；覆盖Airtel海外漫游目的地'
 cn_usable: 'no'

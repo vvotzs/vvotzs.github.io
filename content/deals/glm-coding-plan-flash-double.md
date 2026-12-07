@@ -8,6 +8,9 @@ brand: Z.ai
 value: GLM-5.3-Flash 等效额度×2
 value_num: 20
 cost: 需要充值
+value_tier: mid
+utility: false
+backlogged: false
 highlight: 活动期内 GLM-5.3-Flash 抵扣系数全砍一半（输入2.3→1.15、缓存0.56→0.28、输出8→4），Lite/Pro/Max 自动生效、不用领码；套餐积分上限不变，等于同样的钱跑两倍 Flash
 regions: '[全球/中国区] 国际站 docs.z.ai、国内站 bigmodel.cn，套餐与可用工具一致'
 kyc_level: cn_ok

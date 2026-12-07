@@ -8,6 +8,9 @@ brand: iFlytek
 value: 10亿Tokens（输入价约¥900）
 value_num: 900
 cost: 真正免费
+value_tier: high
+utility: false
+backlogged: false
 highlight: 讯飞星辰MaaS给Spark-X2.6的10亿Tokens免费额度，领取后31天有效、每号一次；293B-A30B MoE、1M上下文，OpenAI与Anthropic协议都兼容
 regions: '[中国区] 大陆手机号注册并实名；仅Spark-X2.6可用'
 kyc_level: cn_ok

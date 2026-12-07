@@ -8,6 +8,9 @@ brand: Exa
 value: $40 兑换码 + 每月 $10 免费额度（首月另送 $10）
 value_num: 40
 cost: 真正免费
+value_tier: mid
+utility: false
+backlogged: false
 highlight: 给 agent 用的语义搜索 API，Billing 里依次兑 EXA20FREEBUFF 与 EXA20FIRESHIP 各得 $20，同账号可叠；Free 档本身每月 $10、注册完成 onboarding 再送 $10
 regions: '[全球] 新账号即可；官方Free档不要求信用卡'
 kyc_level: none

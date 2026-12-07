@@ -8,6 +8,9 @@ brand: Kiro
 value: 10,000 credits≈$400（按$0.04/credit加购价）
 value_num: 400
 cost: 需要充值
+value_tier: high
+utility: false
+backlogged: false
 highlight: 所有个人付费订户（Pro/Pro+/Pro Max/Power）12月2日自动到账1万奖励积分，不挑模型（Claude Opus 5.5、GPT-5.6 Sol、Grok 4.7 等），有效期到2027年1月31日
 regions: '[全球] 个人付费订阅；团队与企业账户未在公告范围内，Free 用户不在赠送名单'
 kyc_level: none

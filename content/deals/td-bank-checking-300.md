@@ -8,6 +8,9 @@ brand: TD Bank
 value: $300
 value_num: 300
 cost: 需要充值
+value_tier: high
+utility: false
+backlogged: false
 highlight: 开 TD Beyond Checking（月费 $25）后 60 天内完成 $2,500 工资/退休金/政府直存得 $300；TD Complete Checking 直存 $500 得 $200，可再叠储蓄账户奖励
 regions: '[美区] 仅TD有分行的16州与DC（CT/DC/DE/FL/MA/MD/ME/NC/NH/NJ/NY/PA/RI/SC/VA/VT）'
 kyc_level: foreign_only

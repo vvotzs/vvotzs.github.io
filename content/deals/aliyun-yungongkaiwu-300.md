@@ -8,6 +8,9 @@ brand: 阿里云
 value: ¥300（≈$42）
 value_num: 42
 cost: 真正免费
+value_tier: mid
+utility: false
+backlogged: false
 highlight: 国内高校在校生完成阿里云学生认证，每人每 12 个月可领 1 张 ¥300 云产品优惠券，有效期 1 年
 regions: '[中国区] 阿里云中国站（aliyun.com）；仅限学生认证的中国高校在校生'
 kyc_level: cn_ok

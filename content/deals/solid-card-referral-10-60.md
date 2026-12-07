@@ -8,6 +8,9 @@ brand: Solid
 value: $10–$60卡额
 value_num: 60
 cost: 需要交易量
+value_tier: mid
+utility: false
+backlogged: false
 highlight: 11/17起新推荐规则：新户30天内在3家以上商户消费合计$150（每家≥$10）双方各得$10卡额，90天内刷满$5,000再各得$50；推荐人另拿1%消费分成与升级奖，单朋友上限$2,000
 regions: '[多区] 约69国可开；美国新客与中国、印度、印尼等不适用'
 kyc_level: foreign_only

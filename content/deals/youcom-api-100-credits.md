@@ -8,6 +8,9 @@ brand: You.com
 value: $100注册额度（免绑卡），可申请最高$1,000
 value_num: 100
 cost: 真正免费
+value_tier: high
+utility: false
+backlogged: false
 highlight: You.com创业计划页写明注册即送$100 API credits、无需信用卡；另可申请最高$1,000创业额度，覆盖Web Search、Contents与Research API（含Deep档），审核一般48小时内出结果。
 regions: '[全球] you.com，注册即用；$1,000额度需企业邮箱、<25人与pre-seed–A轮'
 kyc_level: none

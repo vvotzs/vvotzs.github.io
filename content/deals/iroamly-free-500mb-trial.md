@@ -8,6 +8,9 @@ brand: iRoamly
 value: 500MB / 1 天（约 $3）
 value_num: 3
 cost: 真正免费
+value_tier: low
+utility: false
+backlogged: false
 highlight: 不用绑卡，新用户领 500MB 高速流量，支持热点共享
 regions: '[全球] 100+个热门目的地（以领取页可选国家为准）；具体名单待核实'
 cn_usable: 'yes'

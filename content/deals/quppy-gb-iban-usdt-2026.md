@@ -8,6 +8,10 @@ brand: Quppy
 value: 免费开 GB 英国个人 IBAN（SEPA / Faster Payments 转账 €0/£0）+ USDT 出入金；卡未上线
 value_num: 0
 cost: 真正免费
+value_tier: low
+utility: false
+backlogged: false
+reputation: disputed
 highlight: 用中国身份证或护照就能线上开一个 GB 开头的英国个人 IBAN，欧元走 SEPA、英镑走 Faster Payments，转账 0 手续费，另带可收发 USDT 的托管钱包；Quppy 卡还没上线，只能先排队
 regions: '[全球] 官方称面向全球（受制裁地区除外），按居住地逐项判定；中国（个人）显示可用，英国全不可用'
 kyc_level: cn_ok

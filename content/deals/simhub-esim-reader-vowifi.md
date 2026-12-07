@@ -8,6 +8,9 @@ brand: SIMHub
 value: 免费自签（Android版Play售价$2.99）
 value_num: 3
 cost: 真正免费
+value_tier: low
+utility: false
+backlogged: false
 highlight: 接上读卡器就能读写可移除eSIM卡里的Profile、开关与下载号码，还能用卡里的号在手机上打VoWiFi电话、收发短信；2026-10-07起iOS版从App Store下架，开发者转在GitHub免费放IPA/APK/macOS包，卡片台账与保号提醒不开读卡器也能用。
 regions: '[全球] 线上分发，无地区限制'
 kyc_level: none

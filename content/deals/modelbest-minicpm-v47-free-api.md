@@ -8,6 +8,9 @@ brand: ModelBest
 value: 两款视觉模型API限时0积分，另送100积分（未公布截止日）
 value_num: 20
 cost: 真正免费
+value_tier: mid
+utility: true
+backlogged: false
 highlight: ModelBest开放平台的MiniCPM-V-4.7-1B与35B-A3B在模型库里标成is_free，输入输出单价都是0，调用不扣积分；支持图片与视频输入、256K上下文，OpenAI与Anthropic两种协议都能直调
 regions: '[全球] 国内站与国际站均可调用，不限地区'
 kyc_level: none

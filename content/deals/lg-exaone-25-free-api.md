@@ -8,6 +8,9 @@ brand: LG AI Research
 value: 免费 API（额度未公布，≈$20/月调用量级）
 value_num: 20
 cost: 真正免费
+value_tier: mid
+utility: false
+backlogged: false
 highlight: 注册 EXAONE API Platform 领 Key 即可免费调用 750B 总参数、31B 激活、512K 上下文的 K-EXAONE 2.5，接口兼容 OpenAI，无需绑卡
 regions: '[全球] 开发者、创业公司、企业、研究机构均可；注册仅部分国家开放，中国大陆访问受限'
 kyc_level: cn_ok_extra

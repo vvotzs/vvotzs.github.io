@@ -8,6 +8,9 @@ brand: Co-operative Bank
 value: 最高 £200（£125 一次性 + 3×£25）
 value_num: 250
 cost: 需要交易量
+value_tier: high
+utility: false
+backlogged: false
 highlight: 用 CASS 把外部账户整户转入 Co-op Bank 的 Standard Current Account 或 Everyday Extra，30 天内存 £1,500、挂 2 个直扣、刷卡 5 笔并注册网银，7 天内先到 £125；之后 3 个月维持同样的流水，每月再补 £25，合计最高 £200
 regions: '[英区] 仅限英国居民；Standard Current Account或Everyday Extra'
 kyc_level: foreign_only

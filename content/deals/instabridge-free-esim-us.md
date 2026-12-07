@@ -8,6 +8,9 @@ brand: Instabridge
 value: 0 月租（约 $10/月）
 value_num: 10
 cost: 真正免费
+value_tier: low
+utility: false
+backlogged: false
 highlight: 新账号会分到两种 Free 方案之一：美国号每月 1000 分钟通话+1000 条短信、首月 1GB，或每月 3GB 纯流量不给号；之后在 Rewards 看广告、玩小游戏、邀请好友换流量
 regions: '[美区] 仅美国本土，号码不保证，无国际漫游'
 cn_usable: 'no'

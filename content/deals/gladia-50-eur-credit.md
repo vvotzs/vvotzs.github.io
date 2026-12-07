@@ -8,6 +8,9 @@ brand: Gladia
 value: €50（约312小时转写）
 value_num: 50
 cost: 真正免费
+value_tier: mid
+utility: false
+backlogged: false
 highlight: 新账号一次性送50€、一年内有效但不续期：按现价约等于312小时Solaria-3异步转写、185小时Solaria-1或73小时实时转写；注册只填姓名邮箱密码、不要卡，支持100+语种与说话人分离
 regions: '[全球] 线上注册（邮箱或Google），官方未写地区限制'
 kyc_level: none

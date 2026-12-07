@@ -8,6 +8,10 @@ brand: Infini
 value: AI返现30–50%，每月上限$10（Elite $100）
 value_num: 10
 cost: 需要充值
+value_tier: low
+utility: false
+backlogged: false
+reputation: disputed
 highlight: 首张卡开卡费为0、无月费年费，最低充 US$10 即可开通；ChatGPT/Claude/Cursor 等约60家 AI 商户直扣返现 30%（Standard）或 50%（Professional/Elite），普通消费再返 1.5% 起
 regions: '[多区] 全球个人用户（欧盟不可开 Max）；中国大陆据频道实测可用护照 + 海外地址证明开户，官方未写明'
 kyc_level: cn_ok_extra

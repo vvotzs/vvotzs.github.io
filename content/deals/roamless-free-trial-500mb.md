@@ -8,6 +8,9 @@ brand: Roamless
 value: 500MB（$1.25）
 value_num: 2
 cost: 真正免费
+value_tier: low
+utility: false
+backlogged: false
 highlight: 装一张全球 eSIM 就送 $1.25 额度，约 500MB，不用绑卡、不过期
 regions: '[全球] 200+国家/地区一张全球eSIM；个别目的地关闭免费额度'
 cn_usable: 'yes'

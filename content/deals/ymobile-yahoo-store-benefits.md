@@ -8,6 +8,9 @@ brand: Y!mobile（Yahoo!ショッピング店）
 value: 最高约 ¥21,000（约 $136）
 value_num: 136
 cost: 需要充值
+value_tier: mid
+utility: false
+backlogged: false
 highlight: 黑五加码（11/20–12/1 14:59）：オンラインストア 新规与他社转网的事务手数料 0 円；SIM 单独合约（含 eSIM）他社转网选シンプル3 S/M/L 都给 15,000 円相当 PayPay（S 平日不在特典内，本档破例）、既存用户第 2 回线选 M/L 也从 5,000 円涨到 15,000 円；再叠 Yahoo 限定券最高 20% 上乗せ（M/L 上限 6,000 円相当）。
 regions: '[日区] 日本；需Yahoo! JAPAN ID并用于Y!mobile服务初始登录'
 cn_usable: 'yes'

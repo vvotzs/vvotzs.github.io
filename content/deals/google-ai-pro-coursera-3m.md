@@ -8,6 +8,9 @@ brand: Google
 value: 3个月AI Pro（约$60）
 value_num: 60
 cost: 需要充值
+value_tier: mid
+utility: false
+backlogged: false
 highlight: 在Coursera报任意Google Career Certificate证书课，课程内即可免费领3个月 Google AI Pro（Gemini 4、Flow、NotebookLM）；7天试用期内兑换就行
 regions: '[全球] 个人Google账号；家庭组与已订阅更高档者不适用'
 kyc_level: none

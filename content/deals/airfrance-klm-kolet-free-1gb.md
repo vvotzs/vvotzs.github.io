@@ -8,6 +8,9 @@ brand: Kolet
 value: 1GB / 2 天（约 $5）
 value_num: 5
 cost: 真正免费
+value_tier: low
+utility: false
+backlogged: false
 highlight: 荷航官方合作页写明：首次用 Kolet 的旅客免费领 1GB、2 天可用，190+ 国；不买机票也能领，另送首单 9 折与每 €1 攒 10 Flying Blue 里程
 regions: '[法/荷区] 法航、荷航与Transavia France旅客及Flying Blue会员；领取不要求有飞行订单'
 cn_usable: 'yes'

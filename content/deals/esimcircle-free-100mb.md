@@ -8,6 +8,9 @@ brand: eSIMCircle
 value: 100MB / 7天（约 $1）
 value_num: 1
 cost: 真正免费
+value_tier: low
+utility: false
+backlogged: false
 highlight: 选100MB／7天的合资格目的地套餐，结账填ESIM_100把总价降到$0：免绑卡、免下载App、免实名，二维码发邮箱；175个目的地可领，每账号一次
 regions: '[全球] 175个合资格目的地，具体以结账时能选到100MB／7天套餐的国家为准'
 cn_usable: 'no'

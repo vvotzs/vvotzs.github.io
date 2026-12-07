@@ -8,6 +8,9 @@ brand: MatrixIDC
 value: ¥176.57（剩余价值 ¥186.57 再减 10）
 value_num: 28
 cost: 需要充值
+value_tier: mid
+utility: false
+backlogged: false
 highlight: 4837 轻量款 1 核／2GB／1.5TB，季付 ¥43.20，已续费到 2027-12-17（剩 393 天），按 VPS.ss 算的剩余价值 ¥186.57，帖内改成「剩余减 10 出」＝¥176.57；NS 邮箱一并转让、口令交易
 regions: '[中国区] 国内4837线路（电信163骨干，联通/移动走国际出口），NodeSeek交易版'
 kyc_level: none

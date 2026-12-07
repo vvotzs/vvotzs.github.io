@@ -8,6 +8,9 @@ brand: NordVPN
 value: 约€80.73全返+€10券
 value_num: 80
 cost: 需要充值
+value_tier: low
+utility: false
+backlogged: false
 highlight: 从 Shoop 德国站跳转买 NordVPN 2 年 Basic（黑五含 3 个月赠送，共 27 个月），新客户按净价 100% 返现约 €80.73，另送 €10 券，27 个月实付净摊约 €15
 regions: '[德区] 德国 Shoop 站与 NordVPN 德国站；仅限 NordVPN 新客户'
 kyc_level: none

@@ -8,6 +8,9 @@ brand: Pickle
 value: 免费 + 1 张重置券
 value_num: 4
 cost: 真正免费
+value_tier: low
+utility: false
+backlogged: false
 highlight: 云端浏览器替你订票下单、网站办不到就直接打电话（餐厅、诊所、房东、客服），通话可实时旁听；日/韩账号免费（土耳其、新加坡、香港手机号也能注册），每日额度 4 点重置，用完用重置券续。
 regions: '[日/韩/土/新/港区] 日本、韩国、土耳其、新加坡、香港手机号可注册；日/韩帮助页写明账号免费、无付费计划，每日额度 04:00 重置；美区等其它地区帮助页为按周计费的订阅档与免费版额度限制，以 app 内卡片为准'
 kyc_level: cn_ok_extra

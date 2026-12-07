@@ -8,6 +8,9 @@ brand: Remitly
 value: £8（KidStart 最高 £15）
 value_num: 10
 cost: 需要充值
+value_tier: low
+utility: false
+backlogged: false
 highlight: 新客从返现站跳转注册并按链接完成首笔 ≥£100 汇款：TopCashback £8、Quidco £6.40（Premium 价）、KidStart 最高 £15；Remitly 自己的新客首笔免手续费 / 汇率加成可同时生效，但别再叠第三方优惠码
 regions: '[英区] 仅限英国发送方（UK senders）；与美区$20–$25优惠券不同'
 kyc_level: foreign_only

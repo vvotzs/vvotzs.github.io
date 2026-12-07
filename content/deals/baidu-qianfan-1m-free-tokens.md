@@ -8,6 +8,9 @@ brand: 百度智能云千帆
 value: 1700 万 Tokens
 value_num: 17
 cost: 真正免费
+value_tier: low
+utility: false
+backlogged: false
 highlight: 首次开通千帆自动发放 17 个指定模型各 100 万 Tokens，含 DeepSeek-V3.1、Kimi-K2、Qwen3-Coder-480B、ERNIE-4.5-Turbo，额度按模型独立、各 3 个月有效
 regions: '[中国区] 百度智能云千帆（需国内手机号注册与实名），base_url qianfan.baidubce.com/v2'
 kyc_level: cn_ok

@@ -8,6 +8,9 @@ brand: OpenRouter
 value: 免费 API（1M 上下文，prompt / completion 均为 $0）
 value_num: 15
 cost: 真正免费
+value_tier: low
+utility: false
+backlogged: false
 highlight: inclusionAI Ling 3.2 Flash（11-13 上线）与百度 ERNIE-5.5-Flash-Preview（11-10 上线）都以 :free 形式挂在 OpenRouter，上下文 100 万级，OpenAI 兼容接口直接调
 regions: '[全球] OpenRouter账号（Google/GitHub登录，免绑卡）；地区可用性以模型页为准'
 kyc_level: none

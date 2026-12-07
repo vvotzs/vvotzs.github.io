@@ -8,6 +8,9 @@ brand: RackNerd
 value: $15.98/年（续费同价，约 $1.33/月）
 value_num: 15
 cost: 需要充值
+value_tier: low
+utility: false
+backlogged: false
 highlight: 1 vCPU / 1 GB / 20 GB SSD / 3 TB 月流量 / 1 Gbps，$15.98 年付且续费同价（官方 FAQ 明写 lifetime recurring），多机房可选、送 Clientexec 授权，一键装 Ollama / LibreChat 等镜像
 regions: '[全球] 美国多机房（洛杉矶、圣何塞等，下单页选）；国内直连走普通国际线路'
 kyc_level: none

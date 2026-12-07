@@ -8,6 +8,9 @@ brand: Snoop
 value: £5 + £5
 value_num: 5
 cost: 需要邀请条件
+value_tier: low
+utility: false
+backlogged: false
 highlight: 推荐人每成功拉来一位新用户得 £5 Amazon 礼卡，被邀请人同样 £5；新客要连一个银行或信用卡账户并保持 28 天；同一位推荐人邀满 5 位再送 £25
 regions: '[英区] 英国手机号与英国银行/信用卡账户'
 kyc_level: foreign_only

@@ -8,6 +8,9 @@ brand: Google
 value: $240/年
 value_num: 240
 cost: 免费试用
+value_tier: high
+utility: false
+backlogged: false
 highlight: 美国学生送 AI Pro（$19.99/月），140+ 市场送 AI Plus，需绑卡
 regions: '[美区/多区] 美区送AI Pro；140+市场送AI Plus（不含美/加/港澳/突尼斯等）'
 kyc_level: cn_ok_extra

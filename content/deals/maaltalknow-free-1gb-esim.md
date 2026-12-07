@@ -8,6 +8,9 @@ brand: MaaltalkNow
 value: 1GB / 7天（约 $5）
 value_num: 0
 cost: 真正免费
+value_tier: low
+utility: false
+backlogged: false
 highlight: AI旅行App的欢迎礼：Google或Apple登录后在App点活动横幅，直接领1GB/7天旅行eSIM，覆盖美加墨、英法意日西葡与加勒比共65个目的地，免绑卡
 regions: '[全球] 65个目的地：美加墨、英法意日西葡、南美8国、加勒比18国；韩区用户排除'
 cn_usable: 'yes'

@@ -8,6 +8,9 @@ brand: TokenRouter
 value: 免费API（DeepSeek V4.1 Flash $0/百万token）
 value_num: 10
 cost: 真正免费
+value_tier: low
+utility: false
+backlogged: false
 highlight: 注册建Key把模型名换成deepseek/deepseek-v4.1-flash-1017-free，输入输出都按$0计费；同组还有stealth/union-alpha与NVIDIA Nemotron两条免费路由，官方未标截止日
 regions: '[全球] TokenRouter账号；俄罗斯、伊朗、白俄罗斯、叙利亚、古巴、朝鲜不开放注册'
 kyc_level: none

@@ -8,6 +8,9 @@ brand: SuperShot
 value: Pro 终身内购 $0（年订 $9.99）
 value_num: 10
 cost: 真正免费
+value_tier: low
+utility: false
+backlogged: false
 highlight: App Store 美国区实时内购：SuperShot Pro Lifetime 现为 $0.00（年订 $9.99）；长截图拼接、全分辨率导出、PDF/切片导出、批量与自动化等 Pro 功能一次解锁，App 本体免费
 regions: '[全球] App Store 美国区账号；iPhone/iPad 需 iOS 18+，另有 Mac 版'
 kyc_level: none

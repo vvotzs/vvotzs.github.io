@@ -8,6 +8,9 @@ brand: LG HelloVision Hello Mobile
 value: 180,000 韩元 Naver Pay（≈$124）+ 每月 15GB
 value_num: 124
 cost: 需要充值
+value_tier: high
+utility: false
+backlogged: false
 highlight: 外国人专用「数据无忧 USIM 7GB」月付 22,900 韩元：直营店自助开通就送 18 万韩元 Naver Pay（6 个月每月 3 万），再叠加好友推荐 9 万韩元，合计最高 27 万韩元（≈$186）；USIM 与 eSIM 开通费全免
 regions: '[韩区] 在韩外国人：外国人登录证（滞留30天以上）+本人名义韩国卡'
 cn_usable: 'no'

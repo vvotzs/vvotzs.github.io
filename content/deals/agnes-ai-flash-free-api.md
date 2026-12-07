@@ -8,6 +8,9 @@ brand: Agnes AI
 value: 文本 / 图片 / 视频 Flash 模型全 $0（原价 $0.05–$0.15/百万 tokens、$10/千张）
 value_num: 10
 cost: 真正免费
+value_tier: low
+utility: false
+backlogged: false
 highlight: 新加坡 Sapiens AI 的 Agnes AI，把 agnes-2.5-flash、agnes-3.0-flash、三代图片 Flash 和 agnes-video-2.5-flash 的输入输出全部标成 $0，中国站同价 ¥0，注册即用、免绑卡
 regions: '[全球/中国站] 国际站按USD、中国站¥0；注册即可，无卡要求，速率受限'
 kyc_level: none

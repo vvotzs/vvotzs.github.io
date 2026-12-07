@@ -8,6 +8,9 @@ brand: Kiro (AWS)
 value: 1,000 credits/月 × 12 个月（约 $240）
 value_num: 240
 cost: 真正免费
+value_tier: high
+utility: false
+backlogged: false
 highlight: 133 所以上名单内大学的学生用 SheerID 认证后，12 个月里每月发 1,000 credits（Pro 档 $20/月同额），免绑卡、没有试用倒计时，IDE / CLI / Kiro Web / Crew 四个端都能用
 regions: '[全球] 名单内133所大学（16国以上）；18岁以上在读学生'
 kyc_level: foreign_only

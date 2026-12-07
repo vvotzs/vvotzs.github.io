@@ -8,6 +8,9 @@ brand: ZCode
 value: 1 亿 GLM-5.4 Token（客户端内用，一号一次）
 value_num: 10
 cost: 真正免费
+value_tier: low
+utility: false
+backlogged: false
 highlight: ZCode 周末活动：每号可领 1 亿 GLM-5.4 Token，12/4 23:00 生效、12/7 09:00（新加坡时间）作废，客户端弹窗领取后切 Start Plan
 regions: '[全球/中国区] 国内走BigModel、海外走Z.ai，额度仅客户端内用'
 kyc_level: none

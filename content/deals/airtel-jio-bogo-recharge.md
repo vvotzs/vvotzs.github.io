@@ -8,6 +8,9 @@ brand: Airtel
 value: 约 ₹349–₹399（≈$4–5）
 value_num: 4
 cost: 需要交易量
+value_tier: low
+utility: false
+backlogged: false
 highlight: Airtel 与 Jio 正在部分预付用户中灰度「买一送一」：在 Airtel Thanks / MyJio App 里给 ₹349 或 ₹399 的 28 天套餐充值，符合条件的账号会额外送一次同档充值，有效期变 56 天，等效月费降到 ₹175 / ₹200
 regions: '[印度区] 仅限印度预付号码，按账号灰度发放，非全员'
 cn_usable: 'no'

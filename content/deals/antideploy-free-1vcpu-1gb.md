@@ -8,6 +8,9 @@ brand: Antideploy
 value: 1 vCPU / 1 GB + 1 个 Postgres（$0/月）
 value_num: 0
 cost: 真正免费
+value_tier: low
+utility: true
+backlogged: false
 highlight: 免绑卡、免电话验证：1 个常驻应用（1 vCPU / 1 GB）+ 1 个 Postgres + 无限静态站，每月 30 次部署、100 小时唤醒时长，睡醒即用
 regions: '[全球] 应用跑在Antideploy云端（第三方实测新加坡节点），GitHub/Google/邮箱登录'
 kyc_level: none

@@ -8,6 +8,9 @@ brand: Ooredoo Qatar
 value: 300MB + 10 分钟（约 $3）
 value_num: 3
 cost: 真正免费
+value_tier: low
+utility: false
+backlogged: false
 highlight: 线上开卡标价 Free，送 300MB + 10 分钟本地通话，eSIM 扫码即时激活
 regions: '[卡塔尔] 卡塔尔本地数据；线上开卡即时激活，需按卡塔尔规定实名登记'
 cn_usable: 'no'

@@ -8,6 +8,9 @@ brand: Openference
 value: DeepSeek 与 Inkling 输入/输出 $0 至 12/31（GLM 仅至 12/4）
 value_num: 15
 cost: 需要充值
+value_tier: low
+utility: true
+backlogged: false
 highlight: OpenAI/Anthropic 双格式同一端点，GLM-5.3-Flash-Free、DeepSeek-V4.1-Flash-1017-Free 与 Inkling-2-Mini-Uncensored-Free 都按 $0 计价且不吃套餐额度；前两个 1M 上下文、Inkling 256K，三个都支持视觉，无订阅账户余额须 ≥$1（免费调用不动这笔钱）
 regions: '[全球] 邮箱注册，官方未写地区限制'
 kyc_level: none

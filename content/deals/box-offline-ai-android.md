@@ -8,6 +8,9 @@ brand: Box
 value: 免费开源（Apache-2.0）
 value_num: 0
 cost: 真正免费
+value_tier: low
+utility: false
+backlogged: false
 highlight: Google AI Edge Gallery 的安全加固分支：本地跑 llama.cpp/LiteRT/GGUF 大模型，还能文生图、离线音乐、U²-Net 抠图、超分、语音翻译、文档 RAG 与 MCP Server，免 API Key、模型下载后纯离线
 regions: '[全球] 仅 Android；GitHub Releases 或 Obtainium 装 Main / Custom ROM APK，大模型要 6–8GB 以上内存'
 kyc_level: none

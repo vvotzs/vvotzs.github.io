@@ -8,6 +8,9 @@ brand: Spellar
 value: 300 分钟免费额度（≈$15）
 value_num: 15
 cost: 真正免费
+value_tier: low
+utility: false
+backlogged: false
 highlight: 2026-11-19 在 Product Hunt 首发的 Spellar Chrome 版，直接在你自己的浏览器标签里录 Google Meet / Zoom / Teams / Webex，不派机器人进会议、不出现在参会名单；送 300 分钟免费额度、免绑卡，可选 Claude / GPT / Gemini，笔记能推到 Slack、Notion 或整个邀请名单
 regions: '[全球] Chrome桌面端；需能安装扩展并登录对应会议网页版'
 kyc_level: none

@@ -8,6 +8,9 @@ brand: Swarms Cloud
 value: $15 兑码＋$5 注册积分
 value_num: 20
 cost: 真正免费
+value_tier: low
+utility: false
+backlogged: false
 highlight: 在 Credits 里兑码 SWARMSFLASH 立得 $15 免费积分（新号另有 $5 注册积分），充值每次额外加赠 20%；Pro 前 3 个月半价至 $10/月，黑五与网一订阅户 token 免单
 regions: '[全球] Swarms Cloud（cloud.swarms.world），新老账号均可兑码，需邮箱注册'
 kyc_level: none

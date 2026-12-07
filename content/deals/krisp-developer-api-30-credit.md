@@ -8,6 +8,9 @@ brand: Krisp
 value: $30（约 166 小时语音隔离）
 value_num: 30
 cost: 真正免费
+value_tier: mid
+utility: false
+backlogged: false
 highlight: 每个新账号送 $30 免费额度、12 个月有效，所有 API 产品通用：Voice Isolation API $0.18/小时（约 166 小时）、Voice Translation API $4.00/小时（约 7.5 小时），按音频分钟计费
 regions: '[全球] 官方未写地区限制'
 kyc_level: none

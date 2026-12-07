@@ -8,6 +8,9 @@ brand: 中国电信香港 CTExcel
 value: HK$100 卡（保号 HK$50/180 天，约 $13/年）
 value_num: 13
 cost: 需要充值
+value_tier: low
+utility: false
+backlogged: false
 highlight: 无月租 +852 实体号，内地/香港/澳门共用流量，官方口径 180 天内充 HK$50 即续 180 天；2026-11 起预付卡支持 eSIM，但只限港澳版机型、且须到湾仔服务点线下办理
 regions: '[香港] +852号码；须实名（香港身份证或合格旅行证件，BN(O)除外）'
 cn_usable: 'yes'

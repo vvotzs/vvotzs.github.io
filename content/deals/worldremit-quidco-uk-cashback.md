@@ -8,6 +8,10 @@ brand: WorldRemit
 value: 最高 £50（£40 返现 + £10 券）
 value_num: 50
 cost: 需要充值
+value_tier: mid
+utility: false
+backlogged: false
+reputation: disputed
 highlight: 先从 Quidco 点进 WorldRemit 注册并完成首笔 ≥£25 汇款：汇往巴基斯坦/尼泊尔/菲律宾/加纳/津巴布韦返 £40（Premium 价，普通会员 £37.50），其他收款国只有 £20/£18.75；全程按新客再填一张推荐码，另得 £10 汇款券
 regions: '[英区] 英国（Quidco账户+英区WorldRemit新客）；返现档位由收款国决定'
 kyc_level: foreign_only

@@ -8,6 +8,9 @@ brand: Gensyn
 value: $7,250
 value_num: 7250
 cost: 真正免费
+value_tier: low
+utility: false
+backlogged: false
 highlight: 让 AI 代理为 Delphi 预测市场挖证据，按赚到的 USDC 奖励排名，前三名加 5 份反馈赏金共 $7,250
 regions: '[全球] 线上，需 Delphi 账户与钱包；受制裁地区除外'
 kyc_level: cn_ok

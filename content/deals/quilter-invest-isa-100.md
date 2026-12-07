@@ -8,6 +8,9 @@ brand: Quilter Invest
 value: £100 返现（≈$130）
 value_num: 130
 cost: 需要充值
+value_tier: high
+utility: false
+backlogged: false
 highlight: 经 TopCashback 转跳开户、开一个 stocks & shares ISA 并存入 £1,000，放满 4 个月验证期就返 £100，相当于入金 10% 的现金奖励；钱可以放低风险组合，但要承担市场波动
 regions: '[英区] 仅英国居民18+、有新ISA额度、Quilter Invest新客户'
 kyc_level: foreign_only

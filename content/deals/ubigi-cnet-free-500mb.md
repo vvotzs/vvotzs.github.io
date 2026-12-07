@@ -8,6 +8,9 @@ brand: Ubigi
 value: 500MB 全球流量（≈$2）+ 首单 10% off
 value_num: 0
 cost: 真正免费
+value_tier: low
+utility: false
+backlogged: false
 highlight: 活动已结束并转入归档：官方条款写明优惠只到 2025-09-30，2026-11-22 复核 CNET 专页与 Ubigi 的活动页都还在，但条款已过期、不再保证发放。历史内容：新注册账号免费领 500MB 全球流量（激活后 48 小时有效），首个付费套餐再打 9 折，覆盖 200+ 国家/地区、其中 60+ 有 5G；详情页保留备查，替代方案见页面顶部的同分类推荐
 regions: '[全球] 200+国家/地区，其中60+有5G；纯数据eSIM、没有号码；新账号限领一次'
 kyc_level: none

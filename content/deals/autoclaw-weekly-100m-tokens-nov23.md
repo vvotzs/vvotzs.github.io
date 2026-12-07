@@ -8,6 +8,9 @@ brand: Zhipu AutoClaw
 value: 1 亿 Tokens（1 万积分）
 value_num: 0
 cost: 真正免费
+value_tier: low
+utility: false
+backlogged: false
 highlight: 11 月 23 日 00:00–29 日 23:59（北京时间）登录 AutoClaw 即领 100M Tokens（=10,000 积分），每账号一次，29 日 23:59 统一失效；额度用于 GLM-5.3 系列内置模型，免绑卡、免订阅
 regions: '[中国区/全球] 国内用智谱账号、海外走 Z.ai 登录；额度仅限 AutoClaw 客户端内使用'
 kyc_level: cn_ok

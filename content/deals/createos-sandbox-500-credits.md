@@ -8,6 +8,9 @@ brand: CreateOS
 value: 新号500 credits（官方未公布折算）
 value_num: 0
 cost: 真正免费
+value_tier: low
+utility: false
+backlogged: false
 highlight: CreateOS Sandbox官网写明新账号送500 free credits：每台沙箱是独立内核的Firecracker微VM，按秒计vCPU与内存，出站流量不收每GB费用；免费档同时1台、滚动24小时可建10台。
 regions: '[全球] createos.sh，注册即用；机房在EU/US隔离区'
 kyc_level: none

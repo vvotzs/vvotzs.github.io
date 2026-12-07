@@ -8,6 +8,9 @@ brand: MixRoute
 value: $5（额度不过期）
 value_num: 5
 cost: 真正免费
+value_tier: low
+utility: false
+backlogged: false
 highlight: 一个 Key 打通 OpenAI、Anthropic、Google、DeepSeek、xAI、Kimi、GLM 等 250+ 模型，按各家官方价 1:1 计费、0 加价，注册送 $5 且额度不过期，免绑卡也不用先充值
 regions: '[全球] console.mixroute.ai注册即可；服务由新加坡ELITE CLOUD运营'
 kyc_level: none

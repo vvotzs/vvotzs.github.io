@@ -8,6 +8,9 @@ brand: TeleAgent（中国电信 星辰）
 value: 免费版（含云电脑，约 $8）
 value_num: 8
 cost: 真正免费
+value_tier: low
+utility: false
+backlogged: false
 highlight: 网页端登录即可用内置 Windows 云电脑（社区实测 4 核），免费体验版 0 元/月：3 个任务并行、长期记忆、安全沙箱、定时任务与技能广场
 regions: '[中国区] 中电信TeleAgent网页端/客户端；需中国手机号注册'
 kyc_level: none

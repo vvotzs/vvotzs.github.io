@@ -8,6 +8,9 @@ brand: Google Gemini API
 value: 免费层输入/输出 $0（Gemini 4 Live、Live Translate、Hydrogen）
 value_num: 10
 cost: 真正免费
+value_tier: low
+utility: false
+backlogged: false
 highlight: 官方定价页里 Gemini 4 Live（实时音视频）、Gemini 4 Live Translate（70+ 语种实时语音翻译）与 Gemini 4 Hydrogen（1M 上下文）的免费层输入输出都是 Free of charge，用 AI Studio 的 API key 直接调用
 regions: '[全球] API支持地区，不含大陆与香港'
 kyc_level: none

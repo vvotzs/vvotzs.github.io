@@ -8,6 +8,9 @@ brand: NestDaddy
 value: 免费 1,000 credits/月
 value_num: 12
 cost: 真正免费
+value_tier: low
+utility: false
+backlogged: false
 highlight: 一个 MCP 地址接进 Claude / Claude Code / Cursor / VS Code / Windsurf / n8n，就能实时网页搜索、全球突发新闻、整篇正文与论文；自有索引，按月固定价、不按搜索次数另算。
 regions: '[全球] 任何支持MCP的客户端（Claude、Claude Code、Cursor、VS Code、Windsurf、n8n等）'
 kyc_level: none

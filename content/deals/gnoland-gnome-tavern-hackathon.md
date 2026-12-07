@@ -8,6 +8,9 @@ brand: Gno.land
 value: $20,000（GNOT发放）
 value_num: 20000
 cost: 真正免费
+value_tier: low
+utility: false
+backlogged: false
 highlight: 在 Gno.land 测试网部署可运行的 realm、dApp 或工具即可参赛，16 个项目分 $20,000（GNOT 发放），持续开发还能拿等额留存奖
 regions: '[全球] 线上提交，18+；受制裁地区除外'
 kyc_level: cn_ok

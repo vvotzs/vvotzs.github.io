@@ -8,6 +8,9 @@ brand: Fidelity International
 value: £150 Amazon.co.uk 礼品卡（约 $195）
 value_num: 195
 cost: 需要充值
+value_tier: high
+utility: false
+backlogged: false
 highlight: 经推荐链接开户，用一次性 £7,000 以上开 S&S ISA、SIPP 或投资账户并通过验证，双方各得 £150 亚马逊礼品卡
 regions: '[英区] 仅英国居民18岁以上；Fidelity新客户（此前未持有其投资账户）'
 kyc_level: foreign_only

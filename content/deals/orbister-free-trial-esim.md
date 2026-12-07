@@ -8,6 +8,9 @@ brand: Orbister
 value: 500MB–1GB/24h（约$3）
 value_num: 3
 cost: 真正免费
+value_tier: low
+utility: false
+backlogged: false
 highlight: 填姓名+邮箱过 reCAPTCHA，邮箱收兑换码后在 App 安装：500MB或1GB／激活后24小时，覆盖欧洲+美洲+澳新39国，不含中国大陆及亚洲；不用绑卡，每邮箱/设备一次
 regions: '[全球] 覆盖欧洲+美洲+澳新39国；不含中国大陆及亚洲其他国家'
 cn_usable: 'no'

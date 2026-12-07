@@ -8,6 +8,9 @@ brand: Nuyek
 value: $11/年
 value_num: 11
 cost: 需要充值
+value_tier: low
+utility: false
+backlogged: false
 highlight: 1 vCPU／2GB DDR4／25GB NVMe／100Mbps／8TB 月流量，含 1 个独立 IPv4 与 /56 IPv6，美国伊利诺伊 Highland 机房，年付 $11
 regions: '[美区] 美国伊利诺伊州 Highland（普通国际线路，非中国优化）'
 kyc_level: none

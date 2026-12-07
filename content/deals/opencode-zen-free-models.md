@@ -8,6 +8,9 @@ brand: OpenCode
 value: 12款模型免费（限客户端内）
 value_num: 0
 cost: 真正免费
+value_tier: low
+utility: false
+backlogged: false
 highlight: OpenCode客户端免费模型表新增Seaglass Alpha Free：1,048,576上下文、单次最多131K输出，与Big Pickle、Tidepool Alpha、Iceman、DeepSeek V4.1 Flash Free等共12款输入输出都不计费
 regions: '[全球] 需登录OpenCode客户端；Beam Free部分国家被屏蔽'
 kyc_level: none

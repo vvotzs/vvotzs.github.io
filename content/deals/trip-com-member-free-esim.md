@@ -8,6 +8,9 @@ brand: Trip.com
 value: 1GB–24GB 免费（按等级）
 value_num: 8
 cost: 真正免费
+value_tier: low
+utility: false
+backlogged: false
 highlight: 会员权益页写明：白金会员免费领 1GB/3 天，钻石 3GB/5 天，钻石+ 两份、黑钻 8 份；在 App 里挑带会员标签的 eSIM 产品下单即 0 元
 regions: '[全球] Trip.com白金、钻石、钻石+、黑钻会员；免费包覆盖70+国家/地区'
 cn_usable: 'no'

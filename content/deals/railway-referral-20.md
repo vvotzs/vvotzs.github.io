@@ -8,6 +8,9 @@ brand: Railway
 value: $20
 value_num: 20
 cost: 需要充值
+value_tier: mid
+utility: false
+backlogged: false
 highlight: 通过现有用户的邀请链接注册 Railway，新账号可拿 $20 平台额度，相当于 Pro 计划一个月；官方客服说明这笔额度在账号升级到付费计划（Hobby / Pro）时才真正生效
 regions: '[全球] Railway新注册账号；必须先点邀请链接再注册'
 kyc_level: none

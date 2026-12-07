@@ -8,6 +8,9 @@ brand: XServer
 value: 12个月付实得15个月，约合8折
 value_num: 0
 cost: 需要充值
+value_tier: low
+utility: false
+backlogged: false
 highlight: 官网活动页实读：活动期内新规申込的 VPS／DBサーバー／L4LB／NFS 全プラン都送3个月使用期、付款金额不变；4GB/4核/50GB NVMe 12个月契约月¥2,068（1个月契约¥2,480），8GB以上另有SLA
 regions: '[日区] 日本国内机房，面向日本签约用户；价格含税'
 kyc_level: none

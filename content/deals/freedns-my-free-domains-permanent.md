@@ -8,6 +8,9 @@ brand: FreeDNS.my
 value: 永久免费（≈$10/年域名费）
 value_num: 10
 cost: 真正免费
+value_tier: low
+utility: false
+backlogged: false
 highlight: 注册免费、续费也免费、页面不插广告：kz.ci、pvf.cc、xyz.ci、us.ci、nl0.net 等16个后缀任选，人工审核约几天，进 PSL 的后缀还能直接改成自己的 NS
 regions: '[全球] 无地区限制；人工审核（通常数天），需自备要指向的 IPv4/IPv6 地址'
 kyc_level: none

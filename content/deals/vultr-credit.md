@@ -8,6 +8,9 @@ brand: Vultr
 value: $300
 value_num: 300
 cost: 免费试用
+value_tier: high
+utility: false
+backlogged: false
 highlight: 优惠码 FLY300VULTR / FLY200 / VULTRMATCH 可选，30 天内用完
 regions: '[全球] 全球30+机房（体验金限指定产品）'
 kyc_level: none

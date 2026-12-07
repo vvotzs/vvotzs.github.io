@@ -8,6 +8,9 @@ brand: WPOS
 value: 15,000credits（平时5,000，≈27次整页建站）
 value_num: 0
 cost: 真正免费
+value_tier: low
+utility: false
+backlogged: false
 highlight: WordPress里的AI agent，黑五期间新账号起步额度从5,000提到15,000，免绑卡；升级另可用FRIDAY50打5折
 regions: '[全球] 任何地区新账号；需一个自己的WordPress站点，Gutenberg/Elementor/Divi均可'
 kyc_level: none

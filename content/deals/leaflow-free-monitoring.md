@@ -8,6 +8,9 @@ brand: Leaflow
 value: $0（监控、状态页与DNS全免费）
 value_num: 5
 cost: 真正免费
+value_tier: low
+utility: true
+backlogged: false
 highlight: 官方写明主机监控、网页检查、告警、SLO与公开状态页全免费；机器不用开放入站端口，Agent主动上报，可绑自有域名发布状态页，注册免绑卡
 regions: '[全球] 官网中英文站邮箱注册，控制台在console.leaflow.net；监控Agent仅x86_64'
 kyc_level: none

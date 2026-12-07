@@ -8,6 +8,9 @@ brand: Qoder
 value: 20,000 Credits（≈$200）
 value_num: 200
 cost: 真正免费
+value_tier: high
+utility: false
+backlogged: false
 highlight: GitHub 账号满 2 年、近 90 天有公开开源活动就能申请，5–7 个工作日审核；新用户或无付费订阅的个人得 1 个月 Ultra（含 20,000 Credits），订阅期内的付费用户得 20,000 Credits 叠加包（3 个月有效），不绑卡、不要发帖拉新
 regions: '[全球] Qoder 服务支持地区的个人账号；Teams／Enterprise 席位不适用'
 kyc_level: none

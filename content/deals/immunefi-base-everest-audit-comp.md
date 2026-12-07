@@ -8,6 +8,9 @@ brand: Immunefi
 value: 最高 $250,000
 value_num: 250000
 cost: 真正免费
+value_tier: low
+utility: false
+backlogged: false
 highlight: 审计 Base 的 Everest 升级代码，找到 Critical 可解锁 $250,000 奖池，需可运行 PoC 与 KYC
 regions: '[全球] 线上审计，需 KYC；受制裁地区除外'
 kyc_level: cn_ok

@@ -8,6 +8,9 @@ brand: PNC Bank
 value: 最高 $400
 value_num: 400
 cost: 需要交易量
+value_tier: high
+utility: false
+backlogged: false
 highlight: 1/7/2027 前开 Virtual Wallet，60 天内 Spend 账户直存满 $500 得 $100；开 Virtual Wallet with Performance Select 直存满 $5,000 得 $400，达标后 60–90 天入账
 regions: '[美区] 美国居民；PNC个人支票新客（需税号与地址）'
 kyc_level: foreign_only

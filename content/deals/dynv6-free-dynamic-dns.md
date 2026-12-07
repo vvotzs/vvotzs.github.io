@@ -8,6 +8,9 @@ brand: dynv6
 value: 免费动态DNS（$0/年）
 value_num: 6
 cost: 真正免费
+value_tier: low
+utility: true
+backlogged: false
 highlight: 老牌免费 DynDNS：注册即送 dynv6.net、v6.army、v6.navy、v6.rocks 等后缀的主机名，A/AAAA 与 IPv6 前缀都能自动更新，支持 REST、DynDNS2、SSH、TSIG 多种更新方式，也能把自有域名 NS 委派过来
 regions: '[全球] 免费主机名全球可用；自有域名可NS委派'
 kyc_level: none

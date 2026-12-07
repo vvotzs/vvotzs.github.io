@@ -8,6 +8,9 @@ brand: FlexiRoam
 value: 3GB / 15 天（约 $15）
 value_num: 15
 cost: 真正免费
+value_tier: low
+utility: false
+backlogged: false
 highlight: 符合条件的 Mastercard 持卡人每年可白拿 3GB / 15 天，覆盖 150+ 国家，后续套餐再打 8 折
 regions: '[全球] 150+国家/地区、520+合作网络；资格按发卡行与卡等级（World Elite基本都有）'
 cn_usable: 'yes'

@@ -8,6 +8,9 @@ brand: Opper
 value: $0 输入/输出（原价 $0.41/$0.78 每百万 token）
 value_num: 8
 cost: 免费试用
+value_tier: low
+utility: true
+backlogged: false
 highlight: Bienenelfe 1.1（原 Kolibri 1.1，750亿参数 MoE、262K 上下文、Apache 2.0）经 Opper 网关调用，输入输出价格为 0，上线优惠免费至 2026-12-14；免绑卡注册即得 API key，用 premium 模型需先加卡，按 $0 计价不扣费。
 regions: '[全球] Opper 网关（EU 德国机房、零数据留存）；OpenAI/Anthropic/Google SDK 直接兼容'
 kyc_level: none

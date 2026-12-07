@@ -8,6 +8,9 @@ brand: True Corporation
 value: 8GB / 1 天 + 约 ฿10,000 优惠券（约 $2）
 value_num: 2
 cost: 真正免费
+value_tier: low
+utility: false
+backlogged: false
 highlight: 东盟与印度护照旅客在 aseanindiashopper.com 登记领券（截至 11/28），落地素万那普、廊曼、普吉等机场的 True dtac shop 换免费 True 5G SIM，含 8GB / 1 天流量与 ฿10,000 旅游购物券；仅泰国本地网络，不支持中国大陆漫游
 regions: '[泰国] 仅泰国本地True 5G；须在素万那普、廊曼、普吉等参与机场的True dtac shop现场领卡'
 cn_usable: 'no'

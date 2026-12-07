@@ -8,6 +8,9 @@ brand: Lindy
 value: $50 credits（7 天有效）
 value_num: 50
 cost: 免费试用
+value_tier: mid
+utility: false
+backlogged: false
 highlight: 做自动化流程与「AI 同事」的平台，Free 档直接给 $50 credits，能接 Slack、邮箱、日历、3,000+ 集成并跑定时任务；credits 7 天后到期，到期不自动转付费
 regions: '[全球] 邮箱/Google登录即可，Free档$0，无需信用卡'
 kyc_level: none

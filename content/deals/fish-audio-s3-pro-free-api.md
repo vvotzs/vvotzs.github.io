@@ -8,6 +8,9 @@ brand: Fish Audio
 value: S3 Pro 语音合成 $0（付费版 $15/百万 UTF-8 字节）
 value_num: 5
 cost: 真正免费
+value_tier: low
+utility: false
+backlogged: false
 highlight: 官方文档写明调用时 model 填 s3-pro-free，就是同一个 S3 Pro 模型按 $0 计费，在 fair-use 限额内用于测试、原型与开发；按量付费账户并发 5，不支持低延迟模式
 regions: '[全球] 官方未写地区限制'
 kyc_level: none

@@ -8,6 +8,9 @@ brand: haha SIM (3HK)
 value: HK$50 开卡含等额余额
 value_num: 6
 cost: 需要充值
+value_tier: low
+utility: true
+backlogged: false
 highlight: 丰泽卖的 3HK 网络预付卡：HK$50 一张、卡内自带 HK$50 余额，0 月租，大陆漫游收短信免费；只要每年在 App 里充一次 HK$10 就能把 +852 号码再留 365 天，且只有香港本地服务才要实名
 regions: '[香港] +852号码，3HK网络，实体卡（官方暂无eSIM）；大陆漫游收短信免费'
 cn_usable: 'yes'

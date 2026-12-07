@@ -8,6 +8,9 @@ brand: Google Cloud
 value: $300
 value_num: 0
 cost: 免费试用
+value_tier: low
+utility: false
+backlogged: false
 highlight: 新用户的 $300 试用金曾可抵 Vertex AI，2026-11-16 起不再适用
 regions: '[全球] Google Cloud免费试用支持地区'
 kyc_level: none

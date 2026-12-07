@@ -8,6 +8,9 @@ brand: Cognition / Poke
 value: 最高 $10,000（含 1 个月 Devin Max，$200/月）
 value_num: 10000
 cost: 真正免费
+value_tier: high
+utility: false
+backlogged: false
 highlight: 发短信向 Poke 讲你要做的东西，说服它给你多少免费额度；1 万个名额，额度最高 $10,000，另送一个月 Devin Max
 regions: '[全球] 能用iMessage/短信联系Poke并开通Devin的地区（结算页称无需绑卡）'
 kyc_level: none

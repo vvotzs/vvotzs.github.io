@@ -8,6 +8,9 @@ brand: Motion Prompt
 value: 免费（MIT 开源）
 value_num: 0
 cost: 真正免费
+value_tier: low
+utility: false
+backlogged: false
 highlight: 11 套共 264 个 AI 动效、运镜、UI 组件、落地页特效、光影画风与图表术语，每条带动态示例、释义与写法，支持简中/繁中/英/日/西 5 语，可复制或一键装成 Agent Skill
 regions: '[全球] 浏览器画廊直接选；也能 npx skills add 装进 Claude Code／Codex'
 kyc_level: none

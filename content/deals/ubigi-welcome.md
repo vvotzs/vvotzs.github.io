@@ -8,6 +8,9 @@ brand: Ubigi
 value: 20% off
 value_num: 10
 cost: 需要邀请条件
+value_tier: low
+utility: false
+backlogged: false
 highlight: WELCOME10 首单 9 折；走邀请链接首单可到 8 折
 regions: '[多区] 日区/美区/欧区等200+国家/地区（日区本地套餐口碑最好）'
 cn_usable: 'no'

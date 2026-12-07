@@ -8,6 +8,9 @@ brand: GitHub
 value: 免费
 value_num: 0
 cost: 真正免费
+value_tier: low
+utility: false
+backlogged: false
 highlight: 每月 2,000 次补全 + 有限 Chat/Agent 额度，不用信用卡
 regions: '[全球] GitHub账号所在地支持即可'
 kyc_level: none

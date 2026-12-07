@@ -8,6 +8,9 @@ brand: LocalPay
 value: 5GB/30天（约$15）
 value_num: 15
 cost: 真正免费
+value_tier: low
+utility: false
+backlogged: false
 highlight: 从未在 LocalPay 付过款的新客，完成证件+自拍 KYC、余额留至少$1，即可在 App 内免费领5GB／30天 eSIM，越南、印尼、菲律宾三选一，$1 不扣、纯流量无号码
 regions: '[越南/印尼/菲] 越南、印尼、菲律宾单目的地三选一，其他目的地需付费'
 cn_usable: 'no'

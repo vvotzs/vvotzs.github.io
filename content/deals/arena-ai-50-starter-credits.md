@@ -8,6 +8,9 @@ brand: Arena AI
 value: $50 新手额度
 value_num: 50
 cost: 真正免费
+value_tier: mid
+utility: false
+backlogged: false
 highlight: 注册后在设置页出现 $50.00 starter funds，不用绑卡；默认 Arena Router 可直接接进 Claude Code、Codex、OpenCode，按厂商官方价不加价
 regions: '[全球] 邮箱注册即用；开发者预览，额度限本人工作区'
 kyc_level: none

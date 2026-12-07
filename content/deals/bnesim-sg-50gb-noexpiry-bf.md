@@ -8,6 +8,9 @@ brand: BNEesim
 value: 约128元（原价183.18元，省约55元）
 value_num: 8
 cost: 需要充值
+value_tier: low
+utility: false
+backlogged: false
 highlight: 官网新加坡50GB不过期套餐183.18元，黑五码BLACK30直接7折（封顶省€10），折后约128元；纯流量无号码，买多少用到完为止不过期
 regions: '[新加坡] 新加坡本地套餐；官网按人民币/欧元计价，下单无需当地实名'
 kyc_level: none

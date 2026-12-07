@@ -8,6 +8,9 @@ brand: Railway
 value: 每月 $5 用量 / 1 vCPU / 0.5 GB 内存（$0/月，不过期）
 value_num: 5
 cost: 真正免费
+value_tier: low
+utility: true
+backlogged: false
 highlight: 官方定价页写明 Free 计划 $0/月、每月 $5 用量额度、免绑卡、不过期：1 个项目最多 3 个服务，每服务最高 1 vCPU / 0.5 GB 内存，0.5 GB 卷存储；闲置休眠、请求唤醒
 regions: '[全球] Railway新注册账号'
 kyc_level: none

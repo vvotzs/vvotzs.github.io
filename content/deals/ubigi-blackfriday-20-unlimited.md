@@ -8,6 +8,9 @@ brand: Ubigi
 value: 20%off（日本30天无限¥10,500，约省¥2,100）
 value_num: 30
 cost: 需要充值
+value_tier: low
+utility: false
+backlogged: false
 highlight: 结账前填码BLACKFRIDAY，单国或跨区Unlimited套餐一律8折；日本、美国、欧洲30天无限制标价分别¥10,500/¥10,000/¥10,000，买后6个月内落地激活都算
 regions: '[全球] Ubigi官网与App；覆盖200+目的地，仅参与活动的Unlimited套餐'
 cn_usable: 'no'

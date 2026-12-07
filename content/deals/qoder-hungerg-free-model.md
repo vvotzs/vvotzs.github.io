@@ -8,6 +8,9 @@ brand: Qoder
 value: $0（7天不限次调用）
 value_num: 15
 cost: 真正免费
+value_tier: low
+utility: false
+backlogged: false
 highlight: 官方文档写明11/23 24:00至11/30 24:00，个人用户调用匿名模型HungerG不扣Credits，Free账号与0余额也能用；不按次数计费，但设了较高的每日勤用上限，触顶当天只能换模型或等次日重置
 regions: '[全球] Qoder国际版个人账号；Teams与Enterprise不参与，HungerG只在Qoder与Qoder IDE内可选'
 kyc_level: none

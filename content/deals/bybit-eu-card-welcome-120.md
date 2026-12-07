@@ -8,6 +8,10 @@ brand: Bybit EU
 value: €120（约 $130）+ €50 订阅返还
 value_num: 130
 cost: 需要充值
+value_tier: mid
+utility: false
+backlogged: false
+reputation: disputed
 highlight: EEA 居民申请 Bybit EU 虚拟卡，30 天内充值满 €100：前 30 天合格消费 10% 返现（上限 €120）+ ChatGPT/Netflix/Spotify 等订阅 100% 返还（上限 €50）
 regions: '[欧区] 仅EEA居民（排除马耳他），需2026-08-20后获批的Bybit EU卡'
 kyc_level: foreign_only

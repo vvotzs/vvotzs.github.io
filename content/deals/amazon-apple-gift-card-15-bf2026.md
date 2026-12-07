@@ -8,6 +8,9 @@ brand: Amazon
 value: $15 Amazon礼卡（15%）
 value_num: 15
 cost: 需要充值
+value_tier: low
+utility: false
+backlogged: false
 highlight: 登录Amazon美国账号买满$100 Apple电子礼卡（Email Delivery，ACI Gift Cards LLC自营），结账输入APPLEBF2026，送$15 Amazon礼卡：$100换$115，Apple卡在美区可用于硬件、App Store、Apple Music、iCloud+
 regions: '[美区] Amazon.com美国账号；Apple礼卡仅限美国区消费'
 kyc_level: none

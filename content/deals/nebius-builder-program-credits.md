@@ -8,6 +8,9 @@ brand: Nebius
 value: $125 额度（$25 AI Cloud+$25 Token Factory+$25 Tavily+$50 Toloka）
 value_num: 125
 cost: 真正免费
+value_tier: high
+utility: true
+backlogged: false
 highlight: 官方页写明免费入会、验证邮箱即领：$25 AI Cloud按Spot价够H100跑一天，另有Token Factory推理、Tavily实时搜索与Toloka评估各一笔额度，并送$1价的NVIDIA×Nebius认证与免费课程。
 regions: '[全球] 官网填写注册表并做邮箱双重验证；不接受一次性邮箱，个人邮箱可能加审；注册按OFAC等制裁名单筛查'
 kyc_level: none

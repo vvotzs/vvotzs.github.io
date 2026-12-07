@@ -8,6 +8,9 @@ brand: povo2.0
 value: 0.1GB/24小时 + 10次24小时不限量数据（每人一次）
 value_num: 22
 cost: 真正免费
+value_tier: mid
+utility: false
+backlogged: false
 highlight: povo2.0基本料0日元、无合约无手续费，新规或他社转入时在申请页填码AUKAITEKI并在活动期内激活SIM，即送0.1GB（24小时）与10张「数据不限量24小时」促销码；eSIM也能办
 regions: '[日区] 日本本地号码/eSIM，需日本身份与地址；流量仅限日本国内使用'
 cn_usable: 'no'

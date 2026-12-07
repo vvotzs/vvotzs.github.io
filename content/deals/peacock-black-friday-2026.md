@@ -8,6 +8,9 @@ brand: Peacock
 value: $60（Select年付省，原价$89.99）
 value_num: 60
 cost: 需要充值
+value_tier: mid
+utility: false
+backlogged: false
 highlight: Peacock重回黑五：Select $2.99/月×3个月或$29.99/年（原$89.99，约66%off），Premium $8.99/月×3个月或$89.99/年（原$129.99，30%off）；11/30截止，仅限当前没在付费的用户
 regions: '[美区] 美国；当前非付费用户（过去12个月用过Peacock优惠的可能也不行），需美国支付方式'
 kyc_level: none

@@ -8,6 +8,9 @@ brand: UQ mobile
 value: 20,000 日元 au PAY 余额（≈$130）
 value_num: 130
 cost: 需要交易量
+value_tier: high
+utility: false
+backlogged: false
 highlight: 从 au / povo 以外的运营商带号转网（MNP）到 UQ mobile，只签 SIM 卡或 eSIM（不买手机），同时选「コミコミプランバリュー」或「トクトクプラン2」并加入「増量オプションⅡ」，开通次月下旬一次性到账 2 万日元 au PAY 余额，2026-09-17 起已从 1.5 万提额到 2 万并取消购物条件
 regions: '[日区] 需日本住址与本人确认；au、povo转出不在范围'
 cn_usable: 'yes'

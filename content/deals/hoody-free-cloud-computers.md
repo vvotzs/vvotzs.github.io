@@ -8,6 +8,9 @@ brand: Hoody
 value: 3 台云电脑（2 核/3GB/20GB 共享）
 value_num: 10
 cost: 真正免费
+value_tier: low
+utility: true
+backlogged: false
 highlight: 注册即得 3 台 Linux 云电脑，合计 2 核 CPU / 3GB 内存 / 20GB 存储、10Mbps 带宽，完整 root + systemd，免绑卡、无试用期限制，还带 5 个 .hoody.bot 机器人域名
 regions: '[全球] Hoody共享主机（可请求偏好区域，实际以容量与fallback为准）；不含KVM'
 kyc_level: none

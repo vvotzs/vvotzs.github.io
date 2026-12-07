@@ -8,6 +8,9 @@ brand: Grubhub
 value: $90 年费（官方称省$120）
 value_num: 90
 cost: 免费试用
+value_tier: mid
+utility: false
+backlogged: false
 highlight: 12/7 前在活动页开通 Grubhub+ 免费一年：满 $12 订单 $0 配送费、服务费更低、自取订单 5% 返 Credit；仅限首次用户或收到官方邀请的人，到期自动续费需手动取消
 regions: '[美区] 美国；Grubhub 首次用户或收到官方邮件/App 邀请的现有用户'
 kyc_level: none

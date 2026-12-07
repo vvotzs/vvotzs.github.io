@@ -8,6 +8,9 @@ brand: Dynadot
 value: 省$2.63（.com首年$8.99，原价$11.62）
 value_num: 3
 cost: 需要充值
+value_tier: low
+utility: false
+backlogged: false
 highlight: .com新注册降到$8.99、.com转入$10.49，两码均12/1 00:00 UTC截止；另有.net $7.49、.io $21.40、部分后缀$1.99与.com+.org+.net三件套$19.99
 regions: '[全球] 全球可注册，美元计价，信用卡/PayPal 均可'
 kyc_level: none

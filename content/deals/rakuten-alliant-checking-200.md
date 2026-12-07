@@ -8,6 +8,9 @@ brand: Rakuten × Alliant Credit Union
 value: $200（或 20,000 积分）
 value_num: 200
 cost: 需要充值
+value_tier: high
+utility: false
+backlogged: false
 highlight: 经 Rakuten 链接开 Alliant 支票账户：开户存 $500 + 30 天内 $500 雇主/政府直存 + 45 天内 5 笔 $10 借记消费，且第 45 天余额仍有 $1,000
 regions: '[美区] 仅Alliant新会员、18岁以上美国居民或U.S. Person；无需Illinois身份'
 kyc_level: foreign_only

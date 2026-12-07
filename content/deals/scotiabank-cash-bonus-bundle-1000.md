@@ -8,6 +8,9 @@ brand: Scotiabank
 value: 最高C$1,000（≈$715）
 value_num: 715
 cost: 需要充值
+value_tier: high
+utility: false
+backlogged: false
 highlight: 新开Ultimate/Preferred Package支票户：60天内设好工资/退休金直存并连续4个月得C$700；再开RRSP/TFSA/FHSA加C$200，申到合格信用卡并消费一笔加C$100，合计最高C$1,000
 regions: '[加区] 限加拿大居民：需加拿大地址与身份，且有工资/退休金可做直存'
 kyc_level: foreign_only

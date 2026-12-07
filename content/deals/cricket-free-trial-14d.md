@@ -8,6 +8,9 @@ brand: Cricket Wireless
 value: 3GB / 14 天（约 $15）
 value_num: 15
 cost: 真正免费
+value_tier: low
+utility: false
+backlogged: false
 highlight: 用 tryCricket App 在未锁网的 eSIM 手机上开 14 天试用，含 3GB 流量与无限美国通话短信，不打断现有套餐、不要信用卡
 regions: '[美区] 仅美国境内；需未锁网的eSIM手机'
 cn_usable: 'no'

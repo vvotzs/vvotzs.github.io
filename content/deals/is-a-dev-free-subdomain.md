@@ -8,6 +8,9 @@ brand: is-a.dev
 value: 免费二级域名（$0/年）
 value_num: 10
 cost: 真正免费
+value_tier: low
+utility: true
+backlogged: false
 highlight: Cloudflare Project Alexandria 赞助、已进 PSL 的公益后缀：A/AAAA/CNAME/MX/TXT/SRV 等记录任填，fork 仓库提 JSON PR 合并后几分钟生效，可开 Cloudflare 代理；根级名字仅限开发作品集与非商业软件项目
 regions: '[全球] GitHub账号即可，任意地区；人工审核'
 kyc_level: none

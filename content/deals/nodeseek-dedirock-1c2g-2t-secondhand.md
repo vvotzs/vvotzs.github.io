@@ -8,6 +8,9 @@ brand: DediRock
 value: ¥20 + $5 push 费（续费 $6.5/年）
 value_num: 5
 cost: 需要充值
+value_tier: low
+utility: false
+backlogged: false
 highlight: 去年黑五的 $6.5/年 机型：1 核／2GB／2TB 流量，洛杉矶 DC，联通电信延迟约 160ms、移动约 200ms（卖家实测）；明盘 20 元一台，月底到期需自行续 $6.5；DediRock 官方转移要收 5 USD 一次性 push 费
 regions: '[美区] 美国洛杉矶DC（DediRock，ColoCrossing机房）；NodeSeek交易版'
 kyc_level: none

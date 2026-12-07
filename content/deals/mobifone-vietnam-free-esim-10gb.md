@@ -8,6 +8,9 @@ brand: MobiFone
 value: 10GB / 24 小时（约 $3）
 value_num: 3
 cost: 真正免费
+value_tier: low
+utility: false
+backlogged: false
 highlight: 入境越南的外国旅客凭护照领一张免费 eSIM，落地拨 900 激活，10GB 高速用满 24 小时
 regions: '[越南] 仅限入境越南的外国旅客，一护照一张'
 cn_usable: 'no'

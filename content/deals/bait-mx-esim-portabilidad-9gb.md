@@ -8,6 +8,9 @@ brand: Bait
 value: 9GB/30天＋7款社媒无限（MXN 100）
 value_num: 9
 cost: 需要充值
+value_tier: low
+utility: false
+backlogged: false
 highlight: 把现有墨西哥号码转入Bait并充$100的「Mi Bait $100 Portabilidad」：30天9,216MB＋WhatsApp/Telegram/Messenger/Facebook/Instagram/Snapchat/X在墨西哥无限流量＋墨境内与美加通话短信；每月续$100连享12个月，续$200升36GB
 regions: '[墨区] 仅限墨西哥本地号码携号转网（原运营商不得使用Altán网络）；流量以墨西哥为主，另含少量美加漫游'
 cn_usable: 'no'

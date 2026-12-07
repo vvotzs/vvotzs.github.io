@@ -8,6 +8,9 @@ brand: Perch AI
 value: $20/月（长期免费档）
 value_num: 20
 cost: 真正免费
+value_tier: mid
+utility: false
+backlogged: false
 highlight: 官方定价页写明 Starter 档 $0，每月含 $20 托管用量；一个账号通 Web、桌面端与 CLI；可用 DeepSeek V4.1 Flash、GLM 5.3 Flash、Laguna S 2.1 与 Flock 金融套件
 regions: '[全球] 官网或 App 注册，无地区限制；Starter 用量数据默认进入其训练计划'
 kyc_level: none

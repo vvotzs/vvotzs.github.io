@@ -8,6 +8,9 @@ brand: TSB Bank
 value: £25 Amazon.co.uk 礼品卡（≈$32）
 value_num: 32
 cost: 真正免费
+value_tier: mid
+utility: false
+backlogged: false
 highlight: 不用转户、不搬直扣：从 MoneySupermarket 的指定链接开一个 TSB Spend & Save（或 Plus）账户，12/31 前刷 3 笔任意金额，£25 Amazon 礼品卡就发到邮箱；还叠加前 6 个月每月 £5 刷卡返现
 regions: '[英区] 英国居民18+，开新的Spend & Save/Spend & Save Plus活期'
 kyc_level: foreign_only

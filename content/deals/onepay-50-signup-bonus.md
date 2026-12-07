@@ -8,6 +8,9 @@ brand: OnePay
 value: $50 + $200
 value_num: 200
 cost: 需要充值
+value_tier: high
+utility: false
+backlogged: false
 highlight: 用邀请链接开 OnePay 存款账户，45 天内某自然月收到 $500 以上直存，新客得 $50、邀请人得 $200；每人最多 10 次
 regions: '[美区] 全美线上（Coastal Community Bank/Lead Bank，FDIC），需SSN或ITIN'
 kyc_level: foreign_only

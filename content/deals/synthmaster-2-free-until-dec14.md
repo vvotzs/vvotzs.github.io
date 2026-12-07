@@ -8,6 +8,9 @@ brand: KV331 Audio
 value: 完整版（原价 $49）
 value_num: 49
 cost: 真正免费
+value_tier: mid
+utility: false
+backlogged: false
 highlight: KV331 Audio 把合成器插件 SynthMaster 2 完整版免费送到 12 月 14 日，Windows、macOS 和 iOS 都能领
 regions: '[全球] 线上领取；Windows / macOS 插件，iOS 走 App Store'
 kyc_level: none

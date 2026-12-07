@@ -8,6 +8,9 @@ brand: Verizon
 value: 100GB / 30 天（约 $40）
 value_num: 40
 cost: 真正免费
+value_tier: mid
+utility: false
+backlogged: false
 highlight: 非 Verizon 用户在 eSIM 手机上可白用 30 天：无限通话短信 + 最高 100GB 4G/5G 优先流量，不要信用卡，到期自动结束
 regions: '[美区] 仅美国境内；需eSIM兼容且未锁网的手机'
 cn_usable: 'no'

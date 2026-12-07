@@ -8,6 +8,9 @@ brand: 阿里云
 value: 省约¥53（首月省¥15＋1年.CN域名省¥38）
 value_num: 7
 cost: 需要充值
+value_tier: low
+utility: false
+backlogged: false
 highlight: 阿里云万网权益中心：新客首月15元买万小智AI建站（日常30元/月），标配云资源+2000灵感值；每单再送1个.CN域名首年免费（省38元），域名权益到12/31。
 regions: '[中国区] 阿里云中国站（万网wanwang.aliyun.com），需实名账号'
 kyc_level: cn_ok

@@ -8,6 +8,9 @@ brand: GenixNode
 value: 伊斯坦布尔 4GB KVM 月付 $2.99（年付折 $2.39/月）
 value_num: 28
 cost: 需要充值
+value_tier: mid
+utility: false
+backlogged: false
 highlight: 2 核 / 4GB / 40GB NVMe / 1Gbps / 不限流量（公平使用），伊斯坦布尔 $2.99/月、年付 $28.70；KVM 全 root 可 SSH、1 个独立 IPv4，14 个地区可选
 regions: '[全球] 伊斯坦布尔$2.99；欧美加$6.19；香港/悉尼$7.63；达拉斯与新加坡缺货'
 kyc_level: none

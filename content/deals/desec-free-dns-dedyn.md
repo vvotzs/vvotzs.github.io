@@ -8,6 +8,9 @@ brand: deSEC
 value: 免费DNS托管（$0/年）
 value_num: 8
 cost: 真正免费
+value_tier: low
+utility: true
+backlogged: false
 highlight: 柏林非营利组织运营的免费权威 DNS：每个域名强制 DNSSEC、全球 Anycast、REST API 与 certbot/Terraform 集成，无付费档、记录不按条收费；但原免费二级域名 .dedyn.io 已官方暂停注册，现在只能托管自有域名
 regions: '[德区] 德国柏林公益组织；自有域名全球可用'
 kyc_level: none

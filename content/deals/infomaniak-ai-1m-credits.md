@@ -8,6 +8,9 @@ brand: Infomaniak
 value: 100 万 credits（约 1 个月试用，≈$10 待核实）
 value_num: 10
 cost: 免费试用
+value_tier: low
+utility: false
+backlogged: false
 highlight: 瑞士主权云 Infomaniak 的 AI Services 入门指引写明「100 万免费 credits，可无承诺试用一个月」，覆盖大语言模型、语音转写、图像生成，开发者还能建 API Token 调用；需要绑卡才能启用 API，用完按量计费
 regions: '[瑞士/全球] 瑞士托管；注册需信用卡，地区限制以官网为准'
 kyc_level: none

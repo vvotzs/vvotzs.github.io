@@ -8,6 +8,9 @@ brand: Robinhood UK
 value: $7–$175（期望约 $8）
 value_num: 175
 cost: 需要充值
+value_tier: low
+utility: false
+backlogged: false
 highlight: 英国新客开户并存 £1，即可从 26 只美股里挑一只碎股，面值 $7–$175；官方概率表显示 96% 的人拿到 $7–$8
 regions: '[英区] 仅限英国居民（Robinhood U.K. Ltd），需英国住址与银行账户'
 kyc_level: foreign_only

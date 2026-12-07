@@ -8,6 +8,9 @@ brand: Vodafone Samoa
 value: 最高 25GB 赠送流量（2 天有效）
 value_num: 6
 cost: 需要充值
+value_tier: low
+utility: false
+backlogged: false
 highlight: 每周二通过 Ding 给 Vodafone Samoa 预付号充 $10 以上，自动加送 5 / 10 / 25GB，充值本金照常到账
 regions: '[萨摩亚] 仅Vodafone Samoa预付号码；充值渠道限Ding'
 cn_usable: 'no'

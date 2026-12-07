@@ -8,6 +8,9 @@ brand: A1 Hrvatska
 value: €3 开卡（€3 返话费）；年保号约 €8
 value_num: 8
 cost: 需要充值
+value_tier: low
+utility: true
+backlogged: false
 highlight: 官网 SIM-promo 页线上买 eSIM €3，二维码与号码邮件直达，€3 作为话费返还；充值 2–14 € 续 92 天、50–100 € 续 360 天，到期后还有 270 天只收短信的补救期
 regions: '[克区] +385号码，可全程线上开卡；中国大陆漫游伙伴China Mobile/Unicom'
 cn_usable: 'yes'

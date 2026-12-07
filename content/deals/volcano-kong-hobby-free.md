@@ -8,6 +8,9 @@ brand: Volcano
 value: $0 免费档（1GB Postgres、512MB 存储、10万次调用/月）
 value_num: 5
 cost: 真正免费
+value_tier: low
+utility: false
+backlogged: false
 highlight: Kong 的 agent 云：函数、Next.js 前端、durable functions、代码沙箱、分支式 Postgres、Auth、对象存储与实时消息全在一个项目里；Hobby $0 免绑卡，额度用尽只暂停、不扣费
 regions: '[全球] volcano.dev 官网或 CLI 注册；免费档免绑卡，无地区限制'
 kyc_level: none

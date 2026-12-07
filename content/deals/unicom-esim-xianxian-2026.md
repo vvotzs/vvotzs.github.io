@@ -8,6 +8,9 @@ brand: 中国联通
 value: 100GB 国内流量 / 300 元漫游券（约 ¥300）
 value_num: 42
 cost: 真正免费
+value_tier: mid
+utility: false
+backlogged: false
 highlight: 办理联通 eSIM（新开、实体卡转 eSIM、携号转网）后 30 天内可领权益：联通统一供应机型可选国内流量（100GB 档）或境外 eSIM 流量、国际漫游券；自购机可二选一
 regions: '[中国区] 中国大陆（联通号码+支持eSIM的国行手机，线下自有营业厅或联通App）'
 cn_usable: 'yes'

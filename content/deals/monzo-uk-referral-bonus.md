@@ -8,6 +8,9 @@ brand: Monzo
 value: £5–£50
 value_num: 5
 cost: 需要邀请条件
+value_tier: low
+utility: false
+backlogged: false
 highlight: 先填手机号再开户、存钱并刷一笔实体卡，双方各得奖励；金额看邀请批次，£5–£50 不等
 regions: '[英区] 英国居民16岁以上、从未开过Monzo任何账户（个人或企业）'
 kyc_level: foreign_only

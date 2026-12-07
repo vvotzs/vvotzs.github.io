@@ -8,6 +8,9 @@ brand: Wanderly
 value: 500MB / 7 天（部分目的地 1 天或 100MB，约 $2）
 value_num: 2
 cost: 真正免费
+value_tier: low
+utility: false
+backlogged: false
 highlight: 新用户在 Wanderly App 里选 1 个目的地就能领 500MB / 7 天（中国大陆、香港、日韩、新马泰、美英等 24 地）；领取时要在 Stripe 页做一次性验卡，不扣费、不开订阅
 regions: '[全球] 103个免费目的地分三档，含中国大陆、香港、日韩、新马泰、美英等'
 cn_usable: 'yes'

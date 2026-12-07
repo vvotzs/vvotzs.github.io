@@ -8,6 +8,9 @@ brand: Talkmobile
 value: 省 £17.94（约 $23）
 value_num: 23
 cost: 需要充值
+value_tier: mid
+utility: false
+backlogged: false
 highlight: Vodafone 旗下的 Talkmobile 把 150GB 12 个月合约的前 3 个月打到半价 £5.97，含无限通话短信与 47 国 EU 漫游；100GB 档更便宜，前 3 个月 £4.98
 regions: '[英区] 英国地址与英国银行卡；需新开12个月合约并过信用检查'
 cn_usable: 'no'

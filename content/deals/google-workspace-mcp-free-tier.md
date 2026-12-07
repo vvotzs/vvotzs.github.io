@@ -8,6 +8,9 @@ brand: Google Workspace
 value: 每项目每应用每日5,000次（8款合计最高4万次/日）
 value_num: 0
 cost: 真正免费
+value_tier: low
+utility: false
+backlogged: false
 highlight: MCP 服务器与命令行 gwscli 于 2026-11-24 转正式版；Standard 档不要结算账号、不要信用卡，8 款 GA 应用各 5,000 次/天，超了只限流不出账
 regions: '[全球] 面向所有 Workspace 客户与开发者；个人 Google 账号即可，Standard 档不要求 Cloud 结算账号'
 kyc_level: none

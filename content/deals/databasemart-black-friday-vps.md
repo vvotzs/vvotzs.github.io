@@ -8,6 +8,9 @@ brand: Database Mart
 value: $0.99/月起
 value_num: 0
 cost: 需要充值
+value_tier: low
+utility: false
+backlogged: false
 highlight: 网络星期一到 12/5 23:59（美中时间）：Lite Linux VPS 1 核/1GB/30GB/50Mbps 不限流量 $0.99/月（须 36 个月一次付清 $35.64），Lite 独立服务器 E3-1220 $19.60/月、8 核 E5-2670 $39.50/月、GPU P1000 服务器 $33.30/月，折扣锁终身价
 regions: '[全球] Database Mart官网（美国机房），支持Visa/Mastercard/Amex/PayPal等'
 kyc_level: none

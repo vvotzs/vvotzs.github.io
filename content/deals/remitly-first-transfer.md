@@ -8,6 +8,9 @@ brand: Remitly
 value: $20
 value_num: 20
 cost: 需要邀请条件
+value_tier: mid
+utility: false
+backlogged: false
 highlight: 新客首笔 $40 以上汇款立减 $20，邀请人每次返 $20
 regions: '[多区] 美区/加拿大/英区/欧盟/澳洲等发送国，各区首笔门槛不同'
 kyc_level: foreign_only

@@ -8,6 +8,9 @@ brand: X Money
 value: 最高$50返现
 value_num: 50
 cost: 需要交易量
+value_tier: mid
+utility: false
+backlogged: false
 highlight: 11/23–11/30用X Card实体卡或虚拟卡在指定MCC商户消费，前$1,000返5%封顶$50，无需工资直存，比平时1–3%多2个点
 regions: '[美区] 仅美国居民；指定MCC：百货综合零售、电子、服饰鞋包、家居、运动玩具礼品、美妆宠物'
 kyc_level: foreign_only

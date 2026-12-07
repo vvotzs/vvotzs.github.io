@@ -8,6 +8,9 @@ brand: Firmable
 value: $250（1,000 credits）
 value_num: 250
 cost: 免费试用
+value_tier: high
+utility: true
+backlogged: false
 highlight: 开发者账号在发布周内创建可得 $250 免费额度＝1,000 credits（1 credit=$0.25，一个公司/人物档案扣 1 credit）；之后新账号 $100，每月另送 40 credits（$10）当月清零。
 regions: '[全球] Firmable API 与 MCP server；额度为 API 专用池，与 App 席位额度不互通'
 kyc_level: none

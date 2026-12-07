@@ -8,6 +8,9 @@ brand: Movistar
 value: 每条线路每年 7 或 10 天无限流量
 value_num: 10
 cost: 需要充值
+value_tier: low
+utility: false
+backlogged: false
 highlight: 2026-12-03 起，Movistar 部分 miMovistar 融合套餐客户的每条移动线路，每年送一份 eSimFLAG 旅行 eSIM 券：7 或 10 天无限数据，170+ 目的地，落地自动生效，不用换实体卡
 regions: '[西区] 需miMovistar融合套餐；170+目的地'
 cn_usable: 'no'

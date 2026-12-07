@@ -8,6 +8,9 @@ brand: AI21 Labs
 value: $10 API额度
 value_num: 10
 cost: 免费试用
+value_tier: low
+utility: false
+backlogged: false
 highlight: 注册AI21 Studio即得$10额度、7天内用完，免绑卡；Jamba Mini输入$0.2/百万token，$10约合5,000万输入token的测试量
 regions: '[全球] 线上邮箱注册，官方未列地区限制'
 kyc_level: none

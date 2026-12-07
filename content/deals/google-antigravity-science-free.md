@@ -8,6 +8,9 @@ brand: Google Antigravity
 value: 6 个月 Antigravity 最高用量档 + Gemini 4 Argon（付费档约 $250/月）
 value_num: 300
 cost: 真正免费
+value_tier: high
+utility: false
+backlogged: false
 highlight: Google 在 Gemini 4 Argon 发布时宣布：给 1 万名科研人员 6 个月的 Antigravity 最高用量档和 Gemini 4 Argon，全部免费；提交兴趣表时用的那个 Google 账号会被升级，个人 Gmail 或学校 Workspace 账号都行，10 月 13 日起滚动审核
 regions: '[全球] 高校、学位授予机构、非营利研究所与国家实验室的非商业科研人员'
 kyc_level: none

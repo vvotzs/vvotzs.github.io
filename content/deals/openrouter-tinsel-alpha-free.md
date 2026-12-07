@@ -8,6 +8,9 @@ brand: OpenRouter
 value: 免费调用（输入/输出 $0，100 万上下文）
 value_num: 10
 cost: 真正免费
+value_tier: low
+utility: false
+backlogged: false
 highlight: OpenRouter 12/4 上架的匿名模型 Tinsel Alpha：输入输出都 $0、100 万上下文，主打高频改代码与工具调用，随时可能下架
 regions: '[全球]openrouter.ai，中国大陆IP被拒（第三方实测）'
 kyc_level: none

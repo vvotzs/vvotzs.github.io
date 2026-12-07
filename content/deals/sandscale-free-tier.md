@@ -8,6 +8,9 @@ brand: Sandscale
 value: $0（100 vCPU·小时/月）
 value_num: 0
 cost: 真正免费
+value_tier: low
+utility: false
+backlogged: false
 highlight: 给 AI 编码代理跑代码的 Firecracker microVM 沙箱：免费层每月 100 唤醒 vCPU·小时、同时 3 台、5GB 存储、单机最大 2 vCPU，暂停与空闲不计费，无需绑卡
 regions: '[全球] 在线注册；按「唤醒时长」计费，暂停/空闲不计，区域以平台实际可用区为准'
 kyc_level: none

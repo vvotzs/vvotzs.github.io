@@ -8,6 +8,9 @@ brand: YouTrip
 value: 10GB eSIM（约 $12，需先充 A$100）
 value_num: 12
 cost: 需要充值
+value_tier: low
+utility: false
+backlogged: false
 highlight: 澳洲 YouTrip 账户专享：两批各 100 份 10GB 免费 eSIM——亚太批 11/30 15:00–12/06 23:59 AEST，欧洲批 12/07 15:00–12/13 23:59 AEST；在 App 活动页点 Join Now 并单笔充值至少 A$100，按动作完成时间戳先到先得，全程一人一张，60 天内要激活；同期在 App 内买 eSIM 另有最高 40% off（11/16–2027/01/31）。
 regions: '[澳区] 仅限澳洲 YouTrip 账户；免费的是 10GB 亚太或欧洲套餐，只限海外使用，不能连澳洲本地网络'
 cn_usable: 'no'

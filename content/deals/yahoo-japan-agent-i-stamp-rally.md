@@ -8,6 +8,9 @@ brand: Yahoo! JAPAN
 value: 最高 550 円 PayPay（约 $3.6）
 value_num: 4
 cost: 真正免费
+value_tier: low
+utility: false
+backlogged: false
 highlight: 用 Yahoo! JAPAN ID 登录，从活动页按钮进 Agent i 各页面做 10 个任务集章；1/3/5/7/9 枚各抽一次（最多 5 次：一等 500 円×200 本、二等 10 円×2 万、三等 1 円×20 万），集满 10 枚再领完走 50 円（先到 2 万名）。
 regions: '[日区] 仅限居住在日本、持Yahoo! JAPAN ID的用户'
 kyc_level: foreign_only

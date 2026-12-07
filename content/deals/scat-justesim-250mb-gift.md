@@ -8,6 +8,9 @@ brand: Just eSIM
 value: 250MB免费流量
 value_num: 0
 cost: 真正免费
+value_tier: low
+utility: false
+backlogged: false
 highlight: 哈萨克斯坦 SCAT 航空官网的乘客礼包：从官网按钮进入 Just eSIM 网页版登录即可领一张带 250MB 免费流量的 eSIM，覆盖 160 多个国家，之后按目的地在 App 里买套餐
 regions: '[全球] SCAT 航空官网活动入口（Just eSIM 网页版）；Just eSIM 覆盖 160 多个国家'
 kyc_level: none

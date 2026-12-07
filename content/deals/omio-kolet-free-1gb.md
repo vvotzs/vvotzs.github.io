@@ -8,6 +8,9 @@ brand: Kolet
 value: 1GB（约 $5）
 value_num: 5
 cost: 真正免费
+value_tier: low
+utility: false
+backlogged: false
 highlight: 在 Omio 订火车、大巴或机票，订单完成后自动触发 1GB 免费 Kolet 流量，邮件或「管理预订」里领取，多国行程一张 eSIM 通吃
 regions: '[全球] Omio覆盖的46个国家/地区；eSIM覆盖190+目的地，一票一领'
 cn_usable: 'yes'

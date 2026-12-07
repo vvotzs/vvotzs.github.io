@@ -8,6 +8,9 @@ brand: box by Simular
 value: 5,000 credits（≈$5，约 50 小时）
 value_num: 5
 cost: 真正免费
+value_tier: low
+utility: false
+backlogged: false
 highlight: 注册即得 5,000 credits（1,000 credits = $1），给 AI 一台真实云端 Linux 桌面：能开浏览器、点按、读屏、跑命令
 regions: '[全球] 在线注册；通过远程MCP接入Claude、ChatGPT、Cursor、Codex等客户端'
 kyc_level: none

@@ -8,6 +8,10 @@ brand: Nubank
 value: 5GB+无限本地通话（约$10）
 value_num: 10
 cost: 免费试用
+value_tier: low
+utility: false
+backlogged: false
+reputation: disputed
 highlight: Nubank 自家 MVNO「NuCel」10 天免费试用：5GB 流量、WhatsApp 不计流量、巴西本地固话手机无限通话、1,100 条短信，App 内直接开 eSIM，用临时号码不换号
 regions: '[巴西] 仅 Nubank 客户（2026-11 起向 Ultravioleta 客户发邮件邀请）；巴西本地号码，仅限巴西境内使用'
 cn_usable: 'no'

@@ -8,6 +8,9 @@ brand: Zalando Plus
 value: 最高约 €60（Spotify 3 个月 + Duolingo 2 个月起）
 value_num: 60
 cost: 真正免费
+value_tier: mid
+utility: false
+backlogged: false
 highlight: Zalando Plus 会员本身免费加入，再在「Partner-Vorteile」领 Spotify Premium（按等级 3–5 个月）与 Super Duolingo（2–4 个月），不用买东西
 regions: '[欧区17国] 奥地利、德国、瑞士、意大利、西班牙、法国、荷兰、北欧等17个Plus市场'
 kyc_level: none

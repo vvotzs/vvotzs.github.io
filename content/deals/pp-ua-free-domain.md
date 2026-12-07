@@ -8,6 +8,9 @@ brand: pp.ua
 value: 免费域名（$0/年）
 value_num: 12
 cost: 真正免费
+value_tier: low
+utility: false
+backlogged: false
 highlight: .pp.ua 自 2008 年起就是免费域名区：注册与每年续期都是 0 元，3–63 位，可用拉丁／西里尔字母甚至 emoji；注册后 5 天内要用注册手机号的短信（或 Telegram 里找 @ppuabot）激活，否则域名被删；不自动续费，只能在到期前 60 天内手动续一年；同一手机号每 30 天最多 3 个；Whois 公开、不能隐藏；NS 可自定义，能直接接 Cloudflare。
 regions: '[全球] 乌克兰 .pp.ua 域名区；乌克兰公民与企业、其他国家的居民都能注册'
 kyc_level: none

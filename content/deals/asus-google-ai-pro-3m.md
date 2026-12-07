@@ -8,6 +8,9 @@ brand: ASUS × Google
 value: $59.97（3 × $19.99）
 value_num: 60
 cost: 免费试用
+value_tier: mid
+utility: false
+backlogged: false
 highlight: 在指定 ASUS/ROG 笔记本上用 MyASUS 或 Armoury Crate 绑定机身 S/N 与 Check Number，可领 3 个月 Google AI Pro（5TB 云盘）或 AI Plus（400GB）；需绑卡，到期按 $19.99/月自动续费
 regions: '[全球] 仅限购机所在国家/地区（须已开通 Google AI，AI Pro 159 国、AI Plus 168 国）；中国大陆不适用'
 kyc_level: none

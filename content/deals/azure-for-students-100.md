@@ -8,6 +8,9 @@ brand: Microsoft Azure
 value: $100 额度（12 个月）
 value_num: 100
 cost: 真正免费
+value_tier: high
+utility: false
+backlogged: false
 highlight: 在校生用学校邮箱注册即得 $100 额度（12 个月内用完）+ 20 多项热门服务 12 个月免费 + 65 项永久免费，全程不用绑卡
 regions: '[全球] 全日制在校大学生，用学校邮箱完成学生验证'
 kyc_level: cn_ok

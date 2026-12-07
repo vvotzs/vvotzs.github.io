@@ -8,6 +8,9 @@ brand: ベリーeSIM
 value: ¥700（约 $4.7）购机券
 value_num: 5
 cost: 需要充值
+value_tier: low
+utility: true
+backlogged: false
 highlight: JAL 里程会员专属：在 JAL 网站进活动页登记，收到 700 円券码，买 200+ 国旅行 eSIM 时直接抵 700 円；先到 10,000 名，登记到 12/18
 regions: '[日区] JMB 会员；eSIM 覆盖 200+ 国家与地区，纯流量、落地激活'
 kyc_level: cn_ok_extra

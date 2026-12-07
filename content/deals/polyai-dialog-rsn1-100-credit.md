@@ -8,6 +8,9 @@ brand: PolyAI
 value: $100 API额度（原$20）
 value_num: 100
 cost: 免费试用
+value_tier: high
+utility: false
+backlogged: false
 highlight: 音频原生对话模型Dialog-RSN-1：新账号注册额度从$20提到$100，12月1日前注册都给；同期语音输出不计费，未绑卡2路并发、绑卡后10路
 regions: '[全球] 邮箱注册，官方未写地区限制'
 kyc_level: none

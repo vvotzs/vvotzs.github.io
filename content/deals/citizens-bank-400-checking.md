@@ -8,6 +8,9 @@ brand: Citizens Bank
 value: $400
 value_num: 400
 cost: 需要交易量
+value_tier: high
+utility: false
+backlogged: false
 highlight: 线上开首个个人支票账户，60 天内有一笔 $1,000 以上的合格直存即得 $400；限 CT、DC、DE、FL、MA、MD、MI、NH、NJ、NY、OH、PA、RI、VA、VT 等州
 regions: '[美区] 仅所列15州/特区（CT/DC/DE/FL/MA/MD/MI/NH/NJ/NY/OH/PA/RI/VA/VT），需SSN/ITIN'
 kyc_level: foreign_only

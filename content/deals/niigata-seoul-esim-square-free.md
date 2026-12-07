@@ -8,6 +8,9 @@ brand: eSIM square
 value: 韩国无限流量eSIM 最长5天
 value_num: 0
 cost: 需要交易量
+value_tier: low
+utility: false
+backlogged: false
 highlight: 2026-10-25 至 2027-03-27 往返搭乘新潟＝首尔（仁川）线的乘客，出发当天在新潟机场大韩航空柜台说明即可领 eSIM square 免费券：无限流量、附韩国本地号码、最多用 5 天，先到先得 1,000 名；另有 Uber 3 万韩元券
 regions: '[日区] 新潟机场出发、往返新潟＝首尔（仁川）线的乘客；eSIM 在韩国使用'
 kyc_level: none

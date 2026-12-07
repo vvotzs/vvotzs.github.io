@@ -8,6 +8,9 @@ brand: Qualia
 value: 50 compute credits（创始人称 50 GPU 小时）
 value_num: 0
 cost: 真正免费
+value_tier: low
+utility: true
+backlogged: false
 highlight: 官网 Free 档横幅：新账号 +50 compute credits，领取后 24 小时内用掉；活动到美东 12-02 13:00（= 12-03 02:00 新加坡时间）关闭
 regions: '[全球] 线上注册，美东 12-02 13:00 截止；部分流程可能要非 +86 手机号'
 kyc_level: none

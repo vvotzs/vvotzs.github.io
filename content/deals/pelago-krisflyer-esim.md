@@ -8,6 +8,9 @@ brand: Pelago
 value: 2GB / 3 天（约 $10）
 value_num: 10
 cost: 真正免费
+value_tier: low
+utility: false
+backlogged: false
 highlight: 新航集团乘客专属：KrisFlyer 会员在 Pelago App 用码 PELAGOESIM，免费领 2GB / 3 天全球 eSIM，覆盖 118 个国家/地区
 regions: '[全球] 118个目的地（Pelago全球漫游eSIM覆盖）；需新航或酷航未出行航班'
 cn_usable: 'no'

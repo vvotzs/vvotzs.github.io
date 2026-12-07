@@ -8,6 +8,9 @@ brand: deAPI
 value: $5（赠金 30 天内有效）
 value_num: 5
 cost: 真正免费
+value_tier: low
+utility: false
+backlogged: false
 highlight: 不填卡注册即到 $5，单个 OpenAI 风格 Key 覆盖 FLUX.1 Schnell、Qwen Image、LTX 2.3、MiniMax H3、Kokoro、Whisper 等 100+ 开源模型的图像、视频、TTS、转写、OCR、向量化接口，适合先把整条生成流水线跑通
 regions: '[全球] 任何可访问deapi.ai的地区；Basic层无需绑卡即可调用全部端点'
 kyc_level: none

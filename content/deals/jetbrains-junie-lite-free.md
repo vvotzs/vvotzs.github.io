@@ -8,6 +8,9 @@ brand: JetBrains
 value: 免费、近乎不限量（$0）
 value_num: 20
 cost: 真正免费
+value_tier: mid
+utility: false
+backlogged: false
 highlight: 不是试用、没有倒计时：免费 JetBrains 账号也能在 Air 与 Junie CLI 里用，首次请求自动开通，连卡都不用绑
 regions: '[全球] 任意JetBrains账号（免费账号、AI Pro、AI Ultimate），在Air与Junie CLI中可用'
 kyc_level: none

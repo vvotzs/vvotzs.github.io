@@ -8,6 +8,9 @@ brand: LynxOffice
 value: 免费原生 Office 套件（$0）
 value_num: 0
 cost: 真正免费
+value_tier: low
+utility: false
+backlogged: false
 highlight: KDAN 出品的原生办公套件，macOS 13+/Windows 10 1809+，免注册、免订阅；Word/Excel/PPT/PDF/Markdown/图片都能原地编辑保存，内置 22 个本地 MCP 工具，可让 Claude Desktop、Claude Code、Codex CLI 直接读写本机文档，AI 与 OCR 全在设备上跑
 regions: '[全球] macOS 13 Ventura+（Apple 芯片与 Intel）或 Windows 10 1809+ 64 位；界面支持 40 种语言'
 kyc_level: none

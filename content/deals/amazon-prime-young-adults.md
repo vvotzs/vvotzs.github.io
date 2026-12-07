@@ -8,6 +8,9 @@ brand: Amazon
 value: 6 个月免费（≈$90）
 value_num: 90
 cost: 免费试用
+value_tier: mid
+utility: false
+backlogged: false
 highlight: 18–24 岁或在校学生可 0 元试用 Prime 6 个月，含 Prime Video、免运费与专属折扣；之后半价 $7.49/月
 regions: '[美区] Amazon.com美国站；18–24岁或两年/四年制高校在读学生'
 kyc_level: foreign_only

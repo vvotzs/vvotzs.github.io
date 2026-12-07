@@ -8,6 +8,9 @@ brand: Zilch
 value: £10（约 $13）
 value_num: 13
 cost: 需要邀请条件
+value_tier: low
+utility: false
+backlogged: false
 highlight: 官方活动条款把推荐奖翻倍到£10：11/13 13:00至11/30 12:00之间分享邀请链接，好友用链接注册并通过审核，双方各得£10 Rewards，成功后次日到账，推荐次数不限
 regions: '[英区] 英国居民，需本地信用记录'
 kyc_level: foreign_only

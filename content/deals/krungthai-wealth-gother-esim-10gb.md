@@ -8,6 +8,9 @@ brand: Krungthai Bank
 value: 10GB×1–2张（约$30–60）
 value_num: 30
 cost: 需要邀请条件
+value_tier: mid
+utility: false
+backlogged: false
 highlight: Krungthai WEALTH 客户经 Gother 预订行程并用 KTC-Krungthai 联名卡付款，可在 Krungthai NEXT 免费领 10GB/7天 eSIM，ICONIC 与 PRECIOUS+ 各 1 张、PRIVATE BANKING VISA INFINITE 2 张，限日本/中国/韩国/香港/台湾使用
 regions: '[泰国] 仅 Krungthai WEALTH 资产达标客户 + 指定 KTC 联名卡；eSIM 只能在日本、中国、韩国、香港、台湾使用'
 cn_usable: 'yes'

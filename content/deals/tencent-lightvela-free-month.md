@@ -8,6 +8,9 @@ brand: 腾讯 LightVela
 value: 首月免费（原价 ¥68/月）：2 核 8G / 50G 云主机 + 4500 AI 积分 + 5 个 Bot
 value_num: 10
 cost: 免费试用
+value_tier: low
+utility: false
+backlogged: false
 highlight: 腾讯轻量云团队的云端 AI 助理 LightVela（基于 Hermes Agent）：7×24 在线，可接微信 / QQ / 企业微信 / 飞书 / 钉钉；新用户首单免费 1 个月「启航 AI」套餐——2 核 CPU、8G 内存、50G 存储、每月 4500 AI 积分、5 个 Bot，到期不自动扣款
 regions: '[中国区] 中国站需大陆身份证实名；国际站免费试用页也列了同款'
 kyc_level: cn_ok

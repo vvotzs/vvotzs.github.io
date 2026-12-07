@@ -8,6 +8,9 @@ brand: TravelKon
 value: 单款5折（日本不限量3天A$9.50、欧洲25GB A$12.50），其余7折
 value_num: 15
 cost: 需要充值
+value_tier: low
+utility: false
+backlogged: false
 highlight: 11/26–11/30 每天一款 5 折：越南 Viettel 5GB/天 7天A$9.50、日本 KDDI 不限量3天A$9.50、Orange 全球180+国30天A$29.50、欧洲 Llamaya 25GB A$12.50、东南亚5国300GB A$22.50；其余全站7折，结账自动减，票券购买后6个月内激活
 regions: '[全球] 澳洲 TravelKon 官网与App，按澳元计价；5款特价限当日，其余全站7折'
 kyc_level: none

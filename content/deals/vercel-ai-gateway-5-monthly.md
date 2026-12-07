@@ -8,6 +8,9 @@ brand: Vercel
 value: $5 / 30 天（≈$60/年）
 value_num: 60
 cost: 真正免费
+value_tier: mid
+utility: false
+backlogged: false
 highlight: 注册 Vercel 就有，每 30 天自动刷新 $5，换 OpenAI / Anthropic / Google 等模型只改字符串；买过 credits 后这个额度就没了
 regions: '[全球] 每个Vercel团队账号；免费层只覆盖部分模型'
 kyc_level: none

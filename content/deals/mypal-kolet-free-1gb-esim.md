@@ -8,6 +8,9 @@ brand: Philippine Airlines
 value: 1GB / 48 小时（约 $4）
 value_num: 4
 cost: 真正免费
+value_tier: low
+utility: false
+backlogged: false
 highlight: 持有菲航国际航班订单就能免费领 1GB 全球 eSIM（48 小时），Kolet 一张 eSIM 覆盖 190 国，官方覆盖表里中国大陆走中国移动 / 联通 / 电信 5G，可在大陆直接漫游上网
 regions: '[菲律宾/全球] 面向所有菲航国际航班旅客；Kolet覆盖190国，含中国大陆漫游'
 cn_usable: 'yes'

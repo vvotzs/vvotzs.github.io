@@ -8,6 +8,9 @@ brand: Keepgo
 value: 100MB / 7 天
 value_num: 1
 cost: 真正免费
+value_tier: low
+utility: false
+backlogged: false
 highlight: 新用户在 App 里下 $0 试用单，100MB 用 7 天，之后充值同一张卡流量不过期
 regions: '[全球] 150+国家/500+网络；试用按套餐分（Chitra美国、Corvus 30+欧洲国）'
 cn_usable: 'no'

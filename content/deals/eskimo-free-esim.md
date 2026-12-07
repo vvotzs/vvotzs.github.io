@@ -8,6 +8,9 @@ brand: Eskimo
 value: 250MB（约$2）
 value_num: 2
 cost: 真正免费
+value_tier: low
+utility: false
+backlogged: false
 highlight: 注册时在「推荐或礼品代码」填FREE250MB，免费拿250MB全球流量，覆盖126个国家/地区，不过期、不要信用卡
 regions: '[全球] 126+国家/地区（含日本、中国、美国、意大利、泰国等）；仅限新用户'
 cn_usable: 'yes'

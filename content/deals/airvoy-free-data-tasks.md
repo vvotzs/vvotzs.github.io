@@ -8,6 +8,9 @@ brand: Airvoy
 value: 任务换流量（不限次数，约 $5）
 value_num: 5
 cost: 真正免费
+value_tier: low
+utility: false
+backlogged: false
 highlight: 用 WhatsApp 或短信号码注册、不绑卡，做图片/视频/语音对比任务换数据块，余额不过期也不用一次用完
 regions: '[全球] 190+ 国；少数数据批发价极高的国家不开免费档'
 kyc_level: none

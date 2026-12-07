@@ -8,6 +8,9 @@ brand: Hark
 value: 免费（全功能）
 value_num: 10
 cost: 真正免费
+value_tier: low
+utility: false
+backlogged: false
 highlight: Hark Labs（Brett Adcock 创立）的个人 AI 代理：Hark Pro 全功能永久免费、无广告，Web / iOS / Android / Mac 通用；自带 Handoff 云端虚拟电脑（真实浏览器＋文件系统＋终端，可同时开 6 个浏览器），自己登录网站下单、填表、管邮件日程、做 Mini App。
 regions: '[美/英/欧区] 美国、英国与27个欧盟国家已上架（App Store免费下载、无需邀请码）'
 kyc_level: cn_ok_extra

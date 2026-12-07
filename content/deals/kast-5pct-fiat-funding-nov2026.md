@@ -8,6 +8,10 @@ brand: KAST
 value: $15（5% 返现上限）
 value_num: 15
 cost: 需要充值
+value_tier: low
+utility: false
+backlogged: false
+reputation: disputed
 highlight: 2026-11-18 00:00 UTC 至 12-09 23:59 UTC，新注册用户或受邀老用户把法币汇进 KAST，合计入金返 5%，每人一次、上限 $15（BRL Pix／COP Bre-B／ARS 渠道上限 $10）；奖池 $50,000，用完提前结束
 regions: '[全球] KAST支持地区：EUR SEPA、GBP Faster Payments、USD ACH/FedNow、BRL Pix等'
 kyc_level: cn_ok_extra

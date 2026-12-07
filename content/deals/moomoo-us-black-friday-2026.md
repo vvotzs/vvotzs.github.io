@@ -8,6 +8,9 @@ brand: Moomoo
 value: $50 礼卡 + 最高 $300 交易券 + 最高 $1,000 股票 + 8.1% 年化
 value_num: 50
 cost: 需要充值
+value_tier: low
+utility: false
+backlogged: false
 highlight: 11-30 前首次入金即送 $50 亚马逊礼卡与最高 $300 交易现金券（11 月限定），原有最高 $1,000 Anthropic 股票、8.1% 年化（前 2 个月、上限 2 万美元）、1 年 Moomoo Engine 会员全部照旧叠加
 regions: '[美区] 美国居民（持SSN、18+）；马来西亚/新加坡/加拿大/澳洲/日本走各自链接'
 kyc_level: foreign_only

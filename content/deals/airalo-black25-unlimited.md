@@ -8,6 +8,9 @@ brand: Airalo
 value: 25% off Unlimited
 value_num: 25
 cost: 需要充值
+value_tier: low
+utility: false
+backlogged: false
 highlight: 结账输入 BLACK25，Airalo 全部 Unlimited 流量套餐 7.5 折，新老客户都能用，买完 365 天内再激活也有效
 regions: '[全球] 150+国家/地区的Unlimited套餐（官方列出英美日马泰、土耳其、埃及、沙特等）'
 kyc_level: none

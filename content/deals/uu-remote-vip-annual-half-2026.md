@@ -8,6 +8,9 @@ brand: 网易 UU 远程
 value: 省 ¥119（年卡折后 ¥119）
 value_num: 119
 cost: 需要充值
+value_tier: high
+utility: false
+backlogged: false
 highlight: 12/1 前注册的账号可在客户端「消息中心」领年卡五折券：VIP 年卡 ¥238 折后 ¥119（约 ¥9.9/月），基础远控继续免费不限时
 regions: '[中国区] 网易UU远程客户端（Windows/macOS/iOS/Android/电视端）；须在12/1前注册'
 kyc_level: none

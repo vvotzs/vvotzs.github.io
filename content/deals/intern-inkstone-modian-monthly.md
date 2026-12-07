@@ -8,6 +8,9 @@ brand: 书生·端砚
 value: 每月10墨点（缓存命中口径最高5亿Tokens）+5000算力点+30GB云盘
 value_num: 18
 cost: 真正免费
+value_tier: low
+utility: false
+backlogged: false
 highlight: 上海AI实验室科研平台「书生·端砚」测试期每月给每位用户10个免费墨点，可调DeepSeek-V4-Flash、GLM-5.3、Kimi-K2.6等第三方模型，书生-S2／Atria-Dawn-Preview／Agents-A1三款自研模型0墨点；另送5000算力点与30GB云盘，微信扫码或手机号注册即可
 regions: '[中国区] 书生·端砚（discovery.intern-ai.org.cn），国内手机号或微信扫码'
 kyc_level: none

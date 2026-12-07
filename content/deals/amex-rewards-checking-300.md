@@ -8,6 +8,9 @@ brand: American Express
 value: $300
 value_num: 300
 cost: 需要交易量
+value_tier: high
+utility: false
+backlogged: false
 highlight: 已有 Amex 美国个人卡或 Amex 高息储蓄/CD 的客户，2/1/2027 前开首个 Rewards Checking，90 天内合格直存合计 $7,500 得 $300，8–12 周入账；无月费、无最低余额
 regions: '[美区] 美国Amex个人卡持卡人或Amex高息储蓄/CD客户，需税号与地址'
 kyc_level: foreign_only

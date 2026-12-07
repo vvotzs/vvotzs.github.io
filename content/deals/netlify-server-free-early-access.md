@@ -8,6 +8,9 @@ brand: Netlify
 value: 免费（Early Access）
 value_num: 0
 cost: 真正免费
+value_tier: low
+utility: false
+backlogged: false
 highlight: Early Access 期间 Netlify Server 完全免费：可跑常驻 Node 进程、WebSocket / SSE、连接池与缓存，免费套餐 1 实例、闲时自动缩容到 0，适合长跑 Agent 与实时应用
 regions: '[全球] Netlify（credit制Free/Personal/Pro与Enterprise），本地需CLI 27.17.0+，无需信用卡'
 kyc_level: none

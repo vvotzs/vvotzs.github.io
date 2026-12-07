@@ -8,6 +8,9 @@ brand: WeChat
 value: 10亿Token+10万张生图（6个月）
 value_num: 10
 cost: 真正免费
+value_tier: low
+utility: false
+backlogged: false
 highlight: 二期（7/1–12/31）报名即得AI资源包：10亿混元Token+10万张生图，6个月有效；没有云开发环境另送6个月个人版环境，已有环境给¥120代金券。
 regions: '[中国区] 微信公众平台报名，个人与企业主体均可；类目限文娱、工具、社交、深度合成、资讯虚拟'
 kyc_level: none

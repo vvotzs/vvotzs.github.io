@@ -8,6 +8,9 @@ brand: WinXDVD
 value: 22 款软件总值 $1,029
 value_num: 1029
 cost: 真正免费
+value_tier: high
+utility: true
+backlogged: false
 highlight: Digiarty 联合 13 个品牌分两轮送 22 款 Windows 软件，填邮箱就领授权；每款每天限 1,000 份
 regions: '[全球] 线上领取，需有效邮箱；Windows 软件'
 kyc_level: none

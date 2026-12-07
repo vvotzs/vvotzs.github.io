@@ -8,6 +8,9 @@ brand: Mistral AI
 value: 1个月Pro（$14.99，含约€280用量）
 value_num: 15
 cost: 免费试用
+value_tier: low
+utility: false
+backlogged: false
 highlight: 上周的3个月试用1小时被领空，官方11-23改发1个月且不再限量：欧洲用户绑卡兑码就能0元用Vibe Pro，含约€280的Vibe与API用量
 regions: '[欧区] 面向欧洲地区用户，兑换页需欧洲IP；绑卡0元验证，非欧IP会提示不符合资格'
 kyc_level: none

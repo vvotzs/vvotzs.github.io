@@ -8,6 +8,9 @@ brand: Cue
 value: Cue Plus会员（官方未标价，Pro $100/月、Max $200/月）
 value_num: 0
 cost: 免费试用
+value_tier: low
+utility: false
+backlogged: false
 highlight: Manus团队的个人Agent独立App，邀请码激活后含Cue Plus免费使用、无固定结束日；每个Agent自带邮箱、电话、钱包和电脑
 regions: '[多区] macOS/Windows/iOS/Android，需邀请码；支持国家未公布'
 kyc_level: none

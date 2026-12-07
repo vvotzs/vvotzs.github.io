@@ -8,6 +8,9 @@ brand: The Adventure People
 value: 1GB目的地流量
 value_num: 0
 cost: 需要交易量
+value_tier: low
+utility: false
+backlogged: false
 highlight: 在 The Adventure People 订的每个行程都送一张 Hubby eSIM，含 1GB 目的地流量，已有未来行程的客户也能领；非洲和太平洋等约 80 个目的地不在内
 regions: '[英区] The Adventure People 订单客户；按目的地发放，约 80 个国家地区除外'
 kyc_level: none

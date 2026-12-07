@@ -8,6 +8,9 @@ brand: XL Axiata
 value: 5GB / 7 天（约 $5）
 value_num: 5
 cost: 真正免费
+value_tier: low
+utility: false
+backlogged: false
 highlight: 印尼号码 eSIM 免费领 5GB/7 天，还送 Gemini 3.1 Pro 和 400GB Google 存储
 regions: '[印尼] 印尼本地XL网络与印尼号码；需按印尼规定实名登记'
 cn_usable: 'no'

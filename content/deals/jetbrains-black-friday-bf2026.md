@@ -8,6 +8,9 @@ brand: JetBrains
 value: 6折（All Products Pack 首年省约$120）
 value_num: 120
 cost: 需要充值
+value_tier: low
+utility: false
+backlogged: false
 highlight: 新购个人年付 IDE（IDEA、PyCharm、WebStorm、GoLand 等）或 ReSharper，以及把个人年付升级到 All Products Pack / dotUltimate，结账填 BF2026 打 6 折；可一次付 2–3 年锁同价
 regions: '[全球] 官网直购，按地区货币结算'
 kyc_level: none

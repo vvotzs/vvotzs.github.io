@@ -8,6 +8,9 @@ brand: ADCB
 value: 订阅返现 AED 800 + 迎新 AED 300–700（约 $410）
 value_num: 410
 cost: 需要交易量
+value_tier: high
+utility: false
+backlogged: false
 highlight: 阿联酋籍 16–30 岁新客开户，用 ADCB 卡付 ChatGPT、Claude、Gemini、Perplexity 与流媒体订阅，两类各最高 AED 400 返现，叠加 AED 300–700 迎新金；无需登记
 regions: '[阿联酋] 仅阿联酋国籍16–30岁ADCB新客'
 kyc_level: foreign_only

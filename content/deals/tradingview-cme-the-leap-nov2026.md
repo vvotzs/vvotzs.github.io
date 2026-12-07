@@ -8,6 +8,9 @@ brand: TradingView
 value: $50,000（冠军 $10,000）
 value_num: 50000
 cost: 真正免费
+value_tier: low
+utility: false
+backlogged: false
 highlight: 用 $25,000 虚拟资金交易 CME 期货与个股期货，按收益率除以最大回撤排名，前 250 名分 $50,000 现金
 regions: '[全球] 线上模拟盘，18+；排除伊朗、朝鲜、俄罗斯、白俄罗斯、古巴与乌东占领区'
 kyc_level: cn_ok

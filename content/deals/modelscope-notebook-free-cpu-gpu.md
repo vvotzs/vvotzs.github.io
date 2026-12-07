@@ -8,6 +8,9 @@ brand: ModelScope 魔搭
 value: 8 核 32G CPU 长期免费＋24G 显存 GPU 36 小时
 value_num: 30
 cost: 真正免费
+value_tier: mid
+utility: false
+backlogged: false
 highlight: 魔搭新用户绑定阿里云账号后领免费 Notebook：8 核 32G CPU 环境长期可用，PAI-DSW GPU（24G 显存）36 小时或 EAIS GPU（16G 显存）64 小时，/mnt/workspace 有 100GB 持久存储
 regions: '[中国区] 魔搭账号＋绑定阿里云'
 kyc_level: cn_ok

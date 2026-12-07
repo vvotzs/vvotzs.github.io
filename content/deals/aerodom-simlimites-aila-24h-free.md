@@ -8,6 +8,9 @@ brand: SimLimites
 value: 24小时多米尼加全境上网
 value_num: 0
 cost: 真正免费
+value_tier: low
+utility: false
+backlogged: false
 highlight: 抵达圣多明各美洲国际机场（AILA）的国际旅客扫码即可领 SimLimites eSIM，多米尼加全境免费上网 24 小时，免合约、免绑卡，之后可在同一张 eSIM 上充值续用
 regions: '[多米尼加] 抵达 AILA 机场的国际旅客；仅限多米尼加境内使用'
 kyc_level: none

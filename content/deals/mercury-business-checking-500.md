@@ -8,6 +8,9 @@ brand: Mercury
 value: $500
 value_num: 500
 cost: 需要充值
+value_tier: high
+utility: false
+backlogged: false
 highlight: 11/30 前开 Mercury $0 月费商业账户，90 天内转入 $5,000 并保持余额即得 $500；无月费、无需工资直存，但必须从活动/推荐链接进入注册
 regions: '[美区] 在美国注册的公司（LLC/C-Corp等），需成立文件、EIN与负责人证件'
 kyc_level: foreign_only

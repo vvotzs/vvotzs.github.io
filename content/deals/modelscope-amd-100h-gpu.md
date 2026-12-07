@@ -8,6 +8,9 @@ brand: ModelScope 魔搭 × AMD
 value: 100 小时 MI300X（约 $100）
 value_num: 100
 cost: 真正免费
+value_tier: high
+utility: false
+backlogged: false
 highlight: 注册 AMD 开发者计划并关联魔搭账号，审核通过后自动到账 100 小时 AMD GPU Notebook：MI300X/MI308X、单卡 192GB HBM3、23 核 / 200GB 内存，开机才计时
 regions: '[中国区] 魔搭modelscope.cn（需+86手机号、绑阿里云实名）；AMD中国站'
 kyc_level: cn_ok

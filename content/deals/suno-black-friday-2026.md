@@ -8,6 +8,9 @@ brand: Suno
 value: 年付省约$28.80–$86.40；免费档$0
 value_num: 29
 cost: 免费试用
+value_tier: low
+utility: false
+backlogged: false
 highlight: AI作曲：黑五至12/1 02:00 UTC年付在8折基础上再减30%，Pro $96→$67.20（月付$10）、Premier $288→$201.60，结账自动减、不用码；免费档永久$0，每天50 song credits
 regions: '[全球] 全球可注册（地区定价略有差异），免费档免绑卡'
 kyc_level: none

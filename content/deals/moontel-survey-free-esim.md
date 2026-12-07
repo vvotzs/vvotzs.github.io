@@ -8,6 +8,9 @@ brand: Moontel
 value: 问卷换流量（额度未公开）
 value_num: 0
 cost: 真正免费
+value_tier: low
+utility: false
+backlogged: false
 highlight: 意大利新创eSIM：注册后完成一份匹配问卷即解锁永久eSIM，之后继续做问卷赚流量，免绑卡
 regions: '[全球] 官方称218个国家和地区可用'
 kyc_level: none

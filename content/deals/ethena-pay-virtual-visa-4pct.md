@@ -8,6 +8,9 @@ brand: Ethena Pay
 value: $100/月（4% × $2,500）
 value_num: 100
 cost: 真正免费
+value_tier: high
+utility: false
+backlogged: false
 highlight: 非美国人士可用：虚拟 Visa 零开卡零月费，每月前 $2,500 消费返 4% AVAX（约 $100/月），可绑 Apple / Google Pay
 regions: '[非美47国] 拉美、加勒比、亚洲与中东、非洲、大洋洲已上线；美国及受限辖区不可用，欧洲暂无'
 kyc_level: cn_ok_extra

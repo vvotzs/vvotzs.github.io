@@ -8,6 +8,9 @@ brand: Yesim
 value: 无限量套餐减20%（土耳其14天€35.26→€28.21）
 value_num: 7
 cost: 需要充值
+value_tier: low
+utility: false
+backlogged: false
 highlight: 第三方2026-11-23结算页实测：TEE20 与 DEALZEU20 都减20%（土耳其无限量14天€35.26→€28.21），TECHYESIM 减15% 且老账号可用，官方码 YESIMSPECIAL10 减10%；Pay&Fly 按量付费没有码入口
 regions: '[全球] 190+国家/地区的旅行eSIM（固定套餐与无限量套餐）；Pay&Fly 不适用'
 cn_usable: 'yes'

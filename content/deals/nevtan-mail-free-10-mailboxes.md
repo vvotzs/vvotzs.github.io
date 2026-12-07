@@ -8,6 +8,9 @@ brand: NevTan Mail
 value: 10 个邮箱（各 1GB）
 value_num: 0
 cost: 真正免费
+value_tier: low
+utility: false
+backlogged: false
 highlight: 1GB/邮箱、最多 10 个邮箱永久免费，免绑卡，直接用自己的域名并带引导式 SPF/DKIM/DMARC 验证，还含 NevTan AI 与 Office；但免费版只在网页里收发，SMTP/IMAP 要 Starter $0.42/用户/月
 regions: '[全球] 线上注册，需自备一个域名'
 kyc_level: none

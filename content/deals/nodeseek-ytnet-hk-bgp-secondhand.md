@@ -8,6 +8,9 @@ brand: yt.net
 value: ¥90 包 push（原年付 ¥89.1，≈$12.5）
 value_num: 13
 cost: 需要充值
+value_tier: low
+utility: false
+backlogged: false
 highlight: 1 核 / 1GB / 10GB / 月流量 300GB / 200Mbps，香港 BGP，自带 50 个 IX 端口；明盘 90 元含 push，跟帖确认出口是独立 IP
 regions: '[香港] 香港BGP线路；需自备已实名yt.net账号接收push'
 kyc_level: cn_ok

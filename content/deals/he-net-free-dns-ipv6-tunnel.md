@@ -8,6 +8,9 @@ brand: Hurricane Electric
 value: 免费DNS＋/48 IPv6（$0/年）
 value_num: 10
 cost: 真正免费
+value_tier: low
+utility: true
+backlogged: false
 highlight: 老牌骨干网运营商的两项免费服务合成一条：dns.he.net 免费托管多个域名（双栈、ALIAS/CAA/SRV/PTR、从属 DNS、Let's Encrypt 动态 TXT），tunnelbroker.net 免费发 IPv6 隧道与 /48 前缀，节点含香港、新加坡、东京
 regions: '[全球] 免费 HE 账号；隧道节点遍布全球'
 kyc_level: none

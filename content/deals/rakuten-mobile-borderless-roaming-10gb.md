@@ -8,6 +8,9 @@ brand: Rakuten Mobile
 value: 10GB/月海外漫游（原2GB）
 value_num: 10
 cost: 需要充值
+value_tier: low
+utility: false
+backlogged: false
 highlight: 2026-12-01 起 Rakuten 最強プラン／最強U-NEXT 用户海外漫游高速流量从每月 2GB 增至 10GB 免费，覆盖 100+ 国、指定航司机内也能用；超 10GB 降 128kbps，可 ¥500/1GB 加购
 regions: '[日区] 需日本 Rakuten 最強プラン／最強U-NEXT 合约；漫游覆盖 100+ 国家/地区（含机内漫游）'
 cn_usable: 'no'

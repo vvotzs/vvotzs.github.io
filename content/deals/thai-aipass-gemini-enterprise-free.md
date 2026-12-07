@@ -8,6 +8,9 @@ brand: TH-AI Passport
 value: 最长 9 个月免费（含 Gemini 4 Argon Pro）
 value_num: 0
 cost: 真正免费
+value_tier: low
+utility: false
+backlogged: false
 highlight: 泰国政府与 Google 的 AiPASS 项目：在平台学满 1,000 学习积分就能登记领取 Gemini Enterprise for AiPASS，12/9 起开通、最长免费用 9 个月，含 Gemini 4 Argon Pro、Veo 3.1 与 50+ 现成 Agent；名额 500,000
 regions: '[泰国] 仅限泰国公民（15 岁以上），需用 ThaID / ทางรัฐ App 实名验证'
 kyc_level: foreign_only

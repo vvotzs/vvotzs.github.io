@@ -8,6 +8,9 @@ brand: NetFront
 value: $28/年（1核/1GB/20GB NVMe）
 value_num: 28
 cost: 需要充值
+value_tier: mid
+utility: true
+backlogged: false
 highlight: 香港本地 1995 年至今的老商家、自有 AS4658 与机房：1 核/1GB/20GB 年付 $28，直连 HKIX 并对 Google、Meta 有直连，含 4 个快照，IPv4+IPv6
 regions: '[香港] 上环机房；线路非中国优化，回大陆一般，适合做香港落地与南洋方向'
 kyc_level: none

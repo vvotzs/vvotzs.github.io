@@ -8,6 +8,9 @@ brand: 商汤 SenseNova
 value: ¥0/月（公测免费额度，滚动积分池）
 value_num: 0
 cost: 真正免费
+value_tier: low
+utility: false
+backlogged: false
 highlight: 公测期 Free 档 ¥0/月：通用积分池每滚动5小时12万、每周120万，Flash-Lite 另加每5小时6万/每周60万；同一把 Key 可调 SenseNova 6.8 Flash Lite、U1 Fast，并兼容 OpenAI 与 Anthropic 接口
 regions: '[中国区] 中国大陆手机号注册实名；接口为 https://token.sensenova.cn/v1，境外访问稳定性未验证'
 kyc_level: cn_ok

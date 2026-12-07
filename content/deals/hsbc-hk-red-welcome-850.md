@@ -8,6 +8,9 @@ brand: HSBC
 value: HK$850（约 US$109）
 value_num: 109
 cost: 需要交易量
+value_tier: high
+utility: false
+backlogged: false
 highlight: 全新客戶以碼HSBCRED申請滙豐Red卡，發卡後60日內簽HK$12,000加碼$350「獎賞錢」，連基本迎新共$650；首次試用現金套現分期再送$200，合共$850，永久免年費
 regions: '[港区] 香港；須香港身份證與年薪證明，非永久居民需在港受僱'
 kyc_level: foreign_only

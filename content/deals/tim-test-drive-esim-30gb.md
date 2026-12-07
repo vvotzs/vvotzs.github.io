@@ -8,6 +8,9 @@ brand: TIM
 value: 30GB / 30 天（约 $8）
 value_num: 8
 cost: 真正免费
+value_tier: low
+utility: false
+backlogged: false
 highlight: 非 TIM 在网客户用 Meu TIM App 开 30 天试用，30GB + 本地通话短信，不用携号转网
 regions: '[巴西区] 仅限巴西 CPF 个人用户，非 TIM 在网客户'
 cn_usable: 'no'

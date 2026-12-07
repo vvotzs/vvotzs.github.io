@@ -8,6 +8,9 @@ brand: AT&T
 value: ≈ $65（一个月 100GB + 25GB 热点）
 value_num: 65
 cost: 真正免费
+value_tier: mid
+utility: false
+backlogged: false
 highlight: 新用户用 eSIM 在 AT&T App 开通 30 天试用：100GB 流量 + 25GB 个人热点、美加墨无限通话短信、5G 全量接入，不用换号也不用信用卡
 regions: '[美区] 美国；需美国号码环境，手机须无锁并支持eSIM'
 cn_usable: 'no'

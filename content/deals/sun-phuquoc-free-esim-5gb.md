@@ -8,6 +8,9 @@ brand: Sun PhuQuoc Airways
 value: 5GB / 24 小时（约 $8）
 value_num: 8
 cost: 真正免费
+value_tier: low
+utility: false
+backlogged: false
 highlight: 乘太阳富国航空入境越南的国际旅客，凭 PNR + 姓氏 + 邮箱在专属页面领 5GB / 24 小时免费 eSIM，落地拨 900 激活；活动到 2027-08-31
 regions: '[越南] 乘Sun PhuQuoc国际航班入境越南的ADT/CHD旅客；5GB走MobiFone网'
 cn_usable: 'no'

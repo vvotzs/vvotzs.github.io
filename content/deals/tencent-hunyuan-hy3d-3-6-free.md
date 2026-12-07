@@ -8,6 +8,9 @@ brand: 腾讯混元
 value: 每日5次免费生成 + 100积分
 value_num: 0
 cost: 免费试用
+value_tier: low
+utility: true
+backlogged: false
 highlight: 腾讯云发布稿称普通用户在混元3D创作引擎每天可免费生成5次；开发者开通混元生3D后一次性领100积分、1年有效（专业版20积分/次、极速版15积分/次），新模型限时8折0.12元/积分
 regions: '[中国区] 腾讯云中国站账号；3D创作引擎网页版登录即用，API需实名开通混元生3D'
 kyc_level: cn_ok

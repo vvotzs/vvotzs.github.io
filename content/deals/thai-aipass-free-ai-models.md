@@ -8,6 +8,9 @@ brand: AiPASS
 value: 30+ 模型免费用满一年（约 $240）
 value_num: 240
 cost: 需要邀请条件
+value_tier: high
+utility: false
+backlogged: false
 highlight: 泰国数字经济与社会部（BDE）的 AiPASS 平台：泰国公民 15 岁以上用 ThaID 实名登记即免费用 30+ 模型（DeepSeek、Meta AI、Mistral、Moonshot、MiniMax、阿里云、Z.ai、Pathumma ThaiLLM 等），11/30 前登记头 30 天直接最高等级
 regions: '[泰国] 仅泰国国籍15岁以上，需ThaID实名；名额500万'
 kyc_level: foreign_only

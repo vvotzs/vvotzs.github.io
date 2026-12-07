@@ -9,6 +9,9 @@ aff_url: https://www.codsim.cc/?ref=BRICKSUB
 value: 签到攒MB兑换：100MB/7天起，最高China 10GB/30天（约$6）
 value_num: 6
 cost: 真正免费
+value_tier: low
+utility: false
+backlogged: false
 highlight: CodSIM 签到福利：官方 Telegram 群每天 /checkin 攒 MB，App 换真 eSIM，100MB/7天起、最高 China 10GB/30天。慢炖非即送，库存看 App
 regions: '[全球] 190+国预付费旅行eSIM，中国/日本/新马泰$0.49起；签到可兑China、Asia 12国等档'
 cn_usable: 'yes'

@@ -8,6 +8,9 @@ brand: Rev AI
 value: 5小时转写（约$1–1.5）
 value_num: 1
 cost: 真正免费
+value_tier: low
+utility: false
+backlogged: false
 highlight: 官方定价页写明免费额度是「等值 5 小时 Reverb ASR」且可用于全部产品，注册建 Key 即用，不必先绑卡
 regions: '[全球] 官网注册，无地区限制；额度按等值小时计，用完转按量计费'
 kyc_level: none

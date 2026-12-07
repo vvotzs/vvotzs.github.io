@@ -8,6 +8,9 @@ brand: Roro eSIM
 value: 300MB / 800 天
 value_num: 3
 cost: 真正免费
+value_tier: low
+utility: false
+backlogged: false
 highlight: 注册后找在线客服说「申请测试」即可拿 300MB，激活后 800 天有效，走香港 CMLink 网络
 regions: '[全球] 全球漫游（激活后显示CMLink中国移动香港，香港IP，支持地区可用5G）'
 cn_usable: 'yes'

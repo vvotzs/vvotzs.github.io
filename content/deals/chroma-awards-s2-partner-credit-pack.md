@@ -8,6 +8,9 @@ brand: Chroma Awards
 value: $425 现金额度（FAL $100／Reactor $150／LTX $75／VEED $50／Hyper3D $30／Meshy $20）+Adobe 100份3个月Firefly Pro Plus
 value_num: 425
 cost: 真正免费
+value_tier: high
+utility: true
+backlogged: false
 highlight: 免费注册 Chroma Awards 账号，在礼包页点 Claim 就能拿合作方兑换码：FAL $100、Reactor $150、LTX $75、VEED $50、Hyper3D 1个月Creator（$30）、Meshy 1个月Pro（$20），另放100份Adobe 3个月Firefly Pro Plus；码量有限、先到先得
 regions: '[全球] 线上领取，排除俄罗斯、古巴、伊朗、朝鲜、叙利亚及乌克兰被占地区等OFAC制裁地区'
 kyc_level: none

@@ -8,6 +8,9 @@ brand: CoinsBee
 value: 折扣码（奖池 $500，单码有最低订单额）
 value_num: 0
 cost: 需要充值
+value_tier: low
+utility: false
+backlogged: false
 highlight: 浏览器里免费玩合并小游戏，开箱子解锁CoinsBee折扣码：礼品卡、手机充值、游戏点数都能抵；11/23–12/7，玩不要钱，用码下单才算花钱，一单限一个码
 regions: '[全球] 网页端免费参与，仅限18岁以上；折扣码只能在coinsbee.com使用，部分国家/地区可能被排除'
 kyc_level: none

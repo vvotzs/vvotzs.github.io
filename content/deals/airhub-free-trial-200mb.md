@@ -8,6 +8,9 @@ brand: Airhub
 value: 200MB / 3天（约 $2）
 value_num: 0
 cost: 真正免费
+value_tier: low
+utility: false
+backlogged: false
 highlight: 在官方试用页填一个邮箱就收到eSIM二维码：200MB用3天，覆盖101+国家与地区，不用信用卡、不用注册账号
 regions: '[全球] 101+国家与地区，实际覆盖以领取页列表为准'
 kyc_level: none

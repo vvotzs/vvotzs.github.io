@@ -8,6 +8,9 @@ brand: Meshy
 value: 免费100 credits/月；年付最高5折
 value_num: 0
 cost: 免费试用
+value_tier: low
+utility: false
+backlogged: false
 highlight: AI生成3D模型/贴图：11/23–12/2年付Pro/Premium结账自动最高5折、免费用户订同档另送2个月，免码；免费账号每月100credits，连Discord再送100
 regions: '[全球] 全球可注册；折扣幅度按方案与所在地区不同，结账页为准'
 kyc_level: none

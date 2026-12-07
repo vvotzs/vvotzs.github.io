@@ -8,6 +8,9 @@ brand: Deepgram
 value: $200
 value_num: 200
 cost: 真正免费
+value_tier: high
+utility: false
+backlogged: false
 highlight: 注册即得 $200 额度，不用信用卡、无最低消费、不按日期过期；约合 43,000 分钟（700+ 小时）Nova-3 语音转写
 regions: '[全球] Deepgram官网注册即可（有EU专用端点api.eu.deepgram.com）'
 kyc_level: none

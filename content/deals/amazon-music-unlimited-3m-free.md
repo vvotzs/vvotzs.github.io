@@ -8,6 +8,9 @@ brand: Amazon Music
 value: $38.97（非 Prime）/ $35.97（Prime）
 value_num: 39
 cost: 免费试用
+value_tier: mid
+utility: false
+backlogged: false
 highlight: 美区新用户 3 个月 $0，含 HD / 空间音频与每月 1 本 Audible 有声书；Prime 会员同样 3 个月免费，活动到 2027-01-11 08:00 PT，到期自动按 $12.99（Prime $11.99）/月续费
 regions: '[美区] amazon.com美国站，仅新用户；需美国支付方式与地址'
 kyc_level: none

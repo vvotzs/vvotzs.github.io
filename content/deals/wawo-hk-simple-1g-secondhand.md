@@ -8,6 +8,9 @@ brand: Wawo
 value: ¥143.28（≈$20，剩 331 天）
 value_num: 20
 cost: 需要充值
+value_tier: mid
+utility: false
+backlogged: false
 highlight: 1 核／1024M／10G SSD／3TB 流量／3000Mbps，IPv4 随机 + 香港 IPv6，续费 ¥158/年，到期 2027-10-17；卖家按剩余价值再打 9 折（¥143.28）出，属于不溢价的正规转让
 regions: '[香港] Wawo香港机房，IPv6为香港IP；NodeSeek交易区'
 kyc_level: none

@@ -8,6 +8,9 @@ brand: Dewlance
 value: 免费（1GB空间/50GB月流量）
 value_num: 5
 cost: 真正免费
+value_tier: low
+utility: false
+backlogged: false
 highlight: 官方 Free Basic 档 $0：1GB 空间、每月 50GB 流量、DirectAdmin 面板、免费 SSL、Softaculous 一键装 WordPress，自己站点不带广告、即时开通；只在美国机房，无邮箱账户与 WordPress Manager；付费档 $6/年升 3GB NVMe、500GB 流量
 regions: '[全球] 美国机房（免费档仅此一地），全球可注册自备域名；付费档另有英国、美国、澳大利亚'
 kyc_level: none

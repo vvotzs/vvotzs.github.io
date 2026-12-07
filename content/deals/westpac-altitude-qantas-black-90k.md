@@ -8,6 +8,9 @@ brand: Westpac
 value: 90,000 Qantas 积分 + 50 状态分（约值 A$1,350），第二年再刷另 60,000 分
 value_num: 700
 cost: 需要交易量
+value_tier: high
+utility: false
+backlogged: false
 highlight: 新卡获批后 90 天内刷满 A$9,000 合格消费，得 90,000 Qantas 积分 + 50 状态分；第 2 年会员期再刷 A$9,000 另得 60,000 分；年费 A$295 + A$155 Qantas Rewards 费，现有客户登录申请首年卡费 A$200
 regions: '[澳区] 澳洲/新西兰公民、PR 或有效期≥1 年的临时签证，需澳洲固定住址与年收入 A$75,000+'
 kyc_level: foreign_only

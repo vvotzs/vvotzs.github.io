@@ -8,6 +8,9 @@ brand: iFAST Global Bank
 value: £50（约 $66）
 value_num: 66
 cost: 需要充值
+value_tier: mid
+utility: false
+backlogged: false
 highlight: 通过老客户「金票」邀请链接新开 iFAST 多币种账户，获批后 30 天内存入 ≥£1,000 并连续保持 60 个日历日，推荐人与新客各得 £50，直接进多币种活期账户
 regions: '[英区] iFAST Global Bank（英国持牌电子银行，存款受FSCS £85,000保障）；内地可线上开户'
 kyc_level: cn_ok

@@ -8,6 +8,9 @@ brand: Envato
 value: 24 小时不限量（订阅 $16.50/月起）
 value_num: 16
 cost: 真正免费
+value_tier: low
+utility: false
+backlogged: false
 highlight: 活动已于 11-20 21:00（北京）结束，页面恢复按订阅额度计费；本条转入归档留档，下一轮巡检不再提示
 regions: '[全球] Envato开放注册的地区（只需免费账号，无需绑卡）'
 kyc_level: none

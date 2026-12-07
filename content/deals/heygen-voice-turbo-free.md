@@ -8,6 +8,9 @@ brand: HeyGen
 value: 免费调用（$0/次）
 value_num: 0
 cost: 真正免费
+value_tier: low
+utility: false
+backlogged: false
 highlight: HeyGen 官方免费 API 已在 11/30 到期，但 OpenRouter 上的 heygen/heygen-voice-1-turbo:free 仍是 $0：10 个默认音色、39 种语言、单次最多 5,000 字符，走 OpenAI 兼容的 /api/v1/audio/speech
 regions: '[全球] OpenRouter 账号 + API Key；国内需自备网络'
 kyc_level: none

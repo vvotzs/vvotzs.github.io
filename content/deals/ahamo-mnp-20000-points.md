@@ -8,6 +8,9 @@ brand: ahamo
 value: 20,000 d 积分（≈$130，分 5 个月发放）
 value_num: 130
 cost: 需要交易量
+value_tier: high
+utility: false
+backlogged: false
 highlight: 他社带号转网（MNP）到 ahamo、只签 SIM 卡或 eSIM（不买机），先在活动页用与申请相同的 d 账号报名、次月底前开通，即可拿 20,000 d 积分（期间・用途限定），按 4,000pt×5 个月发放，首次约在开通月后第二个月月末到账
 regions: '[日区] 需日本在住、d账号与本人确认；docomo内部换套餐不在范围'
 cn_usable: 'yes'

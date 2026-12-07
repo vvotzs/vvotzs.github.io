@@ -8,6 +8,10 @@ brand: Skrill
 value: £10（约 $13）
 value_num: 13
 cost: 需要邀请条件
+value_tier: low
+utility: false
+backlogged: false
+reputation: disputed
 highlight: 英区新客用推荐链接/推荐码注册，完成首笔 ≥£100 的跨区汇款后双方各得 £10 汇款额度；护照 + 英国地址证明过 KYC，用英国卡付款，还能顺手开一张欧元计价的 Skrill Prepaid Mastercard（数字卡即时可用、可绑 Apple/Google Pay）
 regions: '[英区] 英国Skrill账户（FCA监管）→约39个收款国，含德/意/美/菲；汇款人与收款人须不同国家'
 kyc_level: foreign_only

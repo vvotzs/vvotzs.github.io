@@ -8,6 +8,9 @@ brand: Vercel
 value: 3 款模型免费用量（平台不加价）
 value_num: 0
 cost: 真正免费
+value_tier: low
+utility: false
+backlogged: false
 highlight: AI Gateway 新上 Fish Audio 的 fish-audio/s3-pro（TTS）与 fish-audio/transcribe-2-pro（STT，带说话人分离）免费到 12 月 31 日；编码模型 recursive/flint-v1.1（39.8B 总参数、每 token 激活 2.5B、262K 上下文、支持工具调用）也免费
 regions: '[全球] Vercel 账号 + AI Gateway API key；模型按供应商原价、平台不加价'
 kyc_level: none

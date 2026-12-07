@@ -8,6 +8,9 @@ brand: Klistra
 value: 350credits（约合$12–17，够一条15–20秒成片）
 value_num: 14
 cost: 真正免费
+value_tier: low
+utility: false
+backlogged: false
 highlight: 规格驱动出片：先写清分镜规格，再由builder agent渲染，改一处只改一处、同一份规格可按尺寸重排；免费350credits够一条15–20秒成片，免绑卡，限前200个账号
 regions: '[全球] 官网注册即用，免绑卡；官网未列地区限制'
 kyc_level: none

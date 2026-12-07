@@ -8,6 +8,9 @@ brand: Google
 value: ≈$80（美区 Pro 年付 $199.99→$119.99）
 value_num: 80
 cost: 需要充值
+value_tier: mid
+utility: false
+backlogged: false
 highlight: 从未订阅过Google AI/Google One付费的账号：11/27–12/4年付6折，美区Pro $199.99→$119.99、AI Plus $49.99→$29.99、基础存储$19.99→$15.49；老用户5折$99.99（美东11/26止）已结束，已开通的不受影响
 regions: '[多区] 按账号区服与账单地址给价（美区Pro年付$119.99），非美区显示当地币种与当地价'
 kyc_level: cn_ok_extra

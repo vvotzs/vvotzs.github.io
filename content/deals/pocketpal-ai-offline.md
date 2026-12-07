@@ -8,6 +8,9 @@ brand: PocketPal AI
 value: 完全免费（MIT 开源）
 value_num: 0
 cost: 真正免费
+value_tier: low
+utility: false
+backlogged: false
 highlight: 在手机上本地跑 GGUF 模型，不联网、不登录、不上传；带语音与工具调用，9,983 Stars，MIT；App Store／Play 版语音与本地 API 属可选 Plus 内购
 regions: '[全球] iOS 与 Android；模型下载后可完全离线'
 kyc_level: none

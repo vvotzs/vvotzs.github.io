@@ -8,6 +8,9 @@ brand: PayAngel
 value: £10 / $10 / €10 / AUD 10 / CAD 10 每人
 value_num: 10
 cost: 需要邀请条件
+value_tier: low
+utility: false
+backlogged: false
 highlight: 好友用你的链接注册并通过 KYC、完成首笔国际汇款，你即时拿到本地货币奖励，推荐人数没有上限
 regions: '[英/美/加/澳] 英国£10、美国$10、加拿大CAD 10、澳洲AUD 10、欧洲€10；汇往非洲与南亚为主'
 kyc_level: foreign_only

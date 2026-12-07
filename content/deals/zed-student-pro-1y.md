@@ -8,6 +8,9 @@ brand: Zed
 value: 1年Pro + 每月$10额度（约$120）
 value_num: 120
 cost: 免费试用
+value_tier: high
+utility: false
+backlogged: false
 highlight: 在校大学生凭学校邮箱免费拿 Zed Pro 一年：每月 $10 token 额度、无限 edit predictions、实时多人协作；国内 edu.cn 邮箱已有通过实测
 regions: '[全球] 全球认可大学在读生；学校域名须在 JetBrains 开源大学域名库里'
 kyc_level: none

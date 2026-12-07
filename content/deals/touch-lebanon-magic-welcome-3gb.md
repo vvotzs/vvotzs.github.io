@@ -8,6 +8,9 @@ brand: touch
 value: 9GB / 3 个月（卡费 $7）
 value_num: 9
 cost: 需要充值
+value_tier: low
+utility: false
+backlogged: false
 highlight: 花 $7 买一张 Magic 预付费新卡，连续 3 个月每月送 3GB，活动到 12/14
 regions: '[黎巴嫩] 仅黎巴嫩本地使用；线上eSIM开户目前限黎巴嫩护照'
 cn_usable: 'no'

@@ -8,6 +8,9 @@ brand: WayMatrix
 value: 25,000 elements/月
 value_num: 0
 cost: 真正免费
+value_tier: low
+utility: false
+backlogged: false
 highlight: 免费档 $0 且不用绑卡：每月 25,000 elements、60 请求/分钟、单请求最多 10,000 elements，matrix／directions／isochrone 三种接口都能用；用到额度就停，不会自动扣费
 regions: '[美/加区] 目前只有北美路网与驾车（driving-car）profile'
 kyc_level: none

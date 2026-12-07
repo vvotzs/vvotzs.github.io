@@ -8,6 +8,9 @@ brand: kt M mobile
 value: 日本3天不限量 或 1GB/日3天×2张（约$15）
 value_num: 15
 cost: 免费试用
+value_tier: low
+utility: false
+backlogged: false
 highlight: 韩国KT旗下MVNO「kt M모바일」的mobi漫游eSIM：直营店首购0韩元，日本「不限量3天」1张或「1GB/日·3天」2张任选其一，不用绑卡、可送人；仅日本境内数据，不支持中国大陆漫游
 regions: '[韩国] 面向mobi首购用户（需韩国手机号+邮箱验证）；eSIM只在日本境内上网'
 kyc_level: cn_ok_extra

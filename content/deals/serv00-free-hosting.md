@@ -8,6 +8,9 @@ brand: Serv00
 value: 3GB / 512MB 内存（100 个网站，$0）
 value_num: 0
 cost: 真正免费
+value_tier: low
+utility: true
+backlogged: false
 highlight: 波兰 ADMIN.NET.PL 运营的非营利免费主机：3GB SSD、流量不限、100 个网站、MySQL 10 + PostgreSQL 3 + MongoDB 3、512MB 内存、15 个进程、3 个 TCP/UDP 端口、SSH，无广告；90 天没通过面板或 SSH 登录就删号且数据不可恢复；注册需人工审核（最长 72 小时），总账号数有上限
 regions: '[全球] 注册表单可选包括中国在内的大多数国家；服务器在欧盟（波兰运营方）'
 kyc_level: none

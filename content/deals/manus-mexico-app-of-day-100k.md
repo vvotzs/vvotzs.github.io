@@ -8,6 +8,9 @@ brand: Manus
 value: 加赠 100,000 credits
 value_num: 0
 cost: 真正免费
+value_tier: low
+utility: true
+backlogged: false
 highlight: Manus 墨西哥站活动，活动页点 Claim now 领 100,000 免费 credits，北京时间 12 月 7 日 23:00 截止
 regions: '[墨西哥] 活动页标 Online - Mexico；官方未说明按 IP、账号地区还是居住地判断'
 kyc_level: none

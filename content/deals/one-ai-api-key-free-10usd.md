@@ -8,6 +8,9 @@ brand: One AI API Key
 value: $10注册额度 + 每天500万Token
 value_num: 10
 cost: 真正免费
+value_tier: low
+utility: false
+backlogged: false
 highlight: Google登录免绑卡即得$10额度与一把网关Key，OpenAI/Anthropic双协议、改base_url就能用；6个免费模型id共享每天100次请求与500万Token，UTC 0点重置。
 regions: '[全球] 邮箱或Google登录即可，免绑卡；官网未列地区限制'
 kyc_level: none

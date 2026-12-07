@@ -8,6 +8,9 @@ brand: Vercel Skills
 value: 免费（MIT 开源）
 value_num: 0
 cost: 真正免费
+value_tier: low
+utility: false
+backlogged: false
 highlight: Vercel Labs 的开源技能 CLI：npx skills add 一条命令把任意 Agent Skill 装进 Claude Code、Codex、Cursor 等 80+ 个代理，41,958 Stars
 regions: '[全球] 本机 Node 环境；支持 80+ 编码代理'
 kyc_level: none

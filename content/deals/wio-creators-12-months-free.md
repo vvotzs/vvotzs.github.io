@@ -8,6 +8,10 @@ brand: Wio Bank
 value: 12 个月免月费 + 每月 10 次本地转账免费（约 $240）
 value_num: 240
 cost: 需要邀请条件
+value_tier: high
+utility: false
+backlogged: false
+reputation: disputed
 highlight: 有阿联酋自由职业许可或商业执照的新客，申请时填促销码 WIOCREATE 开 Essential 商业账户，12 个月免月费、无最低余额、每月 10 次本地转账免费，含 AED/USD/CNY/SAR 等多币种账户
 regions: '[阿联酋] 需阿联酋自由职业许可或创意商业执照的新客，线上开户'
 kyc_level: foreign_only

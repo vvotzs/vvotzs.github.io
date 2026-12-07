@@ -8,6 +8,9 @@ brand: YourDevice
 value: 100% 免费（免注册）
 value_num: 0
 cost: 真正免费
+value_tier: low
+utility: false
+backlogged: false
 highlight: 79 个在浏览器里本地跑的工具，分 10 类：本地 AI 聊天、Whisper 转写翻译、人声分离、AI 去背/2×–4× 超分/老照片修复、PDF 涂黑与人脸车牌模糊、11 种 PDF 编辑与格式互转、OCR/手写识别、音频转 MIDI、36 种音视频图片格式转换；100% 免费、不限次数、免注册，文件不上传
 regions: '[全球] 浏览器打开即用（桌面端体验最好）；WebGPU/WebNN/WASM 本地运行，首次加载后可离线'
 kyc_level: none

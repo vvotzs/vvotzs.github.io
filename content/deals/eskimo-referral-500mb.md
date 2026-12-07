@@ -8,6 +8,9 @@ brand: Eskimo
 value: 500MB 起（可累计至 15GB）
 value_num: 2
 cost: 需要邀请条件
+value_tier: low
+utility: false
+backlogged: false
 highlight: 注册时填别人的邀请码，双方各得 500MB 全球流量，数据不过期
 regions: '[全球] 全球套餐覆盖111–126国（首页标111+，套餐页126+）；含中日美泰等'
 cn_usable: 'yes'

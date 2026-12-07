@@ -8,6 +8,9 @@ brand: ahamo×Stella AI
 value: 1 年免月费（Premium 档≈¥32,736）
 value_num: 215
 cost: 需要充值
+value_tier: high
+utility: false
+backlogged: false
 highlight: 对象套餐在网者申 Stella AI 即首月免费，之后 11 个月减免与月费相当的金额，合计 12 个月月额全免；ライト¥1,078／スタンダード¥1,628／プレミアム¥2,728（各 250／1,000／3,000 回/月）
 regions: '[日区] ahamo、eximo、eximo ポイ活、ドコモ MAX 等对象套餐在网用户；JALモバイル powered by ahamo 不适用'
 kyc_level: none

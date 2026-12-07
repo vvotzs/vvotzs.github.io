@@ -8,6 +8,9 @@ brand: Currensea
 value: £10（约 $13）
 value_num: 13
 cost: 需要邀请条件
+value_tier: low
+utility: false
+backlogged: false
 highlight: 用亲友链接申请 Currensea 旅行借记卡，境外消费满 £100 后双方各得 £10，活动写到「另行通知前有效」
 regions: '[英区] 仅英国居民18岁以上；须持有英国银行活期账户'
 kyc_level: foreign_only

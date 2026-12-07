@@ -8,6 +8,10 @@ brand: ECOS
 value: 500 THD（官方换算器5年理论值约$13，非现金）+30天350 THD+邀请各200 THD
 value_num: 13
 cost: 真正免费
+value_tier: low
+utility: false
+backlogged: false
+reputation: poor
 highlight: 邮箱注册送100 MP+抽奖券，3个活跃日攒100 THD开农场，30天350 THD；邀请双方各200 THD；官方码500BTC再得500 THD；每周Achievers联赛免费参加，每天首点各得1分
 regions: '[全球] 18岁以上；受制裁与受限辖区不可用'
 kyc_level: none

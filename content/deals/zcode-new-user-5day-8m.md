@@ -8,6 +8,9 @@ brand: ZCode
 value: 5 天合计约 4,000 万 Token（每天 800 万，免费）
 value_num: 10
 cost: 真正免费
+value_tier: low
+utility: false
+backlogged: false
 highlight: 智谱官方编程客户端 ZCode：新用户连接 BigModel（国内）或 Z.ai（海外）账号后，从首次使用起 5 天内每天发 800 万 Token 体验额度——GLM-5.3 每天 300 万、GLM-5.3-Flash 每天 500 万，每天刷新、5 天后失效，不用付款也不用绑卡
 regions: '[全球] 国内走BigModel、海外走Z.ai；额度只能在ZCode客户端内（Mac/Windows/Linux）'
 kyc_level: none

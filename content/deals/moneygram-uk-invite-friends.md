@@ -8,6 +8,9 @@ brand: MoneyGram
 value: 约 £10（待核实）
 value_num: 10
 cost: 需要邀请条件
+value_tier: low
+utility: false
+backlogged: false
 highlight: 老客用 App/网站的 Refer and Earn 发专属链接或码，新客注册后在首笔线上国际汇款时抵扣；官方只写「折扣金额与最低汇款额以 Refer and Earn 页显示为准」，第三方普遍标 £10
 regions: '[英区] 英国（汇款须走moneygram.com或MoneyGram App）'
 kyc_level: foreign_only

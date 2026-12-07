@@ -8,6 +8,9 @@ brand: AvaHost
 value: €11/年（≈$12.8）
 value_num: 13
 cost: 需要充值
+value_tier: low
+utility: false
+backlogged: false
 highlight: 1 vCPU／512MB／20GB NVMe／1 个独立 IPv4／1Gbps／不限流量，摩尔多瓦机房年付 €11；全场虚拟主机、VPS 与独服首付可用码 BFAVA 再 8 折
 regions: '[全球] 摩尔多瓦基希讷乌机房（欧洲访问好，国内无优化线路）'
 kyc_level: none

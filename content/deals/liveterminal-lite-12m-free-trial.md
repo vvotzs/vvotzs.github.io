@@ -8,6 +8,9 @@ brand: LiveTerminal
 value: ≈$119.88（12 个月 × $9.99，之后按月计费）
 value_num: 120
 cost: 免费试用
+value_tier: low
+utility: true
+backlogged: false
 highlight: 新账号在面板聊天窗发送「LET Cyber Monday」即开 12 个月 $0：4 vCPU Ryzen 9 7950X3D、8GB DDR5、10GB NVMe、1Gbps 共享上行不限月流量，Hetzner 赫尔辛基；NAT 共享 IPv4，入站靠自选端口映射
 regions: '[全球] 芬兰赫尔辛基 HEL1（Hetzner）；11/30 23:59 PT 前注册的新账号，每人限一个'
 kyc_level: none

@@ -8,6 +8,9 @@ brand: KRAFTON
 value: 限时免费 API（另有限速）
 value_num: 0
 cost: 真正免费
+value_tier: low
+utility: false
+backlogged: false
 highlight: KRAFTON 自研 30B-A4B MoE 模型，Apache 2.0 权重，发布期限时免费开放 API；262K 上下文，兼容 OpenAI（/v1/chat/completions）、Codex（/v1/responses）与 Anthropic（/v1/messages）三套接口，Playground 免登录可试
 regions: '[全球] 社交登录注册即建组织与 API key；不限地区'
 kyc_level: none

@@ -8,6 +8,9 @@ brand: Vodafone UK
 value: 50GB + 500 分钟 + 500 条短信（约 £10）
 value_num: 0
 cost: 免费试用
+value_tier: low
+utility: false
+backlogged: false
 highlight: 活动已结束并转入归档：2026-11-22 复核官方活动页，标题与正文已改成「Our free Network Trial has now ended」，伦敦试用不再接受下单。历史内容：Vodafone UK 的 Pay as you go Plus eSIM 免费 7 天，含 50GB 英国流量、500 分钟英国通话、500 条短信与一个 +44 英国号码，不用换号也不用绑卡；社区称为「音乐节 eSIM」，下单时设备必须定位在伦敦，部分用户提交报风控。详情页保留备查，替代方案见页面顶部的同分类推荐
 regions: '[英区] 仅限伦敦：下单时设备定位必须在伦敦，试用期只能英国本土使用'
 kyc_level: foreign_only

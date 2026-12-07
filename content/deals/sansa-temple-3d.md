@@ -8,6 +8,9 @@ brand: Sansa Temple
 value: 完全免费（免注册）
 value_num: 0
 cost: 真正免费
+value_tier: low
+utility: false
+backlogged: false
 highlight: 浏览器里的韩国禅修寺庙：电脑 WASD／鼠标、手机触控走进山门与石径，听风声木鱼与诵经，敲木鱼、数念珠、与在线访客一起合十礼佛，免注册
 regions: '[全球] 浏览器 3D；电脑与手机均可，无需账号'
 kyc_level: none

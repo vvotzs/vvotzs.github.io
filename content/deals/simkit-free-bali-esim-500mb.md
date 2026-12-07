@@ -8,6 +8,9 @@ brand: SimKit
 value: 印尼 eSIM 500MB / 7 天
 value_num: 3
 cost: 真正免费
+value_tier: low
+utility: false
+backlogged: false
 highlight: 悉尼小商家 SimKit 试点送印尼（巴厘岛）eSIM：500MB、7 天，落地首次联网才开始计时，填邮箱领取、不用绑卡，每人/每台设备一份，发完即止；官方页现写明活动已结束
 regions: '[印尼] 印尼全境，巴厘岛、龙目岛、吉利群岛'
 cn_usable: 'no'

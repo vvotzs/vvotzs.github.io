@@ -8,6 +8,9 @@ brand: Revolut
 value: £10–£200
 value_num: 50
 cost: 需要邀请条件
+value_tier: mid
+utility: false
+backlogged: false
 highlight: 好友完成开户+入金+实体卡+3 笔消费，邀请人拿现金奖励
 regions: '[多区] 英区/EEA/美区/新加坡/澳洲等落地市场，金额与门槛各区不同'
 kyc_level: foreign_only

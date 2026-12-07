@@ -8,6 +8,9 @@ brand: Wispr Flow
 value: 免费（Pro $15/月）
 value_num: 0
 cost: 真正免费
+value_tier: low
+utility: false
+backlogged: false
 highlight: Wispr Flow 免费版就能在 Mac、Windows、iPhone、Android 上做 AI 语音听写，支持 100 多种语言、还带 Notetaker 会议记录与 MCP 接入，不用绑卡；只有每周额度限制，Pro $15/月解锁
 regions: '[全球] Mac/Windows/iPhone/Android；注册即可、免绑卡；支持100多种语言'
 kyc_level: none

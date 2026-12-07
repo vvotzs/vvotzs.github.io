@@ -8,6 +8,9 @@ brand: Bitrefill
 value: 1GB eSIM
 value_num: 5
 cost: 真正免费
+value_tier: low
+utility: false
+backlogged: false
 highlight: 只在官方 App 里出现：邮箱验证过、从没买过或领过 eSIM 的账号，eSIM 页会出现免费横幅，选目的地直接下单
 regions: '[全球] 仅限官方iOS/Android App；可用目的地以App内列表为准'
 cn_usable: 'no'

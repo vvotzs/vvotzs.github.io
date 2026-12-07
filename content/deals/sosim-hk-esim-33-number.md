@@ -8,6 +8,9 @@ brand: SoSIM (3HK)
 value: HK$33 开卡含 50GB / 30 天（约 $4）
 value_num: 4
 cost: 需要充值
+value_tier: low
+utility: true
+backlogged: false
 highlight: 3 香港旗下 SoSIM 在官网或微信小程序线上买 HK$33 eSIM，邮箱收二维码、约 10 分钟开通 +852 号码；新卡可选 50GB/30 天香港套餐或 5 日亚太外游；号码有效期 120 天，增值 ≥HK$20 即延长；香港实名后可在境外漫游收短信
 regions: '[香港] +852号码，网店支持Visa/Master、AlipayHK、内地支付宝、微信与银联'
 cn_usable: 'yes'

@@ -8,6 +8,9 @@ brand: Instinct
 value: $0（内测期免费）
 value_num: 0
 cost: 需要邀请条件
+value_tier: low
+utility: false
+backlogged: false
 highlight: 发条短信或打个电话就能派活：它有自己的云电脑、浏览器、邮箱和电话线，能替你订餐、订票、退款、打客服电话，也能连 Gmail、日历、1Password；内测期不收月费，老用户可发邀请链接，没有就绑手机号排队
 regions: '[全球] 美国团队运营；手机号＋邀请或等候名单'
 kyc_level: none

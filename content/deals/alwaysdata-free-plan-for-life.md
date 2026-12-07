@@ -8,6 +8,9 @@ brand: alwaysdata
 value: 1 GB SSD / 256 MB 内存 / ¼ CPU（0 €/月，终身）
 value_num: 5
 cost: 真正免费
+value_tier: low
+utility: true
+backlogged: false
 highlight: 官方 Free 档写明面向个人需求、无广告、终身可用：0 €/月，1 GB SSD、256 MB 内存、¼ CPU、3 天备份，可用自有域名收发邮件并附一个 alwaysdata.net 站点地址
 regions: '[全球] 个人用途，无广告'
 kyc_level: none

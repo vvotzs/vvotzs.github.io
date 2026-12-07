@@ -8,6 +8,9 @@ brand: eSIM-san
 value: 日本 eSIM 1GB / 1 天（原价约 260 日元起）
 value_num: 3
 cost: 真正免费
+value_tier: low
+utility: false
+backlogged: false
 highlight: 加官方 LINE（@esim-san）后在菜单里取折扣码，购买「日本eSIM 1GB／1日」时于结账页输入，价格直接变 0 日元；购买前也能参加，每人限一次，1GB／3 天那档不在范围内，活动写到 2026-12-31
 regions: '[日区] 仅日本eSIM 1GB/1日这一档；需能收esim-san.jp邮件'
 cn_usable: 'no'

@@ -8,6 +8,9 @@ brand: RikkaHub
 value: 完全免费（无广告无内购，AGPL-3.0开源）
 value_num: 0
 cost: 真正免费
+value_tier: low
+utility: false
+backlogged: false
 highlight: 原生Android聊天客户端：模型自己接、界面走Material 3，还带免root的Linux工作区与「AI操控手机」；9,130 Stars、无内购无广告，代码AGPL-3.0全开。
 regions: '[全球] Android 8.0+即可用，官方APK限arm64-v8a；无地区限制'
 kyc_level: none

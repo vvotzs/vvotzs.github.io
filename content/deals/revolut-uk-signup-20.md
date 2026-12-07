@@ -8,6 +8,9 @@ brand: Revolut
 value: £20
 value_num: 20
 cost: 需要充值
+value_tier: mid
+utility: false
+backlogged: false
 highlight: 英国新客用手机号领专属链接开户，完成身份验证后下第一笔 ≥£1 的卡消费，£20 直接进账户；活动 2026-12-31 23:59 CET 结束
 regions: '[英区] 英国（英格兰/苏格兰/威尔士），及十余个欧区市场'
 kyc_level: foreign_only

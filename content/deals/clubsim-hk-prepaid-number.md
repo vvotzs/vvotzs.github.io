@@ -8,6 +8,9 @@ brand: Club SIM (csl)
 value: HK$15/年保号
 value_num: 2
 cost: 需要充值
+value_tier: low
+utility: true
+backlogged: false
 highlight: csl 的自选组合预付卡：0 月租、eSIM 免卡费线上下单，首单凑够 HK$50 就拿到 +852 号码；之后 365 天内买一次最便宜的 HK$15 亚洲通行证就续一年，内地可免费收短信
 regions: '[香港] +852号码，csl网络，最高4.5G 42Mbps；全球免费接收短信'
 cn_usable: 'yes'

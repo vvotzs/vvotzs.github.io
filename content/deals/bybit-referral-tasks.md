@@ -8,6 +8,10 @@ brand: Bybit
 value: 500 USDT
 value_num: 500
 cost: 需要交易量
+value_tier: mid
+utility: false
+backlogged: false
+reputation: disputed
 highlight: 首笔 $50 交易起，按 $500/$10,000 交易量分档发 50+100+100 USDT
 regions: '[全球站] Bybit Global支持的国家/地区（部分地区受限）'
 kyc_level: foreign_only

@@ -8,6 +8,9 @@ brand: OpenAI
 value: $100（2,500 credits）
 value_num: 100
 cost: 真正免费
+value_tier: high
+utility: false
+backlogged: false
 highlight: 美国或加拿大在读大学生（领取时人在美加）用学校邮箱过 SheerID，ChatGPT Free / Go / Plus / Pro 任一账号都能领 $100 等值 Codex 额度，用量页显示 2,500 credits，额度在套餐自带 Codex 用量之外另算，发放后 12 个月有效
 regions: '[美/加区] 仅美国、加拿大在读大学生且领取时在当地；法国学生另有UNiDAYS €50'
 kyc_level: foreign_only

@@ -8,6 +8,9 @@ brand: HSBC UK
 value: £500（约 $650）
 value_num: 650
 cost: 需要交易量
+value_tier: high
+utility: false
+backlogged: false
 highlight: 用 Current Account Switch Service 全量转户到 HSBC Premier，并满足年薪 £10 万或存入 £10 万储蓄/投资，官方给 £500；账户本身免月费，官方把它同时标成英国目前最大的转户奖
 regions: '[英区] 英国居民（18岁以上），需£10万年薪或资产'
 kyc_level: foreign_only

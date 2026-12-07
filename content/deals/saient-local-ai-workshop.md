@@ -8,6 +8,9 @@ brand: Saient
 value: 完全免费（本地不限次）
 value_num: 0
 cost: 真正免费
+value_tier: low
+utility: false
+backlogged: false
 highlight: Windows／Linux 桌面端：GGUF 对话、带终端的本地编程 Agent、SDXL 生图、Wan／CogVideoX 生视频、Kokoro 配音与 LoRA 训练全在本地跑；Android 端只有对话、SDXL-Lightning 生图与离线剪辑，暂无 Wan 生视频
 regions: '[全球] 桌面版 Windows／Linux；手机版 Android（Google Play）；全部本地推理，免账号免 Key'
 kyc_level: none

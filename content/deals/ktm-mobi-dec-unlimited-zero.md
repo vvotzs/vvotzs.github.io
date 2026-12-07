@@ -8,6 +8,9 @@ brand: kt M mobile
 value: 7 款选 1 款 0 元（最高原价 17,663 韩元，约 $12）
 value_num: 12
 cost: 免费试用
+value_tier: low
+utility: false
+backlogged: false
 highlight: kt M모바일直营店 12/1–12/31：mobi 首购日本、中国、越南无限流量 eSIM 共 7 款任选 1 款 0 韩元，中国无限 3 天或 4 天也在内；按手机号每人限 1 件
 regions: '[韩区] 首购用户，需韩国手机号验证'
 cn_usable: 'yes'

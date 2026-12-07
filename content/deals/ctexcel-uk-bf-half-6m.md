@@ -8,6 +8,9 @@ brand: CTExcel (China Telecom Europe)
 value: 省£29.70（≈$37，6个月）
 value_num: 37
 cost: 需要充值
+value_tier: mid
+utility: true
+backlogged: false
 highlight: 新用户首购半价：中英通 22GB/月（英国+中国大陆共享，含 5GB 欧洲）从 £9.90 降到 £4.95/30 天，最多买 6 个月合 £29.70；含 500 分钟英国本地通话与无限英国短信，靠 WiFi Calling 激活
 regions: '[英区] 英国 CTExcel（EE 网络）；中国大陆漫游可用；套餐含 5GB 欧洲漫游'
 cn_usable: 'yes'

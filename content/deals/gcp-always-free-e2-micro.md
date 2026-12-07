@@ -8,6 +8,9 @@ brand: Google Cloud
 value: e2-micro + 30GB 标准盘 + 1GB 出站/月（$0，长期）
 value_num: 0
 cost: 真正免费
+value_tier: low
+utility: true
+backlogged: false
 highlight: Free Tier无截止日期：每月1台非抢占式e2-micro（us-west1／us-central1／us-east1任选）、30GB标准永久磁盘、1GB北美出站流量，另含Cloud Run、BigQuery、Cloud Storage 5GB等20+项每月免费额度
 regions: '[全球] 需Google Cloud账单账户；e2-micro仅限俄勒冈、爱荷华、南卡罗来纳3个美国区域'
 kyc_level: none

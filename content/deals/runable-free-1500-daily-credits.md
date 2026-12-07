@@ -8,6 +8,9 @@ brand: Runable
 value: 每天 1,500 credits（免费档，另有 $50 广告额度）
 value_num: 20
 cost: 真正免费
+value_tier: mid
+utility: false
+backlogged: false
 highlight: Runable 的 Free 计划不收费、每天发 1,500 credits：建站做 App、做幻灯片、生图、调研文档，带 3,000+ 插件，页上另挂限时 $50 广告额度
 regions: '[全球] runable.com，英文界面，线上注册'
 kyc_level: none

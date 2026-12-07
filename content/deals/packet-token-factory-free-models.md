@@ -8,6 +8,9 @@ brand: Packet.ai
 value: 3款开放权重模型token全免（约1个月）
 value_num: 0
 cost: 真正免费
+value_tier: low
+utility: false
+backlogged: false
 highlight: OpenAI兼容端点，改个base_url就能接现有代码：免费期内输入与输出token都按$0计，只需邮箱/Google加一次短信验证，不绑卡
 regions: '[全球] 邮箱或Google账号注册；需可收短信的手机号验证，不绑卡'
 kyc_level: none

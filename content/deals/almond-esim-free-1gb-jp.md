@@ -8,6 +8,9 @@ brand: Almond eSIM
 value: 日本国内1GB（约200日元≈$1.3）
 value_num: 1
 cost: 真正免费
+value_tier: low
+utility: false
+backlogged: false
 highlight: 邮箱注册即送国内1GB（以200日元余额发放），1GB=200日元充多少用多少、数据不过期，纯数据副卡无号码，仅日本境内上网
 regions: '[日区] 仅日本境内上网（国内従量プラン）；海外套餐另付'
 cn_usable: 'no'

@@ -8,6 +8,9 @@ brand: Celesto
 value: $5 运行额度（≈333 小时 Micro）
 value_num: 5
 cost: 免费试用
+value_tier: low
+utility: false
+backlogged: false
 highlight: 注册即送 $5 Micro 运行额度、不用信用卡，30 天内可用；Micro 1 vCPU / 2 GB / 20 GB 每小时 $0.015，等于 333 小时，可挂 2 台保留型沙盒
 regions: '[全球] celesto.ai英文站，邮箱注册即可、无需绑卡；沙盒受宿主容量限制'
 kyc_level: none

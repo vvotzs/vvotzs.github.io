@@ -8,6 +8,9 @@ brand: Reactive Network
 value: $5,500
 value_num: 5500
 cost: 真正免费
+value_tier: low
+utility: false
+backlogged: false
 highlight: 用 Reactive Omni 写事件驱动合约，三个赛道任选，冠军最高 $2,000，没有合约经验也能参加
 regions: '[全球] 线上提交，需公开仓库与演示视频'
 kyc_level: none

@@ -8,6 +8,9 @@ brand: Vercel
 value: $0（原价 $5 / 1,000 次请求）
 value_num: 20
 cost: 真正免费
+value_tier: mid
+utility: false
+backlogged: false
 highlight: AI Gateway 里的 Parallel 联网搜索，只要在工具配置里把模式设为 fast，就一直免费到 2027-01-31，不用另开 Parallel 账号；eve agent 默认走的也是这个免费模式
 regions: '[全球] 有Vercel账号即可，模型token费用照常计'
 kyc_level: none

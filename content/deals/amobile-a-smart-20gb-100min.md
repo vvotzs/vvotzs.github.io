@@ -8,6 +8,9 @@ brand: A모바일（에이모바일）
 value: 7个月共70韩元（20GB+100分/月）
 value_num: 0
 cost: 需要充值
+value_tier: low
+utility: false
+backlogged: false
 highlight: A모바일的20GB/100分/100条套餐：开通起7个月（含开通当月）每月只要10韩元（含税），第8个月回到23,090韩元；官网可直接「eSIM 가입하기」线上即开，不用等卡寄到
 regions: '[韩区] 需韩国本人认证与本人名义号码；线上eSIM开通，仅限韩国本地使用'
 cn_usable: 'no'

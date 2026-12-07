@@ -8,6 +8,9 @@ brand: Disney+ / Hulu
 value: $96（12个月省，原价$12.99/月）
 value_num: 96
 cost: 需要充值
+value_tier: mid
+utility: false
+backlogged: false
 highlight: 含广告的Disney+与Hulu合订包黑五价$4.99/月、锁价12个月，原价$12.99/月，一年省$96；无广告Premium档$14.99/月（原$21.99）；11/24开卖、11/30 23:59（美西）截止，只能在disneyplus.com下单
 regions: '[美区] 美国居民18岁以上；新用户与合格回流用户，现役Disney+、Hulu、ESPN或合订包订阅者不可用'
 kyc_level: none

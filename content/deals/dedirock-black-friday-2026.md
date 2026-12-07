@@ -8,6 +8,9 @@ brand: DediRock
 value: 年付 $9.88 起（≈$0.82/月）
 value_num: 10
 cost: 需要充值
+value_tier: low
+utility: false
+backlogged: false
 highlight: 黑五专页在架九档美国 KVM 年付机：LA／NY 各三档 $9.88（1C／1GB／10GB SSD／1TB）、$17.68（1C／2GB／20GB／2TB）、$27.68（2C／3GB／40GB／3TB），存储型 $11.88 起给到 256GB 盘；全部 1Gbps、独立 IPv4、Virtualizor 面板
 regions: '[全球] 美国洛杉矶、纽约机房（下单时选）；支持卡/PayPal，社区称可用支付宝（以结账页为准）'
 kyc_level: none

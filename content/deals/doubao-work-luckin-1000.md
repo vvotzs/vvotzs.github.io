@@ -8,6 +8,9 @@ brand: 豆包工作
 value: 1,000豆包工作额度（约¥8）
 value_num: 8
 cost: 真正免费
+value_tier: low
+utility: true
+backlogged: false
 highlight: 在豆包电脑版对话里发口令「瑞幸豆包工作入职礼」，按提示领1000豆包工作额度，每账号一次、不用绑卡；再邀1位豆包电脑版新用户完成体验，双方各得1张瑞幸咖啡券
 regions: '[中国区] 中国大陆豆包账号，活动页须在豆包电脑版内打开'
 kyc_level: cn_ok

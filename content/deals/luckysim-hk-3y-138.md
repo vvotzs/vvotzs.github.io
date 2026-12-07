@@ -8,6 +8,9 @@ brand: Lucky SIM
 value: HK$138/3年（约$18）
 value_num: 18
 cost: 需要充值
+value_tier: low
+utility: false
+backlogged: false
 highlight: CSL 网络的 3 年预付卡：HK$138 拿 +852 号码，1,095 天内含 30GB 香港流量（42Mbps）与 2,000 分钟本地通话，实体卡或 eSIM 二选一，出国收短信不用另外养号
 regions: '[香港] +852号码，租用CSL网络；套餐只覆盖香港本地数据与通话，漫游需另购'
 cn_usable: 'no'

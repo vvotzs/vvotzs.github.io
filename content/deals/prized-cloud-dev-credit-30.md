@@ -8,6 +8,9 @@ brand: Prized
 value: $30 云开发机额度
 value_num: 30
 cost: 真正免费
+value_tier: mid
+utility: true
+backlogged: false
 highlight: 新工作区直接送 $30 云开发机额度、不用绑卡；只能用 Nano/Micro/Extra Small/Small 四档、同时 1 台，空闲 2 小时自动暂停只收磁盘费——$30 约够 Small 全开 9 天或每天开 8 小时用半个月
 regions: '[全球] prized.dev 网页注册或 prized login 浏览器登录；机房在创建 box 时选'
 kyc_level: none

@@ -8,6 +8,9 @@ brand: Sendwave
 value: 约 $20
 value_num: 20
 cost: 需要邀请条件
+value_tier: mid
+utility: false
+backlogged: false
 highlight: 首笔前填推荐码，双方各得抵扣（金额随国家/通道变化）
 regions: '[美区/欧区] 美区与欧区为不同实体与通道，抵扣金额按通道不同'
 kyc_level: foreign_only

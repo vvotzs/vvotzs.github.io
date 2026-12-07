@@ -8,6 +8,9 @@ brand: VideoProc
 value: 26 款软件总值 $1,340＋Converter AI 终身授权版 $89.95
 value_num: 1340
 cost: 真正免费
+value_tier: high
+utility: true
+backlogged: false
 highlight: 填邮箱就领正版 Converter AI V7.8（锁在旧 AI 模型、无免费更新）外加 Ashampoo、Wise、DearMob 等 26 款软件，官方倒计时到 12-27 00:00
 regions: '[全球] 线上领取，需有效邮箱并同意营销邮件；软件分 Windows / Mac 版'
 kyc_level: none

@@ -8,6 +8,9 @@ brand: ShopBack
 value: $30 返现（平时 $15）
 value_num: 30
 cost: 需要邀请条件
+value_tier: low
+utility: false
+backlogged: false
 highlight: 黑五把推荐奖励从 $15 翻倍到 $30：经邀请链接或邀请码注册的新用户，180 天内消费满 $10 并累计 $10 已确认返现、绑好 PayPal，即拿 $30；推荐人同得 $30、人数无上限
 regions: '[美/澳/德/港/新马泰/台韩等13国] 按站点币种计价，美区 $30；仅当地站点新用户'
 kyc_level: foreign_only

@@ -8,6 +8,9 @@ brand: DigitalPlat
 value: 免费二级域名（约 $10/年）
 value_num: 10
 cost: 真正免费
+value_tier: low
+utility: true
+backlogged: false
 highlight: 非营利项目 DigitalPlat 免费给二级域名：.dpdns.org、.qzz.io、.qd.je 等后缀注册与续期都免费，NS 可委派给 Cloudflare 自己管 DNS；注册需真实 WHOIS 信息 + GitHub 认证，默认每个账号 1 个域名
 regions: '[全球] 网页端注册（dash.domain.digitalplat.org），DNS可交给Cloudflare'
 kyc_level: none

@@ -8,6 +8,9 @@ brand: Clearpay
 value: £10（约 $13）
 value_num: 13
 cost: 需要邀请条件
+value_tier: low
+utility: false
+backlogged: false
 highlight: 接受好友的 Clearpay 邀请开新户，就能拿到 £10 推荐抵扣券，下次 £50 及以上的 Clearpay 订单自动抵扣；券 90 天内有效、一次用完，推荐人同样拿 £10
 regions: '[英区] 英国Clearpay（Afterpay UK）新客户；18岁以上'
 kyc_level: foreign_only

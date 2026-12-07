@@ -8,6 +8,9 @@ brand: Waves
 value: $79（永久买断授权）
 value_num: 79
 cost: 真正免费
+value_tier: low
+utility: false
+backlogged: false
 highlight: 黑五限时免费：把6款罕见模拟前级做进一枚插件的Rogue Pre-Focus（原价$79、促销价$34.99），领取即永久买断，一人一枚序列号、先到先得，官网倒计时到11/30
 regions: '[全球] waves.com官网直领，macOS/Windows的64位VST3/AU/AAX；不支持SuperRack与LV1'
 kyc_level: none

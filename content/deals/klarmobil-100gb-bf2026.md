@@ -8,6 +8,9 @@ brand: klarmobil
 value: 100GB 5G月€9.99，第25个月仍同价，0€开通费
 value_num: 12
 cost: 需要充值
+value_tier: low
+utility: true
+backlogged: false
 highlight: 官网首页实读：100GB Allnet Flat 月9.99€（省71%），Vodafone D网5G、最高100Mbit/s，含德国境内全flat通话短信与EU漫游，第25个月起仍9.99€；0€开通费、可eSIM、月可解约（另有24个月合约版）
 regions: '[德区] +49德国号，Vodafone网络；EU漫游含'
 cn_usable: 'no'

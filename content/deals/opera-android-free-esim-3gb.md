@@ -8,6 +8,9 @@ brand: Opera
 value: 3GB / 3 天（约 $10）
 value_num: 10
 cost: 真正免费
+value_tier: low
+utility: false
+backlogged: false
 highlight: 不绑卡、不填邮箱，在 Opera 安卓版里点几下领 3GB，可用在埃及、土耳其、东南亚等 47 地
 regions: '[全球] 免费额度仅11个市场发放；可用目的地47个（不含海湾国家）'
 cn_usable: 'no'

@@ -8,6 +8,9 @@ brand: T-Mobile
 value: 30 天无限流量（约 $50）
 value_num: 50
 cost: 真正免费
+value_tier: mid
+utility: false
+backlogged: false
 highlight: 非 T-Mobile 用户用 eSIM 开一条副线，30 天无限高速数据、T-Satellite 卫星短信与会员权益，原号原套餐不动，不用信用卡也不查信用
 regions: '[美区] 仅限美国/波多黎各境内，非 T-Mobile 在网用户'
 cn_usable: 'no'

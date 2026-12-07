@@ -8,6 +8,9 @@ brand: IG
 value: £50–£1,000（60%仅£50–£62）
 value_num: 50
 cost: 需要交易量
+value_tier: mid
+utility: false
+backlogged: false
 highlight: 英国新客11/30前用码开户、当月投满£500并保持平均£500到2027-02-28，随机发£50–£1,000美股；不用找人推荐，门槛比推荐计划低一半
 regions: '[英区] 仅英国居民、18岁以上、IG全新客户'
 kyc_level: foreign_only

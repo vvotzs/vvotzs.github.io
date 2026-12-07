@@ -8,6 +8,9 @@ brand: BMO
 value: 最高 $2,000（$1,000 支票 + $1,000 货基）
 value_num: 2000
 cost: 需要充值
+value_tier: high
+utility: false
+backlogged: false
 highlight: 开 BMO Relationship Checking，90 天内合格直存 $10,000 / $15,000 / $20,000 得 $600 / $800 / $1,000；同时开 Growth Money Market 并存入 $150,000 新资金再得 $1,000
 regions: '[美区] 美国BMO个人新客户；需专属promo code'
 kyc_level: foreign_only

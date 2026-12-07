@@ -8,6 +8,9 @@ brand: L53
 value: 首年免费（续费$0.99–2.99/年）
 value_num: 20
 cost: 真正免费
+value_tier: mid
+utility: true
+backlogged: false
 highlight: 官网现列「FREE 1st/y」，新用户结账填码newuser首年0元；续费$0.99–2.99/年，可托管Cloudflare
 regions: '[全球] L53（英国1024 Ltd运营）客户中心customer.l53.net；后缀.ggff.net'
 kyc_level: none

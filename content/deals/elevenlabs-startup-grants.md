@@ -8,6 +8,9 @@ brand: ElevenLabs
 value: $5,500+（12个月Scale+33M字符）
 value_num: 5500
 cost: 真正免费
+value_tier: high
+utility: false
+backlogged: false
 highlight: 早期创业团队申请通过即得12个月Scale套餐+3,300万字符（官方称价值超$5,500），覆盖TTS、声音克隆与Agents，通常一周内出结果
 regions: '[全球] 线上申请；仅限员工少于25人的初创或小公司（代理商、咨询公司、中小企业不符）'
 kyc_level: none

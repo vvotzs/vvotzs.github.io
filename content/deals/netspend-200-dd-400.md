@@ -8,6 +8,10 @@ brand: NetSpend
 value: $200
 value_num: 200
 cost: 需要交易量
+value_tier: high
+utility: false
+backlogged: false
+reputation: disputed
 highlight: 开 NetSpend Debit Account（Pathward 托管、FDIC），60 天内工资直存累计 $400，并保持直存到第 90 天，得 $200；无信用查询、无最低余额
 regions: '[美区] 美国各州（Vermont 不能开卡）；需 SSN 与身份验证'
 kyc_level: foreign_only

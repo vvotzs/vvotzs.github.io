@@ -8,6 +8,9 @@ brand: WiseCleaner
 value: 11 款软件总值 $435.63
 value_num: 435
 cost: 真正免费
+value_tier: high
+utility: true
+backlogged: false
 highlight: WiseCleaner 联合 11 个品牌，每 3 天放一款付费 Windows 软件，分享活动页后填邮箱领授权
 regions: '[全球] 线上领取，需有效邮箱；Windows 软件'
 kyc_level: none

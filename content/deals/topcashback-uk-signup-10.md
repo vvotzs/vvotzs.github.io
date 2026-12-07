@@ -8,6 +8,9 @@ brand: TopCashback UK
 value: £10（约 $13）
 value_num: 13
 cost: 需要邀请条件
+value_tier: low
+utility: false
+backlogged: false
 highlight: 11 月 16 日 10:00 至 29 日 10:00（GMT）经邀请链接注册，180 天内在合格商家累计 £10 已确认返现，可得 £10 奖励
 regions: '[英区] 仅英国站topcashback.co.uk；18岁以上英国新用户'
 kyc_level: foreign_only

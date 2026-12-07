@@ -8,6 +8,9 @@ brand: Ghost-Downloader-3
 value: 免费开源（GPL-3.0），顶替五个下载器
 value_num: 5
 cost: 真正免费
+value_tier: low
+utility: false
+backlogged: false
 highlight: 一个 App 吃下 HTTP、磁力/BT、FTP、M3U8、MPEG-DASH、eD2k，还带 YouTube/Bilibili 选段与 GitHub/HuggingFace 镜像加速；Windows/macOS/Linux/Android 原生四端，免账号免绑卡
 regions: '[全球] Windows 10+ / macOS 13+ / Linux（glibc 2.35+）/ Android 9+，x86_64 与 arm64'
 kyc_level: none

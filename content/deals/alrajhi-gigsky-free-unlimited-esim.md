@@ -8,6 +8,9 @@ brand: Al Rajhi Bank
 value: 无限流量 eSIM 3–7 天（约 $30）
 value_num: 30
 cost: 需要交易量
+value_tier: mid
+utility: false
+backlogged: false
 highlight: 沙特 Al Rajhi 银行合格信用卡 / 预付卡持卡人可免费领 GigSky 无限流量 eSIM：Infinite 卡 7 天，Signature / Platinum / 预付卡 3 天，另送 20–30% 追加套餐折扣；中国大陆漫游是否在内需按 GigSky Visa Destinations 目的地清单核实
 regions: '[沙特] 仅Al Rajhi合格信用卡与预付卡持卡人；目的地按GigSky Visa Destinations清单'
 cn_usable: 'yes'

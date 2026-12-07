@@ -8,6 +8,10 @@ brand: OKX
 value: 最高 €400
 value_num: 430
 cost: 需要交易量
+value_tier: high
+utility: false
+backlogged: false
+reputation: disputed
 highlight: 验证 + 入金 €100 + 逐档交易量，按任务发券，地区差异大
 regions: '[EEA欧区] 欧洲经济区示例€400，其他地区档位不同'
 kyc_level: foreign_only

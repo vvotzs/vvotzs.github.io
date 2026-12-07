@@ -8,6 +8,9 @@ brand: Sesame
 value: 免费（30 分钟/天）
 value_num: 5
 cost: 真正免费
+value_tier: low
+utility: false
+backlogged: false
 highlight: Sesame 的 Maya / Miles 等角色以超拟真的实时语音著称：免费档每天 30 分钟通话＋每周限量 credits，iOS / Android 直接打；Sesame Link 还能让你一个电话听遍 Claude Code、Codex 各 session 的状态，聚焦某个 session 与它实时对话、批权限、开新任务。
 regions: '[多区] app在98个国家/地区上架（美英、27个欧盟国、日韩、东南亚、加墨澳、中东等）；不含中国大陆、香港、印度'
 kyc_level: cn_ok_extra

@@ -8,6 +8,9 @@ brand: Gate
 value: 20 USDT（前 500 名）+ 签到最多 70 WLFI
 value_num: 20
 cost: 需要交易量
+value_tier: low
+utility: false
+backlogged: false
 highlight: 没在 Gate 用过闪兑的新用户，报名并完成一笔 ≥1 USDT 的闪兑就直接拿 20 USDT（前 500 名）；每天闪兑 ≥20 USDT 再签到领 10 WLFI，8 万 WLFI 池先到先得
 regions: '[全球站] 需完成KYC；受限地区不可参与，奖励以双币投资体验金/WLFI现货发放'
 kyc_level: cn_ok

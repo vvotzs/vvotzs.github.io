@@ -8,6 +8,9 @@ brand: Subquadratic
 value: $15 API 额度（约1.5亿输入 / 3,000万输出）
 value_num: 15
 cost: 真正免费
+value_tier: low
+utility: false
+backlogged: false
 highlight: 2026-12-02 发布的 4M 上下文推理模型，前 10,000 名在 console.subq.ai 注册的用户送 $15 token（输入 $0.10、输出 $0.50、缓存输入 $0.01 每百万），OpenAI 兼容、建 Key 即用。
 regions: '[全球] console.subq.ai 邮箱注册；$15 限前 1 万名，页面不显示剩余名额'
 kyc_level: none

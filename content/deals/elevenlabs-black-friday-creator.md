@@ -8,6 +8,9 @@ brand: ElevenLabs
 value: $121（≈55% off）
 value_num: 121
 cost: 需要充值
+value_tier: low
+utility: false
+backlogged: false
 highlight: 黑五活动到 12 月 1 日：Creator 年付首年 $8.25/月（约 $99/年，原 $18.33/月）、Pro 首年 $37.13/月（原 $82.50/月），含专业声音克隆与商用授权
 regions: '[全球] ElevenLabs官网订阅，支持主流信用卡/PayPal（以结账页为准）'
 kyc_level: none

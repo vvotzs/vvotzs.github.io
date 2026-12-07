@@ -8,6 +8,9 @@ brand: 智谱 AutoClaw（澳龙）
 value: 1 亿 Tokens（1 万积分）
 value_num: 8
 cost: 真正免费
+value_tier: low
+utility: false
+backlogged: false
 highlight: 11 月 16 日 00:00–22 日 23:59（北京时间）登录 AutoClaw 客户端即领 100M Tokens（=10,000 积分），每账号一次，额度 22 日 23:59 统一失效
 regions: '[中国区/全球] AutoClaw Mac/Windows客户端，智谱账号登录，新老用户都能领'
 kyc_level: cn_ok

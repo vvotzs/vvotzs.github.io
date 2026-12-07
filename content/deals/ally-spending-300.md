@@ -8,6 +8,9 @@ brand: Ally Bank
 value: $300
 value_num: 300
 cost: 需要交易量
+value_tier: high
+utility: false
+backlogged: false
 highlight: 用码 ALLY300 开首个 Spending Account，每月直存满 $1,000 就给 $50，最多 6 个月共 $300；无月费、无最低余额
 regions: '[美区] 全美线上开户（Ally Bank，FDIC成员），需美国身份与地址'
 kyc_level: foreign_only

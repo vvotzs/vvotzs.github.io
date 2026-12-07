@@ -8,6 +8,9 @@ brand: HostNamaste
 value: $14.99/年（1GB 内存＋1GB 赠送，等于 2GB）
 value_num: 15
 cost: 需要充值
+value_tier: low
+utility: true
+backlogged: false
 highlight: 黑五专页：KVM 1GB/20GB NVMe/2TB 年付 $14.99，每台再送 1GB 内存；Linux 共享主机用码 5PERYEARSHAREDHOSTING 只要 $5/年
 regions: '[全球] 洛杉矶、多伦多、荷兰三机房；自助 KVM，无管理、无中文支持'
 kyc_level: none

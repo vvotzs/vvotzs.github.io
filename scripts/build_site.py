@@ -4555,7 +4555,12 @@ def cat_row(deal: dict, en: dict, lang: str, today, ended_label: bool = False) -
 
 
 def is_backlogged_deal(deal: dict) -> bool:
-    """低通过率 / 长期积压的申请类条目：热度不高、几乎没人成功，排到同分类最后。"""
+    """低通过率 / 长期积压的申请类条目：热度不高、几乎没人成功，排到同分类最后。
+
+    CMS「积压难通过」勾选（backlogged）为准；没有这个字段的老数据才按关键词判断。
+    """
+    if "backlogged" in deal:
+        return bool(deal.get("backlogged"))
     text = " ".join(
         str(deal.get(k) or "")
         for k in ("title", "conditions", "risk", "highlight", "regions", "url", "source_url")
@@ -4573,14 +4578,6 @@ def is_backlogged_deal(deal: dict) -> bool:
 VOTE_ITEMS: dict[str, list[int]] = {}
 VOTE_TOTAL = 0
 
-_COST_FACTOR = {
-    "真正免费": 1.00,
-    "免费试用": 0.85,
-    "需要充值": 0.85,
-    "需要邀请条件": 0.80,
-    "需要交易量": 0.75,
-}
-_KYC_FACTOR = {"none": 1.00, "cn_ok": 0.95, "cn_ok_extra": 0.80, "foreign_only": 0.50}
 
 # 赞踩的双重门槛：全站有效票数 / 单条票数（口径见 docs/scoring.md）
 VOTE_SITE_GATE = 100
@@ -4615,12 +4612,6 @@ def load_votes_snapshot() -> None:
     except Exception as err:  # noqa: BLE001 - 快照坏了也照常建站
         print(f"  ! votes_snapshot 读取失败（{err}），按 0 票构建", file=sys.stderr)
         VOTE_ITEMS, VOTE_TOTAL = {}, 0
-
-
-def _value_points(v: float) -> float:
-    if not v or v <= 0:
-        return 0.0
-    return 40.0 * min(1.0, math.log1p(v) / math.log1p(501))
 
 
 def scope_factor(deal: dict) -> float:
@@ -4658,69 +4649,60 @@ def _days_since(value: str | None, today) -> int | None:
     return (today - d).days if d else None
 
 
-def score_deal(deal: dict, today) -> dict:
-    """计算一条优惠的静态分与各因子，返回 {S, ...} 供排序与 --explain 使用。"""
-    v = value_expected(deal)
-    base = 20.0 + _value_points(v) + (15.0 if deal.get("utility") else 0.0)
-    a = scope_factor(deal)
-    e = _COST_FACTOR.get(deal.get("cost"), 0.85)
+_COST_TIER = {"真正免费": 0, "免费试用": 1, "需要邀请条件": 2, "需要充值": 3, "需要交易量": 3}
+_KYC_TIER = {"none": 0, "cn_ok": 0, "cn_ok_extra": 1, "foreign_only": 2}
+VALUE_TIERS = ("high", "mid", "low")
+
+
+def value_tier(deal: dict) -> str:
+    """价值档：CMS 里显式选的 high / mid / low 优先；没选的按可预期价值推（≥$100 高、$20–100 中、其余低）。"""
+    tier = str(deal.get("value_tier") or "")
+    if tier in VALUE_TIERS:
+        return tier
+    v = value_expected(deal) or 0
+    return "high" if v >= 100 else ("mid" if v >= 20 else "low")
+
+
+def score_deal(deal: dict, today, lang: str = "zh") -> dict:
+    """分层排序（2026-12-08 用户拍板，替换旧的金额打分公式）。
+
+    排序键：门槛层 → 价值档 → 7 天内到期 → 刚需 → 新收录在前（见 order_category_deals）。
+      门槛层 = 成本档（真正免费 0 / 免费试用 1 / 需要邀请条件 2 / 需要充值、交易量 3）
+             + 实名档（none、cn_ok 0 / cn_ok_extra 1 / foreign_only 2）
+             + eSIM 远地区 1 + 最后核验超 90 天或缺失 1 + 口碑有争议 2；积压难通过、口碑差的直接放最后（99）。
+      价值档每档抵 1.5 个门槛档；英文站（lang="en"）实名档不奖不罚。
+    S 只是把前四级编码成一个数（越大越靠前），供搜索排序与 --explain 使用，页面不显示。
+    投票满双重门槛后只在同档内微调（±5 以内，跨不了价值档）。
+    """
+    backlog = is_backlogged_deal(deal)
+    cost_t = _COST_TIER.get(deal.get("cost"), 2)
     kyc = deal.get("kyc_level")
-    g = _KYC_FACTOR.get(kyc, 0.90)
-    if kyc not in _KYC_FACTOR:
-        print(f"  ! {deal['id']} 未标 kyc_level，按 0.90 计", file=sys.stderr)
-    h = 0.40 if is_backlogged_deal(deal) else 1.0
-    t = 1.0 if deal.get("verified") is True else 0.85
+    if kyc not in _KYC_TIER:
+        print(f"  ! {deal['id']} 未标 kyc_level，按 1 档计", file=sys.stderr)
+    # 英文站读者遍布全球，没有「本地」可照着排：实名档不奖不罚（2026-12-08 站长拍板）
+    kyc_t = 0 if lang == "en" else _KYC_TIER.get(kyc, 1)
+    far = 1 if scope_factor(deal) < 0.85 else 0
     age_verified = _days_since(deal.get("last_verified"), today)
-    if age_verified is None or age_verified <= 30:
-        l = 1.0
-    elif age_verified <= 60:
-        l = 0.90
-    else:
-        l = 0.75
-    r = 1.0
+    stale = 1 if age_verified is None or age_verified > 90 else 0
+    # 口碑（2026-12-08 站长拍板，CMS 手动标，页面不显示）：有争议 +2 档，差与积压一样排到最后
+    reputation = deal.get("reputation") or "normal"
+    rep_t = 2 if reputation == "disputed" else 0
+    tier = 99 if backlog or reputation == "poor" else cost_t + kyc_t + far + stale + rep_t
+    vb = VALUE_TIERS.index(value_tier(deal))
     end_days = _days_since(deal.get("end"), today)
-    # 临期加成 R_t（2026-12-02 Zov 拍板，只收 Gemini 第二版里验证过的一条）：
-    # 剩 1～7 天 1.15、8～30 天 1.10；门槛照旧要求低门槛（E ≥ 0.85）、无 KYC（G = 1.0）、
-    # 不是积压条目（H = 1.0）。目的是让「快到期、还能马上领」的条目排到同类前面，
-    # 已过期（days_left < 0）与今天到期（0 天）不享加成。
     days_left = -end_days if end_days is not None else None
-    if days_left is not None and e >= 0.85 and g == 1.0 and h == 1.0:
-        if 1 <= days_left <= 7:
-            r = 1.15
-        elif 8 <= days_left <= 30:
-            r = 1.10
-    mult = max(0.2, a * e * g * h * t * l)
-    # 赞踩：双重门槛（第七轮定稿）。全站先满 100 票，单条再满 10 票才算数——
-    # 只有全站门槛时，一条 1 票的条目也能拿到 ±40 的量级，足以撬动整个分类排序；
-    # 单条门槛挡住这种噪音，夹紧到 [-20, +12] 后单条最多只能动一档，翻不了盘。
+    soon = 1 if days_left is not None and 1 <= days_left <= 7 else 0
+    util = 1 if deal.get("utility") else 0
     vote = 0.0
-    up = down = 0
     if VOTE_TOTAL >= VOTE_SITE_GATE:
         up, down = VOTE_ITEMS.get(deal["id"], [0, 0])
         n = up + down
         if n >= VOTE_ITEM_GATE:
-            vote = max(-20.0, min(12.0, 40.0 * (up - 0.7 * n) / (n + 10)))
-    fresh = 0.0
-    if deal.get("status") != "expired":
-        added_age = _days_since(deal.get("added_at") or deal.get("added"), today)
-        if added_age is not None and added_age < 60:
-            fresh = 10.0 * (2 ** (-added_age / 7))
-    return {
-        "S": base * mult * r + vote + fresh,
-        "base": base,
-        "V": _value_points(v),
-        "U": 15.0 if deal.get("utility") else 0.0,
-        "A": a,
-        "E": e,
-        "G": g,
-        "H": h,
-        "T": t,
-        "L": l,
-        "R": r,
-        "mult": mult,
-        "vote": vote,
-        "fresh": fresh,
-    }
+            vote = max(-5.0, min(3.0, 10.0 * (up - 0.7 * n) / (n + 10)))
+    # 价值档每档抵 1.5 个门槛档（2026-12-08 影子回测选定「跨档」版）
+    s = 1000.0 - tier * 100 - vb * 150 + soon * 8 + util * 4 + vote
+    return {"S": s, "tier": tier, "cost_t": cost_t, "kyc_t": kyc_t, "far": far, "stale": stale,
+            "backlog": int(backlog), "VB": vb, "soon": soon, "U": util, "vote": vote}
 
 
 def provider_key(deal: dict) -> str:
@@ -5598,24 +5580,20 @@ def split_cat_sections(slug: str, deals: list[dict], today) -> list[tuple[dict, 
     ]
 
 
-def order_category_deals(deals: list[dict], slug: str, today=None) -> list[dict]:
-    """分类列表排序：静态打分 S 降序（口径见 docs/scoring.md），再做服务商多样性护栏。
+def order_category_deals(deals: list[dict], slug: str, today=None, lang: str = "zh") -> list[dict]:
+    """分类列表排序：分层排序（口径见 score_deal 与 docs/scoring.md），再做服务商多样性护栏。
 
-    一期静态分（318 条实测标定）：
-      S = (20 + V + 15·U) × max(0.2, A × E × G × H × T × L) × R_t + Vote + Fresh
-    排序键 (-round(S,1), -value_expected, -added_at, id)；每个分类前 10 条同一
-    服务商最多 2 条，超出的顺延到第 11 位起。Vote 由快照提供，全站满 100 票且单条满
-    10 票才生效（双重门槛，见 docs/scoring.md），所以现在恒为 0。
+    排序键 (-S, -added_at, id)：S 编码门槛层 → 价值档 → 7 天内到期 → 刚需，同 S 新收录在前。
+    每个分类前 10 条同一服务商最多 2 条，超出的顺延到第 11 位起。
     """
     today = today or today_local()
-    scored = [(score_deal(d, today), d) for d in deals]
-    # 四段稳定排序，等价于元组键 (-S, -value_expected, -added_at, id)
+    scored = [(score_deal(d, today, lang), d) for d in deals]
+    # 三段稳定排序，等价于元组键 (-S, -added_at, id)
     scored.sort(key=lambda pair: pair[1]["id"])
     scored.sort(
         key=lambda pair: str(pair[1].get("added_at") or pair[1].get("added") or ""),
         reverse=True,
     )
-    scored.sort(key=lambda pair: value_expected(pair[1]), reverse=True)
     scored.sort(key=lambda pair: round(pair[0]["S"], 1), reverse=True)
     return diversity_guard([d for _, d in scored])
 
@@ -6338,16 +6316,16 @@ def write_category_pages(deals: list[dict], en_map: dict, today, zh_only: list[d
             shutil.rmtree(base)
         base.mkdir(parents=True, exist_ok=True)
 
-    def pick_cat(pool: list[dict], slug: str) -> list[dict]:
-        """一个分类的列表：先滤掉已归档，再按构建期的综合序（S 分 + 多样性护栏）排。"""
+    def pick_cat(pool: list[dict], slug: str, lang: str) -> list[dict]:
+        """一个分类的列表：先滤掉已归档，再按构建期的综合序（S 分 + 多样性护栏）排；中英各排各的。"""
         return order_category_deals(
-            [d for d in pool if d.get("category") == slug and d.get("status") != "expired"], slug, today
+            [d for d in pool if d.get("category") == slug and d.get("status") != "expired"], slug, today, lang
         )
 
     count = 0
     for slug in CAT_META:
-        cat_zh = pick_cat(deals + zh_only, slug)
-        cat_en = pick_cat(deals, slug)
+        cat_zh = pick_cat(deals + zh_only, slug, "zh")
+        cat_en = pick_cat(deals, slug, "en")
         expired_n = len([d for d in deals if d.get("category") == slug and d.get("status") == "expired"])
         for lang, base in (("zh", CATEGORY_DIR), ("en", CATEGORY_DIR_EN)):
             out = base / slug / "index.html"
@@ -9047,27 +9025,33 @@ def main() -> None:
         reverse=True,
     )[:8]
 
-    by_cat = {
-        k: order_category_deals([d for d in active if d["category"] == k], k, today)
-        for k in CAT_META
-    }
+    # 中英两站各排一份（英文站实名档中性，见 score_deal）；首页分区与搜索索引按语言取
+    by_cat_l: dict[str, dict[str, list[dict]]] = {}
+    home_by_cat_l: dict[str, dict[str, list[dict]]] = {}
+    inline_ids_l: dict[str, set[str]] = {}
+    for _lang in ("zh", "en"):
+        by_cat = {
+            k: order_category_deals([d for d in active if d["category"] == k], k, today, _lang)
+            for k in CAT_META
+        }
+        # 首页只内联「四个聚合分区用到的卡 + 每个分类按 S 前 HOME_CAT_CARDS 条」：
+        #   · 聚合分区用的是跳转卡，点下去要滚到 #deal-<id>，所以它用到的条目必须有一张真卡在页上；
+        #   · 其余按 S 分排好序取前 24 条，剩下的全部交给分类目录页。
+        # 并入的聚合条目按它原本的 S 名次插回去，不堆到末尾，分类内仍是「好条目在前」。
+        agg_ids = {d["id"] for d in (*fresh, *leaderboard, *closing, *lottery)}
+        home_by_cat: dict[str, list[dict]] = {}
+        for slug, ordered in by_cat.items():
+            pos = {d["id"]: i for i, d in enumerate(ordered)}
+            keep = ordered[:HOME_CAT_CARDS]
+            keep_ids = {d["id"] for d in keep}
+            merged = keep + [d for d in ordered if d["id"] in agg_ids and d["id"] not in keep_ids]
+            if len(merged) > len(keep):
+                merged.sort(key=lambda d: pos[d["id"]])
+            home_by_cat[slug] = merged
+        # 内联条目的 id：搜索索引只给「没内联的」条目出轻量结果行，避免同一张卡两处出现
+        inline_ids = {d["id"] for lst in home_by_cat.values() for d in lst}
+        by_cat_l[_lang], home_by_cat_l[_lang], inline_ids_l[_lang] = by_cat, home_by_cat, inline_ids
 
-    # 首页只内联「四个聚合分区用到的卡 + 每个分类按 S 前 HOME_CAT_CARDS 条」：
-    #   · 聚合分区用的是跳转卡，点下去要滚到 #deal-<id>，所以它用到的条目必须有一张真卡在页上；
-    #   · 其余按 S 分排好序取前 24 条，剩下的全部交给分类目录页。
-    # 并入的聚合条目按它原本的 S 名次插回去，不堆到末尾，分类内仍是「好条目在前」。
-    agg_ids = {d["id"] for d in (*fresh, *leaderboard, *closing, *lottery)}
-    home_by_cat: dict[str, list[dict]] = {}
-    for slug, ordered in by_cat.items():
-        pos = {d["id"]: i for i, d in enumerate(ordered)}
-        keep = ordered[:HOME_CAT_CARDS]
-        keep_ids = {d["id"] for d in keep}
-        merged = keep + [d for d in ordered if d["id"] in agg_ids and d["id"] not in keep_ids]
-        if len(merged) > len(keep):
-            merged.sort(key=lambda d: pos[d["id"]])
-        home_by_cat[slug] = merged
-    # 内联条目的 id：搜索索引只给「没内联的」条目出轻量结果行，避免同一张卡两处出现
-    inline_ids = {d["id"] for lst in home_by_cat.values() for d in lst}
     # 归档区没有独立页面，超过上限就只列最近的 24 条（当前全站只有 4 条过期条目）
     archive_all = sorted(expired, key=lambda d: d.get("end") or "", reverse=True)
     archive_inline = archive_all[:HOME_ARCHIVE_CARDS]
@@ -9135,6 +9119,7 @@ def main() -> None:
         set_lang(lang)
         is_en = lang == "en"
         counts = counts_en if is_en else counts_zh
+        by_cat, home_by_cat, inline_ids = by_cat_l[lang], home_by_cat_l[lang], inline_ids_l[lang]
 
         rail = "".join(
             f'<a href="#{anchor}" data-target="{anchor}" {al(U[key][0], U[key][1])}>{icon(icon_key)}'
@@ -9273,7 +9258,7 @@ def main() -> None:
         # 中文搜索索引也收「只暂停英文侧」的条目（2026-12-07 #12）：它们的中文详情页在架却搜不到。
         # 英文索引仍只放 deals（英文侧没有任何入口，不能出现中文卡）。
         index_deals = deals if is_en else deals + zh_only
-        search_score = {d["id"]: round(score_deal(d, today)["S"], 1) for d in index_deals}
+        search_score = {d["id"]: round(score_deal(d, today, lang)["S"], 1) for d in index_deals}
         for deal in index_deals:
             slug = deal.get("category", "")
             en = en_map.get(deal["id"], {})
@@ -10039,14 +10024,14 @@ def write_score_explain(deals: list[dict], en_map: dict, today) -> int:
             title = str(deal.get("title") or en.get("title") or "")
             rows.append(
                 [deal["id"], title, slug]
-                + [f"{sc[k]:.3f}" for k in ("V", "U", "A", "E", "G", "H", "T", "L", "R", "vote", "fresh")]
+                + [str(sc[k]) for k in ("tier", "cost_t", "kyc_t", "far", "stale", "backlog", "VB", "soon", "U", "vote")]
                 + [f"{sc['S']:.2f}", str(rank)]
             )
     with SCORE_REPORT.open("w", encoding="utf-8", newline="") as fh:
         writer = csv.writer(fh)
         writer.writerow(
-            ["id", "title", "category", "V", "U", "A", "E", "G", "H", "T", "L",
-             "R_t", "Vote", "Fresh", "S", "rank_in_category"]
+            ["id", "title", "category", "tier", "cost_t", "kyc_t", "far", "stale", "backlog",
+             "value_tier", "soon", "utility", "vote", "S", "rank_in_category"]
         )
         writer.writerows(rows)
     return len(rows)
@@ -10056,7 +10041,7 @@ def explain_scoring(deals: list[dict], today) -> None:
     """--explain：按分类打印前 12 名及全部因子，并写 build/score_debug.csv。"""
     out_dir = ROOT / "build"
     out_dir.mkdir(exist_ok=True)
-    cols = ["category", "rank", "id", "S", "base", "V", "U", "A", "E", "G", "H", "T", "L", "R", "mult", "vote", "fresh", "value_expected"]
+    cols = ["category", "rank", "id", "S", "tier", "cost_t", "kyc_t", "far", "stale", "backlog", "VB", "soon", "U", "vote", "value_expected"]
     rows = [",".join(cols)]
     active = [d for d in deals if d.get("status") != "expired"]
     print(f"\n== 打分解释（Vote 全站 {VOTE_TOTAL} 票，满 100 票才生效）==")
@@ -10068,14 +10053,14 @@ def explain_scoring(deals: list[dict], today) -> None:
             rows.append(
                 ",".join(
                     [slug, str(i), deal["id"]]
-                    + [f"{sc[k]:.3f}" for k in ("S", "base", "V", "U", "A", "E", "G", "H", "T", "L", "R", "mult", "vote", "fresh")]
+                    + [f"{sc['S']:.1f}"] + [str(sc[k]) for k in ("tier", "cost_t", "kyc_t", "far", "stale", "backlog", "VB", "soon", "U", "vote")]
                     + [f"{value_expected(deal):g}"]
                 )
             )
             if i <= 12:
                 print(
-                    f"  {i:2d}. {sc['S']:5.1f} | base {sc['base']:5.1f} ×{sc['mult']:.3f} ×R{sc['R']:.2f}"
-                    f" +f{sc['fresh']:.1f} | G{sc['G']:.2f} E{sc['E']:.2f} A{sc['A']:.1f} | {deal['title'][:66]}"
+                    f"  {i:2d}. 层{sc['tier']} 档{VALUE_TIERS[sc['VB']]} 临期{sc['soon']} 刚需{sc['U']}"
+                    f" | {deal['title'][:66]}"
                 )
     (out_dir / "score_debug.csv").write_text("\n".join(rows) + "\n", encoding="utf-8")
     print(f"\n  明细已写入 build/score_debug.csv（{len(rows) - 1} 行）")

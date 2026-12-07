@@ -8,6 +8,9 @@ brand: e& UAE (etisalat)
 value: 10GB（约 $12）
 value_num: 12
 cost: 需要充值
+value_tier: low
+utility: false
+backlogged: false
 highlight: 在 e& 官网或 App 用 eSIM 方式新开 Wasel Flexi 预付线并订阅套餐，送 10GB 本地流量，28 天有效
 regions: '[阿联酋] 仅阿联酋本地数据，漫游不可用；需阿联酋号码实名开通'
 cn_usable: 'no'

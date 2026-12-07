@@ -8,6 +8,9 @@ brand: Spaceship
 value: 省 $6.78（首年 $3.60，原价 $10.38）
 value_num: 7
 cost: 需要充值
+value_tier: low
+utility: false
+backlogged: false
 highlight: 官方促销页现列 .com 用码 COM67 首年 $3.60（划线原价 $10.38，约 65% off），一单限一张码，续费回原价
 regions: '[全球] Spaceship官网（Namecheap同集团）新注册.com；支持主流卡与PayPal'
 kyc_level: none

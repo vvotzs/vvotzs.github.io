@@ -8,6 +8,9 @@ brand: 楽天モバイル
 value: 13,000（新规）／14,000（MNP）乐天积分，可直接抵月费
 value_num: 85
 cost: 需要交易量
+value_tier: mid
+utility: false
+backlogged: false
 highlight: 官网专用页用码WTPRMI20261008申込Rakuten最強プラン或最強U-NEXT，开通后拿Rakuten Link打满10秒即达标，13,000–14,000期间限定积分分3个月进呈，可直接抵月费
 regions: '[日区] 日本国内，需日本住址与本人确认文件（在留卡/日本驾照/护照+日本住址）'
 cn_usable: 'no'

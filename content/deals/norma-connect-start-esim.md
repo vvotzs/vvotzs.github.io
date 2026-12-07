@@ -8,6 +8,9 @@ brand: NORMA connect
 value: 开卡 2.99 € 含 10 € 话费（净赚约 7 €），0 月租
 value_num: 8
 cost: 需要充值
+value_tier: low
+utility: true
+backlogged: false
 highlight: 德国电信（Telekom）5G 网络的 0 月租预付卡：Start 套餐通话与短信各 9 欧分；黑五期间 Startpaket 从 9.95 € 降到 2.99 €，激活 Start 套餐再返还 10 € 开卡话费，等于开卡倒赚约 7 €；eSIM 邮件下发、支持 Wi-Fi Calling，充值话费不过期
 regions: '[德区] +49德国号，Telekom网络；欧盟/EEA与英挪冰列漫游同价'
 cn_usable: 'yes'

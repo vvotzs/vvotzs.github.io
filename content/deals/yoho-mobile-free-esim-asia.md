@@ -8,6 +8,9 @@ brand: Yoho Mobile
 value: 最高 600MB / 30 天
 value_num: 3
 cost: 真正免费
+value_tier: low
+utility: false
+backlogged: false
 highlight: 新客在 App 内领免费 eSIM，按国家给量：中国与韩国 600MB、日本与泰国 500MB、马来 300MB，最长 30 天
 regions: '[多区] 中、日、韩、泰、马五国，额度每国不同'
 cn_usable: 'yes'

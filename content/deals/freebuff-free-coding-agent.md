@@ -8,6 +8,9 @@ brand: Freebuff
 value: 免费（每日 100 Freebucks 额度，约顶 $20/月级编码代理）
 value_num: 0
 cost: 真正免费
+value_tier: low
+utility: false
+backlogged: false
 highlight: Codebuff 团队 11 月 19 日上线的免费编码 agent：终端 / 桌面 / 手机 / 网页都能用，不用 API Key、不用信用卡，模型费用靠终端里的小广告买单，每天 100 Freebucks 次日太平洋时间零点重置
 regions: '[全球] 完整模型清单覆盖25+国家；其他地区自动降级为limited mode'
 kyc_level: none

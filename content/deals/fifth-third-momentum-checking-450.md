@@ -8,6 +8,9 @@ brand: Fifth Third Bank
 value: $450（$300直存奖+$150余额奖）
 value_num: 450
 cost: 需要交易量
+value_tier: high
+utility: false
+backlogged: false
 highlight: 用活动码开Momentum/Preferred Checking，90天内$500工资类直存先拿$300；45天内转入$5,000新资金并留存满90天再给$150，不用真发12个月工资
 regions: '[美区] 仅FL/GA/IL/IN/KY/MI/NC/OH/TN/WV/SC等州（CA/TX/AZ少数可办），多数要求网点50英里内或电话开户'
 kyc_level: foreign_only

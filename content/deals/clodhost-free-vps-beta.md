@@ -8,6 +8,9 @@ brand: ClodHost
 value: 2核4GB/40GB NVMe 永久免费（官方零售$24.95/月）+首年免费域名
 value_num: 0
 cost: 真正免费
+value_tier: low
+utility: false
+backlogged: false
 highlight: Beta 期注册即锁首台 Small 免费永久：2 vCPU/4GB/40GB NVMe/每月20TB，另送一个首年免费域名与 SSL；卡只做 Stripe $0.00 授权，不扣款
 regions: '[全球] 官方未列国家限制；Google 或邮箱登录，需可过 Stripe $0 授权的银行卡'
 kyc_level: none

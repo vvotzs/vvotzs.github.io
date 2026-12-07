@@ -8,6 +8,9 @@ brand: Cognition
 value: 免费用到 12/8
 value_num: 50
 cost: 真正免费
+value_tier: mid
+utility: true
+backlogged: false
 highlight: Devin Desktop 与 Devin CLI 里，SWE-2.1 免费用到 12/8（太平洋时间），SWE-2 Flash 免到 12/4 18:00 UTC；SWE-2 的免费期已于 11/30 结束，现在按 12 月过渡价 $0.50/$2.50 计费；免费计划也能选 Flash Medium
 regions: '[全球] Devin Desktop（macOS）与 Devin CLI；按账号所属计划与地区开放'
 kyc_level: none

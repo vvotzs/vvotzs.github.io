@@ -8,6 +8,9 @@ brand: Google
 value: 每年 $120（Pro）／$480–$1,200（Ultra）
 value_num: 120
 cost: 需要交易量
+value_tier: high
+utility: false
+backlogged: false
 highlight: 2026-11-13 起，Google AI Pro / Ultra 订阅者可在 AI Studio 里直接创建开发者档案、绑定结算并领取每月 Google Cloud 额度：Pro $10/月，Ultra(5×) $40/月，Ultra(20×) $100/月，每笔 12 个月内有效且可逐月累积，用于 Gemini API（含 Gemini 4 Carbon 等付费档模型）
 regions: '[全球] 需订阅Google AI Pro/Ultra（地区可用性以订阅页为准），额度不可家庭共享'
 kyc_level: none

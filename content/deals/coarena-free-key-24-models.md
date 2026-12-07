@@ -8,6 +8,9 @@ brand: Coarena
 value: 免费 Key，24 款模型
 value_num: 0
 cost: 真正免费
+value_tier: low
+utility: false
+backlogged: false
 highlight: Coarena 注册即发免费 API Key、不用绑卡，官网写 24 models、one free key，一个 key 兼容 OpenAI 与 Anthropic。
 regions: '[全球] coarena.ai，注册后在 API 页建 Key，免绑卡'
 kyc_level: none

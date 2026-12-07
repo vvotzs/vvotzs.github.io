@@ -8,6 +8,9 @@ brand: OakNorth
 value: £30（约 $39），开第二个账户再各加 £10
 value_num: 39
 cost: 需要充值
+value_tier: mid
+utility: false
+backlogged: false
 highlight: 被推荐的新客开一个 OakNorth 个人储蓄账户、14 天内存入 £2,000 并保持 30 天，双方各得 £30，60 天内到账
 regions: '[英区] 仅英国居民18岁以上；OakNorth个人储蓄新客户'
 kyc_level: foreign_only

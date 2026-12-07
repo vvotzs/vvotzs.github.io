@@ -8,6 +8,9 @@ brand: OpenAI
 value: $125（5个标准席位首月全免）
 value_num: 125
 cost: 免费试用
+value_tier: high
+utility: false
+backlogged: false
 highlight: 有资格的账号在结账页可把5个标准席位（$25/席/月）整月减免、今日应付$0；11/30前新建工作区再到12/31全程双倍周额度
 regions: '[多区] 需目标地区IP（日区、美区等）+ 能扣费的卡；资格按账号灰度，结账页显示原价即无资格'
 kyc_level: none

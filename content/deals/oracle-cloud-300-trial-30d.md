@@ -8,6 +8,9 @@ brand: Oracle
 value: $300额度（30天，用尽或到期为止）
 value_num: 300
 cost: 免费试用
+value_tier: high
+utility: false
+backlogged: false
 highlight: 新账号先给$300，30天内可用于全部OCI服务含生成式AI，同时叠加Always Free永久免费；卡只做身份验证、不扣费
 regions: '[全球] 有商业OCI区域的国家（$300仅部分国家）；每个自然人只许一个免费账号'
 kyc_level: none

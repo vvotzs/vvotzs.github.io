@@ -8,6 +8,9 @@ brand: Free.ai
 value: 每日3万Tokens（.edu每月50万）≈$60/年
 value_num: 60
 cost: 真正免费
+value_tier: mid
+utility: false
+backlogged: false
 highlight: 邮箱验证即得每天3万Tokens、573款模型共用一池，免绑卡可商用；.edu邮箱另加每月50万Tokens和Pro级API Key，视频限每2天1条
 regions: '[全球] 网页版全球可用，无地区限制；.edu认证需学校邮箱'
 kyc_level: none

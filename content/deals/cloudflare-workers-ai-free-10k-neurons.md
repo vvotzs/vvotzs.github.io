@@ -8,6 +8,9 @@ brand: Cloudflare
 value: 每天 10,000 Neurons（约 $0.11/天）
 value_num: 0
 cost: 真正免费
+value_tier: low
+utility: true
+backlogged: false
 highlight: Workers 免费账号自带 Workers AI，每天 10,000 Neurons 不收费，UTC 0 点重置，用超直接报错不扣钱；Kimi、GLM 5.x、DeepSeek V4 等需付费账户
 regions: '[全球] 官方未限定地区'
 kyc_level: none

@@ -8,6 +8,9 @@ brand: CFE Internet
 value: eSIM 与 SIM 本身免费，最低 35 比索/月（约 $1.9）
 value_num: 0
 cost: 需要充值
+value_tier: low
+utility: false
+backlogged: false
 highlight: 墨西哥国营电信 CFE Internet 的 eSIM 激活不收费，只买预付包：35 比索/30 天给 1GB+100 分钟+50 条短信+600MB 社交免流，含号可收短信，但只限墨国行机型与获批邮区
 regions: '[墨西哥] 仅墨西哥境内；只在获批的低连通性邮区可购，eSIM 须为墨西哥市场机型；无国际漫游'
 cn_usable: 'no'

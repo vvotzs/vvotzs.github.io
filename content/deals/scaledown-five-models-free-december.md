@@ -8,6 +8,9 @@ brand: ScaleDown
 value: $0（12 月免费＋5,000 万 tokens）
 value_num: 3
 cost: 真正免费
+value_tier: low
+utility: false
+backlogged: false
 highlight: 5 个专用小模型 12 月整月免费用（官方文档写 free for December）：分类、抽取、工具调用、摘要与上下文压缩共用同一个 REST API；新号另送 5,000 万 tokens、免绑卡、1M 上下文，OpenRouter 上 toolcall:free 也已 0 价
 regions: '[全球] 线上 API，注册后在 dashboard 建 key 即可调用'
 kyc_level: none

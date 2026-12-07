@@ -8,6 +8,9 @@ brand: esimigo
 value: 100MB/7天试用流量
 value_num: 0
 cost: 真正免费
+value_tier: low
+utility: false
+backlogged: false
 highlight: 注册并验证邮箱后选目的地点「Get free eSIM」，得 100MB、7 天有效的试用 eSIM，41 个国家和地区可选（含中国大陆、香港、日本、美国），免信用卡、无订阅
 regions: '[全球] esimigo.com 注册即可，试用限 41 个目的地'
 kyc_level: none

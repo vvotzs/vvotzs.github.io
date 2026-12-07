@@ -8,6 +8,9 @@ brand: HSBC
 value: 最高$3,000
 value_num: 3000
 cost: 需要充值
+value_tier: high
+utility: false
+backlogged: false
 highlight: 12/31 前开 HSBC 美国 Premier 支票账户，30 天内存入新钱并保持 3 个完整月：$5 万–$9.99 万得 $1,000，$10 万档 $1,500，$25 万档 $2,000，$50 万以上 $3,000
 regions: '[美区] 美国 HSBC Premier 支票；官网限身处其列明国家之一的申请人（待核实）'
 kyc_level: cn_ok

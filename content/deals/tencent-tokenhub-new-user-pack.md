@@ -8,6 +8,9 @@ brand: 腾讯云 TokenHub
 value: 每模型 100 万 Tokens
 value_num: 10
 cost: 真正免费
+value_tier: low
+utility: false
+backlogged: false
 highlight: 每个主账号可领一次：全部语言模型、多模态理解模型各 100 万 Tokens，视频/3D 生成各 50–100 积分，有效期 1 年，无需绑卡
 regions: '[中国区] 腾讯云TokenHub大模型服务平台；需腾讯云账号（国内需实名）'
 kyc_level: cn_ok

@@ -8,6 +8,9 @@ brand: Manulife
 value: 1GB全球高速+12个月无限消息
 value_num: 0
 cost: 需要交易量
+value_tier: low
+utility: false
+backlogged: false
 highlight: 买合资格的 Manulife 加拿大旅行险即送 Travelgoogoo 一年 eSIM 会员：1GB 全球高速数据、WhatsApp/iMessage/微信等无限消息，120 多国可用，加购流量 8 折
 regions: '[加区] Manulife 加拿大合资格旅行险投保人；eSIM 在 120 多个国家可用'
 kyc_level: none

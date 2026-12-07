@@ -8,6 +8,9 @@ brand: Chattr
 value: 省 £12（约 $15）
 value_num: 15
 cost: 需要充值
+value_tier: low
+utility: false
+backlogged: false
 highlight: 黑五码 BLACKCHATTR80：O2 网络的英国无限 5G 套餐首月 8 折只 £3，之后 £15/月，第 6 次续费 £14、第 12 次 £13，按月滚动无合约、免信用检查
 regions: '[英区] 英国本地使用，O2 网络；漫游仅欧洲 Zone 1/2'
 kyc_level: none

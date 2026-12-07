@@ -8,6 +8,9 @@ brand: Play (P4)
 value: 100 zł 换 365 天有效期（约 $27）
 value_num: 27
 cost: 需要充值
+value_tier: mid
+utility: false
+backlogged: false
 highlight: Play24 App / 官网可线上买预付 eSIM（激活免费），但波兰法律要求实名：证件 + 人脸拍照验证或银行/mojeID 验证；余额有效期按充值额 5–150 天，选「Rok Ważności Konta」档一次充 100 zł 可得 365 天
 regions: '[波兰] +48号码；线上购买须实名（证件+人脸或银行/mojeID）'
 cn_usable: 'no'
