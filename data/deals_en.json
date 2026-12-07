@@ -13269,5 +13269,73 @@
   ],
   "risk": "The licence lasts a year, not forever, and renewal costs money; the key is tied to the email, so a reinstall or a new PC may need a new request; expect Glarysoft marketing email; Windows only.",
   "source": "Glarysoft giveaway page read 2026-12-07 (Malware Hunter Pro 1-year license giveaway; only available from December 1 to December 30, 2026, U.S.A. California Los Angeles time; steps: enter email, tick Verify you are human, click Get My Key Now, download from glarysoft.com/malware-hunter; no regional restriction stated); product page read the same day: Malware Hunter Pro at $29.95/year (list $59.9/year), version 1.226.0.872"
+ },
+ "fortytwo-deepseek-v4-1-flash-free": {
+  "title": "Fortytwo: DeepSeek V4.1 Flash free, $0, 1M context",
+  "brand_en": "Fortytwo",
+  "highlight": "On Fortytwo any model whose ID ends in :free costs nothing and works with any balance: DeepSeek V4.1 Flash 1017 is free to call with a 1M-token context, and you only need to sign up and create a key, no card.",
+  "regions": "[Global] platform.fortytwo.network, sign up by email and create a key, no card",
+  "value": "$0 calls, works with any balance",
+  "content": "The docs say a model whose ID ends in :free is free: requests cost nothing and work with any balance. deepseek/deepseek-v4.1-flash-1017:free has a 1,048,576-token context and returns up to 262,144 tokens, takes image input, calls tools, and answers on the OpenAI-compatible POST /v1/chat/completions. Free limits are per account and shared by every key: 10 requests a minute, 250 an hour, 500,000 input and 100,000 output tokens an hour, 3,000,000 input and 1,000,000 output tokens a day, and a request over a limit returns 429. Note that every request to a free model is collected and used to improve Fortytwo's models, including training, and kept up to 2 years.",
+  "conditions": "Register at platform.fortytwo.network and create an API key, no card needed; free limits are per account and shared across keys on rolling 60-second and 60-minute windows; over a limit returns 429 with Retry-After; Fortytwo may change or withdraw a free model at any time.",
+  "steps": [
+   "Register at platform.fortytwo.network with an email, no card needed",
+   "Create an API key in the console",
+   "Send model deepseek/deepseek-v4.1-flash-1017:free to POST /v1/chat/completions",
+   "Stay on the free allowance and you never need to top up, a zero balance works"
+  ],
+  "risk": "Every request to a free model is collected, used to evaluate and train models and kept up to 2 years, so never send private data, company secrets, passwords or API keys; 10 requests a minute and 3 million input tokens a day run out in long sessions; the free model can be withdrawn at any time with no end date and no guarantee.",
+  "source": "Fortytwo docs, read 7 December 2026: docs/models says a model whose ID ends in :free is free, requests cost nothing and work with any balance, and deepseek-v4.1-flash-1017:free has a 1,048,576-token context and 262,144 max output; docs/limits lists the Free tier at 10 RPM, 250 requests an hour, 500K input and 100K output tokens an hour, 3M input and 1M output tokens a day; docs/data-handling says every request to a free model is collected and used to improve Fortytwo products including training models, kept up to 2 years, with the line do not send confidential information, secrets or personal data to a free model"
+ },
+ "surething-500-credits-free": {
+  "title": "Surething: 500 free credits, 5 days of 150",
+  "brand_en": "Surething",
+  "highlight": "Surething gives every new user 500 credits with no card required, and on the Free plan the balance can refresh to 150 credits on up to 5 days per monthly cycle, 750 in total, for its business AI agents.",
+  "regions": "[Global] surething.io, sign up and start, no card",
+  "value": "500 credits plus up to 750 refresh credits a month",
+  "content": "The pricing FAQ says every new user receives 500 credits to get started with no credit card required. On the Free plan the balance refreshes to 150 credits on days you use Surething, up to 5 days per monthly cycle for 750 credits in total, and unused daily refresh credits expire the same day and do not roll over. Surething is an AI agent platform for business work: describe the goal and it works across 800+ apps and 2,000+ live data sources on marketing, social, sales, operations and reporting, showing an approval card before an email or post goes out. Third-party tests report four model tiers: Ultra on Fable 5.2 at 2x credits, Smart on Opus 5.5, Standard on Sonnet 5.5 at 0.5x and Lite on GPT-6 Luna at 0.05x.",
+  "conditions": "A new account is enough, no card; the 500 credits arrive once; refresh credits top the balance back up only on days you use it, at most 5 days per billing cycle; plan credits expire at the end of the cycle and do not roll over; the official page gives no end date for the free plan.",
+  "steps": [
+   "Sign up at surething.io with Google, Apple or an email",
+   "Connect one app and create a project that states what you want done",
+   "Review the draft and let the agent run it",
+   "Come back on another day to refresh the balance to 150, up to 5 days a month"
+  ],
+  "risk": "The free plan refreshes only 5 days a month, so a few heavy tasks can use it up; credits are not refundable or redeemable for cash; the model tiers and multipliers come from third-party tests and are not stated on the official pages; Surething has not promised the free plan will stay open.",
+  "source": "Surething pricing page, read 7 December 2026: the FAQ says every new user receives 500 credits to get started with no credit card required, and on the Free plan the Daily Refresh balance can refresh to 150 credits on up to 5 days per monthly cycle, plus the free plan gets up to 5 daily refreshes per monthly cycle, 750 credits granted in total, and unused daily refresh credits expire daily and do not roll over; the homepage the same day says new accounts get 500 credits with no card required, with 800+ apps and 2,000+ live data sources; the four tiers (Ultra Fable 5.2, Smart Opus 5.5, Standard Sonnet 5.5, Lite GPT-6 Luna) are third-party observations from jidan.si and an X post, not an official statement"
+ },
+ "coarena-free-key-24-models": {
+  "title": "Coarena: one free key for 24 models",
+  "brand_en": "Coarena",
+  "highlight": "Coarena gives you a free API key at sign-up with no card, and its site says 24 models, one free key, with one key for both the OpenAI and Anthropic APIs.",
+  "regions": "[Global] coarena.ai, create a key on the API page, no card",
+  "value": "Free key, 24 models",
+  "content": "One key works with both protocols: OpenAI SDKs point at coarena.ai/api/v1 and Anthropic SDKs at coarena.ai/api. Coarena, a YC company (Coasty Systems), puts models from several labs behind one API, and its banner reads 24 models, one free key, with a live GET /api/v1/models returning the same 24 ids, among them DeepSeek V4.1 Flash 1017, Gemini 4 Argon and Carbon, GPT-6 Astra and Luna, Grok 4.7, Kimi K3, Mistral Large 3 and Nova Pro. The docs say the free key covers the free models every day at Coarena's expense, that today's free usage resets at 00:00 UTC, and that the limit is 30 requests a minute with 2 at once; once it is gone the error is insufficient_quota and you can ask for $5 a day through POST /api/v1/limits/requests. The docs list 33 model ids including Claude ones, but the live list has no Claude models, so treat GET /api/v1/models as the truth.",
+  "conditions": "Create a key on the API page after signing up, free and with no card; the free tier covers the free models and a daily allowance whose size Coarena does not state; 30 requests a minute and 2 at once; an account may also have a daily request limit, check GET /api/v1/limits.",
+  "steps": [
+   "Sign up at coarena.ai and create a key on the API page, free and no card",
+   "Set the OpenAI SDK base URL to https://coarena.ai/api/v1, or the Anthropic SDK base URL to https://coarena.ai/api",
+   "Use any id from GET /api/v1/models as the model, such as gpt-6-luna or deepseek-v4-1-flash-1017",
+   "Check the remaining daily allowance with GET /api/v1/limits; if you need more, ask for $5 a day as the docs describe"
+  ],
+  "risk": "Coarena does not publish the size of the daily free allowance, so a heavier session can use it up the same day; the model list changes, with 33 ids in the docs and 24 live and no Claude models; 30 requests a minute and 2 at once rules out batch jobs; it is a young service, so keep production traffic off it.",
+  "source": "Coarena homepage, read 7 December 2026: 24 models, one free key, and a curl example posting to https://coarena.ai/api/v1/chat/completions; official docs at coarena.ai/docs the same day: get a key, free, no card; base URL https://coarena.ai/api/v1 for OpenAI SDKs and https://coarena.ai/api for Anthropic's; limits, the free tier covers the free models every day and Coarena pays, 30 requests a minute with 2 at once; the 429 text says today's free usage is used up and resets at 00:00 UTC, with /api/v1/limits/requests to ask for $5 a day; GET /api/v1/models returned 24 model ids while the docs page lists 33 including Claude models that are not in the live list"
+ },
+ "docker-agentic-platform-250-sandbox-credit": {
+  "title": "Docker: $250 sandbox credit (usually $25)",
+  "brand_en": "Docker",
+  "highlight": "New Docker Agentic Platform signups get a one-time $250 cloud sandbox compute credit instead of the usual $25; a valid credit card is required, the card is charged only beyond the credit, and sandboxes bill by the second from start to stop.",
+  "regions": "[Global] sign up at docker.com; the terms say void where prohibited",
+  "value": "$250 of cloud sandbox compute (usually $25)",
+  "content": "Docker's offer terms: an account that signs up between September 22, 2026 and January 31, 2027 11:59 PM PT gets a one-time $250 cloud sandbox compute credit in place of the standard $25, limited to one per user and account. The credit covers sandbox compute only, billed by the second from start to stop, with setup, idle time and retries all counting; model API usage and agent subscriptions are billed separately by their providers. Rates: Micro 1 vCPU 2GB $0.070 an hour, about 3,570 hours on $250; Small 2 vCPU 4GB $0.140; Medium 4 vCPU 8GB $0.280; Large 8 vCPU 16GB $0.560; XL 16 vCPU 32GB $1.118, about 225 hours. Each sandbox is a microVM with its own kernel, so agents keep running after you close your laptop.",
+  "conditions": "Sign up with a valid credit card, with the card charged only for usage beyond the credit; one credit per user and account; sign-up window September 22, 2026 to January 31, 2027 11:59 PM PT; the credit expires 6 months after redemption, does not roll over and has no cash value; it covers sandbox compute only, with model API and agent subscriptions extra; void where prohibited.",
+  "steps": [
+   "Sign up for Docker Agentic Platform at docker.com with a valid credit card",
+   "Claim the one-time $250 cloud sandbox credit",
+   "Start a sandbox at the size the task needs, Micro to XL, and stop it when done so idle time does not bill",
+   "Use it within 6 months; whatever is left is forfeited at expiry"
+  ],
+  "risk": "A valid card is required, and while Docker says it charges only beyond the credit, an expired card, extra usage or a forgotten sandbox can still cost money; idle time and retries bill; the credit is forfeited 6 months after you claim it; the $250 covers sandbox compute only, while model APIs and agent subscriptions are paid separately; Docker may change or end the offer at any time; not available everywhere.",
+  "source": "Docker offer page docker.com/c/sbx-promo/, read 7 December 2026: the terms say new Docker Agentic Platform signups receive a one-time $250 compute credit in lieu of the standard $25 credit, limit one per user and account, a valid credit card required at signup with the card charged only for usage beyond the credit, the offer valid through January 31, 2027 11:59 PM PT, credits non-transferable, no cash value, expiring 6 months after redemption, void where prohibited; anyone who signs up between September 22 and January 31, 2027 gets one credit per account; sandboxes bill by the second for compute from start to stop, setup, idle time and retries all count, and model API usage and agent subscriptions are billed separately by their providers; rates Micro $0.070 an hour at 1 vCPU and 2GB, Small $0.140, Medium $0.280, Large $0.560, XL $1.118, with $250 buying about 3,570 Micro hours"
  }
 }

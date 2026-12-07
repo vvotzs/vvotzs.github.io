@@ -33885,5 +33885,181 @@
   "geo_restriction": [
    "CN"
   ]
+ },
+ {
+  "id": "fortytwo-deepseek-v4-1-flash-free",
+  "dedup_key": "fortytwo|ai|global|deepseek-v4-1-flash-free",
+  "title": "[全球]Fortytwo免费调DeepSeek V4.1 Flash，100万上下文",
+  "brand": "Fortytwo",
+  "domain": "fortytwo.network",
+  "category": "ai",
+  "value": "$0 调用（任何余额可用）",
+  "value_num": 0,
+  "cost": "真正免费",
+  "highlight": "Fortytwo 平台模型 ID 带 :free 的请求一律不计费：DeepSeek V4.1 Flash 1017 免费用，100 万 tokens 上下文，注册建 Key 即可、不用绑卡。",
+  "regions": "[全球] platform.fortytwo.network，邮箱注册建 Key，免绑卡",
+  "start": "",
+  "end": "",
+  "content": "官方文档写明，模型 ID 以 :free 结尾的请求不花钱、任何余额都能调：deepseek/deepseek-v4.1-flash-1017:free 有 1,048,576 tokens 上下文、单次最多输出 262,144 tokens，支持图片输入与工具调用，走 OpenAI 兼容的 POST /v1/chat/completions。免费额度按账号算、所有 Key 共享：10 次/分钟、250 次/小时，每小时 50 万输入加 10 万输出 tokens，每天 300 万输入加 100 万输出 tokens，超出返回 429。注意：免费模型的每次请求都会被收集，用于评估与训练模型、最长留存 2 年。",
+  "conditions": "注册 platform.fortytwo.network 账号、建 API Key 即可，不用绑卡；免费档限额按账号共享，按滚动 60 秒 / 60 分钟窗口计算；超出返回 429 并带 Retry-After；官方写明可随时更改或撤下免费模型。",
+  "steps": [
+   "到 platform.fortytwo.network 注册账号，邮箱即可、不用绑卡",
+   "在控制台建 API Key",
+   "模型名填 deepseek/deepseek-v4.1-flash-1017:free，调 POST /v1/chat/completions",
+   "只用免费额度时不用充值，余额为 0 也能调"
+  ],
+  "url": "https://platform.fortytwo.network/",
+  "source_url": "https://docs.fortytwo.network/docs/models",
+  "source": "Fortytwo 官方文档 2026-12-07 实读：docs/models 写「A model whose ID ends in `:free` is free: requests cost nothing and work with any balance」，deepseek-v4.1-flash-1017:free 上下文 1,048,576 tokens、最大输出 262,144；docs/limits 免费档 10 RPM / 250 req/h / 每小时 50 万输入加 10 万输出 / 每天 300 万输入加 100 万输出 tokens，超限 429；docs/data-handling 写「Every request to a free model is collected and used to improve Fortytwo products and services, including evaluating and training models」，留存最长 2 年，并写明「Do not send confidential information, secrets or personal data to a free model」",
+  "risk": "免费模型的每次请求都被收集，用于改进与训练模型、最长留存 2 年，别发隐私、公司机密、密码或 API Key；10 次/分钟与每天 300 万输入 tokens 在长对话下并不宽裕；官方可随时撤下免费模型，既无截止日期也无保底。",
+  "added_at": "2026-12-07T18:55:00+08:00",
+  "verified": true,
+  "last_verified": "2026-12-07",
+  "added": "2026-12-07",
+  "status": "active",
+  "kyc_level": "none",
+  "utility": 0,
+  "identity_requirement": "email",
+  "residency_requirement": "none",
+  "platform_requirement": [
+   "web"
+  ],
+  "phone_requirement": "none",
+  "funding_requirement": "none",
+  "geo_restriction": [
+   "GLOBAL"
+  ]
+ },
+ {
+  "id": "surething-500-credits-free",
+  "dedup_key": "surething|ai|global|500-credits-free",
+  "title": "[全球]Surething送500积分：每月最多5天刷回150",
+  "brand": "Surething",
+  "domain": "surething.io",
+  "category": "ai",
+  "value": "500 积分 + 每月最多 750 刷新积分",
+  "value_num": 0,
+  "cost": "真正免费",
+  "highlight": "Surething 新用户注册即得 500 积分、不用绑卡；Free 档每个账单周期最多 5 天可把余额刷新回 150 积分（合计 750），是跑营销、社媒、销售与运营的 AI Agent 平台。",
+  "regions": "[全球] surething.io，注册即用，免绑卡",
+  "start": "",
+  "end": "",
+  "content": "官方定价页 FAQ 原文：Every new user receives 500 credits to get started — no credit card required。Free 档在当天使用时把余额刷新回 150 积分，每个账单周期最多 5 天、合计 750 积分，当日没用完的刷新额度当天失效、不结转。Surething 是跑业务流程的 AI Agent：说清目标，它跨 800+ 应用与 2,000+ 实时数据源做营销、社媒、销售、运营与报表，发邮件、发帖这类动作会先弹审批卡。第三方实测站内模型分四档：Ultra 用 Fable 5.2（2x 积分）、Smart 用 Opus 5.5、Standard 用 Sonnet 5.5（0.5x）、Lite 用 GPT-6 Luna（0.05x）。",
+  "conditions": "新注册账号即可，免绑卡；500 积分一次性到账；刷新额度只在当天使用时补足余额，每个账单周期最多 5 天；计划积分在账单周期结束时清零、不结转；官方未公布免费档截止日期。",
+  "steps": [
+   "打开 surething.io 注册（Google、Apple 或邮箱）",
+   "按引导连一个常用应用，建项目写下要做的事",
+   "审核草稿后让 Agent 执行",
+   "积分快见底时当天接着用，余额会刷新回 150（每月最多 5 天）"
+  ],
+  "url": "https://surething.io/pricing",
+  "source_url": "https://surething.io/pricing",
+  "source": "Surething 官方定价页 2026-12-07 实读：FAQ「Every new user receives 500 credits to get started — no credit card required. On the Free plan, your Daily Refresh balance can refresh to 150 credits on up to 5 days per monthly cycle」，另有「Free plan: up to 5 daily refreshes per monthly cycle (750 credits granted total)」、Unused Daily Refresh Credits expire daily and don't roll over；首页同刻实读「New accounts get 500 credits with no card required」、800+ apps、2,000+ live data sources；四档模型（Ultra Fable 5.2 / Smart Opus 5.5 / Standard Sonnet 5.5 / Lite GPT-6 Luna）为第三方实测口径（赛博鸡蛋、X 博主），官方页未见此表述",
+  "risk": "免费档每月只有 5 天刷新，跑稍重的任务几下就见底；积分不可退款、不折现；模型档位与倍率是第三方实测，官方页面没写；官方没承诺免费档长期开放，规则随时可能改。",
+  "added_at": "2026-12-07T18:55:00+08:00",
+  "verified": true,
+  "last_verified": "2026-12-07",
+  "added": "2026-12-07",
+  "status": "active",
+  "kyc_level": "none",
+  "utility": 0,
+  "identity_requirement": "email",
+  "residency_requirement": "none",
+  "platform_requirement": [
+   "web"
+  ],
+  "phone_requirement": "none",
+  "funding_requirement": "none",
+  "geo_restriction": [
+   "GLOBAL"
+  ]
+ },
+ {
+  "id": "coarena-free-key-24-models",
+  "dedup_key": "coarena|ai|global|free-key-24-models",
+  "title": "[全球]Coarena免费Key：一个Key调24款模型",
+  "brand": "Coarena",
+  "domain": "coarena.ai",
+  "category": "ai",
+  "value": "免费 Key，24 款模型",
+  "value_num": 0,
+  "cost": "真正免费",
+  "highlight": "Coarena 注册即发免费 API Key、不用绑卡，官网写 24 models、one free key，一个 key 兼容 OpenAI 与 Anthropic。",
+  "regions": "[全球] coarena.ai，注册后在 API 页建 Key，免绑卡",
+  "start": "",
+  "end": "",
+  "content": "一个 key 同时兼容 OpenAI 与 Anthropic 两种协议：OpenAI SDK 走 coarena.ai/api/v1、Anthropic SDK 走 coarena.ai/api。Coarena（YC 公司 Coasty Systems）把多家实验室的模型收在一个 API 后面，官网横幅写 24 models. One free key.，实时 GET /api/v1/models 返回 24 个 id：DeepSeek V4.1 Flash 1017、Gemini 4 Argon/Carbon、GPT-6 Astra/Luna、Grok 4.7、Kimi K3、Mistral Large 3、Nova Pro 等。官方文档写免费 key 对免费模型每天开放、Coarena 买单，当日额度 UTC 0 点重置，30 次/分钟、最多 2 个并发；用完回 insufficient_quota，可用 POST /api/v1/limits/requests 自助申请提到 $5/天。文档列 33 个模型 id（含 Claude 系），实时清单里没有 Claude，以 GET /api/v1/models 为准。",
+  "conditions": "注册后在 API 页建 key 即可，免费、不用绑卡；免费档只覆盖免费模型与每天免费用量，具体额度官方没写；30 RPM、最多 2 个并发；账号可能另有每日请求上限，以 GET /api/v1/limits 为准。",
+  "steps": [
+   "在 coarena.ai 注册，进 API 页建 key（免费、免绑卡）",
+   "OpenAI SDK 把 base URL 设成 https://coarena.ai/api/v1，Anthropic SDK 设成 https://coarena.ai/api",
+   "模型名填 GET /api/v1/models 里的 id（如 gpt-6-luna、deepseek-v4-1-flash-1017）",
+   "用 GET /api/v1/limits 看当天余量，不够按文档申请提到 $5/天"
+  ],
+  "url": "https://coarena.ai/",
+  "source_url": "https://coarena.ai/docs",
+  "source": "Coarena 官网首页 2026-12-07 实读「24 models. One free key.」与 curl 示例 POST https://coarena.ai/api/v1/chat/completions；官方文档 coarena.ai/docs 同刻实读：Get a key「Free, no card」、base URL「https://coarena.ai/api/v1 for OpenAI SDKs, https://coarena.ai/api for Anthropic's」、Limits「Free: the free models, every day, and Coarena pays... 30 requests a minute, 2 at once」、429 原文「Today's free usage is used up. It resets at 00:00 UTC」与 /limits/requests 申请 $5/天；GET /api/v1/models 同刻实读返回 24 个模型 id（文档页列 33 个、含 Claude 系，未出现在实时清单）",
+  "risk": "免费档每日额度官方没给具体数字，重一点的调用当天就可能见底；模型清单会变（文档 33 个、实时 24 个，Claude 系不在列表）；30 RPM / 2 并发做不了批量任务；新服务，别把生产流量压上去。",
+  "added_at": "2026-12-07T18:55:00+08:00",
+  "verified": true,
+  "last_verified": "2026-12-07",
+  "added": "2026-12-07",
+  "status": "active",
+  "kyc_level": "none",
+  "utility": 0,
+  "identity_requirement": "email",
+  "residency_requirement": "none",
+  "platform_requirement": [
+   "web"
+  ],
+  "phone_requirement": "none",
+  "funding_requirement": "none",
+  "geo_restriction": [
+   "GLOBAL"
+  ]
+ },
+ {
+  "id": "docker-agentic-platform-250-sandbox-credit",
+  "dedup_key": "docker|cloud|global|agentic-platform-250-sandbox-credit",
+  "title": "[全球]Docker新用户$250沙盒额度（平常$25，需绑卡）",
+  "brand": "Docker",
+  "domain": "docker.com",
+  "category": "cloud",
+  "value": "$250 云 sandbox 算力（平常 $25）",
+  "value_num": 250,
+  "cost": "真正免费",
+  "highlight": "Docker Agentic Platform 新注册一次性送 $250 云 sandbox 算力额度，顶替平常的 $25；需绑有效信用卡，额度内不扣卡，按秒计费、从启动算到停止。",
+  "regions": "[全球] docker.com 线上注册；官方写 Void where prohibited（部分地区不适用）",
+  "start": "2026-09-22",
+  "end": "2027-01-31",
+  "content": "Docker 官方活动条款：2026-09-22 至 2027-01-31 23:59 PT 之间新注册的账号得一次性 $250 云 sandbox 算力额度，顶替平常的 $25，每用户、每账号限一次。额度只抵 sandbox 算力，按秒计费、从启动算到停止，setup、idle、重试的时间都算；模型 API 与 agent 订阅由各自供应商另收。价格表：Micro 1C2G $0.070/小时（$250 约 3,570 小时）、Small 2C4G $0.140、Medium 4C8G $0.280、Large 8C16G $0.560、XL 16C32G $1.118（约 225 小时）。每个 sandbox 是独立内核的 microVM，关掉笔记本 agent 照样在云上跑。",
+  "conditions": "须用有效信用卡注册（官方写明额度用完才扣卡）；每用户、每账号限一次；注册须在 2026-09-22 至 2027-01-31 23:59 PT 之间；额度领取后 6 个月过期、不结转、无现金价值；只抵 sandbox 算力，模型 API 与 agent 订阅另付；部分地区不可用（Void where prohibited）。",
+  "steps": [
+   "在 docker.com 注册 Docker Agentic Platform，填有效信用卡",
+   "注册后领一次性 $250 云 sandbox 算力额度",
+   "按任务选规格（Micro 到 XL）起 sandbox，跑完就停，别让 idle 计费",
+   "6 个月内用完，没用完的部分到期作废"
+  ],
+  "url": "https://www.docker.com/c/sbx-promo/",
+  "source_url": "https://www.docker.com/c/sbx-promo/",
+  "source": "Docker 官方活动页 docker.com/c/sbx-promo/ 2026-12-07 实读：条款原文「New Docker Agentic Platform signups receive a one-time $250 compute credit in lieu of the standard $25 credit. Limit one per user and account. Valid credit card required at signup; the card will be charged only for usage beyond the credit. Offer valid through January 31, 2027, 11:59 PM PT. Credits are non-transferable, have no cash value, and expire 6 months after redemption... Void where prohibited」；资格「Anyone who signs up between September 22– January 31, 2027, one credit per account」；计费「Sandboxes bill by the second for compute, from start to stop... Setup, idle time, and retries all count. Model API usage and agent subscriptions are billed separately by their providers」；价格表 Micro 1C2G $0.070/小时（$250 约 3,570 小时）、Small 2C4G $0.140、Medium 4C8G $0.280、Large 8C16G $0.560、XL 16C32G $1.118（约 225 小时）",
+  "risk": "必须绑有效信用卡，官方虽写「超额才扣」，但卡失效、超额或忘记停机都可能产生费用；idle 与重试都计费；额度领后 6 个月过期作废；$250 只抵沙盒算力，模型 API 和 agent 订阅要另外花钱；官方可随时修改或结束活动；部分地区不适用。",
+  "added_at": "2026-12-07T19:05:00+08:00",
+  "verified": true,
+  "last_verified": "2026-12-07",
+  "added": "2026-12-07",
+  "status": "active",
+  "kyc_level": "none",
+  "utility": 0,
+  "identity_requirement": "email",
+  "residency_requirement": "none",
+  "platform_requirement": [
+   "web"
+  ],
+  "phone_requirement": "none",
+  "funding_requirement": "none",
+  "geo_restriction": [
+   "GLOBAL"
+  ]
  }
 ]
