@@ -38,8 +38,8 @@
 <link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
 <link rel="manifest" href="/manifest.webmanifest">
-<link rel="stylesheet" href="/assets/css/style.min.css?v=7191d400">
-<link rel="stylesheet" href="/assets/css/detail.min.css?v=f470bee6">
+<link rel="stylesheet" href="/assets/css/style.min.css?v=9d13ef89">
+<link rel="stylesheet" href="/assets/css/detail.min.css?v=21cb70fd">
 <link rel="stylesheet" href="/assets/css/consent.min.css?v=dd5e8cc3">
 <noscript><style>.gi-filter{display:none}</style></noscript>
 <script type="application/ld+json">
@@ -281,7 +281,12 @@ h+='<li><a class="gd-ix-card" href="'+esc(g.u)+'">'+
 '<span class="gd-ix-top"><span class="gd-ix-topic">'+esc(g.k)+'</span>'+
 '<time class="gd-ix-date" datetime="'+esc(g.i)+'">'+esc(g.d)+'</time></span><h2 class="gd-ix-t">'+esc(g.t)+'</h2>'+
 (g.x?'<span class="gd-ix-x">'+esc(g.x)+'</span>':'')+'<span class="gd-ix-more">'+esc(more)+arr+'</span></a></li>';});
-flt.innerHTML=h;flt.hidden=false;list.hidden=true;if(pager)pager.hidden=true;cur=k;if(hit)hit.hidden=true;
+flt.innerHTML=h;
+var tp=document.getElementById('gi-ads');
+if(tp){[].forEach.call(tp.content.children,function(a){var ak=a.getAttribute('data-k');if(ak&&ak!==k)return;
+var c=a.cloneNode(true),n=flt.children,p=(parseInt(a.getAttribute('data-sp-pos'),10)||3)-1;
+flt.insertBefore(c,n[Math.min(p,n.length)]||null);});}
+flt.hidden=false;list.hidden=true;if(pager)pager.hidden=true;cur=k;if(hit)hit.hidden=true;
 },function(){
 /* Load failed: keep the page list and the current filter results, revert the chips
 to the last applied category, and show the hint line (with Retry) under the bar. */
