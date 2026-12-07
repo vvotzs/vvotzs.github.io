@@ -7274,6 +7274,9 @@ def _gd_block_html(block: dict, is_en: bool, lang: str, need_deal) -> str:
                 deal, _ = need_deal(row["id"])
                 if not _deal_paused(deal["id"], is_en):  # 本次暂停：只留文字，不做站内链
                     name = f'<a class="gd-brand" href="/{e(deal_path(deal["id"], lang))}">{name}</a>'
+            if "<a " not in name:
+                # 没有站内详情页的行（或本次暂停的行）：名字同样是条目领头，用 strong 保持粗体
+                name = f'<strong>{name}</strong>'
             sep = ", " if is_en else "、"
             # 来源外链过 safe_url（与 refs 同一函数）：不合规的协议降级成不可点的文字（第三轮复检 1.6）
             srcs = sep.join(
