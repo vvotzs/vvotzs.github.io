@@ -2,6 +2,24 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
+    <loc>https://bricksub.com/d/simular-box-free/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/simular-box-free/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/simular-box-free/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/d/simular-box-free/"/>
+    <lastmod>2026-11-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://bricksub.com/en/d/simular-box-free/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/simular-box-free/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/simular-box-free/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/d/simular-box-free/"/>
+    <lastmod>2026-11-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://bricksub.com/d/horizon-free-europe-esim/</loc>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/horizon-free-europe-esim/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/horizon-free-europe-esim/"/>
@@ -4030,24 +4048,6 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/santander-everyday-switch-240/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/d/santander-everyday-switch-240/"/>
     <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://bricksub.com/d/bforbank-bforzen-330-2026/</loc>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/bforbank-bforzen-330-2026/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/bforbank-bforzen-330-2026/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/d/bforbank-bforzen-330-2026/"/>
-    <lastmod>2026-12-02</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://bricksub.com/en/d/bforbank-bforzen-330-2026/</loc>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/bforbank-bforzen-330-2026/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/bforbank-bforzen-330-2026/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/d/bforbank-bforzen-330-2026/"/>
-    <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>

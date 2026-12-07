@@ -1179,12 +1179,12 @@ GUIDE_FREE_ESIM: dict = {
         "Best Free eSIM Trials in 2026: What You Get and What It Costs",
     ),
     "seo_title": (
-        "2026 免费 eSIM 盘点：23 家额度与大陆可用",
-        "Free eSIM Trials 2026: 23 Live Offers Compared",
+        "2026 免费 eSIM 盘点：24 家额度与大陆可用",
+        "Free eSIM Trials 2026: 24 Live Offers Compared",
     ),
     "desc": (
-        "23 档免费 eSIM 还在线：500MB 砍到 250MB、Firsty 停掉 26 个目的地这类变动都记着，逐家写清额度、要不要绑卡和大陆能不能用。",
-        "23 free eSIM offers that still work in Dec 2026: what each gives, which need a card, and where the rules "
+        "24 档免费 eSIM 还在线：500MB 砍到 250MB、Firsty 停掉 26 个目的地这类变动都记着，逐家写清额度、要不要绑卡和大陆能不能用。",
+        "24 free eSIM offers that still work in Dec 2026: what each gives, which need a card, and where the rules "
         "moved — 500MB cut to 250MB, 26 destinations lost.",
     ),
     "kicker": ("常青指南 · 2026", "Evergreen guide · 2026"),
@@ -1335,6 +1335,14 @@ GUIDE_FREE_ESIM: dict = {
                     "gate": (
                         "每天签到攒余额抵套餐，87 国含内地；额度和门槛未公开、不能提现。",
                         "Daily check-in credit for 87 destinations; not cashable.",
+                    ),
+                },
+                {
+                    "id": "codsim-checkin-free-esim",
+                    "value": ("100MB/7天起，最高10GB/30天", "From 100MB/7d to 10GB/30d"),
+                    "gate": (
+                        "官方 TG 群每天 /checkin 攒 MB，App 福利中心兑换；慢炖、库存看 App。",
+                        "Daily /checkin in its official group; slow drip, stock varies.",
                     ),
                 },
             ],
