@@ -2119,8 +2119,8 @@ def caut_html(deal: dict, cls: str = "caution-tag") -> str:
     """可选的风控小徽标：条目带 caution_badge 时在卡片 / 详情页顶部渲染一枚紧凑胶囊。
 
     主要给第三方机器人、非官方渠道这类需要先提醒一句的条目用：
-      "caution_badge": "⚠️谨慎使用第三方机器人"
-      "caution_badge_en": "⚠️Caution: Third-party bot"
+      "caution_badge": "谨慎使用第三方机器人"
+      "caution_badge_en": "Caution: Third-party bot"
     没写这两个字段的条目完全不出任何元素，布局与以前一模一样。
     """
     zh = (deal.get("caution_badge") or "").strip()

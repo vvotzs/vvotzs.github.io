@@ -150,7 +150,7 @@ CLS **0**、零横向溢出、展开 / 复制 / 赞踩 / 浮层全部正常；�
 - **切换**：右下角悬浮小胶囊（中文页显示 `EN`，英文页显示 `中文`），点一下整页跳到另一语言版本，保留当前 `#hash` 与 `?q=` 等筛选参数。
 - **渲染方式**：两页各自只输出一种语言。文案仍以 `(中文, English)` 成对维护在 `scripts/i18n.py`，`build_site.py` 渲染 `/` 时取中文、渲染 `/en/` 时取英文，HTML 里不再有 `<span class="t-zh"> / <span class="t-en">` 双份节点。
 - **老链接兼容**：`<head>` 最前面有一段极短脚本，`/?lang=en` 立即 `location.replace` 到 `/en/`（`/en/?lang=zh` 跳回 `/`），此前发到 X / Dev.to / Hashnode / Medium 的外链照旧直达。
-- **SEO**：两页都带 `hreflang="zh-CN" / "en" / "x-default"`，`x-default` 指向中文首页；`og:image` 各用自己的封面（中文 `og-cover.jpg` / 英文 `og-cover-en.jpg`，均带 `og:image:type`），并用 `og:locale:alternate` 互相声明另一种语言。
+- **SEO**：两页都带 `hreflang="zh-CN" / "en" / "x-default"`，`x-default` 指向英文首页 `/en/`（详情页、指南、合规页同理指向英文版；只有中文版的页面指向自己），sitemap 与页面 `<head>` 一致；`og:image` 各用自己的封面（中文 `og-cover.jpg` / 英文 `og-cover-en.jpg`，均带 `og:image:type`），并用 `og:locale:alternate` 互相声明另一种语言。
 - **搜索**：每页只带自己语言的搜索索引（体积减半），中文页用中文关键词、英文页用英文关键词。
 - **新增条目记得补翻译**：英文缺字段时页面会回退中文，但 `build_site.py` 会打印“缺少英文翻译”清单，请补齐 `data/deals_en.json`。
 
@@ -235,8 +235,7 @@ CLS **0**、零横向溢出、展开 / 复制 / 赞踩 / 浮层全部正常；�
 
 - `data/deals.json` 里加 `"affiliate": true`（或直接加 `"aff_url"`）：有 `aff_url` 时主按钮用它的地址，
   只标 `affiliate` 时退回官方 `url`；
-- 卡片主按钮与详情页「前往官方活动页」自动加 `rel="sponsored noopener noreferrer"`，卡片第二行、
-  分类目录行与详情页徽标行显示「推广 / Aff（全称 Affiliate link）」小标，详情页按钮下多一行
+- 卡片主按钮与详情页「前往官方活动页」自动加 `rel="sponsored noopener noreferrer"`，分类目录行与详情页徽标行显示「推广 / Aff（全称 Affiliate link）」小标，详情页按钮下多一行
   「不增加你的费用」披露；
 - `aff_url` 同样过 http(s) 白名单，`javascript:` 这类值会让构建直接失败；
 - 对读者的口径同步写在 `/disclosure/` 与 `/en/disclosure/`。
@@ -245,12 +244,11 @@ CLS **0**、零横向溢出、展开 / 复制 / 赞踩 / 浮层全部正常；�
 
 默认不显示，只有条目自己写了才出：
 
-- `data/deals.json` 里加 `"caution_badge": "⚠️谨慎使用第三方机器人"`，英文版另给
-  `"caution_badge_en": "⚠️Caution: Third-party bot"`（不给英文时退回中文，英文页的 CJK 扫描会拦住）；
-- 卡片第二行（门槛标签后面）与详情页标题下的徽标行各显示一颗暖橙小胶囊，不占额外行高，
+- `data/deals.json` 里加 `"caution_badge": "谨慎使用第三方机器人"`，英文版另给
+  `"caution_badge_en": "Caution: Third-party bot"`（不给英文时退回中文，英文页的 CJK 扫描会拦住）；
+- 详情页标题下的徽标行显示一颗暖橙小胶囊（首页卡片第二行只放费用胶囊 + 亮点，不显示；徽标文字不带 emoji），不占额外行高，
   没写这两个字段的条目渲染与以前完全一样；
 - 适合第三方 Telegram 机器人、非官方渠道这类「先提醒一句再用」的条目；
-- ⚠️ 后面不留空格，保持「⚠️谨慎使用第三方机器人」的紧凑写法。
 
 ## Cookie 同意与合规页
 
@@ -327,13 +325,7 @@ python3 scripts/build_site.py       # 再生成中英两个页面（会顺便把
   `sitemap.xml` 索引下的分片也写入 12 个 URL（`<lastmod>` 取该分类最新核验日）。
 - **已归档详情页的「替代优惠」**：仅 `status == "expired"` 时渲染（`alternative_deals()`），放在标题 / 状态提示之后、
   参与步骤之前，最多 3 条同分类活跃优惠 + 一个直达分类目录页的按钮，避免过期页把人直接送走。
-- **Product / Offer JSON-LD（2026-12-03 起）**：免费 / 试用 / 邀请类条目输出 `Product` + `Offer`（`price: 0`，
-  邀请门槛写在 `priceSpecification`）；付费条目（需要充值 / 需要交易量）只有数据里显式写了 `price` + `price_currency`
-  （ISO 4217）才输出真实价格，否则整段 `Product` / `Offer` 不输出（`value` 是到手价值，不当售价用）。
-  `areaServed` 只写 `regions` 开头的简明区服标签；`validFrom` 取 start / 收录日 / 截止日里最早的一天，不会晚于 `priceValidUntil`。
-- **HowTo JSON-LD**：有参与步骤（`steps` 非空）的详情页在 `Offer` 之外多输出一份 `HowTo`（`name` / `description` /
-  `step[]` 为 `HowToStep`，每步带 `text`），整段 JSON 统一把 `</` 转义成 `<\/`，不会提前结束 `<script>`。
+- **详情页 JSON-LD**：只输出 `WebPage` + `Article` + `BreadcrumbList`，不再输出 `Product` / `Offer` / `HowTo`（`check_schema.py` 会核对）。
 - **构建时体检**：`scripts/check_schema.py` 扫全部产物（首页、详情页、分类页、归档列表页），每段 `ld+json` 必须是合法 JSON，
-  详情页必须有 `WebPage` + `BreadcrumbList`（免费类再加 `Product` + `Offer`，付费条目不许写 `price: 0`）、
-  有步骤的还必须有字段完整的 `HowTo`，不通过就让构建失败（`check_jsonld()`）。
+  详情页必须有 `WebPage` + `BreadcrumbList`，不通过就让构建失败（`check_jsonld()`）。
   单独体检：`python3 scripts/check_schema.py`（加 `--list` 顺便列出各页结构化数据类型）。

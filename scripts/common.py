@@ -185,7 +185,7 @@ def _sitemap_groups(deals: list[dict], today_iso: str, zh_only: set[str] | froze
     deals = [d for d in deals if str(d.get("id") or "") not in zh_only]
 
     def add_pair(zh: str, en: str, lastmod: str, freq: str, prio_zh: str, prio_en: str) -> None:
-        alts = [("zh-CN", zh), ("en", en), ("x-default", zh)]
+        alts = [("zh-CN", zh), ("en", en), ("x-default", en)]
         groups.append([
             {"loc": zh, "alts": alts, "lastmod": lastmod, "freq": freq, "prio": prio_zh},
             {"loc": en, "alts": alts, "lastmod": lastmod, "freq": freq, "prio": prio_en},
@@ -234,7 +234,7 @@ def _sitemap_groups(deals: list[dict], today_iso: str, zh_only: set[str] | froze
     }
     hub_last = max(guide_mods.values(), default=today_iso)
     gi_zh, gi_en = guides_index_url("zh"), guides_index_url("en")
-    gi_alts = [("zh-CN", gi_zh), ("en", gi_en), ("x-default", gi_zh)]
+    gi_alts = [("zh-CN", gi_zh), ("en", gi_en), ("x-default", gi_en)]
     groups.append([
         {"loc": gi_zh, "alts": gi_alts, "lastmod": hub_last, "freq": "weekly", "prio": "0.9"},
         {"loc": gi_en, "alts": gi_alts, "lastmod": hub_last, "freq": "weekly", "prio": "0.8"},
@@ -249,7 +249,7 @@ def _sitemap_groups(deals: list[dict], today_iso: str, zh_only: set[str] | froze
     for n in range(2, max(n_pages.values()) + 1):
         zh_p = gi_zh + f"page/{n}/" if n <= n_pages["zh"] else ""
         en_p = gi_en + f"page/{n}/" if n <= n_pages["en"] else ""
-        alts = [("zh-CN", zh_p), ("en", en_p), ("x-default", zh_p)] if zh_p and en_p else []
+        alts = [("zh-CN", zh_p), ("en", en_p), ("x-default", en_p)] if zh_p and en_p else []
         grp = []
         if zh_p:
             grp.append({"loc": zh_p, "alts": alts, "lastmod": hub_last, "freq": "weekly", "prio": "0.5"})
@@ -259,7 +259,7 @@ def _sitemap_groups(deals: list[dict], today_iso: str, zh_only: set[str] | froze
 
     for slug in GUIDE_SLUGS:
         zh_url, en_url = guide_url(slug, "zh"), guide_url(slug, "en")
-        alts = [("zh-CN", zh_url), ("en", en_url), ("x-default", zh_url)]
+        alts = [("zh-CN", zh_url), ("en", en_url), ("x-default", en_url)]
         g_last = guide_mods.get(slug, today_iso)
         if not guide_has_en(slug):
             alts = [("zh-CN", zh_url), ("x-default", zh_url)]
