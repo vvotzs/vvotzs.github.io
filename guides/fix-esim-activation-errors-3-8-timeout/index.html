@@ -13,7 +13,7 @@
 <link rel="canonical" href="https://bricksub.com/guides/fix-esim-activation-errors-3-8-timeout/">
 <link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/guides/fix-esim-activation-errors-3-8-timeout/">
 <link rel="alternate" hreflang="en" href="https://bricksub.com/en/guides/fix-esim-activation-errors-3-8-timeout/">
-<link rel="alternate" hreflang="x-default" href="https://bricksub.com/guides/fix-esim-activation-errors-3-8-timeout/">
+<link rel="alternate" hreflang="x-default" href="https://bricksub.com/en/guides/fix-esim-activation-errors-3-8-timeout/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="BrickSub">
 <meta property="og:locale" content="zh_CN">
@@ -54,9 +54,9 @@
 "datePublished": "2026-12-07",
 "dateModified": "2026-12-07",
 "author": {
-"@type": "Organization",
-"name": "羊毛情报局",
-"url": "https://bricksub.com/"
+"@type": "Person",
+"name": "Rob",
+"url": "https://bricksub.com/about/"
 },
 "publisher": {
 "@type": "Organization",
@@ -141,7 +141,7 @@ width="30" height="30" decoding="async">
 </nav>
 <header class="gd-head">
 <h1 class="gd-h1">eSIM 下载或激活失败报错全解：Reason Code 3.8、Read timed out 与 eUICC 空间不足</h1>
-<p class="gd-meta gd-meta-1"><time class="gd-meta-d" datetime="2026-12-07">2026-12-07</time><span class="gd-dot" aria-hidden="true">·</span><span class="gd-meta-k">eSIM 流量</span><span class="gd-dot" aria-hidden="true">·</span><span class="gd-meta-n">最后核验 2026-12-07</span></p>
+<p class="gd-meta gd-meta-1"><time class="gd-meta-d" datetime="2026-12-07">2026-12-07</time><span class="gd-dot" aria-hidden="true">·</span><span class="gd-meta-k">eSIM 流量</span><span class="gd-dot" aria-hidden="true">·</span><span class="gd-meta-n">最后核验 2026-12-07</span><span class="gd-dot" aria-hidden="true">·</span><span class="gd-meta-a">编辑:Rob·2026-12-07</span></p>
 <p class="gd-lead">装 eSIM 时最常见的几种失败：管理 App 里 Confirm Profile 之后跳出 Download Failed 和 java.net.SocketTimeoutException: Read timed out；Pixel 上显示 Couldn&#x27;t activate service，附带 Subject Code 8.2.6 和 Reason Code 3.8；还有装到一半提示空间不足。这些码大多来自 GSMA 的 eSIM 规范 SGP.22，先对表找到含义，再决定是换网络重试、删旧 eSIM，还是找商家重发。</p>
 </header>
 <details class="gd-toc has-x" id="gd-toc"><summary class="gd-toc-k"><span>本文目录</span><span class="gd-toc-n gd-toc-nd">12 节</span><span class="gd-toc-n gd-toc-nm">8 节</span></summary><nav aria-label="本页目录"><ol><li><a href="#sec-answer">eSIM 激活失败常见报错码：含义与第一步</a></li><li><a href="#sec-timeout">Download Failed：java.net.SocketTimeoutException: Read timed out</a></li><li><a href="#sec-matching">Couldn&#x27;t activate service：Subject Code 8.2.6 / Reason Code 3.8</a></li><li><a href="#sec-memory">eUICC 存储空间不足：删掉不用的 eSIM 再试</a></li><li><a href="#sec-iphone">iPhone 卡在激活：装上了却没有信号</a></li><li><a href="#sec-other">其他常见原因：网络锁、地区限制与删除后重装</a></li><li><a href="#sec-manual">扫码失败时：手动输入 SM-DP+ 地址和激活码</a></li><li><a href="#sec-eid">如何查看 EID</a></li><li class="gd-toc-x"><a href="#sec-faq">常见问题</a></li><li class="gd-toc-x"><a href="#sec-caution">提醒与待核实</a></li><li class="gd-toc-x"><a href="#sec-related">站内相关</a></li><li class="gd-toc-x"><a href="#sec-sources">来源与参考</a></li></ol></nav></details><script>(function(){var d=document.getElementById('gd-toc');if(d&&window.matchMedia&&matchMedia('(min-width: 769px)').matches)d.open=true;})();</script>

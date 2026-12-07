@@ -5110,6 +5110,7 @@ LEGAL_PAGES: dict[str, dict[str, dict]] = {
                 "每条写明价值、门槛、地区与截止时间，主按钮直达官方活动页。"
                 "过期活动会留在归档页，方便对照往年力度。"
             ),
+            "updated": "2026-12-07",
             "h1": "关于羊毛情报局",
             "lead": "一个人工核验的全球优惠情报站：只收录能追到官方条款的活动。",
             "sections": [
@@ -5119,11 +5120,16 @@ LEGAL_PAGES: dict[str, dict[str, dict]] = {
                     "每条都写明可预期到手价值、参与门槛、可用地区与截止时间，主按钮直接指向官方活动页；"
                     "有社区原帖作为最早情报来源时，另给一个「原文链接」指过去。",
                 ]),
-                ("怎么核验", [
+                ("我们如何核验", [
                     "先追到活动官网的条款页，核对金额、资格、截止时间、发放与追回条件；再读社区实测"
                     "（美卡论坛、NodeSeek、Linux.do、r/beermoneyuk、OzBargain、X 等），确认活动是否已经失效、"
                     "有没有隐藏门槛或风控砍单。",
                     "两边对不上时以官方条款为准，差异写进「风险」一栏；确实核不到的部分标为待核实，不写成确定事实。",
+                    "条目和指南由主理人 Rob 自己核验并署名：每篇指南的页头写明「编辑:Rob·核验日期」，"
+                    "日期就是最后一次对着官方页面核实的那一天；数字、条款或领取条件有改动，就重新核一遍、重新标日期，"
+                    "不会拿改动日期冒充核验日期。",
+                    "核验只认官方条款原文（活动页规则、FAQ、帮助中心），社区实测用来发现问题，不用来定金额。"
+                    "活动结束后页面不删，移入归档页并写明结束情况，旧链接继续可以打开，方便对照往年力度。",
                 ]),
                 ("更新频率", [
                     "站点每 3 小时自动巡检一轮：发现新活动、回溯官网核验、把 7 天内即将截止的条目单独标出。"
@@ -5143,6 +5149,7 @@ LEGAL_PAGES: dict[str, dict[str, dict]] = {
                 "Deal Hunter is a hand-checked directory of global deals, each with its value, requirements, "
                 "region and deadline and a link to the official page."
             ),
+            "updated": "2026-12-07",
             "h1": "About Deal Hunter",
             "lead": "A hand-checked directory of global deals: only offers we can trace to official terms.",
             "sections": [
@@ -5154,13 +5161,20 @@ LEGAL_PAGES: dict[str, dict[str, dict]] = {
                     "deadline, and its main button goes to the official offer page. Where a community thread "
                     "broke the news first, a second link points to that original post.",
                 ]),
-                ("How we check", [
+                ("How we verify", [
                     "We start from the brand's own terms page and verify the amount, eligibility, end date, "
                     "payout and clawback rules, then read community reports (US Card Forum, NodeSeek, Linux.do, "
                     "r/beermoneyuk, OzBargain, X) to see whether the offer is already dead, has a hidden catch, "
                     "or gets declined on risk checks.",
                     "Where the two disagree, the official terms win and the difference goes into the risk note. "
                     "Anything we cannot confirm is marked unverified instead of being stated as fact.",
+                    "The entries and guides are checked and signed by Rob, who runs the site. Every guide shows "
+                    "Author:Rob and the date it was last checked against the official pages; when a number, a term "
+                    "or a requirement changes, it is checked again and the date moves, so an edit never passes for "
+                    "a fresh check.",
+                    "Only the brand's own wording counts: offer rules, FAQ and help centre. Community reports are "
+                    "there to spot problems, not to set amounts. Expired offers stay online in the archive with a "
+                    "note on how they ended, so old links keep working and past rounds can be compared.",
                 ]),
                 ("Update cadence", [
                     "The site re-checks every 3 hours: new offers are found and verified against the official "
@@ -5439,6 +5453,7 @@ LEGAL_PAGES: dict[str, dict[str, dict]] = {
                 "一律标注「aff」并加 rel=sponsored，不增加你的任何费用；未标注的链接没有报酬关系，"
                 "所有金额、资格、截止时间与发放条件都以品牌官网条款为准。"
             ),
+            "updated": "2026-12-07",
             "h1": "链接与收录披露",
             "lead": "主链接指向官方活动页；带 aff 或返佣的链接一律标注「aff」并加 rel=sponsored，不增加你的费用。",
             "sections": [
@@ -5461,6 +5476,12 @@ LEGAL_PAGES: dict[str, dict[str, dict]] = {
                     "他人在社区分享的邀请码、推荐链接（例如某位投稿人自己的推荐码）不会被当作本站的「原文链接」"
                     "使用，条目只链官方页面；投稿里的推荐码不会被采用。",
                 ]),
+                ("谁写、怎么核", [
+                    "站内条目与指南由主理人 Rob 编写和核验。每篇指南的页头写明「编辑:Rob·核验日期」，"
+                    "日期是最后一次对着官方页面核实的那天；条目页底写明最后核验时间。",
+                    "核验以品牌官网的条款原文为准，过期内容移入归档页而不删除。写谁、怎么核，与是否有佣金无关，"
+                    "见上一节的编辑独立性。",
+                ]),
                 ("金额与条款", [
                     "所有金额、资格、截止时间与发放条件都以品牌官网的条款为准。我们尽力核验，但不构成任何承诺，"
                     "活动可能随时调整或提前结束。",
@@ -5476,6 +5497,7 @@ LEGAL_PAGES: dict[str, dict[str, dict]] = {
                 "How Deal Hunter links offers: the main link goes to the official page, affiliate links are "
                 "labelled and marked sponsored, at no extra cost to you."
             ),
+            "updated": "2026-12-07",
             "h1": "Links and listing disclosure",
             "lead": "The main link goes to the official offer page; affiliate or partner links are always labelled and marked sponsored, at no extra cost to you.",
             "sections": [
@@ -5500,6 +5522,14 @@ LEGAL_PAGES: dict[str, dict[str, dict]] = {
                     "Invite codes and referral links shared by other people, such as a submitter's own code, are never "
                     "used as the source link, and codes inside submissions are not adopted. Entries link to the "
                     "official page.",
+                ]),
+                ("Who writes and checks", [
+                    "The entries and guides are written and checked by Rob, who runs the site. Every guide shows "
+                    "Author:Rob and the date it was last checked against the official pages; each entry shows when "
+                    "it was last verified.",
+                    "Checks go against the brand's own terms, and expired offers move to the archive instead of "
+                    "being deleted. Who writes and how it is checked has nothing to do with commission; see "
+                    "editorial independence above.",
                 ]),
                 ("Amounts and terms", [
                     "Amounts, eligibility, deadlines and payout conditions follow the brand's own terms. We check them "

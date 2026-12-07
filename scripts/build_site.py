@@ -3271,7 +3271,7 @@ def render_deal_page(deal: dict, en: dict, lang: str, today, en_map: dict, relat
 <link rel="canonical" href="{canon}">
 <link rel="alternate" hreflang="zh-CN" href="{deal_url(deal_id, 'zh')}">
 {'' if en_held else f'<link rel="alternate" hreflang="en" href="{deal_url(deal_id, "en")}">'}
-<link rel="alternate" hreflang="x-default" href="{deal_url(deal_id, 'zh')}">
+<link rel="alternate" hreflang="x-default" href="{deal_url(deal_id, 'zh') if en_held else deal_url(deal_id, 'en')}">
 
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="{SITE_WEB_NAME}">
@@ -3926,7 +3926,7 @@ def render_legal_page(kind: str, lang: str, today) -> str:
 <link rel="canonical" href="{canon}">
 <link rel="alternate" hreflang="zh-CN" href="{SITE_URL + legal_path(kind, "zh")}">
 <link rel="alternate" hreflang="en" href="{SITE_URL + legal_path(kind, "en")}">
-<link rel="alternate" hreflang="x-default" href="{SITE_URL + legal_path(kind, "zh")}">
+<link rel="alternate" hreflang="x-default" href="{SITE_URL + legal_path(kind, "en")}">
 
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="{SITE_WEB_NAME}">
@@ -4394,6 +4394,8 @@ def write_deal_pages(deals: list[dict], en_map: dict, today, zh_only: list[dict]
     by_cat_en = pools_en[0]
 
     prepare_short_titles(deals + zh_only, en_map)
+    # 相关指南的补挂关系全站算一次（2026-12-07 Gemini 第三刀），逐条渲染时只查表
+    plan_guide_matches(deals + zh_only, today)
     count = 0
     for deal in deals + zh_only:
         related_zh = related_deals(deal, *pools_zh, today)
@@ -5772,10 +5774,119 @@ def fallback_guide_slugs(deal: dict, today) -> list[str]:
     return [s for s in slugs if s in GUIDES][:1]
 
 
-def deal_guide_cards(deal_id: str, lang: str, deal: dict | None = None, today=None) -> str:
-    """详情页底部的「所在指南」入口卡：哪些指南引用了这条，就按 GUIDES 顺序挂哪几张；
-    一篇都没引用时，按小节兜底挂 1 张主题指南（SECTION_GUIDE_FALLBACK）；
-    CATEGORY_GUIDE_ALWAYS 里的分类指南再追加在后面（去重）。"""
+# ------------------------------------ 详情页 → 指南：按类目 + 品牌/主题词补齐相关指南（2026-12-07 Gemini 第三刀）
+# 诊断（Gemini SEO 体检）：803 个详情页里只有 484 个能链回指南，其中 5 篇吃掉 441 条，
+# 其余 28 篇几乎只能从汇总页点到。机制本来就有（下面的「列出 → 兜底 → 整类必挂」），
+# 缺的是覆盖面：原来只有「指南正文明列了这条」一种关系，准，但只覆盖被点名的条目。
+# 这里补一层自动匹配，全部在构建层算一次、产物照旧：
+#   · 只在同一分类内匹配（指南 cat 必须等于条目 category，free-esim-trials 这种没写 cat 的走默认值），
+#     跨分类不硬挂；
+#   · 指南自己的品牌/产品词与主题词（GUIDE_MATCH_TERMS）在条目的品牌、标题、一句话说明里命中才算相关；
+#     一个词都没命中、小节也不搭的条目不强挂；
+#   · 每个详情页最多 GUIDE_LINKS_PER_DEAL 条（含原来的那几张），已经够数的不再加；
+#   · 最后扫一遍入链不足 GUIDE_MIN_INBOUND 个详情页的指南，按品牌/主题词亲和度、再按分类页小节
+#     （GUIDE_MATCH_SECTIONS）往同类目的详情页补挂，直到够数或没有空位为止——只补同类目，宁缺毋滥。
+GUIDE_LINKS_PER_DEAL = 3
+GUIDE_MIN_INBOUND = 5
+# 自然分配的门槛：命中一个品牌词（+3）就算相关；只有分类相同、词一个没中的，留给后面的平衡补挂
+GUIDE_MATCH_MIN_SCORE = 3
+
+# 每篇指南的匹配词：(品牌/产品词, 主题词)。品牌词命中标题/品牌名 +3，主题词命中标题/说明/正文 +5。
+# 词都写小写，匹配前两段文本一起转小写。写词的原则：
+#   · 品牌词只写这条玩意儿自己的名字（wise / lyca / claude / oracle），不写「bank」「esim」这类分类词；
+#   · 主题词写只有这类内容才会出现的说法（「api 额度」「查流量」「开户奖励」），不写全分类都有的泛词，
+#     否则每篇同类指南都会往每个同类条目上挂。
+GUIDE_MATCH_TERMS: dict[str, tuple[tuple[str, ...], tuple[str, ...]]] = {
+    "travelgoogoo-visa-free-esim-check-data-balance": (("travelgoogoo",), ("查流量", "数据余额", "balance")),
+    "free-vps-2026": (("oracle", "aws", "azure", "google cloud"), ("vps", "vcpu", "云服务器")),
+    "bank-bonus-roundup-2026-12": ((), ("开户奖励", "办卡", "checking", "账户奖励")),
+    "topcashback-asda-mobile-uk-esim": (("asda",), ("topcashback",)),
+    "chatgpt-subscription-api-credits": (("chatgpt", "openai"), ("api 额度", "api credit")),
+    "free-esim-trials": ((), ()),  # 已是全站最大的汇入指南（195 个详情页），不再自动加
+    "change-wise-wisetag": (("wise",), ("wisetag",)),
+    "free-ai-api-credits": ((), ("免费 api", "api 额度", "免费额度")),
+    "topcashback-lyca-mobile-us": (("lyca",), ("topcashback",)),
+    "topcashback-lebara-uk-esim": (("lebara",), ("topcashback",)),
+    "google-workspace-turkey-domain": (("workspace",), ("域名", "domain")),
+    "opencode-free-models": (("opencode",), ()),
+    "maya-referral-dito": (("maya", "dito"), ()),
+    "sendwave-uk-maya-first-transfer": (("sendwave",), ()),
+    "alwaysdata-free-plan": (("alwaysdata",), ()),
+    "cloud-free-tier-comparison": (("oracle", "aws", "azure", "google cloud"), ("免费额度", "free tier")),
+    "google-ai-plan-api-credits": (("gemini", "google ai"), ("api 额度",)),
+    "ai-startup-credits": ((), ("初创", "startup", "创业额度")),
+    "winxdvd-christmas-giveaway": (("winxdvd",), ("圣诞", "限免")),
+    "makefun-real-earnings": (("make.fun", "makefun"), ()),
+    "wajo-og-fo-invite": (("wajo",), ()),
+    "esim-pdp-authentication-failure": ((), ("pdp", "apn", "有信号")),
+    "fix-esim-activation-errors-3-8-timeout": ((), ("激活失败", "下载失败", "eid")),
+    "free-test-esim-qr-codes": ((), ("测试二维码", "qr 码")),
+    "google-ai-region-not-available": (("gemini", "google ai"), ("地区不可用",)),
+    "reset-gemini-app-history": (("gemini",), ()),
+    "claude-code-usage-limits": (("claude",), ("用量限制",)),
+    "wise-account-deactivated": (("wise",), ("封号", "停用", "申诉")),
+    "crypto-deposit-not-credited": ((), ("充值未到账", "txid", "转账未到账")),
+    "github-student-pack-rejected": (("github",), ("学生", "student")),
+    "topcashback-missing-cashback-claim": (("topcashback",), ("返现未追踪", "missing cashback")),
+    "povnomad-advent-calendar": (("povnomad",), ("抽奖", "advent")),
+    "esim-compatible-phones-devices-list": (("iphone", "samsung", "pixel"), ("机型", "手机型号")),
+}
+# 没写 cat 的老指南（榜单式）按这里兜底，保证参与同类目匹配
+GUIDE_DEFAULT_CAT = {"free-esim-trials": "esim", "free-ai-api-credits": "ai"}
+
+# 每篇指南「讲的是哪一块」：分类页里的 H2 小节 key（split_cat_sections 那套）。
+# 词命中不上的时候用它兜底——同类目同一个小区块，才算相关；跨小节不硬挂。
+# 空着的表示词匹配已经够（free-esim-trials 这类全站汇入的大指南不需要再补）。
+GUIDE_MATCH_SECTIONS: dict[str, tuple[str, ...]] = {
+    "travelgoogoo-visa-free-esim-check-data-balance": ("free",),
+    "topcashback-asda-mobile-uk-esim": ("free", "destinations", "keep"),
+    "topcashback-lyca-mobile-us": ("free", "destinations", "keep"),
+    "topcashback-lebara-uk-esim": ("free", "destinations", "keep"),
+    "change-wise-wisetag": ("remit", "signup"),
+    "maya-referral-dito": ("signup",),
+    "sendwave-uk-maya-first-transfer": ("remit",),
+    "alwaysdata-free-plan": ("hosting", "always"),
+    "wajo-og-fo-invite": ("apps",),
+    "esim-pdp-authentication-failure": ("free", "destinations", "keep"),
+    "fix-esim-activation-errors-3-8-timeout": ("free", "destinations", "keep"),
+    "free-test-esim-qr-codes": ("free", "destinations", "keep"),
+    "povnomad-advent-calendar": ("free", "destinations"),
+    "google-ai-region-not-available": ("apps", "api"),
+    "reset-gemini-app-history": ("apps",),
+    "claude-code-usage-limits": ("coding",),
+    "wise-account-deactivated": ("remit",),
+    "crypto-deposit-not-credited": ("exchange",),  # 交易所入金是这类排障的真实场景；交易/比赛小节不挂
+    "github-student-pack-rejected": ("student", "developer"),
+    "topcashback-missing-cashback-claim": ("cashback",),
+}
+# 规划结果：条目 id → 本次构建补上的相关指南 slug（write_deal_pages 里算一次）
+_GUIDE_MATCHED: dict[str, list[str]] = {}
+
+
+def _guide_cat(slug: str) -> str:
+    return str((GUIDES.get(slug) or {}).get("cat") or GUIDE_DEFAULT_CAT.get(slug) or "")
+
+
+def _guide_match_score(deal: dict, slug: str) -> int:
+    """一条条目对一篇指南的相关度：品牌词命中标题/品牌名 +3，主题词命中标题/说明/正文 +5。只做同类目。"""
+    cat = _guide_cat(slug)
+    if cat and str(deal.get("category") or "") != cat:
+        return 0
+    brands, topics = GUIDE_MATCH_TERMS.get(slug, ((), ()))
+    head = f'{deal.get("brand") or ""} {deal.get("title") or ""}'.lower()
+    body = " ".join(str(deal.get(k) or "") for k in ("title", "highlight", "content", "regions")).lower()
+    score = 0
+    for w in brands:
+        if w and w in head:
+            score += 3
+    for w in topics:
+        if w and w in body:
+            score += 5
+    return score
+
+
+def base_guide_slugs(deal_id: str, deal: dict | None, today) -> list[str]:
+    """详情页「所在指南」原有关系：指南正文明列的 → 按小节兜底 1 张 → 整类必挂的追加（去重）。"""
     global _DEAL_GUIDES
     if _DEAL_GUIDES is None:
         _DEAL_GUIDES = {}
@@ -5792,6 +5903,88 @@ def deal_guide_cards(deal_id: str, lang: str, deal: dict | None = None, today=No
         for extra in CATEGORY_GUIDE_ALWAYS.get(str(deal.get("category") or ""), ()):
             if extra in GUIDES and extra not in slugs:
                 slugs.append(extra)
+    return slugs
+
+
+def plan_guide_matches(deals: list[dict], today) -> None:
+    """算一遍「哪些详情页补挂哪篇指南」，结果写进 _GUIDE_MATCHED（write_deal_pages 开头调一次）。
+
+    两遍：
+    1. 按 GUIDE_MATCH_TERMS 的命中分数自然分配，每页最多补到 GUIDE_LINKS_PER_DEAL 条；
+    2. 平衡：入链数不足 GUIDE_MIN_INBOUND 的指南，按（命中分数 + 同类目小节 5 分）从高到低
+       补挂到还有空位的详情页；同分优先挂到目前链接更少的页面，别让补挂全挤在一页上。
+    只补同类目，候选用尽就停：够不到 5 个只能说明站内真没有相关内容，不硬凑。
+    """
+    _GUIDE_MATCHED.clear()
+    order = {s: i for i, s in enumerate(GUIDE_SLUGS)}
+    base: dict[str, list[str]] = {}
+    for deal in deals:
+        did = str(deal.get("id") or "")
+        base[did] = base_guide_slugs(did, deal, today)
+    counts: dict[str, int] = {s: 0 for s in GUIDE_SLUGS}
+    for slugs in base.values():
+        for s in set(slugs):
+            counts[s] = counts.get(s, 0) + 1
+    slots = {did: max(0, GUIDE_LINKS_PER_DEAL - len(slugs)) for did, slugs in base.items()}
+
+    # 第一遍：自然匹配（词命中 ≥ GUIDE_MATCH_MIN_SCORE 才算，按分数、再按 GUIDES 顺序）
+    for deal in deals:
+        did = str(deal.get("id") or "")
+        if slots.get(did, 0) <= 0:
+            continue
+        scored = sorted(
+            ((_guide_match_score(deal, s), -order[s], s) for s in GUIDE_SLUGS if s not in base[did]),
+            reverse=True,
+        )
+        for score, _, slug in scored:
+            if score < GUIDE_MATCH_MIN_SCORE or slots[did] <= 0:
+                break
+            _GUIDE_MATCHED.setdefault(did, []).append(slug)
+            base[did].append(slug)
+            counts[slug] += 1
+            slots[did] -= 1
+
+    # 第二遍：平衡（只给不足 5 个详情页的指南补挂）
+    for slug in sorted(GUIDE_SLUGS, key=lambda s: (counts.get(s, 0), s)):
+        if counts.get(slug, 0) >= GUIDE_MIN_INBOUND:
+            continue
+        sect_ok = GUIDE_MATCH_SECTIONS.get(slug, ())
+        cands = []
+        for deal in deals:
+            did = str(deal.get("id") or "")
+            if slots.get(did, 0) <= 0 or slug in base[did]:
+                continue
+            if _guide_cat(slug) != str(deal.get("category") or ""):
+                continue  # 跨分类不挂
+            score = _guide_match_score(deal, slug)
+            same_sect = 1 if deal_section_key(deal, today) in sect_ok else 0
+            if score <= 0 and not same_sect:
+                continue  # 词也没中、小节也不搭：不硬挂
+            cands.append((score + 5 * same_sect, -slots[did], did))
+        cands.sort(reverse=True)
+        for score, _, did in cands:
+            if counts.get(slug, 0) >= GUIDE_MIN_INBOUND:
+                break
+            if slots.get(did, 0) <= 0 or slug in base[did]:
+                continue
+            _GUIDE_MATCHED.setdefault(did, []).append(slug)
+            base[did].append(slug)
+            counts[slug] += 1
+            slots[did] -= 1
+
+
+def deal_guide_cards(deal_id: str, lang: str, deal: dict | None = None, today=None) -> str:
+    """详情页底部的「所在指南」入口卡：哪些指南引用了这条，就按 GUIDES 顺序挂哪几张；
+    一篇都没引用时，按小节兜底挂 1 张主题指南（SECTION_GUIDE_FALLBACK）；
+    CATEGORY_GUIDE_ALWAYS 里的分类指南再追加在后面（去重）；
+    还没到 3 张时，接上 plan_guide_matches 按类目/品牌词补的相关指南
+    （2026-12-07 Gemini 第三刀：孤儿指南入链）。"""
+    slugs = base_guide_slugs(deal_id, deal, today)
+    for extra in _GUIDE_MATCHED.get(deal_id, []):
+        if len(slugs) >= GUIDE_LINKS_PER_DEAL:
+            break
+        if extra in GUIDES and extra not in slugs:
+            slugs.append(extra)
     if not slugs:
         return ""
     is_en = lang == "en"
@@ -6084,7 +6277,7 @@ def render_category_page(
 <link rel="canonical" href="{canon}">
 <link rel="alternate" hreflang="zh-CN" href="{cat_url(slug, 'zh')}">
 <link rel="alternate" hreflang="en" href="{cat_url(slug, 'en')}">
-<link rel="alternate" hreflang="x-default" href="{cat_url(slug, 'zh')}">
+<link rel="alternate" hreflang="x-default" href="{cat_url(slug, 'en')}">
 
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="{SITE_WEB_NAME}">
@@ -6717,14 +6910,31 @@ def gd_toc_html(aria: str, jump_items: list, is_en: bool) -> str:
     )
 
 
+# 2026-12-07 Gemini 第一刀（E-E-A-T 署名）：指南页要有一个能对得上的人，而不是只有站点名。
+# 站长拍板的写法，逐字照抄、不翻译、不加空格：中文「编辑:Rob·2026-12-07」、英文「Author:Rob·2026-12-07」；
+# Article 结构化数据的 author 同步成这个人。名字只改这一处。
+GUIDE_AUTHOR_NAME = "Rob"
+
+
+def guide_byline(verified: str, is_en: bool) -> str:
+    """指南署名行：中文「编辑:Rob·2026-12-07」，英文「Author:Rob·2026-12-07」。"""
+    label = "Author:" if is_en else "编辑:"
+    return f"{label}{GUIDE_AUTHOR_NAME}·{verified}"
+
+
 def gd_meta_html(published: str, topic: str, verified: str, is_en: bool) -> str:
-    """标题下一行小字（博客文章惯例，2026-12-05 用户）：「发布日期 · 专题 · 最后核验 日期」。"""
+    """标题下一行小字（博客文章惯例，2026-12-05 用户）：「发布日期 · 专题 · 最后核验 日期 · 署名」。
+
+    署名（2026-12-07 Gemini 第一刀）接在同一行末尾：复用这一行的字号与颜色，不加新元素、不加新样式；
+    日期取该指南的核验日（common.guide_dates 的 verified），与页面上「更新于」是同一天。
+    """
     dot = '<span class="gd-dot" aria-hidden="true">·</span>'
     return (
         f'<p class="gd-meta gd-meta-1">'
         f'<time class="gd-meta-d" datetime="{e(published)}">{e(gd_date_label(published, is_en))}</time>{dot}'
         f'<span class="gd-meta-k">{e(topic)}</span>{dot}'
-        f'<span class="gd-meta-n">{ui("gd_updated", d=gd_date_label(verified, is_en))}</span></p>'
+        f'<span class="gd-meta-n">{ui("gd_updated", d=gd_date_label(verified, is_en))}</span>{dot}'
+        f'<span class="gd-meta-a">{e(guide_byline(verified, is_en))}</span></p>'
     )
 
 
@@ -7005,7 +7215,7 @@ def render_guide_page(guide: dict, deals_by_id: dict, en_map: dict, today, lang:
                 "inLanguage": "en" if is_en else "zh-CN",
                 "datePublished": published,
                 "dateModified": modified,
-                "author": {"@type": "Organization", "name": site_name, "url": SITE_URL},
+                "author": {"@type": "Person", "name": GUIDE_AUTHOR_NAME, "url": SITE_URL + ("about/", "en/about/")[is_en]},
                 "publisher": {
                     "@type": "Organization",
                     "name": site_name,
@@ -7073,7 +7283,7 @@ def render_guide_page(guide: dict, deals_by_id: dict, en_map: dict, today, lang:
 <link rel="canonical" href="{canon}">
 <link rel="alternate" hreflang="zh-CN" href="{guide_url(slug, 'zh')}">
 <link rel="alternate" hreflang="en" href="{guide_url(slug, 'en')}">
-<link rel="alternate" hreflang="x-default" href="{guide_url(slug, 'zh')}">
+<link rel="alternate" hreflang="x-default" href="{guide_url(slug, 'en')}">
 
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="{SITE_WEB_NAME}">
@@ -7570,7 +7780,7 @@ def render_prose_guide_page(guide: dict, deals_by_id: dict, en_map: dict, today,
                 "inLanguage": "en" if is_en else "zh-CN",
                 "datePublished": published,
                 "dateModified": modified,
-                "author": {"@type": "Organization", "name": site_name, "url": SITE_URL},
+                "author": {"@type": "Person", "name": GUIDE_AUTHOR_NAME, "url": SITE_URL + ("about/", "en/about/")[is_en]},
                 "publisher": {
                     "@type": "Organization",
                     "name": site_name,
@@ -7621,7 +7831,7 @@ def render_prose_guide_page(guide: dict, deals_by_id: dict, en_map: dict, today,
 <link rel="canonical" href="{canon}">
 <link rel="alternate" hreflang="zh-CN" href="{guide_url(slug, 'zh')}">
 {f'<link rel="alternate" hreflang="en" href="{guide_url(slug, "en")}">' if has_en else ''}
-<link rel="alternate" hreflang="x-default" href="{guide_url(slug, 'zh')}">
+<link rel="alternate" hreflang="x-default" href="{guide_url(slug, 'en') if has_en else guide_url(slug, 'zh')}">
 
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="{SITE_WEB_NAME}">
@@ -7836,14 +8046,14 @@ def render_guides_index_page(today, lang: str, deals_by_id: dict | None = None, 
         gi_alt_links = (
             f'<link rel="alternate" hreflang="zh-CN" href="{guides_index_url("zh")}">\n'
             f'<link rel="alternate" hreflang="en" href="{guides_index_url("en")}">\n'
-            f'<link rel="alternate" hreflang="x-default" href="{guides_index_url("zh")}">\n'
+            f'<link rel="alternate" hreflang="x-default" href="{guides_index_url("en")}">\n'
         )
     elif page <= gi_total_pages(other):
         zh_u, en_u = SITE_URL + gi_page_path("zh", page), SITE_URL + gi_page_path("en", page)
         gi_alt_links = (
             f'<link rel="alternate" hreflang="zh-CN" href="{zh_u}">\n'
             f'<link rel="alternate" hreflang="en" href="{en_u}">\n'
-            f'<link rel="alternate" hreflang="x-default" href="{zh_u}">\n'
+            f'<link rel="alternate" hreflang="x-default" href="{en_u}">\n'
         )
     else:
         gi_alt_links = ""
@@ -8164,7 +8374,7 @@ def render_archive_page(archived: list[dict], en_map: dict, today, lang: str) ->
 <link rel="canonical" href="{canon}">
 <link rel="alternate" hreflang="zh-CN" href="{archive_url('zh')}">
 <link rel="alternate" hreflang="en" href="{archive_url('en')}">
-<link rel="alternate" hreflang="x-default" href="{archive_url('zh')}">
+<link rel="alternate" hreflang="x-default" href="{archive_url('en')}">
 
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="{SITE_WEB_NAME}">
@@ -9657,7 +9867,7 @@ def main() -> None:
 <link rel="canonical" href="{canonical}">
 <link rel="alternate" hreflang="zh-CN" href="{SITE_URL}">
 <link rel="alternate" hreflang="en" href="{SITE_URL}en/">
-<link rel="alternate" hreflang="x-default" href="{SITE_URL}">
+<link rel="alternate" hreflang="x-default" href="{SITE_URL}en/">
 
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="{SITE_WEB_NAME}">

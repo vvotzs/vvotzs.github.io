@@ -125,14 +125,16 @@ def _article_errors(node: dict) -> list[str]:
     for key in ("datePublished", "dateModified"):
         if not re.match(r"^\d{4}-\d{2}-\d{2}$", str(node.get(key) or "")):
             errs.append(f"Article 的 {key} 不是 YYYY-MM-DD")
-    for key in ("author", "publisher"):
+    # author 允许署名到人（2026-12-07 指南署 Rob，@type=Person）：Organization 或 Person，名字不能空；
+    # publisher 仍是站点本身的 Organization。
+    for key, kinds in (("author", ("Organization", "Person")), ("publisher", ("Organization",))):
         org = node.get(key)
         if (
             not isinstance(org, dict)
-            or org.get("@type") != "Organization"
+            or org.get("@type") not in kinds
             or not str(org.get("name") or "").strip()
         ):
-            errs.append(f"Article 的 {key} 不是 Organization 或缺 name")
+            errs.append(f"Article 的 {key} 不是 {'/'.join(kinds)} 或缺 name")
     pub = node.get("publisher")
     if isinstance(pub, dict):
         logo = pub.get("logo")

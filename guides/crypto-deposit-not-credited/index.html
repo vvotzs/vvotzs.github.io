@@ -13,7 +13,7 @@
 <link rel="canonical" href="https://bricksub.com/guides/crypto-deposit-not-credited/">
 <link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/guides/crypto-deposit-not-credited/">
 <link rel="alternate" hreflang="en" href="https://bricksub.com/en/guides/crypto-deposit-not-credited/">
-<link rel="alternate" hreflang="x-default" href="https://bricksub.com/guides/crypto-deposit-not-credited/">
+<link rel="alternate" hreflang="x-default" href="https://bricksub.com/en/guides/crypto-deposit-not-credited/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="BrickSub">
 <meta property="og:locale" content="zh_CN">
@@ -54,9 +54,9 @@
 "datePublished": "2026-12-07",
 "dateModified": "2026-12-07",
 "author": {
-"@type": "Organization",
-"name": "羊毛情报局",
-"url": "https://bricksub.com/"
+"@type": "Person",
+"name": "Rob",
+"url": "https://bricksub.com/about/"
 },
 "publisher": {
 "@type": "Organization",
@@ -141,7 +141,7 @@ width="30" height="30" decoding="async">
 </nav>
 <header class="gd-head">
 <h1 class="gd-h1">转账显示「已完成」但对方没到账：用 TxID 查清卡在哪一步</h1>
-<p class="gd-meta gd-meta-1"><time class="gd-meta-d" datetime="2026-12-07">2026-12-07</time><span class="gd-dot" aria-hidden="true">·</span><span class="gd-meta-k">加密货币</span><span class="gd-dot" aria-hidden="true">·</span><span class="gd-meta-n">最后核验 2026-12-07</span></p>
+<p class="gd-meta gd-meta-1"><time class="gd-meta-d" datetime="2026-12-07">2026-12-07</time><span class="gd-dot" aria-hidden="true">·</span><span class="gd-meta-k">加密货币</span><span class="gd-dot" aria-hidden="true">·</span><span class="gd-meta-n">最后核验 2026-12-07</span><span class="gd-dot" aria-hidden="true">·</span><span class="gd-meta-a">编辑:Rob·2026-12-07</span></p>
 <p class="gd-lead">提币页面写着「已完成」，收款的交易所却显示「确认中」，或者干脆查不到这笔入账。这两边说的其实不是同一件事：转出方的「已完成」一般只表示它已经把交易发出去，接收方要等链上确认数够了、地址和 Memo 对得上，才会记到你的账户里。下面按 TxID、区块浏览器、确认数、Memo/Tag、网络与地址的顺序排查。</p>
 </header>
 <details class="gd-toc has-x" id="gd-toc"><summary class="gd-toc-k"><span>本文目录</span><span class="gd-toc-n gd-toc-nd">11 节</span><span class="gd-toc-n gd-toc-nm">7 节</span></summary><nav aria-label="本页目录"><ol><li><a href="#sec-answer">先说结论：先拿 TxID，再看链上状态</a></li><li><a href="#sec-txid">第一步：在转出平台找到 TxID</a></li><li><a href="#sec-explorer">第二步：在区块浏览器里看懂状态</a></li><li><a href="#sec-confirm">第三步：确认数够了没有</a></li><li><a href="#sec-memo">第四步：需要 Memo/Tag 的币种有没有填对</a></li><li><a href="#sec-network">第五步：网络、币种和最低额度对不对</a></li><li><a href="#sec-rbf">比特币交易一直未确认：RBF 是什么</a></li><li class="gd-toc-x"><a href="#sec-faq">常见问题</a></li><li class="gd-toc-x"><a href="#sec-caution">提醒与待核实</a></li><li class="gd-toc-x"><a href="#sec-related">站内相关</a></li><li class="gd-toc-x"><a href="#sec-sources">来源与参考</a></li></ol></nav></details><script>(function(){var d=document.getElementById('gd-toc');if(d&&window.matchMedia&&matchMedia('(min-width: 769px)').matches)d.open=true;})();</script>
