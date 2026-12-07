@@ -25,7 +25,7 @@ from pathlib import Path
 from urllib.parse import urlparse
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from common import today_local  # noqa: E402
+from common import date_range_problem, http_url, today_local  # noqa: E402
 from md_guides import _parse_front, _s  # noqa: E402
 from eligibility import FUNDING_LABELS, IDENTITY_LABELS, PHONE_LABELS, PLATFORMS, RESIDENCY_LABELS  # noqa: E402
 
@@ -65,7 +65,8 @@ def _steps(v) -> list[str]:
     return [x.strip() for x in items if x and x.strip()]
 
 
-def load_md_deals() -> list[tuple[dict, dict]]:
+def load_md_deals() -> list[tuple[dict, dict, dict]]:
+    """返回 [(中文字段, 英文字段, 表单状态)]；表单状态告诉 main 哪些字段是这次真的填了的。"""
     out = []
     if not SRC.is_dir():
         return out
@@ -79,28 +80,43 @@ def load_md_deals() -> list[tuple[dict, dict]]:
         title = _s(meta.get("title"))
         cat = _s(meta.get("category"))
         url = _s(meta.get("link"))
-        if not (ID_RE.match(did) and title and cat in CATS and url.startswith("http")):
+        if not (ID_RE.match(did) and title and cat in CATS and http_url(url)):
             print(f"! 跳过 {p.name}：网址名 / 标题 / 分类 / 官网链接 缺失或不合法", file=sys.stderr)
             continue
         miss = [k for k in NEED if not _s(meta.get(k))] + ([] if body.strip() else ["body"])
         if miss or _s(meta.get("cost")) not in COSTS:
             print(f"! 跳过 {p.name}：缺 {miss} 或成本门槛不在选项内（{_s(meta.get('cost'))}）", file=sys.stderr)
             continue
-        bad_date = [k for k in ("start", "end", "last_verified") if _s(meta.get(k)) and not _real_date(_s(meta.get(k)))]
+        # 并入前先按 build_site.validate 的同一套规则查（2026-12-07 停站护栏批 #3）：
+        # 这类数据一旦并进 deals.json，下一次构建就整站停更，而编辑在 CMS 里看不到任何提示。
         aff = _s(meta.get("aff_url"))
-        if bad_date or (aff and not aff.startswith("http")):
-            print(f"! 跳过 {p.name}：日期格式或推广链接不对", file=sys.stderr)
+        src = _s(meta.get("source_url"))
+        checked = _s(meta.get("last_verified"))
+        problems = []
+        if checked and not _real_date(checked):
+            problems.append(f"核验日期格式不对（{checked}）")
+        if problem := date_range_problem(_s(meta.get("start")), _s(meta.get("end"))):
+            problems.append(problem)
+        for label, raw in (("推广链接", aff), ("来源链接", src)):
+            if raw and not http_url(raw):
+                problems.append(f"{label}不是 http(s) 链接（{raw[:40]}）")
+        if problems:
+            print(f"! 跳过 {p.name}（未并入数据）：" + "；".join(problems), file=sys.stderr)
             continue
         value = _s(meta.get("value"))
+        brand_text = _s(meta.get("brand"))
+        value_num_text = _s(meta.get("value_num"))
+        # “核验过”只认表单显式提交（填了核验日 / 勾了 verified）：手机每次保存不再无条件写 True
+        explicit_verified = _s(meta.get("verified")).lower() in ("true", "1", "yes") or bool(checked)
         today = today_local().isoformat()
         zh = {
             "id": did,
             "title": title,
-            "brand": _s(meta.get("brand")) or (urlparse(url).hostname or "").removeprefix("www.").split(".")[0].title(),
+            "brand": brand_text or (urlparse(url).hostname or "").removeprefix("www.").split(".")[0].title(),
             "domain": (urlparse(url).hostname or "").removeprefix("www."),
             "category": cat,
             "value": value,
-            "value_num": _num(_s(meta.get("value_num")) or value),
+            "value_num": _num(value_num_text or value),
             "cost": _s(meta.get("cost")),
             "highlight": _s(meta.get("highlight")),
             "regions": _s(meta.get("regions")),
@@ -118,10 +134,11 @@ def load_md_deals() -> list[tuple[dict, dict]]:
             "source_auto": not _s(meta.get("source")),
             "last_verified_auto": not _s(meta.get("last_verified")),
             "risk": _s(meta.get("risk")),
-            "verified": True,
             "origin": "phone",
             "last_verified": _s(meta.get("last_verified")) or today,
         }
+        if explicit_verified:
+            zh["verified"] = True
         # 参与资格：表单里没选的不写，沿用 deals.json 已有值（2026-12-06 加入表单）
         cn = _s(meta.get("cn_usable")).lower()
         if cn in ("yes", "true"):
@@ -158,7 +175,7 @@ def load_md_deals() -> list[tuple[dict, dict]]:
         en["_source_auto"] = not _s(meta.get("source_en"))
         if re.search(r"[\u3000-\u9fff\uff00-\uffef]", zh["brand"]):
             en["brand_en"] = (urlparse(url).hostname or "").removeprefix("www.").split(".")[0].title()
-        out.append((zh, en))
+        out.append((zh, en, {"brand": bool(brand_text), "value_num": bool(value_num_text), "verified": explicit_verified}))
     return out
 
 
@@ -171,7 +188,7 @@ def main() -> int:
     en_map = json.loads(DATA_EN.read_text(encoding="utf-8")) if DATA_EN.exists() else {}
     by_id = {d.get("id"): d for d in deals}
     added = updated = 0
-    for zh, en in items:
+    for zh, en, form in items:
         cur = by_id.get(zh["id"])
         if cur is None:
             zh.pop("source_auto", None)
@@ -188,7 +205,21 @@ def main() -> int:
                     zh[k] = cur[k]
             # 同 id 已有条目：表单留空的字段不覆盖原值（步骤、推广链接、来源链接等），
             # 也不改 origin——否则手机上改一条老条目会冲掉数据、并跳过英文徽标检查（2026-12-06）
-            zh.pop("origin", None)
+            # 2026-12-07 #6：origin 保留原值（新建时才是 phone），原有豁免不会因一次手机保存而丢
+            if cur.get("origin"):
+                zh["origin"] = cur["origin"]
+            else:
+                zh.pop("origin", None)
+            # 2026-12-07 #13：只覆盖表单真正填了的字段——
+            #  · brand 不按域名重猜（老条目的品牌已经人工核过，不该每次保存都被冲回去）
+            #  · value_num 不按 value 文案重算（二手 VPS 的 60 被重算成 400 会排到真实现金奖励前面）
+            #  · verified 不强写 True（只有表单填了核验日 / 勾了核验才算核验过）
+            if not form["brand"]:
+                zh.pop("brand", None)
+            if not form["value_num"]:
+                zh.pop("value_num", None)
+            if not form["verified"]:
+                zh.pop("verified", None)
             if not zh.get("aff_url"):
                 zh.pop("aff_url", None)
                 zh.pop("affiliate", None)

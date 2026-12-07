@@ -7,6 +7,7 @@ maintain_deals.py 与 build_site.py 共用，避免两处口径不一致。
 from __future__ import annotations
 
 import re
+import sys
 from datetime import date, datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
@@ -436,6 +437,42 @@ def parse_date(value: str | None) -> date | None:
         return None
 
 
+_URL_WS = re.compile(r"\s")
+
+
+def http_url(value: object) -> str:
+    """只放行 http:// 与 https:// 开头的完整链接（不含空白），返回原串；不合规返回空串。
+
+    build_site.safe_url（渲染前的兜底）与 md_deals（手机条目并入前）共用这一条规则
+    （2026-12-07 停站护栏批 #3）：以前 md_deals 只查 startswith("http")，
+    `javascript:` / `httpfoo` 都能并进数据，要到下一次构建 validate 才发现——
+    手机表单保存成功、编辑在 CMS 里却看不到任何提示。
+    """
+    s = ("" if value is None else str(value)).strip()
+    if not s or _URL_WS.search(s):
+        return ""
+    low = s.lower()
+    return s if low.startswith("http://") or low.startswith("https://") else ""
+
+
+def date_range_problem(start: object, end: object) -> str:
+    """start / end 的格式与先后检查（与 build_site.validate 同一套口径），返回问题描述；没问题返回空串。
+
+    md_deals 并入前用它挡住「start 晚于 end / 日期格式不对」的条目（2026-12-07 #3），
+    否则这类条目会一路进 deals.json，直到下一次构建把整站停掉。
+    """
+    raw_start = ("" if start is None else str(start)).strip()
+    raw_end = ("" if end is None else str(end)).strip()
+    d_start, d_end = parse_date(raw_start), parse_date(raw_end)
+    if raw_start and not d_start:
+        return f"start 日期格式不对（{raw_start}）"
+    if raw_end and not d_end:
+        return f"end 日期格式不对（{raw_end}）"
+    if d_start and d_end and d_end < d_start:
+        return "end 早于 start"
+    return ""
+
+
 def short_date(value: str | None) -> str:
     d = parse_date(value)
     return f"{d.month}月{d.day}日" if d else ""
@@ -555,16 +592,35 @@ def value_expected(deal: dict) -> float:
     return value_num_live(deal)
 
 
+_VALUE_WARNED: set[str] = set()
+
+
 def value_num_live(deal: dict) -> float:
     """排序 / 排名 / 金色价值样式用的 value_num：已结束条目按 0 计。
 
     2026-12-03 起 maintain_deals.py 不再把过期条目的 value_num 改写成 0（原值留在数据里，
     截止日延期、条目恢复进行中时价值、gold 样式与排名都能自动回来）；
     「过期就不参与价值排序」这件事改由这里按 status 判断，页面输出与以前一致。
+
+    2026-12-07（#4）：value_num 不是数字（「面值 50」之类）时按 0 计并只提醒一次，
+    不再把 ValueError 冒到排序 / 打分里去炸掉整次构建。
     """
     if deal.get("status") == "expired":
         return 0.0
-    return float(deal.get("value_num") or 0)
+    raw = deal.get("value_num")
+    if raw is None or raw == "":
+        return 0.0
+    try:
+        return float(raw)
+    except (TypeError, ValueError):
+        key = f"{deal.get('id')}|{raw!r}"
+        if key not in _VALUE_WARNED:
+            _VALUE_WARNED.add(key)
+            print(
+                f"  ! 条目 {deal.get('id') or '?'} 的 value_num 不是数字（{raw!r}），按 0 排序，请修数据",
+                file=sys.stderr,
+            )
+        return 0.0
 
 
 # ---------------------------------------------------------------- 去重键 dedup_key

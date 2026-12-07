@@ -317,6 +317,27 @@ def _dedupe_side_effects(pairs: list[tuple[str, str]]) -> tuple[dict, dict]:
     return en_map, redirects
 
 
+def _guide_referenced_ids() -> dict[str, list[str]]:
+    """指南里引用的条目 id → 引用它的指南 slug 列表（--dedupe 删 id 之前查用，2026-12-07 #8）。
+
+    直接复用 build_site 的 GUIDES 数据（i18n 内置指南 + content/guides/*.md）：
+    _guide_deal_ids 会把榜单项、对比表行、近期变动与文章式指南的条目链接都收进来。
+    加载失败就停手：查不到引用就删，下次构建会因为「指南引用了不存在的条目」停站。
+    """
+    try:
+        import build_site  # 延迟导入：只有要删 id 时才付这份加载成本
+    except Exception as exc:  # pragma: no cover - 仅在仓库结构损坏时发生
+        raise SystemExit(f"无法加载指南引用检查（{exc}），已停止去重：避免删掉被指南引用的 id") from exc
+    refs: dict[str, list[str]] = {}
+    for slug, guide in build_site.GUIDES.items():
+        ids: list[str] = []
+        build_site._guide_deal_ids(guide.get("sections", []), ids)
+        build_site._guide_deal_ids(guide.get("table", []), ids)
+        for did in ids:
+            refs.setdefault(did, []).append(slug)
+    return refs
+
+
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--dry-run", action="store_true", help="只打印结果，不写文件")
@@ -343,8 +364,20 @@ def main() -> int:
         return 1
 
     today = today_local()
-    deals = json.loads(DATA.read_text(encoding="utf-8"))
-    before = len(deals)
+    raw_deals = json.loads(DATA.read_text(encoding="utf-8"))
+    before = len(raw_deals)
+    # 缺 id 的条目无法生成页面，去重 / 排序里 d["id"] 也会 KeyError（2026-12-07 #4）：
+    # 本次维护不处理它们，写回时原样保留在数据文件末尾（不静默删数据）。
+    bad_entries = [
+        d for d in raw_deals if not isinstance(d, dict) or not str(d.get("id") or "").strip()
+    ]
+    deals = [d for d in raw_deals if isinstance(d, dict) and str(d.get("id") or "").strip()]
+    if bad_entries:
+        print(
+            f"  ! {len(bad_entries)} 条条目没有 id，本次维护不处理（构建时也会被暂停），请检查数据来源",
+            file=sys.stderr,
+        )
+    by_id = {str(d.get("id")): d for d in deals}  # 去重被拒时把条目放回列表用
 
     # 违禁词兜底（2026-12-05）：数据被旧快照整份覆盖时，「站长」会跟着回来；这里按固定表改写。
     scrubbed = 0
@@ -360,6 +393,38 @@ def main() -> int:
         print(f"  ! 违禁词：改写了 {scrubbed} 个字段里的「站长」")
 
     deals, dropped, dup_pairs = dedupe(deals, apply=args.dedupe)
+
+    # --dedupe 删 id 前的护栏（2026-12-07 #8）：被指南引用 / 已被 redirects 指向的 id 不能删。
+    # 删了之后数据已经写盘，之后每次构建都会因为「指南引用了不存在的条目」或「跳转去处不存在」失败。
+    refused: list[str] = []
+    if dup_pairs and args.dedupe:
+        guide_refs = _guide_referenced_ids()
+        redirects_now = json.loads(REDIRECTS.read_text(encoding="utf-8")) if REDIRECTS.exists() else {}
+        redirect_targets = (
+            {str(v) for v in redirects_now.values()} if isinstance(redirects_now, dict) else set()
+        )
+        kept_pairs = []
+        refused_pairs = []
+        for loser, winner in dup_pairs:
+            why = []
+            if loser in guide_refs:
+                why.append("指南 " + "、".join(dict.fromkeys(guide_refs[loser])) + " 引用了它")
+            if loser in redirect_targets:
+                why.append("data/redirects.json 里已有跳转指向它")
+            if why:
+                refused.append(f"{loser}（重复于 {winner}）：" + "；".join(why) + " —— 保留不删")
+                refused_pairs.append((loser, winner))
+            else:
+                kept_pairs.append((loser, winner))
+        if refused_pairs:
+            # dedupe(apply=True) 已经把这些条目从列表里拿掉了：放回去（后面统一按状态 / 价值重排，位置不影响）
+            kept_ids = {str(d.get("id")) for d in deals}
+            for loser, _ in refused_pairs:
+                if loser not in kept_ids and loser in by_id:
+                    deals.append(by_id[loser])
+            refused_ids = {loser for loser, _ in refused_pairs}
+            dropped = [line for line in dropped if line.split("（")[0] not in refused_ids]
+            dup_pairs = kept_pairs
 
     archived, pruned = 0, []
     for deal in deals:
@@ -425,6 +490,10 @@ def main() -> int:
     print(f"载入 {before} 条 → 去重后 {len(deals)} 条")
     for line in dropped:
         print(f"  - 去重：{line}")
+    if refused:
+        print(f"  ! 拒绝去重 {len(refused)} 条（仍被引用，删了会让下次构建停站）：", file=sys.stderr)
+        for line in refused:
+            print("    - " + line, file=sys.stderr)
     if dropped and not args.dedupe:
         print(
             f"  ! 发现 {len(dropped)} 条重复，本次未删除（保持数据与英文翻译一致）。"
@@ -448,7 +517,7 @@ def main() -> int:
     en_map = redirects = None
     if dup_pairs and args.dedupe:
         en_map, redirects = _dedupe_side_effects(dup_pairs)
-    _write_json_atomic(DATA, deals, 1)
+    _write_json_atomic(DATA, deals + bad_entries, 1)
     if en_map is not None and redirects is not None:
         _write_json_atomic(DATA_EN, en_map, 1)
         _write_json_atomic(REDIRECTS, redirects, 1)
@@ -457,6 +526,12 @@ def main() -> int:
     print(f"已写入 {DATA.name}、{META.name}、sitemap.xml（索引 + {len(sitemap_shards())} 个分片 + sitemap-plain.xml）")
     if args.verify_urls:
         verify_urls(deals, limit=args.verify_limit, timeout=args.verify_timeout)
+    if refused:
+        print(
+            f"\n  ! {len(refused)} 条重复因为被引用而没有删除。先处理引用（改指南里的 id / 清 redirects）后再跑 --dedupe。",
+            file=sys.stderr,
+        )
+        return 1
     return 0
 
 

@@ -355,13 +355,25 @@ def load_one(path: Path, deals: dict[str, dict]) -> dict | None:
         return None
     cat = _s(meta.get("category")).lower()
     cat = cat if cat in CATS else "ai"
-    # 日期诚实（2026-12-05 审计 M3）：发布日 / 核验日绝不回退成构建当天；缺了或写错直接让构建失败
+    # 日期诚实（2026-12-05 审计 M3）：发布日 / 核验日绝不回退成构建当天。
+    # 写错的那一篇本次不上线（而不是整站停更，2026-12-07 #7）：其余内容照常发布，
+    # 日志里用 Actions 注解 + ✗ 标出文件名，站长一眼能看到「这篇没发出去」。
     day = _s(meta.get("date"))[:10]
     if not _iso_ok(day):
-        raise SystemExit(f"✗ {path.name}：发布日期 date 缺失或不是 YYYY-MM-DD（{day or '空'}）；草稿请设 draft: true")
+        print(
+            f"::warning::✗ content/guides/{path.name}：发布日期 date 缺失或不是 YYYY-MM-DD"
+            f"（{day or '空'}），本篇本次不上线（其它内容照常发布）；草稿请设 draft: true",
+            file=sys.stderr,
+        )
+        return None
     checked = _s(meta.get("verified") or meta.get("updated"))[:10]
     if checked and not _iso_ok(checked):
-        raise SystemExit(f"✗ {path.name}：最后核验 verified 不是 YYYY-MM-DD（{checked}）")
+        print(
+            f"::warning::✗ content/guides/{path.name}：最后核验 verified 不是 YYYY-MM-DD（{checked}），"
+            "本篇本次不上线（其它内容照常发布）；改成 YYYY-MM-DD 或删掉该行后下次重建自动上线",
+            file=sys.stderr,
+        )
+        return None
     checked = max(checked, day) if checked else day
     deal_id = _s(meta.get("deal"))
     if deal_id and deal_id not in deals:

@@ -79,6 +79,7 @@ from common import (  # noqa: E402
     cat_path,
     cat_url,
     compute_status,
+    date_range_problem,
     deal_path,
     deal_url,
     ensure_added_at,
@@ -86,6 +87,7 @@ from common import (  # noqa: E402
     guide_url,
     guides_index_path,
     guides_index_url,
+    http_url,
     lastmod_of,
     now_local,
     parse_date,
@@ -1160,14 +1162,10 @@ def safe_url(value: object) -> str:
     href 里的 `javascript:` / `data:` / `vbscript:` 在 HTML 转义后依然可执行，
     所以外链（url / source_url / source 里抓到的原帖）在渲染前统一过一遍协议白名单。
     不通过就返回空串，调用处渲染成不可点的文本。
+
+    规则与 md_deals 并入前、validate 数据体检共用 common.http_url（2026-12-07 #3）。
     """
-    s = ("" if value is None else str(value)).strip()
-    if not s:
-        return ""
-    low = s.lower()
-    if low.startswith("https://") or low.startswith("http://"):
-        return s
-    return ""
+    return http_url(value)
 
 
 def display_url(value: object) -> str:
@@ -6669,14 +6667,18 @@ _EN_HELD_WARNED: set[tuple[str, str]] = set()
 
 
 def en_guide_skips(slug: str, deal_id: str, is_en: bool) -> bool:
-    """英文指南遇到英文侧暂停的条目（_EN_HELD）：这一行跳过 / 渲染成不可点文字，stderr 提示一次。
+    """指南引用了本次不渲染的条目：整条暂停（_HELD_IDS）中英都跳，英文侧暂停（_EN_HELD）只跳英文页。
 
-    中文指南照常链到中文详情页；真正不存在的 id 仍由 need / need_deal 停止构建。"""
-    if not (is_en and deal_id in _EN_HELD):
+    这一行跳过 / 渲染成不可点文字，stderr 只提示一次；真正不存在的 id 仍由 need / need_deal 停止构建。"""
+    if not _deal_paused(deal_id, is_en):
         return False
     if (slug, deal_id) not in _EN_HELD_WARNED:
         _EN_HELD_WARNED.add((slug, deal_id))
-        print(f"  ! 英文指南 {slug} 引用的 {deal_id} 英文侧暂停中：英文页跳过该条 / 只留文字", file=sys.stderr)
+        where = "本次整条暂停（中英都不出）" if deal_id in _HELD_IDS else "英文侧暂停中"
+        print(
+            f"  ! 指南 {slug} 引用的 {deal_id} {where}：{('英文' if is_en else '本页')}跳过该条 / 只留文字",
+            file=sys.stderr,
+        )
     return True
 
 
@@ -7133,7 +7135,7 @@ def _gd_block_html(block: dict, is_en: bool, lang: str, need_deal) -> str:
         for it in block["items"]:
             if it["kind"] == "deal":
                 deal, _ = need_deal(it["id"])
-                if is_en and deal["id"] in _EN_HELD:  # 英文侧暂停：英文页不出这张卡
+                if _deal_paused(deal["id"], is_en):  # 本次暂停的条目：整行不出（不链到不存在的详情页）
                     continue
                 href = "/" + deal_path(deal["id"], lang)
             elif it["kind"] == "guide":
@@ -7168,7 +7170,7 @@ def _gd_block_html(block: dict, is_en: bool, lang: str, need_deal) -> str:
             name = e(_gd(row["name"], is_en))
             if row.get("id"):
                 deal, _ = need_deal(row["id"])
-                if not (is_en and deal["id"] in _EN_HELD):  # 英文侧暂停：英文页只留文字
+                if not _deal_paused(deal["id"], is_en):  # 本次暂停：只留文字，不做站内链
                     name = f'<a href="/{e(deal_path(deal["id"], lang))}">{name}</a>'
             sep = ", " if is_en else "、"
             # 来源外链过 safe_url（与 refs 同一函数）：不合规的协议降级成不可点的文字（第三轮复检 1.6）
@@ -7408,7 +7410,7 @@ def render_prose_guide_page(guide: dict, deals_by_id: dict, en_map: dict, today,
                     continue
                 pl_seen.add(rid)
                 deal, _ = need_deal(rid)
-                if is_en and deal["id"] in _EN_HELD:
+                if _deal_paused(deal["id"], is_en):  # 本次暂停的条目不进 ItemList
                     continue
                 pl_items.append({
                     "@type": "ListItem",
@@ -8368,50 +8370,72 @@ def check_zh_en_facts(deals: list[dict], en_map: dict) -> list[str]:
     return out
 
 
+_REQUIRED_FIELDS = ("id", "title", "url", "category", "cost", "regions", "content", "conditions", "risk", "source")
+
+
+def deal_item_problems(deal: dict) -> list[str]:
+    """单条数据的硬伤清单（hold_back_broken 与 validate 共用一套规则，2026-12-07 停站护栏批 #2/#14）。
+
+    返回空列表＝这条没有会让渲染出错 / 输出坏页的问题。每一类都会被 hold_back_broken
+    变成「本次暂停这一条」；validate 保留同样的规则做最后一道闸（幂等，不该再触发）。
+
+    category 不在枚举里不能「写个好名字继续渲」：渲染处 CAT_EN.get(cat, (CAT_META[cat]["label"], …))
+    的默认参数会被提前求值，CAT_META["notacat"] 直接 KeyError，所以只能整条暂停。
+    """
+    problems: list[str] = []
+    for key in _REQUIRED_FIELDS:
+        if not str(deal.get(key) or "").strip():
+            problems.append(f"缺字段 {key}")
+    for key in ("url", "source_url", "aff_url"):
+        raw = str(deal.get(key) or "").strip()
+        if raw and not safe_url(raw):
+            problems.append(f"{key} 不是 http(s) 链接（{raw[:40]}）")
+    if problem := date_range_problem(deal.get("start", ""), deal.get("end", "")):
+        problems.append(problem)
+    if deal.get("category") not in CAT_META:
+        problems.append(f"category 不在枚举内（{deal.get('category')}）")
+    if deal.get("cost") not in COST_CLASS:
+        problems.append(f"cost 不在枚举内（{deal.get('cost')}）")
+    plats = deal.get("platform_requirement")
+    if plats is not None and not isinstance(plats, list):
+        problems.append(f"platform_requirement 必须是数组（{plats!r}）")
+    elif unknown := unknown_platforms(plats):
+        problems.append(
+            f"platform_requirement 含未定义平台 {unknown}（见 scripts/eligibility.py 的 PLATFORMS）"
+        )
+    # steps 必须是字符串数组：字符串会被逐字拆成一步一步（「第 / 一 / 步」），2026-12-07 #14
+    steps = deal.get("steps")
+    if steps not in (None, "", []) and not (
+        isinstance(steps, list) and all(isinstance(x, str) for x in steps)
+    ):
+        problems.append(
+            f"steps 必须是字符串数组（现在是 {type(steps).__name__}，字符串会被逐字拆成一步一步）"
+        )
+    return problems
+
+
 def validate(deals: list[dict], en_map: dict) -> None:
     """构建前的数据体检：有硬伤就直接报错退出，宁愿不发布。
+
+    2026-12-07 起单条数据问题先由 hold_back_broken 暂停这一条（不再一条坏数据停全站），
+    这里保留同一套单条规则做「最后一道闸」：分流漏掉的问题仍然停站，宁可红也不发坏页。
 
     重点是把可注入 / 可跺页面的值挡在渲染之前：
       · url / source_url 必须是 http(s)（javascript: / data: 一律拒绝）
       · id 唯一、必填字段齐全
       · end / start 是 YYYY-MM-DD，且 end 不早于 start
-      · category / cost 在枚举范围内
+      · category / cost 在枚举范围内、steps 是字符串数组
       · deals_en 里的 id 能在 deals 里找到（单向：允许英文翻译暂缺）
     """
     errors: list[str] = []
     seen: set[str] = set()
-    required = ("id", "title", "url", "category", "cost", "regions", "content", "conditions", "risk", "source")
     for i, deal in enumerate(deals):
         tag = deal.get("id") or f"#{i}"
-        for key in required:
-            if not str(deal.get(key) or "").strip():
-                errors.append(f"{tag}: 缺字段 {key}")
+        for problem in deal_item_problems(deal):
+            errors.append(f"{tag}: {problem}")
         if tag in seen:
             errors.append(f"{tag}: id 重复")
         seen.add(tag)
-        for key in ("url", "source_url", "aff_url"):
-            raw = str(deal.get(key) or "").strip()
-            if raw and not safe_url(raw):
-                errors.append(f"{tag}: {key} 不是 http(s) 链接（{raw[:40]}）")
-        start = parse_date(deal.get("start", ""))
-        end = parse_date(deal.get("end", ""))
-        if deal.get("start") and not start:
-            errors.append(f"{tag}: start 日期格式不对（{deal.get('start')}）")
-        if deal.get("end") and not end:
-            errors.append(f"{tag}: end 日期格式不对（{deal.get('end')}）")
-        if start and end and end < start:
-            errors.append(f"{tag}: end 早于 start")
-        if deal.get("category") not in CAT_META:
-            errors.append(f"{tag}: category 不在枚举内（{deal.get('category')}）")
-        if deal.get("cost") not in COST_CLASS:
-            errors.append(f"{tag}: cost 不在枚举内（{deal.get('cost')}）")
-        plats = deal.get("platform_requirement")
-        if plats is not None and not isinstance(plats, list):
-            errors.append(f"{tag}: platform_requirement 必须是数组（{plats!r}）")
-        elif unknown := unknown_platforms(plats):
-            errors.append(
-                f"{tag}: platform_requirement 含未定义平台 {unknown}（见 scripts/eligibility.py 的 PLATFORMS）"
-            )
     all_ids = {str(x.get("id", "")) for x in json.loads(DATA.read_text(encoding="utf-8"))}
     for key in en_map:
         if key not in seen and key not in all_ids:  # 被 hold_back_broken 跳过的不算多出
@@ -8464,14 +8488,18 @@ def validate(deals: list[dict], en_map: dict) -> None:
         raise SystemExit(1)
 
 
-def check_descriptions(deals: list[dict], en_map: dict) -> None:
+def check_descriptions(deals: list[dict], en_map: dict) -> tuple[list[str], list[str]]:
     """详情页 meta description 体检：按语言预算（中文 60–85、英文 120–156）、
     不以省略号收尾、括号引号成对。
 
-    描述是按数据拼出来的，新条目一多就可能又拼出半句；这里在构建时全量跑一遍，
-    不过就不发布（Hark 复查的那 303 条硬切就是这么被钉住的）。
+    返回（中文不合格的 id, 只有英文不合格的 id），**不再停站**（2026-12-07 #6）：
+    中文描述不合格的整条暂停；只有英文不合格的只暂停英文侧（走 zh_only 通道）。
+    手机录入的条目（origin: phone）仍只提示——薄内容不该让整站停更（原口径保留）。
+
+    描述是按数据拼出来的，新条目一多就可能又拼出半句；Hark 复查的那 303 条硬切
+    就是靠这道体检钉住的，所以不合格的条目不发布，只是不再拖住其余 700 多条。
     """
-    bad: list[str] = []
+    bad: list[tuple[str, str, str]] = []   # (lang, id, 说明)
     soft: list[str] = []
     _DESC_STATS.update({"sentence": 0, "clause": 0, "word": 0})
     for lang in ("zh", "en"):
@@ -8500,10 +8528,13 @@ def check_descriptions(deals: list[dict], en_map: dict) -> None:
             if not _desc_balanced(desc):
                 problems.append("括号引号不成对")
             if problems:
-                line = f"{lang} {deal['id']}：{"、".join(problems)} → …{desc[-24:]}"
+                line = f"{lang} {deal['id']}：{'、'.join(problems)} → …{desc[-24:]}"
                 # 手机录入的条目（content/deals，md_deals.py 标 origin: phone）只提示不阻断：
                 # 一条写短了不该让整站停更，事后人工补长
-                (soft if deal.get("origin") == "phone" else bad).append(line)
+                if deal.get("origin") == "phone":
+                    soft.append(line)
+                else:
+                    bad.append((lang, deal["id"], line))
     set_lang("zh")
     _DESC_STATS.update({"sentence": 0, "clause": 0, "word": 0})
     if soft:
@@ -8511,10 +8542,17 @@ def check_descriptions(deals: list[dict], en_map: dict) -> None:
         for line in soft[:20]:
             print("    · " + line, file=sys.stderr)
     if bad:
-        print(f"meta description 体检未通过（{len(bad)} 页），已停止构建：", file=sys.stderr)
-        for line in bad[:20]:
-            print("  · " + line, file=sys.stderr)
-        raise SystemExit(1)
+        print(
+            f"  ! meta description 不达标 {len(bad)} 页：合格条目照常发布，不达标的那几条本次暂停不发布：",
+            file=sys.stderr,
+        )
+        for _, _, line in bad[:20]:
+            print("    · " + line, file=sys.stderr)
+        if len(bad) > 20:
+            print(f"    · …其余 {len(bad) - 20} 页同样本次暂停", file=sys.stderr)
+    bad_zh = list(dict.fromkeys(did for lang, did, _ in bad if lang == "zh"))
+    bad_en = [did for lang, did, _ in bad if lang == "en" and did not in bad_zh]
+    return bad_zh, list(dict.fromkeys(bad_en))
 
 
 _META_DESC_RE = re.compile(r'<meta name="description" content="([^"]*)"')
@@ -8680,6 +8718,15 @@ _EN_KEYS = ("title", "brand_en", "highlight", "content", "conditions", "risk", "
 # 英文首页 / 分类 / 归档 / 搜索索引 / 投票清单 / sitemap 英文 URL 都不列；英文指南跳过这一行。
 _EN_HELD: set[str] = set()
 
+# 整条暂停的条目 id（数据硬伤 / 描述不合格，hold_back_broken 填）：中英都不出，
+# 首页 / 分类 / 归档 / 搜索索引 / 投票清单 / sitemap 都不列，指南里引用到也跳过（2026-12-07 #2/#6）。
+_HELD_IDS: set[str] = set()
+
+
+def _deal_paused(deal_id: str, is_en: bool) -> bool:
+    """这条在本次构建里是否不渲染：整条暂停（_HELD_IDS）中英都跳，英文侧暂停（_EN_HELD）只跳英文。"""
+    return deal_id in _HELD_IDS or (is_en and deal_id in _EN_HELD)
+
 
 def _en_text(value: object) -> str:
     if isinstance(value, (list, tuple)):
@@ -8689,23 +8736,44 @@ def _en_text(value: object) -> str:
     return str(value or "")
 
 
-def hold_back_broken(deals: list[dict], en_map: dict) -> tuple[list[dict], list[dict]]:
-    """返回（可完整发布的条目, 只发布中文侧的条目）；有问题的本次构建暂停并打印原因，数据文件不动。
+def hold_back_broken(deals: list[dict], en_map: dict) -> tuple[list[dict], list[dict], list[tuple[dict, str]]]:
+    """返回（可完整发布的条目, 只发布中文侧的条目, 本次整条暂停的条目及原因）；数据文件不动。
 
+    单条数据有问题就只暂停这一条，不再让整站停更（2026-12-07 停站护栏批 #2）：
     · id 不合规（会被当目录名 / URL）→ 整条暂停，中英都不出；
-    · 缺英文翻译 / 英文缺字段（只在中文同字段有内容时才要求）/ 英文字段里混了中文或全角标点
-      → 只暂停英文侧：中文详情页与中文 sitemap URL 照出，英文侧不出（2026-12-06 第三轮复检 1.2 / 1.3）。"""
+    · id 重复 → 只暂停后出现的那一条（先入库的留着，每天谁留谁走不会漂移）；
+    · 缺必填字段 / url 非 http(s) / 日期格式错或 end 早于 start / category、cost 不在枚举 / steps 不是数组
+      → 整条暂停（category 错会在渲染时 KeyError，hold 是唯一安全解）；
+    · 缺英文翻译 / 英文缺字段（只在中文同字段有内容时才要求）/ 英文字段里混了中文或全角标点 /
+      deals_en 这条不是对象 → 只暂停英文侧：中文详情页与中文 sitemap URL 照出，英文侧不出
+      （2026-12-06 第三轮复检 1.2 / 1.3；2026-12-07 #5）。"""
     keep, zh_only, held, en_held = [], [], [], []
     _EN_HELD.clear()
+    _HELD_IDS.clear()
+    seen_ids: set[str] = set()
     for deal in deals:
         did = str(deal.get("id", ""))
         if not _ID_RE.match(did):
-            held.append(f"{did!r}：id 只能用小写字母、数字、连字符，3–64 个字符")
+            held.append((deal, "id 只能用小写字母、数字、连字符，3–64 个字符"))
+            _HELD_IDS.add(did)
+            continue
+        if did in seen_ids:
+            # 同一个 id 已经有一条能发布的了：不能再把这个 id 放进 _HELD_IDS，否则保留的那条也会被藏起来
+            held.append((deal, "id 重复（保留先出现的那一条，这一条本次暂停）"))
+            continue
+        seen_ids.add(did)
+        problems = deal_item_problems(deal)
+        if problems:
+            held.append((deal, "；".join(problems)))
+            _HELD_IDS.add(did)
             continue
         en = en_map.get(did)
         reason = ""
         if en is None:
             reason = "缺英文翻译（deals_en.json）"
+        elif not isinstance(en, dict):
+            # 写成字符串 / 数组的翻译（2026-12-07 #5）：当缺翻译处理，不让 .get 裸 AttributeError 停站
+            reason = f"deals_en.json 里这条不是 {{字段: 值}} 对象（{type(en).__name__}）"
         else:
             gaps = [k for k in _EN_KEYS if deal.get(k) and not en.get(k)]
             mixed = [
@@ -8723,14 +8791,30 @@ def hold_back_broken(deals: list[dict], en_map: dict) -> tuple[list[dict], list[
             continue
         keep.append(deal)
     if held:
-        print(f"  ! 本次暂不发布 {len(held)} 条（中英都不出，修好后下次构建自动恢复）：", file=sys.stderr)
-        for line in held:
-            print("    · " + line, file=sys.stderr)
+        print(f"  ! 本次整条暂停 {len(held)} 条（中英都不出，修好后下次构建自动恢复）：", file=sys.stderr)
+        for deal, reason in held:
+            print(f"    · {str(deal.get('id') or '（无 id）')}：{reason}", file=sys.stderr)
     if en_held:
         print(f"  ! 本次只发布中文详情页、暂停英文侧 {len(en_held)} 条（补齐英文后下次构建自动恢复）：", file=sys.stderr)
         for line in en_held:
             print("    · " + line, file=sys.stderr)
-    return keep, zh_only
+    return keep, zh_only, held
+
+
+def check_hold_limit(held: list, total: int) -> None:
+    """熔断：一次构建要整条暂停的条目 >20 条或 >10% 就停站（2026-12-07 #2）。
+
+    单条坏数据可以只暂停这一条，但一类系统性坏数据（比如某次同步把 category 全写坏）
+    如果也按「暂停」处理，站点会以 EXIT=0 发一个几乎空的首页——比停站更隐蔽。
+    阈值很小（当前 798 条里 20 条），正常零星的录入错误远远碰不到。
+    """
+    if len(held) > 20 or len(held) > 0.10 * total:
+        print(
+            f"数据体检未通过：本次要暂停 {len(held)} 条 / 共 {total} 条（阈值：>20 条或 >10%），"
+            "疑似系统性坏数据，已停止构建（不发布残缺站）。暂停清单见上，修好后重新构建。",
+            file=sys.stderr,
+        )
+        raise SystemExit(1)
 
 
 def main() -> None:
@@ -8746,17 +8830,52 @@ def main() -> None:
     for deal in deals:
         deal["status"] = compute_status(deal, today)
 
-    # 单条数据有问题只暂停这一条，不拖停整站（2026-12-06 审计）：
-    # id 不合规则（会被当目录名 / URL）整条暂停；英文翻译缺失 / 缺字段 / 混中文只暂停英文侧，
-    # 中文详情页照出（zh_only，2026-12-06 第三轮复检 1.2）。
-    # deals 仍只放中英都能发布的条目：首页 / 分类 / 归档 / 搜索索引 / 投票清单都只列它们。
+    # 单条数据有问题只暂停这一条，不拖停整站（2026-12-07 停站护栏批）：
+    # 数据硬伤（枚举 / 必填 / 日期 / 外链协议 / steps 类型）与描述不合格 → 整条暂停（中英都不出）；
+    # 英文翻译缺失 / 缺字段 / 混中文 → 只暂停英文侧，中文详情页照出（zh_only）。
+    # deals 只放中英都能发布的条目：首页 / 分类 / 归档 / 搜索索引 / 投票清单都只列它们。
     all_deals = deals  # 回写数据文件时用全量，跳过的条目不能被删
-    deals, zh_only = hold_back_broken(deals, load_en())
+    # deals_en.json 里没有对应条目的 id（翻译文件里的孤儿键）：剔除 + 警告，不当作停站条件（#2）。
+    # 旧口径下它是 validate 的硬错误——一条孤立的键就足以让整站停更。
+    en_map = load_en()
+    known_ids = {str(d.get("id")) for d in all_deals}
+    extra_en = [str(k) for k in en_map if str(k) not in known_ids]
+    if extra_en:
+        print(
+            f"  ! data/deals_en.json 多出 {len(extra_en)} 个没有对应条目的 id，按无效翻译剔除（不影响发布）："
+            + ", ".join(extra_en[:8]) + (" …" if len(extra_en) > 8 else ""),
+            file=sys.stderr,
+        )
+        for key in extra_en:
+            en_map.pop(key, None)
+    deals, zh_only, held = hold_back_broken(deals, en_map)
 
-    # 数据体检：外链协议、必填字段、日期、枚举；不通过直接拒绝构建。
-    validate(deals + zh_only, load_en())
-    # 描述体检：452 个详情页的 meta description 必须 120–156 字、整句收尾
-    check_descriptions(deals + zh_only, load_en())
+    # 描述体检：不达标的那几条本次暂停（中文不合格整条停；只有英文不合格只停英文侧），不再停站
+    bad_desc_zh, bad_desc_en = check_descriptions(deals + zh_only, en_map)
+    if bad_desc_en:
+        moved = [d for d in deals if d["id"] in bad_desc_en]
+        deals = [d for d in deals if d["id"] not in bad_desc_en]
+        for deal in moved:
+            zh_only.append(deal)
+            _EN_HELD.add(deal["id"])
+    if bad_desc_zh:
+        moved = [d for d in deals + zh_only if d["id"] in bad_desc_zh]
+        deals = [d for d in deals if d["id"] not in bad_desc_zh]
+        zh_only = [d for d in zh_only if d["id"] not in bad_desc_zh]
+        for deal in moved:
+            held.append((deal, "meta description 不合格（见上）"))
+            _HELD_IDS.add(deal["id"])
+
+    # 熔断：一次构建暂停太多条（>20 条或 >10%）多半是系统性坏数据，
+    # 宁可停站让人看见，也不要以 EXIT=0 发布一个几乎空的首页（比停站更隐蔽）
+    check_hold_limit(held, len(all_deals))
+    if held:
+        print(f"  · 本次整条暂停 {len(held)} 条：" + ", ".join(str(d.get("id") or "?") for d, _ in held[:12])
+              + (" …" if len(held) > 12 else ""))
+    print(f"  发布 {len(deals) + len(zh_only)} 条（其中只中文 {len(zh_only)}）· 整条暂停 {len(held)} 条")
+
+    # 数据体检（最后一道闸）：分流后仍存在的硬伤直接拒绝构建；单条问题在 hold_back_broken 里已经暂停
+    validate(deals + zh_only, en_map)
 
     # 图标：构建时落地到 assets/fav/，页面不再请求 google.com
     # 同一域名只试一次：原来按条目循环，下载失败的域名（如 ahamo.com 有 2 条）每条都重新
@@ -9000,7 +9119,7 @@ def main() -> None:
         "total": len(deals),
     }
 
-    en_map = load_en()
+    # en_map 已在 main 开头读过一次并剔除孤儿键（#2），这里直接用，不再重读第二份
     missing_en = [d["id"] for d in deals if d["id"] not in en_map]
     # 内部回测表：每次构建都落一份，给「改了公式前后前 20 名怎么变」留底
     score_rows = write_score_explain(deals, en_map, today)
@@ -9651,7 +9770,9 @@ html:not(.js) .module:not(.hot-strip) .pager-bar{{ display: none; }}</style></no
     # 6 大类 × 中英 = 12 个静态目录页
     cat_pages = write_category_pages(deals, en_map, today)
     # 常青指南页：/guides/ 与 /en/guides/ 汇总页 + /guides/<slug>/ 与 /en/guides/<slug>/ 各篇
-    guide_pages = write_guide_pages(deals + zh_only, en_map, today)
+    # 指南渲染也要拿到本次整条暂停的条目：指南里引用到它们时按 _HELD_IDS 跳过该行，
+    # 不能因为「引用了不存在的条目」把整站停掉（2026-12-07 #2）
+    guide_pages = write_guide_pages(deals + zh_only + [d for d, _ in held], en_map, today)
     # 归档列表页：/archive/ 与 /en/archive/ 列出全部已结束条目
     arch_pages = write_archive_pages(deals, en_map, today)
     # 自定义 404（GitHub Pages 自动接管未知路径）

@@ -8,6 +8,7 @@
 from __future__ import annotations
 
 import json
+import sys
 from datetime import date
 from pathlib import Path
 
@@ -5240,6 +5241,17 @@ def load_en() -> dict:
         raise SystemExit(f"data/deals_en.json 不是合法 JSON（{exc}）：修好后再构建") from exc
     if not isinstance(data, dict):
         raise SystemExit("data/deals_en.json 顶层必须是 {id: {...}} 对象")
+    # 个别条目写成字符串 / 数组（手改或同步出错）：当缺英文翻译处理——
+    # 交给 hold_back_broken 走 zh_only 通道（中文照发），不让 .get 的 AttributeError 停站（2026-12-07 #5）
+    bad = [key for key, item in data.items() if not isinstance(item, dict)]
+    if bad:
+        print(
+            f"  ! data/deals_en.json 里 {len(bad)} 条不是 {{字段: 值}} 对象，按缺英文翻译处理："
+            + ", ".join(str(k) for k in bad[:8]) + (" …" if len(bad) > 8 else ""),
+            file=sys.stderr,
+        )
+        for key in bad:
+            data.pop(key)
     return {key: _ascii_punct(item) for key, item in data.items()}
 
 
