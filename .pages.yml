@@ -1353,3 +1353,735 @@ content:
           value: "{fields.url}"
           label: "{fields.title} · {fields.url}"
           search: title,url
+  - name: home_ads
+    label: 首页广告卡
+    type: file
+    path: content/settings/home-ads.yml
+    fields:
+      - name: ai
+        label: AI 分区广告卡（卡上标「广告」，整张卡点开就是链接，不展开、不进搜索；筛选时自动收起）
+        type: object
+        list: true
+        fields:
+          - { name: enabled, label: 显示, type: boolean, default: true }
+          - { name: position, label: 放第几张（1 = 最前，默认 3）, type: number, default: 3, options: { min: 1, max: 30, step: 1 } }
+          - { name: title, label: 标题（中文页）, type: string, required: true }
+          - { name: title_en, label: 标题（英文页；不填则英文页不显示这张）, type: string }
+          - { name: desc, label: 说明（可选，一句话）, type: string }
+          - { name: desc_en, label: 说明（英文，可选）, type: string }
+          - { name: url, label: 链接（http 或 https 开头）, type: string, required: true }
+          - { name: image, label: 图标（可选，正方形小图；不传显示标题首字）, type: image }
+          - { name: banner, label: 广告图（可选，建议 640×200 即 320×100 @2x；填了整卡只显示图，最高 120px）, type: image }
+      - name: crypto
+        label: 加密货币 分区广告卡（卡上标「广告」，整张卡点开就是链接，不展开、不进搜索；筛选时自动收起）
+        type: object
+        list: true
+        fields:
+          - { name: enabled, label: 显示, type: boolean, default: true }
+          - { name: position, label: 放第几张（1 = 最前，默认 3）, type: number, default: 3, options: { min: 1, max: 30, step: 1 } }
+          - { name: title, label: 标题（中文页）, type: string, required: true }
+          - { name: title_en, label: 标题（英文页；不填则英文页不显示这张）, type: string }
+          - { name: desc, label: 说明（可选，一句话）, type: string }
+          - { name: desc_en, label: 说明（英文，可选）, type: string }
+          - { name: url, label: 链接（http 或 https 开头）, type: string, required: true }
+          - { name: image, label: 图标（可选，正方形小图；不传显示标题首字）, type: image }
+          - { name: banner, label: 广告图（可选，建议 640×200 即 320×100 @2x；填了整卡只显示图，最高 120px）, type: image }
+      - name: bank
+        label: 海外卡与汇款 分区广告卡（卡上标「广告」，整张卡点开就是链接，不展开、不进搜索；筛选时自动收起）
+        type: object
+        list: true
+        fields:
+          - { name: enabled, label: 显示, type: boolean, default: true }
+          - { name: position, label: 放第几张（1 = 最前，默认 3）, type: number, default: 3, options: { min: 1, max: 30, step: 1 } }
+          - { name: title, label: 标题（中文页）, type: string, required: true }
+          - { name: title_en, label: 标题（英文页；不填则英文页不显示这张）, type: string }
+          - { name: desc, label: 说明（可选，一句话）, type: string }
+          - { name: desc_en, label: 说明（英文，可选）, type: string }
+          - { name: url, label: 链接（http 或 https 开头）, type: string, required: true }
+          - { name: image, label: 图标（可选，正方形小图；不传显示标题首字）, type: image }
+          - { name: banner, label: 广告图（可选，建议 640×200 即 320×100 @2x；填了整卡只显示图，最高 120px）, type: image }
+      - name: cloud
+        label: 云服务 分区广告卡（卡上标「广告」，整张卡点开就是链接，不展开、不进搜索；筛选时自动收起）
+        type: object
+        list: true
+        fields:
+          - { name: enabled, label: 显示, type: boolean, default: true }
+          - { name: position, label: 放第几张（1 = 最前，默认 3）, type: number, default: 3, options: { min: 1, max: 30, step: 1 } }
+          - { name: title, label: 标题（中文页）, type: string, required: true }
+          - { name: title_en, label: 标题（英文页；不填则英文页不显示这张）, type: string }
+          - { name: desc, label: 说明（可选，一句话）, type: string }
+          - { name: desc_en, label: 说明（英文，可选）, type: string }
+          - { name: url, label: 链接（http 或 https 开头）, type: string, required: true }
+          - { name: image, label: 图标（可选，正方形小图；不传显示标题首字）, type: image }
+          - { name: banner, label: 广告图（可选，建议 640×200 即 320×100 @2x；填了整卡只显示图，最高 120px）, type: image }
+      - name: esim
+        label: eSIM 分区广告卡（卡上标「广告」，整张卡点开就是链接，不展开、不进搜索；筛选时自动收起）
+        type: object
+        list: true
+        fields:
+          - { name: enabled, label: 显示, type: boolean, default: true }
+          - { name: position, label: 放第几张（1 = 最前，默认 3）, type: number, default: 3, options: { min: 1, max: 30, step: 1 } }
+          - { name: title, label: 标题（中文页）, type: string, required: true }
+          - { name: title_en, label: 标题（英文页；不填则英文页不显示这张）, type: string }
+          - { name: desc, label: 说明（可选，一句话）, type: string }
+          - { name: desc_en, label: 说明（英文，可选）, type: string }
+          - { name: url, label: 链接（http 或 https 开头）, type: string, required: true }
+          - { name: image, label: 图标（可选，正方形小图；不传显示标题首字）, type: image }
+          - { name: banner, label: 广告图（可选，建议 640×200 即 320×100 @2x；填了整卡只显示图，最高 120px）, type: image }
+      - name: software
+        label: 软件 分区广告卡（卡上标「广告」，整张卡点开就是链接，不展开、不进搜索；筛选时自动收起）
+        type: object
+        list: true
+        fields:
+          - { name: enabled, label: 显示, type: boolean, default: true }
+          - { name: position, label: 放第几张（1 = 最前，默认 3）, type: number, default: 3, options: { min: 1, max: 30, step: 1 } }
+          - { name: title, label: 标题（中文页）, type: string, required: true }
+          - { name: title_en, label: 标题（英文页；不填则英文页不显示这张）, type: string }
+          - { name: desc, label: 说明（可选，一句话）, type: string }
+          - { name: desc_en, label: 说明（英文，可选）, type: string }
+          - { name: url, label: 链接（http 或 https 开头）, type: string, required: true }
+          - { name: image, label: 图标（可选，正方形小图；不传显示标题首字）, type: image }
+          - { name: banner, label: 广告图（可选，建议 640×200 即 320×100 @2x；填了整卡只显示图，最高 120px）, type: image }
+  - name: category_ads
+    label: 分类页广告卡
+    type: file
+    path: content/settings/category-ads.yml
+    fields:
+      - name: ai
+        label: AI 分类页（按小节放；广告卡标「广告」，整张卡是链接）
+        type: object
+        fields:
+        - name: student
+          label: 学生与科研 小节
+          type: object
+          list: true
+          fields:
+            - { name: enabled, label: 显示, type: boolean, default: true }
+            - { name: position, label: 放第几张（1 = 最前，默认 3）, type: number, default: 3, options: { min: 1, max: 30, step: 1 } }
+            - { name: title, label: 标题（中文页；有图时作图片说明）, type: string, required: true }
+            - { name: title_en, label: 标题（英文页；不填则英文页不显示这张）, type: string }
+            - { name: desc, label: 说明（可选，一句话；有图时不显示）, type: string }
+            - { name: desc_en, label: 说明（英文，可选）, type: string }
+            - { name: url, label: 链接（http 或 https 开头）, type: string, required: true }
+            - { name: banner, label: 广告图（可选，建议 640×200 即 320×100 @2x；填了整卡只显示图，最高 120px）, type: image }
+        - name: gpu
+          label: 免费GPU 小节
+          type: object
+          list: true
+          fields:
+            - { name: enabled, label: 显示, type: boolean, default: true }
+            - { name: position, label: 放第几张（1 = 最前，默认 3）, type: number, default: 3, options: { min: 1, max: 30, step: 1 } }
+            - { name: title, label: 标题（中文页；有图时作图片说明）, type: string, required: true }
+            - { name: title_en, label: 标题（英文页；不填则英文页不显示这张）, type: string }
+            - { name: desc, label: 说明（可选，一句话；有图时不显示）, type: string }
+            - { name: desc_en, label: 说明（英文，可选）, type: string }
+            - { name: url, label: 链接（http 或 https 开头）, type: string, required: true }
+            - { name: banner, label: 广告图（可选，建议 640×200 即 320×100 @2x；填了整卡只显示图，最高 120px）, type: image }
+        - name: coding
+          label: AI工具 小节
+          type: object
+          list: true
+          fields:
+            - { name: enabled, label: 显示, type: boolean, default: true }
+            - { name: position, label: 放第几张（1 = 最前，默认 3）, type: number, default: 3, options: { min: 1, max: 30, step: 1 } }
+            - { name: title, label: 标题（中文页；有图时作图片说明）, type: string, required: true }
+            - { name: title_en, label: 标题（英文页；不填则英文页不显示这张）, type: string }
+            - { name: desc, label: 说明（可选，一句话；有图时不显示）, type: string }
+            - { name: desc_en, label: 说明（英文，可选）, type: string }
+            - { name: url, label: 链接（http 或 https 开头）, type: string, required: true }
+            - { name: banner, label: 广告图（可选，建议 640×200 即 320×100 @2x；填了整卡只显示图，最高 120px）, type: image }
+        - name: api
+          label: API与Token 小节
+          type: object
+          list: true
+          fields:
+            - { name: enabled, label: 显示, type: boolean, default: true }
+            - { name: position, label: 放第几张（1 = 最前，默认 3）, type: number, default: 3, options: { min: 1, max: 30, step: 1 } }
+            - { name: title, label: 标题（中文页；有图时作图片说明）, type: string, required: true }
+            - { name: title_en, label: 标题（英文页；不填则英文页不显示这张）, type: string }
+            - { name: desc, label: 说明（可选，一句话；有图时不显示）, type: string }
+            - { name: desc_en, label: 说明（英文，可选）, type: string }
+            - { name: url, label: 链接（http 或 https 开头）, type: string, required: true }
+            - { name: banner, label: 广告图（可选，建议 640×200 即 320×100 @2x；填了整卡只显示图，最高 120px）, type: image }
+        - name: apps
+          label: 会员权益 小节
+          type: object
+          list: true
+          fields:
+            - { name: enabled, label: 显示, type: boolean, default: true }
+            - { name: position, label: 放第几张（1 = 最前，默认 3）, type: number, default: 3, options: { min: 1, max: 30, step: 1 } }
+            - { name: title, label: 标题（中文页；有图时作图片说明）, type: string, required: true }
+            - { name: title_en, label: 标题（英文页；不填则英文页不显示这张）, type: string }
+            - { name: desc, label: 说明（可选，一句话；有图时不显示）, type: string }
+            - { name: desc_en, label: 说明（英文，可选）, type: string }
+            - { name: url, label: 链接（http 或 https 开头）, type: string, required: true }
+            - { name: banner, label: 广告图（可选，建议 640×200 即 320×100 @2x；填了整卡只显示图，最高 120px）, type: image }
+        - name: more
+          label: 更多... 小节
+          type: object
+          list: true
+          fields:
+            - { name: enabled, label: 显示, type: boolean, default: true }
+            - { name: position, label: 放第几张（1 = 最前，默认 3）, type: number, default: 3, options: { min: 1, max: 30, step: 1 } }
+            - { name: title, label: 标题（中文页；有图时作图片说明）, type: string, required: true }
+            - { name: title_en, label: 标题（英文页；不填则英文页不显示这张）, type: string }
+            - { name: desc, label: 说明（可选，一句话；有图时不显示）, type: string }
+            - { name: desc_en, label: 说明（英文，可选）, type: string }
+            - { name: url, label: 链接（http 或 https 开头）, type: string, required: true }
+            - { name: banner, label: 广告图（可选，建议 640×200 即 320×100 @2x；填了整卡只显示图，最高 120px）, type: image }
+      - name: crypto
+        label: 加密货币 分类页（按小节放；广告卡标「广告」，整张卡是链接）
+        type: object
+        fields:
+        - name: exchange
+          label: 交易所奖励 小节
+          type: object
+          list: true
+          fields:
+            - { name: enabled, label: 显示, type: boolean, default: true }
+            - { name: position, label: 放第几张（1 = 最前，默认 3）, type: number, default: 3, options: { min: 1, max: 30, step: 1 } }
+            - { name: title, label: 标题（中文页；有图时作图片说明）, type: string, required: true }
+            - { name: title_en, label: 标题（英文页；不填则英文页不显示这张）, type: string }
+            - { name: desc, label: 说明（可选，一句话；有图时不显示）, type: string }
+            - { name: desc_en, label: 说明（英文，可选）, type: string }
+            - { name: url, label: 链接（http 或 https 开头）, type: string, required: true }
+            - { name: banner, label: 广告图（可选，建议 640×200 即 320×100 @2x；填了整卡只显示图，最高 120px）, type: image }
+        - name: trading
+          label: 限时活动 小节
+          type: object
+          list: true
+          fields:
+            - { name: enabled, label: 显示, type: boolean, default: true }
+            - { name: position, label: 放第几张（1 = 最前，默认 3）, type: number, default: 3, options: { min: 1, max: 30, step: 1 } }
+            - { name: title, label: 标题（中文页；有图时作图片说明）, type: string, required: true }
+            - { name: title_en, label: 标题（英文页；不填则英文页不显示这张）, type: string }
+            - { name: desc, label: 说明（可选，一句话；有图时不显示）, type: string }
+            - { name: desc_en, label: 说明（英文，可选）, type: string }
+            - { name: url, label: 链接（http 或 https 开头）, type: string, required: true }
+            - { name: banner, label: 广告图（可选，建议 640×200 即 320×100 @2x；填了整卡只显示图，最高 120px）, type: image }
+        - name: airdrop
+          label: 空投积分 小节
+          type: object
+          list: true
+          fields:
+            - { name: enabled, label: 显示, type: boolean, default: true }
+            - { name: position, label: 放第几张（1 = 最前，默认 3）, type: number, default: 3, options: { min: 1, max: 30, step: 1 } }
+            - { name: title, label: 标题（中文页；有图时作图片说明）, type: string, required: true }
+            - { name: title_en, label: 标题（英文页；不填则英文页不显示这张）, type: string }
+            - { name: desc, label: 说明（可选，一句话；有图时不显示）, type: string }
+            - { name: desc_en, label: 说明（英文，可选）, type: string }
+            - { name: url, label: 链接（http 或 https 开头）, type: string, required: true }
+            - { name: banner, label: 广告图（可选，建议 640×200 即 320×100 @2x；填了整卡只显示图，最高 120px）, type: image }
+        - name: cards
+          label: U卡 小节
+          type: object
+          list: true
+          fields:
+            - { name: enabled, label: 显示, type: boolean, default: true }
+            - { name: position, label: 放第几张（1 = 最前，默认 3）, type: number, default: 3, options: { min: 1, max: 30, step: 1 } }
+            - { name: title, label: 标题（中文页；有图时作图片说明）, type: string, required: true }
+            - { name: title_en, label: 标题（英文页；不填则英文页不显示这张）, type: string }
+            - { name: desc, label: 说明（可选，一句话；有图时不显示）, type: string }
+            - { name: desc_en, label: 说明（英文，可选）, type: string }
+            - { name: url, label: 链接（http 或 https 开头）, type: string, required: true }
+            - { name: banner, label: 广告图（可选，建议 640×200 即 320×100 @2x；填了整卡只显示图，最高 120px）, type: image }
+        - name: more
+          label: 更多... 小节
+          type: object
+          list: true
+          fields:
+            - { name: enabled, label: 显示, type: boolean, default: true }
+            - { name: position, label: 放第几张（1 = 最前，默认 3）, type: number, default: 3, options: { min: 1, max: 30, step: 1 } }
+            - { name: title, label: 标题（中文页；有图时作图片说明）, type: string, required: true }
+            - { name: title_en, label: 标题（英文页；不填则英文页不显示这张）, type: string }
+            - { name: desc, label: 说明（可选，一句话；有图时不显示）, type: string }
+            - { name: desc_en, label: 说明（英文，可选）, type: string }
+            - { name: url, label: 链接（http 或 https 开头）, type: string, required: true }
+            - { name: banner, label: 广告图（可选，建议 640×200 即 320×100 @2x；填了整卡只显示图，最高 120px）, type: image }
+      - name: bank
+        label: 海外卡与汇款 分类页（按小节放；广告卡标「广告」，整张卡是链接）
+        type: object
+        fields:
+        - name: signup
+          label: 开户奖励 小节
+          type: object
+          list: true
+          fields:
+            - { name: enabled, label: 显示, type: boolean, default: true }
+            - { name: position, label: 放第几张（1 = 最前，默认 3）, type: number, default: 3, options: { min: 1, max: 30, step: 1 } }
+            - { name: title, label: 标题（中文页；有图时作图片说明）, type: string, required: true }
+            - { name: title_en, label: 标题（英文页；不填则英文页不显示这张）, type: string }
+            - { name: desc, label: 说明（可选，一句话；有图时不显示）, type: string }
+            - { name: desc_en, label: 说明（英文，可选）, type: string }
+            - { name: url, label: 链接（http 或 https 开头）, type: string, required: true }
+            - { name: banner, label: 广告图（可选，建议 640×200 即 320×100 @2x；填了整卡只显示图，最高 120px）, type: image }
+        - name: ucard
+          label: 钱包与支付 小节
+          type: object
+          list: true
+          fields:
+            - { name: enabled, label: 显示, type: boolean, default: true }
+            - { name: position, label: 放第几张（1 = 最前，默认 3）, type: number, default: 3, options: { min: 1, max: 30, step: 1 } }
+            - { name: title, label: 标题（中文页；有图时作图片说明）, type: string, required: true }
+            - { name: title_en, label: 标题（英文页；不填则英文页不显示这张）, type: string }
+            - { name: desc, label: 说明（可选，一句话；有图时不显示）, type: string }
+            - { name: desc_en, label: 说明（英文，可选）, type: string }
+            - { name: url, label: 链接（http 或 https 开头）, type: string, required: true }
+            - { name: banner, label: 广告图（可选，建议 640×200 即 320×100 @2x；填了整卡只显示图，最高 120px）, type: image }
+        - name: remit
+          label: 跨境汇款 小节
+          type: object
+          list: true
+          fields:
+            - { name: enabled, label: 显示, type: boolean, default: true }
+            - { name: position, label: 放第几张（1 = 最前，默认 3）, type: number, default: 3, options: { min: 1, max: 30, step: 1 } }
+            - { name: title, label: 标题（中文页；有图时作图片说明）, type: string, required: true }
+            - { name: title_en, label: 标题（英文页；不填则英文页不显示这张）, type: string }
+            - { name: desc, label: 说明（可选，一句话；有图时不显示）, type: string }
+            - { name: desc_en, label: 说明（英文，可选）, type: string }
+            - { name: url, label: 链接（http 或 https 开头）, type: string, required: true }
+            - { name: banner, label: 广告图（可选，建议 640×200 即 320×100 @2x；填了整卡只显示图，最高 120px）, type: image }
+        - name: cashback
+          label: 积分返现 小节
+          type: object
+          list: true
+          fields:
+            - { name: enabled, label: 显示, type: boolean, default: true }
+            - { name: position, label: 放第几张（1 = 最前，默认 3）, type: number, default: 3, options: { min: 1, max: 30, step: 1 } }
+            - { name: title, label: 标题（中文页；有图时作图片说明）, type: string, required: true }
+            - { name: title_en, label: 标题（英文页；不填则英文页不显示这张）, type: string }
+            - { name: desc, label: 说明（可选，一句话；有图时不显示）, type: string }
+            - { name: desc_en, label: 说明（英文，可选）, type: string }
+            - { name: url, label: 链接（http 或 https 开头）, type: string, required: true }
+            - { name: banner, label: 广告图（可选，建议 640×200 即 320×100 @2x；填了整卡只显示图，最高 120px）, type: image }
+        - name: more
+          label: 更多... 小节
+          type: object
+          list: true
+          fields:
+            - { name: enabled, label: 显示, type: boolean, default: true }
+            - { name: position, label: 放第几张（1 = 最前，默认 3）, type: number, default: 3, options: { min: 1, max: 30, step: 1 } }
+            - { name: title, label: 标题（中文页；有图时作图片说明）, type: string, required: true }
+            - { name: title_en, label: 标题（英文页；不填则英文页不显示这张）, type: string }
+            - { name: desc, label: 说明（可选，一句话；有图时不显示）, type: string }
+            - { name: desc_en, label: 说明（英文，可选）, type: string }
+            - { name: url, label: 链接（http 或 https 开头）, type: string, required: true }
+            - { name: banner, label: 广告图（可选，建议 640×200 即 320×100 @2x；填了整卡只显示图，最高 120px）, type: image }
+      - name: cloud
+        label: 云与VPS 分类页（按小节放；广告卡标「广告」，整张卡是链接）
+        type: object
+        fields:
+        - name: always
+          label: 长期免费 小节
+          type: object
+          list: true
+          fields:
+            - { name: enabled, label: 显示, type: boolean, default: true }
+            - { name: position, label: 放第几张（1 = 最前，默认 3）, type: number, default: 3, options: { min: 1, max: 30, step: 1 } }
+            - { name: title, label: 标题（中文页；有图时作图片说明）, type: string, required: true }
+            - { name: title_en, label: 标题（英文页；不填则英文页不显示这张）, type: string }
+            - { name: desc, label: 说明（可选，一句话；有图时不显示）, type: string }
+            - { name: desc_en, label: 说明（英文，可选）, type: string }
+            - { name: url, label: 链接（http 或 https 开头）, type: string, required: true }
+            - { name: banner, label: 广告图（可选，建议 640×200 即 320×100 @2x；填了整卡只显示图，最高 120px）, type: image }
+        - name: credits
+          label: 体验金与试用 小节
+          type: object
+          list: true
+          fields:
+            - { name: enabled, label: 显示, type: boolean, default: true }
+            - { name: position, label: 放第几张（1 = 最前，默认 3）, type: number, default: 3, options: { min: 1, max: 30, step: 1 } }
+            - { name: title, label: 标题（中文页；有图时作图片说明）, type: string, required: true }
+            - { name: title_en, label: 标题（英文页；不填则英文页不显示这张）, type: string }
+            - { name: desc, label: 说明（可选，一句话；有图时不显示）, type: string }
+            - { name: desc_en, label: 说明（英文，可选）, type: string }
+            - { name: url, label: 链接（http 或 https 开头）, type: string, required: true }
+            - { name: banner, label: 广告图（可选，建议 640×200 即 320×100 @2x；填了整卡只显示图，最高 120px）, type: image }
+        - name: hosting
+          label: VPS折扣 小节
+          type: object
+          list: true
+          fields:
+            - { name: enabled, label: 显示, type: boolean, default: true }
+            - { name: position, label: 放第几张（1 = 最前，默认 3）, type: number, default: 3, options: { min: 1, max: 30, step: 1 } }
+            - { name: title, label: 标题（中文页；有图时作图片说明）, type: string, required: true }
+            - { name: title_en, label: 标题（英文页；不填则英文页不显示这张）, type: string }
+            - { name: desc, label: 说明（可选，一句话；有图时不显示）, type: string }
+            - { name: desc_en, label: 说明（英文，可选）, type: string }
+            - { name: url, label: 链接（http 或 https 开头）, type: string, required: true }
+            - { name: banner, label: 广告图（可选，建议 640×200 即 320×100 @2x；填了整卡只显示图，最高 120px）, type: image }
+        - name: resale
+          label: VPS转让 小节
+          type: object
+          list: true
+          fields:
+            - { name: enabled, label: 显示, type: boolean, default: true }
+            - { name: position, label: 放第几张（1 = 最前，默认 3）, type: number, default: 3, options: { min: 1, max: 30, step: 1 } }
+            - { name: title, label: 标题（中文页；有图时作图片说明）, type: string, required: true }
+            - { name: title_en, label: 标题（英文页；不填则英文页不显示这张）, type: string }
+            - { name: desc, label: 说明（可选，一句话；有图时不显示）, type: string }
+            - { name: desc_en, label: 说明（英文，可选）, type: string }
+            - { name: url, label: 链接（http 或 https 开头）, type: string, required: true }
+            - { name: banner, label: 广告图（可选，建议 640×200 即 320×100 @2x；填了整卡只显示图，最高 120px）, type: image }
+        - name: domain
+          label: 免费域名与DNS 小节
+          type: object
+          list: true
+          fields:
+            - { name: enabled, label: 显示, type: boolean, default: true }
+            - { name: position, label: 放第几张（1 = 最前，默认 3）, type: number, default: 3, options: { min: 1, max: 30, step: 1 } }
+            - { name: title, label: 标题（中文页；有图时作图片说明）, type: string, required: true }
+            - { name: title_en, label: 标题（英文页；不填则英文页不显示这张）, type: string }
+            - { name: desc, label: 说明（可选，一句话；有图时不显示）, type: string }
+            - { name: desc_en, label: 说明（英文，可选）, type: string }
+            - { name: url, label: 链接（http 或 https 开头）, type: string, required: true }
+            - { name: banner, label: 广告图（可选，建议 640×200 即 320×100 @2x；填了整卡只显示图，最高 120px）, type: image }
+        - name: more
+          label: 更多... 小节
+          type: object
+          list: true
+          fields:
+            - { name: enabled, label: 显示, type: boolean, default: true }
+            - { name: position, label: 放第几张（1 = 最前，默认 3）, type: number, default: 3, options: { min: 1, max: 30, step: 1 } }
+            - { name: title, label: 标题（中文页；有图时作图片说明）, type: string, required: true }
+            - { name: title_en, label: 标题（英文页；不填则英文页不显示这张）, type: string }
+            - { name: desc, label: 说明（可选，一句话；有图时不显示）, type: string }
+            - { name: desc_en, label: 说明（英文，可选）, type: string }
+            - { name: url, label: 链接（http 或 https 开头）, type: string, required: true }
+            - { name: banner, label: 广告图（可选，建议 640×200 即 320×100 @2x；填了整卡只显示图，最高 120px）, type: image }
+      - name: esim
+        label: eSIM 分类页（按小节放；广告卡标「广告」，整张卡是链接）
+        type: object
+        fields:
+        - name: free
+          label: 免费流量 小节
+          type: object
+          list: true
+          fields:
+            - { name: enabled, label: 显示, type: boolean, default: true }
+            - { name: position, label: 放第几张（1 = 最前，默认 3）, type: number, default: 3, options: { min: 1, max: 30, step: 1 } }
+            - { name: title, label: 标题（中文页；有图时作图片说明）, type: string, required: true }
+            - { name: title_en, label: 标题（英文页；不填则英文页不显示这张）, type: string }
+            - { name: desc, label: 说明（可选，一句话；有图时不显示）, type: string }
+            - { name: desc_en, label: 说明（英文，可选）, type: string }
+            - { name: url, label: 链接（http 或 https 开头）, type: string, required: true }
+            - { name: banner, label: 广告图（可选，建议 640×200 即 320×100 @2x；填了整卡只显示图，最高 120px）, type: image }
+        - name: keep
+          label: 长期保号 小节
+          type: object
+          list: true
+          fields:
+            - { name: enabled, label: 显示, type: boolean, default: true }
+            - { name: position, label: 放第几张（1 = 最前，默认 3）, type: number, default: 3, options: { min: 1, max: 30, step: 1 } }
+            - { name: title, label: 标题（中文页；有图时作图片说明）, type: string, required: true }
+            - { name: title_en, label: 标题（英文页；不填则英文页不显示这张）, type: string }
+            - { name: desc, label: 说明（可选，一句话；有图时不显示）, type: string }
+            - { name: desc_en, label: 说明（英文，可选）, type: string }
+            - { name: url, label: 链接（http 或 https 开头）, type: string, required: true }
+            - { name: banner, label: 广告图（可选，建议 640×200 即 320×100 @2x；填了整卡只显示图，最高 120px）, type: image }
+        - name: deposit
+          label: 会员与折扣 小节
+          type: object
+          list: true
+          fields:
+            - { name: enabled, label: 显示, type: boolean, default: true }
+            - { name: position, label: 放第几张（1 = 最前，默认 3）, type: number, default: 3, options: { min: 1, max: 30, step: 1 } }
+            - { name: title, label: 标题（中文页；有图时作图片说明）, type: string, required: true }
+            - { name: title_en, label: 标题（英文页；不填则英文页不显示这张）, type: string }
+            - { name: desc, label: 说明（可选，一句话；有图时不显示）, type: string }
+            - { name: desc_en, label: 说明（英文，可选）, type: string }
+            - { name: url, label: 链接（http 或 https 开头）, type: string, required: true }
+            - { name: banner, label: 广告图（可选，建议 640×200 即 320×100 @2x；填了整卡只显示图，最高 120px）, type: image }
+        - name: destinations
+          label: 按目的地 小节
+          type: object
+          list: true
+          fields:
+            - { name: enabled, label: 显示, type: boolean, default: true }
+            - { name: position, label: 放第几张（1 = 最前，默认 3）, type: number, default: 3, options: { min: 1, max: 30, step: 1 } }
+            - { name: title, label: 标题（中文页；有图时作图片说明）, type: string, required: true }
+            - { name: title_en, label: 标题（英文页；不填则英文页不显示这张）, type: string }
+            - { name: desc, label: 说明（可选，一句话；有图时不显示）, type: string }
+            - { name: desc_en, label: 说明（英文，可选）, type: string }
+            - { name: url, label: 链接（http 或 https 开头）, type: string, required: true }
+            - { name: banner, label: 广告图（可选，建议 640×200 即 320×100 @2x；填了整卡只显示图，最高 120px）, type: image }
+        - name: more
+          label: 更多... 小节
+          type: object
+          list: true
+          fields:
+            - { name: enabled, label: 显示, type: boolean, default: true }
+            - { name: position, label: 放第几张（1 = 最前，默认 3）, type: number, default: 3, options: { min: 1, max: 30, step: 1 } }
+            - { name: title, label: 标题（中文页；有图时作图片说明）, type: string, required: true }
+            - { name: title_en, label: 标题（英文页；不填则英文页不显示这张）, type: string }
+            - { name: desc, label: 说明（可选，一句话；有图时不显示）, type: string }
+            - { name: desc_en, label: 说明（英文，可选）, type: string }
+            - { name: url, label: 链接（http 或 https 开头）, type: string, required: true }
+            - { name: banner, label: 广告图（可选，建议 640×200 即 320×100 @2x；填了整卡只显示图，最高 120px）, type: image }
+      - name: software
+        label: 软件 分类页（按小节放；广告卡标「广告」，整张卡是链接）
+        type: object
+        fields:
+        - name: student
+          label: 学生计划 小节
+          type: object
+          list: true
+          fields:
+            - { name: enabled, label: 显示, type: boolean, default: true }
+            - { name: position, label: 放第几张（1 = 最前，默认 3）, type: number, default: 3, options: { min: 1, max: 30, step: 1 } }
+            - { name: title, label: 标题（中文页；有图时作图片说明）, type: string, required: true }
+            - { name: title_en, label: 标题（英文页；不填则英文页不显示这张）, type: string }
+            - { name: desc, label: 说明（可选，一句话；有图时不显示）, type: string }
+            - { name: desc_en, label: 说明（英文，可选）, type: string }
+            - { name: url, label: 链接（http 或 https 开头）, type: string, required: true }
+            - { name: banner, label: 广告图（可选，建议 640×200 即 320×100 @2x；填了整卡只显示图，最高 120px）, type: image }
+        - name: developer
+          label: 开发者礼包 小节
+          type: object
+          list: true
+          fields:
+            - { name: enabled, label: 显示, type: boolean, default: true }
+            - { name: position, label: 放第几张（1 = 最前，默认 3）, type: number, default: 3, options: { min: 1, max: 30, step: 1 } }
+            - { name: title, label: 标题（中文页；有图时作图片说明）, type: string, required: true }
+            - { name: title_en, label: 标题（英文页；不填则英文页不显示这张）, type: string }
+            - { name: desc, label: 说明（可选，一句话；有图时不显示）, type: string }
+            - { name: desc_en, label: 说明（英文，可选）, type: string }
+            - { name: url, label: 链接（http 或 https 开头）, type: string, required: true }
+            - { name: banner, label: 广告图（可选，建议 640×200 即 320×100 @2x；填了整卡只显示图，最高 120px）, type: image }
+        - name: subscription
+          label: 订阅折扣 小节
+          type: object
+          list: true
+          fields:
+            - { name: enabled, label: 显示, type: boolean, default: true }
+            - { name: position, label: 放第几张（1 = 最前，默认 3）, type: number, default: 3, options: { min: 1, max: 30, step: 1 } }
+            - { name: title, label: 标题（中文页；有图时作图片说明）, type: string, required: true }
+            - { name: title_en, label: 标题（英文页；不填则英文页不显示这张）, type: string }
+            - { name: desc, label: 说明（可选，一句话；有图时不显示）, type: string }
+            - { name: desc_en, label: 说明（英文，可选）, type: string }
+            - { name: url, label: 链接（http 或 https 开头）, type: string, required: true }
+            - { name: banner, label: 广告图（可选，建议 640×200 即 320×100 @2x；填了整卡只显示图，最高 120px）, type: image }
+        - name: oss
+          label: skill与开源 小节
+          type: object
+          list: true
+          fields:
+            - { name: enabled, label: 显示, type: boolean, default: true }
+            - { name: position, label: 放第几张（1 = 最前，默认 3）, type: number, default: 3, options: { min: 1, max: 30, step: 1 } }
+            - { name: title, label: 标题（中文页；有图时作图片说明）, type: string, required: true }
+            - { name: title_en, label: 标题（英文页；不填则英文页不显示这张）, type: string }
+            - { name: desc, label: 说明（可选，一句话；有图时不显示）, type: string }
+            - { name: desc_en, label: 说明（英文，可选）, type: string }
+            - { name: url, label: 链接（http 或 https 开头）, type: string, required: true }
+            - { name: banner, label: 广告图（可选，建议 640×200 即 320×100 @2x；填了整卡只显示图，最高 120px）, type: image }
+        - name: free
+          label: 免费与限免 小节
+          type: object
+          list: true
+          fields:
+            - { name: enabled, label: 显示, type: boolean, default: true }
+            - { name: position, label: 放第几张（1 = 最前，默认 3）, type: number, default: 3, options: { min: 1, max: 30, step: 1 } }
+            - { name: title, label: 标题（中文页；有图时作图片说明）, type: string, required: true }
+            - { name: title_en, label: 标题（英文页；不填则英文页不显示这张）, type: string }
+            - { name: desc, label: 说明（可选，一句话；有图时不显示）, type: string }
+            - { name: desc_en, label: 说明（英文，可选）, type: string }
+            - { name: url, label: 链接（http 或 https 开头）, type: string, required: true }
+            - { name: banner, label: 广告图（可选，建议 640×200 即 320×100 @2x；填了整卡只显示图，最高 120px）, type: image }
+        - name: more
+          label: 更多... 小节
+          type: object
+          list: true
+          fields:
+            - { name: enabled, label: 显示, type: boolean, default: true }
+            - { name: position, label: 放第几张（1 = 最前，默认 3）, type: number, default: 3, options: { min: 1, max: 30, step: 1 } }
+            - { name: title, label: 标题（中文页；有图时作图片说明）, type: string, required: true }
+            - { name: title_en, label: 标题（英文页；不填则英文页不显示这张）, type: string }
+            - { name: desc, label: 说明（可选，一句话；有图时不显示）, type: string }
+            - { name: desc_en, label: 说明（英文，可选）, type: string }
+            - { name: url, label: 链接（http 或 https 开头）, type: string, required: true }
+            - { name: banner, label: 广告图（可选，建议 640×200 即 320×100 @2x；填了整卡只显示图，最高 120px）, type: image }
+  - name: detail_ads
+    label: 详情页广告卡
+    type: file
+    path: content/settings/detail-ads.yml
+    fields:
+      - name: ai
+        label: AI 详情页（正文后、相关推荐前，只显示第一张启用的）
+        type: object
+        list: true
+        fields:
+          - { name: enabled, label: 显示, type: boolean, default: true }
+          - { name: position, label: 放第几张（1 = 最前，默认 3）, type: number, default: 3, options: { min: 1, max: 30, step: 1 } }
+          - { name: title, label: 标题（中文页；有图时作图片说明）, type: string, required: true }
+          - { name: title_en, label: 标题（英文页；不填则英文页不显示这张）, type: string }
+          - { name: desc, label: 说明（可选，一句话；有图时不显示）, type: string }
+          - { name: desc_en, label: 说明（英文，可选）, type: string }
+          - { name: url, label: 链接（http 或 https 开头）, type: string, required: true }
+          - { name: banner, label: 广告图（可选，建议 640×200 即 320×100 @2x；填了整卡只显示图，最高 120px）, type: image }
+      - name: crypto
+        label: 加密货币 详情页（正文后、相关推荐前，只显示第一张启用的）
+        type: object
+        list: true
+        fields:
+          - { name: enabled, label: 显示, type: boolean, default: true }
+          - { name: position, label: 放第几张（1 = 最前，默认 3）, type: number, default: 3, options: { min: 1, max: 30, step: 1 } }
+          - { name: title, label: 标题（中文页；有图时作图片说明）, type: string, required: true }
+          - { name: title_en, label: 标题（英文页；不填则英文页不显示这张）, type: string }
+          - { name: desc, label: 说明（可选，一句话；有图时不显示）, type: string }
+          - { name: desc_en, label: 说明（英文，可选）, type: string }
+          - { name: url, label: 链接（http 或 https 开头）, type: string, required: true }
+          - { name: banner, label: 广告图（可选，建议 640×200 即 320×100 @2x；填了整卡只显示图，最高 120px）, type: image }
+      - name: bank
+        label: 海外卡与汇款 详情页（正文后、相关推荐前，只显示第一张启用的）
+        type: object
+        list: true
+        fields:
+          - { name: enabled, label: 显示, type: boolean, default: true }
+          - { name: position, label: 放第几张（1 = 最前，默认 3）, type: number, default: 3, options: { min: 1, max: 30, step: 1 } }
+          - { name: title, label: 标题（中文页；有图时作图片说明）, type: string, required: true }
+          - { name: title_en, label: 标题（英文页；不填则英文页不显示这张）, type: string }
+          - { name: desc, label: 说明（可选，一句话；有图时不显示）, type: string }
+          - { name: desc_en, label: 说明（英文，可选）, type: string }
+          - { name: url, label: 链接（http 或 https 开头）, type: string, required: true }
+          - { name: banner, label: 广告图（可选，建议 640×200 即 320×100 @2x；填了整卡只显示图，最高 120px）, type: image }
+      - name: cloud
+        label: 云与VPS 详情页（正文后、相关推荐前，只显示第一张启用的）
+        type: object
+        list: true
+        fields:
+          - { name: enabled, label: 显示, type: boolean, default: true }
+          - { name: position, label: 放第几张（1 = 最前，默认 3）, type: number, default: 3, options: { min: 1, max: 30, step: 1 } }
+          - { name: title, label: 标题（中文页；有图时作图片说明）, type: string, required: true }
+          - { name: title_en, label: 标题（英文页；不填则英文页不显示这张）, type: string }
+          - { name: desc, label: 说明（可选，一句话；有图时不显示）, type: string }
+          - { name: desc_en, label: 说明（英文，可选）, type: string }
+          - { name: url, label: 链接（http 或 https 开头）, type: string, required: true }
+          - { name: banner, label: 广告图（可选，建议 640×200 即 320×100 @2x；填了整卡只显示图，最高 120px）, type: image }
+      - name: esim
+        label: eSIM 详情页（正文后、相关推荐前，只显示第一张启用的）
+        type: object
+        list: true
+        fields:
+          - { name: enabled, label: 显示, type: boolean, default: true }
+          - { name: position, label: 放第几张（1 = 最前，默认 3）, type: number, default: 3, options: { min: 1, max: 30, step: 1 } }
+          - { name: title, label: 标题（中文页；有图时作图片说明）, type: string, required: true }
+          - { name: title_en, label: 标题（英文页；不填则英文页不显示这张）, type: string }
+          - { name: desc, label: 说明（可选，一句话；有图时不显示）, type: string }
+          - { name: desc_en, label: 说明（英文，可选）, type: string }
+          - { name: url, label: 链接（http 或 https 开头）, type: string, required: true }
+          - { name: banner, label: 广告图（可选，建议 640×200 即 320×100 @2x；填了整卡只显示图，最高 120px）, type: image }
+      - name: software
+        label: 软件 详情页（正文后、相关推荐前，只显示第一张启用的）
+        type: object
+        list: true
+        fields:
+          - { name: enabled, label: 显示, type: boolean, default: true }
+          - { name: position, label: 放第几张（1 = 最前，默认 3）, type: number, default: 3, options: { min: 1, max: 30, step: 1 } }
+          - { name: title, label: 标题（中文页；有图时作图片说明）, type: string, required: true }
+          - { name: title_en, label: 标题（英文页；不填则英文页不显示这张）, type: string }
+          - { name: desc, label: 说明（可选，一句话；有图时不显示）, type: string }
+          - { name: desc_en, label: 说明（英文，可选）, type: string }
+          - { name: url, label: 链接（http 或 https 开头）, type: string, required: true }
+          - { name: banner, label: 广告图（可选，建议 640×200 即 320×100 @2x；填了整卡只显示图，最高 120px）, type: image }
+  - name: guides_ads
+    label: 指南合集页广告卡
+    type: file
+    path: content/settings/guides-ads.yml
+    fields:
+      - name: ads
+        label: 广告卡（可放多张、任意位置）
+        type: object
+        list: true
+        fields:
+          - { name: enabled, label: 显示, type: boolean, default: true }
+          - { name: position, label: 放第几张（1 = 最前，默认 3）, type: number, default: 3, options: { min: 1, max: 30, step: 1 } }
+          - { name: title, label: 标题（中文页；有图时作图片说明）, type: string, required: true }
+          - { name: title_en, label: 标题（英文页；不填则英文页不显示这张）, type: string }
+          - { name: desc, label: 说明（可选，一句话；有图时不显示）, type: string }
+          - { name: desc_en, label: 说明（英文，可选）, type: string }
+          - { name: url, label: 链接（http 或 https 开头）, type: string, required: true }
+          - { name: banner, label: 广告图（可选，建议 640×200 即 320×100 @2x；填了整卡只显示图，最高 120px）, type: image }
+          - { name: category, label: 只在某分类筛选时出现（可选）, type: select, options: { values: [ai, crypto, bank, cloud, esim, software] } }
+  - name: guide_page_ads
+    label: 文章页广告卡
+    type: file
+    path: content/settings/guide-page-ads.yml
+    fields:
+      - name: ai
+        label: AI 文章页（提醒之后、来源之前，只显示第一张启用的）
+        type: object
+        list: true
+        fields:
+          - { name: enabled, label: 显示, type: boolean, default: true }
+          - { name: position, label: 放第几张（1 = 最前，默认 3）, type: number, default: 3, options: { min: 1, max: 30, step: 1 } }
+          - { name: title, label: 标题（中文页；有图时作图片说明）, type: string, required: true }
+          - { name: title_en, label: 标题（英文页；不填则英文页不显示这张）, type: string }
+          - { name: desc, label: 说明（可选，一句话；有图时不显示）, type: string }
+          - { name: desc_en, label: 说明（英文，可选）, type: string }
+          - { name: url, label: 链接（http 或 https 开头）, type: string, required: true }
+          - { name: banner, label: 广告图（可选，建议 640×200 即 320×100 @2x；填了整卡只显示图，最高 120px）, type: image }
+      - name: crypto
+        label: 加密货币 文章页（提醒之后、来源之前，只显示第一张启用的）
+        type: object
+        list: true
+        fields:
+          - { name: enabled, label: 显示, type: boolean, default: true }
+          - { name: position, label: 放第几张（1 = 最前，默认 3）, type: number, default: 3, options: { min: 1, max: 30, step: 1 } }
+          - { name: title, label: 标题（中文页；有图时作图片说明）, type: string, required: true }
+          - { name: title_en, label: 标题（英文页；不填则英文页不显示这张）, type: string }
+          - { name: desc, label: 说明（可选，一句话；有图时不显示）, type: string }
+          - { name: desc_en, label: 说明（英文，可选）, type: string }
+          - { name: url, label: 链接（http 或 https 开头）, type: string, required: true }
+          - { name: banner, label: 广告图（可选，建议 640×200 即 320×100 @2x；填了整卡只显示图，最高 120px）, type: image }
+      - name: bank
+        label: 海外卡与汇款 文章页（提醒之后、来源之前，只显示第一张启用的）
+        type: object
+        list: true
+        fields:
+          - { name: enabled, label: 显示, type: boolean, default: true }
+          - { name: position, label: 放第几张（1 = 最前，默认 3）, type: number, default: 3, options: { min: 1, max: 30, step: 1 } }
+          - { name: title, label: 标题（中文页；有图时作图片说明）, type: string, required: true }
+          - { name: title_en, label: 标题（英文页；不填则英文页不显示这张）, type: string }
+          - { name: desc, label: 说明（可选，一句话；有图时不显示）, type: string }
+          - { name: desc_en, label: 说明（英文，可选）, type: string }
+          - { name: url, label: 链接（http 或 https 开头）, type: string, required: true }
+          - { name: banner, label: 广告图（可选，建议 640×200 即 320×100 @2x；填了整卡只显示图，最高 120px）, type: image }
+      - name: cloud
+        label: 云与VPS 文章页（提醒之后、来源之前，只显示第一张启用的）
+        type: object
+        list: true
+        fields:
+          - { name: enabled, label: 显示, type: boolean, default: true }
+          - { name: position, label: 放第几张（1 = 最前，默认 3）, type: number, default: 3, options: { min: 1, max: 30, step: 1 } }
+          - { name: title, label: 标题（中文页；有图时作图片说明）, type: string, required: true }
+          - { name: title_en, label: 标题（英文页；不填则英文页不显示这张）, type: string }
+          - { name: desc, label: 说明（可选，一句话；有图时不显示）, type: string }
+          - { name: desc_en, label: 说明（英文，可选）, type: string }
+          - { name: url, label: 链接（http 或 https 开头）, type: string, required: true }
+          - { name: banner, label: 广告图（可选，建议 640×200 即 320×100 @2x；填了整卡只显示图，最高 120px）, type: image }
+      - name: esim
+        label: eSIM 文章页（提醒之后、来源之前，只显示第一张启用的）
+        type: object
+        list: true
+        fields:
+          - { name: enabled, label: 显示, type: boolean, default: true }
+          - { name: position, label: 放第几张（1 = 最前，默认 3）, type: number, default: 3, options: { min: 1, max: 30, step: 1 } }
+          - { name: title, label: 标题（中文页；有图时作图片说明）, type: string, required: true }
+          - { name: title_en, label: 标题（英文页；不填则英文页不显示这张）, type: string }
+          - { name: desc, label: 说明（可选，一句话；有图时不显示）, type: string }
+          - { name: desc_en, label: 说明（英文，可选）, type: string }
+          - { name: url, label: 链接（http 或 https 开头）, type: string, required: true }
+          - { name: banner, label: 广告图（可选，建议 640×200 即 320×100 @2x；填了整卡只显示图，最高 120px）, type: image }
+      - name: software
+        label: 软件 文章页（提醒之后、来源之前，只显示第一张启用的）
+        type: object
+        list: true
+        fields:
+          - { name: enabled, label: 显示, type: boolean, default: true }
+          - { name: position, label: 放第几张（1 = 最前，默认 3）, type: number, default: 3, options: { min: 1, max: 30, step: 1 } }
+          - { name: title, label: 标题（中文页；有图时作图片说明）, type: string, required: true }
+          - { name: title_en, label: 标题（英文页；不填则英文页不显示这张）, type: string }
+          - { name: desc, label: 说明（可选，一句话；有图时不显示）, type: string }
+          - { name: desc_en, label: 说明（英文，可选）, type: string }
+          - { name: url, label: 链接（http 或 https 开头）, type: string, required: true }
+          - { name: banner, label: 广告图（可选，建议 640×200 即 320×100 @2x；填了整卡只显示图，最高 120px）, type: image }

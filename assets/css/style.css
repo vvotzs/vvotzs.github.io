@@ -5489,3 +5489,13 @@ body.gd-ix .dp-wrap > .gd-cta{ padding-bottom: 4px; }
   body.dp.gd > main{ padding-bottom: 10px; }
   body.gd-ix .dp-wrap > .gd-cta{ padding-top: 16px; padding-bottom: 10px; }
 }
+
+/* 广告图卡（2026-12-08 用户：广告卡直接放广告图）：整张图是外链，左上角标「广告 / Ad」。
+   首页横滑 .card.is-ban、分类页 .cat-sp.is-ban、指南合集 .gd-sp、详情页 .dp-sp、指南文章 .gd-sp-box 共用。 */
+.sp-ban{ position: relative; display: block; overflow: hidden; line-height: 0; border-radius: 14px;
+  border: 1px solid var(--line); background: var(--card); box-shadow: var(--shadow-1); }
+.sp-ban img{ display: block; width: 100%; height: auto; max-height: 120px; object-fit: contain; }
+.sp-tag{ position: absolute; top: 6px; left: 6px; padding: 0 6px; border-radius: 6px; font-size: 11px; line-height: 18px;
+  font-weight: 600; color: #57534E; background: rgba(255,255,255,.92); border: 1px solid rgba(28,25,23,.1); }
+.card.is-ban .sp-ban{ border: 0; border-radius: 0; box-shadow: none; }
+.dp-sp, .gd-sp-box{ display: grid; gap: 8px; margin: 22px 0; }

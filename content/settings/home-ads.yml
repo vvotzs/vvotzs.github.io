@@ -1,0 +1,8 @@
+# 首页分区广告卡（Pages CMS「首页广告卡」里改）。每个分区一组，留空 = 不放。
+# 每张：enabled 开关、position 第几张（默认 3）、title / title_en、desc / desc_en、url、image（可选图标）。
+ai: []
+crypto: []
+bank: []
+cloud: []
+esim: []
+software: []

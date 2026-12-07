@@ -1,0 +1,41 @@
+# 分类页小节广告卡（Pages CMS「分类页广告卡」里改）。每个小节一组，留空 = 不放。
+# 字段同首页广告卡：enabled / position / title / title_en / desc / desc_en / url / image。
+ai:
+  student: []
+  gpu: []
+  coding: []
+  api: []
+  apps: []
+  more: []
+esim:
+  free: []
+  keep: []
+  deposit: []
+  destinations: []
+  more: []
+bank:
+  signup: []
+  ucard: []
+  remit: []
+  cashback: []
+  more: []
+cloud:
+  always: []
+  credits: []
+  hosting: []
+  resale: []
+  domain: []
+  more: []
+crypto:
+  exchange: []
+  trading: []
+  airdrop: []
+  cards: []
+  more: []
+software:
+  student: []
+  developer: []
+  subscription: []
+  oss: []
+  free: []
+  more: []

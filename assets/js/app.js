@@ -317,7 +317,9 @@
       more: $("[data-more]", sec),
       per: parseInt(sec.dataset.per, 10) || PAGE_SIZE,
       perLg: parseInt(sec.dataset.perLg, 10) || PAGE_SIZE_LG,
-      items: $$(sec.dataset.kind === "jump" ? ".jump" : ".card", sec),
+      items: $$(sec.dataset.kind === "jump" ? ".jump" : ".card:not(.is-sp)", sec),
+      /* 首页广告卡（CMS「首页广告卡」）：不进 items（不搜、不计数、不排序），默认视图按 data-sp-pos 插回 */
+      ads: $$(".card.is-sp", sec),
       seeAll: $$(".see-all", sec),
       total: 0
     };
@@ -479,6 +481,14 @@
   function buildTrack(m, visible, paged) {
     var track = m.track;
     if (!track) return;
+    /* 2026-12-08 用户：筛选 / 换排序后广告照出，位置按筛选后第 N 张算（不够放末尾）；只有搜索关键词时隐藏 */
+    if (m.ads && m.ads.length && !state.q && visible.length) {
+      visible = visible.slice();
+      m.ads.forEach(function (ad) {
+        var pos = (parseInt(ad.dataset.spPos, 10) || 3) - 1;
+        visible.splice(Math.min(pos, visible.length), 0, ad);
+      });
+    }
     /* 先把整条轨道一次性清空（卡片引用还在 m.items 里），再在离屏 fragment 里拼好新的
        分页结构，最后一次性挂回去：DOM 只改一次，不再每 appendChild 一张卡就让浏览器
        重排整条轨道。scrollLeft 归零交给 render 的读阶段统一做。 */
@@ -1116,6 +1126,10 @@
   document.addEventListener("click", function (ev) {
     var card = ev.target.closest(".card");
     if (!card) return;
+    if (card.classList.contains("is-sp")) {   /* 广告卡不展开：整张卡就是一个外链 */
+      if (!ev.target.closest(".go")) { var ga = $(".go", card); if (ga) ga.click(); }
+      return;
+    }
     if (ev.target.closest(".go") || ev.target.closest(".url-link") || ev.target.closest(".dlink")) return; // 直达链接 / 详情页链接不触发折叠
     if (ev.target.closest(".cf-btn") || ev.target.closest(".cf-sheet") || cfLocked()) return; // 优惠内容按钮 / 吐司不触发折叠
     var head = ev.target.closest(".card-head");

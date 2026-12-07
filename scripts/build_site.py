@@ -2558,6 +2558,114 @@ def jump_card(deal: dict, en: dict, today, rank: int | None = None) -> str:
     </a>"""
 
 
+# ── 首页分区广告卡（2026-12-08，Pages CMS「首页广告卡」→ content/settings/home-ads.yml）──────────────
+# 六个分类分区各一组；每张填标题、说明、链接、可选图标、位置（第几张，默认 3）。卡上标「广告 / Ad」，
+# 链接 rel="sponsored noopener"，不展开（无手风琴）、不进搜索、不计条数；筛选 / 换排序后按可见第 N 张插（不够放末尾），只有搜索关键词时 app.js 收起。可填 banner 广告图，填了整张卡只显示图。
+# 英文页只在填了英文标题时出；关掉 enabled 或标题 / 链接留空 = 不显示。
+HOME_AD_CATS = ("ai", "crypto", "bank", "cloud", "esim", "software")
+
+
+def _load_home_ads() -> dict[str, list[dict]]:
+    path = ROOT / "content" / "settings" / "home-ads.yml"
+    out: dict[str, list[dict]] = {c: [] for c in HOME_AD_CATS}
+    if not path.exists():
+        return out
+    try:
+        import yaml  # type: ignore
+        raw = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+    except Exception as exc:
+        print(f"::warning file=content/settings/home-ads.yml::首页广告卡设置读不了（{exc}），本次不放广告", file=sys.stderr)
+        return out
+    if not isinstance(raw, dict):
+        return out
+    for cat in HOME_AD_CATS:
+        lst = raw.get(cat) or []
+        if not isinstance(lst, list):
+            lst = [lst]
+        for i, ad in enumerate(lst, 1):
+            if not isinstance(ad, dict) or ad.get("enabled") is False:
+                continue
+            url = str(ad.get("url") or "").strip()
+            title = str(ad.get("title") or "").strip()
+            if not url or not title:
+                continue
+            if not re.match(r"^https?://", url):
+                print(f"::warning file=content/settings/home-ads.yml::{cat} 第 {i} 张广告链接不是 http(s)，已跳过", file=sys.stderr)
+                continue
+            try:
+                pos = int(ad.get("position") or 3)
+            except (TypeError, ValueError):
+                pos = 3
+            out[cat].append({
+                "pos": max(1, pos), "url": url,
+                "title": (title, str(ad.get("title_en") or "").strip()),
+                "desc": (str(ad.get("desc") or "").strip(), str(ad.get("desc_en") or "").strip()),
+                "image": str(ad.get("image") or "").strip(),
+                "banner": str(ad.get("banner") or "").strip(),
+            })
+        out[cat].sort(key=lambda a: a["pos"])
+    return out
+
+
+HOME_ADS = _load_home_ads()
+
+
+def _ad_src(path: str) -> str:
+    if path and not re.match(r"^(https?://|/)", path):
+        return "/" + path.lstrip("/")
+    return path
+
+
+def ad_banner_link(ad: dict, is_en: bool, extra_cls: str = "") -> str:
+    """图片广告（2026-12-08 用户：广告卡直接放广告图）：整张图就是外链，左上角标「广告 / Ad」。
+    标题只作 alt / aria-label，不另外显示文字。"""
+    title = ad["title"][1] if is_en else ad["title"][0]
+    label = "Ad" if is_en else "广告"
+    cls = ("sp-ban " + extra_cls).strip()
+    return (
+        f'<a class="{cls}" href="{e(ad["url"])}" target="_blank" rel="sponsored noopener" '
+        f'aria-label="{e(label)}{': ' if is_en else '：'}{e(title)}"><img src="{e(_ad_src(ad["banner"]))}" alt="{e(title)}" '
+        f'loading="lazy" decoding="async"><span class="sp-tag">{label}</span></a>'
+    )
+
+
+def home_ad_card(ad: dict) -> str:
+    is_en = CUR_LANG == "en"
+    title = ad["title"][1] if is_en else ad["title"][0]
+    if not title:
+        return ""
+    if ad.get("banner"):
+        return (f'<article class="card is-sp is-ban" data-sp-pos="{ad["pos"]}">'
+                f'{ad_banner_link(ad, is_en, "go")}</article>')
+    desc = ad["desc"][1] if is_en else ad["desc"][0]
+    label = "Ad" if is_en else "广告"
+    img = ad["image"]
+    if img and not re.match(r"^(https?://|/)", img):
+        img = "/" + img.lstrip("/")
+    letter = e(title[:1].upper())
+    ico = (f'<img class="fav" src="{e(img)}" width="24" height="24" alt="" loading="lazy" decoding="async">'
+           if img else f'<span class="fav-fallback" aria-hidden="true">{letter}</span>')
+    go = "Visit" if is_en else "查看"
+    row2 = f'<p class="row2">{e(desc)}</p>' if desc else ""
+    return (
+        f'<article class="card is-sp" data-sp-pos="{ad["pos"]}">\n'
+        f'<div class="card-head">\n<div class="ico-col">{ico}</div>\n<div class="card-body">\n<div class="row1">\n'
+        f'<h3><span class="rtag">{label}</span>{e(title)}</h3>\n'
+        f'<div class="vcol"><a class="go" href="{e(ad["url"])}" target="_blank" rel="sponsored noopener" '
+        f'aria-label="{e(label)}{': ' if is_en else '：'}{e(title)}"><span class="go-full">{go}</span><span class="go-short">{go}</span>'
+        f'<svg class="i" aria-hidden="true"><use href="#i-external"/></svg></a></div>\n</div>\n{row2}\n</div>\n</div>\n</article>'
+    )
+
+
+def insert_home_ads(cards: list[str], cat_slug: str) -> list[str]:
+    out = list(cards)
+    for ad in HOME_ADS.get(cat_slug, []):
+        html = home_ad_card(ad)
+        if html:
+            out.insert(min(ad["pos"] - 1, len(out)), html)
+    return out
+
+
 def module_html(
     anchor: str,
     icon_key: str,
@@ -2589,6 +2697,8 @@ def module_html(
         ]
     else:
         cards = [card(deal, en_map.get(deal["id"], {}), today) for deal in deals]
+        if cat_slug:
+            cards = insert_home_ads(cards, cat_slug)
     count = len(deals)
     # 分类内左右横滑翻页：手机一页 5 张（一屏装得下）、桌面双列一页 8 张；热榜跳转卡不翻页
     # per / per_lg 可单独指定：首页归档区手机一页 3 张（3·3·2）；桌面（≥769）一页 4 张＝与分类区同款双列 2×2，
@@ -3403,6 +3513,8 @@ def render_deal_page(deal: dict, en: dict, lang: str, today, en_map: dict, relat
     {guide_back_html}
 
     {alt_html}
+
+    {detail_ads_html(cat, lang)}
 
     {rel_html}
 
@@ -5583,6 +5695,208 @@ def sect_match(key: str, deal: dict, today, slug: str = "") -> bool:
     return False
 
 
+# ── 分类页小节广告卡（2026-12-08，Pages CMS「分类页广告卡」→ content/settings/category-ads.yml）──────
+# 结构：{分类: {小节 key: [广告, ...]}}，字段同首页广告卡（enabled / position / title(_en) / desc(_en) / url / image）。
+# 插在该小节列表第 position 位；标「广告 / Ad」，整张卡是外链（rel="sponsored noopener"），不计小节条数。
+def _parse_ad_list(lst, where: str) -> list[dict]:
+    if not isinstance(lst, list):
+        lst = [lst] if lst else []
+    out = []
+    for i, ad in enumerate(lst, 1):
+        if not isinstance(ad, dict) or ad.get("enabled") is False:
+            continue
+        url = str(ad.get("url") or "").strip()
+        title = str(ad.get("title") or "").strip()
+        if not url or not title:
+            continue
+        if not re.match(r"^https?://", url):
+            print(f"::warning::{where} 第 {i} 张广告链接不是 http(s)，已跳过", file=sys.stderr)
+            continue
+        try:
+            pos = int(ad.get("position") or 3)
+        except (TypeError, ValueError):
+            pos = 3
+        out.append({
+            "pos": max(1, pos), "url": url,
+            "title": (title, str(ad.get("title_en") or "").strip()),
+            "desc": (str(ad.get("desc") or "").strip(), str(ad.get("desc_en") or "").strip()),
+            "image": str(ad.get("image") or "").strip(),
+            "banner": str(ad.get("banner") or "").strip(),
+            "cat": str(ad.get("category") or "").strip(),
+        })
+    out.sort(key=lambda a: a["pos"])
+    return out
+
+
+def _load_cat_ads() -> dict[str, dict[str, list[dict]]]:
+    path = ROOT / "content" / "settings" / "category-ads.yml"
+    if not path.exists():
+        return {}
+    try:
+        import yaml  # type: ignore
+        raw = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+    except Exception as exc:
+        print(f"::warning file=content/settings/category-ads.yml::分类页广告卡设置读不了（{exc}），本次不放广告", file=sys.stderr)
+        return {}
+    out: dict[str, dict[str, list[dict]]] = {}
+    if not isinstance(raw, dict):
+        return out
+    for cat, secs in raw.items():
+        if not isinstance(secs, dict):
+            continue
+        valid = {str(m["key"]) for m in (CAT_SECTIONS.get(str(cat)) or [])}
+        for key, lst in secs.items():
+            if str(key) not in valid:
+                print(f"::warning file=content/settings/category-ads.yml::{cat} 没有小节 {key}，已忽略", file=sys.stderr)
+                continue
+            ads = _parse_ad_list(lst, f"分类页广告 {cat}/{key}")
+            if ads:
+                out.setdefault(str(cat), {})[str(key)] = ads
+    return out
+
+
+CAT_ADS = _load_cat_ads()
+
+
+def _load_simple_ads(name: str, keys) -> dict[str, list[dict]]:
+    """content/settings/<name>.yml：{key: [广告]}（详情页按分类 / 指南合集用 ads 一组）。"""
+    path = ROOT / "content" / "settings" / f"{name}.yml"
+    if not path.exists():
+        return {}
+    try:
+        import yaml  # type: ignore
+        raw = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+    except Exception as exc:
+        print(f"::warning file=content/settings/{name}.yml::广告设置读不了（{exc}），本次不放广告", file=sys.stderr)
+        return {}
+    if not isinstance(raw, dict):
+        return {}
+    out = {}
+    for k in keys:
+        ads = _parse_ad_list(raw.get(k) or [], f"{name} {k}")
+        if ads:
+            out[k] = ads
+    return out
+
+
+# 详情页广告（2026-12-08 用户批准）：正文之后、「相关推荐」之前，按分类各一组，不占相关推荐 5 个名额。
+DETAIL_ADS = _load_simple_ads("detail-ads", ("ai", "crypto", "bank", "cloud", "esim", "software"))
+# 指南合集页广告（2026-12-08 用户：同首页逻辑，数量 / 位置任意）：第 1 页按 position 插；
+# 按分类筛选时只出该分类和没标分类的，位置按筛选后第 N 篇算，篇数不够放末尾。
+GUIDE_ADS = _load_simple_ads("guides-ads", ("ads",)).get("ads", [])
+
+
+def text_ad_card(ad: dict, is_en: bool, cls: str) -> str:
+    """没有广告图时的文字广告卡（详情页 / 指南合集共用 .gd-link-card 外观）。"""
+    title = ad["title"][1] if is_en else ad["title"][0]
+    desc = ad["desc"][1] if is_en else ad["desc"][0]
+    label = "Ad" if is_en else "广告"
+    d = f'<span class="gd-ix-x">{e(desc)}</span>' if desc else ""
+    return (
+        f'<a class="{cls}" href="{e(ad["url"])}" target="_blank" rel="sponsored noopener">'
+        f'<span class="gd-ix-top"><span class="gd-ix-topic">{label}</span></span>'
+        f'<h2 class="gd-ix-t">{e(title)}</h2>{d}</a>'
+    )
+
+
+def detail_ads_html(cat: str, lang: str) -> str:
+    is_en = lang == "en"
+    parts = []
+    for ad in DETAIL_ADS.get(cat, []):
+        title = ad["title"][1] if is_en else ad["title"][0]
+        if not title:
+            continue
+        parts.append(ad_banner_link(ad, is_en) if ad.get("banner")
+                     else text_ad_card(ad, is_en, "gd-ix-card dp-sp-card"))
+        break  # 只放一张（2026-12-08 批准）
+    if not parts:
+        return ""
+    return f'<aside class="dp-sp" aria-label="{"Ads" if is_en else "广告"}">{"".join(parts)}</aside>'
+
+
+GUIDE_PAGE_ADS = _load_simple_ads("guide-page-ads", ("ai", "crypto", "bank", "cloud", "esim", "software"))
+
+
+def guide_page_ads_html(cat: str, lang: str) -> str:
+    is_en = lang == "en"
+    parts = []
+    for ad in GUIDE_PAGE_ADS.get(cat, []):
+        title = ad["title"][1] if is_en else ad["title"][0]
+        if not title:
+            continue
+        parts.append(ad_banner_link(ad, is_en) if ad.get("banner")
+                     else text_ad_card(ad, is_en, "gd-ix-card gd-sp-card"))
+        break  # 只放一张（2026-12-08 批准）
+    if not parts:
+        return ""
+    return f'<aside class="gd-sp-box" aria-label="{"Ads" if is_en else "广告"}">{"".join(parts)}</aside>'
+
+
+def gi_cards_with_ads(cards: list[str], lang: str, page: int) -> list[str]:
+    """指南合集第 1 页按 position 插广告（第 2 页起不放）。"""
+    out = list(cards)
+    if page != 1:
+        return out
+    for it in guide_ad_items(lang):
+        out.insert(min(it["pos"] - 1, len(out)), it["html"])
+    return out
+
+
+def gi_ads_tpl(lang: str) -> str:
+    """筛选视图用：全部广告放进 <template>，JS 按分类挑出来插进筛选结果。"""
+    items = guide_ad_items(lang)
+    if not items:
+        return ""
+    return '<template id="gi-ads">' + "".join(it["html"] for it in items) + "</template>"
+
+
+def guide_ad_items(lang: str) -> list[dict]:
+    """指南合集页的广告：[{pos, cat, html}]，html 是一个 <li>。"""
+    is_en = lang == "en"
+    out = []
+    for ad in GUIDE_ADS:
+        title = ad["title"][1] if is_en else ad["title"][0]
+        if not title:
+            continue
+        inner = ad_banner_link(ad, is_en) if ad.get("banner") else text_ad_card(ad, is_en, "gd-ix-card")
+        out.append({"pos": ad["pos"], "cat": ad["cat"],
+                    "html": f'<li class="gd-sp" data-sp-pos="{ad["pos"]}" data-k="{e(ad["cat"])}">{inner}</li>'})
+    return out
+
+
+def cat_ad_row(ad: dict, lang: str) -> str:
+    is_en = lang == "en"
+    title = ad["title"][1] if is_en else ad["title"][0]
+    if not title:
+        return ""
+    if ad.get("banner"):
+        return f'<li class="cat-sp is-ban">{ad_banner_link(ad, is_en)}</li>'
+    desc = ad["desc"][1] if is_en else ad["desc"][0]
+    label = "Ad" if is_en else "广告"
+    img = ad["image"]
+    if img and not re.match(r"^(https?://|/)", img):
+        img = "/" + img.lstrip("/")
+    ico = (f'<img class="fav" src="{e(img)}" width="26" height="26" alt="" loading="lazy" decoding="async">'
+           if img else f'<span class="fav-fallback" aria-hidden="true">{e(title[:1].upper())}</span>')
+    snip = f'<span class="cat-snip">{e(desc)}</span>' if desc else ""
+    return (
+        f'<li class="cat-sp"><a class="cat-card" href="{e(ad["url"])}" target="_blank" rel="sponsored noopener">'
+        f'<span class="cat-crow"><span class="ico-col cat-ico-col">{ico}</span><span class="cat-cmain">'
+        f'<h3 class="cat-ct">{e(title)}</h3>'
+        f'<span class="cat-csub"><span class="aff-tag">{label}</span></span></span></span>'
+        f'{snip}</a></li>'
+    )
+
+
+def cat_rows_with_ads(rows: list[str], slug: str, key: str, lang: str) -> str:
+    out = list(rows)
+    for ad in CAT_ADS.get(slug, {}).get(key, []):
+        html = cat_ad_row(ad, lang)
+        if html:
+            out.insert(min(ad["pos"] - 1, len(out)), html)
+    return "".join(out)
+
+
 def split_cat_sections(slug: str, deals: list[dict], today) -> list[tuple[dict, list[dict]]]:
     """按 CAT_SECTIONS 的顺序把条目分到各 H2 小节：一条只进第一个命中的小节，
     没命中的落到 "more"。空小节不渲染（不输出空 H2），但 "more" 例外（见下）。
@@ -6083,7 +6397,8 @@ def render_category_page(
             # 先存着："更多..." 不放这里渲染，它要包住页面底部的导语 / FAQ / 最近收录
             more_sec, more_deals = sec, sec_deals
             continue
-        sec_rows = "".join(cat_row(d, en_map.get(d["id"], {}), lang, today) for d in sec_deals)
+        sec_rows = cat_rows_with_ads(
+            [cat_row(d, en_map.get(d["id"], {}), lang, today) for d in sec_deals], slug, key, lang)
         sections_html.append(
             f'<section class="cat-sec" id="sec-{e(key)}">'
             f'<h2 class="cat-h2">{e(sec["h2"][pick])}'
@@ -6202,9 +6517,8 @@ def render_category_page(
         more_head_n = f'<span class="cat-h2-n">{len(more_deals)}</span>' if more_deals else ""
         more_body = ""
         if more_deals:
-            more_rows = "".join(
-                cat_row(d, en_map.get(d["id"], {}), lang, today) for d in more_deals
-            )
+            more_rows = cat_rows_with_ads(
+                [cat_row(d, en_map.get(d["id"], {}), lang, today) for d in more_deals], slug, mk, lang)
             more_body = (
                 f'<p class="cat-h2-lead">{e(more_sec["lead"][pick])}</p>'
                 f'<ul class="cat-list">{more_rows}</ul>'
@@ -6880,7 +7194,12 @@ def gi_filter_parts(lang: str) -> tuple[str, str]:
          '<span class="gd-ix-top"><span class="gd-ix-topic">'+esc(g.k)+'</span>'+
          '<time class="gd-ix-date" datetime="'+esc(g.i)+'">'+esc(g.d)+'</time></span><h2 class="gd-ix-t">'+esc(g.t)+'</h2>'+
          (g.x?'<span class="gd-ix-x">'+esc(g.x)+'</span>':'')+'<span class="gd-ix-more">'+esc(more)+arr+'</span></a></li>';}});
-    flt.innerHTML=h;flt.hidden=false;list.hidden=true;if(pager)pager.hidden=true;cur=k;if(hit)hit.hidden=true;
+    flt.innerHTML=h;
+      var tp=document.getElementById('gi-ads');
+      if(tp){{[].forEach.call(tp.content.children,function(a){{var ak=a.getAttribute('data-k');if(ak&&ak!==k)return;
+        var c=a.cloneNode(true),n=flt.children,p=(parseInt(a.getAttribute('data-sp-pos'),10)||3)-1;
+        flt.insertBefore(c,n[Math.min(p,n.length)]||null);}});}}
+      flt.hidden=false;list.hidden=true;if(pager)pager.hidden=true;cur=k;if(hit)hit.hidden=true;
     }},function(){{
       /* Load failed: keep the page list and the current filter results, revert the chips
          to the last applied category, and show the hint line (with Retry) under the bar. */
@@ -7191,10 +7510,11 @@ PROSE_GUIDE_ROLES = {
     "related": "related",
     "next": "related",
 }
-# 2026-12-05 用户（指南对齐详情页规矩）：正文 → 常见问题 → 附录（提醒与待核实 → 站内相关 → 来源与参考）。
+# 2026-12-05 用户（指南对齐详情页规矩）：正文 → 常见问题 → 附录（提醒与待核实 → 来源与参考 → 站内相关；2026-12-08 起来源在前）。
 # 来源只出现一处：页尾「来源：…」一句并进「来源与参考」节末尾。附录三节同正文一样用灰色小标题，
 # 只多加一档上边距（.gd-appx），不加分隔线、不加框。
-PROSE_GUIDE_ORDER = ("answer", "body", "faq", "caution", "related", "sources")
+# 2026-12-08 用户：来源与参考在前、站内相关在后（同详情页：来源 → 相关推荐）。
+PROSE_GUIDE_ORDER = ("answer", "body", "faq", "caution", "sources", "related")
 # 2026-12-05 用户：灰色小标题只留给真正的附录（站内相关、来源与参考）；「提醒与待核实」属正文，用正文 h2。
 PROSE_GUIDE_APPENDIX = ("related", "sources")
 PROSE_GUIDE_H2 = {
@@ -7322,9 +7642,16 @@ def render_prose_guide_page(guide: dict, deals_by_id: dict, en_map: dict, today,
             jump_items.append((f'sec-{cav["key"]}', _gd(cav["h2"], is_en), "x"))
 
     if caveats_block:
-        # 顺序：正文 → 提醒 → 站内相关 → 来源与参考
+        # 顺序：正文 → 提醒 → 来源与参考 → 站内相关
         sections_html.insert(len(sections_html) if appx_at is None else appx_at, caveats_block)
         caveats_block = ""
+
+    # 2026-12-08 用户：指南文章的广告放在「来源与参考」前面（提醒之后），按指南分类在 CMS 设。
+    gad = guide_page_ads_html(_guide_cat(str(guide["slug"])), lang)
+    if gad:
+        at = next((i for i, h in enumerate(sections_html) if h.startswith('<section class="gd-sec gd-appx"')),
+                  len(sections_html))
+        sections_html.insert(at, gad)
 
     # 2026-12-03：吸顶胶囊条改成导语下方一份不吸顶的「本文目录」（Medium 式），
     # 目录项用小节完整 H2，锚点不变，搜索结果的「跳至」链接也能直接取用。
@@ -7809,9 +8136,9 @@ def render_guides_index_page(today, lang: str, deals_by_id: dict | None = None, 
     </header>
 
     <ul class="gd-ix-list" id="gi-list" {al(*U['gi_aria'])}>
-      {''.join(cards)}
+      {''.join(gi_cards_with_ads(cards, lang, page))}
     </ul>
-    <ul class="gd-ix-list" id="gi-flt" {al(*U['gi_aria'])} hidden></ul>
+    <ul class="gd-ix-list" id="gi-flt" {al(*U['gi_aria'])} hidden></ul>{gi_ads_tpl(lang)}
     {pager}
 
     <nav class="gd-cta" aria-label="{e(ui('cat_aria'))}">
