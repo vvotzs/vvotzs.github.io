@@ -1280,8 +1280,8 @@ GUIDE_FREE_ESIM: dict = {
                     "id": "privjet-free-esim-1gb-74",
                     "value": ("1GB / 7 天", "1GB / 7 days"),
                     "gate": (
-                        "App 内领，手机号要真实号验号、不收虚拟号；每国每天限量。",
-                        "Real number needed to verify; daily quotas run out fast.",
+                        "先评价 App 传截图，审核后才发卡；真实号验号，每国每天限量。",
+                        "Store review screenshot first; real number; daily quotas.",
                     ),
                 },
                 {
@@ -1710,7 +1710,7 @@ GUIDE_FREE_ESIM: dict = {
             {
                 "id": "privjet-free-esim-1gb-74",
                 "value": ("1GB", "1GB"),
-                "gate": ("WhatsApp 验号，免绑卡", "WhatsApp check, no card"),
+                "gate": ("先评价 App，WhatsApp 验号", "App review, WhatsApp check"),
                 "life": ("7 天", "7 days"),
             },
             {
