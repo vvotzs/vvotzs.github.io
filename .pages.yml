@@ -78,11 +78,14 @@ content:
         options:
           placeholder: 搜索或选择条目
           values:
+            - { value: "codsim-checkin-free-esim", label: "[全球]CodSIM签到攒MB换eSIM：100MB/7天起，非注册即送 · codsim-checkin-free-esim" }
+            - { value: "maxlayer-100-credit-free", label: "[全球]Maxlayer Cloud新客$100额度：免绑卡，30天有效 · maxlayer-100-credit-free" }
             - { value: "docker-agentic-platform-250-sandbox-credit", label: "[全球]Docker新用户$250沙盒额度（平常$25，需绑卡） · docker-agentic-platform-250-sandbox-credit" }
             - { value: "fortytwo-deepseek-v4-1-flash-free", label: "[全球]Fortytwo免费调DeepSeek V4.1 Flash，100万上下文 · fortytwo-deepseek-v4-1-flash-free" }
             - { value: "surething-500-credits-free", label: "[全球]Surething送500积分：每月最多5天刷回150 · surething-500-credits-free" }
             - { value: "coarena-free-key-24-models", label: "[全球]Coarena免费Key：一个Key调24款模型 · coarena-free-key-24-models" }
             - { value: "glary-malware-hunter-pro-1year-free", label: "[全球]Glary Malware Hunter Pro免费1年（洛杉矶12/30截止） · glary-malware-hunter-pro-1year-free" }
+            - { value: "synthmaster-2-free-until-dec14", label: "[全球]SynthMaster 2合成器免费领（12/14截止） · synthmaster-2-free-until-dec14" }
             - { value: "youcom-api-100-credits", label: "[全球]You.com API注册送$100额度：免绑卡，最高$1,000创业额度 · youcom-api-100-credits" }
             - { value: "tencentcloud-openclaw-free-30d", label: "[中国区]腾讯云OpenClaw云服务器免费30天（日常¥90/月） · tencentcloud-openclaw-free-30d" }
             - { value: "aliyun-wanzhizhi-ai-site-15", label: "[中国区]阿里云万小智AI建站首月15元：送2000灵感值+1年.CN域名（日常¥30/月） · aliyun-wanzhizhi-ai-site-15" }
@@ -317,7 +320,7 @@ content:
             - { value: "ctexcel-uk-bf-half-6m", label: "[英区]CTExcel英国黑五半价：中英通22GB/月买6个月£29.70，含中国漫游（码CT… · ctexcel-uk-bf-half-6m" }
             - { value: "linemo-perplexity-pro-6m-free", label: "[日区]LINEMO×Perplexity Pro：回线用户前6个月免费，每月省¥2,950 · linemo-perplexity-pro-6m-free" }
             - { value: "uppcoder-free-spark-paas", label: "[全球]Uppcoder免费Spark层：容器自带编辑器/SSH/终端，无期限免绑卡（含Pos… · uppcoder-free-spark-paas" }
-            - { value: "privjet-free-esim-1gb-74", label: "[全球]PrivJet免费eSIM：每账号1GB/7天、74国可用（免绑卡，需WhatsApp… · privjet-free-esim-1gb-74" }
+            - { value: "privjet-free-esim-1gb-74", label: "[全球]PrivJet免费eSIM：每账号1GB/7天、74国可用（需先评价App，Whats… · privjet-free-esim-1gb-74" }
             - { value: "freeai-free-tokens-30k-daily", label: "[全球]Free.ai免费额度：注册每日3万Tokens、.edu每月50万（573款模型，免… · freeai-free-tokens-30k-daily" }
             - { value: "regolo-free-30-day-1m-tokens", label: "[全球]Regolo 30天免费：每天100万token全核心模型，免绑卡（欧盟机房/零留存） · regolo-free-30-day-1m-tokens" }
             - { value: "tokenrouter-free-model-route", label: "[全球]TokenRouter：DeepSeek V4.1 Flash输入输出$0免费 · tokenrouter-free-model-route" }

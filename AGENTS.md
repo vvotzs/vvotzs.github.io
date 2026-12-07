@@ -11,7 +11,8 @@ d/<id>/ · en/d/<id>/                每条优惠的中英独立详情页（含�
 category/<slug>/ · en/category/<slug>/  6 类目页（ai / crypto / bank / cloud / esim / software）
 archive/ · en/archive/              归档列表页（全部已结束条目，按截止时间倒序）
 about|privacy|disclosure/ · en/…    合规页（中英各一份）
-data/deals.json                     优惠数据（中文，12 项标准字段 + 资格/通信等扩展字段）
+content/deals/<id>.md               **条目的源文件**（2026-12-07 起全部 806+ 条都在这里，Pages CMS「条目」集合）：每次构建 md_deals.py 按文件覆盖 deals.json 同 id 的表单字段
+data/deals.json                     优惠数据（中文，12 项标准字段 + 资格/通信等扩展字段）；改标题/价值/正文/条件/步骤/风险/日期/资格/英文等表单字段请改 content/deals 的 md，直接改 json 会被下次构建冲回去；表单外字段（dedup_key、通信字段等）仍在 json 里改
 data/deals_en.json                  英文翻译，按 id 一一对应
 data/meta.json                      统计与最后更新时间
 data/sources.json                   信源分层调度表（P0/P1/P2，含暂停与手动源）；**只存本地 / 私有库 deals-kb，2026-12-02 起已 gitignore，不要提交、不要 git add -f**
@@ -23,6 +24,7 @@ assets/                             css / js / 本地品牌图标（48×48 WebP�
 ## 构建与发布
 
 ```bash
+python3 scripts/md_deals.py         # content/deals/*.md → deals.json / deals_en.json（先跑）
 python3 scripts/maintain_deals.py   # 去重、补 added_at、标状态、归档、写 meta 与 sitemap
 python3 scripts/build_site.py       # 生成全部页面；任一校验不过就构建失败
 python3 scripts/indexnow_submit.py # 按 sitemap 分片推 IndexNow（自动排除 /404.html 与临时文件）

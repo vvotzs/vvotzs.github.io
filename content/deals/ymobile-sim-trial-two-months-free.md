@@ -1,0 +1,51 @@
+---
+title: '[日区]ワイモバイルSIM/eSIM免费试用2个月：30GB/月+事务手续费0円'
+url: ymobile-sim-trial-two-months-free
+category: esim
+link: https://www.ymobile.jp/store/sp/sim_trial_202610/
+domain: ymobile.jp
+brand: Y!mobile
+value: 2 个月共 60GB + 手续费 3,850 円全免（约 $37）
+value_num: 37
+cost: 免费试用
+highlight: 线上申办 Simple 3 M（30GB/月），基本费第 2 个月之前 0 円、事务手续费 3,850 円也全免，解约无违约金；第 3 个月起 4,378 円/月；仅日本本地网络，不支持中国大陆漫游
+regions: '[日区] 日本本地号码与网络；需日本地址与本人确认，不支持大陆漫游数据'
+cn_usable: 'no'
+kyc_level: foreign_only
+identity_requirement: local_id
+residency_requirement: local_resident
+phone_requirement: local_number
+platform_requirement:
+- android
+- ios
+geo_restriction:
+- JP
+start: '2026-10-08'
+end: ''
+conditions: 从指定页面线上申办Simple 3 M纯SIM/eSIM（新规、MNP或号码转移）；需日本地址、本人确认证件与支付方式；同一名义仅1回线；用过旧版SIMトライアル或本特典者不可；第3个月自动按¥4,378/月计费；语音短信可漫游（SMS受信免费），新SIM-only契约头4个月不能用海外数据。
+steps:
+- 打开 Y!mobile 官方「2ヵ月目までSIM無料お試し」页面，点「SIMお試しを開始する」
+- 拍本人确认证件上传，填信用卡或账户转账信息
+- 选单纯 eSIM（最快 1 小时开通）或实体 SIM，完成开通手续
+- 第 2 个月结束前决定是否解约，解约免违约金
+risk: 首月按日折算，月底申请免费额度会缩水；第 3 个月自动扣 4,378 円/月，不主动解约会一直计费；同一名义只 1 条线；需要日本地址与证件，海外用户实际无法参加；eSIM 只能在日本网络使用，回国不可用、不支持中国大陆漫游。 日本运营商普遍有 eUICC EID 白名单，第三方实体卡多数要走客服登记；本条未查到该品牌逐条实测。
+source: Y!mobile 官方活动页与「2ヵ月目までSIM無料お試し」提供条件书（2026-11-21 核验，受付 2026-10-08 起、结束日未定）+ ケータイ Watch（2026-10-09）+ クポミル（2026-11-10）；2026-12-01 复核：Y!mobile 试用契约前 4 个月不能用海外数据，不标 cn_usable
+last_verified: '2026-12-01'
+verified: true
+draft: false
+title_en: '[Japan] Y!mobile SIM / eSIM two-month free trial: 30GB per month and a waived 3,850 yen setup fee'
+value_en: 60GB free
+highlight_en: Apply online for Simple 3 M at 30GB per month and the base fee is zero through the second month with the 3,850 yen setup fee also waived and no cancellation penalty; from month three it is 4,378 yen per month; Japan local network only, no mainland China roaming
+regions_en: '[JP] Japanese number and network; Japanese address and ID required, no data roaming in mainland China'
+conditions_en: Order Simple 3 M as SIM-only or eSIM-only from the designated page (new line, MNP or number transfer); Japanese address, ID and payment method; one line per person; anyone who used the old SIM Trial or this benefit is excluded; billing moves to ¥4,378 a month in month three; voice and SMS roam (incoming SMS free) but new SIM-only contracts cannot use overseas data in the first four months.
+risk_en: The first month is prorated, so applying late in the month shrinks the free allowance; from month three the 4,378 yen monthly fee is charged automatically unless you cancel; one line per name; a Japanese address and ID are required, so an overseas user cannot practically join; the eSIM works only on Japanese networks and does not support mainland China roaming. Japanese carriers generally run eUICC EID whitelists and most third-party cards need customer-service registration; no per-brand test was found for this one.
+body_en: 'Order Simple 3 M (30GB a month) on SIM only or eSIM only from the designated page: the ¥3,850 setup fee is waived, the base fee is ¥0 for two months from the first billing month, phone and BB service fees are reduced over the same period and cancelling costs nothing (even the ¥858 cancellation fee inside two months). From month three it is ¥4,378 a month, and the first month is prorated. eSIM activates online within an hour, physical SIMs post next day, and the offer cannot combine with referral campaigns that pay PayPay points.'
+steps_en:
+- Open Y!mobile's official two-month free trial page and click Start the SIM trial
+- Photograph and upload your identity document and enter credit card or bank transfer details
+- Choose eSIM for activation in as little as an hour or a physical SIM, and complete activation
+- Decide whether to cancel before the second month ends; cancellation is penalty free
+source_en: Y!mobile official campaign page and the two-month free trial terms (checked 21 November 2026, reception from 8 October 2026 with no end date) + K-tai Watch (9 October 2026) + Kupomiru (10 November 2026)
+brand_en: Y!mobile
+---
+从指定页面在线上商店申办纯SIM或纯eSIM的Simple 3 M（30GB/月），事务手续费¥3,850全免，基本费从计费开始月起2个月0円，电话与BB通用服务费同期按实际发生额减免，解约无违约金（2个月内连解除料¥858也免）。第3个月起恢复¥4,378/月，首月按日折算。eSIM线上开通最短1小时可用，物理SIM次日寄到。不能与给PayPay积分的介绍活动并用。

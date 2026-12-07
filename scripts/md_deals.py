@@ -54,7 +54,10 @@ def _real_date(text: str) -> bool:
 
 def _num(text: str) -> float:
     m = re.search(r"(\d[\d,]*(?:\.\d+)?)", text or "")
-    return float(m.group(1).replace(",", "")) if m else 0.0
+    if not m:
+        return 0
+    v = float(m.group(1).replace(",", ""))
+    return int(v) if v.is_integer() else v  # 20000 不写成 20000.0，免得回读产生无意义改动
 
 
 def _steps(v) -> list[str]:
@@ -110,13 +113,16 @@ def load_md_deals() -> list[tuple[dict, dict, dict]]:
         brand_text = _s(meta.get("brand"))
         value_num_text = _s(meta.get("value_num"))
         # “核验过”只认表单显式提交（填了核验日 / 勾了 verified）：手机每次保存不再无条件写 True
-        explicit_verified = _s(meta.get("verified")).lower() in ("true", "1", "yes") or bool(checked)
+        # 2026-12-07 全站导入：verified: false 显式写着的，填了核验日也不算核验过（老条目有 27 条是这样）
+        vflag = _s(meta.get("verified")).lower()
+        explicit_verified = vflag in ("true", "1", "yes") or (bool(checked) and vflag not in ("false", "0", "no"))
         today = today_local().isoformat()
         zh = {
             "id": did,
             "title": title,
             "brand": brand_text or (urlparse(url).hostname or "").removeprefix("www.").split(".")[0].title(),
-            "domain": (urlparse(url).hostname or "").removeprefix("www."),
+            # domain 是品牌官网主域（logo / 去重用），不一定等于链接所在站（链接可能是来源文章）
+            "domain": _s(meta.get("domain")) or (urlparse(url).hostname or "").removeprefix("www."),
             "category": cat,
             "value": value,
             "value_num": _num(value_num_text or value),
@@ -176,7 +182,10 @@ def load_md_deals() -> list[tuple[dict, dict, dict]]:
         # 表单没填英文来源时沿用已有译文里的 source：以前每天重建都把日期刷成今天，
         # 即使正文一个字没改也会产生一次提交（2026-12-06）。
         en["_source_auto"] = not _s(meta.get("source_en"))
-        if re.search(r"[\u3000-\u9fff\uff00-\uffef]", zh["brand"]):
+        if _s(meta.get("brand_en")):
+            en["brand_en"] = _s(meta.get("brand_en"))
+        elif re.search(r"[\u3000-\u9fff\uff00-\uffef]", zh["brand"]):
+            en["_brand_en_auto"] = True
             en["brand_en"] = (urlparse(url).hostname or "").removeprefix("www.").split(".")[0].title()
         out.append((zh, en, {"brand": bool(brand_text), "value_num": bool(value_num_text), "verified": explicit_verified}))
     return out
@@ -209,6 +218,11 @@ def main() -> int:
             # 同 id 已有条目：表单留空的字段不覆盖原值（步骤、推广链接、来源链接等），
             # 也不改 origin——否则手机上改一条老条目会冲掉数据、并跳过英文徽标检查（2026-12-06）
             # 2026-12-07 #6：origin 保留原值（新建时才是 phone），原有豁免不会因一次手机保存而丢
+            # 2026-12-07 全站导入：老条目的 domain 有的是主域（support.claude.com → claude.com），
+            # 链接仍在同一主域下就沿用原值，换了域名才按新链接改
+            old_dom, new_dom = cur.get("domain", ""), zh.get("domain", "")
+            if old_dom and (new_dom == old_dom or new_dom.endswith("." + old_dom)):
+                zh["domain"] = old_dom
             if cur.get("origin"):
                 zh["origin"] = cur["origin"]
             else:
@@ -235,6 +249,12 @@ def main() -> int:
         if en:
             source_auto = en.pop("_source_auto", False)
             cur_en = en_map.get(zh["id"], {})
+            if en.pop("_brand_en_auto", False) and zh["id"] in en_map:
+                # 老条目：没填英文品牌就沿用原值（原来没有就不加）
+                if cur_en.get("brand_en"):
+                    en["brand_en"] = cur_en["brand_en"]
+                else:
+                    en.pop("brand_en", None)
             if source_auto and cur_en.get("source"):
                 en["source"] = cur_en["source"]
             merged_en = {**cur_en, **en}
