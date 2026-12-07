@@ -179,16 +179,16 @@ CONSENT_REQUIRED = "1"
 # ------------------------------------------------ 站点身份（Google 站点名 / 图标）
 # Google 每个 hostname（域或子域）只认一个站点名，而且不支持子目录级：/en/ 是子目录，
 # 只能沿用根域的名字。所以两个首页共用同一个 WebSite 节点——@id 固定在根域 #website，
-# name 用中文主名，alternateName 依次给出英文名与其他写法，让 Google 自己挑。
+# name 用主名 BrickSub，alternateName 依次给出中文名与英文名，让 Google 自己挑。
 # /en/ 不再单独声明 "Deal Hunter" 版 WebSite（那会跟根域的站点名互相打架，
 # Google 打架时直接退回平台名 GitHub）。改主名只需要动这三行。
 SITE_WEB_ID = SITE_URL + "#website"
-# 2026-12-07 站长：站点名统一回中文主名「羊毛情报局」——全站 <title>、H1、og:site_name、页脚和
-# Organization 节点都是它，只有 JSON-LD 这一处写 BrickSub，Google 不会采用这个孤立信号。
-# 英文名 Deal Hunter 与域名写法 BrickSub 都作备用名，给搜英文名的人兜底。
-SITE_WEB_NAME = "羊毛情报局"
-# 备用名顺序有意义：Google 按顺序挑写得最像站点名的那个，英文名在前。
-SITE_WEB_ALT = ["Deal Hunter", "BrickSub"]
+# 2026-12-07 站长第二次拍板：主名改回 BrickSub（与域名一致）——JSON-LD 的 WebSite name 与
+# 全站 og:site_name（中英统一）都取这个常量；<title>、H1、页头 Logo、页脚与 Organization 仍用
+# 各自语言的内容名（羊毛情报局 / Deal Hunter），那些是内容不是站名字段。
+SITE_WEB_NAME = "BrickSub"
+# 备用名顺序有意义：Google 按顺序挑写得最像站点名的那个，中文名在前、英文名随后。
+SITE_WEB_ALT = ["羊毛情报局", "Deal Hunter"]
 
 
 def ld_json(obj, **kw) -> str:
@@ -3265,7 +3265,7 @@ def render_deal_page(deal: dict, en: dict, lang: str, today, en_map: dict, relat
 <link rel="alternate" hreflang="x-default" href="{deal_url(deal_id, 'zh')}">
 
 <meta property="og:type" content="article">
-<meta property="og:site_name" content="{site_name}">
+<meta property="og:site_name" content="{SITE_WEB_NAME}">
 <meta property="og:locale" content="{og_locale}">
 <meta property="og:locale:alternate" content="{og_locale_alt}">
 <meta property="og:title" content="{e(seo_title)}">
@@ -3920,7 +3920,7 @@ def render_legal_page(kind: str, lang: str, today) -> str:
 <link rel="alternate" hreflang="x-default" href="{SITE_URL + legal_path(kind, "zh")}">
 
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="{site_name}">
+<meta property="og:site_name" content="{SITE_WEB_NAME}">
 <meta property="og:locale" content="{"en_US" if is_en else "zh_CN"}">
 <meta property="og:locale:alternate" content="{"zh_CN" if is_en else "en_US"}">
 <meta property="og:title" content="{e(page["title"])}">
@@ -6078,7 +6078,7 @@ def render_category_page(
 <link rel="alternate" hreflang="x-default" href="{cat_url(slug, 'zh')}">
 
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="{site_name}">
+<meta property="og:site_name" content="{SITE_WEB_NAME}">
 <meta property="og:locale" content="{og_locale}">
 <meta property="og:locale:alternate" content="{og_locale_alt}">
 <meta property="og:title" content="{e(seo_title)}">
@@ -7067,7 +7067,7 @@ def render_guide_page(guide: dict, deals_by_id: dict, en_map: dict, today, lang:
 <link rel="alternate" hreflang="x-default" href="{guide_url(slug, 'zh')}">
 
 <meta property="og:type" content="article">
-<meta property="og:site_name" content="{site_name}">
+<meta property="og:site_name" content="{SITE_WEB_NAME}">
 <meta property="og:locale" content="{og_locale}">
 <meta property="og:locale:alternate" content="{og_locale_alt}">
 <meta property="og:title" content="{e(seo_title)}">
@@ -7615,7 +7615,7 @@ def render_prose_guide_page(guide: dict, deals_by_id: dict, en_map: dict, today,
 <link rel="alternate" hreflang="x-default" href="{guide_url(slug, 'zh')}">
 
 <meta property="og:type" content="article">
-<meta property="og:site_name" content="{site_name}">
+<meta property="og:site_name" content="{SITE_WEB_NAME}">
 <meta property="og:locale" content="{og_locale}">
 <meta property="og:locale:alternate" content="{og_locale_alt}">
 <meta property="og:title" content="{e(seo_title)}">
@@ -7898,7 +7898,7 @@ def render_guides_index_page(today, lang: str, deals_by_id: dict | None = None, 
 <link rel="canonical" href="{canon}">
 {gi_alt_links}
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="{site_name}">
+<meta property="og:site_name" content="{SITE_WEB_NAME}">
 <meta property="og:locale" content="{og_locale}">
 <meta property="og:locale:alternate" content="{og_locale_alt}">
 <meta property="og:title" content="{e(seo_title)}">
@@ -8151,7 +8151,7 @@ def render_archive_page(archived: list[dict], en_map: dict, today, lang: str) ->
 <link rel="alternate" hreflang="x-default" href="{archive_url('zh')}">
 
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="{site_name}">
+<meta property="og:site_name" content="{SITE_WEB_NAME}">
 <meta property="og:locale" content="{og_locale}">
 <meta property="og:locale:alternate" content="{og_locale_alt}">
 <meta property="og:title" content="{e(seo_title)}">
@@ -9594,7 +9594,7 @@ def main() -> None:
 <link rel="alternate" hreflang="x-default" href="{SITE_URL}">
 
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="{site_name}">
+<meta property="og:site_name" content="{SITE_WEB_NAME}">
 <meta property="og:locale" content="{og_locale}">
 <meta property="og:locale:alternate" content="{og_locale_alt}">
 <meta property="og:title" content="{og_title}">
@@ -10084,7 +10084,7 @@ def render_404_page(today) -> str:
 <meta name="theme-color" content="#FAF4EC">
 
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="羊毛情报局">
+<meta property="og:site_name" content="{SITE_WEB_NAME}">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:locale:alternate" content="en_US">
 <meta property="og:title" content="{e("页面走丢了 · 羊毛情报局")}">
