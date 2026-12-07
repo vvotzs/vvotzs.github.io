@@ -183,13 +183,28 @@ CONSENT_REQUIRED = "1"
 # /en/ 不再单独声明 "Deal Hunter" 版 WebSite（那会跟根域的站点名互相打架，
 # Google 打架时直接退回平台名 GitHub）。改主名只需要动这三行。
 SITE_WEB_ID = SITE_URL + "#website"
-# 2026-12-06 Jun：站点名改英文 BrickSub（与域名一致，中英设备都看得懂；Google 每个域名只认一个站点名）。
-# 中文页标题与 og:site_name 仍用「羊毛情报局」，作为备用名列出。
-SITE_WEB_NAME = "BrickSub"
-# 备用名只留英文名（2026-12-06）：搜索结果已回退显示成 bricksub.com，说明 Google 采用了原兜底项；
-# 「羊毛情报局 · 全球优惠情报」是带描述的写法，Google 不接受描述性站点名，反而拉低主名可信度。
-# 自定义域名后不会再回退成 GitHub，域名兜底不必写。
-SITE_WEB_ALT = ["羊毛情报局", "Deal Hunter"]
+# 2026-12-07 站长：站点名统一回中文主名「羊毛情报局」——全站 <title>、H1、og:site_name、页脚和
+# Organization 节点都是它，只有 JSON-LD 这一处写 BrickSub，Google 不会采用这个孤立信号。
+# 英文名 Deal Hunter 与域名写法 BrickSub 都作备用名，给搜英文名的人兜底。
+SITE_WEB_NAME = "羊毛情报局"
+# 备用名顺序有意义：Google 按顺序挑写得最像站点名的那个，英文名在前。
+SITE_WEB_ALT = ["Deal Hunter", "BrickSub"]
+
+
+def ld_json(obj, **kw) -> str:
+    r"""JSON-LD 序列化：json.dumps 之后把 < > & 转成 \u003c \u003e \u0026。
+
+    JSON 解析器读回来还是原字符，HTML 解析器却不会再把这些序列当标签。
+    以前只替换 "</"：标题里出现 "<!--<script" 时，<script> 会一直吞到页尾，
+    整页正文被吃进 JSON-LD → 白屏（构建 rc=0，2026-12-07 审计 N-P1-A）。
+    全站 8 处 JSON-LD 只从这一个函数出口，不要再单独 json.dumps。
+    """
+    return (
+        json.dumps(obj, ensure_ascii=False, **kw)
+        .replace("<", "\\u003c")
+        .replace(">", "\\u003e")
+        .replace("&", "\\u0026")
+    )
 
 # ------------------------------------------------ 首页瘦身（2026-11-21 第七轮定稿）
 # 分类区只内联按 S 分排序的前 N 条，其余全部交给分类目录页 /category/<slug>/ 承接；
@@ -3174,7 +3189,7 @@ def render_deal_page(deal: dict, en: dict, lang: str, today, en_map: dict, relat
             "articleSection": cat_plain,
         }
     )
-    jsonld = json.dumps(ld, ensure_ascii=False, indent=2).replace("</", "<\\/")
+    jsonld = ld_json(ld, indent=2)
 
     archive_html = ""
     if expired:
@@ -3845,7 +3860,7 @@ def render_legal_page(kind: str, lang: str, today) -> str:
         for heading, paras in page["sections"]
     )
 
-    ld = json.dumps(
+    ld = ld_json(
         [
             {
                 "@context": "https://schema.org",
@@ -3874,9 +3889,8 @@ def render_legal_page(kind: str, lang: str, today) -> str:
                 ],
             },
         ],
-        ensure_ascii=False,
         indent=2,
-    ).replace("</", "<\\/")
+    )
 
     return f"""<!DOCTYPE html>
 <html lang="{"en" if is_en else "zh-CN"}" data-lang="{"en" if is_en else "zh"}" data-today="{today.isoformat()}" data-consent-required="{CONSENT_REQUIRED}">
@@ -5986,7 +6000,7 @@ def render_category_page(
             {"@type": "ListItem", "position": i, "name": name, "url": deal_url(deal["id"], lang)}
         )
 
-    ld = json.dumps(
+    ld = ld_json(
         [
             {
                 "@context": "https://schema.org",
@@ -6025,9 +6039,8 @@ def render_category_page(
             },
             *faq_nodes,
         ],
-        ensure_ascii=False,
         indent=2,
-    ).replace("</", "<\\/")
+    )
 
     # 吸顶胶囊条的滚动同步只活在这一类页面（app.min.js 不上分类页），单独一个 ~1KB 的小脚本，
     # 没胶囊就不加载，首页与详情页一字节都不多背。
@@ -6939,7 +6952,7 @@ def render_guide_page(guide: dict, deals_by_id: dict, en_map: dict, today, lang:
         )
 
     # 文章结构化数据：Article + ItemList + 三级面包屑（首页 / eSIM 分类 / 本页）
-    ld = json.dumps(
+    ld = ld_json(
         [
             {
                 "@context": "https://schema.org",
@@ -6984,9 +6997,8 @@ def render_guide_page(guide: dict, deals_by_id: dict, en_map: dict, today, lang:
                 ],
             },
         ],
-        ensure_ascii=False,
         indent=2,
-    ).replace("</", "<\\/")
+    )
 
     # 2026-12-05 用户：来源只出现一处，作为文末附录「来源与参考」（灰色小标题，不加分隔线）。
     sources_block = (
@@ -7499,7 +7511,7 @@ def render_prose_guide_page(guide: dict, deals_by_id: dict, en_map: dict, today,
             "itemListElement": pl_items,
         })
 
-    ld = json.dumps(
+    ld = ld_json(
         [
             {
                 "@context": "https://schema.org",
@@ -7536,9 +7548,8 @@ def render_prose_guide_page(guide: dict, deals_by_id: dict, en_map: dict, today,
                 ],
             },
         ],
-        ensure_ascii=False,
         indent=2,
-    ).replace("</", "<\\/")
+    )
 
     jump_js = ""  # 目录不再吸顶，指南页不加载 jump.js
 
@@ -7797,7 +7808,7 @@ def render_guides_index_page(today, lang: str, deals_by_id: dict | None = None, 
     gi_btn, gi_modal = gi_search_parts(lang)
     gi_filter, gi_filter_js = gi_filter_parts(lang)
 
-    ld = json.dumps(
+    ld = ld_json(
         [
             {
                 "@context": "https://schema.org",
@@ -7831,9 +7842,8 @@ def render_guides_index_page(today, lang: str, deals_by_id: dict | None = None, 
                 "itemListElement": items,
             },
         ],
-        ensure_ascii=False,
         indent=2,
-    ).replace("</", "<\\/")
+    )
 
     return f"""<!DOCTYPE html>
 <html lang="{'en' if is_en else 'zh-CN'}" data-lang="{'en' if is_en else 'zh'}" data-today="{today.isoformat()}" data-consent-required="{CONSENT_REQUIRED}">
@@ -8044,7 +8054,7 @@ def render_archive_page(archived: list[dict], en_map: dict, today, lang: str) ->
             {"@type": "ListItem", "position": i, "name": name, "url": deal_url(deal["id"], lang)}
         )
 
-    ld = json.dumps(
+    ld = ld_json(
         [
             {
                 "@context": "https://schema.org",
@@ -8082,9 +8092,8 @@ def render_archive_page(archived: list[dict], en_map: dict, today, lang: str) ->
                 "itemListElement": items,
             },
         ],
-        ensure_ascii=False,
         indent=2,
-    ).replace("</", "<\\/")
+    )
 
     return f"""<!DOCTYPE html>
 <html lang="{'en' if is_en else 'zh-CN'}" data-lang="{'en' if is_en else 'zh'}" data-today="{today.isoformat()}" data-consent-required="{CONSENT_REQUIRED}">
@@ -8863,11 +8872,18 @@ def hold_back_broken(deals: list[dict], en_map: dict) -> tuple[list[dict], list[
     if held:
         print(f"  ! 本次整条暂停 {len(held)} 条（中英都不出，修好后下次构建自动恢复）：", file=sys.stderr)
         for deal, reason in held:
-            print(f"    · {str(deal.get('id') or '（无 id）')}：{reason}", file=sys.stderr)
+            did = str(deal.get("id") or "（无 id）")
+            print(f"    · {did}：{reason}", file=sys.stderr)
+            # Actions 注解：暂停以前只打普通日志，CI 全绿、没人看得见（2026-12-07 审计 N-P1-B）
+            print(f"::warning file=data/deals.json::条目 {did} 本次暂停（中英都不出，页面不下线更新）：{reason}",
+                  file=sys.stderr)
     if en_held:
         print(f"  ! 本次只发布中文详情页、暂停英文侧 {len(en_held)} 条（补齐英文后下次构建自动恢复）：", file=sys.stderr)
         for line in en_held:
             print("    · " + line, file=sys.stderr)
+            did, _, reason = line.partition("：")
+            print(f"::warning file=data/deals_en.json::条目 {did} 英文侧本次暂停（中文页照常在架）：{reason}",
+                  file=sys.stderr)
     return keep, zh_only, held
 
 
@@ -8928,6 +8944,8 @@ def main() -> None:
         for deal in moved:
             zh_only.append(deal)
             _EN_HELD.add(deal["id"])
+            print(f"::warning file=data/deals_en.json::条目 {deal['id']} 英文侧本次暂停（中文页照常在架）：英文 meta description 不合格",
+                  file=sys.stderr)
     if bad_desc_zh:
         moved = [d for d in deals + zh_only if d["id"] in bad_desc_zh]
         deals = [d for d in deals if d["id"] not in bad_desc_zh]
@@ -8935,6 +8953,8 @@ def main() -> None:
         for deal in moved:
             held.append((deal, "meta description 不合格（见上）"))
             _HELD_IDS.add(deal["id"])
+            print(f"::warning file=data/deals.json::条目 {deal['id']} 本次暂停（中英都不出）：中文 meta description 不合格",
+                  file=sys.stderr)
 
     # 熔断：一次构建暂停太多条（>20 条或 >10%）多半是系统性坏数据，
     # 宁可停站让人看见，也不要以 EXIT=0 发布一个几乎空的首页（比停站更隐蔽）
@@ -8963,6 +8983,13 @@ def main() -> None:
     load_votes_snapshot()
     active = [d for d in deals if d["status"] != "expired"]
     expired = [d for d in deals if d["status"] == "expired"]
+    # 顶栏状态胶囊按「已发布」计（2026-12-07 暂停可见批）：
+    #   · 整条暂停的条目中英都不出，deals 里已经剔掉，不该再算进行中；
+    #   · 只暂停英文侧的条目（zh_only）中文详情页仍在架，仍算进行中；
+    #   · 三个胶囊相加仍等于在这个站上能打开的条目数。
+    published = deals + zh_only
+    active_published = [d for d in published if d["status"] != "expired"]
+    expired_published = [d for d in published if d["status"] == "expired"]
     # 入库时在 deals.json 里的位置（仅用作同一时刻入库的条目之间的稳定次序）
     idx_of = {d["id"]: i for i, d in enumerate(deals)}
 
@@ -9185,10 +9212,13 @@ def main() -> None:
         # 以前 active 用的是「未过期」全量（含 expiring_soon），219+8+3=228 与 220 对不上。
         # 2026-12-05 审计 M6：顶栏「进行中」与分类页「N 条进行中」同一口径——含 7 天内即将截止的；
         # 「即将截止」胶囊是其中的子集（hint 写明「含」）。
-        "active": len(active),
-        "expiring": len(closing_pool),
-        "expired": len(expired),
-        "total": len(deals),
+        "active": len(active_published),
+        "expiring": len([
+            d for d in active_published
+            if parse_date(d.get("end", "")) and 0 <= (parse_date(d["end"]) - today).days <= EXPIRING_DAYS
+        ]),
+        "expired": len(expired_published),
+        "total": len(published),
     }
 
     # en_map 已在 main 开头读过一次并剔除孤儿键（#2），这里直接用，不再重读第二份
@@ -9469,7 +9499,7 @@ def main() -> None:
                 "itemListElement": item_list,
             }
         )
-        jsonld = json.dumps(ld_nodes, ensure_ascii=False, indent=2).replace("</", "<\\/")
+        jsonld = ld_json(ld_nodes, indent=2)
 
         def pht(key: str) -> str:
             """placeholder 只能是一个字符串：按当前页面语言取。"""

@@ -1220,14 +1220,23 @@
   }, { passive: true });
   window.addEventListener("resize", function () { syncNav(); }, { passive: true });
 
-  /* 跳到某个分区前，先把这个分区本身排出来（未排的分区第 2 页起还没生成、翻页条也藏着）：
-     否则落地之后才补排，翻页条一出现、轨道一涨到「最高那一页」，目标就在手指底下
-     往下滑十几像素。其余分区交给滚动手势/IntersectionObserver：平滑滚动时它们是在
-     屏幕外悄悄排好的，实测没有可见位移；「减少动态效果」的瞬移最多 0.04 CLS，
-     而且落在点击手势的 500 ms 归因窗口里，不计入 CLS。 */
+  /* 跳到某个分区前，把它**以及它上面的**还没排的分区全部先排出来（未排的分区第 2 页起
+     还没生成、翻页条也藏着）：否则浏览器按「还没分页」的版面算好锚点位置，随后平滑滚动
+     经过上面那几个分区时它们一个个被排短，目标位置跟着上移，落地就偏低。
+     （2026-12-07：首页点侧栏 eSIM 落到 -553px、高亮跳到归档，中英都复现。）
+     其余分区仍交给 scroll 手势 / IntersectionObserver：排与不排本来就在滚过去的路上发生，
+     现在只是把「目标上方」那几个提前到点击时排，视觉上没有区别。 */
   function paintUpTo(id) {
     var sec = id && document.getElementById(id);
-    if (sec) ensurePaged(sec);
+    if (!sec) return sec;
+    var target = sec.closest ? (sec.closest(".module") || sec) : sec;
+    var found = false;
+    for (var i = 0; i < modules.length; i++) {
+      var m = modules[i];
+      if (!m.paged) paintModule(m);
+      if (m.el === target) { found = true; break; }
+    }
+    if (!found) ensurePaged(sec);   /* 不在 modules 里的节点（非 .module）照旧只排它自己 */
     return sec;
   }
 

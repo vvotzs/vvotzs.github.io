@@ -81,11 +81,13 @@ def load_md_deals() -> list[tuple[dict, dict, dict]]:
         cat = _s(meta.get("category"))
         url = _s(meta.get("link"))
         if not (ID_RE.match(did) and title and cat in CATS and http_url(url)):
-            print(f"! 跳过 {p.name}：网址名 / 标题 / 分类 / 官网链接 缺失或不合法", file=sys.stderr)
+            print(f"::warning file=content/deals/{p.name}::跳过 {p.name}：网址名 / 标题 / 分类 / 官网链接 缺失或不合法（未并入数据）",
+                  file=sys.stderr)
             continue
         miss = [k for k in NEED if not _s(meta.get(k))] + ([] if body.strip() else ["body"])
         if miss or _s(meta.get("cost")) not in COSTS:
-            print(f"! 跳过 {p.name}：缺 {miss} 或成本门槛不在选项内（{_s(meta.get('cost'))}）", file=sys.stderr)
+            print(f"::warning file=content/deals/{p.name}::跳过 {p.name}：缺 {miss} 或成本门槛不在选项内（{_s(meta.get('cost'))}）（未并入数据）",
+                  file=sys.stderr)
             continue
         # 并入前先按 build_site.validate 的同一套规则查（2026-12-07 停站护栏批 #3）：
         # 这类数据一旦并进 deals.json，下一次构建就整站停更，而编辑在 CMS 里看不到任何提示。
@@ -101,7 +103,8 @@ def load_md_deals() -> list[tuple[dict, dict, dict]]:
             if raw and not http_url(raw):
                 problems.append(f"{label}不是 http(s) 链接（{raw[:40]}）")
         if problems:
-            print(f"! 跳过 {p.name}（未并入数据）：" + "；".join(problems), file=sys.stderr)
+            print(f"::warning file=content/deals/{p.name}::跳过 {p.name}（未并入数据）：" + "；".join(problems),
+                  file=sys.stderr)
             continue
         value = _s(meta.get("value"))
         brand_text = _s(meta.get("brand"))

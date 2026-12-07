@@ -351,7 +351,7 @@ def load_one(path: Path, deals: dict[str, dict]) -> dict | None:
         return None
     title = _s(meta.get("title"))
     if not title or not body.strip():
-        print(f"  ! 跳过 {path.name}：缺标题或正文")
+        print(f"::warning file=content/guides/{path.name}::跳过 {path.name}：缺少标题或正文（本篇本次不上线）")
         return None
     cat = _s(meta.get("category")).lower()
     cat = cat if cat in CATS else "ai"

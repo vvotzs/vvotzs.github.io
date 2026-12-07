@@ -40,8 +40,8 @@ BREADCRUMB_PREFIX = "https://bricksub.com/"
 # 站点名（Google SERP 的站点名）：只在根首页声明一个 WebSite 节点，@id 固定；其余页面只能引用。
 # 与 build_site.py 的 SITE_WEB_ID / SITE_WEB_NAME / SITE_WEB_ALT 保持一致，改动两边一起改。
 WEB_ID = BREADCRUMB_PREFIX + "#website"
-WEB_NAME = "BrickSub"
-WEB_ALT = ("羊毛情报局", "Deal Hunter")
+WEB_NAME = "羊毛情报局"
+WEB_ALT = ("Deal Hunter", "BrickSub")
 
 _LD_RE = re.compile(
     r'<script type="application/ld\+json">(.*?)</script>', re.S
@@ -287,6 +287,13 @@ def check_jsonld(
         if not blocks:
             errors.append(f"{rel}：没有任何 application/ld+json")
             continue
+        # JSON-LD 原文不许出现未转义的 "<"：标题里的 "<!--<script" 会让 <script> 吞到页尾，
+        # 整页正文被吃进 JSON-LD → 白屏（build_site.ld_json 统一转成 \u003c，2026-12-07 N-P1-A）。
+        for i, raw in enumerate(blocks, start=1):
+            if "<" in raw:
+                errors.append(
+                    f"{rel} 第 {i} 段 JSON-LD 原文含未转义的 <（会吞掉后续 DOM，应走 build_site.ld_json）"
+                )
         objects: list[dict] = []
         for i, raw in enumerate(blocks, start=1):
             try:
@@ -496,7 +503,7 @@ def main() -> None:
     print(
         f"JSON-LD 全部合法：{total} 个详情页（WebPage + Article + Breadcrumb，无 HowTo/Product/Offer）、{cats} 个分类目录页、"
         f"{guides} 个常青指南页（Article + Breadcrumb）、2 个指南汇总页（CollectionPage + ItemList）、"
-        f"2 个归档列表页、2 个首页（站点名 BrickSub（备用 羊毛情报局 / Deal Hunter） 由根域唯一 WebSite 节点承担）"
+        f"2 个归档列表页、2 个首页（站点名 羊毛情报局（备用 Deal Hunter / BrickSub） 由根域唯一 WebSite 节点承担）"
     )
 
 
