@@ -118,6 +118,7 @@ from i18n import (  # noqa: E402
     GUIDE_WORKSPACE_TR_DOMAIN,
     GUIDE_CLOUD_FREE_COMPARE,
     GUIDE_WINXDVD_XMAS,
+    GUIDE_POVNOMAD_XMAS,
     GUIDE_MAKEFUN_EARNINGS,
     GUIDE_WAJO_OG_FO,
     GUIDE_ESIM_PDP_AUTH,
@@ -5601,7 +5602,7 @@ def order_category_deals(deals: list[dict], slug: str, today=None) -> list[dict]
 # 2026-12-03 晚：一份分类可以挂多篇（eSIM / bank 同时挂两篇 TopCashback 提醒卡），
 # 所以值统一写成列表（顺序即页面上从上到下的顺序）。
 CAT_GUIDE_SLUGS = {
-    "esim": ("free-esim-trials", "topcashback-lyca-mobile-us", "topcashback-lebara-uk-esim", "topcashback-asda-mobile-uk-esim", "esim-pdp-authentication-failure", "fix-esim-activation-errors-3-8-timeout", "free-test-esim-qr-codes"),
+    "esim": ("povnomad-advent-calendar", "free-esim-trials", "topcashback-lyca-mobile-us", "topcashback-lebara-uk-esim", "topcashback-asda-mobile-uk-esim", "esim-pdp-authentication-failure", "fix-esim-activation-errors-3-8-timeout", "free-test-esim-qr-codes"),
     "bank": ("change-wise-wisetag", "maya-referral-dito", "sendwave-uk-maya-first-transfer", "topcashback-lyca-mobile-us", "topcashback-lebara-uk-esim", "topcashback-asda-mobile-uk-esim", "wise-account-deactivated", "topcashback-missing-cashback-claim"),
     "ai": ("free-ai-api-credits", "opencode-free-models", "google-ai-plan-api-credits", "ai-startup-credits", "wajo-og-fo-invite", "chatgpt-subscription-api-credits", "google-ai-region-not-available", "reset-gemini-app-history", "claude-code-usage-limits"),
     "cloud": ("google-workspace-turkey-domain", "alwaysdata-free-plan", "cloud-free-tier-comparison"),
@@ -5625,6 +5626,7 @@ GUIDES = {
     "google-ai-plan-api-credits": GUIDE_GOOGLE_AI_PLAN_CREDITS,
     "ai-startup-credits": GUIDE_AI_STARTUP_CREDITS,
     "winxdvd-christmas-giveaway": GUIDE_WINXDVD_XMAS,
+    "povnomad-advent-calendar": GUIDE_POVNOMAD_XMAS,
     "makefun-real-earnings": GUIDE_MAKEFUN_EARNINGS,
     "wajo-og-fo-invite": GUIDE_WAJO_OG_FO,
     "esim-pdp-authentication-failure": GUIDE_ESIM_PDP_AUTH,
@@ -7363,6 +7365,18 @@ def render_prose_guide_page(guide: dict, deals_by_id: dict, en_map: dict, today,
     # 2026-12-05 用户：目录改 <details>，手机默认收起、桌面展开（gd_toc_html）
     jump_html = gd_toc_html(_gd(guide["jump_aria"], is_en), jump_items, is_en)
 
+    # 限时指南的收尾（2026-12-07 POVNOMAD 圣诞抽奖）：指南自己写 end，过了最后一天，每日重建
+    # 自动在正文顶上挂一条「活动已结束」提示（复用 .gd-tip 组件与 warning 配色，不动版式）；
+    # 替代入口由「站内相关」里那张条目卡承担。没有 end 的指南输出与以前逐字节相同。
+    ended_html = ""
+    end_iso = str(guide.get("end") or "")
+    if end_iso and guide.get("ended_t") and today > parse_date(end_iso):
+        ended_html = (
+            f'<div class="gd-tip is-warn">{icon("warn", "gd-tip-i")}'
+            f'<div class="gd-tip-b"><b>{e(_gd(guide["ended_t"], is_en))}</b>'
+            f'<p>{_gd_inline(_gd(guide["ended_b"], is_en))}</p></div></div>'
+        )
+
     # 页底 CTA 的详情页入口：取正文里第一张 deal 链接卡，没有就退回分类页。
     cta_deal = next(
         (it["id"] for sec in guide["sections"] for b in sec["blocks"]
@@ -7550,6 +7564,7 @@ def render_prose_guide_page(guide: dict, deals_by_id: dict, en_map: dict, today,
     </header>
 
     {jump_html}
+    {ended_html}
     {''.join(sections_html)}
     {caveats_block}
 
