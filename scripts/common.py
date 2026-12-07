@@ -113,6 +113,17 @@ from md_guides import load_md_guides, md_guide_slugs  # noqa: E402
 GUIDE_SLUGS = md_guide_slugs(GUIDE_ORDER) + tuple(s for s in GUIDE_ORDER if s in load_md_guides())
 
 
+def guide_has_zh(slug: str) -> bool:
+    """发布语言选「只英文」的指南不出中文页（/guides/<slug>/、中文合集 / 分类 / 详情页入口、sitemap 都不列）。"""
+    g = load_md_guides().get(slug)
+    return not (g and g.get("en_only"))
+
+
+def guide_in(slug: str, lang: str) -> bool:
+    """这篇指南有没有 lang 这一版页面。"""
+    return guide_has_en(slug) if lang == "en" else guide_has_zh(slug)
+
+
 def guide_has_en(slug: str) -> bool:
     """Markdown 指南没写英文版时只出中文页（不生成 /en/guides/<slug>/，sitemap 与 hreflang 也不列）。"""
     g = load_md_guides().get(slug)
@@ -240,7 +251,7 @@ def _sitemap_groups(deals: list[dict], today_iso: str, zh_only: set[str] | froze
     # 合集分页 /guides/page/N/（index, follow + 自指 canonical，2026-12-05 审计 L1 补进 sitemap）；
     # hreflang 只在对方语言也有同一页时才写，与页面 <head> 一致
     n_pages = {
-        "zh": max(1, -(-len(GUIDE_SLUGS) // GUIDES_PER_PAGE)),
+        "zh": max(1, -(-sum(1 for s in GUIDE_SLUGS if guide_has_zh(s)) // GUIDES_PER_PAGE)),
         "en": max(1, -(-sum(1 for s in GUIDE_SLUGS if guide_has_en(s)) // GUIDES_PER_PAGE)),
     }
     for n in range(2, max(n_pages.values()) + 1):
@@ -258,6 +269,10 @@ def _sitemap_groups(deals: list[dict], today_iso: str, zh_only: set[str] | froze
         zh_url, en_url = guide_url(slug, "zh"), guide_url(slug, "en")
         alts = [("zh-CN", zh_url), ("en", en_url), ("x-default", en_url)]
         g_last = guide_mods.get(slug, today_iso)
+        if not guide_has_zh(slug):  # 只英文
+            alts = [("en", en_url), ("x-default", en_url)]
+            groups.append([{"loc": en_url, "alts": alts, "lastmod": g_last, "freq": "monthly", "prio": "0.7"}])
+            continue
         if not guide_has_en(slug):
             alts = [("zh-CN", zh_url), ("x-default", zh_url)]
             groups.append([{"loc": zh_url, "alts": alts, "lastmod": g_last, "freq": "monthly", "prio": "0.8"}])

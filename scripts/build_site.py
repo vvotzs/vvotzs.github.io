@@ -63,6 +63,8 @@ from common import (  # noqa: E402
     GUIDE_ORDER,
     GUIDE_SLUGS,
     guide_has_en,
+    guide_has_zh,
+    guide_in,
     load_md_guides,
     md_guide_slugs,
     GUIDES_DIR,
@@ -5641,7 +5643,7 @@ def cat_guide_card(lang: str, slug: str) -> str:
     html = []
     for guide_slug in CAT_GUIDE_SLUGS.get(slug, ()):
         guide = GUIDES.get(guide_slug)
-        if not guide or (is_en and not guide_has_en(guide_slug)):
+        if not guide or not guide_in(guide_slug, lang):
             continue
         card = guide["card"]
         kicker = card["kicker"][1] if is_en else card["kicker"][0]
@@ -5930,7 +5932,7 @@ def deal_guide_cards(deal_id: str, lang: str, deal: dict | None = None, today=No
     is_en = lang == "en"
     cards = []
     for guide_slug in slugs:
-        if is_en and not guide_has_en(guide_slug):
+        if not guide_in(guide_slug, lang):
             continue
         guide = GUIDES[guide_slug]
         card = guide["card"]
@@ -6591,7 +6593,7 @@ def gi_ordered(lang: str) -> list[str]:
     order = {s: n for n, s in enumerate(GUIDE_SLUGS)}
     md = set(md_guide_slugs(GUIDE_ORDER))  # 不在 GUIDE_ORDER 里的新文章：同日内排在原 30 篇前面
     return sorted(
-        (s for s in GUIDE_SLUGS if not is_en or guide_has_en(s)),
+        (s for s in GUIDE_SLUGS if guide_in(s, lang)),
         key=lambda s: (gd_published(s), s in md, -order[s] if s in md else order[s]),
         reverse=True,
     )
@@ -7003,6 +7005,9 @@ def _gd_block_html(block: dict, is_en: bool, lang: str, need_deal) -> str:
                 href = "/" + deal_path(deal["id"], lang)
             elif it["kind"] == "guide":
                 # 指南之间互链（2026-12-03）：美区那篇与英区那篇要能互相跳。
+                # 对方这个语言没有页面（只中文 / 只英文 / 文件不在）就不出这一张，免得链到 404（2026-12-07）
+                if str(it["slug"]) not in GUIDES or not guide_in(str(it["slug"]), lang):
+                    continue
                 href = "/" + guide_path(str(it["slug"]), lang)
             else:
                 href = "/" + cat_path(it["slug"], lang)
@@ -7138,9 +7143,13 @@ def render_prose_guide_page(guide: dict, deals_by_id: dict, en_map: dict, today,
     other = "zh" if is_en else "en"
     switch_href = "/" + guide_path(slug, other)
     has_en = guide_has_en(slug)
+    has_zh = guide_has_zh(slug)
     if not has_en:
         # 只有中文的 Markdown 指南：没有英文页可切，切换按钮去英文版指南汇总页
         switch_href = "/en/guides/"
+    if not has_zh:
+        # 只有英文（发布语言选「只英文」）：切换按钮去中文版指南汇总页
+        switch_href = "/guides/"
     switch_lang = "zh-CN" if is_en else "en"
     switch_aria = ui("gd_switch_aria_zh") if is_en else ui("gd_switch_aria")
     og_image, og_ver = guide_og_image(slug, is_en)
@@ -7361,7 +7370,7 @@ def render_prose_guide_page(guide: dict, deals_by_id: dict, en_map: dict, today,
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="theme-color" content="#FAF4EC">
 <link rel="canonical" href="{canon}">
-<link rel="alternate" hreflang="zh-CN" href="{guide_url(slug, 'zh')}">
+{f'<link rel="alternate" hreflang="zh-CN" href="{guide_url(slug, "zh")}">' if has_zh else ''}
 {f'<link rel="alternate" hreflang="en" href="{guide_url(slug, "en")}">' if has_en else ''}
 <link rel="alternate" hreflang="x-default" href="{guide_url(slug, 'en') if has_en else guide_url(slug, 'zh')}">
 
@@ -7505,7 +7514,7 @@ def gi_pager(cur: int, total: int, lang: str) -> str:
 
 
 def gi_total_pages(lang: str) -> int:
-    n = sum(1 for s in GUIDE_SLUGS if lang != "en" or guide_has_en(s))
+    n = sum(1 for s in GUIDE_SLUGS if guide_in(s, lang))
     return max(1, -(-n // GI_PER_PAGE))
 
 
@@ -7770,7 +7779,7 @@ def write_guide_pages(deals: list[dict], en_map: dict, today) -> int:
             raise SystemExit(f"GUIDE_SLUGS 里的 {slug} 在 content/guides 中找不到")
         render = render_prose_guide_page  # 全部指南同一套文章式版式（2026-12-07）
         for lang, base in (("zh", GUIDES_DIR), ("en", GUIDES_DIR_EN)):
-            if lang == "en" and not guide_has_en(slug):
+            if not guide_in(slug, lang):
                 continue
             out = base / slug / "index.html"
             out.parent.mkdir(parents=True, exist_ok=True)
@@ -8447,7 +8456,7 @@ def check_page_descriptions() -> None:
     pages = [OUT, EN_OUT, ARCHIVE_DIR / "index.html", ARCHIVE_DIR_EN / "index.html",
              GUIDES_DIR / "index.html", GUIDES_DIR_EN / "index.html"]
     pages += sorted(CATEGORY_DIR.glob("*/index.html")) + sorted(CATEGORY_DIR_EN.glob("*/index.html"))
-    pages += [GUIDES_DIR / s / "index.html" for s in GUIDE_SLUGS]
+    pages += [GUIDES_DIR / s / "index.html" for s in GUIDE_SLUGS if guide_has_zh(s)]
     pages += [GUIDES_DIR_EN / s / "index.html" for s in GUIDE_SLUGS if guide_has_en(s)]
     pages += [ROOT / k / "index.html" for k in LEGAL_PAGES]
     pages += [ROOT / "en" / k / "index.html" for k in LEGAL_PAGES]
@@ -8645,6 +8654,11 @@ def hold_back_broken(deals: list[dict], en_map: dict) -> tuple[list[dict], list[
         if problems:
             held.append((deal, "；".join(problems)))
             _HELD_IDS.add(did)
+            continue
+        if deal.get("lang") == "zh":
+            # 发布语言选了「只中文」（content/deals 表单，2026-12-07）：只出中文详情页，英文侧不出、不进英文列表 / sitemap
+            _EN_HELD.add(did)
+            zh_only.append(deal)
             continue
         en = en_map.get(did)
         reason = ""

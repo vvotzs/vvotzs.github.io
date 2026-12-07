@@ -32,9 +32,8 @@ content:
         order: desc
     fields:
       - name: title
-        label: 标题（页面 H1 和搜索标题，建议 30 字内）
+        label: 标题（页面 H1 和搜索标题，建议 30 字内；发布语言选「只英文」时可留空）
         type: string
-        required: true
       - name: url
         label: 网址名（只用英文小写、数字和 -，例：wise-card-guide，发布后别改）
         type: string
@@ -45,6 +44,15 @@ content:
       - name: description
         label: 描述（搜索结果里的那段话，120–156 字；不要写日期；不填就取正文第一段）
         type: text
+      - name: lang
+        label: 发布语言（中英都发 / 只发中文 / 只发英文；只发英文时填下面的 EN 字段即可）
+        type: select
+        default: both
+        options:
+          values:
+            - { value: both, label: 中英 }
+            - { value: zh, label: 只中文 }
+            - { value: en, label: 只英文 }
       - name: category
         label: 分类
         type: select
@@ -816,6 +824,14 @@ content:
             - { value: bank, label: 海外卡与汇款 }
             - { value: software, label: 软件 }
             - { value: crypto, label: 加密货币 }
+      - name: lang
+        label: 发布语言（中英都发 / 只发中文；只中文不用填英文字段。条目暂不支持只发英文）
+        type: select
+        default: both
+        options:
+          values:
+            - { value: both, label: 中英 }
+            - { value: zh, label: 只中文 }
       - name: link
         label: 官网 / 活动页链接
         type: string

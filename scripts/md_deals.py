@@ -14,6 +14,9 @@ daily-rebuild 工作流先跑本脚本把它并入 data/deals.json，再走 main
 - 英文：英文页不允许出现中文，英文字段（标题、价值、亮点、地区、介绍、条件、步骤、风险）没写齐的条目先不并入，
   等补齐（Jun 自己写或交给 Hark 补）后下次重建自动上线。
 - 新条目插到列表最前（新收录排序看 added_at，不看下标）。
+- 发布语言 lang（2026-12-07）：both 中英（默认，英文没写齐照上面的规则先不并入）/ zh 只中文——
+  不要求英文，deals.json 里记 lang: zh，build_site 只出中文详情页、不进英文列表与英文 sitemap。
+  只英文（en）条目暂不支持：deals.json 以中文为主，整套中文页面都要改，选了会跳过并告警。
 """
 from __future__ import annotations
 
@@ -169,6 +172,17 @@ def load_md_deals() -> list[tuple[dict, dict, dict]]:
         geo = [x.upper() for x in (_s(v) for v in (meta.get("geo_restriction") or [])) if re.match(r"^-?[A-Za-z]{2,6}$", x)]
         if geo:
             zh["geo_restriction"] = geo
+        lang = _s(meta.get("lang")).lower() or "both"
+        if lang == "en":
+            print(f"::warning file=content/deals/{p.name}::跳过 {p.name}：条目暂不支持「只英文」发布（未并入数据），"
+                  "请改成中英或只中文", file=sys.stderr)
+            continue
+        if lang == "zh":
+            # 只中文：不要求、也不并入英文字段
+            zh["lang"] = "zh"
+            out.append((zh, {}, {"brand": bool(brand_text), "value_num": bool(value_num_text),
+                                 "verified": explicit_verified, "lang": "zh"}))
+            continue
         en = {k: _s(meta.get(k + "_en")) for k in ("title", "highlight", "value", "conditions", "regions", "risk")}
         en["content"] = _s(meta.get("body_en"))
         en["steps"] = _steps(meta.get("steps_en"))
@@ -187,7 +201,8 @@ def load_md_deals() -> list[tuple[dict, dict, dict]]:
         elif re.search(r"[\u3000-\u9fff\uff00-\uffef]", zh["brand"]):
             en["_brand_en_auto"] = True
             en["brand_en"] = (urlparse(url).hostname or "").removeprefix("www.").split(".")[0].title()
-        out.append((zh, en, {"brand": bool(brand_text), "value_num": bool(value_num_text), "verified": explicit_verified}))
+        out.append((zh, en, {"brand": bool(brand_text), "value_num": bool(value_num_text), "verified": explicit_verified,
+                             "lang": "both"}))
     return out
 
 
@@ -243,6 +258,8 @@ def main() -> int:
             if zh.pop("source_url_auto", False):
                 zh.pop("source_url", None)
             zh = {k: v for k, v in zh.items() if v not in ("", [], None)}
+            if form["lang"] != "zh":
+                cur.pop("lang", None)  # 改回中英：去掉只中文标记
             cur.update(zh)
             if json.dumps(cur, ensure_ascii=False, sort_keys=True) != before:
                 updated += 1

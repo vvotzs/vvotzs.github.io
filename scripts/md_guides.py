@@ -434,6 +434,17 @@ def load_one(path: Path, deals: dict[str, dict]) -> dict | None:
         return None
     if str(meta.get("draft")).lower() in ("true", "1", "yes"):
         return None
+    # 发布语言（2026-12-07，Pages CMS 表单「发布语言」）：both 中英（默认）/ zh 只中文 / en 只英文。
+    lang = _s(meta.get("lang")).lower() or "both"
+    lang = lang if lang in ("both", "zh", "en") else "both"
+    if lang == "en":
+        # 只英文：英文字段顶到中文位上解析（中文页不生成，这些值只为结构齐全），英文缺了就本篇不上线
+        if not (_s(meta.get("title_en")) and _s(meta.get("body_en"))):
+            _ann(f"content/guides/{path.name}", f"跳过 {path.name}：发布语言是只英文，但英文标题或英文正文没写（本篇本次不上线）")
+            return None
+        for k in ("title", "description", "kicker", "crumb", "seo_title", "topic", "card_title", "card_desc", "read_note"):
+            meta[k] = meta.get(f"{k}_en") or ""
+        body = _s(meta.get("body_en"))
     title = _s(meta.get("title"))
     if not title or not body.strip():
         _ann(f"content/guides/{path.name}", f"跳过 {path.name}：缺少标题或正文（本篇本次不上线）")
@@ -471,12 +482,12 @@ def load_one(path: Path, deals: dict[str, dict]) -> dict | None:
 
     body_en = _s(meta.get("body_en"))
     title_en = _s(meta.get("title_en"))
-    zh_only = not (body_en and title_en)
+    zh_only = lang == "zh" or not (body_en and title_en)
 
     lead, secs = _sections(body)
     lead_en, secs_en = _sections(body_en) if not zh_only else ("", [])
     deal_ids = set(deals)
-    if not zh_only and not _same_shape(lead, secs, lead_en, secs_en, deal_ids):
+    if not zh_only and lang != "en" and not _same_shape(lead, secs, lead_en, secs_en, deal_ids):
         # 英文结构和中文对不上时，按块对齐会把中文原文填进英文页，check_en_pages 随即让整站构建失败。
         # 照 md_deals 的做法：英文没写齐先不出 /en/ 页，中文照常上线，补齐后下次重建自动生成（2026-12-06）。
         print(f"  ! {path.name}：英文正文的小节 / 段落 / 列表条数和中文对不上，本次只出中文页")
@@ -492,7 +503,7 @@ def load_one(path: Path, deals: dict[str, dict]) -> dict | None:
     for idx, (h2, lines) in enumerate(secs, start=1):
         en_lines = secs_en[idx - 1][1] if not zh_only and idx - 1 < len(secs_en) else None
         en_h2 = secs_en[idx - 1][0] if en_lines is not None else None
-        zh_blocks = _blocks(lines, lambda t: (t, t), deal_ids)
+        zh_blocks = _blocks(lines, lambda t: (t, t), deal_ids, en=lang == "en")
         if en_lines is not None:
             en_blocks = _blocks(en_lines, lambda t: (t, t), deal_ids, en=True)
             zh_blocks = _merge(zh_blocks, en_blocks)
@@ -555,6 +566,7 @@ def load_one(path: Path, deals: dict[str, dict]) -> dict | None:
         "slug": slug,
         "source": "md",
         "zh_only": zh_only,
+        "en_only": lang == "en",
         "topic": P(topic or CAT_ZH[cat], topic_en or CAT_EN[cat]),
         "layout": "prose",
         "cat": cat,
