@@ -2423,10 +2423,8 @@ def card(deal: dict, en: dict, today) -> str:
         f'<span class="{value_cls}">{bi(e(badge_zh), e(badge_en))}</span>'
         if (badge_zh or badge_en) else ""
     )
-    aff_html = (
-        f'<span class="aff-tag" {tt(*U["aff_badge_full"])}>{ui("aff_badge")}</span>'
-        if aff else ""
-    )
+    # 2026-12-07 Jun：首页卡片第 2 行只留「费用胶囊 + 亮点」。大陆可用 / aff / caution_badge
+    # 不再挂在首页卡片上（详情页、分类页照旧显示；推广链接仍带 rel=sponsored）。
 
     # 展开后才看得到的详情面板不进首屏 DOM：一张卡 60+ 个节点，178 张就是 1.1 万个，
     # 首页 18k 的节点数大半出自这里。放进 <template class="d-tpl">：template 的 content
@@ -2444,7 +2442,7 @@ def card(deal: dict, en: dict, today) -> str:
           <h3>{title_html}</h3>
           <div class="vcol">{go_html}{badge_html}</div>
         </div>
-        <p class="row2"><span class="tag {cost_cls}">{bi(e(cost), e(COST_EN.get(cost, cost)))}</span>{cn_badge(deal, CUR_LANG == 'en', sep=False, bare=True)}{aff_html}{caut_html(deal)}{bi(hl_zh, hl_en)}</p>
+        <p class="row2"><span class="tag {cost_cls}">{bi(e(cost), e(COST_EN.get(cost, cost)))}</span>{bi(hl_zh, hl_en)}</p>
         {row3_html}
       </div>
     </div>
