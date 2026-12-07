@@ -15,6 +15,7 @@ content/guides/<slug>.md，daily-rebuild 工作流随即重建。这里把每篇
     deal: 关联条目 id（可选；填了就在指南底部挂详情页，详情页也会链回本文）
     draft: false
     title_en / description_en / body_en: 英文版（可选；不写就只出中文页，不生成 /en/ 页）
+    seo_title / topic / card_title / card_desc / read_note / modified（及 *_en）：可选，见 .pages.yml 说明
     crumb / crumb_en: 面包屑里的短标题（可选；不写按标题前 18 / 40 字截）
     ---
     正文 Markdown。第一段是导语；「## 小标题」分节；「- 」要点；「1. 」步骤；
@@ -83,12 +84,26 @@ def _s(v) -> str:
     return str(v).strip()
 
 
+_ESC_RE = re.compile(r"\\([!-/:-@\[-`{-~])")  # CommonMark 反斜杠转义（ASCII 标点）
+
+
 def _plain(text: str) -> str:
-    """行内 Markdown 收成纯文字：链接留文字、去粗斜体与代码标记。"""
+    """行内 Markdown 收成纯文字：链接留文字、去粗斜体与代码标记。
+
+    支持反斜杠转义（\\* \\[ \\` \\. 等，2026-12-07）：Pages CMS 的富文本编辑器保存时会这样转义，
+    并入的手写指南也靠它把 *#06#、3.8 这类字面字符原样留住。"""
+    keep: list[str] = []
+
+    def _hold(m: re.Match) -> str:
+        keep.append(m.group(1))
+        return f"\x00{len(keep) - 1}\x00"
+
+    text = _ESC_RE.sub(_hold, text)
     text = LINK_RE.sub(r"\1", text)
     text = re.sub(r"\*\*(.+?)\*\*|__(.+?)__", lambda m: m.group(1) or m.group(2), text)
     text = re.sub(r"(?<![\w*])\*(?!\s)(.+?)(?<!\s)\*(?![\w*])", r"\1", text)
     text = text.replace("`", "")
+    text = re.sub(r"\x00(\d+)\x00", lambda m: keep[int(m.group(1))], text)
     return re.sub(r"\s+", " ", text).strip()
 
 
@@ -168,11 +183,18 @@ def _blocks(lines: list[str], pair, deal_ids: set[str], en: bool = False) -> lis
             if all(links):
                 deal_items, refs = [], []
                 for lm, raw in zip(links, items):
-                    title, href = lm.group(1).strip(), lm.group(2)
+                    title, href = _ESC_RE.sub(r"\1", lm.group(1).strip()), lm.group(2)
                     desc = raw[lm.end():].lstrip(" ：:—-").strip() if lm.end() < len(raw) else ""
-                    dm = re.match(r"^(?:https?://(?:www\.)?bricksub\.com)?/d/([a-z0-9-]+)/?$", href)
-                    if dm and dm.group(1) in deal_ids:
-                        deal_items.append({"kind": "deal", "id": dm.group(1), "kicker": pair(""),
+                    desc = _ESC_RE.sub(r"\1", desc)  # 链接标题 / 说明只去转义，其余照原文
+                    dm = _deal_href(href, deal_ids)
+                    gm = _guide_href(href)
+                    if dm:
+                        deal_items.append({"kind": "deal", "id": dm, "kicker": pair(""),
+                                           "title": pair(title), "desc": pair(desc)})
+                    elif gm:
+                        # 站内指南互链（/guides/<slug>/ 或 /en/guides/<slug>/）：与条目一样做成站内卡片，
+                        # 英文页按语言自动换成 /en/ 地址（2026-12-07 手写指南并入 Markdown）
+                        deal_items.append({"kind": "guide", "slug": gm, "kicker": pair(""),
                                            "title": pair(title), "desc": pair(desc)})
                     else:
                         # href 也成对：英文正文里写 /en/ 版本的站内链接时，英文页用英文地址（2026-12-07 双语指南互链）。
@@ -185,9 +207,15 @@ def _blocks(lines: list[str], pair, deal_ids: set[str], en: bool = False) -> lis
                 continue
             parsed = []
             for it in items:
-                bm = re.match(r"^\*\*(.+?)\*\*\s*[：:]?\s*(.*)$", it)
+                bm = re.match(r"^\*\*((?:\\.|[^\\])+?)\*\*\s*[：:]?\s*(.*)$", it)
                 if bm:
-                    parsed.append({"b": pair(_plain(bm.group(1))), "text": pair(_plain(bm.group(2)))})
+                    row = {"b": pair(_plain(bm.group(1))), "text": pair(_plain(bm.group(2)))}
+                    # 粗体领头本身是条目链接（- **[品牌](/d/<id>/)**：说明）：领头链到详情页（2026-12-07）
+                    lm = LINK_RE.fullmatch(bm.group(1).strip())
+                    did = _deal_href(lm.group(2), deal_ids) if lm else ""
+                    if did:
+                        row["id"] = did
+                    parsed.append(row)
                 else:
                     parsed.append({"b": pair(""), "text": pair(_plain(it))})
             out.append({"t": "list", "items": parsed})
@@ -205,13 +233,22 @@ def _blocks(lines: list[str], pair, deal_ids: set[str], en: bool = False) -> lis
                 buf.append(lines[i].strip().lstrip(">").strip())
                 i += 1
             kind = ""
-            if buf and re.match(r"^\[!(\w+)\]$", buf[0]):  # GitHub 提示框：> [!WARNING]
-                kind = buf.pop(0)[2:-1].upper()
-            text = _plain(" ".join(b for b in buf if b))
+            # GitHub 提示框：> [!WARNING]（富文本编辑器可能存成 \[!WARNING\]）
+            km = re.match(r"^\\?\[!(\w+)\\?\]$", buf[0]) if buf else None
+            if km:
+                kind = km.group(1).upper()
+                buf.pop(0)
+            raw = " ".join(b for b in buf if b)
             sep = ": " if en else "："
-            title, _, rest = text.partition(sep) if sep in text[:20] else ("", "", text)
-            warn = kind in ("WARNING", "CAUTION", "IMPORTANT") or any(
-                k in text[:12] for k in (("Warning", "Caution", "Risk") if en else ("注意", "警告", "风险")))
+            text = _plain(raw)
+            tm = re.match(r"^\*\*((?:\\.|[^\\])+?)\*\*\s*[：:]\s*(.*)$", raw)
+            if tm:  # > **标题**：正文 —— 粗体领头就是提示框标题，不受 20 字限制
+                title, rest = _plain(tm.group(1)), _plain(tm.group(2))
+            else:
+                title, _, rest = text.partition(sep) if sep in text[:20] else ("", "", text)
+            # 写了 [!NOTE] / [!TIP] / [!WARNING] 等标记时以标记为准，不再按开头几个字猜（2026-12-07）
+            warn = kind in ("WARNING", "CAUTION", "IMPORTANT") or (not kind and any(
+                k in text[:12] for k in (("Warning", "Caution", "Risk") if en else ("注意", "警告", "风险"))))
             dflt = ("Warning" if warn else "Note") if en else ("注意" if warn else "提示")
             out.append({"t": "tip", "icon": "warn" if warn else "info",
                         "title": pair(title.strip() or dflt), "text": pair(rest or text)})
@@ -223,6 +260,16 @@ def _blocks(lines: list[str], pair, deal_ids: set[str], en: bool = False) -> lis
         if buf:
             out.append({"t": "p", "text": pair(_plain(" ".join(buf)))})
     return out
+
+
+def _deal_href(href: str, deal_ids: set[str]) -> str:
+    dm = re.match(r"^(?:https?://(?:www\.)?bricksub\.com)?(?:/en)?/d/([a-z0-9-]+)/?$", href)
+    return dm.group(1) if dm and dm.group(1) in deal_ids else ""
+
+
+def _guide_href(href: str) -> str:
+    gm = re.match(r"^(?:https?://(?:www\.)?bricksub\.com)?(?:/en)?/guides/([a-z0-9][a-z0-9-]+)/?$", href)
+    return gm.group(1) if gm else ""
 
 
 def _strip_tail(item: str) -> str:
@@ -270,7 +317,7 @@ def _sections(body: str) -> tuple[str, list[tuple[str, list[str]]]]:
     return _plain(" ".join(lead_lines)), out
 
 
-SPECIAL_KEYS = ("faq", "caution", "sources", "related")
+SPECIAL_KEYS = ("answer", "faq", "caution", "sources", "related")
 
 
 def _shape(blocks: list[dict]) -> list[tuple[str, int]]:
@@ -290,17 +337,37 @@ def _same_shape(lead: str, secs, lead_en: str, secs_en, deal_ids: set[str]) -> b
 
 
 def _sec_key(h2: str, idx: int) -> str:
-    if any(k in h2 for k in ("常见问题", "FAQ", "问答")):
+    # 2026-12-07 手写指南并入 Markdown：附录节只认「以关键词开头」的小标题，
+    # 免得「国内平台：……付费参考」「证明资金来源时交什么」这类正文节被误判成来源节、挪到页尾。
+    # 「先说结论」节（key answer）排在最前，节内的全粗体清单渲染成结论表（见 _answerize）。
+    h = h2.strip()
+    if h.startswith(("先说结论", "The short answer")):
+        return "answer"
+
+    def hit(keys: tuple[str, ...]) -> bool:
+        return h.startswith(keys) or (len(h) <= 8 and any(k in h for k in keys))
+
+    if hit(("常见问题", "FAQ", "问答")):
         return "faq"
-    if any(k in h2 for k in ("注意", "提醒", "风险", "待核实")):
+    if hit(("注意", "提醒", "风险", "待核实")):
         return "caution"
-    if any(k in h2 for k in ("来源", "参考")):
+    if hit(("来源", "参考")):
         return "sources"
     # 2026-12-06：手机写作入口也认「站内相关 / 相关条目」，走既有附录版式（灰色小标题、排在常见问题之后），
     # 免得同一站两套顺序；正文里没有这个标题的旧文章不受影响。
-    if any(k in h2 for k in ("站内相关", "相关条目")):
+    if hit(("站内相关", "相关条目")):
         return "related"
     return f"s{idx}"
+
+
+def _answerize(blocks: list[dict]) -> list[dict]:
+    """「先说结论」与「常见问题」节里，每项都有粗体领头的清单 → 结论表（问 / 答一行一条）。"""
+    out = []
+    for b in blocks:
+        if b["t"] == "list" and b["items"] and all(it["b"][0] for it in b["items"]):
+            b = {"t": "answer", "rows": [{"k": it["b"], "v": it["text"]} for it in b["items"]]}
+        out.append(b)
+    return out
 
 
 # ------------------------------------------------------------------ 一篇 → 指南数据
@@ -394,7 +461,9 @@ def load_one(path: Path, deals: dict[str, dict]) -> dict | None:
         )
         _ann("", f"✗ content/guides/{path.name}：最后核验 verified 不是 YYYY-MM-DD（{checked}）")
         return None
-    checked = max(checked, day) if checked else day
+    # 核验日照写（可以早于发布日：先核验、后成文）；dateModified / sitemap 由 common.guide_dates 取两者较晚（2026-12-07）
+    checked = checked or day
+    mod = _s(meta.get("modified"))[:10]  # 可选：只做删改、没重新核验事实时填（2026-12-07）
     deal_id = _s(meta.get("deal"))
     if deal_id and deal_id not in deals:
         print(f"  ! {path.name}：关联条目 {deal_id} 不存在，已忽略")
@@ -429,8 +498,11 @@ def load_one(path: Path, deals: dict[str, dict]) -> dict | None:
             zh_blocks = _merge(zh_blocks, en_blocks)
         if not zh_blocks:
             continue
+        key = _sec_key(h2, idx)
+        if key in ("answer", "faq"):
+            zh_blocks = _answerize(zh_blocks)
         sections.append({
-            "key": _sec_key(h2, idx),
+            "key": key,
             "short": P(h2 or "正文", en_h2 or "Guide"),
             "h2": P(h2 or "正文", en_h2 or "Guide"),
             "blocks": zh_blocks,
@@ -466,8 +538,16 @@ def load_one(path: Path, deals: dict[str, dict]) -> dict | None:
         sections.append({"key": "s1", "short": P("正文", "Guide"), "h2": P("正文", "Guide"),
                          "blocks": [{"t": "p", "text": P(lead, lead_en)}]})
 
-    card_desc = _cut(desc, 40).rstrip("。") + " →"
-    card_desc_en = _cut(desc_en or title_en, 60).rstrip(".") + " →"
+    # 可选字段（2026-12-07 手写指南并入 Markdown）：搜索标题、专题标签、卡片标题 / 摘要、来源说明，
+    # 不填走默认，填了照写——并入的 30 篇靠它们保持原有搜索标题与卡片文案不变。
+    card_desc = _s(meta.get("card_desc")) or _cut(desc, 40).rstrip("。") + " →"
+    card_desc_en = _s(meta.get("card_desc_en")) or _cut(desc_en or title_en, 60).rstrip(".") + " →"
+    seo_t, seo_t_en = _s(meta.get("seo_title")), _s(meta.get("seo_title_en"))
+    topic, topic_en = _s(meta.get("topic")), _s(meta.get("topic_en"))
+    card_t = _s(meta.get("card_title")) or title
+    card_t_en = _s(meta.get("card_title_en")) or title_en
+    note = _s(meta.get("read_note")) or f"本站 {day} 撰写。"
+    note_en = _s(meta.get("read_note_en")) or f"Written by Deal Hunter, {day}."
     # 卡片 / 标题上方的小标签：表单「小标签」可自定义，不填用「实操笔记」
     kick = _s(meta.get("kicker")) or "实操笔记"
     kick_en = _s(meta.get("kicker_en")) or "FIELD NOTES"
@@ -475,25 +555,25 @@ def load_one(path: Path, deals: dict[str, dict]) -> dict | None:
         "slug": slug,
         "source": "md",
         "zh_only": zh_only,
-        "topic": P(CAT_ZH[cat], CAT_EN[cat]),
+        "topic": P(topic or CAT_ZH[cat], topic_en or CAT_EN[cat]),
         "layout": "prose",
         "cat": cat,
         "icon": cat,
         "published": day,
         "verified": checked,
-        "modified": checked,
+        "modified": max(checked, mod) if _iso_ok(mod) else checked,
         "h1": P(title, title_en),
-        "seo_title": P(f"{title} · 羊毛情报局", title_en),
+        "seo_title": P(seo_t or f"{title} · 羊毛情报局", seo_t_en or title_en),
         "desc": P(desc, desc_en),
         "kicker": P(kick, kick_en),
         "crumb": P(_s(meta.get("crumb")) or _cut(title, 18), _s(meta.get("crumb_en")) or _cut(title_en, 40)),
         "lead": P(lead or desc, lead_en or desc_en),
-        "read_note": P(f"本站 {day} 撰写。", f"Written by Deal Hunter, {day}."),
+        "read_note": P(note, note_en),
         "meta_note": P(kick, kick_en.capitalize() if kick_en.isupper() else kick_en),
         "jump_aria": P("本页目录", "On this page"),
         "about": P(title, title_en),
         "card": {"icon": cat, "kicker": P(kick, kick_en),
-                 "title": P(title, title_en), "desc": P(card_desc, card_desc_en)},
+                 "title": P(card_t, card_t_en), "desc": P(card_desc, card_desc_en)},
         "sections": sections,
         "cta": {"main": P(f"看全部{CAT_ZH[cat]}优惠", f"All {CAT_EN[cat]} deals"),
                 "deal": P("条目详情", "Entry details"), "home": P("回首页", "Home")},
@@ -540,10 +620,8 @@ def load_md_guides() -> dict[str, dict]:
 
 def md_guide_slugs(reserved: tuple[str, ...] = ()) -> tuple[str, ...]:
     gs = load_md_guides()
+    # reserved：已在 common.GUIDE_ORDER 里排好位置的 slug（2026-12-07 起它们本身也是 Markdown），这里不重复列
     slugs = [s for s in gs if s not in reserved]
-    for s in gs:
-        if s in reserved:  # 手写指南优先，手机文章不会出页面：明确提示改文件名（2026-12-06 审计）
-            print(f"  ! content/guides/{s}.md 与手写指南同名，本篇不会发布，请改文件名", file=sys.stderr)
     # 新写的在前：按发布日期倒序
     slugs.sort(key=lambda s: str(gs[s].get("published") or ""), reverse=True)
     return tuple(slugs)

@@ -60,6 +60,7 @@ from common import (  # noqa: E402
     FAV_DIR,
     FRESH_PER_CATEGORY,
     FRESH_SLOTS,
+    GUIDE_ORDER,
     GUIDE_SLUGS,
     guide_has_en,
     load_md_guides,
@@ -101,39 +102,9 @@ from i18n import (  # noqa: E402
     CATEGORY_PAGE,
     CAT_FAQ,
     CAT_SECTIONS,
-    GUIDE_AI_STARTUP_CREDITS,
-    GUIDE_ALWAYSDATA_FREE,
-    GUIDE_FREE_AI_API,
-    GUIDE_GOOGLE_AI_PLAN_CREDITS,
-    GUIDE_FREE_ESIM,
-    GUIDE_MAYA_REFERRAL_DITO,
-    GUIDE_OPENCODE_FREE,
-    GUIDE_SENDWAVE_UK_MAYA,
     ascii_punct,
     CAT_EN,
     COST_EN,
-    GUIDE_TOPCASHBACK_ASDA_UK,
-    GUIDE_TOPCASHBACK_LEBARA_UK,
-    GUIDE_TOPCASHBACK_LYCA_US,
-    GUIDE_OPENAI_API_CREDITS,
-    GUIDE_WISE_WISETAG,
-    GUIDE_WORKSPACE_TR_DOMAIN,
-    GUIDE_CLOUD_FREE_COMPARE,
-    GUIDE_WINXDVD_XMAS,
-    GUIDE_POVNOMAD_XMAS,
-    GUIDE_MAKEFUN_EARNINGS,
-    GUIDE_WAJO_OG_FO,
-    GUIDE_ESIM_PDP_AUTH,
-    GUIDE_ESIM_ACTIVATION_ERRORS,
-    GUIDE_ESIM_TEST_QR,
-    GUIDE_GOOGLE_AI_REGION,
-    GUIDE_GEMINI_RESET,
-    GUIDE_CLAUDE_CODE_LIMITS,
-    GUIDE_WISE_DEACTIVATED,
-    GUIDE_CRYPTO_NOT_CREDITED,
-    GUIDE_GITHUB_STUDENT_REJECTED,
-    GUIDE_TCB_MISSING_CLAIM,
-    GUIDE_ESIM_COMPAT,
     LEGAL_LINKS,
     LEGAL_PAGES,
     LEGAL_UPDATED,
@@ -5651,42 +5622,16 @@ CAT_GUIDE_SLUGS = {
     "software": ("winxdvd-christmas-giveaway", "github-student-pack-rejected"),
     "crypto": ("makefun-real-earnings", "crypto-deposit-not-credited"),
 }
-GUIDES = {
-    "free-esim-trials": GUIDE_FREE_ESIM,
-    "change-wise-wisetag": GUIDE_WISE_WISETAG,
-    "free-ai-api-credits": GUIDE_FREE_AI_API,
-    "topcashback-lyca-mobile-us": GUIDE_TOPCASHBACK_LYCA_US,
-    "topcashback-lebara-uk-esim": GUIDE_TOPCASHBACK_LEBARA_UK,
-    "topcashback-asda-mobile-uk-esim": GUIDE_TOPCASHBACK_ASDA_UK,
-    "chatgpt-subscription-api-credits": GUIDE_OPENAI_API_CREDITS,
-    "google-workspace-turkey-domain": GUIDE_WORKSPACE_TR_DOMAIN,
-    "opencode-free-models": GUIDE_OPENCODE_FREE,
-    "maya-referral-dito": GUIDE_MAYA_REFERRAL_DITO,
-    "sendwave-uk-maya-first-transfer": GUIDE_SENDWAVE_UK_MAYA,
-    "alwaysdata-free-plan": GUIDE_ALWAYSDATA_FREE,
-    "cloud-free-tier-comparison": GUIDE_CLOUD_FREE_COMPARE,
-    "google-ai-plan-api-credits": GUIDE_GOOGLE_AI_PLAN_CREDITS,
-    "ai-startup-credits": GUIDE_AI_STARTUP_CREDITS,
-    "winxdvd-christmas-giveaway": GUIDE_WINXDVD_XMAS,
-    "povnomad-advent-calendar": GUIDE_POVNOMAD_XMAS,
-    "makefun-real-earnings": GUIDE_MAKEFUN_EARNINGS,
-    "wajo-og-fo-invite": GUIDE_WAJO_OG_FO,
-    "esim-pdp-authentication-failure": GUIDE_ESIM_PDP_AUTH,
-    "fix-esim-activation-errors-3-8-timeout": GUIDE_ESIM_ACTIVATION_ERRORS,
-    "free-test-esim-qr-codes": GUIDE_ESIM_TEST_QR,
-    "google-ai-region-not-available": GUIDE_GOOGLE_AI_REGION,
-    "reset-gemini-app-history": GUIDE_GEMINI_RESET,
-    "claude-code-usage-limits": GUIDE_CLAUDE_CODE_LIMITS,
-    "wise-account-deactivated": GUIDE_WISE_DEACTIVATED,
-    "crypto-deposit-not-credited": GUIDE_CRYPTO_NOT_CREDITED,
-    "github-student-pack-rejected": GUIDE_GITHUB_STUDENT_REJECTED,
-    "topcashback-missing-cashback-claim": GUIDE_TCB_MISSING_CLAIM,
-    "esim-compatible-phones-devices-list": GUIDE_ESIM_COMPAT,
-}
-# 手机写作入口（content/guides/*.md，见 md_guides.py）：同名时手写指南优先；按分类挂进分类页「更多」小节。
-for _slug, _g in load_md_guides().items():
-    if _slug not in GUIDES:
-        GUIDES[_slug] = _g
+# 2026-12-07 起全部指南都是 content/guides/*.md（Pages CMS「文章」集合，见 md_guides.py），GUIDES 只从这里来。
+# 顺序：GUIDE_ORDER（原手写 30 篇，详情页「所在指南」的先后与之一致）在前，其余按 md 读入顺序；
+# 写了分类、还没挂进 CAT_GUIDE_SLUGS 的新文章追加到所属分类「更多」小节末尾；文件删掉的 slug 自动跳过。
+_MD = load_md_guides()
+GUIDES = {s: _MD[s] for s in GUIDE_ORDER if s in _MD}
+GUIDES.update({s: g for s, g in _MD.items() if s not in GUIDES})
+CAT_GUIDE_SLUGS = {c: tuple(s for s in v if s in GUIDES) for c, v in CAT_GUIDE_SLUGS.items()}
+_PLACED = {s for v in CAT_GUIDE_SLUGS.values() for s in v}
+for _slug, _g in GUIDES.items():
+    if _slug not in _PLACED:
         CAT_GUIDE_SLUGS[_g["cat"]] = tuple(CAT_GUIDE_SLUGS.get(_g["cat"], ())) + (_slug,)
 
 
@@ -5828,8 +5773,6 @@ GUIDE_MATCH_TERMS: dict[str, tuple[tuple[str, ...], tuple[str, ...]]] = {
     "povnomad-advent-calendar": (("povnomad",), ("抽奖", "advent")),
     "esim-compatible-phones-devices-list": (("iphone", "samsung", "pixel"), ("机型", "手机型号")),
 }
-# 没写 cat 的老指南（榜单式）按这里兜底，保证参与同类目匹配
-GUIDE_DEFAULT_CAT = {"free-esim-trials": "esim", "free-ai-api-credits": "ai"}
 
 # 每篇指南「讲的是哪一块」：分类页里的 H2 小节 key（split_cat_sections 那套）。
 # 词命中不上的时候用它兜底——同类目同一个小区块，才算相关；跨小节不硬挂。
@@ -5861,7 +5804,7 @@ _GUIDE_MATCHED: dict[str, list[str]] = {}
 
 
 def _guide_cat(slug: str) -> str:
-    return str((GUIDES.get(slug) or {}).get("cat") or GUIDE_DEFAULT_CAT.get(slug) or "")
+    return str((GUIDES.get(slug) or {}).get("cat") or "")
 
 
 def _guide_match_score(deal: dict, slug: str) -> int:
@@ -6646,7 +6589,7 @@ def gi_ordered(lang: str) -> list[str]:
     """合集页的指南顺序：首发日期倒序，同一天后加的在前（与 render_guides_index_page 原逻辑一致）。"""
     is_en = lang == "en"
     order = {s: n for n, s in enumerate(GUIDE_SLUGS)}
-    md = set(md_guide_slugs(()))
+    md = set(md_guide_slugs(GUIDE_ORDER))  # 不在 GUIDE_ORDER 里的新文章：同日内排在原 30 篇前面
     return sorted(
         (s for s in GUIDE_SLUGS if not is_en or guide_has_en(s)),
         key=lambda s: (gd_published(s), s in md, -order[s] if s in md else order[s]),
@@ -6935,41 +6878,6 @@ def gd_meta_html(published: str, topic: str, verified: str, is_en: bool) -> str:
     )
 
 
-def guide_entry_card(deal: dict, en: dict, item: dict, lang: str) -> str:
-    """指南里的一家：Medium 式无序列表的一行（2026-12-03 晚二次压缩）。
-
-    上一版虽然去掉了白框，但每家仍是「标题行 + 两行正文 + 两行提醒」，23 家排下来
-    还是一串大卡片。Zov 的原话是「链接一点点内容就行了，你这个和卡片没区别」。
-    所以现在整条是一段可换行的行内文字：
-        品牌 · 大陆可用 · 额度 — 一句话怎么领 + 最致命的那句提醒
-    手机两行以内、桌面一行左右，详情全部交给 /d/<id>/ 详情页。
-
-    2026-12-03 晚三次修订（Zov：「JetFi 链接只有几个字就行」）：整条 <li> 原来整个
-    包在一个 <a> 里，整段文字都成了链接（整行手型、整行下划线，还容易被误当成
-    只有品牌能点）。现在只有品牌名是 <a class="gd-brand">，标签、额度、破折号与
-    一句话说明都是普通文本，点品牌进详情页。
-    """
-    is_en = lang == "en"
-    # 品牌默认取数据里的 brand / brand_en；航司、银行卡联名要写出合作方时，
-    # 指南条目可以给一个 brand 覆盖（不动 deals.json 的 dedup_key）。
-    brand = _gd(item["brand"], is_en) if item.get("brand") else brand_name(deal, en, is_en)
-    # 2026-12-04（Zov：「好像卖东西一样」「一个 href 链接加一点说明文字就行了」）：
-    # 统一成「品牌链接 · 大陆可用 — 额度，一句说明」的普通文字，和手机端对比表同一写法；
-    # 大陆可用 / 停用只是一段灰字，不再是绿色、等宽橙色这类价签式标记。
-    note = ""
-    if deal.get("id") == "firsty-free-esim-global":
-        note = f'<span class="gd-cn gd-cn-off">{e(ui("gd_cn_ended"))}</span>'
-    elif deal.get("cn_usable") is True:
-        note = f'<span class="gd-cn">{e(ui("gd_cn"))}</span>'
-    return (
-        f'<li class="gd-card">'
-        f'<a class="gd-brand" href="/{e(deal_path(deal["id"], lang))}">{e(brand)}</a>{note}'
-        f'<span class="gd-value">{e(_gd(item["value"], is_en))}</span>'
-        f'<span class="gd-gate">{e(_gd(item["gate"], is_en))}</span>'
-        f'</li>'
-    )
-
-
 _EN_HELD_WARNED: set[tuple[str, str]] = set()
 
 
@@ -7000,389 +6908,6 @@ def _gd_spec_li(name_html: str, pairs: list[tuple[str, str]]) -> str:
     lines = [f'<b>{e(label)}</b>{value}' for label, value in pairs]
     body = f'<br>{"<br>".join(lines)}' if lines else ""
     return f'<li>{name_html}{body}</li>'
-
-
-def render_guide_page(guide: dict, deals_by_id: dict, en_map: dict, today, lang: str) -> str:
-    """一份榜单式指南（单语）：面包屑 + 标题导语 + 吸顶胶囊 + 对比表 + 若干小节。
-
-    2026-12-03 第三份指南（免费 AI API 额度）落地时把写死的 eSIM 部分参数化：
-    分类、图标、面包屑末节、计数说明与底部 CTA 都可以由指南自己给（不给就沿用 eSIM 那套），
-    小节除了「卡片列表 / 近期变动」还支持 `type: prose`（段落 / 要点 / 提醒，复用文章式指南的块渲染），
-    对比表可以多一列「地区」，caveats 变成可选。这样三份指南共用同一套外壳，不复制模板。
-    """
-    set_lang(lang)
-    is_en = lang == "en"
-    gf_btn, gf_bar = guide_find_parts(lang)
-    slug = str(guide["slug"])
-    cat_slug = str(guide.get("cat") or "esim")
-    h1 = _gd(guide["h1"], is_en)
-    seo_title = brand_title(_gd(guide["seo_title"], is_en), "Deal Hunter" if is_en else "羊毛情报局", is_en)
-    desc = fit_description(_gd(guide["desc"], is_en))
-    lead = _gd(guide["lead"], is_en)
-    site_name = "Deal Hunter" if is_en else "羊毛情报局"
-    home = "/en/" if is_en else "/"
-    canon = guide_url(slug, lang)
-    other = "zh" if is_en else "en"
-    switch_href = "/" + guide_path(slug, other)
-    switch_lang = "zh-CN" if is_en else "en"
-    switch_aria = ui("gd_switch_aria_zh") if is_en else ui("gd_switch_aria")
-    og_image, og_ver = guide_og_image(slug, is_en)
-    og_locale = "en_US" if is_en else "zh_CN"
-    og_locale_alt = "zh_CN" if is_en else "en_US"
-    cat_label = (
-        CAT_EN.get(cat_slug, (CAT_META[cat_slug]["label"], ""))[0]
-        if is_en
-        else CAT_META[cat_slug]["label"]
-    )
-    crumb = _gd(guide["crumb"], is_en) if guide.get("crumb") else ui("gd_crumb")
-    cta = guide.get("cta") or {}
-
-    def need(deal_id: str) -> tuple[dict, dict]:
-        deal = deals_by_id.get(deal_id)
-        if not deal:
-            raise SystemExit(f"指南 {slug} 引用了不存在的条目：{deal_id}")
-        en_guide_skips(slug, deal_id, is_en)  # 英文侧暂停的只提示；各渲染点按 _EN_HELD 跳过
-        return deal, en_map.get(deal_id, {})
-
-    # 页面上的条数、品牌数与核验日期都从数据算，不写死在文案里
-    card_ids = [
-        it["id"] for sec in guide["sections"] if sec["key"] != "changes" for it in sec.get("items", [])
-    ]
-    change_ids = [
-        c["id"] for sec in guide["sections"] if sec["key"] == "changes" for c in sec.get("changes", [])
-    ]
-    feat_ids = list(dict.fromkeys(card_ids + change_ids))
-    for deal_id in feat_ids:
-        need(deal_id)
-    # 结构化数据里的两个日期：发布时间由指南自己给，修改时间不能早于它。
-    # （AI 指南引用的 9 条里最新实核日是 12-02，而指南本身 12-03 才发布，
-    #   直接拿 verified 当 dateModified 会让 Google 看到「改动早于发布」。）
-    # 与 sitemap 的 lastmod 同一口径：common.guide_dates()。
-    published, verified, modified = guide_dates(guide, deals_by_id, today.isoformat())
-    # 2026-12-05 用户（博客文章写法）：页头只留「发布日期 · 专题 · 最后核验」一行，
-    # 计数一句（count_note / gd_count）不再渲染，文案保留在数据里。
-
-    # 对比表 → 「条目领头 + 小标签」清单（2026-12-07 站长拍板：指南去表格）
-    # 2026-12-03 Zov 拍板把对照表从正文末尾提到分类小节之前，位置与导语不动；
-    # 只把渲染从 <table class="gd-table"> 换成站上既有的 gd-points 清单。
-    table = guide["table"]
-    table_id = f'sec-{table["key"]}'
-    table_key = e(str(table["key"]))
-    li_html = []
-    for row in table["rows"]:
-        deal, en = need(row["id"])
-        if en_guide_skips(slug, deal["id"], is_en):
-            continue
-        cn_label = _gd(table["head"][3], is_en)
-        if table.get("region"):
-            # 非 eSIM 榜单：这一列写「地区」（全球 / 中国区），不搬「大陆可用」的绿章
-            region = _gd(row["region"], is_en) if row.get("region") else "—"
-        else:
-            cn = deal.get("cn_usable")
-            if deal.get("id") == "firsty-free-esim-global":
-                region = ui("gd_cn_ended")
-            elif cn is True:
-                region = ui("gd_cn")
-            elif cn is False:
-                region = ui("gd_cn_no")
-            else:
-                region = "—"
-            # 中文「大陆：大陆可用」重复一个词，只在这一列去掉前缀（英文 CN OK 不会重复）
-            if not is_en and region.startswith(cn_label) and len(region) > len(cn_label):
-                region = region[len(cn_label):]
-        brand = _gd(row["brand"], is_en) if row.get("brand") else brand_name(deal, en, is_en)
-        name_html = (
-            f'<a class="gd-brand" href="/{e(deal_path(deal["id"], lang))}">{e(brand)}</a>'
-        )
-        li_html.append(
-            _gd_spec_li(
-                name_html,
-                [
-                    (_gd(table["head"][1], is_en), e(_gd(row["value"], is_en))),
-                    (_gd(table["head"][2], is_en), e(_gd(row["gate"], is_en))),
-                    (cn_label, e(region)),
-                    (_gd(table["head"][4], is_en), e(_gd(row["life"], is_en))),
-                ],
-            )
-        )
-    # 说明文字仍用小字注放在清单上方（原 .gd-table-note，样式不新增）
-    table_html = (
-        f'<section class="gd-sec" id="{table_id}">'
-        f'<h2 class="gd-h2">{e(_gd(table["h2"], is_en))}'
-        f'<span class="gd-h2-n">{len(li_html)}</span></h2>'
-        f'<p class="gd-sec-lead">{e(_gd(table["lead"], is_en))}</p>'
-        f'<p class="gd-table-note" id="gd-tbl-{table_key}">{e(_gd(table["caption"], is_en))}</p>'
-        f'<ul class="gd-points" aria-describedby="gd-tbl-{table_key}">{"".join(li_html)}</ul></section>'
-    )
-
-    # 小节 + 提醒：与对比表一起排进吸顶胶囊条，顺序就是正文顺序（对比表第一）
-    sections_html: list[str] = []
-    jump_items: list[tuple[str, str, int]] = [(table_id, _gd(table["h2"], is_en), 0)]
-    for sec in guide["sections"]:
-        key = str(sec["key"])
-        sid = f"sec-{key}"
-        head = _gd(sec["h2"], is_en)
-        sec_lead = _gd(sec["lead"], is_en) if sec.get("lead") else ""
-        lead_html = f'<p class="gd-sec-lead">{e(sec_lead)}</p>' if sec_lead else ""
-        if sec.get("type") == "prose":
-            # 段落 / 要点 / 提醒 / 结论表：直接复文章式指南的块渲染（同一套 .gd-* 样式）
-            body = "".join(_gd_block_html(b, is_en, lang, need) for b in sec["blocks"])
-            n = 0
-        elif key == "changes":
-            lis = []
-            for ch in sec["changes"]:
-                deal, en = need(ch["id"])
-                if en_guide_skips(slug, deal["id"], is_en):
-                    continue
-                lis.append(
-                    f'<li><span class="gd-when">{e(ch["when"])}'
-                    f'<span>{e(_gd(ch["label"], is_en))}</span></span>'
-                    f'<p>{e(_gd(ch["text"], is_en))} '
-                    f'<a class="gd-ch-link" href="/{e(deal_path(deal["id"], lang))}">'
-                    f'{e(ui("dp_permalink"))}</a></p></li>'
-                )
-            body = f'<ul class="gd-changes">{"".join(lis)}</ul>'
-            n = len(lis)
-        else:
-            lis = [
-                guide_entry_card(*need(it["id"]), it, lang) for it in sec["items"]
-                if not en_guide_skips(slug, need(it["id"])[0]["id"], is_en)
-            ]
-            body = f'<ul class="gd-list">{"".join(lis)}</ul>'
-            n = len(lis)
-        n_html = f'<span class="gd-h2-n">{n}</span>' if n else ""
-        sections_html.append(
-            f'<section class="gd-sec" id="{sid}">'
-            f'<h2 class="gd-h2">{e(head)}{n_html}</h2>'
-            f'{lead_html}{body}</section>'
-        )
-        if sec.get("jump") is not False:
-            jump_items.append((sid, head, n))
-
-    # 三条提醒（可选：指南没写 caveats 就整节不输出，胶囊条也不多一枚）
-    caveats_block = ""
-    cav = guide.get("caveats")
-    if cav:
-        caveats_html = "".join(
-            f'<div class="gd-caveat"><h3>{icon(str(c["icon"]), "gd-caveat-i")}'
-            f'{e(_gd(c["t"], is_en))}</h3><p>{e(_gd(c["b"], is_en))}</p></div>'
-            for c in cav["items"]
-        )
-        caveats_block = (
-            f'<section class="gd-sec gd-sec-cav" id="sec-{e(str(cav["key"]))}">'
-            f'<h2 class="gd-h2">{e(_gd(cav["h2"], is_en))}</h2>'
-            f'<div class="gd-caveats">{caveats_html}</div></section>'
-        )
-        if cav.get("jump") is not False:
-            jump_items.append((f'sec-{cav["key"]}', _gd(cav["h2"], is_en), "x"))
-
-    # 2026-12-03：吸顶胶囊条改成导语下方一份不吸顶的「本文目录」（Medium 式），
-    # 目录项用小节完整 H2，锚点不变，搜索结果的「跳至」链接也能直接取用。
-    # 2026-12-05 用户：目录改 <details>，手机默认收起、桌面展开（gd_toc_html）
-    jump_html = gd_toc_html(_gd(guide["jump_aria"], is_en), jump_items, is_en)
-
-    # 对比表里的 16 家逐条进 ItemList：name 是品牌、url 是站内详情页 /d/<id>/，
-    # 榜单可被搜索引擎与 AI 直接抽成列表；免费档不是商品，这里绝不用 Product/Offer。
-    item_list = []
-    for row in table["rows"]:
-        deal, en = need(row["id"])
-        if en_guide_skips(slug, deal["id"], is_en):
-            continue
-        item_list.append(
-            {
-                "@type": "ListItem",
-                "position": len(item_list) + 1,
-                "name": brand_name(deal, en, is_en) if not row.get("brand") else _gd(row["brand"], is_en),
-                "url": deal_url(deal["id"], lang),
-                "description": " · ".join(
-                    x for x in (_gd(row["value"], is_en), _gd(row["gate"], is_en)) if x
-                ),
-            }
-        )
-
-    # 文章结构化数据：Article + ItemList + 三级面包屑（首页 / eSIM 分类 / 本页）
-    ld = ld_json(
-        [
-            {
-                "@context": "https://schema.org",
-                "@type": "Article",
-                "@id": canon + "#article",
-                "headline": h1,
-                "description": desc,
-                "inLanguage": "en" if is_en else "zh-CN",
-                "datePublished": published,
-                "dateModified": modified,
-                "author": {"@type": "Person", "name": GUIDE_AUTHOR_NAME, "url": SITE_URL + ("about/", "en/about/")[is_en]},
-                "publisher": {
-                    "@type": "Organization",
-                    "name": site_name,
-                    "url": SITE_URL,
-                    "logo": {"@type": "ImageObject", "url": SITE_URL + "assets/favicon-192.png"},
-                },
-                "image": [og_image],
-                "mainEntityOfPage": {"@type": "WebPage", "@id": canon},
-                "mainEntity": {"@id": canon + "#itemlist"},
-                "isPartOf": {"@type": "WebSite", "@id": SITE_WEB_ID},
-                "articleSection": cat_label,
-            },
-            {
-                "@context": "https://schema.org",
-                "@type": "ItemList",
-                "@id": canon + "#itemlist",
-                "name": _gd(table["h2"], is_en),
-                "numberOfItems": len(item_list),
-                "itemListOrder": "https://schema.org/ItemListOrderAscending",
-                "itemListElement": item_list,
-            },
-            {
-                "@context": "https://schema.org",
-                "@type": "BreadcrumbList",
-                "@id": canon + "#breadcrumb",
-                "itemListElement": [
-                    {"@type": "ListItem", "position": 1, "name": ui("dp_crumb_home"), "item": SITE_URL + ("en/" if is_en else "")},
-                    {"@type": "ListItem", "position": 2, "name": ui("gi_crumb"),
-                     "item": guides_index_url(lang)},
-                    {"@type": "ListItem", "position": 3, "name": h1, "item": canon},
-                ],
-            },
-        ],
-        indent=2,
-    )
-
-    # 2026-12-05 用户：来源只出现一处，作为文末附录「来源与参考」（灰色小标题，不加分隔线）。
-    sources_block = (
-        f'<section class="gd-sec gd-appx" id="sec-sources">'
-        f'<h2 class="gd-h2">{e(_gd(PROSE_GUIDE_H2["sources"], is_en))}</h2>'
-        f'<p class="gd-src-note">{e(_gd(guide["read_note"], is_en))}</p></section>'
-    ) if guide.get("read_note") else ""
-
-    jump_js = ""  # 目录不再吸顶，指南页不加载 jump.js
-
-    # 页尾一句话提醒（可选）：Medium 读到底只留一句真容易忘的事，不再推一排提醒卡。
-    endnote_html = (
-        f'<p class="gd-endnote">{e(_gd(guide["endnote"], is_en))}</p>'
-        if guide.get("endnote") else ""
-    )
-
-    # 2026-12-05 用户：文章页顶栏补上合集页同款「只搜指南」按钮
-
-    return f"""<!DOCTYPE html>
-<html lang="{'en' if is_en else 'zh-CN'}" data-lang="{'en' if is_en else 'zh'}" data-today="{today.isoformat()}" data-consent-required="{CONSENT_REQUIRED}">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
-{security_meta()}
-<title>{e(seo_title)}</title>
-<meta name="description" content="{e(desc)}">
-<meta name="author" content="{site_name}">
-<meta name="robots" content="index, follow, max-image-preview:large">
-<meta name="theme-color" content="#FAF4EC">
-<link rel="canonical" href="{canon}">
-<link rel="alternate" hreflang="zh-CN" href="{guide_url(slug, 'zh')}">
-<link rel="alternate" hreflang="en" href="{guide_url(slug, 'en')}">
-<link rel="alternate" hreflang="x-default" href="{guide_url(slug, 'en')}">
-
-<meta property="og:type" content="article">
-<meta property="og:site_name" content="{SITE_WEB_NAME}">
-<meta property="og:locale" content="{og_locale}">
-<meta property="og:locale:alternate" content="{og_locale_alt}">
-<meta property="og:title" content="{e(seo_title)}">
-<meta property="og:description" content="{e(desc)}">
-<meta property="og:url" content="{canon}">
-<meta property="og:image" content="{og_image}?v={og_ver}">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:type" content="image/jpeg">
-<meta property="og:image:alt" content="{e(h1)}">
-<meta property="article:published_time" content="{published}">
-<meta property="article:modified_time" content="{modified}">
-<meta property="article:section" content="{e(cat_label)}">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="{e(seo_title)}">
-<meta name="twitter:description" content="{e(desc)}">
-<meta name="twitter:image" content="{og_image}?v={og_ver}">
-<meta name="twitter:image:alt" content="{e(seo_title)}">
-
-<link rel="icon" href="/favicon.ico" sizes="48x48">
-<link rel="icon" type="image/png" sizes="96x96" href="/assets/favicon-96.png">
-<link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192.png">
-<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
-<link rel="manifest" href="/manifest.webmanifest">
-<link rel="stylesheet" href="/assets/css/style.min.css?v={asset_ver('assets/css/style.min.css')}">
-<link rel="stylesheet" href="/assets/css/detail.min.css?v={asset_ver('assets/css/detail.min.css')}">
-{consent_css_link()}
-
-<script type="application/ld+json">
-{ld}
-</script>
-{adsense_head()}
-</head>
-<body class="dp cat gd">
-
-{sprite_svg(GUIDE_ICONS + ("search",))}
-
-<header class="topbar">
-  <div class="shell topbar-in">
-    <a class="brand" href="{home}" {al(*U['brand_aria'])}>
-      <img class="brand-mark" src="/assets/favicon-96.png" alt=""
-           width="30" height="30" decoding="async">
-      <span class="brand-text">
-        <span class="brand-name">{ui('brand')}</span>
-        <span class="brand-sub">{ui('brand_sub')}</span>
-      </span>
-    </a>
-  </div>
-  <div class="top-right">{top_tg_html()}{gf_btn}{dp_guides_pill()}</div>
-</header>
-{dp_float_html(switch_href, switch_lang, switch_aria)}
-
-<main id="top">
-  <div class="shell dp-wrap">
-    <nav class="dp-crumbs" {al(*U['dp_crumb_aria'])}>
-      <a href="{home}">{ui('dp_crumb_home')}</a>
-      <span class="dp-sep" aria-hidden="true">/</span>
-      <a href="/{e(guides_index_path(lang))}">{ui('gi_crumb')}</a>
-      <span class="dp-sep" aria-hidden="true">/</span>
-      <span class="dp-cur">{e(crumb)}</span>
-    </nav>
-
-    <header class="gd-head">
-      <h1 class="gd-h1">{e(h1)}</h1>
-      {gd_meta_html(published, _gd(guide['topic'], is_en), verified, is_en)}
-      {_gd_ps(lead, "gd-lead")}
-    </header>
-
-    {jump_html}
-    {table_html}
-    {''.join(sections_html)}
-    {caveats_block}
-    {sources_block}
-
-    <div class="gd-end">
-      {endnote_html}
-      <nav class="gd-cta" aria-label="{e(ui('cat_aria'))}">
-        <a class="gd-cta-main" href="/{e(cat_path(cat_slug, lang))}">{e(_gd(cta['cat'], is_en) if cta.get('cat') else ui('gd_cta_cat'))}<span class="cta-arr" aria-hidden="true">→</span></a>
-        <a href="/{e(archive_path(lang))}">{icon('archive', 'gd-cta-i')}{e(_gd(cta['archive'], is_en) if cta.get('archive') else ui('gd_cta_archive'))}</a>
-      </nav>
-    </div>
-  </div>
-</main>
-
-<footer>
-  <div class="shell foot-line">
-    <span class="foot-brand">{ui('foot_brand', y=today.year)}</span>
-    {legal_footer(lang)}
-    {icp_footer()}
-  </div>
-</footer>
-
-{DP_FAV_JS}
-{jump_js}
-{consent_js()}
-{gf_bar}
-</body>
-</html>
-"""
 
 
 def _gd_block_html(block: dict, is_en: bool, lang: str, need_deal) -> str:
@@ -7434,8 +6959,18 @@ def _gd_block_html(block: dict, is_en: bool, lang: str, need_deal) -> str:
             f'<p>{_gd_inline(_gd(block["text"], is_en))}</p></div></div>'
         )
     if t == "list":
+        def b_html(it: dict) -> str:
+            lab = _gd_inline(_gd(it["b"], is_en).rstrip("：:").rstrip())
+            # 粗体领头是条目链接（Markdown「- **[品牌](/d/<id>/)**：说明」，2026-12-07 指南去表格后
+            # 对照清单靠它链到详情页）；本次暂停的条目只留文字。
+            if it.get("id"):
+                deal, _ = need_deal(str(it["id"]))
+                if not _deal_paused(deal["id"], is_en):
+                    lab = f'<a class="gd-brand" href="/{e(deal_path(deal["id"], lang))}">{lab}</a>'
+            return lab
+
         lis = "".join(
-            f'<li><b>{_gd_inline(_gd(it["b"], is_en).rstrip("：:").rstrip())}</b>{_gd_inline(_gd(it["text"], is_en))}</li>'
+            f'<li><b>{b_html(it)}</b>{_gd_inline(_gd(it["text"], is_en))}</li>'
             for it in block["items"]
         )
         return f'<ul class="gd-points">{lis}</ul>'
@@ -8232,9 +7767,8 @@ def write_guide_pages(deals: list[dict], en_map: dict, today) -> int:
     for slug in GUIDE_SLUGS:
         guide = GUIDES.get(slug)
         if not guide:
-            raise SystemExit(f"GUIDE_SLUGS 里的 {slug} 在 i18n 中找不到内容")
-        # 两份指南两种版式：榜单式（表 + 卡片）与文章式（步骤 + 对话原文）。
-        render = render_prose_guide_page if guide.get("layout") == "prose" else render_guide_page
+            raise SystemExit(f"GUIDE_SLUGS 里的 {slug} 在 content/guides 中找不到")
+        render = render_prose_guide_page  # 全部指南同一套文章式版式（2026-12-07）
         for lang, base in (("zh", GUIDES_DIR), ("en", GUIDES_DIR_EN)):
             if lang == "en" and not guide_has_en(slug):
                 continue

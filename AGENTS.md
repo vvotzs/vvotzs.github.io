@@ -11,6 +11,7 @@ d/<id>/ · en/d/<id>/                每条优惠的中英独立详情页（含�
 category/<slug>/ · en/category/<slug>/  6 类目页（ai / crypto / bank / cloud / esim / software）
 archive/ · en/archive/              归档列表页（全部已结束条目，按截止时间倒序）
 about|privacy|disclosure/ · en/…    合规页（中英各一份）
+content/guides/<slug>.md            **指南文章的源文件**（2026-12-07 起全部指南都在这里，Pages CMS「文章」集合；写法见 content/guides/README.md，渲染见 scripts/md_guides.py）
 content/deals/<id>.md               **条目的源文件**（2026-12-07 起全部 806+ 条都在这里，Pages CMS「条目」集合）：每次构建 md_deals.py 按文件覆盖 deals.json 同 id 的表单字段
 data/deals.json                     优惠数据（中文，12 项标准字段 + 资格/通信等扩展字段）；改标题/价值/正文/条件/步骤/风险/日期/资格/英文等表单字段请改 content/deals 的 md，直接改 json 会被下次构建冲回去；表单外字段（dedup_key、通信字段等）仍在 json 里改
 data/deals_en.json                  英文翻译，按 id 一一对应

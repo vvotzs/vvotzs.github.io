@@ -96,8 +96,6 @@ content:
             - { value: "agentbarn-free-10-usage", label: "[全球]Agent Barn免费档送$10用量：1个Telegram Agent · agentbarn-free-10-usage" }
             - { value: "openrouter-tinsel-alpha-free", label: "[全球]OpenRouter匿名模型Tinsel Alpha：$0、100万上下文 · openrouter-tinsel-alpha-free" }
             - { value: "landingai-1000-free-credits", label: "[全球]LandingAI新账号送1,000 credits：约$10文档解析额度 · landingai-1000-free-credits" }
-            - { value: "unhackme-full-version-free", label: "[德区]UnHackMe完整版免费：UVP €24.95，授权无期限（至12/7） · unhackme-full-version-free" }
-            - { value: "zcode-weekend-glm54-100m", label: "[全球]ZCode周末送1亿GLM-5.4 Token：12/7 09:00前用完，客户端领取 · zcode-weekend-glm54-100m" }
             - { value: "asda-mobile-esim-3gb-5-tcb-14", label: "[英区]Asda Mobile eSIM：£5/3GB 一个月，TopCashback 返 £… · asda-mobile-esim-3gb-5-tcb-14" }
             - { value: "edgeone-free-plan-aapanel", label: "[全球]腾讯EdgeOne免费套餐（aaPanel活动）：不限流量CDN+DDoS防护+SSL… · edgeone-free-plan-aapanel" }
             - { value: "bradley-travelstore-esim-5gb", label: "[英区]Bradley Travelstore：网上订度假套餐或酒店送5GB eSIM（码ES… · bradley-travelstore-esim-5gb" }
@@ -125,8 +123,6 @@ content:
             - { value: "grok-builders-ultra", label: "[全球]xAI「Grok for Builders」：开发者与开源维护者申请，入选送Ultra… · grok-builders-ultra" }
             - { value: "moontel-survey-free-esim", label: "[全球]Moontel做问卷换免费流量：完成首份问卷解锁永久eSIM · moontel-survey-free-esim" }
             - { value: "wajo-og-fo-invite", label: "[全球]Wajo Fo AI代办助理：走OG Fo邀请链接免费解锁不限任务与通话 · wajo-og-fo-invite" }
-            - { value: "manus-mexico-app-of-day-100k", label: "[墨西哥]Manus墨西哥App of the Day：活动期加赠100,000 credit… · manus-mexico-app-of-day-100k" }
-            - { value: "ing-de-girokonto-200-dec2026", label: "[德区]ING Girokonto开户奖€200：连续2个月入账（12/15前开户） · ing-de-girokonto-200-dec2026" }
             - { value: "daytona-200-free-compute", label: "[全球]Daytona新号送$200沙盒额度：免绑卡、一次性 · daytona-200-free-compute" }
             - { value: "modelscope-notebook-free-cpu-gpu", label: "[中国区]魔搭Notebook免费算力：CPU长期免费＋GPU 36小时 · modelscope-notebook-free-cpu-gpu" }
             - { value: "krisp-developer-api-30-credit", label: "[全球]Krisp开发者API新号送$30：12个月有效 · krisp-developer-api-30-credit" }
@@ -139,6 +135,7 @@ content:
             - { value: "fish-audio-s3-pro-free-api", label: "[全球]Fish Audio语音合成API：s3-pro-free模型$0 · fish-audio-s3-pro-free-api" }
             - { value: "alwaysdata-free-plan-for-life", label: "[全球]alwaysdata终身免费托管：1GB SSD/256MB内存（限个人） · alwaysdata-free-plan-for-life" }
             - { value: "cloudways-managed-ai-agents-5-day-trial", label: "[全球]Cloudways托管AI Agent免绑卡试用5天 · cloudways-managed-ai-agents-5-day-trial" }
+            - { value: "ing-de-girokonto-200-dec2026", label: "[德区]ING Girokonto开户奖€200：连续2个月入账（12/15前开户） · ing-de-girokonto-200-dec2026" }
             - { value: "beachsim-app-free-1gb", label: "[全球]BeachSIM App免费试用：1GB/3天 · beachsim-app-free-1gb" }
             - { value: "subquadratic-subq-savant-15-free", label: "[全球]Subquadratic SubQ Savant：前 1 万名注册送 $15 API … · subquadratic-subq-savant-15-free" }
             - { value: "follow-builders-digest-skill", label: "[全球]follow-builders：每日AI Builder动态与播客日报Skill，免A… · follow-builders-digest-skill" }
@@ -150,7 +147,6 @@ content:
             - { value: "scotiabank-cash-bonus-bundle-1000", label: "[加区]Scotiabank新开支票户最高$1,000：$700需4个月工资直存+开RRSP/… · scotiabank-cash-bonus-bundle-1000" }
             - { value: "simplii-hisa-5pct-5months", label: "[加区]Simplii新客高息储蓄5.00%×5个月：上限C$10万、无月费无最低存款（至20… · simplii-hisa-5pct-5months" }
             - { value: "amobile-a-smart-20gb-100min", label: "[韩区]A모바일 A스마트 20GB/100분：7个月每月10韩元、eSIM即开（第8个月起2… · amobile-a-smart-20gb-100min" }
-            - { value: "eyes-mobile-l-special-7gb-zero-7m", label: "[韩区]아이즈모바일 [L]스페셜7GB+：7个月月租0韩元+送Naver Pay 5万（12… · eyes-mobile-l-special-7gb-zero-7m" }
             - { value: "usbank-smartly-checking-450", label: "[美区]U.S. Bank Smartly Checking开户最高$450：90天2笔直存$… · usbank-smartly-checking-450" }
             - { value: "rakuten-mobile-borderless-roaming-10gb", label: "[日区]Rakuten Mobile海外漫游10GB/月免费：100+国与机内漫游（12/1起… · rakuten-mobile-borderless-roaming-10gb" }
             - { value: "pawnhoster-free-30-days-hosting", label: "[全球]PawnHoster德国虚拟主机首30天$0：1站/10GB NVMe/cPanel（… · pawnhoster-free-30-days-hosting" }
@@ -160,9 +156,9 @@ content:
             - { value: "flovia-free-api-credits", label: "[全球]Flovia团购API免费额度：MiniMax图像/视频、ElevenLabs、Exa… · flovia-free-api-credits" }
             - { value: "pingvitals-free-macos", label: "[全球]PingVitals限时免费：Mac网络延迟/丢包7×24监控（macOS 15+M1） · pingvitals-free-macos" }
             - { value: "supershot-pro-lifetime-free", label: "[全球]SuperShot长截图App：Pro终身内购限时$0（年订$9.99） · supershot-pro-lifetime-free" }
-            - { value: "perplexity-orchestrator-free-flash-models", label: "[全球]Perplexity Orchestrator两款Flash模型$0：DeepSeek… · perplexity-orchestrator-free-flash-models" }
             - { value: "vercel-ai-gateway-free-audio-flint", label: "[全球]Vercel AI Gateway限免：Fish Audio S3 Pro/Trans… · vercel-ai-gateway-free-audio-flint" }
             - { value: "lynxoffice-free-office-suite", label: "[全球]LynxOffice免费办公套件：原生编辑Word/Excel/PPT/PDF＋22个… · lynxoffice-free-office-suite" }
+            - { value: "perplexity-orchestrator-free-flash-models", label: "[全球]Perplexity Orchestrator两款Flash模型$0：DeepSeek… · perplexity-orchestrator-free-flash-models" }
             - { value: "youtrip-my-beta-3pct-cashback", label: "[马区]YouTrip马来西亚公测早鸟：KYC后6个月海外线下3%返现（月上限RM25，最高R… · youtrip-my-beta-3pct-cashback" }
             - { value: "bait-mx-esim-portabilidad-9gb", label: "[墨区]Bait携号转网套餐：$100 MXN用30天9GB＋7款社媒无限（需墨西哥号码转入，… · bait-mx-esim-portabilidad-9gb" }
             - { value: "newsnow-realtime-news-aggregator", label: "[全球]NewsNow：22.6K Star实时热点聚合，免费开源可零成本自部署（MIT） · newsnow-realtime-news-aggregator" }
@@ -189,7 +185,6 @@ content:
             - { value: "zapier-mcp-free-tool-calls-2027", label: "[全球]Zapier MCP 限时免任务：成功调用不计任务数（至2027-01-05） · zapier-mcp-free-tool-calls-2027" }
             - { value: "worklittle-jobs-api-free-quota", label: "[全球]Worklittle Jobs API：搜职位/公司/薪资接口免费用，每月1,000条… · worklittle-jobs-api-free-quota" }
             - { value: "waymatrix-free-matrix-api", label: "[美/加区]WayMatrix 免费距离矩阵 API：每月25,000 elements、免绑卡 · waymatrix-free-matrix-api" }
-            - { value: "virgin-red-rewards-mastercard-75k", label: "[美区]Virgin Red Rewards Mastercard：开卡送75,000 Vir… · virgin-red-rewards-mastercard-75k" }
             - { value: "stepfun-step-code-step5-free", label: "[全球]阶跃星辰Step Code桌面端Step 5限时免费：至12/8、免绑卡 · stepfun-step-code-step5-free" }
             - { value: "berry-esim-jmb-700-coupon-2026", label: "[日区]ベリーeSIM×JMB：700円券先到1万名，12/18前登记 · berry-esim-jmb-700-coupon-2026" }
             - { value: "netfront-hk-kvm-1gb-bf2026", label: "[香港]NetFront黑五KVM：1核1GB/20GB年付$28，HKIX直连＋4个快照 · netfront-hk-kvm-1gb-bf2026" }
@@ -299,7 +294,6 @@ content:
             - { value: "claude-duet-promo-credit", label: "[美区]Claude Duet推广额度：每周$500、累计上限$3,000（11/23–12/… · claude-duet-promo-credit" }
             - { value: "gomo-th-annual-99-esim", label: "[泰国]GOMO by AIS 99铢/年：10GB 5G全年+10分钟通话，可选eSIM · gomo-th-annual-99-esim" }
             - { value: "cfe-internet-mx-free-esim", label: "[墨西哥]CFE Internet免费eSIM：预付包$35起/30天，含1GB+100分钟+… · cfe-internet-mx-free-esim" }
-            - { value: "giffgaff-200gb-12-18m-bf", label: "[英区]giffgaff黑五200GB：£12/月×18个月，每月多送150GB（12/7前激… · giffgaff-200gb-12-18m-bf" }
             - { value: "visible-plus-pro-annual-225", label: "[美区]Visible+ Pro年付$225（原$450）：码BLACKFRIDAY锁3年同价 · visible-plus-pro-annual-225" }
             - { value: "google-workspace-mcp-free-tier", label: "[全球]Google Workspace MCP正式开放：8款应用每天5,000次免费调用，免… · google-workspace-mcp-free-tier" }
             - { value: "clodhost-free-vps-beta", label: "[全球]ClodHost Beta：首台2核4GB/40GB NVMe VPS永久免费，含1年… · clodhost-free-vps-beta" }
@@ -344,7 +338,6 @@ content:
             - { value: "viktor-code-100-credits", label: "[全球]Viktor Code免费档：最高$100credits、免绑卡、永不过期（公司上下文… · viktor-code-100-credits" }
             - { value: "zopa-biscuit-20-referral", label: "[英区]Zopa Biscuit新户£20邀请奖励：30天内3笔卡消费（免月费、最高3%AER） · zopa-biscuit-20-referral" }
             - { value: "quadcode-ai-1000-credits", label: "[全球]Quadcode AI：注册送1,000credits，桌面端7天$0（代码/设计/视… · quadcode-ai-1000-credits" }
-            - { value: "grubhub-plus-free-year-2026", label: "[美区]Grubhub+免费一年：$0配送费（$90价值，12/7截止） · grubhub-plus-free-year-2026" }
             - { value: "aicomics-300-signup-credits", label: "[全球]AIComics新账号送300credits（AI画漫画，注册即得） · aicomics-300-signup-credits" }
             - { value: "vpsfree-io-free-nat-vps", label: "[全球]VPSFree.io免费NAT VPS：192MB/3GB NVMe/20端口，10天… · vpsfree-io-free-nat-vps" }
             - { value: "upcloud-blackfriday-500-trial", label: "[全球]UpCloud黑五：新用户$500试用额度30天（需卡验证、不扣费） · upcloud-blackfriday-500-trial" }
@@ -587,9 +580,9 @@ content:
             - { value: "scalekit-agentkit-free-tier", label: "[全球]Scalekit AgentKit：MCP网关免费层，每月1万次工具调用 · scalekit-agentkit-free-tier" }
             - { value: "gemini-tasks-free-jpkr", label: "[日/韩/美/加/澳/印]Gemini「Tasks」免费开放：把订位、比价、整理账单丢给它后台… · gemini-tasks-free-jpkr" }
             - { value: "nestdaddy-mcp-free", label: "[全球]NestDaddy MCP：给AI接上「今天的互联网」，每月1,000次免费、免绑卡 · nestdaddy-mcp-free" }
-            - { value: "yahoo-japan-agent-i-stamp-rally", label: "[日区]Yahoo!JAPAN「Agent i」集章：5次抽奖+完走50円PayPay（先到2… · yahoo-japan-agent-i-stamp-rally" }
             - { value: "call-e-free-credits", label: "[美/加区]CALL-E：让你的AI助手代打真实电话（新用户100免费额度） · call-e-free-credits" }
             - { value: "rankspot-1-credit", label: "[全球]RankSpot：给agent的SEO执行层，注册送$1额度、按月零订阅 · rankspot-1-credit" }
+            - { value: "yahoo-japan-agent-i-stamp-rally", label: "[日区]Yahoo!JAPAN「Agent i」集章：5次抽奖+完走50円PayPay（先到2… · yahoo-japan-agent-i-stamp-rally" }
             - { value: "sesame-voice-ai-free", label: "[多区]Sesame：真人级语音AI每天免费30分钟，打电话遥控Claude Code · sesame-voice-ai-free" }
             - { value: "hark-pro-free-agent", label: "[美/英/欧区]Hark Pro：全功能永久免费的个人AI代理，自带云端电脑代下单 · hark-pro-free-agent" }
             - { value: "aws-kiro-free-500-trial-credits", label: "[全球]AWS Kiro：永久免费50credits/月，首次升Pro当月免费+500cred… · aws-kiro-free-500-trial-credits" }
@@ -727,7 +720,26 @@ content:
             - { value: "google-ai-edge-gallery", label: "[全球]Google AI Edge Gallery：官方本地大模型试验场，离线聊天/识图/转… · google-ai-edge-gallery" }
             - { value: "fathom-free-meeting-notes", label: "[全球]Fathom免费版：会议录制与转写不限时长，送即时AI纪要（高级摘要限量） · fathom-free-meeting-notes" }
             - { value: "youtrip-au-esim-launch-10gb", label: "[澳区]YouTrip澳洲免费10GB eSIM：充A$100抢前100名，亚太/欧洲各100… · youtrip-au-esim-launch-10gb" }
+            - { value: "virgin-red-rewards-mastercard-75k", label: "[已归档] [美区]Virgin Red Rewards Mastercard：开卡送75,000 Vir… · virgin-red-rewards-mastercard-75k" }
       # <<< deal-options
+      - name: modified
+        label: 最后改动（可选；只删改文字、没重新核验事实时填当天，搜索引擎看到的更新日期跟着走）
+        type: date
+      - name: seo_title
+        label: 搜索标题（可选，浏览器标签和搜索结果里的标题；不填用「标题 · 羊毛情报局」）
+        type: string
+      - name: topic
+        label: 专题标签（可选，标题下和指南合集卡片上那个小标签；不填显示分类名）
+        type: string
+      - name: card_title
+        label: 卡片标题（可选，指南合集、分类页、条目详情页里那张卡片的标题；不填用标题）
+        type: string
+      - name: card_desc
+        label: 卡片摘要（可选，分类页指南卡片的一句话，以「→」结尾；不填取描述前 40 字）
+        type: string
+      - name: read_note
+        label: 来源说明（可选，「来源与参考」末尾那句；不填写「本站 发布日 撰写。」）
+        type: string
       - name: draft
         label: 草稿（打开就不上线）
         type: boolean
@@ -749,6 +761,21 @@ content:
       - name: description_en
         label: "EN · Description (search snippet, 120–155 chars)"
         type: text
+      - name: seo_title_en
+        label: "EN · Search title (optional; defaults to the title)"
+        type: string
+      - name: topic_en
+        label: "EN · Topic tag (optional; defaults to the category name)"
+        type: string
+      - name: card_title_en
+        label: "EN · Card title (optional; defaults to the title)"
+        type: string
+      - name: card_desc_en
+        label: "EN · Card summary (optional, ends with →; defaults to the first 60 chars of the description)"
+        type: string
+      - name: read_note_en
+        label: "EN · Source note (optional, last line of Sources)"
+        type: string
       - name: body_en
         label: "EN · Body (first paragraph is the intro; same sections, paragraphs and list items as Chinese, otherwise only the Chinese page is published)"
         type: rich-text

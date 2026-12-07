@@ -71,7 +71,9 @@ GUIDES_DIR_EN = ROOT / "en" / "guides"
 # 2026-12-07 追加 eSIM 提示 PDP 认证失败排障指南（eSIM 分类）。
 # 2026-12-07 追加 POVNOMAD 2026 圣诞 eSIM 抽奖指南（eSIM 分类，限时活动，至 2026-12-24 12:00 CET）。
 # 2026-12-07 追加 eSIM 机型兼容清单（eSIM 分类，双语文）。
-GUIDE_SLUGS = (
+# 2026-12-07：30 篇手写指南全部并入 content/guides/*.md；这里只剩排序用途（GUIDE_ORDER），
+# 内容一律在 Markdown 里改。不在此列的新文章排在它们前面（按发布日倒序），见下方 GUIDE_SLUGS。
+GUIDE_ORDER = (
     "topcashback-asda-mobile-uk-esim",
     "chatgpt-subscription-api-credits",
     "free-esim-trials",
@@ -107,8 +109,8 @@ GUIDE_SLUGS = (
 # 2026-12-05 手机写作入口：content/guides/*.md（Pages CMS 写入）排在手写指南之后，见 md_guides.py。
 from md_guides import load_md_guides, md_guide_slugs  # noqa: E402
 
-# 手机写的文章排在最前（新文章先看到），手写指南顺序不变
-GUIDE_SLUGS = md_guide_slugs(GUIDE_SLUGS) + GUIDE_SLUGS
+# 新写的文章排在最前（新文章先看到），原 30 篇按 GUIDE_ORDER；文件被删的 slug 自动跳过
+GUIDE_SLUGS = md_guide_slugs(GUIDE_ORDER) + tuple(s for s in GUIDE_ORDER if s in load_md_guides())
 
 
 def guide_has_en(slug: str) -> bool:
@@ -217,12 +219,7 @@ def _sitemap_groups(deals: list[dict], today_iso: str, zh_only: set[str] | froze
     # hreflang 统一用 zh-CN（2026-12-03 起与全站其他页面一致，原先是 zh-Hans）。
     import i18n  # 延迟导入：i18n 不依赖本模块，但体量大
 
-    GUIDES = {
-        v["slug"]: v for k, v in vars(i18n).items()
-        if k.startswith("GUIDE_") and isinstance(v, dict) and "slug" in v
-    }
-    for _slug, _g in load_md_guides().items():
-        GUIDES.setdefault(_slug, _g)
+    GUIDES = dict(load_md_guides())  # 2026-12-07 起指南只来自 content/guides/*.md
     LEGAL_UPDATED = i18n.LEGAL_UPDATED
 
     # 指南页渲染时拿得到 zh_only 条目（中文指南照常链过去），dateModified 同口径
