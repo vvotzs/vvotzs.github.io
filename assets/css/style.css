@@ -4901,7 +4901,6 @@ html[lang="en"] .gd-points b::after{ content: ": "; }
   .gd-sec.gd-appx{ margin-top: 34px; }
   .gd-links.gd-cards{ grid-template-columns: 1fr; }
   .gd-links.gd-cards .gd-link-t{ font-size: 14px; }
-  .gd-table tr, .gd-table tr:last-child{ border: 0; padding: 5px 0; }
 }
 /* 指南正文节标题保持可扫读；只有附录（站内相关/来源）用灰色小标题 */
 .gd-sec:not(.gd-appx) .gd-h2{ font-size: 17px; font-weight: 750; line-height: 1.4; color: var(--ink); letter-spacing: 0; }
@@ -5234,10 +5233,6 @@ html[lang="en"] .gd .gd-steps{ max-width: 68ch; }
   .gd-toc .gd-toc-x{ display: none; }
   .gd-toc.has-x .gd-toc-nd{ display: none; }
   .gd-toc.has-x .gd-toc-nm{ display: inline; }
-}
-/* 桌面表格正文 13.5px（与手机一致） */
-@media (min-width: 769px){
-  .gd-table td{ font-size: 13.5px; }
 }
 @media (max-width: 768px){
   .row1 h3 .rtag, .module h2 .count{ font-size: 11px; }
