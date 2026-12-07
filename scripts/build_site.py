@@ -8785,6 +8785,10 @@ def validate(deals: list[dict], en_map: dict) -> None:
     for deal in deals:
         if deal["id"] in _EN_HELD:  # 英文侧暂停的条目不出英文卡片
             continue
+        # 已过期的条目不出首页卡片，且过期后卡面不再带「≈$」折算、胶囊回到原文长度——
+        # 不跳过的话，到期那天的每日重建会因此整站停更（2026-12-08 zcode-weekend-glm54-100m）。
+        if deal.get("status") == "expired":
+            continue
         badge = value_badge(value_pair(deal, en_map.get(deal["id"], {}))[1], "en")
         if len(badge) > _EN_BADGE_BUDGET and deal.get("origin") != "phone":
             errors.append(
