@@ -2418,7 +2418,8 @@ def card(deal: dict, en: dict, today) -> str:
     cf_ex = cf_excerpt(_cf_text, CUR_LANG == "en")
 
     badge_zh, badge_en = value_badge(v_zh), value_badge(v_en, "en")
-    cf_badge = badge_en if CUR_LANG == "en" else badge_zh
+    # 2026-12-07 Jun：全站预估金额删除，全文弹层不再显示金额胶囊
+    cf_badge = ""
     badge_html = (
         f'<span class="{value_cls}">{bi(e(badge_zh), e(badge_en))}</span>'
         if (badge_zh or badge_en) else ""
@@ -2526,7 +2527,7 @@ def jump_card(deal: dict, en: dict, today, rank: int | None = None) -> str:
       {fav_html(deal, 22, en)}
       <span class="jump-main">
         <span class="jump-title">{bi(e(title_zh), e(title_en))}</span>
-        <span class="jump-sub"><span class="{value_cls}">{bi(e(value_badge(v_zh)), e(value_badge(v_en, 'en')))}</span>{cat_tag_html}<span class="jump-meta">{bi(e(meta_zh), e(meta_en))}</span></span>
+        <span class="jump-sub">{cat_tag_html}<span class="jump-meta">{bi(e(meta_zh), e(meta_en))}</span></span>
       </span>
       {icon('external', 'jump-arrow')}
     </a>"""
@@ -3077,7 +3078,7 @@ def render_deal_page(deal: dict, en: dict, lang: str, today, en_map: dict, relat
         rel_v = (value_pair(rel_deal, rel_en)[1] if is_en else value_pair(rel_deal, rel_en)[0])
         # 2026-12-05 用户：详情页底部卡片与指南文章页「站内相关」卡片同款
         # （.gd-link-card：小标签 + 标题 + 箭头）；小标签 = 地区 · 价值。
-        rel_kick = " · ".join(x for x in (region_label_text(rel_rtag), value_badge(rel_v, lang)) if x)
+        rel_kick = region_label_text(rel_rtag)  # 2026-12-07 Jun：去掉预估金额
         rel_kick_html = f'<span class="gd-link-k">{e(rel_kick)}</span>' if rel_kick else ""
         rel_items.append(
             f'<li><a class="gd-link-card is-mini" href="/{e(deal_path(rel_deal["id"], lang))}">'
@@ -3231,7 +3232,7 @@ def render_deal_page(deal: dict, en: dict, lang: str, today, en_map: dict, relat
             alt_items.append(
                 f'<li><a class="dp-alt-card" href="/{e(deal_path(alt["id"], lang))}">'
                 f'<span class="dp-alt-t">{a_tag}{e(a_title)}</span>'
-                f'<span class="dp-alt-m"><span class="dp-alt-v">{e(value_badge(a_val, lang))}</span>'
+                f'<span class="dp-alt-m">'
                 f'<span class="dp-alt-d">{e(a_dl)}</span></span></a></li>'
             )
         alt_html = (
@@ -9746,7 +9747,7 @@ def main() -> None:
                 f"{value_expected(deal):g}",
                 fav if (FAV_DIR / f"{fav}.webp").exists() else "",
                 monogram_for(deal, en),
-                value_badge(v_en if is_en else v_zh, "en" if is_en else "zh"),
+                "",  # 2026-12-07 Jun：搜索结果不显示预估金额
                 short_deadline(deal, today)[1 if is_en else 0],
                 search_score[deal["id"]],
                 added_epoch_ms(deal),
