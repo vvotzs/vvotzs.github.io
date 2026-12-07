@@ -1598,8 +1598,8 @@ GUIDE_FREE_ESIM: dict = {
             " is a bonus, and anything valid for a few days is for arrival day only.",
         ),
         "caption": (
-            "按门槛从易到难排；「大陆」列按站内判据：允许在线开卡且漫游清单含中国内地。",
-            "Ordered from the easiest claim to the most conditional; the Mainland column follows our rule: online a"
+            "按门槛从易到难排；「大陆」一项按站内判据：允许在线开卡且漫游清单含中国内地。",
+            "Ordered from the easiest claim to the most conditional; the Mainland tag follows our rule: online a"
             "ctivation allowed and mainland China in the roaming list.",
         ),
         "head": (
@@ -2224,8 +2224,8 @@ GUIDE_FREE_AI_API: dict = {
             "fers only if you can use them inside the window.",
         ),
         "caption": (
-            "按门槛从易到难排；「地区」列写官方可注册范围，中国区两条要大陆手机号或微信小程序账号。",
-            "Ordered from the easiest claim to the most conditional; the Region column follows the official sign-up"
+            "按门槛从易到难排；「地区」一项写官方可注册范围，中国区两条要大陆手机号或微信小程序账号。",
+            "Ordered from the easiest claim to the most conditional; the Region tag follows the official sign-up"
             " scope, and the two China offers need a mainland number or a WeChat mini-program account.",
         ),
         "region": True,
@@ -4153,15 +4153,15 @@ GUIDE_OPENCODE_FREE: dict = {
                     "t": "table",
                     "key": "global",
                     "caption": (
-                        "按上手难度排；「大陆可用」列只写官方写明的情况，标 — 的为官方未写明，汇总在「提醒与待核实」。",
-                        "Ordered from easiest to set up; the sign-up notes column lists what each provider asks for"
+                        "按上手难度排；「大陆可用」一项只写官方写明的情况，标 — 的为官方未写明，汇总在「提醒与待核实」。",
+                        "Ordered from easiest to set up; the sign-up notes tag lists what each provider asks for"
                         ", and anything we haven't confirmed is collected under Caveats and open questions.",
                     ),
                     "head": [
                         ("平台", "Provider"),
                         ("免费内容", "Free allowance"),
                         ("限制", "Limits"),
-                        ("大陆可用", "Sign-up notes"),
+                        ("大陆", "Sign-up notes"),
                         ("来源", "Source"),
                     ],
                     "rows": [
@@ -4312,7 +4312,7 @@ GUIDE_OPENCODE_FREE: dict = {
                         ("平台", "Provider"),
                         ("免费内容", "Free allowance"),
                         ("限制", "Limits"),
-                        ("大陆可用", "Sign-up notes"),
+                        ("大陆", "Sign-up notes"),
                         ("来源", "Source"),
                     ],
                     "rows": [
@@ -6669,8 +6669,8 @@ GUIDE_CLOUD_FREE_COMPARE: dict = {
                     "t": "table",
                     "key": "always-free",
                     "caption": (
-                        "「开户要求」列只写官方页面写明的内容。",
-                        "The sign-up column lists only what the official pages state.",
+                        "「开户要求」一项只写官方页面写明的内容。",
+                        "The sign-up tag lists only what the official pages state.",
                     ),
                     "head": [
                         ("平台", "Provider"),
@@ -6985,8 +6985,8 @@ GUIDE_CLOUD_FREE_COMPARE: dict = {
                     "t": "table",
                     "key": "startups",
                     "caption": (
-                        "「现状」列是 2026-12-05 官网能看到的情况。",
-                        "The status column reflects what the official sites showed on 5 Dec 2026.",
+                        "「现状」一项是 2026-12-05 官网能看到的情况。",
+                        "The status tag reflects what the official sites showed on 5 Dec 2026.",
                     ),
                     "head": [
                         ("计划", "Program"),

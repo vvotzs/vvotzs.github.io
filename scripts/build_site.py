@@ -6762,6 +6762,19 @@ def en_guide_skips(slug: str, deal_id: str, is_en: bool) -> bool:
     return True
 
 
+def _gd_spec_li(name_html: str, pairs: list[tuple[str, str]]) -> str:
+    """对照数据的一个清单项：条目名领头，下面每列各起一行「小标签：值」。
+
+    2026-12-07 站长拍板「指南去表格」：表格（.gd-table）在手机上把第 4、5 列
+    display:none 掉，开户要求 / 来源 / 处理时长这些列等于没写；这里改用站上既有的
+    gd-points 清单（b 标签自带「：」），每一列都带自己的标签，任何屏宽都不丢信息。
+    name_html / value 传已经转义好的 HTML（可能含站内链接与来源外链）。
+    """
+    lines = [f'<b>{e(label)}</b>{value}' for label, value in pairs]
+    body = f'<br>{"<br>".join(lines)}' if lines else ""
+    return f'<li>{name_html}{body}</li>'
+
+
 def render_guide_page(guide: dict, deals_by_id: dict, en_map: dict, today, lang: str) -> str:
     """一份榜单式指南（单语）：面包屑 + 标题导语 + 吸顶胶囊 + 对比表 + 若干小节。
 
@@ -6822,48 +6835,57 @@ def render_guide_page(guide: dict, deals_by_id: dict, en_map: dict, today, lang:
     # 2026-12-05 用户（博客文章写法）：页头只留「发布日期 · 专题 · 最后核验」一行，
     # 计数一句（count_note / gd_count）不再渲染，文案保留在数据里。
 
-    # 对比表（2026-12-03 Zov 拍板：从正文末尾提到四个分类小节之前，紧接导语与吸顶条，
-    # 首屏就能看到 16 家的完整对照，搜索引擎与 AI 抓摘要时也不必先翻完长文）
+    # 对比表 → 「条目领头 + 小标签」清单（2026-12-07 站长拍板：指南去表格）
+    # 2026-12-03 Zov 拍板把对照表从正文末尾提到分类小节之前，位置与导语不动；
+    # 只把渲染从 <table class="gd-table"> 换成站上既有的 gd-points 清单。
     table = guide["table"]
     table_id = f'sec-{table["key"]}'
-    rows_html = []
+    table_key = e(str(table["key"]))
+    li_html = []
     for row in table["rows"]:
         deal, en = need(row["id"])
         if en_guide_skips(slug, deal["id"], is_en):
             continue
+        cn_label = _gd(table["head"][3], is_en)
         if table.get("region"):
             # 非 eSIM 榜单：这一列写「地区」（全球 / 中国区），不搬「大陆可用」的绿章
             region = _gd(row["region"], is_en) if row.get("region") else "—"
-            cn_html = f'<td class="gd-reg" data-label="{e(_gd(table["head"][3], is_en))}">{e(region)}</td>'
         else:
             cn = deal.get("cn_usable")
             if deal.get("id") == "firsty-free-esim-global":
-                cn_html = f'<td class="gd-no">{e(ui("gd_cn_ended"))}</td>'
+                region = ui("gd_cn_ended")
             elif cn is True:
-                cn_html = f'<td class="gd-yes">{e(ui("gd_cn"))}</td>'
+                region = ui("gd_cn")
             elif cn is False:
-                cn_html = f'<td class="gd-no">{e(ui("gd_cn_no"))}</td>'
+                region = ui("gd_cn_no")
             else:
-                cn_html = '<td class="gd-dim">—</td>'
-        rows_html.append(
-            f'<tr><td class="gd-tb-brand">'
-            f'<a href="/{e(deal_path(deal["id"], lang))}">'
-            f'{e(_gd(row["brand"], is_en) if row.get("brand") else brand_name(deal, en, is_en))}</a></td>'
-            f'<td class="gd-tb-v">{e(_gd(row["value"], is_en))}</td>'
-            f'<td>{e(_gd(row["gate"], is_en))}</td>{cn_html}'
-            f'<td data-label="{e(_gd(table["head"][4], is_en))}">{e(_gd(row["life"], is_en))}</td></tr>'
+                region = "—"
+            # 中文「大陆：大陆可用」重复一个词，只在这一列去掉前缀（英文 CN OK 不会重复）
+            if not is_en and region.startswith(cn_label) and len(region) > len(cn_label):
+                region = region[len(cn_label):]
+        brand = _gd(row["brand"], is_en) if row.get("brand") else brand_name(deal, en, is_en)
+        name_html = (
+            f'<a class="gd-brand" href="/{e(deal_path(deal["id"], lang))}">{e(brand)}</a>'
         )
-    thead = "".join(f'<th scope="col">{e(_gd(h, is_en))}</th>' for h in table["head"])
-    # 说明文字放在滚动容器外：手机上表宽 560px，说明跟着表一起被裁掉只剩半句；
-    # 表内仍留一份读屏可读的 <caption>（视觉隐藏），表格语义不丢。
+        li_html.append(
+            _gd_spec_li(
+                name_html,
+                [
+                    (_gd(table["head"][1], is_en), e(_gd(row["value"], is_en))),
+                    (_gd(table["head"][2], is_en), e(_gd(row["gate"], is_en))),
+                    (cn_label, e(region)),
+                    (_gd(table["head"][4], is_en), e(_gd(row["life"], is_en))),
+                ],
+            )
+        )
+    # 说明文字仍用小字注放在清单上方（原 .gd-table-note，样式不新增）
     table_html = (
         f'<section class="gd-sec" id="{table_id}">'
         f'<h2 class="gd-h2">{e(_gd(table["h2"], is_en))}'
-        f'<span class="gd-h2-n">{len(rows_html)}</span></h2>'
+        f'<span class="gd-h2-n">{len(li_html)}</span></h2>'
         f'<p class="gd-sec-lead">{e(_gd(table["lead"], is_en))}</p>'
-        f'<p class="gd-table-note" id="gd-tbl-{e(str(table["key"]))}">{e(_gd(table["caption"], is_en))}</p>'
-        f'<div class="gd-table-wrap"><table class="gd-table" aria-describedby="gd-tbl-{e(str(table["key"]))}">'
-        f'<thead><tr>{thead}</tr></thead><tbody>{"".join(rows_html)}</tbody></table></div></section>'
+        f'<p class="gd-table-note" id="gd-tbl-{table_key}">{e(_gd(table["caption"], is_en))}</p>'
+        f'<ul class="gd-points" aria-describedby="gd-tbl-{table_key}">{"".join(li_html)}</ul></section>'
     )
 
     # 小节 + 提醒：与对比表一起排进吸顶胶囊条，顺序就是正文顺序（对比表第一）
@@ -7240,17 +7262,18 @@ def _gd_block_html(block: dict, is_en: bool, lang: str, need_deal) -> str:
         lis.sort(key=lambda x: "is-mini" in x)  # 关联挂件在前，稳定排序保留原顺序
         return f'<ul class="gd-links gd-cards">{"".join(lis)}</ul>'
     if t == "table":
-        # 文章式指南里的对照表（2026-12-04 OpenCode 免费模型指南）：沿用榜单式指南的
-        # .gd-table 版式（手机上第 4、5 列收起），第一列有 id 就链到站内详情页，
-        # 最后一列放官方来源外链（新窗口、非推广）。行里的 id 会被 _guide_deal_ids 收进回链。
+        # 文章式指南里的对照表 → 「条目领头 + 小标签」清单（2026-12-07 站长：指南去表格）。
+        # 原版是 .gd-table，手机上第 4、5 列被 display:none 藏掉；现在每列都带标签。
+        # 第一列有 id 就链到站内详情页，最后一列是官方来源外链（新窗口、非推广）。
+        # 行里的 id 仍会被 _guide_deal_ids / ItemList 收进去，结构化数据不变。
         head = block["head"]
-        rows_html = []
+        li_html = []
         for row in block["rows"]:
             name = e(_gd(row["name"], is_en))
             if row.get("id"):
                 deal, _ = need_deal(row["id"])
                 if not _deal_paused(deal["id"], is_en):  # 本次暂停：只留文字，不做站内链
-                    name = f'<a href="/{e(deal_path(deal["id"], lang))}">{name}</a>'
+                    name = f'<a class="gd-brand" href="/{e(deal_path(deal["id"], lang))}">{name}</a>'
             sep = ", " if is_en else "、"
             # 来源外链过 safe_url（与 refs 同一函数）：不合规的协议降级成不可点的文字（第三轮复检 1.6）
             srcs = sep.join(
@@ -7259,19 +7282,18 @@ def _gd_block_html(block: dict, is_en: bool, lang: str, need_deal) -> str:
                 if safe_url(s.get("href")) else e(_gd(s["label"], is_en))
                 for s in row.get("src", [])
             )
-            rows_html.append(
-                f'<tr><td class="gd-tb-brand">{name}</td>'
-                f'<td>{e(_gd(row["value"], is_en))}</td>'
-                f'<td>{e(_gd(row["gate"], is_en))}</td>'
-                f'<td data-label="{e(_gd(head[3], is_en))}">{e(_gd(row["region"], is_en))}</td>'
-                f'<td data-label="{e(_gd(head[4], is_en))}">{srcs or "—"}</td></tr>'
-            )
-        thead = "".join(f'<th scope="col">{e(_gd(h, is_en))}</th>' for h in head)
+            pairs = [
+                (_gd(head[1], is_en), e(_gd(row["value"], is_en))),
+                (_gd(head[2], is_en), e(_gd(row["gate"], is_en))),
+                (_gd(head[3], is_en), e(_gd(row["region"], is_en))),
+            ]
+            if head[4:]:
+                pairs.append((_gd(head[4], is_en), srcs or "—"))
+            li_html.append(_gd_spec_li(name, pairs))
         key = e(str(block["key"]))
         return (
             f'<p class="gd-table-note" id="gd-tbl-{key}">{e(_gd(block["caption"], is_en))}</p>'
-            f'<div class="gd-table-wrap"><table class="gd-table" aria-describedby="gd-tbl-{key}">'
-            f'<thead><tr>{thead}</tr></thead><tbody>{"".join(rows_html)}</tbody></table></div>'
+            f'<ul class="gd-points" aria-describedby="gd-tbl-{key}">{"".join(li_html)}</ul>'
         )
     if t == "img":
         src = str(block.get("src") or "")
