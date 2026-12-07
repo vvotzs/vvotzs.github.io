@@ -176,7 +176,12 @@ def submit(urls: list[str], endpoint: str = ENDPOINT) -> int:
         ).encode()
         req = urllib.request.Request(
             endpoint, data=body, method="POST",
-            headers={"Content-Type": "application/json; charset=utf-8"},
+            headers={
+                "Content-Type": "application/json; charset=utf-8",
+                # 站长口径：对外请求一律带浏览器 UA，别用 urllib 默认的 Python-urllib/3.x
+                "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
+                              "(KHTML, like Gecko) Chrome/120.0 Safari/537.36",
+            },
         )
         try:
             with urllib.request.urlopen(req, timeout=60) as resp:
