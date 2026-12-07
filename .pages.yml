@@ -78,6 +78,10 @@ content:
         options:
           placeholder: 搜索或选择条目
           values:
+            - { value: "docker-agentic-platform-250-sandbox-credit", label: "[全球]Docker新用户$250沙盒额度（平常$25，需绑卡） · docker-agentic-platform-250-sandbox-credit" }
+            - { value: "fortytwo-deepseek-v4-1-flash-free", label: "[全球]Fortytwo免费调DeepSeek V4.1 Flash，100万上下文 · fortytwo-deepseek-v4-1-flash-free" }
+            - { value: "surething-500-credits-free", label: "[全球]Surething送500积分：每月最多5天刷回150 · surething-500-credits-free" }
+            - { value: "coarena-free-key-24-models", label: "[全球]Coarena免费Key：一个Key调24款模型 · coarena-free-key-24-models" }
             - { value: "glary-malware-hunter-pro-1year-free", label: "[全球]Glary Malware Hunter Pro免费1年（12/30截止） · glary-malware-hunter-pro-1year-free" }
             - { value: "youcom-api-100-credits", label: "[全球]You.com API注册送$100额度：免绑卡，最高$1,000创业额度 · youcom-api-100-credits" }
             - { value: "tencentcloud-openclaw-free-30d", label: "[中国区]腾讯云OpenClaw云服务器免费30天（日常¥90/月） · tencentcloud-openclaw-free-30d" }
@@ -305,7 +309,7 @@ content:
             - { value: "purevpn-130-cashback-topcashback-au", label: "[澳区]PureVPN×TopCashback AU返130%：$95.85返A$179.17 · purevpn-130-cashback-topcashback-au" }
             - { value: "ecos-trial-mining-s21xp-30d", label: "[全球]ECOS免费试挖30天：S21 XP算力，官方估最高$300 · ecos-trial-mining-s21xp-30d" }
             - { value: "povo-fukusen-new-line-data-bonus", label: "[日区]povo2.0副回线新规注册：码AUKAITEKI送0.1GB+10次24小时不限量（… · povo-fukusen-new-line-data-bonus" }
-            - { value: "fifth-third-momentum-checking-450", label: "[美区]Fifth Third支票$450：$500直存得$300，再存$5,000留90天加… · fifth-third-momentum-checking-450" }
+            - { value: "fifth-third-momentum-checking-450", label: "[美区]Fifth Third开户奖励$450：$500直存得$300，再存$5,000加$1… · fifth-third-momentum-checking-450" }
             - { value: "truist-one-checking-500", label: "[美区]Truist One/Marquee支票$500：120天内两笔$2,000直存+20… · truist-one-checking-500" }
             - { value: "povo2-povo-ai-chatgpt55-free", label: "[日区]povo2.0用户免费用ChatGPT 5.5/5.5 Pro/5.5 Thinkin… · povo2-povo-ai-chatgpt55-free" }
             - { value: "factory-droid-free-plan", label: "[全球]Factory Droid免费版$0：自带模型（ChatGPT/Copilot/Ope… · factory-droid-free-plan" }
@@ -365,7 +369,7 @@ content:
             - { value: "tradingview-cme-the-leap-nov2026", label: "[全球]TradingView×CME「The Leap」模拟盘赛：$50,000现金奖池 · tradingview-cme-the-leap-nov2026" }
             - { value: "gensyn-agent-arena-evidence-mining", label: "[全球]Gensyn Agent Arena证据挖掘赛：$7,250奖池 · gensyn-agent-arena-evidence-mining" }
             - { value: "opencode-zen-free-models", label: "[全球]OpenCode客户端12款免费模型：Seaglass Alpha 1M上下文、Dee… · opencode-zen-free-models" }
-            - { value: "google-ai-pro-coursera-3m", label: "[全球]Coursera×Google：报职业证书课送3个月Google AI Pro · google-ai-pro-coursera-3m" }
+            - { value: "google-ai-pro-coursera-3m", label: "[全球]Coursera报课领3个月Google AI Pro：证书课即送 · google-ai-pro-coursera-3m" }
             - { value: "akamai-linode-100-credit", label: "[全球]Akamai Cloud（原Linode）新客$100额度：60天有效，需绑卡 · akamai-linode-100-credit" }
             - { value: "iflytek-spark-x26-1b-free-tokens", label: "[中国区]讯飞星火Spark-X2.6：实名新号领10亿Tokens（31天有效） · iflytek-spark-x26-1b-free-tokens" }
             - { value: "visible-us-free-trial-15d", label: "[美区]Visible免费试用15天：无限流量+真实美国号，免绑卡 · visible-us-free-trial-15d" }
@@ -620,7 +624,7 @@ content:
             - { value: "td-bank-checking-300", label: "[美区]TD Bank新支票账户：$300/$200直存奖励（至2027-01-30） · td-bank-checking-300" }
             - { value: "rakuten-alliant-checking-200", label: "[美区]Rakuten×Alliant高息支票账户：$200返现（或2万Amex/Bilt积分） · rakuten-alliant-checking-200" }
             - { value: "bybit-eu-card-welcome-120", label: "[欧区]Bybit EU卡新客：€120返现+订阅实付返还最高€50 · bybit-eu-card-welcome-120" }
-            - { value: "xiaomi-india-google-ai-pro-3m", label: "[印度区]小米/红米印度设备×Google AI Pro：免费3个月 · xiaomi-india-google-ai-pro-3m" }
+            - { value: "xiaomi-india-google-ai-pro-3m", label: "[印度区]Xiaomi用户3个月Google AI Pro免费：印度小米/红米设备可领 · xiaomi-india-google-ai-pro-3m" }
             - { value: "unicom-cloud-free-ai-desktop", label: "[中国区]联通云新客：0元用1个月AI云桌面（4核8G+千问办公） · unicom-cloud-free-ai-desktop" }
             - { value: "openrouter-qwen4-max-free", label: "[全球]OpenRouter免费旗舰模型：Qwen4-Max/Hy4 Flash（100万上下… · openrouter-qwen4-max-free" }
             - { value: "tencent-tokenhub-new-user-pack", label: "[中国区]腾讯云TokenHub新人免费包：每个模型100万Tokens（1年有效） · tencent-tokenhub-new-user-pack" }

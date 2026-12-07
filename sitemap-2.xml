@@ -2,6 +2,24 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
+    <loc>https://bricksub.com/d/perplexity-nvidia-rtx/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/perplexity-nvidia-rtx/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/perplexity-nvidia-rtx/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/d/perplexity-nvidia-rtx/"/>
+    <lastmod>2026-11-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://bricksub.com/en/d/perplexity-nvidia-rtx/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/perplexity-nvidia-rtx/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/perplexity-nvidia-rtx/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/d/perplexity-nvidia-rtx/"/>
+    <lastmod>2026-11-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://bricksub.com/d/youtrip-my-beta-3pct-cashback/</loc>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/youtrip-my-beta-3pct-cashback/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/youtrip-my-beta-3pct-cashback/"/>
@@ -4030,24 +4048,6 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/horizon-free-europe-esim/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/d/horizon-free-europe-esim/"/>
     <lastmod>2026-12-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://bricksub.com/d/kolet-virgin-atlantic-free-esim/</loc>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/kolet-virgin-atlantic-free-esim/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/kolet-virgin-atlantic-free-esim/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/d/kolet-virgin-atlantic-free-esim/"/>
-    <lastmod>2026-11-21</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://bricksub.com/en/d/kolet-virgin-atlantic-free-esim/</loc>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/kolet-virgin-atlantic-free-esim/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/kolet-virgin-atlantic-free-esim/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/d/kolet-virgin-atlantic-free-esim/"/>
-    <lastmod>2026-11-21</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>

@@ -1982,6 +1982,24 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://bricksub.com/d/docker-agentic-platform-250-sandbox-credit/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/docker-agentic-platform-250-sandbox-credit/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/docker-agentic-platform-250-sandbox-credit/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/d/docker-agentic-platform-250-sandbox-credit/"/>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://bricksub.com/en/d/docker-agentic-platform-250-sandbox-credit/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/docker-agentic-platform-250-sandbox-credit/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/docker-agentic-platform-250-sandbox-credit/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/d/docker-agentic-platform-250-sandbox-credit/"/>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://bricksub.com/d/coop-bank-switch-200/</loc>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/coop-bank-switch-200/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/coop-bank-switch-200/"/>
@@ -4030,24 +4048,6 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/articul8-bivia-1b-tokens/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/d/articul8-bivia-1b-tokens/"/>
     <lastmod>2026-11-22</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://bricksub.com/d/perplexity-nvidia-rtx/</loc>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/perplexity-nvidia-rtx/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/perplexity-nvidia-rtx/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/d/perplexity-nvidia-rtx/"/>
-    <lastmod>2026-11-19</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://bricksub.com/en/d/perplexity-nvidia-rtx/</loc>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/perplexity-nvidia-rtx/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/perplexity-nvidia-rtx/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/d/perplexity-nvidia-rtx/"/>
-    <lastmod>2026-11-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
