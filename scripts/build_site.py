@@ -4545,8 +4545,6 @@ def cat_row(deal: dict, en: dict, lang: str, today, ended_label: bool = False) -
     highlight = (en.get("highlight") or deal.get("highlight") or "") if is_en else (deal.get("highlight") or "")
     regions = (en.get("regions") or deal.get("regions", "")) if is_en else deal.get("regions", "")
     regions = strip_region_bracket(regions)
-    rcode = region_code_of(deal)
-    rcode_html = f'<b class="cr-code">{e(rcode)}</b>' if rcode else ""
     dl = short_deadline(deal, today)[1 if is_en else 0]
     end = parse_date(deal.get("end", ""))
     if ended_label and end:
@@ -4554,13 +4552,12 @@ def cat_row(deal: dict, en: dict, lang: str, today, ended_label: bool = False) -
     hot = " hot" if end and 0 <= (end - today).days <= EXPIRING_DAYS else ""
     aff, _ = deal_affiliate(deal)
     aff_tag = f'<span class="aff-tag">{e(U["aff_badge"][1 if is_en else 0])}</span>' if aff else ""
-    cn_html = cn_badge(deal, is_en, sep=False)
+    # 2026-12-07 Jun：底行地区代码与标题前缀重复，改放「大陆可用」；没有就不写
+    cn_html = cn_badge(deal, is_en, bare=True)
     if cn_html:
-        # 地区文字可省略号截断，「· 大陆可用」固定不缩，永远看得见
-        region_line = (f'<span class="cat-region has-cn">{rcode_html}<span class="cr-t">{e(regions)}</span>'
-                       f'{cn_html}</span>')
+        region_line = (f'<span class="cat-region has-cn">{cn_html}<span class="cr-t">{e(regions)}</span></span>')
     else:
-        region_line = f'<span class="cat-region">{rcode_html}{e(regions)}</span>'
+        region_line = f'<span class="cat-region">{e(regions)}</span>'
     return (
         f'<li><a class="cat-card" href="/{e(deal_path(deal["id"], lang))}">'
         f'<span class="cat-crow"><span class="ico-col cat-ico-col">{fav_html(deal, 26, en)}</span><span class="cat-cmain">'
