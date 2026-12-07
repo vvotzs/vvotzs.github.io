@@ -1,12 +1,12 @@
 {
-  "last_updated": "2026-12-07T01:02:07+08:00",
-  "last_updated_human": "2026-12-07 01:02",
+  "last_updated": "2026-12-07T15:05:24+08:00",
+  "last_updated_human": "2026-12-07 15:05",
   "timezone": "Asia/Shanghai",
   "counts": {
-    "total": 798,
-    "active": 641,
+    "total": 799,
+    "active": 642,
     "expiring_soon": 32,
-    "closing_30d": 109,
+    "closing_30d": 110,
     "expired": 157
   },
   "categories": {
@@ -15,7 +15,7 @@
     "bank": 109,
     "cloud": 109,
     "esim": 155,
-    "software": 72
+    "software": 73
   },
   "archive_retention_days": "permanent",
   "expiring_threshold_days": 7
