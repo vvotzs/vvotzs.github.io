@@ -4073,6 +4073,9 @@ def _region_key(deal: dict) -> str:
     return m.group(1) if m else ""
 
 
+RELATED_LIMIT = 5
+
+
 def related_deals(deal: dict, by_cat: dict[str, list[dict]], by_region: dict[str, list[dict]],
                   by_sect: dict[tuple[str, str], list[dict]] | None = None, today=None) -> list[dict]:
     """详情页底部内链：同分类里相邻的 4 条 + 同地区 2 条，按条目 id 轮转。
@@ -4084,7 +4087,7 @@ def related_deals(deal: dict, by_cat: dict[str, list[dict]], by_region: dict[str
     候选池先滤掉 `status == "expired"` 的条目：否则 20 个活跃页面的相关推荐里会
     混进已经结束的活动（Hark 复查点名 jio / mistral / gcp 三条被链了 12–14 次）。
     """
-    limit = 6
+    limit = RELATED_LIMIT  # 2026-12-08 用户规定：一个页面的相关推荐最多 5 个（原 6）
     picks: list[dict] = []
     seen = {deal["id"]}
 

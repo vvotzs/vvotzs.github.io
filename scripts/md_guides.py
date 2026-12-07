@@ -695,6 +695,26 @@ def _add_related(sections: list[dict], items: list[dict], P) -> None:
         blk["items"].extend(items)
 
 
+RELATED_MAX = 5  # 2026-12-08 用户规定：一个页面的相关推荐最多 5 个；超出的按顺序截掉并告警
+
+
+def _cap_related(out: dict[str, dict]) -> None:
+    for slug, g in out.items():
+        for s in g["sections"]:
+            if s["key"] != "related":
+                continue
+            n = 0
+            for b in s["blocks"]:
+                if b["t"] != "links":
+                    continue
+                keep = max(0, RELATED_MAX - n)
+                if len(b["items"]) > keep:
+                    drop = [it.get("id") or it.get("slug") or it.get("href") for it in b["items"][keep:]]
+                    print(f"  ! content/guides/{slug}.md：「站内相关」超过 {RELATED_MAX} 条，未显示：{', '.join(map(str, drop))}")
+                    b["items"] = b["items"][:keep]
+                n += len(b["items"])
+
+
 def _link_guides(out: dict[str, dict]) -> None:
     """关联文章双向：A 选了 B，A、B 两篇的「站内相关」都出对方（不存在的 slug 告警跳过，已链过的不重复）。"""
     pairs: list[tuple[str, str]] = []
@@ -754,6 +774,7 @@ def load_md_guides() -> dict[str, dict]:
             if g:
                 out[g["slug"]] = g
         _link_guides(out)
+        _cap_related(out)
     _CACHE = dict(sorted(out.items(), key=lambda kv: (kv[1]["published"], kv[0])))
     return _CACHE
 
