@@ -78,6 +78,7 @@ content:
         options:
           placeholder: 搜索或选择条目
           values:
+            - { value: "glary-malware-hunter-pro-1year-free", label: "[全球]Glary Malware Hunter Pro免费1年（12/30截止） · glary-malware-hunter-pro-1year-free" }
             - { value: "youcom-api-100-credits", label: "[全球]You.com API注册送$100额度：免绑卡，最高$1,000创业额度 · youcom-api-100-credits" }
             - { value: "tencentcloud-openclaw-free-30d", label: "[中国区]腾讯云OpenClaw云服务器免费30天（日常¥90/月） · tencentcloud-openclaw-free-30d" }
             - { value: "aliyun-wanzhizhi-ai-site-15", label: "[中国区]阿里云万小智AI建站首月15元：送2000灵感值+1年.CN域名（日常¥30/月） · aliyun-wanzhizhi-ai-site-15" }
