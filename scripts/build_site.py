@@ -184,8 +184,50 @@ def ld_json(obj, **kw) -> str:
 # 四个聚合分区（新收录 / 高价值榜 / 即将截止 / 抽奖）用到的条目另外并入对应分类，
 # 保证点跳转卡一定能滚到那张卡（#deal-<id> 必须存在）。
 # 验收口径：首页 gzip ≤ 250KB、DOM ≤ 1.3 万、CLS = 0。
-HOME_CAT_CARDS = 24
-HOME_ARCHIVE_CARDS = 8
+# 排序设置（2026-12-08 进 CMS）：content/settings/ranking.yml，缺项 / 非法值按这里的默认值
+RANK_DEFAULTS: dict[str, tuple[float, float, float]] = {  # 键: (默认, 最小, 最大)
+    "value_tier_worth": (1.5, 0, 10), "stale_days": (90, 1, 3650), "disputed_tiers": (2, 0, 20),
+    "far_tiers": (1, 0, 20), "soon_days": (7, 0, 90), "soon_bonus": (8, 0, 99), "utility_bonus": (4, 0, 99),
+    "cost_free": (0, 0, 20), "cost_trial": (1, 0, 20), "cost_invite": (2, 0, 20), "cost_topup": (3, 0, 20),
+    "cost_volume": (3, 0, 20), "kyc_none": (0, 0, 20), "kyc_cn_ok": (0, 0, 20), "kyc_cn_ok_extra": (1, 0, 20),
+    "kyc_foreign_only": (2, 0, 20), "diversity_top": (10, 0, 100), "diversity_per_provider": (2, 1, 100),
+    "home_cat_cards": (24, 1, 200), "home_archive_cards": (8, 0, 200),
+}
+_RANK_INT = {k for k in RANK_DEFAULTS if k != "value_tier_worth"}
+
+
+def load_rank_settings() -> dict:
+    cfg: dict = {k: v[0] for k, v in RANK_DEFAULTS.items()}
+    cfg["en_kyc_neutral"] = True
+    path = ROOT / "content" / "settings" / "ranking.yml"
+    try:
+        import yaml  # type: ignore
+        raw = yaml.safe_load(path.read_text(encoding="utf-8")) or {} if path.exists() else {}
+    except Exception as exc:  # 文件写坏了：整站照默认值排，不停更
+        print(f"::warning file=content/settings/ranking.yml::排序设置读不了（{exc}），全部按默认值", file=sys.stderr)
+        raw = {}
+    if not isinstance(raw, dict):
+        raw = {}
+    for k, (dflt, lo, hi) in RANK_DEFAULTS.items():
+        v = raw.get(k)
+        if v in (None, ""):
+            continue
+        try:
+            num = float(v)
+        except (TypeError, ValueError):
+            num = None
+        if num is None or isinstance(v, bool) or not lo <= num <= hi or (k in _RANK_INT and num != int(num)):
+            print(f"::warning file=content/settings/ranking.yml::{k} 填的「{v}」不合法（{lo:g}–{hi:g}），按默认 {dflt}", file=sys.stderr)
+            continue
+        cfg[k] = int(num) if k in _RANK_INT else num
+    if isinstance(raw.get("en_kyc_neutral"), bool):
+        cfg["en_kyc_neutral"] = raw["en_kyc_neutral"]
+    return cfg
+
+
+RANK = load_rank_settings()
+HOME_CAT_CARDS = RANK["home_cat_cards"]
+HOME_ARCHIVE_CARDS = RANK["home_archive_cards"]
 
 # 搜索索引里只收导语的头一小段：整段导语占 ~30K 字、gzip 多 +20KB，而常见关键词
 # （开户 / 试用 / 邀请 等）几乎都出现在前 60 个字内；截到前 N 字后「开户」「试用」
@@ -4649,8 +4691,10 @@ def _days_since(value: str | None, today) -> int | None:
     return (today - d).days if d else None
 
 
-_COST_TIER = {"真正免费": 0, "免费试用": 1, "需要邀请条件": 2, "需要充值": 3, "需要交易量": 3}
-_KYC_TIER = {"none": 0, "cn_ok": 0, "cn_ok_extra": 1, "foreign_only": 2}
+_COST_TIER = {"真正免费": RANK["cost_free"], "免费试用": RANK["cost_trial"], "需要邀请条件": RANK["cost_invite"],
+              "需要充值": RANK["cost_topup"], "需要交易量": RANK["cost_volume"]}
+_KYC_TIER = {"none": RANK["kyc_none"], "cn_ok": RANK["kyc_cn_ok"], "cn_ok_extra": RANK["kyc_cn_ok_extra"],
+             "foreign_only": RANK["kyc_foreign_only"]}
 VALUE_TIERS = ("high", "mid", "low", "unknown")
 
 
@@ -4684,18 +4728,18 @@ def score_deal(deal: dict, today, lang: str = "zh") -> dict:
         _KYC_WARNED.add(deal["id"])  # 中英两站各算一次分，同一条只告警一次
         print(f"  ! {deal['id']} 未标 kyc_level，按 1 档计", file=sys.stderr)
     # 英文站读者遍布全球，没有「本地」可照着排：实名档不奖不罚（2026-12-08 站长拍板）
-    kyc_t = 0 if lang == "en" else _KYC_TIER.get(kyc, 1)
-    far = 1 if scope_factor(deal) < 0.85 else 0
+    kyc_t = 0 if lang == "en" and RANK["en_kyc_neutral"] else _KYC_TIER.get(kyc, 1)
+    far = RANK["far_tiers"] if scope_factor(deal) < 0.85 else 0
     age_verified = _days_since(deal.get("last_verified"), today)
-    stale = 1 if age_verified is None or age_verified > 90 else 0
+    stale = 1 if age_verified is None or age_verified > RANK["stale_days"] else 0
     # 口碑（2026-12-08 站长拍板，CMS 手动标，页面不显示）：有争议 +2 档，差与积压一样排到最后
     reputation = deal.get("reputation") or "normal"
-    rep_t = 2 if reputation == "disputed" else 0
+    rep_t = RANK["disputed_tiers"] if reputation == "disputed" else 0
     tier = 99 if backlog or reputation == "poor" else cost_t + kyc_t + far + stale + rep_t
     vb = VALUE_TIERS.index(value_tier(deal))
     end_days = _days_since(deal.get("end"), today)
     days_left = -end_days if end_days is not None else None
-    soon = 1 if days_left is not None and 1 <= days_left <= 7 else 0
+    soon = 1 if days_left is not None and 1 <= days_left <= RANK["soon_days"] else 0
     util = 1 if deal.get("utility") else 0
     vote = 0.0
     if VOTE_TOTAL >= VOTE_SITE_GATE:
@@ -4704,7 +4748,7 @@ def score_deal(deal: dict, today, lang: str = "zh") -> dict:
         if n >= VOTE_ITEM_GATE:
             vote = max(-5.0, min(3.0, 10.0 * (up - 0.7 * n) / (n + 10)))
     # 价值档每档抵 1.5 个门槛档（2026-12-08 影子回测选定「跨档」版）
-    s = 1000.0 - tier * 100 - vb * 150 + soon * 8 + util * 4 + vote
+    s = 1000.0 - tier * 100 - vb * RANK["value_tier_worth"] * 100 + soon * RANK["soon_bonus"] + util * RANK["utility_bonus"] + vote
     return {"S": s, "tier": tier, "cost_t": cost_t, "kyc_t": kyc_t, "far": far, "stale": stale,
             "backlog": int(backlog), "VB": vb, "soon": soon, "U": util, "vote": vote}
 
@@ -4731,11 +4775,11 @@ def diversity_guard(ordered: list[dict]) -> list[dict]:
     deferred: list[dict] = []
     seen: Counter[str] = Counter()
     idx = 0
-    while idx < len(ordered) and len(top) < 10:
+    while idx < len(ordered) and len(top) < RANK["diversity_top"]:
         deal = ordered[idx]
         idx += 1
         key = provider_key(deal)
-        if seen[key] >= 2:
+        if seen[key] >= RANK["diversity_per_provider"]:
             deferred.append(deal)
             continue
         seen[key] += 1

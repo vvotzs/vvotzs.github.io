@@ -1180,3 +1180,75 @@ content:
       - name: risk_en
         label: "EN · Risks"
         type: text
+  - name: ranking
+    label: 排序设置
+    type: file
+    path: content/settings/ranking.yml
+    fields:
+      - name: value_tier_worth
+        label: 价值档每差一档，抵几个门槛档（默认 1.5；调大则价值更重要）
+        type: number
+        options:
+          step: 0.1
+          min: 0
+          max: 10
+      - name: stale_days
+        label: 最后核验超过多少天算过期、降一档（默认 90）
+        type: number
+      - name: disputed_tiers
+        label: 口碑「有争议」降几档（默认 2）
+        type: number
+      - name: far_tiers
+        label: eSIM 远地区降几档（默认 1）
+        type: number
+      - name: soon_days
+        label: 几天内到期算「快到期」（默认 7）
+        type: number
+      - name: soon_bonus
+        label: 快到期加分（默认 8；100 分 = 一档）
+        type: number
+      - name: utility_bonus
+        label: 刚需加分（默认 4；100 分 = 一档）
+        type: number
+      - name: en_kyc_neutral
+        label: 英文站实名档不奖不罚（默认开）
+        type: boolean
+      - name: cost_free
+        label: 成本档 · 真正免费（默认 0）
+        type: number
+      - name: cost_trial
+        label: 成本档 · 免费试用（默认 1）
+        type: number
+      - name: cost_invite
+        label: 成本档 · 需要邀请条件（默认 2）
+        type: number
+      - name: cost_topup
+        label: 成本档 · 需要充值（默认 3）
+        type: number
+      - name: cost_volume
+        label: 成本档 · 需要交易量（默认 3）
+        type: number
+      - name: kyc_none
+        label: 实名档 · 无需实名（默认 0）
+        type: number
+      - name: kyc_cn_ok
+        label: 实名档 · 中国证件可过（默认 0）
+        type: number
+      - name: kyc_cn_ok_extra
+        label: 实名档 · 中国证件 + 额外材料（默认 1）
+        type: number
+      - name: kyc_foreign_only
+        label: 实名档 · 仅限外国证件（默认 2）
+        type: number
+      - name: diversity_top
+        label: 每类前多少条做服务商限额（默认 10）
+        type: number
+      - name: diversity_per_provider
+        label: 前述范围内同一服务商最多几条（默认 2）
+        type: number
+      - name: home_cat_cards
+        label: 首页每个分类显示几张卡（默认 24）
+        type: number
+      - name: home_archive_cards
+        label: 首页归档区显示几张卡（默认 8）
+        type: number
