@@ -1,5 +1,5 @@
 ---
-title: "Travelgoogoo×Visa免费eSIM怎么查1GB？WhatsApp Usage"
+title: "Travelgoogoo×Visa免费eSIM查1GB流量？WhatsApp Usage"
 url: travelgoogoo-visa-free-esim-check-data-balance
 description: "在 WhatsApp 发 Usage 查 Travelgoogoo 免费 eSIM 剩余流量；附 Debit 与商务卡被拒的坑，以及 1GB 用完仍免流聊 365 天。"
 category: esim
