@@ -1,8 +1,28 @@
 # 首页分区广告卡（Pages CMS「首页广告卡」里改）。每个分区一组，留空 = 不放。
 # 每张：enabled 开关、position 第几张（默认 3）、title / title_en、desc / desc_en、url、image（可选图标）。
-ai: []
+ai:
+- title: Google 测试广告
+  title_en: Google test ad
+  url: https://ads.google.com/
+  banner: /assets/img/ads/test-ad.png
+  position: 3
 crypto: []
-bank: []
-cloud: []
+bank:
+- title: Google 测试广告
+  title_en: Google test ad
+  url: https://ads.google.com/
+  banner: /assets/img/ads/test-ad.png
+  position: 4
+cloud:
+- title: Google 测试广告
+  title_en: Google test ad
+  url: https://ads.google.com/
+  banner: /assets/img/ads/test-ad.png
+  position: 5
 esim: []
-software: []
+software:
+- title: Google 测试广告
+  title_en: Google test ad
+  url: https://ads.google.com/
+  banner: /assets/img/ads/test-ad.png
+  position: 1
