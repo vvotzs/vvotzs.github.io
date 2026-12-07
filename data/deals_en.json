@@ -1,4 +1,20 @@
 {
+ "synthmaster-2-free-until-dec14": {
+  "title": "SynthMaster 2 synth free until Dec 14",
+  "highlight": "KV331 Audio gives away the full SynthMaster 2 synth plugin until 14 December, on Windows, macOS and iOS.",
+  "regions": "[Global] Online; Windows / macOS plugin, iOS via the App Store",
+  "value": "Full version ($49 value)",
+  "content": "SynthMaster 2 is KV331 Audio's two-layer semi-modular software synth with 2,000 factory presets and VA, additive, wavetable, FM, physical modelling and SFZ sample synthesis. It runs as VST and AAX on Windows and macOS, plus AU on Mac. KV331's news post says the desktop and iOS versions are free until 14 December; on the product page the desktop price drops from $49.00 to $0.00, so Buy Now and a checkout claim it, and the iOS app shows as free on the App Store. This is the full synth, not SynthMaster 2 Player or a demo.",
+  "conditions": "Desktop needs a $0 checkout; iOS is claimed with an App Store account; expansion packs are not included and cost extra.",
+  "steps": [
+   "Open synthmaster.com/synthmaster.aspx and check the price shows $0.00",
+   "Click Buy Now and complete checkout (no payment)",
+   "Download it from the User Area on the site",
+   "On iOS, get SynthMaster 2 free from the App Store"
+  ],
+  "risk": "The official post does not give a time zone for the deadline (to be confirmed); the checkout fields are not listed officially (to be confirmed); expansion packs cost extra; expect KV331 marketing email.",
+  "source": "KV331 Audio news read 2026-12-07 (SynthMaster 2 Win Mac iOS FREE until December 14); product page read the same day: Regular Price $49.00 → $0.00, Universal App Price FREE, 2,000 factory presets, VST/AAX (Win/Mac), AU (Mac)"
+ },
  "coinbase-new-user-bonus": {
   "title": "[US] Coinbase: random BTC reward on your first buy",
   "highlight": "Buy $50+ of crypto after signing up and get a random $3–$2,000 BTC reward, about $25 on average",
