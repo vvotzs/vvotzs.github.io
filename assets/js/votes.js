@@ -244,6 +244,7 @@
     writeJson(LS_VOTES, myVotes);
     paintPressed(id);
     post(id, v, reason || "none", function (err, data) {
+      box(id).forEach(function (bar) { clearTimeout(bar.__busyTimer); bar.removeAttribute("aria-busy"); });
       if (err || !data) {
         // 失败就退回投票前的状态与本卡数字，避免显示一个服务器没有的票
         if (previous) myVotes[id] = previous;
@@ -289,7 +290,13 @@
     var dealId = host.getAttribute("data-vote");
     var v = Number(btn.getAttribute("data-v"));
     if (v !== 1 && v !== -1) return;
-    if (btn.getAttribute("aria-busy") === "true") return;
+    /* 请求在途时整条投票条 aria-busy=true：连点（同一颗或下一颗）直接丢掉，
+       不会再发第二次 POST 变成「投了又撤」（2026-12-07 #16）。响应回来由 apply 清掉。 */
+    if (host.getAttribute("aria-busy") === "true") return;
+    host.setAttribute("aria-busy", "true");
+    /* 网络一直不回（不报错也不超时）时 12 秒后自己解锁，别让按钮永久点不动 */
+    clearTimeout(host.__busyTimer);
+    host.__busyTimer = setTimeout(function () { host.removeAttribute("aria-busy"); }, 12000);
     var previous = myVotes[dealId] ? { v: myVotes[dealId].v, reason: myVotes[dealId].reason } : null;
     var nextV = previous && previous.v === v ? 0 : v;
     var beforeCounts = counts[dealId] ? { up: counts[dealId].up, down: counts[dealId].down } : null;

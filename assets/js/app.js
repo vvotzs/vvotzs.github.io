@@ -352,7 +352,10 @@
   })();
 
   /* --------------------------------------------------------------- state */
-  var state = { q: "", time: "all", cat: "all", cost: "all", verify: "all", sort: "value" };
+  /* 默认排序 = "rank"：建时的综合序（score_deal 的 S 分 + order_category_deals 的多样性护栏），
+     首屏卡片就是 DOM 里那一个顺序，不再按 data-val-exp 重排（2026-12-07 #15）。
+     「价值 / 最新 / 截止」仍是可选项，选了照旧排序；改回综合点第一个 chip。 */
+  var state = { q: "", time: "all", cat: "all", cost: "all", verify: "all", sort: "rank" };
 
   /* 「今天」必须按北京时间算：数据里的 added / end 都是北京时间日期，
      英文版主要受众在美国，用浏览器本地零点会把 24h / 48h 筛差一天。
@@ -1453,11 +1456,11 @@
   var resetBtn = $("[data-reset]");
   if (resetBtn) {
     resetBtn.addEventListener("click", function () {
-      state = { q: "", time: "all", cat: "all", cost: "all", verify: "all", sort: "value" };
+      state = { q: "", time: "all", cat: "all", cost: "all", verify: "all", sort: "rank" };
       if (input) input.value = "";
       $$(".chips").forEach(function (group) {
         $$(".chip", group).forEach(function (c) {
-          c.classList.toggle("on", c.dataset.value === "all" || (group.dataset.group === "sort" && c.dataset.value === "value"));
+          c.classList.toggle("on", c.dataset.value === "all" || (group.dataset.group === "sort" && c.dataset.value === "rank"));
         });
       });
       render();
@@ -1466,7 +1469,7 @@
 
   /* ------------------------------------------- URL 同步：?q=&cat=&cost=… */
   var URL_KEYS = ["cat", "cost", "verify", "time", "sort"];
-  var DEFAULTS = { time: "all", cat: "all", cost: "all", verify: "all", sort: "value" };
+  var DEFAULTS = { time: "all", cat: "all", cost: "all", verify: "all", sort: "rank" };
   /* 2026-12-05 起 cost 用英文代号；旧分享链接里的中文值照样认 */
   var COST_LEGACY = { "真正免费": "free", "免费试用": "trial", "需要充值": "deposit", "需要交易量": "volume", "需要邀请条件": "invite" };
 

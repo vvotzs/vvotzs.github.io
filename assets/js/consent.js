@@ -148,7 +148,9 @@
         ad_storage: "denied",
         ad_user_data: "denied",
         ad_personalization: "denied",
-        analytics_storage: "denied"
+        analytics_storage: "denied",
+        /* 等最多 500ms 让本脚本按已存的选择发 update：广告请求不会抢在 update 之前发出 */
+        wait_for_update: 500
       });
     }
   }
@@ -368,6 +370,9 @@
   /* Consent Mode v2：先把 default=denied 入队（必须早于 config），再按同意状态决定
      这一次要不要加载 GA（同意地区又没做过选择的先不加载，首访面板会来问）。 */
   ensureGtag();
+  /* 启动时按已存的选择无条件同步一次（2026-12-07 #10）：以前只有「统计开」的访客走 loadGA()
+     才发 update，「广告开 + 统计关」的老访客每页都拿不到 ad_storage=granted，广告一直是 denied。 */
+  syncConsent();
   syncAnalytics();
 
   /* 首访自动弹出：只有构建时把 CONSENT_REQUIRED 改成 "1"（真的接了统计 / 广告）才会走到这里；

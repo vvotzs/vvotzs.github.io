@@ -767,8 +767,8 @@ content:
         type: string
         required: true
         pattern:
-          regex: "^[a-z0-9][a-z0-9-]{2,80}$"
-          message: 只能用英文小写、数字和 -，至少 3 个字符
+          regex: "^[a-z0-9][a-z0-9-]{2,63}$"
+          message: 只能用英文小写、数字和 -，3–64 个字符（与站内网址规则一致）
       - name: category
         label: 分类
         type: select

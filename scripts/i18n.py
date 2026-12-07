@@ -211,6 +211,7 @@ U: dict[str, tuple[str, str]] = {
     "time_7d": ("7天", "7d"),
     "time_past": ("7天前", "Older"),
     "f_sort": ("排序", "Sort"),
+    "sort_rank": ("综合", "Recommended"),
     "sort_value": ("价值", "Value"),
     "sort_new": ("最新", "New"),
     "sort_end": ("截止", "Ending"),
@@ -331,6 +332,10 @@ U: dict[str, tuple[str, str]] = {
     ),
     "gi_count": ("{n} 篇实操指南 · 逐条核验", "{n} playbooks, each verified line by line"),
     "gi_read": ("阅读全文", "Read the guide"),
+    # 指南索引（/data/guides.<lang>.json）取不到时会重试 3 次再放弃（2026-12-07 #9）：
+    # 两句短文案分别用在搜索弹窗里、专题筛选条下，样式沿用 .gi-empty / .idx-fail
+    "gi_load_fail": ("指南索引没加载出来，稍后再试或刷新页面。", "Couldn't load the guide index. Try again shortly or refresh the page."),
+    "gi_filter_fail": ("专题筛选暂不可用，下面是全部指南。", "Filtering is unavailable right now; all guides are listed below."),
     "gi_aria": ("实操指南列表", "Guide list"),
     "gi_note": (
         "金额、门槛与规则随时会变：每篇正文都写了最后核验日，动手前再看一眼官方页面。",

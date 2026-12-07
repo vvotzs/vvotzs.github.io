@@ -1012,7 +1012,7 @@ def adsense_head() -> str:
         "<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}"
         "window.__dhConsentDefault=true;"
         'gtag("consent","default",{ad_storage:"denied",ad_user_data:"denied",'
-        'ad_personalization:"denied",analytics_storage:"denied"});</script>\n'
+        'ad_personalization:"denied",analytics_storage:"denied",wait_for_update:500});</script>\n'
         '<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6092071115962598" '
         'crossorigin="anonymous"></script>'
     )
@@ -4340,23 +4340,31 @@ def write_deal_pages(deals: list[dict], en_map: dict, today, zh_only: list[dict]
         base.mkdir(parents=True, exist_ok=True)
 
     # 内链的两个池子都按 id 排序：轮转相邻才稳定（与价值、入库时间无关）
-    by_cat: dict[str, list[dict]] = {}
-    by_region: dict[str, list[dict]] = {}
-    for deal in sorted(deals, key=lambda d: d["id"]):
-        by_cat.setdefault(deal.get("category", ""), []).append(deal)
-        key = _region_key(deal)
-        if key:
-            by_region.setdefault(key, []).append(deal)
+    def build_pools(rows: list[dict]) -> tuple[dict, dict, dict]:
+        by_cat: dict[str, list[dict]] = {}
+        by_region: dict[str, list[dict]] = {}
+        for d in sorted(rows, key=lambda x: x["id"]):
+            by_cat.setdefault(d.get("category", ""), []).append(d)
+            key = _region_key(d)
+            if key:
+                by_region.setdefault(key, []).append(d)
+        by_sect: dict[tuple[str, str], list[dict]] = {}
+        for d in sorted(rows, key=lambda x: x["id"]):
+            by_sect.setdefault((str(d.get("category") or ""), deal_section_key(d, today)), []).append(d)
+        return by_cat, by_region, by_sect
 
-    by_sect: dict[tuple[str, str], list[dict]] = {}
-    for deal in sorted(deals, key=lambda d: d["id"]):
-        by_sect.setdefault((str(deal.get("category") or ""), deal_section_key(deal, today)), []).append(deal)
+    # 中文侧的内链池收「只暂停英文侧」的条目（它们的中文页在架，却 0 个内链，2026-12-07 #12）；
+    # 英文侧仍只看 deals，英文页不能链到只有中文页的条目。
+    pools_zh = build_pools(deals + zh_only)
+    pools_en = build_pools(deals)
+    by_cat_en = pools_en[0]
 
     prepare_short_titles(deals + zh_only, en_map)
     count = 0
     for deal in deals + zh_only:
-        related = related_deals(deal, by_cat, by_region, by_sect, today)
-        alternatives = alternative_deals(deal, by_cat)
+        related_zh = related_deals(deal, *pools_zh, today)
+        related_en = related_deals(deal, *pools_en, today)
+        alternatives = alternative_deals(deal, by_cat_en)
         en = en_map.get(deal["id"], {})
         for lang, base in (("zh", DEALS_DIR), ("en", DEALS_DIR_EN)):
             out = base / deal["id"] / "index.html"
@@ -4365,7 +4373,9 @@ def write_deal_pages(deals: list[dict], en_map: dict, today, zh_only: list[dict]
                 out.write_text(redirect_stub(deal_url(deal["id"], "zh"), "en"), encoding="utf-8")
             else:
                 out.write_text(
-                    compact_html(render_deal_page(deal, en, lang, today, en_map, related, alternatives)),
+                    compact_html(render_deal_page(
+                        deal, en, lang, today, en_map, related_zh if lang == "zh" else related_en, alternatives
+                    )),
                     encoding="utf-8",
                 )
             count += 1
@@ -6139,24 +6149,35 @@ def render_category_page(
 """
 
 
-def write_category_pages(deals: list[dict], en_map: dict, today) -> int:
-    """重建 category/ 与 en/category/：先整目录删掉，再按 6 个分类各写中英两份。"""
+def write_category_pages(deals: list[dict], en_map: dict, today, zh_only: list[dict] | None = None) -> int:
+    """重建 category/ 与 en/category/：先整目录删掉，再按 6 个分类各写中英两份。
+
+    zh_only：英文侧暂停的条目（hold_back_broken）——中文分类页照列（中文详情页本来就在架，
+    2026-12-07 #12），英文分类页只列 deals。"""
+    zh_only = zh_only or []
     for base in (CATEGORY_DIR, CATEGORY_DIR_EN):
         if base.exists():
             shutil.rmtree(base)
         base.mkdir(parents=True, exist_ok=True)
 
+    def pick_cat(pool: list[dict], slug: str) -> list[dict]:
+        """一个分类的列表：先滤掉已归档，再按构建期的综合序（S 分 + 多样性护栏）排。"""
+        return order_category_deals(
+            [d for d in pool if d.get("category") == slug and d.get("status") != "expired"], slug, today
+        )
+
     count = 0
     for slug in CAT_META:
-        cat_deals = [d for d in deals if d.get("category") == slug and d.get("status") != "expired"]
-        # 高价值在前；同一价值档里新收录的在前；AI 分类再让全球通用排在地区分服之前
-        cat_deals = order_category_deals(cat_deals, slug, today)
+        cat_zh = pick_cat(deals + zh_only, slug)
+        cat_en = pick_cat(deals, slug)
         expired_n = len([d for d in deals if d.get("category") == slug and d.get("status") == "expired"])
         for lang, base in (("zh", CATEGORY_DIR), ("en", CATEGORY_DIR_EN)):
             out = base / slug / "index.html"
             out.parent.mkdir(parents=True, exist_ok=True)
             out.write_text(
-                compact_html(render_category_page(slug, cat_deals, expired_n, en_map, today, lang)),
+                compact_html(render_category_page(
+                    slug, cat_zh if lang == "zh" else cat_en, expired_n, en_map, today, lang
+                )),
                 encoding="utf-8",
             )
             count += 1
@@ -6487,6 +6508,9 @@ def gi_search_parts(lang: str) -> tuple[str, str]:
         f'<button class="search-btn gi-search-btn top-search" id="gi-open" type="button" aria-haspopup="dialog" aria-label="{e(title)}">'
         f'<span class="sb-q">{icon("search")}<span class="sb-text">{e(ph)}</span></span><kbd>⌘K</kbd></button>'
     )
+    # 索引取不到时用现有样式（.gi-empty / .idx-fail）写明原因：不加新版式、不动列表显隐以外的结构
+    e_empty = json.dumps(empty, ensure_ascii=False)
+    e_fail = json.dumps(ui("gi_load_fail"), ensure_ascii=False)
     # 内联脚本里的 window.__giLoad：全部指南的轻量数据，第一次点搜索 / 专题筛选时才取（专题筛选脚本也走这里）。
     # 注释留在 Python 里，不进产物（2026-12-05 审计：英文页内联 JS 不留中文注释）。
     modal = f"""<div class="modal gi-modal" id="gi-modal" role="dialog" aria-modal="true" aria-hidden="true" aria-label="{e(title)}" data-src="{gi_url}">
@@ -6501,15 +6525,34 @@ def gi_search_parts(lang: str) -> tuple[str, str]:
 <script>
 (function(){{
   var m=document.getElementById('gi-modal'),q=document.getElementById('q'),res=document.getElementById('gi-res'),
-      emp=document.getElementById('gi-empty'),data=null,req=null,last=null;
+      emp=document.getElementById('gi-empty'),emsg={e_empty},fmsg={e_fail},
+      data=null,req=null,failed=false,tries=0,last=null,WAIT=[1000,3000,9000];
+  /* Offline / 404: retry after 1s, 3s, 9s; give up after 4 requests in total and stop
+     retrying automatically. __giRetry() resets it (the "Retry" button calls it).
+     Comment kept in English: this inline script also lands on the English pages. */
   window.__giLoad=function(){{
     if(data)return Promise.resolve(data);
-    if(!req)req=fetch(m.getAttribute('data-src')).then(function(r){{return r.json();}}).then(function(j){{data=j;return j;}}).catch(function(){{req=null;return [];}});
+    if(failed)return Promise.reject(new Error('gi-load-failed'));
+    if(req)return req;
+    tries=0;
+    function attempt(){{
+      return fetch(m.getAttribute('data-src')).then(function(r){{
+        if(!r.ok)throw new Error('HTTP '+r.status);
+        return r.json();
+      }}).then(function(j){{data=j;return j;}}).catch(function(err){{
+        tries++;
+        if(tries<=WAIT.length)return new Promise(function(ok){{setTimeout(ok,WAIT[tries-1]);}}).then(attempt);
+        failed=true;req=null;throw err;
+      }});
+    }}
+    req=attempt();
     return req;
   }};
+  window.__giRetry=function(){{ if(data)return true; failed=false;tries=0; window.__giLoad(); return true; }};
   function esc(t){{return t.replace(/[&<>"]/g,function(c){{return {{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}}[c];}});}}
   function draw(){{
-    if(!data){{window.__giLoad().then(draw);return;}}
+    if(!data){{window.__giLoad().then(draw,function(){{ if(data)return; emp.textContent=fmsg; emp.hidden=false; res.innerHTML=''; }});return;}}
+    emp.textContent=emsg;
     var ws=q.value.toLowerCase().trim().split(/\\s+/).filter(Boolean),h='',n=0;
     data.forEach(function(g){{
       if(ws.every(function(w){{return g.q.indexOf(w)>-1;}})){{n++;
@@ -6561,16 +6604,28 @@ def gi_filter_parts(lang: str) -> tuple[str, str]:
         cut = (len(btns) + 1) // 2
         btns.insert(cut, '<span class="gi-f-br" aria-hidden="true"></span>')
     nav = f'<div class="gi-filter" id="gi-filter" role="group" aria-label="{aria}">{"".join(btns)}</div>'
+    # 专题索引取不到时的一行轻提示 + 「重试」：沿用搜索弹窗里 .idx-fail / .idx-retry 同一套样式，
+    # 默认 hidden（不占位）；失败时原列表照旧显示，不拿空白替换它。
+    nav += (
+        f'<p class="idx-fail" id="gi-filter-fail" hidden><span>{e(ui("gi_filter_fail"))}</span>'
+        f'<button class="idx-retry" type="button" data-gi-retry>{e(ui("idx_retry"))}</button></p>'
+    )
     js = f"""<script>
 (function(){{
   var bar=document.getElementById('gi-filter'),list=document.getElementById('gi-list'),flt=document.getElementById('gi-flt'),
-      pager=document.querySelector('.gd-pager'),
-      more={json.dumps(ui('gi_read'), ensure_ascii=False)},arr={json.dumps(icon("chevron", "gd-ix-arr"), ensure_ascii=False)};
+      pager=document.querySelector('.gd-pager'),hit=document.getElementById('gi-filter-fail'),
+      more={json.dumps(ui('gi_read'), ensure_ascii=False)},arr={json.dumps(icon("chevron", "gd-ix-arr"), ensure_ascii=False)},
+      cur='',want='';
   if(!bar||!list||!flt)return;
+  function paint(k){{
+    [].forEach.call(bar.querySelectorAll('.gi-f'),function(b){{var on=b.getAttribute('data-k')===k;b.classList.toggle('is-on',on);b.setAttribute('aria-pressed',on?'true':'false');}});
+  }}
   function esc(t){{return String(t).replace(/[&<>"]/g,function(c){{return {{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}}[c];}});}}
   function pick(k){{
-    [].forEach.call(bar.querySelectorAll('.gi-f'),function(b){{var on=b.getAttribute('data-k')===k;b.classList.toggle('is-on',on);b.setAttribute('aria-pressed',on?'true':'false');}});
-    if(!k){{flt.hidden=true;flt.innerHTML='';list.hidden=false;if(pager)pager.hidden=false;return;}}
+    paint(k);
+    want=k;
+    if(hit)hit.hidden=true;
+    if(!k){{flt.hidden=true;flt.innerHTML='';list.hidden=false;if(pager)pager.hidden=false;cur='';return;}}
     window.__giLoad().then(function(data){{
     if(bar.querySelector('.gi-f.is-on').getAttribute('data-k')!==k)return;
     var h='';
@@ -6579,10 +6634,22 @@ def gi_filter_parts(lang: str) -> tuple[str, str]:
          '<span class="gd-ix-top"><span class="gd-ix-topic">'+esc(g.k)+'</span>'+
          '<time class="gd-ix-date" datetime="'+esc(g.i)+'">'+esc(g.d)+'</time></span><h2 class="gd-ix-t">'+esc(g.t)+'</h2>'+
          (g.x?'<span class="gd-ix-x">'+esc(g.x)+'</span>':'')+'<span class="gd-ix-more">'+esc(more)+arr+'</span></a></li>';}});
-    flt.innerHTML=h;flt.hidden=false;list.hidden=true;if(pager)pager.hidden=true;
+    flt.innerHTML=h;flt.hidden=false;list.hidden=true;if(pager)pager.hidden=true;cur=k;if(hit)hit.hidden=true;
+    }},function(){{
+      /* Load failed: keep the page list and the current filter results, revert the chips
+         to the last applied category, and show the hint line (with Retry) under the bar. */
+      if(bar.querySelector('.gi-f.is-on').getAttribute('data-k')!==k)return;
+      paint(cur);
+      if(hit)hit.hidden=false;
     }});
   }}
   bar.addEventListener('click',function(ev){{var b=ev.target.closest('.gi-f');if(b)pick(b.getAttribute('data-k'));}});
+  if(hit)hit.addEventListener('click',function(ev){{
+    var b=ev.target.closest('[data-gi-retry]');
+    if(!b||!window.__giRetry)return;
+    window.__giRetry();
+    pick(want);
+  }});
 }})();
 </script>"""
     return nav, js
@@ -9264,8 +9331,11 @@ def main() -> None:
         search_p: dict[str, list] = {}
         # 索引里带上 S 分与入库毫秒时间戳：搜索补出来的 .hit 行按「综合推荐 / 最新」排序时
         # 不再拿字符串凑，也不用再回算打分（口径与 order_category_deals 完全一致）。
-        search_score = {d["id"]: round(score_deal(d, today)["S"], 1) for d in deals}
-        for deal in deals:
+        # 中文搜索索引也收「只暂停英文侧」的条目（2026-12-07 #12）：它们的中文详情页在架却搜不到。
+        # 英文索引仍只放 deals（英文侧没有任何入口，不能出现中文卡）。
+        index_deals = deals if is_en else deals + zh_only
+        search_score = {d["id"]: round(score_deal(d, today)["S"], 1) for d in index_deals}
+        for deal in index_deals:
             slug = deal.get("category", "")
             en = en_map.get(deal["id"], {})
             if is_en:
@@ -9559,7 +9629,8 @@ html:not(.js) .module:not(.hot-strip) .pager-bar{{ display: none; }}</style></no
     <div class="filter-row">
       <div class="filter-label">{ui('f_sort')}</div>
       <div class="chips" data-group="sort">
-        <button class="chip on" type="button" data-value="value">{ui('sort_value')}</button>
+        <button class="chip on" type="button" data-value="rank">{ui('sort_rank')}</button>
+        <button class="chip" type="button" data-value="value">{ui('sort_value')}</button>
         <button class="chip" type="button" data-value="new">{ui('sort_new')}</button>
         <button class="chip" type="button" data-value="end">{icon3d('hourglass', 'hg-i')}{ui('sort_end')}</button>
       </div>
@@ -9768,7 +9839,7 @@ html:not(.js) .module:not(.hot-strip) .pager-bar{{ display: none; }}</style></no
     # 6 个合规页：/about/ /privacy/ /disclosure/ 与 /en/ 下的三份
     legal_pages = write_legal_pages(today)
     # 6 大类 × 中英 = 12 个静态目录页
-    cat_pages = write_category_pages(deals, en_map, today)
+    cat_pages = write_category_pages(deals, en_map, today, zh_only)
     # 常青指南页：/guides/ 与 /en/guides/ 汇总页 + /guides/<slug>/ 与 /en/guides/<slug>/ 各篇
     # 指南渲染也要拿到本次整条暂停的条目：指南里引用到它们时按 _HELD_IDS 跳过该行，
     # 不能因为「引用了不存在的条目」把整站停掉（2026-12-07 #2）
