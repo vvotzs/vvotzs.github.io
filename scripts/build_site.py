@@ -4453,7 +4453,7 @@ def write_redirect_stubs(live_ids: set[str], today) -> int:
         for lang, base in (("zh", DEALS_DIR), ("en", DEALS_DIR_EN)):
             if dest in live_ids:
                 target = deal_url(dest, lang)
-            elif dest.startswith("/") and not dest.startswith("//"):
+            elif dest.startswith("/") and not dest.startswith("//") and ".." not in dest.split("/"):
                 path = dest.lstrip("/")
                 if lang == "en" and not path.startswith("en/"):
                     path = "en/" + path

@@ -138,6 +138,10 @@ REGION_NAMES = {
     "ASIA": ("亚洲", "Asia"),
     "SEA": ("东南亚", "Southeast Asia"),
     "US": ("美国", "United States"),
+    "BD": ("孟加拉国", "Bangladesh"),
+    "IS": ("冰岛", "Iceland"),
+    "PK": ("巴基斯坦", "Pakistan"),
+    "WS": ("萨摩亚", "Samoa"),
     "GB": ("英国", "United Kingdom"),
     "CN": ("中国大陆", "Chinese mainland"),
     "HK": ("香港", "Hong Kong"),
@@ -340,9 +344,10 @@ def implied_kyc(deal: dict) -> str | None:
     countries = [g for g in included if g not in region_tokens | {"GLOBAL"}]
     # 全球无限制、或只发中国大陆：大陆证件就在“本地”范围内；
     # 只写区域代号（EEA / 亚太…）而没有全球，仍算海外市场
-    domestic_ok = ("GLOBAL" in included and not countries and not excluded) or (
-        "GLOBAL" not in included and "CN" in countries
-    ) or ("GLOBAL" in included and "CN" in countries)
+    # 全球但只排除别国（如 GLOBAL,-US）仍算大陆可参与；排除了 CN 才算海外（2026-12-08 审计）
+    domestic_ok = "CN" not in excluded and (
+        "CN" in countries or ("GLOBAL" in included and not countries)
+    )
     overseas_only = not domestic_ok
 
     if identity in LOCAL_IDENTITY or residency == "citizen_only":

@@ -38,6 +38,11 @@ def main() -> int:
 
     deals = json.loads(DATA.read_text(encoding="utf-8"))
     problems: list[str] = []
+    # 缺 id 的脏条目不让整份审计崩溃：单独列出后跳过（2026-12-08 审计）
+    for i, deal in enumerate(deals):
+        if not deal.get("id"):
+            problems.append(f"第 {i + 1} 条：缺 id，已跳过（标题 {deal.get('title') or '空'}）")
+    deals = [d for d in deals if d.get("id")]
     expected = {}
 
     for deal in deals:

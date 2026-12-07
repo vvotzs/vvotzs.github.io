@@ -18,6 +18,12 @@
 """
 from __future__ import annotations
 
+import sys as _sys
+
+if __name__ == "__main__" and "--legacy" not in _sys.argv:
+    raise SystemExit("export_guides_md.py 是 2026-12-07 的一次性迁移脚本，当前代码上已不能运行；"
+                     "确需在旧版本上重跑请加 --legacy（见文件开头说明）。")
+
 import json
 import re
 import sys

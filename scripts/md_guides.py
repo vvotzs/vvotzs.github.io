@@ -109,6 +109,20 @@ def _plain(text: str) -> str:
 
 # ------------------------------------------------------------------ body → blocks
 UPLOADS = "/assets/guides/uploads/"
+
+
+def _upload_path(src: str, base: str = UPLOADS):
+    """插图地址 → base 目录里的真实文件；带 ../ 越出该目录的一律不碰（2026-12-08 审计）。"""
+    if not src.startswith(base):
+        return None
+    root = (ROOT / base.strip("/")).resolve()
+    path = (ROOT / src.lstrip("/")).resolve()
+    try:
+        path.relative_to(root)
+    except ValueError:
+        print(f"  ! 插图路径越出上传目录，已忽略：{src}", file=sys.stderr)
+        return None
+    return path
 IMG_MAX_W = 1600  # 正文栏最宽 ~720px，2 倍屏够用
 IMG_MAX_BYTES = 300_000
 
@@ -119,7 +133,9 @@ def _shrink(src: str) -> str:
     只处理 Pages CMS 上传目录里的 jpg / png；原图不动（2026-12-06 开正文插图）。"""
     if not src.startswith(UPLOADS) or not re.search(r"\.(jpe?g|png)$", src, re.I):
         return src
-    path = ROOT / src.lstrip("/")
+    path = _upload_path(src)
+    if path is None:
+        return src
     out = path.with_suffix(".webp")
     if out.exists():
         return src.rsplit(".", 1)[0] + ".webp"
@@ -142,7 +158,9 @@ def _shrink(src: str) -> str:
 
 
 def _img_size(src: str) -> tuple[int, int]:
-    path = ROOT / src.lstrip("/")
+    path = _upload_path(src, "/")  # 站内任意图片可取尺寸，但不许越出站点根目录
+    if path is None:
+        return 1200, 800
     try:
         from PIL import Image  # type: ignore
 
@@ -450,7 +468,10 @@ def load_one(path: Path, deals: dict[str, dict]) -> dict | None:
         _ann(f"content/guides/{path.name}", f"跳过 {path.name}：缺少标题或正文（本篇本次不上线）")
         return None
     cat = _s(meta.get("category")).lower()
-    cat = cat if cat in CATS else "ai"
+    if cat not in CATS:
+        # 照旧归 AI 不停发，但要让站长看到（2026-12-08 审计）
+        _ann(f"content/guides/{path.name}", f"{path.name}：分类 category「{cat or '空'}」不在六类内，本篇暂归 AI，请改正")
+        cat = "ai"
     # 日期诚实（2026-12-05 审计 M3）：发布日 / 核验日绝不回退成构建当天。
     # 写错的那一篇本次不上线（而不是整站停更，2026-12-07 #7）：其余内容照常发布，
     # 日志里用 Actions 注解 + ✗ 标出文件名，站长一眼能看到「这篇没发出去」。

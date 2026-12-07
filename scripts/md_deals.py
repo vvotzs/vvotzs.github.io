@@ -181,6 +181,11 @@ def load_md_deals() -> list[tuple[dict, dict, dict]]:
                 zh[k] = int(flag) if k == "utility" else flag
         if _s(meta.get("kyc_note")):
             zh["kyc_note"] = _s(meta.get("kyc_note"))
+        for k in ("platform_requirement", "geo_restriction"):
+            if meta.get(k) not in (None, "", []) and not isinstance(meta.get(k), list):
+                # CMS 误存成单个字符串时不逐字拆开、悄悄变空，先提示（2026-12-08 审计）
+                print(f"::warning file=content/deals/{p.name}::{p.name}：{k} 应为列表，现为「{_s(meta.get(k))}」，已按单项读取", file=sys.stderr)
+                meta[k] = [meta.get(k)]
         plats = [x for x in (_s(v) for v in (meta.get("platform_requirement") or [])) if x in PLATFORMS]
         if plats:
             zh["platform_requirement"] = plats

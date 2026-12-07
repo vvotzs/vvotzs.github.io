@@ -110,7 +110,7 @@ def dedupe(deals: list[dict], apply: bool = False) -> tuple[list[dict], list[str
         # 两把键都只在有实际内容时才参与判重：标题归一化后为空、或官方链接为空的条目，
         # 原来会拼出「@@」「|ai|$10|」这种空键，同分类同价值同区域的无链接条目就被误判成重复
         # （url_key 带分隔符，永远不是空串）。
-        norm = norm_title(deal.get("title", ""))
+        norm = norm_title(deal.get("title") or "")
         title_key = f"{norm}@@{region}" if norm else ""
         url = (deal.get("url") or "").rstrip("/").lower()
         url_key = "|".join([url, deal.get("category", ""), deal.get("value", ""), region]) if url else ""
