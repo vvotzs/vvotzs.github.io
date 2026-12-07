@@ -437,8 +437,18 @@ OG_IMAGE_VER = "20261202b"
 GUIDE_OG_DIR = ROOT / "assets" / "og" / "guides"
 
 
-def guide_og_image(slug: str, is_en: bool) -> tuple[str, str]:
-    """返回 (绝对图片 URL, 缓存参数)。"""
+def guide_og_image(slug: str, is_en: bool, cover: str = "") -> tuple[str, str]:
+    """返回 (绝对图片 URL, 缓存参数)。
+
+    2026-12-08 用户：指南表单「分享封面」（cover / cover_en，中英各一）传了就用它；
+    没传照旧取 assets/og/guides/<slug>(-en).jpg，再没有回退全站封面。
+    """
+    if cover:
+        cpath = ROOT / cover.lstrip("/")
+        if cpath.is_file():
+            ver = hashlib.md5(cpath.read_bytes()).hexdigest()[:8]
+            return SITE_URL + cover.lstrip("/"), ver
+        print(f"  ! 指南 {slug} 的分享封面 {cover} 不存在，改用默认封面")
     name = f"{slug}-en.jpg" if is_en else f"{slug}.jpg"
     path = GUIDE_OG_DIR / name
     if path.is_file():
@@ -7158,7 +7168,7 @@ def render_prose_guide_page(guide: dict, deals_by_id: dict, en_map: dict, today,
         switch_href = "/guides/"
     switch_lang = "zh-CN" if is_en else "en"
     switch_aria = ui("gd_switch_aria_zh") if is_en else ui("gd_switch_aria")
-    og_image, og_ver = guide_og_image(slug, is_en)
+    og_image, og_ver = guide_og_image(slug, is_en, _gd(guide.get("cover") or ("", ""), is_en))
     og_locale = "en_US" if is_en else "zh_CN"
     og_locale_alt = "zh_CN" if is_en else "en_US"
     cat_label = (

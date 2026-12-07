@@ -601,6 +601,8 @@ def load_one(path: Path, deals: dict[str, dict]) -> dict | None:
         "cta": {"main": P(f"看全部{CAT_ZH[cat]}优惠", f"All {CAT_EN[cat]} deals"),
                 "deal": P("条目详情", "Entry details"), "home": P("回首页", "Home")},
         **ended,
+        # 分享封面（2026-12-08）：中英各自一张，不互相顶替；没传由 build_site 回退默认封面
+        "cover": P(_s(meta.get("cover")), _s(meta.get("cover_en"))),
     }
 
 
