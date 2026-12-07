@@ -2423,6 +2423,7 @@ def card(deal: dict, en: dict, today) -> str:
         f'<span class="{value_cls}">{bi(e(badge_zh), e(badge_en))}</span>'
         if (badge_zh or badge_en) else ""
     )
+    # 2026-12-07 Jun：首页卡片「官网」下方的金额胶囊删除（badge_html 不再输出）。
     # 2026-12-07 Jun：首页卡片第 2 行只留「费用胶囊 + 亮点」。大陆可用 / aff / caution_badge
     # 不再挂在首页卡片上（详情页、分类页照旧显示；推广链接仍带 rel=sponsored）。
 
@@ -2440,7 +2441,7 @@ def card(deal: dict, en: dict, today) -> str:
       <div class="card-body">
         <div class="row1">
           <h3>{title_html}</h3>
-          <div class="vcol">{go_html}{badge_html}</div>
+          <div class="vcol">{go_html}</div>
         </div>
         <p class="row2"><span class="tag {cost_cls}">{bi(e(cost), e(COST_EN.get(cost, cost)))}</span>{bi(hl_zh, hl_en)}</p>
         {row3_html}
@@ -4563,7 +4564,7 @@ def cat_row(deal: dict, en: dict, lang: str, today, ended_label: bool = False) -
         f'<li><a class="cat-card" href="/{e(deal_path(deal["id"], lang))}">'
         f'<span class="cat-crow"><span class="ico-col cat-ico-col">{fav_html(deal, 26, en)}</span><span class="cat-cmain">'
         f'<h3 class="cat-ct">{tag}{e(title)}</h3>'
-        f'<span class="cat-csub"><b class="cat-cv" title="{e(value_now)}">{e(value_badge(value_now, lang))}</b>'
+        f'<span class="cat-csub">'
         f'<span class="tag {cost_cls}">{e(cost_label)}</span>{aff_tag}{caut_html(deal)}'
         f'<span class="cat-cdl{hot}">{e(dl)}</span></span></span></span>'
         f'<span class="cat-snip">{e(highlight)}</span>'
