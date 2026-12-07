@@ -8903,6 +8903,28 @@ def check_hold_limit(held: list, total: int) -> None:
         raise SystemExit(1)
 
 
+def _write_hold_summary(held: list, en_held: set[str], published: int) -> None:
+    """把本次暂停清单写进 Actions 的 Job Summary。
+
+    一个 step 的 ::warning 注解只显示前 10 条，暂停多起来（熔断阈值是 20 条）就会看不全；
+    Summary 没有条数限制，也留下一份当次构建的持久记录（2026-12-07 审计 N-P1-B）。
+    不在 Actions 里跑（没有 $GITHUB_STEP_SUMMARY）就什么也不做。
+    """
+    path = os.environ.get("GITHUB_STEP_SUMMARY")
+    if not path:
+        return
+    try:
+        with open(path, "a", encoding="utf-8") as fh:
+            fh.write(f"## 本次构建暂停 {len(held)} 条 · 只暂停英文侧 {len(en_held)} 条\n\n")
+            for deal, reason in held:
+                fh.write(f"- **{deal.get('id') or '（无 id）'}**（中英都不出）：{reason}\n")
+            for did in sorted(en_held):
+                fh.write(f"- `{did}`（英文侧暂停，中文页照常在架）\n")
+            fh.write(f"\n本次发布 {published} 条；修好数据后下次构建自动恢复。\n")
+    except OSError:
+        pass
+
+
 def main() -> None:
     if os.environ.get("BRICKSUB_BUILD_STAGE") != "1":
         raise SystemExit(staged_build())
@@ -8962,6 +8984,7 @@ def main() -> None:
     if held:
         print(f"  · 本次整条暂停 {len(held)} 条：" + ", ".join(str(d.get("id") or "?") for d, _ in held[:12])
               + (" …" if len(held) > 12 else ""))
+    _write_hold_summary(held, _EN_HELD, len(deals) + len(zh_only))
     print(f"  发布 {len(deals) + len(zh_only)} 条（其中只中文 {len(zh_only)}）· 整条暂停 {len(held)} 条")
 
     # 数据体检（最后一道闸）：分流后仍存在的硬伤直接拒绝构建；单条问题在 hold_back_broken 里已经暂停
