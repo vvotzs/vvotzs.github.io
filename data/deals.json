@@ -202,7 +202,7 @@
   "added_at": "2026-11-26T21:50:00+08:00",
   "kyc_level": "cn_ok",
   "kyc_note": "官网要求申请人身处列明国家之一（社区教程称含中国，以申请页列表为准）；需护照与地址证明，$5 万起入金",
-  "identity_requirement": "personal",
+  "identity_requirement": "local_id",
   "funding_requirement": "min_deposit",
   "geo_restriction": [
    "US"
@@ -7136,7 +7136,7 @@
   "geo_restriction": [
    "US"
   ],
-  "funding_requirement": "card",
+  "funding_requirement": "card_verify",
   "identity_requirement": "email",
   "residency_requirement": "none",
   "vowifi": "n/a",
@@ -11029,8 +11029,8 @@
   "status": "active",
   "kyc_level": "none",
   "utility": 1,
-  "identity_requirement": "account",
-  "funding_requirement": "own_model",
+  "identity_requirement": "email",
+  "funding_requirement": "none",
   "platform_requirement": [
    "web"
   ],
@@ -11339,7 +11339,7 @@
   "kyc_level": "none",
   "utility": 1,
   "identity_requirement": "email",
-  "funding_requirement": "card",
+  "funding_requirement": "card_verify",
   "residency_requirement": "none",
   "platform_requirement": [
    "web"
@@ -11714,7 +11714,7 @@
   "identity_requirement": "email",
   "residency_requirement": "none",
   "phone_requirement": "none",
-  "funding_requirement": "card",
+  "funding_requirement": "card_verify",
   "platform_requirement": [
    "web"
   ],
@@ -16006,7 +16006,7 @@
   "kyc_level": "none",
   "utility": 0,
   "identity_requirement": "email",
-  "funding_requirement": "card",
+  "funding_requirement": "card_verify",
   "residency_requirement": "none",
   "platform_requirement": [
    "web"
@@ -16800,7 +16800,7 @@
   "status": "active",
   "kyc_level": "none",
   "utility": 0,
-  "identity_requirement": "account",
+  "identity_requirement": "email",
   "residency_requirement": "none",
   "phone_requirement": "none",
   "funding_requirement": "none",
@@ -19586,7 +19586,7 @@
    "NL",
    "DE"
   ],
-  "funding_requirement": "card",
+  "funding_requirement": "card_verify",
   "identity_requirement": "email",
   "residency_requirement": "none",
   "vowifi": "n/a",
@@ -21037,7 +21037,7 @@
   "vowifi": "n/a",
   "has_number": false,
   "utility": 0,
-  "identity_requirement": "account",
+  "identity_requirement": "email",
   "funding_requirement": "none",
   "platform_requirement": [
    "android",
@@ -22814,7 +22814,7 @@
    "web"
   ],
   "phone_requirement": "none",
-  "funding_requirement": "card",
+  "funding_requirement": "card_verify",
   "geo_restriction": [
    "GLOBAL"
   ],
@@ -24780,7 +24780,7 @@
   "kyc_level": "none",
   "utility": 1,
   "identity_requirement": "none",
-  "funding_requirement": "own_model",
+  "funding_requirement": "none",
   "platform_requirement": [
    "macos",
    "linux",
@@ -24825,7 +24825,7 @@
   "added_at": "2026-11-29T08:01:10+08:00",
   "source_url": "https://cloud.tencent.com/act/pro/hy3d-3.6",
   "kyc_level": "cn_ok",
-  "identity_requirement": "account",
+  "identity_requirement": "email",
   "residency_requirement": "none",
   "funding_requirement": "paid_plan",
   "geo_restriction": [
@@ -27808,7 +27808,7 @@
   "status": "expiring_soon",
   "added_at": "2026-11-30T06:45:00+08:00",
   "kyc_level": "foreign_only",
-  "identity_requirement": "personal",
+  "identity_requirement": "local_id",
   "residency_requirement": "local_address",
   "funding_requirement": "min_deposit",
   "geo_restriction": [
@@ -28417,7 +28417,7 @@
   "geo_restriction": [
    "GLOBAL"
   ],
-  "funding_requirement": "card",
+  "funding_requirement": "card_verify",
   "identity_requirement": "none",
   "residency_requirement": "none",
   "vowifi": "n/a",
@@ -30185,7 +30185,7 @@
   "added_at": "2026-11-29T08:01:10+08:00",
   "source_url": "https://sweet2save.com/2026/11/amazon-buy-a-100-apple-gift-card-get-a-free-15-amazon-gift-card/",
   "kyc_level": "none",
-  "identity_requirement": "account",
+  "identity_requirement": "email",
   "residency_requirement": "none",
   "funding_requirement": "purchase",
   "geo_restriction": [
