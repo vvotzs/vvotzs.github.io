@@ -14,7 +14,7 @@ backlogged: false
 highlight: App Store里YouPlay的「Premium Lifetime」内购黑五限时从$6.99降为$0.00：装好App点左上角皇冠图标选终身档，Apple确认页显示0.00就白拿，广告拦截、后台播放、画中画永久解锁
 regions: '[多区] 全球App Store（美/英/澳/韩/荷/波等区实测可领），仅iPhone/iPad'
 kyc_level: none
-identity_requirement: account
+identity_requirement: email
 residency_requirement: none
 phone_requirement: none
 funding_requirement: none

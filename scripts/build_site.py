@@ -4651,7 +4651,7 @@ def _days_since(value: str | None, today) -> int | None:
 
 _COST_TIER = {"真正免费": 0, "免费试用": 1, "需要邀请条件": 2, "需要充值": 3, "需要交易量": 3}
 _KYC_TIER = {"none": 0, "cn_ok": 0, "cn_ok_extra": 1, "foreign_only": 2}
-VALUE_TIERS = ("high", "mid", "low")
+VALUE_TIERS = ("high", "mid", "low", "unknown")
 
 
 def value_tier(deal: dict) -> str:
@@ -4661,6 +4661,9 @@ def value_tier(deal: dict) -> str:
         return tier
     v = value_expected(deal) or 0
     return "high" if v >= 100 else ("mid" if v >= 20 else "low")
+
+
+_KYC_WARNED: set[str] = set()
 
 
 def score_deal(deal: dict, today, lang: str = "zh") -> dict:
@@ -4677,7 +4680,8 @@ def score_deal(deal: dict, today, lang: str = "zh") -> dict:
     backlog = is_backlogged_deal(deal)
     cost_t = _COST_TIER.get(deal.get("cost"), 2)
     kyc = deal.get("kyc_level")
-    if kyc not in _KYC_TIER:
+    if kyc not in _KYC_TIER and deal["id"] not in _KYC_WARNED:
+        _KYC_WARNED.add(deal["id"])  # 中英两站各算一次分，同一条只告警一次
         print(f"  ! {deal['id']} 未标 kyc_level，按 1 档计", file=sys.stderr)
     # 英文站读者遍布全球，没有「本地」可照着排：实名档不奖不罚（2026-12-08 站长拍板）
     kyc_t = 0 if lang == "en" else _KYC_TIER.get(kyc, 1)

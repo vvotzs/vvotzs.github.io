@@ -16,7 +16,6 @@ regions: '[全球] 注册表单可选包括中国在内的大多数国家；服�
 kyc_level: none
 identity_requirement: email
 residency_requirement: none
-phone_requirement: not_stated
 funding_requirement: none
 platform_requirement:
 - web

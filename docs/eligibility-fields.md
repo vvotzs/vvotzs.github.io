@@ -19,7 +19,7 @@ Bank（94 条）与 eSIM（100 条）全量在 `data/deals.json` 上各带 6 个
 | `residency_requirement` | none / local_address / local_resident / citizen_only | none | 要不要当地地址 / 居留 / 国籍 |
 | `platform_requirement` | `["ios"]` / `["android"]` / `["web"]` / `["macos"]` / `["windows"]` / `["linux"]` / `["desktop"]` 的自由组合 | 三端全可 | 只能在哪个端参与 |
 | `phone_requirement` | none / any_number / local_number / specific_country | none | 手机号门槛 |
-| `funding_requirement` | none / min_deposit / direct_deposit / purchase / paid_plan / existing_card | none | 要不要先入金 / 直存 / 消费 / 持卡 |
+| `funding_requirement` | none / min_deposit / direct_deposit / purchase / paid_plan / existing_card / card_verify | none | 要不要先入金 / 直存 / 消费 / 持卡 |
 | `geo_restriction` | ISO 3166-1 alpha-2 数组，另有 GLOBAL / EEA / EU / APAC / ASIA / SEA；`"-XX"` 表示排除 | `["GLOBAL"]` | 可参与的国家 / 地区 |
 
 细则：

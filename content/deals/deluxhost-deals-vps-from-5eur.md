@@ -16,7 +16,7 @@ regions: '[荷兰/德国] 阿姆斯特丹 Nikhef/Qupra DC1 与德国 iNTERWERK�
 kyc_level: none
 identity_requirement: email
 residency_requirement: none
-funding_requirement: card
+funding_requirement: card_verify
 platform_requirement:
 - web
 geo_restriction:

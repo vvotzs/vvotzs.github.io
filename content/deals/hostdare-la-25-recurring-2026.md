@@ -16,7 +16,7 @@ regions: '[美区] 洛杉矶（同页另有日本与保加利亚线，折扣码�
 kyc_level: none
 identity_requirement: email
 residency_requirement: none
-funding_requirement: card
+funding_requirement: card_verify
 platform_requirement:
 - web
 geo_restriction:

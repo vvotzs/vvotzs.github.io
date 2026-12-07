@@ -14,7 +14,7 @@ backlogged: false
 highlight: 腾讯云发布稿称普通用户在混元3D创作引擎每天可免费生成5次；开发者开通混元生3D后一次性领100积分、1年有效（专业版20积分/次、极速版15积分/次），新模型限时8折0.12元/积分
 regions: '[中国区] 腾讯云中国站账号；3D创作引擎网页版登录即用，API需实名开通混元生3D'
 kyc_level: cn_ok
-identity_requirement: account
+identity_requirement: email
 residency_requirement: none
 funding_requirement: paid_plan
 geo_restriction:

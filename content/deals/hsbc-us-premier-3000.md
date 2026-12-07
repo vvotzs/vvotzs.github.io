@@ -15,7 +15,7 @@ highlight: 12/31 前开 HSBC 美国 Premier 支票账户，30 天内存入新钱
 regions: '[美区] 美国 HSBC Premier 支票；官网限身处其列明国家之一的申请人（待核实）'
 kyc_level: cn_ok
 kyc_note: 官网要求申请人身处列明国家之一（社区教程称含中国，以申请页列表为准）；需护照与地址证明，$5 万起入金
-identity_requirement: personal
+identity_requirement: local_id
 funding_requirement: min_deposit
 geo_restriction:
 - US

@@ -166,7 +166,7 @@ def load_md_deals() -> list[tuple[dict, dict, dict]]:
                 print(f"! {p.name}：{k} 不在选项内（{v}），未写入", file=sys.stderr)
         # 排序字段（2026-12-08 分层排序）：价值档 / 刚需 / 积压难通过，表单里显式选
         vt = _s(meta.get("value_tier"))
-        if vt in ("high", "mid", "low"):
+        if vt in ("high", "mid", "low", "unknown"):
             zh["value_tier"] = vt
         elif vt:
             print(f"! {p.name}：value_tier 不在选项内（{vt}），未写入", file=sys.stderr)

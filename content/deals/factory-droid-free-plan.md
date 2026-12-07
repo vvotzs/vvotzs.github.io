@@ -14,8 +14,8 @@ backlogged: false
 highlight: AI 编码代理 Droid 新开 $0 个人档：用 ChatGPT、GitHub Copilot、OpenRouter 或 Vercel AI Gateway 账号登录，或直接填自己的 API Key / 自定义端点，代理本身不收费，模型用量走你已有的订阅或额度
 regions: '[全球] factory.ai 账号；需自备 ChatGPT/Copilot/OpenRouter 订阅或自有 API Key'
 kyc_level: none
-identity_requirement: account
-funding_requirement: own_model
+identity_requirement: email
+funding_requirement: none
 platform_requirement:
 - web
 geo_restriction:

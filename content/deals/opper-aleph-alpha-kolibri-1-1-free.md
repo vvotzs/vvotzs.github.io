@@ -16,7 +16,7 @@ regions: '[全球] Opper 网关（EU 德国机房、零数据留存）；OpenAI/
 kyc_level: none
 identity_requirement: none
 residency_requirement: none
-funding_requirement: card
+funding_requirement: card_verify
 platform_requirement:
 - web
 geo_restriction:

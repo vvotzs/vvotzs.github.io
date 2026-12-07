@@ -17,7 +17,7 @@ kyc_level: cn_ok_extra
 kyc_note: 需支付卡验证（仅验卡、不扣费），个别卡可能验证不通过
 identity_requirement: email
 residency_requirement: none
-funding_requirement: card
+funding_requirement: card_verify
 platform_requirement:
 - web
 geo_restriction:

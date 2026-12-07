@@ -15,7 +15,7 @@ highlight: 一条命令装在自己电脑或服务器上，浏览器或Telegram�
 regions: '[全球] macOS 13.5+、Linux(glibc 2.28+)、Windows 10/11；默认只听 127.0.0.1:8787'
 kyc_level: none
 identity_requirement: none
-funding_requirement: own_model
+funding_requirement: none
 platform_requirement:
 - macos
 - linux

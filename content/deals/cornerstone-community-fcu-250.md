@@ -15,7 +15,7 @@ highlight: 纽约州Cornerstone Community FCU新开支票账户，完成两笔�
 regions: '[美区] 限纽约州（Niagara及周边县服务区）'
 kyc_level: foreign_only
 kyc_note: 需纽约州地址与SSN/ITIN
-identity_requirement: personal
+identity_requirement: local_id
 residency_requirement: local_address
 funding_requirement: min_deposit
 geo_restriction:

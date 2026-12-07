@@ -16,7 +16,7 @@ regions: '[美区] 达拉斯机房；共享主机无 root、不能装 Docker'
 kyc_level: none
 identity_requirement: email
 residency_requirement: none
-funding_requirement: card
+funding_requirement: card_verify
 platform_requirement:
 - web
 geo_restriction:

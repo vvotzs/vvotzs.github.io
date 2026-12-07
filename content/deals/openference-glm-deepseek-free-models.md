@@ -17,7 +17,7 @@ kyc_level: none
 identity_requirement: email
 residency_requirement: none
 phone_requirement: none
-funding_requirement: card
+funding_requirement: card_verify
 platform_requirement:
 - web
 start: ''

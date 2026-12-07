@@ -15,7 +15,7 @@ highlight: 真实预付套餐而非试用：抵达27个目的地后在App内领5
 regions: '[全球] 27个目的地国境内领取使用；中国大陆、摩洛哥、阿联酋不在名单，只能买€3.39起的付费套餐'
 cn_usable: 'no'
 kyc_level: none
-identity_requirement: account
+identity_requirement: email
 funding_requirement: none
 platform_requirement:
 - android

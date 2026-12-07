@@ -42,6 +42,7 @@ label_eligibility.py 逐条标定；这里只放“口径本身”，让标定�
     purchase        需先消费 / 购买商品
     paid_plan       需订购付费套餐 / 订阅
     existing_card   需已持有指定卡 / 账户 / 保单才能领
+    card_verify     需绑定银行卡 / 信用卡验证（试用、主机、域名常见）
 
   geo_restriction        可参与的国家 / 地区，ISO 3166-1 alpha-2 数组；区域代号另见
                          REGION_NAMES（EEA / GLOBAL / APAC …）；"GLOBAL" 表示全球无限制
@@ -110,6 +111,7 @@ FUNDING_LABELS = {
     "purchase": ("需先消费/购买", "Purchase required"),
     "paid_plan": ("需订购付费套餐", "Paid plan required"),
     "existing_card": ("需已持指定卡/账户", "Existing card or account required"),
+    "card_verify": ("需绑卡验证", "Card verification required"),
 }
 
 PLATFORM_LABELS = {

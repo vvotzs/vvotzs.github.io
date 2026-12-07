@@ -888,7 +888,8 @@ content:
           values:
             - { value: high, label: 高（≥ $100） }
             - { value: mid, label: 中（$20–100） }
-            - { value: low, label: 低（< $20 或估不出） }
+            - { value: low, label: 低（< $20） }
+            - { value: unknown, label: 估不出（排在低档之后，待补） }
       - name: utility
         label: 刚需 · 影响排序（免费域名、容器、云电脑、接码保号这类长期有用的）
         type: boolean
@@ -981,6 +982,7 @@ content:
             - { value: purchase, label: 需先消费/购买 }
             - { value: paid_plan, label: 需订购付费套餐 }
             - { value: existing_card, label: 需已持指定卡/账户 }
+            - { value: card_verify, label: 需绑卡验证 }
       - name: platform_requirement
         label: 可用平台（可多选；不限平台就不选）
         type: select
