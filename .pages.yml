@@ -742,6 +742,24 @@ content:
             - { value: "youtrip-au-esim-launch-10gb", label: "[澳区]YouTrip澳洲免费10GB eSIM：充A$100抢前100名，亚太/欧洲各100… · youtrip-au-esim-launch-10gb" }
             - { value: "virgin-red-rewards-mastercard-75k", label: "[已归档] [美区]Virgin Red Rewards Mastercard：开卡送75,000 Vir… · virgin-red-rewards-mastercard-75k" }
       # <<< deal-options
+      - name: deals
+        label: 更多关联条目（可选，多选；出现在文末「站内相关」，这些条目的详情页也会链回本文）
+        type: reference
+        options:
+          collection: deals
+          multiple: true
+          value: "{fields.url}"
+          label: "{fields.title} · {fields.url}"
+          search: title,url
+      - name: related_guides
+        label: 关联文章（可选，多选；两篇文末「站内相关」互相出现）
+        type: reference
+        options:
+          collection: guides
+          multiple: true
+          value: "{fields.url}"
+          label: "{fields.title} · {fields.url}"
+          search: title,url
       - name: modified
         label: 最后改动（可选；只删改文字、没重新核验事实时填当天，搜索引擎看到的更新日期跟着走）
         type: date
@@ -1252,3 +1270,62 @@ content:
       - name: home_archive_cards
         label: 首页归档区显示几张卡（默认 8）
         type: number
+  - name: category_guides
+    label: 分类页文章
+    type: file
+    path: content/settings/category-guides.yml
+    fields:
+      - name: esim
+        label: eSIM 分类页「更多」顶部文章（按页面从上到下的顺序；没列的新文章自动排在末尾）
+        type: reference
+        options:
+          collection: guides
+          multiple: true
+          value: "{fields.url}"
+          label: "{fields.title} · {fields.url}"
+          search: title,url
+      - name: bank
+        label: 银行 分类页「更多」顶部文章（按页面从上到下的顺序；没列的新文章自动排在末尾）
+        type: reference
+        options:
+          collection: guides
+          multiple: true
+          value: "{fields.url}"
+          label: "{fields.title} · {fields.url}"
+          search: title,url
+      - name: ai
+        label: AI 分类页「更多」顶部文章（按页面从上到下的顺序；没列的新文章自动排在末尾）
+        type: reference
+        options:
+          collection: guides
+          multiple: true
+          value: "{fields.url}"
+          label: "{fields.title} · {fields.url}"
+          search: title,url
+      - name: cloud
+        label: 云服务 分类页「更多」顶部文章（按页面从上到下的顺序；没列的新文章自动排在末尾）
+        type: reference
+        options:
+          collection: guides
+          multiple: true
+          value: "{fields.url}"
+          label: "{fields.title} · {fields.url}"
+          search: title,url
+      - name: software
+        label: 软件 分类页「更多」顶部文章（按页面从上到下的顺序；没列的新文章自动排在末尾）
+        type: reference
+        options:
+          collection: guides
+          multiple: true
+          value: "{fields.url}"
+          label: "{fields.title} · {fields.url}"
+          search: title,url
+      - name: crypto
+        label: 加密货币 分类页「更多」顶部文章（按页面从上到下的顺序；没列的新文章自动排在末尾）
+        type: reference
+        options:
+          collection: guides
+          multiple: true
+          value: "{fields.url}"
+          label: "{fields.title} · {fields.url}"
+          search: title,url

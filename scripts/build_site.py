@@ -5663,9 +5663,39 @@ CAT_GUIDE_SLUGS = {
 # 2026-12-07 起全部指南都是 content/guides/*.md（Pages CMS「文章」集合，见 md_guides.py），GUIDES 只从这里来。
 # 顺序：GUIDE_ORDER（原手写 30 篇，详情页「所在指南」的先后与之一致）在前，其余按 md 读入顺序；
 # 写了分类、还没挂进 CAT_GUIDE_SLUGS 的新文章追加到所属分类「更多」小节末尾；文件删掉的 slug 自动跳过。
+# 2026-12-08 起顺序在 content/settings/category-guides.yml（Pages CMS「分类页文章」）；上面的表只在文件缺失 / 写坏时兜底。
+def _load_cat_guides(fallback: dict) -> dict:
+    path = ROOT / "content" / "settings" / "category-guides.yml"
+    if not path.exists():
+        return fallback
+    try:
+        import yaml  # type: ignore
+        raw = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+    except Exception as exc:
+        print(f"::warning file=content/settings/category-guides.yml::分类页文章设置读不了（{exc}），按代码里的默认顺序", file=sys.stderr)
+        return fallback
+    out = dict(fallback)
+    if isinstance(raw, dict):
+        for cat, lst in raw.items():
+            if cat not in fallback:
+                print(f"::warning file=content/settings/category-guides.yml::未知分类 {cat}，已忽略", file=sys.stderr)
+                continue
+            if lst in (None, ""):
+                lst = []
+            if not isinstance(lst, list):
+                lst = [lst]
+            out[cat] = tuple(dict.fromkeys(str(x).strip() for x in lst if str(x or "").strip()))
+    return out
+
+
+CAT_GUIDE_SLUGS = _load_cat_guides(CAT_GUIDE_SLUGS)
 _MD = load_md_guides()
 GUIDES = {s: _MD[s] for s in GUIDE_ORDER if s in _MD}
 GUIDES.update({s: g for s, g in _MD.items() if s not in GUIDES})
+for _c, _v in CAT_GUIDE_SLUGS.items():
+    for _s in _v:
+        if _s not in GUIDES:
+            print(f"  ! 分类页文章：{_c} 里的 {_s} 没有这篇文章（或未上线），已跳过", file=sys.stderr)
 CAT_GUIDE_SLUGS = {c: tuple(s for s in v if s in GUIDES) for c, v in CAT_GUIDE_SLUGS.items()}
 _PLACED = {s for v in CAT_GUIDE_SLUGS.values() for s in v}
 for _slug, _g in GUIDES.items():

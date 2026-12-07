@@ -500,6 +500,14 @@ def load_one(path: Path, deals: dict[str, dict]) -> dict | None:
     if deal_id and deal_id not in deals:
         print(f"  ! {path.name}：关联条目 {deal_id} 不存在，已忽略")
         deal_id = ""
+    # 更多关联条目 / 关联文章（2026-12-08 进表单，多选）：并进「站内相关」节；文章互链在 load_md_guides 里补反向
+    extra_deals = []
+    for x in _str_list(meta.get("deals")):
+        if x not in deals:
+            print(f"  ! {path.name}：更多关联条目 {x} 不存在，已忽略")
+        elif x != deal_id and x not in extra_deals:
+            extra_deals.append(x)
+    rel_guides = [x for x in dict.fromkeys(_str_list(meta.get("related_guides"))) if x != slug]
 
     body_en = _s(meta.get("body_en"))
     title_en = _s(meta.get("title_en"))
@@ -566,6 +574,16 @@ def load_one(path: Path, deals: dict[str, dict]) -> dict | None:
         elif not any(it.get("id") == deal_id for b in rel["blocks"] if b["t"] == "links" for it in b["items"]):
             # 正文已有「站内相关」节：关联条目并进去，不再另起一节
             rel["blocks"].insert(0, link)
+    if extra_deals:
+        linked: list[str] = []
+        _collect_ids(sections, linked)
+        items = [{
+            "kind": "deal", "id": x, "kicker": P("条目", "Entry"),
+            "title": P(_s(deals[x].get("title")) or x, _s((_deal_index_en().get(x) or {}).get("title")) or title_en),
+            "desc": P("条目详情：额度、条件、步骤与风险。", "Entry details: value, conditions, steps and risks."),
+        } for x in extra_deals if x not in linked]
+        if items:
+            _add_related(sections, items, P)
     if not sections:
         sections.append({"key": "s1", "short": P("正文", "Guide"), "h2": P("正文", "Guide"),
                          "blocks": [{"t": "p", "text": P(lead, lead_en)}]})
@@ -624,7 +642,66 @@ def load_one(path: Path, deals: dict[str, dict]) -> dict | None:
         **ended,
         # 分享封面（2026-12-08）：中英各自一张，不互相顶替；没传由 build_site 回退默认封面
         "cover": P(_s(meta.get("cover")), _s(meta.get("cover_en"))),
+        "_rel_guides": rel_guides,
     }
+
+
+def _str_list(v) -> list[str]:
+    """表单多选：正常是列表；误存成单个字符串时按一项读。"""
+    if v in (None, ""):
+        return []
+    if not isinstance(v, list):
+        v = [v]
+    return [s for s in (_s(x) for x in v) if s]
+
+
+def _collect_ids(node, out: list[str]) -> None:
+    if isinstance(node, dict):
+        if node.get("kind") == "deal" and node.get("id"):
+            out.append(str(node["id"]))
+        for child in node.values():
+            _collect_ids(child, out)
+    elif isinstance(node, list):
+        for child in node:
+            _collect_ids(child, out)
+
+
+def _add_related(sections: list[dict], items: list[dict], P) -> None:
+    """把卡片并进「站内相关」节（没有就新建一节，排在附录位置由渲染层决定）。"""
+    rel = next((s for s in sections if s["key"] == "related"), None)
+    if rel is None:
+        sections.append({"key": "related", "short": P("相关条目", "Related"), "h2": P("站内相关", "Related"),
+                         "blocks": [{"t": "links", "items": items}]})
+        return
+    blk = next((b for b in rel["blocks"] if b["t"] == "links"), None)
+    if blk is None:
+        rel["blocks"].append({"t": "links", "items": items})
+    else:
+        blk["items"].extend(items)
+
+
+def _link_guides(out: dict[str, dict]) -> None:
+    """关联文章双向：A 选了 B，A、B 两篇的「站内相关」都出对方（不存在的 slug 告警跳过，已链过的不重复）。"""
+    pairs: list[tuple[str, str]] = []
+    for slug, g in out.items():
+        for other in g.pop("_rel_guides", []):
+            if other not in out:
+                print(f"  ! content/guides/{slug}.md：关联文章 {other} 不存在，已忽略")
+                continue
+            pairs += [(slug, other), (other, slug)]
+    for src, dst in pairs:
+        g, d = out[src], out[dst]
+        have = [it.get("slug") for s in g["sections"] if s["key"] == "related"
+                for b in s["blocks"] if b["t"] == "links" for it in b["items"] if it.get("kind") == "guide"]
+        if dst in have:
+            continue
+        en_ok = not g["zh_only"]
+
+        def P(zh: str, en: str | None = None, _ok=en_ok) -> tuple[str, str]:
+            return (zh, en if _ok and en is not None else zh)
+        _add_related(g["sections"], [{"kind": "guide", "slug": dst, "kicker": P("文章", "Guide"),
+                                      "title": P(d["card"]["title"][0], d["card"]["title"][1]),
+                                      "desc": P(d["desc"][0], d["desc"][1])}], P)
 
 
 def _merge(zh: list[dict], en: list[dict]) -> list[dict]:
@@ -661,6 +738,7 @@ def load_md_guides() -> dict[str, dict]:
             g = load_one(path, deals)
             if g:
                 out[g["slug"]] = g
+        _link_guides(out)
     _CACHE = dict(sorted(out.items(), key=lambda kv: (kv[1]["published"], kv[0])))
     return _CACHE
 
