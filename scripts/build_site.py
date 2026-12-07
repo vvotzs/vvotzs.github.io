@@ -4563,7 +4563,7 @@ def cat_row(deal: dict, en: dict, lang: str, today, ended_label: bool = False) -
         f'<span class="cat-crow"><span class="ico-col cat-ico-col">{fav_html(deal, 26, en)}</span><span class="cat-cmain">'
         f'<h3 class="cat-ct">{tag}{e(title)}</h3>'
         f'<span class="cat-csub">'
-        f'<span class="tag {cost_cls}">{e(cost_label)}</span>{aff_tag}{caut_html(deal)}'
+        f'<span class="tag {cost_cls}">{e(cost_label)}</span>{caut_html(deal)}'
         f'<span class="cat-cdl{hot}">{e(dl)}</span></span></span></span>'
         f'<span class="cat-snip">{e(highlight)}</span>'
         f'{region_line}'
