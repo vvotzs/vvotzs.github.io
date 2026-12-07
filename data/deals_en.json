@@ -13337,5 +13337,22 @@
   ],
   "risk": "A valid card is required, and while Docker says it charges only beyond the credit, an expired card, extra usage or a forgotten sandbox can still cost money; idle time and retries bill; the credit is forfeited 6 months after you claim it; the $250 covers sandbox compute only, while model APIs and agent subscriptions are paid separately; Docker may change or end the offer at any time; not available everywhere.",
   "source": "Docker offer page docker.com/c/sbx-promo/, read 7 December 2026: the terms say new Docker Agentic Platform signups receive a one-time $250 compute credit in lieu of the standard $25 credit, limit one per user and account, a valid credit card required at signup with the card charged only for usage beyond the credit, the offer valid through January 31, 2027 11:59 PM PT, credits non-transferable, no cash value, expiring 6 months after redemption, void where prohibited; anyone who signs up between September 22 and January 31, 2027 gets one credit per account; sandboxes bill by the second for compute from start to stop, setup, idle time and retries all count, and model API usage and agent subscriptions are billed separately by their providers; rates Micro $0.070 an hour at 1 vCPU and 2GB, Small $0.140, Medium $0.280, Large $0.560, XL $1.118, with $250 buying about 3,570 Micro hours"
+ },
+ "maxlayer-100-credit-free": {
+  "title": "Maxlayer Cloud: $100 credit, no card, 30 days",
+  "brand_en": "Maxlayer Cloud",
+  "highlight": "Maxlayer Cloud gives new signups $100 of cloud credit with no card; it lands after email confirmation and covers apps and managed databases billed hourly, with 30 days to use it.",
+  "regions": "[Global] sign up by email at maxlayer.cloud; the page lists no regional limits",
+  "value": "$100 cloud credit",
+  "content": "Maxlayer's official campaign: sign up and get $100 of credit, the code travels in the link, no card needed, and the balance lands once you confirm your email. It covers applications and managed databases by the hour, with the smallest app at $2 a month and the smallest database at $10 a month, which the page frames as one app plus one database with room for seven more; stopping an instance stops the charge. Apps deploy from a Git repository or a container image, with each push to the branch creating a deployment, and the five database engines (PostgreSQL, MySQL, MariaDB, MongoDB and Redis) sit on the project's private network, reachable by name and never exposed to the internet. Use the credit within 30 days of grant, after which the remainder is taken back; model calls cannot be paid from it and are billed separately.",
+  "conditions": "New customers only; the credit is released only when you click the link in the confirmation email; it is valid 30 days from grant and whatever is left is taken back; no card is needed, and money only moves if you choose to top up.",
+  "steps": [
+   "Open maxlayer.cloud/campaign/try-max/, where the code is already in the link",
+   "Create an account with your email",
+   "Click the link in the confirmation email so the $100 lands",
+   "Deploy an app from a Git repository or container image, or open a managed database, and use the credit within 30 days"
+  ],
+  "risk": "The credit is taken back 30 days after it is granted, so unused balance is lost; it covers apps and managed databases only, and AI model calls need a top-up; domains bill from prepaid credit, which the pricing page says never takes promotional credit; hourly metering means a running instance keeps spending; the campaign page showed 25 days left on 7 December 2026, and the claim window can close without notice.",
+  "source": "Maxlayer campaign page maxlayer.cloud/campaign/try-max/, read 7 December 2026: $100 for new customers with '25 days left to claim' and the four points New customers only, 30 days to use it, No card to enter, Billed by the hour; the FAQ says the credit lands only after email confirmation ('That confirmation is what releases it'), the remainder is taken back after 30 days ('What is left at the end is taken back'), the credit covers applications and managed databases, model calls cannot be paid from it ('the billing system makes that physical rather than a policy'), and once the campaign ends the page says there is no offer while credit already granted stays valid; pricing page maxlayer.cloud/pricing, same read: apps from $2 a month, databases from $10 a month across PostgreSQL, MySQL, MariaDB, MongoDB and Redis, with domains charged from prepaid credit and never promotional credit."
  }
 }
