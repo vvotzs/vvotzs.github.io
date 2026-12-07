@@ -7952,7 +7952,10 @@ def write_guide_pages(deals: list[dict], en_map: dict, today) -> int:
         if base.exists():
             shutil.rmtree(base)
         base.mkdir(parents=True, exist_ok=True)
-    deals_by_id = {d["id"]: d for d in deals}
+    # 传进来的除发布条目外还有本次整条暂停的条目（指南引用到时跳过），其中可能包含
+    # 完全没有 id 的条目（hold_back_broken 对空 id 也按暂停处理）：跳过没有 id 的，
+    # 否则 d["id"] 直接 KeyError 停全站（2026-12-07 补漏）。
+    deals_by_id = {d["id"]: d for d in deals if d.get("id")}
     count = 0
     for slug in GUIDE_SLUGS:
         guide = GUIDES.get(slug)
@@ -9106,7 +9109,9 @@ def main() -> None:
         fresh = pick_fresh(active_by_time, active_by_time)
 
     # 高价值榜：按可预期到手金额（不是上限）排
-    leaderboard = sorted(active, key=lambda d: (value_expected(d), d.get("value_num") or 0), reverse=True)[:10]
+    # 第二排序键也走 value_num_live：数据里 value_num 写成「约100」这类字符串时
+    # 原值直接参与 tuple 比较会 TypeError 停全站（2026-12-07 补漏）。
+    leaderboard = sorted(active, key=lambda d: (value_expected(d), value_num_live(d)), reverse=True)[:10]
 
     # 「即将截止」分两层，两个口径各管各的，别混：
     #   · closing_pool —— EXPIRING_DAYS（7 天）内到期。顶栏胶囊的计数与 meta.json
