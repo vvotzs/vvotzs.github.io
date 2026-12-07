@@ -1179,15 +1179,13 @@ GUIDE_FREE_ESIM: dict = {
         "Best Free eSIM Trials in 2026: What You Get and What It Costs",
     ),
     "seo_title": (
-        "2026 免费 eSIM 盘点：常青免费流量怎么领、真实门槛与大陆可用清单 · 羊毛情报局",
-        "Free eSIM Trials (Dec 2026): No Credit Card & Verified Picks",
+        "2026 免费 eSIM 盘点：23 家额度与大陆可用",
+        "Free eSIM Trials 2026: 23 Live Offers Compared",
     ),
     "desc": (
-        "免费 eSIM 越送越少、规则越改越勤。本页只收还在线的常青免费档，按新人零门槛试用、看广告换流量、会员与银行卡"
-        "捆绑、近期变动四类拆开，逐家写清额度、真实门槛与大陆可用情况，并附一眼看懂的选择对比表、三条提醒与每家的"
-        "最后核验日期，规则一变就跟着回核。",
-        "Free eSIM trials keep shrinking. Sign-up trials, ad-for-data, card bundles and recent changes, with real l"
-        "imits, mainland coverage and a comparison table.",
+        "23 档免费 eSIM 还在线：500MB 砍到 250MB、Firsty 停掉 26 个目的地这类变动都记着，逐家写清额度、要不要绑卡和大陆能不能用。",
+        "23 free eSIM offers that still work in Dec 2026: what each gives, which need a card, and where the rules "
+        "moved — 500MB cut to 250MB, 26 destinations lost.",
     ),
     "kicker": ("常青指南 · 2026", "Evergreen guide · 2026"),
     "lead": (
@@ -1587,6 +1585,55 @@ GUIDE_FREE_ESIM: dict = {
                 },
             ],
         },
+        {
+            "key": "faq",
+            "type": "prose",
+            "short": ("常见问题", "FAQ"),
+            "h2": ("常见问题", "Common questions"),
+            "blocks": [
+                {
+                    "t": "answer",
+                    "rows": [
+                        {
+                            "k": (
+                                "2026 年还有真正免绑卡的免费 eSIM 吗？",
+                                "Are there free eSIMs left that need no card?",
+                            ),
+                            "v": (
+                                "有，但额度都在缩：Eskimo 的 250MB 不用绑卡、不过期，GigSky 给 100MB/7 天，POVNOMAD 只填邮箱就能领 100MB。免绑卡那一档全是小额度，够落地验证能不能联网。",
+                                "Yes, but the allowances keep shrinking: Eskimo's 250MB needs no card and does not expire, GigSky gives 100MB "
+                                "for 7 days, and POVNOMAD only asks for an email. The no-card tier is all small data, enough to prove the "
+                                "line works on arrival.",
+                            ),
+                        },
+                        {
+                            "k": (
+                                "免费 eSIM 在中国大陆能用吗？",
+                                "Do free eSIMs work in mainland China?",
+                            ),
+                            "v": (
+                                "看具体一家：POVNOMAD 的 100MB 试用写明含中国内地，Firsty 等多家已停掉内地或部分目的地。清单里每一档都标了大陆可用性，出发前回官网再核一次。",
+                                "It depends on the provider: POVNOMAD's 100MB trial lists mainland China, while Firsty and others have dropped "
+                                "it or cut destinations. Each row marks mainland availability, and the rules change often, so re-check the "
+                                "official page before you travel.",
+                            ),
+                        },
+                        {
+                            "k": (
+                                "领了免费试用会不会影响以后的首购优惠？",
+                                "Does claiming a free trial cost me the first-purchase discount?",
+                            ),
+                            "v": (
+                                "多数会。Nomad、Airalo 这类领了试用就不再算新客，首购折扣没了；免费档本身也可能随时改名单，Firsty 停 26 地就是最近的例子。",
+                                "Usually yes. With Nomad and Airalo, a claimed trial means you no longer count as a new customer, so the "
+                                "first-purchase discount is gone. Free tiers also change without notice — Firsty dropping 26 destinations "
+                                "is the latest example.",
+                            ),
+                        },
+                    ],
+                },
+            ],
+        },
     ],
     "table": {
         "key": "pick",
@@ -1819,15 +1866,13 @@ GUIDE_WISE_WISETAG: dict = {
         "How to Change Your Wisetag: Ask Wise Support for a New One",
     ),
     "seo_title": (
-        "Wise Wisetag 怎么改：找客服重生成 + 中文名解法（2026 实测） · 羊毛情报局",
-        "How to Change Your Wisetag in Wise (2026 Walkthrough)",
+        "Wise Wisetag 怎么改：只能找客服重生成",
+        "How to Change Your Wisetag in Wise (2026)",
     ),
     "desc": (
-        "Wisetag 不能自定义，但可以在 Wise App 内找客服重新生成：按名、姓或短名加随机数字三选一，改完永久不可逆。中"
-        "文姓名账号会拿到随机字母，解法是在同一段对话里先请客服把姓名改成拉丁字符；附客服原话、操作路径与改前要算清"
-        "的连带影响。",
-        "Wise won't customise your @Wisetag, but support can regenerate it from your name plus a random number — pe"
-        "rmanently. Here's how, and the Chinese-name fix.",
+        "Wisetag 不能自定义，只能请 Wise 客服按名、姓或短名重生成，改完旧标签永久作废；中文姓名会拿到随机字母，先在对话里改成拉丁写法再重生成。",
+        "Wise won't let you choose a Wisetag; support regenerates it from your name plus a random number, permanently."
+        " Chinese-name accounts get random letters first.",
     ),
     "kicker": ("Wise 实操 · 2026 实测", "WISE HOW-TO · TESTED 2026"),
     "crumb": ("Wise Wisetag 怎么改", "Change your Wisetag"),
@@ -1897,7 +1942,7 @@ GUIDE_WISE_WISETAG: dict = {
         {
             "key": "steps",
             "short": ("操作步骤", "Steps"),
-            "h2": ("在 App 里找客服：5 步", "Finding support in the app: five steps"),
+            "h2": ("在 Wise App 里找客服改 Wisetag：5 步", "Changing your Wisetag in the Wise app: five steps"),
             "lead": (
                 "iPhone 与安卓都在 Wise App 里操作，不用发邮件。",
                 "On iPhone and Android this all happens in the Wise app — no email needed.",
@@ -2125,6 +2170,52 @@ GUIDE_WISE_WISETAG: dict = {
             ],
         },
         {
+            "key": "faq",
+            "short": ("常见问题", "FAQ"),
+            "h2": ("常见问题", "Common questions"),
+            "blocks": [
+                {
+                    "t": "answer",
+                    "rows": [
+                        {
+                            "k": (
+                                "Wise Wisetag 可以自定义吗？",
+                                "Can I choose my own Wise Wisetag?",
+                            ),
+                            "v": (
+                                "不能。官方原话是「We don't offer custom Wisetags」，@ 后面的名字不能自己写；能做的只有请客服按名、姓或短名加随机数字重新生成。",
+                                "No. Wise's own wording is \"We don't offer custom Wisetags\" — you cannot type the name after the @. All support "
+                                "can do is regenerate one from your first name, last name or a shortened name plus a random number.",
+                            ),
+                        },
+                        {
+                            "k": (
+                                "改了 Wisetag 还能改回原来的吗？",
+                                "Can I change my Wisetag back later?",
+                            ),
+                            "v": (
+                                "不能。客服写明「This change is permanent」，旧的 Wisetag 立即作废、无法恢复；别人用旧标签给你打钱会失败，改前先通知常用的人。",
+                                "No. Support states the change is permanent and the old Wisetag cannot be restored. Anyone still using the "
+                                "old handle will fail to send you money, so tell regular senders before you confirm.",
+                            ),
+                        },
+                        {
+                            "k": (
+                                "中文姓名为什么拿到一串随机字母？",
+                                "Why does a Chinese name produce random letters?",
+                            ),
+                            "v": (
+                                "系统按名或姓生成标签时处理不了中文字符，就退回随机字母加数字。解法是在同一段客服对话里先把姓名改成与护照一致的拉丁写法，再请对方重生成。",
+                                "The system cannot build a handle from Chinese characters, so it falls back to random letters and numbers."
+                                " The fix is to change the name to its passport spelling in Latin characters in the same chat, then ask for "
+                                "the Wisetag again.",
+                            ),
+                        },
+                    ],
+                },
+            ],
+        },
+        {
             "key": "related",
             "short": ("站内相关", "Related"),
             "h2": ("站内相关：开户邀请与更多银行优惠", "Related: the Wise invite and more banking deals"),
@@ -2145,6 +2236,15 @@ GUIDE_WISE_WISETAG: dict = {
                                 "UK and EEA newcomers pick one, with the residency-check risk spelled out.",
                             ),
                         },
+                            {
+                                "kind": "guide", "slug": "wise-account-deactivated",
+                                "kicker": ("账号问题", "Account trouble"),
+                                "title": (
+                                    "Wise 账号被停用或转账被卡：按情况申诉、退款、投诉",
+                                    "Wise account deactivated or a transfer held: what to do",
+                                ),
+                                "desc": ("", ""),
+                            },
                     ],
                 },
             ],
@@ -2180,15 +2280,13 @@ GUIDE_FREE_AI_API: dict = {
         "Free AI API Credits in 2026: Nine Model and Search APIs, Real Limits",
     ),
     "seo_title": (
-        "2026 免费 AI API 额度盘点：9 家免卡与实名大模型 API 门槛 · 羊毛情报局",
-        "Free AI API Credits (Dec 2026): 9 No-Card & Card Picks",
+        "2026 免费 AI API 额度：9 家免卡与实名门槛",
+        "Free AI API Credits 2026: 9 Providers Compared",
     ),
     "desc": (
-        "免费 AI API 额度越送越少。本页只收最近一次核验仍在线的 9 个常青额度，按免绑卡 5 家与需卡或中国区实名 4 家"
-        "拆开，逐家写清能领多少、要不要绑卡、多久过期，附首屏对比表、$0 搭 AI Agent 的组合用法与三条 FAQ，每家都标"
-        "注最后核验日期。",
-        "Nine free AI API credits still live at our latest check, split into no-card and card-or-ID tiers, with real l"
-        "imits, expiry dates and a $0 agent stack.",
+        "9 家模型与搜索 API 的免费额度：Nebius 90 天、Gladia 一年、Exa 每月 $10，两家要绑卡或大陆实名；写清哪些到期停用、哪条会悄悄转按量计费。",
+        "Nine model and search APIs with free tiers: Nebius 90 days, Gladia a year, Exa $10 a month, plus two that "
+        "need a card or Chinese ID and can bill you after.",
     ),
     "kicker": ("常青指南 · 2026", "EVERGREEN GUIDE · 2026"),
     "lead": (
@@ -2498,6 +2596,15 @@ GUIDE_FREE_AI_API: dict = {
                                 "Built-in free models, free APIs and local models: limits and setup.",
                             ),
                         },
+                            {
+                                "kind": "guide", "slug": "google-ai-plan-api-credits",
+                                "kicker": ("订阅额度", "Plan credits"),
+                                "title": (
+                                    "Google AI 订阅里的 API 额度：每月 $10–$100 怎么领",
+                                    "API credits inside a Google AI plan: $10–$100 a month",
+                                ),
+                                "desc": ("", ""),
+                            },
                     ],
                 },
             ],
@@ -2584,16 +2691,13 @@ GUIDE_TOPCASHBACK_LYCA_US: dict = {
         "TopCashback US × Lyca Mobile: Claim $32 Back on a $7.50 18GB Plan",
     ),
     "seo_title": (
-        "TopCashback 美区返现：Lyca Mobile 18GB $7.50 套餐拿 $32 返现（实操） · 羊毛情报局",
-        "TopCashback US: $32 Back on a $7.50 18GB Lyca Plan (2026)",
+        "TopCashback 美区：Lyca 18GB $7.50 返 $32",
+        "TopCashback US: $32 Back on a $7.50 Lyca Plan",
     ),
     "desc": (
-        "TopCashback 美区把 Lyca Mobile 的佣金全额返给会员：18GB 套餐 $7.50/30 天、促销价锁 6 个月，商家页显示 $32 "
-        "返现，扣掉首月等于净赚约 $24。这一页按「注册 → 点对那档套餐 → 关自动续费 → 等追踪 → 100 天内申诉」拆成能照"
-        "做的步骤，并把 One transaction per member、First Purchase Only、空购物车、5% 监管费与优惠码限制逐条写清；"
-        "金额与规则随时会变，下单前以官方页面为准。",
-        "TopCashback US pays $32 back on Lyca's 18GB plan at $7.50 per 30 days: sign up, pick that plan, stop renew"
-        "al, track it and claim within 100 days.",
+        "美区 Lyca 18GB 套餐首月 $7.50、实扣约 $7.88，TopCashback 商家页挂 $32 返现，净约 $24；前提是追踪成功、审核通过。",
+        "Lyca's 18GB plan is $7.50 first month ($7.88 with the US fee) and TopCashback lists $32 back: about $24 "
+        "net, if tracking and approval go through.",
     ),
     "kicker": ("TopCashback 实操 · 美区", "TOPCASHBACK HOW-TO · US"),
     "crumb": ("美区 TopCashback × Lyca 返现", "TopCashback US × Lyca Mobile"),
@@ -2914,6 +3018,52 @@ GUIDE_TOPCASHBACK_LYCA_US: dict = {
             ],
         },
         {
+            "key": "faq",
+            "type": "prose",
+            "short": ("常见问题", "FAQ"),
+            "h2": ("常见问题", "Common questions"),
+            "blocks": [
+                {
+                    "t": "answer",
+                    "rows": [
+                        {
+                            "k": (
+                                "这单实际要付多少？",
+                                "What do I actually pay for this order?",
+                            ),
+                            "v": (
+                                "$7.50 是 18GB 套餐的首月促销价，Lyca 官网写明促销价锁 6 个月；美区结算另加 5% 监管费，实际扣款约 $7.88。",
+                                "$7.50 is the first-month promotional price for the 18GB plan, locked for six months per Lyca's site, and "
+                                "the US checkout adds a 5% regulatory fee, so the charge is about $7.88.",
+                            ),
+                        },
+                        {
+                            "k": (
+                                "返现没追踪到怎么办？",
+                                "What if the cashback never tracks?",
+                            ),
+                            "v": (
+                                "先等 7 天让订单回传，之后在 TopCashback 美区账户里提交 Missing Cashback Claim，多数商家时限约 100 天；所以下单后别马上注销 Lyca 账号。",
+                                "Wait seven days for the order to post, then file a Missing Cashback Claim from your TopCashback US account;"
+                                " most merchants allow about 100 days. That is why you should not close the Lyca account right after buying.",
+                            ),
+                        },
+                        {
+                            "k": (
+                                "没有美国号码也值得下单吗？",
+                                "Is it worth ordering without a US number?",
+                            ),
+                            "v": (
+                                "只为返现下单不划算：卡对你没用时，等于用 $7.88 换一个闲置号码。适合需要一个美国号收验证码、或短期要美国流量的人。",
+                                "Not for the cashback alone: if the line is useless to you, you are paying $7.88 for an idle number. It suits "
+                                "people who need a US number for verification texts or a little US data for a short trip.",
+                            ),
+                        },
+                    ],
+                },
+            ],
+        },
+        {
             "key": "caution",
             "short": ("硬规则", "Rules"),
             "h2": ("这一单的四条硬规则", "Four rules this order runs into"),
@@ -2994,6 +3144,15 @@ GUIDE_TOPCASHBACK_LYCA_US: dict = {
                                 "Two comparison routes, plus eSIM activation and stopping renewal →",
                             ),
                         },
+                            {
+                                "kind": "guide", "slug": "topcashback-missing-cashback-claim",
+                                "kicker": ("返现没到", "Missed cashback"),
+                                "title": (
+                                    "TopCashback 返现没追踪到：英区与美区补登",
+                                    "TopCashback missing cashback: UK and US claims",
+                                ),
+                                "desc": ("", ""),
+                            },
                     ],
                 },
             ],
@@ -3026,16 +3185,13 @@ GUIDE_TOPCASHBACK_LEBARA_UK: dict = {
         "TopCashback UK × Lebara: Two £1.48 Orders, £26 Back",
     ),
     "seo_title": (
-        "TopCashback 英区返现：Lebara £1.48 套餐两单拿 £26 与 eSIM 激活（实操） · 羊毛情报局",
-        "TopCashback UK: £26 Back on Two £1.48 Lebara eSIM Plans",
+        "TopCashback 英区：Lebara £1.48 两单拿 £26",
+        "TopCashback UK: £26 Back on Two £1.48 eSIMs",
     ),
     "desc": (
-        "英区 TopCashback 上 Lebara 5GB 套餐 £1.48/月：走 Uswitch Mobile 返 £12、Confused.com 返 £14，两单各付 £1.4"
-        "8，合计返 £26。这一页把「关拦截开无痕 → 两个渠道各下一单 → 选 iPhone Air 拿 eSIM → 国内模拟英国激活（WiFi "
-        "Calling、5588、APN uk.lebara.mobi）→ MyLebara 关自动续费 → 追踪与 100 天申诉」整条链路写清，并列出 18 个月"
-        "一笔、只认新客、新人 £10 只能 BACS 提现这些坑。",
-        "Lebara's £1.48 5GB plan earns £12 via Uswitch and £14 via Confused.com on TopCashback UK: two orders, the "
-        "eSIM, activation steps and stopping renewal.",
+        "Lebara 5GB 前 4 个月 £1.48，Uswitch 返 £12、Confused.com 返 £14，两单 £2.96 拿回 £26，难在 eSIM 激活。",
+        "Lebara's 5GB plan is £1.48 for four months; Uswitch pays £12 and Confused.com £14, so two orders return "
+        "£26. Activating the eSIM is the hard part.",
     ),
     "kicker": ("TopCashback 实操 · 英区", "TOPCASHBACK HOW-TO · UK"),
     "crumb": ("英区 TopCashback × Lebara 返现", "TopCashback UK × Lebara"),
@@ -3443,6 +3599,52 @@ GUIDE_TOPCASHBACK_LEBARA_UK: dict = {
             ],
         },
         {
+            "key": "faq",
+            "type": "prose",
+            "short": ("常见问题", "FAQ"),
+            "h2": ("常见问题", "Common questions"),
+            "blocks": [
+                {
+                    "t": "answer",
+                    "rows": [
+                        {
+                            "k": (
+                                "两单要花多少、能返多少？",
+                                "What do the two orders cost and pay back?",
+                            ),
+                            "v": (
+                                "两单各付 £1.48（优价前 4 个月），共 £2.96；Uswitch Mobile 返 £12、Confused.com 返 £14，合计 £26，净约 £23。金额随档期调整，下单前再看商家页。",
+                                "Each order is £1.48 for the discounted four months, £2.96 in total; Uswitch Mobile pays £12 and Confused."
+                                "com £14, £26 together and about £23 net. Amounts shift by campaign, so check the merchant page first.",
+                            ),
+                        },
+                        {
+                            "k": (
+                                "人在国内能激活这张英国 eSIM 吗？",
+                                "Can I activate a UK eSIM from abroad?",
+                            ),
+                            "v": (
+                                "可以按指南里的做法模拟英国本地激活，但需要稳定的 Wi-Fi 和能收短信的设备；激活失败时别反复删装，先看站内的报错全解。",
+                                "You can follow the walkthrough to mimic a UK activation, but you need steady Wi-Fi and a device that receives "
+                                "texts. If it fails, do not delete and reinstall repeatedly — work through the activation-error guide first.",
+                            ),
+                        },
+                        {
+                            "k": (
+                                "新人奖励 £10 能一起拿吗？",
+                                "Can I also get the £10 new-member bonus?",
+                            ),
+                            "v": (
+                                "走邀请链接注册、账上攒到 £10 返现后通常另有一笔新人奖励，但一般只能 BACS 提到英国银行账户；没有英国卡就提不出来，别把它算进收益。",
+                                "Signing up through an invite link usually adds a bonus once your cashback balance reaches £10, but it is "
+                                "normally paid by BACS to a UK bank account. Without one you cannot withdraw it, so do not count it as profit.",
+                            ),
+                        },
+                    ],
+                },
+            ],
+        },
+        {
             "key": "caution",
             "short": ("硬规则", "Rules"),
             "h2": ("这一单的四条硬规则", "Four rules this order runs into"),
@@ -3558,14 +3760,13 @@ GUIDE_WORKSPACE_TR_DOMAIN: dict = {
         "Buying a Cheap Domain Through Google Workspace in Türkiye",
     ),
     "seo_title": (
-        "Workspace 土区买域名：.com ₺75/年 · 羊毛情报局",
-        "Google Workspace Türkiye Domain: .com for ₺75 a Year",
+        "Google Workspace 土区域名：.com ₺75/年",
+        "Google Workspace Türkiye: .com for ₺75 a Year",
     ),
     "desc": (
-        "注册 Google Workspace 时把地区选为土耳其，可用 TRY 价格买到 Squarespace 注册的域名，.com 常见为 ₺75/年。这"
-        "页先讲值不值与门槛，再给精简步骤，并按官方帮助页写清只能逐年续费、15 天内须验证联系信息。",
-        "Pick Türkiye as your Google Workspace region and a .com via Squarespace often costs ₺75 a year. What it ta"
-        "kes, the steps, and Google's renewal rules.",
+        "土区买 .com 域名一年 ₺75（约人民币 10 元），Squarespace 注册、Google 代收费；试用结束只取消 Workspace 留域名，15 天内验证。",
+        "A .com bought through Google Workspace in Türkiye costs ₺75 a year (about 10 yuan), registered by Squarespace."
+        " Cancel only Workspace, keep the domain.",
     ),
     "kicker": ("域名实操 · 土区计价", "DOMAIN HOW-TO · TÜRKIYE PRICING"),
     "crumb": ("Workspace 土区买域名", "Workspace Türkiye domain"),
@@ -3853,6 +4054,82 @@ GUIDE_WORKSPACE_TR_DOMAIN: dict = {
             ],
         },
         {
+            "key": "related",
+            "short": ("站内相关", "Related"),
+            "h2": ("站内相关", "Related"),
+            "blocks": [
+                {
+                    "t": "links",
+                    "items": [
+                        {
+                            "kind": "guide", "slug": "cloud-free-tier-comparison",
+                            "kicker": ("云服务", "Cloud"),
+                            "title": (
+                                "AWS、Azure、Google Cloud、Oracle 免费额度对比",
+                                "AWS vs Azure vs Google Cloud vs Oracle free tiers",
+                            ),
+                            "desc": ("", ""),
+                        },
+                        {
+                            "kind": "deal", "id": "gcp-300-credit",
+                            "kicker": ("新客额度", "Trial credit"),
+                            "title": (
+                                "Google Cloud 新客 $300/90 天",
+                                "Google Cloud $300 for 90 days",
+                            ),
+                            "desc": ("", ""),
+                        },
+                    ],
+                },
+            ],
+        },
+        {
+            "key": "faq",
+            "short": ("常见问题", "FAQ"),
+            "h2": ("常见问题", "Common questions"),
+            "blocks": [
+                {
+                    "t": "answer",
+                    "rows": [
+                        {
+                            "k": (
+                                "这真的是免费域名吗？",
+                                "Is this really a free domain?",
+                            ),
+                            "v": (
+                                "不是。域名是一份按年续费的订阅，.com 实购账单为 ₺75.00 TRY/年，.app 在 2026-12-04 复核时是 ₺85/年；价格随汇率和档期变，下单以结账页为准。",
+                                "No. The domain is a yearly subscription: a .com bills at ₺75.00 TRY a year, and .app showed ₺85 on 4 December "
+                                "2026. Prices move with the exchange rate, so the checkout page is the number that counts.",
+                            ),
+                        },
+                        {
+                            "k": (
+                                "Workspace 试用结束后怎么只留域名？",
+                                "How do I keep only the domain after the trial?",
+                            ),
+                            "v": (
+                                "试用结束会按月扣 Workspace 费用，要在结算设置里只取消 Workspace 订阅、保留域名订阅；取消错了域名会跟着失效，操作前先截图看清两个订阅。",
+                                "When the trial ends Workspace starts billing monthly, so cancel the Workspace subscription in billing settings "
+                                "and leave the domain subscription alone. Cancelling the wrong one takes the domain with it — screenshot "
+                                "both subscriptions first.",
+                            ),
+                        },
+                        {
+                            "k": (
+                                "域名会被暂停吗？",
+                                "Can the domain get suspended?",
+                            ),
+                            "v": (
+                                "会。ICANN 联系信息在注册后 15 天内不验证，域名会被暂停解析；Google 会发提醒邮件，注册完就去把验证链接点掉。",
+                                "Yes. If the ICANN contact details are not verified within 15 days of registration the domain is suspended."
+                                " Google emails a reminder — click the verification link as soon as you register.",
+                            ),
+                        },
+                    ],
+                },
+            ],
+        },
+        {
             "key": "caution",
             "short": ("注意事项", "Watch-outs"),
             "h2": ("动手前的几条提醒", "Before you start"),
@@ -4002,14 +4279,13 @@ GUIDE_OPENCODE_FREE: dict = {
         "Free Models in OpenCode: Built-in Freebies, Free APIs and Local Models",
     ),
     "seo_title": (
-        "OpenCode 免费模型与免费 API 限额对照 · 羊毛情报局",
-        "OpenCode Free Models and Free LLM APIs: Limits Compared",
+        "OpenCode 免费模型：11 款内置限免对照",
+        "OpenCode Free Models: 11 Built-in and Free APIs",
     ),
     "desc": (
-        "OpenCode 自带 11 款限时免费模型，也能接 OpenRouter、NVIDIA NIM、Groq、Gemini、魔搭、智谱等免费 API 或本地 "
-        "Ollama。这页按官方页面列出各家免费额度、RPM/RPD 限制与门槛，附 OpenCode 接入步骤、三种搭配与注意事项。",
-        "OpenCode ships 11 limited-time free models and can use free APIs like OpenRouter, NVIDIA NIM, Groq and Gem"
-        "ini, or local Ollama. Limits, setup and caveats.",
+        "OpenCode 内置 11 款限免模型，另有 OpenRouter、NIM、Groq 与本地 Ollama 兜底；按 RPM、RPD 对比限额，写清哪条会留存数据。",
+        "OpenCode ships 11 free models, with OpenRouter, NVIDIA NIM, Groq and local Ollama as backups. Limits by "
+        "RPM, RPD and TPD, and which free tiers keep your data.",
     ),
     "kicker": ("AI 编程 · 免费模型", "AI CODING · FREE MODELS"),
     "crumb": ("OpenCode 免费模型", "OpenCode free models"),
@@ -4479,6 +4755,52 @@ GUIDE_OPENCODE_FREE: dict = {
                                 "也不用担心免费模型突然下架。",
                                 "Make a pay-as-you-go API such as DeepSeek the main model and keep free tiers for m"
                                 "inor jobs; the bill stays predictable and a vanished free model can't stall you.",
+                            ),
+                        },
+                    ],
+                },
+            ],
+        },
+        {
+            "key": "faq",
+            "short": ("常见问题", "FAQ"),
+            "h2": ("常见问题", "Common questions"),
+            "blocks": [
+                {
+                    "t": "answer",
+                    "rows": [
+                        {
+                            "k": (
+                                "OpenCode 内置的免费模型有哪几款？",
+                                "Which models are free inside OpenCode?",
+                            ),
+                            "v": (
+                                "官方表 2026-12-04 列了 11 款，全部限时免费、只能在 OpenCode 客户端里用，在 /models 里选带 Free 的那几项就行。模型随时下架，用前看一眼列表。",
+                                "The official table listed 11 on 4 December 2026, all free for a limited time and only usable inside the "
+                                "OpenCode client — pick the ones marked Free in /models. Models come and go, so check the list before relying "
+                                "on one.",
+                            ),
+                        },
+                        {
+                            "k": (
+                                "内置限免用完了怎么办？",
+                                "What do I do when the built-in freebies run out?",
+                            ),
+                            "v": (
+                                "接一家长期免费的 API 兜底：OpenRouter 的 :free 模型、NVIDIA NIM、Groq 免费档按次数或 token 限流但没有到期日；不想联网就用本地 Ollama。",
+                                "Add a permanently free API as a fallback: OpenRouter's :free models, NVIDIA NIM and the Groq free tier are "
+                                "rate-limited by requests or tokens but have no end date. For offline work, run Ollama locally.",
+                            ),
+                        },
+                        {
+                            "k": (
+                                "免费模型能把公司代码发过去吗？",
+                                "Can I send company code to a free model?",
+                            ),
+                            "v": (
+                                "不建议。部分模型在免费期会留存数据，公司代码或密钥可能被用于训练；关键任务留一家付费按量 API 作后备，别把密钥交给免费档。",
+                                "Better not. Some models retain data during the free period and your code or keys may feed training. Keep "
+                                "one paid pay-as-you-go API as a backstop for real work and never hand keys to a free tier.",
                             ),
                         },
                     ],
@@ -5282,14 +5604,13 @@ GUIDE_MAYA_REFERRAL_DITO: dict = {
         "Maya's ₱50 Sign-Up Bonus With a DITO Number",
     ),
     "seo_title": (
-        "Maya 邀请注册送 ₱50，回充 DITO 话费 · 羊毛情报局",
-        "Maya Referral ₱50 Voucher With a DITO +63 Number",
+        "Maya 邀请注册送 ₱50，回充 DITO 话费",
+        "Maya ₱50 Referral With a DITO +63 Number",
     ),
     "desc": (
-        "菲律宾钱包 Maya 新户填邀请码注册、护照升级并完成一笔 ₱100 首笔交易，可得 ₱50 券。用 DITO 的 +63 号就能注册"
-        "，首笔交易本身就能是给自己的 DITO 充值。这页写清官方门槛、步骤与券的有效期。",
-        "New Maya users who sign up with an invite code, upgrade with a passport and make a ₱100 first transaction "
-        "get a ₱50 voucher. A DITO +63 number works, and that first transaction can be DITO load.",
+        "用 DITO 的 +63 号注册 Maya，填邀请码、升级账户并首笔充值 ₱100，拿 ₱50 券 60 天内领；到账后再充回 DITO，等于把保号钱拿了回来。",
+        "Open Maya with a DITO +63 number, enter the invite code, upgrade and top up ₱100 to get a ₱50 voucher within "
+        "60 days; then send it back to DITO.",
     ),
     "kicker": ("钱包实操 · 菲律宾", "WALLET HOW-TO · PHILIPPINES"),
     "crumb": ("Maya 邀请 ₱50 × DITO", "Maya ₱50 × DITO"),
@@ -5512,6 +5833,51 @@ GUIDE_MAYA_REFERRAL_DITO: dict = {
             ],
         },
         {
+            "key": "faq",
+            "short": ("常见问题", "FAQ"),
+            "h2": ("常见问题", "Common questions"),
+            "blocks": [
+                {
+                    "t": "answer",
+                    "rows": [
+                        {
+                            "k": (
+                                "没有菲律宾手机号能注册 Maya 吗？",
+                                "Can I open Maya without a Philippine number?",
+                            ),
+                            "v": (
+                                "要一个能收短信的菲律宾号码，DITO 的 eSIM 正好给 +63 号；外国人升级账户用护照，注册时填邀请码才算邀请。",
+                                "You need a Philippine number that receives texts, which is exactly what a DITO eSIM gives you. Foreigners "
+                                "upgrade with a passport, and the invite code has to be entered at sign-up to count.",
+                            ),
+                        },
+                        {
+                            "k": (
+                                "₱50 拿到后怎么用最划算？",
+                                "What is the best use of the ₱50?",
+                            ),
+                            "v": (
+                                "直接拿去给自己的 DITO 号充值，等于把保号钱补回来；券进钱包余额后 60 天内不领会过期，别囤着。",
+                                "Top up your own DITO number with it and the cost of keeping the line alive comes back. The voucher expires "
+                                "if unclaimed after 60 days, so do not sit on it.",
+                            ),
+                        },
+                        {
+                            "k": (
+                                "首笔交易充 ₱50 行不行？",
+                                "Does a first top-up of ₱50 qualify?",
+                            ),
+                            "v": (
+                                "不行，首笔充值要至少 ₱100；差一半会被判为不合格交易，券不到账，后面再补也不算首笔。",
+                                "No — the first top-up has to be at least ₱100. A smaller one does not count as a qualifying transaction,"
+                                " the voucher never arrives, and topping up later does not make it the first one again.",
+                            ),
+                        },
+                    ],
+                },
+            ],
+        },
+        {
             "key": "caution",
             "short": ("注意事项", "Watch-outs"),
             "h2": ("动手前的几条提醒", "Before you start"),
@@ -5651,12 +6017,14 @@ GUIDE_SENDWAVE_UK_MAYA: dict = {
         "英区 Sendwave 新人首汇送 £10：汇 £10 到 Maya，到账按 £20 算",
         "Sendwave UK First Transfer: Send £10 to Maya, £20 Arrives",
     ),
-    "seo_title": ("Sendwave 英区首汇送 £10，汇到 Maya · 羊毛情报局", "Sendwave UK £10 First-Transfer Credit to Maya"),
+    "seo_title": (
+        "Sendwave 英区首汇送 £10，汇到 Maya",
+        "Sendwave UK: Send £10 to Maya, £20 Arrives",
+    ),
     "desc": (
-        "英区 Sendwave 新用户在首笔汇款前填邀请码，首笔汇 £10 到菲律宾 Maya 钱包时会加上 £10 抵扣，实付 £10.99，May"
-        "a 按 £20 收到比索。这页写清官方条款、步骤与门槛。",
-        "New Sendwave UK users who enter an invite code before their first transfer get a £10 credit added: send £1"
-        "0 to a Maya wallet, pay £10.99, and £20 worth of pesos arrives. Terms, steps and catches.",
+        "英区 Sendwave 新户首汇前填码，汇 £10 到 Maya 到账约 £20：多出的 £10 由促销抵扣，手续费 £0.99；要英国手机号、英国卡与护照。",
+        "New Sendwave UK users who enter a code first send £10 and about £20 lands in Maya — £10 added as promo credit "
+        "on a £0.99 fee. UK phone and card needed.",
     ),
     "kicker": ("汇款实操 · 英区 → 菲律宾", "REMITTANCE HOW-TO · UK → PHILIPPINES"),
     "crumb": ("Sendwave 英区首汇 £10", "Sendwave UK £10"),
@@ -5877,6 +6245,51 @@ GUIDE_SENDWAVE_UK_MAYA: dict = {
             ],
         },
         {
+            "key": "faq",
+            "short": ("常见问题", "FAQ"),
+            "h2": ("常见问题", "Common questions"),
+            "blocks": [
+                {
+                    "t": "answer",
+                    "rows": [
+                        {
+                            "k": (
+                                "£10 是直接到账现金吗？",
+                                "Is the £10 paid out as cash?",
+                            ),
+                            "v": (
+                                "不是现金，是加在首笔汇出金额上的促销抵扣：实付 £10.99（含 £0.99 手续费），Maya 收到约 £20 的比索，金额以填码后 App 显示为准。",
+                                "It is a promo credit added to the first transfer, not cash: you pay £10.99 including the £0.99 fee and about "
+                                "£20 in pesos reaches Maya. The app's figure after you enter the code is what counts.",
+                            ),
+                        },
+                        {
+                            "k": (
+                                "没有英国手机号能做吗？",
+                                "Can I do this without a UK phone number?",
+                            ),
+                            "v": (
+                                "常见反馈要英国手机号、英国卡和护照才能完成注册与首汇；三条缺一条基本走不完，别先充值再试。",
+                                "Reports consistently point to needing a UK phone number, a UK card and a passport to finish sign-up and "
+                                "the first transfer. Missing one usually stops you, so do not fund an account before checking.",
+                            ),
+                        },
+                        {
+                            "k": (
+                                "汇到别的钱包也行吗？",
+                                "Can I send to another wallet?",
+                            ),
+                            "v": (
+                                "这条实测是汇到菲律宾 Maya，到账是比索；换其他收款方式金额和费用都会变，促销是否叠加要在填码后看 App 显示。",
+                                "The tested route is to a Philippine Maya wallet, arriving in pesos. A different payout method changes the "
+                                "amount and the fee, and whether the promo still applies shows in the app after you enter the code.",
+                            ),
+                        },
+                    ],
+                },
+            ],
+        },
+        {
             "key": "caution",
             "short": ("注意事项", "Watch-outs"),
             "h2": ("动手前的几条提醒", "Before you start"),
@@ -6033,15 +6446,13 @@ GUIDE_ALWAYSDATA_FREE: dict = {
         "alwaysdata's Free-for-Life Plan: What 1 GB and 256 MB Get You",
     ),
     "seo_title": (
-        "alwaysdata 终身免费托管：1GB/256MB · 羊毛情报局",
-        "alwaysdata Free Plan for Life: 1 GB Disk, 256 MB RAM",
+        "alwaysdata 终身免费托管：1GB/256MB",
+        "alwaysdata Free Plan for Life: 1 GB and 256 MB",
     ),
     "desc": (
-        "alwaysdata 的 Free 档写明面向个人、无广告、终身可用：0 €/月，1GB SSD、256MB 内存、¼ CPU、3 天备份，机房在"
-        "法国巴黎。这页按官方帮助页写清不能营利、站点只能用 alwaysdata.net 地址、不能跑常驻服务、要定期登录，再给注"
-        "册步骤。",
-        "alwaysdata's Free plan is ad-free and for life, for personal use: 1 GB SSD, 256 MB RAM, 3-day backups in P"
-        "aris. Its rules, and how to sign up.",
+        "alwaysdata Free 是 0 €/月的共享托管：1GB SSD、256MB 内存、可绑自有域名邮箱，但没有 root；不能营利、不能 24/7 常驻。",
+        "alwaysdata's Free plan is a €0 shared host with 1 GB SSD, 256 MB RAM and mail on your own domain, but no "
+        "root, no commercial use and no always-on services.",
     ),
     "kicker": ("主机实操 · 终身免费", "HOSTING HOW-TO · FREE FOR LIFE"),
     "crumb": ("alwaysdata 终身免费托管", "alwaysdata free plan"),
@@ -6358,6 +6769,51 @@ GUIDE_ALWAYSDATA_FREE: dict = {
             ],
         },
         {
+            "key": "faq",
+            "short": ("常见问题", "FAQ"),
+            "h2": ("常见问题", "Common questions"),
+            "blocks": [
+                {
+                    "t": "answer",
+                    "rows": [
+                        {
+                            "k": (
+                                "alwaysdata 免费档能放什么？",
+                                "What can the free alwaysdata plan host?",
+                            ),
+                            "v": (
+                                "1GB SSD、256MB 内存、¼ CPU，站点挂在 alwaysdata.net 地址上，也能绑自有域名做邮箱；是受管 Linux 账号，能 SSH，但没有 root。",
+                                "1 GB of SSD, 256 MB of RAM and a quarter CPU, with the site on an alwaysdata.net address or your own domain "
+                                "plus mail. It is a managed Linux account with SSH but no root.",
+                            ),
+                        },
+                        {
+                            "k": (
+                                "免费的代价是什么？",
+                                "What does free cost me?",
+                            ),
+                            "v": (
+                                "不能营利、不能跑 24/7 常驻服务、一人只能有一个免费账户；长期不登录后台会被暂停，暂停 30 天后自动删除，备份只留 3 天。",
+                                "No commercial use, no always-on services and one free account per person. An account that goes unused is "
+                                "suspended after a while and deleted 30 days later, and backups are kept only three days.",
+                            ),
+                        },
+                        {
+                            "k": (
+                                "适合拿来跑 VPS 吗？",
+                                "Can I use it as a VPS?",
+                            ),
+                            "v": (
+                                "不适合。它是共享托管，不是 VPS：没有 root、没有常驻进程，欧洲机房延迟也固定；要能一直跑的服务看站内免费的 VPS 对比。",
+                                "No. It is shared hosting, not a VPS: no root, no long-running processes, and the European datacentre latency "
+                                "is what it is. For something that runs all the time, see the free VPS comparison instead.",
+                            ),
+                        },
+                    ],
+                },
+            ],
+        },
+        {
             "key": "caution",
             "short": ("待核实", "Unverified"),
             "h2": ("动手前的提醒与待核实", "Before you start, and what's unverified"),
@@ -6535,6 +6991,15 @@ GUIDE_ALWAYSDATA_FREE: dict = {
                             ),
                             "desc": ("规格、限制与风险提示。", "Specs, limits and risks."),
                         },
+                            {
+                                "kind": "guide", "slug": "free-vps-2026",
+                                "kicker": ("对比", "Compare"),
+                                "title": (
+                                    "2026 年真正免费的 VPS：只剩 Oracle 和 Google Cloud",
+                                    "Free VPS in 2026: only Oracle and Google Cloud",
+                                ),
+                                "desc": ("", ""),
+                            },
                     ],
                 },
             ],
@@ -6572,15 +7037,13 @@ GUIDE_CLOUD_FREE_COMPARE: dict = {
         "AWS, Oracle, Azure and Google Cloud Free Tiers Compared: Always Free, Trials and Startup Credits",
     ),
     "seo_title": (
-        "AWS/Azure/GCP/Oracle免费额度对比 · 羊毛情报局",
-        "AWS vs Azure vs Google Cloud vs Oracle: Free Tiers Compared",
+        "AWS/Azure/GCP/Oracle 免费额度对比（2026）",
+        "AWS vs Azure vs Google Cloud vs Oracle: Free Tiers 2026",
     ),
     "desc": (
-        "AWS、Oracle Cloud、Azure、Google Cloud 四家的免费额度分三类：永久免费、新客试用额度与初创额度。这页按各家"
-        "官方页面列出能白用多少、限哪些区域、开户要不要绑卡，以及 AWS Activate、Google、Microsoft、Oracle 初创计划"
-        "的现状与门槛。",
-        "Always-free allowances, new-customer trial credits and startup programs at AWS, Oracle, Azure and Google C"
-        "loud, with limits, card checks and who qualifies.",
+        "AWS、Oracle、Azure、Google Cloud 三种「免费」别混：永久免费、试用额度、初创额度门槛各不同，逐项对官方数字，写清哪些要转付费账户。",
+        "Three things are called free at AWS, Azure, Google Cloud and Oracle: always-free, trials and startup credits,"
+        " with the conditions that decide which you get.",
     ),
     "kicker": ("云厂商对比 · 免费额度", "CLOUD COMPARISON · FREE TIERS"),
     "crumb": ("四大云免费额度对比", "Cloud free tiers compared"),
@@ -6790,9 +7253,9 @@ GUIDE_CLOUD_FREE_COMPARE: dict = {
                 {
                     "t": "p",
                     "text": (
-                        "应用托管：下面三家部署代码或网站，不是 VPS，不在上表四家之列，单独列出。",
+                        "应用托管：下面三家部署代码或网站，不是 VPS，不在上面四家之列，单独列出。",
                         "App hosting: these three run your code or site rather than giving you a VPS, so they sit o"
-                        "utside the four-provider table.",
+                        "utside the four providers above.",
                     ),
                 },
                 {
@@ -7104,6 +7567,56 @@ GUIDE_CLOUD_FREE_COMPARE: dict = {
             ],
         },
         {
+            "key": "faq",
+            "short": ("常见问题", "FAQ"),
+            "h2": ("常见问题", "Common questions"),
+            "blocks": [
+                {
+                    "t": "answer",
+                    "rows": [
+                        {
+                            "k": (
+                                "四家云都有永久免费吗？",
+                                "Do all four clouds have an always-free tier?",
+                            ),
+                            "v": (
+                                "都有，但内容不同：Oracle Always Free 的存储与出站最多，Google Cloud 给 1 台 e2-micro、只能在 3 个美国区，Azure 与 AWS 的永久免费以按月限额的托管服务为主，"
+                                "都要转成付费账户才能长期保留。",
+                                "Yes, with different contents: Oracle Always Free has the most storage and outbound, Google Cloud gives one "
+                                "e2-micro in three US regions, and Azure and AWS keep theirs mostly as monthly service allowances that need "
+                                "a paid account to last.",
+                            ),
+                        },
+                        {
+                            "k": (
+                                "新客试用额度各是多少？",
+                                "How big are the new-customer trials?",
+                            ),
+                            "v": (
+                                "Google Cloud $300/90 天、Oracle $300/30 天、Azure $200/30 天、AWS 最高 $200/6 个月；在校学生另有 Azure for Students $100，"
+                                "不用信用卡。",
+                                "Google Cloud $300 for 90 days, Oracle $300 for 30, Azure $200 for 30, and AWS up to $200 over six months."
+                                " Students also get Azure for Students with $100 and no credit card.",
+                            ),
+                        },
+                        {
+                            "k": (
+                                "初创额度谁都能申请吗？",
+                                "Can anyone apply for startup credits?",
+                            ),
+                            "v": (
+                                "不是。AWS Activate、Google for Startups、Microsoft for Startups 都在官网开放申请，但多要公司身份或合作方推荐；原 Oracle for Startups "
+                                "页面已跳转，新的 Startup Growth Engine 只在指定国家受理。",
+                                "No. AWS Activate, Google for Startups and Microsoft for Startups take applications, but most want a registered "
+                                "company or a partner referral. Oracle's old startup page redirects and its Startup Growth Engine only covers "
+                                "selected countries.",
+                            ),
+                        },
+                    ],
+                },
+            ],
+        },
+        {
             "key": "caution",
             "short": ("注意事项", "Watch-outs"),
             "h2": ("动手前的几条提醒", "Before you sign up"),
@@ -7329,15 +7842,13 @@ GUIDE_GOOGLE_AI_PLAN_CREDITS: dict = {
         "The Free API Credits Hidden in Your Google AI Subscription: $10 to $100 a Month",
     ),
     "seo_title": (
-        "Google AI 订阅里藏的 API 额度：每月$10–$100 · 羊毛情报局",
-        "The Free API Credits Hidden in Your Google AI Subscription",
+        "Google AI 订阅的 API 额度：每月 $10–$100",
+        "Google AI Plan API Credits: $10 to $100 a Month",
     ),
     "desc": (
-        "订阅 Google AI Pro 每月附送 $10 Google Cloud 额度，Ultra 5x 送 $40、Ultra 20x 送 $100，经 Google 开发者计"
-        "划发放，可付 Gemini API 等费用。这页按 Google 官方页面写清怎么领、先预充 $5 的原因、能花在哪、12 个月到期"
-        "与地区限制。",
-        "Google AI Pro includes $10 a month in Google Cloud credits and Ultra $40 or $100, for the Gemini API and m"
-        "ore. How to claim them, the $5 prepay and expiry.",
+        "Google AI Pro 每月 $10、Ultra 每月 $40/$100 的 Cloud 额度不会自动到账：先建开发者资料、预充 $5 才能用，之前的月份不补发。",
+        "Google AI Pro comes with $10 of Cloud credit a month, Ultra with $40 or $100 — but you must create a developer "
+        "profile and prepay $5 first.",
     ),
     "kicker": ("AI 订阅 · API 额度", "AI PLANS · API CREDITS"),
     "crumb": ("Google AI 订阅附带的 API 额度", "Google AI plan API credits"),
@@ -7776,6 +8287,51 @@ GUIDE_GOOGLE_AI_PLAN_CREDITS: dict = {
             ],
         },
         {
+            "key": "faq",
+            "short": ("常见问题", "FAQ"),
+            "h2": ("常见问题", "Common questions"),
+            "blocks": [
+                {
+                    "t": "answer",
+                    "rows": [
+                        {
+                            "k": (
+                                "每档订阅每月给多少？",
+                                "How much does each plan give?",
+                            ),
+                            "v": (
+                                "Google AI Pro 每月 $10，Ultra 5x 每月 $40，Ultra 20x 每月 $100 的 Google Cloud 额度，AI Plus 没有；每笔自发放起 12 个月有效。",
+                                "Google AI Pro gives $10 of Cloud credit a month, Ultra 5x gives $40 and Ultra 20x gives $100; AI Plus gets "
+                                "none. Each grant is valid for 12 months from issue.",
+                            ),
+                        },
+                        {
+                            "k": (
+                                "额度会自己到账吗？",
+                                "Does the credit arrive automatically?",
+                            ),
+                            "v": (
+                                "不会。要先建 Google 开发者资料、把结算账号绑上才能领，建资料之前的月份不补发；用于 Gemini API 还须往结算账号预充至少 $5。",
+                                "No. You have to create a Google developer profile and link a billing account first, and months before that "
+                                "are not backdated. Gemini API use also requires at least $5 of prepaid balance.",
+                            ),
+                        },
+                        {
+                            "k": (
+                                "为了这笔额度升级 Pro 划算吗？",
+                                "Is upgrading to Pro worth it for the credit?",
+                            ),
+                            "v": (
+                                "一般不划算。额度只占月费的一半左右，本来就在订 Pro 或 Ultra、又用得上 API 的人才值得；只为额度订阅，等于用现金换有限期的云额度。",
+                                "Usually not. The credit is roughly half the monthly fee, so it only pays off if you already subscribe and "
+                                "use the API. Upgrading just for the credit trades cash for expiring cloud credit.",
+                            ),
+                        },
+                    ],
+                },
+            ],
+        },
+        {
             "key": "caution",
             "short": ("待核实", "Unverified"),
             "h2": ("动手前的提醒与待核实", "Before you start, and what's unverified"),
@@ -8087,14 +8643,13 @@ GUIDE_AI_STARTUP_CREDITS: dict = {
         "AI Startup Credits: Which Programs Need VC Funding and Which Don't",
     ),
     "seo_title": (
-        "AI 初创额度：不用融资与需 VC 两类对照 · 羊毛情报局",
+        "AI 初创额度：不用融资与需 VC 两类对照",
         "AI Startup Credits: Which Programs Need VC Funding",
     ),
     "desc": (
-        "Claude、OpenAI、Gemini、Grok、ElevenLabs、Modal、Pinecone 等 AI 初创额度按门槛分两类：不用融资就能直接申请"
-        "的，和要经 VC 或合作方的。逐家写清额度、条件与限制，并说明 AWS、Google、Microsoft 云额度能不能花在模型上。",
-        "AI startup credits from Anthropic, OpenAI, Google, xAI, ElevenLabs, Modal and more, split into programs yo"
-        "u can join without funding and ones that go through a VC or partner.",
+        "不用融资的初创额度（Google $2,000、AWS $5,000、Microsoft $5,000 起）与要 VC 的分开列；Google 额度不含第三方模型。",
+        "Startup credits split into two routes: Google's $2,000, AWS up to $5,000 and Microsoft from $5,000 without "
+        "funding, versus programs that require a VC.",
     ),
     "kicker": ("初创额度 · AI 模型与基础设施", "STARTUP CREDITS · AI MODELS & INFRA"),
     "crumb": ("AI 初创额度", "AI startup credits"),
@@ -8517,6 +9072,53 @@ GUIDE_AI_STARTUP_CREDITS: dict = {
             ],
         },
         {
+            "key": "faq",
+            "short": ("常见问题", "FAQ"),
+            "h2": ("常见问题", "Common questions"),
+            "blocks": [
+                {
+                    "t": "answer",
+                    "rows": [
+                        {
+                            "k": (
+                                "没有融资能申请哪些？",
+                                "Which programs take companies without funding?",
+                            ),
+                            "v": (
+                                "Google for Startups Start 档 $2,000、AWS Activate Founders 最高 $5,000、Microsoft for Startups 验证后 $5,000 起，另有 "
+                                "ElevenLabs、NVIDIA Inception、Pinecone 等；Anthropic 的直接申请当前已满员。",
+                                "Google for Startups Start at $2,000, AWS Activate Founders up to $5,000 and Microsoft for Startups from "
+                                "$5,000 after verification, plus ElevenLabs, NVIDIA Inception and Pinecone. Anthropic's direct application "
+                                "is currently full.",
+                            ),
+                        },
+                        {
+                            "k": (
+                                "云额度能花在第三方模型上吗？",
+                                "Can cloud credits pay for third-party models?",
+                            ),
+                            "v": (
+                                "多数不能。Google 额度不含第三方模型，Anthropic 额度不能在 AWS、Google Cloud、Azure 上用；申请前先确认你要用的模型在不在额度覆盖范围里。",
+                                "Mostly no. Google's credit excludes third-party models, and Anthropic's credit cannot be spent on AWS, Google "
+                                "Cloud or Azure. Check the model you need is covered before applying.",
+                            ),
+                        },
+                        {
+                            "k": (
+                                "申请要准备什么？",
+                                "What do I need to apply?",
+                            ),
+                            "v": (
+                                "几家都会问公司注册信息、网站、产品阶段与预计用量，多数还要公司邮箱；用个人邮箱申请容易被拒，先把域名邮箱和官网准备好。",
+                                "Most programs ask for company registration details, a website, your product stage and expected usage, and "
+                                "many require a company email. Applying from a personal address tends to fail, so set up a domain email first.",
+                            ),
+                        },
+                    ],
+                },
+            ],
+        },
+        {
             "key": "caution",
             "short": ("待核实", "Unverified"),
             "h2": ("动手前的提醒与待核实", "Before you start, and what's unverified"),
@@ -8852,14 +9454,13 @@ GUIDE_WINXDVD_XMAS: dict = {
         "WinXDVD's 2026 Christmas Giveaway: 22 Windows Apps, Ends 28 Dec",
     ),
     "seo_title": (
-        "WinXDVD圣诞日历2026：22款软件免费（至12/28） · 羊毛情报局",
-        "WinXDVD Christmas Giveaway 2026: 22 Free Apps Until Dec 28",
+        "WinXDVD 圣诞日历 2026：22 款软件免费",
+        "WinXDVD Christmas 2026: 22 Free Apps Until Dec 28",
     ),
     "desc": (
-        "Digiarty（WinXDVD）圣诞日历 2026 联合 13 个品牌送 22 款 Windows 软件，分两轮：第一轮主打 WinX MediaTrans"
-        "，第二轮主打 WinX DVD Copy Pro。这页按官方活动页列出每款的授权时长、更新规则与领取方式。",
-        "Digiarty's WinXDVD Christmas giveaway hands out 22 Windows apps from 13 brands in two rounds. License terms "
-        "and how to claim each one.",
+        "WinXDVD 圣诞日历 2026 送 22 款 Windows 软件，分两轮、12/28 23:59 PST 截止；多数不含免费升级，部分只有 6–12 个月。",
+        "WinXDVD's 2026 Christmas calendar gives away 22 Windows apps in two rounds, ending 28 Dec 23:59 PST. Most "
+        "licences exclude upgrades and reinstalls.",
     ),
     "kicker": ("软件限免 · 限时活动", "SOFTWARE FREEBIES · LIMITED TIME"),
     "crumb": ("WinXDVD 圣诞日历 2026", "WinXDVD Christmas giveaway"),
@@ -9263,6 +9864,51 @@ GUIDE_WINXDVD_XMAS: dict = {
             ],
         },
         {
+            "key": "faq",
+            "short": ("常见问题", "FAQ"),
+            "h2": ("常见问题", "Common questions"),
+            "blocks": [
+                {
+                    "t": "answer",
+                    "rows": [
+                        {
+                            "k": (
+                                "活动什么时候截止？",
+                                "When does the giveaway end?",
+                            ),
+                            "v": (
+                                "2026-12-28 23:59 PST（北京时间 12-29 15:59）；第一轮 12/1–14、第二轮 12/15–28，两轮的赠品不重复，错过一轮就少一半。",
+                                "28 December 2026 at 23:59 PST. Round one runs 1–14 December and round two 15–28, with different apps in "
+                                "each — miss a round and you lose half of them.",
+                            ),
+                        },
+                        {
+                            "k": (
+                                "送的软件能一直用吗？",
+                                "Do the free licences last?",
+                            ),
+                            "v": (
+                                "大多不含免费升级，活动结束后也不支持免费重装，Glary、Driver Booster 等只有 6–12 个月授权；领取时先把授权码和安装包存好。",
+                                "Most exclude upgrades and will not be reinstalled free after the event, and some run 6–12 months only. Save "
+                                "the licence key and installer the day you claim.",
+                            ),
+                        },
+                        {
+                            "k": (
+                                "有 Mac 版吗？",
+                                "Is there a Mac version?",
+                            ),
+                            "v": (
+                                "没有。22 款全是 Windows 软件，活动页不提供 Mac 版本；Mac 用户看站内的 VideoProc、CHIP 圣诞日历那几条更合适。",
+                                "No. All 22 are Windows apps and the campaign page offers no Mac builds. Mac users are better off with the "
+                                "VideoProc or CHIP advent calendars listed on the site.",
+                            ),
+                        },
+                    ],
+                },
+            ],
+        },
+        {
             "key": "unverified",
             "short": ("待核实", "Unverified"),
             "h2": ("待核实与提醒", "Unverified, and worth knowing"),
@@ -9422,14 +10068,13 @@ GUIDE_MAKEFUN_EARNINGS: dict = {
         "make.fun Real Earnings: What the Official Payout Ledger Says (Dec 2026)",
     ),
     "seo_title": (
-        "make.fun 真实收益：中位数 $2，值不值得做（2026-12） · 羊毛情报局",
-        "make.fun Real Earnings: Payouts, Median and Is It Legit",
+        "make.fun 真实收益：中位数只有 $2",
+        "make.fun Earnings: Median $2, Is It Worth It?",
     ),
     "desc": (
-        "make.fun 官方账本显示累计已发 $35,013.09 USDC 给 2,911 个账号，单笔最高 $500，中位数却只有 $2。这页"
-        "按账本拆开平均奖金、钱从哪来、哪类悬赏奖金集中，再讲怎么参加、怎么领 USDC、要自己承担哪些成本。",
-        "make.fun's ledger: $35,013.09 in USDC to 2,911 accounts, a $500 top payout and a $2 median. Who funds it, "
-        "how to claim USDC and what entering costs.",
+        "make.fun 官方账本发出 $35,013、单笔中位数只有 $2：奖金真实可链上核对，但多数参赛者拿不到钱，当副业不现实，练手顺带拿奖可以试。",
+        "make.fun's ledger shows $35,013 paid out and a $2 median. The money is real and on-chain, but most entrants "
+        "earn nothing — fine for practice, not a side income.",
     ),
     "kicker": ("悬赏数据 · 官方账本", "BOUNTY DATA · OFFICIAL LEDGER"),
     "crumb": ("make.fun 真实收益", "make.fun real earnings"),
@@ -10226,14 +10871,13 @@ GUIDE_WAJO_OG_FO: dict = {
         "Wajo Fo Invite: Get OG Fo Free, With No Task or Call Limits",
     ),
     "seo_title": (
-        "Wajo Fo 邀请升级 OG Fo，免费不限任务 · 羊毛情报局",
-        "Wajo Fo Invite Link: Join OG Fo Free",
+        "Wajo Fo 邀请升级 OG Fo，免费不限任务",
+        "Wajo Fo Invite: Free OG Fo, No Task Limits",
     ),
     "desc": (
-        "Wajo 的 AI 代办助理 Fo 有两个免费档：直接注册是每天 1000 个任务的 Fo Mini，OG Fo 不限任务与通话但只能靠邀"
-        "请进。用 OG Fo 用户的邀请链接注册就直接是 OG Fo，本页写清两档区别、注册步骤，以及群聊名额与美国号码等限制。",
-        "Wajo's AI errand agent Fo has two free plans: plain sign-up gives Fo Mini at 1,000 tasks a day, while OG Fo "
-        "has no task or call limits but is invite-only. Join through an OG member's link to start on OG Fo.",
+        "用 OG Fo 用户的邀请链接注册，免费拿不限任务与通话的 OG Fo，还能接进 Claude、ChatGPT；自己注册只有每天 1000 个任务的 Fo Mini。",
+        "Sign up through an OG Fo member's invite and OG Fo is free: unlimited tasks and calls, plus Claude access."
+        " Signing up alone gets Fo Mini and 1,000 tasks a day.",
     ),
     "kicker": ("AI 工具实操", "AI TOOL HOW-TO"),
     "crumb": ("Wajo OG Fo 邀请", "Wajo OG Fo invite"),
@@ -10424,6 +11068,51 @@ GUIDE_WAJO_OG_FO: dict = {
             ],
         },
         {
+            "key": "faq",
+            "short": ("常见问题", "FAQ"),
+            "h2": ("常见问题", "Common questions"),
+            "blocks": [
+                {
+                    "t": "answer",
+                    "rows": [
+                        {
+                            "k": (
+                                "Fo Mini 和 OG Fo 差在哪？",
+                                "How do Fo Mini and OG Fo differ?",
+                            ),
+                            "v": (
+                                "Fo Mini 每天 1000 个任务、每日重置，不能接进 Claude；OG Fo 不限任务和通话时长、支持群聊，还能把 Fo 接进 Claude、ChatGPT 和 Claude Code。",
+                                "Fo Mini gives 1,000 tasks a day, resets daily and cannot connect to Claude. OG Fo has no task or call limit,"
+                                " supports group chats and plugs into Claude, ChatGPT and Claude Code.",
+                            ),
+                        },
+                        {
+                            "k": (
+                                "邀请链接要谁的才算数？",
+                                "Whose invite link counts?",
+                            ),
+                            "v": (
+                                "必须来自 OG Fo 或更高档的用户；Fo Mini 用户发出来的链接只能给 Fo Mini，用自己的链接或网页注册不会升级。",
+                                "It has to come from an OG Fo or higher-tier member. Links from Fo Mini users only grant Fo Mini, and signing "
+                                "up on your own or from the website does not upgrade you.",
+                            ),
+                        },
+                        {
+                            "k": (
+                                "OG Fo 之后会收费吗？",
+                                "Will OG Fo start charging later?",
+                            ),
+                            "v": (
+                                "目前两档都免费，官方没有公布收费时间表；额度差异是唯一门槛，以后若改规则以官网为准，本站不做保证。",
+                                "Both tiers are free today and no pricing date has been announced; the tier limit is the only gate. If that "
+                                "changes, the official page decides and this site makes no promise.",
+                            ),
+                        },
+                    ],
+                },
+            ],
+        },
+        {
             "key": "caution",
             "short": ("注意事项", "Watch-outs"),
             "h2": ("动手前的几条提醒", "Before you start"),
@@ -10526,6 +11215,15 @@ GUIDE_WAJO_OG_FO: dict = {
                                 "Entry details: allowance, conditions, steps and risks.",
                             ),
                         },
+                            {
+                                "kind": "guide", "slug": "opencode-free-models",
+                                "kicker": ("AI 工具", "AI tooling"),
+                                "title": (
+                                    "OpenCode 免费模型：11 款内置限免对照",
+                                    "OpenCode free models: 11 built-in picks",
+                                ),
+                                "desc": ("", ""),
+                            },
                     ],
                 },
             ],
@@ -10557,16 +11255,13 @@ GUIDE_TOPCASHBACK_ASDA_UK: dict = {
         "TopCashback UK × Asda Mobile: A £5 3GB eSIM With £14 Back",
     ),
     "seo_title": (
-        "TopCashback 英区：Asda Mobile £5 3GB eSIM 拿 £14 返现（实操） · 羊毛情报局",
-        "TopCashback UK: £14 Back on a £5 Asda Mobile 3GB eSIM",
+        "TopCashback 英区：Asda £5 3GB eSIM 返 £14",
+        "TopCashback UK: £14 Back on a £5 Asda 3GB eSIM",
     ),
     "desc": (
-        "Asda Mobile 的 3GB/1 个月套餐 £5，跑 Vodafone 网络，结算时可选 eSIM；走 TopCashback 英区的 Confused.com "
-        "Sim Only 商家页有 £14 返现，净约 £9。这一页按「注册 → 比价页下单 → 结算选 eSIM → 关自动续费 → 保号与"
-        "中国漫游 → 追踪申诉」拆开，并写清新客、18 个月一单、90 天验证这些硬规则，以及 eSIM 选项时开时关、"
-        "看不到 £5/3GB 档就不要换套餐的注意点。",
-        "Asda Mobile's 3GB one-month plan costs £5 on Vodafone, with an eSIM option at checkout; TopCashback UK pays "
-        "£14 through Confused.com Sim Only, leaving about £9. The order, eSIM, keep-alive and claim steps.",
+        "Asda Mobile 3GB 套餐固定 £5、无合约，结算选 eSIM；TopCashback 英区 Confused.com 商家页挂 £14 返现，净约 £9。",
+        "Asda Mobile's 3GB plan is a flat £5 with no contract and an eSIM at checkout; TopCashback UK lists £14 back,"
+        " about £9 net, if tracking survives.",
     ),
     "kicker": ("TopCashback 实操 · 英区", "TOPCASHBACK HOW-TO · UK"),
     "crumb": ("英区 TopCashback × Asda Mobile 返现", "TopCashback UK × Asda Mobile"),
@@ -10932,6 +11627,52 @@ GUIDE_TOPCASHBACK_ASDA_UK: dict = {
             ],
         },
         {
+            "key": "faq",
+            "type": "prose",
+            "short": ("常见问题", "FAQ"),
+            "h2": ("常见问题", "Common questions"),
+            "blocks": [
+                {
+                    "t": "answer",
+                    "rows": [
+                        {
+                            "k": (
+                                "这单净赚多少？",
+                                "What is the net gain?",
+                            ),
+                            "v": (
+                                "付 £5、返 £14，净约 £9，前提是返现追踪并被批准；没追踪上就是 £5 买了一个月 3GB，号码本身照样能用。",
+                                "Pay £5, get £14 back, about £9 net — if the cashback tracks and is approved. Miss tracking and you have "
+                                "bought a month of 3GB for £5, with a working UK number.",
+                            ),
+                        },
+                        {
+                            "k": (
+                                "为什么返现会跟丢？",
+                                "Why does the cashback get lost?",
+                            ),
+                            "v": (
+                                "常见是中途关了页面、用了广告拦截或换设备，订单没回传到 TopCashback；从返现链接进比价页后一气呵成下完单，别中途回退。",
+                                "Usually because the page was closed mid-way, an ad blocker ran or the device changed, so the order never "
+                                "posts back to TopCashback. Enter from the cashback link and finish the order in one go.",
+                            ),
+                        },
+                        {
+                            "k": (
+                                "eSIM 二维码在哪拿？",
+                                "Where do I get the eSIM QR code?",
+                            ),
+                            "v": (
+                                "结算时选 eSIM，二维码在 Asda Mobile 的在线账户里下载，不是邮件发的；装好后关掉自动续费，否则下个月照扣。",
+                                "Choose eSIM at checkout and download the QR code from your Asda Mobile online account — it is not emailed."
+                                " Once installed, turn off auto-renewal or next month bills again.",
+                            ),
+                        },
+                    ],
+                },
+            ],
+        },
+        {
             "key": "caution",
             "short": ("硬规则", "Rules"),
             "h2": ("这一单的五条硬规则", "Five rules this order runs into"),
@@ -11063,16 +11804,13 @@ GUIDE_OPENAI_API_CREDITS: dict = {
         "Don't Miss the API Credit on ChatGPT Pro/Business: $100–$500 a Month",
     ),
     "seo_title": (
-        "ChatGPT Pro/Business 别漏领：每月 $100–$500 API 额度（条件与避坑） · 羊毛情报局",
-        "ChatGPT Pro/Business: $100–$500 API Credit a Month (Rules and Pitfalls)",
+        "ChatGPT Pro/Business：每月 $100–$500 额度",
+        "ChatGPT Pro/Business: $100–$500 API Credit Monthly",
     ),
     "desc": (
-        "OpenAI 给付费 ChatGPT Pro 与 Business 订阅附赠 API 额度：Pro 100/200/500 三档每月分别 $100/$200/$500，"
-        "Business 按 Standard $20、Premium $100 每席合并、每工作区每月封顶 $500。这一页写清谁有资格、7 天等待、"
-        "怎么在 ChatGPT 或 API 后台绑定组织、首期折算与当期作废，以及哪些套餐不算。",
-        "OpenAI adds API credits to paid ChatGPT Pro and Business: $100/$200/$500 on the three Pro tiers, and $20 "
-        "per Standard or $100 per Premium Business seat, capped at $500 a workspace. Eligibility, the 7-day wait, "
-        "linking an organization and expiry.",
+        "ChatGPT Pro 三档每月送 $100/$200/$500 API 额度，Business 每工作区封顶 $500；要连续付费满 7 天才领得到，当月不用就作废。",
+        "ChatGPT Pro pays $100, $200 or $500 into a linked API org monthly, Business pools seats up to $500 a workspace,"
+        " and credit expires if unused.",
     ),
     "kicker": ("AI 额度 · 官方规则", "AI CREDITS · OFFICIAL RULES"),
     "crumb": ("ChatGPT 订阅附赠 API 额度", "ChatGPT subscription API credits"),
@@ -11583,15 +12321,13 @@ GUIDE_ESIM_PDP_AUTH: dict = {
         "eSIM \"PDP Authentication Failure\": Signal but No Data, Six Things to Check",
     ),
     "seo_title": (
-        "eSIM PDP 认证失败怎么办：6 步排查 · 羊毛情报局",
+        "eSIM PDP 认证失败怎么办：6 步排查",
         "eSIM PDP Authentication Failure: Six Things to Check",
     ),
     "desc": (
-        "eSIM 提示「PDP 认证失败」，意思是手机有信号、但运营商网络拒绝了这次数据连接。本文按 Apple、Google、"
-        "三星官方帮助页与 3GPP 规范，依次检查蜂窝数据线路、数据漫游、APN、套餐状态、重启与重置网络设置，"
-        "并写清联系 eSIM 商家前要准备什么。",
-        "\"PDP authentication failure\" on an eSIM means signal but a refused data session. Check the data line, "
-        "roaming, APN, plan and a network reset.",
+        "eSIM 有信号却上不了网、报 PDP 认证失败，多半不是码坏了：按数据线路、漫游、APN、套餐状态、重启、找商家 6 步排查，先别再重装。",
+        "Travel eSIM with signal but no data and a PDP authentication failure? Check the data line, roaming, APN "
+        "and plan status before deleting anything.",
     ),
     "kicker": ("eSIM 排障", "ESIM TROUBLESHOOTING"),
     "crumb": ("eSIM PDP 认证失败", "eSIM PDP authentication failure"),
@@ -11661,7 +12397,7 @@ GUIDE_ESIM_PDP_AUTH: dict = {
         {
             "key": "what",
             "short": ("PDP 是什么", "What PDP is"),
-            "h2": ("PDP 是什么：报错发生在哪一步", "What PDP is, and where the error happens"),
+            "h2": ("eSIM PDP 认证失败是什么：报错发生在哪一步", "What a PDP authentication failure is, and where it happens"),
             "blocks": [
                 {
                     "t": "p",
@@ -12036,6 +12772,51 @@ GUIDE_ESIM_PDP_AUTH: dict = {
             ],
         },
         {
+            "key": "faq",
+            "short": ("常见问题", "FAQ"),
+            "h2": ("常见问题", "Common questions"),
+            "blocks": [
+                {
+                    "t": "answer",
+                    "rows": [
+                        {
+                            "k": (
+                                "PDP 认证失败是 eSIM 没装上吗？",
+                                "Does a PDP failure mean the eSIM did not install?",
+                            ),
+                            "v": (
+                                "不是。它表示手机已连上网络，但运营商拒绝了这次数据连接；二维码和安装都没问题，别急着重装或删卡。",
+                                "No. It means the phone reached the network but the operator refused the data session; the profile is installed "
+                                "fine. Do not rush to delete and reinstall.",
+                            ),
+                        },
+                        {
+                            "k": (
+                                "先查哪几项最容易解决？",
+                                "Which checks fix it most often?",
+                            ),
+                            "v": (
+                                "先看蜂窝数据是不是选了这张 eSIM、这张卡的数据漫游开没开、APN 是否与商家给的完全一致（多一个空格都不行），三项占大多数。",
+                                "First confirm mobile data is set to this eSIM, roaming is on for it, and the APN matches the seller's exactly "
+                                "— a stray space is enough to break it. Those three cover most cases.",
+                            ),
+                        },
+                        {
+                            "k": (
+                                "APN、漫游都对还是连不上？",
+                                "What if APN and roaming are right and it still fails?",
+                            ),
+                            "v": (
+                                "再确认套餐已生效、流量没用完也没过期，然后重启、必要时重置网络设置；仍不行就带着报错原文和 EID 联系商家，他们能查这张卡在你号码下的状态。",
+                                "Confirm the plan is active and not used up or expired, restart, then reset network settings if needed. If "
+                                "it still fails, send the seller the exact error and your EID — they can check the profile on your line.",
+                            ),
+                        },
+                    ],
+                },
+            ],
+        },
+        {
             "key": "caution",
             "short": ("提醒与待核实", "Caveats"),
             "h2": ("提醒与待核实", "Caveats and open questions"),
@@ -12284,15 +13065,13 @@ GUIDE_ESIM_ACTIVATION_ERRORS: dict = {
         "eSIM Download and Activation Errors: Reason Code 3.8, Read Timed Out and a Full eUICC",
     ),
     "seo_title": (
-        "eSIM 激活失败报错全解：3.8、超时与空间不足 · 羊毛情报局",
-        "eSIM Activation Errors: Reason Code 3.8 and Timeouts",
+        "eSIM 激活失败报错全解：3.8、超时与空间不足",
+        "eSIM Activation Errors: 3.8, Timeouts, Full eUICC",
     ),
     "desc": (
-        "eSIM 显示 Download Failed、java.net.SocketTimeoutException: Read timed out，或 Couldn't activate "
-        "service（Subject Code 8.2.6 / Reason Code 3.8）怎么办？本文按 GSMA SGP.22 原文列出常见状态码的含义，"
-        "再按 Apple、Google、三星官方页写清处理办法。",
-        "Download Failed, Read timed out or Subject Code 8.2.6 / Reason Code 3.8 on an eSIM? What the GSMA "
-        "SGP.22 status codes mean and what to do next.",
+        "eSIM 下载失败按报错码查：Reason 3.8 是激活码被拒、8.1/4.8 是空间不足、Read timed out 是网络；附 SGP.22 对照与逐条处理。",
+        "Read the eSIM error code first: 3.8 means the activation code was refused, 8.1/4.8 a full eUICC, Read timed "
+        "out a network issue, each mapped to SGP.22.",
     ),
     "kicker": ("eSIM 排障", "ESIM TROUBLESHOOTING"),
     "crumb": ("eSIM 激活失败报错全解", "eSIM activation errors"),
@@ -12328,7 +13107,7 @@ GUIDE_ESIM_ACTIVATION_ERRORS: dict = {
         {
             "key": "answer",
             "short": ("报错码对照", "Code table"),
-            "h2": ("常见报错码对照：含义与第一步", "Common error codes: meaning and first step"),
+            "h2": ("eSIM 激活失败常见报错码：含义与第一步", "eSIM activation failed: common error codes and first step"),
             "blocks": [
                 {
                     "t": "p",
@@ -12822,6 +13601,51 @@ GUIDE_ESIM_ACTIVATION_ERRORS: dict = {
             ],
         },
         {
+            "key": "faq",
+            "short": ("常见问题", "FAQ"),
+            "h2": ("常见问题", "Common questions"),
+            "blocks": [
+                {
+                    "t": "answer",
+                    "rows": [
+                        {
+                            "k": (
+                                "Reason Code 3.8 是什么意思？",
+                                "What does Reason Code 3.8 mean?",
+                            ),
+                            "v": (
+                                "3.8 出现在 Subject Code 8.2.6 下，是 MatchingID（激活码里的 AC_Token 或 EventID）被拒；先确认这张 eSIM 是否已经装上，没装就核对激活码。",
+                                "Under Subject Code 8.2.6 it means the MatchingID — the AC_Token or EventID in the activation code — was "
+                                "refused. Check whether the eSIM is already installed, then re-check the code.",
+                            ),
+                        },
+                        {
+                            "k": (
+                                "Read timed out 要换码吗？",
+                                "Do I need a new code for Read timed out?",
+                            ),
+                            "v": (
+                                "不用，这是网络读取超时。换一个稳定的 Wi-Fi 或移动数据再下载一次即可；同一张码失败三次以上再怀疑码本身。",
+                                "No, it is a network read timeout. Switch to stable Wi-Fi or mobile data and download again; only suspect "
+                                "the code itself after several failures.",
+                            ),
+                        },
+                        {
+                            "k": (
+                                "eUICC 空间不足怎么清？",
+                                "How do I free up eUICC space?",
+                            ),
+                            "v": (
+                                "删掉过期或不用的 eSIM 再重试，删掉的配置文件通常可以找原商家重发；删之前确认那张卡已经彻底不用，iPhone 删了不占位但恢复要重扫。",
+                                "Delete expired or unused eSIMs and retry; the seller can usually reissue a deleted profile. Be sure the "
+                                "line is truly done with — on iPhone deleting frees the slot but restoring needs a fresh scan.",
+                            ),
+                        },
+                    ],
+                },
+            ],
+        },
+        {
             "key": "caution",
             "short": ("提醒与待核实", "Caveats"),
             "h2": ("提醒与待核实", "Caveats and open questions"),
@@ -12851,7 +13675,7 @@ GUIDE_ESIM_ACTIVATION_ERRORS: dict = {
                         {
                             "b": ("处理建议", "The suggested fixes"),
                             "text": (
-                                "SGP.22 只定义码的含义，不给用户处理建议；表里的第一步是按含义和厂商官方页整理的。",
+                                "SGP.22 只定义码的含义，不给用户处理建议；清单里每条前面的第一步是按含义和厂商官方页整理的。",
                                 "SGP.22 defines what codes mean, not what users should do; the first steps above are based "
                                 "on those meanings and the makers' own pages.",
                             ),
@@ -13089,14 +13913,13 @@ GUIDE_ESIM_TEST_QR: dict = {
         "Public Test eSIM QR Codes: Check Whether Your Phone Can Download an eSIM",
     ),
     "seo_title": (
-        "免费 eSIM 测试二维码：检查手机能否下载 eSIM · 羊毛情报局",
-        "Free Test eSIM QR Codes to Check Your Phone",
+        "免费 eSIM 测试二维码：先测手机能不能装",
+        "Free Test eSIM QR Codes: Check Your Phone",
     ),
     "desc": (
-        "买的 eSIM 装不上，是手机的问题还是码的问题？用发行方公开的测试二维码（BetterRoaming、Maya）扫一次就能分开。"
-        "附明文激活码、只有一台手机时的安装办法，以及测完要删的提醒。",
-        "Is it the phone or the code? Scan a public test eSIM QR code from BetterRoaming or Maya to find out. "
-        "Includes text codes and single-phone steps.",
+        "两张发行方公开的 eSIM 测试二维码：能装上说明手机下载正常，问题在原码或商家；两张都失败就先查网络、空间与网络锁，测完记得删掉占位。",
+        "Two public test eSIM QR codes: if one installs, your phone can download eSIMs and the problem is the original "
+        "code. If both fail, check storage and lock.",
     ),
     "kicker": ("eSIM 排障", "ESIM TROUBLESHOOTING"),
     "crumb": ("公开 eSIM 测试二维码", "Test eSIM QR codes"),
@@ -13129,7 +13952,7 @@ GUIDE_ESIM_TEST_QR: dict = {
         {
             "key": "answer",
             "short": ("先说结论", "In short"),
-            "h2": ("先说结论", "In short"),
+            "h2": ("先说结论：测试码装上说明手机没问题", "In short: if the test code installs, your phone is fine"),
             "blocks": [
                 {
                     "t": "answer",
@@ -13338,6 +14161,51 @@ GUIDE_ESIM_TEST_QR: dict = {
                                 "把二维码截图后从相册识别，Apple 和 Google 的官方帮助页都没有写到，能否用于添加 eSIM 待核实。",
                                 "Saving the QR code as a screenshot and reading it from the photo library is not covered "
                                 "on Apple's or Google's help pages; whether it can add an eSIM is unverified.",
+                            ),
+                        },
+                    ],
+                },
+            ],
+        },
+        {
+            "key": "faq",
+            "short": ("常见问题", "FAQ"),
+            "h2": ("常见问题", "Common questions"),
+            "blocks": [
+                {
+                    "t": "answer",
+                    "rows": [
+                        {
+                            "k": (
+                                "测试 eSIM 要钱吗？",
+                                "Do the test eSIMs cost anything?",
+                            ),
+                            "v": (
+                                "不要，两张都是发行方公开的测试码，装上也不含可用流量；测完把配置文件删掉，别占着 eUICC 的位置。",
+                                "No. Both are test codes published by the issuers and carry no usable data. Delete the profile after testing "
+                                "so it does not occupy an eUICC slot.",
+                            ),
+                        },
+                        {
+                            "k": (
+                                "两张都装不上是手机坏了吗？",
+                                "If both fail, is my phone broken?",
+                            ),
+                            "v": (
+                                "不一定。先排除网络不稳、存储空间满、运营商锁与地区固件，再看手机是否支持 eSIM；测试码本身也可能已下线。",
+                                "Not necessarily. Rule out unstable network, full storage, a carrier lock and regional firmware first, then "
+                                "check eSIM support. The test codes themselves may have been retired.",
+                            ),
+                        },
+                        {
+                            "k": (
+                                "装上之后能上网吗？",
+                                "Can I get online with a test eSIM?",
+                            ),
+                            "v": (
+                                "不能，测试码只证明下载功能正常。要上网得用商家的正式套餐；装好后回原商家，带上报错原文和 EID 让他们重新出码。",
+                                "No — it only proves the download works. Real data needs a paid or trial plan from the provider. Once it "
+                                "installs, go back to the original seller with the error text and your EID.",
                             ),
                         },
                     ],
@@ -13558,15 +14426,13 @@ GUIDE_GOOGLE_AI_REGION: dict = {
         "Google AI \"Not Available in Your Country\": Location, Terms Country and Play Country",
     ),
     "seo_title": (
-        "Google AI 地区不可用：三种地区怎么查 · 羊毛情报局",
-        "Google AI Not Available in Your Country? Three Settings",
+        "Google AI 地区不可用：三种地区怎么查",
+        "Google AI Not Available in Your Country? 3 Settings",
     ),
     "desc": (
-        "Gemini、Google AI 方案或 AI Studio 提示所在国家/地区不可用时，涉及三样东西：你当前所在的位置、Google 账号"
-        "关联的服务条款国家、Google Play 国家。本文按 Google 官方页面写清三者各管什么、怎么查、怎么申请更正，以及"
-        "Play 国家 90 天才能改一次的限制。",
-        "Gemini, Google AI plans or AI Studio not available? Three settings are involved: your location, your account's "
-        "terms country and your Play country. How to check each.",
+        "Google AI 报地区不可用，查三样：所在地、服务条款国家、Google Play 国家，它们互不联动；条款国家可申请更正，Play 国家每次改动至少隔 90 天。",
+        "Google AI's \"not available in your country\" comes from three settings: where you are, your terms country "
+        "and your Play country. One does not move the others.",
     ),
     "kicker": ("AI 订阅 · 地区", "AI PLANS · REGION"),
     "crumb": ("Google AI 地区不可用", "Google AI region not available"),
@@ -13910,6 +14776,51 @@ GUIDE_GOOGLE_AI_REGION: dict = {
             ],
         },
         {
+            "key": "faq",
+            "short": ("常见问题", "FAQ"),
+            "h2": ("常见问题", "Common questions"),
+            "blocks": [
+                {
+                    "t": "answer",
+                    "rows": [
+                        {
+                            "k": (
+                                "改 VPN 能解决地区不可用吗？",
+                                "Will a VPN fix \"not available in your country\"?",
+                            ),
+                            "v": (
+                                "通常不能。Google 看的是账号所在位置、服务条款国家和 Play 国家，换 IP 不改这三项；伪装地区还可能违反条款，本站不给做法。",
+                                "Usually not. Google looks at your location, your account's terms country and your Play country, and a new "
+                                "IP changes none of them. Faking a region can also breach the terms, and this site does not describe how.",
+                            ),
+                        },
+                        {
+                            "k": (
+                                "服务条款国家填错了怎么改？",
+                                "How do I correct my terms country?",
+                            ),
+                            "v": (
+                                "与实际居住地不符时可提交 Google 的更正申请，附上居住证明；处理时间不固定，改之前先确认你要用的服务是否按这个国家开放。",
+                                "If it does not match where you live, submit Google's correction request with proof of residence. Processing "
+                                "time varies, so confirm the service you want is open to that country first.",
+                            ),
+                        },
+                        {
+                            "k": (
+                                "Google Play 国家多久能改一次？",
+                                "How often can I change my Play country?",
+                            ),
+                            "v": (
+                                "必须人在当地、有当地付款方式，且每次更改至少间隔 90 天；改完一年内不能再改，付款方式和订阅也会跟着变。",
+                                "You must be in the country with a local payment method, and changes are at least 90 days apart. A change "
+                                "also moves your payment methods and subscriptions, so do it deliberately.",
+                            ),
+                        },
+                    ],
+                },
+            ],
+        },
+        {
             "key": "caution",
             "short": ("提醒与待核实", "Caveats"),
             "h2": ("提醒与待核实", "Caveats and open questions"),
@@ -14162,15 +15073,13 @@ GUIDE_GEMINI_RESET: dict = {
         "Reset Gemini Completely: App Data, Cloud History and Three Places History Doesn't Cover",
     ),
     "seo_title": (
-        "重置 Gemini：清 App 数据与云端历史 · 羊毛情报局",
-        "Reset Gemini: Clear App Data and Cloud History",
+        "重置 Gemini：清 App 数据与云端历史",
+        "Reset Gemini: App Data and Cloud History",
     ),
     "desc": (
-        "清掉 Gemini App 的本机数据不会删云端对话，删了 Gemini 历史也不会删指示、公开链接和关联应用。本文按 Google、"
-        "Apple 官方帮助页写清 Android 与 iPhone 怎么清本机数据、网页端怎么删历史和关闭 History，以及关闭后对话仍约保存"
-        "两个月、人工审核过的对话最长保留三年。",
-        "Clearing the Gemini app doesn't delete cloud chats, and deleting history leaves instructions, public links "
-        "and connected apps. What to clear, and what Google keeps.",
+        "清 App 数据只动手机，对话记录在 Google 账号里：删历史选「全部时间」，再关 History；给 Gemini 的指示、公开链接、关联应用要各自清。",
+        "Clearing app data only touches the phone; chats live in your account. Delete all history, switch History "
+        "off, then clear saved info, links and connected apps.",
     ),
     "kicker": ("AI 订阅 · 隐私", "AI PLANS · PRIVACY"),
     "crumb": ("重置 Gemini 数据与历史", "Reset Gemini data and history"),
@@ -14467,6 +15376,51 @@ GUIDE_GEMINI_RESET: dict = {
             ],
         },
         {
+            "key": "faq",
+            "short": ("常见问题", "FAQ"),
+            "h2": ("常见问题", "Common questions"),
+            "blocks": [
+                {
+                    "t": "answer",
+                    "rows": [
+                        {
+                            "k": (
+                                "卸载重装 Gemini 能清掉历史吗？",
+                                "Does reinstalling Gemini clear my history?",
+                            ),
+                            "v": (
+                                "不能。卸载或清缓存只动手机上的数据，对话存在 Google 账号里，要在 Gemini 历史里选删除 > 全部时间。",
+                                "No. Uninstalling or clearing the cache only touches the phone; conversations sit in your Google account,"
+                                " so delete them from Gemini history and choose All time.",
+                            ),
+                        },
+                        {
+                            "k": (
+                                "关了 History 还会保存对话吗？",
+                                "Does turning History off stop it saving chats?",
+                            ),
+                            "v": (
+                                "会。关闭后新对话仍会随账号保存约两个月，只是不出现在历史列表里；要彻底不留痕，只能不把敏感内容发给它。",
+                                "Not entirely. With History off, new conversations are still kept in the account for about two months, just "
+                                "not shown in the list. If it must never persist, do not send it.",
+                            ),
+                        },
+                        {
+                            "k": (
+                                "还有哪些地方要单独清？",
+                                "What else needs clearing separately?",
+                            ),
+                            "v": (
+                                "给 Gemini 的指示（部分地区叫 Saved info）、你发出去的公开分享链接、以及连上的 Gmail 或云端硬盘，都要各自去设置里清，删历史不会顺带处理。",
+                                "Saved info (formerly personal instructions), any public share links you created, and the Gmail or Drive "
+                                "access you connected — each has its own setting. Deleting history does none of it.",
+                            ),
+                        },
+                    ],
+                },
+            ],
+        },
+        {
             "key": "caution",
             "short": ("提醒与待核实", "Caveats"),
             "h2": ("提醒与待核实", "Caveats and open questions"),
@@ -14682,15 +15636,13 @@ GUIDE_CLAUDE_CODE_LIMITS: dict = {
         "Claude Code Usage Limits: How the 5-Hour and Weekly Limits Work, and What to Do",
     ),
     "seo_title": (
-        "Claude Code 用量限制：5 小时与每周 · 羊毛情报局",
-        "Claude Code Usage Limits: 5-Hour and Weekly, Explained",
+        "Claude Code 用量限制：5 小时与每周",
+        "Claude Code Usage Limits: 5-Hour and Weekly",
     ),
     "desc": (
-        "Claude Code 和 Claude 网页、桌面、手机端共用同一套用量限制：Pro 与 Max 有 5 小时限额和每周限额，Ultra 验证"
-        "账号没有 5 小时限额。本文按 Anthropic 官方帮助页写清各档倍数与价格、两种限额何时重置、撞限额后的选项，以及"
-        "官方文档里的省用量做法。",
-        "Claude Code shares usage limits with Claude. Pro and Max have a 5-hour and a weekly limit; verified Ultra has "
-        "no 5-hour limit. Resets, options and saving usage.",
+        "Claude Code 与聊天共用一份额度，Pro/Max 有 5 小时与每周两层限额：5 小时从首条消息起算，每周固定时间重置；用 /usage 看剩余。",
+        "Claude Code shares one allowance with Claude chat; Pro and Max have 5-hour and weekly limits. The 5-hour "
+        "window starts at your first message.",
     ),
     "kicker": ("AI 订阅 · 用量", "AI PLANS · USAGE"),
     "crumb": ("Claude Code 用量限制", "Claude Code usage limits"),
@@ -15020,6 +15972,51 @@ GUIDE_CLAUDE_CODE_LIMITS: dict = {
             ],
         },
         {
+            "key": "faq",
+            "short": ("常见问题", "FAQ"),
+            "h2": ("常见问题", "Common questions"),
+            "blocks": [
+                {
+                    "t": "answer",
+                    "rows": [
+                        {
+                            "k": (
+                                "Claude Code 和网页版共用额度吗？",
+                                "Does Claude Code share limits with the web app?",
+                            ),
+                            "v": (
+                                "共用。网页、桌面、手机端和 Claude Code（含 IDE 插件）的用量都算进同一套限额，在网页用掉的多，代码里就少。",
+                                "Yes. Web, desktop, mobile and Claude Code, including IDE plugins, all draw on the same allowance, so heavy "
+                                "web use leaves less for coding.",
+                            ),
+                        },
+                        {
+                            "k": (
+                                "5 小时限额什么时候恢复？",
+                                "When does the 5-hour limit reset?",
+                            ),
+                            "v": (
+                                "从你发出第一条消息起算，5 小时后整额恢复，之后再用会开新的一轮；Ultra 验证账号没有 5 小时这一层。",
+                                "It starts at your first message and the full allowance returns five hours later, with the next message starting "
+                                "a new window. Verified Ultra accounts do not have the 5-hour layer.",
+                            ),
+                        },
+                        {
+                            "k": (
+                                "在哪看还剩多少？",
+                                "Where do I see the remaining allowance?",
+                            ),
+                            "v": (
+                                "claude.ai 的 Settings > Usage 显示本轮已用和下次重置时间，Claude Code 里输入 /usage 看同一份数据；撞到上限时只能等重置或换 API 按量付费。",
+                                "Settings > Usage on claude.ai shows what this window has used and when it resets, and /usage inside Claude "
+                                "Code shows the same. At the limit you either wait or switch to pay-as-you-go API billing.",
+                            ),
+                        },
+                    ],
+                },
+            ],
+        },
+        {
             "key": "caution",
             "short": ("提醒与待核实", "Caveats"),
             "h2": ("提醒与待核实", "Caveats and open questions"),
@@ -15206,15 +16203,13 @@ GUIDE_WISE_DEACTIVATED: dict = {
         "Wise Account Deactivated or Transfer Held: Appeal, Refund and Complain in the Right Order",
     ),
     "seo_title": (
-        "Wise 账号被停用、转账被卡怎么办 · 羊毛情报局",
-        "Wise Account Deactivated or Transfer Held? What to Do",
+        "Wise 账号被停用、转账被卡怎么办",
+        "Wise Account Deactivated or Transfer Held?",
     ),
     "desc": (
-        "Wise 转账卡在检查、账号受限或被停用，处理方式各不相同。本文按 Wise 官方帮助中心写清：检查通常要多久、"
-        "资金来源要交什么、被关闭后怎么申诉和申请退款到外部银行账户、正式投诉的答复时限，以及各地区可升级的争议"
-        "处理机构。",
-        "Wise transfer held, account restricted or deactivated? From Wise's help pages: check times, documents, "
-        "appeals, refunds, complaints and dispute bodies by region.",
+        "Wise 转账被卡、账号被停用不是一回事：额外检查 2–10 个工作日，停用可在同一页申诉或申请退款；投诉 15 日内答复，仍不满再找地区机构。",
+        "A held transfer and a deactivated account differ: checks take 2–10 working days, deactivation offers an "
+        "appeal or refund, and complaints answer in 15.",
     ),
     "kicker": ("海外卡与汇款 · Wise", "BANKING · WISE"),
     "crumb": ("Wise 账号被停用或转账被卡", "Wise account deactivated or transfer held"),
@@ -15551,6 +16546,51 @@ GUIDE_WISE_DEACTIVATED: dict = {
             ],
         },
         {
+            "key": "faq",
+            "short": ("常见问题", "FAQ"),
+            "h2": ("常见问题", "Common questions"),
+            "blocks": [
+                {
+                    "t": "answer",
+                    "rows": [
+                        {
+                            "k": (
+                                "转账被卡多久算正常？",
+                                "How long can a held transfer take?",
+                            ),
+                            "v": (
+                                "Wise 说额外检查通常 2–10 个工作日，有时更久；需要材料会发邮件，按邮件补交即可，反复找客服不会加速。",
+                                "Wise says extra checks usually take 2–10 working days, sometimes longer. If documents are needed they email "
+                                "you, and sending them is what moves it; repeat contacts do not speed it up.",
+                            ),
+                        },
+                        {
+                            "k": (
+                                "账号被停用，钱怎么拿回来？",
+                                "My account was deactivated — how do I get the money?",
+                            ),
+                            "v": (
+                                "登录后点 Appeal our decision 申诉，或在同一页选 Request a refund，填一个 Wise 以外、你名下的银行账户；退款前要完成尽职调查。",
+                                "Sign in and use Appeal our decision, or choose Request a refund on the same page and give a bank account "
+                                "in your name outside Wise. Due diligence has to be completed before any refund.",
+                            ),
+                        },
+                        {
+                            "k": (
+                                "对答复不满还能找谁？",
+                                "Who else can I turn to if I am unhappy?",
+                            ),
+                            "v": (
+                                "先填 Wise 的正式投诉表，Wise 的目标是 15 个日历日内给最终答复；之后可找你所在地区的金融争议处理机构，各地区清单在指南里。",
+                                "File Wise's formal complaint first; it aims to give a final answer within 15 calendar days. After that, "
+                                "the dispute body for your region applies, and the guide lists them by country.",
+                            ),
+                        },
+                    ],
+                },
+            ],
+        },
+        {
             "key": "caution",
             "short": ("提醒与待核实", "Caveats"),
             "h2": ("提醒与待核实", "Caveats and open questions"),
@@ -15721,15 +16761,13 @@ GUIDE_CRYPTO_NOT_CREDITED: dict = {
         "Crypto Transfer \"Completed\" but Not Credited: Use the TxID to Find Where It's Stuck",
     ),
     "seo_title": (
-        "转出已完成、对方未到账怎么查 · 羊毛情报局",
-        "Crypto Sent as Completed but Not Credited? How to Check",
+        "加密货币转账未到账：用 TxID 查卡在哪步",
+        "Crypto Transfer Not Credited? Check the TxID",
     ),
     "desc": (
-        "转出平台显示已完成，接收方却还在确认中或迟迟不入账，通常卡在区块确认数、Memo/Tag、网络或地址上。本文按 "
-        "Binance、Kraken、Coinbase 官方帮助页写清怎么找 TxID、在区块浏览器里看什么、各平台的确认要求，以及漏填 Memo "
-        "或选错网络后找谁处理。",
-        "Sender says Completed, receiver says confirming or nothing? Find the TxID, read the explorer, check "
-        "confirmations, memo/tag and network, per exchange help pages.",
+        "转出显示「已完成」只代表交易发出，对方要等确认数、Memo、网络都对上才入账；先用 TxID 在区块浏览器查，链上失败找转出方，成功未入账找接收方。",
+        "“Completed” only means the transaction left. Find the TxID, read the block explorer, then check confirmations,"
+        " memo, network and minimum before asking anyone.",
     ),
     "kicker": ("加密货币 · 转账排障", "CRYPTO · TRANSFERS"),
     "crumb": ("转出已完成、对方未到账", "Completed but not credited"),
@@ -16091,6 +17129,51 @@ GUIDE_CRYPTO_NOT_CREDITED: dict = {
             ],
         },
         {
+            "key": "faq",
+            "short": ("常见问题", "FAQ"),
+            "h2": ("常见问题", "Common questions"),
+            "blocks": [
+                {
+                    "t": "answer",
+                    "rows": [
+                        {
+                            "k": (
+                                "TxID 在哪里找？",
+                                "Where do I find the TxID?",
+                            ),
+                            "v": (
+                                "在转出平台的提币记录里，每笔都有交易哈希（TxID），点开能复制；交易所提币邮件里一般也带。拿到后再打开对应网络的区块浏览器。",
+                                "In the withdrawal history of the sending platform — every withdrawal has a transaction hash you can copy,"
+                                " and the confirmation email usually carries it. Then open the block explorer for that network.",
+                            ),
+                        },
+                        {
+                            "k": (
+                                "链上成功了为什么还没到账？",
+                                "The transaction succeeded on-chain — why is it not credited?",
+                            ),
+                            "v": (
+                                "接收方要等达到它规定的最少确认数才入账，每个币种和网络要求不同；漏填 Memo/Tag、选了不支持的网络、低于最低充值额都会让钱停在半路。",
+                                "The receiving exchange waits for its minimum confirmations, which differ by coin and network. A missing "
+                                "memo or tag, an unsupported network or an amount below the minimum also leaves funds stranded.",
+                            ),
+                        },
+                        {
+                            "k": (
+                                "该找转出方还是接收方？",
+                                "Do I contact the sender or the receiver?",
+                            ),
+                            "v": (
+                                "链上失败、地址写错找转出方；链上成功但没入账找接收方，按它的充值找回流程提交 TxID 与截图，两边都别重复提交。",
+                                "For a failed on-chain transfer or a wrong address, the sending platform. For a confirmed transfer that was "
+                                "not credited, the receiver's deposit-recovery process with the TxID and screenshots — one submission each.",
+                            ),
+                        },
+                    ],
+                },
+            ],
+        },
+        {
             "key": "caution",
             "short": ("提醒与待核实", "Caveats"),
             "h2": ("提醒与待核实", "Caveats and open questions"),
@@ -16148,6 +17231,15 @@ GUIDE_CRYPTO_NOT_CREDITED: dict = {
                             "title": ("make.fun 真实收益：中位数 $2", "make.fun real earnings: a $2 median"),
                             "desc": ("官方账本拆解、怎么领 USDC →", "The ledger and how USDC is claimed →"),
                         },
+                            {
+                                "kind": "guide", "slug": "topcashback-missing-cashback-claim",
+                                "kicker": ("同类问题", "Similar case"),
+                                "title": (
+                                    "返现没到账怎么补登",
+                                    "How to claim missing cashback",
+                                ),
+                                "desc": ("", ""),
+                            },
                     ],
                 },
             ],
@@ -16269,15 +17361,13 @@ GUIDE_GITHUB_STUDENT_REJECTED: dict = {
         "GitHub Student Developer Pack Rejected: Common Reasons and What to Fix Before Reapplying",
     ),
     "seo_title": (
-        "GitHub 学生包被拒：原因与改法 · 羊毛情报局",
+        "GitHub 学生包被拒：原因与改法（2026）",
         "GitHub Student Pack Rejected? Reasons and Fixes",
     ),
     "desc": (
-        "GitHub Student Developer Pack 申请被拒，多半是证明材料没有清晰日期、学校邮箱域名未验证、姓名与账单信息不一致，"
-        "或无法核实你在校区附近、又没有远程学习证明。本文按 GitHub 官方文档与申请 FAQ 逐条写清资格、被拒原因和重新申请"
-        "前要改的地方。",
-        "GitHub Student Developer Pack denied? Undated proof, unverified school email, name mismatch or campus location. "
-        "Eligibility, reasons and fixes from GitHub's docs.",
+        "学生包被拒多半是证明看不到日期、姓名对不上或不在校区附近：按邮件原因换一份带日期的在读证明，改完资料与双重验证再重申，原样重交没用。",
+        "Most Student Pack rejections are proof without a visible date, a name mismatch or being far from campus."
+        " Fix that before reapplying; same files fail again.",
     ),
     "kicker": ("开发者福利 · GitHub", "DEVELOPER PERKS · GITHUB"),
     "crumb": ("GitHub 学生包申请被拒", "GitHub Student Pack rejected"),
@@ -16726,26 +17816,25 @@ GUIDE_TCB_MISSING_CLAIM: dict = {
         "TopCashback Didn't Track Your Cashback: Missing Claims on the UK and US Sites",
     ),
     "seo_title": (
-        "TopCashback 返现没到账：英区美区补登 · 羊毛情报局",
-        "TopCashback Missing Cashback Claim: UK and US Sites",
+        "TopCashback 返现没到账：英区美区补登",
+        "TopCashback Missing Cashback: UK and US Claims",
     ),
     "desc": (
-        "TopCashback 下单后返现迟迟不出现，英区和美区都是先等 7 天，再提交 Missing Cashback Claim。本文按两站官方帮助页"
-        "写清提交时限（通常约 100 天）、处理要多久、被拒后怎么申诉，以及英区官方列出的提高追踪成功率的做法。",
-        "TopCashback cashback not showing? Wait 7 days, then file a Missing Cashback Claim. Deadlines, processing times "
-        "and declines on the UK and US sites.",
+        "TopCashback 返现没出现先等 7 天，再提交 Missing Cashback Claim；多数商家时限约 100 天，英区 1–3 个月、美区 2–3 个月。",
+        "If cashback never appears, wait seven days, then file a Missing Cashback Claim. Most merchants allow about "
+        "100 days; UK claims take 1–3 months, US ones 2–3.",
     ),
     "kicker": ("返现与返利 · TopCashback", "CASHBACK · TOPCASHBACK"),
     "crumb": ("TopCashback 返现补登", "TopCashback missing cashback claim"),
     "lead": (
         "通过 TopCashback 下单，几天后收益页还是空的，这在返现站很常见：商家或其联盟网络没把这笔订单回传过来。英区"
         "（topcashback.co.uk）和美区（topcashback.com）是两个独立站点，但处理思路一样：先等 7 天，再在账户里提交"
-        "补登申请，把订单信息交给商家核实。下面先用一张小表列出两站的差别，再分开讲。",
+        "补登申请，把订单信息交给商家核实。下面先把两站的差别并排列出，再分开讲。",
         "You bought through TopCashback and days later your earnings page is still empty. It's common on cashback "
         "sites: the retailer or its affiliate network hasn't reported the order. The UK site (topcashback.co.uk) and "
         "the US site (topcashback.com) are separate, but the approach is the same: wait 7 days, then submit a claim "
-        "from your account so the retailer can check the order. A small table shows how the two sites differ, then "
-        "each gets its own section.",
+        "from your account so the retailer can check the order. A short side-by-side list shows how the two sites "
+        "differ, then each gets its own section.",
     ),
     "read_note": (
         "TopCashback 英区与美区官方帮助页及美区条款，2026-12-07 读取；各商家时限以其返现页条款为准。",
@@ -17083,6 +18172,51 @@ GUIDE_TCB_MISSING_CLAIM: dict = {
             ],
         },
         {
+            "key": "faq",
+            "short": ("常见问题", "FAQ"),
+            "h2": ("常见问题", "Common questions"),
+            "blocks": [
+                {
+                    "t": "answer",
+                    "rows": [
+                        {
+                            "k": (
+                                "返现多久没出现才算丢单？",
+                                "How long before cashback counts as missing?",
+                            ),
+                            "v": (
+                                "英区和美区都写明交易最多 7 天才会出现；超过 7 天收益页还是空的，就可以提交 Missing Cashback Claim，太早提交会被驳回。",
+                                "Both sites say a transaction can take up to seven days to appear. If the earnings page is still empty after "
+                                "that, file a Missing Cashback Claim; filing earlier gets rejected.",
+                            ),
+                        },
+                        {
+                            "k": (
+                                "补登有截止时间吗？",
+                                "Is there a deadline to claim?",
+                            ),
+                            "v": (
+                                "有，多数商家的时限约为购买后 100 天，具体写在该商家返现页的条款里；过了时限系统就不收申请，别等到想起来了才查。",
+                                "Yes — most merchants allow about 100 days from purchase, stated on that merchant's cashback page. Past the "
+                                "deadline the form is closed, so do not wait until you remember.",
+                            ),
+                        },
+                        {
+                            "k": (
+                                "提交后多久有结果？",
+                                "How long does a claim take?",
+                            ),
+                            "v": (
+                                "英区说通常 1–3 个月，美区说 2–3 个月，都要等商家和联盟网络核实；期间别重复提交，重复申请会把队列往后拖。",
+                                "The UK site says 1–3 months and the US site 2–3, because the merchant and its affiliate network have to "
+                                "verify. Do not resubmit in the meantime — duplicates push the queue back.",
+                            ),
+                        },
+                    ],
+                },
+            ],
+        },
+        {
             "key": "caution",
             "short": ("提醒与待核实", "Caveats"),
             "h2": ("提醒与待核实", "Caveats and open questions"),
@@ -17284,13 +18418,13 @@ GUIDE_POVNOMAD_XMAS: dict = {
         "POVNOMAD's 2026 Christmas eSIM Draw: Who Can Enter, Daily Odds and Claim Deadlines",
     ),
     "seo_title": (
-        "POVNOMAD 圣诞 eSIM 抽奖：94.2% 空奖、12/24 截止",
-        "POVNOMAD Advent eSIM Draw: 94.2% Blank, Ends 24 Dec",
+        "POVNOMAD 圣诞抽奖：94.2% 空奖、12/24 止",
+        "POVNOMAD eSIM Draw: 94.2% Blank, Ends 24 Dec",
     ),
     "desc": (
-        "POVNOMAD 圣诞转盘送 444 张旅行 eSIM，截止 12/24，只有 37 个居住国能参加。本页核对六档概率、每日上限与兑奖期限，并算清 24 天期望。",
-        "POVNOMAD gives away 444 travel eSIMs, one spin a day until 24 Dec. Only 37 residence countries can enter; odds, "
-        "daily caps, deadlines and expected value.",
+        "只限 37 个居住国（无亚洲），444 张 eSIM，平日 94.2% 空奖，24 天全转期望约 3.7GB；12/24 12:00 德国时间停转。",
+        "POVNOMAD's draw is open to 37 countries of residence, none in Asia: 444 eSIMs, 94.2% blank, about 3.7GB "
+        "across 24 days. Ends 12:00 CET on 24 December.",
     ),
     "kicker": ("限时活动 · eSIM 抽奖", "LIMITED-TIME PRIZE DRAW"),
     "crumb": ("POVNOMAD 圣诞 eSIM 抽奖", "POVNOMAD advent eSIM draw"),
@@ -18178,14 +19312,13 @@ GUIDE_ESIM_COMPAT: dict = {
         "eSIM-Compatible Phones and Devices: The 2026 List, Brand by Brand",
     ),
     "seo_title": (
-        "2026 支持 eSIM 的手机与设备清单：国行/港版/美版/日版排雷",
-        "eSIM Compatible Phones & Devices 2026: Full List by Brand",
+        "2026 支持 eSIM 的手机清单：国行港版排雷",
+        "eSIM Compatible Phones 2026: Full List by Brand",
     ),
     "desc": (
-        "2026 年 12 月核对：iPhone 18、三星 S26、Pixel 11、平板与笔记本哪些支持 eSIM；"
-        "附国行、港版、美版、日版排雷与 *#06# 查 EID。",
-        "eSIM compatible phones, tablets and laptops verified in December 2026, plus the China, Hong Kong, "
-        "US and Japan variants that silently drop eSIM.",
+        "iPhone XR、三星 S20、Pixel 4 起支持 eSIM，但国行、港版、美版、日版差很多：先按 *#06# 看 EID 再按品牌核对，附不支持名单。",
+        "iPhone XR, Galaxy S20 and Pixel 4 onwards support eSIM, but mainland, Hong Kong, US and Japan variants differ."
+        " Check *#06# for an EID, then the brand list.",
     ),
     "kicker": ("eSIM 指南 · 2026", "ESIM GUIDE · 2026"),
     "crumb": ("eSIM 机型兼容清单", "eSIM compatible devices"),
@@ -18219,7 +19352,7 @@ GUIDE_ESIM_COMPAT: dict = {
         {
             "key": "answer",
             "short": ("先说结论", "In short"),
-            "h2": ("先说结论", "In short"),
+            "h2": ("先说结论：哪些手机支持 eSIM", "In short: which phones support eSIM"),
             "blocks": [
                 {
                     "t": "answer",

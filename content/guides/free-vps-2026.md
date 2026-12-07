@@ -1,15 +1,15 @@
 ---
-title: "2026 年真正免费的 VPS：只剩 Oracle 和 Google Cloud 两家"
+title: "2026 免费 VPS：只剩 Oracle 与 Google Cloud"
 url: free-vps-2026
-description: "2026 年还能不过期用的免费 VPS 只剩 Oracle 和 Google Cloud 两家：前者折合 2 核 12GB、200GB 磁盘、10TB 出站，后者只给美国三区的 1GB 小机；AWS 与 Azure 已改成限时额度。本文按官方页面逐条核对，重点写验卡、公网 IPv4 和超量扣费这几处坑。"
+description: "真正不过期的免费 VPS 只剩 Oracle Always Free 与 Google Cloud e2-micro（1GB、美国）；AWS、Azure 已改成限时额度。"
 category: cloud
 kicker: "永久免费 VPS"
 crumb: "2026 免费 VPS 盘点"
 date: 2026-12-06
 verified: 2026-12-06
 draft: false
-title_en: "Free VPS in 2026: Only Oracle and Google Cloud Still Give You One With No End Date"
-description_en: "In 2026 only Oracle Always Free and Google's e2-micro still give a free VM with no end date. AWS and Azure now hand out credits that expire."
+title_en: "Free VPS in 2026: Only Oracle and Google Cloud"
+description_en: "In December 2026 only Oracle Always Free and Google Cloud's e2-micro give a free VPS with no end date. AWS and Azure credits expire; unknown hosts bill later."
 kicker_en: "FREE VPS"
 crumb_en: "Free VPS in 2026"
 body_en: |

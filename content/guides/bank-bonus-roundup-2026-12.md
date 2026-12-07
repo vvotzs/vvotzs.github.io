@@ -1,7 +1,7 @@
 ---
-title: "2026年12月开户与办卡奖励汇总"
+title: "2026年12月开户与办卡奖励汇总：美加澳英"
 url: bank-bonus-roundup-2026-12
-description: "本站在效的美国、加拿大、澳大利亚、英国及其他地区银行开户与信用卡奖励月度汇总：每条按官方页面重新核对奖励、门槛、期限、年费与截止日，现金奖励按回报比排序，积分里程单独列表，另附月底前截止、本月新增与变化清单，开户前请先看清新客定义与直存口径。"
+description: "2026 年 12 月美、加、澳、英等地开户与办卡奖励汇总：每条按官方页重核奖励、门槛、年费与截止日，现金按回报比排序，另附月底截止与本月新增。"
 category: bank
 kicker: "月度汇总"
 date: 2026-12-05
@@ -58,8 +58,8 @@ deals:
   - bforbank-bforzen-330-2026
   - trust-bank-sg-refer-and-earn
 draft: false
-title_en: "Bank Account and Credit Card Sign-Up Bonuses: December 2026"
-description_en: "Live bank account and credit card sign-up bonuses in the US, Canada, Australia, the UK and more, re-checked against official pages and ranked by return."
+title_en: "Bank and Card Sign-Up Bonuses: December 2026"
+description_en: "Bank and credit card bonuses in the US, Canada, Australia and the UK for December 2026, re-checked against official pages and ranked by return and deadline."
 kicker_en: "MONTHLY ROUNDUP"
 body_en: |
   This roundup lists the overseas bank account and credit card sign-up bonuses on this site that are still live, grouped by region. Every entry was re-checked against its official page on December 5, 2026 for the bonus, the threshold, the time limit and the deadline; offers whose official page failed to load or had been pulled are left out. Cash bonuses are ranked by bonus divided by threshold, points and miles are listed on their own without converting them to dollars, and card annual fees are listed separately.
@@ -309,6 +309,12 @@ body_en: |
   - **Santander and HSBC Premier**: The official pages now give end dates of December 9 and December 10, 2026.
   - **Virgin Red, Trading 212 Australia, Apple Card, Ally, KeyBank**: All end between December 7 and December 11; move early if you want in.
 
+  ## FAQ
+
+  - **How are the bonuses ranked?**: Cash bonuses are ranked by reward divided by the qualifying threshold, so a high direct-deposit requirement drops down the list. Points and miles are not converted to cash and sit in their own section, with card fees listed separately.
+  - **How often is the list checked?**: Every entry was checked against its official page on 5 December 2026, and offers whose pages were down or withdrawn were left out. A separate section covers month-end deadlines and new entries, so re-check the official page before applying.
+  - **What counts as a new customer and a direct deposit?**: It varies: most banks want no account with them in the past 12–24 months, and a direct deposit usually means salary, government or pension payments. Read the official terms for both definitions before opening.
+
   ## Bottom line and caveats
 
   On return alone, low-threshold US checking accounts (Wells Fargo, Netspend, Chase, Citizens, Regions) lead, paying $200 to $500 for a few hundred to a thousand dollars of payroll deposits; UK switch offers mostly pay £175 to £300 for a £1,000 to £2,000 pay-in. Large-balance offers (HSBC Premier, Clear Street, Schwab) return far less and carry lock-up periods and opportunity cost.
@@ -379,7 +385,7 @@ body_en: |
 
 ## 总览一：按回报比排序
 
-回报比 = 奖励现金价值 ÷ 需要的存款、直存或消费金额，多档奖励取回报比最高的那一档；同一回报比按奖励金额排列。各币种分别计算，不做汇率换算；随机奖励、没有金额门槛的、积分类不进这张表。
+回报比 = 奖励现金价值 ÷ 需要的存款、直存或消费金额，多档奖励取回报比最高的那一档；同一回报比按奖励金额排列。各币种分别计算，不做汇率换算；随机奖励、没有金额门槛的、积分类不进这份总览。
 
 - **1. 手机八达通新客迎新（香港）**：HK$150 ÷ HK$100（消费） = 150%（其他地区；截止 2027-01-03）
 - **2. Wells Fargo Everyday Checking**：$500 ÷ $1,000 = 50%（美国；截止 2027-01-12）
@@ -613,6 +619,12 @@ body_en: |
 - **U.S. Bank 商业支票**：官方页现为 $1,200 / $400 两档（码 Q4DIG26），本站此前记录的 $1,500 档与 Bill Pay 加码在官方页上已看不到。
 - **Santander 与 HSBC Premier**：官方分别写明 2026-12-09 与 2026-12-10 截止。
 - **Virgin Red、Trading 212 澳洲、Apple Card、Ally、KeyBank**：都将在 12 月 7 日至 11 日之间截止，想参加要尽早。
+
+## 常见问题
+
+- **这些奖励怎么排的**：现金奖励按「奖励 ÷ 门槛」算回报比排序，直存要求越高排得越后；积分与里程不折现，单独列表，信用卡年费另列一节。
+- **多久核对一次**：本篇在 2026 年 12 月 5 日逐条对照过官方页面，官方页打不开或已撤下的没有写进来；月底前临期与新上榜的另有两节，开户前再看一眼官方页。
+- **新客定义和直存怎么算**：各家不同，多数要求过去 12–24 个月没持有过该行账户，直存通常指工资、政府或养老金入账；开户前先看清官方条款里的两个定义。
 
 ## 结论与提醒
 
