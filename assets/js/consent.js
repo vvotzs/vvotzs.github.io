@@ -8,6 +8,7 @@
    5. GA4 由这里按同意状态唯一加载，页面别处不再判断：没做过选择的访客，同意地区以外默认
       加载；同意地区内只有点了「统计」或「全部接受」才加载；做过选择的访客一律按选择办。
       外链点击 outbound_click 与分类胶囊 category_nav_click 也在这里上报，失败静默。
+   6. 调试免统计（noga）：?noga=1 写入标记后不再加载 GA（见下方 NOGA），?noga=0 解除。
    文案在脚本里中英成对维护，构建时页面只带 data-lang，不额外增加 HTML 体积。 */
 (function () {
   "use strict";
@@ -18,6 +19,25 @@
   var LANG = root.getAttribute("data-lang") === "en" ? "en" : "zh";
   var REQUIRED = root.getAttribute("data-consent-required") === "1";
   var PRIVACY_HREF = (LANG === "en" ? "/en" : "") + "/privacy/";
+
+  /* ------------------------------------------------------------ 调试免统计（noga） */
+  /* URL 带 ?noga=1 写入 localStorage.noga=1，?noga=0 清除（解除口）；有标记时这份脚本
+     完全不碰 GA：不加载 gtag.js（因此不会有 config 与 /g/collect）、不把任何同意项
+     update 成 granted，dataLayer 里只剩 <head> 已入队的 default=denied。
+     <head> 的内联脚本（build_site.py 的 adsense_head）已先做过同样的事并留下
+     window.__dhNoGA；404 这类没有内联脚本的页面靠这里自己读 location.search。
+     AdSense 广告加载不在这个开关的范围，照旧走它自己的 loader。 */
+  var NOGA = false;
+  var nogaParam = "";
+  try { nogaParam = (/[?&]noga=([01])(?:&|$)/.exec(location.search) || [])[1] || ""; } catch (err) {}
+  try {
+    if (nogaParam === "1") localStorage.setItem("noga", "1");
+    else if (nogaParam === "0") localStorage.removeItem("noga");
+    NOGA = nogaParam === "1" || localStorage.getItem("noga") === "1" || window.__dhNoGA === 1;
+  } catch (err) {
+    /* 存不了（隐私模式）：?noga=1 这次照样生效，只是不跨页面保留 */
+    NOGA = nogaParam === "1" || window.__dhNoGA === 1;
+  }
 
   var T = {
     zh: {
@@ -168,12 +188,14 @@
   }
 
   function syncConsent() {
+    if (NOGA) return;   /* 调试免统计：连 update 都不发，广告也维持 head 里的全 denied */
     if (!window.gtag) return;
     window.gtag("consent", "update", consentState());
   }
 
   /* 只加载一次：gtag.js 异步引入，gtag() 在脚本到位前的调用会进 dataLayer 排队。 */
   function loadGA() {
+    if (NOGA) return;   /* 调试免统计：不加载 gtag.js，自然没有 config 与 collect */
     if (gaLoaded) return;
     ensureGtag();
     gaLoaded = true;

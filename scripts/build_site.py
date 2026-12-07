@@ -1024,7 +1024,18 @@ def consent_js() -> str:
 # window.__dhConsentDefault 就不会重复入队 default，只做 update。
 def adsense_head() -> str:
     return (
-        "<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}"
+        # 调试免统计（noga，2026-12-07 站长令「把自己的调试IP屏蔽后台统计」）：出口 IP
+        # 拿不到且会轮换，所以用 localStorage 标记代替。?noga=1 打开时写入标记，?noga=0
+        # 清除（留一个解除口）；带标记时 consent.js 整条 GA 链路短路——不加载 gtag.js、
+        # 不发 config、同意项一律保持 denied（见 assets/js/consent.js 的 NOGA）。这里是
+        # 最早的一段，保证标记在任何 defer 脚本之前就落盘并交给 window.__dhNoGA。
+        # 无标记时这段只是多读一次 localStorage，后面的行为与以前逐字一致。
+        # AdSense loader（下一行）不在这个开关的范围，仍然照旧加载、默认仍全部 denied。
+        "<script>(function(){var m=/[?&]noga=([01])(?:&|$)/.exec(location.search),v=m?m[1]:\"\",n=false;"
+        "try{if(v===\"1\")localStorage.setItem(\"noga\",\"1\");else if(v===\"0\")localStorage.removeItem(\"noga\");"
+        "n=v===\"1\"||localStorage.getItem(\"noga\")===\"1\";}catch(e){n=v===\"1\";}"
+        "if(n)window.__dhNoGA=1;})();"
+        "window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}"
         "window.__dhConsentDefault=true;"
         'gtag("consent","default",{ad_storage:"denied",ad_user_data:"denied",'
         'ad_personalization:"denied",analytics_storage:"denied",wait_for_update:500});</script>\n'
