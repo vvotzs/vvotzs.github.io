@@ -131,6 +131,7 @@ from i18n import (  # noqa: E402
     GUIDE_CRYPTO_NOT_CREDITED,
     GUIDE_GITHUB_STUDENT_REJECTED,
     GUIDE_TCB_MISSING_CLAIM,
+    GUIDE_ESIM_COMPAT,
     LEGAL_LINKS,
     LEGAL_PAGES,
     LEGAL_UPDATED,
@@ -5602,7 +5603,7 @@ def order_category_deals(deals: list[dict], slug: str, today=None) -> list[dict]
 # 2026-12-03 晚：一份分类可以挂多篇（eSIM / bank 同时挂两篇 TopCashback 提醒卡），
 # 所以值统一写成列表（顺序即页面上从上到下的顺序）。
 CAT_GUIDE_SLUGS = {
-    "esim": ("povnomad-advent-calendar", "free-esim-trials", "topcashback-lyca-mobile-us", "topcashback-lebara-uk-esim", "topcashback-asda-mobile-uk-esim", "esim-pdp-authentication-failure", "fix-esim-activation-errors-3-8-timeout", "free-test-esim-qr-codes"),
+    "esim": ("povnomad-advent-calendar", "free-esim-trials", "topcashback-lyca-mobile-us", "topcashback-lebara-uk-esim", "topcashback-asda-mobile-uk-esim", "esim-pdp-authentication-failure", "fix-esim-activation-errors-3-8-timeout", "free-test-esim-qr-codes", "esim-compatible-phones-devices-list"),
     "bank": ("change-wise-wisetag", "maya-referral-dito", "sendwave-uk-maya-first-transfer", "topcashback-lyca-mobile-us", "topcashback-lebara-uk-esim", "topcashback-asda-mobile-uk-esim", "wise-account-deactivated", "topcashback-missing-cashback-claim"),
     "ai": ("free-ai-api-credits", "opencode-free-models", "google-ai-plan-api-credits", "ai-startup-credits", "wajo-og-fo-invite", "chatgpt-subscription-api-credits", "google-ai-region-not-available", "reset-gemini-app-history", "claude-code-usage-limits"),
     "cloud": ("google-workspace-turkey-domain", "alwaysdata-free-plan", "cloud-free-tier-comparison"),
@@ -5639,6 +5640,7 @@ GUIDES = {
     "crypto-deposit-not-credited": GUIDE_CRYPTO_NOT_CREDITED,
     "github-student-pack-rejected": GUIDE_GITHUB_STUDENT_REJECTED,
     "topcashback-missing-cashback-claim": GUIDE_TCB_MISSING_CLAIM,
+    "esim-compatible-phones-devices-list": GUIDE_ESIM_COMPAT,
 }
 # 手机写作入口（content/guides/*.md，见 md_guides.py）：同名时手写指南优先；按分类挂进分类页「更多」小节。
 for _slug, _g in load_md_guides().items():
