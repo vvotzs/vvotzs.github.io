@@ -2792,6 +2792,24 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://bricksub.com/d/maxlayer-100-credit-free/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/maxlayer-100-credit-free/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/maxlayer-100-credit-free/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/d/maxlayer-100-credit-free/"/>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://bricksub.com/en/d/maxlayer-100-credit-free/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/maxlayer-100-credit-free/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/maxlayer-100-credit-free/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/d/maxlayer-100-credit-free/"/>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://bricksub.com/d/modelscope-amd-100h-gpu/</loc>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/modelscope-amd-100h-gpu/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/modelscope-amd-100h-gpu/"/>
@@ -4030,24 +4048,6 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/unicom-esim-xianxian-2026/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/d/unicom-esim-xianxian-2026/"/>
     <lastmod>2026-11-19</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://bricksub.com/d/articul8-bivia-1b-tokens/</loc>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/articul8-bivia-1b-tokens/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/articul8-bivia-1b-tokens/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/d/articul8-bivia-1b-tokens/"/>
-    <lastmod>2026-11-22</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://bricksub.com/en/d/articul8-bivia-1b-tokens/</loc>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/articul8-bivia-1b-tokens/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/articul8-bivia-1b-tokens/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/d/articul8-bivia-1b-tokens/"/>
-    <lastmod>2026-11-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
