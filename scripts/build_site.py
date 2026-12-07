@@ -3096,7 +3096,7 @@ def render_deal_page(deal: dict, en: dict, lang: str, today, en_map: dict, relat
         )
 
     aff_badge_html = (
-        f'<span class="dtag aff">{e(ui("aff_badge_full"))}</span>' if aff else ""
+        f'<span class="dtag aff">{e(ui("aff_badge"))}</span>' if aff else ""
     )
     aff_note_html = (
         f'<p class="dp-aff-note">{icon("external", "dp-aff-i")}{e(ui("aff_note"))}</p>'
