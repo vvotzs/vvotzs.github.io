@@ -1871,8 +1871,8 @@ GUIDE_WISE_WISETAG: dict = {
     ),
     "desc": (
         "Wisetag 不能自定义，只能请 Wise 客服按名、姓或短名重生成，改完旧标签永久作废；中文姓名会拿到随机字母，先在对话里改成拉丁写法再重生成。",
-        "Wise won't let you choose a Wisetag; support regenerates it from your name plus a random number, permanently."
-        " Chinese-name accounts get random letters first.",
+        "Wise won't let you choose a Wisetag: support regenerates it from your name plus a random number, permanently."
+        " Chinese names get random letters first.",
     ),
     "kicker": ("Wise 实操 · 2026 实测", "WISE HOW-TO · TESTED 2026"),
     "crumb": ("Wise Wisetag 怎么改", "Change your Wisetag"),
@@ -9458,8 +9458,8 @@ GUIDE_WINXDVD_XMAS: dict = {
         "WinXDVD Christmas 2026: 22 Free Apps Until Dec 28",
     ),
     "desc": (
-        "WinXDVD 圣诞日历 2026 送 22 款 Windows 软件，分两轮、12/28 23:59 PST 截止；多数不含免费升级，部分只有 6–12 个月。",
-        "WinXDVD's 2026 Christmas calendar gives away 22 Windows apps in two rounds, ending 28 Dec 23:59 PST. Most "
+        "WinXDVD 圣诞日历 2026 送 22 款 Windows 软件，分两轮、截止 12/28 23:59 PST；多数不含免费升级，部分只有 6–12 个月。",
+        "WinXDVD's 2026 Christmas calendar gives away 22 Windows apps in two rounds, ends 28 Dec 23:59 PST. Most "
         "licences exclude upgrades and reinstalls.",
     ),
     "kicker": ("软件限免 · 限时活动", "SOFTWARE FREEBIES · LIMITED TIME"),
@@ -10877,7 +10877,7 @@ GUIDE_WAJO_OG_FO: dict = {
     "desc": (
         "用 OG Fo 用户的邀请链接注册，免费拿不限任务与通话的 OG Fo，还能接进 Claude、ChatGPT；自己注册只有每天 1000 个任务的 Fo Mini。",
         "Sign up through an OG Fo member's invite and OG Fo is free: unlimited tasks and calls, plus Claude access."
-        " Signing up alone gets Fo Mini and 1,000 tasks a day.",
+        " Solo sign-up gets Fo Mini and 1,000 tasks a day.",
     ),
     "kicker": ("AI 工具实操", "AI TOOL HOW-TO"),
     "crumb": ("Wajo OG Fo 邀请", "Wajo OG Fo invite"),
@@ -18422,9 +18422,9 @@ GUIDE_POVNOMAD_XMAS: dict = {
         "POVNOMAD eSIM Draw: 94.2% Blank, Ends 24 Dec",
     ),
     "desc": (
-        "只限 37 个居住国（无亚洲），444 张 eSIM，平日 94.2% 空奖，24 天全转期望约 3.7GB；12/24 12:00 德国时间停转。",
+        "只限 37 个居住国（无亚洲），444 张 eSIM，平日 94.2% 空奖，24 天全转期望约 3.7GB；截止 12/24 12:00 德国时间停转。",
         "POVNOMAD's draw is open to 37 countries of residence, none in Asia: 444 eSIMs, 94.2% blank, about 3.7GB "
-        "across 24 days. Ends 12:00 CET on 24 December.",
+        "across 24 days. Ends 24 December, 12:00 CET.",
     ),
     "kicker": ("限时活动 · eSIM 抽奖", "LIMITED-TIME PRIZE DRAW"),
     "crumb": ("POVNOMAD 圣诞 eSIM 抽奖", "POVNOMAD advent eSIM draw"),
