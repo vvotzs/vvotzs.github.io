@@ -8668,7 +8668,11 @@ def _staged_build_locked() -> int:
 
 
 _ID_RE = re.compile(r"^[a-z0-9][a-z0-9-]{2,63}$")  # 与 md_deals.py 同一规则（2026-12-06 第三轮复检 3.4）
-_EN_KEYS = ("title", "highlight", "content", "conditions", "risk", "regions", "source", "steps")
+# value（卡面价值徽标）与 brand_en（英文品牌名）同样会渲染进英文产物：value_pair 缺值回退中文 value，
+# brand_name / search_brand_en 直接把 brand_en 写进英文页与英文搜索索引，所以一并纳入检查名单
+# （2026-12-07 第四轮复检：漏了这两个字段，英文 value / brand_en 写中文仍然整站停构建）。
+# brand_en 只存在于 deals_en.json（中文数据无同名字段），因此只参与下面的「混了中文」检查。
+_EN_KEYS = ("title", "brand_en", "highlight", "content", "conditions", "risk", "regions", "source", "steps", "value")
 
 # 只暂停英文侧的条目 id（hold_back_broken 填）：中文详情页照出、英文 /en/d/<id>/ 只写跳转占位，
 # 英文首页 / 分类 / 归档 / 搜索索引 / 投票清单 / sitemap 英文 URL 都不列；英文指南跳过这一行。
