@@ -89,6 +89,7 @@ content:
         options:
           placeholder: 搜索或选择条目
           values:
+            - { value: "manus-hong-kong-app-of-day-100k", label: "[香港]Manus香港App of the Day：活动期加赠100,000积分（至12/10… · manus-hong-kong-app-of-day-100k" }
             - { value: "merry-shipmas-2026", label: "[全球]Merry Shipmas黑客松：注册即送$100 OpenAI API免费额度（12… · merry-shipmas-2026" }
             - { value: "wows-ishizuchi-starter-pack-free", label: "[全球]World of Warships礼包限免$24.20（12/25止） · wows-ishizuchi-starter-pack-free" }
             - { value: "aws-quick-plus-amazon-seller-12m", label: "[全球]Amazon卖家12个月免费AWS Quick Plus：需卖家主账号（12/31截止） · aws-quick-plus-amazon-seller-12m" }

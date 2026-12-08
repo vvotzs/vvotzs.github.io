@@ -13457,5 +13457,21 @@
   ],
   "source": "Merry Shipmas official Luma page, read 8 December 2026: $1,500 in prizes, $1,000 for first and $500 for second in Nebius Token Factory credits, every builder who joins gets $100 in OpenAI API credits, online 12 to 19 December 23:59 PT, in person in San Francisco, Bangalore and London on Saturday 12 and New York on Monday 14, sponsors listed as OpenAI, Lovable, Nebius, Linq, Shelled AI and Luxor; merryshipmas.com the same day: a NERDCONF event, December 12 to 19, 2026, cities including Mar del Plata",
   "brand_en": "Merry Shipmas"
+ },
+ "manus-hong-kong-app-of-day-100k": {
+  "title": "[Hong Kong] Manus Hong Kong App of the Day: 100,000 bonus credits (until Dec 10, 09:00 UTC)",
+  "highlight": "Manus event for Hong Kong: tap Claim now on the event page for 100,000 free credits; ends Dec 10, 09:00 UTC",
+  "value": "100,000 bonus credits",
+  "conditions": "The page says \"Online - Hong Kong\" but does not say whether users outside Hong Kong qualify or whether it checks IP, account region or residence; you need a Manus account to claim.",
+  "regions": "[Hong Kong] The event page says Online - Hong Kong; Manus does not say whether it checks IP, account region or residence",
+  "risk": "Unclear region rules, so users outside Hong Kong may not qualify; value and expiry of the credits are not stated, so don't rely on figures circulating online.",
+  "content": "Manus \"Hong Kong App of the Day\": Dec 7, 2026 09:00 to Dec 10, 09:00 UTC, with 100,000 extra credits during the event. Manus does not say what the credits are worth.",
+  "steps": [
+   "Open manus.im/events/hk-app-of-the-day-202612",
+   "Sign in to your Manus account",
+   "Tap Claim now",
+   "Check that the credits appear in your account"
+  ],
+  "source": "Official Manus event page, read 2026-12-08: Hong Kong App of the Day, Dec 7 09:00 to Dec 10 09:00 UTC, Online - Hong Kong, 100,000 extra credits"
  }
 }
