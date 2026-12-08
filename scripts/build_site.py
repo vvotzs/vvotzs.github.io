@@ -2424,11 +2424,13 @@ def card(deal: dict, en: dict, today) -> str:
     # 外链一律过协议白名单：只有 http(s) 才渲染成可点的 <a>，
     # javascript: / data: 这类值退化成纯文本，不会变成可执行的链接。
     # 只有真原帖才写「原文」，只剩官方活动页的写「官网」，别让人以为点的是原帖。
-    # 推广条目（affiliate: true 或带 aff_url）主按钮改用推广链接并在旁边挂「推广」小标，
-    # rel 换成 sponsored；没有推广字段的条目完全走原逻辑。
-    aff, aff_link = deal_affiliate(deal)
-    if aff and aff_link:
-        link_kind, link = "official", aff_link
+    # 2026-12-08 站长拍板 B 方案（「首页不放 aff」「都挤不下」）：首页卡片的「官网」按钮
+    # **永远跳真官网**（deal["url"]），推广条目也一样——aff_url 只留给详情页的推广按钮，
+    # 首页既不跳推广链接、也不挂 aff 小标，rel 回到普通的 nofollow。
+    # 没有推广字段的条目照旧走 main_link_kind()（官网 / 原文），行为不变。
+    aff, _aff_link = deal_affiliate(deal)
+    if aff:
+        link_kind, link = "official", official_link(deal)
     else:
         link_kind, link = main_link_kind(deal)
     link = safe_url(link)
@@ -2440,19 +2442,12 @@ def card(deal: dict, en: dict, today) -> str:
         go_aria = al(*U["go_aria"])
     if link:
         go_html = (
-            f'<a class="go" href="{e(copy_url(link))}" target="_blank" rel="{link_rel(aff)}"\n'
+            f'<a class="go" href="{e(copy_url(link))}" target="_blank" rel="{link_rel(False)}"\n'
             f'             {go_aria}><span class="go-full">{go_full}</span>'
             f'<span class="go-short">{go_short}</span>{icon("external")}</a>'
         )
     else:
         go_html = f'<span class="go">{go_short}</span>'
-    if aff:
-        # 推广链接的可见标识（2026-12-08 #2②）：按钮旁一枚「aff」小标（L2411 原设计）。
-        # 按钮已经 rel=sponsored，但卡片上看不出来——披露不能只靠 rel。
-        go_html = (
-            f'<span class="vgo">{go_html}'
-            f'<span class="aff-tag" title="{e(ui("aff_badge_full"))}">{e(ui("aff_badge"))}</span></span>'
-        )
 
     official = safe_url(deal.get("url"))
     if official:

@@ -5397,10 +5397,6 @@ body.gf-on{ scroll-padding-top: calc(var(--topbar) + 60px); }
   font-size: 10.5px; line-height: 1.15; color: var(--accent-text);
 }
 .card .vcol .go svg{ width: 8px; height: 8px; }
-/* 2026-12-08：推广条目的「aff」小标与官网按钮同一行（.aff-tag 本体样式不变，
-   只是不再让它在纵向弹出一行、把 row1 撑高）。 */
-.card .vcol .vgo{ display: inline-flex; align-items: center; gap: 4px; min-width: 0; }
-.card .vcol .vgo .aff-tag{ margin-right: 0; }
 /* 无 JS（或 app.js 没跑起来）时广告卡不占位：广告卡本是 app.js 按 data-sp-pos 插回列表的，
    脚本不在就只剩占位（2026-12-08 #3）。html.js 由 app.js 第一时间加上，所以这条只在脚本失效时生效。 */
 html:not(.js) .card.is-sp,
