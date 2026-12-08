@@ -185,9 +185,8 @@ body_en: |
 
   ## Related on this site
 
-  Two guides and the current Lloyds offers below.
+  Wise's equivalent process and the current Lloyds offers are below.
 
-  - [Lloyds online banking blocked: what to do next](/en/guides/lloyds-online-banking-blocked/): the lock-out checklist → 
   - [Wise account deactivated or a transfer held](/en/guides/wise-account-deactivated/): appeal, refund or complaint →
 
   ## Sources
@@ -375,9 +374,8 @@ Lloyds Bank plc 就在 CIFAS 的会员名单上。它开户要求 18 岁以上�
 
 ## 站内相关
 
-Lloyds 的姊妹篇和 Wise 的同类流程，以及两张在效优惠在下面。
+Wise 的同类流程和两张在效的 Lloyds 优惠在下面。
 
-- [Lloyds 网银被锁怎么办](/guides/lloyds-online-banking-blocked/)：解锁与申诉清单 → 
 - [Wise 账号被停用、转账被卡怎么办](/guides/wise-account-deactivated/)：申诉、退款与投诉顺序 →
 
 ## 来源与参考
