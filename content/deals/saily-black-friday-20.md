@@ -8,7 +8,7 @@ brand: Saily
 value: 全套餐20%off（$50套餐省$10）
 value_num: 20
 cost: 需要充值
-value_tier: low
+value_tier: mid
 utility: false
 backlogged: false
 highlight: 结账手动输入Sailybf26，国家对、区域、邮轮与Ultra全部按原价8折，新老用户都能用；预付费套餐买完180天内再激活即可

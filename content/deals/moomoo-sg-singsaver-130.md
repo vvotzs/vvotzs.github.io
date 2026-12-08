@@ -8,7 +8,7 @@ brand: moomoo SG
 value: S$130 现金（约 $96）／S$140 Grab 券／8,000 Max Miles（值 S$144）
 value_num: 96
 cost: 需要充值
-value_tier: low
+value_tier: mid
 utility: false
 backlogged: false
 highlight: 11/30 前经 SingSaver 新开 moomoo SG，入金 S$2,000 并留存 30 天，即可三选一：S$130 PayNow 现金、S$140 Grab 券、8,000 Max Miles，另叠加 moomoo 自有最高 S$1,100 迎新礼

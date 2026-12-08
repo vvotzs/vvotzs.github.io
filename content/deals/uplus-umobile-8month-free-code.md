@@ -8,7 +8,7 @@ brand: U+유모바일
 value: N페이40,000韩元（5,000×8个月，约$27）
 value_num: 27
 cost: 需要充值
-value_tier: low
+value_tier: mid
 utility: false
 backlogged: false
 highlight: 11月27日至30日申请时在「代码活动」栏填8개월무료체험，开通指定热门套餐即可分8个月领共4万韩元Naver Pay；SIM与eSIM同价，新号与携号转网都算

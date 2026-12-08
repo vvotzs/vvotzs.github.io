@@ -8,7 +8,7 @@ brand: E*TRADE
 value: $200 现金 + 4.25% APY（6 个月，$20,000 档约 $425 利息）
 value_num: 200
 cost: 需要充值
-value_tier: low
+value_tier: high
 utility: false
 backlogged: false
 highlight: 新开 Premium Savings 用码 SAVE200，30 天内存入 $20,000 新资金并再保持 45 天即得 $200；同期新户 4.25% APY 锁定 6 个月（约 11 倍全国均值），无需最低余额

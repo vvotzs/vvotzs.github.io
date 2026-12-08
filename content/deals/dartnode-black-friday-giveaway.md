@@ -8,7 +8,7 @@ brand: DartNode
 value: 10台VPS-3（2C4G/100GB）＋5台RYZEN-5（4C8G/200GB）免费一年，另1台Ryzen 9 9950X独服
 value_num: 95
 cost: 真正免费
-value_tier: low
+value_tier: mid
 utility: false
 backlogged: false
 highlight: 不用买任何东西：在DartNode的LowEndTalk黑五帖里点赞并回帖填口令即算参加，每账号1次；奖池含10台VPS-3与5台RYZEN-5各免费用一年，加1台Ryzen 9 9950X／128GB独服免费一年，11/30 23:30 CST 截止后直播开奖

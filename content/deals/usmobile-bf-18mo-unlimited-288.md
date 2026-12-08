@@ -8,7 +8,7 @@ brand: US Mobile
 value: 省$297 + 手机省$800
 value_num: 297
 cost: 需要充值
-value_tier: low
+value_tier: high
 utility: false
 backlogged: false
 highlight: 黑五价延长到网络星期一，11/30 23:59 ET（北京时间 12/1 12:59）前：一次付$288用18个月旗舰无限套餐（≈$16/月，省$297），Pixel 11 Pro $299（原$1,099）；须携号转入、VoIP号不算，每户限4份

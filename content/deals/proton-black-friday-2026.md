@@ -8,7 +8,7 @@ brand: Proton
 value: 省 $42/年（首年 $77.88）
 value_num: 42
 cost: 需要充值
-value_tier: low
+value_tier: mid
 utility: false
 backlogged: false
 highlight: Proton Unlimited（Mail + VPN + Pass + Drive + Docs/Sheets，500GB）年付首年 $77.88、合 $6.49/月，5 折；Mail Plus 年付 $29.88；另有 Unlimited 首月 $1 的欢迎价

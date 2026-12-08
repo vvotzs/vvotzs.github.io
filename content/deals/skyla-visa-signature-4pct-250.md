@@ -8,7 +8,7 @@ brand: Skyla
 value: $250 开卡礼+4%返现
 value_num: 250
 cost: 需要交易量
-value_tier: low
+value_tier: high
 utility: false
 backlogged: false
 highlight: 11/22–12/5 所有消费 4x 积分（1 分=1 美分，等值 4% 返现）且无上限，新老持卡人都算；新户开卡 90 天刷满 $1,000 再得 25,000 积分（$250），$0 年费、前 12 个月 0% APR

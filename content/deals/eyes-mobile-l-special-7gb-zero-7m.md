@@ -8,7 +8,7 @@ brand: 아이즈모바일（Eyes Mobile）
 value: Naver Pay 5万韩元（≈$34）+7个月0韩元
 value_num: 34
 cost: 需要充值
-value_tier: low
+value_tier: mid
 utility: false
 backlogged: false
 highlight: 알닷（U+알뜰폰）独家价：[L]스페셜7GB+（7GB+1Mbps、부가통화300分、LG U+网）开通起7个月月租0韩元，第8个月起20,400韩元/月；12/7前开通再送Naver Pay 5万韩元，유심/eSIM卡费全免

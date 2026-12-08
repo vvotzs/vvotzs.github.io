@@ -8,7 +8,7 @@ brand: GOM Lab
 value: 最高省101,000韩元（≈$70）
 value_num: 70
 cost: 需要充值
-value_tier: low
+value_tier: mid
 utility: false
 backlogged: false
 highlight: 11/23–11/30：内容创作包곰이지패스终身18万→7.9万韩元（-56%），视频编辑器GomMix10终身8.9万→4.9万韩元另送50个AI积分，播放器GomPlayer+ 2.2万→1.1万韩元另送20个AI积分，12/15升级GomPlayer+10对现购用户免费

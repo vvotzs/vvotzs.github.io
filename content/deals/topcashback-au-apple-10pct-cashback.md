@@ -8,7 +8,7 @@ brand: Apple
 value: 返现10%（上限A$200/会员）
 value_num: 130
 cost: 需要充值
-value_tier: low
+value_tier: high
 utility: false
 backlogged: false
 highlight: 经TopCashback AU点击进Apple在线商店或教育商店，返现从平日2%升到10%，每会员上限A$200；可与Apple黑五送礼卡叠加，教育商店需从页脚 Shop for University 进

@@ -8,7 +8,7 @@ brand: Qantas American Express
 value: 75,000 积分 + 50 状态分 + A$450 旅行额度（约 $730）
 value_num: 730
 cost: 需要交易量
-value_tier: low
+value_tier: high
 utility: false
 backlogged: false
 highlight: 线上申请并在获批后 3 个月内刷满 A$5,000，得 75,000 Qantas 积分 + 50 状态分；第二年同期再刷 A$5,000 另得 25,000 分；年费 A$450，每年另送 A$450 Qantas 旅行额度

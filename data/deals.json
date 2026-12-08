@@ -87,7 +87,7 @@
   "geo_restriction": [
    "GLOBAL"
   ],
-  "value_tier": "low",
+  "value_tier": "high",
   "backlogged": false
  },
  {
@@ -29124,7 +29124,7 @@
   "kyc_level": "cn_ok_extra",
   "utility": 0,
   "kyc_note": "需欧洲 IP",
-  "value_tier": "low",
+  "value_tier": "mid",
   "backlogged": false
  },
  {
@@ -29355,7 +29355,7 @@
   "status": "expired",
   "kyc_level": "none",
   "utility": 0,
-  "value_tier": "low",
+  "value_tier": "high",
   "backlogged": false
  },
  {
@@ -29462,7 +29462,7 @@
   "status": "expired",
   "kyc_level": "cn_ok",
   "utility": 0,
-  "value_tier": "low",
+  "value_tier": "mid",
   "backlogged": false
  },
  {
@@ -29497,7 +29497,7 @@
   "status": "expired",
   "kyc_level": "none",
   "utility": 0,
-  "value_tier": "low",
+  "value_tier": "mid",
   "backlogged": false
  },
  {
@@ -29618,7 +29618,7 @@
   "source_url": "https://bbs.huaweicloud.com/blogs/534936",
   "kyc_level": "cn_ok",
   "utility": 0,
-  "value_tier": "low",
+  "value_tier": "mid",
   "backlogged": false
  },
  {
@@ -29654,7 +29654,7 @@
   "added_at": "2026-11-20T03:35:00+08:00",
   "kyc_level": "cn_ok",
   "utility": 0,
-  "value_tier": "low",
+  "value_tier": "mid",
   "backlogged": false
  },
  {
@@ -29845,7 +29845,7 @@
   "platform_requirement": [
    "web"
   ],
-  "value_tier": "low",
+  "value_tier": "high",
   "backlogged": false
  },
  {
@@ -29887,7 +29887,7 @@
   "geo_restriction": [
    "AU"
   ],
-  "value_tier": "low",
+  "value_tier": "high",
   "backlogged": false
  },
  {
@@ -29928,7 +29928,7 @@
   "geo_restriction": [
    "GLOBAL"
   ],
-  "value_tier": "low",
+  "value_tier": "mid",
   "backlogged": false
  },
  {
@@ -30027,7 +30027,7 @@
   "geo_restriction": [
    "QA"
   ],
-  "value_tier": "low",
+  "value_tier": "mid",
   "backlogged": false
  },
  {
@@ -30116,7 +30116,7 @@
   "geo_restriction": [
    "SG"
   ],
-  "value_tier": "low",
+  "value_tier": "high",
   "backlogged": false
  },
  {
@@ -30151,7 +30151,7 @@
   "added": "2026-11-19",
   "kyc_level": "none",
   "utility": 0,
-  "value_tier": "low",
+  "value_tier": "mid",
   "backlogged": false
  },
  {
@@ -30197,7 +30197,7 @@
    "GLOBAL"
   ],
   "identity_requirement": "none",
-  "value_tier": "low",
+  "value_tier": "mid",
   "backlogged": false
  },
  {
@@ -30395,7 +30395,7 @@
   "geo_restriction": [
    "US"
   ],
-  "value_tier": "low",
+  "value_tier": "high",
   "backlogged": false
  },
  {
@@ -30653,7 +30653,7 @@
   "geo_restriction": [
    "SG"
   ],
-  "value_tier": "low",
+  "value_tier": "high",
   "backlogged": false
  },
  {
@@ -30699,7 +30699,7 @@
   "geo_restriction": [
    "SG"
   ],
-  "value_tier": "low",
+  "value_tier": "high",
   "backlogged": false
  },
  {
@@ -30741,7 +30741,7 @@
   "geo_restriction": [
    "US"
   ],
-  "value_tier": "low",
+  "value_tier": "high",
   "backlogged": false
  },
  {
@@ -30788,7 +30788,7 @@
   "geo_restriction": [
    "HK"
   ],
-  "value_tier": "low",
+  "value_tier": "high",
   "backlogged": false
  },
  {
@@ -30831,7 +30831,7 @@
   "geo_restriction": [
    "SG"
   ],
-  "value_tier": "low",
+  "value_tier": "high",
   "backlogged": false
  },
  {
@@ -30983,7 +30983,7 @@
   "geo_restriction": [
    "GB"
   ],
-  "value_tier": "low",
+  "value_tier": "high",
   "backlogged": false
  },
  {
@@ -31074,7 +31074,7 @@
    "web"
   ],
   "geo_restriction": [],
-  "value_tier": "low",
+  "value_tier": "high",
   "backlogged": false
  },
  {
@@ -31159,7 +31159,7 @@
   "geo_restriction": [
    "GLOBAL"
   ],
-  "value_tier": "low",
+  "value_tier": "high",
   "backlogged": false
  },
  {
@@ -31295,7 +31295,7 @@
   "geo_restriction": [
    "SG"
   ],
-  "value_tier": "low",
+  "value_tier": "mid",
   "backlogged": false
  },
  {
@@ -31331,7 +31331,7 @@
   "added": "2026-11-27",
   "kyc_level": "none",
   "utility": 0,
-  "value_tier": "low",
+  "value_tier": "mid",
   "backlogged": false
  },
  {
@@ -31376,7 +31376,7 @@
   "geo_restriction": [
    "GLOBAL"
   ],
-  "value_tier": "low",
+  "value_tier": "mid",
   "backlogged": false
  },
  {
@@ -31422,7 +31422,7 @@
   "geo_restriction": [
    "MY"
   ],
-  "value_tier": "low",
+  "value_tier": "mid",
   "backlogged": false
  },
  {
@@ -31467,7 +31467,7 @@
    "KZ"
   ],
   "utility": 0,
-  "value_tier": "low",
+  "value_tier": "mid",
   "backlogged": false
  },
  {
@@ -31510,7 +31510,7 @@
   "geo_restriction": [
    "KR"
   ],
-  "value_tier": "low",
+  "value_tier": "mid",
   "backlogged": false
  },
  {
@@ -31638,7 +31638,7 @@
    "SG"
   ],
   "utility": 0,
-  "value_tier": "low",
+  "value_tier": "mid",
   "backlogged": false
  },
  {
@@ -31674,7 +31674,7 @@
   "added_at": "2026-11-24T11:50:00+08:00",
   "kyc_level": "none",
   "utility": 0,
-  "value_tier": "low",
+  "value_tier": "mid",
   "backlogged": false
  },
  {
@@ -31773,7 +31773,7 @@
   "geo_restriction": [
    "KR"
   ],
-  "value_tier": "low",
+  "value_tier": "mid",
   "backlogged": false
  },
  {
@@ -31821,7 +31821,7 @@
   "geo_restriction": [
    "US"
   ],
-  "value_tier": "low",
+  "value_tier": "mid",
   "backlogged": false
  },
  {
@@ -31959,7 +31959,7 @@
   "geo_restriction": [
    "MY"
   ],
-  "value_tier": "low",
+  "value_tier": "mid",
   "backlogged": false
  },
  {
@@ -31994,7 +31994,7 @@
   "added": "2026-11-19",
   "kyc_level": "none",
   "utility": 0,
-  "value_tier": "low",
+  "value_tier": "mid",
   "backlogged": false
  },
  {
@@ -32030,7 +32030,7 @@
   "status": "expired",
   "kyc_level": "none",
   "utility": 0,
-  "value_tier": "low",
+  "value_tier": "mid",
   "backlogged": false
  },
  {
@@ -32092,7 +32092,7 @@
   "comm_note_en": "Japanese local number available on the voice plus data plan only; the eSIM is issued online but needs Japanese identity verification; no mainland China roaming, so keeping the line means buying a top-up periodically.",
   "comm_source": "Hapitas案件页与povo官方套餐页（2026-11-27）；180天不购买流量包会停用的规则见レクターのお得研究所（2026-11-20）转述官方FAQ",
   "comm_verified": "2026-11-27",
-  "value_tier": "low",
+  "value_tier": "mid",
   "backlogged": false
  },
  {
@@ -32137,7 +32137,7 @@
   "geo_restriction": [
    "MO"
   ],
-  "value_tier": "low",
+  "value_tier": "mid",
   "backlogged": false
  },
  {
@@ -32174,7 +32174,7 @@
   "kyc_level": "none",
   "utility": 0,
   "geo_restriction": [],
-  "value_tier": "low",
+  "value_tier": "mid",
   "backlogged": false
  },
  {
@@ -32221,7 +32221,7 @@
   "geo_restriction": [
    "JP"
   ],
-  "value_tier": "low",
+  "value_tier": "mid",
   "backlogged": false
  },
  {
@@ -32268,7 +32268,7 @@
   "geo_restriction": [
    "US"
   ],
-  "value_tier": "low",
+  "value_tier": "mid",
   "backlogged": false
  },
  {
@@ -32321,7 +32321,7 @@
    "TH",
    "VN"
   ],
-  "value_tier": "low",
+  "value_tier": "mid",
   "backlogged": false
  },
  {
@@ -32371,7 +32371,7 @@
   "geo_restriction": [
    "KR"
   ],
-  "value_tier": "low",
+  "value_tier": "mid",
   "backlogged": false
  },
  {
@@ -32485,7 +32485,7 @@
   "added_at": "2026-11-20T03:35:00+08:00",
   "kyc_level": "none",
   "utility": 0,
-  "value_tier": "low",
+  "value_tier": "mid",
   "backlogged": false
  },
  {
@@ -33673,7 +33673,7 @@
   "added_at": "2026-11-26T21:50:00+08:00",
   "kyc_level": "none",
   "utility": 0,
-  "value_tier": "low",
+  "value_tier": "mid",
   "backlogged": false
  },
  {
@@ -33751,7 +33751,7 @@
   "source_url": "https://cybernews.com/vpn-news/surfshark-black-friday-deal-2026-is-live-sale-88-off-3-extra-months/",
   "kyc_level": "none",
   "utility": 0,
-  "value_tier": "low",
+  "value_tier": "high",
   "backlogged": false
  },
  {
@@ -33824,7 +33824,7 @@
   "added_at": "2026-11-19T03:23:12+08:00",
   "kyc_level": "none",
   "utility": 0,
-  "value_tier": "low",
+  "value_tier": "high",
   "backlogged": false
  },
  {
@@ -33876,7 +33876,7 @@
    "-RU",
    "-AE"
   ],
-  "value_tier": "low",
+  "value_tier": "mid",
   "backlogged": false
  },
  {
@@ -33913,7 +33913,7 @@
   "added_at": "2026-11-21T06:38:00+08:00",
   "kyc_level": "none",
   "utility": 0,
-  "value_tier": "low",
+  "value_tier": "mid",
   "backlogged": false
  },
  {
@@ -33948,7 +33948,7 @@
   "added_at": "2026-11-27T09:58:00+08:00",
   "kyc_level": "none",
   "utility": 0,
-  "value_tier": "low",
+  "value_tier": "mid",
   "backlogged": false
  },
  {
@@ -33995,7 +33995,7 @@
   "geo_restriction": [
    "GLOBAL"
   ],
-  "value_tier": "low",
+  "value_tier": "mid",
   "backlogged": false
  },
  {
@@ -34210,7 +34210,7 @@
    "US"
   ],
   "cn_usable": false,
-  "value_tier": "low",
+  "value_tier": "high",
   "backlogged": false
  },
  {
@@ -34256,7 +34256,7 @@
    "GLOBAL"
   ],
   "cn_usable": true,
-  "value_tier": "low",
+  "value_tier": "mid",
   "backlogged": false
  },
  {
@@ -34317,7 +34317,7 @@
    "KR"
   ],
   "cn_usable": false,
-  "value_tier": "low",
+  "value_tier": "high",
   "backlogged": false
  },
  {
@@ -34358,7 +34358,7 @@
   "geo_restriction": [
    "GB"
   ],
-  "value_tier": "low",
+  "value_tier": "high",
   "backlogged": false
  },
  {
@@ -34405,7 +34405,7 @@
   "geo_restriction": [
    "GLOBAL"
   ],
-  "value_tier": "low",
+  "value_tier": "high",
   "backlogged": false
  },
  {
@@ -34447,7 +34447,7 @@
    "GLOBAL"
   ],
   "utility": 0,
-  "value_tier": "low",
+  "value_tier": "mid",
   "backlogged": false
  },
  {
@@ -34491,7 +34491,7 @@
   "geo_restriction": [
    "GLOBAL"
   ],
-  "value_tier": "low",
+  "value_tier": "mid",
   "backlogged": false
  },
  {
@@ -34539,7 +34539,7 @@
    "GLOBAL"
   ],
   "cn_usable": false,
-  "value_tier": "low",
+  "value_tier": "mid",
   "backlogged": false
  },
  {
@@ -34574,7 +34574,7 @@
   "added": "2026-11-19",
   "kyc_level": "none",
   "utility": 0,
-  "value_tier": "low",
+  "value_tier": "mid",
   "backlogged": false
  },
  {
@@ -34931,7 +34931,7 @@
   ],
   "vowifi": "n/a",
   "cn_usable": false,
-  "value_tier": "low",
+  "value_tier": "mid",
   "backlogged": false
  },
  {
@@ -35140,7 +35140,7 @@
   ],
   "kyc_note": "需美国企业主体与十州之一的企业地址",
   "utility": 0,
-  "value_tier": "low",
+  "value_tier": "high",
   "backlogged": false
  },
  {
@@ -35184,7 +35184,7 @@
   "added_at": "2026-11-22T14:14:05+08:00",
   "added": "2026-11-22",
   "dedup_key": "qantas|bank|au|amex-ultimate-75k",
-  "value_tier": "low",
+  "value_tier": "high",
   "backlogged": false
  },
  {
@@ -35269,7 +35269,7 @@
    "GLOBAL"
   ],
   "cn_usable": true,
-  "value_tier": "low",
+  "value_tier": "mid",
   "backlogged": false
  },
  {
@@ -35390,7 +35390,7 @@
   "geo_restriction": [
    "US"
   ],
-  "value_tier": "low",
+  "value_tier": "high",
   "backlogged": false
  },
  {
@@ -35515,7 +35515,7 @@
    "JP"
   ],
   "cn_usable": false,
-  "value_tier": "low",
+  "value_tier": "high",
   "backlogged": false
  },
  {
@@ -35599,7 +35599,7 @@
   "last_verified": "2026-12-02",
   "added": "2026-12-02",
   "added_at": "2026-12-02T13:33:08+08:00",
-  "value_tier": "low",
+  "value_tier": "high",
   "backlogged": false
  },
  {
@@ -35709,7 +35709,7 @@
    "KR"
   ],
   "cn_usable": false,
-  "value_tier": "low",
+  "value_tier": "mid",
   "backlogged": false
  },
  {
@@ -35755,7 +35755,7 @@
   "dedup_key": "unhackme|software|de|full-version-free",
   "added_at": "2026-12-06T16:20:00+08:00",
   "status": "expired",
-  "value_tier": "low",
+  "value_tier": "mid",
   "backlogged": false
  },
  {

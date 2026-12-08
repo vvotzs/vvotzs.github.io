@@ -8,7 +8,7 @@ brand: TypingMind
 value: ≈$118.80（$198→$79.20，一次买断含免费更新）
 value_num: 119
 cost: 需要充值
-value_tier: low
+value_tier: high
 utility: false
 backlogged: false
 highlight: 官方码BLACKFRIDAY2026把Premium终身版从$198打到$79.20，一次购买永久用、含后续更新与14天退款保证；多模型并行、项目文件夹、Artifacts/Canvas、无限插件与MCP全解锁

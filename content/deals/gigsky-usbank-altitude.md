@@ -8,7 +8,7 @@ brand: U.S. Bank
 value: 5GB（已结束）
 value_num: 30
 cost: 需要邀请条件
-value_tier: low
+value_tier: mid
 utility: false
 backlogged: false
 highlight: Altitude Connect 可反复领的5GB／15天 GigSky 权益已于2026-11-30截止；12/1起与普通Visa Signature一样只给一次性1GB／15天，11/30前已领的5GB券仍可在365天内激活

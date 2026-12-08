@@ -8,7 +8,7 @@ brand: LINEMO
 value: 最高¥20,000 PayPay（≈$130），事务手续费3,850円全免
 value_num: 130
 cost: 需要交易量
-value_tier: low
+value_tier: high
 utility: true
 backlogged: false
 highlight: 官网标准特典 MNP ベストプランV PayPay ¥12,000（新号码¥6,000），本期再加限定¥8,000，ベストプランV合计最高2万円；契约事务手续费3,850円同期限定0円，eSIM/物理SIM都能选

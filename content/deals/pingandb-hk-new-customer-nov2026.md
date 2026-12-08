@@ -8,7 +8,7 @@ brand: 平安数字银行（PingAnDB）
 value: 约 HK$1,515（≈$194）
 value_num: 194
 cost: 需要充值
-value_tier: low
+value_tier: high
 utility: false
 backlogged: false
 highlight: 全新客户用推荐码 NTB2026 开户并叙造 1 个月港元定存，首 HK$80,000 享 20% 年利率（首月利息约 HK$1,315）；11 月 30 日前再存入 HK$20,000 加送 HK$200

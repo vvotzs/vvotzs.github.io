@@ -8,7 +8,7 @@ brand: Kiro (AWS)
 value: 4,000 Kiro积分（≈$80，追加价≈$160）
 value_num: 80
 cost: 真正免费
-value_tier: low
+value_tier: mid
 utility: true
 backlogged: false
 highlight: AWS办的Kiroween 2026黑客松：报名选手可申请一次性4,000 Kiro积分，按Kiro自带积分$0.02/积分折算约$80、按追加积分$0.04/积分则值$160；12/1 12:00 PT前提交申请、12/4前兑换、积分用到12/31；需Devpost报名并通过Didit证件核验

@@ -8,7 +8,7 @@ brand: Visit Qatar
 value: QR150油券（约$41）+免费Vodafone eSIM
 value_num: 41
 cost: 真正免费
-value_tier: low
+value_tier: mid
 utility: false
 backlogged: false
 highlight: 官方写明挂非卡塔尔车牌自驾入境的访客登记后可得3张QR50的WOQOD油券（合计QR150）与一张Vodafone卡塔尔eSIM，激活说明发到登记邮箱

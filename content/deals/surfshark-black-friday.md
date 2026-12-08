@@ -8,7 +8,7 @@ brand: Surfshark
 value: $300
 value_num: 300
 cost: 需要充值
-value_tier: low
+value_tier: high
 utility: false
 backlogged: false
 highlight: One 套餐 88% off，含 VPN + 杀毒 + 泄露监控

@@ -8,7 +8,7 @@ brand: UnHackMe
 value: 完整版授权（UVP €24.95，无时间限制）
 value_num: 25
 cost: 真正免费
-value_tier: low
+value_tier: mid
 utility: false
 backlogged: false
 highlight: Snapfrog 软件圣诞日历 12/5 门：UnHackMe 完整版免费领，UVP €24.95，授权无时间限制、病毒库继续更新，官方只到 12/7

@@ -8,7 +8,7 @@ brand: povo2.0 (KDDI)
 value: 6,500円积分（扣330円流量包后净赚约6,170円）
 value_num: 40
 cost: 需要充值
-value_tier: low
+value_tier: mid
 utility: false
 backlogged: false
 highlight: KDDI的povo2.0零月租卡经Hapitas申请：新规激活eSIM并在当天起3天内买任一付费流量包（最便宜330円/24小时不限量），约90天后到账6,500积分，净赚约6,170円；申込填HAPITAS1GB另送1GB

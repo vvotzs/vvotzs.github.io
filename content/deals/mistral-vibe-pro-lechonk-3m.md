@@ -8,7 +8,7 @@ brand: Mistral AI
 value: 3 个月 Pro（约 $45）
 value_num: 45
 cost: 免费试用
-value_tier: low
+value_tier: mid
 utility: false
 backlogged: false
 highlight: Mistral 为推广 Vibe + Le Chonk（Mistral Large 4）限量放名额：欧洲开发者用码 LECHONK 兑换，前 3 个月 Vibe Pro 免费，含每月 API 额度

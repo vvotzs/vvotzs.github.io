@@ -8,7 +8,7 @@ brand: Citizens Bank
 value: 最高 $3,000（支票 $1,200 + 储蓄 $1,800）
 value_num: 3000
 cost: 需要交易量
-value_tier: low
+value_tier: high
 utility: false
 backlogged: false
 highlight: 同日开首个支票+新储蓄：每月一笔$1,000直存并用该账户借记卡加油即按实际加油额全额返（每月上限$50或$100，12个月最高$1,200）；储蓄单笔存入$40,000新资金再拿最高$1,800，$15,000–$39,999一档为$600

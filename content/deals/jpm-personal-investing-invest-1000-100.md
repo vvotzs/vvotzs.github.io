@@ -8,7 +8,7 @@ brand: J.P. Morgan Personal Investing
 value: £100（约 $130）
 value_num: 130
 cost: 需要充值
-value_tier: low
+value_tier: high
 utility: false
 backlogged: false
 highlight: 先在活动页登记，再用同一邮箱开户，单笔新投入 £1,000 到任一受管产品并持有满 6 个月，£100 现金在期满后 55 天内打入账户

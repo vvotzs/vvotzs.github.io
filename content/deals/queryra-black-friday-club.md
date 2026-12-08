@@ -8,7 +8,7 @@ brand: Queryra
 value: ≈$60（6个月Essential档，$9.99/月）
 value_num: 60
 cost: 真正免费
-value_tier: low
+value_tier: mid
 utility: false
 backlogged: false
 highlight: WordPress/WooCommerce的AI语义搜索插件：11/23–11/30在控制台Club页免费加入黑五俱乐部，随后6个月每月在现有档位之上多送1,000次AI搜索，等于Essential档（$9.99/月）白用半年，不用卡、不用码

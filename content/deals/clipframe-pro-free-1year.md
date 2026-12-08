@@ -8,7 +8,7 @@ brand: ClipFrame
 value: $89
 value_num: 89
 cost: 真正免费
-value_tier: low
+value_tier: mid
 utility: false
 backlogged: false
 highlight: 原价$89的AI切片工具送1年Pro：自动找高光、加字幕、竖屏重构、导出无水印，每月120分钟AI处理；1台Windows、非商用

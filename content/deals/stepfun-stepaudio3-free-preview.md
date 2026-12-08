@@ -8,7 +8,7 @@ brand: 阶跃星辰 StepFun
 value: 6 款语音 API 0 元（正式价 0.65 元/会话分钟起）
 value_num: 40
 cost: 真正免费
-value_tier: low
+value_tier: mid
 utility: false
 backlogged: false
 highlight: 实时双工语音、语音合成/音色复刻、音效生成、AI 音乐、语音识别全部 0 元，免绑卡免预充值，11/23 中午 12:00 起恢复计费

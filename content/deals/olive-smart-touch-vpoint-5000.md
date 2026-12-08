@@ -8,7 +8,7 @@ brand: 三井住友銀行
 value: 5,000日元V积分Pay（一般档≈$33；Gold 7,000／Platinum 10,000）
 value_num: 33
 cost: 需要交易量
-value_tier: low
+value_tier: mid
 utility: false
 backlogged: false
 highlight: 活动期内新办Oliveフレキシブルペイ（クレジットモード），在入会月+1个月末前用Apple/Google/Samsung Pay的手机Visa感应支付刷1次（金额不限），一般档送5,000円VポイントPayギフト；本档11/30截止

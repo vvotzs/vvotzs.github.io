@@ -8,7 +8,7 @@ brand: first direct
 value: £210 现金（≈$280）
 value_num: 280
 cost: 需要交易量
-value_tier: low
+value_tier: high
 utility: false
 backlogged: false
 highlight: 2026/9/14–12/2 之间开户可拿 £175 + £35：45 天内转户（2 个直扣或常设指令）、存入 £1,000、借记卡刷 5 笔、登录网银，次月 20 日到账

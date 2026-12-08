@@ -8,7 +8,7 @@ brand: TNAHosting
 value: $35/年（2TB存储）、$60/年（4TB）
 value_num: 35
 cost: 需要充值
-value_tier: low
+value_tier: mid
 utility: false
 backlogged: false
 highlight: 官网Storage VPS页实读：$35/年给1 vCPU／1GB／2TB盘／4TB月流量，$60/年给1 vCPU／2GB／4TB盘／8TB月流量，$109/年8TB、$139/年12TB；均含1 IPv4+IPv6、SolusVM 2面板、KVM整机

@@ -8,7 +8,7 @@ brand: Webull SG
 value: S$260 现金（约 $193）+ Webull 自有最高 S$1,888（NVIDIA 碎股+股票券）
 value_num: 193
 cost: 需要充值
-value_tier: low
+value_tier: high
 utility: false
 backlogged: false
 highlight: 11/30 前经 SingSaver 新开 Webull SG，单笔入金 S$10,000 留 90 天可选 S$260 现金、Galaxy Buds4 Pro+S$50 券或 Dyson 风扇（补 S$35），并叠加 Webull 自有按净入金的 NVIDIA 碎股

@@ -8,7 +8,7 @@ brand: AmBank Malaysia
 value: RM200（≈$48）或RM100（≈$24）
 value_num: 48
 cost: 需要交易量
-value_tier: low
+value_tier: mid
 utility: false
 backlogged: false
 highlight: 11/2–11/30经RinggitPlus申请AmBank马来西亚卡，12/30前批卡并激活，60天内刷满RM400（Visa Signature/Infinite等）得RM200的TNG钱包额、刷满RM200（白金卡等）得RM100；每第38名合格申请者另送iPad Air M4（最多2台）

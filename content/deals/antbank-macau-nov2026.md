@@ -8,7 +8,7 @@ brand: 螞蟻銀行（澳門）
 value: 约 HKD 280（≈$36）
 value_num: 36
 cost: 需要充值
-value_tier: low
+value_tier: mid
 utility: false
 backlogged: false
 highlight: 11 月内开通财富账户并净存入 3,000 港币领 2 股阿里巴巴（09988.HK）；资产达标保留 30 天再得 2 股小米（01810.HK），另有最高 HKD 150 交易抵扣

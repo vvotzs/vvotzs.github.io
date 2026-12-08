@@ -8,7 +8,7 @@ brand: Maya Mobile
 value: $27.99–$49.99（赠同款套餐）
 value_num: 28
 cost: 需要充值
-value_tier: low
+value_tier: mid
 utility: true
 backlogged: false
 highlight: 11/23–12/2在官网或App买14天（$27.99）或30天（$49.99）套餐，首张激活后邮箱发一张同款免费套餐码，下一趟旅行3个月内兑换使用；3天/7天套餐、转售渠道与其它折扣码不参加

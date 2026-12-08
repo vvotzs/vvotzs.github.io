@@ -8,7 +8,7 @@ brand: Virgin Red
 value: 75,000 Virgin Points
 value_num: 750
 cost: 需要交易量
-value_tier: low
+value_tier: high
 utility: false
 backlogged: false
 highlight: 12/1–12/7 用 Apply Now 链接开卡，90 天内刷满 $4,000 得 75,000 Virgin Points（平时是 60,000）；$99 年费，境外消费无手续费，积分 1–2 个账单周期到账
