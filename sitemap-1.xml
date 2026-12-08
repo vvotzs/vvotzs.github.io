@@ -238,10 +238,20 @@
   <url>
     <loc>https://bricksub.com/guides/deepseek-api-context-caching/</loc>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/guides/deepseek-api-context-caching/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/guides/deepseek-api-context-caching/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/guides/deepseek-api-context-caching/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/en/guides/deepseek-api-context-caching/"/>
     <lastmod>2026-12-08</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bricksub.com/en/guides/deepseek-api-context-caching/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/guides/deepseek-api-context-caching/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/guides/deepseek-api-context-caching/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/en/guides/deepseek-api-context-caching/"/>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
   </url>
   <url>
     <loc>https://bricksub.com/guides/travelgoogoo-visa-free-esim-check-data-balance/</loc>
