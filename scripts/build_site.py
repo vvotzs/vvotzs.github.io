@@ -1075,6 +1075,30 @@ _NOGA_INLINE = (
 )
 
 
+# 2026-12-08 AdSense「防广告屏蔽恢复」（Ad blocking recovery）标签：AdSense 后台
+# Privacy & messaging → Ad blocking recovery 当天已发布（Published，pub-6092071115962598），
+# 后台给出的两段标签原样放在这里，跟着 adsense_head() 进每个挂广告的页面 <head> 末尾。
+#   ① fundingchoicesmessages …/i/pub-…?ers=1  防屏蔽消息主体
+#   ② signalGooglefcPresent                  给广告 iframe 的「本页有恢复脚本」信号
+# 与 AdSense loader 同一道 noga 门控：?noga=1（或 localStorage noga=1）时两段都不加载、
+# iframe 也不插——站长调试流量绝不能触发防屏蔽检测。第①段原本是静态 <script src>，
+# 为了能门控改成同一写法（内联判 __dhNoGA 后动态插入 <script async>），src 与参数不变。
+# CSP 2026-12-08 已放行 fundingchoicesmessages.google.com（script-src / connect-src /
+# frame-src），内联段走 script-src 的 'unsafe-inline'。
+# 后台另有一段更长的「error protection」可选标签，本站暂不装（主标签才是功能本体）。
+_ADBLOCK_RECOVERY = (
+    "<script>if(!window.__dhNoGA){var fcs=document.createElement(\"script\");fcs.async=true;"
+    "fcs.src=\"https://fundingchoicesmessages.google.com/i/pub-6092071115962598?ers=1\";"
+    "document.head.appendChild(fcs);}</script>\n"
+    "<script>if(!window.__dhNoGA){(function() {function signalGooglefcPresent() {"
+    "if (!window.frames['googlefcPresent']) {if (document.body) {const iframe = "
+    "document.createElement('iframe'); iframe.style = 'width: 0; height: 0; border: none; "
+    "z-index: -1000; left: -1000px; top: -1000px;'; iframe.style.display = 'none'; "
+    "iframe.name = 'googlefcPresent'; document.body.appendChild(iframe);} else "
+    "{setTimeout(signalGooglefcPresent, 0);}}}signalGooglefcPresent();})();}</script>"
+)
+
+
 def adsense_head() -> str:
     return (
         "<script>" + _NOGA_INLINE +
@@ -1085,6 +1109,7 @@ def adsense_head() -> str:
         "<script>if(!window.__dhNoGA){var s=document.createElement(\"script\");s.async=true;"
         "s.src=\"https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6092071115962598\";"
         "s.crossOrigin=\"anonymous\";document.head.appendChild(s);}</script>"
+        "\n" + _ADBLOCK_RECOVERY
     )
 
 
