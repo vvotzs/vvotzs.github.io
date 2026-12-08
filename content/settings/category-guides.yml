@@ -21,6 +21,7 @@ bank:
   - topcashback-missing-cashback-claim
 ai:
   - free-ai-api-credits
+  - deepseek-api-context-caching
   - opencode-free-models
   - google-ai-plan-api-credits
   - ai-startup-credits
