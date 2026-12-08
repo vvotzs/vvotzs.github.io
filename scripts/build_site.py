@@ -781,6 +781,10 @@ CSS_CONSENT = ROOT / "assets" / "css" / "consent.min.css"
 # 只给指南工具页与 eSIM 详情页用，不碰 style.css / detail.css。
 ESIMQR_CSS_SRC = ROOT / "assets" / "css" / "esim-qr.css"
 ESIMQR_CSS_MIN = ROOT / "assets" / "css" / "esim-qr.min.css"
+# 指南目录小标折叠（2026-12-08）：同样单独一份，只挂指南页 —— style.css / detail.css 不动，
+# 其它页面 ?v= 与产物逐字节不变。源码 assets/css/gd-toc.css。
+GDTOC_CSS_SRC = ROOT / "assets" / "css" / "gd-toc.css"
+GDTOC_CSS_MIN = ROOT / "assets" / "css" / "gd-toc.min.css"
 JS_SRC = ROOT / "assets" / "js" / "app.js"
 JS_MIN = ROOT / "assets" / "js" / "app.min.js"
 JS_AUX_DIR = ROOT / "assets" / "js"
@@ -1218,6 +1222,12 @@ def build_assets() -> None:
         ESIMQR_CSS_MIN.write_text(eq_min, encoding="utf-8")
         print(f"  工具样式：esim-qr.css {len(ESIMQR_CSS_SRC.read_bytes()) / 1024:.1f} KB → "
               f"esim-qr.min.css {len(eq_min.encode()) / 1024:.1f} KB（只挂在工具指南与 eSIM 详情页）")
+    # 指南目录折叠样式：同样单独压一份，只有指南页引用（style.css 不动，别的页面 ?v= 不变）
+    if GDTOC_CSS_SRC.exists():
+        gt_min = _css_minify(GDTOC_CSS_SRC.read_text(encoding="utf-8"))
+        GDTOC_CSS_MIN.write_text(gt_min, encoding="utf-8")
+        print(f"  目录样式：gd-toc.css {len(GDTOC_CSS_SRC.read_bytes()) / 1024:.1f} KB → "
+              f"gd-toc.min.css {len(gt_min.encode()) / 1024:.1f} KB（只挂在指南页）")
     print(f"  样式：style.css {raw / 1024:.1f} KB → style.min.css {pub_b / 1024:.1f} KB"
           f" + detail.min.css {det_b / 1024:.1f} KB（详情/分类/合规页才加载）"
           f" + consent.min.css {len(con_min.encode()) / 1024:.1f} KB"
@@ -7055,12 +7065,18 @@ def gd_date_label(iso: str, is_en: bool) -> str:
 
 
 def gi_ordered(lang: str) -> list[str]:
-    """合集页的指南顺序：首发日期倒序，同一天后加的在前（与 render_guides_index_page 原逻辑一致）。"""
+    """合集页的指南顺序：首发日期倒序，同一天后加的在前。
+
+    2026-12-08 站长（「修」）：同一天里原来是 GUIDE_SLUGS 索引小的在前，当天先写的（DeepSeek
+    缓存）反而压过后面新写的，最新那篇被挤到第三。现在同一天按 GUIDE_SLUGS 索引倒序——md 新文章
+    的读入顺序就是「后加的在后」，倒序即「后加的在前」；原 30 篇本来就是索引倒序，口径不变、
+    历史排序不动。
+    """
     order = {s: n for n, s in enumerate(GUIDE_SLUGS)}
     md = set(md_guide_slugs(GUIDE_ORDER))  # 不在 GUIDE_ORDER 里的新文章：同日内排在原 30 篇前面
     return sorted(
         (s for s in GUIDE_SLUGS if guide_in(s, lang)),
-        key=lambda s: (gd_published(s), s in md, -order[s] if s in md else order[s]),
+        key=lambda s: (gd_published(s), s in md, order[s]),
         reverse=True,
     )
 
@@ -7294,21 +7310,59 @@ def gi_filter_parts(lang: str) -> tuple[str, str]:
     return nav, js
 
 
+# 目录折叠脚本（内联在目录后，不单独发请求）：
+# 首屏 HTML 就是全展开的完整目录 —— 没 JS 时所有小标都在、所有链接都能点；
+# 脚本跑起来才把「带小标的大节」变成展开/收起按钮（role=button + aria-expanded），
+# 小标默认收起。点「N 小标」那枚计数胶囊＝全部展开 / 全部收起（只在手机显示）。
+GD_TOC_JS = (
+    "<script>(function(){var d=document.getElementById('gd-toc');if(!d)return;"
+    "if(window.matchMedia&&matchMedia('(min-width: 769px)').matches)d.open=true;"
+    "var gs=d.querySelectorAll('.gd-toc-g');"
+    "function sub(g){return g.getElementsByTagName('ol')[0];}"
+    "function set(g,o){var s=sub(g),a=g.getElementsByTagName('a')[0];if(!s||!a)return;"
+    "s.hidden=!o;a.setAttribute('aria-expanded',o?'true':'false');}"
+    "function all(o){for(var i=0;i<gs.length;i++)set(gs[i],o);}"
+    "d.className+=' is-js';"
+    "for(var i=0;i<gs.length;i++){var a=gs[i].getElementsByTagName('a')[0],s=sub(gs[i]);set(gs[i],false);"
+    "if(a){a.setAttribute('role','button');if(s&&s.id)a.setAttribute('aria-controls',s.id);}}"
+    "d.addEventListener('click',function(ev){var t=ev.target;if(!t||!t.closest)return;"
+    "if(t.closest('.gd-toc-sub'))return;"  # 子项仍是普通跳转链接
+    "if(t.closest('.gd-toc-g')&&t.closest('.gd-toc-r')){ev.preventDefault();"
+    "var g=t.closest('.gd-toc-g'),s=sub(g);set(g,!!(s&&s.hidden));return;}"
+    "if(t.closest('.gd-toc-nm')&&d.open){var any=false;"
+    "for(var j=0;j<gs.length;j++){var s2=sub(gs[j]);if(s2&&!s2.hidden)any=true;}"
+    "all(!any);ev.preventDefault();}},false);"
+    "var h=location.hash?location.hash.slice(1):'';"
+    "if(h){var a2=null;try{a2=d.querySelector('a[href=\"#'+h+'\"]');}catch(e){}"
+    "var p=a2&&a2.closest?a2.closest('.gd-toc-g'):null;"
+    "if(p){d.open=true;set(p,true);}}"
+    "})();</script>"
+)
+
+
 def gd_toc_html(aria: str, jump_items: list, is_en: bool) -> str:
     """「本文目录」：<details>，手机默认收起（summary 写节数），桌面由紧随其后的脚本展开。
 
     2026-12-05 审计：手机端目录只列正文各节；常见问题 / 提醒 / 站内相关 / 来源（jump_items 第 3 项
-    为 "x"）带 .gd-toc-x，手机隐藏，节数也分手机 / 桌面两份。"""
+    为 "x"）带 .gd-toc-x，手机隐藏，节数也分手机 / 桌面两份。
+    2026-12-08 站长（Wise 样板截图：「太长了不能折叠吗」）：大节下的小标默认折叠、点大节展开收起。
+    分部件：<span class="gd-toc-r"> 里是大节链接 + 折叠箭头（箭头只有 JS 跑起来才显示，见 GD_TOC_JS）；
+    <ol class="gd-toc-sub"> 是原来的小标清单，编号仍由 CSS 计数器出（2.1 / 2.2）。"""
+
     def one(it, sub: bool = False) -> str:
         href = f'<a href="#{e(it[0])}">{e(it[1])}</a>'
         kids = it[3] if len(it) > 3 else ()
-        inner = href
-        if kids:
-            inner += '<ol class="gd-toc-sub">' + "".join(
-                f'<li><a href="#{e(k[0])}">{e(k[1])}</a></li>' for k in kids
-            ) + "</ol>"
-        cls = ' class="gd-toc-x"' if (not sub and len(it) > 2 and it[2] == "x") else ""
-        return f"<li{cls}>{inner}</li>"
+        x = ' gd-toc-x' if (not sub and len(it) > 2 and it[2] == "x") else ""
+        if not kids:
+            return f'<li class="{x.strip()}">{href}</li>' if x else f"<li>{href}</li>"
+        sid = f"gd-toc-sub-{e(it[0])}"
+        lis = "".join(f'<li><a href="#{e(k[0])}">{e(k[1])}</a></li>' for k in kids)
+        return (
+            f'<li class="gd-toc-g{x}">'
+            f'<span class="gd-toc-r">{href}<span class="gd-toc-tg" aria-hidden="true">'
+            f'{icon("chevron", "gd-toc-tg-i")}</span></span>'
+            f'<ol class="gd-toc-sub" id="{sid}">{lis}</ol></li>'
+        )
 
     lis = "".join(one(it) for it in jump_items)
 
@@ -7332,8 +7386,7 @@ def gd_toc_html(aria: str, jump_items: list, is_en: bool) -> str:
         f'<details class="gd-toc{" has-x" if n_body != n else ""}" id="gd-toc"><summary class="gd-toc-k">'
         f'<span>{e(ui("gd_toc"))}</span>{n_html}</summary>'
         f'<nav aria-label="{e(aria)}"><ol>{lis}</ol></nav></details>'
-        "<script>(function(){var d=document.getElementById('gd-toc');"
-        "if(d&&window.matchMedia&&matchMedia('(min-width: 769px)').matches)d.open=true;})();</script>"
+        + GD_TOC_JS
     )
 
 
@@ -7769,6 +7822,15 @@ ESIMQR_JS = (
 def esimqr_head() -> str:
     """工具页 / eSIM 详情页 <head> 里的样式行（其它页面不输出，保持逐字节一致）。"""
     return ESIMQR_CSS.format(ver=asset_ver("assets/css/esim-qr.min.css"))
+
+
+# 指南目录折叠样式：只给指南页的 <head> 加一行（其它页面不输出，保持逐字节一致）。
+GD_TOC_CSS_LINK = '<link rel="stylesheet" href="/assets/css/gd-toc.min.css?v={ver}">'
+
+
+def gd_toc_head() -> str:
+    """指南页 <head> 里的目录折叠样式行（2026-12-08 小标折叠）。"""
+    return GD_TOC_CSS_LINK.format(ver=asset_ver("assets/css/gd-toc.min.css"))
 
 
 def esimqr_scripts() -> str:
@@ -8310,6 +8372,7 @@ def render_prose_guide_page(guide: dict, deals_by_id: dict, en_map: dict, today,
 <link rel="stylesheet" href="/assets/css/detail.min.css?v={asset_ver('assets/css/detail.min.css')}">
 {consent_css_link()}
 {esimqr_head() if has_tool else ""}
+{gd_toc_head()}
 
 <script type="application/ld+json">
 {ld}
@@ -9441,7 +9504,7 @@ _STAGE_DIRS = (
 _STAGE_FILES = (
     "index.html", "404.html",
     "assets/css/style.min.css", "assets/css/detail.min.css", "assets/css/consent.min.css",
-    "assets/css/esim-qr.min.css",
+    "assets/css/esim-qr.min.css", "assets/css/gd-toc.min.css",
     "assets/js/app.min.js", "assets/js/copy.min.js", "assets/js/votes.min.js",
     "assets/js/jump.min.js", "assets/js/consent.min.js",
     "assets/js/qrcode.min.js", "assets/js/esim-qr.min.js",
