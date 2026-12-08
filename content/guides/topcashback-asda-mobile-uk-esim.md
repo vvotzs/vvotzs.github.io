@@ -27,14 +27,20 @@ body_en: |
 
   ## The short answer: pay £5, get £14 back
 
-  - **What you pay**: £5 is the one-month 3GB plan, with unlimited calls and texts and no contract. Choose eSIM at checkout and download the QR code from the online account.
-  - **What comes back**: TopCashback UK's Confused.com Sim Only page shows £14 for a SIM purchase; the figure moves with each campaign, so check it again before ordering.
-  - **Net result**: About £9 (£14 minus £5), provided the cashback tracks and is approved. If it doesn't, you still have a month of 3GB and a working UK number for £5.
+  - **What you pay**: £5 is the one-month 3GB plan, with unlimited calls and texts and no contract. Choose eSIM at checkout and download the QR code from the online account. See Step 3.
+  - **What comes back**: TopCashback UK's Confused.com Sim Only page shows £14 for a SIM purchase; the figure moves with each campaign, so check it again before ordering. See Step 1.
+  - **Net result**: About £9 (£14 minus £5), provided the cashback tracks and is approved. If it doesn't, you still have a month of 3GB and a working UK number for £5. See Step 5.
   - **Who it suits**: Anyone who wants a long-lived UK number for texts and a little data, or needs a UK number for sign-ups without a monthly bill. Cashback alone isn't a reason to order if the line is useless to you.
 
-  ## Step one: clean browser, then join the UK site
+  ## Step 1: turn off blockers, open a clean window, then join the UK site
 
-  TopCashback records that an order came from it through cookies and redirects. Ad blockers, Brave Shields and some privacy extensions break that chain, and claims afterwards are painful. Switch blockers off, or use a clean incognito window and stay in it.
+  ### Why you can't order with blockers on
+
+  TopCashback records that an order came from it through cookies and redirects. Ad blockers, Brave Shields and some privacy extensions break that chain, and claims afterwards are painful.
+
+  Switch blockers off, or use a clean incognito window and stay in it.
+
+  ### Register and check the merchant page still shows £14
 
   1. Register the UK account through an invite link, confirm the email and check the Earnings page exists.
   2. Search Confused.com Sim Only and confirm the merchant page still shows £14 for a SIM purchase. If it doesn't, don't order yet.
@@ -45,9 +51,11 @@ body_en: |
   > [!NOTE]
   > **Don't close the page or switch devices**: Once you leave TopCashback for Confused.com, choose the plan, reach ASDA and check out in the same chain. Closing the page, switching browsers or devices, or doing something else first can detach the final order from the cashback link.
 
-  ## Step two: Confused.com Sim Only → Asda £5/3GB
+  ## Step 2: Confused.com Sim Only → Asda £5/3GB
 
-  Keep the order: merchant page → Get £14 Cashback → Compare SIM only deals → Asda Mobile → Buy now.
+  ### Keep the order
+
+  From the merchant page to the ASDA checkout is one chain: merchant page → Get £14 Cashback → Compare SIM only deals → Asda Mobile → Buy now.
 
   1. Search Confused.com Sim Only on TopCashback, open the merchant page and press Get £14 Cashback (the page says SIM Purchase).
   2. On the comparison page choose Compare SIM only deals, filter to one month/30 days and 3GB, and find Asda Mobile's £5 3GB one-month plan.
@@ -57,7 +65,7 @@ body_en: |
   > [!WARNING]
   > **Results vary by postcode**: Confused.com's SIM only results vary with postcode, stock and campaigns, so the Asda £5/3GB plan isn't guaranteed to appear. Try another real UK postcode; if it still isn't there, wait for the next round rather than buying a different tier.
 
-  ## Step three: pick eSIM, then take the QR code from the account
+  ## Step 3: pick eSIM, then take the QR code from the account
 
   Asda Mobile's one-month PAYG plan now offers eSIM at checkout (on 6 December 2026 the basket showed both Physical SIM and eSIM), so there's no post to wait for. The option opens and closes intermittently; the checkout page is the final word.
 
@@ -68,7 +76,7 @@ body_en: |
   > [!NOTE]
   > **Wi-Fi Calling isn't instant**: Asda Mobile says Wi-Fi Calling is free for all customers, but new customers can use it seven days after activation. Switch it on in settings and wait for the carrier label.
 
-  ## Step four: stop auto-renewal and keep the line on the 180-day rule
+  ## Step 4: stop auto-renewal and keep the line on the 180-day rule
 
   £5 buys one month; if you only want the number, switch the Recurring bundle off so it doesn't charge monthly.
 
@@ -77,7 +85,7 @@ body_en: |
   3. After 180 days of no activity the line is restricted (inbound calls and texts still work, outbound doesn't); another 90 days and the number and credit are gone. Don't tie an important account to this number alone.
   4. In China the line roams in World Group 1: data £1.00/MB, incoming calls £1.40/min, texts £0.20 each. Turn data roaming off and use it only for inbound texts or with Wi-Fi Calling.
 
-  ## Step five: tracking, the 90-day check and the 100-day claim
+  ## Step 5: tracking, the 90-day check and the 100-day claim
 
   1. Check Earnings on TopCashback to see the order track; community reports usually see it within a day, sometimes longer.
   2. It then sits at pending: the merchant terms give a 90-day validation period before it can become payable.
@@ -112,14 +120,20 @@ body_en: |
 
 ## 先说结论：付 £5，返 £14，净约 £9
 
-- **这一单要付多少**：£5 是 Asda Mobile 3GB/1 个月的套餐价，含无限通话与短信、无合约；结算时选 eSIM，二维码在在线账户里下载。
-- **能返多少**：TopCashback 英区 Confused.com Sim Only 商家页写 SIM Purchase £14；金额会随档期调整，下单前再看一眼商家页。
-- **净收益**：约 £9（£14 − £5），前提是返现追踪并被批准。没追踪上就是 £5 买了一个月 3GB，号码本身仍然能用。
+- **这一单要付多少**：£5 是 Asda Mobile 3GB/1 个月的套餐价，含无限通话与短信、无合约；结算时选 eSIM，二维码在在线账户里下载。见「第三步」。
+- **能返多少**：TopCashback 英区 Confused.com Sim Only 商家页写 SIM Purchase £14；金额会随档期调整，下单前再看一眼商家页。见「第一步」。
+- **净收益**：约 £9（£14 − £5），前提是返现追踪并被批准。没追踪上就是 £5 买了一个月 3GB，号码本身仍然能用。见「第五步」。
 - **适合谁**：想要一个长期英国号收短信、偶尔用一点流量的人；也适合需要英国号码注册服务、但不想每月付月租的人。只要返现、不用号码并不划算。
 
-## 第一步：关拦截、开无痕、注册英区
+## 第一步：关拦截、开无痕，再注册英区
 
-TopCashback 靠 Cookie 和跳转记住「这笔单是我带来的」。广告拦截、Brave Shields、部分隐私扩展会把这段链路掐断，之后再申诉很麻烦。先关掉所有拦截插件，或开一个干净的无痕窗口，全程别换窗口。
+### 为什么不能开着拦截下单
+
+TopCashback 靠 Cookie 和跳转记住「这笔单是我带来的」。广告拦截、Brave Shields、部分隐私扩展会把这段链路掐断，之后再申诉很麻烦。
+
+先关掉所有拦截插件，或开一个干净的无痕窗口，全程别换窗口。
+
+### 注册并确认商家页有 £14
 
 1. 用邀请链接注册英区账号：邮箱、密码、验证邮箱，登录后确认能看到 Earnings 页。
 2. 搜 Confused.com Sim Only，确认商家页还挂着 £14 的 SIM Purchase 返现；看不到就先别下单。
@@ -132,19 +146,21 @@ TopCashback 靠 Cookie 和跳转记住「这笔单是我带来的」。广告拦
 
 ## 第二步：Confused.com Sim Only → ASDA Mobile £5/3GB
 
-顺序别乱：TCB 商家页 → Get £14 Cashback → Compare SIM only deals → ASDA Mobile → Buy now。
+### 顺序别乱
+
+从 TCB 商家页到 ASDA 结算是一条链路：商家页 → Get £14 Cashback → Compare SIM only deals → ASDA Mobile → Buy now。
 
 1. 在 TCB 搜 Confused.com Sim Only，进商家页点 Get £14 Cashback（页面写 SIM Purchase）。
-2. 在比价页选 Compare SIM only deals，按 1 个月/30 天、3GB 筛，找到 ASDA Mobile 的£5、3GB、1 个月档。
+2. 在比价页选 Compare SIM only deals，按 1 个月/30 天、3GB 筛，找到 ASDA Mobile 的 £5、3GB、1 个月档。
 3. 点 Buy now 进 ASDA Mobile 结算；如果结果里没有 £5/3GB 这一档，先停下，不要拿别的套餐凑单——返现资格按这一单算。
 4. 结算时在 SIM 类型里选 eSIM（不是 Physical SIM），填英国邮编与地址，用英国地址登记的 Visa/Mastercard 付款 £5。
 
 > [!WARNING]
 > **比价结果按邮编浮动**：Confused.com 的 SIM only 结果会按邮编、库存与活动变化，ASDA Mobile 的 £5/3GB 不保证每次都在列表里。看不到就换一个真实英国邮编再试，仍没有就等下一轮，不要买别的档位。
 
-## 第三步：结算选 eSIM，二维码在在线账户
+## 第三步：结算选 eSIM，二维码在账户里
 
-Asda Mobile 的 1 个月 PAYG 套餐现在可以在结算时选 eSIM（2026-12-06 实测购物车同时给出Physical SIM 与 eSIM），不用等实体卡邮寄。这个选项时开时关，最终以结算页有没有 eSIM 为准。
+Asda Mobile 的 1 个月 PAYG 套餐现在可以在结算时选 eSIM（2026-12-06 实测购物车同时给出 Physical SIM 与 eSIM），不用等实体卡邮寄。这个选项时开时关，最终以结算页有没有 eSIM 为准。
 
 1. 付款成功后登录 Asda Mobile 在线账户（My Account），在订单/激活入口找到 eSIM 二维码。
 2. 用手机设置里的「添加 eSIM」扫码安装；二维码只能扫一次，先确认手机支持 eSIM。

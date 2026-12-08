@@ -27,13 +27,19 @@ body_en: |
 
   ## The short answer: get the TxID, then check the chain
 
-  - **Why**: The receiver credits a deposit only after the minimum confirmations it sets, which differ by coin and network. A missing memo or tag, an unsupported network, an amount under the minimum or wallet maintenance can also stop it.
-  - **Do first**: Copy the TxID from the sender's withdrawal history and look up its status, confirmations and receiving address on that network's block explorer.
-  - **Who to contact**: If it failed on chain, contact the sender. If it succeeded but wasn't credited, contact the receiver and use its deposit recovery process.
+  - **Why**: The receiver credits a deposit only after the minimum confirmations it sets, which differ by coin and network. A missing memo or tag, an unsupported network, an amount under the minimum or wallet maintenance can also stop it. See Steps 3 to 5.
+  - **Do first**: Copy the TxID from the sender's withdrawal history and look up its status, confirmations and receiving address on that network's block explorer. See Steps 1 and 2.
+  - **Who to contact**: If it failed on chain, contact the sender. If it succeeded but wasn't credited, contact the receiver and use its deposit recovery process. See the FAQ.
 
   ## Step 1: find the TxID on the sending platform
 
-  A TxID, or transaction hash, is the unique ID of each on-chain transaction; it shows the sending and receiving addresses, amount, time and confirmations. Binance and Kraken both say to get the TxID from the platform you withdrew from when a deposit hasn't arrived.
+  ### What a TxID is
+
+  A TxID, or transaction hash, is the unique ID of each on-chain transaction; it shows the sending and receiving addresses, amount, time and confirmations.
+
+  Binance and Kraken both say to get the TxID from the platform you withdrew from when a deposit hasn't arrived.
+
+  ### Where to find it on three platforms
 
   - **Binance**: Assets > Overview > Transaction History, open the record and follow the TxID link to the network's explorer (Etherscan for ERC20, BscScan for BEP20).
   - **Kraken**: In Kraken Pro, Portfolio > Spot, open the entry under Funding transactions and copy the TxID from the pop-up.
@@ -54,7 +60,9 @@ body_en: |
 
   ## Step 3: are there enough confirmations?
 
-  Confirmations are the blocks added after the one holding your transaction. Each platform sets its own minimum for safety, and the numbers differ and change. For pace, Ethereum has a 12-second slot with normally one block per slot (ethereum.org); Bitcoin retargets difficulty so 2,016 blocks take about two weeks, about 10 minutes a block on average (Bitcoin developer docs).
+  Confirmations are the blocks added after the one holding your transaction. Each platform sets its own minimum for safety, and the numbers differ and change.
+
+  For pace, Ethereum has a 12-second slot with normally one block per slot (ethereum.org); Bitcoin retargets difficulty so 2,016 blocks take about two weeks, about 10 minutes a block on average (Bitcoin developer docs).
 
   - **Binance (FAQ updated 19 Dec 2025)**: Its BTC example: the network minimum is 1 confirmation, but Binance requires at least 2 before unlocking the deposit; other coins are shown on the deposit page. An unconfirmed deposit can also affect withdrawals and internal transfers.
   - **Kraken (processing times updated 22 Oct 2026)**: Bitcoin (BTC) 3 confirmations; Litecoin (LTC) 12; TRON (TRX) and USDT on Tron 20 each; Solana and XRP are listed as N/A. The full list is on Kraken's page.
@@ -64,9 +72,17 @@ body_en: |
 
   ## Step 4: is the memo or tag right for coins that need one?
 
-  - **Why it's needed**: Coinbase explains that exchanges share one address across customers and use the memo or destination tag to route deposits. Leaving it out or getting it wrong can delay funds or lose them. XRP uses a tag; XLM, ATOM, EOS, STX and others use a memo; Binance also lists TON.
-  - **Binance: missing or wrong memo**: It won't be credited; apply through Unknown Memo/Tag Recovery with the coin, amount and TxID. Recovered funds go back only to the source address. If you entered the wrong address or memo when withdrawing elsewhere, Binance can't help; contact the sending platform.
-  - **Coinbase and Kraken**: Coinbase: if you used the wrong tag depositing, contact support with the transaction hash and it may be recoverable; if you left it out sending from Coinbase, Coinbase can't retrieve it, so contact the receiver. Kraken: XRP, XLM, STX and EOS deposits need the tag or memo.
+  ### Why it's needed
+
+  Coinbase explains that exchanges share one address across customers and use the memo or destination tag to route deposits. Leaving it out or getting it wrong can delay funds or lose them.
+
+  XRP uses a tag; XLM, ATOM, EOS, STX and others use a memo; Binance also lists TON.
+
+  ### What to do when it's missing or wrong
+
+  - **Missing or wrong on Binance**: It won't be credited; apply through Unknown Memo/Tag Recovery with the coin, amount and TxID. Recovered funds go back only to the source address. If you entered the wrong address or memo when withdrawing elsewhere, Binance can't help; contact the sending platform.
+  - **Coinbase**: If you used the wrong tag depositing, contact support with the transaction hash and it may be recoverable; if you left it out sending from Coinbase, Coinbase can't retrieve it, so contact the receiver.
+  - **Kraken**: XRP, XLM, STX and EOS deposits need the tag or memo.
 
   ## Step 5: right network, coin and minimum?
 
@@ -77,7 +93,9 @@ body_en: |
 
   ## A Bitcoin transaction won't confirm: what RBF is
 
-  Bitcoin Core explains that opt-in Replace-by-Fee lets a transaction be flagged as replaceable so it can be replaced, before it confirms, by one paying a higher fee, which may help it confirm faster. It only works for transactions flagged when sent and wallets that support it, and not after confirmation. CPFP is the alternative a recipient can use.
+  Bitcoin Core explains that opt-in Replace-by-Fee lets a transaction be flagged as replaceable so it can be replaced, before it confirms, by one paying a higher fee, which may help it confirm faster.
+
+  It only works for transactions flagged when sent and wallets that support it, and not after confirmation. CPFP is the alternative a recipient can use.
 
   > [!NOTE]
   > **Withdrawing from an exchange**: Exchange withdrawals are signed and broadcast by the platform; whether you can speed one up isn't stated on their pages (unverified), so contact the sending platform.
@@ -119,13 +137,19 @@ body_en: |
 
 ## 先说结论：先拿 TxID，再看链上状态
 
-- **为什么**：接收方要等交易达到它规定的最少确认数才入账，每个币种和网络要求不同；漏填 Memo/Tag、选了不支持的网络、低于最低充值额、钱包维护，也都会让钱不入账。
-- **先做**：在转出平台的提币记录里复制 TxID，到对应网络的区块浏览器查状态、确认数和收款地址。
-- **找谁**：链上失败找转出方；链上成功但没入账，找接收方，按它的充值找回流程提交。
+- **为什么**：接收方要等交易达到它规定的最少确认数才入账，每个币种和网络要求不同；漏填 Memo/Tag、选了不支持的网络、低于最低充值额、钱包维护，也都会让钱不入账。见第三至第五步。
+- **先做**：在转出平台的提币记录里复制 TxID，到对应网络的区块浏览器查状态、确认数和收款地址。见「第一步」「第二步」。
+- **找谁**：链上失败找转出方；链上成功但没入账，找接收方，按它的充值找回流程提交。见「常见问题」。
 
 ## 第一步：在转出平台找到 TxID
 
-TxID（交易哈希）是每笔上链交易的唯一编号，可以查到发送和接收地址、金额、时间和确认数。Binance 和 Kraken 都说明：充值没到账时，到你提币的那个平台查 TxID。
+### TxID 是什么
+
+TxID（交易哈希）是每笔上链交易的唯一编号，可以查到发送和接收地址、金额、时间和确认数。
+
+Binance 和 Kraken 都说明：充值没到账时，到你提币的那个平台查 TxID。
+
+### 三个平台在哪找
 
 - **Binance**：资产 > 总览 > 交易历史，点开这笔记录，TxID 链接会跳到对应网络的区块浏览器（如 ERC20 跳 Etherscan，BEP20 跳 BscScan）。
 - **Kraken**：Kraken Pro 的 Portfolio > Spot，在 Funding transactions 里点开这笔，弹窗里可复制 TxID。
@@ -146,7 +170,9 @@ TxID（交易哈希）是每笔上链交易的唯一编号，可以查到发送�
 
 ## 第三步：确认数够了没有
 
-确认数指这笔交易所在区块之后又产生了多少个区块。每个平台为安全自定最少确认数，要求不同、也会调整。出块速度方面，以太坊每 12 秒一个 slot、正常情况下每个 slot 出一个块（ethereum.org）；比特币每 2,016 个区块按约两周调整一次难度，即平均约 10 分钟一个块（Bitcoin 开发者文档）。
+确认数指这笔交易所在区块之后又产生了多少个区块。每个平台为安全自定最少确认数，要求不同、也会调整。
+
+出块速度方面，以太坊每 12 秒一个 slot、正常情况下每个 slot 出一个块（ethereum.org）；比特币每 2,016 个区块按约两周调整一次难度，即平均约 10 分钟一个块（Bitcoin 开发者文档）。
 
 - **Binance（FAQ 2025-12-19 更新）**：以 BTC 为例：网络最少 1 个确认，Binance 为安全要求至少 2 个确认才解锁入账；其他币种的要求在充值页面查看。未确认的充值还可能影响提币和账户内划转。
 - **Kraken（处理时间页 2026-10-22 更新）**：Bitcoin（BTC）3 个确认；Litecoin（LTC）12 个；TRON（TRX）与 Tron 网络上的 USDT 各 20 个；Solana 与 XRP 标为 N/A。完整列表见 Kraken 页面。
@@ -156,9 +182,17 @@ TxID（交易哈希）是每笔上链交易的唯一编号，可以查到发送�
 
 ## 第四步：需要 Memo/Tag 的币种有没有填对
 
-- **为什么要填**：Coinbase 解释：交易所让很多用户共用一个地址，靠 Memo 或 Destination Tag 分到具体账户。漏填或填错会延迟到账，甚至丢失资金。XRP 用 Tag，XLM、ATOM、EOS、STX 等用 Memo；Binance 还提到 TON。
+### 为什么要填
+
+Coinbase 解释：交易所让很多用户共用一个地址，靠 Memo 或 Destination Tag 分到具体账户。漏填或填错会延迟到账，甚至丢失资金。
+
+XRP 用 Tag，XLM、ATOM、EOS、STX 等用 Memo；Binance 还提到 TON。
+
+### 漏填或填错了怎么办
+
 - **Binance 漏填或填错**：不会自动入账，可通过 Unknown Memo/Tag Recovery 申请找回，需填币种、金额和 TxID；找回后只退回原发送地址，不支持改退款地址。若是你在提币时把对方地址或 Memo 填错，Binance 无法协助，要找转出平台。
-- **Coinbase 与 Kraken**：Coinbase：充值时填错 Tag，联系客服并提供交易哈希，可能可以找回；从 Coinbase 发出时漏填，Coinbase 无法追回，要找接收方。Kraken：XRP、XLM、STX、EOS 充值须带 Tag/Memo。
+- **Coinbase**：充值时填错 Tag，联系客服并提供交易哈希，可能可以找回；从 Coinbase 发出时漏填，Coinbase 无法追回，要找接收方。
+- **Kraken**：XRP、XLM、STX、EOS 充值须带 Tag/Memo。
 
 ## 第五步：网络、币种和最低额度对不对
 
@@ -167,9 +201,11 @@ TxID（交易哈希）是每笔上链交易的唯一编号，可以查到发送�
 - **低于最低充值额**：Binance 与 Kraken 都把它列为不入账原因；Binance 说低于最低额的充值无法找回。
 - **币种打错、维护中**：Kraken 举例：把 LTC 打到 BTC 地址。钱包维护时充值会暂停，Kraken 建议先看 status.kraken.com。
 
-## 比特币交易一直未确认：RBF 是什么
+## 比特币一直未确认：RBF 是什么
 
-Bitcoin Core 的说明：Opt-in RBF（Replace-by-Fee）允许把交易标记为「可替换」，在确认前用付更高手续费的新交易替换它，帮助更快确认。只有发送时已标记为可替换、且钱包支持的交易才能这样做，一旦确认就不再适用。另一种做法 CPFP 由接收方发起。
+Bitcoin Core 的说明：Opt-in RBF（Replace-by-Fee）允许把交易标记为「可替换」，在确认前用付更高手续费的新交易替换它，帮助更快确认。
+
+只有发送时已标记为可替换、且钱包支持的交易才能这样做，一旦确认就不再适用。另一种做法 CPFP 由接收方发起。
 
 > [!NOTE]
 > **从交易所提币时**：交易所提币由平台签名广播，你自己能否加速，各平台官方页未写明（待核实），一般要联系转出平台。

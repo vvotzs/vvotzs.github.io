@@ -28,14 +28,16 @@ body_en: |
 
   ## The short answer: spend £2.96, get £26 back
 
-  - **What each order costs**: £1.48 is the promo monthly price of Lebara's 5GB plan: Uswitch currently shows the first four months at £1.48 and £4.95 after that (three months in earlier rounds). Two orders come to £2.96.
-  - **What comes back**: Uswitch Mobile pays £12 for a SIM-only purchase and Confused.com Sim Only £14. The August figures of £12.60 and £17 have come down; together they make £26.
-  - **New-member bonus**: Joining through an invite link and reaching £10 of tracked cashback usually brings a bonus (commonly £10), but it typically pays by BACS to a UK bank account, so it's unreachable without one.
-  - **Net result**: About £23 (£26 minus £2.96), up to roughly £33 if the bonus can be withdrawn, provided both orders track and are approved.
+  - **What each order costs**: £1.48 is the promo monthly price of Lebara's 5GB plan: Uswitch currently shows the first four months at £1.48 and £4.95 after that (three months in earlier rounds). Two orders come to £2.96. See Step 2.
+  - **What comes back**: Uswitch Mobile pays £12 for a SIM-only purchase and Confused.com Sim Only £14. The August figures of £12.60 and £17 have come down; together they make £26. See Step 2.
+  - **New-member bonus**: Joining through an invite link and reaching £10 of tracked cashback usually brings a bonus (commonly £10), but it typically pays by BACS to a UK bank account, so it's unreachable without one. See Step 1.
+  - **Net result**: About £23 (£26 minus £2.96), up to roughly £33 if the bonus can be withdrawn, provided both orders track and are approved. See Step 5.
 
-  ## Step one: block nothing, browse clean, join the UK site
+  ## Step 1: block nothing, browse clean, join the UK site
 
-  TopCashback records that an order came from it through cookies and redirects. Ad blockers, Brave Shields and some privacy extensions break that chain, and claims afterwards are painful. Start clean: switch every blocker off, or open an incognito window with none installed, and stay in it.
+  TopCashback records that an order came from it through cookies and redirects. Ad blockers, Brave Shields and some privacy extensions break that chain, and claims afterwards are painful.
+
+  Start clean: switch every blocker off, or open an incognito window with none installed, and stay in it.
 
   1. Register the UK account through an invite link, confirm the email, then check the Earnings page is there.
   2. Search Uswitch Mobile and Confused.com Sim Only and confirm both merchant pages still offer SIM cashback.
@@ -45,23 +47,23 @@ body_en: |
   > [!NOTE]
   > **Two orders, two emails**: Lebara identifies accounts by email, so a second order on the same address counts as an existing customer and loses both the price and the cashback. Use a fresh address for the second order — plus-aliases often count as the same mailbox, so avoid them.
 
-  ## Step two: one order on each route
+  ## Step 2: one order on each route
 
   Uswitch and Confused.com are different comparison sites, each paying its own cashback.
 
-  Start with Uswitch:
+  ### The Uswitch order first
 
   1. Search Uswitch Mobile on TopCashback and press Get Cashback for the £12 SIM-only offer.
   2. Choose Compare SIM only deals and find Lebara Mobile's 5GB plan at £1.48 a month.
-  3. Press Buy now then Continue to reach Lebara's checkout; the form and payment are in the next section.
+  3. Press Buy now then Continue to reach Lebara's checkout; the form and payment are in Step 3.
 
-  Then the Confused.com order:
+  ### Then the Confused.com order
 
   1. Search Confused.com on TopCashback and press Get Cashback for £14 on the Sim Only page.
   2. Choose Compare SIM only deals and pick the same Lebara 5GB plan at £1.48.
   3. Order with an email you haven't used, not the one from the first order.
 
-  ## Step three: pick the iPhone Air option for an eSIM
+  ## Step 3: pick the iPhone Air option for an eSIM
 
   Lebara's checkout asks whether the plan is for an iPhone Air, a phone that only takes eSIM. Answer yes and the QR code arrives by email instead of a plastic SIM in the post.
 
@@ -72,7 +74,7 @@ body_en: |
   > [!NOTE]
   > **Officially: activate in the UK**: Lebara's official line is that a new eSIM has to be activated in the UK. Some users report activating from abroad (a public test in November 2026), but that's a grey area: if it fails, refund it or have someone in the UK activate it. Don't put an important number on this line.
 
-  ## Step four: mimic a UK activation from abroad
+  ## Step 4: mimic a UK activation from abroad
 
   The order matters: airplane mode first, then a UK IP, then Wi-Fi Calling.
 
@@ -84,7 +86,9 @@ body_en: |
   > [!NOTE]
   > **No data while roaming? Set the APN**: Add an APN by hand: name uk.lebara.mobi, username wap, password wap. Restart once afterwards; data and verification texts depend on it.
 
-  ## Step five: stop auto-renewal in MyLebara
+  ## Step 5: stop the renewal, then wait for tracking
+
+  ### Stop auto-renewal in MyLebara
 
   £1.48 lasts a few months, then £4.95 keeps charging until you stop it — switching renewal off doesn't touch this order's cashback.
 
@@ -92,7 +96,7 @@ body_en: |
   2. Next to Your Plans press Manage and switch Automatic renewal off.
   3. When it asks whether you're about to cancel the plan, choose Cancel Plan and keep a screenshot.
 
-  ## Step six: tracking, the 90-day check and claims
+  ### Tracking, the 90-day check and claims
 
   Both routes sit through a validation period; pending is not paid.
 
@@ -124,14 +128,16 @@ body_en: |
 
 ## 先说结论：花 £2.96，返 £26
 
-- **两单各付多少**：£1.48 是 Lebara 5GB 套餐的优惠月价：Uswitch 现在标「前 4 个月 £1.48，之后 £4.95」（早前是前 3 个月，随活动变）。两单各付 £1.48，共 £2.96。
-- **能返多少**：Uswitch Mobile 的 SIM Only 返 £12，Confused.com Sim Only 返 £14。8 月那篇写的 £12.6 与 £17 已经下调；两笔独立，合计 £26。
-- **新人奖励**：走邀请链接注册、账上攒到 £10 返现后通常另有一笔新人奖励（口径常见 £10），但它一般只能 BACS 提到英国银行账户，没有英国卡就提不出来。
-- **净收益**：约 £23（£26 − £2.96）；新人奖励能提现的话上限约 £33。前提是两单都追踪成功、被商家确认。
+- **两单各付多少**：£1.48 是 Lebara 5GB 套餐的优惠月价：Uswitch 现在标「前 4 个月 £1.48，之后 £4.95」（早前是前 3 个月，随活动变）。两单各付 £1.48，共 £2.96。见「第二步」。
+- **能返多少**：Uswitch Mobile 的 SIM Only 返 £12，Confused.com Sim Only 返 £14。8 月那篇写的 £12.6 与 £17 已经下调；两笔独立，合计 £26。见「第二步」。
+- **新人奖励**：走邀请链接注册、账上攒到 £10 返现后通常另有一笔新人奖励（口径常见 £10），但它一般只能 BACS 提到英国银行账户，没有英国卡就提不出来。见「第一步」。
+- **净收益**：约 £23（£26 − £2.96）；新人奖励能提现的话上限约 £33。前提是两单都追踪成功、被商家确认。见「第五步」。
 
 ## 第一步：关拦截、开无痕、注册英区
 
-TopCashback 靠 Cookie 与跳转记住「这笔单是我带来的」。广告拦截插件、Brave 的 Shields、以及一部分隐私扩展会把这段链路掐断，之后再申诉很麻烦。所以先做一个干净环境：关掉所有拦截插件，或者开一个没装插件的无痕窗口，全程别中途换窗口。
+TopCashback 靠 Cookie 与跳转记住「这笔单是我带来的」。广告拦截插件、Brave 的 Shields、以及一部分隐私扩展会把这段链路掐断，之后再申诉很麻烦。
+
+所以先做一个干净环境：关掉所有拦截插件，或者开一个没装插件的无痕窗口，全程别中途换窗口。
 
 1. 用邀请链接注册英区账号（邮箱、密码、验证邮箱），登录后确认账号里能看到 Earnings 页。
 2. 分别搜 Uswitch Mobile 与 Confused.com Sim Only，确认两个商家页都还挂着 SIM 返现。
@@ -145,13 +151,13 @@ TopCashback 靠 Cookie 与跳转记住「这笔单是我带来的」。广告拦
 
 Uswitch 与 Confused.com 是两家不同的比价站，返现各自独立。
 
-先做 Uswitch 这单：
+### 先做 Uswitch 这单
 
 1. TCB 搜 Uswitch Mobile，进商家页点 Get Cashback（SIM Only Purchase £12）。
 2. 选 Compare SIM only deals，找到 Lebara Mobile 的 5GB、£1.48/月 档。
-3. 点 Buy now → Continue 跳到 Lebara 购买页；填写与付款见下一节。
+3. 点 Buy now → Continue 跳到 Lebara 购买页；填写与付款见「第三步」。
 
-再做 Confused.com 这单：
+### 再做 Confused.com 这单
 
 1. TCB 搜 Confused.com，进 Sim Only 商家页点 Get Cashback（£14）。
 2. 选 Compare SIM only deals，同样挑 Lebara 5GB £1.48 档。
@@ -180,7 +186,9 @@ Uswitch 与 Confused.com 是两家不同的比价站，返现各自独立。
 > [!NOTE]
 > **漫游没数据就手填 APN**：在 APN 里手动加一条：名称 uk.lebara.mobi、用户名 wap、密码 wap。填完重启一次，数据与短信验证码都靠它。
 
-## 第五步：进 MyLebara 关掉自动续费
+## 第五步：关掉续费，再等追踪与验证
+
+### 进 MyLebara 关自动续费
 
 £1.48 只在前几个月，之后是 £4.95，不用就一直扣；关掉续费不影响这一单的返现。
 
@@ -188,7 +196,7 @@ Uswitch 与 Confused.com 是两家不同的比价站，返现各自独立。
 2. 在 Your Plans 旁点 Manage，把 Automatic renewal 的开关关掉。
 3. 弹出 You are about to cancel your plan 时选 Cancel Plan，并截图留档。
 
-## 第六步：追踪、90 天验证期与申诉
+### 追踪、90 天验证期与申诉
 
 两家渠道都要过验证期，别看到 pending 就以为到账。
 

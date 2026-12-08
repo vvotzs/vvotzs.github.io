@@ -27,26 +27,68 @@ body_en: |
 
   ## The short answer: wait 7 days, then claim
 
-  - **When to claim**: Both sites say transactions can take up to 7 days to appear; if it's still missing after that, submit a Missing Cashback Claim.
-  - **Don't wait too long**: Most retailers allow claims for about 100 days from purchase; the exact limit is in the retailer's terms on its offer page.
-  - **Be patient**: The UK site says usually 1 to 3 months and the US site 2 to 3 months, while the retailer and its network check the order.
+  - **When to claim**: Both sites say transactions can take up to 7 days to appear; if it's still missing after that, submit a Missing Cashback Claim. See Steps 2 and 3.
+  - **Don't wait too long**: Most retailers allow claims for about 100 days from purchase; the exact limit is in the retailer's terms on its offer page. See Step 1.
+  - **Be patient**: The UK site says usually 1 to 3 months and the US site 2 to 3 months, while the retailer and its network check the order. See Steps 2 and 3.
 
-  ## How the UK and US sites differ
+  ## Step 1: work out whether you're on the UK or the US site
+
+  The claim form, the deadline and the processing time all differ; read the two lines below first.
 
   From each site's help pages and the US terms (7 Dec 2026); a retailer's own limits are in its offer terms.
 
   - **[TopCashback UK](/en/d/topcashback-uk-signup-10/)**: Claim after: 7 days; Claim window: Usually about 100 days; ticket if the form won't take the date; Processing and notes: Sent in batches every few weeks, usually 1 to 3 months; Compare car/home insurance tracks in 8 weeks, pet in 12
   - **TopCashback US**: Claim after: 7 days; Claim window: Over 100 days may not be reviewed; ask about exceptions; Processing and notes: Usually 2 to 3 months; TopCashback may close a manual claim the retailer still hasn't paid after six months
 
-  ## UK: submitting, limits and processing
+  ## Step 2: the UK site — submitting, limits and processing
 
-  - **Submitting**: If it hasn't tracked after 7 days, use the Lodge Missing Cashback Claim link on the help page and give your order details for TopCashback to send to the retailer; wrong details can get the claim rejected.
-  - **Past about 100 days**: Most retailers allow about 100 days, stated in the offer terms. If the form won't let you pick your purchase date, open a support ticket and TopCashback will check whether the retailer and network can still accept it.
-  - **Why it's slow**: TopCashback first checks the form and contacts you if the order number or email is missing. Claims go out in batches every few weeks, with a message when yours is sent; then the network and retailer process it, usually in 1 to 3 months, sometimes longer.
-  - **Compare insurance tracks later**: Insurance through TopCashback Compare: van, motorbike, car and home take 8 weeks, pet 12 weeks; travel, energy, broadband and mobile up to 7 days.
-  - **Closed a claim by mistake**: Open a ticket naming the claim and it will be reopened.
+  ### Where to submit
 
-  ## UK: what to do when cashback is declined
+  If it hasn't tracked after 7 days, use the Lodge Missing Cashback Claim link on the help page and give your order details for TopCashback to send to the retailer; wrong details can get the claim rejected.
+
+  ### Past about 100 days
+
+  Most retailers allow about 100 days, stated in the offer terms.
+
+  If the form won't let you pick your purchase date, open a support ticket and TopCashback will check whether the retailer and network can still accept it.
+
+  ### Why it's slow
+
+  TopCashback first checks the form and contacts you if the order number or email is missing.
+
+  Claims go out in batches every few weeks, with a message when yours is sent; then the network and retailer process it, usually in 1 to 3 months, sometimes longer.
+
+  ### Compare insurance tracks later
+
+  Insurance through TopCashback Compare: van, motorbike, car and home take 8 weeks, pet 12 weeks; travel, energy, broadband and mobile up to 7 days.
+
+  ### Closed a claim by mistake
+
+  Open a ticket naming the claim and it will be reopened.
+
+  ## Step 3: the US site — submitting, the 100-day limit and processing
+
+  ### Check first, then submit
+
+  Transactions can take up to 7 days. After that, confirm you clicked through TopCashback.com just before buying and used no coupons or promotions TopCashback hadn't approved.
+
+  If all is fine, file a Missing Cash Back Claim from your account.
+
+  ### Over 100 days
+
+  Retailer rules sometimes stop claims older than 100 days, but you can still get in touch and TopCashback may make exceptions under the retailer's policy, including for recently declined purchases.
+
+  ### Processing time
+
+  TopCashback checks the claim and sends it to the retailer's affiliate network, which takes two to three months; it keeps you updated.
+
+  ### What the terms say
+
+  A paid claim may come in lower than expected, which you can query; TopCashback may close a manual claim unpaid after six months.
+
+  The terms also say confirmation can take 30 days or more, and some retailers include tax and delivery in the cashback base while others don't.
+
+  ## Step 4: what to do when the cashback is declined
 
   Crossed-out cashback means the retailer marked the purchase ineligible; sometimes it shows as available to pay out at £0.00. TopCashback isn't always told why; these are the common reasons it lists.
 
@@ -58,14 +100,7 @@ body_en: |
   > [!NOTE]
   > **You can challenge it**: If you disagree, submit a Declined Cashback Claim from the same claims page and TopCashback will challenge it with the retailer.
 
-  ## US: submitting, past 100 days and processing
-
-  - **Check first**: Transactions can take up to 7 days. After that, confirm you clicked through TopCashback.com just before buying and used no coupons or promotions TopCashback hadn't approved; if all is fine, file a Missing Cash Back Claim from your account.
-  - **Over 100 days**: Retailer rules sometimes stop claims older than 100 days, but you can still get in touch and TopCashback may make exceptions under the retailer's policy, including for recently declined purchases.
-  - **Processing time**: TopCashback checks the claim and sends it to the retailer's affiliate network, which takes two to three months; it keeps you updated.
-  - **What the terms say**: A paid claim may come in lower than expected, which you can query; TopCashback may close a manual claim unpaid after six months. The terms also say confirmation can take 30 days or more, and some retailers include tax and delivery in the cashback base while others don't.
-
-  ## Fewer missed orders next time: the UK site's checklist
+  ## Step 5: fewer missed orders next time
 
   These come from the UK help page "Why didn't my purchase track?", paraphrased.
 
@@ -112,26 +147,68 @@ body_en: |
 
 ## 先说结论：等 7 天，再补登
 
-- **何时提交**：英区和美区都写明：交易最多 7 天才会出现，超过 7 天仍没有，再提交 Missing Cashback Claim。
-- **别拖**：多数商家的补登时限约为购买后 100 天，具体写在该商家返现页的条款里。
-- **要有耐心**：英区说通常 1–3 个月，美区说 2–3 个月，都要等商家和联盟网络核实。
+- **何时提交**：英区和美区都写明：交易最多 7 天才会出现，超过 7 天仍没有，再提交 Missing Cashback Claim。见「第二步」「第三步」。
+- **别拖**：多数商家的补登时限约为购买后 100 天，具体写在该商家返现页的条款里。见「第一步」。
+- **要有耐心**：英区说通常 1–3 个月，美区说 2–3 个月，都要等商家和联盟网络核实。见「第二步」「第三步」。
 
-## 英区与美区的差别
+## 第一步：先分清你在英区还是美区
 
-按两站官方帮助页与美区条款整理（2026-12-07）；具体商家的时限以其返现页条款为准。
+两站的提交入口、时限和处理时长都不一样，先看下面两行再往下走。
+
+以下按两站官方帮助页与美区条款整理（2026-12-07）；具体商家的时限以其返现页条款为准。
 
 - **[TopCashback 英区](/d/topcashback-uk-signup-10/)**：多久后可补登：7 天；提交时限：通常约 100 天；表单选不了日期就开工单；处理时长与说明：每隔几周分批提交，通常 1–3 个月；Compare 车险/家财险 8 周、宠物险 12 周才追踪
 - **TopCashback 美区**：多久后可补登：7 天；提交时限：超过 100 天有时不能受理，可联系争取例外；处理时长与说明：通常 2–3 个月；人工补登 6 个月仍未获商家支付，TopCashback 保留关闭的权利
 
-## 英区：提交、时限与处理
+## 第二步：英区——提交、时限与处理
 
-- **提交**：超过 7 天仍未追踪，在帮助页的 Lodge Missing Cashback Claim 入口提交，填写订单信息供 TopCashback 转给商家；信息有误可能导致被拒。
-- **超过约 100 天**：多数商家时限约为购买后 100 天，写在商家返现页条款里。表单选不了你的购买日期时，提交工单，TopCashback 会问商家和联盟网络还能否受理。
-- **为什么慢**：提交后先检查表单是否完整，缺订单号或邮箱会联系你补；补登每隔几周分批发出，发出时会通知你；之后等联盟网络和商家处理，通常 1–3 个月，有时更久。
-- **Compare 保险追踪更慢**：经 TopCashback Compare 买保险：厢式车、摩托车、汽车、家财险要 8 周，宠物险 12 周；旅行险、能源、宽带、手机最多 7 天。
-- **误关了申请**：提交工单说明是哪一条，TopCashback 会重新打开。
+### 提交入口
 
-## 英区：返现被划掉（Declined）怎么办
+超过 7 天仍未追踪，在帮助页的 Lodge Missing Cashback Claim 入口提交，填写订单信息供 TopCashback 转给商家；信息有误可能导致被拒。
+
+### 超过约 100 天
+
+多数商家时限约为购买后 100 天，写在商家返现页条款里。
+
+表单选不了你的购买日期时，提交工单，TopCashback 会问商家和联盟网络还能否受理。
+
+### 为什么慢
+
+提交后先检查表单是否完整，缺订单号或邮箱会联系你补。
+
+补登每隔几周分批发出，发出时会通知你；之后等联盟网络和商家处理，通常 1–3 个月，有时更久。
+
+### Compare 保险追踪更慢
+
+经 TopCashback Compare 买保险：厢式车、摩托车、汽车、家财险要 8 周，宠物险 12 周；旅行险、能源、宽带、手机最多 7 天。
+
+### 误关了申请
+
+提交工单说明是哪一条，TopCashback 会重新打开。
+
+## 第三步：美区——提交、超 100 天与处理
+
+### 先自查再提交
+
+交易最多 7 天才出现。超过 7 天，先确认下单前刚从 TopCashback.com 点进商家，并且没用 TopCashback 未认可的其他优惠券或促销。
+
+都没问题就在账户里提交 Missing Cash Back Claim。
+
+### 超过 100 天
+
+受商家规则限制，超过 100 天的购买有时无法受理，但仍可以联系，TopCashback 可能按商家政策例外处理；近期被拒且已超 100 天的，同样可以发送详情。
+
+### 处理时长
+
+TopCashback 检查信息后提交给商家的联盟网络调查，需要两到三个月，期间会通知进展。
+
+### 条款里的规则
+
+补登获付时金额可能低于预期，可以提出疑问；人工补登 6 个月仍未获商家支付，TopCashback 保留关闭的权利。
+
+条款还写明返现确认可能要购买后 30 天以上，且有的商家按含税、含运费金额计算，有的不含。
+
+## 第四步：返现被划掉了，怎么申诉
 
 返现被划掉，表示商家认定这笔不符合返现条件；有时也会显示为可提现但金额 £0.00。TopCashback 不一定知道原因，官方列出的常见原因如下。
 
@@ -143,14 +220,7 @@ body_en: |
 > [!NOTE]
 > **不同意可以申诉**：认为不该被拒，在同一个补登入口提交 Declined Cashback Claim，请 TopCashback 代你向商家申诉。
 
-## 美区：提交、超 100 天与处理
-
-- **先自查**：交易最多 7 天才出现。超过 7 天，先确认下单前刚从 TopCashback.com 点进商家，并且没用 TopCashback 未认可的其他优惠券或促销；都没问题就在账户里提交 Missing Cash Back Claim。
-- **超过 100 天**：受商家规则限制，超过 100 天的购买有时无法受理，但仍可以联系，TopCashback 可能按商家政策例外处理；近期被拒且已超 100 天的，同样可以发送详情。
-- **处理时长**：TopCashback 检查信息后提交给商家的联盟网络调查，需要两到三个月，期间会通知进展。
-- **条款里的规则**：补登获付时金额可能低于预期，可以提出疑问；人工补登 6 个月仍未获商家支付，TopCashback 保留关闭的权利。条款还写明返现确认可能要购买后 30 天以上，且有的商家按含税、含运费金额计算，有的不含。
-
-## 下次怎么减少丢单：英区官方清单
+## 第五步：下次少丢单的清单
 
 以下是 TopCashback 英区帮助页「Why didn't my purchase track?」列出的做法，照原意转述。
 
