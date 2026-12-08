@@ -89,6 +89,7 @@ content:
         options:
           placeholder: 搜索或选择条目
           values:
+            - { value: "jegotrip-xmas-free-1day-esim", label: "[全球]JegoTrip免费1天eSIM：58国每日限量、500MB高速 · jegotrip-xmas-free-1day-esim" }
             - { value: "wenya-pro-3-months-producthunt", label: "[全球]Wenya码PRODUCTHUNT送3个月Pro（AI约时间，仅iPhone） · wenya-pro-3-months-producthunt" }
             - { value: "visualci-free-25k-credits", label: "[全球]VisualCI免费档：每月2.5万credits，快照比对不再判CI失败 · visualci-free-25k-credits" }
             - { value: "o2-testkarte-30days-unlimited", label: "[德区]O₂ Testkarte：30天无限5G/300Mbit、0€ · o2-testkarte-30days-unlimited" }
@@ -98,7 +99,6 @@ content:
             - { value: "traveloka-free-esim-hotel-booking", label: "[东南亚]Traveloka订酒店送$0 eSIM：印尼泰越新马五国 · traveloka-free-esim-hotel-booking" }
             - { value: "lycamobile-de-freesim", label: "[德区]Lycamobile德国免费SIM：0€卡0€运费、需套餐才能用 · lycamobile-de-freesim" }
             - { value: "kaktus-czech-free-data-game", label: "[全球]捷克Kaktus运营商圣诞小游戏：滑雪跑酷赢流量券与实物奖 · kaktus-czech-free-data-game" }
-            - { value: "jegotrip-xmas-free-1day-esim", label: "[全球]JegoTrip免费1天eSIM：58国每日限量、500MB高速 · jegotrip-xmas-free-1day-esim" }
             - { value: "heinemann-free-200mb-esim", label: "[全球]Heinemann免费200MB eSIM：100+国漫游、装好起3天 · heinemann-free-200mb-esim" }
             - { value: "smokyhosts-22nd-anniversary-vps", label: "[全球]SmokyHosts 22周年：1核1G VPS $11.11/年（码1111） · smokyhosts-22nd-anniversary-vps" }
             - { value: "airsime-500-yen-credit", label: "[全球]AIRSIMe新户送500円额度：只抵首次eSIM套餐（1/11止） · airsime-500-yen-credit" }
