@@ -62,21 +62,11 @@ body_en: |
 
   ## Batch: paste a whole message, get 30 codes
 
-  Sellers and Telegram groups often post dozens of codes in one message, mixed with emoji numbers and Chinese or English chatter. Batch mode pulls the codes out and lays the QR codes in a grid.
-
-  1. Copy the entire message, emoji and all, and paste it into the box in the batch tab.
-  2. Press Find the codes: full LPA strings are read first, then an address with its nearby code, then long bare codes.
-  3. Check the list; every address, code and caption can be edited, and rows you do not need can be deleted. The row number is the card number (QR_01, QR_02…).
-  4. Press Make the QR codes: up to the batch limit from this page's settings are drawn in a 3-column grid, each labelled QR_01 and up so you can match it to the original message, with Save and Copy on every card.
-  5. Press Download all as ZIP to get the whole set, named QR_01.png upwards, plus a text list of the payloads.
+  Paste the whole message into the batch tab and press Find the codes. Fix or delete rows, then Make the QR codes: up to 30, numbered QR_01 and up, with Save, Copy and a ZIP download.
 
   ## Plain mode: any text or link
 
-  The mode switch at the top also has a Plain mode: it does not look for activation codes, it simply turns whatever you paste into the same house-style QR code with the same downloads.
-
-  - **Single**: a URL, a note, Wi-Fi credentials; paste it and the code appears.
-  - **Batch**: one item per line, blank lines skipped; still up to 30 codes, still a 3-column grid, still numbered from QR_01.
-  - **Back to eSIM mode**: tap eSIM mode at the top and the address and activation-code fields return.
+  Switch to Plain mode at the top to turn any text or link into a QR code; batch works the same, one item per line.
 
   ## FAQ
 
@@ -148,21 +138,11 @@ eSIM 激活码本来就是一段文字，二维码只是这段文字的图片。
 
 ## 批量转换：一次贴进来 30 条
 
-商家和 Telegram 群常常一口气发几十条码，中间夹着表情序号和一堆说明文字。批量模式负责把码挑出来，按网格出图。
-
-1. 把整段消息原样复制，表情和中文都带上，粘进「批量生成」标签页的输入框。
-2. 点「识别激活码」：先找完整的 LPA 串，再找「地址 + 附近的激活码」，最后找长的裸激活码。
-3. 看一眼清单：地址、激活码、文字都能改，用不上的行直接删掉；行号就是卡片的编号（QR_01、QR_02…）。
-4. 点「生成二维码」：最多按本页设置的上限生成（现在是 30 条），3 列网格排列，每张都带 QR_01 这样的编号，方便对着原文核对；每张都能「存图」或「复制」。
-5. 需要全拿就走「全部下载 ZIP」：包里的 PNG 按 QR_01.png、QR_02.png 命名，另附一份文本清单。
+把整段消息粘进「批量生成」，点「识别激活码」，删改清单后点「生成二维码」：最多 30 条，按 QR_01 起编号，可存图、复制或打包 ZIP 下载。
 
 ## 普通模式：任意文字或链接也能转
 
-工具顶部的模式切换里还有一个「普通模式」：不认激活码，贴什么就转什么，同一个二维码样式、同一套下载。
-
-- **单条**：网址、一段说明、Wi-Fi 账号密码，贴进去直接出码。
-- **批量**：一行一条，空行自动跳过；同样最多 30 条、同样 3 列网格、同样按 QR_01 起编号。
-- **切回 eSIM 模式**：再点一下顶部的「eSIM 模式」，地址和激活码两栏就回来了。
+顶部切到「普通模式」，任意文字或链接都能转成二维码；批量时一行一条。
 
 ## 常见问题
 
