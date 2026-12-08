@@ -848,6 +848,24 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://bricksub.com/d/wows-ishizuchi-starter-pack-free/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/wows-ishizuchi-starter-pack-free/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/wows-ishizuchi-starter-pack-free/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/en/d/wows-ishizuchi-starter-pack-free/"/>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://bricksub.com/en/d/wows-ishizuchi-starter-pack-free/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/wows-ishizuchi-starter-pack-free/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/wows-ishizuchi-starter-pack-free/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/en/d/wows-ishizuchi-starter-pack-free/"/>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://bricksub.com/d/atom-flexi-friday-100gb-spin/</loc>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/atom-flexi-friday-100gb-spin/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/atom-flexi-friday-100gb-spin/"/>
@@ -4029,24 +4047,6 @@
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/plaza-premium-smart-traveller-free-1gb/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/plaza-premium-smart-traveller-free-1gb/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/en/d/plaza-premium-smart-traveller-free-1gb/"/>
-    <lastmod>2026-12-02</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://bricksub.com/d/snoop-uk-invite-5-amazon/</loc>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/snoop-uk-invite-5-amazon/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/snoop-uk-invite-5-amazon/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/en/d/snoop-uk-invite-5-amazon/"/>
-    <lastmod>2026-12-02</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://bricksub.com/en/d/snoop-uk-invite-5-amazon/</loc>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/snoop-uk-invite-5-amazon/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/snoop-uk-invite-5-amazon/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/en/d/snoop-uk-invite-5-amazon/"/>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>

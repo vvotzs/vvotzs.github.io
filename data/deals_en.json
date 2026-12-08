@@ -13424,5 +13424,21 @@
   ],
   "source": "AWS ML blog \"Run your whole selling business in AWS Quick\" (read 2026-11-19: 12 months of Quick Plus free for every primary selling account holder worldwide, 10 additional delegated users, sign up by December 31) + AWS Quick pricing page (read 2026-12-08: Plus $20/user/month annually, $25 monthly; plugin beta for US stores) + Seller Central forum notice cb1e2c0f (2026-10-12, you plus two users) + seller replies in that thread (30-day trial only, Promotional plan · 365 days, Next billing date) + Amazon Seller Central help page (second-hand: primary sellers get one year, others 30 days, Professional plan at $39.99/month)",
   "brand_en": "AWS Quick"
+ },
+ "wows-ishizuchi-starter-pack-free": {
+  "title": "World of Warships Ishizuchi DLC free to Dec 25",
+  "highlight": "Steam has the World of Warships Ishizuchi Starter Pack DLC at $0, down from $24.20, free to keep if claimed before 25 December 10:00am Pacific",
+  "value": "$24.20 value, kept permanently",
+  "conditions": "Steam account required, with the free World of Warships base game in your library first; press Add to Account while the store shows Free / $0.00; one claim per account; the pack is not listed in the South Korean store.",
+  "regions": "[Global] Claim on the Steam store, not listed in South Korea; Windows PC",
+  "risk": "The page only says \"before Dec 25 @ 10:00am\" Pacific (18:00 UTC, 02:00 on 26 December in Singapore), so counting the whole of the 25th locally is too late; not sold in South Korea; no compensation if you already own Ishizuchi or claim twice; SteamDB lists the promo package as trading cards disabled; the price returns to $24.20 afterwards.",
+  "content": "Ishizuchi is a Tier IV Japanese premium battleship, and the pack adds the ship with a 6-point commander and a Port slot, Main Armaments Mod I, Damage Control System Mod I, three Asian Lantern permanent camouflages, and 15 each of Commander XP +100%, Credits +20%, Ship XP +100% and Free XP +300% bonuses. It is a Steam DLC, so the free World of Warships base game has to be in your library first; one claim per account, with no compensation if you already have the ship.",
+  "steps": [
+   "Add the free World of Warships base game to your Steam library",
+   "Open store.steampowered.com/app/844890/ and check the price shows Free",
+   "Press Add to Account to claim it free, with no payment details",
+   "Launch the game and find Ishizuchi, the 6-point commander and the camouflages in port"
+  ],
+  "source": "Steam store page read 2026-12-08: the title reads \"Save 100% on World of Warships — Starter Pack: Ishizuchi\", the page states \"Free to keep when you get it before Dec 25 @ 10:00am\", the purchase options list \"Limited Free Promotional Package - Dec 2026\" at $0.00 next to \"$24.20\", and it is marked as requiring the World of Warships base game; SteamDB package 1919031 records ExpiryTime 2026-12-25 18:00 UTC and no price in South Korea; the Steam community announcement of 2026-12-03 covers the same giveaway"
  }
 }
