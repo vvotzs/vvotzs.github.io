@@ -1401,10 +1401,10 @@
   "source": "Tencent Cloud TokenHub official docs \"New-user free trial pack\" (updated 2026-11-16, campaign to 2026-12-31) + product page \"New users claim a million free tokens with no threshold\""
  },
  "klook-data-bank-gift": {
-  "title": "[TW/TH/MY/VN] Klook Data Bank launch gift: 0.5–50GB of free travel data (to 12/31)",
-  "highlight": "Klook accounts in Taiwan, Thailand, Malaysia or Vietnam can open a mystery data gift box (0.5–50GB), store it in the Data Bank to add to a later eSIM purchase, or pass it to 2–5 friends",
+  "title": "[TW/TH/MY/VN] Klook Data Bank launch gift: 0.5–50GB of data, only usable on an eSIM you buy (to 12/31 or while it lasts)",
+  "highlight": "Klook accounts in Taiwan, Thailand, Malaysia or Vietnam can open a mystery data gift box (0.5–50GB); it sits in the Data Bank and can only be added to an eligible eSIM you buy, not used as free data on its own; claims and gifts close on 31 Dec 2026 or when all gifts are claimed",
   "regions": "[TW/TH/MY/VN] Klook users whose account residence is Taiwan, Thailand, Malaysia or Vietnam",
-  "value": "0.5–50GB of free data",
+  "value": "0.5–50GB of data (applied to a purchased eSIM)",
   "content": "Klook's Data Bank campaign (16 November to 31 December 2026, or while boxes last) gives signed-in users in those markets one mystery data box of 0.5GB to 50GB, with larger amounts less likely. It sits in Data Bank as a Gift from Klook, valid 180 days and reset 180 days on each credit. Claiming your own box unlocks two to five gifts for friends (0.5, 1 or 3GB unlocks five of the same size, 7GB two of 3.5GB, 15GB three of 5GB, 25GB five of 5GB and 50GB five of 10GB).",
   "conditions": "Klook accounts resident in Taiwan, Thailand, Malaysia or Vietnam; one claim per account; Data Bank data must stack on a purchased eligible eSIM and cannot stand as a free eSIM; no mixing with promo codes or vouchers; home-market eSIMs are excluded; destinations such as Argentina, Brunei, Latin America, Guam, the Maldives and Mongolia are unsupported.",
   "steps": [
@@ -6587,20 +6587,20 @@
   "source": "Alibaba Cloud Model Studio Token Plan personal documentation (read 2026-11-23: new-user price until 30 Nov, four tiers of credits, qwen4-max-preview offline 25 Nov) + qwen4-max-preview model page + third-party price check (2026-11-17: GA pay-as-you-go rates and 1 million tokens for 90 days)"
  },
  "opencode-zen-free-models": {
-  "title": "[Global] OpenCode: 12 free models in the client, including Seaglass Alpha with a 1M context",
-  "highlight": "The free-model list in the OpenCode client adds Seaglass Alpha Free: 1,048,576-token context and up to 131K output per reply, alongside Big Pickle, Tidepool Alpha, Iceman and DeepSeek V4.1 Flash Free — 12 models that bill neither input nor output",
-  "regions": "[Global] Requires the OpenCode client; Beam Free is blocked in some countries",
-  "value": "12 models free (inside the client)",
-  "content": "The OpenCode client's free-model table, read on 26 November 2026, lists 12 models: Seaglass Alpha Free (added 26 November; 1,048,576-token context, up to 131,072 output tokens, six reasoning levels, tool calls), Big Pickle, Tidepool Alpha Free, Iceman Free, DeepSeek V4.1 Flash Free, Beam Free, Flint 40B Free, Hy4 Flash Free, MiMo-V2.6-Flash Free, Nemotron 3.5 Lightning Free, Nemotron 3.5 Super VL Free and Jev 1.13 Free, all free on input and output. Pick them with /models inside the client. Inkling 2 Small (19 November) and GLM-5.3-Flash (18 November) have been withdrawn.",
-  "conditions": "Free models run only inside the OpenCode client; direct API calls return 403; data from the free period may be used to improve Big Pickle, Tidepool, Iceman and Seaglass Alpha; Beam Free is unavailable in China (including Hong Kong and Macau), Russia, Iran and 19 other places; daily limits surface as a 'Free usage limit' message with no published reset time.",
+  "title": "[Global] OpenCode: 13 free models in the client, now with SubQ Savant 1.4 and Tinsel Alpha",
+  "highlight": "The free-model list in the OpenCode client adds SubQ Savant 1.4 Free (its own daily request limit) and Tinsel Alpha Free (some regions only), alongside Big Pickle, Seaglass Alpha and DeepSeek V4.1 Flash Free — 13 models that bill neither input nor output",
+  "regions": "[Global] Requires the OpenCode client; Tinsel Alpha Free is offered only in some regions",
+  "value": "13 models free (inside the client)",
+  "content": "The OpenCode client's free-model table, read on 8 December 2026, lists 13 models: Big Pickle, Tinsel Alpha Free, Tidepool Alpha Free, Seaglass Alpha Free, Iceman Free, DeepSeek V4.1 Flash Free, Flint 40B Free, Hy4 Flash Free, MiMo-V2.6-Flash Free, Nemotron 3.5 Lightning Free, Nemotron 3.5 Super VL Free, SubQ Savant 1.4 Free and Jev 1.13 Free, all free on input and output. Pick them with /models inside the client. Beam Free is no longer in the table.",
+  "conditions": "Free models run only inside the OpenCode client; direct API calls return 403; SubQ Savant 1.4 Free has its own daily request limit; Tinsel Alpha Free is offered only in some regions; free-period data may be used to improve Big Pickle, Tidepool, Seaglass, Iceman and Flint 40B, Tinsel Alpha keeps data for 30 days and SubQ Savant keeps requests for misuse review (neither is used for training); daily limits surface as a 'Free usage limit' message with no published reset time.",
   "steps": [
    "Install the OpenCode client and sign in",
    "Type /models in a session",
    "Choose a model ending in Free, or Big Pickle",
    "When the quota runs out, switch models or connect your own provider key"
   ],
-  "risk": "Free quotas are rate-limited by day with no published numbers, and users often report the limit firing without much use; there is no end date, so models can be withdrawn or become paid; Beam Free is unavailable in China including Hong Kong and Macau, Russia and Iran; the developers behind Seaglass Alpha, Big Pickle and the other stealth models are undisclosed, and their free periods keep conversation data to improve the model.",
-  "source": "OpenCode official Console Models documentation, Free models section (read 2026-11-26: 12 free models including Seaglass Alpha Free, Beam Free's 22 excluded places, Seaglass data retention) + ORIENS 2026-11-26 (Seaglass Alpha: 1,048,576 context, 131,072 max output, released 26 November, developer undisclosed) + that.promo free-model list (2026-11-23: 11 models, 2 withdrawn)"
+  "risk": "Free quotas are rate-limited by day with no published numbers, and users often report the limit firing without much use; there is no end date, so models can be withdrawn or become paid; Tinsel Alpha Free is offered only in some regions; the developers of stealth models such as Big Pickle, Tinsel, Tidepool, Seaglass and Iceman are undisclosed, and some keep conversation data during the free period.",
+  "source": "OpenCode official Console Models documentation (read 2026-12-08: 13 free models, Tinsel Alpha Free and SubQ Savant 1.4 Free added, Beam Free no longer listed; Privacy section: Tinsel keeps data 30 days, SubQ keeps requests for misuse review)"
  },
  "tradingview-cme-the-leap-nov2026": {
   "title": "[Global] TradingView × CME The Leap: $50,000 prize pool",

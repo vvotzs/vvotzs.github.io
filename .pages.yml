@@ -385,7 +385,7 @@ content:
             - { value: "quote-trade-alphaleague-paper", label: "[全球]Quote.Trade AlphaLeague模拟盘：1,000USDC奖池 · quote-trade-alphaleague-paper" }
             - { value: "tradingview-cme-the-leap-nov2026", label: "[全球]TradingView×CME「The Leap」模拟盘赛：$50,000现金奖池 · tradingview-cme-the-leap-nov2026" }
             - { value: "gensyn-agent-arena-evidence-mining", label: "[全球]Gensyn Agent Arena证据挖掘赛：$7,250奖池 · gensyn-agent-arena-evidence-mining" }
-            - { value: "opencode-zen-free-models", label: "[全球]OpenCode客户端12款免费模型：Seaglass Alpha 1M上下文、Dee… · opencode-zen-free-models" }
+            - { value: "opencode-zen-free-models", label: "[全球]OpenCode客户端13款免费模型：新增SubQ Savant 1.4、Tinsel… · opencode-zen-free-models" }
             - { value: "google-ai-pro-coursera-3m", label: "[全球]Coursera报课领3个月Google AI Pro：证书课即送 · google-ai-pro-coursera-3m" }
             - { value: "akamai-linode-100-credit", label: "[全球]Akamai Cloud（原Linode）新客$100额度：60天有效，需绑卡 · akamai-linode-100-credit" }
             - { value: "iflytek-spark-x26-1b-free-tokens", label: "[中国区]讯飞星火Spark-X2.6：实名新号领10亿Tokens（31天有效） · iflytek-spark-x26-1b-free-tokens" }
@@ -617,7 +617,7 @@ content:
             - { value: "nationwide-flexaccount-switch-175", label: "[英区]Nationwide FlexAccount转户奖£175：2个直扣+存£1,000+… · nationwide-flexaccount-switch-175" }
             - { value: "amd-ai-developer-program-credits", label: "[全球]AMD AI Developer Program：$100云GPU额度+$50Fire… · amd-ai-developer-program-credits" }
             - { value: "lemfi-eu-referral-50", label: "[欧区]LemFi邀请：欧洲注册双方各得€50LemFi Cash（首笔须汇欧元区以外） · lemfi-eu-referral-50" }
-            - { value: "klook-data-bank-gift", label: "[台/泰/马/越]Klook Data Bank上线礼：免费领0.5–50GB旅行数据（至12… · klook-data-bank-gift" }
+            - { value: "klook-data-bank-gift", label: "[台/泰/马/越]Klook Data Bank上线礼：领0.5–50GB数据，只能抵扣购买的… · klook-data-bank-gift" }
             - { value: "woori-bank-esim-1gb", label: "[韩区]友利银行（우리은행）换汇即送1GB海外eSIM（11/17–12/31，限2万名） · woori-bank-esim-1gb" }
             - { value: "santander-everyday-switch-240", label: "[英区]Santander Everyday转户奖£240：转户+2个家庭直扣+存入£1,50… · santander-everyday-switch-240" }
             - { value: "citizens-bank-400-checking", label: "[美区]Citizens Bank首个支票账户：单笔直存$1,000得$400（至12/20） · citizens-bank-400-checking" }
