@@ -282,6 +282,9 @@ content:
             - { value: "povo-sukatto-park-esim-ticket", label: "[日区]povo会场：到场免费领eSIM票10次24小时不限量 · povo-sukatto-park-esim-ticket" }
             - { value: "etihad-abu-dhabi-pass-free-sim", label: "[阿联酋]Etihad阿布扎比通行证：乘客免费领10GB旅游SIM+观光巴士与景点折扣 · etihad-abu-dhabi-pass-free-sim" }
             - { value: "instabridge-free-esim-us", label: "[美区]Instabridge免费eSIM：看广告换流量，分到美国号或每月3GB · instabridge-free-esim-us" }
+            - { value: "ambank-my-ringgitplus-tng-200", label: "[马来西亚]AmBank信用卡经RinggitPlus申请：刷RM400拿RM200 TNG（… · ambank-my-ringgitplus-tng-200" }
+            - { value: "uob-my-ringgitplus-tng-300", label: "[马来西亚]UOB信用卡经RinggitPlus申请：TNG钱包RM300/RM188保底（1… · uob-my-ringgitplus-tng-300" }
+            - { value: "uob-evol-singsaver-400-sg", label: "[新加坡]UOB EVOL卡经SingSaver申请：S$400现金只给每天第2名，其余保底S… · uob-evol-singsaver-400-sg" }
             - { value: "youplay-adblock-lifetime-free", label: "[多区]YouPlay浏览器：iOS终身Premium内购$0，免费领 · youplay-adblock-lifetime-free" }
             - { value: "bait-mx-qr-free-esim-2gb", label: "[墨区]Bait门店扫QR免费eSIM：2GB/7天＋社媒流量与本地分钟（至12/31或10万… · bait-mx-qr-free-esim-2gb" }
             - { value: "solid-card-referral-10-60", label: "[多区]Solid虚拟Visa卡推荐礼：消费$150送$10卡额，90天刷$5,000再送$50 · solid-card-referral-10-60" }
@@ -315,6 +318,7 @@ content:
             - { value: "chong-hing-rao-500-hk2026", label: "[香港]创兴银行遥距开户：HK$500回赠+HK$100礼券+10%定存 · chong-hing-rao-500-hk2026" }
             - { value: "cue-manus-invite-plus-free", label: "[多区]Cue by Manus邀请码：免费用Cue Plus（无固定结束期，非1个月试用） · cue-manus-invite-plus-free" }
             - { value: "sensenova-token-plan-free-beta", label: "[中国区]商汤SenseNova Token Plan公测免费：¥0/月最多20把Key，兼容… · sensenova-token-plan-free-beta" }
+            - { value: "maribank-sg-referral-nov2026", label: "[新加坡]MariBank 12月拉新：推荐码开户得S$8–15现金+最高S$80新卡礼（12… · maribank-sg-referral-nov2026" }
             - { value: "eivi-500-credits-eivi500", label: "[全球]EIVI新用户500 Credits：码EIVI500，免绑卡（谷歌登录） · eivi-500-credits-eivi500" }
             - { value: "keybank-checking-300-500-nov2026", label: "[美区]KeyBank支票$300/$500开户奖：90天$2,000/$5,000直存（12… · keybank-checking-300-500-nov2026" }
             - { value: "sandscale-free-tier", label: "[全球]Sandscale免费层：每月100 vCPU·小时微VM沙箱，3台并行+5GB存储 · sandscale-free-tier" }
@@ -323,6 +327,8 @@ content:
             - { value: "claude-duet-promo-credit", label: "[美区]Claude Duet推广额度：每周$500、累计上限$3,000（11/23–12/… · claude-duet-promo-credit" }
             - { value: "gomo-th-annual-99-esim", label: "[泰国]GOMO by AIS 99铢/年：10GB 5G全年+10分钟通话，可选eSIM · gomo-th-annual-99-esim" }
             - { value: "cfe-internet-mx-free-esim", label: "[墨西哥]CFE Internet免费eSIM：预付包$35起/30天，含1GB+100分钟+… · cfe-internet-mx-free-esim" }
+            - { value: "moomoo-sg-singsaver-130", label: "[新加坡]moomoo×SingSaver：入金S$2,000留30天送S$130现金（码SI… · moomoo-sg-singsaver-130" }
+            - { value: "webull-sg-singsaver-260", label: "[新加坡]Webull×SingSaver：入金S$10,000留90天送S$260现金，叠加… · webull-sg-singsaver-260" }
             - { value: "visible-plus-pro-annual-225", label: "[美区]Visible+ Pro年付$225（原$450）：码BLACKFRIDAY锁3年同价 · visible-plus-pro-annual-225" }
             - { value: "google-workspace-mcp-free-tier", label: "[全球]Google Workspace MCP正式开放：8款应用每天5,000次免费调用，免… · google-workspace-mcp-free-tier" }
             - { value: "clodhost-free-vps-beta", label: "[全球]ClodHost Beta：首台2核4GB/40GB NVMe VPS永久免费，含1年… · clodhost-free-vps-beta" }
@@ -357,6 +363,7 @@ content:
             - { value: "adobe-for-startups-12m", label: "[全球]Adobe for Startups：初创免费用12个月Firefly Pro Plu… · adobe-for-startups-12m" }
             - { value: "affine-open-source-workspace", label: "[全球]AFFiNE开源知识库：Notion+Miro二合一，自托管免费（7.8万星） · affine-open-source-workspace" }
             - { value: "regions-lifegreen-checking-400", label: "[美区]Regions LifeGreen Checking开户$400：90天内$1,000… · regions-lifegreen-checking-400" }
+            - { value: "ig-uk-shares1knov-500", label: "[英区]IG新客码SHARES1KDEC：投£200抽£50–£1,000美股（12/31前开… · ig-uk-shares1knov-500" }
             - { value: "flixbus-kolet-free-1gb-esim", label: "[全球]FlixBus×Kolet：乘客免费1GB eSIM/2天（190+国） · flixbus-kolet-free-1gb-esim" }
             - { value: "cli-anything-open-source", label: "[全球]CLI-Anything开源：把任意软件包成AI代理可用的CLI（Apache-2.0… · cli-anything-open-source" }
             - { value: "elevenlabs-startup-grants", label: "[全球]ElevenLabs创业资助：12个月Scale+3,300万字符（价值$5,500+… · elevenlabs-startup-grants" }
@@ -379,6 +386,7 @@ content:
             - { value: "rev-ai-5h-free-credits", label: "[全球]Rev AI：新账号送等值5小时转写额度，全产品通用（免绑卡） · rev-ai-5h-free-credits" }
             - { value: "videodb-20-free-credits", label: "[全球]VideoDB：新账号送$20额度免绑卡，Claude/ChatGPT插件里直接剪视频 · videodb-20-free-credits" }
             - { value: "mistral-vibe-pro-mistralvibe-1m", label: "[欧区]Mistral Vibe Pro：凭码MISTRALVIBE免费1个月，官方取消名额上限 · mistral-vibe-pro-mistralvibe-1m" }
+            - { value: "usmart-singsaver-s150", label: "[新加坡]uSMART×SingSaver：开户存S$1,000留30天，选S$150现金或9… · usmart-singsaver-s150" }
             - { value: "nebius-builder-program-credits", label: "[全球]Nebius Builder Program免费入会：$25 AI Cloud+$25… · nebius-builder-program-credits" }
             - { value: "together-ternary-bonsai-27b-free", label: "[全球]Together AI：Ternary Bonsai 27B输入输出全免费，262K上… · together-ternary-bonsai-27b-free" }
             - { value: "klistra-free-350-credits", label: "[全球]Klistra：前200名注册送350credits，免绑卡做AI动效视频 · klistra-free-350-credits" }
@@ -495,6 +503,7 @@ content:
             - { value: "talkmobile-150gb-half-price-3m", label: "[英区]Talkmobile 150GB首3月£5.97/月（12月合约，后£11.95） · talkmobile-150gb-half-price-3m" }
             - { value: "voxi-friends-with-benefits-20", label: "[英区]VOXI Friends with Benefits：双方各得最高£20礼品卡（朋友付… · voxi-friends-with-benefits-20" }
             - { value: "rebtel-invite-10", label: "[全球]Rebtel邀请：双方各得$10国际通话信用（朋友首笔≥$1） · rebtel-invite-10" }
+            - { value: "zilch-refer-5", label: "[英区]Zilch推荐好友：双方各得£5 Rewards（常设） · zilch-refer-5" }
             - { value: "clearpay-invite-10", label: "[英区]Clearpay邀请好友：新客得£10抵扣券（满£50可用，90天有效） · clearpay-invite-10" }
             - { value: "quidco-refer-10", label: "[英区]Quidco返现网推荐奖£10：新会员攒到£5确认返现即到账 · quidco-refer-10" }
             - { value: "tide-business-referral-100", label: "[英区]Tide企业户推荐奖£100：新户3个月刷Tide卡£500 · tide-business-referral-100" }
@@ -626,6 +635,7 @@ content:
             - { value: "klook-data-bank-gift", label: "[台/泰/马/越]Klook Data Bank上线礼：领0.5–50GB数据，只能抵扣购买的… · klook-data-bank-gift" }
             - { value: "woori-bank-esim-1gb", label: "[韩区]友利银行（우리은행）换汇即送1GB海外eSIM（11/17–12/31，限2万名） · woori-bank-esim-1gb" }
             - { value: "santander-everyday-switch-240", label: "[英区]Santander Everyday转户奖£240：转户+2个家庭直扣+存入£1,50… · santander-everyday-switch-240" }
+            - { value: "first-direct-1st-account-switch-210", label: "[英区]first direct 1st Account转户奖£175（转户+存£1,000+… · first-direct-1st-account-switch-210" }
             - { value: "citizens-bank-400-checking", label: "[美区]Citizens Bank首个支票账户：单笔直存$1,000得$400（至12/20） · citizens-bank-400-checking" }
             - { value: "sofi-checking-400-direct-deposit", label: "[美区]SoFi支票账户直存奖：25天存$5,000得$400（至12/31） · sofi-checking-400-direct-deposit" }
             - { value: "robinhood-uk-free-stock", label: "[英区]Robinhood UK新客送碎股：存£1抽$7–$175（96%得$7–$8） · robinhood-uk-free-stock" }
@@ -670,6 +680,7 @@ content:
             - { value: "revolut-uk-signup-20", label: "[英区]Revolut开户奖励£20：首笔消费≥£1，截至12/31 · revolut-uk-signup-20" }
             - { value: "worldremit-uk-refer-a-friend", label: "[英区]WorldRemit邀请好友：新客£10券、邀请人£20券 · worldremit-uk-refer-a-friend" }
             - { value: "ria-uk-refer-a-friend-20", label: "[英区]Ria邀请：App首笔≥£50双方各£20抵扣（另£4+£6加码） · ria-uk-refer-a-friend-20" }
+            - { value: "ace-money-transfer-uk-india-10", label: "[英区]ACE Money Transfer首笔汇印度£10（单笔£100起） · ace-money-transfer-uk-india-10" }
             - { value: "moneygram-uk-invite-friends", label: "[英区]MoneyGram邀请好友：约£10，新客首笔汇款折扣（金额待核实） · moneygram-uk-invite-friends" }
             - { value: "nala-uk-first-transfer-5", label: "[英区]NALA首笔汇款奖励：£5（原£10，近期缩水） · nala-uk-first-transfer-5" }
             - { value: "horizon-free-europe-esim", label: "[欧洲+英国]Horizon免费1GB eSIM（30天/33国） · horizon-free-europe-esim" }

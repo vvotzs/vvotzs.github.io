@@ -302,20 +302,20 @@
   "source": "HSBC UK official switch page \"Current switch offers: Get £220\" + Bank Account eligibility page + official £220 T&Cs (from 2026-06-15)"
  },
  "first-direct-1st-account-switch-210": {
-  "title": "[UK] first direct 1st Account switch bonus £210 (£175 + £35 top-up, open by 12/2)",
-  "highlight": "Open between 2026-09-14 and 12/2 for £175 + £35: switch within 45 days (2 Direct Debits or standing orders), deposit £1,000, make 5 debit-card payments and log into online banking; paid on the 20th of the following month",
+  "title": "[UK] first direct 1st Account switch bonus £175 (switch, deposit £1,000, 5 purchases, open by 12/11)",
+  "highlight": "Open by 11 December for £175: switch within 45 days (2 Direct Debits or standing orders), deposit £1,000, make 5 debit-card payments and log into online banking; paid on the 20th of the following month",
   "regions": "[UK] UK residents; first direct 1st Account (no monthly fee)",
-  "value": "£210 cash (≈$280)",
-  "content": "Accounts opened between 14 September and 2 December 2026 get £175 plus a £35 top-up, £210 in all. Within 45 days of opening you must complete a full CASS switch with at least two Direct Debits or standing orders, deposit £1,000+, make five or more debit card purchases (in store, online or via mobile wallet) and log into digital banking; the bonus pays on the 20th of the following month, once per person or joint account. The account also brings a £250 interest-free overdraft (subject to status) and a 7.00% AER Regular Saver.",
-  "conditions": "UK resident, new to first direct and never holding any of its products; anyone who opened an HSBC current account since 1 January 2018 is excluded; complete the switch, two Direct Debits or standing orders, £1,000 deposit, five card purchases and a login within 45 days; the £35 top-up applies only to accounts opened between 14 September and 2 December 2026.",
+  "value": "£175 cash (≈$232)",
+  "content": "Accounts opened by 11 December 2026 get £175. Within 45 days of opening you must complete a full CASS switch with at least two Direct Debits or standing orders, deposit £1,000+, make five or more debit card purchases (in store, online or via mobile wallet) and log into digital banking; the bonus pays on the 20th of the following month, once per person or joint account. The extra £35 top-up that ran for accounts opened between 14 September and 2 December 2026 has been withdrawn, and the official page no longer mentions it. The account also brings a £250 interest-free overdraft (subject to status) and a 7.00% AER Regular Saver.",
+  "conditions": "UK resident, new to first direct and never holding any of its products; anyone who opened an HSBC current account since 1 January 2018 is excluded; open by 11 December 2026; complete the CASS switch, two Direct Debits or standing orders, £1,000 deposit, five card purchases and a login within 45 days of opening.",
   "steps": [
-   "Open a 1st Account at firstdirect.com or in the app (open before 12/2 to include the £35 top-up)",
+   "Open a 1st Account at firstdirect.com or in the app (open by 11 December)",
    "After opening, tap \"switch to us\" in the app, move the old account with CASS and confirm the 2 Direct Debits or standing orders come across",
    "Within 45 days deposit £1,000, make 5 debit-card payments and log into digital banking once",
-   "Look for the £210 around the 20th of the following month; contact first direct if it's missing"
+   "Look for the £175 around the 20th of the following month; contact first direct if it's missing"
   ],
-  "risk": "The £35 top-up only runs until 2 December for new accounts and afterwards it is £175; anyone who has been an HSBC customer since 2018 can't apply, and it is mutually exclusive with the HSBC £220 offer (one or the other); the £1,000 is your own money — it doesn't have to stay, but it must arrive within 45 days.",
-  "source": "first direct official 1st Account page + official switch page (£175 and £35 top-up terms, top-up window 2026-09-14 to 2026-12-02) Re-checked 2026-12-02 07:26: the official page still leads with GBP 210 for opening a bank account and its terms say the extra GBP 35 applies to accounts opened between 14 September and 2 December 2026, so an account opened today still earns the full GBP 210"
+  "risk": "The £35 top-up ended on 2 December 2026, so only the £175 remains; it is mutually exclusive with the HSBC £500/£220 switching offers (one or the other per person); anyone who has been an HSBC customer since 2018 cannot apply; the £1,000 is your own money — it does not have to stay, but it must arrive within 45 days; the offer can be withdrawn at any time.",
+  "source": "first direct official 1st Account page + official switch page; re-read 9 December 2026: the page now leads with \"Switch to our 1st Account with no monthly fee and get £175\", has no trace of the £35 top-up, and says \"Offer ends 11 December 2026\", with the same conditions (CASS switch with 2+ Direct Debits or standing orders, £1,000 deposit, 5 card purchases and a login within 45 days)"
  },
  "club-lloyds-switch-200": {
   "title": "[UK] Club Lloyds switch bonus £200: open a new account + 3 active Direct Debits (to 2027-01-08)",
@@ -1352,10 +1352,10 @@
  },
  "ace-money-transfer-uk-india-10": {
   "title": "[UK] ACE Money Transfer: £10 off a first transfer to India (£100 minimum)",
-  "highlight": "New customers who have never registered with ACE use the promo code from the campaign page on a first transfer to India (£100 or €100 equivalent) and £10 comes straight off the amount payable; the terms say the offer runs to 11/30",
+  "highlight": "New customers who have never registered with ACE use the promo code from the campaign page on a first transfer to India (£100 or €100 equivalent) and £10 comes straight off the amount payable; the page header says it runs to 12/31 while clause 2.6 has not been updated",
   "regions": "[UK] The UK, also Australia, Canada and some European countries; India is the only destination",
   "value": "£10",
-  "content": "ACE Money Transfer's £10 First Transfer Campaign: a new customer who has never registered or sent applies the campaign code to a first transfer to India of £100 or €100 equivalent, and the £10 comes straight off the amount due, once per order with no stacking. Clause 2.6 dates the campaign to 23:59 local time on 30 November 2026 while the page header says 31 December, so 30 November is the safe reading. Invite a Friend gives both sides £10 of ACE Wallet credit on a UK friend's first £100, usable against up to 50% of fees and not withdrawable.",
+  "content": "ACE Money Transfer's £10 First Transfer Campaign: a new customer who has never registered or sent applies the campaign code to a first transfer to India of £100 or €100 equivalent, and the £10 comes straight off the amount due, once per order with no stacking. The India page header says \"Campaign Valid Until: 31st December 2026\" while clause 2.6 still dates the campaign to 23:59 local time on 30 November 2026; the Bangladesh and Nepal pages of the same template say 31 December in both places, so the round has been extended and only the India clause text is stale - the header is taken as the date. Invite a Friend gives both sides £10 of ACE Wallet credit on a UK friend's first £100, usable against up to 50% of fees and not withdrawable.",
   "conditions": "New customers; India only; a first transfer of £100 or €100 equivalent; the campaign code from the page; applied immediately, once per household.",
   "steps": [
    "Download the app from ACE's official campaign page, register and complete KYC",
@@ -1363,8 +1363,8 @@
    "Enter the campaign page's promo code and confirm the £10 comes off before paying",
    "To earn the referral reward, have a friend use your invite code for £10 of wallet points each"
   ],
-  "risk": "India corridor only; the page header says 12/31 while the terms say 11/30, so it may end early; the promo code must come from the campaign page — the codes circulating in communities are personal invites and aren't interchangeable; wallet points only offset fees, not cash.",
-  "source": "ACE Money Transfer official campaign page and £10 First Transfer terms (captured 2026-11) + ACE's official Invite a Friend note (UK £100 / £10 each) (re-read 24 November 2026, campaign still live)"
+  "risk": "India corridor only; the page header says the campaign is valid until 31st December 2026 while clause 2.6 still says 30 November, so the page contradicts itself and the header is taken as the date, yet the discount on the payment screen is the real test — if the £10 does not come off, the offer has ended; the promo code must come from the campaign page, as the codes circulating in communities are personal invites and aren't interchangeable; wallet points only offset fees, not cash.",
+  "source": "ACE Money Transfer official campaign page and £10 First Transfer terms (captured 2026-11) + ACE's official Invite a Friend note (UK £100 / £10 each); re-read 9 December 2026 — the page header still says 31 December 2026 while clause 2.6 still says 30 November, and the Bangladesh and Nepal pages of the same template say 31 December in both places, so the campaign is treated as running to 31 December 2026"
  },
  "pelago-krisflyer-esim": {
   "title": "[Global] Pelago × KrisFlyer: free 2GB global eSIM (118 countries / 3 days)",
@@ -4335,19 +4335,19 @@
  },
  "lloyds-uk-refer-friend-30": {
   "title": "[UK] Lloyds referral: £30 for a new customer opening a current account in the app, no switch or pay-in",
-  "highlight": "A customer brand new to Lloyds opens a sole current account from a referral link inside the app and keeps it open; £30 arrives as a cash credit (the in-app terms say within 35 days), with no switch, deposit or direct debits",
+  "highlight": "A customer brand new to Lloyds opens a sole current account from a referral link inside the app and keeps it open; £30 arrives as a cash credit within 35 calendar days, with no switch, deposit or direct debits, and the referrer needs a Lloyds or Halifax current account",
   "regions": "[UK] UK residents 18+ who are brand new to Lloyds and hold no Lloyds product",
   "value": "£30 (≈$39)",
-  "content": "The invitee downloads the Lloyds app from the referral link and opens a new sole current account in the app (Classic or an eligible Club Lloyds), with no switch, set deposit or Direct Debits, keeps it until the reward lands and gets £30 as a cash credit (terms say within 35 calendar days), with £30 for the referrer too. The link is valid 14 days from issue (later use still opens an account but earns nothing); sole accounts only, and Under 19s, Smart Start, Student, Money Smart and Expresscash accounts are excluded.",
-  "conditions": "UK resident, 18+; no Lloyds current or savings account, credit card, loan or mortgage (a brand-new customer); open in the app through the link as a sole account (joint does not count); keep it until the reward arrives; anyone who has had this referral reward before cannot claim it again.",
+  "content": "The invitee downloads the Lloyds app from the referral link and opens a new sole current account in the app (Classic or an eligible Club Lloyds), with no switch, set deposit or Direct Debits, keeps it until the reward lands and gets £30 as a cash credit within 35 calendar days, with £30 for the referrer too. The referrer must hold a Lloyds or Halifax current account. The link is valid 14 days from issue (later use still opens an account but earns nothing); sole accounts only, Under 19s, Smart Start, Student, Money Smart and Expresscash accounts are excluded, and a referrer can collect at most five rewards a year. The page sets no end date, so the scheme is ongoing but can be withdrawn at any time.",
+  "conditions": "UK resident, 18+; the friend holds no Lloyds current or savings account, credit card, loan or mortgage (a brand-new customer); the referrer must hold a Lloyds current account (Classic, Club Lloyds, Premier, Silver, Platinum and similar) or a Halifax current account (savings and credit cards do not count); open in the app through the link as a sole account (joint does not count); keep it until the reward arrives; anyone who has had this referral reward before cannot claim it again; the link is valid for 14 days; the referrer can collect at most 5 rewards a year.",
   "steps": [
-   "Ask a friend who holds a Lloyds product for a freshly generated referral link (valid 14 days)",
+   "Ask a friend who holds a Lloyds or Halifax current account for a freshly generated referral link (valid 14 days)",
    "Open the link, download the Lloyds app and apply for a sole current account there (Classic or another eligible account)",
    "Pass identity and credit checks and keep the account open - no set deposit and no direct debits needed",
    "£30 arrives as a cash credit within 35 calendar days of opening"
   ],
-  "risk": "To verify: the terms page on lloydsbank.com currently returns errors intermittently, so the £30 and the 'brand new customer, sole account opened in the app' rules are confirmed on Lloyds' own pages while the 35-day payout window, the 14-day link validity and the excluded account list come from the in-app terms (reported by third parties in October 2026) - check the app before applying; a link older than 14 days still opens an account but pays nothing; the account must be in your sole name; opening a current account involves a credit check; holding any Lloyds product, even a savings account, means you are not a brand new customer.",
-  "source": "Lloyds Bank official joint accounts page and Refer a Friend entry (£30 confirmed, checked 21 November 2026; the dedicated terms page intermittently errors) plus the in-app referral terms (third-party review, October 2026) and the original listing on My Side Gig"
+  "risk": "The link is valid for 14 days and using an older one still opens an account but pays neither side. The account must be in your sole name, and opening a current account involves a credit check. Holding any Lloyds product, even a savings account, means you are not a brand new customer. The referrer must hold a Lloyds or Halifax current account (savings or cards do not count) and can collect at most 5 rewards a year. The offer can be changed or withdrawn at any time, so the official terms govern.",
+  "source": "Lloyds Bank official Refer a Friend page and full terms read on 9 December 2026 (£30 each, paid within 35 calendar days; 14-day link validity; invitee must be brand new and open a sole current account in the app; referrer must hold a Lloyds or Halifax current account; at most 5 rewards a year per referrer; Under 19s/Student/Money Smart/Expresscash excluded; no end date, so the scheme is ongoing)"
  },
  "fidelity-uk-refer-100-amazon": {
   "title": "[UK] Fidelity referral: £150 Amazon gift card each for a £7,000 lump sum into an ISA, SIPP or investment account",
@@ -4449,21 +4449,21 @@
   "source": "Clearpay Invite a Friend terms and help centre (£10 credit, £50 minimum order, 90-day validity, checked 21 November 2026) plus the TopReferrals Clearpay entry"
  },
  "zilch-refer-5": {
-  "title": "[UK] Zilch double referral: £10 in Rewards each when the link is shared before 30 Nov 12:00",
-  "highlight": "Zilch's official competition terms double the referral reward to £10: share your link between 13 Nov 13:00 and 30 Nov 12:00, and both sides get £10 in Rewards once the friend registers and passes checks, paid within a day, with no cap on referrals",
+  "title": "[UK] Zilch referral: £5 in Rewards each for you and a friend (ongoing)",
+  "highlight": "Zilch's standing referral reward: a friend registers through your link, passes ID checks and gets the Zilch card within 30 days, and both sides receive £5 in Rewards within 10 working days, with no cap on referrals",
   "regions": "[UK] UK residents with a UK credit file",
-  "value": "£10 (≈$13)",
-  "content": "Zilch's Competition Terms \"£10 Referrals\" say: share your referral link with a friend between 13:00 on 13 November and 12:00 on 30 November 2026, and once the friend registers through it and passes checks both sides receive £10 in Rewards, credited within one day of registration, with no limit on referrals. The public referral page and help centre still say £5, so the £10 appears only in these promotion terms and the app balance is what counts. Rewards offset spending inside the app and are not cash. The friend must pass ID checks and be issued the Zilch card; forum reports say roughly a month of UK credit history is needed to be accepted.",
-  "conditions": "UK resident, 18+; new to Zilch; a UK credit file is needed (forum reports suggest a month of history); register through the referral link before 12:00 on 30 Nov and pass ID checks (the help centre still mentions a first in-store Tap and Pay; the app is authoritative).",
+  "value": "£5 (≈$6.6)",
+  "content": "Zilch's standing referral programme: share your referral link with a friend, and once the friend registers through it within 30 days, passes ID checks and is issued the Zilch card, both sides receive £5 in Rewards, credited within 10 working days, with no limit on the number of referrals. The public referral page also says the friend needs a first Tap and Pay purchase, while the help-centre terms only require registration, verification and the card within 30 days. Rewards offset spending inside the app and are not cash. The friend must pass ID checks; forum reports say roughly a month of UK credit history is needed to be accepted. The limited £10 double-reward window that ran to 30 November 2026 has ended.",
+  "conditions": "UK resident, 18+; new to Zilch; a UK credit file is needed (forum reports suggest a month of history); register through the referral link, pass ID checks and get the Zilch card within 30 days; the public referral page also mentions a first in-store Tap and Pay purchase, which the help-centre terms do not require, so the app balance is authoritative.",
   "steps": [
    "Ask an existing Zilch user for their referral link",
-   "Register through the link, complete ID checks and get approved for the Zilch card",
+   "Register through the link, complete ID checks and get approved for the Zilch card within 30 days",
    "Add the Zilch card to Apple Pay or Google Pay",
-   "Make one Tap and Pay purchase in store (the promotion terms only require registration) and both sides receive £10 in Rewards"
+   "Make one Tap and Pay purchase in store and both sides receive £5 in Rewards"
   ],
   "url": "https://www.zilch.com/uk/referral/",
-  "risk": "The referral page and help centre still show £5 and the £10 lives only in the competition terms, so the offer can end early and the app balance is the proof; real UK credit history and ID checks are required and bulk signups on one device are targeted by risk checks; Rewards are not cash and cannot be transferred, and Zilch is buy-now-pay-later with credit-file impact and fees for missed payments.",
-  "source": "Zilch Competition Terms \"£10 Referrals\" (link-share window 13 Nov 13:00–30 Nov 12:00, read 27 November 2026) plus Digital Resident/NaiXi forum reports (14 November 2026: UK credit file needed, runs to 30 November)"
+  "risk": "The referral page and the help-centre terms differ slightly (the page mentions a first in-store Tap and Pay, the help centre only requires ID checks and the card within 30 days); the amount moves with promotions, the limited double-reward window has ended, £5 is the current level and the app balance is the proof; real UK credit history and ID checks are required and bulk signups on one device are targeted by risk checks; Rewards are not cash and cannot be transferred, and Zilch is buy-now-pay-later with credit-file impact and fees for missed payments.",
+  "source": "Zilch official referral page read 9 December 2026 (£5 each once the friend makes a first Tap and Pay purchase) plus the official help-centre referral terms (friend registers through the link within 30 days, passes verification and receives the card; £5 each within 10 working days; no cap) and third-party checks on 8 December 2026 that both record £5"
  },
  "rebtel-invite-10": {
   "title": "[Global] Rebtel invite: $10 of call credit each after a $1+ first payment",
@@ -6957,23 +6957,23 @@
   "source": "AutoClaw official blog post on the weekly 100M-token perk (published 20 November 2026, campaign 23-29 November)"
  },
  "usmart-singsaver-s150": {
-  "title": "[Singapore] uSMART x SingSaver: deposit S$1,000 for 30 days, take S$150 cash or 9,000 Max Miles (Nov 23-29)",
-  "highlight": "Open a new uSMART SG account through SingSaver between 23 and 29 November, deposit S$1,000 in one go and keep it for 30 days to choose S$150 in PayNow cash, 9,000 Max Miles or AirPods 5 (only five a day) - no trades needed",
+  "title": "[Singapore] uSMART x SingSaver: deposit S$1,000 for 30 days, take S$150 cash or 9,000 Max Miles (Dec 1-13)",
+  "highlight": "Open a new uSMART SG account through SingSaver between 1 and 13 December, deposit S$1,000 in one go and keep it for 30 days to choose S$150 in PayNow cash, 9,000 Max Miles or AirPods 5 (only five a day) - no trades needed",
   "regions": "[Singapore] Singapore citizens, PRs, and EP, S Pass or work permit holders only",
   "value": "S$150 cash (about $115), 9,000 Max Miles or AirPods 5 (S$199)",
-  "content": "The reward is upsized from the earlier S$100 cash plus a S$30 Grab voucher: between 23 and 29 November, open a new uSMART SG account through the SingSaver link, deposit S$1,000 in a single transfer and hold it for 30 days to pick one of three rewards - S$150 cash via PayNow, 9,000 Max Miles (about 1.7 cents each, never expiring) or AirPods 5 (worth S$199, five units a day). No trade is required and the money can sit in cash, so S$1,000 for S$150 works out to 15% for a month. SingSaver's page (updated 22 November) lists the S$1,000 threshold, five selectable rewards, S$170 total value and six days left.",
-  "conditions": "Brand-new uSMART SG customers only; Singapore citizen, PR, EP, S Pass or work permit holder; must apply through the SingSaver link; one single deposit of S$1,000 held for 30 days; submit the SingSaver redemption form within 14 days of applying.",
+  "content": "Between 1 and 13 December, open a new uSMART SG account through the SingSaver link, deposit S$1,000 in a single transfer and hold it for 30 days to pick one of three rewards - S$150 cash via PayNow, 9,000 Max Miles (about 1.7 cents each, never expiring) or AirPods 5 (worth S$199, five units a day). No trade is required and the money can sit in cash, so S$1,000 for S$150 works out to 15% for a month. The SingSaver page also runs a second flash deal (deposit S$5,000 plus 2 trades for S$170 cash or S$190 of eCapitaVoucher) and a Christmas giveaway from 1 to 28 December; the reward can be stacked with uSMART's own welcome offer.",
+  "conditions": "Brand-new uSMART SG customers only; Singapore citizen, PR, EP, S Pass or work permit holder; must apply through the SingSaver link; one single deposit of S$1,000 by 23:59 on 13 December, held for 30 days; submit the SingSaver redemption form within 14 days of applying.",
   "steps": [
    "Apply through the uSMART SG page on SingSaver (other links do not count)",
    "Complete KYC with Singpass/MyInfo and wait for approval",
-   "Deposit at least S$1,000 in one transfer before 29 November (split deposits do not count)",
+   "Deposit at least S$1,000 in one transfer before 13 December (split deposits do not count)",
    "Leave the cash in the account for 30 days",
    "Fill in the SingSaver rewards redemption form within 14 days, giving your uSMART account number",
    "Pick the reward: PayNow cash, 9,000 Max Miles or AirPods 5"
   ],
   "url": "https://www.singsaver.com.sg/investment/products/usmart-sg",
-  "risk": "Only five AirPods go out each day, so cash or miles is the realistic pick; SingSaver pays the reward and a late redemption form voids it; a brokerage account carries investment risk, so leave the money in cash if you do not want to invest; addresses and passes outside Singapore are not eligible; tiers and quotas can change, so check the SingSaver page before applying.",
-  "source": "SingSaver uSMART SG offer page (updated 22 November 2026: S$1,000 threshold, five rewards, S$170 value, six days left) plus The Shutterwhale (23 November 2026) for the reward breakdown and redemption steps"
+  "risk": "Only five AirPods go out each day, so cash or miles is the realistic pick; SingSaver pays the reward and a late redemption form voids it; a brokerage account carries investment risk, so leave the money in cash if you do not want to invest; addresses and passes outside Singapore are not eligible; the same page runs a second tier (S$5,000 plus 2 trades for S$170 cash or S$190 of eCapitaVoucher) and a Christmas draw from 1 to 28 December; tiers and quotas can change, so check the SingSaver page before applying.",
+  "source": "SingSaver uSMART SG offer page read 9 December 2026 (embedded campaign SG.2026-12-01.STK.USMART.150CASH-9KMAXM-APODS5.FD: S$1,000 deposited for 30 days, S$150 PayNow cash / 9,000 Max Miles / AirPods 5, running 1-13 December 2026, five AirPods a day; a second tier of S$5,000 plus 2 trades for S$170 / S$190 eCapitaVoucher and a Christmas giveaway from 1 to 28 December)"
  },
  "mistral-vibe-pro-mistralvibe-1m": {
   "title": "[EU] Mistral Vibe Pro: one month free with code MISTRALVIBE as the cap is lifted",
@@ -7596,21 +7596,22 @@
   "cn_usable": false
  },
  "ig-uk-shares1knov-500": {
-  "title": "[UK] IG code SHARES1KNOV: invest GBP 500 for a random GBP 50-1,000 of US shares (open by 11/30)",
-  "highlight": "UK new clients who open with the code by 11/30, invest GBP 500 that month and hold an average of GBP 500 until 28 Feb 2027 receive GBP 50-1,000 of random US shares; no referrer needed and half the investment of the referral scheme",
+  "title": "[UK] IG code SHARES1KDEC: invest GBP 200 for a random GBP 50-1,000 of US shares (open by 12/31)",
+  "highlight": "UK new clients who open with the code SHARES1KDEC by 31 December, invest GBP 200 within 30 days and hold an average of GBP 200 for 90 days receive GBP 50-1,000 of random US shares; no referrer needed and the threshold is down from GBP 500 to GBP 200",
   "regions": "[UK] UK residents aged 18+ who are brand-new IG clients",
   "value": "GBP 50-1,000 (60% get only GBP 50-62)",
-  "content": "IG's official November terms (updated 12 Nov and extended to 11/30): new clients who open a GIA or ISA with the code SHARES1KNOV by 23:59 on 11/30, invest at least GBP 500 in that month and keep an average investment value of GBP 500 or more until 28 Feb 2027 receive a random band of shares: 60% get GBP 50-62, 25% GBP 63-97, 10% GBP 98-182, 4% GBP 183-399 and 1% GBP 400-1,000, credited to the GIA by 31 Mar 2027. A W-8BEN must be filed by 28 Feb 2027, and dipping below GBP 500 purely through market movement does not break the terms. The offer cannot be combined with other IG promotions, only the first one joined counts.",
-  "conditions": "UK resident and a brand-new IG client; open with the code and invest GBP 500 by 11/30; hold an average of GBP 500 until 28 Feb 2027; file a W-8BEN.",
+  "content": "IG's official December terms: the promotion runs from 00:00 on 1 December to 23:59 on 31 December 2026 (UK time). New clients who open a GIA or ISA with the code SHARES1KDEC, invest at least GBP 200 within 30 days and keep an average holding of GBP 200 for the following 90 days receive a random band of shares: 60% get GBP 50-62, 25% GBP 63-97, 10% GBP 98-182, 4% GBP 183-399 and 1% GBP 400-1,000. A W-8BEN must be filed before the 90-day holding period ends. The threshold drops from GBP 500 in the November round to GBP 200. The offer banner says SHARES1DEC while the body and the terms page say SHARES1KDEC, so use SHARES1KDEC; Smart Portfolios and SIPP are excluded, affiliate-supplied codes do not count, and only the first IG promotion joined counts.",
+  "conditions": "UK resident and a brand-new IG client; open a GIA or ISA with the code SHARES1KDEC between 1 and 31 December (Smart Portfolios and SIPP excluded); invest at least GBP 200 within 30 days of opening; keep an average holding of GBP 200 for 90 days after investing; file a W-8BEN before the holding period ends; codes supplied by affiliate partners do not count.",
   "steps": [
-   "Open a GIA or ISA with IG UK using the code SHARES1KNOV before 11/30",
-   "Invest at least GBP 500 in the month you open and keep the average at GBP 500 or more",
-   "Submit a W-8BEN by 28 Feb 2027",
-   "Check the GIA for the random shares by 31 Mar 2027"
+   "Open a GIA or ISA with IG UK using the code SHARES1KDEC before 31 December",
+   "Invest at least GBP 200 within 30 days of opening",
+   "Keep the average holding at GBP 200 or more for 90 days",
+   "Submit a W-8BEN before the holding period ends",
+   "Check the GIA for the random shares once they are credited"
   ],
   "url": "https://www.ig.com/uk/offers/free-shares",
-  "risk": "Six in ten only get GBP 50-62, so the expected value is around GBP 55-70; GBP 500 stays tied up until the end of February and the opportunity cost can exceed the reward; missing the W-8BEN forfeits it; it is exclusive with other IG promotions.",
-  "source": "IG official offer page and November free-shares terms read on 26 Nov 2026 (1-30 Nov, code SHARES1KNOV, GBP 500 investment, hold to 28 Feb 2027, five probability bands, W-8BEN, paid by 31 Mar 2027) + MoneyMagpie (20 Nov 2026) cross-check"
+  "risk": "Six in ten only get GBP 50-62, so the expected value is around GBP 55-70; the offer banner says SHARES1DEC while the body and the terms page say SHARES1KDEC, so use SHARES1KDEC; GIA and ISA only and affiliate codes are void; missing the W-8BEN forfeits it; it is exclusive with other IG promotions and only the first one joined counts.",
+  "source": "IG official December free-shares terms page read on 9 December 2026 (1-31 December, code SHARES1KDEC, GBP 200 invested within 30 days, average holding of GBP 200 for 90 days, GIA/ISA only, five probability bands, W-8BEN) plus the offer page, whose banner code SHARES1DEC conflicts with the terms"
  },
  "flixbus-kolet-free-1gb-esim": {
   "title": "[Global] FlixBus x Kolet: free 1GB eSIM for 2 days (190+ countries)",
@@ -8601,28 +8602,28 @@
  },
  "webull-sg-singsaver-260": {
   "title": "[Singapore] Webull × SingSaver: S$260 cash for a S$10,000 deposit held 90 days, on top of Webull's own rewards up to S$1,888",
-  "highlight": "Open Webull SG through SingSaver by 30 Nov, deposit S$10,000 in one transfer and hold 90 days to choose S$260 cash, Galaxy Buds4 Pro with a S$50 voucher, or a Dyson fan with a S$35 top-up, plus Webull's own NVIDIA share rewards",
+  "highlight": "Open Webull SG through SingSaver between 1 Dec and 3 Jan, deposit S$10,000 in one transfer and hold 90 days to choose S$260 cash, Galaxy Buds4 Pro with a S$50 voucher, or a Dyson fan with a S$35 top-up; the S$260 tier needs the full S$10,000, plus Webull's own NVIDIA share rewards",
   "regions": "[Singapore] Singapore citizens, PRs, Employment Pass, S Pass and work permit holders; trades US, HK and Singapore stocks",
   "value": "S$260 cash (about $193) plus up to S$1,888 of Webull rewards",
-  "content": "SingSaver tier: deposit S$3,000 in one transfer and hold 30 days for S$110 cash, or deposit S$10,000 and hold 90 days to choose S$260 cash, Galaxy Buds4 Pro with a S$50 eCapitaVoucher (worth S$399) or a Dyson AM07 with a S$35 top-up (worth S$464). Webull's own Welcome Rewards pay NVIDIA fractional shares and stock vouchers by net deposit from S$3,000 up to S$1,888 at S$300,000, with an extra S$50 for three trades of at least US$100 each within 30 days.",
-  "conditions": "Singapore residents who never registered a Webull account, funded one or closed one; SingSaver link only; the SingSaver reward needs a single deposit; the broker's rewards use net deposit and must be reached within 30 days and held for the period.",
+  "content": "SingSaver tier, running 1 December 2026 to 3 January 2027: deposit S$3,000 in one transfer and hold 30 days for S$110 cash, or deposit S$10,000 and hold 90 days to choose S$260 cash, Galaxy Buds4 Pro with a S$50 eCapitaVoucher (worth S$399) or a Dyson AM07 with a S$35 top-up (worth S$464). Webull's own Welcome Rewards pay NVIDIA fractional shares and stock vouchers by net deposit from S$3,000 up to S$1,888 at S$300,000, with an extra S$50 for three trades of at least US$100 each within 30 days.",
+  "conditions": "Open through SingSaver between 1 December 2026 and 3 January 2027; Singapore residents who never registered a Webull account, funded one or closed one; SingSaver link only; the S$110 tier needs one deposit of S$3,000 held 30 days, the S$260 tier one deposit of S$10,000 held 90 days; the broker's rewards use net deposit and must be reached within 30 days and held for the period.",
   "steps": [
-   "Apply through SingSaver's Webull SG page",
+   "Apply through SingSaver's Webull SG page (open between 1 December 2026 and 3 January 2027)",
    "Complete KYC and make one deposit of S$3,000 or S$10,000",
    "Hold 30 or 90 days, then place 3 trades of at least US$100 each for the extra S$50",
    "Submit SingSaver's form within 14 days with your Webull account number",
    "Claim the broker rewards in My Rewards within 15 business days and use them within the stated windows"
   ],
   "risk": "Two rule sets must both be satisfied and the S$260 tier locks S$10,000 for 90 days; the Dyson option costs S$35; withdrawing money can drop the broker tier; Singapore residency is required; investing puts your capital at risk.",
-  "source": "SingSaver Webull SG offer page read 27 Nov 2026 (S$110/S$260 cash, headphones and Dyson options, Webull Welcome Rewards up to S$1,888 plus S$50 for three trades)"
+  "source": "SingSaver Webull SG offer page read 9 December 2026 (new round 1 December 2026 - 3 January 2027, with S$110 for a S$3,000 deposit held 30 days, S$260 cash/Galaxy Buds4 Pro/Dyson options for S$10,000 held 90 days; the page text miswrites \"3 Jan 2026\" while the campaign period runs to 2027-01-03; a Christmas iPhone draw runs 1-28 December) plus Webull's own Welcome Rewards up to S$1,888"
  },
  "moomoo-sg-singsaver-130": {
-  "title": "[Singapore] moomoo × SingSaver: S$130 cash for a S$2,000 deposit held 30 days (code SINGSAVER88, by 30 Nov)",
-  "highlight": "Open moomoo SG through SingSaver by 30 Nov, deposit S$2,000 and keep it 30 days, then pick S$130 PayNow cash, S$140 of Grab vouchers or 8,000 Max Miles, plus moomoo's own welcome gifts up to S$1,100",
+  "title": "[Singapore] moomoo × SingSaver: S$130 cash for a S$2,000 deposit held 30 days (code SINGSAVER88, 1 Dec - 3 Jan)",
+  "highlight": "Open moomoo SG through SingSaver between 1 December and 3 January, deposit S$2,000 and keep it 30 days, then pick S$130 PayNow cash, S$140 of Grab vouchers or 8,000 Max Miles, plus moomoo's own welcome gifts up to S$1,100",
   "regions": "[Singapore] Singapore residents only; trades across Singapore, the US, Hong Kong, China, Korea and Japan",
   "value": "S$130 cash (about $96) / S$140 Grab vouchers / 8,000 Max Miles worth S$144",
-  "content": "Exclusive code SINGSAVER88: deposit S$2,000 and keep it 30 days, then choose S$130 cash, S$140 of Grab vouchers or 8,000 Max Miles worth S$144. moomoo adds its own welcome rewards worth up to S$1,100 for completing tasks. Opening takes about five minutes with Singpass, Singapore stocks are commission-free for the first year, US stocks are commission-free with a US$0.99 platform fee per order, and DDA deposits land instantly.",
-  "conditions": "New moomoo SG users or those who never funded an account; SingSaver link and code SINGSAVER88 only; deposit S$2,000 and hold it 30 days; submit SingSaver's form within 14 days.",
+  "content": "Exclusive code SINGSAVER88, running 1 December 2026 to 3 January 2027: deposit S$2,000 and keep it 30 days, then choose S$130 cash, S$140 of Grab vouchers or 8,000 Max Miles worth S$144. moomoo adds its own welcome rewards worth up to S$1,100 for completing tasks. Opening takes about five minutes with Singpass, Singapore stocks are commission-free for the first year, US stocks are commission-free with a US$0.99 platform fee per order, and DDA deposits land instantly.",
+  "conditions": "Open through SingSaver between 1 December 2026 and 3 January 2027; new moomoo SG users or those who never funded an account; SingSaver link and code SINGSAVER88 only; deposit S$2,000 and hold it 30 days; submit SingSaver's form within 14 days.",
   "steps": [
    "Apply through SingSaver's moomoo page and enter code SINGSAVER88",
    "Open and verify the account with Singpass",
@@ -8632,7 +8633,7 @@
    "Claim moomoo's own welcome gifts in the app"
   ],
   "risk": "The S$130 tier locks S$2,000 for 30 days; the US$0.99 per-order platform fee eats into the reward if you trade often; Singapore residency is required; unsubmitted forms forfeit the reward and tiers can change.",
-  "source": "SingSaver moomoo SG offer page read 27 Nov 2026 (offer to 30 Nov, code SINGSAVER88, S$2,000 minimum held 30 days, S$130 cash / S$140 Grab / 8,000 Max Miles, plus provider welcome rewards up to S$1,100)"
+  "source": "SingSaver moomoo SG offer page read 9 December 2026 (new round 1 December 2026 - 3 January 2027, code SINGSAVER88, S$2,000 minimum held 30 days, S$130 cash / S$140 Grab / 8,000 Max Miles, plus provider welcome rewards up to S$1,100)"
  },
  "cfe-internet-mx-free-esim": {
   "title": "[Mexico] CFE Internet free eSIM: prepaid plans from MXN 35 per 30 days with 1GB, 100 minutes and 50 texts",
@@ -8784,21 +8785,21 @@
   "source": "KeyBank official offers page read 27 Nov 2026 (Key Smart $300 with code KDMA0526 and $2,000 in direct deposits; Key Select $500 with code KDMB0526 and $5,000; both require opening by 12/11/26 and pay within 60 days) plus HustlerMoneyBlog's 25 Nov roundup for the state list"
  },
  "maribank-sg-referral-nov2026": {
-  "title": "[Singapore] MariBank November referral: S$8-15 cash plus up to S$80 in new-card rewards (ends Nov 30)",
+  "title": "[Singapore] MariBank December referral: S$8-15 cash plus up to S$80 in new-card rewards (ends Dec 31)",
   "brand_en": "MariBank",
-  "highlight": "Enter a referral code on your first application between Nov 1 and Nov 30: S$8 for the savings or invest bundle, S$15 for the credit-card or instant-loan bundle, credited instantly, plus S$30 welcome cashback and a S$50 Shopee voucher pack with the card bundle",
+  "highlight": "Enter a referral code on your first application between Dec 1 and Dec 31: S$8 for the savings or invest bundle, S$15 for the credit-card or instant-loan bundle, credited instantly, plus S$30 welcome cashback and a S$50 Shopee voucher pack with the card bundle; capped at the first 10,000 successful referrals",
   "regions": "[Singapore] Singapore citizens, PRs and valid-pass holders only, verified with Singpass; limited to the first 10,000 successful referrals",
   "value": "S$8-15 referral cash plus up to S$80 in new-card rewards",
-  "content": "MariBank's November Refer & Get Rewarded campaign runs from Nov 1 to Nov 30 and is capped at the first 10,000 successful referrals. Enter someone's referral code on your first application: the Mari Savings or Mari Invest bundle pays S$8 and the Mari Credit Card or Instant Loan bundle pays S$15, credited instantly to your Mari Savings Account, which pays up to 3.08% a year. The card bundle also carries up to S$80 in new-to-card rewards: S$30 welcome cashback after spending S$300 within 30 days of approval, and a S$50 Shopee voucher pack through Shopee Instant Checkout. Both the application and the approval must happen before Nov 30, and the code cannot be added afterwards.",
-  "conditions": "You must not have held any MariBank personal account before Nov 1, 2026 and this must be your first successful application; you must open in Singapore with Singpass as a citizen, PR or valid-pass holder; the referral code can only be entered on the first application; bundle products must be applied for in one go; closing the account within six months of the reward being paid lets MariBank claw it back.",
+  "content": "MariBank's December Refer & Get Rewarded campaign runs from Dec 1 to Dec 31 and is capped at the first 10,000 successful referrals. Enter someone's referral code on your first application: the Mari Savings or Mari Invest bundle pays S$8 and the Mari Credit Card or Instant Loan bundle pays S$15, credited instantly to your Mari Savings Account, which pays up to 3.08% a year. The card bundle also carries up to S$80 in new-to-card rewards: S$30 welcome cashback after spending S$300 within 30 days of approval, and a S$50 Shopee voucher pack through Shopee Instant Checkout. Both the application and the approval must happen before Dec 31, and the code cannot be added afterwards.",
+  "conditions": "You must not have held any MariBank personal account before Dec 1, 2026 and this must be your first successful application; you must open in Singapore with Singpass as a citizen, PR or valid-pass holder; the referral code can only be entered on the first application; bundle products must be applied for in one go; the round is capped at the first 10,000 successful referrals; closing the account within six months of the reward being paid lets MariBank claw it back.",
   "steps": [
    "Get a referral code generated in an existing customer's app, then download the MariBank app and register a Singapore number",
    "Choose the product bundle first (S$8 for savings/invest, S$15 for card/loan) and enter the code in the Referral/Promo Code field",
    "Complete Singpass/MyInfo verification and be approved before Nov 30",
    "With the card bundle, spend S$300 within 30 days of approval and use Shopee Instant Checkout for the voucher pack"
   ],
-  "risk": "Whether the S$30 card cashback stacks with a referral code is unclear, since the card spend terms say it does not combine with referral or promo codes, so do not count S$95 as guaranteed; the card needs a S$30,000 annual income and approval; codes posted publicly may not be valid referrals; the cap can fill up; closing the account within six months revokes the reward.",
-  "source": "MariBank help centre read 27 Nov 2026 (Nov 1-30 window, S$8 for savings/invest bundles, S$15 for card/loan bundles, up to S$80 new-to-card rewards, up to 3.08% p.a., first 10,000 referrals) plus Seedly and rangka November write-ups noting the S$30 cashback stacking caveat"
+  "risk": "Whether the S$30 card cashback stacks with a referral code is unclear, since the card spend terms say it does not combine with referral or promo codes, so do not count S$95 as guaranteed; the card needs a S$30,000 annual income and approval; codes posted publicly may not be valid referrals; the December round is capped at the first 10,000 successful referrals and can fill up; closing the account within six months revokes the reward.",
+  "source": "MariBank help centre read 9 Dec 2026 (Dec 1-31 round, first 10,000 successful referrals, S$8 for savings/invest bundles, S$15 for card/loan bundles, up to S$80 new-to-card rewards, up to 3.08% p.a.) plus Seedly and rangka write-ups noting the S$30 cashback stacking caveat"
  },
  "eivi-500-credits-eivi500": {
   "title": "[Global] EIVI: 500 free credits for new users with code EIVI500, no card (Google login)",
@@ -9676,52 +9677,53 @@
   "source": "Slickdeals frontpage post on Nov 27, 2026 (Lifetime Premium from $6.99 to free, must claim via the crown inside the app, commenters confirmed the 0.00 charge) plus the US App Store listing read Nov 28, 2026 (in-app purchases list 'YouPlay Premium Lifetime $0.00' alongside monthly $1.99/$0.99 and yearly $5.99/$9.99) and posts on Dutch Pepper (Nov 26), Polish kupse (Nov 27) and Korean Clien (Nov 27) describing the same steps and premium surviving a reinstall"
  },
  "uob-evol-singsaver-400-sg": {
-  "title": "[Singapore]UOB EVOL card via SingSaver: S$400 cash or a S$80 floor (Nov 3-30, first 3 applicants daily at 2pm)",
-  "highlight": "SingSaver Black Friday flash deal: apply for the UOB EVOL card through SingSaver between Nov 3 and Nov 30, be one of the first 3 applicants at 2pm SGT on any day and spend S$500 within 30 days of approval to get S$400 cash by PayNow; every other eligible applicant gets at least S$80, and the reward stacks with UOB's own welcome offer",
+  "title": "[Singapore]UOB EVOL card via SingSaver: S$400 cash only for the 2nd applicant each day, S$80 floor (Dec 1-21)",
+  "highlight": "Apply for the UOB EVOL card through SingSaver between 1 and 21 December: the first 3 applications from 2pm each day get an iPad mini 8 (S$999), S$400 cash or AirPods 5 in that order, everyone else eligible gets at least S$80, and you must spend S$500 within 30 days of approval",
   "regions": "[Singapore] New-to-UOB credit cardmembers only, age 21+, annual income from S$30,000; needs a Singapore address and local mobile number",
-  "value": "S$400 (about $300) or a S$80 (about $60) floor",
-  "content": "UOB EVOL is a no-annual-fee Singapore cashback card (10% on local online and mobile contactless spend, no FX fees). SingSaver's Black Friday flash deal adds a signup reward: apply through the SingSaver link between Nov 3 and Nov 30, be among the first 3 applications from 2pm SGT on a given day and spend S$500 within 30 days of approval to receive S$400 in cash by PayNow; eligible applicants who miss the top-3 slot still get S$80. The reward stacks with UOB's own welcome offer. The 10% accelerated rate needs S$800 of monthly spend and is capped at S$80 a month; below that the card pays 0.3% to 1%.",
-  "conditions": "New-to-UOB credit cardmembers only, 21+, annual income of at least S$30,000. You must apply through the SingSaver link and spend S$500 within 30 days of approval. The S$400 tier is limited to the first 3 applications each day from 2pm, and everyone else gets S$80. Cannot be combined with other SingSaver flash deals, and no independent community data point exists yet.",
+  "value": "S$400 (about $300) or an S$80 (about $60) floor",
+  "content": "UOB EVOL is a no-annual-fee Singapore cashback card (10% on local online and mobile contactless spend, no FX fees). SingSaver's December flash deal runs from 1 to 21 December: apply through the SingSaver link, and from 2pm SGT each day the first three applications in order receive an iPad mini 8 128GB (worth S$999), S$400 in cash by PayNow, and AirPods 5 (worth S$199); every other eligible applicant gets an S$80 cash floor, and you must spend S$500 within 30 days of approval. The reward stacks with UOB's own welcome offer. The 10% accelerated rate needs S$800 of monthly spend and is capped at S$80 a month; below that the card pays 0.3% to 1%.",
+  "conditions": "New-to-UOB credit cardmembers only, 21+, annual income of at least S$30,000. You must apply through the SingSaver link and spend S$500 within 30 days of approval. Each day from 2pm the first 3 applications in order get an iPad mini 8 128GB (worth S$999), S$400 in PayNow cash or AirPods 5 (worth S$199); from the 4th application and for anyone missing the top 3 the reward is a S$80 floor. Cannot be combined with other SingSaver flash deals, and no independent community data point exists yet.",
   "steps": [
-   "Open the UOB EVOL page on SingSaver and use the Black Friday flash deal application link",
+   "Open the UOB EVOL page on SingSaver and use the December flash deal application link",
    "Enter your Singapore address, income and pass details and submit the UOB card application",
+   "To take a top-3 slot, apply right at 2pm - places go by application order, not a draw",
    "Spend S$500 in total within 30 days of approval",
-   "Receive the reward as PayNow cash and watch for the SingSaver email"
+   "Receive the reward as PayNow cash or the prize, and watch for the SingSaver email"
   ],
-  "risk": "The S$400 tier takes only the first 3 applications each day, so most people land on S$80. It requires a new cardmember meeting the income floor, so non-residents cannot apply. You must hit S$500 of spend within 30 days or nothing is paid. The accelerated cashback needs S$800 a month, otherwise the base rate is 0.3%. No independent community data point exists yet, so treat SingSaver's and UOB's terms as the source of truth and re-check within a week.",
-  "source": "SingSaver UOB EVOL card page read Nov 28, 2026 (updated Nov 17, 2026: SingSaver Flash Deal valid Nov 3-30, 2026, first 3 applicants daily at 2pm get S$400, everyone else S$80, S$500 spend within 30 days, new-to-UOB only)"
+  "risk": "The S$400 goes only to the 2nd applicant each day — the 1st gets an iPad mini 8 and the 3rd AirPods 5, and from 4th place the reward is just S$80, so do not treat S$400 as guaranteed. It requires a new cardmember meeting the income floor, so non-residents cannot apply. You must hit S$500 of spend within 30 days or nothing is paid. The accelerated cashback needs S$800 a month, otherwise the base rate is 0.3%. No independent community data point exists yet, so treat SingSaver's and UOB's terms as the source of truth.",
+  "source": "SingSaver UOB EVOL card page read 9 December 2026 (updated 4 December 2026: flash deal 1-21 December 2026; first 3 applications from 2pm each day get an iPad mini 8 128GB worth S$999, S$400 PayNow cash or AirPods 5 worth S$199, everyone else S$80; S$500 spend within 30 days; new-to-UOB only)"
  },
  "uob-my-ringgitplus-tng-300": {
-  "title": "[Malaysia]UOB cards via RinggitPlus: RM300 or RM188 guaranteed Touch 'n Go credit (Nov 16-30)",
-  "highlight": "RinggitPlus Black Friday campaign: apply for a UOB Malaysia card through its link between Nov 16 and Nov 30, get approved and activated by Dec 30, then spend RM400 (premium cards) or RM200 (other cards) within 60 days to receive RM300 or RM188 in Touch 'n Go e-wallet credit; each tier also has one top-spender prize of RM5,555 or RM1,888",
+  "title": "[Malaysia]UOB cards via RinggitPlus: RM300 or RM188 guaranteed Touch 'n Go credit (Nov 30 - Dec 14)",
+  "highlight": "Apply for a UOB Malaysia card through the RinggitPlus link between 30 November and 14 December, get approved and activated, then spend RM400 (premium cards) or RM200 (other cards) within 60 days for RM300 or RM188 in Touch 'n Go e-wallet credit; the top-spender prizes are a MacBook Air M5 and an iPad A16, one each, judged to 14 March 2027",
   "regions": "[Malaysia] New-to-UOB cardmembers only, age 21+; needs a Malaysian address and local mobile number",
-  "value": "RM300 (about $72) or RM188 (about $45), plus RM5,555/RM1,888 top-spender prizes",
-  "content": "UOB Malaysia's Black Friday signup gift pays straight into Touch 'n Go: apply through the RinggitPlus link between Nov 16 and Nov 30, get approved and activated by Dec 30, then spend RM400 within 60 days on the Visa Infinite, PRVI Miles Elite, World, Lady's Solitaire or Platinum Business card to get RM300, or RM200 on the ONE, EVOL, Preferred, Lady's, Lazada or Simple card to get RM188. Each tier also has one top-spender prize, RM5,555 and RM1,888, judged on retail spend up to Feb 28, 2027.",
-  "conditions": "New-to-UOB cardmembers only, with no UOB card held or cancelled in the past 12 months; age 21+, annual income from RM24,000 (RM120,000 for the Visa Infinite); apply through the RinggitPlus link, get approved and activated by Dec 30, and spend RM400 or RM200 within 60 days. No independent community data point yet.",
+  "value": "RM300 (about $72) or RM188 (about $45), plus top-spender prizes",
+  "content": "UOB Malaysia's December round (30 November to 14 December 2026) pays straight into Touch 'n Go: apply through the RinggitPlus link, get approved and activated, then spend RM400 within 60 days on the Visa Infinite, PRVI Miles Elite, World, Lady's Solitaire or Platinum Business card to get RM300, or RM200 on the ONE, EVOL, Preferred, Lady's, Lazada or Simple card to get RM188. The round also runs top-spender prizes, a MacBook Air M5 and an iPad A16, one each, judged on cumulative retail spend up to 14 March 2027.",
+  "conditions": "New-to-UOB cardmembers only, with no UOB card held or cancelled in the past 12 months; age 21+, annual income from RM24,000 (RM120,000 for the Visa Infinite); apply through the RinggitPlus link; spend the threshold shown on the page (RM400 on premium cards, RM200 on the others) within 60 days and the reward arrives as Touch 'n Go credit; the top-spender prizes run on retail spend to 14 March 2027.",
   "steps": [
    "Open the UOB card page on RinggitPlus and use the application link",
    "Enter your Malaysian address, income and contact details and submit the UOB application",
-   "Get approved and activate the card by December 30, 2026",
+   "Get approved and activate the card as the page requires",
    "Spend RM400 (premium cards) or RM200 (other cards) within 60 days of approval; the reward arrives as Touch 'n Go credit"
   ],
-  "risk": "Open to Malaysian new cardmembers only, with local income and address, so overseas applicants cannot qualify. The RM5,555 and RM1,888 prizes go to a single top spender per tier, so most people get RM300 or RM188. Missing the 60-day spend or cancelling the card forfeits the reward. Whether the Touch 'n Go credit expires is set by the bank notice. No independent community data point exists yet, so treat RinggitPlus and UOB terms as the source of truth and re-check within a week.",
-  "source": "RinggitPlus UOB page read on 2026-11-28 (Campaign FAQs: November 16-30, 2026; RM300 guaranteed for Visa Infinite/PRVI Miles Elite/World/Lady's Solitaire/Platinum Business and RM188 for the other six cards; RM5,555 and RM1,888 as one-winner top retail spend prizes; approval and activation by Dec 30 with RM400/RM200 spend within 60 days) plus the RinggitPlus campaign terms PDF"
+  "risk": "Open to Malaysian new cardmembers only, with local income and address, so overseas applicants cannot qualify. The MacBook Air M5 and iPad A16 are single top-spender prizes judged on cumulative retail spend, so most people get RM300 or RM188. Missing the 60-day spend or cancelling the card forfeits the reward. Whether the Touch 'n Go credit expires is set by the bank notice. No independent community data point exists yet, so treat the RinggitPlus page's current terms as the source of truth for thresholds and approval deadlines.",
+  "source": "RinggitPlus UOB page read on 9 December 2026 (new round 30 November - 14 December 2026: RM300 guaranteed for Visa Infinite/PRVI Miles Elite/World/Lady's Solitaire/Platinum Business and RM188 for the entry cards; top-spender prizes of a MacBook Air M5 and an iPad A16, one each, to 14 March 2027; thresholds and approval deadlines per the page FAQs)"
  },
  "ambank-my-ringgitplus-tng-200": {
-  "title": "[Malaysia]AmBank cards via RinggitPlus: RM200 or RM100 Touch 'n Go credit (Nov 2-30)",
-  "highlight": "Apply for an AmBank Malaysia card through the RinggitPlus link between Nov 2 and Nov 30, get approved and activated by Dec 30, then spend RM400 (Visa Signature/Infinite and similar) within 60 days for RM200 in Touch 'n Go credit, or RM200 of spend on the platinum cards for RM100; every 38th qualified applicant also gets an iPad Air M4, capped at 2 units",
+  "title": "[Malaysia]AmBank cards via RinggitPlus: spend RM400 for RM200 Touch 'n Go credit (Nov 30 - Dec 21)",
+  "highlight": "Apply for an AmBank Malaysia card through the RinggitPlus link between 30 November and 21 December, get approved and activated by 20 January 2027, then spend RM400 within 60 days (Visa Signature/Infinite family) for RM200 in Touch 'n Go credit; the platinum cards only enter an Apple Watch draw (one per 38 applicants, capped at 3)",
   "regions": "[Malaysia] New-to-AmBank cardmembers only, age 21+; needs a Malaysian address and local mobile number",
-  "value": "RM200 (about $48) or RM100 (about $24)",
-  "content": "AmBank Malaysia's Black Friday signup gift is Touch 'n Go credit: apply through the RinggitPlus link between Nov 2 and Nov 30, get approved and activated by Dec 30, then spend RM400 within 60 days of approval on the Visa Infinite, Visa Signature or BonusLink Visa Signature to get RM200, or spend RM200 on the Cash Rebate Visa Platinum, BonusLink Visa Platinum, Visa Platinum CARz, Visa Platinum or UnionPay Platinum to get RM100. Every 38th qualified applicant also receives an iPad Air M4, capped at two units.",
-  "conditions": "New-to-AmBank cardmembers only, with no card held or cancelled in the past 12 months; age 21+, income floor from RM24,000 a year (RM120,000 for the Visa Infinite); apply through the RinggitPlus link, get approved and activated by Dec 30, and spend RM400 or RM200 within 60 days. The iPad Air M4 is one unit per 38 qualified applicants, capped at 2. No independent community data point yet.",
+  "value": "RM200 (about $48) in Touch 'n Go credit",
+  "content": "AmBank Malaysia's new round (30 November 2026 to 21 December 2026) pays Touch 'n Go credit: apply through the RinggitPlus link, get approved and activated by 20 January 2027, then spend RM400 within 60 days on the Visa Infinite, Visa Signature, BonusLink Visa Signature or their Islamic versions to get a guaranteed RM200, or spend RM200 on the Cash Rebate Visa Platinum, BonusLink Visa Platinum, Visa Platinum CARz, Visa Platinum or UnionPay Platinum to enter the Apple Watch Series 12 draw, one unit per 38 qualified applicants and capped at three units. The platinum family no longer has the RM100 guaranteed tier. One gift per person; anyone who has held or cancelled an AmBank card in the past 12 months does not qualify.",
+  "conditions": "New-to-AmBank cardmembers only, with no AmBank card held or cancelled in the past 12 months; age 21+, income from RM24,000 a year (RM120,000 for the Visa Infinite); the campaign runs from 11:00 on 30 November to 10:59 on 21 December 2026, Malaysian time; apply through the RinggitPlus link and be approved and activated by 11:59 on 20 January 2027; spend RM400 within 60 days on the Visa Infinite, Visa Signature, BonusLink Visa Signature or their Islamic versions for a guaranteed RM200 in Touch 'n Go credit, while the platinum family spends RM200 to enter the Apple Watch Series 12 draw with no guaranteed reward; one gift per person.",
   "steps": [
    "Open the AmBank card page on RinggitPlus and use the application link",
    "Enter your Malaysian address, income and contact details and submit the AmBank application",
-   "Get approved and activate the card by December 30, 2026",
-   "Spend RM400 or RM200 within 60 days of approval; the reward arrives as Touch 'n Go credit"
+   "Get approved and activate the card by 20 January 2027",
+   "Spend RM400 (Signature/Infinite family) or RM200 (platinum family) within 60 days; the Touch 'n Go credit arrives as an e-wallet top-up"
   ],
-  "risk": "Open to Malaysian new cardmembers only, with local income and address. The iPad Air M4 goes to one in every 38 qualified applicants with two units in total, so the real reward is RM200 or RM100. Missing the 60-day spend or cancelling the card forfeits the reward. No independent community data point exists yet, so treat RinggitPlus and AmBank terms as the source of truth and re-check within a week.",
-  "source": "RinggitPlus AmBank page read on 2026-11-28 (Campaign FAQs: November 2-30, 2026; RM200 guaranteed for Visa Infinite/Visa Signature/BonusLink Visa Signature and the Islamic cards, RM100 for the platinum and UnionPay cards; iPad Air M4 for every 38th qualified applicant capped at 2 units; approval and activation by Dec 30 with RM400/RM200 spend within 60 days) plus the RinggitPlus campaign terms PDF"
+  "risk": "The platinum cards have no guaranteed reward this round and only enter the Apple Watch Series 12 draw (one unit per 38 qualified applicants, capped at 3 in total), and the old RM100 platinum tier is gone; only the Visa Infinite/Signature/BonusLink Signature family gets the guaranteed RM200 for RM400 of spend. Missing the 60-day spend or cancelling the card forfeits the reward. Open to Malaysian new cardmembers only, with local income and address, and one gift per person. No independent community data point exists yet, so treat RinggitPlus and AmBank terms as the source of truth.",
+  "source": "RinggitPlus AmBank page read on 9 December 2026 (campaign 30 November - 21 December 2026; RM200 guaranteed for the Visa Infinite/Visa Signature/BonusLink Visa Signature and Islamic cards; platinum family only enters the Apple Watch Series 12 draw, one per 38 applicants capped at 3) plus the RinggitPlus campaign terms PDF of 2026.11.30 (11:00-10:59 window, RM400/RM200 spend within 60 days, activation by 20 January 2027 11:59, gift rules 6.3-6.5)"
  },
  "instabridge-free-esim-us": {
   "title": "[US] Instabridge free eSIM: data for ads, a US number or 3GB",
