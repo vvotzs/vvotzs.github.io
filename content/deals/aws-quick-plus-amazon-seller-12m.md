@@ -25,7 +25,7 @@ geo_restriction:
 - GLOBAL
 start: ''
 end: '2026-12-31'
-conditions: 须为亚马逊卖家主账号持有人，据二手资料还需Professional销售计划。12/31前从官方活动入口领取，官方没写截止时区。从普通注册页进可能只拿到30天试用。
+conditions: 须为亚马逊卖家主账号持有人，据二手资料还需Professional销售计划。12/31前从官方活动入口领取，官方没写截止时区。从普通注册页进可能只拿到30天试用（推断，未核实）。
 steps:
 - 打开 quick.aws.com/sn?offer_type=sp-quick-promo（官方活动入口，别从普通注册页进）
 - 用Amazon卖家主账号登录，按提示授权Seller Central（插件仍是美国站beta）
@@ -42,7 +42,7 @@ title_en: '[Global] Amazon sellers: AWS Quick Plus free for 12 months (seller ac
 value_en: 12 months of Quick Plus (about $240 for the main seat)
 highlight_en: 'Amazon sellers'' primary account holders get 12 months of AWS Quick Plus free by December 31 (about $240 for the main seat, $20 per user a month annually); buyer accounts and sub-users cannot claim it.'
 regions_en: '[Global] AWS says every primary selling account holder worldwide can claim; plugin data is US stores only'
-conditions_en: Must be the primary selling account holder, and per second-hand reports on a Professional selling plan. Claim from the official promo link before December 31; AWS states no time zone. Entering through the normal sign-up page may only give the 30-day trial.
+conditions_en: Must be the primary selling account holder, and per second-hand reports on a Professional selling plan. Claim from the official promo link before December 31; AWS states no time zone. Entering through the normal sign-up page may only give the 30-day trial (an inference, unverified).
 steps_en:
 - Open quick.aws.com/sn?offer_type=sp-quick-promo (the official promo link, not the normal sign-up page)
 - Sign in with your Amazon seller primary account and authorize Seller Central when asked (the plugin is still US-store beta)

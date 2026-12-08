@@ -2751,7 +2751,7 @@
   "start": "",
   "end": "2026-12-31",
   "content": "先要有亚马逊卖家主账号（primary selling account holder）：据Seller Central帮助页（二手）还得是Professional计划（美区标准价$39.99/月），普通买家号与子账号领不到。领到的是12个月Quick Plus：年付$20/人/月、月付$25，主账号一年约值$240；可另加委派用户，官方9–10月公告写本人+2人、11-19博客写另加10人，以领取页显示为准。含共享Spaces、浏览器与Microsoft 365扩展、用户管理与集中计费、每席10GB，AWS称卖家数据不用于训练模型。",
-  "conditions": "须为亚马逊卖家主账号持有人，据二手资料还需Professional销售计划。12/31前从官方活动入口领取，官方没写截止时区。从普通注册页进可能只拿到30天试用。",
+  "conditions": "须为亚马逊卖家主账号持有人，据二手资料还需Professional销售计划。12/31前从官方活动入口领取，官方没写截止时区。从普通注册页进可能只拿到30天试用（推断，未核实）。",
   "steps": [
    "打开 quick.aws.com/sn?offer_type=sp-quick-promo（官方活动入口，别从普通注册页进）",
    "用Amazon卖家主账号登录，按提示授权Seller Central（插件仍是美国站beta）",
