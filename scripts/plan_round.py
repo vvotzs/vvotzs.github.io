@@ -92,9 +92,11 @@ RECHECK_URGENT_HOURS = 24
 #   data/url_precheck.json = {"generated_at": "...", "items": {id: "changed|dead|moved"}}
 # 或 items 为 [{"id": "...", "status": "...", "note": "..."}]；两种都认。
 PRECHECK_PATH = ROOT / "data" / "url_precheck.json"
-P2_ACTIVE_CAP = 64                # 全库调度中的 P2 上限（2026-12-08 由 56 提到 64：
+P2_ACTIVE_CAP = 65                # 全库调度中的 P2 上限（2026-12-08 由 56 提到 64：
                                   # 站长第七批投喂 5 个 P2 源后到 61；实际 P2 源位是每轮保底 2 个 × 每天 8 轮 = 16/天，
-                                  # 64 个 P2 仍约 4 天轮完一遍，比原来写的「每周 56 个」不变差）
+                                  # 64 个 P2 仍约 4 天轮完一遍，比原来写的「每周 56 个」不变差。
+                                  # 2026-12-09 64→65：四市场批次再入 handy-abovergleich（P2），65 条全是站长已批源，
+                                  # 轮完周期 4.0 天→4.1 天，调度实质不变）
 P1_ACTIVE_CAP = 120               # P1 上限：每轮 65 源位 × 8 轮 = 每日 520 源位，扣掉 P0 440 + P2 8 后余 72 个 P1 源位（现 35 个约 12h 轮完）
 FIRST_LOOKBACK_DAYS = 30          # search_group 首抓回看 30 天
 GROUP_TERMS_MAX = 3               # 轮转组每次查询最多 3 个词
