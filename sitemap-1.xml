@@ -2072,6 +2072,24 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://bricksub.com/d/aws-quick-plus-amazon-seller-12m/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/aws-quick-plus-amazon-seller-12m/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/aws-quick-plus-amazon-seller-12m/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/en/d/aws-quick-plus-amazon-seller-12m/"/>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://bricksub.com/en/d/aws-quick-plus-amazon-seller-12m/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/aws-quick-plus-amazon-seller-12m/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/aws-quick-plus-amazon-seller-12m/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/en/d/aws-quick-plus-amazon-seller-12m/"/>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://bricksub.com/d/google-ai-student/</loc>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/google-ai-student/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/google-ai-student/"/>
@@ -4029,24 +4047,6 @@
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/aliyun-yungongkaiwu-300/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/aliyun-yungongkaiwu-300/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/en/d/aliyun-yungongkaiwu-300/"/>
-    <lastmod>2026-11-19</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://bricksub.com/d/unicom-esim-xianxian-2026/</loc>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/unicom-esim-xianxian-2026/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/unicom-esim-xianxian-2026/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/en/d/unicom-esim-xianxian-2026/"/>
-    <lastmod>2026-11-19</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://bricksub.com/en/d/unicom-esim-xianxian-2026/</loc>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/unicom-esim-xianxian-2026/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/unicom-esim-xianxian-2026/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/en/d/unicom-esim-xianxian-2026/"/>
     <lastmod>2026-11-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>

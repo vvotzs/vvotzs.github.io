@@ -962,7 +962,7 @@ KEEP_EXTRA = {
     "google-antigravity-science-free", "lovable-linkedin-premium-year",
     "claude-max-monthly-api-credits", "articul8-bivia-1b-tokens",
     "ultrapic-pro-plus-5000-credits", "genixnode-kvm-nvme-14-loc",
-    "aws-quick-free-plus-trial", "razer-gold-8th-anniversary-bonus",
+    "aws-quick-free-plus-trial", "aws-quick-plus-amazon-seller-12m", "razer-gold-8th-anniversary-bonus",
     "zcode-new-user-5day-8m", "tencent-lightvela-free-month",
     "urnetwork-free-tier-30gib", "databricks-free-edition",
     "dahl-inference-100m-tokens", "nodaroo-free-container-host",
