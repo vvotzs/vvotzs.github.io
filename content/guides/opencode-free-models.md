@@ -101,6 +101,14 @@ body_en: |
 
   - [Free Token Speed (token-speed-patrol)](https://john-walks-slow.github.io/token-speed-patrol/): A community project that uses GitHub Actions to test free models on OpenRouter, NIM, OpenCode and others on a schedule; not official, and not checked by us.
 
+  ## Related on this site
+
+  - [Free AI API credits in 2026](/en/guides/free-ai-api-credits/): Nine model and search APIs: allowances, card checks and expiry.
+  - [Qwen4-Max and Hy4 Flash free endpoints](/en/d/openrouter-qwen4-max-free/): 1M context, $0 API.
+  - [Flint 1.1 coding model, free](/en/d/openrouter-flint-v1-1-free/): 262K context, $0 in and out.
+  - [TokenRouter free model route](/en/d/tokenrouter-free-model-route/): DeepSeek V4.1 Flash and more for $0, no card.
+  - [WorkBuddy: DeepSeek V4.1 Flash free](/en/d/workbuddy-deepseek-v41-flash-free/): Free for two weeks, 1–14 Dec, no credits used.
+  - [WorkBuddy: Hy4 Flash free](/en/d/workbuddy-hy4-flash-free-nov2026/): A 16–30 Nov promotion, now ended; kept for reference.
   ## Sources
 
   - [Console Models](https://opencode.ai/docs/console/models/): Free model list, limited-time notes, data retention and OPENCODE\_DISABLE\_FREE\_MODELS.
@@ -113,15 +121,6 @@ body_en: |
   - [API-Inference limits](https://modelscope.cn/docs/model-service/API-Inference/limits): Points per call, daily grants and the Aliyun account link.
   - [BigModel pricing](https://docs.bigmodel.cn/cn/guide/start/pricing): Free Flash models and which ones are paid.
   - [Ark free inference quota](https://www.volcengine.com/docs/ark/free-inference-quota): 500k tokens per model for new users and how to activate.
-
-  ## Related on this site
-
-  - [Free AI API credits in 2026](/en/guides/free-ai-api-credits/): Nine model and search APIs: allowances, card checks and expiry.
-  - [Qwen4-Max and Hy4 Flash free endpoints](/en/d/openrouter-qwen4-max-free/): 1M context, $0 API.
-  - [Flint 1.1 coding model, free](/en/d/openrouter-flint-v1-1-free/): 262K context, $0 in and out.
-  - [TokenRouter free model route](/en/d/tokenrouter-free-model-route/): DeepSeek V4.1 Flash and more for $0, no card.
-  - [WorkBuddy: DeepSeek V4.1 Flash free](/en/d/workbuddy-deepseek-v41-flash-free/): Free for two weeks, 1–14 Dec, no credits used.
-  - [WorkBuddy: Hy4 Flash free](/en/d/workbuddy-hy4-flash-free-nov2026/): A 16–30 Nov promotion, now ended; kept for reference.
 ---
 OpenCode 是开源的终端 AI 编程代理，自带一批限时免费模型，也能用 /connect 接入任何一家模型平台。免费的路子大致三条：客户端内置的限免模型、各平台的免费 API 档、以及在自己电脑上跑的本地模型。
 
@@ -200,6 +199,15 @@ RPM 是每分钟请求数，RPD 是每天请求数，TPM / TPD 是每分钟 / �
 
 - [Free Token Speed（token-speed-patrol）](https://john-walks-slow.github.io/token-speed-patrol/)：社区开发者用 GitHub Actions 定时测 OpenRouter、NIM、OpenCode 等免费模型的响应与成功率；非官方数据，本站未核验。
 
+## 站内相关
+
+- [2026 免费 AI API 额度盘点](/guides/free-ai-api-credits/)：9 家模型与搜索 API 的额度、绑卡与有效期。
+- [Qwen4-Max / Hy4 Flash 免费端点](/d/openrouter-qwen4-max-free/)：100 万上下文，$0 API。
+- [Flint 1.1 编程模型免费](/d/openrouter-flint-v1-1-free/)：262K 上下文，输入输出 $0。
+- [TokenRouter 免费模型路由](/d/tokenrouter-free-model-route/)：DeepSeek V4.1 Flash 等免费模型，免绑卡。
+- [WorkBuddy 国际版 DeepSeek V4.1 Flash 限免](/d/workbuddy-deepseek-v41-flash-free/)：12/1–12/14 限免两周，不扣积分。
+- [WorkBuddy 混元 Hy4 Flash 限免](/d/workbuddy-hy4-flash-free-nov2026/)：11/16–11/30 的限免活动，已结束，留作参考。
+
 ## 来源与参考
 
 - [Console Models](https://opencode.ai/docs/console/models/)：免费模型清单、限时说明、数据留存与 OPENCODE\_DISABLE\_FREE\_MODELS。
@@ -212,12 +220,3 @@ RPM 是每分钟请求数，RPD 是每天请求数，TPM / TPD 是每分钟 / �
 - [API-Inference 使用限制](https://modelscope.cn/docs/model-service/API-Inference/limits)：魔粒计费、每日发放与阿里云账号绑定要求。
 - [BigModel 定价](https://docs.bigmodel.cn/cn/guide/start/pricing)：免费 Flash 模型清单与收费模型。
 - [方舟免费推理额度](https://www.volcengine.com/docs/ark/free-inference-quota)：新用户每个模型 50 万 tokens 与开通要求。
-
-## 站内相关
-
-- [2026 免费 AI API 额度盘点](/guides/free-ai-api-credits/)：9 家模型与搜索 API 的额度、绑卡与有效期。
-- [Qwen4-Max / Hy4 Flash 免费端点](/d/openrouter-qwen4-max-free/)：100 万上下文，$0 API。
-- [Flint 1.1 编程模型免费](/d/openrouter-flint-v1-1-free/)：262K 上下文，输入输出 $0。
-- [TokenRouter 免费模型路由](/d/tokenrouter-free-model-route/)：DeepSeek V4.1 Flash 等免费模型，免绑卡。
-- [WorkBuddy 国际版 DeepSeek V4.1 Flash 限免](/d/workbuddy-deepseek-v41-flash-free/)：12/1–12/14 限免两周，不扣积分。
-- [WorkBuddy 混元 Hy4 Flash 限免](/d/workbuddy-hy4-flash-free-nov2026/)：11/16–11/30 的限免活动，已结束，留作参考。

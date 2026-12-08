@@ -99,6 +99,13 @@ body_en: |
   - **Generative AI and the exclusions list**: The general Discount Exclusions list includes Generative AI, while the benefits FAQ names the Gemini API and Agent Platform; whether generative AI SKUs beyond the Gemini API are covered is unverified.
   - **Developer Program region table**: The Developer Program's available-regions page was last updated on 5 May 2025, before the benefit moved to Google AI plans; which countries can claim premium benefits is unverified.
 
+  ## Related on this site
+
+  - [Google AI Studio: monthly Cloud credits for subscribers, $10 on Pro and $40/$100 on Ultra](/en/d/google-ai-studio-monthly-credits/): Requirements, steps and risks.
+  - [Google AI student plan: 12 months free](/en/d/google-ai-student/): Pro or Plus by country, verification and renewal.
+  - [Gemini API free tier: Gemini 4 Live and Hydrogen at $0](/en/d/gemini-api-free-tier-gemini-4-live/): The free tier that needs no plan or card.
+  - [Google Cloud $300 for new customers / 90 days](/en/d/gcp-300-credit/): The welcome credit, which can't pay for the Gemini API.
+  - [Free AI API credits in 2026](/en/guides/free-ai-api-credits/): Free model and search API credits with no subscription.
   ## Sources
 
   - [Google Developer Program Benefits FAQ](https://developers.google.com/profile/help/benefits): $10, $40 and $100 by plan, issue dates, USD grants, 12-month expiry, eligible products and billing account settings.
@@ -113,14 +120,6 @@ body_en: |
   - [Google AI plans availability](https://support.google.com/gemini/answer/16275805): Where Google AI Plus, Pro and Ultra are sold.
   - [Available regions for Google AI Studio and Gemini API](https://ai.google.dev/gemini-api/docs/available-regions): Where the Gemini API and AI Studio are available.
   - [Discount Exclusions](https://cloud.google.com/skus/exclusions): Standard exclusions for Google Cloud promotional credits.
-
-  ## Related on this site
-
-  - [Google AI Studio: monthly Cloud credits for subscribers, $10 on Pro and $40/$100 on Ultra](/en/d/google-ai-studio-monthly-credits/): Requirements, steps and risks.
-  - [Google AI student plan: 12 months free](/en/d/google-ai-student/): Pro or Plus by country, verification and renewal.
-  - [Gemini API free tier: Gemini 4 Live and Hydrogen at $0](/en/d/gemini-api-free-tier-gemini-4-live/): The free tier that needs no plan or card.
-  - [Google Cloud $300 for new customers / 90 days](/en/d/gcp-300-credit/): The welcome credit, which can't pay for the Gemini API.
-  - [Free AI API credits in 2026](/en/guides/free-ai-api-credits/): Free model and search API credits with no subscription.
 ---
 很多人订 Google AI Pro 或 Ultra 是为了 Gemini 应用和 5TB 云端空间，却没注意方案表里还有一行「Google 开发者计划高级权益」：每个月发一笔 Google Cloud 额度，可以拿去付 Gemini API 这类按量计费的开销。这笔钱不会自动到账，要先建开发者资料、再绑结算账号领取。
 
@@ -198,6 +197,14 @@ body_en: |
 - **生成式 AI 与排除项**：Discount Exclusions 通用列表里有「Generative AI」一项，而权益 FAQ 又点名可付 Gemini API 与 Agent Platform；Gemini API 以外的生成式 AI SKU 能否抵扣，待核实。
 - **开发者计划地区表**：开发者计划的可用地区页最后更新于 2025-05-05，早于权益并入 Google AI 方案；各地能否领高级权益以领取页面为准，待核实。
 
+## 站内相关
+
+- [Google AI Studio 订阅者每月领 Google Cloud 额度：Pro $10、Ultra $40/$100](/d/google-ai-studio-monthly-credits/)：领取条件、步骤与风险提示。
+- [Google AI 学生计划：12 个月免费](/d/google-ai-student/)：各地区送的是 Pro 还是 Plus、认证方式与到期续费。
+- [Gemini API 免费层：Gemini 4 Live 与 Hydrogen 输入输出 $0](/d/gemini-api-free-tier-gemini-4-live/)：不订阅、不绑卡也能用的免费层。
+- [Google Cloud 新客 $300/90 天](/d/gcp-300-credit/)：新客欢迎额度，不能付 Gemini API。
+- [2026 免费 AI API 额度](/guides/free-ai-api-credits/)：不用订阅的模型与搜索 API 免费额度。
+
 ## 来源与参考
 
 - [Google Developer Program Benefits FAQ](https://developers.google.com/profile/help/benefits)：各档 $10/$40/$100、发放日、美元计价、12 个月到期、适用产品与结算账号设置。
@@ -212,11 +219,3 @@ body_en: |
 - [Google AI plans availability](https://support.google.com/gemini/answer/16275805)：Google AI Plus、Pro、Ultra 的可订地区列表。
 - [Available regions for Google AI Studio and Gemini API](https://ai.google.dev/gemini-api/docs/available-regions)：Gemini API 与 AI Studio 的可用地区列表。
 - [Discount Exclusions](https://cloud.google.com/skus/exclusions)：Google Cloud 促销额度的通用排除项。
-
-## 站内相关
-
-- [Google AI Studio 订阅者每月领 Google Cloud 额度：Pro $10、Ultra $40/$100](/d/google-ai-studio-monthly-credits/)：领取条件、步骤与风险提示。
-- [Google AI 学生计划：12 个月免费](/d/google-ai-student/)：各地区送的是 Pro 还是 Plus、认证方式与到期续费。
-- [Gemini API 免费层：Gemini 4 Live 与 Hydrogen 输入输出 $0](/d/gemini-api-free-tier-gemini-4-live/)：不订阅、不绑卡也能用的免费层。
-- [Google Cloud 新客 $300/90 天](/d/gcp-300-credit/)：新客欢迎额度，不能付 Gemini API。
-- [2026 免费 AI API 额度](/guides/free-ai-api-credits/)：不用订阅的模型与搜索 API 免费额度。

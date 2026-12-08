@@ -93,6 +93,15 @@ body_en: |
   - **Unpublished amounts**: OpenAI, Modal, Pinecone, NVIDIA Inception and xAI don't publish amounts; they're set at review.
   - **Teams in mainland China**: Google requires a region where Google Cloud is generally available, and Anthropic and OpenAI have their own supported regions; none says whether a mainland China company can apply, so it's unverified.
 
+  ## Related on this site
+
+  - [ElevenLabs startup grants: 12 months of Scale + 33M characters](/en/d/elevenlabs-startup-grants/): Eligibility, expiry and risks.
+  - [xAI Grok for Startups: credits set by funding stage](/en/d/xai-grok-startups/): What the credits cover and what to submit.
+  - [Modal Starter: $30 of free compute a month](/en/d/modal-starter-30-free-compute/): The fallback without funding: GPUs billed by the second.
+  - [AWS Activate: up to $5,000 self-funded, up to $200,000 through an investor](/en/d/aws-activate-credits/): Both tiers and how to apply.
+  - [Adobe for Startups: 12 months of Firefly Pro Plus and more](/en/d/adobe-for-startups-12m/): Another startup program, for AI creative tools.
+  - [AWS, Oracle, Azure and Google Cloud free tiers compared](/en/guides/cloud-free-tier-comparison/): Always free, trial credits and startup programs in full.
+  - [Free AI API credits in 2026](/en/guides/free-ai-api-credits/): Model API credits you can get as an individual.
   ## Sources
 
   - [Claude for Startups program](https://claude.com/programs/startups): Cohort full, partner offers up to $45,000, up to $100K API credits via partner VCs, first-party API only.
@@ -109,16 +118,6 @@ body_en: |
   - [NVIDIA Inception](https://www.nvidia.com/en-us/startups/): Free at any funding stage; criteria and excluded company types.
   - [Grok for Startups](https://x.ai/startups): One credit balance across Grok products, released in stages.
   - [TinyFish for Startups](https://www.tinyfish.ai/startups): Tier 1 and Tier 2 eligibility, credits and fine print.
-
-  ## Related on this site
-
-  - [ElevenLabs startup grants: 12 months of Scale + 33M characters](/en/d/elevenlabs-startup-grants/): Eligibility, expiry and risks.
-  - [xAI Grok for Startups: credits set by funding stage](/en/d/xai-grok-startups/): What the credits cover and what to submit.
-  - [Modal Starter: $30 of free compute a month](/en/d/modal-starter-30-free-compute/): The fallback without funding: GPUs billed by the second.
-  - [AWS Activate: up to $5,000 self-funded, up to $200,000 through an investor](/en/d/aws-activate-credits/): Both tiers and how to apply.
-  - [Adobe for Startups: 12 months of Firefly Pro Plus and more](/en/d/adobe-for-startups-12m/): Another startup program, for AI creative tools.
-  - [AWS, Oracle, Azure and Google Cloud free tiers compared](/en/guides/cloud-free-tier-comparison/): Always free, trial credits and startup programs in full.
-  - [Free AI API credits in 2026](/en/guides/free-ai-api-credits/): Model API credits you can get as an individual.
 ---
 做 AI 产品的初创公司，能拿的免费额度大多来自两条路：一类自己用公司邮箱和官网就能申请，另一类只发给合作 VC、加速器投过的公司。AWS、Google、Microsoft 的云额度只讲能不能用在模型上，开户与免费套餐细节见站内的云厂商对比指南。
 
@@ -190,6 +189,16 @@ body_en: |
 - **未公开的金额**：OpenAI、Modal、Pinecone、NVIDIA Inception 与 xAI 的额度金额官方未公开，以审核结果为准。
 - **中国大陆团队**：Google 要求所在地区已正式开通 Google Cloud，Anthropic、OpenAI 也受各自服务地区限制；大陆注册公司能否申请，各家均未单独说明，待核实。
 
+## 站内相关
+
+- [ElevenLabs 创业资助：12 个月 Scale + 3,300 万字符](/d/elevenlabs-startup-grants/)：资格、到期规则与风险提示。
+- [xAI Grok for Startups：按融资阶段核定额度](/d/xai-grok-startups/)：额度覆盖范围与申请材料。
+- [Modal Starter：每月 $30 免费算力](/d/modal-starter-30-free-compute/)：没融资时的替代：GPU 按秒计费。
+- [AWS Activate 初创额度：自筹最高 $5,000，经投资机构最高 $200,000](/d/aws-activate-credits/)：两档门槛与申请流程。
+- [Adobe for Startups：初创免费用 12 个月 Firefly Pro Plus 等](/d/adobe-for-startups-12m/)：同样面向初创的 AI 创作工具计划。
+- [AWS、Oracle、Azure、Google Cloud 免费额度对比](/guides/cloud-free-tier-comparison/)：永久免费、新客试用与初创额度的完整对照。
+- [2026 免费 AI API 额度盘点](/guides/free-ai-api-credits/)：不用公司身份、个人就能领的模型 API 额度。
+
 ## 来源与参考
 
 - [Claude for Startups program](https://claude.com/programs/startups)：当期满员暂停申请、合作方优惠最高 $45,000、VC 合作网络最高 $100K API 额度、只用于一方 API。
@@ -206,13 +215,3 @@ body_en: |
 - [NVIDIA Inception](https://www.nvidia.com/en-us/startups/)：免费加入、不分融资阶段，入会条件与不受理的公司类型。
 - [Grok for Startups](https://x.ai/startups)：一个额度池覆盖 Grok 全系产品，获批后分批发放。
 - [TinyFish for Startups](https://www.tinyfish.ai/startups)：Tier 1 与 Tier 2 的资格、额度与细则。
-
-## 站内相关
-
-- [ElevenLabs 创业资助：12 个月 Scale + 3,300 万字符](/d/elevenlabs-startup-grants/)：资格、到期规则与风险提示。
-- [xAI Grok for Startups：按融资阶段核定额度](/d/xai-grok-startups/)：额度覆盖范围与申请材料。
-- [Modal Starter：每月 $30 免费算力](/d/modal-starter-30-free-compute/)：没融资时的替代：GPU 按秒计费。
-- [AWS Activate 初创额度：自筹最高 $5,000，经投资机构最高 $200,000](/d/aws-activate-credits/)：两档门槛与申请流程。
-- [Adobe for Startups：初创免费用 12 个月 Firefly Pro Plus 等](/d/adobe-for-startups-12m/)：同样面向初创的 AI 创作工具计划。
-- [AWS、Oracle、Azure、Google Cloud 免费额度对比](/guides/cloud-free-tier-comparison/)：永久免费、新客试用与初创额度的完整对照。
-- [2026 免费 AI API 额度盘点](/guides/free-ai-api-credits/)：不用公司身份、个人就能领的模型 API 额度。
