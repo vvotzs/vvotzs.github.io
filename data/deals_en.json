@@ -13631,7 +13631,7 @@
    "Watch for the randomly appearing Christmas gifts along the run, and keep going at least 20 seconds after collecting one",
    "Unwrap the gift on the results screen and note the one-off code; a run without a gift or short of 20 seconds yields nothing",
    "For the weekly leaderboard, type a nickname on the results screen, tick the box agreeing to the contest rules, then enter email and phone as prompted",
-   "Redeem the code at mujkaktus.cz after checking that you meet that voucher's condition (see the eligibility notes)"
+   "{'Redeem the code inside the Kaktus account': \"the rules only say to contact mujkaktus.cz support if a code will not apply and name no specific screen, so follow the self-service or app prompt once you meet that voucher's condition (see the eligibility notes)\"}"
   ],
   "source": "Added by the site editor, 2026-12-09",
   "brand_en": "Kaktus (T-Mobile Czech Republic)"
