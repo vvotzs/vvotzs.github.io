@@ -1,7 +1,7 @@
 ---
 title: "OpenCode 免费模型怎么用：内置限免、免费 API 与本地模型的限额对照"
 url: opencode-free-models
-description: "OpenCode 内置 11 款限免模型，另有 OpenRouter、NIM、Groq 与本地 Ollama 兜底；按 RPM、RPD 对比限额，写清哪条会留存数据。"
+description: "OpenCode 内置 13 款限免模型，另有 OpenRouter、NIM、Groq 与本地 Ollama 兜底；按 RPM、RPD 对比限额，写清哪条会留存数据。"
 category: ai
 kicker: "OpenCode 免费模型指南"
 crumb: "OpenCode 免费模型"
@@ -9,16 +9,16 @@ date: 2026-12-04
 verified: 2026-12-04
 modified: 2026-12-05
 draft: false
-seo_title: "OpenCode 免费模型：11 款内置限免对照"
+seo_title: "OpenCode 免费模型：13 款内置限免对照"
 topic: "AI 编程"
 card_title: "内置限免、免费 API 与本地模型怎么选"
 card_desc: "11 家平台的免费额度与 RPM/RPD 限制，附接入步骤 →"
 read_note: "各平台官方文档，2026-12-04 读取；标「常见反馈」的未经官方确认，未写明的汇总在「提醒与待核实」。"
 title_en: "Free Models in OpenCode: Built-in Freebies, Free APIs and Local Models"
-description_en: "OpenCode ships 11 free models, with OpenRouter, NVIDIA NIM, Groq and local Ollama as backups. Limits by RPM, RPD and TPD, and which free tiers keep your data."
+description_en: "OpenCode ships 13 free models, with OpenRouter, NVIDIA NIM, Groq and local Ollama as backups. Limits by RPM, RPD and TPD, and which free tiers keep your data."
 kicker_en: "OPENCODE FREE MODELS"
 crumb_en: "OpenCode free models"
-seo_title_en: "OpenCode Free Models: 11 Built-in and Free APIs"
+seo_title_en: "OpenCode Free Models: 13 Built-in and Free APIs"
 topic_en: "AI coding"
 card_title_en: "Built-in, free APIs or local models"
 card_desc_en: "Free allowances and rate limits across 11 providers, plus setup →"
@@ -28,7 +28,7 @@ body_en: |
 
   ## The short answer: built-in first, one free API as backup
 
-  - **Easiest**: Install OpenCode and pick a model marked Free in /models. The official table listed 11 on 4 Dec 2026, all free for a limited time and only inside the OpenCode client.
+  - **Easiest**: Install OpenCode and pick a model marked Free in /models. The official table listed 13 on 8 Dec 2026, all free for a limited time and only inside the OpenCode client.
   - **Longer-term free**: OpenRouter's :free models, NVIDIA NIM, Groq's Free plan and the Gemini API free tier are rate-limited but have no end date; local Ollama has no cap beyond your hardware.
   - **The big catch**: Free models can disappear any day and some keep your data during the free period. Keep company code and secrets off free tiers, and hold a pay-as-you-go API in reserve for work that matters.
 
@@ -47,7 +47,7 @@ body_en: |
 
   Ordered from easiest to set up; the sign-up notes tag lists what each provider asks for, and anything we haven't confirmed is collected under Caveats and open questions.
 
-  - **[OpenCode built-in free models](/en/d/opencode-zen-free-models/)**: Free allowance: 11 limited-time free models; Limits: OpenCode client only; 5 of them, Big Pickle included, retain data while free; Sign-up notes: Login requirement not stated
+  - **[OpenCode built-in free models](/en/d/opencode-zen-free-models/)**: Free allowance: 13 limited-time free models; Limits: OpenCode client only; 7 of them, Big Pickle included, retain data while free; Sign-up notes: Login requirement not stated
   - **[OpenRouter :free models](/en/d/openrouter-qwen4-max-free/)**: Free allowance: $0 on any :free model; Limits: 20 a minute; 50 a day under 10 credits bought, 1,000 a day at 10+; Sign-up notes: Account and API key
   - **NVIDIA NIM**: Free allowance: Free prototyping, OpenAI-compatible; Limits: Most models up to 40 a minute, no card; Sign-up notes: No card; phone check not stated
   - **Groq Free**: Free allowance: gpt-oss-120b, gpt-oss-20b, qwen3.8-27b; Limits: Each 30 RPM, 1K RPD, 8K TPM, 200K TPD; Sign-up notes: No payment on the Free plan
@@ -82,7 +82,7 @@ body_en: |
 
   ## FAQ
 
-  - **Which models are free inside OpenCode?**: The official table listed 11 on 4 December 2026, all free for a limited time and only usable inside the OpenCode client — pick the ones marked Free in /models. Models come and go, so check the list before relying on one.
+  - **Which models are free inside OpenCode?**: The official table listed 13 on 8 December 2026, all free for a limited time and only usable inside the OpenCode client — pick the ones marked Free in /models. The newest, SubQ Savant 1.4 Free, has its own daily request limit, and Tinsel Alpha Free is only offered in some regions. Models come and go, so check the list before relying on one.
   - **What do I do when the built-in freebies run out?**: Add a permanently free API as a fallback: OpenRouter's :free models, NVIDIA NIM and the Groq free tier are rate-limited by requests or tokens but have no end date. For offline work, run Ollama locally.
   - **Can I send company code to a free model?**: Better not. Some models retain data during the free period and your code or keys may feed training. Keep one paid pay-as-you-go API as a backstop for real work and never hand keys to a free tier.
 
@@ -92,7 +92,7 @@ body_en: |
   > **Stay within the rules**: We don't cover getting around rate limits, mass sign-ups or calling the free models from other tools; those can get an account or IP blocked.
 
   - **Free models get pulled**: Every free model in OpenCode's table is marked limited-time; common reports say a given model stops being free after weeks or months.
-  - **Data retention**: Big Pickle, Tidepool Alpha, Seaglass Alpha, Iceman and Flint 40B retain data while free (Flint 40B for 30 days); keep company code, keys and personal data out.
+  - **Data retention**: Big Pickle, Tidepool Alpha, Seaglass Alpha, Iceman and Flint 40B retain data while free (Flint 40B for 30 days); Tinsel Alpha keeps data for 30 days and SubQ Savant 1.4 keeps requests for misuse review, though neither is used for training; keep company code, keys and personal data out.
   - **403 and 429 errors**: Common reports: some network or data-centre IPs get a 403 on the built-in free models, and per-IP limits bring 429s sooner. Switch to another API or a local model when it happens.
   - **Context may be shorter**: Common reports say some free variants have shorter context than the paid ones, so large-repo tasks can get cut off.
   - **Not yet confirmed**: Not stated by the providers: whether OpenCode's built-in free models need an OpenCode sign-in, whether NVIDIA NIM asks for a phone check, and DeepSeek's new-user credit and ID check. The shorter-context reports above are also unconfirmed.
@@ -127,7 +127,7 @@ OpenCode 是开源的终端 AI 编程代理，自带一批限时免费模型，�
 
 ## 先说结论：先用内置限免，再接一家免费 API 兜底
 
-- **最省事**：装好 OpenCode 后在 /models 里直接选带 Free 的模型，官方表 2026-12-04 共 11 款，全部限时免费、只能在 OpenCode 客户端里用。
+- **最省事**：装好 OpenCode 后在 /models 里直接选带 Free 的模型，官方表 2026-12-08 共 13 款，全部限时免费、只能在 OpenCode 客户端里用。
 - **长期免费**：OpenRouter 的 :free 模型、NVIDIA NIM、Groq Free、Gemini API 免费档按次数或 token 限流但没有到期日；本地 Ollama 不限量，只看你的电脑。
 - **最大的坑**：限免模型随时下架，部分模型免费期会留存数据；别把公司代码或密钥交给免费档，关键任务留一家付费按量 API 作后备。
 
@@ -146,7 +146,7 @@ RPM 是每分钟请求数，RPD 是每天请求数，TPM / TPD 是每分钟 / �
 
 按上手难度排；「大陆可用」一项只写官方写明的情况，标 — 的为官方未写明，汇总在「提醒与待核实」。
 
-- **[OpenCode 内置免费模型](/d/opencode-zen-free-models/)**：免费内容：11 款限时免费模型；限制：只能在 OpenCode 客户端内用；Big Pickle 等 5 款免费期留存数据；大陆：—
+- **[OpenCode 内置免费模型](/d/opencode-zen-free-models/)**：免费内容：13 款限时免费模型；限制：只能在 OpenCode 客户端内用；Big Pickle 等 7 款免费期留存数据；大陆：—
 - **[OpenRouter :free 模型](/d/openrouter-qwen4-max-free/)**：免费内容：模型名带 :free 即 $0；限制：20 次/分；买过不足 10 credits 每天 50 次，满 10 credits 每天 1,000 次；大陆：—
 - **NVIDIA NIM**：免费内容：免费原型调用，OpenAI 兼容；限制：多数模型最高 40 次/分，免绑卡；大陆：—
 - **Groq Free**：免费内容：gpt-oss-120b、gpt-oss-20b、qwen3.8-27b；限制：每款 30 次/分、1K 次/天、8K TPM、200K TPD；大陆：—
@@ -181,7 +181,7 @@ RPM 是每分钟请求数，RPD 是每天请求数，TPM / TPD 是每分钟 / �
 
 ## 常见问题
 
-- **OpenCode 内置的免费模型有哪几款？**：官方表 2026-12-04 列了 11 款，全部限时免费、只能在 OpenCode 客户端里用，在 /models 里选带 Free 的那几项就行。模型随时下架，用前看一眼列表。
+- **OpenCode 内置的免费模型有哪几款？**：官方表 2026-12-08 列了 13 款，全部限时免费、只能在 OpenCode 客户端里用，在 /models 里选带 Free 的那几项就行。最新加入的 SubQ Savant 1.4 Free 有单独的每日请求上限，Tinsel Alpha Free 只在部分地区可用。模型随时下架，用前看一眼列表。
 - **内置限免用完了怎么办？**：接一家长期免费的 API 兜底：OpenRouter 的 :free 模型、NVIDIA NIM、Groq 免费档按次数或 token 限流但没有到期日；不想联网就用本地 Ollama。
 - **免费模型能把公司代码发过去吗？**：不建议。部分模型在免费期会留存数据，公司代码或密钥可能被用于训练；关键任务留一家付费按量 API 作后备，别把密钥交给免费档。
 
@@ -191,7 +191,7 @@ RPM 是每分钟请求数，RPD 是每天请求数，TPM / TPD 是每分钟 / �
 > **按规则用，不要绕限制**：本站不提供绕过限流、批量注册或从第三方直连免费模型的方法，这类做法可能导致账号或 IP 被封。
 
 - **限免会下架**：官方表里的免费模型全部标注限时，常见反馈是某款会在几周到几个月后停止免费。
-- **数据留存**：Big Pickle、Tidepool Alpha、Seaglass Alpha、Iceman 与 Flint 40B 免费期会留存数据（Flint 40B 保留 30 天）；别发公司代码、密钥和个人信息。
+- **数据留存**：Big Pickle、Tidepool Alpha、Seaglass Alpha、Iceman 与 Flint 40B 免费期会留存数据（Flint 40B 保留 30 天）；Tinsel Alpha 保留 30 天、SubQ Savant 1.4 留存请求供滥用审查，这两款不用于训练；别发公司代码、密钥和个人信息。
 - **403 与 429**：常见反馈：部分网络或机房 IP 调用内置免费模型会返回 403，额度按 IP 计时会更快遇到 429；遇到就换一家 API 或本地模型。
 - **上下文可能更短**：常见反馈：部分免费模型的上下文比付费版短，大仓库任务容易被截断。
 - **待核实**：官方没有写明的几项：OpenCode 内置免费模型、OpenRouter、NVIDIA NIM、Groq、Cloudflare Workers AI 在中国大陆能否使用；内置免费模型是否需要登录 OpenCode 账号；DeepSeek 新用户赠额与实名要求；以及上面「上下文可能更短」一条。

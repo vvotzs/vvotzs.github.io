@@ -1,17 +1,17 @@
 ---
-title: '[台/泰/马/越]Klook Data Bank上线礼：免费领0.5–50GB旅行数据（至12/31）'
+title: '[台/泰/马/越]Klook Data Bank上线礼：领0.5–50GB数据，只能抵扣购买的eSIM（至12/31或领完）'
 url: klook-data-bank-gift
 category: esim
 link: https://www.klook.com/en-MY/esim/databank/GTM2026/
 domain: klook.com
 brand: Klook
-value: 0.5–50GB 免费数据
+value: 0.5–50GB 数据（抵扣购买的eSIM）
 value_num: 10
 cost: 需要充值
 value_tier: low
 utility: false
 backlogged: false
-highlight: Klook 账户在台湾/泰国/马来西亚/越南可开一个神秘数据礼盒（0.5–50GB），存进 Data Bank 后可叠在下次买的 eSIM 上，或转赠 2–5 位朋友
+highlight: Klook 账户在台湾/泰国/马来西亚/越南可开一个神秘数据礼盒（0.5–50GB），存进 Data Bank 后只能叠加在购买的合格 eSIM 上，不是单独的免费流量；领取、转赠截至 2026-12-31 或礼盒领完为止
 regions: '[台/泰/马/越] 仅账户居住地为台湾、泰国、马来西亚、越南的Klook用户'
 cn_usable: 'no'
 kyc_level: foreign_only
@@ -36,13 +36,13 @@ steps:
 - 下次买合格 eSIM 时在结账页叠加 Data Bank 余额（先用赠送数据）
 - 想送朋友就在活动页用「Gift a friend」发出，对方须同为符合市场账户且只能收 1 份
 risk: 礼盒随机，多数是小额（0.5–3GB）；必须买 eSIM 才能用，单独领不到免费流量；居住地按 Klook 账户判定，中国大陆账户看不到入口；数据不是现金、不可提现，180 天不用会消失。
-source: Klook 官方 Data Bank 活动页 + 官方活动 T&C（databank_gtm_2026，市场限台/泰/马/越，2026-11-16 至 12-31）；2026-12-01 复核：Klook Data Bank 免费包只覆盖台湾/泰国/马来西亚/越南，不含中国大陆，不标 cn_usable
-last_verified: '2026-12-01'
+source: Klook 官方 Data Bank 活动页 + 官方活动 T&C（databank_gtm_2026，市场限台/泰/马/越，2026-11-16 至 12-31）；2026-12-08 复核：官方写明 banked data 只能加到购买的 eSIM、不能单独使用，领取截至 2026-12-31 或领完；2026-12-01 复核：Klook Data Bank 免费包只覆盖台湾/泰国/马来西亚/越南，不含中国大陆，不标 cn_usable
+last_verified: '2026-12-08'
 verified: true
 draft: false
-title_en: '[TW/TH/MY/VN] Klook Data Bank launch gift: 0.5–50GB of free travel data (to 12/31)'
-value_en: 0.5–50GB of free data
-highlight_en: Klook accounts in Taiwan, Thailand, Malaysia or Vietnam can open a mystery data gift box (0.5–50GB), store it in the Data Bank to add to a later eSIM purchase, or pass it to 2–5 friends
+title_en: '[TW/TH/MY/VN] Klook Data Bank launch gift: 0.5–50GB of data, only usable on an eSIM you buy (to 12/31 or while it lasts)'
+value_en: 0.5–50GB of data (applied to a purchased eSIM)
+highlight_en: Klook accounts in Taiwan, Thailand, Malaysia or Vietnam can open a mystery data gift box (0.5–50GB); it sits in the Data Bank and can only be added to an eligible eSIM you buy, not used as free data on its own; claims and gifts close on 31 Dec 2026 or when all gifts are claimed
 regions_en: '[TW/TH/MY/VN] Klook users whose account residence is Taiwan, Thailand, Malaysia or Vietnam'
 conditions_en: Klook accounts resident in Taiwan, Thailand, Malaysia or Vietnam; one claim per account; Data Bank data must stack on a purchased eligible eSIM and cannot stand as a free eSIM; no mixing with promo codes or vouchers; home-market eSIMs are excluded; destinations such as Argentina, Brunei, Latin America, Guam, the Maldives and Mongolia are unsupported.
 risk_en: The box is random and mostly small (0.5–3GB); you must buy an eSIM to use it, so it isn't free data on its own; residency is decided by the Klook profile and mainland Chinese accounts don't see the entry; the data isn't cash, can't be withdrawn and disappears if unused for 180 days.
