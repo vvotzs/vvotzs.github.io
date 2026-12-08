@@ -1838,6 +1838,24 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://bricksub.com/d/kaktus-czech-free-data-game/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/kaktus-czech-free-data-game/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/kaktus-czech-free-data-game/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/en/d/kaktus-czech-free-data-game/"/>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://bricksub.com/en/d/kaktus-czech-free-data-game/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/kaktus-czech-free-data-game/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/kaktus-czech-free-data-game/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/en/d/kaktus-czech-free-data-game/"/>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://bricksub.com/d/qiniu-conatus-free-100m-daily/</loc>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/qiniu-conatus-free-100m-daily/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/qiniu-conatus-free-100m-daily/"/>
@@ -4030,24 +4048,6 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/hsbc-premier-switch-500/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/en/d/hsbc-premier-switch-500/"/>
     <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://bricksub.com/d/hostinger-black-friday/</loc>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/hostinger-black-friday/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/hostinger-black-friday/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/en/d/hostinger-black-friday/"/>
-    <lastmod>2026-11-19</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://bricksub.com/en/d/hostinger-black-friday/</loc>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/hostinger-black-friday/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/hostinger-black-friday/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/en/d/hostinger-black-friday/"/>
-    <lastmod>2026-11-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
