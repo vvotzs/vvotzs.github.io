@@ -1154,6 +1154,14 @@ SECURITY_CSP = " ".join([
 ])
 
 
+# 指南合集 / 分类页的 <html> 也要有 js 类（2026-12-08）：这两类页不加载 assets/js/app.js，
+# 而 html.js 是 app.js 第一行才加上的；style.css 里
+# `html:not(.js) .card.is-sp, html:not(.js) .cat-sp, html:not(.js) .gd-sp{display:none}`
+# 于是把它们服务端渲染的广告格整卡藏掉了（广告从「app.js 插回来」改成服务端直出之后，
+# 这条按老逻辑写的隐藏规则成了死标记）。这两个模板各插一行内联脚本顶上，语义与 app.js 一致：
+# 真·无 JS 的浏览器仍旧命中隐藏规则，空广告框不会出现。
+JS_CLASS_JS = "<script>document.documentElement.classList.add('js')</script>"
+
 def security_meta() -> str:
     """所有页面 <head> 前部：referrer 策略 + CSP（meta 下发，静态托管没有响应头）。"""
     return ('<meta name="referrer" content="strict-origin-when-cross-origin">\n'
@@ -6759,6 +6767,7 @@ def render_category_page(
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 {security_meta()}
+{JS_CLASS_JS}
 <title>{e(seo_title)}</title>
 <meta name="description" content="{e(desc)}">
 <meta name="author" content="{site_name}">
@@ -8711,6 +8720,7 @@ def render_guides_index_page(today, lang: str, deals_by_id: dict | None = None, 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 {security_meta()}
+{JS_CLASS_JS}
 <title>{e(seo_title)}</title>
 <meta name="description" content="{e(desc)}">
 <meta name="author" content="{site_name}">
