@@ -37,7 +37,7 @@ source: Visible官方Free Trial页（2026-11-23实读：15天、免信用卡、�
 last_verified: '2026-12-01'
 verified: true
 draft: false
-title_en: '[US] Visible: 15-day free trial with unlimited data and a real US number, no card'
+title_en: '[US] Visible free trial: 15 days unlimited, no card'
 value_en: 15 days unlimited (about $13)
 highlight_en: 'Visible, Verizon''s prepaid brand: 15 days of unlimited data, talk, text and hotspot through an eSIM with a temporary US number; no card, no auto-renewal, switch to a paid plan only if you keep the line'
 regions_en: '[US] Must activate inside the United States; needs an unlocked eSIM phone'

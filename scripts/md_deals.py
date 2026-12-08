@@ -65,6 +65,7 @@ ID_RE = re.compile(r"^[a-z0-9][a-z0-9-]{2,63}$")  # 3–64 字符，与 build_si
 # 是必填项，空值不会走到这里；steps 为空时保持原步骤（写空 = 不想改，不是删步骤）。
 CLEARABLE = (
     "start", "end", "comm_verified",
+    "meta_desc",  # 手写的 meta description（英文用 meta_desc_en，见下）
     "aff_url",  # 连带清 affiliate（见 main）
     "caution_badge", "caution_badge_en",
     "cn_usable", "kyc_level", "kyc_note", "identity_requirement", "residency_requirement",
@@ -222,6 +223,10 @@ def load_md_deals() -> list[tuple[dict, dict, dict]]:
                 zh[k] = int(flag) if k == "utility" else flag
         if _s(meta.get("kyc_note")):
             zh["kyc_note"] = _s(meta.get("kyc_note"))
+        # 手写的 meta description（2026-12-09）：搜索摘要与卡片导语（highlight）解耦，
+        # 没写就由 highlight 拼；表单写了空值 = 清空（见 CLEARABLE）。
+        if _s(meta.get("meta_desc")):
+            zh["meta_desc"] = _s(meta.get("meta_desc"))
         # 通信参数（2026-12-08 进表单）：md 里写了才覆盖，没写沿用 deals.json；
         # 表单写了空值 = 清空这一项（见 CLEARABLE / main），因为 CMS 下拉不选就是空串。
         for k, ok in COMM_CHOICE.items():
@@ -299,6 +304,10 @@ def load_md_deals() -> list[tuple[dict, dict, dict]]:
             )
             continue
         en = {k: v for k, v in en.items() if v}
+        # 手写的英文 meta description（2026-12-09）：选填，不写就由 highlight 拼，
+        # 和上面六项必填英文不同，不能进 lack 检查（否则全站英文侧全被「待补英文」挡下）。
+        if _s(meta.get("meta_desc_en")):
+            en["meta_desc"] = _s(meta.get("meta_desc_en"))
         en["source"] = _s(meta.get("source_en")) or f"Added by the site editor, {today}"
         # 表单没填英文来源时沿用已有译文里的 source：以前每天重建都把日期刷成今天，
         # 即使正文一个字没改也会产生一次提交（2026-12-06）。
@@ -309,7 +318,8 @@ def load_md_deals() -> list[tuple[dict, dict, dict]]:
             en["_brand_en_auto"] = True
             en["brand_en"] = (urlparse(url).hostname or "").removeprefix("www.").split(".")[0].title()
         out.append((zh, en, {"brand": bool(brand_text), "value_num": bool(value_num_text), "verified": explicit_verified,
-                             "lang": "both", "clear": clear}))
+                             "lang": "both", "clear": clear,
+                             "clear_en": ["meta_desc"] if "meta_desc_en" in meta and _blank(meta.get("meta_desc_en")) else []}))
     return out
 
 
@@ -390,6 +400,8 @@ def main() -> int:
                     en.pop("brand_en", None)
             if source_auto and cur_en.get("source"):
                 en["source"] = cur_en["source"]
+            for k in form.get("clear_en") or []:
+                cur_en.pop(k, None)
             merged_en = {**cur_en, **en}
             if merged_en != cur_en:
                 en_map[zh["id"]] = merged_en

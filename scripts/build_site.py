@@ -731,7 +731,7 @@ ZH_DESC = (
     "全球优惠与免费资源情报平台，持续收录并人工核验免费 AI Token、Crypto 空投、海外银行开户奖励、"
     "跨境汇款优惠、免费 VPS 和 eSIM 流量。提供参与条件、适用地区、领取步骤、官方来源与截止时间。"
 )
-EN_TITLE = "Deal Hunter · Free AI Credits, VPS, eSIM, Cashback & Bank Bonuses"
+EN_TITLE = "Deal Hunter · Free AI Credits, VPS, eSIM & Bank Bonuses"
 EN_DESC = (
     "Deal Hunter: hand-checked global deals — free AI credits, VPS and cloud, eSIM data, cashback and "
     "bank bonuses, each with value, requirements and deadline."
@@ -1099,18 +1099,82 @@ _ADBLOCK_RECOVERY = (
 )
 
 
+# 2026-12-09 Consent Mode v2 静态地区默认值（二审方案 B 节，站长批「全修」）。
+# Google 只对「看到欧洲同意消息的人」在 CMP 里 update 同意状态，EEA/英/瑞之外必须由站点自己
+# 下默认值（Google 原文）；所以这里是三层，按 IP 匹配 ISO 3166-2 码（写 "EU"/"EEA"/"UK" 会被
+# 静默忽略）。region 段必须排在全局段之前；同一信号在更具体的一段里出现过，就以那一段为准。
+#   ① 需事前同意的法域 → 四个信号全部 denied（欧洲的放行交给 Google 认证 CMP 的 update）
+#   ② 同意制 / 自动化决策法域 → 只关广告信号，统计照旧（这四国的广告收入可忽略，保持 denied 零成本）
+#   ③ 其余地区（美国、日本、港台韩、加澳…）→ 全部 granted，访客可在页脚「Cookie 设置」一键关
+# 数组是「数据不是代码」：只增不减，季度复核一次；改这里必须同步 build 断言（见 _assert_consent_regions）。
+_CONSENT_DENIED_ALL = (
+    # EU 27
+    "AT", "BE", "BG", "HR", "CY", "CZ", "DK", "EE", "FI", "FR", "DE", "GR", "HU",
+    "IE", "IT", "LV", "LT", "LU", "MT", "NL", "PL", "PT", "RO", "SK", "SI", "ES", "SE",
+    # EEA 其余三国
+    "IS", "LI", "NO",
+    # 英国、瑞士（Google 把 CH 并入欧洲三地）
+    "GB", "CH",
+    # 欧盟领土但独立 ISO 码的海外省 / 领地：漏一个就是法国 / 西班牙公民拿 granted
+    "GF", "GP", "MQ", "RE", "YT", "AX",
+    # fail-closed（二审 §B「暂缓」：魁北克 25 号法 / 土耳其 KVKK / 俄罗斯 152-FZ 偏同意制，
+    # 核完法条前先 denied；三国流量对收入的贡献可忽略，宁可少收不可漏判）
+    "CA", "TR", "RU",
+)
+_CONSENT_ADS_DENIED = (
+    # 新加坡 PDPC：画像 / 个性化广告要明示同意，不认 opt-out；
+    # 巴西 ANPD cookie 指引：广告 cookie 原则同意；
+    # 中国 PIPL 自动化决策：不做个性化推荐即无第 24 条问题；
+    # 印度 DPDP 核心义务 2027-05-13 才生效，现在翻成 granted 是白白制造暴露。
+    "CN", "SG", "IN", "BR",
+)
+
+
+def _assert_consent_regions() -> None:
+    """二审 R4：数组漏国 / 重复 / 误删在构建期就拦住，不带上线。
+
+    只查结构不查法条：长度、重复、关键码必须在位（欧洲三地 + 海外领地 + fail-closed 三国）。
+    数组只增不减——真要多加国家，改上面的常量并同步这里的数量。"""
+    for name, codes, want in (
+        ("_CONSENT_DENIED_ALL", _CONSENT_DENIED_ALL, 41),
+        ("_CONSENT_ADS_DENIED", _CONSENT_ADS_DENIED, 4),
+    ):
+        if len(set(codes)) != len(codes):
+            raise SystemExit(f"{name} 有重复的 ISO 码：{sorted({c for c in codes if codes.count(c) > 1})}")
+        if len(codes) != want:
+            raise SystemExit(f"{name} 应有 {want} 个 ISO 码，实际 {len(codes)} 个（漏国就是漏判）")
+        for code in codes:
+            if not (len(code) == 2 and code.isalpha() and code.isupper()):
+                raise SystemExit(f"{name} 里的 {code!r} 不是 ISO 3166-2 两位大写码")
+    for must in ("DE", "FR", "GB", "CH", "NO", "GF", "RE", "AX", "CA", "TR", "RU"):
+        if must not in _CONSENT_DENIED_ALL:
+            raise SystemExit(f"_CONSENT_DENIED_ALL 缺关键码 {must}")
+
+
 def adsense_head() -> str:
+    denied = ",".join(f'"{c}"' for c in _CONSENT_DENIED_ALL)
+    ads_denied = ",".join(f'"{c}"' for c in _CONSENT_ADS_DENIED)
     return (
         "<script>" + _NOGA_INLINE +
         "window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}"
         "window.__dhConsentDefault=true;"
         'gtag("consent","default",{ad_storage:"denied",ad_user_data:"denied",'
-        'ad_personalization:"denied",analytics_storage:"denied",wait_for_update:500});</script>\n'
+        'ad_personalization:"denied",analytics_storage:"denied",wait_for_update:500,'
+        f'region:[{denied}]}});'
+        'gtag("consent","default",{ad_storage:"denied",ad_user_data:"denied",'
+        'ad_personalization:"denied",analytics_storage:"granted",wait_for_update:500,'
+        f'region:[{ads_denied}]}});'
+        'gtag("consent","default",{ad_storage:"granted",ad_user_data:"granted",'
+        'ad_personalization:"granted",analytics_storage:"granted",wait_for_update:500});</script>\n'
         "<script>if(!window.__dhNoGA){var s=document.createElement(\"script\");s.async=true;"
         "s.src=\"https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6092071115962598\";"
         "s.crossOrigin=\"anonymous\";document.head.appendChild(s);}</script>"
         "\n" + _ADBLOCK_RECOVERY
     )
+
+
+# 模块级跑一次（不是每页跑 3000 次）：数组坏了就在构建一开始就停
+_assert_consent_regions()
 
 
 # 2026-12-06 安全 meta：全站每一页都在 <head> 前部带 referrer 策略与 CSP。
@@ -3441,16 +3505,12 @@ def render_deal_page(deal: dict, en: dict, lang: str, today, en_map: dict, relat
 
     # 已结束条目的 meta description 以「已结束。」/「Ended.」开头（与 <title> 的前缀一致），
     # 前缀算在 60–85 / 120–156 的预算里，不另外超长。
-    desc_parts: tuple[str, ...] = (highlight, content, conditions, strip_region_bracket(regions))
-    ended_prefix = ""
-    if expired:
-        ended_prefix = "Ended. " if is_en else "已结束。"
-        desc_parts = (ended_prefix + desc_parts[0],) + desc_parts[1:]
+    ended_prefix = ("Ended. " if is_en else "已结束。") if expired else ""
     # 英文前缀 7 个字符先不挤占正文 120–156 的预算（否则「Ended.」会把原本刚好 156 的完整句挤掉，
     # 描述被迫从正文中段起头）；拼好后再按整句 / 分句 / 词边界收回预算之内。
     # 2026-12-06 第三轮复检 4.2：原来到这里就输出，32–73 页英文 desc 到 157–166，SERP 截掉的正好是
     # 金额 / 门槛。体检 check_descriptions 仍按不带前缀的正文校验（不会因为前缀让整站停更）。
-    desc = seo_description(*desc_parts, budget_extra=len(ended_prefix) if is_en else 0)
+    desc = deal_meta_desc(deal, en, is_en, ended_prefix)
     if not desc:
         desc = re.sub(r"\s+", " ", title_text).strip()
     if ended_prefix:
@@ -4123,6 +4183,30 @@ def fit_description(text: str) -> str:
     return _desc_repair(desc, end)
 
 
+def deal_meta_desc(deal: dict, en: dict, is_en: bool, ended_prefix: str = "") -> str:
+    """详情页 meta description：数据里手写的 meta_desc（英文侧 meta_desc_en）优先，没写才由导语拼。
+
+    2026-12-09：搜索摘要与卡片导语解耦——highlight 同时是详情页第一段和卡片摘要，想把搜索
+    摘要换个说法（问句 / 答案前置、补上「谁能开」）又不动页面文案，就在 md 里写 meta_desc。
+    手写值也守同一套预算：超过 120–156 字符才按整句收口，结尾缺句末标点补一个。
+    """
+    custom = re.sub(r"\s+", " ", str((en.get("meta_desc") if is_en else deal.get("meta_desc")) or "")).strip()
+    if custom:
+        end = "." if is_en else "。"
+        dmax = _DESC_LIMITS["en" if is_en else "zh"][1] + len(ended_prefix)
+        if ended_prefix:
+            custom = ended_prefix + custom
+        if custom[-1] not in _DESC_ENDERS:
+            custom = _desc_repair(custom, end)
+        return desc_fit_budget(custom, dmax, is_en) if len(custom) > dmax else custom
+    pick = (lambda key: en.get(key) or deal.get(key) or "") if is_en else (lambda key: deal.get(key) or "")
+    parts: tuple[str, ...] = (
+        ended_prefix + pick("highlight"), pick("content"), pick("conditions"),
+        strip_region_bracket(pick("regions")),
+    )
+    return seo_description(*parts, budget_extra=len(ended_prefix) if is_en else 0)
+
+
 # ------------------------------------------- 合规页面（/about/ /privacy/ /disclosure/）
 # AdSense 审核要求的几个静态页：纯静态生成，面包屑 + canonical + hreflang + WebPage
 # 结构化数据；页脚只加一行「关于 · 隐私 · 披露」文字链接，不写免责长句。
@@ -4194,12 +4278,17 @@ def render_legal_page(kind: str, lang: str, today) -> str:
     switch_aria = ui("page_switch_aria_zh") if is_en else ui("page_switch_aria")
     og_image = OG_IMAGE_EN if is_en else OG_IMAGE
 
-    sections = "".join(
-        f'<section class="dp-sec"><h2>{e(heading)}</h2>'
-        + "".join(f"<p>{e(para)}</p>" for para in paras)
-        + "</section>"
-        for heading, paras in page["sections"]
-    )
+    # 分节可以带第三个元素当锚点 id（目前只有日语外部送信告知用：#ja-external-transmission）；
+    # 没有 id 的分节照旧，元素结构与样式一个字不动。
+    def _sec_html(sec) -> str:
+        sid = f' id="{e(sec[2])}"' if len(sec) > 2 else ""
+        return (
+            f'<section class="dp-sec"{sid}><h2>{e(sec[0])}</h2>'
+            + "".join(f"<p>{e(para)}</p>" for para in sec[1])
+            + "</section>"
+        )
+
+    sections = "".join(_sec_html(sec) for sec in page["sections"])
 
     ld = ld_json(
         [
@@ -4609,11 +4698,27 @@ def _suffix(is_en: bool) -> str:
     return " · " + _SITE_NAMES["en" if is_en else "zh"]
 
 
-def titled(body_full: str, is_en: bool, cap: float | None = None) -> str:
-    """详情页 <title>：在总宽度上限内尽量带站名后缀。"""
+def titled(body_full: str, is_en: bool, cap: float | None = None, yield_suffix: bool = False) -> str:
+    """详情页 <title>：在总宽度上限内尽量带站名后缀。
+
+    yield_suffix：详情页（prepare_short_titles）专用——正文自己就超过「整条上限 - 后缀」的
+    宽度时，站名后缀让位给正文（见下）；分类页 / 指南页 / 归档页仍然一律带后缀。
+    """
     if cap is None:
         cap = _TITLE_MAX["en" if is_en else "zh"]
     budget = cap - _title_width(_suffix(is_en), is_en)
+    # 2026-12-09 站长批「改」：英文正文自己就超过「整条上限 - 后缀」的宽度（46 字符 ≈ 550px）时，
+    # 站名后缀让位给正文——正文按整条上限（60 字符 ≈ 600px）保留，不再为了塞后缀把后半段剪掉
+    # （后缀在搜索结果里本来就常落在 600px 之外）。正文装得下后缀的页面一个字不动，后缀照留。
+    # 中文标题按站长口径不参与这条规则。
+    _flat = re.sub(r"\s+", " ", str(body_full or "")).strip()
+    if is_en and yield_suffix and _title_width(_flat, is_en) > budget:
+        body = short_title(_flat, is_en, cap)
+        if body and _title_tail_risky(body, is_en):
+            alt = short_title(_flat, is_en, cap, avoid_risky=True, natural_only=True)
+            if alt and _title_width(alt, is_en) >= 0.75 * _title_width(body, is_en):
+                return alt
+        return body
     body = short_title(body_full, is_en, budget)
     # 预算内收口切在金额/单位中间时，放宽到整条上限再找一个完整断点；找得到就
     # 优先保住完整金额（必要时让出品牌后缀），找不到再按原样收。
@@ -4679,7 +4784,7 @@ def prepare_short_titles(deals: list[dict], en_map: dict) -> None:
             if deal.get("status") == "expired":
                 prefix = "Ended · " if is_en else "截止 · "
             full[deal["id"]] = prefix + body
-            picked[deal["id"]] = titled(full[deal["id"]], is_en)
+            picked[deal["id"]] = titled(full[deal["id"]], is_en, yield_suffix=True)
         seen = Counter(picked.values())
         for deal_id, short in picked.items():
             _SHORT_TITLES[(lang, deal_id)] = short if seen[short] == 1 else full[deal_id]
@@ -6566,10 +6671,13 @@ def render_category_page(
     pick = 1 if is_en else 0
     cs_btn, cs_modal = cat_search_parts(lang)
     meta = CATEGORY_PAGE[slug]
+    # 2026-12-09：标题里的在架数量用 len(cat_deals) 现算（{n} 占位），不写死数字——
+    # 站每天新增条目，写死的「186 个在架优惠」几天就成假信息。
+    live_n = str(len(cat_deals))
     h1 = meta["h1"][pick]
-    seo_title = list_title(meta["title"][pick], is_en)
+    seo_title = list_title(meta["title"][pick].replace("{n}", live_n), is_en)
     lead = meta["lead"][pick]
-    desc = fit_description(meta["desc"][pick])
+    desc = fit_description(meta["desc"][pick].replace("{n}", live_n))
     # 面包屑的当前页用「短分类名」，避免和下面一模一样的 H1 长尾标题重复
     # （2026-12-01 Jun 指出）；H1 本身保持长尾不动。英文页走 CAT_EN 的短名。
     cat_short = (
@@ -9552,10 +9660,7 @@ def check_descriptions(deals: list[dict], en_map: dict) -> tuple[list[str], list
                 if lang == "en"
                 else (lambda key: deal.get(key) or "")
             )
-            desc = seo_description(
-                pick("highlight"), pick("content"), pick("conditions"),
-                strip_region_bracket(pick("regions")),
-            )
+            desc = deal_meta_desc(deal, en, lang == "en")
             problems = []
             if not (dmin <= len(desc) <= dmax):
                 problems.append(f"{len(desc)} 字（预算 {dmin}–{dmax}）")

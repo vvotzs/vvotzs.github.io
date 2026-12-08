@@ -53,7 +53,7 @@ source: Cricket Wireless 官方 free-trial 页与 tryCricket EULA（2026-11-19 �
 last_verified: '2026-12-01'
 verified: true
 draft: false
-title_en: '[US] Cricket 14-day free trial: 3GB + unlimited calls and texts (eSIM, no credit card)'
+title_en: '[US] Cricket free trial: 14 days, 3GB, no card'
 value_en: 3GB / 14 days (about $15)
 highlight_en: Use the tryCricket app on an unlocked eSIM phone for a 14-day trial with 3GB of data and unlimited US calls and texts, without disturbing your current plan and without a credit card
 regions_en: '[US] Inside the US only; an unlocked eSIM phone'

@@ -1233,7 +1233,7 @@
   "source": "OpenRouter official model page (qwen/qwen4-max:free, Price: Free, 1M context, released 2026-11-16) + Tencent Hy4 Flash free endpoint page"
  },
  "cricket-free-trial-14d": {
-  "title": "[US] Cricket 14-day free trial: 3GB + unlimited calls and texts (eSIM, no credit card)",
+  "title": "[US] Cricket free trial: 14 days, 3GB, no card",
   "highlight": "Use the tryCricket app on an unlocked eSIM phone for a 14-day trial with 3GB of data and unlimited US calls and texts, without disturbing your current plan and without a credit card",
   "regions": "[US] Inside the US only; an unlocked eSIM phone",
   "value": "3GB / 14 days (about $15)",
@@ -6470,7 +6470,7 @@
   "source": "Merkium official pricing docs (read 2026-11-23: 7 models free permanently, no card, 30 requests a minute / one every two seconds, base_url) + rate-limit and model docs (only ganymede-1.1 publishes a 1M context and 16,384 output) + Ganymede 1.1 system card and privacy policy (no training, one-person project) + live GET /api/v1/models returning 401 invalid_api_key (endpoint up, key required, 2026-11-23)"
  },
  "visible-us-free-trial-15d": {
-  "title": "[US] Visible: 15-day free trial with unlimited data and a real US number, no card",
+  "title": "[US] Visible free trial: 15 days unlimited, no card",
   "highlight": "Visible, Verizon's prepaid brand: 15 days of unlimited data, talk, text and hotspot through an eSIM with a temporary US number; no card, no auto-renewal, switch to a paid plan only if you keep the line",
   "regions": "[US] Must activate inside the United States; needs an unlocked eSIM phone",
   "value": "15 days unlimited (about $13)",
@@ -8208,7 +8208,7 @@
   "source": "Dynadot official Black Friday/Cyber Monday page (read 2026-11-26: sale starts 11/23 00:00 UTC, .com transfer $10.49 with BFCOM26, .net $7.49, .io $21.40, bundle $19.99); Rangka price check 2026-11-25 (.com registration $8.99 with 899COM, both codes end 12/1 00:00 UTC)"
  },
  "fifth-third-momentum-checking-450": {
-  "title": "[US] Fifth Third bank bonus $450: $300 for $500 in direct deposits",
+  "title": "[US] Fifth Third Bank bonus $450 ($300 + $150)",
   "brand_en": "Fifth Third Bank",
   "highlight": "Open Momentum or Preferred Checking with the offer code and get $300 after $500 in qualifying payroll direct deposits within 90 days; move in $5,000 of new money within 45 days and hold it for 90 days for another $150",
   "regions": "[US] Florida, Georgia, Illinois, Indiana, Kentucky, Michigan, North Carolina, Ohio, Tennessee, West Virginia and South Carolina only (some CA/TX/AZ branches may open); most applicants need a branch within 50 miles or a phone application",
@@ -8222,7 +8222,8 @@
    "Watch for the bonus within 10 business days of qualifying and keep the account in good standing"
   ],
   "risk": "The official link returns 404 from outside the US, so confirm terms on the in-state application page; the $150 tier ties up $5,000 for 90 days, so take only the $300 if that money is needed elsewhere; the bank limits one account bonus per customer per year; missing the 90-day window forfeits the bonus; the bonus is taxable on Form 1099-INT.",
-  "source": "Doctor of Credit update of 2026-11-24 ($300 + $150, open through 2027-03-31, state list, 4,094-comment DP thread) plus Fifth Third's official checking-offer page (returns 404 to non-US IPs on 2026-11-26; open from an in-state network)"
+  "source": "Doctor of Credit update of 2026-11-24 ($300 + $150, open through 2027-03-31, state list, 4,094-comment DP thread) plus Fifth Third's official checking-offer page (returns 404 to non-US IPs on 2026-11-26; open from an in-state network)",
+  "meta_desc": "US residents (SSN or ITIN): $300 after $500 in payroll direct deposits within 90 days, plus $150 for keeping $5,000 for 90 days. Ends Mar 31, 2027."
  },
  "povo-fukusen-new-line-data-bonus": {
   "title": "[Japan] povo2.0 second-line sign-up: code AUKAITEKI gives 0.1GB plus 10 unlimited 24-hour passes (¥0 monthly)",
@@ -9255,7 +9256,7 @@
   "source": "AI21 official pricing page read 27 Nov 2026 (Free Trial $10 credits for 7 days, no credit card required, Jamba Mini $0.2/$0.4, Jamba Large $2/$8, unlimited seats) + X @RushixWeb3 26 Nov 2026 (the $10 credit, Jamba models, 7 days, no card)"
  },
  "tmobile-trial-30d": {
-  "title": "[US] T-Mobile Trial: 30 days free with unlimited data and satellite texting",
+  "title": "[US] T-Mobile free trial: 30 days, no card",
   "highlight": "Non-T-Mobile users get a 30-day eSIM line with unlimited high-speed data, T-Satellite texting and member perks, while the current carrier and number stay active; no credit card or credit check",
   "regions": "[US] US or Puerto Rico only, for people who are not on T-Mobile",
   "value": "30 days unlimited (about $50)",
@@ -9272,7 +9273,7 @@
   "cn_usable": false
  },
  "google-fi-free-trial-7d": {
-  "title": "[US] Google Fi free trial: 7 days with 10GB high-speed data and hotspot",
+  "title": "[US] Google Fi free trial: 7 days, 10GB, hotspot",
   "highlight": "A Google account plus a card unlocks a 7-day Fi eSIM: unlimited US calls and texts, 10GB of high-speed data and hotspot for 10 devices",
   "regions": "[US] US residents only, activated inside the US",
   "value": "7 days (10GB high-speed, about $12)",

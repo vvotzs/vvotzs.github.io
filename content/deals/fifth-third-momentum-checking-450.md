@@ -34,9 +34,10 @@ source: Doctor of Credit 2026-11-24 更新（奖励$300+$150、开户期至2027-
 last_verified: '2026-11-26'
 verified: true
 draft: false
-title_en: '[US] Fifth Third bank bonus $450: $300 for $500 in direct deposits'
+title_en: '[US] Fifth Third Bank bonus $450 ($300 + $150)'
 value_en: $450 ($300 direct-deposit bonus + $150 balance bonus)
 highlight_en: Open Momentum or Preferred Checking with the offer code and get $300 after $500 in qualifying payroll direct deposits within 90 days; move in $5,000 of new money within 45 days and hold it for 90 days for another $150
+meta_desc_en: 'US residents (SSN or ITIN): $300 after $500 in payroll direct deposits within 90 days, plus $150 for keeping $5,000 for 90 days. Ends Mar 31, 2027.'
 regions_en: '[US] Florida, Georgia, Illinois, Indiana, Kentucky, Michigan, North Carolina, Ohio, Tennessee, West Virginia and South Carolina only (some CA/TX/AZ branches may open); most applicants need a branch within 50 miles or a phone application'
 conditions_en: Needs a US tax ID (SSN or ITIN) and a physical address in a participating state; the offer code must be provided at opening; transfers from your own account elsewhere, Zelle, mobile check deposit and ATM deposits do not count as direct deposits; existing customers and anyone who closed an account in the last 13 months are excluded; the bonus is reported as interest.
 risk_en: The official link returns 404 from outside the US, so confirm terms on the in-state application page; the $150 tier ties up $5,000 for 90 days, so take only the $300 if that money is needed elsewhere; the bank limits one account bonus per customer per year; missing the 90-day window forfeits the bonus; the bonus is taxable on Form 1099-INT.

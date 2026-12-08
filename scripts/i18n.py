@@ -438,8 +438,8 @@ CAT_EN = {
 CATEGORY_PAGE: dict[str, dict[str, tuple[str, str]]] = {
     "ai": {
         "h1": ("AI 工具免费额度与优惠大全", "Free AI Credits and AI Tool Deals"),
-        "title": ("AI 工具免费额度与优惠大全：ChatGPT、Claude、Cursor 免费 Credits · 羊毛情报局",
-                  "Free AI credits & AI tool deals: ChatGPT, Claude, Cursor · Deal Hunter"),
+        "title": ("AI工具免费额度大全：{n}个在架优惠 · 羊毛情报局",
+                  "Free AI Credits & Tools: {n} Live Offers · Deal Hunter"),
         "lead": (
             "AI 工具大全收录 ChatGPT、Gemini、Claude、Cursor、Copilot 等 AI 工具与智能代理的免费额度、学生优惠"
             "和限时折扣，逐条核验后收录，标清实际到手价值、可用地区与截止时间。",
@@ -448,9 +448,8 @@ CATEGORY_PAGE: dict[str, dict[str, tuple[str, str]]] = {
             "region and deadline.",
         ),
         "desc": (
-            "AI 工具大全：ChatGPT、Gemini、Claude、Cursor、Copilot 等 AI 工具与智能代理的免费额度、学生优惠和"
-            "限时折扣，逐条核验后收录，标清实际到手价值、可用地区与截止时间，"
-            "涵盖 API 额度、订阅减免与新品首发活动。",
+            "AI工具免费额度大全：ChatGPT、Gemini、Claude、Cursor 的免费套餐、学生优惠与限时折扣，"
+            "逐条核验并标清到手价值、可用地区与截止时间。",
             "AI Tools & Credits: free tiers, student plans and discounts for ChatGPT, Gemini, Claude, Cursor and "
             "Copilot, each verified with value and deadline.",
         ),
@@ -459,10 +458,10 @@ CATEGORY_PAGE: dict[str, dict[str, tuple[str, str]]] = {
         # 2026-12-03：bank 定成业务小节（2026-12-04 起 5 节：开户奖励（含券商）/ 钱包与支付 /
         # 跨境汇款 / 积分返现 / 更多），H1、title、lead、desc 里把「券商与投资」「数字钱包」
         # 一起写进去；句式仍是「关键词 + · 羊毛情报局」，不再出现「优惠大全」。
-        "h1": ("海外银行开户奖励、券商与投资、数字钱包与 Cashback 返利 · 跨境汇款",
+        "h1": ("海外银行开户奖励、券商投资、数字钱包返现与跨境汇款",
                "Bank Bonuses, Brokerage, Digital Wallets and Card Cashback · Transfers"),
-        "title": ("海外银行开户奖励、券商投资、数字钱包返利与跨境汇款 · 羊毛情报局",
-                  "Bank Bonuses, Brokerage, Wallets & Cashback · Deal Hunter"),
+        "title": ("海外银行开户奖励大全：{n}个在架优惠 · 羊毛情报局",
+                  "Bank Bonuses & Cashback: {n} Live Offers · Deal Hunter"),
         "lead": (
             "海外银行·U卡·跨境汇款收录开户奖励、券商与投资账户开户礼、数字钱包与虚拟卡（U 卡）返现、"
             "返利平台与信用卡开卡礼，以及 Wise、Remitly、Taptap Send、Sendwave 等汇款通道，"
@@ -473,9 +472,8 @@ CATEGORY_PAGE: dict[str, dict[str, tuple[str, str]]] = {
             "holding periods and payout timing.",
         ),
         "desc": (
-            "海外银行·U卡·跨境汇款：开户奖励、券商与投资账户开户礼、数字钱包与虚拟卡（U 卡）返现、"
-            "返利平台与信用卡开卡礼、跨境汇款首笔优惠，含 Wise、Remitly、Taptap Send、Sendwave 等通道，"
-            "写清入金门槛、留存期与到账时间。每条都注明是否需要美国/英国/德国等区服身份与税号。",
+            "海外银行开户奖励与U卡返现：Wise、Remitly 等跨境汇款首笔优惠，写清入金门槛、留存期与到账时间，"
+            "并注明需要的区服身份与税号。",
             "Global Banks, Cards & Transfers: account bonuses, brokerage bonuses, digital wallet and card "
             "cashback, cashback portals and credit card offers, plus transfer deals — with deposit thresholds "
             "and payout timing for each region.",
@@ -494,9 +492,8 @@ CATEGORY_PAGE: dict[str, dict[str, tuple[str, str]]] = {
             "or tokens, not cash.",
         ),
         "desc": (
-            "Crypto 空投与积分：交易所新人奖励、任务空投与积分计划，含 KYC 门槛、交易量要求与代币解锁规则；奖励多为"
-            "返佣券或代币，到手金额不等于现金。每条标出充值、交易量与可提现条件，并注明区服与身份限制；"
-            "加密资产波动大，请按可预期到手价值而不是宣传上限判断。",
+            "Crypto空投与交易所新人奖励：任务空投、积分计划，标出 KYC 门槛、交易量与可提现条件；奖励多为代币，"
+            "不等于现金。",
             "Crypto Airdrops & Points: exchange sign-up rewards, quest airdrops and points programs, with KYC "
             "steps, volume requirements and what can be withdrawn.",
         ),
@@ -504,8 +501,8 @@ CATEGORY_PAGE: dict[str, dict[str, tuple[str, str]]] = {
     "cloud": {
         "h1": ("免费 VPS、永久免费云服务器与免费域名优惠大全",
                "Free VPS, Always-Free Cloud and Domain Deals"),
-        "title": ("免费 VPS、云服务与免费域名优惠大全：体验金、VPS 折扣、免费域名 · 羊毛情报局",
-                  "Free VPS, cloud and domain deals: trials & hosting · Deal Hunter"),
+        "title": ("免费VPS、云服务与免费域名：{n}个在架优惠 · 羊毛情报局",
+                  "Free VPS, Cloud & Domains: {n} Live Offers · Deal Hunter"),
         "lead": (
             "全球 VPS · 云 · 域名收录永久免费实例、新人体验金、VPS 与主机折扣、二手转让、免费域名与 DNS，覆盖 Oracle、"
             "AWS、GCP、Azure、Hetzner、Cloudflare、Cloudflare Registrar、Namecheap 等主流云、主机与域名商，"
@@ -515,9 +512,8 @@ CATEGORY_PAGE: dict[str, dict[str, tuple[str, str]]] = {
             "Namecheap and more — with quotas, renewal, expiry and reclamation rules spelled out.",
         ),
         "desc": (
-            "全球 VPS · 云 · 域名：永久免费实例、新人体验金、VPS 与主机折扣、免费域名与 DNS，覆盖 Oracle、AWS、"
-            "GCP、Azure、Hetzner、Cloudflare、Namecheap 等主流云、主机与域名商，写清配额、续费、到期与回收规则。"
-            "免费额度与免费域名通常需要绑卡或卡验证，并有闲置回收、流量上限或续费差额，避免试用结束后被扣费。",
+            "免费VPS与云服务：永久免费实例、新人体验金、免费域名，覆盖 Oracle、AWS、GCP、Azure、Hetzner，"
+            "写清配额、续费与回收规则。",
             "Free VPS, cloud and domain deals: always-free instances, trial credits, free domains and hosting "
             "from Oracle, AWS, GCP, Azure, Hetzner and Cloudflare.",
         ),
@@ -525,8 +521,8 @@ CATEGORY_PAGE: dict[str, dict[str, tuple[str, str]]] = {
     "esim": {
         "h1": ("免费 eSIM 流量与首单折扣大全",
                "Free eSIM Data and First-Order Discounts"),
-        "title": ("免费 eSIM 流量与首单折扣大全：Airalo、Holafly、Nomad、Saily 覆盖国家 · 羊毛情报局",
-                  "Free eSIM data: Airalo, Holafly, Nomad, Saily · Deal Hunter"),
+        "title": ("免费eSIM流量与首单折扣：{n}个在架优惠 · 羊毛情报局",
+                  "Free eSIM Data & Trials: {n} Live Offers · Deal Hunter"),
         "lead": (
             "全球 eSIM 指南收录免费试用流量与首单折扣，覆盖 Airalo、Holafly、Nomad、Saily、Ubigi 等，"
             "逐条标出可用国家或地区、流量额度与注册限制。",
@@ -534,9 +530,8 @@ CATEGORY_PAGE: dict[str, dict[str, tuple[str, str]]] = {
             "Saily, Ubigi and others, each labelled with usable countries, data allowance and sign-up limits.",
         ),
         "desc": (
-            "全球 eSIM 指南：免费试用流量与首单折扣，覆盖 Airalo、Holafly、Nomad、Saily、Ubigi 等，逐条标出可用"
-            "国家或地区、流量额度与注册限制。多数免费流量要求新用户身份或绑定支付方式，建议先领小额试用测一下"
-            "当地网速再决定。",
+            "免费eSIM流量与首单折扣：Airalo、Holafly、Nomad、Saily 等，逐条标出可用国家、流量额度与注册限制，"
+            "多数要新用户身份。",
             "Global eSIM Guide: free trial data and first-order discounts from Airalo, Holafly, Nomad, Saily and "
             "Ubigi, with usable countries and sign-up limits.",
         ),
@@ -544,8 +539,8 @@ CATEGORY_PAGE: dict[str, dict[str, tuple[str, str]]] = {
     "software": {
         "h1": ("学生免费软件、开发者礼包与订阅折扣大全",
                "Student Software, Developer Packs and Subscription Deals"),
-        "title": ("学生免费软件与开发者礼包大全：JetBrains、Notion、Figma 学生认证 · 羊毛情报局",
-                  "Student software, developer packs and subscription deals · Deal Hunter"),
+        "title": ("学生免费软件与开发者礼包：{n}个在架优惠 · 羊毛情报局",
+                  "Student Software & Dev Packs: {n} Live Offers · Deal Hunter"),
         "lead": (
             "软件与数字服务收录学生免费计划、开发者礼包、订阅折扣与其他数字服务优惠，覆盖 JetBrains、"
             "Notion、Figma、GitHub 等常用工具，写清资格审核与续期方式。",
@@ -554,9 +549,8 @@ CATEGORY_PAGE: dict[str, dict[str, tuple[str, str]]] = {
             "and renewal rules.",
         ),
         "desc": (
-            "软件与数字服务：学生免费计划、开发者礼包、订阅折扣与其他数字服务优惠，覆盖 JetBrains、Notion、"
-            "Figma、GitHub 等常用工具，写清资格审核与续期方式。学生与教育优惠通常需要校园邮箱或学籍证明，"
-            "审核通过后按年续期；商业授权与团队席位另作标注。",
+            "学生免费软件与开发者礼包：JetBrains、Notion、Figma、GitHub，写清资格审核与续期方式，"
+            "商业授权与团队席位另作标注。",
             "Software & Digital Services: student plans, developer packs and subscription discounts for JetBrains, "
             "Notion, Figma, GitHub and more, with renewal rules.",
         ),
@@ -1332,14 +1326,14 @@ LEGAL_PAGES: dict[str, dict[str, dict]] = {
     "privacy": {
         "zh": {
             "title": "隐私政策 · 羊毛情报局",
-            "updated": "2026-12-06",
+            "updated": "2026-12-09",
             "desc": (
                 "羊毛情报局是纯静态站点，没有账号也没有后端数据库。本页说明本站使用的 Cookie 与本地存储、"
                 "Google Analytics 4 统计、Google AdSense 广告与同意方式、GDPR 与 CCPA/CPRA 权利，以及如何联系我们。"
             ),
             "h1": "隐私政策",
-            "lead": "本页是纯静态站点：没有账号、没有后端存储；统计用 Google Analytics 4，广告用 Google AdSense，"
-                    "在你允许「统计」「广告」之前都不做个性化追踪。",
+            "lead": "本页是纯静态站点：没有账号、没有后端存储；统计用 Google Analytics 4，广告用 Google AdSense。"
+                    "两者在欧洲经济区、英国与瑞士默认关闭个性化，其他地区默认开启，都可以在页脚「Cookie 设置」随时关掉。",
             "sections": [
                 ("本站不收集登录信息", [
                     "羊毛情报局是纯静态站点：没有账号、没有登录，也没有后端数据库。所有页面在发布前就构建成 HTML，"
@@ -1348,9 +1342,11 @@ LEGAL_PAGES: dict[str, dict[str, dict]] = {
                 ("当前实际使用的存储", [
                     "截至本页标注的更新日期，本站加载两类第三方脚本：Google Analytics 4（统计，衡量 ID G-6VNXQT4Z4Y）"
                     "与 Google AdSense（广告，发布商 ID ca-pub-6092071115962598）。两者都由 Google 提供；AdSense 的 "
-                    "loader 在每页 <head> 异步加载，但页面会在它之前先把 Consent Mode v2 的默认值设为全部 denied"
-                    "（ad_storage、ad_user_data、ad_personalization、analytics_storage），所以在你允许「广告」之前，"
-                    "它不会写入广告 Cookie，也不会投放个性化广告。",
+                    "loader 在每页 <head> 异步加载，页面会在它之前先按访客所在地区把 Consent Mode v2 的默认值定好："
+                    "欧洲经济区、英国、瑞士以及加拿大、土耳其、俄罗斯默认全部 denied（ad_storage、ad_user_data、"
+                    "ad_personalization、analytics_storage）；中国、新加坡、印度、巴西默认只关广告信号，统计照旧；"
+                    "其他地区（美国、日本、香港、台湾、韩国、澳大利亚等）默认全部 granted。默认 denied 的地区，"
+                    "在你于页脚面板或 Google 的同意消息里允许之前，不会写入广告 Cookie，也不会投放个性化广告。",
                     "浏览器里还会用到四处本地存储，都属于必要项或只用于去重：一是标签页级别的 sessionStorage"
                     "（键名 ydj_last_sent），只记录投稿按钮 5 秒防重复的发送时间，关闭标签页即清除；二是本站域名下的 "
                     "localStorage，键名 dh_consent_v1 保存页脚「Cookie 设置」里必要项、统计与广告三个开关的状态和"
@@ -1361,6 +1357,17 @@ LEGAL_PAGES: dict[str, dict[str, dict]] = {
                     "Google Apps Script Web App（script.google.com），由它记录票数或用 Gmail 发到我们的邮箱；"
                     "本站没有自己的服务器，也不接收这些数据。",
                 ]),
+                ("收集时的告知（类别 / 目的 / 保留）", [
+                    "类别：Cookie 与本地存储里的随机标识符、你访问的页面与来源页面、设备与浏览器类型、粗略地区；"
+                    "投稿时的名称、链接、地区、说明与发件邮箱；赞 / 踩时的随机访客编号与选项。本站没有账号，"
+                    "不收集姓名以外的身份信息，也不收集支付信息。",
+                    "目的：提供页面与必要功能（保存同意选择、赞 / 踩去重、投稿 5 秒防连点）；统计（了解阅读量与"
+                    "页面表现）；广告（选择、投放与衡量广告，防止欺诈）；核验投稿并在必要时联系你。",
+                    "保留：同意记录与访客编号只存在你的浏览器里，清除浏览器数据即删；统计 Cookie 最长两年；广告 Cookie "
+                    "的到期时间由 Google 设定；投稿记录在核验归档后保存 24 个月；赞 / 踩只存投票结果与随机编号。",
+                    "权利：你可以随时要求访问、更正、删除本站持有的与你有关的记录，撤回同意，或反对处理；"
+                    "具体方式见下文「你在 GDPR 下的权利」与「联系」两节，行使权利不收费。",
+                ]),
                 ("统计：Google Analytics 4", [
                     "本站用 Google Analytics 4（衡量 ID G-6VNXQT4Z4Y，由 Google LLC 提供）了解有多少人读站、"
                     "哪些活动与页面真的有人点。它记录页面浏览、滚动深度、站内搜索这类事件；你点开官方活动外链或"
@@ -1368,24 +1375,31 @@ LEGAL_PAGES: dict[str, dict[str, dict]] = {
                     "GA4 会在你的浏览器里写入 _ga 与 _ga_6VNXQT4Z4Y 两份 Cookie（默认保留最长两年），用来区分新老访客与来源渠道；"
                     "它不记录完整 IP 地址，只用于粗略地区统计。这些数据由 Google 按其隐私政策处理，"
                     "详见 policies.google.com/privacy。",
-                    "欧盟、欧洲经济区、英国与瑞士的访客，只有在你点开页脚「Cookie 设置」并允许「统计」之后才会加载；"
-                    "其他地区默认加载，你也可以在任何时候关掉「统计」。不想被统计还可以安装 Google 官方的停用浏览器插件"
+                    "欧盟、欧洲经济区、英国与瑞士的访客，统计默认关闭：在页脚「Cookie 设置」里允许「统计」、"
+                    "或在 Google 的同意消息里同意之后才会加载。英国 2025 年《数据（使用与获取）法》给纯统计类 Cookie "
+                    "开了免同意的例外，本站不利用这项例外，英国访客仍按同意处理。其他地区统计默认开启，你也可以在"
+                    "任何时候关掉。不想被统计还可以安装 Google 官方的停用浏览器插件"
                     "（tools.google.com/dlpage/gaoptout），关掉不影响你阅读本站任何内容。",
                 ]),
                 ("Cookie 设置与同意", [
                     "页脚的「Cookie 设置」可以随时打开同意面板：选择「仅必要」，或分别允许统计与广告，之后随时回来修改。"
                     "面板固定悬浮在页面底部，不占用正文空间。",
                     "在你同意之前，需要同意的地区不会加载 GA4；撤回同意后，GA4 会立即停止写入 Cookie 并清掉已写入的"
-                    "_ga Cookie，下次刷新页面也不再加载。同意「广告」后，Consent Mode 会把广告相关的四项更新为 granted；"
-                    "撤回后立即恢复 denied。",
+                    "_ga Cookie，下次刷新页面也不再加载。广告一侧：默认关闭个性化广告的地区，允许「广告」后 Consent Mode "
+                    "会把广告相关的三项更新为 granted；默认开启的地区，关掉「广告」就立即恢复 denied，只投放非个性化广告。"
+                    "欧洲经济区、英国与瑞士的访客还会看到 Google 的同意消息（Google 认证 CMP），在那边做的选择会直接"
+                    "更新 Google 的同意状态，两处都可以随时撤回。",
                     "用浏览器隐私模式或禁用本地存储时，本站照常可以阅读，只是同意选择不会跨页面保存（这类环境里"
                     "默认只加载必要项，不加载统计）。",
                 ]),
                 ("广告：Google AdSense", [
                     "本站已接入 Google AdSense（发布商 ID ca-pub-6092071115962598），由 Google 的 "
-                    "pagead2.googlesyndication.com 脚本加载。页面启动时以 Consent Mode v2 全部 denied 为默认："
-                    "在你允许「广告」之前，Google 不使用广告 Cookie，也不按你的跨站浏览行为做个性化投放，"
-                    "只会按页面内容请求非个性化广告。",
+                    "pagead2.googlesyndication.com 脚本加载。页面启动时先按地区设定 Consent Mode v2 默认值："
+                    "欧洲经济区、英国、瑞士与加拿大、土耳其、俄罗斯默认拒绝广告，中国、新加坡、印度、巴西默认拒绝"
+                    "个性化广告，其余地区（美国、日本、香港、台湾、韩国、澳大利亚等）默认开启个性化广告。"
+                    "默认拒绝的地区，在你允许之前 Google 不使用广告 Cookie，也不按你的跨站浏览行为做个性化投放，"
+                    "只会按页面内容请求非个性化广告；默认开启的地区，随时可以在页脚「Cookie 设置」一键关掉，"
+                    "关掉后同样只投放非个性化广告。",
                     "允许「广告」后，Google 及其合作伙伴可能通过 Cookie 或类似技术，根据你此前对本站或其他网站的访问"
                     "投放个性化广告，并收集页面、来源、设备类型与大致地区这类数据；这些数据由 Google 按自己的政策处理，"
                     "详见 policies.google.com/technologies/ads 与 policies.google.com/privacy。",
@@ -1407,14 +1421,18 @@ LEGAL_PAGES: dict[str, dict[str, dict]] = {
                     "再延长两个月并告知原因。行使权利不收费。",
                 ]),
                 ("加州居民（CCPA/CPRA）", [
-                    "本站不出售个人信息。广告默认按非个性化方式投放；只有你主动允许「广告」后，Google 才可能把广告数据"
-                    "用于个性化（跨情境行为广告），你可以随时在「Cookie 设置」撤回，或在 Google 广告设置里停用个性化广告。"
-                    "过去 12 个月本站没有出售个人信息，也没有在默认设置下共享；页面不建立用户账号，不收集加州法律定义的"
-                    "敏感个人信息，也不掌握客户名单或支付信息。",
-                    "加州居民有权：知情（我们收集的信息类别、来源与用途）、要求删除、要求更正、选择退出出售或共享、"
-                    "限制敏感个人信息的使用，以及不因行使这些权利而受到歧视。由于本站不出售个人信息，个性化广告也需要你"
-                    "主动允许并可随时撤回，无需另行提供「Do Not Sell or Share My Personal Information」入口；"
-                    "如你仍希望提出请求，直接写信即可。",
+                    "本站不以个人信息换取金钱对价，也不建立用户账号、不掌握客户名单或支付信息，不收集加州法律定义的"
+                    "敏感个人信息。但为投放跨情境行为广告（基于你此前访问本站或其他网站的行为），本站会把标识符与"
+                    "浏览活动信息提供给 Google：类别是 Cookie 与本地存储里的随机标识符、你访问的页面地址、来源页面、"
+                    "设备与浏览器类型、粗略地区；来源是你访问本站时的浏览器；目的是选择、投放与衡量广告并防止欺诈；"
+                    "保留期由 Google 按其广告数据处理条款和 Cookie 到期时间决定（统计 Cookie 最长两年，广告 Cookie "
+                    "一般不超过 13 个月）。这些信息由 Google 按其隐私政策处理。",
+                    "退出方式：在页脚「Cookie 设置」把「广告」关掉（立即只投放非个性化广告）；在 Google 广告设置"
+                    "（google.com/settings/ads）停用个性化广告；或在浏览器里开启 Global Privacy Control（GPC）信号——"
+                    "Google 会直接接收 GPC，并对适用州的访客限制个性化广告，本站不需要另做处理。"
+                    "加州居民还有权：知情（信息类别、来源与用途）、要求删除、要求更正、限制敏感个人信息的使用，"
+                    "以及不因行使这些权利而受到歧视。本站目前规模尚未达到 CCPA/CPRA 的适用门槛（年营收 2,662.5 万美元、"
+                    "10 万加州消费者、50% 收入来自出售或共享三项均未满足），这一段按该法的口径如实说明。",
                     "提出请求请写信到 vvotzs@gmail.com，标题写「CCPA request」，说明你想要知情、删除还是更正；"
                     "我们会在 45 天内答复，必要时再延长 45 天并说明原因。你也可以委托授权代理人提出请求，需要提供"
                     "书面授权。本站不面向 16 岁以下用户，也不会有意收集儿童的个人信息。",
@@ -1437,7 +1455,28 @@ LEGAL_PAGES: dict[str, dict[str, dict]] = {
                 ("政策更新", [
                     "本页顶部的日期是最后更新时间。如果以后改变统计或广告的接入方式、或改变处理方式，我们会先更新本页并"
                     "调整同意设置，重大变更会在页首注明。",
+                    "2026-12-09 的本次更新改了两件事：广告与统计的默认同意方式改为按地区执行（欧洲经济区、英国、瑞士"
+                    "以及加拿大、土耳其、俄罗斯默认关闭，中国、新加坡、印度、巴西只默认关闭个性化广告，其余地区默认开启），"
+                    "并补上加州共享说明与日语外部送信告知。",
                 ]),
+                ("日本語：外部送信に関する告知（電気通信事業法 第27条の12）", [
+                    "当サイト（bricksub.com／羊毛情報局・Deal Hunter）は、利用者のブラウザから、下記の外部事業者へ"
+                    "利用者情報を送信しています。電気通信事業法第27条の12に基づき、送信される情報、送信先、利用目的を"
+                    "次のとおり公表します。",
+                    "① Google AdSense（広告の配信）：送信される情報は、Cookie などの識別子、閲覧したページの URL、"
+                    "その前後に見たページ、端末とブラウザの種類、IP アドレス（おおよその地域の判定に使用）です。"
+                    "送信先は Google LLC（アメリカ合衆国）。利用目的は、広告の配信・選択・最適化、広告効果の測定、"
+                    "不正行為の防止です。",
+                    "② Google Analytics 4（アクセス解析）：送信される情報は、Cookie などの識別子、閲覧したページの URL、"
+                    "スクロールや検索などの操作情報、端末とブラウザの種類、IP アドレス（おおよその地域の判定に使用）です。"
+                    "送信先は Google LLC（アメリカ合衆国）。利用目的は、当サイトの利用状況の把握と改善です。",
+                    "送信の停止（オプトアウト）：ページ下部（フッター）の「Cookie 設定」で「広告」と「統計」を"
+                    "それぞれオフにできます（ヨーロッパ経済圏・英国・スイスでは初めからオフです）。Google による"
+                    "広告のパーソナライズは Google 広告設定（google.com/settings/ads）で、アクセス解析は Google "
+                    "アナリティクス オプトアウト アドオン（tools.google.com/dlpage/gaoptout）で停止できます。"
+                    "停止しても当サイトの記事はすべて読めます。",
+                    "本告知は、外部サービスの追加や利用目的の変更があったときに更新します。最終更新日はページ上部の日付です。",
+                ], "ja-external-transmission"),
                 ("联系", [
                     "隐私相关的问题、访问或删除请求，请写信到 vvotzs@gmail.com。",
                 ]),
@@ -1445,13 +1484,13 @@ LEGAL_PAGES: dict[str, dict[str, dict]] = {
         },
         "en": {
             "title": "Privacy policy · Deal Hunter",
-            "updated": "2026-12-06",
+            "updated": "2026-12-09",
             "desc": (
                 "Deal Hunter is a static site with no accounts. It covers cookies and storage, Google "
                 "Analytics 4, Google AdSense, GDPR and CCPA rights, and consent choices."
             ),
             "h1": "Privacy policy",
-            "lead": "A static site with no accounts and no server-side storage. Analytics is Google Analytics 4 and ads are Google AdSense; neither is personalised until you allow it.",
+            "lead": "A static site with no accounts and no server-side storage. Analytics is Google Analytics 4 and ads are Google AdSense: off by default in the EEA, UK and Switzerland and on by default elsewhere, and both can be switched off at any time.",
             "sections": [
                 ("No sign-in data", [
                     "Deal Hunter is a static site: there are no accounts, no sign-in and no backend database. Every page "
@@ -1461,9 +1500,12 @@ LEGAL_PAGES: dict[str, dict[str, dict]] = {
                     "As of the update date shown on this page, the site loads two third-party scripts: Google "
                     "Analytics 4 (measurement ID G-6VNXQT4Z4Y) and Google AdSense (publisher ID "
                     "ca-pub-6092071115962598). Both come from Google. The AdSense loader is loaded asynchronously in "
-                    "every page head, but the page sets Consent Mode v2 defaults to denied for ad_storage, "
-                    "ad_user_data, ad_personalization and analytics_storage before it runs, so until you allow ads it "
-                    "sets no advertising cookies and serves no personalised ads.",
+                    "every page head, but before it runs the page sets the Consent Mode v2 defaults for where the "
+                    "visitor is: nothing granted in the EEA, UK, Switzerland, Canada, Turkey and Russia; ads (but not "
+                    "analytics) denied in China, Singapore, India and Brazil; everything granted in the rest of the "
+                    "world, including the United States, Japan, Hong Kong, Taiwan, Korea and Australia. Where ads are "
+                    "denied, no advertising cookies are set and no personalised ads are served until you allow them "
+                    "in the consent panel or in Google's consent message.",
                     "Four local values are used too, all necessary or only for de-duplication: a tab-level "
                     "sessionStorage entry (key ydj_last_sent) that only records when you last sent a submission, so "
                     "the button ignores double taps for 5 seconds and expires when the tab closes; and three "
@@ -1477,6 +1519,22 @@ LEGAL_PAGES: dict[str, dict[str, dict]] = {
                     "(script.google.com), which records the vote or emails it to us through Gmail; the site has no "
                     "server of its own and never receives that data.",
                 ]),
+                ("Notice at collection (categories, purposes, retention)", [
+                    "Categories: random identifiers in cookies and local storage; the pages you visit and the page you "
+                    "came from; device and browser type and rough region; when you submit an offer, the name, link, "
+                    "region, note and sending address; when you vote, the random visitor ID and your choice. There are "
+                    "no accounts, no identity data beyond the name you type, and no payment details.",
+                    "Purposes: providing the pages and the necessary functions (keeping your consent choice, "
+                    "de-duplicating votes, the 5-second submit guard); analytics (how much of the site gets read and "
+                    "which pages perform); advertising (choosing, serving and measuring ads, preventing fraud); "
+                    "verifying submissions and replying where needed.",
+                    "Retention: your consent record and visitor ID stay in your browser until you clear it; analytics "
+                    "cookies for up to two years; advertising cookie expiry is set by Google; submission records for "
+                    "24 months after verification and archiving; votes store only the result and the random ID.",
+                    "Your rights: you can ask for access to, correction of, or deletion of what we hold about you, "
+                    "withdraw consent, or object to processing at any time; see \"Your rights under the GDPR\" and "
+                    "\"Contact\" below. Exercising these rights is free.",
+                ]),
                 ("Analytics: Google Analytics 4", [
                     "The site uses Google Analytics 4 (measurement ID G-6VNXQT4Z4Y, provided by Google LLC) to see how "
                     "many people read the site and which offers and pages actually get opened. It records anonymous "
@@ -1487,10 +1545,12 @@ LEGAL_PAGES: dict[str, dict[str, dict]] = {
                     "by default), to tell new visitors from returning ones and show which channel brought them. It does not record "
                     "your full IP address, which is used only for rough region statistics. Google processes this data "
                     "under its own privacy policy, see policies.google.com/privacy.",
-                    "For visitors in the EU, EEA, UK and Switzerland, GA4 loads only after you open Cookie Settings in "
-                    "the footer and allow Analytics; everywhere else it loads by default, and you can switch Analytics "
-                    "off at any time. To opt out of Analytics altogether you can also install Google's browser add-on "
-                    "(tools.google.com/dlpage/gaoptout); either way the site stays readable.",
+                    "For visitors in the EU, EEA, UK and Switzerland, analytics is off by default and loads only after "
+                    "you allow Analytics in Cookie Settings or agree in Google's consent message. The UK Data (Use and "
+                    "Access) Act 2025 allows some purely statistical cookies without consent; we do not rely on that "
+                    "exception and still treat UK visitors as opt-in. Everywhere else it loads by default and you can "
+                    "switch Analytics off at any time. To opt out of Analytics altogether you can also install "
+                    "Google's browser add-on (tools.google.com/dlpage/gaoptout); either way the site stays readable.",
                 ]),
                 ("Cookie settings and consent", [
                     "Cookie Settings in the footer opens the consent panel at any time: choose Essential only, or allow "
@@ -1498,16 +1558,24 @@ LEGAL_PAGES: dict[str, dict[str, dict]] = {
                     "the page and takes no space in the layout.",
                     "Before you agree, GA4 does not load in regions that require consent; after you withdraw consent "
                     "it stops writing cookies immediately, deletes the _ga cookie it set, and is not loaded on the next "
-                    "page load. Allowing ads updates the four ad signals in Consent Mode to granted; withdrawing them "
-                    "sets them back to denied immediately.",
+                    "page load. On the ad side, allowing Ads where personalisation starts denied updates the three ad "
+                    "signals in Consent Mode to granted; where personalisation is on by default, switching Ads off "
+                    "sets them back to denied at once and only non-personalised ads are served. Visitors in the EEA, "
+                    "UK and Switzerland also see Google's consent message (a Google-certified CMP); a choice made "
+                    "there updates Google's consent state directly, and either place can be used to withdraw.",
                     "With private browsing or storage disabled the site still reads normally; your choice is just not "
                     "kept between pages, and in that case only necessary storage is used and analytics is not loaded.",
                 ]),
                 ("Advertising: Google AdSense", [
                     "Google AdSense runs on the site (publisher ID ca-pub-6092071115962598), loaded from Google's "
-                    "pagead2.googlesyndication.com script. Pages start with Consent Mode v2 set to denied: until you "
-                    "allow ads, Google sets no advertising cookies and does not personalise ads from your browsing "
-                    "across sites; it only requests non-personalised ads for the page content.",
+                    "pagead2.googlesyndication.com script. Before that loader runs, pages set the Consent Mode v2 "
+                    "defaults by region: ads denied in the EEA, UK, Switzerland, Canada, Turkey and Russia; "
+                    "personalised ads denied in China, Singapore, India and Brazil; personalised ads on by default in "
+                    "the rest of the world, including the United States, Japan, Hong Kong, Taiwan, Korea and "
+                    "Australia. Where ads are denied, Google sets no advertising cookies and does not personalise "
+                    "ads from browsing across sites until you allow them, and only non-personalised ads are "
+                    "requested; where personalisation is on by default, switching Ads off in Cookie Settings leaves "
+                    "only non-personalised ads at once.",
                     "After you allow ads, Google and its partners may use cookies or similar technologies to serve ads "
                     "based on your earlier visits to this or other websites, and may collect data such as page, "
                     "referrer, device type and rough region; Google processes that under its own policies, see "
@@ -1535,18 +1603,24 @@ LEGAL_PAGES: dict[str, dict[str, dict]] = {
                     "with an explanation. Exercising your rights is free.",
                 ]),
                 ("California residents (CCPA/CPRA)", [
-                    "We do not sell personal information. Ads are non-personalised by default; only after you allow ads "
-                    "may Google use ad data for personalisation (cross-context behavioural advertising), and you can "
-                    "withdraw at any time in Cookie Settings or turn off personalised ads in Google Ads Settings. We "
-                    "have not sold personal information in the past 12 months and do not share it under the default "
-                    "settings. The site has no user accounts, collects no sensitive personal information as defined by "
-                    "California law, and holds no customer lists or payment details.",
-                    "California residents have the right to know (the categories of information collected, their sources "
-                    "and purposes), to delete, to correct, to opt out of sale or sharing, to limit the use of sensitive "
-                    "personal information, and not to be discriminated against for exercising these rights. Because we "
-                    "do not sell personal information, and sharing for personalised ads needs your opt-in and can be "
-                    "withdrawn, a separate Do Not Sell or Share My Personal Information link is not required; you can "
-                    "still send a request by email.",
+                    "We do not trade personal information for money, the site has no user accounts, holds no customer "
+                    "lists or payment details and collects no sensitive personal information as defined by California "
+                    "law. To serve cross-context behavioural advertising, however, the site does provide identifiers "
+                    "and activity information to Google: random identifiers in cookies and local storage, the page "
+                    "addresses you visit, the referring page, device and browser type and rough region; the source is "
+                    "your browser when you visit; the purposes are choosing, serving and measuring ads and preventing "
+                    "fraud; retention follows Google's advertising data terms and cookie expiry (analytics cookies up "
+                    "to two years, advertising cookies usually no more than 13 months). Google processes that under "
+                    "its own privacy policy.",
+                    "To opt out, switch Ads off in Cookie Settings (only non-personalised ads are served at once), "
+                    "turn off personalised advertising in Google Ads Settings (google.com/settings/ads), or send a "
+                    "Global Privacy Control (GPC) signal from your browser: Google receives GPC directly and uses it "
+                    "to restrict personalised advertising for visitors in the applicable states, with nothing more "
+                    "for the site to do. California residents also have the right to know (categories, sources and "
+                    "purposes), to delete, to correct, to limit the use of sensitive personal information, and not to "
+                    "be discriminated against for exercising these rights. The site is currently below the CCPA/CPRA "
+                    "thresholds (USD 26.625 million revenue, 100,000 California consumers, 50% of revenue from sale "
+                    "or sharing), and this section states the position as that law describes it.",
                     "To make a request, write to vvotzs@gmail.com with the subject CCPA request and say whether you want "
                     "to know, delete or correct. We answer within 45 days, and may extend once by a further 45 days with "
                     "an explanation. You may use an authorised agent with written permission. The site is not directed "
@@ -1567,6 +1641,9 @@ LEGAL_PAGES: dict[str, dict[str, dict]] = {
                     "United States, it rests on providing the pages you requested or on your consent for analytics and "
                     "ads. Analytics, ads and the submission and vote endpoints are provided by Google LLC (United "
                     "States) and processed under Google's privacy policy.",
+                    "Readers in Japan: the Japanese-language notice on external transmission of user information "
+                    "(Act on Telecommunications Business) is in the Japanese privacy policy, at "
+                    "bricksub.com/privacy/#ja-external-transmission.",
                 ]),
                 ("External links", [
                     "Links here point to brand sites or community posts. Their privacy practices are their own; please "
@@ -1576,6 +1653,10 @@ LEGAL_PAGES: dict[str, dict[str, dict]] = {
                     "The date at the top of this page is the last update. If the way analytics or ads are loaded, "
                     "or our processing, changes, we will update this page and the consent settings first, and note "
                     "material changes at the top.",
+                    "The 9 December 2026 update set the default consent state by region (off in the EEA, UK, "
+                    "Switzerland, Canada, Turkey and Russia; personalised ads only off in China, Singapore, India and "
+                    "Brazil; on elsewhere) and added the California sharing description and the Japanese "
+                    "external-transmission notice.",
                 ]),
                 ("Contact", [
                     "Privacy questions, access or deletion requests: vvotzs@gmail.com.",

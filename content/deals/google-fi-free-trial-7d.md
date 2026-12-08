@@ -52,7 +52,7 @@ source: Google Fi 官方试用页与帮助中心（2026-11-27 实读：7 天免�
 last_verified: '2026-12-01'
 verified: true
 draft: false
-title_en: '[US] Google Fi free trial: 7 days with 10GB high-speed data and hotspot'
+title_en: '[US] Google Fi free trial: 7 days, 10GB, hotspot'
 value_en: 7 days (10GB high-speed, about $12)
 highlight_en: 'A Google account plus a card unlocks a 7-day Fi eSIM: unlimited US calls and texts, 10GB of high-speed data and hotspot for 10 devices'
 regions_en: '[US] US residents only, activated inside the US'

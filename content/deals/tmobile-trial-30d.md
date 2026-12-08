@@ -53,7 +53,7 @@ source: T-Mobile 官方 Trial 页与 FAQ（2026-11-27 实读：30 天、无限�
 last_verified: '2026-12-01'
 verified: true
 draft: false
-title_en: '[US] T-Mobile Trial: 30 days free with unlimited data and satellite texting'
+title_en: '[US] T-Mobile free trial: 30 days, no card'
 value_en: 30 days unlimited (about $50)
 highlight_en: Non-T-Mobile users get a 30-day eSIM line with unlimited high-speed data, T-Satellite texting and member perks, while the current carrier and number stay active; no credit card or credit check
 regions_en: '[US] US or Puerto Rico only, for people who are not on T-Mobile'

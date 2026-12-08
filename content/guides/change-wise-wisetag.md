@@ -8,8 +8,8 @@ verified: 2026-12-03
 modified: 2026-12-05
 draft: false
 read_note: "Wise Help Centre 的 Wisetag 与个人资料帮助页，加 2026-12-03 三次客服对话截图；客服口径随地区与账户状态变化。"
-title_en: "How to Change Your Wisetag in Wise (2026)"
-description_en: "Wise won't let you choose a Wisetag: support regenerates it from your name plus a random number, permanently. Chinese names get random letters first."
+title_en: "How to Change Your Wisetag: Support Does It"
+description_en: "You can't pick a Wisetag: ask Wise support to regenerate it from your name plus a random number, permanently. Chinese names come out as random letters."
 read_note_en: "The Wise Help Centre pages on Wisetags and personal details, plus three support chats from 3 Dec 2026; support wording varies by region and account status."
 body_en: |
   Your Wisetag is the @handle other Wise users type to send you money. You can't choose what it says, but support can generate a new one from your first name, last name or a shortened name, plus a random number — and the change is permanent.
