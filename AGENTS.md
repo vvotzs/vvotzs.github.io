@@ -13,11 +13,26 @@ archive/ · en/archive/              归档列表页（全部已结束条目，�
 about|privacy|disclosure/ · en/…    合规页（中英各一份）
 content/guides/<slug>.md            **指南文章的源文件**（2026-12-07 起全部指南都在这里，Pages CMS「文章」集合；写法见 content/guides/README.md，渲染见 scripts/md_guides.py）
 content/deals/<id>.md               **条目的源文件**（2026-12-07 起全部 806+ 条都在这里，Pages CMS「条目」集合）：每次构建 md_deals.py 按文件覆盖 deals.json 同 id 的表单字段
-data/deals.json                     优惠数据（中文，12 项标准字段 + 资格/通信等扩展字段）；改标题/价值/正文/条件/步骤/风险/日期/资格/英文等表单字段请改 content/deals 的 md，直接改 json 会被下次构建冲回去；表单外字段（dedup_key、通信字段等）仍在 json 里改
+data/deals.json                     优惠数据（中文，12 项标准字段 + 资格/通信等扩展字段）。**md 是唯一事实源**：表单字段直接改 json 会被下次构建盖回，见下一节
 data/deals_en.json                  英文翻译，按 id 一一对应
 data/meta.json                      统计与最后更新时间
 data/sources.json                   信源分层调度表（P0/P1/P2，含暂停与手动源）；**只存本地 / 私有库 deals-kb，2026-12-02 起已 gitignore，不要提交、不要 git add -f**
 scripts/                            common / i18n / maintain_deals / build_site / check_schema / plan_round 等
+
+## 数据的唯一事实源是 content/deals/*.md
+
+- 条目的一切表单字段（标题、网址名、官网链接、价值、门槛、截止日、资格、通信参数、英文……）都在 `content/deals/<网址名>.md`；每次重建 `md_deals.py` 按文件覆盖 `data/deals.json` / `data/deals_en.json` 的同名字段。
+- 所以**直接改 `data/deals.json` 的表单字段，下次构建就被 md 盖回去**。批量改数据一律改 md（脚本也改 md），改完跑 `python3 scripts/md_deals.py` 回写 json。
+- 只有**表单外字段**留在 json 里改：`dedup_key`、`added` / `added_at`、`value_expected`、`status`、`origin`。
+- 表单里**留空 = 清空这一项**（2026-12-08 起，清单见 `md_deals.CLEARABLE`）：截止日、推广链接、风控徽标、口碑、资格 6 字段、平台 / 地区、通信参数清空后会从 json 里真的删掉；表单没有的字段绝不动。
+- **CMS 字段名和 json 是反着的**，对照时别弄反：
+
+  | Pages CMS 表单 | data/deals.json | 含义 |
+  |---|---|---|
+  | `url` | `id` | 网址名 / 目录名（`/d/<id>/`），发布后不能改 |
+  | `link` | `url` | 官网 / 活动页链接 |
+  | `body` | `content` | 详细介绍正文 |
+  | `aff_url` | `aff_url` + `affiliate: true` | 推广链接（填了自动挂「aff」小标 + `rel=sponsored`） |
 docs/                               规则文档：scoring、dedup-key、eligibility-fields、votes-api、apps-script-submit.gs
 assets/                             css / js / 本地品牌图标（48×48 WebP）
 ```
@@ -31,7 +46,7 @@ python3 scripts/build_site.py       # 生成全部页面；任一校验不过就
 python3 scripts/indexnow_submit.py # 按 sitemap 分片推 IndexNow（自动排除 /404.html 与临时文件）
 ```
 
-- `build_site.py` 内含 `validate()`、`check_en_pages()`（英文页不许残留中日文）、`check_descriptions()`（120–156 字）与结构化数据体检，失败即中止。
+- `build_site.py` 内含 `validate()`、`check_en_pages()`（英文页不许残留中日文）、`check_descriptions()`（详情页 meta description：中文 60–85 字、英文 120–156 字，不合格的那一条本次不发布，不再拖停整站）与结构化数据体检；数据硬伤先由 `hold_back_broken()` 单条暂停，`validate()` 只做最后一道闸。已下线（2026-12-08）：价值胶囊「英文 ≤18 字符」与「中英 ≈$ 必须一致」两条硬校验，现只打 warning。
 - 产物（`index.html`、`en/`、`d/`、`en/d/`、`category/`、`en/category/`、`archive/`、`en/archive/`、合规页、`data/meta.json`、`data/search-index.zh.json`、`data/search-index.en.json`、`data/details/<lang>-<cat>.json`（首页卡片详情，展开时按需 fetch）、`data/guides.<lang>.json`（指南搜索 / 专题筛选数据）、`sitemap.xml`、`sitemap-N.xml`）都提交进仓库，`main` 推送即上线。搜索索引这两份 JSON 是首页搜索弹窗按需 fetch 的数据源（首页只挂 `/data/search-index.<lang>.json?v=<内容哈希>`），漏提交会让页面请求到旧索引。
 - 巡检取本轮计划：`python3 scripts/plan_round.py --json`；结束时用 `--mark-hit` / `--mark-done` / `--mark-zero` 回写 `data/sources.json`（该文件不进公开仓库，回写后同步到私有库 `deals-kb`；本地副本缺失时 `plan_round.py` 会自动回退读 `../deals-kb/data/sources.json`）。
 - **不要删除**根目录 `googleb403ab28aa8c2b3e.html`（Google Search Console 验证）与 `e4ecde03aa1a475c932d455016e9b95b.txt`（IndexNow key）。

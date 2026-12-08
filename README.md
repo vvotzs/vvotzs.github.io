@@ -33,6 +33,7 @@ assets/og-cover.png     # 同版式 PNG 无损母版（不对外引用）
 assets/og-cover-en.jpg  # 1200×630 英文社交分享封面（/en/ 的 og:image）
 assets/og-cover-en.png  # 英文 PNG 母版（不对外引用）
 data/deals.json         # 优惠条目（中文 12 项标准字段；抽奖 / 阶梯类另有 value_expected）
+                        # ⚠ 表单字段的唯一事实源是 content/deals/<id>.md：直接改 json 会被下次重建盖回，见下文「数据源与 CMS 字段」
 data/deals_en.json      # 全部条目的英文翻译，按 id 对应 deals.json（title / highlight / regions / value / content / conditions / steps / risk / source）
 data/meta.json          # 统计与最后更新时间
 data/sources.json       # 信源分层调度表（P0/P1/P2 + 暂停源 + 关键词组），plan_round.py 读它、回写各源的抓取时间；**2026-12-02 起不进公开仓库**（已 gitignore，正本在私有库 deals-kb，线上 /data/sources.json 保持 404）
@@ -235,7 +236,7 @@ CLS **0**、零横向溢出、展开 / 复制 / 赞踩 / 浮层全部正常；�
 
 - `data/deals.json` 里加 `"affiliate": true`（或直接加 `"aff_url"`）：有 `aff_url` 时主按钮用它的地址，
   只标 `affiliate` 时退回官方 `url`；
-- 卡片主按钮与详情页「前往官方活动页」自动加 `rel="sponsored noopener noreferrer"`，分类目录行与详情页徽标行显示「推广 / Aff（全称 Affiliate link）」小标，详情页按钮下多一行
+- 卡片主按钮与详情页「前往官方活动页」自动加 `rel="sponsored noopener noreferrer"`，首页卡片「官网 ↗」按钮旁、分类 / 归档目录行的费用胶囊旁、详情页徽标行都挂「aff（全称 Affiliate link）」小标（`rel` 之外必须有肉眼可见的标注），详情页按钮下多一行
   「不增加你的费用」披露；
 - `aff_url` 同样过 http(s) 白名单，`javascript:` 这类值会让构建直接失败；
 - 对读者的口径同步写在 `/disclosure/` 与 `/en/disclosure/`。
@@ -271,8 +272,9 @@ CLS **0**、零横向溢出、展开 / 复制 / 赞踩 / 浮层全部正常；�
 - **hreflang**：指南页与指南汇总页也统一用 `zh-CN`（原先是 `zh-Hans`），与 `<html lang>` 和全站一致。
 - **详情页 `<title>`**：`og:title` / `twitter:title` 与 `<title>` 用同一个短标题（英文 ≤ 60 字符、中文按显示宽度 ≤ 34，
   只在标点 / 短语边界收口、括号成对、不加省略号；收短后撞名的退回完整标题），H1 仍是完整标题。
-- **meta description**：分类 / 指南 / 汇总 / 归档页超过 156 字时按整句收短（`fit_description()`）；
-  构建会扫全部页面类型（`check_page_descriptions()`），超长直接失败，短于 120 字只提示。
+- **meta description**：详情页按语言预算——中文 60–85 字、英文 120–156 字（`_DESC_LIMITS`，`seo_description()` 拼句），
+  不合格的**那一条**本次不发布（`check_descriptions()` 返回后走单条暂停，不再拖停整站；手机录入的条目只提示）；
+  其余页面（首页 / 分类 / 指南 / 汇总 / 归档 / 合规）按 156 字上限按整句收短（`fit_description()`），构建扫产物（`check_page_descriptions()`），超长直接失败，短于 120 字只提示。
 - **截止日**：截止年份与今年不同时页面上带年份（「2028年7月6日 截止」/「Ends Jul 6, 2028」）。
 - **已结束条目的 value_num**：`maintain_deals.py` 不再改写成 0；排序 / 排名 / 金色价值样式按 `status` 处理
   （`common.value_num_live()`），条目延期恢复进行中时价值自动回来。
@@ -280,9 +282,12 @@ CLS **0**、零横向溢出、展开 / 复制 / 赞踩 / 浮层全部正常；�
 - **IndexNow**：`indexnow_submit.py` 默认只推 sitemap 里 lastmod 有变化的 URL（基线：`--since <git 版本>` →
   `reports/indexnow-last.json` → git HEAD），`--all` 推全站；www / http 一律改写成 `https://bricksub.com/`。
 - **中英一致性**：`validate()` 会对标题 / 价值 / 亮点里的金额、百分比、流量与优惠码做启发式比对，只警告不阻断
-  （`python3 scripts/build_site.py --facts` 打印全部）。
-- **截止时间口径**：截止日统一按北京时间 23:59 计（`compute_status` 与 `priceValidUntil` 的 `+08:00`），
-  美区 / 英区等按当地时间截止的活动会比当地早约 8–13 小时被标为已结束。
+  （`python3 scripts/build_site.py --facts` 打印全部）。价值胶囊早已下线，2026-12-08 起「英文 ≤18 字符」与「中英 ≈$ 必须一致」
+  两条旧硬校验也降为 warning（`::warning` 注解），不再停建。
+- **截止时间口径**：截止日统一按北京时间 23:59 计（`common.compute_status` 与 `priceValidUntil` 的 `+08:00`），
+  `end < 北京今天` 才归档。美区 / 欧区按当地时间截止的活动会比当地早 7–18 小时被标为已结束
+  （实测：欧洲约 7–8 小时、美东 13 小时、美西 16 小时，如 `end=2026-12-31` 的洛杉矶活动在北京 2027-01-01 00:00 归档，
+  当地还差 16 小时）。数据里只有日期、没有时区，这是现行口径，不改。
 - Cloudflare 开着代理与 Email Obfuscation 时会改写页面里的邮箱（`/cdn-cgi/l/email-protection`），这是 Cloudflare 面板设置，不在仓库里。
 
 ## 日常维护
@@ -290,6 +295,7 @@ CLS **0**、零横向溢出、展开 / 复制 / 赞踩 / 浮层全部正常；�
 环境要求：Python >= 3.12（GitHub Actions 用 3.12）。构建依赖 `pillow==13.0.0`、`rjsmin==1.3.0`、`pyyaml==6.0.3`（工作流已锁版本）；缺 rjsmin 时 JS 不压缩，缺 Pillow 时图标退化为字母块。
 
 ```bash
+python3 scripts/md_deals.py         # content/deals/*.md → deals.json / deals_en.json（改过 md 才需要，但先跑无副作用）
 python3 scripts/maintain_deals.py   # 先维护数据（去重 / 标记到期 / 归档，过期条目永久保留）
 python3 scripts/build_site.py       # 再生成中英两个页面（会顺便把新域名图标下载成 assets/fav/*.webp）
 ```
@@ -297,7 +303,15 @@ python3 scripts/build_site.py       # 再生成中英两个页面（会顺便把
 去重默认只报告、不删除；确认清单后加 `--dedupe` 才会删，并同时写 `data/redirects.json`、清 `data/deals_en.json` 里对应的 id。
 `build_site.py` 先复制到 `build/stage/` 构建，全部校验通过才把产物换入根目录；失败时线上产物不动。
 
-新增一条优惠：往 `data/deals.json` 里追加一个对象（字段说明见现有条目），再往 `data/deals_en.json` 补同样的英文，两条命令跑一遍即可。
+新增一条优惠：在 `content/deals/` 新建 `<网址名>.md`（手机走 Pages CMS「条目」，字段说明见 `content/deals/README.md`），
+中英字段一次写全；跑 `md_deals.py → maintain_deals.py → build_site.py` 三步即可。英文字段没写齐的条目不并入（构建日志会打 `::warning`）。
+
+## 数据源与 CMS 字段（2026-12-08 补充）
+
+- **md 是唯一事实源**：`content/deals/<网址名>.md` 的字段每次重建都会覆盖 `data/deals.json` / `data/deals_en.json` 的同名字段。批量改数据要改 md（脚本也改 md），改完跑 `md_deals.py`；直接改 json 的表单字段会被盖回去。
+- 表单外字段仍在 json 里改：`dedup_key`、`added` / `added_at`、`value_expected`、`status`、`origin`。
+- 表单留空 = 清空这一项（`md_deals.CLEARABLE`）：截止日、推广链接、风控徽标、口碑、资格 6 字段、平台 / 地区、通信参数。
+- **CMS 字段名和 json 是反的**：CMS 的 `url` 是 json 的 `id`（网址名），CMS 的 `link` 是 json 的 `url`（官网链接），CMS 的 `body` 是 json 的 `content`。
 “最高 $2,000”这类抽奖或阶梯奖励，请同时填 `value_expected`（实际到手期望值），排行榜按它排序。
 
 ## 规则
@@ -313,7 +327,7 @@ python3 scripts/build_site.py       # 再生成中英两个页面（会顺便把
 
 ## 归档列表页 / 分类目录页 / 替代优惠 / HowTo 结构化数据
 
-- **归档列表页**（`/archive/`、`/en/archive/`，共 2 页）：首页归档区只内联最近 24 条，其余与「查看全部 N 条归档 →」
+- **归档列表页**（`/archive/`、`/en/archive/`，共 2 页）：首页归档区只内联最近 8 条（`RANK["home_archive_cards"]`，手机一页 3 张、桌面 4 张 × 2 页），其余与「查看全部 N 条归档 →」
   都落到这里；列出**全部** `status == "expired"` 条目（按截止时间倒序，无截止日按收录时间），用首页那套可展开的
   `.card`（`app.min.js` 接管折叠与翻页：手机 5 张 / 桌面 8 张一页），点开看门槛 / 地区 / 步骤，展开区里的
   「详情页 ↗」通向 `/d/<id>/`。JSON-LD 为 `CollectionPage` + `BreadcrumbList` + `ItemList`，hreflang 中英互指，
