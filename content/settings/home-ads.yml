@@ -1,28 +1,21 @@
 # 首页分区广告卡（Pages CMS「首页广告卡」里改）。每个分区一组，留空 = 不放。
-# 每张：enabled 开关、position 第几张（默认 3）、title / title_en、desc / desc_en、url、image（可选图标）。
+# 每张：enabled 开关、type（card 自制卡片 / google Google 广告，默认 card）、ad_slot（Google 广告位，默认 4414926028）、
+# position 第几张（默认 3）、title / title_en、desc / desc_en、url、image（可选图标）；type: google 时标题 / 链接 / 图都不用填。
 ai:
-- title: Google 测试广告
-  title_en: Google test ad
-  url: https://ads.google.com/
-  banner: /assets/img/ads/test-ad.png
+- type: google
+  ad_slot: '4414926028'
   position: 3
 crypto: []
 bank:
-- title: Google 测试广告
-  title_en: Google test ad
-  url: https://ads.google.com/
-  banner: /assets/img/ads/test-ad.png
+- type: google
+  ad_slot: '4414926028'
   position: 4
 cloud:
-- title: Google 测试广告
-  title_en: Google test ad
-  url: https://ads.google.com/
-  banner: /assets/img/ads/test-ad.png
+- type: google
+  ad_slot: '4414926028'
   position: 5
 esim: []
 software:
-- title: Google 测试广告
-  title_en: Google test ad
-  url: https://ads.google.com/
-  banner: /assets/img/ads/test-ad.png
+- type: google
+  ad_slot: '4414926028'
   position: 1

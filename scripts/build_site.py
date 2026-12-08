@@ -2588,6 +2588,55 @@ def jump_card(deal: dict, en: dict, today, rank: int | None = None) -> str:
 # 英文页只在填了英文标题时出；关掉 enabled 或标题 / 链接留空 = 不显示。
 HOME_AD_CATS = ("ai", "crypto", "bank", "cloud", "esim", "software")
 
+# Google AdSense 广告位（2026-12-08 站长批准）：任一 CMS 广告条目（首页 / 分类页 / 详情页 / 指南合集 / 文章页）
+# 选「类型 = Google 广告」（type: google）就不渲染自制卡，改成同一格子里一个卡片大小的 AdSense 单元：
+# 标题 / 链接 / 图都不用填，ad_slot 不填用默认广告位；中英页都出。
+# 容器 .ga-slot 高度固定（手机 110px / 桌面 126px，与现有广告图卡同高，overflow 隐藏），广告落地不挤页面（无 CLS）；
+# 顶部一行「广告 / Ad」标签不盖在广告上。AdSense 报未填充（ins[data-ad-status="unfilled"]）时整格由 CSS :has 收起。
+# loader 由 adsense_head() 在每个内容页 <head> 注入，这里不再加载；带 noga 调试标记（window.__dhNoGA）时
+# 整格直接移除、不 push。push 等格子真正可见（有宽度）时才做：首页非当前分区 / 筛选模板里的格子宽度为 0，
+# 提前 push 会让 AdSense 报 availableWidth=0。
+GA_CLIENT = "ca-pub-6092071115962598"
+GA_DEFAULT_SLOT = "4414926028"
+_GA_PUSH_JS = (
+    "(function(s){if(!s)return;if(window.__dhNoGA){s.parentNode&&s.parentNode.removeChild(s);return;}"
+    "var d=0,f=function(){if(d)return;d=1;try{(window.adsbygoogle=window.adsbygoogle||[]).push({});}catch(e){}};"
+    "if(!(\"IntersectionObserver\"in window)){f();return;}"
+    "var o=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting&&x.boundingClientRect.width>0){o.disconnect();f();}});},{rootMargin:\"200px\"});"
+    "o.observe(s);})(document.currentScript&&document.currentScript.closest(\".ga-slot\"));"
+)
+
+
+def _ga_slot_of(ad: dict, where: str, i: int) -> str | None:
+    """type: google 的条目返回广告位 ID（不填 / 不合法 → 默认），其余返回 None。"""
+    if str(ad.get("type") or "card").strip().lower() != "google":
+        return None
+    slot = str(ad.get("ad_slot") or "").strip()
+    if not slot:
+        return GA_DEFAULT_SLOT
+    if not re.fullmatch(r"\d{6,20}", slot):
+        print(f"::warning::{where} 第 {i} 张 Google 广告位 ID 不是纯数字（{slot}），改用默认 {GA_DEFAULT_SLOT}", file=sys.stderr)
+        return GA_DEFAULT_SLOT
+    return slot
+
+
+def _ga_pos(ad: dict) -> int:
+    try:
+        return max(1, int(ad.get("position") or 3))
+    except (TypeError, ValueError):
+        return 3
+
+
+def ga_unit(ad: dict, is_en: bool) -> str:
+    """Google 广告格的内部：「广告 / Ad」标签行 + <ins> + 可见时才 push 的小脚本。外层 class 需带 ga-slot。"""
+    label = "Ad" if is_en else "广告"
+    return (
+        f'<div class="ga-box"><span class="ga-tag">{label}</span>'
+        f'<ins class="adsbygoogle" style="display:block" data-ad-client="{GA_CLIENT}" data-ad-slot="{e(ad["google"])}" '
+        f'data-ad-format="auto" data-full-width-responsive="true"></ins></div>'
+        f'<script>{_GA_PUSH_JS}</script>'
+    )
+
 
 def _load_home_ads() -> dict[str, list[dict]]:
     path = ROOT / "content" / "settings" / "home-ads.yml"
@@ -2608,6 +2657,10 @@ def _load_home_ads() -> dict[str, list[dict]]:
             lst = [lst]
         for i, ad in enumerate(lst, 1):
             if not isinstance(ad, dict) or ad.get("enabled") is False:
+                continue
+            slot = _ga_slot_of(ad, f"首页广告 {cat}", i)
+            if slot:
+                out[cat].append({"pos": _ga_pos(ad), "google": slot})
                 continue
             url = str(ad.get("url") or "").strip()
             title = str(ad.get("title") or "").strip()
@@ -2682,6 +2735,8 @@ def ad_banner_link(ad: dict, is_en: bool, extra_cls: str = "") -> str:
 
 def home_ad_card(ad: dict) -> str:
     is_en = CUR_LANG == "en"
+    if ad.get("google"):
+        return f'<article class="card is-sp ga-slot" data-sp-pos="{ad["pos"]}">{ga_unit(ad, is_en)}</article>'
     title = ad["title"][1] if is_en else ad["title"][0]
     if not title:
         return ""
@@ -5776,6 +5831,10 @@ def _parse_ad_list(lst, where: str) -> list[dict]:
     for i, ad in enumerate(lst, 1):
         if not isinstance(ad, dict) or ad.get("enabled") is False:
             continue
+        slot = _ga_slot_of(ad, where, i)
+        if slot:
+            out.append({"pos": _ga_pos(ad), "google": slot, "cat": str(ad.get("category") or "").strip()})
+            continue
         url = str(ad.get("url") or "").strip()
         title = str(ad.get("title") or "").strip()
         if not url or not title:
@@ -5878,6 +5937,9 @@ def detail_ads_html(cat: str, lang: str) -> str:
     is_en = lang == "en"
     parts = []
     for ad in DETAIL_ADS.get(cat, []):
+        if ad.get("google"):
+            return (f'<aside class="dp-sp ga-slot" aria-label="{"Ads" if is_en else "广告"}">'
+                    f'{ga_unit(ad, is_en)}</aside>')
         title = ad["title"][1] if is_en else ad["title"][0]
         if not title:
             continue
@@ -5896,6 +5958,9 @@ def guide_page_ads_html(cat: str, lang: str) -> str:
     is_en = lang == "en"
     parts = []
     for ad in GUIDE_PAGE_ADS.get(cat, []):
+        if ad.get("google"):
+            return (f'<aside class="gd-sp-box ga-slot" aria-label="{"Ads" if is_en else "广告"}">'
+                    f'{ga_unit(ad, is_en)}</aside>')
         title = ad["title"][1] if is_en else ad["title"][0]
         if not title:
             continue
@@ -5930,6 +5995,11 @@ def guide_ad_items(lang: str) -> list[dict]:
     is_en = lang == "en"
     out = []
     for ad in GUIDE_ADS:
+        if ad.get("google"):
+            out.append({"pos": ad["pos"], "cat": ad["cat"],
+                        "html": f'<li class="gd-sp ga-slot" data-sp-pos="{ad["pos"]}" data-k="{e(ad["cat"])}">'
+                                f'{ga_unit(ad, is_en)}</li>'})
+            continue
         title = ad["title"][1] if is_en else ad["title"][0]
         if not title:
             continue
@@ -5941,6 +6011,8 @@ def guide_ad_items(lang: str) -> list[dict]:
 
 def cat_ad_row(ad: dict, lang: str) -> str:
     is_en = lang == "en"
+    if ad.get("google"):
+        return f'<li class="cat-sp ga-slot">{ga_unit(ad, is_en)}</li>'
     title = ad["title"][1] if is_en else ad["title"][0]
     if not title:
         return ""
