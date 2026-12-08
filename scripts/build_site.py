@@ -3629,6 +3629,8 @@ def render_deal_page(deal: dict, en: dict, lang: str, today, en_map: dict, relat
 
     {''.join(secs)}
 
+    {detail_ads_html(cat, lang)}
+
     <section class="dp-sec dp-meta-sec">
       <h2>{ui('dp_source_block')}</h2>
       <p class="dp-meta">{meta_html}</p>
@@ -3637,8 +3639,6 @@ def render_deal_page(deal: dict, en: dict, lang: str, today, en_map: dict, relat
     {guide_back_html}
 
     {alt_html}
-
-    {detail_ads_html(cat, lang)}
 
     {rel_html}
 
@@ -6169,14 +6169,16 @@ for _slug, _g in GUIDES.items():
         CAT_GUIDE_SLUGS[_g["cat"]] = tuple(CAT_GUIDE_SLUGS.get(_g["cat"], ())) + (_slug,)
 
 
+CAT_GUIDE_MAX = 5
+
+
 def cat_guide_card(lang: str, slug: str) -> str:
     """分类页「更多...」顶部的常青指南入口（只给 CAT_GUIDE_SLUGS 里的分类）。"""
     is_en = lang == "en"
     html = []
-    for guide_slug in CAT_GUIDE_SLUGS.get(slug, ()):
+    shown = [g for g in CAT_GUIDE_SLUGS.get(slug, ()) if GUIDES.get(g) and guide_in(g, lang)]
+    for guide_slug in shown[:CAT_GUIDE_MAX]:
         guide = GUIDES.get(guide_slug)
-        if not guide or not guide_in(guide_slug, lang):
-            continue
         card = guide["card"]
         kicker = card["kicker"][1] if is_en else card["kicker"][0]
         title = card["title"][1] if is_en else card["title"][0]
@@ -6189,6 +6191,12 @@ def cat_guide_card(lang: str, slug: str) -> str:
             f'<strong class="cat-guide-t">{e(title)}</strong>'
             f'<span class="cat-guide-d">{e(desc)}</span></span>'
             f'{icon("chevron", "cat-guide-arr")}</a>'
+        )
+    if len(shown) > CAT_GUIDE_MAX:
+        # 2026-12-08 Jun：分类页最多挂 CAT_GUIDE_MAX 篇（按「分类页文章」顺序），其余走「全部指南」
+        html.append(
+            f'<p class="cat-arch"><span>{"More guides in this category" if is_en else "本分类还有更多指南"}</span>'
+            f'<a href="/{"en/" if is_en else ""}guides/">{"All guides" if is_en else "全部指南"}</a></p>'
         )
     return "".join(html)
 
