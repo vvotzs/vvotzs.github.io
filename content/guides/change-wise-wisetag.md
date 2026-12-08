@@ -51,8 +51,16 @@ body_en: |
 
   If the name on your Wise account is in Chinese characters, a first-name or last-name Wisetag comes out as random letters and numbers, not pinyin. Here is what support said in our test chat, verbatim:
 
-  > [!NOTE]
-  > **Chat with Wise Support · 3 Dec 2026**: Me: I would like to change my Wisetag. Support: You can't customize your Wisetag, but you can update it on your personal account. The new Wisetag will be generated from your first name, last name, or a shortened version of your name, plus a random number. Support: This change is permanent, and you won't be able to restore your previous Wisetag. Support: It seems that because your name is in Chinese character so the system shows random latter and number instead. Support: There is a solution for this matter, is to change your name from chinese character to latin character. If you want I can assist you to change it into latin character.
+  > [!CHAT] Chat with Wise Support · 3 Dec 2026
+  > Me: I would like to change my Wisetag.
+  >
+  > Support: You can't customize your Wisetag, but you can update it on your personal account. The new Wisetag will be generated from your first name, last name, or a shortened version of your name, plus a random number.
+  >
+  > Support: This change is permanent, and you won't be able to restore your previous Wisetag.
+  >
+  > Support: It seems that because your name is in Chinese character so the system shows random latter and number instead.
+  >
+  > Support: There is a solution for this matter, is to change your name from chinese character to latin character. If you want I can assist you to change it into latin character.
 
   So the order matters: get the name changed to the Latin spelling on your ID first, in the same chat, then ask for the Wisetag. The other way round just earns you another string of random letters.
 
@@ -108,8 +116,21 @@ iPhone 与安卓都在 Wise App 里操作，不用发邮件。
 
 如果 Wise 账号的姓名是中文字符，按名或姓生成的 Wisetag 不会是拼音，而是一串随机字母加数字。客服在实测对话里的解释与解法，原文如下：
 
-> [!NOTE]
-> **Chat with Wise Support · 2026-12-03**：我：I would like to change my Wisetag.（我想改一下我的 Wisetag。） 客服：You can't customize your Wisetag, but you can update it on your personal account. The new Wisetag will be generated from your first name, last name, or a shortened version of your name, plus a random number.（Wisetag 不能自定义，但个人账户可以更新。新的 Wisetag 会从你的名、姓或名字的缩写生成，再加一个随机数字。） 客服：This change is permanent, and you won't be able to restore your previous Wisetag.（这个更改是永久的，旧的 Wisetag 无法恢复。） 客服：It seems that because your name is in Chinese character so the system shows random latter and number instead.（看起来是因为你的姓名是中文字符，所以系统给出来的是随机字母加数字。） 客服：There is a solution for this matter, is to change your name from chinese character to latin character. If you want I can assist you to change it into latin character.（这个问题有解法：把姓名从中文字符改成拉丁字符。需要的话我可以帮你改。）
+> [!CHAT] Chat with Wise Support · 2026-12-03
+> 我：I would like to change my Wisetag.
+> （我想改一下我的 Wisetag。）
+>
+> 客服：You can't customize your Wisetag, but you can update it on your personal account. The new Wisetag will be generated from your first name, last name, or a shortened version of your name, plus a random number.
+> （Wisetag 不能自定义，但个人账户可以更新。新的 Wisetag 会从你的名、姓或名字的缩写生成，再加一个随机数字。）
+>
+> 客服：This change is permanent, and you won't be able to restore your previous Wisetag.
+> （这个更改是永久的，旧的 Wisetag 无法恢复。）
+>
+> 客服：It seems that because your name is in Chinese character so the system shows random latter and number instead.
+> （看起来是因为你的姓名是中文字符，所以系统给出来的是随机字母加数字。）
+>
+> 客服：There is a solution for this matter, is to change your name from chinese character to latin character. If you want I can assist you to change it into latin character.
+> （这个问题有解法：把姓名从中文字符改成拉丁字符。需要的话我可以帮你改。）
 
 所以顺序很重要：先在同一段对话里把姓名改成与证件一致的拉丁写法，再让客服重生成 Wisetag。反过来做，你只会再拿到一串随机字母。
 

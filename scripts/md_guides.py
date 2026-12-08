@@ -118,6 +118,52 @@ def _plain_bold(text: str) -> str:
     return re.sub(r"\x01(\d+)\x01", lambda m: f"**{_plain(keep[int(m.group(1))])}**", flat)
 
 
+_CHAT_ROLE_RE = re.compile(r"^([^：:\s]{1,12})[：:]\s*(.+)$")
+
+
+def _chat_turns(buf: list[str], pair) -> tuple[str, list[dict]]:
+    """[!CHAT] 引用块 → (标题, 轮次)。每轮「角色：原文」一行，往下几行是译文，空行分轮。
+
+    2026-12-08 站长：客服对话不要糊成一段。md 写法（Pages CMS 里就是普通引用块 + 一行标记）：
+
+        > [!CHAT] Chat with Wise Support · 2026-12-03
+        > 我：I would like to change my Wisetag.
+        > （我想改一下我的 Wisetag。）
+        >
+        > 客服：You can't customize your Wisetag, ...
+        > （Wisetag 不能自定义……）
+    """
+    lines = list(buf)
+    cap = ""
+    first = next((x for x in lines if x), "")
+    if first and not _CHAT_ROLE_RE.match(_plain(first).replace("*", "")):
+        cap = _plain(first)
+        lines = lines[lines.index(first) + 1:]
+    turns: list[dict] = []
+    cur: list[str] = []
+
+    def flush() -> None:
+        nonlocal cur
+        if not cur:
+            return
+        m = _CHAT_ROLE_RE.match(_plain(cur[0]))
+        if not m:
+            cur = []
+            return
+        who, text = m.group(1).strip(), m.group(2).strip()
+        tr = " ".join(x for x in cur[1:] if x)
+        turns.append({"who": pair(who), "text": pair(text), "tr": pair(tr)})
+        cur = []
+
+    for ln in lines:
+        if not ln:
+            flush()
+            continue
+        cur.append(ln)
+    flush()
+    return cap, turns
+
+
 def _plain(text: str) -> str:
     """行内 Markdown 收成纯文字：链接留文字、去粗斜体与代码标记。
 
@@ -296,10 +342,19 @@ def _blocks(lines: list[str], pair, deal_ids: set[str], en: bool = False) -> lis
                 i += 1
             kind = ""
             # GitHub 提示框：> [!WARNING]（富文本编辑器可能存成 \[!WARNING\]）
-            km = re.match(r"^\\?\[!(\w+)\\?\]$", buf[0]) if buf else None
+            km = re.match(r"^\\?\[!(\w+)\\?\]\s*(.*)$", buf[0]) if buf else None
             if km:
                 kind = km.group(1).upper()
+                trailing = km.group(2).strip()
                 buf.pop(0)
+                if trailing:  # > [!CHAT] Chat with Wise Support · 2026-12-03 —— 标记后同行的标题
+                    buf.insert(0, trailing)
+            if kind == "CHAT":
+                # 客服对话（2026-12-08）：按轮次分行，不再糊成一段
+                cap, turns = _chat_turns(buf, pair)
+                if turns:
+                    out.append({"t": "chat", "caption": pair(cap), "msgs": turns})
+                    continue
             raw = " ".join(b for b in buf if b)
             sep = ": " if en else "："
             text = _plain(raw)
@@ -384,7 +439,7 @@ SPECIAL_KEYS = ("answer", "faq", "caution", "sources", "related")
 
 
 def _shape(blocks: list[dict]) -> list[tuple[str, int]]:
-    return [(b["t"], len(b.get("items") or ())) for b in blocks]
+    return [(b["t"], len(b.get("items") or b.get("msgs") or ())) for b in blocks]
 
 
 def _same_shape(lead: str, secs, lead_en: str, secs_en, deal_ids: set[str]) -> bool:

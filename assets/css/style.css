@@ -5560,3 +5560,25 @@ body.gd-ix .dp-wrap > .gd-cta{ padding-bottom: 4px; }
   .gd-toc .gd-toc-sub{ font-size: 12.5px; padding-left: 14px; }
 }
 
+
+/* 客服对话块（2026-12-08 站长：「这里太混乱」）：一轮一块，说话人 + 原文一行、
+   译文独立一行、轮与轮之间留白；左侧一道浅琥珀竖线，和正文区分开。 */
+.gd-dlg-box{ margin: 6px 0 22px; padding: 2px 0 2px 14px; border-left: 3px solid #F3D3B0; }
+.gd-dlg-cap{
+  margin: 0 0 12px; font-size: 12.5px; line-height: 1.5; font-weight: 700;
+  color: var(--ink-3); letter-spacing: 0;
+}
+.gd-dlg{ margin: 0 0 14px; }
+.gd-dlg:last-child{ margin-bottom: 0; }
+.gd-dlg-t{ margin: 0; font-size: 15px; line-height: 1.62; color: var(--gd-ink); overflow-wrap: anywhere; }
+.gd-dlg-who{
+  display: inline-block; margin-right: 8px; padding: 0 6px; border-radius: 5px;
+  background: #FFF1DF; color: #8A4A12; font-size: 12px; font-weight: 700; line-height: 20px;
+}
+.gd-dlg.is-me .gd-dlg-who{ background: #EFE7DC; color: var(--ink-2, #57534E); }
+.gd-dlg-tr{ margin: 3px 0 0; font-size: 14px; line-height: 1.6; color: var(--ink-3); overflow-wrap: anywhere; }
+@media (max-width: 768px){
+  .gd-dlg-box{ padding-left: 12px; }
+  .gd-dlg-t{ font-size: 14.5px; }
+  .gd-dlg-tr{ font-size: 13.5px; }
+}

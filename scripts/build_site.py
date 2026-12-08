@@ -7423,6 +7423,23 @@ def _gd_block_html(block: dict, is_en: bool, lang: str, need_deal) -> str:
         if block.get("tool") == "esim-qr":
             return esim_qr_html(lang, block.get("cfg") or {}, compact=False)
         return ""
+    if t == "chat":
+        # 客服对话（2026-12-08 站长）：一轮一块，说话人 + 原文一行，译文独立一行，轮间留白。
+        turns = []
+        for m in block["msgs"]:
+            who = _gd(m["who"], is_en)
+            me = who.strip().lower() in ("我", "me", "i")
+            tr = _gd(m.get("tr") or ("", ""), is_en).strip()
+            turns.append(
+                f'<div class="gd-dlg{" is-me" if me else ""}">'
+                f'<p class="gd-dlg-t"><span class="gd-dlg-who">{e(who)}</span>'
+                f'{_gd_strong(_gd(m["text"], is_en))}</p>'
+                + (f'<p class="gd-dlg-tr">{_gd_strong(tr)}</p>' if tr else "")
+                + "</div>"
+            )
+        cap = _gd(block.get("caption") or ("", ""), is_en).strip()
+        cap_html = f'<div class="gd-dlg-cap">{e(cap)}</div>' if cap else ""
+        return f'<div class="gd-dlg-box">{cap_html}{"".join(turns)}</div>'
     if t == "h3":
         # 节内小标题（2026-12-08 指南统一结构）：只出现在正文节里，锚点由渲染层给。
         bid = str(block.get("id") or "")
