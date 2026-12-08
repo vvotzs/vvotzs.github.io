@@ -25,7 +25,14 @@ read_note_en: "Official pages and our own checks; where a brand has several tier
 body_en: |
   Free eSIM allowances keep shrinking: one brand halved its gift data, another just switched off 26 destinations. This page keeps only evergreen offers that are still live, with what you get, what it really costs and what may change.
 
-  ## Which one to pick
+  ## The short answer: compare the conditions before the gigabytes
+
+  - **No card wanted**: Roamless, Nomad, Eskimo, GigSky and POVNOMAD all skip the card, and most need only an email address or an in-app claim. See New-user trials with no strings.
+  - **Willing to check in daily**: Firsty, Instabridge, Roam, Airnova and CodSIM trade ads or check-ins for allowance: no cost, but small caps and throttling. See Ads and check-ins instead of money.
+  - **You already hold a card or a membership**: Visa, Mastercard and membership tiers convert into 1–3GB without extra spend. See Bundled with a card, a ticket or a membership.
+  - **Worried the rules will move**: read Special rules and recent changes first — Firsty has stopped in 26 destinations and Eskimo cut 500MB to 250MB.
+
+  ## The full comparison: 23 offers, allowances and mainland access
 
   At the same allowance, compare the strings before the gigabytes: no-card offers first, hotspot support is a bonus, and anything valid for a few days is for arrival day only.
 
@@ -139,7 +146,14 @@ all_deals_in:
 ---
 免费 eSIM 越送越少、规则越改越勤：有人把 500MB 砍到 250MB，有人直接停掉 26 个目的地。这一页只收还在线的常青免费档，逐家写清能领多少、要付出什么、什么时候会变。
 
-## 一眼看懂怎么选
+## 先说结论：先看门槛，再比流量
+
+- **不想绑卡**：Roamless、Nomad、Eskimo、GigSky、POVNOMAD 这几档不绑卡，多数只要一个邮箱或 App 内领取。见「新人零门槛试用」。
+- **愿意每天回来打卡**：Firsty、Instabridge、Roam、Airnova、CodSIM 靠看广告或签到攒额度，零成本但额度小、限速。见「看广告与签到换流量」。
+- **手里已有卡或会员**：Visa、Mastercard 与会员等级能直接换 1–3GB，不用额外花钱。见「会员与银行卡捆绑权益」。
+- **最怕领到一半规则变了**：先看「特殊规则与近期变动」，Firsty 已停 26 个目的地、Eskimo 从 500MB 砍到 250MB。
+
+## 完整对照：23 档的额度、门槛与大陆可用性
 
 同一档额度下，先看门槛再比流量：不用绑卡的优先，能开热点的加分，只有几天有效期的只当落地应急。
 

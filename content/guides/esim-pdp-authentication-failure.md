@@ -28,12 +28,14 @@ body_en: |
   ## The short answer: signal, but the data session is refused
 
   - **What it is**: The phone is on the network, but the carrier refused the data connection. It does not mean the QR code is bad or that the eSIM failed to install.
-  - **Check first**: Whether mobile data is set to this eSIM, whether data roaming is on for it, and whether the APN matches what the eSIM seller gave you exactly.
-  - **Then**: Whether the plan is active, out of data or expired. If it still fails, restart, reset network settings, then contact the eSIM seller.
+  - **Check first**: Whether mobile data is set to this eSIM, whether data roaming is on for it, and whether the APN matches what the eSIM seller gave you exactly. See Steps 1 to 3.
+  - **Then**: Whether the plan is active, out of data or expired. If it still fails, restart, reset network settings, then contact the eSIM seller. See Steps 4 to 6.
 
   ## What a PDP authentication failure is, and where it happens
 
-  3GPP TS 24.008 calls the phone's request for a data connection PDP context activation. The network can refuse it with an ACTIVATE PDP CONTEXT REJECT message carrying a cause code. These are the ones that matter here.
+  3GPP TS 24.008 calls the phone's request for a data connection PDP context activation. The network can refuse it with an ACTIVATE PDP CONTEXT REJECT message carrying a cause code.
+
+  These are the cause codes that matter here.
 
   - **#29 user authentication failed**: The spec says the external packet data network rejected the request because user authentication failed. The on-screen "PDP authentication failure" most likely maps to this, but no maker publishes how cause codes become screen text (unverified).
   - **#27 missing or unknown APN**: The APN is missing or the network does not recognise it. Step three below covers the APN.
@@ -138,12 +140,14 @@ body_en: |
 ## 先说结论：有信号，但数据会话被拒
 
 - **是什么**：手机已连上网络，但运营商网络拒绝了这次数据连接；它不是二维码坏了，也不说明 eSIM 没装上。
-- **先查**：蜂窝数据是不是选了这张 eSIM、这张 eSIM 的数据漫游开没开、APN 是否与商家给的完全一致。
-- **再查**：套餐是否已生效、流量是否用完或过期；仍不行再重启、重置网络设置，最后联系 eSIM 商家。
+- **先查**：蜂窝数据是不是选了这张 eSIM、这张 eSIM 的数据漫游开没开、APN 是否与商家给的完全一致。见「第一至第三步」。
+- **再查**：套餐是否已生效、流量是否用完或过期；仍不行再重启、重置网络设置，最后联系 eSIM 商家。见「第四至第六步」。
 
 ## eSIM PDP 认证失败是什么：报错发生在哪一步
 
-3GPP TS 24.008 把手机发起数据连接的过程叫作 PDP context activation（PDP 上下文激活）。网络可以回一条 ACTIVATE PDP CONTEXT REJECT 拒绝，并附上原因码。和本文有关的是下面几条。
+3GPP TS 24.008 把手机发起数据连接的过程叫作 PDP context activation（PDP 上下文激活）。网络可以回一条 ACTIVATE PDP CONTEXT REJECT 拒绝，并附上原因码。
+
+和本文有关的是下面几条原因码。
 
 - **#29 user authentication failed**：规范的解释是：外部分组数据网络因用户认证失败而拒绝了请求。手机上显示的「PDP 认证失败」很可能对应这一类，但各品牌怎样把原因码翻成屏幕文字，官方没有对照表（待核实）。
 - **#27 missing or unknown APN**：APN 缺失或网络不认识，对应下文第三步的 APN 检查。

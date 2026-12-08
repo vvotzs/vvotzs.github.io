@@ -25,7 +25,14 @@ read_note_en: "GSMA SGP.22 v2.6.1, the Oracle Java docs and Apple, Google and Sa
 body_en: |
   The usual ways an eSIM install fails: Download Failed with java.net.SocketTimeoutException: Read timed out after Confirm Profile in an eSIM manager app; Couldn't activate service on a Pixel with Subject Code 8.2.6 and Reason Code 3.8; or an out-of-space error halfway through. Most of these codes come from the GSMA eSIM specification SGP.22. Look the code up first, then decide whether to retry on another network, delete an old eSIM or ask the seller for a new code.
 
-  ## eSIM activation failed: common error codes and first step
+  ## The short answer: read the code first, then act
+
+  - **Network**: Read timed out / SocketTimeoutException is only a read timeout; switch Wi-Fi or mobile data and retry, the code is not the problem. See Step 2.
+  - **Code refused**: Subject 8.2.6 / Reason 3.8 means the Matching ID in the activation code was refused; check whether it is already installed, then re-check the code or ask the seller to reissue. See Step 3.
+  - **No room**: 8.1 / 4.8 means the eUICC is out of space; delete expired or unused eSIMs and retry. See Step 4.
+  - **Installed but no signal**: on iPhone, work through airplane mode, the line toggle, a restart and carrier settings. See Step 5.
+
+  ## Step 1: look up your code
 
   Subject Code and Reason Code are SGP.22 status codes: the first names what failed, the second why. Each line gives where it sits in the spec (section and table in v2.6.1); codes we could not find in the text are left out.
 
@@ -42,7 +49,7 @@ body_en: |
   - **8.9.1 / 3.8**: Invalid SM-DS address, seen when the phone asks a discovery server for a profile. Contact the seller or carrier. Source: SGP.22 v2.6.1, section 5.8.1, table 48a.
   - **SocketTimeoutException**: Read timed out: a network read took too long. Switch to another Wi-Fi network or to mobile data and retry once the connection is steady. Source: Oracle Java SE docs.
 
-  ## Download Failed: java.net.SocketTimeoutException: Read timed out
+  ## Step 2: Read timed out — retry on another network
 
   This raw exception usually comes from third-party Android apps that write to an eUICC or a removable eSIM card: after Confirm Profile, the screen turns to Download Failed and shows the Java exception as is.
 
@@ -50,7 +57,7 @@ body_en: |
   - **What it is not**: The exception only says a read timed out. It does not say the QR code is invalid or the card is faulty; a refused code has its own status, such as 8.2.6 / 3.8.
   - **What to do**: Try another Wi-Fi network, or switch between Wi-Fi and mobile data, and retry once the connection is steady; Apple says an iPhone must be on Wi-Fi or a hotspot to set up an eSIM. If it keeps timing out, ask the seller to confirm the SM-DP+ address is working.
 
-  ## Couldn't activate service: Subject Code 8.2.6 / Reason Code 3.8
+  ## Step 3: code 8.2.6 / 3.8 — the activation code was refused
 
   In SGP.22, 8.2.6 is Matching ID and 3.8 is Refused. An activation code reads "1$SM-DP+ address$Matching ID", with "LPA:" in front when it is a QR code, and the SM-DP+ only processes Matching IDs it knows. So the phone reached the server, but the server would not accept the code.
 
@@ -59,14 +66,14 @@ body_en: |
   3. Make sure you have not deleted this eSIM before: Apple says an erased eSIM has to be requested again from the carrier.
   4. If none of that applies, send the seller a screenshot and your EID and ask for a new activation code.
 
-  ## A full eUICC: delete unused eSIMs and retry
+  ## Step 4: a full eUICC — delete unused eSIMs and retry
 
   - **In the spec**: SGP.22 has two: 8.1 / 4.8 from the server (the eUICC lacks space for this profile) and installFailedDueToInsufficientMemoryForProfile in the installation result (section 2.5.6).
   - **Not quite the same as a count limit**: Samsung says a device can download up to 20 eSIM profiles, but larger profiles leave room for fewer, so chip capacity sets the real number; its Russian site adds 2 to 10 eSIMs depending on the model, with the error "Pamyat zapolnena" (memory full) when space runs out. Apple says an iPhone can hold eight or more eSIMs.
   - **What to do**: Delete expired eSIMs or ones you are sure you no longer need, then retry. Apple warns not to erase an eSIM as a troubleshooting step unless the carrier says so, because you would need a new one; so only remove ones you really are done with.
   - **Samsung phones sold in mainland China**: Samsung China says Galaxy phones bought in mainland China store at most 2 eSIMs, so one must be deleted before adding a travel eSIM.
 
-  ## iPhone stuck activating: installed but no signal
+  ## Step 5: iPhone stuck activating — installed but no signal
 
   Apple's order: after each step, open Control Center and see whether the carrier appears in the status bar; if not, move to the next step.
 
@@ -141,7 +148,14 @@ body_en: |
 ---
 装 eSIM 时最常见的几种失败：管理 App 里 Confirm Profile 之后跳出 Download Failed 和 java.net.SocketTimeoutException: Read timed out；Pixel 上显示 Couldn't activate service，附带 Subject Code 8.2.6 和 Reason Code 3.8；还有装到一半提示空间不足。这些码大多来自 GSMA 的 eSIM 规范 SGP.22，先对表找到含义，再决定是换网络重试、删旧 eSIM，还是找商家重发。
 
-## eSIM 激活失败常见报错码：含义与第一步
+## 先说结论：先对码，再动手
+
+- **网络类**：Read timed out / SocketTimeoutException 只是读取超时，换 Wi-Fi 或移动数据重试即可，不是码坏了。见「第二步」。
+- **码被拒**：Subject 8.2.6 / Reason 3.8 是激活码里的 Matching ID 被拒；先确认是不是已经装上，再核对码或找商家重发。见「第三步」。
+- **装不下**：8.1 / 4.8 是 eUICC 空间不足，删掉过期或不用的 eSIM 再试。见「第四步」。
+- **装上了却没信号**：iPhone 按飞行模式、开关线路、重启、查运营商设置的顺序走。见「第五步」。
+
+## 第一步：先对码，找到你遇到的那一条
 
 Subject Code / Reason Code 是 SGP.22 的状态码：前者说明出问题的对象，后者说明原因。下面每条都写了规范原文的出处（v2.6.1 的节号与表号），没有核到原文的码不列。
 
@@ -158,7 +172,7 @@ Subject Code / Reason Code 是 SGP.22 的状态码：前者说明出问题的对
 - **8.9.1 / 3.8**：SM-DS 地址无效，出现在设备向发现服务器查询配置文件时。联系商家或运营商。出处：SGP.22 v2.6.1 第 5.8.1 节表 48a。
 - **SocketTimeoutException**：Read timed out：读取网络数据超时，属于网络问题。换一个 Wi-Fi 或移动数据，网络稳定后重试。出处：Oracle Java SE 文档。
 
-## Download Failed：java.net.SocketTimeoutException: Read timed out
+## 第二步：Read timed out — 换网络再下载
 
 这条英文异常常见于 Android 上写 eUICC 或实体 eSIM 卡的第三方管理 App：确认配置文件（Confirm Profile）之后，页面变成 Download Failed，下面直接显示 Java 的原始异常。
 
@@ -166,7 +180,7 @@ Subject Code / Reason Code 是 SGP.22 的状态码：前者说明出问题的对
 - **不是什么**：异常本身只说明读取超时，并不说明二维码失效或卡坏了；码被拒时规范另有 8.2.6 / 3.8 这样的状态码。
 - **怎么处理**：换一个 Wi-Fi，或从 Wi-Fi 换到移动数据（反过来也行），网络稳定后再试；Apple 写明设置 eSIM 时 iPhone 要连接 Wi-Fi 或热点。反复超时就联系商家，确认 SM-DP+ 地址当前可用。
 
-## Couldn't activate service：Subject Code 8.2.6 / Reason Code 3.8
+## 第三步：Code 8.2.6 / 3.8 — 激活码被拒
 
 8\.2.6 在 SGP.22 里是 Matching ID，3.8 是 Refused。激活码的格式是「1$SM-DP+ 地址$Matching ID」，做成二维码时前面加「LPA:」；SM-DP+ 只处理它认得的 Matching ID。也就是说，手机连上了服务器，但服务器不接受这个码。
 
@@ -175,14 +189,14 @@ Subject Code / Reason Code 是 SGP.22 的状态码：前者说明出问题的对
 3. 确认没删过同一张 eSIM：Apple 写明 eSIM 删除后需要联系运营商重新获取。
 4. 以上都排除，把报错截图和 EID 发给商家，请对方重发激活码。
 
-## eUICC 存储空间不足：删掉不用的 eSIM 再试
+## 第四步：eUICC 空间不足 — 删掉不用的 eSIM 再试
 
 - **规范里的码**：SGP.22 有两处：服务器端的 8.1 / 4.8（eUICC 空间不够装这个配置文件），以及安装结果里的 installFailedDueToInsufficientMemoryForProfile（第 2.5.6 节）。
 - **和「数量上限」不完全一样**：三星说明：设备最多可下载 20 个 eSIM 配置文件，但单个文件越大能装的越少，实际数量由芯片容量决定；俄罗斯官网另写手机可添加 2 到 10 张 eSIM（视机型），空间不够时提示 «Память заполнена»（存储已满）。Apple 写的是 iPhone 可安装 8 个或更多 eSIM。
 - **怎么处理**：删除过期或确定不再用的 eSIM 后重试。Apple 提醒：除非运营商要求，不要把删除 eSIM 当作排障步骤，删掉后要找运营商重新获取；所以只删真的不用的那张。
 - **国行三星**：三星中国官网：在中国大陆购买的 Galaxy 最多存储 2 个 eSIM，已满时要先删一个才能装旅行 eSIM。
 
-## iPhone 卡在激活：装上了却没有信号
+## 第五步：iPhone 卡在激活 — 装上了却没信号
 
 Apple 的处理顺序是：每做一步就下拉控制中心，看状态栏有没有出现运营商，没有再做下一步。
 
@@ -192,7 +206,7 @@ Apple 的处理顺序是：每做一步就下拉控制中心，看状态栏有�
 4. 设置 > 通用 > 关于本机，在 eSIM 一栏看运营商设置有没有更新。
 5. 仍不行就联系运营商或 eSIM 商家，带上报错原文和 IMEI 或 EID；iOS 18 及以上还可以用 Apple 支持 App 做额外诊断。
 
-## 其他常见原因：网络锁、地区限制与删除后重装
+## 其他原因：网络锁、地区限制与删除后重装
 
 - **网络锁**：iPhone 在设置 > 通用 > 关于本机看「运营商锁」，显示「无 SIM 卡限制」才是无锁；只有原运营商能解锁，Apple 列出的提示是 "The SIM card inserted in this iPhone does not appear to be supported"。Pixel 若从运营商购买可能锁卡最长 2 年，解锁后仍报 "SIM card isn't supported" 或 "Your service can't be activated" 时，Google 给出刷新 SIM 状态的步骤。三星同样要找原运营商解锁。
 - **Invalid SIM 或 No SIM**：Apple：先确认套餐有效、手机无锁，重启并检查运营商设置更新；装的是 eSIM 就联系运营商。

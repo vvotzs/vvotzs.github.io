@@ -28,29 +28,38 @@ body_en: |
 
   ## The short answer: pay $7.50, get $32 back
 
-  - **What you pay**: $7.50 is the first month of the 18GB plan, which Lyca labels a promo price held for six months; the US checkout adds a 5% regulatory recovery fee, so about $7.88 leaves your card.
-  - **What comes back**: The merchant page shows $32; the October 2026 write-up recorded $32.32, and the figure moves with each campaign.
-  - **Net result**: About $24 ($32 minus $7.88), provided the cashback tracks and is approved. A refund or a missed track leaves you paying for a month you didn't need.
+  - **What you pay**: $7.50 is the first month of the 18GB plan, which Lyca labels a promo price held for six months; the US checkout adds a 5% regulatory recovery fee, so about $7.88 leaves your card. See Step 2.
+  - **What comes back**: The merchant page shows $32; the October 2026 write-up recorded $32.32, and the figure moves with each campaign. See Step 1.
+  - **Net result**: About $24 ($32 minus $7.88), provided the cashback tracks and is approved. A refund or a missed track leaves you paying for a month you didn't need. See Step 4.
   - **Who it suits**: Anyone who needs a US number for verification texts or a chunk of US data for a few months. If the SIM is useless to you, cashback alone isn't a reason to order.
 
-  ## Step one: open a TopCashback US account
+  ## Step 1: open a TopCashback US account
 
   TopCashback earns from brand partnerships and promotions, so cashback worth more than the plan isn't a loophole; it's how the site recruits members, and why the numbers keep moving.
 
-  1. Turn off ad blockers first — AdGuard, uBlock, Brave Shields all count — or use a clean incognito window. Cashback is tracked by cookie, and a blocked one never registers.
-  2. Register the US account through an invite link: email, password, confirm the email. A US account only handles US orders and doesn't work on the UK site.
-  3. Then search Lyca Mobile and confirm the merchant page shows $32 and the 18GB promo. If it doesn't, don't order yet.
+  ### Start from a clean browser
+
+  Turn off ad blockers first — AdGuard, uBlock, Brave Shields all count — or use a clean incognito window. Cashback is tracked by cookie, and a blocked one never registers.
+
+  ### Register and check the merchant page
+
+  1. Register the US account through an invite link: email, password, confirm the email. A US account only handles US orders and doesn't work on the UK site.
+  2. Then search Lyca Mobile and confirm the merchant page shows $32 and the 18GB promo. If it doesn't, don't order yet.
 
   - [Sign up at TopCashback US with the invite link](https://www.topcashback.com/ref/trzosv): Referral link: the inviter may earn a reward when you join through it; your cashback and the price you pay are unchanged.
 
   > [!NOTE]
   > **Tracked is not paid**: Cashback usually appears in your account within seven days, but it only becomes withdrawable once the returns window closes and the merchant confirms. Payout methods and minimums sit on the Cash Out page in your account.
 
-  ## Step two: find the 18GB plan inside the merchant page
+  ## Step 2: find the 18GB plan inside the merchant page
 
-  The step people get wrong: don't press the big button at the top.
+  ### Don't press the big button at the top
 
-  At the top of the Lyca merchant page is a big Get Cash Back button that drops you on Lyca's homepage, where the plan you end up with is whatever the homepage happens to show — often the 5GB or unlimited tier, which doesn't match this offer. Instead, scroll to the Lyca Mobile promotions block and start the purchase from the “18GB Data Plan for $7.50/Month for 6 Months” link.
+  At the top of the Lyca merchant page is a big Get Cash Back button that drops you on Lyca's homepage, where the plan you end up with is whatever the homepage happens to show — often the 5GB or unlimited tier, which doesn't match this offer.
+
+  Instead, scroll to the Lyca Mobile promotions block and start the purchase from the “18GB Data Plan for $7.50/Month for 6 Months” link.
+
+  ### Order from the promotions block
 
   1. Start from an empty cart: TopCashback's terms require it, or the cashback may not count.
   2. Enter Lyca from that link and pick 18GB — Lyca titles it the $33 High Data Plan at $7.50 per 30 days. Choose eSIM at checkout and the QR code arrives by email instead of waiting for post.
@@ -60,7 +69,7 @@ body_en: |
   > [!WARNING]
   > **The promo price rides on auto-renewal**: Lyca's plan terms say the discounted price requires auto-renewal to stay switched on and covers the first 30 days plus the renewals listed on the page; switch it off and later months revert to the full price. Cashback only looks at this one order, so a single month doesn't need renewal left on.
 
-  ## Step three: switch off auto-renewal straight away
+  ## Step 3: switch off auto-renewal straight away
 
   Cashback and renewal are separate; turning one off leaves the other alone.
 
@@ -68,9 +77,11 @@ body_en: |
   2. Switch Auto-Renew off in the plan settings and confirm it ends at expiry. If the account only offers support, message them that you want the first month only.
   3. Screenshot the confirmation and keep it with the order email; a claim may need it.
 
-  One month is usually enough: 18GB is a lot for a backup line, so if you won't use it, pay the first month and stop. Keeping it isn't crazy either — six months at $45 minus $32 is about $13, roughly $2.20 a month — if you actually use the data.
+  One month is usually enough: 18GB is a lot for a backup line, so if you won't use it, pay the first month and stop.
 
-  ## Step four: wait for tracking, with 100 days to claim
+  Keeping it isn't crazy either — six months at $45 minus $32 is about $13, roughly $2.20 a month — if you actually use the data.
+
+  ## Step 4: wait for tracking, with 100 days to claim
 
   Missing cashback isn't lost cashback, but the window closes.
 
@@ -106,18 +117,23 @@ TopCashback 的模式很直接：商家付给它的佣金，它全额返给会�
 
 ## 先说结论：付 $7.50，返 $32，净约 $24
 
-- **这一单要付多少**：$7.50 是 18GB 套餐的首月价，Lyca 官网把它标成「促销价锁 6 个月」；美区站点结算会另加 5% 监管费，实际扣款约 $7.88。
-- **能返多少**：商家页显示 $32；2026-10 的参考文章记的是 $32.32，同一条活动金额会随档期调整。
-- **净收益**：约 $24（$32 − $7.88）。前提是返现正常追踪、商家审核通过；退款或没追踪上，就等于白付一个月。
+- **这一单要付多少**：$7.50 是 18GB 套餐的首月价，Lyca 官网把它标成「促销价锁 6 个月」；美区站点结算会另加 5% 监管费，实际扣款约 $7.88。见「第二步」。
+- **能返多少**：商家页显示 $32；2026-10 的参考文章记的是 $32.32，同一条活动金额会随档期调整。见「第一步」。
+- **净收益**：约 $24（$32 − $7.88）。前提是返现正常追踪、商家审核通过；退款或没追踪上，就等于白付一个月。见「第四步」。
 - **适合谁**：需要一个美国号码收验证码、或者短期要多一点美国流量的人。卡对你没用，只为返现下单并不划算。
 
 ## 第一步：注册 TopCashback 美区
 
 TopCashback 靠品牌合作与推广位赚钱，所以「返现比套餐还贵」不是漏洞，而是它招揽会员的方式——也正因为如此，金额会被随时调。
 
-1. 先关掉广告拦截（AdGuard、uBlock、Brave Shields 都算），或直接开一个干净的无痕窗口。返现靠 Cookie 认来源，被拦掉了就追踪不到。
-2. 用邀请链接注册美区账号：邮箱、密码、验证邮箱。美区账号只处理美元单，和英区账号不通用。
-3. 注册完搜 Lyca Mobile，确认商家页上能看到 $32 和那条 18GB 促销；看不到就先别下单。
+### 先做一个干净环境
+
+先关掉广告拦截（AdGuard、uBlock、Brave Shields 都算），或直接开一个干净的无痕窗口。返现靠 Cookie 认来源，被拦掉了就追踪不到。
+
+### 注册并确认商家页
+
+1. 用邀请链接注册美区账号：邮箱、密码、验证邮箱。美区账号只处理美元单，和英区账号不通用。
+2. 注册完搜 Lyca Mobile，确认商家页上能看到 $32 和那条 18GB 促销；看不到就先别下单。
 
 - [通过邀请链接注册 TopCashback 美区](https://www.topcashback.com/ref/trzosv)：邀请链接：通过它注册，邀请人可能获得一笔奖励；你拿到的返现金额与下单价格不变。
 
@@ -126,9 +142,13 @@ TopCashback 靠品牌合作与推广位赚钱，所以「返现比套餐还贵�
 
 ## 第二步：在商家页里点对那档 18GB
 
-全程最容易错的一步：别点页面顶部那颗大按钮。
+### 别点顶部那颗大按钮
 
-Lyca 商家页顶部是一颗很大的 Get Cash Back 按钮，点它直接落到 Lyca 首页——买到哪一档全看首页当时怎么排，很容易变成 5GB 或无限量档，返现资格就和这条活动对不上。正确做法是往下滑到「Lyca Mobile promotions」，点 “18GB Data Plan for $7.50/Month for 6 Months” 这一条，从它进购买流程。
+Lyca 商家页顶部是一颗很大的 Get Cash Back 按钮，点它直接落到 Lyca 首页——买到哪一档全看首页当时怎么排，很容易变成 5GB 或无限量档，返现资格就和这条活动对不上。
+
+正确做法是往下滑到「Lyca Mobile promotions」，点 “18GB Data Plan for $7.50/Month for 6 Months” 这一条，从它进购买流程。
+
+### 从促销位进 Lyca 下单
 
 1. 确认购物车是空的：TopCashback 条款要求从空购物车开始下单，否则返现可能不认。
 2. 从促销位进 Lyca，选 18GB（官网标题是 $33 High Data Plan，18GB、$7.50/30 天）；结算时选 eSIM，二维码发邮箱，不用等邮寄。
@@ -146,7 +166,9 @@ Lyca 商家页顶部是一颗很大的 Get Cash Back 按钮，点它直接落到
 2. 在套餐设置里把 Auto-Renew 关掉，按提示确认「到期后不续订」；页面若只给客服入口，就发消息写明只买首月、不要续费。
 3. 把关闭成功的页面截图，和订单确认邮件放在一起，申诉时会用到。
 
-只买首月最省：18GB 对一张备用卡不算小，用不上就只付首月。要长期用也行，6 个月 $45 减 $32 返现约 $13，折合每月约 $2.2——前提是你真的用得上那些流量。
+只买首月最省：18GB 对一张备用卡不算小，用不上就只付首月。
+
+要长期用也行，6 个月 $45 减 $32 返现约 $13，折合每月约 $2.2——前提是你真的用得上那些流量。
 
 ## 第四步：等追踪，100 天内可以申诉
 

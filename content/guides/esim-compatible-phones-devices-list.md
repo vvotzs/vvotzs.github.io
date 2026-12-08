@@ -25,7 +25,7 @@ read_note_en: "Apple, Google, Samsung and Huawei pages plus seven carrier and re
 body_en: |
   You do not need to memorise model names: spend 15 seconds on \*#06# to look for an EID, then check your brand below. This page lists iPhones, Galaxy, Pixel, Xiaomi, tablets, laptops and Japanese phones brand by brand, with the regional exceptions that decide whether the same model installs an eSIM or not.
 
-  ## In short: which phones support eSIM
+  ## The short answer: which phones support eSIM
 
   - **The hardware line**: eSIM starts with the iPhone XR/XS (2018), Galaxy S20, Pixel 4 and the 2018 11-inch iPad Pro; earlier models generally have no eUICC.
   - **Listed is not installable**: A carrier lock, a regional firmware build or a Wi-Fi-only tablet can remove the Add eSIM option; a list proves the model has an eUICC somewhere, not that yours can use one.
@@ -33,7 +33,7 @@ body_en: |
   - **Mainland China**: In mainland China only the iPhone 18 Pro/18 Pro Max/Duo/17e/Air, the Galaxy S26 series, Z Fold8/Fold8 Ultra/Flip8 and W27 support carrier eSIM, and all need a carrier store visit with ID.
   - **Next**: Check \*#06# for an EID, then match your brand below; if it will not install, see our public test QR and activation-error guides.
 
-  ## The 15-second check: *#06# and the carrier lock
+  ## Step 1: the 15-second check, *#06# and the carrier lock
 
   You do not need to know which country your phone came from: type \*#06# in the dialler and the screen tells you whether there is an eUICC inside. Confirm the phone is not carrier-locked; only then does the plan itself matter.
 
@@ -44,7 +44,9 @@ body_en: |
   - **Tablets and laptops**: On iPad, Settings > General > About shows the EID; on Windows, Settings > Network & internet > Cellular shows whether eSIM exists, and the laptop must be the LTE/5G variant.
   - **How many at once**: iPhone 13 and later can run two eSIMs at once; Samsung and most Android phones pair one physical SIM with one eSIM, while Pixel 7 and later can run two eSIMs if the carrier allows. eSIM-only models have no tray to fall back on.
 
-  ## Apple: iPhone and iPad models
+  ## Step 2: match the model, brand by brand
+
+  ### Apple: iPhone and iPad models
 
   Apple's rule is the simplest of all: iPhone XS/XS Max/XR and later all support eSIM, and iPhone 13 onward can run two at once. The complication is the market: the same generation can ship with different trays and eSIM limits depending on where it was bought.
 
@@ -73,7 +75,7 @@ body_en: |
   - **Careful with used US models**: US iPhone 14 and later have no tray, and in the mainland they cannot install any eSIM: mainland carriers only serve those five China-market models, and foreign profiles cannot be installed there either. Think twice before making one your main phone in the mainland.
   - **Transferring an eSIM between iPhones**: CelcomDigi (Dec 2026) states that transferring an eSIM between iPhones needs both phones on iOS 18.6 or later, with iOS 26 for the iPhone 17, and that iPad and Apple Watch cannot use this transfer. With your own carrier, check the carrier settings version in Settings first.
 
-  ## Samsung Galaxy: S20 through S26, where the region matters more than the model
+  ### Samsung Galaxy: S20 through S26, where the region matters more than the model
 
   Samsung's official support page runs from the Galaxy S20 to the 2026 S26, and the same page warns that even a listed model may not support eSIM in your country of origin. Check the region first, then the model.
 
@@ -89,7 +91,7 @@ body_en: |
   - **Hong Kong, Taiwan and other regional units**: Samsung states that eSIM support varies by country of origin; some older Hong Kong and Taiwan units have no Add eSIM entry in firmware, so check \*#06# for an EID before buying used or grey-market.
   - **Carrier variants**: On US and other carrier variants, eSIM availability is the carrier's call; confirm the phone is unlocked first. A locked unit with an EID still refuses another carrier's profile.
 
-  ## Google Pixel: everything from Pixel 4, with Pixel 3 caveats
+  ### Google Pixel: everything from Pixel 4, with Pixel 3 caveats
 
   Google's rule is clean: every Pixel 4 and later supports eSIM. The Pixel 3 and 3a depend on where you bought them, and only the Google Fi Pixel 2 works.
 
@@ -100,7 +102,7 @@ body_en: |
   - **US Pixel 10 / 11 have no tray**: US Pixel 10 / 10 Pro / 10 Pro XL and Pixel 11 / 11 Pro / 11 Pro XL are eSIM-only; the Pixel 10 Pro Fold, the Pixel 11 Pro Fold and units sold outside the US keep a nano-SIM, and the Pixel 11 Pro Fold keeps its tray worldwide.
   - **Two eSIMs**: Pixel 7 and later can run two eSIMs at once when the carrier allows; earlier models pair one physical SIM with one eSIM.
 
-  ## Xiaomi, OPPO, vivo, HONOR, Motorola, Sony and others
+  ### Xiaomi, OPPO, vivo, HONOR, Motorola, Sony and others
 
   These brands have no single Apple-style page. Below are models that appear in at least two lists or can be confirmed officially; China-market versions need separate checking, so go by global models.
 
@@ -116,7 +118,7 @@ body_en: |
   - **ASUS phones**: Zenfone 12 Ultra (global); ROG Phone 9 / 9 Pro only in the Japan and Taiwan versions according to Saily and Ubigi, so check \*#06# on units from elsewhere.
   - **Niche, rugged and carrier models**: Fairphone 4 / 5 / Gen 6, DOOGEE V30, OUKITEL WP30 Pro / WP33 Pro, Crosscall Core M6 / X5 / X5S, JCB Toughphone E10, TCL 40 XL / 50 5G / 50 NxtPaper / 60, T-Mobile Revvl 7 / 7 Pro, ZTE Nubia Flip, Gemini PDA, Nuu X5. Most appear in a single list, so confirm with \*#06# before buying.
 
-  ## Japanese phones: AQUOS, Rakuten, arrows, HAMMER, Kyocera
+  ### Japanese phones: AQUOS, Rakuten, arrows, HAMMER, Kyocera
 
   The trouble with Japanese phones is the carrier variant: the docomo, au and SoftBank builds of one model may not all support eSIM. The list below is based on esim-globals' Japan-oriented list, cross-checked with esimcard; single-source models are grouped under Caveats.
 
@@ -128,7 +130,7 @@ body_en: |
   - **ZTE Libero**: Libero 5G II and Libero 5G III, single-source and unverified, common among budget Japanese handsets.
   - **Japan-market OPPO and Xperia**: The Japan-market OPPO Reno 5A / 7A / 9A / 11A, A55s 5G and A79 5G, plus carrier Xperia builds, are covered in the two sections above.
 
-  ## Tablets: Galaxy Tab, Xiaomi Pad, Huawei MatePad, Lenovo Tab
+  ### Tablets: Galaxy Tab, Xiaomi Pad, Huawei MatePad, Lenovo Tab
 
   Only cellular tablets count. A Wi-Fi model has no modem and none of the entries below apply.
 
@@ -139,7 +141,7 @@ body_en: |
   - **Lenovo Tab**: Lenovo Tab Extreme (cellular) and Tab P12 Pro 5G.
   - **China-market tablets**: Only some China-market cellular iPads support eSIM, and only through China Unicom; other brands' China tablets follow the carrier's eSIM list too, so ask the carrier first.
 
-  ## Laptops: Surface, ThinkPad, Dell, HP, Acer / ASUS
+  ### Laptops: Surface, ThinkPad, Dell, HP, Acer / ASUS
 
   A laptop needs three things at once: the cellular (LTE/5G) variant, an actual eSIM inside rather than only a nano-SIM slot, and a provider willing to issue a profile for a laptop. Miss one and it will not install.
 
@@ -152,7 +154,7 @@ body_en: |
   > [!NOTE]
   > **Travel eSIMs do not always serve laptops**: Most travel eSIM providers are set up for a phone to scan a code or type an activation code. Whether a laptop can use the plan, and whether it needs a separate eSIM tool, varies by provider (unverified); ask before buying.
 
-  ## Watches: eSIM hardware, but travel eSIMs rarely work
+  ### Watches: eSIM hardware, but travel eSIMs rarely work
 
   Watches do support eSIM, but they need a carrier watch plan rather than a data-only travel eSIM. The list below shows hardware support, not that a travel eSIM will install.
 
@@ -161,7 +163,7 @@ body_en: |
   - **Google Pixel Watch**: LTE versions of the Pixel Watch 1–5; a few others such as the Xiaomi Watch 2 Pro / S3 and OPPO Watch LTE.
   - **Why a travel eSIM will not work**: A watch eSIM is a companion service tied to your phone number and enabled by your carrier; travel eSIM sellers sell data plans that cannot simply be installed on a watch. If you want watch data abroad, ask your own carrier whether it offers international roaming for the watch line (unverified).
 
-  ## Explicitly unsupported: skip these versions
+  ### Explicitly unsupported: skip these versions
 
   Most lists only show what works; Saily's also shows what does not. These are the traps worth checking first, especially Korean, Hong Kong and US units.
 
@@ -225,9 +227,9 @@ body_en: |
 - **在清单里不等于能装**：运营商锁、销售地固件、Wi-Fi 版平板都会让「添加 eSIM」入口消失；清单只能证明这个型号在某些地区有 eUICC，不能证明你手上这台能用。
 - **纯 eSIM 机型**：iPhone Air 与 iPhone Duo 在哪个市场都没有卡槽；在美国、美属维尔京群岛、加拿大、墨西哥、日本、关岛与海湾六国买的 iPhone 17 / 17e / 17 Pro / 17 Pro Max / 18 Pro / 18 Pro Max 也没有；美版 Pixel 10 / 11（Pro Fold 除外）同样没有。
 - **中国大陆**：国行目前只有 iPhone 18 Pro / 18 Pro Max / Duo / 17e / Air，以及 Galaxy S26 系列、Z Fold8 / Z Fold8 Ultra / Z Flip8、W27 支持运营商 eSIM，都要带证件去营业厅办理。
-- **下一步**：先 \*#06# 看 EID，再按品牌核对；装不上或报错，看站内的公开测试二维码与报错全解两篇。
+- **下一步**：先 \*#06# 看 EID（见「第一步」），再按品牌核对（见「第二步」）；装不上或报错，看站内的公开测试二维码与报错全解两篇。
 
-## 15 秒自检：*#06# 看 EID，再看有没有网络锁
+## 第一步：15 秒自检，*#06# 看 EID 与网络锁
 
 不用先弄清自己买的是哪国版本：在拨号盘输入 \*#06#，屏幕会直接告诉你机身里有没有 eUICC。再确认手机没有被运营商锁住，两关都过，装 eSIM 才轮得到套餐的问题。
 
@@ -238,7 +240,9 @@ body_en: |
 - **平板与笔记本**：iPad 在 设置 > 通用 > 关于本机 看 EID；Windows 笔记本在 设置 > 网络和 Internet > 蜂窝网络 看有没有 eSIM 选项，而且必须是 LTE / 5G 版。
 - **能装几张**：iPhone 13 及以后可同时启用两张 eSIM；三星与多数安卓机是「一张实体 + 一张 eSIM」，Pixel 7 及以后在运营商允许时可两张 eSIM。纯 eSIM 机型没有卡槽可退。
 
-## Apple：iPhone 与 iPad 支持机型
+## 第二步：按品牌与设备对机型
+
+### Apple：iPhone 与 iPad 支持机型
 
 Apple 的官方口径最简单：iPhone XS / XS Max / XR 及更新机型都支持 eSIM，iPhone 13 起可同时启用两张。麻烦的是销售地：同一代 iPhone 在不同市场，卡槽和 eSIM 数量可能完全不同。
 
@@ -267,7 +271,7 @@ Apple 的官方口径最简单：iPhone XS / XS Max / XR 及更新机型都支�
 - **美版二手要当心**：美版 iPhone 14 及以后没有卡槽；在大陆又装不了任何 eSIM（大陆运营商只对这 5 个国行型号开放，境外卡在大陆境内也不能装），带回大陆当主力机之前先想清楚。
 - **iPhone 之间转移 eSIM**：运营商（CelcomDigi，2026-12）写明：iPhone 间转移 eSIM 要求新旧两台都在 iOS 18.6 以上，iPhone 17 要 iOS 26；iPad 与 Apple Watch 不能走这条转移。具体到你的运营商，先在设置里看「运营商设置」版本是否达标。
 
-## 三星 Galaxy：S20 到 S26，地区版本比型号更关键
+### 三星 Galaxy：S20 到 S26，地区版本比型号更关键
 
 三星官方支持页从 Galaxy S20 一路列到 2026 年的 S26，但同一页也写明：即使机型在列，也可能因销售地不支持。先确认是哪国版本，再看型号。
 
@@ -283,7 +287,7 @@ Apple 的官方口径最简单：iPhone XS / XS Max / XR 及更新机型都支�
 - **香港、台湾与其他地区版本**：三星写明 eSIM 支持因销售地而异；港版、台版的部分旧机型固件里没有「添加 eSIM」入口，二手与水货先用 \*#06# 看 EID。
 - **运营商定制机**：美国等地的运营商定制机是否开放 eSIM 由运营商决定，装之前先确认已解锁；有锁机即使有 EID，也写不进别家的配置文件。
 
-## Google Pixel：Pixel 4 起全部支持，Pixel 3 看地区
+### Google Pixel：Pixel 4 起全部支持，Pixel 3 看地区
 
 Google 的规则最干净：Pixel 4 及以后全部支持 eSIM；Pixel 3 与 3a 要看你买的是哪个地区版本，Pixel 2 只有 Google Fi 版可以。
 
@@ -294,7 +298,7 @@ Google 的规则最干净：Pixel 4 及以后全部支持 eSIM；Pixel 3 与 3a 
 - **美版 Pixel 10 / 11 没有卡槽**：美版 Pixel 10 / 10 Pro / 10 Pro XL、Pixel 11 / 11 Pro / 11 Pro XL 只能用 eSIM；Pixel 10 Pro Fold、Pixel 11 Pro Fold 与美版以外的机型仍有 nano-SIM，其中 Pixel 11 Pro Fold 在全球都保留卡槽。
 - **双 eSIM**：Pixel 7 及以后在运营商允许时可同时启用两张 eSIM；更早的机型是一张实体卡 + 一张 eSIM。
 
-## 小米、OPPO、vivo、荣耀、摩托罗拉、索尼等
+### 小米、OPPO、vivo、荣耀、摩托罗拉、索尼等
 
 这些品牌没有像 Apple、Google 那样的一页总表，下面只收至少两份清单都出现、或官方资料能核到的型号；国行版本基本都要单独看，认国际版。
 
@@ -310,7 +314,7 @@ Google 的规则最干净：Pixel 4 及以后全部支持 eSIM；Pixel 3 与 3a 
 - **华硕手机**：Zenfone 12 Ultra（全球）；ROG Phone 9 / 9 Pro 只有日本版与台湾版支持（Saily 与 Ubigi 都这么写），其他地区版本买前先 \*#06#。
 - **小众、三防与运营商定制**：Fairphone 4 / 5 / Gen 6、DOOGEE V30、OUKITEL WP30 Pro / WP33 Pro、Crosscall Core M6 / X5 / X5S、JCB Toughphone E10、TCL 40 XL / 50 5G / 50 NxtPaper / 60、T-Mobile Revvl 7 / 7 Pro、ZTE Nubia Flip、Gemini PDA、Nuu X5。这些多为单份清单，买前用 \*#06# 再确认。
 
-## 日系机：AQUOS、Rakuten、arrows、HAMMER、京瓷
+### 日系机：AQUOS、Rakuten、arrows、HAMMER、京瓷
 
 日系机的难点是运营商版本：同一型号的 docomo、au、SoftBank 版可能一个有一个没有。下面主要取 esim-globals 的日本向清单，与 esimcard 交叉；只在一份清单出现的，在提醒一节统一列出。
 
@@ -322,7 +326,7 @@ Google 的规则最干净：Pixel 4 及以后全部支持 eSIM；Pixel 3 与 3a 
 - **ZTE Libero**：Libero 5G II、Libero 5G III，单源（待核实），日本廉价机里常见。
 - **日版 OPPO 与 Xperia**：Reno 5A / 7A / 9A / 11A、A55s 5G、A79 5G 等日版 OPPO，以及 Xperia 的各运营商版，见上面两节。
 
-## 平板：三星 Tab、小米 Pad、华为 MatePad、联想 Tab
+### 平板：三星 Tab、小米 Pad、华为 MatePad、联想 Tab
 
 平板只算蜂窝版。Wi-Fi 版没有蜂窝模块，下面这些一个都用不上。
 
@@ -333,7 +337,7 @@ Google 的规则最干净：Pixel 4 及以后全部支持 eSIM；Pixel 3 与 3a 
 - **联想 Tab**：Lenovo Tab Extreme（蜂窝版）、Tab P12 Pro 5G。
 - **国行平板**：国行蜂窝版 iPad 只有部分型号支持 eSIM，而且只能走中国联通；其他品牌的国行平板同样按运营商的 eSIM 名单走，买之前先问运营商。
 
-## 笔记本：Surface、ThinkPad、Dell、HP、Acer / ASUS
+### 笔记本：Surface、ThinkPad、Dell、HP、Acer / ASUS
 
 笔记本要装 eSIM，必须同时满足三件事：买的是蜂窝（LTE / 5G）版、机身确实带 eSIM（不是只有 nano-SIM 槽）、商家愿意给笔记本下发 eSIM。三条缺一条就装不上。
 
@@ -346,7 +350,7 @@ Google 的规则最干净：Pixel 4 及以后全部支持 eSIM；Pixel 3 与 3a 
 > [!NOTE]
 > **旅行 eSIM 不一定给笔记本开卡**：多数旅行 eSIM 商家的激活流程是给手机扫码或输入激活码，笔记本能不能用、要不要单独的eSIM 管理工具，各家不同（待核实）；买之前直接问商家一句。
 
-## 手表：硬件支持 eSIM，但旅行 eSIM 基本用不上
+### 手表：硬件支持 eSIM，但旅行 eSIM 基本用不上
 
 手表确实支持 eSIM，但它要的是运营商的手表套餐，不是一个纯流量旅行套餐。下面列的是硬件支持，不代表你能把旅行 eSIM 装进去。
 
@@ -355,7 +359,7 @@ Google 的规则最干净：Pixel 4 及以后全部支持 eSIM；Pixel 3 与 3a 
 - **Google Pixel Watch**：Pixel Watch 1–5 的 LTE 版；另有 Xiaomi Watch 2 Pro / S3、OPPO Watch LTE 等零星型号。
 - **为什么旅行 eSIM 用不上**：手表的 eSIM 是与手机号绑定的「一号双终端」业务，由运营商开通；旅行 eSIM 商家卖的是数据套餐，不能直接装到表上。出国想用手表联网，先问自己的运营商能不能开境外漫游的手表业务（待核实）。
 
-## 明确不支持：这些版本别浪费时间
+### 明确不支持：这些版本别浪费时间
 
 大多数清单只列支持，Saily 这类会列「不支持」。下面这些是排雷重点，尤其是韩国、香港与美国版本。
 
