@@ -1099,6 +1099,26 @@ _ADBLOCK_RECOVERY = (
 )
 
 
+# 2026-12-09 CF Web Analytics 从「边缘注入」改成「手动嵌入 + noga 门控」（站长批「改」）。
+# 原状：CF 后台 = Automatic setup，beacon 由 Cloudflare 在边缘塞进 HTML，页内没有标签可关，
+# 所以 ?noga=1 的调试访问照样进 CF 统计（GA / AdSense 早有 window.__dhNoGA 门控，CF 是最后一处漏网）。
+# 现在：后台切「Enable with JS Snippet installation」，beacon 改由这里内联判断后才动态插入，
+# 与 AdSense loader 同一套写法、同一道门；没有标记时与官方 snippet 等价（beacon.min.js +
+# data-cf-beacon 里的 token）。代价：动态插入比边缘注入晚一点，首屏前就离开的极短停留可能不计，
+# 换来调试流量彻底不进统计。token 是 bricksub.com 在 Web Analytics 的站点 tag，不是密钥；换站点才要改。
+_CF_BEACON_TOKEN = "f0bf781ae01a42b3b256774125d28cb2"
+
+
+def cf_analytics_head() -> str:
+    """CF Web Analytics beacon（手动嵌入 + noga 门控，2026-12-09）。"""
+    return (
+        "<script>if(!window.__dhNoGA){var b=document.createElement(\"script\");b.defer=true;"
+        "b.src=\"https://static.cloudflareinsights.com/beacon.min.js\";"
+        "b.setAttribute(\"data-cf-beacon\",'{\"token\": \"" + _CF_BEACON_TOKEN + "\"}');"
+        "document.head.appendChild(b);}</script>"
+    )
+
+
 # 2026-12-09 Consent Mode v2 静态地区默认值（二审方案 B 节，站长批「全修」）。
 # Google 只对「看到欧洲同意消息的人」在 CMP 里 update 同意状态，EEA/英/瑞之外必须由站点自己
 # 下默认值（Google 原文）；所以这里是三层，按 IP 匹配 ISO 3166-2 码（写 "EU"/"EEA"/"UK" 会被
@@ -1169,7 +1189,10 @@ def adsense_head() -> str:
         "<script>if(!window.__dhNoGA){var s=document.createElement(\"script\");s.async=true;"
         "s.src=\"https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6092071115962598\";"
         "s.crossOrigin=\"anonymous\";document.head.appendChild(s);}</script>"
-        "\n" + _ADBLOCK_RECOVERY
+        "\n" + _ADBLOCK_RECOVERY +
+        # CF Web Analytics beacon 挂在这里，让 7 个内容页模板一次到位（同一道 noga 门控）；
+        # 404 页不挂 AdSense，单独在 head 里调 cf_analytics_head()。
+        "\n" + cf_analytics_head()
     )
 
 
@@ -11206,6 +11229,7 @@ def render_404_page(today) -> str:
 <link rel="stylesheet" href="/assets/css/detail.min.css?v={asset_ver('assets/css/detail.min.css')}">
 {consent_css_link()}
 <script>{_NOGA_INLINE}</script>
+{cf_analytics_head()}
 </head>
 <body class="dp nf-page">
 
