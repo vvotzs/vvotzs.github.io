@@ -2860,21 +2860,22 @@
   "source": "Barclays official switch-offer page and October 2026 terms (checked 2026-11-20) + Barclays press release (2026-10-01) + Proper Money comparison (2026-11-16) + Martin Lewis and Birmingham Live coverage (2026-11-15)"
  },
  "chatgpt-business-plugin-credits": {
-  "title": "[Multi-region] ChatGPT Business: $50 PayPal and Oracle plugin credits, $25 HubSpot, $50 Klaviyo",
-  "highlight": "Inside a ChatGPT Business workspace, accept the offer in the plugin directory, install and connect the plugin, then run one real workflow within 7 days and the workspace gets $25–$50 of agentic credits. PayPal and Oracle pay $50 each, HubSpot $25, Klaviyo $50, and the four caps stack independently.",
-  "regions": "[Multi-region] PayPal US only; Oracle worldwide; November HubSpot and Klaviyo roll out by workspace",
-  "value": "$25–$50 per grant, up to about $550 per workspace",
-  "content": "Eligible ChatGPT Business workspaces see promo banners in the plugin directory: accept the offer, install and connect the plugin and complete one real successful workflow with it in time, and credit is added automatically after checks, with no code or separate application and a confirmation email. Current offers: PayPal $50 each, US users only, once per person and up to three people per workspace ($150); Oracle QuickStart $50 each worldwide, once per person and up to five per workspace ($250); HubSpot $25 each (two per workspace, $50, 8,000 in total); Klaviyo $50 each (two per workspace, $100, 10,000 in total). The four pools are independent, so a workspace can reach $550. Credit is agent credit, usable only for ChatGPT Work, Codex, ChatGPT for Excel and Sheets, ChatGPT for PowerPoint and Workspace Agent, without changing the subscription or plan limits, and November credit expires 30 days after it lands.",
-  "conditions": "A ChatGPT Business workspace member on a paid seat (Standard, Premium or legacy Codex all count) with the plugin enabled by an admin; anyone who already installed or connected the plugin when accepting is ineligible; November HubSpot and Klaviyo need a successful call in ChatGPT Work or Codex in the same workspace within seven days of accepting, PayPal and Oracle within seven days of installing; first come, first served; PayPal is US only.",
+  "title": "ChatGPT Business: $50 PayPal, Oracle and Notion",
+  "highlight": "Inside a ChatGPT Business workspace, accept the offer in the plugin directory, install and connect the plugin, then run one real workflow within 7 days and the workspace gets $25–$50 of agentic credits. PayPal and Oracle pay $50 each; the December batch adds Notion at $50 per workspace and Adobe at $20 per person (two per workspace, $40 total); HubSpot pays $25 and Klaviyo $50, and every cap stacks independently.",
+  "regions": "[Multi-region] PayPal, Notion and Adobe US only; Oracle worldwide; the November HubSpot and Klaviyo offers roll out by workspace",
+  "value": "$25–$50 per grant, up to about $640 per workspace",
+  "content": "Eligible ChatGPT Business workspaces see promo banners in the plugin directory: accept the offer, install and connect the plugin and complete one real successful workflow in time, and credit is added automatically after checks, with no code or separate application and a confirmation email. Current offers: PayPal $50 each, US users only, once per person and up to three people per workspace ($150); Oracle QuickStart $50 each worldwide, once per person and up to five per workspace ($250); HubSpot $25 each (two per workspace, $50, 8,000 in total); Klaviyo $50 each (two per workspace, $100, 10,000 in total). The December batch adds Notion at $50 per workspace, granted once before the workspace reaches its limit, and Adobe at $20 per qualifying member for up to two different members and $40 per workspace, each member accepting and completing their own task; both are US only while supplies last. The pools are independent, so a workspace can reach about $640. Credit is agent credit, usable only for ChatGPT Work, Codex, ChatGPT for Excel and Sheets, ChatGPT for PowerPoint and Workspace Agent, without changing the subscription or plan limits, and the November and December credit expires 30 days after it lands.",
+  "conditions": "A ChatGPT Business workspace member on a paid seat (Standard, Premium or legacy Codex all count) with the plugin enabled by an admin; anyone who already installed or connected the plugin when accepting is ineligible; the November HubSpot and Klaviyo and the December Notion and Adobe offers need a successful plugin task in the same workspace within 7 days of accepting, PayPal and Oracle within 7 days of installing; first come, first served, and accepting does not reserve a grant; PayPal, Notion and Adobe are US only.",
   "steps": [
    "Sign in to a Business account on ChatGPT web or the desktop app and open the plugin directory",
-   "Open the plugin with the promo banner (PayPal, Oracle QuickStart, HubSpot or Klaviyo) and accept the offer first",
+   "Open the plugin with the promo banner (PayPal, Oracle QuickStart, HubSpot, Klaviyo, Notion or Adobe) and accept the offer first",
    "Then install and connect that plugin (an admin may need to enable it for the workspace)",
-   "Run one real successful workflow with the plugin inside the window; installing alone does not count",
+   "{'Run one real successful workflow inside the window': 'for the November offers and Notion and Adobe, within 7 days of accepting in the same workspace; for PayPal and Oracle, within 7 days of installing; installing alone does not count'}",
    "Wait for the confirmation email and check the workspace usage or billing page; spend the credit within 30 days"
   ],
-  "risk": "You need a paid Business seat to be eligible, and the credit only offsets agentic usage for 30 days, so it is not cash. Banners are rolled out per user and workspace, so not seeing one means no eligibility this round. Doing it in the wrong order (installing the plugin before accepting) disqualifies you. Supplies are limited and OpenAI can change or end an offer at any time.",
-  "source": "OpenAI Help Centre \"ChatGPT Business plugin credit promotions\" (updated 2 days ago; credit table checked 2026-11-20) + NodeSeek report and DPs 2026-11-19 + VPSlu review 2026-11-19"
+  "risk": "You need a paid Business seat to be eligible, and the credit only offsets agentic usage for 30 days, so it is not cash. Banners are rolled out per user and workspace, so not seeing one means no eligibility this round. Doing it in the wrong order (installing the plugin before accepting) disqualifies you. Notion and Adobe are US only and first come, first served, and Adobe needs two different members who each accept and each complete a task to reach $40. Accepting does not reserve a grant, supplies are limited, and OpenAI can change or end an offer at any time.",
+  "source": "OpenAI Help Centre \"ChatGPT Business plugin credit promotions\" (read 8 December 2026: PayPal $50 once per person and up to three people per workspace; Oracle QuickStart $50 once per person and up to five per workspace; HubSpot $25 and Klaviyo $50 up to two grants per workspace; December Notion $50 per workspace, one grant before the workspace limit is reached, and Adobe $20 per qualifying member for up to two members and $40 per workspace, both US only while supplies last; Notion and Adobe need a successful task in any ChatGPT chat or Codex within 7 days of accepting; November and December credit expires 30 days after it is added) + NodeSeek report and DPs 2026-11-19 + VPSlu review 2026-11-19",
+  "brand_en": "OpenAI"
  },
  "vercel-parallel-search-free": {
   "title": "[Global] Vercel AI Gateway x Parallel web search: fast mode free until 2027-01-31",
@@ -10500,21 +10501,21 @@
   "cn_usable": true
  },
  "stayon-free-trial-esim": {
-  "title": "[Global] StayOn free trial eSIM: 500MB for 7 days (Turkey 1GB), 20 destinations",
+  "title": "[Global] StayOn free trial eSIM (ended): 500MB",
   "brand_en": "StayOn",
-  "highlight": "The first eSIM is free for new customers: 500MB for 7 days in each of 20 destinations, 1GB in Turkey, with no card, no subscription and no charge; one per person and phone, a daily quota, claimed in the app, and the 7 days start at the first connection in the destination",
-  "regions": "[Global] 20 single destinations (Hong Kong, Macau, Japan, Korea, Singapore, Malaysia, Thailand, UK, US, Turkey and more), mainland China not included",
-  "value": "500MB–1GB / 7 days",
-  "content": "StayOn gives customers with no paid purchase one free eSIM: 500MB for 7 days, or 1GB for 7 days in Turkey, data only with no number, no card and no subscription; it simply stops, with nothing charged. Pick a destination and leave an email on the website for a link, install the app and sign in with the same email to claim. The app checks the device once and it is one per person and per phone, with a daily quota that tells you to try again tomorrow. The 20 destinations include Hong Kong, Japan, Korea, Singapore, Malaysia, Thailand, the UK, the US, Turkey and Australia, and do not include mainland China. The 7 days start at the first connection in the destination, so installing at home does not start the clock; paid plans from €2.99 can go onto the same eSIM.",
-  "conditions": "New customers with no StayOn purchase; a regular email (temporary addresses are refused); an eSIM-capable, unlocked phone and the app; one per person and phone, daily quota; data only, no number; mainland China not included.",
+  "highlight": "StayOn's free trial has been withdrawn: it used to give new customers one free eSIM, 500MB for 7 days in each of 20 destinations and 1GB in Turkey, with no card and no subscription. Rechecked on 8 December 2026, the free-trial page now redirects to the ordinary purchase page and no longer mentions anything free, so this entry moves to the archive for reference; data now only comes from paid plans.",
+  "regions": "[Global] The trial covered 20 single destinations (Hong Kong, Macau, Japan, Korea, Singapore, Malaysia, Thailand, UK, US, Turkey and more), mainland China not included",
+  "value": "500MB–1GB for 7 days (withdrawn)",
+  "content": "StayOn used to give customers with no paid purchase one free eSIM: 500MB for 7 days, or 1GB for 7 days in Turkey, data only with no number, no card and no subscription; it simply stopped, with nothing charged. Claiming meant picking a destination on the website, installing the app and signing in with the same email, with the 7 days starting at the first connection in the destination. As of 8 December 2026 the free-trial page redirects to the ordinary eSIM purchase page, the final page carries nothing free, and the trial is gone; paid plans from €2.99 can go onto the same eSIM.",
+  "conditions": "The old trial was for new customers with no StayOn purchase (a regular email, temporary addresses refused), an eSIM-capable unlocked phone and the app, one per person and phone, a daily quota, data only with no number, and no mainland China. It has since been withdrawn: the free-trial entry now only redirects to the purchase page, so new customers can no longer claim it.",
   "steps": [
-   "On getstayon.com's free-trial page pick a destination and enter an email to get the link",
-   "Open the link on your phone (or scan the QR code on the page if on a computer) and install the StayOn app",
-   "Sign in with the same email and tap Get free eSIM; the app checks the device once",
-   "Install the eSIM over Wi-Fi before the trip; the 7 days start at the first connection in the destination"
+   "(The pre-shutdown flow, kept for reference) Pick a destination on getstayon.com's free-trial page and enter an email to get the link",
+   "Open the link on your phone and install the StayOn app",
+   "Sign in with the same email and tap Get free eSIM",
+   "Install the eSIM over Wi-Fi before the trip; the 7 days started at the first connection in the destination"
   ],
-  "risk": "The daily free quota runs out, so the app may send you to the next day; none of the 20 destinations is mainland China; 500MB covers maps, rides and messages but not video; the 7 days start on landing and a deleted eSIM cannot be restored; top-ups stay on the same eSIM, otherwise it simply stops.",
-  "source": "StayOn official free-trial page and official guide (read 2026-12-01: 500MB/7 days, Turkey 1GB/7 days, all 20 destinations listed, new customers, one per person and phone, daily quota, no card or subscription, 7 days from first connection, same-eSIM paid plans from €2.99, data only)",
+  "risk": "Do not follow older posts: the free-trial page now redirects to the /en/esim purchase page and offers nothing free. StayOn never announced a shutdown date, so this entry uses the day before our last check, 7 December 2026, as its end date. The old limits, a 20-destination list without mainland China, a daily quota, one per person and phone, 7 days from the first connection on arrival and no restoring a deleted eSIM, are history only. What remains is the paid plan from €2.99, with prices and coverage on the purchase page.",
+  "source": "StayOn official free-trial page and guide (read 1 December 2026: 500MB for 7 days, 1GB for 7 days in Turkey, all 20 destinations listed, new customers, one per person and phone, daily quota, no card or subscription, 7 days from first connection, same-eSIM paid plans from €2.99, data only); rechecked 8 December 2026: https://getstayon.com/en/free-trial now redirects (HTTP 307 by curl) to https://getstayon.com/en/esim, which returns 200 with no occurrence of \"free\", so the trial is withdrawn and, with no shutdown date announced, 7 December 2026 is recorded as the end date",
   "cn_usable": false
  },
  "vodafone-de-try-for-free-esim": {
@@ -13473,5 +13474,112 @@
    "Check that the credits appear in your account"
   ],
   "source": "Official Manus event page, read 2026-12-08: Hong Kong App of the Day, Dec 7 09:00 to Dec 10 09:00 UTC, Online - Hong Kong, 100,000 extra credits"
+ },
+ "airsime-500-yen-credit": {
+  "title": "AIRSIMe: 500 yen credit on your first eSIM plan (to Jan 11)",
+  "highlight": "Sign up for a new AIRSIMe account with the invite code AIRSIMJP27 and get 500 yen of credit, usable only on your first AIRSIMe overseas eSIM data plan; it lasts a year and is a credit, not a first-order discount or free data. Sample prices: Hong Kong 5 days 929 yen, Thailand 5 days 980 yen.",
+  "value": "500 yen of credit (about $3.3, first overseas eSIM plan only)",
+  "conditions": "Register a new AIRSIMe account in the AIRSIM ROAM app during the campaign and enter the code AIRSIMJP27; a valid email and mobile number are required, one grant per email, and temporary or disposable addresses are excluded; the credit covers only the first overseas eSIM data plan and cannot be cashed out; supplies may be limited and the campaign can end early; the end date gives no time zone (unconfirmed).",
+  "regions": "[Global] The terms state no residency limit; the campaign is priced in yen and announced for the Japanese market, so whether users outside Japan can claim it is unconfirmed",
+  "risk": "The 500 yen is credit, not a first-order discount: it only comes off the first plan, no change is given and it cannot be withdrawn, and it expires after a year. No time zone is given for the 11 January end, so treat the last day carefully. One grant per email, temporary addresses excluded, and the campaign may end early once supplies run out. Some sample plans throttle to 384kbps after 1GB a day, so check the daily allowance. The claim that it works in mainland China is the operator's own wording; per-country coverage and speeds stay subject to the plan page.",
+  "content": "AIRSIMe is the travel eSIM brand of Shinetown Telecom, a Hong Kong operator founded in 1997: 2026-12-08 to 2027-01-11, a new account registered in the AIRSIM ROAM app with the invite code AIRSIMJP27 receives 500 yen of credit, usable only on the first AIRSIMe overseas eSIM data plan and valid for one year from the day it lands. It is credit rather than a discount or free data, so an unused balance is not paid out. Sample prices put Hong Kong 5 days of 4G at 929 yen, Thailand 5 days at 980 yen, Singapore 5 days at 999 yen, Taiwan 5 days unlimited at 1,399 yen and Korea 5 days at 1,500 yen, so 500 yen covers roughly half of a short trip. Coverage is 130+ destinations with 30 minutes of AIRTALK calls in every data plan.",
+  "steps": [
+   "Install the AIRSIM ROAM app (App Store or Google Play) and start a new AIRSIMe account",
+   "Enter AIRSIMJP27 in the invite code field while registering",
+   "Check that the app shows 500 yen in the middle of the home screen",
+   "{'Spend it on your first overseas eSIM data plan (sample prices': 'Hong Kong 5 days 929 yen, Thailand 5 days 980 yen, Singapore 5 days 999 yen)'}",
+   "The credit lasts a year, and plans can be bought up to four months ahead, so buying before the trip is fine"
+  ],
+  "source": "Official Shinetown Telecom press release on PR Times (published 2026-12-08 13:18, read 2026-12-08: 8 December 2026 to 11 January 2027, invite code AIRSIMJP27, 500 yen of credit limited to the first AIRSIMe overseas eSIM data plan, valid one year from issue, email and mobile number required, one per email, disposable addresses excluded, supplies limited) + AIRSIMe site airsime.com (read the same day: 130+ destinations, 30 minutes of AIRTALK with each data plan, plans for mainland China, Hong Kong, Taiwan, Japan, Korea, Singapore, Malaysia, Thailand, the UK and the US)",
+  "brand_en": "AIRSIMe (Shinetown Telecom)"
+ },
+ "fal-happy-wan-2-free-videos": {
+  "title": "fal HappyWan: 2 free 480p videos at sign-in (launch week)",
+  "highlight": "Sign in to a fal account, free tier included, and launch week gives you 2 HappyWan videos at 480p, generated inside fal Agent only. The same page also offers up to 250 more at 720p on a paid fal plan by 14 December, usable to 31 January — that is a separate paid offer.",
+  "value": "2 free 480p HappyWan videos (sign-in required, fal Agent only)",
+  "conditions": "A fal account is needed (the free tier qualifies; whether a card is required is not stated, unconfirmed); the 2 free videos are 480p and work only inside fal Agent; launch week starts 7 December with no end date given, so the page decides; the 2 free videos do not stack with the paid 720p allowance.",
+  "regions": "[Global] No regional limit stated (unconfirmed)",
+  "risk": "The deadline is only \"launch week, from 7 December\" with no date, so it can end any day; the 2 videos are 480p and count only inside fal Agent, not the Playground or API; one grant of 2 per account; neither a card requirement nor regional limits are stated (unconfirmed); the 250-video 720p offer by 14 December is a paid-plan promotion, not part of the free grant; HappyWan itself is 50% off for its first seven days, with the price after that on the page.",
+  "content": "HappyWan is Alibaba's newest video model after Wan 3.0, live on fal: it generates up to 45 seconds in one pass, keeps characters and sets consistent, takes up to 70 references, and returns dialogue, music and sound with the picture. For launch week from 7 December it is 50% off, and any signed-in account gets 2 free generations at 480p, usable in fal Agent. Paid plans taken by 14 December add more at 720p, from 5 on Starter to 250 on Max, usable until 31 January.",
+  "steps": [
+   "Open fal.ai/happy-wan and sign in or create a free account with an email",
+   "Go to fal Agent (not the Playground or the API) and pick HappyWan",
+   "Write a prompt and generate; launch week allows 2 videos at 480p",
+   "{'For more, take a paid fal plan by 14 December': 'Starter 5, Standard 15, Pro 100 or Max 250 videos at 720p, to use by 31 January'}"
+  ],
+  "source": "Official fal HappyWan page, read 8 December 2026: \"HappyWan is 50% off for its first 7 days on fal. Sign in for 2 free HappyWan videos in launch week. Everyone on a fal plan by December 14 gets up to 250 more at 720p, to use by January 31. Free videos work in fal Agent.\" The table lists none signed out, 2 at 480p signed in and up to 250 at 720p on a paid plan, timed \"Launch week, from December 7\", with Starter 5, Standard 15, Pro 100 and Max 250.",
+  "brand_en": "fal"
+ },
+ "nogravity-switchmas-2026": {
+  "title": "Switchmas 2026: 11 free Switch games (Dec 7-17, own a title first)",
+  "highlight": "From 7 to 17 December one Switch game unlocks each day at 00:00 Pacific and is $0 for 24 hours, with two on the final day; you need an Americas Nintendo account that already owns a No Gravity game. The free Pirates: All Aboard! codes are all claimed, so the cheapest way in is Catlord at $1.99.",
+  "value": "11 Switch games ($0 for 24 hours each, one No Gravity game required first)",
+  "conditions": "An Americas Nintendo account from those eight countries, already owning one No Gravity game as the starter ticket; the free Pirates: All Aboard! codes are all claimed, though anyone who signed up before 22:17 PT on 7 December still gets one by 8 December. Each day's game is $0 for 24 hours from 00:00 Pacific, for accounts that own the previous one, and must be claimed in the eShop on the console; miss a day and that game costs $1.99 from the next day, which puts you back in the chain; the day-10 pair runs 48 hours.",
+  "regions": "[Americas] Only Nintendo accounts from the US, Canada, Mexico, Brazil, Argentina, Chile, Colombia and Peru; European accounts get a separate 17 December to 14 January sale of up to 80% off",
+  "risk": "The starter ticket is the trap: you must already own a No Gravity game, the free Pirates: All Aboard! codes are gone as of 8 December, and the cheapest way in is Catlord at $1.99, so this is not purely free. Only eight Americas countries qualify, and European accounts get a separate 17 December to 14 January sale of up to 80% off. Each game is free only in its 24-hour window from 00:00 Pacific, so a missed day breaks the chain and costs $1.99. Claims happen in the console eShop, not the web store. The eShop may take a moment to refresh the price just after midnight. No compensation if you already own a title.",
+  "content": "Switchmas is No Gravity Games' sixth Christmas giveaway: 11 free Switch games over 10 days, 7 to 17 December 2026, one unlocking each day at 00:00 Pacific for 24 hours, with the day-10 finale handing over two games for 48 hours. Day 1 was Catlord, day 2 is Destropolis, and later days stay hidden until they open. The catch is the chain: you must already own one No Gravity game on an Americas Nintendo account, and each new game is 100% off only for accounts that own the previous one. Miss a day and that game costs $1.99 from the next day, which puts you back in line.",
+  "steps": [
+   "Check that your Nintendo account country is the US, Canada, Mexico, Brazil, Argentina, Chile, Colombia or Peru",
+   "{'Make sure the account owns a No Gravity game': 'redeem the free Pirates code if you already had one by email, otherwise buy Catlord (day 1, now $1.99)'}",
+   "After 00:00 Pacific each day, open that day's game in the eShop on the console and claim it once it shows $0",
+   "The game you claimed becomes the previous one that unlocks tomorrow; do not break the chain",
+   "Missed one? It costs $1.99 from the next day, and buying it puts you back in"
+  ],
+  "source": "Official Switchmas page, read 8 December 2026: sixth edition, 11 free games in 10 days from 7 to 17 December, a new game at 00:00 Pacific daily for 24 hours with two on day 10 for 48 hours, and the three rules reading \"Own any No Gravity Games title on your Americas Nintendo account.\" The Q&A adds \"Own any No Gravity Games title on that account. The free Pirates: All Aboard! codes have all been claimed.\" The sign-up country list holds only the US, Canada, Mexico, Brazil, Argentina, Chile, Colombia and Peru, Europe gets a 17 December to 14 January sale of up to 80% off, and a missed game costs $1.99.",
+  "brand_en": "No Gravity Games"
+ },
+ "proton-pass-basic-free-teams": {
+  "title": "Proton Pass Basic: free password manager for teams",
+  "highlight": "Proton Pass Basic launched on 2 December 2026 as a free-forever team plan, not a trial, with no card: unlimited logins, notes and cards, a shared vault, secure links, passkeys and built-in 2FA, plus 10 hide-my-email aliases per user. The limits are one device and one vault per user, and only new users can join.",
+  "value": "Free team plan for good (1 device, 1 vault and 10 aliases per user, no card)",
+  "conditions": "Only new users can create a Pass Basic organization, and people who already have a Proton account cannot be invited (invitations expire after 14 days); a paid plan cannot move down to Basic; one device, one vault and 10 aliases per user; Proton Mail, Drive and VPN are not included; no folders, Dark Web Monitoring, password health check, CLI or business support. The user cap is inconsistent across Proton's own pages: the help article and blog say up to 30, while the pricing and comparison pages say 3 to 10 (unconfirmed).",
+  "regions": "[Global] Sign-up on Proton's site for a new organization; no regional limits stated",
+  "risk": "The user cap is stated two ways by Proton itself (30 versus 3 to 10), so confirm with support before a team goes past 10; one device per user is painful for anyone switching between laptop and phone; a single vault with no folders cannot separate clients or projects; people who already have a Proton account cannot be invited, and many colleagues will; invitations expire after 14 days; Mail, Drive and VPN are not included; only new users qualify, and a paid plan cannot drop to Basic.",
+  "content": "Proton Pass Basic is a free team password manager launched on 2 December 2026 and described as free forever, with no trial and no card. It covers unlimited logins, notes and credit cards, one shared vault with viewer, editor and manager roles, item and secure-link sharing, passkeys, a built-in 2FA authenticator, end-to-end encryption and open-source apps, plus 10 hide-my-email aliases per user. The limits are one device and one vault per user, no folders, no Dark Web Monitoring and no access to Mail, Drive or VPN. Proton's own pages disagree on team size: the help article and blog say up to 30 users, while the pricing page and comparison table say 3 to 10.",
+  "steps": [
+   "Open proton.me/business/pass/free-password-manager and sign up for a Proton account with a new email, not an existing Proton account",
+   "Create the organization and pick Pass Basic; no card is asked for",
+   "Invite colleagues from the admin panel; each needs an email never used with Proton, and the invitation expires in 14 days",
+   "Export from your old password manager, import into Proton Pass, then share the vault",
+   "Upgrade to Pass Essentials or Professional only when you need more devices or vaults; users and data stay in place"
+  ],
+  "source": "Proton blog \"Proton Pass Basic: A free password manager for small teams\" (published 2 December 2026, read the same day: free forever for teams of up to 30, no card) + Proton support article \"How to get started with Proton Pass Basic\" (read the same day: 30 users, one device and one vault per user, 10 aliases, existing Proton accounts cannot be invited, invitations expire in 14 days, new users only, no Mail, Drive or VPN) + the pricing and promo page proton.me/business/pass/free-password-manager (read the same day: \"Basic plan is free forever, for 3 to 10 users\"). The product page proton.me/pass/basic returns 404, so the working official pages above are used instead.",
+  "brand_en": "Proton Pass"
+ },
+ "qwenwork-desktop-activation-30d": {
+  "title": "QwenWork: 30 days Personal Basic on first desktop activation",
+  "highlight": "Not for everyone: only a personal QwenWork account that has never activated the desktop app and is not on a paid membership gets 30 days of Personal Basic after finishing the new-user tasks; an account on a paid membership gets 500 credits instead (valid 30 days); an account that has already activated the desktop app cannot take part.",
+  "value": "30 days of Personal Basic (or 500 credits while on a paid membership)",
+  "conditions": "Personal accounts that have never activated the desktop app only, where activation means starting a task in the desktop app, not just installing it; an account on an active paid membership gets 500 credits valid 30 days instead; the benefit is personal, not for organization editions; no end date is set, and QwenWork says it will announce one on the page in advance.",
+  "regions": "[China] Personal QwenWork accounts; the benefit is for individuals, not organization editions",
+  "risk": "Only a personal account that has never activated the desktop app and is not on a paid membership qualifies; once you have started a task in the desktop app you are out for good. Installing without starting a task does not count as activation. The benefit is personal, not for organization editions. A paid member gets 500 credits rather than a membership, and credits expire after 30 days without carrying over, cashing out or transferring. No end date is published, only a promise to announce it, so it can stop at any time. One account counts once, and multi-account farming is watched.",
+  "content": "QwenWork's official terms split the reward by account state, from 16:00 Beijing time on 14 November 2026 with the end announced on the page. A personal account that has never activated the desktop app and is not on a paid membership gets 30 days of Personal Basic after finishing the new-user tasks. If that account is inside a paid membership, starting any task in the desktop app brings 500 credits, valid 30 days, instead. An account that has already activated the desktop app cannot take part either way, and activation means having started a task in the desktop app rather than just installed it. The benefit is a personal account perk, not an organization edition entitlement.",
+  "steps": [
+   "Install the desktop app from qwenwork.cn/download (Windows 10+, macOS 14+, Debian-based Linux or HarmonyOS 7+)",
+   "Sign in with a personal account and follow the new-user tasks",
+   "If you are on a paid membership, starting any task in the desktop app switches the reward to 500 credits",
+   "Check the bottom-left Settings, then Subscription and usage, for the reward; it usually lands the same day, and after 7 days ask support with your account UID and subscription screenshot",
+   "The 30 days start on the day it lands, so renew yourself if you want to keep it"
+  ],
+  "source": "Official QwenWork document \"Limited-time offer: 30 days of Personal Basic or credits for first desktop activation\", read 8 December 2026: starts 16:00 Beijing time on 14 November 2026 with the end to be announced on the same page; the table gives 500 credits (30 days) for a not-yet-activated account on an active paid membership after starting any task, 30 days of Personal Basic for a not-yet-activated account outside a paid membership after the new-user tasks, and no participation for accounts that have already activated; activation means starting a task in the desktop app, and the benefit is for personal accounts rather than organizations; qwenwork.cn/download read the same day lists desktop support for Windows 10+, macOS 14+, HarmonyOS 7+ and Debian-based Linux.",
+  "brand_en": "QwenWork (Alibaba Qwen Office)"
+ },
+ "smokyhosts-22nd-anniversary-vps": {
+  "title": "SmokyHosts 22nd anniversary: IPv6-only VPS $11.11 a year (code 1111)",
+  "highlight": "Anniversary special: an IPv6-only Mini in Kansas with 1 vCPU, 1GB RAM, 10GB SSD and 500GB of traffic for $11.11 a year with code 1111, with no IPv4. Regular VPS plans also take a 22% recurring code, 22ndAnniversary, on yearly and triennial billing, which this special does not.",
+  "value": "$11.11 a year (IPv6-only Mini: 1 vCPU, 1GB RAM, 10GB SSD, 500GB traffic)",
+  "conditions": "Order from the vendor's LowEndTalk thread with code 1111 for $11.11 a year on the IPv6-only Mini; the 22% recurring code 22ndAnniversary applies only to yearly and triennial billing on regular VPS plans; VPS are deployed manually after payment verification, up to 24 hours; the vendor states no refunds; the IPv6-only plan includes one IPv6 address and no IPv4; other locations and plans in the thread follow its own prices and specs.",
+  "regions": "[Global] Servers in Kansas, USA; the IPv6-only plan has no IPv4, so anything needing one has to go on a regular plan",
+  "risk": "Neither the thread nor the site states a deadline, so it can end at any time; deployment takes up to 24 hours and the vendor states no refunds, so decide before paying; there is no IPv4, so many panels, SSH clients and IPv4-only services will not reach it unless you have IPv6 connectivity; the price and specs come from the vendor's LowEndTalk post and are absent from the site's offers page, so recheck the cart; a registered Indian host since 2004, but cheap nodes are oversold and can stutter at peak, so keep nothing important on it.",
+  "content": "SmokyHosts, a registered IT services company in India hosting since 2004, marks 22 years this December. Its anniversary special is an IPv6-only Mini in Kansas: KVM with 1 vCPU, 1GB RAM, 10GB SSD and 500GB of traffic, one IPv6 address and no IPv4, at $11.11 a year with code 1111, and a reply with your order ID adds 1TB of traffic. Regular VPS plans take a 22% recurring discount with code 22ndAnniversary on yearly and triennial billing. VPS are deployed manually after payment verification within 24 hours, and the vendor states it does not refund.",
+  "steps": [
+   "Open the vendor's official thread at lowendtalk.com/discussion/224729/ and find the IPv6 Only Mini VPS",
+   "Press Order Now, choose annual billing and enter code 1111 at checkout",
+   "Confirm $11.11, Kansas, and 1 vCPU, 1GB RAM, 10GB SSD and 500GB of traffic",
+   "Pay and wait for manual verification, up to 24 hours; then reinstall an OS and read the IPv6 address in Virtualizor",
+   "Reply to the thread with your order ID to ask for the extra 1TB of traffic it offers"
+  ],
+  "source": "Official SmokyHosts thread on LowEndTalk, \"[SmokyHosts] Anniversary special deals | $11.11/yr | Flash Sales!\", read 8 December 2026: 22 years, code 22ndAnniversary for 22% recurring off yearly and triennial billing, IPv6 Only Mini with 1 vCPU, 1GB RAM, 10GB SSD, 500GB traffic, one IPv6 and no IPv4 at $11.11 a year with code 1111 in Kansas, 1TB extra traffic for posting the order ID, manual deployment, no refunds, up to 24 hours; smokyhosts.com read the same day lists only the 15% code and its 2020 to 5020 plans, without the anniversary specials.",
+  "brand_en": "SmokyHosts"
  }
 }
