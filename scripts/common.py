@@ -175,7 +175,7 @@ def guides_index_path(lang: str = "zh") -> str:
 
 
 # 指南合集页每页几篇（build_site.GI_PER_PAGE 引用这里，sitemap 按同一口径列出 /guides/page/N/）
-GUIDES_PER_PAGE = 8
+GUIDES_PER_PAGE = 9
 
 
 def guides_index_url(lang: str = "zh") -> str:

@@ -5972,12 +5972,16 @@ def guide_page_ads_html(cat: str, lang: str) -> str:
 
 
 def gi_cards_with_ads(cards: list[str], lang: str, page: int) -> list[str]:
-    """指南合集第 1 页按 position 插广告（第 2 页起不放）。"""
+    """指南合集每一页：第 5 个位置放一张广告、列表末尾再放一张；本页不足 5 篇时只在末尾放一张。
+    2026-12-08 Jun 定的固定规则（筛选视图同规则，见 gi_filter JS）；广告内容取「指南合集广告卡」里第一张通用（未限分类）的。"""
     out = list(cards)
-    if page != 1:
+    items = [it for it in guide_ad_items(lang) if not it["cat"]]
+    if not items or not out:
         return out
-    for it in guide_ad_items(lang):
-        out.insert(min(it["pos"] - 1, len(out)), it["html"])
+    html = items[0]["html"]
+    if len(out) >= 5:
+        out.insert(4, html)
+    out.append(html)
     return out
 
 
@@ -7361,9 +7365,8 @@ def gi_filter_parts(lang: str) -> tuple[str, str]:
          (g.x?'<span class="gd-ix-x">'+esc(g.x)+'</span>':'')+'<span class="gd-ix-more">'+esc(more)+arr+'</span></a></li>';}});
     flt.innerHTML=h;
       var tp=document.getElementById('gi-ads');
-      if(tp){{[].forEach.call(tp.content.children,function(a){{var ak=a.getAttribute('data-k');if(ak&&ak!==k)return;
-        var c=a.cloneNode(true),n=flt.children,p=(parseInt(a.getAttribute('data-sp-pos'),10)||3)-1;
-        flt.insertBefore(c,n[Math.min(p,n.length)]||null);}});}}
+      if(tp){{var ad=null;[].forEach.call(tp.content.children,function(a){{var ak=a.getAttribute('data-k');if(!ad&&(!ak||ak===k))ad=a;}});
+        if(ad&&flt.children.length){{if(flt.children.length>=5)flt.insertBefore(ad.cloneNode(true),flt.children[4]);flt.appendChild(ad.cloneNode(true));}}}}
       flt.hidden=false;list.hidden=true;if(pager)pager.hidden=true;cur=k;if(hit)hit.hidden=true;
     }},function(){{
       /* Load failed: keep the page list and the current filter results, revert the chips
@@ -8534,7 +8537,7 @@ def render_prose_guide_page(guide: dict, deals_by_id: dict, en_map: dict, today,
 """
 
 
-GI_PER_PAGE = GUIDES_PER_PAGE  # common.GUIDES_PER_PAGE = 8； 2026-12-05 用户：指南合集页一页 8 条（曾短暂改为 10），底部博客式翻页
+GI_PER_PAGE = GUIDES_PER_PAGE  # common.GUIDES_PER_PAGE = 9（2026-12-08 Jun 改为 9）； 2026-12-05 用户：指南合集页一页 8 条（曾短暂改为 10），底部博客式翻页
 
 
 def gi_page_path(lang: str, n: int) -> str:
