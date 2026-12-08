@@ -4714,11 +4714,14 @@ def titled(body_full: str, is_en: bool, cap: float | None = None, yield_suffix: 
     _flat = re.sub(r"\s+", " ", str(body_full or "")).strip()
     if is_en and yield_suffix and _title_width(_flat, is_en) > budget:
         body = short_title(_flat, is_en, cap)
-        if body and _title_tail_risky(body, is_en):
-            alt = short_title(_flat, is_en, cap, avoid_risky=True, natural_only=True)
-            if alt and _title_width(alt, is_en) >= 0.75 * _title_width(body, is_en):
-                return alt
-        return body
+        # 只有「省掉后缀」真的换来更多正文时才省：收口跟带后缀时一样长（多出的宽度不够一个
+        # 完整断点）就照旧带后缀——省了后缀却没多出一个字，等于白丢品牌（老大标题页）。
+        if _title_width(body, is_en) > budget:
+            if body and _title_tail_risky(body, is_en):
+                alt = short_title(_flat, is_en, cap, avoid_risky=True, natural_only=True)
+                if alt and _title_width(alt, is_en) >= 0.75 * _title_width(body, is_en):
+                    return alt
+            return body
     body = short_title(body_full, is_en, budget)
     # 预算内收口切在金额/单位中间时，放宽到整条上限再找一个完整断点；找得到就
     # 优先保住完整金额（必要时让出品牌后缀），找不到再按原样收。
