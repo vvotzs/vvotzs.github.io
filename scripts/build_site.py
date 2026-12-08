@@ -2659,10 +2659,14 @@ def home_ad_card(ad: dict) -> str:
 
 def insert_home_ads(cards: list[str], cat_slug: str) -> list[str]:
     out = list(cards)
+    prev_pos, prev_idx = None, -1
     for ad in HOME_ADS.get(cat_slug, []):
         html = home_ad_card(ad)
         if html:
-            out.insert(min(ad["pos"] - 1, len(out)), html)
+            # 同一位置多条：接在上一条后面，保持配置顺序
+            idx = prev_idx + 1 if ad["pos"] == prev_pos else min(ad["pos"] - 1, len(out))
+            out.insert(idx, html)
+            prev_pos, prev_idx = ad["pos"], idx
     return out
 
 
@@ -5890,10 +5894,14 @@ def cat_ad_row(ad: dict, lang: str) -> str:
 
 def cat_rows_with_ads(rows: list[str], slug: str, key: str, lang: str) -> str:
     out = list(rows)
+    prev_pos, prev_idx = None, -1
     for ad in CAT_ADS.get(slug, {}).get(key, []):
         html = cat_ad_row(ad, lang)
         if html:
-            out.insert(min(ad["pos"] - 1, len(out)), html)
+            # 同一位置多条：接在上一条后面，保持配置顺序
+            idx = prev_idx + 1 if ad["pos"] == prev_pos else min(ad["pos"] - 1, len(out))
+            out.insert(idx, html)
+            prev_pos, prev_idx = ad["pos"], idx
     return "".join(out)
 
 
