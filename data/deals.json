@@ -8527,6 +8527,56 @@
   "backlogged": false
  },
  {
+  "id": "wenya-pro-3-months-producthunt",
+  "title": "[全球]Wenya码PRODUCTHUNT送3个月Pro（AI约时间，仅iPhone）",
+  "brand": "Wenya",
+  "domain": "wenyawanna.ai",
+  "category": "software",
+  "value": "3 个月 Pro（价值约 $30）",
+  "value_num": 30,
+  "cost": "真正免费",
+  "highlight": "Product Hunt 上线活动：码 PRODUCTHUNT 兑 3 个月 Wenya Pro（月付 $9.99，3 个月约值 $30），1 月 31 日前在 iPhone 的 App Store 兑换。Wenya 是长在聊天里的 AI 约时间助手——键盘直接在 WhatsApp／iMessage／Telegram 发空闲时间、wenya.link/@你 的预约链接、或让 Wendy 代约；免费档每月 5 场确认会议。",
+  "regions": "[全球] iPhone（iOS 26.1+）、iPad（iPadOS 26.1+）、M1 及以上 Mac；安卓版未上线（官网写即将推出），网页版可直接用",
+  "start": "2026-12-08",
+  "end": "2027-01-31",
+  "content": "Wenya 是长在聊天里的约时间助手：装一个键盘，就能在 WhatsApp、iMessage、Telegram、Instagram、LinkedIn 里直接发几个空闲时间，对方点一下就确认，不用装 App；给自己挂一个 wenya.link/@你 的预约链接，写进邮箱签名或简介，别人按你定的规则订；或者跟 AI 助手 Wendy 说一句「下周找 Priya 聊 30 分钟，她在新加坡」，它去查你的日历挑时间。日历仍留在 Google／Outlook／Apple，双方各看各的时区，群约时大家标一下哪些时间可以。出品方是新加坡的 Wenya Labs PTE. LTD.，iPhone 版要 iOS 26.1 以上，iPad 与 M1 Mac 也能装，安卓官网写着即将推出，网页版现在就能用。免费档每月 5 场确认会议；2026-12-08 的 Product Hunt 上线活动里，联合创始人在帖内放了码 PRODUCTHUNT，兑 3 个月 Pro：到 iPhone 的 App Store 点头像 → Redeem Gift Card or Code 输入，截止 1 月 31 日（帖内未写年份，按上线日推为 2027-01-31）。Pro 美区价格月付 $9.99、周付 $4.99、年付 $79.99，3 个月约值 $30。",
+  "conditions": "兑换码 PRODUCTHUNT 出自联合创始人 Jennifer 在 Product Hunt 上线帖（2026-12-08）的回复，原帖现已下架（producthunt.com/posts/wenya 返回 404，存档在 hunted.space）；帖内写「by 31 January」未标年份，按上线日推为 2027-01-31；兑换路径是 iPhone 的 App Store → 右上角头像 → Redeem Gift Card or Code，不是应用内购买页；需 iOS 26.1 或更高（iPad 要 iPadOS 26.1+，Mac 要 M1 及 macOS 26.1+）；Pro 美区标价月付 $9.99／周付 $4.99／年付 $79.99。",
+  "steps": [
+   "在 iPhone（iOS 26.1 以上）装好 Wenya，并确认 App Store 登录的就是要兑换的账号",
+   "打开 App Store，点右上角头像，选 Redeem Gift Card or Code",
+   "输入 PRODUCTHUNT 兑换，3 个月 Wenya Pro 生效（入口不在 Wenya 应用内的购买页）",
+   "兑换后到 App Store 订阅里核对 Wenya Pro 的到期时间",
+   "先用免费档也够试：每月 5 场确认会议，超了才需要 Pro"
+  ],
+  "url": "https://wenyawanna.ai/",
+  "aff_url": "",
+  "affiliate": false,
+  "source_url": "https://hunted.space/product/wenya",
+  "source": "Product Hunt 上线帖存档 hunted.space/product/wenya（2026-12-09 实读：联合创始人 Jennifer 原文「The free plan covers 5 confirmed meetings a month, and Product Hunt members get 3 months of Wenya Pro free. Use code PRODUCTHUNT by 31 January, on your iPhone, open the App Store, tap your profile photo, then Redeem Gift Card or Code」；页面标注该产品已被 Product Hunt 下架或删除，2026-12-08 上线、当日第 86 名）｜producthunt.com/posts/wenya 同日 404｜App Store id6760712684（2026-12-09 实读：Wenya Labs PTE. LTD.，iOS 26.1+、iPadOS 26.1+、M1 Mac，Pro $9.99/月、$4.99/周、$79.99/年）｜官网 wenyawanna.ai 与 wenyawanna.ai/android.html（同日实读：Wendy、聊天键盘、wenya.link 预约链接、安卓「即将推出」、网页版可用）",
+  "risk": "只能在 Apple 端兑换：安卓没有客户端（官网只写即将推出），安卓用户领了也用不上；系统门槛不低，要 iOS 26.1／iPadOS 26.1 以上，Mac 还要 M1 及 macOS 26.1+；Product Hunt 原帖已下架/删除（producthunt.com/posts/wenya 现 404），码的可信度来自联合创始人的帖内原文，hunted.space 只有存档；帖内只写「by 31 January」没写年份，按上线日推为 2027-01-31，过期不能兑；免费档本来就给每月 5 场确认会议，一个月约不了几场的人没必要为 Pro 特意去领；兑换后建议在订阅里确认到期时间与是否自动续费（官方没写）；免费档 5 场/月的额度只见于创始人帖文，官网没有定价页（/pricing 404），以 App 内实际为准；中国区 App Store 与账号区域的兑换情况未实测。",
+  "origin": "phone",
+  "last_verified": "2026-12-09",
+  "verified": true,
+  "kyc_level": "none",
+  "identity_requirement": "none",
+  "residency_requirement": "none",
+  "phone_requirement": "none",
+  "funding_requirement": "none",
+  "value_tier": "mid",
+  "utility": 0,
+  "backlogged": false,
+  "platform_requirement": [
+   "ios"
+  ],
+  "geo_restriction": [
+   "GLOBAL"
+  ],
+  "added": "2026-12-09",
+  "status": "active",
+  "added_at": "2026-12-09T03:32:26+08:00",
+  "dedup_key": "wenya|software|global|pro-3-months-producthunt"
+ },
+ {
   "id": "alrajhi-gigsky-free-unlimited-esim",
   "dedup_key": "alrajhi|esim|sa|gigsky-free-unlimited-esim",
   "title": "[沙特]Al Rajhi银行卡×GigSky：免费无限流量eSIM 3–7天（有效至2027-04-13）",
@@ -12611,15 +12661,15 @@
   "brand": "腾讯云",
   "domain": "cloud.tencent.com",
   "category": "cloud",
-  "value": "免费30天（日常¥90/月），迁移成功再免3个月",
+  "value": "免费30天（日常价¥90/月），迁移成功再免3个月（合计最多4个月）",
   "value_num": 13,
   "cost": "免费试用",
-  "highlight": "国内站实名用户每人限领1次：AI型套餐2核4G3M/50GB SSD/每月1000AI积分，免费用30天（日常¥90/月），完成QClaw数据迁移再免费续3个月；每日100台，限上海/广州/北京。",
+  "highlight": "国内站实名用户每人限领1次（不限新老）：AI型套餐2核4G3M带宽+每月1000AI积分，免费用30天（日常价¥90/月），本机QClaw数据迁移成功后再手动点「领取奖励」续3个月、合计最多4个月；每日100个先到先得，限上海/广州/北京。",
   "regions": "[中国区] 腾讯云国内站实名账号；仅上海/广州/北京地域",
   "start": "",
   "end": "2026-12-24",
-  "content": "腾讯云OpenClaw云服务器活动页给QClaw用户搬家补贴：国内站实名账号免费领1个月AI型套餐——2核4G3M带宽、50GB SSD、每月1000AI积分（套餐自带模型额度），按日常价90元/月计。按页面四步把QClaw数据迁移到新机后，可再点「领取奖励」免费续3个月，最多4个月。每人限1次、每日限量100台，活动到2026-12-24，可选地域只有上海、广州、北京。",
-  "conditions": "需腾讯云国内站账号并完成个人实名；每人限领1次，每日100台先到先得；续3个月要在迁移成功后在页面领取；仅上海/广州/北京可用。",
+  "content": "腾讯云给 QClaw／OpenClaw 用户搬家补贴：腾讯云国内站已注册且完成企业或个人实名认证的账号（不限新老，协作者与子用户除外）在活动页免费领 1 台轻量应用服务器 AI 型套餐——2核4G3M带宽、每月1000AI积分，30 天从实例开通成功起算；按页面四步把本机 Agent 数据迁移到新机后，第4步会出现「领取奖励」，手动点一下再续 3 个月，合计最多 4 个月。每天只有 100 个名额、先到先得，每人限 1 次，活动到 2026-12-24，地域可选上海、广州、北京。硬盘与流量包大小官方没公布（社区传 50GB SSD，未证实）；购买卡上写日常价 90 元／月、活动价 0 元，规则写到期按官网刊例价续费。一经领取或使用不支持撤销、转让或重新领取，释放实例不恢复资格；恶意抢刷、长期闲置或违规使用，腾讯云有权收回资源；不支持调整配置，每台最多绑 1 个普通公网 IP（不支持弹性 EIP）；30 天体验不足 3 个月，按规则不能用于备案。",
+  "conditions": "腾讯云国内站已注册且完成企业或个人实名认证的用户均可参与（不限新老，协作者与子用户账号除外）；每人限领1次，每日100个先到先得、领完即止；30天从实例开通成功之日起算；续3个月要在迁移成功后于页面手动点「领取奖励」，不自动到账；仅上海/广州/北京三地域；活动时间即日起至2026-12-24。",
   "steps": [
    "打开 cloud.tencent.com/act/pro/datamigration，登录已实名的腾讯云账号",
    "在活动页点免费领取，选上海/广州/北京，开通AI型套餐（2核4G3M）",
@@ -12627,10 +12677,10 @@
    "迁移成功后在页面点「领取奖励」续费3个月"
   ],
   "url": "https://cloud.tencent.com/act/pro/datamigration",
-  "source": "腾讯云OpenClaw云服务器活动页（2026-12-06实读：免费领取1个月、数据迁移成功再续3个月、每日限量）+ 同页活动规则（2核4G3M/50GB SSD/1000AI积分、日常价90元/月、每人1次、每日100台、至2026-12-24、限上海/广州/北京）",
-  "risk": "每日只有100台，热门时段可能领完；续3个月以迁移成功为前提；活动12/24结束，之后按90元/月原价续费；限三个地域，其他地区开不了。",
+  "source": "腾讯云活动页 cloud.tencent.com/act/pro/datamigration（2026-12-09实读：免费领取1个月、迁移成功后再免费续3个月；购买卡『AI型套餐 2核4G3M带宽1000AI积分』、地域上海/广州/北京、时长1月、活动价0元、日常价90元；每日限量先到先得）+ 同页「活动规则」（同日逐条读：活动时间即日起至2026年12月24日；国内站已注册且完成企业或个人实名认证用户均可参与，协作者与子用户账号除外；每日限量100个免费体验名额、先到先得领完即止；须经本活动页面领取；每人限1次；30天自实例开通成功起算；迁移成功后按规则领3个月免费续费；一经领取或使用不支持撤销、转让或重新领取，释放实例不恢复资格；恶意抢刷/长期闲置/违法违规有权收回；需实名认证邮箱手机号身份证；轻量服务器不支持调整配置、到期参照官网刊例价格续费、每台最多1个普通公网IP不支持EIP、仅时长≥3个月的大陆地域云服务器可备案）",
+  "risk": "每日只有100个名额，热门时段会领完；30天内没完成迁移就拿不到续期（「领取奖励」要在迁移成功后才出现），最多只值1个月；一经领取或使用不支持撤销、转让或重新领取，释放实例不恢复活动资格；恶意抢刷、长期闲置或违规使用，腾讯云有权收回云资源；到期按官网刊例价续费，购买卡上显示的日常价是90元/月；硬盘与流量包大小官方未公布（社区传50GB SSD，未证实，以开通页为准）；不支持调整配置，每台最多绑1个普通公网IP、不支持弹性EIP；30天体验不足3个月，按规则不能用于备案；腾讯云可随时调整活动规则与商品信息，以活动页公布为准。",
   "verified": true,
-  "last_verified": "2026-12-06",
+  "last_verified": "2026-12-09",
   "added": "2026-12-06",
   "status": "active",
   "kyc_level": "cn_ok",
@@ -12638,7 +12688,8 @@
   "added_at": "2026-12-06T16:48:43+08:00",
   "dedup_key": "tencentcloud|cloud|cn|openclaw-free-30d",
   "value_tier": "low",
-  "backlogged": false
+  "backlogged": false,
+  "source_url": "https://cloud.tencent.com/act/pro/datamigration"
  },
  {
   "id": "paypay-super-matsuri-scratch-2026",
@@ -27747,7 +27798,7 @@
   "start": "",
   "end": "",
   "content": "官方计量文档：预测与Thinking共用同一份每日/每月Token预算，TabPFN-4标准预测与Thinking吃同一个池。默认每日500万计算Token（UTC零点重置）、每月500万；新标准账号前14天月度池2000万，之后回落500万，当月已用继续计入。预估费用先占用预算、结算多退，单次最低1万Token；超出任一剩余预算即返回HTTP 429并注明重置时间，用量到70%发提醒邮件。Free档可用TabPFN-4-Plus（含Thinking）、Python SDK、REST API与MCP。",
-  "conditions": "注册Prior Labs账号并建API Key即可；额度按账号计，每日与每月双池，UTC零点与每月1日重置；免费额度用尽不转按量，直接429。",
+  "conditions": "注册Prior Labs账号并建API Key即可，Free档页面上没有付款要求（注册流程未实测是否要绑卡）；额度按账号计，每日与每月双池，UTC零点与每月1日重置；月度池新号前14天2000万、之后500万，当月已用继续计入；免费额度用尽不转按量，直接429；免费档可商用（官方FAQ：API在服务条款内允许商业用途），私有云／本地部署商用才需授权。",
   "steps": [
    "在priorlabs.ai注册账号，进入platform控制台",
    "创建API Key，装tabpfn_client或直接调REST",
@@ -27755,10 +27806,10 @@
    "在Usage页看每日/每月余量，到70%会收到提醒邮件"
   ],
   "url": "https://priorlabs.ai/pricing",
-  "source": "Prior Labs定价页（2026-12-06实读：Free档含TabPFN-4-Plus与Thinking、Python SDK/REST/MCP）+ 官方文档docs.priorlabs.ai/api/metering（每日500万、新号前14天月度池2000万、之后500万、UTC重置、429、70%提醒）",
-  "risk": "额度按计算量计，大数据集或高n_estimators很快用完；429后只能等重置，没有按量兜底；文档写明账号可能有自定义限额，实际以Usage页为准。",
+  "source": "Prior Labs定价页 priorlabs.ai/pricing（2026-12-09复读：Free档含最新TabPFN-4-Plus与Thinking、Python SDK／REST API／MCP、Discord社群支持；额度用光「Requests get rejected until the limit resets」，每天与每月各重置一次；FAQ写明Free档API在服务条款内可商用）+ 官方计量文档 docs.priorlabs.ai/api-reference/metering（2026-12-09复读：每日500万、新号前14天月度池2000万、之后500万、每月1日UTC零点重置、单次最低1万Token、429注明撞的是哪一项额度与何时重置、70%发提醒邮件、用量额度与每分钟／每小时限速分开、账号可有自定义限额）",
+  "risk": "额度按计算量计（Token是用量单位，不是字数或字符数），大数据集或高 n_estimators 很快用完，单次计费操作最低扣1万Token（TabPFN-4将来把标准预测与cache build的下限提到1.2万）；429后只能等每日／每月重置，没有按量兜底；额度与每分钟、每小时请求限速是两套独立限制，额度没满也可能被限速；新号2000万只是前14天的临时月池，之后回落500万；文档写明账号可能有自定义限额，实际以Usage页为准；Free档注册流程未实测，官方页未写是否需绑卡。",
   "verified": true,
-  "last_verified": "2026-12-06",
+  "last_verified": "2026-12-09",
   "added": "2026-12-06",
   "status": "active",
   "kyc_level": "none",
@@ -27766,7 +27817,8 @@
   "added_at": "2026-12-06T16:48:43+08:00",
   "dedup_key": "prior-labs|ai|global|tabpfn-free-api",
   "value_tier": "low",
-  "backlogged": false
+  "backlogged": false,
+  "source_url": "https://priorlabs.ai/pricing"
  },
  {
   "id": "createos-sandbox-500-credits",
