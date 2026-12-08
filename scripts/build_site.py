@@ -7814,6 +7814,10 @@ def esim_qr_html(lang: str, cfg: dict | None = None, compact: bool = False) -> s
         )
         batch = (
             '<div class="esimqr-pane" data-pane="batch" hidden>'
+            '<div class="esimqr-paste">'
+            f'<button type="button" class="esimqr-btn ghost" data-act="paste">{e(ui["paste"])}</button>'
+            f'<span class="esimqr-paste-tip">{e(ui["paste_tip"])}</span>'
+            '</div>'
             '<label class="esimqr-field is-wide">'
             f'<span>{e(ui["bulk"])}</span>'
             f'<textarea data-f="bulk" rows="7" placeholder="{e(ui["bulk_ph"])}" spellcheck="false"></textarea>'
@@ -7823,7 +7827,8 @@ def esim_qr_html(lang: str, cfg: dict | None = None, compact: bool = False) -> s
             '</div>'
             '<p class="esimqr-msg" data-msg="batch" role="status" aria-live="polite"></p>'
             f'<p class="esimqr-hint" data-count-tip>{e(ui["list_tip"])}'
-            f'{" (" if is_en else "（"}<span data-count></span>{")" if is_en else "）"}</p>'
+            f'<span data-count-wrap hidden>{" (" if is_en else "（"}<span data-count></span>'
+            f'{")" if is_en else "）"}</span></p>'
             '<ol class="esimqr-list" data-list></ol>'
             '<div class="esimqr-actions">'
             f'<button type="button" class="esimqr-btn" data-act="batch-go">{e(ui["gen"])}</button>'

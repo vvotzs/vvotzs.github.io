@@ -49,7 +49,7 @@ body_en: |
 
   An eSIM activation code is plain text: the QR code a seller sends is only a picture of that same text. Three ways to get from one to the other.
 
-  - **The code itself**: Most sellers send it as `LPA:1$dp.esimdigi.com$029LV-4THJ9-RFA21-D927R`, where the middle part is the SM-DP+ address and the last part is the activation code.
+  - **The code itself**: Most sellers send it as LPA:1$dp.esimdigi.com$029LV-4THJ9-RFA21-D927R, where the middle part is the SM-DP+ address and the last part is the activation code.
   - **Split it, or paste it whole**: This tool accepts the whole LPA string in one field, or the address and code in two fields, so you can copy exactly what the seller sent.
   - **Then scan it**: iPhone: touch and hold the QR image in a browser, then Add eSIM. Samsung: Settings > Connections > SIM manager > Add eSIM. Both also accept the address and code typed in by hand.
 
@@ -107,7 +107,7 @@ body_en: |
 
   ## Sources
 
-  - [SGP.22 RSP Technical Specification v2.6.1](https://www.gsma.com/solutions-and-impact/technologies/esim/gsma_resources/sgp-22-technical-specification-v2-6-1): Activation code format, section 4.1: `1$SM-DP+ address$matching ID`, with `LPA:` in QR codes.
+  - [SGP.22 RSP Technical Specification v2.6.1](https://www.gsma.com/solutions-and-impact/technologies/esim/gsma_resources/sgp-22-technical-specification-v2-6-1): Activation code format, section 4.1: 1$SM-DP+ address$matching ID, with LPA: prefixed in QR codes.
   - [Set up eSIM on iPhone](https://support.apple.com/en-us/118669): Touch and hold a QR code on iOS 17.4 or later, and the manual-entry path.
   - [Galaxy eSIM and supported network carriers](https://www.samsung.com/sg/support/mobile-devices/galaxy-esim-and-supported-network-carriers/): Scanning a QR code and entering an activation code by hand.
   - [QR Code Generator for JavaScript](https://github.com/kazuhikoarase/qrcode-generator): The MIT-licensed library this page bundles locally to build the QR matrix.
@@ -135,7 +135,7 @@ tool: esim-qr
 
 eSIM 激活码本来就是一段文字，二维码只是这段文字的图片。三条路走通就行。
 
-- **先认清码本身**：商家多半发的是 `LPA:1$dp.esimdigi.com$029LV-4THJ9-RFA21-D927R` 这种形态：中间的 `dp.esimdigi.com` 是 SM-DP+ 地址，最后一段是激活码。
+- **先认清码本身**：商家多半发的是 LPA:1$dp.esimdigi.com$029LV-4THJ9-RFA21-D927R 这种形态：中间的 `dp.esimdigi.com` 是 SM-DP+ 地址，最后一段是激活码。
 - **要么整串粘，要么拆开填**：这个工具两个入口都能用——一整串 LPA 贴进一个框，或者把地址和激活码分两栏填，照着商家的原文抄不会错。
 - **拿到码再去装**：iPhone 在浏览器里长按二维码图片，轻点「添加 eSIM」；三星是 Settings > Connections > SIM manager > Add eSIM。两边也都能手动输入地址和激活码。
 
@@ -193,7 +193,7 @@ eSIM 激活码本来就是一段文字，二维码只是这段文字的图片。
 
 ## 来源与参考
 
-- [SGP.22 RSP Technical Specification v2.6.1](https://www.gsma.com/solutions-and-impact/technologies/esim/gsma_resources/sgp-22-technical-specification-v2-6-1)：激活码格式第 4.1 节：`1$SM-DP+ 地址$匹配 ID`，二维码里前面加 `LPA:`。
+- [SGP.22 RSP Technical Specification v2.6.1](https://www.gsma.com/solutions-and-impact/technologies/esim/gsma_resources/sgp-22-technical-specification-v2-6-1)：激活码格式第 4.1 节：1$SM-DP+ 地址$匹配 ID，二维码里前面加 LPA:。
 - [在 iPhone 上设置 eSIM](https://support.apple.com/zh-cn/118669)：iOS 17.4 起长按邮件或浏览器里的二维码，以及手动输入详细信息的路径。
 - [Galaxy eSIM and supported network carriers](https://www.samsung.com/sg/support/mobile-devices/galaxy-esim-and-supported-network-carriers/)：扫码与手动输入激活码的路径。
 - [QR Code Generator for JavaScript](https://github.com/kazuhikoarase/qrcode-generator)：本页本地打包的 MIT 许可二维码库，只用来生成二维码矩阵。

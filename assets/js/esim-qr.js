@@ -483,7 +483,7 @@
       r.note = cap;
       drawCard(singleCanvas, payloadOf(r), cap, 760, col, null);   // 单条不带编号
       cur = r;
-      pushHistory(cur);
+      pushHistory({ mode: r.mode, payload: payloadOf(r), note: cap });
       renderHistory();
       if (outEl) outEl.hidden = false;
       say(t(root, 'ok_single'), false);
@@ -551,7 +551,9 @@
         list.appendChild(li);
       });
       var count = q('[data-count]', root);
+      var wrap = q('[data-count-wrap]', root);
       if (count) count.textContent = items.length ? String(items.length) : '';
+      if (wrap) wrap.hidden = !items.length;
     }
 
     function readList() {
@@ -748,6 +750,10 @@
     /* --- 剪贴板一键粘贴 --- */
     function pasteFromClipboard() {
       if (!navigator.clipboard || !navigator.clipboard.readText) { say(t(root, 'paste_denied'), true); return; }
+      var batchVisible = (function () {
+        var p = q('[data-pane="batch"]', root);
+        return !!(p && !p.hidden);
+      })();
       navigator.clipboard.readText().then(function (text) {
         var raw = String(text || '');
         if (emode === 'plain') {
@@ -769,6 +775,10 @@
         }
         var found = parseBulk(raw);
         if (!found.length) { say(t(root, 'paste_empty'), true); return; }
+        if (batchVisible) {
+          var bulkB = field(root, 'bulk');
+          if (bulkB) { bulkB.value = raw; parseNow(); return; }
+        }
         if (found.length === 1 || compact) {
           if (field(root, 'addr')) field(root, 'addr').value = found[0].addr;
           if (field(root, 'code')) field(root, 'code').value = found[0].code;
