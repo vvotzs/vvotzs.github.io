@@ -889,7 +889,30 @@
   function markTab(tab, on) {
     tab.classList.toggle("on", !!on);
     tab.setAttribute("aria-selected", on ? "true" : "false");
+    /* roving tabindex（2026-12-08 #12）：一组 tab 里只有选中的那个进 Tab 键序列，
+       其余用方向键在组内移动，这是 WAI-ARIA tabs 的标准做法。 */
+    tab.setAttribute("tabindex", on ? "0" : "-1");
   }
+
+  /* 方向键切 tab（2026-12-08 #12）：tablist 里 ←/→（↑/↓ 同）、Home/End 移动焦点并切面板。
+     只认 role="tablist" 里的 role="tab" 按钮；过滤掉当前断点下隐藏的那一份。 */
+  $$('[role="tablist"]').forEach(function (list) {
+    list.addEventListener("keydown", function (ev) {
+      var tabs = $$('[role="tab"]', list).filter(function (t) { return t.getClientRects().length > 0; });
+      var i = tabs.indexOf(ev.target);
+      if (i < 0) return;
+      var key = ev.key || "";
+      var next = -1;
+      if (key === "ArrowRight" || key === "ArrowDown") next = (i + 1) % tabs.length;
+      else if (key === "ArrowLeft" || key === "ArrowUp") next = (i - 1 + tabs.length) % tabs.length;
+      else if (key === "Home") next = 0;
+      else if (key === "End") next = tabs.length - 1;
+      if (next < 0) return;
+      ev.preventDefault();
+      tabs[next].focus();
+      tabs[next].click();
+    });
+  });
 
   /* 手机：4 个 tab 共用一个 active；桌面：两块板各看各的 */
   function applyBoard() {
@@ -1428,7 +1451,9 @@
         }
       }
     }
-    if ((ev.metaKey || ev.ctrlKey) && ev.key.toLowerCase() === "k") {
+    /* ev.key 可能是 undefined（合成事件 / 老设备）：以前直接 .toLowerCase() 会抛错，
+       后面「/」和 Enter 的快捷键全部失效（2026-12-08 #12） */
+    if ((ev.metaKey || ev.ctrlKey) && (ev.key || "").toLowerCase() === "k") {
       ev.preventDefault();
       modal.classList.contains("on") ? closeModal() : openModal();
     }
@@ -2000,7 +2025,9 @@
   }, true);
 
   document.addEventListener("keydown", function (ev) {
-    if (ev.key === "Escape") cfClose();
+    /* Esc 走同一道 350ms 锁（2026-12-08 #12）：浮层刚开、或刚收起那一下的连按，
+       不再被同一次按键连锁关掉（和点击的 cfLocked() 同一口径） */
+    if (ev.key === "Escape" && !cfLocked()) cfClose();
   });
 
   initFiltersFromURL();   /* ?q= / ?cat= / ?cost= … 链接打开即生效 */

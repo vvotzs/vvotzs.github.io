@@ -4583,9 +4583,9 @@ body.nf-page .nf-card{ width: 100%; margin: 0 auto; text-align: center; }
 .gd-gate{ font-size: inherit; color: inherit; }
 .gd-gate::before{ content: "，"; color: inherit; }
 html[lang="en"] .gd-gate::before{ content: ", "; }
-.gd-cn{ font-size: inherit; font-weight: 400; color: var(--ink-3); white-space: nowrap; }
+.gd-cn{ font-size: inherit; font-weight: 400; color: var(--ink-3); }
 .gd-cn::before{ content: " · "; color: var(--ink-4); }
-.gd-cn-off{ color: var(--accent-text); }
+/* .gd-cn-off 的橙色在上面同名的单条规则里已经声明过（2026-12-08 #12 重复规则合并） */
 .gd-caveats{ border-left: 0; padding: 0; }
 .gd-caveat + .gd-caveat{ margin-top: 10px; }
 .gd-caveat h3{ display: inline; margin: 0; font-size: 15px; font-weight: 700; color: var(--ink); }
@@ -4667,11 +4667,7 @@ html[lang="en"] .gd-tip b::after{ content: ": "; }
 /* 2026-12-04 Jun：顶部可切换标签的角标不再用红：未选中为中性灰，
    选中项用全站「当前项」同一个橙 #F38020（与滑轨选中胶囊一致），表示正在看这一组。 */
 .hot-tab b{ color: var(--ink-3); box-shadow: 0 0 0 1px rgba(28,25,23,.14), 0 0 0 2px #FAF9F5; }
-.hot-tab.on b{
-  color: #fff;
-  background: var(--accent-strong);
-  box-shadow: 0 0 0 2px #FAF9F5;
-}
+/* .hot-tab.on b 的选中态在上面 .hot-tab.on b 那条里已经写全，这里不再重复（2026-12-08 #12 重复规则合并） */
 /* 分区简介紧跟标题左对齐，不再被推到最右侧（桌面），一眼读成同一组。 */
 .module-desc{ margin-left: 6px; text-align: left; }
 
@@ -4816,11 +4812,11 @@ html[lang="en"] .gd-points b::after{ content: ": "; }
 .dp-guides .cat-guide-arr{ display: inline-flex; flex: 0 0 auto; color: var(--ink-4, #9a8d80); }
 .dp-more{ margin-top: 24px; padding: 0 4px; }
 .dp-more h2{ font-size: 12px; font-weight: 650; color: var(--ink-3); }
-.dp-more ul{ display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 10px; }
+.dp-more ul{ grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 10px; }
 .dp-more a{
-  display: flex; align-items: center; gap: 10px; min-height: 64px;
+  gap: 10px; min-height: 64px;
   padding: 12px 14px; border: 0; border-radius: 14px;
-  background: #FFFFFF; box-shadow: 0 1px 3px rgba(60,40,20,.06), 0 4px 14px rgba(60,40,20,.05);
+  box-shadow: 0 1px 3px rgba(60,40,20,.06), 0 4px 14px rgba(60,40,20,.05);
 }
 .dp-more a:hover{ box-shadow: 0 2px 6px rgba(60,40,20,.08), 0 8px 20px rgba(60,40,20,.08); }
 .dp-more a:hover .dp-rel-t{ color: var(--accent-text); }
@@ -4852,7 +4848,7 @@ html[lang="en"] .gd-points b::after{ content: ": "; }
   font-size: 12px; line-height: 1.5; font-weight: 650; letter-spacing: 0; color: var(--ink-3);
 }
 .gd-h2::before, .gd-h2::after{ content: none; display: none; }
-.gd-h2-n{ margin-left: 6px; font-size: 11px; font-weight: 500; color: var(--ink-4, #9a8d80); }
+.gd-h2-n{ margin-left: 6px; font-size: 11px; color: var(--ink-4, #9a8d80); }
 .gd-sec-lead{ font-size: 13.5px; }
 .gd-sec.gd-appx{ margin-top: 38px; }
 .gd-sec.gd-appx + .gd-sec.gd-appx{ margin-top: 28px; }
@@ -4864,7 +4860,7 @@ html[lang="en"] .gd-points b::after{ content: ": "; }
 /* 剩余的线与底色块：结论、更新记录、要点、引用原话、对话气泡、手机版对照表 */
 .gd-answers, .gd-ans, .gd-changes li, .gd-changes li:last-child,
 .gd-points li, .gd-points li:last-child{ border: 0; }
-.gd-said{ padding: 0; border: 0; border-radius: 0; background: none; color: var(--ink-3); }
+.gd-said{ padding: 0; border-radius: 0; background: none; color: var(--ink-3); }
 .gd-bubble, .gd-bubble.is-me{ border: 0; }
 
 /* 关联卡片 */
@@ -5087,8 +5083,8 @@ body.dp > header, body.dp > footer{ width: 100%; box-sizing: border-box; flex-sh
 .gd-toc[open] > summary.gd-toc-k::after{ transform: translateY(1px) rotate(-135deg); }
 .gd-toc .gd-toc-n{ font-size: 12px; font-weight: 500; color: var(--ink-3); }
 .gd-toc ol{ margin: 6px 0 0; }
-.gd-toc a{ text-decoration: none; color: var(--gd-ink); }
-.gd-toc a:hover{ color: var(--accent-text); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.gd-toc a{ text-decoration: none; }
+.gd-toc a:hover{ text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
 @media (max-width: 768px){
   .gd-toc{ margin-top: 12px; }
   .gd-toc ol{ font-size: 13.5px; line-height: 1.75; }
@@ -5401,6 +5397,15 @@ body.gf-on{ scroll-padding-top: calc(var(--topbar) + 60px); }
   font-size: 10.5px; line-height: 1.15; color: var(--accent-text);
 }
 .card .vcol .go svg{ width: 8px; height: 8px; }
+/* 2026-12-08：推广条目的「aff」小标与官网按钮同一行（.aff-tag 本体样式不变，
+   只是不再让它在纵向弹出一行、把 row1 撑高）。 */
+.card .vcol .vgo{ display: inline-flex; align-items: center; gap: 4px; min-width: 0; }
+.card .vcol .vgo .aff-tag{ margin-right: 0; }
+/* 无 JS（或 app.js 没跑起来）时广告卡不占位：广告卡本是 app.js 按 data-sp-pos 插回列表的，
+   脚本不在就只剩占位（2026-12-08 #3）。html.js 由 app.js 第一时间加上，所以这条只在脚本失效时生效。 */
+html:not(.js) .card.is-sp,
+html:not(.js) .cat-sp,
+html:not(.js) .gd-sp{ display: none; }
 .card .vcol .go:hover{ text-decoration: none; background: #FFF1E6; }
 .card .vcol .go-full{ display: none; }
 .card .vcol .go-short{ display: inline; }

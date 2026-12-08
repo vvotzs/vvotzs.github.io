@@ -24,7 +24,6 @@ import hashlib
 import html
 import io
 import json
-import math
 import os
 import re
 import shutil
@@ -1096,6 +1095,9 @@ def adsense_head() -> str:
 #   static.cloudflareinsights.com   Cloudflare 在边缘注入的 Web Analytics beacon
 #   csp.withgoogle.com              Google 广告用来探测 frame-ancestors 的 iframe 探针
 #                                   （线上实测出现），拦了会影响广告位判定
+#   fundingchoicesmessages.google.com   AdSense「隐私和消息」（Google 认证 CMP）的脚本、
+#                                   同意弹窗 iframe 与回调（2026-12-08 #12 补；启用前先放行，
+#                                   否则 EEA/英/瑞士访客的同意弹窗会被 CSP 静默拦掉）
 #   站内：6553 段内联 script、8 段 <style>、5127 个行内 style、3450 个 onerror 兜底
 #   → 只能 'unsafe-inline'（不为了 CSP 去重构脚本）；'unsafe-eval' 按 AdSense 官方
 #   严格 CSP 模板带上，避免广告脚本静默失效。
@@ -1116,6 +1118,7 @@ SECURITY_CSP = " ".join([
     " https://*.google-analytics.com https://*.analytics.google.com"
     " https://*.googleadservices.com https://*.googletagservices.com"
     " https://adservice.google.com https://*.gstatic.com"
+    " https://fundingchoicesmessages.google.com"
     " https://static.cloudflareinsights.com;",
     "style-src 'self' 'unsafe-inline';",
     "img-src 'self' data: https:;",
@@ -1128,11 +1131,13 @@ SECURITY_CSP = " ".join([
     " https://www.googletagmanager.com https://*.googletagmanager.com"
     " https://*.google-analytics.com https://*.analytics.google.com"
     " https://*.googleadservices.com https://*.gstatic.com"
+    " https://fundingchoicesmessages.google.com"
     " https://cloudflareinsights.com;",
     "frame-src 'self' https://*.googlesyndication.com https://*.doubleclick.net"
     " https://*.adtrafficquality.google https://*.google.com"
     " https://www.googletagmanager.com https://*.googleadservices.com"
-    " https://*.googletagservices.com https://*.2mdn.net https://csp.withgoogle.com;",
+    " https://*.googletagservices.com https://*.2mdn.net https://csp.withgoogle.com"
+    " https://fundingchoicesmessages.google.com;",
     "worker-src 'self' blob:;",
     "manifest-src 'self'",
 ])
@@ -2380,7 +2385,6 @@ def card(deal: dict, en: dict, today) -> str:
     cond_src = (en.get("conditions") or deal["conditions"]) if CUR_LANG == "en" else deal["conditions"]
     how_html = how_merged_html(cond_src, steps_src, CUR_LANG == "en")
 
-    value_cls = "value gold" if value_num_live(deal) >= 100 else "value"
     v_zh, v_en = value_pair(deal, en)
 
     region_text_zh = strip_region_bracket(deal["regions"])
@@ -2430,6 +2434,13 @@ def card(deal: dict, en: dict, today) -> str:
         )
     else:
         go_html = f'<span class="go">{go_short}</span>'
+    if aff:
+        # 推广链接的可见标识（2026-12-08 #2②）：按钮旁一枚「aff」小标（L2411 原设计）。
+        # 按钮已经 rel=sponsored，但卡片上看不出来——披露不能只靠 rel。
+        go_html = (
+            f'<span class="vgo">{go_html}'
+            f'<span class="aff-tag" title="{e(ui("aff_badge_full"))}">{e(ui("aff_badge"))}</span></span>'
+        )
 
     official = safe_url(deal.get("url"))
     if official:
@@ -2442,16 +2453,11 @@ def card(deal: dict, en: dict, today) -> str:
     _cf_text = (en.get("content") or deal["content"]) if CUR_LANG == "en" else deal["content"]
     cf_ex = cf_excerpt(_cf_text, CUR_LANG == "en")
 
-    badge_zh, badge_en = value_badge(v_zh), value_badge(v_en, "en")
     # 2026-12-07 Jun：全站预估金额删除，全文弹层不再显示金额胶囊
     cf_badge = ""
-    badge_html = (
-        f'<span class="{value_cls}">{bi(e(badge_zh), e(badge_en))}</span>'
-        if (badge_zh or badge_en) else ""
-    )
     # 2026-12-07 Jun：首页卡片「官网」下方的金额胶囊删除（badge_html 不再输出）。
-    # 2026-12-07 Jun：首页卡片第 2 行只留「费用胶囊 + 亮点」。大陆可用 / aff / caution_badge
-    # 不再挂在首页卡片上（详情页、分类页照旧显示；推广链接仍带 rel=sponsored）。
+    # 2026-12-07 Jun：首页卡片第 2 行只留「费用胶囊 + 亮点」。大陆可用 / caution_badge
+    # 不再挂在首页卡片上（详情页、分类页照旧显示；推广链接在官网按钮旁挂「aff」小标，见下）。
 
     # 展开后才看得到的详情面板不进首屏 DOM：一张卡 60+ 个节点，178 张就是 1.1 万个，
     # 首页 18k 的节点数大半出自这里。放进 <template class="d-tpl">：template 的 content
@@ -2538,7 +2544,6 @@ def jump_card(deal: dict, en: dict, today, rank: int | None = None) -> str:
     sd_zh, sd_en = short_deadline(deal, today)
     meta_zh = sd_zh + (f" · {region_code(rtag_zh)}" if rtag_zh else "")
     meta_en = sd_en + (f" · {region_code(rtag_zh or rtag_en)}" if (rtag_zh or rtag_en) else "")
-    value_cls = "value gold" if value_num_live(deal) >= 100 else "value"
     v_zh, v_en = value_pair(deal, en)
     tag_zh, tag_en = CAT_TAG.get(deal.get("category") or "", ("", ""))
     cat_tag_html = f'<span class="jump-cat">{bi(e(tag_zh), e(tag_en))}</span>' if tag_zh else ""
@@ -2616,15 +2621,42 @@ def _ad_src(path: str) -> str:
     return path
 
 
+def _ad_img_dims(src: str) -> tuple[int, int] | None:
+    """广告图的像素尺寸（写进 <img width/height>，懒加载落地时不再把卡片挤跳：CLS，2026-12-08 #3）。
+
+    只读站内文件；远程图 / 读不到尺寸时返回 None，宁可不写属性，也不写一个假的尺寸。
+    """
+    if not src or not src.startswith("/"):
+        return None
+    path = (ROOT / src.lstrip("/")).resolve()
+    try:
+        path.relative_to(ROOT.resolve())
+    except ValueError:
+        return None
+    if not path.is_file():
+        return None
+    try:
+        from PIL import Image  # type: ignore
+
+        with Image.open(path) as im:
+            w, h = im.size
+        return (int(w), int(h)) if w > 0 and h > 0 else None
+    except Exception:  # noqa: BLE001 - 读不到就不写宽高，不停站
+        return None
+
+
 def ad_banner_link(ad: dict, is_en: bool, extra_cls: str = "") -> str:
     """图片广告（2026-12-08 用户：广告卡直接放广告图）：整张图就是外链，左上角标「广告 / Ad」。
     标题只作 alt / aria-label，不另外显示文字。"""
     title = ad["title"][1] if is_en else ad["title"][0]
     label = "Ad" if is_en else "广告"
     cls = ("sp-ban " + extra_cls).strip()
+    src = _ad_src(ad["banner"])
+    dims = _ad_img_dims(src)
+    size = f' width="{dims[0]}" height="{dims[1]}"' if dims else ""
     return (
         f'<a class="{cls}" href="{e(ad["url"])}" target="_blank" rel="sponsored noopener" '
-        f'aria-label="{e(label)}{': ' if is_en else '：'}{e(title)}"><img src="{e(_ad_src(ad["banner"]))}" alt="{e(title)}" '
+        f'aria-label="{e(label)}{': ' if is_en else '：'}{e(title)}"><img src="{e(src)}" alt="{e(title)}"{size} '
         f'loading="lazy" decoding="async"><span class="sp-tag">{label}</span></a>'
     )
 
@@ -2760,8 +2792,13 @@ def module_html(
     # 首帧就按「翻页条 + 查看全部同行」摆好：有 tail 且会出翻页条时先带 has-pager，
     # 避免 app.js 接管前两颗元素挤在中间再跳开（CLS）。
     peek_cls = "module-peek has-pager" if (tail and pages > 1) else "module-peek"
+    # 热榜的四块板子是 tab 的面板：role=tabpanel + aria-labelledby 指回对应 tab（
+    # 2026-12-08 #12：以前只有 role=tab/aria-controls，面板那头没有任何语义，读屏报不出「哪个 tab 的内容」）
+    panel_attrs = (
+        f' role="tabpanel" aria-labelledby="hot-tab-{anchor}"' if strip else ""
+    )
     return f"""
-  <section class="module{(' hot-strip' if strip else '')}" id="{anchor}" data-mod="{anchor}" data-per="{per_page}" data-per-lg="{per_page_lg}"{' data-kind="jump"' if jump else ''}{' hidden' if hidden else ''}>
+  <section class="module{(' hot-strip' if strip else '')}" id="{anchor}" data-mod="{anchor}" data-per="{per_page}" data-per-lg="{per_page_lg}"{' data-kind="jump"' if jump else ''}{' hidden' if hidden else ''}{panel_attrs}>
     {head_html}
     <div class="track" data-track>
       {''.join(cards)}
@@ -3052,7 +3089,6 @@ def render_deal_page(deal: dict, en: dict, lang: str, today, en_map: dict, relat
     cost_cls = COST_CLASS.get(cost, "cost-invite")
     cost_label = COST_EN.get(cost, cost) if is_en else cost
     v_zh, v_en = value_pair(deal, en)
-    value_now = v_en if is_en else v_zh
     st_label, st_cls = dp_status(deal)
     expired = deal.get("status") == "expired"
 
@@ -3141,11 +3177,16 @@ def render_deal_page(deal: dict, en: dict, lang: str, today, en_map: dict, relat
         secs.append(block(ui("dp_risk"), risk_body, "is-risk"))
 
     # 来源 / 核验 / 收录：SEO 与“这条到底谁说的”都要的细节
+    # 2026-12-08 #14（站长截图：指南元信息行一行三个相同日期）：核验日与收录日同一天时只写一次，
+    # 不再把同一个日期换两个标签重复一遍。
+    verified_txt = deal.get("last_verified") or ui("unverified")
+    added_txt = added_day(deal, today)
     meta_bits = [
         f'<span><i>{ui("f_source")}</i>{e(clean_source_label(source, max_len=10_000))}</span>',
-        f'<span><i>{ui("f_last_verified")}</i>{e(deal.get("last_verified") or ui("unverified"))}</span>',
-        f'<span><i>{ui("f_added")}</i>{e(added_day(deal, today))}</span>',
+        f'<span><i>{ui("f_last_verified")}</i>{e(verified_txt)}</span>',
     ]
+    if str(verified_txt)[:10] != str(added_txt)[:10]:
+        meta_bits.append(f'<span><i>{ui("f_added")}</i>{e(added_txt)}</span>')
     meta_html = "".join(meta_bits)
 
     # 字段分主次（体检 #1/#4）：头一排只放 4 个要点；状态已在徽章里，不再重复；
@@ -3214,7 +3255,6 @@ def render_deal_page(deal: dict, en: dict, lang: str, today, en_map: dict, relat
         rel_en = en_map.get(rel_deal["id"], {})
         rel_raw = (rel_en.get("title") or rel_deal.get("title", "")) if is_en else rel_deal.get("title", "")
         rel_rtag, rel_title = title_parts(rel_raw)
-        rel_v = (value_pair(rel_deal, rel_en)[1] if is_en else value_pair(rel_deal, rel_en)[0])
         # 2026-12-05 用户：详情页底部卡片与指南文章页「站内相关」卡片同款
         # （.gd-link-card：小标签 + 标题 + 箭头）；小标签 = 地区 · 价值。
         rel_kick = region_label_text(rel_rtag)  # 2026-12-07 Jun：去掉预估金额
@@ -3254,7 +3294,10 @@ def render_deal_page(deal: dict, en: dict, lang: str, today, en_map: dict, relat
     if en_held:
         switch_href = "/" + cat_path(cat, "en") if cat in CAT_META else "/en/"
     switch_lang = "zh-CN" if is_en else "en"
-    switch_aria = ui("dp_switch_aria_zh") if is_en else ui("dp_switch_aria")
+    # 只中文 / 英文侧暂停（en_held）：按钮的实际去处是英文分类页，不是这一条的英文版（2026-12-08 #8）
+    switch_aria = ui("dp_switch_aria_held") if en_held else (
+        ui("dp_switch_aria_zh") if is_en else ui("dp_switch_aria")
+    )
     canon = deal_url(deal_id, lang)
     site_name = "Deal Hunter" if is_en else "羊毛情报局"
     page_title = _SHORT_TITLES.get((lang, deal_id)) or titled(title_text, is_en)
@@ -3365,7 +3408,6 @@ def render_deal_page(deal: dict, en: dict, lang: str, today, en_map: dict, relat
             alt_en = en_map.get(alt["id"], {})
             a_raw = (alt_en.get("title") or alt.get("title", "")) if is_en else alt.get("title", "")
             a_rtag, a_title = title_parts(a_raw)
-            a_val = value_pair(alt, alt_en)[1 if is_en else 0]
             a_dl = short_deadline(alt, today)[1 if is_en else 0]
             a_tag = f'<i>{e(a_rtag)}</i>' if a_rtag else ""
             alt_items.append(
@@ -4682,7 +4724,6 @@ def cat_row(deal: dict, en: dict, lang: str, today, ended_label: bool = False) -
     raw = (en.get("title") or deal.get("title", "")) if is_en else deal.get("title", "")
     rtag, title = title_parts(raw)
     tag = f'<i>{e(title_region_code(deal) or rtag)}</i>' if rtag else ""
-    value_now = value_pair(deal, en)[1 if is_en else 0]
     cost = deal.get("cost", "")
     cost_cls = COST_CLASS.get(cost, "cost-invite")
     cost_label = (COST_EN.get(cost, cost) if is_en else cost)
@@ -4695,6 +4736,7 @@ def cat_row(deal: dict, en: dict, lang: str, today, ended_label: bool = False) -
         dl = ("Ended " + end_day(deal, today)[1]) if is_en else (end_day(deal, today)[0] + "结束")
     hot = " hot" if end and 0 <= (end - today).days <= EXPIRING_DAYS else ""
     aff, _ = deal_affiliate(deal)
+    # 推广标识（2026-12-08 接回渲染）：费用胶囊旁的小标，样式见 .aff-tag（「卡片第二行」那一处）
     aff_tag = f'<span class="aff-tag">{e(U["aff_badge"][1 if is_en else 0])}</span>' if aff else ""
     # 2026-12-07 Jun：底行地区代码与标题前缀重复，改放「大陆可用」；没有就不写
     cn_html = cn_badge(deal, is_en, bare=True)
@@ -4707,7 +4749,7 @@ def cat_row(deal: dict, en: dict, lang: str, today, ended_label: bool = False) -
         f'<span class="cat-crow"><span class="ico-col cat-ico-col">{fav_html(deal, 26, en)}</span><span class="cat-cmain">'
         f'<h3 class="cat-ct">{tag}{e(title)}</h3>'
         f'<span class="cat-csub">'
-        f'<span class="tag {cost_cls}">{e(cost_label)}</span>{caut_html(deal)}'
+        f'<span class="tag {cost_cls}">{e(cost_label)}</span>{aff_tag}{caut_html(deal)}'
         f'<span class="cat-cdl{hot}">{e(dl)}</span></span></span></span>'
         f'<span class="cat-snip">{e(highlight)}</span>'
         f'{region_line}'
@@ -5791,7 +5833,11 @@ GUIDE_ADS = _load_simple_ads("guides-ads", ("ads",)).get("ads", [])
 
 
 def text_ad_card(ad: dict, is_en: bool, cls: str) -> str:
-    """没有广告图时的文字广告卡（详情页 / 指南合集共用 .gd-link-card 外观）。"""
+    """没有广告图时的文字广告卡（详情页 / 指南合集共用 .gd-link-card 外观）。
+
+    标题用 <span class="gd-ix-t"> 而不是 <h2>（2026-12-08 #9）：广告标题不该占全站标题大纲，
+    .gd-ix-t 本来就自带 display:block / 字号 / 字重，样式一模一样。
+    """
     title = ad["title"][1] if is_en else ad["title"][0]
     desc = ad["desc"][1] if is_en else ad["desc"][0]
     label = "Ad" if is_en else "广告"
@@ -5799,7 +5845,7 @@ def text_ad_card(ad: dict, is_en: bool, cls: str) -> str:
     return (
         f'<a class="{cls}" href="{e(ad["url"])}" target="_blank" rel="sponsored noopener">'
         f'<span class="gd-ix-top"><span class="gd-ix-topic">{label}</span></span>'
-        f'<h2 class="gd-ix-t">{e(title)}</h2>{d}</a>'
+        f'<span class="gd-ix-t">{e(title)}</span>{d}</a>'
     )
 
 
@@ -6989,7 +7035,6 @@ def gd_date_label(iso: str, is_en: bool) -> str:
 
 def gi_ordered(lang: str) -> list[str]:
     """合集页的指南顺序：首发日期倒序，同一天后加的在前（与 render_guides_index_page 原逻辑一致）。"""
-    is_en = lang == "en"
     order = {s: n for n, s in enumerate(GUIDE_SLUGS)}
     md = set(md_guide_slugs(GUIDE_ORDER))  # 不在 GUIDE_ORDER 里的新文章：同日内排在原 30 篇前面
     return sorted(
@@ -7263,25 +7308,33 @@ def gd_toc_html(aria: str, jump_items: list, is_en: bool) -> str:
 GUIDE_AUTHOR_NAME = "Rob"
 
 
-def guide_byline(verified: str, is_en: bool) -> str:
-    """指南署名行：中文「编辑:Rob·2026-12-07」，英文「Author:Rob·2026-12-07」。"""
+def guide_byline(is_en: bool) -> str:
+    """指南署名行：中文「编辑:Rob」、英文「Author:Rob」。
+
+    2026-12-08 #14：署名后面的日期删掉——它与发布日期是同义重复，元信息行一行三个相同日期（站长发来的截图）。
+    """
     label = "Author:" if is_en else "编辑:"
-    return f"{label}{GUIDE_AUTHOR_NAME}·{verified}"
+    return f"{label}{GUIDE_AUTHOR_NAME}"
 
 
 def gd_meta_html(published: str, topic: str, verified: str, is_en: bool) -> str:
     """标题下一行小字（博客文章惯例，2026-12-05 用户）：「发布日期 · 专题 · 最后核验 日期 · 署名」。
 
-    署名（2026-12-07 Gemini 第一刀）接在同一行末尾：复用这一行的字号与颜色，不加新元素、不加新样式；
-    日期取该指南的核验日（common.guide_dates 的 verified），与页面上「更新于」是同一天。
+    2026-12-08 #14（站长截图：一行三个相同日期）：
+      · 核验日 == 发布日期时不显示「最后核验」那一段（不重复同一个日期）；不同才显示；
+      · 署名后面不再跟日期（署名带日期 = 再抄一遍发布日期）。
+    所以常青指南现在就是「2026-12-07 · 银行与汇款 · 编辑:Rob」。
     """
     dot = '<span class="gd-dot" aria-hidden="true">·</span>'
+    checked = ""
+    if (verified or "")[:10] and (verified or "")[:10] != (published or "")[:10]:
+        checked = f'<span class="gd-meta-n">{ui("gd_updated", d=gd_date_label(verified, is_en))}</span>{dot}'
     return (
         f'<p class="gd-meta gd-meta-1">'
         f'<time class="gd-meta-d" datetime="{e(published)}">{e(gd_date_label(published, is_en))}</time>{dot}'
         f'<span class="gd-meta-k">{e(topic)}</span>{dot}'
-        f'<span class="gd-meta-n">{ui("gd_updated", d=gd_date_label(verified, is_en))}</span>{dot}'
-        f'<span class="gd-meta-a">{e(guide_byline(verified, is_en))}</span></p>'
+        f'{checked}'
+        f'<span class="gd-meta-a">{e(guide_byline(is_en))}</span></p>'
     )
 
 
@@ -8208,6 +8261,23 @@ def write_guide_pages(deals: list[dict], en_map: dict, today) -> int:
                 encoding="utf-8",
             )
             count += 1
+    # 改了发布语言后旧网址不再生成：给缺的那一版写跳转占位页（2026-12-08 #6）。
+    # 例：指南改成「只中文」后 /en/guides/<slug>/ 原本直接 404，旧链接（可能已被收录 / 分享过）断掉；
+    # 现在改成 meta refresh + canonical 指向还在的那一版，正文里一句人话链接。
+    # 占位页 noindex、不进 sitemap（和 d/ 的 data/redirects.json 同一套 redirect_stub）。
+    for slug in GUIDE_SLUGS:
+        if slug not in GUIDES:
+            continue
+        have = [lang for lang in ("zh", "en") if guide_in(slug, lang)]
+        if not have:
+            continue
+        target = guide_url(slug, have[0])  # zh 优先：两版都在时不会走到这里
+        for lang, base in (("zh", GUIDES_DIR), ("en", GUIDES_DIR_EN)):
+            if lang in have:
+                continue
+            out = base / slug / "index.html"
+            out.parent.mkdir(parents=True, exist_ok=True)
+            out.write_text(redirect_stub(target, lang), encoding="utf-8")
     # 指南汇总页：/guides/ 与 /en/guides/（各一份，最后写，保证子页已在）
     for lang, base in (("zh", GUIDES_DIR), ("en", GUIDES_DIR_EN)):
         (base / "index.html").write_text(
@@ -8744,7 +8814,9 @@ def validate(deals: list[dict], en_map: dict) -> None:
     for key in en_map:
         if key not in seen and key not in all_ids:  # 被 hold_back_broken 跳过的不算多出
             errors.append(f"deals_en: 多出未对应的 id {key}")
-    # 英文卡片的价值胶囊：手机端只有 109px，超过 18 个字符就被省略号截断
+    # 英文卡片的价值胶囊：手机端只有 109px，超过 18 个字符就被省略号截断。
+    # 2026-12-08 #4：胶囊早就下线了，这两条不再停建——只提示（warning），免得一个长徽标把整站停更。
+    warn: list[str] = []
     for deal in deals:
         if deal["id"] in _EN_HELD:  # 英文侧暂停的条目不出英文卡片
             continue
@@ -8754,13 +8826,22 @@ def validate(deals: list[dict], en_map: dict) -> None:
             continue
         badge = value_badge(value_pair(deal, en_map.get(deal["id"], {}))[1], "en")
         if len(badge) > _EN_BADGE_BUDGET and deal.get("origin") != "phone":
-            errors.append(
+            warn.append(
                 f"{deal['id']}: 英文价值徽标 {len(badge)} 字符，超出手机端 {_EN_BADGE_BUDGET} 字符预算（{badge}）"
             )
     # 中英卡面「≈$」折算值必须同源一致（2026-12-06 H1：英文曾自己折算，同一条差出 20 倍）
+    # 2026-12-08 #4：同样降为提示——差异需要人工核对，不该让每日重建整站停更。
     en_deals = [d for d in deals if d["id"] not in _EN_HELD]
     for line in check_value_estimates(en_deals, en_map):
-        errors.append(f"中英 ≈$ 估值不一致 {line}")
+        warn.append(f"中英 ≈$ 估值不一致 {line}")
+    if warn:
+        print(f"  ! 价值胶囊 / 中英估值提示 {len(warn)} 条（只提示，不停构建）：", file=sys.stderr)
+        for line in warn[:12]:
+            print("    · " + line, file=sys.stderr)
+        for line in warn[:10]:
+            print(f"::warning file=data/deals_en.json::价值胶囊 / 估值提示：{line}", file=sys.stderr)
+        if len(warn) > 12:
+            print(f"    · …其余 {len(warn) - 12} 条同类", file=sys.stderr)
     # 参与资格：Bank / eSIM 必填 geo_restriction（标定脚本每次都写），漏填不阻断构建，
     # 但要报出来——否则新条目会悄悄少掉详情页的「参与资格」区块（见 docs/eligibility-fields.md）
     missing_elig = [
@@ -9583,10 +9664,12 @@ def main() -> None:
         # 标签文字在前、数字在后，读屏仍是「新收录 10」。
         # 2026-12-05 用户：切换标签是 <button role="tab">，不是锚点链接——点了只在原地换面板，
         # 不写 hash、不滚动、不整页重载（老链接 /#rank 等仍在加载时打开对应标签，见 app.js）。
-        def hot_tab(anchor: str, key: str, on: bool) -> str:
+        def hot_tab(anchor: str, key: str, on: bool, suffix: str = "") -> str:
             cls = "hot-tab on" if on else "hot-tab"
+            # id + roving tabindex：面板用 aria-labelledby 指回桌面那一组 tab（2026-12-08 #12）
             return (
-                f'<button class="{cls}" type="button" role="tab" aria-selected="{"true" if on else "false"}" '
+                f'<button class="{cls}" type="button" role="tab" id="hot-tab-{anchor}{suffix}" '
+                f'aria-selected="{"true" if on else "false"}" tabindex="{"0" if on else "-1"}" '
                 f'aria-controls="{anchor}" data-tab="{anchor}">'
                 f'{ui(key)}<b data-tabcount="{anchor}">{tab_counts[anchor]}</b></button>'
             )
@@ -9604,11 +9687,12 @@ def main() -> None:
             f'{calendar_badge(window_days, "mint" if closing_used_window else "amber")}</button>'
         )
 
-        def closing_tab(key: str, on: bool) -> str:
+        def closing_tab(key: str, on: bool, suffix: str = "") -> str:
             cls = "hot-tab on" if on else "hot-tab"
             return (
                 '<span class="hot-tab-unit">'
-                f'<button class="{cls}" type="button" role="tab" aria-selected="{"true" if on else "false"}" '
+                f'<button class="{cls}" type="button" role="tab" id="hot-tab-closing{suffix}" '
+                f'aria-selected="{"true" if on else "false"}" tabindex="{"0" if on else "-1"}" '
                 f'aria-controls="closing" data-tab="closing">'
                 f'{ui(key)}<b data-tabcount="closing">{tab_counts["closing"]}</b></button>'
                 f'{info_btn}</span>'
@@ -9617,10 +9701,10 @@ def main() -> None:
         hot_board = f"""
       <div class="hot-board" id="hot" data-hot-board>
         <div class="hot-tabs-mobile" role="tablist" {al(*U['hot_aria'])}>
-          {hot_tab('fresh', 'tab_fresh', True)}
-          {hot_tab('rank', 'tab_rank', False)}
-          {closing_tab('tab_closing', False)}
-          {hot_tab('lottery', 'tab_lottery', False)}
+          {hot_tab('fresh', 'tab_fresh', True, '-m')}
+          {hot_tab('rank', 'tab_rank', False, '-m')}
+          {closing_tab('tab_closing', False, '-m')}
+          {hot_tab('lottery', 'tab_lottery', False, '-m')}
         </div>
         <div class="hot-panel hot-panel-main">
           <div class="hot-tablist" role="tablist">

@@ -244,6 +244,9 @@ U: dict[str, tuple[str, str]] = {
     "page_switch_aria": ("查看这一页的英文版", "Read this page in English"),
     "page_switch_aria_zh": ("查看这一页的中文版", "Read this page in Chinese"),
     "dp_switch_aria_zh": ("查看这一条的中文版", "Read this deal in Chinese"),
+    # 只中文 / 英文侧暂停的条目：/en/d/<id>/ 只有指回中文页的占位，语言钮去英文分类页，
+    # 读屏文案必须说清楚去处（2026-12-08 #8：原来还报「查看这一条的英文版」，实际没有那一版）
+    "dp_switch_aria_held": ("查看英文站分类页（本条暂无英文版）", "Open the English category page; this entry has no English version yet"),
     "dp_switch": ("EN", "中文"),
     "dp_status_active": ("进行中", "Live"),
     "dp_status_soon": ("即将截止", "Ending soon"),
@@ -1260,9 +1263,9 @@ LEGAL_PAGES: dict[str, dict[str, dict]] = {
                     "（美卡论坛、NodeSeek、Linux.do、r/beermoneyuk、OzBargain、X 等），确认活动是否已经失效、"
                     "有没有隐藏门槛或风控砍单。",
                     "两边对不上时以官方条款为准，差异写进「风险」一栏；确实核不到的部分标为待核实，不写成确定事实。",
-                    "条目和指南由主理人 Rob 自己核验并署名：每篇指南的页头写明「编辑:Rob·核验日期」，"
-                    "日期就是最后一次对着官方页面核实的那一天；数字、条款或领取条件有改动，就重新核一遍、重新标日期，"
-                    "不会拿改动日期冒充核验日期。",
+                    "条目和指南由主理人 Rob 自己核验并署名：每篇指南的页头写「编辑:Rob」，"
+                    "日期就是最后一次对着官方页面核实的那一天（与发布日期是同一天时只显示一次，不重复）；"
+                    "数字、条款或领取条件有改动，就重新核一遍、重新标日期，不会拿改动日期冒充核验日期。",
                     "核验只认官方条款原文（活动页规则、FAQ、帮助中心），社区实测用来发现问题，不用来定金额。"
                     "活动结束后页面不删，移入归档页并写明结束情况，旧链接继续可以打开，方便对照往年力度。",
                 ]),
@@ -1304,9 +1307,9 @@ LEGAL_PAGES: dict[str, dict[str, dict]] = {
                     "Where the two disagree, the official terms win and the difference goes into the risk note. "
                     "Anything we cannot confirm is marked unverified instead of being stated as fact.",
                     "The entries and guides are checked and signed by Rob, who runs the site. Every guide shows "
-                    "Author:Rob and the date it was last checked against the official pages; when a number, a term "
-                    "or a requirement changes, it is checked again and the date moves, so an edit never passes for "
-                    "a fresh check.",
+                    "Author:Rob with its publication date and the date it was last checked against the official "
+                    "pages (shown once when the two are the same); when a number, a term or a requirement changes, "
+                    "it is checked again and the date moves, so an edit never passes for a fresh check.",
                     "Only the brand's own wording counts: offer rules, FAQ and help centre. Community reports are "
                     "there to spot problems, not to set amounts. Expired offers stay online in the archive with a "
                     "note on how they ended, so old links keep working and past rounds can be compared.",
@@ -1612,8 +1615,8 @@ LEGAL_PAGES: dict[str, dict[str, dict]] = {
                     "使用，条目只链官方页面；投稿里的推荐码不会被采用。",
                 ]),
                 ("谁写、怎么核", [
-                    "站内条目与指南由主理人 Rob 编写和核验。每篇指南的页头写明「编辑:Rob·核验日期」，"
-                    "日期是最后一次对着官方页面核实的那天；条目页底写明最后核验时间。",
+                    "站内条目与指南由主理人 Rob 编写和核验。每篇指南的页头写「编辑:Rob」，"
+                    "旁边是发布日期与最后核验日（两者相同只显示一次）；条目页底写明最后核验时间。",
                     "核验以品牌官网的条款原文为准，过期内容移入归档页而不删除。写谁、怎么核，与是否有佣金无关，"
                     "见上一节的编辑独立性。",
                 ]),
@@ -1660,8 +1663,8 @@ LEGAL_PAGES: dict[str, dict[str, dict]] = {
                 ]),
                 ("Who writes and checks", [
                     "The entries and guides are written and checked by Rob, who runs the site. Every guide shows "
-                    "Author:Rob and the date it was last checked against the official pages; each entry shows when "
-                    "it was last verified.",
+                    "Author:Rob plus its publication and last-checked dates (shown once when they are the same); "
+                    "each entry shows when it was last verified.",
                     "Checks go against the brand's own terms, and expired offers move to the archive instead of "
                     "being deleted. Who writes and how it is checked has nothing to do with commission; see "
                     "editorial independence above.",

@@ -964,13 +964,14 @@ content:
         label: 适用地区（例：[全球]、[美国] 需美国手机号；eSIM 影响排序）
         type: string
         required: true
-      # 参与资格（2026-12-06 加入表单）：都可不填，不填沿用已有值；口径见 scripts/eligibility.py
+      # 参与资格（2026-12-06 加入表单）：可以不填；选了空选项 = 把这一项从数据里清掉（2026-12-08 起，
+      # 以前是「不填沿用旧值」，导致编辑清不掉旧标记）；口径见 scripts/eligibility.py
       - name: cn_usable
         label: 大陆可用（拿不准就选未确认）
         type: select
         options:
           values:
-            - { value: "", label: 未确认 }
+            - { value: "", label: 未确认（清空标记） }
             - { value: "yes", label: 可用 }
             - { value: "no", label: 不可用 }
       - name: kyc_level
@@ -991,7 +992,7 @@ content:
         type: select
         options:
           values:
-            - { value: "", label: 不改 / 未标 }
+            - { value: "", label: 清空（不标这一项） }
             - { value: none, label: 无需身份资料 }
             - { value: email, label: 邮箱注册 }
             - { value: phone, label: 手机号验证 }
@@ -1004,7 +1005,7 @@ content:
         type: select
         options:
           values:
-            - { value: "", label: 不改 / 未标 }
+            - { value: "", label: 清空（不标这一项） }
             - { value: none, label: 无居住地要求 }
             - { value: local_address, label: 需当地地址 }
             - { value: local_resident, label: 需当地居民/居留 }
@@ -1014,7 +1015,7 @@ content:
         type: select
         options:
           values:
-            - { value: "", label: 不改 / 未标 }
+            - { value: "", label: 清空（不标这一项） }
             - { value: none, label: 无需手机号 }
             - { value: any_number, label: 任意号码（含 +86） }
             - { value: local_number, label: 须当地号码 }
@@ -1024,7 +1025,7 @@ content:
         type: select
         options:
           values:
-            - { value: "", label: 不改 / 未标 }
+            - { value: "", label: 清空（不标这一项） }
             - { value: none, label: 无需入金 }
             - { value: min_deposit, label: 需入金/存款 }
             - { value: direct_deposit, label: 需工资/政府直存 }
@@ -1360,7 +1361,7 @@ content:
     path: content/settings/home-ads.yml
     fields:
       - name: ai
-        label: AI 分区广告卡（卡上标「广告」，整张卡点开就是链接，不展开、不进搜索；筛选时自动收起）
+        label: AI 分区广告卡（卡上标「广告」，整张卡点开就是链接，不展开、不进搜索；只有搜索关键词时才隐藏，筛选、换排序时照常出现）
         type: object
         list: true
         fields:
@@ -1374,7 +1375,7 @@ content:
           - { name: image, label: 图标（可选，正方形小图；不传显示标题首字）, type: image }
           - { name: banner, label: 广告图（可选，建议 640×200 即 320×100 @2x；填了整卡只显示图，最高 120px）, type: image }
       - name: crypto
-        label: 加密货币 分区广告卡（卡上标「广告」，整张卡点开就是链接，不展开、不进搜索；筛选时自动收起）
+        label: 加密货币 分区广告卡（卡上标「广告」，整张卡点开就是链接，不展开、不进搜索；只有搜索关键词时才隐藏，筛选、换排序时照常出现）
         type: object
         list: true
         fields:
@@ -1388,7 +1389,7 @@ content:
           - { name: image, label: 图标（可选，正方形小图；不传显示标题首字）, type: image }
           - { name: banner, label: 广告图（可选，建议 640×200 即 320×100 @2x；填了整卡只显示图，最高 120px）, type: image }
       - name: bank
-        label: 海外卡与汇款 分区广告卡（卡上标「广告」，整张卡点开就是链接，不展开、不进搜索；筛选时自动收起）
+        label: 海外卡与汇款 分区广告卡（卡上标「广告」，整张卡点开就是链接，不展开、不进搜索；只有搜索关键词时才隐藏，筛选、换排序时照常出现）
         type: object
         list: true
         fields:
@@ -1402,7 +1403,7 @@ content:
           - { name: image, label: 图标（可选，正方形小图；不传显示标题首字）, type: image }
           - { name: banner, label: 广告图（可选，建议 640×200 即 320×100 @2x；填了整卡只显示图，最高 120px）, type: image }
       - name: cloud
-        label: 云服务 分区广告卡（卡上标「广告」，整张卡点开就是链接，不展开、不进搜索；筛选时自动收起）
+        label: 云服务 分区广告卡（卡上标「广告」，整张卡点开就是链接，不展开、不进搜索；只有搜索关键词时才隐藏，筛选、换排序时照常出现）
         type: object
         list: true
         fields:
@@ -1416,7 +1417,7 @@ content:
           - { name: image, label: 图标（可选，正方形小图；不传显示标题首字）, type: image }
           - { name: banner, label: 广告图（可选，建议 640×200 即 320×100 @2x；填了整卡只显示图，最高 120px）, type: image }
       - name: esim
-        label: eSIM 分区广告卡（卡上标「广告」，整张卡点开就是链接，不展开、不进搜索；筛选时自动收起）
+        label: eSIM 分区广告卡（卡上标「广告」，整张卡点开就是链接，不展开、不进搜索；只有搜索关键词时才隐藏，筛选、换排序时照常出现）
         type: object
         list: true
         fields:
@@ -1430,7 +1431,7 @@ content:
           - { name: image, label: 图标（可选，正方形小图；不传显示标题首字）, type: image }
           - { name: banner, label: 广告图（可选，建议 640×200 即 320×100 @2x；填了整卡只显示图，最高 120px）, type: image }
       - name: software
-        label: 软件 分区广告卡（卡上标「广告」，整张卡点开就是链接，不展开、不进搜索；筛选时自动收起）
+        label: 软件 分区广告卡（卡上标「广告」，整张卡点开就是链接，不展开、不进搜索；只有搜索关键词时才隐藏，筛选、换排序时照常出现）
         type: object
         list: true
         fields:
