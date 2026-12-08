@@ -32,13 +32,13 @@ body_en: |
 
   ## The short answer: 37 countries, 94.2% blank
 
-  - **Who can enter**: Only 37 countries of residence: the 27 EU states plus Iceland, Liechtenstein and Norway, then Switzerland, Turkey, the USA, Monaco, Gibraltar, Guernsey and Jersey. The UK, Canada, Australia and all of Asia are absent, so residents there cannot sign up.
-  - **What you get**: 444 travel eSIMs: 250 at 1GB, 79 at 3GB, 56 at 5GB, 28 each at 10GB and 20GB, and just three 50GB cards on 24 December only. Data only, no phone number, not transferable and no cash alternative.
-  - **The odds**: Every spin has a fixed chance: 4% for 1GB, 1% for 3GB, 0.5% for 5GB, 0.2% for 10GB and 0.1% for 20GB on a normal day, with 94.2% for nothing. The final day raises all of them, and seven days of participation doubles them again.
-  - **Is ten seconds a day worth it**: At the published odds, spinning all 24 days is worth about 3.7GB in expectation, or 4.2GB with seven days of participation. 78% (82%) of players win at least once, but half of all players end with 2GB or less and only about 8–10% ever land a 10GB or larger prize. Fine as a habit, not a way to avoid buying data.
-  - **Deadlines**: Spinning stops at 12:00 German time on 24 December 2026 (19:00 in Beijing, Hong Kong and Singapore). Prizes must be assigned to a destination country by 31 January 2027 or they are forfeited; the eSIM then arrives by email within 14 days and has to be activated within 120 days of delivery.
+  - **Who can enter**: Only 37 countries of residence: the 27 EU states plus Iceland, Liechtenstein and Norway, then Switzerland, Turkey, the USA, Monaco, Gibraltar, Guernsey and Jersey. The UK, Canada, Australia and all of Asia are absent, so residents there cannot sign up. See Step 1.
+  - **What you get**: 444 travel eSIMs: 250 at 1GB, 79 at 3GB, 56 at 5GB, 28 each at 10GB and 20GB, and just three 50GB cards on 24 December only. Data only, no phone number, not transferable and no cash alternative. See Step 3.
+  - **The odds**: Every spin has a fixed chance: 4% for 1GB, 1% for 3GB, 0.5% for 5GB, 0.2% for 10GB and 0.1% for 20GB on a normal day, with 94.2% for nothing. The final day raises all of them, and seven days of participation doubles them again. See Step 3.
+  - **Is ten seconds a day worth it**: At the published odds, spinning all 24 days is worth about 3.7GB in expectation, or 4.2GB with seven days of participation. 78% (82%) of players win at least once, but half of all players end with 2GB or less and only about 8–10% ever land a 10GB or larger prize. Fine as a habit, not a way to avoid buying data. See Step 4.
+  - **Deadlines**: Spinning stops at 12:00 German time on 24 December 2026 (19:00 in Beijing, Hong Kong and Singapore). Prizes must be assigned to a destination country by 31 January 2027 or they are forfeited; the eSIM then arrives by email within 14 days and has to be activated within 120 days of delivery. See Step 5.
 
-  ## Eligibility: 37 countries of residence, none in Asia
+  ## Step 1: check you can enter
 
   Annex 1 of the terms lists 37 countries of residence, checked when you sign up and on every spin. When you choose a prize country you state your residence once; it cannot be changed afterwards, applies to every later prize on that email, and a demonstrably wrong entry can only be fixed through support.
 
@@ -51,7 +51,7 @@ body_en: |
   > [!WARNING]
   > **Most Chinese-speaking readers cannot enter**: The list is made up entirely of European countries, the USA, Turkey and a few European territories: Chinese speakers living in Germany, France, the Netherlands, Spain, Ireland, Switzerland or the USA can enter and use a prize on a trip to mainland China, Hong Kong, Japan or Singapore; readers in mainland China, Hong Kong, Taiwan, Singapore or Malaysia can only read the rules.
 
-  ## How it works: one email, one spin a day, one result
+  ## Step 2: sign up and spin once a day
 
   1. From 30 November, enter your email on the calendar page, confirm you are 18 or over and accept the terms, then click the confirmation link in the email. Participants using the POVNOMAD app count as confirmed on their account email, with no extra link.
   2. At 00:00 German time (07:00 in Beijing, Hong Kong and Singapore) a new door opens; read the day's travel tip and spin. One spin per day: spinning again the same day, even on another device, returns the same result.
@@ -61,7 +61,7 @@ body_en: |
   > [!NOTE]
   > **An unconfirmed win lasts only until 23:59**: Confirm the email before spinning where you can; if you win first, click the confirmation link straight away. After 23:59 that day the prize is forfeited and no longer counts against the day's caps.
 
-  ## The odds: six tiers, daily caps, first come first served
+  ## Step 3: the odds and the daily caps
 
   The wheel has eight equal segments and the animation is theatre: the server decides the result before the wheel turns, and segment size says nothing about the odds. Each prize below shows three figures: a normal day, 24 December, and 24 December with seven days of participation.
 
@@ -78,7 +78,7 @@ body_en: |
   > [!WARNING]
   > **The published odds ignore the daily caps**: The 444 cards are a worldwide total, and a normal day releases only 17 of them (53 on 24 December). When a tier is already gone, its figure in the odds table no longer helps you.
 
-  ## The maths: 24 days of spins, 3.7GB in expectation
+  ## Step 4: is 24 days of spinning worth it
 
   Treating the 24 days as 24 independent spins at the published odds, a normal spin is worth 0.135GB in expectation, the final day 0.57GB, and 1.14GB with seven days of participation. The daily caps are not deducted here, so these are upper bounds.
 
@@ -91,7 +91,9 @@ body_en: |
 
   In time: 24 days at ten seconds each is about four minutes for 3.7GB of travel data in expectation — roughly maps, messages and a taxi app on a short trip. Worth doing in passing, not worth rearranging a trip for, and definitely not worth extra email addresses, which count as manipulation and forfeit prizes already won.
 
-  ## After a win: redeem now or collect
+  ## Step 5: after a win, redeem or collect, then pick a country
+
+  ### Redeem now or collect
 
   A win is not an eSIM yet. By 23:59 on the day of the prize you choose: redeem it now, or collect it towards one larger eSIM.
 
@@ -103,7 +105,7 @@ body_en: |
   > [!NOTE]
   > **Collecting is smarter, if you remember it**: Four 1GB wins collected into one 4GB eSIM beat four separate 1GB ones, but the balance cannot be redeemed before noon on 24 December and vanishes if left past the end of January.
 
-  ## Choosing a country: one destination, not a global pass
+  ### Pick one destination country
 
   A prize works in one travel country from a fixed list: 57 countries for 1, 3, 5, 10 and 20GB, and 32 for 50GB. Your own country of residence can never be chosen.
 
@@ -113,7 +115,7 @@ body_en: |
   - **Validity**: 1, 3 and 5GB show their validity next to each country; 10GB lasts 15 days, or 30 in Japan, mainland China, Canada, the UAE and Mexico; 20GB and 50GB last 30 days. Every period starts with the first connection in the destination.
   - **Device**: You need an eSIM-capable phone that is not carrier-locked; the prize is data only, with no phone number.
 
-  ## The +1GB code everyone gets, and how it grows
+  ## Also: the +1GB code everyone gets
 
   Everyone who confirms an email gets a personal code whether or not they win: on a later purchase of a country eSIM of 3GB or more (or the Europe eSIM) in the POVNOMAD app it adds 1GB and 7 days of validity, and after seven participation days it becomes +3GB and 15 days.
 
@@ -145,27 +147,26 @@ body_en: |
   - **Time zones**: December is CET, seven hours behind Beijing, Hong Kong and Singapore: doors open at 07:00 local and the draw closes at 19:00 local on 24 December.
   - **Which language binds**: The German version is legally binding and the English one is a translation; both currently agree on lists and figures. The organiser is POVNOMAD (Daniel Fraidych) in Saarbrücken, Germany; Apple, Google, Meta and TikTok are not sponsors.
 
-  ## Sources
-
-  - [Advent Calendar 2026](https://povnomad.com/en/advent-calendar/): The wheel, the prize and odds table, travel-country lists, the collector card and the +1GB gift code.
-  - [Advent Calendar 2026: Terms of Participation](https://povnomad.com/en/advent-calendar-terms/): Version of 3 December 2026: the residence list in Annex 1, daily and total caps, claim and delivery deadlines, and the gift-code rules.
-
   ## Related on this site
 
   - [POVNOMAD free trial eSIM: 100MB for 7 days in 52 destinations](/en/d/povnomad-free-try-esim/): The evergreen free tier without the wheel, €0 until 31 December 2026 →
   - [Best Free eSIM Trials in 2026: What You Get and What It Costs](/en/guides/free-esim-trials/): The free data that does not depend on luck →
+  ## Sources
+
+  - [Advent Calendar 2026](https://povnomad.com/en/advent-calendar/): The wheel, the prize and odds table, travel-country lists, the collector card and the +1GB gift code.
+  - [Advent Calendar 2026: Terms of Participation](https://povnomad.com/en/advent-calendar-terms/): Version of 3 December 2026: the residence list in Annex 1, daily and total caps, claim and delivery deadlines, and the gift-code rules.
 ---
 POVNOMAD 从 12 月 1 日起每天开一扇门，转一次轮盘，奖品是 1–50GB 的旅行 eSIM，全球一共 444 张。不用买、不用绑卡，代价是每天一次点击和很高的空奖率：平日 94.2% 什么都转不到。这篇按官方条款逐条核对参与资格、六档概率、每天的上限和兑奖时间线，再算清「每天 10 秒」到底值不值。
 
 ## 先说结论：能参加的只有 37 国，平日九成四空奖
 
-- **谁能参加**：只限 37 个居住国：欧盟 27 国加冰岛、列支敦士登、挪威，再加瑞士、土耳其、美国、摩纳哥、直布罗陀、根西、泽西。英国、加拿大、澳大利亚和整个亚洲都不在名单上——住这些地方的人注册就过不了。
-- **给什么**：444 张旅行 eSIM：1GB 250 张、3GB 79 张、5GB 56 张、10GB 28 张、20GB 28 张，50GB 只有 3 张且只在 12 月 24 日。纯数据、没有号码，不能转让、不折现。
-- **中奖率**：每次转盘的概率固定：平日 1GB 4%、3GB 1%、5GB 0.5%、10GB 0.2%、20GB 0.1%，空奖 94.2%；24 日整体抬高，参与满 7 天再翻倍。
-- **每天 10 秒值不值**：按名义概率，24 天全转的期望约 3.7GB，参与满 7 天约 4.2GB；78% 的人（满 7 天 82%）至少中一次，但一半人总共不超过 2GB，中到 10GB 以上的只有约 8%–10%。顺手一转可以，指望它省下买流量的钱不现实。
-- **截止与兑奖**：2026-12-24 12:00 德国时间（北京、香港、新加坡 19:00）停转；中奖后最晚 2027-01-31 选目的地国家，逾期作废；eSIM 在选国后 14 天内邮件送达，送达后 120 天内要激活。
+- **谁能参加**：只限 37 个居住国：欧盟 27 国加冰岛、列支敦士登、挪威，再加瑞士、土耳其、美国、摩纳哥、直布罗陀、根西、泽西。英国、加拿大、澳大利亚和整个亚洲都不在名单上——住这些地方的人注册就过不了。见「第一步」。
+- **给什么**：444 张旅行 eSIM：1GB 250 张、3GB 79 张、5GB 56 张、10GB 28 张、20GB 28 张，50GB 只有 3 张且只在 12 月 24 日。纯数据、没有号码，不能转让、不折现。见「第三步」。
+- **中奖率**：每次转盘的概率固定：平日 1GB 4%、3GB 1%、5GB 0.5%、10GB 0.2%、20GB 0.1%，空奖 94.2%；24 日整体抬高，参与满 7 天再翻倍。见「第三步」。
+- **每天 10 秒值不值**：按名义概率，24 天全转的期望约 3.7GB，参与满 7 天约 4.2GB；78% 的人（满 7 天 82%）至少中一次，但一半人总共不超过 2GB，中到 10GB 以上的只有约 8%–10%。顺手一转可以，指望它省下买流量的钱不现实。见「第四步」。
+- **截止与兑奖**：2026-12-24 12:00 德国时间（北京、香港、新加坡 19:00）停转；中奖后最晚 2027-01-31 选目的地国家，逾期作废；eSIM 在选国后 14 天内邮件送达，送达后 120 天内要激活。见「第五步」。
 
-## 参与资格：37 个居住国，一个亚洲国家都没有
+## 第一步：先确认你能不能参加
 
 条款附录 1 列出 37 个居住国，报名时和每次转盘都会校验。中奖后选奖品国时还要填一次居住国，填了不能改，并适用于这个邮箱之后的所有奖品；如果填错且能被证明，只能联系客服。
 
@@ -178,7 +179,7 @@ POVNOMAD 从 12 月 1 日起每天开一扇门，转一次轮盘，奖品是 1�
 > [!WARNING]
 > **中文读者里能参加的是少数**：名单完全由欧洲国家、美国、土耳其和几个欧洲属地组成：住在德国、法国、荷兰、西班牙、爱尔兰、瑞士、美国的华人可以参加，回中国、香港、日本、新加坡旅行时都能用上奖品；住在中国内地、香港、台湾、新加坡、马来西亚的人只能看规则，转不了轮盘。
 
-## 参与方式：一个邮箱、一天一次、同日同结果
+## 第二步：报名并每天转一次
 
 1. 11 月 30 日起在活动页填邮箱报名，勾选 18 岁以上并接受条款，再点邮件里的确认链接。用 POVNOMAD App 参加的人用账号邮箱自动算已确认，不用再点。
 2. 每天 0:00（德国时间，北京、香港、新加坡 07:00）开一扇新门，读完当天的旅行小贴士就可以转轮盘。一天只有一次，同一天换设备再转还是同一个结果。
@@ -188,7 +189,7 @@ POVNOMAD 从 12 月 1 日起每天开一扇门，转一次轮盘，奖品是 1�
 > [!NOTE]
 > **没确认邮箱就中奖，奖品只保留到当天 23:59**：先确认邮箱再转最稳；万一先中了，立刻去点确认链接。过了当天 23:59 奖品作废，而且这张不再计入当天各档的上限。
 
-## 概率与上限：六档奖项、每天送完即止
+## 第三步：看懂概率与每日上限
 
 轮盘上 8 个扇区一样大，动画只是表演：结果在轮子转之前就由服务器定好，扇区大小和概率无关。下面按奖项列三列概率——平日、24 日、24 日且参与满 7 天。
 
@@ -205,7 +206,7 @@ POVNOMAD 从 12 月 1 日起每天开一扇门，转一次轮盘，奖品是 1�
 > [!WARNING]
 > **标称概率没扣每日上限**：444 张是全球总量，平日一天只有 17 张、24 日 53 张。热门时段落在已经送完的档，概率表上那一格再高也拿不到。
 
-## 算一笔账：24 天全转，期望 3.7GB
+## 第四步：算清 24 天到底值不值
 
 把 24 天当作 24 次独立转盘，按官方概率算：平日每次期望 0.135GB，24 日 0.57GB，参与满 7 天 1.14GB。这里没有扣每日上限，所以是理论上限值，实际会略低。
 
@@ -218,7 +219,9 @@ POVNOMAD 从 12 月 1 日起每天开一扇门，转一次轮盘，奖品是 1�
 
 换成时间：24 天每天 10 秒，总共约 4 分钟，期望换 3.7GB 旅行流量，大概是一趟短途旅行查地图、发消息、叫车的量。值得顺手一转，但不值得为它改行程，更不值得开多个邮箱——那会被判操纵，连已经中到的奖品一起作废。
 
-## 中奖之后：立即兑换还是攒进收藏账户
+## 第五步：中奖之后，兑换或攒着，再选目的地
+
+### 立即兑换还是存入收藏
 
 中奖不等于马上有 eSIM。当天 23:59 前决定：立即兑换，或者存进收藏账户攒着换一张大的。
 
@@ -230,7 +233,7 @@ POVNOMAD 从 12 月 1 日起每天开一扇门，转一次轮盘，奖品是 1�
 > [!NOTE]
 > **攒着更实用，但别忘在旅行之后**：四张 1GB 攒成一张 4GB，比四张各自过期有用；代价是最早也要 12 月 24 日中午才能兑换，而且 1 月底不兑就归零。
 
-## 选目的地：奖品是「某个国家」的 eSIM，不是全球通票
+### 选一个目的地国家
 
 奖品只能用于一张清单里的旅行国家：1、3、5、10、20GB 可选 57 国，50GB 只有 32 国。居住国自己永远不能选。
 
@@ -240,7 +243,7 @@ POVNOMAD 从 12 月 1 日起每天开一扇门，转一次轮盘，奖品是 1�
 - **有效期**：1、3、5GB 在选国家时显示；10GB 15 天，日本、中国内地、加拿大、阿联酋、墨西哥 30 天；20GB、50GB 30 天。都从在目的地第一次联网开始算。
 - **设备**：要一台支持 eSIM 且没有运营商锁的手机；奖品只有流量，没有电话号码。
 
-## 人人都有的 +1GB 码：不是奖品，是下次购买的加量
+## 另外：人人都有的 +1GB 码
 
 确认邮箱的人人都有一个人码，和中不中奖无关：下次在 POVNOMAD App 买 3GB 以上的国家 eSIM（或欧洲 eSIM）时，多送 1GB 和 7 天有效期；参与满 7 天，码升级成 +3GB 和 15 天。
 
@@ -272,12 +275,12 @@ POVNOMAD 从 12 月 1 日起每天开一扇门，转一次轮盘，奖品是 1�
 - **时区换算**：12 月是 CET，比北京、香港、新加坡晚 7 小时：每天 0:00 开门对应本地 07:00，12/24 12:00 截止对应本地 19:00。
 - **条款语言**：德语版有法律效力，英文版是翻译；两边的名单与数字目前一致。主办方是德国萨尔布吕肯的 POVNOMAD（Daniel Fraidych），Apple、Google、Meta、TikTok 都不是赞助方。
 
-## 来源与参考
-
-- [Advent Calendar 2026](https://povnomad.com/en/advent-calendar/)：转盘入口、奖项与中奖率表、旅行国家清单、收藏卡进度与 +1GB 礼物码。
-- [Advent Calendar 2026: Terms of Participation](https://povnomad.com/en/advent-calendar-terms/)：2026-12-03 版：居住国名单（附录 1）、每日与总量上限、兑奖与送达期限、礼物码规则。
-
 ## 站内相关
 
 - [POVNOMAD 免费试用 eSIM：100MB/7 天、52 个目的地含中国内地](/d/povnomad-free-try-esim/)：不用抽奖的常青免费档，2026-12-31 前 €0 →
 - [2026 免费 eSIM 盘点：常青免费流量怎么领、代价是什么](/guides/free-esim-trials/)：不靠运气的免费流量都在这份清单里 →
+
+## 来源与参考
+
+- [Advent Calendar 2026](https://povnomad.com/en/advent-calendar/)：转盘入口、奖项与中奖率表、旅行国家清单、收藏卡进度与 +1GB 礼物码。
+- [Advent Calendar 2026: Terms of Participation](https://povnomad.com/en/advent-calendar-terms/)：2026-12-03 版：居住国名单（附录 1）、每日与总量上限、兑奖与送达期限、礼物码规则。

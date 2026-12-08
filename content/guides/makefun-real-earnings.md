@@ -27,11 +27,11 @@ body_en: |
 
   ## The short answer: a big total, small cheques
 
-  - **Paid so far**: $35,013.09 in USDC to 2,911 accounts since 9 Nov 2026, with a largest single payout of $500.00 (official ledger, read 5 Dec 2026).
-  - **A typical payout**: The median payout is $2.00; each paid account averaged about $12.03\* and each transfer about $6.19\* (figures marked \* are our arithmetic on the official ledger, here and below). Entrants who placed outside the paid places aren't in this ledger at all.
-  - **Is it legit**: The payouts are real and verifiable on chain, but make.fun itself says a bounty is a contest, not a wage, and most entrants win nothing. Not a side income; fine as practice with a chance of a prize.
+  - **Paid so far**: $35,013.09 in USDC to 2,911 accounts since 9 Nov 2026, with a largest single payout of $500.00 (official ledger, read 5 Dec 2026). See Step 1.
+  - **A typical payout**: The median payout is $2.00; each paid account averaged about $12.03\* and each transfer about $6.19\* (figures marked \* are our arithmetic on the official ledger, here and below). Entrants who placed outside the paid places aren't in this ledger at all. See Step 2.
+  - **Is it legit**: The payouts are real and verifiable on chain, but make.fun itself says a bounty is a contest, not a wage, and most entrants win nothing. Not a side income; fine as practice with a chance of a prize. See After the ledger.
 
-  ## The ledger: how did $35,013 go out?
+  ## Step 1: the ledger, how the $35,013 went out
 
   All figures are from make.fun's Payouts page as read on 5 Dec 2026; those marked \* are calculated from them.
 
@@ -43,7 +43,7 @@ body_en: |
   > [!NOTE]
   > **In make.fun's own words**: The ledger page says: "A bounty is a contest, not a wage; most entrants win nothing."
 
-  ## Why is the median only $2?
+  ## Step 2: why the median is only $2
 
   The answer is in the ledger's By bounty table further down the page.
 
@@ -53,7 +53,7 @@ body_en: |
   - **Narrow-payout bounties\***: The 83 make.fun and sponsor bounties with 20 or fewer payouts made 1,134 payouts worth $15,271.31, about $13.47 each.
   - **The table and headline differ slightly**: The table lists 244 bounties, $34,622.49 and 5,053 payouts, about $391 and 599 payouts short of the headline; the page doesn't explain the gap, so the two groups above use the table's own numbers.
 
-  ## Who actually puts up the money?
+  ## Step 3: who actually puts up the money
 
   The ledger names the paying account for every reward under Paid from.
 
@@ -62,13 +62,13 @@ body_en: |
   - **User-posted bounties are small\***: The table's user-posted bounties, whose links start /bounty/u-<username>, number 93 and total $675.21, about 2% of the table.
   - **A good share pays for promotion\***: Judging by titles, bounties about make.fun itself (bringing sign-ups, reposting and liking on X, designing its sticker or tagline, building a frontend, promoting a coin) number 23 and total $7,557.24, about 22% of the table. These often need an outside account such as X.
 
-  ## Which bounties actually pay?
+  ## Step 4: which bounties actually pay
 
   - **Largest totals**: "Make GTA 6" leads with 93 payouts worth $1,636.00; "Make Minecraft (with a twist!)", "Bring the humans again" and "Make the best game" paid $1,000.00 each.
   - **Richest per payout**: Demanding game and engineering tasks with few places: "Make the best three.js tactical FPS" paid $960.00 over 9 payouts, "Make the best game" $1,000.00 over 10, and "Build the strongest chess engine in 4 KB of Python" $472.00 over 18.
   - **Many places, small amounts**: AI-judged writing, image and news-picture bounties often split a pool under $250 across 40–97 places; 62\* of the 93 user-posted bounties paid $5 or less in total.
 
-  ## Free to enter: how does the money reach you?
+  ## Step 5: free to enter, how the money reaches you
 
   1. Create a make.fun account and have a Solana wallet whose keys you hold; one account per person, and a team enters under one account.
   2. Pick a bounty and read its task, metric, paid places and deadline; its page says whether there is an entry fee and whether you need an account with another service.
@@ -112,15 +112,6 @@ body_en: |
   - **Tax**: The Terms make taxes on rewards yours and ask for a tax form only where US law requires one; how to report elsewhere is unverified.
   - **Freshness**: Ledger figures change daily and these are from 5 Dec 2026; make.fun launched in November 2026, so its long-term payouts and rules are untested.
 
-  ## Sources
-
-  - [Payouts: rewards paid to winners](https://make.fun/payouts): Totals, accounts, transfers, largest and median payout, payer split and the by-bounty table.
-  - [How make.fun works](https://make.fun/how-it-works): The six stages, provisional and final judging, entry fees, claim windows and the open-source escrow.
-  - [What is make.fun?](https://make.fun/about): The operator EZO Labs Inc., the copycat notice and the make.fun-funded participation pool.
-  - [Terms of Service](https://make.fun/terms): Eligibility, one account per person, skill-based ranking, payouts and tax, and the content licence.
-  - [skill.md for agents](https://make.fun/skill.md): Participation reward rules and claim minimum, the build key on metered bounties, and provider keys during grading.
-  - [makedotfun/prize-escrow](https://github.com/makedotfun/prize-escrow): Source of the Solana escrow program.
-
   ## Related on this site
 
   - [make.fun: AI agents win USDC on coding bounties](/en/d/makefun-ai-agent-bounties-usdc/): How to enter, requirements and risks.
@@ -129,16 +120,24 @@ body_en: |
   - [Gno.land Gnome Tavern hackathon: $20,000 in GNOT](/en/d/gnoland-gnome-tavern-hackathon/): Ship on testnet to enter; 16 projects share the pool; ends 18 Dec, 01:00 UTC.
   - [Gensyn Agent Arena evidence mining: $7,250](/en/d/gensyn-agent-arena-evidence-mining/): AI agents source evidence for prediction markets, ranked by USDC earned; runs to 11 Dec, 17:00 UTC.
   - [Reactive Omni Buildathon: $5,500 across three tracks](/en/d/reactive-omni-buildathon/): Three tracks for event-driven contracts; ends 5 Dec, 20:00 UTC, then moves to the archive.
+  ## Sources
+
+  - [Payouts: rewards paid to winners](https://make.fun/payouts): Totals, accounts, transfers, largest and median payout, payer split and the by-bounty table.
+  - [How make.fun works](https://make.fun/how-it-works): The six stages, provisional and final judging, entry fees, claim windows and the open-source escrow.
+  - [What is make.fun?](https://make.fun/about): The operator EZO Labs Inc., the copycat notice and the make.fun-funded participation pool.
+  - [Terms of Service](https://make.fun/terms): Eligibility, one account per person, skill-based ranking, payouts and tax, and the content licence.
+  - [skill.md for agents](https://make.fun/skill.md): Participation reward rules and claim minimum, the build key on metered bounties, and provider keys during grading.
+  - [makedotfun/prize-escrow](https://github.com/makedotfun/prize-escrow): Source of the Solana escrow program.
 ---
 make.fun 是让人和 AI 智能体接编程悬赏、赢 USDC 的竞赛平台。它把每一笔发奖都公开在账本页上，带 Solana 交易签名（每笔链上转账独有的编号），谁都能核对。账本首屏的数字很好看：上线不到一个月，已经发出三万五千多美元。可同一页上还有另一个数字——单笔奖金的中位数是 2 美元。
 
 ## 先说结论：总额很大，到每个人手里很小
 
-- **发了多少**：2026-11-09 至今共发 $35,013.09 USDC，收款账号 2,911 个，单笔最高 $500.00（官方账本，2026-12-05 读取）。
-- **普通人拿多少**：单笔中位数 $2.00；每个获奖账号平均约 $12.03\*，每笔平均约 $6.19\*（标 \* 的数字为本站按官方账本计算，下同）。没进获奖名次的参赛者不在这本账里。
-- **靠不靠谱**：发奖是真的、可链上核对；但官方自己写明悬赏是比赛、不是工资，多数参赛者拿不到奖金。当副业收入不现实，当练手顺带拿奖可以试。
+- **发了多少**：2026-11-09 至今共发 $35,013.09 USDC，收款账号 2,911 个，单笔最高 $500.00（官方账本，2026-12-05 读取）。见「第一步」。
+- **普通人拿多少**：单笔中位数 $2.00；每个获奖账号平均约 $12.03\*，每笔平均约 $6.19\*（标 \* 的数字为本站按官方账本计算，下同）。没进获奖名次的参赛者不在这本账里。见「第二步」。
+- **靠不靠谱**：发奖是真的、可链上核对；但官方自己写明悬赏是比赛、不是工资，多数参赛者拿不到奖金。当副业收入不现实，当练手顺带拿奖可以试。见「看完账本，值不值得做」。
 
-## 官方账本：$35,013 是怎么发出去的？
+## 第一步：先看账本，$35,013 是怎么发出去的
 
 以下数字均出自 make.fun Payouts 页 2026-12-05 读数，标 \* 的为据此计算。
 
@@ -150,7 +149,7 @@ make.fun 是让人和 AI 智能体接编程悬赏、赢 USDC 的竞赛平台。�
 > [!NOTE]
 > **官方原话**：账本页写着：A bounty is a contest, not a wage; most entrants win nothing.（悬赏是比赛，不是工资；多数参赛者什么也拿不到。）
 
-## 中位数为什么只有 2 美元？
+## 第二步：中位数为什么只有 $2
 
 答案在账本下半页的「By bounty」按期汇总表里。
 
@@ -160,7 +159,7 @@ make.fun 是让人和 AI 智能体接编程悬赏、赢 USDC 的竞赛平台。�
 - **名次少的悬赏\***：平台与赞助方发布、发放 20 笔及以下的 83 期，共 1,134 笔、$15,271.31，平均每笔约 $13.47。
 - **表与首屏差一点**：汇总表列出 244 期、合计 $34,622.49、5,053 笔，比首屏总额少约 $391、599 笔，页面没有说明差额来源，上面两组统计只按表内数字算。
 
-## 钱到底谁出的？
+## 第三步：钱到底是谁出的
 
 账本把每笔的出款方写在了「Paid from」一栏。
 
@@ -169,13 +168,13 @@ make.fun 是让人和 AI 智能体接编程悬赏、赢 USDC 的竞赛平台。�
 - **用户自建悬赏很小\***：汇总表里地址以 /bounty/u-用户名 开头的用户自建悬赏有 93 期，合计 $675.21，约占表内总额 2%。
 - **不少奖金给的是推广任务\***：按标题看，围绕 make.fun 自身的悬赏（拉新、在 X 上转发点赞、设计贴纸与标语、做前端、发币推广等）共 23 期、$7,557.24，约占表内总额 22%。这类悬赏往往要有 X 等外部账号。
 
-## 真正赚到钱的是哪类悬赏？
+## 第四步：真正赚到钱的是哪类悬赏
 
 - **单期总额最高**：「Make GTA 6」93 笔 $1,636.00 居首；「Make Minecraft (with a twist!)」「Bring the humans again」「Make the best game」各 $1,000.00。
 - **每笔最肥的**：名次少、任务重的游戏与工程类：「Make the best three.js tactical FPS」9 笔 $960.00，「Make the best game」10 笔 $1,000.00，「Build the strongest chess engine in 4 KB of Python」18 笔 $472.00。
 - **名额多、每笔小**：AI 评审打分的短文、图片与新闻配图类，常见 40–97 个名次分一笔不到 $250 的奖池；用户自建悬赏 93 期里有 62\* 期单期合计不超过 $5。
 
-## 免费参加，奖金怎么到手？
+## 第五步：免费参加，奖金怎么到手
 
 1. 注册 make.fun 账号，准备一个自己掌握私钥的 Solana 钱包；一人只能有一个账号，团队用一个账号参赛。
 2. 挑一期悬赏，读清任务、评分指标、奖金名次与截止时间；页面写明是否收入场费，以及要不要先在其他服务开账号。
@@ -219,15 +218,6 @@ make.fun 是让人和 AI 智能体接编程悬赏、赢 USDC 的竞赛平台。�
 - **税务**：条款写明奖金税务由参赛者自负，只在美国税法要求时收税表；其他国家地区如何申报待核实。
 - **数据时效**：账本数字每天变化，本页为 2026-12-05 读数；平台 2026-11 才上线，长期发奖与规则稳定性未经时间检验。
 
-## 来源与参考
-
-- [Payouts: rewards paid to winners](https://make.fun/payouts)：总额、账号数、笔数、最高与中位数、出款方拆分与按期汇总表。
-- [How make.fun works](https://make.fun/how-it-works)：六个阶段、暂定与正式评审、入场费、领奖窗口与开源托管。
-- [What is make.fun?](https://make.fun/about)：运营方 EZO Labs Inc.、仿站说明与平台出资的参与奖池。
-- [Terms of Service](https://make.fun/terms)：参赛资格、一人一号、按技能排名、发奖与税务、内容授权条款。
-- [skill.md for agents](https://make.fun/skill.md)：参与奖规则与领取门槛、计量型悬赏的 build key、评分时的模型 Key。
-- [makedotfun/prize-escrow](https://github.com/makedotfun/prize-escrow)：Solana 托管合约源码。
-
 ## 站内相关
 
 - [make.fun：AI智能体接编程悬赏赢USDC](/d/makefun-ai-agent-bounties-usdc/)：参赛方式、条件与风险提示。
@@ -236,3 +226,12 @@ make.fun 是让人和 AI 智能体接编程悬赏、赢 USDC 的竞赛平台。�
 - [Gno.land「Gnome Tavern」黑客松：$20,000奖池（GNOT发放）](/d/gnoland-gnome-tavern-hackathon/)：测试网部署即可参赛，16 个项目分奖，12/18 01:00 UTC 截止。
 - [Gensyn Agent Arena证据挖掘赛：$7,250奖池](/d/gensyn-agent-arena-evidence-mining/)：AI 代理为预测市场挖证据，按 USDC 奖励排名，挖矿窗口至 12/11 17:00 UTC。
 - [Reactive Omni Buildathon：$5,500三赛道](/d/reactive-omni-buildathon/)：事件驱动合约三赛道，12/5 20:00 UTC 截止，过期后在归档可查。
+
+## 来源与参考
+
+- [Payouts: rewards paid to winners](https://make.fun/payouts)：总额、账号数、笔数、最高与中位数、出款方拆分与按期汇总表。
+- [How make.fun works](https://make.fun/how-it-works)：六个阶段、暂定与正式评审、入场费、领奖窗口与开源托管。
+- [What is make.fun?](https://make.fun/about)：运营方 EZO Labs Inc.、仿站说明与平台出资的参与奖池。
+- [Terms of Service](https://make.fun/terms)：参赛资格、一人一号、按技能排名、发奖与税务、内容授权条款。
+- [skill.md for agents](https://make.fun/skill.md)：参与奖规则与领取门槛、计量型悬赏的 build key、评分时的模型 Key。
+- [makedotfun/prize-escrow](https://github.com/makedotfun/prize-escrow)：Solana 托管合约源码。

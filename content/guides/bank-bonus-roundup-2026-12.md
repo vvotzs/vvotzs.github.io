@@ -64,7 +64,14 @@ kicker_en: "MONTHLY ROUNDUP"
 body_en: |
   This roundup lists the overseas bank account and credit card sign-up bonuses on this site that are still live, grouped by region. Every entry was re-checked against its official page on December 5, 2026 for the bonus, the threshold, the time limit and the deadline; offers whose official page failed to load or had been pulled are left out. Cash bonuses are ranked by bonus divided by threshold, points and miles are listed on their own without converting them to dollars, and card annual fees are listed separately.
 
-  ## Before you start
+  ## The short answer: pick by return, but check you are a new customer first
+
+  - **Entry-level checking leads on return**: Wells Fargo ($500 on $1,000), Netspend ($200 on $400), Chase ($400 on $1,000), Citizens and Regions ($400 on $1,000 each) — a few hundred to a thousand dollars of direct deposit for $200–$500. See Step 2.
+  - **In the UK, look at switch bonuses**: Nationwide £175 on £1,000, NatWest and RBS around £200, Santander £240, all requiring a real account switch. See Step 5.
+  - **Big deposit offers pay less per dollar**: HSBC Premier, Clear Street and Schwab are large but need far more, plus lock-up time and opportunity cost. See Step 2.
+  - **Check deadlines first if time is short**: a batch ends between 7 and 11 December, with Santander and HSBC Premier on 9 and 10 December. See Step 3 and Ending before the month is out.
+
+  ## Step 1: new-customer rules, direct deposit and timing
 
   - **Who counts as new**: Look-back periods vary by bank: commonly no account of the same type and no similar bonus in the past 6 to 24 months, and some use a fixed date (NatWest and RBS look at May 6, 2026). Confirm you qualify before you apply.
   - **Timing**: Most deadlines are the last day to open or apply; the qualifying window of 60 to 120 days follows, and payment can take another one to three months. Deposits, pay-ins and spending must land inside their own windows.
@@ -72,7 +79,7 @@ body_en: |
   - **Two-player mode**: Referral bonuses often pay both sides; two people who each qualify as new can open in turn and refer each other, turning one bonus into two.
   - **Residency and tax**: Almost all offers are for local residents with a local tax number, address and phone number; bonuses are usually taxable income.
 
-  ## Overview 1: ranked by return
+  ## Step 2: ranked by return
 
   Return = cash value of the bonus divided by the deposit, direct deposit or spend it requires; for tiered offers the tier with the best return is used, and ties are ordered by bonus size. Each currency is computed on its own with no FX conversion; random rewards, offers with no dollar threshold and points offers are not in this list.
 
@@ -110,7 +117,7 @@ body_en: |
   - **32. Raisin UK referral**: £100 ÷ £10,000 = 1% (United Kingdom; no end date published)
   - **33. Charles Schwab referral offer**: $100 ÷ $25,000 ($100 tier) = 0.4% (United States; no end date published)
 
-  ## Overview 2: ranked by deadline
+  ## Step 3: ranked by deadline
 
   Entries with a published deadline, soonest first; offers with no published end date come last and can be withdrawn at any time.
 
@@ -142,20 +149,24 @@ body_en: |
   - **Dec 31, 2027**: Netspend Debit Account (United States)
   - **No end date published**: Chase Total Checking, Alliant checking via Rakuten, Columbia Bank business checking, Charles Schwab referral offer, Citi Strata Elite card, Westpac Altitude Qantas Black, Nationwide switch offer, NatWest switch offer, RBS switch offer, Barclays switch offer, HSBC Bank Account switch offer, Tide business referral, Currensea referral, Chase UK referral, Wealthify referral, Fidelity UK referral, OakNorth referral, Raisin UK referral, InvestEngine referral, Robinhood UK free stock, Freetrade free share, mBank eKonto (Poland), Trust Bank referral (Singapore)
 
-  ## Points and miles (not converted to cash)
+  ## Step 4: points, miles and annual fees
+
+  ### Points and miles (not converted to cash)
 
   - **Citi Strata Elite (US)**: 75,000 ThankYou points for $6,000 in purchases in the first 3 months
   - **Virgin Red Rewards Mastercard (US)**: 75,000 Virgin Points for $4,000 in purchases within 90 days (apply December 1 to 7)
   - **Westpac Altitude Qantas Black (Australia)**: 90,000 Qantas Points and 50 Status Credits for A$9,000 within 90 days of approval; another 60,000 points for A$9,000 in year two
 
-  ## Card annual fees
+  ### Card annual fees
 
   - **Citi Strata Elite**: $595 (Citigold $145 yearly credit; Private Client $595 first-year credit)
   - **Westpac Altitude Qantas Black**: A$295 plus a A$155 Qantas Rewards fee (A$200 first-year card fee for existing customers)
   - **Virgin Red Rewards Mastercard**: $99
   - **Apple Card**: $0
 
-  ## United States
+  ## Step 5: check each region
+
+  ### United States
 
   - **Wells Fargo Everyday Checking**: $500 bonus; $1,000+ in qualifying direct deposits within 90 days of opening; the offer code is applied automatically when you apply online from the offer page; new checking customers only; $15 monthly fee, waivable with a $1,500 minimum daily balance among other options; ends January 12, 2027.
   - **Netspend Debit Account**: $200 credit; $400 in direct deposits within 60 days, and keep direct deposit active through day 90; ACH transfers, P2P and tax refunds do not count; open, register and pass identity verification between May 1, 2026 and December 31, 2027; no credit check, no minimum balance.
@@ -205,13 +216,13 @@ body_en: |
   - [Citi Strata Elite card: entry details](/d/citi-strata-elite-75k-rakuten-300/)
   - [Virgin Red Rewards Mastercard: entry details](/d/virgin-red-rewards-mastercard-75k/)
 
-  ## Canada
+  ### Canada
 
   - **Scotiabank Ultimate / Preferred Package**: Up to C$1,000: open an eligible chequing account between October 30, 2026 and March 4, 2027, set up a recurring direct deposit (payroll or pension) within 60 days that recurs for at least 4 months, and complete one listed action within 60 days (such as a C$50+ pre-authorized payment) for C$700; open your first RRSP, TFSA or FHSA within 60 days for C$200; get approved for an eligible credit card within 60 days for C$100. The deposit has no dollar threshold, so it is not ranked.
 
   - [Scotiabank Ultimate / Preferred Package: entry details](/d/scotiabank-cash-bonus-bundle-1000/)
 
-  ## Australia
+  ### Australia
 
   - **Westpac Altitude Qantas Black**: 90,000 Qantas Points and 50 Status Credits for A$9,000+ in eligible purchases within 90 days of approval; another 60,000 points for A$9,000+ within 90 days of the card anniversary in year two; A$295 annual fee plus a A$155 Qantas Rewards fee, with a A$200 first-year card fee for existing Westpac customers who sign in to apply; not for anyone who held a Westpac credit card in the last 24 months.
   - **Trading 212 Australia invite**: Runs from November 18 to December 8, 2026, 23:59 AEST; open an Invest account through a referral link or Referral ID and invest at least A$100 within 10 calendar days; you and your friend each get random free shares worth A$20 to A$200 (may be fractional); you must not have received any previous Trading 212 promotion. The reward is random, so it is not ranked.
@@ -219,7 +230,7 @@ body_en: |
   - [Westpac Altitude Qantas Black: entry details](/d/westpac-altitude-qantas-black-90k/)
   - [Trading 212 Australia invite: entry details](/d/trading212-au-bonus-shares/)
 
-  ## United Kingdom
+  ### United Kingdom
 
   - **Nationwide switch offer**: £175; switch to FlexDirect, FlexAccount or FlexPlus, complete a full switch within 28 days (at least 2 Direct Debits, old account closed), pay in £1,000 and make one debit card payment within 31 days; paid within 10 days of qualifying; it must be your first Nationwide switch reward.
   - **NatWest switch offer**: £200; open a Select or Reward account and switch using the Current Account Switch Service, pay in £1,250 within 60 days (each payment kept for 24 hours) and log in to the app; paid within 30 days; not for anyone who held a NatWest current account on May 6, 2026; no Direct Debits required.
@@ -257,7 +268,7 @@ body_en: |
   - [Robinhood UK free stock: entry details](/d/robinhood-uk-free-stock/)
   - [Freetrade free share: entry details](/d/freetrade-free-share-10-100/)
 
-  ## Other regions
+  ### Other regions
 
   - **Mobile Octopus welcome offer (Hong Kong)**: From November 5, 2026 to January 3, 2027, new customers who add or transfer an Octopus to a mobile wallet (iPhone or Apple Watch, Android, Samsung Pay, Huawei Wallet and others), make one transaction of HK$100+ and register for the promotion get HK$150 in stored value.
   - **Chong Hing Bank remote account opening (Hong Kong)**: Through December 31, 2026, new customers aged 18 to 40 who open an account remotely in the app with the promo code and place a first 3-month HKD, USD or AUD time deposit get HK$500 cash or a Pacific Coffee e-voucher; quota limited. Check the official terms for the minimum deposit; not ranked.
@@ -315,7 +326,7 @@ body_en: |
   - **How often is the list checked?**: Every entry was checked against its official page on 5 December 2026, and offers whose pages were down or withdrawn were left out. A separate section covers month-end deadlines and new entries, so re-check the official page before applying.
   - **What counts as a new customer and a direct deposit?**: It varies: most banks want no account with them in the past 12–24 months, and a direct deposit usually means salary, government or pension payments. Read the official terms for both definitions before opening.
 
-  ## Bottom line and caveats
+  ## Caveats and open questions
 
   On return alone, low-threshold US checking accounts (Wells Fargo, Netspend, Chase, Citizens, Regions) lead, paying $200 to $500 for a few hundred to a thousand dollars of payroll deposits; UK switch offers mostly pay £175 to £300 for a £1,000 to £2,000 pay-in. Large-balance offers (HSBC Premier, Clear Street, Schwab) return far less and carry lock-up periods and opportunity cost.
 
@@ -375,7 +386,14 @@ body_en: |
 ---
 本篇把本站在效的海外开户、办卡奖励按地区汇总：每条都在 2026 年 12 月 5 日对照官方页面重新核过奖励、门槛、期限与截止日，官方页面打不开或已撤下的没有写进来。现金奖励按「奖励 ÷ 门槛」算回报比，积分与里程不折现、单独列表，信用卡年费另列。
 
-## 先看这几条
+## 先说结论：按回报比挑，先确认自己算不算新客
+
+- **回报比最高的是入门级支票账户**：Wells Fargo（$500 ÷ $1,000）、Netspend（$200 ÷ $400）、Chase（$400 ÷ $1,000）、Citizens 与 Regions（各 $400 ÷ $1,000），几百到一千美元的直存就能拿 $200–$500。见「第二步」。
+- **英国看转户奖**：Nationwide £175 ÷ £1,000、NatWest 与 RBS £200 级、Santander £240，都要真的把账户转过去。见「第五步」。
+- **大额存款类回报比低**：HSBC Premier、Clear Street、Schwab 金额大但门槛更高，还要算锁定期与机会成本。见「第二步」。
+- **临期先看截止**：本月 12 月 7–11 日有一批截止，Santander 与 HSBC Premier 分别到 12-09 与 12-10。见「第三步」「月底前截止」。
+
+## 第一步：先搞懂新客、直存与时间差
 
 - **新客定义**：每家银行对「新客」的回看期不同：常见是 6–24 个月内没持有过该行同类账户、没领过同类奖励，个别以某个固定日期为准（如 NatWest、RBS 看 2026-05-06 当天）。先查清自己是否合格再开户。
 - **时间安排**：截止日多指「开户或申请」的最后一天，之后还有 60–120 天的达标期，奖励到账再晚 1–3 个月。直存、入金、消费都要落在各自的窗口里。
@@ -383,7 +401,7 @@ body_en: |
 - **双人模式**：推荐类奖励往往双方各得一份；两个人各自开户再互相推荐，能把一份奖励变成两份，但要求每人都满足新客条件。
 - **区服与税务**：绝大多数奖励限当地居民，需要当地税号、地址和手机号；奖励通常计入应税收入。
 
-## 总览一：按回报比排序
+## 第二步：按回报比排序
 
 回报比 = 奖励现金价值 ÷ 需要的存款、直存或消费金额，多档奖励取回报比最高的那一档；同一回报比按奖励金额排列。各币种分别计算，不做汇率换算；随机奖励、没有金额门槛的、积分类不进这份总览。
 
@@ -421,7 +439,7 @@ body_en: |
 - **32. Raisin UK 推荐**：£100 ÷ £10,000 = 1%（英国；未写截止日）
 - **33. Charles Schwab 推荐开户**：$100 ÷ $25,000（$100 档） = 0.4%（美国；未写截止日）
 
-## 总览二：按截止日排序
+## 第三步：按截止日排序
 
 有明确截止日的条目从近到远排列；官方没写截止日的放在最后，这类优惠可能随时撤下。
 
@@ -453,20 +471,24 @@ body_en: |
 - **2027-12-31**：Netspend Debit Account（美国）
 - **未写截止日**：Chase Total Checking、Alliant 支票账户（经 Rakuten 开户）、Columbia Bank 商业支票账户、Charles Schwab 推荐开户、Citi Strata Elite 信用卡、Westpac Altitude Qantas Black、Nationwide 转户奖、NatWest 转户奖、RBS 转户奖、Barclays 转户奖、HSBC Bank Account 转户奖、Tide 企业账户推荐奖、Currensea 旅行借记卡推荐、Chase UK 推荐开户、Wealthify 推荐投资、Fidelity UK 推荐开户、OakNorth 推荐储蓄、Raisin UK 推荐、InvestEngine 推荐、Robinhood UK 新客送股、Freetrade 推荐送股、mBank eKonto（波兰）、Trust Bank 推荐开户（新加坡）
 
-## 积分与里程类（不折现）
+## 第四步：先分开积分里程与年费
+
+### 积分与里程类（不折现）
 
 - **Citi Strata Elite（美国）**：75,000 ThankYou 积分，开卡 3 个月内消费 $6,000
 - **Virgin Red Rewards Mastercard（美国）**：75,000 Virgin Points，开卡 90 天内消费 $4,000（12-01 至 12-07 申请）
 - **Westpac Altitude Qantas Black（澳大利亚）**：90,000 Qantas 积分 + 50 状态分，获批 90 天内消费 A$9,000；第二年再消费 A$9,000 另得 60,000 分
 
-## 信用卡年费
+### 信用卡年费
 
 - **Citi Strata Elite**：$595（Citigold 每年 $145 抵免；Private Client 首年 $595 抵免）
 - **Westpac Altitude Qantas Black**：A$295 + A$155 Qantas Rewards 计划年费（现有客户首年卡费 A$200）
 - **Virgin Red Rewards Mastercard**：$99
 - **Apple Card**：$0
 
-## 美国
+## 第五步：按地区逐条核对
+
+### 美国
 
 - **Wells Fargo Everyday Checking**：奖励 $500；开户后 90 天内累计 $1,000 合格直存（direct deposit）；从官方活动页线上开户会自动带上优惠码；仅限新支票客户；账户月费 $15，可用每日最低余额 $1,500 等方式免除；2027-01-12 截止。
 - **Netspend Debit Account**：奖励 $200；60 天内工资等直存累计 $400，并保持直存到第 90 天；ACH 转账、P2P 与退税不算；须在 2026-05-01 至 2027-12-31 期间开户、注册并通过身份验证；无信用查询、无最低余额。
@@ -516,13 +538,13 @@ body_en: |
 - [Citi Strata Elite 信用卡：条目详情](/d/citi-strata-elite-75k-rakuten-300/)
 - [Virgin Red Rewards Mastercard：条目详情](/d/virgin-red-rewards-mastercard-75k/)
 
-## 加拿大
+### 加拿大
 
 - **Scotiabank Ultimate / Preferred Package**：最高 C$1,000：2026-10-30 至 2027-03-04 新开合格支票账户，开户 60 天内设好经常性直存（工资或退休金）并连续至少 4 个月，再在 60 天内完成一项指定动作（如一笔 C$50 以上预授权扣款），得 C$700；60 天内首次开 RRSP、TFSA 或 FHSA 加 C$200；60 天内申请并获批合格信用卡加 C$100。直存没有金额门槛，不列入回报比排序。
 
 - [Scotiabank Ultimate / Preferred Package：条目详情](/d/scotiabank-cash-bonus-bundle-1000/)
 
-## 澳大利亚
+### 澳大利亚
 
 - **Westpac Altitude Qantas Black**：新卡获批后 90 天内合格消费 A$9,000 以上，得 90,000 Qantas 积分 + 50 状态分；第二年卡周年后 90 天内再消费 A$9,000，另得 60,000 分；年费 A$295，另收 A$155 Qantas Rewards 计划年费，现有 Westpac 客户登录申请首年卡费 A$200；过去 24 个月持有过 Westpac 信用卡的不符。
 - **Trading 212 澳洲邀请开户**：活动 2026-11-18 至 12-08 23:59（AEST）；用邀请链接或 Referral ID 开 Invest 账户，开户 10 个自然日内入金并投资至少 A$100，双方各得随机 A$20–A$200 免费股票（可为碎股）；从未领过任何 Trading 212 促销奖励才合格。奖励随机，不列入回报比排序。
@@ -530,7 +552,7 @@ body_en: |
 - [Westpac Altitude Qantas Black：条目详情](/d/westpac-altitude-qantas-black-90k/)
 - [Trading 212 澳洲邀请开户：条目详情](/d/trading212-au-bonus-shares/)
 
-## 英国
+### 英国
 
 - **Nationwide 转户奖**：奖励 £175；转入 FlexDirect、FlexAccount 或 FlexPlus，28 天内完成整户转移（至少带 2 个直扣并关闭旧户），31 天内存入 £1,000 并用借记卡消费一笔；达标后 10 天内到账；须是第一次拿 Nationwide 转户奖。
 - **NatWest 转户奖**：奖励 £200；开 Select 或 Reward 账户并用 CASS 转户，转户后 60 天内存入 £1,250（每笔留 24 小时）并登录 App，达标后 30 天内发放；2026-05-06 当天持有 NatWest 活期账户的不符；不要求直扣。
@@ -568,7 +590,7 @@ body_en: |
 - [Robinhood UK 新客送股：条目详情](/d/robinhood-uk-free-stock/)
 - [Freetrade 推荐送股：条目详情](/d/freetrade-free-share-10-100/)
 
-## 其他地区
+### 其他地区
 
 - **手机八达通新客迎新（香港）**：2026-11-05 至 2027-01-03，新客户加入或把实体八达通转到手机八达通（iPhone/Apple Watch、Android、Samsung Pay、华为钱包等），完成一笔 HK$100 以上交易并登记活动，得 HK$150 增值额。
 - **创兴银行遥距开户（香港）**：至 2026-12-31，18–40 岁全新客户经 App「遥距开户」并在开户时输入指定优惠码，开立首笔 3 个月港元/美元/澳元定期存款，可得 HK$500 现金回赠或太平洋咖啡电子礼券；名额有限。定存最低金额请以官方条款为准，不列入回报比排序。
@@ -626,7 +648,7 @@ body_en: |
 - **多久核对一次**：本篇在 2026 年 12 月 5 日逐条对照过官方页面，官方页打不开或已撤下的没有写进来；月底前临期与新上榜的另有两节，开户前再看一眼官方页。
 - **新客定义和直存怎么算**：各家不同，多数要求过去 12–24 个月没持有过该行账户，直存通常指工资、政府或养老金入账；开户前先看清官方条款里的两个定义。
 
-## 结论与提醒
+## 提醒与待核实
 
 只看回报比，门槛低的美国支票账户（Wells Fargo、NetSpend、Chase、Citizens、Regions）最划算，几百到一千美元的工资直存就能拿 $200–$500；英国转户奖普遍是存 £1,000–£2,000 拿 £175–£300。大额存款类（HSBC Premier、Clear Street、Schwab）回报比低，还要算上锁定期和机会成本。
 
