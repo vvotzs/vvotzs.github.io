@@ -32,14 +32,13 @@
       over: '识别到 {n} 条，每次最多生成 {max} 条：清单照列全部，本次只生成前 {max} 条。',
       generated: '已生成 {n} 条（编号 QR_01 起，与上面清单的行号一致）。',
       no_rows: '清单是空的，先识别或手动填一条。',
+      no_rows_plain: '清单是空的，先贴入内容或手动填一行。',
+      bulk_plain: '每行一条内容（空行自动跳过）',
+      list_tip_plain: '清单可以直接改：内容和底注文字都能动；删掉不要的行再生成。',
       no_addr: '清单里的码还没有 SM-DP+ 地址，补上地址再生成。',
       no_addr_n: '有 {n} 条缺 SM-DP+ 地址，没有生成。',
       zip_none: '还没有生成的二维码，先生成再打包下载。',
       downloading: '正在打包 {n} 张 PNG…',
-      pasted: '已从剪贴板贴入，点「生成二维码」即可。',
-      pasted_many: '剪贴板里有 {n} 条，已切到批量模式并识别好了。',
-      paste_empty: '剪贴板里没有找到可用的内容，手动粘贴到下面也行。',
-      paste_denied: '浏览器不让直接读剪贴板：在下面的输入框里长按，选「粘贴」即可。',
       copied: '已复制。',
       copy_fail: '复制没成功，手动选中文字复制吧。',
       saved: '图片已保存。',
@@ -67,14 +66,13 @@
       over: '{n} found, but each run makes at most {max}: all are listed, the first {max} are generated.',
       generated: '{n} generated, numbered QR_01 upwards to match the list above.',
       no_rows: 'The list is empty: detect again or add a row by hand.',
+      no_rows_plain: 'The list is empty: paste the lines or add one by hand.',
+      bulk_plain: 'One item per line (blank lines are skipped)',
+      list_tip_plain: 'Edit anything here: the text and caption. Delete the rows you do not need, then generate.',
       no_addr: 'Those codes have no SM-DP+ address yet: fill it in, then generate.',
       no_addr_n: '{n} rows have no SM-DP+ address and were skipped.',
       zip_none: 'Nothing generated yet. Generate the codes first.',
       downloading: 'Packing {n} PNGs…',
-      pasted: 'Pasted from the clipboard. Press the button.',
-      pasted_many: '{n} found in the clipboard: switched to batch and listed them.',
-      paste_empty: 'Nothing usable in the clipboard. Paste it into the box below instead.',
-      paste_denied: 'This browser will not let the page read the clipboard: long-press the field and choose Paste.',
       copied: 'Copied.',
       copy_fail: 'Copying failed: select the text and copy it by hand.',
       saved: 'Image save started.',
@@ -427,7 +425,7 @@
     var made = [];
     var outEl = q('[data-out]', root);
     var emode = 'esim';
-    root.setAttribute('data-eq-mode', emode);   // 首屏就把状态写明（点击代理只认 .esimqr-mode[data-emode]）
+    var bulkTimer = null;
 
     function say(text, isErr) {
       var el = q('.esimqr-pane:not([hidden]) [data-msg]', root) || q('[data-msg]', root);
@@ -438,13 +436,13 @@
     function payloadOf(item) {
       return item.mode === 'plain' ? item.text : 'LPA:1$' + item.addr + '$' + item.code;
     }
-
     function setMode(mode) {
-      emode = mode === 'plain' ? 'plain' : 'esim';
-      // 状态写在 data-eq-mode 上：绝不能再叫 data-emode，否则根元素自己会命中
-      // 点击代理里的 closest('[data-emode]')，把工具块内所有点击当成模式切换吞掉
-      // （2026-12-08 站长报的「普通→eSIM 点不了批量 / 生成没反应」就是这个）。
-      root.setAttribute('data-eq-mode', emode);
+      var next = mode === 'plain' ? 'plain' : 'esim';
+      if (next === emode) return;   // 点当前已选模式：什么都不做（不再把结果清一遍）
+      emode = next;
+      // 状态只放在 emode 这个变量里（2026-12-08 Hark 复核 + 站长拍板）：
+      // 根元素上不再写任何模式属性——之前写 data-emode 会让点击代理的 closest() 命中根元素，
+      // 把工具块内所有点击当成模式切换吞掉（站长报的「普通→eSIM 点不了批量」就是这个）。
       qa('.esimqr-mode[data-emode]', root).forEach(function (b) {
         var on = b.getAttribute('data-emode') === emode;
         b.classList.toggle('is-on', on);
@@ -455,26 +453,46 @@
       });
       var bulk = field(root, 'bulk');
       if (bulk) bulk.setAttribute('placeholder', emode === 'plain'
-        ? (langOf(root) === 'en' ? 'https://bricksub.com/\nAny text, one item per line' : 'https://bricksub.com/\n任意文字，一行一条')
-        : (langOf(root) === 'en'
-          ? 'Chat logs, emails, a dozen codes in a row all work, e.g.:\nLPA:1$dp.esimdigi.com$029LV-4THJ9-RFA21-D927R'
-          : '聊天记录、邮件、十几条混排都行，例如：\nLPA:1$dp.esimdigi.com$029LV-4THJ9-RFA21-D927R'));
+        ? (langOf(root) === 'en' ? 'Paste or type the text or link, one per line' : '粘贴或输入文字/链接，一行一条')
+        : (langOf(root) === 'en' ? 'Paste the whole message from your seller here' : '把商家发来的文字整段粘贴到这里'));
+      // 文案跟着模式走：普通模式下整块不出现「激活码 / 识别 / 地址 / SM-DP+」字样（2026-12-08 站长）
+      var lbls = {
+        bulk: emode === 'plain' ? 'bulk_plain' : 'bulk',
+        list_tip: emode === 'plain' ? 'list_tip_plain' : 'list_tip'
+      };
+      Object.keys(lbls).forEach(function (k) {
+        qa('[data-lbl="' + k + '"]', root).forEach(function (el) { el.textContent = t(root, lbls[k]); });
+      });
+      // 模式真的变了才重置：清单/结果/单条输出都不再属于新模式；输入框里的内容一律保留
+      items = [];
+      made = [];
+      cur = null;
+      var gridSw = q('[data-grid]', root);
+      if (gridSw) gridSw.innerHTML = '';
+      var zipSw = q('[data-act="zip"]', root);
+      if (zipSw) zipSw.hidden = true;
+      renderList();
+      if (outEl) outEl.hidden = true;
       var active = root.querySelector('.esimqr-mode[data-emode="' + emode + '"]');
       say(t(root, 'mode_switched', { mode: active ? active.textContent : emode }), false);
     }
 
     /* --- 清空（生成按钮旁的次级按钮） --- */
     function clearMsg() {
-      qa('[data-msg]', root).forEach(function (el) {
-        el.textContent = '';
-        el.className = 'esimqr-msg';
-      });
+      // 只清当前看得到的那个页签；另一页签的消息不动（Hark 复核 ③）
+      var el = q('.esimqr-pane:not([hidden]) [data-msg]', root);
+      if (!el) return;
+      el.textContent = '';
+      el.className = 'esimqr-msg';
     }
     function clearSingle() {
       ['addr', 'code', 'lpa', 'text', 'caption'].forEach(function (name) {
         var el = field(root, name);
         if (el) el.value = '';
       });
+      var cap = field(root, 'caption');
+      var dflt = root.getAttribute('data-default') || '';
+      if (cap && dflt) cap.value = dflt;   // 清空后把 CMS 预填的底注放回去（Hark 复核 ④）
       cur = null;
       if (singleCanvas && singleCanvas.getContext) {
         var ctx = singleCanvas.getContext('2d');
@@ -499,9 +517,10 @@
     /* --- 单条 --- */
     function buildSingle() {
       if (emode === 'plain') {
-        var txt = val(root, 'text');
-        if (!txt) return { err: 'need_text' };
-        return { mode: 'plain', text: txt };
+        // 普通模式：一个字都不动用户写的内容（只判空）
+        var rawText = field(root, 'text') ? String(field(root, 'text').value || '') : '';
+        if (!rawText.trim()) return { err: 'need_text' };
+        return { mode: 'plain', text: rawText };
       }
       var lpa = val(root, 'lpa');
       if (lpa) {
@@ -576,7 +595,7 @@
           f.className = 'esimqr-row-f' + (pair[0] === 'note' ? ' is-note' : '') + (pair[0] === 'text' ? ' is-wide' : '');
           f.setAttribute('data-k', pair[0]);
           f.setAttribute('aria-label', qrLabel(i) + ' ' + pair[1]);
-          if (pair[0] === 'note') f.setAttribute('maxlength', '40');
+          if (pair[0] === 'note') { f.setAttribute('maxlength', '40'); f.setAttribute('placeholder', pair[1]); }
           f.spellcheck = false;
           f.value = it[pair[0]] || '';
           li.appendChild(f);
@@ -597,7 +616,8 @@
     }
 
     function readList() {
-      var rows = qa('[data-i]', root);
+      var list = q('[data-list]', root);
+      var rows = list ? qa('.esimqr-row[data-i]', list) : [];
       if (!rows.length) return;
       var next = [];
       rows.forEach(function (row) {
@@ -610,11 +630,12 @@
 
     function parseNow() {
       if (emode === 'plain') {
-        var raw = val(root, 'bulk');
-        if (!raw) { say(t(root, 'empty_plain'), true); return; }
+        var raw = field(root, 'bulk') ? String(field(root, 'bulk').value || '') : '';
+        if (!raw.trim()) { say(t(root, 'empty_plain'), true); return; }
+        // 普通模式不识别、不解析：一行一条原样进清单（只跳过纯空白行，不动用户的内容）
         items = raw.split('\n').map(function (line, i) {
-          return { mode: 'plain', text: line.trim(), note: '', at: i };
-        }).filter(function (it) { return it.text; });   // 空行跳过，其余原样
+          return { mode: 'plain', text: line, note: '', at: i };
+        }).filter(function (it) { return it.text.trim() !== ''; });
         made = [];
         var grid0 = q('[data-grid]', root);
         if (grid0) grid0.innerHTML = '';
@@ -641,6 +662,11 @@
     }
 
     function genBatch() {
+      // 清单是空、但输入框里还有内容（例如刚切完模式清单被重置）：先按当前模式出清单再生成
+      if (!q('.esimqr-row[data-i]', root)) {
+        var bt = field(root, 'bulk');
+        if (bt && String(bt.value || '').trim()) parseNow();
+      }
       readList();
       if (!items.length) { say(t(root, 'no_rows'), true); return; }
       var grid = q('[data-grid]', root);
@@ -787,66 +813,6 @@
       document.body.classList.remove('esimqr-lock');
     }
 
-    /* --- 剪贴板一键粘贴 --- */
-    function pasteFromClipboard() {
-      if (!navigator.clipboard || !navigator.clipboard.readText) { say(t(root, 'paste_denied'), true); return; }
-      var batchVisible = (function () {
-        var p = q('[data-pane="batch"]', root);
-        return !!(p && !p.hidden);
-      })();
-      navigator.clipboard.readText().then(function (text) {
-        var raw = String(text || '');
-        if (emode === 'plain') {
-          var lines = raw.split('\n').map(function (x) { return x.trim(); }).filter(Boolean);
-          if (!lines.length) { say(t(root, 'paste_empty'), true); return; }
-          // 普通模式的批量页签：整段贴进 textarea 并直接识别（单行也一样，别再塞回单条输入框）
-          if (batchVisible && field(root, 'bulk')) {
-            field(root, 'bulk').value = raw;
-            parseNow();
-            return;
-          }
-          if (lines.length === 1 && field(root, 'text')) {
-            field(root, 'text').value = lines[0];
-            say(t(root, 'pasted'), false);
-            return;
-          }
-          var bulkP = field(root, 'bulk');
-          if (bulkP) {
-            var tabP = q('[data-tab="batch"]', root);
-            if (tabP) tabP.click();
-            bulkP.value = raw;
-            parseNow();
-          }
-          return;
-        }
-        var found = parseBulk(raw);
-        if (!found.length) { say(t(root, 'paste_empty'), true); return; }
-        if (batchVisible) {
-          var bulkB = field(root, 'bulk');
-          if (bulkB) { bulkB.value = raw; parseNow(); return; }
-        }
-        if (found.length === 1 || compact) {
-          if (field(root, 'addr')) field(root, 'addr').value = found[0].addr;
-          if (field(root, 'code')) field(root, 'code').value = found[0].code;
-          if (field(root, 'lpa')) field(root, 'lpa').value = payloadOf(found[0]);
-          say(t(root, 'pasted'), false);
-          return;
-        }
-        var bulk = field(root, 'bulk');
-        if (!bulk) {
-          if (field(root, 'addr')) field(root, 'addr').value = found[0].addr;
-          if (field(root, 'code')) field(root, 'code').value = found[0].code;
-          say(t(root, 'pasted'), false);
-          return;
-        }
-        var tab = q('[data-tab="batch"]', root);
-        if (tab) tab.click();
-        bulk.value = raw;
-        parseNow();
-        say(t(root, 'pasted_many', { n: found.length }), false);
-      }, function () { say(t(root, 'paste_denied'), true); });
-    }
-
     /* --- 历史 --- */
     function renderHistory() {
       var box = q('[data-hist]', root);
@@ -910,8 +876,6 @@
       else if (act === 'single-dl') saveCurrent();
       else if (act === 'single-copy') copyCurrent();
       else if (act === 'single-share') shareCurrent();
-      else if (act === 'paste') pasteFromClipboard();
-      else if (act === 'parse') parseNow();
       else if (act === 'batch-go') genBatch();
       else if (act === 'zip') zipAll();
       else if (act === 'tile') openBig(i);
@@ -951,6 +915,11 @@
       var f = ev.target;
       if (!f || !f.getAttribute) return;
       if (f.getAttribute('data-k') && f.closest('[data-i]')) readList();
+      // 批量输入框：粘贴或手输后自动识别（300ms 防抖），两种模式同一套动作
+      if (f.getAttribute('data-f') === 'bulk') {
+        if (bulkTimer) clearTimeout(bulkTimer);
+        bulkTimer = setTimeout(function () { bulkTimer = null; parseNow(); }, 300);
+      }
       if (f.getAttribute('data-f') === 'lpa' && f.value.trim()) {
         var p = parseLPA(f.value);
         if (p) {

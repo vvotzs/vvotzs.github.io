@@ -7667,23 +7667,28 @@ _ESIMQR_UI = {
     "zh": {
         "tab_single": "单条生成",
         "tab_batch": "批量生成",
-        "paste": "从剪贴板粘贴",
-        "paste_tip": "手机上先复制商家发来的激活码，点这里直接贴进来。",
         "addr": "SM-DP+ 地址",
-        "addr_ph": "dp.esimdigi.com",
+        "addr_ph": "SM-DP+ 地址",
         "code": "激活码 Activation Code",
-        "code_ph": "029LV-4THJ9-RFA21-D927R",
-        "lpa": "或直接粘贴完整 LPA 字符串",
-        "lpa_ph": "LPA:1$dp.esimdigi.com$029LV-4THJ9-RFA21-D927R",
-        "caption": "卡片底部文字（可选，最多 40 字）",
-        "caption_ph": "例如：日本 3GB · 7 天",
+        "code_ph": "激活码",
+        "lpa": "完整 LPA 字符串（可选）",
+        "lpa_ph": "粘贴或输入 LPA:1$地址$激活码",
+        "caption": "卡片底部文字（可选）",
+        "caption_ph": "有就填，没有留空（最多 40 字）",
+        "legend_esim": "激活码（LPA）",
+        "legend_plain": "文字或链接",
+        "legend_caption": "卡片底部文字（可选）",
+        "legend_bulk": "批量内容",
         "go": "生成二维码",
         "clear": "清空",
         "dl": "保存图片",
         "copy": "复制 LPA 串",
         "share": "分享",
         "bulk": "把商家发来的文字整段贴进来",
-        "bulk_ph": "聊天记录、邮件、十几条混排都行，例如：\nLPA:1$dp.esimdigi.com$029LV-4THJ9-RFA21-D927R\nLPA:1$dp.esimdigi.com$1FO5R-S0XU7-UA25V-4FZ8V",
+        "bulk_plain": "粘贴或输入文字/链接，一行一条",
+        "list_tip_plain": "清单可以直接改：内容和底注文字都能动；删掉不要的行再生成。",
+        "no_rows_plain": "清单是空的，先贴入内容或手动填一行。",
+        "bulk_ph": "把商家发来的文字整段粘贴到这里",
         "parse": "识别激活码",
         "gen": "生成二维码",
         "zip": "全部下载 ZIP",
@@ -7700,7 +7705,7 @@ _ESIMQR_UI = {
         "mode_plain": "普通模式",
         "mode_aria": "选择模式",
         "plain_text": "任意文字或链接（网址、文本、Wi-Fi 信息都行）",
-        "plain_ph": "https://bricksub.com/ 或任意一段文字",
+        "plain_ph": "粘贴或输入文字/链接",
         "plain_bulk": "每行一条，空行自动跳过",
         "priv": "本地处理：二维码由页面里的 JavaScript 现场画出来，输入的内容不会发到任何服务器。",
         "priv_more": "代码开源在 GitHub，可以自己核对；也能按 F12 打开网络面板看：生成过程中一条对外请求都没有。",
@@ -7708,23 +7713,28 @@ _ESIMQR_UI = {
     "en": {
         "tab_single": "Single code",
         "tab_batch": "Batch",
-        "paste": "Paste from clipboard",
-        "paste_tip": "Copy the code your seller sent, then tap this button.",
         "addr": "SM-DP+ address",
-        "addr_ph": "dp.esimdigi.com",
+        "addr_ph": "SM-DP+ address",
         "code": "Activation code",
-        "code_ph": "029LV-4THJ9-RFA21-D927R",
-        "lpa": "Or paste the full LPA string",
-        "lpa_ph": "LPA:1$dp.esimdigi.com$029LV-4THJ9-RFA21-D927R",
-        "caption": "Caption under the code (optional, 40 characters)",
-        "caption_ph": "e.g. Japan 3GB · 7 days",
+        "code_ph": "Activation code",
+        "lpa": "Full LPA string (optional)",
+        "lpa_ph": "Paste or type LPA:1$address$code",
+        "caption": "Caption under the card (optional)",
+        "caption_ph": "Optional: leave blank to hide it (40 characters max)",
+        "legend_esim": "ACTIVATION CODE (LPA)",
+        "legend_plain": "TEXT OR LINK",
+        "legend_caption": "CAPTION (OPTIONAL)",
+        "legend_bulk": "BATCH",
         "go": "Make the QR code",
         "clear": "Clear",
         "dl": "Save image",
         "copy": "Copy LPA",
         "share": "Share",
         "bulk": "Paste the whole message from your seller",
-        "bulk_ph": "Chat logs, emails, a dozen codes in a row all work, e.g.:\nLPA:1$dp.esimdigi.com$029LV-4THJ9-RFA21-D927R\nLPA:1$dp.esimdigi.com$1FO5R-S0XU7-UA25V-4FZ8V",
+        "bulk_plain": "Paste or type the text or link, one per line",
+        "list_tip_plain": "Edit anything here: the text and caption. Delete the rows you do not need, then generate.",
+        "no_rows_plain": "The list is empty: paste the lines or add one by hand.",
+        "bulk_ph": "Paste the whole message from your seller here",
         "parse": "Find the codes",
         "gen": "Make the QR codes",
         "zip": "Download all as ZIP",
@@ -7741,7 +7751,7 @@ _ESIMQR_UI = {
         "mode_plain": "Plain QR",
         "mode_aria": "Choose mode",
         "plain_text": "Any text or link (URL, note, Wi-Fi details)",
-        "plain_ph": "https://bricksub.com/ or any text",
+        "plain_ph": "Paste or type the text or link",
         "plain_bulk": "One per line, blank lines are skipped",
         "priv": "Processed locally: the QR code is drawn by JavaScript on this page; nothing you type is sent to a server.",
         "priv_more": "The code is open source on GitHub if you want to check, and the F12 network panel shows zero outbound requests while it draws.",
@@ -7803,6 +7813,11 @@ def esim_qr_html(lang: str, cfg: dict | None = None, compact: bool = False) -> s
             f'{e(ui["mode_plain"])}</button>'
             '</div>'
         )
+    qr_icon = (
+        '<svg class="esimqr-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false">'
+        '<path fill="currentColor" d="M3 3h7v7H3V3zm2 2v3h3V5H5zm9-2h7v7h-7V3zm2 2v3h3V5h-3zM3 14h7v7H3v-7zm2 2v3h3v-3H5z'
+        'm9-2h3v3h-3v-3zm5 0h2v2h-2v-2zm-5 5h2v2h-2v-2zm3 1h2v2h-2v-2zm2 2h2v2h-2v-2z"/></svg>'
+    )
     priv = (
         '<p class="esimqr-priv">'
         f'<b>{e(ui["priv"])}</b> '
@@ -7810,28 +7825,33 @@ def esim_qr_html(lang: str, cfg: dict | None = None, compact: bool = False) -> s
         '</p>'
     )
     single = (
-        '<div class="esimqr-paste">'
-        f'<button type="button" class="esimqr-btn ghost" data-act="paste">{e(ui["paste"])}</button>'
-        f'<span class="esimqr-paste-tip">{e(ui["paste_tip"])}</span>'
-        '</div>'
         '<div class="esimqr-single-body">'
         '<div>'
         '<div class="esimqr-fields" data-group="esim">'
+        f'<p class="esimqr-legend">{e(ui["legend_esim"])}</p>'
+        '<div class="esimqr-fcard">'
         + _esimqr_field("addr", ui["addr"], ui["addr_ph"])
         + _esimqr_field("code", ui["code"], ui["code_ph"])
         + _esimqr_field("lpa", ui["lpa"], ui["lpa_ph"], wide=True)
         + '</div>'
+        '</div>'
         '<div class="esimqr-fields" data-group="plain" hidden>'
+        f'<p class="esimqr-legend">{e(ui["legend_plain"])}</p>'
+        '<div class="esimqr-fcard is-pill is-multi">'
         '<label class="esimqr-field is-wide"><span>'
         f'{e(ui["plain_text"])}</span>'
         f'<textarea data-f="text" rows="4" placeholder="{e(ui["plain_ph"])}" spellcheck="false"></textarea>'
         '</label>'
         '</div>'
+        '</div>'
         '<div class="esimqr-fields">'
+        f'<p class="esimqr-legend" data-lbl="legend_caption">{e(ui["legend_caption"])}</p>'
+        '<div class="esimqr-fcard is-pill">'
         + _esimqr_field("caption", ui["caption"], ui["caption_ph"], wide=True)
         + '</div>'
+        '</div>'
         '<div class="esimqr-actions">'
-        f'<button type="button" class="esimqr-btn" data-act="single-go">{e(ui["go"])}</button>'
+        f'<button type="button" class="esimqr-btn" data-act="single-go">{qr_icon}{e(ui["go"])}</button>'
         f'<button type="button" class="esimqr-btn ghost" data-act="single-clear">{e(ui["clear"])}</button>'
         '</div>'
         '<p class="esimqr-msg" data-msg="single" role="status" aria-live="polite"></p>'
@@ -7860,24 +7880,22 @@ def esim_qr_html(lang: str, cfg: dict | None = None, compact: bool = False) -> s
         )
         batch = (
             '<div class="esimqr-pane" data-pane="batch" hidden>'
-            '<div class="esimqr-paste">'
-            f'<button type="button" class="esimqr-btn ghost" data-act="paste">{e(ui["paste"])}</button>'
-            f'<span class="esimqr-paste-tip">{e(ui["paste_tip"])}</span>'
-            '</div>'
+            '<div class="esimqr-fields">'
+            f'<p class="esimqr-legend">{e(ui["legend_bulk"])}</p>'
+            '<div class="esimqr-fcard is-pill is-multi">'
             '<label class="esimqr-field is-wide">'
-            f'<span>{e(ui["bulk"])}</span>'
+            f'<span data-lbl="bulk">{e(ui["bulk"])}</span>'
             f'<textarea data-f="bulk" rows="7" placeholder="{e(ui["bulk_ph"])}" spellcheck="false"></textarea>'
             '</label>'
-            '<div class="esimqr-actions">'
-            f'<button type="button" class="esimqr-btn" data-act="parse">{e(ui["parse"])}</button>'
+            '</div>'
             '</div>'
             '<p class="esimqr-msg" data-msg="batch" role="status" aria-live="polite"></p>'
-            f'<p class="esimqr-hint" data-count-tip>{e(ui["list_tip"])}'
+            f'<p class="esimqr-hint" data-count-tip><span data-lbl="list_tip">{e(ui["list_tip"])}</span>'
             f'<span data-count-wrap hidden>{" (" if is_en else "（"}<span data-count></span>'
             f'{")" if is_en else "）"}</span></p>'
             '<ol class="esimqr-list" data-list></ol>'
             '<div class="esimqr-actions">'
-            f'<button type="button" class="esimqr-btn" data-act="batch-go">{e(ui["gen"])}</button>'
+            f'<button type="button" class="esimqr-btn" data-act="batch-go">{qr_icon}{e(ui["gen"])}</button>'
             f'<button type="button" class="esimqr-btn ghost" data-act="batch-clear">{e(ui["clear"])}</button>'
             f'<button type="button" class="esimqr-btn ghost" data-act="zip" hidden>{e(ui["zip"])}</button>'
             '</div>'
