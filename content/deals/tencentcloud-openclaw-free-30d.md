@@ -1,5 +1,5 @@
 ---
-title: '[中国区]腾讯云OpenClaw云服务器免费30天（日常¥90/月）'
+title: '[中国区]腾讯云OpenClaw：免费1个月，迁移成功再续3个月'
 url: tencentcloud-openclaw-free-30d
 category: cloud
 link: https://cloud.tencent.com/act/pro/datamigration
