@@ -1,26 +1,14 @@
 ---
-title: "Google AI 提示地区不可用：分清所在地、服务条款国家与 Google Play 国家"
+title: "Google AI 地区不可用：三种地区怎么查"
 url: google-ai-region-not-available
 description: "Google AI 报地区不可用，查三样：所在地、服务条款国家、Google Play 国家，它们互不联动；条款国家可申请更正，Play 国家每次改动至少隔 90 天。"
 category: ai
-kicker: "AI 订阅排障"
-crumb: "Google AI 地区不可用"
 date: 2026-12-07
 verified: 2026-12-07
 draft: false
-seo_title: "Google AI 地区不可用：三种地区怎么查"
-topic: "AI 订阅"
-card_title: "Google AI 地区不可用：三种地区怎么分"
-card_desc: "所在地、服务条款国家、Play 国家各管什么、怎么查 →"
 read_note: "Google 隐私权与条款、Google Play、Gemini、Google One 与 Google AI Studio 官方页面，2026-12-07 读取；未写明的标待核实。"
-title_en: "Google AI \"Not Available in Your Country\": Location, Terms Country and Play Country"
+title_en: "Google AI Not Available in Your Country? 3 Settings"
 description_en: "Google AI's \"not available in your country\" comes from three settings: where you are, your terms country and your Play country. One does not move the others."
-kicker_en: "AI PLANS TROUBLESHOOTING"
-crumb_en: "Google AI region not available"
-seo_title_en: "Google AI Not Available in Your Country? 3 Settings"
-topic_en: "AI plans"
-card_title_en: "Google AI not available: three region settings"
-card_desc_en: "Location, terms country and Play country, and how to check →"
 read_note_en: "Google's official Privacy & Terms, Google Play, Gemini, Google One and Google AI Studio pages, read 7 Dec 2026; anything not stated there is marked unverified."
 body_en: |
   When Google AI Pro, Gemini or Google AI Studio says it isn't available in your country, most people look at their connection first. A Google Account actually carries at least three region settings: where you are right now, the country your account is associated with in the Terms of Service, and your Google Play country. They don't move together, and changing one leaves the other two alone. This page covers what each one controls, how to check it, and which ones Google lets you correct.

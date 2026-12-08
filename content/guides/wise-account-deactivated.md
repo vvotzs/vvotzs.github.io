@@ -1,26 +1,14 @@
 ---
-title: "Wise 账号被停用或转账被卡：先分清情况，再申诉、退款、投诉"
+title: "Wise 账号被停用、转账被卡怎么办"
 url: wise-account-deactivated
 description: "Wise 转账被卡、账号被停用不是一回事：额外检查 2–10 个工作日，停用可在同一页申诉或申请退款；投诉 15 日内答复，仍不满再找地区机构。"
 category: bank
-kicker: "Wise 实操指南"
-crumb: "Wise 账号被停用或转账被卡"
 date: 2026-12-07
 verified: 2026-12-07
 draft: false
-seo_title: "Wise 账号被停用、转账被卡怎么办"
-topic: "银行与汇款"
-card_title: "Wise 账号被停用、转账被卡怎么办"
-card_desc: "检查时长、申诉与退款、投诉时限与各地区争议机构 →"
 read_note: "Wise 官方帮助中心与投诉页，2026-12-07 读取；各地区规则以你所在地区的 Wise 条款为准，未写明的标待核实。"
-title_en: "Wise Account Deactivated or Transfer Held: Appeal, Refund and Complain in the Right Order"
+title_en: "Wise Account Deactivated or Transfer Held?"
 description_en: "A held transfer and a deactivated account differ: checks take 2–10 working days, deactivation offers an appeal or refund, and complaints answer in 15."
-kicker_en: "WISE HOW-TO"
-crumb_en: "Wise account deactivated or transfer held"
-seo_title_en: "Wise Account Deactivated or Transfer Held?"
-topic_en: "Banking"
-card_title_en: "Wise deactivated or transfer held: what to do"
-card_desc_en: "Check times, appeals, refunds, complaints and dispute bodies →"
 read_note_en: "Wise's official help centre and complaints page, read 7 Dec 2026; the terms for your region apply, and anything not stated is marked unverified."
 body_en: |
   When Wise emails you that your account is deactivated, or a transfer sits in review for days, the instinct is to keep contacting support. Wise's help centre separates the cases instead, and in several of them support can't speed things up or lift the block. Work out which one you're in, then go through appeal, refund, complaint and outside bodies in that order.

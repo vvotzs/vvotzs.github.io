@@ -1,26 +1,14 @@
 ---
-title: "ChatGPT Pro/Business 别漏领：每月 $100–$500 的 API 额度，领取条件与避坑"
+title: "ChatGPT Pro/Business：每月 $100–$500 额度"
 url: chatgpt-subscription-api-credits
 description: "ChatGPT Pro 三档每月送 $100/$200/$500 API 额度，Business 每工作区封顶 $500；要连续付费满 7 天才领得到，当月不用就作废。"
 category: ai
-kicker: "AI 额度攻略"
-crumb: "ChatGPT 订阅附赠 API 额度"
 date: 2026-12-06
 verified: 2026-12-06
 draft: false
-seo_title: "ChatGPT Pro/Business：每月 $100–$500 额度"
-topic: "AI 额度"
-card_title: "ChatGPT Pro/Business：每月 $100–$500 API 额度"
-card_desc: "资格、绑定组织与当期作废规则 →"
 read_note: "OpenAI 官方帮助页「API credits benefit for eligible ChatGPT subscriptions」（2026-12-06 实读）与 API 文档；金额、资格与有效期以该页为准，站内条目只做摘要。"
-title_en: "Don't Miss the API Credit on ChatGPT Pro/Business: $100–$500 a Month"
+title_en: "ChatGPT Pro/Business: $100–$500 API Credit Monthly"
 description_en: "ChatGPT Pro pays $100, $200 or $500 into a linked API org monthly, Business pools seats up to $500 a workspace, and credit expires if unused."
-kicker_en: "AI CREDITS GUIDE"
-crumb_en: "ChatGPT subscription API credits"
-seo_title_en: "ChatGPT Pro/Business: $100–$500 API Credit Monthly"
-topic_en: "AI credits"
-card_title_en: "ChatGPT Pro/Business: $100–$500 API credit a month"
-card_desc_en: "Eligibility, linking an organization and expiry →"
 read_note_en: "OpenAI's official help page “API credits benefit for eligible ChatGPT subscriptions” (read 6 December 2026) and the API docs; the page governs amounts, eligibility and expiry, while the site entry is a summary."
 body_en: |
   This isn't free credit but a benefit attached to a paid subscription: Pro 100/200/500 each month grants the same dollar amount to one linked API organization, while Business pools paid seats up to $500 a workspace. It doesn't raise ChatGPT or Codex limits and doesn't go into a personal usage-credit balance, so decide which organization to link and what happens to unused credit first.

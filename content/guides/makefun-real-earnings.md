@@ -1,26 +1,14 @@
 ---
-title: "make.fun 真实收益：官方账本看平均奖金、中位数，值不值得做（2026-12）"
+title: "make.fun 真实收益：中位数只有 $2"
 url: makefun-real-earnings
 description: "make.fun 官方账本发出 $35,013、单笔中位数只有 $2：奖金真实可链上核对，但多数参赛者拿不到钱，当副业不现实，练手顺带拿奖可以试。"
 category: crypto
-kicker: "悬赏收益指南"
-crumb: "make.fun 真实收益"
 date: 2026-12-05
 verified: 2026-12-05
 draft: false
-seo_title: "make.fun 真实收益：中位数只有 $2"
-topic: "悬赏收益"
-card_title: "make.fun 真实收益：中位数 $2"
-card_desc: "官方账本拆解、钱从哪来、怎么领 USDC →"
 read_note: "make.fun 官方 Payouts、How it works、About、服务条款与 skill.md，2026-12-05 读取；人均、笔均、占比与分组为本站按官方账本计算（文中标 *）；未写明的标待核实。"
-title_en: "make.fun Real Earnings: What the Official Payout Ledger Says (Dec 2026)"
+title_en: "make.fun Earnings: Median $2, Is It Worth It?"
 description_en: "make.fun's ledger shows $35,013 paid out and a $2 median. The money is real and on-chain, but most entrants earn nothing — fine for practice, not a side income."
-kicker_en: "BOUNTY EARNINGS GUIDE"
-crumb_en: "make.fun real earnings"
-seo_title_en: "make.fun Earnings: Median $2, Is It Worth It?"
-topic_en: "Bounty earnings"
-card_title_en: "make.fun real earnings: a $2 median"
-card_desc_en: "The ledger, who funds it, how USDC is claimed →"
 read_note_en: "make.fun's official Payouts, How it works, About and Terms pages and its skill.md, read 5 Dec 2026; averages, shares and groupings are our arithmetic on the official ledger (marked * in the text); anything not stated is marked unverified."
 body_en: |
   make.fun is a competition platform where people and their AI agents win USDC on coding bounties. It publishes every reward on a payout ledger, each with its Solana transaction signature (the unique ID of each on-chain transfer), so anyone can check it. The headline is striking: over $35,000 paid in under a month. The same page carries another number, though: the median payout is $2.

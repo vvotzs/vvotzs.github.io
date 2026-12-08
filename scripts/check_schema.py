@@ -9,7 +9,8 @@
     2026-12-06 起 HowTo 全部退役（Google 已下线该富结果），统一由 Article 承担；
   · 全站：任何页面都不得出现 Product / Offer；BreadcrumbList 每项 item 必须以 https://bricksub.com/ 开头；
   · 分类目录页（`category/<slug>/`、`en/category/<slug>/`）：CollectionPage + ItemList；
-  · 常青指南页（`guides/<slug>/`、`en/guides/<slug>/`）：Article + BreadcrumbList；
+  · 常青指南页（`guides/<slug>/`、`en/guides/<slug>/`）：Article + BreadcrumbList；只发一种语言的文章给缺的那版写的
+    noindex 跳转占位页豁免（同 d/ 的跳转页）；
     带对比表（`.gd-table`）的榜单式指南还必须有 ItemList（推荐条目逐条带 position / name /
     url 指向站内详情页）；两种指南都不得出现 Product / Offer。
   · 首页（`/`、`/en/`）：ItemList；站点名由根首页唯一的 WebSite 节点承担——中文首页必须声明
@@ -282,8 +283,12 @@ def check_jsonld(
     for page in pages:
         rel = page.relative_to(root).as_posix()
         text = page.read_text(encoding="utf-8")
-        # data/redirects.json 生成的旧地址跳转占位页（noindex + meta refresh）没有结构化数据
-        if rel.startswith(("d/", "en/d/")) and 'http-equiv="refresh"' in text and "noindex" in text:
+        # 跳转占位页（noindex + meta refresh）没有结构化数据，豁免：
+        #   · d/、en/d/：data/redirects.json 生成的旧地址跳转；
+        #   · guides/<slug>/、en/guides/<slug>/：只发一种语言的指南给缺的那一版写的跳转（2026-12-08 审计 C-1，
+        #     不豁免的话「只中文」或中英结构对不上的文章会让整站构建失败）。
+        is_stub = 'http-equiv="refresh"' in text and "noindex" in text
+        if is_stub and (rel.startswith(("d/", "en/d/")) or re.fullmatch(r"(en/)?guides/[a-z0-9-]+/index\.html", rel)):
             continue
         blocks = ld_blocks(text)
         if not blocks:
@@ -507,7 +512,10 @@ def main() -> None:
         raise SystemExit(1)
     total = len(list(ROOT.glob("d/*/index.html"))) + len(list(ROOT.glob("en/d/*/index.html")))
     cats = len(list(ROOT.glob("category/*/index.html"))) + len(list(ROOT.glob("en/category/*/index.html")))
-    guides = len(list(ROOT.glob("guides/*/index.html"))) + len(list(ROOT.glob("en/guides/*/index.html")))
+    guides = sum(
+        1 for pat in ("guides/*/index.html", "en/guides/*/index.html") for p in ROOT.glob(pat)
+        if 'http-equiv="refresh"' not in p.read_text(encoding="utf-8")  # 跳转占位页不算
+    )
     print(
         f"JSON-LD 全部合法：{total} 个详情页（WebPage + Article + Breadcrumb，无 HowTo/Product/Offer）、{cats} 个分类目录页、"
         f"{guides} 个常青指南页（Article + Breadcrumb）、2 个指南汇总页（CollectionPage + ItemList）、"

@@ -1,26 +1,14 @@
 ---
-title: "Claude Code 用量限制：5 小时限额、每周限额怎么算，撞上了怎么办"
+title: "Claude Code 用量限制：5 小时与每周"
 url: claude-code-usage-limits
 description: "Claude Code 与聊天共用一份额度，Pro/Max 有 5 小时与每周两层限额：5 小时从首条消息起算，每周固定时间重置；用 /usage 看剩余。"
 category: ai
-kicker: "AI 编程工具"
-crumb: "Claude Code 用量限制"
 date: 2026-12-07
 verified: 2026-12-07
 draft: false
-seo_title: "Claude Code 用量限制：5 小时与每周"
-topic: "AI 订阅"
-card_title: "Claude Code 用量限制：5 小时与每周怎么算"
-card_desc: "各档倍数、重置时间、撞限额后的选项与省用量 →"
 read_note: "Claude 帮助中心、claude.com 定价页与 Claude Code 官方文档，2026-12-07 读取；未写明的标待核实。"
-title_en: "Claude Code Usage Limits: How the 5-Hour and Weekly Limits Work, and What to Do"
+title_en: "Claude Code Usage Limits: 5-Hour and Weekly"
 description_en: "Claude Code shares one allowance with Claude chat; Pro and Max have 5-hour and weekly limits. The 5-hour window starts at your first message."
-kicker_en: "AI CODING TOOLS"
-crumb_en: "Claude Code usage limits"
-seo_title_en: "Claude Code Usage Limits: 5-Hour and Weekly"
-topic_en: "AI plans"
-card_title_en: "Claude Code limits: 5-hour and weekly"
-card_desc_en: "Plan multiples, reset times, options and saving usage →"
 read_note_en: "Claude Help Center, the claude.com pricing page and the Claude Code docs, read 7 Dec 2026; anything not stated there is marked unverified."
 body_en: |
   Hitting a usage limit halfway through a Claude Code task is the most common interruption for subscribers. Three facts help: Claude Code and Claude chat draw on the same allowance; Pro and Max have both a 5-hour and a weekly limit; and the weekly limit resets at a fixed time assigned to your account, not on a rolling basis from when you started. The details below come from Anthropic's own pages.

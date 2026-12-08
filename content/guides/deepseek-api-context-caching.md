@@ -1,27 +1,15 @@
 ---
-title: "DeepSeek API 缓存怎么省钱：前缀写法、命中排查与峰谷算账"
+title: "DeepSeek API 缓存省钱：前缀写法与峰谷算账"
 url: deepseek-api-context-caching
 description: "DeepSeek API 默认开启硬盘缓存，命中部分 deepseek-flash 只收未命中价的 2%。按官方文档写清固定前缀和变量怎么排、usage 里 hit 与 miss 两个字段怎么看、高峰与非高峰时段怎么算账，附一笔 1,000 次请求的示例，以及冷缓存、清理和短提示词的限制。"
 lang: both
 category: ai
-kicker: "DeepSeek API 缓存"
-crumb: "DeepSeek API 缓存"
 date: 2026-12-08
 verified: 2026-12-08
 draft: false
-seo_title: "DeepSeek API 缓存省钱：前缀写法与峰谷算账"
-topic: "AI 额度"
-card_title: "DeepSeek API 缓存：命中只收 2%，怎么写才命中"
-card_desc: "前缀排法、命中排查、峰谷时段与一笔算账示例 →"
 read_note: "DeepSeek 官方定价页与 Context Caching 文档，2026-12-08 读取；价格按官方美元价，算账为示例估算。"
-title_en: "DeepSeek API Context Caching: Prefix Layout, Hit Checks and Peak-Hour Math"
+title_en: "DeepSeek API Caching: Prefix Layout and Peak Math"
 description_en: "DeepSeek's disk cache is on by default, and cached input on deepseek-flash costs 2% of the uncached price. How to order the prompt, read the hit and miss fields, and time jobs off-peak."
-kicker_en: "DEEPSEEK API CACHING"
-crumb_en: "DeepSeek API caching"
-seo_title_en: "DeepSeek API Caching: Prefix Layout and Peak Math"
-topic_en: "AI credits"
-card_title_en: "DeepSeek caching: hits cost 2%, if they hit"
-card_desc_en: "Prefix layout, hit checks, peak hours and a worked cost example →"
 read_note_en: "DeepSeek's official pricing page and Context Caching docs, read 8 Dec 2026; prices are the official USD rates and the cost example is an estimate."
 body_en: |
   DeepSeek's API turns on disk-based context caching for every user by default, with no code change or extra parameter. When the start of a request matches an earlier request and that part is already in the cache, it is billed as a cache hit: on deepseek-flash a hit costs 2% of the miss price. If your bill hasn't dropped, the usual reasons are changing content at the front of the prompt, or ignoring peak hours. Each point below follows DeepSeek's official docs.

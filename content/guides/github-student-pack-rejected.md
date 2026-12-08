@@ -1,26 +1,14 @@
 ---
-title: "GitHub 学生包申请被拒：常见原因与重新申请前要改的地方"
+title: "GitHub 学生包被拒：原因与改法（2026）"
 url: github-student-pack-rejected
 description: "学生包被拒多半是证明看不到日期、姓名对不上或不在校区附近：按邮件原因换一份带日期的在读证明，改完资料与双重验证再重申，原样重交没用。"
 category: software
-kicker: "开发者福利"
-crumb: "GitHub 学生包申请被拒"
 date: 2026-12-07
 verified: 2026-12-07
 draft: false
-seo_title: "GitHub 学生包被拒：原因与改法（2026）"
-topic: "开发者福利"
-card_title: "GitHub 学生包被拒：原因与改法"
-card_desc: "资格、带日期的证明、学校邮箱、姓名与校区位置 →"
 read_note: "docs.github.com 与 GitHub Education 社区维护者发布的申请 FAQ，2026-12-07 读取；未写明的标待核实。"
-title_en: "GitHub Student Developer Pack Rejected: Common Reasons and What to Fix Before Reapplying"
+title_en: "GitHub Student Pack Rejected? Reasons and Fixes"
 description_en: "Most Student Pack rejections are proof without a visible date, a name mismatch or being far from campus. Fix that before reapplying; same files fail again."
-kicker_en: "DEVELOPER PERKS"
-crumb_en: "GitHub Student Pack rejected"
-seo_title_en: "GitHub Student Pack Rejected? Reasons and Fixes"
-topic_en: "Developer perks"
-card_title_en: "GitHub Student Pack rejected: reasons and fixes"
-card_desc_en: "Eligibility, dated proof, school email, name and campus →"
 read_note_en: "docs.github.com and the application FAQ posted by GitHub Education's community maintainers, read 7 Dec 2026; anything not stated is marked unverified."
 body_en: |
   GitHub Student Developer Pack reviews are largely automatic, and the rejection lists specific reasons, such as no visible date on your proof, a name that doesn't match or not appearing to be near campus. Fixing the stated reason works far better than resubmitting the same thing. First check you're eligible, then go through the reasons GitHub documents one by one.

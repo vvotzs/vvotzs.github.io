@@ -1,26 +1,14 @@
 ---
-title: "AWS、Oracle、Azure、Google Cloud 免费额度对比：永久免费、新客试用与初创额度"
+title: "AWS/Azure/GCP/Oracle 免费额度对比（2026）"
 url: cloud-free-tier-comparison
 description: "AWS、Oracle、Azure、Google Cloud 三种「免费」别混：永久免费、试用额度、初创额度门槛各不同，逐项对官方数字，写清哪些要转付费账户。"
 category: cloud
-kicker: "云厂商对比"
-crumb: "四大云免费额度对比"
 date: 2026-12-05
 verified: 2026-12-05
 draft: false
-seo_title: "AWS/Azure/GCP/Oracle 免费额度对比（2026）"
-topic: "云服务器"
-card_title: "AWS、Oracle、Azure、Google Cloud 免费额度对比"
-card_desc: "永久免费、新客试用、初创额度三类分开对照 →"
 read_note: "四家官方页面，2026-12-05 读取；未写明的标待核实。"
-title_en: "AWS, Oracle, Azure and Google Cloud Free Tiers Compared: Always Free, Trials and Startup Credits"
+title_en: "AWS vs Azure vs Google Cloud vs Oracle: Free Tiers 2026"
 description_en: "Three things are called free at AWS, Azure, Google Cloud and Oracle: always-free, trials and startup credits, with the conditions that decide which you get."
-kicker_en: "CLOUD COMPARISON"
-crumb_en: "Cloud free tiers compared"
-seo_title_en: "AWS vs Azure vs Google Cloud vs Oracle: Free Tiers 2026"
-topic_en: "Cloud servers"
-card_title_en: "AWS, Oracle, Azure and Google Cloud free tiers compared"
-card_desc_en: "Always free, trial credits and startup programs side by side →"
 read_note_en: "The four providers' official pages, read 5 Dec 2026; anything not stated is marked unverified."
 body_en: |
   "Free" at the big four clouds means three different things: always-free allowances that don't expire, trial credits for new accounts, and startup credits you apply for as a company. Their rules and time limits differ a lot.

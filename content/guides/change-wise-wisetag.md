@@ -1,27 +1,15 @@
 ---
-title: "Wise App 如何找客服修改 Wisetag：只能重生成、不能自定义，改了就回不去"
+title: "Wise Wisetag 怎么改：只能找客服重生成"
 url: change-wise-wisetag
 description: "Wisetag 不能自定义，只能请 Wise 客服按名、姓或短名重生成，改完旧标签永久作废；中文姓名会拿到随机字母，先在对话里改成拉丁写法再重生成。"
 category: bank
-kicker: "Wise 实操指南"
-crumb: "Wise Wisetag 怎么改"
 date: 2026-12-03
 verified: 2026-12-03
 modified: 2026-12-05
 draft: false
-seo_title: "Wise Wisetag 怎么改：只能找客服重生成"
-topic: "银行与汇款"
-card_title: "Wisetag 改不了？找客服重生成"
-card_desc: "三选一格式、不可逆的代价、中文名先改拉丁字母 →"
 read_note: "Wise Help Centre 的 Wisetag 与个人资料帮助页，加 2026-12-03 三次客服对话截图；客服口径随地区与账户状态变化。"
-title_en: "How to Change Your Wisetag: Ask Wise Support for a New One"
+title_en: "How to Change Your Wisetag in Wise (2026)"
 description_en: "Wise won't let you choose a Wisetag: support regenerates it from your name plus a random number, permanently. Chinese names get random letters first."
-kicker_en: "WISE HOW-TO"
-crumb_en: "Change your Wisetag"
-seo_title_en: "How to Change Your Wisetag in Wise (2026)"
-topic_en: "Banking"
-card_title_en: "Wisetag stuck? Ask support to remake it"
-card_desc_en: "Three formats, a permanent change, the Chinese-name fix →"
 read_note_en: "The Wise Help Centre pages on Wisetags and personal details, plus three support chats from 3 Dec 2026; support wording varies by region and account status."
 body_en: |
   Your Wisetag is the @handle other Wise users type to send you money. You can't choose what it says, but support can generate a new one from your first name, last name or a shortened name, plus a random number — and the change is permanent.

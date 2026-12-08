@@ -46,8 +46,6 @@ scripts/check_schema.py    # 结构化数据体检：每段 ld+json 必须合法
 scripts/make_og_cover.py   # 生成中英两张分享封面（`python3 scripts/make_og_cover.py` 全出，加 `en` 只出英文）
 scripts/plan_round.py      # 采集调度器：按轮次挑到期源、轮转关键词、排重核队列、回写抓取时间（--dry-run / --json / --status / --validate）
 scripts/eligibility.py     # 参与资格 6 个字段的枚举、默认值、双语标签与 JSON-LD（eligibleRegion / ineligibleRegion）取数
-scripts/label_eligibility.py # Bank / eSIM 的 6 个资格字段逐条标定（幂等，漏标直接报错）
-scripts/label_deals.py     # kyc_level / vowifi / utility（U）逐条标定（幂等，漏标直接报错）
 scripts/dedup_audit.py     # dedup_key 巡检：缺失 / 格式错 / 撞键 + 疑似重复清单（--write 顺带写 docs/dedup-audit.md）
 docs/scoring.md             # 分类排序的打分规则（只在构建时算分，前端永不重排）
 docs/dedup-key.md           # 去重键 dedup_key 的四段格式与生成规则

@@ -1,27 +1,15 @@
 ---
-title: "Google Workspace 土区买域名：.com 约 ₺75/年，先把续费与取消规则看懂"
+title: "Google Workspace 土区域名：.com ₺75/年"
 url: google-workspace-turkey-domain
 description: "土区买 .com 域名一年 ₺75（约人民币 10 元），Squarespace 注册、Google 代收费；试用结束只取消 Workspace 留域名，15 天内验证。"
 category: cloud
-kicker: "域名实操指南"
-crumb: "Workspace 土区买域名"
 date: 2026-12-04
 verified: 2026-12-04
 modified: 2026-12-05
 draft: false
-seo_title: "Google Workspace 土区域名：.com ₺75/年"
-topic: "域名与云"
-card_title: "Workspace 土区买域名：.com 约 ₺75/年"
-card_desc: "值不值、门槛、精简步骤与官方续费退款规则 →"
 read_note: "Google Workspace 帮助中心两篇域名页（2026-12-02 更新）与 Squarespace 帮助页；价格来自实购账单与社区报价，2026-12-04 复核选域名页；标「常见反馈」的未经官方确认。"
-title_en: "Buying a Cheap Domain Through Google Workspace in Türkiye"
+title_en: "Google Workspace Türkiye: .com for ₺75 a Year"
 description_en: "A .com bought through Google Workspace in Türkiye costs ₺75 a year (about 10 yuan), registered by Squarespace. Cancel only Workspace, keep the domain."
-kicker_en: "DOMAIN HOW-TO"
-crumb_en: "Workspace Türkiye domain"
-seo_title_en: "Google Workspace Türkiye: .com for ₺75 a Year"
-topic_en: "Domains & cloud"
-card_title_en: "Workspace Türkiye: a .com for about ₺75/yr"
-card_desc_en: "Who it suits, the steps, and Google's renewal and refund rules →"
 read_note_en: "Two Google Workspace Help pages on domains (updated 2 Dec 2026) and a Squarespace Help article; prices from a real invoice and community reports, with the domain-search step rechecked on 4 Dec 2026; items marked as common reports aren't confirmed by Google."
 body_en: |
   Google Workspace sign-up offers to register a new domain for you: Squarespace is the registrar, Google bills it, and the price follows the country you pick. With Türkiye selected it is priced in lira, and a .com often comes to ₺75 a year — cheaper than most registrars' first-year price. It is not a free domain but a yearly subscription.

@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """参与资格（Eligibility）字段：枚举、默认值、双语标签与详情页 / JSON-LD 取数。
 
-六个字段写在 data/deals.json 的每条条目上（Bank 与 eSIM 全量），口径由
-label_eligibility.py 逐条标定；这里只放“口径本身”，让标定脚本与构建脚本
+六个字段由条目 md（content/deals/*.md，Pages CMS「条目」表单，唯一事实源）写入，
+md_deals.py 并进 data/deals.json；这里只放“口径本身”，让表单校验与构建脚本
 共用同一份枚举，避免两边说法不一致。
 
 字段（全部用英文 code 存库，页面按语言渲染成文案，天然零 CJK 泄漏到英文页）：
@@ -49,7 +49,7 @@ label_eligibility.py 逐条标定；这里只放“口径本身”，让标定�
                          （默认值，页面不显示）。元素前加 "-" 表示排除该市场，
                          例如 ["GLOBAL","-US"] = 全球但不含美国。
 
-kyc_level 与这六项冲突时以这六项为准（label_eligibility.py 会核对并给出提示）。
+kyc_level 与这六项冲突时以这六项为准（implied_kyc 给出由六项推出的档位）。
 """
 from __future__ import annotations
 
@@ -360,33 +360,6 @@ def implied_kyc(deal: dict) -> str | None:
     if overseas_only and phone in OVERSEAS_PHONE:
         return "cn_ok_extra"
     return None
-
-
-# 资格字段推不出“只收某几国护照”这类限制的条目，kyc_level 以人工标定为准
-KYC_KEEP = {
-    "true-tat-asean-tourist-sim-8gb",
-    # 下面三条的 kyc_level 是人工核过材料门槛的结论，由资格字段反推会把它拉错档：
-    # dtcpay 要海外地址证明 + 非 +86 号码（cn_ok_extra，反推会变 cn_ok）；
-    # sun-phuquoc 需入境越南到店（foreign_only，反推会变 cn_ok）；
-    # norma connect 要德国收货地址（cn_ok_extra，反推会变 cn_ok）。
-    "dtcpay-esim-5gb-6m",
-    "sun-phuquoc-free-esim-5gb",
-    "norma-connect-start-esim",
-}
-
-
-def check_kyc(deal: dict) -> str | None:
-    """返回冲突说明；一致或无法判断时返回 None。"""
-    if deal.get("id") in KYC_KEEP:
-        return None
-    implied = implied_kyc(deal)
-    current = deal.get("kyc_level")
-    if implied is None or current in (None, implied):
-        return None
-    # cn_ok 与 cn_ok_extra 只差“要不要海外手机号/卡”，实际资格一致时不强行改
-    if {implied, current} == {"cn_ok", "cn_ok_extra"}:
-        return None
-    return f"{deal.get('id')}: kyc_level={current} 与资格字段推出的 {implied} 不一致"
 
 
 _SLUG_RE = re.compile(r"[^a-z0-9]+")

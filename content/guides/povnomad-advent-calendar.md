@@ -1,30 +1,16 @@
 ---
-title: "POVNOMAD 2026 圣诞 eSIM 抽奖：参与地区、每日中奖率与兑奖期限"
+title: "POVNOMAD 圣诞抽奖：94.2% 空奖、12/24 止"
 url: povnomad-advent-calendar
 description: "只限 37 个居住国（无亚洲），444 张 eSIM，平日 94.2% 空奖，24 天全转期望约 3.7GB；截止 12/24 12:00 德国时间停转。"
 category: esim
-kicker: "限时攻略 · 圣诞抽奖"
-crumb: "POVNOMAD 圣诞 eSIM 抽奖"
 date: 2026-12-07
 verified: 2026-12-07
 end: 2026-12-24
-ended_title: "这场抽奖已经在 2026-12-24 12:00 结束"
 ended_note: "转盘不再开奖，没在 1 月 31 日前选目的地国家的奖品按条款作废。POVNOMAD 常驻的 100MB/7 天免费试用还在，入口在本页「站内相关」。"
 draft: false
-seo_title: "POVNOMAD 圣诞抽奖：94.2% 空奖、12/24 止"
-topic: "eSIM 流量"
-card_title: "POVNOMAD 圣诞 eSIM 抽奖：37 国可参与、94.2% 空奖"
-card_desc: "参与地区、六档概率、24 天期望与兑奖期限 →"
 read_note: "POVNOMAD 官方活动页与《Advent Calendar 2026 参与条款》（2026-12-03 版，德语版为准），2026-12-07 逐页读取；名单与数字都按官方原文核对，期望值由本站按条款概率计算。"
-title_en: "POVNOMAD's 2026 Christmas eSIM Draw: Who Can Enter, Daily Odds and Claim Deadlines"
+title_en: "POVNOMAD eSIM Draw: 94.2% Blank, Ends 24 Dec"
 description_en: "POVNOMAD's draw is open to 37 countries of residence, none in Asia: 444 eSIMs, 94.2% blank, about 3.7GB across 24 days. Ends 24 December, 12:00 CET."
-kicker_en: "LIMITED-TIME GUIDE"
-crumb_en: "POVNOMAD advent eSIM draw"
-seo_title_en: "POVNOMAD eSIM Draw: 94.2% Blank, Ends 24 Dec"
-topic_en: "eSIM data"
-card_title_en: "POVNOMAD advent eSIM draw: 37 countries, 94.2% blank"
-card_desc_en: "Who can enter, the odds, 24 days of spins and the deadlines →"
-ended_title_en: "This draw closed on 24 December 2026"
 ended_note_en: "The wheel is closed, and prizes not assigned to a destination country by 31 January are forfeited under the terms. POVNOMAD's standing 100MB/7-day free trial is still live under Related on this page."
 read_note_en: "POVNOMAD's official advent calendar page and its 2026 terms of participation (version of 3 December 2026, German version binding), both read in full on 7 December 2026; lists and figures follow the official text, and the expected values are our own calculation from the published odds."
 body_en: |

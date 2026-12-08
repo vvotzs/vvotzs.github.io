@@ -1,26 +1,14 @@
 ---
-title: "TopCashback 返现没追踪到：英区与美区怎么提交补登申请"
+title: "TopCashback 返现没到账：英区美区补登"
 url: topcashback-missing-cashback-claim
 description: "TopCashback 返现没出现先等 7 天，再提交 Missing Cashback Claim；多数商家时限约 100 天，英区 1–3 个月、美区 2–3 个月。"
 category: bank
-kicker: "返现攻略"
-crumb: "TopCashback 返现补登"
 date: 2026-12-07
 verified: 2026-12-07
 draft: false
-seo_title: "TopCashback 返现没到账：英区美区补登"
-topic: "返现与返利"
-card_title: "TopCashback 返现没追踪到：英区美区补登"
-card_desc: "等 7 天、约 100 天时限、处理时长与被拒申诉 →"
 read_note: "TopCashback 英区与美区官方帮助页及美区条款，2026-12-07 读取；各商家时限以其返现页条款为准。"
-title_en: "TopCashback Didn't Track Your Cashback: Missing Claims on the UK and US Sites"
+title_en: "TopCashback Missing Cashback: UK and US Claims"
 description_en: "If cashback never appears, wait seven days, then file a Missing Cashback Claim. Most merchants allow about 100 days; UK claims take 1–3 months, US ones 2–3."
-kicker_en: "CASHBACK GUIDE"
-crumb_en: "TopCashback missing cashback claim"
-seo_title_en: "TopCashback Missing Cashback: UK and US Claims"
-topic_en: "Cashback"
-card_title_en: "TopCashback missing cashback: UK and US claims"
-card_desc_en: "The 7-day wait, ~100-day limit, timings and declines →"
 read_note_en: "TopCashback's official UK and US help pages and US terms, read 7 Dec 2026; each retailer's limits are in its offer terms."
 body_en: |
   You bought through TopCashback and days later your earnings page is still empty. It's common on cashback sites: the retailer or its affiliate network hasn't reported the order. The UK site (topcashback.co.uk) and the US site (topcashback.com) are separate, but the approach is the same: wait 7 days, then submit a claim from your account so the retailer can check the order. A short side-by-side list shows how the two sites differ, then each gets its own section.

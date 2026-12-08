@@ -1,26 +1,14 @@
 ---
-title: "alwaysdata 终身免费托管：1GB 空间、256MB 内存能做什么，规则先看清"
+title: "alwaysdata 终身免费托管：1GB/256MB"
 url: alwaysdata-free-plan
 description: "alwaysdata Free 是 0 €/月的共享托管：1GB SSD、256MB 内存、可绑自有域名邮箱，但没有 root；不能营利、不能 24/7 常驻。"
 category: cloud
-kicker: "主机实操指南"
-crumb: "alwaysdata 终身免费托管"
 date: 2026-12-05
 verified: 2026-12-05
 draft: false
-seo_title: "alwaysdata 终身免费托管：1GB/256MB"
-topic: "免费主机"
-card_title: "alwaysdata 终身免费托管：1GB/256MB"
-card_desc: "能做什么、个人用途规则、注册与备份 →"
 read_note: "alwaysdata 价目页、帮助中心与法律声明，2026-12-05 读取；未写明的标待核实。"
-title_en: "alwaysdata's Free-for-Life Plan: What 1 GB and 256 MB Get You"
+title_en: "alwaysdata Free Plan for Life: 1 GB and 256 MB"
 description_en: "alwaysdata's Free plan is a €0 shared host with 1 GB SSD, 256 MB RAM and mail on your own domain, but no root, no commercial use and no always-on services."
-kicker_en: "HOSTING HOW-TO"
-crumb_en: "alwaysdata free plan"
-seo_title_en: "alwaysdata Free Plan for Life: 1 GB and 256 MB"
-topic_en: "Free hosting"
-card_title_en: "alwaysdata free for life: 1 GB / 256 MB"
-card_desc_en: "What it runs, the personal-use rules, sign-up and backups →"
 read_note_en: "alwaysdata's pricing page, help center and legal notice, read 5 Dec 2026; anything not stated is marked unverified."
 body_en: |
   alwaysdata is a French managed-hosting provider whose pricing page lists a Free plan at 0 € a month, described as ad-free, for personal needs and available for life. It is shared hosting, not a VPS: you get a managed Linux account for sites, databases and domain email, with SSH but no root.

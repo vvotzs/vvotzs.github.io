@@ -1,27 +1,15 @@
 ---
-title: "2026 免费 AI API 额度盘点：9 家模型与搜索 API 的真实门槛与代价"
+title: "2026 免费 AI API 额度：9 家免卡与实名门槛"
 url: free-ai-api-credits
 description: "9 家模型与搜索 API 的免费额度：Nebius 90 天、Gladia 一年、Exa 每月 $10，两家要绑卡或大陆实名；写清哪些到期停用、哪条会悄悄转按量计费。"
 category: ai
-kicker: "2026 免费 AI API 额度"
-crumb: "2026 免费 AI API 额度"
 date: 2026-12-03
 verified: 2026-12-02
 modified: 2026-12-05
 draft: false
-seo_title: "2026 免费 AI API 额度：9 家免卡与实名门槛"
-topic: "AI 额度"
-card_title: "9 家模型与搜索 API：免卡 5 家、需卡或实名 4 家"
-card_desc: "逐家写清额度、绑卡与有效期，附 $0 搭 Agent 组合用法 →"
 read_note: "官方页面与本站核验记录；同品牌只列最值得领的一档。"
-title_en: "Free AI API Credits in 2026: Nine Model and Search APIs, Real Limits"
+title_en: "Free AI API Credits 2026: 9 Providers Compared"
 description_en: "Nine model and search APIs with free tiers: Nebius 90 days, Gladia a year, Exa $10 a month, plus two that need a card or Chinese ID and can bill you after."
-kicker_en: "2026 FREE AI API CREDITS"
-crumb_en: "Free AI API credits 2026"
-seo_title_en: "Free AI API Credits 2026: 9 Providers Compared"
-topic_en: "AI credits"
-card_title_en: "9 APIs, with or without a card"
-card_desc_en: "Allowances, card checks and expiry, plus a $0 agent stack →"
 read_note_en: "Official pages and our own checks; where a brand has several tiers, only the most useful one is listed."
 body_en: |
   AI platforms keep handing out credits, but most are one-off, card-gated or gone within weeks. This page keeps only the nine evergreen API allowances still live at our latest check (date above), with the strings attached spelled out.

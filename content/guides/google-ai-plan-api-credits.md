@@ -1,26 +1,14 @@
 ---
-title: "Google AI 订阅里藏的免费 API 额度：Pro 每月 $10、Ultra 每月 $40/$100，怎么领、能花在哪"
+title: "Google AI 订阅的 API 额度：每月 $10–$100"
 url: google-ai-plan-api-credits
 description: "Google AI Pro 每月 $10、Ultra 每月 $40/$100 的 Cloud 额度不会自动到账：先建开发者资料、预充 $5 才能用，之前的月份不补发。"
 category: ai
-kicker: "AI 订阅指南"
-crumb: "Google AI 订阅附带的 API 额度"
 date: 2026-12-05
 verified: 2026-12-05
 draft: false
-seo_title: "Google AI 订阅的 API 额度：每月 $10–$100"
-topic: "AI 订阅"
-card_title: "Google AI 订阅里藏的 API 额度：每月 $10–$100"
-card_desc: "各档金额、AI Studio 领取步骤、$5 预充与 12 个月到期 →"
 read_note: "Google 开发者计划、AI Studio、Gemini API、Google One 与 Google Cloud 官方页面，2026-12-05 读取；未写明的标待核实。"
-title_en: "The Free API Credits Hidden in Your Google AI Subscription: $10 to $100 a Month"
+title_en: "Google AI Plan API Credits: $10 to $100 a Month"
 description_en: "Google AI Pro comes with $10 of Cloud credit a month, Ultra with $40 or $100 — but you must create a developer profile and prepay $5 first."
-kicker_en: "AI PLANS HOW-TO"
-crumb_en: "Google AI plan API credits"
-seo_title_en: "Google AI Plan API Credits: $10 to $100 a Month"
-topic_en: "AI plans"
-card_title_en: "Google AI plans' hidden API credits: $10–$100 a month"
-card_desc_en: "Amounts by plan, claiming in AI Studio, the $5 prepay and expiry →"
 read_note_en: "Google's official Developer Program, AI Studio, Gemini API, Google One and Google Cloud pages, read 5 Dec 2026; anything not stated is marked unverified."
 body_en: |
   Most people sign up for Google AI Pro or Ultra for the Gemini app and the storage, and miss one line in the plan table: Google Developer Program premium benefits, a Google Cloud credit every month that can pay for metered usage such as the Gemini API. It doesn't land on its own: you create a developer profile and link a billing account to claim it.

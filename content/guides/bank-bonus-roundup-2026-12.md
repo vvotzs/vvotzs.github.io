@@ -3,7 +3,6 @@ title: "2026年12月开户与办卡奖励汇总：美加澳英"
 url: bank-bonus-roundup-2026-12
 description: "2026 年 12 月美、加、澳、英等地开户与办卡奖励汇总：每条按官方页重核奖励、门槛、年费与截止日，现金按回报比排序，另附月底截止与本月新增。"
 category: bank
-kicker: "月度汇总"
 date: 2026-12-05
 verified: 2026-12-05
 deal: wells-fargo-everyday-checking-325
@@ -60,7 +59,6 @@ deals:
 draft: false
 title_en: "Bank and Card Sign-Up Bonuses: December 2026"
 description_en: "Bank and credit card bonuses in the US, Canada, Australia and the UK for December 2026, re-checked against official pages and ranked by return and deadline."
-kicker_en: "MONTHLY ROUNDUP"
 body_en: |
   This roundup lists the overseas bank account and credit card sign-up bonuses on this site that are still live, grouped by region. Every entry was re-checked against its official page on December 5, 2026 for the bonus, the threshold, the time limit and the deadline; offers whose official page failed to load or had been pulled are left out. Cash bonuses are ranked by bonus divided by threshold, points and miles are listed on their own without converting them to dollars, and card annual fees are listed separately.
 

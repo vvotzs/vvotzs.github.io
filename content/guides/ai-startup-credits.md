@@ -1,26 +1,14 @@
 ---
-title: "AI 初创额度：哪些不用融资就能申请，哪些要走 VC 或合作方"
+title: "AI 初创额度：不用融资与需 VC 两类对照"
 url: ai-startup-credits
 description: "不用融资的初创额度（Google $2,000、AWS $5,000、Microsoft $5,000 起）与要 VC 的分开列；Google 额度不含第三方模型。"
 category: ai
-kicker: "AI 初创额度"
-crumb: "AI 初创额度"
 date: 2026-12-05
 verified: 2026-12-05
 draft: false
-seo_title: "AI 初创额度：不用融资与需 VC 两类对照"
-topic: "AI 额度"
-card_title: "AI 初创额度：不用融资与需 VC 两类对照"
-card_desc: "Claude、OpenAI、Gemini、Grok 等逐家写清额度与门槛 →"
 read_note: "各家官方初创计划页，2026-12-05 读取；未写明的标待核实。"
-title_en: "AI Startup Credits: Which Programs Need VC Funding and Which Don't"
+title_en: "AI Startup Credits: Which Programs Need VC Funding"
 description_en: "Startup credits split into two routes: Google's $2,000, AWS up to $5,000 and Microsoft from $5,000 without funding, versus programs that require a VC."
-kicker_en: "AI STARTUP CREDITS"
-crumb_en: "AI startup credits"
-seo_title_en: "AI Startup Credits: Which Programs Need VC Funding"
-topic_en: "AI credits"
-card_title_en: "AI startup credits: no funding needed vs VC-backed"
-card_desc_en: "Claude, OpenAI, Gemini, Grok and more: amounts and who qualifies →"
 read_note_en: "Each provider's official startup program pages, read 5 Dec 2026; anything not stated is marked unverified."
 body_en: |
   Most free credits for AI startups come by one of two routes: programs you apply to yourself with a company email and website, and programs that only reach companies backed by a partner VC or accelerator. For AWS, Google and Microsoft it only covers whether cloud credits reach AI models; sign-up and free tiers are in our cloud comparison guide.

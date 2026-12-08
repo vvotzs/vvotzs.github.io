@@ -1,26 +1,14 @@
 ---
-title: "2026 免费 eSIM 盘点：常青免费流量怎么领、代价是什么"
+title: "2026 免费 eSIM 盘点：24 家额度与大陆可用"
 url: free-esim-trials
 description: "24 档免费 eSIM 还在线：500MB 砍到 250MB、Firsty 停掉 26 个目的地这类变动都记着，逐家写清额度、要不要绑卡和大陆能不能用。"
 category: esim
-kicker: "2026 免费 eSIM 盘点"
-crumb: "2026 免费 eSIM 盘点"
 date: 2026-12-03
 verified: 2026-12-07
 draft: false
-seo_title: "2026 免费 eSIM 盘点：24 家额度与大陆可用"
-topic: "eSIM 流量"
-card_title: "常青免费流量怎么领、代价是什么"
-card_desc: "零门槛试用 / 广告签到 / 会员与银行卡捆绑 / 近期变动，逐家写清额度与门槛 →"
 read_note: "官方页面与本站核验记录；同品牌只列最值得领的一档。"
-title_en: "Best Free eSIM Trials in 2026: What You Get and What It Costs"
+title_en: "Free eSIM Trials 2026: 24 Live Offers Compared"
 description_en: "24 free eSIM offers that still work in Dec 2026: what each gives, which need a card, and where the rules moved — 500MB cut to 250MB, 26 destinations lost."
-kicker_en: "2026 FREE ESIM GUIDE"
-crumb_en: "Free eSIM trials 2026"
-seo_title_en: "Free eSIM Trials 2026: 24 Live Offers Compared"
-topic_en: "eSIM data"
-card_title_en: "What you get and what it costs"
-card_desc_en: "Sign-up trials, ads, card and member bundles, recent changes, with allowances and limits →"
 read_note_en: "Official pages and our own checks; where a brand has several tiers, only the most useful one is listed."
 body_en: |
   Free eSIM allowances keep shrinking: one brand halved its gift data, another just switched off 26 destinations. This page keeps only evergreen offers that are still live, with what you get, what it really costs and what may change.

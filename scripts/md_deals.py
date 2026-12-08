@@ -189,7 +189,7 @@ def load_md_deals() -> list[tuple[dict, dict, dict]]:
         }
         if explicit_verified:
             zh["verified"] = True
-        # 参与资格：表单里没选的不写，沿用 deals.json 已有值（2026-12-06 加入表单）
+        # 参与资格（2026-12-06 加入表单）：选了就写；表单里留空 = 清空（见 CLEARABLE，2026-12-08 起），不再沿用旧值
         cn = _s(meta.get("cn_usable")).lower()
         if cn in ("yes", "true"):
             zh["cn_usable"] = True

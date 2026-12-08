@@ -1,27 +1,15 @@
 ---
-title: "英区 TopCashback × Lebara：£1.48 的 5GB 套餐，两单拿回 £26 返现"
+title: "TopCashback 英区：Lebara £1.48 两单拿 £26"
 url: topcashback-lebara-uk-esim
 description: "Lebara 5GB 前 4 个月 £1.48，Uswitch 返 £12、Confused.com 返 £14，两单 £2.96 拿回 £26，难在 eSIM 激活。"
 category: esim
-kicker: "英区返现攻略"
-crumb: "英区 TopCashback × Lebara 返现"
 date: 2026-12-03
 verified: 2026-11-29
 modified: 2026-12-05
 draft: false
-seo_title: "TopCashback 英区：Lebara £1.48 两单拿 £26"
-topic: "返现与返利"
-card_title: "Lebara £1.48：两单拿回 £26"
-card_desc: "Uswitch 与 Confused.com 各一单，附激活与关续费 →"
 read_note: "TopCashback 英区两个商家页与 Uswitch 的 Lebara 报价；eSIM 激活与 APN 来自参考文章与公开实测，Lebara 官方仍要求在英国境内激活。"
-title_en: "TopCashback UK × Lebara: Two £1.48 Orders, £26 Back"
+title_en: "TopCashback UK: £26 Back on Two £1.48 eSIMs"
 description_en: "Lebara's 5GB plan is £1.48 for four months; Uswitch pays £12 and Confused.com £14, so two orders return £26. Activating the eSIM is the hard part."
-kicker_en: "UK CASHBACK GUIDE"
-crumb_en: "TopCashback UK × Lebara"
-seo_title_en: "TopCashback UK: £26 Back on Two £1.48 eSIMs"
-topic_en: "Cashback"
-card_title_en: "Lebara at £1.48: £26 back on two orders"
-card_desc_en: "One order on each route, plus activation and renewal →"
 read_note_en: "The two TopCashback UK merchant pages and the Uswitch Lebara listing; activation steps and APN follow the original write-up and public tests, while Lebara still asks for activation inside the UK."
 body_en: |
   The UK version pays better: Lebara's 5GB plan runs at £1.48 a month on promo, and TopCashback's two comparison routes pay £12 from Uswitch Mobile and £14 from Confused.com. £26 back for two £1.48 orders. The hard parts aren't ordering — they're keeping the tracking, activating the eSIM and stopping the renewal, in that order.

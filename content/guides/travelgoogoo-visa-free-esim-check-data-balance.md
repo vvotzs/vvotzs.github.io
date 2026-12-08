@@ -3,16 +3,12 @@ title: "Travelgoogoo×Visa免费eSIM：1GB流量怎么查"
 url: travelgoogoo-visa-free-esim-check-data-balance
 description: "用亚太区 Visa 领的 Travelgoogoo 免费 eSIM 没有 USSD 查询码，只能在 WhatsApp 发 Usage；附收不到回信的排查与各卡等级额度。"
 category: esim
-kicker: "查流量实操"
-crumb: "Travelgoogoo 查流量"
 date: 2026-12-07
 verified: 2026-12-07
 draft: false
 deal: travelgoogoo-visa-free-esim-apac
 title_en: "Travelgoogoo Visa eSIM: Check 1GB on WhatsApp"
 description_en: "No USSD code for a Travelgoogoo Visa eSIM balance: send Usage on WhatsApp. What each card tier gets, why Debit and Business cards fail, and what 1GB covers."
-kicker_en: "FIELD NOTES"
-crumb_en: "Travelgoogoo data check"
 body_en: |
   Redeemed the free Travelgoogoo eSIM with an Asia-Pacific Visa card and now cannot find your data balance? There is no USSD code; the channel that reliably works is WhatsApp: once the eSIM is active, send the word Usage to the Travelgoogoo chat. This guide covers the check, what to do when the message never arrives, what each card tier gets, and what 1GB is actually good for.
 

@@ -1,26 +1,14 @@
 ---
-title: "英区 TopCashback × Asda Mobile：£5 的 3GB eSIM，返 £14 后净约 £9"
+title: "TopCashback 英区：Asda £5 3GB eSIM 返 £14"
 url: topcashback-asda-mobile-uk-esim
 description: "Asda Mobile 3GB 套餐固定 £5、无合约，结算选 eSIM；TopCashback 英区 Confused.com 商家页挂 £14 返现，净约 £9。"
 category: esim
-kicker: "英区返现攻略"
-crumb: "英区 TopCashback × Asda Mobile 返现"
 date: 2026-12-06
 verified: 2026-12-06
 draft: false
-seo_title: "TopCashback 英区：Asda £5 3GB eSIM 返 £14"
-topic: "返现与返利"
-card_title: "Asda Mobile £5/3GB：返 £14，净约 £9"
-card_desc: "Confused.com Sim Only 渠道，附 eSIM 与保号 →"
 read_note: "Asda Mobile 官方 £5/3GB 套餐页、eSIM 结算选项、Wi-Fi Calling、充值/180 天规则与漫游费率页，以及 TopCashback 英区 Confused.com Sim Only 商家页；追踪时长与审核周期来自社区反馈，非官方承诺。"
-title_en: "TopCashback UK × Asda Mobile: A £5 3GB eSIM With £14 Back"
+title_en: "TopCashback UK: £14 Back on a £5 Asda 3GB eSIM"
 description_en: "Asda Mobile's 3GB plan is a flat £5 with no contract and an eSIM at checkout; TopCashback UK lists £14 back, about £9 net, if tracking survives."
-kicker_en: "UK CASHBACK GUIDE"
-crumb_en: "TopCashback UK × Asda Mobile"
-seo_title_en: "TopCashback UK: £14 Back on a £5 Asda 3GB eSIM"
-topic_en: "Cashback"
-card_title_en: "Asda Mobile £5/3GB: £14 back, about £9 net"
-card_desc_en: "Through Confused.com Sim Only, with eSIM and keep-alive →"
 read_note_en: "Asda Mobile's official £5/3GB plan page, eSIM checkout option, Wi-Fi Calling, top-up/180-day rules and roaming rates, plus the TopCashback UK Confused.com Sim Only merchant page; tracking and approval timings come from community reports, not an official promise."
 body_en: |
   This one is simpler than the Lebara route: Asda Mobile's 3GB one-month plan is a flat £5 with no contract, and checkout offers an eSIM. TopCashback UK lists £14 on the Confused.com Sim Only merchant page, leaving about £9 after the plan. Three things decide it: enter the comparison from the cashback link, don't close pages mid-flow, and pick eSIM at checkout.

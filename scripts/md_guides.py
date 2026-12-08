@@ -8,15 +8,15 @@ content/guides/<slug>.md，daily-rebuild 工作流随即重建。这里把每篇
 文件格式：
     ---
     title: 标题（必填）
-    description: 摘要，建议 120–156 字（搜索结果里显示的那段）
+    description: 摘要，现有文章中文约 65–85 字、英文 1–2 句（搜索结果与卡片摘要都由它来）
     category: ai | cloud | esim | bank | software | crypto
     date: 2026-12-05（必填；缺了或格式不对构建失败，草稿除外）
-    verified: 2026-12-05（可选，「最后核验」；不填等于发布日。旧字段 updated 仍兼容）
+    verified: 2026-12-05（可选，「最后核验」；不填等于发布日）
     deal: 关联条目 id（可选；填了就在指南底部挂详情页，详情页也会链回本文）
     draft: false
     title_en / description_en / body_en: 英文版（可选；不写就只出中文页，不生成 /en/ 页）
-    seo_title / topic / card_title / card_desc / read_note / modified（及 *_en）：可选，见 .pages.yml 说明
-    crumb / crumb_en: 面包屑里的短标题（可选；不写按标题前 18 / 40 字截）
+    read_note / modified（及 *_en）：可选，见 .pages.yml 说明
+    （卡片小标签 / 专题标签 = 分类名；面包屑 = 标题冒号或问号前那段，过长按分句截；卡片摘要由描述截出）
     ---
     正文 Markdown。第一段是导语；「## 小标题」分节；「- 」要点；「1. 」步骤；
     「> 」提醒框；单独一行的 ![说明](图片) 插图；整段都是链接的列表变成「来源与参考」。
@@ -568,15 +568,129 @@ def _ann(where: str, msg: str) -> None:
         print(f"  ! {msg}", file=sys.stderr)
 
 
-def _cut(text: str, limit: int) -> str:
-    text = text.strip()
-    if len(text) <= limit:
-        return text
-    for p in "。！？；.!?;":
-        k = text.rfind(p, 0, limit)
-        if k >= limit // 2:
-            return text[: k + 1]
-    return text[:limit]
+# 截断（2026-12-08 审计 C-5 重写）：只在分句边界收口，绝不切在小数（£1.48、94.2）或英文单词中间。
+# 优先级：句末（。！？； 或后跟空格的 . ! ? ;）> 分句（，：；或后跟空格的 , :）> 并列（、 或英文「, 大写词」）> 词边界。
+# 英文里并列逗号（「US, Canada, Australia」）不如直接在词边界截；中文没有词边界，并列顿号优先于硬截。
+# limit 默认按字符数；wide=True 时按显示宽度算（全角 1、半角 0.5，用于中文面包屑「24 个全角字」）。
+_SENT_CJK, _SENT_ASCII = "。！？；", ".!?;"
+_CLAUSE_CJK, _CLAUSE_ASCII = "，：", ",:"
+_TAIL_PUNCT = "。；，、：.;,:—–-·/ "
+_ZH_TAIL_STOP = "与和及或的了在是把被对从向并且而"
+_EN_STOP = {"a", "an", "the", "and", "or", "of", "to", "for", "with", "on", "in", "at", "by", "vs", "&"}
+_CLOSE = {"（": "）", "(": ")", "「": "」", "“": "”"}
+
+
+def _cw(ch: str) -> float:
+    import unicodedata
+    return 1.0 if unicodedata.east_asian_width(ch) in ("W", "F") else 0.5
+
+
+def _tidy_tail(t: str) -> str:
+    t = t.rstrip(_TAIL_PUNCT)
+    # 截断落在括号 / 引号里：补上对应的右半边（「初创额度（Google $2,000、AWS $5,000」→ 补「）」）；
+    # 左括号后面什么都没剩就整个去掉
+    for o, c in _CLOSE.items():
+        if t.count(o) > t.count(c):
+            k = t.rfind(o)
+            t = t[:k].rstrip(_TAIL_PUNCT) if not t[k + 1:].strip() else t + c
+    return t
+
+
+def _cut(text: str, limit: float, wide: bool = False, keep_end: bool = True, over: float = 1.0) -> str:
+    """把 text 截到 limit 内。keep_end=True 时句末标点保留（「…。」），否则去掉尾部标点（问号叹号保留）。
+    over > 1 时，limit 内找不到像样的边界，允许多走到 limit×over 内的第一个句末 / 分句处（卡片摘要用），
+    比硬截在半个词上好。"""
+    text = re.sub(r"\s+", " ", text.strip())
+    if wide:
+        n, w = 0, 0.0
+        for ch in text:
+            if w + _cw(ch) > limit:
+                break
+            w += _cw(ch)
+            n += 1
+    else:
+        n = int(limit)
+    if n >= len(text):
+        return text if keep_end else _tidy_tail(text)
+    floor = max(1, int(n * 0.45))
+    latin = sum(ch.isascii() for ch in text) >= 0.8 * len(text)
+
+    def nxt(k: int) -> str:
+        return text[k + 1] if k + 1 < len(text) else " "
+
+    def ascii_ok(k: int) -> bool:
+        # 半角标点只在后面是空白（或结尾）时算边界：排除 1.48、3:8、1,000、e.g 中间
+        return nxt(k).isspace()
+
+    def scan(pred) -> int:
+        for k in range(min(n, len(text) - 1), floor - 1, -1):
+            if pred(k):
+                return k
+        return -1
+
+    def scan_over(pred) -> int:
+        for k in range(n + 1, min(int(n * over), len(text) - 1) + 1):
+            if pred(k):
+                return k
+        return -1
+
+    def is_sent(k: int) -> bool:
+        ch = text[k]
+        return ch in _SENT_CJK or (ch in _SENT_ASCII and ascii_ok(k))
+
+    def is_clause(k: int) -> bool:
+        ch = text[k]
+        if ch in _CLAUSE_CJK:
+            return True
+        if ch in _CLAUSE_ASCII and ascii_ok(k):
+            # 英文「, 大写词」多是并列（US, Canada），算弱边界
+            return not (ch == "," and text[k + 2: k + 3].isupper())
+        return False
+
+    def is_weak(k: int) -> bool:
+        return text[k] == "、" or (text[k] == "," and ascii_ok(k))
+
+    def wch(c: str) -> bool:
+        return (c.isascii() and (c.isalnum() or c in ".,%$'-/")) or c in "£€₱₺¥₩"
+
+    def word_cut() -> str:
+        k = n
+        while k > 0 and wch(text[k - 1]) and wch(text[k]):
+            k -= 1
+        out = _tidy_tail(text[: k or n])
+        while len(out) > 1 and out[-1] in _ZH_TAIL_STOP and not latin:  # 中文硬截别停在「与」「的」上
+            out = _tidy_tail(out[:-1])
+        words = out.split(" ")
+        while len(words) > 1 and words[-1].lower() in _EN_STOP:  # 别停在 and / or / of 这类虚词上
+            words.pop()
+            out = _tidy_tail(" ".join(words))
+            words = out.split(" ")
+        return out
+
+    k = scan(is_sent)
+    if k >= 0:
+        out = text[: k + 1]
+        return out.rstrip() if keep_end else _tidy_tail(out)
+    k = scan(is_clause)
+    if k >= 0:
+        return _tidy_tail(text[:k])
+    if over > 1:
+        k = scan_over(lambda i: is_sent(i) or is_clause(i))
+        if k >= 0:
+            out = text[: k + 1] if is_sent(k) else text[:k]
+            return out.rstrip() if keep_end and is_sent(k) else _tidy_tail(out)
+    if latin:
+        return word_cut()
+    k = scan(is_weak)
+    if k >= 0:
+        return _tidy_tail(text[:k])
+    return word_cut()
+
+
+def _crumb(title: str, limit: float, wide: bool) -> str:
+    """面包屑末项：标题第一个「：」「:」「？」「?」之前的部分，过长再按分句 / 词边界截，不留尾部标点。"""
+    head = re.split(r"[：？?]|:(?!\d)", title, maxsplit=1)[0].strip() or title
+    return _cut(head, limit, wide=wide, keep_end=False).rstrip("？！?!")
 
 
 def load_one(path: Path, deals: dict[str, dict]) -> dict | None:
@@ -595,7 +709,7 @@ def load_one(path: Path, deals: dict[str, dict]) -> dict | None:
         if not (_s(meta.get("title_en")) and _s(meta.get("body_en"))):
             _ann(f"content/guides/{path.name}", f"跳过 {path.name}：发布语言是只英文，但英文标题或英文正文没写（本篇本次不上线）")
             return None
-        for k in ("title", "description", "kicker", "crumb", "seo_title", "topic", "card_title", "card_desc", "read_note"):
+        for k in ("title", "description", "read_note"):
             meta[k] = meta.get(f"{k}_en") or ""
         body = _s(meta.get("body_en"))
     title = _s(meta.get("title"))
@@ -619,7 +733,7 @@ def load_one(path: Path, deals: dict[str, dict]) -> dict | None:
         )
         _ann("", f"✗ content/guides/{path.name}：发布日期 date 缺失或不是 YYYY-MM-DD（{day or '空'}）")
         return None
-    checked = _s(meta.get("verified") or meta.get("updated"))[:10]
+    checked = _s(meta.get("verified"))[:10]
     if checked and not _iso_ok(checked):
         print(
             f"  ! ✗ content/guides/{path.name}：最后核验 verified 不是 YYYY-MM-DD（{checked}），"
@@ -729,27 +843,20 @@ def load_one(path: Path, deals: dict[str, dict]) -> dict | None:
         sections.append({"key": "s1", "short": P("正文", "Guide"), "h2": P("正文", "Guide"),
                          "blocks": [{"t": "p", "text": P(lead, lead_en)}]})
 
-    # 可选字段（2026-12-07 手写指南并入 Markdown）：搜索标题、专题标签、卡片标题 / 摘要、来源说明，
-    # 不填走默认，填了照写——并入的 30 篇靠它们保持原有搜索标题与卡片文案不变。
-    card_desc = _s(meta.get("card_desc")) or _cut(desc, 40).rstrip("。") + " →"
-    card_desc_en = _s(meta.get("card_desc_en")) or _cut(desc_en or title_en, 60).rstrip(".") + " →"
-    seo_t, seo_t_en = _s(meta.get("seo_title")), _s(meta.get("seo_title_en"))
-    topic, topic_en = _s(meta.get("topic")), _s(meta.get("topic_en"))
-    card_t = _s(meta.get("card_title")) or title
-    card_t_en = _s(meta.get("card_title_en")) or title_en
+    # 2026-12-08 统一：卡片标题 = 标题；卡片摘要由描述按分句截出；小标签、专题标签都 = 分类名；
+    # 面包屑由标题推出。不再有逐篇「差异化」字段（kicker / crumb / topic / card_desc / ended_title 已删）。
+    card_desc = _cut(desc, 40, keep_end=False, over=1.3) + " →"
+    card_desc_en = _cut(desc_en or title_en, 60, keep_end=False, over=1.3) + " →"
+    cat_name = P(CAT_ZH[cat], CAT_EN[cat])
+    # 来源说明是正文性质（核验来源 / 读取日期），保留可填
     note = _s(meta.get("read_note")) or f"本站 {day} 撰写。"
     note_en = _s(meta.get("read_note_en")) or f"Written by Deal Hunter, {day}."
-    # 卡片 / 标题上方的小标签：表单「小标签」可自定义，不填用「实操笔记」
-    kick = _s(meta.get("kicker")) or "实操笔记"
-    kick_en = _s(meta.get("kicker_en")) or "FIELD NOTES"
     # 限时指南（2026-12-08 补回）：表单「活动截止日期」end + 结束提示标题/说明（中英各一）。
     # 过了 end 当天，每日重建自动在正文顶上挂「活动已结束」提示；不填 end 的指南输出不变。
     end_d = _s(meta.get("end"))[:10]
     ended = {}
     if _iso_ok(end_d):
-        et = _s(meta.get("ended_title")) or f"这场活动已于 {end_d} 结束"
-        et_en = _s(meta.get("ended_title_en")) or f"This offer ended on {end_d}"
-        ended = {"end": end_d, "ended_t": P(et, et_en),
+        ended = {"end": end_d, "ended_t": P(f"这场活动已于 {end_d} 结束", f"This offer ended on {end_d}"),
                  "ended_b": P(_s(meta.get("ended_note")), _s(meta.get("ended_note_en")))}
     elif end_d:
         _ann(f"content/guides/{path.name}", f"{path.name}：活动截止日期 end 不是 YYYY-MM-DD，已忽略")
@@ -758,7 +865,7 @@ def load_one(path: Path, deals: dict[str, dict]) -> dict | None:
         "source": "md",
         "zh_only": zh_only,
         "en_only": lang == "en",
-        "topic": P(topic or CAT_ZH[cat], topic_en or CAT_EN[cat]),
+        "topic": cat_name,
         "layout": "prose",
         "cat": cat,
         "icon": cat,
@@ -766,17 +873,15 @@ def load_one(path: Path, deals: dict[str, dict]) -> dict | None:
         "verified": checked,
         "modified": max(checked, mod) if _iso_ok(mod) else checked,
         "h1": P(title, title_en),
-        "seo_title": P(seo_t or f"{title} · 羊毛情报局", seo_t_en or title_en),
+        "seo_title": P(f"{title} · 羊毛情报局", title_en),
         "desc": P(desc, desc_en),
-        "kicker": P(kick, kick_en),
-        "crumb": P(_s(meta.get("crumb")) or _cut(title, 18), _s(meta.get("crumb_en")) or _cut(title_en, 40)),
+        "crumb": P(_crumb(title, 24, True), _crumb(title_en, 42, False) if title_en else None),
         "lead": P(lead or desc, lead_en or desc_en),
         "read_note": P(note, note_en),
-        "meta_note": P(kick, kick_en.capitalize() if kick_en.isupper() else kick_en),
         "jump_aria": P("本页目录", "On this page"),
         "about": P(title, title_en),
-        "card": {"icon": cat, "kicker": P(kick, kick_en),
-                 "title": P(card_t, card_t_en), "desc": P(card_desc, card_desc_en)},
+        "card": {"icon": cat, "kicker": cat_name,
+                 "title": P(title, title_en), "desc": P(card_desc, card_desc_en)},
         "sections": sections,
         "cta": {"main": P(f"看全部{CAT_ZH[cat]}优惠", f"All {CAT_EN[cat]} deals"),
                 "deal": P("条目详情", "Entry details"), "home": P("回首页", "Home")},

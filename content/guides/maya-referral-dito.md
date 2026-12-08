@@ -1,26 +1,14 @@
 ---
-title: "Maya 邀请注册送 ₱50：用 DITO 号开户，再拿去充 DITO 话费"
+title: "Maya 邀请注册送 ₱50，回充 DITO 话费"
 url: maya-referral-dito
 description: "用 DITO 的 +63 号注册 Maya，填邀请码、升级账户并首笔充值 ₱100，拿 ₱50 券 60 天内领；到账后再充回 DITO，等于把保号钱拿了回来。"
 category: bank
-kicker: "钱包实操指南"
-crumb: "Maya 邀请 ₱50 × DITO"
 date: 2026-12-05
 verified: 2026-12-05
 draft: false
-seo_title: "Maya 邀请注册送 ₱50，回充 DITO 话费"
-topic: "银行与汇款"
-card_title: "Maya 邀请注册送 ₱50，回充 DITO"
-card_desc: "DITO 号注册、护照升级、首笔 ₱100 交易与券的有效期 →"
 read_note: "Maya 官方推荐页 maya.ph/refer（活动期 2026-11-01 至 12-31）与帮助中心，2026-12-05 读取；截图为 2026 年 6 月那一期的新户券。"
-title_en: "Maya's ₱50 Sign-Up Bonus With a DITO Number"
+title_en: "Maya ₱50 Referral With a DITO +63 Number"
 description_en: "Open Maya with a DITO +63 number, enter the invite code, upgrade and top up ₱100 to get a ₱50 voucher within 60 days; then send it back to DITO."
-kicker_en: "WALLET HOW-TO"
-crumb_en: "Maya ₱50 × DITO"
-seo_title_en: "Maya ₱50 Referral With a DITO +63 Number"
-topic_en: "Banking"
-card_title_en: "Maya's ₱50 sign-up voucher, back into DITO"
-card_desc_en: "Sign up with DITO, upgrade with a passport, first ₱100 transaction →"
 read_note_en: "Maya's official referral page, maya.ph/refer (promo runs 1 Nov to 31 Dec 2026), and Help Center, read 5 Dec 2026; the screenshot is a new-user voucher from the June 2026 round."
 body_en: |
   Maya is a Philippine e-wallet: sign-up needs a Philippine number that receives SMS, and foreigners upgrade with a passport. A DITO eSIM gives you that +63 number, and a new Maya user who enters an invite code, upgrades and makes a first transaction gets a ₱50 voucher. That first transaction can be load for your own DITO number, and the ₱50 can top up DITO again later.

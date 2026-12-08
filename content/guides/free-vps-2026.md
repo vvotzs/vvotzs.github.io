@@ -3,15 +3,11 @@ title: "2026 免费 VPS：只剩 Oracle 与 Google Cloud"
 url: free-vps-2026
 description: "真正不过期的免费 VPS 只剩 Oracle Always Free 与 Google Cloud e2-micro（1GB、美国）；AWS、Azure 已改成限时额度。"
 category: cloud
-kicker: "永久免费 VPS"
-crumb: "2026 免费 VPS 盘点"
 date: 2026-12-06
 verified: 2026-12-06
 draft: false
 title_en: "Free VPS in 2026: Only Oracle and Google Cloud"
 description_en: "In December 2026 only Oracle Always Free and Google Cloud's e2-micro give a free VPS with no end date. AWS and Azure credits expire; unknown hosts bill later."
-kicker_en: "FREE VPS"
-crumb_en: "Free VPS in 2026"
 body_en: |
   The short version: as of December 2026, only Oracle Cloud Always Free and Google Cloud's e2-micro give you a VPS that keeps running with no end date. AWS and Azure hand out credit that lasts a few months and then stops the machine. Every figure below was re-checked against the official pages on 6 December 2026, and the parts of older guides that no longer match are called out.
 

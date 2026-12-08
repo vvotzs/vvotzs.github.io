@@ -1,27 +1,15 @@
 ---
-title: "OpenCode 免费模型怎么用：内置限免、免费 API 与本地模型的限额对照"
+title: "OpenCode 免费模型：13 款内置限免对照"
 url: opencode-free-models
 description: "OpenCode 内置 13 款限免模型，另有 OpenRouter、NIM、Groq 与本地 Ollama 兜底；按 RPM、RPD 对比限额，写清哪条会留存数据。"
 category: ai
-kicker: "OpenCode 免费模型指南"
-crumb: "OpenCode 免费模型"
 date: 2026-12-04
 verified: 2026-12-04
 modified: 2026-12-05
 draft: false
-seo_title: "OpenCode 免费模型：13 款内置限免对照"
-topic: "AI 编程"
-card_title: "内置限免、免费 API 与本地模型怎么选"
-card_desc: "11 家平台的免费额度与 RPM/RPD 限制，附接入步骤 →"
 read_note: "各平台官方文档，2026-12-04 读取；标「常见反馈」的未经官方确认，未写明的汇总在「提醒与待核实」。"
-title_en: "Free Models in OpenCode: Built-in Freebies, Free APIs and Local Models"
+title_en: "OpenCode Free Models: 13 Built-in and Free APIs"
 description_en: "OpenCode ships 13 free models, with OpenRouter, NVIDIA NIM, Groq and local Ollama as backups. Limits by RPM, RPD and TPD, and which free tiers keep your data."
-kicker_en: "OPENCODE FREE MODELS"
-crumb_en: "OpenCode free models"
-seo_title_en: "OpenCode Free Models: 13 Built-in and Free APIs"
-topic_en: "AI coding"
-card_title_en: "Built-in, free APIs or local models"
-card_desc_en: "Free allowances and rate limits across 11 providers, plus setup →"
 read_note_en: "Each provider's official docs, read 4 Dec 2026; items marked as common reports aren't confirmed by the provider, and anything not stated is collected under Caveats and open questions."
 body_en: |
   OpenCode is an open-source AI coding agent for the terminal. It ships a set of limited-time free models and can connect to almost any model provider with /connect. There are three ways to run it for free: the built-in free models, the free tiers of hosted APIs, and models running on your own machine.

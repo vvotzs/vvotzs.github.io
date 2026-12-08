@@ -1,26 +1,14 @@
 ---
-title: "eSIM 下载或激活失败报错全解：Reason Code 3.8、Read timed out 与 eUICC 空间不足"
+title: "eSIM 激活失败报错全解：3.8、超时与空间不足"
 url: fix-esim-activation-errors-3-8-timeout
 description: "eSIM 下载失败按报错码查：Reason 3.8 是激活码被拒、8.1/4.8 是空间不足、Read timed out 是网络；附 SGP.22 对照与逐条处理。"
 category: esim
-kicker: "eSIM 排障"
-crumb: "eSIM 激活失败报错全解"
 date: 2026-12-07
 verified: 2026-12-07
 draft: false
-seo_title: "eSIM 激活失败报错全解：3.8、超时与空间不足"
-topic: "eSIM 流量"
-card_title: "eSIM 激活失败报错全解：3.8、超时、空间不足"
-card_desc: "SGP.22 状态码对照与逐条处理 →"
 read_note: "GSMA SGP.22 v2.6.1 原文、Oracle Java 文档与 Apple、Google、三星官方帮助页，2026-12-07 读取；未写明的标待核实。"
-title_en: "eSIM Download and Activation Errors: Reason Code 3.8, Read Timed Out and a Full eUICC"
+title_en: "eSIM Activation Errors: 3.8, Timeouts, Full eUICC"
 description_en: "Read the eSIM error code first: 3.8 means the activation code was refused, 8.1/4.8 a full eUICC, Read timed out a network issue, each mapped to SGP.22."
-kicker_en: "ESIM TROUBLESHOOTING"
-crumb_en: "eSIM activation errors"
-seo_title_en: "eSIM Activation Errors: 3.8, Timeouts, Full eUICC"
-topic_en: "eSIM data"
-card_title_en: "eSIM activation errors: 3.8, timeouts, full eUICC"
-card_desc_en: "SGP.22 status codes and what to do for each →"
 read_note_en: "GSMA SGP.22 v2.6.1, the Oracle Java docs and Apple, Google and Samsung help pages, read 7 Dec 2026; anything not stated there is marked unverified."
 body_en: |
   The usual ways an eSIM install fails: Download Failed with java.net.SocketTimeoutException: Read timed out after Confirm Profile in an eSIM manager app; Couldn't activate service on a Pixel with Subject Code 8.2.6 and Reason Code 3.8; or an out-of-space error halfway through. Most of these codes come from the GSMA eSIM specification SGP.22. Look the code up first, then decide whether to retry on another network, delete an old eSIM or ask the seller for a new code.

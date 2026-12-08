@@ -1,26 +1,14 @@
 ---
-title: "转账显示「已完成」但对方没到账：用 TxID 查清卡在哪一步"
+title: "加密货币转账未到账：用 TxID 查卡在哪步"
 url: crypto-deposit-not-credited
 description: "转出显示「已完成」只代表交易发出，对方要等确认数、Memo、网络都对上才入账；先用 TxID 在区块浏览器查，链上失败找转出方，成功未入账找接收方。"
 category: crypto
-kicker: "加密货币排障"
-crumb: "转出已完成、对方未到账"
 date: 2026-12-07
 verified: 2026-12-07
 draft: false
-seo_title: "加密货币转账未到账：用 TxID 查卡在哪步"
-topic: "加密货币"
-card_title: "转出已完成、对方未到账：按 TxID 排查"
-card_desc: "区块浏览器状态、确认数、Memo/Tag 与网络选错 →"
 read_note: "Binance、Kraken、Coinbase 官方帮助页与 ethereum.org、Bitcoin 开发者文档、Bitcoin Core FAQ，2026-12-07 读取；确认数会变，以各平台当前页面为准。"
-title_en: "Crypto Transfer \"Completed\" but Not Credited: Use the TxID to Find Where It's Stuck"
+title_en: "Crypto Transfer Not Credited? Check the TxID"
 description_en: "“Completed” only means the transaction left. Find the TxID, read the block explorer, then check confirmations, memo, network and minimum before asking anyone."
-kicker_en: "CRYPTO TROUBLESHOOTING"
-crumb_en: "Completed but not credited"
-seo_title_en: "Crypto Transfer Not Credited? Check the TxID"
-topic_en: "Crypto"
-card_title_en: "Completed but not credited: check by TxID"
-card_desc_en: "Explorer status, confirmations, memo/tag and wrong networks →"
 read_note_en: "Official Binance, Kraken and Coinbase help pages, ethereum.org, the Bitcoin developer docs and the Bitcoin Core FAQ, read 7 Dec 2026; confirmation counts change, so check each platform's current page."
 body_en: |
   The withdrawal page says Completed, but the receiving exchange shows Confirming, or nothing at all. The two sides mean different things: the sender's Completed usually just means it has sent the transaction, while the receiver credits your account only once there are enough confirmations on chain and the address and memo match. Work through the TxID, the block explorer, confirmations, memo or tag, and network and address, in that order.

@@ -1,26 +1,14 @@
 ---
-title: "WinXDVD 圣诞日历 2026：22 款 Windows 软件分两轮免费领，2026-12-28 截止"
+title: "WinXDVD 圣诞日历 2026：22 款软件免费"
 url: winxdvd-christmas-giveaway
 description: "WinXDVD 圣诞日历 2026 送 22 款 Windows 软件，分两轮、截止 12/28 23:59 PST；多数不含免费升级，部分只有 6–12 个月。"
 category: software
-kicker: "软件限免指南"
-crumb: "WinXDVD 圣诞日历 2026"
 date: 2026-12-05
 verified: 2026-12-05
 draft: false
-seo_title: "WinXDVD 圣诞日历 2026：22 款软件免费"
-topic: "软件限免"
-card_title: "WinXDVD 圣诞日历 2026：22 款软件（至 12/28）"
-card_desc: "两轮清单、授权时长、领取步骤与截止时间 →"
 read_note: "WinXDVD 官方圣诞活动页，2026-12-05 读取；未写明的标待核实。"
-title_en: "WinXDVD's 2026 Christmas Giveaway: 22 Windows Apps, Ends 28 Dec"
+title_en: "WinXDVD Christmas 2026: 22 Free Apps Until Dec 28"
 description_en: "WinXDVD's 2026 Christmas calendar gives away 22 Windows apps in two rounds, ends 28 Dec 23:59 PST. Most licences exclude upgrades and reinstalls."
-kicker_en: "SOFTWARE FREEBIES"
-crumb_en: "WinXDVD Christmas giveaway"
-seo_title_en: "WinXDVD Christmas 2026: 22 Free Apps Until Dec 28"
-topic_en: "Software freebies"
-card_title_en: "WinXDVD Christmas giveaway: 22 apps (to 28 Dec)"
-card_desc_en: "Both rounds, license terms, claim steps and the deadline →"
 read_note_en: "WinXDVD's official Christmas page, read 5 Dec 2026; anything not stated is marked unverified."
 body_en: |
   WinXDVD is Digiarty's brand for DVD and video tools, and it runs a Christmas giveaway every December. The 2026 edition, with 13 partner brands, offers 20 partner apps plus 2 of its own, valued at $1,029 in total by WinXDVD, and everything ends on 28 Dec 2026 at 11:59 p.m. PST. Most giveaway copies come without free upgrades and some last only 6 or 12 months.

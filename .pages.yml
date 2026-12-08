@@ -3,8 +3,8 @@
 # 渲染规则见 scripts/md_guides.py；版式与手写指南一致。
 # 正文插图（2026-12-06 开）：上传到 assets/guides/uploads，图单独占一行，「说明」写在图片的替代文字里；
 # 构建时超过 300 KB 的 jpg/png 自动压成同名 .webp（最宽 1600），页面引用压缩版。
-# 表单没列的键（如 crumb、deals、brand、source、last_verified）保存时原样保留；
-# Pages CMS 默认只写表单里有的键，手写或 Hark 补的字段会在手机上改一次就丢（2026-12-06）
+# settings.content.merge: true：表单没列的键（如条目的 value_num、verified、domain、source、brand_en）保存时原样保留；
+# 不开的话 Pages CMS 只写表单里有的键，手写或 Hark 补的字段会在手机上改一次就丢（2026-12-06）
 settings:
   content:
     merge: true
@@ -32,7 +32,7 @@ content:
         order: desc
     fields:
       - name: title
-        label: 标题（页面 H1 和搜索标题，建议 30 字内；发布语言选「只英文」时可留空）
+        label: 标题（页面 H1、搜索标题、卡片标题共用，建议 30 字内；发布语言选「只英文」时可留空）
         type: string
       - name: url
         label: 网址名（只用英文小写、数字和 -，例：wise-card-guide，发布后别改）
@@ -42,7 +42,7 @@ content:
           regex: "^[a-z0-9][a-z0-9-]{1,79}$"
           message: 只能用英文小写、数字和 -，至少 2 个字符
       - name: description
-        label: 描述（搜索结果里的那段话，120–156 字；不要写日期；不填就取正文第一段）
+        label: 描述（搜索结果里的那段话，现有文章约 65–85 字；卡片摘要也从这里截；不要写日期；不填就取正文第一段）
         type: text
       - name: lang
         label: 发布语言（中英都发 / 只发中文 / 只发英文；只发英文时填下面的 EN 字段即可）
@@ -66,12 +66,6 @@ content:
             - { value: bank, label: 海外卡与汇款 }
             - { value: software, label: 软件 }
             - { value: crypto, label: 加密货币 }
-      - name: kicker
-        label: 小标签（分类旁边那行字，例：美区返现攻略；不填显示「实操笔记」）
-        type: string
-      - name: crumb
-        label: 面包屑短标题（可选，例：2026 免费 VPS 盘点；不填取标题前 18 字）
-        type: string
       - name: date
         label: 发布日期
         type: date
@@ -82,9 +76,6 @@ content:
       - name: end
         label: 活动截止日期（限时活动才填；过了这天页面顶部自动显示「活动已结束」）
         type: date
-      - name: ended_title
-        label: 结束提示标题（可选；不填显示「这场活动已于 截止日期 结束」）
-        type: string
       - name: ended_note
         label: 结束提示说明（可选，一两句：之后还能做什么）
         type: text
@@ -756,7 +747,7 @@ content:
           label: "{fields.title} · {fields.url}"
           search: title,url
       - name: related_guides
-        label: 关联文章（可选，多选；两篇文末「站内相关」互相出现）
+        label: 关联文章（可选，多选；两篇文末「站内相关」互相出现，但每篇站内相关最多 5 条，超出的不显示，构建日志会提示）
         type: reference
         options:
           collection: guides
@@ -791,18 +782,6 @@ content:
       - name: modified
         label: 最后改动（可选；只删改文字、没重新核验事实时填当天，搜索引擎看到的更新日期跟着走）
         type: date
-      - name: seo_title
-        label: 搜索标题（可选，浏览器标签和搜索结果里的标题；不填用「标题 · 羊毛情报局」）
-        type: string
-      - name: topic
-        label: 专题标签（可选，标题下和指南合集卡片上那个小标签；不填显示分类名）
-        type: string
-      - name: card_title
-        label: 卡片标题（可选，指南合集、分类页、条目详情页里那张卡片的标题；不填用标题）
-        type: string
-      - name: card_desc
-        label: 卡片摘要（可选，分类页指南卡片的一句话，以「→」结尾；不填取描述前 40 字）
-        type: string
       - name: read_note
         label: 来源说明（可选，「来源与参考」末尾那句；不填写「本站 发布日 撰写。」）
         type: string
@@ -843,32 +822,11 @@ content:
       - name: title_en
         label: "EN · Title (H1 + search title, under 60 chars; fill Title and Body to publish the English page)"
         type: string
-      - name: kicker_en
-        label: "EN · Kicker (optional, e.g. US CASHBACK GUIDE)"
-        type: string
-      - name: crumb_en
-        label: "EN · Breadcrumb (optional, e.g. Free VPS in 2026; defaults to the first 40 chars of the title)"
-        type: string
       - name: description_en
         label: "EN · Description (search snippet, 120–155 chars)"
         type: text
-      - name: seo_title_en
-        label: "EN · Search title (optional; defaults to the title)"
-        type: string
-      - name: topic_en
-        label: "EN · Topic tag (optional; defaults to the category name)"
-        type: string
-      - name: card_title_en
-        label: "EN · Card title (optional; defaults to the title)"
-        type: string
-      - name: card_desc_en
-        label: "EN · Card summary (optional, ends with →; defaults to the first 60 chars of the description)"
-        type: string
       - name: read_note_en
         label: "EN · Source note (optional, last line of Sources)"
-        type: string
-      - name: ended_title_en
-        label: "EN · Ended notice title (optional; defaults to 'This offer ended on <end date>')"
         type: string
       - name: ended_note_en
         label: "EN · Ended notice text (optional, one or two sentences)"
@@ -1205,7 +1163,7 @@ content:
         type: text
         required: true
       - name: steps
-        label: 操作步骤（每步一项）
+        label: 操作步骤（每步一项；全部清空不会删掉已有步骤，要改请逐条改写）
         type: string
         list: true
       - name: risk
@@ -1246,7 +1204,7 @@ content:
         label: "EN · Requirements"
         type: text
       - name: steps_en
-        label: "EN · Steps (one per item)"
+        label: "EN · Steps (one per item; required whenever the Chinese steps are filled, otherwise the whole entry is held back)"
         type: string
         list: true
       - name: risk_en
@@ -1941,7 +1899,7 @@ content:
         list: true
         fields:
           - { name: enabled, label: 显示, type: boolean, default: true }
-          - { name: position, label: 放第几张（1 = 最前，默认 3）, type: number, default: 3, options: { min: 1, max: 30, step: 1 } }
+          - { name: position, label: 优先级（这里只显示一张：启用的里数字最小的胜出；默认 3）, type: number, default: 3, options: { min: 1, max: 30, step: 1 } }
           - { name: title, label: 标题（中文页；有图时作图片说明）, type: string, required: true }
           - { name: title_en, label: 标题（英文页；不填则英文页不显示这张）, type: string }
           - { name: desc, label: 说明（可选，一句话；有图时不显示）, type: string }
@@ -1954,7 +1912,7 @@ content:
         list: true
         fields:
           - { name: enabled, label: 显示, type: boolean, default: true }
-          - { name: position, label: 放第几张（1 = 最前，默认 3）, type: number, default: 3, options: { min: 1, max: 30, step: 1 } }
+          - { name: position, label: 优先级（这里只显示一张：启用的里数字最小的胜出；默认 3）, type: number, default: 3, options: { min: 1, max: 30, step: 1 } }
           - { name: title, label: 标题（中文页；有图时作图片说明）, type: string, required: true }
           - { name: title_en, label: 标题（英文页；不填则英文页不显示这张）, type: string }
           - { name: desc, label: 说明（可选，一句话；有图时不显示）, type: string }
@@ -1967,7 +1925,7 @@ content:
         list: true
         fields:
           - { name: enabled, label: 显示, type: boolean, default: true }
-          - { name: position, label: 放第几张（1 = 最前，默认 3）, type: number, default: 3, options: { min: 1, max: 30, step: 1 } }
+          - { name: position, label: 优先级（这里只显示一张：启用的里数字最小的胜出；默认 3）, type: number, default: 3, options: { min: 1, max: 30, step: 1 } }
           - { name: title, label: 标题（中文页；有图时作图片说明）, type: string, required: true }
           - { name: title_en, label: 标题（英文页；不填则英文页不显示这张）, type: string }
           - { name: desc, label: 说明（可选，一句话；有图时不显示）, type: string }
@@ -1980,7 +1938,7 @@ content:
         list: true
         fields:
           - { name: enabled, label: 显示, type: boolean, default: true }
-          - { name: position, label: 放第几张（1 = 最前，默认 3）, type: number, default: 3, options: { min: 1, max: 30, step: 1 } }
+          - { name: position, label: 优先级（这里只显示一张：启用的里数字最小的胜出；默认 3）, type: number, default: 3, options: { min: 1, max: 30, step: 1 } }
           - { name: title, label: 标题（中文页；有图时作图片说明）, type: string, required: true }
           - { name: title_en, label: 标题（英文页；不填则英文页不显示这张）, type: string }
           - { name: desc, label: 说明（可选，一句话；有图时不显示）, type: string }
@@ -1993,7 +1951,7 @@ content:
         list: true
         fields:
           - { name: enabled, label: 显示, type: boolean, default: true }
-          - { name: position, label: 放第几张（1 = 最前，默认 3）, type: number, default: 3, options: { min: 1, max: 30, step: 1 } }
+          - { name: position, label: 优先级（这里只显示一张：启用的里数字最小的胜出；默认 3）, type: number, default: 3, options: { min: 1, max: 30, step: 1 } }
           - { name: title, label: 标题（中文页；有图时作图片说明）, type: string, required: true }
           - { name: title_en, label: 标题（英文页；不填则英文页不显示这张）, type: string }
           - { name: desc, label: 说明（可选，一句话；有图时不显示）, type: string }
@@ -2006,7 +1964,7 @@ content:
         list: true
         fields:
           - { name: enabled, label: 显示, type: boolean, default: true }
-          - { name: position, label: 放第几张（1 = 最前，默认 3）, type: number, default: 3, options: { min: 1, max: 30, step: 1 } }
+          - { name: position, label: 优先级（这里只显示一张：启用的里数字最小的胜出；默认 3）, type: number, default: 3, options: { min: 1, max: 30, step: 1 } }
           - { name: title, label: 标题（中文页；有图时作图片说明）, type: string, required: true }
           - { name: title_en, label: 标题（英文页；不填则英文页不显示这张）, type: string }
           - { name: desc, label: 说明（可选，一句话；有图时不显示）, type: string }
@@ -2043,7 +2001,7 @@ content:
         list: true
         fields:
           - { name: enabled, label: 显示, type: boolean, default: true }
-          - { name: position, label: 放第几张（1 = 最前，默认 3）, type: number, default: 3, options: { min: 1, max: 30, step: 1 } }
+          - { name: position, label: 优先级（这里只显示一张：启用的里数字最小的胜出；默认 3）, type: number, default: 3, options: { min: 1, max: 30, step: 1 } }
           - { name: title, label: 标题（中文页；有图时作图片说明）, type: string, required: true }
           - { name: title_en, label: 标题（英文页；不填则英文页不显示这张）, type: string }
           - { name: desc, label: 说明（可选，一句话；有图时不显示）, type: string }
@@ -2056,7 +2014,7 @@ content:
         list: true
         fields:
           - { name: enabled, label: 显示, type: boolean, default: true }
-          - { name: position, label: 放第几张（1 = 最前，默认 3）, type: number, default: 3, options: { min: 1, max: 30, step: 1 } }
+          - { name: position, label: 优先级（这里只显示一张：启用的里数字最小的胜出；默认 3）, type: number, default: 3, options: { min: 1, max: 30, step: 1 } }
           - { name: title, label: 标题（中文页；有图时作图片说明）, type: string, required: true }
           - { name: title_en, label: 标题（英文页；不填则英文页不显示这张）, type: string }
           - { name: desc, label: 说明（可选，一句话；有图时不显示）, type: string }
@@ -2069,7 +2027,7 @@ content:
         list: true
         fields:
           - { name: enabled, label: 显示, type: boolean, default: true }
-          - { name: position, label: 放第几张（1 = 最前，默认 3）, type: number, default: 3, options: { min: 1, max: 30, step: 1 } }
+          - { name: position, label: 优先级（这里只显示一张：启用的里数字最小的胜出；默认 3）, type: number, default: 3, options: { min: 1, max: 30, step: 1 } }
           - { name: title, label: 标题（中文页；有图时作图片说明）, type: string, required: true }
           - { name: title_en, label: 标题（英文页；不填则英文页不显示这张）, type: string }
           - { name: desc, label: 说明（可选，一句话；有图时不显示）, type: string }
@@ -2082,7 +2040,7 @@ content:
         list: true
         fields:
           - { name: enabled, label: 显示, type: boolean, default: true }
-          - { name: position, label: 放第几张（1 = 最前，默认 3）, type: number, default: 3, options: { min: 1, max: 30, step: 1 } }
+          - { name: position, label: 优先级（这里只显示一张：启用的里数字最小的胜出；默认 3）, type: number, default: 3, options: { min: 1, max: 30, step: 1 } }
           - { name: title, label: 标题（中文页；有图时作图片说明）, type: string, required: true }
           - { name: title_en, label: 标题（英文页；不填则英文页不显示这张）, type: string }
           - { name: desc, label: 说明（可选，一句话；有图时不显示）, type: string }
@@ -2095,7 +2053,7 @@ content:
         list: true
         fields:
           - { name: enabled, label: 显示, type: boolean, default: true }
-          - { name: position, label: 放第几张（1 = 最前，默认 3）, type: number, default: 3, options: { min: 1, max: 30, step: 1 } }
+          - { name: position, label: 优先级（这里只显示一张：启用的里数字最小的胜出；默认 3）, type: number, default: 3, options: { min: 1, max: 30, step: 1 } }
           - { name: title, label: 标题（中文页；有图时作图片说明）, type: string, required: true }
           - { name: title_en, label: 标题（英文页；不填则英文页不显示这张）, type: string }
           - { name: desc, label: 说明（可选，一句话；有图时不显示）, type: string }
@@ -2108,7 +2066,7 @@ content:
         list: true
         fields:
           - { name: enabled, label: 显示, type: boolean, default: true }
-          - { name: position, label: 放第几张（1 = 最前，默认 3）, type: number, default: 3, options: { min: 1, max: 30, step: 1 } }
+          - { name: position, label: 优先级（这里只显示一张：启用的里数字最小的胜出；默认 3）, type: number, default: 3, options: { min: 1, max: 30, step: 1 } }
           - { name: title, label: 标题（中文页；有图时作图片说明）, type: string, required: true }
           - { name: title_en, label: 标题（英文页；不填则英文页不显示这张）, type: string }
           - { name: desc, label: 说明（可选，一句话；有图时不显示）, type: string }

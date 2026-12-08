@@ -4,7 +4,7 @@ Bank（94 条）与 eSIM（100 条）全量在 `data/deals.json` 上各带 6 个
 详情页最常被追问的那句「我到底够不够格」。字段值一律是英文 code（枚举），
 页面文案由 `scripts/eligibility.py` 的标签表按语言取，所以英文页天然零 CJK。
 
-- 标定（每条填什么）：`scripts/label_eligibility.py`，幂等，漏标直接报错；
+- 填写（每条填什么）：条目 md（`content/deals/<id>.md`，Pages CMS「条目」表单的资格字段）是唯一事实源，`md_deals.py` 并进 `data/deals.json`；
 - 口径与标签（能填什么）：`scripts/eligibility.py`；
 - 渲染：`scripts/build_site.py` → 详情页正文「参与资格 / Eligibility」`<dl>`；
 - 结构化数据：同一个 Offer 里只映射 `eligibleRegion` / `ineligibleRegion`；
@@ -78,18 +78,14 @@ Funding / Availability`，取值也是英文（`Local ID or tax number` 等）�
 | `klook-data-bank-gift` | cn_ok_extra | foreign_only | 账户居住地必须是台 / 泰 / 马 / 越，大陆账号不符合 |
 
 `true-tat-asean-tourist-sim-8gb` 属于「只收东盟与印度护照」，六项字段推不出
-护照国籍限制，`kyc_level` 保留人工标定（`eligibility.KYC_KEEP`）。
+护照国籍限制，`kyc_level` 按人工核过的值写在它的 md 里。
 
 ## 新增条目时
 
-1. 在 `scripts/label_eligibility.py` 的 `ELIG` 里补一条（只写非默认值）；
-2. `python3 scripts/label_eligibility.py`；
-3. `python3 scripts/build_site.py && python3 scripts/check_schema.py`。
+1. 在 Pages CMS「条目」表单（即 `content/deals/<id>.md`）里填资格字段和 `kyc_level`（只填非默认值；留空 = 清空）；
+2. `python3 scripts/md_deals.py && python3 scripts/maintain_deals.py && python3 scripts/build_site.py && python3 scripts/check_schema.py`。
 
-非 Bank / eSIM 分类的条目如果也手工挂了这组字段（见上文的 13 条），要把它加进
-`scripts/label_eligibility.py` 的 `KEEP_EXTRA`，否则跑一次标定脚本就会被清回默认值。
-人工核过、但资格字段反推会拉错档的 `kyc_level`（如 dtcpay、sun-phuquoc、norma connect）
-放进 `scripts/eligibility.py` 的 `KYC_KEEP`。
-
-Bank / eSIM 新条目漏标会直接报错（`Bank / eSIM 漏标：…`），不会静默生成空区块；
-其他分类是可选填，写了就渲染。
+`kyc_level` 与资格字段反推不一致时（如 dtcpay、sun-phuquoc、norma connect 这类人工核过材料门槛的），
+以 md 里写的值为准；`eligibility.implied_kyc` 只给参考档位。
+原来的逐条标定脚本（label_eligibility.py / label_deals.py）已删：它们写 data/deals.json，
+下一次 md_deals.py 会按 md 盖回，早已不起作用。

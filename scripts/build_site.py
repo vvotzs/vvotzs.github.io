@@ -3180,7 +3180,7 @@ def render_deal_page(deal: dict, en: dict, lang: str, today, en_map: dict, relat
     secs.append(block(ui("dp_how"), how_html, "is-how"))
     # 2026-12-08 站长：eSIM 详情页在「怎么参与」（步骤 + 前提）之后嵌一张紧凑版工具，
     # 只有激活码没二维码时当场生成；页面上半部分（头部要点 / 字段 / 按钮）一个字不动。
-    if cat == "esim":
+    if cat == "esim" and esimqr_guide(lang):
         secs.append(esim_qr_section(lang))
     if risk:
         # 风险提示按「；」拆成要点，正文用常规色（体检 #7）
@@ -3501,7 +3501,7 @@ def render_deal_page(deal: dict, en: dict, lang: str, today, en_map: dict, relat
 <link rel="stylesheet" href="/assets/css/style.min.css?v={asset_ver('assets/css/style.min.css')}">
 <link rel="stylesheet" href="/assets/css/detail.min.css?v={asset_ver('assets/css/detail.min.css')}">
 {consent_css_link()}
-{esimqr_head() if cat == "esim" else ""}
+{esimqr_head() if cat == "esim" and esimqr_guide(lang) else ""}
 <meta name="dh-votes-base" content="{SUBMIT_ENDPOINT}">
 
 <script type="application/ld+json">
@@ -3601,7 +3601,7 @@ def render_deal_page(deal: dict, en: dict, lang: str, today, en_map: dict, relat
 {DP_FAV_JS}
 {consent_js()}
 <script src="/assets/js/votes.min.js?v={asset_ver('assets/js/votes.min.js')}" defer></script>
-{esimqr_scripts() if cat == "esim" else ""}
+{esimqr_scripts() if cat == "esim" and esimqr_guide(lang) else ""}
 </body>
 </html>
 """
@@ -6046,18 +6046,12 @@ def order_category_deals(deals: list[dict], slug: str, today=None, lang: str = "
 # 不进入 cat-list，不影响卡片排序与计数。
 # 2026-12-03 晚：一份分类可以挂多篇（eSIM / bank 同时挂两篇 TopCashback 提醒卡），
 # 所以值统一写成列表（顺序即页面上从上到下的顺序）。
-CAT_GUIDE_SLUGS = {
-    "esim": ("povnomad-advent-calendar", "free-esim-trials", "topcashback-lyca-mobile-us", "topcashback-lebara-uk-esim", "topcashback-asda-mobile-uk-esim", "esim-pdp-authentication-failure", "fix-esim-activation-errors-3-8-timeout", "free-test-esim-qr-codes", "esim-compatible-phones-devices-list"),
-    "bank": ("change-wise-wisetag", "maya-referral-dito", "sendwave-uk-maya-first-transfer", "topcashback-lyca-mobile-us", "topcashback-lebara-uk-esim", "topcashback-asda-mobile-uk-esim", "wise-account-deactivated", "topcashback-missing-cashback-claim"),
-    "ai": ("free-ai-api-credits", "opencode-free-models", "google-ai-plan-api-credits", "ai-startup-credits", "wajo-og-fo-invite", "chatgpt-subscription-api-credits", "google-ai-region-not-available", "reset-gemini-app-history", "claude-code-usage-limits"),
-    "cloud": ("google-workspace-turkey-domain", "alwaysdata-free-plan", "cloud-free-tier-comparison"),
-    "software": ("winxdvd-christmas-giveaway", "github-student-pack-rejected"),
-    "crypto": ("makefun-real-earnings", "crypto-deposit-not-credited"),
-}
+CAT_GUIDE_SLUGS = {c: () for c in ("esim", "bank", "ai", "cloud", "software", "crypto")}
 # 2026-12-07 起全部指南都是 content/guides/*.md（Pages CMS「文章」集合，见 md_guides.py），GUIDES 只从这里来。
 # 顺序：GUIDE_ORDER（原手写 30 篇，详情页「所在指南」的先后与之一致）在前，其余按 md 读入顺序；
-# 写了分类、还没挂进 CAT_GUIDE_SLUGS 的新文章追加到所属分类「更多」小节末尾；文件删掉的 slug 自动跳过。
-# 2026-12-08 起顺序在 content/settings/category-guides.yml（Pages CMS「分类页文章」）；上面的表只在文件缺失 / 写坏时兜底。
+# 写了分类、还没排进「分类页文章」的新文章追加到所属分类「更多」小节末尾；文件删掉的 slug 自动跳过。
+# 2026-12-08 起顺序只在 content/settings/category-guides.yml（Pages CMS「分类页文章」）；上面的表已清空，
+# 文件缺失 / 写坏时每类按 GUIDES 顺序自动排（不再保留一份过时的手排兜底）。
 def _load_cat_guides(fallback: dict) -> dict:
     path = ROOT / "content" / "settings" / "category-guides.yml"
     if not path.exists():
@@ -6066,7 +6060,7 @@ def _load_cat_guides(fallback: dict) -> dict:
         import yaml  # type: ignore
         raw = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
     except Exception as exc:
-        print(f"::warning file=content/settings/category-guides.yml::分类页文章设置读不了（{exc}），按代码里的默认顺序", file=sys.stderr)
+        print(f"::warning file=content/settings/category-guides.yml::分类页文章设置读不了（{exc}），本次每类按文章默认顺序自动排", file=sys.stderr)
         return fallback
     out = dict(fallback)
     if isinstance(raw, dict):
@@ -7714,7 +7708,16 @@ PROSE_GUIDE_H2 = {
 #   assets/js/esim-qr.js    解析 / 绘制 / 下载 / 历史（构建时压成 esim-qr.min.js）
 #   assets/css/esim-qr.css  工具块样式（构建时压成 esim-qr.min.css，只挂在两处页面）
 # 参数（批量上限、网格列数、三色、默认底注）来自指南 frontmatter，见 md_guides._tool_cfg。
-ESIMQR_GUIDE = "esim-activation-code-qr-code"
+# 2026-12-08 起不再写死文章 slug：正文里有 `tool: esim-qr` 的已发布文章就是工具页（多篇取 GUIDES 里第一篇）；
+# 该语言没有这样的文章时，eSIM 详情页不嵌工具块、也不出链接（文章下线 / 只发一种语言不再造成死链）。
+def esimqr_guide(lang: str) -> str | None:
+    for slug, g in GUIDES.items():
+        if not guide_in(slug, lang):
+            continue
+        if any(b.get("t") == "tool" and b.get("tool") == "esim-qr"
+               for sec in g.get("sections") or [] for b in sec.get("blocks") or []):
+            return slug
+    return None
 
 _ESIMQR_UI = {
     "zh": {
@@ -8004,9 +8007,12 @@ def esim_qr_section(lang: str) -> str:
     """eSIM 详情页在「怎么参与」（步骤）之后嵌的紧凑版一块，链回指南看完整说明。"""
     is_en = lang == "en"
     ui = _ESIMQR_UI["en" if is_en else "zh"]
-    guide = GUIDES.get(ESIMQR_GUIDE) or {}
+    slug = esimqr_guide(lang)
+    if not slug:
+        return ""
+    guide = GUIDES.get(slug) or {}
     body = esim_qr_html(lang, guide.get("tool_cfg") or {}, compact=True)
-    href = "/" + guide_path(ESIMQR_GUIDE, lang)
+    href = "/" + guide_path(slug, lang)
     return (
         f'<section class="dp-sec is-esimqr"><h2>{e(ui["sec_h"])}</h2>'
         f'<p class="esimqr-hint">{e(ui["sec_lead"])}</p>'
@@ -9448,9 +9454,10 @@ _META_DESC_RE = re.compile(r'<meta name="description" content="([^"]*)"')
 def check_page_descriptions() -> None:
     """详情页以外的页面也过一遍 meta description 体检（2026-12-03 起）。
 
-    详情页由 check_descriptions() 在渲染前按数据全量校验（120–156 字）；这里扫产物里的
+    详情页由 check_descriptions() 在渲染前按数据全量校验（中文 60–85 字、英文 120–156 字）；这里扫产物里的
     首页、分类页、指南页、指南汇总页、归档页与合规页：不超过 156 字、不以省略号或分隔标点收尾、
-    括号引号成对。这些页面的文案是手写的，下限不强求（短于 120 字只提示，不阻断）。
+    括号引号成对。这些页面的文案是手写的，下限不强求（短于 120 字只提示，不阻断；
+    中文指南描述实际约 65–85 字，所以中文指南页每次都会出这条提示，属预期，不是错误）。
     """
     pages = [OUT, EN_OUT, ARCHIVE_DIR / "index.html", ARCHIVE_DIR_EN / "index.html",
              GUIDES_DIR / "index.html", GUIDES_DIR_EN / "index.html"]

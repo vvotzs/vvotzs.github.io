@@ -1,26 +1,14 @@
 ---
-title: "公开的 eSIM 测试二维码：先确认手机能不能下载 eSIM"
+title: "免费 eSIM 测试二维码：先测手机能不能装"
 url: free-test-esim-qr-codes
 description: "两张发行方公开的 eSIM 测试二维码：能装上说明手机下载正常，问题在原码或商家；两张都失败就先查网络、空间与网络锁，测完记得删掉占位。"
 category: esim
-kicker: "eSIM 排障"
-crumb: "公开 eSIM 测试二维码"
 date: 2026-12-07
 verified: 2026-12-07
 draft: false
-seo_title: "免费 eSIM 测试二维码：先测手机能不能装"
-topic: "eSIM 流量"
-card_title: "公开 eSIM 测试二维码：先测手机能不能装"
-card_desc: "BetterRoaming 与 Maya 公开码、单机安装办法 →"
 read_note: "BetterRoaming 支持页、Maya 活动页存档与 Apple、三星官方帮助页，2026-12-07 读取；未写明的标待核实。"
-title_en: "Public Test eSIM QR Codes: Check Whether Your Phone Can Download an eSIM"
+title_en: "Free Test eSIM QR Codes: Check Your Phone"
 description_en: "Two public test eSIM QR codes: if one installs, your phone can download eSIMs and the problem is the original code. If both fail, check storage and lock."
-kicker_en: "ESIM TROUBLESHOOTING"
-crumb_en: "Test eSIM QR codes"
-seo_title_en: "Free Test eSIM QR Codes: Check Your Phone"
-topic_en: "eSIM data"
-card_title_en: "Test eSIM QR codes: check your phone first"
-card_desc_en: "BetterRoaming and Maya codes, single-phone steps →"
 read_note_en: "BetterRoaming's support page, an archive of Maya's event page and Apple and Samsung help pages, read 7 Dec 2026; anything not stated there is marked unverified."
 body_en: |
   When an eSIM will not install, the hard part is telling whether the phone cannot download profiles or the code is at fault. The fix is to try a code known to work. The two below were published by their issuers; if one installs, your phone's eSIM download works and the problem most likely lies with the original code or its seller.

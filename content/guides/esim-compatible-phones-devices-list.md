@@ -1,26 +1,14 @@
 ---
-title: "2026 支持 eSIM 的手机与设备清单：按品牌查，附国行、港版、美版、日版排雷"
+title: "2026 支持 eSIM 的手机清单：国行港版排雷"
 url: esim-compatible-phones-devices-list
 description: "iPhone XR、三星 S20、Pixel 4 起支持 eSIM，但国行、港版、美版、日版差很多：先按 *#06# 看 EID 再按品牌核对，附不支持名单。"
 category: esim
-kicker: "2026 eSIM 机型清单"
-crumb: "eSIM 机型兼容清单"
 date: 2026-12-07
 verified: 2026-12-07
 draft: false
-seo_title: "2026 支持 eSIM 的手机清单：国行港版排雷"
-topic: "eSIM 流量"
-card_title: "iPhone、三星、Pixel、平板、笔记本与日系机"
-card_desc: "按品牌查，附地区排雷与 *#06# 自检 →"
 read_note: "Apple、Google、三星、华为官方页与七份运营商/商家机型清单，2026-12-07 读取；只在单份清单出现、官方页核不到的机型统一列在「提醒与待核实」。"
-title_en: "eSIM-Compatible Phones and Devices: The 2026 List, Brand by Brand"
+title_en: "eSIM Compatible Phones 2026: Full List by Brand"
 description_en: "iPhone XR, Galaxy S20 and Pixel 4 onwards support eSIM, but mainland, Hong Kong, US and Japan variants differ. Check *#06# for an EID, then the brand list."
-kicker_en: "2026 ESIM DEVICE LIST"
-crumb_en: "eSIM compatible devices"
-seo_title_en: "eSIM Compatible Phones 2026: Full List by Brand"
-topic_en: "eSIM data"
-card_title_en: "iPhone, Galaxy, Pixel, tablets and laptops"
-card_desc_en: "Brand by brand, with regional traps →"
 read_note_en: "Apple, Google, Samsung and Huawei pages plus seven carrier and reseller device lists, read 7 Dec 2026; models seen in only one list and not confirmed officially are grouped under Caveats."
 body_en: |
   You do not need to memorise model names: spend 15 seconds on \*#06# to look for an EID, then check your brand below. This page lists iPhones, Galaxy, Pixel, Xiaomi, tablets, laptops and Japanese phones brand by brand, with the regional exceptions that decide whether the same model installs an eSIM or not.

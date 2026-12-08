@@ -1,26 +1,14 @@
 ---
-title: "Wajo Fo 邀请升级 OG Fo：免费解锁不限任务与通话的 AI 代办助理"
+title: "Wajo Fo 邀请升级 OG Fo，免费不限任务"
 url: wajo-og-fo-invite
 description: "用 OG Fo 用户的邀请链接注册，免费拿不限任务与通话的 OG Fo，还能接进 Claude、ChatGPT；自己注册只有每天 1000 个任务的 Fo Mini。"
 category: ai
-kicker: "AI 工具实操"
-crumb: "Wajo OG Fo 邀请"
 date: 2026-12-05
 verified: 2026-12-05
 draft: false
-seo_title: "Wajo Fo 邀请升级 OG Fo，免费不限任务"
-topic: "AI 工具"
-card_title: "Wajo Fo 走邀请免费升级 OG Fo"
-card_desc: "Fo Mini 与 OG Fo 的区别、邀请链接与注册步骤 →"
 read_note: "Wajo 官网定价区与帮助中心「Plans and invites」，2026-12-05 读取。"
-title_en: "Wajo Fo Invite: Get OG Fo Free, With No Task or Call Limits"
+title_en: "Wajo Fo Invite: Free OG Fo, No Task Limits"
 description_en: "Sign up through an OG Fo member's invite and OG Fo is free: unlimited tasks and calls, plus Claude access. Solo sign-up gets Fo Mini and 1,000 tasks a day."
-kicker_en: "AI TOOL HOW-TO"
-crumb_en: "Wajo OG Fo invite"
-seo_title_en: "Wajo Fo Invite: Free OG Fo, No Task Limits"
-topic_en: "AI tools"
-card_title_en: "Wajo Fo: join OG Fo free with an invite"
-card_desc_en: "Fo Mini vs OG Fo, the invite link and the steps →"
 read_note_en: "Wajo's pricing section and Help \"Plans and invites\", read 5 Dec 2026."
 body_en: |
   Fo is Wajo's AI errand agent: it makes calls, sends emails, coordinates in group chats, fills in web forms and pays with single-use cards, bringing in a human assistant when needed. Both plans are free today; the difference is the allowance. Plain sign-up gives Fo Mini with 1,000 tasks a day, while OG Fo has no task or call limits but is invite-only. Who sent your invite decides your plan: an OG Fo member's link puts you on OG Fo.

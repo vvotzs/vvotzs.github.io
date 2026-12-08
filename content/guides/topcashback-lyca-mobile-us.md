@@ -1,27 +1,15 @@
 ---
-title: "美区 TopCashback × Lyca Mobile：$7.50 的 18GB 套餐，$32 返现怎么拿到手"
+title: "TopCashback 美区：Lyca 18GB $7.50 返 $32"
 url: topcashback-lyca-mobile-us
 description: "美区 Lyca 18GB 套餐首月 $7.50、实扣约 $7.88，TopCashback 商家页挂 $32 返现，净约 $24；前提是追踪成功、审核通过。"
 category: esim
-kicker: "美区返现攻略"
-crumb: "美区 TopCashback × Lyca 返现"
 date: 2026-12-03
 verified: 2026-11-29
 modified: 2026-12-05
 draft: false
-seo_title: "TopCashback 美区：Lyca 18GB $7.50 返 $32"
-topic: "返现与返利"
-card_title: "Lyca 18GB $7.50：$32 返现怎么拿"
-card_desc: "注册 → 点对套餐 → 关续费 → 等追踪，四步照做 →"
 read_note: "TopCashback 美区 Lyca Mobile 商家页与 Lyca 官网套餐页；返现能否追踪、能否通过审核由平台与商家决定。"
-title_en: "TopCashback US × Lyca Mobile: Claim $32 Back on a $7.50 18GB Plan"
+title_en: "TopCashback US: $32 Back on a $7.50 Lyca Plan"
 description_en: "Lyca's 18GB plan is $7.50 first month ($7.88 with the US fee) and TopCashback lists $32 back: about $24 net, if tracking and approval go through."
-kicker_en: "US CASHBACK GUIDE"
-crumb_en: "TopCashback US × Lyca Mobile"
-seo_title_en: "TopCashback US: $32 Back on a $7.50 Lyca Plan"
-topic_en: "Cashback"
-card_title_en: "Lyca 18GB at $7.50: claim $32 back"
-card_desc_en: "Sign up, pick the right plan, stop renewal, wait for tracking →"
 read_note_en: "The TopCashback US Lyca Mobile merchant page and Lyca's own plan page; whether cashback tracks and is approved is up to the platform and the merchant."
 body_en: |
   TopCashback passes the whole merchant commission back to members, so a cheap plan plus a high cashback rate can turn a profit. Lyca Mobile is one of the easiest US examples: an 18GB plan at $7.50 per 30 days with the promo price held for six months, and $32 of cashback on the merchant page, leaving about $24 after the first month. Amounts move with each campaign, so check the page again before you buy.

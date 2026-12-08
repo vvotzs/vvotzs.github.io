@@ -1,26 +1,14 @@
 ---
-title: "英区 Sendwave 新人首汇送 £10：汇 £10 到 Maya，到账按 £20 算"
+title: "Sendwave 英区首汇送 £10，汇到 Maya"
 url: sendwave-uk-maya-first-transfer
 description: "英区 Sendwave 新户首汇前填码，汇 £10 到 Maya 到账约 £20：多出的 £10 由促销抵扣，手续费 £0.99；要英国手机号、英国卡与护照。"
 category: bank
-kicker: "汇款实操指南"
-crumb: "Sendwave 英区首汇 £10"
 date: 2026-12-05
 verified: 2026-12-05
 draft: false
-seo_title: "Sendwave 英区首汇送 £10，汇到 Maya"
-topic: "银行与汇款"
-card_title: "Sendwave 英区首汇送 £10，汇到 Maya"
-card_desc: "填码、汇 £10 到 Maya、到账约 £20 与官方条款 →"
 read_note: "Sendwave 英区 Promo Code 与 Referral Code 条款，2026-12-05 读取；£10、£0.99 与到账数来自首汇截图，官方未公示固定金额；标「常见反馈」的未经官方确认。"
-title_en: "Sendwave UK First Transfer: Send £10 to Maya, £20 Arrives"
+title_en: "Sendwave UK: Send £10 to Maya, £20 Arrives"
 description_en: "New Sendwave UK users who enter a code first send £10 and about £20 lands in Maya — £10 added as promo credit on a £0.99 fee. UK phone and card needed."
-kicker_en: "REMITTANCE HOW-TO"
-crumb_en: "Sendwave UK £10"
-seo_title_en: "Sendwave UK: Send £10 to Maya, £20 Arrives"
-topic_en: "Banking"
-card_title_en: "Sendwave UK: a £10 credit on your first send to Maya"
-card_desc_en: "Enter a code, send £10 to Maya, about £20 arrives →"
 read_note_en: "Sendwave UK's Promo Code and Referral Code terms, read 5 Dec 2026; the £10, the £0.99 fee and the amount received come from a first-transfer screenshot, as Sendwave publishes no fixed amount; items marked as common reports aren't confirmed by Sendwave."
 body_en: |
   Sendwave is an FCA-regulated remittance app (WorldRemit Ltd). Enter an invite code before your first transfer and, per its terms, the promotional credit is added to the amount sent. Our own test from the UK to a Philippine Maya wallet: £10 sent plus a £10 credit, a £0.99 fee, and 1,652 pesos received — about £20. No Maya yet? Start with our Maya guide.

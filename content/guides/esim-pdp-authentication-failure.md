@@ -1,26 +1,14 @@
 ---
-title: "eSIM 提示 PDP 认证失败：有信号却连不上数据，按这 6 步排查"
+title: "eSIM PDP 认证失败怎么办：6 步排查"
 url: esim-pdp-authentication-failure
 description: "eSIM 有信号却上不了网、报 PDP 认证失败，多半不是码坏了：按数据线路、漫游、APN、套餐状态、重启、找商家 6 步排查，先别再重装。"
 category: esim
-kicker: "eSIM 排障"
-crumb: "eSIM PDP 认证失败"
 date: 2026-12-07
 verified: 2026-12-07
 draft: false
-seo_title: "eSIM PDP 认证失败怎么办：6 步排查"
-topic: "eSIM 流量"
-card_title: "eSIM 提示 PDP 认证失败：6 步排查"
-card_desc: "数据线路、漫游、APN、套餐状态与重置网络设置 →"
 read_note: "3GPP TS 24.008、Android 开发者文档与 Apple、Google、三星官方帮助页，2026-12-07 读取；未写明的标待核实。"
-title_en: "eSIM \"PDP Authentication Failure\": Signal but No Data, Six Things to Check"
+title_en: "eSIM PDP Authentication Failure: Six Things to Check"
 description_en: "Travel eSIM with signal but no data and a PDP authentication failure? Check the data line, roaming, APN and plan status before deleting anything."
-kicker_en: "ESIM TROUBLESHOOTING"
-crumb_en: "eSIM PDP authentication failure"
-seo_title_en: "eSIM PDP Authentication Failure: Six Things to Check"
-topic_en: "eSIM data"
-card_title_en: "eSIM PDP authentication failure: six checks"
-card_desc_en: "Data line, roaming, APN, plan status and a network reset →"
 read_note_en: "3GPP TS 24.008, the Android developer docs and Apple, Google and Samsung help pages, read 7 Dec 2026; anything not stated there is marked unverified."
 body_en: |
   "PDP authentication failure" usually shows up on a freshly installed travel eSIM: there are signal bars, but nothing loads. PDP stands for Packet Data Protocol context, the data connection a phone sets up with the carrier's network when mobile data is turned on. The error means the phone reached the network, but the network did not accept the data session. Work through the checks below from easiest to hardest.

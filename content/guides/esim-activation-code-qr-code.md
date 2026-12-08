@@ -1,26 +1,14 @@
 ---
-title: "eSIM 激活码转二维码：只有 LPA 也能扫"
+title: "eSIM 二维码生成器：激活码、SM-DP+ 地址转二维码"
 url: esim-activation-code-qr-code
 description: "只有 eSIM 激活码、没有二维码？粘贴 LPA 字符串就在浏览器里生成可扫的二维码：单条或批量 30 条，可加文字、存 PNG，激活码不上传。"
 category: esim
-kicker: "eSIM 工具"
-crumb: "激活码转二维码"
 date: 2026-12-08
 verified: 2026-12-08
 draft: false
-seo_title: "eSIM激活码转二维码：LPA二维码生成"
-topic: "eSIM 流量"
-card_title: "粘贴激活码，现场生成二维码"
-card_desc: "单条或批量 30 条，可加文字、存 PNG →"
 read_note: "激活码格式按 GSMA SGP.22 v2.6.1 第 4.1 节核对，手动输入与扫码路径按 Apple、三星官方帮助页，2026-12-08 读取；工具本身在浏览器本地运行，不上传任何激活码。"
-title_en: "eSIM Activation Code to QR Code: LPA Converter"
+title_en: "eSIM QR Code Generator: SM-DP+ Address or LPA to QR"
 description_en: "Your seller sent an activation code but no QR code. Paste the LPA string and get a scannable eSIM QR code in your browser: one or 30 at once, caption optional, PNG download."
-kicker_en: "ESIM TOOL"
-crumb_en: "Activation code to QR"
-seo_title_en: "eSIM Activation Code to QR Code: LPA Generator"
-topic_en: "eSIM data"
-card_title_en: "Paste the code, get a QR code"
-card_desc_en: "One or 30 at a time, caption, PNG →"
 read_note_en: "Activation-code format checked against GSMA SGP.22 v2.6.1 section 4.1 and the manual-entry steps against Apple and Samsung support pages, read 8 December 2026. The tool itself runs in the browser and never uploads a code."
 deals:
   - redbull-mobile-free-esim

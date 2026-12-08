@@ -1,26 +1,14 @@
 ---
-title: "彻底重置 Gemini：清本机 App 数据、删云端历史，还有三处要单独清"
+title: "重置 Gemini：清 App 数据与云端历史"
 url: reset-gemini-app-history
 description: "清 App 数据只动手机，对话记录在 Google 账号里：删历史选「全部时间」，再关 History；给 Gemini 的指示、公开链接、关联应用要各自清。"
 category: ai
-kicker: "AI 隐私设置"
-crumb: "重置 Gemini 数据与历史"
 date: 2026-12-07
 verified: 2026-12-07
 draft: false
-seo_title: "重置 Gemini：清 App 数据与云端历史"
-topic: "AI 订阅"
-card_title: "重置 Gemini：本机数据、云端历史与三处遗漏"
-card_desc: "清除存储、删除历史、关闭 History 与保留期限 →"
 read_note: "Gemini 帮助与隐私中心、Google 官方博客、Pixel 帮助与 Apple 支持页面，2026-12-07 读取；未写明的标待核实。"
-title_en: "Reset Gemini Completely: App Data, Cloud History and Three Places History Doesn't Cover"
+title_en: "Reset Gemini: App Data and Cloud History"
 description_en: "Clearing app data only touches the phone; chats live in your account. Delete all history, switch History off, then clear saved info, links and connected apps."
-kicker_en: "AI PRIVACY SETTINGS"
-crumb_en: "Reset Gemini data and history"
-seo_title_en: "Reset Gemini: App Data and Cloud History"
-topic_en: "AI plans"
-card_title_en: "Reset Gemini: app data, history and what's left"
-card_desc_en: "Clearing storage, deleting history, History off and retention →"
 read_note_en: "Gemini Help and Privacy Hub, Google's official blog, Pixel Help and Apple Support, read 7 Dec 2026; anything not stated there is marked unverified."
 body_en: |
   To give Gemini a fresh start, most people clear the app's cache or reinstall it, but that only touches the phone. Your chats live in your Google Account, and the instructions you gave Gemini, the public links you shared and the apps you connected are each stored separately. This page goes through the phone, the cloud history and those three other places in order, and says what Google still keeps afterwards.

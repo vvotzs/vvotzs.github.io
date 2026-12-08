@@ -1,30 +1,18 @@
 ---
-title: "换了漫游 eSIM，WhatsApp 还是收不到验证码？手机自报的十几种身份"
+title: "用了国际漫游卡/海外 eSIM 注册海外 App，为什么风控还能识别真实归属地？"
 url: why-apps-detect-real-region-on-roaming-esim
 description: "漫游卡换了 IP 归属地，注册 WhatsApp、Oracle Cloud 仍被卡。手机同时在报 SIM 国家码、时区、语言与卡国家，逐层讲清，附 30 秒自检。"
 category: esim
-kicker: "eSIM 隐私科普"
-crumb: "eSIM 与设备身份信号"
 date: 2026-12-08
 verified: 2026-12-08
 draft: false
-seo_title: "漫游 eSIM 换了，WhatsApp 仍收不到码？"
-topic: "eSIM 隐私"
-card_title: "换了漫游 eSIM，验证码还是收不到？"
-card_desc: "SIM 国家码、时区语言与 30 秒自检 →"
 read_note: "ITU-T E.212、3GPP TS 23.003、Android 与 Apple 开发文档（含 iOS 16.4 Release Notes）、GSMA IR.88、USENIX Security 2025 论文、消基会 2026-10 调查、TikTok 帮助页与隐私政策，2026-12-08 读取；未写明的标待核实。"
 related_guides:
   - esim-compatible-phones-devices-list
   - free-esim-trials
   - esim-activation-code-qr-code
-title_en: "eSIM Privacy: Why Apps Think You're in the Wrong Country"
+title_en: "eSIM Privacy: Why Apps Block Sign-ups & Detect Region"
 description_en: "A new eSIM changes one signal. Your phone still reports SIM country, time zone, language, Wi-Fi and card country, which is why some sign-ups get flagged."
-kicker_en: "ESIM PRIVACY"
-crumb_en: "eSIM and device identity signals"
-seo_title_en: "eSIM Privacy: Why Apps Block Sign-ups & Detect Region"
-topic_en: "eSIM privacy"
-card_title_en: "eSIM privacy: why apps think you're elsewhere"
-card_desc_en: "SIM country, locale and a 30-second check →"
 read_note_en: "ITU-T E.212, 3GPP TS 23.003, Android and Apple developer docs (including the iOS 16.4 release notes), GSMA IR.88, a USENIX Security 2025 paper, Taiwan's CFCT survey of October 2026, TikTok's Help Center and privacy policy, read 8 Dec 2026; anything not stated there is marked unverified."
 body_en: |
   You paid more than local data would cost, installed a travel eSIM, and then Oracle Cloud Free Tier replied that it could not verify you. That is not just bad luck. The eSIM changed one signal, the exit IP, while the phone kept reporting a dozen others: the country code inside the SIM, the system language, the time zone, nearby Wi-Fi, the country where the card's home network sits. This page goes through what a phone hands over, and what you can actually control.
