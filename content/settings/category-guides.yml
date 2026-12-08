@@ -11,6 +11,7 @@ esim:
   - free-test-esim-qr-codes
   - esim-compatible-phones-devices-list
 bank:
+  - lloyds-online-banking-blocked
   - uk-cifas-guide
   - change-wise-wisetag
   - maya-referral-dito
@@ -18,7 +19,6 @@ bank:
   - topcashback-lyca-mobile-us
   - topcashback-lebara-uk-esim
   - topcashback-asda-mobile-uk-esim
-  - lloyds-online-banking-blocked
   - wise-account-deactivated
   - topcashback-missing-cashback-claim
 ai:
