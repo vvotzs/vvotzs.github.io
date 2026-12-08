@@ -13581,5 +13581,23 @@
   ],
   "source": "Official SmokyHosts thread on LowEndTalk, \"[SmokyHosts] Anniversary special deals | $11.11/yr | Flash Sales!\", read 8 December 2026: 22 years, code 22ndAnniversary for 22% recurring off yearly and triennial billing, IPv6 Only Mini with 1 vCPU, 1GB RAM, 10GB SSD, 500GB traffic, one IPv6 and no IPv4 at $11.11 a year with code 1111 in Kansas, 1TB extra traffic for posting the order ID, manual deployment, no refunds, up to 24 hours; smokyhosts.com read the same day lists only the 15% code and its 2020 to 5020 plans, without the anniversary specials.",
   "brand_en": "SmokyHosts"
+ },
+ "heinemann-free-200mb-esim": {
+  "title": "[Global] Heinemann free 200MB eSIM: 3 days, 100+ countries",
+  "highlight": "Heinemann, the airport duty-free retailer, gives away a free 200MB eSIM for 3 days in 102 countries and regions. No card, no purchase, no automatic top-up.",
+  "value": "200 MB for 3 days (about $1-2)",
+  "conditions": "An unlocked eSIM-capable phone (Heinemann says most phones made after 2018 qualify); install by scanning the QR code or tapping the iPhone button and the 200 MB activates at once, to be used within 3 days; data only, with no call minutes or SMS; the page states no limit on how many times you can claim and no residency or age rule; the contract is with 1GLOBAL, with Heinemann only the entry point, and any top-up after the free allowance is paid at 1GLOBAL prices.",
+  "regions": "[Global] The official list names 102 countries and regions, including mainland China, Hong Kong, Macau, Taiwan, Japan, South Korea, Singapore, Malaysia, Thailand, the US and most of Europe",
+  "risk": "The page only says it is a short-time offer, with no end date, so it can end or the QR code can be pulled at any moment; 200 MB is arrival-only data (Heinemann puts it at about 400 minutes of WhatsApp calls), so no hotspot and no video; the three days start when you install, not on arrival, so do not install days before you fly; data only with no number, so no ordinary calls or SMS; topping up after the free allowance is manual and paid at 1GLOBAL prices; Heinemann is the shop window, the contract and support are with 1GLOBAL, and Heinemann's own support reaches only as far as service@heinemann-shop.com.",
+  "content": "Heinemann is the airport duty-free and travel retailer Gebr. Heinemann, founded in Hamburg in 1879 and running shops at more than 150 airports; it hosts this eSIM on its own site, and scanning the QR code or tapping the button on an iPhone installs 200 MB of free data covering 102 countries and regions, active for three days from setup, alongside your existing SIM with no need to swap it out. Heinemann pitches it as arrival data - a taxi, maps, messages - and puts 200 MB at roughly 400 minutes of WhatsApp calls. The real draw is that nothing is required: no card, no purchase, no hidden costs, and once the 200 MB runs out you decide whether to add data, with no automatic top-up. The contract is not with Heinemann: the page says it is concluded exclusively with 1GLOBAL, and the QR code provisions from 1GLOBAL's rsp.truphone.com (the company was Truphone until its 2023 rename), with Heinemann only the entry point. There is no need to replace your main SIM, and switching data back afterwards is a setting.",
+  "steps": [
+   "Open https://www.heinemann-shop.com/en/global/esim/ on your phone and scan the QR code with the camera, or on an iPhone tap the activation button on the page",
+   "The SIM manager opens by itself; follow the prompts to add the eSIM and set it as the line for mobile data",
+   "The 3-day clock starts at setup; on arrival turn on data roaming and the 200 MB is ready, stopping when used up with no charge",
+   "Heinemann says an SMS arrives with a link to check usage and add data (topping up is your own choice and never automatic)",
+   "Back home, switch mobile data back to your main SIM in settings; the main SIM is never affected"
+  ],
+  "source": "Official Heinemann eSIM page (read 2026-12-08: 200 MB free, 3 days after activation, a 100+ country list that actually names 102 including China, Hong Kong and Macau, about 400 minutes of WhatsApp calls, no card and no hidden costs, no automatic top-up once used, data only with no calls or SMS, contract concluded exclusively with 1GLOBAL) + the QR code on the same page, whose LPA string is rsp.truphone.com (1GLOBAL was Truphone until its 2023 rename) + Gebr. Heinemann company history (founded 1879 in Hamburg, travel retail at airports)",
+  "brand_en": "Heinemann × 1GLOBAL"
  }
 }
