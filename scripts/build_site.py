@@ -1917,6 +1917,8 @@ REGION_TAG_CODE = {
     "美/澳/德/港/新马泰/台韩等13国": "MULTI",
     "美/日/港等多区": "MULTI",
     "仅限美国": "US",
+    "塞区": "CY",
+    "东南亚": "SEA",
 }
 REGION_TOKEN_CODE = {
     "全球": "GLO", "国际": "GLO", "多": "MULTI",
