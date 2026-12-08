@@ -33,8 +33,11 @@
       generated: '已生成 {n} 条（编号 QR_01 起，与上面清单的行号一致）。',
       no_rows: '清单是空的，先识别或手动填一条。',
       no_rows_plain: '清单是空的，先贴入内容或手动填一行。',
+      bulk: '把商家发来的文字整段贴进来',
       bulk_plain: '每行一条内容（空行自动跳过）',
+      list_tip: '识别出来的清单可以直接改：地址、激活码、文字都能动；删掉不要的行再生成。',
       list_tip_plain: '清单可以直接改：内容和底注文字都能动；删掉不要的行再生成。',
+      dup_merged: '另有 {d} 处与前面的码完全相同，已合并成一条。',
       no_addr: '清单里的码还没有 SM-DP+ 地址，补上地址再生成。',
       no_addr_n: '有 {n} 条缺 SM-DP+ 地址，没有生成。',
       zip_none: '还没有生成的二维码，先生成再打包下载。',
@@ -67,8 +70,11 @@
       generated: '{n} generated, numbered QR_01 upwards to match the list above.',
       no_rows: 'The list is empty: detect again or add a row by hand.',
       no_rows_plain: 'The list is empty: paste the lines or add one by hand.',
+      bulk: 'Paste the whole message from your seller',
       bulk_plain: 'One item per line (blank lines are skipped)',
+      list_tip: 'Edit anything in the list: address, code or caption. Delete the rows you do not need, then generate.',
       list_tip_plain: 'Edit anything here: the text and caption. Delete the rows you do not need, then generate.',
+      dup_merged: 'Merged into one row: {d} identical repeat(s) of an earlier code.',
       no_addr: 'Those codes have no SM-DP+ address yet: fill it in, then generate.',
       no_addr_n: '{n} rows have no SM-DP+ address and were skipped.',
       zip_none: 'Nothing generated yet. Generate the codes first.',
@@ -280,19 +286,24 @@
   }
 
   /* 一段杂乱文字 → 激活信息清单：
-     优先级：完整 LPA → 域名 + 附近的激活码 → 裸激活码（排除手机号 / ICCID / 网址路径段）。 */
-  function parseBulk(text) {
+     优先级：完整 LPA → 域名 + 附近的激活码 → 裸激活码（排除手机号 / ICCID / 网址路径段）。
+     详细版同时回报被合并的重复处数（merged），供界面说清楚「贴了几行、为什么清单少一条」。 */
+  function parseBulkDetail(text) {
     var src = String(text || '');
-    var items = [], used = {}, spans = [];
+    var items = [], used = {}, spans = [], merged = 0;
 
     function overlap(a, b) {
       for (var i = 0; i < spans.length; i++) if (a < spans[i][1] && b > spans[i][0]) return true;
       return false;
     }
+    /* 去重（2026-12-08 站长真机复核后定）：
+       - 完全相同的条目（地址 + 激活码都一样）只留一条，合并数回报给界面写明；
+       - 同一个激活码配不同 SM-DP+ 地址是两个不同的二维码，两条都留（旧逻辑按码去重会吞掉一条）；
+       - 裸激活码（没地址）若同一串码已经在清单里，不再重复加一条。 */
     function add(addr, code, at) {
       var key = (addr || '') + '|' + code;
-      if (used[key] || used['code|' + code]) return;
-      used[key] = 1;
+      if (used['full|' + key] || (!addr && used['code|' + code])) { merged++; return; }
+      used['full|' + key] = 1;
       used['code|' + code] = 1;
       items.push({ mode: 'esim', addr: addr || '', code: code, note: '', at: at });
     }
@@ -348,8 +359,10 @@
     }
 
     items.sort(function (a, b) { return a.at - b.at; });
-    return items;   // 地址识别不到就留空：不猜、不拿上一条的地址顶替（顶替会把码拼错）
+    return { items: items, merged: merged };   // 地址识别不到就留空：不猜、不拿上一条的地址顶替（顶替会把码拼错）
   }
+
+  function parseBulk(text) { return parseBulkDetail(text).items; }
 
   /* ---------------------------------------------------------------- 下载 */
   function fileStem(code, i) {
@@ -461,7 +474,10 @@
         list_tip: emode === 'plain' ? 'list_tip_plain' : 'list_tip'
       };
       Object.keys(lbls).forEach(function (k) {
-        qa('[data-lbl="' + k + '"]', root).forEach(function (el) { el.textContent = t(root, lbls[k]); });
+        qa('[data-lbl="' + k + '"]', root).forEach(function (el) {
+          // 只换字典里真有的键：缺键时留着构建时写好的原文，绝不把键名（list_tip / bulk）贴到页面上
+          if (T[langOf(root)] && T[langOf(root)][lbls[k]]) el.textContent = t(root, lbls[k]);
+        });
       });
       // 模式真的变了才重置：清单/结果/单条输出都不再属于新模式；输入框里的内容一律保留
       items = [];
@@ -650,7 +666,8 @@
       }
       var text = val(root, 'bulk');
       if (!text) { say(t(root, 'empty_bulk'), true); return; }
-      items = parseBulk(text);
+      var parsed = parseBulkDetail(text);
+      items = parsed.items;
       made = [];
       var grid = q('[data-grid]', root);
       if (grid) grid.innerHTML = '';
@@ -658,7 +675,9 @@
       var zipBtn = q('[data-act="zip"]', root);
       if (zipBtn) zipBtn.hidden = true;
       if (!items.length) { say(t(root, 'none'), true); return; }
-      say(t(root, items.length > MAX_BATCH ? 'over' : 'found', { n: items.length, max: MAX_BATCH }), items.length > MAX_BATCH);
+      say(t(root, items.length > MAX_BATCH ? 'over' : 'found', { n: items.length, max: MAX_BATCH }) +
+        (parsed.merged ? ' ' + t(root, 'dup_merged', { d: parsed.merged }) : ''),
+        items.length > MAX_BATCH);
     }
 
     function genBatch() {
@@ -962,7 +981,7 @@
   }
 
   // 给验收脚本一个入口：识别 / 绘制两段纯函数可以在无浏览器环境里直接跑（本地实测用，页面不依赖）
-  window.BrickSubEsimQR = { parseBulk: parseBulk, parseLPA: parseLPA, drawCard: drawCard, matrixOf: matrixOf,
+  window.BrickSubEsimQR = { parseBulk: parseBulk, parseBulkDetail: parseBulkDetail, parseLPA: parseLPA, drawCard: drawCard, matrixOf: matrixOf,
     setRadius: function (v) { RAD = Math.max(0, Math.min(0.5, Number(v) || 0)); return RAD; },
     setLayout: function (quiet, padMul) { QUIET = quiet || QUIET; PAD_MUL = padMul || PAD_MUL; return [QUIET, PAD_MUL]; },
     setFinder: function (a, b, c) { FINDER = [a, b, c]; return FINDER; } };
