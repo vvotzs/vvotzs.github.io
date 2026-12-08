@@ -2,24 +2,6 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
-    <loc>https://bricksub.com/d/plaza-premium-smart-traveller-free-1gb/</loc>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/plaza-premium-smart-traveller-free-1gb/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/plaza-premium-smart-traveller-free-1gb/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/en/d/plaza-premium-smart-traveller-free-1gb/"/>
-    <lastmod>2026-12-02</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://bricksub.com/en/d/plaza-premium-smart-traveller-free-1gb/</loc>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/plaza-premium-smart-traveller-free-1gb/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/plaza-premium-smart-traveller-free-1gb/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/en/d/plaza-premium-smart-traveller-free-1gb/"/>
-    <lastmod>2026-12-02</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
     <loc>https://bricksub.com/d/snoop-uk-invite-5-amazon/</loc>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/snoop-uk-invite-5-amazon/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/snoop-uk-invite-5-amazon/"/>
@@ -4048,6 +4030,24 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/capital-one-360-checking-400/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/en/d/capital-one-360-checking-400/"/>
     <lastmod>2026-12-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://bricksub.com/d/santander-everyday-switch-240/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/santander-everyday-switch-240/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/santander-everyday-switch-240/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/en/d/santander-everyday-switch-240/"/>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://bricksub.com/en/d/santander-everyday-switch-240/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/santander-everyday-switch-240/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/santander-everyday-switch-240/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/en/d/santander-everyday-switch-240/"/>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>

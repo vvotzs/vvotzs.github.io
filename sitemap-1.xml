@@ -218,24 +218,6 @@
     <priority>0.4</priority>
   </url>
   <url>
-    <loc>https://bricksub.com/guides/page/5/</loc>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/guides/page/5/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/guides/page/5/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/en/guides/page/5/"/>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://bricksub.com/en/guides/page/5/</loc>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/guides/page/5/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/guides/page/5/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/en/guides/page/5/"/>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.4</priority>
-  </url>
-  <url>
     <loc>https://bricksub.com/guides/deepseek-api-context-caching/</loc>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/guides/deepseek-api-context-caching/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/guides/deepseek-api-context-caching/"/>
@@ -4048,6 +4030,24 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/starryblu-60sgd-signup/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/en/d/starryblu-60sgd-signup/"/>
     <lastmod>2026-11-21</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://bricksub.com/d/contabo-black-friday-2026/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/contabo-black-friday-2026/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/contabo-black-friday-2026/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/en/d/contabo-black-friday-2026/"/>
+    <lastmod>2026-11-24</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://bricksub.com/en/d/contabo-black-friday-2026/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/contabo-black-friday-2026/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/contabo-black-friday-2026/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/en/d/contabo-black-friday-2026/"/>
+    <lastmod>2026-11-24</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
