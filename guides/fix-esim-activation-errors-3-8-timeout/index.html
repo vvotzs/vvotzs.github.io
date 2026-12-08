@@ -25,7 +25,7 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:type" content="image/jpeg">
-<meta property="og:image:alt" content="eSIM 下载或激活失败报错全解：Reason Code 3.8、Read timed out 与 eUICC 空间不足">
+<meta property="og:image:alt" content="eSIM 激活失败报错全解：3.8、超时与空间不足">
 <meta property="article:published_time" content="2026-12-07">
 <meta property="article:modified_time" content="2026-12-07">
 <meta property="article:section" content="全球 eSIM 指南">
@@ -49,7 +49,7 @@
 "@context": "https://schema.org",
 "@type": "Article",
 "@id": "https://bricksub.com/guides/fix-esim-activation-errors-3-8-timeout/#article",
-"headline": "eSIM 下载或激活失败报错全解：Reason Code 3.8、Read timed out 与 eUICC 空间不足",
+"headline": "eSIM 激活失败报错全解：3.8、超时与空间不足",
 "description": "eSIM 下载失败按报错码查：Reason 3.8 是激活码被拒、8.1/4.8 是空间不足、Read timed out 是网络；附 SGP.22 对照与逐条处理。",
 "inLanguage": "zh-CN",
 "datePublished": "2026-12-07",
@@ -82,7 +82,7 @@
 "articleSection": "全球 eSIM 指南",
 "about": {
 "@type": "Thing",
-"name": "eSIM 下载或激活失败报错全解：Reason Code 3.8、Read timed out 与 eUICC 空间不足"
+"name": "eSIM 激活失败报错全解：3.8、超时与空间不足"
 }
 },
 {
@@ -105,7 +105,7 @@
 {
 "@type": "ListItem",
 "position": 3,
-"name": "eSIM 下载或激活失败报错全解：Reason Code 3.8、Read timed out 与 eUICC 空间不足",
+"name": "eSIM 激活失败报错全解：3.8、超时与空间不足",
 "item": "https://bricksub.com/guides/fix-esim-activation-errors-3-8-timeout/"
 }
 ]
@@ -141,8 +141,8 @@ width="30" height="30" decoding="async">
 <span class="dp-cur">eSIM 激活失败报错全解</span>
 </nav>
 <header class="gd-head">
-<h1 class="gd-h1">eSIM 下载或激活失败报错全解：Reason Code 3.8、Read timed out 与 eUICC 空间不足</h1>
-<p class="gd-meta gd-meta-1"><time class="gd-meta-d" datetime="2026-12-07">2026-12-07</time><span class="gd-dot" aria-hidden="true">·</span><span class="gd-meta-k">eSIM 流量</span><span class="gd-dot" aria-hidden="true">·</span><span class="gd-meta-a">编辑:Rob</span></p>
+<h1 class="gd-h1">eSIM 激活失败报错全解：3.8、超时与空间不足</h1>
+<p class="gd-meta gd-meta-1"><time class="gd-meta-d" datetime="2026-12-07">2026-12-07</time><span class="gd-dot" aria-hidden="true">·</span><span class="gd-meta-k">eSIM</span><span class="gd-dot" aria-hidden="true">·</span><span class="gd-meta-a">编辑:Rob</span></p>
 <p class="gd-lead">装 eSIM 时最常见的几种失败：管理 App 里 Confirm Profile 之后跳出 Download Failed 和 java.net.SocketTimeoutException: Read timed out；Pixel 上显示 Couldn&#x27;t activate service，附带 Subject Code 8.2.6 和 Reason Code 3.8；还有装到一半提示空间不足。这些码大多来自 GSMA 的 eSIM 规范 SGP.22，先对表找到含义，再决定是换网络重试、删旧 eSIM，还是找商家重发。</p>
 </header>
 <details class="gd-toc has-x" id="gd-toc"><summary class="gd-toc-k"><span>本文目录</span><span class="gd-toc-n gd-toc-nd">13 节</span><span class="gd-toc-n gd-toc-nm">9 节</span></summary><nav aria-label="本页目录"><ol><li><a href="#sec-answer">先说结论：先对码，再动手</a></li><li><a href="#sec-s2">第一步：先对码，找到你遇到的那一条</a></li><li><a href="#sec-s3">第二步：Read timed out — 换网络再下载</a></li><li><a href="#sec-s4">第三步：Code 8.2.6 / 3.8 — 激活码被拒</a></li><li><a href="#sec-s5">第四步：eUICC 空间不足 — 删掉不用的 eSIM 再试</a></li><li><a href="#sec-s6">第五步：iPhone 卡在激活 — 装上了却没信号</a></li><li><a href="#sec-s7">其他原因：网络锁、地区限制与删除后重装</a></li><li><a href="#sec-s8">扫码失败时：手动输入 SM-DP+ 地址和激活码</a></li><li><a href="#sec-s9">如何查看 EID</a></li><li class="gd-toc-x"><a href="#sec-faq">常见问题</a></li><li class="gd-toc-x"><a href="#sec-caution">提醒与待核实</a></li><li class="gd-toc-x"><a href="#sec-sources">来源与参考</a></li><li class="gd-toc-x"><a href="#sec-related">站内相关</a></li></ol></nav></details><script>(function(){var d=document.getElementById('gd-toc');if(!d)return;if(window.matchMedia&&matchMedia('(min-width: 769px)').matches)d.open=true;var gs=d.querySelectorAll('.gd-toc-g');function sub(g){return g.getElementsByTagName('ol')[0];}function set(g,o){var s=sub(g),a=g.getElementsByTagName('a')[0];if(!s||!a)return;s.hidden=!o;a.setAttribute('aria-expanded',o?'true':'false');}function all(o){for(var i=0;i<gs.length;i++)set(gs[i],o);}d.className+=' is-js';for(var i=0;i<gs.length;i++){var a=gs[i].getElementsByTagName('a')[0],s=sub(gs[i]);set(gs[i],false);if(a){a.setAttribute('role','button');if(s&&s.id)a.setAttribute('aria-controls',s.id);}}d.addEventListener('click',function(ev){var t=ev.target;if(!t||!t.closest)return;if(t.closest('.gd-toc-sub'))return;if(t.closest('.gd-toc-g')&&t.closest('.gd-toc-r')){ev.preventDefault();var g=t.closest('.gd-toc-g'),s=sub(g);set(g,!!(s&&s.hidden));return;}if(t.closest('.gd-toc-nm')&&d.open){var any=false;for(var j=0;j<gs.length;j++){var s2=sub(gs[j]);if(s2&&!s2.hidden)any=true;}all(!any);ev.preventDefault();}},false);var h=location.hash?location.hash.slice(1):'';if(h){var a2=null;try{a2=d.querySelector('a[href="#'+h+'"]');}catch(e){}var p=a2&&a2.closest?a2.closest('.gd-toc-g'):null;if(p){d.open=true;set(p,true);}}})();</script>

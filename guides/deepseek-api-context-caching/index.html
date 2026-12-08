@@ -25,7 +25,7 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:type" content="image/jpeg">
-<meta property="og:image:alt" content="DeepSeek API 缓存怎么省钱：前缀写法、命中排查与峰谷算账">
+<meta property="og:image:alt" content="DeepSeek API 缓存省钱：前缀写法与峰谷算账">
 <meta property="article:published_time" content="2026-12-08">
 <meta property="article:modified_time" content="2026-12-08">
 <meta property="article:section" content="AI 工具大全">
@@ -49,7 +49,7 @@
 "@context": "https://schema.org",
 "@type": "Article",
 "@id": "https://bricksub.com/guides/deepseek-api-context-caching/#article",
-"headline": "DeepSeek API 缓存怎么省钱：前缀写法、命中排查与峰谷算账",
+"headline": "DeepSeek API 缓存省钱：前缀写法与峰谷算账",
 "description": "DeepSeek API 默认开启硬盘缓存，命中部分 deepseek-flash 只收未命中价的 2%。按官方文档写清固定前缀和变量怎么排、usage 里 hit 与 miss 两个字段怎么看、高峰与非高峰时段怎么算账，附一笔 1,000 次请求的示例，以及冷缓存、清理和短提示词的限制。",
 "inLanguage": "zh-CN",
 "datePublished": "2026-12-08",
@@ -82,7 +82,7 @@
 "articleSection": "AI 工具大全",
 "about": {
 "@type": "Thing",
-"name": "DeepSeek API 缓存怎么省钱：前缀写法、命中排查与峰谷算账"
+"name": "DeepSeek API 缓存省钱：前缀写法与峰谷算账"
 }
 },
 {
@@ -105,7 +105,7 @@
 {
 "@type": "ListItem",
 "position": 3,
-"name": "DeepSeek API 缓存怎么省钱：前缀写法、命中排查与峰谷算账",
+"name": "DeepSeek API 缓存省钱：前缀写法与峰谷算账",
 "item": "https://bricksub.com/guides/deepseek-api-context-caching/"
 }
 ]
@@ -138,11 +138,11 @@ width="30" height="30" decoding="async">
 <span class="dp-sep" aria-hidden="true">/</span>
 <a href="/guides/">实操指南</a>
 <span class="dp-sep" aria-hidden="true">/</span>
-<span class="dp-cur">DeepSeek API 缓存</span>
+<span class="dp-cur">DeepSeek API 缓存省钱</span>
 </nav>
 <header class="gd-head">
-<h1 class="gd-h1">DeepSeek API 缓存怎么省钱：前缀写法、命中排查与峰谷算账</h1>
-<p class="gd-meta gd-meta-1"><time class="gd-meta-d" datetime="2026-12-08">2026-12-08</time><span class="gd-dot" aria-hidden="true">·</span><span class="gd-meta-k">AI 额度</span><span class="gd-dot" aria-hidden="true">·</span><span class="gd-meta-a">编辑:Rob</span></p>
+<h1 class="gd-h1">DeepSeek API 缓存省钱：前缀写法与峰谷算账</h1>
+<p class="gd-meta gd-meta-1"><time class="gd-meta-d" datetime="2026-12-08">2026-12-08</time><span class="gd-dot" aria-hidden="true">·</span><span class="gd-meta-k">AI 工具</span><span class="gd-dot" aria-hidden="true">·</span><span class="gd-meta-a">编辑:Rob</span></p>
 <p class="gd-lead">DeepSeek API 的上下文硬盘缓存对所有用户默认开启，不用改代码、不用加参数。请求开头和之前的请求重合、且重合部分已经写入缓存时，这部分按「缓存命中」计价：deepseek-flash 命中价是未命中价的 2%。账单没降下来，多半是提示词把会变的内容放在了前面，或者没算清峰谷时段。下面按 DeepSeek 官方文档逐条说明。</p>
 </header>
 <details class="gd-toc has-x" id="gd-toc"><summary class="gd-toc-k"><span>本文目录</span><span class="gd-toc-n gd-toc-nd">11 节</span><span class="gd-toc-n gd-toc-nm">7 节</span></summary><nav aria-label="本页目录"><ol><li><a href="#sec-answer">先说结论：固定内容放前面，变量放最后</a></li><li><a href="#sec-s2">第一步：先看清价格与峰谷时段</a></li><li><a href="#sec-s3">第二步：搞懂前缀单元怎么匹配</a></li><li><a href="#sec-s4">第三步：按这个顺序排提示词</a></li><li><a href="#sec-s5">第四步：用 usage 两个字段确认命中</a></li><li><a href="#sec-s6">第五步：算一笔账，决定跑在哪个时段</a></li><li><a href="#sec-s7">冷缓存和短提示词的限制</a></li><li class="gd-toc-x"><a href="#sec-faq">常见问题</a></li><li class="gd-toc-x"><a href="#sec-caution">提醒与待核实</a></li><li class="gd-toc-x"><a href="#sec-sources">来源与参考</a></li><li class="gd-toc-x"><a href="#sec-related">站内相关</a></li></ol></nav></details><script>(function(){var d=document.getElementById('gd-toc');if(!d)return;if(window.matchMedia&&matchMedia('(min-width: 769px)').matches)d.open=true;var gs=d.querySelectorAll('.gd-toc-g');function sub(g){return g.getElementsByTagName('ol')[0];}function set(g,o){var s=sub(g),a=g.getElementsByTagName('a')[0];if(!s||!a)return;s.hidden=!o;a.setAttribute('aria-expanded',o?'true':'false');}function all(o){for(var i=0;i<gs.length;i++)set(gs[i],o);}d.className+=' is-js';for(var i=0;i<gs.length;i++){var a=gs[i].getElementsByTagName('a')[0],s=sub(gs[i]);set(gs[i],false);if(a){a.setAttribute('role','button');if(s&&s.id)a.setAttribute('aria-controls',s.id);}}d.addEventListener('click',function(ev){var t=ev.target;if(!t||!t.closest)return;if(t.closest('.gd-toc-sub'))return;if(t.closest('.gd-toc-g')&&t.closest('.gd-toc-r')){ev.preventDefault();var g=t.closest('.gd-toc-g'),s=sub(g);set(g,!!(s&&s.hidden));return;}if(t.closest('.gd-toc-nm')&&d.open){var any=false;for(var j=0;j<gs.length;j++){var s2=sub(gs[j]);if(s2&&!s2.hidden)any=true;}all(!any);ev.preventDefault();}},false);var h=location.hash?location.hash.slice(1):'';if(h){var a2=null;try{a2=d.querySelector('a[href="#'+h+'"]');}catch(e){}var p=a2&&a2.closest?a2.closest('.gd-toc-g'):null;if(p){d.open=true;set(p,true);}}})();</script>
