@@ -89,6 +89,12 @@ content:
         options:
           placeholder: 搜索或选择条目
           values:
+            - { value: "o2-testkarte-30days-unlimited", label: "[德区]O₂ Testkarte：30天无限5G/300Mbit、0€ · o2-testkarte-30days-unlimited" }
+            - { value: "primetel-cyprus-esim-250gb", label: "[塞区]PrimeTel eSIM：€15/250GB/30天+€1话费 · primetel-cyprus-esim-250gb" }
+            - { value: "airalo-mastercard-discover-esim", label: "[全球]Mastercard×Airalo：World卡送300MB/3天eSIM · airalo-mastercard-discover-esim" }
+            - { value: "odido-simwallet-prepaid-esim", label: "[荷区]Odido SimWallet：€2.50/天荷兰无限、140+国€3起 · odido-simwallet-prepaid-esim" }
+            - { value: "traveloka-free-esim-hotel-booking", label: "[东南亚]Traveloka订酒店送$0 eSIM：印尼泰越新马五国 · traveloka-free-esim-hotel-booking" }
+            - { value: "lycamobile-de-freesim", label: "[德区]Lycamobile德国免费SIM：0€卡0€运费、需套餐才能用 · lycamobile-de-freesim" }
             - { value: "kaktus-czech-free-data-game", label: "[全球]捷克Kaktus运营商圣诞小游戏：滑雪跑酷赢流量券与实物奖 · kaktus-czech-free-data-game" }
             - { value: "jegotrip-xmas-free-1day-esim", label: "[全球]JegoTrip免费1天eSIM：58国每日限量、500MB高速 · jegotrip-xmas-free-1day-esim" }
             - { value: "heinemann-free-200mb-esim", label: "[全球]Heinemann免费200MB eSIM：100+国漫游、装好起3天 · heinemann-free-200mb-esim" }
