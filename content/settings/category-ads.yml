@@ -92,49 +92,28 @@ cloud:
   - type: google
     ad_slot: '4414926028'
     position: 5
-crypto:
-  exchange:
-  - type: google
-    ad_slot: '4414926028'
-    position: 5
-  trading:
-  - type: google
-    ad_slot: '4414926028'
-    position: 5
-  airdrop:
-  - type: google
-    ad_slot: '4414926028'
-    position: 5
-  cards:
-  - type: google
-    ad_slot: '4414926028'
-    position: 5
-  more:
-  - type: google
-    ad_slot: '4414926028'
-    position: 5
 software:
   student:
   - type: google
     ad_slot: '4414926028'
-    position: 5
+    position: 3
   developer:
   - type: google
     ad_slot: '4414926028'
-    position: 5
+    position: 3
   subscription:
   - type: google
     ad_slot: '4414926028'
-    position: 5
+    position: 3
   oss:
   - type: google
     ad_slot: '4414926028'
-    position: 5
+    position: 3
   free:
   - type: google
     ad_slot: '4414926028'
-    position: 5
+    position: 3
   more:
   - type: google
     ad_slot: '4414926028'
-    position: 5
+    position: 3
