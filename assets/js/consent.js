@@ -42,14 +42,14 @@
   var T = {
     zh: {
       title: "Cookie 设置",
-      lead: "本站只用必要的本地存储，以及在你允许后才加载的 Google Analytics 4 统计与 Google AdSense 广告。你可以选择允许哪些类别，之后随时在页脚改回来。",
+      lead: "本站使用必要的本地存储，以及 Google Analytics 4 统计与 Google AdSense 广告。欧洲经济区、英国与瑞士默认关闭，其他地区默认开启；你可以随时在这里改。",
       necessary: "必要",
       necessaryDesc: "投稿冷却与这份同意记录，关掉站点就无法正常工作。",
       always: "始终开启",
       analytics: "统计",
       analyticsDesc: "Google Analytics 4 的匿名访问量与页面偏好，用来知道哪些活动有人看。",
       ads: "广告",
-      adsDesc: "Google AdSense 个性化广告；未开启时只投放非个性化广告。",
+      adsDesc: "Google AdSense 广告。欧洲经济区、英国与瑞士默认关闭个性化，其他地区默认开启；关闭后只投放非个性化广告。",
       essential: "仅必要",
       save: "保存选择",
       all: "全部接受",
@@ -58,14 +58,14 @@
     },
     en: {
       title: "Cookie Settings",
-      lead: "This site uses necessary local storage and, if you allow it, Google Analytics 4 and Google AdSense ads. Choose what you allow; you can change it in the footer any time.",
+      lead: "This site uses necessary local storage plus Google Analytics 4 and Google AdSense. Both are off by default in the EEA, UK and Switzerland and on by default elsewhere; change that here at any time.",
       necessary: "Necessary",
       necessaryDesc: "Submit cooldown and this consent record. The site cannot work without them.",
       always: "Always on",
       analytics: "Analytics",
       analyticsDesc: "Anonymous traffic and page preferences from Google Analytics 4, to see which offers get read.",
       ads: "Ads",
-      adsDesc: "Personalised ads from Google AdSense; without it only non-personalised ads are shown.",
+      adsDesc: "Google AdSense ads. Personalised ads are off by default in the EEA, UK and Switzerland and on elsewhere; with it off only non-personalised ads are shown.",
       essential: "Essential only",
       save: "Save choices",
       all: "Accept all",
@@ -154,9 +154,9 @@
   var gaLoaded = false;
   var consentDefaulted = false;
 
-  /* Consent Mode v2：默认全部 denied，且必须在任何 gtag('config') 之前入队。
-     放在脚本启动时执行（不等到 loadGA），这样即使这次不加载 GA，队列里也先有
-     default；接受后才 update。gtag.js 是异步注入的，dataLayer 里的顺序就是生效顺序。 */
+  /* Consent Mode v2：默认值的地区三层在页面 <head> 里已经入队（必须早于 config）；这里只是
+     没有 <head> 内联（404 等）时的兜底，全 denied，之后 syncConsent 再按存量选择 update。
+     gtag.js 是异步注入的，dataLayer 里的顺序就是生效顺序。 */
   function ensureGtag() {
     window.dataLayer = window.dataLayer || [];
     window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
@@ -188,7 +188,11 @@
   }
 
   function syncConsent() {
-    if (NOGA) return;   /* 调试免统计：连 update 都不发，广告也维持 head 里的全 denied */
+    if (NOGA) return;   /* 调试免统计：连 update 都不发，广告也维持 head 里的地区默认值 */
+    /* 2026-12-09 同意默认值按地区分三层（build_site.py 的 adsense_head）：没做过选择的访客
+       不能在这里发 update，否则 consentState() 的「广告/统计都 denied」会当场把 head 里
+       下好的地区默认值覆盖掉，欧洲以外的人每页都拿非个性化。只在访客自己选过时 update。 */
+    if (!state) return;
     if (!window.gtag) return;
     window.gtag("consent", "update", consentState());
   }
@@ -389,11 +393,13 @@
   });
 
   /* ------------------------------------------------------------ 启动 */
-  /* Consent Mode v2：先把 default=denied 入队（必须早于 config），再按同意状态决定
-     这一次要不要加载 GA（同意地区又没做过选择的先不加载，首访面板会来问）。 */
+  /* Consent Mode v2：head 已按地区下好默认值（欧洲三地 + fail-closed 名单 denied，其余 granted），
+     这里只在访客有存量选择时按选择 update（syncConsent 内部就拦了没选择的）；再按同意状态
+     决定这一次要不要加载 GA（同意地区又没做过选择的先不加载，首访面板会来问）。 */
   ensureGtag();
-  /* 启动时按已存的选择无条件同步一次（2026-12-07 #10）：以前只有「统计开」的访客走 loadGA()
-     才发 update，「广告开 + 统计关」的老访客每页都拿不到 ad_storage=granted，广告一直是 denied。 */
+  /* 启动时按已存的选择同步一次（2026-12-07 #10）：以前只有「统计开」的访客走 loadGA()
+     才发 update，「广告开 + 统计关」的老访客每页都拿不到 ad_storage=granted，广告一直是 denied。
+     2026-12-09：syncConsent 内部只在有存量选择时才发，没选择的访客维持 head 的地区默认值。 */
   syncConsent();
   syncAnalytics();
 
