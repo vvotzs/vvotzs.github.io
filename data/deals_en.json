@@ -13389,5 +13389,22 @@
    "Once the balance covers a tier, exchange it in the Rewards centre; the eSIM goes to My eSIMs and your email",
    "Install it before you travel and turn on data roaming on arrival; invites speed things up, but rewards usually settle after the friend's first order"
   ]
+ },
+ "agenta-cloud-hobby-free-credits": {
+  "title": "[Global] Agenta Cloud free plan: 500 signup credits plus 75 a day",
+  "highlight": "Agenta is an open-source agent workspace. Its cloud Hobby plan is $0 with no card: new organizations get 500 credits that expire after 12 months, plus 75 credits on each day you use it, up to 10 days a month, expiring at midnight UTC. Credits pay for the built-in Gemini models and runtime (about 50 an hour); runtime is charged even with your own API key.",
+  "value": "500 signup credits (valid 12 months) + 75 credits a day (up to 10 days a month)",
+  "conditions": "Hobby allows 2 concurrent tasks, 30 minutes per task, 1 project and 2 members, and cannot buy credits; the signup bonus is for new organizations only; when credits run out new tasks don't start and nothing is charged; daily credits expire at midnight UTC and don't roll over.",
+  "regions": "[Global] No regional limits stated",
+  "risk": "Credits cover both models and runtime; Agenta's own examples put a short summary at about 3 credits, a research report at about 16 and an hour of runtime at about 50, so 500 doesn't go far. Built-in model prices in credits double from 1 January 2027, and the free allowance may change.",
+  "content": "Agenta Cloud's Hobby plan is free with no card. New organizations get 500 signup credits that expire after 12 months, and each day you use Agenta adds 75 credits, on up to 10 days a month; daily credits expire at midnight UTC. Credits pay for the built-in Gemini models and for runtime at about 50 credits an hour, and runtime is still charged when an agent uses your own API key. Hobby runs 2 tasks at once, each up to 30 minutes, with 1 project and 2 members, and cannot buy more credits.",
+  "steps": [
+   "Sign up at cloud.agenta.ai and pick the free Hobby plan; no card needed",
+   "New organizations get 500 credits; check the balance under Settings > Credits",
+   "Build agents with the built-in Gemini models or your own API key",
+   "Each day you use it adds 75 credits, on up to 10 days a month"
+  ],
+  "source": "Agenta pricing page and Plans and credits docs (read 8 December 2026: Hobby $0, 500 bonus credits at signup expire after 12 months, 75 free credits a day on up to 10 days a month expiring at midnight UTC, 2 concurrent tasks, 30-minute longest task, no credit card required)",
+  "brand_en": "Agenta"
  }
 }

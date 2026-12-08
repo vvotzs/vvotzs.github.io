@@ -17720,6 +17720,53 @@
   "backlogged": false
  },
  {
+  "id": "agenta-cloud-hobby-free-credits",
+  "title": "[全球]Agenta Cloud免费档：注册送500积分，每天再领75",
+  "brand": "Agenta",
+  "domain": "agenta.ai",
+  "category": "ai",
+  "value": "注册 500 积分（12 个月有效）+ 每天 75 积分（每月最多 10 天）",
+  "value_num": 5,
+  "cost": "真正免费",
+  "highlight": "Agenta 是开源的 Agent 工作台，云端 Hobby 档 $0、不要信用卡：新组织注册送 500 积分，12 个月后过期；每个使用日再给 75 积分，每月最多 10 天，UTC 零点作废。积分付内置 Gemini 模型和运行时长（约 50 积分一小时），自带 API Key 也要扣运行时长。",
+  "regions": "[全球] 官方未写地区限制",
+  "start": "",
+  "end": "",
+  "content": "Agenta Cloud 的 Hobby 档免费、不绑卡。新组织注册送 500 积分，12 个月后过期；每个使用日再到账 75 积分，每月最多 10 天，当天 UTC 零点作废。积分付内置 Gemini 模型和运行时长（约 50 积分一小时），Agent 接自己的 API Key 时模型不扣积分、运行时长照扣。Hobby 档同时跑 2 个任务、单任务最长 30 分钟，1 个项目、2 名成员，不能加购积分。",
+  "conditions": "Hobby 档 2 个并发任务、单任务最长 30 分钟、1 个项目、2 名成员，不能加购积分；注册赠送只给新建组织，积分用完新任务不启动、不产生费用；每日积分当天 UTC 零点作废，不累计。",
+  "steps": [
+   "打开 cloud.agenta.ai 注册，选 Hobby 免费档，不用绑卡",
+   "新组织自动到账 500 积分，在 Settings > Credits 查看余额",
+   "用内置 Gemini 模型或接入自己的 API Key 搭 Agent",
+   "每天第一次使用会再到账 75 积分，每月最多 10 天"
+  ],
+  "url": "https://agenta.ai/pricing",
+  "aff_url": "",
+  "affiliate": false,
+  "source_url": "https://agenta.ai/docs/administration/billing/plans-and-credits",
+  "source": "Agenta 定价页与 Plans and credits 文档（2026-12-08 实读：Hobby $0、500 bonus credits at signup expire after 12 months、75 free credits a day on up to 10 days a month、daily credits expire at midnight UTC、2 concurrent tasks、longest task 30 minutes、no credit card required）",
+  "risk": "积分同时付模型和运行时长，按官方示例一份短摘要约 3 积分、一份研究报告约 16 积分、运行一小时约 50 积分，500 积分不经用；内置模型的积分单价从 2027-01-01 起翻倍；赠送规则可能调整，以官方页为准。",
+  "origin": "phone",
+  "last_verified": "2026-12-08",
+  "verified": true,
+  "kyc_level": "none",
+  "identity_requirement": "email",
+  "funding_requirement": "none",
+  "value_tier": "low",
+  "utility": 0,
+  "backlogged": false,
+  "platform_requirement": [
+   "web"
+  ],
+  "geo_restriction": [
+   "GLOBAL"
+  ],
+  "added": "2026-12-08",
+  "status": "active",
+  "added_at": "2026-12-08T09:34:44+08:00",
+  "dedup_key": "agenta|ai|global|cloud-hobby-free-credits"
+ },
+ {
   "id": "dewlance-free-web-hosting",
   "dedup_key": "dewlance|cloud|global|free-web-hosting",
   "title": "[全球]Dewlance免费虚拟主机：1GB空间/50GB月流量、DirectAdmin+免费SSL，即时开通（需自带域名）",
