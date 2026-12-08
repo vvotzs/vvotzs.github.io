@@ -14,7 +14,7 @@ backlogged: false
 highlight: 用码 ALLY300 开首个 Spending Account，每月直存满 $1,000 就给 $50，最多 6 个月共 $300；无月费、无最低余额
 regions: '[美区] 全美线上开户（Ally Bank，FDIC成员），需美国身份与地址'
 kyc_level: foreign_only
-kyc_note: 需美国身份与地址
+kyc_note: 需美国地址与 SSN（线上开户）
 identity_requirement: local_id
 residency_requirement: local_address
 funding_requirement: direct_deposit
@@ -22,30 +22,30 @@ geo_restriction:
 - US
 start: '2026-11-16'
 end: '2026-12-10'
-conditions: 仅限从未有过Ally Spending Account的新客户，每人一次；必须用码ALLY300且在活动链接内开户；自己账户之间的转账不算合格直存；账户需保持正常才收每月奖金；有过ChexSystems/信用冻结需先解冻。
+conditions: 仅限从未有过Ally Spending Account（含联名）的新客，每人一次；须从活动页用码ALLY300线上开户；首笔$1,000合格直存须在开户60天内到账，该自然月即Month 1；QDD只认雇主工资或福利机构电子入账；发奖时账户须开立且Good Standing。
 steps:
-- 从 Ally 活动页用码 ALLY300 开第一个 Spending Account
+- 从 Ally 活动页用码 ALLY300 开第一个 Spending Account（官方码须在 12/10 前用）
 - 30 天内往账户里入一笔钱避免自动关户
 - 把每月 $1,000 以上的工资直存改到该账户
 - 连续 6 个月达标，每月查 $50 到账
-risk: 要连续 6 个月每月 $1,000 合格直存，断一个月就失去后续奖金；开户窗口只有 11/16–11/30，且开户后 30 天内必须入金否则自动关户；合格的直存必须是工资/福利类电子入账，本行互转、ACH 转入、Zelle 都不算；奖金按利息报税。
-source_url: https://www.perkful.app/bank-bonuses/ally-bank-spending-account-bonus/
-source: Ally 官方活动页 ally.com/ally300 与官方条款 PDF《ALLY300 Terms & Conditions, Effective November 16, 2026》（2026-11-20 直读：11/16–11/30 开户、每月 $1,000 合格直存连续 6 个月、每次 $50）；2026-11-27 重核：ally.com/ally300 现写「Use code ALLY300 by Dec 10, 2026」，开户截止从11/30延长到12/10，其余规则不变（每月$1,000合格直存×6、每次$50、最高$300）｜2026-12-03复核：ally.com/ally300 200，页面仍写「by Dec 10」
-last_verified: '2026-12-03'
+risk: 要连续 6 个月每月 $1,000 合格直存，Month 1 没达标后续直接作废，中途断月则剩余月份一并失去；直存只认雇主或福利机构电子入账，本行互转、他行 ACH、Zelle、手机存票都不算；开户后 30 天内不入金会自动关户；线上开户要美国地址与 SSN，非美区身份开不了；官方保留随时缩短或终止活动的权利（目前码须于 2026-12-10 前使用）；第三方（Doctor of Credit，2026-12-08）记会走 ChexSystems 查询、信用冻结可能影响开户，此条非官方条款；奖金按利息报税。
+source_url: https://www.ally.com/ally300/
+source: Ally 官方活动页 ally.com/ally300（2026-12-09 实读：Use code ALLY300 by Dec 10, 2026；开户 30 天内入金否则自动关户；开户后 60 天内进 ≥$1,000 QDD，该自然月为 Month 1，达标后 30 天内发首个 $50；之后 5 个月各 $50，共 6 笔 $300；无月费、无最低余额）+ 官方条款 PDF《ALLY300 Terms & Conditions, Effective November 16, 2026, updated November 25, 2026》（11/30→12/10 延期的出处，含 Month 1 未达标即失去全部奖金、QDD 不含 Zelle/他行 ACH/内部转账/手机存票）+ 官方 Spending Account 页（线上开户需地址与 SSN、无最低开户金额）｜2026-12-09 复核：ally.com/ally300 200，页面与条款一致｜第三方：Doctor of Credit 2026-12-08 称截至 12/10，并记 ChexSystems 查询（非官方口径）
+last_verified: '2026-12-09'
 verified: true
 draft: false
 title_en: '[US]Ally Spending Account $300: $1,000 of direct deposits a month for six months (code ALLY300, now to 12/10)'
 value_en: $300
 highlight_en: Open your first Spending Account with code ALLY300 and get $50 for every month with $1,000 of direct deposits, up to 6 months and $300 in total; no monthly fee, no minimum balance
 regions_en: '[US] Online nationwide with Ally Bank, an FDIC member, needing US identity and address'
-conditions_en: New customers with no prior Ally Spending Account, once per person; code ALLY300 in the campaign link; transfers between your own accounts do not qualify; the account must stay in good standing to collect; unfreeze any ChexSystems or credit freeze first.
-risk_en: You need $1,000 a month for 6 straight months, and a missed month costs the remaining bonuses; the offer ends 11/30 and funding must happen within 30 days of opening; the terms page couldn't be reached from here, so confirm the code and end date on ally.com before applying.
-body_en: 'Ally Bank''s Spending Account bonus, per terms effective 16 November 2026: open a first Ally Spending Account with code ALLY300 between 16 and 30 November 2026, fund it within 30 days or the account closes, and set up qualifying direct deposits of at least $1,000 a month. The first month''s deposit arrives within 60 days of opening for the first $50, and five more qualifying months each pay $50, up to $300, with each $50 arriving within 30 days of that month''s deposit. Missing the first month forfeits everything after, and a missed month later ends the remaining months. Ally may shorten or end the offer at any time.'
+conditions_en: New customers who have never held an Ally Spending Account, as primary or joint owner, once per person and one bonus series per account; open online from the offer page with code ALLY300; the first $1,000 of QDD must post within 60 days of opening and that calendar month becomes Month 1; QDD counts only employer payroll, payroll-provider or benefits-payer deposits; the account must stay open and in Good Standing at each payout.
+risk_en: "You need $1,000 of QDD a month for six straight months: miss Month 1 and the rest of the offer is void, and a missed later month forfeits the remaining payouts; only employer and benefits-provider electronic deposits count, not internal transfers, ACH pulls from other banks, Zelle or mobile check deposits; an account not funded within 30 days of opening closes automatically; the online application needs a US address and SSN, so non-US applicants cannot open it; Ally may shorten or end the offer at any time and the code must be used by 10 December 2026; third-party reports (Doctor of Credit, 8 December 2026) mention a ChexSystems inquiry, which is not in the official terms; the bonus is reported as taxable interest."
+body_en: 'Ally Bank''s Spending Account bonus, per the terms updated 25 November 2026: open your first Spending Account with code ALLY300 by 10 December 2026 and fund it within 30 days or it closes automatically. Your first $1,000 of qualifying direct deposits (QDD) must post within 60 days of opening; the calendar month it lands is Month 1, and the first $50 is paid within 30 days after that $1,000 posts. Keep at least $1,000 of QDD arriving for five more consecutive calendar months for another $50 each, six payments and $300 in total, each paid within 30 days of that month''s minimum. Missing Month 1 forfeits the rest of the offer, and a missed later month forfeits the remaining months; the account must stay open and in Good Standing at each payout. No monthly fee and no minimum balance, but transfers, Zelle, ACH pulls from other banks and mobile check deposits are not QDD.'
 steps_en:
-- Open your first Spending Account from the Ally offer page with code ALLY300
+- Open your first Spending Account from the Ally offer page with code ALLY300, by 10 December 2026
 - Fund the account within 30 days so it doesn't close automatically
 - Move $1,000 or more of monthly salary direct deposit to the account
 - Keep it up for 6 consecutive months and check the $50 each month
-source_en: Ally official ALLY300 terms (checked line by line by Perkful 2026-11-17, cited by CNBC Select 2026-11-18; the official page returned 500 from this environment)
+source_en: 'Ally official offer page ally.com/ally300 (read 9 December 2026: use code ALLY300 by Dec 10, 2026; fund within 30 days or the account closes; the first $1,000 of QDD within 60 days sets Month 1; each $50 paid within 30 days; six payments for $300; no monthly fee, no minimum balance) + official terms PDF (ALLY300 Terms & Conditions effective 16 November 2026, updated 25 November 2026, which extended the end date from 30 November to 10 December 2026) + the official Spending Account page (US address and SSN required to apply online, no minimum to open); rechecked 2026-12-09, the page returns 200 and matches the terms; third party: Doctor of Credit (8 December 2026) reports the 10 December end date and a ChexSystems inquiry, the latter not in the official terms'
 ---
-Ally Bank的Spending Account开户奖励，官方条款（Effective 2026-11-16）：2026-11-16起至12-10期间用码ALLY300（官方已从11/30延长）开立第一个Ally Spending Account，开户30天内入金（否则账户自动关闭），并设置每月至少$1,000的合格直存：首月直存在开户后60天内到账并拿到第一个$50，之后连续5个月每月达标再各发$50，合计最高$300。每个$50在当月直存达标后30天内入账；错过首月即失去后续全部资格，中途某月不达标则后面月份一并失去。官方可随时缩短或终止活动。
+Ally Bank开户奖（条款 2026-11-25 版）：12/10 前用码 ALLY300 开首个 Spending Account，开户 30 天内须入金否则自动关户；首笔 ≥$1,000 合格直存须在开户后 60 天内到账，到账当月即 Month 1，30 天内发第一个 $50；此后连续 5 个自然月每月 ≥$1,000 再各发 $50，共 6 笔 $300。Month 1 没达标即失去后续全部奖金，断月则剩余月份失效；无月费、无最低余额；转账、Zelle、他行 ACH、手机存票不算 QDD。
