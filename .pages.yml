@@ -98,6 +98,7 @@ content:
         options:
           placeholder: 搜索或选择条目
           values:
+            - { value: "aws-quick-plus-amazon-seller-12m", label: "[全球]Amazon卖家12个月免费AWS Quick Plus：需卖家主账号（12/31截止） · aws-quick-plus-amazon-seller-12m" }
             - { value: "agenta-cloud-hobby-free-credits", label: "[全球]Agenta Cloud免费档：注册送500积分，每天再领75 · agenta-cloud-hobby-free-credits" }
             - { value: "codsim-checkin-free-esim", label: "[全球]CodSIM签到攒MB换eSIM：100MB/7天起，非注册即送 · codsim-checkin-free-esim" }
             - { value: "maxlayer-100-credit-free", label: "[全球]Maxlayer Cloud新客$100额度：免绑卡，30天有效 · maxlayer-100-credit-free" }
