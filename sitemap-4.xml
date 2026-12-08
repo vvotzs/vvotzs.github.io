@@ -2,6 +2,24 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
+    <loc>https://bricksub.com/d/ally-spending-300/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/ally-spending-300/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/ally-spending-300/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/en/d/ally-spending-300/"/>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://bricksub.com/en/d/ally-spending-300/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/ally-spending-300/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/ally-spending-300/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/en/d/ally-spending-300/"/>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://bricksub.com/d/cornerstone-community-fcu-250/</loc>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/cornerstone-community-fcu-250/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/cornerstone-community-fcu-250/"/>
