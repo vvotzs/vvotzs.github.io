@@ -58,6 +58,29 @@ COMM_TEXT = ("vowifi_note", "vowifi_note_en", "phone_number", "annual_keep_cost"
              "caution_badge", "caution_badge_en")  # 风控小徽标也按「写了才覆盖」处理
 ID_RE = re.compile(r"^[a-z0-9][a-z0-9-]{2,63}$")  # 3–64 字符，与 build_site._ID_RE 同一规则（2026-12-06 第三轮复检 3.4）
 
+# 表单里真的有的字段（.pages.yml「条目」集合）：表单写成空值 = 清空 deals.json 里这一项（2026-12-08 #1）。
+# 以前是把空值从待合并字典里筛掉再 cur.update()，旧值永远删不掉：截止日、推广链接、风控徽标
+# 在 CMS 里清空后下次重建又回来了。表单外的字段（dedup_key、added_at、筛选字段等）绝不动。
+# 注：url / title / category / value / highlight / regions / conditions / body / risk / cost / value_tier
+# 是必填项，空值不会走到这里；steps 为空时保持原步骤（写空 = 不想改，不是删步骤）。
+CLEARABLE = (
+    "start", "end", "comm_verified",
+    "aff_url",  # 连带清 affiliate（见 main）
+    "caution_badge", "caution_badge_en",
+    "cn_usable", "kyc_level", "kyc_note", "identity_requirement", "residency_requirement",
+    "phone_requirement", "funding_requirement", "platform_requirement", "geo_restriction",
+    "source_url",
+    "vowifi", "vowifi_note", "vowifi_note_en", "has_number", "phone_number", "cn_roaming",
+    "free_sms_roam", "long_term_keep", "annual_keep_cost", "annual_keep_cost_en",
+    "online_activation", "local_kyc", "euicc_compat", "euicc_note", "euicc_note_en",
+    "euicc_source", "comm_note", "comm_note_en", "comm_source",
+)
+
+
+def _blank(value) -> bool:
+    """表单没填：空串 / 空列表 / 未选。用于「表单给了空值 = 清空」的判定。"""
+    return value is None or value == [] or not _s(value).strip()
+
 
 def _real_date(text: str) -> bool:
     """YYYY-MM-DD 且确有其日：2026-02-30 这种格式对、日子不存在的，会让 build_site 数据校验失败、整站停更（2026-12-06）。"""
@@ -188,7 +211,10 @@ def load_md_deals() -> list[tuple[dict, dict, dict]]:
         rep = _s(meta.get("reputation"))
         if rep in ("disputed", "poor"):
             zh["reputation"] = rep
-        elif rep and rep != "normal":
+        elif rep == "normal":
+            # 表单默认「正常」= 取消标记：把旧的 disputed / poor 从 json 里清掉（2026-12-08 #1）
+            pass
+        elif rep:
             print(f"! {p.name}：reputation 不在选项内（{rep}），未写入", file=sys.stderr)
         for k in ("utility", "backlogged"):
             if k in meta:
@@ -197,7 +223,7 @@ def load_md_deals() -> list[tuple[dict, dict, dict]]:
         if _s(meta.get("kyc_note")):
             zh["kyc_note"] = _s(meta.get("kyc_note"))
         # 通信参数（2026-12-08 进表单）：md 里写了才覆盖，没写沿用 deals.json；
-        # 选项留空 = 不改。类型与 build_site.esim_comm_facts / vowifi_fact 读取的一致。
+        # 表单写了空值 = 清空这一项（见 CLEARABLE / main），因为 CMS 下拉不选就是空串。
         for k, ok in COMM_CHOICE.items():
             if k not in meta or _s(meta.get(k)) == "":
                 continue
@@ -221,6 +247,11 @@ def load_md_deals() -> list[tuple[dict, dict, dict]]:
         if geo:
             zh["geo_restriction"] = geo
         lang = _s(meta.get("lang")).lower() or "both"
+        # 表单真给了空值的字段：本次要从 deals.json 里删掉（2026-12-08 #1）。
+        # 额外两条：aff_url 清空时 affiliate 一起清；reputation 选回「正常」= 取消 disputed/poor。
+        clear = [k for k in CLEARABLE if k in meta and _blank(meta.get(k))]
+        if rep == "normal" and "reputation" in meta:
+            clear.append("reputation")
         if lang == "en":
             print(f"::warning file=content/deals/{p.name}::跳过 {p.name}：条目暂不支持「只英文」发布（未并入数据），"
                   "请改成中英或只中文", file=sys.stderr)
@@ -229,15 +260,21 @@ def load_md_deals() -> list[tuple[dict, dict, dict]]:
             # 只中文：不要求、也不并入英文字段
             zh["lang"] = "zh"
             out.append((zh, {}, {"brand": bool(brand_text), "value_num": bool(value_num_text),
-                                 "verified": explicit_verified, "lang": "zh"}))
+                                 "verified": explicit_verified, "lang": "zh", "clear": clear}))
             continue
         en = {k: _s(meta.get(k + "_en")) for k in ("title", "highlight", "value", "conditions", "regions", "risk")}
         en["content"] = _s(meta.get("body_en"))
         en["steps"] = _steps(meta.get("steps_en"))
         lack = [k for k, v in en.items() if not v and not (k == "steps" and not zh["steps"])]
         if lack:
-            # 英文页不允许出现中文（build_site 会停站），英文没写齐的条目先不上线，补齐后自动并入
+            # 英文页不允许出现中文（build_site 会停站），英文没写齐的条目先不上线，补齐后自动并入。
+            # 2026-12-08 #5：不再静默——以前只打一行普通日志，Actions 一片绿，编辑以为存上了。
             print(f"… 待补英文 {p.name}：{lack}")
+            print(
+                f"::warning file=content/deals/{p.name}::跳过 {p.name}：英文字段没写齐（{', '.join(lack)}），"
+                "本条本次整条不并入（中文改动也不会上线）；补齐英文后下次重建自动并入",
+                file=sys.stderr,
+            )
             continue
         en = {k: v for k, v in en.items() if v}
         en["source"] = _s(meta.get("source_en")) or f"Added by the site editor, {today}"
@@ -250,7 +287,7 @@ def load_md_deals() -> list[tuple[dict, dict, dict]]:
             en["_brand_en_auto"] = True
             en["brand_en"] = (urlparse(url).hostname or "").removeprefix("www.").split(".")[0].title()
         out.append((zh, en, {"brand": bool(brand_text), "value_num": bool(value_num_text), "verified": explicit_verified,
-                             "lang": "both"}))
+                             "lang": "both", "clear": clear}))
     return out
 
 
@@ -306,6 +343,15 @@ def main() -> int:
             if zh.pop("source_url_auto", False):
                 zh.pop("source_url", None)
             zh = {k: v for k, v in zh.items() if v not in ("", [], None)}
+            # 表单里真的清空了的字段：从 cur 里删掉（2026-12-08 #1）。
+            # 以前只把空值从 zh 里筛掉再 cur.update()，旧值永远删不掉——截止日 / 推广链接 /
+            # 口碑 / 风控徽标 / 资格 / 通信参数在手机 CMS 里清空后，下次重建又全回来了。
+            for k in form.get("clear") or []:
+                if cur.get(k) in (None, "", []):
+                    continue  # 本来就是空（或没有）：不用动，避免把 "" 改成缺席的无效改动
+                cur.pop(k, None)
+                if k == "aff_url":
+                    cur.pop("affiliate", None)
             if form["lang"] != "zh":
                 cur.pop("lang", None)  # 改回中英：去掉只中文标记
             cur.update(zh)
