@@ -216,8 +216,6 @@ body_en: |
 
   ## Related on this site
 
-  The two Lloyds offers and the closest troubleshooting guide are below.
-
   ## Sources
 
   - [Call us](https://www.lloydsbank.com/help-guidance/call-us.html): every line with its opening hours.
@@ -437,8 +435,6 @@ Halifax 的 App 和网银已经停用。没迁成的人，先确认这三件事�
 - **不构成专业意见**：本文是流程整理，不是法律或税务意见。
 
 ## 站内相关
-
-Lloyds 的两条优惠和同类排障文章见下面卡片。
 
 ## 来源与参考
 
