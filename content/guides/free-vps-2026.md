@@ -15,14 +15,14 @@ crumb_en: "Free VPS in 2026"
 body_en: |
   The short version: as of December 2026, only Oracle Cloud Always Free and Google Cloud's e2-micro give you a VPS that keeps running with no end date. AWS and Azure hand out credit that lasts a few months and then stops the machine. Every figure below was re-checked against the official pages on 6 December 2026, and the parts of older guides that no longer match are called out.
 
-  ## The essentials
+  ## The short answer: only two never expire
 
-  - **Only two are permanent**: Oracle Always Free and Google Cloud's e2-micro. AWS and Azure give credits that expire.
-  - **Oracle's A1 is no longer 4 cores and 24 GB**: the official page now says 1,500 OCPU hours and 9,000 GB hours a month, which is 2 OCPUs and 12 GB for a free tenancy. Leave it idle for 7 days and it may be reclaimed.
-  - **New AWS accounts no longer get 12 months**: since 15 July 2025 it is $100 plus up to $100 for tasks, 6 months at most. Accounts opened before that date keep the old rules.
-  - **The bill hides in the extras**: a public IPv4 costs $0.005 an hour (about $3.60 a month) at both AWS and Google, and Google's free allowance covers one hour a month.
+  - **Only two are permanent**: Oracle Always Free and Google Cloud's e2-micro. AWS and Azure give credits that expire. See Step 1.
+  - **Oracle's A1 is no longer 4 cores and 24 GB**: the official page now says 1,500 OCPU hours and 9,000 GB hours a month, which is 2 OCPUs and 12 GB for a free tenancy. Leave it idle for 7 days and it may be reclaimed. See Step 2.
+  - **New AWS accounts no longer get 12 months**: since 15 July 2025 it is $100 plus up to $100 for tasks, 6 months at most. Accounts opened before that date keep the old rules. See Step 4.
+  - **The bill hides in the extras**: a public IPv4 costs $0.005 an hour (about $3.60 a month) at both AWS and Google, and Google's free allowance covers one hour a month. See Steps 3 and 4.
 
-  ## The four clouds at a glance
+  ## Step 1: what each cloud's "free" actually is
 
   "Free" at these clouds means two different things: an allowance with no end date, small but always on, or credit handed out at sign-up that runs out. Comparing them as if they were the same is how people end up disappointed.
 
@@ -31,7 +31,7 @@ body_en: |
   - **AWS**: $100 for a new account plus $100 more for five starter tasks, 6 months at most. When it ends, the account closes itself.
   - **Azure**: $200 to spend in 30 days. Move to pay-as-you-go and you keep 750 hours of a B1s machine a month for 12 months.
 
-  ## Oracle Cloud Always Free: the closest thing to a real VPS
+  ## Step 2: Oracle, what it gives and what it costs
 
   If you want one machine to keep running something, Oracle is still the first choice, but the free allowance only applies in the region you pick at sign-up.
 
@@ -43,7 +43,7 @@ body_en: |
   - **Going over**: if the A1 total is above 2 OCPUs and 12 GB when the trial ends, every A1 instance is disabled and deleted after 30 days unless the account is upgraded to paid.
   - **One account**: one free account per person. The sign-up FAQ says an account idle for 30 days may be treated as abandoned; the help docs say it stays active if used within 60 days. Plan for 30.
 
-  ## Google Cloud e2-micro: permanent, but 1 GB and US only
+  ## Step 3: Google Cloud's 1 GB machine
 
   Google's free machine is small, but the rules are simple. It suits a small service, a bot or a relay.
 
@@ -54,7 +54,7 @@ body_en: |
   - **Card check**: a billing account is required with a credit card or another payment method, and sign-up places a $0 to $1 hold. Some countries also require bank account verification.
   - **Going over**: when the $300 trial for 90 days ends without an upgrade, resources are stopped and deleted after a 30-day grace period. Google also reserves the right to change the free tier with 30 days' notice.
 
-  ## AWS and Azure: credits with an expiry date
+  ## Step 4: AWS and Azure, credits that expire
 
   Both are time-limited now. When the credit runs out or the period ends, the machine stops, and keeping the data means moving to paid.
 
@@ -85,11 +85,11 @@ body_en: |
 
   ## FAQ
 
-  - **A free VPS without a credit card** Not at the big clouds: Oracle, Google and Azure all verify a card. Only AWS skips the payment method for most new accounts, may still ask for one, and gives 6 months. Anything advertised as no card and no verification is an unknown host.
-  - **Best value in 2026** On paper, Oracle: 2 OCPUs and 12 GB, 200 GB of storage, 10 TB of outbound. The price is a fixed region, A1 stockouts and a possible reclaim after 7 idle days. For one small 1 GB service, Google is simpler, but budget about $3.60 a month for the public IPv4.
-  - **Minecraft servers and bots** A Telegram or Discord bot fits on Google's 1 GB. A Minecraft server wants 4 GB or more, so only Oracle's A1 is enough, if you can get the capacity and keep it busy.
-  - **Idle reclaim and keep-alive** Oracle only calls it idle when CPU at the 95th percentile, network and memory are all under 20% over 7 days. There is no official keep-alive script; serving real traffic is enough. Google has no such rule, but a stopped machine that keeps a static IP is still billed at $0.005 an hour.
-  - **Running out of free traffic** Google bills usage above the free limits at standard rates. AWS draws on the credits, then requires an upgrade to the Paid plan. Oracle's free account cannot provision beyond its allowance, and billing starts after an upgrade. The lines that appear out of nowhere are Google's IP charge and small outbound amounts.
+  - **Is there a free VPS without a credit card?**: Not at the big clouds: Oracle, Google and Azure all verify a card. Only AWS skips the payment method for most new accounts, may still ask for one, and gives 6 months. Anything advertised as no card and no verification is an unknown host.
+  - **Which is best value in 2026?**: On paper, Oracle: 2 OCPUs and 12 GB, 200 GB of storage, 10 TB of outbound. The price is a fixed region, A1 stockouts and a possible reclaim after 7 idle days. For one small 1 GB service, Google is simpler, but budget about $3.60 a month for the public IPv4.
+  - **Do Minecraft servers and bots fit?**: A Telegram or Discord bot fits on Google's 1 GB. A Minecraft server wants 4 GB or more, so only Oracle's A1 is enough, if you can get the capacity and keep it busy.
+  - **How does idle reclaim and keep-alive work?**: Oracle only calls it idle when CPU at the 95th percentile, network and memory are all under 20% over 7 days. There is no official keep-alive script; serving real traffic is enough. Google has no such rule, but a stopped machine that keeps a static IP is still billed at $0.005 an hour.
+  - **What happens when the free traffic runs out?**: Google bills usage above the free limits at standard rates. AWS draws on the credits, then requires an upgrade to the Paid plan. Oracle's free account cannot provision beyond its allowance, and billing starts after an upgrade. The lines that appear out of nowhere are Google's IP charge and small outbound amounts.
 
   ## Related entries
 
@@ -116,14 +116,14 @@ body_en: |
 ---
 结论先说：到 2026 年 12 月，不过期、能一直跑的免费 VPS 只有两台——Oracle Cloud Always Free 和 Google Cloud 的 e2-micro。AWS 和 Azure 给的是几个月内有效的额度，到期停机。下面每个数字都对着官方页面重核过（2026-12-06），旧教程里过时的部分直接标出来。
 
-## 要点
+## 先说结论：真正不过期的只有两家
 
-- **不过期的只有两家**：Oracle Always Free 和 Google Cloud e2-micro；AWS、Azure 都是限时额度。
-- **Oracle 的 A1 已经不是 4 核 24GB**：官方现在写每月 1,500 OCPU 小时 + 9,000 GB 小时，免费账号折合 2 OCPU + 12GB；7 天一直闲着可能被回收。
-- **AWS 新号没有 12 个月免费层了**：2025-07-15 起改成 $100 + 最多 $100 任务奖励，Free plan 最长 6 个月；之前注册的老号规则不变。
-- **账单坑多在配套**：AWS 和 GCP 的公网 IPv4 都是 $0.005/小时（约 $3.6/月），GCP 的免费额度只覆盖每月 1 小时。
+- **不过期的只有两家**：Oracle Always Free 和 Google Cloud e2-micro；AWS、Azure 都是限时额度。见「第一步」。
+- **Oracle 的 A1 已经不是 4 核 24GB**：官方现在写每月 1,500 OCPU 小时 + 9,000 GB 小时，免费账号折合 2 OCPU + 12GB；7 天一直闲着可能被回收。见「第二步」。
+- **AWS 新号没有 12 个月免费层了**：2025-07-15 起改成 $100 + 最多 $100 任务奖励，Free plan 最长 6 个月；之前注册的老号规则不变。见「第四步」。
+- **账单坑多在配套**：AWS 和 GCP 的公网 IPv4 都是 $0.005/小时（约 $3.6/月），GCP 的免费额度只覆盖每月 1 小时。见「第三步」「第四步」。
 
-## 四大云免费一览
+## 第一步：先看四家的「免费」各是什么
 
 四家的「免费」其实是两种东西：一种是不过期的免费档，机器小但一直在；一种是注册就送的额度，花完或到期就停。混在一起比，容易得出错误结论。
 
@@ -132,7 +132,7 @@ body_en: |
 - **AWS**：新号 $100，做完 5 个入门任务再拿 $100，最长 6 个月；到期账号自动关闭。
 - **Azure**：$200 用 30 天；转成按量付费后，12 个月内每月 750 小时 B1s。
 
-## Oracle Cloud Always Free：最像 VPS 的那家
+## 第二步：Oracle 能给你什么、代价是什么
 
 想要一台能长期跑东西的机器，Oracle 仍是首选，但免费额度只认注册时选的那个区域。
 
@@ -144,7 +144,7 @@ body_en: |
 - **超量**：试用结束时 A1 总量超过 2 OCPU / 12GB，所有 A1 实例会被停用、30 天后删除，除非升级付费账号。
 - **账号**：一人一个免费号；注册页 FAQ 说 30 天不活动可能被当成弃用，帮助文档说 60 天内用过就有效，保守按 30 天算。
 
-## Google Cloud e2-micro：能一直用，但只有 1GB、只在美国
+## 第三步：Google Cloud 的 1GB 机器
 
 Google 的免费机器小，规则反而简单，适合挂个小服务、机器人或中继。
 
@@ -155,7 +155,7 @@ Google 的免费机器小，规则反而简单，适合挂个小服务、机器�
 - **验卡**：必须有账单账户，绑信用卡或其他付款方式，开户有 $0–1 的预授权；部分国家还要验证银行账户。
 - **超量**：$300/90 天的试用到期不升级，资源会被停、30 天宽限期后删除；免费档本身 Google 也写明可提前 30 天通知调整。
 
-## AWS 与 Azure：限时的额度
+## 第四步：AWS 与 Azure 的限时额度
 
 这两家现在都算「限时免费」：额度用完或到期，机器就停，想留数据得升级付费。
 
@@ -186,11 +186,11 @@ Google 的免费机器小，规则反而简单，适合挂个小服务、机器�
 
 ## 常见问题
 
-- **不用信用卡的免费 VPS** 大厂里基本没有：Oracle、Google、Azure 都要验卡，只有 AWS 多数新号注册不用付款方式，但可能被要求补卡，而且只给 6 个月。说「不用卡、不用验证」就能给的，基本是野鸡站。
-- **2026 年最值的一家** 只看规格是 Oracle：折合 2 OCPU + 12GB 内存、200GB 存储、10TB 出站。代价是区域固定、A1 缺货、7 天闲置可能被回收。只挂个 1GB 小服务，GCP 更省心，但记得算上约 $3.6/月的公网 IPv4。
-- **Minecraft 服与挂机** 挂 Telegram、Discord 机器人，GCP 的 1GB 机器够用。开 Minecraft 服一般要 4GB 以上，只有 Oracle 的 A1 撑得住，前提是抢到容量、别让它闲下来。
-- **闲置回收与保活** Oracle 只在 7 天里 CPU 95 分位、网络、内存三项都低于 20% 时才判闲置；官方没有「保活脚本」，正常提供服务就不会中。GCP 没有这条，但停机的机器如果还挂着静态 IP，照样按 $0.005/小时收。
-- **免费流量用完以后** GCP 写明超出免费额度按标准价计费；AWS 先扣额度，扣完必须升级 Paid plan；Oracle 免费账号开不出超过额度的资源，升级付费后才按量收。真正容易突然冒出来的，是 GCP 的 IP 费和小额出站。
+- **不用信用卡的免费 VPS？**：大厂里基本没有：Oracle、Google、Azure 都要验卡，只有 AWS 多数新号注册不用付款方式，但可能被要求补卡，而且只给 6 个月。说「不用卡、不用验证」就能给的，基本是野鸡站。
+- **2026 年最值的一家？**：只看规格是 Oracle：折合 2 OCPU + 12GB 内存、200GB 存储、10TB 出站。代价是区域固定、A1 缺货、7 天闲置可能被回收。只挂个 1GB 小服务，GCP 更省心，但记得算上约 $3.6/月的公网 IPv4。
+- **Minecraft 服与挂机能跑吗？**：挂 Telegram、Discord 机器人，GCP 的 1GB 机器够用。开 Minecraft 服一般要 4GB 以上，只有 Oracle 的 A1 撑得住，前提是抢到容量、别让它闲下来。
+- **闲置回收与保活怎么做？**：Oracle 只在 7 天里 CPU 95 分位、网络、内存三项都低于 20% 时才判闲置；官方没有「保活脚本」，正常提供服务就不会中。GCP 没有这条，但停机的机器如果还挂着静态 IP，照样按 $0.005/小时收。
+- **免费流量用完以后？**：GCP 写明超出免费额度按标准价计费；AWS 先扣额度，扣完必须升级 Paid plan；Oracle 免费账号开不出超过额度的资源，升级付费后才按量收。真正容易突然冒出来的，是 GCP 的 IP 费和小额出站。
 
 ## 站内相关条目
 

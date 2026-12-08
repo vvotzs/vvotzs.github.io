@@ -28,11 +28,11 @@ body_en: |
 
   ## The short answer: cheap, but it's a yearly bill
 
-  - **Price**: A .com is ₺75.00 TRY a year in community reports and on a real invoice; on 4 Dec 2026 a .app showed ₺85.00 TRY a year. Prices change — go by the checkout page.
-  - **Who it suits**: Anyone who wants a mainstream domain to keep for email, a blog or Cloudflare, can register with genuine details, and has a Visa or Mastercard that pays in lira.
-  - **The big catch**: The Workspace trial turns into a monthly charge, so cancel Workspace but keep the domain subscription; and skip the ICANN contact check for 15 days and the domain is suspended.
+  - **Price**: A .com is ₺75.00 TRY a year in community reports and on a real invoice; on 4 Dec 2026 a .app showed ₺85.00 TRY a year. Prices change — go by the checkout page. See Step 1.
+  - **Who it suits**: Anyone who wants a mainstream domain to keep for email, a blog or Cloudflare, can register with genuine details, and has a Visa or Mastercard that pays in lira. See Step 1.
+  - **The big catch**: The Workspace trial turns into a monthly charge, so cancel Workspace but keep the domain subscription (see Step 2); and skip the ICANN contact check for 15 days and the domain is suspended.
 
-  ## Is it worth it, and what it takes
+  ## Step 1: is it worth it, and what it takes
 
   The domain sits with Squarespace as registrar while Google handles billing and renewal; DNS, transfers and nameservers are all managed in Squarespace, much like a domain from any other registrar. The differences: you need a Google Workspace account first, the country can't be changed once chosen, and renewal goes one year at a time.
 
@@ -42,7 +42,7 @@ body_en: |
   - **New registrations only**: This route registers a new domain; a domain you already hold elsewhere can't be transferred in at this price.
   - **Mainland China**: Whether sign-up, phone verification and later management work depends on your network and card; recheck before you start.
 
-  ## The steps: from sign-up to domain only
+  ## Step 2: from sign-up to domain only
 
   1. Start a Google Workspace free trial, set the team size to just you and the region to Türkiye. The region sets the billing currency and can't be changed after sign-up; a red notice appears if your IP suggests another country.
   2. At the domain step choose to get a new custom domain, search a name and check the price column reads TRY per year. If a name shows Unavailable, try another name or extension.
@@ -55,7 +55,7 @@ body_en: |
   > [!NOTE]
   > **Cancelling Workspace keeps the domain**: Squarespace's help page says cancelling the Google Workspace account doesn't cancel the domain; Google keeps billing it. Common reports add that a cancelled Workspace plan can't be added back to the same account.
 
-  ## Renewal, cancellation and refunds: Google's rules
+  ## Step 3: renewal, cancellation and refunds
 
   - **One year at a time**: You can't pay for several years at once or renew before the annual date. To keep the domain, turn on auto-renew in the Admin console and keep the payment method valid.
   - **When auto-renew runs**: Auto-renew runs 7 days before the renewal date, and the charge hits the primary payment method at the start of the following month.
@@ -63,11 +63,6 @@ body_en: |
   - **15-day verification**: If the contact details aren't confirmed within 15 days, the registrar must suspend the domain, and Gmail can't send or receive mail for it.
   - **Refunds are narrow**: Google says all sales are final. Once an auto-renewal date passes there's no refund; only if you cancel within the 7 days before expiry after being charged might support refund it. Cancel a generic TLD such as .com or .net within 5 days of registering and it is released for others to register.
   - **You can transfer out**: You can move the domain to another registrar, but finish before the renewal date.
-
-  ## Related on this site
-
-  - [AWS vs Azure vs Google Cloud vs Oracle free tiers](/en/guides/cloud-free-tier-comparison/)
-  - [Google Cloud $300 for 90 days](/en/d/gcp-300-credit/)
 
   ## FAQ
 
@@ -84,6 +79,11 @@ body_en: |
   - **Note the trial end date**: The Workspace trial runs 14 days, then bills monthly; forget to cancel and you pay for a month of the plan.
   - **Shared admin**: Common reports: you can grant other accounts admin access in the Admin console, and the same account sees the domain in Squarespace.
 
+  ## Related on this site
+
+  - [AWS vs Azure vs Google Cloud vs Oracle free tiers](/en/guides/cloud-free-tier-comparison/)
+  - [Google Cloud $300 for 90 days](/en/d/gcp-300-credit/)
+
   ## Sources
 
   - [Purchase a domain when you sign up for Google services](https://knowledge.workspace.google.com/admin/domains/purchase-a-domain-when-you-sign-up-for-google-services): Registrar, one-year charge, 15-day ICANN check, 5-day release, all sales final.
@@ -95,11 +95,11 @@ Google Workspace 注册流程里有一个「获取新的自定义域名」选项
 
 ## 先说结论：便宜，但它是年费订阅
 
-- **多少钱**：.com 社区报价与实购账单均为 ₺75.00 TRY/年（约合人民币 10–11 元，随汇率浮动）；2026-12-04 复核时 .app 显示 ₺85.00 TRY/年。价格会变，下单以结账页为准。
-- **适合谁**：想要一个常规后缀的长期域名做邮箱、博客或接 Cloudflare，能用真实信息完成注册、手上有能付 TRY 的 Visa/Mastercard 的人。
-- **最大的坑**：Workspace 试用结束会按月扣费，记得只取消 Workspace、保留域名订阅；ICANN 联系信息 15 天内不验证，域名会被暂停。
+- **多少钱**：.com 社区报价与实购账单均为 ₺75.00 TRY/年（约合人民币 10–11 元，随汇率浮动）；2026-12-04 复核时 .app 显示 ₺85.00 TRY/年。价格会变，下单以结账页为准。见「第一步」。
+- **适合谁**：想要一个常规后缀的长期域名做邮箱、博客或接 Cloudflare，能用真实信息完成注册、手上有能付 TRY 的 Visa/Mastercard 的人。见「第一步」。
+- **最大的坑**：Workspace 试用结束会按月扣费，记得只取消 Workspace、保留域名订阅（见「第二步」）；ICANN 联系信息 15 天内不验证，域名会被暂停。
 
-## 值不值，门槛在哪
+## 第一步：先看值不值、门槛在哪
 
 域名在 Squarespace 名下，Google 负责扣费与续费，DNS、转出、改 NS 都在 Squarespace 后台做，和在普通注册商买的域名没有本质区别。差别在于：你得先开一个 Google Workspace 账号，地区一旦选定不能再改，续费也只能一年一年来。
 
@@ -109,7 +109,7 @@ Google Workspace 注册流程里有一个「获取新的自定义域名」选项
 - **只能新注册**：这个入口是买一个新域名，已经在别处的域名不能转进来享受这个价格。
 - **中国大陆用户**：注册流程、手机验证与后续管理能否顺利完成，因网络与卡而异，动手前请自行复核。
 
-## 精简步骤：从注册到只留域名
+## 第二步：从注册到只留域名
 
 1. 打开 Google Workspace 注册页开始免费试用，员工数可选「只有你」，地区选土耳其（Türkiye）。地区决定计价币种，注册后不能更改；IP 与所选国家不一致时页面会出红字提示。
 2. 到域名这一步选「获取新的自定义域名」，搜索想要的名字，确认价格列写的是 TRY/年。同名常用后缀显示 Unavailable 时换个名字或后缀再查。
@@ -122,7 +122,7 @@ Google Workspace 注册流程里有一个「获取新的自定义域名」选项
 > [!NOTE]
 > **取消 Workspace 不会连带取消域名**：Squarespace 帮助页写明：通过 Google 取消 Workspace 账号不会自动取消域名，域名继续由 Google 扣费续费。常见反馈：Workspace 订阅取消后不能在同一账号加回。
 
-## 续费、取消与退款：官方怎么写
+## 第三步：续费、取消与退款，官方怎么写
 
 - **只能逐年续**：不能一次付多年，也不能在年度续订日之前提前续；要长期持有就在管理控制台开自动续订，并保证付款方式有效。
 - **自动续订的时间**：自动续订在实际续订日前 7 天进行，续费在下个月初从主付款方式扣。
@@ -130,11 +130,6 @@ Google Workspace 注册流程里有一个「获取新的自定义域名」选项
 - **15 天验证**：购买后 15 天内不确认联系信息，注册商必须暂停域名，暂停期间 Gmail 无法收发这个域名的邮件。
 - **退款很窄**：官方写明 All sales are final。自动续订后续订日已过，不退；只有在到期前 7 天内取消订阅、且已被扣续费，才可能联系支持申请退款。.com/.net 这类通用后缀注册后 5 天内取消，域名会被释放给他人注册。
 - **可以转出**：想换注册商可以转出，但要在到期续订日之前完成。
-
-## 站内相关
-
-- [AWS、Azure、Google Cloud、Oracle 免费额度对比](/guides/cloud-free-tier-comparison/)
-- [Google Cloud 新客 $300/90 天](/d/gcp-300-credit/)
 
 ## 常见问题
 
@@ -150,6 +145,11 @@ Google Workspace 注册流程里有一个「获取新的自定义域名」选项
 - **不是免费域名**：它是每年续费的订阅，算账时按年费算；续费价以当年账单为准，汇率也会让人民币成本上下浮动。
 - **记下试用结束日**：Workspace 试用 14 天后按月扣费。没取消就会多付一个月的套餐费。
 - **多人共管**：常见反馈：可在管理控制台给其他账号授权管理；同一个账号也能在 Squarespace 看到这个域名。
+
+## 站内相关
+
+- [AWS、Azure、Google Cloud、Oracle 免费额度对比](/guides/cloud-free-tier-comparison/)
+- [Google Cloud 新客 $300/90 天](/d/gcp-300-credit/)
 
 ## 来源与参考
 

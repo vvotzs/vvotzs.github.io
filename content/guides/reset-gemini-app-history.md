@@ -29,7 +29,7 @@ body_en: |
 
   - **On the phone**: On Android, Clear storage permanently deletes the app's data on the phone. On iPhone, choose Delete App, because Offload App keeps documents and data. Neither touches your cloud chats.
   - **In the cloud**: In Gemini History choose Delete > All time, and turn History off to stop saving. With History off, new chats are still kept with your account for around two months; they just don't appear in your history.
-  - **Don't miss**: Your instructions for Gemini (Saved info in some regions), public links and connected apps each have to be cleared in their own settings.
+  - **Don't miss**: Your instructions for Gemini (Saved info in some regions), public links and connected apps each have to be cleared in their own settings. See Step 5.
 
   ## Step 1: clear the app's data on your phone
 
@@ -47,7 +47,7 @@ body_en: |
   - **Part of it**: Delete > Last hour, Last day or Custom range, or delete a single day or a single item.
   - **Gemini Live**: Deleting a Gemini Live item also deletes its audio, transcript, video and screen shares.
 
-  ## To stop saving: turn History off or change auto-delete
+  ## Step 3: to stop saving, turn History off or change auto-delete
 
   The switch is now called History (Gemini History). Google announced the new History setting on its blog on 16 November 2026 and said it would roll out globally over the coming weeks, so some accounts and help pages still show the old name, Keep Activity.
 
@@ -55,13 +55,13 @@ body_en: |
   - **Auto-delete**: History older than 18 months is deleted by default; you can change it to 3 or 36 months, or turn auto-delete off.
   - **What you lose**: With History off, only Device assistance, Gemini Notebook, Messages, Phone and WhatsApp are available as apps; Memory needs History on, and Google One says Tasks in Gemini need it too.
 
-  ## What Google keeps even after you delete or turn off
+  ## Step 4: what Google keeps even after you delete or turn off
 
   - **Around two months with History off**: With History off, chats are still saved with your account for around two months to provide the service, process feedback and keep things safe, without appearing in Gemini History. (The older 72-hour figure is out of date.)
   - **Up to three years for reviewed chats**: The Privacy Hub says chats reviewed by human reviewers, with related data such as language, device type, location info or feedback, aren't deleted when you delete your history; they're kept, separated from your account, for up to three years.
   - **Work or school accounts**: Your Google Workspace administrator controls Gemini History settings, and you may not be able to change retention.
 
-  ## Step 3: three places history deletion doesn't cover
+  ## Step 5: three places history deletion doesn't cover
 
   - **Instructions (Saved info) and Memory**: The Privacy Hub says your instructions for Gemini, called Saved info in some regions, stay saved until you delete them. On the web: Menu > Settings > Personal Intelligence > Instructions for Gemini, then More > Delete on each, or turn them off at the top; Memory has its own switch there. Facts Gemini remembers come from past chats, so delete those chats from your history.
   - **Public links**: Deleting a shared chat doesn't delete its public link. At the bottom of gemini.google.com, open Settings > Your public links and delete them one by one or with Delete all links. The link then says the chat no longer exists, but posts on other sites and chats others continued aren't affected.
@@ -106,7 +106,7 @@ body_en: |
 
 - **本机**：Android 清除存储会永久删掉 App 的本机数据；iPhone 要选删除 App，卸载 App 会保留文稿与数据。两者都不动云端对话。
 - **云端**：在 Gemini 历史里选删除 > 全部时间；不想再保存就关闭 History。关闭后新对话仍会随账号保存约两个月，只是不出现在历史里。
-- **别漏掉**：给 Gemini 的指示（部分地区叫 Saved info）、公开链接、关联应用都要各自去设置里清。
+- **别漏掉**：给 Gemini 的指示（部分地区叫 Saved info）、公开链接、关联应用都要各自去设置里清。见「第五步」。
 
 ## 第一步：清手机上的 App 数据
 
@@ -124,7 +124,7 @@ body_en: |
 - **只删一段**：删除 > 过去一小时、过去一天或自定义范围；也可以按某一天或单条删除。
 - **Gemini Live**：删除一条 Gemini Live 历史，相关的音频、转写、视频和屏幕共享会一起删除。
 
-## 不想再保存：关闭 History 或改自动删除
+## 第三步：不想再保存，关闭 History 或改自动删除
 
 这个开关现在叫 History（Gemini 历史）。Google 在 2026-11-16 的博客里宣布新 History 设置，并说未来几周在全球逐步推出，所以部分账号和帮助页仍显示旧名「Keep Activity」（保留活动记录）。
 
@@ -132,13 +132,13 @@ body_en: |
 - **自动删除**：默认自动删除 18 个月以前的历史，可改为 3 个月或 36 个月，或不自动删除。
 - **关闭后的代价**：History 关闭时，只有设备辅助、Gemini Notebook、信息、电话、WhatsApp 这几个应用可用；Memory 也需要 History 开着；Google One 页面写明指派 Tasks 也须开启 History。
 
-## 删了、关了，Google 仍会保留什么
+## 第四步：删了、关了，Google 仍会保留什么
 
 - **关闭后约两个月**：History 关闭时，对话仍随账号保存约两个月，用于提供服务、处理反馈和安全保护，不会出现在Gemini 历史里。（早先说法是 72 小时，已按官方新规更新。）
 - **人工审核过的对话最长 3 年**：隐私中心写明：经人工审核的对话及相关数据（如语言、设备类型、位置信息或反馈）不会因删除历史而删除，与账号断开后最长保留三年。
 - **工作或学校账号**：由 Google Workspace 管理员控制 Gemini 历史设置，你可能改不了保留期限。
 
-## 第三步：删历史不会顺带清掉的三处
+## 第五步：删历史不会顺带清掉的三处
 
 - **指示（Saved info）与 Memory**：隐私中心说，给 Gemini 的指示在部分地区叫 Saved info，会一直保存到你删除为止。网页端菜单 > 设置 > Personal Intelligence > Instructions for Gemini，逐条点更多 > 删除，或在顶部整体关闭；同一页可关闭 Memory。Gemini 记住的事实来自过往对话，要删得把相关对话从历史里删掉。
 - **公开链接**：删除共享过的聊天不会删除它的公开链接。gemini.google.com 底部设置 > 你的公开链接，可逐条删或点删除所有链接；删除后打开链接会提示聊天已不存在，但你在第三方网站发过的帖子、别人继续过的聊天不受影响。

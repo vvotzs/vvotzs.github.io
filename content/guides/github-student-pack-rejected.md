@@ -29,28 +29,38 @@ body_en: |
 
   - **Most common**: Proof that's blurry, shows no date or shows dates that don't fit. GitHub asks for a school ID, transcript or other proof that clearly shows at least one date.
   - **Two more**: Name: your billing information and the name on your proof must be accurate, without variations or nicknames. Location: GitHub must be able to verify you're near campus or in a verifiable distance learning programme.
-  - **Before reapplying**: GitHub's FAQ says reapply only after changing your profile, proof or application, and check billing information and two-factor authentication first.
+  - **Before reapplying**: GitHub's FAQ says reapply only after changing your profile, proof or application, and check billing information and two-factor authentication first. See Step 4.
 
-  ## First, check you're eligible
+  ## Step 1: check you are eligible
 
   - **Who qualifies**: Enrolled in a degree- or diploma-granting programme (high school, college, university or homeschool), able to prove current student status, with a GitHub personal account, and at least 13.
   - **Who doesn't**: Informal programmes outside the GitHub Campus Program that grant no degree or diploma; a degree ending this academic session; under 13. Coding school or bootcamp students qualify once the school joins the GitHub Campus Program.
   - **Accepted proof**: A photo of your school ID with a current enrollment date, your class schedule, your transcript, or an affiliation or enrollment verification letter.
 
-  ## Rejection reasons in GitHub's docs
+  ## Step 2: the rejection reasons in GitHub's docs
 
   - **Unclear documents**: Dates or schedules in the image don't fit the criteria, or the image doesn't clearly show current status or is blurry. Reapply with a school ID, transcript or other proof clearly showing at least one date.
   - **Unverified email domain**: If your school email domain is unverified, GitHub needs more proof; add a dated document.
   - **Lax school email policy**: If the school issues email before paid enrollment, the address alone isn't enough; add dated proof, and ask school IT to contact GitHub about the domain if needed.
   - **Email already used**: An academic email already used for another GitHub account can't be reused. GitHub's terms don't allow more than one personal account; merge them and keep the one that got the discount.
 
-  ## When the application asks for a school email
+  ## Step 3: when the application asks for a school email
 
   GitHub tailors verification per school: once recent applicants from your school verified with an academic email, later applicants from that school must use one too.
 
   - **Add and verify it first**: Add and verify the academic email on your account before applying; keep it lowercase and don't use plus-addressing (such as user+school@example.com). If needed, delete and re-add it under Settings > Emails.
   - **School has no email**: Provide official documentation, such as a school webpage or a letter on school letterhead, explaining the policy, then reapply.
   - **Domain not recognised**: Contact GitHub Education Support with the school's full name, website URL and the domain you're using.
+
+  ## Step 4: fix it, then reapply
+
+  1. Sign in to your GitHub account.
+  2. Open your Education benefits settings and click Start an application under GitHub Education.
+  3. Fix your details and proof for the stated reasons, complete the form and click Submit application.
+  4. Once approved, use your benefits from the GitHub Education portal; the FAQ says they activate within 72 hours of verification.
+
+  > [!NOTE]
+  > **Discounts can't be transferred**: Benefits can't move between accounts. When access expires you can reapply if still eligible, though some partner offers can't renew.
 
   ## FAQ
 
@@ -60,16 +70,6 @@ body_en: |
   - **Location**: GitHub must be able to verify you're near your campus or in a verifiable distance learning programme; applying from campus works best, and allow the browser's location prompt. Distance learners should attach official, dated proof of distance learning when they reapply.
   - **School details wrong**: If the school's domains or campus location are wrong, open an Education Support ticket with "My selected school has incorrect or incomplete information" and include evidence.
   - **Live photos**: GitHub asks for a live photo of your proof rather than an upload; if told the proof was used before, take a new one. One photo can hold several documents, such as an ID card next to a dated schedule; non-English proof can sit beside a typed English translation.
-
-  ## How to reapply
-
-  1. Sign in to your GitHub account.
-  2. Open your Education benefits settings and click Start an application under GitHub Education.
-  3. Fix your details and proof for the stated reasons, complete the form and click Submit application.
-  4. Once approved, use your benefits from the GitHub Education portal; the FAQ says they activate within 72 hours of verification.
-
-  > [!NOTE]
-  > **Discounts can't be transferred**: Benefits can't move between accounts. When access expires you can reapply if still eligible, though some partner offers can't renew.
 
   ## Caveats and open questions
 
@@ -96,28 +96,38 @@ GitHub Student Developer Pack 的审核大部分是自动的，被拒邮件会�
 
 - **最常见**：证明材料模糊、看不到至少一个日期，或日期不符合资格要求；GitHub 要求重申时换一份清楚显示至少一个日期的学生证、成绩单或其他在读证明。
 - **另外两项**：姓名：账单信息和证明上的姓名要准确，别用变体或昵称。位置：GitHub 要能核实你在校区附近，或属于可核实的远程学习项目。
-- **重申前**：GitHub 的 FAQ 说只在改过资料、证明或申请内容后再申请，并先检查账单信息和双重验证。
+- **重申前**：GitHub 的 FAQ 说只在改过资料、证明或申请内容后再申请，并先检查账单信息和双重验证。见「第四步」。
 
-## 先确认资格
+## 第一步：先确认资格
 
 - **谁符合**：就读于授予学位或文凭的项目（高中、学院、大学或在家教育），能提供当前在读证明，拥有 GitHub 个人账号，年满 13 岁。
 - **谁不符合**：只上不属于 GitHub Campus Program、也不授予学位或文凭的非正式课程；所读学位在本学期结束；未满 13 岁。编程学校或训练营加入 GitHub Campus Program 后，学生才有资格。
 - **可用的证明**：带当前在读日期的学生证照片、课表、成绩单、在读或学籍证明信。
 
-## GitHub 文档列出的被拒原因
+## 第二步：对照 GitHub 文档里的被拒原因
 
 - **材料不清楚**：图片里的日期或课表不符合资格要求，或无法清楚看出当前在读身份、图片模糊。重申时上传能清楚显示至少一个日期的学生证、成绩单或其他在读证明。
 - **学校邮箱域名未验证**：学校邮箱的域名未经验证时需要额外证明，同样附上带日期的在读材料。
 - **学校发邮箱的政策宽松**：学校在学生缴费注册前就发邮箱时，邮箱本身不足以证明，要补带日期的材料；对域名有疑问可请学校 IT 联系 GitHub。
 - **学校邮箱已被用过**：同一个学校邮箱已为另一个 GitHub 账号申请过，就不能再用。GitHub 条款不允许一人持有多个个人账号，有多个的要合并，保留拿到优惠的那个。
 
-## 被要求学校邮箱时怎么办
+## 第三步：被要求学校邮箱时怎么办
 
 GitHub 的审核按学校区别处理：系统发现同校近期申请者用学校邮箱验证成功后，之后同校申请者也必须用学校邮箱。
 
 - **先在账号里添加并验证**：申请前把学校邮箱加到 GitHub 账号并完成验证；邮箱要全小写，不要用加号别名（如 user+school@example.com），必要时在 Settings > Emails 删除后重新添加。
 - **学校不发邮箱**：提供学校网页或学校抬头信等官方文件说明这一政策，再重新申请。
 - **域名不被识别**：联系 GitHub Education Support，写明学校全称、官网地址和你要用的邮箱域名。
+
+## 第四步：改完再重新申请
+
+1. 登录 GitHub 账号。
+2. 打开 Education benefits 设置，在 GitHub Education 下点 Start an application。
+3. 按被拒原因改好资料和证明后填写表单，点 Submit application。
+4. 通过后到 GitHub Education 门户领取权益；FAQ 说验证成功后 72 小时内生效。
+
+> [!NOTE]
+> **优惠不能转移**：学生权益不能从一个账号转到另一个；到期后仍符合资格可以再申请，但部分合作方优惠不能续期。
 
 ## 常见问题
 
@@ -127,16 +137,6 @@ GitHub 的审核按学校区别处理：系统发现同校近期申请者用学�
 - **所在位置**：GitHub 必须能核实你在校区附近，或属于可核实的远程学习项目；在学校里申请成功率最高，浏览器询问时要允许获取位置。远程学生重申时附上官方、注明日期、写明远程学习的证明。
 - **学校信息有误**：认为学校的域名或校区位置信息有误，向 Education Support 提交工单，选「My selected school has incorrect or incomplete information」，并附上证据。
 - **现场拍照**：GitHub 要求提交证明的现场照片而不是上传文件；提示「证明已被使用过」时，重新拍一张。一张照片里可以放多份材料，例如学生证加注明日期的课表；非英文材料可与打印的英文译文并排拍。
-
-## 重新申请的步骤
-
-1. 登录 GitHub 账号。
-2. 打开 Education benefits 设置，在 GitHub Education 下点 Start an application。
-3. 按被拒原因改好资料和证明后填写表单，点 Submit application。
-4. 通过后到 GitHub Education 门户领取权益；FAQ 说验证成功后 72 小时内生效。
-
-> [!NOTE]
-> **优惠不能转移**：学生权益不能从一个账号转到另一个；到期后仍符合资格可以再申请，但部分合作方优惠不能续期。
 
 ## 提醒与待核实
 

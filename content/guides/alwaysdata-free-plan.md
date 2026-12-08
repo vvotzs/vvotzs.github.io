@@ -27,11 +27,11 @@ body_en: |
 
   ## The short answer: small, steady, rule-bound
 
-  - **What you get**: 0 € a month: 1 GB SSD, 256 MB RAM, a quarter CPU and daily backups kept 3 days; sites live on an alwaysdata.net address, email can use your own domain.
-  - **Who it suits**: Anyone who wants a long-term, no-cost home for a personal site, a learning project or light scripts, and is fine with a European datacenter and small quotas.
-  - **The big catch**: No profit, no 24/7 background services, one free account per person; stop logging in and the profile is suspended, then deleted 30 days later.
+  - **What you get**: 0 € a month: 1 GB SSD, 256 MB RAM, a quarter CPU and daily backups kept 3 days; sites live on an alwaysdata.net address, email can use your own domain. See Step 1.
+  - **Who it suits**: Anyone who wants a long-term, no-cost home for a personal site, a learning project or light scripts, and is fine with a European datacenter and small quotas. See Step 3.
+  - **The big catch**: No profit, no 24/7 background services, one free account per person; stop logging in and the profile is suspended, then deleted 30 days later. See Step 2.
 
-  ## What the Free plan includes
+  ## Step 1: what the Free plan includes
 
   - **1 GB SSD**: Files, email and databases share the 1 GB; backups don't count toward it.
   - **256 MB RAM, a quarter CPU**: The pricing page says the CPU share is also for life. Resources are isolated per account, and the platform lends idle accounts' resources to busy ones for a while.
@@ -41,7 +41,7 @@ body_en: |
   - **Backups**: Files, databases and email are backed up nightly (Paris time); the Free plan keeps a rolling 3 days, stored in a separate datacenter a few kilometres away, run by another provider.
   - **Datacenter**: Servers are in the Paris region of France, mainly in third-party professional datacenters; alwaysdata runs its own network, with native IPv6.
 
-  ## What keeps it free for life
+  ## Step 2: what keeps it free for life
 
   From the help center's suspension page and the legal notice; breaking them can get the account suspended or deleted.
 
@@ -51,13 +51,13 @@ body_en: |
   - **Log in regularly**: Profiles under a year old must log in every 120 days, 1 to 4 years every 6 months, and 4 years or more once a year; miss it and the profile is suspended until you log in again.
   - **Deleted 30 days after suspension**: A suspended profile is deleted automatically after 30 days; the legal notice also says a free account can be suspended or deleted without notice if its legitimacy is disputed.
 
-  ## What it's good for, and what it isn't
+  ## Step 3: is it the right fit for you
 
   - **Good for**: A personal static site, blog or portfolio; PHP, Python or Node.js learning projects; practice apps with a small database; light scripts on scheduled tasks (minimum interval 1 minute); and personal email on your own domain.
   - **Not for**: Resource-heavy apps, and anything that needs root.
   - **Access from mainland China**: The servers are in France; latency and reachability vary by network and are unverified.
 
-  ## The steps: from sign-up to a live site
+  ## Step 4: from sign-up to a live site
 
   1. Open alwaysdata's pricing page, click Subscribe under Free, and enter an email and password or continue with Google or Apple.
   2. The sign-up page includes a credit-card check; it says you won't be charged and that a card must be validated to continue, to limit abuse. Payments run through PayZen.
@@ -83,6 +83,10 @@ body_en: |
   - **Webhook-style bots**: Whether a bot that only runs on incoming requests can be hosted long-term as a site isn't addressed in the docs; unverified.
   - **Upgrading and downgrading**: Plus starts at 5 € a month paid yearly or 6 € monthly, excluding tax, with 30 days free on the pricing page; moving back to the Free plan triggers no refund.
 
+  ## Related on this site
+
+  - [alwaysdata free hosting for life: 1 GB SSD / 256 MB RAM (personal use)](/en/d/alwaysdata-free-plan-for-life/): Specs, limits and risks.
+  - [Free VPS in 2026: only Oracle and Google Cloud](/en/guides/free-vps-2026/)
   ## Sources
 
   - [Prices as light as air](https://www.alwaysdata.com/en/offers/): Free at 0 € a month for life: 1 GB, 256 MB, a quarter CPU, 3 days of backups.
@@ -95,21 +99,16 @@ body_en: |
   - [Languages](https://help.alwaysdata.com/en/docs/web-hosting/languages/): Supported languages and how versions are chosen.
   - [Limits](https://help.alwaysdata.com/en/docs/technical-specifications/limits/): General limits such as idle site stops and a 1-minute minimum for scheduled tasks.
   - [Legal notice](https://www.alwaysdata.com/en/terms-and-legal/): Free shared environment: an account can be suspended or deleted without notice if its legitimacy is disputed.
-
-  ## Related on this site
-
-  - [alwaysdata free hosting for life: 1 GB SSD / 256 MB RAM (personal use)](/en/d/alwaysdata-free-plan-for-life/): Specs, limits and risks.
-  - [Free VPS in 2026: only Oracle and Google Cloud](/en/guides/free-vps-2026/)
 ---
 alwaysdata 是一家法国的托管云服务商，价目页上的 Free 档标着 0 €/月，写明面向个人需求、无广告、终身可用。它是共享托管，不是 VPS：给的是一个受管的 Linux 账号，能放站点、数据库和域名邮箱，也能 SSH 登录，但没有 root。
 
 ## 先说结论：小而稳的个人空间，规则比配额更要紧
 
-- **给什么**：0 €/月：1GB SSD、256MB 内存、¼ CPU，每日备份留 3 天；站点挂在 alwaysdata.net 地址上，邮件可用自有域名。
-- **适合谁**：想要一个长期不花钱的地方放个人小站、学习项目或轻量脚本，能接受欧洲机房和较小配额的人。
-- **最大的坑**：不能营利、不能跑 24/7 常驻服务、一人只能有一个免费账户；长期不登录后台会被暂停，暂停 30 天后自动删除。
+- **给什么**：0 €/月：1GB SSD、256MB 内存、¼ CPU，每日备份留 3 天；站点挂在 alwaysdata.net 地址上，邮件可用自有域名。见「第一步」。
+- **适合谁**：想要一个长期不花钱的地方放个人小站、学习项目或轻量脚本，能接受欧洲机房和较小配额的人。见「第三步」。
+- **最大的坑**：不能营利、不能跑 24/7 常驻服务、一人只能有一个免费账户；长期不登录后台会被暂停，暂停 30 天后自动删除。见「第二步」。
 
-## 免费档里有什么
+## 第一步：先看免费档给什么
 
 - **1GB SSD**：文件、邮件和数据库共用这 1GB；备份不计入配额。
 - **256MB 内存、¼ CPU**：价目页写明 CPU 同样终身免费。资源按账号隔离，平台会把空闲账号的资源临时匀给正在高峰的账号。
@@ -119,7 +118,7 @@ alwaysdata 是一家法国的托管云服务商，价目页上的 Free 档标着
 - **备份**：文件、数据库和邮件每天夜间（巴黎时间）备份，免费档滚动保留 3 天，存放在另一家服务商运营、相隔数公里的独立机房。
 - **机房**：服务器在法国巴黎地区，主要放在第三方专业机房；alwaysdata 运营自己的网络，原生支持 IPv6。
 
-## 「终身免费」的前提
+## 第二步：搞清「终身免费」的前提
 
 这些规则来自帮助中心的账户暂停页与法律声明，违反可能被暂停或删除。
 
@@ -129,13 +128,13 @@ alwaysdata 是一家法国的托管云服务商，价目页上的 Free 档标着
 - **定期登录后台**：注册不满 1 年的每 120 天至少登录一次，1–4 年的每 6 个月一次，4 年以上每年一次；超期会被自动暂停，重新登录即恢复。
 - **暂停 30 天后删除**：资料被暂停后 30 天会自动删除；法律声明还写明，账号合法性有疑问时可不经通知暂停或删除免费账户。
 
-## 适合做什么，不适合做什么
+## 第三步：判断适不适合你
 
 - **适合**：个人静态页、博客或作品集，PHP / Python / Node.js 学习项目，带小数据库的练手应用，按分钟级定时任务跑的轻量脚本（定时任务最短间隔 1 分钟），以及用自有域名收发的个人邮箱。
 - **不适合**：流量或资源吃得多的应用，以及需要 root 权限的场景。
 - **中国大陆访问**：机房在法国，访问延迟和可达性因网络而异，待核实。
 
-## 精简步骤：从注册到站点上线
+## 第四步：从注册到站点上线
 
 1. 打开 alwaysdata 价目页，在 Free 档点 Subscribe，填邮箱和密码，或用 Google / Apple 账号继续。
 2. 注册页有一栏信用卡验证，页面写明不会扣费，提示为了限制滥用需要先验证一张卡才能继续；支付服务商为 PayZen。
@@ -161,6 +160,11 @@ alwaysdata 是一家法国的托管云服务商，价目页上的 Free 档标着
 - **Webhook 型机器人**：收到请求才运行的机器人能否按站点方式长期托管，官方未单独说明，待核实。
 - **升级与降级**：Plus 年付 5 €/月起、月付 6 €/月起（不含税），价目页标有 30 天免费；从付费档改回免费档不退款。
 
+## 站内相关
+
+- [alwaysdata 终身免费托管：1GB SSD/256MB 内存（限个人）](/d/alwaysdata-free-plan-for-life/)：规格、限制与风险提示。
+- [2026 年真正免费的 VPS：只剩 Oracle 和 Google Cloud](/guides/free-vps-2026/)
+
 ## 来源与参考
 
 - [Prices as light as air](https://www.alwaysdata.com/en/offers/)：Free 档 0 €/月、终身可用、1GB / 256MB / ¼ CPU、3 天备份。
@@ -173,8 +177,3 @@ alwaysdata 是一家法国的托管云服务商，价目页上的 Free 档标着
 - [Languages](https://help.alwaysdata.com/en/docs/web-hosting/languages/)：支持的语言与版本选择方式。
 - [Limits](https://help.alwaysdata.com/en/docs/technical-specifications/limits/)：站点闲置停止、定时任务最短 1 分钟等通用限制。
 - [Legal notice](https://www.alwaysdata.com/en/terms-and-legal/)：免费共享环境：账号合法性有疑问时可不经通知暂停或删除。
-
-## 站内相关
-
-- [alwaysdata 终身免费托管：1GB SSD/256MB 内存（限个人）](/d/alwaysdata-free-plan-for-life/)：规格、限制与风险提示。
-- [2026 年真正免费的 VPS：只剩 Oracle 和 Google Cloud](/guides/free-vps-2026/)

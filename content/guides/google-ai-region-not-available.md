@@ -31,7 +31,7 @@ body_en: |
   - **Check first**: Sign in and open Google's Terms of Service to read the Country version line, then compare it with the service's official list of available countries.
   - **What you can change**: If the terms country doesn't match where you live, you can ask Google to correct it. A Play country change needs you to be there with a local payment method, and changes must be at least 90 days apart.
 
-  ## What each region setting controls
+  ## Step 1: what each region setting controls
 
   - **Where you are right now**: Google AI Studio says you must be located in a supported region. Google One warns that features offered only in some countries may not work if you travel abroad or use an unsupported VPN. When you are signed out, the Terms of Service country version is also set by where you are using Google services.
   - **Terms of Service country (account region)**: Google uses it to decide which affiliate provides the services and processes your information, which version of the terms applies, and which region-specific requirements apply. Generally that's Google Ireland Limited for the European Economic Area and Switzerland, and Google LLC everywhere else.
@@ -40,13 +40,13 @@ body_en: |
   > [!NOTE]
   > **Changing Play country isn't changing the account region**: Your Google Play country and your Terms of Service country are separate settings. Google documents them on different pages, and they change in different ways.
 
-  ## How to check all three
+  ## Step 2: check all three
 
   - **Terms of Service country**: Sign in to the account, open policies.google.com/terms and read the Country version line near the top. If several accounts are signed in, make sure the right one is active.
   - **Google Play country**: On Android, open the Play Store, tap your profile icon, then Settings > General > Account and device preferences > Country and profiles.
   - **Payments profile country**: Sign in at payments.google.com, open Settings and find Country/Region under Payments profile. Google Play Help says this shows your current Play country.
 
-  ## How the terms country is set, and how to correct it
+  ## Step 3: if the terms country is wrong, ask for a correction
 
   - **New accounts**: Associated with the region where the account was created.
   - **Accounts a year or older**: Based on where you usually use Google services, typically where you spent the most time in the past year. Frequent travel generally doesn't change it; after a move it can take about a year to update.
@@ -56,7 +56,7 @@ body_en: |
   > [!WARNING]
   > **It's a correction, not a choice**: Google frames it around a region that doesn't match where you live. The form is for fixing a mistake, not for picking a country with more features.
 
-  ## Changing your Google Play country, and what happens
+  ## Step 4: changing your Play country, and what it costs
 
   - **Requirements**: To set up a new country or region, you must be in that location and have a payment method from there.
   - **90-day wait**: After first setting your Play country you must wait at least 90 days to change it, and at least 90 days between later changes; extra restrictions can apply. (The once-a-year rule you may have read is out of date.)
@@ -64,7 +64,7 @@ body_en: |
   - **Balance, points and subscriptions**: Your old country's Play balance stays there and works again only if you switch back; Play Points are lost and your level doesn't carry over; existing subscriptions stay on the old payments profile, so you cancel and resubscribe to use them in the new country, and some may not be offered there.
   - **How long it takes**: The profile can take up to 48 hours to update.
 
-  ## Each service has its own country list
+  ## Step 5: each service has its own country list
 
   These lists come from each service's official page (read 7 Dec 2026) and change over time.
 
@@ -114,11 +114,11 @@ body_en: |
 
 ## 先说结论：三个地区互不联动
 
-- **是什么**：Google 会看你所在的位置、账号关联的服务条款国家和 Google Play 国家；三者各管一摊，具体哪项服务看哪一个，Google 没有公开完整对照。
-- **先查**：登录后打开 Google 服务条款页，看「国家/地区版本」；再对照这项服务的官方可用地区名单。
-- **能改什么**：服务条款国家与实际居住地不符时，可提交 Google 的更正申请；Google Play 国家须人在当地、有当地付款方式，且每次更改至少间隔 90 天。
+- **是什么**：Google 会看你所在的位置、账号关联的服务条款国家和 Google Play 国家；三者各管一摊，具体哪项服务看哪一个，Google 没有公开完整对照。见「第一步」。
+- **先查**：登录后打开 Google 服务条款页，看「国家/地区版本」（见「第二步」）；再对照这项服务的官方可用地区名单（见「第五步」）。
+- **能改什么**：服务条款国家与实际居住地不符时，可提交 Google 的更正申请（见「第三步」）；Google Play 国家须人在当地、有当地付款方式，且每次更改至少间隔 90 天（见「第四步」）。
 
-## 三种「地区」各管什么
+## 第一步：先分清三种「地区」各管什么
 
 - **你当前所在的位置**：Google AI Studio 的说明写明须身处支持的国家或地区；Google One 也提醒，只在部分国家提供的功能，出境旅行或使用不受支持的 VPN 时可能用不了。未登录时，服务条款的国家/地区版本同样按你使用服务时所在的地点确定。
 - **服务条款国家（账号关联地区）**：Google 用它决定由哪家关联公司向你提供服务并处理你的信息、适用哪个版本的条款，以及当地的区域性要求。一般而言，欧洲经济区和瑞士由 Google Ireland Limited 提供，其他地区由 Google LLC 提供。
@@ -127,13 +127,13 @@ body_en: |
 > [!NOTE]
 > **改 Play 国家不等于改账号地区**：Google Play 国家和服务条款国家是两套设置，官方帮助页分开写，更改方式也不同。
 
-## 怎么查自己的三个地区
+## 第二步：查自己的三个地区
 
 - **服务条款国家**：登录要查的那个账号，打开 policies.google.com/terms，页面顶部「国家/地区版本」后面写的就是账号关联的国家或地区。同时登录多个账号时，先确认当前是哪一个。
 - **Google Play 国家**：安卓手机打开 Play 商店，右上角头像 > 设置 > 常规 > 帐号和设备偏好设置 > 国家/地区和个人资料（中文菜单名以手机实际显示为准）。
 - **付款资料国家**：电脑登录 payments.google.com，进入设置，在「付款资料」下看国家/地区；Google Play 帮助说这里显示的就是当前的 Play 国家。
 
-## 服务条款国家怎么定、怎么申请更正
+## 第三步：服务条款国家对不上，怎么申请更正
 
 - **新账号**：按创建 Google 账号时所在的地区关联。
 - **满一年的账号**：按你通常使用 Google 服务的地区，一般是过去一年里待得最久的地方。经常出差旅行一般不影响；搬到新地区后，大约要一年才会更新。
@@ -143,7 +143,7 @@ body_en: |
 > [!WARNING]
 > **这是更正，不是自选**：Google 的说法是「如果关联地区与你的居住地不符」，表单用来纠正错误，不是随意挑一个服务更多的国家。
 
-## Google Play 国家怎么改、改了会怎样
+## 第四步：改 Play 国家的条件与代价
 
 - **前提**：要设新的国家或地区，你必须身在当地，并有该国家或地区的付款方式。
 - **90 天间隔**：首次设定 Play 国家后至少等 90 天才能更改，之后每次更改也至少间隔 90 天，部分情况还有额外限制。（常见说法「一年只能改一次」是旧规则。）
@@ -151,7 +151,7 @@ body_en: |
 - **余额、积分与订阅**：旧国家的 Play 余额留在旧国家，改回去才能用；Play 积分清零、等级不继承；现有订阅仍挂在旧付款资料上，要在新国家用须先取消再重新订阅，部分订阅在新国家可能不提供。
 - **生效时间**：资料更新最长可能要 48 小时。
 
-## 各项服务的可用地区要分开看
+## 第五步：按服务对可用地区名单
 
 以下名单取自各服务的官方页面（2026-12-07 读取），会随时调整，以页面为准。
 

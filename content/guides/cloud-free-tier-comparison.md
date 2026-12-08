@@ -27,11 +27,11 @@ body_en: |
 
   ## The short answer: know which kind of free
 
-  - **Always free**: On the published numbers, Oracle Always Free gives the most storage and outbound traffic; Google Cloud gives one e2-micro in three US regions; Azure and AWS mostly offer monthly allowances on managed services, and both need a paid account to keep them long term.
-  - **Trial credits**: Google Cloud $300 for 90 days, Oracle $300 for 30 days, Azure $200 for 30 days, AWS up to $200 over 6 months; full-time university students also get Azure for Students $100 with no card.
-  - **Startup credits**: AWS Activate, the Google for Startups Cloud Program and Microsoft for Startups all take applications on their sites; the old Oracle for Startups page now redirects, and Oracle's new Startup Growth Engine only covers countries Oracle designates.
+  - **Always free**: On the published numbers, Oracle Always Free gives the most storage and outbound traffic; Google Cloud gives one e2-micro in three US regions; Azure and AWS mostly offer monthly allowances on managed services, and both need a paid account to keep them long term. See Step 1.
+  - **Trial credits**: Google Cloud $300 for 90 days, Oracle $300 for 30 days, Azure $200 for 30 days, AWS up to $200 over 6 months; full-time university students also get Azure for Students $100 with no card. See Step 2.
+  - **Startup credits**: AWS Activate, the Google for Startups Cloud Program and Microsoft for Startups all take applications on their sites; the old Oracle for Startups page now redirects, and Oracle's new Startup Growth Engine only covers countries Oracle designates. See Step 3.
 
-  ## Always free: no expiry, but with conditions
+  ## Step 1: always free, no expiry but with conditions
 
   A linked name opens our detail page; allowances reset monthly and don't roll over.
 
@@ -49,7 +49,7 @@ body_en: |
   - [alwaysdata Free plan](/en/d/alwaysdata-free-plan-for-life/): €0 a month for life: 1 GB SSD, 256 MB RAM and a quarter CPU, personal use only, shared hosting.
   - [alwaysdata free for life: 1 GB / 256 MB](/en/guides/alwaysdata-free-plan/): What it runs, the personal-use rules, sign-up and backups →
 
-  ## Trial credits: how much and for how long
+  ## Step 2: trial credits, how much and for how long
 
   Trial credits expire whether or not you use them.
 
@@ -61,7 +61,7 @@ body_en: |
   - **[Azure free account](/en/d/azure-free-account-200/)**: Trial credit: $200 for 30 days; Limits: Not for Marketplace; move to pay-as-you-go within 30 days or when it runs out, or the account is disabled; one per new customer; Sign-up requirements: Phone number, non-prepaid card, Microsoft or GitHub account
   - **[Azure for Students](/en/d/azure-for-students-100/)**: Trial credit: $100 to use within 12 months; Limits: Full-time university students only, one per person; renewable yearly while a student; disabled when the credit is used unless you move to pay-as-you-go; Sign-up requirements: School email, no credit card
 
-  ## Startup credits: you apply as a company
+  ## Step 3: startup credits, applied for as a company
 
   All four review applications and set the amount; personal projects usually don't qualify.
 
@@ -105,11 +105,11 @@ body_en: |
 
 ## 先说结论：先分清是哪一种免费
 
-- **永久免费**：按官方列出的数字，Oracle Always Free 的存储与出站流量最多；Google Cloud 是 1 台 e2-micro，只能开在 3 个美国区域；Azure 与 AWS 的永久免费以按月限额的托管服务为主，且都要转成付费账户才能长期保留。
-- **新客试用**：Google Cloud $300/90 天、Oracle $300/30 天、Azure $200/30 天、AWS 最高 $200/6 个月；在校大学生另有 Azure for Students $100（免信用卡）。
-- **初创额度**：AWS Activate、Google for Startups Cloud Program、Microsoft for Startups 都在官网开放申请；原 Oracle for Startups 页面已跳转，Oracle 新的 Startup Growth Engine 只在 Oracle 指定的国家受理。
+- **永久免费**：按官方列出的数字，Oracle Always Free 的存储与出站流量最多；Google Cloud 是 1 台 e2-micro，只能开在 3 个美国区域；Azure 与 AWS 的永久免费以按月限额的托管服务为主，且都要转成付费账户才能长期保留。见「第一步」。
+- **新客试用**：Google Cloud $300/90 天、Oracle $300/30 天、Azure $200/30 天、AWS 最高 $200/6 个月；在校大学生另有 Azure for Students $100（免信用卡）。见「第二步」。
+- **初创额度**：AWS Activate、Google for Startups Cloud Program、Microsoft for Startups 都在官网开放申请；原 Oracle for Startups 页面已跳转，Oracle 新的 Startup Growth Engine 只在 Oracle 指定的国家受理。见「第三步」。
 
-## 永久免费：不过期，但都有条件
+## 第一步：永久免费，不过期但都有条件
 
 点平台名进站内详情页；限额按月重置，不结转。
 
@@ -127,7 +127,7 @@ body_en: |
 - [alwaysdata 免费档](/d/alwaysdata-free-plan-for-life/)：0 €/月、终身：1 GB SSD、256 MB 内存、¼ CPU，限个人用途，共享托管。
 - [alwaysdata 终身免费托管：1GB/256MB](/guides/alwaysdata-free-plan/)：能做什么、个人用途规则、注册与备份 →
 
-## 新客试用：额度大小与期限
+## 第二步：新客试用的额度与期限
 
 试用额度到期作废，不用完也不退。
 
@@ -139,7 +139,7 @@ body_en: |
 - **[Azure 免费账号](/d/azure-free-account-200/)**：试用额度：$200，30 天；限制：不能用于 Marketplace；30 天内或额度用完须转按量付费，否则账号停用；每位新客限一个；开户要求：手机号、非预付卡、Microsoft 或 GitHub 账号
 - **[Azure for Students](/d/azure-for-students-100/)**：试用额度：$100，12 个月内用；限制：仅全日制大学生，每人一个；在读期间每年可续；额度用完不转付费则停用；开户要求：学校邮箱注册，免信用卡
 
-## 初创额度：要以公司身份申请
+## 第三步：初创额度要以公司身份申请
 
 四家都要审核，金额以批复为准；个人项目一般不符合。
 
