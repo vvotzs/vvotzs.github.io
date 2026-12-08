@@ -92,7 +92,9 @@ RECHECK_URGENT_HOURS = 24
 #   data/url_precheck.json = {"generated_at": "...", "items": {id: "changed|dead|moved"}}
 # 或 items 为 [{"id": "...", "status": "...", "note": "..."}]；两种都认。
 PRECHECK_PATH = ROOT / "data" / "url_precheck.json"
-P2_ACTIVE_CAP = 56                # 全库调度中的 P2 上限（= 每周 56 个 P2 源位，避免积压）
+P2_ACTIVE_CAP = 64                # 全库调度中的 P2 上限（2026-12-08 由 56 提到 64：
+                                  # 站长第七批投喂 5 个 P2 源后到 61；实际 P2 源位是每轮保底 2 个 × 每天 8 轮 = 16/天，
+                                  # 64 个 P2 仍约 4 天轮完一遍，比原来写的「每周 56 个」不变差）
 P1_ACTIVE_CAP = 120               # P1 上限：每轮 65 源位 × 8 轮 = 每日 520 源位，扣掉 P0 440 + P2 8 后余 72 个 P1 源位（现 35 个约 12h 轮完）
 FIRST_LOOKBACK_DAYS = 30          # search_group 首抓回看 30 天
 GROUP_TERMS_MAX = 3               # 轮转组每次查询最多 3 个词
@@ -101,7 +103,7 @@ TIER_ORDER = ("P0", "P1", "P2")
 TIER_PRIORITY = {"P0": 3, "P1": 2, "P2": 1}
 TIER_CADENCE = {"P0": 3, "P1": 24, "P2": 168}
 
-ENTRY_TYPES = ("rss", "md", "list", "search")
+ENTRY_TYPES = ("rss", "md", "list", "search", "sitemap", "json")   # 2026-12-08：sitemap / json 入口成为正式类型（lanmao-ai 等 4 个 P0 源、namesilo-promotions API）
 STATUSES = ("active", "paused", "manual")   # manual：留在表里但完全不进调度（二手 key 五家）
 CATEGORIES = ("ai", "bank", "cloud", "crypto", "esim", "software")
 
