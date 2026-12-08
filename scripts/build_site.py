@@ -7678,6 +7678,7 @@ _ESIMQR_UI = {
         "caption": "卡片底部文字（可选，最多 40 字）",
         "caption_ph": "例如：日本 3GB · 7 天",
         "go": "生成二维码",
+        "clear": "清空",
         "dl": "保存图片",
         "copy": "复制 LPA 串",
         "share": "分享",
@@ -7718,6 +7719,7 @@ _ESIMQR_UI = {
         "caption": "Caption under the code (optional, 40 characters)",
         "caption_ph": "e.g. Japan 3GB · 7 days",
         "go": "Make the QR code",
+        "clear": "Clear",
         "dl": "Save image",
         "copy": "Copy LPA",
         "share": "Share",
@@ -7830,6 +7832,7 @@ def esim_qr_html(lang: str, cfg: dict | None = None, compact: bool = False) -> s
         + '</div>'
         '<div class="esimqr-actions">'
         f'<button type="button" class="esimqr-btn" data-act="single-go">{e(ui["go"])}</button>'
+        f'<button type="button" class="esimqr-btn ghost" data-act="single-clear">{e(ui["clear"])}</button>'
         '</div>'
         '<p class="esimqr-msg" data-msg="single" role="status" aria-live="polite"></p>'
         '</div>'
@@ -7875,6 +7878,7 @@ def esim_qr_html(lang: str, cfg: dict | None = None, compact: bool = False) -> s
             '<ol class="esimqr-list" data-list></ol>'
             '<div class="esimqr-actions">'
             f'<button type="button" class="esimqr-btn" data-act="batch-go">{e(ui["gen"])}</button>'
+            f'<button type="button" class="esimqr-btn ghost" data-act="batch-clear">{e(ui["clear"])}</button>'
             f'<button type="button" class="esimqr-btn ghost" data-act="zip" hidden>{e(ui["zip"])}</button>'
             '</div>'
             '<div class="esimqr-grid" data-grid></div>'

@@ -179,9 +179,12 @@
     var cell = Math.max(4, Math.floor(target / (n + quiet * 2)));
     var qr = (n + quiet * 2) * cell;
     var pad = Math.round(cell * PAD_MUL);
-    var fs = Math.max(15, Math.round(cell * 1.2));
+    /* 底注与站名字号（× 模块边长）。2026-12-08 站长：卡片文字偏小——
+       底注上调约 45%（1.2 → 1.75），水印同比小幅上调（0.92 → 1.1）但不抢码面。
+       capH / brandH 跟着字号走，卡片总高变大；3 列网格里 canvas 走 width:100%，不会被拉变形。*/
+    var fs = Math.max(16, Math.round(cell * 1.75));
     var capH = caption ? Math.round(fs * 1.75) : 0;
-    var brandFs = Math.max(11, Math.round(cell * 0.92));
+    var brandFs = Math.max(12, Math.round(cell * 1.1));
     var brandH = Math.round(brandFs * 2.1);
     var labelFs = Math.max(12, Math.round(cell * 0.95));
     var labelH = label ? Math.round(labelFs * 1.9) : 0;
@@ -424,6 +427,7 @@
     var made = [];
     var outEl = q('[data-out]', root);
     var emode = 'esim';
+    root.setAttribute('data-eq-mode', emode);   // 首屏就把状态写明（点击代理只认 .esimqr-mode[data-emode]）
 
     function say(text, isErr) {
       var el = q('.esimqr-pane:not([hidden]) [data-msg]', root) || q('[data-msg]', root);
@@ -437,8 +441,11 @@
 
     function setMode(mode) {
       emode = mode === 'plain' ? 'plain' : 'esim';
-      root.setAttribute('data-emode', emode);
-      qa('[data-emode]', root).forEach(function (b) {
+      // 状态写在 data-eq-mode 上：绝不能再叫 data-emode，否则根元素自己会命中
+      // 点击代理里的 closest('[data-emode]')，把工具块内所有点击当成模式切换吞掉
+      // （2026-12-08 站长报的「普通→eSIM 点不了批量 / 生成没反应」就是这个）。
+      root.setAttribute('data-eq-mode', emode);
+      qa('.esimqr-mode[data-emode]', root).forEach(function (b) {
         var on = b.getAttribute('data-emode') === emode;
         b.classList.toggle('is-on', on);
         b.setAttribute('aria-pressed', on ? 'true' : 'false');
@@ -452,8 +459,41 @@
         : (langOf(root) === 'en'
           ? 'Chat logs, emails, a dozen codes in a row all work, e.g.:\nLPA:1$dp.esimdigi.com$029LV-4THJ9-RFA21-D927R'
           : '聊天记录、邮件、十几条混排都行，例如：\nLPA:1$dp.esimdigi.com$029LV-4THJ9-RFA21-D927R'));
-      var active = root.querySelector('[data-emode="' + emode + '"]');
+      var active = root.querySelector('.esimqr-mode[data-emode="' + emode + '"]');
       say(t(root, 'mode_switched', { mode: active ? active.textContent : emode }), false);
+    }
+
+    /* --- 清空（生成按钮旁的次级按钮） --- */
+    function clearMsg() {
+      qa('[data-msg]', root).forEach(function (el) {
+        el.textContent = '';
+        el.className = 'esimqr-msg';
+      });
+    }
+    function clearSingle() {
+      ['addr', 'code', 'lpa', 'text', 'caption'].forEach(function (name) {
+        var el = field(root, name);
+        if (el) el.value = '';
+      });
+      cur = null;
+      if (singleCanvas && singleCanvas.getContext) {
+        var ctx = singleCanvas.getContext('2d');
+        ctx.clearRect(0, 0, singleCanvas.width, singleCanvas.height);
+      }
+      if (outEl) outEl.hidden = true;
+      clearMsg();
+    }
+    function clearBatch() {
+      var bulk = field(root, 'bulk');
+      if (bulk) bulk.value = '';
+      items = [];
+      made = [];
+      var grid = q('[data-grid]', root);
+      if (grid) grid.innerHTML = '';
+      var zipBtn = q('[data-act="zip"]', root);
+      if (zipBtn) zipBtn.hidden = true;
+      renderList();
+      clearMsg();
     }
 
     /* --- 单条 --- */
@@ -759,6 +799,12 @@
         if (emode === 'plain') {
           var lines = raw.split('\n').map(function (x) { return x.trim(); }).filter(Boolean);
           if (!lines.length) { say(t(root, 'paste_empty'), true); return; }
+          // 普通模式的批量页签：整段贴进 textarea 并直接识别（单行也一样，别再塞回单条输入框）
+          if (batchVisible && field(root, 'bulk')) {
+            field(root, 'bulk').value = raw;
+            parseNow();
+            return;
+          }
           if (lines.length === 1 && field(root, 'text')) {
             field(root, 'text').value = lines[0];
             say(t(root, 'pasted'), false);
@@ -840,7 +886,7 @@
     /* --- 事件 --- */
     root.addEventListener('click', function (ev) {
       var el = ev.target;
-      var mbtn = el.closest ? el.closest('[data-emode]') : null;
+      var mbtn = el.closest ? el.closest('.esimqr-mode[data-emode]') : null;
       if (mbtn && root.contains(mbtn)) { setMode(mbtn.getAttribute('data-emode')); return; }
       var tab = el.closest ? el.closest('[data-tab]') : null;
       if (tab && root.contains(tab)) {
@@ -859,6 +905,8 @@
       var act = btn.getAttribute('data-act');
       var i = parseInt(btn.getAttribute('data-i'), 10);
       if (act === 'single-go') genSingle();
+      else if (act === 'single-clear') clearSingle();
+      else if (act === 'batch-clear') clearBatch();
       else if (act === 'single-dl') saveCurrent();
       else if (act === 'single-copy') copyCurrent();
       else if (act === 'single-share') shareCurrent();
