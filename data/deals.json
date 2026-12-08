@@ -2750,7 +2750,7 @@
   "regions": "[全球] 官方称全球卖家主账号可领；插件数据仅美国站",
   "start": "",
   "end": "2026-12-31",
-  "content": "先要有亚马逊卖家主账号（primary selling account holder）：据Seller Central帮助页（二手）还得是Professional计划（$39.99/月），普通买家号与子账号领不到。领到的是12个月Quick Plus：年付$20/人/月、月付$25，主账号一年约值$240；可另加委派用户，官方9–10月公告写本人+2人、11-19博客写另加10人，以领取页显示为准。含共享Spaces、浏览器与Microsoft 365扩展、用户管理与集中计费、每席10GB，AWS称卖家数据不用于训练模型。",
+  "content": "先要有亚马逊卖家主账号（primary selling account holder）：据Seller Central帮助页（二手）还得是Professional计划（美区标准价$39.99/月），普通买家号与子账号领不到。领到的是12个月Quick Plus：年付$20/人/月、月付$25，主账号一年约值$240；可另加委派用户，官方9–10月公告写本人+2人、11-19博客写另加10人，以领取页显示为准。含共享Spaces、浏览器与Microsoft 365扩展、用户管理与集中计费、每席10GB，AWS称卖家数据不用于训练模型。",
   "conditions": "须为亚马逊卖家主账号持有人，据二手资料还需Professional销售计划。12/31前从官方活动入口领取，官方没写截止时区。从普通注册页进可能只拿到30天试用。",
   "steps": [
    "打开 quick.aws.com/sn?offer_type=sp-quick-promo（官方活动入口，别从普通注册页进）",
@@ -2764,7 +2764,7 @@
   "affiliate": false,
   "source_url": "https://aws.amazon.com/blogs/machine-learning/run-your-whole-selling-business-in-aws-quick/",
   "source": "AWS ML博客《Run your whole selling business in AWS Quick》（2026-11-19实读：全球primary selling account holder免费12个月Quick Plus、另加10个委派用户、12/31前报名）+ AWS Quick定价页（2026-12-08实读：Plus年付$20/人/月、月付$25；插件beta仅美国门店）+ Seller Central论坛公告帖cb1e2c0f（2026-10-12，写本人+2人）+ 同帖卖家反馈（订阅页只显示30天试用、侧栏Promotional plan·365 days、Next billing date）+ AWS Seller Central帮助页（二手转述：主账号1年、其他卖家30天、需Professional计划$39.99/月）",
-  "risk": "12个月到期后官方零条款：博客、插件页与论坛公告都没写第13个月怎么算，论坛里卖家直接问续费价与数据保留也没有官方答复，按普通试用FAQ（到期可选继续Plus或退回Free）推断大概率退回Free档（推断），建议在2027年12月设日历提醒；卖家论坛有3例反馈领完订阅页只显示30天试用、侧栏才写Promotional plan·365 days（用户反馈，非官方说明，原帖 sellercentral.amazon.com/seller-forums/discussions/t/cb1e2c0f-dcee-477c-b091-889dc818939c），领完请去Manage account → Plan and billing看剩余天数是不是365天；Selling Partner插件仍是beta且只对美国站开放，非美国站卖家能领Quick Plus但接不上自己的店铺数据；领取要把Seller Central的订单、定价、Buy Box、库存与财报数据授权给Quick，授权页按类别可选None / View / Edit，建议只开需要的类别，之后可收回；要不要绑卡官方没写，论坛有一例显示Next billing date原因不明，别默认主账号不会自动扣费；截止只写12月31日、没写时区，别拖到最后一天",
+  "risk": "12个月到期后官方零条款：博客、插件页与论坛公告都没写第13个月怎么算，论坛里卖家直接问续费价与数据保留也没有官方答复，按普通试用FAQ（到期可选继续Plus或退回Free）推断大概率退回Free档（推断），建议在2027年12月设日历提醒；卖家论坛公开只有3例反馈（1例订阅页只显示30天试用，1例侧栏写Promotional plan·365 days却同时显示Next billing date，1例反复授权失败），不是普遍现象（用户反馈非官方说明，原帖 sellercentral.amazon.com/seller-forums/discussions/t/cb1e2c0f-dcee-477c-b091-889dc818939c），领完请去Manage account → Plan and billing看剩余天数是不是365天；Selling Partner插件仍是beta且只对美国站开放，非美国站卖家能领Quick Plus但接不上自己的店铺数据；领取要把Seller Central的订单、定价、Buy Box、库存与财报数据授权给Quick，授权页按类别可选None / View / Edit，建议只开需要的类别，之后可收回；要不要绑卡官方没写，论坛有一例显示Next billing date原因不明，别默认主账号不会自动扣费；截止只写12月31日、没写时区，别拖到最后一天",
   "origin": "phone",
   "last_verified": "2026-12-08",
   "verified": true,
