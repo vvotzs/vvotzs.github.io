@@ -89,6 +89,12 @@ content:
         options:
           placeholder: 搜索或选择条目
           values:
+            - { value: "smokyhosts-22nd-anniversary-vps", label: "[全球]SmokyHosts 22周年：1核1G VPS $11.11/年（码1111） · smokyhosts-22nd-anniversary-vps" }
+            - { value: "airsime-500-yen-credit", label: "[全球]AIRSIMe新户送500円额度：只抵首次eSIM套餐（1/11止） · airsime-500-yen-credit" }
+            - { value: "nogravity-switchmas-2026", label: "[美区]Switchmas 2026：11款Switch游戏限免（需持他家游戏） · nogravity-switchmas-2026" }
+            - { value: "qwenwork-desktop-activation-30d", label: "[中国区]千问办公桌面端首次激活送30天个人基础版会员 · qwenwork-desktop-activation-30d" }
+            - { value: "proton-pass-basic-free-teams", label: "[全球]Proton Pass Basic：团队版永久免费（人数口径待核实） · proton-pass-basic-free-teams" }
+            - { value: "fal-happy-wan-2-free-videos", label: "[全球]fal HappyWan登录送2段480p视频：限首发周（12/7起） · fal-happy-wan-2-free-videos" }
             - { value: "manus-hong-kong-app-of-day-100k", label: "[香港]Manus香港App of the Day：活动期加赠100,000积分（至12/10… · manus-hong-kong-app-of-day-100k" }
             - { value: "merry-shipmas-2026", label: "[全球]Merry Shipmas黑客松：注册即送$100 OpenAI API免费额度（12… · merry-shipmas-2026" }
             - { value: "wows-ishizuchi-starter-pack-free", label: "[全球]World of Warships礼包限免$24.20（12/25止） · wows-ishizuchi-starter-pack-free" }
@@ -232,7 +238,6 @@ content:
             - { value: "vodafone-de-try-for-free-esim", label: "[德区]Vodafone德国Try For Free：30天无限流量+德国通话Flat，0€ · vodafone-de-try-for-free-esim" }
             - { value: "localpay-free-esim-5gb", label: "[越南/印尼/菲]LocalPay新客免费5GB eSIM：30天三选一（KYC+$1） · localpay-free-esim-5gb" }
             - { value: "jetfi-mgm-free-esim", label: "[全球]JetFi新会员免费110国eSIM（24小时1GB起）+全站7折券 · jetfi-mgm-free-esim" }
-            - { value: "stayon-free-trial-esim", label: "[全球]StayOn新客免费试用eSIM：500MB/7天（土耳其1GB），20国 · stayon-free-trial-esim" }
             - { value: "slick-free-esim", label: "[全球]Slick免费eSIM：最高1GB/7天，75个目的地含澳门 · slick-free-esim" }
             - { value: "stayconnected365-free-trial-esim", label: "[全球]StayConnected365免费旅行eSIM试用：500MB–1GB/7天、13个… · stayconnected365-free-trial-esim" }
             - { value: "e2b-hobby-100-sandbox-credits", label: "[全球]E2B新号送$100沙盒额度：免绑卡、单次最长1小时、10并发 · e2b-hobby-100-sandbox-credits" }
@@ -557,7 +562,7 @@ content:
             - { value: "keenable-100k-search-free", label: "[全球]Keenable搜索API：每月10万次免费、免绑卡（超量$4/千次） · keenable-100k-search-free" }
             - { value: "lindy-50-free-credits", label: "[全球]Lindy：注册送$50credits（7天内有效） · lindy-50-free-credits" }
             - { value: "reducto-150-free-usage", label: "[全球]Reducto：文档解析API新账号送$150免费额度 · reducto-150-free-usage" }
-            - { value: "chatgpt-business-plugin-credits", label: "[多区]ChatGPT Business装插件领额度：PayPal/Oracle各$50、Hu… · chatgpt-business-plugin-credits" }
+            - { value: "chatgpt-business-plugin-credits", label: "[多区]ChatGPT Business：PayPal/Oracle/Notion各$50 · chatgpt-business-plugin-credits" }
             - { value: "sspace-30day-max-trial", label: "[全球]S.Space（AutoGen团队）：新账号30天Max试用、免绑卡 · sspace-30day-max-trial" }
             - { value: "tsb-uk-25-amazon-gift-card", label: "[英区]TSB Spend&Save开户送£25Amazon礼品卡（12/16前，刷3笔） · tsb-uk-25-amazon-gift-card" }
             - { value: "vercel-parallel-search-free", label: "[全球]Vercel AI Gateway×Parallel联网搜索：fast模式免费用到20… · vercel-parallel-search-free" }
