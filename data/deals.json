@@ -4511,6 +4511,55 @@
   "backlogged": false
  },
  {
+  "id": "merry-shipmas-2026",
+  "title": "[全球]Merry Shipmas黑客松：注册即送$100 OpenAI API免费额度（12/12–19）",
+  "brand": "Merry Shipmas",
+  "domain": "luma.com",
+  "category": "ai",
+  "value": "$100 OpenAI API额度（人人有份）",
+  "value_num": 100,
+  "cost": "真正免费",
+  "highlight": "注册Merry Shipmas黑客松即送$100 OpenAI API额度、人人有份；12/12–19线上全球可参加，线下旧金山/纽约/伦敦/班加罗尔",
+  "regions": "[全球] 线上全球可参加；线下旧金山/纽约/伦敦/班加罗尔",
+  "start": "2026-12-12",
+  "end": "2026-12-19",
+  "content": "Merry Shipmas 是 NERDCONF 的圣诞黑客松：12/12 线上开跑，全球都能参加，线下在旧金山、班加罗尔、伦敦（12/12）与纽约（12/14），主题是 7 天内做出能用 AI 的产品、拉到第一批用户。赞助方是 OpenAI、Lovable、Nebius、Linq、Shelled AI 与 Luxor。奖池 $1,500，前两名拿 Nebius Token Factory 积分；人人有份的是 $100 OpenAI API 额度，官方原话「Every builder who joins gets $100 in OpenAI API credits」，够把原型跑起来。",
+  "conditions": "在活动页注册即可参加，线上场免费、全球可报；线下场次按城市页面单独报名；作品须在12/19 23:59 PT前提交；评委与提交细则官方尚未公布。",
+  "steps": [
+   "打开 luma.com/26pn0mh3 报名线上场；要进线下场就选旧金山/纽约/伦敦/班加罗尔的城市页",
+   "报名后按邮件或活动页拿参与链接，进线上频道",
+   "12/12–19 做出能跑的产品，边做边找第一批用户",
+   "12/19 23:59 PT 前按活动页说明提交"
+  ],
+  "url": "https://luma.com/26pn0mh3",
+  "aff_url": "",
+  "affiliate": false,
+  "source_url": "https://luma.com/26pn0mh3",
+  "source": "Merry Shipmas官方Luma页2026-12-08实读：「$1,500 in prizes」🥇1st $1,000 in Nebius Token Factory credits、🥈2nd $500、「Every builder who joins gets $100 in OpenAI API credits」、线上12/12–19 23:59 PT、「in person: San Francisco, Bangalore and London on Saturday 12, New York on Monday 14」、赞助方列OpenAI/Lovable/Nebius/Linq/Shelled AI/Luxor；merryshipmas.com同刻实读「A NERDCONF EVENT」「December 12–19, 2026」、城市含Mar del Plata",
+  "risk": "$100 OpenAI API额度官方写每位参与者都有，但没写发放方式与时间（注册即发还是赛后发、怎么兑），防空毛；奖池$1,000/$500是Nebius Token Factory积分、只给前两名；评委、提交细则与额外奖品未公布，获奖领奖是否要证件也没写，规则可能变动。",
+  "origin": "phone",
+  "last_verified": "2026-12-08",
+  "verified": true,
+  "kyc_level": "none",
+  "identity_requirement": "email",
+  "residency_requirement": "none",
+  "phone_requirement": "none",
+  "funding_requirement": "none",
+  "value_tier": "mid",
+  "utility": 0,
+  "backlogged": false,
+  "platform_requirement": [
+   "web"
+  ],
+  "geo_restriction": [
+   "GLOBAL"
+  ],
+  "added": "2026-12-08",
+  "status": "active",
+  "added_at": "2026-12-08T16:49:26+08:00",
+  "dedup_key": "merry|ai|global|shipmas-2026"
+ },
+ {
   "id": "maxlayer-100-credit-free",
   "dedup_key": "maxlayer|cloud|global|100-credit-free",
   "title": "[全球]Maxlayer Cloud新客$100额度：免绑卡，30天有效",

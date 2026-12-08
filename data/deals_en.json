@@ -13440,5 +13440,22 @@
    "Launch the game and find Ishizuchi, the 6-point commander and the camouflages in port"
   ],
   "source": "Steam store page read 2026-12-08: the title reads \"Save 100% on World of Warships — Starter Pack: Ishizuchi\", the page states \"Free to keep when you get it before Dec 25 @ 10:00am\", the purchase options list \"Limited Free Promotional Package - Dec 2026\" at $0.00 next to \"$24.20\", and it is marked as requiring the World of Warships base game; SteamDB package 1919031 records ExpiryTime 2026-12-25 18:00 UTC and no price in South Korea; the Steam community announcement of 2026-12-03 covers the same giveaway"
+ },
+ "merry-shipmas-2026": {
+  "title": "Merry Shipmas hackathon: free $100 OpenAI API credits",
+  "highlight": "Register for Merry Shipmas and every builder gets $100 in OpenAI API credits; it runs online from 12 to 19 December, with in-person days in San Francisco, New York, London and Bangalore",
+  "value": "$100 in OpenAI API credits for every builder",
+  "conditions": "Register on the event page to take part; the online edition is free and open worldwide; in-person days need their own city page; work must be submitted by 19 December, 23:59 PT; judges and submission details are not published yet.",
+  "regions": "[Global] Online from anywhere; in person in San Francisco, New York, London and Bangalore",
+  "risk": "The $100 in OpenAI API credits is promised to every builder who joins, but the page does not say how or when they are delivered, so treat it as an unconfirmed perk; the $1,000 and $500 prizes are Nebius Token Factory credits for the top two only; judges, submission rules and extra prizes are still to be announced.",
+  "content": "Merry Shipmas is NERDCONF's Christmas hackathon: it opens online on 12 December and runs to 19 December, 23:59 PT, with in-person days in San Francisco, Bangalore and London on the 12th and New York on the 14th. The brief is to ship something built with AI and find your first real users within seven days. Sponsors are OpenAI, Lovable, Nebius, Linq, Shelled AI and Luxor. The $1,500 prize pool goes to the top two in Nebius Token Factory credits; what every entrant gets is $100 in OpenAI API credits, enough to get a prototype running.",
+  "steps": [
+   "Register for the online edition at luma.com/26pn0mh3, or pick the San Francisco, New York, London or Bangalore page for an in-person day",
+   "Take the joining link from the confirmation or the event page and enter the online channel",
+   "Build something that runs between 12 and 19 December, and put it in front of your first users as you go",
+   "Submit as the event page describes before 19 December, 23:59 PT"
+  ],
+  "source": "Merry Shipmas official Luma page, read 8 December 2026: $1,500 in prizes, $1,000 for first and $500 for second in Nebius Token Factory credits, every builder who joins gets $100 in OpenAI API credits, online 12 to 19 December 23:59 PT, in person in San Francisco, Bangalore and London on Saturday 12 and New York on Monday 14, sponsors listed as OpenAI, Lovable, Nebius, Linq, Shelled AI and Luxor; merryshipmas.com the same day: a NERDCONF event, December 12 to 19, 2026, cities including Mar del Plata",
+  "brand_en": "Merry Shipmas"
  }
 }
