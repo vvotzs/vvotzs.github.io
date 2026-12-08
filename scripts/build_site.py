@@ -2628,12 +2628,11 @@ def _ga_pos(ad: dict) -> int:
 
 
 def ga_unit(ad: dict, is_en: bool) -> str:
-    """Google 广告格的内部：「广告 / Ad」标签行 + <ins> + 可见时才 push 的小脚本。外层 class 需带 ga-slot。"""
+    """Google 广告格的内部（不写 data-ad-format=auto：让 AdSense 按格子固定尺寸出图，避免选更高的尺寸被裁掉）：「广告 / Ad」标签行 + <ins> + 可见时才 push 的小脚本。外层 class 需带 ga-slot。"""
     label = "Ad" if is_en else "广告"
     return (
         f'<div class="ga-box"><span class="ga-tag">{label}</span>'
-        f'<ins class="adsbygoogle" style="display:block" data-ad-client="{GA_CLIENT}" data-ad-slot="{e(ad["google"])}" '
-        f'data-ad-format="auto" data-full-width-responsive="true"></ins></div>'
+        f'<ins class="adsbygoogle" style="display:block" data-ad-client="{GA_CLIENT}" data-ad-slot="{e(ad["google"])}"></ins></div>'
         f'<script>{_GA_PUSH_JS}</script>'
     )
 
