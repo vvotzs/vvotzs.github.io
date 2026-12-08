@@ -387,6 +387,12 @@ def check_jsonld(
                     errors.append(f"{rel}：指南页不应带 {banned} 结构化数据")
             if 'class="gd-table"' in text and "ItemList" not in types:
                 errors.append(f"{rel}：有对比表但缺 ItemList 结构化数据")
+            # 工具型指南（2026-12-08）：页面里有 data-esimqr 就必须带 FAQPage + WebApplication，
+            # 否则搜索引擎看不到「这是个工具」，也不会把 FAQ 当富结果候选。
+            if "data-esimqr" in text:
+                for wanted in ("FAQPage", "WebApplication"):
+                    if wanted not in types:
+                        errors.append(f"{rel}：工具型指南缺 {wanted} 结构化数据")
             lists = [n for node in objects for n in _walk_type(node, "ItemList")]
             for lst in lists:
                 errors += [f"{rel}：{msg}" for msg in _guide_itemlist_errors(lst)]

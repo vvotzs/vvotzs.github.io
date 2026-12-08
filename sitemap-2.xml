@@ -2,6 +2,24 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
+    <loc>https://bricksub.com/d/articul8-bivia-1b-tokens/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/articul8-bivia-1b-tokens/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/articul8-bivia-1b-tokens/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/en/d/articul8-bivia-1b-tokens/"/>
+    <lastmod>2026-11-22</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://bricksub.com/en/d/articul8-bivia-1b-tokens/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/articul8-bivia-1b-tokens/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/articul8-bivia-1b-tokens/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/en/d/articul8-bivia-1b-tokens/"/>
+    <lastmod>2026-11-22</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://bricksub.com/d/perplexity-nvidia-rtx/</loc>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/perplexity-nvidia-rtx/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/perplexity-nvidia-rtx/"/>
@@ -4030,24 +4048,6 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/agenta-cloud-hobby-free-credits/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/en/d/agenta-cloud-hobby-free-credits/"/>
     <lastmod>2026-12-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://bricksub.com/d/dewlance-free-web-hosting/</loc>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/dewlance-free-web-hosting/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/dewlance-free-web-hosting/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/en/d/dewlance-free-web-hosting/"/>
-    <lastmod>2026-11-28</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://bricksub.com/en/d/dewlance-free-web-hosting/</loc>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/dewlance-free-web-hosting/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/dewlance-free-web-hosting/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/en/d/dewlance-free-web-hosting/"/>
-    <lastmod>2026-11-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>

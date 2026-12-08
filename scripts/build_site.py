@@ -116,6 +116,7 @@ from i18n import (  # noqa: E402
 )
 from check_schema import check_jsonld, expected_article, expected_offer  # noqa: E402
 from eligibility import eligibility_entries, unknown_platforms  # noqa: E402
+from md_guides import TOOL_CFG_DEFAULT  # noqa: E402
 
 # 英文版页面：/en/index.html（纯英文 DOM），中文首页 /index.html（纯中文 DOM）。
 # 两页各自独立，语言切换直接跳转；老外链 /?lang=en 由 <head> 里的极短脚本转到 /en/。
@@ -776,6 +777,10 @@ CSS_SRC = ROOT / "assets" / "css" / "style.css"
 CSS_MIN = ROOT / "assets" / "css" / "style.min.css"
 CSS_DETAIL = ROOT / "assets" / "css" / "detail.min.css"
 CSS_CONSENT = ROOT / "assets" / "css" / "consent.min.css"
+# eSIM 激活码 → 二维码工具块（2026-12-08）：单独的源文件 → 单独一份 min.css，
+# 只给指南工具页与 eSIM 详情页用，不碰 style.css / detail.css。
+ESIMQR_CSS_SRC = ROOT / "assets" / "css" / "esim-qr.css"
+ESIMQR_CSS_MIN = ROOT / "assets" / "css" / "esim-qr.min.css"
 JS_SRC = ROOT / "assets" / "js" / "app.js"
 JS_MIN = ROOT / "assets" / "js" / "app.min.js"
 JS_AUX_DIR = ROOT / "assets" / "js"
@@ -1195,7 +1200,7 @@ def build_assets() -> None:
     # 四个小脚本（复制按钮 / 赞踩 / 分类胶囊条 / Cookie 同意）同样在构建期压成 .min.js：
     # 源码留在 assets/js/*.js 给人看，页面只引用 .min.js。
     aux_bits = []
-    for name in ("copy", "votes", "jump", "consent"):
+    for name in ("copy", "votes", "jump", "consent", "qrcode", "esim-qr"):
         aux_src = JS_AUX_DIR / f"{name}.js"
         if not aux_src.exists():
             continue
@@ -1206,6 +1211,13 @@ def build_assets() -> None:
         if "语法校验通过" not in aux_note:
             print(f"  ! {name}.min.js {aux_note}", file=sys.stderr)
     raw, pub_b, det_b = len(src.encode()), len(pub_min.encode()), len(det_min.encode())
+    # 工具块样式：单独一个文件（不并进 style.css / detail.css，否则全站 ?v= 缓存键都会变）；
+    # 只有指南工具页与 eSIM 详情页引用它。源码在 assets/css/esim-qr.css 给人看。
+    if ESIMQR_CSS_SRC.exists():
+        eq_min = _css_minify(ESIMQR_CSS_SRC.read_text(encoding="utf-8"))
+        ESIMQR_CSS_MIN.write_text(eq_min, encoding="utf-8")
+        print(f"  工具样式：esim-qr.css {len(ESIMQR_CSS_SRC.read_bytes()) / 1024:.1f} KB → "
+              f"esim-qr.min.css {len(eq_min.encode()) / 1024:.1f} KB（只挂在工具指南与 eSIM 详情页）")
     print(f"  样式：style.css {raw / 1024:.1f} KB → style.min.css {pub_b / 1024:.1f} KB"
           f" + detail.min.css {det_b / 1024:.1f} KB（详情/分类/合规页才加载）"
           f" + consent.min.css {len(con_min.encode()) / 1024:.1f} KB"
@@ -3161,6 +3173,10 @@ def render_deal_page(deal: dict, en: dict, lang: str, today, en_map: dict, relat
         lis = "".join(f"<li>{_bold_amounts(e(r.strip()))}</li>" for r in reqs)
         how_html += f'<div class="dp-req"><h3>{ui("dp_req")}</h3><ul class="dp-list dp-req-list">{lis}</ul></div>'
     secs.append(block(ui("dp_how"), how_html, "is-how"))
+    # 2026-12-08 站长：eSIM 详情页在「怎么参与」（步骤 + 前提）之后嵌一张紧凑版工具，
+    # 只有激活码没二维码时当场生成；页面上半部分（头部要点 / 字段 / 按钮）一个字不动。
+    if cat == "esim":
+        secs.append(esim_qr_section(lang))
     if risk:
         # 风险提示按「；」拆成要点，正文用常规色（体检 #7）
         risk_parts = [r.strip(" 。.") for r in re.split(r"[；;]", risk) if r.strip(" 。.")]
@@ -3480,6 +3496,7 @@ def render_deal_page(deal: dict, en: dict, lang: str, today, en_map: dict, relat
 <link rel="stylesheet" href="/assets/css/style.min.css?v={asset_ver('assets/css/style.min.css')}">
 <link rel="stylesheet" href="/assets/css/detail.min.css?v={asset_ver('assets/css/detail.min.css')}">
 {consent_css_link()}
+{esimqr_head() if cat == "esim" else ""}
 <meta name="dh-votes-base" content="{SUBMIT_ENDPOINT}">
 
 <script type="application/ld+json">
@@ -3579,6 +3596,7 @@ def render_deal_page(deal: dict, en: dict, lang: str, today, en_map: dict, relat
 {DP_FAV_JS}
 {consent_js()}
 <script src="/assets/js/votes.min.js?v={asset_ver('assets/js/votes.min.js')}" defer></script>
+{esimqr_scripts() if cat == "esim" else ""}
 </body>
 </html>
 """
@@ -7377,6 +7395,12 @@ def _gd_block_html(block: dict, is_en: bool, lang: str, need_deal) -> str:
     客服截图里的原话始终用英文原文（那是用户真会看到的字），中文页再加一行译文。
     """
     t = block["t"]
+    if t == "tool":
+        # Markdown 里的 `tool: esim-qr` 一行：结构 / 样式 / 脚本都在构建层，
+        # 参数来自该指南 frontmatter（批量上限、网格列数、三色、默认底注），缺省／非法值已回退。
+        if block.get("tool") == "esim-qr":
+            return esim_qr_html(lang, block.get("cfg") or {}, compact=False)
+        return ""
     if t == "p":
         return _gd_ps(_gd(block["text"], is_en), "gd-p")
     if t == "answer":
@@ -7586,6 +7610,280 @@ PROSE_GUIDE_H2 = {
 }
 
 
+# ---------------------------------------------------------------- eSIM 激活码 → 二维码工具（2026-12-08）
+# 这篇指南的主体是一个前端工具：输入 SM-DP+ 地址 + 激活码（或整段 LPA），在浏览器里生成
+# 站内风格二维码，可加底注文字、存 PNG；批量模式能从一大段杂乱文字里识别出几十条并 3 列出码。
+# Markdown 里只写一行 `tool: esim-qr`（CMS 友好），结构 / 样式 / 脚本都在这里与 assets/ 下：
+#   assets/js/qrcode.js     二维码矩阵（本地打包，不用 CDN）
+#   assets/js/esim-qr.js    解析 / 绘制 / 下载 / 历史（构建时压成 esim-qr.min.js）
+#   assets/css/esim-qr.css  工具块样式（构建时压成 esim-qr.min.css，只挂在两处页面）
+# 参数（批量上限、网格列数、三色、默认底注）来自指南 frontmatter，见 md_guides._tool_cfg。
+ESIMQR_GUIDE = "esim-activation-code-qr-code"
+
+_ESIMQR_UI = {
+    "zh": {
+        "tab_single": "单条生成",
+        "tab_batch": "批量生成",
+        "paste": "从剪贴板粘贴",
+        "paste_tip": "手机上先复制商家发来的激活码，点这里直接贴进来。",
+        "addr": "SM-DP+ 地址",
+        "addr_ph": "dp.esimdigi.com",
+        "code": "激活码 Activation Code",
+        "code_ph": "029LV-4THJ9-RFA21-D927R",
+        "lpa": "或直接粘贴完整 LPA 字符串",
+        "lpa_ph": "LPA:1$dp.esimdigi.com$029LV-4THJ9-RFA21-D927R",
+        "caption": "卡片底部文字（可选，最多 40 字）",
+        "caption_ph": "例如：日本 3GB · 7 天",
+        "go": "生成二维码",
+        "dl": "保存图片",
+        "copy": "复制 LPA 串",
+        "share": "分享",
+        "bulk": "把商家发来的文字整段贴进来",
+        "bulk_ph": "聊天记录、邮件、十几条混排都行，例如：\nLPA:1$dp.esimdigi.com$029LV-4THJ9-RFA21-D927R\nLPA:1$dp.esimdigi.com$1FO5R-S0XU7-UA25V-4FZ8V",
+        "parse": "识别激活码",
+        "gen": "生成二维码",
+        "zip": "全部下载 ZIP",
+        "list_tip": "识别出来的清单可以直接改：地址、激活码、文字都能动；删掉不要的行再生成。",
+        "hist": "上次生成的码（只存在这台设备上）",
+        "hist_empty": "还没有记录。生成过的码会留在本机，下次打开可以直接重新保存。",
+        "keep": "觉得好用？把本页加入收藏（电脑 Ctrl+D，手机「分享 → 添加到主屏幕」），下次直接打开就能用。",
+        "canvas_alt": "eSIM 激活码生成的二维码",
+        "sec_h": "没有二维码，只有激活码：现场生成一个",
+        "sec_lead": "商家只发了一段 LPA 字符（LPA:1$地址$激活码）时，把它粘进下面的框就有二维码，不用再找电脑。",
+        "sec_link": "看完整说明：批量转换 30 条、常见问题",
+        "msg_hint": "激活码只在你的浏览器里处理，不上传、不需注册：本站是纯静态站，没有后端服务器。",
+        "mode_esim": "eSIM 模式",
+        "mode_plain": "普通模式",
+        "mode_aria": "选择模式",
+        "plain_text": "任意文字或链接（网址、文本、Wi-Fi 信息都行）",
+        "plain_ph": "https://bricksub.com/ 或任意一段文字",
+        "plain_bulk": "每行一条，空行自动跳过",
+        "priv": "本地处理：二维码由页面里的 JavaScript 现场画出来，输入的内容不会发到任何服务器。",
+        "priv_more": "代码开源在 GitHub，可以自己核对；也能按 F12 打开网络面板看：生成过程中一条对外请求都没有。",
+    },
+    "en": {
+        "tab_single": "Single code",
+        "tab_batch": "Batch",
+        "paste": "Paste from clipboard",
+        "paste_tip": "Copy the code your seller sent, then tap this button.",
+        "addr": "SM-DP+ address",
+        "addr_ph": "dp.esimdigi.com",
+        "code": "Activation code",
+        "code_ph": "029LV-4THJ9-RFA21-D927R",
+        "lpa": "Or paste the full LPA string",
+        "lpa_ph": "LPA:1$dp.esimdigi.com$029LV-4THJ9-RFA21-D927R",
+        "caption": "Caption under the code (optional, 40 characters)",
+        "caption_ph": "e.g. Japan 3GB · 7 days",
+        "go": "Make the QR code",
+        "dl": "Save image",
+        "copy": "Copy LPA",
+        "share": "Share",
+        "bulk": "Paste the whole message from your seller",
+        "bulk_ph": "Chat logs, emails, a dozen codes in a row all work, e.g.:\nLPA:1$dp.esimdigi.com$029LV-4THJ9-RFA21-D927R\nLPA:1$dp.esimdigi.com$1FO5R-S0XU7-UA25V-4FZ8V",
+        "parse": "Find the codes",
+        "gen": "Make the QR codes",
+        "zip": "Download all as ZIP",
+        "list_tip": "Edit anything in the list: address, code or caption. Delete the rows you do not need, then generate.",
+        "hist": "Recently generated (this device only)",
+        "hist_empty": "Nothing yet. Codes you generate stay on this device so you can save them again later.",
+        "keep": "Useful? Bookmark this page (Ctrl+D, or Share then Add to Home Screen), so it is one tap away next time.",
+        "canvas_alt": "QR code generated from an eSIM activation code",
+        "sec_h": "No QR code, just an activation code? Make one here",
+        "sec_lead": "When the seller only sent the LPA text (LPA:1$address$code), paste it below and you get a scannable code without a computer.",
+        "sec_link": "Full guide: convert 30 codes in one go, plus FAQ",
+        "msg_hint": "The code is processed in your browser only: this site is plain static, with no backend server.",
+        "mode_esim": "eSIM mode",
+        "mode_plain": "Plain QR",
+        "mode_aria": "Choose mode",
+        "plain_text": "Any text or link (URL, note, Wi-Fi details)",
+        "plain_ph": "https://bricksub.com/ or any text",
+        "plain_bulk": "One per line, blank lines are skipped",
+        "priv": "Processed locally: the QR code is drawn by JavaScript on this page; nothing you type is sent to a server.",
+        "priv_more": "The code is open source on GitHub if you want to check, and the F12 network panel shows zero outbound requests while it draws.",
+    },
+}
+
+# 只有用到工具的页面才挂这份样式和脚本（其余页面逐字节不变）；库全部本地，不用 CDN。
+ESIMQR_CSS = '<link rel="stylesheet" href="/assets/css/esim-qr.min.css?v={ver}">'
+ESIMQR_JS = (
+    '<script src="/assets/js/qrcode.min.js?v={ver_q}" defer></script>\n'
+    '<script src="/assets/js/esim-qr.min.js?v={ver_e}" defer></script>'
+)
+
+
+def esimqr_head() -> str:
+    """工具页 / eSIM 详情页 <head> 里的样式行（其它页面不输出，保持逐字节一致）。"""
+    return ESIMQR_CSS.format(ver=asset_ver("assets/css/esim-qr.min.css"))
+
+
+def esimqr_scripts() -> str:
+    """工具页 / eSIM 详情页 </body> 前的脚本（defer，不阻塞首屏）。"""
+    return ESIMQR_JS.format(
+        ver_q=asset_ver("assets/js/qrcode.min.js"),
+        ver_e=asset_ver("assets/js/esim-qr.min.js"),
+    )
+
+
+def _esimqr_field(name: str, label: str, ph: str, wide: bool = False) -> str:
+    return (
+        f'<label class="esimqr-field{" is-wide" if wide else ""}"><span>{e(label)}</span>'
+        f'<input class="esimqr-input" type="text" data-f="{name}" placeholder="{e(ph)}" '
+        'autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"></label>'
+    )
+
+
+def esim_qr_html(lang: str, cfg: dict | None = None, compact: bool = False) -> str:
+    """工具本体（单条 + 批量）。compact=True 是 eSIM 详情页里嵌的紧凑版（只有单条）。"""
+    is_en = lang == "en"
+    ui = _ESIMQR_UI["en" if is_en else "zh"]
+    c = dict(TOOL_CFG_DEFAULT)
+    c.update(cfg or {})
+    mx, cols = int(c["batch_limit"]), int(c["grid_columns"])
+    style = (f'style="--eq-cols:{cols};--eq-dark:{c["qr_dark"]};--eq-accent:{c["qr_accent"]};'
+             f'--eq-bg:{c["qr_bg"]}"')
+    attrs = (
+        f'data-esimqr data-mode="{"compact" if compact else "full"}" data-lang="{lang}" '
+        f'data-max="{mx}" data-cols="{cols}" data-dark="{e(c["qr_dark"])}" '
+        f'data-accent="{e(c["qr_accent"])}" data-bg="{e(c["qr_bg"])}" '
+        f'data-default="{e(c["default_text"])}"'
+    )
+    cls = "esimqr is-compact" if compact else "esimqr"
+    modeswitch = ""
+    if not compact:
+        modeswitch = (
+            f'<div class="esimqr-modes" role="group" aria-label="{e(ui["mode_aria"])}">'
+            f'<button type="button" class="esimqr-mode is-on" data-emode="esim" aria-pressed="true">'
+            f'{e(ui["mode_esim"])}</button>'
+            f'<button type="button" class="esimqr-mode" data-emode="plain" aria-pressed="false">'
+            f'{e(ui["mode_plain"])}</button>'
+            '</div>'
+        )
+    priv = (
+        '<p class="esimqr-priv">'
+        f'<b>{e(ui["priv"])}</b> '
+        f'<span>{e(ui["priv_more"])}</span>'
+        '</p>'
+    )
+    single = (
+        '<div class="esimqr-paste">'
+        f'<button type="button" class="esimqr-btn ghost" data-act="paste">{e(ui["paste"])}</button>'
+        f'<span class="esimqr-paste-tip">{e(ui["paste_tip"])}</span>'
+        '</div>'
+        '<div class="esimqr-single-body">'
+        '<div>'
+        '<div class="esimqr-fields" data-group="esim">'
+        + _esimqr_field("addr", ui["addr"], ui["addr_ph"])
+        + _esimqr_field("code", ui["code"], ui["code_ph"])
+        + _esimqr_field("lpa", ui["lpa"], ui["lpa_ph"], wide=True)
+        + '</div>'
+        '<div class="esimqr-fields" data-group="plain" hidden>'
+        '<label class="esimqr-field is-wide"><span>'
+        f'{e(ui["plain_text"])}</span>'
+        f'<textarea data-f="text" rows="4" placeholder="{e(ui["plain_ph"])}" spellcheck="false"></textarea>'
+        '</label>'
+        '</div>'
+        '<div class="esimqr-fields">'
+        + _esimqr_field("caption", ui["caption"], ui["caption_ph"], wide=True)
+        + '</div>'
+        '<div class="esimqr-actions">'
+        f'<button type="button" class="esimqr-btn" data-act="single-go">{e(ui["go"])}</button>'
+        '</div>'
+        '<p class="esimqr-msg" data-msg="single" role="status" aria-live="polite"></p>'
+        '</div>'
+        '<div class="esimqr-out" data-out hidden>'
+        f'<div class="esimqr-card"><canvas data-canvas width="600" height="680" role="img" '
+        f'aria-label="{e(ui["canvas_alt"])}"></canvas></div>'
+        '<div class="esimqr-actions">'
+        f'<button type="button" class="esimqr-btn" data-act="single-dl">{e(ui["dl"])}</button>'
+        f'<button type="button" class="esimqr-btn ghost" data-act="single-copy">{e(ui["copy"])}</button>'
+        f'<button type="button" class="esimqr-btn ghost" data-act="single-share">{e(ui["share"])}</button>'
+        '</div>'
+        '</div>'
+        '</div>'
+    )
+    tabs = ""
+    batch = ""
+    if not compact:
+        tabs = (
+            '<div class="esimqr-tabs" role="tablist">'
+            f'<button type="button" class="esimqr-tab is-on" data-tab="single" role="tab" '
+            f'aria-selected="true">{e(ui["tab_single"])}</button>'
+            f'<button type="button" class="esimqr-tab" data-tab="batch" role="tab" aria-selected="false">'
+            f'{e(ui["tab_batch"])} · {mx}</button>'
+            '</div>'
+        )
+        batch = (
+            '<div class="esimqr-pane" data-pane="batch" hidden>'
+            '<label class="esimqr-field is-wide">'
+            f'<span>{e(ui["bulk"])}</span>'
+            f'<textarea data-f="bulk" rows="7" placeholder="{e(ui["bulk_ph"])}" spellcheck="false"></textarea>'
+            '</label>'
+            '<div class="esimqr-actions">'
+            f'<button type="button" class="esimqr-btn" data-act="parse">{e(ui["parse"])}</button>'
+            '</div>'
+            '<p class="esimqr-msg" data-msg="batch" role="status" aria-live="polite"></p>'
+            f'<p class="esimqr-hint" data-count-tip>{e(ui["list_tip"])}'
+            f'{" (" if is_en else "（"}<span data-count></span>{")" if is_en else "）"}</p>'
+            '<ol class="esimqr-list" data-list></ol>'
+            '<div class="esimqr-actions">'
+            f'<button type="button" class="esimqr-btn" data-act="batch-go">{e(ui["gen"])}</button>'
+            f'<button type="button" class="esimqr-btn ghost" data-act="zip" hidden>{e(ui["zip"])}</button>'
+            '</div>'
+            '<div class="esimqr-grid" data-grid></div>'
+            '</div>'
+        )
+    hist = ""
+    keep = ""
+    if not compact:
+        hist = (
+            '<div class="esimqr-hist" data-hist>'
+            f'<b>{e(ui["hist"])}</b>'
+            f'<p class="esimqr-hist-empty" data-hist-empty>{e(ui["hist_empty"])}</p>'
+            '<ul class="esimqr-hist-list" data-hist-list></ul>'
+            '</div>'
+        )
+        keep = f'<p class="esimqr-keep">{e(ui["keep"])}</p>'
+    return (
+        f'<div class="{cls}" {attrs} {style}>'
+        + modeswitch
+        + tabs
+        + (f'<p class="esimqr-hint">{e(ui["msg_hint"])}</p>' if compact else "")
+        + priv
+        + '<div class="esimqr-pane" data-pane="single">' + single + '</div>'
+        + batch
+        + hist
+        + keep
+        + '<div class="esimqr-big" data-big hidden>'
+        '<div class="esimqr-big-in">'
+        f'<button type="button" class="esimqr-big-x" data-act="big-close" '
+        f'aria-label="{"Close" if is_en else "关闭"}">×</button>'
+        '<canvas width="600" height="680"></canvas>'
+        '<div class="esimqr-actions">'
+        f'<button type="button" class="esimqr-btn" data-act="big-dl">{e(ui["dl"])}</button>'
+        f'<button type="button" class="esimqr-btn ghost" data-act="big-copy">{e(ui["copy"])}</button>'
+        '</div>'
+        '</div>'
+        '</div>'
+        '</div>'
+    )
+
+
+def esim_qr_section(lang: str) -> str:
+    """eSIM 详情页在「怎么参与」（步骤）之后嵌的紧凑版一块，链回指南看完整说明。"""
+    is_en = lang == "en"
+    ui = _ESIMQR_UI["en" if is_en else "zh"]
+    guide = GUIDES.get(ESIMQR_GUIDE) or {}
+    body = esim_qr_html(lang, guide.get("tool_cfg") or {}, compact=True)
+    href = "/" + guide_path(ESIMQR_GUIDE, lang)
+    return (
+        f'<section class="dp-sec is-esimqr"><h2>{e(ui["sec_h"])}</h2>'
+        f'<p class="esimqr-hint">{e(ui["sec_lead"])}</p>'
+        + body
+        + f'<p class="esimqr-hint"><a class="esimqr-link" href="{e(href)}">{e(ui["sec_link"])}</a></p>'
+        '</section>'
+    )
+
+
 def render_prose_guide_page(guide: dict, deals_by_id: dict, en_map: dict, today, lang: str) -> str:
     """文章式常青指南（2026-12-03 Wise Wisetag）：面包屑 + 导语 + 吸顶目录 + 分节正文 + 提醒。
 
@@ -7602,6 +7900,9 @@ def render_prose_guide_page(guide: dict, deals_by_id: dict, en_map: dict, today,
     desc = fit_description(_gd(guide["desc"], is_en))
     lead = _gd(guide["lead"], is_en)
     crumb = _gd(guide["crumb"], is_en)
+    # 工具型指南（正文里有 `tool: esim-qr`）：页面不挂广告、多带一份工具样式与脚本，
+    # 结构化数据除了 Article 还要 FAQPage + WebApplication（2026-12-08 站长要求做满 SEO）。
+    has_tool = any(b["t"] == "tool" for sec in guide["sections"] for b in sec["blocks"])
     site_name = "Deal Hunter" if is_en else "羊毛情报局"
     home = "/en/" if is_en else "/"
     canon = guide_url(slug, lang)
@@ -7708,7 +8009,8 @@ def render_prose_guide_page(guide: dict, deals_by_id: dict, en_map: dict, today,
         caveats_block = ""
 
     # 2026-12-08 用户：指南文章的广告放在「来源与参考」前面（提醒之后），按指南分类在 CMS 设。
-    gad = guide_page_ads_html(_guide_cat(str(guide["slug"])), lang)
+    # 工具型指南例外：站长要求工具页零广告（2026-12-08）。
+    gad = "" if has_tool else guide_page_ads_html(_guide_cat(str(guide["slug"])), lang)
     if gad:
         at = next((i for i, h in enumerate(sections_html) if h.startswith('<section class="gd-sec gd-appx"')),
                   len(sections_html))
@@ -7783,6 +8085,48 @@ def render_prose_guide_page(guide: dict, deals_by_id: dict, en_map: dict, today,
             "itemListElement": pl_items,
         })
 
+    # 工具型指南的额外结构化数据：WebApplication（工具本体）+ FAQPage（页面上的常见问题逐条一致）。
+    # 注意：不带 offers（全站禁 Product / Offer），用 isAccessibleForFree 表达免费。
+    tool_ld: list[dict] = []
+    if has_tool:
+        faq_rows: list[tuple[str, str]] = []
+        for sec in guide["sections"]:
+            if str(sec.get("key")) != "faq":
+                continue
+            for b in sec["blocks"]:
+                if b["t"] == "answer":
+                    for row in b["rows"]:
+                        q_txt, a_txt = _gd(row["k"], is_en), _gd(row["v"], is_en)
+                        if q_txt and a_txt:
+                            faq_rows.append((q_txt, a_txt))
+        tool_ld.append({
+            "@context": "https://schema.org",
+            "@type": "WebApplication",
+            "@id": canon + "#app",
+            "name": h1,
+            "url": canon,
+            "description": desc,
+            "applicationCategory": "UtilitiesApplication",
+            "operatingSystem": "Any (runs in the browser)",
+            "browserRequirements": "Requires JavaScript",
+            "isAccessibleForFree": True,
+            "inLanguage": "en" if is_en else "zh-CN",
+            "isPartOf": {"@type": "WebSite", "@id": SITE_WEB_ID},
+            "publisher": {"@type": "Organization", "name": site_name, "url": SITE_URL},
+        })
+        if faq_rows:
+            tool_ld.append({
+                "@context": "https://schema.org",
+                "@type": "FAQPage",
+                "@id": canon + "#faq",
+                "inLanguage": "en" if is_en else "zh-CN",
+                "mainEntity": [
+                    {"@type": "Question", "name": q_txt,
+                     "acceptedAnswer": {"@type": "Answer", "text": a_txt}}
+                    for q_txt, a_txt in faq_rows
+                ],
+            })
+
     ld = ld_json(
         [
             {
@@ -7808,6 +8152,7 @@ def render_prose_guide_page(guide: dict, deals_by_id: dict, en_map: dict, today,
                 **({"about": about_ld} if about_ld else {}),
             },
             *prose_itemlist,
+            *tool_ld,
             {
                 "@context": "https://schema.org",
                 "@type": "BreadcrumbList",
@@ -7876,6 +8221,7 @@ def render_prose_guide_page(guide: dict, deals_by_id: dict, en_map: dict, today,
 <link rel="stylesheet" href="/assets/css/style.min.css?v={asset_ver('assets/css/style.min.css')}">
 <link rel="stylesheet" href="/assets/css/detail.min.css?v={asset_ver('assets/css/detail.min.css')}">
 {consent_css_link()}
+{esimqr_head() if has_tool else ""}
 
 <script type="application/ld+json">
 {ld}
@@ -7943,6 +8289,7 @@ def render_prose_guide_page(guide: dict, deals_by_id: dict, en_map: dict, today,
 {DP_FAV_JS}
 {jump_js}
 {consent_js()}
+{esimqr_scripts() if has_tool else ""}
 {gf_bar}
 </body>
 </html>
@@ -9006,8 +9353,10 @@ _STAGE_DIRS = (
 _STAGE_FILES = (
     "index.html", "404.html",
     "assets/css/style.min.css", "assets/css/detail.min.css", "assets/css/consent.min.css",
+    "assets/css/esim-qr.min.css",
     "assets/js/app.min.js", "assets/js/copy.min.js", "assets/js/votes.min.js",
     "assets/js/jump.min.js", "assets/js/consent.min.js",
+    "assets/js/qrcode.min.js", "assets/js/esim-qr.min.js",
     "data/search-index.zh.json", "data/search-index.en.json",
     "data/deal-ids.json", "data/meta.json",
     "data/guides.zh.json", "data/guides.en.json", "data/deals.json",

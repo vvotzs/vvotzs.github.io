@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-lang="zh" data-today="2026-12-08" data-consent-required="1">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.doubleclick.net https://*.g.doubleclick.net https://*.adtrafficquality.google https://www.googletagmanager.com https://*.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://*.googleadservices.com https://*.googletagservices.com https://adservice.google.com https://*.gstatic.com https://fundingchoicesmessages.google.com https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; media-src 'self'; connect-src 'self' https://script.google.com https://*.googleusercontent.com https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.doubleclick.net https://*.g.doubleclick.net https://*.adtrafficquality.google https://*.google.com https://www.googletagmanager.com https://*.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://*.googleadservices.com https://*.gstatic.com https://fundingchoicesmessages.google.com https://cloudflareinsights.com; frame-src 'self' https://*.googlesyndication.com https://*.doubleclick.net https://*.adtrafficquality.google https://*.google.com https://www.googletagmanager.com https://*.googleadservices.com https://*.googletagservices.com https://*.2mdn.net https://csp.withgoogle.com https://fundingchoicesmessages.google.com; worker-src 'self' blob:; manifest-src 'self'">
+<title>eSIM激活码转二维码：LPA二维码生成 · 羊毛情报局</title>
+<meta name="description" content="只有 eSIM 激活码、没有二维码？粘贴 LPA 字符串就在浏览器里生成可扫的二维码：单条或批量 30 条，可加文字、存 PNG，激活码不上传。">
+<meta name="author" content="羊毛情报局">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#FAF4EC">
+<link rel="canonical" href="https://bricksub.com/guides/esim-activation-code-qr-code/">
+<link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/guides/esim-activation-code-qr-code/">
+<link rel="alternate" hreflang="en" href="https://bricksub.com/en/guides/esim-activation-code-qr-code/">
+<link rel="alternate" hreflang="x-default" href="https://bricksub.com/en/guides/esim-activation-code-qr-code/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="BrickSub">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:title" content="eSIM激活码转二维码：LPA二维码生成 · 羊毛情报局">
+<meta property="og:description" content="只有 eSIM 激活码、没有二维码？粘贴 LPA 字符串就在浏览器里生成可扫的二维码：单条或批量 30 条，可加文字、存 PNG，激活码不上传。">
+<meta property="og:url" content="https://bricksub.com/guides/esim-activation-code-qr-code/">
+<meta property="og:image" content="https://bricksub.com/assets/og-cover.jpg?v=20261202b">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:alt" content="eSIM 激活码转二维码：只有 LPA 也能扫">
+<meta property="article:published_time" content="2026-12-08">
+<meta property="article:modified_time" content="2026-12-08">
+<meta property="article:section" content="全球 eSIM 指南">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="eSIM激活码转二维码：LPA二维码生成 · 羊毛情报局">
+<meta name="twitter:description" content="只有 eSIM 激活码、没有二维码？粘贴 LPA 字符串就在浏览器里生成可扫的二维码：单条或批量 30 条，可加文字、存 PNG，激活码不上传。">
+<meta name="twitter:image" content="https://bricksub.com/assets/og-cover.jpg?v=20261202b">
+<meta name="twitter:image:alt" content="eSIM激活码转二维码：LPA二维码生成 · 羊毛情报局">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="96x96" href="/assets/favicon-96.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/assets/css/style.min.css?v=42330a24">
+<link rel="stylesheet" href="/assets/css/detail.min.css?v=d77b5717">
+<link rel="stylesheet" href="/assets/css/consent.min.css?v=dd5e8cc3">
+<link rel="stylesheet" href="/assets/css/esim-qr.min.css?v=282dd34b">
+<script type="application/ld+json">
+[
+{
+"@context": "https://schema.org",
+"@type": "Article",
+"@id": "https://bricksub.com/guides/esim-activation-code-qr-code/#article",
+"headline": "eSIM 激活码转二维码：只有 LPA 也能扫",
+"description": "只有 eSIM 激活码、没有二维码？粘贴 LPA 字符串就在浏览器里生成可扫的二维码：单条或批量 30 条，可加文字、存 PNG，激活码不上传。",
+"inLanguage": "zh-CN",
+"datePublished": "2026-12-08",
+"dateModified": "2026-12-08",
+"author": {
+"@type": "Person",
+"name": "Rob",
+"url": "https://bricksub.com/about/"
+},
+"publisher": {
+"@type": "Organization",
+"name": "羊毛情报局",
+"url": "https://bricksub.com/",
+"logo": {
+"@type": "ImageObject",
+"url": "https://bricksub.com/assets/favicon-192.png"
+}
+},
+"image": [
+"https://bricksub.com/assets/og-cover.jpg"
+],
+"mainEntityOfPage": {
+"@type": "WebPage",
+"@id": "https://bricksub.com/guides/esim-activation-code-qr-code/"
+},
+"isPartOf": {
+"@type": "WebSite",
+"@id": "https://bricksub.com/#website"
+},
+"articleSection": "全球 eSIM 指南",
+"about": {
+"@type": "Thing",
+"name": "eSIM 激活码转二维码：只有 LPA 也能扫"
+}
+},
+{
+"@context": "https://schema.org",
+"@type": "WebApplication",
+"@id": "https://bricksub.com/guides/esim-activation-code-qr-code/#app",
+"name": "eSIM 激活码转二维码：只有 LPA 也能扫",
+"url": "https://bricksub.com/guides/esim-activation-code-qr-code/",
+"description": "只有 eSIM 激活码、没有二维码？粘贴 LPA 字符串就在浏览器里生成可扫的二维码：单条或批量 30 条，可加文字、存 PNG，激活码不上传。",
+"applicationCategory": "UtilitiesApplication",
+"operatingSystem": "Any (runs in the browser)",
+"browserRequirements": "Requires JavaScript",
+"isAccessibleForFree": true,
+"inLanguage": "zh-CN",
+"isPartOf": {
+"@type": "WebSite",
+"@id": "https://bricksub.com/#website"
+},
+"publisher": {
+"@type": "Organization",
+"name": "羊毛情报局",
+"url": "https://bricksub.com/"
+}
+},
+{
+"@context": "https://schema.org",
+"@type": "FAQPage",
+"@id": "https://bricksub.com/guides/esim-activation-code-qr-code/#faq",
+"inLanguage": "zh-CN",
+"mainEntity": [
+{
+"@type": "Question",
+"name": "LPA 字符串是什么？",
+"acceptedAnswer": {
+"@type": "Answer",
+"text": "eSIM 激活码的文字形式，写法是 LPA:1$SM-DP+ 地址$激活码。商家发的二维码就是这串文字的图片，格式定义在 GSMA SGP.22 规范第 4.1 节。"
+}
+},
+{
+"@type": "Question",
+"name": "SM-DP+ 地址在哪里找？",
+"acceptedAnswer": {
+"@type": "Answer",
+"text": "找卖你套餐的商家，它和激活码在同一条消息里，要么在 LPA 串中间，要么单独一行。没有公开处可以查，它也不是让你访问的网页。"
+}
+},
+{
+"@type": "Question",
+"name": "二维码扫不出来怎么办？",
+"acceptedAnswer": {
+"@type": "Answer",
+"text": "先看亮度和尺寸，再看是不是同一块屏幕在扫。调亮屏幕、把存下来的 PNG 换到另一台设备上扫，iPhone 可以直接长按图片识别；公开测试码也失败，就是手机或网络的问题。"
+}
+},
+{
+"@type": "Question",
+"name": "激活码会被上传吗？",
+"acceptedAnswer": {
+"@type": "Answer",
+"text": "不会。二维码由本站提供的 JavaScript 在你的浏览器里画出来，激活码不离开设备，页面上也没有任何上传接口。"
+}
+},
+{
+"@type": "Question",
+"name": "怎么证明没上传？",
+"acceptedAnswer": {
+"@type": "Answer",
+"text": "代码全开源在 GitHub（github.com/vvotzs/vvotzs.github.io）；生成时可以按 F12 打开浏览器网络面板，点一次「生成二维码」，除了页面自己的静态资源，看不到任何对外请求。纯静态站没有后端，也没有能接收激活码的接口。"
+}
+}
+]
+},
+{
+"@context": "https://schema.org",
+"@type": "BreadcrumbList",
+"@id": "https://bricksub.com/guides/esim-activation-code-qr-code/#breadcrumb",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "首页",
+"item": "https://bricksub.com/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "实操指南",
+"item": "https://bricksub.com/guides/"
+},
+{
+"@type": "ListItem",
+"position": 3,
+"name": "eSIM 激活码转二维码：只有 LPA 也能扫",
+"item": "https://bricksub.com/guides/esim-activation-code-qr-code/"
+}
+]
+}
+]
+</script>
+<script>(function(){var m=/[?&]noga=([01])(?:&|$)/.exec(location.search),v=m?m[1]:"",n=false;try{if(v==="1")localStorage.setItem("noga","1");else if(v==="0")localStorage.removeItem("noga");n=v==="1"||localStorage.getItem("noga")==="1";}catch(e){n=v==="1";}if(n)window.__dhNoGA=1;})();window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}window.__dhConsentDefault=true;gtag("consent","default",{ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied",analytics_storage:"denied",wait_for_update:500});</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6092071115962598" crossorigin="anonymous"></script>
+</head>
+<body class="dp cat gd">
+<svg class="sprite" style="display:none" aria-hidden="true" focusable="false"><symbol id="i-archive" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.3 21 10.5H3L12 3.3Z" fill="currentColor" fill-opacity=".38"/><path d="M5.1 10.5h13.8v9.2a1.5 1.5 0 0 1-1.5 1.5H6.6a1.5 1.5 0 0 1-1.5-1.5v-9.2Z" fill="currentColor" fill-opacity=".12"/><path d="M16.2 6.2h2.3v4.3"/><rect x="10.6" y="15.2" width="2.8" height="6" rx=".9" fill="currentColor" fill-opacity=".55" stroke="none"/></symbol><symbol id="i-chevron" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m2.5 4.5 3.5 3.5 3.5-3.5"/></symbol><symbol id="i-info" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="6.3"/><path d="M8 7.3v4.1"/><path d="M8 4.8v.1"/></symbol><symbol id="i-warn" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2.6 14.2 13H1.8L8 2.6Z"/><path d="M8 6.6v3.1M8 11.6v.1"/></symbol><symbol id="i-esim" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7.3 3.3h6.15l4.35 4.35v12.1a2 2 0 0 1-2 2H7.3a2 2 0 0 1-2-2V5.3a2 2 0 0 1 2-2Z" fill="currentColor" fill-opacity=".14"/><rect x="8.15" y="11.5" width="6.5" height="5.5" rx="1.3" fill="currentColor" fill-opacity=".3" stroke="none"/><path d="M9.4 8.8h2.1"/></symbol><symbol id="i-bank" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5.2" width="19" height="13.6" rx="3.3" fill="currentColor" fill-opacity=".14"/><path d="M2.5 9.5h19" stroke-width="2.2"/><rect x="5.3" y="12.3" width="4.7" height="3.5" rx="1.1" fill="currentColor" fill-opacity=".34" stroke="none"/><path d="M12.6 14h5.6"/></symbol><symbol id="i-send" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 3.5 3.6 10.6c-.9.4-.9 1.6 0 1.9l5.5 2 2 5.5c.4.9 1.6.9 1.9 0l7.1-17.2c.3-.8-.5-1.6-1.3-1.3Z" fill="#FDBA74"/><path d="M9.1 14.5 20.3 4.1" stroke="#FFFFFF" stroke-opacity=".85"/><path d="M11.2 13.9l-2.1 4.6" stroke="#C2410C" stroke-opacity=".55"/></symbol><symbol id="i-ai" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4.7" y="4.7" width="14.6" height="14.6" rx="4.3" fill="currentColor" fill-opacity=".12"/><rect x="4.7" y="4.7" width="14.6" height="14.6" rx="4.3"/><path d="M12 8.35c.5 2.05 1.25 2.8 3.3 3.3-2.05.5-2.8 1.25-3.3 3.3-.5-2.05-1.25-2.8-3.3-3.3 2.05-.5 2.8-1.25 3.3-3.3Z" fill="currentColor" fill-opacity=".5" stroke="none"/><path d="M9.15 2.8v1.9M12 2.8v1.9M14.85 2.8v1.9M9.15 19.3v1.9M12 19.3v1.9M14.85 19.3v1.9" stroke-width="1.5"/><path d="M2.8 9.15h1.9M2.8 12h1.9M2.8 14.85h1.9M19.3 9.15h1.9M19.3 12h1.9M19.3 14.85h1.9" stroke-width="1.5"/></symbol><symbol id="i-rocket" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.8c2.9 2.3 4.5 5.6 4.5 9.1 0 2-.55 3.85-1.6 5.3H9.1c-1.05-1.45-1.6-3.3-1.6-5.3 0-3.5 1.6-6.8 4.5-9.1Z" fill="currentColor" fill-opacity=".16"/><circle cx="12" cy="10.1" r="1.85" fill="currentColor" fill-opacity=".34" stroke="none"/><path d="M9.1 17.2 6.7 19.7c.1-1.8.55-3.15 1.4-4.15"/><path d="M14.9 17.2l2.4 2.5c-.1-1.8-.55-3.15-1.4-4.15"/><path d="M12 20.6c-.85 0-1.5-.7-1.5-1.6h3c0 .9-.65 1.6-1.5 1.6Z" fill="currentColor" fill-opacity=".32" stroke="none"/></symbol><symbol id="i-cloud" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7.4 17.9h9.2a3.5 3.5 0 0 0 .35-6.98A5.35 5.35 0 0 0 7.1 10.25 3.85 3.85 0 0 0 7.4 17.9Z" fill="currentColor" fill-opacity=".16"/></symbol><symbol id="i-software" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.4" y="3.4" width="7.4" height="7.4" rx="2.1" fill="currentColor" fill-opacity=".32" stroke="none"/><rect x="13.2" y="3.4" width="7.4" height="7.4" rx="2.1"/><rect x="3.4" y="13.2" width="7.4" height="7.4" rx="2.1"/><rect x="13.2" y="13.2" width="7.4" height="7.4" rx="2.1" fill="currentColor" fill-opacity=".32" stroke="none"/></symbol><symbol id="i-crypto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.7" fill="currentColor" fill-opacity=".16"/><path d="M10.2 7.7v8.6" stroke-width="1.9"/><path d="M10.2 7.9h3a2 2 0 0 1 0 4h-3" stroke-width="1.8"/><path d="M10.2 11.9h3.3a2.05 2.05 0 0 1 0 4.1h-3.3" stroke-width="1.8"/><path d="M11.4 6.4v1.3M11.4 16.3v1.3" stroke-width="1.6"/></symbol><symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.4" cy="10.4" r="6.7" fill="#F38020" fill-opacity=".18"/><circle cx="10.4" cy="10.4" r="6.7"/><path d="m15.4 15.4 4.7 4.7" stroke-width="2.1"/></symbol></svg>
+<header class="topbar">
+<div class="shell topbar-in">
+<a class="brand" href="/" aria-label="羊毛情报局 首页">
+<img class="brand-mark" src="/assets/favicon-96.png" alt=""
+width="30" height="30" decoding="async">
+<span class="brand-text">
+<span class="brand-name">羊毛情报局</span>
+<span class="brand-sub">全球优惠 · 每日核验</span>
+</span>
+</a>
+</div>
+<div class="top-right"><a class="top-tg" href="https://t.me/+aAqP0DbW_YMxMmNh" target="_blank" rel="noopener noreferrer" aria-label="加入 Telegram 交流群" title="加入 Telegram 交流群"><svg class="top-tg-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><defs><linearGradient id="top-tg-g" x1="12" y1="0" x2="12" y2="24" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#2AABEE"/><stop offset="1" stop-color="#229ED9"/></linearGradient></defs><circle cx="12" cy="12" r="12" fill="url(#top-tg-g)"/><path fill="#FFFFFF" d="M16.906 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg></a><button class="search-btn top-search" id="gf-open" type="button" aria-haspopup="dialog" aria-label="在本文中查找"><span class="sb-q"><svg class="i" aria-hidden="true"><use href="#i-search"/></svg><span class="sb-text">在本文中查找</span></span><kbd>⌘K</kbd></button><a class="top-guides" href="/guides/" aria-label="打开实操指南汇总页：全部常青攻略" title="打开实操指南汇总页：全部常青攻略"><svg class="top-guides-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.1 3.4h8.1l4.1 4.1v13.1H6.1z" fill="#FFFFFF" stroke="#F38020" stroke-width="1.9" stroke-linejoin="round"/><path d="M14.2 3.4v4.1h4.1" fill="#FDE4D0" stroke="#F38020" stroke-width="1.9" stroke-linejoin="round"/><path d="M9.1 12.6h6.1M9.1 16.3h4.2" stroke="#F38020" stroke-width="1.9" stroke-linecap="round"/></svg><span class="top-guides-t">实操指南</span><span class="top-guides-s">指南</span></a></div>
+</header>
+<a class="lang-switch dp-lang" id="lang-switch" href="/en/guides/esim-activation-code-qr-code/" hreflang="en" aria-label="查看这份指南的英文版"><span lang="en">EN</span></a><a class="to-top" href="#top" aria-label="回到顶部"><svg class="i" aria-hidden="true"><use href="#i-rocket"/></svg></a><script>!function(){var t=document.querySelectorAll('.to-top');var f=function(){var c=scrollY;t.forEach(function(x){x.classList.toggle('is-on',c>innerHeight*.8)})};addEventListener('scroll',f,{passive:true});f()}()</script>
+<main id="top">
+<div class="shell dp-wrap">
+<nav class="dp-crumbs" aria-label="面包屑">
+<a href="/">首页</a>
+<span class="dp-sep" aria-hidden="true">/</span>
+<a href="/guides/">实操指南</a>
+<span class="dp-sep" aria-hidden="true">/</span>
+<span class="dp-cur">激活码转二维码</span>
+</nav>
+<header class="gd-head">
+<h1 class="gd-h1">eSIM 激活码转二维码：只有 LPA 也能扫</h1>
+<p class="gd-meta gd-meta-1"><time class="gd-meta-d" datetime="2026-12-08">2026-12-08</time><span class="gd-dot" aria-hidden="true">·</span><span class="gd-meta-k">eSIM 流量</span><span class="gd-dot" aria-hidden="true">·</span><span class="gd-meta-a">编辑:Rob</span></p>
+<p class="gd-lead">手里只有 eSIM 激活码（长这样：LPA:1$地址$激活码），没有二维码，扫不上？把这段字符粘进下面的框，几秒钟就能生成一个能扫的 eSIM 二维码：单条、批量 30 条都行，还能在码下加一行文字，存成图片发出去。本站是纯静态站，没有后端服务器，整个转换在你自己手机里跑：不用注册、不上传，也不依赖网络。</p>
+</header>
+<details class="gd-toc has-x" id="gd-toc"><summary class="gd-toc-k"><span>本文目录</span><span class="gd-toc-n gd-toc-nd">10 节</span><span class="gd-toc-n gd-toc-nm">6 节</span></summary><nav aria-label="本页目录"><ol><li><a href="#sec-s1">先把激活码变成二维码</a></li><li><a href="#sec-s2">没有二维码只有激活码怎么办</a></li><li><a href="#sec-s3">SM-DP+ 地址和激活码在哪里看</a></li><li><a href="#sec-s4">二维码扫不出来怎么排查</a></li><li><a href="#sec-s5">批量转换：一次贴进来 30 条</a></li><li><a href="#sec-s6">普通模式：任意文字或链接也能转</a></li><li class="gd-toc-x"><a href="#sec-faq">常见问题</a></li><li class="gd-toc-x"><a href="#sec-caution">提醒与待核实</a></li><li class="gd-toc-x"><a href="#sec-sources">来源与参考</a></li><li class="gd-toc-x"><a href="#sec-related">站内相关</a></li></ol></nav></details><script>(function(){var d=document.getElementById('gd-toc');if(d&&window.matchMedia&&matchMedia('(min-width: 769px)').matches)d.open=true;})();</script>
+<section class="gd-sec" id="sec-s1"><h2 class="gd-h2">先把激活码变成二维码</h2><p class="gd-p">粘贴完整的 LPA 字符串，或者分开填 SM-DP+ 地址和激活码，点一下「生成二维码」。要装 eSIM 的是同一台手机，就长按生成的图片识别；另一台设备扫屏幕上的码也行。</p><div class="esimqr" data-esimqr data-mode="full" data-lang="zh" data-max="30" data-cols="3" data-dark="#9A4A10" data-accent="#F38020" data-bg="#FFF1E6" data-default="" style="--eq-cols:3;--eq-dark:#9A4A10;--eq-accent:#F38020;--eq-bg:#FFF1E6"><div class="esimqr-modes" role="group" aria-label="选择模式"><button type="button" class="esimqr-mode is-on" data-emode="esim" aria-pressed="true">eSIM 模式</button><button type="button" class="esimqr-mode" data-emode="plain" aria-pressed="false">普通模式</button></div><div class="esimqr-tabs" role="tablist"><button type="button" class="esimqr-tab is-on" data-tab="single" role="tab" aria-selected="true">单条生成</button><button type="button" class="esimqr-tab" data-tab="batch" role="tab" aria-selected="false">批量生成 · 30</button></div><p class="esimqr-priv"><b>本地处理：二维码由页面里的 JavaScript 现场画出来，输入的内容不会发到任何服务器。</b> <span>代码开源在 GitHub，可以自己核对；也能按 F12 打开网络面板看：生成过程中一条对外请求都没有。</span></p><div class="esimqr-pane" data-pane="single"><div class="esimqr-paste"><button type="button" class="esimqr-btn ghost" data-act="paste">从剪贴板粘贴</button><span class="esimqr-paste-tip">手机上先复制商家发来的激活码，点这里直接贴进来。</span></div><div class="esimqr-single-body"><div><div class="esimqr-fields" data-group="esim"><label class="esimqr-field"><span>SM-DP+ 地址</span><input class="esimqr-input" type="text" data-f="addr" placeholder="dp.esimdigi.com" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"></label><label class="esimqr-field"><span>激活码 Activation Code</span><input class="esimqr-input" type="text" data-f="code" placeholder="029LV-4THJ9-RFA21-D927R" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"></label><label class="esimqr-field is-wide"><span>或直接粘贴完整 LPA 字符串</span><input class="esimqr-input" type="text" data-f="lpa" placeholder="LPA:1$dp.esimdigi.com$029LV-4THJ9-RFA21-D927R" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"></label></div><div class="esimqr-fields" data-group="plain" hidden><label class="esimqr-field is-wide"><span>任意文字或链接（网址、文本、Wi-Fi 信息都行）</span><textarea data-f="text" rows="4" placeholder="https://bricksub.com/ 或任意一段文字" spellcheck="false"></textarea></label></div><div class="esimqr-fields"><label class="esimqr-field is-wide"><span>卡片底部文字（可选，最多 40 字）</span><input class="esimqr-input" type="text" data-f="caption" placeholder="例如：日本 3GB · 7 天" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"></label></div><div class="esimqr-actions"><button type="button" class="esimqr-btn" data-act="single-go">生成二维码</button></div><p class="esimqr-msg" data-msg="single" role="status" aria-live="polite"></p></div><div class="esimqr-out" data-out hidden><div class="esimqr-card"><canvas data-canvas width="600" height="680" role="img" aria-label="eSIM 激活码生成的二维码"></canvas></div><div class="esimqr-actions"><button type="button" class="esimqr-btn" data-act="single-dl">保存图片</button><button type="button" class="esimqr-btn ghost" data-act="single-copy">复制 LPA 串</button><button type="button" class="esimqr-btn ghost" data-act="single-share">分享</button></div></div></div></div><div class="esimqr-pane" data-pane="batch" hidden><label class="esimqr-field is-wide"><span>把商家发来的文字整段贴进来</span><textarea data-f="bulk" rows="7" placeholder="聊天记录、邮件、十几条混排都行，例如：
+LPA:1$dp.esimdigi.com$029LV-4THJ9-RFA21-D927R
+LPA:1$dp.esimdigi.com$1FO5R-S0XU7-UA25V-4FZ8V" spellcheck="false"></textarea></label><div class="esimqr-actions"><button type="button" class="esimqr-btn" data-act="parse">识别激活码</button></div><p class="esimqr-msg" data-msg="batch" role="status" aria-live="polite"></p><p class="esimqr-hint" data-count-tip>识别出来的清单可以直接改：地址、激活码、文字都能动；删掉不要的行再生成。（<span data-count></span>）</p><ol class="esimqr-list" data-list></ol><div class="esimqr-actions"><button type="button" class="esimqr-btn" data-act="batch-go">生成二维码</button><button type="button" class="esimqr-btn ghost" data-act="zip" hidden>全部下载 ZIP</button></div><div class="esimqr-grid" data-grid></div></div><div class="esimqr-hist" data-hist><b>上次生成的码（只存在这台设备上）</b><p class="esimqr-hist-empty" data-hist-empty>还没有记录。生成过的码会留在本机，下次打开可以直接重新保存。</p><ul class="esimqr-hist-list" data-hist-list></ul></div><p class="esimqr-keep">觉得好用？把本页加入收藏（电脑 Ctrl+D，手机「分享 → 添加到主屏幕」），下次直接打开就能用。</p><div class="esimqr-big" data-big hidden><div class="esimqr-big-in"><button type="button" class="esimqr-big-x" data-act="big-close" aria-label="关闭">×</button><canvas width="600" height="680"></canvas><div class="esimqr-actions"><button type="button" class="esimqr-btn" data-act="big-dl">保存图片</button><button type="button" class="esimqr-btn ghost" data-act="big-copy">复制 LPA 串</button></div></div></div></div></section><section class="gd-sec" id="sec-s2"><h2 class="gd-h2">没有二维码只有激活码怎么办</h2><p class="gd-p">eSIM 激活码本来就是一段文字，二维码只是这段文字的图片。三条路走通就行。</p><ul class="gd-points"><li><b>先认清码本身</b>商家多半发的是 LPA:1$dp.esimdigi.com$029LV-4THJ9-RFA21-D927R 这种形态：中间的 dp.esimdigi.com 是 SM-DP+ 地址，最后一段是激活码。</li><li><b>要么整串粘，要么拆开填</b>这个工具两个入口都能用——一整串 LPA 贴进一个框，或者把地址和激活码分两栏填，照着商家的原文抄不会错。</li><li><b>拿到码再去装</b>iPhone 在浏览器里长按二维码图片，轻点「添加 eSIM」；三星是 Settings &gt; Connections &gt; SIM manager &gt; Add eSIM。两边也都能手动输入地址和激活码。</li></ul></section><section class="gd-sec" id="sec-s3"><h2 class="gd-h2">SM-DP+ 地址和激活码在哪里看</h2><p class="gd-p">这两样都来自卖你套餐的那个人，没有公开查询处。要分清的是哪一段是哪一段。</p><ul class="gd-points"><li><b>开头的 LPA:1$</b>表示这是一串 SGP.22 格式的激活码；规范第 4.1 节写的是 1$SM-DP+ 地址$匹配 ID，做成二维码时前面加 LPA:。</li><li><b>中间那段</b>SM-DP+ 地址，形如 dp.esimdigi.com、rsp.truphone.com 的主机名。它是一台服务器，不是让你打开的网页。</li><li><b>最后那段</b>匹配 ID，也就是真正的激活码，通常是大写字母、数字和连字符。</li><li><b>只收到一段码时</b>记得跟商家要 SM-DP+ 地址；少了地址，光有码拼不出能用的二维码。</li></ul></section><section class="gd-sec" id="sec-s4"><h2 class="gd-h2">二维码扫不出来怎么排查</h2><p class="gd-p">多数时候不是码坏了，是屏幕和光线的问题。按这个顺序来。</p><ul class="gd-points"><li><b>亮度和大小</b>把屏幕调亮、把图片放大；拍一张灰蒙蒙的屏幕照片，扫描器常常读不出来。</li><li><b>同一台手机</b>相机扫不到自己的屏幕。iPhone 长按图片识别，或者直接手动输入地址和激活码。</li><li><b>换个屏幕扫</b>把生成的 PNG 存下来，发到要装 eSIM 的那台设备上再扫，或在支持相册识别的机型上从相册打开。</li><li><b>再怀疑码</b>拿一张公开的测试码也装不上，问题就在手机、网络或网络锁，不在这个二维码。</li><li><b>装上之后别再删</b>删掉的 eSIM 通常要找商家重发，别拿删除当排障步骤。</li></ul></section><section class="gd-sec" id="sec-s5"><h2 class="gd-h2">批量转换：一次贴进来 30 条</h2><p class="gd-p">商家和 Telegram 群常常一口气发几十条码，中间夹着表情序号和一堆说明文字。批量模式负责把码挑出来，按网格出图。</p><ol class="gd-steps"><li class="gd-step"><span class="gd-step-n" aria-hidden="true">1</span><span class="gd-step-t">把整段消息原样复制，表情和中文都带上，粘进「批量生成」标签页的输入框。</span></li><li class="gd-step"><span class="gd-step-n" aria-hidden="true">2</span><span class="gd-step-t">点「识别激活码」：先找完整的 LPA 串，再找「地址 + 附近的激活码」，最后找长的裸激活码。</span></li><li class="gd-step"><span class="gd-step-n" aria-hidden="true">3</span><span class="gd-step-t">看一眼清单：地址、激活码、文字都能改，用不上的行直接删掉；行号就是卡片的编号（QR_01、QR_02…）。</span></li><li class="gd-step"><span class="gd-step-n" aria-hidden="true">4</span><span class="gd-step-t">点「生成二维码」：最多按本页设置的上限生成（现在是 30 条），3 列网格排列，每张都带 QR_01 这样的编号，方便对着原文核对；每张都能「存图」或「复制」。</span></li><li class="gd-step"><span class="gd-step-n" aria-hidden="true">5</span><span class="gd-step-t">需要全拿就走「全部下载 ZIP」：包里的 PNG 按 QR_01.png、QR_02.png 命名，另附一份文本清单。</span></li></ol></section><section class="gd-sec" id="sec-s6"><h2 class="gd-h2">普通模式：任意文字或链接也能转</h2><p class="gd-p">工具顶部的模式切换里还有一个「普通模式」：不认激活码，贴什么就转什么，同一个二维码样式、同一套下载。</p><ul class="gd-points"><li><b>单条</b>网址、一段说明、Wi-Fi 账号密码，贴进去直接出码。</li><li><b>批量</b>一行一条，空行自动跳过；同样最多 30 条、同样 3 列网格、同样按 QR_01 起编号。</li><li><b>切回 eSIM 模式</b>再点一下顶部的「eSIM 模式」，地址和激活码两栏就回来了。</li></ul></section><section class="gd-sec" id="sec-faq"><h2 class="gd-h2">常见问题</h2><dl class="gd-answers"><div class="gd-ans"><dt>LPA 字符串是什么？</dt><dd>eSIM 激活码的文字形式，写法是 LPA:1$SM-DP+ 地址$激活码。商家发的二维码就是这串文字的图片，格式定义在 GSMA SGP.22 规范第 4.1 节。</dd></div><div class="gd-ans"><dt>SM-DP+ 地址在哪里找？</dt><dd>找卖你套餐的商家，它和激活码在同一条消息里，要么在 LPA 串中间，要么单独一行。没有公开处可以查，它也不是让你访问的网页。</dd></div><div class="gd-ans"><dt>二维码扫不出来怎么办？</dt><dd>先看亮度和尺寸，再看是不是同一块屏幕在扫。调亮屏幕、把存下来的 PNG 换到另一台设备上扫，iPhone 可以直接长按图片识别；公开测试码也失败，就是手机或网络的问题。</dd></div><div class="gd-ans"><dt>激活码会被上传吗？</dt><dd>不会。二维码由本站提供的 JavaScript 在你的浏览器里画出来，激活码不离开设备，页面上也没有任何上传接口。</dd></div><div class="gd-ans"><dt>怎么证明没上传？</dt><dd>代码全开源在 GitHub（github.com/vvotzs/vvotzs.github.io）；生成时可以按 F12 打开浏览器网络面板，点一次「生成二维码」，除了页面自己的静态资源，看不到任何对外请求。纯静态站没有后端，也没有能接收激活码的接口。</dd></div></dl></section><section class="gd-sec" id="sec-caution"><h2 class="gd-h2">提醒与待核实</h2><ul class="gd-points"><li><b>一张码只对一次安装</b>激活码是按一台设备、一次安装发的。重新生成二维码不会变出新流量，套餐已经装上了再扫一次，多半被服务器拒绝。</li><li><b>群里转发的码</b>公开群里流出的码可能已经被用掉、被商家作废，或者限制地区。二维码扫得出来，SM-DP+ 那边照样可能拒绝。</li><li><b>码的样子</b>这里画的是圆角模块加站点配色的码，少数老旧扫描器只认黑白方块；某个 App 读不出时换一个，或改用手动输入。</li><li><b>待核实</b>某些机型能否直接从相册识别二维码、从截图里添加 eSIM，官方帮助页没有统一说法；Apple 与三星写明的是长按识别和手动输入。</li></ul></section><section class="gd-sec gd-appx" id="sec-sources"><h2 class="gd-h2">来源与参考</h2><ul class="gd-links gd-refs"><li><a class="gd-link-t" href="https://www.gsma.com/solutions-and-impact/technologies/esim/gsma_resources/sgp-22-technical-specification-v2-6-1" target="_blank" rel="noopener noreferrer">SGP.22 RSP Technical Specification v2.6.1</a><span class="gd-link-d">激活码格式第 4.1 节：`1$SM-DP+ 地址$匹配 ID`，二维码里前面加 `LPA:`。</span></li><li><a class="gd-link-t" href="https://support.apple.com/zh-cn/118669" target="_blank" rel="noopener noreferrer">在 iPhone 上设置 eSIM</a><span class="gd-link-d">iOS 17.4 起长按邮件或浏览器里的二维码，以及手动输入详细信息的路径。</span></li><li><a class="gd-link-t" href="https://www.samsung.com/sg/support/mobile-devices/galaxy-esim-and-supported-network-carriers/" target="_blank" rel="noopener noreferrer">Galaxy eSIM and supported network carriers</a><span class="gd-link-d">扫码与手动输入激活码的路径。</span></li><li><a class="gd-link-t" href="https://github.com/kazuhikoarase/qrcode-generator" target="_blank" rel="noopener noreferrer">QR Code Generator for JavaScript</a><span class="gd-link-d">本页本地打包的 MIT 许可二维码库，只用来生成二维码矩阵。</span></li><li><a class="gd-link-t" href="https://github.com/vvotzs/vvotzs.github.io" target="_blank" rel="noopener noreferrer">本站源码</a><span class="gd-link-d">纯静态站的全部代码（含这个工具的 esim-qr.js），可自行核对生成过程与零请求。</span></li></ul><p class="gd-src-note">激活码格式按 GSMA SGP.22 v2.6.1 第 4.1 节核对，手动输入与扫码路径按 Apple、三星官方帮助页，2026-12-08 读取；工具本身在浏览器本地运行，不上传任何激活码。</p></section><section class="gd-sec gd-appx" id="sec-related"><h2 class="gd-h2">站内相关</h2><p class="gd-p">装之前先确认手机支持 eSIM；码本来能用、装上却连不上数据，就去排错那两篇。</p><ul class="gd-links gd-cards"><li><a class="gd-link-card is-key" href="/d/redbull-mobile-free-esim/"><span class="gd-link-b"><span class="gd-link-t">Red Bull MOBILE 免费 eSIM</span></span><svg class="i gd-link-i" aria-hidden="true"><use href="#i-chevron"/></svg></a></li><li><a class="gd-link-card is-key" href="/d/codsim-checkin-free-esim/"><span class="gd-link-b"><span class="gd-link-t">CodSIM 签到免费 eSIM</span></span><svg class="i gd-link-i" aria-hidden="true"><use href="#i-chevron"/></svg></a></li><li><a class="gd-link-card is-mini" href="/guides/esim-compatible-phones-devices-list/"><span class="gd-link-b"><span class="gd-link-t">2026 支持 eSIM 的手机与设备清单</span></span><svg class="i gd-link-i" aria-hidden="true"><use href="#i-chevron"/></svg></a></li><li><a class="gd-link-card is-mini" href="/guides/free-test-esim-qr-codes/"><span class="gd-link-b"><span class="gd-link-t">公开的 eSIM 测试二维码</span></span><svg class="i gd-link-i" aria-hidden="true"><use href="#i-chevron"/></svg></a></li></ul></section>
+<div class="gd-end">
+<nav class="gd-cta" aria-label="分类目录">
+<a class="gd-cta-main" href="/category/esim/">看全部eSIM优惠<span class="cta-arr" aria-hidden="true">→</span></a>
+</nav>
+</div>
+</div>
+</main>
+<footer>
+<div class="shell foot-line">
+<span class="foot-brand">羊毛情报局©2026</span>
+<span class="foot-legal" aria-label="站点信息页面"><a href="/about/">关于</a><span class="foot-legal-sep" aria-hidden="true">·</span><a href="/privacy/">隐私</a><span class="foot-legal-sep" aria-hidden="true">·</span><a href="/disclosure/">披露</a><span class="foot-legal-sep" aria-hidden="true">·</span><button class="foot-cookie" type="button" data-consent-open aria-label="打开 Cookie 设置，管理统计与广告同意">Cookie 设置</button></span>
+<span class="foot-icp"><a href="https://icp.gov.moe/?keyword=20260970" target="_blank" rel="noopener noreferrer">萌ICP备20260970号</a></span>
+</div>
+</footer>
+<script>window.__favFallback=function(i){i.style.display='none';var f=i.nextElementSibling;if(f&&f.classList.contains('fav-fallback'))f.style.display='grid';};</script>
+<script src="/assets/js/consent.min.js?v=ebeb0052" defer></script>
+<script src="/assets/js/qrcode.min.js?v=00a4451e" defer></script>
+<script src="/assets/js/esim-qr.min.js?v=4cc105b7" defer></script>
+<div class="gf-bar" id="gf-bar" role="search" hidden>
+<div class="shell gf-in">
+<div class="input-wrap"><svg class="i" aria-hidden="true"><use href="#i-search"/></svg><input id="gf-q" type="search" placeholder="在本文中查找" aria-label="在本文中查找" autocomplete="off" spellcheck="false" enterkeyhint="next"></div>
+<span class="gf-n" id="gf-n" aria-live="polite">0/0</span>
+<button class="gf-b" type="button" id="gf-prev" aria-label="上一个"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg></button>
+<button class="gf-b" type="button" id="gf-next" aria-label="下一个"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+<button class="gf-b gf-x" type="button" id="gf-close" aria-label="关闭">✕</button>
+</div>
+</div>
+<script>
+(function(){
+var bar=document.getElementById('gf-bar'),q=document.getElementById('gf-q'),out=document.getElementById('gf-n'),
+root=document.querySelector('main'),hits=[],cur=-1,tm=null;
+function clear(){
+hits.forEach(function(m){var p=m.parentNode;if(!p)return;p.replaceChild(document.createTextNode(m.textContent),m);p.normalize();});
+hits=[];cur=-1;out.textContent='0/0';
+}
+function run(){
+clear();var w=q.value.trim().toLowerCase();if(!w)return;
+var tw=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:function(n){
+var p=n.parentNode;if(!p||/^(SCRIPT|STYLE|NOSCRIPT|TEXTAREA|INPUT)$/.test(p.nodeName))return 2;
+return n.nodeValue.toLowerCase().indexOf(w)<0?2:1;}}),ns=[],n;
+while((n=tw.nextNode()))ns.push(n);
+ns.forEach(function(node){
+var t=node.nodeValue,lt=t.toLowerCase(),i=0,j,f=document.createDocumentFragment();
+while((j=lt.indexOf(w,i))>=0){
+if(j>i)f.appendChild(document.createTextNode(t.slice(i,j)));
+var m=document.createElement('mark');m.className='gf-hit';m.textContent=t.slice(j,j+w.length);f.appendChild(m);hits.push(m);i=j+w.length;
+}
+if(i<t.length)f.appendChild(document.createTextNode(t.slice(i)));
+node.parentNode.replaceChild(f,node);
+});
+if(hits.length)go(0);else out.textContent='0/0';
+}
+function go(k){
+if(!hits.length)return;
+if(cur>=0&&hits[cur])hits[cur].classList.remove('is-cur');
+cur=(k+hits.length)%hits.length;var m=hits[cur];m.classList.add('is-cur');
+for(var d=m.parentNode;d&&d!==root;d=d.parentNode)if(d.nodeName==='DETAILS')d.open=true;
+out.textContent=(cur+1)+'/'+hits.length;
+m.scrollIntoView({block:'center',behavior:'smooth'});
+}
+function open(){bar.hidden=false;document.body.classList.add('gf-on');setTimeout(function(){q.focus();q.select();},30);}
+function close(){clear();q.value='';bar.hidden=true;document.body.classList.remove('gf-on');}
+document.getElementById('gf-open').addEventListener('click',function(){bar.hidden?open():close();});
+document.getElementById('gf-close').addEventListener('click',close);
+document.getElementById('gf-prev').addEventListener('click',function(){go(cur-1);});
+document.getElementById('gf-next').addEventListener('click',function(){go(cur+1);});
+q.addEventListener('input',function(){clearTimeout(tm);tm=setTimeout(run,180);});
+q.addEventListener('keydown',function(ev){
+if(ev.key==='Enter'){ev.preventDefault();if(cur<0)run();else go(ev.shiftKey?cur-1:cur+1);}
+else if(ev.key==='Escape'){close();}
+});
+document.addEventListener('keydown',function(ev){
+if((ev.metaKey||ev.ctrlKey)&&ev.key.toLowerCase()==='f'&&bar.hidden){ev.preventDefault();open();}
+else if(ev.key==='Escape'&&!bar.hidden)close();
+});
+})();
+</script>
+</body>
+</html>

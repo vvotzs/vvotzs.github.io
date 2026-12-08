@@ -43,6 +43,18 @@ CAT_EN = {"ai": "AI tools", "cloud": "Cloud", "esim": "eSIM", "bank": "Banking",
 SLUG_RE = re.compile(r"^[a-z0-9][a-z0-9-]{1,79}$")
 LINK_RE = re.compile(r"\[([^\]]+)\]\(([^)\s]+)\)")
 IMG_RE = re.compile(r"^!\[([^\]]*)\]\(<?([^)\s>]+)>?(?:\s+\"[^\"]*\")?\)$")  # Pages CMS 可能带 "标题"
+# 工具块标记：「tool: esim-qr」单独一行（2026-12-08）。正文里不写 HTML / JS，
+# 结构、样式、脚本都在 build_site.esim_qr_html；参数由 frontmatter 的 tool_* 字段注入。
+TOOL_LINE_RE = re.compile(r"^tool\s*[:：]\s*([a-z0-9-]+)$", re.I)
+TOOL_CFG_DEFAULT = {
+    "batch_limit": 30,
+    "grid_columns": 3,
+    "qr_dark": "#9A4A10",
+    "qr_accent": "#F38020",
+    "qr_bg": "#FFF1E6",
+    "default_text": "",
+}
+TOOL_CFG_LIMITS = {"batch_limit": (1, 30), "grid_columns": (1, 6)}
 
 
 # ------------------------------------------------------------------ front matter
@@ -238,6 +250,14 @@ def _blocks(lines: list[str], pair, deal_ids: set[str], en: bool = False) -> lis
                     parsed.append({"b": pair(""), "text": pair(_plain(it))})
             out.append({"t": "list", "items": parsed})
             continue
+        # 工具块（2026-12-08）：「tool: esim-qr」单独一行。正文里只留这一行标记，
+        # 结构 / JS / 样式都在构建层（build_site.esim_qr_html），所以这篇指南在 Pages CMS
+        # 里仍是一篇普通文章，手机上只改标题、正文与 FAQ，参数走 frontmatter。
+        tm = TOOL_LINE_RE.match(s)
+        if tm:
+            out.append({"t": "tool", "tool": tm.group(1).lower()})
+            i += 1
+            continue
         if re.match(r"^\d+[.)、]\s*", s):
             steps = []
             while i < n and re.match(r"^\s*\d+[.)、]\s*", lines[i]):
@@ -296,7 +316,8 @@ def _strip_tail(item: str) -> str:
 
 
 def _starts_block(s: str) -> bool:
-    return bool(IMG_RE.match(s) or re.match(r"^([-*+]\s+|\d+[.)、]\s*|>|#)", s))
+    return bool(IMG_RE.match(s) or TOOL_LINE_RE.match(s)
+                or re.match(r"^([-*+]\s+|\d+[.)、]\s*|>|#)", s))
 
 
 def _sections(body: str) -> tuple[str, list[tuple[str, list[str]]]]:
@@ -386,6 +407,41 @@ def _answerize(blocks: list[dict]) -> list[dict]:
             b = {"t": "answer", "rows": [{"k": it["b"], "v": it["text"]} for it in b["items"]]}
         out.append(b)
     return out
+
+
+def _tool_cfg(meta: dict, where: str) -> dict:
+    """指南里的工具参数（Pages CMS 表单字段）：缺省用默认值，非法值回退默认并打 warning。
+
+    站长的要求（2026-12-08）：工具参数要能在 CMS 里改——批量上限、网格列数、二维码三色、
+    默认底注文字。这里只做「读 + 校验 + 回退」，注入由 build_site.esim_qr_html 负责。
+    """
+    cfg = dict(TOOL_CFG_DEFAULT)
+    for key, (lo, hi) in TOOL_CFG_LIMITS.items():
+        raw = meta.get(key)
+        if raw in (None, ""):
+            continue
+        try:
+            v = int(str(raw).strip())
+        except (TypeError, ValueError):
+            print(f"  ! {where}：{key}「{raw}」不是整数，回退默认 {TOOL_CFG_DEFAULT[key]}", file=sys.stderr)
+            continue
+        if not lo <= v <= hi:
+            print(f"  ! {where}：{key}={v} 不在 {lo}–{hi} 之间，回退默认 {TOOL_CFG_DEFAULT[key]}", file=sys.stderr)
+            continue
+        cfg[key] = v
+    for key in ("qr_dark", "qr_accent", "qr_bg"):
+        raw = str(meta.get(key) or "").strip()
+        if not raw:
+            continue
+        if re.fullmatch(r"#[0-9a-fA-F]{6}", raw):
+            cfg[key] = raw.upper()
+        else:
+            print(f"  ! {where}：{key}「{raw}」不是 #RRGGBB，回退默认 {TOOL_CFG_DEFAULT[key]}", file=sys.stderr)
+    txt = str(meta.get("default_text") or "").strip()
+    if len(txt) > 40:
+        print(f"  ! {where}：default_text 超过 40 字，已截断", file=sys.stderr)
+    cfg["default_text"] = txt[:40]
+    return cfg
 
 
 # ------------------------------------------------------------------ 一篇 → 指南数据
@@ -558,6 +614,12 @@ def load_one(path: Path, deals: dict[str, dict]) -> dict | None:
         by_key[sec["key"]] = sec
         merged.append(sec)
     sections = merged
+    # 工具块（tool: esim-qr）：参数来自 frontmatter，统一挂到块上，渲染时直接用
+    tool_cfg = _tool_cfg(meta, f"content/guides/{path.name}")
+    for sec in sections:
+        for b in sec["blocks"]:
+            if b["t"] == "tool":
+                b["cfg"] = tool_cfg
     if deal_id:
         d = deals[deal_id]
         link = {"t": "links", "items": [{
@@ -643,6 +705,7 @@ def load_one(path: Path, deals: dict[str, dict]) -> dict | None:
         # 分享封面（2026-12-08）：中英各自一张，不互相顶替；没传由 build_site 回退默认封面
         "cover": P(_s(meta.get("cover")), _s(meta.get("cover_en"))),
         "_rel_guides": rel_guides,
+        "tool_cfg": tool_cfg,
         "show_in": _cat_list(meta.get("show_in_categories"), path, "还放进哪些分类页"),
         "always_in": _cat_list(meta.get("all_deals_in"), path, "这些分类的详情页全挂本文"),
     }

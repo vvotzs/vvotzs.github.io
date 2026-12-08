@@ -812,6 +812,31 @@ content:
         type: rich-text
         options:
           media: true
+      # >>> esim-qr 工具参数（2026-12-08）：正文里写一行 `tool: esim-qr` 就会渲染工具块，
+      # 下面这些参数由构建注入页面；不填用默认值，填错（超范围 / 不是 #RRGGBB）回退默认并在构建日志告警。
+      - name: batch_limit
+        label: 工具 · 批量上限（一次最多生成几张二维码，1–30；默认 30）
+        type: number
+        default: 30
+      - name: grid_columns
+        label: 工具 · 批量网格列数（1–6；默认 3，手机也是这个列数）
+        type: number
+        default: 3
+      - name: qr_dark
+        label: 工具 · 二维码模块颜色（#RRGGBB；默认 #9A4A10）
+        type: string
+        default: "#9A4A10"
+      - name: qr_accent
+        label: 工具 · 定位角颜色（#RRGGBB；默认 #F38020）
+        type: string
+        default: "#F38020"
+      - name: qr_bg
+        label: 工具 · 二维码底色（#RRGGBB；默认 #FFF1E6）
+        type: string
+        default: "#FFF1E6"
+      - name: default_text
+        label: 工具 · 卡片默认底部文字（最多 40 字；不填就空着，用户自己写）
+        type: string
       - name: title_en
         label: "EN · Title (H1 + search title, under 60 chars; fill Title and Body to publish the English page)"
         type: string

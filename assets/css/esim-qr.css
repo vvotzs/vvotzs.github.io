@@ -1,0 +1,471 @@
+/* eSIM 激活码 / LPA → 二维码：工具块样式（2026-12-08）
+ *
+ * 只给「这篇指南的工具块」和「eSIM 详情页内嵌紧凑版」用，单独一个文件，
+ * 不并进 style.css / detail.min.css——那两个文件全站引用，动一个字节就会让全部页面的
+ * ?v= 缓存键变化（站长要的 diff 口径：除本指南与 eSIM 详情页外逐字节一致）。
+ * 配色一律取站点变量：品牌橙 --accent、深棕橙 --accent-text、米白 --paper / --bg。
+ */
+
+.esimqr{
+  --eq-dark: #9A4A10;
+  --eq-accent: #F38020;
+  --eq-bg: #FFF1E6;
+  --eq-cols: 3;
+  margin: 18px 0 8px;
+  color: var(--ink);
+  min-width: 0;
+}
+.esimqr *{ box-sizing: border-box; min-width: 0; }
+.esimqr [hidden]{ display: none !important; }
+
+/* 模式切换：分段控件（eSIM 模式 / 普通模式），默认高亮 eSIM */
+.esimqr-modes{
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  margin-bottom: 8px;
+  border: 1px solid var(--line-2, #E3D4C4);
+  border-radius: 12px;
+  background: var(--paper, #FFFDFB);
+}
+.esimqr-mode{
+  flex: 1 1 0;
+  min-height: 38px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--ink-2, #6E6259);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.esimqr-mode.is-on{ background: var(--accent-soft, #FFEAD9); color: var(--accent-text, #9A4A10); }
+.esimqr-mode:focus-visible{ outline: 2px solid var(--focus-ring, #9A4A10); outline-offset: 2px; }
+
+/* 「本地处理、不上传」：放在输入区旁边，不藏到页脚 */
+.esimqr-priv{
+  margin: 0 0 12px;
+  padding: 10px 12px;
+  border-left: 3px solid var(--accent, #F38020);
+  border-radius: 3px 10px 10px 3px;
+  background: var(--accent-soft, #FFEAD9);
+  font-size: 12.5px;
+  line-height: 1.65;
+  color: var(--ink-2, #6E6259);
+}
+.esimqr-priv b{ display: block; color: var(--accent-text, #9A4A10); }
+
+/* 标签页：单条 / 批量 */
+.esimqr-tabs{
+  display: flex;
+  gap: 6px;
+  padding: 5px;
+  background: var(--panel-2, #FDF8F2);
+  border: 1px solid var(--line, #EFE4D8);
+  border-radius: 999px;
+  margin-bottom: 12px;
+}
+.esimqr-tab{
+  flex: 1 1 0;
+  min-height: 44px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink-2, #6E6259);
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background .15s ease, color .15s ease;
+}
+.esimqr-tab.is-on{
+  background: var(--paper, #FFFDFB);
+  color: var(--accent-text, #9A4A10);
+  box-shadow: var(--shadow-1, 0 1px 2px rgba(28,25,23,.04));
+}
+.esimqr-tab:focus-visible{ outline: 2px solid var(--focus-ring, #9A4A10); outline-offset: 2px; }
+
+/* 表单 */
+.esimqr-fields{ display: grid; gap: 10px; }
+.esimqr-field{ display: block; }
+.esimqr-field span{
+  display: block;
+  margin: 0 0 5px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink-2, #6E6259);
+}
+.esimqr-field small{ font-weight: 400; color: var(--ink-4, #7A6C5E); }
+.esimqr-input,
+.esimqr-row-f,
+.esimqr textarea{
+  width: 100%;
+  min-height: 48px;
+  padding: 11px 13px;
+  border: 1px solid var(--line-2, #E3D4C4);
+  border-radius: var(--r-sm, 10px);
+  background: var(--paper, #FFFDFB);
+  color: var(--ink, #29231F);
+  font-family: var(--mono, ui-monospace, Menlo, Consolas, monospace);
+  font-size: 16px;      /* 16px：iOS 聚焦时不自动放大 */
+  line-height: 1.35;
+  -webkit-appearance: none;
+  appearance: none;
+}
+.esimqr-input:focus,
+.esimqr-row-f:focus,
+.esimqr textarea:focus{
+  outline: none;
+  border-color: var(--focus-ring, #9A4A10);
+  box-shadow: 0 0 0 3px rgba(154,74,16,.12);
+}
+.esimqr textarea{
+  min-height: 148px;
+  resize: vertical;
+  font-size: 14.5px;
+  line-height: 1.55;
+}
+.esimqr-hint{
+  margin: 9px 0 0;
+  font-size: 12.5px;
+  line-height: 1.65;
+  color: var(--ink-4, #7A6C5E);
+}
+.esimqr-hint code{
+  padding: 1px 5px;
+  border-radius: 6px;
+  background: var(--accent-soft, #FFEAD9);
+  color: var(--accent-text, #9A4A10);
+  font-size: 12px;
+  word-break: break-all;
+}
+
+/* 按钮 */
+.esimqr-actions{ display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.esimqr-btn{
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 48px;
+  padding: 0 18px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: var(--accent-strong, #9A4A10);
+  color: #FFFDFB;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.esimqr-btn:hover{ filter: brightness(1.06); }
+.esimqr-btn.ghost{
+  background: var(--paper, #FFFDFB);
+  border-color: var(--line-2, #E3D4C4);
+  color: var(--ink-2, #6E6259);
+}
+.esimqr-btn.ghost:hover{ border-color: #DED5C6; color: var(--ink, #29231F); }
+.esimqr-btn.small{ min-height: 38px; padding: 0 12px; font-size: 12.5px; }
+.esimqr-btn:focus-visible{ outline: 2px solid var(--focus-ring, #9A4A10); outline-offset: 2px; }
+.esimqr-link{
+  display: inline-flex;
+  align-items: center;
+  min-height: 42px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--accent-text, #9A4A10);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+}
+.esimqr-link:hover{ border-bottom-color: currentColor; }
+
+/* 剪贴板按钮：手机上是主入口，单独一行、左对齐 */
+.esimqr-paste{
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin: 0 0 12px;
+}
+.esimqr-paste .esimqr-btn{ flex: 1 1 auto; min-width: 168px; }
+.esimqr-paste-tip{
+  flex: 2 1 220px;
+  font-size: 12px;
+  line-height: 1.55;
+  color: var(--ink-4, #7A6C5E);
+}
+
+/* 提示行 */
+.esimqr-msg{
+  margin: 10px 0 0;
+  min-height: 18px;
+  font-size: 12.8px;
+  line-height: 1.6;
+}
+.esimqr-msg.is-ok{ color: var(--ink-2, #6E6259); }
+.esimqr-msg.is-err{ color: var(--warn-text, #8A5A12); font-weight: 600; }
+
+/* 单条结果：米白卡片 + 二维码（与下载的 PNG 同一张卡片） */
+.esimqr-out{ margin-top: 14px; }
+.esimqr-card{
+  display: block;
+  width: min(100%, 320px);
+  margin: 0 auto;
+  border-radius: 20px;
+  overflow: hidden;
+  background: var(--eq-bg);
+  box-shadow: var(--shadow-2, 0 2px 4px rgba(28,25,23,.05), 0 14px 34px -18px rgba(28,25,23,.18));
+  line-height: 0;
+}
+.esimqr-card canvas{ display: block; width: 100%; height: auto; }
+.esimqr-out .esimqr-actions{ justify-content: center; }
+
+/* 批量：清单（可改可删） */
+.esimqr-list{
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+.esimqr-row{
+  display: grid;
+  grid-template-columns: 46px minmax(0, 1.05fr) minmax(0, 1.3fr) minmax(0, .85fr) 34px;
+  gap: 6px;
+  align-items: center;
+}
+.esimqr-row-n{
+  font-family: var(--mono, ui-monospace, Menlo, Consolas, monospace);
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--accent-text, #9A4A10);
+  letter-spacing: -.02em;
+  text-align: right;
+  white-space: nowrap;
+}
+/* 普通模式的行：一行文字 + 文字备注 */
+.esimqr-row.is-plain{ grid-template-columns: 46px minmax(0, 1fr) minmax(0, .8fr) 34px; }
+.esimqr-row-f.is-wide{ font-family: var(--font, sans-serif); font-size: 12.5px; }
+.esimqr-row-f{
+  min-height: 40px;
+  padding: 8px 10px;
+  font-size: 13px;          /* 清单里是复核，不是首次输入 */
+  border-radius: 9px;
+}
+.esimqr-row-f.is-note{
+  font-family: var(--font);
+  font-size: 12.5px;
+}
+.esimqr-row-x{
+  width: 34px;
+  height: 34px;
+  border: 1px solid var(--line-2, #E3D4C4);
+  border-radius: 9px;
+  background: var(--paper, #FFFDFB);
+  color: var(--ink-3, #706255);
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+}
+.esimqr-row-x:hover{ border-color: #D8B59B; color: var(--accent-text, #9A4A10); }
+
+/* 批量：网格（列数可由 CMS 配，默认 3；手机也保持 3 列，卡片自适应缩小） */
+.esimqr-grid{
+  display: grid;
+  grid-template-columns: repeat(var(--eq-cols, 3), minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 14px;
+}
+.esimqr-tile{
+  display: flex;
+  flex-direction: column;
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--eq-bg);
+  box-shadow: var(--shadow-1, 0 1px 2px rgba(28,25,23,.04));
+}
+.esimqr-tile-btn{
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  line-height: 0;
+}
+.esimqr-tile canvas{ display: block; width: 100%; height: auto; }
+.esimqr-tile-btn:focus-visible{ outline: 2px solid var(--focus-ring, #9A4A10); outline-offset: -2px; }
+.esimqr-tile-acts{ display: flex; gap: 1px; background: var(--line, #EFE4D8); }
+.esimqr-tile-acts button{
+  flex: 1 1 0;
+  min-height: 34px;
+  padding: 0 4px;
+  border: 0;
+  background: var(--panel-2, #FDF8F2);
+  color: var(--accent-text, #9A4A10);
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.esimqr-tile-acts button:hover{ background: var(--accent-soft, #FFEAD9); }
+
+/* 历史 */
+.esimqr-hist{ margin-top: 16px; }
+.esimqr-hist>b{
+  display: block;
+  margin-bottom: 6px;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--ink-2, #6E6259);
+}
+.esimqr-hist-empty{
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--ink-4, #7A6C5E);
+}
+.esimqr-hist-list{ list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.esimqr-hist-row{
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 10px;
+  border: 1px solid var(--line, #EFE4D8);
+  border-radius: 10px;
+  background: var(--paper, #FFFDFB);
+}
+.esimqr-hist-t{
+  flex: 1 1 auto;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: var(--mono, ui-monospace, Menlo, Consolas, monospace);
+  font-size: 12px;
+  color: var(--ink-2, #6E6259);
+}
+
+/* 大图 */
+.esimqr-big{
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgba(41,35,31,.62);
+}
+.esimqr-big[hidden]{ display: none; }
+.esimqr-big-in{
+  position: relative;
+  width: min(100%, 400px);
+  max-height: 90vh;
+  overflow: auto;
+  padding: 14px;
+  border-radius: 20px;
+  background: var(--paper, #FFFDFB);
+  box-shadow: var(--shadow-2, 0 2px 4px rgba(28,25,23,.05), 0 14px 34px -18px rgba(28,25,23,.18));
+}
+.esimqr-big-in canvas{
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 16px;
+  background: var(--eq-bg);
+  box-shadow: var(--shadow-1, 0 1px 2px rgba(28,25,23,.04));
+}
+.esimqr-big-x{
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--panel-2, #FDF8F2);
+  color: var(--ink-2, #6E6259);
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+}
+.esimqr-big .esimqr-actions{ justify-content: center; margin-top: 10px; }
+body.esimqr-lock{ overflow: hidden; }
+
+/* 收藏引导：一页一次、不弹窗，只是页脚一句 */
+.esimqr-keep{
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  margin: 18px 0 0;
+  padding: 11px 13px;
+  border: 1px dashed var(--line-2, #E3D4C4);
+  border-radius: var(--r-sm, 10px);
+  font-size: 12.5px;
+  line-height: 1.65;
+  color: var(--ink-2, #6E6259);
+}
+.esimqr-keep b{ color: var(--accent-text, #9A4A10); }
+
+/* 详情页内嵌的紧凑版 */
+.esimqr.is-compact{
+  margin: 0;
+  padding: 13px 14px 15px;
+  border: 1px solid var(--line, #EFE4D8);
+  border-radius: var(--r-md, 18px);
+  background: var(--panel-2, #FDF8F2);
+}
+.esimqr.is-compact .esimqr-card{ width: min(100%, 260px); }
+.esimqr.is-compact .esimqr-hint{ font-size: 12px; }
+.esimqr.is-compact .esimqr-paste .esimqr-btn{ min-width: 0; }
+
+/* 桌面：输入区两列、结果与表单并排，别拉成一条长面条 */
+@media (min-width: 720px){
+  .esimqr-fields{ grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .esimqr-field.is-wide{ grid-column: 1 / -1; }
+  .esimqr-single-body{
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(260px, 300px);
+    gap: 18px;
+    align-items: start;
+  }
+  .esimqr-single-body .esimqr-out{ margin-top: 0; }
+  .esimqr-out .esimqr-actions{ justify-content: flex-start; }
+  .esimqr-card{ margin: 0; }
+  .esimqr-grid{ gap: 10px; }
+  .esimqr-tile-acts button{ font-size: 12px; min-height: 36px; }
+}
+@media (min-width: 1024px){
+  .esimqr-grid{ max-width: 620px; }
+}
+
+/* 手机：清单每行拆三行，按钮各占整行，绝不横向溢出 */
+@media (max-width: 560px){
+  .esimqr-row{
+    grid-template-columns: 46px minmax(0, 1fr) 32px;
+    grid-template-areas:
+      "n addr x"
+      ". code ."
+      ". note .";
+    row-gap: 5px;
+  }
+  .esimqr-row.is-plain{
+    grid-template-areas:
+      "n text x"
+      ". note .";
+  }
+  .esimqr-row-n{ grid-area: n; }
+  .esimqr-row-f[data-k="addr"]{ grid-area: addr; }
+  .esimqr-row-f[data-k="code"]{ grid-area: code; }
+  .esimqr-row-f[data-k="text"]{ grid-area: text; }
+  .esimqr-row-f[data-k="note"]{ grid-area: note; }
+  .esimqr-row-x{ grid-area: x; }
+  .esimqr-grid{ gap: 6px; }
+  .esimqr-actions .esimqr-btn{ flex: 1 1 auto; }
+  .esimqr-tile-acts button{ font-size: 10.5px; min-height: 32px; padding: 0 2px; }
+  .esimqr-hist-row{ flex-wrap: wrap; }
+  .esimqr-hist-t{ flex: 1 1 100%; }
+}
+
+@media (prefers-reduced-motion: reduce){
+  .esimqr-tab{ transition: none; }
+}
