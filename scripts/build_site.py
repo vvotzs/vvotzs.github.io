@@ -1062,7 +1062,8 @@ def consent_js() -> str:
 # 不发 config、同意项一律保持 denied（见 assets/js/consent.js 的 NOGA）。这里是
 # 最早的一段，保证标记在任何 defer 脚本之前就落盘并交给 window.__dhNoGA。
 # 无标记时这段只是多读一次 localStorage，后面的行为与以前逐字一致。
-# AdSense loader 不在这个开关的范围，仍然照旧加载、默认仍全部 denied。
+# 2026-12-08 站长令：带 noga 标记时 AdSense loader 也不加载（避免调试流量成无效流量）；
+# 无标记时由内联脚本插入同一个 loader，默认仍全部 denied。
 #
 # 拆成模块级常量：404 页不挂 AdSense（noindex 错误页不需要广告），但也需要同一段 noga，
 # 否则在那里 ?noga=1 只能靠 consent.js 自己兜底（2026-12-07 低危批 #11）。
@@ -1081,8 +1082,9 @@ def adsense_head() -> str:
         "window.__dhConsentDefault=true;"
         'gtag("consent","default",{ad_storage:"denied",ad_user_data:"denied",'
         'ad_personalization:"denied",analytics_storage:"denied",wait_for_update:500});</script>\n'
-        '<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6092071115962598" '
-        'crossorigin="anonymous"></script>'
+        "<script>if(!window.__dhNoGA){var s=document.createElement(\"script\");s.async=true;"
+        "s.src=\"https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6092071115962598\";"
+        "s.crossOrigin=\"anonymous\";document.head.appendChild(s);}</script>"
     )
 
 
