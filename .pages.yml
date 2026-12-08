@@ -89,6 +89,7 @@ content:
         options:
           placeholder: 搜索或选择条目
           values:
+            - { value: "visualci-free-25k-credits", label: "[全球]VisualCI免费档：每月2.5万credits，快照比对不再判CI失败 · visualci-free-25k-credits" }
             - { value: "o2-testkarte-30days-unlimited", label: "[德区]O₂ Testkarte：30天无限5G/300Mbit、0€ · o2-testkarte-30days-unlimited" }
             - { value: "primetel-cyprus-esim-250gb", label: "[塞区]PrimeTel eSIM：€15/250GB/30天+€1话费 · primetel-cyprus-esim-250gb" }
             - { value: "airalo-mastercard-discover-esim", label: "[全球]Mastercard×Airalo：World卡送300MB/3天eSIM · airalo-mastercard-discover-esim" }
