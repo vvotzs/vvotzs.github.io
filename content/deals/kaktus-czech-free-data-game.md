@@ -54,7 +54,7 @@ shots:
   alt_en: 'The Kaktus game over panel showing 36 points, a new personal record, a nickname field, the contest checkbox and the save-score button'
   caption: '跑完的结算页：36 分、新个人纪录，填昵称并勾选「我想参赛并同意规则」才能上公共榜（昵称和分数公开），不参赛点「uložit skóre」下面的「hrát znovu bez uložení」重玩即可（编辑 2026-12-09 实机截图）'
   caption_en: 'The end-of-run panel shows 36 points and a new personal record; entering the public leaderboard needs a nickname plus the box agreeing to the contest rules, which publishes the nickname and score, while playing without saving is the link under the save-score button (screenshot by the site editor, 9 December 2026)'
-title_en: 'Kaktus Czech Christmas Game: Play for Free Data & SIM Perks'
+title_en: 'Kaktus Czech Christmas Game: Free Data & SIM Perks'
 value_en: 'Free to play: random gifts trade for one-off data vouchers (extra data, unlimited day, SIM discount) plus weekly physical prizes'
 highlight_en: 'A Czech prepaid carrier has built its own Christmas runner game, free without sign-in, where random gifts trade for data vouchers and weekly prizes.'
 regions_en: '[Global] The game is free to play worldwide; the data vouchers and physical prizes are limited to Czech Kaktus customers and Czech delivery addresses'
