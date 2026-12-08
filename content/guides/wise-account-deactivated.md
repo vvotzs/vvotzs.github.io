@@ -23,53 +23,139 @@ card_title_en: "Wise deactivated or transfer held: what to do"
 card_desc_en: "Check times, appeals, refunds, complaints and dispute bodies →"
 read_note_en: "Wise's official help centre and complaints page, read 7 Dec 2026; the terms for your region apply, and anything not stated is marked unverified."
 body_en: |
-  When Wise emails you that your account is deactivated, or a transfer sits in review for days, the instinct is to keep contacting support. Wise's help centre separates the cases clearly: extra checks on a transfer, a temporarily restricted account, an account about to close, and a closed account. Each has its own route, and in several of them support can't speed things up or lift the block. Work out which one you're in, then go through appeal, refund, complaint and outside bodies in that order.
+  When Wise emails you that your account is deactivated, or a transfer sits in review for days, the instinct is to keep contacting support. Wise's help centre separates the cases instead, and in several of them support can't speed things up or lift the block. Work out which one you're in, then go through appeal, refund, complaint and outside bodies in that order.
 
-  ## The short answer: use the right route for your case
+  ## The short answer: find your route in 30 seconds
 
-  - **Transfer held**: Wise says extra checks usually take 2–10 working days, sometimes longer. If it needs anything, it emails you; reply with what it asks for.
-  - **Account deactivated**: Log in and use Appeal our decision, or choose Request a refund on the same page and give a bank account outside Wise for your balance. Due diligence checks come first.
-  - **Still unhappy**: Use Wise's complaint form; Wise aims to give a final response within 15 calendar days. After that, go to the dispute body for your region.
+  - **Transfer held**: extra checks usually take 2–10 working days; if Wise needs documents it emails you, so send what it asks for. See Case 1.
+  - **Account deactivated**: log in and use Appeal our decision, or choose Request a refund on the same page. See Step 2.
+  - **Closure notice or a closed account**: move your money out yourself, or wait for it to be returned automatically. See Cases 3 and 4.
+  - **Still unhappy**: file Wise's complaint form; it aims to give a final response within 15 calendar days. See Steps 4 and 5.
 
-  ## First, work out which case you're in
+  ## Step 1: work out which case you are in
 
-  - **A transfer is under extra checks**: Wise says these are routine checks for a regulated institution and don't mean anything is wrong; they usually take 2–10 working days. If you're asked to verify mid-transfer, Wise aims to finish within 5–14 working days and resumes the transfer automatically.
-  - **The account is temporarily restricted**: A temporary restriction to keep money safe or confirm your identity, address or source of funds. The estimated time is in the app; support can't lift it or speed it up, so the fastest route is answering the request by email or in the app.
-  - **You've been told the account will close**: The email gives the closure date and what still works until then. You usually have 90 days from the first email (30 for accounts registered in Brazil) to move your money. If the account still works, send it to an outside bank yourself, and download statements and receipts first.
-  - **The account is closed**: Pending transfers are cancelled and money you paid goes back the way it came; money sent to you afterwards returns to the sender automatically. Wise says it can't tell you the specific reason, and support can't see it.
+  Each case has its own route. Find yours, then read the step that follows.
 
-  ## What to send when asked about the source of funds
+  ### Case 1: a transfer is under extra checks
 
-  - **What documents must show**: Your full name, a total that covers the amount you're sending, and the date you received the money; some sources need more.
-  - **A bank statement alone usually isn't enough**: Wise says statements help but usually aren't enough on their own; add documents such as an investment or savings certificate or a solicitor's letter for an inheritance, and send as many as you can. They don't need translating.
-  - **No pre-approval**: Wise only reviews documents after you've set up and paid for a transfer; it can't approve them in advance.
+  Wise says these are routine checks for a regulated institution and don't mean anything is wrong.
 
-  ## Account deactivated: appeal and refund
+  - **How long**: usually 2–10 working days, sometimes longer.
+  - **Verification mid-transfer**: Wise aims to finish within 5–14 working days and resumes the transfer automatically.
+  - **What you do**: wait for the email and send what it asks for.
 
-  - **Where**: After logging in you'll usually see a deactivation notice with an Appeal our decision link, or go to Wise's self-service appeals page. You need access to the registered email and must be the owner (other Business team members can't appeal). If the page doesn't work, reply to the deactivation email.
-  - **What to prepare**: Always: a high-resolution photo or colour scan of your ID, a selfie holding it, and why you use Wise and the purpose of past or future transfers. Sometimes also proof of address and of where your money came from.
-  - **Appeal or refund**: The page may offer both. A refund needs a bank account outside Wise; Wise recommends appealing first. An appeal doesn't guarantee a different decision, and a separate specialist team handles it, so support can't see its progress.
-  - **Refund times**: Paid transfers go back by payment method: card 3–10 working days, bank or wire transfer 2–3, bank debit or ACH up to 90. Balance refunds wait for security checks and depend on currency and receiving bank; clear any negative balance first, and some currencies may be converted before return.
+  ### Case 2: the account is temporarily restricted
 
-  ## Not satisfied: make a formal complaint
+  A temporary restriction keeps your money safe or confirms your identity, address or source of funds.
 
-  Wise's complaints page says it aims to acknowledge within 1 working day and give a final response within 15 calendar days, extending in rare cases with notice. For a deactivated account, Wise recommends appealing first and using the complaint form if you're still unhappy. A complaint review looks at the service you received and whether Wise kept to its agreement.
+  - **How long**: the estimated time is in the app.
+  - **Can it be sped up**: support can't lift the restriction or speed it up.
+  - **What you do**: answer the request by email or in the app as soon as it comes.
+
+  ### Case 3: you have been told the account will close
+
+  The email gives the closure date and what still works until then.
+
+  - **Deadline**: usually 90 days from the first email; 30 for accounts registered in Brazil.
+  - **While the account still works**: send the money to a bank outside Wise yourself.
+  - **Do it now**: download statements and receipts before you lose access.
+
+  ### Case 4: the account is closed
+
+  After closure, pending transfers and money in transit follow the rules below.
+
+  - **Pending transfers**: cancelled.
+  - **Money you paid in**: returned the way it came.
+  - **Money sent to you afterwards**: returns to the sender automatically.
+  - **Why it closed**: Wise says it can't tell you the specific reason, and support can't see it.
+
+  ## Step 2: deactivated account — appeal or refund
+
+  If this is your case, work through the four parts below in order.
+
+  ### Find the appeal route
+
+  After logging in you'll usually see a deactivation notice with an Appeal our decision link; you can also go to Wise's self-service appeals page.
+
+  - **Before you start**: you need access to the registered email and must be the owner; other Business team members can't appeal.
+  - **If the page doesn't work**: reply to the deactivation email.
+
+  ### Have these documents ready
+
+  Three items are always required:
+
+  - your ID as a high-resolution photo or colour scan
+  - a selfie holding that ID
+  - why you use Wise, and the purpose of past or future transfers
+
+  Sometimes Wise also asks for proof of address and of where your money came from.
+
+  ### Appeal or refund
+
+  The page may offer both.
+
+  - **Refund**: needs a bank account outside Wise; due diligence checks come first.
+  - **Appeal**: Wise recommends appealing first, though it doesn't guarantee a different decision.
+  - **Who handles it**: a separate specialist team, so support can't see its progress.
+
+  ### How long a refund takes
+
+  Paid transfers go back by payment method:
+
+  - **Card**: 3–10 working days.
+  - **Bank or wire transfer**: 2–3 working days.
+  - **Bank debit or ACH**: up to 90 working days.
+
+  Balance refunds wait for security checks and depend on currency and receiving bank. Clear any negative balance first, and some currencies may be converted before return.
+
+  ## Step 3: showing where your money came from
+
+  When Wise asks about the source of funds, gather the documents before you reply.
+
+  ### The documents must show three things
+
+  Whatever you send has to show:
+
+  - your full name
+  - a total that covers the amount you're sending
+  - the date you received the money
+
+  Some sources need more information than that.
+
+  ### A bank statement alone usually isn't enough
+
+  Wise says statements help but usually aren't enough on their own. The more you can provide, the better.
+
+  - **Documents to add**: an investment or savings certificate, or a solicitor's letter for an inheritance.
+  - **Language**: they don't need translating; the original language is fine.
+
+  ### No pre-approval
+
+  Wise only reviews documents after you've set up and paid for a transfer, so it can't approve them in advance.
+
+  ## Step 4: not satisfied — make a formal complaint
+
+  Wise's complaints page says it aims to acknowledge within 1 working day and give a final response within 15 calendar days, extending in rare cases with notice.
+
+  For a deactivated account, Wise recommends appealing first and using the complaint form if you're still unhappy.
+
+  A complaint review looks at the service you received and whether Wise kept to its agreement.
 
   > [!NOTE]
-  > **Keep a written record**: Keep the notice emails, transfer IDs, amounts, dates and when you sent each document; outside bodies will want them. This is our suggestion, not a Wise requirement.
+  > **Keep a written record**: save the notice emails, transfer IDs, amounts and dates, and when you sent each document; outside bodies will want them. This is our suggestion, not a Wise requirement.
 
-  ## Unhappy with the final response: bodies by region
+  ## Step 5: still unhappy — bodies by region
 
   Only regions and bodies named on Wise's complaints page (read 7 Dec 2026); which one applies depends on where you are and the Wise entity in your terms.
 
-  - **UK and regions not listed**: The Financial Ombudsman Service (FOS), within 6 months of the final response. If Wise can't respond in 15 calendar days it extends to 35 calendar days from your complaint; with no contact at all within 15 calendar days, you can go to FOS.
-  - **European Economic Area**: Account, card and transfers come from Wise Europe SA (Belgium); the body is Ombudsfin. You can contact it after 15 working days without a response, which Wise may extend by 35 working days; you must have complained to Wise first, within the past year.
-  - **United States**: The Consumer Financial Protection Bureau (CFPB) or your state regulator.
-  - **Australia**: The Australian Financial Complaints Authority (AFCA); time limits are on its site.
+  - **UK and regions not listed**: the Financial Ombudsman Service (FOS), within 6 months of the final response. If Wise can't respond in 15 calendar days it extends to 35 calendar days from your complaint; with no contact at all within 15 calendar days, you can go to FOS.
+  - **European Economic Area**: account, card and transfers come from Wise Europe SA (Belgium); the body is Ombudsfin. You can contact it after 15 working days without a response, which Wise may extend by 35 working days; you must have complained to Wise first, within the past year.
+  - **United States**: the Consumer Financial Protection Bureau (CFPB) or your state regulator.
+  - **Australia**: the Australian Financial Complaints Authority (AFCA); time limits are on its site.
   - **Singapore**: FIDReC, within 6 months of the final response; MAS doesn't resolve individual disputes but takes reports of suspected breaches.
-  - **Japan**: The Japan Payment Service Association customer desk; for third-party resolution, the dispute centres of the Tokyo, Daiichi Tokyo and Daini Tokyo bar associations.
-  - **Malaysia**: The Financial Markets Ombudsman Service (FMOS), within 6 months of the final response; Bank Negara Malaysia's BNMLINK also takes enquiries and complaints.
-  - **Others**: The page also covers New Zealand, the Philippines, India, Indonesia, the UAE and more; Canada currently has no body for complaints against payment companies. Hong Kong isn't listed separately (unverified).
+  - **Japan**: the Japan Payment Service Association customer desk; for third-party resolution, the dispute centres of the Tokyo, Daiichi Tokyo and Daini Tokyo bar associations.
+  - **Malaysia**: the Financial Markets Ombudsman Service (FMOS), within 6 months of the final response; Bank Negara Malaysia's BNMLINK also takes enquiries and complaints.
+  - **Others**: the page also covers New Zealand, the Philippines, India, Indonesia, the UAE and more; Canada currently has no body for complaints against payment companies. Hong Kong isn't listed separately (unverified).
 
   ## FAQ
 
@@ -101,46 +187,132 @@ body_en: |
   - [How does verification affect my transfer's speed?](https://wise.com/help/articles/2977962/how-does-verification-affect-my-transfers-speed): Mid-transfer verification within 5–14 working days.
   - [What documents might I need for a large transfer?](https://wise.com/help/articles/2976418/what-documents-might-i-need-for-a-large-transfer): What source-of-funds documents must show, with examples.
 ---
-收到「账号已停用」的邮件，或一笔转账几天都停在审核里，第一反应往往是反复找客服。Wise 的帮助中心其实把几种情况分得很清楚：转账额外检查、账号临时受限、账号即将关闭、账号已关闭，各有各的处理入口，客服在其中几种情况下也无权加速或解除。先对号入座，再按申诉、退款、投诉、外部机构的顺序走。
+Wise 账号被停用，或一笔转账卡在审核里，先别急着重拨客服：四种情况各有入口，客服在其中几种情况下也无权加速或解除。按下面五步走，先对号入座，再动手。
 
-## 先说结论：按情况走对入口
+## 先说结论：30 秒找准你的入口
 
-- **转账被卡**：Wise 说额外检查通常 2–10 个工作日，有时更久；需要材料会发邮件，按邮件补交即可。
-- **账号被停用**：登录后点 Appeal our decision 申诉，或在同一页选 Request a refund，填一个 Wise 以外、你名下的银行账户收回余额；退款前须完成尽职调查。
-- **仍不满意**：填 Wise 的投诉表，Wise 的目标是 15 个日历日内给最终答复；之后可找你所在地区的争议处理机构。
+- **转账卡在审核**：额外检查通常 2–10 个工作日；需要材料时 Wise 会发邮件，按邮件补交即可。见「情况一」。
+- **账号被停用**：登录后点 Appeal our decision 申诉，或同一页选 Request a refund，把余额退到 Wise 以外的本人账户。见「第二步」。
+- **关户通知或已关闭**：自己把钱转出去，或等它按原路自动退回。见「情况三」「情况四」。
+- **仍不满意**：填 Wise 的投诉表，它给最终答复的目标是 15 个日历日；之后按地区找外部机构。见「第四步」「第五步」。
 
-## 先分清是哪一种情况
+## 第一步：认出你在哪一种情况
 
-- **转账在做额外检查**：Wise 说这是受监管机构的常规检查，不代表转账有问题，通常 2–10 个工作日；若是在转账途中被要求验证身份，Wise 的目标是 5–14 个工作日内完成，完成后自动恢复转账。
-- **账号临时受限**：为保护资金或核实身份、地址、资金来源而临时限制。预计处理时间在 App 里看；客服无法解除限制，也不能加速审核，最快的办法是回复邮件或 App 里的信息请求。
-- **收到关闭通知**：邮件会写明关闭日期和关闭前还能用哪些功能。通常从首封邮件起有 90 天（巴西注册账号为 30 天）把钱转出；账号还能用就自己转到外部银行账户，并提前下载对账单和转账回单。
-- **账号已关闭**：待处理的转账会被取消，已付的钱按原路退回；之后别人打来的钱自动退回给对方。Wise 说不能告诉你具体关闭原因，客服也看不到。
+四种情况的入口不同。先对上号，再看下面该做什么。
 
-## 被要求证明资金来源时交什么
+### 情况一：转账在做额外检查
 
-- **必须体现的信息**：你的全名、足以覆盖这笔转账的总金额、收到这笔钱的日期；不同来源还可能要更多信息。
-- **银行流水不够单独用**：Wise 说流水有帮助，但通常要配合其他文件，例如投资或储蓄证明、律师出具的遗产证明信；能提供的文件越全越好。文件不必翻译，原语言即可。
-- **不能预审**：Wise 要等你建好并付款一笔转账后才会审文件，不能提前批准。
+Wise 说这是受监管机构的常规检查，不代表转账有问题。
 
-## 账号被停用：申诉与申请退款
+- **要多久**：通常 2–10 个工作日，有时更久。
+- **中途被要求验证身份**：Wise 的目标是 5–14 个工作日完成，完成后自动恢复转账。
+- **你要做的**：等 Wise 发邮件要材料，按邮件补交。
 
-- **入口**：登录后通常会看到停用提示和 Appeal our decision 链接，也可以直接去 Wise 的自助申诉页；须能收到注册邮箱，且是账号所有人（商业账号的其他成员不能申诉）。自助页用不了时，直接回复停用通知邮件。
-- **要准备的材料**：必交：高清证件照片或彩色扫描件、手持证件自拍、使用 Wise 的原因与过去或将来转账的用途；视情况还要地址证明、资金来源证明等。
-- **申诉还是退款**：页面上可能同时有申诉和退款两个选项。选退款时要填一个 Wise 以外的银行账户；Wise 建议先申诉。申诉不代表一定改判，由独立的专门团队处理，客服看不到进度。
-- **退款时长**：已付转账按付款方式退回：银行卡 3–10 个工作日，银行转账或电汇 2–3 个工作日，银行扣款或 ACH 最长90 个工作日。余额退回要先做安全检查，到账还取决于币种和收款银行；有负余额要先补平，部分币种可能先换汇再退。
+### 情况二：账号被临时受限
 
-## 对处理不满：提交正式投诉
+临时受限是为了保护你的资金，或核实身份、地址、资金来源。
 
-Wise 的投诉页写明：目标是 1 个工作日内确认收到、15 个日历日内给最终答复，个别情况会延长并通知你。账号被停用的，Wise 建议先申诉，仍不满意再填投诉表。投诉审查会看你得到的服务质量，以及 Wise 是否遵守了协议。
+- **要多久**：预计处理时间在 App 里看。
+- **能不能加速**：客服无法解除限制，也不能加速审核。
+- **你要做的**：第一时间回复邮件，或 App 里的信息请求。
+
+### 情况三：收到关户通知
+
+邮件会写明关闭日期，以及关闭前还能用哪些功能。
+
+- **转出期限**：通常从首封邮件起 90 天；巴西注册的账号是 30 天。
+- **账号还能用**：自己转到外部银行账户，别等它被关。
+- **顺手做**：提前下载对账单和转账回单。
+
+### 情况四：账号已关闭
+
+关闭之后，待处理的转账和往来款项按下面的规则处理。
+
+- **待处理的转账**：会被取消。
+- **已付的钱**：按原路退回。
+- **之后别人打来的钱**：自动退回给对方。
+- **关闭原因**：Wise 说不能告知具体原因，客服也看不到。
+
+## 第二步：账号被停用，申诉还是退款
+
+确认是这一类，按下面四个部分依次处理。
+
+### 找到申诉入口
+
+登录后通常会看到停用提示和 Appeal our decision 链接，也可以直接去 Wise 的自助申诉页。
+
+- **前提**：须能收到注册邮箱，且是账号所有人；商业账号的其他成员不能申诉。
+- **自助页用不了**：直接回复停用通知邮件。
+
+### 备齐这些材料
+
+必交三项：
+
+- 高清证件照片或彩色扫描件
+- 手持证件自拍
+- 使用 Wise 的原因，以及过去或将来转账的用途
+
+视情况还要地址证明、资金来源证明等。
+
+### 选申诉还是选退款
+
+页面上可能同时有申诉和退款两个选项。
+
+- **选退款**：要填一个 Wise 以外的银行账户；退款前须完成尽职调查。
+- **选申诉**：Wise 建议先申诉，但不代表一定改判。
+- **谁在处理**：独立的专门团队，客服看不到进度。
+
+### 退款要多久
+
+已付的转账按付款方式退回：
+
+- **银行卡**：3–10 个工作日。
+- **银行转账或电汇**：2–3 个工作日。
+- **银行扣款或 ACH**：最长 90 个工作日。
+
+余额退款要先做安全检查，到账时间取决于币种和收款银行。有负余额要先补平；部分币种可能先换汇再退。
+
+## 第三步：被要求证明资金来源
+
+Wise 问资金来源时，先把文件备齐再回邮件。
+
+### 文件要体现这三样
+
+不论交哪份文件，都要能看出：
+
+- 你的全名
+- 足以覆盖这笔转账的总金额
+- 收到这笔钱的日期
+
+不同来源还可能要更多信息。
+
+### 只有银行流水，一般不够
+
+Wise 说流水有帮助，但通常要配合其他文件；能提供的越全越好。
+
+- **可以加的文件**：投资或储蓄证明、律师出具的遗产证明信。
+- **语言**：不必翻译，原语言即可。
+
+### 不能提前预审
+
+Wise 要等你建好并付款一笔转账之后才审文件，不能提前批准。
+
+## 第四步：对处理不满，提交正式投诉
+
+Wise 的投诉页写明：目标是 1 个工作日内确认收到，15 个日历日内给最终答复；个别情况会延长并通知你。
+
+账号被停用的，Wise 建议先申诉，仍不满意再填投诉表。
+
+投诉审查看两件事：你得到的服务质量，以及 Wise 是否遵守了协议。
 
 > [!NOTE]
 > **留好书面记录**：保存停用或受限通知邮件、转账编号、金额和日期，以及每次提交材料的时间；之后向外部机构投诉时用得上。这一条是整理建议，不是 Wise 的要求。
 
-## 对最终答复不满：各地区可找的机构
+## 第五步：仍不满意，按地区找外部机构
 
-只列 Wise 投诉页写明的地区与机构（2026-12-07 读取）；你适用哪一条，看你所在地区与 Wise 条款中的签约主体。
+只列 Wise 投诉页写明的地区与机构（2026-12-07 读取）。适用哪一条，看你所在地区与 Wise 条款里的签约主体。
 
-- **英国及未单列地区**：Financial Ombudsman Service（FOS）。收到最终答复后 6 个月内提出；15 个日历日内给不出最终答复时，Wise 会把期限延到投诉之日起 35 个日历日，15 个日历日内没有任何回音也可直接找 FOS。
+- **英国及未单列地区**：Financial Ombudsman Service（FOS）。收到最终答复后 6 个月内提出；15 个日历日内给不出最终答复，Wise 会把期限延到投诉之日起 35 个日历日；15 个日历日内没有任何回音，也可直接找 FOS。
 - **欧洲经济区**：账户、卡与汇款由 Wise Europe SA（比利时）提供，可找 Ombudsfin。15 个工作日内未获答复即可联系，Wise 因故可再延 35 个工作日；须先找过 Wise，且距向 Wise 投诉不超过一年。
 - **美国**：Consumer Financial Protection Bureau（CFPB）或所在州的监管机构。
 - **澳大利亚**：Australian Financial Complaints Authority（AFCA），时限见 AFCA 官网。

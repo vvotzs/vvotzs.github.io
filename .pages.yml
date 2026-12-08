@@ -808,7 +808,7 @@ content:
         type: boolean
         default: false
       - name: body
-        label: 正文（第一段是导语，搜索引擎最看重；用「标题 2」分小节）
+        label: 正文（第一段是导语；「标题 2」分主线步骤、「标题 3」分情况与动作；结构见 content/guides/README.md）
         type: rich-text
         options:
           media: true

@@ -5504,3 +5504,59 @@ body.gd-ix .dp-wrap > .gd-cta{ padding-bottom: 4px; }
   font-weight: 600; color: #57534E; background: rgba(255,255,255,.92); border: 1px solid rgba(28,25,23,.1); }
 .card.is-ban .sp-ban{ border: 0; border-radius: 0; box-shadow: none; }
 .dp-sp, .gd-sp-box{ display: grid; gap: 8px; margin: 22px 0; }
+/* ── 2026-12-08 指南正文的层次（站长：小节、段落之间太不清晰；行内紧、段间松）─────────
+   只动指南正文里的段落 / 小标题 / 要点列表，不碰其它页面与元素：
+   1) 行内紧：正文行高 1.75 → 1.62，同一段的行贴住；
+   2) 段间松：段落间距 15 → 22px，眼睛能看出「这里换段了」；
+   3) 大节：H2 与上一节之间 26 → 36px（桌面 30 → 40），H2 自身大一号；
+   4) 小节：新加的 H3（.gd-h3）用 15.5px / 700 加一点上间距，和粗体引导词、正文拉开档；
+   5) 列表：真正画出圆点 + 左缩进，行高同正文。
+   幅度克制，全部只落在 .gd 包住的指南文章页里。 */
+.gd .gd-p{ margin: 0 0 22px; line-height: 1.62; }
+.gd .gd-p:last-child{ margin-bottom: 0; }
+.gd .gd-sec{ margin-top: 40px; }
+.gd-sec:not(.gd-appx) .gd-h2{ font-size: 19px; line-height: 1.35; margin: 0 0 12px; }
+.gd h3.gd-h3{
+  display: flex; align-items: baseline; gap: 7px;
+  margin: 24px 0 8px; padding: 0; font-size: 15.5px; line-height: 1.45;
+  font-weight: 700; color: var(--ink); letter-spacing: 0;
+}
+/* 小节前面一小截琥珀色竖条：不靠字号也能一眼认出「这是小标，不是段落」 */
+.gd h3.gd-h3::before{
+  content: ""; flex: none; width: 3px; height: 13px; border-radius: 2px;
+  background: var(--amber); transform: translateY(1px);
+}
+.gd h3.gd-h3:first-child{ margin-top: 4px; }
+.gd .gd-points{ list-style: disc; padding-left: 20px; margin: 0 0 18px; }
+.gd .gd-points:last-child{ margin-bottom: 0; }
+.gd .gd-points li, .gd .gd-points li:last-child{
+  display: list-item; margin: 0 0 12px; padding: 0; line-height: 1.62;
+}
+.gd .gd-points li::marker{ color: var(--accent-text); }
+.gd .gd-points b{ display: inline; margin: 0; font-weight: 750; }
+.gd .gd-lead{ line-height: 1.65; }
+.gd .gd-steps .gd-step-t{ line-height: 1.62; }
+/* 目录的下一层：节内 H3 缩进列出，手机上也能看出「哪几个小标属于这一节」 */
+.gd-toc > nav > ol{ counter-reset: gdsec; }
+.gd-toc > nav > ol > li{ counter-increment: gdsec; }
+.gd-toc > nav > ol > li::marker{ content: counter(gdsec) ".  "; }
+.gd-toc .gd-toc-sub{
+  margin: 2px 0 6px; padding-left: 18px; font-size: 13px; line-height: 1.7; color: var(--ink-3);
+  list-style: none; counter-reset: gdsub;
+}
+.gd-toc .gd-toc-sub li{ margin: 0; counter-increment: gdsub; }
+.gd-toc .gd-toc-sub li::before{
+  content: counter(gdsec) "." counter(gdsub); margin-right: 6px;
+  font-family: var(--mono); font-size: 11px; color: var(--ink-4, #9a8d80);
+}
+.gd-toc .gd-toc-sub a{ color: var(--ink-3); }
+@media (max-width: 768px){
+  .gd .gd-p{ margin-bottom: 20px; line-height: 1.62; }
+  .gd .gd-sec{ margin-top: 36px; }
+  .gd-sec:not(.gd-appx) .gd-h2{ font-size: 18px; margin-bottom: 10px; }
+  .gd h3.gd-h3{ margin: 20px 0 6px; font-size: 15px; }
+  .gd .gd-points{ padding-left: 18px; }
+  .gd .gd-points li, .gd .gd-points li:last-child{ margin-bottom: 11px; line-height: 1.62; }
+  .gd-toc .gd-toc-sub{ font-size: 12.5px; padding-left: 14px; }
+}
+

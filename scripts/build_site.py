@@ -7017,9 +7017,17 @@ def _gd_paras(text: str) -> list[str]:
     return [x for x in _GD_PARA_RE.split(text) if x]
 
 
+def _gd_strong(text: str) -> str:
+    """段内 **粗体** → <b>：指南正文段落允许 2–5 字引导词加粗（2026-12-08）。
+
+    先转义再替换：e() 不动星号，替换进去的 <b> 不会被再转义一次。
+    """
+    return re.sub(r"\*\*(.+?)\*\*", lambda m: f"<b>{e(m.group(1))}</b>", e(text))
+
+
 def _gd_ps(text: str, cls: str) -> str:
     """一段或多段 → 多个 <p class=cls>。"""
-    return "".join(f'<p class="{cls}">{e(x)}</p>' for x in _gd_paras(text))
+    return "".join(f'<p class="{cls}">{_gd_strong(x)}</p>' for x in _gd_paras(text))
 
 
 def _gd_inline(text: str) -> str:
@@ -7296,20 +7304,34 @@ def gd_toc_html(aria: str, jump_items: list, is_en: bool) -> str:
 
     2026-12-05 审计：手机端目录只列正文各节；常见问题 / 提醒 / 站内相关 / 来源（jump_items 第 3 项
     为 "x"）带 .gd-toc-x，手机隐藏，节数也分手机 / 桌面两份。"""
-    lis = "".join(
-        f'<li{" class=\"gd-toc-x\"" if len(it) > 2 and it[2] == "x" else ""}>'
-        f'<a href="#{e(it[0])}">{e(it[1])}</a></li>'
-        for it in jump_items
-    )
+    def one(it, sub: bool = False) -> str:
+        href = f'<a href="#{e(it[0])}">{e(it[1])}</a>'
+        kids = it[3] if len(it) > 3 else ()
+        inner = href
+        if kids:
+            inner += '<ol class="gd-toc-sub">' + "".join(
+                f'<li><a href="#{e(k[0])}">{e(k[1])}</a></li>' for k in kids
+            ) + "</ol>"
+        cls = ' class="gd-toc-x"' if (not sub and len(it) > 2 and it[2] == "x") else ""
+        return f"<li{cls}>{inner}</li>"
+
+    lis = "".join(one(it) for it in jump_items)
 
     def cnt(n: int) -> str:
         return (f"{n} section" + ("" if n == 1 else "s")) if is_en else f"{n} 节"
 
+    def cnt_sub(n: int) -> str:
+        return ("steps" if is_en else "小标") if n else ""
+
     n = len(jump_items)
     n_body = sum(1 for it in jump_items if not (len(it) > 2 and it[2] == "x")) or n
+    n_subs = sum(len(it[3]) for it in jump_items if len(it) > 3)
+    sub_bits = f"{n_subs} {cnt_sub(n_subs)}" if n_subs else ""
     n_html = (
         f'<span class="gd-toc-n gd-toc-nd">{e(cnt(n))}</span>'
-        + (f'<span class="gd-toc-n gd-toc-nm">{e(cnt(n_body))}</span>' if n_body != n else "")
+        + (f'<span class="gd-toc-n gd-toc-nm">{e(cnt(n_body))}'
+           + (f" · {e(sub_bits)}" if sub_bits else "") + "</span>" if n_body != n
+           else (f'<span class="gd-toc-n">· {e(sub_bits)}</span>' if sub_bits else ""))
     )
     return (
         f'<details class="gd-toc{" has-x" if n_body != n else ""}" id="gd-toc"><summary class="gd-toc-k">'
@@ -7401,6 +7423,11 @@ def _gd_block_html(block: dict, is_en: bool, lang: str, need_deal) -> str:
         if block.get("tool") == "esim-qr":
             return esim_qr_html(lang, block.get("cfg") or {}, compact=False)
         return ""
+    if t == "h3":
+        # 节内小标题（2026-12-08 指南统一结构）：只出现在正文节里，锚点由渲染层给。
+        bid = str(block.get("id") or "")
+        return (f'<h3 class="gd-h3"{f" id=\"{e(bid)}\"" if bid else ""}>'
+                f'{_gd_strong(_gd(block["text"], is_en))}</h3>')
     if t == "p":
         return _gd_ps(_gd(block["text"], is_en), "gd-p")
     if t == "answer":
@@ -7454,7 +7481,11 @@ def _gd_block_html(block: dict, is_en: bool, lang: str, need_deal) -> str:
             return lab
 
         lis = "".join(
-            f'<li><b>{b_html(it)}</b>{_gd_inline(_gd(it["text"], is_en))}</li>'
+            # 没有粗体领头的条（材料清单这类平铺项）不出空的 <b>：b::after 会给空括号
+            # 补一个孤零零的「：」（2026-12-08 指南统一结构）。
+            (f'<li><b>{b_html(it)}</b>{_gd_inline(_gd(it["text"], is_en))}</li>'
+             if (_gd(it["b"], is_en).strip() or it.get("id"))
+             else f'<li>{_gd_inline(_gd(it["text"], is_en))}</li>')
             for it in block["items"]
         )
         return f'<ul class="gd-points">{lis}</ul>'
@@ -7889,6 +7920,19 @@ def esim_qr_section(lang: str) -> str:
     )
 
 
+def _gd_section_body(blocks: list[dict], sid: str, is_en: bool, lang: str,
+                     need_deal, h3_items: list[tuple[str, str]]) -> str:
+    """一节的正文块 → HTML；顺手给节内的 H3 发锚点 sec-<key>-h1..n 并记下目录子项。"""
+    out: list[str] = []
+    for b in blocks:
+        if b["t"] == "h3":
+            bid = f"{sid}-h{len(h3_items) + 1}"
+            h3_items.append((bid, _gd(b["text"], is_en)))
+            b = {**b, "id": bid}
+        out.append(_gd_block_html(b, is_en, lang, need_deal))
+    return "".join(out)
+
+
 def render_prose_guide_page(guide: dict, deals_by_id: dict, en_map: dict, today, lang: str) -> str:
     """文章式常青指南（2026-12-03 Wise Wisetag）：面包屑 + 导语 + 吸顶目录 + 分节正文 + 提醒。
 
@@ -7974,7 +8018,11 @@ def render_prose_guide_page(guide: dict, deals_by_id: dict, en_map: dict, today,
                 blocks.append(b)
             if not blocks:
                 continue
-        body = "".join(_gd_block_html(b, is_en, lang, need_deal) for b in blocks)
+        h3_items: list[tuple[str, str]] = []
+        if role == "body":
+            body = _gd_section_body(blocks, sid, is_en, lang, need_deal, h3_items)
+        else:
+            body = "".join(_gd_block_html(b, is_en, lang, need_deal) for b in blocks)
         if role == "sources" and read_note:
             body += f'<p class="gd-src-note">{e(read_note)}</p>'
         h2 = _gd(PROSE_GUIDE_H2[role], is_en) if role in PROSE_GUIDE_H2 else _gd(sec["h2"], is_en)
@@ -7986,7 +8034,8 @@ def render_prose_guide_page(guide: dict, deals_by_id: dict, en_map: dict, today,
             f'<h2 class="gd-h2">{e(h2)}</h2>{lead_html}{body}</section>'
         )
         if sec.get("jump") is not False:
-            jump_items.append((sid, h2, "x" if role in ("faq", "caution", "related", "sources") else ""))
+            jump_items.append((sid, h2, "x" if role in ("faq", "caution", "related", "sources") else "",
+                               h3_items))
         if role in ("related", "sources") and appx_at is None:
             appx_at = len(sections_html) - 1
 

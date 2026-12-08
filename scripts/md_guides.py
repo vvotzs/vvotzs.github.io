@@ -99,6 +99,25 @@ def _s(v) -> str:
 _ESC_RE = re.compile(r"\\([!-/:-@\[-`{-~])")  # CommonMark 反斜杠转义（ASCII 标点）
 
 
+_BOLD_RE = re.compile(r"\*\*(.+?)\*\*")
+
+
+def _plain_bold(text: str) -> str:
+    """_plain 的变体：保留段内 **粗体**（2026-12-08 指南正文允许 2–5 字引导词加粗）。
+
+    段落里的粗体只是引导词，不是小节标题；标题层级走 ## / ###（见 _blocks 的 h3 块）。
+    """
+    keep: list[str] = []
+
+    def _hold(m: re.Match) -> str:
+        keep.append(m.group(1))
+        return f"\x01{len(keep) - 1}\x01"
+
+    protected = _BOLD_RE.sub(_hold, text)
+    flat = _plain(protected)
+    return re.sub(r"\x01(\d+)\x01", lambda m: f"**{_plain(keep[int(m.group(1))])}**", flat)
+
+
 def _plain(text: str) -> str:
     """行内 Markdown 收成纯文字：链接留文字、去粗斜体与代码标记。
 
@@ -204,6 +223,11 @@ def _blocks(lines: list[str], pair, deal_ids: set[str], en: bool = False) -> lis
                         "alt": pair(alt or ("Illustration" if en else "插图")), "caption": pair(alt)})
             i += 1
             continue
+        m3 = re.match(r"^###\s+(.+)$", s)
+        if m3:  # 三级小标题：节内的小节（2026-12-08 指南统一结构）
+            out.append({"t": "h3", "text": pair(_plain(m3.group(1)))})
+            i += 1
+            continue
         if re.match(r"^[-*+]\s+", s):
             items = []
             while i < n and re.match(r"^\s*[-*+]\s+", lines[i]):
@@ -296,7 +320,7 @@ def _blocks(lines: list[str], pair, deal_ids: set[str], en: bool = False) -> lis
             buf.append(lines[i].strip())
             i += 1
         if buf:
-            out.append({"t": "p", "text": pair(_plain(" ".join(buf)))})
+            out.append({"t": "p", "text": pair(_plain_bold(" ".join(buf)))})
     return out
 
 
@@ -326,7 +350,7 @@ def _sections(body: str) -> tuple[str, list[tuple[str, list[str]]]]:
     lines = [ln for ln in lines if not re.match(r"^#\s", ln)]  # 正文里的一级标题忽略（页面已有 H1）
     secs: list[tuple[str, list[str]]] = [("", [])]
     for ln in lines:
-        m = re.match(r"^#{2,3}\s+(.+)$", ln.strip())
+        m = re.match(r"^##\s+(.+)$", ln.strip())  # 只认二级标题分节；### 留在节内做 h3 块
         if m:
             secs.append((_plain(m.group(1)), []))
         else:
