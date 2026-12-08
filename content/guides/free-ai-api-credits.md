@@ -26,7 +26,14 @@ read_note_en: "Official pages and our own checks; where a brand has several tier
 body_en: |
   AI platforms keep handing out credits, but most are one-off, card-gated or gone within weeks. This page keeps only the nine evergreen API allowances still live at our latest check (date above), with the strings attached spelled out.
 
-  ## All nine at a glance
+  ## The short answer: compare the strings, not just the dollars
+
+  - **No card wanted**: Nebius, E2B, Gladia, OpenRouter and Exa need only an email or a GitHub login, and with no card there is nothing to charge. See Step 2.
+  - **Bigger, but gated**: Isaacus wants a payment method before it grants credit, iFlytek a mainland number with real-name checks, and Tencent CloudBase a WeChat mini-program account. See Step 3.
+  - **Validity varies widely**: Nebius 90 days, Gladia a year, E2B one-off, Isaacus 2 months, iFlytek 31 days; Exa resets monthly and OpenRouter daily. See Step 1.
+  - **To run for $0**: OpenRouter as the brain, Exa for search, E2B to run code and Gladia for audio; the four together cost nothing for a year. See Step 4.
+
+  ## Step 1: compare the nine offers side by side
 
   Check the strings before the dollar value: no-card and monthly-resetting first, one-off or ID-gated offers only if you can use them inside the window.
 
@@ -42,7 +49,7 @@ body_en: |
   - **[iFlytek](/en/d/iflytek-spark-x26-1b-free-tokens/)**: Allowance: 1B tokens; Strings attached: Mainland phone + ID; Region: China only; Validity: 31 days
   - **[Tencent CloudBase](/en/d/tencent-cloudbase-miniprogram-ai-pack/)**: Allowance: 1B tokens + 100k images; Strings attached: WeChat mini-program account; Region: China only; Validity: 6 months
 
-  ## Five you can claim without a card
+  ## Step 2: five you can claim without a card
 
   An email or GitHub login is all these five need, and with no card there is no surprise charge. The cost is a one-off allowance, a hard expiry date, or a daily request cap.
 
@@ -52,7 +59,7 @@ body_en: |
   - **[OpenRouter](/en/d/openrouter-qwen4-max-free/)**: $0 models, Create a key, call :free models; 20 a minute, 50 a day.
   - **[Exa](/en/d/exa-api-40-credits-codes/)**: $10/mo + $40 codes, Redeem EXA20FREEBUFF and EXA20FIRESHIP; codes can expire.
 
-  ## Four that need a card or a Chinese ID
+  ## Step 3: four that need a card or a Chinese ID
 
   These four are bigger, but each asks for something first: a payment method before credit is granted, a mainland phone with real-name verification, or a WeChat mini-program account. Read the billing page and the pop-up checkboxes before you claim.
 
@@ -61,7 +68,7 @@ body_en: |
   - **[iFlytek](/en/d/iflytek-spark-x26-1b-free-tokens/)**: 1B tokens, Mainland number and real-name; untick auto billing.
   - **[Tencent CloudBase](/en/d/tencent-cloudbase-miniprogram-ai-pack/)**: 1B tokens + 100k images, Admins sign up by 31 Dec; mini-program calls only.
 
-  ## Building an agent for $0: which four to combine
+  ## Step 4: build an agent for $0 from four of them
 
   You do not need all nine. Give the agent a brain, a search tool, a place to run code and a way to hear audio, and it runs all year at no cost.
 
@@ -86,7 +93,14 @@ body_en: |
 ---
 AI 平台送额度的活动一波接一波，但多数是「一次性、要绑卡、几周就过期」。这一页只收最近一次核验仍在线的 9 个常青 API 额度，把你真正要付的代价写清楚。
 
-## 一眼看懂：9 个额度怎么排
+## 先说结论：先看门槛，再比额度
+
+- **不想绑卡**：Nebius、E2B、Gladia、OpenRouter、Exa 五家只要邮箱或 GitHub 登录，不填卡号也不会产生扣费。见「第二步」。
+- **额度更大但要门槛**：Isaacus 要先绑付款方式才发额度，讯飞星火要大陆手机号加实名，腾讯云开发要微信小程序账号。见「第三步」。
+- **有效期差别很大**：Nebius 90 天、Gladia 一年、E2B 一次性、Isaacus 2 个月、讯飞 31 天；Exa 每月重置、OpenRouter 每天重置。见「第一步」。
+- **想零成本跑起来**：OpenRouter 当大脑、Exa 查资料、E2B 跑代码、Gladia 转录音，四家拼一个 Agent，一年账单 $0。见「第四步」。
+
+## 第一步：先对照 9 个额度的门槛与有效期
 
 先看要不要绑卡，再看有效期：免卡、每月重置的排前面；一次性或要实名的，按你能不能在窗口内用完来选。
 
@@ -102,7 +116,7 @@ AI 平台送额度的活动一波接一波，但多数是「一次性、要绑�
 - **[讯飞星火](/d/iflytek-spark-x26-1b-free-tokens/)**：额度：10 亿 Tokens；门槛 / 代价：大陆手机号＋实名；地区：中国区；有效期：31 天
 - **[腾讯云开发 CloudBase](/d/tencent-cloudbase-miniprogram-ai-pack/)**：额度：10 亿 Token＋10 万张图；门槛 / 代价：微信小程序号，限小程序端；地区：中国区；有效期：6 个月
 
-## 免绑卡就能领的 5 家
+## 第二步：免绑卡就能领的 5 家
 
 这 5 家只要邮箱或 GitHub 登录，不填卡号也不会产生扣费；代价是额度一次性、有有效期，或者每天限次数。
 
@@ -112,7 +126,7 @@ AI 平台送额度的活动一波接一波，但多数是「一次性、要绑�
 - **[OpenRouter](/d/openrouter-qwen4-max-free/)**：$0 多模型，Google/GitHub 登录建 Key，模型名带 :free 就能调；20 次/分、每天 50 次。
 - **[Exa](/d/exa-api-40-credits-codes/)**：每月 $10＋$40 码，Billing 里兑 EXA20FREEBUFF、EXA20FIRESHIP 各 $20；社区码可能随时失效。
 
-## 要绑卡或中国区实名的 4 家
+## 第三步：要绑卡或中国区实名的 4 家
 
 这 4 家额度更大，但要么填卡号才发放，要么要大陆手机号与实名、微信小程序账号；先把账单页和弹窗勾选看清楚再领。
 
@@ -121,7 +135,7 @@ AI 平台送额度的活动一波接一波，但多数是「一次性、要绑�
 - **[讯飞星火](/d/iflytek-spark-x26-1b-free-tokens/)**：10 亿 Tokens，大陆号注册＋实名，在模型广场领取，31 天有效；弹窗默认勾了按量计费。
 - **[腾讯云开发 CloudBase](/d/tencent-cloudbase-miniprogram-ai-pack/)**：10 亿 Token＋10 万张图，管理员报名，一账号一次、12-31 截止；只抵小程序与云函数。
 
-## $0 搭一个 AI Agent：四块额度怎么拼
+## 第四步：$0 搭一个 AI Agent，四块额度怎么拼
 
 上面 9 家不必全领。把「想、搜、跑、听」四件事分别用免费额度顶上，一个能自己查资料、写代码、转写录音的 Agent 就能零成本跑起来。
 

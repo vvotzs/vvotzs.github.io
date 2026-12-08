@@ -27,11 +27,11 @@ body_en: |
 
   ## The short answer: you claim it, and prepay first
 
-  - **What you get**: Google AI Pro gets $10 a month in Google Cloud credits, Ultra 5x $40 and Ultra 20x $100; AI Plus gets none. Each grant is valid for 12 months.
-  - **Who it suits**: People already paying for Pro or Ultra who want the Gemini API for scripts, coding tools or small apps; subscribing just for the credit doesn't add up, since it's about half the monthly price.
-  - **The big catch**: Months before you create a developer profile aren't paid out; on the Gemini API you must prepay at least $5 first, and the credit stops applying when that prepaid balance hits zero.
+  - **What you get**: Google AI Pro gets $10 a month in Google Cloud credits, Ultra 5x $40 and Ultra 20x $100; AI Plus gets none. Each grant is valid for 12 months. See Step 1.
+  - **Who it suits**: People already paying for Pro or Ultra who want the Gemini API for scripts, coding tools or small apps; subscribing just for the credit doesn't add up, since it's about half the monthly price. See Step 3.
+  - **The big catch**: Months before you create a developer profile aren't paid out; on the Gemini API you must prepay at least $5 first, and the credit stops applying when that prepaid balance hits zero. See Steps 2 and 4.
 
-  ## How much each plan gets
+  ## Step 1: how much each plan gets
 
   Amounts from the Developer Program benefits FAQ and the Google One plan table; prices are US prices.
 
@@ -44,7 +44,7 @@ body_en: |
 
   The Developer Program itself costs nothing, and its standalone paid Premium and Enterprise subscriptions are closed. Google AI Pro, Ultra 5x and Ultra 20x are now the only way to get premium benefits. If you still hold a legacy standalone Premium subscription, Google says you must cancel it to use the credits that come with a Google One plan.
 
-  ## The steps: claim it all inside AI Studio
+  ## Step 2: claim it inside AI Studio
 
   Since 13 Nov 2026 the claim flow lives inside Google AI Studio; these are the points to watch.
 
@@ -58,7 +58,7 @@ body_en: |
   > [!NOTE]
   > **You can also claim outside AI Studio**: The Developer Program benefits page at me.developers.google.com/benefits also lets you pick a billing account; ticking Always use this billing account applies every month automatically. If it shows a promo code instead, paste it on the Cloud console's Billing redeem page. If your billing account isn't in the list, you lack the billing.accounts.redeemPromotion role and need the billing admin to grant it.
 
-  ## What it can and can't pay for
+  ## Step 3: what it can and can't pay for
 
   It's a Google Cloud promotional credit, not extra usage in the Gemini app.
 
@@ -68,7 +68,7 @@ body_en: |
   - **No stacking, no moving**: Credits from several subscription accounts can't be combined on one billing account, and credits already applied to a billing account can't be moved to another.
   - **Not the $300 welcome credit**: Google Cloud's $300 welcome credit can't pay for the Gemini API or AI Studio on billing accounts opened after 2 Mar 2026; the Developer Program credit from your plan can.
 
-  ## Expiry, stacking and the $5 prepay
+  ## Step 4: expiry, no backdating and the $5 prepay
 
   - **12 months per grant**: Each monthly grant is valid for 12 months from issue, grants stack month to month and the earliest-expiring is spent first; whatever is left after a year expires and can't roll over further.
   - **Not retroactive**: Grants start only once you have a developer profile, whatever date your subscription began; months in between are lost.
@@ -126,11 +126,11 @@ body_en: |
 
 ## 先说结论：订阅附带的额度，要自己领、要先预充
 
-- **给什么**：Google AI Pro 每月 $10，Ultra 5x 每月 $40，Ultra 20x 每月 $100 的 Google Cloud 额度；AI Plus 没有。每笔自发放起 12 个月有效。
-- **适合谁**：已经在订 Pro 或 Ultra、又想用 Gemini API 写脚本、接编程工具或做小应用的人；只为这笔额度去订阅不划算，额度只占月费的一半左右。
-- **最大的坑**：建开发者资料之前的月份不补发；用在 Gemini API 上须先往结算账号预充至少 $5，预充余额归零时额度也停用。
+- **给什么**：Google AI Pro 每月 $10，Ultra 5x 每月 $40，Ultra 20x 每月 $100 的 Google Cloud 额度；AI Plus 没有。每笔自发放起 12 个月有效。见「第一步」。
+- **适合谁**：已经在订 Pro 或 Ultra、又想用 Gemini API 写脚本、接编程工具或做小应用的人；只为这笔额度去订阅不划算，额度只占月费的一半左右。见「第三步」。
+- **最大的坑**：建开发者资料之前的月份不补发；用在 Gemini API 上须先往结算账号预充至少 $5，预充余额归零时额度也停用。见「第二步」「第四步」。
 
-## 各档方案每月给多少
+## 第一步：先看你的方案每月给多少
 
 金额取自开发者计划权益 FAQ 与 Google One 方案表；月费为美区价格。
 
@@ -143,7 +143,7 @@ body_en: |
 
 开发者计划本身免费，原来单独收费的 Premium 与 Enterprise 订阅已停售；现在想拿高级权益，官方只给 Google AI Pro、Ultra 5x、Ultra 20x 这一条路。还挂着旧版独立 Premium 的人，官方写明要先取消旧订阅，才能领 Google One 方案带的额度。
 
-## 精简步骤：在 AI Studio 里一次领完
+## 第二步：在 AI Studio 里一次领完
 
 2026-11-13 起领取流程并进了 Google AI Studio；下面只标出要留神的节点。
 
@@ -157,7 +157,7 @@ body_en: |
 > [!NOTE]
 > **不用 AI Studio 也能领**：在开发者计划的权益页 me.developers.google.com/benefits 也能选结算账号领取，勾「Always use this billing account」即每月自动入账；如果页面给的是兑换码，就到 Cloud 控制台的 Billing → Redeem 页粘贴。下拉列表里看不到结算账号，说明当前账号缺 billing.accounts.redeemPromotion 权限，要找结算管理员授权。
 
-## 能花在哪，不能花在哪
+## 第三步：确认能花在哪，不能花在哪
 
 这是一笔 Google Cloud 促销额度，不是 Gemini 应用里的用量。
 
@@ -167,7 +167,7 @@ body_en: |
 - **不能叠加、不能转移**：多个订阅账号的额度不能合并到同一个结算账号；已领到某个结算账号的额度不能再挪到别的账号。
 - **别和 $300 欢迎额度混**：Google Cloud 新客的 $300 欢迎额度，2026-03-02 之后开的结算账号不能付 Gemini API 与 AI Studio；订阅附带的这笔开发者计划额度则可以。
 
-## 到期、滚存与 $5 预充
+## 第四步：12 个月、不回溯与 $5 预充
 
 - **每笔 12 个月**：每月那笔额度自发放日起 12 个月内有效，月与月之间可以累积，系统先扣最早到期的；满一年仍没用完的部分作废，不能再顺延。
 - **不回溯**：只有建好开发者资料之后才开始发，不论订阅从哪天开始；早订阅、晚建资料，中间的月份拿不到。

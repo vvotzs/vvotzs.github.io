@@ -28,12 +28,12 @@ body_en: |
 
   ## The short answer: fixed content first, variables last
 
-  - **On by default**: Caching needs no sign-up or parameter, and the docs mention no write or storage fee.
-  - **How a hit works**: A later request has to fully match a cache prefix unit already stored; any difference at the start means that unit doesn't count.
-  - **How to confirm**: Read prompt_cache_hit_tokens and prompt_cache_miss_tokens in the response's usage.
-  - **Add off-peak**: Every rate halves outside peak hours, so run batch jobs then.
+  - **On by default**: Caching needs no sign-up or parameter, and the docs mention no write or storage fee. See Step 1.
+  - **How a hit works**: A later request has to fully match a cache prefix unit already stored; any difference at the start means that unit doesn't count. See Steps 2 and 3.
+  - **How to confirm**: Read prompt_cache_hit_tokens and prompt_cache_miss_tokens in the response's usage. See Step 4.
+  - **Add off-peak**: Every rate halves outside peak hours, so run batch jobs then. See Steps 1 and 5.
 
-  ## Official prices and peak hours
+  ## Step 1: know the prices and the peak hours
 
   Prices are USD per million tokens, off-peak first with the peak rate in brackets.
 
@@ -45,7 +45,7 @@ body_en: |
   > [!NOTE]
   > **Prices change**: DeepSeek reserves the right to adjust prices, so check the pricing page again before launching or running a big batch.
 
-  ## How hits work: a prefix unit has to match in full
+  ## Step 2: how a prefix unit has to match
 
   The docs say each cached prefix is an independent, complete unit, and a later request only hits if it fully matches one. Units are stored in these cases:
 
@@ -56,14 +56,14 @@ body_en: |
   > [!WARNING]
   > **Same start, different endings: the first two miss**: In the official example, two requests with the same system prompt and document but different questions both miss; once the shared prefix is detected, the third one hits. Don't budget on "only the first call misses".
 
-  ## How to order the prompt
+  ## Step 3: how to order the prompt
 
   - **Fixed content first**: Put the role, long rules, output format, examples and any long document you query repeatedly at the very start of messages, word for word the same every time.
   - **Variables last**: User IDs, timestamps and this call's question change every time, so put them in the last user message, never at the start of the system prompt.
   - **Carry chat history unchanged**: Send earlier messages exactly as they were and append; don't edit the system prompt mid-chat or insert fresh retrieval results into the middle of the history.
   - **Keep tool definitions identical**: With Tool Calls, send the same tools in the same order every time (not stated separately in the docs; inferred from the prefix-match rule).
 
-  ## How to check for hits
+  ## Step 4: confirm hits in usage
 
   DeepSeek adds two fields to usage in each response:
 
@@ -71,7 +71,7 @@ body_en: |
   - **prompt\_cache\_miss\_tokens**: Input tokens in this request not served from cache, billed at the miss rate.
   - **Hit rate**: Divide hits by hits plus misses. Log both fields; if several requests with the same prefix still show 0 hits, check the prefix for timestamps, IDs or other changing values.
 
-  ## A worked example: what caching and off-peak save
+  ## Step 5: do the maths and pick your hours
 
   An estimate on deepseek-flash: 1,000 requests, each with a 10,000-token fixed prefix, 500 variable tokens and 500 output tokens.
 
@@ -127,12 +127,12 @@ DeepSeek API 的上下文硬盘缓存对所有用户默认开启，不用改代�
 
 ## 先说结论：固定内容放前面，变量放最后
 
-- **默认开启**：缓存不用申请、不用传参数，官方没写缓存写入或存储费用。
-- **怎么命中**：后一次请求要完整匹配一个已写入缓存的前缀单元，开头任何一处不同，这一段就不算命中。
-- **怎么确认**：看返回 usage 里的 prompt_cache_hit_tokens 和 prompt_cache_miss_tokens。
-- **再叠加错峰**：非高峰时段所有单价减半，批量任务放到非高峰跑。
+- **默认开启**：缓存不用申请、不用传参数，官方没写缓存写入或存储费用。见「第一步」。
+- **怎么命中**：后一次请求要完整匹配一个已写入缓存的前缀单元，开头任何一处不同，这一段就不算命中。见「第二步」「第三步」。
+- **怎么确认**：看返回 usage 里的 prompt_cache_hit_tokens 和 prompt_cache_miss_tokens。见「第四步」。
+- **再叠加错峰**：非高峰时段所有单价减半，批量任务放到非高峰跑。见「第一步」「第五步」。
 
-## 官方价格与峰谷时段
+## 第一步：先看清价格与峰谷时段
 
 以下为每 100 万 tokens 的美元价，先写非高峰价，括号里是高峰价。
 
@@ -144,7 +144,7 @@ DeepSeek API 的上下文硬盘缓存对所有用户默认开启，不用改代�
 > [!NOTE]
 > **价格会变**：官方写明保留调价权利，上线或批量跑任务前再看一眼定价页。
 
-## 缓存怎么命中：前缀单元要完整匹配
+## 第二步：搞懂前缀单元怎么匹配
 
 官方文档说，每个缓存前缀是一个独立、完整的单元，后续请求必须完整匹配某个单元才算命中。单元在这几种情况下写入：
 
@@ -155,14 +155,14 @@ DeepSeek API 的上下文硬盘缓存对所有用户默认开启，不用改代�
 > [!WARNING]
 > **开头相同、结尾不同的请求，前两次都不命中**：官方示例里，前两次请求的 system 加文档相同、问题不同，都没有命中；系统识别出公共前缀后，第三次才命中。所以不要只按「第一次未命中、之后都命中」来估算。
 
-## 提示词怎么排
+## 第三步：按这个顺序排提示词
 
 - **固定内容放最前**：system 里的角色设定、长规则、输出格式、示例，以及要反复问的长文档，放在 messages 的最前面，每次逐字不变。
 - **变量放最后**：用户 ID、时间、本次的问题这类每次都变的内容，放在最后一条 user 消息里，不要写进 system 开头。
 - **多轮对话原样带上历史**：每轮把之前的消息原封不动带上再追加，不要中途改 system，也不要把新检索到的内容插进历史中间。
 - **工具定义保持一致**：用 Tool Calls 时，工具列表每次保持同样的顺序和内容（官方文档没单独写，按前缀匹配规则推断）。
 
-## 怎么看有没有命中
+## 第四步：用 usage 两个字段确认命中
 
 DeepSeek 在返回的 usage 里加了两个字段：
 
@@ -170,7 +170,7 @@ DeepSeek 在返回的 usage 里加了两个字段：
 - **prompt\_cache\_miss\_tokens**：本次输入里没命中的 token 数，按未命中价计费。
 - **命中率**：用 hit 除以 hit 加 miss。把这两个字段记进日志，连续几次相同前缀的请求 hit 仍是 0，先查前缀里有没有混进时间、ID 这类会变的内容。
 
-## 算一笔账：缓存加错峰能省多少
+## 第五步：算一笔账，决定跑在哪个时段
 
 示例估算，模型用 deepseek-flash：跑 1,000 次请求，每次 10,000 tokens 固定前缀、500 tokens 变量、输出 500 tokens。
 

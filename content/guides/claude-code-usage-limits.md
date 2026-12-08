@@ -28,10 +28,10 @@ body_en: |
   ## The short answer: one allowance, two limits
 
   - **Shared**: Usage in Claude on the web, desktop and mobile and in Claude Code, IDE extensions included, counts against the same limits.
-  - **Two limits**: The 5-hour limit starts with your first message and resets in full five hours later; the weekly limit resets at a fixed day and time assigned to your account. Verified Ultra accounts have no 5-hour limit.
-  - **Where to check**: Settings > Usage on claude.ai shows the current session and the next reset; in Claude Code, use /usage.
+  - **Two limits**: The 5-hour limit starts with your first message and resets in full five hours later (see Step 2); the weekly limit resets at a fixed day and time assigned to your account (see Step 3). Verified Ultra accounts have no 5-hour limit.
+  - **Where to check**: Settings > Usage on claude.ai shows the current session and the next reset; in Claude Code, use /usage. The four options at the limit are in Step 4.
 
-  ## Usage and price by plan
+  ## Step 1: know which plan you are on
 
   Prices are US web prices from claude.com; in-app prices can differ. Anthropic gives multiples of Pro rather than fixed message counts.
 
@@ -43,20 +43,20 @@ body_en: |
   > [!NOTE]
   > **Is your Ultra account verified?**: Anthropic verifies accounts automatically using factors like account and payment history. Open Settings > Usage: if there's no Current session bar, you're verified. Verifying a phone number at checkout is separate and doesn't lift the temporary limit.
 
-  ## How the 5-hour limit works
+  ## Step 2: how the 5-hour limit works
 
   - **When it starts**: The period starts when you send your first message and resets in full five hours later. If you run out sooner, you wait until it resets.
   - **What uses it up**: Anthropic lists conversation length and complexity, the features you use, the model and the effort level; longer attachments and longer conversations mean fewer messages.
   - **Switching models doesn't help**: The Claude Code docs say the session and weekly windows are shared across all models, so /model won't restore access after a limit.
 
-  ## The weekly limit resets at a fixed time, not on a rolling basis
+  ## Step 3: the weekly limit resets at a fixed time
 
   The weekly limit covers all models and resets once a week at a fixed time assigned to your account. The day and time don't change with when you start using Claude or when your subscription began, and you get the full allowance each cycle. Settings > Usage shows the next reset.
 
   > [!WARNING]
   > **Chat spends the same allowance**: Long chats and tasks on the web reduce what's left for Claude Code that week. Anthropic also reserves the right to adjust limits for capacity, including extra weekly or monthly caps.
 
-  ## What happens at the limit, and your options
+  ## Step 4: what happens at the limit, and your options
 
   - **Wrap-up allowance**: If you hit the 5-hour limit mid-response, Claude Code may show "Usage limit reached · wrapping up" and finish the step in progress. The allowance is small, capped and counts toward your weekly limit. On Pro it applies up to once per weekly period; on Max it can apply each time you hit a 5-hour limit. It's rolling out gradually.
   - **Turn on usage credits**: Pro, Max and Ultra can turn on usage credits to keep working past the limit at extra cost; /usage-credits in Claude Code opens Settings > Usage on claude.ai.
@@ -66,7 +66,7 @@ body_en: |
   > [!WARNING]
   > **Check ANTHROPIC\_API\_KEY**: If the ANTHROPIC\_API\_KEY environment variable is set, Claude Code authenticates with that key and you're billed for API usage instead of using your subscription. To stay within the plan, decline the API credit option and check what's left with /status.
 
-  ## Ways to save usage from the Claude Code docs
+  ## Step 5: ways to save usage, from the official docs
 
   The Claude Code docs say token use grows with context size; each of these comes from the official docs.
 
@@ -112,10 +112,10 @@ body_en: |
 ## 先说结论：一份额度，两层限额
 
 - **共用**：Claude 网页、桌面、手机端和 Claude Code（含 IDE 插件）的用量都算进同一套限额。
-- **两层**：5 小时限额从你发出第一条消息起算、5 小时后整额恢复；每周限额在账号固定的日期和时间重置。Ultra 验证账号没有 5 小时限额。
-- **在哪看**：claude.ai 的 Settings > Usage 显示本轮已用和下次重置时间；Claude Code 里可以用 /usage。
+- **两层**：5 小时限额从你发出第一条消息起算、5 小时后整额恢复（见「第二步」）；每周限额在账号固定的日期和时间重置（见「第三步」）。Ultra 验证账号没有 5 小时限额。
+- **在哪看**：claude.ai 的 Settings > Usage 显示本轮已用和下次重置时间；Claude Code 里可以用 /usage。撞到上限后的四个选项见「第四步」。
 
-## 各档方案的用量与价格
+## 第一步：先认清你用的是哪一档
 
 价格为 claude.com 定价页的美元网页订阅价，手机应用内价格可能不同；Anthropic 不公布固定条数，只给相对 Pro 的倍数。
 
@@ -127,20 +127,20 @@ body_en: |
 > [!NOTE]
 > **Ultra 是否已验证**：Anthropic 按账号和付款记录等自动验证，无需手动操作；打开 Settings > Usage，看不到 Current session 进度条就说明已验证。结账时验证手机号是另一回事，不会解除临时限额。
 
-## 5 小时限额怎么算
+## 第二步：5 小时限额怎么起算
 
 - **起点**：从你发出第一条消息开始计时，5 小时后整额恢复；中途用完，就等到恢复时间再用。
 - **什么影响消耗**：官方列出的因素有：对话长度和复杂度、用到的功能、所选模型和 effort 档位；附件越长、当前对话越长，能发的消息越少。
 - **换模型无效**：Claude Code 文档写明，订阅的会话和每周额度跨所有模型共用，撞限额后用 /model 换模型恢复不了。
 
-## 每周限额：固定时间重置，不是滚动
+## 第三步：每周限额在固定时间重置
 
 每周限额覆盖所有模型，在分配给你账号的固定时间每周重置一次。重置的星期几和时间不随你何时开始使用、何时开始订阅而变化，每个周期都给满额。下次重置时间在 Settings > Usage 里看。
 
 > [!WARNING]
 > **聊天也在花同一份**：在网页端跑长对话、长任务，同样会减少这一周留给 Claude Code 的余量。Anthropic 也保留按容量调整限额、另设每周或每月上限的权利。
 
-## 撞到限额时会发生什么、能怎么办
+## 第四步：撞到限额时会发生什么、能怎么办
 
 - **收尾额度**：回答写到一半撞上 5 小时限额时，Claude Code 可能显示「Usage limit reached · wrapping up」，把当前这一步做完；这部分很小、有上限，并计入每周限额。Pro 每个每周周期最多一次，Max 每次撞 5 小时限额都可能触发。该功能逐步推出。
 - **开 usage credits**：Pro、Max、Ultra 都可以开启 usage credits，在限额之后继续用，按量另计费；在 Claude Code 里运行 /usage-credits 会打开 claude.ai 的 Settings > Usage。
@@ -150,7 +150,7 @@ body_en: |
 > [!WARNING]
 > **检查 ANTHROPIC\_API\_KEY**：系统里设了 ANTHROPIC\_API\_KEY 环境变量时，Claude Code 会用这个 Key 认证，产生 API 费用，而不是用订阅额度。想留在订阅额度内，遇到 API 额度选项时拒绝，并用 /status 查看剩余额度。
 
-## Claude Code 官方文档里的省用量做法
+## 第五步：按官方文档省用量
 
 Claude Code 文档说，token 消耗随上下文大小增加；以下做法都出自官方文档。
 

@@ -27,11 +27,13 @@ body_en: |
 
   ## The short answer: know which route you're on
 
-  - **No funding needed**: Google for Startups Start tier ($2,000), AWS Activate Founders (up to $5,000), Microsoft for Startups ($5,000 after verification), plus ElevenLabs grants, NVIDIA Inception, Pinecone and TinyFish Tier 1. Anthropic's direct cohort is full and closed for now.
-  - **Through a VC or partner**: API credits from OpenAI and Anthropic, Google's Scale tiers, AWS Activate Portfolio, Modal, Cloudflare's higher tiers and TinyFish Tier 2 all depend on a partner VC, an accelerator or a set funding stage.
-  - **The big catch**: Credits may not reach the model you want: Google's exclude third-party models, Anthropic's don't work on AWS, Google Cloud or Azure, and Cloudflare's no longer cover Workers AI for startups joining from 1 Dec.
+  - **No funding needed**: Google for Startups Start tier ($2,000), AWS Activate Founders (up to $5,000), Microsoft for Startups ($5,000 after verification), plus ElevenLabs grants, NVIDIA Inception, Pinecone and TinyFish Tier 1. Anthropic's direct cohort is full and closed for now. See Step 1.
+  - **Through a VC or partner**: API credits from OpenAI and Anthropic, Google's Scale tiers, AWS Activate Portfolio, Modal, Cloudflare's higher tiers and TinyFish Tier 2 all depend on a partner VC, an accelerator or a set funding stage. See Step 1.
+  - **The big catch**: Credits may not reach the model you want: Google's exclude third-party models, Anthropic's don't work on AWS, Google Cloud or Azure, and Cloudflare's no longer cover Workers AI for startups joining from 1 Dec. See Step 2.
 
-  ## Programs you can join without funding
+  ## Step 1: work out which route you're on
+
+  ### Programs you can join without funding
 
   Most want a company email and a live website; some want the company incorporated.
 
@@ -45,7 +47,7 @@ body_en: |
   - **Cloudflare for Startups Tier 3**: $10k for a year; the tier says bootstrapped or under $1M raised. For AI: from 1 Dec, Workers AI isn't covered for new startups and AI Gateway never is; Workers, Vectorize and D1 still are.
   - **Anthropic Claude Startups (closed for now)**: The official page says the current cohort is full and no new applications are being taken; you can subscribe to hear about the next one. Members get partner discounts and credits (up to $45,000 in value, per Anthropic) and biweekly Applied AI group sessions.
 
-  ## Programs that go through a VC, accelerator or partner
+  ### Programs that go through a VC, accelerator or partner
 
   If you're unsure whether your investor is a partner, asking them is fastest.
 
@@ -58,14 +60,14 @@ body_en: |
   - **Cloudflare Tier 2 / Tier 1**: Tier 2 is $100k (under $5M raised) and Tier 1 $350k ($5M+), both requiring an affiliated investor; credits last a year with no extension, and the Workers AI rule above applies.
   - **TinyFish Tier 2**: For teams in an accelerator or backed by VCs or angels, at any product stage: a year of free TinySearch and TinyFetch at 4x limits, 50% off TinyAgent and TinyBrowser for 24 months and $500 in the wallet, valued at up to $12,000. Proof such as a batch page, program profile or funding news is required.
 
-  ## Can cloud startup credits pay for models?
+  ## Step 2: check the credits reach your model
 
   - **Google: Gemini yes, third-party models no**: Startup credits only cover Google's own pay-as-you-go Google Cloud products. Gemini and Gemma count; third-party models in Model Garden or Marketplace, Claude included, are billed separately, as are subscription products.
   - **AWS: third-party models on Bedrock count**: The Activate terms say credits can offset AWS Marketplace charges for third-party foundation models on Bedrock; AWS names models from Anthropic, OpenAI, Mistral AI and Meta.
   - **Microsoft: Azure OpenAI and Foundry**: The FAQ lists Foundry Tools, Azure OpenAI and Azure Machine Learning as eligible; which models and billing types count is best checked in the Azure portal.
   - **The other way round: Anthropic credits stay off cloud**: Claude Startups credits only work on the first-party API via Claude Console. To run Claude on Bedrock or Google Cloud you'd rely on those clouds' own credits.
 
-  ## Before you apply: what most programs ask for
+  ## Step 3: get the paperwork ready
 
   1. Set up an email on your website's domain: Google, Cloudflare, ElevenLabs and TinyFish all reject personal addresses, and Google wants the receiving Google Cloud account run by a user on that domain.
   2. Get a live website that describes the company, team and product: Google screens out sites heavy with AI-generated content and won't consider empty or placeholder sites; Cloudflare also checks for a public LinkedIn, X or GitHub presence.
@@ -122,11 +124,13 @@ body_en: |
 
 ## 先说结论：先看自己属于哪一类
 
-- **不用融资也能申请**：Google for Startups Start 档 $2,000、AWS Activate Founders 最高 $5,000、Microsoft for Startups 验证后 $5,000 起，以及 ElevenLabs 创业资助、NVIDIA Inception、Pinecone、TinyFish Tier 1；Anthropic 的直接申请当期已满员、暂停受理。
-- **要 VC 或合作方**：OpenAI 与 Anthropic 的 API 额度、Google Scale 档、AWS Activate Portfolio、Modal、Cloudflare 的高档位与 TinyFish Tier 2，都要求合作 VC、加速器或指定融资阶段。
-- **最大的坑**：额度不一定能花在你想用的模型上：Google 额度不含第三方模型，Anthropic 额度不能在 AWS、Google Cloud、Azure 上用，Cloudflare 自 12 月 1 日起新入选的 Workers AI 不在额度内。
+- **不用融资也能申请**：Google for Startups Start 档 $2,000、AWS Activate Founders 最高 $5,000、Microsoft for Startups 验证后 $5,000 起，以及 ElevenLabs 创业资助、NVIDIA Inception、Pinecone、TinyFish Tier 1；Anthropic 的直接申请当期已满员、暂停受理。见「第一步」。
+- **要 VC 或合作方**：OpenAI 与 Anthropic 的 API 额度、Google Scale 档、AWS Activate Portfolio、Modal、Cloudflare 的高档位与 TinyFish Tier 2，都要求合作 VC、加速器或指定融资阶段。见「第一步」。
+- **最大的坑**：额度不一定能花在你想用的模型上：Google 额度不含第三方模型，Anthropic 额度不能在 AWS、Google Cloud、Azure 上用，Cloudflare 自 12 月 1 日起新入选的 Workers AI 不在额度内。见「第二步」。
 
-## 不需要融资也能申请的
+## 第一步：分清你走哪条申请路
+
+### 不需要融资也能申请的
 
 大多要求公司邮箱、能访问的官网，部分要求公司已注册。
 
@@ -140,7 +144,7 @@ body_en: |
 - **Cloudflare for Startups Tier 3**：$10k 额度、一年有效，档位写的是自筹资金或融资不足 $1M。AI 方面：12 月 1 日起新入选的初创 Workers AI 不在额度内，AI Gateway 也不抵扣；Workers、Vectorize、D1 等仍可用。
 - **Anthropic Claude Startups（暂停申请）**：官方页写明当期已满员、暂不接受新申请，可订阅通讯等下一期开放；在册成员可用合作方工具折扣与额度（官方称最高价值 $45,000），并参加隔周的 Applied AI 小组答疑。
 
-## 需要 VC、加速器或合作方的
+### 需要 VC、加速器或合作方的
 
 不确定自己的投资方在不在合作名单里，直接问投资方最快。
 
@@ -153,14 +157,14 @@ body_en: |
 - **Cloudflare Tier 2 / Tier 1**：Tier 2 $100k（融资不足 $5M），Tier 1 $350k（融资 $5M 以上），都要求由合作投资方投资；额度一年有效、不能延期，Workers AI 规则同上。
 - **TinyFish Tier 2**：进过加速器或拿过 VC、天使投资的团队，不限产品阶段：一年 TinySearch 与 TinyFetch 免费且限速 4 倍，TinyAgent 与 TinyBrowser 24 个月五折，起步钱包 $500，官方估值最高 $12,000；要提供批次页、项目资料或融资新闻作证明。
 
-## 云厂商的初创额度能不能花在模型上
+## 第二步：确认额度能不能花在模型上
 
 - **Google：Gemini 可以，第三方模型不行**：初创额度只抵 Google 自有、按量计费的 Google Cloud 产品；Gemini、Gemma 在内，Model Garden 或 Marketplace 上的第三方模型（例如 Claude）另行计费，订阅制产品也不抵。
 - **AWS：Bedrock 上的第三方模型可以**：Activate 条款写明额度可抵 Bedrock 第三方基础模型经 AWS Marketplace 产生的费用，官方举例包括 Anthropic、OpenAI、Mistral AI、Meta 的模型。
 - **Microsoft：Azure OpenAI 与 Foundry**：官方 FAQ 把 Foundry Tools、Azure OpenAI 服务和 Azure 机器学习列为可用范围；具体哪些模型与计费方式在额度内，以 Azure 控制台为准。
 - **反过来：Anthropic 额度不进云**：Claude Startups 的额度只用于 Claude Console 的一方 API；想在 Bedrock 或 Google Cloud 上用 Claude，得靠这两家自己的初创额度。
 
-## 申请前准备：几家都会问的东西
+## 第三步：按清单把材料备齐
 
 1. 准备与官网同域名的公司邮箱：Google、Cloudflare、ElevenLabs、TinyFish 都写明不收个人邮箱；Google 还要求接收额度的 Google Cloud 账号由同域名用户管理。
 2. 让官网能访问，并写清公司、团队与产品：Google 会筛查大量 AI 生成内容的网站，空站和占位页不受理；Cloudflare 还要看 LinkedIn、X 或 GitHub 上的公开动态。

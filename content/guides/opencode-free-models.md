@@ -32,7 +32,7 @@ body_en: |
   - **Longer-term free**: OpenRouter's :free models, NVIDIA NIM, Groq's Free plan and the Gemini API free tier are rate-limited but have no end date; local Ollama has no cap beyond your hardware.
   - **The big catch**: Free models can disappear any day and some keep your data during the free period. Keep company code and secrets off free tiers, and hold a pay-as-you-go API in reserve for work that matters.
 
-  ## Reading the limits: RPM, RPD and TPD
+  ## Step 1: read the limit names first, RPM, RPD and TPD
 
   Free tiers almost all limit by these measures, and a coding agent fires many requests per task.
 
@@ -43,7 +43,7 @@ body_en: |
   - **One-off credit**: New-user grants such as Volcengine Ark's: gone once spent, fine for a trial, not for everyday use.
   - **Local models**: Ollama runs on your own computer with no request cap; the cost is VRAM, RAM and model size.
 
-  ## Global providers: seven free options
+  ## Step 2: seven free routes from global providers
 
   Ordered from easiest to set up; the sign-up notes tag lists what each provider asks for, and anything we haven't confirmed is collected under Caveats and open questions.
 
@@ -55,7 +55,7 @@ body_en: |
   - **Cloudflare Workers AI**: Free allowance: 10,000 Neurons a day; Limits: DeepSeek, GLM and Kimi need a paid plan; Sign-up notes: Cloudflare account
   - **Ollama local models**: Free allowance: Unlimited on your own machine; Limits: Bound by your VRAM and RAM; Ollama's cloud models are paid; Sign-up notes: No account for local models
 
-  ## China-based providers: three free options and one paid reference
+  ## Step 3: three free offers from China-based providers
 
   Most China-based platforms ask for a phone number and real-name ID checks; DeepSeek isn't free and is listed as a pay-as-you-go reference.
 
@@ -66,7 +66,7 @@ body_en: |
   - **Volcengine Ark**: Free allowance: 500k tokens per model for new users; Limits: One-off; activate the model service first; Sign-up notes: Real-name ID check after activation
   - **DeepSeek API (paid reference)**: Free allowance: deepseek-flash input (cache miss) $0.15–0.30/M, output $0.6–1.2/M; Limits: Not free; half price off-peak; Sign-up notes: New-user credit and ID check not stated
 
-  ## Connecting them in OpenCode
+  ## Step 4: connect them in OpenCode
 
   1. Built-in free models: open OpenCode, run /models and pick one marked Free.
   2. Providers already in the catalog (OpenRouter, Groq, DeepSeek and others): run /connect, choose the provider, enter its API key, then pick a model in /models. OpenRouter also reads OPENROUTER\_API\_KEY from the environment.
@@ -74,7 +74,7 @@ body_en: |
   4. Local Ollama: run ollama serve and pull a model; OpenCode probes 127.0.0.1:11434 and lists it in /models with no account to connect.
   5. To hide the built-in free models, set OPENCODE\_DISABLE\_FREE\_MODELS=1.
 
-  ## Three setups: easy, mixed, quality first
+  ## Step 5: pick a setup for how you work
 
   - **Easy: built-in free models only**: No other sign-ups; rotate through /models and switch when one is removed or hits its limit. Good for trying OpenCode out.
   - **Mixed: built-in, one free API and local**: Use the built-in models day to day, connect one of OpenRouter, Groq or a Zhipu Flash model as backup, and hand small edits to local Ollama to save hosted quota.
@@ -127,11 +127,11 @@ OpenCode 是开源的终端 AI 编程代理，自带一批限时免费模型，�
 
 ## 先说结论：先用内置限免，再接一家免费 API 兜底
 
-- **最省事**：装好 OpenCode 后在 /models 里直接选带 Free 的模型，官方表 2026-12-08 共 13 款，全部限时免费、只能在 OpenCode 客户端里用。
-- **长期免费**：OpenRouter 的 :free 模型、NVIDIA NIM、Groq Free、Gemini API 免费档按次数或 token 限流但没有到期日；本地 Ollama 不限量，只看你的电脑。
-- **最大的坑**：限免模型随时下架，部分模型免费期会留存数据；别把公司代码或密钥交给免费档，关键任务留一家付费按量 API 作后备。
+- **最省事**：装好 OpenCode 后在 /models 里直接选带 Free 的模型，官方表 2026-12-08 共 13 款，全部限时免费、只能在 OpenCode 客户端里用。见「第四步」。
+- **长期免费**：OpenRouter 的 :free 模型、NVIDIA NIM、Groq Free、Gemini API 免费档按次数或 token 限流但没有到期日；本地 Ollama 不限量，只看你的电脑。见「第二步」和「第三步」。
+- **最大的坑**：限免模型随时下架，部分模型免费期会留存数据；别把公司代码或密钥交给免费档，关键任务留一家付费按量 API 作后备。见「第五步」。
 
-## 先读懂限额：RPM、RPD 与 TPD
+## 第一步：先读懂限额口径，RPM、RPD 与 TPD
 
 免费档几乎都按这几种口径限流，编程代理一次任务会连发很多请求。
 
@@ -142,7 +142,7 @@ RPM 是每分钟请求数，RPD 是每天请求数，TPM / TPD 是每分钟 / �
 - **一次性额度**：火山方舟这类新用户赠送：用完即止，适合试跑，不适合长期当主力。
 - **本地模型**：Ollama 在自己电脑上跑，不限次数，代价是显存、内存和模型大小。
 
-## 海外平台：7 条免费路子对照
+## 第二步：海外平台的 7 条免费路子
 
 按上手难度排；「大陆可用」一项只写官方写明的情况，标 — 的为官方未写明，汇总在「提醒与待核实」。
 
@@ -154,7 +154,7 @@ RPM 是每分钟请求数，RPD 是每天请求数，TPM / TPD 是每分钟 / �
 - **Cloudflare Workers AI**：免费内容：每天 10,000 Neurons；限制：DeepSeek、GLM、Kimi 等模型要付费计划；大陆：—
 - **Ollama 本地模型**：免费内容：本机运行不限次数；限制：取决于显存与内存；Ollama 云端模型收费；大陆：本地运行
 
-## 国内平台：3 家免费额度与 1 个付费参考
+## 第三步：国内平台 3 家免费额度
 
 国内平台多数要手机号与实名；DeepSeek 不免费，列出来作按量付费的参照。
 
@@ -165,7 +165,7 @@ RPM 是每分钟请求数，RPD 是每天请求数，TPM / TPD 是每分钟 / �
 - **火山方舟**：免费内容：新用户每个模型 50 万 tokens；限制：一次性额度；要先开通模型服务；大陆：可用；需实名
 - **DeepSeek API（付费参考）**：免费内容：deepseek-flash 输入（未命中缓存）$0.15–0.30/M，输出 $0.6–1.2/M；限制：不免费；错峰时段半价；大陆：可用；新用户赠额与实名要求未写明
 
-## 在 OpenCode 里接入
+## 第四步：在 OpenCode 里接入
 
 1. 内置免费模型：打开 OpenCode，运行 /models，选名称带 Free 的模型即可。
 2. 目录里已有的平台（OpenRouter、Groq、DeepSeek 等）：运行 /connect，选平台、填 API Key，再用 /models 选模型。OpenRouter 也可以把 OPENROUTER\_API\_KEY 设为环境变量。
@@ -173,7 +173,7 @@ RPM 是每分钟请求数，RPD 是每天请求数，TPM / TPD 是每分钟 / �
 4. 本地 Ollama：先 ollama serve 并 pull 一个模型，OpenCode 会自动探测 127.0.0.1:11434，模型直接出现在 /models，不用连接账号。
 5. 不想看到内置免费模型：设置环境变量 OPENCODE\_DISABLE\_FREE\_MODELS=1。
 
-## 三种搭配：省事、混合、看重质量
+## 第五步：按用途挑一种搭配
 
 - **省事：只用内置免费模型**：不注册任何平台，/models 里换着用；某款下架或报额度用尽就换下一款。适合先试 OpenCode 好不好用。
 - **混合：内置免费 + 一家免费 API + 本地**：日常用内置免费模型，再接 OpenRouter、Groq 或智谱 Flash 其中一家兜底；简单的改名、补注释交给本地 Ollama，省下在线额度。

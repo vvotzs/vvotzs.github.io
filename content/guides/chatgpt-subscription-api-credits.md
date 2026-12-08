@@ -27,12 +27,14 @@ body_en: |
 
   ## The short answer: the credit follows the subscription into one API organization
 
-  - **Which plans qualify**: ChatGPT Pro 100, Pro 200 and Pro 500, plus Business workspaces with paid Standard or Premium seats. Plus, Free, free trials, Enterprise, Edu and legacy Codex seats don't qualify.
-  - **How much**: The three Pro tiers grant $100 / $200 / $500 a month; Business adds $20 per Standard seat and $100 per Premium seat, pooled and capped at $500 a workspace.
-  - **When you can claim**: The paid subscription must have been active for seven days. Changing Pro tiers can create a new subscription with the billing provider, restarting the wait.
-  - **Does it renew**: Once linked, it is granted automatically each billing period; unused credit expires at the end of the cycle and does not roll over.
+  - **Which plans qualify**: ChatGPT Pro 100, Pro 200 and Pro 500, plus Business workspaces with paid Standard or Premium seats. Plus, Free, free trials, Enterprise, Edu and legacy Codex seats don't qualify. See Step 1.
+  - **How much**: The three Pro tiers grant $100 / $200 / $500 a month; Business adds $20 per Standard seat and $100 per Premium seat, pooled and capped at $500 a workspace. See Step 1.
+  - **When you can claim**: The paid subscription must have been active for seven days. Changing Pro tiers can create a new subscription with the billing provider, restarting the wait. See Step 2.
+  - **Does it renew**: Once linked, it is granted automatically each billing period; unused credit expires at the end of the cycle and does not roll over. See Step 4.
 
   ## Step one: check the subscription and seat qualify
+
+  ### Only these plans qualify
 
   The official list is narrow: Pro 100/200/500 and Business workspaces with paid Standard or Premium seats. Business credit pools by seat: five Standard plus three Premium is $100 + $300 = $400; ten Standard plus four Premium would be $600 but the workspace cap makes it $500.
 
@@ -41,6 +43,8 @@ body_en: |
   - **One subscription, one organization**: One eligible subscription or workspace links to one API organization, and an organization can hold only one such active link.
 
   ## Step two: link the organization in ChatGPT or the API platform
+
+  ### Two entry points, either works
 
   Either entry works; the keys are the same email and owning both the subscription and the API organization.
 
@@ -53,6 +57,8 @@ body_en: |
   > **The first grant can be partial**: The first grant is prorated for the days left in the current cycle: a $100 tier activated halfway through gets about $50, with the full amount next cycle. Annual Business gets the year upfront, capped at $6,000.
 
   ## Step three: what the credit pays for, and what it doesn't
+
+  ### What the credit offsets
 
   The credit covers paid API usage billed to the linked organization, including Responses, Chat Completions, Agents, Decisions, GPT-Live and Realtime. Promotional credit is used before purchased API balance. It doesn't raise ChatGPT or signed-in Codex limits and doesn't feed ChatGPT's personal usage-credit or Business workspace balance.
 
@@ -104,12 +110,14 @@ body_en: |
 
 ## 先说结论：钱跟着订阅走，只进一个 API 组织
 
-- **哪些订阅有**：ChatGPT Pro 100、Pro 200、Pro 500，以及有付费 Standard / Premium 席位的 Business 工作区；Plus、Free、免费试用、Enterprise、Edu 与旧 Codex 席位都不算。
-- **每月多少**：Pro 三档每月分别 $100 / $200 / $500；Business 每席 Standard $20、Premium $100，按付费席位合并，每工作区每月封顶 $500。
-- **什么时候能领**：付费订阅须连续有效满 7 天才能领；换 Pro 档位可能被计费方当成新订阅，7 天重新计算。
-- **会不会自动续**：绑定成功后每个计费周期自动发，不用每月手动领；但当月没用完的额度在周期结束作废，不结转到下月。
+- **哪些订阅有**：ChatGPT Pro 100、Pro 200、Pro 500，以及有付费 Standard / Premium 席位的 Business 工作区；Plus、Free、免费试用、Enterprise、Edu 与旧 Codex 席位都不算。见「第一步」。
+- **每月多少**：Pro 三档每月分别 $100 / $200 / $500；Business 每席 Standard $20、Premium $100，按付费席位合并，每工作区每月封顶 $500。见「第一步」。
+- **什么时候能领**：付费订阅须连续有效满 7 天才能领；换 Pro 档位可能被计费方当成新订阅，7 天重新计算。见「第二步」。
+- **会不会自动续**：绑定成功后每个计费周期自动发，不用每月手动领；但当月没用完的额度在周期结束作废，不结转到下月。见「第四步」。
 
 ## 第一步：先确认订阅与席位算不算
+
+### 官方只认这几档
 
 官方把「有资格的计划」写得很窄：Pro 100/200/500，以及有付费 Standard 或 Premium 席位的 Business 工作区。Business 的额度按席位池化：5 个 Standard + 3 个 Premium = $100 + $300 = $400；10 个 Standard + 4 个 Premium 名义 $600，但工作区封顶 $500。
 
@@ -118,6 +126,8 @@ body_en: |
 - **一个订阅只绑一个组织**：一个符合条件的订阅/工作区只能绑一个 API 组织，一个 API 组织也只能有一个这样的有效绑定。
 
 ## 第二步：在 ChatGPT 或 API 后台绑定组织
+
+### 两条入口，任选一条
 
 两条入口都可以，关键是两边邮箱一致、你同时是订阅所有者和 API 组织所有者。
 
@@ -130,6 +140,8 @@ body_en: |
 > **第一次可能只发一部分**：首期按当前计费周期剩余天数折算：$100 的档位在周期过一半时首次激活，大约只到 $50；下个周期自动发全额。年付 Business 一次发全年、封顶 $6,000。
 
 ## 第三步：额度能付什么，不能付什么
+
+### 抵的是什么账单
 
 额度只作用于绑定的那个 API 组织的付费 API 用量，包括 Responses、Chat Completions、Agents、Decisions、GPT-Live、Realtime 等按量计费；促销额度会先用，再扣你买的 API 余额。它不提高 ChatGPT 或登录版 Codex 的使用上限，也不进 ChatGPT 的个人 usage-credit 或 Business 工作区额度。
 
