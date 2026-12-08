@@ -4709,6 +4709,9 @@ html[lang="en"] .gd-tip b::after{ content: ": "; }
 .gd-fig{ margin: 4px 0 18px; }
 .gd-fig img{ display: block; width: 100%; max-width: 320px; height: auto; border: 1px solid var(--line); border-radius: 12px; background: #FFFFFF; }
 .gd-fig figcaption{ margin-top: 7px; font-size: 12.5px; line-height: 1.6; color: var(--ink-3); }
+/* 条目实拍截图（2026-12-09 JegoTrip，详情页「优惠内容」配图）：截图里有小字，
+   比指南配图宽一档；只作用于这一新类，不动 .gd-fig 原规则。 */
+.gd-fig.dp-shot img{ max-width: 560px; }
 
 /* 指南减少条条框框（2026-12-05 Jun）：链接/来源改成圆点列表「标题 — 一句说明」；
    要点、结论、更新记录、页眉页脚的横线全部去掉，靠留白分段。桌面表格不动。 */

@@ -1419,6 +1419,30 @@ def prose_html(text: str, cls: str = "") -> str:
     return f"<p{(' class="' + cls + '"') if cls else ''}>{e(text)}</p>"
 
 
+def shots_html(deal: dict, is_en: bool) -> str:
+    """条目配图（2026-12-09 JegoTrip）：md 里 shots 列表逐项渲染成图，跟在「优惠内容」正文后。
+
+    只放行站内路径（/assets/...）：中英页共用同一组图，alt / 说明按语言取。
+    图放 assets/deals/<id>/（构建不清这个目录），懒加载、写死宽高防布局抖动。
+    """
+    out: list[str] = []
+    for item in deal.get("shots") or []:
+        if not isinstance(item, dict):
+            continue
+        src = str(item.get("src") or "")
+        if not (src.startswith("/") and not src.startswith("//")):
+            continue
+        alt = (item.get("alt_en") if is_en else item.get("alt")) or item.get("alt") or item.get("alt_en") or ""
+        cap = (item.get("caption_en") if is_en else item.get("caption")) or item.get("caption") or item.get("caption_en") or ""
+        w, h = int(item.get("w") or 0), int(item.get("h") or 0)
+        dims = f' width="{w}" height="{h}"' if w and h else ""
+        cap_html = f"<figcaption>{e(cap)}</figcaption>" if cap else ""
+        out.append(
+            f'<figure class="gd-fig dp-shot"><img src="{e(src)}"{dims} loading="lazy" decoding="async" alt="{e(alt)}">{cap_html}</figure>'
+        )
+    return "".join(out)
+
+
 def clean_source_label(src: object, max_seg: int = 2, max_len: int = 72) -> str:
     """把「来源」压成只写来源名的一句话（Zov 2026-12-02 #30173/#30176：来源就是来源）。
 
@@ -3238,8 +3262,8 @@ def render_deal_page(deal: dict, en: dict, lang: str, today, en_map: dict, relat
     # 亮点与优惠内容大段重合时只留优惠内容（体检 #5）
     if highlight and not highlight_redundant(highlight, content):
         secs.append(block(ui("dp_highlight"), f'<p class="dp-lead">{e(highlight)}</p>'))
-    if content:
-        secs.append(block(ui("dp_content"), prose_html(content)))
+    if content or deal.get("shots"):
+        secs.append(block(ui("dp_content"), prose_html(content) + shots_html(deal, is_en)))
     # 2026-12-05 Jun：「参与条件」「参与步骤」两张卡合成一张「怎么参与」，避免元素轰炸——
     # 先一行资格小标签（原 <dl> 表格），再步骤，条件压成小字「前提」要点放最后。
     # 参与资格：Bank / eSIM 的行内资格字段，只出非默认值；

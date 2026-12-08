@@ -235,6 +235,28 @@ def load_md_deals() -> list[tuple[dict, dict, dict]]:
         for k in COMM_TEXT:
             if k in meta:
                 zh[k] = _s(meta.get(k))
+        # 条目配图（2026-12-09 JegoTrip）：md 里的 shots 列表原样收进 json，只放行站内路径；
+        # 中英文用同一组图，说明按语言各一份。
+        shots = meta.get("shots")
+        if isinstance(shots, list):
+            clean_shots = []
+            for item in shots:
+                if not isinstance(item, dict):
+                    continue
+                pic = _s(item.get("src"))
+                if not (pic.startswith("/") and not pic.startswith("//")):
+                    continue
+                try:
+                    pw, ph = int(_s(item.get("w")) or 0), int(_s(item.get("h")) or 0)
+                except ValueError:
+                    pw = ph = 0
+                clean_shots.append({
+                    "src": pic, "w": pw, "h": ph,
+                    "alt": _s(item.get("alt")), "alt_en": _s(item.get("alt_en")),
+                    "caption": _s(item.get("caption")), "caption_en": _s(item.get("caption_en")),
+                })
+            if clean_shots:
+                zh["shots"] = clean_shots
         for k in ("platform_requirement", "geo_restriction"):
             if meta.get(k) not in (None, "", []) and not isinstance(meta.get(k), list):
                 # CMS 误存成单个字符串时不逐字拆开、悄悄变空，先提示（2026-12-08 审计）
