@@ -8135,7 +8135,7 @@ def render_prose_guide_page(guide: dict, deals_by_id: dict, en_map: dict, today,
     desc = fit_description(_gd(guide["desc"], is_en))
     lead = _gd(guide["lead"], is_en)
     crumb = _gd(guide["crumb"], is_en)
-    # 工具型指南（正文里有 `tool: esim-qr`）：页面不挂广告、多带一份工具样式与脚本，
+    # 工具型指南（正文里有 `tool: esim-qr`）：多带一份工具样式与脚本，
     # 结构化数据除了 Article 还要 FAQPage + WebApplication（2026-12-08 站长要求做满 SEO）。
     has_tool = any(b["t"] == "tool" for sec in guide["sections"] for b in sec["blocks"])
     site_name = "Deal Hunter" if is_en else "羊毛情报局"
@@ -8249,8 +8249,8 @@ def render_prose_guide_page(guide: dict, deals_by_id: dict, en_map: dict, today,
         caveats_block = ""
 
     # 2026-12-08 用户：指南文章的广告放在「来源与参考」前面（提醒之后），按指南分类在 CMS 设。
-    # 工具型指南例外：站长要求工具页零广告（2026-12-08）。
-    gad = "" if has_tool else guide_page_ads_html(_guide_cat(str(guide["slug"])), lang)
+    # 工具型指南也放（2026-12-08 21:52 站长改为要加）。
+    gad = guide_page_ads_html(_guide_cat(str(guide["slug"])), lang)
     if gad:
         at = next((i for i, h in enumerate(sections_html) if h.startswith('<section class="gd-sec gd-appx"')),
                   len(sections_html))
