@@ -116,7 +116,7 @@ from i18n import (  # noqa: E402
 )
 from check_schema import check_jsonld, expected_article, expected_offer  # noqa: E402
 from eligibility import eligibility_entries, unknown_platforms  # noqa: E402
-from md_guides import TOOL_CFG_DEFAULT  # noqa: E402
+from md_guides import TOOL_CFG_DEFAULT, REL_KICK  # noqa: E402
 
 # 英文版页面：/en/index.html（纯英文 DOM），中文首页 /index.html（纯中文 DOM）。
 # 两页各自独立，语言切换直接跳转；老外链 /?lang=en 由 <head> 里的极短脚本转到 /en/。
@@ -8644,7 +8644,21 @@ def render_prose_guide_page(guide: dict, deals_by_id: dict, en_map: dict, today,
             blocks = []
             for b in sec["blocks"]:
                 if b["t"] == "links":
-                    b = {**b, "items": [it for it in b["items"] if it["kind"] in ("deal", "guide")]}
+                    # 2026-12-09 站长（轻量修，批准）：正文手写的相关卡也补上同款小标签。
+                    # 手写链接只有 kind、没有 kicker（自动卡才有），按链接目标补：
+                    # /d/ → 「情报 / Deal」、/guides/ → 「文章 / Guide」，与自动卡同一份文案（md_guides.REL_KICK）。
+                    # 链接、标题、定制描述、引子段全部照旧，这里只多个小标签；外链和别的路径在下面就被滤掉，不加标签。
+                    items = []
+                    for it in b["items"]:
+                        if it["kind"] not in ("deal", "guide"):
+                            continue
+                        # 手写链接的 kicker 是空对 ("", "")（自动卡才有真文案）：两侧都空才补，
+                        # 已有文案的自动卡原样不动。
+                        kick = it.get("kicker") or ("", "")
+                        if not any(str(x or "").strip() for x in kick):
+                            it = {**it, "kicker": REL_KICK[it["kind"]]}
+                        items.append(it)
+                    b = {**b, "items": items}
                     if not b["items"]:
                         continue
                 blocks.append(b)

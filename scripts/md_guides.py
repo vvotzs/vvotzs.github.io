@@ -816,7 +816,7 @@ def load_one(path: Path, deals: dict[str, dict]) -> dict | None:
     if deal_id:
         d = deals[deal_id]
         link = {"t": "links", "items": [{
-            "kind": "deal", "id": deal_id, "kicker": P("条目", "Entry"),
+            "kind": "deal", "id": deal_id, "kicker": P(*REL_KICK["deal"]),
             "title": P(_s(d.get("title")) or deal_id, _s((_deal_index_en().get(deal_id) or {}).get("title")) or title_en),
             "desc": P("条目详情：额度、条件、步骤与风险。", "Entry details: value, conditions, steps and risks."),
         }]}
@@ -833,7 +833,7 @@ def load_one(path: Path, deals: dict[str, dict]) -> dict | None:
         linked: list[str] = []
         _collect_ids(sections, linked)
         items = [{
-            "kind": "deal", "id": x, "kicker": P("条目", "Entry"),
+            "kind": "deal", "id": x, "kicker": P(*REL_KICK["deal"]),
             "title": P(_s(deals[x].get("title")) or x, _s((_deal_index_en().get(x) or {}).get("title")) or title_en),
             "desc": P("条目详情：额度、条件、步骤与风险。", "Entry details: value, conditions, steps and risks."),
         } for x in extra_deals if x not in linked]
@@ -942,6 +942,11 @@ def _add_related(sections: list[dict], items: list[dict], P) -> None:
         blk["items"].extend(items)
 
 
+# 「站内相关」卡片的小标签，自动卡与正文手写链接共用这一份（2026-12-09 站长拍板：中文「条目」
+# 改「情报」；英文线统一成 Deal，连原有自动卡一起改）。build_site 渲染手写卡时补同款标签，
+# 改文案只改这里。
+REL_KICK = {"deal": ("情报", "Deal"), "guide": ("文章", "Guide")}
+
 RELATED_MAX = 5  # 2026-12-08 用户规定：一个页面的相关推荐最多 5 个；超出的按顺序截掉并告警
 
 
@@ -981,7 +986,7 @@ def _link_guides(out: dict[str, dict]) -> None:
 
         def P(zh: str, en: str | None = None, _ok=en_ok) -> tuple[str, str]:
             return (zh, en if _ok and en is not None else zh)
-        _add_related(g["sections"], [{"kind": "guide", "slug": dst, "kicker": P("文章", "Guide"),
+        _add_related(g["sections"], [{"kind": "guide", "slug": dst, "kicker": P(*REL_KICK["guide"]),
                                       "title": P(d["card"]["title"][0], d["card"]["title"][1]),
                                       "desc": P(d["desc"][0], d["desc"][1])}], P)
 
