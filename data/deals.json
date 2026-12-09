@@ -29948,7 +29948,7 @@
   "affiliate": false,
   "source_url": "https://dev.meta.ai/resources/blog/build-with-muse-ember-1-1",
   "source": "Meta 官方博客「Build for everyday coding and agent workflows with Muse Ember 1.1」（2026-12-07：免费到 PT 12-15 23:59，Meta Model API、Google Cloud、OpenCode、OpenRouter、Oracle、Vercel）+ Meta Model API 定价与速率页（免费期 150 RPM / 300 万 TPM，之后 $0.07 输入 / $0.35 输出 / $0.002 缓存输入每百万 token）+ Muse Ember 模型页（1,048,576 上下文、最大输出 524,288、文本/图片/视频/音频/PDF 输入、工具调用）+ OpenRouter 模型页 meta/muse-ember-1.1:free（输入输出 $0、12-08 上架、上游 Meta 与 Google Vertex、不含 EU 区内路由）+ OpenRouter Limits 文档（:free 端点 20 次/分，历史充值不足 10 credits 时 50 次/天）；2026-12-09 实读",
-  "risk": "12/15 后按标准价计费；免费端点会限流、随时可能下架，没有可用性保证；OpenRouter 不覆盖 EU 区内路由。数据会经 OpenRouter 与上游（Meta / Google Vertex）：OpenRouter 默认不存提示词，Meta 标准模式不拿内容训练，但被标记的内容会留存审查（ZDR 条款写 30 天、帮助中心写最长 2 年），敏感代码别放。",
+  "risk": "12/15 后按标准价计费；免费档只有 20 次/分、50 次/天，跑批量任务会不够；免费端点会限流、随时可能下架，没有可用性保证；OpenRouter 不覆盖 EU 区内路由。数据会经 OpenRouter 与上游（Meta / Google Vertex）：OpenRouter 默认不存提示词，Meta 标准模式不拿内容训练，但被标记的内容会留存审查（ZDR 条款写 30 天、帮助中心写最长 2 年），敏感代码别放。",
   "origin": "phone",
   "last_verified": "2026-12-09",
   "verified": true,
