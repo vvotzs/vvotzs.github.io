@@ -1,5 +1,5 @@
 ---
-title: "免费 *.cd 域名能用吗？nic.cd 接口停摆真相、高风险避坑与替代方案"
+title: "免费 *.cd 域名能用吗？nic.cd 国际渠道断档真相、高风险避坑与替代方案"
 url: free-cd-subdomain-risks
 description: "想领免费 .cd 域名？先看注册局现状：IANA 记录缺 WHOIS/RDAP、无 DNSSEC，多家注册商停办或只续费，能免费拿到的其实都是别人母域下的三级子域名。"
 category: cloud
@@ -11,7 +11,7 @@ related_guides:
   - free-vps-2026
   - cloud-free-tier-comparison
 read_note: "IANA .cd 根区记录（2026-08-04 更新）、nic.cd 注册局公告、Domeny.tv、InterNetX、EuroDNS、Site.eu、Instra 的 .cd 页面、OquMail 2026-11-26 刚果邮箱指南、Public Suffix List（2026-12-08 版），2026-12-09 逐页实读；本地经销渠道的现状、免费子域名平台的存续期官方没写，标待核实。"
-title_en: "Are Free *.cd Subdomains Safe? Registry Outages, Manual Handling & Risks"
+title_en: "Are Free *.cd Subdomains Safe? International Channel Disruption, Manual Handling & Risks"
 description_en: "Free .cd names are third-level domains under someone else's paid .cd. With no WHOIS, no DNSSEC and registrars suspending .cd, here is what it really costs you."
 read_note_en: "IANA's .cd root record (last updated 4 August 2026), the nic.cd registry notice, the .cd pages at Domeny.tv, InterNetX, EuroDNS, Site.eu and Instra, OquMail's 26 November 2026 guide and the Public Suffix List (8 December 2026 version), all read on 9 December 2026; the state of the domestic dealer channel and how long each free-subdomain operator will last are not published and are marked unverified."
 body_en: |
@@ -59,7 +59,7 @@ body_en: |
   - **Instra**: $76 to register on a two-day turnaround, with extra information required.
   - **Wholesale pulled out in 2017**: OquMail's guide records OpenSRS suspending .cd registrations, transfers and updates that October because it could not guarantee renewals.
 
-  ## Step 3: how a stalled parent takes you down
+  ## Step 3: how a broken international channel takes you down
 
   A free subdomain is only as alive as the domain above it, and that domain sits on the side of .cd that runs on email and manual tickets.
 
@@ -162,7 +162,7 @@ body_en: |
 - **Instra**：注册 $76、2 天处理，要额外资料。
 - **批发层 2017 年就撤了**：据 OquMail 的记录，OpenSRS 当年 10 月以无法保证续费为由，停掉了 .cd 的注册、转移与更新。
 
-## 第三步：停摆会怎么砸到你头上
+## 第三步：渠道断档会怎么砸到你头上
 
 免费子域名能活多久，取决于它上面那个域名；而那个域名正落在 .cd 最难维持的那一边。
 

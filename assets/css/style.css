@@ -5608,7 +5608,9 @@ body.gd-ix .dp-wrap > .gd-cta{ padding-bottom: 4px; }
 .ga-box > .adsbygoogle{ flex: 1 1 auto; min-height: 0; width: 100%; overflow: hidden; }
 /* AdSense 报未填充时整格收起，不留空框。2026-12-09 ?addebug=1 调试开关：<html> 带 ga-debug 时
    这一条与下面的 .is-ga-dead 都不生效（格子常显、空盒也看得见），普通访客零变化。 */
-html:not(.ga-debug) .ga-slot:has(ins.adsbygoogle[data-ad-status="unfilled"]){ display: none !important; }
+/* 2026-12-10 夜审 P1：AdSense 的未填充状态有两种写法——unfilled 与 unfill-optimized，
+   前缀匹配一并覆盖（与 JS 的 st.indexOf("unfill")===0 同一口径）。 */
+html:not(.ga-debug) .ga-slot:has(ins.adsbygoogle[data-ad-status^="unfill"]){ display: none !important; }
 /* 首页搜索关键词时广告格隐藏（仍在 DOM 里，不清空、不搬家） */
 .card.is-sp.is-ga-off{ display: none !important; }
 /* 拦截插件 / AdSense loader 没起来：12 秒还没有 data-ad-status 的格子收起（JS 加 .is-ga-dead；
