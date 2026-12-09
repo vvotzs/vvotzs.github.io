@@ -1,5 +1,5 @@
 ---
-title: "Meta Muse 欧盟：Connectors 权限与训练开关"
+title: "Meta Muse 欧盟版上手指南：先查地区、Connectors 权限与 AI 训练关闭方法 (2026)"
 url: meta-muse-eu-guide
 description: "Meta Muse 已向欧盟 18 岁以上开放。上手先查可用 Connectors、只读与写入审批、断开后怎么清记忆，再处理 AI 训练开关。"
 category: ai
@@ -12,7 +12,7 @@ related_guides:
   - google-ai-region-not-available
   - reset-gemini-app-history
 read_note: "Meta 欧盟公告、帮助中心 Connectors／审批／数据管理／订阅／电话／浏览器／Confidential VM 七页，trivago 新闻稿、扎克伯格 2026-09-08 帖、TNW 与 PPC Land 报道，2026-12-09 逐页读取；欧元价格、欧盟逐国 Connector 名单与欧盟训练开关现状官方没写明，标待核实。"
-title_en: "Meta Muse EU Guide: Region, Connectors & Training"
+title_en: "Meta Muse EU Onboarding Guide: Check Region, Connectors, Approvals & Privacy (2026)"
 description_en: "Meta Muse is live in the EU for adults 18+. Check Connectors, set read-only or always-ask approvals, see what disconnecting leaves, and handle AI training."
 read_note_en: "Meta's EU announcement; seven help-centre pages (Connectors, approvals, data management, subscriptions, phone calls, the browser, Confidential VM); trivago's release; Zuckerberg's 8 September 2026 post; TNW and PPC Land, all read on 9 December 2026; euro pricing, the per-country EU Connector list and the current EU training default are not published and are marked unverified."
 body_en: |
