@@ -110,10 +110,10 @@ content:
             - { value: "heinemann-free-200mb-esim", label: "[全球]Heinemann免费200MB eSIM：100+国漫游、装好起3天 · heinemann-free-200mb-esim" }
             - { value: "smokyhosts-22nd-anniversary-vps", label: "[全球]SmokyHosts 22周年：1核1G VPS $11.11/年（码1111） · smokyhosts-22nd-anniversary-vps" }
             - { value: "airsime-500-yen-credit", label: "[全球]AIRSIMe新户送500円额度：只抵首次eSIM套餐（1/11止） · airsime-500-yen-credit" }
-            - { value: "nogravity-switchmas-2026", label: "[美区]Switchmas 2026：11款Switch游戏限免（需持他家游戏） · nogravity-switchmas-2026" }
             - { value: "qwenwork-desktop-activation-30d", label: "[中国区]千问办公桌面端首次激活送30天个人基础版会员 · qwenwork-desktop-activation-30d" }
             - { value: "proton-pass-basic-free-teams", label: "[全球]Proton Pass Basic：团队版永久免费（人数口径待核实） · proton-pass-basic-free-teams" }
             - { value: "fal-happy-wan-2-free-videos", label: "[全球]fal HappyWan登录送2段480p视频：限首发周（12/7起） · fal-happy-wan-2-free-videos" }
+            - { value: "nogravity-switchmas-2026", label: "[美区]Switchmas 2026：11款Switch游戏限免（需持他家游戏） · nogravity-switchmas-2026" }
             - { value: "manus-hong-kong-app-of-day-100k", label: "[香港]Manus香港App of the Day：活动期加赠100,000积分（至12/10… · manus-hong-kong-app-of-day-100k" }
             - { value: "merry-shipmas-2026", label: "[全球]Merry Shipmas黑客松：注册即送$100 OpenAI API免费额度（12… · merry-shipmas-2026" }
             - { value: "wows-ishizuchi-starter-pack-free", label: "[全球]World of Warships礼包限免$24.20（12/25止） · wows-ishizuchi-starter-pack-free" }
@@ -168,7 +168,6 @@ content:
             - { value: "modelscope-notebook-free-cpu-gpu", label: "[中国区]魔搭Notebook免费算力：CPU长期免费＋GPU 36小时 · modelscope-notebook-free-cpu-gpu" }
             - { value: "krisp-developer-api-30-credit", label: "[全球]Krisp开发者API新号送$30：12个月有效 · krisp-developer-api-30-credit" }
             - { value: "ktm-mobi-dec-unlimited-zero", label: "[韩区]kt M mobi年末0元：日/中/越无限流量eSIM首购7选1 · ktm-mobi-dec-unlimited-zero" }
-            - { value: "trae-kuka-t-free-2weeks", label: "[中国区]TRAE匿名模型Kuka-T限免两周（至12/17） · trae-kuka-t-free-2weeks" }
             - { value: "movistar-esimflag-bono-7-10-dias", label: "[西区]Movistar送eSimFLAG：每线每年7-10天无限流量 · movistar-esimflag-bono-7-10-dias" }
             - { value: "taaft-free-ai-video-generator", label: "[全球]TAAFT免费AI视频生成器：登录每天100条、可商用（文生/图生视频，单条约8秒） · taaft-free-ai-video-generator" }
             - { value: "gemini-api-free-tier-gemini-4-live", label: "[全球]Gemini API免费层：Gemini 4 Live与Hydrogen输入输出$0 · gemini-api-free-tier-gemini-4-live" }
@@ -177,6 +176,7 @@ content:
             - { value: "alwaysdata-free-plan-for-life", label: "[全球]alwaysdata终身免费托管：1GB SSD/256MB内存（限个人） · alwaysdata-free-plan-for-life" }
             - { value: "cloudways-managed-ai-agents-5-day-trial", label: "[全球]Cloudways托管AI Agent免绑卡试用5天 · cloudways-managed-ai-agents-5-day-trial" }
             - { value: "ing-de-girokonto-200-dec2026", label: "[德区]ING Girokonto开户奖€200：连续2个月入账（12/15前开户） · ing-de-girokonto-200-dec2026" }
+            - { value: "trae-kuka-t-free-2weeks", label: "[中国区]TRAE匿名模型Kuka-T限免两周（至12/17） · trae-kuka-t-free-2weeks" }
             - { value: "beachsim-app-free-1gb", label: "[全球]BeachSIM App免费试用：1GB/3天 · beachsim-app-free-1gb" }
             - { value: "subquadratic-subq-savant-15-free", label: "[全球]Subquadratic SubQ Savant：前 1 万名注册送 $15 API … · subquadratic-subq-savant-15-free" }
             - { value: "follow-builders-digest-skill", label: "[全球]follow-builders：每日AI Builder动态与播客日报Skill，免A… · follow-builders-digest-skill" }
@@ -262,7 +262,6 @@ content:
             - { value: "klarmobil-100gb-bf2026", label: "[德区]klarmobil黑五100GB 5G：月€9.99终身价、月可解约、可选eSIM（V… · klarmobil-100gb-bf2026" }
             - { value: "yesim-promo-codes-nov2026", label: "[全球]Yesim折扣码实测：TEE20/DEALZEU20无限量套餐8折、TECHYESIM… · yesim-promo-codes-nov2026" }
             - { value: "xserver-vpscloud-3m-extend", label: "[日区]XServer VPSクラウド：新规年付送3个月使用期（至2027-01-27，4GB… · xserver-vpscloud-3m-extend" }
-            - { value: "cornerstone-community-fcu-250", label: "[美区]Cornerstone Community FCU支票奖$250：两笔共$250直存（… · cornerstone-community-fcu-250" }
             - { value: "liteserver-bf2026-nvme-40", label: "[荷兰区]LiteServer黑五：NVMe VPS年付6折（码BF2026-NVME）、虚拟… · liteserver-bf2026-nvme-40" }
             - { value: "natvps-cybermonday-cm30", label: "[全球]natvps网一码CM30：NAT LXC VPS首期7折，最低$5.25/首年 · natvps-cybermonday-cm30" }
             - { value: "autoclaw-new-user-200m-tokens", label: "[中国区/全球]智谱AutoClaw新用户：注册即领2亿Tokens（价值¥120） · autoclaw-new-user-200m-tokens" }
@@ -273,7 +272,6 @@ content:
             - { value: "asus-google-ai-pro-3m", label: "[全球]华硕ASUS指定笔记本×Google：免费3个月AI Pro（5TB）／AI Plus… · asus-google-ai-pro-3m" }
             - { value: "qoder-research-program-20000", label: "[全球]Qoder科研支持计划：硕博与科研人员免费领20,000额度（11/25–12/20） · qoder-research-program-20000" }
             - { value: "xai-grok-startups", label: "[全球]xAI「Grok for Startups」：初创免费领6–12个月额度（含Grok … · xai-grok-startups" }
-            - { value: "bforbank-bforzen-330-2026", label: "[法区]BforBank BforZEN新户最高€330：15笔刷卡送€80＋转户送€250电… · bforbank-bforzen-330-2026" }
             - { value: "columbia-bank-business-checking-500", label: "[美区]Columbia Bank商业支票$500：存$1万留90天（加州网点） · columbia-bank-business-checking-500" }
             - { value: "tencent-hunyuan-hy3d-3-6-free", label: "[中国区]腾讯混元Hy3D 3.6：3D创作引擎每日免费生成5次，API新客100积分（限时8… · tencent-hunyuan-hy3d-3-6-free" }
             - { value: "simfuse-free-esim-landing", label: "[全球]SimFuse免费eSIM：27国落地后领500MB/1天，每人一次 · simfuse-free-esim-landing" }
@@ -503,7 +501,6 @@ content:
             - { value: "wispr-flow-free-dictation", label: "[全球]Wispr Flow语音听写免费版：Mac/Win/手机全平台，另带会议记录 · wispr-flow-free-dictation" }
             - { value: "names-free-co-uk-domain", label: "[英区]Names.co.uk免费.co.uk域名1年（.com同时£1.99） · names-free-co-uk-domain" }
             - { value: "shopify-uk-1-pound-3-months", label: "[英区]Shopify建站：3天免费后£1/月连用3个月（原价£25/月） · shopify-uk-1-pound-3-months" }
-            - { value: "nordvpn-black-friday-2026", label: "[全球]NordVPN黑五：2年Basic$2.99/月+送3个月（省约$232） · nordvpn-black-friday-2026" }
             - { value: "railway-referral-20", label: "[全球]Railway推荐$20额度：新号升级付费计划后抵一个月Pro · railway-referral-20" }
             - { value: "talkmobile-150gb-half-price-3m", label: "[英区]Talkmobile 150GB首3月£5.97/月（12月合约，后£11.95） · talkmobile-150gb-half-price-3m" }
             - { value: "voxi-friends-with-benefits-20", label: "[英区]VOXI Friends with Benefits：双方各得最高£20礼品卡（朋友付… · voxi-friends-with-benefits-20" }
@@ -536,7 +533,6 @@ content:
             - { value: "bytevirt-tokyo-512m-premium", label: "[日本区]ByteVirt东京Premium 512M补货：$16.88/半年（≈$2.81/… · bytevirt-tokyo-512m-premium" }
             - { value: "nodeseek-bandwagon-20g-cn2gia-secondhand", label: "[美区]NodeSeek二手：搬瓦工20G CN2GIA季付$50，¥120出 · nodeseek-bandwagon-20g-cn2gia-secondhand" }
             - { value: "shandun-us-8off-4usd", label: "[美区]闪盾ShanDun美国系列8折：$4/月（原价$4.99），9929高防／4837双I… · shandun-us-8off-4usd" }
-            - { value: "kast-5pct-fiat-funding-nov2026", label: "[全球]KAST法币入金5%返现（至12/9）：单笔≥$50，上限$15 · kast-5pct-fiat-funding-nov2026" }
             - { value: "nodeseek-legend-sg-2c2g-secondhand", label: "[新加坡]NodeSeek二手：Legend SG-Evo-2-2G，614天¥400 · nodeseek-legend-sg-2c2g-secondhand" }
             - { value: "nodeseek-matrixidc-4837-1c2g-secondhand", label: "[中国区]NodeSeek二手：MatrixIDC 4837轻量1C2G／1.5T，剩余价值¥… · nodeseek-matrixidc-4837-1c2g-secondhand" }
             - { value: "nodeseek-dedirock-1c2g-2t-secondhand", label: "[美区]NodeSeek二手：DediRock 1C2G／2TB洛杉矶年付$6.5机，明盘¥2… · nodeseek-dedirock-1c2g-2t-secondhand" }
@@ -548,7 +544,6 @@ content:
             - { value: "baidu-qianfan-1m-free-tokens", label: "[中国区]百度千帆新用户：17个模型各100万Tokens（合计1700万，90天有效） · baidu-qianfan-1m-free-tokens" }
             - { value: "xiaomi-mimo-tts-free-api", label: "[全球/中国区]小米MiMo-V2.5-TTS语音合成API限时免费：3个模型、RPM 100… · xiaomi-mimo-tts-free-api" }
             - { value: "onepay-50-signup-bonus", label: "[美区]OnePay开户$50+邀友$200（45天月存$500，2027/1/5止） · onepay-50-signup-bonus" }
-            - { value: "capital-one-360-checking-400", label: "[美区]Capital One 360 Checking开户$400：75天内两笔$500直存… · capital-one-360-checking-400" }
             - { value: "uupay-new-user-1usdt-card", label: "[全球]UUPAY：新用户1USDT开虚拟卡再返1USDT，充值0手续费 · uupay-new-user-1usdt-card" }
             - { value: "tencent-lighthouse-4c4g-109", label: "[中国区]腾讯云轻量4核4G3M新用户首年109元/年（≈$15） · tencent-lighthouse-4c4g-109" }
             - { value: "altare-always-free-container", label: "[全球]Altare Always Free：每团队永久免费6GB内存/1.5核/10GB磁盘… · altare-always-free-container" }
@@ -639,7 +634,6 @@ content:
             - { value: "lemfi-eu-referral-50", label: "[欧区]LemFi邀请：欧洲注册双方各得€50LemFi Cash（首笔须汇欧元区以外） · lemfi-eu-referral-50" }
             - { value: "klook-data-bank-gift", label: "[台/泰/马/越]Klook Data Bank上线礼：领0.5–50GB数据，只能抵扣购买的… · klook-data-bank-gift" }
             - { value: "woori-bank-esim-1gb", label: "[韩区]友利银行（우리은행）换汇即送1GB海外eSIM（11/17–12/31，限2万名） · woori-bank-esim-1gb" }
-            - { value: "santander-everyday-switch-240", label: "[英区]Santander Everyday转户奖£240：转户+2个家庭直扣+存入£1,50… · santander-everyday-switch-240" }
             - { value: "first-direct-1st-account-switch-210", label: "[英区]first direct 1st Account转户奖£175（转户+存£1,000+… · first-direct-1st-account-switch-210" }
             - { value: "citizens-bank-400-checking", label: "[美区]Citizens Bank首个支票账户：单笔直存$1,000得$400（至12/20） · citizens-bank-400-checking" }
             - { value: "sofi-checking-400-direct-deposit", label: "[美区]SoFi支票账户直存奖：25天存$5,000得$400（至12/31） · sofi-checking-400-direct-deposit" }
@@ -767,6 +761,8 @@ content:
             - { value: "makefun-ai-agent-bounties-usdc", label: "[已归档] [全球]make.fun：AI智能体接编程悬赏赢USDC，大部分免费参加+Top-1000参与奖 · makefun-ai-agent-bounties-usdc" }
             - { value: "ecos-rewards-500thd-500btc", label: "[已归档] [全球]ECOS Rewards免充值攒算力：官方码500BTC领500THD，Achieve… · ecos-rewards-500thd-500btc" }
             - { value: "trading212-au-bonus-shares", label: "[已归档] [澳区]Trading 212：投A$100双方各得A$20–A$200碎股 · trading212-au-bonus-shares" }
+            - { value: "santander-everyday-switch-240", label: "[已归档] [英区]Santander Everyday转户奖£240：转户+2个家庭直扣+存入£1,50… · santander-everyday-switch-240" }
+            - { value: "bforbank-bforzen-330-2026", label: "[已归档] [法区]BforBank BforZEN新户最高€330：15笔刷卡送€80＋转户送€250电… · bforbank-bforzen-330-2026" }
       # <<< deal-options
       - name: deals
         label: 更多关联条目（可选，多选；出现在文末「站内相关」，这些条目的详情页也会链回本文）

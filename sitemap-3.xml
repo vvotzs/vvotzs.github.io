@@ -2144,24 +2144,6 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://bricksub.com/d/nogravity-switchmas-2026/</loc>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/nogravity-switchmas-2026/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/nogravity-switchmas-2026/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/en/d/nogravity-switchmas-2026/"/>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://bricksub.com/en/d/nogravity-switchmas-2026/</loc>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/nogravity-switchmas-2026/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/nogravity-switchmas-2026/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/en/d/nogravity-switchmas-2026/"/>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
     <loc>https://bricksub.com/d/kaktus-czech-free-data-game/</loc>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/kaktus-czech-free-data-game/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/kaktus-czech-free-data-game/"/>
@@ -4048,6 +4030,24 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/follow-builders-digest-skill/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/en/d/follow-builders-digest-skill/"/>
     <lastmod>2026-12-03</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://bricksub.com/d/vodafone-de-callya-classic-esim/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/vodafone-de-callya-classic-esim/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/vodafone-de-callya-classic-esim/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/en/d/vodafone-de-callya-classic-esim/"/>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://bricksub.com/en/d/vodafone-de-callya-classic-esim/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/vodafone-de-callya-classic-esim/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/vodafone-de-callya-classic-esim/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/en/d/vodafone-de-callya-classic-esim/"/>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
