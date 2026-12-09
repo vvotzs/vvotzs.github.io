@@ -707,7 +707,6 @@ def calendar_badge(num: int, tone: str = "amber") -> str:
 NAV = [
     ("hot", "nav_hot", "trends"),
     ("ai", "nav_ai", "ai"),
-    ("crypto", "nav_crypto", "crypto"),
     ("bank", "nav_bank", "bank"),
     ("cloud", "nav_cloud", "cloud"),
     ("esim", "nav_esim", "esim"),
@@ -10522,8 +10521,6 @@ def main() -> None:
             [
                 module_html("ai", "ai", U["mod_ai"], U["mod_ai_desc"], home_by_cat["ai"], en_map, today,
                             cat_slug="ai", total=len(by_cat["ai"])),
-                module_html("crypto", "crypto", U["mod_crypto"], U["mod_crypto_desc"], home_by_cat["crypto"], en_map, today,
-                            cat_slug="crypto", total=len(by_cat["crypto"])),
                 module_html("bank", "bank", U["mod_bank"], U["mod_bank_desc"], home_by_cat["bank"], en_map, today,
                             cat_slug="bank", total=len(by_cat["bank"])),
                 module_html("cloud", "cloud", U["mod_cloud"], U["mod_cloud_desc"], home_by_cat["cloud"], en_map, today,
@@ -10864,7 +10861,6 @@ html:not(.js) .module:not(.hot-strip) .pager-bar{{ display: none; }}</style></no
       <div class="chips" data-group="cat">
         <button class="chip on" type="button" data-value="all">{ui('all')}</button>
         <button class="chip" type="button" data-value="ai">{ui('cat_ai')}</button>
-        <button class="chip" type="button" data-value="crypto">{ui('cat_crypto')}</button>
         <button class="chip" type="button" data-value="bank">{ui('cat_bank')}</button>
         <button class="chip" type="button" data-value="cloud">{ui('cat_cloud')}</button>
         <button class="chip" type="button" data-value="esim">{ui('cat_esim')}</button>
@@ -11163,7 +11159,6 @@ def render_404_page(today) -> str:
     set_lang("zh")
     cats = [
         ("ai", "AI 工具大全", "AI Tools"),
-        ("crypto", "Crypto 空投与积分", "Crypto"),
         ("bank", "海外银行 · U卡 · 跨境汇款", "Banking"),
         ("cloud", "全球 VPS · 云 · 域名", "Cloud & VPS"),
         ("esim", "全球 eSIM 指南", "eSIM"),
