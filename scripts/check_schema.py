@@ -404,7 +404,11 @@ def check_jsonld(
         elif "/category/" in rel or rel.startswith("category/") or rel in (
             "archive/index.html", "en/archive/index.html"
         ):
-            for wanted in ("CollectionPage", "ItemList", "BreadcrumbList"):
+            # 2026-12-09：分类清零后分类页不再输出 ItemList（空列表没有可列条目）；
+            # 页面自己标了 cat-empty 的（分类页）允许整段缺席，有条目时仍必须给非空 ItemList。
+            empty_cat = rel.startswith(("category/", "en/category/")) and 'class="cat-empty"' in text
+            for wanted in (("CollectionPage", "BreadcrumbList") if empty_cat
+                           else ("CollectionPage", "ItemList", "BreadcrumbList")):
                 if wanted not in types:
                     errors.append(f"{rel}：缺 {wanted}")
             lists = [n for node in objects for n in _walk_type(node, "ItemList")]

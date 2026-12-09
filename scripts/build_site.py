@@ -6908,7 +6908,7 @@ def render_category_page(
                 "inLanguage": "en" if is_en else "zh-CN",
                 "isPartOf": {"@type": "WebSite", "@id": SITE_WEB_ID},
                 "breadcrumb": {"@id": canon + "#breadcrumb"},
-                "mainEntity": {"@id": canon + "#itemlist"},
+                **({"mainEntity": {"@id": canon + "#itemlist"}} if items else {}),
                 "dateModified": lastmod,
             },
             {
@@ -6925,14 +6925,14 @@ def render_category_page(
                     {"@type": "ListItem", "position": 2, "name": h1, "item": canon},
                 ],
             },
-            {
+            *([{
                 "@context": "https://schema.org",
                 "@type": "ItemList",
                 "@id": canon + "#itemlist",
                 "name": h1,
                 "numberOfItems": len(cat_deals),
                 "itemListElement": items,
-            },
+            }] if items else []),
             *faq_nodes,
         ],
         indent=2,
