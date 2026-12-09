@@ -29,7 +29,7 @@ body_en: |
 
   ## Turn the activation code into a QR code
 
-  Paste the full LPA string, or just the SM-DP+ address plus the activation code, then press the button. Touch and hold the image if you are installing on this phone, or scan it from another screen.
+  Paste the whole message from the seller into the box: the tool picks the activation code out of it and the button lights up. Add a plan name and a valid-until line for the card if you want one; both are optional. Touch and hold the image if you are installing on this phone, or scan it from another screen.
 
   tool: esim-qr
 
@@ -38,7 +38,7 @@ body_en: |
   An eSIM activation code is plain text: the QR code a seller sends is only a picture of that same text. Three ways to get from one to the other.
 
   - **The code itself**: Most sellers send it as LPA:1$dp.esimdigi.com$029LV-4THJ9-RFA21-D927R, where the middle part is the SM-DP+ address and the last part is the activation code.
-  - **Split it, or paste it whole**: This tool accepts the whole LPA string in one field, or the address and code in two fields, so you can copy exactly what the seller sent.
+  - **Paste it as it came**: the whole message goes into one box, chat wording and all; the tool finds the LPA code itself, and spaces or line breaks do not matter.
   - **Then scan it**: iPhone: touch and hold the QR image in a browser, then Add eSIM. Samsung: Settings > Connections > SIM manager > Add eSIM. Both also accept the address and code typed in by hand.
 
   ## Where the SM-DP+ address and activation code come from
@@ -62,11 +62,11 @@ body_en: |
 
   ## Batch: paste a whole message, get 30 codes
 
-  Paste the whole message into the batch tab and press Find the codes. Fix or delete rows, then Make the QR codes: up to 30, numbered QR_01 and up, with Save, Copy and a ZIP download.
+  Several codes in one message? Paste the lot into the same box: the tool finds every one of them, up to 30. Each becomes a card you can name, save as a PNG, or take away as one ZIP.
 
   ## Plain mode: any text or link
 
-  Switch to Plain mode at the top to turn any text or link into a QR code; batch works the same, one item per line.
+  Switch to Plain mode in the mode switch at the top to turn any text or link into a QR code; paste several lines and tick "one card per line" for a batch the same way.
 
   ## FAQ
 
@@ -105,7 +105,7 @@ body_en: |
 
 ## 先把激活码变成二维码
 
-粘贴完整的 LPA 字符串，或者分开填 SM-DP+ 地址和激活码，点一下「生成二维码」。要装 eSIM 的是同一台手机，就长按生成的图片识别；另一台设备扫屏幕上的码也行。
+把商家发来的那段文字整段粘进框里，工具自己挑出激活码，认出来就能点「立即生成二维码」。想写在卡上的话，再填套餐名和有效期；两项都可以留空。要装 eSIM 的是同一台手机，就长按生成的图片识别；另一台设备扫屏幕上的码也行。
 
 tool: esim-qr
 
@@ -114,7 +114,7 @@ tool: esim-qr
 eSIM 激活码本来就是一段文字，二维码只是这段文字的图片。三条路走通就行。
 
 - **先认清码本身**：商家多半发的是 LPA:1$dp.esimdigi.com$029LV-4THJ9-RFA21-D927R 这种形态：中间的 `dp.esimdigi.com` 是 SM-DP+ 地址，最后一段是激活码。
-- **要么整串粘，要么拆开填**：这个工具两个入口都能用——一整串 LPA 贴进一个框，或者把地址和激活码分两栏填，照着商家的原文抄不会错。
+- **照原样整段粘**：商家的原文、聊天记录、前后多余的废话，全都丢进同一个框；工具自己认出 LPA 激活码，中间的空格和换行也不影响。
 - **拿到码再去装**：iPhone 在浏览器里长按二维码图片，轻点「添加 eSIM」；三星是 Settings > Connections > SIM manager > Add eSIM。两边也都能手动输入地址和激活码。
 
 ## SM-DP+ 地址和激活码在哪里看
@@ -138,11 +138,11 @@ eSIM 激活码本来就是一段文字，二维码只是这段文字的图片。
 
 ## 批量转换：一次贴进来 30 条
 
-把整段消息粘进「批量生成」，点「识别激活码」，删改清单后点「生成二维码」：最多 30 条，按 QR_01 起编号，可存图、复制或打包 ZIP 下载。
+一段消息里有好几条码？整段粘进同一个框，工具会把每条都认出来，一次最多 30 条。生成后按张列出卡片：每张的套餐名可以单独改，单张存 PNG，也能一次打包成 ZIP。
 
 ## 普通模式：任意文字或链接也能转
 
-顶部切到「普通模式」，任意文字或链接都能转成二维码；批量时一行一条。
+上方的模式切到「普通模式」，任意文字或链接都能转成二维码；要批量就一行一条，勾上「每行生成一张」。
 
 ## 常见问题
 
@@ -150,7 +150,7 @@ eSIM 激活码本来就是一段文字，二维码只是这段文字的图片。
 - **SM-DP+ 地址在哪里找？**：找卖你套餐的商家，它和激活码在同一条消息里，要么在 LPA 串中间，要么单独一行。没有公开处可以查，它也不是让你访问的网页。
 - **二维码扫不出来怎么办？**：先看亮度和尺寸，再看是不是同一块屏幕在扫。调亮屏幕、把存下来的 PNG 换到另一台设备上扫，iPhone 可以直接长按图片识别；公开测试码也失败，就是手机或网络的问题。
 - **激活码会被上传吗？**：不会。二维码由本站提供的 JavaScript 在你的浏览器里画出来，激活码不离开设备，页面上也没有任何上传接口。
-- **怎么证明没上传？**：代码全开源在 GitHub（github.com/vvotzs/vvotzs.github.io）；生成时可以按 F12 打开浏览器网络面板，点一次「生成二维码」，除了页面自己的静态资源，看不到任何对外请求。纯静态站没有后端，也没有能接收激活码的接口。
+- **怎么证明没上传？**：代码全开源在 GitHub（github.com/vvotzs/vvotzs.github.io）；生成时可以按 F12 打开浏览器网络面板，点一次生成按钮，除了页面自己的静态资源，看不到任何对外请求。纯静态站没有后端，也没有能接收激活码的接口。
 
 ## 提醒与待核实
 

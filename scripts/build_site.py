@@ -8049,6 +8049,36 @@ _ESIMQR_UI = {
         "plain_bulk": "每行一条，空行自动跳过",
         "priv": "本地处理：二维码由页面里的 JavaScript 现场画出来，输入的内容不会发到任何服务器。",
         "priv_more": "代码开源在 GitHub，可以自己核对；也能按 F12 打开网络面板看：生成过程中一条对外请求都没有。",
+        "slogan": "扫码更轻松，出行更方便！",
+        "default_badge": "默认",
+        "step1": "输入激活码",
+        "v2_idle": "还没识别到激活码",
+        "v2_ph": "粘贴您的 eSIM LPA 激活码，支持自动识别（可包含空格、换行等干扰字符）",
+        "v2_plain_ph": "粘贴或输入要变成二维码的文字 / 链接（一行一条）",
+        "v2_hint": "自动识别 LPA 格式，一次贴多条也可以",
+        "adv": "手动填 SM-DP+ 地址和激活码",
+        "title_f": "套餐名（印在二维码下方）",
+        "title_ph": "RedBull eSIM 1.1G",
+        "sub_f": "有效期或备注（可留空）",
+        "sub_ph": "有效期至 2027-12-09",
+        "num": "多张时在套餐名后加编号",
+        "pline": "每行生成一张（最多 30 张）",
+        "pcap_f": "图下文字（可留空）",
+        "pcap_ph": "扫码打开",
+        "themes": "配色",
+        "step_plain": "输入内容",
+        "paste": "粘贴",
+        "v2_side_tip": "装 eSIM 用另一台设备扫；同一台手机可以长按图片识别。",
+        "expiry_f": "到期时间（可选）",
+        "v2_go": "立即生成二维码",
+        "c_title": "套餐名（可选）",
+        "c_sub": "有效期或备注（可选）",
+        "c_title_ph": "套餐名（可选），例如 RedBull 1.1G",
+        "c_sub_ph": "有效期或备注（可选），如 2027-12-09",
+        "feat_bolt": "一键生成",
+        "feat_shield": "本地处理",
+        "feat_rocket": "快速高效",
+        "feat_smile": "简单易用",
     },
     "en": {
         "tab_single": "Single code",
@@ -8095,6 +8125,36 @@ _ESIMQR_UI = {
         "plain_bulk": "One per line, blank lines are skipped",
         "priv": "Processed locally: the QR code is drawn by JavaScript on this page; nothing you type is sent to a server.",
         "priv_more": "The code is open source on GitHub if you want to check, and the F12 network panel shows zero outbound requests while it draws.",
+        "slogan": "Scan it easy. Travel light.",
+        "default_badge": "Default",
+        "step1": "Paste your activation code",
+        "v2_idle": "Nothing detected yet",
+        "v2_ph": "Paste your eSIM LPA code — spaces, line breaks and extra text are fine, the code is found automatically",
+        "v2_plain_ph": "Paste or type the text or link to turn into a QR code (one per line)",
+        "v2_hint": "LPA codes are found automatically; paste several at once if you have them",
+        "adv": "Or type the SM-DP+ address and activation code",
+        "title_f": "Title on the card",
+        "title_ph": "RedBull eSIM 1.1G",
+        "sub_f": "Valid until or a note (optional)",
+        "sub_ph": "Valid until 2027-12-09",
+        "num": "Add #1, #2… to the title when there are several",
+        "pline": "One card per line (30 max)",
+        "pcap_f": "Caption under the card (optional)",
+        "pcap_ph": "Scan to open",
+        "themes": "Colours",
+        "step_plain": "Paste your content",
+        "paste": "Paste",
+        "v2_side_tip": "Scan it from another device; on the same phone, touch and hold the image.",
+        "expiry_f": "Valid until (optional)",
+        "v2_go": "Make the QR code",
+        "c_title": "Plan name (optional)",
+        "c_sub": "Valid until or a note (optional)",
+        "c_title_ph": "Plan name (optional), e.g. RedBull 1.1G",
+        "c_sub_ph": "Valid until or a note (optional)",
+        "feat_bolt": "One tap",
+        "feat_shield": "On-device",
+        "feat_rocket": "Instant",
+        "feat_smile": "Simple",
     },
 }
 
@@ -8137,6 +8197,179 @@ def _esimqr_field(name: str, label: str, ph: str, wide: bool = False) -> str:
 
 
 def esim_qr_html(lang: str, cfg: dict | None = None, compact: bool = False) -> str:
+    """工具本体：指南页里的完整版走 v2（2026-12-09 站长新设计）；
+    eSIM 详情页嵌的紧凑版保留原来的粘贴 / 地址 + 激活码表单，但卡面同样换成 v2 的新卡面
+    （站长 2026-12-09 拍板：414 个详情页统一）。"""
+    if compact:
+        return esim_qr_html_legacy(lang, cfg, True)
+    return esim_qr_html_v2(lang, cfg)
+
+
+def _eq2_ico(name: str, cls: str = "eq2-ico") -> str:
+    """新工具的线性小图标（24×24，stroke 跟 currentColor）。"""
+    p = {
+        "signal": '<path d="M5 20.5h3v-5.5H5v5.5zM10.5 20.5h3V11h-3v9.5zM16 20.5h3V6h-3v14.5z"/>',
+        "grid": '<path d="M4 4h6.2v6.2H4zM13.8 4H20v6.2h-6.2zM4 13.8h6.2V20H4zM13.8 13.8H20V20h-6.2z"/>',
+        "trash": '<path d="M4 7h16M9.5 7V4.8h5V7M6.2 7l.9 13h9.8l.9-13M10 10.6v6.4M14 10.6v6.4"/>',
+        "info": '<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.4v.6"/>',
+        "spark": '<path d="M11 3.5l1.7 4.4 4.4 1.7-4.4 1.7L11 15.7 9.3 11.3 4.9 9.6l4.4-1.7L11 3.5z"/>'
+                 '<path d="M17.6 14.4l.9 2.3 2.3.9-2.3.9-.9 2.3-.9-2.3-2.3-.9 2.3-.9.9-2.3z"/>',
+        "bolt": '<path d="M13.4 2.5L5 13.6h5.4L10.6 21.5 19 10.4h-5.4l-.2-7.9z"/>',
+        "shield": '<path d="M12 3l7.2 2.8v6c0 4.1-3 7.3-7.2 9.2-4.2-1.9-7.2-5.1-7.2-9.2v-6L12 3z"/>'
+                  '<path d="M8.8 12.1l2.2 2.2 4.3-4.5"/>',
+        "rocket": '<path d="M13.8 3.4c2.6 1.4 4.3 4.2 4.3 7.6 0 1.3-.2 2.5-.7 3.5l-2.5 2.5H9.1L6.6 14.5c-.5-1-.7-2.2-.7-3.5 0-3.4 1.7-6.2 4.3-7.6"/>'
+                  '<path d="M12 3.4c1 1 1.6 2.4 1.6 4.2 0 1.4-.6 2.7-1.6 3.9-1-1.2-1.6-2.5-1.6-3.9 0-1.8.6-3.2 1.6-4.2z"/>'
+                  '<path d="M9.3 14.6L6 18.9M14.7 14.6l3.3 4.3"/>',
+        "smile": '<circle cx="12" cy="12" r="9"/><path d="M8.6 10.3v.4M15.4 10.3v.4"/>'
+                 '<path d="M8.4 14.3c.9 1.4 2.2 2.1 3.6 2.1s2.7-.7 3.6-2.1"/>',
+    }[name]
+    return f'<svg class="{cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">{p}</svg>'
+
+
+def esim_qr_html_v2(lang: str, cfg: dict | None = None) -> str:
+    """指南页里的完整工具（2026-12-09 站长新设计）。
+
+    结构 / 交互照站长给的 HTML 原型：模式 tags、边打边识别、粘贴/清空、套餐名 + 有效期、
+    「多张时在套餐名后加编号」、生成后按张列卡片（可改套餐名、复制地址/激活码/整串、单独下载），
+    多张整体打包 ZIP；普通模式三套配色 + 「每行生成一张」。视觉照设计稿：奶油品牌条 + 模式胶囊 +
+    白面板（左输入、右实时预览）+ 底部四特性。上限仍由 data-max 管，页面上不给用户选数量。
+    """
+    is_en = lang == "en"
+    ui = _ESIMQR_UI["en" if is_en else "zh"]
+    c = dict(TOOL_CFG_DEFAULT)
+    c.update(cfg or {})
+    mx = int(c["batch_limit"])
+    logo_v = asset_ver("assets/img/esimqr/logo.webp")
+    plane_v = asset_ver("assets/img/esimqr/plane.webp")
+    tpl_v = asset_ver("assets/img/esimqr/card-template.webp")
+
+    def F(name: str, label: str, ph: str, kind: str = "text", extra: str = "") -> str:
+        return (
+            f'<label class="eq2-f"><span>{e(label)}</span>'
+            f'<input class="eq2-in" type="{kind}" data-f="{name}" placeholder="{e(ph)}" {extra}'
+            ' autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"></label>'
+        )
+
+    def box(field_name: str, ph: str, rows: int = 4) -> str:
+        return (
+            '<div class="eq2-box">'
+            f'<textarea data-f="{field_name}" rows="{rows}" placeholder="{e(ph)}" spellcheck="false" '
+            'autocomplete="off" autocapitalize="off" autocorrect="off"></textarea>'
+            f'<button type="button" class="eq2-trash" data-act="clear" aria-label="{e(ui["clear"])}">'
+            f'{_eq2_ico("trash", "eq2-trash-i")}</button>'
+            '</div>'
+        )
+
+    pane_esim = (
+        '<div class="eq2-pane" data-pane="esim">'
+        f'<div class="eq2-step"><span class="eq2-n">1</span><h3 class="eq2-step-t">{e(ui["step1"])}</h3></div>'
+        + box("in", ui["v2_ph"])
+        + '<div class="eq2-row">'
+        f'<p class="eq2-hint" data-hint="esim" role="status" aria-live="polite">{e(ui["v2_idle"])}</p>'
+        '<span class="eq2-tools">'
+        f'<button type="button" class="eq2-mini-btn" data-act="paste">{e(ui["paste"])}</button>'
+        f'<button type="button" class="eq2-mini-btn" data-act="clear2">{e(ui["clear"])}</button>'
+        '</span></div>'
+        + '<div class="eq2-meta">'
+        + F("title", ui["title_f"], ui["title_ph"], "text", 'maxlength="60"')
+        + F("sub", ui["sub_f"], ui["sub_ph"], "text", 'maxlength="40"')
+        + '</div>'
+        f'<label class="eq2-chk"><input type="checkbox" data-f="num" checked><span>{e(ui["num"])}</span></label>'
+        '<button type="button" class="eq2-go" data-act="go" disabled>'
+        f'{_eq2_ico("spark", "eq2-go-i")}<span>{e(ui["v2_go"])}</span></button>'
+        '</div>'
+    )
+    pane_plain = (
+        '<div class="eq2-pane" data-pane="plain" hidden>'
+        f'<div class="eq2-step"><span class="eq2-n">1</span><h3 class="eq2-step-t">{e(ui["step_plain"])}</h3></div>'
+        + box("pin", ui["v2_plain_ph"])
+        + '<div class="eq2-row">'
+        f'<p class="eq2-hint" data-hint="plain" role="status" aria-live="polite"></p>'
+        '<span class="eq2-tools">'
+        f'<button type="button" class="eq2-mini-btn" data-act="clear2">{e(ui["clear"])}</button>'
+        '</span></div>'
+        + '<div class="eq2-meta">'
+        + F("pcap", ui["pcap_f"], ui["pcap_ph"], "text", 'maxlength="40"')
+        + '<div class="eq2-f is-swatches"><span>' + e(ui["themes"]) + '</span>'
+        + '<div class="eq2-themes" data-themes></div></div>'
+        + '</div>'
+        f'<label class="eq2-chk"><input type="checkbox" data-f="pline"><span>{e(ui["pline"])}</span></label>'
+        '<button type="button" class="eq2-go" data-act="go" disabled>'
+        f'{_eq2_ico("spark", "eq2-go-i")}<span>{e(ui["v2_go"])}</span></button>'
+        '</div>'
+    )
+    feats = "".join(
+        f'<li>{_eq2_ico(k)}{e(ui["feat_" + k])}</li>'
+        for k in ("bolt", "shield", "rocket", "smile")
+    )
+    return (
+        f'<div class="esimqr esimqr-v2" data-esimqr data-v2 data-mode="full" data-lang="{lang}" '
+        f'data-max="{mx}" data-tpl="/assets/img/esimqr/card-template.webp?v={tpl_v}" '
+        f'data-logo="/assets/img/esimqr/logo.webp?v={logo_v}" '
+        f'data-dark="{e(c["qr_dark"])}" data-accent="{e(c["qr_accent"])}" data-bg="{e(c["qr_bg"])}" '
+        f'data-default="{e(c["default_text"])}">'
+        '<div class="eq2-band">'
+        '<div class="eq2-head">'
+        f'<span class="eq2-logo"><img src="/assets/img/esimqr/logo.webp?v={logo_v}" width="620" height="159" '
+        f'alt="BrickSub.com" decoding="async" fetchpriority="low"></span>'
+        f'<p class="eq2-slogan"><span>{e(ui["slogan"])}</span></p>'
+        '<svg class="eq2-trail" viewBox="0 0 70 26" aria-hidden="true" focusable="false">'
+        '<path d="M2 22C18 8 40 4 64 11" fill="none" stroke="#EFA24B" stroke-width="2.4" '
+        'stroke-linecap="round" stroke-dasharray="5 6"/></svg>'
+        f'<img class="eq2-plane" src="/assets/img/esimqr/plane.webp?v={plane_v}" width="86" height="80" alt="" '
+        'decoding="async">'
+        '</div>'
+        f'<div class="eq2-modes" role="tablist" aria-label="{e(ui["mode_aria"])}">'
+        '<button type="button" role="tab" class="eq2-mode is-on" data-pane-btn="esim" aria-selected="true">'
+        f'{_eq2_ico("signal", "eq2-mico")}<span>{e(ui["mode_esim"])}</span>'
+        f'<em class="eq2-def">{e(ui["default_badge"])}</em></button>'
+        '<button type="button" role="tab" class="eq2-mode" data-pane-btn="plain" aria-selected="false">'
+        f'{_eq2_ico("grid", "eq2-mico")}<span>{e(ui["mode_plain"])}</span></button>'
+        '</div>'
+        '<div class="eq2-panel">'
+        + pane_esim + pane_plain
+        + '<div class="eq2-side">'
+        '<div class="eq2-frame"><canvas data-canvas width="600" height="600" role="img" '
+        f'aria-label="{e(ui["canvas_alt"])}"></canvas></div>'
+        '<div class="eq2-acts">'
+        f'<button type="button" class="eq2-act" data-act="dl">{e(ui["dl"])}</button>'
+        f'<button type="button" class="eq2-act" data-act="copy">{e(ui["copy"])}</button>'
+        f'<button type="button" class="eq2-act" data-act="share">{e(ui["share"])}</button>'
+        '</div>'
+        f'<p class="eq2-side-tip">{e(ui["v2_side_tip"])}</p>'
+        '</div>'
+        '</div>'
+        f'<ul class="eq2-feats">{feats}</ul>'
+        '</div>'
+        '<div class="eq2-out" data-out hidden>'
+        '<div class="eq2-bar">'
+        '<h2 data-out-h></h2>'
+        f'<button type="button" class="eq2-act" data-act="zip" hidden>{e(ui["zip"])}</button>'
+        '</div>'
+        '<ol class="eq2-grid" data-grid></ol>'
+        '</div>'
+        '<div class="eq2-hist" data-hist>'
+        f'<b>{e(ui["hist"])}</b>'
+        f'<p class="eq2-hist-empty" data-hist-empty>{e(ui["hist_empty"])}</p>'
+        '<ul class="eq2-hist-list" data-hist-list></ul>'
+        '</div>'
+        f'<p class="eq2-keep">{e(ui["keep"])}</p>'
+        '<div class="esimqr-big" data-big hidden>'
+        '<div class="esimqr-big-in">'
+        f'<button type="button" class="esimqr-big-x" data-act="big-close" aria-label="{"Close" if is_en else "关闭"}">×</button>'
+        '<canvas width="600" height="600"></canvas>'
+        '<div class="esimqr-actions">'
+        f'<button type="button" class="esimqr-btn" data-act="big-dl">{e(ui["dl"])}</button>'
+        f'<button type="button" class="esimqr-btn ghost" data-act="big-copy">{e(ui["copy"])}</button>'
+        '</div>'
+        '</div>'
+        '</div>'
+        '<div class="eq2-toast" data-toast role="status" aria-live="polite"></div>'
+        '</div>'
+    )
+
+
+def esim_qr_html_legacy(lang: str, cfg: dict | None = None, compact: bool = False) -> str:
     """工具本体（单条 + 批量）。compact=True 是 eSIM 详情页里嵌的紧凑版（只有单条）。"""
     is_en = lang == "en"
     ui = _ESIMQR_UI["en" if is_en else "zh"]
@@ -8151,7 +8384,12 @@ def esim_qr_html(lang: str, cfg: dict | None = None, compact: bool = False) -> s
         f'data-accent="{e(c["qr_accent"])}" data-bg="{e(c["qr_bg"])}" '
         f'data-default="{e(c["default_text"])}"'
     )
-    cls = "esimqr is-compact" if compact else "esimqr"
+    # 卡面（2026-12-09 站长拍板）：紧凑版也用新卡面——页面带上底图地址，脚本用它画
+    # 「底图 + 圆点码 + 信息条（套餐名 ｜ 有效期）」；底图拿不到时脚本自动退回旧画法。
+    if compact:
+        tpl_ver = asset_ver("assets/img/esimqr/card-template.webp")
+        attrs += f' data-tpl="/assets/img/esimqr/card-template.webp?v={tpl_ver}"'
+    cls = "esimqr is-compact is-cardv2" if compact else "esimqr"
     modeswitch = ""
     if not compact:
         modeswitch = (
@@ -8194,11 +8432,16 @@ def esim_qr_html(lang: str, cfg: dict | None = None, compact: bool = False) -> s
         '</div>'
         '</div>'
         '<div class="esimqr-fields">'
-        f'<p class="esimqr-legend" data-lbl="legend_caption">{e(ui["legend_caption"])}</p>'
-        '<div class="esimqr-fcard is-pill">'
-        + _esimqr_field("caption", ui["caption"], ui["caption_ph"], wide=True)
+        + ('' if compact else f'<p class="esimqr-legend" data-lbl="legend_caption">{e(ui["legend_caption"])}</p>')
+        + ('<div class="esimqr-fcard">'
+           + _esimqr_field("title", ui["c_title"], ui["c_title_ph"], wide=True)
+           + _esimqr_field("sub", ui["c_sub"], ui["c_sub_ph"], wide=True)
+           + '</div>'
+           if compact else
+           '<div class="esimqr-fcard is-pill">'
+           + _esimqr_field("caption", ui["caption"], ui["caption_ph"], wide=True)
+           + '</div>')
         + '</div>'
-        '</div>'
         '<div class="esimqr-actions">'
         f'<button type="button" class="esimqr-btn" data-act="single-go">{qr_icon}{e(ui["go"])}</button>'
         f'<button type="button" class="esimqr-btn ghost" data-act="single-clear">{e(ui["clear"])}</button>'
