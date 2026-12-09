@@ -32,6 +32,7 @@ ai:
   - google-ai-region-not-available
   - reset-gemini-app-history
   - claude-code-usage-limits
+  - makefun-real-earnings
 cloud:
   - google-workspace-turkey-domain
   - alwaysdata-free-plan
@@ -40,5 +41,5 @@ software:
   - winxdvd-christmas-giveaway
   - github-student-pack-rejected
 crypto:
-  - makefun-real-earnings
+  - ecos-trial-mining-review
   - crypto-deposit-not-credited

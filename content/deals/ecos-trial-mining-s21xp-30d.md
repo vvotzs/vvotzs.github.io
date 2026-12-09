@@ -22,7 +22,7 @@ funding_requirement: none
 geo_restriction:
 - GLOBAL
 start: ''
-end: ''
+end: '2026-12-08'
 conditions: 需注册ECOS账户并验证邮箱，18岁以上；每账户一次试挖；提现前按账户要求完成KYC；产量与能否提现以账户页显示的规则为准。
 steps:
 - 在cp.ecos.am注册账户（不需信用卡）
@@ -41,7 +41,7 @@ highlight_en: Register, activate Trial Mining in the dashboard and mine free for
 regions_en: '[Global] Sign up online; the hardware sits in an Armenian data centre; KYC in the account is needed before withdrawal'
 conditions_en: An ECOS account with a verified email, aged 18 or over; one trial per account; KYC as required in the account before withdrawal; output and withdrawal eligibility follow the rules shown in your account.
 risk_en: 'The $300 figure is marketing: 30 days of real output can be far lower; check whether your account sets a minimum withdrawal, since small hashrate often mines less than it can withdraw; cloud mining is a high-risk category, so do not rush into a paid contract; the Rewards code mentioned in a visitor submission could not be confirmed on an official page; access and KYC from mainland China may be restricted.'
-body_en: 'ECOS''s TRY BEFORE BUY trial runs from an Armenian data centre: register, open Trial Mining in the dashboard and activate 30 days on a Bitmain S21 XP at 270TH/s (SHA-256, 13.5J/TH, 3,645W). The hardware stays in the data centre, with nothing to buy or ship. The official page says no credit card is needed, the trial ends by itself on day 30 without becoming a paid plan or charging automatically, and continuing means buying a separate contract. Output depends on Bitcoin network difficulty and price, and the page states that no return is promised while showing a sample estimate of up to $300. The Rewards program (clicker, daily check-in, a weekly 100,000 THD draw) adds more free hashrate.'
+body_en: 'ECOS''s TRY BEFORE BUY trial runs from an Armenian data centre: register, open Trial Mining in the dashboard and activate 30 days on a Bitmain S21 XP at 270TH/s (SHA-256, 13.5J/TH, 3,645W). The hardware stays in the data centre, with nothing to buy or ship. The official page says no credit card is needed, the trial ends by itself on day 30 without becoming a paid plan or charging automatically, and continuing means buying a separate contract. Output depends on Bitcoin network difficulty and price, and the page states that no return is promised, while an earlier version of the page quoted a sample estimate of up to $300 that the current page no longer shows. The Rewards program (clicker, daily check-in, a weekly 100,000 THD draw) adds more free hashrate. This site has stopped listing this entry; the official trial page was still open on 9 Dec 2026, and the terms, withdrawal threshold and reputation are covered in our guide ECOS Free Trial Mining and THD Rewards.'
 steps_en:
 - Create an ECOS account at cp.ecos.am (no card needed)
 - Open Trial Mining in the dashboard and activate the 30-day trial
@@ -50,4 +50,6 @@ steps_en:
 source_en: 'ECOS official trial-mining page (read 2026-11-26: 30 days on S21 XP at 270TH/s, 13.5J/TH, 3,645W, no credit card, automatic end with no renewal, no promised return, sample estimate up to $300) and the cp.ecos.am login page (same day: TRY BEFORE BUY, Antminer S21 XP 270TH/s for 30 days); the visitor-submitted Rewards code 500BTC could not be verified and is not included. No independent community test yet.'
 brand_en: ECOS
 ---
-ECOS（亚美尼亚机房）的TRY BEFORE BUY试挖：注册后进仪表盘Trial Mining激活，免费拿30天Bitmain S21 XP 270TH/s（SHA-256、13.5J/TH、3,645W），硬件在机房，不需购买或收货；官方写明试挖不需要信用卡，第30天自动结束、不会转成付费计划也不会自动扣款，想继续要另买合约并单独付款。产量取决于比特币全网难度与币价，官方标注不承诺收益，页面示例估值最高$300。Rewards任务体系（点击器、签到、周抽100,000 THD）可再免费攒矿力。
+ECOS（亚美尼亚机房）的TRY BEFORE BUY试挖：注册后进仪表盘Trial Mining激活，免费拿30天Bitmain S21 XP 270TH/s（SHA-256、13.5J/TH、3,645W），硬件在机房，不需购买或收货；官方写明试挖不需要信用卡，第30天自动结束、不会转成付费计划也不会自动扣款，想继续要另买合约并单独付款。产量取决于比特币全网难度与币价，官方标注不承诺收益，早前页面给过最高约$300的示例估值、现页已不再列这个数字。Rewards任务体系（点击器、签到、周抽100,000 THD）可再免费攒矿力。
+
+本站已停止收录这条，官方试挖页 2026-12-09 仍在开放；条款、提现门槛与风评见指南《ECOS 免费试挖与 Rewards 攒算力》。

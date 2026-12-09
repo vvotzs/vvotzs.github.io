@@ -1,7 +1,7 @@
 ---
 title: '[EEA欧区]OKX新用户礼包（分档任务制）'
 url: okx-new-user-bonus
-category: crypto
+category: bank
 link: https://www.okx.com/en-us/help/new-user-bonus-program-terms-and-conditions-eea
 domain: okx.com
 brand: OKX
@@ -15,6 +15,8 @@ reputation: disputed
 highlight: 验证 + 入金 €100 + 逐档交易量，按任务发券，地区差异大
 regions: '[EEA欧区] 欧洲经济区示例€400，其他地区档位不同'
 kyc_level: foreign_only
+geo_restriction:
+- EEA
 start: '2026-01-01'
 end: ''
 conditions: 必须从指定邀请链接/官方活动页注册，普通注册页开户后无法补录；入金按净入金计算；交易任务需在注册后14天内完成。

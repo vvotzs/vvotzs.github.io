@@ -236,6 +236,24 @@
     <priority>0.4</priority>
   </url>
   <url>
+    <loc>https://bricksub.com/guides/ecos-trial-mining-review/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/guides/ecos-trial-mining-review/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/guides/ecos-trial-mining-review/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/en/guides/ecos-trial-mining-review/"/>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bricksub.com/en/guides/ecos-trial-mining-review/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/guides/ecos-trial-mining-review/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/guides/ecos-trial-mining-review/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/en/guides/ecos-trial-mining-review/"/>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://bricksub.com/guides/lloyds-online-banking-blocked/</loc>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/guides/lloyds-online-banking-blocked/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/guides/lloyds-online-banking-blocked/"/>
@@ -3669,24 +3687,6 @@
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/freeai-free-tokens-30k-daily/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/freeai-free-tokens-30k-daily/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/en/d/freeai-free-tokens-30k-daily/"/>
-    <lastmod>2026-11-26</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://bricksub.com/d/ecos-trial-mining-s21xp-30d/</loc>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/ecos-trial-mining-s21xp-30d/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/ecos-trial-mining-s21xp-30d/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/en/d/ecos-trial-mining-s21xp-30d/"/>
-    <lastmod>2026-11-26</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://bricksub.com/en/d/ecos-trial-mining-s21xp-30d/</loc>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/ecos-trial-mining-s21xp-30d/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/ecos-trial-mining-s21xp-30d/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/en/d/ecos-trial-mining-s21xp-30d/"/>
     <lastmod>2026-11-26</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>

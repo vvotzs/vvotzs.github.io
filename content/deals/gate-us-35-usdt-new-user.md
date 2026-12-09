@@ -1,7 +1,7 @@
 ---
 title: '[美区]Gate US新客：KYC+入金$50+现货$50，最多领35USDT券（至12/14）'
 url: gate-us-35-usdt-new-user
-category: crypto
+category: bank
 link: https://www.gate.com/en-us/announcements/article/45572
 domain: gate.com
 brand: Gate US
@@ -14,6 +14,8 @@ backlogged: false
 highlight: 新客完成 KYC 得 5 USDT、首次净入金 $50 得 15 USDT、首笔现货成交 $50 再得 15 USDT；新老用户每天现货交易还能领最多 40 USDT 等值 BTC
 regions: '[美区] 美国支持州（纽约等不支持），需 KYC'
 kyc_level: foreign_only
+geo_restriction:
+- US
 kyc_note: 需美国支持州地址与 KYC，纽约等地不可参加
 start: '2026-11-16'
 end: '2026-12-14'

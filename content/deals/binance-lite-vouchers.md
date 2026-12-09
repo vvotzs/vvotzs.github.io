@@ -1,7 +1,7 @@
 ---
 title: '[全球站]Binance新手任务：最高$1,100手续费券'
 url: binance-lite-vouchers
-category: crypto
+category: bank
 link: https://www.binance.com/en/support/faq/detail/6233094e540b4ea4ac50387d1518911b
 domain: binance.com
 brand: Binance
@@ -15,6 +15,8 @@ reputation: disputed
 highlight: 首笔 $50 法币/卡/P2P 买入 + $100 现货交易量，换两档返佣券
 regions: '[全球站] Binance全球站支持地区（各地实体条款不同）'
 kyc_level: foreign_only
+geo_restriction:
+- GLOBAL
 start: '2026-01-01'
 end: ''
 conditions: 仅限通过推荐新注册的账户；法币/卡/P2P买入计入首笔任务，链上充币不算；券需7天内激活、激活后14天内用完。

@@ -1,7 +1,7 @@
 ---
 title: '[美区]Coinbase新用户首购随机BTC奖励'
 url: coinbase-new-user-bonus
-category: crypto
+category: bank
 link: https://www.coinbase.com/learning-rewards
 domain: coinbase.com
 brand: Coinbase
@@ -14,6 +14,8 @@ backlogged: false
 highlight: 注册后首笔买入满 $50，随机发放 $3–$2,000 比特币，平均约 $25
 regions: '[美区] 美国及Coinbase支持开户的国家/地区（以注册页为准）'
 kyc_level: foreign_only
+geo_restriction:
+- US
 start: '2026-01-01'
 end: ''
 conditions: 仅限新用户；首笔买入需满$50；奖励池有限、先到先得；部分地区与身份验证受限。

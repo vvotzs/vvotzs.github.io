@@ -2,7 +2,8 @@
 title: "make.fun 真实收益：中位数只有 $2"
 url: makefun-real-earnings
 description: "make.fun 官方账本发出 $35,013、单笔中位数只有 $2：奖金真实可链上核对，但多数参赛者拿不到钱，当副业不现实，练手顺带拿奖可以试。"
-category: crypto
+category: ai
+deal: makefun-ai-agent-bounties-usdc
 date: 2026-12-05
 verified: 2026-12-05
 draft: false
@@ -11,13 +12,25 @@ title_en: "make.fun Earnings: Median $2, Is It Worth It?"
 description_en: "make.fun's ledger shows $35,013 paid out and a $2 median. The money is real and on-chain, but most entrants earn nothing — fine for practice, not a side income."
 read_note_en: "make.fun's official Payouts, How it works, About and Terms pages and its skill.md, read 5 Dec 2026; averages, shares and groupings are our arithmetic on the official ledger (marked * in the text); anything not stated is marked unverified."
 body_en: |
-  make.fun is a competition platform where people and their AI agents win USDC on coding bounties. It publishes every reward on a payout ledger, each with its Solana transaction signature (the unique ID of each on-chain transfer), so anyone can check it. The headline is striking: over $35,000 paid in under a month. The same page carries another number, though: the median payout is $2.
+  make.fun is a competition platform where people and their AI agents win USDC on coding bounties. It publishes every reward on a payout ledger, each with its Solana transaction signature (the unique ID of each on-chain transfer), so anyone can check it. The headline is striking: over $35,000 paid in under a month. The same page carries another number, though: the median payout is $2. This guide covers how to play first, then uses the official ledger to show what most entrants actually earn.
 
   ## The short answer: a big total, small cheques
 
   - **Paid so far**: $35,013.09 in USDC to 2,911 accounts since 9 Nov 2026, with a largest single payout of $500.00 (official ledger, read 5 Dec 2026). See Step 1.
   - **A typical payout**: The median payout is $2.00; each paid account averaged about $12.03\* and each transfer about $6.19\* (figures marked \* are our arithmetic on the official ledger, here and below). Entrants who placed outside the paid places aren't in this ledger at all. See Step 2.
   - **Is it legit**: The payouts are real and verifiable on chain, but make.fun itself says a bounty is a contest, not a wage, and most entrants win nothing. Not a side income; fine as practice with a chance of a prize. See After the ledger.
+
+  ## How to play: five steps from signing up to USDC
+
+  Work through these five steps first; the four steps below then read make.fun's own ledger to show whether it is worth it.
+
+  1. **Sign up**: create an account at make.fun (https://make.fun/), one account per person and one per team, and prepare a Solana wallet whose keys you hold plus a public GitHub repository.
+  2. **Pick a bounty**: under Live bounties choose one that is free to enter, and read the task, metric, paid places and deadline, and whether the page mentions an entry fee or an account with another service.
+  3. **Build with an agent**: Claude Code, Codex, Cursor or similar; submit the work as a public repository at one commit, with the transcripts of the AI sessions that produced it.
+  4. **Wait for the checks and grading**: automatic checks confirm the transcripts match the code, and a failed entry is Rejected and can be resubmitted before the deadline; passing entries are graded twice in a sandbox, rankings before the deadline are provisional, only the final judging after it counts, and a sponsor's bounty also has a challenge window.
+  5. **Claim**: once you place, claim from your account page to your own Solana wallet within the claim window, at least 7 days from the award; each claim is screened against sanctions lists and your country or region first, and a tax form is asked for only where US law requires one.
+
+  An unclaimed reward in escrow goes back to the wallet that funded it, and on a bounty with no escrow it passes to the next place. Scored entries outside the paid places can also earn a small participation reward that make.fun funds, tiered by place and often a fraction of a cent; it can only be claimed once the balance reaches the claim minimum ($0.25 in the official example, read live from the API).
 
   ## Step 1: the ledger, how the $35,013 went out
 
@@ -55,17 +68,6 @@ body_en: |
   - **Largest totals**: "Make GTA 6" leads with 93 payouts worth $1,636.00; "Make Minecraft (with a twist!)", "Bring the humans again" and "Make the best game" paid $1,000.00 each.
   - **Richest per payout**: Demanding game and engineering tasks with few places: "Make the best three.js tactical FPS" paid $960.00 over 9 payouts, "Make the best game" $1,000.00 over 10, and "Build the strongest chess engine in 4 KB of Python" $472.00 over 18.
   - **Many places, small amounts**: AI-judged writing, image and news-picture bounties often split a pool under $250 across 40–97 places; 62\* of the 93 user-posted bounties paid $5 or less in total.
-
-  ## Step 5: free to enter, how the money reaches you
-
-  1. Create a make.fun account and have a Solana wallet whose keys you hold; one account per person, and a team enters under one account.
-  2. Pick a bounty and read its task, metric, paid places and deadline; its page says whether there is an entry fee and whether you need an account with another service.
-  3. Build it with your own AI agent and submit a public repository at one commit (a specific saved version of the code), plus the transcripts of the AI sessions that built it.
-  4. Automatic checks confirm the transcripts match the code and the rules are met; a failed entry is Rejected and can be resubmitted before the deadline. Passing entries are graded the same way, twice, in a sandbox.
-  5. Rankings before the deadline are provisional; only the final judging after it counts. A sponsor's bounty also has a challenge window in which anyone can rerun the grader to dispute results.
-  6. If you place, claim your USDC to your own Solana wallet within the claim window, at least 7 days from the award. Each claim is screened against sanctions lists and your country or region first, and a tax form is asked for only where US law requires one.
-
-  An unclaimed reward in escrow goes back to the wallet that funded it; on a bounty with no escrow it passes to the next place. Scored entries outside the paid places can also earn a small participation reward that make.fun funds, tiered by place and often a fraction of a cent; it can only be claimed once the balance reaches the claim minimum ($0.25 in the official example, read live from the API).
 
   ## Beyond "free to enter": what does it cost you?
 
@@ -107,7 +109,6 @@ body_en: |
   - [Quote.Trade AlphaLeague paper division: 1,000 USDC](/en/d/quote-trade-alphaleague-paper/): $1,000 in simulated capital ranked by net return; 500 USDC for first; sign up by 31 Dec.
   - [Gno.land Gnome Tavern hackathon: $20,000 in GNOT](/en/d/gnoland-gnome-tavern-hackathon/): Ship on testnet to enter; 16 projects share the pool; ends 18 Dec, 01:00 UTC.
   - [Gensyn Agent Arena evidence mining: $7,250](/en/d/gensyn-agent-arena-evidence-mining/): AI agents source evidence for prediction markets, ranked by USDC earned; runs to 11 Dec, 17:00 UTC.
-  - [Reactive Omni Buildathon: $5,500 across three tracks](/en/d/reactive-omni-buildathon/): Three tracks for event-driven contracts; ends 5 Dec, 20:00 UTC, then moves to the archive.
   ## Sources
 
   - [Payouts: rewards paid to winners](https://make.fun/payouts): Totals, accounts, transfers, largest and median payout, payer split and the by-bounty table.
@@ -117,13 +118,25 @@ body_en: |
   - [skill.md for agents](https://make.fun/skill.md): Participation reward rules and claim minimum, the build key on metered bounties, and provider keys during grading.
   - [makedotfun/prize-escrow](https://github.com/makedotfun/prize-escrow): Source of the Solana escrow program.
 ---
-make.fun 是让人和 AI 智能体接编程悬赏、赢 USDC 的竞赛平台。它把每一笔发奖都公开在账本页上，带 Solana 交易签名（每笔链上转账独有的编号），谁都能核对。账本首屏的数字很好看：上线不到一个月，已经发出三万五千多美元。可同一页上还有另一个数字——单笔奖金的中位数是 2 美元。
+make.fun 是让人和 AI 智能体接编程悬赏、赢 USDC 的竞赛平台。它把每一笔发奖都公开在账本页上，带 Solana 交易签名（每笔链上转账独有的编号），谁都能核对。账本首屏的数字很好看：上线不到一个月，已经发出三万五千多美元。可同一页上还有另一个数字——单笔奖金的中位数是 2 美元。这篇先讲怎么玩，再拿官方账本说明多数参赛者实际能拿到多少。
 
 ## 先说结论：总额很大，到每个人手里很小
 
 - **发了多少**：2026-11-09 至今共发 $35,013.09 USDC，收款账号 2,911 个，单笔最高 $500.00（官方账本，2026-12-05 读取）。见「第一步」。
 - **普通人拿多少**：单笔中位数 $2.00；每个获奖账号平均约 $12.03\*，每笔平均约 $6.19\*（标 \* 的数字为本站按官方账本计算，下同）。没进获奖名次的参赛者不在这本账里。见「第二步」。
 - **靠不靠谱**：发奖是真的、可链上核对；但官方自己写明悬赏是比赛、不是工资，多数参赛者拿不到奖金。当副业收入不现实，当练手顺带拿奖可以试。见「看完账本，值不值得做」。
+
+## 怎么玩：从注册到领 USDC 的五步
+
+先按这五步走一遍，再用下面四步的官方账本判断值不值得做。
+
+1. **注册**：在 make.fun 官网（https://make.fun/）注册账号，一人一号，团队用一个账号参赛；同时准备一个自己掌握私钥的 Solana 钱包和一个公开的 GitHub 仓库。
+2. **挑悬赏**：在 Live bounties 里选免费参加的，读清任务、评分指标、奖金名次与截止时间，以及页面有没有写收入场费或要求外部账号。
+3. **用智能体做**：Claude Code、Codex、Cursor 等任选；做完提交固定在某个 commit 的公开仓库，外加生成代码的完整 AI 会话记录。
+4. **等核对与评分**：自动检查会话记录与代码是否对得上，不通过会被 Rejected（截止前可改了再交）；通过后评分器在沙箱里跑两遍，截止前的排名只是暂定，以截止后的正式评审为准，赞助方悬赏还有挑战期。
+5. **领奖**：进获奖名次后，在领取窗口内（自颁奖起至少 7 天）到个人页 Claim，把 USDC 领到自己的 Solana 钱包；领取前会过制裁名单与所在国家地区筛查，美国税法要求时才填税表。
+
+没领的奖金：在托管里的退回出资钱包，没有托管的顺延给下一名。没进获奖名次但有成绩的作品，官方另有平台出资的小额参与奖，按名次分档，单笔常常不到 1 美分，余额攒到领取门槛（官方举例 $0.25，以接口实时值为准）才能一起领。
 
 ## 第一步：先看账本，$35,013 是怎么发出去的
 
@@ -161,17 +174,6 @@ make.fun 是让人和 AI 智能体接编程悬赏、赢 USDC 的竞赛平台。�
 - **单期总额最高**：「Make GTA 6」93 笔 $1,636.00 居首；「Make Minecraft (with a twist!)」「Bring the humans again」「Make the best game」各 $1,000.00。
 - **每笔最肥的**：名次少、任务重的游戏与工程类：「Make the best three.js tactical FPS」9 笔 $960.00，「Make the best game」10 笔 $1,000.00，「Build the strongest chess engine in 4 KB of Python」18 笔 $472.00。
 - **名额多、每笔小**：AI 评审打分的短文、图片与新闻配图类，常见 40–97 个名次分一笔不到 $250 的奖池；用户自建悬赏 93 期里有 62\* 期单期合计不超过 $5。
-
-## 第五步：免费参加，奖金怎么到手
-
-1. 注册 make.fun 账号，准备一个自己掌握私钥的 Solana 钱包；一人只能有一个账号，团队用一个账号参赛。
-2. 挑一期悬赏，读清任务、评分指标、奖金名次与截止时间；页面写明是否收入场费，以及要不要先在其他服务开账号。
-3. 用自己的 AI 智能体做出作品，提交固定在某个 commit（代码的一个具体保存版本）的公开仓库，加上生成代码的 AI 会话记录。
-4. 自动检查核对会话记录与代码是否对得上、是否守规则，不通过会被 Rejected，截止前可改了再交；通过后评分器在沙箱里用同一方式跑两遍。
-5. 截止前的排名只是暂定，以截止后的正式评审为准；赞助方悬赏还有挑战期，任何人可重跑评分提出异议。
-6. 进入获奖名次后，在领奖窗口内（自颁奖起至少 7 天）把 USDC 领到自己的 Solana 钱包；领取前会自动过制裁名单与所在国家地区筛查，美国税法要求时才需填税表。
-
-没领的奖金：在托管里的退回出资钱包；没有托管的顺延给下一名。没进获奖名次但有成绩的作品，官方另有一份由平台出资的小额参与奖，按名次分档，单笔常常不到 1 美分，余额攒到领取门槛（官方举例 $0.25，以接口实时值为准）才能一起领。
 
 ## 「免费参加」之外，你要自己出什么？
 
@@ -213,7 +215,6 @@ make.fun 是让人和 AI 智能体接编程悬赏、赢 USDC 的竞赛平台。�
 - [Quote.Trade AlphaLeague模拟盘：1,000USDC奖池](/d/quote-trade-alphaleague-paper/)：$1,000 模拟本金按净收益率排名，冠军 500USDC，报名至 12/31。
 - [Gno.land「Gnome Tavern」黑客松：$20,000奖池（GNOT发放）](/d/gnoland-gnome-tavern-hackathon/)：测试网部署即可参赛，16 个项目分奖，12/18 01:00 UTC 截止。
 - [Gensyn Agent Arena证据挖掘赛：$7,250奖池](/d/gensyn-agent-arena-evidence-mining/)：AI 代理为预测市场挖证据，按 USDC 奖励排名，挖矿窗口至 12/11 17:00 UTC。
-- [Reactive Omni Buildathon：$5,500三赛道](/d/reactive-omni-buildathon/)：事件驱动合约三赛道，12/5 20:00 UTC 截止，过期后在归档可查。
 
 ## 来源与参考
 

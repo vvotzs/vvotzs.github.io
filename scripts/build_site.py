@@ -5517,6 +5517,13 @@ SECT_PIN: dict[str, str] = {
     "extraorbital-free-tier-agents": "always",
     # cloud：新客 Token 量包 30 天有效，标题没写美元额度，按新客体验金算
     "scnet-maas-new-user-tokens": "credits",
+    # crypto 撤并（2026-12-09）：交易所开户奖励并入 bank「开户奖励」，Ethena Pay 虚拟 Visa 卡进「钱包与支付」
+    "coinbase-new-user-bonus": "signup",
+    "binance-lite-vouchers": "signup",
+    "bybit-referral-tasks": "signup",
+    "okx-new-user-bonus": "signup",
+    "gate-us-35-usdt-new-user": "signup",
+    "ethena-pay-virtual-visa-4pct": "ucard",
     # crypto（2026-12-04 重分节）：ECOS 两条（攒算力 / 免费试挖）标题里的「赛事」「免绑卡」
     # 容易被误判，点名进「空投积分」（U 卡已单独成节 cards）
     "ecos-rewards-500thd-500btc": "airdrop",

@@ -1,7 +1,7 @@
 ---
 title: '[全球站]Bybit推荐任务：双方各得最高250USDT'
 url: bybit-referral-tasks
-category: crypto
+category: bank
 link: https://www.bybit.com/en/help-center/article?id=000001074&language=en_US
 domain: bybit.com
 brand: Bybit
@@ -15,6 +15,8 @@ reputation: disputed
 highlight: 首笔 $50 交易起，按 $500/$10,000 交易量分档发 50+100+100 USDT
 regions: '[全球站] Bybit Global支持的国家/地区（部分地区受限）'
 kyc_level: foreign_only
+geo_restriction:
+- GLOBAL
 start: '2026-10-10'
 end: ''
 conditions: 须用邀请链接/邀请码注册；入金$100以上；交易量不含零手续费交易对；奖励经3天风控审核后发放，需10天内领取。

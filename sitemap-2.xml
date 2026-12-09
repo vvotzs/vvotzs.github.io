@@ -452,24 +452,6 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://bricksub.com/d/makefun-ai-agent-bounties-usdc/</loc>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/makefun-ai-agent-bounties-usdc/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/makefun-ai-agent-bounties-usdc/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/en/d/makefun-ai-agent-bounties-usdc/"/>
-    <lastmod>2026-11-21</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://bricksub.com/en/d/makefun-ai-agent-bounties-usdc/</loc>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/makefun-ai-agent-bounties-usdc/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/makefun-ai-agent-bounties-usdc/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/en/d/makefun-ai-agent-bounties-usdc/"/>
-    <lastmod>2026-11-21</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
     <loc>https://bricksub.com/d/paypal-uk-25-invite/</loc>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/paypal-uk-25-invite/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/paypal-uk-25-invite/"/>
@@ -2230,24 +2212,6 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/paypay-super-matsuri-scratch-2026/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/en/d/paypay-super-matsuri-scratch-2026/"/>
     <lastmod>2026-11-20</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://bricksub.com/d/ecos-rewards-500thd-500btc/</loc>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/ecos-rewards-500thd-500btc/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/ecos-rewards-500thd-500btc/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/en/d/ecos-rewards-500thd-500btc/"/>
-    <lastmod>2026-11-27</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://bricksub.com/en/d/ecos-rewards-500thd-500btc/</loc>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/ecos-rewards-500thd-500btc/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/ecos-rewards-500thd-500btc/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/en/d/ecos-rewards-500thd-500btc/"/>
-    <lastmod>2026-11-27</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -4048,6 +4012,42 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/vodafone-samoa-ding-tuesday-data/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/en/d/vodafone-samoa-ding-tuesday-data/"/>
     <lastmod>2026-12-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://bricksub.com/d/cloady-free-tier/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/cloady-free-tier/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/cloady-free-tier/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/en/d/cloady-free-tier/"/>
+    <lastmod>2026-11-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://bricksub.com/en/d/cloady-free-tier/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/cloady-free-tier/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/cloady-free-tier/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/en/d/cloady-free-tier/"/>
+    <lastmod>2026-11-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://bricksub.com/d/smarterasp-60-day-free-windows/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/smarterasp-60-day-free-windows/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/smarterasp-60-day-free-windows/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/en/d/smarterasp-60-day-free-windows/"/>
+    <lastmod>2026-11-21</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://bricksub.com/en/d/smarterasp-60-day-free-windows/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/smarterasp-60-day-free-windows/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/smarterasp-60-day-free-windows/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/en/d/smarterasp-60-day-free-windows/"/>
+    <lastmod>2026-11-21</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>

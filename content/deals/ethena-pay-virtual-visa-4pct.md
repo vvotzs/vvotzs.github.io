@@ -1,7 +1,7 @@
 ---
 title: '[非美47国]Ethena Pay免费虚拟Visa卡：月前$2,500消费返4%AVAX'
 url: ethena-pay-virtual-visa-4pct
-category: crypto
+category: bank
 link: https://pay.ethena.fi/pricing
 domain: pay.ethena.fi
 brand: Ethena Pay
@@ -14,6 +14,9 @@ backlogged: false
 highlight: 非美国人士可用：虚拟 Visa 零开卡零月费，每月前 $2,500 消费返 4% AVAX（约 $100/月），可绑 Apple / Google Pay
 regions: '[非美47国] 拉美、加勒比、亚洲与中东、非洲、大洋洲已上线；美国及受限辖区不可用，欧洲暂无'
 kyc_level: cn_ok_extra
+geo_restriction:
+- GLOBAL
+- -US
 start: '2026-11-01'
 end: ''
 conditions: 仅限非美国人士，需完成KYC；返现只算符合条件的消费，取现、买币、礼品卡、P2P转账、缴费纳税不计；低于$1的交易不返；Standard超过$4,000/月不再返现。KOL邀请链接可优先注册，活跃约2周另发$30奖励（第三方整理，官方未见单独条款，待核实）。

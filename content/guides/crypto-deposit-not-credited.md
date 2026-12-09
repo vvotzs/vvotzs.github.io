@@ -3,6 +3,12 @@ title: "加密货币转账未到账：用 TxID 查卡在哪步"
 url: crypto-deposit-not-credited
 description: "转出显示「已完成」只代表交易发出，对方要等确认数、Memo、网络都对上才入账；先用 TxID 在区块浏览器查，链上失败找转出方，成功未入账找接收方。"
 category: crypto
+deals:
+  - coinbase-new-user-bonus
+  - binance-lite-vouchers
+  - bybit-referral-tasks
+  - okx-new-user-bonus
+  - gate-us-35-usdt-new-user
 date: 2026-12-07
 verified: 2026-12-07
 draft: false
@@ -102,10 +108,13 @@ body_en: |
 
   ## Related on this site
 
-  Our other crypto guide breaks down make.fun's real earnings and how USDC is claimed.
+  Check the steps above first when a deposit does not arrive; all five exchanges below have their new-user offers listed on this site, with terms on each entry page.
 
-  - [make.fun real earnings: a $2 median](/en/guides/makefun-real-earnings/): The ledger and how USDC is claimed →
-  - [How to claim missing cashback](/en/guides/topcashback-missing-cashback-claim/)
+  - [Coinbase new-user first-purchase BTC reward](/en/d/coinbase-new-user-bonus/)
+  - [Binance new-user tasks: up to $1,100 in fee vouchers](/en/d/binance-lite-vouchers/)
+  - [Bybit referral tasks: up to 250 USDT each side](/en/d/bybit-referral-tasks/)
+  - [OKX new-user bonus, tiered tasks](/en/d/okx-new-user-bonus/)
+  - [Gate US new customer: up to 35 USDT in vouchers](/en/d/gate-us-35-usdt-new-user/)
 
   ## Sources
 
@@ -212,10 +221,13 @@ Bitcoin Core 的说明：Opt-in RBF（Replace-by-Fee）允许把交易标记为�
 
 ## 站内相关
 
-站内另一篇加密货币指南拆解了 make.fun 的真实收益与 USDC 领取方式。
+入金没到账时先按上面的步骤查；下面这五家交易所的新客奖励本站都有收录，条款与门槛见各自详情页。
 
-- [make.fun 真实收益：中位数 $2](/guides/makefun-real-earnings/)：官方账本拆解、怎么领 USDC →
-- [返现没到账怎么补登](/guides/topcashback-missing-cashback-claim/)
+- [Coinbase 新用户首购随机 BTC 奖励](/d/coinbase-new-user-bonus/)
+- [Binance 新手任务：最高 $1,100 手续费券](/d/binance-lite-vouchers/)
+- [Bybit 推荐任务：双方各得最高 250 USDT](/d/bybit-referral-tasks/)
+- [OKX 新用户礼包（分档任务制）](/d/okx-new-user-bonus/)
+- [Gate US 新客：最多领 35 USDT 券](/d/gate-us-35-usdt-new-user/)
 
 ## 来源与参考
 

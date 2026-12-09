@@ -25,7 +25,7 @@ platform_requirement:
 geo_restriction:
 - GLOBAL
 start: '2026-11-16'
-end: '2027-06-30'
+end: '2026-12-08'
 conditions: 18岁以上，邮箱注册；免费无需绑卡，提现前可能需KYC；THD只能换算力、不可提现转让；开农场需≥100 THD、升级≥200 THD；赛事与兑换规则以站内页为准。
 steps:
 - 用邮箱注册ECOS账号并进入Rewards
@@ -44,7 +44,7 @@ highlight_en: Email signup grants 100 MP and a draw ticket; three active days ea
 regions_en: '[Global] Email signup, 18+; sanctioned and restricted jurisdictions excluded'
 conditions_en: Ages 18+, email signup. Free with no card, though KYC may be required before any payout. THD only converts into power and cannot be withdrawn or transferred. Starting a farm needs at least 100 THD and an upgrade at least 200 THD. Tournament and exchange rules are set in the account pages.
 risk_en: 'THD is not cash and cannot be withdrawn: the $13 figure is a five-year full-output theoretical estimate before electricity, and it shrinks with BTC price and difficulty. Free power needs daily activity. Cloud-mining platforms carry regulatory and counterparty risk, so don''t deposit money. The code and tournament pools land as shown in your account.'
-body_en: 'ECOS Rewards uses THD points, where 1 THD is 1 TH/s of power for one day. Signing up grants 100 MP and a draw ticket; one Clicker tap or one Hash Hunters scan a day counts as an active day, the first three days total 100 THD (enough to start a farm) and 30 active days total 350 THD, while each invited friend gives both sides 200 THD. The official promo code 500BTC grants another 500 THD, once per account, with no purchase required, for ages 18+, until 30 June 2027 18:12 Moscow time or 10,000 redemptions. The Achievers league of the 18-week weekly tournament series is free to enter: the first Clicker tap and first Hash Hunters scan each day (UTC) earn one point each, with a 13,000 THD pool and 2,000 THD for first place. THD cannot be withdrawn and only converts into mining power.'
+body_en: 'ECOS Rewards uses THD points, where 1 THD is 1 TH/s of power for one day. Signing up grants 100 MP and a draw ticket; one Clicker tap or one Hash Hunters scan a day counts as an active day, the first three days total 100 THD (enough to start a farm) and 30 active days total 350 THD, while each invited friend gives both sides 200 THD. The official promo code 500BTC grants another 500 THD, once per account, with no purchase required, for ages 18+, until 30 June 2027 18:12 Moscow time or 10,000 redemptions. The Achievers league of the 18-week weekly tournament series is free to enter: the first Clicker tap and first Hash Hunters scan each day (UTC) earn one point each, with a 13,000 THD pool and 2,000 THD for first place. THD cannot be withdrawn and only converts into mining power. THD is not cash and cannot be withdrawn; this site has stopped listing this entry while the campaign itself continues (until 18:12 Moscow time on 30 Jun 2027 or 10,000 redemptions), and the terms and reputation are covered in our guide ECOS Free Trial Mining and THD Rewards.'
 steps_en:
 - Register an ECOS account with email and open Rewards
 - Enter 500BTC in the promo-code field and check that 500 THD lands
@@ -53,3 +53,5 @@ steps_en:
 source_en: 'ECOS official Rewards page and Rewards Terms read 27 Nov 2026 (THD mechanics, 100 THD to start, 350 THD over 30 days, 200 THD per referral, 100,000 THD weekly draw, THD not withdrawable, 18+ and sanctions/restricted jurisdictions) + ECOS official LinkedIn 18 Nov 2026 tournament post (three leagues, 25 places each, Achievers pool 10,000 THD, 2,000 for first) + ECOS Partnerships sales@ecos.am email 27 Nov 2026 (500BTC official code: 500 THD, once per account, no purchase, 18+, until 30 June 2027 18:12 Moscow time or 10,000 redemptions; 18-week series, 50 places per league, Achievers pool 13,000 THD, 2,000 for first) | the public Rewards page does not display the code; the in-account result is the check | no community DP yet'
 ---
 THD积分制：1 THD=1 TH/s算力跑1天，注册送100 MP+抽奖券，每天点Clicker或扫Hash Hunters算活跃日，前3天100 THD可开农场，30天350 THD，邀请双方各200 THD。官方码500BTC领500 THD，每账号1次、无需购买、18+，至莫斯科时间2027-06-30 18:12或满1万次。18周周赛的Achievers联赛免费，每天首次点击与首次扫描（UTC）各1分，奖池13,000 THD、第一名2,000。THD不可提现，只能换算力。
+
+THD 不是现金、不可提现，本站已停止收录这条，活动本身仍在进行（官方至莫斯科时间 2027-06-30 18:12 或满 1 万次）；条款与风评见指南《ECOS 免费试挖与 Rewards 攒算力》。
