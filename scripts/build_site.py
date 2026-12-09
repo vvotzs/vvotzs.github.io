@@ -8382,9 +8382,10 @@ def esim_qr_html_v2(lang: str, cfg: dict | None = None) -> str:
 def esim_qr_html_v2_embed(lang: str, cfg: dict | None = None) -> str:
     """eSIM 详情页嵌入的紧凑版（2026-12-09 站长：换新设计）。
 
-    与指南页完整版同一套皮肤（奶油底橙主题 / 模式胶囊 / 编号步骤 / 同款输入框、
+    与指南页完整版同一套皮肤（奶油底橙主题 / 编号步骤 / 同款输入框、
     主按钮与结果卡），紧凑处只去掉：页头品牌条（绵羊 + 口号 + 纸飞机）、四特性、
-    实时预览区、历史记录。两种输入方式都保留：
+    实时预览区、历史记录，以及模式胶囊（2026-12-09 站长「详情页无需普通模式」：
+    详情页只有 eSIM 模式，普通模式页签和面板都不渲染）。两种输入方式都保留：
       1) 中国商家给的一整串 LPA 粘进大框（自动识别，可多条）；
       2) 展开「手动填」两个框，分开填 SM-DP+ 地址 + 激活码（老用户的手感）。
     单条生成直接在下面出结果卡（详情页没有预览区，绝不能把唯一的码藏起来）。
@@ -8442,24 +8443,6 @@ def esim_qr_html_v2_embed(lang: str, cfg: dict | None = None) -> str:
         + go
         + '</div>'
     )
-    pane_plain = (
-        '<div class="eq2-pane" data-pane="plain" hidden>'
-        f'<div class="eq2-step"><span class="eq2-n">1</span><h3 class="eq2-step-t">{e(ui["step_plain"])}</h3></div>'
-        + box("pin", ui["v2_plain_ph"])
-        + '<div class="eq2-row">'
-        '<p class="eq2-hint" data-hint="plain" role="status" aria-live="polite"></p>'
-        '<span class="eq2-tools">'
-        f'<button type="button" class="eq2-mini-btn" data-act="clear2">{e(ui["clear"])}</button>'
-        '</span></div>'
-        + '<div class="eq2-meta">'
-        + F("pcap", ui["pcap_f"], ui["pcap_ph"], 'maxlength="40"')
-        + '<div class="eq2-f is-swatches"><span>' + e(ui["themes"]) + '</span>'
-        + '<div class="eq2-themes" data-themes></div></div>'
-        + '</div>'
-        f'<label class="eq2-chk"><input type="checkbox" data-f="pline"><span>{e(ui["pline"])}</span></label>'
-        + go
-        + '</div>'
-    )
     return (
         f'<div class="esimqr esimqr-v2 is-embed" data-esimqr data-v2 data-mode="compact" data-lang="{lang}" '
         f'data-max="{mx}" data-tpl="/assets/img/esimqr/card-template.webp?v={tpl_v}" '
@@ -8467,15 +8450,8 @@ def esim_qr_html_v2_embed(lang: str, cfg: dict | None = None) -> str:
         f'data-dark="{e(c["qr_dark"])}" data-accent="{e(c["qr_accent"])}" data-bg="{e(c["qr_bg"])}" '
         f'data-default="{e(c["default_text"])}">'
         '<div class="eq2-embed">'
-        f'<div class="eq2-modes" role="tablist" aria-label="{e(ui["mode_aria"])}">'
-        '<button type="button" role="tab" class="eq2-mode is-on" data-pane-btn="esim" aria-selected="true">'
-        f'{_eq2_ico("signal", "eq2-mico")}<span>{e(ui["mode_esim"])}</span>'
-        f'<em class="eq2-def">{e(ui["default_badge"])}</em></button>'
-        '<button type="button" role="tab" class="eq2-mode" data-pane-btn="plain" aria-selected="false">'
-        f'{_eq2_ico("grid", "eq2-mico")}<span>{e(ui["mode_plain"])}</span></button>'
-        '</div>'
         '<div class="eq2-panel is-embed">'
-        + pane_esim + pane_plain
+        + pane_esim
         + '<div class="eq2-out" data-out hidden>'
         '<div class="eq2-bar">'
         '<h2 data-out-h></h2>'

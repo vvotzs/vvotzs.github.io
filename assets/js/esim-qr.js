@@ -1339,6 +1339,9 @@
 
     /* ---- 模式 / 配色 ---- */
     function setMode(next) {
+      /* 详情页紧凑版只有 eSIM 模式（2026-12-09 站长：详情页无需普通模式），
+         页面里没有普通模式页签和面板，这里也不让 mode 切到 plain。 */
+      if (compact && next !== 'esim') return;
       mode = next === 'plain' ? 'plain' : 'esim';
       els('[data-pane-btn]').forEach(function (b) {
         var on = b.getAttribute('data-pane-btn') === mode;
