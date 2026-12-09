@@ -89,6 +89,7 @@ content:
         options:
           placeholder: 搜索或选择条目
           values:
+            - { value: "muse-ember-1-1-free-api", label: "[全球]Muse Ember 1.1免费API：100万上下文，OpenRouter免绑卡到1… · muse-ember-1-1-free-api" }
             - { value: "jegotrip-xmas-free-1day-esim", label: "[全球]JegoTrip免费1天eSIM：58国每日限量、500MB高速 · jegotrip-xmas-free-1day-esim" }
             - { value: "wenya-pro-3-months-producthunt", label: "[全球]Wenya码PRODUCTHUNT送3个月Pro（AI约时间，仅iPhone） · wenya-pro-3-months-producthunt" }
             - { value: "visualci-free-25k-credits", label: "[全球]VisualCI免费档：每月2.5万credits，快照比对不再判CI失败 · visualci-free-25k-credits" }

@@ -13780,5 +13780,23 @@
   ],
   "source": "Product Hunt launch archived at hunted.space/product/wenya (read 9 December 2026: co-founder Jennifer's comment giving the free plan as 5 confirmed meetings a month, 3 months of Wenya Pro free with code PRODUCTHUNT by 31 January, redeemed in the iPhone App Store under the profile photo; the page notes the product was taken down from Product Hunt, launched 8 December 2026 at 86th for the day) + producthunt.com/posts/wenya returning 404 the same day + App Store id6760712684 (read 9 December 2026: Wenya Labs PTE. LTD., iOS 26.1+, iPadOS 26.1+, M1 Mac, Pro $9.99 monthly, $4.99 weekly, $79.99 yearly) + wenyawanna.ai and wenyawanna.ai/android.html (read the same day: Wendy, chat keyboard, wenya.link booking link, Android coming soon, web version available)",
   "brand_en": "Wenya"
+ },
+ "muse-ember-1-1-free-api": {
+  "title": "[Global] Muse Ember 1.1 free API: 1M context, $0 until Dec 15",
+  "highlight": "Meta's high-volume execution model is free until 15 December: 1M context, tool calling and $0 on OpenRouter with no card",
+  "value": "Free API (1M ctx)",
+  "conditions": "An OpenRouter account (Google or GitHub sign-in, no card) and an API key; the :free endpoint allows 20 requests a minute and 50 a day, rising to 1,000 a day once the account has bought 10 credits in total; the free window ends at 11:59pm Pacific on 15 December.",
+  "regions": "[Global] Any OpenRouter account, no card needed",
+  "risk": "Standard rates apply after 15 December; free endpoints are throttled, can be withdrawn and come with no availability guarantee; OpenRouter does not route in-region inside the EU. Data passes through OpenRouter and then Meta or Google Vertex: OpenRouter does not store prompts by default and Meta's Standard mode does not train on content, but flagged content is retained for review (30 days in the ZDR terms, up to 2 years in the help centre), so keep sensitive code away.",
+  "content": "Muse Ember 1.1 is Meta's small model for high-volume execution: a 1M-token context, tool calling, and text, image, video, audio and PDF input. It is free until 11:59pm Pacific on 15 December (15:59 Beijing time on 16 December) on Meta Model API, rate limited to 150 RPM and 3M TPM, and the same offer runs on OpenRouter, Vercel, OpenCode, Oracle and Google Cloud (subject to capacity). On OpenRouter meta/muse-ember-1.1:free charges $0 for input and output, served by Meta and Google Vertex, and stays OpenAI-compatible. Afterwards it is $0.07 per million input tokens and $0.35 per million output, with no long-context premium.",
+  "steps": [
+   "Sign in at openrouter.ai with Google or GitHub (no card) and create an API key",
+   "Set the base URL to https://openrouter.ai/api/v1 and the model to meta/muse-ember-1.1:free",
+   "To use Meta directly, call api.meta.ai with the model muse-ember-1.1 and a Meta Model API key",
+   "Finish whatever you want to test before 15 December; standard rates apply after that"
+  ],
+  "meta_desc": "Meta's Muse Ember 1.1 is free on the API until 15 December: 1M context, tool calls, and a $0 :free endpoint on OpenRouter with no card required.",
+  "source": "Meta's official post 'Build for everyday coding and agent workflows with Muse Ember 1.1' (7 December 2026: free until 11:59pm PT on 15 December via Meta Model API, Google Cloud, OpenCode, OpenRouter, Oracle and Vercel) + Meta Model API pricing and rate limits page (150 RPM / 3,000,000 TPM while free, then $0.07 input / $0.35 output / $0.002 cached input per million tokens) + Muse Ember model page (1,048,576 context, 524,288 max output, text, image, video, audio and PDF input, tool calling) + OpenRouter model page meta/muse-ember-1.1:free ($0 input and output, listed 8 December, served by Meta and Google Vertex, no EU in-region routing) + OpenRouter Limits docs (20 requests a minute on :free, 50 a day below 10 credits purchased); read 9 December 2026",
+  "brand_en": "Muse Ember"
  }
 }

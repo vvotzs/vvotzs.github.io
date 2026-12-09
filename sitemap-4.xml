@@ -758,6 +758,24 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://bricksub.com/d/muse-ember-1-1-free-api/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/muse-ember-1-1-free-api/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/muse-ember-1-1-free-api/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/en/d/muse-ember-1-1-free-api/"/>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://bricksub.com/en/d/muse-ember-1-1-free-api/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/muse-ember-1-1-free-api/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/muse-ember-1-1-free-api/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/en/d/muse-ember-1-1-free-api/"/>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://bricksub.com/d/fab-limited-time-free-dec2026/</loc>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/fab-limited-time-free-dec2026/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/fab-limited-time-free-dec2026/"/>
