@@ -30,7 +30,7 @@ steps:
 - 开户后 14 天内存入 ≥HK$1,000（单笔）
 - 在 ZA Quest 领 7 天 20% 港元定存加息券与迎新券包
 - 想拿 USD 30 美光股票券：开通股票服务，30 天内持有 ≥HK$10,000 股票资产累计 14 天
-risk: HK$2,000 是券包不是现金，多数券要另外买卖股票/基金或汇款才用得上，实际到手远低于面值；开户必须人在香港境内；20% 定存只限 7 天、最高 HK$20,000；活动方由推荐人选择奖励计划，细则可能调整。
+risk: HK$2,000 是券包不是现金，多数券要另外买卖股票/基金或汇款才用得上，实际到手远低于面值；开户必须人在香港境内；20% 定存只限 7 天、最高 HK$20,000；活动方由推荐人选择奖励计划，细则可能调整；金管局 2026-12-04 通告：港区远程开户最迟 2027-03-31 须完成「智方便」iAM Smart step-up 验证（或同等核验），未完成的新户限制第三方转账，原文 https://brdr.hkma.gov.hk/eng/doc-ldg/docId/getPdf/20261204-4-EN/20261204-4-EN.pdf
 source: ZA Bank 官方 MGM 活动页与完整条款（活动期 2026-11-19 至 2027-01-13、迎新 HK$2,000、20% 定存加息、USD 30 MU 股票券）
 last_verified: '2026-11-19'
 verified: true
@@ -40,7 +40,7 @@ value_en: HK$2,000 voucher pack + USD 30 stock voucher
 highlight_en: Open a ZA Bank savings account in Hong Kong with an invite code and deposit HK$1,000 in one payment within 14 days for a HK$2,000 welcome voucher pack, a 7-day 20% HKD time-deposit boost and a USD 30 Micron stock voucher if you hold shares
 regions_en: '[HK] Hong Kong residents and visitors (account opened in the app while in Hong Kong)'
 conditions_en: A brand-new ZA Bank customer with no ZA Bank product; enter the invite code at signup; be physically in Hong Kong (mainland ID plus a travel permit can use the visitor channel); one deposit of HK$1,000+ within 14 days; vouchers have separate thresholds (for example the stock voucher needs a single purchase of HK$1,500+ for its HK$60 coupon); the USD 30 stock voucher needs stock trading enabled and HK$10,000+ in stocks for 14 days.
-risk_en: The HK$2,000 is vouchers, not cash, and most need further stock or fund trades or remittances to use, so real value is far below face value; you must be in Hong Kong to open; the 20% deposit boost lasts 7 days and caps at HK$20,000; the referrer picks the reward plan, so terms can change.
+risk_en: 'The HK$2,000 is vouchers, not cash, and most need further stock or fund trades or remittances to use, so real value is far below face value; you must be in Hong Kong to open; the 20% deposit boost lasts 7 days and caps at HK$20,000; the referrer picks the reward plan, so terms can change; HKMA notice of 4 Dec 2026: remote account opening in Hong Kong must complete the iAM Smart step-up check (or equivalent) by 31 March 2027 at the latest, and new customers who have not done so are restricted from third-party transfers. Notice: https://brdr.hkma.gov.hk/eng/doc-ldg/docId/getPdf/20261204-4-EN/20261204-4-EN.pdf'
 body_en: From 19 November 2026 to 13 January 2027, a brand-new customer with an invite code opens a ZA Bank savings account in Hong Kong and deposits HK$1,000+ in one go within 14 days to receive a HK$2,000 voucher pack (HK$1,000 stock cash rebate, HK$800 fund holding rebate, FX discount, remittance rebate and spending rebates, each with its own threshold), a seven-day time-deposit booster at +19.9% p.a. on new HKD funds (about 20% with the base rate, up to HK$20,000) and, after holding HK$10,000+ of stock assets for 14 days within 30 days, a USD 30 Micron (MU) stock voucher. Rewards pay within 30 working days of qualifying.
 steps_en:
 - Open a ZA Bank account in the app while in Hong Kong, choosing the mainland ID or HK ID route and entering the invite code

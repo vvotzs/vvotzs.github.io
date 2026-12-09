@@ -5632,4 +5632,9 @@ html.ga-debug .ga-slot:has(ins.adsbygoogle[data-ad-status="filled"])::after{ dis
 /* 桌面：格子 258px（300×250 矩形进得来：258 - 2 边框 - 6 内边距 = 250） */
 @media (min-width: 769px){
   .ga-box, .card.ga-slot{ height: 258px; }
+  /* 2026-12-09 站长「同步执行」（Hark Q9 方案①）：详情页 / 指南文章页的广告格是整行 760px，
+     300×250 素材靠左、右边空一大块 —— 桌面把格子本身收到素材宽 302px（300 + 左右各 1px 边框）并居中。
+     收窄落在 .ga-slot 本身而不是 .ga-box：角标舌头挂在 .ga-slot 上（absolute + bottom:100%），
+     格子一窄舌头跟着贴到广告框外左上，不会脱开。高度不变（258px），不产生 CLS；手机端不生效。 */
+  .dp-sp.ga-slot, .gd-sp-box.ga-slot{ width: 302px; max-width: 100%; margin-left: auto; margin-right: auto; }
 }
