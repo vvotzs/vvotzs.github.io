@@ -61,6 +61,13 @@ shots:
   alt_en: A Google search for Free 1-Day eSIM, Limited Stock with JegoTrip's official sponsored ad at the top
   caption: Google 搜「Free 1-Day eSIM, Limited Stock」时，JegoTrip 官方广告排在赞助商第一位，标题是「Free 1-Day eSIM, Limited Stock - Free 1-Day With Purchase」，摘要写明每天限量、每档 500MB 高速（编辑 2026-12-09 截图）
   caption_en: Searching Google for Free 1-Day eSIM, Limited Stock puts JegoTrip's official ad first among the sponsored results, headed Free 1-Day eSIM, Limited Stock - Free 1-Day With Purchase and noting the daily limit and 500 MB of high-speed data per plan (screenshot by the site editor, 9 December 2026)
+- src: /assets/deals/jegotrip-xmas-free-1day-esim/christmas-claim-page.webp
+  w: 760
+  h: 1544
+  alt: JegoTrip 官方圣诞活动页：Free 1-Day eSIM 领取入口
+  alt_en: JegoTrip's official Christmas campaign page, the claim entry for the Free 1-Day eSIM
+  caption: 活动页首屏：01 Free eSIM Coupon（每天限量）里的 Global 58 Destinations 1-Day eSIM 卡上就是 CLAIM NOW 领取按钮，下面「Buy any eSIM, get 2 Free Gifts」是 GIFT 01 一天券与 GIFT 02 ¥50 机票券，再往下 02 Half-Price eSIM Deals 就是 5 折专区（编辑 2026-12-09 截图）
+  caption_en: Top of the campaign page, where the Global 58 Destinations 1-Day eSIM card under 01 Free eSIM Coupon (while supplies last) carries the CLAIM NOW button, with the GIFT 01 one-day voucher and GIFT 02 CNY 50 flight voucher under Buy any eSIM, get 2 Free Gifts and the 02 Half-Price eSIM Deals section below (screenshot by the site editor, 9 December 2026)
 - src: /assets/deals/jegotrip-xmas-free-1day-esim/claimed-gifts.webp
   w: 760
   h: 1353
