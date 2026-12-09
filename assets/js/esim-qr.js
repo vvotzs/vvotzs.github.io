@@ -760,6 +760,7 @@
   function initV2(root) {
     var MAX = Math.min(num(root, 'data-max', V2MAX), V2MAX);
     var canvas = q('[data-canvas]', root);
+    var framePh = q('[data-frame-ph]', root);
     var bigEl = q('[data-big]', root) || q('[data-big]');
     var mode = 'esim';
     var theme = 'brick';
@@ -963,8 +964,18 @@
     }
     function drawPreview() {
       if (!canvas) return;
+      /* 多张时预览区只留白底提示（2026-12-09 站长）：不画码，码在下方结果区逐张列 */
+      if (framePh && !framePh.hidden) return;
       var rec = previewRecord();
       drawCardInto(canvas, rec);
+    }
+    /* 切「预览空白/画码」两态：结果 ≥2 张就该空白，单张就该画码 */
+    function blankPreview(on) {
+      if (framePh) framePh.hidden = !on;
+      if (!canvas) return;
+      canvas.classList.toggle('is-blank', !!on);
+      if (on) canvas.setAttribute('aria-hidden', 'true');
+      else canvas.removeAttribute('aria-hidden');
     }
     function refresh() {
       if (mode === 'esim') hintEsim(); else hintPlain();
@@ -978,6 +989,7 @@
       if (g) g.innerHTML = '';
       var out = el('[data-out]');
       if (out) out.hidden = true;
+      blankPreview(false);
     }
     function labelFor(i, n) {
       var base = fval('title').trim() || 'eSIM';
@@ -1082,7 +1094,12 @@
       grid.innerHTML = '';
       results.forEach(function (rec, i) { grid.appendChild(recCard(rec, i)); });
       if (h) h.textContent = t(root, 'v2_count', { n: results.length });
-      out.hidden = false;
+      /* 站长 2026-12-09：单张不重复列结果区（预览区已经画了）；多张反过来，
+         预览区不画码、只留白底提示，下面结果区逐张列。 */
+      var many = results.length > 1;
+      out.hidden = !many;
+      blankPreview(many);
+      if (!many) drawPreview();
       var zipBtn = el('[data-act="zip"]');
       if (zipBtn) zipBtn.hidden = results.length < 2;
     }
@@ -1113,8 +1130,9 @@
       }
       renderHistory();
       setTimeout(function () {
-        var out = el('[data-out]');
-        if (out && out.scrollIntoView) out.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        /* 单张时结果区收起了，滚动目标换成预览卡 */
+        var tgt = results.length > 1 ? el('[data-out]') : (el('.eq2-frame') || el('[data-out]'));
+        if (tgt && tgt.scrollIntoView) tgt.scrollIntoView({ behavior: 'smooth', block: 'start' });
       }, 120);
     }
 

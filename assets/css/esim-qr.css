@@ -899,6 +899,7 @@ body.esimqr-lock{ overflow: hidden; }
   border: 1.5px solid var(--eq2-line);
   border-radius: 18px;
   background: #FFF9F1;
+  position: relative;
 }
 .eq2-frame canvas{
   display: block;
@@ -908,6 +909,24 @@ body.esimqr-lock{ overflow: hidden; }
   border-radius: 12px;
   background: #FFE4B9;
 }
+/* 多张时预览区不画码（2026-12-09 站长）：白底方框 + 一行灰字，二维码在下方结果区逐张列 */
+.eq2-frame canvas.is-blank{ visibility: hidden; }
+.eq2-frame-ph{
+  position: absolute;
+  inset: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  padding: 18px;
+  border-radius: 12px;
+  background: #fff;
+  color: var(--eq2-mute);
+  font-size: 14px;
+  line-height: 1.65;
+  text-align: center;
+}
+.eq2-frame-ph[hidden]{ display: none; }
 .eq2-acts{ display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 6px; }
 .eq2-act{
   min-height: 40px;
@@ -1072,12 +1091,19 @@ body.esimqr-lock{ overflow: hidden; }
 }
 .eq2-hist-t{
   flex: 1 1 auto;
+  min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
   font-family: ui-monospace, Menlo, Consolas, monospace;
   font-size: 12px;
   color: #6E6259;
+}
+/* 历史条目右侧两个按钮不许被挤小：390 宽下「重新打开」曾被裁成「重新打…」（2026-12-09 站长截图） */
+.eq2-hist-row .eq2-mini-btn{ flex: 0 0 auto; }
+@media (max-width: 400px){
+  .eq2-hist-row{ gap: 6px; padding: 6px 8px; }
+  .eq2-hist-row .eq2-mini-btn{ padding: 0 8px; }
 }
 .eq2-keep{ margin: 14px 2px 0; font-size: 12.3px; line-height: 1.65; color: #6E6259; }
 

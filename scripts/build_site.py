@@ -8069,6 +8069,7 @@ _ESIMQR_UI = {
         "step_plain": "输入内容",
         "paste": "粘贴",
         "v2_side_tip": "装 eSIM 用另一台设备扫；同一台手机可以长按图片识别。",
+        "v2_multi_ph": "多张二维码在下方逐张显示",
         "expiry_f": "到期时间（可选）",
         "v2_go": "立即生成二维码",
         "c_title": "套餐名（可选）",
@@ -8145,6 +8146,7 @@ _ESIMQR_UI = {
         "step_plain": "Paste your content",
         "paste": "Paste",
         "v2_side_tip": "Scan it from another device; on the same phone, touch and hold the image.",
+        "v2_multi_ph": "Multiple QR codes are listed below",
         "expiry_f": "Valid until (optional)",
         "v2_go": "Make the QR code",
         "c_title": "Plan name (optional)",
@@ -8330,7 +8332,8 @@ def esim_qr_html_v2(lang: str, cfg: dict | None = None) -> str:
         + pane_esim + pane_plain
         + '<div class="eq2-side">'
         '<div class="eq2-frame"><canvas data-canvas width="600" height="600" role="img" '
-        f'aria-label="{e(ui["canvas_alt"])}"></canvas></div>'
+        f'aria-label="{e(ui["canvas_alt"])}"></canvas>'
+        f'<p class="eq2-frame-ph" data-frame-ph hidden>{e(ui["v2_multi_ph"])}</p></div>'
         '<div class="eq2-acts">'
         f'<button type="button" class="eq2-act" data-act="dl">{e(ui["dl"])}</button>'
         f'<button type="button" class="eq2-act" data-act="copy">{e(ui["copy"])}</button>'
