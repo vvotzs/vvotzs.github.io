@@ -183,12 +183,6 @@ body_en: |
   - **Notification is not guaranteed**: CIFAS only says a letter usually follows for victim markers; for adverse markers, practice varies between firms.
   - **Not legal advice**: this summarises official pages read on 9 December 2026, and rules change. For criminal exposure or a large dispute, take advice.
 
-  ## Related on this site
-
-  Wise's equivalent process and the current Lloyds offers are below.
-
-  - [Wise account deactivated or a transfer held](/en/guides/wise-account-deactivated/): appeal, refund or complaint →
-
   ## Sources
 
   - [Data Subject Access Request (DSAR)](https://www.cifas.org.uk/dsar)
@@ -371,12 +365,6 @@ Lloyds Bank plc 就在 CIFAS 的会员名单上。它开户要求 18 岁以上�
 - **CIFAS 不赔钱**：独立复核只能促成更正或删除，不判赔偿；赔偿要找 FOS。
 - **通知义务没写死**：官方只对受害人类说明通常会寄信解释，不良标记是否通知因机构而异。
 - **这不是法律意见**：流程按 2026-12-09 读到的官方页面整理，规则会变；涉及刑事风险或大额纠纷，请找律师。
-
-## 站内相关
-
-Wise 的同类流程和两张在效的 Lloyds 优惠在下面。
-
-- [Wise 账号被停用、转账被卡怎么办](/guides/wise-account-deactivated/)：申诉、退款与投诉顺序 →
 
 ## 来源与参考
 

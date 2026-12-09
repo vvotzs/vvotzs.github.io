@@ -214,8 +214,6 @@ body_en: |
   - **Phone hours**: checked on 9 December 2026; worth rechecking in six months.
   - **Not professional advice**: this is a summary of published process, not legal or tax advice.
 
-  ## Related on this site
-
   ## Sources
 
   - [Call us](https://www.lloydsbank.com/help-guidance/call-us.html): every line with its opening hours.
@@ -433,8 +431,6 @@ Halifax 的 App 和网银已经停用。没迁成的人，先确认这三件事�
 - **税号不回复的后果**：官方 FAQ 只写会继续上报，没写必然关户。
 - **电话时段**：2026-12-09 核对；建议半年后再核一次。
 - **不构成专业意见**：本文是流程整理，不是法律或税务意见。
-
-## 站内相关
 
 ## 来源与参考
 
