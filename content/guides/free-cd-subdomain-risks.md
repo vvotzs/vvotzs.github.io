@@ -117,9 +117,7 @@ body_en: |
   - [wwxx.uk free subdomains: .wwxx.uk or .kk5.uk, Cloudflare-ready](/d/wwxx-uk-free-subdomain/)
   - [FreeDNS permanent free domains: 16 zones with free renewal](/d/freedns-my-free-domains-permanent/)
   - [DigitalPlat FreeDomain: .dpdns.org and .qzz.io, no registration fee](/d/digitalplat-freedomain-dpdns/)
-  - [is-a.dev free subdomain: GitHub pull request review](/d/is-a-dev-free-subdomain/)
-  - [Free VPS in 2026: only Oracle and Google Cloud](/guides/free-vps-2026/)
----
+  ---
 搜「免费 .cd 域名」的人，大多是被那两个字母吸引：以为是 Compact Disc，或者以为它像当年的 .cf、.tk 一样能白领一个像样的地址。事实是 .cd 没有官方免费通道，注册局到今天也没有公开的 WHOIS、没有 RDAP，注册还靠发邮件。这篇按「你领到的是哪一种 .cd → 注册局卡在哪 → 出事怎么砸到你 → 还能不能用 → 换什么更稳」的顺序讲完，再决定要不要领。
 
 ## 先说结论：*.cd 只适合当一次性测试场
@@ -222,5 +220,3 @@ body_en: |
 - [wwxx.uk 免费二级域名：.wwxx.uk/.kk5.uk 任选，可接 Cloudflare](/d/wwxx-uk-free-subdomain/)
 - [FreeDNS 免费域名：16 个后缀零续费、已进 PSL](/d/freedns-my-free-domains-permanent/)
 - [DigitalPlat FreeDomain：.dpdns.org/.qzz.io 免注册费](/d/digitalplat-freedomain-dpdns/)
-- [is-a.dev 免费二级域名：GitHub 提 PR 审核](/d/is-a-dev-free-subdomain/)
-- [2026 免费 VPS：只剩 Oracle 与 Google Cloud](/guides/free-vps-2026/)
