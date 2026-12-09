@@ -29935,7 +29935,7 @@
   "regions": "[全球] OpenRouter 账号即可，免绑卡",
   "start": "2026-12-08",
   "end": "2026-12-15",
-  "content": "Muse Ember 1.1 是 Meta 的高频执行小模型：100 万 token 上下文、支持工具调用，吃文本/图片/视频/音频/PDF。免费到太平洋时间 12-15 23:59：Meta Model API 上 150 RPM / 300 万 TPM，OpenRouter、Vercel、Google Cloud 同批开放。OpenRouter 的 :free 端点输入输出 $0、OpenAI 兼容；之后按 $0.07/百万输入、$0.35/百万输出计费。",
+  "content": "Muse Ember 1.1 是 Meta 的高频执行小模型：100 万 token 上下文、支持工具调用，吃文本/图片/视频/音频/PDF。免费到太平洋时间 12-15 23:59：Meta Model API 上 150 RPM / 300 万 TPM，OpenRouter、Vercel、Google Cloud 同批开放。OpenRouter 的 :free 端点输入输出 $0、OpenAI 兼容，之后按 $0.07/百万输入、$0.35/百万输出计费。",
   "conditions": "OpenRouter 账号（Google/GitHub 登录，免绑卡）与 API Key；:free 端点 20 次/分、50 次/天，账号历史充值满 10 credits 后升到 20 次/分、1,000 次/天；免费期到太平洋时间 12-15 23:59。",
   "steps": [
    "在 openrouter.ai 用 Google 或 GitHub 登录（免绑卡），建一个 API Key",
