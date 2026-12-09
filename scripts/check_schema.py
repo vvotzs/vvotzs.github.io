@@ -42,7 +42,7 @@ BREADCRUMB_PREFIX = "https://bricksub.com/"
 # 与 build_site.py 的 SITE_WEB_ID / SITE_WEB_NAME / SITE_WEB_ALT 保持一致，改动两边一起改。
 WEB_ID = BREADCRUMB_PREFIX + "#website"
 WEB_NAME = "BrickSub"
-WEB_ALT = ("羊毛情报局", "Deal Hunter")
+WEB_ALT = ("羊毛情报局", "Deal Hunter", "bricksub.com")
 
 _LD_RE = re.compile(
     r'<script type="application/ld\+json">(.*?)</script>', re.S
