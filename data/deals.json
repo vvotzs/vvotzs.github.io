@@ -14234,6 +14234,56 @@
   "backlogged": false
  },
  {
+  "id": "wwxx-uk-free-subdomain",
+  "title": "[全球]wwxx.uk免费二级域名：.wwxx.uk/.kk5.uk任选，可接Cloudflare",
+  "brand": "wwxx.uk",
+  "domain": "wwxx.uk",
+  "category": "cloud",
+  "value": "免费二级域名（$0/年）",
+  "value_num": 10,
+  "cost": "真正免费",
+  "highlight": "个人运营的免费二级域名：邮箱注册不绑卡，每账号 3 个，已进 PSL 能接 Cloudflare",
+  "regions": "[全球] 邮箱注册即可",
+  "start": "",
+  "end": "",
+  "content": "wwxx.uk 是个人运营的免费二级域名服务，提供 .wwxx.uk 与 .kk5.uk 两个后缀，邮箱注册、不绑卡，注册和长期使用都是 ¥0。每个账号最多持有 3 个域名（两个后缀合并算），公开注册的前缀至少 3 个字符；1–2 位短名是保留资源，只能靠邀请积分兑换（每位好友开通域名得 10 分，200 分换一个）。解析支持 A、AAAA、CNAME、TXT、MX 和 NS 委派，全域 DNSSEC 自动签名；wwxx.uk 已进 Public Suffix List，可以把 xxx.wwxx.uk 当独立域名加进自己的 Cloudflare——CF 同步这份名单要一段时间，若提示「不是根域名」就过段时间再试，拿到两条 NS 后回本站提交 NS 委派。普通领名与首次填解析自动开通，改解析和触发防滥用规则的提交转人工，一般 1 个工作日内处理。",
+  "conditions": "邮箱注册，免费且不绑卡；每个账号最多 3 个域名（.wwxx.uk 与 .kk5.uk 合并计算）；公开注册的前缀至少 3 个字符，1–2 位短名只作积分兑换；领到后 7 天内要配好解析并给站点上 HTTPS 证书，只挂 TXT 记录或只做 NS 委派而没建站的，不算完成配置。",
+  "steps": [
+   "在 dns.wwxx.uk 用邮箱注册并完成验证，全程免费、不用绑卡",
+   "在页顶查想要的前缀，选 .wwxx.uk 或 .kk5.uk，点「立即注册」，域名当场归你",
+   "到「我的服务」填 A / AAAA / CNAME 记录（或提交 NS 委派），该服务的权威解析分钟级同步，全球解析器按 TTL 刷新，通常几分钟到几小时",
+   "7 天内在域名指向的站点配好 HTTPS 证书；到期前 90 天内回「我的服务」免费续 1 年"
+  ],
+  "url": "https://dns.wwxx.uk/",
+  "aff_url": "",
+  "affiliate": false,
+  "source_url": "https://dns.wwxx.uk/rules",
+  "source": "dns.wwxx.uk 首页（2026-12-09 实读：完全免费不绑卡、两个后缀规则一致、每账号最多 3 个、公开注册至少 3 字符、1–2 位短名靠 200 积分兑换、A/AAAA/CNAME/TXT/MX + NS 委派、全域 DNSSEC、已进 Public Suffix List 可加进自己的 Cloudflare、改解析与防滥用提交转人工约 1 个工作日、到期前 90 天免费自助续期或工单最长延到 2099）+ 用户规则页（2026-12-09 实读：WENTIAN 个人运营、7 天内完成解析与证书否则收回、仅 TXT 或仅 NS 不算配置、默认 1 年、禁止用途与收回、每账号 3 个、免费 VPS 已下架）",
+  "risk": "个人运营的小站（用户规则署名 WENTIAN，站上称「问天」），不是公司主体，规则写明适用美国法律、可随运营情况调整；领到 7 天内不建站、不上 HTTPS 证书会被收回，解析长期失效或确认违规（钓鱼、仿冒、赌博、色情、垃圾站群等）也会收回，停用后有 30 天申诉保留期；域名只能自己用，不许出售、出租、转让，也不许靠多账号突破每账号 3 个的上限；1–2 位短名不开放注册，只能靠邀请攒 200 分兑换，邀请 3 位好友送 VPS 的活动已经下架；不建议拿它当主域名或长期唯一入口，重要站点最好另备一个自己注册的域名。",
+  "origin": "phone",
+  "last_verified": "2026-12-09",
+  "verified": true,
+  "kyc_level": "none",
+  "identity_requirement": "email",
+  "residency_requirement": "none",
+  "phone_requirement": "none",
+  "funding_requirement": "none",
+  "value_tier": "low",
+  "utility": 1,
+  "backlogged": false,
+  "meta_desc": "wwxx.uk 免费二级域名：.wwxx.uk 与 .kk5.uk 任选，邮箱注册不绑卡，每账号 3 个，支持 NS 委派与 DNSSEC，已进 PSL 能接 Cloudflare。",
+  "platform_requirement": [
+   "web"
+  ],
+  "geo_restriction": [
+   "GLOBAL"
+  ],
+  "added": "2026-12-09",
+  "status": "active",
+  "added_at": "2026-12-09T17:07:14+08:00",
+  "dedup_key": "wwxx|cloud|global|free-subdomain"
+ },
+ {
   "id": "taptap-send-referral",
   "dedup_key": "taptap-send|bank|multi|referral",
   "title": "[多区]Taptap Send新客$10抵扣+邀请返$20",
@@ -29574,6 +29624,56 @@
   "dedup_key": "workbuddy|ai|multi|deepseek-v41-flash-free",
   "value_tier": "mid",
   "backlogged": false
+ },
+ {
+  "id": "epic-strange-antiquities-free",
+  "title": "[全球]Epic周免Strange Antiquities：原价约$18的解谜经营游戏（12/10止）",
+  "brand": "Epic Games",
+  "domain": "store.epicgames.com",
+  "category": "software",
+  "value": "完整版（原价约 $18）",
+  "value_num": 18,
+  "cost": "真正免费",
+  "highlight": "Epic 本周免费送解谜经营游戏 Strange Antiquities，原价约 $18，Windows 版，领取后永久入库",
+  "regions": "[全球] Epic 账号即可",
+  "start": "2026-12-03",
+  "end": "2026-12-10",
+  "content": "Strange Antiquities 是 Bad Viking 开发的解谜经营游戏：在诡异小镇 Undermere 打理一间神秘古董店，每天接待客人、鉴定器物，还要决定是帮人解决问题，还是用这些魔力物件害人。2025 年 9 月 17 日上市，Windows 版；这轮 Epic 周免从 12 月 3 日 16:00 UTC 开始，到 12 月 10 日 16:00 UTC（北京 / 新加坡时间 12 月 11 日 00:00）结束。在商店页点「获取」走 $0 结账，游戏就永久留在库里，免费期结束后商店恢复原价。游戏支持简繁中文，Epic 玩家评分 4.5。",
+  "conditions": "需要 Epic Games 账号（免费注册）与 Epic 客户端；只送 Windows 版；在商店页点「获取」走 $0 结账即入账，领取后永久留在库里。",
+  "steps": [
+   "登录或注册 Epic Games 账号，装好 Epic 客户端",
+   "打开商店页，确认按钮是「获取 / Free」而不是价格",
+   "点「获取」走 $0 结账，游戏直接进库",
+   "12/10 16:00 UTC 前领完；之后在客户端下载安装"
+  ],
+  "url": "https://store.epicgames.com/en-US/p/strange-antiquities-e37660",
+  "aff_url": "",
+  "affiliate": false,
+  "source_url": "https://store.epicgames.com/en-US/p/strange-antiquities-e37660",
+  "source": "Epic 商店商品页（2026-12-09 实读：Sale ends 12/10/2026 at 4:00 PM UTC、Release Date 09/17/25、开发商 Bad Viking、Windows 系统要求、4.5 玩家评分、支持简繁中文）+ Epic 免费游戏接口（2026-12-09 实读：本轮免费期 2026-12-03 16:00 UTC 至 2026-12-10 16:00 UTC，originalPrice 1799 USD、discountPrice 0）",
+  "risk": "免费期按官方写的 12/10 16:00 UTC 结束（北京 / 新加坡时间 12/11 00:00），过了就按原价约 $18 卖；只送 Windows 版，Mac 与主机版不在此列；要 Epic 账号与客户端，能不能领以你所在地区的商店页为准；商品页本身不列原价，「约 $18」来自 Epic 商店价格接口（17.99 美元）；领到手后游戏留在库里，但要一直能登录同一个 Epic 账号。",
+  "origin": "phone",
+  "last_verified": "2026-12-09",
+  "verified": true,
+  "kyc_level": "none",
+  "identity_requirement": "email",
+  "residency_requirement": "none",
+  "phone_requirement": "none",
+  "funding_requirement": "none",
+  "value_tier": "low",
+  "utility": 0,
+  "backlogged": false,
+  "meta_desc": "Epic 本周免费送《Strange Antiquities》：Bad Viking 的解谜经营游戏，原价约 $18，Windows 版，12 月 10 日 16:00 UTC 前领取永久入库。",
+  "platform_requirement": [
+   "windows"
+  ],
+  "geo_restriction": [
+   "GLOBAL"
+  ],
+  "added": "2026-12-09",
+  "status": "expiring_soon",
+  "added_at": "2026-12-09T17:07:14+08:00",
+  "dedup_key": "epic-games|software|global|strange-antiquities-free"
  },
  {
   "id": "kast-5pct-fiat-funding-nov2026",
