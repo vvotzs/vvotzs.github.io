@@ -13832,5 +13832,23 @@
   ],
   "meta_desc": "wwxx.uk free subdomains: .wwxx.uk or .kk5.uk, email signup with no card, three per account, NS delegation and DNSSEC, PSL-listed so it works with Cloudflare.",
   "source": "dns.wwxx.uk home page (read 9 December 2026: entirely free with no card, both suffixes under the same rules, up to three domains per account, public names need at least three characters, 1–2 character names cost 200 points, A/AAAA/CNAME/TXT/MX plus NS delegation, DNSSEC everywhere, already on the Public Suffix List so it can go into your own Cloudflare, record changes and anti-abuse submissions reviewed by hand in about one working day, free self-service renewal within 90 days of expiry or a ticket for an extension up to 2099) + the user rules page (read 9 December 2026: run personally by WENTIAN, DNS and an HTTPS certificate required within seven days or the domain is reclaimed, TXT-only or NS-only set-ups do not count, one-year default term, prohibited uses and reclaiming, three domains per account, free VPS delisted)"
+ },
+ "lenovo-legion-game-key-drops": {
+  "title": "[Global] Lenovo Legion: free Steam keys every month (4 December drops)",
+  "highlight": "Legion drops several free Steam keys a month; a Legion account and an email-verified Twitch account are all it takes",
+  "value": "Three known December games, about $32 at Steam list price",
+  "conditions": "A Legion Gaming Community account (Lenovo ID) and an email-verified Twitch account; cookies on and blockers off; refresh at start time for the Gleam widget; the voucher is redeemed at Gamesplanet with your Lenovo ID at $0 to get the Steam key.",
+  "regions": "[Global] Claim online; follow a Twitch channel as Gleam asks",
+  "risk": "Keys are limited and go fast: the official slogan says \"before they're gone\", and the 2 December Fallout: New Vegas drop showed \"all keys claimed\" the same day; Lenovo never says how many keys each drop has. Start time is 12pm ET as the page states (its date field reads 5:00 PM, the same moment in UTC), and the widget only appears after a refresh. Claiming requires following a Twitch channel in Gleam as instructed, which is marketing; Evoland lands on Monday 21 December, not a Wednesday; how long the Gamesplanet voucher stays valid is not stated, unverified.",
+  "content": "Lenovo's Legion Gaming Community runs Game Key Drops all year: several drops a month, each giving one game's Steam key away free, with the official page marking Eligible countries: Global and a $0 cost throughout. December 2026 runs to 30 December: Slowly Sliding Ducks on 16 December, Evoland on 21 December, a mystery game on 23 December and Evoland 2 on 30 December; the 2 December Fallout: New Vegas drop ran dry the same day and the page now reads all keys claimed. Each drop starts at 12pm ET (17:00 UTC) and the Gleam widget only loads after a refresh. What you get is a Gamesplanet voucher, and you need to sign in to Gamesplanet with your Lenovo ID to turn it into a Steam key. The calendar and the step-by-step are in our guide on this site.",
+  "steps": [
+   "Have a Legion Gaming Community account (Lenovo ID) and an email-verified Twitch account ready before the drop",
+   "Open the drop page at 12pm ET (17:00 UTC), refresh, and wait for the Gleam widget",
+   "Complete the Twitch follow confirmation in Gleam, then link your Legion account (a new tab opens; allow cookies)",
+   "Take the Key Voucher to Gamesplanet, sign in with your Lenovo ID and check out at $0",
+   "In the Steam client, use Games > Activate a Product on Steam and paste the key"
+  ],
+  "meta_desc": "Lenovo Legion gives away Steam game keys most months, Global and free. December still has four drops: 16, 21, 23 and 30 Dec, each at 12pm ET (17:00 UTC).",
+  "source": "Lenovo Legion Game Key Drops hub, read 9 December 2026 (slogan \"Grab Exclusive Game Keys Before They're Gone\", the 23 December mystery and 30 December Evoland 2 cards, Eligible countries: Global) + the four drop pages read the same evening (Start date 5:00 PM on 12/16, 12/21, 12/23 and 12/30, Status: Coming Soon, Eligible countries: Global, the redemption instructions as quoted; the Ducks page credits Intel) + the Fallout: New Vegas page (Status: Expired, \"UPDATE - all keys claimed\") + Steam store price API on 9 December 2026 (US: Evoland $9.99 list, Evoland 2 $19.99, Slowly Sliding Ducks $1.99)"
  }
 }
