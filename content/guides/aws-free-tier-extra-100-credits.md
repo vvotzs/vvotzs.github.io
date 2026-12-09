@@ -137,7 +137,7 @@ AWS 在 2026 年 12 月 7 日给免费额度加了两个新手任务：AWS Ampli
 
 - **能拿多少**：开户 $100，活动最多再拿 $100（5 项 × $20），合计最多 $200。见第一步。
 - **省钱的 5 项**：AWS Budgets、DynamoDB、Lambda、Bedrock playground 先做，EC2 收尾，Amplify 和 RDS 能不碰就不碰。见第二步。
-- **三种操作会作废资格**：激活高级功能、加入 AWS Organizations、部署 AWS Control Tower landing zone；任务还要在开户后 6 个月内做完。见第三步。
+- **三种操作别做**：激活高级功能、加入 AWS Organizations、部署 AWS Control Tower landing zone；任务还要在开户后 6 个月内做完。见第三步。
 - **到期日和收尾**：活动额度官方写开户起 12 个月，但 Free plan 本身 6 个月就关户，以控制台显示的到期日为准；拿满后按清单删资源。见第四、五步。
 
 ## 第一步：规则其实只有几个数字
