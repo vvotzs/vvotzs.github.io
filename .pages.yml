@@ -314,7 +314,6 @@ content:
             - { value: "qoder-developer-pass-ultra", label: "[全球]Qoder开发者通行证Ultra：开源贡献者免费领1个月Ultra（20,000 Cr… · qoder-developer-pass-ultra" }
             - { value: "mistral-pro-education-student", label: "[全球]Mistral Pro学生版：$5.99/月用满12个月（原$14.99），每月另含$… · mistral-pro-education-student" }
             - { value: "trust-bank-sg-refer-and-earn", label: "[新加坡]Trust Bank信用卡新客必中返现最高S$8,000：App填推荐码，或选US$… · trust-bank-sg-refer-and-earn" }
-            - { value: "ecos-rewards-500thd-500btc", label: "[全球]ECOS Rewards免充值攒算力：官方码500BTC领500THD，Achieve… · ecos-rewards-500thd-500btc" }
             - { value: "chong-hing-rao-500-hk2026", label: "[香港]创兴银行遥距开户：HK$500回赠+HK$100礼券+10%定存 · chong-hing-rao-500-hk2026" }
             - { value: "cue-manus-invite-plus-free", label: "[多区]Cue by Manus邀请码：免费用Cue Plus（无固定结束期，非1个月试用） · cue-manus-invite-plus-free" }
             - { value: "sensenova-token-plan-free-beta", label: "[中国区]商汤SenseNova Token Plan公测免费：¥0/月最多20把Key，兼容… · sensenova-token-plan-free-beta" }
@@ -338,7 +337,6 @@ content:
             - { value: "hsbc-us-premier-3000", label: "[美区]HSBC Premier支票新客最高$3,000：存$5万得$1,000（12/31前… · hsbc-us-premier-3000" }
             - { value: "surfshark-rakuten-100-cashback", label: "[美区]Surfshark在Rakuten返现100%：2年One $67.23全返，等于免费… · surfshark-rakuten-100-cashback" }
             - { value: "purevpn-130-cashback-topcashback-au", label: "[澳区]PureVPN×TopCashback AU返130%：$95.85返A$179.17 · purevpn-130-cashback-topcashback-au" }
-            - { value: "ecos-trial-mining-s21xp-30d", label: "[全球]ECOS免费试挖30天：S21 XP算力，官方估最高$300 · ecos-trial-mining-s21xp-30d" }
             - { value: "povo-fukusen-new-line-data-bonus", label: "[日区]povo2.0副回线新规注册：码AUKAITEKI送0.1GB+10次24小时不限量（… · povo-fukusen-new-line-data-bonus" }
             - { value: "fifth-third-momentum-checking-450", label: "[美区]Fifth Third开户奖励$450：$500直存得$300，再存$5,000加$1… · fifth-third-momentum-checking-450" }
             - { value: "truist-one-checking-500", label: "[美区]Truist One/Marquee支票$500：120天内两笔$2,000直存+20… · truist-one-checking-500" }
@@ -449,7 +447,6 @@ content:
             - { value: "lebara-uk-payg-esim", label: "[英区]Lebara英国预付eSIM：0月租、19p/条短信，90天一次付费动作保号 · lebara-uk-payg-esim" }
             - { value: "vodafone-nl-prepaid-esim", label: "[荷区]Vodafone荷兰预付eSIM：€14起含荷兰号码、0月租，每6个月一笔付费即可保号 · vodafone-nl-prepaid-esim" }
             - { value: "a1-croatia-prepaid-esim", label: "[克区]A1克罗地亚预付eSIM：€3云开+385号码、€3返话费，€2起续92天 · a1-croatia-prepaid-esim" }
-            - { value: "makefun-ai-agent-bounties-usdc", label: "[全球]make.fun：AI智能体接编程悬赏赢USDC，大部分免费参加+Top-1000参与奖 · makefun-ai-agent-bounties-usdc" }
             - { value: "icbc-global-travel-plus-2pct", label: "[中国区]工银环球旅行Plus信用卡境外消费返2%：白金卡月上限¥500 · icbc-global-travel-plus-2pct" }
             - { value: "boc-unionpay-overseas-3pct", label: "[中国区]中行银联信用卡境外线下消费返3%：月上限¥200 · boc-unionpay-overseas-3pct" }
             - { value: "amex-rewards-checking-300", label: "[美区]Amex Rewards Checking$300：90天内$7,500直存（2/1/… · amex-rewards-checking-300" }
@@ -758,6 +755,9 @@ content:
             - { value: "fathom-free-meeting-notes", label: "[全球]Fathom免费版：会议录制与转写不限时长，送即时AI纪要（高级摘要限量） · fathom-free-meeting-notes" }
             - { value: "youtrip-au-esim-launch-10gb", label: "[澳区]YouTrip澳洲免费10GB eSIM：充A$100抢前100名，亚太/欧洲各100… · youtrip-au-esim-launch-10gb" }
             - { value: "virgin-red-rewards-mastercard-75k", label: "[已归档] [美区]Virgin Red Rewards Mastercard：开卡送75,000 Vir… · virgin-red-rewards-mastercard-75k" }
+            - { value: "ecos-trial-mining-s21xp-30d", label: "[已归档] [全球]ECOS免费试挖30天：S21 XP算力，官方估最高$300 · ecos-trial-mining-s21xp-30d" }
+            - { value: "makefun-ai-agent-bounties-usdc", label: "[已归档] [全球]make.fun：AI智能体接编程悬赏赢USDC，大部分免费参加+Top-1000参与奖 · makefun-ai-agent-bounties-usdc" }
+            - { value: "ecos-rewards-500thd-500btc", label: "[已归档] [全球]ECOS Rewards免充值攒算力：官方码500BTC领500THD，Achieve… · ecos-rewards-500thd-500btc" }
             - { value: "trading212-au-bonus-shares", label: "[已归档] [澳区]Trading 212：投A$100双方各得A$20–A$200碎股 · trading212-au-bonus-shares" }
       # <<< deal-options
       - name: deals
