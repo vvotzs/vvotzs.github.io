@@ -8080,6 +8080,8 @@ _ESIMQR_UI = {
         "feat_shield": "本地处理",
         "feat_rocket": "快速高效",
         "feat_smile": "简单易用",
+        "v2_ph_embed": "粘贴 LPA:1$地址$激活码，整段粘进来也行（自动识别）",
+        "v2_pair": "地址和激活码要一起填",
     },
     "en": {
         "tab_single": "Single code",
@@ -8157,6 +8159,8 @@ _ESIMQR_UI = {
         "feat_shield": "On-device",
         "feat_rocket": "Instant",
         "feat_smile": "Simple",
+        "v2_ph_embed": "Paste LPA:1$address$code — the whole message works too",
+        "v2_pair": "Fill in both the address and the activation code",
     },
 }
 
@@ -8199,11 +8203,14 @@ def _esimqr_field(name: str, label: str, ph: str, wide: bool = False) -> str:
 
 
 def esim_qr_html(lang: str, cfg: dict | None = None, compact: bool = False) -> str:
-    """工具本体：指南页里的完整版走 v2（2026-12-09 站长新设计）；
-    eSIM 详情页嵌的紧凑版保留原来的粘贴 / 地址 + 激活码表单，但卡面同样换成 v2 的新卡面
-    （站长 2026-12-09 拍板：414 个详情页统一）。"""
+    """工具本体：指南页里的完整版与 eSIM 详情页嵌的紧凑版都走 v2（2026-12-09 站长新设计）。
+
+    紧凑版（compact=True）与完整版同一套皮肤（模式胶囊 / 编号步骤 / 奶油底橙主题 /
+    同款按钮与结果卡），只去掉页头品牌条、四特性、实时预览与历史记录，
+    单条生成后直接在下面出结果卡（详情页没有预览区，绝不能把唯一的码藏起来）。
+    """
     if compact:
-        return esim_qr_html_legacy(lang, cfg, True)
+        return esim_qr_html_v2_embed(lang, cfg)
     return esim_qr_html_v2(lang, cfg)
 
 
@@ -8357,6 +8364,128 @@ def esim_qr_html_v2(lang: str, cfg: dict | None = None) -> str:
         '<ul class="eq2-hist-list" data-hist-list></ul>'
         '</div>'
         f'<p class="eq2-keep">{e(ui["keep"])}</p>'
+        '<div class="esimqr-big" data-big hidden>'
+        '<div class="esimqr-big-in">'
+        f'<button type="button" class="esimqr-big-x" data-act="big-close" aria-label="{"Close" if is_en else "关闭"}">×</button>'
+        '<canvas width="600" height="600"></canvas>'
+        '<div class="esimqr-actions">'
+        f'<button type="button" class="esimqr-btn" data-act="big-dl">{e(ui["dl"])}</button>'
+        f'<button type="button" class="esimqr-btn ghost" data-act="big-copy">{e(ui["copy"])}</button>'
+        '</div>'
+        '</div>'
+        '</div>'
+        '<div class="eq2-toast" data-toast role="status" aria-live="polite"></div>'
+        '</div>'
+    )
+
+
+def esim_qr_html_v2_embed(lang: str, cfg: dict | None = None) -> str:
+    """eSIM 详情页嵌入的紧凑版（2026-12-09 站长：换新设计）。
+
+    与指南页完整版同一套皮肤（奶油底橙主题 / 模式胶囊 / 编号步骤 / 同款输入框、
+    主按钮与结果卡），紧凑处只去掉：页头品牌条（绵羊 + 口号 + 纸飞机）、四特性、
+    实时预览区、历史记录。两种输入方式都保留：
+      1) 中国商家给的一整串 LPA 粘进大框（自动识别，可多条）；
+      2) 展开「手动填」两个框，分开填 SM-DP+ 地址 + 激活码（老用户的手感）。
+    单条生成直接在下面出结果卡（详情页没有预览区，绝不能把唯一的码藏起来）。
+    """
+    is_en = lang == "en"
+    ui = _ESIMQR_UI["en" if is_en else "zh"]
+    c = dict(TOOL_CFG_DEFAULT)
+    c.update(cfg or {})
+    mx = int(c["batch_limit"])
+    tpl_v = asset_ver("assets/img/esimqr/card-template.webp")
+    logo_v = asset_ver("assets/img/esimqr/logo.webp")
+
+    def F(name: str, label: str, ph: str, extra: str = "") -> str:
+        return (
+            f'<label class="eq2-f"><span>{e(label)}</span>'
+            f'<input class="eq2-in" type="text" data-f="{name}" placeholder="{e(ph)}" {extra}'
+            ' autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"></label>'
+        )
+
+    def box(field_name: str, ph: str, rows: int = 3) -> str:
+        return (
+            '<div class="eq2-box">'
+            f'<textarea data-f="{field_name}" rows="{rows}" placeholder="{e(ph)}" spellcheck="false" '
+            'autocomplete="off" autocapitalize="off" autocorrect="off"></textarea>'
+            f'<button type="button" class="eq2-trash" data-act="clear" aria-label="{e(ui["clear"])}">'
+            f'{_eq2_ico("trash", "eq2-trash-i")}</button>'
+            '</div>'
+        )
+
+    go = (
+        '<button type="button" class="eq2-go" data-act="go" disabled>'
+        f'{_eq2_ico("spark", "eq2-go-i")}<span>{e(ui["v2_go"])}</span></button>'
+    )
+    pane_esim = (
+        '<div class="eq2-pane" data-pane="esim">'
+        f'<div class="eq2-step"><span class="eq2-n">1</span><h3 class="eq2-step-t">{e(ui["step1"])}</h3></div>'
+        + box("in", ui["v2_ph_embed"])
+        + '<div class="eq2-row">'
+        f'<p class="eq2-hint" data-hint="esim" role="status" aria-live="polite">{e(ui["v2_idle"])}</p>'
+        '<span class="eq2-tools">'
+        f'<button type="button" class="eq2-mini-btn" data-act="paste">{e(ui["paste"])}</button>'
+        f'<button type="button" class="eq2-mini-btn" data-act="clear2">{e(ui["clear"])}</button>'
+        '</span></div>'
+        '<details class="eq2-adv">'
+        f'<summary>{e(ui["adv"])}</summary>'
+        '<div class="eq2-adv-fields">'
+        + F("addr2", ui["addr"], ui["addr_ph"])
+        + F("code2", ui["code"], ui["code_ph"])
+        + '</div></details>'
+        + '<div class="eq2-meta">'
+        + F("title", ui["c_title"], ui["title_ph"], 'maxlength="60"')
+        + F("sub", ui["c_sub"], ui["sub_ph"], 'maxlength="40"')
+        + '</div>'
+        f'<label class="eq2-chk"><input type="checkbox" data-f="num" checked><span>{e(ui["num"])}</span></label>'
+        + go
+        + '</div>'
+    )
+    pane_plain = (
+        '<div class="eq2-pane" data-pane="plain" hidden>'
+        f'<div class="eq2-step"><span class="eq2-n">1</span><h3 class="eq2-step-t">{e(ui["step_plain"])}</h3></div>'
+        + box("pin", ui["v2_plain_ph"])
+        + '<div class="eq2-row">'
+        '<p class="eq2-hint" data-hint="plain" role="status" aria-live="polite"></p>'
+        '<span class="eq2-tools">'
+        f'<button type="button" class="eq2-mini-btn" data-act="clear2">{e(ui["clear"])}</button>'
+        '</span></div>'
+        + '<div class="eq2-meta">'
+        + F("pcap", ui["pcap_f"], ui["pcap_ph"], 'maxlength="40"')
+        + '<div class="eq2-f is-swatches"><span>' + e(ui["themes"]) + '</span>'
+        + '<div class="eq2-themes" data-themes></div></div>'
+        + '</div>'
+        f'<label class="eq2-chk"><input type="checkbox" data-f="pline"><span>{e(ui["pline"])}</span></label>'
+        + go
+        + '</div>'
+    )
+    return (
+        f'<div class="esimqr esimqr-v2 is-embed" data-esimqr data-v2 data-mode="compact" data-lang="{lang}" '
+        f'data-max="{mx}" data-tpl="/assets/img/esimqr/card-template.webp?v={tpl_v}" '
+        f'data-logo="/assets/img/esimqr/logo.webp?v={logo_v}" '
+        f'data-dark="{e(c["qr_dark"])}" data-accent="{e(c["qr_accent"])}" data-bg="{e(c["qr_bg"])}" '
+        f'data-default="{e(c["default_text"])}">'
+        '<div class="eq2-embed">'
+        f'<div class="eq2-modes" role="tablist" aria-label="{e(ui["mode_aria"])}">'
+        '<button type="button" role="tab" class="eq2-mode is-on" data-pane-btn="esim" aria-selected="true">'
+        f'{_eq2_ico("signal", "eq2-mico")}<span>{e(ui["mode_esim"])}</span>'
+        f'<em class="eq2-def">{e(ui["default_badge"])}</em></button>'
+        '<button type="button" role="tab" class="eq2-mode" data-pane-btn="plain" aria-selected="false">'
+        f'{_eq2_ico("grid", "eq2-mico")}<span>{e(ui["mode_plain"])}</span></button>'
+        '</div>'
+        '<div class="eq2-panel is-embed">'
+        + pane_esim + pane_plain
+        + '<div class="eq2-out" data-out hidden>'
+        '<div class="eq2-bar">'
+        '<h2 data-out-h></h2>'
+        f'<button type="button" class="eq2-act" data-act="zip" hidden>{e(ui["zip"])}</button>'
+        '</div>'
+        '<ol class="eq2-grid" data-grid></ol>'
+        '</div>'
+        f'<p class="eq2-privline">{_eq2_ico("shield", "eq2-priv-i")}<span>{e(ui["priv"])}</span></p>'
+        '</div>'
+        '</div>'
         '<div class="esimqr-big" data-big hidden>'
         '<div class="esimqr-big-in">'
         f'<button type="button" class="esimqr-big-x" data-act="big-close" aria-label="{"Close" if is_en else "关闭"}">×</button>'

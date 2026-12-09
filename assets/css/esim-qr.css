@@ -1126,6 +1126,85 @@ body.esimqr-lock{ overflow: hidden; }
 }
 .eq2-toast.is-on{ opacity: 1; transform: translateX(-50%); }
 
+/* ---- eSIM 详情页嵌入的紧凑版（2026-12-09 站长：详情页也换新设计）------------
+   与指南页完整版同一套皮肤：奶油底 + 胶囊 + 白面板 + 编号步骤 + 橙渐变主按钮；
+   只去掉页头品牌条 / 四特性 / 实时预览 / 历史记录。详情页本来就在白色 dp-sec 卡片里，
+   所以外层用一圈奶油色凹进去，不铺云朵边，不抢正文。 */
+.is-embed{ margin: 10px auto 4px; max-width: 640px; }
+.is-embed .eq2-embed{
+  padding: 10px;
+  border-radius: 20px;
+  background: var(--eq2-cream);
+  box-shadow: 0 0 0 1px var(--eq2-line) inset;
+}
+.is-embed .eq2-modes{ width: 100%; margin: 0 0 10px; }
+.is-embed .eq2-mode{ flex: 1 1 auto; justify-content: center; padding: 0 10px; }
+.is-embed .eq2-panel{
+  grid-template-columns: minmax(0,1fr);
+  gap: 0;
+  padding: 12px;
+  border-radius: 18px;
+}
+.is-embed .eq2-pane,
+.is-embed .eq2-out{ grid-column: 1 / -1; }
+.is-embed .eq2-box textarea{ min-height: 82px; }
+.is-embed .eq2-row .eq2-tools{ margin-left: auto; }
+.is-embed .eq2-step{ margin-bottom: 8px; }
+.is-embed .eq2-step-t{ font-size: 15px; }
+.is-embed .eq2-go{ min-height: 48px; font-size: 15px; border-radius: 13px; }
+/* 手动填两个框（默认收起，老手感要展开才占地方） */
+.eq2-adv{ margin: 0 0 10px; }
+.eq2-adv summary{
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 0;
+  font-size: 12.3px;
+  font-weight: 700;
+  color: #9A4A10;
+  cursor: pointer;
+  list-style: none;
+}
+.eq2-adv summary::-webkit-details-marker{ display: none; }
+.eq2-adv summary::before{
+  content: "+";
+  display: inline-grid;
+  place-items: center;
+  width: 16px; height: 16px;
+  border-radius: 999px;
+  background: #FFE6C4;
+  color: #9A4A10;
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1;
+}
+.eq2-adv[open] summary::before{ content: "−"; }
+.eq2-adv summary:focus-visible{ outline: 2px solid #9A4A10; outline-offset: 2px; border-radius: 4px; }
+.eq2-adv-fields{
+  display: grid;
+  grid-template-columns: minmax(0,1fr) minmax(0,1fr);
+  gap: 8px;
+  margin-top: 4px;
+}
+.eq2-adv-fields .eq2-f{ padding: 5px 9px 6px; }
+.eq2-adv-fields .eq2-f > span{ font-size: 10px; }
+.eq2-adv-fields .eq2-in{ font-size: 15px; }
+/* 结果卡：详情页嵌在正文栏里，单张卡最大 340px，居中不拉满 */
+.is-embed .eq2-grid{ grid-template-columns: minmax(0, 340px); justify-content: center; }
+.is-embed .eq2-out{ margin-top: 14px; }
+.is-embed .eq2-item-acts .eq2-act{ min-height: 40px; }
+/* 本地处理一句话（旧版是整块橙色提示框，新设计收成一行） */
+.eq2-privline{
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  margin: 10px 2px 0;
+  font-size: 11.5px;
+  line-height: 1.55;
+  color: var(--eq2-mute);
+}
+.eq2-privline .eq2-priv-i{ flex: 0 0 auto; width: 14px; height: 14px; margin-top: 1px; color: #E8801A; }
+
 /* 窄了就上下排：手机上预览卡排在输入区下方 */
 @container (max-width: 610px){
   .eq2-panel{ grid-template-columns: minmax(0,1fr); gap: 12px; }

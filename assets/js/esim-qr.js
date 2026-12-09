@@ -60,6 +60,7 @@
       v2_capped: '，一次最多 {max} 条，超出部分不生成',
       v2_cut: '；有一条码疑似被换行截断，请检查完整码',
       v2_nomid: '；有码缺匹配 ID，已跳过',
+      v2_pair: '地址和激活码要一起填',
       v2_copied: '已复制',
       v2_copy: '复制',
       v2_host: 'SM-DP+ 地址',
@@ -121,6 +122,7 @@
       v2_capped: ', {max} max per run, the rest is skipped',
       v2_cut: '; one code looks cut off by a line break — please check it',
       v2_nomid: '; a code with no matching ID was skipped',
+      v2_pair: 'Fill in both the address and the activation code',
       v2_copied: 'Copied',
       v2_copy: 'Copy',
       v2_host: 'SM-DP+ address',
@@ -759,6 +761,9 @@
      结果卡片直接画在 <canvas> 上：站点 CSP 的 img-src 没有 blob:，用 blob 图会被拦。 */
   function initV2(root) {
     var MAX = Math.min(num(root, 'data-max', V2MAX), V2MAX);
+    /* 2026-12-09 站长：eSIM 详情页嵌入的也是这套新设计——紧凑版没有实时预览区，
+       生成后结果卡直接列在下面（单张也在），绝不把唯一的码藏起来。 */
+    var compact = (root.getAttribute('data-mode') || 'full') === 'compact';
     var canvas = q('[data-canvas]', root);
     var framePh = q('[data-frame-ph]', root);
     var bigEl = q('[data-big]', root) || q('[data-big]');
@@ -787,6 +792,21 @@
     function els(sel) { return qa(sel, root); }
     function fval(name) { var f = field(root, name); return f ? String(f.value || '') : ''; }
     function fchk(name) { var f = field(root, name); return !!(f && f.checked); }
+    /* 紧凑版保留了「SM-DP+ 地址 + 激活码」分开填的老手感（站长红线：两种输入方式都要留）：
+       两个都填了就把它们拼成一条 LPA 一起解析；只填一个就提示要一起填。 */
+    function pairRaw() {
+      var a = fval('addr2').trim(), c = fval('code2').trim();
+      return (a && c) ? 'LPA:1$' + a + '$' + c : '';
+    }
+    function pairHalf() {
+      var a = fval('addr2').trim(), c = fval('code2').trim();
+      return (!!a !== !!c);
+    }
+    function esimRaw() {
+      var raw = fval('in');
+      var p = pairRaw();
+      return p ? (raw + '\n' + p) : raw;
+    }
     function toast(msg) {
       var t = el('[data-toast]');
       if (!t) return;
@@ -837,17 +857,21 @@
 
     /* ---- 识别提示 ---- */
     function hintEsim() {
-      var r = v2parseEsim(fval('in'));
+      var half = pairHalf();
+      var r = v2parseEsim(esimRaw());
       var h = el('[data-hint="esim"]');
-      var raw = fval('in').trim();
+      var raw = esimRaw().trim();
       if (h) {
-        if (!r.total) {
+        if (half && !r.total) {
+          h.innerHTML = '<span class="is-warn">' + t(root, 'v2_pair') + '</span>';
+        } else if (!r.total) {
           h.innerHTML = raw ? '<span class="is-warn">' + t(root, 'v2_none') + '</span>' : t(root, 'v2_idle');
         } else {
           h.innerHTML = t(root, 'v2_found', { n: r.total }) +
             (r.capped ? '<span class="is-warn">' + t(root, 'v2_capped', { max: MAX }) + '</span>' : '') +
             (r.cut ? '<span class="is-warn">' + t(root, 'v2_cut') + '</span>' : '') +
-            (r.skipMid ? '<span class="is-warn">' + t(root, 'v2_nomid') + '</span>' : '');
+            (r.skipMid ? '<span class="is-warn">' + t(root, 'v2_nomid') + '</span>' : '') +
+            (half ? '<span class="is-warn">' + t(root, 'v2_pair') + '</span>' : '');
         }
       }
       els('[data-pane="esim"] [data-act="go"]').forEach(function (b) { b.disabled = !r.items.length; });
@@ -941,7 +965,7 @@
     /* ---- 实时预览：边打字边把第一张画出来 ---- */
     function previewRecord() {
       if (mode === 'esim') {
-        var r = v2parseEsim(fval('in'));
+        var r = v2parseEsim(esimRaw());
         var it = r.items[0];
         var title = fval('title').trim();
         var sub = fval('sub').trim();
@@ -1009,7 +1033,7 @@
       var no = document.createElement('div');
       no.className = 'eq2-item-no';
       no.textContent = rec.tag || (zh ? '第 ' + (i + 1) + ' 张' : 'Card ' + (i + 1));
-      meta.appendChild(no);
+      if (!(compact && results.length === 1)) meta.appendChild(no);
       if (rec.type === 'esim') {
         var ti = document.createElement('input');
         ti.type = 'text';
@@ -1026,7 +1050,7 @@
             drawCardInto(cv, rec);
           }, 260);
         });
-        meta.appendChild(ti);
+        if (!(compact && results.length === 1)) meta.appendChild(ti);
         var kv = document.createElement('dl');
         kv.className = 'eq2-kv';
         [[t(root, 'v2_host'), rec.item.host],
@@ -1081,6 +1105,15 @@
         blobOf(rec).then(function (b) { if (b) { dl(b, fname(rec, i)); toast(t(root, 'saved')); } });
       });
       acts.appendChild(save);
+      /* 详情页紧凑版：老版有「分享」，新设计的结果卡也得留着（不删功能） */
+      if (compact) {
+        var sh = document.createElement('button');
+        sh.type = 'button';
+        sh.className = 'eq2-act';
+        sh.textContent = t(root, 'share');
+        sh.addEventListener('click', function () { shareRec(rec); });
+        acts.appendChild(sh);
+      }
       meta.appendChild(acts);
       d.appendChild(meta);
       cv.addEventListener('click', function () { openBig(rec); });
@@ -1095,11 +1128,19 @@
       results.forEach(function (rec, i) { grid.appendChild(recCard(rec, i)); });
       if (h) h.textContent = t(root, 'v2_count', { n: results.length });
       /* 站长 2026-12-09：单张不重复列结果区（预览区已经画了）；多张反过来，
-         预览区不画码、只留白底提示，下面结果区逐张列。 */
-      var many = results.length > 1;
-      out.hidden = !many;
-      blankPreview(many);
-      if (!many) drawPreview();
+         预览区不画码、只留白底提示，下面结果区逐张列。
+         详情页嵌入的紧凑版没有预览区：不论几张，结果卡就是唯一的码，始终列出。 */
+      if (compact) {
+        out.hidden = !results.length;
+      } else {
+        var many = results.length > 1;
+        out.hidden = !many;
+        blankPreview(many);
+        if (!many) drawPreview();
+      }
+      /* 详情页紧凑版单张：不再顶一句「共 1 张」（站长 2026-12-09 单张不重复列） */
+      var bar = el('.eq2-bar');
+      if (bar) bar.hidden = compact && results.length === 1;
       var zipBtn = el('[data-act="zip"]');
       if (zipBtn) zipBtn.hidden = results.length < 2;
     }
@@ -1107,7 +1148,7 @@
     function runGenerate() {
       var items;
       if (mode === 'esim') {
-        var r = v2parseEsim(fval('in'));
+        var r = v2parseEsim(esimRaw());
         if (!r.items.length) { toast(t(root, 'v2_none')); return; }
         var sub = fval('sub').trim();
         items = r.items.map(function (it, i) {
@@ -1130,8 +1171,9 @@
       }
       renderHistory();
       setTimeout(function () {
-        /* 单张时结果区收起了，滚动目标换成预览卡 */
-        var tgt = results.length > 1 ? el('[data-out]') : (el('.eq2-frame') || el('[data-out]'));
+        /* 紧凑版：结果卡直接列在下面，滚到结果区；完整版单张时结果区收起，滚到预览卡 */
+        var tgt = compact ? el('[data-out]')
+          : (results.length > 1 ? el('[data-out]') : (el('.eq2-frame') || el('[data-out]')));
         if (tgt && tgt.scrollIntoView) tgt.scrollIntoView({ behavior: 'smooth', block: 'start' });
       }, 120);
     }
@@ -1147,8 +1189,7 @@
       });
     }
     function copyCurrent() { copyText2(currentRec().item.code); }
-    function shareCurrent() {
-      var rec = currentRec();
+    function shareRec(rec) {
       blobOf(rec).then(function (b) {
         if (!b) { toast(t(root, 'v2_fail')); return; }
         var name = fname(rec, 0);
@@ -1160,6 +1201,7 @@
         else dl(b, name);
       });
     }
+    function shareCurrent() { shareRec(currentRec()); }
 
     /* ---- ZIP（照原型自带的 store 打包，不额外加载库） ---- */
     var CRCT = (function () {
@@ -1348,6 +1390,17 @@
       else if (act === 'clear' || act === 'clear2') {
         var ta = field(root, mode === 'esim' ? 'in' : 'pin');
         if (ta) ta.value = '';
+        /* 紧凑版的「清空」与旧版一致：地址、激活码、套餐名、有效期、图下文字一起清；
+           指南页完整版保持新设计原有行为（只清输入框），不受影响 */
+        if (compact) {
+          ['addr2', 'code2', 'title', 'sub', 'pcap'].forEach(function (n) {
+            var f2 = field(root, n);
+            if (f2) f2.value = '';
+          });
+          var def = root.getAttribute('data-default') || '';
+          var tf = field(root, 'title');
+          if (def && tf) tf.value = def;   /* CMS 预填的套餐名放回去 */
+        }
         clearOut();
         refresh();
         if (ta) ta.focus();
