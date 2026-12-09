@@ -5629,6 +5629,12 @@ html.ga-debug .ga-slot::after{ content: "DEBUG"; position: absolute; right: -3px
   padding: 0 5px; border-radius: 5px; font: 600 10px/16px var(--mono); letter-spacing: .04em;
   color: #9A4A10; background: #FFEAD9; border: 1px solid #FDE4D0; pointer-events: none; }
 html.ga-debug .ga-slot:has(ins.adsbygoogle[data-ad-status="filled"])::after{ display: none; }
+/* 2026-12-09 站长拍板：手机端正文格（详情页 / 指南文章页）加到 288px，给 300×250 素材位
+   （288 − 上下边框 2 − 上下内边距 6 = 280）。首页 / 分类页的卡片格保持 108px 不动。
+   .ga-box 是 .ga-slot 的直接子元素，舌头仍挂框外、不占格内高度。 */
+@media (max-width: 768px){
+  .dp-sp.ga-slot .ga-box, .gd-sp-box.ga-slot .ga-box{ height: 288px; }
+}
 /* 桌面：格子 258px（300×250 矩形进得来：258 - 2 边框 - 6 内边距 = 250） */
 @media (min-width: 769px){
   .ga-box, .card.ga-slot{ height: 258px; }
