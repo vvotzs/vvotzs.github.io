@@ -2732,6 +2732,9 @@ def jump_card(deal: dict, en: dict, today, rank: int | None = None) -> str:
 # 链接 rel="sponsored noopener"，不展开（无手风琴）、不进搜索、不计条数；筛选 / 换排序后按可见第 N 张插（不够放末尾），只有搜索关键词时 app.js 收起。可填 banner 广告图，填了整张卡只显示图。
 # 英文页只在填了英文标题时出；关掉 enabled 或标题 / 链接留空 = 不显示。
 HOME_AD_CATS = ("ai", "crypto", "bank", "cloud", "esim", "software")
+# 首页分区第一页的条数：手机 5 条（app.js PAGE_SIZE）、桌面 8 条（PAGE_SIZE_LG）。
+# 广告 position 超过 5 就会掉到看不见的翻页页里，构建时报警（2026-12-09）。
+HOME_AD_PAGE_MAX = 5
 
 # Google AdSense 广告位（2026-12-08 站长批准）：任一 CMS 广告条目（首页 / 分类页 / 详情页 / 指南合集 / 文章页）
 # 选「类型 = Google 广告」（type: google）就不渲染自制卡，改成同一格子里一个卡片大小的 AdSense 单元：
@@ -2743,12 +2746,29 @@ HOME_AD_CATS = ("ai", "crypto", "bank", "cloud", "esim", "software")
 # 提前 push 会让 AdSense 报 availableWidth=0。
 GA_CLIENT = "ca-pub-6092071115962598"
 GA_DEFAULT_SLOT = "4414926028"
+# 2026-12-09 Hark 诊断：原来的写法是「这一格可见就 adsbygoogle.push({})」，而 push({}) 不带目标时
+# AdSense 会去处理文档里第一个还没处理过的 ins —— 可见顺序和 DOM 顺序一旦不一致（重排、先滚到底
+# 再往回看、分区按需排版），就会「这一格动了、那一格被填」，②③ 两格就是这么空的。
+# 改成 injectAd：可见时才把 ins 建出来、紧接着 push 一次（ins 是刚建的那一个，永远对号）。
+# 全站 7 处广告都用 window.__dhGa 这一个函数；模板克隆出来的格子（指南合集筛选视图）插入后再调一次。
 _GA_PUSH_JS = (
-    "(function(s){if(!s)return;if(window.__dhNoGA){s.parentNode&&s.parentNode.removeChild(s);return;}"
-    "var d=0,f=function(){if(d)return;d=1;try{(window.adsbygoogle=window.adsbygoogle||[]).push({});}catch(e){}};"
+    "window.__dhGa=window.__dhGa||function(s){if(!s)return;"
+    "if(window.__dhNoGA){s.parentNode&&s.parentNode.removeChild(s);return;}"
+    "var b=s.querySelector(\".ga-box\")||s,o=0;"
+    "var f=function(){if(o||!s.isConnected)return;o=1;"
+    "if(b.querySelector(\"ins.adsbygoogle\"))return;"
+    "var i=document.createElement(\"ins\");i.className=\"adsbygoogle\";i.style.display=\"block\";"
+    "if(b.getAttribute(\"data-ga-client\"))i.setAttribute(\"data-ad-client\",b.getAttribute(\"data-ga-client\"));"
+    "if(b.getAttribute(\"data-ga-slot\"))i.setAttribute(\"data-ad-slot\",b.getAttribute(\"data-ga-slot\"));"
+    "b.appendChild(i);"
+    "try{(window.adsbygoogle=window.adsbygoogle||[]).push({element:i});}"
+    "catch(e){try{(window.adsbygoogle=window.adsbygoogle||[]).push({});}catch(e2){}}};"
     "if(!(\"IntersectionObserver\"in window)){f();return;}"
-    "var o=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting&&x.boundingClientRect.width>0){o.disconnect();f();}});},{rootMargin:\"200px\"});"
-    "o.observe(s);})(document.currentScript&&document.currentScript.closest(\".ga-slot\"));"
+    "var w=new IntersectionObserver(function(es){es.forEach(function(x){"
+    "if(x.isIntersecting&&x.boundingClientRect.width>0){w.disconnect();f();}});},{rootMargin:\"200px\"});"
+    "w.observe(s);};"
+    "(function(){var s=document.currentScript&&document.currentScript.closest(\".ga-slot\");"
+    "if(s&&window.__dhGa)window.__dhGa(s);})();"
 )
 
 
@@ -2773,11 +2793,13 @@ def _ga_pos(ad: dict) -> int:
 
 
 def ga_unit(ad: dict, is_en: bool) -> str:
-    """Google 广告格的内部（不写 data-ad-format=auto：让 AdSense 按格子固定尺寸出图，避免选更高的尺寸被裁掉）：「广告 / Ad」标签行 + <ins> + 可见时才 push 的小脚本。外层 class 需带 ga-slot。"""
+    """Google 广告格的内部（不写 data-ad-format=auto：让 AdSense 按格子固定尺寸出图，避免选更高的尺寸被裁掉）。
+    2026-12-09 起 ins 不再写进静态 HTML（injectAd）：格子只带 client / slot 两个 data 属性，可见时才由
+    window.__dhGa 建 ins 并 push，避免「push 不带目标 → 填错格子」。外层 class 需带 ga-slot。"""
     label = "Ad" if is_en else "广告"
     return (
-        f'<div class="ga-box"><span class="ga-tag">{label}</span>'
-        f'<ins class="adsbygoogle" style="display:block" data-ad-client="{GA_CLIENT}" data-ad-slot="{e(ad["google"])}"></ins></div>'
+        f'<div class="ga-box" data-ga-client="{GA_CLIENT}" data-ga-slot="{e(ad["google"])}">'
+        f'<span class="ga-tag">{label}</span></div>'
         f'<script>{_GA_PUSH_JS}</script>'
     )
 
@@ -2804,7 +2826,12 @@ def _load_home_ads() -> dict[str, list[dict]]:
                 continue
             slot = _ga_slot_of(ad, f"首页广告 {cat}", i)
             if slot:
-                out[cat].append({"pos": _ga_pos(ad), "google": slot})
+                pos = _ga_pos(ad)
+                # 2026-12-09 Hark 诊断：首页广告格进的是分区第一页（手机 5 条 / 桌面 8 条）。
+                # position 超过 5 就会落到非当前页（opacity:0 仍占位），广告会在看不见的地方请求。
+                if pos > HOME_AD_PAGE_MAX:
+                    print(f"::warning file=content/settings/home-ads.yml::{cat} 首页广告 position={pos} 超过第一页条数 {HOME_AD_PAGE_MAX}，会落在看不见的翻页页里（请改到 1–{HOME_AD_PAGE_MAX}）", file=sys.stderr)
+                out[cat].append({"pos": pos, "google": slot})
                 continue
             url = str(ad.get("url") or "").strip()
             title = str(ad.get("title") or "").strip()
@@ -7566,7 +7593,10 @@ def gi_filter_parts(lang: str) -> tuple[str, str]:
     flt.innerHTML=h;
       var tp=document.getElementById('gi-ads');
       if(tp){{var ad=null;[].forEach.call(tp.content.children,function(a){{var ak=a.getAttribute('data-k');if(!ad&&(!ak||ak===k))ad=a;}});
-        if(ad&&flt.children.length){{if(flt.children.length>=5)flt.insertBefore(ad.cloneNode(true),flt.children[4]);flt.appendChild(ad.cloneNode(true));}}}}
+        if(ad&&flt.children.length){{if(flt.children.length>=5)flt.insertBefore(ad.cloneNode(true),flt.children[4]);flt.appendChild(ad.cloneNode(true));}}
+        /* 2026-12-09 injectAd：克隆出来的 .ga-box 里没有 ins（模板脚本不会执行），插入后重新登记一次；
+           不然筛选视图里的广告格永远是一个空盒子。 */
+        if(window.__dhGa)[].forEach.call(flt.querySelectorAll('.ga-slot'),window.__dhGa);}}
       flt.hidden=false;list.hidden=true;if(pager)pager.hidden=true;cur=k;if(hit)hit.hidden=true;
     }},function(){{
       /* Load failed: keep the page list and the current filter results, revert the chips

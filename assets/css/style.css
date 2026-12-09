@@ -5583,18 +5583,24 @@ body.gd-ix .dp-wrap > .gd-cta{ padding-bottom: 4px; }
 }
 
 /* Google AdSense 广告格（2026-12-08 站长批准：CMS 广告条目可选「Google 广告」）。
-   与广告图卡同一个格子、同高：手机 110px / 桌面 126px，高度固定 + overflow 隐藏，广告落地不挤页面（无 CLS）。
+   高度固定 + overflow 隐藏，广告落地不挤页面（无 CLS）。
    首页 .card.ga-slot 自带卡片边框；分类页 / 指南合集 / 详情页 / 文章页的格子由 .ga-box 自己画边框。
-   「广告 / Ad」标签单独占顶部一行，不盖在广告上；AdSense 报未填充时整格收起，不留空框。 */
-.ga-box{ position: relative; display: flex; flex-direction: column; height: 110px; overflow: hidden;
+   「广告 / Ad」标签始终单独占顶部一行，不盖在广告上（AdSense 政策不允许遮挡广告素材）。
+   2026-12-09 站长批准两处尺寸改动：手机格子 110px → 128px（减去标签行 24px 与边框，可用 102px，320×100 进得来）；
+   桌面格子 126px → 282px（可用 256px，300×250 进得来；336×280 需要 306px，未含在内）。
+   AdSense 报未填充时整格收起，不留空框；搜索关键词时首页格加 .is-ga-off 隐藏（不从 DOM 摘掉）。 */
+.ga-box{ position: relative; display: flex; flex-direction: column; height: 128px; overflow: hidden;
   border-radius: 14px; border: 1px solid var(--line); background: var(--card); box-shadow: var(--shadow-1); }
-.card.ga-slot{ height: 110px; }
+.card.ga-slot{ height: 128px; }
 .card.ga-slot:hover{ transform: none; }
 .card.ga-slot .ga-box{ height: 100%; border: 0; border-radius: 0; box-shadow: none; }
 .ga-tag{ flex: none; align-self: flex-start; margin: 4px 0 2px 6px; padding: 0 6px; border-radius: 6px; font-size: 11px;
   line-height: 16px; font-weight: 600; color: #57534E; background: #F5F5F4; border: 1px solid rgba(28,25,23,.1); }
 .ga-box > .adsbygoogle{ flex: 1 1 auto; min-height: 0; width: 100%; overflow: hidden; }
 .ga-slot:has(ins.adsbygoogle[data-ad-status="unfilled"]){ display: none !important; }
+/* 首页搜索关键词时广告格隐藏（仍在 DOM 里，不清空、不搬家） */
+.card.is-sp.is-ga-off{ display: none !important; }
+/* 桌面：格子 126px → 282px（300×250 矩形进得来） */
 @media (min-width: 769px){
-  .ga-box, .card.ga-slot{ height: 126px; }
+  .ga-box, .card.ga-slot{ height: 282px; }
 }

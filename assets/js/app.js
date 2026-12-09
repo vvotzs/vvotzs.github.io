@@ -478,39 +478,79 @@
     return mqMobile.matches ? m.per : m.perLg;
   }
 
+  /* 广告格不参与 track 重建（2026-12-09 Hark 诊断 ④）：原来的 buildTrack 是
+     「track.textContent="" 清空 → 重建 .page → 把 m.ads 原节点挂回」。已经 push 过的
+     AdSense ins 被摘下再挂回，里面的 iframe 会重新加载变成空白，那一格就永远空着了；
+     而「重建后再建一个新 ins 重 push」等于用户每筛一次就刷新一次广告，请求虚高、有刷新类政策风险。
+     所以改成：广告格只留在它原来那一页里、全程不离开文档，其余卡片围着它重排。
+     广告格掉出当前页（position 配置到第二页以后）时才走老的搬家路径，构建期会报警（HOME_AD_PAGE_MAX）。 */
+  function adPageInTrack(m) {
+    if (!m.ads) return null;
+    for (var i = 0; i < m.ads.length; i++) {
+      var par = m.ads[i].parentNode;
+      if (par && par.classList && par.classList.contains("page") && par.parentNode === m.track) return par;
+    }
+    return null;
+  }
+
   function buildTrack(m, visible, paged) {
     var track = m.track;
     if (!track) return;
-    /* 2026-12-08 用户：筛选 / 换排序后广告照出，位置按筛选后第 N 张算（不够放末尾）；只有搜索关键词时隐藏 */
-    if (m.ads && m.ads.length && !state.q && visible.length) {
+    /* 2026-12-08 用户：筛选 / 换排序后广告照出，位置按筛选后第 N 张算（不够放末尾）。
+       搜索关键词时广告格只加 is-ga-off 隐藏（display:none），不从 DOM 里摘掉——摘掉再挂回＝iframe 重载。 */
+    if (m.ads && m.ads.length && visible.length) {
       visible = visible.slice();
       m.ads.forEach(function (ad) {
         var pos = (parseInt(ad.dataset.spPos, 10) || 3) - 1;
         visible.splice(Math.min(pos, visible.length), 0, ad);
+        ad.classList.toggle("is-ga-off", !!state.q);
       });
     }
-    /* 先把整条轨道一次性清空（卡片引用还在 m.items 里），再在离屏 fragment 里拼好新的
-       分页结构，最后一次性挂回去：DOM 只改一次，不再每 appendChild 一张卡就让浏览器
-       重排整条轨道。scrollLeft 归零交给 render 的读阶段统一做。 */
-    track.textContent = "";
-    var frag = document.createDocumentFragment();
-    if (paged) {
-      var per = perOf(m);
-      for (var i = 0; i < visible.length; i += per) {
-        var page = document.createElement("div");
-        page.className = "page";
-        visible.slice(i, i + per).forEach(function (el) {
-          el.classList.remove("is-extra");
-          page.appendChild(el);
-        });
-        frag.appendChild(page);
-      }
-    } else {
+    if (!paged) {
+      /* 跳转卡（热榜）不平铺翻页：一次性铺开，没有广告格 */
+      track.textContent = "";
       visible.forEach(function (el) {
         el.classList.remove("is-extra");
-        frag.appendChild(el);
+        track.appendChild(el);
       });
+      return;
     }
+    var per = perOf(m);
+    var groups = [];
+    for (var i = 0; i < visible.length; i += per) groups.push(visible.slice(i, i + per));
+    if (!groups.length) groups.push([]);
+    /* 第一页复用广告现在所在的那一页（广告在里面原地不动），没有就新建 */
+    var pg0 = adPageInTrack(m);
+    if (!pg0) { pg0 = document.createElement("div"); pg0.className = "page"; }
+    Array.prototype.slice.call(pg0.children).forEach(function (el) {
+      if (!el.classList.contains("is-sp")) pg0.removeChild(el);
+    });
+    var first = groups[0], anchor = null;
+    for (var k = 0; k < first.length; k++) {
+      if (first[k].classList.contains("is-sp") && first[k].parentNode === pg0) { anchor = first[k]; break; }
+    }
+    var cut = anchor ? first.indexOf(anchor) : -1;
+    first.forEach(function (el, idx) {
+      el.classList.remove("is-extra");
+      if (el === anchor) return;
+      if (cut > -1 && idx < cut) pg0.insertBefore(el, anchor);
+      else pg0.appendChild(el);
+    });
+    var frag = document.createDocumentFragment();
+    for (var j = 1; j < groups.length; j++) {
+      var page = document.createElement("div");
+      page.className = "page";
+      groups[j].forEach(function (el) {
+        el.classList.remove("is-extra");
+        page.appendChild(el);
+      });
+      frag.appendChild(page);
+    }
+    /* 轨道 = [第一页, 其余新页]：广告那一页不摘下再挂回 */
+    Array.prototype.slice.call(track.children).forEach(function (el) {
+      if (el !== pg0) track.removeChild(el);
+    });
+    if (pg0.parentNode !== track) track.appendChild(pg0);
     track.appendChild(frag);
   }
 
@@ -638,7 +678,19 @@
     m.paged = false;
     m._idx = 0;
     if (m.track) {
-      m.track.textContent = "";
+      /* 2026-12-09：广告那一页留着（广告节点不能离开文档，否则 iframe 重载变空白），
+         只把它里面的普通卡片摘掉；其余页正常清空。轨道整体隐藏，重排时会再显示。 */
+      var keep = adPageInTrack(m);
+      if (keep) {
+        Array.prototype.slice.call(m.track.children).forEach(function (el) {
+          if (el !== keep) m.track.removeChild(el);
+        });
+        Array.prototype.slice.call(keep.children).forEach(function (el) {
+          if (!el.classList.contains("is-sp")) keep.removeChild(el);
+        });
+      } else {
+        m.track.textContent = "";
+      }
       m.track.style.display = "none";
     }
     if (m.bar) { m.bar.style.display = "none"; syncPeek(m, false); }
