@@ -8502,7 +8502,11 @@ def esim_qr_html_v2_embed(lang: str, cfg: dict | None = None) -> str:
 
 
 def esim_qr_html_legacy(lang: str, cfg: dict | None = None, compact: bool = False) -> str:
-    """工具本体（单条 + 批量）。compact=True 是 eSIM 详情页里嵌的紧凑版（只有单条）。"""
+    """旧版工具（分段控件 + 分开填表单 + 批量清单）。
+
+    2026-12-09 起两个位置都改走 v2：指南页 esim_qr_html_v2、eSIM 详情页 esim_qr_html_v2_embed。
+    这个函数已不挂到任何页面，保留只作历史参考（改它不会影响线上）。
+    """
     is_en = lang == "en"
     ui = _ESIMQR_UI["en" if is_en else "zh"]
     c = dict(TOOL_CFG_DEFAULT)
