@@ -22,6 +22,7 @@ bank:
   - wise-account-deactivated
   - topcashback-missing-cashback-claim
 ai:
+  - meta-muse-eu-guide
   - free-ai-api-credits
   - deepseek-api-context-caching
   - opencode-free-models

@@ -2,6 +2,24 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
+    <loc>https://bricksub.com/d/rime-free-50-monthly/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/rime-free-50-monthly/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/rime-free-50-monthly/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/en/d/rime-free-50-monthly/"/>
+    <lastmod>2026-11-21</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://bricksub.com/en/d/rime-free-50-monthly/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/rime-free-50-monthly/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/rime-free-50-monthly/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/en/d/rime-free-50-monthly/"/>
+    <lastmod>2026-11-21</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://bricksub.com/d/arena-ai-50-starter-credits/</loc>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/arena-ai-50-starter-credits/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/arena-ai-50-starter-credits/"/>
@@ -4030,24 +4048,6 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/cloady-free-tier/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/en/d/cloady-free-tier/"/>
     <lastmod>2026-11-19</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://bricksub.com/d/smarterasp-60-day-free-windows/</loc>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/smarterasp-60-day-free-windows/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/smarterasp-60-day-free-windows/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/en/d/smarterasp-60-day-free-windows/"/>
-    <lastmod>2026-11-21</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://bricksub.com/en/d/smarterasp-60-day-free-windows/</loc>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/smarterasp-60-day-free-windows/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/smarterasp-60-day-free-windows/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/en/d/smarterasp-60-day-free-windows/"/>
-    <lastmod>2026-11-21</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
