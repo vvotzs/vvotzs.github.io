@@ -1070,7 +1070,33 @@ _NOGA_INLINE = (
     "(function(){var m=/[?&]noga=([01])(?:&|$)/.exec(location.search),v=m?m[1]:\"\",n=false;"
     "try{if(v===\"1\")localStorage.setItem(\"noga\",\"1\");else if(v===\"0\")localStorage.removeItem(\"noga\");"
     "n=v===\"1\"||localStorage.getItem(\"noga\")===\"1\";}catch(e){n=v===\"1\";}"
-    "if(n)window.__dhNoGA=1;})();"
+    "if(n)window.__dhNoGA=1;"
+    # 2026-12-09 回归修复：原来 CSS 用 html:not(.js) 判断「没 JS 就不占位」，但 js 类只有 app.min.js 才加，
+    # 详情页 / 指南文章页不加载 app.min.js，于是这两类页（1600+ 详情页 + 指南）广告格整页 display:none。
+    # 改成 ga-js：凡是挂了 AdSense 内联脚本的页面（本行在 adsense_head 里）都先打上，没 JS 时才缺这个类。
+    "document.documentElement.className+=\" ga-js\";})();"
+)
+
+# 2026-12-09 四 AI 会诊批准：?addebug=1 广告调试开关（站长验收广告格用）。
+# 持久化方式与 noga 一致：?addebug=1 写入 localStorage.addebug=1（站内跳转不带参数也继续生效），
+# ?addebug=0 清除。只在 noga 未生效时有意义——noga 是「整页不加载 AdSense」，它优先：
+# 两个同时带时广告格照旧被摘除，console 里提示一句。开着的页面 <html> 带 ga-debug 类：
+# CSS 里「未填充 / .is-ga-dead 收起」两条规则不生效，格子常显，另加虚线框与 DEBUG 角标。
+_ADDEBUG_INLINE = (
+    "(function(){var m=/[?&]addebug=([01])(?:&|$)/.exec(location.search),v=m?m[1]:\"\",d=false,e=0;"
+    # 2026-12-09 Hark 评审建议③：localStorage 存过期时间戳（写入时 +24h），超过就自动失效并清掉，
+    # 防忘了关、调试流量一直当无效流量打广告；?addebug=1 每次带参数重开一个新 24h 窗，?addebug=0 立即清。
+    "try{"
+    "if(v===\"1\"){e=Date.now()+864e5;localStorage.setItem(\"addebug\",String(e));}"
+    "else if(v===\"0\")localStorage.removeItem(\"addebug\");"
+    "e=parseInt(localStorage.getItem(\"addebug\")||\"\",10)||0;"
+    "if(e&&e<=Date.now()){e=0;localStorage.removeItem(\"addebug\");}"
+    "d=v===\"1\"||e>0;}catch(err){d=v===\"1\";e=d?Date.now()+864e5:0;}"
+    "if(!d)return;"
+    "if(window.__dhNoGA){try{console.info(\"[addebug] noga=1 优先：AdSense 已整页摘除，addebug 不生效\");}catch(e){}return;}"
+    "window.__dhAdDebug=1;document.documentElement.className+=\" ga-debug\";"
+    "try{console.info(\"[addebug] 已开启（24 小时后自动失效，至 \"+new Date(e).toLocaleString()+\"；?addebug=0 立即关）：未填充 / 空盒保持可见（虚线框 + DEBUG 角标），事件输出到 console\");}catch(x){}"
+    "})();"
 )
 
 
@@ -1174,7 +1200,7 @@ def adsense_head() -> str:
     denied = ",".join(f'"{c}"' for c in _CONSENT_DENIED_ALL)
     ads_denied = ",".join(f'"{c}"' for c in _CONSENT_ADS_DENIED)
     return (
-        "<script>" + _NOGA_INLINE +
+        "<script>" + _NOGA_INLINE + _ADDEBUG_INLINE +
         "window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}"
         "window.__dhConsentDefault=true;"
         'gtag("consent","default",{ad_storage:"denied",ad_user_data:"denied",'
@@ -1187,7 +1213,16 @@ def adsense_head() -> str:
         'ad_personalization:"granted",analytics_storage:"granted",wait_for_update:500});</script>\n'
         "<script>if(!window.__dhNoGA){var s=document.createElement(\"script\");s.async=true;"
         "s.src=\"https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6092071115962598\";"
-        "s.crossOrigin=\"anonymous\";document.head.appendChild(s);}</script>"
+        "s.crossOrigin=\"anonymous\";"
+        # 2026-12-09 评审终审：loader 明确没加载成（拦截插件 / 网络）才立即收起格子；
+        # 普通超时走广告格自己的 12 秒计时（见 _GA_PUSH_JS），5 秒会把慢网络的正常填充误收起。
+        # 2026-12-09 Hark 评审建议②：loader 慢加载时，12s 到点格子先收起，之后填进来就永不再显示。
+        # onload 记两个标记（__dhGaLoaded / __dhGaLoadedAt）并广播 dh:ga-loaded，_GA_PUSH_JS 的收起计时据此顺延。
+        "s.onerror=function(){window.__dhGaFailed=1;"
+        "try{document.dispatchEvent(new Event(\"dh:ga-failed\"));}catch(e){}};"
+        "s.onload=function(){window.__dhGaLoaded=1;window.__dhGaLoadedAt=Date.now();"
+        "try{document.dispatchEvent(new Event(\"dh:ga-loaded\"));}catch(e){}};"
+        "document.head.appendChild(s);}</script>"
         "\n" + _ADBLOCK_RECOVERY +
         # CF Web Analytics beacon 挂在这里，让 7 个内容页模板一次到位（同一道 noga 门控）；
         # 404 页不挂 AdSense，单独在 head 里调 cf_analytics_head()。
@@ -2754,16 +2789,51 @@ GA_DEFAULT_SLOT = "4414926028"
 _GA_PUSH_JS = (
     "window.__dhGa=window.__dhGa||function(s){if(!s)return;"
     "if(window.__dhNoGA){s.parentNode&&s.parentNode.removeChild(s);return;}"
+    "/* ?addebug=1（2026-12-09）：关键事件与报错打 console，前缀 [addebug]；开关关着时是空函数 */"
+    "var g=window.__dhAdDebug?function(){try{console.log.apply(console,[\"[addebug]\"].concat([].slice.call(arguments)));}catch(e){}}:function(){};"
     "var b=s.querySelector(\".ga-box\")||s,o=0;"
     "var f=function(){if(o||!s.isConnected)return;o=1;"
     "if(b.querySelector(\"ins.adsbygoogle\"))return;"
+    "var sl=b.getAttribute(\"data-ga-slot\")||\"-\";"
     "var i=document.createElement(\"ins\");i.className=\"adsbygoogle\";i.style.display=\"block\";"
     "if(b.getAttribute(\"data-ga-client\"))i.setAttribute(\"data-ad-client\",b.getAttribute(\"data-ga-client\"));"
     "if(b.getAttribute(\"data-ga-slot\"))i.setAttribute(\"data-ad-slot\",b.getAttribute(\"data-ga-slot\"));"
-    "b.appendChild(i);"
-    "try{(window.adsbygoogle=window.adsbygoogle||[]).push({element:i});}catch(e){}"
-    "/* 拦截插件 / loader 没起来：5 秒还没有 data-ad-status 就把格子收起，别留 282px 空盒 */"
-    "setTimeout(function(){if(i.isConnected&&!i.getAttribute(\"data-ad-status\"))s.classList.add(\"is-ga-dead\");},5000);};"
+    "try{b.appendChild(i);}catch(e){g(\"injectAd 失败：ins 挂不上\",e&&e.message||e);return;}"
+    "g(\"injectAd：建 ins slot=\"+sl);"
+    "var t=0,cap=0,w8=0;"
+    "var dead=function(why){if(!i.isConnected||i.getAttribute(\"data-ad-status\")||s.classList.contains(\"is-ga-dead\"))return;"
+    "if(window.__dhAdDebug){g(\"不收起（addebug 常显）：\"+why);return;}"
+    "s.classList.add(\"is-ga-dead\");g(\"收起 is-ga-dead：\"+why);};"
+    "/* 拦截插件 / loader 没起来：12 秒还没有 data-ad-status 就把格子收起，别留空盒。"
+    "   12 秒（原 5 秒）是评审终审口径：慢网络 / 排队时 5 秒内没回状态就收起，随后填进来就是「有展示、不可见」；"
+    "   loader onerror 已经明确没加载成，才立即收。 */"
+    "/* 2026-12-09 Hark 评审建议②：到点时 loader 还在加载（既未 onload 也未 onerror）就先不收，"
+    "   onload 之后重新给 8 秒；这样慢加载的 loader 处理队列时格子还看得见，不会「收起了就永不再填充」。"
+    "   60 秒硬顶只兜「loader 挂死不回调」的极端情况（否则永久空盒），迟到的 filled 仍会撤掉 is-ga-dead。 */"
+    "var go=function(why){if(!i.isConnected||i.getAttribute(\"data-ad-status\")||s.classList.contains(\"is-ga-dead\"))return;"
+    "if(window.__dhGaFailed){dead(\"loader onerror\");return;}"
+    "if(!window.__dhGaLoaded){if(w8)return;w8=1;"
+    "var re=function(){if(!w8)return;w8=0;clearTimeout(t);clearTimeout(cap);"
+    "t=setTimeout(function(){go(\"onload 后 8s 无 data-ad-status\");},8000);};"
+    "if(document.addEventListener){document.addEventListener(\"dh:ga-loaded\",re);"
+    "document.addEventListener(\"dh:ga-failed\",function(){if(!w8)return;w8=0;clearTimeout(t);clearTimeout(cap);dead(\"loader onerror\");});}"
+    "cap=setTimeout(function(){if(!w8)return;w8=0;clearTimeout(t);dead(\"60s loader 仍未完成\");},60000);"
+    "return;}"
+    "var sn=Date.now()-(window.__dhGaLoadedAt||0);"
+    "if(sn<8000){clearTimeout(t);t=setTimeout(function(){go(\"onload 后 8s 无 data-ad-status\");},8000-sn);return;}"
+    "dead(why);};"
+    "t=setTimeout(function(){go(\"12s 无 data-ad-status\");},12000);"
+    "if(window.__dhGaFailed){clearTimeout(t);dead(\"loader onerror\");}"
+    "else if(document.addEventListener){document.addEventListener(\"dh:ga-failed\",function(){clearTimeout(t);dead(\"loader onerror\");});}"
+    "try{(window.adsbygoogle=window.adsbygoogle||[]).push({element:i});g(\"push slot=\"+sl);}"
+    "catch(e){g(\"push 报错\",e&&e.message||e);}"
+    "/* filled / unfilled 由 AdSense 写在 ins 的 data-ad-status 上，只能监听属性变化；"
+    "   迟到的填充撤掉 is-ga-dead，不让「有展示、不可见」发生。 */"
+    "if(window.MutationObserver){var mo=new MutationObserver(function(){var st=i.getAttribute(\"data-ad-status\");if(!st)return;"
+    "clearTimeout(t);if(st===\"filled\")s.classList.remove(\"is-ga-dead\");"
+    "var r=i.getBoundingClientRect();g(st+\" \"+Math.round(r.width)+\"x\"+Math.round(r.height));mo.disconnect();});"
+    "mo.observe(i,{attributes:true,attributeFilter:[\"data-ad-status\"]});}"
+    "};"
     "if(!(\"IntersectionObserver\"in window)){f();return;}"
     "var w=new IntersectionObserver(function(es){es.forEach(function(x){"
     "if(!x.isIntersecting||x.boundingClientRect.width<=0)return;"

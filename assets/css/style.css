@@ -5597,13 +5597,29 @@ body.gd-ix .dp-wrap > .gd-cta{ padding-bottom: 4px; }
 .ga-tag{ flex: none; align-self: flex-start; margin: 4px 0 2px 6px; padding: 0 6px; border-radius: 6px; font-size: 11px;
   line-height: 16px; font-weight: 600; color: #57534E; background: #F5F5F4; border: 1px solid rgba(28,25,23,.1); }
 .ga-box > .adsbygoogle{ flex: 1 1 auto; min-height: 0; width: 100%; overflow: hidden; }
-.ga-slot:has(ins.adsbygoogle[data-ad-status="unfilled"]){ display: none !important; }
+/* AdSense 报未填充时整格收起，不留空框。2026-12-09 ?addebug=1 调试开关：<html> 带 ga-debug 时
+   这一条与下面的 .is-ga-dead 都不生效（格子常显、空盒也看得见），普通访客零变化。 */
+html:not(.ga-debug) .ga-slot:has(ins.adsbygoogle[data-ad-status="unfilled"]){ display: none !important; }
 /* 首页搜索关键词时广告格隐藏（仍在 DOM 里，不清空、不搬家） */
 .card.is-sp.is-ga-off{ display: none !important; }
-/* 拦截插件 / AdSense loader 没起来：push 后 5 秒还没有 data-ad-status 的格子收起（JS 加 .is-ga-dead）；
-   完全没 JS 时广告不可能加载，直接不占位（.dp-sp / .gd-sp-box / .cat-sp / cati 卡全部包含）。 */
-.ga-slot.is-ga-dead{ display: none !important; }
-html:not(.js) .ga-slot{ display: none !important; }
+/* 拦截插件 / AdSense loader 没起来：12 秒还没有 data-ad-status 的格子收起（JS 加 .is-ga-dead；
+   loader onerror 时立即收）；完全没 JS 时广告不可能加载，直接不占位（.dp-sp / .gd-sp-box / .cat-sp / cati 卡全部包含）。 */
+html:not(.ga-debug) .ga-slot.is-ga-dead{ display: none !important; }
+html:not(.ga-js) .ga-slot{ display: none !important; }
+/* ?addebug=1：虚线框 + DEBUG 角标标出调试态（只在开关下出现，不改任何普通样式）。
+   框用 ::before 画：格子里面的 .ga-box 有白底，会盖住父元素自己的 outline。
+   2026-12-09 Hark 评审建议①：框画到格子外 3px（原 inset:0 会压住素材左右边缘 2px）；
+   DEBUG 角标从右下（压在素材上）挪到框外右上，和角标舌头的思路一致；格子报 filled 时角标整个隐藏，
+   站长看到的就是真实计费展示，零遮挡。
+   卡片 .card 自带 overflow:hidden，会把框和角标一起剪掉（框整体在 -3px 外，一点都看不到），
+   所以调试态下把 .ga-slot 改成 overflow:visible；格子里只有铺满的 .ga-box，普通样式一行不动。 */
+html.ga-debug .ga-slot{ position: relative; overflow: visible; }
+html.ga-debug .ga-slot::before{ content: ""; position: absolute; inset: -3px; z-index: 2; pointer-events: none;
+  border: 2px dashed #F38020; border-radius: inherit; }
+html.ga-debug .ga-slot::after{ content: "DEBUG"; position: absolute; right: -3px; top: -21px; z-index: 2;
+  padding: 0 5px; border-radius: 5px; font: 600 10px/16px var(--mono); letter-spacing: .04em;
+  color: #9A4A10; background: #FFEAD9; border: 1px solid #FDE4D0; pointer-events: none; }
+html.ga-debug .ga-slot:has(ins.adsbygoogle[data-ad-status="filled"])::after{ display: none; }
 /* 桌面：格子 126px → 282px（300×250 矩形进得来） */
 @media (min-width: 769px){
   .ga-box, .card.ga-slot{ height: 282px; }

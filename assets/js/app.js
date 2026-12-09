@@ -562,7 +562,6 @@
     if (pg0.parentNode !== track) track.appendChild(pg0);
     track.appendChild(frag);
     /* 排好了：这一轮才让广告格开始（首排的格子此前一直被 __dhGa 挡着） */
-    m.el.setAttribute("data-ga-ready", "1");
     if (m.ads && m.ads.length && window.__dhGa) m.ads.forEach(window.__dhGa);
   }
 
