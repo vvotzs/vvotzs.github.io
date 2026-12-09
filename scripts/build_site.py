@@ -161,7 +161,7 @@ SITE_WEB_ID = SITE_URL + "#website"
 # 各自语言的内容名（羊毛情报局 / Deal Hunter），那些是内容不是站名字段。
 SITE_WEB_NAME = "BrickSub"
 # 备用名顺序有意义：Google 按顺序挑写得最像站点名的那个，中文名在前、英文名随后。
-SITE_WEB_ALT = ["羊毛情报局", "Deal Hunter"]
+SITE_WEB_ALT = ["羊毛情报局", "Deal Hunter", "bricksub.com"]
 
 
 def ld_json(obj, **kw) -> str:
