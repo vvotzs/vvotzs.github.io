@@ -2774,8 +2774,9 @@ HOME_AD_PAGE_MAX = 5
 # Google AdSense 广告位（2026-12-08 站长批准）：任一 CMS 广告条目（首页 / 分类页 / 详情页 / 指南合集 / 文章页）
 # 选「类型 = Google 广告」（type: google）就不渲染自制卡，改成同一格子里一个卡片大小的 AdSense 单元：
 # 标题 / 链接 / 图都不用填，ad_slot 不填用默认广告位；中英页都出。
-# 容器 .ga-slot 高度固定（手机 110px / 桌面 126px，与现有广告图卡同高，overflow 隐藏），广告落地不挤页面（无 CLS）；
-# 顶部一行「广告 / Ad」标签不盖在广告上。AdSense 报未填充（ins[data-ad-status="unfilled"]）时整格由 CSS :has 收起。
+# 容器 .ga-slot 高度固定（手机 108px / 桌面 258px，= 素材 + 边框 + 上下 3px 内边距），广告落地不挤页面（无 CLS）；
+# 「广告 / Advertisement」是挂在框外顶边的小舌头（.ga-tag 是 .ga-box 的兄弟节点、absolute 定到 bottom:100%），
+# 不进广告框，所以不可能遮挡素材。AdSense 报未填充（ins[data-ad-status="unfilled"]）时整格由 CSS :has 收起。
 # loader 由 adsense_head() 在每个内容页 <head> 注入，这里不再加载；带 noga 调试标记（window.__dhNoGA）时
 # 整格直接移除、不 push。push 等格子真正可见（有宽度）时才做：首页非当前分区 / 筛选模板里的格子宽度为 0，
 # 提前 push 会让 AdSense 报 availableWidth=0。
@@ -2870,10 +2871,14 @@ def ga_unit(ad: dict, is_en: bool) -> str:
     """Google 广告格的内部（不写 data-ad-format=auto：让 AdSense 按格子固定尺寸出图，避免选更高的尺寸被裁掉）。
     2026-12-09 起 ins 不再写进静态 HTML（injectAd）：格子只带 client / slot 两个 data 属性，可见时才由
     window.__dhGa 建 ins 并 push，避免「push 不带目标 → 填错格子」。外层 class 需带 ga-slot。"""
-    label = "Ad" if is_en else "广告"
+    # AdSense 展示位置政策：广告只能用「Advertisements」或「Sponsored Links」标注（中文「广告」对应前者）；
+    # 2026-12-09 站长拍板英文改用 Advertisement（不用 AD / Ad）。
+    label = "Advertisement" if is_en else "广告"
+    # 舌头放在 .ga-box 外面（兄弟节点）：.ga-box 有 overflow: hidden，放在里面会被裁掉。
+    # 位置由 CSS 定到框外顶边，JS 只认 .ga-box，不受影响。
     return (
-        f'<div class="ga-box" data-ga-client="{GA_CLIENT}" data-ga-slot="{e(ad["google"])}">'
-        f'<span class="ga-tag">{label}</span></div>'
+        f'<span class="ga-tag">{label}</span>'
+        f'<div class="ga-box" data-ga-client="{GA_CLIENT}" data-ga-slot="{e(ad["google"])}"></div>'
         f'<script>{_GA_PUSH_JS}</script>'
     )
 

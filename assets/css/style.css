@@ -5585,17 +5585,26 @@ body.gd-ix .dp-wrap > .gd-cta{ padding-bottom: 4px; }
 /* Google AdSense 广告格（2026-12-08 站长批准：CMS 广告条目可选「Google 广告」）。
    高度固定 + overflow 隐藏，广告落地不挤页面（无 CLS）。
    首页 .card.ga-slot 自带卡片边框；分类页 / 指南合集 / 详情页 / 文章页的格子由 .ga-box 自己画边框。
-   「广告 / Ad」标签始终单独占顶部一行，不盖在广告上（AdSense 政策不允许遮挡广告素材）。
-   2026-12-09 站长批准两处尺寸改动：手机格子 110px → 128px（减去标签行 24px 与边框，可用 102px，320×100 进得来）；
-   桌面格子 126px → 282px（可用 256px，300×250 进得来；336×280 需要 306px，未含在内）。
+   2026-12-09 站长定稿：整行「广告 / Advertisement」标签改成挂在广告框「外面」顶边的小舌头
+   （absolute + bottom: 100%，落在框外的外边距里，一个像素都不进广告框——AdSense 不允许遮挡素材，
+   这样零遮挡风险）；广告卡改用页面深底色 --bg-deep、无阴影，和白色内容卡一眼分开，舌头同色同边。
+   高度按素材重算：手机 108px（320×100 + 上下边框 2 + 上下内边距 6 = 正好 100 可用），
+   桌面 258px（300×250 + 同上 = 250 可用）；比原来的 128 / 282 各省 20 / 24px。
+   首页卡片网格里舌头会轻压上一排卡片几个像素——站长允许（遮自己的内容不违反政策，只有遮广告素材是红线）。
    AdSense 报未填充时整格收起，不留空框；搜索关键词时首页格加 .is-ga-off 隐藏（不从 DOM 摘掉）。 */
-.ga-box{ position: relative; display: flex; flex-direction: column; height: 128px; overflow: hidden;
-  border-radius: 14px; border: 1px solid var(--line); background: var(--card); box-shadow: var(--shadow-1); }
-.card.ga-slot{ height: 128px; }
-.card.ga-slot:hover{ transform: none; }
-.card.ga-slot .ga-box{ height: 100%; border: 0; border-radius: 0; box-shadow: none; }
-.ga-tag{ flex: none; align-self: flex-start; margin: 4px 0 2px 6px; padding: 0 6px; border-radius: 6px; font-size: 11px;
-  line-height: 16px; font-weight: 600; color: #57534E; background: #F5F5F4; border: 1px solid rgba(28,25,23,.1); }
+.ga-slot{ position: relative; }
+.ga-box{ position: relative; display: flex; flex-direction: column; height: 108px; padding: 3px 0; overflow: hidden;
+  border-radius: 14px; border: 1px solid var(--line); background: var(--bg-deep); box-shadow: none; }
+/* 首页广告卡：深底、无阴影、不裁切（舌头要探出卡片顶边） */
+.card.ga-slot{ height: 108px; background: var(--bg-deep); box-shadow: none; overflow: visible; }
+.card.ga-slot:hover{ transform: none; box-shadow: none; }
+/* 首页卡 overflow:visible 后，直角深底的 .ga-box 会盖住卡片圆角那圈边框：内层圆角收 1px（18 - 1） */
+.card.ga-slot .ga-box{ height: 100%; border: 0; border-radius: calc(var(--r-md) - 1px); box-shadow: none; }
+/* 小舌头：挂在框外顶边，底边与卡片上边框对齐（border-bottom: 0），像贴在框沿上的标签。
+   pointer-events:none：手机卡片间距只有 4px，舌头压住上一张卡底部约 12px，不能吃掉那块的点击 */
+.ga-tag{ position: absolute; z-index: 3; left: 10px; bottom: 100%; padding: 1px 8px 0; pointer-events: none;
+  border-radius: 8px 8px 0 0; font-size: 11px; line-height: 15px; font-weight: 600;
+  color: var(--ink-2); background: var(--bg-deep); border: 1px solid var(--line); border-bottom: 0; }
 .ga-box > .adsbygoogle{ flex: 1 1 auto; min-height: 0; width: 100%; overflow: hidden; }
 /* AdSense 报未填充时整格收起，不留空框。2026-12-09 ?addebug=1 调试开关：<html> 带 ga-debug 时
    这一条与下面的 .is-ga-dead 都不生效（格子常显、空盒也看得见），普通访客零变化。 */
@@ -5620,7 +5629,7 @@ html.ga-debug .ga-slot::after{ content: "DEBUG"; position: absolute; right: -3px
   padding: 0 5px; border-radius: 5px; font: 600 10px/16px var(--mono); letter-spacing: .04em;
   color: #9A4A10; background: #FFEAD9; border: 1px solid #FDE4D0; pointer-events: none; }
 html.ga-debug .ga-slot:has(ins.adsbygoogle[data-ad-status="filled"])::after{ display: none; }
-/* 桌面：格子 126px → 282px（300×250 矩形进得来） */
+/* 桌面：格子 258px（300×250 矩形进得来：258 - 2 边框 - 6 内边距 = 250） */
 @media (min-width: 769px){
-  .ga-box, .card.ga-slot{ height: 282px; }
+  .ga-box, .card.ga-slot{ height: 258px; }
 }
