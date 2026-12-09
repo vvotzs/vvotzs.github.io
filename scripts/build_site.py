@@ -1099,6 +1099,18 @@ _ADDEBUG_INLINE = (
     "})();"
 )
 
+# 2026-12-09 手机正文格尺寸实验（?gah=108|288|auto）：只对当前页第一个 .ga-slot 生效，且只在手机断点（<769px）
+# 生效；不进 localStorage——每次带参数才生效，忘不了关；不带参数的访问一个字节都不变。
+# 108 = 现状（正文格现在也是 108）；288 = 300×250 素材位（288 − 上下边框 2 − 上下内边距 6 = 280）；
+# auto = 不限高、去掉 overflow，把尺寸交回 Google（官方对响应式单元的建议形态）。
+# 这是实验开关，不是正式方案：填充验证通过后再把 288 写进 CSS 全量。
+_GAH_INLINE = (
+    "(function(){var m=/[?&]gah=(108|288|auto)(?:&|$)/.exec(location.search);if(!m)return;"
+    "window.__dhGah=m[1];"
+    "try{console.info(\"[gah] 正文格尺寸实验：\"+m[1]+\"（只对当前页第一个广告格生效，去掉参数即还原）\");}catch(e){}"
+    "})();"
+)
+
 
 # 2026-12-08 AdSense「防广告屏蔽恢复」（Ad blocking recovery）标签：AdSense 后台
 # Privacy & messaging → Ad blocking recovery 当天已发布（Published，pub-6092071115962598），
@@ -1200,7 +1212,7 @@ def adsense_head() -> str:
     denied = ",".join(f'"{c}"' for c in _CONSENT_DENIED_ALL)
     ads_denied = ",".join(f'"{c}"' for c in _CONSENT_ADS_DENIED)
     return (
-        "<script>" + _NOGA_INLINE + _ADDEBUG_INLINE +
+        "<script>" + _NOGA_INLINE + _ADDEBUG_INLINE + _GAH_INLINE +
         "window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}"
         "window.__dhConsentDefault=true;"
         'gtag("consent","default",{ad_storage:"denied",ad_user_data:"denied",'
@@ -2793,12 +2805,29 @@ _GA_PUSH_JS = (
     "/* ?addebug=1（2026-12-09）：关键事件与报错打 console，前缀 [addebug]；开关关着时是空函数 */"
     "var g=window.__dhAdDebug?function(){try{console.log.apply(console,[\"[addebug]\"].concat([].slice.call(arguments)));}catch(e){}}:function(){};"
     "var b=s.querySelector(\".ga-box\")||s,o=0;"
+    "/* 2026-12-09 ?gah 尺寸实验：只作用在当前页第一个 .ga-slot（详情页/指南正文页只有一格）。"
+    "   Hark 上线前评审：首页的格子进 [data-track] 重建范围且 .track 有 overflow-x:clip，auto 档全屏宽展开"
+    "   会被裁掉左右各约 8/34px（裁素材＝政策风险），所以实验把首页排除，只在详情页 / 指南页 / 分类页跑。 */"
+    "var exp=(window.__dhGah&&(!window.matchMedia||window.matchMedia(\"(max-width: 768px)\").matches)"
+    "&&!s.closest(\"[data-track]\")&&document.querySelector(\".ga-slot\")===s)?window.__dhGah:null;"
+    "if(exp){s.setAttribute(\"data-gah\",exp);"
+    "if(exp===\"auto\"){s.style.setProperty(\"height\",\"auto\",\"important\");"
+    "s.style.setProperty(\"overflow\",\"visible\",\"important\");"
+    "if(b!==s){b.style.setProperty(\"height\",\"auto\",\"important\");"
+    "b.style.setProperty(\"min-height\",\"100px\",\"important\");"
+    "b.style.setProperty(\"overflow\",\"visible\",\"important\");}}"
+    "else{var gh=parseInt(exp,10)||108;s.style.setProperty(\"height\",gh+\"px\",\"important\");"
+    "if(b!==s)b.style.setProperty(\"height\",gh+\"px\",\"important\");}"
+    "g(\"gah=\"+exp+\" 已应用（格子 \"+s.offsetWidth+\"x\"+s.offsetHeight+\"）\");}"
     "var f=function(){if(o||!s.isConnected)return;o=1;"
     "if(b.querySelector(\"ins.adsbygoogle\"))return;"
     "var sl=b.getAttribute(\"data-ga-slot\")||\"-\";"
     "var i=document.createElement(\"ins\");i.className=\"adsbygoogle\";i.style.display=\"block\";"
     "if(b.getAttribute(\"data-ga-client\"))i.setAttribute(\"data-ad-client\",b.getAttribute(\"data-ga-client\"));"
     "if(b.getAttribute(\"data-ga-slot\"))i.setAttribute(\"data-ad-slot\",b.getAttribute(\"data-ga-slot\"));"
+    "/* gah=auto：真正响应式请求（auto + 全宽），让 Google 自己挑尺寸；108/288 不给 format，按格子像素尺寸要。 */"
+    "if(exp===\"auto\"){i.setAttribute(\"data-ad-format\",\"auto\");"
+    "i.setAttribute(\"data-full-width-responsive\",\"true\");}"
     "try{b.appendChild(i);}catch(e){g(\"injectAd 失败：ins 挂不上\",e&&e.message||e);return;}"
     "g(\"injectAd：建 ins slot=\"+sl);"
     "var t=0,cap=0,w8=0;"
@@ -2871,9 +2900,9 @@ def ga_unit(ad: dict, is_en: bool) -> str:
     """Google 广告格的内部（不写 data-ad-format=auto：让 AdSense 按格子固定尺寸出图，避免选更高的尺寸被裁掉）。
     2026-12-09 起 ins 不再写进静态 HTML（injectAd）：格子只带 client / slot 两个 data 属性，可见时才由
     window.__dhGa 建 ins 并 push，避免「push 不带目标 → 填错格子」。外层 class 需带 ga-slot。"""
-    # AdSense 展示位置政策：广告只能用「Advertisements」或「Sponsored Links」标注（中文「广告」对应前者）；
-    # 2026-12-09 站长拍板英文改用 Advertisement（不用 AD / Ad）。
-    label = "Advertisement" if is_en else "广告"
+    # AdSense 展示位置政策：广告只能用「Advertisements」或「Sponsored Links」标注（中文「广告」对应前者）。
+    # 2026-12-09 Hark 按政策原文挑刺：单数「Advertisement」也不在原文允许的两种写法里，改回复数 Advertisements。
+    label = "Advertisements" if is_en else "广告"
     # 舌头放在 .ga-box 外面（兄弟节点）：.ga-box 有 overflow: hidden，放在里面会被裁掉。
     # 位置由 CSS 定到框外顶边，JS 只认 .ga-box，不受影响。
     return (
