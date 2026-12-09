@@ -2761,11 +2761,15 @@ _GA_PUSH_JS = (
     "if(b.getAttribute(\"data-ga-client\"))i.setAttribute(\"data-ad-client\",b.getAttribute(\"data-ga-client\"));"
     "if(b.getAttribute(\"data-ga-slot\"))i.setAttribute(\"data-ad-slot\",b.getAttribute(\"data-ga-slot\"));"
     "b.appendChild(i);"
-    "try{(window.adsbygoogle=window.adsbygoogle||[]).push({element:i});}"
-    "catch(e){try{(window.adsbygoogle=window.adsbygoogle||[]).push({});}catch(e2){}}};"
+    "try{(window.adsbygoogle=window.adsbygoogle||[]).push({element:i});}catch(e){}"
+    "/* 拦截插件 / loader 没起来：5 秒还没有 data-ad-status 就把格子收起，别留 282px 空盒 */"
+    "setTimeout(function(){if(i.isConnected&&!i.getAttribute(\"data-ad-status\"))s.classList.add(\"is-ga-dead\");},5000);};"
     "if(!(\"IntersectionObserver\"in window)){f();return;}"
     "var w=new IntersectionObserver(function(es){es.forEach(function(x){"
-    "if(x.isIntersecting&&x.boundingClientRect.width>0){w.disconnect();f();}});},{rootMargin:\"200px\"});"
+    "if(!x.isIntersecting||x.boundingClientRect.width<=0)return;"
+    "/* 首页广告格在排进 .page 之前不 push（首排会搬一次，搬完由 buildTrack 再调） */"
+    "if(s.closest(\"[data-track]\")&&!s.closest(\".page\"))return;"
+    "w.disconnect();f();});},{rootMargin:\"200px\"});"
     "w.observe(s);};"
     "(function(){var s=document.currentScript&&document.currentScript.closest(\".ga-slot\");"
     "if(s&&window.__dhGa)window.__dhGa(s);})();"
@@ -2830,7 +2834,9 @@ def _load_home_ads() -> dict[str, list[dict]]:
                 # 2026-12-09 Hark 诊断：首页广告格进的是分区第一页（手机 5 条 / 桌面 8 条）。
                 # position 超过 5 就会落到非当前页（opacity:0 仍占位），广告会在看不见的地方请求。
                 if pos > HOME_AD_PAGE_MAX:
-                    print(f"::warning file=content/settings/home-ads.yml::{cat} 首页广告 position={pos} 超过第一页条数 {HOME_AD_PAGE_MAX}，会落在看不见的翻页页里（请改到 1–{HOME_AD_PAGE_MAX}）", file=sys.stderr)
+                    print(f"首页广告 {cat} 的 position={pos} 超过第一页条数 {HOME_AD_PAGE_MAX}：这样广告格会落在翻页后看不见的页里（也不会 push）。"
+                          f"请把 content/settings/home-ads.yml 里这一条的 position 改到 1–{HOME_AD_PAGE_MAX} 再构建。", file=sys.stderr)
+                    raise SystemExit(1)
                 out[cat].append({"pos": pos, "google": slot})
                 continue
             url = str(ad.get("url") or "").strip()
@@ -7591,12 +7597,10 @@ def gi_filter_parts(lang: str) -> tuple[str, str]:
          '<time class="gd-ix-date" datetime="'+esc(g.i)+'">'+esc(g.d)+'</time></span><h2 class="gd-ix-t">'+esc(g.t)+'</h2>'+
          (g.x?'<span class="gd-ix-x">'+esc(g.x)+'</span>':'')+'<span class="gd-ix-more">'+esc(more)+arr+'</span></a></li>';}});
     flt.innerHTML=h;
-      var tp=document.getElementById('gi-ads');
-      if(tp){{var ad=null;[].forEach.call(tp.content.children,function(a){{var ak=a.getAttribute('data-k');if(!ad&&(!ak||ak===k))ad=a;}});
-        if(ad&&flt.children.length){{if(flt.children.length>=5)flt.insertBefore(ad.cloneNode(true),flt.children[4]);flt.appendChild(ad.cloneNode(true));}}
-        /* 2026-12-09 injectAd：克隆出来的 .ga-box 里没有 ins（模板脚本不会执行），插入后重新登记一次；
-           不然筛选视图里的广告格永远是一个空盒子。 */
-        if(window.__dhGa)[].forEach.call(flt.querySelectorAll('.ga-slot'),window.__dhGa);}}
+      /* 2026-12-09 双路评审 P0：筛选视图原来把模板里的广告格 cloneNode 两次插进列表，
+         而 flt.innerHTML 每次点击都重建——等于每切一次分类就多一次广告请求，克隆出来的脚本
+         又不会执行（永远是空盒子）。审核期不赌这个灰区：筛选视图不再放广告格，
+         静态列表里的 2 个广告格（第 5 位与列表末尾）照旧由页面自己加载。 */
       flt.hidden=false;list.hidden=true;if(pager)pager.hidden=true;cur=k;if(hit)hit.hidden=true;
     }},function(){{
       /* Load failed: keep the page list and the current filter results, revert the chips

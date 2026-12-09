@@ -5600,6 +5600,10 @@ body.gd-ix .dp-wrap > .gd-cta{ padding-bottom: 4px; }
 .ga-slot:has(ins.adsbygoogle[data-ad-status="unfilled"]){ display: none !important; }
 /* 首页搜索关键词时广告格隐藏（仍在 DOM 里，不清空、不搬家） */
 .card.is-sp.is-ga-off{ display: none !important; }
+/* 拦截插件 / AdSense loader 没起来：push 后 5 秒还没有 data-ad-status 的格子收起（JS 加 .is-ga-dead）；
+   完全没 JS 时广告不可能加载，直接不占位（.dp-sp / .gd-sp-box / .cat-sp / cati 卡全部包含）。 */
+.ga-slot.is-ga-dead{ display: none !important; }
+html:not(.js) .ga-slot{ display: none !important; }
 /* 桌面：格子 126px → 282px（300×250 矩形进得来） */
 @media (min-width: 769px){
   .ga-box, .card.ga-slot{ height: 282px; }

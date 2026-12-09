@@ -496,18 +496,22 @@
   function buildTrack(m, visible, paged) {
     var track = m.track;
     if (!track) return;
-    /* 2026-12-08 用户：筛选 / 换排序后广告照出，位置按筛选后第 N 张算（不够放末尾）。
-       搜索关键词时广告格只加 is-ga-off 隐藏（display:none），不从 DOM 里摘掉——摘掉再挂回＝iframe 重载。 */
+    /* 广告格（2026-12-09 双路评审 P0）：
+       1) 位置运行时钉死 min(每页条数, 5)，不会再落到翻页看不到的第 2 页；
+       2) 已 push 过的广告格绝不 append/insert（搬动会让 iframe 重载变空白）；
+       3) 首排时广告格还挂在 .track 上、没有 ins，这一次搬进第 1 页是安全的——__dhGa 在
+          「父节点不是 .page」时不 push，等排好后再由下面的 __dhGa 调用接手。 */
+    var per = paged ? perOf(m) : 0;
     if (m.ads && m.ads.length && visible.length) {
       visible = visible.slice();
       m.ads.forEach(function (ad) {
-        var pos = (parseInt(ad.dataset.spPos, 10) || 3) - 1;
+        var pos = parseInt(ad.dataset.spPos, 10) || 1;
+        pos = Math.min(pos, per || 5, 5) - 1;
         visible.splice(Math.min(pos, visible.length), 0, ad);
         ad.classList.toggle("is-ga-off", !!state.q);
       });
     }
     if (!paged) {
-      /* 跳转卡（热榜）不平铺翻页：一次性铺开，没有广告格 */
       track.textContent = "";
       visible.forEach(function (el) {
         el.classList.remove("is-extra");
@@ -515,26 +519,32 @@
       });
       return;
     }
-    var per = perOf(m);
     var groups = [];
     for (var i = 0; i < visible.length; i += per) groups.push(visible.slice(i, i + per));
     if (!groups.length) groups.push([]);
-    /* 第一页复用广告现在所在的那一页（广告在里面原地不动），没有就新建 */
     var pg0 = adPageInTrack(m);
     if (!pg0) { pg0 = document.createElement("div"); pg0.className = "page"; }
+    /* 第 1 页：先摘掉普通卡片（它们还在 m.items 里），广告格留在原地 */
     Array.prototype.slice.call(pg0.children).forEach(function (el) {
       if (!el.classList.contains("is-sp")) pg0.removeChild(el);
     });
-    var first = groups[0], anchor = null;
+    var first = groups[0];
+    var adEl = null;
     for (var k = 0; k < first.length; k++) {
-      if (first[k].classList.contains("is-sp") && first[k].parentNode === pg0) { anchor = first[k]; break; }
+      if (first[k].classList.contains("is-sp") && first[k].parentNode === pg0) { adEl = first[k]; break; }
     }
-    var cut = anchor ? first.indexOf(anchor) : -1;
-    first.forEach(function (el, idx) {
+    var cut = adEl ? first.indexOf(adEl) : -1;
+    var head = cut < 0 ? first : first.slice(0, cut);
+    var tail = cut < 0 ? [] : first.slice(cut + 1);
+    head.forEach(function (el) {
       el.classList.remove("is-extra");
-      if (el === anchor) return;
-      if (cut > -1 && idx < cut) pg0.insertBefore(el, anchor);
-      else pg0.appendChild(el);
+      if (el.classList.contains("is-sp") && el.querySelector("ins.adsbygoogle")) return; /* 已 push：不搬 */
+      if (adEl) pg0.insertBefore(el, adEl); else pg0.appendChild(el);
+    });
+    tail.forEach(function (el) {
+      el.classList.remove("is-extra");
+      if (el.classList.contains("is-sp") && el.querySelector("ins.adsbygoogle")) return;
+      pg0.appendChild(el);
     });
     var frag = document.createDocumentFragment();
     for (var j = 1; j < groups.length; j++) {
@@ -546,12 +556,14 @@
       });
       frag.appendChild(page);
     }
-    /* 轨道 = [第一页, 其余新页]：广告那一页不摘下再挂回 */
     Array.prototype.slice.call(track.children).forEach(function (el) {
       if (el !== pg0) track.removeChild(el);
     });
     if (pg0.parentNode !== track) track.appendChild(pg0);
     track.appendChild(frag);
+    /* 排好了：这一轮才让广告格开始（首排的格子此前一直被 __dhGa 挡着） */
+    m.el.setAttribute("data-ga-ready", "1");
+    if (m.ads && m.ads.length && window.__dhGa) m.ads.forEach(window.__dhGa);
   }
 
   /* 切到第 idx 页：只改「哪一页可见」，不碰任何滚动位置。
