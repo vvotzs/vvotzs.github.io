@@ -10,7 +10,8 @@ content/guides/<slug>.md，daily-rebuild 工作流随即重建。这里把每篇
     title: 标题（必填）
     description: 摘要，现有文章中文约 65–85 字、英文 1–2 句（搜索结果与卡片摘要都由它来）
     category: ai | cloud | esim | bank | software | crypto
-    date: 2026-12-05（必填；缺了或格式不对构建失败，草稿除外）
+    date: 2026-12-05（必填；缺了或格式不对构建失败，草稿除外。可带时间 2026-12-05T20:42，
+          同一天发多篇时合集页按它排先后，见 _published_at）
     verified: 2026-12-05（可选，「最后核验」；不填等于发布日）
     deal: 关联条目 id（可选；填了就在指南底部挂详情页，详情页也会链回本文）
     draft: false
@@ -545,6 +546,17 @@ def _deal_index_en() -> dict[str, dict]:
     return {str(d.get("id")): d for d in deals if isinstance(d, dict)}
 
 
+def _published_at(meta: dict) -> str:
+    """发布日期里可选的具体时间（HH:MM:SS），没有就返回空串。
+
+    2026-12-09 站长（「新发的怎么靠后了」）：date 只写到天时，合集页同一天的三四篇没法分出
+    先后。Pages CMS 的发布日期打开时间（.pages.yml 的 options.time）后新文章会写成
+    2026-12-09T20:42，这里把时间部分取出来给排序用；老的只写日期的文章返回空串，口径不变。
+    """
+    m = re.match(r"^\d{4}-\d{2}-\d{2}[T ](\d{2}:\d{2})(?::(\d{2}))?", _s(meta.get("date")))
+    return f"{m.group(1)}:{m.group(2) or '00'}" if m else ""
+
+
 def _iso_ok(text: str) -> bool:
     try:
         return bool(re.match(r"^\d{4}-\d{2}-\d{2}$", text)) and date.fromisoformat(text) is not None
@@ -870,6 +882,7 @@ def load_one(path: Path, deals: dict[str, dict]) -> dict | None:
         "cat": cat,
         "icon": cat,
         "published": day,
+        "published_at": _published_at(meta),
         "verified": checked,
         "modified": max(checked, mod) if _iso_ok(mod) else checked,
         "h1": P(title, title_en),

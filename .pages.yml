@@ -70,6 +70,11 @@ content:
         label: 发布日期
         type: date
         required: true
+        # 2026-12-09 合集页同一天按发布时间排先后：带时间后新文章默认填当天当前时间，
+        # 旧文章的旧值（只有日期）照旧能用，见 scripts/md_guides.py 的 _published_at
+        options:
+          time: true
+          format: "yyyy-MM-dd'T'HH:mm"
       - name: verified
         label: 最后核验（重新核对过事实时改成当天；不填等于发布日期）
         type: date

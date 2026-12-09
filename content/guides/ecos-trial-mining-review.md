@@ -6,7 +6,7 @@ category: crypto
 deals:
   - ecos-trial-mining-s21xp-30d
   - ecos-rewards-500thd-500btc
-date: 2026-12-09
+date: 2026-12-09T10:55
 verified: 2026-12-09
 draft: false
 read_note: "ECOS 试挖页与 Rewards 页、法国 AMF 加密资产黑名单页，2026-12-09 读取；THD 换算、赛事奖池与 500BTC 码来自官方页与 ECOS 合作部 2026-11-27 邮件；提现拖延个案来自 2026-12-08 风评扫描引用的公开论坛与评论站。"

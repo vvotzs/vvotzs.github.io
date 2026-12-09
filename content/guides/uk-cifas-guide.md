@@ -3,7 +3,7 @@ title: "英国 CIFAS 是什么：开户被拒、账户被关都要先查它"
 url: uk-cifas-guide
 description: "开户被拒、账户被关先查 CIFAS：免费 DSAR 怎么查、标记最长留 6 年、从上报机构到 CIFAS 复核再到 FOS 的三步申诉，附真实判例。"
 category: bank
-date: 2026-12-09
+date: 2026-12-09T06:13
 verified: 2026-12-09
 draft: false
 read_note: "按 CIFAS 官网的 DSAR、投诉、Protective Registration、NFD、成员名单与公平处理声明页面，FOS 公开决定和 Lloyds 身份证明页整理，2026-12-09 读取；6 年从入库日（上报日）起算，官方未公布逐类年限表。"

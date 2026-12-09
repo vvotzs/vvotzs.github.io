@@ -7451,19 +7451,28 @@ def gd_date_label(iso: str, is_en: bool) -> str:
         return iso
 
 
+def gd_published_at(slug: str) -> str:
+    """指南发布日期里的具体时间（HH:MM:SS）；frontmatter 只写了日期就没有，返回空串。"""
+    return str(GUIDES[slug].get("published_at") or "")
+
+
 def gi_ordered(lang: str) -> list[str]:
-    """合集页的指南顺序：首发日期倒序，同一天后加的在前。
+    """合集页的指南顺序：首发日期倒序，同一天里按发布时间倒序。
 
     2026-12-08 站长（「修」）：同一天里原来是 GUIDE_SLUGS 索引小的在前，当天先写的（DeepSeek
-    缓存）反而压过后面新写的，最新那篇被挤到第三。现在同一天按 GUIDE_SLUGS 索引倒序——md 新文章
-    的读入顺序就是「后加的在后」，倒序即「后加的在前」；原 30 篇本来就是索引倒序，口径不变、
-    历史排序不动。
+    缓存）反而压过后面新写的，最新那篇被挤到第三。那时改成同一天按 GUIDE_SLUGS 索引倒序——
+    md 新文章的读入顺序就是「后加的在后」，倒序即「后加的在前」。
+
+    2026-12-09 站长（截图「新发的怎么靠后了」）：索引序其实是 slug 字母序，当天四篇按字母倒排，
+    最新的 .cd 指南落到第四。现在同一天先比 frontmatter 里 date 带的时间（Pages CMS 打开时间后
+    新文章自带，见 md_guides._published_at），有时间的新稿在前、按时间倒序；没带时间的老文章
+    （以及还是手写指南的日期）排在后面，仍按索引倒序——原 30 篇与历史同日排序不变。
     """
     order = {s: n for n, s in enumerate(GUIDE_SLUGS)}
     md = set(md_guide_slugs(GUIDE_ORDER))  # 不在 GUIDE_ORDER 里的新文章：同日内排在原 30 篇前面
     return sorted(
         (s for s in GUIDE_SLUGS if guide_in(s, lang)),
-        key=lambda s: (gd_published(s), s in md, order[s]),
+        key=lambda s: (gd_published(s), gd_published_at(s), s in md, order[s]),
         reverse=True,
     )
 

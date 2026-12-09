@@ -3,7 +3,7 @@ title: "免费 *.cd 域名能用吗？nic.cd 接口停摆真相、高风险避�
 url: free-cd-subdomain-risks
 description: "想领免费 .cd 域名？先看注册局现状：IANA 记录缺 WHOIS/RDAP、无 DNSSEC，多家注册商停办或只续费，能免费拿到的其实都是别人母域下的三级子域名。"
 category: cloud
-date: 2026-12-09
+date: 2026-12-09T20:42
 verified: 2026-12-09
 draft: false
 lang: both

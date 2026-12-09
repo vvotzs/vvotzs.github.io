@@ -3,7 +3,7 @@ title: "Meta Muse 欧盟版上手指南：先查地区、Connectors 权限与 AI
 url: meta-muse-eu-guide
 description: "Meta Muse 已向欧盟 18 岁以上开放。上手先查可用 Connectors、只读与写入审批、断开后怎么清记忆，再处理 AI 训练开关。"
 category: ai
-date: 2026-12-09
+date: 2026-12-09T16:14
 verified: 2026-12-09
 draft: false
 lang: both
