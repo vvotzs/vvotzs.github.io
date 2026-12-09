@@ -15,14 +15,14 @@ title_en: "Are Free *.cd Subdomains Safe? Registry Outages, Manual Handling & Ri
 description_en: "Free .cd names are third-level domains under someone else's paid .cd. With no WHOIS, no DNSSEC and registrars suspending .cd, here is what it really costs you."
 read_note_en: "IANA's .cd root record (last updated 4 August 2026), the nic.cd registry notice, the .cd pages at Domeny.tv, InterNetX, EuroDNS, Site.eu and Instra, OquMail's 26 November 2026 guide and the Public Suffix List (8 December 2026 version), all read on 9 December 2026; the state of the domestic dealer channel and how long each free-subdomain operator will last are not published and are marked unverified."
 body_en: |
-  People search for a free .cd domain because the two letters look like compact disc, or because they assume it works the way .cf and .tk once did. It never had an official free tier, and the registry behind it still has no public WHOIS, no RDAP and no automatic registration path. This guide goes in the order that matters: which kind of .cd you can actually get, where the registry is stuck, how a stalled parent takes your name down with it, when it is still usable, and what to use instead.
+  People search for a free .cd domain because the two letters look like compact disc, or because they assume it works the way .cf and .tk once did. It has no official free tier, and the registry behind it still has no public WHOIS, no RDAP and no automatic registration path. This guide goes in the order that matters: which kind of .cd you can actually get, where the registry is stuck, how a stalled parent takes your name down with it, when it is still usable, and what to use instead.
 
   ## The short answer: treat *.cd as a throwaway
 
   - **No official free .cd**: .cd is the paid ccTLD of the DR Congo, €50–129 a year at the registrars still selling it; anything free is a third-level name under someone else's paid domain. See Step 1.
   - **The registry only works by hand**: IANA's record carries no WHOIS server and no RDAP, and no DNSSEC; Domeny.tv has stopped .cd and InterNetX renews existing names only. See Step 2.
-  - **One stalled renewal kills the whole tree**: when the parent .cd cannot renew, every free subdomain under it fails at once, and you hold no contract with the registry. See Step 3.
-  - **If it must be free, pick a suffix with a real operator**: a name under wwxx.uk or one of freedns.my's PSL-listed zones can go into your own Cloudflare. See Step 5.
+  - **One stalled renewal kills the whole tree**: When the parent .cd cannot renew, every free subdomain under it fails at once, and you hold no contract with the registry. See Step 3.
+  - **If it must be free, pick a suffix with a real operator**: A name under wwxx.uk or one of freedns.my's PSL-listed zones can go into your own Cloudflare. See Step 5.
 
   ## Step 1: work out which kind of .cd you have
 
@@ -30,8 +30,8 @@ body_en: |
 
   - **A paid .cd (second level)**: yourname.cd, sold through registrars. Site.eu lists €50.19 for the first year and €65.29 a year after; Instra lists $76 to register and $78.49 to renew; EuroDNS lists €129 a year.
   - **A free name under someone else's .cd (third level)**: DNSHE hands out names under cc.cd, bot.cd and l.cd, and freedns.my resells the same parents; ee.cd and zz.cd exist elsewhere. You get name.cc.cd, and the second-level domain stays with them.
-  - **No official free route exists**: nothing in IANA's record or the registry's notice offers a free tier, and no public record of one turned up; the Freenom years gave away .cf, .ga, .gq, .ml and .tk, never .cd.
-  - **The price gap tells the story**: a real .cd costs dozens of euros a year, so a free platform is paying that renewal itself: the day it stops, your name goes with it.
+  - **No official free route exists**: Nothing in IANA's record or the registry's notice offers a free tier, and no public record of one turned up; the Freenom years gave away .cf, .ga, .gq, .ml and .tk, never .cd.
+  - **The price gap tells the story**: A real .cd costs dozens of euros a year, so a free platform is paying that renewal itself: the day it stops, your name goes with it.
 
   ## Step 2: where the registry is stuck
 
@@ -39,10 +39,10 @@ body_en: |
 
   ### The record is missing what you need to check a domain
 
-  - **No WHOIS server and no RDAP base URL**: both fields read "-" in IANA's .cd record, so there is no standard way to look up a registration.
-  - **Insecure delegation**: the zone is delegated without DNSSEC, so a hijacked or misrouted answer cannot be proven wrong by the resolver.
-  - **The manager is still listed as OCPT**: the record was last updated on 4 August 2026 and names the Office Congolais des Postes et Télécommunications, with nic.cd as the website.
-  - **Old and new names sit side by side**: the technical contact is listed with OCPT, the administrative contact with SCPT, its successor; do not read that as two registries arguing.
+  - **No WHOIS server and no RDAP base URL**: Both fields read "-" in IANA's .cd record, so there is no standard way to look up a registration.
+  - **Insecure delegation**: The zone is delegated without DNSSEC, so a hijacked or misrouted answer cannot be proven wrong by the resolver.
+  - **The manager is still listed as OCPT**: The record was last updated on 4 August 2026 and names the Office Congolais des Postes et Télécommunications, with nic.cd as the website.
+  - **Old and new names sit side by side**: The technical contact is listed with OCPT, the administrative contact with SCPT, its successor; do not read that as two registries arguing.
 
   ### The 2017 takeover left only SCPT able to accept registrations
 
@@ -52,8 +52,8 @@ body_en: |
 
   ### What registrars do now
 
-  - **Domeny.tv**: its .cd page still says it is "not possible to process any .cd registrations, renewals or other transactions", with no date for resuming.
-  - **InterNetX**: renews existing names only, at €68.08 a year, and states that new registrations and transfers are not available.
+  - **Domeny.tv**: Its .cd page still says it is "not possible to process any .cd registrations, renewals or other transactions", with no date for resuming.
+  - **InterNetX**: Renews existing names only, at €68.08 a year, and states that new registrations and transfers are not available.
   - **EuroDNS**: still lists .cd at €129 a year for registration and renewal, with an update and trade fee of €17 and a registration delay of 1–3 days.
   - **Site.eu**: €50.19 first year, €65.29 a year after, and restoring an expired .cd costs €274.59.
   - **Instra**: $76 to register on a two-day turnaround, with extra information required.
@@ -65,16 +65,16 @@ body_en: |
 
   1. **Renewal can stall out of your hands**: the parent owner renews through a registry that takes requests by hand; if that fails, every name under the domain stops resolving at once.
   2. **You cannot check or diagnose it**: with no WHOIS or RDAP you cannot see the domain's status, so you cannot tell whether the registry, the registrar or the DNS host is at fault.
-  3. **A PSL listing is not safety**: writing the operator into the Public Suffix List, as DNSHE did for cc.cd, bot.cd and l.cd, buys cookie isolation and certificate quotas, not a renewal.
-  4. **Reputation comes from the neighbourhood**: mail filters and sign-up forms judge the parent domain, and a free suffix that shares it inherits whatever spam arrives next door.
+  3. **A PSL listing is not safety**: Writing the operator into the Public Suffix List, as DNSHE did for cc.cd, bot.cd and l.cd, buys cookie isolation and certificate quotas, not a renewal.
+  4. **Reputation comes from the neighbourhood**: Mail filters and sign-up forms judge the parent domain, and a free suffix that shares it inherits whatever spam arrives next door.
 
   > [!WARNING]
-  > **The cause is management, not the front line**: fighting continues in eastern DR Congo, but the registry sits in Kinshasa, in the west. .cd's international channel breaks because of the 2017 takeover, contract disputes and a manual process; OpenSRS gave political unrest as its own reason for leaving in 2017.
+  > **The cause is management, not the front line**: Fighting continues in eastern DR Congo, but the registry sits in Kinshasa, in the west. .cd's international channel breaks because of the 2017 takeover, contract disputes and a manual process; OpenSRS gave political unrest as its own reason for leaving in 2017.
 
   ## Step 4: when it is still usable
 
-  - **Fine for**: one-off tests, a tunnel back to a lab machine, a demo you will throw away this week, anything whose loss costs you nothing.
-  - **Not for**: a real site, an API endpoint, email on your own domain, or anything meant to build search ranking and trust over months.
+  - **Fine for**: One-off tests, a tunnel back to a lab machine, a demo you will throw away this week, anything whose loss costs you nothing.
+  - **Not for**: A real site, an API endpoint, email on your own domain, or anything meant to build search ranking and trust over months.
 
   ## Step 5: free, but on steadier ground
 
@@ -94,10 +94,10 @@ body_en: |
 
   ## Caveats and open questions
 
-  - **No official free tier on record**: we found no public record of a free .cd registration programme, which is not the same as proving none ever existed.
+  - **No official free tier on record**: We found no public record of a free .cd registration programme, which is not the same as proving none ever existed.
   - **The registry is not offline**: SCPT still runs the registry and deals with registrars by email; what breaks is the international, automated channel, not the whole zone.
-  - **Prices move and exclude VAT**: the four figures are what the pages showed on 9 December 2026, before tax; the renewal price differs from the first year at Instra and Site.eu.
-  - **Free platforms last as long as their owner**: the cc.cd, l.cd and bot.cd zones depend on DNSHE's own renewals, and no operator promises a term.
+  - **Prices move and exclude VAT**: The four figures are what the pages showed on 9 December 2026, before tax; the renewal price differs from the first year at Instra and Site.eu.
+  - **Free platforms last as long as their owner**: The cc.cd, l.cd and bot.cd zones depend on DNSHE's own renewals, and no operator promises a term.
 
   ## Sources
 
@@ -120,7 +120,7 @@ body_en: |
   - [is-a.dev free subdomain: GitHub pull request review](/d/is-a-dev-free-subdomain/)
   - [Free VPS in 2026: only Oracle and Google Cloud](/guides/free-vps-2026/)
 ---
-搜「免费 .cd 域名」的人，大多是被那两个字母吸引：以为是 Compact Disc，或者以为它像当年的 .cf、.tk 一样能白领一个像样的地址。事实是 .cd 从来没有官方免费通道，注册局到今天也没有公开的 WHOIS、没有 RDAP，注册还靠发邮件。这篇按「你领到的是哪一种 .cd → 注册局卡在哪 → 出事怎么砸到你 → 还能不能用 → 换什么更稳」的顺序讲完，再决定要不要领。
+搜「免费 .cd 域名」的人，大多是被那两个字母吸引：以为是 Compact Disc，或者以为它像当年的 .cf、.tk 一样能白领一个像样的地址。事实是 .cd 没有官方免费通道，注册局到今天也没有公开的 WHOIS、没有 RDAP，注册还靠发邮件。这篇按「你领到的是哪一种 .cd → 注册局卡在哪 → 出事怎么砸到你 → 还能不能用 → 换什么更稳」的顺序讲完，再决定要不要领。
 
 ## 先说结论：*.cd 只适合当一次性测试场
 
@@ -131,7 +131,7 @@ body_en: |
 
 ## 第一步：先分清你领到的是哪一种 .cd
 
-在流通的只有两种，而且只有一种是你真正持有的域名。
+市面上流通的只有两种，而且只有一种是你真正持有的域名。
 
 - **付费 .cd（二级）**：yourname.cd，由注册商代销。Site.eu 首年 €50.19、之后 €65.29/年；Instra 注册 $76、续费 $78.49；EuroDNS €129/年。
 - **别人母域下的免费名（三级）**：DNSHE 在 cc.cd、bot.cd、l.cd 下放名字，freedns.my 转售同一批母域，别处还有 ee.cd、zz.cd。你拿到的是 name.cc.cd，二级域在别人手上。
@@ -152,7 +152,7 @@ body_en: |
 ### 2017 年收权之后，只剩 SCPT 能受理
 
 - nic.cd 公告写明：SCPT（前身 OCPT）「is now the only operator authorized to accept registrations and updates for .CD domain names」。
-- 同一份公告取消 CONIC、Webnet Africa、Mikuba 的合同，理由注册局管理存在违规，注册局服务器收回 SCPT 掌控。
+- 同一份公告以「注册局管理存在违规」为由，取消了 CONIC、Webnet Africa、Mikuba 的合同，注册局服务器收回 SCPT 掌控。
 - 公告要求各注册商发邮件申请，重新拿回代理资格——这就是为什么 .cd 到今天还是人工邮件流程，而不是 API。
 
 ### 注册商现在怎么做
