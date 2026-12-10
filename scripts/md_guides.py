@@ -1026,6 +1026,8 @@ def load_one(path: Path, deals: dict[str, dict]) -> dict | None:
         for b in sec["blocks"]:
             if b["t"] == "tool":
                 b["cfg"] = tool_cfg
+    # 日期树目录（2026-12-11）：正文写了 `tool: game-toc` 的指南才挂节点，其余指南产物不变
+    _attach_game_toc(sections, deal_id, extra_deals, deals)
     if deal_id:
         d = deals[deal_id]
         link = {"t": "links", "items": [{
@@ -1141,6 +1143,105 @@ def _collect_ids(node, out: list[str]) -> None:
     elif isinstance(node, list):
         for child in node:
             _collect_ids(child, out)
+
+
+# ---------------------------------------------------------------- 日期树目录（game-toc）
+# 2026-12-11 站长：常驻的「限时免费游戏」枢纽文要有 年 → 月 → 日 三级可折叠目录（像归档树）。
+# Markdown 正文里的裸 HTML（<details>）会被当成普通段落转义，所以正文只写一行 `tool: game-toc`，
+# 节点在这里按条目的 start 日期算好、随块一起交给 build_site 渲染；没有这一行的指南完全不受影响。
+MONTH_EN = ("January", "February", "March", "April", "May", "June",
+            "July", "August", "September", "October", "November", "December")
+
+
+def _today_iso() -> str:
+    """今天（北京 / 新加坡时间，与站点其余日期口径一致）。"""
+    try:
+        from common import today_local  # type: ignore
+        return today_local().isoformat()
+    except Exception:
+        return date.today().isoformat()
+
+
+def _toc_date(deal: dict) -> str:
+    """树里挂哪一天：条目自己的开始日；没写 start 就退回入库日。"""
+    for key in ("added", "start", "last_verified"):
+        raw = _s(deal.get(key))[:10]
+        if _iso_ok(raw):
+            return raw
+    return ""
+
+
+def _toc_short(title: str) -> str:
+    """目录叶子用的短标题：去掉开头的「[地区]」与结尾的「（…止）」活动期限尾，「新更日期」另有一列。"""
+    t = _s(title).strip()
+    t = re.sub(r"^[\[【][^\]】]{1,12}[\]】]\s*", "", t)
+    t = re.sub(r"\s*[（(][^（()）]{0,24}(止|ends?)[）)]\s*$", "", t, flags=re.I)
+    return t or _s(title)
+
+
+def _game_toc_nodes(ids: list[str], deals: dict[str, dict], today: str) -> list[dict]:
+    """按日期分组的目录树：年 → 月 → 日 → 条目（新在前；同一天保持正文顺序）。
+
+    叶子只带数据，标题中英都取条目的（英文标题缺失时退回中文，与站内其它卡片同口径）。
+    """
+    en_index = _deal_index_en()
+    years: dict[str, dict] = {}
+    for did in dict.fromkeys(ids):
+        d = deals.get(did)
+        if not d:
+            continue
+        day = _toc_date(d)
+        if not day:
+            continue
+        y, m, dd = day[:4], day[5:7], day[8:10]
+        end = _s(d.get("end"))[:10]
+        node = {
+            "id": did,
+            "title": (_toc_short(d.get("title") or did),
+                      _toc_short((en_index.get(did) or {}).get("title")
+                                 or (en_index.get(did) or {}).get("title_en")
+                                 or d.get("title") or did)),
+            "ended": bool(_iso_ok(end) and end < today),
+        }
+        mo = years.setdefault(y, {"key": y, "label": (f"{y} 年", y), "months": {}})["months"]
+        md_ = mo.setdefault(m, {"key": f"{y}-{m}",
+                                "label": (f"{int(m)} 月", MONTH_EN[int(m) - 1]), "days": {}})["days"]
+        dd_ = md_.setdefault(dd, {"key": day,
+                                  "label": (f"{int(m)} 月 {int(dd)} 日",
+                                            f"{int(dd)} {MONTH_EN[int(m) - 1]}"), "items": []})
+        if not any(it["id"] == did for it in dd_["items"]):
+            dd_["items"].append(node)
+
+    def count(node: dict) -> int:
+        if "items" in node:
+            return len(node["items"])
+        return sum(count(x) for x in (node.get("days") or node.get("months") or {}).values())
+
+    out = []
+    for y in sorted(years, reverse=True):
+        ynode = years[y]
+        ynode["n"] = count(ynode)
+        ynode["months"] = [ynode["months"][m] for m in sorted(ynode["months"], reverse=True)]
+        for mno in ynode["months"]:
+            mno["n"] = count(mno)
+            mno["days"] = [mno["days"][d] for d in sorted(mno["days"], reverse=True)]
+        out.append(ynode)
+    return out
+
+
+def _attach_game_toc(sections: list[dict], deal_id: str, extra_deals: list[str],
+                     deals: dict[str, dict]) -> None:
+    """正文有 `tool: game-toc` 就给它算一份日期树；条目取正文里链到的（按出现顺序）+ frontmatter 的。"""
+    blocks = [b for sec in sections for b in sec["blocks"] if b.get("t") == "tool"
+              and b.get("tool") == "game-toc"]
+    if not blocks:
+        return
+    ids: list[str] = []
+    _collect_ids([b for sec in sections for b in sec["blocks"]], ids)
+    order = [x for x in ([deal_id] + list(extra_deals)) if x] + [x for x in dict.fromkeys(ids)]
+    nodes = _game_toc_nodes(order, deals, _today_iso())
+    for b in blocks:
+        b["nodes"] = nodes
 
 
 def _add_related(sections: list[dict], items: list[dict], P) -> None:

@@ -8208,6 +8208,83 @@ GD_TOC_JS = (
 )
 
 
+# ---------------------------------------------- 日期树目录（tool: game-toc，2026-12-11）
+# 站长要求：常驻的「限时免费游戏」枢纽文要一个 年 → 月 → 日 三级可折叠目录（像归档树）。
+# Markdown 正文不认识裸 <details>，所以正文只写一行 `tool: game-toc`，节点由 md_guides 按条目 start 日期算好；
+# 样式用 .gtc- 前缀随页面内联（照 /links/ 友链页先例），全站 style.min.css / detail.min.css 一个字不动。
+# 无 JS、无动画：折叠靠原生 <details>。CSS 里不能写中文（英文页的中文兜底扫描会把 <style> 内容当可见文字）。
+GAMETOC_CSS = """<style>
+.gtc{margin:6px 0 10px;font:var(--font);}
+.gtc details{margin:0;border:0;}
+.gtc ul{list-style:none;margin:2px 0 8px;padding:0 0 0 18px;}
+.gtc li{margin:0;padding:5px 0;font-size:14px;line-height:1.55;color:var(--ink-2);}
+.gtc a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line-2);}
+.gtc a:hover{color:var(--accent-strong);border-bottom-color:var(--tan-mid);}
+.gtc>details>summary{font-size:15.5px;}
+.gtc details details>summary{font-size:14.5px;font-weight:600;color:var(--ink-2);}
+.gtc details details details>summary{font-size:13.5px;font-weight:600;color:var(--ink-3);}
+.gtc summary{display:flex;align-items:center;gap:8px;padding:8px 0;cursor:pointer;list-style:none;color:var(--ink);}
+.gtc summary::-webkit-details-marker{display:none;}
+.gtc summary::before{content:"";flex:0 0 auto;width:7px;height:7px;margin-right:2px;border-right:1.6px solid var(--ink-4);border-bottom:1.6px solid var(--ink-4);transform:rotate(-45deg);}
+.gtc details[open]>summary::before{transform:rotate(45deg);}
+.gtc-n{font:600 11px/1.6 var(--mono);color:var(--ink-4);background:var(--bg-deep);border-radius:999px;padding:1px 7px;}
+.gtc-e{font-size:11px;color:var(--ink-4);background:var(--bg-deep);border-radius:999px;padding:1px 7px;margin-left:7px;white-space:nowrap;}
+.gtc details details{margin-left:9px;padding-left:12px;border-left:1px solid var(--line-2);}
+@media (max-width:768px){.gtc li{font-size:13.5px;} .gtc summary{padding:9px 0;}}
+</style>"""
+
+
+def game_toc_html(nodes: list, is_en: bool, lang: str) -> str:
+    """日期树：年（默认展开最新一年）→ 月 → 日 → 条目链接；过期条目带 Ended 小标。"""
+    if not nodes:
+        return ""
+
+    def lab(node: dict) -> str:
+        return e(node["label"][1 if is_en else 0])
+
+    def chip(n: int) -> str:
+        return f'<span class="gtc-n">{n}</span>' if n else ""
+
+    def leaf(it: dict) -> str:
+        did = str(it.get("id") or "")
+        if did and _deal_paused(did, is_en):
+            return ""
+        title = e(it["title"][1 if is_en else 0])
+        href = f'/{e(deal_path(did, lang))}' if did else ""
+        end = ('<span class="gtc-e">' + ("Ended" if is_en else "已结束") + "</span>") if it.get("ended") else ""
+        name = f'<a href="{href}">{title}</a>' if href else title
+        return f'<li>{name}{end}</li>'
+
+    def day(node: dict) -> str:
+        items = [leaf(it) for it in node["items"]]
+        items = [x for x in items if x]
+        if not items:
+            return ""
+        return (f'<details class="gtc-d"><summary>{lab(node)}{chip(len(items))}</summary>'
+                f'<ul>{"".join(items)}</ul></details>')
+
+    def month(node: dict) -> str:
+        days = [day(d) for d in node["days"]]
+        days = [x for x in days if x]
+        if not days:
+            return ""
+        return (f'<details class="gtc-m"><summary>{lab(node)}{chip(node.get("n") or 0)}</summary>'
+                f'{"".join(days)}</details>')
+
+    years = []
+    for i, node in enumerate(nodes):
+        months = [month(m) for m in node["months"]]
+        months = [x for x in months if x]
+        if not months:
+            continue
+        years.append(f'<details class="gtc-y"{" open" if i == 0 else ""}>'
+                     f'<summary>{lab(node)}{chip(node.get("n") or 0)}</summary>{"".join(months)}</details>')
+    if not years:
+        return ""
+    aria = "Free games by date" if is_en else "按日期浏览的免费游戏"
+    return f'<nav class="gtc" aria-label="{aria}">{"".join(years)}</nav>'
+
+
 def gd_toc_html(aria: str, jump_items: list, is_en: bool) -> str:
     """「本文目录」：<details>，手机默认收起（summary 写节数），桌面由紧随其后的脚本展开。
 
@@ -8338,6 +8415,8 @@ def _gd_block_html(block: dict, is_en: bool, lang: str, need_deal) -> str:
         # 参数来自该指南 frontmatter（批量上限、网格列数、三色、默认底注），缺省／非法值已回退。
         if block.get("tool") == "esim-qr":
             return esim_qr_html(lang, block.get("cfg") or {}, compact=False)
+        if block.get("tool") == "game-toc":
+            return game_toc_html(block.get("nodes") or [], is_en, lang)
         return ""
     if t == "chat":
         # 客服对话（2026-12-08 站长）：一轮一块，说话人 + 原文一行，译文独立一行，轮间留白。
@@ -9283,6 +9362,9 @@ def render_prose_guide_page(guide: dict, deals_by_id: dict, en_map: dict, today,
     # 工具型指南（正文里有 `tool: esim-qr`）：多带一份工具样式与脚本，
     # 结构化数据除了 Article 还要 FAQPage + WebApplication（2026-12-08 站长要求做满 SEO）。
     has_tool = any(b["t"] == "tool" for sec in guide["sections"] for b in sec["blocks"])
+    # 日期树（tool: game-toc）：样式只在这一页的 <head> 出一次，正文里不重复内联（2026-12-11）
+    has_game_toc = any(b["t"] == "tool" and b.get("tool") == "game-toc"
+                       for sec in guide["sections"] for b in sec["blocks"])
     site_name = "Deal Hunter" if is_en else "羊毛情报局"
     home = "/en/" if is_en else "/"
     canon = guide_url(slug, lang)
@@ -9621,6 +9703,7 @@ def render_prose_guide_page(guide: dict, deals_by_id: dict, en_map: dict, today,
 <link rel="stylesheet" href="/assets/css/detail.min.css?v={asset_ver('assets/css/detail.min.css')}">
 {consent_css_link()}
 {esimqr_head() if has_tool else ""}
+{GAMETOC_CSS if has_game_toc else ""}
 {gd_toc_head()}
 
 <script type="application/ld+json">
