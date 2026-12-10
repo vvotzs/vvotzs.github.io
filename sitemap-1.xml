@@ -236,6 +236,24 @@
     <priority>0.4</priority>
   </url>
   <url>
+    <loc>https://bricksub.com/guides/meta-muse-mail-guide/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/guides/meta-muse-mail-guide/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/guides/meta-muse-mail-guide/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/en/guides/meta-muse-mail-guide/"/>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bricksub.com/en/guides/meta-muse-mail-guide/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/guides/meta-muse-mail-guide/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/guides/meta-muse-mail-guide/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/en/guides/meta-muse-mail-guide/"/>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://bricksub.com/guides/aws-free-tier-extra-100-credits/</loc>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/guides/aws-free-tier-extra-100-credits/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/guides/aws-free-tier-extra-100-credits/"/>
@@ -4029,24 +4047,6 @@
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/worldremit-quidco-uk-cashback/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/worldremit-quidco-uk-cashback/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/en/d/worldremit-quidco-uk-cashback/"/>
-    <lastmod>2026-11-19</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://bricksub.com/d/lemfi-uk-referral-50/</loc>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/lemfi-uk-referral-50/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/lemfi-uk-referral-50/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/en/d/lemfi-uk-referral-50/"/>
-    <lastmod>2026-11-19</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://bricksub.com/en/d/lemfi-uk-referral-50/</loc>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/lemfi-uk-referral-50/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/lemfi-uk-referral-50/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/en/d/lemfi-uk-referral-50/"/>
     <lastmod>2026-11-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
