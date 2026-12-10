@@ -4970,14 +4970,14 @@ def render_links_page(lang: str, today) -> str:
         <p class="fl-cnt">{e(count_line)}</p>
       </div>
       <img class="fl-logo" src="/assets/links/bricksub-logo.webp" alt="{e(site_name)}"
-           width="240" height="57" decoding="async">
+           width="240" height="62" decoding="async">
     </header>
 
     <h2 class="fl-h2">{e(page["list_h"])}</h2>
     <div class="fl-grid">
 {cards}
 <a class="fl-card is-empty" href="#apply">
-<img class="fl-sheep-s" src="/assets/links/sheep.webp" alt="" width="40" height="42" loading="lazy" decoding="async">
+<img class="fl-sheep-s" src="/assets/links/sheep.webp" alt="" width="40" height="33" loading="lazy" decoding="async">
 <span class="fl-tx"><span class="fl-n">{e(empty_name)}</span><span class="fl-d">{e(empty_desc)}</span></span></a>
     </div>
 
@@ -5007,7 +5007,7 @@ def render_links_page(lang: str, today) -> str:
            ③ 不在 <form> 里——安卓 Chrome 的 Autofill 启发式看到 <form> 加这样的框就会填，
            ④ 带密码管理器的四个豁免属性。id 仍是 fl-hp，表单 JS 照旧读它。 -->
       <div class="fl-hp" aria-hidden="true"><textarea id="fl-hp" rows="1" tabindex="-1" autocomplete="off" spellcheck="false" data-lpignore="true" data-1p-ignore data-bwignore data-form-type="other"></textarea></div>
-      <img class="fl-peek" src="/assets/links/sheep.webp" alt="" width="150" height="157" loading="lazy" decoding="async">
+      <img class="fl-peek" src="/assets/links/sheep.webp" alt="" width="150" height="122" loading="lazy" decoding="async">
     </section>
   </div>
 </main>
