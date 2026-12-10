@@ -4,17 +4,17 @@ url: meta-muse-eu-guide
 description: "Meta Muse 已向欧盟 18 岁以上开放。上手先查可用 Connectors、只读与写入审批、断开后怎么清记忆，再处理 AI 训练开关。"
 category: ai
 date: 2026-12-09T16:14
-verified: 2026-12-09
+verified: 2026-12-10
 draft: false
 lang: both
 deal: meta-muse-referral-1b-tokens
 related_guides:
   - google-ai-region-not-available
   - reset-gemini-app-history
-read_note: "Meta 欧盟公告、帮助中心 Connectors／审批／数据管理／订阅／电话／浏览器／Confidential VM 七页，trivago 新闻稿、扎克伯格 2026-09-08 帖、TNW 与 PPC Land 报道，2026-12-09 逐页读取；欧元价格、欧盟逐国 Connector 名单与欧盟训练开关现状官方没写明，标待核实。"
+read_note: "Meta 欧盟公告、帮助中心 Connectors／审批／数据管理／订阅／电话／浏览器／Confidential VM 七页，trivago 新闻稿、扎克伯格 2026-09-08 帖、TNW 与 PPC Land 报道，2026-12-09 逐页读取，2026-12-10 补核港台韩纽开通与上架、港版与新西兰 App 内价、「约 34 个市场」的报道口径（与逐项加总不符，仅作参考）；欧元价格、欧盟逐国 Connector 名单与欧盟训练开关现状官方没写明，标待核实。"
 title_en: "Meta Muse EU Onboarding Guide: Check Region, Connectors, Approvals & Privacy (2026)"
 description_en: "Meta Muse is live in the EU for adults 18+. Check Connectors, set read-only or always-ask approvals, see what disconnecting leaves, and handle AI training."
-read_note_en: "Meta's EU announcement; seven help-centre pages (Connectors, approvals, data management, subscriptions, phone calls, the browser, Confidential VM); trivago's release; Zuckerberg's 8 September 2026 post; TNW and PPC Land, all read on 9 December 2026; euro pricing, the per-country EU Connector list and the current EU training default are not published and are marked unverified."
+read_note_en: "Meta's EU announcement; seven help-centre pages (Connectors, approvals, data management, subscriptions, phone calls, the browser, Confidential VM); trivago's release; Zuckerberg's 8 September 2026 post; TNW and PPC Land, all read on 9 December 2026; Hong Kong, Taiwan, Korea and New Zealand launch, Hong Kong and New Zealand in-app prices and the 'about 34 markets' news figure (which does not add up against the list) were checked on 10 December 2026; euro pricing, the per-country EU Connector list and the current EU training default are not published and are marked unverified."
 body_en: |
   Meta's personal AI agent Muse opened to adults in the European Union on 7 December 2026, about two weeks after the UK. It can send email, book travel, fill in forms and chase refunds, and it stops to ask before important actions such as paying. This guide goes in the order you need it: who can use it, how to get in, what it costs, what you are authorising, and how to take it back. If you only want referral tokens, our Meta Muse invite entry covers redeeming a code; this page is about the EU launch, permissions and privacy.
 
@@ -24,6 +24,18 @@ body_en: |
   - **Where**: iOS, Android and muse.ai are the published entries. Meta also invites you to chat with Muse in WhatsApp, but its availability line lists only those three, so go by what your account shows.
   - **What it costs**: a free tier with a weekly limit, then Power at $20 a month and Maximum at $100 a month on Meta's page. No euro price is published, so the in-app subscription page is the one to check.
   - **What it does**: email, travel, forms and refunds. Tasks run on a cloud virtual machine and keep going after you close the app, and important actions wait for your approval.
+
+  ## Region check: where Muse works today
+
+  Muse has opened market by market and Meta has never published a country list, so this is assembled from launch announcements, App Store listing dates and whether muse.ai shows a sign-up form.
+
+  - **US**: launched 8 September 2026 and open since.
+  - **UK, Canada, Japan, Singapore, Mexico, Australia**: opened between 18 September and 24 November.
+  - **Brazil**: opened 3 December.
+  - **EU 27**: opened 7 December — the launch this guide covers.
+  - **Hong Kong, Taiwan, Korea, New Zealand**: launched on 10 December (App Store listing on 9 December).
+  - **Total**: Meta publishes no list; an unwire report on 10 December says about 34 countries and regions (the US, the UK, Japan and the whole EU), but the list above adds up to about 39, so treat 34 as indicative only.
+  - **Mainland China**: not open and not a live market; registering from outside a live market breaks Meta's terms and risks a ban or age verification.
 
   ## Getting in: iOS, Android, muse.ai and WhatsApp
 
@@ -60,6 +72,8 @@ body_en: |
   Those call allowances are for US subscribers; EU accounts cannot make calls at all.
 
   Prices are in dollars. Meta says benefits and availability vary by region, so the euro price with tax and the actual allowance are whatever the subscription page in your app shows.
+
+  Every app shows a local price instead: the Hong Kong app lists Power at HK$158 a month and Maximum at HK$788 (the web store HK$128 and HK$628), and the New Zealand upgrade page shows $39 and $199 without naming the currency. The dollar figures above are the prices on Meta's own page, not a worldwide price.
 
   > [!NOTE]
   > **Extra tokens do not expire**: when the weekly allowance runs out you can wait for the refresh, upgrade, or buy additional tokens; Meta says separately bought tokens never expire.
@@ -178,7 +192,7 @@ body_en: |
 
   - **The EU Connector list**: Meta names Instagram only, and Trivago says it is one launch partner, covering 7 million accommodations. No per-country list and no named local partners, so go by the list in your app.
   - **Euro prices and the free allowance**: Meta publishes dollar prices for Power and Maximum and no free-tier number. Zuckerberg's roughly 100 million tokens a week was the September US launch figure, not an EU promise. Check the in-app subscription page for the euro price including tax.
-  - **The invite offer may not cover the EU**: Meta has not published which markets its referral programme covers; our entry records the US, Canada, Japan, Singapore, Mexico and Australia, so check eligibility first.
+  - **The invite offer is not published per market**: Meta has not said which markets its referral programme covers and gives no country list; our entry records the US, Canada, Japan, Singapore, Mexico, Australia, the UK, Brazil, the EU, Hong Kong, Taiwan, Korea and New Zealand from each market's launch date, so check eligibility first and go by whether muse.ai shows a sign-up form.
   - **Phone calls are US-only**: the help page limits calls to US businesses and US subscribers; an EU account cannot use the feature.
   - **It still makes mistakes**: Meta puts the duty to supervise on you. Review payments and emails yourself, and do not read "asks by default" as "cannot go wrong".
 
@@ -197,6 +211,11 @@ body_en: |
   - [TNW: Meta's Muse AI agent launches across the EU](https://thenextweb.com/news/meta-muse-ai-agent-eu-launch): the 7 December launch, two weeks after the UK, no EU partners named.
   - [PPC Land: Meta's Muse reaches the EU with no named partners](https://ppc.land/metas-muse-reaches-the-eu-with-no-named-partners-after-15-in-the-uk/): the EU post's exact wording against the UK and Australian launches.
   - [trivago: hotel price comparison in Muse](https://company.trivago.com/trivago-brings-comprehensive-hotel-price-comparison-to-muse-from-meta/): launch partner, 7 million accommodations, live in France, Germany and Spain.
+  - [Meta Muse launches in Korea (Korean newsroom post)](https://about.fb.com/ko/news/2026/12/meta-muse-launch-in-korea/): live in Korea from 10 December 2026, with the first local partners named.
+  - [Meta's @muse post on Hong Kong](https://www.threads.com/@muse/post/DgvrGTokV3j/) and [unwire's Hong Kong report](https://unwire.hk/2026/12/10/muse-hong-kong-launch/ai/): launched 10 December (App Store listing 9 December); Hong Kong app prices (HK$158 and HK$788 a month in the app, HK$128 and HK$628 on the web).
+  - [unwire's interview with Meta Greater China vice-president Jayne Leung](https://unwire.hk/2026/12/10/meta-jayne-leung-interview/ai/): the article's own narration says Muse covers about 34 countries and regions; it is not her quote and does not add up against the list above (about 39), so it is indicative only.
+  - [sulat: Muse in New Zealand, tested](https://news.sulat.com/2026/12/10/muse-new-zealand/): the upgrade page shows $39 and $199 with no currency named.
+  - [Meta's @meta.ai reply on Threads](https://www.threads.com/@meta.ai/post/DdlBgheAHla/) and [a Japanese account that hit the cap](https://cg-method.com/ai/muse-invite-code/): a code is capped at 30 redemptions, 30 billion tokens, reached on 8 December 2026.
 ---
 Meta 的个人 AI 代理 Muse 在 2026 年 12 月 7 日向欧盟 18 岁以上用户开放，比英国晚约两周。它能替你发邮件、订行程、填表、追退款，付款这类重要动作会先停下来问你。这篇按「谁能用、怎么开、多少钱、授权给谁、怎么收回来」的顺序讲。只想领邀请额度的话，站内那条 Meta Muse 邀请码条目专讲兑换；这篇只讲欧盟版的入口、权限与隐私。
 
@@ -206,6 +225,18 @@ Meta 的个人 AI 代理 Muse 在 2026 年 12 月 7 日向欧盟 18 岁以上用
 - **在哪用**：iOS、Android、网页 muse.ai 是确定入口；官方也邀请你在 WhatsApp 里聊，但可用性那句只列了这三端，以你账号看到的为准。
 - **收不收费**：免费档有每周额度，付费是 Power $20/月、Maximum $100/月（官方标价）；欧元含税价没公布，以 App 内订阅页为准。
 - **拿它做什么**：发邮件、订行程、填表、追退款；任务在云端虚拟机上跑，关掉 App 也继续，付款等重要动作默认要你批准。
+
+## 地区速查：现在哪些地方能用
+
+Muse 是逐个市场开的，官方从没给过逐国名单，下面这份是拿官方公告、App Store 上架时间和 muse.ai 是否出现注册表单对出来的。
+
+- **美国**：9 月 8 日首发，一直可用。
+- **英国、加拿大、日本、新加坡、墨西哥、澳大利亚**：9 月 18 日到 11 月 24 日之间陆续开通。
+- **巴西**：12 月 3 日开通。
+- **欧盟 27 国**：12 月 7 日开通，就是这篇讲的这一批。
+- **香港、台湾、韩国、新西兰**：12 月 10 日开通（App Store 12 月 9 日上架）。
+- **总数**：官方不公布名单；unwire 12 月 10 日报道称约 34 个国家和地区（美国、英国、日本和整个欧盟），但按上面清单逐项加总约 39 个，两个数对不上，34 只作参考。
+- **中国大陆**：未开放，不在可注册市场内；跨区注册违反 Meta 条款，有封号与年龄验证风险。
 
 ## 怎么进去：iOS、Android、muse.ai 与 WhatsApp
 
@@ -242,6 +273,8 @@ Meta 的个人 AI 代理 Muse 在 2026 年 12 月 7 日向欧盟 18 岁以上用
 这两个电话数是美国订阅者的额度；欧盟账号根本不能用电话代打。
 
 价格是美元标价。官方说各地区的档位与权益可能不同，欧元含税价和实际额度以你 App 里的订阅页为准。
+
+各地 App 里显示的是当地货币价：香港 App 内 Power HK$158/月、Maximum HK$788/月（网页版 HK$128、HK$628），新西兰 App 内显示 $39、$199（没标货币）。上面列出的美元价是官方页面上的标价，不是全球统一价。
 
 > [!NOTE]
 > **加购 tokens 不过期**：每周额度用完，可以等刷新、升级，或单独买 tokens；官方说单独买的 tokens 不会过期。
@@ -360,7 +393,7 @@ Settings → Connectors。断开后停止交换数据，可此前用过的信息
 
 - **欧盟 Connector 名单**：官方只点名 Instagram，邮箱与日历按类别提到；Trivago 新闻稿说自己是首发伙伴之一，覆盖 700 万+住宿。27 国逐国清单没公布，本地伙伴也没点名，以 App 里实际列表为准。
 - **欧元价格与免费额度**：官方只公布美元标价的 Power $20、Maximum $100 和每周额度，免费档没给数字。扎克伯格的约 1 亿/周是 9 月美国发布时的说法，不是欧盟承诺；欧元含税价看 App 内订阅页。
-- **邀请码活动适用地区没公布**：官方没写推荐活动覆盖哪些市场；站内那条 10 亿 tokens 邀请码按美、加、日、新、墨、澳记录，兑换前先看资格。
+- **邀请码活动适用地区没公布**：官方没写推荐活动覆盖哪些市场，也没有逐国名单；站内那条 10 亿 tokens 邀请码按美、加、日、新、墨、澳、英、巴西、欧盟、港台韩纽（各自开放日起）记录，兑换前先看资格，并以 muse.ai 是否显示注册表单为准。
 - **电话代打只限美国**：帮助页写明只能打美国商家、只对美国订阅用户开放；欧盟账号用不到。
 - **它仍会犯错**：官方把监督责任放在你身上；付款、发信前自己复核，别把「默认要批准」当成不会出错。
 
@@ -379,3 +412,8 @@ Settings → Connectors。断开后停止交换数据，可此前用过的信息
 - [TNW: Meta's Muse AI agent launches across the EU](https://thenextweb.com/news/meta-muse-ai-agent-eu-launch)：12-07 上线、比英国晚两周、欧盟伙伴未点名。
 - [PPC Land: Meta's Muse reaches the EU with no named partners](https://ppc.land/metas-muse-reaches-the-eu-with-no-named-partners-after-15-in-the-uk/)：欧盟公告原文与英澳两地的逐项对照。
 - [trivago: hotel price comparison in Muse](https://company.trivago.com/trivago-brings-comprehensive-hotel-price-comparison-to-muse-from-meta/)：首发伙伴、700 万+住宿、已在法德西上线。
+- [Meta Muse 登陆韩国（官方韩文新闻稿）](https://about.fb.com/ko/news/2026/12/meta-muse-launch-in-korea/)：2026-12-10 起在韩国上线，首批本地伙伴点名。
+- [Meta 官方 @muse 的香港帖](https://www.threads.com/@muse/post/DgvrGTokV3j/) 与 [unwire 香港报道](https://unwire.hk/2026/12/10/muse-hong-kong-launch/ai/)：12-10 开通（App Store 12-09 上架）；港版 App 内价每月 HK$158、HK$788（网页 HK$128、HK$628）。
+- [unwire 专访 Meta 大中华区副总裁梁幼莓](https://unwire.hk/2026/12/10/meta-jayne-leung-interview/ai/)：文中一句「涵盖美国、英国、日本及整个欧盟等 34 个国家和地区」是记者叙述，不是受访者原话，且与上面逐项加总（约 39 个）对不上，只作参考。
+- [sulat：新西兰实测](https://news.sulat.com/2026/12/10/muse-new-zealand/)：升级页显示 $39、$199，未标货币。
+- [Meta @meta.ai 的 Threads 回复](https://www.threads.com/@meta.ai/post/DdlBgheAHla/) 与 [日本账号实测](https://cg-method.com/ai/muse-invite-code/)：每个邀请码上限 30 次、共 300 亿 tokens，2026-12-08 达到上限。
