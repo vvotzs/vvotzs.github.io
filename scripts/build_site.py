@@ -733,10 +733,10 @@ ZH_DESC = (
     "全球优惠与免费资源情报平台，持续收录并人工核验免费 AI Token、Crypto 空投、海外银行开户奖励、"
     "跨境汇款优惠、免费 VPS 和 eSIM 流量。提供参与条件、适用地区、领取步骤、官方来源与截止时间。"
 )
-EN_TITLE = "BrickSub – Free AI Credits, eSIM Trials & Bank Bonuses"
+EN_TITLE = "Deal Hunter · Free AI Credits, VPS, eSIM & Bank Bonuses"
 EN_DESC = (
-    "Hand-checked free deals that still work: free AI credits, eSIM trial data, VPS and bank "
-    "bonuses, each with cost, region and deadline."
+    "Deal Hunter: hand-checked global deals — free AI credits, VPS and cloud, eSIM data, cashback and "
+    "bank bonuses, each with value, requirements and deadline."
 )
 EN_OG_DESC = (
     "AI tools and credits, crypto airdrops and points, bank and remittance bonuses, VPS and cloud credits, "
@@ -3940,14 +3940,7 @@ def render_deal_page(deal: dict, en: dict, lang: str, today, en_map: dict, relat
   </div>
 </main>
 
-<footer>
-  <div class="shell foot-line">
-    <span class="foot-brand">{ui('foot_brand', y=today.year)}</span>
-    <span class="foot-up">{ui('f_last_verified')} {e(deal.get('last_verified') or added_day(deal, today))}</span>
-    {legal_footer(lang)}
-    {icp_footer()}
-  </div>
-</footer>
+{site_footer(lang, today.year)}
 
 {DP_FAV_JS}
 {consent_js()}
@@ -4446,6 +4439,84 @@ def icp_footer() -> str:
     )
 
 
+# ---------------------------------------------------------------- 新页脚（2026-12-10）
+# 站长定稿：深棕波浪带 + 墨镜羊 + bricksub.com 字标的成品图（footer-art-d/m.webp），
+# 文字只有他口述的那几行：品牌行 / 法务行 / 萌ICP备备案号。旧页脚那行「更新 YYYY-MM-DD HH:MM」
+# 按他 2026-12-10 11:15 的话删掉（详情页的「最后核实」在卡片 dp-meta 里仍在，不丢信息）。
+# 三张成品图：d 圆角底（≥1100 叠图，底边就是页面最底，保留参考图的卡片感）；
+# d-flat 平底（760–1099「图 + 同色底」，底边拉平才好和下面的同色块接缝）；
+# m 平底（≤759 手机）。三张都从站长选定的 140232 参考图裁出，羊头顶完整圆蓬。
+FOOT_ART_D = ("assets/footer-art-d.webp", 1444, 296)
+FOOT_ART_DF = ("assets/footer-art-d-flat.webp", 1444, 285)
+FOOT_ART_M = ("assets/footer-art-m.webp", 539, 259)
+
+
+def _footer_body(lang: str, y: int) -> str:
+    """页脚里那三行文字（品牌 / 法务 / 备案号）；404 页的英文页脚直接换这一段。"""
+    is_en = lang == "en"
+    i = 1 if is_en else 0
+    brand = U["foot_brand"][i].format(y=y)
+    sep = '<span class="bsfoot-sep" aria-hidden="true">·</span>'
+    links = sep.join(
+        f'<a href="/{e(legal_path(kind, lang))}">{e(U[key][i])}</a>'
+        for kind, key in LEGAL_LINKS
+    )
+    cookie = (
+        f'<button class="bsfoot-cookie" type="button" data-consent-open '
+        f'aria-label="{e(U["cookie_settings_aria"][i])}">{e(U["cookie_settings"][i])}</button>'
+        if CONSENT_REQUIRED == "1" else ""
+    )
+    tail = (sep + cookie if cookie else "") + sep + (
+        f'<a href="/{e(legal_path("links", lang))}">{e(U["links_nav"][i])}</a>'
+    )
+    # 萌ICP备备案号中英都留（站长 2026-12-10 复述：线上英文页脚本来就有，他早先说过「留着」，
+    # 这次的 dictation 也没让删——没让删就不删）。
+    icp = (
+        f'\n      <span class="bsfoot-icp"><a href="{e(ICP_BEIAN_HREF)}" target="_blank" '
+        f'rel="noopener noreferrer">{e(ICP_BEIAN_TEXT)}</a></span>'
+    )
+    return (
+        f'      <span class="bsfoot-brand">{e(brand)}</span>\n'
+        f'      <span class="bsfoot-legal" aria-label="{e(U["legal_nav_aria"][i])}">{links}{tail}</span>'
+        + icp
+    )
+
+
+def site_footer(lang: str, y: int, nf_pairs: bool = False) -> str:
+    """全站统一的页脚（首页 / 分类 / 详情 / 合规 / 指南 / 归档 / 404 共用）。
+
+    nf_pairs=True 只给 404 用：给图片链接挂 data-en-href / data-en-aria，页面末尾那段
+    极短脚本在 /en/ 下会把 href 换成 /en/、aria 换成英文（Hark 2026-12-10 评审点名要补）。
+    """
+    is_en = lang == "en"
+    home = "/en/" if is_en else "/"
+    d_path, d_w, d_h = FOOT_ART_D
+    df_path, df_w, df_h = FOOT_ART_DF
+    m_path, m_w, m_h = FOOT_ART_M
+    art_alt = "bricksub.com"
+    art_aria = "bricksub.com home" if is_en else "bricksub.com 首页"
+    nf_attr = ' data-en-href="/en/" data-en-aria="bricksub.com home"' if nf_pairs else ""
+    return (
+        '<footer class="bsfoot">\n'
+        '  <div class="bsfoot-in">\n'
+        f'    <a class="bsfoot-art" href="{home}" aria-label="{e(art_aria)}"{nf_attr}>\n'
+        '      <picture>\n'
+        f'        <source media="(max-width:759px)" srcset="/{m_path}?v={asset_ver(m_path)}" '
+        f'width="{m_w}" height="{m_h}">\n'
+        f'        <source media="(max-width:1099px)" srcset="/{df_path}?v={asset_ver(df_path)}" '
+        f'width="{df_w}" height="{df_h}">\n'
+        f'        <img src="/{d_path}?v={asset_ver(d_path)}" alt="{e(art_alt)}" '
+        f'width="{d_w}" height="{d_h}" loading="lazy" decoding="async">\n'
+        '      </picture>\n'
+        '    </a>\n'
+        '    <div class="bsfoot-body">\n'
+        f"{_footer_body(lang, y)}\n"
+        '    </div>\n'
+        '  </div>\n'
+        '</footer>'
+    )
+
+
 def render_legal_page(kind: str, lang: str, today) -> str:
     """一条合规页（单语）：顶栏 + 面包屑 + 标题导语 + 分节正文 + 页脚。"""
     set_lang(lang)
@@ -4596,13 +4667,7 @@ def render_legal_page(kind: str, lang: str, today) -> str:
   </div>
 </main>
 
-<footer>
-  <div class="shell foot-line">
-    <span class="foot-brand">{ui('foot_brand', y=today.year)}</span>
-    {legal_footer(lang)}
-    {icp_footer()}
-  </div>
-</footer>
+{site_footer(lang, today.year)}
 
 {consent_js()}
 </body>
@@ -4970,14 +5035,14 @@ def render_links_page(lang: str, today) -> str:
         <p class="fl-cnt">{e(count_line)}</p>
       </div>
       <img class="fl-logo" src="/assets/links/bricksub-logo.webp" alt="{e(site_name)}"
-           width="240" height="62" decoding="async">
+           width="240" height="57" decoding="async">
     </header>
 
     <h2 class="fl-h2">{e(page["list_h"])}</h2>
     <div class="fl-grid">
 {cards}
 <a class="fl-card is-empty" href="#apply">
-<img class="fl-sheep-s" src="/assets/links/sheep.webp" alt="" width="40" height="33" loading="lazy" decoding="async">
+<img class="fl-sheep-s" src="/assets/links/sheep.webp" alt="" width="40" height="42" loading="lazy" decoding="async">
 <span class="fl-tx"><span class="fl-n">{e(empty_name)}</span><span class="fl-d">{e(empty_desc)}</span></span></a>
     </div>
 
@@ -5007,18 +5072,12 @@ def render_links_page(lang: str, today) -> str:
            ③ 不在 <form> 里——安卓 Chrome 的 Autofill 启发式看到 <form> 加这样的框就会填，
            ④ 带密码管理器的四个豁免属性。id 仍是 fl-hp，表单 JS 照旧读它。 -->
       <div class="fl-hp" aria-hidden="true"><textarea id="fl-hp" rows="1" tabindex="-1" autocomplete="off" spellcheck="false" data-lpignore="true" data-1p-ignore data-bwignore data-form-type="other"></textarea></div>
-      <img class="fl-peek" src="/assets/links/sheep.webp" alt="" width="150" height="122" loading="lazy" decoding="async">
+      <img class="fl-peek" src="/assets/links/sheep.webp" alt="" width="150" height="157" loading="lazy" decoding="async">
     </section>
   </div>
 </main>
 
-<footer>
-  <div class="shell foot-line">
-    <span class="foot-brand">{ui('foot_brand', y=today.year)}</span>
-    {legal_footer(lang)}
-    {icp_footer()}
-  </div>
-</footer>
+{site_footer(lang, today.year)}
 
 {DP_FAV_JS}
 {form_js}
@@ -5288,15 +5347,11 @@ def short_title(
 # 2026-12-05 审计 L5：整条 <title>（含「 · 站名」后缀）也守 _TITLE_MAX（中文显示宽度 34 / 英文 60 字符），
 # 否则搜索结果把后缀截掉。做法是改后缀策略而不是手改标题：先给正文留出后缀的宽度再收短；
 # 收短后正文剩不到上限的六成（只剩品牌名）时宁可不带后缀，正文按原上限收。
-# 2026-12-10 站长拍板：英文 <title> 后缀统一「| BrickSub」——品牌词 bricksub 28 天 230 展只 21 击，
-# 标题写 Deal Hunter 让搜索者以为点错站。只动 <title>：og:site_name 与 JSON-LD 的 name/alternateName
-# 不动，页面上的可见品牌文字（logo、H1、页脚）也不动。中文侧仍是「· 羊毛情报局」。
-_SITE_NAMES = {"en": "BrickSub", "zh": "羊毛情报局"}
-_SUFFIX_SEP = {"en": " | ", "zh": " · "}
+_SITE_NAMES = {"en": "Deal Hunter", "zh": "羊毛情报局"}
 
 
 def _suffix(is_en: bool) -> str:
-    return _SUFFIX_SEP["en" if is_en else "zh"] + _SITE_NAMES["en" if is_en else "zh"]
+    return " · " + _SITE_NAMES["en" if is_en else "zh"]
 
 
 def titled(body_full: str, is_en: bool, cap: float | None = None, yield_suffix: bool = False) -> str:
@@ -5356,7 +5411,7 @@ def list_title(full: str, is_en: bool, prefix: str = "") -> str:
 def brand_title(body: str, site_name: str, is_en: bool) -> str:
     """手写标题（指南）：自带后缀但整条超宽时去掉后缀，正文不动。"""
     body = re.sub(r"\s+", " ", str(body or "")).strip()
-    suffix = _SUFFIX_SEP["en" if is_en else "zh"] + site_name
+    suffix = f" · {site_name}"
     if body.endswith(suffix):
         body = body[: -len(suffix)].rstrip()
     full = body + suffix
@@ -7626,13 +7681,7 @@ def render_category_page(
   </div>
 </main>
 
-<footer>
-  <div class="shell foot-line">
-    <span class="foot-brand">{ui('foot_brand', y=today.year)}</span>
-    {legal_footer(lang)}
-    {icp_footer()}
-  </div>
-</footer>
+{site_footer(lang, today.year)}
 
 {DP_FAV_JS}
 {jump_js}
@@ -9275,7 +9324,7 @@ def render_prose_guide_page(guide: dict, deals_by_id: dict, en_map: dict, today,
     slug = str(guide["slug"])
     cat_slug = str(guide.get("cat") or "bank")
     h1 = _gd(guide["h1"], is_en)
-    seo_title = brand_title(_gd(guide["seo_title"], is_en), _SITE_NAMES["en" if is_en else "zh"], is_en)
+    seo_title = brand_title(_gd(guide["seo_title"], is_en), "Deal Hunter" if is_en else "羊毛情报局", is_en)
     desc = fit_description(_gd(guide["desc"], is_en))
     lead = _gd(guide["lead"], is_en)
     crumb = _gd(guide["crumb"], is_en)
@@ -9677,13 +9726,7 @@ def render_prose_guide_page(guide: dict, deals_by_id: dict, en_map: dict, today,
   </div>
 </main>
 
-<footer>
-  <div class="shell foot-line">
-    <span class="foot-brand">{ui('foot_brand', y=today.year)}</span>
-    {legal_footer(lang)}
-    {icp_footer()}
-  </div>
-</footer>
+{site_footer(lang, today.year)}
 
 {DP_FAV_JS}
 {jump_js}
@@ -9955,13 +9998,7 @@ def render_guides_index_page(today, lang: str, deals_by_id: dict | None = None, 
   </div>
 </main>
 
-<footer>
-  <div class="shell foot-line">
-    <span class="foot-brand">{ui('foot_brand', y=today.year)}</span>
-    {legal_footer(lang)}
-    {icp_footer()}
-  </div>
-</footer>
+{site_footer(lang, today.year)}
 
 {gi_modal}
 {gi_filter_js}
@@ -10235,13 +10272,7 @@ def render_archive_page(archived: list[dict], en_map: dict, today, lang: str) ->
   </div>
 </main>
 
-<footer>
-  <div class="shell foot-line">
-    <span class="foot-brand">{ui('foot_brand', y=today.year)}</span>
-    {legal_footer(lang)}
-    {icp_footer()}
-  </div>
-</footer>
+{site_footer(lang, today.year)}
 
 {DP_FAV_JS}
 {consent_js()}
@@ -11961,14 +11992,7 @@ html:not(.js) .module:not(.hot-strip) .pager-bar{{ display: none; }}</style></no
   </div>
 </dialog>
 
-<footer>
-  <div class="shell foot-line">
-    <span class="foot-brand">{ui('foot_brand', y=today.year)}</span>
-    <span class="foot-up">{ui('foot_updated', t=e(last_updated))}</span>
-    {legal_footer(lang)}
-    {icp_footer()}
-  </div>
-</footer>
+{site_footer(lang, today.year)}
 
 <script src="/assets/js/app.min.js?v={asset_ver('assets/js/app.min.js')}" defer></script>
 {consent_js()}
@@ -12114,10 +12138,7 @@ def render_404_page(today) -> str:
     # 2026-12-03：去掉 canonical 与 hreflang（404 只保留 noindex，避免信号互相矛盾）。
     set_lang("en")
     en_ui = {k: ui(k) for k in ("brand", "brand_sub", "dp_back")}
-    en_foot = (
-        f'<span class="foot-brand">{ui("foot_brand", y=today.year)}</span>'
-        f"{legal_footer('en')}{icp_footer()}"
-    )
+    en_foot = _footer_body("en", today.year)
     en_brand_aria = U["brand_aria"][1]
     set_lang("zh")
     cats = [
@@ -12133,7 +12154,7 @@ def render_404_page(today) -> str:
         f'<span class="nf-chip-en" lang="en" data-en-hide>{e(en_lbl)}</span></a>'
         for slug, zh, en_lbl in cats
     )
-    en_title = "Page not found" + _suffix(True)
+    en_title = "Page not found · Deal Hunter"
     # GitHub Pages 全站只有一个 404.html，服务端拿不到 /en/ 前缀，所以语言只能由 URL 判断；
     # 这段放在 <head> 里，先改 <html lang> / <title> / description，再让页面末尾的脚本换正文，
     # 英文路径的标签页标题与语言不再停到中文。正文按原样保留双语元素，不动布局。
@@ -12153,7 +12174,7 @@ def render_404_page(today) -> str:
         "d.querySelectorAll('[data-en-href]').forEach(function(n){n.setAttribute('href',n.getAttribute('data-en-href'))});"
         "d.querySelectorAll('[data-en-aria]').forEach(function(n){n.setAttribute('aria-label',n.getAttribute('data-en-aria'))});"
         "d.querySelectorAll('[data-en-hide]').forEach(function(n){n.hidden=true});"
-        "var t=d.getElementById('nf-foot-en'),f=d.querySelector('footer .foot-line');"
+        "var t=d.getElementById('nf-foot-en'),f=d.querySelector('footer .bsfoot-body');"
         "if(t&&f){f.innerHTML=t.innerHTML}})();</script>"
     )
     return f"""<!DOCTYPE html>
@@ -12240,13 +12261,7 @@ def render_404_page(today) -> str:
   </div>
 </main>
 
-<footer>
-  <div class="shell foot-line">
-    <span class="foot-brand">{ui('foot_brand', y=today.year)}</span>
-    {legal_footer("zh")}
-    {icp_footer()}
-  </div>
-</footer>
+{site_footer("zh", today.year, nf_pairs=True)}
 
 <template id="nf-foot-en">{en_foot}</template>
 {nf_script}
