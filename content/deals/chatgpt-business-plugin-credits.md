@@ -40,7 +40,7 @@ steps_en:
 - Sign in to a Business account on ChatGPT web or the desktop app and open the plugin directory
 - Open the plugin with the promo banner (PayPal, Oracle QuickStart, HubSpot, Klaviyo, Notion or Adobe) and accept the offer first
 - Then install and connect that plugin (an admin may need to enable it for the workspace)
-- Run one real successful workflow inside the window: for the November offers and Notion and Adobe, within 7 days of accepting in the same workspace; for PayPal and Oracle, within 7 days of installing; installing alone does not count
+- 'Run one real successful workflow inside the window: for the November offers and Notion and Adobe, within 7 days of accepting in the same workspace; for PayPal and Oracle, within 7 days of installing; installing alone does not count'
 - Wait for the confirmation email and check the workspace usage or billing page; spend the credit within 30 days
 source_en: 'OpenAI Help Centre "ChatGPT Business plugin credit promotions" (read 8 December 2026: PayPal $50 once per person and up to three people per workspace; Oracle QuickStart $50 once per person and up to five per workspace; HubSpot $25 and Klaviyo $50 up to two grants per workspace; December Notion $50 per workspace, one grant before the workspace limit is reached, and Adobe $20 per qualifying member for up to two members and $40 per workspace, both US only while supplies last; Notion and Adobe need a successful task in any ChatGPT chat or Codex within 7 days of accepting; November and December credit expires 30 days after it is added) + NodeSeek report and DPs 2026-11-19 + VPSlu review 2026-11-19'
 brand_en: OpenAI

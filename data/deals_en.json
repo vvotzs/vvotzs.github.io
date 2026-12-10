@@ -2874,7 +2874,7 @@
    "Sign in to a Business account on ChatGPT web or the desktop app and open the plugin directory",
    "Open the plugin with the promo banner (PayPal, Oracle QuickStart, HubSpot, Klaviyo, Notion or Adobe) and accept the offer first",
    "Then install and connect that plugin (an admin may need to enable it for the workspace)",
-   "{'Run one real successful workflow inside the window': 'for the November offers and Notion and Adobe, within 7 days of accepting in the same workspace; for PayPal and Oracle, within 7 days of installing; installing alone does not count'}",
+   "Run one real successful workflow inside the window: for the November offers and Notion and Adobe, within 7 days of accepting in the same workspace; for PayPal and Oracle, within 7 days of installing; installing alone does not count",
    "Wait for the confirmation email and check the workspace usage or billing page; spend the credit within 30 days"
   ],
   "risk": "You need a paid Business seat to be eligible, and the credit only offsets agentic usage for 30 days, so it is not cash. Banners are rolled out per user and workspace, so not seeing one means no eligibility this round. Doing it in the wrong order (installing the plugin before accepting) disqualifies you. Notion and Adobe are US only and first come, first served, and Adobe needs two different members who each accept and each complete a task to reach $40. Accepting does not reserve a grant, supplies are limited, and OpenAI can change or end an offer at any time.",
@@ -13497,7 +13497,7 @@
    "Install the AIRSIM ROAM app (App Store or Google Play) and start a new AIRSIMe account",
    "Enter AIRSIMJP27 in the invite code field while registering",
    "Check that the app shows 500 yen in the middle of the home screen",
-   "{'Spend it on your first overseas eSIM data plan (sample prices': 'Hong Kong 5 days 929 yen, Thailand 5 days 980 yen, Singapore 5 days 999 yen)'}",
+   "Spend it on your first overseas eSIM data plan (sample prices: Hong Kong 5 days 929 yen, Thailand 5 days 980 yen, Singapore 5 days 999 yen)",
    "The credit lasts a year, and plans can be bought up to four months ahead, so buying before the trip is fine"
   ],
   "source": "Official Shinetown Telecom press release on PR Times (published 2026-12-08 13:18, read 2026-12-08: 8 December 2026 to 11 January 2027, invite code AIRSIMJP27, 500 yen of credit limited to the first AIRSIMe overseas eSIM data plan, valid one year from issue, email and mobile number required, one per email, disposable addresses excluded, supplies limited) + AIRSIMe site airsime.com (read the same day: 130+ destinations, 30 minutes of AIRTALK with each data plan, plans for mainland China, Hong Kong, Taiwan, Japan, Korea, Singapore, Malaysia, Thailand, the UK and the US)",
@@ -13515,7 +13515,7 @@
    "Open fal.ai/happy-wan and sign in or create a free account with an email",
    "Go to fal Agent (not the Playground or the API) and pick HappyWan",
    "Write a prompt and generate; launch week allows 2 videos at 480p",
-   "{'For more, take a paid fal plan by 14 December': 'Starter 5, Standard 15, Pro 100 or Max 250 videos at 720p, to use by 31 January'}"
+   "For more, take a paid fal plan by 14 December: Starter 5, Standard 15, Pro 100 or Max 250 videos at 720p, to use by 31 January"
   ],
   "source": "Official fal HappyWan page, read 8 December 2026: \"HappyWan is 50% off for its first 7 days on fal. Sign in for 2 free HappyWan videos in launch week. Everyone on a fal plan by December 14 gets up to 250 more at 720p, to use by January 31. Free videos work in fal Agent.\" The table lists none signed out, 2 at 480p signed in and up to 250 at 720p on a paid plan, timed \"Launch week, from December 7\", with Starter 5, Standard 15, Pro 100 and Max 250.",
   "brand_en": "fal"
@@ -13530,7 +13530,7 @@
   "content": "Switchmas is No Gravity Games' sixth Christmas giveaway: 11 free Switch games over 10 days, 7 to 17 December 2026, one unlocking each day at 00:00 Pacific for 24 hours, with the day-10 finale handing over two games for 48 hours. Day 1 was Catlord, day 2 is Destropolis, and later days stay hidden until they open. The catch is the chain: you must already own one No Gravity game on an Americas Nintendo account, and each new game is 100% off only for accounts that own the previous one. Miss a day and that game costs $1.99 from the next day, which puts you back in line.",
   "steps": [
    "Check that your Nintendo account country is the US, Canada, Mexico, Brazil, Argentina, Chile, Colombia or Peru",
-   "{'Make sure the account owns a No Gravity game': 'redeem the free Pirates code if you already had one by email, otherwise buy Catlord (day 1, now $1.99)'}",
+   "Make sure the account owns a No Gravity game: redeem the free Pirates code if you already had one by email, otherwise buy Catlord (day 1, now $1.99)",
    "After 00:00 Pacific each day, open that day's game in the eShop on the console and claim it once it shows $0",
    "The game you claimed becomes the previous one that unlocks tomorrow; do not break the chain",
    "Missed one? It costs $1.99 from the next day, and buying it puts you back in"
@@ -13641,7 +13641,7 @@
    "Watch for the randomly appearing Christmas gifts along the run, and keep going at least 20 seconds after collecting one",
    "Unwrap the gift on the results screen and note the one-off code; a run without a gift or short of 20 seconds yields nothing",
    "For the weekly leaderboard, type a nickname on the results screen, tick the box agreeing to the contest rules, then enter email and phone as prompted",
-   "{'Redeem the code inside the Kaktus account': \"the rules only say to contact mujkaktus.cz support if a code will not apply and name no specific screen, so follow the self-service or app prompt once you meet that voucher's condition (see the eligibility notes)\"}"
+   "Redeem the code inside the Kaktus account: the rules only say to contact mujkaktus.cz support if a code will not apply and name no specific screen, so follow the self-service or app prompt once you meet that voucher's condition (see the eligibility notes)"
   ],
   "source": "Added by the site editor, 2026-12-09",
   "brand_en": "Kaktus (T-Mobile Czech Republic)"
@@ -13938,7 +13938,7 @@
    "Install the Ampere app on an iPhone; the Get 1GB for free button on the site opens the App Store",
    "Register with your phone number (including +86 or +852) and email, confirm the code, set a password and add your name, date of birth and address",
    "Open the eSIM or plan area in the app, pick Global (or a single destination) and claim the free 1GB",
-   "{'Install the eSIM as prompted, then switch on data roaming according to the start rule shown at the claim step (clause 6.2': 'first data use)'}",
+   "Install the eSIM as prompted, then switch on data roaming according to the start rule shown at the claim step (clause 6.2: first data use)",
    "Topped up data is bought by you in the app; nothing renews automatically"
   ],
   "source": "Ampere eSIM official site (read 2026-12-10: free 1GB for 7 days, a Global list said to hold 90 countries with 89 named including China, Hong Kong, Macao China and Taiwan, no card, no subscription, top-ups from 2 EUR, Get 1GB for free pointing only at the App Store, data only with no calls or SMS, while the same page meta and og descriptions say 1GB for 365 days) + eSIM terms https://esim.ampere.finance/terms-and-conditions/ (effective 29 September 2026: 2.1 names Novo World Ltd 13894648, 4.1 age 18, 4.3 reasonable verification, 6.2 validity starts at first data use, 7.1 a free allocation requires no financial account, 7.2 checks against repeat claims, 8.3 no automatic renewal, 10.1 false or duplicate accounts barred) + eSIM privacy policy 4.1 (registration requires first name, surname, telephone, email and date of birth, with no documents listed) and 6.1 (an in-app banner for the financial account) + the registration page at online.ampere.finance/onboarding/user, whose dial-code list carries +86, +852 and +886 (read 2026-12-10) + Companies House NOVO WORLD LTD 13894648 (active, incorporated 4 February 2022) + Trustpilot ampere.co.uk at 2.3 from 98 reviews + ampere.finance/esim and its FAQ (an Ampere account brings 5GB for 365 days or 10GB for 30 days in the Benefit Hub, for account holders) + the App Store listing screenshots and the Google Play listing",
@@ -13973,7 +13973,7 @@
    "Open enterprise.gemini.google.com/signup/gemini_team",
    "Enter a work email, confirm the country or region (the page defaults to the United States) and take the code that arrives by email",
    "Create the administrator account, choose Team Standard and 1 to 5 seats, and pick monthly or annual billing",
-   "{'Add a card to finish': 'the trial order summary shows $0 due today and the Starting line shows when billing begins'}",
+   "Add a card to finish: the trial order summary shows $0 due today and the Starting line shows when billing begins",
    "Cancel before that Starting date to pay nothing, or leave it alone to roll into the paid plan"
   ],
   "meta_desc": "Google runs a 30-day free trial of Gemini Team Standard for 1-5 seats at $0 with a card required but not charged, then converts it to paid; a sixth seat ends the trial and bills every seat.",
@@ -14006,7 +14006,7 @@
   "content": "Tello's Christmas deal puts its Unlimited plan at $15 a month for the first three months instead of the usual $25, with no upfront payment: 50GB at full 5G speed that is then throttled rather than cut off, 10GB of hotspot, unlimited talk and text, and unused high-speed data rolling over, up to 50GB a month and 100GB the most a line can hold in any month. It is open to new customers and to existing Tello customers adding a new line until 11:59pm EST on 17 December, which is 12:59 on 18 December in Singapore and Beijing, after which the plan renews at $25 a month unless you change or cancel it; changing, downgrading or cancelling during the three months ends the discount and the rollover, and the broadband label shows no contract, a $0 early termination fee and Cost Recovery at up to 30 cents, while the terms compute $0.09 plus 1% of invoiced charges, about $0.24 at $15 and $0.34 at $25. The catch is location: the help centre says the eSIM has to be activated while you are physically inside the United States and connected to a US cell tower, activation abroad will not work, the terms add that eSIMs may only be activated by individuals physically in the country and that the service is only for persons located within the United States, the physical SIM ships to US addresses only, and every order needs a valid US address for tax. Under Account Integrity Tello may also ask for a government-issued ID through Persona. Coverage is US only, video is optimised to about 480p off Wi-Fi, and hotspot use above 10GB may be limited.",
   "steps": [
    "Open tello.com, pick the Unlimited plan and check the basket reads $15/mo for the first 3 months and $25 going forward",
-   "{'Create an account and order': 'install the eSIM in the app or web page, or enter a US address for a physical SIM (USPS First-Class is $0)'}",
+   "Create an account and order: install the eSIM in the app or web page, or enter a US address for a physical SIM (USPS First-Class is $0)",
    "Activate the eSIM for the first time while physically in the US and connected to a US cell tower; activation abroad will not work",
    "Leave the plan alone for three months; to avoid the $25 rate, change or cancel before the promotional period ends"
   ],
@@ -14024,8 +14024,8 @@
   "steps": [
    "Sign in at smith.langchain.com with Google or GitHub and upgrade Developer to Plus ($39 per seat per month) under Plans and Billing",
    "Upgrade before 31 December 2026 so the first invoice bills one seat fewer; after the free month the invoice bills the full seat count prorated from that date",
-   "{'No code': 'describe the agent in plain language in LangSmith Studio, review the configuration Chat drafts, then save to deploy'}",
-   "{'Code': 'uvx --from managed-deepagents mda init my-agent, uv sync, fill in .env, then uv run mda deploy'}",
+   "No code: describe the agent in plain language in LangSmith Studio, review the configuration Chat drafts, then save to deploy",
+   "Code: uvx --from managed-deepagents mda init my-agent, uv sync, fill in .env, then uv run mda deploy",
    "Check the real amount on the billing page and set a reminder for the day the free month ends"
   ],
   "source": "LangSmith Cloud changelog (Administration: \"New Plus upgrades from December 7, 2026 through December 31, 2026 include one free seat for the first month…\"); the LangSmith pricing page (Plus at $39 per seat per month, 10k base traces, 1 LSU = $1, the \"Free for new users till end of year\" banner on the Plus card); the launch post \"Introducing LangSmith Managed Agents\" of 9 December 2026 (free access to Plus for all new subscribers through the end of the year); the Managed Agents product page (Plus and all Enterprise plans, channels, sandboxes, dreaming); the docs for the CLI, deploy, channels, per-user heartbeat, BYOC and self-hosting; all read on 10 December 2026"

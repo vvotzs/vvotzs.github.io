@@ -39,8 +39,8 @@ body_en: 'LangChain released LangSmith Managed Agents in beta on 9 December 2026
 steps_en:
 - Sign in at smith.langchain.com with Google or GitHub and upgrade Developer to Plus ($39 per seat per month) under Plans and Billing
 - Upgrade before 31 December 2026 so the first invoice bills one seat fewer; after the free month the invoice bills the full seat count prorated from that date
-- No code: describe the agent in plain language in LangSmith Studio, review the configuration Chat drafts, then save to deploy
-- Code: uvx --from managed-deepagents mda init my-agent, uv sync, fill in .env, then uv run mda deploy
+- 'No code: describe the agent in plain language in LangSmith Studio, review the configuration Chat drafts, then save to deploy'
+- 'Code: uvx --from managed-deepagents mda init my-agent, uv sync, fill in .env, then uv run mda deploy'
 - Check the real amount on the billing page and set a reminder for the day the free month ends
 source_en: 'LangSmith Cloud changelog (Administration: "New Plus upgrades from December 7, 2026 through December 31, 2026 include one free seat for the first month…"); the LangSmith pricing page (Plus at $39 per seat per month, 10k base traces, 1 LSU = $1, the "Free for new users till end of year" banner on the Plus card); the launch post "Introducing LangSmith Managed Agents" of 9 December 2026 (free access to Plus for all new subscribers through the end of the year); the Managed Agents product page (Plus and all Enterprise plans, channels, sandboxes, dreaming); the docs for the CLI, deploy, channels, per-user heartbeat, BYOC and self-hosting; all read on 10 December 2026'
 ---

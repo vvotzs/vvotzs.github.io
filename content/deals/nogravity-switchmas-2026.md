@@ -49,7 +49,7 @@ regions_en: '[Americas] Only Nintendo accounts from the US, Canada, Mexico, Braz
 conditions_en: 'An Americas Nintendo account from those eight countries, already owning one No Gravity game as the starter ticket; the free Pirates: All Aboard! codes are all claimed, though anyone who signed up before 22:17 PT on 7 December still gets one by 8 December. Each day''s game is $0 for 24 hours from 00:00 Pacific, for accounts that own the previous one, and must be claimed in the eShop on the console; miss a day and that game costs $1.99 from the next day, which puts you back in the chain; the day-10 pair runs 48 hours.'
 steps_en:
 - Check that your Nintendo account country is the US, Canada, Mexico, Brazil, Argentina, Chile, Colombia or Peru
-- Make sure the account owns a No Gravity game: redeem the free Pirates code if you already had one by email, otherwise buy Catlord (day 1, now $1.99)
+- 'Make sure the account owns a No Gravity game: redeem the free Pirates code if you already had one by email, otherwise buy Catlord (day 1, now $1.99)'
 - After 00:00 Pacific each day, open that day's game in the eShop on the console and claim it once it shows $0
 - The game you claimed becomes the previous one that unlocks tomorrow; do not break the chain
 - Missed one? It costs $1.99 from the next day, and buying it puts you back in
