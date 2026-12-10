@@ -102,7 +102,7 @@ body_en: |
 
   ### 1) Plus seats: $39 per seat per month
 
-  - **What a seat is**: a distinct user in the organization, and invited users count. Seats bill monthly on the 1st or prorated if added mid-month, with no credit for removed seats.
+  - **What a seat is**: a distinct user in the organization, and invited users count. Seats bill monthly on the 1st or prorated if added mid-month, with no credit for removed seats. The free month covers one seat only, and LSU usage, including traces over 10,000, is billed during the free month as well.
   - **The first-month promo, in both official versions**: the changelog says upgrades from 7 to 31 December 2026 include one free seat for the first month, with the invoice billing one seat fewer until the free month ends and then the full seat count prorated from that date; the Plus card on the pricing page carries a blue banner reading "Free for new users till end of year", and the launch post says free access to LangSmith Plus for all new subscribers through the end of the year.
 
   ### 2) Model calls: bring your own key by default
@@ -115,7 +115,7 @@ body_en: |
 
   - **The unit**: 1 LSU is $1, and every metered product converts its own rates into LSU. Base traces 14 days are the cheap tier; extended traces 180 days cost more.
   - **Agent Server**: Plus includes one Small serverless server; further capacity bills at 0.0675 LSU per vCPU-hour for runtime compute, 0.0090 per GiB-hour for runtime memory, 0.177 per vCPU-hour for database compute and 0.025 per GiB-hour for database memory.
-  - **Sandboxes**: the page lists 8 LSU included and a limit of 10 sandboxes, then compute at 0.0576 LSU per vCPU-hour, memory at 0.01845 per GiB-hour and storage at 0.000123 per GiB-hour, all billed per second.
+  - **Sandboxes**: Plus includes 8 LSU of sandbox usage a month, then compute at 0.0576 LSU per vCPU-hour, memory at 0.01845 per GiB-hour and storage at 0.000123 per GiB-hour, all billed per second. The 10-sandbox limit sits on the Developer side; the Plus cell states no cap.
 
   ### 4) BYOC and self-hosting: Enterprise only
 
@@ -126,7 +126,7 @@ body_en: |
   - **The end date**: put the day the free month ends in your calendar. The changelog says the invoice bills the full seat count prorated from that date.
   - **A spend limit**: set a workspace spend limit in LangSmith billing before the agent does real work.
   - **Fewer heartbeats**: the docs suggest a lower cron frequency, or creating the heartbeat only after someone opts in, because every tick is a model call.
-  - **Evals are opt-in**: `mda init` creates none. Run `uv run mda evals init -i` from the project root when you want Harbor tasks, and let the coding agent write them.
+  - **Evals are set up separately**: `mda init` creates none. Run `uv run mda evals init -i` from the project root when you want Harbor tasks, and let the coding agent write them.
   - **Keep .env local**: the scaffold's `.gitignore` already ignores `.env`, `.env.*` and `.mda/`.
 
   ## FAQ
@@ -139,7 +139,7 @@ body_en: |
 
   ## What we have not verified
 
-  - **The sign-up flow**: we did not walk through sign-up or the upgrade. Whether Plus needs a card is not stated on any of the official pages read, though the changelog talks about an invoice, which implies a payment method.
+  - **The sign-up flow**: we did not walk through the Plus upgrade itself. LangSmith's deploy docs list "add a payment card" in the Studio template flow, so a card being needed is a fair reading, but it is not confirmed on the upgrade page.
   - **Which promo applies**: whether the first-month seat or the end-of-year wording reaches an actual invoice is unverified; the billing page decides.
   - **Mainland China**: no regional limit is stated, and sign-up and payment run through LangSmith Cloud with Google or GitHub login and monthly self-serve billing. We have not confirmed that an account can be opened and paid for from the mainland, so this guide does not claim it works there.
   - **Beta**: every docs page says Managed Agents is in beta, so features and prices can change.
@@ -249,7 +249,7 @@ $39 的席位是账单里最小的一块。真正会出账的是下面三层。
 
 ### ① Plus 席位：$39/席/月
 
-- **席是什么**：组织里的一个用户，受邀未接受的也算。席位每月 1 日出账，月中加席按比例，删席不退。
+- **席是什么**：组织里的一个用户，受邀未接受的也算。席位每月 1 日出账，月中加席按比例，删席不退。免费月只免 1 个席，LSU 用量（含超出 1 万条的 trace）在免费月里也照常计费。
 - **首月促销，官方两套说法**：changelog 写 12 月 7 日至 31 日新升级含首月 1 个免费席，免费月结束前账单少算一个席，结束后按实际席位数从那天起按比例出账；定价页 Plus 卡挂着蓝条「Free for new users till end of year」，发布博客写新订阅者免费到年底。
 
 ### ② 模型调用：默认自己出 key
@@ -262,7 +262,7 @@ $39 的席位是账单里最小的一块。真正会出账的是下面三层。
 
 - **单位**：1 LSU = $1，每个计费项按自己的费率折算成 LSU。base trace 保留 14 天，是便宜的那一档；extended trace 保留 180 天，更贵。
 - **Agent Server**：Plus 含 1 个 Small serverless；再加容量按资源算——运行时 0.0675 LSU/vCPU-小时、运行时内存 0.0090 LSU/GiB-小时、数据库 0.177 LSU/vCPU-小时、数据库内存 0.025 LSU/GiB-小时。
-- **Sandboxes**：页面上写含 8 LSU、最多 10 个；之后计算 0.0576 LSU/vCPU-小时、内存 0.01845 LSU/GiB-小时、存储 0.000123 LSU/GiB-小时，全部按秒计。
+- **Sandboxes**：Plus 含每月 8 LSU 的 sandbox 用量，之后计算 0.0576 LSU/vCPU-小时、内存 0.01845 LSU/GiB-小时、存储 0.000123 LSU/GiB-小时，全部按秒计；「最多 10 个」那句写在 Developer 栏，Plus 栏没写上限。
 
 ### ④ BYOC 与自托管：Enterprise 授权
 
@@ -273,7 +273,7 @@ $39 的席位是账单里最小的一块。真正会出账的是下面三层。
 - **记下结束日**：免费月结束那天写进日历。changelog 写明之后按实际席位数从该日起按比例出账。
 - **设花费上限**：在 LangSmith 的账单页设一个 workspace 花费上限，再让 agent 干真活。
 - **心跳降频**：文档自己建议降低 cron 频率，或者等人主动要了再建，因为每次 tick 都是一次模型调用。
-- **evals 是 opt-in**：`mda init` 不会建 evals。要 Harbor 任务，在项目根目录运行 `uv run mda evals init -i`，交给编码 agent 写任务。
+- **evals 单独初始化**：`mda init` 不建 evals，要用就在项目根目录运行 `uv run mda evals init -i`，会起 Harbor 工作区并交给编码 agent 写任务。
 - **.env 留在本地**：脚手架生成的 `.gitignore` 已经忽略 `.env`、`.env.*` 和 `.mda/`。
 
 ## 常见问题
@@ -286,7 +286,7 @@ $39 的席位是账单里最小的一块。真正会出账的是下面三层。
 
 ## 提醒与待核实
 
-- **注册流程**：我们没有走一遍注册和升级。开通 Plus 是否必须绑卡，读过的官方页都没写；changelog 谈「invoice」，暗示有付款方式。
+- **注册流程**：升级 Plus 本身我们没有走一遍。部署文档的模板流程里列了「add a payment card」，所以「开通要卡」是合理读法，但没在升级页上确认。
 - **哪套促销生效**：「首月免 1 席」和「免费到年底」在实际账单上哪个生效未核实，以账单页为准。
 - **大陆可用**：官方没写地区限制，注册与付款走 LangSmith 云端，用 Google 或 GitHub 登录、自助月付。能否在大陆完成开通与付款没有确认，所以本文不标大陆可用。
 - **Beta**：文档每页都写 Managed Agents 在 beta，功能与价格都可能变。
