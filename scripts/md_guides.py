@@ -49,6 +49,8 @@ GUIDE_KEYS = frozenset({
     "grid_columns", "qr_dark", "qr_accent", "qr_bg", "default_text", "title_en",
     "description_en", "read_note_en", "ended_note_en", "cover_en", "body_en",
 })
+# 必须是「纯字符串列表」的字段（形状校验，见 list_type_problems）
+GUIDE_STRING_LISTS = ("deals", "related_guides", "show_in_categories", "all_deals_in")
 SLUG_RE = re.compile(r"^[a-z0-9][a-z0-9-]{1,79}$")
 LINK_RE = re.compile(r"\[([^\]]+)\]\(([^)\s]+)\)")
 IMG_RE = re.compile(r"^!\[([^\]]*)\]\(<?([^)\s>]+)>?(?:\s+\"[^\"]*\")?\)$")  # Pages CMS 可能带 "标题"
@@ -210,6 +212,65 @@ def front_key_problems(meta: dict, text: str, allowed: frozenset[str]) -> tuple[
         else:
             warn.append(f"未知字段 {key}{loc} 本次忽略")
     return fatal, warn
+
+
+def key_item_lines(text: str, key: str) -> list[int]:
+    """某个列表字段每一项在文件里的行号（按出现顺序，只数顶层的「- 」行）。"""
+    if not text.startswith("---"):
+        return []
+    head = text.split("\n---", 1)[0][3:]
+    lines = head.splitlines()
+    start = None
+    for i, line in enumerate(lines):
+        if re.match(rf"^{re.escape(key)}\s*:", line):
+            start = i
+            break
+    if start is None:
+        return []
+    out: list[int] = []
+    for j in range(start + 1, len(lines)):
+        line = lines[j]
+        if re.match(r"^\s*-\s", line):
+            out.append(j + 1)
+        elif not line.strip() or line.startswith((" ", "\t")):
+            continue
+        else:
+            break
+    return out
+
+
+def list_type_problems(meta: dict, text: str, keys: tuple[str, ...]) -> list[str]:
+    """「字符串列表」字段的每一项必须是字符串，否则报出行号（2026-12-10，Muse 仓库审查）。
+
+    这是「合法 YAML、类型写错」那一类，键白名单闸看不到：
+        steps_en:
+        - Install the eSIM as prompted (clause 6.2: first data use)
+    句子里的「: 」让 YAML 把这一项读成单键 mapping，_steps() 的 str() 直接把
+    "{'Install ... (clause 6.2': 'first data use)'}" 印到线上「How to join」里（今天 6 条在架
+    条目就是这样，包括刚上线的 langsmith）。这一步在构建时把 mapping / 数字 / null 项
+    一律当错误挡下来，让作者把整项加引号。
+    """
+    problems: list[str] = []
+    for key in keys:
+        value = meta.get(key)
+        if not isinstance(value, list):
+            continue
+        line_nos = key_item_lines(text, key)
+        for i, item in enumerate(value):
+            if isinstance(item, str):
+                continue
+            loc = f"第 {line_nos[i]} 行" if i < len(line_nos) else "列表项"
+            if isinstance(item, dict):
+                shown = "; ".join(f"{k}: {v}" for k, v in item.items())[:70]
+                problems.append(
+                    f"{key} 的{loc}被 YAML 读成了键值对（{shown}）——句子里有「: 」没加引号；"
+                    "把整项用单引号包起来（项内的单引号写成两个）"
+                )
+            else:
+                problems.append(
+                    f"{key} 的{loc}不是文本（{type(item).__name__}: {str(item)[:40]}），应为字符串"
+                )
+    return problems
 
 
 def _s(v) -> str:
@@ -838,6 +899,9 @@ def load_one(path: Path, deals: dict[str, dict]) -> dict | None:
         _ann(where, f"{path.name}：{msg}")
     if fatal_keys:
         raise FrontMatterError(where, "；".join(fatal_keys))
+    bad_lists = list_type_problems(meta, text, GUIDE_STRING_LISTS)
+    if bad_lists:
+        raise FrontMatterError(where, "；".join(bad_lists))
     slug = path.stem.lower()
     if not SLUG_RE.match(slug):
         print(f"  ! 跳过 {path.name}：文件名只能用小写字母、数字和连字符")

@@ -30,7 +30,7 @@ from urllib.parse import urlparse
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from common import date_range_problem, http_url, today_local  # noqa: E402
 from md_guides import (  # noqa: E402
-    FrontMatterError, _parse_front, _s, front_key_problems, report_front_error,
+    FrontMatterError, _parse_front, _s, front_key_problems, list_type_problems, report_front_error,
 )
 from eligibility import FUNDING_LABELS, IDENTITY_LABELS, PHONE_LABELS, PLATFORMS, RESIDENCY_LABELS  # noqa: E402
 
@@ -79,6 +79,9 @@ DEAL_KEYS = frozenset({
     "domain", "value_num", "verified", "source", "source_en", "brand_en",
     "meta_desc", "meta_desc_en", "shots",
 })
+# 必须是「纯字符串列表」的字段（形状校验，见 md_guides.list_type_problems）：
+# steps / steps_en 里一句带「: 」的句子会被 YAML 读成键值对，渲染成 "{'A': 'B'}" 直接上线。
+DEAL_STRING_LISTS = ("steps", "steps_en", "platform_requirement", "geo_restriction")
 
 # 表单里真的有的字段（.pages.yml「条目」集合）：表单写成空值 = 清空 deals.json 里这一项（2026-12-08 #1）。
 # 以前是把空值从待合并字典里筛掉再 cur.update()，旧值永远删不掉：截止日、推广链接、风控徽标
@@ -165,6 +168,14 @@ def load_md_deals() -> tuple[list[tuple[dict, dict, dict]], list[tuple[str, str,
             # 拼错的键（geo_restricton、platform-requirement）直接停：字段缺席时页面看着正常，
             # 没人会去猜是键名写错（2026-12-10 P1-3）。
             print(f"::error file={where}::{p.name}：" + "；".join(fatal_keys), file=sys.stderr)
+            errors.append(where)
+            continue
+        bad_lists = list_type_problems(meta, text, DEAL_STRING_LISTS)
+        if bad_lists:
+            # 合法 YAML、类型错（2026-12-10，Muse 仓库审查）：steps_en 里 `- Install ...(clause 6.2: first data use)`
+            # 被读成键值对，_steps() 的 str() 把 Python dict 字面量印到线上「How to join」。
+            for msg in bad_lists:
+                print(f"::error file={where}::{p.name}：{msg}", file=sys.stderr)
             errors.append(where)
             continue
         if meta.get("draft") in (True, "true", "True"):

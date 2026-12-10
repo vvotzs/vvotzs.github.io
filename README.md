@@ -347,6 +347,10 @@ python3 scripts/build_site.py       # 再生成中英两个页面（会顺便把
   · front matter 出现表里没有的键 → 与某个允许键只差大小写 / 连字符 / 一两个字母的按「拼错」直接停
     （允许键：条目的 `md_deals.DEAL_KEYS`、文章的 `md_guides.GUIDE_KEYS`，都是 `.pages.yml` 字段 + 代码会读的附加字段），
     其余没见过的键只 `::warning`；
+  · 「字符串列表」字段（条目的 `steps` / `steps_en` / `platform_requirement` / `geo_restriction`，文章的
+    `deals` / `related_guides` / `show_in_categories` / `all_deals_in`）的每一项必须是字符串：
+    句子里有「: 」没加引号时合法 YAML 会把这一项读成键值对，渲染成 `{'A': 'B'}` 直接上线「怎么参与」，
+    现在报文件 + 行号并停构建（2026-12-10，Muse 仓库审查发现）；
   · 已上线的指南这次没生成 / 少了一版（date / verified 写错、正文被清空、英文结构对不上被降级）→ 停构建，
     旧页原样保留。真要让一篇指南下线，先把 slug 写进 `content/guides/_retired.txt`（一行一个，`_` 开头不会被当成文章读）；
   · 已在架的条目这次没通过校验被跳过、或有字段没写进去（`end: 2026-2-31`、枚举值写错、英文字段清空）→ 停构建，
