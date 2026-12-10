@@ -20,7 +20,7 @@ geo_restriction:
 - GLOBAL
 start: '2026-12-08'
 end: '2026-12-15'
-conditions: OpenRouter 账号（Google/GitHub 登录，免绑卡）与 API Key；:free 端点 20 次/分、50 次/天，账号历史充值满 10 credits 后升到 20 次/分、1,000 次/天；免费期到太平洋时间 12-15 23:59。
+conditions: OpenRouter 账号（Google/GitHub 登录，免绑卡）与 API Key；:free 端点 20 次/分、50 次/天，账号历史充值满 10 credits 后升到 20 次/分、1,000 次/天；免费期到太平洋时间 12-15 23:59（官方原文「until 11:59pm PST on December 15」）。
 steps:
 - 在 openrouter.ai 用 Google 或 GitHub 登录（免绑卡），建一个 API Key
 - 把 base_url 设为 https://openrouter.ai/api/v1，模型名填 meta/muse-ember-1.1:free
@@ -37,9 +37,9 @@ title_en: '[Global] Muse Ember 1.1 free API: 1M context, $0 until Dec 15'
 value_en: Free API (1M ctx)
 highlight_en: "Meta's high-volume execution model is free until 15 December: 1M context, tool calling and $0 on OpenRouter with no card"
 regions_en: '[Global] Any OpenRouter account, no card needed'
-conditions_en: 'An OpenRouter account (Google or GitHub sign-in, no card) and an API key; the :free endpoint allows 20 requests a minute and 50 a day, rising to 1,000 a day once the account has bought 10 credits in total; the free window ends at 11:59pm Pacific on 15 December.'
+conditions_en: 'An OpenRouter account (Google or GitHub sign-in, no card) and an API key; the :free endpoint allows 20 requests a minute and 50 a day, rising to 1,000 a day once the account has bought 10 credits in total; the free window ends at 11:59pm PST on 15 December as Meta states.'
 risk_en: "Standard rates apply after 15 December; the free tier allows only 20 requests a minute and 50 a day, too little for batch work; free endpoints are throttled, can be withdrawn and come with no availability guarantee; OpenRouter does not route in-region inside the EU. Data passes through OpenRouter and then Meta or Google Vertex: OpenRouter does not store prompts by default and Meta's Standard mode does not train on content, but flagged content is retained for review (30 days in the ZDR terms, up to 2 years in the help centre), so keep sensitive code away."
-body_en: "Muse Ember 1.1 is Meta's small model for high-volume execution: a 1M-token context, tool calling, and text, image, video, audio and PDF input. It is free until 11:59pm Pacific on 15 December (15:59 Beijing time on 16 December) on Meta Model API, rate limited to 150 RPM and 3M TPM, and the same offer runs on OpenRouter, Vercel, OpenCode, Oracle and Google Cloud (subject to capacity). On OpenRouter meta/muse-ember-1.1:free charges $0 for input and output, served by Meta and Google Vertex, and stays OpenAI-compatible. Afterwards it is $0.07 per million input tokens and $0.35 per million output, with no long-context premium."
+body_en: "Muse Ember 1.1 is Meta's small model for high-volume execution: a 1M-token context, tool calling, and text, image, video, audio and PDF input. It is free until 11:59pm PST on 15 December (15:59 Beijing time on 16 December) on Meta Model API, rate limited to 150 RPM and 3M TPM, and the same offer runs on OpenRouter, Vercel, OpenCode, Oracle and Google Cloud (subject to capacity). On OpenRouter meta/muse-ember-1.1:free charges $0 for input and output, served by Meta and Google Vertex, and stays OpenAI-compatible. Afterwards it is $0.07 per million input tokens and $0.35 per million output, with no long-context premium."
 steps_en:
 - Sign in at openrouter.ai with Google or GitHub (no card) and create an API key
 - Set the base URL to https://openrouter.ai/api/v1 and the model to meta/muse-ember-1.1:free
