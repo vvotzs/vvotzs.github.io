@@ -9361,7 +9361,9 @@ def render_prose_guide_page(guide: dict, deals_by_id: dict, en_map: dict, today,
     crumb = _gd(guide["crumb"], is_en)
     # 工具型指南（正文里有 `tool: esim-qr`）：多带一份工具样式与脚本，
     # 结构化数据除了 Article 还要 FAQPage + WebApplication（2026-12-08 站长要求做满 SEO）。
-    has_tool = any(b["t"] == "tool" for sec in guide["sections"] for b in sec["blocks"])
+    # 只认 esim-qr 工具块：WebApplication / FAQPage 是它的结构化数据，别的 tool 块（如 game-toc）不该带
+    has_tool = any(b["t"] == "tool" and b.get("tool") == "esim-qr"
+                   for sec in guide["sections"] for b in sec["blocks"])
     # 日期树（tool: game-toc）：样式只在这一页的 <head> 出一次，正文里不重复内联（2026-12-11）
     has_game_toc = any(b["t"] == "tool" and b.get("tool") == "game-toc"
                        for sec in guide["sections"] for b in sec["blocks"])
@@ -9555,6 +9557,37 @@ def render_prose_guide_page(guide: dict, deals_by_id: dict, en_map: dict, today,
                         x for x in (_gd(row["value"], is_en), _gd(row["gate"], is_en)) if x
                     ),
                 })
+    # 日期树（tool: game-toc）的 ItemList：只列在架游戏，指各自的 /d/ 详情页，不带 Offer（2026-12-11 站长拍板）
+    toc_itemlist: list[dict] = []
+    if has_game_toc:
+        toc_items: list[dict] = []
+        for sec in guide["sections"]:
+            for b in sec["blocks"]:
+                if b["t"] != "tool" or b.get("tool") != "game-toc":
+                    continue
+                for y in b.get("nodes") or []:
+                    for mo in y.get("months") or []:
+                        for dy in mo.get("days") or []:
+                            for it in dy.get("items") or []:
+                                did = str(it.get("id") or "")
+                                if not did or it.get("ended") or _deal_paused(did, is_en):
+                                    continue
+                                toc_items.append({
+                                    "@type": "ListItem",
+                                    "position": len(toc_items) + 1,
+                                    "name": _gd(it["title"], is_en),
+                                    "url": deal_url(did, lang),
+                                })
+        if toc_items:
+            toc_itemlist.append({
+                "@context": "https://schema.org",
+                "@type": "ItemList",
+                "@id": canon + "#itemlist",
+                "name": h1,
+                "numberOfItems": len(toc_items),
+                "itemListElement": toc_items,
+            })
+
     prose_itemlist: list[dict] = []
     if pl_items:
         prose_itemlist.append({
@@ -9633,6 +9666,7 @@ def render_prose_guide_page(guide: dict, deals_by_id: dict, en_map: dict, today,
                 **({"about": about_ld} if about_ld else {}),
             },
             *prose_itemlist,
+            *toc_itemlist,
             *tool_ld,
             {
                 "@context": "https://schema.org",

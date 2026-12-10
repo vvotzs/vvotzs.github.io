@@ -1,6 +1,6 @@
 ---
 title: '[全球]Epic免费领Skull and Bones豪华版：原价$39.99的海战RPG（12/18止）'
-url: epic-skull-and-bones-deluxe-free
+url: skull-and-bones-deluxe-edition
 category: software
 link: https://store.epicgames.com/p/skull-and-bones--deluxe-edition
 domain: store.epicgames.com

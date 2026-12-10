@@ -1,18 +1,19 @@
 ---
-title: "限时免费游戏追踪：Epic 与 Steam 的免费窗口（2026）"
+title: "Epic喜加一本周免费游戏汇总：碧海黑帆豪华版＋Ruins To Fortress"
 url: free-games-tracker
-description: "Epic 送《Skull and Bones》豪华版到 12-18 00:00；Steam《Ruins To Fortress》12-13 前领永久免费。"
+description: "每周Epic喜加一与Steam限时免费领取游戏清单，含领取截止时间、国区锁区提示及一键入库教程。本周可免费领《碧海黑帆》豪华版与《Ruins To Fortress》。"
 category: software
 date: 2026-12-11T00:40
 verified: 2026-12-11
 draft: false
 lang: both
 deals:
-  - epic-skull-and-bones-deluxe-free
-  - steam-ruins-to-fortress-free
+  - skull-and-bones-deluxe-edition
+  - ruins-to-fortress
+  - epic-strange-antiquities-free
 read_note: "Epic 商店商品页与免费游戏页（美国出口）、Epic 免费游戏接口逐国读取、Steam 商店页与开发者公告、Steam appdetails 接口（含 DLC），2026-12-11 逐页读过；两条都没有走完实际领取按钮，领取与绑定步骤按官方页面的流程写。"
-title_en: "Free game tracker: Epic and Steam giveaways"
-description_en: "Two free games are open: Skull and Bones Deluxe on Epic until 18 December, and Ruins To Fortress on Steam, free to keep if claimed by 13 December."
+title_en: "Free PC Games This Week: Skull and Bones & More"
+description_en: "Claim this week's free PC games: Skull and Bones Deluxe Edition ($39.99) on the Epic Games Store and Ruins To Fortress on Steam, with steps and deadlines."
 read_note_en: "The Epic product page and free games page (US exit), Epic's free games endpoint read country by country, the Steam store page and the developers' announcements, and the Steam appdetails endpoint including the DLC, all read on 11 December 2026; neither claim was completed end to end, so the steps follow the official flows."
 body_en: |
   Epic and Steam hand out full games for free on rotating windows, and the windows are short enough that most people hear about them after they close. This page keeps the ones that are open right now, newest first, with the exact deadline, what the claim actually requires, and the traps that cost people the game. Expired entries are marked Ended and moved to the bottom. Last updated 11 December 2026.
@@ -38,7 +39,7 @@ body_en: |
   3. Press Get and check out at $0, with the Ubisoft account linked that the store page requires.
   4. Claim it before 16:00 UTC on 17 December, then download it from the client.
 
-  - [Steam: Ruins To Fortress free to keep](/en/d/steam-ruins-to-fortress-free/): the other open window, free for good if claimed by 13 December →
+  - [Steam: Ruins To Fortress free to keep](/en/d/ruins-to-fortress/): the other open window, free for good if claimed by 13 December →
 
   ### Steam: Ruins To Fortress, free to keep until 13 December
 
@@ -52,13 +53,18 @@ body_en: |
   3. Check that the button reads Add to Library rather than a price, and press it.
   4. Launch the game once after it lands in your library, before 13 December, and install it whenever you like after that.
 
-  - [Epic: Skull and Bones Deluxe free to keep](/en/d/epic-skull-and-bones-deluxe-free/): the other open window, $39.99 down to $0 until 18 December 00:00 →
+  - [Epic: Skull and Bones Deluxe free to keep](/en/d/skull-and-bones-deluxe-edition/): the other open window, $39.99 down to $0 until 18 December 00:00 →
+
+  ## Ended
+
+  - [Epic free game: Strange Antiquities (ended 10 December 2026)](/en/d/epic-strange-antiquities-free/): the occult-shop puzzle game worth about $18, free from 3 to 10 December and back at full price now →
 
   ## FAQ
 
   - **Do either of these need a card or a subscription?**: No. Epic's checkout totals $0 and Steam's button grants the game without a checkout at all; the account Epic asks you to link is a Ubisoft account, not a payment method.
   - **Will Ruins To Fortress start charging me after I claim it?**: No, but the two official statements differ: the 9 December announcement keeps a claimed copy for good, while About This Game keeps it only for people who played before 1.0. Claim it and launch it once before 13 December and both readings are satisfied; the switch on 14 December only affects people who have not claimed it.
   - **Can I claim them from mainland China?**: Epic does not list this edition there, and Russia is the same; the Steam giveaway has no regional restriction, though whether the store page opens still depends on your local network.
+  - **How often is this page updated?**: With each new giveaway window: new entries go in first, expired ones are marked Ended and sink to the bottom, and only the last five from the past 30 days are kept.
 
   ## Notes and open questions
 
@@ -103,7 +109,7 @@ tool: game-toc
 3. 点 Get 走 $0 结账；商店页标注需要 Ubisoft 账号，提前登录好 Ubisoft Connect。
 4. 12-17 16:00 UTC 前领完，之后在客户端下载。
 
-- [Steam：Ruins To Fortress 免费入库](/d/steam-ruins-to-fortress-free/)：另一条免费窗口，12-13 前领取就一直免费 →
+- [Steam：Ruins To Fortress 免费入库](/d/ruins-to-fortress/)：另一条免费窗口，12-13 前领取就一直免费 →
 
 ### Steam：Ruins To Fortress，12-13 前领取永久免费
 
@@ -118,13 +124,18 @@ tool: game-toc
 3. 确认按钮是「Add to Library」而不是价格，点它。
 4. 领进库后启动一次游戏；12-13 前完成，之后随时下载。
 
-- [Epic：Skull and Bones 豪华版免费领](/d/epic-skull-and-bones-deluxe-free/)：另一条免费窗口，$39.99 到 12-18 00:00 →
+- [Epic：Skull and Bones 豪华版免费领](/d/skull-and-bones-deluxe-edition/)：另一条免费窗口，$39.99 到 12-18 00:00 →
+
+## 已结束
+
+- [Epic 周免：Strange Antiquities（2026-12-10 已结束）](/d/epic-strange-antiquities-free/)：原价约 $18 的解谜经营游戏，免费期 12-03 至 12-10，现在恢复原价 →
 
 ## 常见问题
 
 - **这两条要绑卡或订阅吗？**：都不要。Epic 那条结账 $0，Steam 那条点一下直接入库、连结账都没有；Epic 要绑的是 Ubisoft 账号，不是支付方式。
 - **Ruins To Fortress 领了之后还会开始收费吗？**：不会，但两处官方说法不一样：12-09 公告写领进库就永久保留，商店页「关于本游戏」写 1.0 前玩过才保留。12-13 前领进库再启动一次，两个条件都满足；12-14 转付费只影响没领的人。
 - **中国大陆能领吗？**：Epic 这条在中国大陆与俄罗斯的免费列表里都没有；Steam 那条没有地区限制，但商店页能不能打开仍看本地网络。
+- **这一页多久更新一次？**：跟着免费窗口走——有新档就加在最前，过期的标「已结束」沉到最底部，只保留最近 30 天内的 5 条。
 
 ## 提醒与待核实
 

@@ -1,6 +1,6 @@
 ---
 title: '[全球]Steam免费入库Ruins To Fortress：12-13前领，之后转$6.99'
-url: steam-ruins-to-fortress-free
+url: ruins-to-fortress
 category: software
 link: https://store.steampowered.com/app/2585860/
 domain: store.steampowered.com
