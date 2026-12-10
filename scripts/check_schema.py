@@ -261,8 +261,8 @@ def check_jsonld(
         p = root / rel
         if p.exists():
             pages.append(p)
-    # 合规页：/about/ /privacy/ /disclosure/ 与 /en/ 下的三份
-    for slug in ("about", "privacy", "disclosure"):
+    # 合规页：/about/ /privacy/ /disclosure/ 与 /en/ 下的三份；友链页：/links/ 与 /en/links/
+    for slug in ("about", "privacy", "disclosure", "links"):
         for rel in (f"{slug}/index.html", f"en/{slug}/index.html"):
             p = root / rel
             if p.exists():
@@ -362,10 +362,10 @@ def check_jsonld(
                 errors += [f"{rel}：{msg}" for msg in _article_errors(article)]
             if "BreadcrumbList" not in types:
                 errors.append(f"{rel}：缺 BreadcrumbList")
-        elif rel.split("/")[0] in ("about", "privacy", "disclosure") or (
-            rel.startswith("en/") and rel.split("/")[1] in ("about", "privacy", "disclosure")
+        elif rel.split("/")[0] in ("about", "privacy", "disclosure", "links") or (
+            rel.startswith("en/") and rel.split("/")[1] in ("about", "privacy", "disclosure", "links")
         ):
-            # 合规页只要一段 WebPage + BreadcrumbList（没有列表、没有 Offer）
+            # 合规页与友链页只要一段 WebPage + BreadcrumbList（没有列表、没有 Offer）
             for wanted in ("WebPage", "BreadcrumbList"):
                 if wanted not in types:
                     errors.append(f"{rel}：缺 {wanted}")

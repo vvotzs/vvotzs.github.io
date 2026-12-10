@@ -400,6 +400,8 @@ U: dict[str, tuple[str, str]] = {
     "legal_privacy": ("隐私", "Privacy"),
     "legal_disclosure": ("披露", "Disclosure"),
     "legal_aria": ("站点信息", "Site information"),
+    # 2026-12-10 站长：页脚法务行加「友链」两个字，排在 Cookie 设置之后、备案号之前
+    "links_nav": ("友链", "Links"),
     "legal_updated": ("最后更新 {d}", "Last updated {d}"),
     "legal_nav_aria": ("站点信息页面", "Site information pages"),
     # 页脚 Cookie 设置按钮（点开同意面板）与推广 / 返佣小标
@@ -1761,6 +1763,134 @@ LEGAL_PAGES: dict[str, dict[str, dict]] = {
         },
     },
 }
+
+# ---------------------------------------------------------------- 友情链接页（/links/ /en/links/）
+# 2026-12-10 建设：版式照 Hark 出的整页预览（站长看过并认可，只改逻辑）：面包屑、头图区
+# （小羊站标 + 一句招呼）、精选友链卡片、申请友链、复制本站信息。与预览不同的三处已定口径：
+#   1) 示例占位站全删，首条是真站（冷川档案馆），logo 本地存一份，链接 dofollow；
+#   2) 「提交申请」接现有 GAS（Deal Hunter Submit），不是 mailto——字段照对方友链表的四项；
+#   3) 不写联系邮箱（站长没给），只留申请按钮。
+# 页面文案改动日期写这里（同时进 sitemap 与 WebPage 的 dateModified）。
+LINKS_UPDATED = "2026-12-10"
+
+LINKS_PAGE: dict[str, dict] = {
+    "zh": {
+        "title": "友情链接 · 羊毛情报局",
+        "desc": (
+            "羊毛情报局的友情链接页：同赛道值得常看的优惠、eSIM、海外银行与跨境汇款站点，"
+            "互换友链要交的四项资料、我们自己的四项信息与申请方式都写在这一页。"
+        ),
+        "h1": "友情链接",
+        "lead": "我们自己也常逛的站。欢迎同样认真做内容的朋友来交换。",
+        "count": "共 {n} 个站",
+        "updated": "最后更新 {d}",
+        "list_h": "朋友们",
+        "apply_h": "申请友链",
+        "steps": (
+            "原创内容为主，能正常访问，近 3 个月有更新。",
+            "先在贵站挂上本站链接，再点下面的「提交申请」填四项资料。",
+            "收到后一周内回复；长期打不开的站会移出列表。",
+        ),
+        "own": (
+            ("名称", "羊毛情报局 BrickSub", ""),
+            ("网址", "https://bricksub.com/", ""),
+            ("图标", "https://bricksub.com/assets/apple-touch-icon.png", ""),
+            ("简介", None, "fl-desc"),  # None：渲染时填首页 meta description（build_site.ZH_DESC）
+        ),
+        "apply_btn": "提交申请",
+        "copy_btn": "复制本站信息",
+        "copy_done": "已复制本站信息",
+        "copy_manual": "请长按上面的资料复制",
+        "empty": ("虚位以待", "下一位就是你，看看下面怎么申请。"),
+        "form": {
+            "labels": ("网站名称", "网站链接", "Logo 链接", "网站简介"),
+            "hints": (
+                "访客在你站上看到的站名",
+                "站点首页地址，https 开头",
+                "48×48 以上的方形图，直接给图片地址",
+                "一句话说明站点内容，30 字内",
+            ),
+            "placeholders": ("你的站名", "https://", "https://…/logo.png", "这个站讲什么"),
+            "send": "发送申请",
+            "close": "收起",
+            "sending": "发送中…",
+            "ok": "收到了，谢谢你。双方都挂上链接后本站会收录。",
+            "fail": "没发出去，检查网络后再试一次。",
+            "need": "站名和链接都要填。",
+            "notes_logo": "Logo: ",
+            "notes_desc": "简介: ",
+            "region": "友链",
+            "wait": "刚提交过，请等几秒再试",
+        },
+    },
+    "en": {
+        "title": "Links · Deal Hunter",
+        "desc": (
+            "Friends of Deal Hunter: hand-checked deal, eSIM, overseas bank and money-transfer sites worth "
+            "reading, plus the four details a link swap needs."
+        ),
+        "h1": "Links",
+        "lead": "Sites we read ourselves. If you make original content in the same lane, let's swap links.",
+        "count": "{n} sites",
+        "count_one": "{n} site",
+        "updated": "Last updated {d}",
+        "list_h": "Friends",
+        "apply_h": "Swap links",
+        "steps": (
+            "Original content, loads normally, updated in the last three months.",
+            "Put our link on your site first, then use Submit below with the four details.",
+            "We reply within a week; sites that stay down get removed.",
+        ),
+        "own": (
+            ("Name", "Deal Hunter · BrickSub", ""),
+            ("URL", "https://bricksub.com/", ""),
+            ("Logo", "https://bricksub.com/assets/apple-touch-icon.png", ""),
+            ("Description", None, "fl-desc"),  # None：渲染时填首页 meta description（build_site.EN_DESC）
+        ),
+        "apply_btn": "Submit",
+        "copy_btn": "Copy our details",
+        "copy_done": "Our details copied",
+        "copy_manual": "Press and hold to copy",
+        "empty": ("Your site here", "Be the next one — see how below."),
+        "form": {
+            "labels": ("Site name", "Site URL", "Logo URL", "Description"),
+            "hints": (
+                "The name visitors see on your site",
+                "Your homepage, starting with https",
+                "A square image, 48x48 or larger: a direct image URL",
+                "One sentence on what your site covers, under 30 words",
+            ),
+            "placeholders": ("Your site name", "https://", "https://…/logo.png", "What your site covers"),
+            "send": "Send request",
+            "close": "Close",
+            "sending": "Sending…",
+            "ok": "Got it, thank you. We list a site once both sides carry the link.",
+            "fail": "It did not go through. Check your connection and try again.",
+            "need": "Site name and URL are both required.",
+            "notes_logo": "Logo: ",
+            "notes_desc": "Description: ",
+            "region": "友链",
+            "wait": "Just sent — please wait a few seconds",
+        },
+    },
+}
+
+# 友链列表（顺序就是页面上的顺序）。logo 一律本地存一份（assets/links/），不热链对方站点：
+# 热链既受对方防盗链影响，也让页面多一个外部依赖。字段是 (中文, English) 一组。
+LINKS_SITES: list[dict] = [
+    {
+        "name": ("冷川档案馆", "Lengchuan Archive"),
+        "url": "https://www.lengchuan.cn/",
+        "display": "www.lengchuan.cn",
+        "tag": ("博客", "Blog"),
+        # 简介照对方首页 meta description 自己写的范围（云居民、海外服务、eSIM、实用技术教程），只压成一句
+        "desc": (
+            "云居民、海外服务、eSIM 与实用技术教程。",
+            "Cloud residents, overseas services, eSIM and hands-on tech tutorials.",
+        ),
+        "logo": "/assets/links/lengchuan-cn.webp",
+    },
+]
 
 # 页脚那一行极简文字链接的顺序：(页面 slug, 文案 key)
 LEGAL_LINKS = (("about", "legal_about"), ("privacy", "legal_privacy"), ("disclosure", "legal_disclosure"))

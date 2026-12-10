@@ -109,6 +109,9 @@ from i18n import (  # noqa: E402
     LEGAL_LINKS,
     LEGAL_PAGES,
     LEGAL_UPDATED,
+    LINKS_PAGE,
+    LINKS_SITES,
+    LINKS_UPDATED,
     U,
     load_en,
     short_date_en,
@@ -4410,7 +4413,13 @@ def legal_footer(lang: str) -> str:
         f'{al(*U["cookie_settings_aria"])}>{e(ui("cookie_settings"))}</button>'
         if CONSENT_REQUIRED == "1" else ""
     )
-    tail = sep + cookie if cookie else ""
+    # 2026-12-10 站长：「页脚加友链两个字就行了 放备案号前面」——只在法务行尾多这一条链接，
+    # 文案、顺序、样式一个都不动（Cookie 设置仍在它前面，备案号仍由 icp_footer 接在后面）。
+    links_entry = (
+        f'<a href="/{e(legal_path("links", lang))}">'
+        f'{e(U["links_nav"][1] if is_en else U["links_nav"][0])}</a>'
+    )
+    tail = (sep + cookie if cookie else "") + sep + links_entry
     # 2026-12-04 Jun：页脚的「实操指南 / Guides」入口下线（顶栏胶囊保留）
     return (
         f'<span class="foot-legal" {al(*U["legal_nav_aria"])}>'
@@ -4612,6 +4621,409 @@ def write_legal_pages(today) -> int:
                 compact_html(render_legal_page(kind, lang, today)), encoding="utf-8"
             )
             count += 1
+    return count
+
+
+# ------------------------------------------- 友情链接页（/links/ 与 /en/links/）
+# 2026-12-10 建设：整页版式照 Hark 出的预览（站长看过并认可，只改逻辑）。与预览不同的三处
+# 已定口径：示例占位站全删、首条放真站（冷川档案馆）；「写信申请」换成表单直投现有 GAS
+# （Deal Hunter Submit，字段照对方友链表的四项）；不写联系邮箱。
+# 样式全部 .fl- 前缀、随页面内联，全站 style.min.css / detail.min.css 一个字都不动。
+
+LINKS_CSS = """<style>
+.fl-hero{position:relative;display:flex;align-items:center;gap:20px;margin:6px 0 30px;padding:4px 0}
+.fl-hero h1{font-size:26px;line-height:1.25;margin:0 0 6px;color:var(--ink);letter-spacing:-.01em}
+.fl-hero p{margin:0;color:var(--ink-2);font-size:14.5px;line-height:1.7}
+.fl-hero .fl-cnt{margin-top:8px;font-size:12px;color:var(--ink-4)}
+.fl-logo{flex:0 0 auto;width:240px;height:auto;margin-left:auto;transform:rotate(-3deg);filter:drop-shadow(0 6px 14px rgba(154,74,16,.14))}
+.fl-h2{font-size:13px;font-weight:700;color:var(--ink-3);margin:0 0 12px;letter-spacing:.02em}
+.fl-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:36px}
+.fl-card{display:flex;align-items:center;gap:12px;padding:14px;border-radius:var(--r-md);background:var(--paper);box-shadow:var(--shadow-1);color:inherit;text-decoration:none;transition:transform .15s,box-shadow .15s;min-width:0}
+.fl-card:hover{transform:translateY(-2px);box-shadow:var(--shadow-2)}
+.fl-ic{flex:0 0 40px;width:40px;height:40px;border-radius:12px;overflow:hidden;display:grid;place-items:center;background:var(--accent-soft);font-weight:700;font-size:17px;color:var(--accent-text)}
+.fl-ic img{width:40px;height:40px;object-fit:cover;display:block}
+.fl-ic .fav-fallback{display:grid;place-items:center;width:100%;height:100%;font-weight:700;font-size:17px;color:var(--accent-text)}
+.fl-tx{display:flex;flex-direction:column;min-width:0;flex:1}
+.fl-n{font-size:15px;font-weight:700;color:var(--ink);display:flex;align-items:center;gap:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fl-tag{font-style:normal;font-size:11px;font-weight:600;color:var(--ink-4)}
+.fl-d{font-size:13px;line-height:1.55;color:var(--ink-2);margin-top:2px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.fl-u{font-size:11.5px;color:var(--ink-4);margin-top:3px;font-family:var(--mono);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fl-ar{flex:0 0 12px;width:12px;height:12px;color:var(--ink-4);align-self:flex-start;margin-top:4px}
+.fl-card.is-empty{background:transparent;box-shadow:none;outline:1.5px dashed var(--line-2);outline-offset:-1.5px}
+.fl-card.is-empty:hover{transform:none;outline-color:var(--tan-mid)}
+.fl-card.is-empty .fl-n{color:var(--ink-3)}
+.fl-sheep-s{flex:0 0 40px;width:40px;height:auto;margin:0;transform:rotate(-6deg)}
+.fl-apply{position:relative;overflow:hidden;border-radius:var(--r-lg);background:var(--bg-deep);padding:22px 150px 22px 22px;margin-bottom:28px}
+.fl-apply ol{margin:0 0 16px;padding-left:20px;color:var(--ink-2);font-size:14px;line-height:1.8}
+.fl-info{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:13.5px;margin:0 0 14px}
+.fl-info dt{color:var(--ink-4)}
+.fl-info dd{margin:0;color:var(--ink);font-family:var(--mono);font-size:12.5px;word-break:normal;overflow-wrap:break-word;line-height:1.7}
+.fl-info dd.fl-desc{font-family:var(--font);font-size:13.5px;line-height:1.75}
+.fl-btns{display:flex;flex-wrap:wrap;gap:10px}
+.fl-btn{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 16px;border-radius:999px;border:0;background:var(--accent-strong);color:#fff;font:600 13.5px var(--font);cursor:pointer}
+.fl-btn.ghost{background:transparent;color:var(--accent-strong);box-shadow:inset 0 0 0 1.5px var(--tan-mid)}
+.fl-btn:disabled{opacity:.6;cursor:default}
+.fl-form{margin:16px 0 0;max-width:520px;display:grid;gap:10px}
+.fl-form[hidden]{display:none}
+.fl-f{display:grid;gap:4px}
+.fl-f label{font-size:12.5px;font-weight:600;color:var(--ink-3)}
+.fl-f input,.fl-f textarea{width:100%;box-sizing:border-box;padding:9px 11px;border-radius:10px;border:1.5px solid var(--line-2);background:var(--paper);font:400 14px/1.5 var(--font);color:var(--ink)}
+.fl-f input:focus,.fl-f textarea:focus{outline:none;border-color:var(--accent-strong)}
+.fl-f textarea{resize:vertical;min-height:60px}
+.fl-hint{font-size:11.5px;color:var(--ink-4);line-height:1.5}
+.fl-msg{margin:0;font-size:13px;color:var(--ink-2);min-height:1.2em;line-height:1.6}
+.fl-msg.ok{color:var(--accent-text)}
+.fl-msg.err{color:#B42318}
+.fl-hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.fl-peek{position:absolute;right:-22px;bottom:-18px;width:150px;height:auto;transform:rotate(-8deg);pointer-events:none}
+.fl-apply.is-form .fl-peek{display:none}
+@media (max-width:768px){
+ .fl-hero{flex-direction:column-reverse;align-items:flex-start;gap:14px;margin-bottom:22px}
+ .fl-logo{width:190px;margin-left:-4px}
+ .fl-hero h1{font-size:23px}
+ .fl-grid{grid-template-columns:1fr;gap:10px;margin-bottom:28px}
+ .fl-apply{padding:18px 18px 22px}
+ .fl-peek{width:96px;right:-10px;bottom:-26px}
+}
+</style>"""
+
+# 「提交申请」表单：纯原生 fetch 直投现有 GAS（和首页投稿弹窗同一个端点、同一套字段与
+# 防刷：蜜罐 hp_x7 + 停留时长 elapsed_ms + 5 秒客户端冷却）。CFG 由渲染时按页面语言注入。
+# 成功才清空并收起表单；GAS 的服务端去重（同一链接 30 分钟）会让重复提交直接回 ok。
+LINKS_FORM_JS = """<script>
+(function(){
+  var CFG=__CFG__;
+  var panel=document.getElementById("fl-apply");
+  var openBtn=document.getElementById("fl-open");
+  var form=document.getElementById("fl-form");
+  if(!panel||!openBtn||!form)return;
+  var sendBtn=document.getElementById("fl-send");
+  var closeBtn=document.getElementById("fl-close");
+  var msg=document.getElementById("fl-msg");
+  var hpEl=document.getElementById("fl-hp");
+  var openedAt=Date.now();
+  /* 5 秒防重复冷却（照首页 app.js）：起点存 sessionStorage，刷新也还在，只有请求失败才清零。 */
+  var SENT_KEY="fl_last_sent";
+  var COOLDOWN_MS=5000;
+  function readSentAt(){try{var v=parseInt(sessionStorage.getItem(SENT_KEY),10);return isNaN(v)?0:v;}catch(e){return 0;}}
+  var lastSentAt=readSentAt();
+  function writeSentAt(t){lastSentAt=t;try{if(t)sessionStorage.setItem(SENT_KEY,String(t));else sessionStorage.removeItem(SENT_KEY);}catch(e){}}
+  function say(text,cls){msg.textContent=text;msg.className="fl-msg"+(cls?" "+cls:"");}
+  function openForm(){
+    form.hidden=false;panel.classList.add("is-form");openBtn.hidden=true;openBtn.setAttribute("aria-expanded","true");openedAt=Date.now();
+    if(window.matchMedia("(min-width:769px)").matches){var first=form.querySelector("input");if(first)first.focus();}
+  }
+  function closeForm(){form.hidden=true;panel.classList.remove("is-form");openBtn.hidden=false;openBtn.setAttribute("aria-expanded","false");}
+  openBtn.addEventListener("click",openForm);
+  closeBtn.addEventListener("click",function(){closeForm();say("");});
+  function val(id){var el=document.getElementById(id);return el?(el.value||"").trim():"";}
+  sendBtn.addEventListener("click",function(){
+    if(sendBtn.disabled)return;
+    if(Date.now()-lastSentAt<COOLDOWN_MS){say(CFG.wait,"err");return;}
+    var name=val("fl-name"),url=val("fl-url"),logo=val("fl-logo"),desc=val("fl-desc");
+    if(!name||!url){say(CFG.need,"err");return;}
+    var notes=(logo?CFG.logo+logo+"\\n":"")+(desc?CFG.desc+desc:"");
+    var body=new URLSearchParams();
+    body.set("name",name);body.set("url",url);body.set("region",CFG.region);
+    body.set("notes",notes);body.set("lang",CFG.lang);
+    body.set("hp_x7",hpEl?hpEl.value:"");
+    body.set("elapsed_ms",String(Date.now()-openedAt));
+    sendBtn.disabled=true;writeSentAt(Date.now());say(CFG.sending,"");
+    fetch(CFG.endpoint,{method:"POST",mode:"cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:body.toString()})
+      .then(function(r){return r.json();})
+      .then(function(d){
+        sendBtn.disabled=false;
+        if(d&&d.ok){form.reset();closeForm();say(CFG.ok,"ok");return;}
+        /* 失败允许立即重试；限流 / 忙 / 太快 → 「请等几秒」，其余（网络、额度、发信失败）→「检查网络」 */
+        writeSentAt(0);
+        var code=d&&d.error;
+        say(code==="rate_limited"||code==="busy"||code==="too_fast"?CFG.wait:CFG.fail,"err");
+      })
+      .catch(function(){sendBtn.disabled=false;writeSentAt(0);say(CFG.fail,"err");});
+  });
+})();
+</script>"""
+
+
+def links_card(site: dict, lang: str) -> str:
+    """一张友链卡：本地图标 + 站名 + 一句简介 + 站点地址，整卡新标签打开的 dofollow 直链。
+
+    rel 只写 noopener（新标签的安全要求），刻意不加 nofollow / sponsored——友链就是要传权重。
+    图标本地存一份；加载失败按全站惯例退成首字母块（DP_FAV_JS）。
+    """
+    pick = 1 if lang == "en" else 0
+    name = str(site["name"][pick])
+    monogram = e(name[:1])
+    return (
+        f'<a class="fl-card" href="{e(site["url"])}" target="_blank" rel="noopener">'
+        f'<span class="fl-ic"><img src="{e(site["logo"])}" width="40" height="40" alt="" '
+        f'loading="lazy" decoding="async" '
+        f'onerror="window.__favFallback&&window.__favFallback(this)">'
+        f'<span class="fav-fallback" style="display:none" aria-hidden="true">{monogram}</span></span>'
+        f'<span class="fl-tx"><span class="fl-n">{e(name)}'
+        f'<em class="fl-tag">{e(str(site["tag"][pick]))}</em></span>'
+        f'<span class="fl-d">{e(str(site["desc"][pick]))}</span>'
+        f'<span class="fl-u">{e(str(site["display"]))}</span></span>'
+        '<svg class="fl-ar" viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 8.5 8.5 3.5M4.5 3.5h4v4" '
+        'fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" '
+        'stroke-linejoin="round"/></svg></a>'
+    )
+
+
+def render_links_page(lang: str, today) -> str:
+    """一页友链（单语）：面包屑 + 头图区 + 友链卡片 + 申请友链（表单 + 复制本站信息）+ 页脚。"""
+    set_lang(lang)
+    is_en = lang == "en"
+    page = LINKS_PAGE[lang]
+    form = page["form"]
+    site_name = "Deal Hunter" if is_en else "羊毛情报局"
+    home = "/en/" if is_en else "/"
+    canon = SITE_URL + legal_path("links", lang)
+    other_lang = "zh" if is_en else "en"
+    switch_href = "/" + legal_path("links", other_lang)
+    switch_lang = "zh-CN" if is_en else "en"
+    switch_aria = ui("page_switch_aria_zh") if is_en else ui("page_switch_aria")
+    og_image = OG_IMAGE_EN if is_en else OG_IMAGE
+    # 本站四项里的「简介」直接取首页 meta description（中英各一版），不另写一份
+    meta_desc = EN_DESC if is_en else ZH_DESC
+    # 英文一个站时用单数（"1 site" 而不是 "1 sites"）
+    count_tpl = page.get("count_one") if (is_en and len(LINKS_SITES) == 1) else None
+    count_line = (
+        (count_tpl or page["count"]).format(n=len(LINKS_SITES))
+        + " · " + page["updated"].format(d=LINKS_UPDATED)
+    )
+    cards = "".join(links_card(site, lang) for site in LINKS_SITES)
+    empty_name, empty_desc = page["empty"]
+    own_vals = [meta_desc if value is None else str(value) for _label, value, _cls in page["own"]]
+    own = "".join(
+        f'<dt>{e(label)}</dt>'
+        + (f'<dd class="{cls}">{e(val)}</dd>' if cls else f'<dd>{e(val)}</dd>')
+        for (label, _value, cls), val in zip(page["own"], own_vals)
+    )
+    # 一键复制的四行：名称 / 链接 / Logo / 简介（顺序照对方友链表，粘过去一格一行）
+    copy_attr = e("\n".join(own_vals)).replace("\n", "&#10;")
+
+    def field(i: int, fid: str, multiline: bool = False, maxlen: int = 200) -> str:
+        labels, hints, phs = form["labels"], form["hints"], form["placeholders"]
+        if multiline:
+            ctl = (
+                f'<textarea id="fl-{fid}" rows="2" maxlength="{maxlen}" '
+                f'placeholder="{e(phs[i])}"></textarea>'
+            )
+        else:
+            ctl = (
+                f'<input id="fl-{fid}" type="text" maxlength="{maxlen}" autocomplete="off" '
+                f'spellcheck="false" placeholder="{e(phs[i])}">'
+            )
+        return (
+            f'<div class="fl-f"><label for="fl-{fid}">{e(labels[i])}</label>{ctl}'
+            f'<span class="fl-hint">{e(hints[i])}</span></div>'
+        )
+
+    # 站名前端就卡 80：服务端 MAX_NAME=80（docs/apps-script-submit.gs）会静默截断，两头对齐才不丢字
+    fields = field(0, "name", maxlen=80) + field(1, "url") + field(2, "logo") + field(3, "desc", True)
+    js_cfg = json.dumps(
+        {
+            "endpoint": SUBMIT_ENDPOINT,
+            "lang": lang,
+            "region": form["region"],
+            "need": form["need"],
+            "sending": form["sending"],
+            "ok": form["ok"],
+            "fail": form["fail"],
+            "wait": form["wait"],
+            "logo": form["notes_logo"],
+            "desc": form["notes_desc"],
+        },
+        ensure_ascii=False,
+    )
+    form_js = LINKS_FORM_JS.replace("__CFG__", js_cfg)
+
+    ld = ld_json(
+        [
+            {
+                "@context": "https://schema.org",
+                "@type": "WebPage",
+                "@id": canon + "#webpage",
+                "url": canon,
+                "name": page["title"],
+                "description": page["desc"],
+                "inLanguage": "en" if is_en else "zh-CN",
+                "isPartOf": {"@type": "WebSite", "@id": SITE_WEB_ID},
+                "breadcrumb": {"@id": canon + "#breadcrumb"},
+                "dateModified": LINKS_UPDATED,
+            },
+            {
+                "@context": "https://schema.org",
+                "@type": "BreadcrumbList",
+                "@id": canon + "#breadcrumb",
+                "itemListElement": [
+                    {
+                        "@type": "ListItem",
+                        "position": 1,
+                        "name": ui("dp_crumb_home"),
+                        "item": SITE_URL + ("en/" if is_en else ""),
+                    },
+                    {"@type": "ListItem", "position": 2, "name": page["h1"], "item": canon},
+                ],
+            },
+        ],
+        indent=2,
+    )
+
+    return f"""<!DOCTYPE html>
+<html lang="{"en" if is_en else "zh-CN"}" data-lang="{"en" if is_en else "zh"}" data-today="{today.isoformat()}" data-consent-required="{CONSENT_REQUIRED}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+{security_meta()}
+<title>{e(page["title"])}</title>
+<meta name="description" content="{e(page["desc"])}">
+<meta name="author" content="{site_name}">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#FAF4EC">
+<link rel="canonical" href="{canon}">
+<link rel="alternate" hreflang="zh-CN" href="{SITE_URL + legal_path("links", "zh")}">
+<link rel="alternate" hreflang="en" href="{SITE_URL + legal_path("links", "en")}">
+<link rel="alternate" hreflang="x-default" href="{SITE_URL + legal_path("links", "en")}">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="{SITE_WEB_NAME}">
+<meta property="og:locale" content="{"en_US" if is_en else "zh_CN"}">
+<meta property="og:locale:alternate" content="{"zh_CN" if is_en else "en_US"}">
+<meta property="og:title" content="{e(page["title"])}">
+<meta property="og:description" content="{e(page["desc"])}">
+<meta property="og:url" content="{canon}">
+<meta property="og:image" content="{og_image}?v={OG_IMAGE_VER}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/jpeg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{e(page["title"])}">
+<meta name="twitter:description" content="{e(page["desc"])}">
+<meta name="twitter:image" content="{og_image}?v={OG_IMAGE_VER}">
+<meta name="twitter:image:alt" content="{e(page["title"])}">
+
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="96x96" href="/assets/favicon-96.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/assets/css/style.min.css?v={asset_ver('assets/css/style.min.css')}">
+<link rel="stylesheet" href="/assets/css/detail.min.css?v={asset_ver('assets/css/detail.min.css')}">
+{consent_css_link()}
+<meta name="dh-copy" content="{e(page["copy_done"])}|{e(page["copy_manual"])}">
+<script src="/assets/js/copy.min.js?v={asset_ver('assets/js/copy.min.js')}" defer></script>
+{LINKS_CSS}
+
+<script type="application/ld+json">
+{ld}
+</script>
+{adsense_head()}
+</head>
+<body class="dp">
+
+{sprite_svg(("chevron",))}
+{vector_defs()}
+
+<header class="topbar">
+  <div class="shell topbar-in">
+    <a class="brand" href="{home}" {al(*U['brand_aria'])}>
+      <img class="brand-mark" src="/assets/favicon-96.png" alt=""
+           width="30" height="30" decoding="async">
+      <span class="brand-text">
+        <span class="brand-name">{ui('brand')}</span>
+        <span class="brand-sub">{ui('brand_sub')}</span>
+      </span>
+    </a>
+    <div class="dp-top">
+      {dp_guides_pill()}
+    </div>
+  </div>
+</header>
+{dp_float_html(switch_href, switch_lang, switch_aria)}
+
+<main id="top">
+  <div class="shell dp-wrap">
+    <nav class="dp-crumbs" {al(*U['dp_crumb_aria'])}>
+      <a href="{home}">{ui('dp_crumb_home')}</a>
+      <span class="dp-sep" aria-hidden="true">/</span>
+      <span class="dp-cur">{e(page["h1"])}</span>
+    </nav>
+
+    <header class="fl-hero">
+      <div>
+        <h1>{e(page["h1"])}</h1>
+        <p>{e(page["lead"])}</p>
+        <p class="fl-cnt">{e(count_line)}</p>
+      </div>
+      <img class="fl-logo" src="/assets/links/bricksub-logo.webp" alt="{e(site_name)}"
+           width="240" height="57" decoding="async">
+    </header>
+
+    <h2 class="fl-h2">{e(page["list_h"])}</h2>
+    <div class="fl-grid">
+{cards}
+<a class="fl-card is-empty" href="#apply">
+<img class="fl-sheep-s" src="/assets/links/sheep.webp" alt="" width="40" height="42" loading="lazy" decoding="async">
+<span class="fl-tx"><span class="fl-n">{e(empty_name)}</span><span class="fl-d">{e(empty_desc)}</span></span></a>
+    </div>
+
+    <h2 class="fl-h2" id="apply">{e(page["apply_h"])}</h2>
+    <section class="fl-apply" id="fl-apply">
+      <ol>
+        {"".join(f"<li>{e(step)}</li>" for step in page["steps"])}
+      </ol>
+      <dl class="fl-info">
+        {own}
+      </dl>
+      <div class="fl-btns">
+        <button class="fl-btn" type="button" id="fl-open" aria-expanded="false" aria-controls="fl-form">{e(page["apply_btn"])}</button>
+        <button class="fl-btn ghost url-copy" type="button" data-copy="{copy_attr}">{e(page["copy_btn"])}</button>
+      </div>
+      <form class="fl-form" id="fl-form" hidden novalidate>
+        {fields}
+        <div class="fl-btns">
+          <button class="fl-btn" type="button" id="fl-send">{e(form["send"])}</button>
+          <button class="fl-btn ghost" type="button" id="fl-close">{e(form["close"])}</button>
+        </div>
+        <p class="fl-msg" id="fl-msg" role="status" aria-live="polite"></p>
+      </form>
+      <!-- 蜜罐：机器人才会填的陷阱字段，视觉上移出屏幕。写法照首页 #sd-hp（build_site.py 的 sd-form）：
+           ① textarea 而不是 input type=text（安卓 Chrome 只按控件类型弹填充辅助栏）；
+           ② 没有 label（原来那个「公司/组织」会让 Chrome 地址自动填充当成 organization 字段填上）；
+           ③ 不在 <form> 里——安卓 Chrome 的 Autofill 启发式看到 <form> 加这样的框就会填，
+           ④ 带密码管理器的四个豁免属性。id 仍是 fl-hp，表单 JS 照旧读它。 -->
+      <div class="fl-hp" aria-hidden="true"><textarea id="fl-hp" rows="1" tabindex="-1" autocomplete="off" spellcheck="false" data-lpignore="true" data-1p-ignore data-bwignore data-form-type="other"></textarea></div>
+      <img class="fl-peek" src="/assets/links/sheep.webp" alt="" width="150" height="157" loading="lazy" decoding="async">
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="shell foot-line">
+    <span class="foot-brand">{ui('foot_brand', y=today.year)}</span>
+    {legal_footer(lang)}
+    {icp_footer()}
+  </div>
+</footer>
+
+{DP_FAV_JS}
+{form_js}
+{consent_js()}
+</body>
+</html>
+"""
+
+
+def write_links_pages(today) -> int:
+    """写 2 个友链页：/links/ 与 /en/links/（与合规页同一套纯静态写法）。"""
+    count = 0
+    for lang, base in (("zh", ROOT), ("en", ROOT / "en")):
+        out = base / "links" / "index.html"
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_text(compact_html(render_links_page(lang, today)), encoding="utf-8")
+        count += 1
     return count
 
 
@@ -10278,6 +10690,7 @@ def check_page_descriptions() -> None:
     pages += [GUIDES_DIR_EN / s / "index.html" for s in GUIDE_SLUGS if guide_has_en(s)]
     pages += [ROOT / k / "index.html" for k in LEGAL_PAGES]
     pages += [ROOT / "en" / k / "index.html" for k in LEGAL_PAGES]
+    pages += [ROOT / "links" / "index.html", ROOT / "en" / "links" / "index.html"]
     bad: list[str] = []
     short: list[str] = []
     for page in pages:
@@ -10318,7 +10731,7 @@ def check_page_descriptions() -> None:
 _STAGE_DIR = ROOT / "build" / "stage"
 _STAGE_DIRS = (
     "d", "en", "category", "archive", "guides",
-    "about", "privacy", "disclosure", "data/details", "assets/fav",
+    "about", "privacy", "disclosure", "links", "data/details", "assets/fav",
 )
 _STAGE_FILES = (
     "index.html", "404.html",
@@ -11589,6 +12002,8 @@ html:not(.js) .module:not(.hot-strip) .pager-bar{{ display: none; }}</style></no
     pages = write_deal_pages(deals, en_map, today, zh_only)
     # 6 个合规页：/about/ /privacy/ /disclosure/ 与 /en/ 下的三份
     legal_pages = write_legal_pages(today)
+    # 2 个友链页：/links/ 与 /en/links/
+    links_pages = write_links_pages(today)
     # 6 大类 × 中英 = 12 个静态目录页
     cat_pages = write_category_pages(deals, en_map, today, zh_only)
     # 常青指南页：/guides/ 与 /en/guides/ 汇总页 + /guides/<slug>/ 与 /en/guides/<slug>/ 各篇
@@ -11617,6 +12032,7 @@ html:not(.js) .module:not(.hot-strip) .pager-bar{{ display: none; }}</style></no
         + [GUIDES_DIR_EN / slug / "index.html" for slug in GUIDE_SLUGS if guide_has_en(slug)]
         + [GUIDES_DIR_EN / "index.html"]
         + [ROOT / "en" / kind / "index.html" for kind in LEGAL_PAGES]
+        + [ROOT / "en" / "links" / "index.html"]
     )
     # 违禁词（「站长」）：全部中英生成页与搜索索引零容忍
     check_banned_words()
@@ -11643,6 +12059,7 @@ html:not(.js) .module:not(.hot-strip) .pager-bar{{ display: none; }}</style></no
           f" + 汇总页 2 个（/guides/ 与 /en/guides/，各列 {len(GUIDE_SLUGS)} 篇）")
     print(f"  归档列表页：{arch_pages} 个（/archive/ 与 /en/archive/，共 {len([d for d in deals if d.get('status') == 'expired'])} 条已结束）")
     print(f"  合规页：{legal_pages} 个（about / privacy / disclosure 中英各一份）")
+    print(f"  友链页：{links_pages} 个（/links/ 与 /en/links/，列 {len(LINKS_SITES)} 个站）")
     print(f"  404 页：{nf_pages} 个（/404.html，GitHub Pages 自动接管未知路径）")
     print(f"  投票清单：data/deal-ids.json（{len(manifest_ids)} 条在售 id，不含归档）")
     print(

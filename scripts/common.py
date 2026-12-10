@@ -232,6 +232,7 @@ def _sitemap_groups(deals: list[dict], today_iso: str, zh_only: set[str] | froze
 
     GUIDES = dict(load_md_guides())  # 2026-12-07 起指南只来自 content/guides/*.md
     LEGAL_UPDATED = i18n.LEGAL_UPDATED
+    LINKS_UPDATED = i18n.LINKS_UPDATED
 
     # 指南页渲染时拿得到 zh_only 条目（中文指南照常链过去），dateModified 同口径
     deals_by_id = {str(d.get("id") or ""): d for d in all_deals}
@@ -288,6 +289,12 @@ def _sitemap_groups(deals: list[dict], today_iso: str, zh_only: set[str] | froze
             SITE_URL + slug + "/", SITE_URL + "en/" + slug + "/",
             LEGAL_UPDATED, "monthly", "0.4", "0.3",
         )
+
+    # 友链页：/links/ 与 /en/links/，lastmod 用 LINKS_UPDATED（与页面 dateModified 一致）
+    add_pair(
+        SITE_URL + "links/", SITE_URL + "en/links/",
+        LINKS_UPDATED, "monthly", "0.4", "0.3",
+    )
 
     for deal in all_deals:
         deal_id = str(deal.get("id") or "").strip()
