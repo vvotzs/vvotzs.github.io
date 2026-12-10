@@ -36,7 +36,7 @@ last_verified: '2026-12-02'
 verified: true
 draft: false
 title_en: '[US] Capital One checking bonus $400: MAKE400'
-meta_desc_en: 'The 360 Checking offer paid $400 for two $500+ direct deposits in 75 days with code MAKE400 through 9 Dec 2026.'
+meta_desc_en: 'The 360 Checking offer paid $400 for two $500+ direct deposits within 75 days using code MAKE400, before it closed on 9 Dec 2026.'
 value_en: $400
 highlight_en: $400 for a new 360 Checking with code MAKE400 plus two $500+ direct deposits in 75 days; no monthly fee or minimum balance
 regions_en: '[US] US citizens or green card holders with a 50-state/DC address, US phone and SSN/ITIN'
