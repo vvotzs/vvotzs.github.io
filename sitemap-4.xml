@@ -686,6 +686,24 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://bricksub.com/d/skull-and-bones-deluxe-edition/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/skull-and-bones-deluxe-edition/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/skull-and-bones-deluxe-edition/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/en/d/skull-and-bones-deluxe-edition/"/>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://bricksub.com/en/d/skull-and-bones-deluxe-edition/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/skull-and-bones-deluxe-edition/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/skull-and-bones-deluxe-edition/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/en/d/skull-and-bones-deluxe-edition/"/>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://bricksub.com/d/epic-skull-and-bones-deluxe-free/</loc>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/epic-skull-and-bones-deluxe-free/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/epic-skull-and-bones-deluxe-free/"/>
@@ -898,6 +916,24 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/opper-aleph-alpha-kolibri-1-1-free/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/en/d/opper-aleph-alpha-kolibri-1-1-free/"/>
     <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://bricksub.com/d/ruins-to-fortress/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/ruins-to-fortress/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/ruins-to-fortress/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/en/d/ruins-to-fortress/"/>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://bricksub.com/en/d/ruins-to-fortress/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/ruins-to-fortress/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/ruins-to-fortress/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/en/d/ruins-to-fortress/"/>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -4011,42 +4047,6 @@
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/capital-one-360-checking-400/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/capital-one-360-checking-400/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/en/d/capital-one-360-checking-400/"/>
-    <lastmod>2026-12-02</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.3</priority>
-  </url>
-  <url>
-    <loc>https://bricksub.com/d/santander-everyday-switch-240/</loc>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/santander-everyday-switch-240/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/santander-everyday-switch-240/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/en/d/santander-everyday-switch-240/"/>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.3</priority>
-  </url>
-  <url>
-    <loc>https://bricksub.com/en/d/santander-everyday-switch-240/</loc>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/santander-everyday-switch-240/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/santander-everyday-switch-240/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/en/d/santander-everyday-switch-240/"/>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.3</priority>
-  </url>
-  <url>
-    <loc>https://bricksub.com/d/bforbank-bforzen-330-2026/</loc>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/bforbank-bforzen-330-2026/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/bforbank-bforzen-330-2026/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/en/d/bforbank-bforzen-330-2026/"/>
-    <lastmod>2026-12-02</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.3</priority>
-  </url>
-  <url>
-    <loc>https://bricksub.com/en/d/bforbank-bforzen-330-2026/</loc>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/bforbank-bforzen-330-2026/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/bforbank-bforzen-330-2026/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/en/d/bforbank-bforzen-330-2026/"/>
     <lastmod>2026-12-02</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
