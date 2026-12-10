@@ -94,6 +94,7 @@ content:
         options:
           placeholder: 搜索或选择条目
           values:
+            - { value: "langsmith-managed-agents-plus-free-seat", label: "[全球]LangSmith Managed Agents：新升级 Plus 首月免1席（$39… · langsmith-managed-agents-plus-free-seat" }
             - { value: "gemini-team-standard-free-trial", label: "[美区]Gemini Team Standard：30天$0试用（1–5席，要绑卡） · gemini-team-standard-free-trial" }
             - { value: "moss-live-1-1-free", label: "[全球]MOSS-Live-1.1限时免费：实时语音/视频通话￥0、无截止日 · moss-live-1-1-free" }
             - { value: "tello-unlimited-15-3-months", label: "[美区]Tello圣诞Unlimited：前3个月$15/月（原$25，需在美国激活） · tello-unlimited-15-3-months" }

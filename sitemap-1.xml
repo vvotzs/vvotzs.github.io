@@ -236,6 +236,24 @@
     <priority>0.4</priority>
   </url>
   <url>
+    <loc>https://bricksub.com/guides/langsmith-managed-agents-setup/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/guides/langsmith-managed-agents-setup/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/guides/langsmith-managed-agents-setup/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/en/guides/langsmith-managed-agents-setup/"/>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bricksub.com/en/guides/langsmith-managed-agents-setup/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/guides/langsmith-managed-agents-setup/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/guides/langsmith-managed-agents-setup/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/en/guides/langsmith-managed-agents-setup/"/>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://bricksub.com/guides/meta-muse-mail-guide/</loc>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/guides/meta-muse-mail-guide/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/guides/meta-muse-mail-guide/"/>
@@ -4030,24 +4048,6 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/klarna-uk-card-referral-40-10/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/en/d/klarna-uk-card-referral-40-10/"/>
     <lastmod>2026-12-02</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://bricksub.com/d/revolut-referral/</loc>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/revolut-referral/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/revolut-referral/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/en/d/revolut-referral/"/>
-    <lastmod>2026-11-19</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://bricksub.com/en/d/revolut-referral/</loc>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/revolut-referral/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/revolut-referral/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/en/d/revolut-referral/"/>
-    <lastmod>2026-11-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
