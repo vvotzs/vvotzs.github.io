@@ -1064,6 +1064,24 @@
     <priority>0.3</priority>
   </url>
   <url>
+    <loc>https://bricksub.com/links/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/links/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/links/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/en/links/"/>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://bricksub.com/en/links/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/links/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/links/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/en/links/"/>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
     <loc>https://bricksub.com/d/gnoland-gnome-tavern-hackathon/</loc>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/gnoland-gnome-tavern-hackathon/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/gnoland-gnome-tavern-hackathon/"/>
@@ -4029,24 +4047,6 @@
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/lemfi-uk-referral-50/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/lemfi-uk-referral-50/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/en/d/lemfi-uk-referral-50/"/>
-    <lastmod>2026-11-19</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://bricksub.com/d/ig-uk-refer-free-share-1000/</loc>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/ig-uk-refer-free-share-1000/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/ig-uk-refer-free-share-1000/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/en/d/ig-uk-refer-free-share-1000/"/>
-    <lastmod>2026-11-19</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://bricksub.com/en/d/ig-uk-refer-free-share-1000/</loc>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/ig-uk-refer-free-share-1000/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/ig-uk-refer-free-share-1000/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/en/d/ig-uk-refer-free-share-1000/"/>
     <lastmod>2026-11-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
