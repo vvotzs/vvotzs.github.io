@@ -94,6 +94,10 @@ content:
         options:
           placeholder: 搜索或选择条目
           values:
+            - { value: "heydeer-free-code-review", label: "[全球]HeyDeer免费档：GitHub PR代码审查每月300 credits（首月1,0… · heydeer-free-code-review" }
+            - { value: "wondering-heart-free", label: "[全球]Epic免费送Wondering Heart：21幅插画拼图（原价$4.99，至202… · wondering-heart-free" }
+            - { value: "pinlody-midnight-gold-free", label: "[全球]Epic免费送PInlody Midnight Gold：音乐弹球（原价$4.99，至… · pinlody-midnight-gold-free" }
+            - { value: "ttpk-stove-free", label: "[全球]STOVE免费领TTPK：竖屏像素节奏动作（原价₩3,400，至12/24） · ttpk-stove-free" }
             - { value: "lenovo-legion-game-key-drops", label: "[全球]Lenovo Legion每月免费送Steam Key：12月还剩4场（常驻更新） · lenovo-legion-game-key-drops" }
             - { value: "wwxx-uk-free-subdomain", label: "[全球]wwxx.uk免费二级域名：.wwxx.uk/.kk5.uk任选，可接Cloudfla… · wwxx-uk-free-subdomain" }
             - { value: "epic-strange-antiquities-free", label: "[全球]Epic周免Strange Antiquities：原价约$18的解谜经营游戏（12/… · epic-strange-antiquities-free" }
