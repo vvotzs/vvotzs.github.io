@@ -12,7 +12,7 @@ value_tier: low
 utility: false
 backlogged: false
 highlight: Epic 把拼图游戏 Wondering Heart 从 $4.99 打到 $0，没有计时、可离线单人玩，领取即入库
-regions: '[全球] Epic 账号即可；德国、澳大利亚、巴西、俄罗斯、台湾、印尼、沙特、韩国商店读不到（官方黑名单）'
+regions: '[全球] Epic 账号即可；德、澳、巴西、俄、台、印尼、沙特、韩商店读不到'
 kyc_level: none
 identity_requirement: email
 residency_requirement: none

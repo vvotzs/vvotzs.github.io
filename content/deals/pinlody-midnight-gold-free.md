@@ -12,7 +12,7 @@ value_tier: low
 utility: false
 backlogged: false
 highlight: Epic 把音乐弹球 PInlody Midnight Gold 从 $4.99 打到 $0，点获取走 $0 结账就永久入库
-regions: '[全球] Epic 账号即可；德国、澳大利亚、巴西、俄罗斯、韩国商店读不到（官方黑名单）'
+regions: '[全球] Epic 账号即可；德、澳、巴西、俄、韩商店读不到'
 kyc_level: none
 identity_requirement: email
 residency_requirement: none
