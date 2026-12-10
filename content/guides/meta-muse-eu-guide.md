@@ -35,7 +35,7 @@ body_en: |
   - **EU 27**: opened 7 December — the launch this guide covers.
   - **Hong Kong, Taiwan, Korea, New Zealand**: launched on 10 December (App Store listing on 9 December).
   - **Total**: Meta publishes no list; an unwire report on 10 December says about 34 countries and regions (the US, the UK, Japan and the whole EU), but the list above adds up to about 39, so treat 34 as indicative only.
-  - **Mainland China**: not open and not a live market; registering from outside a live market breaks Meta's terms and risks a ban or age verification.
+  - **Mainland China**: not open and not a live market; registering from outside a live market breaks Meta's terms and risks a ban or age verification (the age check is community-reported).
 
   ## Getting in: iOS, Android, muse.ai and WhatsApp
 
@@ -236,7 +236,7 @@ Muse 是逐个市场开的，官方从没给过逐国名单，下面这份是拿
 - **欧盟 27 国**：12 月 7 日开通，就是这篇讲的这一批。
 - **香港、台湾、韩国、新西兰**：12 月 10 日开通（App Store 12 月 9 日上架）。
 - **总数**：官方不公布名单；unwire 12 月 10 日报道称约 34 个国家和地区（美国、英国、日本和整个欧盟），但按上面清单逐项加总约 39 个，两个数对不上，34 只作参考。
-- **中国大陆**：未开放，不在可注册市场内；跨区注册违反 Meta 条款，有封号与年龄验证风险。
+- **中国大陆**：未开放，不在可注册市场内；跨区注册违反 Meta 条款，有封号与年龄验证风险（年龄验证为社区实测）。
 
 ## 怎么进去：iOS、Android、muse.ai 与 WhatsApp
 
