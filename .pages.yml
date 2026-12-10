@@ -94,6 +94,8 @@ content:
         options:
           placeholder: 搜索或选择条目
           values:
+            - { value: "epic-skull-and-bones-deluxe-free", label: "[全球]Epic免费领Skull and Bones豪华版：原价$39.99的海战RPG（12… · epic-skull-and-bones-deluxe-free" }
+            - { value: "steam-ruins-to-fortress-free", label: "[全球]Steam免费入库Ruins To Fortress：12-13前领，之后转$6.99 · steam-ruins-to-fortress-free" }
             - { value: "langsmith-managed-agents-plus-free-seat", label: "[全球]LangSmith Managed Agents：新升级 Plus 首月免1席（$39… · langsmith-managed-agents-plus-free-seat" }
             - { value: "gemini-team-standard-free-trial", label: "[美区]Gemini Team Standard：30天$0试用（1–5席，要绑卡） · gemini-team-standard-free-trial" }
             - { value: "moss-live-1-1-free", label: "[全球]MOSS-Live-1.1限时免费：实时语音/视频通话￥0、无截止日 · moss-live-1-1-free" }
@@ -106,7 +108,6 @@ content:
             - { value: "ttpk-stove-free", label: "[全球]STOVE免费领TTPK：竖屏像素节奏动作（原价KRW 3,400，至12/24） · ttpk-stove-free" }
             - { value: "lenovo-legion-game-key-drops", label: "[全球]Lenovo Legion每月免费送Steam Key：12月还剩4场（常驻更新） · lenovo-legion-game-key-drops" }
             - { value: "wwxx-uk-free-subdomain", label: "[全球]wwxx.uk免费二级域名：.wwxx.uk/.kk5.uk任选，可接Cloudfla… · wwxx-uk-free-subdomain" }
-            - { value: "epic-strange-antiquities-free", label: "[全球]Epic周免Strange Antiquities：原价约$18的解谜经营游戏（12/… · epic-strange-antiquities-free" }
             - { value: "muse-ember-1-1-free-api", label: "[全球]Muse Ember 1.1免费API：100万上下文，OpenRouter免绑卡到1… · muse-ember-1-1-free-api" }
             - { value: "jegotrip-xmas-free-1day-esim", label: "[全球]JegoTrip免费1天eSIM：58国每日限量、500MB高速 · jegotrip-xmas-free-1day-esim" }
             - { value: "wenya-pro-3-months-producthunt", label: "[全球]Wenya码PRODUCTHUNT送3个月Pro（AI约时间，仅iPhone） · wenya-pro-3-months-producthunt" }
@@ -125,7 +126,6 @@ content:
             - { value: "proton-pass-basic-free-teams", label: "[全球]Proton Pass Basic：团队版永久免费（人数口径待核实） · proton-pass-basic-free-teams" }
             - { value: "fal-happy-wan-2-free-videos", label: "[全球]fal HappyWan登录送2段480p视频：限首发周（12/7起） · fal-happy-wan-2-free-videos" }
             - { value: "nogravity-switchmas-2026", label: "[美区]Switchmas 2026：11款Switch游戏限免（需持他家游戏） · nogravity-switchmas-2026" }
-            - { value: "manus-hong-kong-app-of-day-100k", label: "[香港]Manus香港App of the Day：活动期加赠100,000积分（至12/10… · manus-hong-kong-app-of-day-100k" }
             - { value: "merry-shipmas-2026", label: "[全球]Merry Shipmas黑客松：注册即送$100 OpenAI API免费额度（12… · merry-shipmas-2026" }
             - { value: "wows-ishizuchi-starter-pack-free", label: "[全球]World of Warships礼包限免$24.20（12/25止） · wows-ishizuchi-starter-pack-free" }
             - { value: "aws-quick-plus-amazon-seller-12m", label: "[全球]Amazon卖家12个月免费AWS Quick Plus：需卖家主账号（12/31截止） · aws-quick-plus-amazon-seller-12m" }
@@ -410,9 +410,9 @@ content:
             - { value: "one-ai-api-key-free-10usd", label: "[全球]One AI API Key：注册送$10额度，每天100次/500万Token免费车道 · one-ai-api-key-free-10usd" }
             - { value: "wechat-miniapp-ai-growth-10b-tokens", label: "[中国区]微信小程序成长计划：免费领10亿Token+10万张生图，6个月有效 · wechat-miniapp-ai-growth-10b-tokens" }
             - { value: "rikkahub-android-llm-client", label: "[全球]RikkaHub：免费开源的Android LLM客户端，供应商随意切换（AGPL-3… · rikkahub-android-llm-client" }
-            - { value: "gnoland-gnome-tavern-hackathon", label: "[全球]Gno.land「Gnome Tavern」黑客松：$20,000奖池（GNOT发放） · gnoland-gnome-tavern-hackathon" }
             - { value: "quote-trade-alphaleague-paper", label: "[全球]Quote.Trade AlphaLeague模拟盘：1,000USDC奖池 · quote-trade-alphaleague-paper" }
             - { value: "tradingview-cme-the-leap-nov2026", label: "[全球]TradingView×CME「The Leap」模拟盘赛：$50,000现金奖池 · tradingview-cme-the-leap-nov2026" }
+            - { value: "gnoland-gnome-tavern-hackathon", label: "[全球]Gno.land「Gnome Tavern」黑客松：$20,000奖池（GNOT发放） · gnoland-gnome-tavern-hackathon" }
             - { value: "gensyn-agent-arena-evidence-mining", label: "[全球]Gensyn Agent Arena证据挖掘赛：$7,250奖池 · gensyn-agent-arena-evidence-mining" }
             - { value: "opencode-zen-free-models", label: "[全球]OpenCode客户端13款免费模型：新增SubQ Savant 1.4、Tinsel… · opencode-zen-free-models" }
             - { value: "google-ai-pro-coursera-3m", label: "[全球]Coursera报课领3个月Google AI Pro：证书课即送 · google-ai-pro-coursera-3m" }
@@ -519,7 +519,6 @@ content:
             - { value: "clearpay-invite-10", label: "[英区]Clearpay邀请好友：新客得£10抵扣券（满£50可用，90天有效） · clearpay-invite-10" }
             - { value: "quidco-refer-10", label: "[英区]Quidco返现网推荐奖£10：新会员攒到£5确认返现即到账 · quidco-refer-10" }
             - { value: "tide-business-referral-100", label: "[英区]Tide企业户推荐奖£100：新户3个月刷Tide卡£500 · tide-business-referral-100" }
-            - { value: "hsbc-premier-switch-500", label: "[英区]HSBC Premier转户奖£500：年收入或资产满£10万才够门槛（CASS全转） · hsbc-premier-switch-500" }
             - { value: "rbs-select-reward-switch-200", label: "[英区]RBS Select/Reward转户奖£200：CASS全转+存£1,250留24小… · rbs-select-reward-switch-200" }
             - { value: "currensea-referral-10", label: "[英区]Currensea推荐£10：境外刷卡满£100，双方各返£10（免订阅卡也可参加） · currensea-referral-10" }
             - { value: "fidelity-uk-refer-100-amazon", label: "[英区]Fidelity推荐开户：一次性投入£7,000开ISA/SIPP/投资账户，双方各得… · fidelity-uk-refer-100-amazon" }
@@ -550,7 +549,6 @@ content:
             - { value: "dedirock-black-friday-2026", label: "[全球]DediRock黑五VPS：年付$9.88起（1C1G/10G/1TB），2TB大盘鸡… · dedirock-black-friday-2026" }
             - { value: "upsolve-free-1000-credits", label: "[全球]Upsolve免费版：1000 Credits（≈$100，约500次问答） · upsolve-free-1000-credits" }
             - { value: "celesto-5-trial-credit", label: "[全球]Celesto：免绑卡$5云电脑额度（AI Agent沙盒，≈333小时Micro；C… · celesto-5-trial-credit" }
-            - { value: "apple-card-double-daily-cash", label: "[美区]Apple Card双倍Daily Cash：新卡首年最高6%返现、额外返现上限$1,… · apple-card-double-daily-cash" }
             - { value: "baidu-qianfan-1m-free-tokens", label: "[中国区]百度千帆新用户：17个模型各100万Tokens（合计1700万，90天有效） · baidu-qianfan-1m-free-tokens" }
             - { value: "xiaomi-mimo-tts-free-api", label: "[全球/中国区]小米MiMo-V2.5-TTS语音合成API限时免费：3个模型、RPM 100… · xiaomi-mimo-tts-free-api" }
             - { value: "onepay-50-signup-bonus", label: "[美区]OnePay开户$50+邀友$200（45天月存$500，2027/1/5止） · onepay-50-signup-bonus" }
@@ -653,7 +651,6 @@ content:
             - { value: "paypal-uk-25-invite", label: "[英区]PayPal UK邀好友：新客消费£10双方各得£25（至12/31） · paypal-uk-25-invite" }
             - { value: "cricket-free-trial-14d", label: "[美区]Cricket 14天免费试用：3GB+无限通话短信（eSIM，免信用卡） · cricket-free-trial-14d" }
             - { value: "firsty-free-esim-global", label: "[全球]Firsty免费eSIM：看广告换流量，每天最高360MB（12/4起中国内地等26地… · firsty-free-esim-global" }
-            - { value: "ally-spending-300", label: "[美区]Ally支票账户$300：每月直存$1,000连拿6个月（码ALLY300，延至12/… · ally-spending-300" }
             - { value: "modelscope-amd-100h-gpu", label: "[中国区]魔搭×AMD开发者计划：100小时MI300X（192GB显存）免费算力 · modelscope-amd-100h-gpu" }
             - { value: "hoody-free-cloud-computers", label: "[全球]Hoody免费3台Linux云电脑：不绑卡、不过期（含root） · hoody-free-cloud-computers" }
             - { value: "att-us-free-trial-30d", label: "[美区]AT&T 30天免费试用：100GB+25GB热点（eSIM，无需信用卡） · att-us-free-trial-30d" }
@@ -773,6 +770,9 @@ content:
             - { value: "trading212-au-bonus-shares", label: "[已归档] [澳区]Trading 212：投A$100双方各得A$20–A$200碎股 · trading212-au-bonus-shares" }
             - { value: "santander-everyday-switch-240", label: "[已归档] [英区]Santander Everyday转户奖£240：转户+2个家庭直扣+存入£1,50… · santander-everyday-switch-240" }
             - { value: "bforbank-bforzen-330-2026", label: "[已归档] [法区]BforBank BforZEN新户最高€330：15笔刷卡送€80＋转户送€250电… · bforbank-bforzen-330-2026" }
+            - { value: "apple-card-double-daily-cash", label: "[已归档] [美区]Apple Card双倍Daily Cash：新卡首年最高6%返现、额外返现上限$1,… · apple-card-double-daily-cash" }
+            - { value: "hsbc-premier-switch-500", label: "[已归档] [英区]HSBC Premier转户奖£500：年收入或资产满£10万才够门槛（CASS全转） · hsbc-premier-switch-500" }
+            - { value: "ally-spending-300", label: "[已归档] [美区]Ally支票账户$300：每月直存$1,000连拿6个月（码ALLY300，延至12/… · ally-spending-300" }
       # <<< deal-options
       - name: deals
         label: 更多关联条目（可选，多选；出现在文末「站内相关」，这些条目的详情页也会链回本文）
