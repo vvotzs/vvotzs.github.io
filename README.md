@@ -43,6 +43,7 @@ scripts/i18n.py            # 界面文案的中英对照表、类别 / 门槛英
 scripts/maintain_deals.py  # 去重、状态标记、归档、meta 与 sitemap（索引 + 分片，含 /en/ 与 hreflang）
 scripts/build_site.py      # 由 deals.json + deals_en.json 生成中英两个 index.html、全部 /d/<id>/ 与 /en/d/<id>/ 详情页、12 个分类目录页，并重建 sitemap.xml（索引）+ sitemap-N.xml（分片），精简诊断版 sitemap-plain.xml 只写 reports/
 scripts/check_schema.py    # 结构化数据体检：每段 ld+json 必须合法 JSON，Offer（价格 / 币种 / 日期格式、validFrom ≤ priceValidUntil）/ HowTo 字段齐全（构建时自动跑，也可单独跑）
+scripts/check_brand_titles.py # 英文页 <title> 不许出现旧品牌「Deal Hunter」（应为「| BrickSub」）：构建时自动跑，命中即停；也可单独跑
 scripts/make_og_cover.py   # 生成中英两张分享封面（`python3 scripts/make_og_cover.py` 全出，加 `en` 只出英文）
 scripts/plan_round.py      # 采集调度器：按轮次挑到期源、轮转关键词、排重核队列、回写抓取时间（--dry-run / --json / --status / --validate）
 scripts/eligibility.py     # 参与资格 6 个字段的枚举、默认值、双语标签与 JSON-LD（eligibleRegion / ineligibleRegion）取数
@@ -341,3 +342,13 @@ python3 scripts/build_site.py       # 再生成中英两个页面（会顺便把
 - **构建时体检**：`scripts/check_schema.py` 扫全部产物（首页、详情页、分类页、归档列表页），每段 `ld+json` 必须是合法 JSON，
   详情页必须有 `WebPage` + `BreadcrumbList`，不通过就让构建失败（`check_jsonld()`）。
   单独体检：`python3 scripts/check_schema.py`（加 `--list` 顺便列出各页结构化数据类型）。
+- **内容源体检（2026-12-10，查 bug 报告 P1-2/3/4/5）**——以前这几类错误都是静默的，现在都停构建：
+  · front matter 不是合法 YAML（英文值里的单引号要写成两个 `''`，含「: 」的值整段加引号）→ `::error` 带文件与行列；
+  · front matter 出现表里没有的键 → 与某个允许键只差大小写 / 连字符 / 一两个字母的按「拼错」直接停
+    （允许键：条目的 `md_deals.DEAL_KEYS`、文章的 `md_guides.GUIDE_KEYS`，都是 `.pages.yml` 字段 + 代码会读的附加字段），
+    其余没见过的键只 `::warning`；
+  · 已上线的指南这次没生成 / 少了一版（date / verified 写错、正文被清空、英文结构对不上被降级）→ 停构建，
+    旧页原样保留。真要让一篇指南下线，先把 slug 写进 `content/guides/_retired.txt`（一行一个，`_` 开头不会被当成文章读）；
+  · 已在架的条目这次没通过校验被跳过、或有字段没写进去（`end: 2026-2-31`、枚举值写错、英文字段清空）→ 停构建，
+    不再出现「CMS 里改了、线上照跑旧值、工作流全绿」（新条目不在此列，仍然只提醒）；
+  · 英文页 `<title>` 出现旧品牌「Deal Hunter」→ 停构建（`scripts/check_brand_titles.py`，防整文件提交把「| BrickSub」盖回去）。

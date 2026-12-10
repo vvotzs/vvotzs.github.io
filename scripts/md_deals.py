@@ -29,7 +29,9 @@ from urllib.parse import urlparse
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from common import date_range_problem, http_url, today_local  # noqa: E402
-from md_guides import _parse_front, _s  # noqa: E402
+from md_guides import (  # noqa: E402
+    FrontMatterError, _parse_front, _s, front_key_problems, report_front_error,
+)
 from eligibility import FUNDING_LABELS, IDENTITY_LABELS, PHONE_LABELS, PLATFORMS, RESIDENCY_LABELS  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -57,6 +59,26 @@ COMM_TEXT = ("vowifi_note", "vowifi_note_en", "phone_number", "annual_keep_cost"
              "euicc_note", "euicc_note_en", "euicc_source", "comm_note", "comm_note_en", "comm_source", "comm_verified",
              "caution_badge", "caution_badge_en")  # 风控小徽标也按「写了才覆盖」处理
 ID_RE = re.compile(r"^[a-z0-9][a-z0-9-]{2,63}$")  # 3–64 字符，与 build_site._ID_RE 同一规则（2026-12-06 第三轮复检 3.4）
+
+# 条目 front matter 允许的键（2026-12-10 P1-3）：.pages.yml「条目」表单的 63 个字段，
+# 加上表单外、代码会读的 9 个（domain / value_num / verified / source / source_en /
+# brand_en / meta_desc / meta_desc_en / shots）。表单加字段要同步改这里。
+DEAL_KEYS = frozenset({
+    "title", "url", "category", "lang", "link", "brand", "aff_url", "value", "cost",
+    "value_tier", "utility", "backlogged", "reputation", "caution_badge", "caution_badge_en",
+    "highlight", "regions", "cn_usable", "kyc_level", "kyc_note", "identity_requirement",
+    "residency_requirement", "phone_requirement", "funding_requirement", "platform_requirement",
+    "geo_restriction", "vowifi", "vowifi_note", "vowifi_note_en", "has_number", "phone_number",
+    "cn_roaming", "free_sms_roam", "long_term_keep", "annual_keep_cost", "annual_keep_cost_en",
+    "online_activation", "local_kyc", "euicc_compat", "euicc_note", "euicc_note_en",
+    "euicc_source", "comm_note", "comm_note_en", "comm_source", "comm_verified", "start",
+    "end", "body", "conditions", "steps", "risk", "source_url", "last_verified", "draft",
+    "title_en", "value_en", "highlight_en", "regions_en", "body_en", "conditions_en",
+    "steps_en", "risk_en",
+    # 表单外、代码会读的字段
+    "domain", "value_num", "verified", "source", "source_en", "brand_en",
+    "meta_desc", "meta_desc_en", "shots",
+})
 
 # 表单里真的有的字段（.pages.yml「条目」集合）：表单写成空值 = 清空 deals.json 里这一项（2026-12-08 #1）。
 # 以前是把空值从待合并字典里筛掉再 cur.update()，旧值永远删不掉：截止日、推广链接、风控徽标
@@ -110,15 +132,41 @@ def _steps(v) -> list[str]:
     return [x.strip() for x in items if x and x.strip()]
 
 
-def load_md_deals() -> list[tuple[dict, dict, dict]]:
-    """返回 [(中文字段, 英文字段, 表单状态)]；表单状态告诉 main 哪些字段是这次真的填了的。"""
+def load_md_deals() -> tuple[list[tuple[dict, dict, dict]], list[tuple[str, str, str]], list[tuple[str, str, str]]]:
+    """返回 ([(中文字段, 英文字段, 表单状态)], 跳过的条目, 只丢了个别字段的条目)。
+
+    后两个列表都是「文件在、但没完整并入」的条目（draft 不算）：main 拿它们和 deals.json
+    里已有的 id 对一遍——已在架的条目出现任何一种都是失败（2026-12-10 P1-5：以前只
+    ::warning 就继续跑旧值，CMS 里看到和线上跑的不是同一份），新条目仍然只提醒。
+    """
     out = []
+    skipped: list[tuple[str, str, str]] = []
+    partial: list[tuple[str, str, str]] = []
+    errors: list[str] = []
     if not SRC.is_dir():
-        return out
+        return out, skipped, partial
     for p in sorted(SRC.glob("*.md")):
         if p.name.lower() == "readme.md":
             continue
-        meta, body = _parse_front(p.read_text(encoding="utf-8"))
+        where = f"content/deals/{p.name}"
+        text = p.read_text(encoding="utf-8")
+        try:
+            meta, body = _parse_front(text, where)
+        except FrontMatterError as exc:
+            # 写坏的 front matter 不再退回逐行解析（2026-12-10 P1-2：platform_requirement /
+            # geo_restriction 会被拍平成字符串后静默丢掉，构建全绿、详情页少徽标）。
+            report_front_error(exc)
+            errors.append(where)
+            continue
+        fatal_keys, unknown_keys = front_key_problems(meta, text, DEAL_KEYS)
+        for msg in unknown_keys:
+            print(f"::warning file={where}::{p.name}：{msg}", file=sys.stderr)
+        if fatal_keys:
+            # 拼错的键（geo_restricton、platform-requirement）直接停：字段缺席时页面看着正常，
+            # 没人会去猜是键名写错（2026-12-10 P1-3）。
+            print(f"::error file={where}::{p.name}：" + "；".join(fatal_keys), file=sys.stderr)
+            errors.append(where)
+            continue
         if meta.get("draft") in (True, "true", "True"):
             continue
         did = _s(meta.get("url")) or p.stem
@@ -128,11 +176,13 @@ def load_md_deals() -> list[tuple[dict, dict, dict]]:
         if not (ID_RE.match(did) and title and cat in CATS and http_url(url)):
             print(f"::warning file=content/deals/{p.name}::跳过 {p.name}：网址名 / 标题 / 分类 / 官网链接 缺失或不合法（未并入数据）",
                   file=sys.stderr)
+            skipped.append((did, "网址名 / 标题 / 分类 / 官网链接 缺失或不合法", p.name))
             continue
         miss = [k for k in NEED if not _s(meta.get(k))] + ([] if body.strip() else ["body"])
         if miss or _s(meta.get("cost")) not in COSTS:
             print(f"::warning file=content/deals/{p.name}::跳过 {p.name}：缺 {miss} 或成本门槛不在选项内（{_s(meta.get('cost'))}）（未并入数据）",
                   file=sys.stderr)
+            skipped.append((did, f"缺 {miss} 或成本门槛不在选项内", p.name))
             continue
         # 并入前先按 build_site.validate 的同一套规则查（2026-12-07 停站护栏批 #3）：
         # 这类数据一旦并进 deals.json，下一次构建就整站停更，而编辑在 CMS 里看不到任何提示。
@@ -150,6 +200,7 @@ def load_md_deals() -> list[tuple[dict, dict, dict]]:
         if problems:
             print(f"::warning file=content/deals/{p.name}::跳过 {p.name}（未并入数据）：" + "；".join(problems),
                   file=sys.stderr)
+            skipped.append((did, "；".join(problems), p.name))
             continue
         value = _s(meta.get("value"))
         brand_text = _s(meta.get("brand"))
@@ -191,6 +242,7 @@ def load_md_deals() -> list[tuple[dict, dict, dict]]:
         if explicit_verified:
             zh["verified"] = True
         # 参与资格（2026-12-06 加入表单）：选了就写；表单里留空 = 清空（见 CLEARABLE，2026-12-08 起），不再沿用旧值
+        dropped: list[str] = []  # 本条目写了、但取值不在选项内而没写进 json 的字段
         cn = _s(meta.get("cn_usable")).lower()
         if cn in ("yes", "true"):
             zh["cn_usable"] = True
@@ -203,12 +255,14 @@ def load_md_deals() -> list[tuple[dict, dict, dict]]:
                 zh[k] = v
             elif v:
                 print(f"! {p.name}：{k} 不在选项内（{v}），未写入", file=sys.stderr)
+                dropped.append(f"{k} 取值不在选项内（{v}）")
         # 排序字段（2026-12-08 分层排序）：价值档 / 刚需 / 积压难通过，表单里显式选
         vt = _s(meta.get("value_tier"))
         if vt in ("high", "mid", "low", "unknown"):
             zh["value_tier"] = vt
         elif vt:
             print(f"! {p.name}：value_tier 不在选项内（{vt}），未写入", file=sys.stderr)
+            dropped.append(f"value_tier 取值不在选项内（{vt}）")
         rep = _s(meta.get("reputation"))
         if rep in ("disputed", "poor"):
             zh["reputation"] = rep
@@ -217,6 +271,7 @@ def load_md_deals() -> list[tuple[dict, dict, dict]]:
             pass
         elif rep:
             print(f"! {p.name}：reputation 不在选项内（{rep}），未写入", file=sys.stderr)
+            dropped.append(f"reputation 取值不在选项内（{rep}）")
         for k in ("utility", "backlogged"):
             if k in meta:
                 flag = _s(meta.get(k)).lower() in ("true", "1", "yes")
@@ -235,6 +290,7 @@ def load_md_deals() -> list[tuple[dict, dict, dict]]:
             v = _s(meta.get(k)).lower()
             if v not in ok:
                 print(f"! {p.name}：{k} 不在选项内（{v}），未写入", file=sys.stderr)
+                dropped.append(f"{k} 取值不在选项内（{v}）")
                 continue
             zh[k] = {"true": True, "false": False}.get(v, v) if k in COMM_BOOL else v
         for k in COMM_TEXT:
@@ -282,10 +338,13 @@ def load_md_deals() -> list[tuple[dict, dict, dict]]:
         if lang == "en":
             print(f"::warning file=content/deals/{p.name}::跳过 {p.name}：条目暂不支持「只英文」发布（未并入数据），"
                   "请改成中英或只中文", file=sys.stderr)
+            skipped.append((did, "条目不支持「只英文」发布", p.name))
             continue
         if lang == "zh":
             # 只中文：不要求、也不并入英文字段
             zh["lang"] = "zh"
+            if dropped:
+                partial.append((did, "；".join(dropped), p.name))
             out.append((zh, {}, {"brand": bool(brand_text), "value_num": bool(value_num_text),
                                  "verified": explicit_verified, "lang": "zh", "clear": clear}))
             continue
@@ -302,6 +361,7 @@ def load_md_deals() -> list[tuple[dict, dict, dict]]:
                 "本条本次整条不并入（中文改动也不会上线）；补齐英文后下次重建自动并入",
                 file=sys.stderr,
             )
+            skipped.append((did, f"英文字段没写齐（{', '.join(lack)}）", p.name))
             continue
         en = {k: v for k, v in en.items() if v}
         # 手写的英文 meta description（2026-12-09）：选填，不写就由 highlight 拼，
@@ -317,18 +377,49 @@ def load_md_deals() -> list[tuple[dict, dict, dict]]:
         elif re.search(r"[\u3000-\u9fff\uff00-\uffef]", zh["brand"]):
             en["_brand_en_auto"] = True
             en["brand_en"] = (urlparse(url).hostname or "").removeprefix("www.").split(".")[0].title()
+        if dropped:
+            partial.append((did, "；".join(dropped), p.name))
         out.append((zh, en, {"brand": bool(brand_text), "value_num": bool(value_num_text), "verified": explicit_verified,
                              "lang": "both", "clear": clear,
                              "clear_en": ["meta_desc"] if "meta_desc_en" in meta and _blank(meta.get("meta_desc_en")) else []}))
-    return out
+    if errors:
+        print(
+            f"front matter 有 {len(errors)} 个文件写坏了，本次不并入任何条目（deals.json 未改）："
+            + "、".join(errors[:8]) + (" …" if len(errors) > 8 else "")
+            + "——按上面的 ::error 行号改好后重新跑",
+            file=sys.stderr,
+        )
+        raise SystemExit(1)
+    return out, skipped, partial
 
 
 def main() -> int:
-    items = load_md_deals()
+    items, skipped, partial = load_md_deals()
+    deals = json.loads(DATA.read_text(encoding="utf-8"))
+    # 已在架的条目没完整并入 → 失败（2026-12-10 P1-5）。
+    # 以前这里只留一句 ::warning 就 continue：deals.json 留着旧值，d/<id>/ 按旧数据重建，
+    # 工作流一片绿——CMS 里看到和线上跑的不是同一份（end 写成 2026-2-31、枚举字段写错、
+    # 英文字段清空都算）。新条目（deals.json 里没有这个 id）跳过仍然只提醒：那是「先存草稿」的正常用法。
+    known = {str(d.get("id")) for d in deals if isinstance(d, dict)}
+    broken = [(did, why, name) for did, why, name in skipped if did in known]
+    changed = [(did, why, name) for did, why, name in partial if did in known]
+    if broken or changed:
+        for did, why, name in broken:
+            print(f"::error file=content/deals/{name}::在架条目 {did} 本次校验没过、被跳过：{why}"
+                  "——线上会继续跑旧值，改好后重跑", file=sys.stderr)
+        for did, why, name in changed:
+            print(f"::error file=content/deals/{name}::在架条目 {did} 有字段没写进去：{why}"
+                  "——线上会继续跑旧值，改好后重跑", file=sys.stderr)
+        ids = [d for d, _, _ in broken + changed]
+        print(
+            f"有 {len(ids)} 个在架条目的改动没通过校验（{', '.join(ids[:8])}"
+            + (" …" if len(ids) > 8 else "") + "），本次不写入 deals.json（一个都没改），以免线上数据和 CMS 不一致",
+            file=sys.stderr,
+        )
+        return 1
     if not items:
         print("content/deals：没有手机录入的条目")
         return 0
-    deals = json.loads(DATA.read_text(encoding="utf-8"))
     en_map = json.loads(DATA_EN.read_text(encoding="utf-8")) if DATA_EN.exists() else {}
     by_id = {d.get("id"): d for d in deals}
     added = updated = 0

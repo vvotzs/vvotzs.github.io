@@ -118,6 +118,7 @@ from i18n import (  # noqa: E402
     upair,
 )
 from check_schema import check_jsonld, expected_article, expected_offer  # noqa: E402
+from check_brand_titles import hits as brand_title_hits  # noqa: E402
 from eligibility import eligibility_entries, unknown_platforms  # noqa: E402
 from md_guides import TOOL_CFG_DEFAULT, REL_KICK  # noqa: E402
 
@@ -9971,12 +9972,93 @@ def render_guides_index_page(today, lang: str, deals_by_id: dict | None = None, 
 """
 
 
+GUIDE_STUB_MARK = 'http-equiv="refresh"'  # redirect_stub 的标记：旧网址的跳转占位页不是真页
+# 故意下线的指南写在这个文件里（一行一个 slug），构建不再把它们当成「掉出」：
+# 删 md 前先在这里登记，否则验证不通过就停构建（2026-12-10 P1-4）。`_` 开头的文件不会被当成文章读。
+GUIDE_RETIRED_FILE = ROOT / "content" / "guides" / "_retired.txt"
+
+
+def published_guide_pages() -> dict[str, set[str]]:
+    """仓库里现有指南产物：slug → 已发布成真页的语言（跳转占位页不算）。"""
+    out: dict[str, set[str]] = {}
+    for lang, base in (("zh", GUIDES_DIR), ("en", GUIDES_DIR_EN)):
+        if not base.is_dir():
+            continue
+        for d in sorted(base.iterdir()):
+            if not d.is_dir() or d.name == "page":
+                continue
+            page = d / "index.html"
+            if not page.exists():
+                continue
+            if GUIDE_STUB_MARK in page.read_text(encoding="utf-8", errors="replace"):
+                continue
+            out.setdefault(d.name, set()).add(lang)
+    return out
+
+
+def retired_guide_slugs() -> set[str]:
+    if not GUIDE_RETIRED_FILE.exists():
+        return set()
+    return {line.strip() for line in GUIDE_RETIRED_FILE.read_text(encoding="utf-8").splitlines()
+            if line.strip() and not line.lstrip().startswith("#")}
+
+
+def guard_published_guides() -> None:
+    """已发布的指南这次没生成 / 少了一版 → 停构建（2026-12-10 P1-4）。
+
+    write_guide_pages 是先 rmtree 整个 guides/ 与 en/guides/ 再按 GUIDES 重写的：
+    一篇指南的 date 写成 2026-12-1（或 verified 写错、标题/正文被清空、被标 draft），
+    load_one 返回 None、这篇掉出 GUIDES，旧页就被删掉、新页不写——已收录的 URL 变 404，
+    而构建全绿。现在在删之前拿「仓库里现有的产物」对一遍：
+      · 已发布过的 slug 这次不在 GUIDES 里 → 失败
+      · 已发布过的语言版这次不生成（英文丢掉、正文结构对不上被降级）→ 失败，
+        除非作者自己把表单的「发布语言」改成了只中文 / 只英文
+    真要让一篇下线，先把 slug 写进 content/guides/_retired.txt。
+    """
+    published = published_guide_pages()
+    if not published:
+        return
+    retired = retired_guide_slugs()
+    problems: list[tuple[str, str]] = []
+    for slug, langs in sorted(published.items()):
+        if slug in retired:
+            continue
+        guide = GUIDES.get(slug)
+        if not guide:
+            problems.append((slug, "这篇已经上线过，但这次没有生成（content/guides/" + slug +
+                             ".md 的 date / verified 写错、标题或正文被清空、标了 draft，或文件被删）"))
+            continue
+        want = str(guide.get("lang") or "both")
+        for lang in sorted(langs):
+            if guide_in(slug, lang):
+                continue
+            if (lang == "en" and want == "zh") or (lang == "zh" and want == "en"):
+                continue  # 作者自己把发布语言改成单语的，旧网址由跳转占位页接住
+            if lang == "en":
+                problems.append((slug, "英文版原来有、这次没生成（title_en / body_en 被清空，"
+                                       "或英文小节结构和中文对不上被降级成只中文）"))
+            else:
+                problems.append((slug, "中文版原来有、这次没生成（标题或正文被清空？）"))
+    if not problems:
+        return
+    for slug, why in problems:
+        print(f"::error file=content/guides/{slug}.md::{slug}：{why}", file=sys.stderr)
+    print(
+        f"有 {len(problems)} 篇已上线的指南这次会变成 404 或缺一版，已停止构建（旧页面原样保留）："
+        + ", ".join(s for s, _ in problems[:8]) + (" …" if len(problems) > 8 else "")
+        + "——修好 content/guides 里那几篇的 front matter 后重新构建；真要下线就把它写进 content/guides/_retired.txt",
+        file=sys.stderr,
+    )
+    raise SystemExit(1)
+
+
 def write_guide_pages(deals: list[dict], en_map: dict, today) -> int:
     """重建 guides/ 与 en/guides/：先整目录删掉，再按 GUIDE_SLUGS 各写中英两份。
 
     目录根上的 `guides/index.html` 与 `en/guides/index.html` 是汇总页（2026-12-03），
     作为全部子指南的父级页面，和子页在同一步生成，不会出现「目录删了、入口没写回来」。
     """
+    guard_published_guides()  # 删目录之前先确认没有已发布的指南掉出（2026-12-10 P1-4）
     for base in (GUIDES_DIR, GUIDES_DIR_EN):
         if base.exists():
             shutil.rmtree(base)
@@ -12050,6 +12132,23 @@ html:not(.js) .module:not(.hot-strip) .pager-bar{{ display: none; }}</style></no
         + [ROOT / "en" / kind / "index.html" for kind in LEGAL_PAGES]
         + [ROOT / "en" / "links" / "index.html"]
     )
+    # 英文页 <title> 不许出现旧品牌「Deal Hunter」（2026-12-10 全量查 bug 报告 P1 的防回归断言）。
+    # 背景：一次「整文件提交」把 _SITE_NAMES 盖回旧值，323 个英文详情页标题变回
+    # 「… · Deal Hunter」，构建 EXIT 0，靠人工数出来。现在命中一个就停构建。
+    bad_titles = brand_title_hits(ROOT)
+    if bad_titles:
+        print(
+            f"英文页 <title> 出现旧品牌「Deal Hunter」{len(bad_titles)} 个，已停止构建"
+            "（后缀应为「| BrickSub」，由 _SITE_NAMES / _suffix 决定）：",
+            file=sys.stderr,
+        )
+        for rel, title in bad_titles[:20]:
+            print(f"  · {rel}：{title}", file=sys.stderr)
+            print(f"::error file={rel}::<title> 含旧品牌「Deal Hunter」，应为「| BrickSub」：{title}",
+                  file=sys.stderr)
+        if len(bad_titles) > 20:
+            print(f"  … 另 {len(bad_titles) - 20} 个", file=sys.stderr)
+        raise SystemExit(1)
     # 违禁词（「站长」）：全部中英生成页与搜索索引零容忍
     check_banned_words()
     # 描述体检扩到全部页面类型：首页 / 分类 / 指南 / 汇总 / 归档 / 合规页的 meta description

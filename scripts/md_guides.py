@@ -41,6 +41,14 @@ CAT_ZH = {"ai": "AI 工具", "cloud": "云服务", "esim": "eSIM", "bank": "海�
           "software": "软件", "crypto": "加密货币"}
 CAT_EN = {"ai": "AI tools", "cloud": "Cloud", "esim": "eSIM", "bank": "Banking",
           "software": "Software", "crypto": "Crypto"}
+# 指南 front matter 允许的键：就是 .pages.yml「文章」集合的字段（31 个），改了表单要同步改这里。
+GUIDE_KEYS = frozenset({
+    "title", "url", "description", "lang", "category", "date", "verified", "end",
+    "ended_note", "cover", "deal", "deals", "related_guides", "show_in_categories",
+    "all_deals_in", "modified", "read_note", "draft", "body", "batch_limit",
+    "grid_columns", "qr_dark", "qr_accent", "qr_bg", "default_text", "title_en",
+    "description_en", "read_note_en", "ended_note_en", "cover_en", "body_en",
+})
 SLUG_RE = re.compile(r"^[a-z0-9][a-z0-9-]{1,79}$")
 LINK_RE = re.compile(r"\[([^\]]+)\]\(([^)\s]+)\)")
 IMG_RE = re.compile(r"^!\[([^\]]*)\]\(<?([^)\s>]+)>?(?:\s+\"[^\"]*\")?\)$")  # Pages CMS 可能带 "标题"
@@ -59,7 +67,66 @@ TOOL_CFG_LIMITS = {"batch_limit": (1, 30), "grid_columns": (1, 6)}
 
 
 # ------------------------------------------------------------------ front matter
-def _parse_front(text: str) -> tuple[dict, str]:
+class FrontMatterError(Exception):
+    """front matter 写坏了：调用方要报出文件与行号，并让这次构建失败（2026-12-10 P1-2）。
+
+    2026-12-10 之前这里是「yaml.safe_load 失败 → 退回逐行解析」：英文值里一个没成对的单引号
+    （page's）或一句带「: 」却没加引号的长句，就足以让整段 YAML 解析失败、退回逐行读；
+    列表被拍成字符串（platform_requirement: - windows → "windows"）→ 枚举校验不过 →
+    条目被静默丢掉字段，构建照样 EXIT 0，详情页少一行「可用平台」徽标没人知道
+    （ttpk-stove-free / meta-muse-referral-1b-tokens 两条在架条目就是这样躺了几天）。
+    现在：解析失败一律抛出去，由调用方打 ::error 注解并停掉这次构建；
+    只有「环境里根本没装 PyYAML」才退回逐行解析（构建机装了，见 daily-rebuild.yml）。
+    """
+
+    def __init__(self, where: str, message: str, line: int | None = None,
+                 column: int | None = None) -> None:
+        self.where = where
+        self.message = message
+        self.line = line
+        self.column = column
+        super().__init__(f"{where}：{message}")
+
+
+def report_front_error(exc: "FrontMatterError") -> None:
+    """把 FrontMatterError 打成 Actions 注解：文件 + 行，一眼能找到改哪。"""
+    loc = f" line={exc.line}" if exc.line else ""
+    col = f"（第 {exc.line} 行第 {exc.column} 列）" if exc.line and exc.column else (
+        f"（第 {exc.line} 行）" if exc.line else "")
+    print(f"::error file={exc.where}{loc}::{exc.message}{col}", file=sys.stderr)
+
+
+def _yaml_problem(exc: Exception) -> tuple[str, int | None, int | None]:
+    """PyYAML 的报错 → (一句话原因, 文件行号, 列号)；行号按 front matter 在文件里的实际行号。"""
+    problem = getattr(exc, "problem", None) or str(exc).strip().splitlines()[0]
+    mark = getattr(exc, "problem_mark", None)
+    line = column = None
+    if mark is not None:
+        line = int(getattr(mark, "line", 0)) + 1
+        column = int(getattr(mark, "column", 0)) + 1
+    return str(problem), line, column
+
+
+def _parse_front_lines(head: str) -> dict:
+    """没装 PyYAML 时的兜底：按行读「键: 值」（只用于纯标准库环境，不校验）。"""
+    meta: dict = {}
+    key = None
+    for line in head.splitlines():
+        if not line.strip():
+            continue
+        m = re.match(r"^([A-Za-z_]+):\s*(.*)$", line)
+        if m:
+            key, val = m.group(1), m.group(2).strip()
+            if val in ("|", ">", "|-", ">-"):
+                meta[key] = ""
+                continue
+            meta[key] = val.strip("'\"")
+        elif key:
+            meta[key] = (str(meta.get(key) or "") + "\n" + line.strip()).strip()
+    return meta
+
+
+def _parse_front(text: str, where: str = "front matter") -> tuple[dict, str]:
     if not text.startswith("---"):
         return {}, text
     parts = text.split("\n---", 1)
@@ -69,24 +136,80 @@ def _parse_front(text: str) -> tuple[dict, str]:
     body = parts[1].split("\n", 1)[1] if "\n" in parts[1] else ""
     try:
         import yaml  # type: ignore
-
+    except ImportError:  # 只在没装 PyYAML 的环境里
+        return _parse_front_lines(head), body
+    try:
         meta = yaml.safe_load(head) or {}
-    except Exception:
-        meta = {}
-        key = None
-        for line in head.splitlines():
-            if not line.strip():
-                continue
-            m = re.match(r"^([A-Za-z_]+):\s*(.*)$", line)
-            if m:
-                key, val = m.group(1), m.group(2).strip()
-                if val in ("|", ">", "|-", ">-"):
-                    meta[key] = ""
-                    continue
-                meta[key] = val.strip("'\"")
-            elif key:
-                meta[key] = (str(meta.get(key) or "") + "\n" + line.strip()).strip()
-    return {k: v for k, v in meta.items()}, body
+    except Exception as exc:  # yaml.YAMLError
+        problem, line, column = _yaml_problem(exc)
+        raise FrontMatterError(
+            where,
+            f"front matter 不是合法 YAML（{problem}）；英文值里的单引号要写成两个（'' 而不是 '），"
+            "含「: 」「#」或起头是引号 / 括号的值整段加引号",
+            line, column,
+        ) from exc
+    if not isinstance(meta, dict):
+        raise FrontMatterError(where, f"front matter 顶层应是「字段: 值」映射，实际读到 {type(meta).__name__}")
+    return {str(k): v for k, v in meta.items()}, body
+
+
+# 键白名单（2026-12-10 P1-3）：以前两个 loader 只读自己认识的键、不比对允许集合，
+# geo_restricton 这种拼错字段静默缺席、构建全绿。现在每个 md 的 front matter 键都要在
+# 允许集合里；与某个允许键只差大小写 / 连字符 / 一个字母的，按「拼错」直接停构建，
+# 其余没见过的键只提醒（.pages.yml 加了字段、代码还没跟上时不至于把站停掉）。
+_KEY_LINE_RE = re.compile(r"^([A-Za-z_][A-Za-z0-9_-]*)\s*:", re.M)
+
+
+def front_key_lines(text: str) -> dict[str, int]:
+    """front matter 里每个键所在的文件行号（报错时指出哪一行）。"""
+    if not text.startswith("---"):
+        return {}
+    head = text.split("\n---", 1)[0][3:]
+    out: dict[str, int] = {}
+    for i, line in enumerate(head.splitlines(), start=1):
+        m = _KEY_LINE_RE.match(line)
+        if m:
+            out.setdefault(m.group(1), i)
+    return out
+
+
+def _norm_key(key: str) -> str:
+    return re.sub(r"[-_\s]", "", key).lower()
+
+
+def _near_key(key: str, allowed: frozenset[str]) -> str:
+    """允许集合里与 key 最像的那个键（只差大小写 / - 与 _ / 一两个字母）；没有返回空串。"""
+    import difflib
+
+    nk = _norm_key(key)
+    if not nk:
+        return ""
+    for cand in allowed:
+        if _norm_key(cand) == nk:
+            return cand
+    hits = difflib.get_close_matches(nk, [_norm_key(c) for c in allowed], n=1, cutoff=0.85)
+    if hits:
+        for cand in allowed:
+            if _norm_key(cand) == hits[0]:
+                return cand
+    return ""
+
+
+def front_key_problems(meta: dict, text: str, allowed: frozenset[str]) -> tuple[list[str], list[str]]:
+    """front matter 里疑似拼错 / 没见过的键，返回 (致命, 提醒)，每条都带行号。"""
+    lines = front_key_lines(text)
+    fatal: list[str] = []
+    warn: list[str] = []
+    for key in meta:
+        if key in allowed:
+            continue
+        loc = f"（第 {lines[key]} 行）" if key in lines else ""
+        near = _near_key(key, allowed)
+        if near:
+            fatal.append(f"字段名 {key}{loc} 疑似拼错，应为 {near}（这个键现在会被整个忽略）")
+        else:
+            warn.append(f"未知字段 {key}{loc} 本次忽略")
+    return fatal, warn
 
 
 def _s(v) -> str:
@@ -706,7 +829,15 @@ def _crumb(title: str, limit: float, wide: bool) -> str:
 
 
 def load_one(path: Path, deals: dict[str, dict]) -> dict | None:
-    meta, body = _parse_front(path.read_text(encoding="utf-8"))
+    where = f"content/guides/{path.name}"
+    text = path.read_text(encoding="utf-8")
+    meta, body = _parse_front(text, where)
+    # 键白名单（2026-12-10 P1-3）：拼错的键不能让字段静默缺席
+    fatal_keys, unknown_keys = front_key_problems(meta, text, GUIDE_KEYS)
+    for msg in unknown_keys:
+        _ann(where, f"{path.name}：{msg}")
+    if fatal_keys:
+        raise FrontMatterError(where, "；".join(fatal_keys))
     slug = path.stem.lower()
     if not SLUG_RE.match(slug):
         print(f"  ! 跳过 {path.name}：文件名只能用小写字母、数字和连字符")
@@ -875,6 +1006,7 @@ def load_one(path: Path, deals: dict[str, dict]) -> dict | None:
     return {
         "slug": slug,
         "source": "md",
+        "lang": lang,  # 表单「发布语言」原值（both / zh / en）：已发布指南少了一版时用它判断是不是作者自己改的
         "zh_only": zh_only,
         "en_only": lang == "en",
         "topic": cat_name,
@@ -1030,16 +1162,32 @@ def load_md_guides() -> dict[str, dict]:
     if _CACHE is not None:
         return _CACHE
     out: dict[str, dict] = {}
+    errors: list[str] = []
     if CONTENT_DIR.exists():
         deals = _deal_index()
         for path in sorted(CONTENT_DIR.glob("*.md")):
             if path.name.startswith(("_", ".")) or path.stem.lower() == "readme":
                 continue
-            g = load_one(path, deals)
+            try:
+                g = load_one(path, deals)
+            except FrontMatterError as exc:
+                # 写坏的这一篇本次不上线，但整个 task 失败（2026-12-10 P1-2）：
+                # 以前退回逐行解析、静默降级，英文侧会变成 noindex 占位页而构建全绿。
+                report_front_error(exc)
+                errors.append(exc.where)
+                continue
             if g:
                 out[g["slug"]] = g
         _link_guides(out)
         _cap_related(out)
+    if errors:
+        print(
+            f"front matter 有 {len(errors)} 个文件写坏了，本次构建停止（没有上线任何页面）："
+            + "、".join(errors[:8]) + (" …" if len(errors) > 8 else "")
+            + "——按上面的 ::error 行号改好后重新构建",
+            file=sys.stderr,
+        )
+        raise SystemExit(1)
     _CACHE = dict(sorted(out.items(), key=lambda kv: (kv[1]["published"], kv[0])))
     return _CACHE
 
