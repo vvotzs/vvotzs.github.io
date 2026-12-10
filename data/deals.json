@@ -16523,7 +16523,7 @@
  },
  {
   "id": "meta-muse-referral-1b-tokens",
-  "dedup_key": "meta|ai|au-ca-jp-mx-sg-us|muse-referral-1b-tokens",
+  "dedup_key": "meta|ai|multi|muse-referral-1b-tokens",
   "title": "[多区]Meta Muse：注册48小时内填邀请码，双方各得10亿Tokens",
   "brand": "Meta",
   "domain": "muse.ai",

@@ -627,7 +627,7 @@ content:
             - { value: "sesame-voice-ai-free", label: "[多区]Sesame：真人级语音AI每天免费30分钟，打电话遥控Claude Code · sesame-voice-ai-free" }
             - { value: "hark-pro-free-agent", label: "[美/英/欧区]Hark Pro：全功能永久免费的个人AI代理，自带云端电脑代下单 · hark-pro-free-agent" }
             - { value: "aws-kiro-free-500-trial-credits", label: "[全球]AWS Kiro：永久免费50credits/月，首次升Pro当月免费+500cred… · aws-kiro-free-500-trial-credits" }
-            - { value: "meta-muse-referral-1b-tokens", label: "[美/加/日/新/墨/澳]Meta Muse：注册48小时内填邀请码，双方各得10亿Tokens · meta-muse-referral-1b-tokens" }
+            - { value: "meta-muse-referral-1b-tokens", label: "[多区]Meta Muse：注册48小时内填邀请码，双方各得10亿Tokens · meta-muse-referral-1b-tokens" }
             - { value: "pickle-ai-free-agent-jpkr", label: "[日/韩/土/新/港区]Pickle：能代打电话、云端浏览器办事的免费AI代理 · pickle-ai-free-agent-jpkr" }
             - { value: "skrill-uk-raf-10-off-100", label: "[英区]Skrill跨区汇款£100减£10（可开万事达卡） · skrill-uk-raf-10-off-100" }
             - { value: "hsbc-uk-bank-account-switch-220", label: "[英区]HSBC UK转户奖£220：存£2,000+2直扣+刷卡£500 · hsbc-uk-bank-account-switch-220" }
