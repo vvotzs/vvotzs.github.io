@@ -624,7 +624,7 @@ body.esimqr-lock{ overflow: hidden; }
   min-height: 54px;
 }
 .eq2-logo{ display:block; flex: 0 0 auto; width: clamp(126px, 40%, 205px); }
-.eq2-logo img{ display:block; width: 100%; height: auto; }
+.eq2-logo img{ display:block; width: 100%; max-width: 100%; height: auto; }
 .eq2-slogan{
   margin: 12px 0 0;
   font-size: 12.5px;
@@ -983,7 +983,7 @@ body.esimqr-lock{ overflow: hidden; }
 .eq2-grid{
   list-style: none;
   display: grid;
-  grid-template-columns: repeat(auto-fill,minmax(240px,1fr));
+  grid-template-columns: repeat(auto-fill,minmax(min(240px,100%),1fr));
   gap: 16px;
   margin: 0;
   padding: 0;
@@ -1051,7 +1051,7 @@ body.esimqr-lock{ overflow: hidden; }
   cursor: pointer;
 }
 .eq2-item-warn{ margin: 6px 0 0; font-size: 11.5px; line-height: 1.5; color: #B4530E; }
-.eq2-item-acts{ display: flex; gap: 6px; margin-top: 9px; }
+.eq2-item-acts{ display: flex; gap: 6px; margin-top: 9px; flex-wrap: wrap; }
 .eq2-item-acts .eq2-act{ flex: 1 1 auto; min-height: 38px; }
 .eq2-item-err{
   margin: 8px 0 0;
@@ -1214,7 +1214,7 @@ body.esimqr-lock{ overflow: hidden; }
   .eq2-plane{ width: 26px; top: 2px; }
   .eq2-trail{ width: 34px; right: 22px; top: 24px; }
   .eq2-meta{ grid-template-columns: minmax(0,1fr); }
-  .eq2-grid{ grid-template-columns: repeat(auto-fill,minmax(180px,1fr)); gap: 12px; }
+  .eq2-grid{ grid-template-columns: repeat(auto-fill,minmax(min(180px,100%),1fr)); gap: 12px; }
   .eq2-feats li{ padding: 6px 8px; font-size: 11.2px; }
 }
 @media (max-width: 380px){

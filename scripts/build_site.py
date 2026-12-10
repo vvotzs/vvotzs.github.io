@@ -4658,7 +4658,7 @@ LINKS_CSS = """<style>
 .fl-card.is-empty:hover{transform:none;outline-color:var(--tan-mid)}
 .fl-card.is-empty .fl-n{color:var(--ink-3)}
 .fl-sheep-s{flex:0 0 40px;width:40px;height:auto;margin:0;transform:rotate(-6deg)}
-.fl-apply{position:relative;overflow:hidden;border-radius:var(--r-lg);background:var(--bg-deep);padding:22px 150px 22px 22px;margin-bottom:28px}
+.fl-apply{position:relative;overflow:hidden;border-radius:var(--r-lg);background:var(--bg-deep);padding:22px 182px 22px 22px;margin-bottom:28px}
 .fl-apply ol{margin:0 0 16px;padding-left:20px;color:var(--ink-2);font-size:14px;line-height:1.8}
 .fl-info{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:13.5px;margin:0 0 14px}
 .fl-info dt{color:var(--ink-4)}
@@ -4680,7 +4680,7 @@ LINKS_CSS = """<style>
 .fl-msg.ok{color:var(--accent-text)}
 .fl-msg.err{color:#B42318}
 .fl-hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
-.fl-peek{position:absolute;right:-22px;bottom:-18px;width:150px;height:auto;transform:rotate(-8deg);pointer-events:none}
+.fl-peek{position:absolute;right:12px;bottom:12px;width:150px;height:auto;transform:rotate(-8deg);pointer-events:none}
 .fl-apply.is-form .fl-peek{display:none}
 @media (max-width:768px){
  .fl-hero{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:12px;row-gap:5px;margin:6px 0 22px;padding:0}
@@ -4691,7 +4691,11 @@ LINKS_CSS = """<style>
  .fl-hero .fl-cnt{margin-top:1px}
  .fl-grid{grid-template-columns:1fr;gap:10px;margin-bottom:28px}
  .fl-apply{padding:18px 18px 22px}
- .fl-peek{width:96px;right:-10px;bottom:-26px}
+ /* 2026-12-10: keep the bottom-right sheep fully inside the card on phones.
+    It used to sit at right:-10/bottom:-26 and got clipped by overflow:hidden.
+    The card keeps a bottom band for it so type and buttons are never covered. */
+ .fl-apply:not(.is-form){padding-bottom:118px}
+ .fl-peek{width:88px;right:18px;bottom:12px}
 }
 </style>"""
 
