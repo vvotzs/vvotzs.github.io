@@ -96,8 +96,6 @@ content:
           values:
             - { value: "skull-and-bones-deluxe-edition", label: "[全球]Epic免费领Skull and Bones豪华版：原价$39.99的海战RPG（12… · skull-and-bones-deluxe-edition" }
             - { value: "ruins-to-fortress", label: "[全球]Steam免费入库Ruins To Fortress：12-13前领，之后转$6.99 · ruins-to-fortress" }
-            - { value: "epic-skull-and-bones-deluxe-free", label: "[全球]Epic免费领Skull and Bones豪华版：原价$39.99的海战RPG（12… · epic-skull-and-bones-deluxe-free" }
-            - { value: "steam-ruins-to-fortress-free", label: "[全球]Steam免费入库Ruins To Fortress：12-13前领，之后转$6.99 · steam-ruins-to-fortress-free" }
             - { value: "langsmith-managed-agents-plus-free-seat", label: "[全球]LangSmith Managed Agents：新升级 Plus 首月免1席（$39… · langsmith-managed-agents-plus-free-seat" }
             - { value: "gemini-team-standard-free-trial", label: "[美区]Gemini Team Standard：30天$0试用（1–5席，要绑卡） · gemini-team-standard-free-trial" }
             - { value: "moss-live-1-1-free", label: "[全球]MOSS-Live-1.1限时免费：实时语音/视频通话￥0、无截止日 · moss-live-1-1-free" }
