@@ -41,7 +41,7 @@ CUT = 600.0
 SIZE = 22
 FONT_LAT = "/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf"  # Arial 等宽替身
 FONT_CJK = "/usr/share/fonts/pickle-hwp/NotoSansCJKkr-Regular.otf"
-SUFFIX = {"zh": " · 羊毛情报局", "en": " · Deal Hunter"}
+SUFFIX = {"zh": " · 羊毛情报局", "en": " | BrickSub"}
 
 _CUR = "$€£¥₩₹฿₫₱₪₺₽"
 _CUR_CODES = (

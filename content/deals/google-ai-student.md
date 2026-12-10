@@ -29,7 +29,8 @@ source: Google 官方博客（2026-08-19）+ Google One 学生优惠条款
 last_verified: '2026-11-19'
 verified: true
 draft: false
-title_en: '[US/multi-region] Google AI student plan: 12 months free'
+title_en: '[US/multi-region] Google AI for students: 12 months free ($240)'
+meta_desc_en: 'US university students get Google AI Pro free for 12 months ($19.99 a month, $240 a year); 140+ other markets get AI Plus. A card is required.'
 value_en: $240/yr
 highlight_en: US students get AI Pro ($19.99/mo), 140+ markets get AI Plus; a card is required
 regions_en: '[US/multi-region] AI Pro in the US; AI Plus in 140+ markets (not US, Canada, HK, Macau, Tunisia and others)'

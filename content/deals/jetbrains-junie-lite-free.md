@@ -27,7 +27,8 @@ source: JetBrains Junie Lite 官方文档与发布博客（2026-11-20 核验）+
 last_verified: '2026-11-20'
 verified: true
 draft: false
-title_en: '[Global] JetBrains Junie Lite: a free coding agent for every JetBrains account, no card'
+title_en: '[Global] JetBrains Junie Lite: a free AI coding agent'
+meta_desc_en: 'Not a trial and no countdown: any free JetBrains account gets Junie Lite in JetBrains Air and the CLI, live on the first request, with no card.'
 value_en: Free, virtually unlimited ($0)
 highlight_en: 'Not a trial and no countdown: a free JetBrains account gets it in Air and the Junie CLI, activated on the first request with no card at all.'
 regions_en: '[Global] Any JetBrains account (free, AI Pro or AI Ultimate) in Air and the Junie CLI'

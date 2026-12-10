@@ -38,7 +38,8 @@ source: Lovable 官方《LinkedIn Premium x Lovable》活动页（2026-11-22 读
 last_verified: '2026-11-22'
 verified: true
 draft: false
-title_en: '[US/UK/CA/AU] Lovable x LinkedIn Premium: a year of Pro Lite plus a one-time 300 credits'
+title_en: '[US/UK/CA/AU] LinkedIn Premium perk: a free year of Lovable'
+meta_desc_en: 'Official Lovable and LinkedIn perk: paid Premium accounts in the US, UK, Canada or Australia get a year of Pro Lite plus 300 credits, worth about $300.'
 value_en: 1 year Pro Lite + 300 credits
 highlight_en: 'An official LinkedIn and Lovable perk: paying LinkedIn Premium members whose account is in the US, UK, Canada or Australia can claim a year of Lovable Pro Lite, with every Pro feature and 5 bonus credits a day, plus a one-time 300 credits from LinkedIn''s Premium perks page. The Lovable side must be a new or free workspace.'
 regions_en: '[US/UK/CA/AU] LinkedIn account in the US, UK, Canada or Australia with a paid Premium plan'

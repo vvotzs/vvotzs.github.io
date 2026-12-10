@@ -319,7 +319,7 @@ U: dict[str, tuple[str, str]] = {
     "gi_kicker": ("常青指南 · 2026", "EVERGREEN GUIDES · 2026"),
     "gi_title": (
         "实操指南与避坑攻略：AI 额度、云服务、eSIM 与返现怎么领 · 羊毛情报局",
-        "Verified Guides: AI Credits, Free Cloud Tiers, eSIM & Cashback · Deal Hunter",
+        "Verified Guides: AI Credits, Free Cloud Tiers, eSIM & Cashback | BrickSub",
     ),
     # 2026-12-05 用户：描述覆盖现有全部专题（AI、云与托管、eSIM 流量、汇款返现、软件限免）
     "gi_desc": (
@@ -441,7 +441,7 @@ CATEGORY_PAGE: dict[str, dict[str, tuple[str, str]]] = {
     "ai": {
         "h1": ("AI 工具免费额度与优惠大全", "Free AI Credits and AI Tool Deals"),
         "title": ("AI工具免费额度大全：{n}个在架优惠 · 羊毛情报局",
-                  "Free AI Credits & Tools: {n} Live Offers · Deal Hunter"),
+                  "Free AI Credits & Tools: {n} Live Offers | BrickSub"),
         "lead": (
             "AI 工具大全收录 ChatGPT、Gemini、Claude、Cursor、Copilot 等 AI 工具与智能代理的免费额度、学生优惠"
             "和限时折扣，逐条核验后收录，标清实际到手价值、可用地区与截止时间。",
@@ -463,7 +463,7 @@ CATEGORY_PAGE: dict[str, dict[str, tuple[str, str]]] = {
         "h1": ("海外银行开户奖励、券商投资、数字钱包返现与跨境汇款",
                "Bank Bonuses, Brokerage, Digital Wallets and Card Cashback · Transfers"),
         "title": ("海外银行开户奖励大全：{n}个在架优惠 · 羊毛情报局",
-                  "Bank Bonuses & Cashback: {n} Live Offers · Deal Hunter"),
+                  "Bank Bonuses & Cashback: {n} Live Offers | BrickSub"),
         "lead": (
             "海外银行·U卡·跨境汇款收录开户奖励、券商与投资账户开户礼、数字钱包与虚拟卡（U 卡）返现、"
             "返利平台与信用卡开卡礼，以及 Wise、Remitly、Taptap Send、Sendwave 等汇款通道，"
@@ -485,7 +485,7 @@ CATEGORY_PAGE: dict[str, dict[str, tuple[str, str]]] = {
         "h1": ("Crypto 空投、交易所新人奖励与积分计划大全",
                "Crypto Airdrops, Exchange Bonuses and Points Programs"),
         "title": ("Crypto 空投与交易所新人奖励大全：任务空投、积分计划、交易赛 · 羊毛情报局",
-                  "Crypto airdrops, exchange bonuses and points · Deal Hunter"),
+                  "Crypto airdrops, exchange bonuses and points | BrickSub"),
         "lead": (
             "Crypto 空投与积分收录交易所新人奖励、任务空投与积分计划，含 KYC 门槛、交易量要求与代币解锁规则；"
             "奖励多为返佣券或代币，到手金额不等于现金。",
@@ -504,7 +504,7 @@ CATEGORY_PAGE: dict[str, dict[str, tuple[str, str]]] = {
         "h1": ("免费 VPS、永久免费云服务器与免费域名优惠大全",
                "Free VPS, Always-Free Cloud and Domain Deals"),
         "title": ("免费VPS、云服务与免费域名：{n}个在架优惠 · 羊毛情报局",
-                  "Free VPS, Cloud & Domains: {n} Live Offers · Deal Hunter"),
+                  "Free VPS, Cloud & Domains: {n} Live Offers | BrickSub"),
         "lead": (
             "全球 VPS · 云 · 域名收录永久免费实例、新人体验金、VPS 与主机折扣、二手转让、免费域名与 DNS，覆盖 Oracle、"
             "AWS、GCP、Azure、Hetzner、Cloudflare、Cloudflare Registrar、Namecheap 等主流云、主机与域名商，"
@@ -524,7 +524,7 @@ CATEGORY_PAGE: dict[str, dict[str, tuple[str, str]]] = {
         "h1": ("免费 eSIM 流量与首单折扣大全",
                "Free eSIM Data and First-Order Discounts"),
         "title": ("免费eSIM流量与首单折扣：{n}个在架优惠 · 羊毛情报局",
-                  "Free eSIM Data & Trials: {n} Live Offers · Deal Hunter"),
+                  "Free eSIM Data & Trials: {n} Live Offers | BrickSub"),
         "lead": (
             "全球 eSIM 指南收录免费试用流量与首单折扣，覆盖 Airalo、Holafly、Nomad、Saily、Ubigi 等，"
             "逐条标出可用国家或地区、流量额度与注册限制。",
@@ -542,7 +542,7 @@ CATEGORY_PAGE: dict[str, dict[str, tuple[str, str]]] = {
         "h1": ("学生免费软件、开发者礼包与订阅折扣大全",
                "Student Software, Developer Packs and Subscription Deals"),
         "title": ("学生免费软件与开发者礼包：{n}个在架优惠 · 羊毛情报局",
-                  "Student Software & Dev Packs: {n} Live Offers · Deal Hunter"),
+                  "Student Software & Dev Packs: {n} Live Offers | BrickSub"),
         "lead": (
             "软件与数字服务收录学生免费计划、开发者礼包、订阅折扣与其他数字服务优惠，覆盖 JetBrains、"
             "Notion、Figma、GitHub 等常用工具，写清资格审核与续期方式。",
@@ -1278,7 +1278,7 @@ LEGAL_PAGES: dict[str, dict[str, dict]] = {
             ],
         },
         "en": {
-            "title": "About Deal Hunter · verified global deals",
+            "title": "About: verified global deals | BrickSub",
             "desc": (
                 "Deal Hunter is a hand-checked directory of global deals, each with its value, requirements, "
                 "region and deadline and a link to the official page."
@@ -1485,7 +1485,7 @@ LEGAL_PAGES: dict[str, dict[str, dict]] = {
             ],
         },
         "en": {
-            "title": "Privacy policy · Deal Hunter",
+            "title": "Privacy policy | BrickSub",
             "updated": "2026-12-09",
             "desc": (
                 "Deal Hunter is a static site with no accounts. It covers cookies and storage, Google "
@@ -1713,7 +1713,7 @@ LEGAL_PAGES: dict[str, dict[str, dict]] = {
             ],
         },
         "en": {
-            "title": "Links and listing disclosure · Deal Hunter",
+            "title": "Links and listing disclosure | BrickSub",
             "desc": (
                 "How Deal Hunter links offers: the main link goes to the official page, affiliate links are "
                 "labelled and marked sponsored, at no extra cost to you."
@@ -1824,7 +1824,7 @@ LINKS_PAGE: dict[str, dict] = {
         },
     },
     "en": {
-        "title": "Links · Deal Hunter",
+        "title": "Links | BrickSub",
         "desc": (
             "Friends of Deal Hunter: hand-checked deal, eSIM, overseas bank and money-transfer sites worth "
             "reading, plus the four details a link swap needs."

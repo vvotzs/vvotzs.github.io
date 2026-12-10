@@ -733,10 +733,10 @@ ZH_DESC = (
     "全球优惠与免费资源情报平台，持续收录并人工核验免费 AI Token、Crypto 空投、海外银行开户奖励、"
     "跨境汇款优惠、免费 VPS 和 eSIM 流量。提供参与条件、适用地区、领取步骤、官方来源与截止时间。"
 )
-EN_TITLE = "Deal Hunter · Free AI Credits, VPS, eSIM & Bank Bonuses"
+EN_TITLE = "BrickSub – Free AI Credits, eSIM Trials & Bank Bonuses"
 EN_DESC = (
-    "Deal Hunter: hand-checked global deals — free AI credits, VPS and cloud, eSIM data, cashback and "
-    "bank bonuses, each with value, requirements and deadline."
+    "Hand-checked free deals that still work: free AI credits, eSIM trial data, VPS and bank "
+    "bonuses, each with cost, region and deadline."
 )
 EN_OG_DESC = (
     "AI tools and credits, crypto airdrops and points, bank and remittance bonuses, VPS and cloud credits, "
@@ -5288,11 +5288,15 @@ def short_title(
 # 2026-12-05 审计 L5：整条 <title>（含「 · 站名」后缀）也守 _TITLE_MAX（中文显示宽度 34 / 英文 60 字符），
 # 否则搜索结果把后缀截掉。做法是改后缀策略而不是手改标题：先给正文留出后缀的宽度再收短；
 # 收短后正文剩不到上限的六成（只剩品牌名）时宁可不带后缀，正文按原上限收。
-_SITE_NAMES = {"en": "Deal Hunter", "zh": "羊毛情报局"}
+# 2026-12-10 站长拍板：英文 <title> 后缀统一「| BrickSub」——品牌词 bricksub 28 天 230 展只 21 击，
+# 标题写 Deal Hunter 让搜索者以为点错站。只动 <title>：og:site_name 与 JSON-LD 的 name/alternateName
+# 不动，页面上的可见品牌文字（logo、H1、页脚）也不动。中文侧仍是「· 羊毛情报局」。
+_SITE_NAMES = {"en": "BrickSub", "zh": "羊毛情报局"}
+_SUFFIX_SEP = {"en": " | ", "zh": " · "}
 
 
 def _suffix(is_en: bool) -> str:
-    return " · " + _SITE_NAMES["en" if is_en else "zh"]
+    return _SUFFIX_SEP["en" if is_en else "zh"] + _SITE_NAMES["en" if is_en else "zh"]
 
 
 def titled(body_full: str, is_en: bool, cap: float | None = None, yield_suffix: bool = False) -> str:
@@ -5352,7 +5356,7 @@ def list_title(full: str, is_en: bool, prefix: str = "") -> str:
 def brand_title(body: str, site_name: str, is_en: bool) -> str:
     """手写标题（指南）：自带后缀但整条超宽时去掉后缀，正文不动。"""
     body = re.sub(r"\s+", " ", str(body or "")).strip()
-    suffix = f" · {site_name}"
+    suffix = _SUFFIX_SEP["en" if is_en else "zh"] + site_name
     if body.endswith(suffix):
         body = body[: -len(suffix)].rstrip()
     full = body + suffix
@@ -9271,7 +9275,7 @@ def render_prose_guide_page(guide: dict, deals_by_id: dict, en_map: dict, today,
     slug = str(guide["slug"])
     cat_slug = str(guide.get("cat") or "bank")
     h1 = _gd(guide["h1"], is_en)
-    seo_title = brand_title(_gd(guide["seo_title"], is_en), "Deal Hunter" if is_en else "羊毛情报局", is_en)
+    seo_title = brand_title(_gd(guide["seo_title"], is_en), _SITE_NAMES["en" if is_en else "zh"], is_en)
     desc = fit_description(_gd(guide["desc"], is_en))
     lead = _gd(guide["lead"], is_en)
     crumb = _gd(guide["crumb"], is_en)
@@ -12129,7 +12133,7 @@ def render_404_page(today) -> str:
         f'<span class="nf-chip-en" lang="en" data-en-hide>{e(en_lbl)}</span></a>'
         for slug, zh, en_lbl in cats
     )
-    en_title = "Page not found · Deal Hunter"
+    en_title = "Page not found" + _suffix(True)
     # GitHub Pages 全站只有一个 404.html，服务端拿不到 /en/ 前缀，所以语言只能由 URL 判断；
     # 这段放在 <head> 里，先改 <html lang> / <title> / description，再让页面末尾的脚本换正文，
     # 英文路径的标签页标题与语言不再停到中文。正文按原样保留双语元素，不动布局。
