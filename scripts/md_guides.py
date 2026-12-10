@@ -1168,12 +1168,21 @@ MONTH_EN = ("January", "February", "March", "April", "May", "June",
 
 
 def _today_iso() -> str:
-    """今天（北京 / 新加坡时间，与站点其余日期口径一致）。"""
+    """今天（北京 / 新加坡时间，与站点其余日期口径一致）。
+
+    2026-12-11：取不到 common.today_local 时也必须按北京时间算——退回 date.today() 的话，
+    在 UTC 的 CI runner 上北京时间 0–8 点之间会差一天，刚结束的条目被当成还没结束。
+    """
     try:
         from common import today_local  # type: ignore
         return today_local().isoformat()
     except Exception:
-        return date.today().isoformat()
+        try:
+            from datetime import datetime
+            from zoneinfo import ZoneInfo
+            return datetime.now(ZoneInfo("Asia/Shanghai")).date().isoformat()
+        except Exception:
+            return date.today().isoformat()
 
 
 def _toc_date(deal: dict) -> str:
