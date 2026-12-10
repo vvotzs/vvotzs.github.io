@@ -16,7 +16,7 @@ title_en: "Free PC Games This Week: Skull and Bones & More"
 description_en: "Claim this week's free PC games: Skull and Bones Deluxe Edition ($39.99) on the Epic Games Store and Ruins To Fortress on Steam, with steps and deadlines."
 read_note_en: "The Epic product page and free games page (US exit), Epic's free games endpoint read country by country, the Steam store page and the developers' announcements, and the Steam appdetails endpoint including the DLC, all read on 11 December 2026; neither claim was completed end to end, so the steps follow the official flows."
 body_en: |
-  Epic and Steam hand out full games for free on rotating windows, and the windows are short enough that most people hear about them after they close. This page keeps the ones that are open right now, newest first, with the exact deadline, what the claim actually requires, and the traps that cost people the game. Expired entries are marked Ended and moved to the bottom. Last updated 11 December 2026.
+  This is a calendar of limited-time free games: Epic and Steam hand out full games on rotating windows, and the windows are short enough that most people hear about them after they close. Entries run newest first under their date, each one a line or two, and the claim steps and traps live on its own detail page. Last updated 11 December 2026.
 
   ## By date
 
@@ -24,40 +24,15 @@ body_en: |
 
   ## Available now
 
-  Two windows are open, and both hand over a full game rather than a trial. Epic's runs a full week and needs a Ubisoft account; Steam's closes in three days and needs one click.
+  ### 11 December
 
-  ### Epic: Skull and Bones Deluxe Edition, free until 18 December 00:00
+  Epic · **Skull and Bones Deluxe Edition** (Windows, free until 18 December 00:00 UTC+8): the full $39.99 naval game, claimed at $0 through the Epic client with a linked Ubisoft account and no card → [details](/en/d/skull-and-bones-deluxe-edition/)
 
-  - **List price**: $39.99, cut 100% here; the Deluxe Edition is the base game plus a Legendary Kingpin Boost that unlocks three fully equipped ships and a pack of materials.
-  - **Deadline**: the store prints "Sale ends 12/17/2026 at 4:00 PM UTC", which is 00:00 on 18 December in Singapore and Beijing.
-  - **What it asks for**: an Epic account and the Epic client, plus a linked Ubisoft account, which the store page marks as required; no card and no subscription.
-  - **The build**: Windows 10 and 11 only, 70GB of storage, Simplified and Traditional Chinese text, ESRB Mature 17+ with in-game purchases.
-  - **Do not buy the neighbour**: the base game sits on the same page at $2.99, down 90%, and that is a separate purchase rather than this giveaway.
-
-  1. Sign in to or create an Epic Games account and install the Epic client.
-  2. Open the Deluxe Edition page and check that the button reads Get rather than a price.
-  3. Press Get and check out at $0, with the Ubisoft account linked that the store page requires.
-  4. Claim it before 16:00 UTC on 17 December, then download it from the client.
-
-  - [Steam: Ruins To Fortress free to keep](/en/d/ruins-to-fortress/): the other open window, free for good if claimed by 13 December →
-
-  ### Steam: Ruins To Fortress, free to keep until 13 December
-
-  - **Price**: $0 right now; 1.0 lands on 15 December at $6.99 for anyone who has not kept it.
-  - **Deadline**: two official versions: the 9 December announcement says claim it before 13 December and it turns paid on 14 December; About This Game still says free until 1.0 on 15 December and free only to those who played before 1.0.
-  - **What it asks for**: a free Steam account and one press of Add to Library, then launch it once so either version of the condition is met.
-  - **The build**: Windows and Linux, with the Linux requirements page saying No Steamdeck; in Early Access since 13 December 2024, from a studio that describes itself as two people.
-  - **Do not buy the DLC**: the $4.99 Survivor's Pack is cosmetic, and its own description says nothing in it makes you stronger.
-  1. Sign in to a Steam account, or create one for free.
-  2. Open the store page at store.steampowered.com/app/2585860.
-  3. Check that the button reads Add to Library rather than a price, and press it.
-  4. Launch the game once after it lands in your library, before 13 December, and install it whenever you like after that.
-
-  - [Epic: Skull and Bones Deluxe free to keep](/en/d/skull-and-bones-deluxe-edition/): the other open window, $39.99 down to $0 until 18 December 00:00 →
+  Steam · **Ruins To Fortress** (Windows and Linux): claim it and launch it once by 13 December (Pacific) and it stays for good; the two official pages disagree on the switch date (14 or 15 December), and it lists at $6.99 from 1.0 → [details](/en/d/ruins-to-fortress/)
 
   ## Ended
 
-  - [Epic free game: Strange Antiquities (ended 10 December 2026)](/en/d/epic-strange-antiquities-free/): the occult-shop puzzle game worth about $18, free from 3 to 10 December and back at full price now →
+  Epic free game · **Strange Antiquities** (Windows, free from 3 to 10 December, ended): the occult-shop puzzle game worth about $18, kept for good once claimed, and back at full price now → [details](/en/d/epic-strange-antiquities-free/)
 
   ## FAQ
 
@@ -86,7 +61,7 @@ body_en: |
   - [Ruins To Fortress: Survivor's Pack](https://store.steampowered.com/app/3103100/): the $4.99 price and the looks-only description.
 ---
 
-Epic 和 Steam 都在轮流把完整游戏免费送出去，窗口短到多数人听说的时候已经关了。这一页只留现在开着的：最新的写最前面，写清截止时刻、领取到底要什么，以及最容易让人白跑一趟的坑。过期的标「已结束」，挪到文章最后。最后更新：2026-12-11。
+这是一份限时免费游戏日历：Epic 和 Steam 轮流把完整游戏免费送出去，窗口短到多数人听说的时候已经关了。按日期往下看，最新的排最前，每款只留一两行；领取步骤和容易白跑的坑都在各自的详情页。最后更新：2026-12-11。
 
 ## 按日期看
 
@@ -94,41 +69,15 @@ tool: game-toc
 
 ## 进行中
 
-现在开着两条，都是完整游戏而不是试玩。Epic 那条给足一整周，但要绑 Ubisoft 账号；Steam 那条三天后转付费，领取只要点一下。
+### 12 月 11 日
 
-### Epic：Skull and Bones 豪华版，免费到 12-18 00:00
+Epic · **Skull and Bones 豪华版**（Windows，免费到 12-18 00:00 UTC+8）：原价 $39.99 的完整海战游戏，点 Get 走 $0 结账，要 Epic 客户端并绑 Ubisoft 账号，不绑卡。→ [详情](/d/skull-and-bones-deluxe-edition/)
 
-- **原价**：$39.99，这次 -100%；豪华版 = 基础版 + Legendary Kingpin Boost（解锁三艘满配船与一批材料）
-- **截止**：商店页写「Sale ends 12/17/2026 at 4:00 PM UTC」，即新加坡/北京 12-18 00:00
-- **门槛**：Epic 账号 + Epic 客户端；商店页标注需要 Ubisoft 账号，领取前先绑好；不绑卡、不订阅
-- **配置**：只送 Windows 10/11 版，硬盘 70GB，文字含简繁中文，ESRB Mature 17+（含内购）
-- **别买错**：同架的基础版现在 $2.99（原价 $29.99，-90%），那是另一件商品，不是这次的免费档
-
-1. 登录或注册 Epic 账号，装好 Epic 客户端。
-2. 打开豪华版商店页，确认按钮是「Get」而不是价格。
-3. 点 Get 走 $0 结账；商店页标注需要 Ubisoft 账号，提前登录好 Ubisoft Connect。
-4. 12-17 16:00 UTC 前领完，之后在客户端下载。
-
-- [Steam：Ruins To Fortress 免费入库](/d/ruins-to-fortress/)：另一条免费窗口，12-13 前领取就一直免费 →
-
-### Steam：Ruins To Fortress，12-13 前领取永久免费
-
-- **售价**：现在 $0；12-15 出 1.0 之后卖 $6.99，没领的人才要买
-- **截止**：官方两套说法——12-09 公告写 12-13 前领取、12-14 转付费；商店页「关于本游戏」写免费到 12-15 的 1.0、1.0 前玩过才保留
-- **门槛**：免费 Steam 账号，点「Add to Library」即入库；再启动一次，两套条件都满足
-- **版本**：Windows 与 Linux（Linux 要求页写不支持 Steam Deck）；2024-12-13 起抢先体验，开发方自述只有两个人
-- **别买错**：$4.99 的 Survivor's Pack 是纯外观，官方写明不影响强度
-
-1. 登录或注册 Steam 账号（免费）。
-2. 打开 store.steampowered.com/app/2585860 商店页。
-3. 确认按钮是「Add to Library」而不是价格，点它。
-4. 领进库后启动一次游戏；12-13 前完成，之后随时下载。
-
-- [Epic：Skull and Bones 豪华版免费领](/d/skull-and-bones-deluxe-edition/)：另一条免费窗口，$39.99 到 12-18 00:00 →
+Steam · **Ruins To Fortress**（Windows 与 Linux）：12-13（太平洋时间）前领取并启动一次，领了就永久保留；官方两版的转付费日不同（14 或 15 日），1.0 后 $6.99。→ [详情](/d/ruins-to-fortress/)
 
 ## 已结束
 
-- [Epic 周免：Strange Antiquities（2026-12-10 已结束）](/d/epic-strange-antiquities-free/)：原价约 $18 的解谜经营游戏，免费期 12-03 至 12-10，现在恢复原价 →
+Epic 周免 · **Strange Antiquities**（Windows，免费期 12-03 至 12-10，已结束）：原价约 $18 的解谜经营游戏，领了就永久留在库里，现在恢复原价。→ [详情](/d/epic-strange-antiquities-free/)
 
 ## 常见问题
 

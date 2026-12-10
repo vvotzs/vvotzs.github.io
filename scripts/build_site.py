@@ -7881,11 +7881,39 @@ def _gd_paras(text: str) -> list[str]:
     return [x for x in _GD_PARA_RE.split(text) if x]
 
 
-def _gd_strong(text: str) -> str:
-    """段内 **粗体** → <b>：指南正文段落允许 2–5 字引导词加粗（2026-12-08）。
+# 正文段落里的 Markdown 链接（2026-12-11）：md_guides._plain_bold 保留下来，这里换成 <a>。
+# 站内只收 /… 的普通路径（不留 //host、/\host 这类协议相对写法），站外只收 http(s) 并照站内惯例加 target/rel。
+_GD_LINK_RE = re.compile(r"\[([^\]]+)\]\(([^()\s]+)\)")
+_GD_HREF_SITE = re.compile(r"^/(?!/)[A-Za-z0-9._~\-/]*$")
+_GD_HREF_WEB = re.compile(r"^https?://[A-Za-z0-9.-]+(?:[/?#][^\s\"'<>]*)?$", re.I)
 
-    先转义再替换：e() 不动星号，替换进去的 <b> 不会被再转义一次。
+
+def _gd_strong(text: str) -> str:
+    """段内 **粗体** → <b>、[文字](链接) → <a>（2026-12-08 粗体 / 2026-12-11 链接）。
+
+    先转义再替换：e() 不动星号与方括号，替换进去的标签不会被再转义一次。
+    链接只放行两种：站内 /… 普通路径与 http(s) 外链（后者与「来源与参考」一样 target=_blank +
+    rel=noopener noreferrer）；别的写法（javascript:、//host、/\\host）只留文字、不出标签。
     """
+    out: list[str] = []
+    pos = 0
+    for m in _GD_LINK_RE.finditer(text):
+        out.append(_gd_bold(text[pos:m.start()]))
+        label = _gd_bold(m.group(1))
+        href = m.group(2)
+        if _GD_HREF_SITE.match(href):
+            out.append(f'<a href="{e(href)}">{label}</a>')
+        elif _GD_HREF_WEB.match(href):
+            out.append(f'<a href="{e(href)}" target="_blank" rel="noopener noreferrer">{label}</a>')
+        else:
+            out.append(label)
+        pos = m.end()
+    out.append(_gd_bold(text[pos:]))
+    return "".join(out)
+
+
+def _gd_bold(text: str) -> str:
+    """_gd_strong 的粗体部分：先转义，再把 **…** 换回 <b>。"""
     return re.sub(r"\*\*(.+?)\*\*", lambda m: f"<b>{e(m.group(1))}</b>", e(text))
 
 
@@ -8209,7 +8237,8 @@ GD_TOC_JS = (
 
 
 # ---------------------------------------------- 日期树目录（tool: game-toc，2026-12-11）
-# 站长要求：常驻的「限时免费游戏」枢纽文要一个 年 → 月 → 日 三级可折叠目录（像归档树）。
+# 站长要求：常驻的「限时免费游戏」枢纽文要一个日期日历目录。2026-12-11 第二轮：只折叠到「年 → 月」两级，
+# 日（「12 月 11 日」）是不可折叠的小标题，下面直接平铺当天的条目链接——读者不用点第三次。
 # Markdown 正文不认识裸 <details>，所以正文只写一行 `tool: game-toc`，节点由 md_guides 按条目 start 日期算好；
 # 样式用 .gtc- 前缀随页面内联（照 /links/ 友链页先例），全站 style.min.css / detail.min.css 一个字不动。
 # 无 JS、无动画：折叠靠原生 <details>。CSS 里不能写中文（英文页的中文兜底扫描会把 <style> 内容当可见文字）。
@@ -8222,7 +8251,7 @@ GAMETOC_CSS = """<style>
 .gtc a:hover{color:var(--accent-strong);border-bottom-color:var(--tan-mid);}
 .gtc>details>summary{font-size:15.5px;}
 .gtc details details>summary{font-size:14.5px;font-weight:600;color:var(--ink-2);}
-.gtc details details details>summary{font-size:13.5px;font-weight:600;color:var(--ink-3);}
+.gtc-dh{display:flex;align-items:center;gap:8px;margin:9px 0 1px;font-size:13.5px;font-weight:600;color:var(--ink-3);}
 .gtc summary{display:flex;align-items:center;gap:8px;padding:8px 0;cursor:pointer;list-style:none;color:var(--ink);}
 .gtc summary::-webkit-details-marker{display:none;}
 .gtc summary::before{content:"";flex:0 0 auto;width:7px;height:7px;margin-right:2px;border-right:1.6px solid var(--ink-4);border-bottom:1.6px solid var(--ink-4);transform:rotate(-45deg);}
@@ -8235,7 +8264,7 @@ GAMETOC_CSS = """<style>
 
 
 def game_toc_html(nodes: list, is_en: bool, lang: str) -> str:
-    """日期树：年（默认展开最新一年）→ 月 → 日 → 条目链接；过期条目带 Ended 小标。"""
+    """日期日历：年（默认展开最新一年）→ 月 两级折叠，日是不可折叠的小标题 + 当天条目链接；过期条目带 Ended 小标。"""
     if not nodes:
         return ""
 
@@ -8260,8 +8289,8 @@ def game_toc_html(nodes: list, is_en: bool, lang: str) -> str:
         items = [x for x in items if x]
         if not items:
             return ""
-        return (f'<details class="gtc-d"><summary>{lab(node)}{chip(len(items))}</summary>'
-                f'<ul>{"".join(items)}</ul></details>')
+        return (f'<p class="gtc-dh">{lab(node)}{chip(len(items))}</p>'
+                f'<ul>{"".join(items)}</ul>')
 
     def month(node: dict) -> str:
         days = [day(d) for d in node["days"]]

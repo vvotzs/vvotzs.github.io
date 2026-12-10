@@ -294,19 +294,32 @@ _BOLD_RE = re.compile(r"\*\*(.+?)\*\*")
 
 
 def _plain_bold(text: str) -> str:
-    """_plain 的变体：保留段内 **粗体**（2026-12-08 指南正文允许 2–5 字引导词加粗）。
+    """_plain 的变体：保留段内 **粗体**，以及 Markdown 链接 [文字](地址)（2026-12-11）。
 
     段落里的粗体只是引导词，不是小节标题；标题层级走 ## / ###（见 _blocks 的 h3 块）。
+    链接留着是给「限时免费游戏日历」那种「一两行文字 + 一个详情内链」的写法：
+    渲染层（build_site._gd_strong）再把 [文字](/d/<id>/) 变成 <a>，其它块里的链接仍按原样只留文字。
     """
     keep: list[str] = []
+    links: list[tuple[str, str]] = []
 
     def _hold(m: re.Match) -> str:
         keep.append(m.group(1))
         return f"\x01{len(keep) - 1}\x01"
 
-    protected = _BOLD_RE.sub(_hold, text)
+    def _hold_link(m: re.Match) -> str:
+        links.append((m.group(1), m.group(2)))
+        return f"\x02{len(links) - 1}\x02"
+
+    protected = LINK_RE.sub(_hold_link, text)
+    protected = _BOLD_RE.sub(_hold, protected)
     flat = _plain(protected)
-    return re.sub(r"\x01(\d+)\x01", lambda m: f"**{_plain(keep[int(m.group(1))])}**", flat)
+    flat = re.sub(r"\x01(\d+)\x01", lambda m: f"**{_plain(keep[int(m.group(1))])}**", flat)
+    return re.sub(
+        r"\x02(\d+)\x02",
+        lambda m: f"[{_plain(links[int(m.group(1))][0])}]({links[int(m.group(1))][1]})",
+        flat,
+    )
 
 
 _CHAT_ROLE_RE = re.compile(r"^([^：:\s]{1,12})[：:]\s*(.+)$")
@@ -1146,7 +1159,8 @@ def _collect_ids(node, out: list[str]) -> None:
 
 
 # ---------------------------------------------------------------- 日期树目录（game-toc）
-# 2026-12-11 站长：常驻的「限时免费游戏」枢纽文要有 年 → 月 → 日 三级可折叠目录（像归档树）。
+# 2026-12-11 站长：常驻的「限时免费游戏」枢纽文要有日期日历目录（像归档树）；渲染层只折叠到「年 → 月」两级，
+# 日是不可折叠的小标题（build_site.game_toc_html），所以节点仍是 年 → 月 → 日 三层，多出来的那层不占点击。
 # Markdown 正文里的裸 HTML（<details>）会被当成普通段落转义，所以正文只写一行 `tool: game-toc`，
 # 节点在这里按条目的 start 日期算好、随块一起交给 build_site 渲染；没有这一行的指南完全不受影响。
 MONTH_EN = ("January", "February", "March", "April", "May", "June",
