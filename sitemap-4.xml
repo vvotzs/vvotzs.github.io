@@ -2,6 +2,24 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
+    <loc>https://bricksub.com/d/newsnow-realtime-news-aggregator/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/newsnow-realtime-news-aggregator/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/newsnow-realtime-news-aggregator/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/en/d/newsnow-realtime-news-aggregator/"/>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://bricksub.com/en/d/newsnow-realtime-news-aggregator/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/newsnow-realtime-news-aggregator/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/newsnow-realtime-news-aggregator/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/en/d/newsnow-realtime-news-aggregator/"/>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://bricksub.com/d/airnova-checkin-esim-balance/</loc>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/airnova-checkin-esim-balance/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/airnova-checkin-esim-balance/"/>
@@ -4030,24 +4048,6 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/makefun-ai-agent-bounties-usdc/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/en/d/makefun-ai-agent-bounties-usdc/"/>
     <lastmod>2026-11-21</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.3</priority>
-  </url>
-  <url>
-    <loc>https://bricksub.com/d/ecos-rewards-500thd-500btc/</loc>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/ecos-rewards-500thd-500btc/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/ecos-rewards-500thd-500btc/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/en/d/ecos-rewards-500thd-500btc/"/>
-    <lastmod>2026-11-27</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.3</priority>
-  </url>
-  <url>
-    <loc>https://bricksub.com/en/d/ecos-rewards-500thd-500btc/</loc>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/ecos-rewards-500thd-500btc/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/ecos-rewards-500thd-500btc/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/en/d/ecos-rewards-500thd-500btc/"/>
-    <lastmod>2026-11-27</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>
