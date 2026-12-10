@@ -2468,6 +2468,24 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://bricksub.com/d/moss-live-1-1-free/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/moss-live-1-1-free/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/moss-live-1-1-free/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/en/d/moss-live-1-1-free/"/>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://bricksub.com/en/d/moss-live-1-1-free/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/moss-live-1-1-free/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/moss-live-1-1-free/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/en/d/moss-live-1-1-free/"/>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://bricksub.com/d/traveloka-free-esim-hotel-booking/</loc>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/traveloka-free-esim-hotel-booking/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/traveloka-free-esim-hotel-booking/"/>
@@ -4029,24 +4047,6 @@
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/pingvitals-free-macos/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/pingvitals-free-macos/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/en/d/pingvitals-free-macos/"/>
-    <lastmod>2026-12-03</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://bricksub.com/d/amobile-a-smart-20gb-100min/</loc>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/amobile-a-smart-20gb-100min/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/amobile-a-smart-20gb-100min/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/en/d/amobile-a-smart-20gb-100min/"/>
-    <lastmod>2026-12-03</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://bricksub.com/en/d/amobile-a-smart-20gb-100min/</loc>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/amobile-a-smart-20gb-100min/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/amobile-a-smart-20gb-100min/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/en/d/amobile-a-smart-20gb-100min/"/>
     <lastmod>2026-12-03</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>

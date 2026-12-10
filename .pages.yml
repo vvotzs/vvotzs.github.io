@@ -94,6 +94,10 @@ content:
         options:
           placeholder: 搜索或选择条目
           values:
+            - { value: "gemini-team-standard-free-trial", label: "[美区]Gemini Team Standard：30天$0试用（1–5席，要绑卡） · gemini-team-standard-free-trial" }
+            - { value: "moss-live-1-1-free", label: "[全球]MOSS-Live-1.1限时免费：实时语音/视频通话￥0、无截止日 · moss-live-1-1-free" }
+            - { value: "tello-unlimited-15-3-months", label: "[美区]Tello圣诞Unlimited：前3个月$15/月（原$25，需在美国激活） · tello-unlimited-15-3-months" }
+            - { value: "call-of-juarez-gunslinger-free-steam", label: "[全球]Steam限免Call of Juarez: Gunslinger：$14.99→$0… · call-of-juarez-gunslinger-free-steam" }
             - { value: "ampere-free-1gb-esim", label: "[全球]Ampere免费1GB eSIM：90国7天，要装Ampere App注册（仅iOS） · ampere-free-1gb-esim" }
             - { value: "heydeer-free-code-review", label: "[全球]HeyDeer免费档：GitHub PR代码审查每月300 credits（首月1,0… · heydeer-free-code-review" }
             - { value: "wondering-heart-free", label: "[全球]Epic免费送Wondering Heart：21幅插画拼图（原价$4.99，至202… · wondering-heart-free" }
@@ -141,7 +145,6 @@ content:
             - { value: "glen-team-memory-free", label: "[全球]Glen团队共享记忆：前15,000条记忆免费（最多3人，Claude Code/Co… · glen-team-memory-free" }
             - { value: "runable-free-1500-daily-credits", label: "[全球]Runable免费档每天1,500 credits：建站做App，限时送$50广告额度 · runable-free-1500-daily-credits" }
             - { value: "agentbarn-free-10-usage", label: "[全球]Agent Barn免费档送$10用量：1个Telegram Agent · agentbarn-free-10-usage" }
-            - { value: "openrouter-tinsel-alpha-free", label: "[全球]OpenRouter匿名模型Tinsel Alpha：$0、100万上下文 · openrouter-tinsel-alpha-free" }
             - { value: "landingai-1000-free-credits", label: "[全球]LandingAI新账号送1,000 credits：约$10文档解析额度 · landingai-1000-free-credits" }
             - { value: "asda-mobile-esim-3gb-5-tcb-14", label: "[英区]Asda Mobile eSIM：£5/3GB 一个月，TopCashback 返 £… · asda-mobile-esim-3gb-5-tcb-14" }
             - { value: "edgeone-free-plan-aapanel", label: "[全球]腾讯EdgeOne免费套餐（aaPanel活动）：不限流量CDN+DDoS防护+SSL… · edgeone-free-plan-aapanel" }
