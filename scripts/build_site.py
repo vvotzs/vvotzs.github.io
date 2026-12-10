@@ -4629,6 +4629,11 @@ def write_legal_pages(today) -> int:
 # 已定口径：示例占位站全删、首条放真站（冷川档案馆）；「写信申请」换成表单直投现有 GAS
 # （Deal Hunter Submit，字段照对方友链表的四项）；不写联系邮箱。
 # 样式全部 .fl- 前缀、随页面内联，全站 style.min.css / detail.min.css 一个字都不动。
+# 2026-12-10 站长点名（手机截图）：≤768px 头图区 H1（友情链接 / Links）在左、BrickSub 标志在右
+# 同一行并排，标志缩到与标题行相称（120px 宽 ≈ 29px 高，与 23px 的 H1 行同高）；桌面端仍是
+# flex 一行、标志 240px，一个字不动。手机端靠 display:contents 把文案 div 拆成 grid 项：H1 与标志
+# 进第 1 行，导语与计数各占整行；老浏览器不认 contents 时退回「左文案块 / 右标志」两列，同样并排。
+# 注意：<style> 里的内容会被英文页中文兜底扫描当成可见文字，所以这段 CSS 不能写中文注释。
 
 LINKS_CSS = """<style>
 .fl-hero{position:relative;display:flex;align-items:center;gap:20px;margin:6px 0 30px;padding:4px 0}
@@ -4678,9 +4683,12 @@ LINKS_CSS = """<style>
 .fl-peek{position:absolute;right:-22px;bottom:-18px;width:150px;height:auto;transform:rotate(-8deg);pointer-events:none}
 .fl-apply.is-form .fl-peek{display:none}
 @media (max-width:768px){
- .fl-hero{flex-direction:column-reverse;align-items:flex-start;gap:14px;margin-bottom:22px}
- .fl-logo{width:190px;margin-left:-4px}
- .fl-hero h1{font-size:23px}
+ .fl-hero{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:12px;row-gap:5px;margin:6px 0 22px;padding:0}
+ .fl-hero>div{display:contents}
+ .fl-hero h1{grid-column:1;grid-row:1;font-size:23px;line-height:1.3;margin:0}
+ .fl-hero p{grid-column:1/-1}
+ .fl-logo{grid-column:2;grid-row:1;width:120px;margin:0;justify-self:end;align-self:center}
+ .fl-hero .fl-cnt{margin-top:1px}
  .fl-grid{grid-template-columns:1fr;gap:10px;margin-bottom:28px}
  .fl-apply{padding:18px 18px 22px}
  .fl-peek{width:96px;right:-10px;bottom:-26px}
