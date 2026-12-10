@@ -1,10 +1,10 @@
 {
-  "last_updated": "2026-12-10T17:33:19+08:00",
-  "last_updated_human": "2026-12-10 17:33",
+  "last_updated": "2026-12-10T19:12:23+08:00",
+  "last_updated_human": "2026-12-10 19:12",
   "timezone": "Asia/Shanghai",
   "counts": {
-    "total": 836,
-    "active": 667,
+    "total": 837,
+    "active": 668,
     "expiring_soon": 30,
     "closing_30d": 119,
     "expired": 169
@@ -14,7 +14,7 @@
     "crypto": 4,
     "bank": 119,
     "cloud": 113,
-    "esim": 163,
+    "esim": 164,
     "software": 80
   },
   "archive_retention_days": "permanent",

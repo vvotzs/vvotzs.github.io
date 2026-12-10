@@ -94,6 +94,7 @@ content:
         options:
           placeholder: 搜索或选择条目
           values:
+            - { value: "ampere-free-1gb-esim", label: "[全球]Ampere免费1GB eSIM：90国7天，要装Ampere App注册（仅iOS） · ampere-free-1gb-esim" }
             - { value: "heydeer-free-code-review", label: "[全球]HeyDeer免费档：GitHub PR代码审查每月300 credits（首月1,0… · heydeer-free-code-review" }
             - { value: "wondering-heart-free", label: "[全球]Epic免费送Wondering Heart：21幅插画拼图（原价$4.99，至202… · wondering-heart-free" }
             - { value: "pinlody-midnight-gold-free", label: "[全球]Epic免费送PInlody Midnight Gold：音乐弹球（原价$4.99，至… · pinlody-midnight-gold-free" }
