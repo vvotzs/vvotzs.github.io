@@ -21148,7 +21148,13 @@
   "added": "2026-12-10",
   "status": "active",
   "added_at": "2026-12-10T12:49:42+08:00",
-  "dedup_key": "stove|software|global|ttpk-stove-free"
+  "dedup_key": "stove|software|global|ttpk-stove-free",
+  "platform_requirement": [
+   "windows"
+  ],
+  "geo_restriction": [
+   "GLOBAL"
+  ]
  },
  {
   "id": "scnet-maas-new-user-tokens",
