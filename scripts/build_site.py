@@ -3683,6 +3683,10 @@ def render_deal_page(deal: dict, en: dict, lang: str, today, en_map: dict, relat
     # 已结束条目的 meta description 以「已结束。」/「Ended.」开头（与 <title> 的前缀一致），
     # 前缀算在 60–85 / 120–156 的预算里，不另外超长。
     ended_prefix = ("Ended. " if is_en else "已结束。") if expired else ""
+    # 同一个开关也管描述前缀：md 里 title_no_ended: true 的英文页标题已经不带 Ended，
+    # 描述再顶「Ended. 」会跟标题不一致，还白占 7 个字符的 120–156 预算（2026-12-11）
+    if is_en and deal.get("title_no_ended"):
+        ended_prefix = ""
     # 英文前缀 7 个字符先不挤占正文 120–156 的预算（否则「Ended.」会把原本刚好 156 的完整句挤掉，
     # 描述被迫从正文中段起头）；拼好后再按整句 / 分句 / 词边界收回预算之内。
     # 2026-12-06 第三轮复检 4.2：原来到这里就输出，32–73 页英文 desc 到 157–166，SERP 截掉的正好是
@@ -5386,7 +5390,9 @@ def prepare_short_titles(deals: list[dict], en_map: dict) -> None:
             raw = (en.get("title") or deal.get("title") or "") if is_en else (deal.get("title") or "")
             body = re.sub(r"\s+", " ", title_parts(raw)[1]).strip()
             prefix = ""
-            if deal.get("status") == "expired":
+            # 条目自己在 md 里写 title_no_ended: true = 英文侧不顶「Ended · 」（只影响英文，
+            # 中文页行为不变；2026-12-11 Capital One 页按新文案重写标题时开的）
+            if deal.get("status") == "expired" and not (is_en and deal.get("title_no_ended")):
                 prefix = "Ended · " if is_en else "截止 · "
             full[deal["id"]] = prefix + body
             picked[deal["id"]] = titled(full[deal["id"]], is_en, yield_suffix=True)

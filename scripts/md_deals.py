@@ -77,7 +77,7 @@ DEAL_KEYS = frozenset({
     "steps_en", "risk_en",
     # 表单外、代码会读的字段
     "domain", "value_num", "verified", "source", "source_en", "brand_en",
-    "meta_desc", "meta_desc_en", "shots",
+    "meta_desc", "meta_desc_en", "shots", "title_no_ended",
 })
 # 必须是「纯字符串列表」的字段（形状校验，见 md_guides.list_type_problems）：
 # steps / steps_en 里一句带「: 」的句子会被 YAML 读成键值对，渲染成 "{'A': 'B'}" 直接上线。
@@ -293,6 +293,11 @@ def load_md_deals() -> tuple[list[tuple[dict, dict, dict]], list[tuple[str, str,
         # 没写就由 highlight 拼；表单写了空值 = 清空（见 CLEARABLE）。
         if _s(meta.get("meta_desc")):
             zh["meta_desc"] = _s(meta.get("meta_desc"))
+        # 归档页不顶「Ended · 」/「Ended. 」前缀（2026-12-11 站长：Capital One 页按新文案重写
+        # 标题与摘要，前缀会白占标题宽度、把描述挤到 156 以上）。只影响英文侧，中文页照旧。
+        # 写在 md 里 true 才关；写 false 显式关掉这个开关（不回写时旧 json 的 true 会留着）。
+        if "title_no_ended" in meta:
+            zh["title_no_ended"] = _s(meta.get("title_no_ended")).lower() in ("true", "1", "yes")
         # 通信参数（2026-12-08 进表单）：md 里写了才覆盖，没写沿用 deals.json；
         # 表单写了空值 = 清空这一项（见 CLEARABLE / main），因为 CMS 下拉不选就是空串。
         for k, ok in COMM_CHOICE.items():
