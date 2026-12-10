@@ -38005,7 +38005,8 @@
    "US"
   ],
   "value_tier": "high",
-  "backlogged": false
+  "backlogged": false,
+  "title_no_ended": true
  },
  {
   "id": "santander-everyday-switch-240",
