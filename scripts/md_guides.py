@@ -451,11 +451,15 @@ def _img_size(src: str) -> tuple[int, int]:
         return 1200, 800
 
 
-def _blocks(lines: list[str], pair, deal_ids: set[str], en: bool = False) -> list[dict]:
+def _blocks(lines: list[str], pair, deal_ids: set[str], en: bool = False,
+            game_rows: bool = False) -> list[dict]:
     """一节的正文行 → 内容块列表。pair(text) 生成 (中文, 英文) 对。
 
     en=True 解析英文正文：提示框标题按半角「: 」拆、缺省标题与插图说明用英文，
-    免得英文页漏出「提示 / 注意 / 插图」被 check_en_pages 拦下、整站停更（2026-12-06）。"""
+    免得英文页漏出「提示 / 注意 / 插图」被 check_en_pages 拦下、整站停更（2026-12-06）。
+
+    game_rows=True 只给「限时免费游戏日历」（正文有 tool: game-toc）用：圆点清单的条目里写的
+    站内链接要留到渲染层（- Epic · [游戏名](/d/<id>/)（说明）），别的指南的清单仍只留文字。"""
     out: list[dict] = []
     i = 0
     n = len(lines)
@@ -521,7 +525,8 @@ def _blocks(lines: list[str], pair, deal_ids: set[str], en: bool = False) -> lis
                         row["id"] = did
                     parsed.append(row)
                 else:
-                    parsed.append({"b": pair(""), "text": pair(_plain(it))})
+                    parsed.append({"b": pair(""),
+                                   "text": pair(_plain_bold(it) if game_rows else _plain(it))})
             out.append({"t": "list", "items": parsed})
             continue
         # 工具块（2026-12-08）：「tool: esim-qr」单独一行。正文里只留这一行标记，
@@ -991,6 +996,9 @@ def load_one(path: Path, deals: dict[str, dict]) -> dict | None:
     lead, secs = _sections(body)
     lead_en, secs_en = _sections(body_en) if not zh_only else ("", [])
     deal_ids = set(deals)
+    # 限时免费游戏日历（2026-12-11 第三轮）：正文有 tool: game-toc 时才把圆点清单里的站内链接
+    # 留到渲染层（条目名 = 详情页链接），别的指南的清单保持原样。
+    game_rows = bool(re.search(r"(?m)^\s*tool:\s*game-toc\s*$", body))
     if not zh_only and lang != "en" and not _same_shape(lead, secs, lead_en, secs_en, deal_ids):
         # 英文结构和中文对不上时，按块对齐会把中文原文填进英文页，check_en_pages 随即让整站构建失败。
         # 照 md_deals 的做法：英文没写齐先不出 /en/ 页，中文照常上线，补齐后下次重建自动生成（2026-12-06）。
@@ -1007,9 +1015,10 @@ def load_one(path: Path, deals: dict[str, dict]) -> dict | None:
     for idx, (h2, lines) in enumerate(secs, start=1):
         en_lines = secs_en[idx - 1][1] if not zh_only and idx - 1 < len(secs_en) else None
         en_h2 = secs_en[idx - 1][0] if en_lines is not None else None
-        zh_blocks = _blocks(lines, lambda t: (t, t), deal_ids, en=lang == "en")
+        zh_blocks = _blocks(lines, lambda t: (t, t), deal_ids, en=lang == "en",
+                            game_rows=game_rows)
         if en_lines is not None:
-            en_blocks = _blocks(en_lines, lambda t: (t, t), deal_ids, en=True)
+            en_blocks = _blocks(en_lines, lambda t: (t, t), deal_ids, en=True, game_rows=game_rows)
             zh_blocks = _merge(zh_blocks, en_blocks)
         if not zh_blocks:
             continue
@@ -1202,10 +1211,13 @@ def _toc_short(title: str) -> str:
     return t or _s(title)
 
 
-def _game_toc_nodes(ids: list[str], deals: dict[str, dict], today: str) -> list[dict]:
+def _game_toc_nodes(ids: list[str], deals: dict[str, dict], today: str,
+                    anchors: set[str] | frozenset = frozenset()) -> list[dict]:
     """按日期分组的目录树：年 → 月 → 日 → 条目（新在前；同一天保持正文顺序）。
 
     叶子只带数据，标题中英都取条目的（英文标题缺失时退回中文，与站内其它卡片同口径）。
+    anchors 是正文里真有锚点的「g-<id>」集合；有锚点的叶子在目录里点一下跳页内那一行（2026-12-11 第三轮），
+    没有的仍回详情页。
     """
     en_index = _deal_index_en()
     years: dict[str, dict] = {}
@@ -1220,6 +1232,7 @@ def _game_toc_nodes(ids: list[str], deals: dict[str, dict], today: str) -> list[
         end = _s(d.get("end"))[:10]
         node = {
             "id": did,
+            "anchor": f"g-{did}" if f"g-{did}" in anchors else "",
             "title": (_toc_short(d.get("title") or did),
                       _toc_short((en_index.get(did) or {}).get("title")
                                  or (en_index.get(did) or {}).get("title_en")
@@ -1252,17 +1265,89 @@ def _game_toc_nodes(ids: list[str], deals: dict[str, dict], today: str) -> list[
     return out
 
 
+def _game_row_split(raw: str) -> tuple[str, str, str, str] | None:
+    """游戏行「平台 · [游戏名](/d/<id>/)（说明）」→ (前文, 链接文字, 后文, 链接地址)。
+
+    只认站内条目链接；没有就返回 None（这行就不是游戏条目，按普通清单项渲染）。
+    """
+    m = LINK_RE.search(_s(raw))
+    if not m:
+        return None
+    href = m.group(2)
+    if not re.match(r"^(?:https?://(?:www\.)?bricksub\.com)?(?:/en)?/d/[a-z0-9-]+/?$", href):
+        return None
+    return raw[:m.start()], _plain(m.group(1)), raw[m.end():], href
+
+
+def _game_row(text, deals: dict[str, dict]) -> tuple[str, tuple] | None:
+    """一个清单项是不是游戏行：是就返回 (条目 id, ((前文, 游戏名, 后文), 英文同款))。
+
+    两条例题（2026-12-11 Hark 审）：英文那侧必须链到**同一个**条目；链的是别的条目或根本
+    没链，这一行就不当游戏行——否则英文页会用中文的 pre/name/post 填坑，check_en_pages 一把
+    拿住中文，整站停构建。
+    """
+    zh = _game_row_split(text[0] if text else "")
+    if not zh:
+        return None
+    did = _deal_href(zh[3], set(deals))
+    if not did:
+        return None
+    en_raw = text[1] if len(text) > 1 else ""
+    if not en_raw or en_raw == text[0]:
+        return did, (zh[:3], zh[:3])      # 只有中文（zh_only）或两侧同一段：直接复用
+    en = _game_row_split(en_raw)
+    if not en or _deal_href(en[3], set(deals)) != did:
+        return None
+    return did, (zh[:3], en[:3])
+
+
 def _attach_game_toc(sections: list[dict], deal_id: str, extra_deals: list[str],
                      deals: dict[str, dict]) -> None:
-    """正文有 `tool: game-toc` 就给它算一份日期树；条目取正文里链到的（按出现顺序）+ frontmatter 的。"""
+    """正文有 `tool: game-toc` 就给它算一份日期树；条目取正文里链到的（按出现顺序）+ frontmatter 的。
+
+    2026-12-11 第三轮（站长「点链接跳到锚点」）：正文每个游戏行（圆点清单的一项）挂 id="g-<条目 id>"，
+    目录叶子改成 #g-<id>，点一下跳到那一行，而不是直接跳走详情页；已结束的行在两者都加中划线。
+    """
     blocks = [b for sec in sections for b in sec["blocks"] if b.get("t") == "tool"
               and b.get("tool") == "game-toc"]
     if not blocks:
         return
+    today = _today_iso()
+    anchors: set[str] = set()
+    for sec in sections:
+        for b in sec["blocks"]:
+            if b["t"] != "list":
+                continue
+            for it in b["items"]:
+                txt = it.get("text") or ("", "")
+                hit = _game_row(txt, deals)
+                if not hit:
+                    # 不是游戏行：把这一行的行内 Markdown 收回纯文字（普通清单项只转义，不收链接／粗体），
+                    # 与本轮之前（与其它指南）的渲染一致（2026-12-11 Hark 审）。有粗体领头的行
+                    # （常见问题）本来就已是 _plain、且可能在源头带转义，不再二次收拾；提醒要在收回前判。
+                    zh = _game_row_split(txt[0])
+                    if zh and _deal_href(zh[3], set(deals)):
+                        print(f"  ! 限时免费游戏日历：中文这行链到 {_deal_href(zh[3], set(deals))}，"
+                              "英文那行没链同一条目，这一行按普通清单项渲染（不加锚点、不出链接）",
+                              file=sys.stderr)
+                    if not (it.get("b") or ("", ""))[0].strip():
+                        it["text"] = tuple(_plain(x) for x in txt)
+                    continue
+                did, parts = hit
+                end = _s((deals.get(did) or {}).get("end"))[:10]
+                anchor = f"g-{did}"
+                if anchor in anchors:
+                    anchor = ""   # 同一个条目被写了两行时只给第一行锚点，避免重复 id
+                else:
+                    anchors.add(anchor)
+                it["game"] = did
+                it["anchor"] = anchor
+                it["ended"] = bool(_iso_ok(end) and end < today)
+                it["parts"] = parts
     ids: list[str] = []
     _collect_ids([b for sec in sections for b in sec["blocks"]], ids)
     order = [x for x in ([deal_id] + list(extra_deals)) if x] + [x for x in dict.fromkeys(ids)]
-    nodes = _game_toc_nodes(order, deals, _today_iso())
+    nodes = _game_toc_nodes(order, deals, today, anchors)
     for b in blocks:
         b["nodes"] = nodes
 

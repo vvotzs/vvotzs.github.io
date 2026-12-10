@@ -8265,6 +8265,7 @@ GAMETOC_CSS = """<style>
 .gtc-n{font:600 11px/1.6 var(--mono);color:var(--ink-4);background:var(--bg-deep);border-radius:999px;padding:1px 7px;}
 .gtc-e{font-size:11px;color:var(--ink-4);background:var(--bg-deep);border-radius:999px;padding:1px 7px;margin-left:7px;white-space:nowrap;}
 .gtc details details{margin-left:9px;padding-left:12px;border-left:1px solid var(--line-2);}
+.gd-points li.gtc-g .gd-brand{font-weight:750;}
 @media (max-width:768px){.gtc li{font-size:13.5px;} .gtc summary{padding:9px 0;}}
 </style>"""
 
@@ -8285,7 +8286,16 @@ def game_toc_html(nodes: list, is_en: bool, lang: str) -> str:
         if did and _deal_paused(did, is_en):
             return ""
         title = e(it["title"][1 if is_en else 0])
-        href = f'/{e(deal_path(did, lang))}' if did else ""
+        # 已结束的条目名加中划线（2026-12-11 第三轮）：与正文那一行同一口径。
+        if it.get("ended"):
+            title = f"<del>{title}</del>"
+        anchor = str(it.get("anchor") or "")
+        if anchor:
+            href = f"#{e(anchor)}"          # 页内跳到正文那一行（正文行有 id="g-<id>"）
+        elif did:
+            href = f"/{e(deal_path(did, lang))}"  # 正文里没这行（只写在 frontmatter）才回详情页
+        else:
+            href = ""
         end = ('<span class="gtc-e">' + ("Ended" if is_en else "已结束") + "</span>") if it.get("ended") else ""
         name = f'<a href="{href}">{title}</a>' if href else title
         return f'<li>{name}{end}</li>'
@@ -8527,9 +8537,25 @@ def _gd_block_html(block: dict, is_en: bool, lang: str, need_deal) -> str:
                     lab = f'<a class="gd-brand" href="/{e(deal_path(deal["id"], lang))}">{lab}</a>'
             return lab
 
+        def game_li(it: dict) -> str:
+            # 限时免费游戏日历的一行（2026-12-11 第三轮，站长）：li 带锚点 id 给目录跳；
+            # 游戏名（粗体那截）本身就是详情页链接，行尾不再留「→ 详情」。
+            deal, _ = need_deal(str(it["game"]))
+            pre, name, post = it["parts"][1 if is_en else 0]
+            if _deal_paused(deal["id"], is_en):
+                mid = f"<strong>{e(name)}</strong>"      # 暂停的条目只留文字
+            else:
+                inner = f"<del>{e(name)}</del>" if it.get("ended") else e(name)
+                mid = f'<a class="gd-brand" href="/{e(deal_path(deal["id"], lang))}">{inner}</a>'
+            aid = str(it.get("anchor") or "")
+            idattr = f' id="{e(aid)}"' if aid else ""
+            return f'<li class="gtc-g"{idattr}>{_gd_strong(pre)}{mid}{_gd_strong(post)}</li>'
+
         lis = "".join(
+            # 游戏行（正文有 tool: game-toc 的指南才有这个标记）走上面那条；其余照旧：
             # 没有粗体领头的条（材料清单这类平铺项）不出空的 <b>：b::after 会给空括号
             # 补一个孤零零的「：」（2026-12-08 指南统一结构）。
+            game_li(it) if it.get("game") and it.get("parts") else
             (f'<li><b>{b_html(it)}</b>{_gd_inline(_gd(it["text"], is_en))}</li>'
              if (_gd(it["b"], is_en).strip() or it.get("id"))
              else f'<li>{_gd_inline(_gd(it["text"], is_en))}</li>')

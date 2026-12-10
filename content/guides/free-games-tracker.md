@@ -29,19 +29,15 @@ body_en: |
 
   ### 11 December
 
-  Epic developer discount · **Julai** (Windows, 2.2GB, free until 15 December 03:00 UTC+8): a $9.99 space shooter, kept for good at $0 with no card, and the interface is English and Russian only → [details](/en/d/julai-free/)
-
-  Epic developer discount · **Zi** (Windows, 800MB, free until 15 December 03:00 UTC+8): the same studio's top-down tank shooter with a map editor and 55 built-in maps, Simplified Chinese supported → [details](/en/d/zi-free/)
-
-  Epic DLC discount · **Dying Light – Hellraid** (Windows, add-on, 40GB, free until 13 December 07:00 UTC+8): the $9.99 dungeon mode; claim the add-on now, and the base game is needed to play it → [details](/en/d/dying-light-hellraid-dlc-free/)
-
-  Epic · **Skull and Bones Deluxe Edition** (Windows, free until 18 December 00:00 UTC+8): the full $39.99 naval game, claimed at $0 through the Epic client with a linked Ubisoft account and no card → [details](/en/d/skull-and-bones-deluxe-edition/)
-
-  Steam · **Ruins To Fortress** (Windows and Linux): claim it and launch it once by 13 December (Pacific) and it stays for good; the two official pages disagree on the switch date (14 or 15 December), and it lists at $6.99 from 1.0 → [details](/en/d/ruins-to-fortress/)
+  - Epic developer discount · [Julai](/en/d/julai-free/) (Windows, 2.2GB, free until 15 December 03:00 UTC+8): a $9.99 space shooter, kept for good at $0 with no card, and the interface is English and Russian only.
+  - Epic developer discount · [Zi](/en/d/zi-free/) (Windows, 800MB, free until 15 December 03:00 UTC+8): the same studio's top-down tank shooter with a map editor and 55 built-in maps, Simplified Chinese supported.
+  - Epic DLC discount · [Dying Light – Hellraid](/en/d/dying-light-hellraid-dlc-free/) (Windows, add-on, 40GB, free until 13 December 07:00 UTC+8): the $9.99 dungeon mode; claim the add-on now, and the base game is needed to play it.
+  - Epic · [Skull and Bones Deluxe Edition](/en/d/skull-and-bones-deluxe-edition/) (Windows, free until 18 December 00:00 UTC+8): the full $39.99 naval game, claimed at $0 through the Epic client with a linked Ubisoft account and no card.
+  - Steam · [Ruins To Fortress](/en/d/ruins-to-fortress/) (Windows and Linux): claim it and launch it once by 13 December (Pacific) and it stays for good; the two official pages disagree on the switch date (14 or 15 December), and it lists at $6.99 from 1.0.
 
   ## Ended
 
-  Epic free game · **Strange Antiquities** (Windows, free from 3 to 10 December, ended): the occult-shop puzzle game worth about $18, kept for good once claimed, and back at full price now → [details](/en/d/epic-strange-antiquities-free/)
+  - Epic free game · [Strange Antiquities](/en/d/epic-strange-antiquities-free/) (Windows, free from 3 to 10 December, ended): the occult-shop puzzle game worth about $18, kept for good once claimed, and back at full price now.
 
   ## FAQ
 
@@ -87,19 +83,15 @@ tool: game-toc
 
 ### 12 月 11 日
 
-Epic 开发者直降 · **Julai**（Windows，2.2GB，免费到 12-15 03:00 UTC+8）：原价 $9.99 的太空射击小品，点 Get 走 $0 结账即永久入库，不绑卡；界面只有英文和俄文。→ [详情](/d/julai-free/)
-
-Epic 开发者直降 · **Zi**（Windows，800MB，免费到 12-15 03:00 UTC+8）：同厂的俯视坦克射击，带地图编辑器和 55 张关卡，支持简体中文；领取同上。→ [详情](/d/zi-free/)
-
-Epic DLC 直降 · **Dying Light – Hellraid**（Windows，Add-On，40GB，免费到 12-13 07:00 UTC+8）：原价 $9.99 的地牢模式 DLC；先把 DLC 领进库，要玩得装《Dying Light》本体。→ [详情](/d/dying-light-hellraid-dlc-free/)
-
-Epic · **Skull and Bones 豪华版**（Windows，免费到 12-18 00:00 UTC+8）：原价 $39.99 的完整海战游戏，点 Get 走 $0 结账，要 Epic 客户端并绑 Ubisoft 账号，不绑卡。→ [详情](/d/skull-and-bones-deluxe-edition/)
-
-Steam · **Ruins To Fortress**（Windows 与 Linux）：12-13（太平洋时间）前领取并启动一次，领了就永久保留；官方两版的转付费日不同（14 或 15 日），1.0 后 $6.99。→ [详情](/d/ruins-to-fortress/)
+- Epic 开发者直降 · [Julai](/d/julai-free/)（Windows，2.2GB，免费到 12-15 03:00 UTC+8）：原价 $9.99 的太空射击小品，点 Get 走 $0 结账即永久入库，不绑卡；界面只有英文和俄文。
+- Epic 开发者直降 · [Zi](/d/zi-free/)（Windows，800MB，免费到 12-15 03:00 UTC+8）：同厂的俯视坦克射击，带地图编辑器和 55 张关卡，支持简体中文；领取同上。
+- Epic DLC 直降 · [Dying Light – Hellraid](/d/dying-light-hellraid-dlc-free/)（Windows，Add-On，40GB，免费到 12-13 07:00 UTC+8）：原价 $9.99 的地牢模式 DLC；先把 DLC 领进库，要玩得装《Dying Light》本体。
+- Epic · [Skull and Bones 豪华版](/d/skull-and-bones-deluxe-edition/)（Windows，免费到 12-18 00:00 UTC+8）：原价 $39.99 的完整海战游戏，点 Get 走 $0 结账，要 Epic 客户端并绑 Ubisoft 账号，不绑卡。
+- Steam · [Ruins To Fortress](/d/ruins-to-fortress/)（Windows 与 Linux）：12-13（太平洋时间）前领取并启动一次，领了就永久保留；官方两版的转付费日不同（14 或 15 日），1.0 后 $6.99。
 
 ## 已结束
 
-Epic 周免 · **Strange Antiquities**（Windows，免费期 12-03 至 12-10，已结束）：原价约 $18 的解谜经营游戏，领了就永久留在库里，现在恢复原价。→ [详情](/d/epic-strange-antiquities-free/)
+- Epic 周免 · [Strange Antiquities](/d/epic-strange-antiquities-free/)（Windows，免费期 12-03 至 12-10，已结束）：原价约 $18 的解谜经营游戏，领了就永久留在库里，现在恢复原价。
 
 ## 常见问题
 
