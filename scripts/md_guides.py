@@ -206,6 +206,12 @@ def front_key_problems(meta: dict, text: str, allowed: frozenset[str]) -> tuple[
         if key in allowed:
             continue
         loc = f"（第 {lines[key]} 行）" if key in lines else ""
+        # 已有字段的 _en / _zh 变体先只提醒（2026-12-10 Hark 评审 FIX 3）：kyc_note_en、
+        # comm_source_en、modified_en 这类会被近似规则当成「kyc_note 拼错」而停站，
+        # 而它们本来就是「表单加了英文变体、代码还没读」的正常情形。
+        if key.endswith(("_en", "_zh")) and key[:-3] in allowed:
+            warn.append(f"未知字段 {key}{loc} 是 {key[:-3]} 的语言变体，代码还不读它（没写进数据），本次忽略")
+            continue
         near = _near_key(key, allowed)
         if near:
             fatal.append(f"字段名 {key}{loc} 疑似拼错，应为 {near}（这个键现在会被整个忽略）")
@@ -914,14 +920,14 @@ def load_one(path: Path, deals: dict[str, dict]) -> dict | None:
     if lang == "en":
         # 只英文：英文字段顶到中文位上解析（中文页不生成，这些值只为结构齐全），英文缺了就本篇不上线
         if not (_s(meta.get("title_en")) and _s(meta.get("body_en"))):
-            _ann(f"content/guides/{path.name}", f"跳过 {path.name}：发布语言是只英文，但英文标题或英文正文没写（本篇本次不上线）")
+            _ann(f"content/guides/{path.name}", f"跳过 {path.name}：发布语言是只英文，但英文标题或英文正文没写（本篇本次不上线；已上线过的会让整个构建停止，见 guard_published_guides）")
             return None
         for k in ("title", "description", "read_note"):
             meta[k] = meta.get(f"{k}_en") or ""
         body = _s(meta.get("body_en"))
     title = _s(meta.get("title"))
     if not title or not body.strip():
-        _ann(f"content/guides/{path.name}", f"跳过 {path.name}：缺少标题或正文（本篇本次不上线）")
+        _ann(f"content/guides/{path.name}", f"跳过 {path.name}：缺少标题或正文（本篇本次不上线；已上线过的会让整个构建停止）")
         return None
     cat = _s(meta.get("category")).lower()
     if cat not in CATS:
@@ -929,13 +935,13 @@ def load_one(path: Path, deals: dict[str, dict]) -> dict | None:
         _ann(f"content/guides/{path.name}", f"{path.name}：分类 category「{cat or '空'}」不在六类内，本篇暂归 AI，请改正")
         cat = "ai"
     # 日期诚实（2026-12-05 审计 M3）：发布日 / 核验日绝不回退成构建当天。
-    # 写错的那一篇本次不上线（而不是整站停更，2026-12-07 #7）：其余内容照常发布，
-    # 日志里用 Actions 注解 + ✗ 标出文件名，站长一眼能看到「这篇没发出去」。
+    # 写错的那一篇本次不上线；2026-12-10 起已上线过的篇幅会停整个构建（build_site.guard_published_guides），
+    # 不再「其它内容照常发布」——旧的 12-07 #7 口径只管还没发布过的新稿。
     day = _s(meta.get("date"))[:10]
     if not _iso_ok(day):
         print(
             f"  ! ✗ content/guides/{path.name}：发布日期 date 缺失或不是 YYYY-MM-DD"
-            f"（{day or '空'}），本篇本次不上线（其它内容照常发布）；草稿请设 draft: true",
+            f"（{day or '空'}），本篇本次不上线；已上线过的会让整个构建停止（旧页面保留），草稿请设 draft: true",
             file=sys.stderr,
         )
         _ann("", f"✗ content/guides/{path.name}：发布日期 date 缺失或不是 YYYY-MM-DD（{day or '空'}）")
@@ -944,7 +950,7 @@ def load_one(path: Path, deals: dict[str, dict]) -> dict | None:
     if checked and not _iso_ok(checked):
         print(
             f"  ! ✗ content/guides/{path.name}：最后核验 verified 不是 YYYY-MM-DD（{checked}），"
-            "本篇本次不上线（其它内容照常发布）；改成 YYYY-MM-DD 或删掉该行后下次重建自动上线",
+            "本篇本次不上线；已上线过的会让整个构建停止（旧页面保留），改成 YYYY-MM-DD 或删掉该行后重建自动上线",
             file=sys.stderr,
         )
         _ann("", f"✗ content/guides/{path.name}：最后核验 verified 不是 YYYY-MM-DD（{checked}）")
