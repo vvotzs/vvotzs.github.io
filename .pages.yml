@@ -94,6 +94,9 @@ content:
         options:
           placeholder: 搜索或选择条目
           values:
+            - { value: "dying-light-hellraid-dlc-free", label: "[全球]Epic免费领Dying Light Hellraid：原价$9.99的地牢模式DLC… · dying-light-hellraid-dlc-free" }
+            - { value: "zi-free", label: "[全球]Epic免费领Zi：原价$9.99的坦克射击＋地图编辑器（12/15止） · zi-free" }
+            - { value: "julai-free", label: "[全球]Epic免费领Julai：原价$9.99的太空射击小品（12/15止） · julai-free" }
             - { value: "nameslink-free-xyz-domain", label: "[全球]NamesLink 免费 .xyz 域名首年 $0：Linkraft AI 生成网站预… · nameslink-free-xyz-domain" }
             - { value: "anthropic-external-researcher", label: "[全球]Anthropic外部研究者计划：送$1,000 API额度（限研究者申请） · anthropic-external-researcher" }
             - { value: "speechmatics-100-credits", label: "[全球]Speechmatics送$100转写额度：12个月有效、免绑卡 · speechmatics-100-credits" }
