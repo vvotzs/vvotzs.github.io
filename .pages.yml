@@ -94,6 +94,10 @@ content:
         options:
           placeholder: 搜索或选择条目
           values:
+            - { value: "anthropic-external-researcher", label: "[全球]Anthropic外部研究者计划：送$1,000 API额度（限研究者申请） · anthropic-external-researcher" }
+            - { value: "speechmatics-100-credits", label: "[全球]Speechmatics送$100转写额度：12个月有效、免绑卡 · speechmatics-100-credits" }
+            - { value: "openrouter-nemotron-3-ultra", label: "[全球]OpenRouter免费Nemotron 3 Ultra：550B MoE、100万上… · openrouter-nemotron-3-ultra" }
+            - { value: "gcp-gemini-express", label: "[全球]Google Cloud Gemini Express：90天免费Gemini API… · gcp-gemini-express" }
             - { value: "cloudflare-security-audit-skill", label: "[全球]Cloudflare security-audit-skill：开源代码审计 Skil… · cloudflare-security-audit-skill" }
             - { value: "zoom-ai-launchpad", label: "[全球]Zoom AI Launchpad：最高$150,000额度，审批制 · zoom-ai-launchpad" }
             - { value: "ibm-powervs-2500-credits", label: "[全球]IBM PowerVS：$2,500额度90天，仅新客户要绑卡 · ibm-powervs-2500-credits" }

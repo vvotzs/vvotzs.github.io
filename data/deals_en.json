@@ -14239,5 +14239,77 @@
    "Run important code a second time and merge with final-report.cjs --also; keep the report and baseline private"
   ],
   "source": "GitHub cloudflare/security-audit-skill read on 11 December 2026 (84,258 stars, created 18 June 2026, HEAD b76cf16, MIT licence, latest commit 9 December 2026; README, skills/security-audit/UNIT-REVIEW.md and SKILL.md read; official blog post of 9 December 2026 announcing the rewrite)"
+ },
+ "anthropic-external-researcher": {
+  "title": "Anthropic External Researcher: $1,000 API credits",
+  "highlight": "Anthropic gives AI safety and alignment researchers $1,000 in Claude API credits through a Google Form, reviewed on the first Monday of each month and paid to a Claude Console organization; API only, no web app, no reply if rejected",
+  "value": "$1,000 in API credits (application required)",
+  "conditions": "You need a Claude Console account and must submit a team and research description through the program Google Form; review happens on the first Monday of each month; only standard models are covered, with no non-public models or fine-tuning; the Usage Policy still applies; no API access in countries where Claude is unavailable.",
+  "regions": "[Global] For AI safety and alignment researchers only; no API access in countries where Claude is unavailable",
+  "risk": "This is limited to AI safety and alignment work that Anthropic considers high priority, so other fields will rarely qualify and ordinary readers should not treat it as a general freebie; applications arrive in the thousands and rejected ones get no reply or explanation; credits apply to the API only, not the Claude web app; no validity period or payout date is published, so do not read the review rhythm as a promise.",
+  "content": "The External Researcher Access Program gives AI safety and alignment researchers free Claude API credits, with the standard award at $1,000 and rare special cases possibly receiving more, and the credits are for API use only, not the Claude web app, and do not cover non-public models or fine-tuning; you first need a Claude Console account, which you can create at platform.claude.com without contacting Anthropic, and applications go through a Google Form linked from the official help article, with review on the first Monday of each month and approved credits applied to a single Claude Console organization ID that a research group can share; the limits are worth reading, since the program does not exempt you from the Usage Policy, provides no API access in countries where Claude is unavailable, and gives no individual reply or explanation to the thousands of unapproved applications, and no validity period is stated.",
+  "steps": [
+   "Create a Claude Console account and organization at platform.claude.com, or reuse an existing one",
+   "Open the official help article and press the application form link (Google Forms)",
+   "Describe the team and research topic and submit; review runs on the first Monday of each month",
+   "If approved, $1,000 in API credits is applied to the Console organization ID; groups should apply under one organization"
+  ],
+  "meta_desc": "AI safety and alignment researchers can get $1,000 in Claude API credits via a Google Form, reviewed on the first Monday monthly, API only, no reply.",
+  "source": "The Anthropic help center article \"What is the External Researcher Access Program?\" (16 March 2026): $1000 in API credits on success, review on the first Monday of each month, credits for API use and not the Claude web app, no non-standard or nonpublic models and no fine-tuning, no exemption from the Usage Policy, no individual replies to unapproved submissions, no API access in countries where Claude is unavailable, credits applied to a single Claude Console organization ID, and a Google Form as the application route",
+  "brand_en": "Anthropic Claude"
+ },
+ "gcp-gemini-express": {
+  "title": "Google Cloud Gemini Express: 90 days of free API",
+  "highlight": "Google Cloud gives new users a 90-day free tier in Gemini Express mode: open it with a @gmail.com account and no billing details, then call eight Gemini 3 and 2.5 models at free-tier quotas",
+  "value": "90 days of free Gemini API (8 models)",
+  "conditions": "You must be a new Google Cloud customer, 18 or older, with a @gmail.com account; an existing Cloud account or enabling billing starts you in the paid tier and removes the free tier; the offer is separate from the Google Cloud Free Program.",
+  "regions": "[Global] For new Google Cloud customers opening Express mode with a @gmail.com account; no country list is published",
+  "risk": "Limited to users 18 or older, business use only; you may not process personal data or other regulated data, and government entities are not eligible; as a Pre-GA offering it can change or stop at any time and comes as is; the free tier ends after 90 days or when billing is enabled and becomes paid usage.",
+  "content": "The Gemini Express mode gives a new Google Cloud customer a 90-day free tier: sign up with a @gmail.com account, provide no billing details, and you can call the Gemini platform APIs within free quotas, with an API key and the Studio prompt editor included; the free tier covers eight models, with gemini-3-pro-image, gemini-3.1-flash-image, gemini-3.1-pro-preview and gemini-3-flash-preview on a dynamic rate limit while gemini-2.5-pro, gemini-2.5-flash, gemini-2.5-flash-lite and gemini-2.5-flash-image each allow 10 requests per minute, and the Gemini Live API is not available in express mode; this is not the Google Cloud free trial, since express mode is separate from the Google Cloud Free Program, existing Cloud customers start in the paid tier and enabling billing removes the 90-day free tier, while the Express Mode terms limit it to business use, bar personal or regulated data, exclude government entities and mark it Pre-GA.",
+  "steps": [
+   "Open console.cloud.google.com/expressmode with a @gmail.com account and sign up for Express mode",
+   "Copy the API key from APIs & Services › Credentials; Google enables the needed APIs for you",
+   "Try prompts in the Studio editor or call the eight supported models with the key",
+   "Enable billing later for higher quotas; the free tier is removed at that point"
+  ],
+  "meta_desc": "Gemini Express gives new Google Cloud users 90 days of free Gemini API on a @gmail.com account with no billing details, across eight models.",
+  "source": "Google Cloud documentation \"The Gemini platform in express mode overview\" (90-day free tier for new users, @gmail.com account, no billing details, the eight models and their rate limits, Live API unavailable, separate from the Google Cloud Free Program, free tier removed once billing is enabled) + the Google Cloud Express Mode terms at cloud.google.com/terms/google-cloud-express (section 1.2 age 18 and government exclusion, 2.2 existing customers start in the paid tier, 2.3 billing address, 3.1 business purpose only, 3.2 no personal data, 3.3 Pre-GA, 3.7 no credit card for the free tier)",
+  "brand_en": "Google Cloud"
+ },
+ "openrouter-nemotron-3-ultra": {
+  "title": "OpenRouter Nemotron 3 Ultra free: 1M context, $0",
+  "highlight": "NVIDIA Nemotron 3 Ultra (550B total, 55B active) is open on OpenRouter via a :free endpoint: $0 in and out, 1M context, 65,536 output cap, and NVIDIA as the only free provider",
+  "value": "Free calls ($0, 1M context)",
+  "conditions": "An OpenRouter account and API key, with the model set to nvidia/nemotron-3-ultra-550b-a55b:free; the free endpoint allows 20 requests per minute and 50 per day, rising to 1,000 per day once the account has purchased $10 of credit; no EU in-region routing.",
+  "regions": "[Global] Any OpenRouter account; the free endpoint is served by NVIDIA only and has no EU in-region routing",
+  "risk": "The free endpoint has NVIDIA as its only provider, and its banner says not to upload confidential information or personal data such as voices or faces; use is logged to improve NVIDIA products and services, which NVIDIA says is not linked to your identity or a persistent identifier; use falls under the NVIDIA API Trial terms; output is capped at 65,536 tokens; the free endpoint can be withdrawn or turned paid at any time, so do not run production work on it.",
+  "content": "Nemotron 3 Ultra is NVIDIA's open reasoning and orchestration model, with 550B total parameters and 55B active in a hybrid Transformer-Mamba mixture-of-experts, text in and out, and a 1M-token context; OpenRouter lists it on a :free endpoint at $0 for prompts and completions, with NVIDIA as the only free provider, a 65,536-token cap per completion and a limit of 20 requests a minute and 50 a day unless the account has bought $10 of credit in total, which raises the daily cap to 1,000; three sibling free endpoints are open too, nemotron-3.5-super-vl:free, nemotron-3.5-lightning:free and nemotron-3-nano-omni-30b-a3b-reasoning:free, the last with a 256K context rather than 1M, while paid endpoints run from $0.25 to $0.75 per million input tokens and $1.20 to $3.30 per million output tokens, and the free banner asks you not to upload confidential or personal data and notes that sessions are logged to improve NVIDIA products without being tied to your identity.",
+  "steps": [
+   "Register at openrouter.ai and create an API key",
+   "Set base_url to https://openrouter.ai/api/v1 and the model to nvidia/nemotron-3-ultra-550b-a55b:free",
+   "Call within the free limits (20 per minute, 50 per day, 429 when exceeded)",
+   "Top up $10 in total for 1,000 requests a day, or switch to a paid endpoint"
+  ],
+  "meta_desc": "OpenRouter lists NVIDIA Nemotron 3 Ultra on a :free endpoint: $0 in and out, 1M context, 65,536 output, throttled to 20 requests a minute and 50 a day.",
+  "source": "OpenRouter model page nvidia/nemotron-3-ultra-550b-a55b:free (Price Free, 1M context, max_completion 65,536, endpoints listing NVIDIA only) + the free-endpoint banner on that page (no confidential or personal data, use logged to improve NVIDIA products, not linked to identity or a persistent identifier) + the OpenRouter limits documentation (free variants 20 requests per minute; fewer than 10 credits purchased 50 per day, 10 or more 1,000 per day) + the OpenRouter endpoints API (paid endpoints $0.25-0.75 input and $1.20-3.30 output, 262,144 context)",
+  "brand_en": "OpenRouter"
+ },
+ "speechmatics-100-credits": {
+  "title": "Speechmatics: $100 in free speech-to-text credits",
+  "highlight": "The Speechmatics pricing page reads Start free • $100 in credits: new accounts get $100, its page description says no card required, the FAQ says credits last 12 months, free real-time concurrency is 2 and the API pauses instead of billing when credits run out",
+  "value": "$100 in transcription credits, valid for 12 months",
+  "conditions": "Sign up online to get the $100; no card required comes from the page description on the official pricing page and the 12-month validity from its FAQ; free real-time concurrency is 2; when credits run out the API is paused rather than billed.",
+  "regions": "[Global] Sign up online; no region limit is stated",
+  "risk": "The $0.16 per hour rate applies only with the model-training opt-in, which lets Speechmatics use your audio and transcripts to improve its models; without it, pre-recorded Melia 1 is $0.24 and Enhanced $0.50, real-time Melia 1 is $0.27 and Enhanced $0.54; free concurrency is 2, so it is not for production; the API pauses when credits run out and you must top up to continue; no card required is the official page description, not a registration we tested.",
+  "content": "The Speechmatics pricing page offers new accounts $100 in credits under its Start free banner, its page description reads Start with $100 in free credits, no card required, the FAQ says sign-up bonus credits last 12 months, and the self-serve comparison lists real-time concurrency of 50, of which 2 on the free tier; rates depend on the model and on the model-training opt-in, so pre-recorded Melia 1 is $0.16 per hour with the 33% opt-in discount against a $0.24 base rate, Enhanced is $0.50, real-time runs $0.27 for Melia 1 and $0.54 for Enhanced, and at $0.16 an hour the $100 covers roughly 625 hours of pre-recorded transcription; the opt-in is the catch, since it grants Speechmatics permission to use your audio and transcripts to improve its models, while without it real-time inputs and outputs are never stored, pre-recorded data is deleted within 7 days, your data is not used for training, and API access is paused rather than charged when the credits run out.",
+  "steps": [
+   "Open speechmatics.com/pricing and press Start free to sign up at portal.speechmatics.com/signup",
+   "Create an API key in the console",
+   "Pick a model: Melia 1 or Enhanced for pre-recorded, Melia 1 or Enhanced for real-time",
+   "Watch the remaining credits in billing and decide whether to top up"
+  ],
+  "meta_desc": "Speechmatics gives new accounts $100 in transcription credits: no card required per the page description, valid 12 months per its FAQ, free concurrency two.",
+  "source": "The official Speechmatics pricing page speechmatics.com/pricing: the hero Start free • $100 in credits; its meta, og and JSON-LD description Start with $100 in free credits, no card required.; the FAQ entries \"Sign-up bonus, credit-pack credits and annual subscription credits last 12 months.\" and \"If you're on the free tier, your API access will be paused once your credits run out.\"; the self-serve comparison row Concurrent sessions (Real-time) 50 (2 on Free); the model-training opt-in at 33% off (JSON-LD base rate $0.24, page Melia 1 $0.16, Enhanced pre-recorded $0.50 and real-time $0.54)",
+  "brand_en": "Speechmatics"
  }
 }
