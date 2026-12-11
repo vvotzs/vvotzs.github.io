@@ -85,7 +85,7 @@ body_en: |
 
   - [Travelgoogoo Visa free eSIM (APAC)](/en/d/travelgoogoo-visa-free-esim-apac/): the entry for this offer with its terms and risks.
   - [Manulife travel insurance × Travelgoogoo](/en/d/manulife-ca-travelgoogoo-esim-1gb/): the same annual plan bundled with a Canadian policy.
-  - [GigSky × Visa: 1–3GB global data](/en/d/gigsky-visa-complimentary-data/): the other Visa card benefit, 175+ destinations.
+  - [GigSky × Visa: up to 100GB of global data](/en/d/gigsky-visa-complimentary-data/): the other Visa card benefit, 25GB for 365 days on Visa Infinite, across 175+ destinations.
 
   ## Further reading
 
@@ -177,7 +177,7 @@ body_en: |
 
 - [亚太 Visa×Travelgoogoo 免费 eSIM](/d/travelgoogoo-visa-free-esim-apac/)：本活动的条目详情、条件与风险。
 - [Manulife 旅行险×Travelgoogoo：一年 eSIM 会员](/d/manulife-ca-travelgoogoo-esim-1gb/)：同类捆绑，买加拿大旅行险才送。
-- [GigSky×Visa：1–3GB 全球流量](/d/gigsky-visa-complimentary-data/)：另一家的 Visa 卡权益，覆盖 175+ 国。
+- [GigSky×Visa：最高 100GB 全球流量](/d/gigsky-visa-complimentary-data/)：另一家的 Visa 卡权益，Visa Infinite 25GB/365 天，覆盖 175+ 国。
 
 ## 延伸阅读
 

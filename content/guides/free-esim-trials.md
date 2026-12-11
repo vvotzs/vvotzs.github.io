@@ -17,7 +17,7 @@ body_en: |
 
   - **No card wanted**: Roamless, Nomad, Eskimo, GigSky and POVNOMAD all skip the card, and most need only an email address or an in-app claim. See New-user trials with no strings.
   - **Willing to check in daily**: Firsty, Instabridge, Roam, Airnova and CodSIM trade ads or check-ins for allowance: no cost, but small caps and throttling. See Ads and check-ins instead of money.
-  - **You already hold a card or a membership**: Visa, Mastercard and membership tiers convert into 1–3GB without extra spend. See Bundled with a card, a ticket or a membership.
+  - **You already hold a card or a membership**: Visa, Mastercard and membership tiers convert into 1GB–100GB of data without extra spend. See Bundled with a card, a ticket or a membership.
   - **Worried the rules will move**: read Special rules and recent changes first — Firsty has stopped in 26 destinations and Eskimo cut 500MB to 250MB.
 
   ## The full comparison: 23 offers, allowances and mainland access
@@ -42,7 +42,7 @@ body_en: |
   - **[Plaza Premium Smart Traveller](/en/d/plaza-premium-smart-traveller-free-1gb/)**: Allowance: 1GB; Strings attached: Free membership; Mainland: No; Validity: One-off
   - **[Kolet x Virgin Atlantic](/en/d/kolet-virgin-atlantic-free-esim/)**: Allowance: 1GB; Strings attached: Email plus phone check; Mainland: CN OK; Validity: About 2 days
   - **[Holafly](/en/d/holafly-always-on-1gb-monthly/)**: Allowance: 1GB/month; Strings attached: Buy any eSIM first; Mainland: CN OK; Validity: Every 30 days
-  - **[GigSky × Visa](/en/d/gigsky-visa-complimentary-data/)**: Allowance: 1-3GB; Strings attached: Qualifying Visa; Mainland: CN OK; Validity: 15 days
+  - **[GigSky × Visa](/en/d/gigsky-visa-complimentary-data/)**: Allowance: 1GB-100GB; Strings attached: Qualifying Visa; Mainland: CN OK; Validity: 7/15/365 days by tier
   - **[FlexiRoam x Mastercard](/en/d/flexiroam-mastercard-gdr-3gb/)**: Allowance: 3GB; Strings attached: Qualifying Mastercard; Mainland: CN OK; Validity: 15 days
   - **[Travelgoogoo x Visa](/en/d/travelgoogoo-visa-free-esim-apac/)**: Allowance: 1-2GB; Strings attached: Asia-Pacific Visa; Mainland: CN OK; Validity: 365 days
   - **[Trip.com](/en/d/trip-com-member-free-esim/)**: Allowance: From 1GB/3d; Strings attached: Platinum or above; Mainland: No; Validity: 3-5 days
@@ -81,7 +81,7 @@ body_en: |
   - **[Plaza Premium Smart Traveller](/en/d/plaza-premium-smart-traveller-free-1gb/)**: 1GB global, Free lounge membership, claim in-app by 31 Dec.
   - **[Kolet x Virgin Atlantic](/en/d/kolet-virgin-atlantic-free-esim/)**: 1GB, about 2 days, Email sign-up, phone check; one per device.
   - **[Holafly](/en/d/holafly-always-on-1gb-monthly/)**: 1GB a month, Buy any eSIM, keep it installed; no hotspot, no rollover.
-  - **[GigSky × Visa](/en/d/gigsky-visa-complimentary-data/)**: 1-3GB / 15 days, Verify your Visa in-app; tier by country, once per card.
+  - **[GigSky × Visa](/en/d/gigsky-visa-complimentary-data/)**: 1GB-100GB / 7-365 days, Verify your Visa in-app; Infinite 25GB for 365 days, once a year.
   - **[FlexiRoam x Mastercard](/en/d/flexiroam-mastercard-gdr-3gb/)**: 3GB / 15 days, Card check ($1 hold) then 3GB in-app; once a year.
   - **[Travelgoogoo x Visa](/en/d/travelgoogoo-visa-free-esim-apac/)**: 1-2GB global, Asia-Pacific Visa plus $1 check; 1-2GB by tier.
   - **[Trip.com](/en/d/trip-com-member-free-esim/)**: From 1GB / 3 days, Platinum 1GB, Diamond 3GB, Black Diamond 8x3GB; no China.
@@ -98,7 +98,8 @@ body_en: |
   - **[2026-11-27 Ended](/en/d/airhub-free-trial-200mb/)**: Airhub's 200MB for 3 days trial went offline and the entry is archived for reference only.
   - **[2027-01-01 Price change](/en/d/povnomad-free-try-esim/)**: POVNOMAD's trial moves from EUR 0 to EUR 1.49, so place the order before 31 Dec 2026 to get it free.
   - **[2026-12-01 Changed](/en/d/redbull-mobile-free-esim/)**: Red Bull MOBILE is now data-only with no Austrian number, so it cannot receive any verification code.
-  - **[2026-12-01 Downgraded](/en/d/gigsky-visa-complimentary-data/)**: The GigSky x Visa tier for U.S. Bank Altitude Connect fell from 5GB for 15 days back to the standard 1GB for 15 days.
+  - **[2026-12-01 Downgraded](/en/d/gigsky-usbank-altitude/)**: The GigSky x Visa tier for U.S. Bank Altitude Connect fell from 5GB for 15 days back to the standard 1GB for 15 days.
+  - **[2026-12-09 Upgraded](/en/d/gigsky-visa-complimentary-data/)**: Visa and GigSky replaced the tiers: Visa Infinite now gets 25GB for 365 days, Infinite Privilege 50GB and Infinite Private 100GB, each with Travel Essentials for 365 days, while Signature 3GB/15 days, Platinum 1GB/15 days and Gold/Classic 1GB/7 days sit below them.
   - **[2026-11-26 Downgraded](/en/d/eskimo-free-esim/)**: Eskimo cut its official free allowance from 500MB to 250MB and removed the old FREE500MB code from its page.
 
   ## Limited time: the 2026 Christmas eSIM draw
@@ -138,7 +139,7 @@ all_deals_in:
 
 - **不想绑卡**：Roamless、Nomad、Eskimo、GigSky、POVNOMAD 这几档不绑卡，多数只要一个邮箱或 App 内领取。见「新人零门槛试用」。
 - **愿意每天回来打卡**：Firsty、Instabridge、Roam、Airnova、CodSIM 靠看广告或签到攒额度，零成本但额度小、限速。见「看广告与签到换流量」。
-- **手里已有卡或会员**：Visa、Mastercard 与会员等级能直接换 1–3GB，不用额外花钱。见「会员与银行卡捆绑权益」。
+- **手里已有卡或会员**：Visa、Mastercard 与会员等级能直接换 1GB–100GB 流量，不用额外花钱。见「会员与银行卡捆绑权益」。
 - **最怕领到一半规则变了**：先看「特殊规则与近期变动」，Firsty 已停 26 个目的地、Eskimo 从 500MB 砍到 250MB。
 
 ## 完整对照：23 档的额度、门槛与大陆可用性
@@ -163,7 +164,7 @@ all_deals_in:
 - **[环亚通 Smart Traveller](/d/plaza-premium-smart-traveller-free-1gb/)**：额度：1GB；门槛 / 代价：免费注册会员；大陆：不可用；有效期：一次性
 - **[Kolet × 维珍航空](/d/kolet-virgin-atlantic-free-esim/)**：额度：1GB；门槛 / 代价：邮箱注册+手机验证；大陆：可用；有效期：约 2 天
 - **[Holafly](/d/holafly-always-on-1gb-monthly/)**：额度：1GB/月；门槛 / 代价：先买任一 eSIM；大陆：可用；有效期：每 30 天
-- **[GigSky × Visa](/d/gigsky-visa-complimentary-data/)**：额度：1–3GB；门槛 / 代价：合格 Visa 卡；大陆：可用；有效期：15 天
+- **[GigSky × Visa](/d/gigsky-visa-complimentary-data/)**：额度：1GB–100GB；门槛 / 代价：合格 Visa 卡；大陆：可用；有效期：按等级 7/15/365 天
 - **[FlexiRoam × Mastercard](/d/flexiroam-mastercard-gdr-3gb/)**：额度：3GB；门槛 / 代价：合格万事达卡；大陆：可用；有效期：15 天
 - **[Travelgoogoo × Visa](/d/travelgoogoo-visa-free-esim-apac/)**：额度：1–2GB；门槛 / 代价：亚太发行 Visa 卡；大陆：可用；有效期：365 天
 - **[Trip.com](/d/trip-com-member-free-esim/)**：额度：1GB/3天起；门槛 / 代价：白金及以上会员；大陆：不可用；有效期：3–5 天
@@ -202,7 +203,7 @@ all_deals_in:
 - **[环亚通 Smart Traveller](/d/plaza-premium-smart-traveller-free-1gb/)**：1GB 全球，免费注册贵宾室会员后在 App 横幅领；12-31 前激活，覆盖国未公示。
 - **[Kolet × 维珍航空](/d/kolet-virgin-atlantic-free-esim/)**：1GB / 约 2 天，从维珍合作页进，邮箱注册＋手机验号领 1GB；同一设备只能领一次。
 - **[Holafly](/d/holafly-always-on-1gb-monthly/)**：每月 1GB，先买任一 eSIM 并保留安装，到期后每 30 天送 1GB；不能热点、删卡即失效。
-- **[GigSky × Visa](/d/gigsky-visa-complimentary-data/)**：1–3GB / 15 天，App 内用本人 Visa 验资格，按发卡地和等级给量；须新用户、每卡一次。
+- **[GigSky × Visa](/d/gigsky-visa-complimentary-data/)**：1GB–100GB / 7–365 天，App 内用本人 Visa 验资格，Visa Infinite 25GB/365 天，按等级给量；每个日历年一次。
 - **[FlexiRoam × Mastercard](/d/flexiroam-mastercard-gdr-3gb/)**：3GB / 15 天，gdr.flexiroam.com 验卡（$1 预授权）领 3GB，每年一次。
 - **[Travelgoogoo × Visa](/d/travelgoogoo-visa-free-esim-apac/)**：1–2GB 全球，亚太发行的 Visa 输 16 位卡号过 $1 验卡，按等级 1–2GB；欧美卡无效。
 - **[Trip.com](/d/trip-com-member-free-esim/)**：1GB/3天起，白金 1GB、钻石 3GB、黑钻 8×3GB，只在 App 下单时套用；不含大陆。
@@ -219,7 +220,8 @@ all_deals_in:
 - **[2026-11-27 已结束](/d/airhub-free-trial-200mb/)**：Airhub 的 200MB/3 天免费试用到期下线，条目已归档，只作查档。
 - **[2027-01-01 改价](/d/povnomad-free-try-esim/)**：POVNOMAD 试用从 €0 改为 €1.49，想免费领要在 2026-12-31 前下单。
 - **[2026-12-01 口径变](/d/redbull-mobile-free-esim/)**：Red Bull MOBILE 改为纯数据产品，不再配奥地利号段，收不到任何验证码。
-- **[2026-12-01 降档](/d/gigsky-visa-complimentary-data/)**：GigSky×Visa 的 U.S. Bank Altitude Connect 档从 5GB/15 天降回通用 1GB/15 天。
+- **[2026-12-01 降档](/d/gigsky-usbank-altitude/)**：GigSky×Visa 的 U.S. Bank Altitude Connect 档从 5GB/15 天降回通用 1GB/15 天。
+- **[2026-12-09 升级](/d/gigsky-visa-complimentary-data/)**：GigSky×Visa 改档，Visa Infinite 给 25GB/365 天、Infinite Privilege 50GB、Infinite Private 100GB，三档都带 Travel Essentials 365 天；下面是 Signature 3GB/15 天、Platinum 1GB/15 天、Gold/Classic 1GB/7 天。
 - **[2026-11-26 降档](/d/eskimo-free-esim/)**：Eskimo 官方免费档从 500MB 降到 250MB，旧码 FREE500MB 已从官方页撤下。
 
 ## 限时：2026 圣诞的 eSIM 抽奖
