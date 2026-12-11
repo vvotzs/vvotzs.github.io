@@ -8,16 +8,17 @@ verified: 2026-12-11
 draft: false
 lang: both
 deals:
+  - dave-the-diver-godzilla-dlc-free
   - julai-free
   - zi-free
   - dying-light-hellraid-dlc-free
   - skull-and-bones-deluxe-edition
   - ruins-to-fortress
   - epic-strange-antiquities-free
-read_note: "Epic 商店商品页与免费游戏页（美国出口）、Epic 免费游戏接口逐国读取、Steam 商店页与开发者公告、Steam appdetails 接口（含 DLC），2026-12-11 逐页读过；Julai、Zi、Dying Light – Hellraid 三条是当天 14:21 单独复核的商店页，本页五条都没有走完实际领取按钮，领取与绑定步骤按官方页面的流程写，Julai、Zi、Hellraid 的领取资格没有在结账页验证。"
+read_note: "Epic 商店商品页与免费游戏页（美国出口）、Epic 免费游戏接口逐国读取、Steam 商店页与开发者公告、Steam appdetails 接口（含 DLC）、PlayStation Store 的哥斯拉内容包商品页（美国出口，15:19 实读），2026-12-11 逐页读过；Julai、Zi、Dying Light – Hellraid 三条是当天 14:21 单独复核的商店页，本页六条都没有走完实际领取按钮，领取与绑定步骤按官方页面的流程写，Julai、Zi、Hellraid 的领取资格没有在结账页验证。"
 title_en: "Free PC Games This Week: Skull and Bones & More"
 description_en: "Claim this week's free PC games: Skull and Bones Deluxe Edition ($39.99) on the Epic Games Store and Ruins To Fortress on Steam, with steps and deadlines."
-read_note_en: "The Epic product page and free games page (US exit), Epic's free games endpoint read country by country, the Steam store page and the developers' announcements, and the Steam appdetails endpoint including the DLC, all read on 11 December 2026, with the Julai, Zi and Dying Light – Hellraid pages re-read at 14:21 SGT the same day; none of the five entries on this page was claimed end to end, so the steps follow the official flows and the claim eligibility of the three Epic discounts was not tested at checkout."
+read_note_en: "The Epic product page and free games page (US exit), Epic's free games endpoint read country by country, the Steam store page and the developers' announcements, the Steam appdetails endpoint including the DLC, and the PlayStation Store page for the Godzilla content pack (US exit, read at 15:19), all read on 11 December 2026, with the Julai, Zi and Dying Light – Hellraid pages re-read at 14:21 SGT the same day; none of the six entries on this page was claimed end to end, so the steps follow the official flows and the claim eligibility of the three Epic discounts was not tested at checkout."
 body_en: |
   This is a calendar of limited-time free games: Epic and Steam hand out full games, and sometimes add-ons or 100% discounts, on rotating windows, and the windows are short enough that most people hear about them after they close. Entries run newest first under their date, each one a line or two, and the claim steps and traps live on its own detail page. Last updated 11 December 2026.
 
@@ -29,6 +30,7 @@ body_en: |
 
   ### 11 December
 
+  - [**DAVE THE DIVER – Godzilla Content Pack** ↗](https://store.playstation.com/en-us/product/UP8236-PPSA19115_00-0215443120330132): a time-limited free DLC on the PS Store, free until 31 Dec and kept once claimed; the base game is needed to play. → [details](/en/d/dave-the-diver-godzilla-dlc-free/)
   - [**Julai** ↗](https://store.epicgames.com/p/julai-03ca17): free on Epic until 15 Dec, a $9.99 space shooter kept for good at $0. → [details](/en/d/julai-free/)
   - [**Zi** ↗](https://store.epicgames.com/p/next-game-c139be): free on Epic until 15 Dec, a $9.99 tank shooter with 55 maps and Chinese text. → [details](/en/d/zi-free/)
   - [**Dying Light – Hellraid** ↗](https://store.epicgames.com/p/dying-light--hellraid): free on Epic until 13 Dec, the $9.99 dungeon DLC. → [details](/en/d/dying-light-hellraid-dlc-free/)
@@ -46,20 +48,6 @@ body_en: |
   - **Can I claim them from mainland China?**: Skull and Bones is not listed there, and Russia is the same; the three Epic discounts do not state a regional limit but were read from a US exit, so whether you can claim them depends on the store page for your region; the Steam giveaway has no regional restriction, though whether the store page opens still depends on your local network.
   - **Will Ruins To Fortress start charging me after I claim it?**: No, but the two official statements differ: the 9 December announcement keeps a claimed copy for good, while About This Game keeps it only for people who played before 1.0. Claim it and launch it once before 13 December and both readings are satisfied; the switch on 14 December only affects people who have not claimed it.
   - **How often is this page updated?**: With each new giveaway window: new entries go in first, expired ones are marked Ended and sink to the bottom, and only the last five from the past 30 days are kept.
-
-  ## Notes and open questions
-
-  > [!WARNING]
-  > **Epic's giveaway excludes mainland China and Russia**: Epic's free games endpoint read country by country returns the Deluxe Edition at $0 for the US, Singapore, Hong Kong, Japan, Germany, Korea, Taiwan and others, and does not list it at all for CN or RU, so check the store page for your region before planning around it.
-
-  > [!NOTE]
-  > **Julai, Zi and Hellraid are not Epic's weekly freebies**: all three are 100% discounts the developers switched on themselves, and Epic's free games endpoint read country by country lists only Skull and Bones Deluxe Edition and Mystery Game 2 as the weekly giveaways. Their deadlines follow their own store pages in EST, so they will not rotate with the weekly slot; check the store page before you plan around any of them.
-
-  > [!NOTE]
-  > **Which timezone each deadline uses**: the Epic weekly page prints 4:00 PM UTC, so 00:00 Singapore time on 18 December is exact; Julai and Zi print 2:00 PM EST and Hellraid 6:00 PM EST, which is 03:00 on 15 December and 07:00 on 13 December in Singapore and Beijing; Steam's announcement gives 13 and 14 December without a timezone, so those follow Steam's Pacific calendar and land in daylight hours on 14 December in Singapore and Beijing.
-
-  > [!NOTE]
-  > **Epic's next slot is a 24-hour mystery game**: the free games page shows one more entry, Mystery Game, unlocking at 16:00 UTC on 17 December and closing 24 hours later at 16:00 UTC on 18 December; Epic has not named the title, and it has not published how many holiday giveaways follow.
 
   ## Sources
 
@@ -83,6 +71,7 @@ tool: game-toc
 
 ### 12 月 11 日
 
+- [**DAVE THE DIVER – Godzilla 内容包** ↗](https://store.playstation.com/en-us/product/UP8236-PPSA19115_00-0215443120330132)：PS 商店限时免费 DLC，官方写免费到 12-31、领了永久保留；要玩得装本体。→ [详情](/d/dave-the-diver-godzilla-dlc-free/)
 - [**Julai** ↗](https://store.epicgames.com/p/julai-03ca17)：Epic 免费到 12-15 03:00，$9.99 太空射击，$0 永久入库。→ [详情](/d/julai-free/)
 - [**Zi** ↗](https://store.epicgames.com/p/next-game-c139be)：Epic 免费到 12-15 03:00，$9.99 俯视坦克射击，含简体中文。→ [详情](/d/zi-free/)
 - [**Dying Light – Hellraid** ↗](https://store.epicgames.com/p/dying-light--hellraid)：Epic 免费到 12-13 07:00，地牢模式 DLC，要装本体。→ [详情](/d/dying-light-hellraid-dlc-free/)
@@ -100,20 +89,6 @@ tool: game-toc
 - **中国大陆能领吗？**：《碧海黑帆》豪华版在中国大陆与俄罗斯的免费列表里都没有；Julai、Zi 与 Hellraid 的商店页没写地区限制，实读的是美国出口，能不能领仍以你所在地区的商店页为准；Steam 那条没有地区限制，但商店页能不能打开仍看本地网络。
 - **Ruins To Fortress 领了之后还会开始收费吗？**：不会，但两处官方说法不一样：12-09 公告写领进库就永久保留，商店页「关于本游戏」写 1.0 前玩过才保留。12-13 前领进库再启动一次，两个条件都满足；12-14 转付费只影响没领的人。
 - **这一页多久更新一次？**：跟着免费窗口走——有新档就加在最前，过期的标「已结束」沉到最底部，只保留最近 30 天内的 5 条。
-
-## 提醒与待核实
-
-> [!WARNING]
-> **Epic 这条锁中国大陆与俄罗斯**：Epic 免费游戏接口逐国读取，美国、新加坡、香港、日本、德国、韩国、台湾等都返回豪华版 $0，中国大陆与俄罗斯的列表里根本没有这一条，能不能领以你所在地区的商店页为准。
-
-> [!NOTE]
-> **Julai、Zi 与 Hellraid 不是 Epic 周免**：这三条是开发商自己开的 -100% 直降——Epic 免费游戏接口同日逐国读取，周免列表里只有《碧海黑帆》豪华版与 Mystery Game 2。它们的截止时间按各自商店页的 EST 走，不会跟周免一起换档，领之前先看商店页。
-
-> [!NOTE]
-> **这几条的时区口径不一样**：Epic 周免页写的是 4:00 PM UTC，所以 12-18 00:00 新加坡时间是准的；Julai 与 Zi 写 2:00 PM EST、Hellraid 写 6:00 PM EST，换成新加坡/北京分别是 12-15 03:00 与 12-13 07:00；Steam 公告只写 13 日与 14 日、不印时区，按 Steam 一贯的太平洋时间算，想稳就在 12-13 之前领。
-
-> [!NOTE]
-> **Epic 下一档是 24 小时的盲盒**：免费游戏页只挂着一条 Mystery Game，12-17 16:00 UTC 解锁、12-18 16:00 UTC 就关，只有 24 小时；标题官方没公布，也没说这轮一共会送几款。
 
 ## 来源与参考
 
