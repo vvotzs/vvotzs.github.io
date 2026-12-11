@@ -308,6 +308,24 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://bricksub.com/guides/google-maps-demo-key/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/guides/google-maps-demo-key/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/guides/google-maps-demo-key/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/en/guides/google-maps-demo-key/"/>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bricksub.com/en/guides/google-maps-demo-key/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/guides/google-maps-demo-key/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/guides/google-maps-demo-key/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/en/guides/google-maps-demo-key/"/>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://bricksub.com/guides/langsmith-managed-agents-setup/</loc>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/guides/langsmith-managed-agents-setup/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/guides/langsmith-managed-agents-setup/"/>
@@ -4030,24 +4048,6 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/nodeseek-legend-sg-2c2g-secondhand/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/en/d/nodeseek-legend-sg-2c2g-secondhand/"/>
     <lastmod>2026-11-20</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://bricksub.com/d/simba-16-recharge-roamfree-500/</loc>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/simba-16-recharge-roamfree-500/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/simba-16-recharge-roamfree-500/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/en/d/simba-16-recharge-roamfree-500/"/>
-    <lastmod>2026-11-26</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://bricksub.com/en/d/simba-16-recharge-roamfree-500/</loc>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/simba-16-recharge-roamfree-500/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/simba-16-recharge-roamfree-500/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/en/d/simba-16-recharge-roamfree-500/"/>
-    <lastmod>2026-11-26</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>

@@ -94,6 +94,9 @@ content:
         options:
           placeholder: 搜索或选择条目
           values:
+            - { value: "tianyi-cloud-pc-free-month", label: "[中国区]天翼AI云电脑免费1个月：4核8G/120G/50M+2500万Tokens · tianyi-cloud-pc-free-month" }
+            - { value: "nero-ai-video-upscaler-1year-free", label: "[全球]Nero AI Video Upscaler Pro免费1年（COMPUTER BIL… · nero-ai-video-upscaler-1year-free" }
+            - { value: "google-maps-demo-key", label: "[全球]Google Maps Demo Key免绑卡：每个支持的API每天100次免费调用 · google-maps-demo-key" }
             - { value: "discover-it-student-cash-back-100", label: "[美区]留美学生Discover学生卡：3个月刷$300送$100 · discover-it-student-cash-back-100" }
             - { value: "together-ai-startup-accelerator-50k", label: "[全球]Together AI创业加速器最高$50K额度：按融资额三档，评审制 · together-ai-startup-accelerator-50k" }
             - { value: "novita-ai-for-startups-10k-credits", label: "[全球]Novita初创计划最高$10,000：评审制分段配比，要VC已投+Series B及… · novita-ai-for-startups-10k-credits" }
