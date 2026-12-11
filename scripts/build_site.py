@@ -8265,8 +8265,26 @@ GAMETOC_CSS = """<style>
 .gtc-n{font:600 11px/1.6 var(--mono);color:var(--ink-4);background:var(--bg-deep);border-radius:999px;padding:1px 7px;}
 .gtc-e{font-size:11px;color:var(--ink-4);background:var(--bg-deep);border-radius:999px;padding:1px 7px;margin-left:7px;white-space:nowrap;}
 .gtc details details{margin-left:9px;padding-left:12px;border-left:1px solid var(--line-2);}
-.gd-points li.gtc-g .gd-brand{font-weight:750;}
-@media (max-width:768px){.gtc li{font-size:13.5px;} .gtc summary{padding:9px 0;}}
+.gd-points.gtc-games{list-style:disc;margin:8px 0 4px;padding-left:22px;}
+.gd-points.gtc-games>li.gtc-g{margin:0 0 12px;padding:0;border:0;font-size:14.5px;line-height:1.65;color:var(--ink-2);}
+.gd-points.gtc-games>li.gtc-g:last-child{border:0;}
+.gd-points.gtc-games>li.gtc-g::marker{color:var(--tan-mid);}
+.gd-points.gtc-games>li.gtc-g b::after{content:none;}
+.gd-points.gtc-games>li.gtc-g a{color:var(--ink);}
+.gd-points.gtc-games>li.gtc-g a[href^="http"] b{font-weight:750;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;}
+.gd-points.gtc-games>li.gtc-g a:hover b{color:var(--accent-strong);}
+.gd-points.gtc-games>li.gtc-g.is-ended{color:var(--ink-3);}
+.gd-points.gtc-games>li.gtc-g.is-ended a[href^="http"] b{text-decoration:line-through;text-decoration-color:var(--ink-4);color:var(--ink-3);}
+.gtc-faq{display:block;}
+.gtc-faq details{border-top:1px solid var(--line-2);}
+.gtc-faq details:last-child{border-bottom:1px solid var(--line-2);}
+.gtc-faq summary{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:13px 2px;cursor:pointer;list-style:none;font-size:15px;font-weight:600;line-height:1.5;color:var(--ink);}
+.gtc-faq summary::-webkit-details-marker{display:none;}
+.gtc-faq summary::after{content:"";flex:0 0 auto;width:7px;height:7px;margin:-4px 3px 0 0;border-right:1.6px solid var(--ink-4);border-bottom:1.6px solid var(--ink-4);transform:rotate(45deg);}
+.gtc-faq details[open]>summary::after{margin-top:4px;transform:rotate(-135deg);}
+.gtc-faq summary:hover{color:var(--accent-strong);}
+.gtc-qa-b{padding:0 2px 14px;font-size:14px;line-height:1.75;color:var(--ink-2);}
+@media (max-width:768px){.gtc li{font-size:13.5px;} .gtc summary{padding:9px 0;} .gd-points.gtc-games>li.gtc-g{font-size:13.5px;} .gtc-faq summary{font-size:14px;padding:12px 2px;} .gtc-qa-b{font-size:13.5px;}}
 </style>"""
 
 
@@ -8488,6 +8506,15 @@ def _gd_block_html(block: dict, is_en: bool, lang: str, need_deal) -> str:
     if t == "p":
         return _gd_ps(_gd(block["text"], is_en), "gd-p")
     if t == "answer":
+        if block.get("acc"):
+            # 免费游戏枢纽页（2026-12-11 站长「faq改成可以折叠」「箭头放标题右边」）：
+            # 问答改成原生 <details>，默认收起、零 JS 零动画；细线分行 + 右端向下箭头，样式在 GAMETOC_CSS。
+            rows = "".join(
+                f'<details class="gtc-qa"><summary>{e(_gd(r["k"], is_en))}</summary>'
+                f'<div class="gtc-qa-b">{_gd_inline(_gd(r["v"], is_en))}</div></details>'
+                for r in block["rows"]
+            )
+            return f'<div class="gtc-faq">{rows}</div>'
         rows = "".join(
             f'<div class="gd-ans"><dt>{e(_gd(r["k"], is_en))}</dt>'
             f'<dd>{_gd_inline(_gd(r["v"], is_en))}</dd></div>'
@@ -8538,30 +8565,32 @@ def _gd_block_html(block: dict, is_en: bool, lang: str, need_deal) -> str:
             return lab
 
         def game_li(it: dict) -> str:
-            # 限时免费游戏日历的一行（2026-12-11 第三轮，站长）：li 带锚点 id 给目录跳；
-            # 游戏名（粗体那截）本身就是详情页链接，行尾不再留「→ 详情」。
+            # 限时免费游戏日历的一行（2026-12-11 第三轮锚点）：li 带 id 给目录跳；
+            # 第四轮（站长「游戏名直链官方商店」）：整行按行内 Markdown 渲染——
+            # 游戏名（粗体 + ↗）链官方商店、「→ 详情」链站内详情页；已结束的行加 is-ended 中划线。
             deal, _ = need_deal(str(it["game"]))
-            pre, name, post = it["parts"][1 if is_en else 0]
-            if _deal_paused(deal["id"], is_en):
-                mid = f"<strong>{e(name)}</strong>"      # 暂停的条目只留文字
-            else:
-                inner = f"<del>{e(name)}</del>" if it.get("ended") else e(name)
-                mid = f'<a class="gd-brand" href="/{e(deal_path(deal["id"], lang))}">{inner}</a>'
             aid = str(it.get("anchor") or "")
             idattr = f' id="{e(aid)}"' if aid else ""
-            return f'<li class="gtc-g"{idattr}>{_gd_strong(pre)}{mid}{_gd_strong(post)}</li>'
+            txt = _gd(it["text"], is_en)
+            if _deal_paused(deal["id"], is_en):      # 暂停的条目只留文字，不出任何链接
+                plain = re.sub(r"\[([^\]]+)\]\([^)]*\)", r"\1", txt)
+                return f'<li class="gtc-g"{idattr}>{_gd_bold(plain)}</li>'
+            ended = " is-ended" if it.get("ended") else ""
+            return f'<li class="gtc-g{ended}"{idattr}>{_gd_strong(txt)}</li>'
 
+        has_games = any(it.get("game") for it in block["items"])
         lis = "".join(
             # 游戏行（正文有 tool: game-toc 的指南才有这个标记）走上面那条；其余照旧：
             # 没有粗体领头的条（材料清单这类平铺项）不出空的 <b>：b::after 会给空括号
             # 补一个孤零零的「：」（2026-12-08 指南统一结构）。
-            game_li(it) if it.get("game") and it.get("parts") else
+            game_li(it) if it.get("game") else
             (f'<li><b>{b_html(it)}</b>{_gd_inline(_gd(it["text"], is_en))}</li>'
              if (_gd(it["b"], is_en).strip() or it.get("id"))
              else f'<li>{_gd_inline(_gd(it["text"], is_en))}</li>')
             for it in block["items"]
         )
-        return f'<ul class="gd-points">{lis}</ul>'
+        cls = "gd-points gtc-games" if has_games else "gd-points"
+        return f'<ul class="{cls}">{lis}</ul>'
     if t == "sponsor":
         # 推广/邀请链接按钮（2026-12-03 TopCashback 攻略用）：外链一律 target=_blank +
         # rel="sponsored noopener noreferrer"，旁边固定一行「推广」小字披露——站规是

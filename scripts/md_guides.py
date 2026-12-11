@@ -317,7 +317,9 @@ def _plain_bold(text: str) -> str:
     flat = re.sub(r"\x01(\d+)\x01", lambda m: f"**{_plain(keep[int(m.group(1))])}**", flat)
     return re.sub(
         r"\x02(\d+)\x02",
-        lambda m: f"[{_plain(links[int(m.group(1))][0])}]({links[int(m.group(1))][1]})",
+        # 链接文字里的粗体要留住（2026-12-11：游戏名在链接里也要粗体），其余按 _plain 收拾
+        lambda m: (f"[{_plain_bold(links[int(m.group(1))][0])}]"
+                   f"({links[int(m.group(1))][1]})"),
         flat,
     )
 
@@ -488,7 +490,9 @@ def _blocks(lines: list[str], pair, deal_ids: set[str], en: bool = False,
                 items.append(re.sub(r"^\s*[-*+]\s+", "", lines[i]).strip())
                 i += 1
             links = [LINK_RE.fullmatch(_strip_tail(it)) for it in items]
-            if all(links):
+            # 免费游戏枢纽页的圆点条目也是「链接 + 说明」开头的行，但那是游戏行（游戏名链商店、
+            # 行尾链详情），不是来源卡片：链接文字里有粗体就不走卡片分支（2026-12-11 第四轮）。
+            if all(links) and not (game_rows and any("**" in it for it in items)):
                 deal_items, refs = [], []
                 for lm, raw in zip(links, items):
                     title, href = _ESC_RE.sub(r"\1", lm.group(1).strip()), lm.group(2)
@@ -1265,40 +1269,38 @@ def _game_toc_nodes(ids: list[str], deals: dict[str, dict], today: str,
     return out
 
 
-def _game_row_split(raw: str) -> tuple[str, str, str, str] | None:
-    """游戏行「平台 · [游戏名](/d/<id>/)（说明）」→ (前文, 链接文字, 后文, 链接地址)。
-
-    只认站内条目链接；没有就返回 None（这行就不是游戏条目，按普通清单项渲染）。
-    """
-    m = LINK_RE.search(_s(raw))
-    if not m:
-        return None
-    href = m.group(2)
-    if not re.match(r"^(?:https?://(?:www\.)?bricksub\.com)?(?:/en)?/d/[a-z0-9-]+/?$", href):
-        return None
-    return raw[:m.start()], _plain(m.group(1)), raw[m.end():], href
+def _game_row_name(raw: str) -> re.Match | None:
+    """游戏行的第一个链接（= 游戏名）。2026-12-11 第四轮起它指向官方商店，不再限定站内。"""
+    return LINK_RE.search(_s(raw))
 
 
-def _game_row(text, deals: dict[str, dict]) -> tuple[str, tuple] | None:
-    """一个清单项是不是游戏行：是就返回 (条目 id, ((前文, 游戏名, 后文), 英文同款))。
+def _game_detail_id(raw: str, deals: dict[str, dict]) -> str:
+    """行内「→ [详情](/d/<id>/)」的链接 → 条目 id。锚点、结束判定都靠它。"""
+    for m in LINK_RE.finditer(_s(raw)):
+        did = _deal_href(m.group(2), set(deals))
+        if did:
+            return did
+    return ""
 
-    两条例题（2026-12-11 Hark 审）：英文那侧必须链到**同一个**条目；链的是别的条目或根本
-    没链，这一行就不当游戏行——否则英文页会用中文的 pre/name/post 填坑，check_en_pages 一把
+
+def _game_row(text, deals: dict[str, dict]) -> str | None:
+    """一个清单项是不是游戏行：是就返回条目 id，不是返回 None。
+
+    2026-12-11 第三轮（Hark 审）：英文那侧必须链到**同一个**条目；链的是别的条目或根本
+    没链，这一行就不当游戏行——否则英文页会用中文的字段填坑，check_en_pages 一把
     拿住中文，整站停构建。
+    第四轮（站长「游戏名直链官方商店」）：游戏名那截改成商店外链，条目 id 改从行尾
+    「→ 详情」的 /d/ 链接取；整行仍有那个链接才是游戏行（锚点、已结束中划线才有依据）。
     """
-    zh = _game_row_split(text[0] if text else "")
-    if not zh:
-        return None
-    did = _deal_href(zh[3], set(deals))
-    if not did:
+    zh = _s(text[0] if text else "")
+    did = _game_detail_id(zh, deals)
+    if not did or not _game_row_name(zh):
         return None
     en_raw = text[1] if len(text) > 1 else ""
-    if not en_raw or en_raw == text[0]:
-        return did, (zh[:3], zh[:3])      # 只有中文（zh_only）或两侧同一段：直接复用
-    en = _game_row_split(en_raw)
-    if not en or _deal_href(en[3], set(deals)) != did:
+    # 英文那侧必须存在（双语页里 == 中文说明是 zh_only）且链到同一个条目（2026-12-11 ChatGPT 审）
+    if not en_raw or (en_raw != text[0] and _game_detail_id(en_raw, deals) != did):
         return None
-    return did, (zh[:3], en[:3])
+    return did
 
 
 def _attach_game_toc(sections: list[dict], deal_id: str, extra_deals: list[str],
@@ -1307,6 +1309,8 @@ def _attach_game_toc(sections: list[dict], deal_id: str, extra_deals: list[str],
 
     2026-12-11 第三轮（站长「点链接跳到锚点」）：正文每个游戏行（圆点清单的一项）挂 id="g-<条目 id>"，
     目录叶子改成 #g-<id>，点一下跳到那一行，而不是直接跳走详情页；已结束的行在两者都加中划线。
+    第四轮（站长「游戏名直链官方商店」、「faq改成可以折叠」）：名字那截改成商店外链后锚点不变；
+    同时把常见问题的问答块标成可折叠（acc）。
     """
     blocks = [b for sec in sections for b in sec["blocks"] if b.get("t") == "tool"
               and b.get("tool") == "game-toc"]
@@ -1325,15 +1329,19 @@ def _attach_game_toc(sections: list[dict], deal_id: str, extra_deals: list[str],
                     # 不是游戏行：把这一行的行内 Markdown 收回纯文字（普通清单项只转义，不收链接／粗体），
                     # 与本轮之前（与其它指南）的渲染一致（2026-12-11 Hark 审）。有粗体领头的行
                     # （常见问题）本来就已是 _plain、且可能在源头带转义，不再二次收拾；提醒要在收回前判。
-                    zh = _game_row_split(txt[0])
-                    if zh and _deal_href(zh[3], set(deals)):
-                        print(f"  ! 限时免费游戏日历：中文这行链到 {_deal_href(zh[3], set(deals))}，"
+                    zh = _game_detail_id(txt[0], deals)
+                    zh_name = _game_row_name(txt[0])
+                    if zh:
+                        print(f"  ! 限时免费游戏日历：中文这行链到 {zh}，"
                               "英文那行没链同一条目，这一行按普通清单项渲染（不加锚点、不出链接）",
                               file=sys.stderr)
+                    elif zh_name:
+                        print("  ! 限时免费游戏日历：这一行没有行尾的「→ 详情」/d/ 链接，"
+                              "按普通清单项渲染（不加锚点）", file=sys.stderr)
                     if not (it.get("b") or ("", ""))[0].strip():
                         it["text"] = tuple(_plain(x) for x in txt)
                     continue
-                did, parts = hit
+                did = hit
                 end = _s((deals.get(did) or {}).get("end"))[:10]
                 anchor = f"g-{did}"
                 if anchor in anchors:
@@ -1343,7 +1351,14 @@ def _attach_game_toc(sections: list[dict], deal_id: str, extra_deals: list[str],
                 it["game"] = did
                 it["anchor"] = anchor
                 it["ended"] = bool(_iso_ok(end) and end < today)
-                it["parts"] = parts
+                b["cls"] = "gtc-games"
+    # 常见问题：问答块改可折叠（原生 details/summary，零 JS；样式在 GAMETOC_CSS）
+    for sec in sections:
+        if sec.get("key") != "faq":
+            continue
+        for b in sec["blocks"]:
+            if b["t"] == "answer":
+                b["acc"] = True
     ids: list[str] = []
     _collect_ids([b for sec in sections for b in sec["blocks"]], ids)
     order = [x for x in ([deal_id] + list(extra_deals)) if x] + [x for x in dict.fromkeys(ids)]
