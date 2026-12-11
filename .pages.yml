@@ -94,6 +94,14 @@ content:
         options:
           placeholder: 搜索或选择条目
           values:
+            - { value: "together-ai-startup-accelerator-50k", label: "[全球]Together AI创业加速器最高$50K额度：按融资额三档，评审制 · together-ai-startup-accelerator-50k" }
+            - { value: "novita-ai-for-startups-10k-credits", label: "[全球]Novita初创计划最高$10,000：评审制分段配比，要VC已投+Series B及… · novita-ai-for-startups-10k-credits" }
+            - { value: "dreamhost-free-shop-domain", label: "[全球]DreamHost免费.SHOP域名首年：仅现有客户，12-01至01-31，续费$3… · dreamhost-free-shop-domain" }
+            - { value: "dave-the-diver-godzilla-dlc-free", label: "[全球]DAVE THE DIVER哥斯拉内容包PS限时免费：12-31前入库永久保留 · dave-the-diver-godzilla-dlc-free" }
+            - { value: "simafri-free-vps", label: "[全球]Simafri免费VPS：0.5核/512MB/5GB NVMe/公网IPv6，免绑卡… · simafri-free-vps" }
+            - { value: "golxc-free-nat-vps", label: "[全球]GoLXC永久免费NAT VPS：1核/256MB/5GB SSD，共享IPv4+5端口 · golxc-free-nat-vps" }
+            - { value: "figma-education-student-free", label: "[全球]Figma教育版学生免费Professional：学校邮箱+SheerID，1年后需重申 · figma-education-student-free" }
+            - { value: "autodesk-education-1year-free", label: "[全球]Autodesk教育版免费1年：学生/教师全系软件，SheerID验证年度可续 · autodesk-education-1year-free" }
             - { value: "dying-light-hellraid-dlc-free", label: "[全球]Epic免费领Dying Light Hellraid：原价$9.99的地牢模式DLC… · dying-light-hellraid-dlc-free" }
             - { value: "zi-free", label: "[全球]Epic免费领Zi：原价$9.99的坦克射击＋地图编辑器（12/15止） · zi-free" }
             - { value: "julai-free", label: "[全球]Epic免费领Julai：原价$9.99的太空射击小品（12/15止） · julai-free" }
