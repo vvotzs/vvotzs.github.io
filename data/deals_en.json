@@ -897,7 +897,7 @@
   "highlight": "Altitude Connect's repeatable 5GB/15-day GigSky benefit ended on 30 November 2026; from 12/1 the card gets only the one-time 1GB/15-day plan other Visa Signature cards have, while a 5GB plan claimed before 11/30 can still be activated within 365 days",
   "regions": "[US] 175+ countries as listed in the GigSky app",
   "value": "5GB (ended)",
-  "content": "U.S. Bank Altitude Connect cardholders used to claim a free 5GB, 15-day eSIM in the GigSky app repeatedly, and 30 November 2026 was the last day to claim one. From 12/1 the card keeps only the one-time 1GB/15-day Visa Signature benefit. A 5GB plan claimed before 11/30 is unaffected: activate it within 365 days of claiming and use the 5GB within 15 days of activation. To claim the 1GB now, check the allowance shown under Benefits in the GigSky app before redeeming.",
+  "content": "U.S. Bank Altitude Connect cardholders used to claim a free 5GB, 15-day eSIM in the GigSky app repeatedly, and 30 November 2026 was the last day to claim one. From 12/1 the card keeps only the one-time 1GB/15-day Visa Signature benefit. A 5GB plan claimed before 11/30 is unaffected: activate it within 365 days of claiming and use the 5GB within 15 days of activation. To claim the 1GB now, check the allowance shown under Benefits in the GigSky app before redeeming. Separately, Visa and GigSky moved to new tiers on 9 December 2026, with Visa Signature at 3GB/15 days and Visa Infinite at 25GB/365 days on Visa's offer page, while the GigSky US and U.S. Bank pages still showed 1GB/15 days on 11 December 2026; the app's card check governs.",
   "conditions": "An Altitude Connect card in your name and in good standing, set as the default payment method in the GigSky app; the 5GB tier stopped on 30 November 2026; a claimed 5GB must be activated within 365 days; the 1GB tier is once per card.",
   "steps": [
    "For the 1GB: install the GigSky app, add Altitude Connect and set it as the default payment method",
@@ -906,7 +906,7 @@
    "Use it within 15 days of activation or it expires"
   ],
   "risk": "The repeatable 5GB is gone and only a one-time 1GB/15 days remains; a claimed but unactivated 5GB plan is valid for a year and then expires; closing the card or a card in bad standing loses eligibility; GigSky can change the terms at any time; don't apply for a card just for this.",
-  "source": "GigSky official U.S. Bank terms (redeem through 2026-11-30) + Doctor of Credit 2026-11-23 (only the Visa Signature 1GB/15 days remains after 11/30) + Frequent Miler 2026-11-21/22 (downgrade confirmed; a claimed 5GB can be activated within 365 days) + CardBenefitsFinder (2026-11-09: one-time 1GB/15 days, benefit through 2027-11-15); rechecked the GigSky free-offering page on 2026-12-01: Visa Global now lists 1–5GB/15 days in 175+ countries, with the app's card check governing"
+  "source": "GigSky official U.S. Bank terms (redeem through 2026-11-30) + Doctor of Credit 2026-11-23 (only the Visa Signature 1GB/15 days remains after 11/30) + Frequent Miler 2026-11-21/22 (downgrade confirmed; a claimed 5GB can be activated within 365 days) + CardBenefitsFinder (2026-11-09: one-time 1GB/15 days, benefit through 2027-11-15); rechecked the GigSky free-offering page on 2026-12-01: Visa Global now lists 1–5GB/15 days in 175+ countries, with the app's card check governing; rechecked 2026-12-11: Visa's offer page moved to six tiers from 9 December 2026 (Signature 3GB/15 days, Infinite 25GB/365 days) while the GigSky US and U.S. Bank pages still listed 1GB/15 days"
  },
  "airvoice-us-free-trial-10gb": {
   "title": "[US] AirVoice Wireless free trial eSIM: 10GB / 30 days + unlimited US calls and texts",
@@ -975,20 +975,20 @@
   "cn_usable": false
  },
  "gigsky-visa-complimentary-data": {
-  "title": "[Global, by card issuer] GigSky × Visa: 1–3GB of free global data for eligible Visa cards + 7 days unlimited in selected destinations",
-  "highlight": "Enter your Visa card number in the GigSky app to check eligibility; eligible cards get up to 3GB of global data (175+ countries), some destinations add up to 7 days unlimited, and all plans are up to 20% off",
-  "regions": "[Global, by issuer] Check benefits by the Visa card's country (US, Canada, Japan, HK/Macau, Latin America and others), with extras at some issuers",
-  "value": "≈ $25 (1–3GB global data + unlimited in selected destinations)",
-  "content": "Download the GigSky app and verify your own Visa card to get up to 3GB of global data across 175+ countries and regions, up to seven days of unlimited data at selected Visa destinations and up to 30% off every GigSky plan. Allowances vary by card country and issuer (some Visa Infinite or Signature cards give 1GB, and some US banks have 3GB or 5GB tiers), so the app's verification result governs. From 1 December 2026 the U.S. Bank Altitude Connect also drops from a repeatable 5GB/15 days to the standard one-time 1GB/15 days for Visa Signature.",
-  "conditions": "A Visa card (credit or debit depending on issuer) verified by card number in the app; new GigSky users only; data activates automatically when connecting abroad and must be used within its validity; one claim per card and user; benefits can be withdrawn if the card is closed or invalid; home country, cruises, in-flight and maritime networks are excluded.",
+  "title": "[Global, by issuer] GigSky × Visa free eSIM: Infinite 25GB/365 days, up to 100GB",
+  "highlight": "Verify your own Visa card in the GigSky app: Visa Infinite gets 25GB for 365 days (up to 100GB), Signature 3GB, Platinum 1GB, Gold/Classic 1GB for 7 days, with up to 30% off later plans",
+  "regions": "[Global, by issuer] 175+ destinations, with the allowance set by card tier and issuing country across six tiers (US, Canada, Japan, Hong Kong/Macau, Latin America and others); the three Visa Infinite tiers also get 365 days of Travel Essentials, and Visa Destinations add up to 7 days unlimited",
+  "value": "≈ $25 (1GB–100GB global data by card tier)",
+  "content": "Visa and GigSky moved to new tiers on 9 December 2026 and every tier is higher than before (the GigSky US page still shows the old tiers for comparison), with the biggest lift in the three Infinite tiers, each of which adds a year of Travel Essentials for messaging, email, maps, ridesharing and translation. The official page lists six card tiers: Visa Infinite Private: 100GB of global data for 365 days + Travel Essentials + 30% off later plans;\nVisa Infinite Privilege: 50GB for 365 days + Travel Essentials + 30% off;\nVisa Infinite: 25GB for 365 days + Travel Essentials + 30% off;\nVisa Signature: 3GB for 15 days + 30% off;\nVisa Platinum: 1GB for 15 days + 30% off;\nVisa Gold & Classic: 1GB for 7 days + 20% off",
+  "conditions": "A Visa card (credit or debit depending on issuer) verified by card number in the app; data activates automatically when connecting abroad and must be used within its validity; one redemption per person per calendar year; cannot be combined with other offers or exchanged for cash; benefits are withdrawn if the card is closed or no longer in good standing; home country, cruises, in-flight and maritime networks are excluded.",
   "steps": [
    "Download the GigSky app and register",
    "Open the Visa benefits page and enter your Visa card number to check eligibility",
-   "Choose the free allowance tier and destination",
+   "Choose the free allowance tier and destination your card returns",
    "Install the eSIM; it activates on connecting at the destination — set the GigSky line as the data line as instructed"
   ],
-  "risk": "The allowance depends on card type and issuer, and an ordinary card may get only 1GB or nothing; you must enter the card number in the app, which raises privacy questions; the free data has an expiry and can lapse if the eSIM is never activated; GigSky can change or end the partnership.",
-  "source": "GigSky official Visa Travel Benefits page (up to 3GB / 175+ countries / up to 7 days unlimited in selected destinations / up to 30% off, rechecked 2026-11-19)"
+  "risk": "The allowance follows card tier and issuing country, and an ordinary card gets only 1GB for 7 to 15 days; GigSky's regional pages and Visa's offer page are not updated in step (the US page still showed the old 3GB/15-day Infinite tier on 11 December 2026), so the app's card check governs; Travel Essentials comes only with the three Visa Infinite tiers; you must enter the card number in the app, which raises privacy questions; a 365-day plan does not start until activation, but GigSky can change the terms or end the partnership at any time.",
+  "source": "Visa official GigSky offer page (visa.com.sg/en_sg/visa-offers-and-perks/gigsky/181738), read 11 December 2026 10:06 SGT: six tiers, up to 100GB, offer valid 9 December 2026 01:00 GMT to 30 November 2029 16:00 GMT, one redemption per calendar year; GigSky Hong Kong/Macau cardholder page rechecked the same day with the same tiers, \"365 days from activation\", Travel Essentials and up to 7 days unlimited at Visa Destinations; the GigSky US and U.S. Bank pages still listed the old tiers that day (Infinite 3GB/15 days, Signature 1GB/15 days, Platinum/Gold/Classic unlimited only) and lag the change; the 2026-11-29 tests and the 2026-12-01 downgrade note are superseded"
  },
  "unicom-cloud-free-ai-desktop": {
   "title": "[CN] Unicom Cloud new customers: 1 month of AI cloud desktop for ¥0 (4 cores 8G + Qwen Office)",
@@ -1090,10 +1090,10 @@
  },
  "gigsky-free-esim": {
   "title": "[Multi-region] GigSky free eSIM: 100MB / 7 days / 125 countries",
-  "highlight": "100MB with no card needed; 500MB in India; up to 5GB / 15 days with a Visa card",
+  "highlight": "100MB with no card needed; 500MB in India; a Visa card unlocks 1GB–100GB by tier, 25GB for 365 days on Visa Infinite",
   "regions": "[Multi-region] 125 countries on the base allowance; 500MB in India; up to 500MB in Europe; 175+ destinations for Visa cards",
-  "value": "Up to 5GB",
-  "content": "New users get one free trial eSIM: 100MB for seven days across 125 countries with no credit card, 500MB for seven days in India, up to 500MB in Europe, and eligible Visa cards unlock 1-5GB for 15 days or three to seven days unlimited at selected destinations (see the Visa entry).",
+  "value": "100MB and up (Visa tier up to 100GB)",
+  "content": "New users get one free trial eSIM: 100MB for seven days across 125 countries with no credit card, 500MB for seven days in India and up to 500MB in Europe. Eligible Visa cards unlock a separate allowance by tier, now 1GB–100GB: Visa Infinite Private 100GB, Infinite Privilege 50GB and Infinite 25GB, each for 365 days with Travel Essentials, Signature 3GB and Platinum 1GB for 15 days, Gold and Classic 1GB for 7 days, plus three to seven days unlimited at selected destinations (see the Visa entry).",
   "conditions": "One per person; an unlocked eSIM phone; Visa tiers need a qualifying card from an eligible issuer; data simply stops when the free allowance runs out.",
   "steps": [
    "Download the GigSky app and register",

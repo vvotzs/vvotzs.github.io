@@ -664,7 +664,7 @@ content:
             - { value: "hoody-free-cloud-computers", label: "[全球]Hoody免费3台Linux云电脑：不绑卡、不过期（含root） · hoody-free-cloud-computers" }
             - { value: "att-us-free-trial-30d", label: "[美区]AT&T 30天免费试用：100GB+25GB热点（eSIM，无需信用卡） · att-us-free-trial-30d" }
             - { value: "zalando-plus-spotify-duolingo", label: "[欧区17国]Zalando Plus免费会员：Spotify Premium最多5个月+Su… · zalando-plus-spotify-duolingo" }
-            - { value: "gigsky-visa-complimentary-data", label: "[全球/按发卡地]GigSky×Visa：合格Visa卡免费1–3GB全球流量+指定目的地7天… · gigsky-visa-complimentary-data" }
+            - { value: "gigsky-visa-complimentary-data", label: "[全球/按发卡地]GigSky×Visa免费eSIM：Infinite 25GB/365天，最… · gigsky-visa-complimentary-data" }
             - { value: "lg-exaone-25-free-api", label: "[全球]LG K-EXAONE 2.5 API免费开放：750B参数/512K上下文/Open… · lg-exaone-25-free-api" }
             - { value: "cloady-free-tier", label: "[全球]Cloady免费容器云：0.5vCPU/1GB内存/5GB SSD，免绑卡 · cloady-free-tier" }
             - { value: "deepgram-200-free-credit", label: "[全球]Deepgram$200免费额度：免绑卡、不过期（约700小时转写） · deepgram-200-free-credit" }
