@@ -135,19 +135,26 @@ def _steps(v) -> list[str]:
     return [x.strip() for x in items if x and x.strip()]
 
 
-def load_md_deals() -> tuple[list[tuple[dict, dict, dict]], list[tuple[str, str, str]], list[tuple[str, str, str]]]:
-    """返回 ([(中文字段, 英文字段, 表单状态)], 跳过的条目, 只丢了个别字段的条目)。
+def load_md_deals() -> tuple[list[tuple[dict, dict, dict]], list[tuple[str, str, str]], list[tuple[str, str, str]], list[str]]:
+    """返回 ([(中文字段, 英文字段, 表单状态)], 跳过的条目, 只丢了个别字段的条目, 网址名与文件名不一致的条目)。
 
     后两个列表都是「文件在、但没完整并入」的条目（draft 不算）：main 拿它们和 deals.json
     里已有的 id 对一遍——已在架的条目出现任何一种都是失败（2026-12-10 P1-5：以前只
     ::warning 就继续跑旧值，CMS 里看到和线上跑的不是同一份），新条目仍然只提醒。
+
+    第四个列表是「front matter 的网址名（url）和文件名不一致、已按原 id 并入」的条目（2026-12-11
+    P1 守卫，见下面 did 的注释）：它们不算失败，条目照常并入、站点照常构建，main 会把它们汇总打在最末尾。
     """
     out = []
     skipped: list[tuple[str, str, str]] = []
     partial: list[tuple[str, str, str]] = []
     errors: list[str] = []
+    renamed: list[str] = []
+    # 已在架的 id：判断「文件名」和 front matter `url` 哪个才是原条目用（见下面 did 的注释）。
+    _existing = json.loads(DATA.read_text(encoding="utf-8"))
+    known_ids = {str(d.get("id")) for d in _existing if isinstance(d, dict)} if isinstance(_existing, list) else set()
     if not SRC.is_dir():
-        return out, skipped, partial
+        return out, skipped, partial, renamed
     for p in sorted(SRC.glob("*.md")):
         if p.name.lower() == "readme.md":
             continue
@@ -180,7 +187,30 @@ def load_md_deals() -> tuple[list[tuple[dict, dict, dict]], list[tuple[str, str,
             continue
         if meta.get("draft") in (True, "true", "True"):
             continue
-        did = _s(meta.get("url")) or p.stem
+        # 2026-12-11 P1 守卫：文件名才是条目的身份，front matter `url` 只是它的抄本。
+        # 04 的 `operations.rename: false`（.pages.yml）只关「重命名文件」，挡不住在表单里改「网址名」：
+        # 那一步只改 front matter、文件名不动，而以前这里按 url 取 id、main 只增不删 → 改一次网址就多
+        # 一条新 id，旧条目还留在 deals.json 里继续 active（审计已实测 876→877：同一活动两个可索引页面、
+        # 旧页不跳转、点击数分裂）。现在不一致时一律并入「本来就在架的那个 id」并打 ::error：
+        # 不新建条目、不删旧条目、不改任何现有 URL，其余条目照常构建。
+        url_id = _s(meta.get("url"))
+        did = url_id or p.stem
+        if url_id and url_id != p.stem:
+            if ID_RE.match(p.stem) and (p.stem in known_ids or url_id not in known_ids):
+                # 文件名在架（改 url 的情形）→ 原 id；url 不在架（全新条目）→ 文件名就是它的 id。
+                did = p.stem
+            else:
+                # 文件名不在架、url 在架（文件被改名，或复制另存／手写新条目忘了改模板 url）→ 按 url
+                # 并入已有条目：不是新行为（旧代码就按 url），但会把这份内容按字段盖到那条上；
+                # 文件名不像 id 时同样退回 url，保持老行为。
+                did = url_id
+            renamed.append(p.name)
+            print(
+                f"::error file={where}::{p.name}：网址名（{url_id}）与文件名（{p.stem}）不一致，"
+                f"本次按 id {did} 并入：不新增第二个 id、不删旧条目、线上 URL 不变。"
+                "要改网址请新建条目，再在 data/redirects.json 给旧 id 写跳转；不要直接改这一格",
+                file=sys.stderr,
+            )
         title = _s(meta.get("title"))
         cat = _s(meta.get("category"))
         url = _s(meta.get("link"))
@@ -406,11 +436,11 @@ def load_md_deals() -> tuple[list[tuple[dict, dict, dict]], list[tuple[str, str,
             file=sys.stderr,
         )
         raise SystemExit(1)
-    return out, skipped, partial
+    return out, skipped, partial, renamed
 
 
 def main() -> int:
-    items, skipped, partial = load_md_deals()
+    items, skipped, partial, renamed = load_md_deals()
     deals = json.loads(DATA.read_text(encoding="utf-8"))
     # 已在架的条目没完整并入 → 失败（2026-12-10 P1-5）。
     # 以前这里只留一句 ::warning 就 continue：deals.json 留着旧值，d/<id>/ 按旧数据重建，
@@ -515,6 +545,15 @@ def main() -> int:
     DATA.write_text(json.dumps(deals, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     DATA_EN.write_text(json.dumps(en_map, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     print(f"content/deals：新增 {added} 条，更新 {updated} 条")
+    if renamed:
+        # 放在最末尾再喊一次：::error 会进 Actions 的注解面板，这里保证翻日志最后几行也看得到。
+        print(
+            f"!! 有 {len(renamed)} 个条目的网址名（front matter url）与文件名不一致："
+            + "、".join(renamed[:8]) + (" …" if len(renamed) > 8 else "")
+            + "。已按上面那个 id 并入——不新增第二个 id、不删旧条目、线上 URL 不变；"
+            "要改网址请新建条目并在 data/redirects.json 写跳转（上面每条都有 ::error）",
+            file=sys.stderr,
+        )
     return 0
 
 
