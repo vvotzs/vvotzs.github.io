@@ -2,6 +2,24 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
+    <loc>https://bricksub.com/d/gemini-api-free-tier-gemini-4-live/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/gemini-api-free-tier-gemini-4-live/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/gemini-api-free-tier-gemini-4-live/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/en/d/gemini-api-free-tier-gemini-4-live/"/>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://bricksub.com/en/d/gemini-api-free-tier-gemini-4-live/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/gemini-api-free-tier-gemini-4-live/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/gemini-api-free-tier-gemini-4-live/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/en/d/gemini-api-free-tier-gemini-4-live/"/>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://bricksub.com/d/kado-free-deepseek-v41-flash-api/</loc>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/kado-free-deepseek-v41-flash-api/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/kado-free-deepseek-v41-flash-api/"/>
@@ -4029,24 +4047,6 @@
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/heygen-voice-turbo-free/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/heygen-voice-turbo-free/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/en/d/heygen-voice-turbo-free/"/>
-    <lastmod>2026-12-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://bricksub.com/d/neoheberg-free-vps-ipv6/</loc>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/neoheberg-free-vps-ipv6/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/neoheberg-free-vps-ipv6/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/en/d/neoheberg-free-vps-ipv6/"/>
-    <lastmod>2026-12-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://bricksub.com/en/d/neoheberg-free-vps-ipv6/</loc>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/neoheberg-free-vps-ipv6/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/neoheberg-free-vps-ipv6/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/en/d/neoheberg-free-vps-ipv6/"/>
     <lastmod>2026-12-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
