@@ -94,6 +94,7 @@ content:
         options:
           placeholder: 搜索或选择条目
           values:
+            - { value: "nameslink-free-xyz-domain", label: "[全球]NamesLink 免费 .xyz 域名首年 $0：Linkraft AI 生成网站预… · nameslink-free-xyz-domain" }
             - { value: "anthropic-external-researcher", label: "[全球]Anthropic外部研究者计划：送$1,000 API额度（限研究者申请） · anthropic-external-researcher" }
             - { value: "speechmatics-100-credits", label: "[全球]Speechmatics送$100转写额度：12个月有效、免绑卡 · speechmatics-100-credits" }
             - { value: "openrouter-nemotron-3-ultra", label: "[全球]OpenRouter免费Nemotron 3 Ultra：550B MoE、100万上… · openrouter-nemotron-3-ultra" }

@@ -14784,6 +14784,57 @@
   "backlogged": false
  },
  {
+  "id": "nameslink-free-xyz-domain",
+  "title": "[全球]NamesLink 免费 .xyz 域名首年 $0：Linkraft AI 生成网站预览就能领券，分享再得 $2.99 .com",
+  "brand": "NamesLink",
+  "domain": "nameslink.com",
+  "category": "cloud",
+  "value": "免费 .xyz 域名首年（$0/年）",
+  "value_num": 10,
+  "cost": "真正免费",
+  "highlight": "注册送 1,000 AI 额度，用 Linkraft AI 生成网站预览就能领券，.xyz 首年 $0、免绑卡",
+  "regions": "[全球] 网页端邮箱注册，不用绑卡",
+  "start": "",
+  "end": "",
+  "content": "NamesLink 是 2025 年在香港成立、ICANN 认证的注册商（IANA ID 4587），这轮用免费域名给自家的 Linkraft AI 建站工具拉新。注册一个免费账户就送 1,000 AI 额度，不用绑卡、也不用买任何套餐；用这 1,000 额度让 Linkraft AI 生成一个网站预览，预览页上直接有「领取优惠券」按钮，点下去拿券，在结账页用掉，.xyz 域名第一年就是 $0（官方标价 $0.87，只限非溢价、非保留的标准注册域名，溢价域名不参与免费）。网站不需要发布上线，官方说大多数用户 10 分钟内能走完这三步。另一种拿法是分享：把活动发到 X、LinkedIn、Reddit、GitHub、掘金、知乎、V2EX、Linux.do 等公开社区，再把帖子链接提交给团队人工审核，通过后拿到 $2.99 的 .com 优惠券（原价 $11.65，首年）。两种券每人每种限一张，不可转让、不可叠加，已删除或设为私密的帖子不算。域名到手后含免费 WHOIS 隐私、免费 SSL 与 DNS；续费按 NamesLink 标准价走（第三方比价 2026-12-11：.xyz 为 $14.35/年），官方说确认前结账页会显示续费价，到期前也会提前提醒。",
+  "conditions": "三步领 .xyz：注册免费账户（送 1,000 AI 额度、不用绑卡）→用 Linkraft AI 生成网站预览（不用发布上线）→在预览页点「领取优惠券」，结账用券首年 $0；只限非溢价、非保留的标准注册域名，溢价域名不参与免费；每人每种券限一张，不可转让、不可叠加；.xyz 官方标价注册 $0.87，第一年后按 NamesLink 标准价续费（第三方比价 2026-12-11：$14.35/年）；分享券要在公开社区发帖并把链接提交人工审核，通过后 $2.99 买 .com 首年（原价 $11.65），已删除或私密的帖子不算。",
+  "steps": [
+   "在 nameslink.com 注册免费账户，领 1,000 AI 额度，全程不用绑卡",
+   "用这额度让 Linkraft AI 生成一个网站预览，网站不用发布上线",
+   "在预览页点「领取优惠券」，结账时用券，.xyz 域名首年 $0 到手",
+   "想再拿 .com：把活动发到公开社区，在预览页填入帖子链接等审核，通过后 $2.99 买首年",
+   "域名到手后进域名页打开转移锁；不需要自动续费就在结账或后台取消勾选"
+  ],
+  "url": "https://www.nameslink.com/zh/promotion/freedomain",
+  "aff_url": "",
+  "affiliate": false,
+  "source_url": "https://www.nameslink.com/zh/promotion/freedomain",
+  "source": "投稿：群友 @J***g + NamesLink 官方活动页（2026-12-11 实读：三步领 .xyz 首年 $0、标价 $0.87、每人每种券限一张、不可转让不可叠加、分享得 .com 首年 $2.99 而原价 $11.65、生成预览即可无需发布上线、大多数用户 10 分钟内完成、免费 SSL/DNS/WHOIS 隐私、确认前显示续费价并提前提醒）+ 第三方比价 tld-list 与 tldes（2026-12-11：NamesLink .xyz 续费与转移均 $14.35/年；IANA ID 4587、Trustpilot 3.2 分 11 条）+ webpickr.com 实测（2026-11-16/17：结账自动续费默认勾选、域名转移锁默认关闭、公司称 2025 年在香港成立）",
+  "risk": "首年 $0 是钩子：官方标价注册 $0.87、续费按 NamesLink 标准价，第三方比价 2026-12-11 为 $14.35/年，不打算续费就在到期前处理；结账页的自动续费默认已勾选，不需要就自己取消（第三方实测 webpickr.com 2026-11）；注册商 NamesLink (Hong Kong) Private Limited 据其 Trustpilot 主页称 2025 年在香港成立，Trustpilot 3.2 分 11 条评价、5 条一星集中在下单失败、退款与客服，别把重要域名放这里；域名转移锁默认是关的，到手自己在域名页打开（同为第三方实测）。",
+  "origin": "phone",
+  "last_verified": "2026-12-11",
+  "verified": true,
+  "kyc_level": "none",
+  "identity_requirement": "email",
+  "residency_requirement": "none",
+  "phone_requirement": "none",
+  "funding_requirement": "none",
+  "value_tier": "low",
+  "utility": 1,
+  "backlogged": false,
+  "meta_desc": "NamesLink 免费 .xyz 域名：注册送 1,000 AI 额度，生成网站预览就能领券，首年 $0 免绑卡，分享再得 $2.99 .com 券。",
+  "platform_requirement": [
+   "web"
+  ],
+  "geo_restriction": [
+   "GLOBAL"
+  ],
+  "added": "2026-12-11",
+  "status": "active",
+  "added_at": "2026-12-11T13:34:52+08:00",
+  "dedup_key": "nameslink|cloud|global|free-xyz-domain"
+ },
+ {
   "id": "heydeer-free-code-review",
   "title": "[全球]HeyDeer免费档：GitHub PR代码审查每月300 credits（首月1,000）",
   "brand": "HeyDeer",
