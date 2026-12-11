@@ -103,10 +103,10 @@ content:
             - { value: "ibm-powervs-2500-credits", label: "[全球]IBM PowerVS：$2,500额度90天，仅新客户要绑卡 · ibm-powervs-2500-credits" }
             - { value: "murf-startup-incubator", label: "[全球]Murf初创计划：$1,500 API额度，3个月 · murf-startup-incubator" }
             - { value: "digitalocean-200-credit-trial", label: "[全球]DigitalOcean $200额度：60天试用，要绑信用卡 · digitalocean-200-credit-trial" }
-            - { value: "asari-100-credits", label: "[全球]Asari AI送$100推理额度：名额有限，至12-31 · asari-100-credits" }
             - { value: "kamatera-100-30-day-trial", label: "[全球]Kamatera $100试用：30天，要卡且到期计费 · kamatera-100-30-day-trial" }
             - { value: "hetzner-promo-code-50", label: "[全球]Hetzner新客€50额度：只抵兑换当月账单 · hetzner-promo-code-50" }
             - { value: "instacart-40-off-two-orders", label: "[美区]Instacart新客：前两单各40%off，最多省$30 · instacart-40-off-two-orders" }
+            - { value: "asari-100-credits", label: "[全球]Asari AI送$20推理额度：名额有限，至12-31 · asari-100-credits" }
             - { value: "archil-holiday-hackathon", label: "[全球]Archil假日黑客松：报名即得$100额度 · archil-holiday-hackathon" }
             - { value: "skull-and-bones-deluxe-edition", label: "[全球]Epic免费领Skull and Bones豪华版：原价$39.99的海战RPG（12… · skull-and-bones-deluxe-edition" }
             - { value: "ruins-to-fortress", label: "[全球]Steam免费入库Ruins To Fortress：12-13前领，之后转$6.99 · ruins-to-fortress" }

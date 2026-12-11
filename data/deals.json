@@ -4917,55 +4917,6 @@
   "dedup_key": "merry|ai|global|shipmas-2026"
  },
  {
-  "id": "asari-100-credits",
-  "title": "[全球]Asari AI送$100推理额度：名额有限，至12-31",
-  "brand": "Asari AI",
-  "domain": "asari.ai",
-  "category": "ai",
-  "value": "$100 推理额度（至 12-31，名额有限）",
-  "value_num": 100,
-  "cost": "真正免费",
-  "highlight": "Asari 首页横幅在送 $100 超快推理额度，官方写名额有限、到 12-31；从横幅 Claim credits 进 platform.asari.ai 领",
-  "regions": "[全球] 线上领，进 platform.asari.ai 注册；官方未写地区限制",
-  "start": "",
-  "end": "2026-12-31",
-  "content": "Asari AI 的首页顶部挂着一条横幅：「Get $100 in free ultrafast inference credits. Limited spots available through Dec 31.」——$100 的推理额度，官方写名额有限、到 12 月 31 日。页面没标年份，按 2026-12-31 算。\n领取路径就是横幅上的 Claim credits，跳到 platform.asari.ai 注册后进平台用。它主推的 DeepSeek V4.1 Flash 定价是输入 $0.35/百万 token、缓存输入 $0.007、输出 $1.40，速度标 500+ tokens/s，$100 能用挺久。\n口径上要谨慎：官方只写 limited spots available，没写先到先得的规则；「前 100 名」是疑似 Asari 自家 X 帖的说法，站内没有这句，别当成条款写。注册是否需要卡或手机号、额度有效期多久，官方也都没写。",
-  "conditions": "官方首页横幅原文「Get $100 in free ultrafast inference credits. Limited spots available through Dec 31.」，页面没标年份，按 2026-12-31 算；点横幅的 Claim credits 进 platform.asari.ai 领，名额有限。",
-  "steps": [
-   "打开 asari.ai 首页，点顶部横幅的 Claim credits",
-   "跳到 platform.asari.ai 注册账号",
-   "领到额度后在平台里调用 DeepSeek V4.1 Flash 等模型"
-  ],
-  "url": "https://asari.ai/",
-  "aff_url": "",
-  "affiliate": false,
-  "source_url": "https://asari.ai/",
-  "source": "Asari 官方首页 asari.ai 2026-12-11 浏览器渲染实读顶部横幅（DOM complementary「Free inference credits offer」：「Get $100 in free ultrafast inference credits. Limited spots available through Dec 31.」，CTA「Claim credits」指向 platform.asari.ai）+ 定价页 asari.ai/pricing（DeepSeek V4.1 Flash 输入 $0.35/1M、缓存输入 $0.007/1M、输出 $1.40/1M，500+ tokens/s）",
-  "risk": "名额有限，官方只写 limited spots available、没写先到先得的机制；「前 100 名」是疑似 Asari 自家 X 帖的说法，官方站内没有这句，别当条款；注册要不要信用卡或手机号、额度有效期多久官方都未写；页面「through Dec 31」没标年份，按 2026 年计。",
-  "origin": "phone",
-  "last_verified": "2026-12-11",
-  "verified": true,
-  "kyc_level": "none",
-  "identity_requirement": "email",
-  "residency_requirement": "none",
-  "phone_requirement": "none",
-  "funding_requirement": "none",
-  "value_tier": "mid",
-  "utility": 0,
-  "backlogged": false,
-  "meta_desc": "Asari AI 送 $100 推理额度，官方写名额有限、到 12-31（未标年份），从首页横幅 Claim credits 进 platform.asari.ai 领。",
-  "platform_requirement": [
-   "web"
-  ],
-  "geo_restriction": [
-   "GLOBAL"
-  ],
-  "added": "2026-12-11",
-  "status": "active",
-  "added_at": "2026-12-11T02:53:34+08:00",
-  "dedup_key": "asari-ai|ai|global|100-credits"
- },
- {
   "id": "maxlayer-100-credit-free",
   "dedup_key": "maxlayer|cloud|global|100-credit-free",
   "title": "[全球]Maxlayer Cloud新客$100额度：免绑卡，30天有效",
@@ -11039,6 +10990,55 @@
   ],
   "value_tier": "mid",
   "backlogged": false
+ },
+ {
+  "id": "asari-100-credits",
+  "title": "[全球]Asari AI送$20推理额度：名额有限，至12-31",
+  "brand": "Asari AI",
+  "domain": "asari.ai",
+  "category": "ai",
+  "value": "$20 推理额度（至 12-31，名额有限）",
+  "value_num": 20,
+  "cost": "真正免费",
+  "highlight": "Asari 首页横幅在送 $20 超快推理额度，官方写名额有限、到 12-31；从横幅 Claim credits 进 platform.asari.ai 领",
+  "regions": "[全球] 线上领，进 platform.asari.ai 注册；官方未写地区限制",
+  "start": "",
+  "end": "2026-12-31",
+  "content": "Asari AI 的首页顶部挂着一条横幅：「Get $20 in free ultrafast inference credits. Limited spots available through Dec 31.」——$20 的推理额度，官方写名额有限、到 12 月 31 日。页面没标年份，按 2026-12-31 算。2026-12-11 官方横幅从 $100 降为 $20。\n领取路径就是横幅上的 Claim credits，跳到 platform.asari.ai 注册后进平台用。它主推的 DeepSeek V4.1 Flash 定价是输入 $0.35/百万 token、缓存输入 $0.007、输出 $1.40，速度标 500+ tokens/s，$20 能用挺久。\n口径上要谨慎：官方只写 limited spots available，没写先到先得的规则；「前 100 名」是疑似 Asari 自家 X 帖的说法，站内没有这句，别当成条款写。注册是否需要卡或手机号、额度有效期多久，官方也都没写。",
+  "conditions": "官方首页横幅原文「Get $20 in free ultrafast inference credits. Limited spots available through Dec 31.」，页面没标年份，按 2026-12-31 算；点横幅的 Claim credits 进 platform.asari.ai 领，名额有限。",
+  "steps": [
+   "打开 asari.ai 首页，点顶部横幅的 Claim credits",
+   "跳到 platform.asari.ai 注册账号",
+   "领到额度后在平台里调用 DeepSeek V4.1 Flash 等模型"
+  ],
+  "url": "https://asari.ai/",
+  "aff_url": "",
+  "affiliate": false,
+  "source_url": "https://asari.ai/",
+  "source": "Asari 官方首页 asari.ai 2026-12-11 浏览器渲染实读顶部横幅（DOM complementary「Free inference credits offer」：「Get $20 in free ultrafast inference credits. Limited spots available through Dec 31.」，CTA「Claim credits」指向 platform.asari.ai）+ 定价页 asari.ai/pricing（DeepSeek V4.1 Flash 输入 $0.35/1M、缓存输入 $0.007/1M、输出 $1.40/1M，500+ tokens/s）",
+  "risk": "名额有限，官方只写 limited spots available、没写先到先得的机制；「前 100 名」是疑似 Asari 自家 X 帖的说法，官方站内没有这句，别当条款；注册要不要信用卡或手机号、额度有效期多久官方都未写；页面「through Dec 31」没标年份，按 2026 年计。",
+  "origin": "phone",
+  "last_verified": "2026-12-11",
+  "verified": true,
+  "kyc_level": "none",
+  "identity_requirement": "email",
+  "residency_requirement": "none",
+  "phone_requirement": "none",
+  "funding_requirement": "none",
+  "value_tier": "mid",
+  "utility": 0,
+  "backlogged": false,
+  "meta_desc": "Asari AI 送 $20 推理额度，官方写名额有限、到 12-31（未标年份），从首页横幅 Claim credits 进 platform.asari.ai 领。",
+  "platform_requirement": [
+   "web"
+  ],
+  "geo_restriction": [
+   "GLOBAL"
+  ],
+  "added": "2026-12-11",
+  "status": "active",
+  "added_at": "2026-12-11T02:53:34+08:00",
+  "dedup_key": "asari-ai|ai|global|100-credits"
  },
  {
   "id": "taptap-send-uk-first-transfer",

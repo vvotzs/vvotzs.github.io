@@ -3224,24 +3224,6 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://bricksub.com/d/asari-100-credits/</loc>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/asari-100-credits/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/asari-100-credits/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/en/d/asari-100-credits/"/>
-    <lastmod>2026-12-11</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://bricksub.com/en/d/asari-100-credits/</loc>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/asari-100-credits/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/asari-100-credits/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/en/d/asari-100-credits/"/>
-    <lastmod>2026-12-11</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
     <loc>https://bricksub.com/d/maxlayer-100-credit-free/</loc>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/maxlayer-100-credit-free/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/maxlayer-100-credit-free/"/>
@@ -4048,6 +4030,24 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/paradev-pro-bfcm2026-90d/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/en/d/paradev-pro-bfcm2026-90d/"/>
     <lastmod>2026-11-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://bricksub.com/d/solid-card-referral-10-60/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/solid-card-referral-10-60/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/solid-card-referral-10-60/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/en/d/solid-card-referral-10-60/"/>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://bricksub.com/en/d/solid-card-referral-10-60/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/solid-card-referral-10-60/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/solid-card-referral-10-60/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/en/d/solid-card-referral-10-60/"/>
+    <lastmod>2026-11-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>

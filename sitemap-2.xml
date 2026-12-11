@@ -2,24 +2,6 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
-    <loc>https://bricksub.com/d/solid-card-referral-10-60/</loc>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/solid-card-referral-10-60/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/solid-card-referral-10-60/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/en/d/solid-card-referral-10-60/"/>
-    <lastmod>2026-11-28</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://bricksub.com/en/d/solid-card-referral-10-60/</loc>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/solid-card-referral-10-60/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/solid-card-referral-10-60/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/en/d/solid-card-referral-10-60/"/>
-    <lastmod>2026-11-28</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
     <loc>https://bricksub.com/d/surfshark-cashbackxl-100-nl/</loc>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/surfshark-cashbackxl-100-nl/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/surfshark-cashbackxl-100-nl/"/>
@@ -1600,6 +1582,24 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/glm-coding-plan-flash-double/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/en/d/glm-coding-plan-flash-double/"/>
     <lastmod>2026-11-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://bricksub.com/d/asari-100-credits/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/asari-100-credits/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/asari-100-credits/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/en/d/asari-100-credits/"/>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://bricksub.com/en/d/asari-100-credits/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/asari-100-credits/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/asari-100-credits/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/en/d/asari-100-credits/"/>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>

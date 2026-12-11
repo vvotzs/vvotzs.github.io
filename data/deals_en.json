@@ -14082,20 +14082,20 @@
   "brand_en": "Archil"
  },
  "asari-100-credits": {
-  "title": "Asari AI: $100 in inference credits until Dec 31",
-  "highlight": "Asari's home page banner offers $100 in ultrafast inference credits with limited spots through 31 December; the Claim credits button leads to platform.asari.ai",
-  "value": "USD 100 in inference credits, limited spots until 31 December",
-  "conditions": "The home page banner reads \"Get $100 in free ultrafast inference credits. Limited spots available through Dec 31.\" and gives no year, so it is read as 31 December 2026; the Claim credits button leads to platform.asari.ai; spots are limited.",
+  "title": "Asari AI: $20 in inference credits until Dec 31",
+  "highlight": "Asari's home page banner offers $20 in ultrafast inference credits with limited spots through 31 December; the Claim credits button leads to platform.asari.ai",
+  "value": "USD 20 in inference credits, limited spots until 31 December",
+  "conditions": "The home page banner reads \"Get $20 in free ultrafast inference credits. Limited spots available through Dec 31.\" and gives no year, so it is read as 31 December 2026; the Claim credits button leads to platform.asari.ai; spots are limited.",
   "regions": "[Global] Claim online through platform.asari.ai; no region limit is stated",
   "risk": "Spots are limited, and the page only says limited spots without describing a first-come mechanism; the first 100 claim appears in an Asari X post rather than on the site, so it is not an official term; whether registration needs a card or phone number and how long the credit lasts are not stated; the December 31 on the banner carries no year and is read as 2026.",
-  "content": "Asari AI runs a banner on its home page offering USD 100 in ultrafast inference credits, with limited spots available through December 31; the page gives no year, so treat it as 31 December 2026. Pressing Claim credits on the banner lands on platform.asari.ai, where you register and then call models through the platform. Asari prices DeepSeek V4.1 Flash at USD 0.35 per million input tokens, USD 0.007 per million cached input tokens and USD 1.40 per million output tokens, at 500 or more tokens per second. The offer says spots are limited but does not explain how they are allocated, and the site says nothing about a card, a phone number or how long the credit stays valid.",
+  "content": "Asari AI runs a banner on its home page offering USD 20 in ultrafast inference credits, with limited spots available through December 31; the page gives no year, so treat it as 31 December 2026. The banner changed from USD 100 to USD 20 on 11 December 2026. Pressing Claim credits on the banner lands on platform.asari.ai, where you register and then call models through the platform. Asari prices DeepSeek V4.1 Flash at USD 0.35 per million input tokens, USD 0.007 per million cached input tokens and USD 1.40 per million output tokens, at 500 or more tokens per second. The offer says spots are limited but does not explain how they are allocated, and the site says nothing about a card, a phone number or how long the credit stays valid.",
   "steps": [
    "Open asari.ai and press Claim credits on the banner",
    "Register at platform.asari.ai",
    "Use the credit on models such as DeepSeek V4.1 Flash"
   ],
-  "meta_desc": "Asari AI offers $100 in ultrafast inference credits, limited spots through 31 December and no year on the page, from its Claim credits banner.",
-  "source": "Asari home page asari.ai read with a browser on 11 December 2026 (top banner, DOM complementary \"Free inference credits offer\": \"Get $100 in free ultrafast inference credits. Limited spots available through Dec 31.\", with the Claim credits call to action pointing to platform.asari.ai) + the pricing page asari.ai/pricing (DeepSeek V4.1 Flash input $0.35 per 1M tokens, cached input $0.007 per 1M, output $1.40 per 1M, 500+ tokens/s)",
+  "meta_desc": "Asari AI offers $20 in ultrafast inference credits, limited spots through 31 December and no year on the page, from its Claim credits banner.",
+  "source": "Asari home page asari.ai read with a browser on 11 December 2026 (top banner, DOM complementary \"Free inference credits offer\": \"Get $20 in free ultrafast inference credits. Limited spots available through Dec 31.\", with the Claim credits call to action pointing to platform.asari.ai) + the pricing page asari.ai/pricing (DeepSeek V4.1 Flash input $0.35 per 1M tokens, cached input $0.007 per 1M, output $1.40 per 1M, 500+ tokens/s)",
   "brand_en": "Asari AI"
  },
  "digitalocean-200-credit-trial": {
