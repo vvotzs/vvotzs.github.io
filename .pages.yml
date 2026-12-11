@@ -132,7 +132,6 @@ content:
             - { value: "gemini-team-standard-free-trial", label: "[美区]Gemini Team Standard：30天$0试用（1–5席，要绑卡） · gemini-team-standard-free-trial" }
             - { value: "moss-live-1-1-free", label: "[全球]MOSS-Live-1.1限时免费：实时语音/视频通话￥0、无截止日 · moss-live-1-1-free" }
             - { value: "tello-unlimited-15-3-months", label: "[美区]Tello圣诞Unlimited：前3个月$15/月（原$25，需在美国激活） · tello-unlimited-15-3-months" }
-            - { value: "call-of-juarez-gunslinger-free-steam", label: "[全球]Steam限免Call of Juarez: Gunslinger：$14.99→$0… · call-of-juarez-gunslinger-free-steam" }
             - { value: "ampere-free-1gb-esim", label: "[全球]Ampere免费1GB eSIM：90国7天，要装Ampere App注册（仅iOS） · ampere-free-1gb-esim" }
             - { value: "heydeer-free-code-review", label: "[全球]HeyDeer免费档：GitHub PR代码审查每月300 credits（首月1,0… · heydeer-free-code-review" }
             - { value: "wondering-heart-free", label: "[全球]Epic免费送Wondering Heart：21幅插画拼图（原价$4.99，至202… · wondering-heart-free" }
@@ -367,7 +366,6 @@ content:
             - { value: "sensenova-token-plan-free-beta", label: "[中国区]商汤SenseNova Token Plan公测免费：¥0/月最多20把Key，兼容… · sensenova-token-plan-free-beta" }
             - { value: "maribank-sg-referral-nov2026", label: "[新加坡]MariBank 12月拉新：推荐码开户得S$8–15现金+最高S$80新卡礼（12… · maribank-sg-referral-nov2026" }
             - { value: "eivi-500-credits-eivi500", label: "[全球]EIVI新用户500 Credits：码EIVI500，免绑卡（谷歌登录） · eivi-500-credits-eivi500" }
-            - { value: "keybank-checking-300-500-nov2026", label: "[美区]KeyBank支票$300/$500开户奖：90天$2,000/$5,000直存（12… · keybank-checking-300-500-nov2026" }
             - { value: "sandscale-free-tier", label: "[全球]Sandscale免费层：每月100 vCPU·小时微VM沙箱，3台并行+5GB存储 · sandscale-free-tier" }
             - { value: "nubank-nucel-free-trial-10d", label: "[巴西]Nubank NuCel免费试用10天：5GB+无限本地通话+1,100条短信（eSI… · nubank-nucel-free-trial-10d" }
             - { value: "krungthai-wealth-gother-esim-10gb", label: "[泰国]Krungthai WEALTH×Gother：免费10GB/7天eSIM，最多2张（… · krungthai-wealth-gother-esim-10gb" }
@@ -443,9 +441,7 @@ content:
             - { value: "wechat-miniapp-ai-growth-10b-tokens", label: "[中国区]微信小程序成长计划：免费领10亿Token+10万张生图，6个月有效 · wechat-miniapp-ai-growth-10b-tokens" }
             - { value: "rikkahub-android-llm-client", label: "[全球]RikkaHub：免费开源的Android LLM客户端，供应商随意切换（AGPL-3… · rikkahub-android-llm-client" }
             - { value: "quote-trade-alphaleague-paper", label: "[全球]Quote.Trade AlphaLeague模拟盘：1,000USDC奖池 · quote-trade-alphaleague-paper" }
-            - { value: "tradingview-cme-the-leap-nov2026", label: "[全球]TradingView×CME「The Leap」模拟盘赛：$50,000现金奖池 · tradingview-cme-the-leap-nov2026" }
             - { value: "gnoland-gnome-tavern-hackathon", label: "[全球]Gno.land「Gnome Tavern」黑客松：$20,000奖池（GNOT发放） · gnoland-gnome-tavern-hackathon" }
-            - { value: "gensyn-agent-arena-evidence-mining", label: "[全球]Gensyn Agent Arena证据挖掘赛：$7,250奖池 · gensyn-agent-arena-evidence-mining" }
             - { value: "opencode-zen-free-models", label: "[全球]OpenCode客户端13款免费模型：新增SubQ Savant 1.4、Tinsel… · opencode-zen-free-models" }
             - { value: "google-ai-pro-coursera-3m", label: "[全球]Coursera报课领3个月Google AI Pro：证书课即送 · google-ai-pro-coursera-3m" }
             - { value: "akamai-linode-100-credit", label: "[全球]Akamai Cloud（原Linode）新客$100额度：60天有效，需绑卡 · akamai-linode-100-credit" }
@@ -674,7 +670,6 @@ content:
             - { value: "lemfi-eu-referral-50", label: "[欧区]LemFi邀请：欧洲注册双方各得€50LemFi Cash（首笔须汇欧元区以外） · lemfi-eu-referral-50" }
             - { value: "klook-data-bank-gift", label: "[台/泰/马/越]Klook Data Bank上线礼：领0.5–50GB数据，只能抵扣购买的… · klook-data-bank-gift" }
             - { value: "woori-bank-esim-1gb", label: "[韩区]友利银行（우리은행）换汇即送1GB海外eSIM（11/17–12/31，限2万名） · woori-bank-esim-1gb" }
-            - { value: "first-direct-1st-account-switch-210", label: "[英区]first direct 1st Account转户奖£175（转户+存£1,000+… · first-direct-1st-account-switch-210" }
             - { value: "citizens-bank-400-checking", label: "[美区]Citizens Bank首个支票账户：单笔直存$1,000得$400（至12/20） · citizens-bank-400-checking" }
             - { value: "sofi-checking-400-direct-deposit", label: "[美区]SoFi支票账户直存奖：25天存$5,000得$400（至12/31） · sofi-checking-400-direct-deposit" }
             - { value: "robinhood-uk-free-stock", label: "[英区]Robinhood UK新客送碎股：存£1抽$7–$175（96%得$7–$8） · robinhood-uk-free-stock" }
@@ -806,6 +801,7 @@ content:
             - { value: "hsbc-premier-switch-500", label: "[已归档] [英区]HSBC Premier转户奖£500：年收入或资产满£10万才够门槛（CASS全转） · hsbc-premier-switch-500" }
             - { value: "ally-spending-300", label: "[已归档] [美区]Ally支票账户$300：每月直存$1,000连拿6个月（码ALLY300，延至12/… · ally-spending-300" }
             - { value: "epic-strange-antiquities-free", label: "[已归档] [全球]Epic周免Strange Antiquities：原价约$18的解谜经营游戏（12/… · epic-strange-antiquities-free" }
+            - { value: "keybank-checking-300-500-nov2026", label: "[已归档] [美区]KeyBank支票$300/$500开户奖：90天$2,000/$5,000直存（12… · keybank-checking-300-500-nov2026" }
       # <<< deal-options
       - name: deals
         label: 更多关联条目（可选，多选；出现在文末「站内相关」，这些条目的详情页也会链回本文）
