@@ -923,6 +923,12 @@ content:
         label: 标题（页面 H1 和搜索标题，例：[全球]Wajo Fo AI代办助理：走OG Fo邀请链接免费解锁不限任务与通话）
         type: string
         required: true
+      - name: meta_desc
+        label: 搜索描述（中文 60–85 字，搜索结果与分享卡显示；不填自动从正文首段截）
+        type: text
+      - name: meta_desc_en
+        label: "EN · Search description (120–156 characters incl. the Ended. prefix; search result and share cards; falls back to the body when empty)"
+        type: text
       - name: url
         label: 网址名（英文小写、数字和 -，例：wajo-og-fo-invite；发布后别改）
         type: string
@@ -960,6 +966,12 @@ content:
       - name: brand
         label: 品牌名（可选，例：Google Cloud；不填取官网域名第一段）
         type: string
+      - name: domain
+        label: 官网域名（例：tello.com；品牌图标与同服务商去重按它取）
+        type: string
+      - name: brand_en
+        label: "EN · Brand name (English page; leave blank to reuse the Chinese brand name, which falls back to the link's domain when it contains Chinese)"
+        type: string
       - name: aff_url
         label: 我的邀请 / 推广链接（可选；填了会自动标「推广」）
         type: string
@@ -970,6 +982,9 @@ content:
         label: 到手价值（例：$300 额度、免费 1 年）
         type: string
         required: true
+      - name: value_num
+        label: 到手价值折美元数字（例：30；金色价值样式与排序用，和上面「到手价值」同口径；估不出就留空，新建条目留空会按「到手价值」文案取数）
+        type: number
       - name: cost
         label: 成本门槛 · 影响排序
         type: select
@@ -1244,12 +1259,26 @@ content:
         pattern:
           regex: "^(https?://\\S+)?$"
           message: 以 http:// 或 https:// 开头的完整链接
+      - name: source
+        label: 来源（详情页「来源与核验」里显示：官网页面 +「日期 实读」+ 关键原文；论坛只当线索）
+        type: text
+      - name: source_en
+        label: "EN · Source line on the English page (official page + read date + key wording; forums are leads only)"
+        type: text
       - name: last_verified
         label: 最后核验 · 影响排序（超 90 天未核验降一档；重新核对过事实时改成当天，不填沿用上次）
         type: date
         default: ""
+      - name: verified
+        label: 已核验（勾上＝详情页、卡片与站内搜索显示「已核验」，不勾显示「待核验」；只能勾上，取消勾选不会把已核验的条目降级；新建条目核实后请勾上）
+        type: boolean
+        default: false
       - name: draft
         label: 草稿（打开就不上线）
+        type: boolean
+        default: false
+      - name: title_no_ended
+        label: 英文页不加「Ended」前缀（勾上＝已结束时英文标题不加「Ended · 」、英文描述不加「Ended. 」；中文页照旧）
         type: boolean
         default: false
       # 英文版：全部写齐才上线（英文页不能出现中文）；不会写就留空，交给 Hark 补
