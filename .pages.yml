@@ -94,6 +94,7 @@ content:
         options:
           placeholder: 搜索或选择条目
           values:
+            - { value: "cloudflare-security-audit-skill", label: "[全球]Cloudflare security-audit-skill：开源代码审计 Skil… · cloudflare-security-audit-skill" }
             - { value: "zoom-ai-launchpad", label: "[全球]Zoom AI Launchpad：最高$150,000额度，审批制 · zoom-ai-launchpad" }
             - { value: "ibm-powervs-2500-credits", label: "[全球]IBM PowerVS：$2,500额度90天，仅新客户要绑卡 · ibm-powervs-2500-credits" }
             - { value: "murf-startup-incubator", label: "[全球]Murf初创计划：$1,500 API额度，3个月 · murf-startup-incubator" }

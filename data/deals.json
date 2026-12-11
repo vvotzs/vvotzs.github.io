@@ -24324,6 +24324,55 @@
   "backlogged": false
  },
  {
+  "id": "cloudflare-security-audit-skill",
+  "title": "[全球]Cloudflare security-audit-skill：开源代码审计 Skill，全仓审计约 $15–$100 模型花费",
+  "brand": "security-audit-skill",
+  "domain": "github.com",
+  "category": "software",
+  "value": "免费（MIT 开源，模型花费自付）",
+  "value_num": 0,
+  "cost": "真正免费",
+  "highlight": "Cloudflare 官方开源代码审计 Skill（8.4 万星）：PR 审查、增量与全仓三档，默认不执行代码，全仓约 $15–$100 模型花费",
+  "regions": "[全球] 装进 OpenCode、Claude Code、Codex 或 Pi / oh-my-pi，在本地或 CI 审自己的仓库；模型按实际消耗付费",
+  "start": "",
+  "end": "",
+  "content": "security-audit-skill 是 Cloudflare 给编码代理写的代码审计 Skill：把仓库切成约 12 个文件一个单元，每个单元一个代理审，每条发现再过一遍独立二次复核，然后跑跨单元串联，最后产出 FINAL-REPORT.md、findings.json、SARIF 和 baseline。12 月 9 日的重构把默认流程做成静态审查——只读源码、不执行目标代码，把需要沙盒的复现挪进可选的六阶段模式。日常用法是 PR 上一个只读审查员、有 baseline 后跑只要变动单元的增量审计（约全仓 1/5 成本）、发版前跑全仓；它跟着你的代理跑在本地或 CI，只要 Node.js 18+、git 和一个前沿模型，官方文档没有把 Cloudflare 账号列为前置条件。报告是一组高可信线索而不是实锤，Cloudflare 自己的实测也说单次运行只相当于多轮总漏洞的一半，核心代码建议跑两遍。",
+  "conditions": "需要 Node.js 18+、git 和一个支持子代理的编码 Agent（OpenCode / Claude Code / Codex / Pi oh-my-pi）；自备前沿模型，审计按模型消耗计费——官方估算全仓约 $15–$100，README 实测 $17–$51；默认审计不执行目标代码，依赖部署配置或运行时状态的结论要在测试环境自己复核；报告列的是未修漏洞，别提交进公开仓库。",
+  "steps": [
+   "git clone https://github.com/cloudflare/security-audit-skill，把 skills/security-audit 拷进所用 Agent 的技能目录（要拷贝、不要软链）",
+   "在仓库里对 Agent 说 security audit this codebase，或先跑 node advise.cjs --repo <目录> 看步骤、代理数与费用估算",
+   "日常在 PR 上用 diff review；有 baseline 后用 --baseline --stale-only 跑增量；发版前跑全仓",
+   "重要代码再跑一遍，用 final-report.cjs --also 合并两次结果；报告与 baseline 留在私有环境"
+  ],
+  "url": "https://github.com/cloudflare/security-audit-skill",
+  "aff_url": "",
+  "affiliate": false,
+  "source_url": "https://github.com/cloudflare/security-audit-skill",
+  "source": "GitHub cloudflare/security-audit-skill（2026-12-11 实读：84,258 Stars、2026-06-18 建仓、HEAD b76cf16、MIT 许可、最近提交 2026-12-09；README 与 skills/security-audit/UNIT-REVIEW.md、SKILL.md 实读；官方博客 2026-12-09 发布重构版）",
+  "risk": "审计按模型消耗付费，价格随模型和仓库规模变，官方 $15–$100 是估算、README 实测 $17–$51，跑六阶段会花到数次全仓的钱且找到的已知漏洞更少；默认审计不执行代码，报告只是高可信线索，依赖线上配置或跨服务鉴权的问题必须自己验证；报告和 baseline 写明未修漏洞，进公开仓库等于公开攻击面；Codex 要用带 `--sandbox danger-full-access` 参数的 driver 启动，Pi / oh-my-pi 要用 DELEGATION.md 里的原生 reviewer；星数、模型价与实测表都会变，报预算前重读 README。",
+  "origin": "phone",
+  "last_verified": "2026-12-11",
+  "verified": true,
+  "kyc_level": "none",
+  "identity_requirement": "none",
+  "residency_requirement": "none",
+  "phone_requirement": "none",
+  "funding_requirement": "none",
+  "value_tier": "low",
+  "utility": 0,
+  "backlogged": false,
+  "platform_requirement": [
+   "desktop"
+  ],
+  "geo_restriction": [
+   "GLOBAL"
+  ],
+  "added": "2026-12-11",
+  "status": "active",
+  "added_at": "2026-12-11T13:00:35+08:00",
+  "dedup_key": "security|software|global|cloudflare-security-audit-skill"
+ },
+ {
   "id": "moss-live-1-1-free",
   "title": "[全球]MOSS-Live-1.1限时免费：实时语音/视频通话￥0、无截止日",
   "brand": "MOSS（模思智能）",

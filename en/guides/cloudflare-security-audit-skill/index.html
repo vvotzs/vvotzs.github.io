@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en" data-today="2026-12-11" data-consent-required="1">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.doubleclick.net https://*.g.doubleclick.net https://*.adtrafficquality.google https://www.googletagmanager.com https://*.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://*.googleadservices.com https://*.googletagservices.com https://adservice.google.com https://*.gstatic.com https://fundingchoicesmessages.google.com https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; media-src 'self'; connect-src 'self' https://script.google.com https://*.googleusercontent.com https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.doubleclick.net https://*.g.doubleclick.net https://*.adtrafficquality.google https://*.google.com https://www.googletagmanager.com https://*.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://*.googleadservices.com https://*.gstatic.com https://fundingchoicesmessages.google.com https://cloudflareinsights.com; frame-src 'self' https://*.googlesyndication.com https://*.doubleclick.net https://*.adtrafficquality.google https://*.google.com https://www.googletagmanager.com https://*.googleadservices.com https://*.googletagservices.com https://*.2mdn.net https://csp.withgoogle.com https://fundingchoicesmessages.google.com; worker-src 'self' blob:; manifest-src 'self'">
+<title>Cloudflare security-audit-skill (Dec 2026 Overhaul): Costs, PR Review &amp; Caveats</title>
+<meta name="description" content="Cloudflare&#x27;s security-audit-skill runs no code by default, costs $15-$100 in model spend per audit and returns leads, not proof. How to set up and read it.">
+<meta name="author" content="Deal Hunter">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#FAF4EC">
+<link rel="canonical" href="https://bricksub.com/en/guides/cloudflare-security-audit-skill/">
+<link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/guides/cloudflare-security-audit-skill/">
+<link rel="alternate" hreflang="en" href="https://bricksub.com/en/guides/cloudflare-security-audit-skill/">
+<link rel="alternate" hreflang="x-default" href="https://bricksub.com/en/guides/cloudflare-security-audit-skill/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="BrickSub">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta property="og:title" content="Cloudflare security-audit-skill (Dec 2026 Overhaul): Costs, PR Review &amp; Caveats">
+<meta property="og:description" content="Cloudflare&#x27;s security-audit-skill runs no code by default, costs $15-$100 in model spend per audit and returns leads, not proof. How to set up and read it.">
+<meta property="og:url" content="https://bricksub.com/en/guides/cloudflare-security-audit-skill/">
+<meta property="og:image" content="https://bricksub.com/assets/og/guides/cloudflare-security-audit-skill-en.jpg?v=06fdfd76">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:alt" content="Cloudflare security-audit-skill (Dec 2026 Overhaul): Costs, PR Review &amp; Caveats">
+<meta property="article:published_time" content="2026-12-11">
+<meta property="article:modified_time" content="2026-12-11">
+<meta property="article:section" content="Software &amp; Digital Services">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Cloudflare security-audit-skill (Dec 2026 Overhaul): Costs, PR Review &amp; Caveats">
+<meta name="twitter:description" content="Cloudflare&#x27;s security-audit-skill runs no code by default, costs $15-$100 in model spend per audit and returns leads, not proof. How to set up and read it.">
+<meta name="twitter:image" content="https://bricksub.com/assets/og/guides/cloudflare-security-audit-skill-en.jpg?v=06fdfd76">
+<meta name="twitter:image:alt" content="Cloudflare security-audit-skill (Dec 2026 Overhaul): Costs, PR Review &amp; Caveats">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="96x96" href="/assets/favicon-96.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/assets/css/style.min.css?v=cbcf5630">
+<link rel="stylesheet" href="/assets/css/detail.min.css?v=38b02c04">
+<link rel="stylesheet" href="/assets/css/consent.min.css?v=dd5e8cc3">
+<link rel="stylesheet" href="/assets/css/gd-toc.min.css?v=5a285e17">
+<script type="application/ld+json">
+[
+{
+"@context": "https://schema.org",
+"@type": "Article",
+"@id": "https://bricksub.com/en/guides/cloudflare-security-audit-skill/#article",
+"headline": "Cloudflare security-audit-skill (Dec 2026 Overhaul): Costs, PR Review \u0026 Caveats",
+"description": "Cloudflare's security-audit-skill runs no code by default, costs $15-$100 in model spend per audit and returns leads, not proof. How to set up and read it.",
+"inLanguage": "en",
+"datePublished": "2026-12-11",
+"dateModified": "2026-12-11",
+"author": {
+"@type": "Person",
+"name": "Rob",
+"url": "https://bricksub.com/en/about/"
+},
+"publisher": {
+"@type": "Organization",
+"name": "Deal Hunter",
+"url": "https://bricksub.com/",
+"logo": {
+"@type": "ImageObject",
+"url": "https://bricksub.com/assets/favicon-192.png"
+}
+},
+"image": [
+"https://bricksub.com/assets/og/guides/cloudflare-security-audit-skill-en.jpg"
+],
+"mainEntityOfPage": {
+"@type": "WebPage",
+"@id": "https://bricksub.com/en/guides/cloudflare-security-audit-skill/"
+},
+"isPartOf": {
+"@type": "WebSite",
+"@id": "https://bricksub.com/#website"
+},
+"articleSection": "Software \u0026 Digital Services",
+"about": {
+"@type": "Thing",
+"name": "Cloudflare security-audit-skill (Dec 2026 Overhaul): Costs, PR Review \u0026 Caveats"
+}
+},
+{
+"@context": "https://schema.org",
+"@type": "BreadcrumbList",
+"@id": "https://bricksub.com/en/guides/cloudflare-security-audit-skill/#breadcrumb",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "Home",
+"item": "https://bricksub.com/en/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Guides",
+"item": "https://bricksub.com/en/guides/"
+},
+{
+"@type": "ListItem",
+"position": 3,
+"name": "Cloudflare security-audit-skill (Dec 2026 Overhaul): Costs, PR Review \u0026 Caveats",
+"item": "https://bricksub.com/en/guides/cloudflare-security-audit-skill/"
+}
+]
+}
+]
+</script>
+<script>(function(){var m=/[?&]noga=([01])(?:&|$)/.exec(location.search),v=m?m[1]:"",n=false;try{if(v==="1")localStorage.setItem("noga","1");else if(v==="0")localStorage.removeItem("noga");n=v==="1"||localStorage.getItem("noga")==="1";}catch(e){n=v==="1";}if(n)window.__dhNoGA=1;document.documentElement.className+=" ga-js";})();(function(){var m=/[?&]addebug=([01])(?:&|$)/.exec(location.search),v=m?m[1]:"",d=false,e=0;try{if(v==="1"){e=Date.now()+864e5;localStorage.setItem("addebug",String(e));}else if(v==="0")localStorage.removeItem("addebug");e=parseInt(localStorage.getItem("addebug")||"",10)||0;if(e&&e<=Date.now()){e=0;localStorage.removeItem("addebug");}d=v==="1"||e>0;}catch(err){d=v==="1";e=d?Date.now()+864e5:0;}if(!d)return;if(window.__dhNoGA){try{console.info("[addebug] noga=1 优先：AdSense 已整页摘除，addebug 不生效");}catch(e){}return;}window.__dhAdDebug=1;document.documentElement.className+=" ga-debug";try{console.info("[addebug] 已开启（24 小时后自动失效，至 "+new Date(e).toLocaleString()+"；?addebug=0 立即关）：未填充 / 空盒保持可见（虚线框 + DEBUG 角标），事件输出到 console");}catch(x){}})();(function(){var m=/[?&]gah=(108|288|auto)(?:&|$)/.exec(location.search);if(!m)return;window.__dhGah=m[1];try{console.info("[gah] 正文格尺寸实验："+m[1]+"（只对当前页第一个广告格生效，去掉参数即还原）");}catch(e){}})();window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}window.__dhConsentDefault=true;gtag("consent","default",{ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied",analytics_storage:"denied",wait_for_update:500,region:["AT","BE","BG","HR","CY","CZ","DK","EE","FI","FR","DE","GR","HU","IE","IT","LV","LT","LU","MT","NL","PL","PT","RO","SK","SI","ES","SE","IS","LI","NO","GB","CH","GF","GP","MQ","RE","YT","AX","CA","TR","RU"]});gtag("consent","default",{ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied",analytics_storage:"granted",wait_for_update:500,region:["CN","SG","IN","BR"]});gtag("consent","default",{ad_storage:"granted",ad_user_data:"granted",ad_personalization:"granted",analytics_storage:"granted",wait_for_update:500});</script>
+<script>if(!window.__dhNoGA){var s=document.createElement("script");s.async=true;s.src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6092071115962598";s.crossOrigin="anonymous";s.onerror=function(){window.__dhGaFailed=1;try{document.dispatchEvent(new Event("dh:ga-failed"));}catch(e){}};s.onload=function(){window.__dhGaLoaded=1;window.__dhGaLoadedAt=Date.now();try{document.dispatchEvent(new Event("dh:ga-loaded"));}catch(e){}};document.head.appendChild(s);}</script>
+<script>if(!window.__dhNoGA){var fcs=document.createElement("script");fcs.async=true;fcs.src="https://fundingchoicesmessages.google.com/i/pub-6092071115962598?ers=1";document.head.appendChild(fcs);}</script>
+<script>if(!window.__dhNoGA){(function() {function signalGooglefcPresent() {if (!window.frames['googlefcPresent']) {if (document.body) {const iframe = document.createElement('iframe'); iframe.style = 'width: 0; height: 0; border: none; z-index: -1000; left: -1000px; top: -1000px;'; iframe.style.display = 'none'; iframe.name = 'googlefcPresent'; document.body.appendChild(iframe);} else {setTimeout(signalGooglefcPresent, 0);}}}signalGooglefcPresent();})();}</script>
+<script>if(!window.__dhNoGA){var b=document.createElement("script");b.defer=true;b.src="https://static.cloudflareinsights.com/beacon.min.js";b.setAttribute("data-cf-beacon",'{"token": "f0bf781ae01a42b3b256774125d28cb2"}');document.head.appendChild(b);}</script>
+</head>
+<body class="dp cat gd">
+<svg class="sprite" style="display:none" aria-hidden="true" focusable="false"><symbol id="i-archive" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.3 21 10.5H3L12 3.3Z" fill="currentColor" fill-opacity=".38"/><path d="M5.1 10.5h13.8v9.2a1.5 1.5 0 0 1-1.5 1.5H6.6a1.5 1.5 0 0 1-1.5-1.5v-9.2Z" fill="currentColor" fill-opacity=".12"/><path d="M16.2 6.2h2.3v4.3"/><rect x="10.6" y="15.2" width="2.8" height="6" rx=".9" fill="currentColor" fill-opacity=".55" stroke="none"/></symbol><symbol id="i-chevron" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m2.5 4.5 3.5 3.5 3.5-3.5"/></symbol><symbol id="i-info" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="6.3"/><path d="M8 7.3v4.1"/><path d="M8 4.8v.1"/></symbol><symbol id="i-warn" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2.6 14.2 13H1.8L8 2.6Z"/><path d="M8 6.6v3.1M8 11.6v.1"/></symbol><symbol id="i-esim" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7.3 3.3h6.15l4.35 4.35v12.1a2 2 0 0 1-2 2H7.3a2 2 0 0 1-2-2V5.3a2 2 0 0 1 2-2Z" fill="currentColor" fill-opacity=".14"/><rect x="8.15" y="11.5" width="6.5" height="5.5" rx="1.3" fill="currentColor" fill-opacity=".3" stroke="none"/><path d="M9.4 8.8h2.1"/></symbol><symbol id="i-bank" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5.2" width="19" height="13.6" rx="3.3" fill="currentColor" fill-opacity=".14"/><path d="M2.5 9.5h19" stroke-width="2.2"/><rect x="5.3" y="12.3" width="4.7" height="3.5" rx="1.1" fill="currentColor" fill-opacity=".34" stroke="none"/><path d="M12.6 14h5.6"/></symbol><symbol id="i-send" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 3.5 3.6 10.6c-.9.4-.9 1.6 0 1.9l5.5 2 2 5.5c.4.9 1.6.9 1.9 0l7.1-17.2c.3-.8-.5-1.6-1.3-1.3Z" fill="#FDBA74"/><path d="M9.1 14.5 20.3 4.1" stroke="#FFFFFF" stroke-opacity=".85"/><path d="M11.2 13.9l-2.1 4.6" stroke="#C2410C" stroke-opacity=".55"/></symbol><symbol id="i-ai" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4.7" y="4.7" width="14.6" height="14.6" rx="4.3" fill="currentColor" fill-opacity=".12"/><rect x="4.7" y="4.7" width="14.6" height="14.6" rx="4.3"/><path d="M12 8.35c.5 2.05 1.25 2.8 3.3 3.3-2.05.5-2.8 1.25-3.3 3.3-.5-2.05-1.25-2.8-3.3-3.3 2.05-.5 2.8-1.25 3.3-3.3Z" fill="currentColor" fill-opacity=".5" stroke="none"/><path d="M9.15 2.8v1.9M12 2.8v1.9M14.85 2.8v1.9M9.15 19.3v1.9M12 19.3v1.9M14.85 19.3v1.9" stroke-width="1.5"/><path d="M2.8 9.15h1.9M2.8 12h1.9M2.8 14.85h1.9M19.3 9.15h1.9M19.3 12h1.9M19.3 14.85h1.9" stroke-width="1.5"/></symbol><symbol id="i-rocket" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.8c2.9 2.3 4.5 5.6 4.5 9.1 0 2-.55 3.85-1.6 5.3H9.1c-1.05-1.45-1.6-3.3-1.6-5.3 0-3.5 1.6-6.8 4.5-9.1Z" fill="currentColor" fill-opacity=".16"/><circle cx="12" cy="10.1" r="1.85" fill="currentColor" fill-opacity=".34" stroke="none"/><path d="M9.1 17.2 6.7 19.7c.1-1.8.55-3.15 1.4-4.15"/><path d="M14.9 17.2l2.4 2.5c-.1-1.8-.55-3.15-1.4-4.15"/><path d="M12 20.6c-.85 0-1.5-.7-1.5-1.6h3c0 .9-.65 1.6-1.5 1.6Z" fill="currentColor" fill-opacity=".32" stroke="none"/></symbol><symbol id="i-cloud" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7.4 17.9h9.2a3.5 3.5 0 0 0 .35-6.98A5.35 5.35 0 0 0 7.1 10.25 3.85 3.85 0 0 0 7.4 17.9Z" fill="currentColor" fill-opacity=".16"/></symbol><symbol id="i-software" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.4" y="3.4" width="7.4" height="7.4" rx="2.1" fill="currentColor" fill-opacity=".32" stroke="none"/><rect x="13.2" y="3.4" width="7.4" height="7.4" rx="2.1"/><rect x="3.4" y="13.2" width="7.4" height="7.4" rx="2.1"/><rect x="13.2" y="13.2" width="7.4" height="7.4" rx="2.1" fill="currentColor" fill-opacity=".32" stroke="none"/></symbol><symbol id="i-crypto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.7" fill="currentColor" fill-opacity=".16"/><path d="M10.2 7.7v8.6" stroke-width="1.9"/><path d="M10.2 7.9h3a2 2 0 0 1 0 4h-3" stroke-width="1.8"/><path d="M10.2 11.9h3.3a2.05 2.05 0 0 1 0 4.1h-3.3" stroke-width="1.8"/><path d="M11.4 6.4v1.3M11.4 16.3v1.3" stroke-width="1.6"/></symbol><symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.4" cy="10.4" r="6.7" fill="#F38020" fill-opacity=".18"/><circle cx="10.4" cy="10.4" r="6.7"/><path d="m15.4 15.4 4.7 4.7" stroke-width="2.1"/></symbol></svg>
+<header class="topbar">
+<div class="shell topbar-in">
+<a class="brand" href="/en/" aria-label="Deal Hunter home">
+<img class="brand-mark" src="/assets/favicon-96.png" alt=""
+width="30" height="30" decoding="async">
+<span class="brand-text">
+<span class="brand-name">Deal Hunter</span>
+<span class="brand-sub">Global deals · verified daily</span>
+</span>
+</a>
+</div>
+<div class="top-right"><a class="top-tg" href="https://t.me/+aAqP0DbW_YMxMmNh" target="_blank" rel="noopener noreferrer" aria-label="Join the Telegram group" title="Join the Telegram group"><svg class="top-tg-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><defs><linearGradient id="top-tg-g" x1="12" y1="0" x2="12" y2="24" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#2AABEE"/><stop offset="1" stop-color="#229ED9"/></linearGradient></defs><circle cx="12" cy="12" r="12" fill="url(#top-tg-g)"/><path fill="#FFFFFF" d="M16.906 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg></a><button class="search-btn top-search" id="gf-open" type="button" aria-haspopup="dialog" aria-label="Find in this guide"><span class="sb-q"><svg class="i" aria-hidden="true"><use href="#i-search"/></svg><span class="sb-text">Find in this guide</span></span><kbd>⌘K</kbd></button><a class="top-guides" href="/en/guides/" aria-label="Open the guides: all evergreen playbooks" title="Open the guides: all evergreen playbooks"><svg class="top-guides-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.1 3.4h8.1l4.1 4.1v13.1H6.1z" fill="#FFFFFF" stroke="#F38020" stroke-width="1.9" stroke-linejoin="round"/><path d="M14.2 3.4v4.1h4.1" fill="#FDE4D0" stroke="#F38020" stroke-width="1.9" stroke-linejoin="round"/><path d="M9.1 12.6h6.1M9.1 16.3h4.2" stroke="#F38020" stroke-width="1.9" stroke-linecap="round"/></svg><span class="top-guides-t">Guides</span><span class="top-guides-s">Guides</span></a></div>
+</header>
+<a class="lang-switch dp-lang" id="lang-switch" href="/guides/cloudflare-security-audit-skill/" hreflang="zh-CN" aria-label="Read this guide in Chinese"><span lang="zh-CN">中文</span></a><a class="to-top" href="#top" aria-label="Back to top"><svg class="i" aria-hidden="true"><use href="#i-rocket"/></svg></a><script>!function(){var t=document.querySelectorAll('.to-top');var f=function(){var c=scrollY;t.forEach(function(x){x.classList.toggle('is-on',c>innerHeight*.8)})};addEventListener('scroll',f,{passive:true});f()}()</script>
+<main id="top">
+<div class="shell dp-wrap">
+<nav class="dp-crumbs" aria-label="Breadcrumb">
+<a href="/en/">Home</a>
+<span class="dp-sep" aria-hidden="true">/</span>
+<a href="/en/guides/">Guides</a>
+<span class="dp-sep" aria-hidden="true">/</span>
+<span class="dp-cur">Cloudflare security-audit-skill (Dec 2026)</span>
+</nav>
+<header class="gd-head">
+<h1 class="gd-h1">Cloudflare security-audit-skill (Dec 2026 Overhaul): Costs, PR Review &amp; Caveats</h1>
+<p class="gd-meta gd-meta-1"><time class="gd-meta-d" datetime="2026-12-11">Dec 11, 2026</time><span class="gd-dot" aria-hidden="true">·</span><span class="gd-meta-k">Software</span><span class="gd-dot" aria-hidden="true">·</span><span class="gd-meta-a">Author:Rob</span></p>
+<p class="gd-lead">Cloudflare open-sourced security-audit-skill in June 2026 and it now carries 84,000-odd stars; on 9 December 2026 it shipped a rewrite (Cloudflare blog / GitHub repository) that makes the default path a layered review which runs no code, with the six-phase mode kept as a deep option. It audits your own application repository, not a third-party skill you downloaded; checking whether a skill is malicious is the job of tools such as SkillSpector.</p>
+</header>
+<details class="gd-toc has-x" id="gd-toc"><summary class="gd-toc-k"><span>Contents</span><span class="gd-toc-n gd-toc-nd">9 sections</span><span class="gd-toc-n gd-toc-nm">5 sections</span></summary><nav aria-label="On this page"><ol><li><a href="#sec-answer">The short answer: leads, not proof</a></li><li><a href="#sec-s2">Step 1: three things to have before installing</a></li><li><a href="#sec-s3">Step 2: choosing between the three cost tiers</a></li><li><a href="#sec-s4">Step 3: reading the verdicts in the report</a></li><li><a href="#sec-s5">Step 4: why one pass is not enough</a></li><li class="gd-toc-x"><a href="#sec-faq">FAQ</a></li><li class="gd-toc-x"><a href="#sec-caution">Caveats and open questions</a></li><li class="gd-toc-x"><a href="#sec-sources">Sources</a></li><li class="gd-toc-x"><a href="#sec-related">Related on this site</a></li></ol></nav></details><script>(function(){var d=document.getElementById('gd-toc');if(!d)return;if(window.matchMedia&&matchMedia('(min-width: 769px)').matches)d.open=true;var gs=d.querySelectorAll('.gd-toc-g');function sub(g){return g.getElementsByTagName('ol')[0];}function set(g,o){var s=sub(g),a=g.getElementsByTagName('a')[0];if(!s||!a)return;s.hidden=!o;a.setAttribute('aria-expanded',o?'true':'false');}function all(o){for(var i=0;i<gs.length;i++)set(gs[i],o);}d.className+=' is-js';for(var i=0;i<gs.length;i++){var a=gs[i].getElementsByTagName('a')[0],s=sub(gs[i]);set(gs[i],false);if(a){a.setAttribute('role','button');if(s&&s.id)a.setAttribute('aria-controls',s.id);}}d.addEventListener('click',function(ev){var t=ev.target;if(!t||!t.closest)return;if(t.closest('.gd-toc-sub'))return;if(t.closest('.gd-toc-g')&&t.closest('.gd-toc-r')){ev.preventDefault();var g=t.closest('.gd-toc-g'),s=sub(g);set(g,!!(s&&s.hidden));return;}if(t.closest('.gd-toc-nm')&&d.open){var any=false;for(var j=0;j<gs.length;j++){var s2=sub(gs[j]);if(s2&&!s2.hidden)any=true;}all(!any);ev.preventDefault();}},false);var h=location.hash?location.hash.slice(1):'';if(h){var a2=null;try{a2=d.querySelector('a[href="#'+h+'"]');}catch(e){}var p=a2&&a2.closest?a2.closest('.gd-toc-g'):null;if(p){d.open=true;set(p,true);}}})();</script>
+<section class="gd-sec" id="sec-answer"><h2 class="gd-h2">The short answer: leads, not proof</h2><dl class="gd-answers"><div class="gd-ans"><dt>What it does</dt><dd>turns your coding agent into a code auditor that reads the repository, finds defects and suggests fixes; the default audit runs none of your code. See Step 1.</dd></div><div class="gd-ans"><dt>What it costs</dt><dd>the official estimate is about $15-$100 in model spend per full audit, with measured samples of $17-$51; the incremental run costs about a fifth of a full one. See Step 2.</dd></div><div class="gd-ans"><dt>How to read the report</dt><dd>confirmed, unclear and not checked are the second check&#x27;s verdicts, and conditional marks a finding that carries Holds if: ...; the default audit never produces needs_validation. See Step 3.</dd></div><div class="gd-ans"><dt>Why one run is not enough</dt><dd>Cloudflare measured a single run at roughly half of what repeated runs find in total, so important code gets two runs. See Step 4.</dd></div></dl></section><section class="gd-sec" id="sec-s2"><h2 class="gd-h2">Step 1: three things to have before installing</h2><p class="gd-p">Install by copying the repository&#x27;s skills/security-audit into your agent&#x27;s skills directory, or by handing the README to the agent and asking it to install; the documentation does not list a Cloudflare service signup as a prerequisite, and the scripts pull in nothing beyond Node and git.</p><ul class="gd-points"><li><b>Runtime</b>Node.js 18 or later and git; the scripts have no other dependencies.</li><li><b>Coding agent</b>one with sub-agents, namely OpenCode, Claude Code, Codex or Pi / oh-my-pi. Copy the skill into ~/.config/opencode/skills/, ~/.claude/skills/, ~/.codex/skills/ or ~/.omp/agent/skills/; copy it with links resolved rather than symlinking, because a skill that changes mid-audit mixes two versions.</li><li><b>Model</b>no special security model is needed, just a frontier model you already pay for. Use the same model and reasoning effort for the driver and every agent; medium keeps the cost down and high goes deeper.</li><li><b>Accounts</b>the documentation lists no Cloudflare account, Workers subscription or API token as a prerequisite, only Node, git and a strong model.</li></ul></section><section class="gd-sec" id="sec-s3"><h2 class="gd-h2">Step 2: choosing between the three cost tiers</h2><p class="gd-p">The rewrite made daily work cheap by default and left the expensive reproduction mode as an option. The blog frames day-to-day use as three tiers, and the README&#x27;s measured numbers are the ones to budget with.</p><ul class="gd-points"><li><b>Diff review</b>one read-only reviewer per merge request, reading only the change; it reports defects the change introduces and never blocks a merge on its own. Output is a comment, SARIF or a Code Quality report.</li><li><b>Incremental audit</b>the unit review run with --baseline and --stale-only, so it re-reads only units whose files changed and carries the other findings over. On Cloudflare&#x27;s runs that was about 13% of the units and 16-20% of the tokens of a full audit, which the blog rounds to about a fifth of the cost.</li><li><b>Full audit</b>every unit, then an independent second check, then the cross-unit pass and whichever later passes advise.cjs lists. This is the default before a release or after a large feature.</li><li><b>Six-phase audit</b>the retained deep mode, documented at 120-150 agents and 6-9 hours, for reproducing findings when the code can actually run; the blog tells anyone who used the old workflow to ask for a &quot;six-phase audit&quot;.</li></ul><p class="gd-p">Budget from the measured table rather than the headline range: a 47-unit service took about $17 and 1-1.7 h, a 65-unit one about $20 and 2 h, a 56-unit one heavy in session and token code about $31 and 2.6 h, and a 183-unit framework 225 agents and about $51 in 2.5 h, all at effort medium. The blog&#x27;s own benchmark ran $190 across 10 repositories, about $19 each.</p></section><section class="gd-sec" id="sec-s4"><h2 class="gd-h2">Step 3: reading the verdicts in the report</h2><p class="gd-p">Every finding is one model&#x27;s claim from reading source, checked by a second model that did not find it; the report tells you which of those checks happened, and that distinction is what separates a lead from proof.</p><ul class="gd-points"><li><b>confirmed</b>the second check reproduced the path and the impact is bounded; this is the set worth scheduling a fix for.</li><li><b>unclear</b>the second check could not settle it, so the report marks it and you treat it as a lead.</li><li><b>conditional</b>the finding depends on one fact outside the repository and carries Holds if: ...; its severity is the one it has when that fact favours an attacker.</li><li><b>not checked</b>a finding the second check never reached; the final report lists these separately so you can see the gap.</li><li><b>needs_validation</b>the six-phase verdict for a lead with an exact unresolved fact and no severity, where a lead stays when no sandbox was available; the default audit does not use this word.</li><li><b>Refuted and not security</b>findings the second check disproved or found to have no security effect, listed with the reason so you can check the checker.</li></ul></section><section class="gd-sec" id="sec-s5"><h2 class="gd-h2">Step 4: why one pass is not enough</h2><p class="gd-p">A clean first pass is a baseline, not a clean bill of health. The README is unusually direct about both the coverage gap and the noise, and the tool prints its own price before it starts.</p><ul class="gd-points"><li><b>One run finds about half</b>the README&#x27;s design principles say that in their test runs a single run found roughly half of the vulnerabilities that repeated runs found in total.</li><li><b>How to close the gap</b>for important code run the audit twice and merge with final-report.cjs --also, or add a second unit pass on the third of units ranked by advise.cjs --second-pass, which is cheaper than a second full audit.</li><li><b>Noise is concentrated in the middle</b>in Cloudflare&#x27;s measurements most high findings were real and about half of the medium and low ones were noise or overstated, so triage by severity instead of trusting the count.</li><li><b>See the estimate first</b>advise.cjs --repo &lt;dir&gt; prints the steps, the agents, the time and the cost for that repository, which is the number to approve before an audit runs.</li></ul></section><section class="gd-sec" id="sec-faq"><h2 class="gd-h2">FAQ</h2><dl class="gd-answers"><div class="gd-ans"><dt>Do I need a Cloudflare account or a paid plan?</dt><dd>The documentation does not list a Cloudflare account or paid plan as a prerequisite. It asks for Node.js 18 or later, git and an agent with sub-agents, plus a model you already have; the repository is MIT-licensed and the scripts have no dependencies.</dd></div><div class="gd-ans"><dt>What does one full audit cost and how long does it take?</dt><dd>The blog estimates about $15-$100 in model spend for a typical service; the README&#x27;s measured medium repositories came in at $17-$51 and 1-2.5 hours at effort medium, and small ones at 20-40 minutes.</dd></div><div class="gd-ans"><dt>Is this a replacement for a penetration test?</dt><dd>Not on its own. The default audit executes no code, so anything that depends on deployment settings, runtime state or another service stays a lead that you confirm in staging.</dd></div><div class="gd-ans"><dt>How is it different from SkillSpector?</dt><dd>SkillSpector, NVIDIA&#x27;s scanner, inspects an agent skill for poisoning and prompt injection before you install it; security-audit-skill audits your application code for defects, so the two look at different layers.</dd></div><div class="gd-ans"><dt>Which agents does it support?</dt><dd>OpenCode, Claude Code, Codex and Pi / oh-my-pi, each with its own skills directory; Codex needs a driver started with --sandbox danger-full-access.</dd></div></dl></section><section class="gd-sec" id="sec-caution"><h2 class="gd-h2">Caveats and open questions</h2><ul class="gd-points"><li><b>The report is a list of unfixed defects</b>keep it and the baseline out of public repositories, because they name holes that nobody has patched yet.</li><li><b>Six-phase is not the budget option</b>the README says it cost several times a full audit and found fewer of the known defects, and without execution most of its results stay needs_validation; the 120-150 agents and 6-9 hours are the current README&#x27;s and SKILL.md&#x27;s figures, not what the pre-rewrite README said.</li><li><b>The sandbox requirement is real</b>six-phase reproduction needs an OS-enforced sandbox with networking off, an allowlisted environment and resource limits; without it the workflow refuses to execute and keeps leads as needs_validation.</li><li><b>Two setup traps</b>the Codex row of the README&#x27;s harness table asks for a driver with --sandbox danger-full-access, and for Pi / oh-my-pi the README suggests the native OMP reviewers in DELEGATION.md instead of starting reviewers with the OpenCode harness.</li><li><b>Numbers move</b>the star count, model prices and the measured cost table all change, so re-read the README before quoting a budget to a team.</li></ul></section><aside class="gd-sp-box ga-slot" aria-label="Ads"><span class="ga-tag">Advertisements</span><div class="ga-box" data-ga-client="ca-pub-6092071115962598" data-ga-slot="4414926028"></div><script>window.__dhGa=window.__dhGa||function(s){if(!s)return;if(window.__dhNoGA){s.parentNode&&s.parentNode.removeChild(s);return;}/* ?addebug=1（2026-12-09）：关键事件与报错打 console，前缀 [addebug]；开关关着时是空函数 */var g=window.__dhAdDebug?function(){try{console.log.apply(console,["[addebug]"].concat([].slice.call(arguments)));}catch(e){}}:function(){};var b=s.querySelector(".ga-box")||s,o=0;/* 2026-12-09 ?gah 尺寸实验：只作用在当前页第一个 .ga-slot（详情页/指南正文页只有一格）。   Hark 上线前评审：首页的格子进 [data-track] 重建范围且 .track 有 overflow-x:clip，auto 档全屏宽展开   会被裁掉左右各约 8/34px（裁素材＝政策风险），所以实验把首页排除，只在详情页 / 指南页 / 分类页跑。 */var exp=(window.__dhGah&&(!window.matchMedia||window.matchMedia("(max-width: 768px)").matches)&&!s.closest("[data-track]")&&document.querySelector(".ga-slot")===s)?window.__dhGah:null;if(exp){s.setAttribute("data-gah",exp);if(exp==="auto"){s.style.setProperty("height","auto","important");s.style.setProperty("overflow","visible","important");if(b!==s){b.style.setProperty("height","auto","important");b.style.setProperty("min-height","100px","important");b.style.setProperty("overflow","visible","important");}}else{var gh=parseInt(exp,10)||108;s.style.setProperty("height",gh+"px","important");if(b!==s)b.style.setProperty("height",gh+"px","important");}g("gah="+exp+" 已应用（格子 "+s.offsetWidth+"x"+s.offsetHeight+"）");}var f=function(){if(o||!s.isConnected)return;o=1;if(b.querySelector("ins.adsbygoogle"))return;var sl=b.getAttribute("data-ga-slot")||"-";var i=document.createElement("ins");i.className="adsbygoogle";i.style.display="block";if(b.getAttribute("data-ga-client"))i.setAttribute("data-ad-client",b.getAttribute("data-ga-client"));if(b.getAttribute("data-ga-slot"))i.setAttribute("data-ad-slot",b.getAttribute("data-ga-slot"));/* gah=auto：真正响应式请求（auto + 全宽），让 Google 自己挑尺寸；108/288 不给 format，按格子像素尺寸要。 */if(exp==="auto"){i.setAttribute("data-ad-format","auto");i.setAttribute("data-full-width-responsive","true");}try{b.appendChild(i);}catch(e){g("injectAd 失败：ins 挂不上",e&&e.message||e);return;}g("injectAd：建 ins slot="+sl);var t=0,cap=0,w8=0;var dead=function(why){if(!i.isConnected||i.getAttribute("data-ad-status")||s.classList.contains("is-ga-dead"))return;if(window.__dhAdDebug){g("不收起（addebug 常显）："+why);return;}s.classList.add("is-ga-dead");g("收起 is-ga-dead："+why);};/* 拦截插件 / loader 没起来：12 秒还没有 data-ad-status 就把格子收起，别留空盒。   12 秒（原 5 秒）是评审终审口径：慢网络 / 排队时 5 秒内没回状态就收起，随后填进来就是「有展示、不可见」；   loader onerror 已经明确没加载成，才立即收。 *//* 2026-12-09 Hark 评审建议②：到点时 loader 还在加载（既未 onload 也未 onerror）就先不收，   onload 之后重新给 8 秒；这样慢加载的 loader 处理队列时格子还看得见，不会「收起了就永不再填充」。   60 秒硬顶只兜「loader 挂死不回调」的极端情况（否则永久空盒），迟到的 filled 仍会撤掉 is-ga-dead。 */var go=function(why){if(!i.isConnected||i.getAttribute("data-ad-status")||s.classList.contains("is-ga-dead"))return;if(window.__dhGaFailed){dead("loader onerror");return;}if(!window.__dhGaLoaded){if(w8)return;w8=1;var re=function(){if(!w8)return;w8=0;clearTimeout(t);clearTimeout(cap);t=setTimeout(function(){go("onload 后 8s 无 data-ad-status");},8000);};if(document.addEventListener){document.addEventListener("dh:ga-loaded",re);document.addEventListener("dh:ga-failed",function(){if(!w8)return;w8=0;clearTimeout(t);clearTimeout(cap);dead("loader onerror");});}cap=setTimeout(function(){if(!w8)return;w8=0;clearTimeout(t);dead("60s loader 仍未完成");},60000);return;}var sn=Date.now()-(window.__dhGaLoadedAt||0);if(sn<8000){clearTimeout(t);t=setTimeout(function(){go("onload 后 8s 无 data-ad-status");},8000-sn);return;}dead(why);};t=setTimeout(function(){go("12s 无 data-ad-status");},12000);if(window.__dhGaFailed){clearTimeout(t);dead("loader onerror");}else if(document.addEventListener){document.addEventListener("dh:ga-failed",function(){clearTimeout(t);dead("loader onerror");});}try{(window.adsbygoogle=window.adsbygoogle||[]).push({element:i});g("push slot="+sl);}catch(e){g("push 报错",e&&e.message||e);}/* filled / unfilled 由 AdSense 写在 ins 的 data-ad-status 上，只能监听属性变化；   迟到的填充撤掉 is-ga-dead，不让「有展示、不可见」发生。 */if(window.MutationObserver){var mo=new MutationObserver(function(){var st=i.getAttribute("data-ad-status");if(!st)return;clearTimeout(t);if(st==="filled")s.classList.remove("is-ga-dead");/* unfilled 直接给格子打 .is-ga-dead：不单靠 CSS :has(ins[data-ad-status=unfilled])——   auto/fwr 这个大尺寸请求下，AdSense 报 unfilled 之后可能把 ins 换掉/抽走，:has 就不再命中，   格子会重新露出来（真机 22:52 实测：390×390 大空盒加舌头不收）。打类不依赖 ins 还在不在。 *//* 2026-12-10 夜审 P1：AdSense 还会报 unfill-optimized（未填充、被折叠优化），   与 unfilled 同义，两种都要收（线上实测 ins 高 100、格子 108 不收）。 */var uf=st.indexOf("unfill")===0;if(uf){s.classList.add("is-ga-dead");g(st+" → is-ga-dead（整格收起）");}var r=i.getBoundingClientRect();g(st+" "+Math.round(r.width)+"x"+Math.round(r.height));/* 2026-12-09 真机反馈：有格子报 filled 但里面什么都没有（只剩「Advertisements」舌头 + 一块空地）。   filled 之后再给 6 秒看素材：没有 iframe 或 iframe 高 < 40，就当空填充把整格收起（舌头跟着格子一起走）。 */if(st==="filled")setTimeout(function(){try{if(!i.isConnected)return;if(!s.getClientRects().length)return;/* 被隐藏（搜索/筛选/模板）时 rect 为 0，不判空填充 */var fr=i.querySelector("iframe"),hh=fr?fr.getBoundingClientRect().height:0;if(!fr||hh<40){s.classList.add("is-ga-dead");g("空填充：filled 但素材高 "+(fr?Math.round(hh)+"px":"无 iframe")+"，整格收起");}}catch(e){}},6000);if(st==="filled")mo.disconnect();});mo.observe(i,{attributes:true,attributeFilter:["data-ad-status"]});}};if(!("IntersectionObserver"in window)){f();return;}var w=new IntersectionObserver(function(es){es.forEach(function(x){if(!x.isIntersecting||x.boundingClientRect.width<=0)return;/* 首页广告格在排进 .page 之前不 push（首排会搬一次，搬完由 buildTrack 再调） */if(s.closest("[data-track]")&&!s.closest(".page"))return;w.disconnect();f();});},{rootMargin:"200px"});w.observe(s);};(function(){var s=document.currentScript&&document.currentScript.closest(".ga-slot");if(s&&window.__dhGa)window.__dhGa(s);})();</script></aside><section class="gd-sec gd-appx" id="sec-sources"><h2 class="gd-h2">Sources</h2><ul class="gd-links gd-refs"><li><a class="gd-link-t" href="https://blog.cloudflare.com/new-security-audit-skill/" target="_blank" rel="noopener noreferrer">Cloudflare blog: Open-sourcing the new security-audit skill</a><span class="gd-link-d">the 9 December 2026 release, the $15-$100 estimate, the $190 across 10 repositories benchmark, the three-tier daily use and the six-phase pointer for users of the old workflow.</span></li><li><a class="gd-link-t" href="https://github.com/cloudflare/security-audit-skill/blob/main/README.md" target="_blank" rel="noopener noreferrer">Repository README</a><span class="gd-link-d">the install table and skills directories, the measured cost table, the six-phase row at 120-150 agents and 6-9 h, the one-run coverage note, `advise.cjs --repo` and the output file list.</span></li><li><a class="gd-link-t" href="https://github.com/cloudflare/security-audit-skill/blob/main/skills/security-audit/UNIT-REVIEW.md" target="_blank" rel="noopener noreferrer">UNIT-REVIEW.md</a><span class="gd-link-d">the default audit steps, the second check&#x27;s verdicts of confirmed, unclear or not checked, and the conditional marker.</span></li><li><a class="gd-link-t" href="https://github.com/cloudflare/security-audit-skill/blob/main/skills/security-audit/SKILL.md" target="_blank" rel="noopener noreferrer">SKILL.md</a><span class="gd-link-d">the six-phase row and the incremental run of the unit review with `--baseline` and `--stale-only`.</span></li><li><a class="gd-link-t" href="https://github.com/NVIDIA/SkillSpector" target="_blank" rel="noopener noreferrer">NVIDIA SkillSpector</a><span class="gd-link-d">the skill scanner this article only uses to draw the boundary.</span></li></ul><p class="gd-src-note">The blog post, the repository README and skills/security-audit/UNIT-REVIEW.md and SKILL.md were read on 11 December 2026 at HEAD b76cf16; 84,258 stars is the GitHub API reading of the same day; costs come from the blog&#x27;s estimate and the README&#x27;s measured table and shift with model prices.</p></section><section class="gd-sec gd-appx" id="sec-related"><h2 class="gd-h2">Related on this site</h2><ul class="gd-links gd-cards"><li><a class="gd-link-card is-key" href="/en/d/cloudflare-security-audit-skill/"><span class="gd-link-b"><span class="gd-link-k">Deal</span><span class="gd-link-t">[Global]Cloudflare security-audit-skill: an open-source code auditor for your own repo</span></span><svg class="i gd-link-i" aria-hidden="true"><use href="#i-chevron"/></svg></a></li></ul></section>
+<div class="gd-end">
+<nav class="gd-cta" aria-label="Category contents">
+<a class="gd-cta-main" href="/en/category/software/">All Software deals<span class="cta-arr" aria-hidden="true">→</span></a>
+</nav>
+</div>
+</div>
+</main>
+<footer>
+<div class="shell foot-line">
+<span class="foot-brand">Deal Hunter © 2026</span>
+<span class="foot-legal" aria-label="Site information pages"><a href="/en/about/">About</a><span class="foot-legal-sep" aria-hidden="true">·</span><a href="/en/privacy/">Privacy</a><span class="foot-legal-sep" aria-hidden="true">·</span><a href="/en/disclosure/">Disclosure</a><span class="foot-legal-sep" aria-hidden="true">·</span><button class="foot-cookie" type="button" data-consent-open aria-label="Open Cookie Settings to manage analytics and ads consent">Cookie Settings</button><span class="foot-legal-sep" aria-hidden="true">·</span><a href="/en/links/">Links</a></span>
+<span class="foot-icp"><a href="https://icp.gov.moe/?keyword=20260970" target="_blank" rel="noopener noreferrer">萌ICP备20260970号</a></span>
+</div>
+</footer>
+<script>window.__favFallback=function(i){i.style.display='none';var f=i.nextElementSibling;if(f&&f.classList.contains('fav-fallback'))f.style.display='grid';};</script>
+<script src="/assets/js/consent.min.js?v=e7c554f9" defer></script>
+<div class="gf-bar" id="gf-bar" role="search" hidden>
+<div class="shell gf-in">
+<div class="input-wrap"><svg class="i" aria-hidden="true"><use href="#i-search"/></svg><input id="gf-q" type="search" placeholder="Find in this guide" aria-label="Find in this guide" autocomplete="off" spellcheck="false" enterkeyhint="next"></div>
+<span class="gf-n" id="gf-n" aria-live="polite">0/0</span>
+<button class="gf-b" type="button" id="gf-prev" aria-label="Previous"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg></button>
+<button class="gf-b" type="button" id="gf-next" aria-label="Next"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+<button class="gf-b gf-x" type="button" id="gf-close" aria-label="Close">✕</button>
+</div>
+</div>
+<script>
+(function(){
+var bar=document.getElementById('gf-bar'),q=document.getElementById('gf-q'),out=document.getElementById('gf-n'),
+root=document.querySelector('main'),hits=[],cur=-1,tm=null;
+function clear(){
+hits.forEach(function(m){var p=m.parentNode;if(!p)return;p.replaceChild(document.createTextNode(m.textContent),m);p.normalize();});
+hits=[];cur=-1;out.textContent='0/0';
+}
+function run(){
+clear();var w=q.value.trim().toLowerCase();if(!w)return;
+var tw=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:function(n){
+var p=n.parentNode;if(!p||/^(SCRIPT|STYLE|NOSCRIPT|TEXTAREA|INPUT)$/.test(p.nodeName))return 2;
+return n.nodeValue.toLowerCase().indexOf(w)<0?2:1;}}),ns=[],n;
+while((n=tw.nextNode()))ns.push(n);
+ns.forEach(function(node){
+var t=node.nodeValue,lt=t.toLowerCase(),i=0,j,f=document.createDocumentFragment();
+while((j=lt.indexOf(w,i))>=0){
+if(j>i)f.appendChild(document.createTextNode(t.slice(i,j)));
+var m=document.createElement('mark');m.className='gf-hit';m.textContent=t.slice(j,j+w.length);f.appendChild(m);hits.push(m);i=j+w.length;
+}
+if(i<t.length)f.appendChild(document.createTextNode(t.slice(i)));
+node.parentNode.replaceChild(f,node);
+});
+if(hits.length)go(0);else out.textContent='0/0';
+}
+function go(k){
+if(!hits.length)return;
+if(cur>=0&&hits[cur])hits[cur].classList.remove('is-cur');
+cur=(k+hits.length)%hits.length;var m=hits[cur];m.classList.add('is-cur');
+for(var d=m.parentNode;d&&d!==root;d=d.parentNode)if(d.nodeName==='DETAILS')d.open=true;
+out.textContent=(cur+1)+'/'+hits.length;
+m.scrollIntoView({block:'center',behavior:'smooth'});
+}
+function open(){bar.hidden=false;document.body.classList.add('gf-on');setTimeout(function(){q.focus();q.select();},30);}
+function close(){clear();q.value='';bar.hidden=true;document.body.classList.remove('gf-on');}
+document.getElementById('gf-open').addEventListener('click',function(){bar.hidden?open():close();});
+document.getElementById('gf-close').addEventListener('click',close);
+document.getElementById('gf-prev').addEventListener('click',function(){go(cur-1);});
+document.getElementById('gf-next').addEventListener('click',function(){go(cur+1);});
+q.addEventListener('input',function(){clearTimeout(tm);tm=setTimeout(run,180);});
+q.addEventListener('keydown',function(ev){
+if(ev.key==='Enter'){ev.preventDefault();if(cur<0)run();else go(ev.shiftKey?cur-1:cur+1);}
+else if(ev.key==='Escape'){close();}
+});
+document.addEventListener('keydown',function(ev){
+if((ev.metaKey||ev.ctrlKey)&&ev.key.toLowerCase()==='f'&&bar.hidden){ev.preventDefault();open();}
+else if(ev.key==='Escape'&&!bar.hidden)close();
+});
+})();
+</script>
+</body>
+</html>
