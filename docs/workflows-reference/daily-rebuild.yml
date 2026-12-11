@@ -17,11 +17,21 @@ on:
     - cron: "10 22 * * *"
   workflow_dispatch:
   # 2026-12-05：手机上用 Pages CMS 写的文章（content/guides/*.md）与插图一保存就重建上线
+  # 2026-12-11 P1：与 .github/workflows/daily-rebuild.yml 同一改法（两份保持同步）：
+  # 把构建真正读到的输入都列进来，改脚本 / CSS / JS / .pages.yml 不再等最长 24 小时的定时班。
+  # 不用 paths-ignore（GitHub 不允许同一事件同时用 paths 与 paths-ignore）。不自循环完全靠「本工作流
+  # 自己的提交用 GITHUB_TOKEN 推，GitHub 不会用它再触发一次工作流」这一点：产物并不都在列表外——
+  # assets/fav（图标）在 assets/** 内，.pages.yml 也会被构建改写，两者都在列表里，但它们同样由本工作流
+  # 自己提交、走 GITHUB_TOKEN，所以仍然不会自循环。新增源码目录要加进这段。
   push:
     branches: [main]
     paths:
       - "content/**"
-      - "assets/guides/uploads/**"
+      - "scripts/**"
+      - "assets/**"
+      - "data/redirects.json"
+      - ".pages.yml"
+      - ".github/workflows/daily-rebuild.yml"
 
 permissions:
   contents: write
