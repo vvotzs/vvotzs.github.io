@@ -16,11 +16,28 @@ on:
     - cron: "10 22 * * *"
   workflow_dispatch:
   # 2026-12-05：手机上用 Pages CMS 写的文章（content/guides/*.md）与插图一保存就重建上线
+  # 2026-12-11 P1：原来只认 content/** 与 assets/guides/uploads/**，改脚本 / CSS / JS / .pages.yml
+  # 后要等下一个定时班（最长 24 小时）才生效，提交记录却像「已修好」。现在把构建真正读到的输入都列进来：
+  #   content/**  条目、指南、content/settings/*.yml（首页广告、排序权重、分类广告）
+  #   scripts/**  构建脚本本身
+  #   assets/**   CSS / JS / 图片 / 上传插图
+  #   data/redirects.json  旧 id 跳转表（手写输入；其余 data/*.json 是构建产物）
+  #   .pages.yml  手机后台表单
+  # 不改成全量、也不用 paths-ignore（GitHub 不允许同一事件同时用 paths 与 paths-ignore）。
+  # 不自循环完全靠「本工作流自己的提交用 GITHUB_TOKEN 推，GitHub 不会用它再触发一次工作流」这一点：
+  # 产物并不都在列表外——assets/fav（新收录域名的图标）在 assets/** 内，.pages.yml 也会被构建改写，
+  # 两者都在列表里；但它们同样由本工作流自己提交、走 GITHUB_TOKEN，所以仍然不会自循环。
+  # 其余产物（index.html、404.html、d/、en/、guides/、archive/、data/*.json、sitemap*）确实不在列表里。
+  # 以后新增源码目录必须加进这段，否则又会出现「改了代码线上不动」。
   push:
     branches: [main]
     paths:
       - "content/**"
-      - "assets/guides/uploads/**"
+      - "scripts/**"
+      - "assets/**"
+      - "data/redirects.json"
+      - ".pages.yml"
+      - ".github/workflows/daily-rebuild.yml"
 
 permissions:
   contents: write
