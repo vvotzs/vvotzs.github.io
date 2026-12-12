@@ -624,18 +624,19 @@ def telegram_svg(cls: str = "") -> str:
     )
 
 
-def tg_logo_svg() -> str:
+def tg_logo_svg(gid: str = "top-tg-g") -> str:
     """Telegram 官方标志（蓝色圆底 + 白色纸飞机，形状取自 Telegram 品牌资源 / Simple Icons 同一路径）。
 
     2026-12-05 站长：首页 TG 入口挪进顶栏、只留图标，与搜索按钮同尺寸的圆钮。
-    渐变 id 在页面里唯一（top-tg-g），首页只出现一次。
+    渐变 id 每页唯一（默认 top-tg-g，首页只出现一次）；2026-12-12 /i/ 页两个群钮同屏，
+    由调用方传入不同的 gid，避免同页重复 id。
     2026-12-12 起页头那枚不再用它（换成 community_icon_svg），/i/ 页的群体按钮仍用官方标志。
     """
     return (
         '<svg class="top-tg-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false">'
-        '<defs><linearGradient id="top-tg-g" x1="12" y1="0" x2="12" y2="24" gradientUnits="userSpaceOnUse">'
+        f'<defs><linearGradient id="{gid}" x1="12" y1="0" x2="12" y2="24" gradientUnits="userSpaceOnUse">'
         '<stop offset="0" stop-color="#2AABEE"/><stop offset="1" stop-color="#229ED9"/></linearGradient></defs>'
-        '<circle cx="12" cy="12" r="12" fill="url(#top-tg-g)"/>'
+        f'<circle cx="12" cy="12" r="12" fill="url(#{gid})"/>'
         '<path fill="#FFFFFF" d="M16.906 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472'
         '-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653'
         '-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212'
@@ -5191,36 +5192,37 @@ def write_links_pages(today) -> int:
 # 注意：<style> 里的内容会被英文页中文兜底扫描当成可见文字，所以这段 CSS 不能写中文注释。
 
 LB_CSS = """<style>
-.lb-wrap{max-width:432px;margin:0 auto;padding:10px 0 40px;text-align:center}
-.lb-logo{display:block;width:208px;height:auto;margin:0 auto 14px;transform:rotate(-2deg);filter:drop-shadow(0 6px 14px rgba(154,74,16,.14))}
+.lb-wrap{max-width:432px;margin:0 auto;padding:22px 0 48px;text-align:center}
+.lb-logo{display:block;width:208px;height:auto;margin:0 auto 22px;transform:rotate(-2deg);filter:drop-shadow(0 6px 14px rgba(154,74,16,.14))}
 .lb-name{font-size:21px;line-height:1.3;margin:0;color:var(--ink);letter-spacing:-.01em}
-.lb-lead{margin:6px 0 24px;font-size:13.5px;line-height:1.7;color:var(--ink-2)}
-.lb-links{display:grid;gap:12px}
-.lb-btn{display:flex;align-items:center;justify-content:center;gap:9px;min-height:56px;padding:12px 16px;border-radius:var(--r-md);background:var(--accent-strong);color:#fff;text-decoration:none;font:600 15.5px/1.3 var(--font);box-shadow:var(--shadow-1);transition:transform .15s,box-shadow .15s}
+.lb-lead{margin:12px 0 34px;font-size:13.5px;line-height:1.7;color:var(--ink-2)}
+.lb-links{display:grid;gap:16px}
+.lb-btn{display:flex;align-items:center;justify-content:center;gap:9px;min-height:64px;padding:16px 18px;border-radius:var(--r-md);background:var(--accent-strong);color:#fff;text-decoration:none;font:600 15.5px/1.3 var(--font);box-shadow:var(--shadow-1);transition:transform .15s,box-shadow .15s}
 a.lb-btn:hover{transform:translateY(-2px);box-shadow:var(--shadow-2)}
 .lb-btn>svg{width:20px;height:20px;flex:0 0 20px}
 .lb-btn .lb-t{min-width:0}
 .lb-btn .lb-note{font-size:11.5px;font-weight:600;opacity:.85;white-space:nowrap}
 .lb-btn.is-soon{background:transparent;color:var(--ink-4);box-shadow:none;outline:1.5px dashed var(--line-2);outline-offset:-1.5px}
 @media (max-width:520px){
- .lb-logo{width:176px;margin-bottom:12px}
+ .lb-logo{width:176px;margin-bottom:18px}
  .lb-name{font-size:19px}
- .lb-lead{font-size:13px;margin-bottom:20px}
- .lb-btn{min-height:54px;font-size:15px}
+ .lb-lead{font-size:13px;margin-bottom:30px}
+ .lb-btn{min-height:60px;font-size:15px;padding:15px 16px}
 }
 </style>"""
 
 
-def lb_button(link: dict, lang: str) -> str:
+def lb_button(link: dict, lang: str, idx: int = 0) -> str:
     """一个竖排大按钮：有 url 的是新标签打开的直链，没有 url 的是虚线占位灰钮。
 
     加新入口（X、TG 频道……）只往 LINKBIO_LINKS 里加一条，这里不用改。
     标记刻意极简：图标 + 文字 +（可选）小注，整块都可点。
+    idx 只用来给 Telegram 图标的渐变 id 编号，同页多个群钮不会撞 id。
     """
     pick = 1 if lang == "en" else 0
     label = str(link["label"][pick])
     note = str(link["note"][pick])
-    icon_html = tg_logo_svg() if link.get("url") else icon("send")
+    icon_html = tg_logo_svg(f"lb-tg-g{idx}") if link.get("url") else icon("send")
     inner = (
         f"{icon_html}<span class=\"lb-t\">{e(label)}</span>"
         + (f'<span class="lb-note">{e(note)}</span>' if note else "")
@@ -5246,7 +5248,7 @@ def render_linkbio_page(lang: str, today) -> str:
     switch_lang = "zh-CN" if is_en else "en"
     switch_aria = ui("page_switch_aria_zh") if is_en else ui("page_switch_aria")
     og_image = OG_IMAGE_EN if is_en else OG_IMAGE
-    buttons = "".join(lb_button(link, lang) for link in LINKBIO_LINKS)
+    buttons = "".join(lb_button(link, lang, i) for i, link in enumerate(LINKBIO_LINKS))
 
     ld = ld_json(
         [

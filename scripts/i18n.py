@@ -1905,6 +1905,9 @@ LINKBIO_UPDATED = "2026-12-12"
 # 调 createChatInviteLink 现场生成（name 砖sub中文群，无成员上限、无需审批）。换群或作废时只改这一行。
 LINKBIO_TG_INVITE = "https://t.me/+O3joI8HalS02NzEx"
 
+# 英文群「English Group」邀请链接：2026-12-12 18:48 站长提供（curl 实测 https://t.me/+m8z2i0T1YE4xNGNh → 200）。换群只改这一行。
+LINKBIO_TG_INVITE_EN = "https://t.me/+m8z2i0T1YE4xNGNh"
+
 LINKBIO_PAGE: dict[str, dict] = {
     "zh": {
         "title": "羊毛情报局 · 链接",
@@ -1932,9 +1935,9 @@ LINKBIO_LINKS: list[dict] = [
         "url": LINKBIO_TG_INVITE,
     },
     {
-        "label": ("English group", "English group"),
-        "note": ("即将开放", "Coming soon"),
-        "url": "",
+        "label": ("英文交流群", "English Group"),
+        "note": ("", ""),
+        "url": LINKBIO_TG_INVITE_EN,
     },
 ]
 
