@@ -34,7 +34,7 @@
 <link rel="stylesheet" href="/assets/css/style.min.css?v=79f304a4">
 <link rel="stylesheet" href="/assets/css/detail.min.css?v=38b02c04">
 <link rel="stylesheet" href="/assets/css/consent.min.css?v=dd5e8cc3">
-<script>(function(){var m=/[?&]noga=([01])(?:&|$)/.exec(location.search),v=m?m[1]:"",n=false;try{if(v==="1")localStorage.setItem("noga","1");else if(v==="0")localStorage.removeItem("noga");n=v==="1"||localStorage.getItem("noga")==="1";}catch(e){n=v==="1";}if(n)window.__dhNoGA=1;document.documentElement.className+=" ga-js";})();</script>
+<script>(function(){var m=/[?&]noga=([01])(?:&|$)/.exec(location.search),v=m?m[1]:"",n=false;var d=new Date(),k=d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2);try{if(v==="1")localStorage.setItem("noga",k);else if(v==="0")localStorage.removeItem("noga");var s=localStorage.getItem("noga");if(s&&s!==k)localStorage.removeItem("noga");n=v==="1"||s===k;}catch(e){n=v==="1";}if(n)window.__dhNoGA=1;if(m){try{var u=new URL(location.href);u.searchParams.delete("noga");history.replaceState(null,"",u.pathname+u.search+u.hash);}catch(e){}}document.documentElement.className+=" ga-js";})();</script>
 <script>if(!window.__dhNoGA){var b=document.createElement("script");b.defer=true;b.src="https://static.cloudflareinsights.com/beacon.min.js";b.setAttribute("data-cf-beacon",'{"token": "f0bf781ae01a42b3b256774125d28cb2"}');document.head.appendChild(b);}</script>
 </head>
 <body class="dp nf-page">
@@ -86,6 +86,6 @@ width="30" height="30" decoding="async">
 </footer>
 <template id="nf-foot-en"><span class="foot-brand">Deal Hunter © 2026</span><span class="foot-legal" aria-label="Site information pages"><a href="/en/about/">About</a><span class="foot-legal-sep" aria-hidden="true">·</span><a href="/en/privacy/">Privacy</a><span class="foot-legal-sep" aria-hidden="true">·</span><a href="/en/disclosure/">Disclosure</a><span class="foot-legal-sep" aria-hidden="true">·</span><button class="foot-cookie" type="button" data-consent-open aria-label="Open Cookie Settings to manage analytics and ads consent">Cookie Settings</button><span class="foot-legal-sep" aria-hidden="true">·</span><a href="/en/links/">Links</a></span><span class="foot-icp"><a href="https://icp.gov.moe/?keyword=20260970" target="_blank" rel="noopener noreferrer">萌ICP备20260970号</a></span></template>
 <script>(function(){if(!/^\/en(\/|$)/.test(location.pathname))return;var d=document,r=d.documentElement;r.lang='en';r.setAttribute('data-lang','en');d.title="Page not found | BrickSub";d.querySelectorAll('[data-en]').forEach(function(n){n.textContent=n.getAttribute('data-en')});d.querySelectorAll('[data-en-href]').forEach(function(n){n.setAttribute('href',n.getAttribute('data-en-href'))});d.querySelectorAll('[data-en-aria]').forEach(function(n){n.setAttribute('aria-label',n.getAttribute('data-en-aria'))});d.querySelectorAll('[data-en-hide]').forEach(function(n){n.hidden=true});var t=d.getElementById('nf-foot-en'),f=d.querySelector('footer .foot-line');if(t&&f){f.innerHTML=t.innerHTML}})();</script>
-<script src="/assets/js/consent.min.js?v=e7c554f9" defer></script>
+<script src="/assets/js/consent.min.js?v=750cbd5e" defer></script>
 </body>
 </html>
