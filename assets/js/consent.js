@@ -8,7 +8,8 @@
    5. GA4 由这里按同意状态唯一加载，页面别处不再判断：没做过选择的访客，同意地区以外默认
       加载；同意地区内只有点了「统计」或「全部接受」才加载；做过选择的访客一律按选择办。
       外链点击 outbound_click 与分类胶囊 category_nav_click 也在这里上报，失败静默。
-   6. 调试免统计（noga）：?noga=1 写入标记后不再加载 GA（见下方 NOGA），?noga=0 解除。
+   6. 调试免统计（noga）：?noga=1 当天有效（存当天日期，过午夜自动失效）、并清掉地址栏参数，
+      不再加载 GA（见下方 NOGA），?noga=0 解除。
    文案在脚本里中英成对维护，构建时页面只带 data-lang，不额外增加 HTML 体积。 */
 (function () {
   "use strict";
@@ -21,22 +22,39 @@
   var PRIVACY_HREF = (LANG === "en" ? "/en" : "") + "/privacy/";
 
   /* ------------------------------------------------------------ 调试免统计（noga） */
-  /* URL 带 ?noga=1 写入 localStorage.noga=1，?noga=0 清除（解除口）；有标记时这份脚本
-     完全不碰 GA：不加载 gtag.js（因此不会有 config 与 /g/collect）、不把任何同意项
-     update 成 granted，dataLayer 里只剩 <head> 已入队的 default=denied。
+  /* URL 带 ?noga=1 写入 localStorage.noga=<当天日期>，?noga=0 清除（解除口）；只有
+     「存值 == 今天」时这份脚本完全不碰 GA：不加载 gtag.js（因此不会有 config 与
+     /g/collect）、不把任何同意项 update 成 granted，dataLayer 里只剩 <head> 已入队的
+     default=denied。过了午夜自动失效（2026-12-12 站长「noga值改成每天的日历」）。
      <head> 的内联脚本（build_site.py 的 adsense_head）已先做过同样的事并留下
      window.__dhNoGA；404 这类没有内联脚本的页面靠这里自己读 location.search。
      AdSense 广告加载不在这个开关的范围，照旧走它自己的 loader。 */
   var NOGA = false;
   var nogaParam = "";
   try { nogaParam = (/[?&]noga=([01])(?:&|$)/.exec(location.search) || [])[1] || ""; } catch (err) {}
+  /* 当天日期（浏览器本地时区，YYYY-MM-DD）：有参数时存的是日历而不是永久 "1"，
+     分享出去的链接第二天对谁都不生效；旧版留下的 "1" 不等于今天，这里顺手清掉。 */
+  var nogaToday = "";
+  var d = new Date();
+  nogaToday = d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2);
   try {
-    if (nogaParam === "1") localStorage.setItem("noga", "1");
+    if (nogaParam === "1") localStorage.setItem("noga", nogaToday);
     else if (nogaParam === "0") localStorage.removeItem("noga");
-    NOGA = nogaParam === "1" || localStorage.getItem("noga") === "1" || window.__dhNoGA === 1;
+    var nogaStamp = localStorage.getItem("noga");
+    if (nogaStamp && nogaStamp !== nogaToday) localStorage.removeItem("noga");
+    NOGA = nogaParam === "1" || nogaStamp === nogaToday || window.__dhNoGA === 1;
   } catch (err) {
     /* 存不了（隐私模式）：?noga=1 这次照样生效，只是不跨页面保留 */
     NOGA = nogaParam === "1" || window.__dhNoGA === 1;
+  }
+  /* 写入后把地址栏上的 noga 参数清掉（2026-12-12）：自己用 ?noga=1 照旧生效，但复制 /
+     分享出去的链接不带参数（旧版谁点了谁整站永久无广告）。其余参数原样保留。 */
+  if (nogaParam) {
+    try {
+      var nogaUrl = new URL(location.href);
+      nogaUrl.searchParams.delete("noga");
+      history.replaceState(null, "", nogaUrl.pathname + nogaUrl.search + nogaUrl.hash);
+    } catch (err) {}
   }
 
   var T = {

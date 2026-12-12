@@ -135,6 +135,29 @@ def _steps(v) -> list[str]:
     return [x.strip() for x in items if x and x.strip()]
 
 
+def md_ids_on_disk() -> set[str]:
+    """content/deals 里还存在的 id：文件名 + front matter 的网址名（手写，不依赖 YAML 解析）。
+
+    只用来判断 deals.json 里哪些 id 已经「没有 md 了」（见 main 的孤儿告警），不参与并入。
+    """
+    ids: set[str] = set()
+    if not SRC.is_dir():
+        return ids
+    for p in SRC.glob("*.md"):
+        if p.name.lower() == "readme.md":
+            continue
+        ids.add(p.stem)
+        try:
+            text = p.read_text(encoding="utf-8")
+        except OSError:
+            continue
+        front = text.split("\n---", 1)[0] if text.startswith("---") else ""
+        m = re.search(r"^url:[ \t]*[\"']?([A-Za-z0-9][A-Za-z0-9_-]{2,63})", front, re.M)
+        if m:
+            ids.add(m.group(1))
+    return ids
+
+
 def load_md_deals() -> tuple[list[tuple[dict, dict, dict]], list[tuple[str, str, str]], list[tuple[str, str, str]], list[str]]:
     """返回 ([(中文字段, 英文字段, 表单状态)], 跳过的条目, 只丢了个别字段的条目, 网址名与文件名不一致的条目)。
 
@@ -155,6 +178,7 @@ def load_md_deals() -> tuple[list[tuple[dict, dict, dict]], list[tuple[str, str,
     known_ids = {str(d.get("id")) for d in _existing if isinstance(d, dict)} if isinstance(_existing, list) else set()
     if not SRC.is_dir():
         return out, skipped, partial, renamed
+    batch_ids: dict[str, str] = {}  # 本批已用掉的 id → 用它的文件名（查同批撞 id）
     for p in sorted(SRC.glob("*.md")):
         if p.name.lower() == "readme.md":
             continue
@@ -243,6 +267,19 @@ def load_md_deals() -> tuple[list[tuple[dict, dict, dict]], list[tuple[str, str,
                   file=sys.stderr)
             skipped.append((did, "；".join(problems), p.name))
             continue
+        # 同一批里两个 md 并成同一个 id（2026-12-12 审计 P1-1 小项）：以前只打普通日志，
+        # 两条又都会并到同一个 id 上——线上只发布其中一条，另一份白存，编辑在 CMS 里
+        # 两边都看得见、不知道哪份生效。并入行为不变（只升级告警），但改成 ::error 把两份
+        # 文件都点出来，并写清楚怎么改。这也是「复制另存 / 改名后没改 url」的典型现场。
+        if did in batch_ids:
+            print(
+                f"::error file={where}::{p.name}：和 {batch_ids[did]} 用的是同一个 id（{did}）。"
+                "两条内容会并到同一条条目上，线上只发布其中一条，另一份白存。改法：把其中一个文件"
+                "改名（文件名就是条目 id），或在 data/redirects.json 给不要的那个 id 写跳转到保留的"
+                " id 后删掉那个文件；只改 front matter 的 url 不解决（见上面网址名守卫）",
+                file=sys.stderr,
+            )
+        batch_ids[did] = p.name
         value = _s(meta.get("value"))
         brand_text = _s(meta.get("brand"))
         value_num_text = _s(meta.get("value_num"))
@@ -466,6 +503,20 @@ def main() -> int:
     if not items:
         print("content/deals：没有手机录入的条目")
         return 0
+    # deals.json 里有、content/deals 里没有 md 的 id（2026-12-12 审计 P1-1 小项）：md 是唯一
+    # 事实源，没有 md 的条目在 CMS 里改不了，而这里「只增不删」会一直按 json 重建、永远在架。
+    # 只 warning 列出（不算错、不拦构建）：提醒编辑该补文件还是该下线。
+    on_disk = md_ids_on_disk()
+    orphans = sorted(str(i) for i in known if i and i not in on_disk)
+    if orphans:
+        print(
+            f"::warning file=content/deals::data/deals.json 里有 {len(orphans)} 个 id 没有对应的 md 文件"
+            f"（content/deals/<id>.md）：{', '.join(orphans[:12])}"
+            + (" …" if len(orphans) > 12 else "")
+            + "。这些条目在 CMS 里看不到也改不了，重建时照旧按 json 上线；还在架的请补一份 md"
+              "（文件名 = 条目 id），要下线的在 data/redirects.json 写跳转后从 deals.json 拿掉",
+            file=sys.stderr,
+        )
     en_map = json.loads(DATA_EN.read_text(encoding="utf-8")) if DATA_EN.exists() else {}
     by_id = {d.get("id"): d for d in deals}
     added = updated = 0

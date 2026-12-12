@@ -1097,14 +1097,25 @@ def consent_js() -> str:
 # 无标记时这段只是多读一次 localStorage，后面的行为与以前逐字一致。
 # 2026-12-08 站长令：带 noga 标记时 AdSense loader 也不加载（避免调试流量成无效流量）；
 # 无标记时由内联脚本插入同一个 loader，默认仍全部 denied。
+# 2026-12-12 站长令「noga值改成每天的日历」：localStorage 不再存永久开关 "1"，改存「当天日期」
+# （YYYY-MM-DD，浏览器本地时区）；只有「存值 == 今天」才算生效，过了午夜自动失效、广告与统计
+# 一起恢复。写入后顺手用 replaceState 把地址栏上的 noga 参数清掉：自己用 ?noga=1 照旧生效
+# （本次与当天的站内跳转都算），但复制 / 分享出去的链接不再带参数——旧版谁点了以后整站永久
+# 无广告（2026-12-10 审计 P1 收入 bug）。旧版留在 localStorage 里的 "1" 不等于今天，第一次
+# 访问时顺手清掉，老访客自动恢复广告。其他调试参数（gah / addebug）不动：前者每次带参数才生效，
+# 后者自带 24 小时过期，都不会被分享链接带成永久状态。
 #
 # 拆成模块级常量：404 页不挂 AdSense（noindex 错误页不需要广告），但也需要同一段 noga，
 # 否则在那里 ?noga=1 只能靠 consent.js 自己兜底（2026-12-07 低危批 #11）。
 _NOGA_INLINE = (
     "(function(){var m=/[?&]noga=([01])(?:&|$)/.exec(location.search),v=m?m[1]:\"\",n=false;"
-    "try{if(v===\"1\")localStorage.setItem(\"noga\",\"1\");else if(v===\"0\")localStorage.removeItem(\"noga\");"
-    "n=v===\"1\"||localStorage.getItem(\"noga\")===\"1\";}catch(e){n=v===\"1\";}"
+    "var d=new Date(),k=d.getFullYear()+\"-\"+(\"0\"+(d.getMonth()+1)).slice(-2)+\"-\"+(\"0\"+d.getDate()).slice(-2);"
+    "try{if(v===\"1\")localStorage.setItem(\"noga\",k);else if(v===\"0\")localStorage.removeItem(\"noga\");"
+    "var s=localStorage.getItem(\"noga\");if(s&&s!==k)localStorage.removeItem(\"noga\");"
+    "n=v===\"1\"||s===k;}catch(e){n=v===\"1\";}"
     "if(n)window.__dhNoGA=1;"
+    "if(m){try{var u=new URL(location.href);u.searchParams.delete(\"noga\");"
+    "history.replaceState(null,\"\",u.pathname+u.search+u.hash);}catch(e){}}"
     # 2026-12-09 回归修复：原来 CSS 用 html:not(.js) 判断「没 JS 就不占位」，但 js 类只有 app.min.js 才加，
     # 详情页 / 指南文章页不加载 app.min.js，于是这两类页（1600+ 详情页 + 指南）广告格整页 display:none。
     # 改成 ga-js：凡是挂了 AdSense 内联脚本的页面（本行在 adsense_head 里）都先打上，没 JS 时才缺这个类。
@@ -1112,7 +1123,7 @@ _NOGA_INLINE = (
 )
 
 # 2026-12-09 四 AI 会诊批准：?addebug=1 广告调试开关（站长验收广告格用）。
-# 持久化方式与 noga 一致：?addebug=1 写入 localStorage.addebug=1（站内跳转不带参数也继续生效），
+# 持久化方式与 noga 同类：?addebug=1 写入 localStorage.addebug=1（站内跳转不带参数也继续生效），
 # ?addebug=0 清除。只在 noga 未生效时有意义——noga 是「整页不加载 AdSense」，它优先：
 # 两个同时带时广告格照旧被摘除，console 里提示一句。开着的页面 <html> 带 ga-debug 类：
 # CSS 里「未填充 / .is-ga-dead 收起」两条规则不生效，格子常显，另加虚线框与 DEBUG 角标。
@@ -1151,7 +1162,7 @@ _GAH_INLINE = (
 # 后台给出的两段标签原样放在这里，跟着 adsense_head() 进每个挂广告的页面 <head> 末尾。
 #   ① fundingchoicesmessages …/i/pub-…?ers=1  防屏蔽消息主体
 #   ② signalGooglefcPresent                  给广告 iframe 的「本页有恢复脚本」信号
-# 与 AdSense loader 同一道 noga 门控：?noga=1（或 localStorage noga=1）时两段都不加载、
+# 与 AdSense loader 同一道 noga 门控：?noga=1（或 localStorage 里存着今天的日期）时两段都不加载、
 # iframe 也不插——站长调试流量绝不能触发防屏蔽检测。第①段原本是静态 <script src>，
 # 为了能门控改成同一写法（内联判 __dhNoGA 后动态插入 <script async>），src 与参数不变。
 # CSP 2026-12-08 已放行 fundingchoicesmessages.google.com（script-src / connect-src /
@@ -3090,10 +3101,16 @@ def _load_home_ads() -> dict[str, list[dict]]:
                 pos = _ga_pos(ad)
                 # 2026-12-09 Hark 诊断：首页广告格进的是分区第一页（手机 5 条 / 桌面 8 条）。
                 # position 超过 5 就会落到非当前页（opacity:0 仍占位），广告会在看不见的地方请求。
+                # 2026-12-12 审计 P1：原来这里 raise SystemExit(1)，而 _load_home_ads() 在 import 期
+                # 就跑——CMS 数字框手输超 max、或手改 yml 写成 6，整次重建（含定时班）直接中止。
+                # 改成告警 + 钳到第一页末位：广告仍然看得见（同位置多条会按配置顺序接在后面），
+                # 构建不再因为一个数字停站。
                 if pos > HOME_AD_PAGE_MAX:
-                    print(f"首页广告 {cat} 的 position={pos} 超过第一页条数 {HOME_AD_PAGE_MAX}：这样广告格会落在翻页后看不见的页里（也不会 push）。"
-                          f"请把 content/settings/home-ads.yml 里这一条的 position 改到 1–{HOME_AD_PAGE_MAX} 再构建。", file=sys.stderr)
-                    raise SystemExit(1)
+                    print(f"::warning file=content/settings/home-ads.yml::首页广告 {cat} 的 position={pos} "
+                          f"超过第一页条数 {HOME_AD_PAGE_MAX}（那样广告格会落在翻页后看不见的页里，也不会 push），"
+                          f"已按 {HOME_AD_PAGE_MAX} 处理。要把广告放到别的位置，把这一条的 position 改到 "
+                          f"1–{HOME_AD_PAGE_MAX} 即可。", file=sys.stderr)
+                    pos = HOME_AD_PAGE_MAX
                 out[cat].append({"pos": pos, "google": slot})
                 continue
             url = str(ad.get("url") or "").strip()
