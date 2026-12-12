@@ -96,7 +96,6 @@ content:
         options:
           placeholder: 搜索或选择条目
           values:
-            - { value: "tarom-ubigi-world-1gb-2026", label: "[罗区]免费1GB World eSIM：TAROM×Ubigi（含中国内地）+首单7折 · tarom-ubigi-world-1gb-2026" }
             - { value: "discord-nitro-epic-free-month", label: "[全球]Epic 免费送 1 个月 Discord Nitro（1/7 止） · discord-nitro-epic-free-month" }
             - { value: "horn-android-free", label: "[全球]Epic 手机店免费领 Horn：触屏动作冒险（含简中） · horn-android-free" }
             - { value: "tianyi-cloud-pc-free-month", label: "[中国区]天翼AI云电脑免费1个月：4核8G/120G/50M+2500万Tokens · tianyi-cloud-pc-free-month" }
@@ -482,7 +481,7 @@ content:
             - { value: "agoda-vip-diamond-free-esim", label: "[全球]Agoda VIP Diamond会员：免费1GB/7天全球eSIM · agoda-vip-diamond-free-esim" }
             - { value: "trip-com-member-free-esim", label: "[全球]Trip.com白金及以上会员：免费全球eSIM（1GB/3天起，最高8×3GB） · trip-com-member-free-esim" }
             - { value: "sun-phuquoc-free-esim-5gb", label: "[越南]太阳富国航空：国际旅客免费5GB eSIM（24小时） · sun-phuquoc-free-esim-5gb" }
-            - { value: "tarom-ubigi-free-1gb", label: "[罗区]罗马尼亚航空TAROM×Ubigi：每位旅客免费1GB全球eSIM+首单7折 · tarom-ubigi-free-1gb" }
+            - { value: "tarom-ubigi-free-1gb", label: "[罗区]免费1GB World eSIM：TAROM×Ubigi+首单7折 · tarom-ubigi-free-1gb" }
             - { value: "sas-travel-esim-hubby", label: "[北欧]SAS北欧航空×Hubby：随票送2天免费eSIM（190+国，EuroBonus） · sas-travel-esim-hubby" }
             - { value: "air-india-kolet-free-1gb", label: "[印度区]印度航空Maharaja Club×Kolet：免费1GB/2天，越南航空、Core… · air-india-kolet-free-1gb" }
             - { value: "airfrance-klm-kolet-free-1gb", label: "[法/荷区]法荷航×Kolet：Flying Blue免费1GB/2天（AFKLDATA） · airfrance-klm-kolet-free-1gb" }
