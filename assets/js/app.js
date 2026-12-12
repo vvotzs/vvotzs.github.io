@@ -1097,8 +1097,11 @@
       }
       title.textContent = full.slice(0, best).replace(/\s+$/, "") + "…";
     }
-    /* 完整标题（＋地区/截止、分类）写进卡片链接的可访问名。 */
-    var label = full;
+    /* 完整标题（＋地区/截止、分类）写进卡片链接的可访问名。
+       首页小卡的可见标题被 card_title() 删了括号补充（「+首单7折」这类后文留着），
+       读屏用的名字取构建时写进 data-full-title 的原始标题，不拿砍过的当可访问名。 */
+    var fullTitle = title.getAttribute("data-full-title") || full;
+    var label = fullTitle;
     var meta = card.querySelector(".jump-meta");
     var metaTxt = meta ? meta.textContent.replace(/\s+/g, " ").replace(/^\s+|\s+$/g, "") : "";
     var chipTxt = chip ? chip.textContent.replace(/\s+/g, " ").replace(/^\s+|\s+$/g, "") : "";

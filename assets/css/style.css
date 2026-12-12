@@ -1925,6 +1925,15 @@ html:not(.js) .module.hot-strip .jump-title{
   line-clamp: 2;
   max-height: none;
 }
+/* 2026-12-12 站长 A 版：分类小标在手机上挪到缩略图左上角（.jump-tag），桌面照旧用标题下方
+   的 .jump-cat。桌面这行把手机那份藏掉，桌面版式一个像素不动。 */
+.module.hot-strip .jump-tag{ display: none; }
+/* 缩略图外层的 .jump-thumb 只是替手机准备的定位/尺寸盒子，桌面不要它参与排版：
+   display:contents 让里面的 logo 原样回到 .jump 的 flex 流里，跟包这层之前一模一样
+   （Hark 复审 blocker 2：不写这条时 span 被块化，img 还是行内元素，行盒带 strut 把 logo
+   整体抬高 3.3px，1280 桌面全站 38 张卡都偏）。手机的 @media (max-width:768px) 里
+   照旧用 display:grid 覆盖。 */
+.module.hot-strip .jump-thumb{ display: contents; }
 /* 桌面：小标浮在卡片右下角、正好压住「地区/截止」那一行的右端，
    那一行自己让出小标的实际宽度（app.js 把量到的宽度写进 --jump-chipw）。
    卡片右内边距 10px 本来就在小标底下，所以让位量 = 小标宽 − 10 + 6px 缝。 */
@@ -2753,6 +2762,42 @@ footer{
   }
   .module.hot-strip .jump .jump-meta,
   .module.hot-strip .jump .jump-arrow{ display: none; }
+
+  /* 2026-12-12 站长 A 版：分类小标从卡片右下角挪到缩略图左上角，标题整行吃满宽度；
+     缩略图不再套描边磁贴，logo 本身上放大占住那块位置。只动手机（≤768px），桌面零影响。 */
+  .module.hot-strip .jump{ gap: 3px; padding: 3px 4px; overflow: visible; }
+  .module.hot-strip .jump-cat-d{ display: none; }
+  .module.hot-strip .jump-thumb{
+    flex: 0 0 22px; width: 22px; height: 22px;
+    display: grid; place-items: center;
+  }
+  .module.hot-strip .jump-thumb .fav,
+  .module.hot-strip .jump-thumb .fav-fallback{
+    width: 22px; height: 22px; flex: 0 0 22px;
+    margin: 0; padding: 0; border: 0; background: transparent;
+    border-radius: 6px; font-size: 9px;
+  }
+  /* 角标定位参照是 .jump 自己（padding box），所以它永远咬在卡片左上角：缩略图在不在、
+     有没有名次徽标都不影响位置，也不会盖住 logo 主体（只压到 logo 顶边一两像素）。
+     2026-12-12 复审 v2 的新 blocker：左移 12px 会让右列卡的角标跨过 4px 网格缝、伸进左边
+     那张卡 8px（压到左卡右上角 76px²，点那块会跳去右边那张卡）。所以现在只往左探 2px
+     （left:-3px）：左列跑进页面左边距 2px，右列停在离左卡 2px 处，两侧都不越界。
+     #rank 没 logo、标题从卡左缘 +23px 起排，靠「标题让位」而不是靠角标左跑（见下面 #rank
+     的 .jump-thumb）。 */
+  .module.hot-strip .jump-tag{
+    display: inline-block; position: absolute; top: -2px; left: -3px; z-index: 2;
+    padding: 0 3px; border-radius: 6px; border: 1px solid rgba(154,74,16,.20);
+    background: #FFFFFF; color: var(--accent-text);
+    font-size: 7.4px; font-weight: 700; line-height: 1.15;
+    letter-spacing: .02em; white-space: nowrap;
+    box-shadow: 0 1px 2px rgba(28,25,23,.05);
+  }
+  /* 高价值榜本来就不显示 logo（#rank 把 .fav 藏了）：这里不把缩略图盒子完全收成 0，
+     而是留 10px 空位，让标题往右让出角标的位置（标题左缘 37 → 47），角标右缘最宽
+     47.14（Crypto）仍然早 2.86px 分开；#rank 现在最宽的 Cards 28.45 留 6.55px。
+     不靠角标左跑，是因为再往左就会跨过 4px 网格缝压到左边那张卡（v2 的新 blocker）。 */
+  .module.hot-strip#rank .jump-thumb{ flex: 0 0 10px; width: 10px; height: 0; margin-right: -3px; }
+  .module.hot-strip .jump .jump-sub{ padding-right: 0; }
 
   /* ---- 搜索弹窗（手机）：位置 / 尺寸 / 圆角 / 遮罩 / 入场动画全部照投稿弹窗（.submit-dialog）
      宽 calc(100vw - 34px)（= .submit-dialog 手机上被 UA 的 max-width（100% - 2em - 6px）卡住的真实宽度，

@@ -2886,12 +2886,35 @@ CAT_TAG = {
 }
 
 
+# 括号补充尾巴：只删括号组本身，**不截后文**（2026-12-12 Hark 复审 blocker 1）。
+# 全角「（）」与半角「()」在同一条正则里一起认，不分先后（原来先找全角再找半角，
+# 「Kamatera 云主机 (US)（$100）」会漏掉半角那对；嵌套时也会切出「AI（送 $5」这种不配对的半截）。
+# `[^（）()]*` 不许跨括号，所以嵌套时先啃内层那对，外层留着，结果仍是配对的整段文字。
+_BRACKET_GROUP_RE = re.compile(r"\s*[（(][^（）()]*[）)]")
+
+
+def card_title(t: str) -> str:
+    """首页热榜小卡（`.jump-title`）专用：删掉标题里的括号补充尾巴，后文一个字不动。
+
+    括号里装的是「（含中国内地）」「（1/7 止）」「（原$25…）」这类补充说明，卡片只有两行、
+    装不下，删掉能给主标题腾地方；但括号**后面**的正文（「+首单7折」「新客$100额度」）
+    必须留着。删完剩不到 6 个字就整条不删（只剩两三个字更看不懂）。
+    **只作用于热榜小卡的标题**：content/**/*.md 源、详情卡 H1、页面 <title>、搜索索引、SEO
+    一律不动（2026-12-12 站长 A 版效果图拍板）。
+    """
+    t = (t or "").strip()
+    cut = _BRACKET_GROUP_RE.sub("", t)
+    cut = re.sub(r"\s{2,}", " ", cut).strip()
+    cut = cut.strip(" ：:，,、·-")
+    return cut if len(cut) >= 6 else t
+
+
 def jump_card(deal: dict, en: dict, today, rank: int | None = None) -> str:
     """精简跳转卡：点一下滚到 #deal-<id> 并展开，详情只存一份。
 
-    标题最多两行（超出省略）；分类小标（eSIM / VPS / 卡 …）仍在标题下方自己那一行 ——
-    normal flow 里的 `.jump-sub` 行首，手机端地区/截止整行隐藏，所以小标单独占一行、靠左；
-    桌面端小标与地区/截止同一行、在最左。与 2026-12-12 改前的原始位置一致。
+    标题最多两行（超出省略，括号补充尾巴先砍掉，见 card_title）；分类小标（eSIM / VPS / 卡 …）
+    留两份：桌面那份 `.jump-cat` 仍在标题下方自己那一行（`.jump-sub` 行首，与地区/截止同一行、
+    在最左），手机端换成挂在缩略图左上角的 `.jump-tag`（2026-12-12 站长 A 版）。
     """
     rtag_zh, title_zh = title_parts(deal.get("title", ""))
     rtag_en, title_en = title_parts(en.get("title") or deal.get("title", ""))
@@ -2908,7 +2931,16 @@ def jump_card(deal: dict, en: dict, today, rank: int | None = None) -> str:
     meta_en = sd_en + (f" · {region_code(rtag_zh or rtag_en)}" if (rtag_zh or rtag_en) else "")
     v_zh, v_en = value_pair(deal, en)
     tag_zh, tag_en = CAT_TAG.get(deal.get("category") or "", ("", ""))
-    cat_tag_html = f'<span class="jump-cat">{bi(e(tag_zh), e(tag_en))}</span>' if tag_zh else ""
+    cat_label = bi(e(tag_zh), e(tag_en)) if tag_zh else ""
+    # 分类小标两份：桌面沿用 .jump-cat（原样式、原位置，多挂一个 .jump-cat-d 只为手机端能藏掉它）；
+    # 手机那份 .jump-tag 贴在卡片左上角外侧（= 缩略图那块位置，见 style.css 的 .jump-tag），
+    # 不再是原来的卡片右下角。缩略图统一包一层 .jump-thumb，手机上换成无边框的大 logo。
+    # app.js 按 .jump-cat 量宽度给标题预留，手机上它 display:none、量出来是 0，预留自动失效，
+    # 所以截断逻辑不用改；另把未删括号的完整标题写进 .jump-title 的 data-full-title，
+    # app.js 拿它拼 aria-label（读屏不再丢括号里的信息）。
+    cat_tag_html = f'<span class="jump-cat jump-cat-d">{cat_label}</span>' if tag_zh else ""
+    tag_html = f'<span class="jump-tag">{cat_label}</span>' if cat_label else ""
+    thumb_html = f'<span class="jump-thumb">{fav_html(deal, 22, en)}{tag_html}</span>'
 
     return f"""<a class="jump" href="#deal-{deal_id}" data-jump="deal-{deal_id}"
     data-cat="{e(deal.get('category'))}" data-cost="{e(COST_SLUG.get(cost, 'invite'))}"
@@ -2916,9 +2948,9 @@ def jump_card(deal: dict, en: dict, today, rank: int | None = None) -> str:
     data-added="{e(added_day(deal, today))}" data-added-at="{e(deal.get('added_at') or added_day(deal, today))}"
     data-val-exp="{value_expected(deal):g}" data-key="{deal_id}">
       {rank_html}
-      {fav_html(deal, 22, en)}
+      {thumb_html}
       <span class="jump-main">
-        <span class="jump-title">{bi(e(title_zh), e(title_en))}</span>
+        <span class="jump-title" data-full-title="{e(bi(title_zh, title_en))}">{bi(e(card_title(title_zh)), e(card_title(title_en)))}</span>
         <span class="jump-sub">{cat_tag_html}<span class="jump-meta">{bi(e(meta_zh), e(meta_en))}</span></span>
       </span>
       {icon('external', 'jump-arrow')}
