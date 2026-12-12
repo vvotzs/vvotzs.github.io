@@ -1,7 +1,7 @@
 ---
 title: '[全球]Quote.Trade AlphaLeague模拟盘：1,000USDC奖池'
 url: quote-trade-alphaleague-paper
-category: crypto
+category: software
 link: https://quote.trade/alphaleague/
 domain: quote.trade
 brand: Quote.Trade

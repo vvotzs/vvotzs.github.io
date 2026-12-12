@@ -1,7 +1,7 @@
 ---
 title: '[全球]Gno.land「Gnome Tavern」黑客松：$20,000奖池（GNOT发放）'
 url: gnoland-gnome-tavern-hackathon
-category: crypto
+category: software
 link: https://dorahacks.io/hackathon/gnome-tavern/detail
 domain: dorahacks.io
 brand: Gno.land
