@@ -29,7 +29,7 @@ steps:
 - 在首页点 Install eSIM，安装 Roamless eSIM
 - 按提示设置移动数据线路
 - 激活后 $1.25 额度自动到账，在余额里能看到
-risk: 500MB 是按 $1.25 折算的上限，单价高的目的地（如加拿大）换到的流量更少；额度用完不会自动停，余额不足就断网；这是按量付费产品，后续容易顺手充值。TRAVELZD5 属第三方报道的码，官网没有公示，可能随时失效；这类免费额度以 reward card 入账，官方写明可能有有效期，不像自己买的余额那样不过期。
+risk: '500MB 是按 $1.25 折算的上限，单价高的目的地换到的流量更少；额度用完不会自动停，余额不足就断网；TRAVELZD5 是第三方报道的码；免费额度以 reward card 入账，可能过期。'
 source: Roamless 官方帮助中心（2026-09-08《What Type of Rewards Can I Get?》《How to Use Roamless》《Roamless Overview》）+ 官网目的地页「Your first 500 MB is on us」；2026-12-01 复核：Roamless 官方 China eSIM 页写明中国大陆走 China Unicom、免 VPN，单一 Global eSIM 覆盖 200+ 目的地，故标 cn_usable｜2026-12-02 07:40 补充：travel-dealz 2026-12-01 报道合作方码 TRAVELZD5——新客在 App 内兑换再得 $3.75，叠加自动到账的 $1.25 共 $5（约 2–2.5GB，按目的地单价），只能 App 内兑换、网页结账不行、官方称「until revoked」；官方帮助中心说明这类免费额度码须在 App 内提交、奖励以独立 reward card 入账且可能有有效期。该码为第三方报道，Roamless 官网未公示，随时可能失效
 last_verified: '2026-12-02'
 verified: true
@@ -39,7 +39,7 @@ value_en: 500MB ($1.25)
 highlight_en: Install one global eSIM for $1.25 of credit — about 500MB — with no card and no expiry
 regions_en: '[Global] One global eSIM across 200+ countries; a few destinations have free credit switched off'
 conditions_en: New Roamless users, once per account and device; download the app, register and install the eSIM; the free credit arrives on activation; a few destinations exclude it.
-risk_en: The 500MB is the upper bound at the $1.25 rate and pricier destinations such as Canada yield less; running out doesn't stop automatically — with no balance you simply lose connection; it's a pay-as-you-go product, so topping up later is easy. TRAVELZD5 comes from a third party rather than Roamless's own site, so it can stop working at any time, and these reward credits arrive as a separate card that the help centre says may expire, unlike balance you buy.
+risk_en: 'The 500MB is a $1.25 cap, so pricier destinations yield less data; it does not stop at the cap and simply drops offline when the balance runs out; TRAVELZD5 comes from third-party reporting, not the site; the credit arrives as a reward card that may expire.'
 body_en: 'Roamless works as one global eSIM with pay-as-you-go: a new user installs and activates it and $1.25 of credit lands automatically, about 500MB at destination rates (more in cheaper countries), with no card, no top-up needed and no expiry, after which the same card bills across 200+ destinations. Paid rates start near $1.95 a GB, and fixed data packs near $0.58 a GB. A partner code, TRAVELZD5, adds another $3.75 inside the app on top of the automatic $1.25 for $5 in total, about 2-2.5GB at destination rates (reported by travel-dealz on 2026-12-01, not published by Roamless).'
 steps_en:
 - Download Roamless from the App Store or Google Play and register (email or Google / Apple / Facebook)

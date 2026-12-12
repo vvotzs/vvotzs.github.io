@@ -51,7 +51,7 @@ steps:
 - App 内打开 Free Trial，核对可领目的地与覆盖后选一个套餐
 - 点请求验证码，把账号邮箱收到的 6 位码在 10 分钟内填回 App
 - 用 Wi-Fi 按 App 内指引安装 eSIM，落地首次连上覆盖网络才开始计时
-risk: 只 1 次，13 个目的地全不含中国大陆，落地大陆用不了；500MB 只够查地图、叫车、发消息，看视频半天就完；流量或 7 天到期即止，同卡不能充值，续用要另买付费套餐（换新 eSIM）；官网写明配额会用完、也可能暂停，网站选中不保留额度，App 内还要再核一次；预装需 Wi-Fi，出发前装好；下发延迟就留在 App 等自动重试；原生 SIM 的通话短信仍按原运营商资费另计。
+risk: '只 1 次，13 个目的地全不含中国大陆；500MB 只够查地图、叫车、发消息；流量或 7 天到期即止，同卡不能充值，续用要另买套餐；网站选中不保留额度，App 内还要再核一次；预装需 Wi-Fi。'
 source: StayConnected365 官方 free-trial 页与官方试用条款（2026-11-30 实读：$0、不绑卡、无需购买、无自动续费；每客户／账号／邮箱／已验证设备一次；13 个目的地 A–Z；7 天自首次连上覆盖网络起算；纯流量无号码；同卡不可充值；网站选中不保留额度）；2026-12-01 复核：StayConnected365 免费试用 13 个目的地不含中国大陆，不标 cn_usable
 last_verified: '2026-12-01'
 verified: true
@@ -61,7 +61,7 @@ value_en: 500MB–1GB / 7 days (about $5)
 highlight_en: '$0 with no card and no auto-renewal: 500MB–1GB for 7 days in 13 destinations, data only and no number, one claim per customer, email and device, and none of them is mainland China'
 regions_en: '[Global] 13 single-destination plans to choose from; mainland China is not included'
 conditions_en: No previous paid purchase; one trial per account, email and verified device across the programme; an eSIM-capable, carrier-unlocked phone with the latest app, and the code is sent to the account email; data only with no number; allocations can run out or pause, and choosing a plan on the website reserves nothing.
-risk_en: One claim only, and none of the 13 destinations is mainland China, so it cannot connect there. 500MB covers maps, ride-hailing and messages but not video. Data stops when the allowance or the seven days run out, same-eSIM top-ups are not sold, and continuing means buying a separate paid plan with a new eSIM. The page says allocations can be used up or paused and that choosing a plan on the website reserves nothing, so availability is checked again in the app; install over Wi-Fi before the flight, stay in the app if delivery is delayed, and remember your regular carrier still bills calls and texts on your own line.
+risk_en: 'One trial per person, and none of the 13 destinations is mainland China; 500MB covers maps, rides and messages; it ends at the data cap or 7 days, the card cannot be topped up; choosing on the site does not reserve stock and the app checks again; install over Wi-Fi.'
 body_en: 'StayConnected365''s trial costs $0 with no card and no automatic renewal, but it is limited to customers with no previous paid purchase: one trial per customer, account, email and verified device across the whole programme, not one per destination. In the app pick a destination and enter the six-digit code sent to the account email (valid for 10 minutes, single use); the app then checks your email, device and eligibility and delivers the eSIM automatically. None of the 13 destinations is mainland China: Australia, Greece, Indonesia, Japan, Malaysia, South Africa, Switzerland, the UK and the US each get 500MB for 7 days, while Guadeloupe, Martinique, Saint Barthélemy and Saint Martin (French side only) get 1GB for 7 days. It is data only with no number; the seven days start at the first connection on a supported network in the coverage area, and installing it over Wi-Fi beforehand does not start the clock.'
 steps_en:
 - Install the StayConnected365 app on a compatible, carrier-unlocked iPhone or Android phone and sign in

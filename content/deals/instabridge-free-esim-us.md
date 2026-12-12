@@ -50,7 +50,7 @@ steps:
 - 首页进 Instabridge Mobile → Get started，查兼容性并填美国地址与一张卡完成身份验证
 - 装上 eSIM 并启用；分到带号方案会收到短信下发美国号，首月 1GB 与 1000 分钟/1000 条短信自动生效，分到纯流量方案则只有每月 3GB
 - 首月流量用完后，在首页底部 Rewards 看广告、玩每日小游戏或邀请好友继续攒流量
-risk: 看广告的额度不稳：2026-11 有用户反馈面板写 50MB 实到 4MB，也有人刷完不到账、广告入口几小时后才恢复；10 月初有加州、麻州用户看不到 Free 档，只剩 7 天 Pro 试用（到期自动转 $19.99/月），只领 Free 就不要点 Pro 试用；号码不保证：2026-07 有新注册用户被分到每月 3GB 纯流量、不给号，安卓端也有同样实测，与官方含号口径不一致，分配规则待核实；流量走欧洲节点，美国实测约 10Mbps、延迟约 400ms。
+risk: '额度不稳：2026-11 有人面板写 50MB 实到 4MB；有人只看到 7 天 Pro 试用，到期自动转 $19.99/月，只领 Free 就别点；号码不保证，2026-07 有人只分到纯流量。'
 source_url: https://help.instabridge.com/en/article/how-to-get-started-with-your-instabridge-esim-1ys6eso/
 source: Instabridge 官方条款 13.b.1（Free Monthly Plan 仅美国本土）与 13.d.3（看广告/小游戏/邀请等奖励动作换服务，未完成可停服）、帮助中心 How to Get Started（2025-11-23 更新：Free 档 1000 分钟＋1000 条短信、首月 1GB、需填地址与信用卡验证）、Do I get a phone number、How do I get my free 1 GB data（2026-11-28 实读）；美卡论坛 2026-07-17 实测（iOS 拿到号码、游戏每天 15MB、安卓 3GB/月）与 App Store 评价（2026-02 与 2026-11：每支广告约 50MB；2026-07：用尽后 125kbps 不限量兜底）；r/FREEeSIM 2026-07-03 帖（新号分到每月 3GB 流量方案而非带号方案，规则不明）；2026-12-01 复核：Instabridge 免费 eSIM 仅美国本土、无国际漫游，不标 cn_usable
 last_verified: '2026-12-04'
@@ -61,7 +61,7 @@ value_en: About $10 a month
 highlight_en: 'New accounts get one of two Free plans: a US number with 1,000 minutes and 1,000 texts a month and 1GB in the first month, or 3GB a month of data with no number; after that, earn data in Rewards through ads, games and referrals'
 regions_en: '[US] US mainland only, number not guaranteed, no roaming'
 conditions_en: Needs a US address and a card that passes verification (not charged); works on US networks only; unlocked eSIM phone; the terms exclude hotspot on the Free plan.
-risk_en: 'Ad rewards are inconsistent: in November 2026 users reported a panel promising 50MB while 4MB arrived, and others got nothing or lost the ad option for hours. In early October some users in California and Massachusetts saw no Free plan at all, only a 7-day Pro trial that then bills $19.99 a month, so do not tap the Pro trial if you only want the Free plan. The number is not guaranteed: in July 2026 a new sign-up got 3GB a month with no number, Android users report the same, and how plans are assigned is unconfirmed. Traffic routes through Europe, measuring about 10Mbps with around 400ms latency in the US.'
+risk_en: 'Ad-rewarded data is unreliable: in 2026-11 a user''s panel showed 50MB but delivered 4MB; some users see only a 7-day Pro trial that turns into $19.99 a month, so do not tap it for the free plan; a number is not guaranteed, and in 2026-07 one user got data only.'
 body_en: 'Instabridge is a Swedish Wi-Fi map and eSIM app, and its US product, Instabridge Mobile, officially gives Free users a +1 number with 1,000 minutes and 1,000 texts a month plus 1GB in the first month, though community reports say new accounts may instead get 3GB a month of data with no number, and the rule is not published. After that you earn data in the Rewards section: an ad is labelled about 50MB, a daily mini-game gives 15MB, and referrals add more, with earned data lasting to the end of the billing cycle. When data runs out an unlimited 125kbps fallback stays on. Sign in with Google or Apple, enter a US address and a card for identity verification (nothing is charged), and the eSIM installs entirely in the app.'
 steps_en:
 - Install Instabridge from the App Store or Google Play and sign in with Google or Apple

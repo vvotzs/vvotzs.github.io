@@ -29,7 +29,7 @@ steps:
 - 30 天内不取出这笔现金
 - 14 天内填好 SingSaver 寄来的奖励兑换表（要填 uSMART 账号）
 - 确认奖励选项：PayNow 现金 / 9,000 Max Miles / AirPods 5
-risk: AirPods 每天只放 5 台，抢不到就只剩现金/里数；奖励由 SingSaver 发放，逾期不填兑换表作废；券商账户里有投资风险，不想投资就让钱留在现金；新加坡以外的地址与准证不能参加；同页另有一档存 S$5,000+2 笔交易给 S$170 现金／S$190 eCapitaVoucher，圣诞节抽奖（12/1–12/28）另计；奖励档位与名额随时可能调整，入场前先看 SingSaver 页面当前条款。
+risk: 'AirPods 每天只放 5 台，抢不到就只剩现金或里数；奖励由 SingSaver 发放，逾期不填兑换表作废；新加坡以外的地址与准证不能参加；券商账户有投资风险，不想投资就让钱留在现金。'
 source_url: https://www.singsaver.com.sg/investment/products/usmart-sg
 source: SingSaver uSMART SG 活动页2026-12-09实读（页内活动数据 SG.2026-12-01.STK.USMART.150CASH-9KMAXM-APODS5.FD：单笔存 S$1,000 留 30 天，S$150 PayNow 现金／9,000 Max Miles／AirPods 5，活动期 2026-12-01 00:00–12-13 23:59 SGT，AirPods 每天前 5 名；另档 S$5,000+2 笔交易给 S$170／S$190 eCapitaVoucher，圣诞节抽奖 12/1–12/28）
 last_verified: '2026-12-09'
@@ -40,7 +40,7 @@ value_en: S$150 cash (about $115), 9,000 Max Miles or AirPods 5 (S$199)
 highlight_en: Open a new uSMART SG account through SingSaver between 1 and 13 December, deposit S$1,000 in one go and keep it for 30 days to choose S$150 in PayNow cash, 9,000 Max Miles or AirPods 5 (only five a day) - no trades needed
 regions_en: '[Singapore] Singapore citizens, PRs, and EP, S Pass or work permit holders only'
 conditions_en: Brand-new uSMART SG customers only; Singapore citizen, PR, EP, S Pass or work permit holder; must apply through the SingSaver link; one single deposit of S$1,000 by 23:59 on 13 December, held for 30 days; submit the SingSaver redemption form within 14 days of applying.
-risk_en: Only five AirPods go out each day, so cash or miles is the realistic pick; SingSaver pays the reward and a late redemption form voids it; a brokerage account carries investment risk, so leave the money in cash if you do not want to invest; addresses and passes outside Singapore are not eligible; the same page runs a second tier (S$5,000 plus 2 trades for S$170 cash or S$190 of eCapitaVoucher) and a Christmas draw from 1 to 28 December; tiers and quotas can change, so check the SingSaver page before applying.
+risk_en: 'Only five AirPods go each day, so most people get cash or miles; SingSaver issues the reward and a late redemption form voids it; addresses and passes outside Singapore cannot join; the brokerage account carries investment risk, so leave the money in cash if you do not want to invest.'
 body_en: 'Between 1 and 13 December, open a new uSMART SG account through the SingSaver link, deposit S$1,000 in a single transfer and hold it for 30 days to pick one of three rewards - S$150 cash via PayNow, 9,000 Max Miles (about 1.7 cents each, never expiring) or AirPods 5 (worth S$199, five units a day). No trade is required and the money can sit in cash, so S$1,000 for S$150 works out to 15% for a month. The SingSaver page also runs a second flash deal (deposit S$5,000 plus 2 trades for S$170 cash or S$190 of eCapitaVoucher) and a Christmas giveaway from 1 to 28 December; the reward can be stacked with uSMART''s own welcome offer.'
 steps_en:
 - Apply through the uSMART SG page on SingSaver (other links do not count)

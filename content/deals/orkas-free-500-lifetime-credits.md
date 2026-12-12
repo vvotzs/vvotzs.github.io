@@ -29,7 +29,7 @@ steps:
 - 在账户/积分页确认 500 点终身积分到账
 - 给 Commander 下第一个任务，或接上已有的 Claude Code/Codex 与自备 Key
 - 在免费额度内先试内置模型，用尽后按需买套餐或继续用自己的 Key
-risk: 500 点是终身额度不是每月刷新，用尽后要买套餐或自备 Key；内置模型按量扣点（输入 60–120 点/百万 token、输出 360–540 点/百万 token），跑重活很快见底；免费档仅 100MB 云存储、无多设备同步；只有 macOS/Windows 桌面端，手机无法使用；多智能体编排仍会出错，重要文件先备份。
+risk: '500 点是终身额度不是每月刷新，用尽要买套餐或自备 Key；内置模型输入 60–120 点/百万 token、输出 360–540，跑重活很快见底；免费档仅 100MB 云存储；只有桌面端。'
 source_url: https://orkas.ai/pricing/
 source: Orkas 官方定价页 orkas.ai/pricing（2026-11-28 读取：Free 档 500 bonus lifetime credits、须桌面 App 内登录领取、内置 Claude Opus 5.5/GPT-6.2 Sol/Kimi K3、MIT 开源本地优先、免费档 5 项目×5 人与 100MB 存储）+ that.promo 报价页（2026-11-27 复核：网页登录不发积分）
 last_verified: '2026-11-28'
@@ -40,7 +40,7 @@ value_en: 500 lifetime credits (about 350 task chats / 76 images / 2,000 searche
 highlight_en: An MIT-licensed, local-first multi-agent desktop app whose free plan grants 500 lifetime credits, credited only when you sign in inside the desktop app; it can drive Claude Opus 5.5, GPT-6.2 Sol and Kimi K3, or your own Claude Code/Codex agents, with data kept on your machine
 regions_en: '[Global] macOS and Windows desktop; signing in on the web does not grant the credits'
 conditions_en: Download the macOS or Windows desktop app and sign in inside it (web sign-in grants nothing); the 500 credits are lifetime, not monthly, and are not refilled; built-in models spend credits while your own API key does not; free tier allows five shared projects of five members; there is no mobile app.
-risk_en: The 500 credits are a lifetime allowance, not a monthly refill, so running out means a paid plan or your own key; built-in models spend 60-120 credits per million input tokens and 360-540 per million output tokens, so heavy work drains them fast; the free tier has only 100MB of cloud storage and no multi-device sync; desktop only, no phone apps; agent orchestration still makes mistakes, so back up important files.
+risk_en: 'The 500 points are lifetime, not monthly, and running out means a plan or your own key; built-in models deduct 60–120 points per million input tokens and 360–540 per million output, so heavy work drains them fast; the free tier has 100MB of storage and no multi-device sync; desktop only.'
 body_en: Orkas is an MIT-licensed, local-first multi-agent desktop app for macOS and Windows that keeps data on the device by default. Its free plan includes 500 lifetime credits that do not reset, credited only after signing in inside the desktop app, not on the web. A Commander splits work and hands it to specialist agents, and it can drive local agents such as Claude Code, Codex, OpenCode, OpenClaw and Hermes, use Orkas built-in models (Claude Opus 5.5, GPT-6.2 Sol, Kimi K3) or your own API key. 500 credits cover roughly 70-350 task chats, 2,000 web searches, 76 images or 62 seconds of video, plus five shared projects (five members each) and 100MB of cloud storage.
 steps_en:
 - Download the macOS or Windows desktop app from orkas.ai/download and install it

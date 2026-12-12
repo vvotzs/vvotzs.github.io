@@ -29,7 +29,7 @@ steps:
 - 用邮箱注册，装 Kolet App 并用同一邮箱登录，1GB 免费额度自动到账
 - 在 App 内按提示安装 eSIM（多数人 2 分钟内完成），到达目的地后把数据线路切到它并开启数据漫游
 - 48 小时内用完后可在 App 内按 GB 续买（$3.99/GB 起）
-risk: 免费只有 1GB / 48 小时，且一人一次；领取后 7 天内不激活即作废且不补发；只有流量没有号码；Kolet 帮助页称在大陆用它的 eSIM 不需要 VPN 就能开 WhatsApp、Gmail，第三方未实测，重要用途请自备备选；国行与港版部分 iPhone 无 eSIM 功能，装之前先在设置里确认有「添加 eSIM」。
+risk: '免费只有 1GB / 48 小时，一人一次；领取后 7 天内不激活即作废、不补发；只有流量没有号码；国行部分 iPhone 没有 eSIM，装前先确认。'
 source: 菲航官方 myPAL eSIM 页与条款（2026-11-21 核验，条款生效日 2025-10-28）+ Kolet 官方「Prices and Destinations」（2026-11-16 更新，中国大陆列中国移动 / 联通 / 电信）+ Kolet 官方 Asia / Global 区域套餐页；2026-11-26 复核：Kolet 官方新闻稿仍列 myPAL eSIM 为 PAL 乘客 1GB/2 天；菲航官网该页本轮抓取返回 404，入口以菲航 App 内为准。
 last_verified: '2026-11-26'
 verified: true
@@ -39,7 +39,7 @@ value_en: 1GB / 48 hours (about $4)
 highlight_en: Any international Philippine Airlines booking unlocks a free 1GB global eSIM for 48 hours; one Kolet eSIM covers 190 countries and Kolet's official coverage list includes mainland China on China Mobile, China Unicom and China Telecom 5G, so it can be used to roam in mainland China
 regions_en: '[Philippines/Global] For any Philippine Airlines international passenger; Kolet covers 190 countries including mainland China roaming'
 conditions_en: A valid PAL international booking in any cabin; register Kolet by email or with FLYPAL; one 1GB claim per person; activate within seven days for 48 hours of use; data only with no number; an unlocked eSIM phone, though most mainland-China iPhones cannot use eSIM; mainland roaming works.
-risk_en: Only 1GB for 48 hours and only once per person; an eSIM not activated within 7 days expires with no replacement; data only, no number; Kolet's help page says WhatsApp and Gmail work in mainland China on its eSIM without a VPN, which we have not tested, so keep a backup for anything important; some China-market and Hong Kong iPhone models have no eSIM, so check for an Add eSIM option in settings first.
+risk_en: 'Only 1GB for 48 hours, once per person; the eSIM expires if not activated within 7 days of claiming and is not replaced; data only, no number; Kolet says WhatsApp and Gmail work on it in mainland China without a VPN, which no third party has tested; many mainland iPhones lack eSIM, so check first.'
 body_en: 'Philippine Airlines built eSIM into myPAL Travel Boost with France''s Kolet: any international PAL ticket, in any cabin to any destination, brings 1GB of free global data valid 48 hours after activation, once per person. Claim through Try it for Free on PAL''s site by registering an email and signing into the Kolet app with it, or enter FLYPAL when registering in Kolet; the eSIM stays on the phone for future trips with a top-up. Kolet''s destination list of 16 November 2026 names China Mobile, China Unicom and China Telecom in mainland China on LTE, 4G and 5G, also inside the Asia and Global packs, while Iran, Lebanon and Afghanistan are excluded. Paid data starts at $3.99 a GB for 30 days, with 20GB about $29.99.'
 steps_en:
 - Open the PAL myPAL eSIM page and click Try it for Free, or register in the Kolet app with promo code FLYPAL

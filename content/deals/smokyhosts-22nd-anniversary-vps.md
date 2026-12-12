@@ -31,7 +31,7 @@ steps:
 - 确认实付 $11.11、机房 Kansas、配置 1 vCPU／1GB／10GB SSD／500GB 流量
 - 付款后等人工审核，最长 24 小时开通；开通后在 Virtualizor 面板重装系统、拿 IPv6 地址
 - 回来在帖里回帖报订单号，可以再要 1TB 流量（帖内写明）
-risk: 帖子和官网都没写截止，随时可能结束，以商家页面为准；付款后人工开通最长 24 小时，且官方写明不退款，先想清楚再付；IPv6-only 没有 IPv4，很多面板、SSH 客户端和需要 IPv4 的服务连不上，得自己有 IPv6 出口；$11.11 的价格与配置来自商家 LET 帖，官网 offers 页没列这档，下单前在购物车再核一遍；2004 年起的印度注册商家，但便宜机超售与晚高峰抖动要有预期，别放重要业务。
+risk: '帖子和官网都没写截止，随时可能结束；付款后人工开通最长 24 小时，且官方写明不退款；IPv6-only 没有 IPv4，很多面板与 SSH 客户端连不上；便宜机超售与晚高峰抖动要有预期。'
 source_url: https://lowendtalk.com/discussion/224729/
 source: SmokyHosts 官方 LET 帖《[SmokyHosts] Anniversary special deals | $11.11/yr | Flash Sales!》（2026-12-08 实读：22 周年、码 22ndAnniversary 22% 循环折扣仅年付/三年付、IPv6 Only Mini 1vCPU 1GB 10GB SSD 500GB 流量 1 IPv6 无 IPv4 年付 $11.11 用码 1111、机房 Kansas、回帖报订单号可要 1TB 流量、人工部署、不退款、最长 24 小时）+ smokyhosts.com 官网（同刻实读：offers 页只有 15% 常规码与 2020/3020/4020/5020 套餐，未列周年特价）
 last_verified: '2026-12-08'
@@ -48,7 +48,7 @@ steps_en:
 - Confirm $11.11, Kansas, and 1 vCPU, 1GB RAM, 10GB SSD and 500GB of traffic
 - Pay and wait for manual verification, up to 24 hours; then reinstall an OS and read the IPv6 address in Virtualizor
 - Reply to the thread with your order ID to ask for the extra 1TB of traffic it offers
-risk_en: 'Neither the thread nor the site states a deadline, so it can end at any time; deployment takes up to 24 hours and the vendor states no refunds, so decide before paying; there is no IPv4, so many panels, SSH clients and IPv4-only services will not reach it unless you have IPv6 connectivity; the price and specs come from the vendor''s LowEndTalk post and are absent from the site''s offers page, so recheck the cart; a registered Indian host since 2004, but cheap nodes are oversold and can stutter at peak, so keep nothing important on it.'
+risk_en: 'Neither the post nor the site gives an end date; activation is manual within 24 hours and the operator states no refunds; the IPv6-only tier has no IPv4, which many panels and SSH clients cannot reach; expect overselling and evening jitter.'
 body_en: 'SmokyHosts, a registered IT services company in India hosting since 2004, marks 22 years this December. Its anniversary special is an IPv6-only Mini in Kansas: KVM with 1 vCPU, 1GB RAM, 10GB SSD and 500GB of traffic, one IPv6 address and no IPv4, at $11.11 a year with code 1111, and a reply with your order ID adds 1TB of traffic. Regular VPS plans take a 22% recurring discount with code 22ndAnniversary on yearly and triennial billing. VPS are deployed manually after payment verification within 24 hours, and the vendor states it does not refund.'
 source_en: 'Official SmokyHosts thread on LowEndTalk, "[SmokyHosts] Anniversary special deals | $11.11/yr | Flash Sales!", read 8 December 2026: 22 years, code 22ndAnniversary for 22% recurring off yearly and triennial billing, IPv6 Only Mini with 1 vCPU, 1GB RAM, 10GB SSD, 500GB traffic, one IPv6 and no IPv4 at $11.11 a year with code 1111 in Kansas, 1TB extra traffic for posting the order ID, manual deployment, no refunds, up to 24 hours; smokyhosts.com read the same day lists only the 15% code and its 2020 to 5020 plans, without the anniversary specials.'
 brand_en: SmokyHosts

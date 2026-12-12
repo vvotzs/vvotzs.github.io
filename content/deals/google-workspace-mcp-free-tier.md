@@ -28,7 +28,7 @@ steps:
 - 保持项目在默认 Standard 档，不关联结算账号
 - 云端或网页 AI 直接连远端 MCP 地址授权；本地终端智能体装官方 gwscli
 - 在 Cloud 控制台的 API 配额看板核对每日用量，别把单次对话当成单次请求
-risk: 额度按 Cloud 项目算而非按账号，8 款应用各自独立；一次工具调用可能计多次请求，别按对话次数估额度。2027-02-01 起直调 REST 的智能体被压回 Standard 配额，2027-04-01 起 Scaled 档的 Gmail/Calendar/Drive MCP 从第 1 次请求计费，为提额随手切 Scaled 档会直接开始花钱。MCP/CLI 取的是本人 Workspace 数据，授权范围与第三方共享要自己看清。
+risk: '额度按 Cloud 项目算、不按账号，一次调用可能计多次请求；2027-04-01 起 Scaled 档的 Gmail/Calendar/Drive MCP 从第 1 次请求计费，切档就开始花钱。'
 source_url: https://workspaceupdates.googleblog.com/2026/11/mcp-servers-cli-standardized-usage-tiers-now-available.html
 source: Google Workspace 官方博客 2026-11-24《Simplifying agent access…MCP servers, CLI, standardized usage tiers》（MCP 服务器与 gwscli 转 GA、8 款应用、Standard/Scaled 两档、2027-02-01 起强制 MCP、2027-04-01 起 Scaled 计费）+ Google for Developers《Usage tiers and quotas for Google Workspace APIs and MCP servers》（Standard 档每项目每产品每日 5,000 次、无需结算账号与信用卡、部分工具计多次请求，页面 last updated 2026-11-24）+ gwscli release notes 同日 GA
 last_verified: '2026-11-27'
@@ -39,7 +39,7 @@ value_en: 5K requests a day
 highlight_en: MCP servers and the gwscli command line went GA on 2026-11-24; the Standard tier needs no billing account or card and gives each of the 8 GA apps 5,000 requests a day, throttling without a bill once you pass it
 regions_en: '[Global] Open to all Workspace customers and developers; a personal Google account is enough and the Standard tier needs no Cloud billing account'
 conditions_en: A personal Google account is enough and the Standard tier needs no billing account or card; quota is counted per Cloud project, and some MCP tools spend several requests per call; from 2027-02-01 AI agents must reach Workspace through MCP, and direct REST callers stay capped at Standard quota; choosing the Scaled tier removes the daily free MCP allowance.
-risk_en: Quota is per Cloud project, not per account, and each of the eight apps has its own bucket; a single tool call can spend several requests, so do not size anything from chat turns. From 2027-02-01 agents calling REST directly drop to Standard quota, and from 2027-04-01 Scaled-tier Gmail, Calendar and Drive MCP usage is billed from the first request, so switching to Scaled for a higher cap starts costing money at once. MCP and CLI read your own Workspace data, so check what scope you grant and share.
+risk_en: 'The allowance is per Cloud project rather than per account, with the eight apps counted separately, and one tool call can bill several requests; from 2027-04-01 the Scaled tier charges for Gmail, Calendar and Drive MCP from the first request, so switching to Scaled for more quota starts a bill.'
 body_en: 'On 2026-11-24 Google made the Workspace MCP servers and the official gwscli command line generally available, rolling out to everyone within two weeks. The eight GA apps are Gmail, Drive, Docs, Sheets, Slides, Calendar, Chat and Tasks, with Keep coming soon. The default Standard tier costs nothing: 5,000 requests per day per project per product, plus per-minute rate limits, with no Cloud billing account or credit card required, so one project can reach 40,000 calls a day across the eight apps; past the quota requests are throttled until the window resets and no bill appears. Web and cloud agents connect to the hosted MCP servers, while terminal and sandbox agents use gwscli, which ships packaged skills, dynamic command discovery and scoped sign-in.'
 steps_en:
 - Enable the Workspace MCP service you need in the Google Cloud console (one of the 8 hosts such as gmailmcp, calendarmcp or drivemcp)

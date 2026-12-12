@@ -33,7 +33,7 @@ steps:
 - 领卡后90天内用该卡刷满15笔、累计≥€150
 - 2026-12-10至2027-01-04期间在App里签「银行转户授权（mobilité bancaire，免费）」，把原银行的至少1个定期扣款或转账迁过来并落地
 - 约2个月内查收€80入账与ISIFID邮件发来的€200电子礼卡
-risk: €200是电子礼卡不是现金：面值6个月内要用完、每个商家限1张、不可退换，实质折扣低于面值；卡首月免费后€5/月（一年€55），只为€80开户并不划算；90天内刷不满15笔该档作废；转户必须迁真实定期扣款，空户不算；目前暂无独立社区到账实测，以官方条款为准；中国护照+欧盟居留可开，纯海外地址不符合资格。
+risk: '€200 是电子礼卡不是现金：6 个月内用完、每商家限 1 张、不可退换；卡首月免费后 €5/月（一年 €55），只为 €80 开户不划算；90 天内刷不满 15 笔则该档作废；空户转户不算。'
 source_url: https://www.bforbank.com/compte-bancaire/carte-bancaire-bforzen
 last_verified: '2026-12-12'
 verified: true
@@ -43,7 +43,7 @@ value_en: Up to €280 (€80 cash + €200 e-gift card)
 highlight_en: 'Open a BforZEN current account between Dec 10 and Jan 4: 15 card payments totalling €150 within 90 days of the card being issued pay €80 in cash, and moving at least one Direct Debit or recurring transfer over with the free bank-switch service adds a €200 e-gift card. No income requirement'
 regions_en: '[FR] French online bank; you must live in the EU and hold no existing BforBank current account'
 conditions_en: Adults acting privately, living in the EU, without an existing BforBank current account; the €80 needs 15 card payments totalling €150 within 90 days of the card being made available, paid within two months; the €200 needs the switch mandate signed and at least one real Direct Debit or recurring transfer moved over between 10 December 2026 and 4 January 2027; the €200 comes as an ISIFID e-gift card (200+ partner shops, face value valid six months, each code valid one month, one per shop, non-refundable); apply in the app.
-risk_en: 'The €200 is a gift card, not cash: the face value must be spent within six months, one code per shop and no refunds, so it is worth less than face value; the card costs €5 a month after the first month (€55 a year), so the €80 alone is thin; missing the 15 payments voids that part; a switch with no real Direct Debit does not qualify; no independent payout reports yet, so the official terms decide.'
+risk_en: 'The €200 is a gift card, not cash: it expires in six months, one per merchant, non-refundable; the card costs €5 a month after the first free month (€55 a year), so opening just for the €80 does not pay; missing 15 card payments in 90 days voids it; an empty account does not count.'
 body_en: BforBank, the French online bank, runs a welcome offer until 4 January 2027. First, once the BforZEN card is issued, make 15 payments with the physical or virtual card totalling at least €150 within 90 days and receive €80 in cash, paid within two months. Second, sign the free bank-switch mandate (mobilité bancaire) and move at least one Direct Debit or recurring transfer from your old bank between 10 December 2026 and 4 January 2027, which brings a €200 e-gift card issued by ISIFID (over 200 partner shops, face value usable for six months, one code per shop, each code valid one month). Both stack for up to €280. The card is free for the first month and then €5 a month; account keeping and overseas card payments are free, with no income condition.
 steps_en:
 - Open the account in the BforBank app with an EU address and a passport or ID (about five minutes)

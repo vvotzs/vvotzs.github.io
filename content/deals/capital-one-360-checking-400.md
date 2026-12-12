@@ -29,7 +29,7 @@ steps:
 - 关联一个美国持牌银行账户并同意电子对账单
 - 把工资或政府福利直存改到该账户，75 天内累计两笔、每笔 $500 以上
 - 直存期结束后留意奖励入账（最长再等 60 天），不要在入账前关户
-risk: Capital One 对直存描述（payroll descriptor）判定较严，第三方转账可能不算；两笔 $500 要在 75 天内完成，奖励最慢 135 天才到；2024-01-01 后持有过其任何支票户即失去资格；官方写明 offer 仅面向原收件人，转发的链接可能被判无效；奖励按利息报税。2026-12-12 复核：官方 make400 落地页已恢复展示 MAKE400 档，写明 2027-01-27 前用码开户。
+risk: '直存判定较严，第三方转账可能不算；两笔 $500 要在 75 天内完成，奖励最慢 135 天才到；2024-01-01 后持有过其任何支票户即失格；转发链接可能被判无效；奖金按利息报税。'
 source_url: https://www.uscardforum.com/t/topic/542973
 source: Capital One 官方 360 Checking 奖励条款（MAKE400 截止 2027-01-27 23:59 美东、75 天内两笔 $500 直存）+ 美卡论坛 2026-10-29 起公开链接隐身开户成功的实测帖（2026-11-17 仍在讨论）｜2026-12-12 实读 capitalone.com/bank/make400/：页面标题「Earn $400 with 360 Checking」，领奖说明「Open with code MAKE400 by 1/27/2027」，条款「Open a 360 Checking account by 11:59 p.m. ET on Jan. 27, 2027, using promotional code MAKE400」，$400 与 MAKE400 已在官方页恢复可见；旧的 get400 链接现在只跳 360 Checking 账户介绍页
 last_verified: '2026-12-12'
@@ -41,7 +41,7 @@ value_en: $400
 highlight_en: $400 for a new 360 Checking with code MAKE400 plus two $500+ direct deposits in 75 days; no monthly fee or minimum balance
 regions_en: '[US] US citizens or green card holders with a 50-state/DC address, US phone and SSN/ITIN'
 conditions_en: 'New customers only: no 360, Simply or Total Control Checking (including Money Teen Checking) as owner or joint holder since 1 January 2024; open through the offer page or enter MAKE400 at signup, as codes added later fail; the two deposits must be recurring ACH or real-time payments such as salary, pension or government benefits, not internal transfers, wires or app-initiated transfers; the account must be open and in good standing; forwarded links do not guarantee the bonus.'
-risk_en: Capital One is strict about payroll descriptors and third-party transfers may not qualify; two $500 deposits must land within 75 days and the bonus can take up to 135 days; any checking account with Capital One since 2024-01-01 disqualifies you; the terms limit the offer to the original recipient, so forwarded links may be rejected; bonuses are reported as interest; the make400 landing page showed the offer again on 2026-12-12 with the 27 January 2027 deadline, but it is a limited-time offer, so confirm the code on the application page before applying.
+risk_en: 'Deposit coding is strict, so third-party transfers may not count; both $500 deposits must land within 75 days and the bonus can take 135 days; holding any of its checking accounts since 2024-01-01 disqualifies you; a forwarded link may be rejected; the bonus is taxed as interest.'
 body_en: Open 360 Checking with code MAKE400 through the offer page before 23:59 Eastern on 27 January 2027 and take two qualifying direct deposits of $500+ each within 75 days for $400; the account has no monthly fee, no minimum balance and no overdraft fee. The bonus is assessed after the 75-day window and the bank says it may take up to 60 more days (135 days from opening). CHECKING250 ($250, no stated deadline) has the same terms and the codes cannot combine; the old GET400 link now just opens the 360 Checking account page.
 steps_en:
 - Apply online from the Capital One 360 Checking page with code MAKE400 before 23:59 ET on 2027-01-27 (US address, US phone number and SSN/ITIN required)

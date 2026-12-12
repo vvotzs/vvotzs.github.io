@@ -32,7 +32,7 @@ steps:
 - 到 bill.hostdare.com/store/los-angeles-ssd-kvm 选还有货的档（SSD1/SSD2），年付结算时填优惠码 XY604XMHXK
 - 付款后到官方 LowEndTalk 促销帖回复订单号/发票号，或开工单申请双倍内存与流量
 - 开机后在 Virtualizor 面板核对内存与月流量是否已翻倍，没生效就重启一次
-risk: $19.49 的 SSD0 已售罄，能下单的是 $29.99 起的 SSD1；端口速率官方两处写法不一致（促销页写 1Gbps，LowEndTalk 帖写 SSD0 200Mbps、SSD1/2 500Mbps），下单前以购物车为准；翻倍要自己申请且部分特价档被判定不参与；洛杉矶廉价线国内晚高峰一般，跑不了 CN2 场景。
+risk: '$19.49 的 SSD0 已售罄，能下单的是 $29.99 起的 SSD1；端口速率 1Gbps 与 200/500Mbps 两处不一，以购物车为准；翻倍要自己申请，部分特价档不参与。'
 source: HostDare 官方促销页 2026-12-01 实读（XY604XMHXK 洛杉矶 25% 循环折扣、SSD0 $19.49/年、SSD1 $29.99/年、SSD2 $53.24/年）+ 官方 LowEndTalk 帖 2026-11-07（订 ASSD/SSD/HDD 领双倍内存与带宽、回复订单号即可、部分档不参与）+ 购物车 gid=18 2026-12-01 实读（SSD0 未列=售罄，SSD1 8 台、SSD2 79 台）
 last_verified: '2026-12-01'
 verified: true
@@ -42,7 +42,7 @@ value_en: $19.49 a year (was $25.99, recurring)
 highlight_en: Annual and multi-year orders take 25% off with XY604XMHXK and renew at the same rate; reply to the official thread or open a ticket with your order number for double RAM and double monthly bandwidth on ASSD/SSD/HDD plans for the first three billing terms
 regions_en: '[US] Los Angeles (Japan and Bulgaria lines are on the same page with their own codes); 1 IPv4 plus a /64 IPv6'
 conditions_en: The coupon only works on annual and multi-year billing; doubling has to be claimed by replying or opening a ticket, and HostDare has answered that some special tiers are excluded; SSD0 is currently sold out; the discount renews at the same rate but the doubling covers only three billing terms.
-risk_en: The $19.49 SSD0 is sold out, so the real entry price is $29.99 for SSD1; the official pages disagree on port speed (1Gbps on the promo page versus 200Mbps for SSD0 and 500Mbps for SSD1/SSD2 in the LowEndTalk post), so trust the cart; the doubling must be requested and some cheap tiers are refused; these Los Angeles lines are not CN2 and get congested to China in the evening.
+risk_en: 'The $19.49 SSD0 is sold out and the cheapest orderable is the SSD1 from $29.99; port speed is given as both 1Gbps and 200/500Mbps, so trust the cart; the doubled RAM and traffic need a request and some sale tiers are excluded.'
 body_en: 'HostDare''s promo page lists three lines: Los Angeles NVMe with 25% recurring off using XY604XMHXK on annual or multi-year billing, Japan NVMe with 10% off using WWP2OEG8IM, and Bulgaria NVMe with 10% off. Los Angeles Intel NVMe after the code: SSD0 at $19.49/yr (1 core, 768MB, 10GB, 500GB/month, was $25.99), SSD1 at $29.99/yr (1 core, 1GB, 25GB, 1000GB/month, was $39.99), SSD2 at $53.24/yr (2 cores, 2GB, 50GB, 2000GB/month, was $70.99); the AMD ASSD line is $20.99 / $31.49 / $56.24 for the same sizes. HostDare''s official LowEndTalk post says ASSD/SSD/HDD orders can claim double RAM and double bandwidth by replying with the order number, valid for the first three billing terms. On 2026-12-01 the cart shows SSD0 gone (sold out), SSD1 with 8 left and SSD2 with 79.'
 steps_en:
 - Check hostdare.com/promo.html for the tiers still on sale

@@ -30,7 +30,7 @@ steps:
 - 到 figma.com/education/apply，机构类型选 Higher Education，同意条款后提交
 - 按 SheerID 表单填学校与个人信息，等几天邮件结果
 - 通过后账户变成教育版 Professional：学生1年、教师2年，到期前重申
-risk: '只在部分国家地区可用，官网没列名单；学校邮箱被自动拒多半是域名还没进Figma系统，要找SheerID（figmasupport@sheerid.com）或Figma支持；验证后再改账户邮箱会直接吊销教育资格；AI工具（Figma Make等）与Figma Sites只给高校与bootcamp用户，K-12和高中没有；到期不重申就不是教育版了。'
+risk: '只在部分国家地区可用，官网没列名单；学校邮箱被自动拒多半是域名没进系统，要找 SheerID；验证后再改账户邮箱会直接吊销资格；AI 工具只给高校与 bootcamp；到期不重申就不是教育版。'
 source_url: https://help.figma.com/hc/en-us/articles/360041061214
 source: 'Figma 官方帮助《Figma for Education eligibility, application, and verification》（2026-12-11 实读：K-12 学生与教师走学校或学区的 Enterprise、高校/bootcamp/中学拿到 Professional；资格＝够年龄自行同意＋当前在读学生或教师且用学校邮箱申请，校内非教学岗位不算；仅部分地区可用；高校要 figma.com/education/apply 选 Higher Ed 并完成 SheerID；学生1年、教师2年，期满需重新申请；用学校邮箱注册，验证后改邮箱会吊销；AI 工具与 Figma Sites 只给高校与bootcamp用户）'
 last_verified: '2026-12-11'
@@ -42,7 +42,7 @@ value_en: Free Professional plan (1 year for students, 2 for educators)
 highlight_en: 'Students and educators who apply with a school email and pass SheerID get Figma Professional free, for a year as a student and two as an educator, renewable by reapplying'
 regions_en: '[Global] Enrolled students and educators; available only in selected regions'
 conditions_en: 'You must be a current student or educator in a classroom (self-directed learning, non-profits and startups do not qualify), apply with a school email whose domain matches the institution, and for higher education or bootcamps pick Higher Education at figma.com/education/apply and pass SheerID; K-12 goes through a school or district Enterprise plan.'
-risk_en: 'Only available in selected regions, and Figma does not publish the list; a school email rejected outright usually means the domain is not in Figma''s system yet, so contact SheerID or Figma support; changing the account email after verification revokes education status; AI tools such as Figma Make and Figma Sites are limited to higher-education and bootcamp users, not K-12 or high school; if you do not reapply when the term ends, the education plan ends.'
+risk_en: 'It is open only in some countries and the site lists none; an automatic rejection of the school address usually means an unknown domain, so contact SheerID; changing the account email after verification revokes the status; the AI tools go to higher-education and bootcamp users.'
 body_en: 'Figma for Education gives enrolled students and educators free access: higher-education students, bootcamp students and secondary or high-school students get the Professional plan, while K-12 classrooms get Enterprise through their school or district. You apply at figma.com/education/apply with a school email whose domain matches your institution, pick Higher Education if you are at a university or bootcamp, and complete SheerID verification, which typically answers within a few days. Access runs one year for students and two years for educators, and you reapply if you are still studying or teaching when it ends. Note that the education status is tied to the verified email address, so changing it later ends the plan, and that AI tools and Figma Sites are reserved for higher-education users.'
 steps_en:
 - Sign up with your school email, or change your existing Figma account to it

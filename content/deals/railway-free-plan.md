@@ -27,7 +27,7 @@ steps:
 - 从 GitHub 仓库、Docker 镜像或 Railway CLI 部署服务
 - 试用结束后在 Plans 页降到 Free，按 1 个项目 / 3 个服务的限额重新部署
 - 服务闲置会休眠、靠下次请求唤醒；需要常驻再升级 Hobby
-risk: '不是常驻服务：5–10分钟无出站流量就休眠，首个请求要等唤醒；试用结束或额度用完会停掉运行中的部署，要手动降到Free再部署；每月$5用完后服务如何处理官方页未写（待核实）；对比表写Free无托管数据库（Managed databases: No），与FAQ「一键Postgres」口径差异待核实；日志只留3天。'
+risk: '不是常驻服务：5–10 分钟无出站流量就休眠，首个请求要等唤醒；试用结束或额度用完会停掉运行中的部署，要手动降到 Free 再部署；日志只留 3 天；Free 无托管数据库。'
 source_url: https://railway.com/pricing
 source: Railway 官方定价页（2026-12-05 实读：Free $0 per month — $5 of usage credits every month、No credit card required、1 project with up to 3 services、up to 1 vCPU and 0.5 GB of RAM per service、0.5 GB of volume storage、1 GB ephemeral disk、sleep after 5 to 10 minutes without outbound traffic、The Free plan does not expire；新账号 30-day trial 含一次性 $5 credits）
 last_verified: '2026-12-05'
@@ -38,7 +38,7 @@ value_en: $5 of usage a month / 1 vCPU / 0.5 GB RAM ($0 a month, no expiry)
 highlight_en: 'Railway''s pricing page lists the Free plan at $0 a month with $5 of usage credits every month, no credit card and no expiry: 1 project with up to 3 services, up to 1 vCPU and 0.5 GB RAM per service and 0.5 GB of volume storage; services sleep when idle and wake on request'
 regions_en: '[Global] New Railway accounts'
 conditions_en: No card; 1 project with 3 services, up to 1 vCPU and 0.5 GB RAM per service, 0.5 GB of volume storage; services sleep when idle, with always-on compute from Hobby up; custom domains, cron jobs and global regions are trial only, and Free gets 2 service domains; builds time out after 10 minutes.
-risk_en: 'Not always-on: services sleep after 5 to 10 minutes without outbound traffic, so the first request waits for a wake-up; when the trial ends or its credit runs out, running deployments stop until you downgrade to Free and redeploy; what happens once the monthly $5 is used up is not stated on the page (to be confirmed); the comparison table lists no managed databases on Free while the FAQ mentions one-click Postgres (to be confirmed); logs are kept 3 days.'
+risk_en: 'It is not always-on: 5–10 minutes without outbound traffic puts it to sleep and the first request waits for a wake; the trial ending or credit running out stops running deployments, which must be moved to Free and redeployed; logs last 3 days; Free has no managed database.'
 body_en: 'Railway is a PaaS (you deploy a code repo or Docker image; it is not a VPS and gives no root). The Free plan costs $0 a month with $5 of usage credits every month, no credit card and no expiry; 1 project with up to 3 services, up to 1 vCPU and 0.5 GB RAM per service, 0.5 GB of volume storage and 1 GB of ephemeral disk, with one-click Postgres, Redis, MySQL and MongoDB. Services sleep after 5 to 10 minutes without outbound traffic and wake on the next request. New accounts start with a 30-day trial: a one-time $5 credit and higher limits; when the trial ends or the credit runs out, deployments stop and you downgrade to Free on the Plans page and redeploy.'
 steps_en:
 - Sign up at railway.com (no card); new accounts start on a 30-day trial

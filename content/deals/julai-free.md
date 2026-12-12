@@ -29,7 +29,7 @@ steps:
 - 打开商店页，确认按钮是「Get」而不是价格
 - 点 Get 走 $0 结账，游戏直接进库
 - 12-15 03:00（新加坡/北京）前领完；之后在客户端下载，2.2GB
-risk: '免费期按商店页写的 12/14/2026 2:00 PM EST 结束（新加坡/北京 12-15 03:00），过了恢复 $9.99；这是开发者自己开的 -100% 直降，不在 Epic 周免 / 免费游戏页里，别按周免的节奏等；界面只有英文与俄文，没有中文；ESRB Everyone 10+（幻想暴力）；能不能领以你所在地区的商店页为准。'
+risk: '12/14/2026 2:00 PM EST 结束（新加坡/北京 12-15 03:00），过后恢复 $9.99；这是开发者自己开的 -100% 直降，不在 Epic 周免页里；界面只有英文与俄文。'
 source_url: https://store.epicgames.com/p/julai-03ca17
 source: 'Epic 商店商品页（2026-12-11 14:21 SGT 美国出口实读：「Free, was $9.99, -100%. Sale ends 12/14/2026 at 2:00 PM EST」、按钮 Get、Base Game、LKnarrative 开发与发行、2024-02-14 发行、Windows、存储 2.2GB、ESRB Everyone 10+、文本 English/Russian）+ Epic 免费游戏接口（同日逐国读取：周免列表只有 Skull and Bones 豪华版与 Mystery Game 2，没有这一条）'
 last_verified: '2026-12-11'
@@ -41,7 +41,7 @@ value_en: Full game ($9.99 list)
 highlight_en: 'Epic has cut Julai from $9.99 to $0: press Get, check out at $0 and keep it, with no card; Windows only, 2.2GB, and the interface is English and Russian only'
 regions_en: '[Global] The store page reads $0 from a US exit and does not state a regional limit; whether you can claim it depends on the store page for your region'
 conditions_en: 'An Epic Games account (free to create) and the Epic client, or just the website; the button reads Get, and the $0 checkout puts the game in your library for good, with no card and no subscription; Windows only, 2.2GB of storage.'
-risk_en: 'The giveaway ends at 2:00 PM EST on 14 December as the store states (03:00 on 15 December in Singapore and Beijing), after which it returns to $9.99; this is a 100% discount run by the developer, not Epic''s weekly freebie, so it does not appear on the free games page and the weekly rhythm does not apply; the interface is English and Russian only, with no Chinese; ESRB Everyone 10+ (fantasy violence); whether you can claim it depends on the store page for your region.'
+risk_en: 'The free window ends 12/14/2026 2:00 PM EST, which is 12-15 03:00 in Singapore and Beijing, after which it returns to $9.99; this is the developer''s own -100% cut, not an Epic weekly freebie, so do not wait on that rhythm; the interface is English and Russian only.'
 body_en: 'Julai is a small space shooter from LKnarrative: you fly a ship sideways down an endless sci-fi corridor, climb into open space and drop into technological mines, clearing turrets, bosses and sticky creatures as you go; red hearts restore armour, green wrenches build parts, and the Construction Yard lets you swap weapons and assemble your own ship. It came out on 14 February 2024 for Windows and needs 2.2GB. This is not Epic''s weekly freebie but a 100% discount run by the developer: the store page reads Free, was $9.99, and the sale ends at 2:00 PM EST on 14 December (03:00 on 15 December in Singapore and Beijing). Sign in, press Get and check out at $0, and the game stays in your library with no card and no subscription. The interface is English and Russian only.'
 steps_en:
 - Sign in to or create an Epic Games account and install the Epic client

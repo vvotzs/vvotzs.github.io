@@ -23,7 +23,7 @@ steps:
 - 登录一次，让它做一个能验证的改代码任务
 - 用 freebuff --continue 接着上次会话，会话按项目存在本地
 - 注意额度按本地时区午夜重置、不结转
-risk: 代价是额度与隐私：计时模型按倍率扣，Free 表里少数模型标 Unlimited，但多数强模型消耗更快；beta 期额度与模型价格可能变，合理使用下即使还有余额也可能暂停会话；代码经云端模型处理，官方条款（2026-12-26 生效版）要求一人一号、禁止用 VPN 伪装地区，并对会收集数据训练的模型授予可转授权、可出售给第三方的内容使用许可证。
+risk: '代价是额度与隐私：强模型扣得更快，beta 期价格会变，有余额也可能被暂停会话；代码经云端处理，条款（2026-12-26 生效版）禁止 VPN 伪装地区，并对用于训练的模型授予可出售许可。'
 source_url: https://freebuff.com/plans
 source: Freebuff 官方 Plans 页（2026-12-12 实抓：$0/月、No card required、30 hours refilled daily、推荐模型约15小时、本地时区午夜重置）+ 官方 FAQ（2026-12-08 更新）+ 服务条款（Last updated Nov 25, 2026，Effective Dec 26, 2026）
 last_verified: '2026-12-12'
@@ -34,7 +34,7 @@ value_en: Free ($0, 30 hours of allowance a day, about 15 on the recommended mod
 highlight_en: 'A free coding agent from the Codebuff team: desktop, phone, terminal and web, with no API key and no credit card. Text ads in the app pay for the models, and the free tier refills 30 hours of allowance a day, counted per model (about 15 on the recommended DeepSeek V4.1 Flash), reset at local midnight without rollover.'
 regions_en: '[Global] Some models and allowances vary by region per the terms; no list published'
 conditions_en: 'No card or API key, just a sign-in: the free tier lists 30 hours of allowance refilled daily, counted in hours with per-model multipliers (about 15 on the recommended DeepSeek V4.1 Flash; a few models in the Free tab are marked Unlimited), in one-hour sessions with unlimited messages. Hours reset at midnight local time and do not roll over; sign in to confirm your account''s allowance. You must be 18 or older, and the company may ask for a phone number or ID plus a selfie for verification.'
-risk_en: 'The trade-off is allowance and privacy: metered models are counted with multipliers, so strong models use up the allowance faster even though a few models in the Free tab say Unlimited; beta allowances and model prices can change, and fair use can pause a session even with hours left. Code runs through cloud models, and the terms version effective 26 December 2026 grant a sublicensable licence over content on models that collect data for training, while requiring one account per person and banning VPN region spoofing.'
+risk_en: 'The price is quota and privacy: strong models burn the clock faster, prices may change in beta, and a session can be paused with time left; code is processed in the cloud, and the terms (effective 2026-12-26) ban VPN region spoofing and grant a resellable licence over training content.'
 body_en: 'The free coding agent from Freebuff and Codebuff: it runs on desktop, phone, terminal and web, costs $0 a month, needs no card or API key, and is paid for by text ads in the app. Usage is measured in hours: the free tier refills 30 hours of allowance daily, counted per model (about 15 hours on the recommended DeepSeek V4.1 Flash), and hours reset at local midnight without rollover. A few models in the Free tab are listed as Unlimited. The figure your signed-in account shows is the one that counts, and users must be 18 or older, with a phone number or ID plus selfie sometimes required.'
 steps_en:
 - Install with npm install -g freebuff and run it in your project, or use the desktop app

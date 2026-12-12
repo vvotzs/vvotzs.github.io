@@ -53,7 +53,7 @@ steps:
 - 在本机直接安装，或给出同行设备的 QR 码／手动码让对方装
 - 出发前先装好，落地打开该 eSIM 即自动连上当地网络
 - 荷兰境外用量按包计，包用完可在 App 内再买一档
-risk: 荷兰档的 unlimited 限速 100/20 Mbit/s，人多时跑不满；境外档价格按国家/区域不同，€3／€6／€10 只是起价；App 在荷兰区商店上架最稳，其他地区能否直接下载未核实；无号码，不能打电话收发普通短信；预付包不支持退款、过期即失效；同一账号最多 6 台设备的规定按官方说明执行，别超；页面为荷兰语，英文只有「Read in English」入口。
+risk: '荷兰档 unlimited 限速 100/20 Mbit/s，人多时跑不满；境外档 €3／€6／€10 只是起价；App 在荷兰区商店最稳，其他地区能否下载未核实；无号码，预付包不退款、过期即失效。'
 source_url: https://www.odido.nl/simwallet
 source: Odido 官方 SimWallet 页（2026-12-09 实读：荷兰 24 小时 €2.50 无限、限速 100/20 Mbit/s、7 天 €12.50、30 天 €25；境外 2GB/24h 从 €3、5GB/7天 从 €6、10／20／40GB/30天 从 €10；140+ 国；App 内 3 分钟开通；不需个人信息、非客户可买；最多 6 台同行设备；热点；到达自动激活；国家清单含 China）
 last_verified: '2026-12-09'
@@ -70,7 +70,7 @@ steps_en:
 - Install on this phone, or hand the QR code or manual code to a companion's device
 - Install before departure; on arrival the eSIM connects to the local network by itself
 - Outside the Netherlands data follows the bundle, and another bundle can be bought in the app
-risk_en: 'Dutch bundles say unlimited but are capped at 100/20 Mbit/s and slow down under load; travel bundle prices differ by country and region, so EUR 3, EUR 6 and EUR 10 are starting prices; the app is distributed in the Dutch stores and availability elsewhere is unverified; there is no number, so no calls or ordinary SMS; prepaid bundles are not refundable and expire; the six-device limit is enforced as stated; the page is in Dutch with only a Read in English link.'
+risk_en: 'The Dutch unlimited tier caps at 100/20 Mbit/s and slows when busy; the €3, €6 and €10 abroad tiers are starting prices only; the app is safest from the Dutch store and availability elsewhere is unverified; there is no number, and prepaid packs are non-refundable and expire.'
 body_en: "SimWallet is Odido's own prepaid eSIM, sold on the promise of no subscription and no personal details: 24 hours of unlimited data in the Netherlands for EUR 2.50, labelled at up to 100/20 Mbit/s, or EUR 12.50 for seven days and EUR 25 for 30 days. Travel bundles are metered - 2 GB for 24 hours from EUR 3, 5 GB for seven days from EUR 6 and 10, 20 or 40 GB for 30 days from EUR 10 - across more than 140 countries and regions, with regional packs such as Asia, and the country list includes mainland China. What stands out is that the page states no personal details are needed and you do not have to be an Odido customer, and that the eSIM runs alongside an existing physical SIM. Everything is bought in the SimWallet app, which Odido says takes three minutes; install before departure and the eSIM connects by itself on arrival. One order can be installed by QR code or manual code on up to six phones or tablets of travelling companions, and hotspot use lets a laptop share the data. The page is in Dutch with a single Read in English link, and prices differ by country and region, so EUR 3, EUR 6 and EUR 10 are starting prices shown next to the destination picked in the app."
 source_en: 'Odido official SimWallet page (read 9 December 2026: EUR 2.50 for 24 hours unlimited in the Netherlands capped at 100/20 Mbit/s, EUR 12.50 for 7 days, EUR 25 for 30 days; abroad from EUR 3 for 2 GB in 24 hours, EUR 6 for 5 GB in 7 days, EUR 10 for 10, 20 or 40 GB in 30 days; 140+ countries; three-minute setup in the app; no personal details and no Odido subscription needed; up to six companion devices; hotspot allowed; automatic connection on arrival; the country list includes China)'
 ---

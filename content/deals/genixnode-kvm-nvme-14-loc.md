@@ -26,7 +26,7 @@ steps:
 - 付款后在控制台拿 IP 与 root 密码，SSH 直连或进 VNC 控制台
 - 需要 LET 加送 1 周就在其官方帖回复订单号
 - 有跑路顾虑就按月付，别一次买多年
-risk: 2026 年 5 月成立的新商家，成立不足一年，有跑路风险，只提供 7 天退款；社区还没有长期运行实测，重要业务别放上去；LET 帖里多人反馈结账页按钮价 / 地区价 / 汇总价三处不一致，以汇总价为准；$2.99 只有伊斯坦布尔，其他地区实际贵一倍以上；黑五特价 11/23 才公布，现在买不一定是最低价。
+risk: '2026 年 5 月才成立，成立不足一年，有跑路风险，只提供 7 天退款；社区没有长期实测，重要业务别放上去；按钮价、地区价、汇总价三处不一，以汇总价为准；$2.99 只有伊斯坦布尔。'
 source_url: https://lowendtalk.com/discussion/223647/genixnode-kvm-nvme-vps-in-14-locations-4gb-ram-from-2-99-mo-1-week-free-for-let
 source: 访客投稿（2026-11-22 00:31）+ LowEndTalk 官方 offer 帖（2026-11-21）+ 官网 genixnode.com/vps 与伊斯坦布尔页（2026-11-22 读取）+ LowEndBox（2026-11-09）
 last_verified: '2026-11-22'
@@ -37,7 +37,7 @@ value_en: Istanbul 4GB KVM at $2.99/mo ($2.39/mo billed yearly)
 highlight_en: 2 vCPU / 4GB / 40GB NVMe / 1Gbps / unmetered (fair use); $2.99/mo in Istanbul, $28.70/yr; KVM full root with SSH and one dedicated IPv4, 14 locations
 regions_en: '[Global] Istanbul $2.99; Europe, US and Canada $6.19; Hong Kong and Sydney $7.63; Dallas and Singapore out of stock'
 conditions_en: $2.99 applies only to Istanbul and other regions add a surcharge, so trust the checkout total (button and dropdown prices differ); unmetered traffic follows fair use, with a temporary throttle above 100Mbps averaged over six hours; one dedicated IPv4 rather than NAT or IPv6-only; full KVM root with SSH, though no blocked-port list is published, so ask support about 25 and others before ordering; signup needs only an email.
-risk_en: Founded in May 2026, so under a year old, with run-away risk; only a 7-day refund. No long-term community report yet, so do not put anything important on it. Several LET posters found the button, region and summary prices disagreeing; trust the summary. $2.99 is Istanbul only, and other regions cost more than double. The Black Friday specials only appear on 23 November, so buying now may not be the lowest price.
+risk_en: 'The host launched in May 2026, less than a year old, so it could vanish, and refunds last 7 days only; there are no long-run community tests, so keep important work off it; the button, regional and summary prices disagree, so trust the summary; $2.99 applies to Istanbul only.'
 body_en: 'KVM VPS from GenixNode LLC (registered in Wyoming, founded May 2026): Nova x4 has 2 cores, 4GB, 40GB NVMe, a shared 1Gbps port, unmetered traffic under fair use and one dedicated IPv4, at $2.99 a month in Istanbul or $2.39 a month annually ($28.70 a year), $6.19 in Europe, the US and Canada and $7.63 in Hong Kong and Sydney; Pulse x8 (8GB) and Apex x12 (12GB) are also offered. Quarterly billing takes 10% off, half-yearly 15% and annual 20%. The site promises full KVM root, VNC console, rescue mode, DDoS protection and free backups, provisioning in 1-2 minutes, and takes Stripe cards, Alipay and crypto. Replying to the official LowEndTalk thread with an order number adds a week, and Black Friday pricing appears there on 23 November.'
 steps_en:
 - Open genixnode.com/vps, pick Nova x4 and a region (Istanbul is cheapest) and check the cart summary before paying

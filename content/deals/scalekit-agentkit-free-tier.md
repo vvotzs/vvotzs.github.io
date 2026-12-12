@@ -23,7 +23,7 @@ steps:
 - 建一个 Virtual MCP Server，只挂这个 agent 需要的工具，拿到 MCP 地址
 - 把地址填进 Claude / Cursor / 自建 agent，按用户授权跑通一次调用
 - 在用量页盯住 10,000 次/月的免费额度，接近上限再决定是否升 Growth
-risk: 官方页面自相矛盾：Free 卡片写「10,000 tool calls / mo」，同页对比表 Free 一列写「Tool calls / month 5K」，两个数字不一致，以注册后控制台显示为准（待核实）；免费层要自己申请并维护各家 OAuth 凭据，不是开箱即用；超出后按 $0.50/1K 计费，量大时账单会跑得很快。
+risk: '官方页面自相矛盾：Free 卡片写每月 10,000 次，同页对比表写 5K，以注册后控制台为准（待核实）；免费层要自己维护各家 OAuth 凭据；超出后按 $0.50/1K 计费。'
 source_url: https://www.producthunt.com/products/scalekit
 source: Scalekit 官方定价页（2026-11-19 核验）+ Product Hunt 2026 年 11 月月榜（第 6）
 last_verified: '2026-11-19'
@@ -34,7 +34,7 @@ value_en: 'Free: 10,000 tool calls a month'
 highlight_en: One MCP gateway across 1,100+ connectors and 55,000+ tools (Salesforce, GitHub, Slack, Google Drive…), with every action run as the user who asked, inside the scopes they granted. The free tier includes 10,000 tool calls and 10,000 trigger events a month.
 regions_en: '[Global] Developer and team SaaS accounts; the free tier costs nothing, Growth is $99 a month'
 conditions_en: The free tier needs your own OAuth credentials for each service (Scalekit does not obtain them); allowances reset monthly; beyond them, upgrade to Growth or pay as you go; SSO, SCIM, BYOK, HIPAA BAA and VPC or on-premises are Enterprise only.
-risk_en: 'The official page contradicts itself: the Free card says 10,000 tool calls a month while the comparison table below lists 5K for Free, so check your own dashboard after signing up. The free tier needs your own OAuth apps and credentials, so it is not plug-and-play. Overage is $0.50 per 1K calls, which adds up quickly on busy agents.'
+risk_en: 'The page contradicts itself: the Free card says 10,000 tool calls a month while the comparison table says 5K, so trust the console after sign-up (unconfirmed); the free tier needs your own OAuth credentials for each service; overage bills at $0.50 per thousand.'
 body_en: 'An MCP gateway for agents heading to production: 1,100+ connectors and 55,000+ tools including Salesforce, GitHub, Slack and Google Drive behind one gateway, with AgentKit handling OAuth and integration and every action running as the user who asked, within the scopes they granted. Virtual MCP Servers give each agent only the tools it needs, custom connectors bring in internal APIs, Triggers start an agent the moment an email arrives and every call is logged. Free is $0 a month with 10,000 tool calls, 10,000 trigger events, unlimited connected accounts, your own credentials and community and email support. Growth at $99 a month gives 100,000 calls plus $0.50 per extra 1,000 and 50,000 events plus $3 per 1,000.'
 steps_en:
 - Sign up at scalekit.com and create an environment

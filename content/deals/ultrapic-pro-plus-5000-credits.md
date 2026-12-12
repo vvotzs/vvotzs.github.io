@@ -29,7 +29,7 @@ steps:
 - 粘贴 9E17-BB65-F4B6-F363，确认后再次点 Activate
 - 到 Account Settings › Credit Details 核对 5000 credits 与到期日
 - 先在免费样图上试一轮，确认导出分辨率与授权符合你的用途
-risk: 官方活动页在当前网络下返回 403，条款只能靠赠品站与 App 内提示间接核对；赠品码可能限个人、限次数，过期或名额用完后直接失效；credits 有独立有效期，激活后要自己去 Account Settings 看；上传图片按条款视为非机密，别传客户素材；赠品是个人非商用授权，商用需另买；页面功能与价格可能随时调整。
+risk: '官方活动页在当前网络下返回 403，条款只能靠赠品站与 App 提示间接核对；赠品码可能限个人、限次数，过期或名额用完即失效；credits 有独立有效期；上传图片视为非机密，别传客户素材。'
 source_url: https://techno360.in/ultrapic-pro-for-free-ai-photo-editor-giveaway/
 source: UltraPic 官方 App（2026-11-22 打开 ultrapic.com 确认站点与产品线，赠品在 App 内兑换）+ 赠品页 techno360（2026-11-17：激活码、5000 credits、$29.99 等价、逐项 credit 消耗、12-31 截止）+ ShopDD 日文页（2026-11-18）与 Mooseek 意大利文页（2026-11-18）交叉核对同一枚码 + OneHack（2026-11-19 实测截图）
 last_verified: '2026-11-22'
@@ -40,7 +40,7 @@ value_en: 5,000 credits (≈$30)
 highlight_en: 'AOMEI''s browser-based UltraPic photo editor is running another giveaway: enter the code 9E17-BB65-F4B6-F363 in the official app for 5,000 credits and the full Pro+ toolset, including cutouts, AI backgrounds, batch edits, 2-8x upscaling, magic eraser and watermark removal, with the code stated to run until 31 December 2026.'
 regions_en: '[Global] A web tool; enter the code in your account after signing up; personal, non-commercial licence'
 conditions_en: An UltraPic account (Google, Apple or email); the code is advertised as valid to 31 December 2026 (timezone unstated); gift credit has its own expiry shown under Account Settings > Credit Details; personal, non-commercial licence; uploads are treated as non-confidential.
-risk_en: The vendor's campaign page returned 403 from this network, so terms come from the official app and giveaway partners rather than the campaign page itself; the code may be limited per person or revoked once the allocation runs out; the credits have their own expiry that must be checked after activation; uploads count as non-confidential, so avoid client material; the licence is personal and non-commercial; features and prices can change without notice.
+risk_en: 'The campaign page returns 403 on this network, so terms come from the gift site and in-app notes; the code may be per-person and limited, dying on expiry or when stock runs out; credits carry their own expiry; uploads are treated as non-confidential, so keep client material out.'
 body_en: 'AOMEI''s browser-based AI image tool for e-commerce shots: one-click cutout and background swap, AI-generated scenes, batches of 50, generative fill, magic eraser, watermark removal and up to 8x upscaling. Pro costs $9.99 a month for 500 credits and Pro+ $29.99 for 5,000. This giveaway is the Pro+ 5,000: after registering, click the avatar, choose Enter Activation Code, paste 9E17-BB65-F4B6-F363 and confirm twice. Usage is 1 credit per HD download, 1 per batch background removal, 5 per two AI backgrounds and 5 per 2x upscale, so up to 5,000 cutouts or 1,000 upscales.'
 steps_en:
 - Open ultrapic.com/app and sign up or sign in with Google, Apple or email

@@ -31,7 +31,7 @@ steps:
 - 点首页「+」激活 eSIM（可先不安装），拿到 100MB
 - 到 App 设置里添加优惠码 TRAVELDEALZ，回首页再免费购买 1GB 全球流量
 - 出国后开启该 eSIM 的数据与数据漫游
-risk: TRAVELDEALZ 是社区流传的活动码，官方网页未公示，是否仍可用以 App 内下单结果为准；TMX 只见于德国优惠站（2026-09-23 更新），未在官方页核实，二者是同一份1GB权益、不能叠加；2026-12-01 起为纯流量产品、没有号码，收不到任何验证码，需要号码请另配一张卡；长期不用会失效。
+risk: 'TRAVELDEALZ 是社区流传的码，官方未公示，能否用以下单结果为准；TMX 只见于德国优惠站，与它是同一份 1GB、不能叠加；纯流量没有号码，收不到验证码；长期不用会失效。'
 source_url: https://www.uscardforum.com/t/topic/533715
 source: 美卡论坛 2026-09 实测帖（含安装步骤与多国 DP）；官方 App 内优惠码入口；2026-12-01 复核：redbullmobile.com 首页写明 Red Bull MOBILE Data 为 app-based data plan、套餐页无号码/通话/短信项（纯数据），另 DealDoktor 德国优惠页（2026-09-23 更新）仍列 TMX 码送1GB 全球流量，官方页未公示任何码
 last_verified: '2026-12-01'
@@ -42,7 +42,7 @@ value_en: 1.1GB (about $10)
 highlight_en: Register for 100MB of global data free, then enter code TRAVELDEALZ in the app settings for another 1GB free — 1.1GB in total, valid about a year, with no credit card and no KYC
 regions_en: '[Global] Global roaming data from an Austrian operator (data roaming must be on); activation works in mainland China in tests'
 conditions_en: An eSIM phone; email signup; add the code in app settings; data only, with no number, calls or texts; lapses after about six months unused; once per account and device; if TRAVELDEALZ fails, TMX is worth trying (listed by a third-party site, not published officially).
-risk_en: TRAVELDEALZ is a community-circulated campaign code that isn't published on the official site, so whether it still works depends on the app at order time. TMX appears only on a German deal site (updated 23 September 2026) and isn't verified on the official page; both are the same 1GB benefit and don't stack. Since 1 December 2026 this is a data-only product with no number, so no verification texts arrive — pair it with another card if you need a number.
+risk_en: 'TRAVELDEALZ is a community code the site never publishes, so the order result decides; TMX appears only on a German deals site and grants the same 1GB, so they do not stack; data only, with no number for verification texts; about six months unused and it lapses.'
 body_en: 'Red Bull MOBILE''s data eSIM gives 100MB of global data at signup, and entering TRAVELDEALZ in the app''s promo code field orders another free 1GB global pack, 1.1GB in all, which community tests put at about a year of validity. Signup needs only an email and password with no card or KYC. Rechecked 1 December 2026: the official product page describes only an app-based data plan and the plan pages list no number, calls or texts, so it is data-only with no Austrian number range (the earlier number is gone) and cannot receive texts or make calls. Buying more costs money once the combined data runs out. A German deal site also still lists a backup code, TMX, entered the same way in the app''s settings for another 1GB — the same benefit, not additive — though the official site does not publish it.'
 steps_en:
 - Download the Red Bull MOBILE app from the App Store or Google Play

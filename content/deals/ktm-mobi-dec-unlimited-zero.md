@@ -32,7 +32,7 @@ steps:
 - 付款下单（0 韩元），收到 KakaoTalk 下载 mobi App 的通知
 - 在 mobi App 用韩国手机号与邮箱完成验证并登记 eSIM
 - 购买后 180 天内发行 eSIM，出发前装好，落地后把数据线路切到这张 eSIM
-risk: 需韩国手机号与 App 验证，中国大陆用户实际很难参加；「无限」档每天是否有高速上限活动页没写（上一期日本档是每天 1GB 后降到 384Kbps，待核实）；参加过站内 mobi 自家站 8 国 300MB 0 元活动（mobi-year-end-8country-300mb-free）的用户大概率被「免费赠送活动」条款排除，两者只能二选一，先选价值更高的这一档；页面标题仍沿用「가을 맞이」旧标题；可能提前结束。
+risk: '需韩国手机号与 App 验证，大陆用户很难参加；「无限」档每天是否有高速上限没写（上一期日本档 1GB 后降到 384Kbps，待核实）；参加过 mobi 8 国 300MB 活动的会被排除。'
 source_url: https://ktmmobile.com/event/eventDetail.do?eventBranch=E&ntcartSeq=1772&sbstCtg=E
 source: kt M모바일官方直营店活动页（2026-12-04 实读：기간 2026.12.01~2026.12.31；mobi 첫 구매 시 3개국 무제한 데이터 0원；1인 1개 한정、7개 상품 중 1개；日本无限 3 天 9,625→0、4 天 12,500→0、2GB/日·3日(1+1) 10,250→0，中国无限 3 天 10,380→0、4 天 14,000→0，越南无限 4 天 13,250→0、5 天 17,663→0；9/10/11 月直营店活动与其他免费赠送合作活动购买者不能买；发行期限购买后 180 天、有效期发行后 90 天；可能提前结束）；2026-12-04 复核：中国大陆可用，标 cn_usable
 last_verified: '2026-12-04'
@@ -43,7 +43,7 @@ value_en: One of seven plans at KRW 0 (up to KRW 17,663, about $12)
 highlight_en: kt M mobile's direct store runs a Dec 1-31 offer where first-time mobi buyers pick one of seven unlimited eSIMs for Japan, China or Vietnam at KRW 0, including China unlimited for 3 or 4 days; one per phone number
 regions_en: '[KR] First-time buyers, Korean number needed'
 conditions_en: Buy only through the direct store's campaign page; one item per phone number, and only one of the seven; buyers from the September, October or November direct-store free offers or other partners' free giveaways are excluded; Korean phone and email verification required; eSIM-capable phones only; the offer may end early.
-risk_en: A Korean number and app verification make this hard to use from mainland China; the page does not say whether the unlimited plans have a daily high-speed cap (last round's Japan plan slowed to 384 Kbps after 1 GB a day, to be confirmed); if you took mobi's own 8-country 300MB free offer you are probably excluded under the free-giveaway clause, so the two are effectively either-or and this one is worth more; the page still carries its old autumn headline; the offer may end early.
+risk_en: 'A Korean number and app verification are required, which mainland users will struggle to meet; the page does not say whether the unlimited tier has a daily cap (last season''s Japan tier fell to 384Kbps after 1GB, unconfirmed); takers of the 8-country 300MB offer are likely excluded.'
 body_en: 'mobi, the roaming eSIM brand of KT''s MVNO kt M mobile, is running a year-end offer at the direct store from 1 to 31 December 2026: first-time buyers choose one of seven plans for KRW 0. The options are Japan unlimited for 3 days (normally KRW 9,625) or 4 days (12,500), a Japan 2GB-a-day 3-day buy-one-get-one pack of two (10,250), China unlimited for 3 days (10,380) or 4 days (14,000), and Vietnam unlimited for 4 days (13,250) or 5 days (17,663). After ordering you get a KakaoTalk message to install the mobi app, verify with a Korean phone number and email, and register the eSIM; it must be issued within 180 days of purchase and is valid for 90 days after issue.'
 steps_en:
 - Open the kt M mobile direct store's December mobi page and choose one KRW 0 plan for Japan, China or Vietnam

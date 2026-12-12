@@ -28,7 +28,7 @@ steps:
 - 完成身份验证（证件 + 地址证明 + 自拍）
 - 在礼品页选择免费卡或免手续费转账
 - 在有效期内使用券
-risk: 各地区礼遇不同（英国/欧洲常见免费卡或 £500 免手续费，澳洲等为返现）；手续费抵扣不是现金，不能提现。2026-10 起外区 Wise 会在护照国与注册居住国不一致时抽查当地居留许可证、≥90 天长签或 UK eVisa（含 share code），英区/加区已有大批账号被抽查；国区账号无实体卡。
+risk: '各地区礼遇不同（英国/欧洲常见免费卡或 £500 免手续费，澳洲为返现）；手续费抵扣不是现金，不能提现；2026-10 起会抽查护照国与居住国不一致者的居留许可或 UK eVisa。'
 source: Wise 官方帮助中心（三种邀请计划条款）
 last_verified: '2026-11-19'
 verified: true
@@ -38,7 +38,7 @@ value_en: £75
 highlight_en: 'Invited new customers choose one: a free card (saving £7) or no fees on their first transfer up to £500'
 regions_en: '[UK/EU] Mainly the UK and EEA; other markets have different perks under local terms'
 conditions_en: New Wise customers only; the invite link can still be attached within 30 days of registering; the fee-free voucher must be used within six months of registering and excludes taxes and same-currency top-ups.
-risk_en: Perks differ by region (the UK and Europe usually get the free card or £500 fee-free while Australia gets cashback); fee credit isn't cash and can't be withdrawn.
+risk_en: 'Perks differ by market (free card or £500 of fee-free transfers in the UK and Europe, cashback in Australia); fee credits are not cash and cannot be withdrawn; since 2026-10 Wise spot-checks residence permits or UK eVisa where passport and residence differ, with many UK accounts checked.'
 body_en: Register with Wise through an existing customer's invite link and choose either a free physical card (a £7 saving) or fee-free transfers up to £500; the referrer earns £15, £25 or £35 in fee credit by tier once the invitee sends £200+ across borders.
 steps_en:
 - Open the invite link and sign up for Wise

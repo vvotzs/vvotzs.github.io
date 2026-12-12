@@ -26,7 +26,7 @@ steps:
 - 在手机或电脑上装对应客户端（Android / iOS / Windows / macOS / Linux），用同一个账号登录
 - 连接后保留 Best available 自动选出口，或在国家 / 城市列表里挑延迟低的节点
 - 北京时间每天 08:00 额度自动回到 30 GiB；当天用完会停，等刷新或另买一次性流量包
-risk: 出口是社区成员的住宅宽带，可用性与延迟随 Provider 在线状态波动，免费档不保证固定节点或持续可用；住宅 IP 仍会被目标站风控、弹验证码；每天 30 GiB 双向合计，用完即停；免费档限 2 台设备，SOCKS5 / WireGuard 要 Pro；2026-07 之前 Android 端曾默认共享本机网络，新装默认 Never，用之前建议在 Account → Settings 确认 Provide 为 Never。
+risk: '出口是社区成员的住宅宽带，可用性与延迟随 Provider 在线状态波动，不保证固定节点；住宅 IP 仍会被风控、弹验证码；每天 30 GiB 双向合计，用完即停；免费档限 2 台设备。'
 source: URnetwork 官方套餐页与数据说明 ur.io/products、ur.io/docs/about-your-data（2026-11-21 复核）+ X 社区实测讨论（@taiyanghere 2026-11-21 等）
 last_verified: '2026-11-21'
 verified: true
@@ -36,7 +36,7 @@ value_en: ≈ $5/mo (UR Pro tier)
 highlight_en: Get 30 GiB of free data every day (about 900 GiB a month) with no card and no trial, on Android, iOS, Windows, macOS and Linux, up to 2 devices at once.
 regions_en: '[Global] Every platform on one account; exits are member residential nodes in 108 countries'
 conditions_en: No card and not a trial; the allowance resets at 00:00 UTC without carry-over; at most two devices online; using others' exits does not require sharing your network, since Provide defaults to Never; free has hosted HTTPS proxies only; data counts both ways, including traffic between your own devices.
-risk_en: Exits are members' home connections, so availability and latency swing with which providers are online, and no fixed node or uptime is promised on the free tier; residential addresses still hit bot checks and captchas; 30 GiB counts both directions and stops when used up; the free tier is capped at 2 devices and leaves SOCKS5 and WireGuard to UR Pro; before July 2026 the Android app shared your connection by default, new installs default to Never, so confirm Provide is set to Never under Account, Settings.
+risk_en: 'Exits are members'' home broadband, so availability and latency follow their uptime with no fixed node; the home IP still trips risk checks and captchas; the 30 GiB counts both directions and stops when used; the free tier allows 2 devices.'
 body_en: 'An open-source decentralised privacy network from BringYour, Inc. (Delaware) whose site counts 106,524 providers across 108 countries. The Community tier is neither a trial nor card-bound: each account gets 30GiB daily at 00:00 UTC, about 900GiB a month, without carry-over, and once used, new connections simply stop rather than throttling. Sign in with email or phone and password, Google, Apple or a wallet, or take an Instant Account that needs no details and issues a recovery phrase. Two devices can be online at once; Android, iOS, Windows, macOS, Linux and the Chrome, Edge and Firefox extensions share one account, with system clients routing all traffic and extensions only the browser. Free also includes five hosted HTTPS proxies, while SOCKS5 and WireGuard belong to Pro at $5 a month or $40 a year with 10TiB a month; an Operator API and urn_ API keys allow programmatic JWTs and exit selection.'
 steps_en:
 - Sign up at ur.io with an email or phone number and password, Google, Apple or a wallet; if you use an Instant Account, save the recovery phrase

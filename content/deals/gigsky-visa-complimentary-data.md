@@ -31,7 +31,7 @@ steps:
 - 进入 Visa 权益页，输入本人 Visa 卡号验证资格
 - 按卡等级选择免费流量档与目的地
 - 安装 eSIM，落地后连网自动激活，按官方提示把 GigSky 线路设为数据线路
-risk: 额度按卡等级与发卡地分档，普通卡只有 1GB/7–15 天；GigSky 的地区页与 Visa 权益页更新不同步（美国页 2026-12-11 仍写 Visa Infinite 3GB/15 天旧档），以 App 验卡结果为准；Travel Essentials 只给三档 Visa Infinite；需在 App 内验证卡号，会有隐私顾虑；365 天档装了不激活不开始计时，但 GigSky 可随时改条款或终止合作。
+risk: '额度按卡等级与发卡地分档，普通卡只有 1GB/7–15 天；地区页与 Visa 权益页更新不同步，以 App 验卡结果为准；GigSky 可随时改条款或终止合作。'
 source: Visa 官方 GigSky 优惠页（visa.com.sg/en_sg/visa-offers-and-perks/gigsky/181738，2026-12-11 10:06 SGT 复核：六档、100GB 上限、活动期 2026-12-09 01:00 GMT 至 2029-11-30 16:00 GMT、每人每个日历年一次）；GigSky 港澳持卡人页 2026-12-11 复核同口径（六档、365 days from activation、Travel Essentials、Visa Destinations 最多 7 天不限量）；GigSky 美国页与 U.S. Bank 页同日仍列旧档（Visa Infinite 3GB/15 天、Signature 1GB/15 天、Platinum/Gold/Classic 只有 3 天不限量），更新滞后；此前 2026-11-29 实测与 2026-12-01 降档口径已被本版取代
 last_verified: '2026-12-11'
 verified: true
@@ -41,7 +41,7 @@ value_en: ≈ $25 (1GB–100GB global data by card tier)
 highlight_en: 'Verify your own Visa card in the GigSky app: Visa Infinite gets 25GB for 365 days (up to 100GB), Signature 3GB, Platinum 1GB, Gold/Classic 1GB for 7 days, with up to 30% off later plans'
 regions_en: '[Global, by issuer] 175+ destinations, with the allowance set by card tier and issuing country across six tiers (US, Canada, Japan, Hong Kong/Macau, Latin America and others); the three Visa Infinite tiers also get 365 days of Travel Essentials, and Visa Destinations add up to 7 days unlimited'
 conditions_en: A Visa card (credit or debit depending on issuer) verified by card number in the app; data activates automatically when connecting abroad and must be used within its validity; one redemption per person per calendar year; cannot be combined with other offers or exchanged for cash; benefits are withdrawn if the card is closed or no longer in good standing; home country, cruises, in-flight and maritime networks are excluded.
-risk_en: The allowance follows card tier and issuing country, and an ordinary card gets only 1GB for 7 to 15 days; GigSky's regional pages and Visa's offer page are not updated in step (the US page still showed the old 3GB/15-day Infinite tier on 11 December 2026), so the app's card check governs; Travel Essentials comes only with the three Visa Infinite tiers; you must enter the card number in the app, which raises privacy questions; a 365-day plan does not start until activation, but GigSky can change the terms or end the partnership at any time.
+risk_en: 'The allowance depends on card tier and issuing country, and a plain card gets only 1GB for 7–15 days; the regional pages and Visa''s benefits page disagree, so trust the in-app card check; the card number is verified in the app; GigSky can change terms or end the partnership at will.'
 body_en: 'Visa and GigSky moved to new tiers on 9 December 2026 and every tier is higher than before (the GigSky US page still shows the old tiers for comparison), with the biggest lift in the three Infinite tiers, each of which adds a year of Travel Essentials for messaging, email, maps, ridesharing and translation. The official page lists six card tiers: Visa Infinite Private: 100GB of global data for 365 days + Travel Essentials + 30% off later plans;
 
 Visa Infinite Privilege: 50GB for 365 days + Travel Essentials + 30% off;

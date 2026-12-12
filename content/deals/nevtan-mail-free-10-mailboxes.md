@@ -27,7 +27,7 @@ steps:
 - 后台按引导把 MX、SPF、DKIM、DMARC 记录加到域名 DNS，等验证通过
 - 建最多 10 个邮箱，每个 1GB，直接用网页版收发
 - 要在手机或 Outlook 客户端收发时，再升 Workspace Starter（$0.42/用户/月，年付）开 IMAP/SMTP
-risk: 免费版没有 IMAP/SMTP，手机邮件客户端和 Outlook 都连不上，只能在浏览器里收发；每箱 1GB 很快被附件占满，超了就要升级；NevTan 是知名度很低的新服务商（站点 2026 年才有），邮件与域名 DNS 都托管在它这儿，服务中断或停运时迁移成本高，重要业务别只放这里，建议先用不重要的域名试；域名本身要另买（约 $10/年）；「不卖数据、不投广告」只是官方自述，没有第三方审计。
+risk: '免费版没有 IMAP/SMTP，手机客户端和 Outlook 都连不上，只能浏览器收发；每箱 1GB 很快满；NevTan 2026 年才有站点，停运迁移成本高，先用不重要的域名试。'
 source: NevTan Mail 官方定价页（2026-12-02 实读：1 GB per mailbox、for up to 10 mailboxes、is free forever、no card needed、Business email on your domain for up to 10 users、NevTan AI assistant、NevTan Office；SMTP & IMAP access 从 Workspace Starter $0.42/用户/月（年付 $5.04/年）起，按月 $0.50；Drive + Mail Starter $1/邮箱/月）+ 官方 FAQ 与 free-business-email 页（永久免费、非试用、免卡、无广告不卖数据、需自有域名）+ 官方 llms.txt（引导式 SPF/DKIM/DMARC 验证）
 last_verified: '2026-12-02'
 verified: true
@@ -37,7 +37,7 @@ value_en: 1GB x 10 mailboxes
 highlight_en: 1GB per mailbox for up to 10 mailboxes free forever with no card, on your own domain with guided SPF, DKIM and DMARC verification, plus the NevTan AI assistant and Office; the free plan is webmail only, and SMTP and IMAP need Starter at $0.42 per user a month
 regions_en: '[Global] Sign up online; you need a domain of your own'
 conditions_en: Sign up with a domain of your own and pass the guided MX plus SPF, DKIM and DMARC verification before mail flows; the free tier stops at 10 mailboxes of 1GB each; IMAP/SMTP, more storage and aliases are paid (Workspace Starter from $0.42 per user a month billed yearly); the site contradicts itself (the homepage and llms.txt still say 5GB per mailbox while the pricing page and FAQ say 1GB), so trust the checkout page.
-risk_en: There is no IMAP or SMTP on the free plan, so phone mail apps and Outlook cannot connect and you can only read mail in the browser; 1GB per mailbox fills up fast with attachments; NevTan is a very new, little-known provider (its site dates from 2026) that holds both your mail and your domain's DNS, so an outage or shutdown means a costly migration, so keep important mail elsewhere and try it on a domain you do not care about; the domain itself costs money (about $10 a year); the no-ads, no-data-selling line is the vendor's own claim with no third-party audit.
+risk_en: 'The free tier has no IMAP or SMTP, so phone clients and Outlook cannot connect and mail works only in a browser; each 1GB box fills fast; NevTan''s site only appeared in 2026 and it hosts both mail and DNS, so a shutdown is costly to migrate — start with a domain you do not need.'
 body_en: 'NevTan Mail''s pricing page lists the Free tier: 1 GB of storage per user, up to 10 users per workspace, business email on your own domain for up to 10 users, the NevTan AI assistant and NevTan Office, free forever and with no card needed. The official FAQ and free-business-email page add that it is not a trial, does not expire from inactivity and is not funded by scanning mail for ads or selling data. IMAP/SMTP, more space and more features need a paid plan: Workspace Starter is $0.42 per user a month billed yearly ($5.04 a year) or $0.50 monthly and includes 30GB, unlimited users and SMTP & IMAP access; Drive + Mail is priced per mailbox at $1 (30GB), $2 (100GB) and $5 (1TB). You add MX plus SPF, DKIM and DMARC records to your domain in the admin flow before mail starts flowing.'
 steps_en:
 - Sign up at mail.nevtan.com with your name, contact email, your domain and a password, then confirm the activation email

@@ -49,7 +49,7 @@ steps:
 - 拍本人确认证件上传，填信用卡或账户转账信息
 - 选单纯 eSIM（最快 1 小时开通）或实体 SIM，完成开通手续
 - 第 2 个月结束前决定是否解约，解约免违约金
-risk: 首月按日折算，月底申请免费额度会缩水；第 3 个月自动扣 4,378 円/月，不主动解约会一直计费；同一名义只 1 条线；需要日本地址与证件，海外用户实际无法参加；eSIM 只能在日本网络使用，回国不可用、不支持中国大陆漫游。 日本运营商普遍有 eUICC EID 白名单，第三方实体卡多数要走客服登记；本条未查到该品牌逐条实测。
+risk: '首月按日折算，月底申请免费额度会缩水；第 3 个月自动扣 4,378 円/月，不主动解约会一直计费；同一名义只 1 条线；需日本地址与证件，海外用户实际无法参加；回国后不能漫游数据。'
 source: Y!mobile 官方活动页与「2ヵ月目までSIM無料お試し」提供条件书（2026-11-21 核验，受付 2026-10-08 起、结束日未定）+ ケータイ Watch（2026-10-09）+ クポミル（2026-11-10）；2026-12-01 复核：Y!mobile 试用契约前 4 个月不能用海外数据，不标 cn_usable；2026-12-12 复核：官方活动页仍在（受付 2026-10-08 10 时起、结束日未定），提供条件书确认事务手续费 3,850 円全免、シンプル3 M 30GB/月 前 2 个月基本费 0 円、第 3 个月起 4,378 円/月
 last_verified: '2026-12-12'
 verified: true
@@ -59,7 +59,7 @@ value_en: 60GB over 2 months + ¥3,850 setup fee waived (≈$37)
 highlight_en: Apply online for Simple 3 M at 30GB per month and the base fee is zero through the second month with the 3,850 yen setup fee also waived and no cancellation penalty; from month three it is 4,378 yen per month; Japan local network only, no mainland China roaming
 regions_en: '[JP] Japanese number and network; Japanese address and ID required, no data roaming in mainland China'
 conditions_en: Order Simple 3 M as SIM-only or eSIM-only from the designated page (new line, MNP or number transfer); Japanese address, ID and payment method; one line per person; anyone who used the old SIM Trial or this benefit is excluded; billing moves to ¥4,378 a month in month three; voice and SMS roam (incoming SMS free) but new SIM-only contracts cannot use overseas data in the first four months.
-risk_en: The first month is prorated, so applying late in the month shrinks the free allowance; from month three the 4,378 yen monthly fee is charged automatically unless you cancel; one line per name; a Japanese address and ID are required, so an overseas user cannot practically join; the eSIM works only on Japanese networks and does not support mainland China roaming. Japanese carriers generally run eUICC EID whitelists and most third-party cards need customer-service registration; no per-brand test was found for this one.
+risk_en: 'The first month is prorated, so a late-month start shrinks the free portion; from month 3 it bills 4,378 yen a month until you cancel; one line per name; a Japanese address and ID are needed, so overseas users cannot really join; there is no data roaming back home.'
 body_en: 'Order Simple 3 M (30GB a month) on SIM only or eSIM only from the designated page: the ¥3,850 setup fee is waived, the base fee is ¥0 for two months from the first billing month, phone and BB service fees are reduced over the same period and cancelling costs nothing (even the ¥858 cancellation fee inside two months). From month three it is ¥4,378 a month, and the first month is prorated. eSIM activates online within an hour, physical SIMs post next day, and the offer cannot combine with referral campaigns that pay PayPay points.'
 steps_en:
 - Open Y!mobile's official two-month free trial page and click Start the SIM trial

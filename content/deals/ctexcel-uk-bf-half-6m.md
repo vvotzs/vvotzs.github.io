@@ -48,7 +48,7 @@ steps:
 - 选 eSIM 或实体卡、选 6 个月用量，结算时在优惠码栏填 CTEXCEL50，确认价格变为 £4.95/30 天、合计 £29.70
 - 付款后用邮箱里的二维码装 eSIM（或等实体卡寄到），装卡前先准备好英国/欧盟 IP 或可拉起 WiFi Calling 的环境
 - 插卡/启卡后在 WiFi Calling 状态下拨 888 激活，收到激活邮件即完成，随后 10 天内发条短信或打一通电话留使用记录
-risk: 实测出口 IP 被部分库标为海外动态代理池（NodeSeek 2026-11-26 DP），不适合当干净原生 IP；漫游网速偏慢；只有 4G、无 5G；新用户专属，老卡不能享受；WiFi Calling 激活是硬门槛（iOS 26 部分版本要虚拟定位）；eSIM 换机 £3/次；到期后按原价 £9.90/30 天续。
+risk: '出口 IP 被部分库标为海外动态代理池；只有 4G，漫游网速偏慢；WiFi Calling 激活是硬门槛（iOS 26 部分版本要虚拟定位）；换机 £3/次；到期按 £9.90/30 天续。'
 source_url: https://www.nodeseek.com/post-1081782-1
 source: CTExcel 官方订购页（2026-11-26 实读：新用户专享、最多 6 个月半价、不含 £4.9 套餐、优惠码 CTEXCEL50；中英通 22GB £9.9/30 天、含 5GB 欧洲、500 分钟英国本地通话）+ NodeSeek post-1081782（2026-11-26 下单实测 £29.70 六个月）+ 奶昔论坛 thread-16658（2026-11-26：活动 11/25–12/16、新用户限、WiFi Calling 激活）
 last_verified: '2026-11-26'
@@ -59,7 +59,7 @@ value_en: GBP 29.70 saved
 highlight_en: 'New customers get the first order half price: the 22GB plan (shared UK and mainland China data, 5GB usable in Europe) drops from GBP 9.90 to GBP 4.95 per 30 days, up to 6 months for GBP 29.70, with 500 UK minutes and unlimited UK texts; activation needs WiFi Calling'
 regions_en: '[UK] CTExcel UK on the EE network; data works while roaming in mainland China; the plan includes 5GB of European roaming'
 conditions_en: New customers only; existing lines cannot take the discount and a new card is required. The GBP 4.9 tier is excluded. CTEXCEL50 must be entered at checkout and covers at most 6 months. First activation needs a UK/EU network or WiFi Calling before dialling 888, with usage within 10 days. eSIM or physical SIM, no contract.
-risk_en: Community tests on 2026-11-26 found the exit IP listed as a dynamic overseas proxy pool, so it is not a clean residential IP; roaming speeds are slow; 4G only; the discount is for new customers only; WiFi Calling is a real barrier (some iOS 26 builds need location spoofing); moving the eSIM to a new phone costs GBP 3; after six months it renews at GBP 9.90 per 30 days.
+risk_en: 'Its exit IP is flagged as a foreign dynamic proxy pool by some databases; there is only 4G and roaming is slow; activation through Wi-Fi Calling is a hard gate (some iOS 26 builds need a fake location); a new device costs £3; renewal is £9.90 per 30 days.'
 body_en: 'China Telecom Europe''s UK brand has a Black Friday code: new customers enter CTEXCEL50 at checkout for half price on the UK-China plan, up to six months, excluding the GBP 4.9 tier. The 22GB plan normally costs GBP 9.90 per 30 days; half price is GBP 4.95, or GBP 29.70 for six months, including 22GB shared between the UK and mainland China (5GB of it usable in Europe), 500 UK minutes and unlimited UK texts. It runs on EE with 4G only. First activation must happen on a UK or EU network, or by pulling up WiFi Calling and dialling 888, and the line needs usage within 10 days. Keeping the number takes any billable action within 180 days, such as one GBP 0.1 text. The 365-day China annual plan was withdrawn in September 2026.'
 steps_en:
 - Open the free-SIM page on ctexcel.com/uk and choose the UK-China 22GB plan at GBP 9.9 per 30 days

@@ -48,7 +48,7 @@ steps:
 - 邮箱收到二维码与号码，扫码安装并在网页完成激活
 - 按需充值：€2 起续 92 天，或一次 €50 续 360 天
 - 到期后 270 天内补一笔充值即可保留号码，超期销号
-risk: €3 返话费是官网促销，随时可能结束；克罗地亚对预付费有登记要求，下单页实际要求以当时为准；有效期天数按充值额计算，充小额只给 92 天，别按「€2 保一年」理解；大陆漫游只保证收短信，开数据很贵；VoWiFi 对预付卡不开放（客服确认）；付款卡可能被风控拒绝，余额不退。 第三方实体 eUICC：2026-07 社区实测 9eSIM 能写入但不兼容、联网不可用，建议直接用 eSTK。
+risk: '付款卡可能被风控拒绝；余额不退；有效期按充值额算，充 €2 只给 92 天；大陆漫游只保证收短信，开数据很贵。'
 source_url: https://shuzijumin.com/thread-9375-1-1.html
 source: A1 Hrvatska 官方 SIM-promo 页与《Uvjeti korištenja A1 usluge na bonove》(2025-12-01 生效) + 官方漫游资费与伙伴网络页（2026-11-21 核验：中国漫游伙伴 China Mobile / China Unicom、接收短信免费）+ 数字居民论坛原帖《克罗地亚 A1 eSIM，无需 KYC，3 欧开卡…》(2026-04-02)
 last_verified: '2026-11-21'
@@ -59,7 +59,7 @@ value_en: EUR 3 starter (EUR 3 back as credit); about EUR 8 a year to keep
 highlight_en: Buy the eSIM for EUR 3 on the official SIM-promo page; the QR code and number arrive by email and the EUR 3 comes back as account credit. A EUR 2-14 top-up buys 92 days, EUR 50-100 buys 360 days, and a 270-day window after expiry still receives SMS.
 regions_en: '[HR] A +385 number opened fully online; mainland roaming partners are China Mobile and China Unicom'
 conditions_en: 'Buy the eSIM on the SIM-promo page for €3, with the QR code and number by email and €3 back as credit; outside Croatia only eSIM is sold (physical SIMs ship domestically); validity follows the terms: 180 days from activation, then 2-14 euros for 92 days, 15-29 for 120, 30-49 for 180 and 50-100 for 360, recoverable within 270 days of expiry; an unlocked eSIM phone; an international card; no passport upload in community tests, though Croatian law requires registration, so follow the page; the €3 credit is a promotion that may end.'
-risk_en: 'The EUR 3 credit-back is a webshop promotion that can end anytime; Croatian prepaid registration requirements apply and the order page''s actual fields govern; validity depends on the top-up amount, so a small top-up buys only 92 days and the claim of EUR 2 keeping a number for a year does not hold; roaming in mainland China guarantees SMS reception only, as data is expensive; VoWiFi is closed to prepaid per A1 support; cards may fail fraud checks and credit is not refundable. Third-party eUICC: a community test in July 2026 found 9eSIM writes the profile but it is incompatible and never goes online, so use eSTK instead.'
+risk_en: 'The payment card may be rejected by fraud checks; the balance is not refunded; validity follows the top-up, so €2 buys only 92 days; roaming in mainland China covers texts only, with data very expensive.'
 body_en: 'The eSIM option on the SIM-promo page costs €3: choose eSIM, enter an email and contact details, pay online and the QR code arrives immediately, then scan, activate and get a +385 number, with the €3 returned as credit since the terms give €3 for registering details. A free physical SIM on the same page ships only inside Croatia, so eSIM is the only remote option. Validity runs 180 days from activation, after which top-ups buy days: 2-14 euros gives 92, 15-29 gives 120, 30-49 gives 180 and 50-100 gives 360; for 270 days after expiry the line only receives calls and texts and a top-up rescues it before the number closes. In mainland China the roaming partners are China Mobile and China Unicom on 4G/LTE with incoming texts free; Wi-Fi calling is closed to prepaid, since support confirmed prepaid VoLTE was withdrawn and Wi-Fi calling remains a business-plan feature.'
 steps_en:
 - Choose the eSIM option on the official SIM-promo page, enter an email and contact details and pay EUR 3

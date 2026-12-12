@@ -30,7 +30,7 @@ steps:
 - 自筹资金选 Activate Founders；有加速器或投资机构背书的，向其索取 Org ID 申请 Activate Portfolio
 - 填写产品、融资阶段与公司资料，关联已升级 Paid Tier 的 AWS 账号后提交
 - 等 5–10 个工作日的邮件结果，通过后在账单控制台查看额度与到期日
-risk: 申请制，AWS可能核发低于申请额的金额；额度有到期日，但官网未写具体有效期（待核实）；终身上限金额官网未公布（待核实）；Free plan账号不能领，须先升级Paid Tier，额度用完照常计费；不能用于Marketplace（Bedrock第三方模型除外）、Route 53域名注册或转入、预留实例与Savings Plans预付费、挖矿；额度不可转让或出售。
+risk: '须先升级 Paid Tier 才能领，Free plan 不行；额度用完照常计费，到期日与终身上限官方均未公布（待核实）；不能用于 Marketplace、Route 53 域名、预留实例预付或挖矿。'
 source_url: https://aws.amazon.com/startups/credits
 source: AWS 官方 Activate Credits 页（2026-12-05 实读：Founders 起步 $1,000、最高 $5,000；Portfolio 最高 $200,000 需 Org ID；AI 初创邀请制 $200,000+；B 轮前、成立 10 年内、AWS 账号须 Paid Tier；5–10 个工作日答复）+ AWS Startups FAQ（再次申请须更高金额且只发差额、终身上限、Org ID 只能用一次、同时只能一份申请、不适用 AWS 中国区域、额度有到期日、不可转让）+ AWS Free Tier FAQ（Free plan 不能领 Activate 额度）
 last_verified: '2026-12-05'
@@ -41,7 +41,7 @@ value_en: From $1,000, up to $200,000 (set by stage)
 highlight_en: Self-funded startups apply for Activate Founders, from $1,000 up to $5,000. With an Org ID from an accelerator, angel or VC, Portfolio goes up to $200,000.
 regions_en: '[Global] Applied for online; pre-Series B and founded within 10 years, not for AWS China Regions'
 conditions_en: Pre-Series B, founded within 10 years, with a website or public profile; the AWS account must be on the Paid Tier (Free plan accounts are not eligible); Portfolio needs an Activate Provider Org ID, and each Org ID works once; one application at a time; a new application must be for more than the previous award, pays only the difference and stops at a lifetime maximum, so it is not a fixed yearly grant.
-risk_en: Application-based, and AWS may award less than you applied for; credits expire but the official pages do not give the validity period (unverified); the lifetime maximum is not published (unverified); Free plan accounts are not eligible, so you must upgrade to the Paid Tier and usage beyond the credits is billed; credits do not cover Marketplace (except third-party models on Bedrock), Route 53 domain registration or transfer, upfront fees for Reserved Instances or Savings Plans, or crypto mining; credits cannot be transferred or sold.
+risk_en: 'The account must be on the paid tier first, as the free plan cannot claim; usage after the credit is billed normally, and neither the expiry nor the lifetime cap is published (unconfirmed); it cannot pay for Marketplace, Route 53 domains, reserved-instance prepayments or mining.'
 body_en: 'AWS Activate gives promotional credits by funding stage: Activate Founders is for self-funded startups, starting at $1,000 with up to $5,000 for some; Activate Portfolio needs an Org ID from an Activate Provider (accelerator, angel investor, VC and so on) and goes up to $200,000; beyond Portfolio there are invite-only AWS Credits for AI Startups ($200,000+). Common requirements: pre-Series B (Series A included), founded within 10 years, a working website or public profile, and an AWS account on the Paid Tier plan. You create an AWS Builder ID, complete the Activate profile, link an AWS account and submit; AWS says to expect an answer within 5-10 business days. Credits have expiration dates and cover most AWS services plus third-party models on Bedrock.'
 steps_en:
 - Open aws.amazon.com/startups/credits, press Apply now and create an AWS Builder ID with your work email

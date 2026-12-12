@@ -30,7 +30,7 @@ steps:
 - 用链接注册 Zilch、完成身份验证并获批 Zilch 卡
 - 把 Zilch 卡加进 Apple Pay / Google Pay
 - 在店内用 Zilch 卡刷一笔 Tap and Pay，双方各得 £5 Rewards
-risk: 推荐页与帮助中心口径不完全一致（官网写需首笔店内 Tap and Pay，帮助中心只要求 30 天内完成身份验证并拿到卡）；金额随活动浮动，限时双倍档已结束，现在以 £5 为准，最终以 App 内 Rewards 到账为准；需真实英国信用记录与身份验证，同设备批量注册会被风控；Rewards 非现金、不可转让，Zilch 属先买后付、影响征信且有逾期费用。
+risk: '推荐页与帮助中心口径不一（官网要首笔店内 Tap and Pay，帮助中心只要 30 天内验证并拿卡）；金额随活动浮动，以 App 内 Rewards 为准；Zilch 先买后付，影响征信、有逾期费。'
 source_url: https://www.zilch.com/uk/referral/
 source: Zilch官网推荐页实读（2026-12-09：推荐好友完成首笔 Tap and Pay 消费后双方各得 £5 Rewards）+ 官方帮助中心推荐条款（被推荐人 30 天内用链接注册、完成身份验证并拿到 Zilch 卡，双方各得 £5，10 个工作日内入账，推荐次数不限）+ 第三方复核（referralplug、honestcodes 均于 2026-12-08 核为 £5；10 月的 £15 推荐人加码已于 2026-10-19 结束）
 last_verified: '2026-12-09'
@@ -41,7 +41,7 @@ value_en: £5 (≈$6.6)
 highlight_en: 'Zilch''s standing referral reward: a friend registers through your link, passes ID checks and gets the Zilch card within 30 days, and both sides receive £5 in Rewards within 10 working days, with no cap on referrals'
 regions_en: '[UK] UK residents with a UK credit file'
 conditions_en: UK resident, 18+; new to Zilch; a UK credit file is needed (forum reports suggest a month of history); register through the referral link, pass ID checks and get the Zilch card within 30 days; the public referral page also mentions a first in-store Tap and Pay purchase, which the help-centre terms do not require, so the app balance is authoritative.
-risk_en: The referral page and the help-centre terms differ slightly (the page mentions a first in-store Tap and Pay, the help centre only requires ID checks and the card within 30 days); the amount moves with promotions, the limited double-reward window has ended, £5 is the current level and the app balance is the proof; real UK credit history and ID checks are required and bulk signups on one device are targeted by risk checks; Rewards are not cash and cannot be transferred, and Zilch is buy-now-pay-later with credit-file impact and fees for missed payments.
+risk_en: 'The referral page and help centre disagree (the site wants a first in-store Tap and Pay, the help centre only verification and a card within 30 days); amounts move with campaigns, so trust the in-app Rewards; Zilch is buy-now-pay-later with late fees that hits your credit file.'
 body_en: 'Zilch''s standing referral programme: share your referral link with a friend, and once the friend registers through it within 30 days, passes ID checks and is issued the Zilch card, both sides receive £5 in Rewards, credited within 10 working days, with no limit on the number of referrals. The public referral page also says the friend needs a first Tap and Pay purchase, while the help-centre terms only require registration, verification and the card within 30 days. Rewards offset spending inside the app and are not cash. The friend must pass ID checks; forum reports say roughly a month of UK credit history is needed to be accepted. The limited £10 double-reward window that ran to 30 November 2026 has ended.'
 steps_en:
 - Ask an existing Zilch user for their referral link

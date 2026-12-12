@@ -28,7 +28,7 @@ steps:
 - 在账户里挑后缀与前缀登记DynDNS域名，最多3个
 - 复制对应设备的更新URL填进路由器或客户端（FRITZ!Box/Synology/cron等）
 - 要HTTPS就在支持DNS Challenge的机器上用acme.sh或Certbot签Let's Encrypt证书
-risk: 二级域名所有权在IPv64.net手里，免费额度、后缀与条款随时可能调整；免费二级域名不能直接托管Cloudflare（官方仅支持NS记录、未保证可托管，实测不可直接托管），网传「可套CF」需自行验证；3个域名只够家庭网络/NAS/自建服务做入口，不适合正式站点；不能当注册商把域名转出；德国小公司运营、无SLA，服务终止需自己改DNS。
+risk: '二级域名所有权在 IPv64.net，额度与后缀随时可能调整；免费二级域名不能直接托管 Cloudflare（实测不可）；3 个域名只够家庭网络；德国小公司运营、无 SLA。'
 source_url: https://2libra.com/post/domain-service/iwbArYG
 source: IPv64.net官方DynDNS页（2026-11-24实读：免费版3个DynDNS域名、19个后缀、DynDNS2、A/AAAA、ACME支持、Prox IT UG运营、德国托管）+ 2Libra帖（2026-11-23，标注每人可注册3个）
 last_verified: '2026-11-24'
@@ -39,7 +39,7 @@ value_en: 3 free domains, long term
 highlight_en: 'A free DynDNS run by Germany''s Prox IT UG: registration and use cost nothing, each account gets 3 DynDNS domains under 19 suffixes including ipv64.net, ipv64.de, home64.de, nas64.de and vpn64.de, with DynDNS2, separate A/AAAA updates and IPv6 prefixes, plus Let''s Encrypt through acme.sh or Certbot DNS challenges'
 regions_en: '[DE] Operated by Prox IT UG in Mülheim an der Ruhr, Germany; registration open worldwide, with 3 DynDNS domains per account on the free tier'
 conditions_en: Free registration is enough; the free tier caps you at 3 DynDNS domains per account; it is DNS only, with no web hosting or mailboxes; free subdomains cannot be hosted on Cloudflare (the service only supports NS records and does not guarantee it works); the subdomains belong to IPv64.net and cannot be transferred out; your own domain needs to stay registered elsewhere with nameservers pointed here.
-risk_en: The subdomains stay the property of IPv64.net, so free limits, suffixes and terms can change at any time; free subdomains can't be hosted on Cloudflare directly (IPv64 only supports NS records and does not guarantee it, and it does not work as commonly claimed), so treat any "Cloudflare-ready" advice as unverified; three domains are enough for a home network, NAS or self-hosted service entry point but not for a real site; it cannot act as a registrar or transfer domains out; it is a small German company with no SLA, so a shutdown means moving your DNS yourself.
+risk_en: 'IPv64.net owns the subdomain and may change the free allowance and suffixes; free subdomains cannot be hosted on Cloudflare (tested), so the claim that they can needs your own check; three domains only suit a home network or self-hosted service; a small German company runs it with no SLA.'
 body_en: IPv64.net is a free DynDNS service from Germany's Prox IT UG. Registration and use cost nothing, and the free tier allows 3 DynDNS domains per account under 19 suffixes such as ipv64.net, ipv64.de, home64.de, nas64.de and vpn64.de. It speaks DynDNS2, updates A and AAAA records together or separately, supports IPv6 prefixes and ignores the shared IPv4 behind DS-Lite or CGNAT. Ready-made update URLs exist for FRITZ!Box, Speedport, UniFi, MikroTik, OPNsense, Synology and a Linux cron job. You can issue Let's Encrypt certificates through the DNS challenge with acme.sh or Certbot, and the DNS servers sit behind load balancers with DDoS protection and failover. You can also point your own domain's nameservers here to manage records, though IPv64 is not a registrar.
 steps_en:
 - Open ipv64.net/dyndns and click Register now (free, no card)

@@ -51,7 +51,7 @@ steps:
 - 在加购／附加服务一步勾选免费 eSIM，确认订单
 - 订单确认后用拿到的兑换码在有效期内激活，按提示把 eSIM 装到手机
 - 到目的地启用该 eSIM 的数据；流量不够时在提供商处充值，别在有效期内删卡
-risk: 不是无条件免费：得先下单酒店或机票，$0 只是加购价；只在五个国家目的地可用；eSIM 每台设备只装一次，删了不补也不退；兑换码自预订日起 30 天过期，出行日期太晚就会作废；官方页没写流量额度、有效期与运营商，实际到手多少要到预订步骤才知道（待核实）；退订酒店时 eSIM 是否一并失效官方未写；VAT 发票要自己申请。
+risk: '不是无条件免费：得先下单酒店或机票，$0 只是加购价；只在五个国家目的地可用；eSIM 每台设备只装一次，删了不补也不退；兑换码自预订日起 30 天过期，出行日期太晚就作废。'
 source_url: https://www.traveloka.com/en-au/promotion/free-esim
 source: Traveloka 官方免费 eSIM 活动页（2026-12-09 实读：在 Traveloka 预订即 $0 加购 eSIM、免费目的地为 Indonesia／Thailand／Vietnam／Singapore／Malaysia、每张 eSIM 每台设备只能安装一次、请勿在有效期内删除、兑换码自预订日起 30 天内有效、删除不补不退、VAT 发票可按步骤申请；页面未写流量额度、有效期与运营商）
 last_verified: '2026-12-09'
@@ -67,7 +67,7 @@ steps_en:
 - Tick the free eSIM at the add-on step and confirm the order
 - Redeem the code within its validity and install the eSIM on the phone
 - Turn on data for that eSIM at the destination, top up from the provider if it runs out, and do not delete it before expiry
-risk_en: 'It is not free on its own: a hotel or flight booking comes first and USD 0 is only the add-on price; only five destinations qualify; each eSIM installs once per device and a deleted one is neither replaced nor refunded; the code expires 30 days after booking, so a trip further out misses it; the page states no allowance, validity or operator, so what you actually get shows up at the booking step (to be verified); whether cancelling the hotel cancels the eSIM is unstated; a VAT invoice must be requested separately.'
+risk_en: 'It is not free on its own: you must book a hotel or flight first and $0 is only the add-on price; only five destinations qualify; the eSIM installs once per device and deleting it is neither replaced nor refunded; the code expires 30 days after booking, so a late trip loses it.'
 body_en: "Traveloka's offer is not a free eSIM but an eSIM add-on with a booking: tick the free eSIM while booking a hotel, or a flight as the copy also puts it, on Traveloka and it costs USD 0, for Indonesia, Thailand, Vietnam, Singapore and Malaysia only. The redemption code is valid for 30 days from the booking date, so only trips inside that window can use it. The installation rule is where people trip: each eSIM installs once per device, and the page asks you not to delete it before expiry, because a deleted eSIM is neither replaced nor refunded. Moving it to another phone has to happen inside the validity period. After expiry the same eSIM can be topped up from the provider. The page names no operator, data allowance or validity period; those appear only at the add-on step inside a hotel or flight booking, so how much data arrives and for how long is only visible there."
 source_en: 'Traveloka official free eSIM promotion page (read 9 December 2026: a free eSIM add-on when you book on Traveloka, free destinations Indonesia, Thailand, Vietnam, Singapore and Malaysia, each eSIM installable once per device, do not delete it before expiry, the redemption code valid 30 days from the booking date, no replacement or refund after deletion, a VAT invoice available on request; the page does not state the allowance, validity or operator)'
 ---

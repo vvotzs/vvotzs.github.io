@@ -35,7 +35,7 @@ steps:
 - 在管理面板邀请同事：对方必须用没注册过 Proton 的邮箱，邀请 14 天内确认
 - 从旧密码管理器导出并导入，再把登录/笔记放进共享保险库
 - 需要更多设备或保险库时再升 Pass Essentials / Professional，人和数据都留在原处
-risk: 人数上限官方自己两处说得不一样（30 人 vs 3–10 人），团队超过 10 人前先问客服确认；每人只能 1 台设备，电脑手机切换用的人会很难受；只有 1 个保险库、没有文件夹，想按客户或项目分开存做不到；邀请不了已有 Proton 账号的人（很多同事其实早就有一个），邀请 14 天会过期；不含 Mail / Drive / VPN，账号本身不能收发 Proton 邮件；只有新用户能进，付费套餐不能降级回 Basic。
+risk: '人数上限官方两处说法不一（30 人 vs 3–10 人），超过 10 人前先问客服；每人只能 1 台设备、1 个保险库、没有文件夹；邀请不了已有 Proton 账号的人；不能降回 Basic。'
 source_url: https://proton.me/support/pass-basic-get-started
 source: 'Proton 官方博客《Proton Pass Basic: A free password manager for small teams》（2026-12-02 发布，实读：free forever for teams of up to 30、不绑卡）+ 官方帮助《How to get started with Proton Pass Basic》（同刻实读：30 人、每人 1 台设备、1 个保险库、10 个别名、不能邀请已有 Proton 账号的人、邀请 14 天过期、仅新用户、不含 Mail/Drive/VPN）+ 定价/宣传页 proton.me/business/pass/free-password-manager（同刻实读：「Basic plan is free forever, for 3 to 10 users」，与前者人数口径不一致）'
 last_verified: '2026-12-08'
@@ -52,7 +52,7 @@ steps_en:
 - Invite colleagues from the admin panel; each needs an email never used with Proton, and the invitation expires in 14 days
 - Export from your old password manager, import into Proton Pass, then share the vault
 - Upgrade to Pass Essentials or Professional only when you need more devices or vaults; users and data stay in place
-risk_en: 'The user cap is stated two ways by Proton itself (30 versus 3 to 10), so confirm with support before a team goes past 10; one device per user is painful for anyone switching between laptop and phone; a single vault with no folders cannot separate clients or projects; people who already have a Proton account cannot be invited, and many colleagues will; invitations expire after 14 days; Mail, Drive and VPN are not included; only new users qualify, and a paid plan cannot drop to Basic.'
+risk_en: 'The seat cap is stated twice and differently (30 versus 3–10), so ask support before passing 10; each person gets one device and one vault with no folders; people who already have a Proton account cannot be invited; only new users qualify and paid plans cannot drop to Basic.'
 body_en: 'Proton Pass Basic is a free team password manager launched on 2 December 2026 and described as free forever, with no trial and no card. It covers unlimited logins, notes and credit cards, one shared vault with viewer, editor and manager roles, item and secure-link sharing, passkeys, a built-in 2FA authenticator, end-to-end encryption and open-source apps, plus 10 hide-my-email aliases per user. The limits are one device and one vault per user, no folders, no Dark Web Monitoring and no access to Mail, Drive or VPN. Proton''s own pages disagree on team size: the help article and blog say up to 30 users, while the pricing page and comparison table say 3 to 10.'
 source_en: 'Proton blog "Proton Pass Basic: A free password manager for small teams" (published 2 December 2026, read the same day: free forever for teams of up to 30, no card) + Proton support article "How to get started with Proton Pass Basic" (read the same day: 30 users, one device and one vault per user, 10 aliases, existing Proton accounts cannot be invited, invitations expire in 14 days, new users only, no Mail, Drive or VPN) + the pricing and promo page proton.me/business/pass/free-password-manager (read the same day: "Basic plan is free forever, for 3 to 10 users"). The product page proton.me/pass/basic returns 404, so the working official pages above are used instead.'
 brand_en: Proton Pass

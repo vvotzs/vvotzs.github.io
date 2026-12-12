@@ -29,7 +29,7 @@ steps:
 - 点链接下载 Lloyds 手机银行 App，在 App 里申请一个单人活期账户（Classic 等合格账户）
 - 完成身份与信用审核，保持账户开启（不需要存指定金额、不需要直扣）
 - 开户后 35 个日历日内 £30 以 cash credit 入账，可在对账单里看到
-risk: 推荐链接 14 天内有效，过期仍能开户但双方都拿不到 £30；账户必须开在单人名下；开活期会做信用审核；只要你名下有任一 Lloyds 产品（哪怕是储蓄账户）就不算全新客户；推荐人必须是 Lloyds 或 Halifax 活期持有人（只有储蓄/信用卡不算），且每年最多收 5 笔；活动可随时变更或撤回，以官网条款为准。
+risk: '推荐链接 14 天内有效，过期仍能开户但双方都拿不到 £30；必须开单人账户；只要你名下有任一 Lloyds 产品（哪怕储蓄）就不算全新客户；推荐人每年最多收 5 笔。'
 source_url: https://www.lloydsbank.com/current-accounts/refer-a-friend.html
 source: Lloyds Bank 官网 Refer a Friend 页与完整条款实读（2026-12-09：推荐人与被推荐人各 £30、35 个日历日内到账；链接 14 天有效；被推荐人须为全新客户并在 App 内开单人活期；推荐人须持 Lloyds 任一活期或 Halifax 任一活期；推荐人每年最多 5 笔；Under 19s/Student/Money Smart/Expresscash 等账户排除；页面无截止日，属常设活动）
 last_verified: '2026-12-09'
@@ -39,7 +39,7 @@ value_en: £30 (≈$39)
 highlight_en: A customer brand new to Lloyds opens a sole current account from a referral link inside the app and keeps it open; £30 arrives as a cash credit within 35 calendar days, with no switch, deposit or direct debits, and the referrer needs a Lloyds or Halifax current account
 regions_en: '[UK] UK residents 18+ who are brand new to Lloyds and hold no Lloyds product'
 conditions_en: UK resident, 18+; the friend holds no Lloyds current or savings account, credit card, loan or mortgage (a brand-new customer); the referrer must hold a Lloyds current account (Classic, Club Lloyds, Premier, Silver, Platinum and similar) or a Halifax current account (savings and credit cards do not count); open in the app through the link as a sole account (joint does not count); keep it until the reward arrives; anyone who has had this referral reward before cannot claim it again; the link is valid for 14 days; the referrer can collect at most 5 rewards a year.
-risk_en: The link is valid for 14 days and using an older one still opens an account but pays neither side. The account must be in your sole name, and opening a current account involves a credit check. Holding any Lloyds product, even a savings account, means you are not a brand new customer. The referrer must hold a Lloyds or Halifax current account (savings or cards do not count) and can collect at most 5 rewards a year. The offer can be changed or withdrawn at any time, so the official terms govern.
+risk_en: 'The referral link lasts 14 days, and after that the account still opens but neither side gets £30; the account must be single-name; holding any Lloyds product, even a savings account, means you are not new; a referrer can receive at most five a year.'
 body_en: The invitee downloads the Lloyds app from the referral link and opens a new sole current account in the app (Classic or an eligible Club Lloyds), with no switch, set deposit or Direct Debits, keeps it until the reward lands and gets £30 as a cash credit within 35 calendar days, with £30 for the referrer too. The referrer must hold a Lloyds or Halifax current account. The link is valid 14 days from issue (later use still opens an account but earns nothing); sole accounts only, Under 19s, Smart Start, Student, Money Smart and Expresscash accounts are excluded, and a referrer can collect at most five rewards a year. The page sets no end date, so the scheme is ongoing but can be withdrawn at any time.
 steps_en:
 - Ask a friend who holds a Lloyds or Halifax current account for a freshly generated referral link (valid 14 days)

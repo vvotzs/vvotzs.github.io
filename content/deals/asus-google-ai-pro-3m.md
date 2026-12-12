@@ -24,7 +24,7 @@ steps:
 - 按提示输入机身 S/N 与 Check Number 验证资格
 - 在跳转的 Google 礼品页登录 Google 账号、绑定支付方式并点 Subscribe 开通
 - 试用到期前在 one.google.com 或 Google One App 取消，避免按标准月费自动续订
-risk: 序列号按「首个注册的账号」绑定，二手机器或代领名额可能已被占用，华硕可核验购机凭证、Google 事后也能直接取消该订阅；试用必须绑卡，到期不取消按月自动续费（AI Pro $19.99、AI Plus $4.99）；购机地与账号地区不在支持名单里就领不了，中国大陆不在名单内；华硕与 Google 可随时修改或终止活动。
+risk: '试用必须绑卡，到期不取消按月自动续费（AI Pro $19.99、AI Plus $4.99）；序列号绑给首个注册账号，二手机名额可能已被占；购机地与账号地区不在名单就领不了，中国大陆不在名单内。'
 source: ASUS 官方 ASUS×Google 活动页（2026-11-29 实读：Promotion 2026-08-10 至 2027-08-10，Redeem by 2027-09-10；AI Pro $19.99/月含 5TB、AI Plus $4.99/月含 400GB）；条款页 faq/1057238（Promotion/Redemption Period、每台序列号限领一次、到期自动续费）；机型清单 faq/1057239（AI Pro 188 款、AI Plus 487 款）
 last_verified: '2026-11-29'
 verified: true
@@ -34,7 +34,7 @@ value_en: $59.97 (3 × $19.99)
 highlight_en: On an eligible ASUS/ROG laptop, link its S/N and Check Number in MyASUS or Armoury Crate to claim 3 months of Google AI Pro (5 TB) or AI Plus (400 GB); a card is required and it renews at $19.99/mo when the trial ends
 regions_en: '[Global] Only the country/region where the laptop was bought (Google AI must be available there: AI Pro in 159 countries, AI Plus in 168); mainland China excluded'
 conditions_en: A listed, non-refurbished model; one redemption per serial number, granted to the first account that registers it; MyASUS language/region must match the country of purchase, which must be in a Google AI-supported region; a valid payment method required; not available to Google One add-on subscribers, higher-tier subscribers, non-manager family plan members or third-party/affiliate subscriptions.
-risk_en: The serial number binds to the first account that registers it, so a used machine's S/N or a second-hand claim slot may already be taken; ASUS may ask for proof of purchase and Google can cancel the subscription afterwards. A card is mandatory and the trial auto-renews monthly if you don't cancel (AI Pro $19.99, AI Plus $4.99); buying in a region outside Google AI's list disqualifies you, and mainland China is not on it; ASUS and Google may change or end the offer at any time.
+risk_en: 'The trial requires a card and renews monthly at $19.99 (AI Pro) or $4.99 (AI Plus) unless cancelled; a serial number binds to the first account registered, so a used laptop may be taken; claiming fails off the country list, and mainland China is not on it.'
 body_en: 'An ASUS × Google hardware bundle: owners of a listed ASUS/ROG/ProArt/Zenbook/Vivobook laptop (refurbished models excluded) sign in to the MyASUS app with an ASUS ID, open User Center → Member Exclusive Coupons and tap Redeem Now. Enter the machine''s serial number (S/N) and Check Number to pass the device check, then continue to Google''s gift page, add a payment method and start 3 months of Google AI Pro (5 TB of cloud storage) or AI Plus (400 GB), depending on the model — the official list has 188 AI Pro models and 487 AI Plus models. ROG/TUF gaming laptops use Armoury Crate → User Center → Redemption instead. Existing Google One members have their current plan replaced when the trial starts, with the unused part refunded.'
 steps_en:
 - Check the model against the official list (the offer page takes the full model name with trailing letters, e.g. H7607BA or G815JHR)

@@ -48,7 +48,7 @@ steps:
 - 进 Menu → Quest 先领 500MB 新用户礼，再到 eSIM 页安装一张 Global eSIM（纯数据）
 - 连上附近任意 Roam / OpenRoaming 热点完成首次打卡 +100MB，再点 Watch 看完一条广告 +100MB
 - 不够用就攒邀请（好友注册并首充 ≥$1 每人 +1GB），免费流量不用完也不会过期
-risk: 免费额度和任务随时会改（2026-02 官方刚把 WiFi 打卡的积分换成贴纸），以 App 内 Quest 当期显示为准；Global eSIM 是纯数据卡，不能接电话收短信，700MB 只够应急查地图、收消息；官方说流量不过期，但账户长期不用或被判刷量仍有回收风险；Premium eSIM 的奥地利号码要先充 $20 + $2 再 KYC，误开就变成一笔真金白银的支出。
+risk: '免费额度和任务随时会改，以 App 内 Quest 当期为准；Global eSIM 纯数据，不能接电话收短信；官方说流量不过期，但长期不用仍有回收风险；误开 Premium 要先充 $20。'
 source_url: https://roamnetwork.medium.com/new-in-roam-esim-launchpad-a8d2d4fd39e9
 source: Roam 官方 eSIM Launchpad 公告（2025-09-22：注册 500MB / 首次打卡 100MB / 首次看广告 100MB / 邀请首充 +1GB，路径 Menu → Quest） + 官网 Global eSIM 页与 user.weroam.xyz/app（2026-11-23 复核） + Premium eSIM 官方发布稿（2025-07-17：奥地利 +43 号码，$20 余额 + $2 手续费 + KYC）；2026-12-01 复核：Roam 的 Global eSIM 官方页本次未见中国在覆盖清单，暂不标 cn_usable
 last_verified: '2026-12-01'
@@ -59,7 +59,7 @@ value_en: 500MB at signup plus 100MB for the first check-in and 100MB for the fi
 highlight_en: In the official Roam app's Quest section a new user claims 500MB of global eSIM data, the first Wi-Fi check-in adds 100MB and the first video ad adds another 100MB, about 700MB in one go across 180+ countries, data only, with no card and no KYC
 regions_en: '[Global] One Global eSIM across 180+ countries, data only with no number; mainland China depends on the app''s coverage list'
 conditions_en: New Roam users, once per account and device; the official iOS or Android app with email, Apple, Google, Facebook or wallet sign-in; the first check-in needs a nearby Roam or OpenRoaming hotspot; ad and invite rewards change at any time; Premium is out of scope.
-risk_en: Free allowances and tasks change at any time (Roam reworked the points rules in February 2026), so the Quest screen is authoritative; the Global eSIM is data only, cannot take calls or SMS, and 700MB covers little more than maps and messages in an emergency; the official line is that data never expires, but an idle or flagged account can still lose it; the Premium eSIM's Austrian number needs $20 plus $2 and KYC, and opening it by mistake turns this into real spending.
+risk_en: 'Quotas and tasks change at will, so trust the current Quest screen; the Global eSIM is data only, cannot take calls or texts; the site says data does not expire, but long-idle accounts risk reclaim; opening Premium by mistake needs $20 on the card.'
 body_en: 'Roam''s app Quest: a new account gets 500MB at signup instead of the usual 50MB, 100MB for the first check-in at any Roam or OpenRoaming hotspot instead of 5MB, 100MB for watching a first ad and 1GB each for inviting a friend who tops up $1. The first two plus the ad come to about 700MB on one Global eSIM across 180+ countries, data only with no number, no card and no KYC. Free data runs through Smart Data Management, spending the gift before any top-up balance, and Roam says it never expires. The Premium eSIM with an Austrian number in the same app is not free, needing a $20+ balance, a $2 issuance fee and KYC.'
 steps_en:
 - Download the Roam app from the App Store or Google Play (official download page https://www.weroam.xyz/join_us)

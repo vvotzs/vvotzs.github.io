@@ -35,7 +35,7 @@ steps:
 - 回 App 首页确认中间显示 500 円额度
 - 买首张海外 eSIM 数据套餐时用掉额度（例价：香港 5 天 4G 929 円、泰国 5 天 980 円、新加坡 5 天 999 円）
 - 额度 1 年内有效，行前提前买也来得及（AIRSIMe 套餐最多可提前 4 个月购买）
-risk: 500 円是额度不是首单立减：只在买首张套餐时抵扣，抵不完不找零、不能提现，1 年作废；条款没写截止时区，1/11 是日本时间结束还是别的时区待核实；一个邮箱只送一次，临时邮箱不算；官方写明可能限量、额满提前结束；例价里带「每日超 1GB 限速 384kbps」的档位，下单前看清每天流量；「中国大陆可用」是官方宣传口径，逐国网络与限速仍以下单页为准。
+risk: '500 円是额度不是立减：只抵首张套餐，抵不完不找零、不能提现，1 年作废；1/11 的时区未写（待核实）；可能限量、额满提前结束；带「每日超 1GB 限速 384kbps」的档位下单前看清。'
 source_url: https://prtimes.jp/main/html/rd/p/000000004.000193299.html
 source: Shinetown Telecom 官方新闻稿（PR Times，2026-12-08 13:18 发布，2026-12-08 实读：12/8–2027/1/11、邀请码 AIRSIMJP27、500円额度只抵首次 AIRSIMe 海外 eSIM 数据套餐、取得日起 1 年有效、需邮箱与手机号、一个邮箱一次、临时邮箱不算、可能限量）+ AIRSIMe 官网 airsime.com（同刻实读：130+ 目的地、每张数据套餐含 30 分钟 AIRTALK、含中国内地与港台日韩新马泰英美套餐，日区例价另见稿件）
 last_verified: '2026-12-08'
@@ -52,7 +52,7 @@ steps_en:
 - Check that the app shows 500 yen in the middle of the home screen
 - 'Spend it on your first overseas eSIM data plan (sample prices: Hong Kong 5 days 929 yen, Thailand 5 days 980 yen, Singapore 5 days 999 yen)'
 - The credit lasts a year, and plans can be bought up to four months ahead, so buying before the trip is fine
-risk_en: 'The 500 yen is credit, not a first-order discount: it only comes off the first plan, no change is given and it cannot be withdrawn, and it expires after a year. No time zone is given for the 11 January end, so treat the last day carefully. One grant per email, temporary addresses excluded, and the campaign may end early once supplies run out. Some sample plans throttle to 384kbps after 1GB a day, so check the daily allowance. The claim that it works in mainland China is the operator''s own wording; per-country coverage and speeds stay subject to the plan page.'
+risk_en: 'The 500 yen is credit, not a first-order discount: it offsets the first plan only, unused yen is lost after a year, no change back, no withdrawal; the 11 January deadline has no time zone, unconfirmed; supply may be capped and close early; check the 1GB-then-384kbps daily cap.'
 body_en: 'AIRSIMe is the travel eSIM brand of Shinetown Telecom, a Hong Kong operator founded in 1997: 2026-12-08 to 2027-01-11, a new account registered in the AIRSIM ROAM app with the invite code AIRSIMJP27 receives 500 yen of credit, usable only on the first AIRSIMe overseas eSIM data plan and valid for one year from the day it lands. It is credit rather than a discount or free data, so an unused balance is not paid out. Sample prices put Hong Kong 5 days of 4G at 929 yen, Thailand 5 days at 980 yen, Singapore 5 days at 999 yen, Taiwan 5 days unlimited at 1,399 yen and Korea 5 days at 1,500 yen, so 500 yen covers roughly half of a short trip. Coverage is 130+ destinations with 30 minutes of AIRTALK calls in every data plan.'
 source_en: 'Official Shinetown Telecom press release on PR Times (published 2026-12-08 13:18, read 2026-12-08: 8 December 2026 to 11 January 2027, invite code AIRSIMJP27, 500 yen of credit limited to the first AIRSIMe overseas eSIM data plan, valid one year from issue, email and mobile number required, one per email, disposable addresses excluded, supplies limited) + AIRSIMe site airsime.com (read the same day: 130+ destinations, 30 minutes of AIRTALK with each data plan, plans for mainland China, Hong Kong, Taiwan, Japan, Korea, Singapore, Malaysia, Thailand, the UK and the US)'
 brand_en: AIRSIMe (Shinetown Telecom)

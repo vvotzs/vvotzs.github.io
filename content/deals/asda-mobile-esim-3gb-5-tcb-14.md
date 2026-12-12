@@ -47,7 +47,7 @@ steps:
 - 结算时 SIM 类型选 eSIM，填英国邮编与地址，用英国登记的卡付 £5
 - 在 My Account 下载 eSIM 二维码安装，并取消 Recurring bundle 避免每月自动扣
 - 每 180 天充值/买套餐或做一次计费动作保号；回 TCB 查追踪，100 天内可申诉
-risk: 返现需追踪并通过 TCB 审核，社区有 ASDA Mobile 返现不到账的反馈；比价结果按邮编与库存浮动，看不到 £5/3GB 档就不要换别的套餐；eSIM 选项时开时关，以结算页为准；180 天无充值/计费动作会限制，270 天后号码删除；中国漫游数据 £1/MB，必须关数据漫游；Wi-Fi Calling 新客激活 7 天后才可用。
+risk: '返现要经 TopCashback 追踪审核，社区有不到账反馈；£5/3GB 看不到就别换别的套餐，eSIM 选项时开时关；180 天无充值即受限、270 天删号；中国漫游 £1/MB，务必关数据漫游。'
 source_url: https://mobile.asda.com/pay-as-you-go/5-sim-plan
 source: NodeLoc 社区教程帖（2026-12-05，仅作线索；作者 TCB 链接为邀请链接，未采用）+ Asda Mobile 官方 £5/3GB 套餐页、购物车 eSIM 选项、Wi-Fi Calling、充值/180 天规则、World Group 1 漫游费率页（2026-12-06 实读）+ TopCashback 英区 Confused.com Sim Only 商家页（2026-12-06 实读：SIM Purchase £14、新客、18 个月一单、90 天验证、100 天内申诉）
 last_verified: '2026-12-06'
@@ -58,7 +58,7 @@ value_en: About £9 net (£14 cashback minus the £5 plan)
 highlight_en: A 3GB one-month plan for £5 on Vodafone, with eSIM offered at checkout; TopCashback UK's Confused.com Sim Only page pays £14, leaving about £9; one top-up or plan every 180 days keeps the number
 regions_en: '[UK] Needs a UK address/postcode and a UK-registered card; eSIM for phones only, not tablets or watches'
 conditions_en: A UK address/postcode and a Visa or Mastercard registered to a UK address are required; TopCashback counts new customers only, online orders only, one per member every 18 months; eSIM is for phones only; keep the line alive with a top-up or plan purchase or one chargeable action every 180 days; Wi-Fi Calling is free but new customers get it seven days after activation; China roaming data is £1/MB and incoming calls £1.40/min.
-risk_en: Cashback has to track and pass TopCashback's approval, and community reports include Asda Mobile cashback that never paid; comparison results vary by postcode and stock, so don't substitute another plan if the £5/3GB tier is missing; the eSIM option opens and closes, so the checkout page decides; after 180 days without a top-up or chargeable action the line is restricted, and after 270 days the number is deleted; China roaming data is £1/MB, so disable data roaming; Wi-Fi Calling starts seven days after activation for new customers.
+risk_en: 'The cashback needs TopCashback tracking and approval, with community reports of it never arriving; without the £5/3GB tier, do not switch to another plan, and the eSIM option comes and goes; no top-up for 180 days restricts the line and 270 deletes the number; China roaming is £1/MB.'
 body_en: 'Asda Mobile is a UK MVNO on Vodafone: the 3GB one-month plan costs £5 with unlimited calls and texts, no contract, 5G and up to 5GB of EU roaming. Checkout offers an eSIM (on 6 December 2026 the basket showed both Physical SIM and eSIM), with the QR code in the online account. TopCashback UK''s Confused.com Sim Only page shows £14 for a SIM purchase: enter the comparison from the cashback link, pick the Asda 3GB one-month plan at £5 and order, leaving about £9. To keep the number, top up or buy a plan at least every 180 days (the terms give a £5 minimum top-up), or make one chargeable call or text; after 180 days of no activity the line is restricted, and after another 90 days the number and credit are removed. China is World Group 1 at £1/MB for data, so turn data roaming off.'
 steps_en:
 - On TopCashback UK's Confused.com Sim Only merchant page press Get £14 Cashback and enter the comparison

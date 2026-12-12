@@ -30,7 +30,7 @@ steps:
 - 发起汇往印度的首笔汇款，金额填 ≥£100
 - 在促销码处填入活动页给出的码，确认 £10 已抵扣再付款
 - 想拿邀请奖励就让好友用你的邀请码，双方各得 £10 钱包积分
-risk: '只限印度走廊；活动页顶部写「Campaign Valid Until: 31st December 2026」，条款 2.6 却仍写 11/30，两处自相矛盾（ACE 未同步），以页顶为准——但领取前仍以付款页实际折扣为准，没抵扣就是活动已经停了；促销码必须取自活动页，社区流传的多为个人邀请码，两者不通用；钱包积分只能抵手续费，不等于现金。'
+risk: '只限汇往印度走廊；页顶写 31st December 2026、条款仍写 11/30，没抵扣就是已停；促销码必须取自活动页，社区流传的多是邀请码；积分只抵手续费，不是现金。'
 source: 'ACE Money Transfer 官方活动页与 £10 First Transfer 条款（2026-11 抓取）+ ACE 官方 Invite a Friend 说明（英国 £100 / 双方 £10）；2026-11-25 复核：官方条款页仍在，至 11-30，首笔汇印度满 £100/€100 减 £10；2026-11-26 复核：活动页条款 2.6 仍写 valid until 30th November 2026（发送国当地 23:59），页面顶部另标 31st December 2026，仍按 11/30 保守处理；2026-11-27 复核：官方活动页（first-send-bonus-India）在线，条款 2.6 仍写活动至 2026-11-30 23:59（发送国当地时间）；2026-11-30复核：官方活动页在架，页顶仍标 Campaign Valid Until: 31st December, 2026，条款与往轮一致未改；2026-12-09复核：官方活动页在架，页顶仍标 31st December 2026，条款 2.6 仍写 30th November 2026；同模板的孟加拉、尼泊尔页标题区与条款正文都写 12/31，判定本轮整体延至 12/31，印度页只是条款正文未刷新，按页顶计'
 last_verified: '2026-12-09'
 verified: true
@@ -40,7 +40,7 @@ value_en: £10
 highlight_en: New customers who have never registered with ACE use the promo code from the campaign page on a first transfer to India (£100 or €100 equivalent) and £10 comes straight off the amount payable; the page header says it runs to 12/31 while clause 2.6 has not been updated
 regions_en: '[UK] The UK, also Australia, Canada and some European countries; India is the only destination'
 conditions_en: New customers; India only; a first transfer of £100 or €100 equivalent; the campaign code from the page; applied immediately, once per household.
-risk_en: India corridor only; the page header says the campaign is valid until 31st December 2026 while clause 2.6 still says 30 November, so the page contradicts itself and the header is taken as the date, yet the discount on the payment screen is the real test — if the £10 does not come off, the offer has ended; the promo code must come from the campaign page, as the codes circulating in communities are personal invites and aren't interchangeable; wallet points only offset fees, not cash.
+risk_en: 'India corridor only; the page says it ends 31 December while the terms still say 30 November, so no discount at payment means it is over; the promo code must come from the campaign page, since most codes circulating in communities are personal referrals; wallet points offset fees only, not cash.'
 body_en: 'ACE Money Transfer''s £10 First Transfer Campaign: a new customer who has never registered or sent applies the campaign code to a first transfer to India of £100 or €100 equivalent, and the £10 comes straight off the amount due, once per order with no stacking. The India page header says "Campaign Valid Until: 31st December 2026" while clause 2.6 still dates the campaign to 23:59 local time on 30 November 2026; the Bangladesh and Nepal pages of the same template say 31 December in both places, so the round has been extended and only the India clause text is stale - the header is taken as the date. Invite a Friend gives both sides £10 of ACE Wallet credit on a UK friend''s first £100, usable against up to 50% of fees and not withdrawable.'
 steps_en:
 - Download the app from ACE's official campaign page, register and complete KYC

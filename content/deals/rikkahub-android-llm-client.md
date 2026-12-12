@@ -30,7 +30,7 @@ steps:
 - 设置 → 供应商 → 添加 OpenAI／Google／Anthropic 或「自定义」填 base URL 与 Key，也可扫二维码导入
 - 新建对话选模型（可切换供应商、调思考深度），要联网搜索就在搜索设置里填 Exa／Tavily 等 Key
 - 想让它干活再开工作区（proot Linux，免 root 带终端）或 Phone Use（授权无障碍），先用低风险任务试
-risk: 官方README明确警告站外有大量fork、fork的问题与项目无关，可能泄露隐私或索要多余权限，只从官网／GitHub Releases／Play装；模型与搜索额度全自付，内置免费兜底限流严格，别指望长期靠它；Phone Use要开无障碍权限，等于把手机交给AI点按，支付类App先别授权；项目不接受PR、310个open issues，3.3.1才修了Android 9/10导入DeepSeek崩溃与开VPN时更新失败；AGPL-3.0对分发修改版有开源义务。
+risk: '官方 README 警告站外 fork 可能泄露隐私或索要多余权限，只从官网/GitHub Releases/Play 装；模型额度全自付；Phone Use 要无障碍权限，支付 App 先别授权。'
 source_url: https://github.com/rikkahub/rikkahub
 source: GitHub rikkahub/rikkahub（2026-11-23 实读：9,130 Stars／933 forks／AGPL-3.0，master 最后推送 2026-11-21）+ 官网 rikka-ai.com/download（v3.3.1，2026-11-21，APK 15.69MB）+ Google Play me.rerere.rikkahub（1万+下载、4.6分、更新日期 2026-11-21）+ 仓库 strings.xml 与 app/build.gradle.kts（minSdk 26、无 Play Billing 依赖、内置官方免费兜底说明）
 last_verified: '2026-11-23'
@@ -41,7 +41,7 @@ value_en: Completely free (open source under AGPL-3.0, no ads, no in-app purchas
 highlight_en: 'A native Android chat client: plug in your own models, Material 3 throughout, plus a root-free Linux workspace and phone control. 9,130 stars, no ads, no in-app purchases, AGPL-3.0 source.'
 regions_en: '[Global] Works on any Android 8.0+ phone; the release APK is arm64-v8a only; no regional restriction'
 conditions_en: Android 8.0+ (minSdk 26); the official APK is arm64-v8a only, and the Play build cannot self-update; no bundled model quota, so bring your own API key or relay, and the built-in free fallback is strictly rate-limited; AGPL-3.0 obliges anyone redistributing a modified build to publish its source.
-risk_en: The README warns that many forks of RikkaHub exist and that fork problems are unrelated to the project, and a fork may leak data or request extra permissions, so install only from the official site, GitHub Releases or Play. Model and search usage is on your own bill, and the built-in free fallback is heavily rate-limited, so do not plan on it long term. Phone Use needs the accessibility service, which effectively hands the phone to the AI, so keep payment apps out of it at first. The project accepts no pull requests and had 310 open issues when checked, and 3.3.1 still fixed regressions (DeepSeek import crashing on Android 9 and 10, update downloads failing with a VPN on). AGPL-3.0 obliges anyone distributing a modified build to publish its source.
+risk_en: 'The README warns that many off-site forks exist, which may leak data or demand extra permissions, so install only from the site, GitHub Releases or Play; model and search costs are yours; Phone Use needs accessibility access, so do not grant it to payment apps yet.'
 body_en: 'A native Android LLM client written in Kotlin and Jetpack Compose (AGPL-3.0, 9,130 stars on 2026-11-23). v3.3.1 shipped on 2026-11-21: the site and GitHub Releases serve a 15.69 MB arm64-v8a APK, and Google Play lists the same app with 10,000+ downloads and 4.6 stars. Connect OpenAI, Google, Anthropic or any compatible base URL, and move provider setups between phones by QR code; it also ships a root-free proot Linux workspace, Phone Use that taps your phone through the accessibility service, MCP and Skills, web search, and SillyTavern character card import. No in-app purchases and no ads; funded by donations.'
 steps_en:
 - Install only from rikka-ai.com/download, GitHub Releases or Google Play (the README warns that outside forks may ask for excessive permissions)

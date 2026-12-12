@@ -33,7 +33,7 @@ steps:
 - 注册后在设置里确认套餐是 OG Fo；没显示就把邀请链接直接发给 Fo
 - 要代付先在 Settings > Payments 用 Stripe 表单绑卡，默认每笔付款前都会问你
 - 想在 Claude 里用：Settings > Fo MCP 按页面添加连接器
-risk: 官方写 Fo 处于 alpha 期免费，套餐名称与额度可能调整；OG Fo 也有上限，群聊短信最多替你联系 8 位非 Wajo 用户且不重置；Fo 用美国号码，打海外电话可能被拒接，短信群聊只支持美加号码；暂无 iPhone App、不支持 WhatsApp；中国大陆网络能否正常使用未核实（待核实）；代下单前核对商品、金额与商家。
+risk: '官方写 Fo 处于 alpha 期免费，套餐与额度可能调整；OG Fo 群聊短信最多替你联系 8 位非 Wajo 用户且不重置；Fo 用美国号码，海外电话可能被拒接。'
 source_url: https://wajo.ai/help
 source: Wajo 官网定价区与帮助中心「Plans and invites」2026-12-05 实读（Fo Mini 免费、1000 任务/天、每日重置；OG Fo 免费、Invite only、不限任务与通话；OG Fo 及以上用户邀请的人直接进 OG Fo，Fo mini 用户邀请只给 Fo mini；Pro Coming soon）+ 邀请落地页（OG Fo – the invite-only plan · code applied · no waitlist）
 last_verified: '2026-12-05'
@@ -44,7 +44,7 @@ value_en: Free OG Fo plan
 highlight_en: 'An AI errand agent that calls, emails, joins group chats and buys for you. OG Fo is free but invite-only: sign up through an OG member''s link to skip the line and get unlimited tasks and call time, group chats and Fo in Claude, instead of Fo Mini''s 1,000 tasks a day.'
 regions_en: '[Global] Web sign-up; Fo calls from US numbers'
 conditions_en: Only an invite link from an OG Fo member puts you on OG Fo; sign up with Google, Microsoft, Apple or email; works on the web, the Android app, email, Telegram and iMessage/SMS, with no iPhone app yet; Fo calls from US numbers.
-risk_en: 'Wajo says Fo is free while in alpha, so plan names and limits may change. OG Fo still has limits: in group texts Fo can reach at most 8 people who aren''t on Wajo, and that count never resets. Fo uses US numbers, so calls abroad may be rejected, and SMS group texts only work with US and Canadian numbers. There is no iPhone app and no WhatsApp. Whether it works on mainland China networks is unverified. Check the item, total and store before Fo buys anything.'
+risk_en: 'Fo is free in alpha and its plans and quotas may change; OG Fo has caps too, with group texts reaching at most 8 non-Wajo contacts and not resetting; Fo calls from a US number, so overseas calls may be refused; check item, amount and merchant before letting it order.'
 body_en: 'Fo, from San Francisco''s Wajo, is an AI agent that does errands: it makes calls, sends emails, coordinates in group chats, fills in web forms, pays with single-use cards and brings in a human assistant when a task needs one. Two plans are free. Fo Mini gives 1,000 tasks a day, reset daily. OG Fo is also free but invite-only, with unlimited tasks and call time, group chats and an MCP connector for Claude, ChatGPT and Claude Code. Joining through an OG Fo member''s invite link puts you straight on OG Fo with no waitlist; an invite from a Fo mini user gives Fo mini. Pro is listed as coming soon with no price.'
 steps_en:
 - Open this entry's invite link; the page reads "OG Fo – the invite-only plan · code 9RZJ5H5Z applied · no waitlist"

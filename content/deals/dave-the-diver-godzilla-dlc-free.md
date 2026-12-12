@@ -28,7 +28,7 @@ steps:
 - 确认价格显示 Free、按钮是 Add to Library
 - 点 Add to Library 加入库，不用填卡、不用PS Plus
 - 在12-31前领完；之后在PS4或PS5的游戏库里下载，两个版本都能装
-risk: '官方写的是限时免费，只从2025-06-27到2026-12-31，过了这一段可能恢复收费；页面没写没有本体能否先入库，「没买本体也能先领」只是第三方报道（Push Square）的说法，未核实；美国站页面未印地区限制，跨区账号请查当地商店页；分级ESRB Everyone 10+（轻度血腥、轻度语言、轻度性暗示、模拟赌博、饮酒）。'
+risk: '只 2025-06-27 到 2026-12-31 限时免费，过了可能恢复收费；「没买本体也能先领」只是第三方 Push Square 的说法（未核实）；跨区账号请查当地商店页。'
 source_url: https://store.playstation.com/en-us/product/UP8236-PPSA19115_00-0215443120330132
 source: 'PlayStation Store 商品页（2026-12-11 15:19 SGT 美国出口实读：价格 Free、按钮 Add to Library、官方原文「DAVE THE DIVER - Godzilla Content Pack is a time-limited free DLC, only available from [June 27, 2025] until [December 31, 2026]. Once purchased, the content will remain available even after the purchase period ends.」、PS4/PS5 双版本、发行2024-05-23、Mintrocket、Adventure、ESRB Everyone 10+、1人、Remote Play）'
 last_verified: '2026-12-11'
@@ -40,7 +40,7 @@ value_en: Content pack DLC (free for a limited time)
 highlight_en: 'The Godzilla content pack for Dave the Diver is free on the PS Store until 31 December: add it to your library and it stays, on PS4 and PS5'
 regions_en: '[Global] Free on the US store as read; claiming needs a PSN account for that store region'
 conditions_en: 'A PlayStation Network account for the store region (the US listing needs a US account) plus a PS4 or PS5; press Add to Library and it is done at $0 with no PS Plus; this is a content pack, so playing it needs the base game.'
-risk_en: 'The official wording is time-limited: free from 27 June 2025 until 31 December 2026, and it may return to a paid price after that. The page does not say whether it can be claimed without the base game; the claim that it can comes only from Push Square and is unverified. The US page states no regional limit, so check the store page for your own account region. Rated ESRB Everyone 10+ (mild blood and language, mild suggestive themes, simulated gambling, use of alcohol).'
+risk_en: 'It is free only from 2025-06-27 to 2026-12-31 and may be charged afterwards; the claim that you can redeem it without the base game comes only from third-party Push Square and is unconfirmed; check your own region''s store page.'
 body_en: 'The Godzilla content pack brings the monster into Dave the Diver: you fight it from a submarine and collect the monster figures scattered around the Blue Hole. The PS Store lists it at Free with an Add to Library button, which puts it in your account at $0 with no card and no PS Plus, and it entitles you to both the PS4 and the PS5 version. The store text calls it a time-limited free DLC, available only from 27 June 2025 until 31 December 2026, and says a copy stays available after the purchase period ends. It is an add-on, so you need DAVE THE DIVER itself to play it.'
 steps_en:
 - Sign in to store.playstation.com with a PSN account for the store region and open the Godzilla content pack page

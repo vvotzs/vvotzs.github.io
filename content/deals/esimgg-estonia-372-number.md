@@ -51,7 +51,7 @@ steps:
 - 付款后取出安装码，用手机原生 eSIM 或外置 eUICC 写入
 - 连网后等约 24 小时完成线路更新，再用账户里的「诊断」发一条测试短信确认能收
 - 把到期日记进日历，每年提前一个月做一次有效活动（发一条 €0.24 短信或用一点流量）
-risk: €2.99 不含预存，实际开卡约 30 元人民币，之后每年还要花一点钱做有效活动；官网页已把保号规则从「有效活动」预告改为「余额变动」，改口径后成本要重算；第三方验证码不保证送达，只凭某一平台可用不能当成通用接码卡；新号有 24 小时到 3 天的线路更新期；中国大陆无法打电话、发短信按 €0.24/条计费；上游运营商可随时调价甚至停服，官方只承诺提前 90 天通知。
+risk: '€2.99 不含预存，实际开卡约 30 元，之后每年还要花钱保号，官网已把「有效活动」改成「余额变动」，成本要重算；大陆不能打电话，发短信 €0.24/条；上游可随时调价或停服，只提前 90 天通知。'
 source: eSIM.GG 官网首页 / 世界覆盖与费率页（2026-11-21 更新：+372 号码 €2.99、0.88/GB 起、42 国 10GB €9、中国数据 €4.7/GB 收短信免费发 €0.24、145 国覆盖）+ 官方 FAQ 与条款（365 天有效活动保号、条款第 8 条明写上游运营商可要求改价或停服）+ 二进制博客 2026-10-16 实购实装（€2.99、约 24 小时后收到 WhatsApp 验证码、eSTKme Plus+ 可写）+ WithGoddess 2026-10-15 实测（Telegram 收码可用号段、开卡约 30 元）
 last_verified: '2026-11-22'
 verified: true
@@ -61,7 +61,7 @@ value_en: EUR 2.99 line, no monthly fee
 highlight_en: 'EUR 2.99 buys an eSIM with a +372 Estonian number, no monthly fee and a balance that never expires; one qualifying use within 365 days renews it. In mainland China it roams on China Unicom: EUR 4.7 per GB and free incoming SMS, but no voice calls there'
 regions_en: '[Global] An Estonian +372 number usable in 154+ countries; mainland roaming runs on China Unicom with no in-country voice'
 conditions_en: Buy at esim.gg from €2.99 for a number (some need a deposit); no monthly fee or real-name check, with an install code right after payment; any activity within 365 days keeps it; an unlocked eSIM phone or an eSTK or eSIM.me; third-party code delivery is not guaranteed.
-risk_en: The EUR 2.99 does not include a first balance, so real opening cost is about CNY 30, and every year needs a small paid activity. The vendor has announced moving from activity-based to balance-based keep-alive, so the yearly cost must be recalculated once that lands. Third-party codes are not guaranteed and one working platform proves nothing for others. New lines need 24 hours to 3 days of provisioning. Voice is unavailable in mainland China and outgoing SMS costs EUR 0.24. The upstream operator can raise prices or shut the service down, with 90 days' notice at best.
+risk_en: 'The €2.99 excludes the deposit, so a number really costs about 30 yuan, and keeping it means spending yearly, with the rule changed from activity to balance movement; calls fail in mainland China and texts cost €0.24 each; the carrier can reprice or shut down on 90 days'' notice.'
 body_en: 'Known as the turtle card: a prepaid eSIM with an Estonian +372 number that receives texts, takes calls and buys roaming data, priced at €2.99 for the number itself with no monthly fee and credit that never expires. It stays alive with any activity within 365 days — data, a text, a call, a top-up or a successful network connection — which restarts the year, while 365 days of nothing can reclaim the number (a change to balance-based keeping is announced). Rates as of 21 November 2026: data from €0.88 a GB in most of Europe and Asia, a 10GB pack across 42 countries for €9 including China, the US, UK, EU, Malaysia and Thailand, and in mainland China €4.7 a GB with free incoming texts, €0.24 outgoing and no voice; the site says ChatGPT and TikTok work. Tests around 30 yuan to start got WhatsApp codes on an iPhone after about 24 hours via eSTK, Telegram accepts some ranges, and the first connection needs about a day of technical updating.'
 steps_en:
 - Open esim.gg and pick a +372 number; numbers marked in red need 24 hours to 3 days before SMS works

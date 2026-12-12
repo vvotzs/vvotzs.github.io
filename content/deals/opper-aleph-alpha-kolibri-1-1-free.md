@@ -30,7 +30,7 @@ steps:
 - 在控制台添加一张卡以解锁 premium 模型
 - 用 OpenAI/Anthropic/Google SDK 指向 https://api.opper.ai/v3/compat，模型写 alephalpha/bienenelfe-1.1
 - 12/14 前调用按 $0 计费，之后按原价计费
-risk: 免费期只到 2026-12-14，之后自动按 $0.41/$0.78 每百万 token 计费，卡已绑定会直接扣款，用前先设预算或到期前撤卡；加卡是使用 premium 模型的前提，不等于必须消费；模型路由只有 EU 一条，延迟与可用性依赖 Opper 网关；模型名已从 Kolibri 1.1 改为 Bienenelfe 1.1，旧模型 id 是否仍可调用未确认（待核实），请改用新 id。
+risk: '免费期只到 2026-12-14，之后按 $0.41/$0.78 每百万 token 计费，卡已绑定会直接扣款，用前先设预算；模型 id 已改为 Bienenelfe，旧 id 未确认。'
 source: 'Opper 官方模型页 2026-12-01 实读（100% off until 6 Dec，list $0.41 input / $0.78 output，免绑卡注册、premium 需加卡）+ Opper provider 页发布线（Kolibri 1.1 于 2026-11-23 发布、262K 上下文、Apache 2.0）｜2026-12-04 复核：旧链接 kolibri-1-1 已 301 跳到 bienenelfe-1-1，页面写 Bienenelfe 1.1、Released 23 Nov 2026、alephalpha/bienenelfe-1.1、List price $0.41/$0.78 now $0、Launch offer: free until 14 Dec（endsAt 2026-12-15 00:00 UTC）、premium 需加卡'
 last_verified: '2026-12-04'
 verified: true
@@ -40,7 +40,7 @@ value_en: $0 in/out (list $0.41/$0.78 per 1M tokens)
 highlight_en: Bienenelfe 1.1 (formerly listed as Kolibri 1.1; 75B-parameter MoE, 262K context, Apache 2.0) runs through the Opper gateway at $0 input and output as a launch offer until 14 December 2026; signing up for an API key needs no card, but this premium model needs a card on file — billed at $0 during the offer.
 regions_en: '[Global] Opper gateway (EU, Germany, zero data retention); OpenAI, Anthropic and Google SDKs work unchanged'
 conditions_en: An Opper account and API key; Bienenelfe 1.1 is a premium model, so a card must be added before calling it (pay-as-you-go, no minimum, and it is billed at $0 during the offer); the free window ends 14 December 2026; model id alephalpha/bienenelfe-1.1; text in, text out, no images, audio or files.
-risk_en: The offer ends on 14 December 2026 and billing then switches to $0.41/$0.78 per million tokens, charged to the card on file — set a budget or remove the card before it expires. Adding a card is only a requirement for premium models, not a purchase. There is a single EU route, so latency and uptime depend on Opper's gateway. The model was renamed from Kolibri 1.1 to Bienenelfe 1.1, and whether the old model id still works is unconfirmed, so use the new id.
+risk_en: 'The free window ends 2026-12-14, after which it bills $0.41/$0.78 per million tokens and a bound card is charged, so set a budget or remove the card; adding a card is the price of premium models; the model id changed from Kolibri to Bienenelfe and the old one is unconfirmed.'
 body_en: 'Aleph Alpha released Bienenelfe 1.1 on 23 November 2026 (Opper first listed it as Kolibri 1.1, and the old link now redirects) as the successor to Bienenelfe 1: Apache 2.0, 75 billion parameters in total with about 3.44 billion active per token, a native 262K context and up to 131K output, with low, medium and high reasoning effort plus tool calling. Opper serves it as alephalpha/bienenelfe-1.1 on a single EU (Germany) route with zero data retention and no training; on 4 December 2026 the model page shows $0 input and output (list $0.41/$0.78 per million tokens) as a launch offer until 14 December. Signing up for Opper needs no credit card for an API key, and free models work straight away in the playground and the API.'
 steps_en:
 - Sign up at opper.ai (an API key comes without a card)

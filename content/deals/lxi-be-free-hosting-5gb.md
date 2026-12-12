@@ -22,7 +22,7 @@ steps:
 - 到邮箱点确认链接，回到 My area 的 Hosting & email 看开通进度
 - 开通后进 Virtualmin 面板建站：传文件、建 MariaDB 库，或一键装 WordPress
 - 想用自己的域名就在 LXI 买域名（托管继续免费），否则直接用 yourname.lxi.be
-risk: 平台 2026 年才上线，中英文都查不到第三方口碑；官方条款没写明长期不登录是否回收、5 GB 或流量超限怎么处理，只写「免费服务可能有各自限制」。免费子域名属于 lxi.be，做正式站等于把入口押在别人的域名上。开通要等 24–48 小时，论坛里多人反映部分节点访问慢。帖里流传的推荐码（双方各得 20,000 积分）属个人返利，本站不带。
+risk: '平台 2026 年才上线，中英文都查不到第三方口碑；条款没写长期不登录是否回收、超限怎么处理；免费子域名属 lxi.be，做正式站等于把入口押在别人域名上；开通要等 24–48 小时。'
 source_url: https://www.free8.net/thread-291605-1-1.html
 source: free8.net 免费吧论坛「德國LXI.DE免費5GB空間無限流量虛擬主機託管服務」（2026-11-19，35 回复）+ LXI.be 官方免费主机页与 llms.txt（2026-11-21 核验）
 last_verified: '2026-11-21'
@@ -33,7 +33,7 @@ value_en: 5 GB and unlimited traffic (Pro tier costs EUR 9.99/month)
 highlight_en: 'German LXI.be Free plan at EUR 0 forever: 5 GB of web space, unlimited traffic, PHP 8.3 with MariaDB, 5 .lxi.be subdomains, free SSL, no ads, plus 5,000 starter AI credits.'
 regions_en: '[Global] Servers in the EU from a Munich company with no card or contract; the panel is in German'
 conditions_en: Free gives 5GB, unlimited traffic, five .lxi.be subdomains, PHP 8.3 with MariaDB 10.11, free SSL and no ads; €0 forever with no card or contract; custom domains must be bought through LXI with hosting still free, and externally registered ones cannot attach yet; confirm the email and allow 24-48 hours for provisioning; the panel is in German.
-risk_en: The platform only launched in 2026 and has no third-party reputation in English or Chinese; the terms do not say whether idle accounts are reclaimed or what happens when 5 GB or the traffic limit is exceeded, only that free services may have their own restrictions. The free subdomain belongs to lxi.be, so a permanent site ties its address to someone else's domain. Provisioning takes 24 to 48 hours and several forum members report slow nodes. The referral codes circulating in the thread (20,000 credits for both sides) are personal referral links and are not included here.
+risk_en: 'The platform appeared only in 2026 and has no third-party reviews in either language; the terms say nothing about reclaiming idle accounts or handling overage; the free subdomain belongs to lxi.be, so a real site would sit on someone else''s domain; activation takes 24–48 hours.'
 body_en: 'A Munich company, Henley Franc UG, gives real shared hosting on its free tier: 5GB of space, unlimited traffic, PHP 8.3, MariaDB 10.11 compatible with MySQL and phpMyAdmin, free auto-issued and renewing SSL and up to five yourname.lxi.be subdomains. The site promises €0 forever with no card, contract or injected ads and links. The Virtualmin/Webmin panel creates databases, uploads and unpacks ZIPs in a browser, installs WordPress, ClassicPress or phpMyAdmin in a click, takes backups and runs cron jobs, on EU servers. Registration checks a prefix immediately and starts provisioning after email confirmation, which the site calls instant while forum tests queue 24-48 hours. Free also includes AI credit: 5,000 to start, then 1,000 a day and 10,000 a month for LXI Maker sites and Studio copy, at one credit per 200 input or 50 output tokens. The official llms.txt of 17 October 2026 says FTP and SFTP are closed in favour of the browser file manager, though third-party guides show FTPS on 2121 and SSH or SFTP on 2222, so trust the live panel.'
 steps_en:
 - Open the LXI.be free hosting page, click Start for free and enter your name, email and the subdomain prefix you want

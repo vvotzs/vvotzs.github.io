@@ -28,7 +28,7 @@ steps:
 - 按提示完成 Stripe $0.00 银行卡授权验证（不扣款、无订阅）
 - 创建首台 Small 服务器，确认规格为 2 vCPU/4GB/40GB NVMe 且标记免费
 - 描述要做的东西让 Claude 部署，得到 yourname.clodhost.com 子域；重要数据自行备份到 GitHub
-risk: 极新服务且仍在 Beta，官方没公布结束时间，Terms 保留限流、改功能与调价的权利，「永久免费」是当前承诺而非长期保证。FAQ 说 full root，但 Terms 明确禁止经 SSH 或非官方聊天界面接入服务器，实操以条款为准，别把关键业务放上去。需能过 Stripe $0 授权的卡，虚拟卡/预付卡可能被拒；NodeSeek 有人反馈排队并直言「再也不信了」，建议先备份、先当测试机。
+risk: '仍在 Beta、没公布结束时间，条款保留限流与调价；FAQ 说 full root，但条款禁止经 SSH 或非官方界面接入，别放关键业务；要能过 Stripe $0 授权的卡。'
 source_url: https://clodhost.com/faq
 source: ClodHost 官网 clodhost.com（2026-11-27 实读：First server free · first domain free · $0 card check，never charged；首页 3.3k+ builders、233k+ prompts）+ 官方 FAQ /faq（卡只做 Stripe $0.00 授权、无订阅、Beta 期免费、Small 零售 $24.95/月、免费聊天仅限网页手动输入与默认模型、自动化需自带 Key）+ 官方教程 /tutorials/getting-started（Google 或 magic link 登录、$0 验证）+ NodeSeek 帖 992626（2026-10-19，楼内对排队与可信度存疑）｜暂无成功开机的社区实测
 last_verified: '2026-11-27'
@@ -39,7 +39,7 @@ value_en: Free 2C/4GB VPS
 highlight_en: 'Sign up during the beta and your first Small server stays free forever: 2 vCPU, 4GB RAM, 40GB NVMe, 20TB a month, plus a free domain for the first year with SSL; the card only takes a $0.00 Stripe authorization'
 regions_en: '[Global] No country list published; sign in with Google or an email link, and you need a card Stripe can authorize for $0'
 conditions_en: Sign in with Google or an email link, then pass a $0 Stripe card check with nothing charged; only the first Small server is free, larger sizes are billed; unlimited chat covers typing in the web box by hand, while scripts and automation need your own key; the Terms forbid reaching the server over SSH or any interface other than the official one.
-risk_en: 'A very new service still in beta: no end date is published and the Terms keep the right to throttle, change features and change prices, so ''free forever'' is today''s promise rather than a guarantee. The FAQ says full root while the Terms forbid SSH or any non-official interface, so treat the Terms as what applies and keep nothing critical there. The card must pass a Stripe $0 authorization, and virtual or prepaid cards may be refused; NodeSeek users report queues and open disbelief, so back everything up and treat it as a test box first.'
+risk_en: 'Still in beta with no end date, and the terms reserve throttling, feature changes and repricing; the FAQ promises full root, but the terms forbid SSH or unofficial interfaces, so keep nothing important there; the card must pass a Stripe $0 authorisation, and virtual cards may be refused.'
 body_en: 'ClodHost is a managed Ubuntu VPS with Claude Code pre-installed, and during the beta the first Small server is free forever: 2 vCPU, 4GB RAM, 40GB NVMe, 20TB of transfer a month, plus a free domain for the first year, automatic HTTPS/SSL and Cloudflare CDN in front. You sign in with Google or an email link, then add a card only so Stripe can run a $0.00 authorization that filters out bots; the official FAQ says nothing is charged, there is no subscription and no trial that expires, and the retail price is $24.95/mo. The server is persistent and gives you root, and the web chat runs DeepSeek V4.1 Flash without a meter; other models such as Claude need your own API key or prepaid credit at their listed rates.'
 steps_en:
 - Open clodhost.com and sign in with Google or an emailed magic link

@@ -31,7 +31,7 @@ steps:
 - 创建实例时选系统、填 hostname、root 密码与 SSH 公钥
 - 确认本机有 IPv6 再直连 SSH；没有就用 Cloudflare Tunnel 兜底
 - 需要 IPv4 时在面板加 €1.50/月的独立地址
-risk: 纯 IPv6 是硬门槛：家里的网络没 IPv6 就连 SSH 都进不去，得靠 Cloudflare Tunnel 之类的隧道，等于多一个活动部件；从 GitHub 拉代码/Actions 这类 IPv4-only 服务要另找路子；容量有限，长期跑 CPU 或内存型任务会被限；免费档条款随时可能调整，别把生产压在上面。
+risk: '纯 IPv6 是硬门槛：家里网络没 IPv6 连 SSH 都进不去，得靠 Cloudflare Tunnel；GitHub 拉代码这类 IPv4-only 服务要另找路子；长期跑 CPU 任务会被限。'
 source: NeoHeberg 官方 Tarifs 页 2026-12-01 实读（VPS Free：0 Coin / 0,00 €/mois / sans carte bancaire，512 Mo RAM、5 Go SSD、25% vCPU、250 Go 带宽/月、1 backup、root+OS 自选、IPv6 publique incluse，IPv4 另加 1,50 €/mois）
 last_verified: '2026-12-01'
 verified: true
@@ -41,7 +41,7 @@ value_en: €0 a month (IPv4 adds €1.50 a month)
 highlight_en: 'A genuinely free box in Paris: 512MB RAM, 5GB SSD, 25% of a vCPU, 250GB of traffic a month, one automatic backup and root with a choice of OS; signup is a username, email and password with no card. The catch is IPv6 only — IPv4 costs €1.50 a month extra — and it is a container rather than a full VM.'
 regions_en: '[France] Paris; public IPv6 only (no IPv4 and no NAT egress), so your own network needs IPv6 to SSH in directly'
 conditions_en: Signup is card-free but needs a username, email and password plus a bot check; IPv6 only, with IPv4 at €1.50 a month; a container rather than a full VM, so no custom kernel; 250GB a month and 25% of a vCPU only suit small sites and bots.
-risk_en: 'IPv6-only is a hard gate: a home network without IPv6 cannot even SSH in, so a tunnel such as Cloudflare Tunnel becomes one more moving part; anything IPv4-only (pulling from GitHub, for example) needs another route; the specs are small and sustained CPU or memory work will be throttled; free-tier terms can change, so keep production off it.'
+risk_en: 'IPv6-only is the hard gate: without IPv6 at home even SSH fails, so a tunnel such as Cloudflare''s is needed; IPv4-only services like pulling from GitHub need another route; capacity is limited and long CPU or memory loads get throttled; the free terms can change.'
 body_en: 'NeoHeberg lists its VPS Free as "Gratuit · 0 Coin · 0,00 € / mois · sans carte bancaire": 512MB of RAM, 5GB of SSD, 25% of one vCPU, 250GB of bandwidth a month, one automatic backup, root access with a choice of OS, Debian 13 by default and one public IPv6 address. Signing up needs only a username, email and password, plus a bot check and two-factor authentication. The trade-offs are explicit: every VPS is IPv6 only, with no IPv4 and no NAT egress, so IPv4-only services such as GitHub need another route, and the server runs as an isolated container with no custom kernel and no disk encryption.'
 steps_en:
 - Open neoheberg.fr/fr/prices, find VPS Free and click Commencer gratuitement

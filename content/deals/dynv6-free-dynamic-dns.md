@@ -30,7 +30,7 @@ steps:
 - 新建 zone，挑一个官方免费后缀与前缀，得到 名字.dynv6.net 这类主机名
 - 生成 token，把 Update API 或 DynDNS 地址填进路由器/NAS/服务器脚本
 - 要 IPv6 前缀就传 ipv6prefix 参数；要证书可用 lego 等走 DNS-01
-risk: 免费主机名所有权在 dynv6，后缀与额度可能调整；免费主机名不能接 Cloudflare，只能用它的解析；官方明确无企业级防护与 SLA，别放关键服务；更新凭 token，泄露后要立刻重置。2026-12-12 复核服务条款（2026-10-21 版）：不活跃账户可能被删除，尤其 IP 地址不经常变化的；服务也可能随时调整或停用。
+risk: '免费主机名所有权在 dynv6，后缀与额度可能调整；不能接 Cloudflare，只能用它的解析，官方明确无 SLA；更新凭 token，泄露要立刻重置；不活跃账户可能被删除。'
 source: dynv6.com 首页与 API 文档（2026-12-03 实读：免费主机名或委派自有域名、官网列出 dynv6.net/v6.army/v6.navy/v6.rocks 等后缀、REST/DynDNS/Update API/SSH/TSIG、可更新 IPv6 前缀与 Webhook、明确不提供企业级防护与 SLA）；2026-12-12 复核：首页仍写 Free for everyone（免费主机名或委派自有域名）；Update API 用 HTTP GET 同时可改 IPv4/IPv6 与前缀，DynDNS API 供路由器等标准 DDNS 客户端用（官方注明只能改 IPv4）；服务条款（2026-10-21 版）写明不活跃账户可能被删除，尤其 IP 不经常变化的
 last_verified: '2026-12-12'
 verified: true
@@ -41,7 +41,7 @@ value_en: Free dynamic DNS ($0/yr)
 highlight_en: 'A long-running free DynDNS: register and pick a hostname under dynv6.net, v6.army, v6.navy, v6.rocks and other suffixes, update A/AAAA and the IPv6 prefix automatically through REST, DynDNS2, SSH or TSIG, or delegate your own domain to it.'
 regions_en: '[Global] Free hostnames worldwide; own domains by NS delegation'
 conditions_en: Email signup; free hostnames use the official suffixes only; a free hostname cannot change nameservers to Cloudflare; your own domain must be delegated by NS; no SLA.
-risk_en: dynv6 owns the free hostnames and may change suffixes or quotas; a free hostname cannot be moved to Cloudflare, so you use its DNS; the site itself warns there is no enterprise protection and no SLA, so keep critical services off it; the token is the only key, so reset it if leaked; the terms of service (October 21, 2026) say inactive accounts may be deleted, especially those whose IP addresses do not change regularly, and the service may change or end at any time.
+risk_en: 'dynv6 owns the free hostname and may change suffixes and limits; it cannot be pointed at Cloudflare and only its own resolution works, with no SLA; updates use a token that must be reset if leaked; inactive accounts may be deleted.'
 body_en: 'dynv6 is a free dynamic DNS service that has been running for years: register and pick a free hostname under dynv6.net, v6.army, v6.navy, v6.rocks or the other listed suffixes, then point your home connection or VPS at it. Updates are flexible: a REST API, the dyn.com-compatible DynDNS endpoint, a dedicated Update API that changes IPv4, IPv6 and the IPv6 prefix together, SSH public-key login and RFC2136/TSIG, plus ready-made scripts for routers and NAS boxes and webhooks when the IP changes. You can also delegate a domain you own to dynv6 by pointing its nameservers there. The site states it does not offer enterprise-grade DDoS protection or an SLA, so keep critical services elsewhere.'
 steps_en:
 - Register at dynv6.com with an email address (free)

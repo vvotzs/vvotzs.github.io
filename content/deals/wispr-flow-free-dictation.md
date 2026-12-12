@@ -22,7 +22,7 @@ steps:
 - 用邮箱或 Google 注册免费账号（不用绑卡）
 - 在设置里开启麦克风与辅助功能权限，绑定听写快捷键
 - 在任意输入框按住快捷键说话，文字自动落进光标位置
-risk: 免费版有每周字数与会议次数上限，重度使用会撞墙；手机端额度比电脑少；会议记录（Notetaker）目前只支持 Mac、Windows 与 iPhone，Android 尚未上线；听写需要麦克风与辅助功能权限；语音会上传到云端处理，敏感内容先看清隐私条款；官方没有公布统一的每周具体字数，以 App 内提示为准。
+risk: '免费版有每周字数与会议次数上限，重度使用会撞墙；手机端额度比电脑少；Notetaker 只支持 Mac、Windows 与 iPhone；语音会上传云端，敏感内容先看隐私条款。'
 source_url: https://wisprflow.ai/pricing
 source: Wispr Flow 官网定价页（免费版内容、免绑卡、Pro $15/月，2026-11-21 核验）+ TopReferrals Wispr Flow 条目；2026-12-12 复核：定价页仍为 Free（每周听写额度、Notetaker 30 天历史）+ Pro $15/月（年付 $12）；Notetaker 平台写明 Mac/Windows/iPhone 三端；官网首页写听写支持 Mac/Windows/iPhone/Android、100+ 语言
 last_verified: '2026-12-12'
@@ -33,7 +33,7 @@ value_en: Free (Pro $15/mo)
 highlight_en: Wispr Flow's free plan covers AI dictation on Mac, Windows, iPhone and Android in 100+ languages, plus the Notetaker for meeting notes (Mac, Windows and iPhone for now) and MCP access, with no card required; only weekly limits apply and Pro is $15 a month
 regions_en: '[Global] Mac, Windows, iPhone and Android; sign up without a card; dictation in 100+ languages'
 conditions_en: No card to register the free tier; dictation on Mac, Windows, iPhone and Android; the Notetaker runs on Mac, Windows and iPhone only for now, with Android still on the roadmap; weekly dictation and meeting caps; Pro $15 a month or $12 annually; 50% off for students and 40% for educators; meeting notes need microphone access.
-risk_en: The free plan has weekly word and meeting caps that heavy users will hit; phones get a smaller allowance than desktop; the Notetaker runs on Mac, Windows and iPhone only, with Android not yet supported; dictation needs microphone and accessibility permissions; audio is processed in the cloud, so read the privacy terms before using it on sensitive material; the exact weekly word counts are not published, so the app is the authority.
+risk_en: 'The free tier caps weekly words and meeting counts, which heavy use hits; phones get less than desktops; Notetaker works only on Mac, Windows and iPhone, not Android; audio goes to the cloud, so read the privacy terms before sensitive recordings.'
 body_en: 'The pricing page says free on Mac, Windows, iPhone and Android: dictation plus Notetaker meeting notes with speaker labels and questions about the meeting, and MCP so notes reach Claude, ChatGPT and other tools, with the FAQ stressing you never need a credit card to start. The Notetaker itself runs on Mac, Windows and iPhone, with Android on the roadmap. The free limit is weekly usage, described only as generous, with a weekly cap on meetings shared across computer and phone, reset weekly without rollover; Pro removes limits and keeps notes longer at $15 a month or $12 annually, with 50% off for students and 40% for educators. Its difference is system-wide dictation: hold a shortcut in any input field and speech lands as text, mixing Chinese and English happily.'
 steps_en:
 - Download the client for your platform from wisprflow.ai

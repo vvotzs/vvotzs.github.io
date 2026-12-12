@@ -32,7 +32,7 @@ steps:
 - 按活动页提示跳转到 Lovable，登录或新建一个工作区（不能是已有付费工作区）
 - 确认激活，300 credits 会一次性到账，同时在账户里核对 Pro Lite 到期日
 - 把到期日记进日历，免得一年后自动回到 Free 档
-risk: 前提是先付 LinkedIn Premium，本身不是零成本白嫖；目前只认美/英/加/澳的 LinkedIn 账号，其他地区要看 perks 页有没有卡片；Lovable 侧只能用在新的或免费工作区，已有付费工作区领不了；Pro Lite 没有每月积分，只有每天 5 个 bonus，生成量很快见底；能否领取随活动调整，兑换前先确认 LinkedIn 里的卡片还在。
+risk: '前提是先付 LinkedIn Premium，不是零成本；只认美/英/加/澳账号；Lovable 只能用在新的或免费工作区；Pro Lite 没有每月积分，只有每天 5 个 bonus，很快见底。'
 source_url: https://lovable.dev/linkedin-premium-offer
 source: Lovable 官方《LinkedIn Premium x Lovable》活动页（2026-11-22 读取：1 年 Pro Lite、300 credits、四国与工作区限制、兑换步骤）+ LinkedIn 帮助中心《Premium partner benefits FAQ》（Lovable 一行：1 年 + 300 一次性 credits，及 iOS 不能兑换等限制）+ vibecoding.app 条款复核（2026-10-29 读取活动页原文）
 last_verified: '2026-11-22'
@@ -44,7 +44,7 @@ value_en: 1 year Pro Lite + 300 credits
 highlight_en: 'An official LinkedIn and Lovable perk: paying LinkedIn Premium members whose account is in the US, UK, Canada or Australia can claim a year of Lovable Pro Lite, with every Pro feature and 5 bonus credits a day, plus a one-time 300 credits from LinkedIn''s Premium perks page. The Lovable side must be a new or free workspace.'
 regions_en: '[US/UK/CA/AU] LinkedIn account in the US, UK, Canada or Australia with a paid Premium plan'
 conditions_en: A paid LinkedIn Premium subscription (trials must convert with a first payment) with the account in the US, UK, Canada or Australia; claim from the LinkedIn Premium perks page, not on an iOS device; primary accounts only, Premium Company Page subscribers excluded; a new or free Lovable workspace, not an existing paid plan; codes are single-use and non-transferable.
-risk_en: You must already pay for LinkedIn Premium, so it is not free in cash terms; only LinkedIn accounts in the US, UK, Canada and Australia are accepted for now, so check that the card exists in your perks page; Lovable only accepts a new or free workspace, so existing paid accounts cannot claim; Pro Lite has no monthly credits, only 5 a day, which runs out fast; the offer can change, so confirm before redeeming.
+risk_en: 'It starts with paying for LinkedIn Premium, so it is not free; only US, UK, Canadian and Australian accounts qualify; the Lovable side works only in a new or free workspace, not a paid one; Pro Lite has no monthly credits, only 5 bonus generations a day, which run out fast.'
 body_en: Paid LinkedIn Premium members whose account is in the US, UK, Canada or Australia can open the Lovable card on LinkedIn's Premium perks page and claim 12 months of Lovable Pro Lite plus a one-time 300 credits on activation. Pro Lite includes every standard Pro feature but only 5 bonus credits a day and no monthly allowance, so heavy work still needs bought credits. Claim through LinkedIn's official path in a desktop browser (iOS cannot redeem), on the primary account only; Premium Company Page subscribers do not count and free trials must convert with a first payment. The Lovable side must be a new or free workspace, not an existing paid plan; codes are single-use and non-transferable. Other regions are described as rolling out — whether you can claim depends on the card appearing in your perks page.
 steps_en:
 - Sign in to LinkedIn in a desktop browser and confirm Premium is an active paid plan

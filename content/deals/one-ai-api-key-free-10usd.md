@@ -22,7 +22,7 @@ steps:
 - 在console复制网关API Key
 - 把客户端base_url改成 https://api.oneaiapikey.com/v1（Anthropic协议用域名根）
 - 选一个带 :free 的模型id发测试请求，在用量页看剩余额度
-risk: 第三方中转网关，非Anthropic/OpenAI/Google官方渠道，上游合规与稳定性无保障、随时可能停服或改条款；请求经其服务器中转，别传敏感数据与自己的上游密钥；模型名与实际后端不透明，「claude-…:free」等也不是官方定价；免费池共享，高峰期排队或自动降级到备用模型；站点较新无SLA。
+risk: '第三方中转网关，不是官方渠道，随时可能停服或改条款；请求经其服务器中转，别传敏感数据与自己的上游密钥；模型名与后端不透明；免费池共享，高峰会排队或降级。'
 source_url: https://oneaiapikey.com
 source: One AI API Key 官网首页（2026-11-24 实读：注册送$10、免费车道6个id共享100次/日与500万Token/日、UTC 00:00重置、双协议base_url、$25/月不限量单模型套餐、30款模型）+ 官网免费模型页 /models/free
 last_verified: '2026-11-24'
@@ -33,7 +33,7 @@ value_en: $10 sign-up credit + 5M tokens a day
 highlight_en: Sign in with Google, no card, and get $10 of credit plus one gateway key that speaks both OpenAI and Anthropic protocols. Six free model ids share 100 requests and 5 million tokens a day, resetting at 00:00 UTC.
 regions_en: '[Global] Sign in with an email or Google account, no card needed; the site lists no country restriction'
 conditions_en: Register with Google or an email, no card. Each account gets 100 requests and 5 million tokens a day shared across the six ids. Keys can carry spend caps, model allow-lists and expiry. Your client must accept a custom base URL.
-risk_en: This is a third-party gateway, not an official Anthropic, OpenAI or Google channel, so upstream compliance and uptime are unguaranteed and the service can change or close at any time. Requests pass through its servers, so keep sensitive data and your own upstream keys out of it. Model names and backends are not transparent, the free pool is shared and queues or model fallbacks are normal at peak, and the site is new with no SLA.
+risk_en: 'A third-party gateway, not an official Anthropic, OpenAI or Google channel, so it may stop or change terms; requests pass through its servers, so send no sensitive data or upstream keys; model names do not map to backends; the free pool is shared and peaks queue or fall back.'
 body_en: 'Signing up gives $10 of credit and one gateway key. The endpoint speaks both OpenAI and Anthropic formats, using https://api.oneaiapikey.com/v1 and the bare domain respectively. The free lane is shared by six model ids with a :free suffix: 100 requests and 5 million tokens a day, resetting at 05:30 IST (00:00 UTC). The $10 is spent first at each model''s discounted rate, and the six that bill $0 per token keep working after it runs out; when a model is busy, requests fall back to Qwen3.8 Max, Claude Sonnet 5.5 or Opus 5.5. The site lists 30 models and also sells a flat $25 a month unlimited single-model plan, with setup guides for Claude Code, Codex CLI, Cursor, Cline and Aider.'
 steps_en:
 - Open oneaiapikey.com and sign in with Google or an email

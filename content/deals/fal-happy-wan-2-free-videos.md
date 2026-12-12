@@ -30,7 +30,7 @@ steps:
 - 进 fal Agent（不是 Playground、也不是 API），选 HappyWan
 - 写提示词生成，首发周内可生成 2 段 480p
 - 要更多就先上付费套餐（12/14 前）：Starter 5 段、Standard 15 段、Pro 100 段、Max 250 段 720p，1/31 前用完
-risk: 截止只写「首发周，12/7 起」，没有具体日期，随时可能结束；480p 且仅限 fal Agent 使用，在 Playground 或 API 里生成不算免费额度；每个账号只送 2 段；免绑卡与地区限制官方都没写（待核实）；同页「12/14 前在付费套餐可拿最多 250 段 720p、1/31 前用完」是付费档活动，不是这档免费的；HappyWan 本身首发 7 天 5 折，折扣结束后的单价以页面为准。
+risk: '截止只写「首发周，12/7 起」没有具体日期，随时可能结束；480p 仅限 fal Agent 内使用，Playground 或 API 生成不算；每账号只送 2 段。'
 source_url: https://fal.ai/happy-wan
 source: fal 官方 HappyWan 页（2026-12-08 实读：「HappyWan is 50% off for its first 7 days on fal. Sign in for 2 free HappyWan videos in launch week. Everyone on a fal plan by December 14 gets up to 250 more at 720p, to use by January 31. Free videos work in fal Agent.」+ 表格：未登录 0 段、登录 2 段 480p、付费档最多 250 段 720p；时间栏写「Launch week, from December 7」；Starter 5／Standard 15／Pro 100／Max 250）
 last_verified: '2026-12-08'
@@ -46,7 +46,7 @@ steps_en:
 - Go to fal Agent (not the Playground or the API) and pick HappyWan
 - Write a prompt and generate; launch week allows 2 videos at 480p
 - 'For more, take a paid fal plan by 14 December: Starter 5, Standard 15, Pro 100 or Max 250 videos at 720p, to use by 31 January'
-risk_en: The deadline is only "launch week, from 7 December" with no date, so it can end any day; the 2 videos are 480p and count only inside fal Agent, not the Playground or API; one grant of 2 per account; neither a card requirement nor regional limits are stated (unconfirmed); the 250-video 720p offer by 14 December is a paid-plan promotion, not part of the free grant; HappyWan itself is 50% off for its first seven days, with the price after that on the page.
+risk_en: 'The deadline is only given as the launch week from 12/7, with no date, so it can end any time; the 480p clips work only inside fal Agent, and generations in Playground or the API do not count; each account gets two; no-card access and regional limits are unstated (unconfirmed).'
 body_en: 'HappyWan is Alibaba''s newest video model after Wan 3.0, live on fal: it generates up to 45 seconds in one pass, keeps characters and sets consistent, takes up to 70 references, and returns dialogue, music and sound with the picture. For launch week from 7 December it is 50% off, and any signed-in account gets 2 free generations at 480p, usable in fal Agent. Paid plans taken by 14 December add more at 720p, from 5 on Starter to 250 on Max, usable until 31 January.'
 source_en: 'Official fal HappyWan page, read 8 December 2026: "HappyWan is 50% off for its first 7 days on fal. Sign in for 2 free HappyWan videos in launch week. Everyone on a fal plan by December 14 gets up to 250 more at 720p, to use by January 31. Free videos work in fal Agent." The table lists none signed out, 2 at 480p signed in and up to 250 at 720p on a paid plan, timed "Launch week, from December 7", with Starter 5, Standard 15, Pro 100 and Max 250.'
 brand_en: fal

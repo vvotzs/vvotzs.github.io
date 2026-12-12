@@ -27,7 +27,7 @@ steps:
 - 进入「账号设置 → 实名认证」完成认证，通过后30元Token券与CSGLite一个月订阅自动到账
 - 可选：登录后在盐城黑客松活动页报名，绑定项目主账号并提交成员信息与300—500字项目简述，领报名轮20 Token券
 - 在「账号设置 → API Keys」创建以 gw-sk- 开头的Key，Base URL 填 https://opencsg.com/aigateway/v1，模型名从API市场的示例请求里复制
-risk: Token券有效期官方未写（投稿称3个月，待核实）；黑客松20 Token券的审核与到账时间官方未写（投稿称3天，待核实），活动页称额度、有效期以官方发放页面为准，且按材料补齐时间排发券名额；实名是否限中国大陆身份证或手机号待核实；券可用哪些模型官方未列，以控制台券面为准（待核实）；赠送的CSGLite订阅具体档位与权益待核实（官网企业月付标价¥39）；新人30元券只见于11-13公告，官网首页公告现已换成黑客松，是否仍在发放待核实；11月曾出现API 429排队。
+risk: 'Token 券有效期官方没写（投稿称 3 个月，待核实）；黑客松券按材料补齐时间排发券，审核与到账时间也没写；新人 30 元券只见于 11-13 公告，现在是否还发待核实。'
 source_url: https://opencsg.com/blogs/80cb2ce1-7d0b-4c1b-90ce-720decadf2d4
 source: OpenCSG官方《致歉声明与解决方案公告》（2026-11-13：第七条新用户实名后送30元Token券+CSGLite一个月订阅、原价39元、即时到账；第六条CSGLite说明；API地址）+ 官网首页公告与盐城黑客松活动页（2026-12-05实读：报名送20 Token券；活动2026-12-03至2027-01-08 18:00北京时间；个人或2—4人组队；现金奖50万元税前）+ 官方文档「账单与用量」（模型券抵扣规则）与「个人中心」（实名认证入口）+ 访客投稿（2026-12-05，链接已去掉邀请参数）
 last_verified: '2026-12-05'
@@ -38,7 +38,7 @@ value_en: 30 yuan token voucher + one-month CSGLite subscription (list price CNY
 highlight_en: Register and pass real-name verification to get a 30 yuan token voucher and a one-month CSGLite subscription automatically; signing up for the Yancheng hackathon adds a 20-token voucher; vouchers pay for model API calls on the OpenAI-compatible gateway
 regions_en: '[China] Chinese platform, real-name verification required (ID requirements unconfirmed)'
 conditions_en: The new-user voucher requires passing real-name verification under Account Settings; the hackathon voucher requires signing in, registering, binding a project main account and submitting team details plus a 300-500 character project brief, with incomplete applications queued for vouchers by the time they are completed; bulk sign-ups with disposable email addresses are excluded.
-risk_en: OpenCSG does not state voucher validity (the submission says 3 months, unconfirmed); review and delivery time for the 20-token hackathon voucher is not stated (the submission says 3 days, unconfirmed), and the event page says amounts and validity follow the official issuing page, with vouchers queued by application completion time; whether verification requires a mainland China ID or phone number is unconfirmed; eligible models are not listed, so check the voucher in the console (unconfirmed); the exact CSGLite tier and benefits are unconfirmed (the site lists Enterprise monthly at CNY 39); the 30 yuan new-user offer appears only in the Nov 13 announcement and the homepage banner now promotes the hackathon instead, so whether it is still issued is unconfirmed; API calls hit 429 queueing in November.
+risk_en: 'The voucher''s validity is unpublished (a submission says three months, unconfirmed); hackathon vouchers are issued in the order materials are completed, with review and arrival times unstated; the 30-yuan newcomer voucher appears only in a 11-13 notice, so whether it is still issued is unconfirmed.'
 body_en: 'New users who register and pass real-name verification get a 30 yuan token voucher and one month of CSGLite (list price CNY 39 per OpenCSG). Registering for the Open Gravity OPC Pioneer Challenge (Yancheng) adds a 20-token voucher; individuals or teams of 2-4, closing Jan 8, 2027, 18:00 Beijing time. Vouchers cover model API calls only, not dedicated instances. Base URL: https://opencsg.com/aigateway/v1.'
 steps_en:
 - Open opencsg.com and register via Login/Register in the top right

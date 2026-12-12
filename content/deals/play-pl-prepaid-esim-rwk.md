@@ -48,7 +48,7 @@ steps:
 - 按页面提示完成实名（证件 + 人脸或银行验证）
 - 激活后按需充值：100 zł 换 365 天，或按 5–90 天档小额续期
 - 长期不用时用 20 zł 延长服务或按档位补充值
-risk: 强制实名是硬门槛，护照 + 人脸验证不保证通过；论坛流传的「1.3 美元保一年」与官方价目不符，最低 5 zł 只给 5 天；100 zł 全年档要一次拿出较多余额；大陆漫游收短信免费、Wi-Fi Calling 官方支持且全球可用；eSIM 需未锁网机型。 第三方实体 eUICC：社区 2026-09 实测 Play 屏蔽 9eSIM 的 EID，需换 eSTK（G+D 芯片）等卡才能写入；写卡前先用下卡测试确认没被 block。
+risk: '强制实名是硬门槛，护照 + 人脸不保证通过；论坛流传的「1.3 美元保一年」与官方价目不符，最低 5 zł 只给 5 天；100 zł 全年档要一次拿出较多余额；大陆漫游收短信免费。'
 source_url: https://shuzijumin.com/thread-10321-1-1.html
 source: Play 官方价目表《Cennik Taryfy Play na Kartę 3.0》（2026-06-01 起）与《Cennik … Rok Ważności Konta》+ 官方帮助《Numer na kartę – rejestracja, ważność konta》（2026-10-05）+ 拍照验证公告（2026-03-03）+ 数字居民论坛原帖（2026-09-27）；2026-12-01 复核：官方价目只确认大陆收短信免费，数据漫游未证实，暂不标 cn_usable
 last_verified: '2026-12-01'
@@ -59,7 +59,7 @@ value_en: PLN 100 for 365 days of validity (about USD 27)
 highlight_en: 'Buy a prepaid eSIM online through Play24 or the website with free activation, but Polish law requires registration: a document plus a live photo check, or verification through a bank or mojeID. Validity scales with the top-up from 5 to 150 days, and the Rok Ważności Konta tier turns a PLN 100 top-up into 365 days.'
 regions_en: '[PL] +48 number; online purchase needs identity verification (ID plus face, bank or mojeID)'
 conditions_en: Online purchase requires identity verification by passport or ID plus a face photo, or through a bank or mojeID, with a PESEL or document number; unverified cards do not work; eSIM activation is free and a store swap from physical to eSIM costs nothing; EU roaming follows the plan; Wi-Fi calling is officially supported on prepaid and works worldwide; incoming SMS on China roaming is free; the phone must support eSIM and be unlocked.
-risk_en: 'Mandatory registration is a real barrier and a passport plus live face check may be refused; the forum figure of USD 1.30 a year does not match the official price list, where the lowest PLN 5 top-up buys only 5 days; the PLN 100 year tier ties up more balance at once; inbound SMS roaming in China are free and Wi-Fi Calling is supported worldwide; the phone must support eSIM and be unlocked. Third-party eUICC: a community test in September 2026 found Play blocks the 9eSIM EID, so an eSTK-class (G+D chip) card is needed; test a download first to see whether the EID is blocked.'
+risk_en: 'Mandatory real-name verification is the hard gate, and a passport plus face scan does not guarantee it; the circulating claim of a year for $1.3 contradicts the price list, where the 5 zł minimum lasts 5 days; the 100 zł annual tier needs a large balance up front; texts in mainland China are free.'
 body_en: 'Play prepaid eSIM is fully online: order on the site or in the Play24 app, verify your identity and the QR code arrives by email, with eSIM activation free. Since March 2026 photo verification (ID photo plus face recording) works remotely, as do bank login and mojeID. Base rates are 0.99 zł a minute or text; top-ups run 5-300 zł and validity follows the amount: 5-9 zł gives 5 days, 10-29 zł 10 days, 30-49 zł 30 days, 50-99 zł 90 days and 100-300 zł 150 days, with incoming validity of 65-210 days. To top up once for a year, choose Play na Kartę Rok Ważności Konta: 100-300 zł buys 365 days of outgoing and 455 of incoming, and a 20 zł Wydłużenie ważności konta service extends it.'
 steps_en:
 - Order a prepaid eSIM on the Play website or in the Play24 app

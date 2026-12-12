@@ -31,7 +31,7 @@ steps:
 - 收到通过邮件后按给的 TXT 记录做域名验证，请求进排队
 - 排到时收到7天有效的邀请，激活时选系统、填 SSH 公钥开机
 - 激活后7天内在网站首页挂上「Hosted by Simafri」和 Markleex 页两个链接
-risk: '小社区/个人维护，随时可能清退，仅限测试折腾、别放重要数据。免费的前提是首页一直挂着两个反链，撤掉或项目与实际用途不符可能被收回；共享的是机房不是CPU，0.5 vCPU 且512MB内存，跑不了重活；出站25端口关闭，发信要走认证 SMTP 中继；IPv4 访问是官方前端代答，服务器本身只有公网 IPv6；审核与排队由官方决定，域名年龄优先，等多久没有承诺。'
+risk: '免费的前提是首页一直挂着两个反链，撤掉或项目不符可能被收回；共享 0.5 vCPU 与 512MB，跑不了重活；出站 25 端口关闭，发信要走中继；审核与排队由官方决定，等多久没承诺。'
 source_url: https://www.simafri.com/en/free-vps/
 source: 'Simafri 官方免费VPS页（2026-12-11 实读：0.5 vCPU/512MB ECC+1GB swap/5GB 镜像NVMe/root+SSH/Docker/独立公网IPv6/出站25关闭/欧洲机房/anti-DDoS；no credit card、no end date as long as the credit stays；6步申请：注册、填域名、提交项目、TXT验证进排队、7天邀请激活、7天内挂两个反链；一域名一台、域名越老越靠前、挖矿扫描垃圾邮件开放代理禁止；支持 Ubuntu/Debian/AlmaLinux/Rocky/Fedora/openSUSE/Alpine/Arch）'
 last_verified: '2026-12-11'
@@ -43,7 +43,7 @@ value_en: Free VPS for good (0.5 vCPU, 512MB, 5GB)
 highlight_en: 'No card and no end date: 0.5 vCPU, 512MB plus 1GB swap, 5GB NVMe, root and Docker, a public IPv6; you bring a domain for TXT checks and put two links on your home page'
 regions_en: '[Global] Applied for online; servers sit in Europe and free places open daily in queue order'
 conditions_en: 'Bring your own domain and pass a TXT check (automatic if bought from Simafri); submit a project description and wait for review and the queue, where older domains rank higher; activate within 7 days of the invitation; put the "Hosted by Simafri" link and your Markleex link on the home page within 7 days; one VPS per domain; outbound port 25 closed.'
-risk_en: 'A small community operation that can be cleared out at any time, so use it only for testing and keep nothing important on it. Free depends on those two links staying on your home page, and a mismatch between the project and its use can cost you the server. 0.5 vCPU and 512MB will not carry heavy work; outbound port 25 is closed, so mail goes through an authenticated SMTP relay; IPv4 visitors are served by Simafri''s front end and the server itself has only a public IPv6; review and queueing are up to Simafri, with domain age first and no promise on timing.'
+risk_en: 'Free depends on keeping two backlinks on your homepage, and removing them or mismatching the project can cost the box; 0.5 vCPU shared with 512MB cannot carry real work; outbound port 25 is closed, so mail needs a relay; approval and queuing are theirs, with no promised wait.'
 body_en: 'Simafri gives away a real Linux server: 0.5 vCPU on Xeon, 512MB of ECC RAM plus 1GB of swap, 5GB of mirrored NVMe, root over SSH, Docker and Compose, its own public IPv6 and DDoS protection, in European data centres, running Ubuntu, Debian, AlmaLinux, Rocky, Fedora, openSUSE, Alpine or Arch. Sign-up takes a name and an email, with no card, and the page says there is no end date as long as the credit stays. Getting one takes six steps: register, name the domain, describe the project, verify the domain with a TXT record and join the waiting list, activate within 7 days of an invitation, then show the "Hosted by Simafri" and Markleex links on your home page within 7 days. One VPS per domain, and mining, scanning, spam or an open proxy gets you removed.'
 steps_en:
 - Register at simafri.com with a name and email; no card is needed

@@ -49,7 +49,7 @@ steps:
 - 点「eSIM 가입하기」，按提示选网络并完成本人认证
 - 扫码安装eSIM，开通当月按日折算
 - 连续用满7个月，第8个月起按23,090韩元/月计费
-risk: 外国人身份口径矛盾：套餐页未限制，但유심申告页유의사항同时写「외국인 명의는 2회선」与「법인 및 외국인 가입 불가」，短期游客基本办不成；7个月后23,090韩元/月，别当成永久10韩元；eSIM开通费官方页未标（社区称可能收2,750韩元），以结算页为准；同站「A 갓성비 20GB/100분」是另一款（7个月后19,800韩元），别买错。
+risk: '7 个月后回到 23,090 韩元/月，不是永久 10 韩元；外国人身份口径矛盾，短期游客基本办不成；eSIM 开通费官方未标（社区称 2,750 韩元），以结算页为准。'
 source_url: https://amobile.co.kr/plan
 source: A모바일官方套餐页2026-12-03实读：A 스마트 20GB/100분 基本费34,210원、할인요금23,090원（20,991원不含税）、7개월 월이용료10원（9원不含税）、100分/100건/20GB，页面有「eSIM 가입하기」；同站유의사항写月中加入/解约按日折算、解约即停止折扣
 last_verified: '2026-12-03'
@@ -60,7 +60,7 @@ value_en: 70 KRW for 7 months (20GB + 100 min/mo)
 highlight_en: A Mobile's 20GB/100-minute/100-SMS plan costs just 10 KRW a month including tax for 7 months from activation, then returns to 23,090 KRW; the official page has an eSIM sign-up that activates online with no SIM delivery
 regions_en: '[Korea] Needs Korean identity verification and a number in your own name; eSIM activates online and works in Korea only'
 conditions_en: Korean identity verification in your own name is required (own-number or certificate/card verification). Line counts per carrier are capped within 180 days (3 for individuals, 2 for foreigners). Mid-month activation and cancellation are prorated, and cancelling or changing plan stops the discount. The phone must support eSIM and be carrier-unlocked.
-risk_en: 'Foreigner eligibility is contradictory: the plan page sets no limit, but the USIM sign-up notes say both that foreigners may hold 2 lines and that corporations and foreigners cannot sign up, so short-term visitors will usually fail. After 7 months it costs 23,090 KRW a month, not 10 KRW forever. The eSIM fee is not published (the community mentions 2,750 KRW), so check the checkout. The similarly named A Gatseongbi 20GB/100 min is a different plan that returns to 19,800 KRW.'
+risk_en: 'After seven months the price returns to 23,090 won a month, so 10 won is not permanent; the foreigner rules contradict each other and short-term visitors will usually be refused; the eSIM activation fee is unpublished (a community report says 2,750 won), so trust the checkout page.'
 body_en: A Mobile's A Smart 20GB/100 min gives 20GB of high-speed data, 100 call minutes and 100 SMS a month. The base fee is 34,210 KRW, but for 7 months including the activation month the bill is 10 KRW a month including tax, then 23,090 KRW from month eight. The plan page has an eSIM sign-up that activates online without waiting for a physical SIM. The page does not name the network; A Mobile resells KT, LG U+ and SKT, so confirm the network on the activation screen.
 steps_en:
 - Open the A Mobile plan page and confirm A Smart 20GB/100 min still shows 10 KRW for 7 months

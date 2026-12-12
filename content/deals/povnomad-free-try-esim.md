@@ -53,7 +53,7 @@ steps:
 - 出发前用Wi-Fi按邮件指引装好eSIM，到目的地再打开该线路的数据漫游
 - 流量用完即停；要续用就在同一张eSIM上加购5／10／20GB
 - 国内直连打不开或选不了中国时，挂德国等支持地区的 IP 再下单；网页下单后直接安装，不用装 App
-risk: 只有100MB，看几分钟视频就完；52个目的地里没有美国与欧盟主要国家，去欧美用不上；一张卡只对应一个国家，跨国务必另选；大陆套餐走当地网络，官网没写能否直连Google／WhatsApp，别当翻墙卡；7天自落地联网起算，装卡不计时；续费按官网原价。国内直连可能选不了中国目的地，需换支持地区的 IP；下单后直接在网页装卡，不必依赖 App。
+risk: '只有 100MB，几分钟视频就完；52 个目的地没有美国与欧盟主要国家；一张卡只对应一个国家；大陆套餐别当翻墙卡；7 天自落地联网起算，装卡不计时；续费按官网原价。'
 source: POVNOMAD官方try-esim页（2026-12-02实读：2026-12-31前€0.00、100MB／7天、1次／人、无需支付信息、二维码与ICCID邮件即发、同卡可续5／10／20GB、2027-01-01起€1.49；国家列表52个，含China与Hong Kong (China)，无United States，也无欧盟国家）
 last_verified: '2026-12-03'
 verified: true
@@ -63,7 +63,7 @@ value_en: 100MB / 7 days (about €1.49)
 highlight_en: 'Free at €0 with no payment details, one per person: 100MB for 7 days in 52 single-country plans, including mainland China, Hong Kong, Japan, South Korea, Singapore, Thailand, the UK and Canada, but not the US or EU; the same eSIM can be topped up with 5, 10 or 20GB'
 regions_en: '[Multi-region] 52 single-country plans; mainland China and Hong Kong included, the US and EU countries excluded'
 conditions_en: One free test per person; an unlocked eSIM-capable phone; email only, no payment details; data works only in the chosen country; free until 31 December 2026.
-risk_en: Only 100MB, which a few minutes of video will use up; the 52 destinations exclude the US and major EU countries, so it is no use there; each plan covers one country only; the mainland plan runs on the local network and the site does not say whether Google or WhatsApp work over it, so do not treat it as a VPN; the seven days start on the first connection abroad, not at installation; top-ups cost the normal price. A mainland connection may not be able to select China, so switch to a supported-region IP. Install from the web page after checkout; the app is optional.
+risk_en: '100MB runs out in minutes of video; the 52 destinations exclude the US and major EU countries; one card covers one country only; the mainland plan is not a censorship workaround; the 7 days start at the first connection, not installation; renewal is at list price.'
 body_en: 'POVNOMAD prices its trial page by country, and every destination shows €0.00 through 2026: pick one, enter an email, and the QR code and ICCID arrive right away. Install it at home over Wi-Fi and it only starts working once you enable data roaming in the destination. The 100MB covers maps, WhatsApp and a taxi app, then data simply stops with no automatic charge; afterwards you can add 5, 10 or 20GB to the same eSIM without a new QR code. From 1 January 2027 the trial costs €1.49. Field note: from mainland China the checkout may not offer China as a destination, so use an IP in a supported region such as Germany; the eSIM installs directly from the web checkout, no app needed.'
 steps_en:
 - Open the POVNOMAD trial page and pick a destination (mainland China and Hong Kong are separate plans)

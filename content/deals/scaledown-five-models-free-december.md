@@ -27,7 +27,7 @@ steps:
 - 请求指向 https://api.scaledown.ai，按任务选 Classify / Extract / Toolcall / Summarize / Compress
 - 不想自己接 key 又只要工具调用，可改用 OpenRouter 的 scaledown/toolcall:free
 - 12 月内把免费额度跑完；之后按 $0.05/1M tokens 计价，先估量再决定是否续用
-risk: 免费只写到「12 月」，没有精确截止时间，可能提前结束；定价页仍写「四个模型」（Compress/Summarize/Extract/Classify），Toolcall 只在文档与 OpenRouter 出现，官方口径不一致；定价页的「unlimited compression」没说明含义，别当成无限量卖点；这是任务专用小模型，不能当通用聊天模型用；免费期结束要绑卡按 $0.05/1M tokens 付费。
+risk: '免费只写到「12 月」，没有精确截止时间，可能提前结束；定价页仍写四个模型，Toolcall 只在文档与 OpenRouter 出现；免费期结束要绑卡按 $0.05/1M tokens 付费。'
 source: ScaleDown 官方定价页（2026-12-02 实读：$0.05/1M tokens、50M free tokens to start、no credit card needed、1M context window、All four models included）+ 官方文档 Introduction（同日实读：五个 CDM 为 Classify/Extract/Toolcall/Summarize/Compress，「It's self-serve, and free for December」）+ OpenRouter 模型接口（scaledown/toolcall:free 定价 0、上下文 1,000,000、created 2026-12-01）
 last_verified: '2026-12-02'
 verified: true
@@ -37,7 +37,7 @@ value_en: Free in December
 highlight_en: 'Five small task-specific Constrained Decoding Models are free for the whole of December 2026 (the docs say free for December): classify, extract, tool calls, summaries and context compression share one REST API, and a new account also gets 50M tokens with no card and a 1M context; scaledown/toolcall:free is already $0 on OpenRouter'
 regions_en: '[Global] Online API; create a key in the dashboard after signing up'
 conditions_en: Create an account at scaledown.ai and an API key in the dashboard; free applies to December 2026 only and no exact cut-off is stated; the 50M starter tokens are one-off and usage after that bills at $0.05 per 1M tokens; on OpenRouter only toolcall:free is $0, while summarize and extract bill per token.
-risk_en: The free period is only described as December with no exact cut-off, so it may end early; the pricing page still says four models while the docs list five and Toolcall appears only in the docs and OpenRouter; the pricing page's unlimited compression is unexplained, so do not treat it as unlimited volume; these are task-specific models, not general chat models; after the free month it bills per token and needs a card.
+risk_en: 'The free run is described only as December with no exact end and may stop early; the pricing page still lists four models while Toolcall appears only in the docs and OpenRouter; after the window it needs a card at $0.05 per million tokens.'
 body_en: 'ScaleDown is a suite of five Constrained Decoding Models sharing one REST API at api.scaledown.ai: Classify labels text with your own rubrics, Extract pulls structured fields, Toolcall only picks from the tools you pass, Summarize writes short abstractive summaries, and Compress trims context before your LLM call. They are trained for a single task, so they answer faster and cheaper than a general LLM. The docs'' introduction says to log in, create a key from the dashboard, and that it is self-serve and free for December; the pricing page lists the regular price at $0.05 per 1M tokens, 50M free tokens to start, no credit card needed and a 1M context window. Toolcall also runs on OpenRouter as scaledown/toolcall:free at $0 with a 1,000,000-token context, created on 1 December 2026.'
 steps_en:
 - Sign up at scaledown.ai and create an API key in the dashboard

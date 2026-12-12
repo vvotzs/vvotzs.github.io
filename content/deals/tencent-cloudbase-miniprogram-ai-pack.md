@@ -30,7 +30,7 @@ steps:
 - 用小程序管理员登录 mp.weixin.qq.com，走「行业能力 → 小程序成长计划」报名，选择要绑定的微信云开发环境
 - 确认后AI资源包自动下发到该环境，资源不够的话先按文档把腾讯云环境转成微信云开发环境
 - 在小程序端或云函数/云托管里调用模型，到云开发控制台「AI模型用量」查看额度与消耗
-risk: 额度不能当通用大模型API用：11/24起官方收紧，在AI工具、Web端SDK、第三方API或直接HTTP调用会改扣套餐，违规还可能被暂停资源包权限；文本额度用尽不单独计费而是转扣套餐，非资源点套餐会直接调用失败；生图额度耗尽后套餐不抵扣；hy4-preview 12/7下线、HY-Image-3.0-Plus 12/1下线；仅限中国内地微信生态，境外主体难办理。
+risk: '额度不能当通用大模型 API 用：在 AI 工具、Web 端 SDK、第三方 API 或直接 HTTP 调用会改扣套餐，违规还可能被暂停资源包权限；仅限中国内地微信生态。'
 source_url: https://docs.cloudbase.net/ai/ai-inspire-plan
 source: 腾讯云开发官方文档「小程序成长计划」（2026-11-28 实读：二期 2026-07-01～12-31、Token 10亿/生图 10万张、自申请成功起6个月有效、报名入口与限制、一期存量补发9亿+9万）+ 官方治理公告（2026-11-24 起允许来源收紧为小程序基础库、云函数/云托管、云开发控制台）+ 官方简介页（二期权益口径一致）
 last_verified: '2026-11-28'
@@ -41,7 +41,7 @@ value_en: 1B tokens + 100,000 images of credit, plus a 6-month personal cloud en
 highlight_en: Sign up through the WeChat Mini Program admin console and get a Hunyuan token and image-generation pack valid six months from approval; text credit covers hy4, hy4-flash, hy3 and deepseek-v4.1-flash, but only inside mini-program and cloud-function/cloud-run calls
 regions_en: '[China] Mainland China WeChat ecosystem, requires a WeChat Mini Program account (individuals can register one)'
 conditions_en: You need a WeChat Mini Program account (individuals can register one) and must apply under Industry Capabilities -> Mini Program Growth Plan in the WeChat admin console; one application per mini program, and the bound Tencent Cloud account or environment cannot be changed afterwards; credit only works in the mini-program client, cloud functions/cloud run and the CloudBase console, and the old image model shuts down on Dec 1, so calls need manual migration.
-risk_en: 'The credit is not a general-purpose API key: since Nov 24 use from AI tools, web SDKs, third-party APIs or raw HTTP calls is billed to your paid plan and can get the resource pack suspended; once text credit runs out, calls fall back to the plan and fail outright on quota-based plans; image credit is not covered after it runs out; hy4-preview retires Dec 7 and HY-Image-3.0-Plus on Dec 1; China mainland WeChat ecosystem only.'
+risk_en: 'The credit is not a general LLM API: using AI tools, the web SDK, third-party APIs or direct HTTP calls switches to plan billing and may suspend the resource pack; running out of text credit is not billed separately but drawn from the plan; mainland WeChat ecosystem only.'
 body_en: 'Tencent CloudBase and the WeChat Mini Program console run a growth plan whose phase 2 (sign up July 1 to Dec 31, 2026) grants an AI resource pack: 1 billion text tokens and 100,000 image generations, valid six months from approval. Accounts without a cloud environment also get a six-month personal environment; accounts that already have one get a CNY 120 CloudBase voucher instead. Credit covers hy4, hy4-flash, hy3, deepseek-v4.1-flash and Hunyuan image models, and can only be spent from the mini-program client or cloud functions/cloud run.'
 steps_en:
 - Register a WeChat Mini Program account on the WeChat public platform (free, individuals accepted)

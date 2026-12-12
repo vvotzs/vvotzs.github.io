@@ -36,7 +36,7 @@ steps:
 - 每天太平洋时间 0:00 后（新加坡 16:00）在 Switch 主机 eShop 打开当天那款，确认显示 $0 后领取
 - 领到的当天那款就是「前一款」，第二天的新游戏才会对你免费，别断
 - 漏了就补：次日起该款 $1.99，买下即可回到链条
-risk: '门槛最容易踩空：必须已经拥有一款 No Gravity 游戏，免费 Pirates: All Aboard! 码在 12/8 已全部领完，现在入链最低是 Catlord $1.99，不是纯免费；只有 8 个美洲国家账号能参加，欧洲账号是 12/17–1/14 最高 8 折的另一套活动，别混；每天只在太平洋时间 0:00 起 24 小时内免费，当天没领就断链，漏一天补 $1.99；只能在 Switch 主机的 eShop 领，网页商店不行；0:00 刚过 eShop 可能还没刷新价格，多刷一次；已拥有某款不重复补偿。'
+risk: '门槛最容易踩空：必须先有一款 No Gravity 游戏，免费的入门码已领完，现在最低 $1.99；只限 8 个美洲国家账号；每天只在太平洋时间 0:00 起 24 小时内免费。'
 source_url: https://switchmas.nogravitygames.com/
 source: 'Switchmas 官方页（2026-12-08 实读：6th edition、11 free games in 10 days Dec 7–17、每天太平洋时间 0:00 解锁 24 小时、Day 10 给两款共 48 小时、三条规则写「Own any No Gravity Games title on your Americas Nintendo account」、FAQ「How do I join? Own any No Gravity Games title on that account. The free Pirates: All Aboard! codes have all been claimed.」、订阅国家下拉只有 US/CA/MX/BR/AR/CL/CO/PE、欧洲 12/17–1/14 最高 8 折、漏一天 $1.99）'
 last_verified: '2026-12-08'
@@ -53,7 +53,7 @@ steps_en:
 - After 00:00 Pacific each day, open that day's game in the eShop on the console and claim it once it shows $0
 - The game you claimed becomes the previous one that unlocks tomorrow; do not break the chain
 - Missed one? It costs $1.99 from the next day, and buying it puts you back in
-risk_en: 'The starter ticket is the trap: you must already own a No Gravity game, the free Pirates: All Aboard! codes are gone as of 8 December, and the cheapest way in is Catlord at $1.99, so this is not purely free. Only eight Americas countries qualify, and European accounts get a separate 17 December to 14 January sale of up to 80% off. Each game is free only in its 24-hour window from 00:00 Pacific, so a missed day breaks the chain and costs $1.99. Claims happen in the console eShop, not the web store. The eShop may take a moment to refresh the price just after midnight. No compensation if you already own a title.'
+risk_en: 'The catch is the starting gate: you must already own a No Gravity game, the free entry codes are gone and the cheapest entry is now $1.99; only eight Americas accounts qualify; each game is free only for 24 hours from 00:00 Pacific.'
 body_en: 'Switchmas is No Gravity Games'' sixth Christmas giveaway: 11 free Switch games over 10 days, 7 to 17 December 2026, one unlocking each day at 00:00 Pacific for 24 hours, with the day-10 finale handing over two games for 48 hours. Day 1 was Catlord, day 2 is Destropolis, and later days stay hidden until they open. The catch is the chain: you must already own one No Gravity game on an Americas Nintendo account, and each new game is 100% off only for accounts that own the previous one. Miss a day and that game costs $1.99 from the next day, which puts you back in line.'
 source_en: 'Official Switchmas page, read 8 December 2026: sixth edition, 11 free games in 10 days from 7 to 17 December, a new game at 00:00 Pacific daily for 24 hours with two on day 10 for 48 hours, and the three rules reading "Own any No Gravity Games title on your Americas Nintendo account." The Q&A adds "Own any No Gravity Games title on that account. The free Pirates: All Aboard! codes have all been claimed." The sign-up country list holds only the US, Canada, Mexico, Brazil, Argentina, Chile, Colombia and Peru, Europe gets a 17 December to 14 January sale of up to 80% off, and a missed game costs $1.99.'
 brand_en: No Gravity Games

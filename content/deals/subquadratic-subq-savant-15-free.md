@@ -30,7 +30,7 @@ steps:
 - 到 API keys 页新建 key，记为 SUBQ_API_KEY
 - 把 OpenAI SDK 的 base_url 设为 https://api.subq.ai/v1，model 填 subq-savant-1.4 或 subq-savant-latest
 - 按 250 RPM / 10 并发调用，需要更高限额找官方 support 申请
-risk: 官方 FAQ 写明赠送与促销额度会按发放条款过期，不是永久额度；1 万名名额没有公开进度，注册后余额没到账就是已发完；模型仍是 preview，推理不可关闭、temperature 只能是 1，输出质量与可用性都可能调整；公司自报基准（RULER 92.6、DeepSWE 66.4）未经第三方审计。万一名额已满，同一模型也已上线 Vercel AI Gateway，该网关每个团队每月有 $5 免费额度（限免费档模型、需先验证付款方式）。
+risk: '官方 FAQ 写明赠送与促销额度会过期，不是永久；1 万名名额没有公开进度，余额没到账就是已发完；模型仍是 preview，推理不可关闭、temperature 只能是 1；自报基准未经第三方审计。'
 source: Subquadratic 官方发布文 2026-12-02（subq.ai/introducing-subq-savant：4M 上下文、$0.10/$0.50/$0.01 定价）+ 官方 FAQ（docs.subq.ai/using-the-api/savant-faq：模型 ID、OpenAI 兼容、促销额度会过期）+ 官方限速页（250 RPM / 5M 输入 token 每分 / 10 并发）+ 创始人 @alex_whedon 2026-12-02 公告（前 1 万名注册送 $15，约 1.5 亿输入 / 3,000 万输出）
 last_verified: '2026-12-03'
 verified: true
@@ -40,7 +40,7 @@ value_en: $15 API credit (about 150M input / 30M output tokens)
 highlight_en: A 4M-context reasoning model released 2026-12-02; the first 10,000 users to sign up at console.subq.ai get $15 of tokens ($0.10 in, $0.50 out, $0.01 cached per million), OpenAI-compatible and ready with one API key.
 regions_en: '[Global] Email sign-up at console.subq.ai; the $15 is limited to the first 10,000 and the page shows no remaining count'
 conditions_en: Sign up at console.subq.ai (email or Google) and create an API key; the $15 is for the first 10,000 signups and a missing balance means the quota is gone; the model is in preview, always reasons and only accepts temperature 1; default limits are 250 RPM, 5M input tokens per minute and 10 concurrent requests, and a 429 is not charged.
-risk_en: The official FAQ says promotional and free credits can expire under the terms shown when offered, so this is not a permanent allowance; the 10,000 quota has no public progress, and no balance means it is gone; the model is still in preview with reasoning always on and a fixed temperature, so quality and availability can change; the benchmark numbers are the company's own and not independently audited. If the quota has closed, the same model is also on Vercel AI Gateway, whose free tier gives every team $5 a month (free-tier models only, payment method required).
+risk_en: 'The FAQ says promotional credit expires, so it is not permanent; the ten thousand places have no public counter and missing balance means they are gone; the model is still preview, reasoning cannot be switched off and temperature is fixed at 1; its benchmarks are self-reported and unaudited.'
 body_en: 'SubQ Savant is Subquadratic''s long-context reasoning model, released on 2 December 2026: it reads up to 4M tokens in one request and speaks the OpenAI SDK, so set base_url to https://api.subq.ai/v1 and the model to subq-savant-1.4 (or the subq-savant-latest alias) on Chat Completions or Responses. Pricing is pay-as-you-go at $0.10 per million input, $0.50 per million output and $0.01 per million cached input, the same at any length; the $15 covers about 150M input or 30M output tokens. At launch the company said the first 10,000 signups get the $15, and a key created in the console is all you need. Default limits are 250 requests and 5M input tokens per minute with 10 concurrent.'
 steps_en:
 - Sign up at console.subq.ai and check the Overview page for the $15 balance
