@@ -96,7 +96,6 @@ content:
         options:
           placeholder: 搜索或选择条目
           values:
-            - { value: "klook-1212-esim-1hkd", label: "[港区]Klook eSIM 5日5GB HK$1：12.12一日限定，今晚23:59收场 · klook-1212-esim-1hkd" }
             - { value: "discord-nitro-epic-free-month", label: "[全球]Epic 免费送 1 个月 Discord Nitro（1/7 止） · discord-nitro-epic-free-month" }
             - { value: "horn-android-free", label: "[全球]Epic 手机店免费领 Horn：触屏动作冒险（含简中） · horn-android-free" }
             - { value: "tianyi-cloud-pc-free-month", label: "[中国区]天翼AI云电脑免费1个月：4核8G/120G/50M+2500万Tokens · tianyi-cloud-pc-free-month" }
@@ -111,7 +110,6 @@ content:
             - { value: "golxc-free-nat-vps", label: "[全球]GoLXC永久免费NAT VPS：1核/256MB/5GB SSD，共享IPv4+5端口 · golxc-free-nat-vps" }
             - { value: "figma-education-student-free", label: "[全球]Figma教育版学生免费Professional：学校邮箱+SheerID，1年后需重申 · figma-education-student-free" }
             - { value: "autodesk-education-1year-free", label: "[全球]Autodesk教育版免费1年：学生/教师全系软件，SheerID验证年度可续 · autodesk-education-1year-free" }
-            - { value: "dying-light-hellraid-dlc-free", label: "[全球]Epic免费领Dying Light Hellraid：原价$9.99的地牢模式DLC… · dying-light-hellraid-dlc-free" }
             - { value: "zi-free", label: "[全球]Epic免费领Zi：原价$9.99的坦克射击＋地图编辑器（12/15止） · zi-free" }
             - { value: "julai-free", label: "[全球]Epic免费领Julai：原价$9.99的太空射击小品（12/15止） · julai-free" }
             - { value: "nameslink-free-xyz-domain", label: "[全球]NamesLink 免费 .xyz 域名首年 $0：Linkraft AI 生成网站预… · nameslink-free-xyz-domain" }
@@ -477,8 +475,8 @@ content:
             - { value: "dtcpay-esim-5gb-6m", label: "[新加坡]dtcpay eSIM：开户送5GB×6个月全球流量（97国、新加坡原生IP，护照+… · dtcpay-esim-5gb-6m" }
             - { value: "norma-connect-start-esim", label: "[德区]NORMA connect Start eSIM：0月租、2.99€开卡送10€话费（… · norma-connect-start-esim" }
             - { value: "genixnode-kvm-nvme-14-loc", label: "[全球]GenixNode KVM NVMe VPS：4G内存月付$2.99起（14地、独立I… · genixnode-kvm-nvme-14-loc" }
-            - { value: "razer-gold-8th-anniversary-bonus", label: "[多区]Razer Gold 8周年：钱包支付按档返Bonus Gold，最高¥3,412/$… · razer-gold-8th-anniversary-bonus" }
             - { value: "vodafone-samoa-ding-tuesday-data", label: "[萨摩亚]Vodafone Samoa×Ding：每周二充值$10+送5–25GB流量（11/… · vodafone-samoa-ding-tuesday-data" }
+            - { value: "razer-gold-8th-anniversary-bonus", label: "[多区]Razer Gold 8周年：钱包支付按档返Bonus Gold，最高¥3,412/$… · razer-gold-8th-anniversary-bonus" }
             - { value: "omio-kolet-free-1gb", label: "[全球]Omio×Kolet：每笔交通订单免费1GB全球eSIM · omio-kolet-free-1gb" }
             - { value: "agoda-vip-diamond-free-esim", label: "[全球]Agoda VIP Diamond会员：免费1GB/7天全球eSIM · agoda-vip-diamond-free-esim" }
             - { value: "trip-com-member-free-esim", label: "[全球]Trip.com白金及以上会员：免费全球eSIM（1GB/3天起，最高8×3GB） · trip-com-member-free-esim" }
@@ -676,7 +674,6 @@ content:
             - { value: "lemfi-eu-referral-50", label: "[欧区]LemFi邀请：欧洲注册双方各得€50LemFi Cash（首笔须汇欧元区以外） · lemfi-eu-referral-50" }
             - { value: "klook-data-bank-gift", label: "[台/泰/马/越]Klook Data Bank上线礼：领0.5–50GB数据，只能抵扣购买的… · klook-data-bank-gift" }
             - { value: "woori-bank-esim-1gb", label: "[韩区]友利银行（우리은행）换汇即送1GB海外eSIM（11/17–12/31，限2万名） · woori-bank-esim-1gb" }
-            - { value: "citizens-bank-400-checking", label: "[美区]Citizens Bank首个支票账户：单笔直存$1,000得$400（至12/20） · citizens-bank-400-checking" }
             - { value: "sofi-checking-400-direct-deposit", label: "[美区]SoFi支票账户直存奖：25天存$5,000得$400（至12/31） · sofi-checking-400-direct-deposit" }
             - { value: "robinhood-uk-free-stock", label: "[英区]Robinhood UK新客送碎股：存£1抽$7–$175（96%得$7–$8） · robinhood-uk-free-stock" }
             - { value: "unicom-esim-xianxian-2026", label: "[中国区]联通eSIM尝鲜季2026：开通eSIM免费领100GB流量或300元漫游券 · unicom-esim-xianxian-2026" }
@@ -684,6 +681,7 @@ content:
             - { value: "paypal-uk-25-invite", label: "[英区]PayPal UK邀好友：新客消费£10双方各得£25（至12/31） · paypal-uk-25-invite" }
             - { value: "cricket-free-trial-14d", label: "[美区]Cricket 14天免费试用：3GB+无限通话短信（eSIM，免信用卡） · cricket-free-trial-14d" }
             - { value: "firsty-free-esim-global", label: "[全球]Firsty免费eSIM：看广告换流量，每天最高360MB（12/4起中国内地等26地… · firsty-free-esim-global" }
+            - { value: "citizens-bank-400-checking", label: "[美区]Citizens Bank首个支票账户：单笔直存$1,000得$400（至12/20） · citizens-bank-400-checking" }
             - { value: "modelscope-amd-100h-gpu", label: "[中国区]魔搭×AMD开发者计划：100小时MI300X（192GB显存）免费算力 · modelscope-amd-100h-gpu" }
             - { value: "hoody-free-cloud-computers", label: "[全球]Hoody免费3台Linux云电脑：不绑卡、不过期（含root） · hoody-free-cloud-computers" }
             - { value: "att-us-free-trial-30d", label: "[美区]AT&T 30天免费试用：100GB+25GB热点（eSIM，无需信用卡） · att-us-free-trial-30d" }
@@ -806,6 +804,7 @@ content:
             - { value: "ally-spending-300", label: "[已归档] [美区]Ally支票账户$300：每月直存$1,000连拿6个月（码ALLY300，延至12/… · ally-spending-300" }
             - { value: "epic-strange-antiquities-free", label: "[已归档] [全球]Epic周免Strange Antiquities：原价约$18的解谜经营游戏（12/… · epic-strange-antiquities-free" }
             - { value: "keybank-checking-300-500-nov2026", label: "[已归档] [美区]KeyBank支票$300/$500开户奖：90天$2,000/$5,000直存（12… · keybank-checking-300-500-nov2026" }
+            - { value: "dying-light-hellraid-dlc-free", label: "[已归档] [全球]Epic免费领Dying Light Hellraid：原价$9.99的地牢模式DLC… · dying-light-hellraid-dlc-free" }
       # <<< deal-options
       - name: deals
         label: 更多关联条目（可选，多选；出现在文末「站内相关」，这些条目的详情页也会链回本文）
