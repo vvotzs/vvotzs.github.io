@@ -31,8 +31,8 @@ steps:
 - 首次连接点 Allow 授权；让 AI 调一次 box，再领 2,000 credits
 - 用完让它休眠；要保住桌面就别连续 14 天不唤醒
 risk: credits 按唤醒秒数烧，AI 忘关窗口会一直计费；免费只有 4C8G 一台，跑重任务不够；免费账号连续休眠 14 天会连文件一起删除；住宅 IP 与 box 自有模型调用另计；给 AI 一台能点按与跑命令的电脑，涉及账号与支付时务必盯着。
-source: box by Simular 官方网站与定价文档
-last_verified: '2026-12-03'
+source: 'box by Simular 官方网站与定价文档；2026-12-12 复核：官方页仍写免费 5,000 credits 一次性、分 3,000+2,000 两笔（各 90 天有效）、Free box 4 vCPU/8GB、200 credits/小时（则 5,000 credits ≈ 25 小时）、S $19/月、M $39/月（M 不休眠）'
+last_verified: '2026-12-12'
 verified: true
 draft: false
 title_en: '[Global] box by Simular: $5 free (about 25 hours, 4C8G), a cloud Linux desktop for your AI'
@@ -47,6 +47,6 @@ steps_en:
 - Add https://mcp.box.simular.ai/mcp as a remote MCP server, or run npx @simular-ai/box connect on your computer to configure it
 - Click Allow on first connect, then have your AI call box once to claim the other 2,000 credits
 - Let it sleep when done, and wake it at least every 14 days to keep the desktop
-source_en: box by Simular official site and pricing docs
+source_en: 'box by Simular official site and pricing docs; rechecked 12 December 2026: 5,000 free credits in two parts (3,000 + 2,000, 90 days each), one 4 vCPU/8GB Free box billed at 200 credits an hour (so 5,000 credits is about 25 hours), S $19 a month and M $39 a month (M never sleeps)'
 ---
 box 给 AI 一台真电脑：把远程 MCP 服务器 https://mcp.box.simular.ai/mcp 加进 Claude、ChatGPT、Claude Code、Codex、Cursor、OpenCode、Hermes、OpenClaw、VS Code 或 DeepSeek Harness，首次连接用 Simular 账号 OAuth 授权即可，不用贴 Key；不支持的 App 可在 /access 生成 cb_ 开头的 Key。每账号一台 4 vCPU／8GB 云桌面，闲置自动休眠、连接即唤醒，也支持 SSH。计费按唤醒秒数：200 credits/小时（≈$0.20），1,000 credits＝$1。新用户共 5,000 credits（注册 3,000＋AI 首次调用后再 2,000，各 90 天有效），约 25 小时免费。连续休眠 14 天会被删除（付费过则不删，30 天），删前 7 天与 1 天邮件提醒。

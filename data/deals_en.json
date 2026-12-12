@@ -1635,22 +1635,6 @@
   "source": "Woori Bank official campaign announcement (from 2026-11-17) + same-day coverage by several Korean outlets including NewsPim and Hyundai Economy TV (details agree)",
   "cn_usable": false
  },
- "simular-box-free": {
-  "title": "[Global] box by Simular: 5,000 free credits (about 50 hours), a free cloud Linux desktop, 90 days",
-  "highlight": "Sign up for 5,000 credits (1,000 credits = $1) and give an AI a real cloud Linux desktop: it can open a browser, click, read the screen and run commands",
-  "regions": "[Global] Register online; connect over remote MCP to Claude, ChatGPT, Cursor, Codex and other clients",
-  "value": "5,000 credits (≈$5, about 50 hours)",
-  "content": "A cloud Linux desktop from Simular that, attached to an AI client as a remote MCP server, lets the AI open a browser, click, type, read the screen and run commands. Each account gets one desktop that sleeps when idle; the free tier gives a one-time 5,000 credits (1,000 credits to the dollar, about 50 hours of box time, valid 90 days), while S costs $19 a month and M $39 (M never sleeps). A box asleep for 14 days is deleted.",
-  "conditions": "A Simular account and OAuth approval for MCP; the 5,000 free credits are one-time and last 90 days; the AI still needs its own subscription or API; free boxes sleep when idle and are deleted after 14 days without waking.",
-  "steps": [
-   "Register and sign in at box.simular.ai",
-   "Add https://mcp.box.simular.ai/mcp as a remote MCP server in your AI client",
-   "Authorise with your Simular account on the first connection",
-   "Let the AI run tasks on the cloud desktop (open a browser, run commands, edit files)"
-  ],
-  "risk": "Beyond the free credits it's billed per credit, so don't let the AI spin idle; the desktop holds your browser session, so don't sign into important accounts inside it.",
-  "source": "box by Simular official page (free allowance and billing)"
- },
  "horizon-free-europe-esim": {
   "title": "[Europe + UK] Horizon free 1GB eSIM (30 days / 33 countries)",
   "highlight": "New and existing users can claim once: 1GB shared across 33 European countries, valid 30 days, claimed in the app, no card",
@@ -2379,15 +2363,15 @@
   "source": "Mozilla official blog (2026-11-10) + Mozilla Connect staff post + Cheapies.nz and PCMag coverage"
  },
  "raisin-stack-welcome-bonus-1000": {
-  "title": "[US] Raisin STACK welcome bonus: up to $1,000 (deposit $10,000+, hold 90 days, first deposit by Nov 30)",
+  "title": "[US] Raisin STACK welcome bonus: up to $1,000 (deposit $10,000+, hold 90 days, first deposit by Dec 31)",
   "highlight": "Use code STACK, deposit at least $10,000 within 14 days and hold it for 90 days; tiers run from $40 to $900, plus a $10–$100 savings + CD boost",
   "regions": "[US] US residents new to Raisin US, with an SSN or ITIN and a US bank account",
   "value": "Up to $1,000",
-  "content": "Raisin's welcome bonus: enter STACK at signup, start the first deposit by 23:59 ET on 30 November 2026 and put in at least $10,000 within 14 days, holding it 90 days, with tiers by minimum balance — $40 for $10,000-24,999, $100 for $25,000-49,999, $200 for $50,000-99,999, $425 for $100,000-199,999 and $900 from $200,000. Putting at least $1,000 into a second product such as a CD within the same 14 days adds a $10-100 Savings and CD Boost, up to $1,000 in all. The bonus lands in the Raisin Cash account within 30 days of qualifying.",
-  "conditions": "New Raisin customers only; STACK at signup; the first deposit started by 23:59 ET on 30 November; $10,000 within 14 days; tiers follow the minimum balance over 90 days, and dropping a tier cuts or loses the bonus; no stacking with other Raisin offers.",
+  "content": "Raisin's welcome bonus: enter STACK at signup, start the first deposit by 23:59 ET on 31 December 2026 and put in at least $10,000 within 14 days, holding it 90 days, with tiers by minimum balance — $40 for $10,000-24,999, $100 for $25,000-49,999, $200 for $50,000-99,999, $425 for $100,000-199,999 and $900 from $200,000. Putting at least $1,000 into a second product such as a CD within the same 14 days adds a $10-100 Savings and CD Boost, up to $1,000 in all. The bonus lands in the Raisin Cash account within 30 days of qualifying.",
+  "conditions": "New Raisin customers only; STACK at signup; the first deposit started by 23:59 ET on 31 December; $10,000 within 14 days; tiers follow the minimum balance over 90 days, and dropping a tier cuts or loses the bonus; no stacking with other Raisin offers.",
   "steps": [
    "Register a Raisin US account with promo code STACK",
-   "Initiate your first deposit before 23:59 ET on 30 November",
+   "Initiate your first deposit before 23:59 ET on 31 December",
    "Top up to your target tier within 14 days (multiple transfers are fine)",
    "For the boost, put $1,000+ into a second product category such as a CD",
    "Hold for 90 days; the bonus arrives within 30 days"
@@ -2634,7 +2618,7 @@
   "highlight": "A 1024 Programmer's Day promo: 100M tokens every day once you pass real-name verification, callable from the OpenAI SDK, Claude Code or Codex; when the quota runs out nothing is charged.",
   "regions": "[CN] A Qiniu account with real-name verification; unverified accounts get no quota and cannot call",
   "value": "100M tokens/day (10B after a ¥100 top-up)",
-  "content": "Qiniu's limited-time free model Conatus from its 24 October programmers' day: the campaign runs from 00:00 on 24 October to 23:59 on 31 December 2026 Beijing time under model ID qiniu/conatus-free, a single fused identifier fronting several top models. Verified users get 100 million tokens a day, rising to a billion a day after any single top-up above ¥100 that has cleared, with multiple top-ups not accumulating and packs or subscriptions not counting. Tokens count input plus output, cached input included, shared across a account's API keys and reset at 00:00 without rollover. There is no pay-as-you-go this round: running out returns an error rather than billing a balance, pack, subscription or points, and never switches to a paid model. The BaseURL is https://api.qnaigc.com/v1 with Completions and Messages protocols for the OpenAI SDK, Codex and Claude Code, a 1M context and 128K of output.",
+  "content": "Qiniu's limited-time free model Conatus from its 24 October programmers' day: the campaign runs from 00:00 on 24 October to 23:59 on 31 December 2026 Beijing time under model ID qiniu/conatus-free, a single fused identifier fronting several top models. Verified users get 100 million tokens a day, rising to a billion a day after any single top-up above ¥100 that has cleared, with multiple top-ups not accumulating and packs or subscriptions not counting. Tokens count input plus output, cached input included, shared across an account's API keys and reset at 00:00 without rollover. There is no pay-as-you-go this round: running out returns an error rather than billing a balance, pack, subscription or points, and never switches to a paid model. The BaseURL is https://api.qnaigc.com/v1 with Completions and Messages protocols for the OpenAI SDK, Codex and Claude Code, a 1M context and 128K of output.",
   "conditions": "Sign in and pass real-name verification; only a single cleared top-up above ¥100 raises the limit to a billion a day, past top-ups counting but multiples not adding; risk-flagged accounts cannot call; the campaign ends at 23:59 on 31 December 2026, after which calls stop even with quota left.",
   "steps": [
    "Sign in to the Qiniu console and complete real-name verification",
@@ -4594,11 +4578,11 @@
  },
  "wispr-flow-free-dictation": {
   "title": "[Global] Wispr Flow free dictation on Mac, Windows and phones, with meeting notes included",
-  "highlight": "Wispr Flow's free plan covers AI dictation on Mac, Windows, iPhone and Android in 100+ languages, plus the Notetaker for meeting notes and MCP access, with no card required; only weekly limits apply and Pro is $15 a month",
+  "highlight": "Wispr Flow's free plan covers AI dictation on Mac, Windows, iPhone and Android in 100+ languages, plus the Notetaker for meeting notes (Mac, Windows and iPhone for now) and MCP access, with no card required; only weekly limits apply and Pro is $15 a month",
   "regions": "[Global] Mac, Windows, iPhone and Android; sign up without a card; dictation in 100+ languages",
   "value": "Free (Pro $15/mo)",
-  "content": "The pricing page says free on Mac, Windows, iPhone and Android: dictation plus Notetaker meeting notes with speaker labels and questions about the meeting, and MCP so notes reach Claude, ChatGPT and other tools, with the FAQ stressing you never need a credit card to start. The free limit is weekly usage, described only as generous, with a weekly cap on meetings shared across computer and phone, reset weekly without rollover; Pro removes limits and keeps notes longer at $15 a month or $12 annually, with 50% off for students and 40% for educators. Its difference is system-wide dictation: hold a shortcut in any input field and speech lands as text, mixing Chinese and English happily.",
-  "conditions": "No card to register the free tier; Mac, Windows, iPhone and Android; weekly dictation and meeting caps; Pro $15 a month or $12 annually; 50% off for students and 40% for educators; meeting notes need microphone access.",
+  "content": "The pricing page says free on Mac, Windows, iPhone and Android: dictation plus Notetaker meeting notes with speaker labels and questions about the meeting, and MCP so notes reach Claude, ChatGPT and other tools, with the FAQ stressing you never need a credit card to start. The Notetaker itself runs on Mac, Windows and iPhone, with Android on the roadmap. The free limit is weekly usage, described only as generous, with a weekly cap on meetings shared across computer and phone, reset weekly without rollover; Pro removes limits and keeps notes longer at $15 a month or $12 annually, with 50% off for students and 40% for educators. Its difference is system-wide dictation: hold a shortcut in any input field and speech lands as text, mixing Chinese and English happily.",
+  "conditions": "No card to register the free tier; dictation on Mac, Windows, iPhone and Android; the Notetaker runs on Mac, Windows and iPhone only for now, with Android still on the roadmap; weekly dictation and meeting caps; Pro $15 a month or $12 annually; 50% off for students and 40% for educators; meeting notes need microphone access.",
   "steps": [
    "Download the client for your platform from wisprflow.ai",
    "Register a free account with email or Google, no card required",
@@ -4606,8 +4590,8 @@
    "Hold the shortcut in any text field and speak; the text appears at the cursor"
   ],
   "url": "https://wisprflow.ai/pricing",
-  "risk": "The free plan has weekly word and meeting caps that heavy users will hit; phones get a smaller allowance than desktop; dictation needs microphone and accessibility permissions; audio is processed in the cloud, so read the privacy terms before using it on sensitive material; the exact weekly word counts are not published, so the app is the authority.",
-  "source": "Wispr Flow pricing page (free plan contents, no card required, Pro at $15 a month, checked 21 November 2026) plus the TopReferrals Wispr Flow entry"
+  "risk": "The free plan has weekly word and meeting caps that heavy users will hit; phones get a smaller allowance than desktop; the Notetaker runs on Mac, Windows and iPhone only, with Android not yet supported; dictation needs microphone and accessibility permissions; audio is processed in the cloud, so read the privacy terms before using it on sensitive material; the exact weekly word counts are not published, so the app is the authority.",
+  "source": "Wispr Flow pricing page (free plan contents, no card required, Pro at $15 a month, checked 12 December 2026 and matching the 21 November reading) plus the TopReferrals Wispr Flow entry"
  },
  "amazon-prime-uk-young-adults-6m": {
   "title": "[UK] Amazon Prime for students and 18-24s: six months free, then £4.49 a month",
@@ -4962,7 +4946,7 @@
   "brand_en": "Y!mobile",
   "highlight": "Apply online for Simple 3 M at 30GB per month and the base fee is zero through the second month with the 3,850 yen setup fee also waived and no cancellation penalty; from month three it is 4,378 yen per month; Japan local network only, no mainland China roaming",
   "regions": "[JP] Japanese number and network; Japanese address and ID required, no data roaming in mainland China",
-  "value": "60GB free",
+  "value": "60GB over 2 months + ¥3,850 setup fee waived (≈$37)",
   "content": "Order Simple 3 M (30GB a month) on SIM only or eSIM only from the designated page: the ¥3,850 setup fee is waived, the base fee is ¥0 for two months from the first billing month, phone and BB service fees are reduced over the same period and cancelling costs nothing (even the ¥858 cancellation fee inside two months). From month three it is ¥4,378 a month, and the first month is prorated. eSIM activates online within an hour, physical SIMs post next day, and the offer cannot combine with referral campaigns that pay PayPay points.",
   "conditions": "Order Simple 3 M as SIM-only or eSIM-only from the designated page (new line, MNP or number transfer); Japanese address, ID and payment method; one line per person; anyone who used the old SIM Trial or this benefit is excluded; billing moves to ¥4,378 a month in month three; voice and SMS roam (incoming SMS free) but new SIM-only contracts cannot use overseas data in the first four months.",
   "steps": [
@@ -11628,7 +11612,7 @@
    "Let it sleep when done, and wake it at least every 14 days to keep the desktop"
   ],
   "risk": "Credits burn per awake second, so an AI that leaves the window open keeps billing. The free tier is a single 4C8G box and is not enough for heavy work. A free box asleep 14 days is deleted with its files. Residential IP and box model calls cost extra. You are giving an AI a computer that can click and run commands, so watch it around accounts and payments.",
-  "source": "box by Simular official site and pricing docs"
+  "source": "box by Simular official site and pricing docs; rechecked 12 December 2026: 5,000 free credits in two parts (3,000 + 2,000, 90 days each), one 4 vCPU/8GB Free box billed at 200 credits an hour (so 5,000 credits is about 25 hours), S $19 a month and M $39 a month (M never sleeps)"
  },
  "airtap-invite-only-assistant": {
   "title": "[Global] Airtap personal AI assistant (ended): text it a task and it acts, but invites are almost impossible to get",
@@ -13394,7 +13378,7 @@
   "value": "Banked MB, exchanged: 100MB/7 days up to China 10GB/30 days (about $6)",
   "content": "CodSIM (codsim.cc, prepaid travel eSIMs for 190+ countries, with China, Japan, Singapore, Malaysia and Thailand from $0.49) runs this as a first-party reward: sign in, link your Telegram account, then send /checkin in its official Chinese-language group once a day to bank MB, and exchange them in the Rewards centre for a real eSIM that lands in My eSIMs and arrives by email. The tiers in the owner's app screenshots: China 100MB/7 days, 500MB/7 days, 1GB/30 days on China Telecom or China Unicom with a Singapore exit, 1GB with no expiry listed at 3650 days, Asia 12 countries 1GB/7 days, and China 10GB/30 days on China Mobile. At CodSIM's own prices the no-expiry 1GB tier sells for $4.99 and 10GB for 3 days for $5.99, which puts the top tier at roughly $6. With no eSIM in use, check-ins are capped daily, weekly and monthly until you buy one; a referral gives both sides data, but the invitee's share usually waits for a first order and the referrer's can also be a percentage of the friend's orders. There is no end date; it is a standing programme.",
   "conditions": "A Telegram account linked to your CodSIM account, with the daily /checkin posted in the official Chinese-language group, which states it is for Chinese-speaking users who are not mainland residents; with no eSIM in use, daily, weekly and monthly check-in caps apply until you buy one; what can be exchanged and whether stock is left follow the app; one account per person.",
-  "risk": "First-party, run by CodSIM itself (the site and app link their own Telegram group), but the rules, the MB per check-in, the exchange rate, the stock and any shutdown are one-sided decisions, so do not treat it as a long-term allowance and exchange as soon as you can; 100MB for 7 days only covers maps, messages and a ride on arrival, not a main data plan; validity follows each tier, with the no-expiry tier listed at 3650 days, and stock is whatever the app shows; the app is Android only for now (the APK from codsim.cc, with App Store marked coming soon), so do not install a renamed package; the official group says it is for non-mainland-resident Chinese speakers; some operators require ID verification; your account and exchange history sit with the operator, so do not use your main email or attach cards or payment details, and there is no recourse if the service stops.",
+  "risk": "First-party, run by CodSIM itself (the site and app link their own Telegram group), but the rules, the MB per check-in, the exchange rate, the stock and any shutdown are one-sided decisions, so do not treat it as a long-term allowance and exchange as soon as you can; 100MB for 7 days only covers maps, messages and a ride on arrival, not a main data plan; validity follows each tier, with the no-expiry tier listed at 3650 days, and stock is whatever the app shows; the app is Android only for now (the APK from codsim.cc, with App Store marked coming soon), so do not install a renamed package; the official group states it is for Chinese-speaking users who are not mainland residents and check-ins happen only there, so mainland residents cannot join this programme in practice; some operators require ID verification; your account and exchange history sit with the operator, so do not use your main email or attach cards or payment details, and there is no recourse if the service stops.",
   "source": "CodSIM site codsim.cc, read 7 December 2026: 190+ countries; China, Japan, Singapore, Vietnam, Malaysia, Thailand and South Korea from $0.49 and Canada from $1.49; China 100MB for 7 days at $0.49, 1GB with no expiry (3650 days) at $4.99 and 10GB for 3 days at $5.99; China plans on China Telecom, China Unicom and China Mobile with a Singapore or Hong Kong exit; Android only as an APK (v1.0.8) with the App Store marked coming soon. The account-area strings in both languages describe the Rewards centre (check-ins and invites both earn free data to exchange for an eSIM), the daily /checkin in the group, daily, weekly and monthly caps while no eSIM is in use that lift after buying one, the invitee's data arriving after a first order, and referral rewards that move from pending to credited or are cancelled when an order is refunded. The group t.me/+uY6R4ekVJTk1MTQ9 is CodSIM's Chinese-language community, links codsim.cc and states it is for non-mainland-resident Chinese speakers. Tier list from the owner's app screenshots.",
   "steps": [
    "Download the Android APK from codsim.cc, install it, and register with your email",

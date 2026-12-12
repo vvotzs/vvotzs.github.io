@@ -23,8 +23,8 @@ steps:
 - 把 BaseURL 设为 https://api.qnaigc.com/v1，模型填 qiniu/conatus-free，按 OpenAI 或 Messages 协议调用
 risk: 12-31 活动结束即停服、不转付费；额度用尽直接拒绝；官方建议不要用于敏感数据或生产环境；实名信息的用途由平台条款决定。
 source_url: https://www.qiniu.com/ai/free-models/conatus-2026
-source: 七牛云 Conatus Free 官方活动页（2026-11-20 核验）+ 访客投稿邮件（2026-11-19 21:08，原帖 X 链接已删，改指官方活动页）；七牛Conatus官方活动页（2026-11-24复核：活动至11/30 23:59北京时间，已认证每日1亿Token、充值>100元提至10亿）；2026-12-01 复核：官方活动页已把活动期改为 2026-10-24 00:00 至 12-31 23:59（北京时间），额度规则不变（已认证 1 亿/日、认证且单笔充值>100 元 10 亿/日）
-last_verified: '2026-12-01'
+source: 七牛云 Conatus Free 官方活动页（2026-11-20 核验）+ 访客投稿邮件（2026-11-19 21:08，原帖 X 链接已删，改指官方活动页）；七牛Conatus官方活动页（2026-11-24复核：活动至11/30 23:59北京时间，已认证每日1亿Token、充值>100元提至10亿）；2026-12-12 复核：官方活动页仍标「活动进行中」，日期 2026-10-24 00:00 至 12-31 23:59（北京时间），已认证 1 亿/日、认证后单笔>100 元到账充值 10 亿/日、额度用尽直接报错均未变
+last_verified: '2026-12-12'
 verified: true
 draft: false
 title_en: '[CN] Qiniu Conatus free model: 100M tokens a day after real-name verification (until Dec 31)'
@@ -33,7 +33,7 @@ highlight_en: 'A 1024 Programmer''s Day promo: 100M tokens every day once you pa
 regions_en: '[CN] A Qiniu account with real-name verification; unverified accounts get no quota and cannot call'
 conditions_en: Sign in and pass real-name verification; only a single cleared top-up above ¥100 raises the limit to a billion a day, past top-ups counting but multiples not adding; risk-flagged accounts cannot call; the campaign ends at 23:59 on 31 December 2026, after which calls stop even with quota left.
 risk_en: Service stops when the event ends on Dec 31 and does not move to paid; an exhausted quota is rejected; Qiniu advises against sensitive data or production use; the platform's terms govern what it does with your verification details.
-body_en: 'Qiniu''s limited-time free model Conatus from its 24 October programmers'' day: the campaign runs from 00:00 on 24 October to 23:59 on 31 December 2026 Beijing time under model ID qiniu/conatus-free, a single fused identifier fronting several top models. Verified users get 100 million tokens a day, rising to a billion a day after any single top-up above ¥100 that has cleared, with multiple top-ups not accumulating and packs or subscriptions not counting. Tokens count input plus output, cached input included, shared across a account''s API keys and reset at 00:00 without rollover. There is no pay-as-you-go this round: running out returns an error rather than billing a balance, pack, subscription or points, and never switches to a paid model. The BaseURL is https://api.qnaigc.com/v1 with Completions and Messages protocols for the OpenAI SDK, Codex and Claude Code, a 1M context and 128K of output.'
+body_en: 'Qiniu''s limited-time free model Conatus from its 24 October programmers'' day: the campaign runs from 00:00 on 24 October to 23:59 on 31 December 2026 Beijing time under model ID qiniu/conatus-free, a single fused identifier fronting several top models. Verified users get 100 million tokens a day, rising to a billion a day after any single top-up above ¥100 that has cleared, with multiple top-ups not accumulating and packs or subscriptions not counting. Tokens count input plus output, cached input included, shared across an account''s API keys and reset at 00:00 without rollover. There is no pay-as-you-go this round: running out returns an error rather than billing a balance, pack, subscription or points, and never switches to a paid model. The BaseURL is https://api.qnaigc.com/v1 with Completions and Messages protocols for the OpenAI SDK, Codex and Claude Code, a 1M context and 128K of output.'
 steps_en:
 - Sign in to the Qiniu console and complete real-name verification
 - Create an API key on the models page (every key on the account shares the quota)
