@@ -2360,6 +2360,24 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://bricksub.com/d/bforbank-bforzen-330-2026/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/bforbank-bforzen-330-2026/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/bforbank-bforzen-330-2026/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/en/d/bforbank-bforzen-330-2026/"/>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://bricksub.com/en/d/bforbank-bforzen-330-2026/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/bforbank-bforzen-330-2026/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/bforbank-bforzen-330-2026/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/en/d/bforbank-bforzen-330-2026/"/>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://bricksub.com/d/club-lloyds-switch-200/</loc>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/club-lloyds-switch-200/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/club-lloyds-switch-200/"/>
@@ -4030,24 +4048,6 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/zalando-plus-spotify-duolingo/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/en/d/zalando-plus-spotify-duolingo/"/>
     <lastmod>2026-11-19</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://bricksub.com/d/vercel-ai-gateway-5-monthly/</loc>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/vercel-ai-gateway-5-monthly/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/vercel-ai-gateway-5-monthly/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/en/d/vercel-ai-gateway-5-monthly/"/>
-    <lastmod>2026-11-20</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://bricksub.com/en/d/vercel-ai-gateway-5-monthly/</loc>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://bricksub.com/d/vercel-ai-gateway-5-monthly/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/vercel-ai-gateway-5-monthly/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/en/d/vercel-ai-gateway-5-monthly/"/>
-    <lastmod>2026-11-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>

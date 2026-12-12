@@ -315,6 +315,7 @@ content:
             - { value: "asus-google-ai-pro-3m", label: "[全球]华硕ASUS指定笔记本×Google：免费3个月AI Pro（5TB）／AI Plus… · asus-google-ai-pro-3m" }
             - { value: "qoder-research-program-20000", label: "[全球]Qoder科研支持计划：硕博与科研人员免费领20,000额度（11/25–12/20） · qoder-research-program-20000" }
             - { value: "xai-grok-startups", label: "[全球]xAI「Grok for Startups」：初创免费领6–12个月额度（含Grok … · xai-grok-startups" }
+            - { value: "bforbank-bforzen-330-2026", label: "[法区]BforBank BforZEN新户最高€280：15笔刷卡送€80＋转户送€200电… · bforbank-bforzen-330-2026" }
             - { value: "columbia-bank-business-checking-500", label: "[美区]Columbia Bank商业支票$500：存$1万留90天（加州网点） · columbia-bank-business-checking-500" }
             - { value: "tencent-hunyuan-hy3d-3-6-free", label: "[中国区]腾讯混元Hy3D 3.6：3D创作引擎每日免费生成5次，API新客100积分（限时8… · tencent-hunyuan-hy3d-3-6-free" }
             - { value: "simfuse-free-esim-landing", label: "[全球]SimFuse免费eSIM：27国落地后领500MB/1天，每人一次 · simfuse-free-esim-landing" }
@@ -799,7 +800,6 @@ content:
             - { value: "ecos-rewards-500thd-500btc", label: "[已归档] [全球]ECOS Rewards免充值攒算力：官方码500BTC领500THD，Achieve… · ecos-rewards-500thd-500btc" }
             - { value: "trading212-au-bonus-shares", label: "[已归档] [澳区]Trading 212：投A$100双方各得A$20–A$200碎股 · trading212-au-bonus-shares" }
             - { value: "santander-everyday-switch-240", label: "[已归档] [英区]Santander Everyday转户奖£240：转户+2个家庭直扣+存入£1,50… · santander-everyday-switch-240" }
-            - { value: "bforbank-bforzen-330-2026", label: "[已归档] [法区]BforBank BforZEN新户最高€330：15笔刷卡送€80＋转户送€250电… · bforbank-bforzen-330-2026" }
             - { value: "apple-card-double-daily-cash", label: "[已归档] [美区]Apple Card双倍Daily Cash：新卡首年最高6%返现、额外返现上限$1,… · apple-card-double-daily-cash" }
             - { value: "hsbc-premier-switch-500", label: "[已归档] [英区]HSBC Premier转户奖£500：年收入或资产满£10万才够门槛（CASS全转） · hsbc-premier-switch-500" }
             - { value: "ally-spending-300", label: "[已归档] [美区]Ally支票账户$300：每月直存$1,000连拿6个月（码ALLY300，延至12/… · ally-spending-300" }
