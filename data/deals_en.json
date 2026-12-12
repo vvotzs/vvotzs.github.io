@@ -453,7 +453,7 @@
   "regions": "[Global] Sign up on Deepgram's site (EU endpoint at api.eu.deepgram.com)",
   "value": "$200",
   "content": "The pay-as-you-go tier gives new accounts $200 of free credit, which Deepgram says needs no card, has no minimum spend and never expires, suiting voice agents, meeting transcription and prototypes. By its own FAQ, $200 is about 43,000 minutes (700+ hours) of Nova-3 transcription; TTS (Flux and Aura bill per character) or Voice Agent (per connected minute) burn it very differently.",
-  "conditions": "A Deepgram account with an API key; the $200 is granted once, then usage bills pay-as-you-go with a card; transcription bills per second without rounding, streaming Nova-3 monolingual at $0.0048 a minute (promotional); Voice Agent Standard costs $0.075 a minute and drains credit much faster than transcription.",
+  "conditions": "No card is needed to claim or use the $200, and one only appears when usage moves to pay-as-you-go; a Deepgram account with an API key is required; transcription bills per second without rounding, streaming Nova-3 monolingual at $0.0048 a minute (promotional); Voice Agent Standard costs $0.075 a minute and drains credit much faster than transcription.",
   "steps": [
    "Sign up at deepgram.com and open the Console",
    "Create an API key (scoped to what you need)",
@@ -5380,10 +5380,10 @@
   "highlight": "Open online from the official welcomebonus page and the offer code is applied automatically; $1,000 in qualifying electronic deposits within 90 days earns $500, paid within 30 days of qualifying; the $15 monthly fee is waived by $500 in monthly deposits or a $1,500 daily balance",
   "regions": "[US] US residents with an SSN/tax ID; non-residents filing W-8 and foreign entities excluded",
   "value": "$500",
-  "content": "Open from the official offer page with at least $25 and the offer code, by 13 January 2027, then receive $1,000+ in qualifying electronic deposits within 90 calendar days for $325, paid within 30 days of qualifying. Qualifying deposits include ACH salary and government benefits, RTP and FedNow instant payments and third-party pushes to a debit card; internal transfers, mobile check deposits, Zelle and teller or ATM deposits do not count, and Early Pay Day money counts only once officially posted. The $15 monthly fee is waived with $500 in monthly electronic deposits, a $1,500 daily balance, $5,000 in combined deposits or investments, or a primary owner aged 17-24.",
+  "content": "Open from the official offer page with at least $25 and the offer code, by 13 January 2027, then receive $1,000+ in qualifying electronic deposits within 90 calendar days for $500, paid within 30 days of qualifying. Qualifying deposits include ACH salary and government benefits, RTP and FedNow instant payments and third-party pushes to a debit card; internal transfers, mobile check deposits, Zelle and teller or ATM deposits do not count, and Early Pay Day money counts only once officially posted. The $15 monthly fee is waived with $500 in monthly electronic deposits, a $1,500 daily balance, $5,000 in combined deposits or investments, or a primary owner aged 17-24.",
   "conditions": "New checking customers and primary account owners only; no Wells Fargo consumer checking bonus in the past 12 months; not for non-resident aliens or foreign entities filing any version of IRS Form W-8; only Everyday Checking can be opened online, other accounts need an emailed code for a branch; cannot be combined with other deposit offers, one per customer; the account must stay open and unrestricted at payout.",
   "steps": [
-   "Open Everyday Checking from accountoffers.wellsfargo.com/checkingoffer so the code is applied automatically",
+   "Open Everyday Checking from accountoffers.wellsfargo.com/welcomebonus so the code is applied automatically",
    "Deposit at least $25 and route payroll or other qualifying electronic deposits into the account",
    "Reach $1,000 within 90 days and check for the bonus within the following 30 days",
    "Pick a fee waiver that fits you so the $15 monthly fee does not eat the bonus"
@@ -6200,8 +6200,8 @@
    "After the first eligible Qantas spend, use the A$450 travel credit through Amex Travel and collect the lounge invitations",
    "Spend another A$5,000 in the first three months of year two for the extra 25,000 points, and consider downgrading before the second annual fee if you do not plan to keep the card"
   ],
-  "risk": "On 2026-12-05 the official Amex card page no longer showed the 75,000-point offer, so it is treated as withdrawn and archived. A credit card application leaves a hard inquiry that affects later borrowing and mortgage approval; the A$5,000 spend is a hard threshold, so falling short means paying the A$450 fee for nothing; the valuation assumes 1.5 Australian cents per point and actual value depends on redemptions, with Classic Flight Reward seats limited; the A$450 travel credit only applies to Qantas flights booked through Amex Travel at A$450 or more; avoid overspending just for Status Credits, and foreign-currency transactions carry a conversion fee.",
-  "source": "Amex Australia Qantas Ultimate product page and Qantas card comparison page (captured 2026-11-22: 75,000 points plus 50 Status Credits, apply by 2027-04-06, A$5,000 spend within three months, another A$5,000 in year two for 25,000 points, A$450 annual fee, A$450 yearly travel credit, 18-month new-customer limit, 1.25 points per A$1) + OzBargain thread of 2026-11-22"
+  "risk": "Re-checked 2026-12-13: the Amex Australia Qantas Ultimate page again carries the 75,000 points plus 50 Status Credits offer, apply by 2027-04-06; on 2026-12-05 the page showed no sign-up offer and the deal was archived, and it is live again now. A credit card application leaves a hard inquiry that affects later borrowing and mortgage approval; the A$5,000 spend is a hard threshold, so falling short means paying the A$450 fee for nothing; the valuation assumes 1.5 Australian cents per point and actual value depends on redemptions, with Classic Flight Reward seats limited; the A$450 travel credit only applies to Qantas flights booked through Amex Travel at A$450 or more; avoid overspending just for Status Credits, and foreign-currency transactions carry a conversion fee.",
+  "source": "Amex Australia Qantas Ultimate product page and Qantas card comparison page (captured 2026-11-22: 75,000 points plus 50 Status Credits, apply by 2027-04-06, A$5,000 spend within three months, another A$5,000 in year two for 25,000 points, A$450 annual fee, A$450 yearly travel credit, 18-month new-customer limit, 1.25 points per A$1) + OzBargain thread of 2026-11-22; re-checked 2026-12-13: the Amex Australia card page still shows the New Card Member Offer of 75,000 points plus 50 Status Credits, apply online by 6 April 2027, A$5,000 spend within 3 months, another A$5,000 in year two for 25,000 more"
  },
  "quppy-gb-iban-usdt-2026": {
   "title": "[Global] Quppy: a GB (UK) IBAN openable with a Chinese ID, SEPA and sterling transfers plus USDT in and out (card not live, waitlist only)",
@@ -6264,7 +6264,7 @@
   "regions": "[Global] 103 free destinations in three tiers, including mainland China, Hong Kong, Japan, Korea, Singapore, Thailand, the US and the UK",
   "value": "500MB for 7 days (1 day or 100MB in some destinations, about $2)",
   "content": "Wanderly (Wanderly Technologies LLC, getwanderly.com) sells travel eSIMs across 200+ countries, and its free trial splits by destination: 500MB for seven days in 24 places including mainland China, Hong Kong, Japan, Korea, Singapore, Thailand, Turkey, Australia, Vietnam, the US, the UK and Switzerland; 500MB for one day in 53 including most of Europe, Taiwan and Russia; and 100MB for seven days in 26 including Canada, Brazil, Mexico, India, the UAE and the Philippines, 103 destinations in all. Claiming happens only in the phone app, as the web sells paid plans: install, register and Your free eSIM is waiting appears on the home screen, then pick a destination, confirm the size and validity and finish the eligibility steps. The 500MB tier asks for a card check on Stripe's page without charging or subscribing, with Wanderly keeping only card type, issuing country and a protected token rather than the full number or CVC. Before 13 October 2026 checks ran through Zotlo's $0 trials, which Wanderly says are cancelled, so charges from zotlo.net or Z3P LLP usually date from then.",
-  "conditions": "First-time Wanderly users: once per account and device for life, plus a daily overall cap; claim in the app only; the app may require a one-time card check with no charge or subscription, which still does not guarantee approval; one destination per claim; an unlocked eSIM phone; data only with no number; the one-day tier starts on connection at the destination.",
+  "conditions": "The app may require a one-time card check with nothing charged and no subscription; first-time Wanderly users only, once per account and device for life, plus a daily overall cap; claim in the app only; which still does not guarantee approval; one destination per claim; an unlocked eSIM phone; data only with no number; the one-day tier starts on connection at the destination.",
   "steps": [
    "Install the Wanderly app from the App Store or Google Play (the free eSIM cannot be claimed on the website)",
    "Create an account and tap \"Your free eSIM is waiting\" on the home tab",
@@ -6369,7 +6369,7 @@
    "Apply for the Debit Account at netspend.com/signup/debitaccount/offer-200 and verify your identity",
    "Move your payroll or government benefit direct deposit to the new account",
    "Reach $400 within 60 days and keep the deposit running to day 90",
-   "Check for the $202 credit 5-7 business days after day 90, then decide whether to keep the account"
+   "Check for the $200 credit 5-7 business days after day 90, then decide whether to keep the account"
   ],
   "risk": "Forum users report the $5 monthly fee is hard to waive and withdrawals cost $2, cutting $15-20 off the payout; some say the bank has withheld bonuses until a CFPB complaint; an SSN is required; a second applicant at the same address gets blocked. Do the fee and withdrawal arithmetic first.",
   "source": "NetSpend official offer terms (read 2026-11-23) + UScardforum thread and replies (2026-11-23) + NodeSeek post + Doctor of Credit (updated 2026-11-23)"
@@ -7761,7 +7761,7 @@
   "regions": "[Global] 200+ destinations (Thailand, Singapore, Malaysia, Japan, Korea, Hong Kong, Turkey and most of Europe); mainland China roaming not stated",
   "value": "1GB / 7 days (about $5)",
   "content": "co:sim's free trial: new users claim a 1GB / 7-day data-only eSIM per destination from its Free eSIM pages, with $0 due at checkout and only a valid bank card needed for verification at no charge, no passport or KYC. The eSIM can be installed within 30 days and the 7 days start when it first connects to a local network. Thailand, Malaysia, Singapore, Indonesia, Japan, Korea, Hong Kong, Turkey and most European countries each have their own page, one claim per destination, and top-ups can be added to the same eSIM afterwards.",
-  "conditions": "New users only; one valid bank card for verification ($0, no charge); one claim per destination; install within 30 days, valid 7 days after activation; data-only, no number and no SMS.",
+  "conditions": "One valid bank card for a $0 verification with nothing charged and no subscription; new users only; one claim per destination; install within 30 days, valid 7 days after activation; data-only, no number and no SMS.",
   "steps": [
    "Open the free eSIM page for your destination on cosim.io (for example /free-esim/th)",
    "Sign in, claim the eSIM and enter an email plus card for the $0 checkout",
@@ -10267,26 +10267,8 @@
   "source": "LiteServer Black Friday banner and offer text (read 2026-11-30: BF2026-NVME 40% off all NVMe VPS, BF2026-WEB 60% off hosting and reseller, annual or greater only, up to 10Gbps unmetered, prices excl. VAT) plus a 2026-11-29 taofai.com report citing a €34/yr 2GB plan",
   "risk": "Annual prepayment only and VAT is added for EU buyers; the €34 tier's exact spec and stock are unconfirmed, so the cart price governs; no China-optimized routing; no published end date, so the sale may stop without notice."
  },
- "mobiesim-japan-3day-unlimited-free": {
-  "title": "[KR] mobi first purchase free: Japan 3-day unlimited eSIM (kt M mobile, 11/24–11/30)",
-  "brand_en": "mobi (kt M mobile)",
-  "highlight": "kt M mobile's direct store event page: first-time mobi buyers get the Japan 3-day plan (1GB high-speed daily, then unlimited at reduced speed) cut from 9,625 won to 0 won; China, Taiwan, Hong Kong/Macau and Vietnam unlimited 3–4 day plans are 29–36% off",
-  "regions": "[KR] Korean phone verification needed to order; the eSIM works in Japan, data only",
-  "value": "Japan 3 days",
-  "content": "kt M mobile's direct store is running a November mobi event: first-time mobi buyers get the Japan plan — 1GB of high-speed data per day, then unlimited at reduced speed for three days — cut from 9,625 won to 0 won, and a second 3-day 3GB plan is also 0 won, one per customer and only one of the two. The same page discounts China unlimited 3 days from 10,380 to 6,910 won, Taiwan 3 days from 9,000 to 6,000, Hong Kong/Macau 3 days from 12,375 to 7,920 and Vietnam 3 days from 10,130 to 7,120. Vouchers are issued within 180 days of purchase and valid for 90 days.",
-  "conditions": "First mobi purchase only, once per member; buyers who already used another mobi free promotion are excluded; order on the kt M mobile direct store with Korean phone verification; the 0-won stock is limited and may end early; eSIM-compatible unlocked phone required.",
-  "steps": [
-   "Open the ktmmobile.com event page for mobi eSIM roaming",
-   "Choose the Japan unlimited 3-day 0-won tier and confirm first-purchase eligibility",
-   "Verify with a Korean phone number and check out at 0 won",
-   "Download the mobi app from the KakaoTalk message and install the eSIM, then enable it in Japan"
-  ],
-  "url": "https://ktmmobile.com/event/eventDetail.do?ntcartSeq=1772",
-  "source": "kt M mobile direct-store event page (read 2026-11-30: mobi first purchase Japan unlimited 3 days 9,625 to 0 won, 3GB x 2 over 3 days 5,400 to 0 won, one per person and one of the two; China/Taiwan/HK-Macau/Vietnam store-only discounts; promotion 2026.11.24–11.30; voucher within 180 days and valid 90 days)",
-  "risk": "Korean phone verification is mandatory, which makes it impractical from mainland China; the 0-won stock is limited and may close early; whether it stacks with mobi's year-end 8-country 300MB offer is unstated; data only with no number; after the high-speed allowance the speed drops sharply."
- },
  "huntington-business-checking-1000": {
-  "title": "[US] Huntington business checking $1,000: hold $20,000 for 60 days (11 states, to 2027-02-11)",
+  "title": "[US] Huntington business checking $1,000: hold $20,000 for 60 days (11 states; official page pulled)",
   "brand_en": "Huntington Bank",
   "highlight": "New business customers who open Unlimited Plus Business Checking, deposit $20,000 of new money within 30 days and hold a $20,000 daily balance for 60 days get $1,000; Unlimited Business Checking carries a $400 tier; soft ChexSystems pull",
   "regions": "[US] CO, IL, IN, KY, MI, MN, OH, PA, WV, WI only",
@@ -10301,7 +10283,7 @@
   ],
   "url": "https://www.huntington.com/business/checking",
   "source": "HustlerMoneyBlog Huntington promotions roundup updated 2026-11-25 (read 2026-11-30: Unlimited Plus Business Checking $1,000, $20,000 new money within 30 days, $20,000 daily balance for 60 days, paid within 14 days, expires 02/11/2027; Unlimited Business Checking $400; availability CO/IL/IN/KY/MI/MN/OH/PA/WV/WI; soft ChexSystems pull; 1099-INT)",
-  "risk": "On 2026-12-05 the official page returned 404, so the offer is treated as withdrawn and archived. No independent community datapoint yet, only the aggregator page; a US business entity and address in one of the ten states are required, and $20,000 must be new money locked for 60 days; the $40 monthly fee needs $50,000 in relationship balances to waive; the bonus is taxable interest and branch verification may be requested."
+  "risk": "On 2026-12-05 the official page returned 404, so the offer is treated as withdrawn and archived; on 2026-12-13 the business/checking link still 404s and the current business checking page no longer advertises the $1,000 bonus. The 2027-02-11 expiry is only the aggregator’s figure and cannot be checked against the bank any more (unverified). No independent community datapoint yet, only the aggregator page; a US business entity and address in one of the ten states are required, and $20,000 must be new money locked for 60 days; the $40 monthly fee needs $50,000 in relationship balances to waive; the bonus is taxable interest and branch verification may be requested."
  },
  "cornerstone-community-fcu-250": {
   "title": "[US] Cornerstone Community FCU $250 checking bonus: two direct deposits totaling $250 (New York, to 12/9)",
@@ -10326,7 +10308,7 @@
   "brand_en": "Clouvider",
   "highlight": "Official Black Friday page: VPS50BF26 takes 50% off the first cycle of annual or biennial VPS plans, VPS10BF26 takes 10% off every bill on any cycle and keeps applying on renewal; runs 24-30 Nov until 23:59 GMT, plus 13 fixed-price dedicated servers from $84 a month with the same renewal price",
   "regions": "[Global] 11 locations across London, Manchester, Amsterdam, Frankfurt and seven US cities; UK customers pay 20% VAT on top",
-  "value": "50% off annual",
+  "value": "Half off the first annual cycle, or 10% off every bill (renewals included)",
   "content": "Clouvider's Black Friday sale (24-30 Nov, 23:59 GMT): VPS50BF26 halves the first cycle of an annual or biennial VPS, with the standard price from the next term; VPS10BF26 takes 10% off every bill on monthly, quarterly or longer cycles and keeps applying on renewal, which wins for long-term use. VPS run on Clouvider's own AS62240 backbone with a 10Gbps uplink, IPv4 plus a free /48 IPv6 and a 100% SLA across 11 locations. The same page lists 13 Supermicro dedicated servers at fixed prices from $84 a month that stay the same on renewal. A LowEndTalk post cites a 2GB plan at £18.48 a year after the code; the official page does not publish that tier price, so the cart is authoritative.",
   "conditions": "Enter the code in the promotional code field of the order form; VPS50BF26 applies to the first cycle of annual or biennial billing only, while VPS10BF26 applies to every bill on any cycle; UK billing addresses pay 20% VAT; the cheapest tier price and stock are not published, and stock is limited.",
   "steps": [
@@ -11263,7 +11245,7 @@
   "highlight": "Hosting, a PostgreSQL database, auth and a data API are all in Basic; when an allowance runs out the resource pauses until next month, and AWS states Basic never costs anything",
   "regions": "[Global] Online; an AWS account is required and sign-up usually verifies a card",
   "content": "AWS Amplify bundles front-end hosting with a backend (PostgreSQL database, auth and data API) into one plan. Basic costs $0 a month: up to 25 apps with 2 environments each, 2 backends and 10 branches in total; hosting gets 5 vCPU-hours and 400 GB-hours of memory a month, each backend 100 BCU-hours and 1 GB of database storage; 100 GB of data transfer and 1M requests are included, plus WAF and Shield Standard. When an allowance runs out the resource pauses until the next reset instead of moving to a paid plan or billing overages.",
-  "conditions": "An AWS account is needed and sign-up usually verifies a card, though Basic itself costs nothing; 25 apps, 2 backends and 10 branches per account; hitting a limit pauses the resource rather than upgrading.",
+  "conditions": "Most new customers sign up for AWS without a card and a $1 authorisation may be requested; an AWS account is needed and Basic itself costs nothing; 25 apps, 2 backends and 10 branches per account; hitting a limit pauses the resource rather than upgrading.",
   "steps": [
    "Sign in to the AWS console, open Amplify and choose the Basic plan",
    "Connect a Git repository or upload a build to create the first app and environment",
@@ -11444,7 +11426,7 @@
   "regions": "[Global] Browser Studios; phone verification required, unavailable in some regions",
   "value": "Up to 50 GPU hrs",
   "content": "The pricing page and FAQ state that signup gives 5 Lightning credits (1 credit is about USD 1) and adding a bank card gives 25 more, up to 30 in total, roughly 50 GPU hours on interruptible machines. Unused credits expire after 12 months. The free tier runs one 24/7 CPU Studio that must restart every 4 hours, with at most 2 concurrent GPUs and 1 GPU per Studio. GPUs bill by the second: T4 16GB USD 0.55/hour, L4 24GB USD 0.79, A100 40GB USD 2.19 and H100 80GB USD 5.45. Phone verification is an anti-abuse measure.",
-  "conditions": "Register with an email and verify a phone number; the 25 extra credits need a card; credits expire after 12 months; free tier allows 1 GPU per Studio and at most 2 concurrent GPUs; A100/H100 sessions are capped at 4 hours; unavailable in some regions.",
+  "conditions": "The free GPU hours need only an email and a phone number with no card, and a card only appears for the 25 extra credits on upgrade or overage; credits expire after 12 months; free tier allows 1 GPU per Studio and at most 2 concurrent GPUs; A100/H100 sessions are capped at 4 hours; unavailable in some regions.",
   "steps": [
    "Sign up at lightning.ai and verify your phone to get the first 5 credits",
    "Add a card to claim the extra 25 credits",
@@ -12498,7 +12480,7 @@
   "regions": "[Global] No regional limits stated",
   "value": "$30 (about 166 hours of voice isolation)",
   "content": "Krisp's developer pricing says every new account receives $30 of free credit valid for 12 months, and one billing account covers all API products, charged per minute of audio. The Starter tier has no monthly fee: Voice Isolation API costs $0.18 an hour, so the credit stretches to about 166 hours, while Voice Translation API at $4.00 an hour gives roughly 7.5 hours. You can top up at any time, and topped-up credit also lasts 12 months. SDKs are priced through sales and are not covered.",
-  "conditions": "Once per new account; the credit lasts 12 months; billing is per minute of audio; a card is only needed to top up; SDKs are excluded.",
+  "conditions": "No card for the free credit, which only needs one on top-up; once per new account; the credit lasts 12 months; billing is per minute of audio; SDKs are excluded.",
   "steps": [
    "Register a new account on Krisp's developer page",
    "Create an API key in the console and check the $30 credit is there",
@@ -14580,7 +14562,7 @@
   "title": "Free month of Discord Nitro via Epic (Jan 7)",
   "highlight": "Search Discord on Epic, tap the promo, open the emailed redemption link and attach it to your Discord account for a free month of Nitro; a card is required and it auto-renews unless you cancel",
   "value": "1 month of Discord Nitro ($9.99/month in the US, plus tax)",
-  "conditions": "You need an Epic Games Store account (free) and a Discord account with a verified email; anyone with an active Nitro subscription or trial in the last 12 months cannot redeem it, and the redemption page has the final say (Discord's own FAQ elsewhere says only users who never had Nitro are eligible, and its error list includes people who subscribed before); a current Nitro Basic, Nitro Classic or Server Boost subscription with no Nitro history can be replaced, but that subscription and its features are overridden and leftover time is not refunded; add the Discord app to your Epic library first, then press the promotion and wait for the email; Discord asks for a card if your account has none (no charge until the trial ends).",
+  "conditions": "Discord needs a payment method attached to redeem (an about $1 hold verifies the card, nothing is charged before the trial ends); you need an Epic Games Store account (free) and a Discord account with a verified email; anyone with an active Nitro subscription or trial in the last 12 months cannot redeem it, and the redemption page has the final say (Discord's own FAQ elsewhere says only users who never had Nitro are eligible, and its error list includes people who subscribed before); a current Nitro Basic, Nitro Classic or Server Boost subscription with no Nitro history can be replaced, but that subscription and its features are overridden and leftover time is not refunded; add the Discord app to your Epic library first, then press the promotion and wait for the email; Discord asks for a card if your account has none (no charge until the trial ends).",
   "regions": "[Global] Excludes Syria, Russia, Turkey, Iran, North Korea, Zaporizhzhia, Kherson, Donetsk and Luhansk; only where both Discord and the Epic Games Store are offered",
   "risk": "You get 1 month only (the pages say \"1 month\", not 30 days); it then converts to a monthly subscription that keeps billing until you cancel it in your Discord settings; the amount depends on your country — the US currently lists $9.99/month plus tax, other markets are priced locally, User Settings → Nitro shows your own price, and prices can change; Discord places a temporary hold of about $1 to check the payment method (not a charge, and Discord says it reverses it at once, though banks may take a few business days to release it), and prepaid methods such as Gcash cannot cover it; during the trial you are not eligible for Xbox Game Pass, Logitech or SteelSeries Nitro Rewards, so third-party headlines promising \"+ Game Pass\" do not apply; the two official pages disagree — Discord requires redemption by 7 January 2027 11:00 EST, while Epic's FAQ says emailed links expire on 6 February 23:59 (written as EDT), and the earlier date is the one to follow (Epic also labels the window EDT although both dates are EST); there is a cap on claims, so it can end early once the maximum is reached (a link you already hold can still be redeemed); one gift per Discord account, a redemption on the wrong account cannot be replaced, and passing the link to a friend gives this chance away; an unverified Discord email blocks the redemption outright.",
   "content": "Discord Nitro is Discord's paid plan: 1GB uploads, HD streaming, custom emoji, profile themes, 2 Server Boosts, 4,000-character messages and, for ordinary subscribers, Xbox Game Pass Starter Edition. Epic is giving Epic Games Store users one month of it between 10 December 2026 11:00 EST and 7 January 2027 11:00 EST (00:00 on 11 December and 00:00 on 8 January in Singapore and Beijing). Search Discord in the Epic launcher or website, add the Discord app to your library, press the Nitro promotion, and Epic emails a unique redemption link to your Epic account address; open it signed in to your own Discord account, add a payment method if you have none, and accept the gift. The month is free, but Nitro is a subscription: a temporary hold of about $1 checks the card, nothing is charged until the trial ends, and it then renews at the standard monthly rate in your market unless you cancel in User Settings. During the trial the Nitro Rewards programme does not apply — Discord excludes subscriptions that came from a partner promotion such as this one, so Game Pass and similar perks are not part of it, and headlines promising \"+ Game Pass\" are wrong.",
