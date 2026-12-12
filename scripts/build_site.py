@@ -1614,6 +1614,111 @@ def clean_source_label(src: object, max_seg: int = 2, max_len: int = 72) -> str:
     return out or "官方页面"
 
 
+# ---------------------------------------- 首页展开卡「来源」只留文字（2026-12-12 Zov）
+# 站长：「检查一下所有情报，首页卡片展开之后来源那里删掉网址只留简单文字」。
+# 只用于首页卡片的 detail-foot（详情页 / 分类页 / 归档页的来源与链接照旧）。
+_SRC_URL_RX = re.compile(r"(?:https?:)?//[^\s\u3000，,。；;、：（）()【】\[\]<>\"'「」《》]+", re.I)
+_SRC_WWW_RX = re.compile(r"www\.[^\s\u3000，,。；;、：（）()【】\[\]<>\"'「」《》]+", re.I)
+# 裸域名（含子域与后面的路径）；.js / .ts 这类是「Node.js」等技术名，不当域名删
+_SRC_HOST_RX = re.compile(
+    r"(?<![A-Za-z0-9@._/:\-])"
+    r"(?:[A-Za-z0-9](?:[A-Za-z0-9\-]{0,61}[A-Za-z0-9])?\.)+"
+    r"(?!(?:js|ts|py|rb|rs|go|java|css|scss|json|yml|yaml|html|htm)(?![A-Za-z0-9]))"
+    r"[A-Za-z]{2,24}(?![A-Za-z0-9])(?::\d+)?"
+    r"(?:/[^\s\u3000，,。；;、：（）()【】\[\]<>\"'「」《》]*)?"
+)
+# 域名被删后掉下来的纯路径片段（/pack/、/hc/en-gb/articles/…）
+_SRC_PATH_RX = re.compile(r"(?<![\w:/])/(?:[A-Za-z0-9._~%\-]+)(?:/[A-Za-z0-9._~%\-]+)*/?")
+# 论坛帖的相对路径片段（detail/128、t/topic/3241976）
+_SRC_REL_RX = re.compile(r"(?<![\w/])(?:[a-z][a-z0-9_-]{0,15}/)+\d{2,}(?![\w-])")
+# 「的 .pp.ua 页」这类前头带点的后缀残留
+_SRC_DOT_HOST_RX = re.compile(
+    r"(?<![\w])\.(?:[A-Za-z0-9-]+\.)*[A-Za-z]{2,24}(?![A-Za-z0-9])"
+    r"(?:/[^\s\u3000，,。；;、：（）()【】\[\]<>\"'「」《》]*)?"
+)
+_SRC_EDGE = " ·，,、:：+＋；;-–—/／|。.．"
+# 网址被删后只剩这些泛词的片段（「perq.sh 目录」→「目录」），整段丢掉
+_SRC_DROP_SEG = {
+    "目录", "报道", "帖", "帖子", "团队", "官方", "官网", "官方网站", "官方页面", "页面", "网站", "站点",
+    "blog", "post", "report", "listing", "directory", "team", "page", "site",
+}
+_SRC_GENERIC_ONLY = _SRC_DROP_SEG | {
+    "官方主页", "网页", "online", "website", "official", "official site", "official page", "official website",
+}
+
+
+def _src_cut_blank(m: re.Match) -> str:
+    """删网址；左右都是英文 / 数字时留一个空格，免得两个词粘在一起。"""
+    s, end = m.span()
+    text = m.string
+    if s and end < len(text) and text[s - 1].isascii() and text[s - 1].isalnum() \
+            and text[end].isascii() and text[end].isalnum():
+        return " "
+    return ""
+
+
+def _strip_source_urls(text: str) -> str:
+    for rx in (_SRC_URL_RX, _SRC_WWW_RX, _SRC_DOT_HOST_RX, _SRC_HOST_RX, _SRC_PATH_RX, _SRC_REL_RX):
+        text = rx.sub(_src_cut_blank, text)
+    return re.sub(r"[ \u3000]{2,}", " ", text).strip()
+
+
+def _tidy_source_label(label: str) -> str:
+    """删完网址收拾标点：空括号、空段、开头的 + / 、 / 冒号、挂在 + 上的「与和及」、连着顿号。
+
+    只动 URL 被删掉的来源行；没有网址的条目仍走上游 clean_source_label 的老结果。
+    """
+    label = re.sub(r"（\s*）|\(\s*\)", " ", label)
+    label = re.sub(r"[「『《【]\s*[」』》】]", "", label)
+    label = re.sub(r"[\"“]\s*[\"”]", "", label)
+    parts: list[str] = []
+    for part in label.split(" + "):
+        part = part.strip(_SRC_EDGE + " \u3000")
+        part = re.sub(r"^(?:and|plus)\s+", "", part, flags=re.I)
+        part = re.sub(r"^的\s*", "", part)
+        part = re.sub(r"\s*的\s*(?:页|页面|网站|站|帖|文|说明|文档)\s*$", "", part)
+        if part and part.lower() not in _SRC_DROP_SEG:
+            parts.append(part)
+    out = " + ".join(parts)
+    out = re.sub(r"(?:\s*[+＋]\s*)+", " + ", out)
+    out = re.sub(r"\s*[与和及、]\s*\+\s*", " + ", out)
+    out = re.sub(r"\s*\+\s*[与和及、]\s*", " + ", out)
+    out = re.sub(r"\s*[与和及、]\s*$", "", out)
+    # 删域名后掉下来的英文衔接词：「page at + …」「… plus」「+ and the …」「server.com's」
+    out = re.sub(r"(?:^|(?<=\s))['’]s\s+", "", out)
+    out = re.sub(r"^(?:site|website|page)\s+and\s+", "", out, flags=re.I)
+    out = re.sub(r"\b(?:at|on|from|via|in|to|by|with)\s+(and|plus)\b", r"\1", out, flags=re.I)
+    out = re.sub(r"\band\s+plus\b", "and", out, flags=re.I)
+    for _ in range(3):
+        out = re.sub(
+            r"\s+(?:at|and|plus|from|on|via|of|by|with|in|to|for|the|its|their|official)\s*(?=$|\+|[,，;；])",
+            "", out,
+        )
+    out = re.sub(r"\s*\+\s*", " + ", out)
+    out = re.sub(r"(官网首页|官方网站|官网|官方)\s+(?=[\u4e00-\u9fff])", r"\1", out)
+    out = re.sub(r"[ \u3000]{2,}", " ", out)
+    out = re.sub(r"\s+([，,、；;：。])", r"\1", out)
+    out = re.sub(r"\s*([，,、；;])(?:\s*[，,、；;])+", r"\1", out)
+    out = out.strip(_SRC_EDGE + " \u3000")
+    if out[:1].isascii() and out[:1].islower():
+        out = out[:1].upper() + out[1:]
+    return out
+
+
+def card_source_label(src: object, empty_label: str) -> str:
+    """首页展开卡「来源」：先删网址与裸域名，再收拾标点；删空了用 empty_label 兜底，不留空行。"""
+    raw = "" if src is None else str(src)
+    stripped = _strip_source_urls(raw)
+    if stripped == raw.strip():
+        # 没有网址：与改动前一致；只有空来源的兜底跟着语言走
+        label = clean_source_label(raw)
+        return empty_label if label in ("", "官方页面") else label
+    label = _tidy_source_label(clean_source_label(stripped))
+    if not label or label.lower() in _SRC_GENERIC_ONLY:
+        return empty_label
+    return label
+
+
 def tt(zh: str, en: str) -> str:
     """原生 title 提示：纯图形徽标（没有可见文字）鼠标悬停时用同一句文案补一句说明。"""
     return f'title="{e(en if CUR_LANG == "en" else zh)}"'
@@ -2725,7 +2830,7 @@ def card(deal: dict, en: dict, today) -> str:
              {al(*upair('dp_permalink_aria', t=title_text))}>{ui("dp_permalink")} \u2197</a>
           <div class="vote-row">{vote_bar(deal_id)}</div>
         </div>
-        <span>{bi(e(f"{U['f_source'][0]} · {clean_source_label(deal['source'])}"), e(f"{U['f_source'][1]} · {clean_source_label(en.get('source') or deal['source'])}"))}</span>
+        <span>{bi(e(f"{U['f_source'][0]} · {card_source_label(deal['source'], '官方来源')}"), e(f"{U['f_source'][1]} · {card_source_label(en.get('source') or deal['source'], 'Official source')}"))}</span>
         <span>{bi(e(f"{U['f_last_verified'][0]} · {deal['last_verified']}"), e(f"{U['f_last_verified'][1]} · {deal['last_verified']}"))}</span>
         <span>{bi(e(f"{U['f_added'][0]} · {added_day(deal, today)}"), e(f"{U['f_added'][1]} · {added_day(deal, today)}"))}</span>
       </div>
