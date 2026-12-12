@@ -14610,5 +14610,24 @@
   ],
   "meta_desc": "Horn is free on the Epic Games Store mobile app this week: 1.96GB on Android, an Epic account and the Android 8 app required, Chinese text; the page shows no deadline.",
   "source": "Added by the site editor, 2026-12-11"
+ },
+ "klook-1212-esim-1hkd": {
+  "title": "[HK] Klook eSIM 5 days 5GB for HK$1, 12.12 one day only",
+  "highlight": "One day only: from 18:00 on 12 December a selected Klook 5-day 5GB eSIM drops to HK$1 until 23:59, for new eSIM customers, first come first served",
+  "value": "A 5-day 5GB eSIM for HK$1 (the page lists up to HKD 26 off)",
+  "conditions": "For Klook users with no earlier Klook eSIM booking; from 18:00 on 12 December 2026 to 23:59, limited stock, first come first served; the 5-day 5GB eSIM must be bought on Klook Hong Kong; KLOOKESIM90 is for a first booking only and cannot be stacked.",
+  "regions": "[HK] Priced in HK$ on Klook Hong Kong; destinations depend on the plan chosen, per the offer page",
+  "risk": "Limited stock goes on a first-come basis and the page can show sold out at any time; prices are HK$ on the Hong Kong site, so other sites may differ. KLOOKESIM90 is for a first Klook eSIM booking, and the ePrice copy prints both 90% off and 10% off in the same paragraph, so treat the checkout price as final. Check the destination, data volume and activation method before paying.",
+  "content": "Klook's 12.12 Travel Fiesta gives one evening slot to a selected eSIM: from 18:00 on 12 December a Klook 5-day 5GB plan drops to HK$1, the page listing up to HKD 26 off, until 23:59 the same day. Stock is limited and first come first served, and the price is for users who have not booked a Klook eSIM before.\n\nThe eSIM installs before departure and works once data roaming is on at the destination. Separately, code KLOOKESIM90 takes up to HK$8 off a first Klook eSIM booking, with no minimum spend and no stacking, redeemable until 23:59 on 31 December 2026 and valid for use until 23:59 on 31 January 2027.\n\nCheckout is the final word: limited stock can sell out, and the Hong Kong site prices in HK$ while other Klook sites may differ.",
+  "steps": [
+   "Open the Klook 12.12 Travel Fiesta page, or the eSIM category on Klook Hong Kong, and find the HK$1 slot for the Klook eSIM 5-day 5GB plan",
+   "Register or sign in to Klook; the price is for users who have not booked a Klook eSIM before",
+   "Choose the destination and the 5-day 5GB plan, and confirm at checkout that the price is HK$1",
+   "After ordering, take the eSIM QR code from the order or email, install it before departure and switch on data roaming on arrival",
+   "To use the first-booking code, enter KLOOKESIM90 at checkout and confirm the discount, up to HK$8, before paying"
+  ],
+  "meta_desc": "Klook 12.12 sale: a 5-day 5GB eSIM for HK$1 from 18:00 on 12 December until 23:59, new eSIM customers only, plus HK$8 off a first booking with KLOOKESIM90.",
+  "source": "ePrice.HK post (2026-12-12 13:23: a one-day 12.12 Travel Fiesta slot from 18:00 with a selected Klook 5-day 5GB eSIM down to HK$1, limited stock first come first served, a new-customer first-booking code KLOOKESIM90 capped at HK$8 off, redeemable until 2026-12-31 23:59 and valid until 2027-01-31 23:59) + the official Klook offer page klook.com/zh-HK/tetris/promo/double_days_2026 (checked 2026-12-12 20:34: the eSIM 5 Day 5GB $1 slot could still be claimed, not sold out, with the page listing Up to HKD 26 off)",
+  "brand_en": "Klook"
  }
 }
