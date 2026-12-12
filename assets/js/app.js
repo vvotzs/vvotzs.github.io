@@ -978,8 +978,7 @@
   });
 
   /* 手机：4 个 tab 共用一个 active；桌面：两块板各看各的 */
-  function applyBoard() {
-    var mobile = mqMobile.matches;
+  function applyBoard() {    var mobile = mqMobile.matches;
     var active = mobile ? mobileActive : null;
 
     hotPanels.forEach(function (panel) {
@@ -1003,6 +1002,7 @@
 
     syncHotBodies();
     syncNav();
+    fitJumpTitles();
   }
 
   function showTab(id) {
@@ -1011,6 +1011,113 @@
     else panelOf(id).active = id;
     applyBoard();
     return true;
+  }
+
+  /* ---------- 四分区小卡：两行标题按真实宽度截断（2026-12-12 Yet） ----------
+     分类小标改成浮在卡片右下角的绝对定位胶囊（见 style.css），不再靠浮动尺子 /
+     shape-outside 参与排版。标题最多两行：
+       * 第一行用满标题的整行宽度（不提前省略）；
+       * 第二行如果和小标在竖直方向重叠，就只让出「小标实际宽度 + 6px」；
+       * 超出的字符在字符级截断并补省略号（不是固定字符数，也不是靠 CSS 猜）；
+       * 逐卡量的是真实渲染结果（实际字体、语言、缩放、断点），换宽度 / 换语言重算。
+     完整标题写进卡片链接的 aria-label，读屏和搜索仍拿到全文。 */
+  var JUMP_GAP = 6;
+  var jumpFitTimer = 0;
+
+  /* 一个元素里所有文字按“真实行”合并后的矩形（Range 一次取回每一行的 client rect）。 */
+  function jumpLineRects(el) {
+    var rects = [];
+    var range = document.createRange();
+    range.selectNodeContents(el);
+    var list = range.getClientRects();
+    for (var i = 0; i < list.length; i++) {
+      if (list[i].width > 0.5 && list[i].height > 0.5) rects.push(list[i]);
+    }
+    rects.sort(function (a, b) { return (a.top - b.top) || (a.left - b.left); });
+    var lines = [];
+    rects.forEach(function (r) {
+      var last = lines[lines.length - 1];
+      if (last && Math.abs(r.top - last.top) < 1) {
+        last.left = Math.min(last.left, r.left);
+        last.right = Math.max(last.right, r.right);
+        last.bottom = Math.max(last.bottom, r.bottom);
+      } else {
+        lines.push({ top: r.top, bottom: r.bottom, left: r.left, right: r.right });
+      }
+    });
+    return lines;
+  }
+
+  function fitJumpCard(card) {
+    var title = card.querySelector(".jump-title");
+    if (!title) return;
+    var full = title.getAttribute("data-full");
+    if (full === null) {
+      full = title.textContent.replace(/\s+/g, " ").replace(/^\s+|\s+$/g, "");
+      title.setAttribute("data-full", full);
+    }
+    title.textContent = full;
+    var box = title.getBoundingClientRect();
+    if (box.width < 1) return;               /* 隐藏的分区：等它露出来再量 */
+    var cs = getComputedStyle(title);
+    var padL = parseFloat(cs.paddingLeft) || 0;
+    var padR = parseFloat(cs.paddingRight) || 0;
+    var contentLeft = box.left + padL;
+    var contentRight = box.right - padR;
+    var chip = card.querySelector(".jump-cat");
+    var chipRect = chip ? chip.getBoundingClientRect() : null;
+    if (chipRect && chipRect.width > 0) {
+      card.style.setProperty("--jump-chipw", chipRect.width.toFixed(2) + "px");
+      card.setAttribute("data-chipw", chipRect.width.toFixed(2));
+    }
+    var limitFor = function (line) {
+      var lim = contentRight;
+      if (chipRect && chipRect.width > 0
+          && line.bottom > chipRect.top + 0.5 && line.top < chipRect.bottom - 0.5) {
+        lim = Math.min(lim, chipRect.left - JUMP_GAP);
+      }
+      return lim;
+    };
+    /* 当前 DOM 里的文字是否已经“两行以内、每行都在自己的右边界内”。 */
+    var fits = function () {
+      var lines = jumpLineRects(title);
+      if (lines.length > 2) return false;
+      for (var i = 0; i < lines.length; i++) {
+        if (lines[i].right > limitFor(lines[i]) + 0.5) return false;
+        if (lines[i].left < contentLeft - 0.5) return false;
+      }
+      return true;
+    };
+    if (!fits()) {
+      var lo = 0, hi = full.length, best = 0;
+      while (lo <= hi) {
+        var mid = (lo + hi) >> 1;
+        title.textContent = full.slice(0, mid).replace(/\s+$/, "") + "…";
+        if (fits()) { best = mid; lo = mid + 1; } else { hi = mid - 1; }
+      }
+      title.textContent = full.slice(0, best).replace(/\s+$/, "") + "…";
+    }
+    /* 完整标题（＋地区/截止、分类）写进卡片链接的可访问名。 */
+    var label = full;
+    var meta = card.querySelector(".jump-meta");
+    var metaTxt = meta ? meta.textContent.replace(/\s+/g, " ").replace(/^\s+|\s+$/g, "") : "";
+    var chipTxt = chip ? chip.textContent.replace(/\s+/g, " ").replace(/^\s+|\s+$/g, "") : "";
+    if (metaTxt) label += " " + metaTxt;
+    if (chipTxt) label += " " + chipTxt;
+    card.setAttribute("aria-label", label);
+  }
+
+  function fitJumpTitles() {
+    $$(".module.hot-strip .jump").forEach(fitJumpCard);
+  }
+
+  /* 宽度变化 / 字体晚到都要重算（先恢复全文再量，截断是可逆的）。 */
+  window.addEventListener("resize", function () {
+    clearTimeout(jumpFitTimer);
+    jumpFitTimer = setTimeout(fitJumpTitles, 150);
+  });
+  if (document.fonts && document.fonts.ready && document.fonts.ready.then) {
+    document.fonts.ready.then(fitJumpTitles);
   }
 
   /* 板子已经好好在屏幕里就别滚：点 tab 不该让页面自己动 */

@@ -1580,6 +1580,7 @@ html.cf-open, html.cf-open body{ overflow: hidden; }
    手机上是独立一行、桌面在地区/截止那行的最左）。 */
 
 .jump{
+  position: relative;   /* 分类小标（浮层）的定位参照：贴卡片右下角 */
   display: flex;
   align-items: center;
   gap: 8px;
@@ -1606,10 +1607,17 @@ html.cf-open, html.cf-open body{ overflow: hidden; }
   font-family: var(--font);
   font-size: 9px;
   font-weight: 600;
-  line-height: 1.5;
+  line-height: 1.2;   /* 2026-12-12 Yet「标签扁一点」：只收上下留白，字号 / 左右留白不动 */
   letter-spacing: .01em;
   white-space: nowrap;
 }
+/* 2026-12-12 Yet「标签改成浮在上面」：可见的分类小标是绝对定位浮层，贴住整张小卡片的右下角
+   （参照 .jump 的 padding box，外面只剩卡片自己 1px 描边），**不参与标题排版**。
+   标题两行怎么让位不靠它，靠 app.js 的 fitJumpTitle()：按真实渲染字体逐卡量行宽、
+   第二行只让出「小标实际宽度 + 6px」，超出的字符在字符级截断并补省略号。
+   绝对定位的定位参照是最近的定位祖先 = .jump，所以小标放在 .jump-sub 里也不会被
+   那一行（手机上已空）的高度限制。 */
+.jump .jump-cat{ position: absolute; right: 0; bottom: 0; z-index: 1; }
 .jump:hover{
   border-color: rgba(245,158,11,.45);
   box-shadow: 0 8px 20px -14px rgba(120,70,10,.45);
@@ -1897,14 +1905,33 @@ html.js .module.hot-strip.is-empty{ min-height: 0; padding-top: 0; padding-botto
    以后改行高，这条和手机端的 --jump-row 要一起改，否则两行锁高对不上。 */
 .module.hot-strip .jump-title{
   white-space: normal;
-  display: -webkit-box;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
-  line-clamp: 2;
   overflow: hidden;
   text-overflow: clip;
   overflow-wrap: anywhere;
   min-height: calc(2em * 1.25);
+  /* 有 JS（app.js 的 fitJumpTitle）时用普通块：两行高锁住，文字已按真实行宽截到
+     两行以内，Range 能逐行量真实行盒。
+     无 JS 时才退回 -webkit-line-clamp（否则整段文字会被硬切在行中间）。 */
+  display: block;
+  max-height: calc(2em * 1.25);
+  /* 兜底：Chromium 的 line-clamp 会把第三行字形的顶边描出半像素发丝（省略号下方的小点），
+     这一刀只切两行框底部 2px 的留白（实测不切字）。JS 正常时已无第三行。 */
+  clip-path: inset(0 0 2px 0);
+}
+html:not(.js) .module.hot-strip .jump-title{
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  max-height: none;
+}
+/* 桌面：小标浮在卡片右下角、正好压住「地区/截止」那一行的右端，
+   那一行自己让出小标的实际宽度（app.js 把量到的宽度写进 --jump-chipw）。
+   卡片右内边距 10px 本来就在小标底下，所以让位量 = 小标宽 − 10 + 6px 缝。 */
+@media (min-width: 769px){
+  .module.hot-strip .jump .jump-sub{
+    padding-right: max(0px, calc(var(--jump-chipw, 0px) - 4px));
+  }
 }
 
 @media (min-width: 769px){
@@ -2340,11 +2367,10 @@ footer{
 }
 
 @media (max-width: 768px){
-  /* --jump-row：手机端热点条的锁高（两行标题 + 标题下方那行分类小标）；--jump-gap：聚合小卡的网格缝。
+  /* --jump-row：手机端热点条的锁高（两行标题，分类小标浮在卡片右下角、不占行）；--jump-gap：聚合小卡的网格缝。
      两者与 .module.hot-strip 的 min-height 共用，改一处四处聚合分区依旧等高。
-     2026-12-12：两行标题 27.5px + 分类小标行 18.5px + 上下 8px 内边距 + 2px 边框 = 56.8px，
-     取 56px（改前是单行标题 + 小标行的 38px；小标回到第三行后卡片又需要这一行）。 */
-  :root{ --topbar: 54px; --jump-row: 56px; --jump-gap: 4px; }
+     2026-12-12：两行标题 27.5px + 上下 8px 内边距 + 2px 边框 = 37.5px，取 38px（小标改浮层后不再占第三行）。 */
+  :root{ --topbar: 54px; --jump-row: 38px; --jump-gap: 4px; }
   /* 手机首屏（CLS）：构建期 /rank 与 /lottery 已带 hidden，只有 /closing 需要靠这里先隐住。
      app.js 的 applyBoard() 把板子切到终态后给 <html> 加 .board-ready，这条就不再生效。
      桌面端两块板本来就是 fresh + closing 并列，不需要这条规则。 */
