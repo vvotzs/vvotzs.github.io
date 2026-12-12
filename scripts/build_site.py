@@ -112,6 +112,9 @@ from i18n import (  # noqa: E402
     LINKS_PAGE,
     LINKS_SITES,
     LINKS_UPDATED,
+    LINKBIO_LINKS,
+    LINKBIO_PAGE,
+    LINKBIO_UPDATED,
     U,
     load_en,
     short_date_en,
@@ -626,6 +629,7 @@ def tg_logo_svg() -> str:
 
     2026-12-05 站长：首页 TG 入口挪进顶栏、只留图标，与搜索按钮同尺寸的圆钮。
     渐变 id 在页面里唯一（top-tg-g），首页只出现一次。
+    2026-12-12 起页头那枚不再用它（换成 community_icon_svg），/i/ 页的群体按钮仍用官方标志。
     """
     return (
         '<svg class="top-tg-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false">'
@@ -638,6 +642,26 @@ def tg_logo_svg() -> str:
         's-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865'
         '-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332'
         '-1.386 4.025-1.627 4.476-1.635z"/>'
+        '</svg>'
+    )
+
+
+def community_icon_svg() -> str:
+    """页头「社区」圆钮图标（2026-12-12 点单）：圆角对话气泡 + 三个点。
+
+    形状自绘，不搬任何品牌素材：圆角矩形气泡、左下带一个小尾巴、里面三个圆点。
+    配色走页头同一套：奶白圆底 + 品牌橙 --amber(#F38020) 实心气泡 + 奶白圆点，
+    外圈一道 --accent-line(#FDE4D0)，与 .top-home / 指南胶囊的边同一档。
+    尺寸不靠这个改：图片依旧 class="top-tg-i"、100% 铺满 .top-tg 的 34/30px 圆钮。
+    """
+    return (
+        '<svg class="top-tg-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false">'
+        '<circle cx="12" cy="12" r="12" fill="#FFFDFB"/>'
+        '<circle cx="12" cy="12" r="11.4" fill="none" stroke="#FDE4D0" stroke-width="1.1"/>'
+        '<path d="M7.8 4.9H16.2A3.2 3.2 0 0 1 19.4 8.1V11.7A3.2 3.2 0 0 1 16.2 14.9H10.4L6.3 18.6'
+        'C5.7 19.1 4.6 18.8 4.6 17.9V8.1A3.2 3.2 0 0 1 7.8 4.9Z" fill="#F38020"/>'
+        '<g fill="#FFFDFB"><circle cx="9.3" cy="9.9" r="1.12"/><circle cx="12" cy="9.9" r="1.12"/>'
+        '<circle cx="14.7" cy="9.9" r="1.12"/></g>'
         '</svg>'
     )
 
@@ -5160,6 +5184,195 @@ def write_links_pages(today) -> int:
     return count
 
 
+# ------------------------------------------- 链接合集页（/i/ 与 /en/i/）
+# 2026-12-12 点单：Linktree 同款 link-in-bio 合集页——顶部站标 + 站名 + 一句简介，下面竖排大按钮。
+# 独立极简页：不进导航、不进 sitemap、不进 /links/；页头页脚沿用站内同一套壳（照 /links/ 的写法）。
+# 样式全部 .lb- 前缀、随页面内联，全站 style.min.css / detail.min.css 一个字不动。
+# 注意：<style> 里的内容会被英文页中文兜底扫描当成可见文字，所以这段 CSS 不能写中文注释。
+
+LB_CSS = """<style>
+.lb-wrap{max-width:432px;margin:0 auto;padding:10px 0 40px;text-align:center}
+.lb-logo{display:block;width:208px;height:auto;margin:0 auto 14px;transform:rotate(-2deg);filter:drop-shadow(0 6px 14px rgba(154,74,16,.14))}
+.lb-name{font-size:21px;line-height:1.3;margin:0;color:var(--ink);letter-spacing:-.01em}
+.lb-lead{margin:6px 0 24px;font-size:13.5px;line-height:1.7;color:var(--ink-2)}
+.lb-links{display:grid;gap:12px}
+.lb-btn{display:flex;align-items:center;justify-content:center;gap:9px;min-height:56px;padding:12px 16px;border-radius:var(--r-md);background:var(--accent-strong);color:#fff;text-decoration:none;font:600 15.5px/1.3 var(--font);box-shadow:var(--shadow-1);transition:transform .15s,box-shadow .15s}
+a.lb-btn:hover{transform:translateY(-2px);box-shadow:var(--shadow-2)}
+.lb-btn>svg{width:20px;height:20px;flex:0 0 20px}
+.lb-btn .lb-t{min-width:0}
+.lb-btn .lb-note{font-size:11.5px;font-weight:600;opacity:.85;white-space:nowrap}
+.lb-btn.is-soon{background:transparent;color:var(--ink-4);box-shadow:none;outline:1.5px dashed var(--line-2);outline-offset:-1.5px}
+@media (max-width:520px){
+ .lb-logo{width:176px;margin-bottom:12px}
+ .lb-name{font-size:19px}
+ .lb-lead{font-size:13px;margin-bottom:20px}
+ .lb-btn{min-height:54px;font-size:15px}
+}
+</style>"""
+
+
+def lb_button(link: dict, lang: str) -> str:
+    """一个竖排大按钮：有 url 的是新标签打开的直链，没有 url 的是虚线占位灰钮。
+
+    加新入口（X、TG 频道……）只往 LINKBIO_LINKS 里加一条，这里不用改。
+    标记刻意极简：图标 + 文字 +（可选）小注，整块都可点。
+    """
+    pick = 1 if lang == "en" else 0
+    label = str(link["label"][pick])
+    note = str(link["note"][pick])
+    icon_html = tg_logo_svg() if link.get("url") else icon("send")
+    inner = (
+        f"{icon_html}<span class=\"lb-t\">{e(label)}</span>"
+        + (f'<span class="lb-note">{e(note)}</span>' if note else "")
+    )
+    if link.get("url"):
+        return (
+            f'<a class="lb-btn" href="{e(str(link["url"]))}" target="_blank" rel="noopener noreferrer">'
+            f"{inner}</a>"
+        )
+    return f'<span class="lb-btn is-soon">{inner}</span>'
+
+
+def render_linkbio_page(lang: str, today) -> str:
+    """一页链接合集（单语）：站标 + 站名 + 一句简介 + 竖排按钮 + 页脚。"""
+    set_lang(lang)
+    is_en = lang == "en"
+    page = LINKBIO_PAGE[lang]
+    site_name = "Deal Hunter" if is_en else "羊毛情报局"
+    home = "/en/" if is_en else "/"
+    canon = SITE_URL + legal_path("i", lang)
+    other_lang = "zh" if is_en else "en"
+    switch_href = "/" + legal_path("i", other_lang)
+    switch_lang = "zh-CN" if is_en else "en"
+    switch_aria = ui("page_switch_aria_zh") if is_en else ui("page_switch_aria")
+    og_image = OG_IMAGE_EN if is_en else OG_IMAGE
+    buttons = "".join(lb_button(link, lang) for link in LINKBIO_LINKS)
+
+    ld = ld_json(
+        [
+            {
+                "@context": "https://schema.org",
+                "@type": "WebPage",
+                "@id": canon + "#webpage",
+                "url": canon,
+                "name": page["title"],
+                "description": page["desc"],
+                "inLanguage": "en" if is_en else "zh-CN",
+                "isPartOf": {"@type": "WebSite", "@id": SITE_WEB_ID},
+                "dateModified": LINKBIO_UPDATED,
+            }
+        ],
+        indent=2,
+    )
+
+    return f"""<!DOCTYPE html>
+<html lang="{"en" if is_en else "zh-CN"}" data-lang="{"en" if is_en else "zh"}" data-today="{today.isoformat()}" data-consent-required="{CONSENT_REQUIRED}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+{security_meta()}
+<title>{e(page["title"])}</title>
+<meta name="description" content="{e(page["desc"])}">
+<meta name="author" content="{site_name}">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#FAF4EC">
+<link rel="canonical" href="{canon}">
+<link rel="alternate" hreflang="zh-CN" href="{SITE_URL + legal_path("i", "zh")}">
+<link rel="alternate" hreflang="en" href="{SITE_URL + legal_path("i", "en")}">
+<link rel="alternate" hreflang="x-default" href="{SITE_URL + legal_path("i", "en")}">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="{SITE_WEB_NAME}">
+<meta property="og:locale" content="{"en_US" if is_en else "zh_CN"}">
+<meta property="og:locale:alternate" content="{"zh_CN" if is_en else "en_US"}">
+<meta property="og:title" content="{e(page["title"])}">
+<meta property="og:description" content="{e(page["desc"])}">
+<meta property="og:url" content="{canon}">
+<meta property="og:image" content="{og_image}?v={OG_IMAGE_VER}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/jpeg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{e(page["title"])}">
+<meta name="twitter:description" content="{e(page["desc"])}">
+<meta name="twitter:image" content="{og_image}?v={OG_IMAGE_VER}">
+<meta name="twitter:image:alt" content="{e(page["title"])}">
+
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="96x96" href="/assets/favicon-96.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/assets/css/style.min.css?v={asset_ver('assets/css/style.min.css')}">
+<link rel="stylesheet" href="/assets/css/detail.min.css?v={asset_ver('assets/css/detail.min.css')}">
+{consent_css_link()}
+{LB_CSS}
+
+<script type="application/ld+json">
+{ld}
+</script>
+{adsense_head()}
+</head>
+<body class="dp">
+
+{sprite_svg(("send",))}
+{vector_defs()}
+
+<header class="topbar">
+  <div class="shell topbar-in">
+    <a class="brand" href="{home}" {al(*U['brand_aria'])}>
+      <img class="brand-mark" src="/assets/favicon-96.png" alt=""
+           width="30" height="30" decoding="async">
+      <span class="brand-text">
+        <span class="brand-name">{ui('brand')}</span>
+        <span class="brand-sub">{ui('brand_sub')}</span>
+      </span>
+    </a>
+    <div class="dp-top">
+      {dp_guides_pill()}
+    </div>
+  </div>
+</header>
+{dp_float_html(switch_href, switch_lang, switch_aria)}
+
+<main id="top">
+  <div class="shell lb-wrap">
+    <img class="lb-logo" src="/assets/links/bricksub-logo.webp" alt="{e(page["logo_alt"])}"
+         width="208" height="54" decoding="async">
+    <h1 class="lb-name">{e(page["name"])}</h1>
+    <p class="lb-lead">{e(page["lead"])}</p>
+
+    <nav class="lb-links" {al(*U['nav_aria'])}>
+{buttons}
+    </nav>
+  </div>
+</main>
+
+<footer>
+  <div class="shell foot-line">
+    <span class="foot-brand">{ui('foot_brand', y=today.year)}</span>
+    {legal_footer(lang)}
+    {icp_footer()}
+  </div>
+</footer>
+
+{consent_js()}
+</body>
+</html>
+"""
+
+
+def write_linkbio_pages(today) -> int:
+    """写 2 个链接合集页：/i/ 与 /en/i/（与友链页同一套纯静态写法）。"""
+    count = 0
+    for lang, base in (("zh", ROOT), ("en", ROOT / "en")):
+        out = base / "i" / "index.html"
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_text(compact_html(render_linkbio_page(lang, today)), encoding="utf-8")
+        count += 1
+    return count
+
+
 def dp_end_pair(deal: dict, today=None) -> tuple[str, str]:
     return end_day(deal, today)
 
@@ -7829,10 +8042,15 @@ def write_category_pages(deals: list[dict], en_map: dict, today, zh_only: list[d
 #    6 个分类页与指南文章页 [TG][搜索][指南]（2026-12-05 Jun 起分类页与文章页也挂 TG），绝对定位在顶栏右侧，
 #    各页右缘、尺寸、垂直中线完全一致（样式见 style.css「顶栏右组」）。 ──────────────
 def top_tg_html() -> str:
-    """Telegram 交流群圆钮：官方标志、只留图标，与搜索圆钮同尺寸；链接沿用首页原 TG 徽标的群链接。"""
+    """页头「社区」圆钮：站里自己的对话气泡图标（2026-12-12 点单换掉 Telegram 纸飞机）。
+
+    尺寸 / 位置 / 点击区不变（.top-tg 的 34px、手机上 30px），只换图形与链接：
+    点进去是站内链接合集页 /i/（英文页 /en/i/）。
+    """
+    href = "/en/i/" if CUR_LANG == "en" else "/i/"
     return (
-        f'<a class="top-tg" href="{TG_GROUP_URL}" target="_blank" rel="noopener noreferrer" '
-        f'{al(*U["submit_tg_aria"])} {tt(*U["submit_tg_aria"])}>{tg_logo_svg()}</a>'
+        f'<a class="top-tg" href="{href}" '
+        f'{al(*U["submit_tg_aria"])} {tt(*U["submit_tg_aria"])}>{community_icon_svg()}</a>'
     )
 
 
@@ -11165,7 +11383,7 @@ def check_page_descriptions() -> None:
 _STAGE_DIR = ROOT / "build" / "stage"
 _STAGE_DIRS = (
     "d", "en", "category", "archive", "guides",
-    "about", "privacy", "disclosure", "links", "data/details", "assets/fav",
+    "about", "privacy", "disclosure", "links", "i", "data/details", "assets/fav",
 )
 _STAGE_FILES = (
     "index.html", "404.html",
@@ -12438,6 +12656,8 @@ html:not(.js) .module:not(.hot-strip) .pager-bar{{ display: none; }}</style></no
     legal_pages = write_legal_pages(today)
     # 2 个友链页：/links/ 与 /en/links/
     links_pages = write_links_pages(today)
+    # 2 个链接合集页：/i/ 与 /en/i/（页头「社区」圆钮指向这里）
+    linkbio_pages = write_linkbio_pages(today)
     # 6 大类 × 中英 = 12 个静态目录页
     cat_pages = write_category_pages(deals, en_map, today, zh_only)
     # 常青指南页：/guides/ 与 /en/guides/ 汇总页 + /guides/<slug>/ 与 /en/guides/<slug>/ 各篇
@@ -12467,6 +12687,7 @@ html:not(.js) .module:not(.hot-strip) .pager-bar{{ display: none; }}</style></no
         + [GUIDES_DIR_EN / "index.html"]
         + [ROOT / "en" / kind / "index.html" for kind in LEGAL_PAGES]
         + [ROOT / "en" / "links" / "index.html"]
+        + [ROOT / "en" / "i" / "index.html"]
     )
     # 英文页 <title> 不许出现旧品牌「Deal Hunter」（2026-12-10 全量查 bug 报告 P1 的防回归断言）。
     # 背景：一次「整文件提交」把 _SITE_NAMES 盖回旧值，323 个英文详情页标题变回
@@ -12511,6 +12732,7 @@ html:not(.js) .module:not(.hot-strip) .pager-bar{{ display: none; }}</style></no
     print(f"  归档列表页：{arch_pages} 个（/archive/ 与 /en/archive/，共 {len([d for d in deals if d.get('status') == 'expired'])} 条已结束）")
     print(f"  合规页：{legal_pages} 个（about / privacy / disclosure 中英各一份）")
     print(f"  友链页：{links_pages} 个（/links/ 与 /en/links/，列 {len(LINKS_SITES)} 个站）")
+    print(f"  链接合集页：{linkbio_pages} 个（/i/ 与 /en/i/，列 {len(LINKBIO_LINKS)} 个按钮）")
     print(f"  404 页：{nf_pages} 个（/404.html，GitHub Pages 自动接管未知路径）")
     print(f"  投票清单：data/deal-ids.json（{len(manifest_ids)} 条在售 id，不含归档）")
     print(

@@ -1894,6 +1894,50 @@ LINKS_SITES: list[dict] = [
     },
 ]
 
+# ---------------------------------------------------------------- 链接合集页 /i/ 与 /en/i/
+# 2026-12-12 点单：Linktree 同款 link-in-bio 合集页。顶部站标 + 站名 + 一句简介，下面竖排大按钮，
+# 现在两个：中文 TG 群（bot 生成的邀请链接）与英文 TG 群（「即将开放」占位灰钮）。
+# 以后加 X、频道只要往 LINKBIO_LINKS 加一条，按钮自己往下排。不进导航、不进 sitemap、不进 /links/：
+# 这页是给社交简介挂链接用的。样式随页面内联（.lb- 前缀），全站 CSS 一个字不动。
+LINKBIO_UPDATED = "2026-12-12"
+
+# 中文群「羊毛活动交流群」（chat_id -1004354071063）的邀请链接：2026-12-12 由 @bricksub_bot
+# 调 createChatInviteLink 现场生成（name 砖sub中文群，无成员上限、无需审批）。换群或作废时只改这一行。
+LINKBIO_TG_INVITE = "https://t.me/+O3joI8HalS02NzEx"
+
+LINKBIO_PAGE: dict[str, dict] = {
+    "zh": {
+        "title": "羊毛情报局 · 链接",
+        "desc": "羊毛情报局的全部入口：Telegram 群都在这里，点一下就到。",
+        "name": "羊毛情报局",
+        "lead": "全球优惠与免费资源，核验之后每天更新。",
+        "logo_alt": "羊毛情报局 BrickSub",
+    },
+    "en": {
+        # 英文 <title> 不许带旧品牌「Deal Hunter」（check_brand_titles 会停构建），站名后缀用 BrickSub
+        "title": "Links | BrickSub",
+        "desc": "Every BrickSub link in one place: our Telegram groups first, more to come.",
+        "name": "Deal Hunter",
+        "lead": "Global deals and freebies, checked and listed daily.",
+        "logo_alt": "BrickSub",
+    },
+}
+
+# 竖排按钮，顺序就是页面上的顺序。url 为空 = 还没开的占位灰钮，note 当状态字用。
+# label / note 都是 (中文, English) 一组。
+LINKBIO_LINKS: list[dict] = [
+    {
+        "label": ("羊毛活动交流群", "Wool Deals Chat"),
+        "note": ("", "Chinese"),
+        "url": LINKBIO_TG_INVITE,
+    },
+    {
+        "label": ("English group", "English group"),
+        "note": ("即将开放", "Coming soon"),
+        "url": "",
+    },
+]
+
 # 页脚那一行极简文字链接的顺序：(页面 slug, 文案 key)
 LEGAL_LINKS = (("about", "legal_about"), ("privacy", "legal_privacy"), ("disclosure", "legal_disclosure"))
 
