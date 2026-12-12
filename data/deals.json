@@ -5355,7 +5355,7 @@
   "url": "https://help.openai.com/en/articles/20001514-chatgpt-business-plugin-credit-promotions",
   "source_url": "https://help.openai.com/en/articles/20001514-chatgpt-business-plugin-credit-promotions",
   "source": "OpenAI 帮助中心《ChatGPT Business plugin credit promotions》（2026-12-13 实读，页面标注 Updated 3 days ago：共 8 组——PayPal $50 每人一次、每工作区最多 3 人上限 $150，仅美国；Oracle QuickStart $50 每人一次、每工作区最多 5 人上限 $250，全球；HubSpot $25 与 Klaviyo $50 各每工作区最多 2 份；Notion 每工作区 $50 一次即封顶；Adobe 每人 $20、最多 2 名成员合计 $40；Docusign 每人 $50、最多 2 名成员合计 $100；OpenAI Real Estate Agent 每人 $25、最多 4 名成员合计 $100；Notion/Adobe/Docusign 仅美国、先到先得；Notion/Adobe/Docusign/Real Estate Agent 需接受后 7 天内在 ChatGPT 聊天或 Codex 完成一项成功任务；12 月各档额度到账 30 天后过期；官方写明一个工作区可能只看到其中一组推广）+ NodeSeek 情报帖 2026-11-19 实测 DP + VPS录 2026-11-19 核对",
-  "risk": "要花钱买 Business 座位才有资格，额度只有 30 天且只能抵智能体用量，不等于白拿现金；横幅按用户和工作区灰度，看不到就是本轮没资格；顺序错了（先装插件再接受优惠）直接失去资格；Notion 与 Adobe 仅美国、先到先得，Adobe 要两名不同成员各自接受、各自完成一次任务才算满 $40；8 组是活动总清单，官方写明一个工作区可能只看到其中一组，$840 只是理论上限；接受优惠不等于占到名额，名额发完即止，官方可随时修改或终止。",
+  "risk": "要花钱买 Business 座位才有资格，额度只有 30 天且只能抵智能体用量，不等于白拿现金；横幅按用户和工作区灰度，看不到就是本轮没资格；顺序错了（先装插件再接受优惠）直接失去资格；Notion、Adobe、Docusign 仅美国、先到先得，Adobe 要两名不同成员各自接受、各自完成一次任务才算满 $40；8 组是活动总清单，官方写明一个工作区可能只看到其中一组，$840 只是理论上限；接受优惠不等于占到名额，名额发完即止，官方可随时修改或终止。",
   "status": "active",
   "added_at": "2026-11-20T03:35:00+08:00",
   "kyc_level": "none",
