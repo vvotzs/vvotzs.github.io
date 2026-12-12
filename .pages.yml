@@ -997,7 +997,7 @@ content:
         type: select
         required: true
         options:
-          values: [真正免费, 免费试用, 需要充值, 需要交易量, 需要邀请条件, 需先消费]
+          values: [真正免费, 免费试用, 需要充值, 需要交易量, 需要邀请条件]
       # 排序字段（2026-12-08 分层排序）：门槛层 → 价值档 → 7 天内到期 → 刚需 → 新收录
       - name: value_tier
         label: 价值档 · 影响排序（按个人实际能拿到的算；奖池、抽奖、「最高」按期望值）
@@ -1248,6 +1248,19 @@ content:
         label: 详细介绍（正文第一段，约 100–220 字）
         type: text
         required: true
+      # 详情页配图（2026-12-12 进表单）：md 里的 shots 列表，图显示在「优惠内容」正文下面；
+      # 中英两页共用同一组图，说明按语言各写一份。图走上面的 media（assets/guides/uploads），
+      # 超过 300 KB 的 jpg/png 构建时会压成同名 .webp；宽高后台自动量，不用填。
+      - name: shots
+        label: 详情页配图（可选，最多 4 张；手机上直接拍/选图，显示在「优惠内容」正文下面）
+        type: object
+        list: true
+        fields:
+          - { name: src, label: 图片（从这里上传，或从已传过的图里选）, type: image }
+          - { name: alt, label: 替代文字（中文页；一句话写清图里是什么，图片不显示时显示它）, type: string }
+          - { name: alt_en, label: "EN · Alt text (English page)", type: string }
+          - { name: caption, label: 图下说明（中文页，可选）, type: string }
+          - { name: caption_en, label: "EN · Caption (optional)", type: string }
       - name: conditions
         label: 参与条件（约 40–100 字，只写参与前提与硬门槛）
         type: text

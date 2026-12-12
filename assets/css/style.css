@@ -1580,8 +1580,9 @@ html.cf-open, html.cf-open body{ overflow: hidden; }
 
 /* ------------------------------------------------------- jump cards (slim) */
 /* 热榜板里只放精简跳转卡，点一下滚到分类区那张详情卡并展开，详情只存一份。
-   标题最多两行（超出省略）；分类小标仍在标题下方自己那一行（原来的 normal flow 位置，
-   手机上是独立一行、桌面在地区/截止那行的最左）。 */
+   标题最多两行（超出省略）；分类小标不在标题下面占行了（2026-12-12）：桌面是绝对定位浮层、
+   贴卡片右下角（.jump .jump-cat），手机上换来缩略图左上角（.jump-tag）。
+   DOM 上它仍然写在标题下面那一行（.jump-sub）的队首，让位靠 app.js 量宽度写 --jump-chipw。 */
 
 .jump{
   position: relative;   /* 分类小标（浮层）的定位参照：贴卡片右下角 */
@@ -1872,7 +1873,7 @@ html.cf-open, html.cf-open body{ overflow: hidden; }
 /* 2026-12-04：10 条（5 行）实际内容高 307px，原先锁 304 多出 3px，Windows / 非叠加滚动条
    的桌面会在两块板右缘常驻一条竖滚动条。高度放到 308 刚好装下，同时隐藏滚动条外观
    （仍可滚轮滚动，万一以后条目更多也不会被截死）。 */
-/* 2026-12-12：标题两行、分类小标回到标题下方自己那一行后，每张卡 65px。板内内容实测
+/* 2026-12-12：标题两行、分类小标改成不占行的浮层（贴卡片右下角）后，每张卡 65px。板内内容实测
    382px（10 条 = 5×65 + 4×10 行缝 365px + 分区上下 8+4px 内边距 + .module-peek 上边距 3px
    + 本元素 2px 下边距）。锁高取 386（实测 + 4px 余量）：Windows / 非叠加滚动条下字形多出
    1–2px 时不至于出现板内微滚动；仍然不出滚动条，四个 tab（抽奖 8 条）也在同一高度内。 */
@@ -1902,8 +1903,9 @@ html.js .module.hot-strip.is-empty{ min-height: 0; padding-top: 0; padding-botto
   gap: 10px;
 }
 /* 2026-12-12 Yet：首页顶部四个可切换分区（最新收录 / 高价值榜 / 即将截止 / 抽奖）的标题
-   统一最多两行，超出用省略号（原先单行就省略）。分类小标（eSIM / VPS / 卡）仍在标题下方
-   自己那一行（normal flow，见 .jump-sub）；桌面与手机同口径。收起态固定两行高，同一行卡片等高，
+   统一最多两行，超出用省略号（原先单行就省略）。分类小标（eSIM / VPS / 卡）不再占标题下面那一行：
+   桌面上是绝对定位浮层、贴卡片右下角（DOM 里仍在 .jump-sub 队首，让位靠 --jump-chipw），
+   手机上挪到缩略图左上角（.jump-tag）。桌面与手机同口径。收起态固定两行高，同一行卡片等高，
    切 tab 时板高不跳。
    注意：min-height 的 2em×1.25 与下面手机规则里的 line-height:1.25 是绑在一起的；
    以后改行高，这条和手机端的 --jump-row 要一起改，否则两行锁高对不上。 */
@@ -1929,8 +1931,8 @@ html:not(.js) .module.hot-strip .jump-title{
   line-clamp: 2;
   max-height: none;
 }
-/* 2026-12-12 站长 A 版：分类小标在手机上挪到缩略图左上角（.jump-tag），桌面照旧用标题下方
-   的 .jump-cat。桌面这行把手机那份藏掉，桌面版式一个像素不动。 */
+/* 2026-12-12 站长 A 版：分类小标在手机上挪到缩略图左上角（.jump-tag），桌面仍用 .jump-cat
+   （绝对定位贴卡片右下角）。桌面这行把手机那份藏掉，桌面版式一个像素不动。 */
 .module.hot-strip .jump-tag{ display: none; }
 /* 缩略图外层的 .jump-thumb 只是替手机准备的定位/尺寸盒子，桌面不要它参与排版：
    display:contents 让里面的 logo 原样回到 .jump 的 flex 流里，跟包这层之前一模一样
@@ -2709,17 +2711,6 @@ footer{
     transform: none;
   }
   .module.hot-strip .jump:active{ background: #FFF7ED; }
-
-  .module.hot-strip .jump .fav,
-  .module.hot-strip .jump .fav-fallback{
-    width: 13px;
-    height: 13px;
-    border-radius: 4px;
-    flex: 0 0 13px;
-    margin-top: 0;
-  }
-  .module.hot-strip .jump .fav{ padding: 1px; }
-  .module.hot-strip .jump .fav-fallback{ font-size: 7.5px; line-height: 1; }
 
   .module.hot-strip .jump .jump-rank{
     flex: 0 0 15px;

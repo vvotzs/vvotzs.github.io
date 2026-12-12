@@ -114,6 +114,7 @@ from i18n import (  # noqa: E402
     LINKS_UPDATED,
     LINKBIO_LINKS,
     LINKBIO_PAGE,
+    LINKBIO_TG_INVITE,
     LINKBIO_UPDATED,
     U,
     load_en,
@@ -471,7 +472,10 @@ SUBMIT_ENDPOINT = (
     "https://script.google.com/macros/s/"
     "AKfycbytBigdTS4LTwtRh6K_jiTPXHOf-6MvljhVuYFDZ9VLfUuTmzgNqNATK_oX2UELJzCJTg/exec"
 )
-TG_GROUP_URL = "https://t.me/+aAqP0DbW_YMxMmNh"
+TG_GROUP_URL = LINKBIO_TG_INVITE
+# 中文群的邀请链接只留 i18n.LINKBIO_TG_INVITE 一处（2026-12-12）：这里原本另存一条 +aAqP…，
+# 和 /i/ 页的 +O3jo…（@bricksub_bot 现场生成的那条）是同一个群的两个邀请链接——群换一次链接
+# 就会一个能进一个进不去。页头 / 滑轨 / 投稿弹窗的「交流群」全走这个别名。
 # 2026-12-03：顶栏右上角原来的 Blogger 徽标与首页挂件栈（Sendwave 徽标 + 小企鹅）
 # 全部下线，换成一枚指向「实操指南」汇总页 /guides/ 的暖橙胶囊（中英各自跳本语言版）。
 # 旧的 BLOGGER_URL / SENDWAVE_URL 常量一并删除；deals.json 里正常的 Sendwave 优惠条目不受影响。
@@ -744,9 +748,14 @@ NAV = [
     ("archive", "nav_archive", "archive"),
 ]
 
+# 首页有落地模块的分类（顺序就是 render_home 里 modules 的顺序，见那里的 module_html 调用）。
+# crypto 2026-12-09 撤并后没有首页模块（编辑 12-12 拍板也不加）：聚合看板（最新 / 高价值榜 /
+# 即将截止 / 抽奖）里的卡是跳转卡，点一下滚到 #deal-<id>，别的分类没有那张落地卡就是点了
+# 没反应的死卡（2026-12-12 全检 P1：Gno.land 黑客松那条）。所以四个看板只从这几个分类里挑条目。
+HOME_MODULE_CATS = ("ai", "bank", "cloud", "esim", "software")
+
 # 成本门槛的英文代号：页面 data-cost、筛选按钮与搜索索引都用它（中英页一致，英文页不出中文）
-COST_SLUG = {"真正免费": "free", "免费试用": "trial", "需要充值": "deposit", "需要交易量": "volume", "需要邀请条件": "invite",
-             "需先消费": "deposit"}
+COST_SLUG = {"真正免费": "free", "免费试用": "trial", "需要充值": "deposit", "需要交易量": "volume", "需要邀请条件": "invite"}
 
 COST_CLASS = {
     "真正免费": "cost-free",
@@ -754,10 +763,6 @@ COST_CLASS = {
     "需要充值": "cost-deposit",
     "需要交易量": "cost-volume",
     "需要邀请条件": "cost-invite",
-    # 2026-12-12 Yet：赠品要先买主商品（TAROM 机票）才拿得到，不是零消费直达。
-    # 费用胶囊走「需先消费」，配色沿用「需要充值」的琥珀档（同属要先花钱一类），
-    # 筛选代号也归 deposit；没有新增筛选按钮，不改界面。
-    "需先消费": "cost-deposit",
 }
 
 
@@ -8101,11 +8106,13 @@ def top_tg_html() -> str:
 
     尺寸 / 位置 / 点击区不变（.top-tg 的 34px、手机上 30px），只换图形与链接：
     点进去是站内链接合集页 /i/（英文页 /en/i/）。
+    读屏名用自己的 key（2026-12-12）：这枚已经不是「加 Telegram 群」而是「交流群与链接」，
+    submit_tg_aria 仍归投稿弹窗那颗 .sd-tg 用，两者不能混。
     """
     href = "/en/i/" if CUR_LANG == "en" else "/i/"
     return (
         f'<a class="top-tg" href="{href}" '
-        f'{al(*U["submit_tg_aria"])} {tt(*U["submit_tg_aria"])}>{community_icon_svg()}</a>'
+        f'{al(*U["community_icon_aria"])} {tt(*U["community_icon_aria"])}>{community_icon_svg()}</a>'
     )
 
 
@@ -11796,6 +11803,10 @@ def main() -> None:
     load_votes_snapshot()
     active = [d for d in deals if d["status"] != "expired"]
     expired = [d for d in deals if d["status"] == "expired"]
+    # 四个聚合看板只从「首页有落地模块」的分类里挑（见 HOME_MODULE_CATS）：看板里的卡是跳转卡，
+    # 点了要滚到 #deal-<id> 那张真卡；crypto 条目在首页没有真卡，进榜就是死卡（2026-12-12 P1）。
+    # 只影响这四个看板；分类页、搜索、归档仍收全部分类。
+    board_pool = [d for d in active if (d.get("category") or "") in HOME_MODULE_CATS]
     # 顶栏状态胶囊按「已发布」计（2026-12-07 暂停可见批）：
     #   · 整条暂停的条目中英都不出，deals 里已经剔掉，不该再算进行中；
     #   · 只暂停英文侧的条目（zh_only）中文详情页仍在架，仍算进行中；
@@ -11837,7 +11848,7 @@ def main() -> None:
             day = parse_date(added_date(deal))
             return datetime(day.year, day.month, day.day, tzinfo=TZ) if day else None
 
-    fresh_pool = [d for d in active if (stamp := added_stamp(d)) and stamp >= cutoff]
+    fresh_pool = [d for d in board_pool if (stamp := added_stamp(d)) and stamp >= cutoff]
     fresh_pool.sort(key=lambda d: (-value_expected(d), idx_of.get(d["id"], 0)))
     fresh_pool.sort(key=lambda d: d.get("added_at") or d.get("added") or "", reverse=True)
 
@@ -11932,11 +11943,11 @@ def main() -> None:
         return chosen
 
     active_by_time = sorted(
-        active, key=lambda d: d.get("added_at") or d.get("added") or "", reverse=True
+        board_pool, key=lambda d: d.get("added_at") or d.get("added") or "", reverse=True
     )
     fresh = pick_fresh(fresh_pool, active_by_time)
     if len(fresh) < FRESH_SLOTS:
-        cats = {d.get("category") or "other" for d in active}
+        cats = {d.get("category") or "other" for d in board_pool}
         print(
             f"注意：在效条目只覆盖 {len(cats)} 个分类，最新收录仅凑到 {len(fresh)} 条"
             f"（分类上限 {FRESH_PER_CATEGORY} 条/类）",
@@ -11949,7 +11960,7 @@ def main() -> None:
     # 高价值榜：按可预期到手金额（不是上限）排
     # 第二排序键也走 value_num_live：数据里 value_num 写成「约100」这类字符串时
     # 原值直接参与 tuple 比较会 TypeError 停全站（2026-12-07 补漏）。
-    leaderboard = sorted(active, key=lambda d: (value_expected(d), value_num_live(d)), reverse=True)[:10]
+    leaderboard = sorted(board_pool, key=lambda d: (value_expected(d), value_num_live(d)), reverse=True)[:10]
 
     # 「即将截止」分两层，两个口径各管各的，别混：
     #   · closing_pool —— EXPIRING_DAYS（7 天）内到期。顶栏胶囊的计数与 meta.json
@@ -11960,7 +11971,7 @@ def main() -> None:
     closing_pool = sorted(
         [
             d
-            for d in active
+            for d in board_pool
             if parse_date(d.get("end", "")) and 0 <= (parse_date(d["end"]) - today).days <= EXPIRING_DAYS
         ],
         key=lambda d: parse_date(d["end"]),
@@ -11968,7 +11979,7 @@ def main() -> None:
     closing_fill = sorted(
         [
             d
-            for d in active
+            for d in board_pool
             if parse_date(d.get("end", ""))
             and EXPIRING_DAYS < (parse_date(d["end"]) - today).days <= CLOSING_WINDOW_DAYS
         ],
@@ -11983,7 +11994,7 @@ def main() -> None:
 
     # 抽奖 / 随机 / 阶梯：上限很高但到手看运气，按上限金额排
     lottery = sorted(
-        [d for d in active if is_high_cap(d)],
+        [d for d in board_pool if is_high_cap(d)],
         key=lambda d: (value_num_live(d), value_expected(d)),
         reverse=True,
     )[:8]
@@ -11999,8 +12010,10 @@ def main() -> None:
         }
         # 首页只内联「四个聚合分区用到的卡 + 每个分类按 S 前 HOME_CAT_CARDS 条」：
         #   · 聚合分区用的是跳转卡，点下去要滚到 #deal-<id>，所以它用到的条目必须有一张真卡在页上；
-        #   · 其余按 S 分排好序取前 24 条，剩下的全部交给分类目录页。
+        #   · 其余按 S 分排好序，取前 HOME_CAT_CARDS 条，剩下的全部交给分类目录页。
         # 并入的聚合条目按它原本的 S 名次插回去，不堆到末尾，分类内仍是「好条目在前」。
+        # agg_ids 只会有 HOME_MODULE_CATS 里的分类（四个看板都从 board_pool 挑），与下面
+        # modules 里真正渲染的分区一一对应——多一种分类进来看板就会出现没有落地目标的死卡。
         agg_ids = {d["id"] for d in (*fresh, *leaderboard, *closing, *lottery)}
         home_by_cat: dict[str, list[dict]] = {}
         for slug, ordered in by_cat.items():
@@ -12011,8 +12024,16 @@ def main() -> None:
             if len(merged) > len(keep):
                 merged.sort(key=lambda d: pos[d["id"]])
             home_by_cat[slug] = merged
-        # 内联条目的 id：搜索索引只给「没内联的」条目出轻量结果行，避免同一张卡两处出现
-        inline_ids = {d["id"] for lst in home_by_cat.values() for d in lst}
+        # 内联条目的 id：搜索索引只给「没内联的」条目出轻量结果行，避免同一张卡两处出现。
+        # 只算真渲染出来的分区（HOME_MODULE_CATS）：crypto 没有首页模块，它的条目虽然算进了
+        # home_by_cat，页上没有卡；若一并算作「已内联」，搜索索引就不给它出结果行，成了搜不到
+        # （2026-12-12 Hark 复审：quote-trade / gnoland 两条只有 h、没有 t/p）。
+        inline_ids = {
+            d["id"]
+            for slug, lst in home_by_cat.items()
+            if slug in HOME_MODULE_CATS
+            for d in lst
+        }
         by_cat_l[_lang], home_by_cat_l[_lang], inline_ids_l[_lang] = by_cat, home_by_cat, inline_ids
 
     # 归档区没有独立页面，超过上限就只列最近的 24 条（当前全站只有 4 条过期条目）

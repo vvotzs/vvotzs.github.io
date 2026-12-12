@@ -84,6 +84,9 @@ U: dict[str, tuple[str, str]] = {
     "submit_notes_aria_report": ("失效情况说明", "What went wrong"),
     "submit_tg": ("交流群", "Group"),
     "submit_tg_aria": ("加入 Telegram 交流群", "Join the Telegram group"),
+    # 页头那枚社区圆钮（2026-12-12 起指向 /i/ 链接合集页，不是直接进群）：读屏名单独一个 key，
+    # 与投稿弹窗 .sd-tg 用的 submit_tg_aria 分开，以后改哪颗都不牵连另一颗。
+    "community_icon_aria": ("交流群与链接", "Community & links"),
     "submit_send": ("提交", "Send"),
     "submit_need_name": ("请填写优惠名称", "Please add a deal name"),
     "submit_need_link": ("请填写活动或来源链接", "Please add an offer or source link"),
@@ -422,8 +425,6 @@ COST_EN = {
     "需要充值": "Deposit req.",
     "需要交易量": "Volume req.",
     "需要邀请条件": "Referral req.",
-    # 2026-12-12：资格是先买主商品才送（TAROM 机票）；英文沿用参与门槛 purchase 的既有写法
-    "需先消费": "Purchase required",
 }
 
 # 类别标签（详情面板徽标 / 搜索索引）
@@ -1918,7 +1919,8 @@ LINKBIO_PAGE: dict[str, dict] = {
     },
     "en": {
         # 英文 <title> 不许带旧品牌「Deal Hunter」（check_brand_titles 会停构建），站名后缀用 BrickSub
-        "title": "Links | BrickSub",
+        # 2026-12-12：和 /en/links/（Links | BrickSub）撞标题，这页改叫 Community Links。
+        "title": "Community Links | BrickSub",
         "desc": "Every BrickSub link in one place: our Telegram groups first, more to come.",
         "name": "BrickSub",
         "lead": "Global deals and freebies, checked and listed daily.",
@@ -1930,8 +1932,10 @@ LINKBIO_PAGE: dict[str, dict] = {
 # label / note 都是 (中文, English) 一组。
 LINKBIO_LINKS: list[dict] = [
     {
-        "label": ("羊毛活动交流群", "Wool Deals Chat"),
-        "note": ("", "Chinese"),
+        # 英文侧两个钮对称（2026-12-12）：Chinese Group / English Group，不再用「Wool Deals Chat」
+        # 加一枚 Chinese 状态字。中文页照旧「羊毛活动交流群 / 英文交流群」。
+        "label": ("羊毛活动交流群", "Chinese Group"),
+        "note": ("", ""),
         "url": LINKBIO_TG_INVITE,
     },
     {

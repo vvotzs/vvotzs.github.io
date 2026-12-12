@@ -1,5 +1,8 @@
 # 分类页小节广告卡（Pages CMS「分类页广告卡」里改）。每个小节一组，留空 = 不放。
 # 字段同首页广告卡：enabled / position / title / title_en / desc / desc_en / url / image。
+# 2026-12-12：删掉 ai / cloud / esim / software 四个分类「更多」节的广告——那一节只有未归类条目
+# 才有卡片列表，这四个分类的条目全部落在业务小节里，「更多」节整块不输出，配了也永不显示
+# （bank 的「更多」有卡片，广告正常出，保留）。要恢复，等那节真有卡片再配。
 ai:
   student:
   - type: google
@@ -21,10 +24,6 @@ ai:
   - type: google
     ad_slot: '4414926028'
     position: 5
-  more:
-  - type: google
-    ad_slot: '4414926028'
-    position: 5
 esim:
   free:
   - type: google
@@ -39,10 +38,6 @@ esim:
     ad_slot: '4414926028'
     position: 5
   destinations:
-  - type: google
-    ad_slot: '4414926028'
-    position: 5
-  more:
   - type: google
     ad_slot: '4414926028'
     position: 5
@@ -88,10 +83,6 @@ cloud:
   - type: google
     ad_slot: '4414926028'
     position: 5
-  more:
-  - type: google
-    ad_slot: '4414926028'
-    position: 5
 software:
   student:
   - type: google
@@ -110,10 +101,6 @@ software:
     ad_slot: '4414926028'
     position: 3
   free:
-  - type: google
-    ad_slot: '4414926028'
-    position: 3
-  more:
   - type: google
     ad_slot: '4414926028'
     position: 3

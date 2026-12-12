@@ -30,7 +30,7 @@ from urllib.parse import urlparse
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from common import date_range_problem, http_url, today_local  # noqa: E402
 from md_guides import (  # noqa: E402
-    FrontMatterError, _parse_front, _s, front_key_problems, list_type_problems, report_front_error,
+    FrontMatterError, _parse_front, _s, _shrink, front_key_problems, list_type_problems, report_front_error,
 )
 from eligibility import FUNDING_LABELS, IDENTITY_LABELS, PHONE_LABELS, PLATFORMS, RESIDENCY_LABELS  # noqa: E402
 
@@ -39,7 +39,7 @@ SRC = ROOT / "content" / "deals"
 DATA = ROOT / "data" / "deals.json"
 DATA_EN = ROOT / "data" / "deals_en.json"
 CATS = {"ai", "cloud", "esim", "bank", "software", "crypto"}
-COSTS = ("真正免费", "免费试用", "需要充值", "需要交易量", "需要邀请条件", "需先消费")  # 与 build_site.COST_CLASS 一致
+COSTS = ("真正免费", "免费试用", "需要充值", "需要交易量", "需要邀请条件")  # 与 build_site.COST_CLASS 一致
 NEED = ("value", "cost", "highlight", "regions", "conditions", "risk")  # 缺了会让整站构建停下
 KYC = ("none", "cn_ok", "cn_ok_extra", "foreign_only")  # 与 build_site.kyc_fact 一致
 IDENTITY, RESIDENCY, PHONE, FUNDING = IDENTITY_LABELS, RESIDENCY_LABELS, PHONE_LABELS, FUNDING_LABELS
@@ -59,6 +59,27 @@ COMM_TEXT = ("vowifi_note", "vowifi_note_en", "phone_number", "annual_keep_cost"
              "euicc_note", "euicc_note_en", "euicc_source", "comm_note", "comm_note_en", "comm_source", "comm_verified",
              "caution_badge", "caution_badge_en")  # 风控小徽标也按「写了才覆盖」处理
 ID_RE = re.compile(r"^[a-z0-9][a-z0-9-]{2,63}$")  # 3–64 字符，与 build_site._ID_RE 同一规则（2026-12-06 第三轮复检 3.4）
+
+
+def _img_dims(src: str) -> tuple[int, int]:
+    """站内图片转正后的真实宽高；量不到就返回 (0, 0)（页面不写死尺寸，和以前一样）。
+
+    只给条目配图（shots）补 CMS 填不了的 w / h 用：路径必须落在站点根目录里，越界不碰。
+    先按 EXIF 转正再量：手机竖拍的 jpg 常带 Orientation 6，不转正会把宽高量反，
+    页面预留的占位框跟着错位（2026-12-12 Hark 复审）。"""
+    path = (ROOT / src.lstrip("/")).resolve()
+    try:
+        path.relative_to(ROOT.resolve())
+    except ValueError:
+        return 0, 0
+    try:
+        from PIL import Image, ImageOps  # type: ignore
+
+        with Image.open(path) as im:
+            upright = ImageOps.exif_transpose(im)
+            return int(upright.width), int(upright.height)
+    except Exception:
+        return 0, 0
 
 # 条目 front matter 允许的键（2026-12-10 P1-3）：.pages.yml「条目」表单的 63 个字段，
 # 加上表单外、代码会读的 9 个（domain / value_num / verified / source / source_en /
@@ -90,6 +111,7 @@ DEAL_STRING_LISTS = ("steps", "steps_en", "platform_requirement", "geo_restricti
 # 是必填项，空值不会走到这里；steps 为空时保持原步骤（写空 = 不想改，不是删步骤）。
 CLEARABLE = (
     "start", "end", "comm_verified",
+    "shots",  # 详情页配图（2026-12-12 进 CMS）：在表单里清空 = 把这一条的图删掉
     "meta_desc",  # 手写的 meta description（英文用 meta_desc_en，见下）
     "aff_url",  # 连带清 affiliate（见 main）
     "caution_badge", "caution_badge_en",
@@ -390,10 +412,17 @@ def load_md_deals() -> tuple[list[tuple[dict, dict, dict]], list[tuple[str, str,
                 pic = _s(item.get("src"))
                 if not (pic.startswith("/") and not pic.startswith("//")):
                     continue
+                # 手机传来的 3–5 MB 原图先压成同名 .webp（与指南插图同一套 _shrink：最宽 1600、
+                # 去 EXIF、按 EXIF 转正），详情页引用压缩版；原图不删（2026-12-12 Hark 复审）。
+                pic = _shrink(pic)
                 try:
                     pw, ph = int(_s(item.get("w")) or 0), int(_s(item.get("h")) or 0)
                 except ValueError:
                     pw = ph = 0
+                if not (pw and ph):
+                    # CMS 上传的图没有宽高（手机上填不了）：按文件量一次，页面写死 width/height，
+                    # 否则懒加载的图落地时才占位，正文整体往下跳（2026-12-12）。
+                    pw, ph = _img_dims(pic)
                 clean_shots.append({
                     "src": pic, "w": pw, "h": ph,
                     "alt": _s(item.get("alt")), "alt_en": _s(item.get("alt_en")),

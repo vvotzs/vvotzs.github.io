@@ -978,7 +978,8 @@
   });
 
   /* 手机：4 个 tab 共用一个 active；桌面：两块板各看各的 */
-  function applyBoard() {    var mobile = mqMobile.matches;
+  function applyBoard() {
+    var mobile = mqMobile.matches;
     var active = mobile ? mobileActive : null;
 
     hotPanels.forEach(function (panel) {
