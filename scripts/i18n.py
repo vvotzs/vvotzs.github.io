@@ -506,7 +506,7 @@ CATEGORY_PAGE: dict[str, dict[str, tuple[str, str]]] = {
         "h1": ("免费 VPS、永久免费云服务器与免费域名优惠大全",
                "Free VPS, Always-Free Cloud and Domain Deals"),
         "title": ("免费VPS、云服务与免费域名：{n}个在架优惠 · 羊毛情报局",
-                  "Free VPS, Cloud & Domains: {n} Live Offers | BrickSub"),
+                  "Free VPS & Cloud Credits ({my}): {n} Offers | BrickSub"),
         "lead": (
             "全球 VPS · 云 · 域名收录永久免费实例、新人体验金、VPS 与主机折扣、二手转让、免费域名与 DNS，覆盖 Oracle、"
             "AWS、GCP、Azure、Hetzner、Cloudflare、Cloudflare Registrar、Namecheap 等主流云、主机与域名商，"

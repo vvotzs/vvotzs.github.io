@@ -34,7 +34,7 @@ source: Doctor of Credit 2026-11-24 更新（奖励$300+$150、开户期至2027-
 last_verified: '2026-11-26'
 verified: true
 draft: false
-title_en: '[US] Fifth Third Bank bonus $450 ($300 + $150)'
+title_en: '[US] Fifth Third Bank $450 Checking Bonus ($300+$150, by Mar 31)'
 value_en: $450 ($300 direct-deposit bonus + $150 balance bonus)
 highlight_en: Open Momentum or Preferred Checking with the offer code and get $300 after $500 in qualifying payroll direct deposits within 90 days; move in $5,000 of new money within 45 days and hold it for 90 days for another $150
 meta_desc_en: 'US residents (SSN or ITIN): $300 after $500 in payroll direct deposits within 90 days, plus $150 for keeping $5,000 for 90 days. Ends Mar 31, 2027.'

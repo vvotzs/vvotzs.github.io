@@ -583,6 +583,7 @@ content:
             - { value: "baidu-qianfan-1m-free-tokens", label: "[中国区]百度千帆新用户：17个模型各100万Tokens（合计1700万，90天有效） · baidu-qianfan-1m-free-tokens" }
             - { value: "xiaomi-mimo-tts-free-api", label: "[全球/中国区]小米MiMo-V2.5-TTS语音合成API限时免费：3个模型、RPM 100… · xiaomi-mimo-tts-free-api" }
             - { value: "onepay-50-signup-bonus", label: "[美区]OnePay开户$50+邀友$200（45天月存$500，2027/1/5止） · onepay-50-signup-bonus" }
+            - { value: "capital-one-360-checking-400", label: "[美区]Capital One 360 Checking开户$400：75天内两笔$500直存… · capital-one-360-checking-400" }
             - { value: "uupay-new-user-1usdt-card", label: "[全球]UUPAY：新用户1USDT开虚拟卡再返1USDT，充值0手续费 · uupay-new-user-1usdt-card" }
             - { value: "tencent-lighthouse-4c4g-109", label: "[中国区]腾讯云轻量4核4G3M新用户首年109元/年（≈$15） · tencent-lighthouse-4c4g-109" }
             - { value: "altare-always-free-container", label: "[全球]Altare Always Free：每团队永久免费6GB内存/1.5核/10GB磁盘… · altare-always-free-container" }

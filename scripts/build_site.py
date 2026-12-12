@@ -7399,6 +7399,11 @@ def deal_guide_cards(deal_id: str, lang: str, deal: dict | None = None, today=No
     return f'<ul class="dp-guides gd-links gd-cards">{"".join(cards)}</ul>'
 
 
+# 分类页英文标题里的月份（{my} 占位）：按构建当天的北京时间生成，不写死月份。
+# 与 date.strftime("%b") 同形，但固定英文缩写，不随服务器 locale 变。
+_MONTHS_EN = ("Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec")
+
+
 def render_category_page(
     slug: str, cat_deals: list[dict], expired_n: int, en_map: dict, today, lang: str
 ) -> str:
@@ -7410,9 +7415,14 @@ def render_category_page(
     meta = CATEGORY_PAGE[slug]
     # 2026-12-09：标题里的在架数量用 len(cat_deals) 现算（{n} 占位），不写死数字——
     # 站每天新增条目，写死的「186 个在架优惠」几天就成假信息。
+    # 2026-12-12：英文分类标题的月份 / 年份（{my}）也按构建当天的北京时间生成，跨月那天
+    # 每日重建会自动换成新月份；中文侧不使用 {my}，标题不变。
     live_n = str(len(cat_deals))
     h1 = meta["h1"][pick]
-    seo_title = list_title(meta["title"][pick].replace("{n}", live_n), is_en)
+    month_year = f"{_MONTHS_EN[today.month - 1]} {today.year}" if is_en else ""
+    seo_title = list_title(
+        meta["title"][pick].replace("{n}", live_n).replace("{my}", month_year), is_en
+    )
     lead = meta["lead"][pick]
     desc = fit_description(meta["desc"][pick].replace("{n}", live_n))
     # 面包屑的当前页用「短分类名」，避免和下面一模一样的 H1 长尾标题重复

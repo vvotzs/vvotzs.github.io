@@ -28,7 +28,7 @@ source: 小米印度官网 Google AI Pro Offer 条款页（领取截止 2027-06-
 last_verified: '2026-11-19'
 verified: true
 draft: false
-title_en: '[IN] Xiaomi India: 3 months of Google AI Pro free'
+title_en: '[IN] Xiaomi Google AI Pro Offer: 3 Months Free (India)'
 meta_desc_en: 'Buy an eligible Xiaomi or Redmi phone in India, activate it, then claim 3 months of Google AI Pro free in the Gemini app; cancel before it renews.'
 value_en: $60 (3 × $19.99)
 highlight_en: Buy and activate an eligible Xiaomi/Redmi device in India and claim 3 months of Google AI Pro free in the Gemini or Google One app; it renews at the local price if you don't cancel

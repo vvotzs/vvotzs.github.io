@@ -29,7 +29,7 @@ source: Coursera Google AI Professional Certificate页（2026-11-23实读：报�
 last_verified: '2026-11-23'
 verified: true
 draft: false
-title_en: '[Global] Coursera: 3 free months of Google AI Pro ($60)'
+title_en: '[Global] Google AI Pro 3 Months Free via Coursera ($60 Value)'
 meta_desc_en: 'Enrol in any Google Career Certificate and claim 3 months of Google AI Pro free (worth $60) with Gemini, Flow and NotebookLM; the 7-day trial is enough.'
 value_en: 3 months of AI Pro (about $60)
 highlight_en: 'Enrol in any Google Career Certificate on Coursera and claim 3 months of Google AI Pro free inside the course: Gemini 4, Flow and NotebookLM; the 7-day trial is enough'
