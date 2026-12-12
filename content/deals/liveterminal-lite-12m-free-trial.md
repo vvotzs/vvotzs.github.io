@@ -29,7 +29,7 @@ steps:
 - 等客服把账户切成 Lite 并开 12 个月免费试用
 - 在面板创建机器，用系统生成的登录信息接管 SSH，入站端口自己在映射里指定
 - 每月在聊天/邮件/帖内回两句使用反馈，别让机器闲置 14 天
-risk: 上线首日口碑不稳：LowEndTalk 与 NodeLoc 多名用户反馈面板聊天机器人无响应、注册流程反复跳登录、有用户称显示「满员」；NAT 共享 IPv4，22/80/443/53 端口不可用，必须自选端口映射，做不了对外网站；硬盘仅 10GB；12 个月后自动转 $9.99/月；闲置 14 天回收，纯挂机或安静备用机不合适。
+risk: '上线首日口碑不稳：多名用户说对话机器人不响应、注册反复跳登录、有人看到「满员」；NAT 共享 IPv4，22/80/443/53 端口不可用；12 个月后自动转 $9.99/月，闲置 14 天回收。'
 source_url: https://lowendtalk.com/discussion/223977/liveterminal-ai-12-months-free-trial-4vcpu-4gb-until-monday
 source: LowEndTalk 官方帖（LiveTerminal 官方账号 2026-11-27 10:53 发布，写明 11/30 23:59 PT 截止、$0 十二个月后 $9.99/月、4 vCPU/8GB/10GB NVMe/不限流量/NAT 共享 IPv4）+ 1VPS、VPSOFF、主机贴士中文转述（2026-11-27）+ NodeLoc 讨论帖 te 119744（2026-11-27，含注册报错与满员 DP）
 last_verified: '2026-11-28'
@@ -40,7 +40,7 @@ value_en: About $119.88 (12 months at $9.99, billed monthly after)
 highlight_en: 'New accounts that send "LET Cyber Monday" in the panel chat get 12 months at $0: 4 vCPU Ryzen 9 7950X3D, 8GB DDR5, 10GB NVMe, a 1Gbps shared uplink with no monthly cap, in Hetzner Helsinki; NAT shared IPv4 with incoming traffic through port mappings you choose'
 regions_en: '[Global] Hetzner HEL1 in Helsinki, Finland; new accounts signing up before 23:59 PT on Nov 30, one free account per person'
 conditions_en: New accounts only, created before 23:59 PT on Nov 30, one free account per person; the machine must be actively used for coding, builds and tests rather than as an idle site, bot or VPN, and machines unused for 14 days are reclaimed after a warning email; two or three lines of feedback each month; mining, scanning, spam or resale ends the account.
-risk_en: 'Launch-day reports are shaky: several users on LowEndTalk and NodeLoc said the dashboard chat bot did not answer, signup looped back to login, and one saw a "full" message. NAT shared IPv4 means ports 22, 80, 443 and 53 are unavailable, so it cannot host a public site, and the disk is only 10GB. It auto-renews at $9.99 a month after 12 months, and idle machines are reclaimed after 14 days, so it does not suit a parked spare box.'
+risk_en: 'First-day reports are shaky: several users say the chat bot does not answer, sign-up loops back to login, and some saw a full capacity notice; the shared NAT IPv4 blocks ports 22/80/443/53, so no public website; after 12 months it becomes $9.99 a month; idle for 14 days and it is reclaimed.'
 body_en: 'LiveTerminal.ai''s Cyber Monday post on LowEndTalk: accounts created before 23:59 PT on Nov 30 that send "LET Cyber Monday" in the dashboard chat are switched to Lite with 12 months free, giving 4 vCPU (AMD Ryzen 9 7950X3D, shared), 8GB DDR5, 10GB NVMe, KVM on Cloud Hypervisor, Hetzner HEL1 in Helsinki, a 1Gbps shared uplink up to 800Mbps per machine and no monthly traffic cap. Networking is NAT shared IPv4 with outgoing traffic on a shared address and incoming traffic through port mappings you choose. After 12 months it bills at $9.99 a month, and extra vCPU or RAM can be added per second (+$0.043 per vCPU-hour, +$0.014 per GB-hour).'
 steps_en:
 - Sign up for a new account at liveterminal.ai

@@ -26,7 +26,7 @@ steps:
 - 从 TopCashback 跳转到合格商家正常下单
 - 180 天内累计 £10 已确认返现
 - 奖励随返现一起以银行转账提现
-risk: 官网 refer 条款页对非英区 IP 返回 403，只能靠官方条款原文的搜索收录与第三方复核交叉确认（本轮已确认 11/16–11/29 10:00 GMT 是限时窗口，不是常设新人奖）；£10 必须是合格商家的已确认返现，品牌、补偿性返现、其它新人奖励和 New Member Deals 都不计入；奖励要等商家确认返现后才发，通常 30–90 天；仅银行转账发放；Plus 档每年从返现里扣 £5，需在账户里改回免费的 Classic。
+risk: '官网 refer 条款页对非英区 IP 返回 403，只能靠条款原文与第三方交叉确认；£10 必须是合格商家的已确认返现；通常 30–90 天发；Plus 档每年从返现里扣 £5。'
 source: TopCashback 英国站 Refer & Earn 条款（官网对非英区 IP 返回 403）；2026-11-28 复核：搜索引擎收录的官方条款原文仍写明「referred member must join topcashback.co.uk as a new member via a valid referral link between 16/11/2026 10am GMT and 29/11/2026 10am GMT」，并在 180 天内于合格商家累计 £10 已确认返现（approved）后发放 £10 新人奖励，推荐人得 £25(Plus)/£20(Classic)；Referralplug 2026-11-27 复核、HonestPayouts 2026-11-05 复核同口径；2026-11-29 复核：官方 Refer & Earn 条款仍写新会员须在 16/11/2026 10:00 GMT–29/11/2026 10:00 GMT 之间经邀请链接注册，180 天内合格商家累计£10已确认返现后发£10（今天 10:00 GMT＝北京 18:00 截止）
 last_verified: '2026-11-29'
 verified: true
@@ -36,7 +36,7 @@ value_en: £10 (about $13)
 highlight_en: Sign up through an invite link between 10:00 GMT on 16 November and 10:00 on 29 November and earn £10 of confirmed cashback at eligible merchants within 180 days for a £10 bonus
 regions_en: '[UK] The UK site topcashback.co.uk only, for UK new members aged 18+'
 conditions_en: UK site new users aged 18+; register through the invite and verify; the £10 must be approved cashback from eligible merchants, with brand or goodwill cashback and other new-member bonuses excluded; once per person.
-risk_en: 'To be confirmed: the official site blocks this region, so the amount and window come from third-party checks of the official terms — confirm on the invite page before registering; the bonus waits for merchant confirmation, usually 30–90 days.'
+risk_en: 'The referral terms page returns 403 outside the UK, so this rests on cached text and third-party checks; the £10 needs confirmed cashback from qualifying merchants, excluding brand and goodwill payments; it pays 30–90 days later; Plus members lose £5 a year from cashback.'
 body_en: 'TopCashback UK''s referral offer: register through an invite link and verify the account between 10:00 GMT on 16 November and 10:00 GMT on 29 November 2026, then earn £10 of approved cashback at eligible merchants within 180 days, and £10 lands as a new-member bonus by bank transfer while the referrer gets £20-25. The amount and threshold change each round, £15 in early November, so the figure on the signup page is the one for your order.'
 steps_en:
 - Register through the UK-site invite link and verify the account

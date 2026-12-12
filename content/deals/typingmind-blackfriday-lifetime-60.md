@@ -32,7 +32,7 @@ steps:
 - 结算页折扣码填 BLACKFRIDAY2026，确认价格从$198变为$79.20
 - 用卡或PayPal完成一次性付款，邮件收license key
 - 在TypingMind里激活license，再填入自己的模型API Key即可使用
-risk: 只在官网结算页验证有效，第三方转售或共享key有封号风险；授权只覆盖软件，模型调用每次另付API费，重度用Claude/GPT时一年API花费可能超过省下的授权费；官方$198是标称价，页面常态就挂50% off，不要当成省了$118.80；免费更新只含Premium功能，云端存储等另收费；14天退款要在期内申请。
+risk: '只在官网结算页验证有效，第三方转售或共享 key 有封号风险；授权只覆盖软件，模型调用另付 API 费；页面常态挂 50% off，$198 只是标称价；14 天内可申请退款。'
 source_url: https://feedback.typingmind.com/changelog/black-friday-cyber-monday-2026-sale
 source: TypingMind官方changelog（feedback.typingmind.com「Black Friday / Cyber Monday 2026 Sale」2026-11-19：60% off Premium lifetime，码BLACKFRIDAY2026，$79.20 instead of $198，ends November 30）+ 官方购买页 typingmind.com/buy 2026-11-28 实读（Premium 显示 $79.20 / $198，Standard $39、Extended $79）+ 官方文档 docs.typingmind.com/resources/typingmind-black-friday（码、价格、兑换步骤一致）+ I4U 2026-11-27 核价（原价长期挂50% off $99，实付省$19.80）
 last_verified: '2026-11-28'
@@ -43,7 +43,7 @@ value_en: About $118.80 off list ($198 to $79.20, one-time purchase with free up
 highlight_en: Official code BLACKFRIDAY2026 cuts the Premium lifetime license from $198 to $79.20 as a one-time purchase with free updates and a 14-day refund window; unlocks multi-model parallel chat, projects, Artifacts/Canvas, unlimited plugins and MCP
 regions_en: '[Global] Sold on typingmind.com/buy; the code only applies to Lifetime Premium, model API costs are separate'
 conditions_en: The code only works on Lifetime Premium; Standard stays $39 and Extended $79. You must supply your own OpenAI, Anthropic or Google API keys and pay for model usage separately. The $198 list price has been discounted 50% ($99) on the page for months, so the real saving against the usual price is about $19.80. Ends Nov 30 and cannot be applied after the fact.
-risk_en: Only valid at the official checkout; resold or shared keys risk a ban. The license covers the software only, so heavy Claude or GPT use can cost more in API fees in a year than the license saves. The $198 figure is a list price that is discounted 50% most of the time, so do not treat it as saving $118.80. Free updates cover Premium features only; cloud storage and similar extras are billed separately. The 14-day refund must be requested inside the window.
+risk_en: 'The code only validates at the official checkout, and resold or shared keys risk a ban; the licence covers software only, with model calls billed separately; the site always halves its $198 list price; refunds need a request within 14 days.'
 body_en: 'TypingMind''s 2026 Black Friday offer: enter the code BLACKFRIDAY2026 at checkout on the official site to take 60% off the Premium lifetime license, paying $79.20 instead of $198. It is a one-time purchase with no renewal, free updates and a 14-day money-back guarantee; the changelog and buy page both state the offer ends November 30. Premium includes everything in Standard and Extended plus multi-model parallel chats, projects and folders, Artifacts and Canvas, and unlimited plugins and MCP servers. The app itself has no subscription; you connect your own API keys and pay each provider per token.'
 steps_en:
 - Open typingmind.com/buy, choose Premium and click Buy Premium

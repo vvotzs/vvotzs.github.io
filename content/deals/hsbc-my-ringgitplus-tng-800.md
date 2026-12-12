@@ -31,7 +31,7 @@ steps:
 - 获批收卡后激活，60天内刷满RM1,000零售消费（退款、现金透支不算）
 - 留意注册手机号/邮箱的领取通知，在期限内把TNG额度领进Touch 'n Go eWallet
 - 账单每月全额还清，别为返现吃利息
-risk: 金额与门槛两套口径冲突：闪促页写RM800／消费RM1,000，卡产品页写RM500／消费RM3,000，务必以申请页与T&C为准；只认MyKad，外国人办不了；信用卡有年费与征信硬查询，别为返现硬办；社区有人反映名额缩水后才通知；TNG额度要在期限内主动领取，逾期作废；闪促11/30 11:00就结束。
+risk: '金额两套口径冲突：闪促页 RM800／消费 RM1,000，卡产品页 RM500／消费 RM3,000，以申请页与 T&C 为准；只认 MyKad；有年费与硬查询；TNG 额度要主动领取，逾期作废。'
 source_url: https://ringgitplus.com/en/blog/ringgitplus/get-rm800-touch-n-go-ewallet-credit-guaranteed-or-stand-a-chance-to-win-apple-products.html
 source: RinggitPlus官方博客（2026-11-23：HSBC Visa Signature保底RM800 TNG、Live+/TravelOne RM500、须激活并60天内消费RM1,000、新客限制、本周闪促11/30 11:00结束）+ RinggitPlus HSBC Visa Signature卡产品页（2026-11 在架：18–30/11 申请送iPhone 18 Pro或保底RM500 TNG、消费满RM3,000）+ RinggitPlus活动T&C PDF（须MyKad、经其入口申请、60天内消费）+ 低音论坛HSBC信用卡帖（2025-03 有收到RM800 TNG的实测、也有对「仅限50名」缩水的吐槽）
 last_verified: '2026-11-28'
@@ -42,7 +42,7 @@ value_en: RM800 (about $170); RM500 on Live+ or TravelOne
 highlight_en: 'RinggitPlus flash deal: apply for the HSBC Visa Signature through its link, then spend RM1,000 within 60 days of approval for a guaranteed RM800 Touch ''n Go e-wallet credit; Live+ and TravelOne pay RM500, with draws for up to RM5,555 and an iPad Air M4'
 regions_en: '[Malaysia] New-to-HSBC applicants holding a Malaysian MyKad, applying through the RinggitPlus link only'
 conditions_en: Hold a valid Malaysian MyKad and be at least 21. Existing HSBC cardholders and anyone approved, declined or cancelled within the last 6 to 12 months is excluded. You must register through RinggitPlus first, since applying directly on hsbc.com.my does not count. Activate and spend RM1,000 within 60 days of approval, and claim the Touch 'n Go credit before the notified deadline.
-risk_en: 'Two sets of numbers conflict: the flash page says RM800 for RM1,000 of spending while the card page says RM500 for RM3,000, so check the application page and T&C before applying. MyKad is mandatory, so non-Malaysians cannot apply. A credit card brings annual fees and a hard credit check, so do not apply purely for the gift. Forum users report quota cuts after applying, and the credit must be claimed before the deadline. The flash deal ends 11/30 at 11:00.'
+risk_en: 'The figures conflict: the flash page says RM800 for RM1,000 of spending while the card page says RM500 for RM3,000, so trust the application page; MyKad only; the card carries an annual fee and a hard credit check; the TNG credit must be claimed before it lapses.'
 body_en: 'A RinggitPlus weekly flash deal ending 11/30 11:00: register and apply for the HSBC Visa Signature through RinggitPlus, then activate the approved card and spend at least RM1,000 in retail transactions within 60 days for a guaranteed RM800 Touch ''n Go e-wallet credit. HSBC Live+ and TravelOne pay RM500. The same batch includes draws for up to RM5,555 in Touch ''n Go credit from UOB, an iPad Air M4 from AmBank and an Apple Watch Ultra 4 from OCBC. Note that HSBC''s card page still shows a standing RM500 for RM3,000 of spending, so the application page and T&C govern.'
 steps_en:
 - Open the HSBC Visa Signature page on RinggitPlus and start the application there, registering eligibility first

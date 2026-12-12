@@ -30,7 +30,7 @@ steps:
 - 打开商店页，确认按钮是「获取 / Free」而不是价格
 - 点「获取」走 $0 结账，游戏直接进库
 - 12/10 16:00 UTC 前领完；之后在客户端下载安装
-risk: 免费期按官方写的 12/10 16:00 UTC 结束（北京 / 新加坡时间 12/11 00:00），过了就按原价约 $18 卖；只送 Windows 版，Mac 与主机版不在此列；要 Epic 账号与客户端，能不能领以你所在地区的商店页为准；商品页本身不列原价，「约 $18」来自 Epic 商店价格接口（17.99 美元）；领到手后游戏留在库里，但要一直能登录同一个 Epic 账号。
+risk: '免费期按官方 12/10 16:00 UTC 结束（北京/新加坡 12/11 00:00），过后按约 $18 卖；只送 Windows 版；能否领以你所在地区的商店页为准。'
 source_url: https://store.epicgames.com/en-US/p/strange-antiquities-e37660
 source: Epic 商店商品页（2026-12-09 实读：Sale ends 12/10/2026 at 4:00 PM UTC、Release Date 09/17/25、开发商 Bad Viking、Windows 系统要求、4.5 玩家评分、支持简繁中文）+ Epic 免费游戏接口（2026-12-09 实读：本轮免费期 2026-12-03 16:00 UTC 至 2026-12-10 16:00 UTC，originalPrice 1799 USD、discountPrice 0）
 last_verified: '2026-12-09'
@@ -42,7 +42,7 @@ value_en: Full game (~$18 value)
 highlight_en: "Epic's weekly freebie: Bad Viking's occult-shop puzzle game, about $18 normally, Windows only, and it stays in your library"
 regions_en: '[Global] Any Epic account'
 conditions_en: 'An Epic Games account (free to create) and the Epic client; Windows only; press Get on the store page and check out at $0, and the game stays in your library.'
-risk_en: 'The giveaway ends at 16:00 UTC on 10 December as the store states (00:00 on 11 December in Singapore and Beijing), after which it sells at about $18; Windows only, with no Mac or console version in this offer; an Epic account and the client are required, and whether you can claim it depends on the store page for your region; the product page does not list a price — the ~$18 comes from Epic’s store price API (US$17.99); once claimed it stays in your library, but you must be able to sign in to the same Epic account.'
+risk_en: 'The free window ends 12/10 16:00 UTC, which is 12/11 00:00 in Beijing and Singapore, after which it sells for about $18; Windows only; claiming depends on your region''s store page.'
 body_en: 'Strange Antiquities is a puzzle-management game from Bad Viking: you run an occult antiques shop in the eerie town of Undermere, receive customers, identify artefacts and decide whether to help people or curse them. It came out on 17 September 2025 for Windows, and Epic is giving it away from 3 December 16:00 UTC to 10 December 16:00 UTC (00:00 on 11 December in Singapore and Beijing). Press Get on the store page, check out at $0, and the game stays in your library; the store returns to its normal price once the giveaway ends. It supports Simplified and Traditional Chinese among its languages and sits at 4.5 in Epic player ratings.'
 steps_en:
 - Sign in to or create an Epic Games account and install the Epic client

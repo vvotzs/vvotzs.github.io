@@ -23,7 +23,7 @@ steps:
 - 选 2 年 Basic 套餐（含 3 个月赠送），结账前核对含税总价约 €96
 - 付款后回 Shoop 确认订单被追踪，等返现审核入账
 - 券到账后再取消 NordVPN 自动续费，避免 27 个月后按原价扣款
-risk: 【已过期归档】100% 净价返现与 €10 券已撤下：2026-12-02 直读 Shoop 德国站 NordVPN 伙伴页只剩「20% Cashback」（新客、每账户一单、只算 Basis）。返现要等审核入账，期间 €96 先自付，被判定为老客户或 cookie 丢失会追不到单；券数量有限可能已发完；NordVPN 到期自动按原价续费；只返净价，增值税部分不退。
+risk: '【已归档】100% 净价返现与 €10 券已撤下，2026-12-02 该页只剩 20% Cashback；返现要等审核，期间 €96 先自付，被判老客户或 cookie 丢失就追不到单；只返净价。'
 source_url: https://www.shoop.de/cashback/nordvpn
 source: preisjaeger.at 社区帖（2026-11-26 实读，转述 Shoop 条款：只对 Basis 净价 100% 返现、仅新客户、每账户一单、券限量、美元结算误差≤10%）+ NordVPN 德国站黑五价（2026-11-26：Basic 2.99€/月净价、27 个月 €80.73 净价/约 €96 含税，活动到 12/9）+ NETZWELT（2026-11-19）与 PC-WELT（2026-11-22）价格复核；Shoop 伙伴页直抓被拦，下单前需自查券与比例是否仍在｜2026-12-02 08:17 复核：Shoop 德国站 NordVPN 伙伴页已回到「20% Cashback」（仅新客、每 Shoop 账户一单、只算 Basis 套餐、NordPass／NordLayer／NordLocker／Incogni／独立 IP 不计、美元结算误差≤10%），100% 净价返现与 €10 券均已撤下。本条按结束归档：官方未公示结束时刻，记录截止日取 12-01（最后一次确认 100% 是 11-26）；现在只有 20% 常规返现。
 last_verified: '2026-12-02'
@@ -34,7 +34,7 @@ value_en: About €80.73 refunded + €10 voucher
 highlight_en: Buy NordVPN 2-year Basic (Black Friday adds 3 free months, 27 months total) through Shoop Germany and new customers get 100% of the net price back, about €80.73, plus a €10 voucher — roughly €15 net for 27 months
 regions_en: '[DE] Shoop Germany and NordVPN Germany; new NordVPN customers only'
 conditions_en: New NordVPN customers only, and you must buy through the Shoop link (clear cookies first, accept all cookies after the redirect); one qualifying order per Shoop account; only the 2-year Basic plan earns 100%; the Shoop voucher is limited, check the partner page before buying; orders are tracked in USD, so exchange-rate differences of up to 10% cannot be disputed.
-risk_en: '[Archived as ended] The 100% net refund and the EUR 10 voucher are gone: on 2026-12-02 the Shoop Germany partner page shows only 20% cashback (new customers, one order per account, Basis plan only). The €96 is paid up front while the cashback is pending; lost cookies or an old-customer flag can void tracking; the voucher may already be gone; NordVPN renews at full price; only the net price is refunded, not the VAT.'
+risk_en: '[Archived] The 100% net-price cashback and the €10 voucher are gone: on 2026-12-02 the partner page offered only 20% cashback; the money comes after review, so €96 is paid up front and a lost cookie or old-customer verdict loses the claim; net price only is refunded.'
 body_en: 'Shoop Germany pays new customers 100% cashback on the net price of NordVPN: the Black Friday 2-year Basic plan is €2.99/month net, 27 months including 3 free months, €80.73 net and about €96 with 19% VAT, and the cashback refunds the full net amount. A limited €10 Shoop voucher stacks on top (issued 5–7 days after the cashback becomes payable, one per person per portal). Only the Basis plan is eligible; NordPass, NordLayer, NordLocker, Incogni and dedicated IP are excluded. You still pay the full amount up front, and the 30-day money-back guarantee limits the downside.'
 steps_en:
 - Sign up or log in to Shoop Germany, search NordVPN and confirm the partner page still shows 100% cashback and the €10 voucher

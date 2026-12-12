@@ -46,7 +46,7 @@ steps:
 - 开通后到活动页「블랙프라이데이」点应募，维持营销/短信同意
 - 加入 우리WON멤버스，之后每月到会员页领 5,000 韩元券；2027-01 起查收 꿀머니
 - 保持套餐与线路至少到期满（想拿满 6 个月就别中途改套餐/解约）；邀请朋友可各得 1 万 꿀머니
-risk: 「0 元」是点数与券折算后的体感价，账单照原价扣，先自己算现金流；提前解约、改套餐、暂停、转名都会失去后续点数与券；点数只能在我们WON멤버스/Naver Pay 生态里用，不能提现、不结转；外国人开通需要外国人登录证与韩国手机号；各套餐确切 꿀머니 金额以开通页为准（第三方整理为 10,500–29,500 韩元，官方活动页只写区间）。
+risk: '「0 元」是点数与券折算后的体感价，账单照原价扣，先自己算现金流；提前解约、改套餐、暂停、转名都会失去后续点数与券；点数只能在其会员生态/Naver Pay 里用，不能提现、不结转。'
 source_url: http://www.ftoday.co.kr/news/articleView.html?idxno=369252
 source: 우리WON모바일 官方活动页 EVT0014805（2026-11-01～11-30，2026-11-19 核验）+ 우리은행 2026-11-09 新闻稿与韩媒报道；2026-11-23 复核：11 月活动仍在架，6 个月꿀머니与 Naver Pay 5 万口径未变
 last_verified: '2026-11-30'
@@ -57,7 +57,7 @@ value_en: Up to about ₩207,000 (≈$143)
 highlight_en: The Woori Bank MVNO pays six months of Kkul Money (₩10,500–29,500 a month, 1 point = ₩1) plus a ₩5,000 membership coupon each month on nine plans, once you activate and enter the event page; three value plans add ₩50,000 of Naver Pay, the youth plans add a chicken coupon, and the ₩2,750 eSIM fee is refunded.
 regions_en: '[KR] Korea with local verification and payment (foreigners need an alien registration card); a new line or number port'
 conditions_en: 19 or over, activated during the campaign by new line or port and applied on the campaign page; keep the line, plan and owner unchanged without pausing and keep agreeing to marketing and SMS; Kkul Money pays monthly from the month after next (January 2027) for six months with a Woori WON membership; one line per person; Naver Pay arrives by 18 March 2027; vouchers last 60 days.
-risk_en: '"₩0" is an effective price after points and coupons — the bill is charged at full price, so model the cash flow yourself. Cancelling, changing plan, suspending or transferring the line forfeits the remaining points and coupons. Points only work inside the Woori WON Members and Naver Pay ecosystems; they cannot be withdrawn or carried over. Foreigners need an Alien Registration Card and a Korean number. Per-plan Kkul Money amounts come from third-party breakdowns (₩10,500–29,500); the official page only gives the range, so confirm on the activation screen.'
+risk_en: 'The 0 won is a felt price after points and vouchers while the bill charges list price, so work out the cash flow; early cancellation, plan changes, suspension or renaming forfeit later points and vouchers; points only spend inside its ecosystem and Naver Pay, with no withdrawal or rollover.'
 body_en: 'Woori Bank''s MVNO runs a Black Friday offer from 1 to 30 November 2026 on nine plans (Youth Dream 5G 125GB+, LTE 71GB+, 5G 50GB+ and 100GB+, LTE 15GB+; Membership Data Up LTE 17GB+ and 10GB+; Double Coupon LTE 71GB+ and 15GB+; WON Celeb and Samsung Wallet Money have their own pages): activate and apply on the campaign page for six months of Kkul Money at 1 to 1 won, 10,500 to 29,500 won a month by plan, plus a 5,000 won monthly membership voucher to claim yourself. New lines get 50,000 won of Naver Pay on the 500MB/50-minute and the two Membership Data Up plans, and the six Youth Dream plans add a bhc Bburinkle chicken and 1.25L cola voucher. USIM is free and the 2,750 won eSIM fee is refunded as a bill discount, with 10,000 Kkul Money for both sides on a referral. The bank calls it an effective zero bill once points and vouchers are counted, while bills still charge full price.'
 steps_en:
 - Pick an event plan on the Woori WON Mobile site or in the Woori WON banking app (work out monthly fee minus Kkul Money minus coupons first)

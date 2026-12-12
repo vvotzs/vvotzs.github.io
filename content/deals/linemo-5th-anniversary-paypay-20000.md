@@ -31,7 +31,7 @@ steps:
 - 申込时选他社转网（MNP）或新号码，注意SoftBank系回线转网不享受通常特典
 - 在申込月次月底前完成开通，事务手续费3,850円会在首月账单自动抵扣
 - 开通月所属月份的7个月后上旬，PayPay积分码发到My Menu登记的邮箱（不是短信）；收到后30天内充值
-risk: 返的还是PayPay积分，不是现金，只能在PayPay里用；PayPay码发到My Menu登记的邮箱且有充值期限（收到后30天），逾期不补；SoftBank、LINEMO、ワイモバイル等SoftBank系回线转网不享受通常特典；要日本住址与本人确认文件，短期游客办不了；月费照付，2万円是分摊在月费里的回血，不是白拿。
+risk: '返的是 PayPay 积分不是现金；码发到 My Menu 邮箱，收到后 30 天内充值，逾期不补；SoftBank 系回线转网不享受特典；要日本住址与证件；月费照付，2 万円是分摊回血。'
 source_url: https://www.linemo.jp/info/press/2026/26112302.html
 source: LINEMO 官方新闻稿 2026-11-23（2026-11-28 实读：PayPay增额 ベストプランV ¥8,000／ベストプラン ¥4,000、申込2026-11-23～12-6、开通至申込月次月底、事务手续费3,850円→0）+ 官网标准特典 MNP ベストプランV ¥12,000／ベストプラン ¥10,000、新号码 ¥6,000／¥3,000+ All Connect 2026-11-27 汇总（ベストプランV 30GB 2,970円、ベストプラン 3GB 990円起）；2026-12-01 复核：LINEMO 为日本本地套餐，海外数据漫游未证实，不标 cn_usable；2026-12-01 19:20 复核：官方新闻稿 26112302 仍在，申込 11/23–12/6、限定特典 ベストプランV ¥8,000／ベストプラン ¥4,000、契约事务手续费 3,850円→0 未变，ベストプランV 30GB 2,970円｜2026-12-03复核：linemo.jp新闻页200，仍写申込12/6截止｜2026-12-04 复核：官方新闻稿仍写最大20,000円相当、12月6日（日）まで；2026-12-06 复核官方活动页：PayPay积分于开通月所属月份的7个月后上旬发放，积分码发送至My Menu登记邮箱（非SMS）；原记录中的错误金额已按官网标准特典改正为新号码¥6,000／¥3,000档；ベストプランV的2万円档须至开通月6个月后不换套餐
 last_verified: '2026-12-06'
@@ -42,7 +42,7 @@ value_en: Up to JPY 20,000 in PayPay (about $130), plus the JPY 3,850 activation
 highlight_en: LINEMO's standard perk pays PayPay JPY 12,000 on Best Plan V by port-in (JPY 6,000 for a new number), and this week adds a limited JPY 8,000 on top, so Best Plan V by port-in reaches JPY 20,000; the JPY 3,850 activation fee is waived in the same window, and both eSIM and physical SIM qualify
 regions_en: '[Japan] Inside Japan, needs a Japanese address and ID documents'
 conditions_en: Apply for Best Plan or Best Plan V by port-in or new number and activate by the end of the month after applying; port-ins from SoftBank, LINEMO or Y!mobile lines do not get the usual benefit; the JPY 20,000 tier on Best Plan V requires keeping that plan until six months after the activation month; the PayPay code is emailed to the address registered in My Menu and must be charged within 30 days of receipt; a Japanese address and ID documents are required, and eSIM or physical SIM both work.
-risk_en: The reward is PayPay points, not cash, usable only inside PayPay; the code is emailed to the My Menu address with a 30-day charging deadline and is not reissued; SoftBank, LINEMO and Y!mobile port-ins do not qualify for the usual benefit; a Japanese address and ID are required so short-term visitors cannot apply; you still pay the monthly fee, so the JPY 20,000 offsets it rather than being free money.
+risk_en: 'The reward is PayPay points, not cash; the code goes to the email registered in My Menu and must be topped up within 30 days, with no replacement; ports from SoftBank-group lines miss the bonus; a Japanese address and ID are required; monthly fees still apply and the 2 万円 is a rebate.'
 body_en: 'LINEMO''s 5th-anniversary campaign, fourth week: apply Nov 23 - Dec 6, 2026 and activate by the end of the month after applying. The standard perk pays PayPay JPY 12,000 on Best Plan V by port-in (JPY 10,000 on Best Plan; JPY 6,000 / JPY 3,000 for a new number), and this week adds a limited JPY 8,000 on Best Plan V or JPY 4,000 on Best Plan, for up to JPY 20,000 on Best Plan V and JPY 14,000 on Best Plan by port-in. The JPY 3,850 activation fee is waived and deducted on the first bill; Best Plan V is 30GB for JPY 2,970 a month and Best Plan starts at 3GB for JPY 990.'
 steps_en:
 - On linemo.jp choose Best Plan V (30GB, JPY 2,970) or Best Plan, with eSIM or a physical SIM

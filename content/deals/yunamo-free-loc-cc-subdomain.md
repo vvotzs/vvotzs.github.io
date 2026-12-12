@@ -25,7 +25,7 @@ steps:
 - 搜索框输入想要的 3–63 字符名字，后缀选 .loc.cc
 - 下单时填优惠码 FORFREEDOM，确认实付 0 再提交
 - 在面板加 A/AAAA/CNAME 记录，或把 NS 指到 Cloudflare
-risk: FORFREEDOM 只在 12/3 当天有效，过期恢复 100 能量/年；免费域名不保证永久，长期不解析、长期打不开或违规会被收回；loc.cc 是二级域名而非独立 .cc；NodeLoc 账号登录/能量偶有问题；别拿它做重要业务，先备份解析记录；2026-12-03 NodeLoc 有帖反馈用 NL 账号登录 Yunamo 可能拿不到能量、注册不了域名，遇到就先换 GitHub/Google/邮箱登录或隔一会儿再试。
+risk: 'FORFREEDOM 只在 12/3 当天有效，过期恢复 100 能量/年；免费域名不保证永久，长期不解析或违规会被收回；loc.cc 是二级域名而非独立 .cc。'
 source_url: https://www.nodeloc.com/t/120491
 source: Yunamo 官网与公开 API（2026-12-03 实读 /api/public/root-domains：loc.cc 状态 active、注册数 13,752、日常 100/年、终身 1,000、min_user_level normal、3–63 字符；首页写免费子域名、无需信用卡；文档说明免费订单可即时完成、支持优惠码）+ NodeLoc 运营者 James 当日帖（2026-12-03：今天所有域名可不使用能量免费注册，优惠码 FORFREEDOM）+ 社区（loc.cc 已进 PSL、Cloudflare 已拉取；每月 16 日另有常规免费码）；NodeLoc 2026-12-03 帖（yunamo NL 登录无法获取能量注册域名）
 last_verified: '2026-12-03'
@@ -36,7 +36,7 @@ value_en: One subdomain (normally 100 energy a year)
 highlight_en: On 3 December, code FORFREEDOM lets you register loc.cc, abc.sd or vvpp.cc at Yunamo without spending energy; loc.cc is now on the PSL and can be hosted on Cloudflare, with A, AAAA, CNAME, MX and TXT records, custom nameservers and DNSSEC
 regions_en: '[Global] Register online from any region; DNS runs on Yunamo''s default nameservers or your own'
 conditions_en: A Yunamo account (GitHub, Google, NodeLoc or email login); on 3 December use code FORFREEDOM and place the order only at zero cost; names are 3 to 63 characters; how many names one account may claim depends on the event page; free does not mean permanent, and abuse or long-term non-resolution can get a name reclaimed; the invite code is optional and skipping it changes neither registration nor the free quota.
-risk_en: FORFREEDOM is valid only on 3 December and reverts to 100 energy a year afterwards; free subdomains are not guaranteed to last, and names that stop resolving or break the rules can be reclaimed; loc.cc is a subdomain, not a standalone .cc domain; NodeLoc login and energy balances have had problems; do not use it for anything important, and back up your DNS records; on 3 December 2026 a NodeLoc post reported that signing in with a NodeLoc account can fail to grant energy or let you register a name, so switch to GitHub, Google or email login or try again later.
+risk_en: 'FORFREEDOM worked only on 12/3 and afterwards costs 100 energy a year; a free domain is not permanent and long-unresolved or abusive ones are reclaimed; loc.cc is a subdomain, not a real .cc; NodeLoc logins and energy have occasional faults.'
 body_en: Yunamo, the free subdomain platform formerly at domain.nodeloc.com and run by the NodeLoc team, normally charges 100 energy a year for loc.cc (1,000 for lifetime), but on 3 December 2026 code FORFREEDOM registers any of its three suffixes, loc.cc, abc.sd and vvpp.cc, without energy. Sign in with GitHub, Google, NodeLoc or email, search a name and place the order only at zero cost; a registration link carrying invite code 619a25a1e0d48a89 prefills the optional invite code field and the three social logins carry the same code, though the reward goes only to the inviter and both sides must verify email, with no effect on the free quota. loc.cc is on the PSL and Cloudflare already pulls it, so it can be hosted on Cloudflare or with your own nameservers, with A, AAAA, CNAME, MX, TXT and other records plus DNSSEC, and names are 3 to 63 characters.
 steps_en:
 - Open the yunamo.com registration link (invite code 619a25a1e0d48a89 is prefilled in the optional field) and sign in with GitHub, Google, NodeLoc or email

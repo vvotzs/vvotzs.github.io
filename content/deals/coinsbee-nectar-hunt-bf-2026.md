@@ -27,7 +27,7 @@ steps:
 - 攒花蜜开箱子（青铜/银/金/钻石），开出折扣码后复制
 - 到 coinsbee.com 挑礼品卡、充值或游戏点数，凑够该码的最低订单额
 - 结账时在 promo code 填入折扣码并点 Apply，再付款
-risk: 折扣码金额与各自的最低订单额不公开，官方条款里奖池与合作方字段仍是模板占位，实际以游戏内与结账页为准；码按库存发完即停；为了用码往往要先凑单，等于为折扣多买；CoinsBee礼品卡不可退换，部分品牌有地区限制。2026-12-02 复核：活动页只剩标题与简介、无倒计时与细则，能否继续玩以原博客帖为准。
+risk: '折扣码金额与各自最低订单额都不公开，条款里奖池仍是模板占位，以游戏内与结账页为准；码发完即停；为用码往往要先凑单，等于为折扣多买；礼品卡不可退换。'
 source_url: https://blog.coinsbee.com/en/black-friday-gets-a-buzz-play-nectar-hunt-and-unlock-crypto-discounts-on-coinsbee/
 source: CoinsBee 官方博客活动页（2026-11-23 发布：11/23–12/7、折扣码池 $500、一单一个码、每码有最低订单额、禁止脚本与多账号）+ 官方条款第 3 条（2026-12-01 复核：2026-12-07 23:59:59 PST 关闭 = 2026-12-08 07:59 UTC / 08:59 CET）+ nectar.coinsbee.com 首页倒计时（2026-12-01 01:20 UTC 显示「Hunt ends in 7d 06:40」，即 12-08 08:00 UTC 结束；页面写明最高 $100 返现、Vault 每周上新）｜2026-12-03浏览器复核：nectar.coinsbee.com 在线，倒计时约5天（对应12/7 PST结束），最高$100返现
 last_verified: '2026-12-03'
@@ -38,7 +38,7 @@ value_en: Discount codes (US$500 code pool, each with a minimum order value)
 highlight_en: 'A free merge game in the browser: open crates to unlock CoinsBee discount codes good on gift cards, mobile top-ups and game credits; runs 23 November to 7 December, playing is free, you only spend when you redeem a code, one code per order'
 regions_en: '[Global] Free to play on the web, 18+ only; codes work only on coinsbee.com and some countries may be excluded'
 conditions_en: 18 or older and bound by CoinsBee's terms; free to take part with no purchase; each code carries its own minimum order value; one code per order, no stacking with other promotions, no cash value or resale; scripts, bots and multiple accounts are banned and offending codes are voided; codes are limited and stop when the pool is exhausted.
-risk_en: Code amounts and their minimum order values are not published and the terms still carry placeholder fields for the pool and partner, so trust the in-game and checkout screens; codes stop when the pool is used up; using a code usually means topping up an order, which means buying more than you planned; CoinsBee gift cards are non-refundable and some brands carry regional limits.
+risk_en: 'The code values and their minimum order amounts are unpublished and the prize fields in the terms are still placeholders, so trust the game and checkout; codes stop when stock runs out; using one usually means adding items, so you buy more for the discount; gift cards are non-refundable.'
 body_en: 'CoinsBee''s official Black Friday Nectar Hunt at nectar.coinsbee.com: tap the honey pot for items and merge two matching items into a better one; every 10 merges earns a Bronze crate, big merges bring Silver, and Gold and Diamond crates are luck. Opening crates collects nectar that unlocks CoinsBee discount codes from a US$500 discount budget that runs out when it is gone. The terms close the Hunt on 7 December 2026 at 23:59:59 PST, which is 8 December 07:59 UTC; after that you can no longer earn nectar or claim codes, though codes already claimed stay valid until their own expiry. The game''s front page now advertises up to $100 cashback and a weekly Vault. Playing and unlocking cost nothing; you pay only when you use a code on coinsbee.com, picking gift cards, mobile top-ups or game credits, reaching that code''s minimum order value and entering the code in the promo code field at checkout. One code per order; codes cannot be combined with other promotions, cashed out, transferred or resold.'
 steps_en:
 - Open nectar.coinsbee.com and tap the honey pot for items, then merge matching pairs

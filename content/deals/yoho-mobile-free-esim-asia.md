@@ -34,7 +34,7 @@ steps:
 - 在免费 eSIM 入口选目的国领取（不要绑卡）
 - 出发前在 Wi-Fi 下安装，落地启用
 - 用完可在同一条 eSIM 上加购流量
-risk: 2026-12-04 起官方免费试用页已跳转到购买页，免费 eSIM 视为已下线，下线确切日期不详；网上仍写 600MB / 30 天的盘点都早于 11 月初。官方网页没有固定写明额度，实际以 App 内显示为准；一人只能领一次，选错国家就浪费了；马来档要新加坡号码；免费量只有几百 MB，只够落地导航与消息。
+risk: '2026-12-04 起官方免费试用页已跳转到购买页，免费 eSIM 视为已下线；网上仍写 600MB / 30 天的盘点都早于 11 月初；一人只能领一次，选错国家就浪费；免费量只够落地导航与消息。'
 source_url: https://yohomobile.com/en/get-a-free-esim-trial-guide
 source: Yoho Mobile 官方免费 eSIM 指南页（2026-11-27 实读，页面存在但额度只写在 App 内）+ note.com《支払いなしで試せる海外eSIM 6選》（2026-07-26：中国 600MB、日本 500MB、韩国 600MB、泰国 500MB、马来 300MB、30 天、App 领取免绑卡）+ rangka.com 八家免费 eSIM 盘点（2026-11-05：最高 600MB、最长 30 天）；2026-12-04 复核：官方中英文免费试用指南页均已跳转到购买页，官网首页、帮助中心与两家应用商店介绍不再提免费 eSIM，按已下线归档；中国付费套餐仍在售
 last_verified: '2026-12-04'
@@ -45,7 +45,7 @@ value_en: Up to 600MB for 30 days
 highlight_en: 'New users claim a free eSIM in the app by country: 600MB for China and Korea, 500MB for Japan and Thailand, 300MB for Malaysia, valid up to 30 days'
 regions_en: '[MULTI] China, Japan, Korea, Thailand and Malaysia, with different allowances'
 conditions_en: New users only, one claim each; claimed in the app, not on the website; each free eSIM covers a single destination; the 300MB Malaysia tier needs a Singapore-number account.
-risk_en: Since 2026-12-04 the official free-trial page redirects to the purchase page, so the free eSIM is treated as discontinued; the exact end date is unknown, and roundups still quoting 600MB for 30 days predate early November. The website does not fix the allowances, so the app decides what you get; one claim per person means a wrong country choice is wasted; the Malaysia tier needs a Singapore number; a few hundred megabytes only cover maps and messaging on arrival.
+risk_en: 'Since 2026-12-04 the trial page redirects to the shop, so the free eSIM counts as withdrawn; roundups still promising 600MB for 30 days predate early November; one claim per person, so a wrong country wastes it; the free data covers landing maps and messages only.'
 body_en: 'Yoho Mobile''s newcomer free eSIM is sized by destination: 600MB for China, 600MB for Korea, 500MB for Japan, 500MB for Thailand and 300MB for Malaysia, valid for up to 30 days, claimed in the app without a card. Allowances are counted per country and a free eSIM covers only one destination, so multi-country trips need separate claims and nothing rolls over. The 300MB Malaysia allowance is currently limited to accounts signing in with a Singapore number. Data stops when the allowance ends, and a top-up on the same eSIM continues the service.'
 steps_en:
 - Install the Yoho Mobile app (iOS / Android) and register a new account

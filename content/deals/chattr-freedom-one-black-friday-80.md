@@ -48,7 +48,7 @@ steps:
 - 填姓名、邮箱、手机号与密码开户，结算时输入 BLACKCHATTR80
 - 付款后一小时内收邮件，用二维码安装 eSIM（在手机上打开邮件可直接下载）
 - 保持自动续费，第 6 次续费起账单自动降到 £14、第 12 次起 £13
-risk: 小运营商（Kashcow Ltd，2014 年注册），Trustpilot 仅十来条评价、Ofcom 争议解决会员资格此前仍在申请，客服只有邮件与表单、无电话支持；结算要填地址与卡，官方没说明能否用非英国地址或卡（待核实）；关掉自动续费即失去忠诚价；超出 £5 账单上限的付费服务会被停；中国无漫游，不能当接码号用。
+risk: '小运营商（Kashcow Ltd，2014 年注册），Trustpilot 仅十来条评价、Ofcom 会员资格仍在申请，客服只有邮件与表单；关掉自动续费就失去忠诚价；超 £5 上限的付费服务会被停。'
 source: Chattr 官网 Freedom One 价格 FAQ 与条款（2026-11-24 核验：£15／第 6 次续费 £14／第 12 次 £13、滚动月付、免信用检查、eSIM 邮件二维码、漫游仅欧洲 Zone 1/2）+ 官网折扣码接口实测 BLACKCHATTR80 为首月 80% off + Awin 活动页 11/20–11/30（经 SwitchSquid、券站转述）+ 访客投稿邮件（2026-11-24 11:57）；2026-11-26 复核：SwitchSquid 与 SIM Only Finder 均仍列 BLACKCHATTR80、码期 11/20–11/30、首月 £3 后 £15；2026-11-27 复核：SwitchSquid 黑五专页仍列 BLACKCHATTR80、码期 11/20–11/30、首月 £3 后 £15；SIM Only Finder 同日仍挂同码（£15/mo 首月 £3）
 last_verified: '2026-11-28'
 verified: true
@@ -58,7 +58,7 @@ value_en: Save £12 (≈$15)
 highlight_en: 'Black Friday code BLACKCHATTR80: an unlimited 5G plan on O2 for £3 in month one, then £15 a month, £14 from the sixth renewal and £13 from the twelfth, monthly rolling with no contract and no credit check'
 regions_en: '[UK] UK use on the O2 network; roaming in Europe Zone 1/2 only'
 conditions_en: Aged 18 or over; open the account online and pay by card, with the first month charged at order and the next payment one month and three days later; BLACKCHATTR80 is first month only, one code per order and must be used by 30 November; the £14/£13 loyalty price needs auto-renewal left on and no missed payments; no roaming in mainland China; the eSIM needs a compatible phone and a QR-code install.
-risk_en: A small operator (Kashcow Ltd, registered 2014) with only a dozen or so Trustpilot reviews and its Ofcom dispute-resolution membership previously still pending, and support by email and form only with no phone line; checkout asks for an address and a card, and the site does not say whether a non-UK address or card is accepted (unconfirmed); turning off auto-renewal loses the loyalty price; paid services above the £5 bill limit are blocked; there is no China roaming, so it cannot be used to receive codes from the mainland.
+risk_en: 'A small operator (Kashcow Ltd, registered 2014) with about a dozen Trustpilot reviews, its Ofcom dispute-scheme membership still pending, and email or form support only; turning off auto-renew loses the loyalty price; paid services above the £5 bill cap are suspended.'
 body_en: 'A UK MVNO run by Kashcow Ltd with a single plan, Freedom One: unlimited UK data (4G/5G) plus unlimited UK calls and texts, rolling month to month with no contract and no credit check, delivered as an eSIM by default with a QR code emailed within an hour of ordering. Month one costs £15, the sixth renewal drops it to £14 and the twelfth to £13; Black Friday code BLACKCHATTR80 takes 80% off the first month, so you pay £3 and save £12, running 20 to 30 November. It runs on the O2 network, and Chattr''s own blog says customers keep O2 Priority. Roaming covers Europe Zone 1/2 only (including Switzerland and the Channel Islands) with a 25GB fair-use cap, and China is not on the list. Accounts carry a £5 bill limit by default, and hotspot use is allowed but not as a home broadband replacement.'
 steps_en:
 - Open chattr.co.uk/plans, choose Freedom One and press Get Your SIM

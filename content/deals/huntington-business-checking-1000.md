@@ -28,7 +28,7 @@ steps:
 - 官网开 Unlimited Plus Business Checking（$1,000档）或 Unlimited Business Checking（$400档）
 - 30天内从行外累计转入$20,000 新钱
 - 保持每日余额$20,000满60天，之后14天内查奖励入账
-risk: 2026-12-05 复核时官方页面已无法打开（404），视为已撤下归档；2026-12-13 再查，官网 business/checking 链接仍是 404、现行企业支票页也不再宣传 $1,000 开户奖。原页称截至 2027-02-11 只是汇总站口径，官方已无从核实（待核实）。暂无独立社区实测（仅银行促销汇总页口径，DP 待补）；需美国企业主体与上述州地址，$20,000要锁60天且须为行外新钱；Unlimited Plus月费$40，需$50,000关联余额豁免；奖励按利息报税；各州网点与服务覆盖不同，线上开户可能被要求到店验证。
+risk: '2026-12-05 复核官方页已 404，视为撤下；需美国企业主体与十州地址，$20,000 要锁 60 天且为行外新钱；Unlimited Plus 月费 $40，要 $50,000 余额才豁免。'
 source_url: https://www.hustlermoneyblog.com/huntington-bank-promotions/
 source: HustlerMoneyBlog 2026-11-25 更新的 Huntington 促销汇总（2026-11-30 实读：Unlimited Plus Business Checking $1,000，30天内新钱$20,000、保持每日余额60天、达标14天内入账、Expires 02/11/2027；Unlimited Business Checking $400；Availability CO/IL/IN/KY/MI/MN/OH/PA/WV/WI；ChexSystems 软查询、报1099-INT）
 last_verified: '2026-12-05'
@@ -39,7 +39,7 @@ value_en: $1,000 (Unlimited Plus) / $400 (Unlimited)
 highlight_en: New business customers who open Unlimited Plus Business Checking, deposit $20,000 of new money within 30 days and hold a $20,000 daily balance for 60 days get $1,000; Unlimited Business Checking carries a $400 tier; soft ChexSystems pull
 regions_en: '[US] CO, IL, IN, KY, MI, MN, OH, PA, WV, WI only'
 conditions_en: New business customers only, with no Huntington business checking account closed in the last six months; the ten states above; $20,000 deposited within 30 days and held 60 days; account must stay open; one such bonus per business per year.
-risk_en: On 2026-12-05 the official page returned 404, so the offer is treated as withdrawn and archived; on 2026-12-13 the business/checking link still 404s and the current business checking page no longer advertises the $1,000 bonus. The 2027-02-11 expiry is only the aggregator’s figure and cannot be checked against the bank any more (unverified). No independent community datapoint yet, only the aggregator page; a US business entity and address in one of the ten states are required, and $20,000 must be new money locked for 60 days; the $40 monthly fee needs $50,000 in relationship balances to waive; the bonus is taxable interest and branch verification may be requested.
+risk_en: 'A check on 2026-12-05 found the official page returning 404, so it counts as withdrawn; a US business entity and an address in the ten states are required, and the $20,000 must stay 60 days as outside money; Unlimited Plus costs $40 a month unless $50,000 sits in linked balances.'
 body_en: 'Huntington''s November business promotion pays $1,000 for opening Unlimited Plus Business Checking: deposit $20,000 of new money within 30 days (transfers from other Huntington accounts do not count), then hold a $20,000 daily balance for 60 days, with the bonus paid within 14 days of meeting the terms. Unlimited Business Checking has a separate $400 tier. Both carry $40 or $30-class monthly fees waivable with relationship balances, the bonus is reported on 1099-INT and the account must stay open. Online applications use a soft ChexSystems pull.'
 steps_en:
 - Confirm your business address is in one of the ten states

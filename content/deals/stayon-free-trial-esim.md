@@ -33,7 +33,7 @@ steps:
 - 手机上打开链接（电脑上就扫页面二维码），装 StayOn App
 - 用同一邮箱登录，点 Get free eSIM；App 会校验一次设备
 - 按提示安装 eSIM，出发前用 Wi-Fi 装好；落地首次连网才开始7天计时
-risk: 活动已下架，别再按旧帖去领：免费试用页现在跳转到 /en/esim 购买页，终页没有任何免费试用入口；官方没有公告下线日期，本条以本站最后一次核验的前一日（2026-12-07）作为截止日归档；原来的限制（20 国不含中国大陆、每日限量、一人一机一张、7 天从落地连网起算、删卡不可恢复）只作历史信息；现在想用只能买付费套餐，€2.99 起，价格与覆盖以购买页为准。
+risk: '活动已下架，别再按旧帖去领：免费试用页现在跳转到购买页，没有任何试用入口；官方没公告下线日期，以最后核验前一日（2026-12-07）归档；现在只能买 €2.99 起的付费套餐。'
 source_url: https://getstayon.com/en/esim
 source: StayOn 官方 free-trial 页与官方说明文（2026-12-01 实读：500MB/7天、土耳其1GB/7天、20个目的地逐国列出、新客、每人每机一张、每日配额、免卡免订阅、7天自首次连网、同卡可加买付费包€2.99起、纯流量无号码）；2026-12-08 复核：https://getstayon.com/en/free-trial 已跳转（curl 实测 HTTP 307）到 https://getstayon.com/en/esim，终页 200、全文 0 处「free」，免费试用已下架，官方未公告下线日期，故以核验前一日 2026-12-07 记作截止
 last_verified: '2026-12-08'
@@ -44,7 +44,7 @@ value_en: 500MB–1GB for 7 days (withdrawn)
 highlight_en: 'StayOn''s free trial has been withdrawn: it used to give new customers one free eSIM, 500MB for 7 days in each of 20 destinations and 1GB in Turkey, with no card and no subscription. Rechecked on 8 December 2026, the free-trial page now redirects to the ordinary purchase page and no longer mentions anything free, so this entry moves to the archive for reference; data now only comes from paid plans.'
 regions_en: '[Global] The trial covered 20 single destinations (Hong Kong, Macau, Japan, Korea, Singapore, Malaysia, Thailand, UK, US, Turkey and more), mainland China not included'
 conditions_en: 'The old trial was for new customers with no StayOn purchase (a regular email, temporary addresses refused), an eSIM-capable unlocked phone and the app, one per person and phone, a daily quota, data only with no number, and no mainland China. It has since been withdrawn: the free-trial entry now only redirects to the purchase page, so new customers can no longer claim it.'
-risk_en: 'Do not follow older posts: the free-trial page now redirects to the /en/esim purchase page and offers nothing free. StayOn never announced a shutdown date, so this entry uses the day before our last check, 7 December 2026, as its end date. The old limits, a 20-destination list without mainland China, a daily quota, one per person and phone, 7 days from the first connection on arrival and no restoring a deleted eSIM, are history only. What remains is the paid plan from €2.99, with prices and coverage on the purchase page.'
+risk_en: 'The offer is gone, so do not follow old posts: the trial page now redirects to the /en/esim shop with no trial entry; no closure date was announced, so it is archived as of the day before the last check (2026-12-07); the only route now is a paid plan from €2.99.'
 body_en: 'StayOn used to give customers with no paid purchase one free eSIM: 500MB for 7 days, or 1GB for 7 days in Turkey, data only with no number, no card and no subscription; it simply stopped, with nothing charged. Claiming meant picking a destination on the website, installing the app and signing in with the same email, with the 7 days starting at the first connection in the destination. As of 8 December 2026 the free-trial page redirects to the ordinary eSIM purchase page, the final page carries nothing free, and the trial is gone; paid plans from €2.99 can go onto the same eSIM.'
 steps_en:
 - (The pre-shutdown flow, kept for reference) Pick a destination on getstayon.com's free-trial page and enter an email to get the link

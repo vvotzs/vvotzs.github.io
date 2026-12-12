@@ -23,7 +23,7 @@ steps:
 - 查看账号是否出现年付折扣价（有人 5 折、有人只有 25%，也有人看不到入口）
 - 选择年付 Google AI Pro 或 AI Plus，在结账页确认首年金额
 - 不打算按原价续费的，在一年到期前取消，剩余周期权益照常保留
-risk: 本轮Google黑五口径混乱：老用户价提前一天结束、部分新用户先看到40%横幅几小时后又消失，最终只以自己账号结账页为准；$119.99不含税、按账单地址加税，跨区账号可能只看到当地价；首年结束自动按原价续费，忘取消就多付$80。2026-12-02 复核：官方页仅显示常规月付价，黑五年付折扣是定向投放、不少账号已看不到，以结账页为准。
+risk: '黑五口径混乱：老用户价提前结束、有人看到 40% 横幅几小时后又消失，最终以自己账号结账页为准；$119.99 不含税，按账单地址加税；首年结束自动按原价续费，忘取消就多付 $80。'
 source_url: https://one.google.com/ai
 source: Google One官方方案页（2026-11-29实读：新客年付6折、横幅 ENDS DECEMBER 4）+ UPGPTs 2026-11-28教程（新客段11/27–12/4、Pro $119.99/Plus $29.99/存储$15.49、旧段11/26结束）+ Yahoo Tech 2026-11-28（老用户5折11/26结束、新客40%横幅标12/4但不稳定）+ scriptbyai/whichaitopay 11/27核对 + 此前 Google Gemini 订阅负责人 Vikas Kansal 11/20 公告与 ecitizen.forum 11/21 讨论
 last_verified: '2026-12-02'
@@ -34,7 +34,7 @@ value_en: ≈$80 (US Pro annual $199.99 → $119.99)
 highlight_en: 'Accounts that have never paid for Google AI or Google One storage get 40% off annual plans from Nov 27 to Dec 4: US Pro $199.99 → $119.99, AI Plus $49.99 → $29.99, basic storage $19.99 → $15.49. The member-only 50% ($99.99) ended Nov 26 US time, and plans already bought keep their price'
 regions_en: '[Multi-region] Priced by account region and billing address (US Pro $119.99 a year); other regions show local currency'
 conditions_en: Only accounts that never subscribed to Google AI Plus/Pro and never bought Google One storage (cancelled accounts, Pixel free-Pro and student trials normally do not qualify); a US account with a matching billing address is needed to see $119.99; first year only, renewing at $199.99; Ultra excluded; no stacking with other Google One offers; bulk sign-ups on one payment method or device fall under fraud checks.
-risk_en: Google's rollout was messy — the member price ended a day early and some new users saw the 40% banner disappear within hours, so only your own checkout page decides; $119.99 excludes tax and varies by billing address; the plan renews at $199.99 after a year, so cancelling matters.
+risk_en: 'The offer was chaotic: the existing-user price ended a day early and some new users saw a 40% banner that vanished within hours, so only your own checkout decides; $119.99 excludes tax, added by billing address; after the first year it renews at list price, costing $80 more if you forget.'
 body_en: 'Google split its Black Friday offer in two. The early-access stage ran Nov 20–26 US time for accounts already paying for Google AI or Google One storage, up to 50% off, with US annual Pro at $99.99 instead of $199.99; it ended Nov 26 and existing purchases are unchanged. The new-customer stage runs Nov 27–Dec 4: accounts that never subscribed to Google AI Plus/Pro and never bought Google One storage get 40% off annual plans — US Pro $119.99 for the first year (about $10 a month), AI Plus $29.99 and basic storage $15.49, renewing at $199.99 / $49.99 / $19.99. Ultra ($99.99 a month) is excluded. The $119.99 price only shows for US accounts and often only at checkout; the banner says ENDS DECEMBER 4. Older accounts that simply cancelled usually do not count as new.'
 steps_en:
 - Sign in at one.google.com/ai with a Google account that never paid for AI or One storage

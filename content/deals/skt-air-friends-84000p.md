@@ -42,7 +42,7 @@ steps:
 - 在 App 内选套餐并完成开通：新号选010新入网，或取MNP预约号后选择携号转入
 - 开通次月15日起在 App 内查积分到账，每月7,000P
 - 在 App 内申请积分抵扣月租，或用积分商城
-risk: 积分分12个月发放，每月发放时号码须正常在用，中途解约或转网余下不再发；活动可能提前结束，官方未标具体截止时刻；一人只能用一个好友代码且不能更换；与其他开通促销不叠加；积分不能提现，只能抵月租或在积分商城使用。；官网当前把被推荐人每月积分金额写成「추후 진행 예정」，84,000P 仅见合作博主口径，实际到账金额可能变动
+risk: '积分分 12 个月发放，每次发放时号码须在用，中途解约或转网余下不再发；一人只能用一个好友代码且不能更换；官网把每月积分写成「추후 진행 예정」，84,000P 仅见博主口径。'
 source_url: https://friends.sktair.com/
 source: SKT air 官方에어 프렌즈页（2026-11-26 实读：被推荐人 air 积分连续12个月每月发放、推荐人每条线路2万韩元现金）+ 合作博主 2026-11 更新（84,000P＝7,000×12、11/1–11/30、须 air App 开通、代码开通前登记）；2026-11-28 复核：friends.sktair.com 只剩「推荐人每条线路 2 万韩元现金」与「被推荐人 air 积分连续 12 个月每月发放」，每月点数金额在官网写作「추후 진행 예정」（后续公布），84,000P 与 11/1–11/30 目前只有合作博主口径
 last_verified: '2026-11-28'
@@ -53,7 +53,7 @@ value_en: 84,000 air points (about $58, paid over 12 months)
 highlight_en: Register a friend's code in the air app first, then activate a new 010 line or port in from another carrier, and 7,000 air points land monthly from the 15th of the following month for 12 months — 84,000 points that pay your bill
 regions_en: '[Korea] Korean residents with local ID (19+); a new 010 number or a port-in from KT/LG U+/MVNOs'
 conditions_en: Korean residents 19+ activating with local ID; must be a new 010 line or a port-in from KT/LG U+/an MVNO; activation must happen inside the air app; the friend code has to be registered before activation, one per person and not changeable; it does not stack with other activation promos; the line must stay active when each monthly grant is paid.
-risk_en: Points are paid monthly for 12 months and only while the line is active, so cancelling or porting out stops the rest; the campaign can end early and has no stated closing hour; a person can only register one friend code and cannot switch; it does not stack with other activation promos; points are not cash and cannot be withdrawn.
+risk_en: 'The points arrive over 12 months, each payment requiring the line to be active, so cancelling or porting stops the rest; one friend code per person and it cannot be changed; the site now writes the monthly amount as to be announced, so the 84,000 figure comes from bloggers and may change.'
 body_en: 'SKT air''s friend-code (Air Friends) campaign: the new customer enters the referrer''s code in the air app''s promotion-code menu and activates the line entirely inside the air app (a new 010 number or a port-in from KT/LG U+/an MVNO), then gets 7,000 air points a month for 12 months from the 15th of the month after activation — 84,000 in total, about $58. Points pay the monthly bill (up to 100% on air X, 50% on other plans under the rules stated to 2026-12-31) or can be spent in the points shop; the referrer gets KRW 20,000 cash per line. The November window runs 11/1–11/30 with no stated closing hour and may end early.'
 steps_en:
 - Install the SKT air app and sign up

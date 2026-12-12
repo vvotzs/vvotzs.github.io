@@ -26,7 +26,7 @@ steps:
 - 教育优惠就先从 Apple 页脚 Shop for University 进店，再选商品
 - 正常下单付款（可用 Apple 礼品卡，礼品卡本身不返现）
 - 2–7 天后回来确认返现是否跟踪到，凑够门槛再提现
-risk: 返现靠浏览器跟踪，开广告拦截、VPN 或用 Brave 可能跟丢，跟丢申诉不保证成功；排除清单很长（iPhone 18 Pro系列、iPad Mini、iMac、Apple TV 4K、礼品卡、AppleCare+ 等都不返）；按不含 GST 计算，实际低于10%；退货或改单整单作废；封顶A$200，买低价配件意义不大；仅澳区地址与账户可用。
+risk: '返现靠浏览器跟踪，开广告拦截、VPN 或用 Brave 可能跟丢；排除清单很长（iPhone 18 Pro、iPad Mini、iMac、Apple TV 4K、礼品卡等都不返）；退货或改单整单作废。'
 source_url: https://www.ozbargain.com.au/node/985773
 source: TopCashback AU Apple 商家页（2026-11-26 实读：10%、$200 cashback per member、Upsized 倒计时、不含GST与排除清单）+ OzBargain 2026-11-27 00:11 首发帖与评论区（与黑五送礼卡叠加、教育商店路径、MacBook Pro 14"、iPhone 18 Pro、iPad Mini 等型号不返）+ ozperks 对比页（同日 ShopBack 7%、平日2%）
 last_verified: '2026-11-26'
@@ -37,7 +37,7 @@ value_en: 10% back (capped at A$200 per member)
 highlight_en: Click through TopCashback AU into the Apple Online or Education Store and cashback goes from the usual 2% to 10%, capped at A$200 per member; it stacks with Apple's Black Friday gift card offer, and the Education Store needs the Shop for University link in Apple's footer
 regions_en: '[AU] Apple''s Australian online store only; needs an Australian account and delivery address'
 conditions_en: Must click through from TopCashback AU with an empty basket; Apple's online store only (in-app purchases do not count); a partial return, exchange or change voids the whole order; no coupon codes not published by TopCashback; resale, bulk buying or exceeding lifetime unit limits voids cashback; capped at A$200 per member.
-risk_en: Cashback depends on browser tracking, so ad blockers, VPNs or Brave can break it and missing claims are not guaranteed; the exclusion list is long (iPhone 18 Pro and Pro Max, iPad Mini, iMac, Apple TV 4K, gift cards, AppleCare+ and more earn nothing); GST is excluded so the real rate is under 10%; returns or changes void the whole order; the A$200 cap makes small accessory orders pointless; Australian address and account required.
+risk_en: 'Cashback rides on browser tracking, so ad blockers, VPNs or Brave can lose it and appeals may fail; the exclusion list is long (iPhone 18 Pro, iPad Mini, iMac, Apple TV 4K, gift cards, AppleCare+ and more earn nothing); it is calculated before GST, and a return or change voids the order.'
 body_en: TopCashback AU's Apple rate went from the usual 2% to 10% today, capped at A$200 per member, with an Upsized countdown on the page; OzBargain says it is the same 24-hour Black Friday window as last year. Both the online store and the Education Store qualify, and the Education Store needs you to click out from TopCashback first and then enter through Shop for University in Apple's footer. Cashback is calculated excluding GST, tracks within 2-7 days and only becomes payable once Apple confirms shipping.
 steps_en:
 - Sign in to TopCashback AU, search Apple and click Get Cashback to reach the Australian Apple Store

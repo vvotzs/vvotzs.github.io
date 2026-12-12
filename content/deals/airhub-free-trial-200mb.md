@@ -47,7 +47,7 @@ steps:
 - 填入邮箱并提交，等系统发送 eSIM 二维码
 - 用手机相机扫描二维码，按系统提示新增 eSIM
 - 把移动数据切到这张 eSIM 并开启数据漫游，联网即开始计时
-risk: 【已归档】2026-11-28 编辑决定下架，本条只留查档，别再按下面的步骤去领；官方页当日复核仍挂着免费试用，所以这不是官方结束日。历史风险仍在：200MB 只够测试与短时应急，重度使用半天就完；官方未写活动截止与每人限领次数，随时可能收紧；不含号码，收不了验证短信；覆盖国家多为热门目的地，冷门地区要进 App 确认。
+risk: '【已归档】2026-11-28 编辑下架，官方页仍挂着免费试用，这不是官方结束日；200MB 只够测试，冷门地区要进 App 确认；不含号码，收不了验证短信。'
 source: 2026-11-28 编辑决定归档（官方页 2026-11-28 复核仍挂该免费试用，非官方结束；end 记为下架前最后有效日 2026-11-27）+ Airhub 官方免费试用说明（2026-10-26 更新：200MB／3天、101+国家、仅需邮箱取二维码、无需信用卡）
 last_verified: '2026-11-28'
 verified: true
@@ -57,7 +57,7 @@ value_en: 200MB / 3 days (about $2)
 highlight_en: 'Enter an email on the official trial page and get an eSIM QR code: 200MB for 3 days across 101+ countries, no credit card and no account'
 regions_en: '[Global] 101+ countries and regions; the claim page lists the exact coverage'
 conditions_en: An eSIM-capable, carrier-unlocked phone and a working email; the trial ends when 200MB is used or 3 days pass, whichever comes first; claims per person are not published - check the claim page.
-risk_en: 'Archived: withdrawn from the live list on 2026-11-28 by the site owner. The official page still showed this free trial when checked that day, so this is not an official end date. Previous caveats still apply: 200MB only covers testing and a short emergency - heavy use can finish it in half a day; no end date or per-person claim limit is published and both can tighten at any time; no number means no SMS codes; popular destinations are covered but check the app for obscure ones.'
+risk_en: '[Archived] Delisted by the editors on 28 November 2026, though the official page still offers the trial, so this is not an official end date; 200MB is enough for testing only and obscure destinations need checking in the app; there is no number, so verification texts cannot be received.'
 body_en: 'Airhub''s free trial: enter an email address on the official free-trial page and you get an eSIM QR code that installs in minutes, giving 200MB of data for 3 days across 101+ countries and regions. Airhub says it is data only with no number, so it suits maps, ride-hailing and messages on arrival, and it is a cheap way to check your phone accepts eSIM. The page asks for no card. When the 200MB or the 3 days run out, top up a paid plan in the Airhub app; the trial does not auto-renew. The page does not say how many times one person can claim - check the terms shown when you claim.'
 steps_en:
 - Open Airhub's official free eSIM trial page

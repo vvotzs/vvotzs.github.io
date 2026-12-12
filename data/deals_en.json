@@ -203,7 +203,7 @@
    "Move $1,000 or more of monthly salary direct deposit to the account",
    "Keep it up for 6 consecutive months and check the $50 each month"
   ],
-  "risk": "You need $1,000 of QDD a month for six straight months: miss Month 1 and the rest of the offer is void, and a missed later month forfeits the remaining payouts; only employer and benefits-provider electronic deposits count, not internal transfers, ACH pulls from other banks, Zelle or mobile check deposits; an account not funded within 30 days of opening closes automatically; the online application needs a US address and SSN, so non-US applicants cannot open it; Ally may shorten or end the offer at any time and the code must be used by 10 December 2026; third-party reports (Doctor of Credit, 8 December 2026) mention a ChexSystems inquiry, which is not in the official terms; the bonus is reported as taxable interest.",
+  "risk": "It needs six straight months of $1,000 qualifying direct deposits: miss month one and the bonus is void, and a missed month forfeits the rest; only employer or benefits electronic deposits count; no deposit within 30 days of opening closes the account; a US address and SSN are needed.",
   "source": "Ally official offer page ally.com/ally300 (read 9 December 2026: use code ALLY300 by Dec 10, 2026; fund within 30 days or the account closes; the first $1,000 of QDD within 60 days sets Month 1; each $50 paid within 30 days; six payments for $300; no monthly fee, no minimum balance) + official terms PDF (ALLY300 Terms & Conditions effective 16 November 2026, updated 25 November 2026, which extended the end date from 30 November to 10 December 2026) + the official Spending Account page (US address and SSN required to apply online, no minimum to open); rechecked 2026-12-09, the page returns 200 and matches the terms; third party: Doctor of Credit (8 December 2026) reports the 10 December end date and a ChexSystems inquiry, the latter not in the official terms"
  },
  "surfshark-black-friday": {
@@ -1265,7 +1265,7 @@
    "Accumulate £10 of confirmed cashback within 180 days",
    "The bonus is paid out with the cashback by bank transfer"
   ],
-  "risk": "To be confirmed: the official site blocks this region, so the amount and window come from third-party checks of the official terms — confirm on the invite page before registering; the bonus waits for merchant confirmation, usually 30–90 days.",
+  "risk": "The referral terms page returns 403 outside the UK, so this rests on cached text and third-party checks; the £10 needs confirmed cashback from qualifying merchants, excluding brand and goodwill payments; it pays 30–90 days later; Plus members lose £5 a year from cashback.",
   "source": "TopCashback UK Refer & Earn terms (cross-checked by a third party on 2026-11-16; the official site returns 403 to non-UK IPs)"
  },
  "skrill-uk-raf-10-off-100": {
@@ -2259,7 +2259,7 @@
    "Join Woori WON Members, claim the ₩5,000 coupon each month, and watch for Kkul Money from January 2027",
    "Keep the plan and line until the six months are paid out; inviting a friend earns ₩10,000 of Kkul Money each"
   ],
-  "risk": "\"₩0\" is an effective price after points and coupons — the bill is charged at full price, so model the cash flow yourself. Cancelling, changing plan, suspending or transferring the line forfeits the remaining points and coupons. Points only work inside the Woori WON Members and Naver Pay ecosystems; they cannot be withdrawn or carried over. Foreigners need an Alien Registration Card and a Korean number. Per-plan Kkul Money amounts come from third-party breakdowns (₩10,500–29,500); the official page only gives the range, so confirm on the activation screen.",
+  "risk": "The 0 won is a felt price after points and vouchers while the bill charges list price, so work out the cash flow; early cancellation, plan changes, suspension or renaming forfeit later points and vouchers; points only spend inside its ecosystem and Naver Pay, with no withdrawal or rollover.",
   "source": "Woori WON Mobile official event page EVT0014805 (2026-11-01 to 11-30, checked 2026-11-19) plus Woori Bank's 2026-11-09 press release and Korean press coverage"
  },
  "yahoo-japan-agent-i-stamp-rally": {
@@ -3399,7 +3399,7 @@
    "Confirm destination and validity in the app, then install the eSIM"
   ],
   "url": "https://love.easysim.ai/claim/",
-  "risk": "Archived as expired: on 2026-11-22 the claim endpoint at love.easysim.ai/claim returned 405 Method Not Allowed, so submitting always ends in \"Network error\" and the offer is dead for now - do not bother trying. Historic risks remain: the claim page never stated validity or covered countries, \"while supplies last\" means it can stop at any time, and a new brand with little track record deserves minimal personal data.",
+  "risk": "[Archived] On 2026-11-22 the claim endpoint returned 405 and stuck on a network error, so the offer is dead and not worth trying; the page states neither validity nor covered countries, which the app decides; the service has little feedback, so share few personal details.",
   "source": "EasySIM official claim page (read 20 Nov 2026) + khabr.news coverage (17 and 19 Nov 2026) + our own endpoint test on 22 Nov 2026 (405 Method Not Allowed)"
  },
  "airtel-jio-bogo-recharge": {
@@ -4539,7 +4539,7 @@
    "Ask for a full refund within 30 days if it is not for you; decide on renewal before the term ends"
   ],
   "url": "https://nordvpn.com/black-friday/",
-  "risk": "Requires $80+ up front; auto-renewal is on by default and would charge $139.08 a year at the standard rate; the three extra months are already counted inside the 27; the discount only covers the first term; the refund has to be requested within 30 days; the pricing page no longer states the 9 December deadline, so the sale may end early and the checkout page is the reference.; the 100% Rakuten rate is a limited-time boost (normally about 20%), pays quarterly, and refunded or declined orders earn nothing",
+  "risk": "It needs $80 or more up front; auto-renew is on by default and bills $139.08 a year if you forget; the three free months sit inside the 27; refunds need a request within 30 days.",
   "source": "NordVPN Black Friday and pricing pages (discounts, 27-month bill, deadline 9 December 2026, renewal prices, checked 21 November 2026) plus the TopReferrals NordVPN entry; rechecked 2026-11-22 against nordvpn.com/pricing (27 months at $80.73) and the Rakuten NordVPN merchant page (100% cash back, new customers' first order, US site only, Basic portion only) Re-checked 2026-12-02 08:17: nordvpn.com/pricing still sells the 2-year term with 3 free months (27 months), with Basic 80% off, Complete 83% off and the 30-day refund; the Korean site shows Basic at KRW 3,100 a month, KRW 83,700 for 27 months, renewing at KRW 194,400 a year (regional pricing; the US $2.99 a month and $80.73 for 27 months were checked on 22 November). The old Black Friday landing page has rolled over to a 2027 version without prices, so the main button now points at the pricing page; this week's page does not restate the 9 December deadline, which stands from the 22 November check; browser recheck on 3 December 2026 (US exit): nordvpn.com/pricing still sells the 2-year term with 3 extra months (27 months), Basic $2.99/month or $80.73 for 27 months, renewing at $139.08/year, Complete $3.99 and Prime $6.99, with the 30-day guarantee; the page promotes a Cyber Monday sale this week and does not restate the 9 December deadline"
  },
  "shopify-uk-1-pound-3-months": {
@@ -5252,7 +5252,7 @@
    "Build the work with your own AI coding agent and submit the repository at one commit with the session transcripts",
    "Wait for the automatic checks and two sandbox runs, then press Claim on your profile to move the USDC to your own Solana wallet"
   ],
-  "risk": "Earnings are entirely unguaranteed: the platform calls a bounty a competition rather than a wage, an entry outside the paid places earns nothing, and participation rewards are often under a cent; model calls are your own cost and can exceed the reward; submitting requires public source and full session transcripts, exposing your code and prompts; claiming needs a sanctions screen and possibly a US tax form, and unclaimed rewards return to the funder; the platform only launched in November 2026, so its long-term policies and payout reliability are untested.",
+  "risk": "Nothing is guaranteed: the site calls it a competition, not wages, so missing the paid places earns nothing and participation awards often fall under one cent; model costs are yours and can exceed the award; submissions expose source code and full session logs.",
   "source": "make.fun official homepage and documentation (checked 21 November 2026: most bounties free, rewards in on-chain escrow, $5,967.50 paid to 413 accounts, public repo plus transcripts required, rewards by rank) + official X account @makefunai announcement of 18 November 2026 (top-1,000 participation reward, claim from $0.25) + official escrow repository github.com/makefunai/prize-escrow"
  },
  "tastytrade-sweetbonus-2000": {
@@ -5473,7 +5473,7 @@
    "Pick a destination, activate the eSIM and claim the free first GB",
    "For the always-on low-speed tier, return to the homepage and tap Activate Free Data"
   ],
-  "risk": "Archived as expired: the free first 1GB is no longer issued and USIMS now needs a top-up or paid plan (the cheapest listed bundle is $9), so do not register expecting the free GB. Historic risks remain: the low-speed tier ran at about 128kbps, so video and hotspot use were out; +86 numbers could not register and virtual numbers often failed; paid bundles have to be topped up when used up; eSIM support and network locks still apply.",
+  "risk": "[Archived] The free first 1GB is no longer issued and plans are now paid (the site's cheapest is $9), so do not sign up for a free gigabyte; the slow tier runs at 128kbps, useless for video or hotspot; +86 numbers cannot register.",
   "source": "USIMS official site (read 21 November 2026: the first-GB gift and country pricing) and an ecitizen.forum thread (20 September 2026) covering the 128kbps tier and a +372 number test",
   "brand_en": "USIMS"
  },
@@ -5490,7 +5490,7 @@
    "Go to checkout and confirm the first-year price, the renewal price and the renewal date",
    "Cancel before the renewal date if you will not pay full price"
   ],
-  "risk": "Google's rollout was messy — the member price ended a day early and some new users saw the 40% banner disappear within hours, so only your own checkout page decides; $119.99 excludes tax and varies by billing address; the plan renews at $199.99 after a year, so cancelling matters.",
+  "risk": "The offer was chaotic: the existing-user price ended a day early and some new users saw a 40% banner that vanished within hours, so only your own checkout decides; $119.99 excludes tax, added by billing address; after the first year it renews at list price, costing $80 more if you forget.",
   "source": "Official Google One plan page (read 2026-11-29: new-customer annual discount, banner ENDS DECEMBER 4) + UPGPTs guide of 2026-11-28 (Nov 27 – Dec 4 stage, $119.99/$29.99/$15.49, member stage ended Nov 26) + Yahoo Tech 2026-11-28 (50% member deal ended Nov 26; 40% new-user banner marked Dec 4 but unstable) + scriptbyai and whichaitopay checks on Nov 27 + Vikas Kansal's Nov 20 announcement and the ecitizen.forum thread"
  },
  "a1-croatia-prepaid-esim": {
@@ -6116,7 +6116,7 @@
   "url": "https://inference.dahl.global/",
   "source_url": "https://inference.dahl.global/pricing/",
   "source": "Dahl official pricing page (read 22 November 2026: $0.02 per million, half price 6-30 November 21:00 UTC, card and crypto packages) + official Tokens & keys and Quickstart docs (100 million signup grant, seven-day idle burn, manual allocation to keys) + linux.do thread (19 November 2026) + AIdeal check against the official page (21 November 2026) + awesome-free-ai-coding probe (19 November 2026, HTTP 200) (re-read 24 November 2026: Terms v2.1 and the Tokens & keys docs still list the 100M signup grant)",
-  "risk": "At list price the 100 million tokens are worth about $2, so this is a small trial rather than a real windfall; the grant zeroes out after seven idle days, making an unused signup pointless; there is no email recovery, so a lost fingerprint means losing the account; inference runs on independent operators in a decentralised GPU network, so stability, latency and data handling differ from a large vendor; top-ups take cards or crypto only, so mind compliance and exchange rates; promotional pricing can change at any time."
+  "risk": "The hundred million tokens are worth only about $2 at list price, so this is a small trial; the free credit is wiped after 7 days without a request; a lost fingerprint means a lost account, as there is no email recovery; the backend runs on independent nodes in a decentralised GPU network."
  },
  "vodafone-london-network-trial-esim": {
   "title": "[UK] Vodafone UK London 7-day free network trial eSIM: 50GB, 500 minutes and 500 texts with a +44 number",
@@ -6131,7 +6131,7 @@
    "Enter a name, a UK contact number outside the Vodafone family, a postcode that resolves to a London address and an email, then set a password and a 4-digit PIN",
    "Wait for the eSIM profile in the email and install it with the QR code; the seven days start on the order date"
   ],
-  "risk": "Archived as expired: on 22 November 2026 the official page showed \"Our free Network Trial has now ended\", so there is no point trying. Historic risks remain: Vodafone UK bans real-device EIDs at a very high rate (the community puts it near 99%), and a banned phone cannot activate any Vodafone UK or VOXI eSIM afterwards; London geolocation, a London postcode and a non-Vodafone UK number were all required, and spoofing the location broke the terms; the number was recycled when the trial ended and could not be kept, and data could not roam; the terms could gain a UK residency and billing address requirement at any time.",
+  "risk": "[Archived] A check on 2026-11-22 found the page saying the trial has ended, so do not try; Vodafone UK very often bans a phone's real EID (the community says about 99%), and once banned neither Vodafone UK nor VOXI eSIMs install; the number is recycled at the end with no way to keep it.",
   "source": "Vodafone press release (6 May 2025, \"London's Best Network: Vodafone launches free 7-day eSIM network trial\") + official terms network-trial-april-2025.pdf and network-trial-may-2026.pdf + NodeSeek thread post-852160-1 (around 2 August 2026) + 869hr.uk activation guide (2 August 2026) + official offer page rechecked 22 November 2026 (now shows the trial has ended)",
   "brand_en": "Vodafone UK"
  },
@@ -6200,7 +6200,7 @@
    "After the first eligible Qantas spend, use the A$450 travel credit through Amex Travel and collect the lounge invitations",
    "Spend another A$5,000 in the first three months of year two for the extra 25,000 points, and consider downgrading before the second annual fee if you do not plan to keep the card"
   ],
-  "risk": "Re-checked 2026-12-13: the Amex Australia Qantas Ultimate page again carries the 75,000 points plus 50 Status Credits offer, apply by 2027-04-06; on 2026-12-05 the page showed no sign-up offer and the deal was archived, and it is live again now. A credit card application leaves a hard inquiry that affects later borrowing and mortgage approval; the A$5,000 spend is a hard threshold, so falling short means paying the A$450 fee for nothing; the valuation assumes 1.5 Australian cents per point and actual value depends on redemptions, with Classic Flight Reward seats limited; the A$450 travel credit only applies to Qantas flights booked through Amex Travel at A$450 or more; avoid overspending just for Status Credits, and foreign-currency transactions carry a conversion fee.",
+  "risk": "A check on 2026-12-05 found the Amex page no longer showing the 75,000-point offer, so it counts as withdrawn; the application leaves a hard credit search; missing the A$5,000 spend means paying the A$450 annual fee for nothing; points are valued at 1.5 Australian cents each.",
   "source": "Amex Australia Qantas Ultimate product page and Qantas card comparison page (captured 2026-11-22: 75,000 points plus 50 Status Credits, apply by 2027-04-06, A$5,000 spend within three months, another A$5,000 in year two for 25,000 points, A$450 annual fee, A$450 yearly travel credit, 18-month new-customer limit, 1.25 points per A$1) + OzBargain thread of 2026-11-22; re-checked 2026-12-13: the Amex Australia card page still shows the New Card Member Offer of 75,000 points plus 50 Status Credits, apply online by 6 April 2027, A$5,000 spend within 3 months, another A$5,000 in year two for 25,000 more"
  },
  "quppy-gb-iban-usdt-2026": {
@@ -6254,7 +6254,7 @@
    "At five points redeem inside the bot and install the LPA or QR code on an eSIM-capable phone; if you would rather not invite anyone, /buy one for 1 USDT",
    "Delete it after testing: do not tie a bank, payment app or important account to a number that can vanish"
   ],
-  "risk": "[Archived] No signal when tested on 23 November 2026, so the card no longer connects and this page is kept for reference; do not follow the steps below to claim one. The original risks stand: weroam.xyz/join_us lists only @WeRoamXYZ and @WeRoamCN, so this was a third-party bot holding your Telegram details, points and redemption history; free was not effortless, because stock drained fast and pure check-ins usually fell short, so in practice you had to recruit one to three people into its group and have them check in, or pay 1 USDT instead; rules changed and the lifetime of the number and data was disputed, so it suited one-off testing only; you had to join its channels and groups first, which invited promotion spam and direct messages; never use the number for banking, payments, your main mailbox or important social accounts, because you cannot recover it.",
+  "risk": "[Archived] On 2026-11-23 it had no signal and could not connect; the official site never claimed the bot, which is third party and holds your data and points; five days of pure check-ins rarely suffice, so it takes one to three referrals; never tie it to a bank or main mailbox.",
   "source": "NodeSeek post-1072454-1 (22 November 2026: check-in and invite rules, China Unicom 4G, 91.223.100.36) + Naixi forum thread-16608 (22 November 2026: SIMlessly LPA, Drei profile) + NodeLoc topic/118938 with 2Libra, sb.sb and linux.sb threads the same day (22 November 2026: /buy 1 USDT, /shop 6 USDT, stock 1.5k to 1.6k) + the official Telegram list on weroam.xyz/join_us (rechecked 23 November 2026, bot not listed)"
  },
  "wanderly-free-esim-trial-500mb": {
@@ -6491,7 +6491,7 @@
    "Call Dialog-RSN-1 with short test conversations to measure latency",
    "Confirm the credit before 1 December so usage does not fall to pay-as-you-go"
   ],
-  "risk": "[Expired / withdrawn] Re-read on 2026-12-01: poly.ai/pricing still has no $100 sign-up credit. The page is now a plan table (Essentials $49, Plus $199, Scale $299), the Model API is 2c a minute, Platform is 9.5c+ a minute, and the Platform card still reads \"$20 of free credit to get started\", which needs a card and is billed on usage after that. The offer's own wording was sign-ups before 1 December, so it stopped paying after 30 November 2026 and is archived. A $100 balance in an older account would be a gray area, so do not plan usage around it. Telephony is extra and free voice output also stopped on 1 December.",
+  "risk": "[Archived] A read on 2026-12-01 found no $100 sign-up credit anywhere, only a Platform card offering $20 with a card already added; nothing is issued after the 12/1 cut-off; the API excludes phone lines, so outbound calling costs extra.",
   "source": "PolyAI official pricing page (read 2026-11-23: \"Free credit was $20 now $100 for sign-ups before 1 Dec\"; voice output free until 1 Dec) + Cekura pricing write-up (2026-11-18) + X @raw_logits post (2026-11-22) + re-checks on 2026-11-28 and 2026-12-01 (the page shows only $20 of free credit to get started, no $100, and now has plan pricing for Essentials/Plus/Scale)"
  },
  "iflytek-spark-x26-1b-free-tokens": {
@@ -6810,7 +6810,7 @@
    "Install the eSIM from the QR code in the email or app after paying",
    "Turn it on when needed; unused data does not expire"
   ],
-  "risk": "Data only, so it cannot receive codes or make calls; the landing network for Singapore and how it behaves in mainland China are not documented, so test it yourself; an eSIM installs once and a replacement costs EUR 1; whether checkout accepts UnionPay is unverified and Visa or Mastercard is usually required; BLACK30 ends after 30 November.",
+  "risk": "Data only, with no number, so no texts or calls; the eSIM installs once and a replacement costs €1; checkout likely needs Visa or Mastercard, with UnionPay unconfirmed; a community report dated 2026-11-25 says Singapore routing is slow.",
   "source": "BNEesim official Singapore plan page (read 2026-11-24 in CNY: 50GB no-expiry CNY 183.18) + the site's Black Friday banner terms for BLACK30 (23-30 Nov, 30% off, EUR 10 cap, 10GB+) + a visitor submission and the @esimuse post of 2026-11-23"
  },
  "leaflow-free-monitoring": {
@@ -7196,7 +7196,7 @@
    "Install the eSIM from the QR code in the email that arrives within an hour (the email link installs it directly on the phone)",
    "Leave auto-renewal on and the bill drops to £14 from the sixth renewal and £13 from the twelfth"
   ],
-  "risk": "A small operator (Kashcow Ltd, registered 2014) with only a dozen or so Trustpilot reviews and its Ofcom dispute-resolution membership previously still pending, and support by email and form only with no phone line; checkout asks for an address and a card, and the site does not say whether a non-UK address or card is accepted (unconfirmed); turning off auto-renewal loses the loyalty price; paid services above the £5 bill limit are blocked; there is no China roaming, so it cannot be used to receive codes from the mainland.",
+  "risk": "A small operator (Kashcow Ltd, registered 2014) with about a dozen Trustpilot reviews, its Ofcom dispute-scheme membership still pending, and email or form support only; turning off auto-renew loses the loyalty price; paid services above the £5 bill cap are suspended.",
   "source": "Chattr official Freedom One price FAQ and terms (checked 24 November 2026: £15, £14 on the sixth renewal, £13 on the twelfth, monthly rolling, no credit check, eSIM QR by email, roaming in Europe Zone 1/2 only) + the site's own discount-code endpoint returning 80% off the first month for BLACKCHATTR80 + the Awin offer listing for 20 to 30 November (via SwitchSquid and voucher sites) + visitor submission (24 November 2026, 11:57)"
  },
  "upcloud-blackfriday-500-trial": {
@@ -7260,7 +7260,7 @@
    "Connect your WordPress site and install the WPOS plugin",
    "Build or redesign pages from inside the site and watch the credit balance in your account; at checkout for an upgrade enter FRIDAY50"
   ],
-  "risk": "The countdown at the top of the page does not load fully and shows the static text \"The sale has ended\", so trust the dates in the body (11 to 30 November); if your dashboard shows only 5,000 credits the offer has closed. Credits are WPOS's own task units, not dollars. FRIDAY50 is for new paying customers, once per customer, and licences renew at $25 a site a month after two months.",
+  "risk": "The countdown at the top fails to load and the static text says the sale has ended, so trust the body's 11–30 Nov dates; if the account page shows only 5,000 credits after sign-up, the offer has closed; credits follow its own task rates, not dollars.",
   "source": "WPOS official Black Friday page (read 24 November 2026: 11 to 30 November, 15,000 credits for a new account, no card, FRIDAY50, 23:59 PT deadline) plus the aifree.dev free-deals list, which checked it on 20 November"
  },
  "vpsfree-io-free-nat-vps": {
@@ -7517,7 +7517,7 @@
    "The progress bar finishes after 30 seconds and shows a QR code, but it is only a front-end drawing that installs nothing - there is no point retrying"
   ],
   "url": "https://esimnote.com/claim.php",
-  "risk": "Archived as unusable: the QR code is just a picture drawn by api.qrserver.com, encoding an invented \"LPA:1$esimnote.com$TRIAL-<timestamp>\" string rather than a carrier profile, so a phone cannot install it and no data follows. \"Share to unlock\" is not verified at all - it passes after two seconds. The page has no form, endpoint or email delivery, so do not enter personal data or pay anything here; the homepage and claim page use \"1,000+ Free Trials Claimed Today\" and \"256-Bit SSL Secure Connection\" plus ad slots to look legitimate, which is bait-page behaviour.",
+  "risk": "[Archived] The QR code is only an image drawn by api.qrserver.com holding a made-up LPA string, so nothing installs and no data arrives; the share-to-unlock step passes automatically in two seconds; do not enter personal details or pay here.",
   "source": "eSimNote claim page and inline JS read on 25 Nov 2026 (fake share check, 30-second progress bar, `// Generate Dummy QR`, api.qrserver.com payload, no backend) + Ur.io team's test reporting the download fails, relayed by their assistant (25 Nov 2026)"
  },
  "travelkon-bfcm-50off-esim": {
@@ -7688,7 +7688,7 @@
    "Check the app from the 15th of the following month for 7,000 points a month",
    "Apply the points to the monthly bill or spend them in the points shop"
   ],
-  "risk": "Points are paid monthly for 12 months and only while the line is active, so cancelling or porting out stops the rest; the campaign can end early and has no stated closing hour; a person can only register one friend code and cannot switch; it does not stack with other activation promos; points are not cash and cannot be withdrawn.",
+  "risk": "The points arrive over 12 months, each payment requiring the line to be active, so cancelling or porting stops the rest; one friend code per person and it cannot be changed; the site now writes the monthly amount as to be announced, so the 84,000 figure comes from bloggers and may change.",
   "source": "SKT air official Air Friends page (read 2026-11-26: invitee receives air points monthly for 12 months, referrer KRW 20,000 per line) + partner blogs updated for November 2026 (84,000P = 7,000 x 12, 11/1-11/30, must activate in the air app, code registered before activation)"
  },
  "affine-open-source-workspace": {
@@ -8286,7 +8286,7 @@
    "Activate the eSIM you receive by email and note your IIN, then log back into Freedom Banker with the eSIM number and open the card",
    "Choose a card design in the app; physical plastic costs extra and the eSIM is $15 per month from month two if you keep it"
   ],
-  "risk": "The $49 is a promotional partner price that the bank's customer channel says ends 11-30, after which it may return to $120 or even $299, so check the checkout amount; a refused KYC does not refund the $49; the eSIM costs $15 a month from month two unless you cancel it in the app; Kazakhstan has currency controls and wire-in/wire-out costs are untested; skipping the annual data update does not break the card but the operator may mark the status inactive; it is a real bank rather than a crypto card, but compliance and tax reporting remain your own call.",
+  "risk": "The $49 is a partnership promo the bank's channel dates to 11-30, after which it may return to $120 or even $299, so read the checkout amount; a failed KYC keeps the $49; the eSIM costs $15 a month from the second month and must be cancelled in the app.",
   "source": "Freedom Bank's official eResidency card page (read 2026-11-26: $49 one-time operator fee, $120 direct, NFC passport, 18+, no card or account fee, optional $15/month eSIM from month two, annual update not needed for the account) plus a Naixi forum walkthrough of 2026-11-24 (+86 phone and a CN connection work, instant approval, several members confirmed) and Russian-language channels reporting the $49 price runs through 2026-11-30"
  },
  "expressvpn-topcashback-130": {
@@ -8356,7 +8356,7 @@
    "Pay, then confirm the order was tracked in Shoop and wait for the cashback",
    "Once the voucher arrives, turn off NordVPN auto-renewal to avoid the full renewal price"
   ],
-  "risk": "[Archived as ended] The 100% net refund and the EUR 10 voucher are gone: on 2026-12-02 the Shoop Germany partner page shows only 20% cashback (new customers, one order per account, Basis plan only). The €96 is paid up front while the cashback is pending; lost cookies or an old-customer flag can void tracking; the voucher may already be gone; NordVPN renews at full price; only the net price is refunded, not the VAT.",
+  "risk": "[Archived] The 100% net-price cashback and the €10 voucher are gone: on 2026-12-02 the partner page offered only 20% cashback; the money comes after review, so €96 is paid up front and a lost cookie or old-customer verdict loses the claim; net price only is refunded.",
   "source": "preisjaeger.at community post (read 2026-11-26, quoting Shoop terms: 100% on the Basis net price, new customers only, one order per account, limited voucher, USD settlement within 10%) + NordVPN Germany Black Friday pricing (2026-11-26: Basic €2.99/month net, €80.73 net / about €96 with VAT for 27 months, offer to 12/9) + NETZWELT 2026-11-19 and PC-WELT 2026-11-22 price checks; Shoop's partner page blocks direct fetching, so confirm the rate and voucher before ordering Re-checked 2026-12-02 08:17: Shoop Germany's NordVPN partner page is back to 20% cashback (new customers only, one order per Shoop account, Basis plan only, NordPass, NordLayer, NordLocker, Incogni and dedicated IP excluded, USD settlement with up to 10% drift), and both the 100% net refund and the EUR 10 voucher are gone. Archived as ended: the portal gave no end time, so the recorded end is 12-01 (100% was last confirmed on 11-26); only the regular 20% cashback remains."
  },
  "cloudcone-black-friday-2026": {
@@ -8390,7 +8390,7 @@
    "Check out as usual (Apple gift cards are allowed as payment, but buying gift cards earns nothing)",
    "Come back in 2-7 days to confirm the cashback tracked, then withdraw once above the threshold"
   ],
-  "risk": "Cashback depends on browser tracking, so ad blockers, VPNs or Brave can break it and missing claims are not guaranteed; the exclusion list is long (iPhone 18 Pro and Pro Max, iPad Mini, iMac, Apple TV 4K, gift cards, AppleCare+ and more earn nothing); GST is excluded so the real rate is under 10%; returns or changes void the whole order; the A$200 cap makes small accessory orders pointless; Australian address and account required.",
+  "risk": "Cashback rides on browser tracking, so ad blockers, VPNs or Brave can lose it and appeals may fail; the exclusion list is long (iPhone 18 Pro, iPad Mini, iMac, Apple TV 4K, gift cards, AppleCare+ and more earn nothing); it is calculated before GST, and a return or change voids the order.",
   "source": "TopCashback AU Apple merchant page (read 2026-11-26: 10%, $200 cashback per member, Upsized countdown, GST exclusion and exclusion list) plus the OzBargain post of 2026-11-27 00:11 and its comments (stacks with the Black Friday gift card offer, Education Store path, MacBook Pro 14-inch, iPhone 18 Pro and iPad Mini excluded) and ozperks' comparison page (ShopBack 7% the same day, usual rate 2%)"
  },
  "cloudflare-email-sending-free": {
@@ -8455,7 +8455,7 @@
    "Pick gift cards, top-ups or game credits on coinsbee.com until you reach that code's minimum order",
    "Enter the code in the promo code field at checkout, apply it and pay"
   ],
-  "risk": "Code amounts and their minimum order values are not published and the terms still carry placeholder fields for the pool and partner, so trust the in-game and checkout screens; codes stop when the pool is used up; using a code usually means topping up an order, which means buying more than you planned; CoinsBee gift cards are non-refundable and some brands carry regional limits.",
+  "risk": "The code values and their minimum order amounts are unpublished and the prize fields in the terms are still placeholders, so trust the game and checkout; codes stop when stock runs out; using one usually means adding items, so you buy more for the discount; gift cards are non-refundable.",
   "source": "CoinsBee official blog campaign post (published 23 November 2026: 23 November to 7 December, US$500 code pool, one code per order, per-code minimum order value, no scripts or multiple accounts) + official terms section 3 (re-checked 1 December 2026: closes 7 December 2026 23:59:59 PST = 8 December 07:59 UTC) + nectar.coinsbee.com countdown (1 December 2026, 01:20 UTC: \"Hunt ends in 7d 06:40\", i.e. 8 December 08:00 UTC; page states up to $100 cashback and a weekly Vault)"
  },
  "clodhost-free-vps-beta": {
@@ -9004,7 +9004,7 @@
    "Apply code BFVPS at checkout and confirm the price shows $0.79 a month before paying",
    "After activation test latency from your location before keeping it long term"
   ],
-  "risk": "[Expired / withdrawn] Read on portal.cloudnium.net in a browser at 14:53 JST on 2026-11-28: Dal-1 now lists at $3.99 a month or $40.20 a year with 2TB a month (not the 1TB this entry first recorded), and the cart rejects code BFVPS on both monthly and annual billing with \"This coupon cannot be applied to your order\", so the $0.79 tier can no longer be ordered. The site is currently down under sale traffic and behind a bot check, so the ordering window is short and stock can vanish. $0.79 a month is an extreme price from a small host: overselling and business risk are real, so keep production off it. Whether it renews at $0.79 is unconfirmed, and ordering through a proxy easily trips fraud checks.",
+  "risk": "[Archived] Read on 2026-11-28: Dal-1 now lists at $3.99 a month, the BFVPS code returns cannot-be-applied, and the $0.79 tier can no longer be ordered; this kind of floor price carries overselling and business risk, and ordering through a proxy invites fraud checks.",
   "source": "NodeSeek post-1085054 (2026-11-27 06:06 UTC: Basic-1, code BFVPS, $0.79/month) and post-1085041 (same, with review link) | LowEndTalk Black Friday 2026 master list entry for 2026-11-27: Cloudnium $0.79/m 2GB VPS in US/CA | portal.cloudnium.net hit a Cloudflare challenge at 15:38 on 2026-11-27 so the official page could not be re-checked; community reported 504s at the same time | Re-checked 2026-11-28 in a browser: the portal now loads without the Cloudflare wall, Dal-1 shows $3.99/mo, $40.20/yr and 2TB/mo, and BFVPS is rejected in both monthly and annual carts."
  },
  "porkbun-black-friday-2026": {
@@ -9197,7 +9197,7 @@
    "Scan the QR code with your phone camera and add the eSIM",
    "Select it for mobile data and enable data roaming; the clock starts on first connection"
   ],
-  "risk": "Archived: withdrawn from the live list on 2026-11-28 by the site owner. The official page still showed this free trial when checked that day, so this is not an official end date. Previous caveats still apply: 200MB only covers testing and a short emergency - heavy use can finish it in half a day; no end date or per-person claim limit is published and both can tighten at any time; no number means no SMS codes; popular destinations are covered but check the app for obscure ones.",
+  "risk": "[Archived] Delisted by the editors on 28 November 2026, though the official page still offers the trial, so this is not an official end date; 200MB is enough for testing only and obscure destinations need checking in the app; there is no number, so verification texts cannot be received.",
   "source": "Airhub official free-trial article (updated 26 Oct 2026: 200MB / 3 days, 101+ countries, QR code by email, no credit card)"
  },
  "thomas-cook-kolet-free-1gb": {
@@ -9413,7 +9413,7 @@
    "Install on Wi-Fi before flying and enable it on arrival",
    "Top up the same eSIM when the free allowance runs out"
   ],
-  "risk": "Since 2026-12-04 the official free-trial page redirects to the purchase page, so the free eSIM is treated as discontinued; the exact end date is unknown, and roundups still quoting 600MB for 30 days predate early November. The website does not fix the allowances, so the app decides what you get; one claim per person means a wrong country choice is wasted; the Malaysia tier needs a Singapore number; a few hundred megabytes only cover maps and messaging on arrival.",
+  "risk": "Since 2026-12-04 the trial page redirects to the shop, so the free eSIM counts as withdrawn; roundups still promising 600MB for 30 days predate early November; one claim per person, so a wrong country wastes it; the free data covers landing maps and messages only.",
   "source": "Yoho Mobile official free-eSIM guide page (read 2026-11-27; allowances shown in-app) plus note.com's comparison of six no-payment eSIM trials (2026-07-26) and rangka.com's roundup (2026-11-05); rechecked 2026-12-04: the official free-trial guide pages in English and Chinese now redirect to the purchase page and the site and app store listings no longer mention a free eSIM, so it is archived, while paid China plans are still sold"
  },
  "liveterminal-lite-12m-free-trial": {
@@ -9430,7 +9430,7 @@
    "Create a machine and use the credentials the panel generates for SSH, setting the incoming port mappings yourself",
    "Send a couple of lines of feedback each month and keep the machine from idling for 14 days"
   ],
-  "risk": "Launch-day reports are shaky: several users on LowEndTalk and NodeLoc said the dashboard chat bot did not answer, signup looped back to login, and one saw a \"full\" message. NAT shared IPv4 means ports 22, 80, 443 and 53 are unavailable, so it cannot host a public site, and the disk is only 10GB. It auto-renews at $9.99 a month after 12 months, and idle machines are reclaimed after 14 days, so it does not suit a parked spare box.",
+  "risk": "First-day reports are shaky: several users say the chat bot does not answer, sign-up loops back to login, and some saw a full capacity notice; the shared NAT IPv4 blocks ports 22/80/443/53, so no public website; after 12 months it becomes $9.99 a month; idle for 14 days and it is reclaimed.",
   "source": "Official LowEndTalk post by the LiveTerminal account (Nov 27, 2026: deadline 23:59 PT Nov 30, $0 for 12 months then $9.99 a month, 4 vCPU/8GB/10GB NVMe/no traffic cap/NAT shared IPv4) plus 1VPS, VPSOFF and zhujitips write-ups (Nov 27) and the NodeLoc thread 119744 (Nov 27, with signup errors and a sold-out report)"
  },
  "qwenwork-minimax-m31-flash-free": {
@@ -9530,7 +9530,7 @@
    "Activate by the end of the month after applying; the JPY 3,850 activation fee is deducted on the first bill",
    "In the early part of the seventh month after activation, the PayPay code is emailed to the address in My Menu (not by SMS); charge it within 30 days"
   ],
-  "risk": "The reward is PayPay points, not cash, usable only inside PayPay; the code is emailed to the My Menu address with a 30-day charging deadline and is not reissued; SoftBank, LINEMO and Y!mobile port-ins do not qualify for the usual benefit; a Japanese address and ID are required so short-term visitors cannot apply; you still pay the monthly fee, so the JPY 20,000 offsets it rather than being free money.",
+  "risk": "The reward is PayPay points, not cash; the code goes to the email registered in My Menu and must be topped up within 30 days, with no replacement; ports from SoftBank-group lines miss the bonus; a Japanese address and ID are required; monthly fees still apply and the 2 万円 is a rebate.",
   "source": "LINEMO official press release Nov 23, 2026 (read Nov 28, 2026: PayPay add-on JPY 8,000 on Best Plan V and JPY 4,000 on Best Plan, apply Nov 23 - Dec 6, activation by the month after, activation fee JPY 3,850 to 0) plus the standard perk tiers (JPY 12,000 on Best Plan V and JPY 10,000 on Best Plan by port-in; JPY 6,000 / JPY 3,000 for a new number) and an All Connect roundup on Nov 27, 2026 for plan prices; re-checked 2026-12-01 19:20: press release 26112302 is still live with apply 11/23-12/6, JPY 8,000 on Best Plan V and JPY 4,000 on Best Plan, the JPY 3,850 activation fee at zero and Best Plan V 30GB at JPY 2,970; re-checked 2026-12-06 against the official campaign page: the code is emailed to the My Menu address in the early part of the seventh month after activation (not by SMS); the earlier figures have been corrected to the official new-number tiers of JPY 6,000 / JPY 3,000; the JPY 20,000 tier on Best Plan V requires keeping the plan until six months after activation",
   "cn_usable": false
  },
@@ -9564,7 +9564,7 @@
    "Pay once by card or PayPal and receive the license key by email",
    "Activate the license in TypingMind, then add your own model API keys"
   ],
-  "risk": "Only valid at the official checkout; resold or shared keys risk a ban. The license covers the software only, so heavy Claude or GPT use can cost more in API fees in a year than the license saves. The $198 figure is a list price that is discounted 50% most of the time, so do not treat it as saving $118.80. Free updates cover Premium features only; cloud storage and similar extras are billed separately. The 14-day refund must be requested inside the window.",
+  "risk": "The code only validates at the official checkout, and resold or shared keys risk a ban; the licence covers software only, with model calls billed separately; the site always halves its $198 list price; refunds need a request within 14 days.",
   "source": "TypingMind official changelog 'Black Friday / Cyber Monday 2026 Sale' (Nov 19, 2026: 60% off Premium lifetime, code BLACKFRIDAY2026, $79.20 instead of $198, ends November 30) plus the official buy page typingmind.com/buy read Nov 28, 2026 (Premium $79.20 / $198, Standard $39, Extended $79), the official docs page docs.typingmind.com/resources/typingmind-black-friday (same code, price and steps) and an I4U price check on Nov 27, 2026 (the page has carried a standing 50% off, $99)"
  },
  "skt-air-musinsa-zero-won-12m": {
@@ -9782,7 +9782,7 @@
    "Watch the registered mobile number and email for the claim instructions and credit the Touch 'n Go e-wallet in time",
    "Pay each statement in full so interest does not eat the reward"
   ],
-  "risk": "Two sets of numbers conflict: the flash page says RM800 for RM1,000 of spending while the card page says RM500 for RM3,000, so check the application page and T&C before applying. MyKad is mandatory, so non-Malaysians cannot apply. A credit card brings annual fees and a hard credit check, so do not apply purely for the gift. Forum users report quota cuts after applying, and the credit must be claimed before the deadline. The flash deal ends 11/30 at 11:00.",
+  "risk": "The figures conflict: the flash page says RM800 for RM1,000 of spending while the card page says RM500 for RM3,000, so trust the application page; MyKad only; the card carries an annual fee and a hard credit check; the TNG credit must be claimed before it lapses.",
   "source": "RinggitPlus official blog (2026-11-23: guaranteed RM800 Touch 'n Go credit on HSBC Visa Signature, RM500 on Live+ and TravelOne, spend RM1,000 within 60 days, new customers only, flash deal ends 11/30 11:00) plus the RinggitPlus HSBC Visa Signature card page (live in November 2026: iPhone 18 Pro draw or guaranteed RM500 with RM3,000 spend, 18-30 November) and the campaign T&C PDF requiring a MyKad and a RinggitPlus application, with Lowyat forum reports of RM800 credits received in March 2025"
  },
  "mobi-year-end-8country-300mb-free": {
@@ -10283,7 +10283,7 @@
   ],
   "url": "https://www.huntington.com/business/checking",
   "source": "HustlerMoneyBlog Huntington promotions roundup updated 2026-11-25 (read 2026-11-30: Unlimited Plus Business Checking $1,000, $20,000 new money within 30 days, $20,000 daily balance for 60 days, paid within 14 days, expires 02/11/2027; Unlimited Business Checking $400; availability CO/IL/IN/KY/MI/MN/OH/PA/WV/WI; soft ChexSystems pull; 1099-INT)",
-  "risk": "On 2026-12-05 the official page returned 404, so the offer is treated as withdrawn and archived; on 2026-12-13 the business/checking link still 404s and the current business checking page no longer advertises the $1,000 bonus. The 2027-02-11 expiry is only the aggregator’s figure and cannot be checked against the bank any more (unverified). No independent community datapoint yet, only the aggregator page; a US business entity and address in one of the ten states are required, and $20,000 must be new money locked for 60 days; the $40 monthly fee needs $50,000 in relationship balances to waive; the bonus is taxable interest and branch verification may be requested."
+  "risk": "A check on 2026-12-05 found the official page returning 404, so it counts as withdrawn; a US business entity and an address in the ten states are required, and the $20,000 must stay 60 days as outside money; Unlimited Plus costs $40 a month unless $50,000 sits in linked balances."
  },
  "cornerstone-community-fcu-250": {
   "title": "[US] Cornerstone Community FCU $250 checking bonus: two direct deposits totaling $250 (New York, to 12/9)",
@@ -10492,7 +10492,7 @@
    "Sign in with the same email and tap Get free eSIM",
    "Install the eSIM over Wi-Fi before the trip; the 7 days started at the first connection in the destination"
   ],
-  "risk": "Do not follow older posts: the free-trial page now redirects to the /en/esim purchase page and offers nothing free. StayOn never announced a shutdown date, so this entry uses the day before our last check, 7 December 2026, as its end date. The old limits, a 20-destination list without mainland China, a daily quota, one per person and phone, 7 days from the first connection on arrival and no restoring a deleted eSIM, are history only. What remains is the paid plan from €2.99, with prices and coverage on the purchase page.",
+  "risk": "The offer is gone, so do not follow old posts: the trial page now redirects to the /en/esim shop with no trial entry; no closure date was announced, so it is archived as of the day before the last check (2026-12-07); the only route now is a paid plan from €2.99.",
   "source": "StayOn official free-trial page and guide (read 1 December 2026: 500MB for 7 days, 1GB for 7 days in Turkey, all 20 destinations listed, new customers, one per person and phone, daily quota, no card or subscription, 7 days from first connection, same-eSIM paid plans from €2.99, data only); rechecked 8 December 2026: https://getstayon.com/en/free-trial now redirects (HTTP 307 by curl) to https://getstayon.com/en/esim, which returns 200 with no occurrence of \"free\", so the trial is withdrawn and, with no shutdown date announced, 7 December 2026 is recorded as the end date",
   "cn_usable": false
  },
@@ -11708,7 +11708,7 @@
   ],
   "url": "https://www.simlocal.com/",
   "source": "Official Sim Local help center article /hc/en-gb/articles/35898189004061-Do-you-still-offer-a-free-trial (notice dated 2026-05-06 19:00 that the free trial promotion has ended and is no longer available on the website); simlocal.com and the Asia plan page /esim/sim-local/asia-1-gb-for-3-days/ (read 2026-12-03: 15 Asian countries, networks including China Unicom and China Telecom, hotspot allowed, data only, from US$4.50, install later at will, plan starts at first connection and auto-activates after 60 days); the 500MB one-day no-card hotspot trial comes from the trial page as described before it was withdrawn; the EXPERTASIA regional code failed at checkout in a test on 2026-12-03.",
-  "risk": "The free trial really is gone and the website has had no claim entry since 6 May 2026, so ignore tutorials and regional codes promising it, as EXPERTASIA failed at checkout on 3 December 2026; current Sim Local plans are not cheap, with Asia starting at US$4.50 for 1GB over 3 days, well above comparable Asia Pacific cards; the plans are data only with no number, so calls go through VoIP apps such as WhatsApp; the 99+ country coverage was the old trial wording, so check each current plan's own country list instead of the old marketing."
+  "risk": "The free trial left the site on 2026-05-06, so ignore tutorials and region codes claiming otherwise; paid plans are not cheap (Asia 1GB for 3 days from US$4.50); data only, with calls needing VoIP."
  },
  "pp-ua-free-domain": {
   "title": "[Global] pp.ua free domain: registration and renewal at zero cost, activated by SMS or Telegram (3 per 30 days)",
@@ -11967,7 +11967,7 @@
    "Enter coupon FORFREEDOM at checkout and confirm the amount due is zero before submitting",
    "Add A, AAAA or CNAME records in the dashboard, or point the nameservers at Cloudflare"
   ],
-  "risk": "FORFREEDOM is valid only on 3 December and reverts to 100 energy a year afterwards; free subdomains are not guaranteed to last, and names that stop resolving or break the rules can be reclaimed; loc.cc is a subdomain, not a standalone .cc domain; NodeLoc login and energy balances have had problems; do not use it for anything important, and back up your DNS records; on 3 December 2026 a NodeLoc post reported that signing in with a NodeLoc account can fail to grant energy or let you register a name, so switch to GitHub, Google or email login or try again later.",
+  "risk": "FORFREEDOM worked only on 12/3 and afterwards costs 100 energy a year; a free domain is not permanent and long-unresolved or abusive ones are reclaimed; loc.cc is a subdomain, not a real .cc; NodeLoc logins and energy have occasional faults.",
   "source": "Yunamo's site and public API (read 3 December 2026, /api/public/root-domains: loc.cc active with 13,752 registrations, normally 100 a year and 1,000 for lifetime, min_user_level normal, 3-63 characters; the homepage advertises free subdomains with no credit card; the docs say free orders complete instantly and coupons are supported) + NodeLoc operator James's post the same day (3 December 2026: all domains can be registered without energy today, coupon FORFREEDOM) + community reports (loc.cc is on the PSL and Cloudflare has pulled it; a regular free code also runs on the 16th of each month)"
  },
  "supabase-temus-builder-show-and-tell-sg": {
@@ -13781,7 +13781,7 @@
   "value": "Full game (~$18 value)",
   "conditions": "An Epic Games account (free to create) and the Epic client; Windows only; press Get on the store page and check out at $0, and the game stays in your library.",
   "regions": "[Global] Any Epic account",
-  "risk": "The giveaway ends at 16:00 UTC on 10 December as the store states (00:00 on 11 December in Singapore and Beijing), after which it sells at about $18; Windows only, with no Mac or console version in this offer; an Epic account and the client are required, and whether you can claim it depends on the store page for your region; the product page does not list a price — the ~$18 comes from Epic’s store price API (US$17.99); once claimed it stays in your library, but you must be able to sign in to the same Epic account.",
+  "risk": "The free window ends 12/10 16:00 UTC, which is 12/11 00:00 in Beijing and Singapore, after which it sells for about $18; Windows only; claiming depends on your region's store page.",
   "content": "Strange Antiquities is a puzzle-management game from Bad Viking: you run an occult antiques shop in the eerie town of Undermere, receive customers, identify artefacts and decide whether to help people or curse them. It came out on 17 September 2025 for Windows, and Epic is giving it away from 3 December 16:00 UTC to 10 December 16:00 UTC (00:00 on 11 December in Singapore and Beijing). Press Get on the store page, check out at $0, and the game stays in your library; the store returns to its normal price once the giveaway ends. It supports Simplified and Traditional Chinese among its languages and sits at 4.5 in Epic player ratings.",
   "steps": [
    "Sign in to or create an Epic Games account and install the Epic client",
@@ -13919,7 +13919,7 @@
   "value": "Full game ($14.99 list)",
   "conditions": "A free Steam account; press Add to Account on the store page and check out at $0, which is a permanent grant rather than a free weekend or a demo; the deadline is 10:00 on 11 December as the page states without a timezone, which in Steam's customary Pacific time is 02:00 on 12 December in Singapore and Beijing; Windows only; while supplies last, and games granted in free-to-keep promotions do not drop Steam Trading Cards.",
   "regions": "[Global] The Steam store; the US page reads $14.99 list and Free now, with Hong Kong, Japan and Germany the same, and a free Steam account is all it takes",
-  "risk": "The page prints no timezone for Dec 11 @ 10:00am, so the Pacific conversion to 02:00 on 12 December is an inference from Steam's usual practice and each reader has to adjust it; the official note Some limitations apply means while supplies last, and games claimed this way do not drop Steam Trading Cards; Steam speaks only for Steam, so Mac and console versions are outside this entry; the store returns to $14.99 when the giveaway ends, and a claimed copy stays in the library.",
+  "risk": "The page only says Dec 11 at 10:00am with no time zone, which by Pacific time is 12 December 02:00 in Beijing and Singapore; \"Some limitations apply\" means while supplies last; a free copy drops no Steam trading cards.",
   "content": "Steam has cut Call of Juarez: Gunslinger, Techland's 2013 Western shooter, from $14.99 to $0, and the button reads Add to Account: this is a free-to-keep grant, not a free weekend or a demo, and the game stays in the library once claimed. The page states \"Free to keep when you get it before Dec 11 @ 10:00am. Some limitations apply.\" and prints no timezone; Steam promotions run on Pacific time, which puts the deadline at 02:00 on 12 December in Singapore and Beijing. The limitations note is explained in a tooltip: while supplies last, and games granted in free-to-keep promotions do not drop Steam Trading Cards. At the same moment the store API returns is_free true, a 100% discount from $14.99 to Free, and Windows as the only platform. Claiming takes a free Steam account, the store page and a $0 checkout; the game carries full controller support, and its language list has no Chinese, only English with full audio, German, French, Italian, Spanish, Russian, Japanese, Polish and Portuguese (Brazil).",
   "steps": [
    "Sign in to a Steam account, or create one for free",
@@ -14305,7 +14305,7 @@
   "value": "Add-on ($9.99 list)",
   "conditions": "An Epic Games account (free to create) and the Epic client, or just the website; the store page shows the Get button for this add-on, and the $0 checkout puts it in your library with no card and no subscription; playing it needs Dying Light itself, and the add-on takes 40GB.",
   "regions": "[Global] The store page reads $0 from a US exit and does not state a regional limit; whether you can claim it depends on the store page for your region",
-  "risk": "The giveaway ends at 6:00 PM EST on 12 December as the store states (07:00 on 13 December in Singapore and Beijing), after which it returns to $9.99; this is an add-on for Dying Light, so the base game is required to play, while the store page does not say the base game is needed to claim it — if the checkout asks for the base game, follow that; Windows only, 40GB of space; ESRB Mature 17+ (blood and gore, intense violence, strong language); Techland calls this the final Hellraid update; whether you can claim it depends on the store page for your region.",
+  "risk": "The free window ends 12/12/2026 6:00 PM EST, which is 12-13 07:00 in Singapore and Beijing, after which it returns to $9.99; this is an add-on and playing it needs the base game, so follow the checkout if it asks for one; Windows only, and it takes 40GB.",
   "content": "Dying Light – Hellraid is Techland's dungeon-mode add-on for Dying Light: an arcade machine found in the Tower's basement turns out to be a portal, and stepping through it takes you out of Harran into a fortress overrun by servants of Hell. You fight through stone corridors with medieval swords, axes and hammers, alone or in co-op with up to four players, take bounties for extra rewards, raise your Hellraid rank to unlock weapons you can also carry back into the main game, and the final update adds the Deathbringer firearm, a reworked armory and new Crystal consumables. It came out on 13 August 2020 for Windows and takes 40GB. Techland has cut it from $9.99 to $0 until 6:00 PM EST on 12 December (07:00 on 13 December in Singapore and Beijing): press Get and check out at $0, and the add-on goes into your library. The page gives an add-on's Get button and does not say you must own the base game to claim it, so it is worth claiming now and seeing how the checkout goes; if it asks for the base game, follow that. Playing needs Dying Light itself.",
   "steps": [
    "Sign in to or create an Epic Games account and install the Epic client",

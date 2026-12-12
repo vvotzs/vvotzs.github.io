@@ -21,7 +21,7 @@ steps:
 - 打开 wpos.ai/black-friday/，点注册并用邮箱建一个新账号
 - 在账号里连接自己的WordPress站，安装WPOS插件
 - 直接在站内让它建页面或改版，额度消耗在账号页可查；要升级时结账填 FRIDAY50
-risk: 页面顶部倒计时组件加载不全、静态文案显示「The sale has ended」，实际起止以官方正文的11–30 Nov为准；注册后若账号页只显示5,000credits，说明活动已收口。credits按WPOS自己的任务折算，不等于美元。FRIDAY50只对新付费客户生效且每家一次，两个月后按$25/站/月续。
+risk: '顶部倒计时加载不全、静态文案写「The sale has ended」，实际起止以正文 11–30 Nov 为准；注册后只显示 5,000credits 就说明已收口。'
 source_url: https://wpos.ai/black-friday/
 source: WPOS官方黑五页（2026-11-24实读：11–30 Nov、新账号15,000credits、免绑卡、FRIDAY50、截止23:59 PT）+ aifree.dev黑五免费清单（2026-11-20核对，列为免绑卡项）；2026-11-26 复核：活动页 https://wpos.ai/black-friday/ 仍在线（HTTP 200，页头仍写「Black Friday 50% off + 15,000 credits Ends Nov 30」）；2026-11-27 复核：活动页仍在（Every new account, 11–30 Nov，15,000 credits，免绑卡；FRIDAY50 升级5折），页面倒计时脚本显示已结束但正文仍写 11/30 23:59 PT 截止；2026-11-28 复核：活动页在线，页头仍写「Black Friday 50% off + 15,000 credits — Ends Nov 30」
 last_verified: '2026-11-28'
@@ -32,7 +32,7 @@ value_en: 15,000 credits (normally 5,000, about 27 full page builds)
 highlight_en: 'An AI agent that works inside WordPress: during the sale a new account starts with 15,000 credits instead of 5,000, no card needed, and code FRIDAY50 takes 50% off an upgrade'
 regions_en: '[Global] Any new account; you need your own WordPress site on any host, with Gutenberg, Elementor or Divi'
 conditions_en: Create a new WPOS account between 11 and 30 November; existing accounts do not get the extra credits. Bring your own WordPress site on any host and page builder. The free credits need no card; only an upgrade costs money.
-risk_en: The countdown at the top of the page does not load fully and shows the static text "The sale has ended", so trust the dates in the body (11 to 30 November); if your dashboard shows only 5,000 credits the offer has closed. Credits are WPOS's own task units, not dollars. FRIDAY50 is for new paying customers, once per customer, and licences renew at $25 a site a month after two months.
+risk_en: 'The countdown at the top fails to load and the static text says the sale has ended, so trust the body''s 11–30 Nov dates; if the account page shows only 5,000 credits after sign-up, the offer has closed; credits follow its own task rates, not dollars.'
 body_en: 'WPOS is an AI agent that builds and edits WordPress sites from inside WordPress. Its official Black Friday page says accounts created between 11 and 30 November start with 15,000 credits instead of the usual 5,000, with no card required. By WPOS''s own count across 573 real tasks, 15,000 credits buy roughly 27 full page builds, 83 new sections or pages, 214 single edits, or 500 audits and answers. Upgrading in the sale takes code FRIDAY50: 50% off site licences for the first two months for new paying customers, then $25 a site a month ($22 from 10 sites, $20 from 50, $19.50 from 100), and any credit pack adds 25%. The stated deadline is 30 November at 23:59 Pacific time, which is 15:59 on 1 December in Beijing.'
 steps_en:
 - Open wpos.ai/black-friday/, sign up with an email and create a new account

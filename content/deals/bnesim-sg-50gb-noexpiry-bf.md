@@ -27,7 +27,7 @@ steps:
 - 注册/登录账号后结账，在优惠码栏填BLACK30，确认总价降到约128元
 - 付款后按邮件或App里的二维码安装eSIM
 - 到用的时候再启用，流量用不完不会过期
-risk: 纯流量无号码，接不了码也打不了电话；官方未写明新加坡落地运营商与国内漫游质量，需自测；eSIM只能装一次，换机补发收1欧元；结账是否支持银联未核实，通常需Visa/Mastercard；BLACK30在11/30后失效。社区 2026-11-25 反馈：BLACK30 疑似常驻码、新加坡落地速度偏慢，别为「限时」冲动下单。
+risk: '纯流量无号码，接不了码也打不了电话；eSIM 只能装一次，换机补发收 1 欧元；结账多半要 Visa/Mastercard，银联未核实；社区 2026-11-25 反馈新加坡落地速度偏慢。'
 source_url: https://x.com/esimuse/status/2124773828064878901
 source: BNEesim官方新加坡套餐页（2026-11-24 实读，币种切人民币：50GB无期限183.18元）+ 官网黑五横幅BLACK30条款（11/23–11/30、30%、封顶€10、10GB+）+ 访客投稿与 @esimuse 2026-11-23 帖；2026-11-26 复核：官网新加坡页在架；奶昔论坛 2026-11-24 帖确认 BLACK30 11/23–11/30 有效、10GB 以上可用，跟帖反馈仅联通 4G、速度偏慢，另有 travelesimexpert 等常驻 7 折码可试；2026-11-27 复核：SG 页面在售 50GB/30天 €19.99 与 50GB 不过期 €24.99，乘 BLACK30 折 30% 约 €17.49（≈¥128），与条目价格一致；优惠码在结账页生效；2026-11-30复核：bnesim.com 新加坡套餐页在架（50GB/30天 €19.99、50GB无期限 €19.99 一档），BLACK30 码未在套餐页显示、只在结算页可试，活动今日(11/30)截止
 last_verified: '2026-11-30'
@@ -38,7 +38,7 @@ value_en: About CNY 128 (down from CNY 183.18, saving about CNY 55)
 highlight_en: The official Singapore page lists the 50GB no-expiry plan at CNY 183.18, and the Black Friday code BLACK30 takes 30% off (capped at EUR 10), landing near CNY 128; data only with no phone number, and the balance never expires
 regions_en: '[Singapore] Singapore-only plan; the site prices in CNY or EUR and needs no local ID to buy'
 conditions_en: Buy on the BNEesim site or app after registering; BLACK30 applies only to data plans of 10GB and above, once per customer, and not to plans with scheduled activation; the checkout price is final; data only, with no number or SMS.
-risk_en: Data only, so it cannot receive codes or make calls; the landing network for Singapore and how it behaves in mainland China are not documented, so test it yourself; an eSIM installs once and a replacement costs EUR 1; whether checkout accepts UnionPay is unverified and Visa or Mastercard is usually required; BLACK30 ends after 30 November.
+risk_en: 'Data only, with no number, so no texts or calls; the eSIM installs once and a replacement costs €1; checkout likely needs Visa or Mastercard, with UnionPay unconfirmed; a community report dated 2026-11-25 says Singapore routing is slow.'
 body_en: 'BNEesim''s official Singapore page lists the 50GB no-expiry plan at CNY 183.18 (EUR 24.99), alongside other never-expiring tiers: 1GB CNY 21.92, 10GB CNY 51.24, 20GB CNY 80.56 and 100GB CNY 329.79. Black Friday runs 23-30 November with code BLACK30, 30% off data plans of 10GB and above and a maximum of EUR 10 off; on the 50GB tier that is CNY 54.9 off, so about CNY 128.2. Data does not reset daily and never expires, which suits keeping it as a backup for AI apps and logins. The plans are data only, with no number, SMS or calls. The merchant address is in Kwun Tong, Hong Kong; the eSIM installs by QR code from the site or app and can be topped up later.'
 steps_en:
 - Open the BNEesim Singapore page, switch to the no-expiry list and pick 50GB (CNY 183.18)

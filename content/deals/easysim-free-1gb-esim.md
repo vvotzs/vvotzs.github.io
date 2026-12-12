@@ -30,7 +30,7 @@ steps:
 - 用手机号注册并完成激活
 - 打开 love.easysim.ai/claim 进入领取页
 - 在 App 内确认目的地与有效期后安装 eSIM
-risk: 【已过期归档】2026-11-22 实测 love.easysim.ai/claim 领取接口返回 405 Method Not Allowed，提交后会一直卡在「Network error」，活动已失效并转入归档，现在别去试。历史风险仍在：领取页未写有效期与可用国家，实际以 App 内为准；「数量有限」意味着随时可能停发；新项目口碑资料少，慎给过多个人信息。
+risk: '【已归档】2026-11-22 实测领取接口返回 405、一直卡在 Network error，活动已失效，别去试；领取页未写有效期与可用国家，以 App 内为准；新项目口碑少，慎给个人信息。'
 source_url: https://love.easysim.ai/claim/
 source: EasySIM 官方领取页实抓（2026-11-20）+ khabr.news 报道（2026-11-17 / 11-19） + 本站 2026-11-22 接口实测（405 Method Not Allowed）
 last_verified: '2026-11-22'
@@ -41,7 +41,7 @@ value_en: 1GB of global data (≈$5)
 highlight_en: 'Archived: as of 2026-11-22 the claim page at love.easysim.ai/claim still advertises the free 1GB eSIM, but pressing Claim posts to /claim/process-welcome and returns 405 Method Not Allowed, so the page only shows a generic "Network error" and the flow cannot complete; the detail page stays for reference with alternatives listed on top'
 regions_en: '[Global] 190+ countries, with one claim per phone number'
 conditions_en: 'Archived since 22 November 2026 with the endpoint at 405: the EasySIM app with phone-number registration; one claim per number; limited stock; the countries and validity follow the app''s activation page.'
-risk_en: 'Archived as expired: on 2026-11-22 the claim endpoint at love.easysim.ai/claim returned 405 Method Not Allowed, so submitting always ends in "Network error" and the offer is dead for now - do not bother trying. Historic risks remain: the claim page never stated validity or covered countries, "while supplies last" means it can stop at any time, and a new brand with little track record deserves minimal personal data.'
+risk_en: '[Archived] On 2026-11-22 the claim endpoint returned 405 and stuck on a network error, so the offer is dead and not worth trying; the page states neither validity nor covered countries, which the app decides; the service has little feedback, so share few personal details.'
 body_en: Archived, as the claim endpoint returns 405. EasySIM's claim page advertised a free 1GB eSIM for travel in 190+ countries, one claim per phone number while supplies last, reached by installing the app from easysim.ai and opening that page; validity and the country list only appear in the app. Rechecked on 22 November 2026, the page still returns 200 with the offer and form, but pressing Claim posts JSON to /claim/process-welcome and the server answers 405 Method Not Allowed with only GET and HEAD allowed, surfacing a generic network error, while a GET on that path falls back to the claim page; no other claim entry appears on either site.
 steps_en:
 - Download the EasySIM app from easysim.ai
