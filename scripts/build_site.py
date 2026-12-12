@@ -2744,7 +2744,15 @@ CAT_TAG = {
 def jump_card(deal: dict, en: dict, today, rank: int | None = None) -> str:
     """精简跳转卡：点一下滚到 #deal-<id> 并展开，详情只存一份。
 
-    标题独占第一行；价值徽标与地区/截止信息放第二行，标题能用到整行宽度。
+    标题最多两行；分类小标（eSIM / VPS / 卡 …）不再单独占一行，也不靠固定 padding 给文字让位，
+    而是**它自己参与那一行的排版**（Yet 2026-12-12 12:07「第二行空格太多」），
+    并且**双端贴住整张小卡片的右边缘与下边缘**（Yet 12:4x「双端 tag 贴边」「贴底」），见 style.css：
+    * 可见的那枚永远是 `.jump-cat-row`：绝对定位 right:0; bottom:0，贴卡片 padding box 的右下角；
+    * 手机：`.jump-cat-in` 是标题里的一枚**只当尺子**的同名小标（`visibility:hidden` 的浮动元素，
+      宽度就是标签实际宽度），用 `shape-outside` 只压第二行右侧、第一行满宽；
+    * 桌面：`.jump-cat-sp` 是 .jump-sub（地区/截止行）里的同名小标尺子（`visibility:hidden`，
+      margin-right:-10px 把它推到卡片内边距边缘），地区/截止只让出实际宽度 + gap。
+    三份文字相同，各自只在一个断点起作用（手机 row 可见 / in 占位、桌面 row 可见 / sp 占位）。
     """
     rtag_zh, title_zh = title_parts(deal.get("title", ""))
     rtag_en, title_en = title_parts(en.get("title") or deal.get("title", ""))
@@ -2761,7 +2769,10 @@ def jump_card(deal: dict, en: dict, today, rank: int | None = None) -> str:
     meta_en = sd_en + (f" · {region_code(rtag_zh or rtag_en)}" if (rtag_zh or rtag_en) else "")
     v_zh, v_en = value_pair(deal, en)
     tag_zh, tag_en = CAT_TAG.get(deal.get("category") or "", ("", ""))
-    cat_tag_html = f'<span class="jump-cat">{bi(e(tag_zh), e(tag_en))}</span>' if tag_zh else ""
+    cat = bi(e(tag_zh), e(tag_en)) if tag_zh else ""
+    cat_tag_row = f'<span class="jump-cat jump-cat-row">{cat}</span>' if cat else ""
+    cat_tag_in = f'<span class="jump-cat jump-cat-in">{cat}</span>' if cat else ""
+    cat_tag_sp = f'<span class="jump-cat jump-cat-sp">{cat}</span>' if cat else ""
 
     return f"""<a class="jump" href="#deal-{deal_id}" data-jump="deal-{deal_id}"
     data-cat="{e(deal.get('category'))}" data-cost="{e(COST_SLUG.get(cost, 'invite'))}"
@@ -2771,8 +2782,8 @@ def jump_card(deal: dict, en: dict, today, rank: int | None = None) -> str:
       {rank_html}
       {fav_html(deal, 22, en)}
       <span class="jump-main">
-        <span class="jump-title">{bi(e(title_zh), e(title_en))}</span>
-        <span class="jump-sub">{cat_tag_html}<span class="jump-meta">{bi(e(meta_zh), e(meta_en))}</span></span>
+        <span class="jump-title">{cat_tag_in}{bi(e(title_zh), e(title_en))}</span>
+        <span class="jump-sub"><span class="jump-meta">{bi(e(meta_zh), e(meta_en))}</span>{cat_tag_row}{cat_tag_sp}</span>
       </span>
       {icon('external', 'jump-arrow')}
     </a>"""

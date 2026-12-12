@@ -1576,9 +1576,10 @@ html.cf-open, html.cf-open body{ overflow: hidden; }
 
 /* ------------------------------------------------------- jump cards (slim) */
 /* 热榜板里只放精简跳转卡，点一下滚到分类区那张详情卡并展开，详情只存一份。
-   标题独占第一行，价值徽标与地区/截止挪到第二行，标题可用整行宽度。 */
+   标题最多两行（超出省略）；分类小标固定在整张小卡片的右下角；地区/截止挪到下面一行。 */
 
 .jump{
+  position: relative;
   display: flex;
   align-items: center;
   gap: 8px;
@@ -1605,7 +1606,7 @@ html.cf-open, html.cf-open body{ overflow: hidden; }
   font-family: var(--font);
   font-size: 9px;
   font-weight: 600;
-  line-height: 1.5;
+  line-height: 1.2;   /* 2026-12-12 Yet「标签扁一点」：1.5 → 1.2，只收上下留白，字号 / 左右留白不动 */
   letter-spacing: .01em;
   white-space: nowrap;
 }
@@ -1630,6 +1631,39 @@ html.cf-open, html.cf-open body{ overflow: hidden; }
   padding: 0 4px;
 }
 .jump-main{ display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1 1 auto; }
+/* 2026-12-12 Yet 12:07：「第二行你空格也太多了」——小标不再用固定 padding 预留（原来中文 44 / 英文 52），
+   改成**它自己参与那一行的排版**，谁让位、让多少都由它自己的实际宽度决定：
+
+   双端位置（2026-12-12 12:4x Yet「双端 tag 贴边」+「贴底」）：可见的那枚 .jump-cat-row 一律
+        绝对定位 right:0; bottom:0 —— 绝对定位的参照物是 .jump 的 padding box，所以 0 就是
+        「小标的外边缘与小卡片的右/下边缘重合」，中间不再有任何内缩；外面只剩卡片自己
+        1px 的 border（描边，不是空隙）。小标自己的文字仍保留原来的左右 5px 内留白。
+   桌面：小标不在正文行里，所以 .jump-sub（地区/截止那一行）里放一枚**只当尺子**的同名小标
+        （.jump-cat-sp，visibility:hidden）——它的宽度就是标签实际宽度，margin-right:-10px
+        让它自己一直伸到卡片内边距边缘，于是地区/截止文字只让出「标签实际宽度 + 6px 行距」。
+   手机：地区/截止行整行隐藏（.jump-meta）。标题里另有一枚**只当尺子**的同名小标
+        （.jump-cat-in，visibility:hidden），浮起来、只压第二行右侧：
+        * 宽度就是文字的实际宽度（同一段文字、同一套 padding/border），所以「让多少」
+          永远等于可见小标的宽度 + 4px 缝——卡、AI、VPS、eSIM、软件各自只占自己的宽度；
+        * shape-outside 把浮动面积从第二行顶边起算，第一行一点不让、用满整行；
+        * 用 visibility:hidden 而不是 display:none：布局（浮动面积）还在，但一个字不画、
+          也不进无障碍树（可见那枚仍然读得到）。
+
+    两份同名小标：桌面只显示 row 那份、手机 row 那份挂在右下角、in 那份只当尺子（不可见）。 */
+.jump .jump-cat-row{ position: absolute; right: 0; bottom: 0; }   /* 双端：贴卡片右/下边缘（见上） */
+.jump .jump-cat-in{ display: none; }
+.jump .jump-cat-sp{ display: none; }
+/* 桌面：小标进流以后，「地区/截止 + 小标」那一行要能一直到卡片右边（小标才能钉在右下角），
+   所以让 10px 的箭头脱离行内排列（只是换成绝对定位到卡片右侧垂直居中，位置与原来一模一样），
+   标题再用等量的 padding-right 躲开箭头（10px 图标 + 8px 原 flex 缝）= 和原来被箭头占掉的宽度相同，
+   标题的行宽不变。手机端箭头本来就 display:none，不需要这条。 */
+@media (min-width: 769px){
+  .module.hot-strip .jump .jump-arrow{ position: absolute; right: 10px; top: 50%; transform: translateY(-50%); }
+  .module.hot-strip .jump .jump-title{ padding-right: 18px; }
+  /* 桌面尺子：和可见小标同一段文字、同一套 padding/border，宽度就一样；
+     margin-right:-10px（= 卡片右内边距）把它推到卡片内边距边缘，可见小标贴边的位置正好是它。 */
+  .module.hot-strip .jump .jump-cat-sp{ display: block; visibility: hidden; margin-right: -10px; }
+}
 .jump-title{
   font-size: 12.6px;
   font-weight: 600;
@@ -1642,7 +1676,7 @@ html.cf-open, html.cf-open body{ overflow: hidden; }
 .jump-sub{
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 6px;   /* 地区/截止 与 分类小标之间的缝：小标按自己宽度让位，这里就是那个固定的“小 gap” */
   min-width: 0;
   font-size: 10.4px;
   line-height: 1.3;
@@ -1859,8 +1893,13 @@ html.cf-open, html.cf-open body{ overflow: hidden; }
 /* 2026-12-04：10 条（5 行）实际内容高 307px，原先锁 304 多出 3px，Windows / 非叠加滚动条
    的桌面会在两块板右缘常驻一条竖滚动条。高度放到 308 刚好装下，同时隐藏滚动条外观
    （仍可滚轮滚动，万一以后条目更多也不会被截死）。 */
+/* 2026-12-12：标题两行、分类小标固定到卡片右下角后，每张卡 63px（上一版是 65px：小标
+   不再占小标行的高度）。板内内容实测 372px = 分区上下 8+4px 内边距 + .module-peek 上边距
+   3px + 10 条（5×63 + 4×10 行缝）355px + 本元素 2px 下边距。
+   锁高取 375（372 + 3px 余量）：Windows / 非叠加滚动条下字形多出 1–2px 时不至于出现
+   板内微滚动；仍然不出滚动条，四个 tab（抽奖 8 条）也在同一高度内。 */
 .hot-panel-body{
-  height: 308px;
+  height: 375px;
   overflow-y: auto;
   overscroll-behavior: contain;
   padding-bottom: 2px;
@@ -1883,6 +1922,23 @@ html.js .module.hot-strip.is-empty{ min-height: 0; padding-top: 0; padding-botto
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 10px;
+}
+/* 2026-12-12 Yet：首页顶部四个可切换分区（最新收录 / 高价值榜 / 即将截止 / 抽奖）的标题
+   统一最多两行，超出用省略号（原先单行就省略）。分类小标（eSIM / VPS / 卡）不再占行，
+   固定在小卡片的右下角（见 .jump .jump-cat）；桌面与手机同口径。收起态固定两行高，同一行卡片等高，
+   切 tab 时板高不跳。
+   注意：min-height 的 2em×1.25 与下面手机规则里的 line-height:1.25 是绑在一起的；
+   以后改行高，这条和手机端的 --jump-row 要一起改，否则两行锁高对不上。 */
+.module.hot-strip .jump-title{
+  white-space: normal;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+  text-overflow: clip;
+  overflow-wrap: anywhere;
+  min-height: calc(2em * 1.25);
 }
 
 @media (min-width: 769px){
@@ -2318,8 +2374,10 @@ footer{
 }
 
 @media (max-width: 768px){
-  /* --jump-row：手机端热点条的锁高（单行标题 + 价值行）；--jump-gap：聚合小卡的网格缝。
-     两者与 .module.hot-strip 的 min-height 共用，改一处四处聚合分区依旧等高 */
+  /* --jump-row：手机端热点条的锁高（两行标题，分类小标已挪到卡片右下角）；--jump-gap：聚合小卡的网格缝。
+     两者与 .module.hot-strip 的 min-height 共用，改一处四处聚合分区依旧等高。
+     2026-12-12：小标从第三行移到卡片右下角后，卡片内容 = 11px×1.25×2 行 + 上下 8px 内边距
+     = 35.5px；取 38px 留 2.5px 余量（原来的 38px 就是单行标题 + 小标行的口径）。 */
   :root{ --topbar: 54px; --jump-row: 38px; --jump-gap: 4px; }
   /* 手机首屏（CLS）：构建期 /rank 与 /lottery 已带 hidden，只有 /closing 需要靠这里先隐住。
      app.js 的 applyBoard() 把板子切到终态后给 <html> 加 .board-ready，这条就不再生效。
@@ -2626,7 +2684,7 @@ footer{
   #rank .jump .fav,
   #rank .jump .fav-fallback{ display: none !important; }
 
-  /* 单行缩略热点条：标题一行，价值/截止在第二行 */
+  /* 缩略热点条：标题最多两行（超出省略），分类小标在小卡片右下角 */
   .module.hot-strip .jump{
     display: flex;
     align-items: center;
@@ -2680,15 +2738,28 @@ footer{
   .module.hot-strip .jump .jump-rank.r3{ color: #7A4A1E; background: #F5E1CF; }
 
   .module.hot-strip .jump .jump-main{ flex: 1 1 auto; min-width: 0; gap: 0; }
+  /* 手机：地区/截止行整行隐藏；卡片右下角那枚可见的小标（row 那份）由上面 base 里的
+     `right:0; bottom:0` 贴住小卡片的右边缘与下边缘（不再留内边距，Yet 12:4x「贴边」「贴底」），
+     标题里再放一枚同名小标当「尺子」（in 那份）：只占位、不可见，见文件上方 .jump-cat-in 的说明。 */
+  .module.hot-strip .jump .jump-cat-in{
+    display: block;
+    float: right;
+    visibility: hidden;                    /* 只当宽度尺子：不画、不进无障碍树，但浮动面积照算 */
+    margin-left: 4px;                      /* 第二行文字与可见小标之间的“小 gap” */
+    shape-outside: inset(1.25em 0 0 0);    /* 浮动面积从第二行顶边起算：第一行一点不让 */
+  }
+  /* 两行省略的行高/字号在这里，行数、省略号与两行锁高沿用上面 .module.hot-strip .jump-title。
+     不再给标题留 padding-right：让位完全靠上面那把“尺子”自己占位。
+     clip-path 只裁掉最后 2px：Chromium 在「标题里有浮动元素」时会把第三行字形的顶边描出
+     半像素发丝（实测 32.33–32.67px）落在两行框内，这一下把它切掉；正文第二行的墨迹离底边
+     还有 3.7px，不会切到字。（可见小标不在标题里，不受这一刀影响。）
+     ⚠ 联动：.jump-cat-in 的 shape-outside 用的是 em（= 小标字号），手机上 .jump-cat 与
+     .jump-title 同为 11px、标题行高 1.25 → 1.25em 正好一行；改字号/行高要一起改。 */
   .module.hot-strip .jump .jump-title{
     font-size: 11px;
     line-height: 1.25;
     font-weight: 600;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    display: block;
-    -webkit-line-clamp: unset;
+    clip-path: inset(0 0 2px 0);
   }
   .module.hot-strip .jump .jump-sub{
     gap: 4px;
