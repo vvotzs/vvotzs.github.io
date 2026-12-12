@@ -647,6 +647,7 @@ content:
             - { value: "chatgpt-pro-business-api-credits", label: "[多区]ChatGPT Pro/Business订阅附赠API额度：每月最高$500 · chatgpt-pro-business-api-credits" }
             - { value: "uq-oyakouenwari-1100", label: "[日区]UQ mobile親子応援割：月租直减1,100円×12个月，コミコミ再送300GB（… · uq-oyakouenwari-1100" }
             - { value: "clearstreet-3pct-cash-match", label: "[美区]Clear Street券商3%现金配比：最高$10,000（净入金$5,000起，须… · clearstreet-3pct-cash-match" }
+            - { value: "raisin-stack-welcome-bonus-1000", label: "[美区]Raisin STACK开户奖：最高$1,000（存$10,000起、锁90天，12/… · raisin-stack-welcome-bonus-1000" }
             - { value: "firefox-builtin-vpn-unlimited-2027", label: "[全球]Firefox内置VPN无限流量：免费开放到2027-01-31 · firefox-builtin-vpn-unlimited-2027" }
             - { value: "scnet-maas-new-user-tokens", label: "[中国区]超算互联网MaaS：新客领1000万Token，首单¥0.1秒5000万Token（… · scnet-maas-new-user-tokens" }
             - { value: "ymobile-yahoo-store-benefits", label: "[日区]Y!mobile×Yahoo!购物店：他社转网最高1.5万円PayPay+数据增量选项… · ymobile-yahoo-store-benefits" }
@@ -734,7 +735,6 @@ content:
             - { value: "airtel-postpaid-free-roaming", label: "[印度区]Airtel后付费：每年1次免费国际漫游（5GB/5天） · airtel-postpaid-free-roaming" }
             - { value: "etisalat-wasel-flexi-10gb-esim", label: "[阿联酋]e&（etisalat）eSIM新开Wasel Flexi送10GB本地流量 · etisalat-wasel-flexi-10gb-esim" }
             - { value: "pelago-krisflyer-esim", label: "[全球]Pelago×KrisFlyer：免费2GB全球eSIM（118国/3天） · pelago-krisflyer-esim" }
-            - { value: "simular-box-free", label: "[全球]box by Simular：5,000credits≈50小时（≈$5），免费云端L… · simular-box-free" }
             - { value: "1free-eu-host-vps", label: "[全球]1free.eu永久免费虚拟主机：1GB空间/无广告/含SSL（VPS已改付费） · 1free-eu-host-vps" }
             - { value: "eskimo-free-esim", label: "[全球]Eskimo免费eSIM：新用户250MB全球流量（126国/不过期） · eskimo-free-esim" }
             - { value: "coinbase-new-user-bonus", label: "[美区]Coinbase新用户首购随机BTC奖励 · coinbase-new-user-bonus" }
