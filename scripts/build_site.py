@@ -6164,6 +6164,9 @@ SECT_PIN: dict[str, str] = {
     # 「×泰国旅游局」是落地游客卡、「码ESIM_100」是 0 元试用码，都算免费流量
     "true-tat-asean-tourist-sim-8gb": "free",
     "esimcircle-free-100mb": "free",
+    # 2026-12-12：站长点名 TAROM 旅客 1GB 放「免费流量」。标题里的「航空／旅客／首单」
+    # 会先被联名 eSIM 规则抢到「会员与折扣」，这里显式点名回来。
+    "tarom-ubigi-world-1gb-2026": "free",
     # software（2026-12-04 重分节）：会员 / 平台新客额度，cost 写的是真正免费，但属于订阅与会员优惠
     "zalando-plus-spotify-duolingo": "subscription",
     "whatnot-uk-credit-10-200": "subscription",
