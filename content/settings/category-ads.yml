@@ -83,6 +83,9 @@ cloud:
   - type: google
     ad_slot: '4414926028'
     position: 5
+# 2026-12-13：crypto 在架 0 条（页面结构保留、保持 index），补一个空键，和 Pages CMS 表单的
+# 六个分类对齐，避免「CMS 看得到、文件里没有」。不配任何广告卡。
+crypto: {}
 software:
   student:
   - type: google

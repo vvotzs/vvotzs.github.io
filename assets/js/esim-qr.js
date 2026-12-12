@@ -20,7 +20,7 @@
     zh: {
       need_both: '请填好 SM-DP+ 地址和激活码，或者直接粘贴完整的 LPA 字符串。',
       bad_lpa: 'LPA 字符串格式不对，应形如 LPA:1$地址$激活码。',
-      bad_addr: 'SM-DP+ 地址看着不像域名，例如 dp.esimdigi.com。',
+      bad_addr: 'SM-DP+ 地址看着不像域名，例如 example.com。',
       bad_code: '激活码太短了，至少 6 位（可以带连字符）。',
       need_text: '先写点要变成二维码的文字或链接。',
       ok_single: '已生成。装 eSIM 用另一台设备扫；同一台手机可以长按图片识别。',
@@ -82,7 +82,7 @@
     en: {
       need_both: 'Fill in both the SM-DP+ address and the activation code, or paste a full LPA string.',
       bad_lpa: 'That LPA string is malformed: it should look like LPA:1$address$code.',
-      bad_addr: 'That SM-DP+ address does not look like a domain, e.g. dp.esimdigi.com.',
+      bad_addr: 'That SM-DP+ address does not look like a domain, e.g. example.com.',
       bad_code: 'The activation code is too short: at least 6 characters, hyphens allowed.',
       need_text: 'Type the text or link you want as a QR code first.',
       ok_single: 'Done. Scan it from another device, or touch and hold the image on this phone.',

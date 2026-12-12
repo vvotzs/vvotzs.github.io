@@ -209,8 +209,13 @@ def _sitemap_groups(deals: list[dict], today_iso: str, zh_only: set[str] | froze
     home_last = max((lastmod_of(d, today_iso) for d in deals), default=today_iso)
     add_pair(SITE_URL, SITE_URL + "en/", home_last, "daily", "1.0", "1.0")
 
-    # 分类目录页：每个分类中英各一份，lastmod 取该分类里最新一次核验 / 收录的日期
+    # 分类目录页：每个分类中英各一份，lastmod 取该分类里最新一次核验 / 收录的日期。
+    # 2026-12-13：在架 0 条的分类（crypto）不进 sitemap——中英两条连同 hreflang 一起摘掉，
+    # 有在架条目后自动恢复。分类页本身仍 200、保持 index（站长红线：页面结构不动）。
+    live_cats = {str(d.get("category") or "") for d in all_deals if d.get("status") != "expired"}
     for slug in CAT_META:
+        if slug not in live_cats:
+            continue
         cat_last = max(
             (lastmod_of(d, today_iso) for d in deals if d.get("category") == slug),
             default=today_iso,

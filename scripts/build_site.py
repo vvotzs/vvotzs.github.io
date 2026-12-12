@@ -2771,7 +2771,10 @@ def card(deal: dict, en: dict, today) -> str:
     rtag, title_text = title_parts(
         (en.get("title") or deal.get("title", "")) if CUR_LANG == "en" else deal.get("title", "")
     )
-    title_html = f'<span class="rtag">{e(title_region_code(deal) or rtag)}</span>' if rtag else ""
+    # 2026-12-13：徽标不再依赖「当前语言的标题里有没有方括号」——英文标题剥掉 [Japan] 这类手写前缀后
+    # 仍要出地区徽标，统一按中文标题的 title_region_code 生成（二字码，UK 不用 GB、EU 与 EEA 不合并）。
+    region_tag = title_region_code(deal) or rtag
+    title_html = f'<span class="rtag">{e(region_tag)}</span>' if region_tag else ""
     title_html += e(title_text)
 
     hl_zh = e(deal.get("highlight", ""))
@@ -3830,7 +3833,8 @@ def render_deal_page(deal: dict, en: dict, lang: str, today, en_map: dict, relat
         rel_rtag, rel_title = title_parts(rel_raw)
         # 2026-12-05 用户：详情页底部卡片与指南文章页「站内相关」卡片同款
         # （.gd-link-card：小标签 + 标题 + 箭头）；小标签 = 地区 · 价值。
-        rel_kick = region_label_text(rel_rtag)  # 2026-12-07 Jun：去掉预估金额
+        # 2026-12-13：当前语言标题没方括号时（英文前缀被剥）回退到 title_region_code，别丢地区小标。
+        rel_kick = region_label_text(rel_rtag) or title_region_code(rel_deal)  # 2026-12-07 Jun：去掉预估金额
         rel_kick_html = f'<span class="gd-link-k">{e(rel_kick)}</span>' if rel_kick else ""
         rel_items.append(
             f'<li><a class="gd-link-card is-mini" href="/{e(deal_path(rel_deal["id"], lang))}">'
@@ -4002,7 +4006,9 @@ def render_deal_page(deal: dict, en: dict, lang: str, today, en_map: dict, relat
     # 那一行的位置，让在架页（本来就不渲染这个区块）的 HTML 逐字节不变。
     alt_slot = ""
 
-    title_tag = f'<span class="rtag">{e(title_region_code(deal) or rtag)}</span>' if rtag else ""
+    # 2026-12-13：详情页 H1 徽标同 card()/cat_row()——按 title_region_code 出，英文标题没前缀也不再丢。
+    h1_region_tag = title_region_code(deal) or rtag
+    title_tag = f'<span class="rtag">{e(h1_region_tag)}</span>' if h1_region_tag else ""
 
     # 归档条目不在投票白名单（data/deal-ids.json）里，GAS 回 unknown_id、按钮点了又弹回：
     # 已结束的详情页不出赞/踩（2026-12-06 体检 #2）
@@ -5964,7 +5970,9 @@ def cat_row(deal: dict, en: dict, lang: str, today, ended_label: bool = False) -
     is_en = lang == "en"
     raw = (en.get("title") or deal.get("title", "")) if is_en else deal.get("title", "")
     rtag, title = title_parts(raw)
-    tag = f'<i>{e(title_region_code(deal) or rtag)}</i>' if rtag else ""
+    # 2026-12-13：同 card()——徽标由 title_region_code 生成，英文标题没有前缀也照出，不再看 rtag 是否存在。
+    region_tag = title_region_code(deal) or rtag
+    tag = f'<i>{e(region_tag)}</i>' if region_tag else ""
     cost = deal.get("cost", "")
     cost_cls = COST_CLASS.get(cost, "cost-invite")
     cost_label = (COST_EN.get(cost, cost) if is_en else cost)
@@ -7678,9 +7686,14 @@ _MONTHS_EN = ("Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oc
 
 
 def render_category_page(
-    slug: str, cat_deals: list[dict], expired_n: int, en_map: dict, today, lang: str
+    slug: str, cat_deals: list[dict], expired_n: int, en_map: dict, today, lang: str,
+    live_slugs: set[str] | None = None,
 ) -> str:
-    """一个分类目录页（单语）：面包屑 + 标题导语 + 全部活跃条目 + 其他分类导航。"""
+    """一个分类目录页（单语）：面包屑 + 标题导语 + 全部活跃条目 + 其他分类导航。
+
+    live_slugs：本语言下在架（非 expired）条目所在的分类；2026-12-13 起在架 0 条的分类
+    （crypto）不进底部切换条，有货自动回来。None = 不过滤（保持旧行为）。
+    """
     set_lang(lang)
     is_en = lang == "en"
     pick = 1 if is_en else 0
@@ -7832,10 +7845,12 @@ def render_category_page(
             f'<ul class="cat-latest-list">{"".join(latest_lis)}</ul></section>'
         )
 
-    # 其他 5 个分类的横向切换条（不包含当前分类），图标与首页分区一致
+    # 其他分类的横向切换条（不包含当前分类），图标与首页分区一致；在架 0 条的分类不进入口
     chips = []
     for other_slug, other_meta in CAT_META.items():
         if other_slug == slug:
+            continue
+        if live_slugs is not None and other_slug not in live_slugs:
             continue
         label = CAT_EN.get(other_slug, (other_meta["label"], ""))[0] if is_en else other_meta["label"]
         chips.append(
@@ -8070,6 +8085,9 @@ def write_category_pages(deals: list[dict], en_map: dict, today, zh_only: list[d
             [d for d in pool if d.get("category") == slug and d.get("status") != "expired"], slug, today, lang
         )
 
+    # 2026-12-13：切换条只列「本语言有在架条目」的分类（crypto 在架 0 条 → 不进入口，有货自动恢复）
+    live_zh = {str(d.get("category") or "") for d in deals + zh_only if d.get("status") != "expired"}
+    live_en = {str(d.get("category") or "") for d in deals if d.get("status") != "expired"}
     count = 0
     for slug in CAT_META:
         cat_zh = pick_cat(deals + zh_only, slug, "zh")
@@ -8080,7 +8098,8 @@ def write_category_pages(deals: list[dict], en_map: dict, today, zh_only: list[d
             out.parent.mkdir(parents=True, exist_ok=True)
             out.write_text(
                 compact_html(render_category_page(
-                    slug, cat_zh if lang == "zh" else cat_en, expired_n, en_map, today, lang
+                    slug, cat_zh if lang == "zh" else cat_en, expired_n, en_map, today, lang,
+                    live_slugs=live_zh if lang == "zh" else live_en,
                 )),
                 encoding="utf-8",
             )
@@ -10743,7 +10762,8 @@ def write_guide_pages(deals: list[dict], en_map: dict, today) -> int:
 # 以及「已结束活动档案」这类搜索一个真正的落地页，而不是只回首页锚点。
 # 版式与分类页完全一致：同一个 .dp/.cat 壳、同一套 style.min.css + detail.min.css、
 # 同一种不可展开的 cat-list / cat-card（点卡片直接进 /d/<id>/ 详情页）。
-def render_archive_page(archived: list[dict], en_map: dict, today, lang: str) -> str:
+def render_archive_page(archived: list[dict], en_map: dict, today, lang: str,
+                        live_slugs: set[str] | None = None) -> str:
     """归档列表页（单语）：面包屑 + 标题导语 + 全量 cat-card 列表 + 分类导航。"""
     set_lang(lang)
     is_en = lang == "en"
@@ -10779,6 +10799,8 @@ def render_archive_page(archived: list[dict], en_map: dict, today, lang: str) ->
 
     chips = []
     for slug, meta in CAT_META.items():
+        if live_slugs is not None and slug not in live_slugs:
+            continue
         label = CAT_EN.get(slug, (meta["label"], ""))[0] if is_en else meta["label"]
         chips.append(
             f'<a class="cat-chip" href="/{e(cat_path(slug, lang))}">'
@@ -10953,12 +10975,13 @@ def write_archive_pages(deals: list[dict], en_map: dict, today) -> int:
     """重建 archive/ 与 en/archive/：全部已结束条目，按截止时间倒序（无截止日用收录时间）。"""
     archived = [d for d in deals if d.get("status") == "expired"]
     archived.sort(key=lambda d: (d.get("end") or d.get("added_at") or d.get("added") or ""), reverse=True)
+    live_zh = {str(d.get("category") or "") for d in deals if d.get("status") != "expired"}
     count = 0
     for lang, base in (("zh", ARCHIVE_DIR), ("en", ARCHIVE_DIR_EN)):
         out = base / "index.html"
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text(
-            compact_html(render_archive_page(archived, en_map, today, lang)),
+            compact_html(render_archive_page(archived, en_map, today, lang, live_slugs=live_zh)),
             encoding="utf-8",
         )
         count += 1

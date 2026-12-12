@@ -37,7 +37,7 @@ body_en: |
 
   An eSIM activation code is plain text: the QR code a seller sends is only a picture of that same text. Three ways to get from one to the other.
 
-  - **The code itself**: Most sellers send it as LPA:1$dp.esimdigi.com$029LV-4THJ9-RFA21-D927R, where the middle part is the SM-DP+ address and the last part is the activation code.
+  - **The code itself**: Most sellers send it as LPA:1$example.com$AAAA-BBBB-CCCC-DDDD, where the middle part is the SM-DP+ address and the last part is the activation code.
   - **Paste it as it came**: the whole message goes into one box, chat wording and all; the tool finds the LPA code itself, and spaces or line breaks do not matter.
   - **Then scan it**: iPhone: touch and hold the QR image in a browser, then Add eSIM. Samsung: Settings > Connections > SIM manager > Add eSIM. Both also accept the address and code typed in by hand.
 
@@ -46,7 +46,7 @@ body_en: |
   They come from whoever sells the plan; there is no public lookup. What matters is which part is which.
 
   - **LPA:1$**: The prefix means this is an activation code in the SGP.22 format; section 4.1 of the spec defines it as `1$SM-DP+ address$matching ID`, with `LPA:` added in QR codes.
-  - **The middle part**: The SM-DP+ address, a hostname such as `dp.esimdigi.com` or `rsp.truphone.com`. It is a server name, not a website you open.
+  - **The middle part**: The SM-DP+ address, a hostname such as `example.com` or `rsp.truphone.com`. It is a server name, not a website you open.
   - **The last part**: The matching ID, the activation code proper, usually uppercase letters, digits and hyphens.
   - **If the seller sent only a code**: Ask for the SM-DP+ address as well; without it the code alone cannot build a working QR code.
 
@@ -113,7 +113,7 @@ tool: esim-qr
 
 eSIM 激活码本来就是一段文字，二维码只是这段文字的图片。三条路走通就行。
 
-- **先认清码本身**：商家多半发的是 LPA:1$dp.esimdigi.com$029LV-4THJ9-RFA21-D927R 这种形态：中间的 `dp.esimdigi.com` 是 SM-DP+ 地址，最后一段是激活码。
+- **先认清码本身**：商家多半发的是 LPA:1$example.com$AAAA-BBBB-CCCC-DDDD 这种形态：中间的 `example.com` 是 SM-DP+ 地址，最后一段是激活码。
 - **照原样整段粘**：商家的原文、聊天记录、前后多余的废话，全都丢进同一个框；工具自己认出 LPA 激活码，中间的空格和换行也不影响。
 - **拿到码再去装**：iPhone 在浏览器里长按二维码图片，轻点「添加 eSIM」；三星是 Settings > Connections > SIM manager > Add eSIM。两边也都能手动输入地址和激活码。
 
@@ -122,7 +122,7 @@ eSIM 激活码本来就是一段文字，二维码只是这段文字的图片。
 这两样都来自卖你套餐的那个人，没有公开查询处。要分清的是哪一段是哪一段。
 
 - **开头的 LPA:1$**：表示这是一串 SGP.22 格式的激活码；规范第 4.1 节写的是 `1$SM-DP+ 地址$匹配 ID`，做成二维码时前面加 `LPA:`。
-- **中间那段**：SM-DP+ 地址，形如 `dp.esimdigi.com`、`rsp.truphone.com` 的主机名。它是一台服务器，不是让你打开的网页。
+- **中间那段**：SM-DP+ 地址，形如 `example.com`、`rsp.truphone.com` 的主机名。它是一台服务器，不是让你打开的网页。
 - **最后那段**：匹配 ID，也就是真正的激活码，通常是大写字母、数字和连字符。
 - **只收到一段码时**：记得跟商家要 SM-DP+ 地址；少了地址，光有码拼不出能用的二维码。
 
