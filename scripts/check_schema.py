@@ -14,7 +14,7 @@
     带对比表（`.gd-table`）的榜单式指南还必须有 ItemList（推荐条目逐条带 position / name /
     url 指向站内详情页）；两种指南都不得出现 Product / Offer。
   · 首页（`/`、`/en/`）：ItemList；站点名由根首页唯一的 WebSite 节点承担——中文首页必须声明
-    `name`（BrickSub）与 `alternateName`（含羊毛情报局 / Deal Hunter），英文首页不得再声明第二个 WebSite，
+    `name`（BrickSub）与 `alternateName`（含羊毛情报局 / bricksub.com），英文首页不得再声明第二个 WebSite，
     只允许用 isPartOf 引用根域 `https://bricksub.com/#website`；任何页面的 WebSite 引用都必须是这个 @id。
 
 为什么单独一个脚本：手写模板里少一个逗号、某个字段拼出了 `</script>`、
@@ -42,7 +42,7 @@ BREADCRUMB_PREFIX = "https://bricksub.com/"
 # 与 build_site.py 的 SITE_WEB_ID / SITE_WEB_NAME / SITE_WEB_ALT 保持一致，改动两边一起改。
 WEB_ID = BREADCRUMB_PREFIX + "#website"
 WEB_NAME = "BrickSub"
-WEB_ALT = ("羊毛情报局", "Deal Hunter", "bricksub.com")
+WEB_ALT = ("羊毛情报局", "bricksub.com")
 
 _LD_RE = re.compile(
     r'<script type="application/ld\+json">(.*?)</script>', re.S
@@ -523,7 +523,7 @@ def main() -> None:
     print(
         f"JSON-LD 全部合法：{total} 个详情页（WebPage + Article + Breadcrumb，无 HowTo/Product/Offer）、{cats} 个分类目录页、"
         f"{guides} 个常青指南页（Article + Breadcrumb）、2 个指南汇总页（CollectionPage + ItemList）、"
-        f"2 个归档列表页、2 个首页（站点名 BrickSub（备用 羊毛情报局 / Deal Hunter） 由根域唯一 WebSite 节点承担）"
+        f"2 个归档列表页、2 个首页（站点名 BrickSub（备用 羊毛情报局 / bricksub.com） 由根域唯一 WebSite 节点承担）"
     )
 
 

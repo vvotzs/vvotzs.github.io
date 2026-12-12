@@ -159,16 +159,17 @@ CONSENT_REQUIRED = "1"
 # ------------------------------------------------ 站点身份（Google 站点名 / 图标）
 # Google 每个 hostname（域或子域）只认一个站点名，而且不支持子目录级：/en/ 是子目录，
 # 只能沿用根域的名字。所以两个首页共用同一个 WebSite 节点——@id 固定在根域 #website，
-# name 用主名 BrickSub，alternateName 依次给出中文名与英文名，让 Google 自己挑。
-# /en/ 不再单独声明 "Deal Hunter" 版 WebSite（那会跟根域的站点名互相打架，
+# name 用主名 BrickSub，alternateName 依次给出中文名与域名，让 Google 自己挑。
+# /en/ 不再单独声明另一个站名的 WebSite（那会跟根域的站点名互相打架，
 # Google 打架时直接退回平台名 GitHub）。改主名只需要动这三行。
 SITE_WEB_ID = SITE_URL + "#website"
 # 2026-12-07 站长第二次拍板：主名改回 BrickSub（与域名一致）——JSON-LD 的 WebSite name 与
-# 全站 og:site_name（中英统一）都取这个常量；<title>、H1、页头 Logo、页脚与 Organization 仍用
-# 各自语言的内容名（羊毛情报局 / Deal Hunter），那些是内容不是站名字段。
+# 全站 og:site_name（中英统一）都取这个常量；<title>、H1、页头 Logo、页脚与 Organization 用
+# 各自语言的内容名（羊毛情报局 / BrickSub）。2026-12-12 站长下令「站内旧英文品牌全改 BrickSub」，
+# 英文内容名换成 BrickSub，alternateName 里的旧英文名同时撤掉。
 SITE_WEB_NAME = "BrickSub"
 # 备用名顺序有意义：Google 按顺序挑写得最像站点名的那个，中文名在前、英文名随后。
-SITE_WEB_ALT = ["羊毛情报局", "Deal Hunter", "bricksub.com"]
+SITE_WEB_ALT = ["羊毛情报局", "bricksub.com"]
 
 
 def ld_json(obj, **kw) -> str:
@@ -3834,7 +3835,7 @@ def render_deal_page(deal: dict, en: dict, lang: str, today, en_map: dict, relat
         ui("dp_switch_aria_zh") if is_en else ui("dp_switch_aria")
     )
     canon = deal_url(deal_id, lang)
-    site_name = "Deal Hunter" if is_en else "羊毛情报局"
+    site_name = "BrickSub" if is_en else "羊毛情报局"
     page_title = _SHORT_TITLES.get((lang, deal_id)) or titled(title_text, is_en)
     seo_title = page_title
 
@@ -4614,7 +4615,7 @@ def render_legal_page(kind: str, lang: str, today) -> str:
     set_lang(lang)
     is_en = lang == "en"
     page = LEGAL_PAGES[kind][lang]
-    site_name = "Deal Hunter" if is_en else "羊毛情报局"
+    site_name = "BrickSub" if is_en else "羊毛情报局"
     home = "/en/" if is_en else "/"
     canon = SITE_URL + legal_path(kind, lang)
     other_lang = "zh" if is_en else "en"
@@ -4951,7 +4952,7 @@ def render_links_page(lang: str, today) -> str:
     is_en = lang == "en"
     page = LINKS_PAGE[lang]
     form = page["form"]
-    site_name = "Deal Hunter" if is_en else "羊毛情报局"
+    site_name = "BrickSub" if is_en else "羊毛情报局"
     home = "/en/" if is_en else "/"
     canon = SITE_URL + legal_path("links", lang)
     other_lang = "zh" if is_en else "en"
@@ -5257,7 +5258,7 @@ def render_linkbio_page(lang: str, today) -> str:
     set_lang(lang)
     is_en = lang == "en"
     page = LINKBIO_PAGE[lang]
-    site_name = "Deal Hunter" if is_en else "羊毛情报局"
+    site_name = "BrickSub" if is_en else "羊毛情报局"
     home = "/en/" if is_en else "/"
     canon = SITE_URL + legal_path("i", lang)
     other_lang = "zh" if is_en else "en"
@@ -5642,8 +5643,9 @@ def short_title(
 # 否则搜索结果把后缀截掉。做法是改后缀策略而不是手改标题：先给正文留出后缀的宽度再收短；
 # 收短后正文剩不到上限的六成（只剩品牌名）时宁可不带后缀，正文按原上限收。
 # 2026-12-10 站长拍板：英文 <title> 后缀统一「| BrickSub」——品牌词 bricksub 28 天 230 展只 21 击，
-# 标题写 Deal Hunter 让搜索者以为点错站。只动 <title>：og:site_name 与 JSON-LD 的 name/alternateName
-# 不动，页面上的可见品牌文字（logo、H1、页脚）也不动。中文侧仍是「· 羊毛情报局」。
+# 标题写旧英文品牌让搜索者以为点错站。当天只动 <title>：og:site_name 与 JSON-LD 的 name/alternateName
+# 不动，页面上的可见品牌文字（logo、H1、页脚）也不动。2026-12-12 站长下令站内旧英文品牌全改 BrickSub，
+# 可见品牌与 SEO 字段一起改（见 SITE_WEB_ALT 一节），标题后缀仍是「| BrickSub」。中文侧仍是「· 羊毛情报局」。
 _SITE_NAMES = {"en": "BrickSub", "zh": "羊毛情报局"}
 _SUFFIX_SEP = {"en": " | ", "zh": " · "}
 
@@ -7664,7 +7666,7 @@ def render_category_page(
         else CAT_META[slug]["label"]
     )
 
-    site_name = "Deal Hunter" if is_en else "羊毛情报局"
+    site_name = "BrickSub" if is_en else "羊毛情报局"
     home = "/en/" if is_en else "/"
     canon = cat_url(slug, lang)
     other_lang = "zh" if is_en else "en"
@@ -9823,7 +9825,7 @@ def render_prose_guide_page(guide: dict, deals_by_id: dict, en_map: dict, today,
     # 日期树（tool: game-toc）：样式只在这一页的 <head> 出一次，正文里不重复内联（2026-12-11）
     has_game_toc = any(b["t"] == "tool" and b.get("tool") == "game-toc"
                        for sec in guide["sections"] for b in sec["blocks"])
-    site_name = "Deal Hunter" if is_en else "羊毛情报局"
+    site_name = "BrickSub" if is_en else "羊毛情报局"
     home = "/en/" if is_en else "/"
     canon = guide_url(slug, lang)
     other = "zh" if is_en else "en"
@@ -10323,7 +10325,7 @@ def render_guides_index_page(today, lang: str, deals_by_id: dict | None = None, 
     # 2026-12-05 Jun：底部 .gd-cta 不放「回首页看全部优惠」（指南页底部一律不回首页），只留怀旧小屋。
     set_lang(lang)
     is_en = lang == "en"
-    site_name = "Deal Hunter" if is_en else "羊毛情报局"
+    site_name = "BrickSub" if is_en else "羊毛情报局"
     home = "/en/" if is_en else "/"
     total_pages = gi_total_pages(lang)
     canon = SITE_URL + gi_page_path(lang, page)
@@ -10711,7 +10713,7 @@ def render_archive_page(archived: list[dict], en_map: dict, today, lang: str) ->
     lead = U["archive_lead"][pick].format(n=n)
     desc = fit_description(U["archive_desc"][pick])
 
-    site_name = "Deal Hunter" if is_en else "羊毛情报局"
+    site_name = "BrickSub" if is_en else "羊毛情报局"
     home = "/en/" if is_en else "/"
     canon = archive_url(lang)
     other_lang = "zh" if is_en else "en"
@@ -12235,7 +12237,7 @@ def main() -> None:
         desc = EN_DESC if is_en else ZH_DESC
         og_title = EN_TITLE if is_en else "羊毛情报局 · 全球优惠与免费额度情报"
         og_desc = EN_OG_DESC if is_en else "每日核验的全球优惠导航：AI 工具大全、Crypto 空投与积分、海外银行·U卡·跨境汇款、全球 VPS 与云资源、全球 eSIM 指南、软件与数字服务。价值、门槛、截止时间一眼看清，直达官方链接。"
-        site_name = "Deal Hunter" if is_en else "羊毛情报局"
+        site_name = "BrickSub" if is_en else "羊毛情报局"
         home = "/en/" if is_en else "/"
         canonical = SITE_URL + ("en/" if is_en else "")
 
@@ -12256,7 +12258,7 @@ def main() -> None:
             item_list.append(item)
 
         # 站点节点只挂在根首页：Google 每个 hostname（域或子域）只认一个站点名，
-        # /en/ 是子目录、不支持独立站点名，如果再在英文首页声明一个 "Deal Hunter" 版
+        # /en/ 是子目录、不支持独立站点名，如果再在英文首页声明一个别的站名版
         # WebSite，两个名字就互相打架，Google 干脆退回平台名 GitHub。英文名改由
         # alternateName 提供。英文首页因此不带中文：用一个 CollectionPage 说明
         # 「本页属于这个站点」，isPartOf 指向根首页那个唯一的 WebSite 节点。

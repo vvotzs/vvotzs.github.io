@@ -18,9 +18,9 @@ EN_DATA = ROOT / "data" / "deals_en.json"
 # 界面文案：key -> (中文, English)
 U: dict[str, tuple[str, str]] = {
     # 品牌 / 顶栏
-    "brand": ("羊毛情报局", "Deal Hunter"),
+    "brand": ("羊毛情报局", "BrickSub"),
     "brand_sub": ("全球优惠 · 每日核验", "Global deals · verified daily"),
-    "brand_aria": ("羊毛情报局 首页", "Deal Hunter home"),
+    "brand_aria": ("羊毛情报局 首页", "BrickSub home"),
     # 顶栏右上角：「实操指南 / Guides」胶囊（2026-12-03 换掉 Blogger 徽标与 Sendwave 挂件，
     # 文案与 aria 见文件下方 top_guides / top_guides_aria）
     "search_open": ("搜索优惠、可用地区、类别…", "Search deals, regions, categories…"),
@@ -38,7 +38,7 @@ U: dict[str, tuple[str, str]] = {
     "lang_switch": ("EN", "中文"),
     "lang_switch_aria": ("切换为英文版", "Switch to Chinese"),
     # 首屏
-    "hero_h1": ("羊毛情报局•全球免费资源与优惠情报", "Deal Hunter"),
+    "hero_h1": ("羊毛情报局•全球免费资源与优惠情报", "BrickSub"),
     "hero_tag": ("AI·云·eSIM·海外卡羊毛",
                  "AI, cloud, eSIM & card deals"),
     # 首屏行内的 Telegram 群徽标是纯 SVG 图形（无可见文字），文案只用在 aria-label / title 上
@@ -171,7 +171,7 @@ U: dict[str, tuple[str, str]] = {
     "unverified": ("待核实", "Unverified"),
     "f_what": ("优惠内容", "What you get"),
     "cf_full": ("全文", "Full"),
-    "cf_foot": ("羊毛情报局", "Deal Hunter"),
+    "cf_foot": ("羊毛情报局", "BrickSub"),
     "f_conditions": ("参与条件", "Conditions"),
     "f_regions": ("适用地区", "Regions"),
     "f_period": ("开始及截止时间", "Starts & ends"),
@@ -236,7 +236,7 @@ U: dict[str, tuple[str, str]] = {
     "idx_retry": ("重试", "Retry"),
     # 单条独立详情页（/d/<id>/ 与 /en/d/<id>/）
     "dp_back": ("首页", "Home"),
-    "dp_back_aria": ("返回羊毛情报局首页", "Back to the Deal Hunter home page"),
+    "dp_back_aria": ("返回羊毛情报局首页", "Back to the BrickSub home page"),
     "dp_crumb_aria": ("面包屑", "Breadcrumb"),
     "dp_crumb_home": ("首页", "Home"),
     "dp_switch_aria": ("查看这一条的英文版", "Read this deal in English"),
@@ -325,7 +325,7 @@ U: dict[str, tuple[str, str]] = {
     "gi_desc": (
         "羊毛情报局的全部实操指南：AI 订阅与免费 API 额度、AWS 等云服务与终身免费托管、"
         "免费 eSIM 与流量、汇款与充值返现、软件限免。每篇按官方页面核验，写清额度、门槛、失败原因与替代方案。",
-        "Every Deal Hunter playbook: AI subscriptions and free API credits, free cloud tiers and hosting, "
+        "Every BrickSub playbook: AI subscriptions and free API credits, free cloud tiers and hosting, "
         "free eSIM data, remittance and top-up cashback, and software giveaways, each checked against official pages.",
     ),
     "gi_h1": ("实操指南与避坑攻略", "Verified Guides & Playbooks"),
@@ -364,7 +364,7 @@ U: dict[str, tuple[str, str]] = {
         "羊毛情报局归档页：全部已结束的活动按截止时间倒序排列，含免费 AI 额度、Crypto 空投、"
         "海外银行开户奖励、跨境汇款、免费 VPS 与 eSIM 流量。点进任意一条可看参与门槛、适用地区与"
         "领取步骤；每条都保留独立详情页，当年发出去的链接仍能打开，长期供查档。",
-        "Every ended offer on Deal Hunter, newest deadlines first: free AI credits, crypto airdrops, "
+        "Every ended offer on BrickSub, newest deadlines first: free AI credits, crypto airdrops, "
         "bank bonuses, VPS and eSIM data, each with its own detail page.",
     ),
     "archive_h1": ("怀旧小屋·已结束活动", "Nostalgia Corner · Ended offers"),
@@ -392,7 +392,7 @@ U: dict[str, tuple[str, str]] = {
     "dp_deadline_only": ("{d}截止", "Ends {d}"),
     "dp_deadline_ended": ("已于{d}结束", "Ended {d}"),
     # 页脚
-    "foot_brand": ("羊毛情报局©{y}", "Deal Hunter © {y}"),
+    "foot_brand": ("羊毛情报局©{y}", "BrickSub © {y}"),
     "foot_updated": ("更新 {t}", "Updated {t}"),
     "foot_top": ("回到顶部 ↑", "Back to top ↑"),
     # 页脚只加这三个词，不做免责长句（Jun 的偏好：页脚保持紧凑）
@@ -1282,15 +1282,15 @@ LEGAL_PAGES: dict[str, dict[str, dict]] = {
         "en": {
             "title": "About: verified global deals | BrickSub",
             "desc": (
-                "Deal Hunter is a hand-checked directory of global deals, each with its value, requirements, "
+                "BrickSub is a hand-checked directory of global deals, each with its value, requirements, "
                 "region and deadline and a link to the official page."
             ),
             "updated": "2026-12-07",
-            "h1": "About Deal Hunter",
+            "h1": "About BrickSub",
             "lead": "A hand-checked directory of global deals: only offers we can trace to official terms.",
             "sections": [
                 ("What this is", [
-                    "Deal Hunter is a hand-checked directory of global deals in six sections: AI Tools & Credits, "
+                    "BrickSub is a hand-checked directory of global deals in six sections: AI Tools & Credits, "
                     "Crypto Airdrops & Points, Global Banks, Cards & Transfers, Global VPS & Cloud, Global eSIM "
                     "Guide, and Software & Digital Services.",
                     "Every entry lists the expected value, the requirements, the regions it works in and the "
@@ -1464,7 +1464,7 @@ LEGAL_PAGES: dict[str, dict[str, dict]] = {
                     "并补上加州共享说明与日语外部送信告知。",
                 ]),
                 ("日本語：外部送信に関する告知（電気通信事業法 第27条の12）", [
-                    "当サイト（bricksub.com／羊毛情報局・Deal Hunter）は、利用者のブラウザから、下記の外部事業者へ"
+                    "当サイト（bricksub.com／羊毛情報局・BrickSub）は、利用者のブラウザから、下記の外部事業者へ"
                     "利用者情報を送信しています。電気通信事業法第27条の12に基づき、送信される情報、送信先、利用目的を"
                     "次のとおり公表します。",
                     "① Google AdSense（広告の配信）：送信される情報は、Cookie などの識別子、閲覧したページの URL、"
@@ -1490,14 +1490,14 @@ LEGAL_PAGES: dict[str, dict[str, dict]] = {
             "title": "Privacy policy | BrickSub",
             "updated": "2026-12-09",
             "desc": (
-                "Deal Hunter is a static site with no accounts. It covers cookies and storage, Google "
+                "BrickSub is a static site with no accounts. It covers cookies and storage, Google "
                 "Analytics 4, Google AdSense, GDPR and CCPA rights, and consent choices."
             ),
             "h1": "Privacy policy",
             "lead": "A static site with no accounts and no server-side storage. Analytics is Google Analytics 4 and ads are Google AdSense: off by default in the EEA, UK and Switzerland and on by default elsewhere, and both can be switched off at any time.",
             "sections": [
                 ("No sign-in data", [
-                    "Deal Hunter is a static site: there are no accounts, no sign-in and no backend database. Every page "
+                    "BrickSub is a static site: there are no accounts, no sign-in and no backend database. Every page "
                     "is built as plain HTML before publishing, so reading the site needs no sign-up and no personal details.",
                 ]),
                 ("What we actually store", [
@@ -1717,7 +1717,7 @@ LEGAL_PAGES: dict[str, dict[str, dict]] = {
         "en": {
             "title": "Links and listing disclosure | BrickSub",
             "desc": (
-                "How Deal Hunter links offers: the main link goes to the official page, affiliate links are "
+                "How BrickSub links offers: the main link goes to the official page, affiliate links are "
                 "labelled and marked sponsored, at no extra cost to you."
             ),
             "updated": "2026-12-07",
@@ -1828,7 +1828,7 @@ LINKS_PAGE: dict[str, dict] = {
     "en": {
         "title": "Links | BrickSub",
         "desc": (
-            "Friends of Deal Hunter: hand-checked deal, eSIM, overseas bank and money-transfer sites worth "
+            "Friends of BrickSub: hand-checked deal, eSIM, overseas bank and money-transfer sites worth "
             "reading, plus the four details a link swap needs."
         ),
         "h1": "Links",
@@ -1844,7 +1844,7 @@ LINKS_PAGE: dict[str, dict] = {
             "We reply within a week; sites that stay down get removed.",
         ),
         "own": (
-            ("Name", "Deal Hunter · BrickSub", ""),
+            ("Name", "BrickSub", ""),
             ("URL", "https://bricksub.com/", ""),
             ("Logo", "https://bricksub.com/assets/apple-touch-icon.png", ""),
             ("Description", None, "fl-desc"),  # None：渲染时填首页 meta description（build_site.EN_DESC）
@@ -1920,7 +1920,7 @@ LINKBIO_PAGE: dict[str, dict] = {
         # 英文 <title> 不许带旧品牌「Deal Hunter」（check_brand_titles 会停构建），站名后缀用 BrickSub
         "title": "Links | BrickSub",
         "desc": "Every BrickSub link in one place: our Telegram groups first, more to come.",
-        "name": "Deal Hunter",
+        "name": "BrickSub",
         "lead": "Global deals and freebies, checked and listed daily.",
         "logo_alt": "BrickSub",
     },

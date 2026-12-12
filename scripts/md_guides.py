@@ -1091,7 +1091,7 @@ def load_one(path: Path, deals: dict[str, dict]) -> dict | None:
     cat_name = P(CAT_ZH[cat], CAT_EN[cat])
     # 来源说明是正文性质（核验来源 / 读取日期），保留可填
     note = _s(meta.get("read_note")) or f"本站 {day} 撰写。"
-    note_en = _s(meta.get("read_note_en")) or f"Written by Deal Hunter, {day}."
+    note_en = _s(meta.get("read_note_en")) or f"Written by BrickSub, {day}."
     # 限时指南（2026-12-08 补回）：表单「活动截止日期」end + 结束提示标题/说明（中英各一）。
     # 过了 end 当天，每日重建自动在正文顶上挂「活动已结束」提示；不填 end 的指南输出不变。
     end_d = _s(meta.get("end"))[:10]

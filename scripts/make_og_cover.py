@@ -179,7 +179,7 @@ def compose_en() -> Image.Image:
     brand_row(img, d, en=True)
     d = ImageDraw.Draw(img)
 
-    title = "Deal Hunter"
+    title = "BrickSub"
     t_size = fit_size(d, title, 100, 660, en=True)
     text(d, (74, 144), title, t_size, INK, bold=3, en=True)
 
