@@ -14625,13 +14625,13 @@
   "source": "Added by the site editor, 2026-12-11"
  },
  "tarom-ubigi-world-1gb-2026": {
-  "title": "[RO] TAROM x Ubigi: 1GB of free World eSIM for every passenger (mainland China included) plus 30% off a first plan",
+  "title": "[RO] Free 1GB World eSIM: TAROM x Ubigi (mainland China included) + 30% off a first plan",
   "highlight": "After booking a TAROM ticket, the confirmation page, Manage My Booking or online check-in hands over an eSIM magic link; sign up to Ubigi and claim 1GB of World data in Rewards, covering 200+ destinations including mainland China",
-  "value": "1GB World for 30 days (US$14) plus 30% off the first plan",
+  "value": "1GB World (US$14 at the public retail rate) + 30% off the first plan",
   "conditions": "A TAROM booking, with the entry only on the confirmation page, Manage My Booking and online check-in; one free gigabyte per user; 30% off the first paid plan only, with no stacking; an unlocked eSIM phone; data only, with no number.",
   "regions": "[RO] A TAROM booking is required; the World plan covers 200+ destinations, including mainland China, Hong Kong and Macau",
-  "risk": "TAROM says the gigabyte is once per user but does not publish its validity or destination list, so the account decides after claiming; the matching public World 1GB plan is 30 days at US$14, lists mainland China, Hong Kong and Macau, and expires if not activated within six months of purchase; Canadian residents cannot use the World plan in Canada nor UAE residents in the UAE; Ubigi's website is blocked inside Turkey, so install before any Turkish connection.",
-  "content": "A partnership between TAROM, Romania's SkyTeam carrier, and Transatel's Ubigi (live December 2025): after booking, the confirmation page, Manage My Booking and online check-in carry an eSIM entry whose magic link opens ubigi.me; signing up unlocks 1GB of World data in Rewards, once per user, plus 30% off a first paid plan, which cannot be stacked. One World profile covers 200+ destinations including mainland China on China Telecom, Hong Kong and Macau, activates on arrival with Smart Start, allows hotspotting and top-ups without Wi-Fi or balance. Travellers without a TAROM booking can still use code TAROM for 10% off a first plan.",
+  "risk": "What the gifted gigabyte shows in the account after claiming decides its validity and destinations.",
+  "content": "A partnership between TAROM, Romania's SkyTeam carrier, and Transatel's Ubigi (live December 2025): after booking, the confirmation page, Manage My Booking and online check-in carry an eSIM entry whose magic link opens ubigi.me; signing up unlocks 1GB of World data in Rewards, once per user, plus 30% off a first paid plan, which cannot be stacked. One World profile covers 200+ destinations including mainland China on China Telecom, Hong Kong and Macau, activates on arrival with Smart Start, allows hotspotting and top-ups without Wi-Fi or balance. Travellers without a TAROM booking can still use code TAROM for 10% off a first plan. Ubigi's website is blocked inside Turkey, so install the eSIM before any Turkish connection.",
   "steps": [
    "Book on tarom.ro, then open the eSIM entry on the confirmation page, or use the magic link that arrives by email",
    "Follow the magic link to ubigi.me, sign up or install the Ubigi app and log in; the 1GB and the discount unlock at once",
