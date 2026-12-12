@@ -719,7 +719,8 @@ NAV = [
 ]
 
 # 成本门槛的英文代号：页面 data-cost、筛选按钮与搜索索引都用它（中英页一致，英文页不出中文）
-COST_SLUG = {"真正免费": "free", "免费试用": "trial", "需要充值": "deposit", "需要交易量": "volume", "需要邀请条件": "invite"}
+COST_SLUG = {"真正免费": "free", "免费试用": "trial", "需要充值": "deposit", "需要交易量": "volume", "需要邀请条件": "invite",
+             "需先消费": "deposit"}
 
 COST_CLASS = {
     "真正免费": "cost-free",
@@ -727,6 +728,10 @@ COST_CLASS = {
     "需要充值": "cost-deposit",
     "需要交易量": "cost-volume",
     "需要邀请条件": "cost-invite",
+    # 2026-12-12 Yet：赠品要先买主商品（TAROM 机票）才拿得到，不是零消费直达。
+    # 费用胶囊走「需先消费」，配色沿用「需要充值」的琥珀档（同属要先花钱一类），
+    # 筛选代号也归 deposit；没有新增筛选按钮，不改界面。
+    "需先消费": "cost-deposit",
 }
 
 
@@ -2384,19 +2389,17 @@ def detail_tags(deal: dict, en: dict) -> str:
     cat = deal.get("category", "")
     cat_zh = CAT_META.get(cat, {"label": cat})["label"]
     cat_en = CAT_EN.get(cat, (cat, ""))[0]
-    cost = deal.get("cost", "")
-    cost_cls = COST_CLASS.get(cost, "cost-invite")
-    cost_en = COST_EN.get(cost, cost)
     if deal.get("verified"):
         check = f'<span class="dcheck ok">{icon3d("verified-shield", "vs-i")}{ui("verified")}</span>'
     else:
         check = f'<span class="dcheck wait">{ui("unverified")}</span>'
-    # 一行紧凑标签：分类、门槛、核验状态。展开后的「实际价值」气泡已下线（2026-12-05 Jun），
+    # 一行紧凑标签：分类、核验状态。展开后的「实际价值」气泡已下线（2026-12-05 Jun），
     # 金额只留卡片右上角的价值徽标。
+    # 费用胶囊这里不再重复（2026-12-12 Yet：首页展开后同一个「真正免费」出现两次，
+    # 标题下 row2 已经有一枚，展开区只留分类 + 核验）。
     return (
         '<div class="detail-tags">'
         f'<span class="dtag cat">{bi(e(cat_zh), e(cat_en))}</span>'
-        f'<span class="dtag tag {cost_cls}">{bi(e(cost), e(cost_en))}</span>'
         f"{check}"
         "</div>"
     )
@@ -3282,9 +3285,15 @@ def period_block(deal: dict) -> str:
     to_txt = "至" if zh else "to"
     s, t = _pd_parts(deal.get("start") or ""), _pd_parts(deal.get("end") or "")
     ly, lm, lt = (s["y"], s["md"], s["t"]) if s else ("", tbd, "")
-    # 没有截止日：「长期」放在日期那一行（与左侧 MM/DD 同排），不再浮在年份行上
-    # 「长期 / 未公布」上下两截（2026-12-04 详情页体检 #2）
-    ry, rm, rt = (t["y"], t["md"], t["t"]) if t else ("", ongoing, "")
+    # 没有截止日：开始有日期时写「长期」；开始也没有时右侧同样写「未公布」
+    # （2026-12-12 Yet：「未公布 至 长期」读着不对，两头都没写就两头都写未公布）。
+    # 左侧「未公布」仍在日期那一行（与 MM/DD 同排），不再浮在年份行上（2026-12-04 详情页体检 #2）。
+    if t:
+        ry, rm, rt = (t["y"], t["md"], t["t"])
+    elif s:
+        ry, rm, rt = ("", ongoing, "")
+    else:
+        ry, rm, rt = ("", tbd, "")
     def cell(cls: str, value: str) -> str:
         """一个格子；空值直接不渲染（否则纯文本里会多出空格）。"""
         return f'<span class="{cls}">{e(value)}</span>' if value else ""
@@ -8822,9 +8831,9 @@ _ESIMQR_UI = {
         "v2_hint": "自动识别 LPA 格式，一次贴多条也可以",
         "adv": "手动填 SM-DP+ 地址和激活码",
         "title_f": "套餐名（印在二维码下方）",
-        "title_ph": "RedBull eSIM 1.1G",
+        "title_ph": "eSIM 1GB",
         "sub_f": "有效期或备注（可留空）",
-        "sub_ph": "有效期至 2027-12-09",
+        "sub_ph": "有效期以领取页为准",
         "num": "多张时在套餐名后加编号",
         "pline": "每行生成一张（最多 30 张）",
         "pcap_f": "图下文字（可留空）",
@@ -8838,8 +8847,8 @@ _ESIMQR_UI = {
         "v2_go": "立即生成二维码",
         "c_title": "套餐名（可选）",
         "c_sub": "有效期或备注（可选）",
-        "c_title_ph": "套餐名（可选），例如 RedBull 1.1G",
-        "c_sub_ph": "有效期或备注（可选），如 2027-12-09",
+        "c_title_ph": "套餐名（可选），例如 eSIM 1GB",
+        "c_sub_ph": "有效期或备注（可选）",
         "feat_bolt": "一键生成",
         "feat_shield": "本地处理",
         "feat_rocket": "快速高效",
@@ -8901,9 +8910,9 @@ _ESIMQR_UI = {
         "v2_hint": "LPA codes are found automatically; paste several at once if you have them",
         "adv": "Or type the SM-DP+ address and activation code",
         "title_f": "Title on the card",
-        "title_ph": "RedBull eSIM 1.1G",
+        "title_ph": "eSIM 1GB",
         "sub_f": "Valid until or a note (optional)",
-        "sub_ph": "Valid until 2027-12-09",
+        "sub_ph": "Check validity at claim",
         "num": "Add #1, #2… to the title when there are several",
         "pline": "One card per line (30 max)",
         "pcap_f": "Caption under the card (optional)",
@@ -8917,7 +8926,7 @@ _ESIMQR_UI = {
         "v2_go": "Make the QR code",
         "c_title": "Plan name (optional)",
         "c_sub": "Valid until or a note (optional)",
-        "c_title_ph": "Plan name (optional), e.g. RedBull 1.1G",
+        "c_title_ph": "Plan name (optional), e.g. eSIM 1GB",
         "c_sub_ph": "Valid until or a note (optional)",
         "feat_bolt": "One tap",
         "feat_shield": "On-device",

@@ -422,6 +422,8 @@ COST_EN = {
     "需要充值": "Deposit req.",
     "需要交易量": "Volume req.",
     "需要邀请条件": "Referral req.",
+    # 2026-12-12：资格是先买主商品才送（TAROM 机票）；英文沿用参与门槛 purchase 的既有写法
+    "需先消费": "Purchase required",
 }
 
 # 类别标签（详情面板徽标 / 搜索索引）
