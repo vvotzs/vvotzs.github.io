@@ -545,6 +545,8 @@ main{ padding-bottom: 0; }
   margin-bottom: 9px;
   min-width: 0;
 }
+/* 2026-12-12 站长「网站所有图标的小框都删掉」：分区标题行的小图标同样去掉琥珀底与描边，
+   只留图标本身（24px 槽位与 16px 图标尺寸不动，标题那一行的位置关系不变）。 */
 .module-badge{
   flex: none;
   width: 24px;
@@ -552,8 +554,6 @@ main{ padding-bottom: 0; }
   display: grid;
   place-items: center;
   border-radius: 8px;
-  background: var(--amber-soft);
-  border: 1px solid var(--amber-line);
 }
 .module-badge svg{ width: 16px; height: 16px; display: block; color: var(--caramel); }
 .module h2{
@@ -947,16 +947,20 @@ html:not(.js) .module:not(.hot-strip) .pager-bar{
   align-items: flex-start;
 }
 
+/* 2026-12-12 站长「网站所有图标的小框都删掉」：图标外面那层磁贴（米白底 + 1px 描边 + 2px 内边距）
+   全站去掉，只留图标本体。宽高 / 圆角 / 外边距一个不动，所以槽位与排版跟之前逐像素一致，
+   差别只是图标自己撑满原来被内边距吃掉的那几像素（A 版手机四分区已经是这个形态，这里把
+   同一套口径收到全站：首页大卡、热条、搜索命中、分类卡、详情页头）。文字胶囊（分类角标 /
+   地区 / Free / 数量）与按钮不是图标本体，一律不动。 */
 .fav{
   width: 24px; height: 24px;
   border-radius: 7px;
   flex: none;
   margin-top: 1px;
-  background: #F6F1E8;
-  border: 1px solid rgba(28,25,23,.06);
   object-fit: contain;
-  padding: 2px;
 }
+/* 无图标时的首字母兜底**保留**磁贴：那 10 个下载不到图标的域名（ahamo.com、waow.hk 等）
+   全靠这一块占位，去掉框就剩一个孤零零的字母，比原来的小框更像坏了。框只包字母，不包任何图标本体。 */
 .fav-fallback{
   width: 24px; height: 24px;
   border-radius: 7px;
@@ -3471,7 +3475,7 @@ display:block 会盖掉 hidden 属性，所以下面这条 [hidden] 必须留着
 .dp-head{ display: flex; align-items: flex-start; gap: 11px; min-width: 0; }
 .dp-head .fav,
 .dp-head .fav-fallback{
-  width: 40px; height: 40px; margin-top: 0; padding: 3px;
+  width: 40px; height: 40px; margin-top: 0;
   border-radius: 12px; font-size: 16px;
 }
 /* 详情页会标列：会标 + 正下方剩余天数（2026-12-05 Jun）。宽度跟会标走，不撑高标题区 */

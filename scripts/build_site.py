@@ -6537,7 +6537,9 @@ SECT_PIN: dict[str, str] = {
     "esimcircle-free-100mb": "free",
     # 2026-12-12：站长点名 TAROM 旅客 1GB 放「免费流量」。标题里的「航空／旅客／首单」
     # 会先被联名 eSIM 规则抢到「会员与折扣」，这里显式点名回来。
-    "tarom-ubigi-world-1gb-2026": "free",
+    # 同一批 dad72766 把内容并回了旧 slug tarom-ubigi-free-1gb（新 slug 只留跳转页），
+    # 点名也要跟着旧 slug 走——钉在已删的 slug 上等于没钉（Hark 全审 blocker）。
+    "tarom-ubigi-free-1gb": "free",
     # software（2026-12-04 重分节）：会员 / 平台新客额度，cost 写的是真正免费，但属于订阅与会员优惠
     "zalando-plus-spotify-duolingo": "subscription",
     "whatnot-uk-credit-10-200": "subscription",
@@ -11250,6 +11252,24 @@ def validate(deals: list[dict], en_map: dict) -> None:
     for key in en_map:
         if key not in seen and key not in all_ids:  # 被 hold_back_broken 跳过的不算多出
             errors.append(f"deals_en: 多出未对应的 id {key}")
+    # SECT_PIN 是手写的「这条归哪个小节」点名表。条目被删 / 并回旧 slug 后，点名会变成
+    # 孤儿 key：那条优惠悄悄落回关键词判定的小节（2026-12-12 Hark 全审 blocker，TAROM 的
+    # 新 slug 删了、点名还钉在它身上，站长点名的「免费流量」跑去了「会员与折扣」）。
+    # 只提示不阻断：点名表是脚手架，少钉一条不该停全站。
+    stale_pins = sorted(key for key in SECT_PIN if key not in all_ids)
+    if stale_pins:
+        print(
+            f"  ! SECT_PIN 点名表里 {len(stale_pins)} 个 id 在 data/deals.json 里不存在"
+            "（删 slug / 并回旧 slug 后没跟着改）："
+            + ", ".join(stale_pins[:8]) + ("…" if len(stale_pins) > 8 else ""),
+            file=sys.stderr,
+        )
+        for key in stale_pins[:10]:
+            print(
+                f"::warning file=scripts/build_site.py::SECT_PIN 点名的小节没人用：{key}"
+                "（该 id 不在 data/deals.json 里，该条会按关键词自动归小节）",
+                file=sys.stderr,
+            )
     # 英文卡片的价值胶囊：手机端只有 109px，超过 18 个字符就被省略号截断。
     # 2026-12-08 #4：胶囊早就下线了，这两条不再停建——只提示（warning），免得一个长徽标把整站停更。
     warn: list[str] = []
