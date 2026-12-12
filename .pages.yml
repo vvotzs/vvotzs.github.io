@@ -610,7 +610,7 @@ content:
             - { value: "quilter-invest-isa-100", label: "[英区]Quilter Invest：开ISA存£1,000留4个月，TopCashback返… · quilter-invest-isa-100" }
             - { value: "gravatar-free-domain-1y", label: "[全球]Gravatar：免费领一级域名1年（.bio/.link/.social等，可当Bl… · gravatar-free-domain-1y" }
             - { value: "exa-api-40-credits-codes", label: "[全球]Exa搜索API：两个$20兑换码可叠+每月$10免费额度 · exa-api-40-credits-codes" }
-            - { value: "freebuff-free-coding-agent", label: "[全球]Freebuff：广告养活的免费编码代理，每天100Freebucks、免绑卡免Key · freebuff-free-coding-agent" }
+            - { value: "freebuff-free-coding-agent", label: "[全球]Freebuff：广告养活的免费编码代理，每天30小时额度、免绑卡免Key · freebuff-free-coding-agent" }
             - { value: "neevcloud-1500-sandbox-min", label: "[全球]NeevCloud：每个认证账号每月1,500分钟免费沙箱（免绑卡） · neevcloud-1500-sandbox-min" }
             - { value: "keenable-100k-search-free", label: "[全球]Keenable搜索API：每月10万次免费、免绑卡（超量$4/千次） · keenable-100k-search-free" }
             - { value: "lindy-50-free-credits", label: "[全球]Lindy：注册送$50credits（7天内有效） · lindy-50-free-credits" }

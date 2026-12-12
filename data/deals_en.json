@@ -3077,20 +3077,20 @@
   "source": "NeevCloud official November 2026 release notes (read 2026-11-20: \"1,500 free sandbox minutes every month, for every verified account, no card required\") plus perq.sh directory, re-checked 2026-11-19"
  },
  "freebuff-free-coding-agent": {
-  "title": "[Global] Freebuff: an ad-funded free coding agent with 100 Freebucks a day, no card or API key",
-  "highlight": "A free coding agent from the Codebuff team, launched on 19 November: terminal, desktop, mobile and web, with no API key and no credit card. Small text ads in the terminal pay for the models, and 100 Freebucks refill at midnight Pacific time.",
-  "regions": "[Global] The full model list covers 25+ countries; elsewhere it drops to a limited mode",
-  "value": "Free ($0, with 100 Freebucks a day; comparable to a $20/month coding agent)",
-  "content": "The free tier from the Codebuff open-source agent team, launched on 19 November 2026. Its site calls it the 100% free coding agent, $0 forever with unlimited usage, no card and no credit watching, funded by text ads in the terminal. It runs as a CLI (npm install -g freebuff), desktop apps on macOS, Windows and Linux, iOS and Android and on the web, with threads stored in the cloud to continue across devices. Models include DeepSeek v4, MiMo 2.5 Pro, GLM 5.2 and MiniMax M3, Gemini 3.1 Flash Lite finds files and you can bring your own Claude key. The allowance is 100 Freebucks a day, reset at midnight Pacific without rollover, spent at hourly rates that heavy models can burn in a few hours.",
-  "conditions": "100 Freebucks a day, reset at midnight Pacific without carry-over; the full model list is for 25+ countries only, with others pushed into limited mode (DeepSeek V4 Flash only, six one-hour sessions a day) even behind a VPN; text ads appear in the terminal, the company says messages, traces and files may be used for ad targeting and some models for training (marked in the picker); sign in once to start.",
+  "title": "[Global] Freebuff: free coding agent, 30h allowance a day",
+  "highlight": "A free coding agent from the Codebuff team: desktop, phone, terminal and web, with no API key and no credit card. Text ads in the app pay for the models, and the free tier refills 30 hours of allowance a day, counted per model (about 15 on the recommended DeepSeek V4.1 Flash), reset at local midnight without rollover.",
+  "regions": "[Global] Some models and allowances vary by region per the terms; no list published",
+  "value": "Free ($0, 30 hours of allowance a day, about 15 on the recommended model)",
+  "content": "The free coding agent from Freebuff and Codebuff: it runs on desktop, phone, terminal and web, costs $0 a month, needs no card or API key, and is paid for by text ads in the app. Usage is measured in hours: the free tier refills 30 hours of allowance daily, counted per model (about 15 hours on the recommended DeepSeek V4.1 Flash), and hours reset at local midnight without rollover. A few models in the Free tab are listed as Unlimited. The figure your signed-in account shows is the one that counts, and users must be 18 or older, with a phone number or ID plus selfie sometimes required.",
+  "conditions": "No card or API key, just a sign-in: the free tier lists 30 hours of allowance refilled daily, counted in hours with per-model multipliers (about 15 on the recommended DeepSeek V4.1 Flash; a few models in the Free tab are marked Unlimited), in one-hour sessions with unlimited messages. Hours reset at midnight local time and do not roll over; sign in to confirm your account's allowance. You must be 18 or older, and the company may ask for a phone number or ID plus a selfie for verification.",
   "steps": [
-   "Install with npm install -g freebuff, or download the desktop app from freebuff.com",
-   "Log in once, then open /model and pick a model without the training note",
-   "Give it one verifiable change in a small project",
-   "Continue the same thread from mobile or the web, remembering the daily reset"
+   "Install with npm install -g freebuff and run it in your project, or use the desktop app",
+   "Sign in once and give it one change you can verify",
+   "Resume with freebuff --continue; chats are stored locally per project",
+   "Remember the allowance resets at local midnight and does not roll over"
   ],
-  "risk": "The price is privacy: the launch material admits messages, traces and files may feed ad targeting and some models train on data, so keep private code on a non-training model or your own key. Region limits can hide the best models, hourly rates drain the allowance quickly, and a brand-new service has no reliability record.",
-  "source": "Freebuff official site (read 2026-11-20: $0 forever, no card, ads pay for models) plus the DEV Community launch write-up (2026-11-19, with the 100 Freebucks and region rules)"
+  "risk": "The trade-off is allowance and privacy: metered models are counted with multipliers, so strong models use up the allowance faster even though a few models in the Free tab say Unlimited; beta allowances and model prices can change, and fair use can pause a session even with hours left. Code runs through cloud models, and the terms version effective 26 December 2026 grant a sublicensable licence over content on models that collect data for training, while requiring one account per person and banning VPN region spoofing.",
+  "source": "Freebuff official Plans page (freebuff.com/plans, read 2026-12-12: $0/month, no card, 30 hours refilled daily, 15 hours on the recommended model, local-midnight reset), the official FAQ (updated 2026-12-08) and the terms of service (last updated 25 November 2026, effective 26 December 2026)"
  },
  "opencode-go-glm500-usage": {
   "title": "[Global] OpenCode Go: $10/month covers $500 of GLM-5.3 usage (through 11/22; Go Plus doubles it)",
