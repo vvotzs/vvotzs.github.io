@@ -1,5 +1,5 @@
 ---
-title: '[美区]Raisin STACK开户奖：最高$1,000（存$10,000起、锁90天，12/31前首笔入金）'
+title: '[美区]Raisin STACK开户奖：最高$1,000（存$10,000起、锁90天，2026-12-31 前）'
 url: raisin-stack-welcome-bonus-1000
 category: bank
 link: https://www.raisin.com/en-us/stack/

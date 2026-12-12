@@ -1,5 +1,5 @@
 ---
-title: '[意区/德区]Satispay新用户€35奖励：码ALBA35，App内消费€5即到账（12/21前）'
+title: '[意区/德区]Satispay新用户€35奖励：码ALBA35，App内消费€5即到账（2026-12-21 前）'
 url: satispay-alba35-35-bonus
 category: bank
 link: https://www.satispay.com/it-it/

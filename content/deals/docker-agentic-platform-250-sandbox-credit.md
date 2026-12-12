@@ -7,7 +7,7 @@ domain: docker.com
 brand: Docker
 value: $250 云 sandbox 算力（平常 $25）
 value_num: 250
-cost: 真正免费
+cost: 免费试用
 value_tier: high
 utility: false
 backlogged: false
@@ -17,7 +17,7 @@ kyc_level: none
 identity_requirement: email
 residency_requirement: none
 phone_requirement: none
-funding_requirement: none
+funding_requirement: card_verify
 platform_requirement:
 - web
 geo_restriction:

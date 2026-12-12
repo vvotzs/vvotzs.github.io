@@ -1,5 +1,5 @@
 ---
-title: '[中国区/国际版]腾讯WorkBuddy：混元Hy4 Flash限时免费（11/16–11/30，额度每日发放）'
+title: '[中国区/全球]腾讯WorkBuddy：混元Hy4 Flash限时免费（11/16–11/30，额度每日发放）'
 url: workbuddy-hy4-flash-free-nov2026
 category: ai
 link: https://www.workbuddy.cn

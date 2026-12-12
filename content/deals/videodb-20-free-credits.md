@@ -20,7 +20,7 @@ conditions: 注册 VideoDB 账号即可（免绑卡）；Claude/ChatGPT 侧需�
 steps:
 - 到 videodb.io 注册，进 console.videodb.io 拿到 API Key
 - Claude 或 ChatGPT 里从插件目录添加 VideoDB 并点授权（或用 MCP 地址 mcp.videodb.io/mcp）
-- 贴一段视频链接或上传文件，让代理找片段并剪好
+- 贴一段视频链接或上传文件，让智能体找片段并剪好
 - 在控制台盯用量，别跑视频生成类任务烧额度
 risk: 一次性 $20、按量消耗，视频生成 $0.5/秒这类单价极快见底；官方未承诺额度长期存在；素材存在其云端（自建 bucket 可留本地），删片前先确认；插件授权会读到你的 Claude/ChatGPT 账户信息。
 source_url: https://x.com/videodb_io/status/2124963775170449589
@@ -42,4 +42,4 @@ steps_en:
 - Watch usage in the console and stay away from video generation to keep the credits
 source_en: 'VideoDB official agents and pricing pages (verified 24 November 2026: $20 of credits, no card, plugin and MCP access, full rate card) + official video-db/skills repository + visitor submission email (24 November 2026, 09:03)'
 ---
-VideoDB 把视频当可查询的数据库：上传或贴链接后，AI 代理能定位片段、剪辑并生成可播放链接。官方 agents 页与 pricing 页写明新账号送 $20 credits、不需要信用卡，接入方式是 Claude / ChatGPT 插件目录添加并授权一次，或直接连 MCP 服务器 https://mcp.videodb.io/mcp（Claude Code、Cursor 同理）。额度按实际用量扣：上传 $0.09/GB、转码 SD $0.004/分钟、HD $0.009/分钟、转写 $0.01/分钟、搜索 $1.50/千次、存储 $0.03/GB/月；生成类最贵，视频 $0.5/秒、配音 $0.15/分钟。$20 大致够 200 分钟 HD 转码加若干次剪辑查询，跑生成会很快见底。
+VideoDB 把视频当可查询的数据库：上传或贴链接后，AI 智能体能定位片段、剪辑并生成可播放链接。官方 agents 页与 pricing 页写明新账号送 $20 credits、不需要信用卡，接入方式是 Claude / ChatGPT 插件目录添加并授权一次，或直接连 MCP 服务器 https://mcp.videodb.io/mcp（Claude Code、Cursor 同理）。额度按实际用量扣：上传 $0.09/GB、转码 SD $0.004/分钟、HD $0.009/分钟、转写 $0.01/分钟、搜索 $1.50/千次、存储 $0.03/GB/月；生成类最贵，视频 $0.5/秒、配音 $0.15/分钟。$20 大致够 200 分钟 HD 转码加若干次剪辑查询，跑生成会很快见底。

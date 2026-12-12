@@ -1,5 +1,5 @@
 ---
-title: '[英区]Asda Mobile PAYG：1 个月套餐开不了 eSIM（2026-12-01 停更归档）'
+title: '[英区]Asda Mobile PAYG：1 个月套餐开不了 eSIM（12/1 停更归档）'
 url: asda-mobile-payg-esim
 category: esim
 link: https://mobile.asda.com/

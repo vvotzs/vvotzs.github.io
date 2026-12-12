@@ -1,5 +1,5 @@
 ---
-title: '[香港]ZA Bank众安银行新客迎新：HK$2,000券包+20%定存加息+USD 30美股券（11/19起）'
+title: '[港区]ZA Bank众安银行新客迎新：HK$2,000券包+20%定存加息+USD 30美股券（11/19起）'
 url: za-bank-mgm-welcome-2000
 category: bank
 link: https://bank.za.group/hk/open-account-mgm

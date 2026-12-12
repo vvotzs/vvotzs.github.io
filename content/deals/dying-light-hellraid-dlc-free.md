@@ -1,5 +1,5 @@
 ---
-title: '[全球]Epic免费领Dying Light Hellraid：原价$9.99的地牢模式DLC（12/13止）'
+title: '[全球]Epic免费领Dying Light Hellraid：原价$9.99的地牢模式DLC（2026-12-12 前）'
 url: dying-light-hellraid-dlc-free
 category: software
 link: https://store.epicgames.com/p/dying-light--hellraid

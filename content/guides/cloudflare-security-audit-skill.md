@@ -90,18 +90,18 @@ Cloudflare 在 2026 年 6 月开源的 `security-audit-skill` 现在有 8.4 万�
 
 ## 先说结论：线索不是实锤
 
-- **它做什么**：把你的编码代理变成代码审计员，读仓库、找漏洞、给修复建议；默认审计不执行你的代码。见第一步。
+- **它做什么**：把你的编码智能体变成代码审计员，读仓库、找漏洞、给修复建议；默认审计不执行你的代码。见第一步。
 - **花多少钱**：官方口径约 $15–$100 模型花费（一次全仓），README 实测样本 $17–$51；增量跑法约为全仓的 1/5。见第二步。
 - **报告怎么读**：`confirmed`、`unclear`、`not checked` 是二次复核的判定，`conditional` 是加在发现上的标记（`Holds if: …`）；默认审计不会产出 `needs_validation`。见第三步。
 - **为什么跑一遍不够**：官方实测单次约等于多轮重复运行总漏洞的一半，重要代码要跑两次。见第四步。
 
 ## 第一步：装之前备齐三样东西
 
-安装方式是把仓库里的 `skills/security-audit` 拷进编码代理的技能目录，或者直接把 README 交给代理让它装；官方文档没有把 Cloudflare 服务注册列为安装前置条件，脚本除了 Node 与 git 不拉别的东西。
+安装方式是把仓库里的 `skills/security-audit` 拷进编码智能体的技能目录，或者直接把 README 交给智能体让它装；官方文档没有把 Cloudflare 服务注册列为安装前置条件，脚本除了 Node 与 git 不拉别的东西。
 
 - **运行环境**：Node.js 18 或更高，加上 git；脚本没有其它依赖。
-- **编码代理**：要支持子代理（sub-agents）的代理，官方点名 OpenCode、Claude Code、Codex、Pi / oh-my-pi。技能目录分别是 `~/.config/opencode/skills/`、`~/.claude/skills/`、`~/.codex/skills/`、`~/.omp/agent/skills/`；要拷贝过去而不是软链，审计中途换了版本会串成两个版本。
-- **模型**：不需要专门的安全模型，用你手上的前沿模型即可。官方建议 driver 和每个代理用同款模型、同推理强度；`medium` 省钱，`high` 更深。
+- **编码智能体**：要支持子智能体（sub-agents）的智能体，官方点名 OpenCode、Claude Code、Codex、Pi / oh-my-pi。技能目录分别是 `~/.config/opencode/skills/`、`~/.claude/skills/`、`~/.codex/skills/`、`~/.omp/agent/skills/`；要拷贝过去而不是软链，审计中途换了版本会串成两个版本。
+- **模型**：不需要专门的安全模型，用你手上的前沿模型即可。官方建议 driver 和每个智能体用同款模型、同推理强度；`medium` 省钱，`high` 更深。
 - **账号**：文档里没有把 Cloudflare 账号、Workers 订阅或 API token 列为前置条件，安装只看 Node、git 和一个强模型。
 
 ## 第二步：三档成本怎么选
@@ -133,15 +133,15 @@ Cloudflare 在 2026 年 6 月开源的 `security-audit-skill` 现在有 8.4 万�
 - **单次约等于一半**：README 的设计原则写，在他们自己的测试里，跑一遍大约只能找出多轮重复运行总漏洞数的一半。
 - **怎么补**：重要代码跑两遍，用 `final-report.cjs --also` 合并；或者用 `advise.cjs --second-pass` 排出第一遍最没读透的三分之一单元，加一轮第二遍审查，比再跑一次全仓便宜。
 - **噪音集中在中低危**：按 Cloudflare 的实测，高危发现大多是真的，中低危约一半是噪音或夸大，所以按严重度分诊，别只数条数。
-- **先看报价**：`advise.cjs --repo <dir>` 会打印这个仓库要跑哪些步骤、多少代理、多久、多少钱，开跑前要批准的就是这个数。
+- **先看报价**：`advise.cjs --repo <dir>` 会打印这个仓库要跑哪些步骤、多少智能体、多久、多少钱，开跑前要批准的就是这个数。
 
 ## 常见问题
 
-- **需要 Cloudflare 账号或付费订阅吗？**：官方文档没有把 Cloudflare 账号或付费订阅列为前置条件。安装只要 Node.js 18 或更高、git、一个支持子代理的编码代理，以及你已有的模型；仓库是 MIT 许可，脚本零依赖。
+- **需要 Cloudflare 账号或付费订阅吗？**：官方文档没有把 Cloudflare 账号或付费订阅列为前置条件。安装只要 Node.js 18 或更高、git、一个支持子智能体的编码智能体，以及你已有的模型；仓库是 MIT 许可，脚本零依赖。
 - **一次全仓审计多少钱、多久？**：博客估一个典型服务约 $15–$100 模型花费；README 实测的中型仓库是 $17–$51、effort `medium` 下 1–2.5 小时，小仓库 20–40 分钟。
 - **它能替代渗透测试吗？**：不能单独替代。默认审计不执行代码，任何依赖部署配置、运行时状态或另一个服务的结论，都只是线索，要在测试环境自己验证。
 - **它和 SkillSpector 有什么区别？**：NVIDIA 的 SkillSpector 是装之前扫描 Agent Skill 有没有投毒、提示注入的风险；security-audit-skill 审的是你的应用代码本身，两层不同。
-- **支持哪些代理？**：OpenCode、Claude Code、Codex、Pi / oh-my-pi，各有自己的技能目录；Codex 要用带 `--sandbox danger-full-access` 的 driver 起。
+- **支持哪些智能体？**：OpenCode、Claude Code、Codex、Pi / oh-my-pi，各有自己的技能目录；Codex 要用带 `--sandbox danger-full-access` 的 driver 起。
 
 ## 提醒与待核实
 

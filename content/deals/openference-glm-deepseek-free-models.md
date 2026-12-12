@@ -1,5 +1,5 @@
 ---
-title: '[全球]Openference：DeepSeek与Inkling $0至12/31（GLM仅至12/4）'
+title: '[全球]Openference：DeepSeek与Inkling $0至2026-12-31（GLM仅至12/4）'
 url: openference-glm-deepseek-free-models
 category: ai
 link: https://openference.com/free-ai-api

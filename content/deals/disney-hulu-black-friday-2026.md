@@ -1,5 +1,5 @@
 ---
-title: '[美区]Disney+×Hulu黑五：$4.99/月锁12个月（省$96，11/30截止）'
+title: '[美区]Disney+×Hulu黑五：$4.99/月锁12个月（省$96，2026-11-30 前）'
 url: disney-hulu-black-friday-2026
 category: software
 link: https://www.disneyplus.com/

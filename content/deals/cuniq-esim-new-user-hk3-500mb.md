@@ -1,5 +1,5 @@
 ---
-title: '[全球]CUniq eSIM新用户HK$3买500MB全球多地体验卡（1天，至12/31）'
+title: '[全球]CUniq eSIM新用户HK$3买500MB全球多地体验卡（1天，至2026-12-31）'
 url: cuniq-esim-new-user-hk3-500mb
 category: esim
 link: https://esim.cuniq.com/en/activity/new-user/MA20260811161005637

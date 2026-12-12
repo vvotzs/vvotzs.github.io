@@ -40,4 +40,4 @@ steps_en:
 - Run Claude Code / Codex with your own model keys; let it pause when the task ends
 source_en: Visitor submission (Gmail 2026-11-19 19:49) + InstaBox official pricing page and docs (checked 2026-11-19)
 ---
-给每个AI代理一台独立云端Linux机器：Firecracker microVM、Debian 13，默认4 vCPU/8 GiB、16 GiB根盘加20 GiB持久盘（挂/data），预装Chromium、桌面环境、Docker、Node.js、Python、Go、Rust以及Claude Code、Codex、OpenCode三套编码代理，登录信息存在/data/home可跨机器带走。免费档$0：1台机器、5个快照、每月100 GiB出网，闲置30分钟自动暂停（状态保留、不计费），单次运行最长120分钟并按使用逐步放宽到480分钟；官方明确免费机器无使用时长上限，关掉就暂停，为突发式代理任务设计。开通只要GitHub或Google账号，npx instabox@latest sh一条命令装CLI并起机器，也可在网页控制台建机器。免费档只能从agent-browser、android、omarchy、ci四个模板创建。
+给每个AI智能体一台独立云端Linux机器：Firecracker microVM、Debian 13，默认4 vCPU/8 GiB、16 GiB根盘加20 GiB持久盘（挂/data），预装Chromium、桌面环境、Docker、Node.js、Python、Go、Rust以及Claude Code、Codex、OpenCode三套编码智能体，登录信息存在/data/home可跨机器带走。免费档$0：1台机器、5个快照、每月100 GiB出网，闲置30分钟自动暂停（状态保留、不计费），单次运行最长120分钟并按使用逐步放宽到480分钟；官方明确免费机器无使用时长上限，关掉就暂停，为突发式智能体任务设计。开通只要GitHub或Google账号，npx instabox@latest sh一条命令装CLI并起机器，也可在网页控制台建机器。免费档只能从agent-browser、android、omarchy、ci四个模板创建。

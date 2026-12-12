@@ -1,5 +1,5 @@
 ---
-title: '[英区]Club Lloyds转户奖£200：开新账户+3个有效直扣（至2027-01-08）'
+title: '[英区]Club Lloyds转户奖£200：开新账户+3个有效直扣（至2027/1/8）'
 url: club-lloyds-switch-200
 category: bank
 link: https://www.lloydsbank.com/current-accounts/switch.html

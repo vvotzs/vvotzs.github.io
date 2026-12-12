@@ -1,5 +1,5 @@
 ---
-title: '[波区]Walutomat eSIM 1GB仅1格罗希：16国可选，11/30截止'
+title: '[波区]Walutomat eSIM 1GB仅1格罗希：16国可选，2026-11-30 前'
 url: walutomat-esim-1grosz
 category: esim
 link: https://www.walutomat.pl/landing/promocja-esim2/

@@ -23,6 +23,22 @@ platform_requirement:
 geo_restriction:
 - KR
 vowifi: n/a
+has_number: false
+phone_number: ''
+cn_roaming: false
+free_sms_roam: false
+long_term_keep: false
+annual_keep_cost: 不适用（3天旅行数据包，用完即止）
+annual_keep_cost_en: Not applicable (three-day travel data pack)
+online_activation: cloud
+local_kyc: false
+euicc_compat: unknown
+euicc_note: 官方未公布第三方eUICC写入限制。
+euicc_note_en: No third-party eUICC restriction published.
+comm_note: 纯数据无号码，官方未提供VoWiFi；仅日本境内可用、不能在中国大陆漫游；每日高速1GB后降速继续不限量；购买后180天内发码、发码后90天有效。
+comm_note_en: Data only with no number and no VoWiFi; usable in Japan only, with no mainland China roaming; unlimited at reduced speed after 1GB of daily high-speed data; the voucher is issued within 180 days of purchase and valid for 90 days.
+comm_source: ktmmobile.com 活动页 2026-11-30
+comm_verified: '2026-11-30'
 start: '2026-11-24'
 end: '2026-11-30'
 conditions: 仅mobi首次购买用户、一人一次，两款只能选一款；需在直营店下单并用韩国手机号+邮箱在App验证；仅日本境内数据、不支持中国大陆漫游；180天内发行、发行后90天内使用；库存售完提前结束。
@@ -32,7 +48,7 @@ steps:
 - 在 mobi App 用韩国手机号与邮箱完成验证并登记 eSIM
 - 出发前在韩国做开通检查，落地日本把数据线路切到这张 eSIM
 risk: 需韩国手机号与App验证，中国大陆用户实际很难参加；0元只限日本两款之一，别的国家只是折扣；库存售完即止且不预告；不限量档每天高速1GB后降到384Kbps；仅日本境内，回国或去中国大陆都不能漫游。
-source: kt M모바일官方直营店活动页「eSIM 로밍 mobi, 가을 맞이 단독 0원 혜택」（2026-11-24复核：活动期2026-11-24至11-30，日本不限量3天9,625→0韩元 与 1GB/日3天×2 5,400→0韩元，两款二选一）+ 알뜰에코说明（2026-11-19，1GB/日3天=每天1GB后384Kbps、两张为3天券×2）；2026-11-25 复核：官方活动页写明 11-24 至 11-30，mobi 首购日本无限 3 天 0 韩元，二选一；2026-11-26 复核：活动页 200 仍在（『eSIM 로밍 mobi, 가을 맞이 단독 0원 혜택✈️』），活动 11/24–11/30 未变；2026-11-27 复核：kt M모바일 活动页仍写 2026.11.24–11.30、mobi 首购日本 3 天不限量或 1GB/日×3 天 0 元，两款二选一；2026-11-28 复核：kt M모바일 活动页 200，仍写 2026.11.24~11.30，mobi 首购日本「无制限3日」9,625→0원 与 1GB/日×3日二选一，条款未变；2026-11-29 复核：活动页 200，仍写 2026.11.24–11.30、mobi 首购日本「무제한 3일」9,625→0韩元 与 1GB/日×3天×2张 5,400→0韩元 二选一，本人限1件、App需手机号与邮箱验证，条款未变
+source: kt M모바일官方直营店活动页「eSIM 로밍 mobi, 가을 맞이 단독 0원 혜택」（2026-11-24复核：活动期2026-11-24至11-30，日本不限量3天9,625→0韩元 与 1GB/日3天×2 5,400→0韩元，两款二选一）+ 알뜰에코说明（2026-11-19，1GB/日3天=每天1GB后384Kbps、两张为3天券×2）；2026-11-25 复核：官方活动页写明 11-24 至 11-30，mobi 首购日本无限 3 天 0 韩元，二选一；2026-11-26 复核：活动页 200 仍在（『eSIM 로밍 mobi, 가을 맞이 단독 0원 혜택✈️』），活动 11/24–11/30 未变；2026-11-27 复核：kt M모바일 活动页仍写 2026.11.24–11.30、mobi 首购日本 3 天不限量或 1GB/日×3 天 0 元，两款二选一；2026-11-28 复核：kt M모바일 活动页 200，仍写 2026.11.24~11.30，mobi 首购日本「无制限3日」9,625→0원 与 1GB/日×3日二选一，条款未变；2026-11-29 复核：活动页 200，仍写 2026.11.24–11.30、mobi 首购日本「무제한 3일」9,625→0韩元 与 1GB/日×3天×2张 5,400→0韩元 二选一，本人限1件、App需手机号与邮箱验证，条款未变；2026-12-13 合并重复条目：mobi 首发 0 元与 kt M모바일 日本 eSIM 1+1 是同一活动页（ktmmobile.com eventDetail.do?ntcartSeq=1772、同一 11/24–11/30 窗口），旧条目 mobiesim-japan-3day-unlimited-free 的 eSIM 通信参数与「售完提前结束、须韩国号认证」口径并入本条，旧 id 改跳转
 last_verified: '2026-11-29'
 verified: true
 draft: false

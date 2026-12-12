@@ -1,5 +1,5 @@
 ---
-title: '[菲区]菲航myPAL eSIM×Kolet：免费1GB/48小时，全球190国可用（支持中国大陆漫游）'
+title: '[菲区/全球]菲航myPAL eSIM×Kolet：免费1GB/48小时，全球190国可用（支持中国大陆漫游）'
 url: mypal-kolet-free-1gb-esim
 category: esim
 link: https://www.philippineairlines.com/us/en/mypal-travel-boost/mypal-esim.html

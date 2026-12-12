@@ -1,5 +1,5 @@
 ---
-title: '[全球]TravelKon黑五：每日1款旅行eSIM 5折、全站7折至11/30（越南/日本/欧洲/东南亚）'
+title: '[全球]TravelKon黑五：每日1款旅行eSIM 5折、全站7折至2026-11-30（越南/日本/欧洲/东南亚）'
 url: travelkon-bfcm-50off-esim
 category: esim
 link: https://www.travelkon.com.au/product/japan-esim-kddi/

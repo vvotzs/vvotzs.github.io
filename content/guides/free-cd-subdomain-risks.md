@@ -151,7 +151,7 @@ body_en: |
 
 - nic.cd 公告写明：SCPT（前身 OCPT）「is now the only operator authorized to accept registrations and updates for .CD domain names」。
 - 同一份公告以「注册局管理存在违规」为由，取消了 CONIC、Webnet Africa、Mikuba 的合同，注册局服务器收回 SCPT 掌控。
-- 公告要求各注册商发邮件申请，重新拿回代理资格——这就是为什么 .cd 到今天还是人工邮件流程，而不是 API。
+- 公告要求各注册商发邮件申请，重新拿回智能体资格——这就是为什么 .cd 到今天还是人工邮件流程，而不是 API。
 
 ### 注册商现在怎么做
 

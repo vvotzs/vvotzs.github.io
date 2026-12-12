@@ -110,7 +110,7 @@ body_en: |
   - [BigModel pricing](https://docs.bigmodel.cn/cn/guide/start/pricing): Free Flash models and which ones are paid.
   - [Ark free inference quota](https://www.volcengine.com/docs/ark/free-inference-quota): 500k tokens per model for new users and how to activate.
 ---
-OpenCode 是开源的终端 AI 编程代理，自带一批限时免费模型，也能用 /connect 接入任何一家模型平台。免费的路子大致三条：客户端内置的限免模型、各平台的免费 API 档、以及在自己电脑上跑的本地模型。
+OpenCode 是开源的终端 AI 编程智能体，自带一批限时免费模型，也能用 /connect 接入任何一家模型平台。免费的路子大致三条：客户端内置的限免模型、各平台的免费 API 档、以及在自己电脑上跑的本地模型。
 
 ## 先说结论：先用内置限免，再接一家免费 API 兜底
 
@@ -120,9 +120,9 @@ OpenCode 是开源的终端 AI 编程代理，自带一批限时免费模型，�
 
 ## 第一步：先读懂限额口径，RPM、RPD 与 TPD
 
-免费档几乎都按这几种口径限流，编程代理一次任务会连发很多请求。
+免费档几乎都按这几种口径限流，编程智能体一次任务会连发很多请求。
 
-RPM 是每分钟请求数，RPD 是每天请求数，TPM / TPD 是每分钟 / 每天 token 数。编程代理读文件、改代码、跑工具时会连续发请求，每天 50 次的额度可能一两个任务就用完；看免费档时先看 RPD 与 TPD，再看 RPM。
+RPM 是每分钟请求数，RPD 是每天请求数，TPM / TPD 是每分钟 / 每天 token 数。编程智能体读文件、改代码、跑工具时会连续发请求，每天 50 次的额度可能一两个任务就用完；看免费档时先看 RPD 与 TPD，再看 RPM。
 
 - **限时免费**：OpenCode 内置的 Free 模型、各家的新模型首发限免：不用注册别的平台，但随时可能转收费或下架。
 - **长期免费档**：OpenRouter、NIM、Groq、Gemini、Cloudflare、智谱 Flash 等：没有到期日，靠 RPM / RPD / TPD 或每日额度限流，规则也会调整。

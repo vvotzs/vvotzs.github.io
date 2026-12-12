@@ -144,7 +144,7 @@ Claude Code 文档说，token 消耗随上下文大小增加；以下做法都�
 
 - **换任务就 /clear**：切到不相关的工作时用 /clear 重新开始，旧上下文会在之后每条消息里白白消耗 token；想回头找，先 /rename 再清，之后用 /resume。
 - **/compact 带上指示**：/compact 后面写明要保留什么，例如只保留代码示例和 API 用法；也可以在项目 CLAUDE.md 里写压缩说明。
-- **用 /usage 找大头**：订阅用户在 /usage 里能看到技能、子代理、插件、MCP 服务器各占多少，以及逐条建议。
+- **用 /usage 找大头**：订阅用户在 /usage 里能看到技能、子智能体、插件、MCP 服务器各占多少，以及逐条建议。
 - **按任务选模型**：文档建议大多数编码任务用 Sonnet，复杂架构和多步推理再用 Opus，用 /model 随时切换。
 - **不让它读的文件用 deny 规则**：Claude Code 没有官方的 .claudeignore；官方方式是在 settings.json 的 permissions.deny 里写 Read 规则，例如 Read(./.env)。这首先是权限控制，能否明显省用量官方没写（待核实）。
 

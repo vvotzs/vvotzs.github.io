@@ -1,5 +1,5 @@
 ---
-title: '[全球]LiveTerminal Lite黑五12个月免费：4C/8GB/10GB NVMe、不限流量（11/30前注册）'
+title: '[全球]LiveTerminal Lite黑五12个月免费：4C/8GB/10GB NVMe、不限流量（2026-11-30 前）'
 url: liveterminal-lite-12m-free-trial
 category: cloud
 link: https://liveterminal.ai/

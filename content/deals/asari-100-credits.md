@@ -1,5 +1,5 @@
 ---
-title: '[全球]Asari AI送$20推理额度：名额有限，至12-31'
+title: '[全球]Asari AI送$20推理额度：名额有限，至2026-12-31'
 url: asari-100-credits
 category: ai
 link: https://asari.ai/

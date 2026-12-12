@@ -1,5 +1,5 @@
 ---
-title: '[香港]3HK SoSIM eSIM：HK$33云开+852号码（50GB/30天），保号增值即可'
+title: '[港区]3HK SoSIM eSIM：HK$33云开+852号码（50GB/30天），保号增值即可'
 url: sosim-hk-esim-33-number
 category: esim
 link: https://www.sosimhk.com/en/guide/esim.html

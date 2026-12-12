@@ -1,5 +1,5 @@
 ---
-title: '[香港]NodeSeek二手：Wawo HK-Simple-1G年付¥158，按剩余价值9折¥143.28出（2027-10-17到期）'
+title: '[港区]NodeSeek二手：Wawo HK-Simple-1G年付¥158，按剩余价值9折¥143.28出（2027/10/17到期）'
 url: wawo-hk-simple-1g-secondhand
 category: cloud
 link: https://www.nodeseek.com/post-1067333-1

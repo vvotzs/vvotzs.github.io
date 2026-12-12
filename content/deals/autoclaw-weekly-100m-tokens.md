@@ -1,5 +1,5 @@
 ---
-title: '[中国区/全球]智谱AutoClaw每周福利：登录领1亿Tokens（至11/22）'
+title: '[中国区/全球]智谱AutoClaw每周福利：登录领1亿Tokens（至2026-11-22）'
 url: autoclaw-weekly-100m-tokens
 category: ai
 link: https://autoclaw.zhipuai.cn/blog/news/M11W3/

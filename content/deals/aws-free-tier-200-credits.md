@@ -16,12 +16,12 @@ regions: '[全球] AWS 新版注册（Sign up for AWS）；仅限从未有过 AW
 kyc_level: none
 start: '2026-09-16'
 end: ''
-conditions: 只对全新客户，有AWS账号历史的进Paid plan并要绑卡；多数免卡，但可能随机要求$1预授权验证（3–5天释放）；新版入口分批推送，部分账号看不到；第二笔$100需在控制台任务页完成试用；Free plan只能访问部分服务；额度6个月不延长，到期90天内不升级就删档；公网IPv4与超额用量从额度扣。EC2用密钥对SSH、安全组自行放行端口（默认22）；Lightsail一键SSH、套餐自带公网IPv4，静态IP挂机免费、闲置超1小时$0.005/小时。
+conditions: 多数新客户注册免卡，可能随机要求 $1 预授权验证（3–5 天释放）；只对全新客户，有 AWS 账号历史的进 Paid plan 并要绑卡；新版入口分批推送，部分账号看不到；第二笔$100需在控制台任务页完成试用；Free plan只能访问部分服务；额度6个月不延长，到期90天内不升级就删档；公网IPv4与超额用量从额度扣。EC2用密钥对SSH、安全组自行放行端口（默认22）；Lightsail一键SSH、套餐自带公网IPv4，静态IP挂机免费、闲置超1小时$0.005/小时。
 steps:
 - 打开 aws.amazon.com/start-here，点 Create account，选 Google／GitHub／Apple／Amazon 登录
 - 填姓名、地址、电话并验证邮箱，多数情况不用填卡
 - 进控制台看 Free Tier 任务页，按提示跑一遍 EC2、RDS、Lambda、Bedrock、Budgets 拿第二笔 $100
-- 要用编码代理就把控制台给的 MCP 提示词粘进 Kiro／Claude Code／Cursor
+- 要用编码智能体就把控制台给的 MCP 提示词粘进 Kiro／Claude Code／Cursor
 - 免费期结束前把资源删掉，避免升级付费后计费
 risk: 新版注册仍在灰度，不是所有账号都能看到免卡入口；被要求补卡时有 $1 预授权；Free plan 只覆盖指定服务与额度，超额或升级后照常计费；6 个月后账号自动关闭，忘了备份就丢数据；公网 IPv4 按小时计费，几个闲置地址就能吃掉不少额度；Lightsail 已无独立免费试用，别再按旧攻略找 0 元套餐。
 source_url: https://aws.amazon.com/blogs/aws/aws-reimagines-the-getting-started-experience/

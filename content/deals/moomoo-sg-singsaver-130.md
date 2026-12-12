@@ -1,5 +1,5 @@
 ---
-title: '[新加坡]moomoo×SingSaver：入金S$2,000留30天送S$130现金（码SINGSAVER88，12/1–2027-01-03）'
+title: '[新加坡]moomoo×SingSaver：入金S$2,000留30天送S$130现金（码SINGSAVER88，12/1–2027/1/3）'
 url: moomoo-sg-singsaver-130
 category: bank
 link: https://www.singsaver.com.sg/investment/products/moomoo-trading

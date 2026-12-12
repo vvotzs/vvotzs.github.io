@@ -1,5 +1,5 @@
 ---
-title: '[德区]UnHackMe完整版免费：UVP €24.95，授权无期限（至12/7）'
+title: '[德区]UnHackMe完整版免费：UVP €24.95，授权无期限（至2026-12-07）'
 url: unhackme-full-version-free
 category: software
 link: https://www.snapfrog.de/dph/adventsdeal05-2026

@@ -1,5 +1,5 @@
 ---
-title: '[新加坡]Singlife旅险×Nomad：投保免费送1GB全球eSIM（至12/31）'
+title: '[新加坡]Singlife旅险×Nomad：投保免费送1GB全球eSIM（至2026-12-31）'
 url: singlife-nomad-free-1gb-esim
 category: esim
 link: https://singlife.com/content/dam/public/sg/documents/singlife-nomad-free-eSIM-terms-and-conditions-19June2026.pdf

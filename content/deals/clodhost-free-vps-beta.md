@@ -7,7 +7,7 @@ domain: clodhost.com
 brand: ClodHost
 value: 2核4GB/40GB NVMe 永久免费（官方零售$24.95/月）+首年免费域名
 value_num: 0
-cost: 真正免费
+cost: 免费试用
 value_tier: low
 utility: false
 backlogged: false

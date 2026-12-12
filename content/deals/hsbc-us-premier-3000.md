@@ -1,5 +1,5 @@
 ---
-title: '[美区]HSBC Premier支票新客最高$3,000：存$5万得$1,000（12/31前开户，须保持3个完整月）'
+title: '[美区]HSBC Premier支票新客最高$3,000：存$5万得$1,000（2026-12-31 前，须保持3个完整月）'
 url: hsbc-us-premier-3000
 category: bank
 link: https://www.us.hsbc.com/checking-accounts/campaigns/premier-relationship/
@@ -11,7 +11,7 @@ cost: 需要充值
 value_tier: high
 utility: false
 backlogged: false
-highlight: 12/31 前开 HSBC 美国 Premier 支票账户，30 天内存入新钱并保持 3 个完整月：$5 万–$9.99 万得 $1,000，$10 万档 $1,500，$25 万档 $2,000，$50 万以上 $3,000
+highlight: 12/31 前开 HSBC 美国 Premier 支票账户，30 天内存入新钱并保持 3 个完整月：$50,000–$99,999 得 $1,000，$100,000–$249,999 得 $1,500，$250,000–$499,999 得 $2,000，$500,000 以上得 $3,000
 regions: '[美区] 美国 HSBC Premier 支票；官网限身处其列明国家之一的申请人（待核实）'
 kyc_level: cn_ok
 kyc_note: 官网要求申请人身处列明国家之一（社区教程称含中国，以申请页列表为准）；需护照与地址证明，$5 万起入金
@@ -50,4 +50,4 @@ steps_en:
 source_en: 'HSBC US Premier campaign page and FAQ (read 2026-11-26: 12/31 opening deadline, four tiers, 30-day funding, 3-month hold, marketing opt-in, 8-week payout, $50k tier still pays the monthly fee)'
 brand_en: HSBC
 ---
-HSBC 美国 Premier 新客开户奖分四档：开 Premier 支票账户后 30 天内，往存款和/或合资格投资账户转入新钱 $5 万–$9.99 万得 $1,000、$10 万–$24.99 万得 $1,500、$25 万–$49.99 万得 $2,000、$50 万以上得 $3,000，并从开户次月起连续保持 3 个完整月，达标后 8 周内入账。须全程保持订阅 HSBC 营销邮件。注意：$5 万只够拿奖，不足以免 Premier 每月 $50 账户费，免月费要么账户总值 $10 万、要么月直存 $5,000、要么有 HSBC 美国房贷或 Private Bank 身份。
+HSBC 美国 Premier 新客开户奖分四档：开 Premier 支票账户后 30 天内，往存款和/或合资格投资账户转入新钱 $50,000–$99,999 得 $1,000、$100,000–$249,999 得 $1,500、$250,000–$499,999 得 $2,000、$500,000 以上得 $3,000，并从开户次月起连续保持 3 个完整月，达标后 8 周内入账。须全程保持订阅 HSBC 营销邮件。注意：$5 万只够拿奖，不足以免 Premier 每月 $50 账户费，免月费要么账户总值 $10 万、要么月直存 $5,000、要么有 HSBC 美国房贷或 Private Bank 身份。

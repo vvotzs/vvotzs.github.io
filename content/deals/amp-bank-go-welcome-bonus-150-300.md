@@ -1,5 +1,5 @@
 ---
-title: '[澳区]AMP Bank GO开户奖A$150/A$300：12/31前入金并保持31天余额（限前2,700名）'
+title: '[澳区]AMP Bank GO开户奖A$150/A$300：2026-12-31 前入金并保持31天余额（限前2,700名）'
 url: amp-bank-go-welcome-bonus-150-300
 category: bank
 link: https://www.amp.com.au/personal-banking/everyday-money

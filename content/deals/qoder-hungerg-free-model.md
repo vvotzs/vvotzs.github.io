@@ -1,5 +1,5 @@
 ---
-title: '[全球]Qoder匿名模型HungerG限免一周：个人用户0扣Credits（11/30止，有每日勤用上限）'
+title: '[全球]Qoder匿名模型HungerG限免一周：个人用户0扣Credits（2026-11-30 前，有每日勤用上限）'
 url: qoder-hungerg-free-model
 category: ai
 link: https://docs.qoder.com/ja/events/hungerg-free
@@ -16,7 +16,7 @@ regions: '[全球] Qoder国际版个人账号；Teams与Enterprise不参与，Hu
 kyc_level: none
 start: '2026-11-23'
 end: '2026-11-30'
-conditions: 需注册或登录Qoder国际版个人账号（Teams/Enterprise看不到HungerG）；只在Qoder与Qoder IDE里生效，JetBrains插件、CLI、QoderWake、云代理、移动端与网页版暂不支持；官方禁止中转转卖与共享账号。
+conditions: 需注册或登录Qoder国际版个人账号（Teams/Enterprise看不到HungerG）；只在Qoder与Qoder IDE里生效，JetBrains插件、CLI、QoderWake、云智能体、移动端与网页版暂不支持；官方禁止中转转卖与共享账号。
 steps:
 - 注册或登录Qoder国际版个人账号
 - 把Qoder或Qoder IDE更新到最新版

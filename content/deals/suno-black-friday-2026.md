@@ -1,5 +1,5 @@
 ---
-title: '[全球]Suno黑五年付再减30%：Pro首年$67.20、Premier $201.60（至12/1，免费档每日50 credits）'
+title: '[全球]Suno黑五年付再减30%：Pro首年$67.20、Premier $201.60（至2026-12-01，免费档每日50 credits）'
 url: suno-black-friday-2026
 category: ai
 link: https://suno.com/pricing

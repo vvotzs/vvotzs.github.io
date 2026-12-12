@@ -1,5 +1,5 @@
 ---
-title: '[美区]Ally支票账户$300：每月直存$1,000连拿6个月（码ALLY300，延至12/10）'
+title: '[美区]Ally支票账户$300：每月直存$1,000连拿6个月（码ALLY300，延至2026-12-10）'
 url: ally-spending-300
 category: bank
 link: https://www.ally.com/ally300/

@@ -18,7 +18,7 @@ kyc_note: 需马来西亚证件或6个月内马来西亚地址证明
 identity_requirement: photo_id
 residency_requirement: local_address
 phone_requirement: local_number
-funding_requirement: none
+funding_requirement: purchase
 platform_requirement:
 - ios
 - android

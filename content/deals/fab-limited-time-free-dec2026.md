@@ -1,5 +1,5 @@
 ---
-title: '[全球]Fab限时免费3款付费素材：玩具工坊场景／NPC视觉系统PRO／模块化地铁隧道（至12/15）'
+title: '[全球]Fab限时免费3款付费素材：玩具工坊场景／NPC视觉系统PRO／模块化地铁隧道（至2026-12-15）'
 url: fab-limited-time-free-dec2026
 category: software
 link: https://www.fab.com/limited-time-free

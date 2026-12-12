@@ -1,5 +1,5 @@
 ---
-title: '[马来]U Mobile ULTRA5G免费试用7天：10GB+无限本地通话'
+title: '[马区]U Mobile ULTRA5G免费试用7天：10GB+无限本地通话'
 url: umobile-ultra5g-trial-7d
 category: esim
 link: https://www.u.com.my/en/personal/ultra5g-trial

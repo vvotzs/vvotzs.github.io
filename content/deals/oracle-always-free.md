@@ -7,7 +7,8 @@ domain: oracle.com
 brand: Oracle
 value: $300 额度
 value_num: 300
-cost: 真正免费
+cost: 免费试用
+funding_requirement: card_verify
 value_tier: high
 utility: true
 backlogged: false

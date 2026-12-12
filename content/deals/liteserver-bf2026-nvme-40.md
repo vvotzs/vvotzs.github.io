@@ -1,5 +1,5 @@
 ---
-title: '[荷兰区]LiteServer黑五：NVMe VPS年付6折（码BF2026-NVME）、虚拟主机4折'
+title: '[荷区]LiteServer黑五：NVMe VPS年付6折（码BF2026-NVME）、虚拟主机4折'
 url: liteserver-bf2026-nvme-40
 category: cloud
 link: https://liteserver.nl/black-friday/

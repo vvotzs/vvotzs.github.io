@@ -1,5 +1,5 @@
 ---
-title: '[美区]BMO Relationship Checking最高$1,000+Growth Money Market$1,000（需专属码，至2027-03-02）'
+title: '[美区]BMO Relationship Checking最高$1,000+Growth Money Market$1,000（需专属码，至2027/3/2）'
 url: bmo-relationship-checking-2000
 category: bank
 link: https://www.bmo.com/en-us/main/personal/checking-accounts/relationship-bonus/

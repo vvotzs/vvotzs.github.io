@@ -1,5 +1,5 @@
 ---
-title: '[港区]滙豐Red信用卡迎新加碼：碼HSBCRED首60天簽HK$12,000，合共HK$850獎賞錢（11/30前申請）'
+title: '[港区]滙豐Red信用卡迎新加碼：碼HSBCRED首60天簽HK$12,000，合共HK$850獎賞錢（2026-11-30 前）'
 url: hsbc-hk-red-welcome-850
 category: bank
 link: https://www.hsbc.com.hk/zh-hk/credit-cards/products/red/

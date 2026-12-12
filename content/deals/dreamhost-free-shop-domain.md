@@ -1,5 +1,5 @@
 ---
-title: '[全球]DreamHost免费.SHOP域名首年：仅现有客户，12-01至01-31，续费$34.99/年'
+title: '[全球]DreamHost免费.SHOP域名首年：仅现有客户，12/1至2027-01-31，续费$34.99/年'
 url: dreamhost-free-shop-domain
 category: cloud
 link: https://www.dreamhost.com/news/announcements/sell-on-your-own-terms-free-shop-domain/
@@ -7,7 +7,7 @@ domain: dreamhost.com
 brand: DreamHost
 value: 首年免费（续费 $34.99/年）
 value_num: 34.99
-cost: 真正免费
+cost: 需要交易量
 value_tier: low
 utility: false
 backlogged: false

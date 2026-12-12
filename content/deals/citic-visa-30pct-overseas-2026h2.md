@@ -1,5 +1,5 @@
 ---
-title: '[中国区]中信银行Visa信用卡境外消费笔笔最高返30%：月返上限$300（至12/31，需报名）'
+title: '[中国区]中信银行Visa信用卡境外消费笔笔最高返30%：月返上限$300（至2026-12-31，需报名）'
 url: citic-visa-30pct-overseas-2026h2
 category: bank
 link: https://creditcard.ecitic.com/h5/shenqing/260317_3/index.html

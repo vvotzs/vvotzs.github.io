@@ -1,5 +1,5 @@
 ---
-title: '[全球]World of Warships礼包限免$24.20（12/25止）'
+title: '[全球]World of Warships礼包限免$24.20（2026-12-25 前）'
 url: wows-ishizuchi-starter-pack-free
 category: software
 link: https://store.steampowered.com/app/844890/

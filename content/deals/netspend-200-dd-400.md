@@ -46,7 +46,7 @@ steps_en:
 - Apply for the Debit Account at netspend.com/signup/debitaccount/offer-200 and verify your identity
 - Move your payroll or government benefit direct deposit to the new account
 - Reach $400 within 60 days and keep the deposit running to day 90
-- Check for the $202 credit 5-7 business days after day 90, then decide whether to keep the account
+- Check for the $200 credit 5-7 business days after day 90, then decide whether to keep the account
 source_en: NetSpend official offer terms (read 2026-11-23) + UScardforum thread and replies (2026-11-23) + NodeSeek post + Doctor of Credit (updated 2026-11-23)
 ---
 2026-05-01至2027-12-31期间新开Netspend Prepaid Card或Debit Account、激活并通过身份验证，60天内收到合计$400以上Direct Deposit并保持到第90天，5–7个工作日内到账$200；每个SSN限一次。ACH转账、P2P与退税不算直存。可选储蓄账户余额$2,000以内6.00% APY、超出0.50%。账户由Pathward, N.A.托管，FDIC成员。

@@ -1,5 +1,5 @@
 ---
-title: '[英区]J.P. Morgan个人投资：11/30前单笔投入£1,000留6个月，送£100现金'
+title: '[英区]J.P. Morgan个人投资：2026-11-30 前单笔投入£1,000留6个月，送£100现金'
 url: jpm-personal-investing-invest-1000-100
 category: bank
 link: https://www.personalinvesting.jpmorgan.com/promo/invest-1000-earn-100

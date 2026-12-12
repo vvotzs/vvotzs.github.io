@@ -1,5 +1,5 @@
 ---
-title: '[欧区]Mistral Vibe Pro：欧洲开发者凭码LECHONK免费3个月（$45）'
+title: '[EEA欧区]Mistral Vibe Pro：欧洲开发者凭码LECHONK免费3个月（$45）'
 url: mistral-vibe-pro-lechonk-3m
 category: ai
 link: https://admin.mistral.ai/subscription/upgrade/redeem?redeem_code=LECHONK

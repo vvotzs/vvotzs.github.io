@@ -1,5 +1,5 @@
 ---
-title: '[非美47国]Ethena Pay周末抽10人各$1,000：免消费可免费报名（至12/1，50%返现两档均已用尽）'
+title: '[非美47国]Ethena Pay周末抽10人各$1,000：免消费可免费报名（至2026-11-30，50%返现两档均已用尽）'
 url: ethena-pay-black-friday-50-cashback
 category: crypto
 link: https://pay.ethena.fi/promotions

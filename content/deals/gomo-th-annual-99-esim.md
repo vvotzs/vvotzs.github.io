@@ -1,5 +1,5 @@
 ---
-title: '[泰国]GOMO by AIS 99铢/年：10GB 5G全年+10分钟通话，可选eSIM'
+title: '[泰区]GOMO by AIS 99铢/年：10GB 5G全年+10分钟通话，可选eSIM'
 url: gomo-th-annual-99-esim
 category: esim
 link: https://www.ais.th/consumers/package/exclusive-plan/gomo/package

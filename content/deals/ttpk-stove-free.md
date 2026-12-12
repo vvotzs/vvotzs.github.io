@@ -1,5 +1,5 @@
 ---
-title: '[全球]STOVE免费领TTPK：竖屏像素节奏动作（原价KRW 3,400，至12/24）'
+title: '[全球]STOVE免费领TTPK：竖屏像素节奏动作（原价KRW 3,400，至2026-12-24）'
 url: ttpk-stove-free
 category: software
 link: https://store.onstove.com/en/games/107166

@@ -1,5 +1,5 @@
 ---
-title: '[韩区]SKT air×Musinsa黑五：7–71GB四档套餐12个月实付0韩元（至12/2）'
+title: '[韩区]SKT air×Musinsa黑五：7–71GB四档套餐12个月实付0韩元（至2026-12-02）'
 url: skt-air-musinsa-zero-won-12m
 category: esim
 link: https://sktair-event.com/musinsa/

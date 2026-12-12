@@ -1,5 +1,5 @@
 ---
-title: '[中国区]千问办公MiniMax M3.1 Flash限免：对话创作7天不耗积分（12/2截止）'
+title: '[中国区]千问办公MiniMax M3.1 Flash限免：对话创作7天不耗积分（2026-12-02 前）'
 url: qwenwork-minimax-m31-flash-free
 category: ai
 link: https://docs.qwenwork.cn/activity/minimax-m3-1-flash-free

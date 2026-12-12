@@ -1,5 +1,5 @@
 ---
-title: '[美区]TD Bank新支票账户：$300/$200直存奖励（至2027-01-30）'
+title: '[美区]TD Bank新支票账户：$300/$200直存奖励（至2027/1/30）'
 url: td-bank-checking-300
 category: bank
 link: https://www.td.com/us/en/personal-banking/checking-and-saving-bonus

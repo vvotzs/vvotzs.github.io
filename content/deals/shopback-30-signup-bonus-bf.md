@@ -1,5 +1,5 @@
 ---
-title: '[多区]ShopBack黑五新用户$30注册奖励：消费$10并攒$10返现，11/30截止'
+title: '[多区]ShopBack黑五新用户$30注册奖励：消费$10并攒$10返现，2026-11-30 前'
 url: shopback-30-signup-bonus-bf
 category: bank
 link: https://www.shopback.com/signup-referred

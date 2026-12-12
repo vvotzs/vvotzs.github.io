@@ -1,5 +1,5 @@
 ---
-title: '[全球/国际站]阿里云国际站新客$200算力金：首购前申领、无最低消费（60天有效）'
+title: '[全球]阿里云国际站新客$200算力金：首购前申领、无最低消费（60天有效）'
 url: alibabacloud-intl-200-credit
 category: cloud
 link: https://www.alibabacloud.com/en/campaign/smb-coupon

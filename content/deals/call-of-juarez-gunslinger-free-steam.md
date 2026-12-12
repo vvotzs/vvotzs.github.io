@@ -1,5 +1,5 @@
 ---
-title: '[全球]Steam限免Call of Juarez: Gunslinger：$14.99→$0永久入库（12/11止）'
+title: '[全球]Steam限免Call of Juarez: Gunslinger：$14.99→$0永久入库（2026-12-11 前）'
 url: call-of-juarez-gunslinger-free-steam
 category: software
 link: https://store.steampowered.com/app/204450/

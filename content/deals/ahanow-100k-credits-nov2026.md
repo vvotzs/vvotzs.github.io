@@ -1,5 +1,5 @@
 ---
-title: '[全球]AhaNow新号送10万Credits（11/26前）：脚本出解说视频'
+title: '[全球]AhaNow新号送10万Credits（2026-11-26 前）：脚本出解说视频'
 url: ahanow-100k-credits-nov2026
 category: ai
 link: https://app.ahanow.ai/

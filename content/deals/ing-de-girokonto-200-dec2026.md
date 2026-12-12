@@ -1,5 +1,5 @@
 ---
-title: '[德区]ING Girokonto开户奖€200：连续2个月入账（12/15前开户）'
+title: '[德区]ING Girokonto开户奖€200：连续2个月入账（2026-12-15 前）'
 url: ing-de-girokonto-200-dec2026
 category: bank
 link: https://www.ing.de/girokonto/

@@ -1,5 +1,5 @@
 ---
-title: '[全球]Eskimo礼品码ESIMKART1GB：新用户领1GB全球eSIM（2年有效，至11/30）'
+title: '[全球]Eskimo礼品码ESIMKART1GB：新用户领1GB全球eSIM（2年有效，至2026-11-30）'
 url: eskimo-gift-1gb-code
 category: esim
 link: https://www.eskimo.travel/en/free-esim

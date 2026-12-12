@@ -1,5 +1,5 @@
 ---
-title: '[全球]VideoProc圣诞日历2026：Converter AI V7.8＋26款软件全免费（$1,340，至12/27）'
+title: '[全球]VideoProc圣诞日历2026：Converter AI V7.8＋26款软件全免费（$1,340，至2026-12-27）'
 url: videoproc-christmas-advent-2026
 category: software
 link: https://www.videoproc.com/campaign/adventscalender.htm

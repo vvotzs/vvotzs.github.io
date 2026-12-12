@@ -1,5 +1,5 @@
 ---
-title: '[香港]SoSIM新卡HK$33：50GB变100GB+免费转eSIM（至11/30）'
+title: '[港区]SoSIM新卡HK$33：50GB变100GB+免费转eSIM（至2026-11-30）'
 url: sosim-hk-33-100gb-esim
 category: esim
 link: https://www.sosimhk.com/en/offer/sosim-new-joiners.html

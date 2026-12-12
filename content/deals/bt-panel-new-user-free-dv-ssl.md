@@ -1,5 +1,5 @@
 ---
-title: '[中国区]宝塔面板新用户装13.2.0免费领一年期DV商用SSL证书：限4,000张，11/30截止'
+title: '[中国区]宝塔面板新用户装13.2.0免费领一年期DV商用SSL证书：限4,000张，2026-11-30 前'
 url: bt-panel-new-user-free-dv-ssl
 category: cloud
 link: https://docs.bt.cn/notices/bt-panel-13-2-0-free-ssl/

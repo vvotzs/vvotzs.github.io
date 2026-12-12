@@ -7,7 +7,7 @@ domain: cloud.google.com
 brand: Google Cloud
 value: e2-micro + 30GB 标准盘 + 1GB 出站/月（$0，长期）
 value_num: 0
-cost: 真正免费
+cost: 免费试用
 value_tier: low
 utility: true
 backlogged: false
@@ -17,7 +17,7 @@ kyc_level: none
 identity_requirement: email
 residency_requirement: none
 phone_requirement: none
-funding_requirement: existing_card
+funding_requirement: card_verify
 platform_requirement:
 - web
 geo_restriction:

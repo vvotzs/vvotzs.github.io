@@ -1,5 +1,5 @@
 ---
-title: '[全球站]Gate闪兑新客（至11/26）：$1换20USDT+签到10WLFI'
+title: '[全球]Gate闪兑新客（至2026-11-26）：$1换20USDT+签到10WLFI'
 url: gate-convert-new-user-20usdt
 category: crypto
 link: https://www.gate.com/announcements/article/102869

@@ -1,5 +1,5 @@
 ---
-title: '[美区]Amex Rewards Checking$300：90天内$7,500直存（2/1/2027前开户）'
+title: '[美区]Amex Rewards Checking$300：90天内$7,500直存（2027-02-01 前）'
 url: amex-rewards-checking-300
 category: bank
 link: https://www.americanexpress.com/en-us/banking/checking-account/

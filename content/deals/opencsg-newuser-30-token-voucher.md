@@ -1,5 +1,5 @@
 ---
-title: '[中国区]OpenCSG传神社区：新用户实名送30元Token券+CSGLite月订阅，报名盐城黑客松再领20 Token券（1/8前）'
+title: '[中国区]OpenCSG传神社区：新用户实名送30元Token券+CSGLite月订阅，报名盐城黑客松再领20 Token券（2027-01-08 前）'
 url: opencsg-newuser-30-token-voucher
 category: ai
 link: https://opencsg.com/academy/hackathon/b71a9b25-cd68-4632-bc0b-22833e18517a

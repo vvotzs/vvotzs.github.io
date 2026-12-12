@@ -1,5 +1,5 @@
 ---
-title: '[仅限美国]Chase Total Checking$400开户奖励'
+title: '[美区]Chase Total Checking$400开户奖励'
 url: chase-total-checking-400
 category: bank
 link: https://account.chase.com/consumer/banking/seo

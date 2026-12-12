@@ -1,5 +1,5 @@
 ---
-title: '[美区]Regions LifeGreen Checking开户$400：90天内$1,000直存，12/31前先登记'
+title: '[美区]Regions LifeGreen Checking开户$400：90天内$1,000直存，2026-12-31 前先登记'
 url: regions-lifegreen-checking-400
 category: bank
 link: https://www.regions.com/promo/pm/switch-to-regions?promo=EZV3F2M

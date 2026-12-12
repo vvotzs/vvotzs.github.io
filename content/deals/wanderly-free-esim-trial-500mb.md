@@ -7,7 +7,7 @@ domain: getwanderly.com
 brand: Wanderly
 value: 500MB / 7 天（部分目的地 1 天或 100MB，约 $2）
 value_num: 2
-cost: 真正免费
+cost: 免费试用
 value_tier: low
 utility: false
 backlogged: false
@@ -44,7 +44,7 @@ comm_source: getwanderly.com/free-esim（2026-11-23）
 comm_verified: '2026-11-23'
 start: ''
 end: ''
-conditions: 仅限首次使用Wanderly的新用户：一个账号、一台设备终身各一次，另有每日总额上限；只能App内领取；App可能要求一次性验卡（不扣费、不开订阅），验卡通过也不等于获批；每次只能选1个目的地；需eSIM兼容且无锁的手机；纯流量无号码；1天档从落地联网起算。
+conditions: App 可能要求一次性验卡（$0 验卡不扣款、不开订阅）；仅限首次使用Wanderly的新用户：一个账号、一台设备终身各一次，另有每日总额上限；只能App内领取；验卡通过也不等于获批；每次只能选1个目的地；需eSIM兼容且无锁的手机；纯流量无号码；1天档从落地联网起算。
 steps:
 - 从 App Store / Google Play 装 Wanderly App（免费 eSIM 只能在 App 里领）
 - 注册账号，回到首页点「Your free eSIM is waiting」
@@ -61,7 +61,7 @@ title_en: '[Global] Wanderly free eSIM trial: 500MB for 7 days (103 destinations
 value_en: 500MB for 7 days (1 day or 100MB in some destinations, about $2)
 highlight_en: New Wanderly app users pick one destination and claim 500MB for 7 days (mainland China, Hong Kong, Japan, Korea, Singapore, Thailand, the US, the UK and 24 destinations in all), with a one-time Stripe card check that never charges and starts no subscription
 regions_en: '[Global] 103 free destinations in three tiers, including mainland China, Hong Kong, Japan, Korea, Singapore, Thailand, the US and the UK'
-conditions_en: 'First-time Wanderly users: once per account and device for life, plus a daily overall cap; claim in the app only; the app may require a one-time card check with no charge or subscription, which still does not guarantee approval; one destination per claim; an unlocked eSIM phone; data only with no number; the one-day tier starts on connection at the destination.'
+conditions_en: 'The app may require a one-time card check with nothing charged and no subscription; first-time Wanderly users only, once per account and device for life, plus a daily overall cap; claim in the app only; which still does not guarantee approval; one destination per claim; an unlocked eSIM phone; data only with no number; the one-day tier starts on connection at the destination.'
 risk_en: No charge and no subscription is the official wording, but Wanderly keeps the card type, issuing country and a protected card identifier for anti-abuse checks; card checks before 13 October 2026 ran as a Zotlo $0 trial, so a statement may show zotlo.net or Z3P LLP (Wanderly says those trials were cancelled, and a third-party list mentions a $0.50 monthly renewal, so write to support@getwanderly.com if you see one); Wanderly states there is no universal 500MB promise and that verification does not guarantee approval, and the allowance and list change from day to day; the offer is tied to your device, so a new phone cannot claim it again; 500MB is emergency data only and a 1-day tier is easy to waste if the time difference catches you out; the plan is data only, so services that need an SMS code will not work.
 body_en: 'Wanderly (Wanderly Technologies LLC, getwanderly.com) sells travel eSIMs across 200+ countries, and its free trial splits by destination: 500MB for seven days in 24 places including mainland China, Hong Kong, Japan, Korea, Singapore, Thailand, Turkey, Australia, Vietnam, the US, the UK and Switzerland; 500MB for one day in 53 including most of Europe, Taiwan and Russia; and 100MB for seven days in 26 including Canada, Brazil, Mexico, India, the UAE and the Philippines, 103 destinations in all. Claiming happens only in the phone app, as the web sells paid plans: install, register and Your free eSIM is waiting appears on the home screen, then pick a destination, confirm the size and validity and finish the eligibility steps. The 500MB tier asks for a card check on Stripe''s page without charging or subscribing, with Wanderly keeping only card type, issuing country and a protected token rather than the full number or CVC. Before 13 October 2026 checks ran through Zotlo''s $0 trials, which Wanderly says are cancelled, so charges from zotlo.net or Z3P LLP usually date from then.'
 steps_en:

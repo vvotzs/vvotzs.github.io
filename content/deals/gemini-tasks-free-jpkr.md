@@ -1,5 +1,5 @@
 ---
-title: '[日/韩/美/加/澳/印]Gemini「Tasks」免费开放：把订位、比价、整理账单丢给它后台做完'
+title: '[日区/韩区/美区/加区/澳区/印度区]Gemini「Tasks」免费开放：把订位、比价、整理账单丢给它后台做完'
 url: gemini-tasks-free-jpkr
 category: ai
 link: https://blog.google/innovation-and-ai/products/gemini-app/tasks-in-gemini-free-new-features/

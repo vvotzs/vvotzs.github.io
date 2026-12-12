@@ -21,7 +21,7 @@ geo_restriction:
 - GLOBAL
 start: ''
 end: ''
-conditions: 每个新账号一次；额度 12 个月有效；按音频分钟计费；充值才需绑卡；SDK 不适用。
+conditions: 免费额度不用绑卡，只有充值才要卡；每个新账号一次；额度 12 个月有效；按音频分钟计费；SDK 不适用。
 steps:
 - 在 krisp.ai 开发者页注册新账号
 - 在控制台创建 API key，确认账户里有 $30 额度
@@ -37,7 +37,7 @@ title_en: '[Global] Krisp Developer API: $30 Credit for 12 Months'
 value_en: $30 (about 166 hours of voice isolation)
 highlight_en: 'Every new account gets $30 of free credit for 12 months across all Krisp APIs: about 166 hours of Voice Isolation at $0.18 an hour or 7.5 hours of Voice Translation at $4.00 an hour, billed by the minute'
 regions_en: '[Global] No regional limits stated'
-conditions_en: Once per new account; the credit lasts 12 months; billing is per minute of audio; a card is only needed to top up; SDKs are excluded.
+conditions_en: No card for the free credit, which only needs one on top-up; once per new account; the credit lasts 12 months; billing is per minute of audio; SDKs are excluded.
 risk_en: Whether a card is needed to receive the $30 is not stated, only that topping up needs one (to be confirmed); a stream left open keeps billing; unused credit expires after 12 months; this is separate from the Krisp meeting app's subscription trial.
 body_en: 'Krisp''s developer pricing says every new account receives $30 of free credit valid for 12 months, and one billing account covers all API products, charged per minute of audio. The Starter tier has no monthly fee: Voice Isolation API costs $0.18 an hour, so the credit stretches to about 166 hours, while Voice Translation API at $4.00 an hour gives roughly 7.5 hours. You can top up at any time, and topped-up credit also lasts 12 months. SDKs are priced through sales and are not covered.'
 steps_en:

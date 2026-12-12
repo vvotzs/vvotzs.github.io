@@ -1,5 +1,5 @@
 ---
-title: '[全球]Qualia（Quadrillion）新号送50算力点数：Free档即领、24小时内用掉（12-03 02:00关）'
+title: '[全球]Qualia（Quadrillion）新号送50算力点数：Free档即领、24小时内用掉（12/3 02:00关）'
 url: qualia-50-compute-credits-launch
 category: ai
 link: https://quadrillion.ai/pricing

@@ -1,5 +1,5 @@
 ---
-title: '[香港]NetFront黑五KVM：1核1GB/20GB年付$28，HKIX直连＋4个快照'
+title: '[港区]NetFront黑五KVM：1核1GB/20GB年付$28，HKIX直连＋4个快照'
 url: netfront-hk-kvm-1gb-bf2026
 category: cloud
 link: https://lowendtalk.com/discussion/224206/netfront-bf-2026-thread-28-yr-1gb-kvm-vps-in-hong-kong-4-snapshots-as4658-direct-hkix

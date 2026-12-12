@@ -1,5 +1,5 @@
 ---
-title: '[新加坡]MariBank 12月拉新：推荐码开户得S$8–15现金+最高S$80新卡礼（12/31截止）'
+title: '[新加坡]MariBank 12月拉新：推荐码开户得S$8–15现金+最高S$80新卡礼（2026-12-31 前）'
 url: maribank-sg-referral-nov2026
 category: bank
 link: https://www.maribank.sg/help-centre/article/10108-how-do-i-participate-in-maribanks-personal-banking-referral-program

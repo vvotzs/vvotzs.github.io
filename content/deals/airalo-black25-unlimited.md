@@ -1,5 +1,5 @@
 ---
-title: '[全球]Airalo黑五BLACK25：Unlimited套餐25%off（至11/30，可365天内激活）'
+title: '[全球]Airalo黑五BLACK25：Unlimited套餐25%off（至2026-11-30，可365天内激活）'
 url: airalo-black25-unlimited
 category: esim
 link: https://www.airalo.com/campaign-terms/Black-Friday-2026

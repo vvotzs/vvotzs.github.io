@@ -1,5 +1,5 @@
 ---
-title: '[沙特]Al Rajhi银行卡×GigSky：免费无限流量eSIM 3–7天（有效至2027-04-13）'
+title: '[沙特]Al Rajhi银行卡×GigSky：免费无限流量eSIM 3–7天（有效至2027/4/13）'
 url: alrajhi-gigsky-free-unlimited-esim
 category: esim
 link: https://www.alrajhibank.com.sa/ar/Personal/Offers/CardsOffers/Travel-and-Entertainment/GigSky

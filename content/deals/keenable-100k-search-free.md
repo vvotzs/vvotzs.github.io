@@ -11,7 +11,7 @@ cost: 真正免费
 value_tier: low
 utility: false
 backlogged: false
-highlight: 给 AI 代理用的实时搜索 + 网页抓取 API，每个组织每月 10 万次免费、不用绑卡，超量才按 $4/千次计费（折算约 $400/月）；带官方 MCP server，Claude Code / Codex 这类客户端可直连
+highlight: 给 AI 智能体用的实时搜索 + 网页抓取 API，每个组织每月 10 万次免费、不用绑卡，超量才按 $4/千次计费（折算约 $400/月）；带官方 MCP server，Claude Code / Codex 这类客户端可直连
 regions: '[全球] 注册即用，免费额度按组织每月重置；卡只用于买额度和自动充值'
 kyc_level: none
 start: ''

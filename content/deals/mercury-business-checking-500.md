@@ -1,5 +1,5 @@
 ---
-title: '[美区]Mercury商业支票$500：90天内存$5,000（11/30前开户，须走活动链接）'
+title: '[美区]Mercury商业支票$500：90天内存$5,000（2026-11-30 前，须走活动链接）'
 url: mercury-business-checking-500
 category: bank
 link: https://mercury.com/business-banking

@@ -7,7 +7,8 @@ domain: keepgo.com
 brand: Keepgo
 value: 100MB / 7 天
 value_num: 1
-cost: 真正免费
+cost: 免费试用
+funding_requirement: card_verify
 value_tier: low
 utility: false
 backlogged: false

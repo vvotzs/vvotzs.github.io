@@ -1,5 +1,5 @@
 ---
-title: '[全球]Opper×Aleph Alpha：Bienenelfe 1.1免费调用（至12/14）'
+title: '[全球]Opper×Aleph Alpha：Bienenelfe 1.1免费调用（至2026-12-14）'
 url: opper-aleph-alpha-kolibri-1-1-free
 category: ai
 link: https://opper.ai/aleph-alpha/bienenelfe-1-1

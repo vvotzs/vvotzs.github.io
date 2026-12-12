@@ -11,7 +11,7 @@ cost: 真正免费
 value_tier: low
 utility: false
 backlogged: false
-highlight: Glen记录编码代理的会话并注入相关上下文：免费档15,000条记忆、团队最多3人，Claude Code、Codex、Cursor、Pi与自有代理共用同一份团队记忆，官方称每月处理超100万条消息。
+highlight: Glen记录编码智能体的会话并注入相关上下文：免费档15,000条记忆、团队最多3人，Claude Code、Codex、Cursor、Pi与自有智能体共用同一份团队记忆，官方称每月处理超100万条消息。
 regions: '[全球] tryglen.com，注册即用、免绑卡'
 kyc_level: none
 start: ''
@@ -42,4 +42,4 @@ steps_en:
 source_en: 'Glen homepage (read 6 December 2026: Free 15,000 memories, Free up to 3 people, processing over 1M messages a month, Claude Code/Codex/Cursor/Pi integrations, 100-PR replay with 21% faster merge and 29% fewer tokens)'
 brand_en: Glen
 ---
-Glen把Claude Code、Codex、Cursor、Pi等代理的会话记下来做成团队共享记忆，代理干活时自动召回相关片段——粘一段提示词就能接入，不用换代理。个人免费档15,000条记忆，团队免费档最多3人；付费个人档250,000条起、团队档不限量。官网写明每月处理超100万条消息，并用100个已合并PR的回放给出合并快21%、每任务少29% token的自家数据。可导入最近30天会话，也能从Slack、MCP客户端或网页提问，回答带来源。
+Glen把Claude Code、Codex、Cursor、Pi等智能体的会话记下来做成团队共享记忆，智能体干活时自动召回相关片段——粘一段提示词就能接入，不用换智能体。个人免费档15,000条记忆，团队免费档最多3人；付费个人档250,000条起、团队档不限量。官网写明每月处理超100万条消息，并用100个已合并PR的回放给出合并快21%、每任务少29% token的自家数据。可导入最近30天会话，也能从Slack、MCP客户端或网页提问，回答带来源。

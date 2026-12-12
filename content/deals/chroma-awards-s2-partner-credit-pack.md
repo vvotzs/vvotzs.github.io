@@ -36,7 +36,7 @@ steps:
 - 把拿到的专属码拿去对应平台兑换：LTX 在 Balance→Top Off→Buy more 填码，Meshy 在侧栏礼物图标里 Redeem，Reactor 在 Billing 加 promo code
 - 注意各码有效期：Meshy 须 2027-01-01 前兑换、Hyper3D 须 2026-12-31 前兑换，一账号一码
 - 标 Coming soon 的等它放码，标 out of credits 的别等了；要 FAL 的先备好账单信息
-risk: 码量有限且按合作方各自计，随时可能变成 out of credits，以礼包页当时状态为准；额度只能在各家平台内用、不能提现，Meshy 要 2027-01-01 前、Hyper3D 要 2026-12-31 前兑换；FAL 要填账单信息（可能要卡）；多数条目是折扣不是额度；领取页不要求先投稿，但账号与部分合作方会做风控与制裁地区筛查，代理或多账号刷码可能被收回。
+risk: 码量有限且按合作方各自计，随时可能变成 out of credits，以礼包页当时状态为准；额度只能在各家平台内用、不能提现，Meshy 要 2027-01-01 前、Hyper3D 要 2026-12-31 前兑换；FAL 要填账单信息（可能要卡）；多数条目是折扣不是额度；领取页不要求先投稿，但账号与部分合作方会做风控与制裁地区筛查，智能体或多账号刷码可能被收回。
 source_url: https://submit.chromaawards.com/pack
 source: Chroma Awards 官方合作方礼包页与各合作方子页 2026-12-01 20:14 实读（页头 Over $1M in free trials and promotions；Title／Gold／Silver／Bronze 四档共 29 家：FAL $100、Reactor $150、LTX $75 Of LTX Explore Credits、VEED $50 Of API Credits、Hyper3D 1-Month Creator Plan $30、Meshy NEW CODES 1-Month Meshy Pro $20、Adobe 100 Redemptions Three Months of Firefly Pro Plus、Runware 子页写 This offer is out of credits、PixVerse 写 FULLY CLAIMED、TapNow／Kling／Dreamina／Magnific／Bolt 标 Coming soon；LTX 子页领取按钮为 Sign in to claim；FAL 子页要求加账单信息；Hyper3D 兑换期限 2026-12-31、Meshy 2027-01-01）+ 官方规则页 /rules 2026-12-01 实读（18 岁以上、非 OFAC 制裁名单与古巴/伊朗/朝鲜/叙利亚/俄罗斯等地区、无需购买、投稿期 2026-10-19 12:00 PT 至 2027-01-07 23:45 PT）+ 官网首页标 Season 2、Timeline Oct 19–Jan 7
 last_verified: '2026-12-01'

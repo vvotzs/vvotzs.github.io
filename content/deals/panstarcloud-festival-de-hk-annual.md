@@ -1,5 +1,5 @@
 ---
-title: '[德区/香港]PanstarCloud年付特价VPS：法兰克福1C/1G/2TiB $47.88/年、香港512M/384GiB $99/年'
+title: '[德区/港区]PanstarCloud年付特价VPS：法兰克福1C/1G/2TiB $47.88/年、香港512M/384GiB $99/年'
 url: panstarcloud-festival-de-hk-annual
 category: cloud
 link: https://panstar.ai/servers?regionId=7

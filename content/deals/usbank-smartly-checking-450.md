@@ -1,5 +1,5 @@
 ---
-title: '[美区]U.S. Bank Smartly Checking开户最高$450：90天2笔直存$8,000（12/30前）'
+title: '[美区]U.S. Bank Smartly Checking开户最高$450：90天2笔直存$8,000（2026-12-30 前）'
 url: usbank-smartly-checking-450
 category: bank
 link: https://www.usbank.com/bank-accounts/checking-accounts/bank-smartly-checking.html

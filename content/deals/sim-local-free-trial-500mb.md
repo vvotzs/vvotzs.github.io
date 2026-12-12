@@ -1,5 +1,5 @@
 ---
-title: '[全球]Sim Local免费试用eSIM（已结束）：新户500MB／1天、免绑卡，官方2026-05-06公告下线'
+title: '[全球]Sim Local免费试用eSIM（已结束）：新户500MB／1天、免绑卡，官方5/6公告下线'
 url: sim-local-free-trial-500mb
 category: esim
 link: https://www.simlocal.com/

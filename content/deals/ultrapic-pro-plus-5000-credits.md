@@ -1,5 +1,5 @@
 ---
-title: '[全球]UltraPic Pro+免费领5000credits（≈$29.99，至12/31）'
+title: '[全球]UltraPic Pro+免费领5000credits（≈$29.99，至2026-12-31）'
 url: ultrapic-pro-plus-5000-credits
 category: software
 link: https://www.ultrapic.com/app/

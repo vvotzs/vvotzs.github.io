@@ -1,5 +1,5 @@
 ---
-title: '[美区]SoFi支票账户直存奖：25天存$5,000得$400（至12/31）'
+title: '[美区]SoFi支票账户直存奖：25天存$5,000得$400（至2026-12-31）'
 url: sofi-checking-400-direct-deposit
 category: bank
 link: https://www.sofi.com/banking/checking-offer/

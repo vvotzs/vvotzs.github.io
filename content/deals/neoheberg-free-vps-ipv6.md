@@ -1,5 +1,5 @@
 ---
-title: '[法国]NeoHeberg 免费 VPS：0€/月、512MB+5GB SSD、免绑卡（纯 IPv6）'
+title: '[法区]NeoHeberg 免费 VPS：0€/月、512MB+5GB SSD、免绑卡（纯 IPv6）'
 url: neoheberg-free-vps-ipv6
 category: cloud
 link: https://neoheberg.fr/fr/prices

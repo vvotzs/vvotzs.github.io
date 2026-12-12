@@ -1,5 +1,5 @@
 ---
-title: '[美区]HBO Max黑五（11/30止）：$5.49/月锁12个月，省$66'
+title: '[美区]HBO Max黑五（2026-11-30 前）：$5.49/月锁12个月，省$66'
 url: hbomax-black-friday-2026
 category: software
 link: https://www.max.com/

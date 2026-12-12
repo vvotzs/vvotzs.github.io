@@ -1,5 +1,5 @@
 ---
-title: '[加区]Scotiabank新开支票户最高$1,000：$700需4个月工资直存+开RRSP/TFSA再$200+信用卡$100（至2027-03-04）'
+title: '[加区]Scotiabank新开支票户最高$1,000：$700需4个月工资直存+开RRSP/TFSA再$200+信用卡$100（至2027/3/4）'
 url: scotiabank-cash-bonus-bundle-1000
 category: bank
 link: https://www.scotiabank.com/ca/en/personal/bank-accounts/chequing-accounts/ultimate-package.html

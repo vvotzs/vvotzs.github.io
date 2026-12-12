@@ -1,5 +1,5 @@
 ---
-title: '[墨西哥]CFE Internet免费eSIM：预付包$35起/30天，含1GB+100分钟+50条短信'
+title: '[墨区]CFE Internet免费eSIM：预付包$35起/30天，含1GB+100分钟+50条短信'
 url: cfe-internet-mx-free-esim
 category: esim
 link: https://cfeinternet.mx/

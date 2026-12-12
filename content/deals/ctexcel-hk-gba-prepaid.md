@@ -1,5 +1,5 @@
 ---
-title: '[香港]中国电信香港大湾区储值卡：HK$100面值+852号码，180天充HK$50保号（eSIM须到港线下开通）'
+title: '[港区]中国电信香港大湾区储值卡：HK$100面值+852号码，180天充HK$50保号（eSIM须到港线下开通）'
 url: ctexcel-hk-gba-prepaid
 category: esim
 link: https://www.ctexcel.com.hk/saleprocess

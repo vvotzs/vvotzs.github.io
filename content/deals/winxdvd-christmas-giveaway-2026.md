@@ -1,5 +1,5 @@
 ---
-title: '[全球]WinXDVD圣诞赠送2026：22款正版软件免费领（$1,029，两轮至12/28）'
+title: '[全球]WinXDVD圣诞赠送2026：22款正版软件免费领（$1,029，两轮至2026-12-28）'
 url: winxdvd-christmas-giveaway-2026
 category: software
 link: https://www.winxdvd.com/giveaway/advent-calendar.htm

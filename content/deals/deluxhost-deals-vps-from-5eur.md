@@ -1,5 +1,5 @@
 ---
-title: '[荷兰/德国]DeluxHost 网络星期一特价 VPS：€5/年起（1核512MB+10GB NVMe，不限流量）'
+title: '[荷区/德区]DeluxHost 网络星期一特价 VPS：€5/年起（1核512MB+10GB NVMe，不限流量）'
 url: deluxhost-deals-vps-from-5eur
 category: cloud
 link: https://deluxhost.net/deals

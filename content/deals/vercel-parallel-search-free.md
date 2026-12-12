@@ -1,5 +1,5 @@
 ---
-title: '[全球]Vercel AI Gateway×Parallel联网搜索：fast模式免费用到2027-01-31'
+title: '[全球]Vercel AI Gateway×Parallel联网搜索：fast模式免费用到2027/1/31'
 url: vercel-parallel-search-free
 category: ai
 link: https://vercel.com/docs/ai-gateway/models-and-providers/web-search

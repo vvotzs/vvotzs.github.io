@@ -1,5 +1,5 @@
 ---
-title: '[全球]Packet.ai Token Factory开放权重模型API全免费至12/16：DeepSeek V4.1 Flash等3款，免绑卡'
+title: '[全球]Packet.ai Token Factory开放权重模型API全免费至2026-12-16：DeepSeek V4.1 Flash等3款，免绑卡'
 url: packet-token-factory-free-models
 category: ai
 link: https://packet.ai/token-factory

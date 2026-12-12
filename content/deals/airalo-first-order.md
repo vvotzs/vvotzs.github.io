@@ -1,5 +1,5 @@
 ---
-title: '[全球]Airalo新客15%码NEWTOAIRALO15：首单85折、上限$100（至2027-01-01）'
+title: '[全球]Airalo新客15%码NEWTOAIRALO15：首单85折、上限$100（至2027/1/1）'
 url: airalo-first-order
 category: esim
 link: https://www.airalo.com/

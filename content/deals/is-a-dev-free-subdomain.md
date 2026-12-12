@@ -11,7 +11,7 @@ cost: 真正免费
 value_tier: low
 utility: true
 backlogged: false
-highlight: Cloudflare Project Alexandria 赞助、已进 PSL 的公益后缀：A/AAAA/CNAME/MX/TXT/SRV 等记录任填，fork 仓库提 JSON PR 合并后几分钟生效，可开 Cloudflare 代理；根级名字仅限开发作品集与非商业软件项目
+highlight: Cloudflare Project Alexandria 赞助、已进 PSL 的公益后缀：A/AAAA/CNAME/MX/TXT/SRV 等记录任填，fork 仓库提 JSON PR 合并后几分钟生效，可开 Cloudflare 智能体；根级名字仅限开发作品集与非商业软件项目
 regions: '[全球] GitHub账号即可，任意地区；人工审核'
 kyc_level: none
 identity_requirement: email
@@ -49,4 +49,4 @@ steps_en:
 - Once merged, DNS goes live within minutes; bind the domain at your host and enable HTTPS
 source_en: 'is-a.dev site and is-a-dev/register README (read 2026-12-03: fork + JSON pull request, live minutes after merge, DNS sponsored by Project Alexandria, separate .is-a.bot); docs.is-a.dev FAQ and Domain Structure (A/AAAA/CAA/CNAME/DS/MX/NS/SRV/TLSA/TXT/URL, "proxied": true, root subdomains for portfolios, NS only in special cases and not for users under 30 days, review 24-72 hours and rarely up to 2 weeks); publicsuffix.org list confirms is-a.dev is on the PSL.'
 ---
-is-a.dev 是 2020 年起的免费二级域名项目，DNS 由 Cloudflare Project Alexandria 赞助，后缀已进 PSL。注册就在 GitHub fork is-a-dev/register，在 domains/ 新建“名字.json”写好 owner 与 records 提 PR，合并后几分钟生效。支持 A、AAAA、CAA、CNAME、DS、MX、NS、SRV、TLSA、TXT 与 URL 跳转，JSON 加“proxied”: true 可走 Cloudflare 代理，也能开嵌套子域。根级名字只批开发作品集与软件相关非商业项目，同团队另有 .is-a.bot。
+is-a.dev 是 2020 年起的免费二级域名项目，DNS 由 Cloudflare Project Alexandria 赞助，后缀已进 PSL。注册就在 GitHub fork is-a-dev/register，在 domains/ 新建“名字.json”写好 owner 与 records 提 PR，合并后几分钟生效。支持 A、AAAA、CAA、CNAME、DS、MX、NS、SRV、TLSA、TXT 与 URL 跳转，JSON 加“proxied”: true 可走 Cloudflare 智能体，也能开嵌套子域。根级名字只批开发作品集与软件相关非商业项目，同团队另有 .is-a.bot。

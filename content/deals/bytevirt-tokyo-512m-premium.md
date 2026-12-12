@@ -1,5 +1,5 @@
 ---
-title: '[日本区]ByteVirt东京Premium 512M补货：$16.88/半年（≈$2.81/月，中国优化线路）'
+title: '[日区]ByteVirt东京Premium 512M补货：$16.88/半年（≈$2.81/月，中国优化线路）'
 url: bytevirt-tokyo-512m-premium
 category: cloud
 link: https://bytevirt.com/store/tokyo-china-optimized

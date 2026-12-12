@@ -1,5 +1,5 @@
 ---
-title: '[日本区]さくらのAI Engine免费层：GLM-5.3-Flash／DeepSeek-V4.1-Flash每月3,000次免费调用'
+title: '[日区]さくらのAI Engine免费层：GLM-5.3-Flash／DeepSeek-V4.1-Flash每月3,000次免费调用'
 url: sakura-ai-engine-glm-deepseek-free
 category: ai
 link: https://cloud.sakura.ad.jp/news/2026/11/18/glm-5-3-flash_deepseek-v4-1-flash-1017_pubpreview/

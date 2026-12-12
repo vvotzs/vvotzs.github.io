@@ -1,5 +1,5 @@
 ---
-title: '[全球]OpenCode Go：$10/月覆盖$500GLM-5.3用量（至11/22，Go Plus翻倍）'
+title: '[全球]OpenCode Go：$10/月覆盖$500GLM-5.3用量（至2026-11-22，Go Plus翻倍）'
 url: opencode-go-glm500-usage
 category: ai
 link: https://opencode.ai/docs/go/

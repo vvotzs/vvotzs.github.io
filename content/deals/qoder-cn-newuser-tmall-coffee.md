@@ -1,5 +1,5 @@
 ---
-title: '[中国大陆]Qoder CN新人任务：10元天猫超市卡+18元咖啡免单卡（12/21前注册）'
+title: '[中国区]Qoder CN新人任务：10元天猫超市卡+18元咖啡免单卡（2026-12-21 前）'
 url: qoder-cn-newuser-tmall-coffee
 category: ai
 link: https://docs.qoder.cn/events/task-rewards

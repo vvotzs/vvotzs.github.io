@@ -1,5 +1,5 @@
 ---
-title: '[全球]Firefox内置VPN无限流量：免费开放到2027-01-31'
+title: '[全球]Firefox内置VPN无限流量：免费开放到2027/1/31'
 url: firefox-builtin-vpn-unlimited-2027
 category: software
 link: https://blog.mozilla.org/en/firefox/built-in-vpn-unlimited-data/

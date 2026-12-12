@@ -11,7 +11,7 @@ cost: 真正免费
 value_tier: mid
 utility: true
 backlogged: false
-highlight: AI 编码代理 Droid 新开 $0 个人档：用 ChatGPT、GitHub Copilot、OpenRouter 或 Vercel AI Gateway 账号登录，或直接填自己的 API Key / 自定义端点，代理本身不收费，模型用量走你已有的订阅或额度
+highlight: AI 编码智能体 Droid 新开 $0 个人档：用 ChatGPT、GitHub Copilot、OpenRouter 或 Vercel AI Gateway 账号登录，或直接填自己的 API Key / 自定义端点，智能体本身不收费，模型用量走你已有的订阅或额度
 regions: '[全球] factory.ai 账号；需自备 ChatGPT/Copilot/OpenRouter 订阅或自有 API Key'
 kyc_level: none
 identity_requirement: email
@@ -26,7 +26,7 @@ conditions: 要有 Factory 账号并能登录 ChatGPT / GitHub Copilot / OpenRou
 steps:
 - 打开 factory.ai 注册账号
 - 在 Free 档选登录方式：ChatGPT、GitHub Copilot、OpenRouter 或 Vercel AI Gateway，或填自己的 API Key/端点
-- 启动 Droid 代理，先用小任务确认模型调用走的是你自己的额度
+- 启动 Droid 智能体，先用小任务确认模型调用走的是你自己的额度
 - 觉得够用再考虑 $20/月 Pro 拿全模型与桌面/CLI/SDK
 risk: 免费档只免工具费，模型额度花的是自己 Copilot/OpenRouter/API 的余额，重度用会先把原订阅跑光；免费档是否给桌面端、CLI、SDK 与全模型，官方没逐条写清，缺功能就得上 $20/月；OpenRouter 免费模型有速率与数据训练条款，别喂敏感代码。
 source_url: https://factory.ai/pricing
@@ -48,4 +48,4 @@ steps_en:
 - Only move to the USD 20 Pro tier if you need the full model list and desktop, CLI and SDK
 source_en: 'Factory official pricing page (read 2026-11-26: Free USD 0/mo per individual, bring your own inference, sign in with ChatGPT/GitHub Copilot/OpenRouter/Vercel AI Gateway or connect your own key; Pro USD 20/mo) + UseThisSI new-tool log (2026-11-17 Factory Droid launched a USD 0 Free plan)'
 ---
-Factory（AI 软件工程代理）在定价页新增 Free 个人档：$0/月，Bring your own inference——用 ChatGPT、GitHub Copilot、OpenRouter、Vercel AI Gateway 账号登录，或接入自己的 API Key / 自定义模型端点，工具本身不收钱，消耗的是你原有订阅或 API 额度。付费 Pro $20/月才给完整模型目录、桌面/CLI/SDK 全线开放；Teams $60/月+$40/人，Business/Enterprise 另算。适合已有 Copilot 或 OpenRouter 额度、想试 Droid 写代码的人。
+Factory（AI 软件工程智能体）在定价页新增 Free 个人档：$0/月，Bring your own inference——用 ChatGPT、GitHub Copilot、OpenRouter、Vercel AI Gateway 账号登录，或接入自己的 API Key / 自定义模型端点，工具本身不收钱，消耗的是你原有订阅或 API 额度。付费 Pro $20/月才给完整模型目录、桌面/CLI/SDK 全线开放；Teams $60/月+$40/人，Business/Enterprise 另算。适合已有 Copilot 或 OpenRouter 额度、想试 Droid 写代码的人。

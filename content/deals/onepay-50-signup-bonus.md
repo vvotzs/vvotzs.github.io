@@ -1,5 +1,5 @@
 ---
-title: '[美区]OnePay开户$50+邀友$200（45天月存$500，2027/1/5止）'
+title: '[美区]OnePay开户$50+邀友$200（45天月存$500，2027-01-05 前）'
 url: onepay-50-signup-bonus
 category: bank
 link: https://www.onepay.com/

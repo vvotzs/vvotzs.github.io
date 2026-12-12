@@ -1,5 +1,5 @@
 ---
-title: '[美区]Apple Card双倍Daily Cash：新卡首年最高6%返现、额外返现上限$1,000（12/10前走专属链接申请）'
+title: '[美区]Apple Card双倍Daily Cash：新卡首年最高6%返现、额外返现上限$1,000（2026-12-10 前走专属链接申请）'
 url: apple-card-double-daily-cash
 category: bank
 link: https://learn.applecard.apple/double-your-daily-cash-promo

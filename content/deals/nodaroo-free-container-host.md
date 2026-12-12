@@ -1,5 +1,5 @@
 ---
-title: '[美/欧区]Nodaroo免费VPS/容器：2C4G50G KVM或2C6G容器（IPv6免费，Discord登录）'
+title: '[美区/欧区]Nodaroo免费VPS/容器：2C4G50G KVM或2C6G容器（IPv6免费，Discord登录）'
 url: nodaroo-free-container-host
 category: cloud
 link: https://free.nodaroo.com/

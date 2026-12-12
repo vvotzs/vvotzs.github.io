@@ -1,5 +1,5 @@
 ---
-title: '[全球]Kimi for Science科研计划：入选最高¥15万API额度（≈70亿tokens，首期12/8截止）'
+title: '[全球]Kimi for Science科研计划：入选最高¥15万API额度（≈70亿tokens，首期2026-12-08 前）'
 url: kimi-for-science-2026
 category: ai
 link: https://www.kimi.com/news/kimi-for-science-program

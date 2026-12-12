@@ -1,5 +1,5 @@
 ---
-title: '[巴西]Nubank NuCel免费试用10天：5GB+无限本地通话+1,100条短信（eSIM可）'
+title: '[巴西区]Nubank NuCel免费试用10天：5GB+无限本地通话+1,100条短信（eSIM可）'
 url: nubank-nucel-free-trial-10d
 category: esim
 link: https://nubank.com.br/contratos/oferta-teste-nucel

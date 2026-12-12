@@ -1,5 +1,5 @@
 ---
-title: '[香港]haha SIM：HK$50开卡自带HK$50余额，0月租、每年充HK$10保号（实体卡）'
+title: '[港区]haha SIM：HK$50开卡自带HK$50余额，0月租、每年充HK$10保号（实体卡）'
 url: hahasim-hk-prepaid-number
 category: esim
 link: https://www.fortress.com.hk/zh-hk/promotion/hahasim

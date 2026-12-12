@@ -1,5 +1,5 @@
 ---
-title: '[香港]NodeSeek二手：yt.net HK.BGP.BF年付¥89.1，明盘¥90包push（1C1G/10G/300G/200M，带50个IX端口）'
+title: '[港区]NodeSeek二手：yt.net HK.BGP.BF年付¥89.1，明盘¥90包push（1C1G/10G/300G/200M，带50个IX端口）'
 url: nodeseek-ytnet-hk-bgp-secondhand
 category: cloud
 link: https://www.nodeseek.com/post-1069091-1

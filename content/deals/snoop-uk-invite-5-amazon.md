@@ -1,5 +1,5 @@
 ---
-title: '[英区]Snoop邀请：双方各得£5 Amazon礼卡（至2027-01-31）'
+title: '[英区]Snoop邀请：双方各得£5 Amazon礼卡（至2027/1/31）'
 url: snoop-uk-invite-5-amazon
 category: bank
 link: https://snoop.app/invite/

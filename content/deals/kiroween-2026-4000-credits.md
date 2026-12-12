@@ -1,5 +1,5 @@
 ---
-title: '[全球]Kiroween 2026黑客松报名送4,000 Kiro积分（≈$80，12/1前申请）'
+title: '[全球]Kiroween 2026黑客松报名送4,000 Kiro积分（≈$80，2026-12-01 前）'
 url: kiroween-2026-4000-credits
 category: ai
 link: https://kiroween.devpost.com/resources

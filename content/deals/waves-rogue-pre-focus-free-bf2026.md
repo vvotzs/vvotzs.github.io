@@ -1,5 +1,5 @@
 ---
-title: '[全球]Waves黑五免费送Rogue Pre-Focus前级插件：6款模拟前级、永久授权（原价$79，11/30止）'
+title: '[全球]Waves黑五免费送Rogue Pre-Focus前级插件：6款模拟前级、永久授权（原价$79，2026-11-30 前）'
 url: waves-rogue-pre-focus-free-bf2026
 category: software
 link: https://www.waves.com/account/free-rogue-pre-focus

@@ -1,5 +1,5 @@
 ---
-title: '[全球]CLI-Anything开源：把任意软件包成AI代理可用的CLI（Apache-2.0，6.5万星）'
+title: '[全球]CLI-Anything开源：把任意软件包成AI智能体可用的CLI（Apache-2.0，6.5万星）'
 url: cli-anything-open-source
 category: software
 link: https://github.com/HKUDS/CLI-Anything
@@ -11,7 +11,7 @@ cost: 真正免费
 value_tier: low
 utility: false
 backlogged: false
-highlight: 港大HKUDS出品：为CAD、3D、Office等软件生成命令行封装，Claude Code/Codex等代理可直接调用；CLI-Hub一条命令装，Apache-2.0
+highlight: 港大HKUDS出品：为CAD、3D、Office等软件生成命令行封装，Claude Code/Codex等智能体可直接调用；CLI-Hub一条命令装，Apache-2.0
 regions: '[全球] GitHub公开仓库，无地区限制'
 kyc_level: none
 start: ''
@@ -21,7 +21,7 @@ steps:
 - git clone 或 pip install cli-anything-hub
 - 用 cli-hub 搜索目标软件，安装对应 harness
 - 把生成的CLI路径加进Claude Code/Codex配置
-- 按仓库示例让代理调用并检查产出
+- 按仓库示例让智能体调用并检查产出
 risk: 迭代很快、issue多，接口与harness可能变动；CLI-Hub里的第三方harness未逐一审计，运行前先看代码；部分软件需正版授权才能跑。
 source_url: https://github.com/HKUDS/CLI-Anything
 source: GitHub仓库实读（2026-11-26：Apache-2.0、65,564星、5,957 fork、312 open issues、建库2026-03-08）+ GitHub Trending当日榜（1,094 stars today）
@@ -42,4 +42,4 @@ steps_en:
 - Run the examples in the repository and check the output
 source_en: GitHub repository read on 26 Nov 2026 (Apache-2.0, 65,564 stars, 5,957 forks, 312 open issues, created 2026-03-08) + GitHub Trending of the day (1,094 stars today)
 ---
-CLI-Anything由HKUDS维护，目标是把各种桌面软件改造成命令行接口，让Claude Code、Codex一类代理直接调用：仓库提供各软件的harness，另有统一入口CLI-Hub（pip install cli-anything-hub，再cli-hub install）。Apache-2.0许可，2026-03建库，现6.5万星、312个开放issue，社区贡献活跃；也支持自己写harness提PR，合并后进Hub。适合想把本地软件接进代理工作流的人。
+CLI-Anything由HKUDS维护，目标是把各种桌面软件改造成命令行接口，让Claude Code、Codex一类智能体直接调用：仓库提供各软件的harness，另有统一入口CLI-Hub（pip install cli-anything-hub，再cli-hub install）。Apache-2.0许可，2026-03建库，现6.5万星、312个开放issue，社区贡献活跃；也支持自己写harness提PR，合并后进Hub。适合想把本地软件接进智能体工作流的人。

@@ -1,5 +1,5 @@
 ---
-title: '[美区]U.S. Bank商业支票账户：存$25,000新资金得$1,200，$5,000档得$400（1/13/2027前）'
+title: '[美区]U.S. Bank商业支票账户：存$25,000新资金得$1,200，$5,000档得$400（2027-01-13 前）'
 url: usbank-business-checking-1500
 category: bank
 link: https://www.usbank.com/splash/business-checking/business-checking-promo.html

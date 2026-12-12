@@ -1,5 +1,5 @@
 ---
-title: '[香港]Club SIM：0月租拿+852号码，每年买HK$15组合就保号（内地免费收短信）'
+title: '[港区]Club SIM：0月租拿+852号码，每年买HK$15组合就保号（内地免费收短信）'
 url: clubsim-hk-prepaid-number
 category: esim
 link: https://www.clubsim.com.hk/

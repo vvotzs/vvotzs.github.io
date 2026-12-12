@@ -1,5 +1,5 @@
 ---
-title: '[德区]NodeSeek二手：ReCloud德国9929 2C2G／4TB，¥120原邮（续费¥30/月，到期12-25）'
+title: '[德区]NodeSeek二手：ReCloud德国9929 2C2G／4TB，¥120原邮（续费¥30/月，到期12/25）'
 url: nodeseek-recloud-de-9929-2c2g-secondhand
 category: cloud
 link: https://www.nodeseek.com/post-1068311-1

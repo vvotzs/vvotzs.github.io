@@ -1,5 +1,5 @@
 ---
-title: '[全球]Steam免费入库Ruins To Fortress：12-13前领，之后转$6.99'
+title: '[全球]Steam免费入库Ruins To Fortress：2026-12-13 前领，之后转$6.99'
 url: ruins-to-fortress
 category: software
 link: https://store.steampowered.com/app/2585860/

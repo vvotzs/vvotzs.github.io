@@ -1,5 +1,5 @@
 ---
-title: '[香港]平安数字银行11月新客：1个月20%港元定存+HK$200现金（合计约HK$1,515）'
+title: '[港区]平安数字银行11月新客：1个月20%港元定存+HK$200现金（合计约HK$1,515）'
 url: pingandb-hk-new-customer-nov2026
 category: bank
 link: https://www.pingandb.com/

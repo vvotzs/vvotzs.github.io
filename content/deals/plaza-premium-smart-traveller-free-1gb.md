@@ -1,5 +1,5 @@
 ---
-title: '[全球]环亚通（Smart Traveller）：免费注册送1GB全球eSIM（至12/31）'
+title: '[全球]环亚通（Smart Traveller）：免费注册送1GB全球eSIM（至2026-12-31）'
 url: plaza-premium-smart-traveller-free-1gb
 category: esim
 link: https://www.plazapremiumlounge.com/en-uk/offers/smart-traveller-benefit

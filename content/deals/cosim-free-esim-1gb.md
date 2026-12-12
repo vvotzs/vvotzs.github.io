@@ -7,7 +7,7 @@ domain: cosim.io
 brand: co:sim
 value: 1GB / 7天（≈$5）
 value_num: 5
-cost: 真正免费
+cost: 免费试用
 value_tier: low
 utility: false
 backlogged: false
@@ -25,7 +25,7 @@ geo_restriction:
 vowifi: n/a
 start: ''
 end: ''
-conditions: 仅限新用户；需有效银行卡做一次验证（$0、不扣费）；每个目的地限领一次；须30天内安装，激活后7天有效；纯流量，无号码、收不了短信。
+conditions: 需有效银行卡做一次验证（$0 验卡不扣款，不订阅）；仅限新用户；每个目的地限领一次；须30天内安装，激活后7天有效；纯流量，无号码、收不了短信。
 steps:
 - 打开 cosim.io 对应目的地的免费eSIM页（如 /free-esim/th）
 - 登录后点领取，结账填邮箱与银行卡验证（金额$0）
@@ -41,7 +41,7 @@ title_en: '[Global]co:sim free eSIM: 1GB for 7 days per destination for new user
 value_en: 1GB / 7 days (about $5)
 highlight_en: 'Data-only with no number: claim 1GB for 7 days per destination with $0 at checkout; one valid bank card is verified without charge, one claim per destination for new users across 200+ destinations'
 regions_en: '[Global] 200+ destinations (Thailand, Singapore, Malaysia, Japan, Korea, Hong Kong, Turkey and most of Europe); mainland China roaming not stated'
-conditions_en: New users only; one valid bank card for verification ($0, no charge); one claim per destination; install within 30 days, valid 7 days after activation; data-only, no number and no SMS.
+conditions_en: One valid bank card for a $0 verification with nothing charged and no subscription; new users only; one claim per destination; install within 30 days, valid 7 days after activation; data-only, no number and no SMS.
 risk_en: The card check shows $0 but some issuers send a zero-value authorisation SMS; one claim per destination; the free allowance only covers maps and ride-hailing on arrival; no number, so verification texts cannot be received; some currencies round a few cents at checkout.
 body_en: 'co:sim''s free trial: new users claim a 1GB / 7-day data-only eSIM per destination from its Free eSIM pages, with $0 due at checkout and only a valid bank card needed for verification at no charge, no passport or KYC. The eSIM can be installed within 30 days and the 7 days start when it first connects to a local network. Thailand, Malaysia, Singapore, Indonesia, Japan, Korea, Hong Kong, Turkey and most European countries each have their own page, one claim per destination, and top-ups can be added to the same eSIM afterwards.'
 steps_en:

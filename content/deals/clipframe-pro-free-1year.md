@@ -1,5 +1,5 @@
 ---
-title: '[全球]ClipFrame Pro免费1年：AI长视频切片原价$89（11/27前兑换，Windows）'
+title: '[全球]ClipFrame Pro免费1年：AI长视频切片原价$89（2026-11-27 前，Windows）'
 url: clipframe-pro-free-1year
 category: software
 link: https://sharewareonsale.com/s/free-clipframe-100-discount

@@ -11,8 +11,8 @@ cost: 免费试用
 value_tier: mid
 utility: false
 backlogged: false
-highlight: 原 Superset、MIT 开源的多代理工作台：结账填 BFCM2026，Pro（月付 $20）连用 3 个月实付 $0；不含模型额度，需自备 Claude Code / Codex 的 Key；仅 macOS/Linux 桌面端
-regions: '[全球] 桌面端仅 macOS / Linux；iOS / Android App 可遥控本机代理'
+highlight: 原 Superset、MIT 开源的多智能体工作台：结账填 BFCM2026，Pro（月付 $20）连用 3 个月实付 $0；不含模型额度，需自备 Claude Code / Codex 的 Key；仅 macOS/Linux 桌面端
+regions: '[全球] 桌面端仅 macOS / Linux；iOS / Android App 可遥控本机智能体'
 kyc_level: none
 identity_requirement: email
 funding_requirement: purchase
@@ -31,9 +31,9 @@ steps:
 - 到 Pricing 页选 Pro、按年付切回月付，结账点「Have a discount code?」填 BFCM2026
 - 确认应付金额变成 $0 再提交（有卡验证扣款会原路退回）
 - 装好本机 Claude Code / Codex 后接进 Paradev，90 天到期前在账号页取消订阅
-risk: 忘记取消就按 $20/月原价续订；模型额度另计，代理跑起来的 token 费用不在内；团队/企业采购不适用此码；Windows 无桌面端；个人自建工作台仍要自己维护 git 仓库与分支。
+risk: 忘记取消就按 $20/月原价续订；模型额度另计，智能体跑起来的 token 费用不在内；团队/企业采购不适用此码；Windows 无桌面端；个人自建工作台仍要自己维护 git 仓库与分支。
 source_url: https://x.com/ParadevAI/status/2125722327702983097
-source: Paradev 官方 X @ParadevAI（2026-11-25 公告：MIT 开源、100+ 并行代理、iOS/Android App，「Claim your pro upgrade for 90 days free → code BFCM2026」）+ 官网 Pricing 页 2026-11-27 实读（Free $0、Pro $20/月，年付折 $16/月）+ @DavisNc9527 2026-11-27 实测（结账显示 0 元再支付、省 $60、仅 macOS/Linux、不含模型额度）
+source: Paradev 官方 X @ParadevAI（2026-11-25 公告：MIT 开源、100+ 并行智能体、iOS/Android App，「Claim your pro upgrade for 90 days free → code BFCM2026」）+ 官网 Pricing 页 2026-11-27 实读（Free $0、Pro $20/月，年付折 $16/月）+ @DavisNc9527 2026-11-27 实测（结账显示 0 元再支付、省 $60、仅 macOS/Linux、不含模型额度）
 last_verified: '2026-11-27'
 verified: true
 draft: false
@@ -51,4 +51,4 @@ steps_en:
 - Connect your local Claude Code or Codex install, and cancel in the account page before the 90 days end
 source_en: 'Paradev official X account @ParadevAI (2026-11-25: MIT-licensed, 100+ parallel agents, iOS/Android apps, "Claim your pro upgrade for 90 days free - code BFCM2026") and the paradev.com pricing page read on 2026-11-27 (Free $0, Pro $20/month or $16/month yearly) plus @DavisNc9527 (2026-11-27: code shows $0 at checkout, saves $60, macOS/Linux only, no model credits)'
 ---
-Paradev（原 Superset）把 Claude Code、Codex 等编码代理放进同一个工作台：每个任务自动开独立 Git worktree，多代理并行不互撞，还能按 Sentry / GitHub 事件自动触发修 Bug。Pro 档另有手机端远程遥控本机代理与合盖保活。结账填 BFCM2026，Pro 月付（$20/月）连续 3 个月 0 元，省 $60，到期按原价自动续订。桌面端只支持 macOS 与 Linux，模型额度不含在内，用哪个代理就自备哪家的 Key。
+Paradev（原 Superset）把 Claude Code、Codex 等编码智能体放进同一个工作台：每个任务自动开独立 Git worktree，多智能体并行不互撞，还能按 Sentry / GitHub 事件自动触发修 Bug。Pro 档另有手机端远程遥控本机智能体与合盖保活。结账填 BFCM2026，Pro 月付（$20/月）连续 3 个月 0 元，省 $60，到期按原价自动续订。桌面端只支持 macOS 与 Linux，模型额度不含在内，用哪个智能体就自备哪家的 Key。

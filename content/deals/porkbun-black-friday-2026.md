@@ -1,5 +1,5 @@
 ---
-title: '[全球]Porkbun黑五域名首年$1.03起：.asia $1.03、.xyz $1.29、.me $1.52，至12/4 23:59 UTC'
+title: '[全球]Porkbun黑五域名首年$1.03起：.asia $1.03、.xyz $1.29、.me $1.52，至2026-12-04 23:59 UTC'
 url: porkbun-black-friday-2026
 category: cloud
 link: https://porkbun.com/event/blackfriday

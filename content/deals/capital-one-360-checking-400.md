@@ -1,5 +1,5 @@
 ---
-title: '[美区]Capital One 360 Checking开户$400：75天内两笔$500直存（码MAKE400，2027/1/27截止）'
+title: '[美区]Capital One 360 Checking开户$400：75天内两笔$500直存（码MAKE400，2027-01-27 前）'
 url: capital-one-360-checking-400
 category: bank
 link: https://www.capitalone.com/bank/checking-accounts/online-checking-account/

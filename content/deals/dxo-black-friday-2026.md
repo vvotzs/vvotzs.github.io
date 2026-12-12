@@ -1,5 +1,5 @@
 ---
-title: '[全球]DxO黑五（至11/29）：修图全线最高5折，最高省$75'
+title: '[全球]DxO黑五（至2026-11-29）：修图全线最高5折，最高省$75'
 url: dxo-black-friday-2026
 category: software
 link: https://www.dxo.com/news/introducing-black-friday/

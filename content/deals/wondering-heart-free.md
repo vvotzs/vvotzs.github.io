@@ -1,5 +1,5 @@
 ---
-title: '[全球]Epic免费送Wondering Heart：21幅插画拼图（原价$4.99，至2027-01-09）'
+title: '[全球]Epic免费送Wondering Heart：21幅插画拼图（原价$4.99，至2027/1/9）'
 url: wondering-heart-free
 category: software
 link: https://store.epicgames.com/en-US/p/wondering-heart-411758

@@ -24,7 +24,7 @@ geo_restriction:
 - GLOBAL
 start: ''
 end: ''
-conditions: 需要一个 AWS 账号，注册通常要信用卡验证（Basic 本身不产生费用）；单账号 25 应用、2 后端、10 分支；额度用满即暂停，不自动升级。
+conditions: 多数新客户注册 AWS 免卡，可能被要求 $1 预授权验证（Basic 本身不产生费用）；单账号 25 应用、2 后端、10 分支；额度用满即暂停，不自动升级。
 steps:
 - 登录 AWS 控制台，打开 Amplify 并选 Basic 计划
 - 连接 Git 仓库或上传构建，创建第一个应用与前端环境
@@ -39,7 +39,7 @@ title_en: '[Global] AWS Amplify Basic: a permanent free plan with 25 apps and 2 
 value_en: '$0 a month: 25 apps, 2 backends, 100 GB transfer'
 highlight_en: Hosting, a PostgreSQL database, auth and a data API are all in Basic; when an allowance runs out the resource pauses until next month, and AWS states Basic never costs anything
 regions_en: '[Global] Online; an AWS account is required and sign-up usually verifies a card'
-conditions_en: An AWS account is needed and sign-up usually verifies a card, though Basic itself costs nothing; 25 apps, 2 backends and 10 branches per account; hitting a limit pauses the resource rather than upgrading.
+conditions_en: Most new customers sign up for AWS without a card and a $1 authorisation may be requested; an AWS account is needed and Basic itself costs nothing; 25 apps, 2 backends and 10 branches per account; hitting a limit pauses the resource rather than upgrading.
 risk_en: Signing up for AWS usually requires a card, and other billable services are easy to switch on by mistake; hitting an allowance pauses the whole site until next month; the backend database is capped at 1 GB and Pro costs $20 a month beyond it; on Pro and above overages can be enabled with a cap.
 body_en: 'AWS Amplify bundles front-end hosting with a backend (PostgreSQL database, auth and data API) into one plan. Basic costs $0 a month: up to 25 apps with 2 environments each, 2 backends and 10 branches in total; hosting gets 5 vCPU-hours and 400 GB-hours of memory a month, each backend 100 BCU-hours and 1 GB of database storage; 100 GB of data transfer and 1M requests are included, plus WAF and Shield Standard. When an allowance runs out the resource pauses until the next reset instead of moving to a paid plan or billing overages.'
 steps_en:

@@ -30,7 +30,7 @@ conditions: 18 岁以上，每人仅一个钱包；钱包不得有过 Quote.Trad
 steps:
 - 在 Quote.Trade 连接一个从未入过金的钱包，在 AlphaLeague 页面开启 Paper Trading
 - 确认 $1,000 模拟本金已锁定并记录开赛基线
-- 在指定竞赛市场交易，可接 API、机器人或 AI 代理
+- 在指定竞赛市场交易，可接 API、机器人或 AI 智能体
 - 等 12/31 结束后平台核验收益，按邮件完成领奖验证
 risk: 模拟收益不代表实盘能力，Paper 设置一经开启不可逆；奖金需通过身份与制裁核验，加拿大魁北克及古巴、伊朗、朝鲜、叙利亚、苏丹等地被平台条款排除；报名越晚，积累收益的时间越短。
 source: Quote.Trade 官方 AlphaLeague 页面与 2026 竞赛规则（2026-11-23 实读：Paper 组 1,000USDC、500/300/200、$1,000 模拟本金、零入金、无入金记录钱包限定、报名至 12/31）
@@ -52,4 +52,4 @@ steps_en:
 source_en: 'Quote.Trade official AlphaLeague page and 2026 competition rules (read 23 November 2026: 1,000 USDC paper pool, 500/300/200, $1,000 simulated capital, free entry, no-deposit wallet rule, registration until 31 December)'
 brand_en: Quote.Trade
 ---
-Paper 组不用一分钱：固定 $1,000 模拟本金，按净收益率排名，可手动、API、机器人或 AI 代理交易，仅限官方指定的竞赛市场。奖池 1,000 USDC：冠军 500、亚军 300、季军 200。报名开放至 12/31 23:59:59 UTC，中途加入不补时间，但按同一百分比口径排名。只接受从未在 Quote.Trade 入过金（含已提走）的钱包，一旦开启 Paper 即永久锁定为模拟盘、不能转实盘；成绩突出者另有最高 $25,000 的公司资金实盘评估，与奖金分开。
+Paper 组不用一分钱：固定 $1,000 模拟本金，按净收益率排名，可手动、API、机器人或 AI 智能体交易，仅限官方指定的竞赛市场。奖池 1,000 USDC：冠军 500、亚军 300、季军 200。报名开放至 12/31 23:59:59 UTC，中途加入不补时间，但按同一百分比口径排名。只接受从未在 Quote.Trade 入过金（含已提走）的钱包，一旦开启 Paper 即永久锁定为模拟盘、不能转实盘；成绩突出者另有最高 $25,000 的公司资金实盘评估，与奖金分开。

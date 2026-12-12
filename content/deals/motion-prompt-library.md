@@ -25,11 +25,11 @@ geo_restriction:
 - GLOBAL
 start: ''
 end: ''
-conditions: 浏览器直接打开画廊即可；要装成 Agent Skill 需 Node／npx 与 Claude Code、Codex 等代理；MIT 可商用，但动效名称与示例的第三方素材要逐个看；画廊界面只有英／日。
+conditions: 浏览器直接打开画廊即可；要装成 Agent Skill 需 Node／npx 与 Claude Code、Codex 等智能体；MIT 可商用，但动效名称与示例的第三方素材要逐个看；画廊界面只有英／日。
 steps:
 - 打开 showheyohtaki.github.io/motion-prompt 浏览 11 套动效
 - 点开条目看动态示例、释义与示例写法，直接复制
-- 要在代理里用就运行 npx skills add showheyohtaki/motion-prompt
+- 要在智能体里用就运行 npx skills add showheyohtaki/motion-prompt
 - 中文用户到仓库 packs/ 目录取简中或繁中名称表
 risk: 只是「术语与写法」库，不生成动效本身；名称翻译可能不完全对应实际效果；示例素材版权归原作者，商用要核对；画廊只英／日，中文要回仓库看 packs。
 source: GitHub showheyohtaki/motion-prompt
@@ -50,4 +50,4 @@ steps_en:
 - Chinese users can find Simplified and Traditional name lists under packs/ in the repo
 source_en: GitHub showheyohtaki/motion-prompt
 ---
-2,667 Stars、250 forks，MIT 协议。库里有 11 套、每套 24 个、共 264 条「名字」：motion（动效）、camera（运镜）、ui（组件）、lp（落地页与网页特效）、photo（光影与画风）、motion2／lp2／camera2（续集）、artstyle（生图画风）与图表等；每条有动态示例、一句释义和怎么向 AI 提要求的写法。名称列表有英、日、西、简中、繁中五个版本，画廊页面为英／日；在线画廊在 showheyohtaki.github.io/motion-prompt，也可 npx skills add showheyohtaki/motion-prompt 装成技能让代理调用。
+2,667 Stars、250 forks，MIT 协议。库里有 11 套、每套 24 个、共 264 条「名字」：motion（动效）、camera（运镜）、ui（组件）、lp（落地页与网页特效）、photo（光影与画风）、motion2／lp2／camera2（续集）、artstyle（生图画风）与图表等；每条有动态示例、一句释义和怎么向 AI 提要求的写法。名称列表有英、日、西、简中、繁中五个版本，画廊页面为英／日；在线画廊在 showheyohtaki.github.io/motion-prompt，也可 npx skills add showheyohtaki/motion-prompt 装成技能让智能体调用。

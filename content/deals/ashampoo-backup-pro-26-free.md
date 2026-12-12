@@ -1,5 +1,5 @@
 ---
-title: '[全球]Ashampoo Backup Pro 26：官方限免完整版（Win10/11 64位，约1/14截止）'
+title: '[全球]Ashampoo Backup Pro 26：官方限免完整版（Win10/11 64位，约2027-01-14 前）'
 url: ashampoo-backup-pro-26-free
 category: software
 link: https://www.ashampoo.com/frontend/registration/php/trial_step1.php?edition_id=03xSUuaiEcvhUAJFMU1JWP30E3GCWKLo

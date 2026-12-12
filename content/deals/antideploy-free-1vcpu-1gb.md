@@ -19,7 +19,7 @@ end: ''
 conditions: 免费档1个带服务器的应用、1个Postgres、1个存储桶、静态站不限、30次成功部署/月、每应用3个定时任务、每月100小时唤醒；不支持自定义域名（要升级Go档）；只有Postgres、无MySQL/Redis；别用脚本保活。
 steps:
 - 打开 antideploy.com，用 GitHub / Google / 邮箱登录（邮箱走一次性链接）
-- 新建应用：传本地文件夹、连 GitHub 仓库，或让 AI 代理按 agent.md 自动部署
+- 新建应用：传本地文件夹、连 GitHub 仓库，或让 AI 智能体按 agent.md 自动部署
 - 部署完拿到 xxx.antideploy.app 地址与自动 HTTPS
 - 在面板里建 1 个 Postgres、配环境变量，需要定时任务就加 cron（最短 5 分钟一次）
 risk: 新平台（付费档按卢比起价），免费额度随时可能调整；每月 100 小时唤醒时长约等于每天 3 小时，跑保活脚本 4 天就烧光，之后只能等下月；休眠后首次访问要等几秒；免费档不能绑自己的域名，只有 Postgres；数据放在别人机器上，重要内容要自己留备份。
@@ -42,4 +42,4 @@ steps_en:
 - Create the one Postgres database, set environment variables, and add cron jobs if needed (5 minute minimum)
 source_en: free8.net thread on the free 1 core / 1 GB Antideploy offer with no card (2026-11-08, 11 replies) plus the Antideploy official pricing page (checked 2026-11-21) and hands-on tests (2026-11-08 and 2026-11-14)
 ---
-2026年新上线的部署平台，免费档不是demo：静态站点不限量、永久免费；带服务器的应用1个（1共享vCPU+1GB内存，没人访问就休眠、下次访问自动唤醒）；1个Postgres数据库和1个存储桶；每月30次成功部署（失败不计）；每应用3个定时任务，预部署检查、环境变量、日志、部署历史都在免费档。GitHub仓库、本地文件夹或让AI代理直接推都能部署，送username.antideploy.app子域名与自动HTTPS。论坛实测：不用绑卡、不用电话验证，GitHub/Google/邮箱（一次性登录链接15分钟有效）都能进；传两个文件到上线约2分半到3分钟，1GB内存实测约965MB，闲置冷启动约5秒。硬上限是每月100小时唤醒时长：80与100小时各发邮件提醒，超了应用暂停到下月1号，代码、文件、数据库与地址都保留。
+2026年新上线的部署平台，免费档不是demo：静态站点不限量、永久免费；带服务器的应用1个（1共享vCPU+1GB内存，没人访问就休眠、下次访问自动唤醒）；1个Postgres数据库和1个存储桶；每月30次成功部署（失败不计）；每应用3个定时任务，预部署检查、环境变量、日志、部署历史都在免费档。GitHub仓库、本地文件夹或让AI智能体直接推都能部署，送username.antideploy.app子域名与自动HTTPS。论坛实测：不用绑卡、不用电话验证，GitHub/Google/邮箱（一次性登录链接15分钟有效）都能进；传两个文件到上线约2分半到3分钟，1GB内存实测约965MB，闲置冷启动约5秒。硬上限是每月100小时唤醒时长：80与100小时各发邮件提醒，超了应用暂停到下月1号，代码、文件、数据库与地址都保留。

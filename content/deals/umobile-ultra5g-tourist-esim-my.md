@@ -1,5 +1,5 @@
 ---
-title: '[马来]U Mobile免费游客eSIM：100GB/24小时（4个机场扫码即取）'
+title: '[马区]U Mobile免费游客eSIM：100GB/24小时（4个机场扫码即取）'
 url: umobile-ultra5g-tourist-esim-my
 category: esim
 link: https://www.u.com.my/en/personal/deals/24-hour-ultra5g-trial

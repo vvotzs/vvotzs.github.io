@@ -1,5 +1,5 @@
 ---
-title: '[全球]Epic免费领Julai：原价$9.99的太空射击小品（12/15止）'
+title: '[全球]Epic免费领Julai：原价$9.99的太空射击小品（2026-12-14 前）'
 url: julai-free
 category: software
 link: https://store.epicgames.com/p/julai-03ca17

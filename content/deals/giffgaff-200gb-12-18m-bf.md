@@ -1,5 +1,5 @@
 ---
-title: '[英区]giffgaff黑五200GB：£12/月×18个月，每月多送150GB（12/7前激活）'
+title: '[英区]giffgaff黑五200GB：£12/月×18个月，每月多送150GB（2026-12-07 前）'
 url: giffgaff-200gb-12-18m-bf
 category: esim
 link: https://www.giffgaff.com/sim-only/deals/18contract/12-pound-contract-plan

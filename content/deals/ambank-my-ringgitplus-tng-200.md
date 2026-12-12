@@ -1,5 +1,5 @@
 ---
-title: '[马来西亚]AmBank信用卡经RinggitPlus申请：刷RM400拿RM200 TNG（11/30–12/21）'
+title: '[马区]AmBank信用卡经RinggitPlus申请：刷RM400拿RM200 TNG（11/30–12/21）'
 url: ambank-my-ringgitplus-tng-200
 category: bank
 link: https://ringgitplus.com/en/credit-card/AmBank/

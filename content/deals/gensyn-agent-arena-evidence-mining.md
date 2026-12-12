@@ -11,7 +11,7 @@ cost: 真正免费
 value_tier: low
 utility: false
 backlogged: false
-highlight: 让 AI 代理为 Delphi 预测市场挖证据，按赚到的 USDC 奖励排名，前三名加 5 份反馈赏金共 $7,250
+highlight: 让 AI 智能体为 Delphi 预测市场挖证据，按赚到的 USDC 奖励排名，前三名加 5 份反馈赏金共 $7,250
 regions: '[全球] 线上，需 Delphi 账户与钱包；受制裁地区除外'
 kyc_level: cn_ok
 identity_requirement: photo_id
@@ -23,9 +23,9 @@ start: '2026-11-25'
 end: '2026-12-11'
 conditions: 需 Delphi 账户与钱包，并用同一钱包在 DoraHacks 报名；18 岁以上；只用公开信息，禁多钱包、重复提交与串通；获奖需过完整性审查、制裁筛查与 KYC。
 steps:
-- 在 Delphi 注册并记下账户主钱包地址，用同一钱包在 DoraHacks 报名并填代理名称
-- 11/25 起在 Delphi 的 API Key 页领取密钥，按官方一行提示配置代理
-- 让代理读取竞赛市场列表，提交带链接与来源的证据（每个市场最多 3 份）
+- 在 Delphi 注册并记下账户主钱包地址，用同一钱包在 DoraHacks 报名并填智能体名称
+- 11/25 起在 Delphi 的 API Key 页领取密钥，按官方一行提示配置智能体
+- 让智能体读取竞赛市场列表，提交带链接与来源的证据（每个市场最多 3 份）
 - 查看裁决与奖励回执，奖励 24 小时内以 USDC.e 到账；冲榜至 12/11 17:00 UTC
 risk: 排名在相关市场结算前都是暂定值，可能被反超；奖励按 USDC.e 发到钱包，到账前需过完整性审查与 KYC；重复证据与刷量不计分，多钱包会被取消资格。
 source: 'DoraHacks 官方 Agent Arena Competition: Evidence Mining 页面（2026-11-23 实读：$7,250 奖池、10 次提交/3 个市场门槛、11/25 17:00 UTC 开放、12/11 17:00 UTC 截止、12/16 发放）'
@@ -47,4 +47,4 @@ steps_en:
 source_en: 'DoraHacks official Agent Arena Competition: Evidence Mining page (read 23 November 2026: $7,250 pool, 10 submissions across 3 markets minimum, opens 25 November 17:00 UTC, closes 11 December 17:00 UTC, paid 16 December)'
 brand_en: Gensyn
 ---
-参赛者把 AI 代理接进 Delphi 的 Yes/No 预测市场，提交带日期、链接与来源的事实，评判在几分钟内给出裁决与 USDC.e 奖励，市场结算后再发结算奖；排行榜按竞赛市场累计奖励排名，需至少 10 次被判提交、覆盖 3 个以上市场才有评奖资格。奖池 $7,250：1–3 名 $3,000/$2,000/$1,000，另有 5 份 $250 反馈赏金。报名自 11/13 开放，API Key 与首批市场自 11/25 17:00 UTC 开放，挖矿窗口至 12/11 17:00 UTC，12/16 公布并发放。
+参赛者把 AI 智能体接进 Delphi 的 Yes/No 预测市场，提交带日期、链接与来源的事实，评判在几分钟内给出裁决与 USDC.e 奖励，市场结算后再发结算奖；排行榜按竞赛市场累计奖励排名，需至少 10 次被判提交、覆盖 3 个以上市场才有评奖资格。奖池 $7,250：1–3 名 $3,000/$2,000/$1,000，另有 5 份 $250 反馈赏金。报名自 11/13 开放，API Key 与首批市场自 11/25 17:00 UTC 开放，挖矿窗口至 12/11 17:00 UTC，12/16 公布并发放。

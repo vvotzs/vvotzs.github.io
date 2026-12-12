@@ -1,5 +1,5 @@
 ---
-title: '[多区]X订阅Premium黑五买1送1：月付首2个月同价（美区$30，至12/2）'
+title: '[多区]X订阅Premium黑五买1送1：月付首2个月同价（美区$30，至2026-12-02）'
 url: x-subscription-premium-bf-bogo
 category: ai
 link: https://grok.com/plans

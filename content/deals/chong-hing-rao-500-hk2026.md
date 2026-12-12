@@ -1,5 +1,5 @@
 ---
-title: '[香港]创兴银行遥距开户：HK$500回赠+HK$100礼券+10%定存'
+title: '[港区]创兴银行遥距开户：HK$500回赠+HK$100礼券+10%定存'
 url: chong-hing-rao-500-hk2026
 category: bank
 link: https://chbank.com/offer/rao_ntb3/index.html

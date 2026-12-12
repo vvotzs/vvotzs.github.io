@@ -1,5 +1,5 @@
 ---
-title: '[法/荷区]法荷航×Kolet：Flying Blue免费1GB/2天（AFKLDATA）'
+title: '[法区/荷区]法荷航×Kolet：Flying Blue免费1GB/2天（AFKLDATA）'
 url: airfrance-klm-kolet-free-1gb
 category: esim
 link: https://www.klm.com/information/flying-blue/earn-miles/shopping-partners/kolet-e-sim

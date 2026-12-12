@@ -1,5 +1,5 @@
 ---
-title: '[泰国]TH-AI Passport学满1,000积分：Gemini Enterprise免费用9个月（12/3前登记）'
+title: '[泰区]TH-AI Passport学满1,000积分：Gemini Enterprise免费用9个月（2026-12-03 前）'
 url: thai-aipass-gemini-enterprise-free
 category: ai
 link: https://aipass.go.th/gemini-enterprise

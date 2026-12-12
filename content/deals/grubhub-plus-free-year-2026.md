@@ -1,5 +1,5 @@
 ---
-title: '[美区]Grubhub+免费一年：$0配送费（$90价值，12/7截止）'
+title: '[美区]Grubhub+免费一年：$0配送费（$90价值，2026-12-07 前）'
 url: grubhub-plus-free-year-2026
 category: software
 link: https://www.grubhub.com/partner/cyberdeal

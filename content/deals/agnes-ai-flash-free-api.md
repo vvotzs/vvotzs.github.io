@@ -1,5 +1,5 @@
 ---
-title: '[全球/中国站]Agnes AI Flash全系$0：文本+图片+视频免费API（OpenAI兼容）'
+title: '[全球/中国区]Agnes AI Flash全系$0：文本+图片+视频免费API（OpenAI兼容）'
 url: agnes-ai-flash-free-api
 category: ai
 link: https://www.agnes-ai.com/en/docs/pricing

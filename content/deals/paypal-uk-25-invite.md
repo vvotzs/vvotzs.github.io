@@ -1,5 +1,5 @@
 ---
-title: '[英区]PayPal UK邀好友：新客消费£10双方各得£25（至12/31）'
+title: '[英区]PayPal UK邀好友：新客消费£10双方各得£25（至2026-12-31）'
 url: paypal-uk-25-invite
 category: bank
 link: https://www.paypal.com/uk/campaign/invite/terms

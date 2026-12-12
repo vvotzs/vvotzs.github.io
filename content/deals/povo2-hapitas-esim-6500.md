@@ -1,5 +1,5 @@
 ---
-title: '[日区]povo2.0×Hapitas新规eSIM：6,500円积分返还（码HAPITAS1GB，11/30前加码）'
+title: '[日区]povo2.0×Hapitas新规eSIM：6,500円积分返还（码HAPITAS1GB，2026-11-30 前）'
 url: povo2-hapitas-esim-6500
 category: esim
 link: https://hapitas.jp/item/detail/itemid/94134/

@@ -1,5 +1,5 @@
 ---
-title: '[中国区]TRAE中国版新用户限免MiniMax-M4（至12/6）'
+title: '[中国区]TRAE中国版新用户限免MiniMax-M4（至2026-12-06）'
 url: trae-cn-minimax-m4-newuser-free
 category: ai
 link: https://forum.trae.cn/t/topic/608727

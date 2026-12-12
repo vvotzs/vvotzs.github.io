@@ -1,5 +1,5 @@
 ---
-title: '[美区]Peacock黑五（11/30止）：Select年付$29.99，省66%'
+title: '[美区]Peacock黑五（2026-11-30 前）：Select年付$29.99，省66%'
 url: peacock-black-friday-2026
 category: software
 link: https://www.peacocktv.com/

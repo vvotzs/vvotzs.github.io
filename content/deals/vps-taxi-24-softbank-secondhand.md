@@ -1,5 +1,5 @@
 ---
-title: '[美区/日本]NodeSeek二手：VPS.taxi年付$24机，原价¥150.85平出'
+title: '[美区/日区]NodeSeek二手：VPS.taxi年付$24机，原价¥150.85平出'
 url: vps-taxi-24-softbank-secondhand
 category: cloud
 link: https://www.nodeseek.com/post-1068344-1

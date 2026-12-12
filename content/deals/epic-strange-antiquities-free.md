@@ -1,5 +1,5 @@
 ---
-title: '[全球]Epic周免Strange Antiquities：原价约$18的解谜经营游戏（12/10止）'
+title: '[全球]Epic周免Strange Antiquities：原价约$18的解谜经营游戏（2026-12-10 前）'
 url: epic-strange-antiquities-free
 category: software
 link: https://store.epicgames.com/en-US/p/strange-antiquities-e37660

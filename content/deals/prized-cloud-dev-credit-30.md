@@ -26,7 +26,7 @@ start: ''
 end: ''
 conditions: 每人一次，同邮箱、同 Google/GitHub 账号、同机器、同网络（近 30 天登过别人拿过额度的账号）都会判重，删掉工作区也不重发；免费额度只能开四档小机、同时 1 台；Medium 及以上要付费计划（API 返回 409 tier_unavailable）；非开发用途的长时间满 CPU 会被暂停工作区。
 steps:
-- 打开 prized.dev 注册，或在本机跑 prized login 用浏览器登录（代码代理创建的账号须过检查）
+- 打开 prized.dev 注册，或在本机跑 prized login 用浏览器登录（代码智能体创建的账号须过检查）
 - 在引导页选机型（Nano/Micro/Extra Small/Small）与区域，直接开一台 box
 - 用 prized ssh 连上去装环境、跑任务
 - 不使用时 pause，避免磁盘费累积；额度见底前决定是否买 $10 起的套餐

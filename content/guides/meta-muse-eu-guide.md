@@ -217,7 +217,7 @@ body_en: |
   - [sulat: Muse in New Zealand, tested](https://news.sulat.com/2026/12/10/muse-new-zealand/): the upgrade page shows $39 and $199 with no currency named.
   - [Meta's @meta.ai reply on Threads](https://www.threads.com/@meta.ai/post/DdlBgheAHla/) and [a Japanese account that hit the cap](https://cg-method.com/ai/muse-invite-code/): a code is capped at 30 redemptions, 30 billion tokens, reached on 8 December 2026.
 ---
-Meta 的个人 AI 代理 Muse 在 2026 年 12 月 7 日向欧盟 18 岁以上用户开放，比英国晚约两周。它能替你发邮件、订行程、填表、追退款，付款这类重要动作会先停下来问你。这篇按「谁能用、怎么开、多少钱、授权给谁、怎么收回来」的顺序讲。只想领邀请额度的话，站内那条 Meta Muse 邀请码条目专讲兑换；这篇只讲欧盟版的入口、权限与隐私。
+Meta 的个人 AI 智能体 Muse 在 2026 年 12 月 7 日向欧盟 18 岁以上用户开放，比英国晚约两周。它能替你发邮件、订行程、填表、追退款，付款这类重要动作会先停下来问你。这篇按「谁能用、怎么开、多少钱、授权给谁、怎么收回来」的顺序讲。只想领邀请额度的话，站内那条 Meta Muse 邀请码条目专讲兑换；这篇只讲欧盟版的入口、权限与隐私。
 
 ## 先说结论：谁能用、在哪用、收不收费
 

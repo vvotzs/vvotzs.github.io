@@ -11,7 +11,7 @@ cost: 真正免费
 value_tier: low
 utility: false
 backlogged: false
-highlight: 微软官方开源课：18 堂课讲工具调用、规划、多代理、MCP、记忆管理与 Computer Use，配视频和 Python 示例，50+ 语言含简体与繁体中文，MIT 协议
+highlight: 微软官方开源课：18 堂课讲工具调用、规划、多智能体、MCP、记忆管理与 Computer Use，配视频和 Python 示例，50+ 语言含简体与繁体中文，MIT 协议
 regions: '[全球] 在线免费；GitHub 与微软 Learn 都能看，部分示例需 Azure／Foundry'
 kyc_level: none
 identity_requirement: none
@@ -49,4 +49,4 @@ steps_en:
 - For cloud samples, follow the lesson to set up Azure or Foundry
 source_en: Microsoft official GitHub repository
 ---
-仓库 2026-12-02 仍在更新，81.5k Stars、26.7k forks，MIT 协议。18 堂课从「什么是 AI Agent」讲到 Agentic RAG、可信代理、规划与多代理、元认知、生产部署、MCP／A2A／NLWeb、上下文工程、记忆管理、Microsoft Agent Framework、Computer Use、可扩展部署、本地 Agent 与安全防护。每课有文字教材、YouTube 视频和 Python 示例（Microsoft Agent Framework＋Foundry），并提供 50+ 种语言翻译，含简中、繁中与港澳台版本。部分示例要 Azure 订阅或 Foundry 环境。
+仓库 2026-12-02 仍在更新，81.5k Stars、26.7k forks，MIT 协议。18 堂课从「什么是 AI Agent」讲到 Agentic RAG、可信智能体、规划与多智能体、元认知、生产部署、MCP／A2A／NLWeb、上下文工程、记忆管理、Microsoft Agent Framework、Computer Use、可扩展部署、本地 Agent 与安全防护。每课有文字教材、YouTube 视频和 Python 示例（Microsoft Agent Framework＋Foundry），并提供 50+ 种语言翻译，含简中、繁中与港澳台版本。部分示例要 Azure 订阅或 Foundry 环境。

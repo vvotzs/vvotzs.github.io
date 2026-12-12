@@ -1,5 +1,5 @@
 ---
-title: '[中国区]网易UU远程VIP年卡五折：¥119/年（原价¥238，12/1前注册可领）'
+title: '[中国区]网易UU远程VIP年卡五折：¥119/年（原价¥238，2026-12-01 前注册可领）'
 url: uu-remote-vip-annual-half-2026
 category: software
 link: https://uuyc.163.com/blog/20261118-dwdsa.html

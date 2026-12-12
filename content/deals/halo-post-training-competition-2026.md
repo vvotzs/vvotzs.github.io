@@ -1,5 +1,5 @@
 ---
-title: '[全球]White Circle Halo后训练大赛：$150万算力+API额度，$20万现金，免费参赛（11/30截止）'
+title: '[全球]White Circle Halo后训练大赛：$150万算力+API额度，$20万现金，免费参赛（2026-11-30 前）'
 url: halo-post-training-competition-2026
 category: ai
 link: https://whitecircle.com/halo/competition

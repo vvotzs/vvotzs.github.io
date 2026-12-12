@@ -1,5 +1,5 @@
 ---
-title: '[中国区]天翼AI开放平台：Xing4.1-Preview免费领10亿Tokens资源包（原价¥999，12/15截止）'
+title: '[中国区]天翼AI开放平台：Xing4.1-Preview免费领10亿Tokens资源包（原价¥999，2026-12-15 前）'
 url: teleai-xing41-preview-1b-tokens
 category: ai
 link: https://console.teleai.com.cn/model-service-web/coupon

@@ -1,5 +1,5 @@
 ---
-title: '[全球]Epic免费领Zi：原价$9.99的坦克射击＋地图编辑器（12/15止）'
+title: '[全球]Epic免费领Zi：原价$9.99的坦克射击＋地图编辑器（2026-12-14 前）'
 url: zi-free
 category: software
 link: https://store.epicgames.com/p/next-game-c139be

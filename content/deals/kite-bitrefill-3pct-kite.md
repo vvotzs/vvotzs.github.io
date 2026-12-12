@@ -1,5 +1,5 @@
 ---
-title: '[全球]Kite×Bitrefill：AI代理买礼品卡返3%$KITE（上限$5）+抽5人全额返还（上限$100）'
+title: '[全球]Kite×Bitrefill：AI智能体买礼品卡返3%$KITE（上限$5）+抽5人全额返还（上限$100）'
 url: kite-bitrefill-3pct-kite
 category: crypto
 link: https://www.bitrefill.com/
@@ -11,18 +11,18 @@ cost: 需要充值
 value_tier: low
 utility: false
 backlogged: false
-highlight: Kite 出 $1,000 奖池：用 Kite Agent Passport 让 AI 代理在 Bitrefill 下单，合格订单返 3% $KITE（每人上限 $5），另抽 5 人把中奖订单全额退成 $KITE（每人上限 $100），订单只算 11-19 20:00 UTC 至 11-24 08:00 UTC
-regions: '[全球] 需Kite Agent Passport（AI代理身份+支付）+ Bitrefill账号；奖励以$KITE发放'
+highlight: Kite 出 $1,000 奖池：用 Kite Agent Passport 让 AI 智能体在 Bitrefill 下单，合格订单返 3% $KITE（每人上限 $5），另抽 5 人把中奖订单全额退成 $KITE（每人上限 $100），订单只算 11-19 20:00 UTC 至 11-24 08:00 UTC
+regions: '[全球] 需Kite Agent Passport（AI智能体身份+支付）+ Bitrefill账号；奖励以$KITE发放'
 kyc_level: none
 start: '2026-11-19'
 end: '2026-11-24'
 conditions: 必须通过Kite Agent Passport下单才算；3%返现每人上限$5，抽奖每人最多$100；只统计11-19 20:00 UTC至11-24 08:00 UTC之间付款的订单；奖励以$KITE代币发放、11-28前到账，市值随币价波动；需先注册Kite账号并在Passport里设置消费额度，也要有Bitrefill账号。
 steps:
 - 注册 Kite 账号，开通 Agent Passport 并设定消费额度
-- 让代理在 Bitrefill 下单（礼品卡 / 话费充值都算合格订单）
+- 让智能体在 Bitrefill 下单（礼品卡 / 话费充值都算合格订单）
 - 保留订单号与付款时间，确认落在 11-24 08:00 UTC 前
 - 11-28 前后查 $KITE 到账与中奖公告
-risk: 奖池只有 $1,000，确定性收益封顶 $5，抽奖中奖概率低；奖励是 $KITE 代币，到手价值随币价波动；代理下单出错不退，先小额试；Kite Agent Passport 是新工具，绑额度就有限额风险；Bitrefill 礼品卡不可退换。
+risk: 奖池只有 $1,000，确定性收益封顶 $5，抽奖中奖概率低；奖励是 $KITE 代币，到手价值随币价波动；智能体下单出错不退，先小额试；Kite Agent Passport 是新工具，绑额度就有限额风险；Bitrefill 礼品卡不可退换。
 source_url: https://tree.news/news/the-kite-bitrefill-joint-campaign-is-live-from-now-until-nov-24-let-your-agent-g4t16v3b55gl
 source: KITE AI 官方活动公告（2026-11-19 20:55 UTC，tree.news 全文转述）+ Bitrefill 服务条款第 29 节（代理购买视为客户购买）+ CryptoDACademy 报道（2026-11-20）
 last_verified: '2026-11-24'
@@ -42,4 +42,4 @@ steps_en:
 - Check for $KITE and the winner announcement around 28 November
 source_en: KITE AI official campaign announcement (19 Nov 2026, 20:55 UTC, mirrored in full by tree.news) + Bitrefill terms section 29 (agent purchases count as the customer's) + CryptoDACademy report (20 Nov 2026)
 ---
-Kite官方11-19 20:55 UTC宣布联合活动上线：到11-24，用Kite Agent Passport让代理在Bitrefill购物，从Kite出资的$1,000奖池里拿回$KITE——①合格订单返3%，每人上限$5；②抽最多5人，把中奖订单的全额退成$KITE，每人上限$100；订单统计窗口11-19 20:00 UTC至11-24 08:00 UTC，11-28前公布中奖并发放全部奖励。Bitrefill服务条款第29节把「代理代客户下的单」视为客户本人购买，产品不得转售，所以代理买礼品卡是合规路径，奖励只按订单金额算、不看订单数量。$1,000奖池很小，更像一次「AI代理能不能真买东西」的实战测试。2026-11-22复核：Kite公告仍写明活动到11-24、奖励11-28前发放；Bitrefill侧已把Kite Agent Passport内置。
+Kite官方11-19 20:55 UTC宣布联合活动上线：到11-24，用Kite Agent Passport让智能体在Bitrefill购物，从Kite出资的$1,000奖池里拿回$KITE——①合格订单返3%，每人上限$5；②抽最多5人，把中奖订单的全额退成$KITE，每人上限$100；订单统计窗口11-19 20:00 UTC至11-24 08:00 UTC，11-28前公布中奖并发放全部奖励。Bitrefill服务条款第29节把「代理代客户下的单」视为客户本人购买，产品不得转售，所以智能体买礼品卡是合规路径，奖励只按订单金额算、不看订单数量。$1,000奖池很小，更像一次「AI智能体能不能真买东西」的实战测试。2026-11-22复核：Kite公告仍写明活动到11-24、奖励11-28前发放；Bitrefill侧已把Kite Agent Passport内置。

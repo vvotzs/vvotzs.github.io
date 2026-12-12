@@ -1,5 +1,5 @@
 ---
-title: '[多区]POVNOMAD免费试用eSIM：100MB/7天、52个目的地含中国内地（至12/31）'
+title: '[多区]POVNOMAD免费试用eSIM：100MB/7天、52个目的地含中国内地（至2026-12-31）'
 url: povnomad-free-try-esim
 category: esim
 link: https://povnomad.com/en/try-esim/

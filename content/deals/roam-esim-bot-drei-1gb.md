@@ -1,5 +1,5 @@
 ---
-title: '[奥地利]第三方TG机器人@roam_esim_bot免费领Drei eSIM：1GB大陆漫游含+43号码（【已归档】2026-11-23实测已无信号，非官网直链）'
+title: '[奥地利]第三方TG机器人@roam_esim_bot免费领Drei eSIM：1GB大陆漫游含+43号码（【已归档】11/23实测已无信号，非官网直链）'
 url: roam-esim-bot-drei-1gb
 category: esim
 link: https://t.me/roam_esim_bot

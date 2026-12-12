@@ -1,5 +1,5 @@
 ---
-title: '[全球]DAVE THE DIVER哥斯拉内容包PS限时免费：12-31前入库永久保留'
+title: '[全球]DAVE THE DIVER哥斯拉内容包PS限时免费：2026-12-31 前入库永久保留'
 url: dave-the-diver-godzilla-dlc-free
 category: software
 link: https://store.playstation.com/en-us/product/UP8236-PPSA19115_00-0215443120330132

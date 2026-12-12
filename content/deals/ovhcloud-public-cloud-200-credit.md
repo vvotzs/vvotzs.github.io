@@ -1,5 +1,5 @@
 ---
-title: '[美区]OVHcloud Public Cloud新项目：充$0.99送$200额度（12/1前）'
+title: '[美区]OVHcloud Public Cloud新项目：充$0.99送$200额度（2026-12-01 前）'
 url: ovhcloud-public-cloud-200-credit
 category: cloud
 link: https://us.ovhcloud.com/deals/

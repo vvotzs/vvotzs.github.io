@@ -1,5 +1,5 @@
 ---
-title: '[全球]ZCode周末送1亿GLM-5.4 Token：12/7 09:00前用完，客户端领取'
+title: '[全球/中国区]ZCode周末送1亿GLM-5.4 Token：2026-12-07 09:00 前用完，客户端领取'
 url: zcode-weekend-glm54-100m
 category: ai
 link: https://zcode.z.ai/

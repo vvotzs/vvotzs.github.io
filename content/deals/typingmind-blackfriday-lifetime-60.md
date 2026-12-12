@@ -1,5 +1,5 @@
 ---
-title: '[全球]TypingMind黑五Premium终身版4折：码BLACKFRIDAY2026，$79.20一次买断（11/30止）'
+title: '[全球]TypingMind黑五Premium终身版4折：码BLACKFRIDAY2026，$79.20一次买断（2026-11-30 前）'
 url: typingmind-blackfriday-lifetime-60
 category: software
 link: https://www.typingmind.com/buy

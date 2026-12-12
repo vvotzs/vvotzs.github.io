@@ -1,5 +1,5 @@
 ---
-title: '[美区]E*TRADE Premium Savings：存$20,000送$200现金+前6个月4.25%APY（码SAVE200，11/30截止）'
+title: '[美区]E*TRADE Premium Savings：存$20,000送$200现金+前6个月4.25%APY（码SAVE200，2026-11-30 前）'
 url: etrade-premium-savings-200
 category: bank
 link: https://us.etrade.com/promo/savings

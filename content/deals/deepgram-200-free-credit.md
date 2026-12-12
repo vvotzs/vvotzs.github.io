@@ -16,7 +16,7 @@ regions: '[全球] Deepgram官网注册即可（有EU专用端点api.eu.deepgram
 kyc_level: none
 start: ''
 end: ''
-conditions: 需注册Deepgram账号并创建API Key；$200一次性赠送，用完转按量付费（需绑卡）；转写按秒计费、无取整，流式Nova-3单语$0.0048/分钟（促销价）；Voice Agent标准档$0.075/分钟，消耗远快于纯转写。
+conditions: 领取与使用这 $200 不用绑卡，只有用完转按量付费才要卡；需注册Deepgram账号并创建API Key；转写按秒计费、无取整，流式Nova-3单语$0.0048/分钟（促销价）；Voice Agent标准档$0.075/分钟，消耗远快于纯转写。
 steps:
 - 在 deepgram.com 注册并进入 Console
 - 创建 API Key（可只给需要的项目权限）
@@ -31,7 +31,7 @@ title_en: '[Global] Deepgram $200 free credit: no card, never expires (about 700
 value_en: $200
 highlight_en: Sign up for $200 of credit with no credit card, no minimum spend and no expiry; roughly 43,000 minutes (700+ hours) of Nova-3 speech transcription
 regions_en: '[Global] Sign up on Deepgram''s site (EU endpoint at api.eu.deepgram.com)'
-conditions_en: A Deepgram account with an API key; the $200 is granted once, then usage bills pay-as-you-go with a card; transcription bills per second without rounding, streaming Nova-3 monolingual at $0.0048 a minute (promotional); Voice Agent Standard costs $0.075 a minute and drains credit much faster than transcription.
+conditions_en: No card is needed to claim or use the $200, and one only appears when usage moves to pay-as-you-go; a Deepgram account with an API key is required; transcription bills per second without rounding, streaming Nova-3 monolingual at $0.0048 a minute (promotional); Voice Agent Standard costs $0.075 a minute and drains credit much faster than transcription.
 risk_en: The $200 is estimated against Nova-3 transcription, and TTS / Voice Agent / audio-intelligence endpoints consume it several times faster; once it's gone, a linked card is billed automatically, so prototype without one first.
 body_en: The pay-as-you-go tier gives new accounts $200 of free credit, which Deepgram says needs no card, has no minimum spend and never expires, suiting voice agents, meeting transcription and prototypes. By its own FAQ, $200 is about 43,000 minutes (700+ hours) of Nova-3 transcription; TTS (Flux and Aura bill per character) or Voice Agent (per connected minute) burn it very differently.
 steps_en:

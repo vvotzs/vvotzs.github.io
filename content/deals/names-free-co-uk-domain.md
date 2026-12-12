@@ -1,5 +1,5 @@
 ---
-title: '[英区]Names.co.uk免费.co.uk域名1年（.com同时£1.99）'
+title: '[英区/全球]Names.co.uk免费.co.uk域名1年（.com同时£1.99）'
 url: names-free-co-uk-domain
 category: cloud
 link: https://www.names.co.uk/

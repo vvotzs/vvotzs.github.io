@@ -1,5 +1,5 @@
 ---
-title: '[英/美/加/澳]PayAngel推荐好友：每人£10/$10/CAD 10/AUD 10，不封顶'
+title: '[英区/美区/加区/澳区]PayAngel推荐好友：每人£10/$10/CAD 10/AUD 10，不封顶'
 url: payangel-referral-10
 category: bank
 link: https://payangel.com/help/referral-rewards-explained/

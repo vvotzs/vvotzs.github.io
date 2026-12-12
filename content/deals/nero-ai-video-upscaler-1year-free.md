@@ -1,5 +1,5 @@
 ---
-title: '[全球]Nero AI Video Upscaler Pro免费1年（COMPUTER BILD圣诞日历12-11门）'
+title: '[全球]Nero AI Video Upscaler Pro免费1年（COMPUTER BILD圣诞日历12/11门）'
 url: nero-ai-video-upscaler-1year-free
 category: software
 link: https://www.nero.com/eng/promotions/CoBi/VideoUpscalerPRO.php

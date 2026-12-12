@@ -7,7 +7,7 @@ domain: trip.com
 brand: Trip.com
 value: 1GB–24GB 免费（按等级）
 value_num: 8
-cost: 真正免费
+cost: 需要交易量
 value_tier: low
 utility: false
 backlogged: false

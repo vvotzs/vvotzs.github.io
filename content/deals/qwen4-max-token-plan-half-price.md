@@ -1,5 +1,5 @@
 ---
-title: '[中国区]Qwen4-Max Token Plan新客半价：Lite¥19.5/月（11/30前）'
+title: '[中国区]Qwen4-Max Token Plan新客半价：Lite¥19.5/月（2026-11-30 前）'
 url: qwen4-max-token-plan-half-price
 category: ai
 link: https://help.aliyun.com/zh/model-studio/token-plan-personal-overview

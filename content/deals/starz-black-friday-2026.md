@@ -1,5 +1,5 @@
 ---
-title: '[美区]STARZ黑五：年付$12（约$1/月，11/30前后截止）'
+title: '[美区]STARZ黑五：年付$12（约$1/月，2026-11-30 前后）'
 url: starz-black-friday-2026
 category: software
 link: https://www.starz.com/

@@ -1,5 +1,5 @@
 ---
-title: '[美/加区]WayMatrix 免费距离矩阵 API：每月25,000 elements、免绑卡'
+title: '[美区/加区]WayMatrix 免费距离矩阵 API：每月25,000 elements、免绑卡'
 url: waymatrix-free-matrix-api
 category: software
 link: https://www.waymatrix.io/pricing

@@ -1,5 +1,5 @@
 ---
-title: '[全球]Fireworks Free Weights Club：Muse Glimmer 30B训练全免（SFT/DPO/RL，至11/30）'
+title: '[全球]Fireworks Free Weights Club：Muse Glimmer 30B训练全免（SFT/DPO/RL，至2026-11-30）'
 url: fireworks-glimmer-free-training
 category: ai
 link: https://fireworks.ai/blog/train-muse-glimmer-for-free

@@ -11,7 +11,7 @@ cost: 真正免费
 value_tier: low
 utility: false
 backlogged: false
-highlight: 给 AI 编码代理跑代码的 Firecracker microVM 沙箱：免费层每月 100 唤醒 vCPU·小时、同时 3 台、5GB 存储、单机最大 2 vCPU，暂停与空闲不计费，无需绑卡
+highlight: 给 AI 编码智能体跑代码的 Firecracker microVM 沙箱：免费层每月 100 唤醒 vCPU·小时、同时 3 台、5GB 存储、单机最大 2 vCPU，暂停与空闲不计费，无需绑卡
 regions: '[全球] 在线注册；按「唤醒时长」计费，暂停/空闲不计，区域以平台实际可用区为准'
 kyc_level: none
 identity_requirement: none
@@ -25,7 +25,7 @@ conditions: 注册即可用，免费层无需绑卡；单机最多 2 vCPU、同�
 steps:
 - 在 sandscale.dev 注册免费账号（无需绑卡）
 - 按文档接入 SDK 或 MCP，创建 sandbox / workspace
-- 代理跑完代码后暂停 box 以停止计费
+- 智能体跑完代码后暂停 box 以停止计费
 - 在控制台查看当月剩余唤醒 vCPU·小时
 risk: 产品 2026-11-26 才上线，稳定性与长期免费额度未经验证；免费层额度小（100 vCPU·小时/月）、单机 2 vCPU、会话 4 小时，只适合轻量跑测试；跑生产或长时间任务需付费。
 source_url: https://sandscale.dev/pricing
@@ -47,4 +47,4 @@ steps_en:
 - Watch the remaining awake vCPU-hours in the console
 source_en: Sandscale official pricing page read 27 Nov 2026 (Free $0, 100 awake vCPU-hours, 3 boxes at once, 5GB storage, 2 vCPU per box, 4-hour sessions; Pro $20 annual or $25 monthly, 1,500 hours, 16 vCPU) plus the Nov 26 2026 NewAIToolsToday launch listing
 ---
-Sandscale 提供 Firecracker microVM 沙箱、workspace 与 build host，面向 Claude Code、Codex 等编码代理，提供 SDK 与 MCP 接入，每个 box 只在唤醒时计费，暂停与空闲免费。免费层 $0：每月 100 唤醒 vCPU·小时、同时最多 3 台、5GB 存储、1 个 workspace、单机最大 2 vCPU、单次会话最长 4 小时、无 burst；Pro $20/月（年付）或 $25/月（月付）给 1,500 唤醒 vCPU·小时、最多 16 vCPU、预览链接与 4 倍 burst。2026-11-26 在 Product Hunt 上线。
+Sandscale 提供 Firecracker microVM 沙箱、workspace 与 build host，面向 Claude Code、Codex 等编码智能体，提供 SDK 与 MCP 接入，每个 box 只在唤醒时计费，暂停与空闲免费。免费层 $0：每月 100 唤醒 vCPU·小时、同时最多 3 台、5GB 存储、1 个 workspace、单机最大 2 vCPU、单次会话最长 4 小时、无 burst；Pro $20/月（年付）或 $25/月（月付）给 1,500 唤醒 vCPU·小时、最多 16 vCPU、预览链接与 4 倍 burst。2026-11-26 在 Product Hunt 上线。

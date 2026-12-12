@@ -1,5 +1,5 @@
 ---
-title: '[美区]Cornerstone Community FCU支票奖$250：两笔共$250直存（纽约州，至12/9）'
+title: '[美区]Cornerstone Community FCU支票奖$250：两笔共$250直存（纽约州，至2026-12-09）'
 url: cornerstone-community-fcu-250
 category: bank
 link: https://www.cornerstonecommunityfcu.org/

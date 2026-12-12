@@ -1,5 +1,5 @@
 ---
-title: '[中国区]腾讯云开发小程序成长计划二期：报名送10亿Token+10万张生图，另送6个月个人版环境（12/31前）'
+title: '[中国区]腾讯云开发小程序成长计划二期：报名送10亿Token+10万张生图，另送6个月个人版环境（2026-12-31 前）'
 url: tencent-cloudbase-miniprogram-ai-pack
 category: ai
 link: https://docs.cloudbase.net/ai/ai-inspire-plan

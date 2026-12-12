@@ -1,5 +1,5 @@
 ---
-title: '[新加坡]Trust Bank信用卡新客必中返现最高S$8,000：App填推荐码，或选US$8,000股票（至2027-01-31）'
+title: '[新加坡]Trust Bank信用卡新客必中返现最高S$8,000：App填推荐码，或选US$8,000股票（至2027/1/31）'
 url: trust-bank-sg-refer-and-earn
 category: bank
 link: https://trustbank.sg/refer-and-earn/

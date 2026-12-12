@@ -1,5 +1,5 @@
 ---
-title: '[全球]Swarms Cloud黑五：$15免费积分+充值20%加赠（至12/2）'
+title: '[全球]Swarms Cloud黑五：$15免费积分+充值20%加赠（至2026-12-02）'
 url: swarms-cloud-black-friday
 category: ai
 link: https://cloud.swarms.world/black-friday

@@ -1,5 +1,5 @@
 ---
-title: '[日区]ベリーeSIM×JMB：700円券先到1万名，12/18前登记'
+title: '[日区]ベリーeSIM×JMB：700円券先到1万名，2026-12-18 前'
 url: berry-esim-jmb-700-coupon-2026
 category: esim
 link: https://berry-esim.jp/jp/?partner_cd=jal

@@ -1,5 +1,5 @@
 ---
-title: '[美区]KeyBank支票$300/$500开户奖：90天$2,000/$5,000直存（12/11前开户）'
+title: '[美区]KeyBank支票$300/$500开户奖：90天$2,000/$5,000直存（2026-12-11 前）'
 url: keybank-checking-300-500-nov2026
 category: bank
 link: https://www.key.com/personal/checking/checking-account-bonus-offers.html

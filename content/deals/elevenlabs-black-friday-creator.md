@@ -1,5 +1,5 @@
 ---
-title: '[全球]ElevenLabs黑五：Creator年付首年$99（约55%off，至12/1）'
+title: '[全球]ElevenLabs黑五：Creator年付首年$99（约55%off，至2026-12-01）'
 url: elevenlabs-black-friday-creator
 category: software
 link: https://elevenlabs.io/pricing

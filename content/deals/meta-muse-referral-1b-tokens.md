@@ -11,7 +11,7 @@ cost: 真正免费
 value_tier: low
 utility: false
 backlogged: false
-highlight: Meta 的个人 AI 代理 Muse 自带云端 Linux 电脑＋完整浏览器，能自己上网比价、订位、发邮件、下单；新用户注册后 48 小时内在 Settings 填朋友的邀请码，你和对方各得 1,000,000,000 Tokens，叠加在每周免费额度之上。
+highlight: Meta 的个人 AI 智能体 Muse 自带云端 Linux 电脑＋完整浏览器，能自己上网比价、订位、发邮件、下单；新用户注册后 48 小时内在 Settings 填朋友的邀请码，你和对方各得 1,000,000,000 Tokens，叠加在每周免费额度之上。
 regions: '[多区] 仅开放市场可用（美9/8、加9/18、日10/23、新10/27、墨11/5、澳11/17、英11/24、巴西12/3、欧盟12/7、港台韩纽12/10开通·App Store 12/9上架）；官方未公布逐国名单，以 muse.ai 是否显示注册表单为准'
 kyc_level: none
 start: '2026-09-16'
@@ -42,4 +42,4 @@ steps_en:
 - 'Later, share your own code from Invite friends: each friend who redeems gives you another 1 billion (a single code caps at 30 redemptions, 30 billion)'
 source_en: Meta's official @Muse post (2026-09-16) on the referral and 48-hour window; Meta's @meta.ai Threads reply (2026-09-21) that a code is capped at 30 uses; a Japanese account that hit 30 redemptions on 2026-12-08 (cg-method.com); Meta Help Center "About Muse subscriptions" and "How to buy additional Muse tokens"; Meta Newsroom and official social launch announcements by market (US from 2026-09-08, EU 2026-12-07, Hong Kong/Taiwan/Korea/New Zealand 2026-12-10); checked 2026-12-10
 ---
-Meta于2026-09-08推出的个人AI代理，有iOS/Android/网页muse.ai/Mac/WhatsApp入口。每个用户分到一台持久化云端Linux电脑（Muse Secure VM），带完整浏览器，代理可在里面浏览、填表、办事；发邮件、付款等敏感动作先请你批准，并有完整操作记录。可连接Gmail、Google Calendar、Instagram等，也支持语音通话与自定义Spaces。价格：基础使用免费但有每周额度；Power $20/月（5亿tokens/周、每天10通电话）、Maximum $100/月（30亿tokens/周、每天20通电话），额度用尽可等刷新或加购tokens（加购与促销tokens不过期）。邀请奖励：官方2026-09-16上线邀请码，朋友完成引导并在注册后48小时内兑换你的码，双方各得10亿Muse tokens；邀请上限每个码最多被兑换30次（满300亿）。
+Meta于2026-09-08推出的个人AI智能体，有iOS/Android/网页muse.ai/Mac/WhatsApp入口。每个用户分到一台持久化云端Linux电脑（Muse Secure VM），带完整浏览器，智能体可在里面浏览、填表、办事；发邮件、付款等敏感动作先请你批准，并有完整操作记录。可连接Gmail、Google Calendar、Instagram等，也支持语音通话与自定义Spaces。价格：基础使用免费但有每周额度；Power $20/月（5亿tokens/周、每天10通电话）、Maximum $100/月（30亿tokens/周、每天20通电话），额度用尽可等刷新或加购tokens（加购与促销tokens不过期）。邀请奖励：官方2026-09-16上线邀请码，朋友完成引导并在注册后48小时内兑换你的码，双方各得10亿Muse tokens；邀请上限每个码最多被兑换30次（满300亿）。

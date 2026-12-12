@@ -1,5 +1,5 @@
 ---
-title: '[英区]IG新客码SHARES1KDEC：投£200抽£50–£1,000美股（12/31前开户）'
+title: '[英区]IG新客码SHARES1KDEC：投£200抽£50–£1,000美股（2026-12-31 前）'
 url: ig-uk-shares1knov-500
 category: bank
 link: https://www.ig.com/uk/offers/free-shares

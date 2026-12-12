@@ -1,5 +1,5 @@
 ---
-title: '[全球]Epic 免费送 1 个月 Discord Nitro（1/7 止）'
+title: '[全球]Epic 免费送 1 个月 Discord Nitro（2027-01-07 前）'
 url: discord-nitro-epic-free-month
 category: software
 link: https://store.epicgames.com/p/discord
@@ -7,7 +7,7 @@ domain: store.epicgames.com
 brand: Discord
 value: 1 个月 Discord Nitro（美国月费 $9.99 另加税）
 value_num: 9.99
-cost: 真正免费
+cost: 免费试用
 value_tier: low
 utility: false
 backlogged: false
@@ -26,7 +26,7 @@ geo_restriction:
 - GLOBAL
 start: '2026-12-10'
 end: '2027-01-07'
-conditions: '要有 Epic 账号（免费注册）和 Discord 账号，Discord 邮箱要已验证；近 12 个月开过 Nitro 或 Nitro 试用的不能领，到底算不算以兑换页的判定为准（官方 FAQ 的另一句只说「从没开过 Nitro 的可以领」，报错里也有「你以前订过」）；现在挂着 Nitro Basic / Classic / Server Boost 且从没开过 Nitro 的可以换，但原订阅会连同功能一起被顶掉、剩余时长不退；要在 Epic 客户端或网页先把 Discord 这个 App 加进库，再点促销等邮件；使用时 Discord 账号若没有支付方式，会让你先填一张（试用结束前不扣费）'
+conditions: '领取时要给 Discord 绑一张支付方式（约 $1 临时预授权验卡、试用结束前不扣款）；要有 Epic 账号（免费注册）和 Discord 账号，Discord 邮箱要已验证；近 12 个月开过 Nitro 或 Nitro 试用的不能领，到底算不算以兑换页的判定为准（官方 FAQ 的另一句只说「从没开过 Nitro 的可以领」，报错里也有「你以前订过」）；现在挂着 Nitro Basic / Classic / Server Boost 且从没开过 Nitro 的可以换，但原订阅会连同功能一起被顶掉、剩余时长不退；要在 Epic 客户端或网页先把 Discord 这个 App 加进库，再点促销等邮件；使用时 Discord 账号若没有支付方式，会让你先填一张（试用结束前不扣费）'
 steps:
 - 'Epic 客户端或网页搜「Discord」，先把 Discord 这个 App 加入库（没加过的一定要先加）'
 - '点页面上的 Nitro 促销，再去 Epic 账号邮箱找 Epic 发来的信（最多等 24 小时，翻垃圾箱；退订过 Epic 营销邮件会收不到）'
@@ -44,7 +44,7 @@ title_en: 'Free month of Discord Nitro via Epic (Jan 7)'
 value_en: 1 month of Discord Nitro ($9.99/month in the US, plus tax)
 highlight_en: 'Search Discord on Epic, tap the promo, open the emailed redemption link and attach it to your Discord account for a free month of Nitro; a card is required and it auto-renews unless you cancel'
 regions_en: '[Global] Excludes Syria, Russia, Turkey, Iran, North Korea, Zaporizhzhia, Kherson, Donetsk and Luhansk; only where both Discord and the Epic Games Store are offered'
-conditions_en: 'You need an Epic Games Store account (free) and a Discord account with a verified email; anyone with an active Nitro subscription or trial in the last 12 months cannot redeem it, and the redemption page has the final say (Discord''s own FAQ elsewhere says only users who never had Nitro are eligible, and its error list includes people who subscribed before); a current Nitro Basic, Nitro Classic or Server Boost subscription with no Nitro history can be replaced, but that subscription and its features are overridden and leftover time is not refunded; add the Discord app to your Epic library first, then press the promotion and wait for the email; Discord asks for a card if your account has none (no charge until the trial ends).'
+conditions_en: 'Discord needs a payment method attached to redeem (an about $1 hold verifies the card, nothing is charged before the trial ends); you need an Epic Games Store account (free) and a Discord account with a verified email; anyone with an active Nitro subscription or trial in the last 12 months cannot redeem it, and the redemption page has the final say (Discord''s own FAQ elsewhere says only users who never had Nitro are eligible, and its error list includes people who subscribed before); a current Nitro Basic, Nitro Classic or Server Boost subscription with no Nitro history can be replaced, but that subscription and its features are overridden and leftover time is not refunded; add the Discord app to your Epic library first, then press the promotion and wait for the email; Discord asks for a card if your account has none (no charge until the trial ends).'
 steps_en:
 - 'Search Discord in the Epic launcher or website and add the Discord app to your library first if you have not already'
 - 'Press the Nitro promotion, then look for the Epic Games Store email in the inbox of your Epic account (allow up to 24 hours and check spam; you will not get it if you unsubscribed from Epic marketing emails)'

@@ -7,7 +7,8 @@ domain: fly.io
 brand: Fly.io
 value: 每月 $5 用量 / 最多 3 台 Machine（$0/月，需绑卡）
 value_num: 5
-cost: 真正免费
+cost: 免费试用
+funding_requirement: card_verify
 value_tier: low
 utility: true
 backlogged: false
@@ -29,7 +30,7 @@ steps:
 - 在 Billing 页盯用量，接近 $5 前缩机或停机，避免整月转按量计费
 risk: 当月用量超过$5会自动转Pay As You Go，整月用量从第一分钱按标准价计费（不只收超出部分）；免卡的$1额度7天就过期；定价页另写「除关联组织外所有组织都需绑信用卡」，与Free计划免卡说法不一致（待核实）；免费计划不再享受旧的$5以下账单豁免。
 source_url: https://fly.io/docs/about/free-plan/
-source: Fly.io 官方文档 Free Plan 与 Resource Pricing（2026-12-05 实读：Every new Fly.io account starts on the Free plan — $1 of credit with no credit card（one-time, expires after 7 days）、$5 of usage every month once you add a card、It doesn't expire；Machines up to 3、Volumes up to 5GB each；超 $5 自动转 Pay As You Go 且整月按标准价计费；shared-cpu-1x 256MB $2.19/month）
+source: Fly.io 官方文档 Free Plan 与 Resource Pricing（2026-12-05 实读：Every new Fly.io account starts on the Free plan — $1 of credit with no credit card（one-time, expires after 7 days）、$5 of usage every month once you add a card、It doesn't expire；Machines up to 3、Volumes up to 5GB each；超 $5 自动转 Pay As You Go 且整月按标准价计费；shared-cpu-1x 256MB $2.19/month）；2026-12-13 复核 fly.io/docs/about/free-plan：不绑卡一次性 $1、7 天有效，绑卡后每月 $5 用量额度、加卡不转按量计费，条款未变
 last_verified: '2026-12-05'
 verified: true
 draft: false

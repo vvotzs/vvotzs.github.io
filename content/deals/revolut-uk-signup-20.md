@@ -1,5 +1,5 @@
 ---
-title: '[英区]Revolut开户奖励£20：首笔消费≥£1，截至12/31'
+title: '[英区]Revolut开户奖励£20：首笔消费≥£1，2026-12-31 前'
 url: revolut-uk-signup-20
 category: bank
 link: https://www.revolut.com/revolut-sziget-cash-reward/

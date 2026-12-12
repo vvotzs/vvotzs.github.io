@@ -1,5 +1,5 @@
 ---
-title: '[香港]Manus香港App of the Day：活动期加赠100,000积分（至12/10 17:00）'
+title: '[港区]Manus香港App of the Day：活动期加赠100,000积分（至2026-12-10 17:00）'
 url: manus-hong-kong-app-of-day-100k
 category: ai
 link: https://manus.im/zh-cn/events/hk-app-of-the-day-202612

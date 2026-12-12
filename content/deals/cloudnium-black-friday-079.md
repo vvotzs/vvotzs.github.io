@@ -1,5 +1,5 @@
 ---
-title: '[美/加区]Cloudnium黑五：2C2G/20GB/1TB月付$0.79（码BFVPS，原$3.99）'
+title: '[美区/加区]Cloudnium黑五：2C2G/20GB/1TB月付$0.79（码BFVPS，原$3.99）'
 url: cloudnium-black-friday-079
 category: cloud
 link: https://portal.cloudnium.net/

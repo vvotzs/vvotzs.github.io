@@ -1,5 +1,5 @@
 ---
-title: '[中国区]TRAE匿名模型Kuka-T限免两周（至12/17）'
+title: '[中国区]TRAE匿名模型Kuka-T限免两周（至2026-12-17）'
 url: trae-kuka-t-free-2weeks
 category: ai
 link: https://mp.weixin.qq.com/s/ulzv3V4s3beInUaRj1eZ_A

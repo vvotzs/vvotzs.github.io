@@ -1,5 +1,5 @@
 ---
-title: '[越南/印尼/菲]LocalPay新客免费5GB eSIM：30天三选一（KYC+$1）'
+title: '[越南/印尼/菲区]LocalPay新客免费5GB eSIM：30天三选一（KYC+$1）'
 url: localpay-free-esim-5gb
 category: esim
 link: https://localpay.asia/docs/free-esim

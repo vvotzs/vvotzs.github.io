@@ -1,5 +1,5 @@
 ---
-title: '[日区]XServer VPSクラウド：新规年付送3个月使用期（至2027-01-27，4GB档月¥2,068）'
+title: '[日区]XServer VPSクラウド：新规年付送3个月使用期（至2027/1/27，4GB档月¥2,068）'
 url: xserver-vpscloud-3m-extend
 category: cloud
 link: https://vpscloud.xserver.ne.jp/campaign/release.php

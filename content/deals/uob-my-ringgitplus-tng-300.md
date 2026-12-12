@@ -1,5 +1,5 @@
 ---
-title: '[马来西亚]UOB信用卡经RinggitPlus申请：TNG钱包RM300/RM188保底（11/30–12/14）'
+title: '[马区]UOB信用卡经RinggitPlus申请：TNG钱包RM300/RM188保底（11/30–12/14）'
 url: uob-my-ringgitplus-tng-300
 category: bank
 link: https://ringgitplus.com/en/credit-card/UOB/

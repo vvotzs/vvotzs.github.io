@@ -1,5 +1,5 @@
 ---
-title: '[美/加区]Codex学生认证送$100额度（2,500credits，12个月有效）'
+title: '[美区/加区]Codex学生认证送$100额度（2,500credits，12个月有效）'
 url: codex-students-100
 category: ai
 link: https://chatgpt.com/codex/students

@@ -1,5 +1,5 @@
 ---
-title: '[美/英/加/澳区]Lovable×LinkedIn Premium：Pro Lite免费用1年+一次性300credits'
+title: '[美区/英区/加区/澳区]Lovable×LinkedIn Premium：Pro Lite免费用1年+一次性300credits'
 url: lovable-linkedin-premium-year
 category: ai
 link: https://lovable.dev/linkedin-premium-offer

@@ -1,5 +1,5 @@
 ---
-title: '[全球]Impeccable：给编码代理的24个设计指令+62条AI味检测（121,036星，Apache-2.0）'
+title: '[全球]Impeccable：给编码智能体的24个设计指令+62条AI味检测（121,036星，Apache-2.0）'
 url: impeccable-design-skills
 category: software
 link: https://github.com/pbakaus/impeccable
@@ -12,7 +12,7 @@ value_tier: low
 utility: false
 backlogged: false
 highlight: 一条 npx impeccable install 装进 Claude Code、Cursor、Codex CLI、Copilot、Gemini CLI 或 OpenCode：24 个设计指令（polish、bolder、critique、audit 等）加 62 条确定性 AI 模板味检测规则，不需要 LLM 与 API Key
-regions: '[全球] 本机 Node/npx 与一个支持的编码代理；CLI 检测也可单独在终端或 CI 跑'
+regions: '[全球] 本机 Node/npx 与一个支持的编码智能体；CLI 检测也可单独在终端或 CI 跑'
 kyc_level: none
 identity_requirement: none
 residency_requirement: none
@@ -24,10 +24,10 @@ geo_restriction:
 - GLOBAL
 start: ''
 end: ''
-conditions: 要有 Node/npx 与支持的编码代理（Claude Code、Cursor、Codex CLI、Copilot、Gemini CLI、OpenCode 等）；install 会改项目配置并装 hook，先看清它写了什么；live 模式只在本地 checkout 用，别注入线上站；62 条规则是启发式，误报要人工判断。
+conditions: 要有 Node/npx 与支持的编码智能体（Claude Code、Cursor、Codex CLI、Copilot、Gemini CLI、OpenCode 等）；install 会改项目配置并装 hook，先看清它写了什么；live 模式只在本地 checkout 用，别注入线上站；62 条规则是启发式，误报要人工判断。
 steps:
 - 在项目根目录运行 npx impeccable install，重载编码工具
-- 在代理里跑 /impeccable init，按提示补齐 PRODUCT.md
+- 在智能体里跑 /impeccable init，按提示补齐 PRODUCT.md
 - 用 /impeccable critique、audit 出评分与 P0–P3 问题，再 polish
 - 要在 CI 拦住新问题就跑 npx impeccable detect --sarif src/
 risk: 安装会写入技能与 hook 配置，先看清改动再提交；62 条规则是静态启发式，会有误报，最终仍要人看；live 模式只改本地 checkout，别对线上站开；项目迭代快，指令与规则数量会变。
@@ -49,4 +49,4 @@ steps_en:
 - To block new issues in CI, run npx impeccable detect --sarif src/
 source_en: GitHub pbakaus/impeccable read on 3 Dec 2026 (121,036 stars, 7,297 forks, Apache-2.0, npx impeccable install, /impeccable init, 24 commands, 62 deterministic rules, support for Claude Code, Cursor, Codex CLI, Copilot, Gemini CLI, OpenCode and others) plus impeccable.style
 ---
-Impeccable 是给编码代理用的设计词汇表：在项目根目录跑 npx impeccable install，重载代理后执行 /impeccable init，它会读代码并写出 PRODUCT.md，之后的每条指令都按这份上下文工作。24 个指令分四组：steer（bolder、quieter、distill、colorize、typeset、layout、animate、delight、overdrive）、review（critique、audit）、finish（polish、harden、clarify、adapt、optimize、onboard）、iterate（live、generate）与 setup（shape、init、document、extract）。62 条确定性规则专门抓 Inter 字体、紫蓝渐变、卡片套卡片、彩色底灰字这类 AI 模板味，也查内边距过窄与标题跳级，纯规则、不用 LLM。CLI 可单独跑：npx impeccable detect src/ 或直接扫线上页面，支持 --json、--github 与 --sarif。
+Impeccable 是给编码智能体用的设计词汇表：在项目根目录跑 npx impeccable install，重载智能体后执行 /impeccable init，它会读代码并写出 PRODUCT.md，之后的每条指令都按这份上下文工作。24 个指令分四组：steer（bolder、quieter、distill、colorize、typeset、layout、animate、delight、overdrive）、review（critique、audit）、finish（polish、harden、clarify、adapt、optimize、onboard）、iterate（live、generate）与 setup（shape、init、document、extract）。62 条确定性规则专门抓 Inter 字体、紫蓝渐变、卡片套卡片、彩色底灰字这类 AI 模板味，也查内边距过窄与标题跳级，纯规则、不用 LLM。CLI 可单独跑：npx impeccable detect src/ 或直接扫线上页面，支持 --json、--github 与 --sarif。

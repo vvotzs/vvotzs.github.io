@@ -1,5 +1,5 @@
 ---
-title: '[美区]Gate US新客：KYC+入金$50+现货$50，最多领35USDT券（至12/14）'
+title: '[美区]Gate US新客：KYC+入金$50+现货$50，最多领35USDT券（至2026-12-14）'
 url: gate-us-35-usdt-new-user
 category: bank
 link: https://www.gate.com/en-us/announcements/article/45572

@@ -1,5 +1,5 @@
 ---
-title: '[泰国]Krungthai WEALTH×Gother：免费10GB/7天eSIM，最多2张（至12/31，限量3,000张）'
+title: '[泰区]Krungthai WEALTH×Gother：免费10GB/7天eSIM，最多2张（至2026-12-31，限量3,000张）'
 url: krungthai-wealth-gother-esim-10gb
 category: esim
 link: https://wealth.krungthai.com/event/detail/128

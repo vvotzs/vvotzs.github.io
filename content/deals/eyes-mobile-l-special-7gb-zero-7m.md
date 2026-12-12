@@ -1,5 +1,5 @@
 ---
-title: '[韩区]아이즈모바일 [L]스페셜7GB+：7个月月租0韩元+送Naver Pay 5万（12/7前开通，eSIM免费）'
+title: '[韩区]아이즈모바일 [L]스페셜7GB+：7个月月租0韩元+送Naver Pay 5万（2026-12-07 前，eSIM免费）'
 url: eyes-mobile-l-special-7gb-zero-7m
 category: esim
 link: https://www.uplusmvno.com/plan/plan-list/detail?mvnopPpId=CP0000001080

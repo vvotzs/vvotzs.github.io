@@ -1,5 +1,5 @@
 ---
-title: '[欧洲+英国]Horizon免费1GB eSIM（30天/33国）'
+title: '[欧区/英区]Horizon免费1GB eSIM（30天/33国）'
 url: horizon-free-europe-esim
 category: esim
 link: https://horizonesim.com/free-europe-esim

@@ -1,5 +1,5 @@
 ---
-title: '[日区]ColorfulBox黑五：首期55%OFF、BOX2月¥436起＋WordPress迁移0円（12/8止）'
+title: '[日区]ColorfulBox黑五：首期55%OFF、BOX2月¥436起＋WordPress迁移0円（2026-12-08 前）'
 url: colorfulbox-bf2026-55off
 category: cloud
 link: https://www.colorfulbox.jp/

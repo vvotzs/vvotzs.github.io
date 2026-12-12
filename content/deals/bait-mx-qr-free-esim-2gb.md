@@ -1,5 +1,5 @@
 ---
-title: '[墨区]Bait门店扫QR免费eSIM：2GB/7天＋社媒流量与本地分钟（至12/31或10万张）'
+title: '[墨区]Bait门店扫QR免费eSIM：2GB/7天＋社媒流量与本地分钟（至2026-12-31或10万张）'
 url: bait-mx-qr-free-esim-2gb
 category: esim
 link: https://mibait.com/PUJ

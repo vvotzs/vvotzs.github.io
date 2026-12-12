@@ -1,5 +1,5 @@
 ---
-title: '[香港]Lucky SIM 3年保号：HK$138含30GB香港流量+2,000分钟，可选eSIM'
+title: '[港区]Lucky SIM 3年保号：HK$138含30GB香港流量+2,000分钟，可选eSIM'
 url: luckysim-hk-3y-138
 category: esim
 link: https://shop.luckysim.com.hk/luckysim-3years-hk-data-30gb-voice-2000mins-en

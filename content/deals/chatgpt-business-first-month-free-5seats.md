@@ -1,5 +1,5 @@
 ---
-title: '[多区]ChatGPT Business首月$0：5个标准席位省$125，11/30前开再送双倍用量（至12/31）'
+title: '[多区]ChatGPT Business首月$0：5个标准席位省$125，2026-11-30 前开再送双倍用量（至12/31）'
 url: chatgpt-business-first-month-free-5seats
 category: ai
 link: https://chatgpt.com/?promo_campaign=team-1-month-free#pricing

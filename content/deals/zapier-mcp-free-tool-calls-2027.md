@@ -1,5 +1,5 @@
 ---
-title: '[全球]Zapier MCP 限时免任务：成功调用不计任务数（至2027-01-05）'
+title: '[全球]Zapier MCP 限时免任务：成功调用不计任务数（至2027/1/5）'
 url: zapier-mcp-free-tool-calls-2027
 category: ai
 link: https://docs.zapier.com/mcp/overview/usage

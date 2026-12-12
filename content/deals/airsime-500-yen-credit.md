@@ -1,5 +1,5 @@
 ---
-title: '[全球]AIRSIMe新户送500円额度：只抵首次eSIM套餐（1/11止）'
+title: '[全球]AIRSIMe新户送500円额度：只抵首次eSIM套餐（2027-01-11 前）'
 url: airsime-500-yen-credit
 category: esim
 link: https://www.airsime.com/

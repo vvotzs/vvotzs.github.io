@@ -24,7 +24,7 @@ geo_restriction:
 - GLOBAL
 start: ''
 end: ''
-conditions: 需邮箱注册并完成手机号验证；25 credits 要绑卡；credits 12 个月过期；免费档单 Studio 1 张 GPU、最多 2 张并发；A100／H100 单次会话限 4 小时；部分地区不支持。
+conditions: 免费 GPU 时长只需邮箱注册＋手机号验证，不用绑卡，升级或超量用到 25 credits 才要卡；credits 12 个月过期；免费档单 Studio 1 张 GPU、最多 2 张并发；A100／H100 单次会话限 4 小时；部分地区不支持。
 steps:
 - 打开 lightning.ai 注册并完成手机号验证，先拿 5 credits
 - 需要更多就绑卡领 25 credits
@@ -39,7 +39,7 @@ title_en: '[Global] Lightning AI free tier: 5 credits on signup plus 25 with a c
 value_en: Up to 50 GPU hrs
 highlight_en: The free tier gives 5 credits, plus 25 more for adding a card (about USD 30), roughly 50 GPU hours on interruptible machines, plus one 24/7 CPU Studio. T4 costs USD 0.55 per hour.
 regions_en: '[Global] Browser Studios; phone verification required, unavailable in some regions'
-conditions_en: Register with an email and verify a phone number; the 25 extra credits need a card; credits expire after 12 months; free tier allows 1 GPU per Studio and at most 2 concurrent GPUs; A100/H100 sessions are capped at 4 hours; unavailable in some regions.
+conditions_en: The free GPU hours need only an email and a phone number with no card, and a card only appears for the 25 extra credits on upgrade or overage; credits expire after 12 months; free tier allows 1 GPU per Studio and at most 2 concurrent GPUs; A100/H100 sessions are capped at 4 hours; unavailable in some regions.
 risk_en: The free credits are a one-time grant, not a monthly refill. The extra 25 credits require a card, so it is easy to keep spending after the credits run out. The 50-hour estimate assumes interruptible machines and varies with GPU type and price. Free Studios restart every 4 hours, so checkpoint long jobs.
 body_en: 'The pricing page and FAQ state that signup gives 5 Lightning credits (1 credit is about USD 1) and adding a bank card gives 25 more, up to 30 in total, roughly 50 GPU hours on interruptible machines. Unused credits expire after 12 months. The free tier runs one 24/7 CPU Studio that must restart every 4 hours, with at most 2 concurrent GPUs and 1 GPU per Studio. GPUs bill by the second: T4 16GB USD 0.55/hour, L4 24GB USD 0.79, A100 40GB USD 2.19 and H100 80GB USD 5.45. Phone verification is an anti-abuse measure.'
 steps_en:

@@ -26,8 +26,8 @@ start: ''
 end: ''
 conditions: 需 Claude Code、Codex、Cursor 或 OpenCode；本机装 Node 与浏览器供截图审查；技能免费，但调用模型要自备订阅或 API Key。
 steps:
-- 把 usehallmark.com 或 GitHub 仓库交给编码代理安装
-- 让代理按业务目标生成页面，Hallmark 会自动选题材与版式
+- 把 usehallmark.com 或 GitHub 仓库交给编码智能体安装
+- 让智能体按业务目标生成页面，Hallmark 会自动选题材与版式
 - 用 /hallmark audit <path> 只出审查报告，或 /hallmark redesign <path> 重建页面
 - 按 Floor 门槛逐项修完再发布
 risk: 技能只给设计与审查规则，不生成图片素材与模型额度；50 套主题风格固定，想要独特视觉仍要自己调；自动截图与审查依赖本机浏览器，环境不全时可能跳过检查；MIT 可商用，但页面里引用的第三方照片要逐个看许可。
@@ -49,4 +49,4 @@ steps_en:
 - Fix everything at the Floor tier before shipping
 source_en: GitHub Nutlope/hallmark
 ---
-65,023 Stars、MIT 协议。Hallmark 是给编码代理用的设计技能：从 50 套「材质」主题里抽三套，围绕访客来的目的搭页面，再用真实浏览器按「机器味」清单逐项审查——每个标题上的小眉标、大写加字距的标签、标题里一个彩色词、满页空框或只有照片、首屏漏屏、每页底部都塞邮件订阅、表单说谢谢却没真发送。审查分三层：Floor 是绝不发布的硬门槛（对比度、焦点、减少动效、编造事实、手机布局崩坏），Reflex 是可记录理由后推翻的默认套路，Finish 是不阻塞发布的工艺细节。
+65,023 Stars、MIT 协议。Hallmark 是给编码智能体用的设计技能：从 50 套「材质」主题里抽三套，围绕访客来的目的搭页面，再用真实浏览器按「机器味」清单逐项审查——每个标题上的小眉标、大写加字距的标签、标题里一个彩色词、满页空框或只有照片、首屏漏屏、每页底部都塞邮件订阅、表单说谢谢却没真发送。审查分三层：Floor 是绝不发布的硬门槛（对比度、焦点、减少动效、编造事实、手机布局崩坏），Reflex 是可记录理由后推翻的默认套路，Finish 是不阻塞发布的工艺细节。

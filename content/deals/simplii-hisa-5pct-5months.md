@@ -1,5 +1,5 @@
 ---
-title: '[加区]Simplii新客高息储蓄5.00%×5个月：上限C$10万、无月费无最低存款（至2027-01-31）'
+title: '[加区]Simplii新客高息储蓄5.00%×5个月：上限C$10万、无月费无最低存款（至2027/1/31）'
 url: simplii-hisa-5pct-5months
 category: bank
 link: https://www.simplii.com/en/special-offers/high-interest-savings-account.html

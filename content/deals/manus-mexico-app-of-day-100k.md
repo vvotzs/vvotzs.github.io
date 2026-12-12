@@ -1,5 +1,5 @@
 ---
-title: '[墨西哥]Manus墨西哥App of the Day：活动期加赠100,000 credits（至12/7 23:00）'
+title: '[墨区]Manus墨西哥App of the Day：活动期加赠100,000 credits（至2026-12-07 23:00）'
 url: manus-mexico-app-of-day-100k
 category: ai
 link: https://manus.im/events/mexico-app-of-the-day-202612

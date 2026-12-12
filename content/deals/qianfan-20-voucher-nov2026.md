@@ -1,5 +1,5 @@
 ---
-title: '[中国区]百度千帆新用户实名送20元代金券：全平台无门槛（11-30前领取）'
+title: '[中国区]百度千帆新用户实名送20元代金券：全平台无门槛（2026-11-30 前）'
 url: qianfan-20-voucher-nov2026
 category: ai
 link: https://cloud.baidu.com/campaign/event/bigevent/index.html

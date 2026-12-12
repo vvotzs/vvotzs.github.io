@@ -1,5 +1,5 @@
 ---
-title: '[全球]Database Mart 网一 VPS：$0.99/月起（36 个月付 $35.64），最高 80% off，至 12/5'
+title: '[全球]Database Mart 网一 VPS：$0.99/月起（36 个月付 $35.64），最高 80% off，至2026-12-05'
 url: databasemart-black-friday-vps
 category: cloud
 link: https://www.databasemart.com/promo/cyber-monday-sale

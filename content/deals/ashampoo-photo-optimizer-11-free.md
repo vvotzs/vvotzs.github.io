@@ -1,5 +1,5 @@
 ---
-title: '[全球]Ashampoo Photo Optimizer 11：免费终身授权（原价$40，11/30前兑换）'
+title: '[全球]Ashampoo Photo Optimizer 11：免费终身授权（原价$40，2026-11-30 前）'
 url: ashampoo-photo-optimizer-11-free
 category: software
 link: https://www.ashampoo.com/en-us/redeem?code=po11_free

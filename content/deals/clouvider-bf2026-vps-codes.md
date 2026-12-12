@@ -1,5 +1,5 @@
 ---
-title: '[全球]Clouvider黑五VPS码：年付首期5折VPS50BF26、每期9折VPS10BF26（11/30 23:59 GMT止）'
+title: '[全球]Clouvider黑五VPS码：年付首期5折VPS50BF26、每期9折VPS10BF26（2026-11-30 23:59 GMT 前）'
 url: clouvider-bf2026-vps-codes
 category: cloud
 link: https://clouvider.co.uk/black-friday
@@ -29,7 +29,7 @@ last_verified: '2026-11-30'
 verified: true
 draft: false
 title_en: '[Global] Clouvider Black Friday VPS codes: 50% off first annual cycle with VPS50BF26, 10% off every bill with VPS10BF26 (ends 30 Nov 23:59 GMT)'
-value_en: 50% off annual
+value_en: Half off the first annual cycle, or 10% off every bill (renewals included)
 highlight_en: 'Official Black Friday page: VPS50BF26 takes 50% off the first cycle of annual or biennial VPS plans, VPS10BF26 takes 10% off every bill on any cycle and keeps applying on renewal; runs 24-30 Nov until 23:59 GMT, plus 13 fixed-price dedicated servers from $84 a month with the same renewal price'
 regions_en: '[Global] 11 locations across London, Manchester, Amsterdam, Frankfurt and seven US cities; UK customers pay 20% VAT on top'
 conditions_en: Enter the code in the promotional code field of the order form; VPS50BF26 applies to the first cycle of annual or biennial billing only, while VPS10BF26 applies to every bill on any cycle; UK billing addresses pay 20% VAT; the cheapest tier price and stock are not published, and stock is limited.

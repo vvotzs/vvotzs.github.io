@@ -1,5 +1,5 @@
 ---
-title: '[中国区]华为云200元无门槛代金券：报名小红书Skill创新赛即可领（至11/24）'
+title: '[中国区]华为云200元无门槛代金券：报名小红书Skill创新赛即可领（至2026-11-24）'
 url: huawei-codearts-200-voucher
 category: cloud
 link: https://developer.huaweicloud.com/competition/information/1300000350/html1

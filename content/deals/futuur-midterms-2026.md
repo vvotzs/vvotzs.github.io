@@ -47,4 +47,4 @@ steps_en:
 source_en: 'Futuur official Midterms Trading Competition rules page (read 23 November 2026: free Ooms, 550 USDC split across the top five, 10 resolved markets minimum, 30 November 23:59 UTC close, USDC/USDT within 7 days)'
 brand_en: Futuur
 ---
-赛内只统计 Ooms 玩钱交易，不用入金，AI 代理与 API 也欢迎。至少交易 10 个在赛期内结算的 Midterms 市场才有排名资格，按 Ooms 净利润绝对值排名（平手比 ROI），期末未平仓位不算，作废市场既不计利润也不计入 10 个市场。奖池 550 USDC：1–5 名 $200/$125/$100/$75/$50，结束后 3 个工作日内公布，7 天内以 USDC 或 USDT 发放，领奖可能核验身份、年龄与所在地。
+赛内只统计 Ooms 玩钱交易，不用入金，AI 智能体与 API 也欢迎。至少交易 10 个在赛期内结算的 Midterms 市场才有排名资格，按 Ooms 净利润绝对值排名（平手比 ROI），期末未平仓位不算，作废市场既不计利润也不计入 10 个市场。奖池 550 USDC：1–5 名 $200/$125/$100/$75/$50，结束后 3 个工作日内公布，7 天内以 USDC 或 USDT 发放，领奖可能核验身份、年龄与所在地。

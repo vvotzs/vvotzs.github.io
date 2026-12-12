@@ -1,5 +1,5 @@
 ---
-title: '[全球]Tesseract：免费桌面AI代理，一句话出PPT/网站/Logo/视频'
+title: '[全球]Tesseract：免费桌面AI智能体，一句话出PPT/网站/Logo/视频'
 url: tesseract-free-desktop-agent
 category: ai
 link: https://tesseract.dev/
@@ -19,9 +19,9 @@ end: ''
 conditions: 彻底免费的前提是你已有Claude/ChatGPT等订阅（额度仍受该订阅限制）；没有订阅时只能用官方免费额度，次数未公布（待核实）；不提供手机端。
 steps:
 - 到 tesseract.dev 下载对应系统版本（无需信用卡）
-- 首次打开时选择已在用的代理并登录自己的账号，或直接使用免费额度
+- 首次打开时选择已在用的智能体并登录自己的账号，或直接使用免费额度
 - 在首页 33 个引导模板里挑一个，或直接一句话描述需求，等它交付可编辑文件
-risk: 免费额度具体次数官方未公布；桌面代理会读写本机文件与剪贴板，建议先在空目录试跑；依赖的第三方代理 CLI 可能需要额外授权。
+risk: 免费额度具体次数官方未公布；桌面智能体会读写本机文件与剪贴板，建议先在空目录试跑；依赖的第三方智能体 CLI 可能需要额外授权。
 source_url: https://tesseract.dev/blog/tesseract-launches-on-product-hunt/
 source: Tesseract 官网与官方发布博客（2026-11-19 核验；PH 首发 2026-11-14）
 last_verified: '2026-11-19'
@@ -40,4 +40,4 @@ steps_en:
 - Pick one of the 33 guided makers or describe the job in one sentence and collect the editable files
 source_en: Tesseract official site and launch blog (checked 2026-11-19; Product Hunt launch 2026-11-14)
 ---
-Eightcell Labs的免费桌面AI代理，2026-11-14在Product Hunt首发。不做聊天而是直接交付成品：说一句「给我的面包店做一份投资人PPT」，它先给计划、再动手，最后交出可继续编辑的PowerPoint/PDF；同样流程还能出网站（220+模板、14套主题）、Logo与品牌套件、字体、视频、表格和调研报告，文件直接落在电脑上。收费方式：不卖订阅、不卖credits，复用你已有的AI订阅——Claude Code、Codex、Gemini CLI、OpenCode、Cursor Agent、Kimi Code、Qwen Code等十几种，登录自己的账号即可；官方写明「有Claude或ChatGPT订阅时，用多少都不额外计费」。一个账号额度用尽自动切下一个。完全没有AI订阅的人可先走内置免费额度，额度会补充，需要更多按$10起预付。
+Eightcell Labs的免费桌面AI智能体，2026-11-14在Product Hunt首发。不做聊天而是直接交付成品：说一句「给我的面包店做一份投资人PPT」，它先给计划、再动手，最后交出可继续编辑的PowerPoint/PDF；同样流程还能出网站（220+模板、14套主题）、Logo与品牌套件、字体、视频、表格和调研报告，文件直接落在电脑上。收费方式：不卖订阅、不卖credits，复用你已有的AI订阅——Claude Code、Codex、Gemini CLI、OpenCode、Cursor Agent、Kimi Code、Qwen Code等十几种，登录自己的账号即可；官方写明「有Claude或ChatGPT订阅时，用多少都不额外计费」。一个账号额度用尽自动切下一个。完全没有AI订阅的人可先走内置免费额度，额度会补充，需要更多按$10起预付。

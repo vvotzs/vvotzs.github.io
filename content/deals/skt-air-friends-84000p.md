@@ -1,5 +1,5 @@
 ---
-title: '[韩区]SKT air好友代码：新开户送84,000 air积分（12个月每月7,000，至11/30）'
+title: '[韩区]SKT air好友代码：新开户送84,000 air积分（12个月每月7,000，至2026-11-30）'
 url: skt-air-friends-84000p
 category: esim
 link: https://friends.sktair.com/

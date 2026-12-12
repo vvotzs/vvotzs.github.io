@@ -1,5 +1,5 @@
 ---
-title: '[全球]KAST法币入金5%返现（至12/9）：单笔≥$50，上限$15'
+title: '[全球]KAST法币入金5%返现（至2026-12-09）：单笔≥$50，上限$15'
 url: kast-5pct-fiat-funding-nov2026
 category: bank
 link: https://www.kast.xyz/en/blog/promotions/earn-a-5-reward-on-eligible-fiat-funding-with-kast

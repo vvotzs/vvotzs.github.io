@@ -1,5 +1,5 @@
 ---
-title: '[全球]Amazon卖家12个月免费AWS Quick Plus：需卖家主账号（12/31截止）'
+title: '[全球]Amazon卖家12个月免费AWS Quick Plus：需卖家主账号（2026-12-31 前）'
 url: aws-quick-plus-amazon-seller-12m
 category: ai
 link: https://quick.aws.com/sn?offer_type=sp-quick-promo

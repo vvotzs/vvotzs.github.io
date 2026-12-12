@@ -1,5 +1,5 @@
 ---
-title: '[美区]E*Trade Max-Rate Checking$400：两笔各$1,500直存（码MAXRATE26，1/10/2027前开户）'
+title: '[美区]E*Trade Max-Rate Checking$400：两笔各$1,500直存（码MAXRATE26，2027-01-10 前）'
 url: etrade-max-rate-checking-400
 category: bank
 link: https://us.etrade.com/bank/max-rate-checking

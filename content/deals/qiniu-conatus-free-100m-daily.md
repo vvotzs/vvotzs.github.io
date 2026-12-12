@@ -1,5 +1,5 @@
 ---
-title: '[中国区]七牛云Conatus融合模型：实名后每天免费1亿Token（至12/31）'
+title: '[中国区]七牛云Conatus融合模型：实名后每天免费1亿Token（至2026-12-31）'
 url: qiniu-conatus-free-100m-daily
 category: ai
 link: https://www.qiniu.com/ai/free-models/conatus-2026

@@ -1,5 +1,5 @@
 ---
-title: '[全球站]Binance新手任务：最高$1,100手续费券'
+title: '[全球]Binance新手任务：最高$1,100手续费券'
 url: binance-lite-vouchers
 category: bank
 link: https://www.binance.com/en/support/faq/detail/6233094e540b4ea4ac50387d1518911b

@@ -1,5 +1,5 @@
 ---
-title: '[台/泰/马/越]Klook Data Bank上线礼：领0.5–50GB数据，只能抵扣购买的eSIM（至12/31或领完）'
+title: '[台区/泰区/马区/越南]Klook Data Bank上线礼：领0.5–50GB数据，只能抵扣购买的eSIM（至2026-12-31或领完）'
 url: klook-data-bank-gift
 category: esim
 link: https://www.klook.com/en-MY/esim/databank/GTM2026/

@@ -7,7 +7,7 @@ domain: povo.jp
 brand: povo2.0 (KDDI)
 value: ≈$20/月（比照 ChatGPT Plus；Pro 档更贵）
 value_num: 20
-cost: 真正免费
+cost: 需要交易量
 value_tier: mid
 utility: true
 backlogged: false

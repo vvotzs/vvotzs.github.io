@@ -1,5 +1,5 @@
 ---
-title: '[全球站]Bybit推荐任务：双方各得最高250USDT'
+title: '[全球]Bybit推荐任务：双方各得最高250USDT'
 url: bybit-referral-tasks
 category: bank
 link: https://www.bybit.com/en/help-center/article?id=000001074&language=en_US

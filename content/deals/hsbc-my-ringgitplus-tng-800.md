@@ -1,5 +1,5 @@
 ---
-title: '[马来]HSBC信用卡经RinggitPlus申请：TNG钱包RM800保底（Visa Signature，11/30 11:00前）'
+title: '[马区]HSBC信用卡经RinggitPlus申请：TNG钱包RM800保底（Visa Signature，11/30 11:00前）'
 url: hsbc-my-ringgitplus-tng-800
 category: bank
 link: https://ringgitplus.com/en/credit-card/HSBC-Visa-Signature-Credit-Card.html

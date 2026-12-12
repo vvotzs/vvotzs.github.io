@@ -1,5 +1,5 @@
 ---
-title: '[全球]Epic免费送PInlody Midnight Gold：音乐弹球（原价$4.99，至2027-01-09）'
+title: '[全球]Epic免费送PInlody Midnight Gold：音乐弹球（原价$4.99，至2027/1/9）'
 url: pinlody-midnight-gold-free
 category: software
 link: https://store.epicgames.com/en-US/p/pinlody-midnight-gold-0befd9

@@ -1,5 +1,5 @@
 ---
-title: '[泰区]TH-AI Passport（AiPASS）：30+AI模型免费到2027-08-31'
+title: '[泰区]TH-AI Passport（AiPASS）：30+AI模型免费到2027/8/31'
 url: thai-aipass-free-ai-models
 category: ai
 link: https://aipass.go.th/

@@ -1,5 +1,5 @@
 ---
-title: '[美区]Citizens Bank首个支票账户：单笔直存$1,000得$400（至12/20）'
+title: '[美区]Citizens Bank首个支票账户：单笔直存$1,000得$400（至2026-12-20）'
 url: citizens-bank-400-checking
 category: bank
 link: https://www.citizensbank.com/promo/checking/26-q4-bau-gm.aspx

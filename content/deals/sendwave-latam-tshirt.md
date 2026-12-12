@@ -1,5 +1,5 @@
 ---
-title: '[仅限美国]Sendwave拉美邀请：3人换限量T恤'
+title: '[美区]Sendwave拉美邀请：3人换限量T恤'
 url: sendwave-latam-tshirt
 category: bank
 link: https://www.sendwave.com/en-us/vivalatam/terms

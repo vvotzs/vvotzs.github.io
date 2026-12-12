@@ -1,5 +1,5 @@
 ---
-title: '[全球]Capy：桌面AI编程代理，免费版每月100次代码审查、3款模型任意用'
+title: '[全球]Capy：桌面AI编程智能体，免费版每月100次代码审查、3款模型任意用'
 url: capy-free-local-agent
 category: ai
 link: https://capy.ai/pricing
@@ -11,7 +11,7 @@ cost: 真正免费
 value_tier: low
 utility: false
 backlogged: false
-highlight: 免费版在自己电脑上跑代理，每月 100 次代码审查，Particle-1 / DeepSeek V4.1 Flash / GLM 5.3 三款模型随便用
+highlight: 免费版在自己电脑上跑智能体，每月 100 次代码审查，Particle-1 / DeepSeek V4.1 Flash / GLM 5.3 三款模型随便用
 regions: '[全球] 免费版在你自己的电脑上跑；云端机器与Capy托管模型才需付费'
 kyc_level: none
 start: ''
@@ -20,7 +20,7 @@ conditions: 免费版需自备ChatGPT（Codex）/Copilot/SuperGrok订阅或API K
 steps:
 - 到 capy.ai/download 下载 macOS / Windows / Linux 客户端并登录
 - Settings → Models 里接上自己的 ChatGPT（Codex）/ Copilot / SuperGrok 订阅或 API Key
-- 在 Machine 里选「自己的电脑」，新建线程把任务交给代理；需要审查时选 Low / Medium / High
+- 在 Machine 里选「自己的电脑」，新建线程把任务交给智能体；需要审查时选 Low / Medium / High
 risk: 免费版只在本机跑、依赖你自己的模型订阅，换个机器就没有云端连续性；三款「任何计划免费」的模型与留言送 Lite 只见于发布公告，随时可能收回。
 source_url: https://x.com/okeyccronald/status/2123226567262241185
 source: Capy 官方定价页与 docs.capy.ai（2026-11-19 核验）+ X @okeyccronald 发布帖（2026-11-19）
@@ -40,4 +40,4 @@ steps_en:
 - Pick your own computer as the machine, open a thread and hand over the task; choose Low / Medium / High when you want a review
 source_en: Capy official pricing page and docs.capy.ai (checked 2026-11-19) + X @okeyccronald launch post (2026-11-19)
 ---
-桌面端AI编程代理：装好App后在你自己的电脑（或它的云机器）上开线程、写代码、跑命令、做代码审查。官方定价页写明Free计划$0：在自己电脑上跑代理、接自己的订阅与密钥、每月100个review credits、成员人数不限、一个组织只算一份订阅。Low/Medium/High三档审查分别消耗1/5/10个credit，100个约等于20次Medium强度审查。发布帖另说Particle-1、DeepSeek V4.1 Flash、GLM 5.3三款模型在任何计划下都免费、留言可拿一个月Lite（定价页未列，以App内为准）。免费版用本机算力、不消耗机器分钟；切到云端机器或Capy托管模型才开始走credits（Lite 30,000机器分钟/$20模型额度，首周$1）。
+桌面端AI编程智能体：装好App后在你自己的电脑（或它的云机器）上开线程、写代码、跑命令、做代码审查。官方定价页写明Free计划$0：在自己电脑上跑智能体、接自己的订阅与密钥、每月100个review credits、成员人数不限、一个组织只算一份订阅。Low/Medium/High三档审查分别消耗1/5/10个credit，100个约等于20次Medium强度审查。发布帖另说Particle-1、DeepSeek V4.1 Flash、GLM 5.3三款模型在任何计划下都免费、留言可拿一个月Lite（定价页未列，以App内为准）。免费版用本机算力、不消耗机器分钟；切到云端机器或Capy托管模型才开始走credits（Lite 30,000机器分钟/$20模型额度，首周$1）。

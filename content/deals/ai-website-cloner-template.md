@@ -1,5 +1,5 @@
 ---
-title: '[全球]AI Website Cloner：给个网址，代理一键复刻成Next.js站点（MIT）'
+title: '[全球]AI Website Cloner：给个网址，智能体一键复刻成Next.js站点（MIT）'
 url: ai-website-cloner-template
 category: software
 link: https://github.com/JCodesMore/ai-website-cloner-template
@@ -11,8 +11,8 @@ cost: 真正免费
 value_tier: low
 utility: false
 backlogged: false
-highlight: 40,306 Stars 的代理模板：把网址交给 Claude Code／Codex／Cursor，自动抓取并重建成干净的 Next.js 项目；MIT 协议
-regions: '[全球] 本机 Node 与编码代理；Claude Code + Opus 效果最好'
+highlight: 40,306 Stars 的智能体模板：把网址交给 Claude Code／Codex／Cursor，自动抓取并重建成干净的 Next.js 项目；MIT 协议
+regions: '[全球] 本机 Node 与编码智能体；Claude Code + Opus 效果最好'
 kyc_level: none
 identity_requirement: none
 residency_requirement: none
@@ -24,7 +24,7 @@ geo_restriction:
 - GLOBAL
 start: ''
 end: ''
-conditions: 需本机 Node 环境与一个编码代理；复制模板后按 README 装依赖；复刻结果仅供学习参考，上线前必须替换对方商标、文案与图片。
+conditions: 需本机 Node 环境与一个编码智能体；复制模板后按 README 装依赖；复刻结果仅供学习参考，上线前必须替换对方商标、文案与图片。
 steps:
 - 在 GitHub 点 Use this template 复制仓库到自己的账号
 - clone 到本地并按 README 装依赖、起开发服务器
@@ -49,4 +49,4 @@ steps_en:
 - Replace every block with your own brand, copy and assets, then deploy
 source_en: GitHub JCodesMore/ai-website-cloner-template
 ---
-40,306 Stars、MIT 协议，2026-12-02 仍在更新。它是一个 GitHub 模板仓库：用「Use this template」复制一份，把目标网址交给编码代理，代理会打开页面、抓取结构与样式，再在模板里重建成一个可改的 Next.js 应用。官方建议 Claude Code + Opus 5.5，也支持 Codex、Cursor 与 OpenCode；模板自带品牌 token 徽标与演示，赞助商是住宅代理服务 Swiftproxy（用于跨地区查看网站）。
+40,306 Stars、MIT 协议，2026-12-02 仍在更新。它是一个 GitHub 模板仓库：用「Use this template」复制一份，把目标网址交给编码智能体，智能体会打开页面、抓取结构与样式，再在模板里重建成一个可改的 Next.js 应用。官方建议 Claude Code + Opus 5.5，也支持 Codex、Cursor 与 OpenCode；模板自带品牌 token 徽标与演示，赞助商是住宅代理服务 Swiftproxy（用于跨地区查看网站）。

@@ -1,5 +1,5 @@
 ---
-title: '[美区]PNC Virtual Wallet开户奖：$100/最高$400（60天内直存$500/$5,000，至1/7/2027）'
+title: '[美区]PNC Virtual Wallet开户奖：$100/最高$400（60天内直存$500/$5,000，至2027/1/7）'
 url: pnc-virtual-wallet-400
 category: bank
 link: https://www.pnc.com/en/personal-banking/banking/checking/bonus-offer.html

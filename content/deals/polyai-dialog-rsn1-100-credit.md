@@ -1,5 +1,5 @@
 ---
-title: '[全球]PolyAI Dialog-RSN-1语音模型：12/1前注册送$100API额度（已结束）'
+title: '[全球]PolyAI Dialog-RSN-1语音模型：2026-12-01 前注册送$100API额度（已结束）'
 url: polyai-dialog-rsn1-100-credit
 category: ai
 link: https://poly.ai/pricing

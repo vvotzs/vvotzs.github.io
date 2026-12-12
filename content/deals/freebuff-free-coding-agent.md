@@ -1,5 +1,5 @@
 ---
-title: '[全球]Freebuff：广告养活的免费编码代理，每天30小时额度、免绑卡免Key'
+title: '[全球]Freebuff：广告养活的免费编码智能体，每天30小时额度、免绑卡免Key'
 url: freebuff-free-coding-agent
 category: ai
 link: https://freebuff.com/

@@ -1,5 +1,5 @@
 ---
-title: '[中国大陆]百度秒哒免费版：注册 300 + 首登 App 300 + 每日 100 秒点'
+title: '[中国区]百度秒哒免费版：注册 300 + 首登 App 300 + 每日 100 秒点'
 url: baidu-miaoda-free-points
 category: ai
 link: https://cloud.baidu.com/doc/MIAODA/s/Pmih6khzs

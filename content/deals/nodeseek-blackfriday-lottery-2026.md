@@ -1,5 +1,5 @@
 ---
-title: '[中国区]NodeSeek黑五抽奖三弹：搬瓦工MEGABOX一年+LAX.AN4.Pro MALIBU一年+16台MeowBox达拉斯（11-27开奖）'
+title: '[中国区]NodeSeek黑五抽奖三弹：搬瓦工MEGABOX一年+LAX.AN4.Pro MALIBU一年+16台MeowBox达拉斯（11/27开奖）'
 url: nodeseek-blackfriday-lottery-2026
 category: cloud
 link: https://www.nodeseek.com/post-1068007-1

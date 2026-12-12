@@ -7,7 +7,7 @@ domain: northwestregisteredagent.com
 brand: Northwest Registered Agent
 value: $25注册+$25/年续费（≈$50/年），另含主机、邮箱与电话线
 value_num: 50
-cost: 真正免费
+cost: 免费试用
 value_tier: mid
 utility: false
 backlogged: false

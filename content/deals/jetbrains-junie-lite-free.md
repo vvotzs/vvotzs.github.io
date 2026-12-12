@@ -1,5 +1,5 @@
 ---
-title: '[全球]JetBrains Junie Lite：免费AI编码代理，每个JetBrains账号都有（免绑卡）'
+title: '[全球]JetBrains Junie Lite：免费AI编码智能体，每个JetBrains账号都有（免绑卡）'
 url: jetbrains-junie-lite-free
 category: ai
 link: https://junie.jetbrains.com/docs/junie-lite.html

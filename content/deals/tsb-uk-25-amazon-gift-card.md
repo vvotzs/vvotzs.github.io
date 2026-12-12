@@ -1,5 +1,5 @@
 ---
-title: '[英区]TSB Spend&Save开户送£25Amazon礼品卡（12/16前，刷3笔）'
+title: '[英区]TSB Spend&Save开户送£25Amazon礼品卡（2026-12-16 前，刷3笔）'
 url: tsb-uk-25-amazon-gift-card
 category: bank
 link: https://www.tsb.co.uk/current-accounts/spend-and-save-account.html

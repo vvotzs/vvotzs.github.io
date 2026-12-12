@@ -1,5 +1,5 @@
 ---
-title: '[澳区]YouTrip澳洲免费10GB eSIM：充A$100抢前100名，亚太/欧洲各100份（至12/13）'
+title: '[澳区]YouTrip澳洲免费10GB eSIM：充A$100抢前100名，亚太/欧洲各100份（至2026-12-13）'
 url: youtrip-au-esim-launch-10gb
 category: esim
 link: https://www.you.co/au/tcs-esim-launch-campaign/

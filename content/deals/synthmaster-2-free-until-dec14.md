@@ -1,5 +1,5 @@
 ---
-title: '[全球]SynthMaster 2合成器免费领（12/14截止）'
+title: '[全球]SynthMaster 2合成器免费领（2026-12-14 前）'
 url: synthmaster-2-free-until-dec14
 category: software
 link: https://www.synthmaster.com/synthmaster.aspx

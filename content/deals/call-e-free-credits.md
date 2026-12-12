@@ -1,5 +1,5 @@
 ---
-title: '[美/加区]CALL-E：让你的AI助手代打真实电话（新用户100免费额度）'
+title: '[美区/加区]CALL-E：让你的AI助手代打真实电话（新用户100免费额度）'
 url: call-e-free-credits
 category: ai
 link: https://www.heycall-e.com/
@@ -23,7 +23,7 @@ steps:
 - 它补齐缺失信息（打给谁、你的名字、什么算办成），给出通话计划让你确认
 - 确认后它拨号、按键导航语音菜单、等待接通，通话中可以随时接手或追加指令
 - 结束查看摘要、逐字稿和结构化结果；需要时可排程或批量外呼
-risk: 100 credits 只够少量试打，真正的代理体验要自己充值；计费=模型费+线路费，规划阶段没用上电话也可能扣额度；AI 会在电话里表明自己是助手，部分商家会拒接；涉及预约、退订、付款授权时务必先看清它的通话计划；中国大陆等地区能否注册与拨号以官网/登录页为准（待核实）。
+risk: 100 credits 只够少量试打，真正的智能体体验要自己充值；计费=模型费+线路费，规划阶段没用上电话也可能扣额度；AI 会在电话里表明自己是助手，部分商家会拒接；涉及预约、退订、付款授权时务必先看清它的通话计划；中国大陆等地区能否注册与拨号以官网/登录页为准（待核实）。
 source_url: https://www.producthunt.com/products/call-e
 source: CALL-E 官方站 FAQ 与 llms.txt（2026-11-19 核验）+ Product Hunt 发布页（2026-11-11 日榜第 3）
 last_verified: '2026-11-19'
@@ -44,4 +44,4 @@ steps_en:
 - Read the summary, transcript and structured result afterwards; schedule or batch calls when you need many
 source_en: CALL-E official site FAQ and llms.txt (checked 2026-11-19) plus the Product Hunt launch page (No. 3 on the 2026-11-11 daily leaderboard)
 ---
-AI Rudder（新加坡）2026-11推出的「打电话」代理，只做外呼：在已有AI助手（ChatGPT、Claude、Muse、OpenClaw、Hermes等）或编码agent（Claude Code、Codex、Cursor）装官方calle skill，或走MCP/TypeScript、Python SDK/REST API/WhatsApp，说清要办的事，它就规划通话：打给谁、什么时间、用什么语言、办到什么程度算成功；缺信息先问你，给出通话计划让你确认后才拨号。接通后处理真人应答、语音信箱、等待、转接、静音与插话，也能听语音菜单按键导航（IVR），结束后回传摘要、完整逐字稿与按你schema校验过的结构化结果（带原文引证与置信标签）。可排程、可批量。典型用途：订位、改约、问报价、查库存、退订、找人工客服。新账号送100 credits（官方称约US$1），credits是「用量额度」，不等于固定通话数。
+AI Rudder（新加坡）2026-11推出的「打电话」智能体，只做外呼：在已有AI助手（ChatGPT、Claude、Muse、OpenClaw、Hermes等）或编码agent（Claude Code、Codex、Cursor）装官方calle skill，或走MCP/TypeScript、Python SDK/REST API/WhatsApp，说清要办的事，它就规划通话：打给谁、什么时间、用什么语言、办到什么程度算成功；缺信息先问你，给出通话计划让你确认后才拨号。接通后处理真人应答、语音信箱、等待、转接、静音与插话，也能听语音菜单按键导航（IVR），结束后回传摘要、完整逐字稿与按你schema校验过的结构化结果（带原文引证与置信标签）。可排程、可批量。典型用途：订位、改约、问报价、查库存、退订、找人工客服。新账号送100 credits（官方称约US$1），credits是「用量额度」，不等于固定通话数。

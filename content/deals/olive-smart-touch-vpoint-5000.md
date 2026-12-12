@@ -17,7 +17,7 @@ kyc_level: foreign_only
 kyc_note: 需日本在留资格、日本地址与日本手机号，App内本人确认
 identity_requirement: local_id
 residency_requirement: local_address
-funding_requirement: none
+funding_requirement: purchase
 platform_requirement:
 - ios
 - android

@@ -1,5 +1,5 @@
 ---
-title: '[中国大陆]高校免费发AI Token：中科大每天1亿、同济每周1亿、北大Qoder每月3,000credits'
+title: '[中国区]高校免费发AI Token：中科大每天1亿、同济每周1亿、北大Qoder每月3,000credits'
 url: cn-university-free-token-2026
 category: ai
 link: https://id.ustc.edu.cn/tokenworks/

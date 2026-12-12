@@ -1,5 +1,5 @@
 ---
-title: '[全球]阶跃星辰Step Code桌面端Step 5限时免费：至12/8、免绑卡'
+title: '[全球]阶跃星辰Step Code桌面端Step 5限时免费：至2026-12-08、免绑卡'
 url: stepfun-step-code-step5-free
 category: ai
 link: https://platform.stepfun.com/step-code

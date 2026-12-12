@@ -1,5 +1,5 @@
 ---
-title: '[英区]first direct 1st Account转户奖£175（转户+存£1,000+刷5笔，12/11前开户）'
+title: '[英区]first direct 1st Account转户奖£175（转户+存£1,000+刷5笔，2026-12-11 前）'
 url: first-direct-1st-account-switch-210
 category: bank
 link: https://www.firstdirect.com/banking/current-account/

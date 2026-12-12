@@ -1,5 +1,5 @@
 ---
-title: '[国际版]WorkBuddy国际版：DeepSeek V4.1 Flash限免两周（12/1–12/14，不扣积分）'
+title: '[全球]WorkBuddy国际版：DeepSeek V4.1 Flash限免两周（12/1–12/14，不扣积分）'
 url: workbuddy-deepseek-v41-flash-free
 category: ai
 link: https://www.workbuddy.ai/
