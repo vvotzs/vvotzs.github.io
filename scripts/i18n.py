@@ -175,6 +175,8 @@ U: dict[str, tuple[str, str]] = {
     # 勾号不再用字符：改由 3D 蓝盾 SVG 承担（见 build_site.icon3d），文字只留语义
     "verified": ("已核验", "Verified"),
     "unverified": ("待核实", "Unverified"),
+    # 2026-12-13 站长定稿：亲手实测过的条目挂一枚同款胶囊（不加日期，日期在下方最后验证行）
+    "hand_tested": ("本站实测", "Tested by us"),
     "f_what": ("优惠内容", "What you get"),
     "cf_full": ("全文", "Full"),
     "cf_foot": ("羊毛情报局", "BrickSub"),

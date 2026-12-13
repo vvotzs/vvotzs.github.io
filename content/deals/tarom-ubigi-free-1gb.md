@@ -68,6 +68,7 @@ shots:
   caption_en: The WORLD 1GB gift card under Rewards - Gift in the Ubigi account, marked Valid until 12/06/2027 (screenshot of the account the site editor claimed it in on 12 December 2026, with the phone status bar, the browser address bar and the personal discount code cropped out)
 last_verified: '2026-12-12'
 verified: true
+hand_tested: '2026-12-12'
 draft: false
 title_en: '[RO] Free 1GB World eSIM: TAROM x Ubigi + 30% off a first plan'
 value_en: 1GB World (US$14 at the public retail rate) + 30% off the first plan

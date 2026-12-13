@@ -98,7 +98,7 @@ DEAL_KEYS = frozenset({
     "steps_en", "risk_en",
     # 表单外、代码会读的字段
     "domain", "value_num", "verified", "source", "source_en", "brand_en",
-    "meta_desc", "meta_desc_en", "shots", "title_no_ended",
+    "meta_desc", "meta_desc_en", "shots", "title_no_ended", "hand_tested",
 })
 # 必须是「纯字符串列表」的字段（形状校验，见 md_guides.list_type_problems）：
 # steps / steps_en 里一句带「: 」的句子会被 YAML 读成键值对，渲染成 "{'A': 'B'}" 直接上线。
@@ -122,6 +122,7 @@ CLEARABLE = (
     "free_sms_roam", "long_term_keep", "annual_keep_cost", "annual_keep_cost_en",
     "online_activation", "local_kyc", "euicc_compat", "euicc_note", "euicc_note_en",
     "euicc_source", "comm_note", "comm_note_en", "comm_source",
+    "hand_tested",  # 本站实测标记（2026-12-13）：md 里写空 = 取下详情页那枚胶囊
 )
 
 
@@ -341,6 +342,10 @@ def load_md_deals() -> tuple[list[tuple[dict, dict, dict]], list[tuple[str, str,
         }
         if explicit_verified:
             zh["verified"] = True
+        # 2026-12-13：本站实测标记（md 里写实测日期，如 '2026-12-12'），详情页据此挂「本站实测」胶囊。
+        # 只认 md 里显式写的值，不自动添加——没写的条目页面逐字节不变。
+        if _s(meta.get("hand_tested")):
+            zh["hand_tested"] = _s(meta.get("hand_tested"))
         # 参与资格（2026-12-06 加入表单）：选了就写；表单里留空 = 清空（见 CLEARABLE，2026-12-08 起），不再沿用旧值
         dropped: list[str] = []  # 本条目写了、但取值不在选项内而没写进 json 的字段
         cn = _s(meta.get("cn_usable")).lower()

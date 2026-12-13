@@ -3853,6 +3853,14 @@ def render_deal_page(deal: dict, en: dict, lang: str, today, en_map: dict, relat
         f'<span class="dp-vf dp-ok">{icon3d("verified-shield", "vs-i")}{ui("verified")}</span>'
         if deal.get("verified") else f'<span class="dp-vf dp-wait">{ui("unverified")}</span>'
     )
+    # 2026-12-13 站长定稿（方案 1、「1别增加颜色」）：亲手实测过的条目（md 里写 hand_tested），
+    # 在「已核验」旁挂一枚同款胶囊——复用 dp-vf/dp-ok，不引入任何新配色 / 字号 / 圆角；
+    # 纯文字不带盾形图标（与站长点头的定型预览一致），日期仍只在下方的「最后验证」行。
+    # 同时要求 verified：否则会出现「待核实」+「本站实测」同排自相矛盾（Hark 12-13 评审）。
+    hand_tested_html = (
+        f'<span class="dp-vf dp-ok">{ui("hand_tested")}</span>'
+        if deal.get("hand_tested") and deal.get("verified") else ""
+    )
     facts2_html = f'<ul class="dp-facts dp-facts-2">{"".join(minor_html)}</ul>' if minor_html else ""
     sep = ", " if is_en else "、"
     colon = ": " if is_en else "："
@@ -4151,6 +4159,7 @@ def render_deal_page(deal: dict, en: dict, lang: str, today, en_map: dict, relat
             <span class="dtag cat">{icon(cat_icon, 'dp-cat-i')}{cat_label}</span>
             <span class="dp-st {st_cls}">{st_label}</span>
             {verify_badge_html}
+            {hand_tested_html}
             {aff_badge_html}
             {caut_html(deal, "dtag caution")}
           </div>

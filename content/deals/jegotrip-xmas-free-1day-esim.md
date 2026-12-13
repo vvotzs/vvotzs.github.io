@@ -70,6 +70,7 @@ shots:
   caption_en: Searching Google for Free 1-Day eSIM, Limited Stock puts JegoTrip's official ad first among the sponsored results, headed Free 1-Day eSIM, Limited Stock - Free 1-Day With Purchase and noting the daily limit and 500 MB of high-speed data per plan (screenshot by the site editor, 9 December 2026)
 last_verified: '2026-12-09'
 verified: true
+hand_tested: '2026-12-09'
 draft: false
 title_en: '[Global] Free 1-Day eSIM from JegoTrip: 58 destinations, daily limited stock'
 value_en: One day unlimited in 58 destinations (500 MB at full speed; about $1-2)
