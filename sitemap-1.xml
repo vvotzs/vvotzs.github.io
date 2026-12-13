@@ -236,6 +236,24 @@
     <priority>0.4</priority>
   </url>
   <url>
+    <loc>https://bricksub.com/guides/google-fi-free-trial-cancel/</loc>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://bricksub.com/guides/google-fi-free-trial-cancel/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/guides/google-fi-free-trial-cancel/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/en/guides/google-fi-free-trial-cancel/"/>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bricksub.com/en/guides/google-fi-free-trial-cancel/</loc>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://bricksub.com/guides/google-fi-free-trial-cancel/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/guides/google-fi-free-trial-cancel/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/en/guides/google-fi-free-trial-cancel/"/>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://bricksub.com/guides/pre-flight-esim-dual-sim-check/</loc>
     <xhtml:link rel="alternate" hreflang="zh" href="https://bricksub.com/guides/pre-flight-esim-dual-sim-check/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/guides/pre-flight-esim-dual-sim-check/"/>
@@ -4030,24 +4048,6 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/asus-google-ai-pro-3m/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/en/d/asus-google-ai-pro-3m/"/>
     <lastmod>2026-11-29</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://bricksub.com/d/zalando-plus-spotify-duolingo/</loc>
-    <xhtml:link rel="alternate" hreflang="zh" href="https://bricksub.com/d/zalando-plus-spotify-duolingo/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/zalando-plus-spotify-duolingo/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/en/d/zalando-plus-spotify-duolingo/"/>
-    <lastmod>2026-11-19</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://bricksub.com/en/d/zalando-plus-spotify-duolingo/</loc>
-    <xhtml:link rel="alternate" hreflang="zh" href="https://bricksub.com/d/zalando-plus-spotify-duolingo/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/zalando-plus-spotify-duolingo/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/en/d/zalando-plus-spotify-duolingo/"/>
-    <lastmod>2026-11-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
