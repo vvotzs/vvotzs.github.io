@@ -130,7 +130,6 @@ content:
             - { value: "asari-100-credits", label: "[全球]Asari AI送$20推理额度：名额有限，至2026-12-31 · asari-100-credits" }
             - { value: "archil-holiday-hackathon", label: "[全球]Archil假日黑客松：报名即得$100额度 · archil-holiday-hackathon" }
             - { value: "skull-and-bones-deluxe-edition", label: "[全球]Epic免费领Skull and Bones豪华版：原价$39.99的海战RPG（20… · skull-and-bones-deluxe-edition" }
-            - { value: "ruins-to-fortress", label: "[全球]Steam免费入库Ruins To Fortress：2026-12-13 前领，之后… · ruins-to-fortress" }
             - { value: "langsmith-managed-agents-plus-free-seat", label: "[全球]LangSmith Managed Agents：新升级 Plus 首月免1席（$39… · langsmith-managed-agents-plus-free-seat" }
             - { value: "gemini-team-standard-free-trial", label: "[美区]Gemini Team Standard：30天$0试用（1–5席，要绑卡） · gemini-team-standard-free-trial" }
             - { value: "moss-live-1-1-free", label: "[全球]MOSS-Live-1.1限时免费：实时语音/视频通话￥0、无截止日 · moss-live-1-1-free" }
@@ -296,7 +295,6 @@ content:
             - { value: "cottage-5-credit-trial", label: "[全球]Cottage新账号送$5试用金：117款开源App托管$1.50/月起、按小时计费 · cottage-5-credit-trial" }
             - { value: "orbister-free-trial-esim", label: "[全球]Orbister免费试用eSIM：500MB或1GB/激活后24小时，欧美澳新39国 · orbister-free-trial-esim" }
             - { value: "workbuddy-deepseek-v41-flash-free", label: "[全球]WorkBuddy国际版：DeepSeek V4.1 Flash限免两周（12/1–1… · workbuddy-deepseek-v41-flash-free" }
-            - { value: "doubao-work-luckin-1000", label: "[中国区]豆包工作×瑞幸「入职礼」：口令领1000额度（11/30–12/13，限1次） · doubao-work-luckin-1000" }
             - { value: "vodafone-de-try-for-free-esim", label: "[德区]Vodafone德国Try For Free：30天无限流量+德国通话Flat，0€ · vodafone-de-try-for-free-esim" }
             - { value: "localpay-free-esim-5gb", label: "[越南/印尼/菲区]LocalPay新客免费5GB eSIM：30天三选一（KYC+$1） · localpay-free-esim-5gb" }
             - { value: "jetfi-mgm-free-esim", label: "[全球]JetFi新会员免费110国eSIM（24小时1GB起）+全站7折券 · jetfi-mgm-free-esim" }
@@ -333,8 +331,8 @@ content:
             - { value: "povo-sukatto-park-esim-ticket", label: "[日区]povo会场：到场免费领eSIM票10次24小时不限量 · povo-sukatto-park-esim-ticket" }
             - { value: "etihad-abu-dhabi-pass-free-sim", label: "[阿联酋]Etihad阿布扎比通行证：乘客免费领10GB旅游SIM+观光巴士与景点折扣 · etihad-abu-dhabi-pass-free-sim" }
             - { value: "instabridge-free-esim-us", label: "[美区]Instabridge免费eSIM：看广告换流量，分到美国号或每月3GB · instabridge-free-esim-us" }
-            - { value: "ambank-my-ringgitplus-tng-200", label: "[马区]AmBank信用卡经RinggitPlus申请：刷RM400拿RM200 TNG（11… · ambank-my-ringgitplus-tng-200" }
             - { value: "uob-my-ringgitplus-tng-300", label: "[马区]UOB信用卡经RinggitPlus申请：TNG钱包RM300/RM188保底（11/… · uob-my-ringgitplus-tng-300" }
+            - { value: "ambank-my-ringgitplus-tng-200", label: "[马区]AmBank信用卡经RinggitPlus申请：刷RM400拿RM200 TNG（11… · ambank-my-ringgitplus-tng-200" }
             - { value: "uob-evol-singsaver-400-sg", label: "[新加坡]UOB EVOL卡经SingSaver申请：S$400现金只给每天第2名，其余保底S… · uob-evol-singsaver-400-sg" }
             - { value: "youplay-adblock-lifetime-free", label: "[多区]YouPlay浏览器：iOS终身Premium内购$0，免费领 · youplay-adblock-lifetime-free" }
             - { value: "bait-mx-qr-free-esim-2gb", label: "[墨区]Bait门店扫QR免费eSIM：2GB/7天＋社媒流量与本地分钟（至2026-12-3… · bait-mx-qr-free-esim-2gb" }
@@ -434,7 +432,6 @@ content:
             - { value: "rev-ai-5h-free-credits", label: "[全球]Rev AI：新账号送等值5小时转写额度，全产品通用（免绑卡） · rev-ai-5h-free-credits" }
             - { value: "videodb-20-free-credits", label: "[全球]VideoDB：新账号送$20额度免绑卡，Claude/ChatGPT插件里直接剪视频 · videodb-20-free-credits" }
             - { value: "mistral-vibe-pro-mistralvibe-1m", label: "[欧区]Mistral Vibe Pro：凭码MISTRALVIBE免费1个月，官方取消名额上限 · mistral-vibe-pro-mistralvibe-1m" }
-            - { value: "usmart-singsaver-s150", label: "[新加坡]uSMART×SingSaver：开户存S$1,000留30天，选S$150现金或9… · usmart-singsaver-s150" }
             - { value: "nebius-builder-program-credits", label: "[全球]Nebius Builder Program免费入会：$25 AI Cloud+$25… · nebius-builder-program-credits" }
             - { value: "together-ternary-bonsai-27b-free", label: "[全球]Together AI：Ternary Bonsai 27B输入输出全免费，262K上… · together-ternary-bonsai-27b-free" }
             - { value: "klistra-free-350-credits", label: "[全球]Klistra：前200名注册送350credits，免绑卡做AI动效视频 · klistra-free-350-credits" }
@@ -795,7 +792,6 @@ content:
             - { value: "instinct-free-ai-agent", label: "[全球]Instinct免费AI助理：内测期0月费，自带云电脑与电话线 · instinct-free-ai-agent" }
             - { value: "google-ai-edge-gallery", label: "[全球]Google AI Edge Gallery：官方本地大模型试验场，离线聊天/识图/转… · google-ai-edge-gallery" }
             - { value: "fathom-free-meeting-notes", label: "[全球]Fathom免费版：会议录制与转写不限时长，送即时AI纪要（高级摘要限量） · fathom-free-meeting-notes" }
-            - { value: "youtrip-au-esim-launch-10gb", label: "[澳区]YouTrip澳洲免费10GB eSIM：充A$100抢前100名，亚太/欧洲各100… · youtrip-au-esim-launch-10gb" }
             - { value: "virgin-red-rewards-mastercard-75k", label: "[已归档] [美区]Virgin Red Rewards Mastercard：开卡送75,000 Vir… · virgin-red-rewards-mastercard-75k" }
             - { value: "ecos-trial-mining-s21xp-30d", label: "[已归档] [全球]ECOS免费试挖30天：S21 XP算力，官方估最高$300 · ecos-trial-mining-s21xp-30d" }
             - { value: "makefun-ai-agent-bounties-usdc", label: "[已归档] [全球]make.fun：AI智能体接编程悬赏赢USDC，大部分免费参加+Top-1000参与奖 · makefun-ai-agent-bounties-usdc" }
@@ -808,6 +804,7 @@ content:
             - { value: "epic-strange-antiquities-free", label: "[已归档] [全球]Epic周免Strange Antiquities：原价约$18的解谜经营游戏（202… · epic-strange-antiquities-free" }
             - { value: "keybank-checking-300-500-nov2026", label: "[已归档] [美区]KeyBank支票$300/$500开户奖：90天$2,000/$5,000直存（20… · keybank-checking-300-500-nov2026" }
             - { value: "dying-light-hellraid-dlc-free", label: "[已归档] [全球]Epic免费领Dying Light Hellraid：原价$9.99的地牢模式DLC… · dying-light-hellraid-dlc-free" }
+            - { value: "ruins-to-fortress", label: "[已归档] [全球]Steam免费入库Ruins To Fortress：2026-12-13 前领，之后… · ruins-to-fortress" }
       # <<< deal-options
       - name: deals
         label: 更多关联条目（可选，多选；出现在文末「站内相关」，这些条目的详情页也会链回本文）
