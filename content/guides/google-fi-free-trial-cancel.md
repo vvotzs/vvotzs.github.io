@@ -34,7 +34,7 @@ body_en: |
   - **The trial landing page (fi.google.com/about/free-trial)**: 7 days for one line, US high-speed data capped at 10GB, hotspot for 10 devices, spam call blocking and 24/7 support; a Google account, a credit card and an unlocked eSIM phone; one trial per phone; eligible if you have not been a Fi customer or taken the trial in the past 18 months; a temporary hold may appear on the card.
   - **The help article "Learn about Google Fi trials"**: 7 days and 10GB, US coverage only; it says "No credit card required to start the trial" and "No payment information is needed" when the trial stops, and lists no international service, no data-only SIMs, no smartwatch and no calls to Canada or Mexico.
   - **The three help articles for setup, cancel and upgrade**: All say 7 days or 2GB, whichever comes first; cancelling stops service immediately; without an upgrade the trial simply ends.
-  - **What that means**: 2GB or 10GB, card or no card, renew at $50 or stop dead. Google has not settled any of it. Screenshot Trial details before you start and plan around the smaller allowance.
+  - **What that means**: 2GB or 10GB, card or no card, renew at $50 or stop entirely. Google has not settled any of it. Screenshot Trial details before you start and plan around the smaller allowance.
 
   The "30 days" in search results is not a trial length either. Thirty days is the referral condition: the invited person keeps service for 30 consecutive days and pays a first bill in full before either side gets $60.
 
@@ -95,7 +95,7 @@ body_en: |
   - **Your own number stays put**: Your current carrier keeps working during the trial and your number stays with it. Fi gives you a second number, and the phone lets you choose which line handles calls, texts and data. If you later upgrade to a paid plan, Fi supports bringing that current number over.
   - **Keeping the trial number**: The only official route is upgrading to a paid plan, which "allows you to keep the trial phone number". End trial or expiry releases it, and Google publishes no path for porting a trial number to another carrier (not documented), so do not plan on trying it and taking it with you.
   - **Taking a paid Fi number away**: Account, Manage plan, Leave Google Fi, then get the account number and port-out PIN for the new carrier; the PIN is valid for 14 days; a transfer usually finishes within 24 hours and Fi service continues until the new carrier activates the number; do not pause service during the transfer or it can fail.
-  - **Two traps**: Number Lock must be turned off before any port; Google Voice accepts Fi numbers only where the number's area is supported, and some third-party services refuse numbers that originated at Voice (the help article warns about this).
+  - **Two traps**: Number Lock must be turned off before any port; Google Voice accepts Fi numbers only where the number's area is supported.
 
   ## Step 6: international roaming during the trial
 
@@ -244,7 +244,7 @@ Fi 的激活报错码很多，官方帮助页按码给了动作。最常见的�
 - **原号不动**：试用期间原运营商的服务继续，原号还在原运营商；Fi 给的是一个新号，两条线并存，打电话、发短信、上网时可以选哪条。以后升级付费套餐，官方也支持把这个原号携入 Fi。
 - **试用号怎么留**：官方唯一的说法是「升级到付费套餐可以保留试用号」；End trial 或到期，号码被回收。官方没有写把试用号直接携到别家的路径（官方未写），别按「先试再带走」规划。
 - **付费 Fi 的号怎么带走**：Account → Manage plan → Leave Google Fi，取 account number 和 port-out PIN，交给新运营商；PIN 14 天有效；转网通常 24 小时内完成，期间 Fi 服务保持到新运营商激活；转网期间不要暂停服务，否则会失败。
-- **两个坑**：开了 Number Lock 的要先关掉才能携出；转 Google Voice 可以，但号码所在地不支持就转不过去，而且部分第三方服务不接受 Voice 号（官方页提醒）。
+- **两个坑**：开了 Number Lock 的要先关掉才能携出；转 Google Voice 可以，但号码所在地不支持就转不过去。
 
 ## 第六步：国际漫游，试用期算不算
 
