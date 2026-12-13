@@ -754,6 +754,17 @@ NAV = [
 # 没反应的死卡（2026-12-12 全检 P1：Gno.land 黑客松那条）。所以四个看板只从这几个分类里挑条目。
 HOME_MODULE_CATS = ("ai", "bank", "cloud", "esim", "software")
 
+# 英文首页聚合看板的排除清单（2026-12-13 站长「币圈拿掉」；外部评审 ⑤「英文首页降币圈权重：
+# Gate US 这类换到分类里，别上首页横条」）。这几个 id 不进 /en/ 首页那四个跳转看板
+# （最新收录 / 高价值榜 / 即将截止 / 抽奖·高上限），也不进英文首页的 ItemList 结构化数据。
+# 条目本身、分类页、详情页、搜索照旧；中文首页照旧（那句话的上下文是英文首页）。
+# 只按 id 排除，不动条目自己的 category —— 改分类会把它们从 bank 分类页也一起挪走。
+EN_HOME_BOARD_EXCLUDE: tuple[str, ...] = (
+    "gate-us-35-usdt-new-user",
+    "coinbase-new-user-bonus",
+    "binance-lite-vouchers",
+)
+
 # 成本门槛的英文代号：页面 data-cost、筛选按钮与搜索索引都用它（中英页一致，英文页不出中文）
 COST_SLUG = {"真正免费": "free", "免费试用": "trial", "需要充值": "deposit", "需要交易量": "volume", "需要邀请条件": "invite"}
 
@@ -11974,7 +11985,10 @@ def main() -> None:
     # 高价值榜：按可预期到手金额（不是上限）排
     # 第二排序键也走 value_num_live：数据里 value_num 写成「约100」这类字符串时
     # 原值直接参与 tuple 比较会 TypeError 停全站（2026-12-07 补漏）。
-    leaderboard = sorted(board_pool, key=lambda d: (value_expected(d), value_num_live(d)), reverse=True)[:10]
+    leaderboard_ranked = sorted(
+        board_pool, key=lambda d: (value_expected(d), value_num_live(d)), reverse=True
+    )
+    leaderboard = leaderboard_ranked[:10]
 
     # 「即将截止」分两层，两个口径各管各的，别混：
     #   · closing_pool —— EXPIRING_DAYS（7 天）内到期。顶栏胶囊的计数与 meta.json
@@ -11999,19 +12013,33 @@ def main() -> None:
         ],
         key=lambda d: parse_date(d["end"]),
     )
-    closing = (closing_pool + closing_fill)[:CLOSING_SLOTS]
-    # tab 上的小徽标按「面板实际展示的这批条目」算，不按池子算：
-    # 全部落在 EXPIRING_DAYS 天内 → 7天；只要用到 8～30 天窗口补足 → 30天。
-    closing_used_window = any(
-        (parse_date(d["end"]) - today).days > EXPIRING_DAYS for d in closing
-    )
+    closing_ranked = closing_pool + closing_fill
+    closing = closing_ranked[:CLOSING_SLOTS]
 
     # 抽奖 / 随机 / 阶梯：上限很高但到手看运气，按上限金额排
-    lottery = sorted(
+    lottery_ranked = sorted(
         [d for d in board_pool if is_high_cap(d)],
         key=lambda d: (value_num_live(d), value_expected(d)),
         reverse=True,
-    )[:8]
+    )
+    lottery = lottery_ranked[:8]
+
+    # 英文首页四个看板各出一份：同一套口径，只是先把 EN_HOME_BOARD_EXCLUDE 剔掉、再从同一个
+    # 池子里补位，板子仍是满格（不是删卡留空）。中文那批就是上面原样算出来的，一个字节不动。
+    _excl = set(EN_HOME_BOARD_EXCLUDE)
+    fresh_en = pick_fresh(
+        [d for d in fresh_pool if d["id"] not in _excl],
+        [d for d in active_by_time if d["id"] not in _excl],
+    ) or [d for d in fresh if d["id"] not in _excl]
+    boards_l: dict[str, tuple[list[dict], list[dict], list[dict], list[dict]]] = {
+        "zh": (fresh, leaderboard, closing, lottery),
+        "en": (
+            fresh_en,
+            [d for d in leaderboard_ranked if d["id"] not in _excl][:10],
+            [d for d in closing_ranked if d["id"] not in _excl][:CLOSING_SLOTS],
+            [d for d in lottery_ranked if d["id"] not in _excl][:8],
+        ),
+    }
 
     # 中英两站各排一份（英文站实名档中性，见 score_deal）；首页分区与搜索索引按语言取
     by_cat_l: dict[str, dict[str, list[dict]]] = {}
@@ -12028,7 +12056,10 @@ def main() -> None:
         # 并入的聚合条目按它原本的 S 名次插回去，不堆到末尾，分类内仍是「好条目在前」。
         # agg_ids 只会有 HOME_MODULE_CATS 里的分类（四个看板都从 board_pool 挑），与下面
         # modules 里真正渲染的分区一一对应——多一种分类进来看板就会出现没有落地目标的死卡。
-        agg_ids = {d["id"] for d in (*fresh, *leaderboard, *closing, *lottery)}
+        # 看板按语言取：英文首页那一套已剔掉 EN_HOME_BOARD_EXCLUDE，跳转卡的落地卡也跟着它算。
+        agg_ids = {
+            d["id"] for board_deals in boards_l[_lang] for d in board_deals
+        }
         home_by_cat: dict[str, list[dict]] = {}
         for slug, ordered in by_cat.items():
             pos = {d["id"]: i for i, d in enumerate(ordered)}
@@ -12117,6 +12148,12 @@ def main() -> None:
         set_lang(lang)
         is_en = lang == "en"
         counts = counts_en if is_en else counts_zh
+        fresh_b, leaderboard_b, closing_b, lottery_b = boards_l[lang]
+        # tab 上的小徽标按「面板实际展示的这批条目」算，不按池子算：
+        # 全部落在 EXPIRING_DAYS 天内 → 7天；只要用到 8～30 天窗口补足 → 30天。
+        closing_used_window_b = any(
+            (parse_date(d["end"]) - today).days > EXPIRING_DAYS for d in closing_b
+        )
         by_cat, home_by_cat, inline_ids = by_cat_l[lang], home_by_cat_l[lang], inline_ids_l[lang]
 
         rail = "".join(
@@ -12128,28 +12165,28 @@ def main() -> None:
         board = {
             "fresh": module_html(
                 "fresh", "today", U["mod_fresh"], upair("mod_fresh_desc", h=TODAY_WINDOW_DAYS * 24),
-                fresh, en_map, today, jump=True, strip=True,
+                fresh_b, en_map, today, jump=True, strip=True,
             ),
             "rank": module_html(
                 "rank", "rank", U["mod_rank"], U["mod_rank_desc"],
-                leaderboard, en_map, today, ranked=True, jump=True, strip=True, hidden=True,
+                leaderboard_b, en_map, today, ranked=True, jump=True, strip=True, hidden=True,
             ),
             "closing": module_html(
                 "closing", "clock", U["mod_closing"],
                 upair("closing_info", d=EXPIRING_DAYS, w=CLOSING_WINDOW_DAYS, n=CLOSING_SLOTS),
-                closing, en_map, today, jump=True, strip=True,
+                closing_b, en_map, today, jump=True, strip=True,
             ),
             "lottery": module_html(
                 "lottery", "gift", U["mod_lottery"], U["mod_lottery_desc"],
-                lottery, en_map, today, ranked=True, jump=True, strip=True, hidden=True,
+                lottery_b, en_map, today, ranked=True, jump=True, strip=True, hidden=True,
             ),
         }
 
         tab_counts = {
-            "fresh": len(fresh),
-            "rank": len(leaderboard),
-            "closing": len(closing),
-            "lottery": len(lottery),
+            "fresh": len(fresh_b),
+            "rank": len(leaderboard_b),
+            "closing": len(closing_b),
+            "lottery": len(lottery_b),
         }
 
         # tab 上的计数：不再占行内宽度，改成贴按钮右上角悬浮的小胶囊（见 CSS .hot-tab b）。
@@ -12171,12 +12208,12 @@ def main() -> None:
         #   这批全部落在 EXPIRING_DAYS 天内 → 「7」暖橙；用到 8～30 天窗口补足 → 「30」薄荷绿。
         # 小标本身是按钮：点一下弹口径吐司；不再额外占一行宽度写「30天 / 30d」或单独 ⓘ。
         # 它必须是独立 <button>——<a> 里不能嵌按钮，否则键盘 / 读屏会把它当成链接的一部分。
-        window_days = CLOSING_WINDOW_DAYS if closing_used_window else EXPIRING_DAYS
+        window_days = CLOSING_WINDOW_DAYS if closing_used_window_b else EXPIRING_DAYS
         info_btn = (
             '<button class="closing-cal" type="button" aria-expanded="false" '
             'aria-controls="closing-toast" '
             f'{al(*upair("closing_info_aria", n=window_days))}>'
-            f'{calendar_badge(window_days, "mint" if closing_used_window else "amber")}</button>'
+            f'{calendar_badge(window_days, "mint" if closing_used_window_b else "amber")}</button>'
         )
 
         def closing_tab(key: str, on: bool, suffix: str = "") -> str:
@@ -12329,7 +12366,7 @@ def main() -> None:
         canonical = SITE_URL + ("en/" if is_en else "")
 
         item_list = []
-        for i, deal in enumerate(leaderboard, start=1):
+        for i, deal in enumerate(leaderboard_b, start=1):
             en = en_map.get(deal["id"], {})
             name = (en.get("title") or deal.get("title", "")) if is_en else deal.get("title", "")
             desc_text = (
