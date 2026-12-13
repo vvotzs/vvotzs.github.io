@@ -28,8 +28,8 @@ platform_requirement:
 geo_restriction:
 - GB
 vowifi: true
-vowifi_note: 官方帮助中心写支持 Wi-Fi Calling（设备设置里可开关），没单独说明试用期内是否同样可用；漫游时 Wi-Fi Calling 不能用来打回英国或其他国家。
-vowifi_note_en: The help centre says Slice supports Wi-Fi Calling and it can be toggled in the phone settings, but it does not say separately whether the trial has it; while roaming, Wi-Fi Calling cannot be used to call home or other countries.
+vowifi_note: 官方写支持 Wi-Fi Calling，没单独说明试用期是否可用；漫游时不能用来打回英国。
+vowifi_note_en: The help centre says Wi-Fi Calling is supported but does not say whether the trial has it; while roaming it cannot call home.
 has_number: true
 cn_roaming: false
 free_sms_roam: false
