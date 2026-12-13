@@ -6,7 +6,7 @@ category: esim
 date: 2026-12-13T12:40
 verified: 2026-12-13
 draft: false
-read_note: "Apple 支持 109317（双 SIM 与 eSIM）与 123879（国行 eSIM）、AT&T Wi-Fi Calling 与 International Day Pass 条款、Verizon TravelPass 与 Wi-Fi Calling FAQ、Saily、Airalo、Ubigi 帮助页，2026-12-13 读取；官方说法互相矛盾处（Cellular Data Switching）与单家口径在正文标明。"
+read_note: "Apple 支持 109317（双 SIM 与 eSIM）与 123879（国行 eSIM）、AT&T Wi-Fi Calling 与 International Day Pass 条款、Verizon TravelPass 与 Wi-Fi Calling FAQ、Saily、Airalo、Ubigi 帮助页，以及中国移动、中国联通、中国电信的国际漫游开通与资费页，2026-12-13 读取；官方说法互相矛盾处（Cellular Data Switching）与单家口径在正文标明。"
 related_guides:
   - esim-compatible-phones-devices-list
   - free-test-esim-qr-codes
@@ -14,17 +14,27 @@ related_guides:
   - why-apps-detect-real-region-on-roaming-esim
 title_en: "Pre-flight eSIM Check: How to Test Dual-SIM & Keep Your Home Number Active"
 description_en: "Three checks work before you fly: phone unlocked, travel eSIM installed, both lines set right. Data, hotspot and bank codes are only tested on landing."
-read_note_en: "Apple support 109317 (Dual SIM with an eSIM) and 123879 (eSIM in China mainland), AT&T's Wi-Fi Calling page and International Day Pass terms, Verizon's TravelPass and Wi-Fi Calling FAQs, and the Saily, Airalo and Ubigi help centres, read 13 Dec 2026; where official pages disagree (Cellular Data Switching) the text says so."
+read_note_en: "Apple support 109317 (Dual SIM with an eSIM) and 123879 (eSIM in China mainland), AT&T's Wi-Fi Calling page and International Day Pass terms, Verizon's TravelPass and Wi-Fi Calling FAQs, the Saily, Airalo and Ubigi help centres, and the China Mobile, China Unicom and China Telecom roaming pages, read 13 Dec 2026; where official pages disagree (Cellular Data Switching) the text says so."
 body_en: |
-  The fear is not running out of data abroad. It is landing, finding a queue at passport control, and realising your bank's code goes to a number that no longer works, while your home carrier quietly charges a daily roaming fee. This page is a pre-flight checklist, not a review: what a phone really lets you verify before you fly, what only works after landing, and which of the switches actually decide the bill. Menu paths are for iPhone and Android as of December 2026; the fee figures are the three large US carriers, with the mechanics that apply elsewhere.
+  The fear is not running out of data abroad. It is landing, finding a queue at passport control, and realising your bank's code goes to a number that no longer works, while your home carrier quietly charges a daily roaming fee. And every step below rests on one precondition: the home line must be able to roam in the country you are flying to. With no partner network, or with roaming not activated for your number, not one code can arrive — and only a check before departure settles that. This page is a pre-flight checklist, not a review: what a phone really lets you verify before you fly, what only works after landing, and which of the switches actually decide the bill. Menu paths are for iPhone and Android as of December 2026; the fee figures are the three large US carriers, with the mechanics that apply elsewhere.
 
-  ## The short answer: five checks that work before you fly
+  ## The short answer: six checks that work before you fly
 
+  - **Home line roams**: the home line must reach a network in the destination with roaming on, and with data roaming kept off; see Step 0.
   - **Unlocked**: On iPhone, Settings > General > About > Carrier Lock must read No SIM restrictions. Android has no page that states this, so ask the carrier or try another carrier's SIM.
   - **Installs**: The travel eSIM should install over Wi-Fi at home (in mainland China, only after you leave) and appear as a second line. Seeing Add eSIM on Android does not prove the phone is unlocked.
   - **Lines set**: The travel eSIM is the only line allowed to use mobile data and the only line with Data Roaming on; the home line has Data Roaming off.
   - **Not testable at home**: Mobile data, hotspot, Wi-Fi Calling over the eSIM and delivery of bank codes. A plan that covers your home country starts its clock the moment you switch it on.
   - **The one switch that matters**: Data Roaming off on the home line. It stops data from triggering a day pass; it does not stop voice or SMS roaming charges.
+
+  ## Step 0: make sure the home line can roam where you are going
+
+  This comes before the unlock and the install. The home line is the one kept for codes, and if it cannot reach a network in the destination, everything that follows is pointless: no signal means no SMS, and you find that out abroad, where the fix is a call to a carrier you cannot easily make without a working line — and a card that does not support roaming cannot be fixed even by them. Settle two things at home: the carrier has a roaming partner in that country, and roaming is activated for your number.
+
+  - **Check coverage and the local partner network**: every carrier's roaming page lists the networks it uses by destination; if the country is missing, or only one network is supported, you land with no signal. Hong Kong's csl, SmarTone, 3HK and China Mobile Hong Kong, and AT&T, Verizon and T-Mobile in the US, all list roaming destinations on their own sites, and prepaid cards and MVNOs often have no international roaming at all.
+  - **Mainland China: activate roaming before you fly**: China Mobile's International/China-Hong Kong-Macau-Taiwan roaming is one feature that covers the SARs and is free to activate, through its app, its site or 10086 (the national page's example is GMKT to 10086, though provinces use different keywords); China Unicom asks postpaid numbers to activate the international and HK/Macau roaming permission before departure, through the online hall, the app, 10010 or a store; China Telecom requires a postpaid New Tianyi International card and lets you take voice roaming without data. This is the carrier-side feature, not the Data Roaming switch on the phone.
+  - **Roaming for SMS only**: the home line has to stay registered to receive codes, but keep Data Roaming off on it and never choose it as the data line. Incoming plain texts are normally free — China Mobile and China Telecom both state that receiving SMS abroad is free — while outgoing texts and calls are billed as usual; check your own carrier.
+  - **Do not leave this to landing day**: if you only find out abroad, the hotlines are China Mobile +86 138 0010 0186 (free from a China Mobile number), China Unicom +86 186 1861 0010 and China Telecom 189 1891 0000; whether the number can be activated at all still depends on the card and its status, so do it at home while you can.
 
   ## Step 1: confirm the phone is unlocked and can hold an eSIM
 
@@ -147,6 +157,7 @@ body_en: |
   - **Menu names move**: iOS alternates between Cellular, Mobile Data and Mobile Service by region; Samsung renamed SIM card manager to SIM manager. Follow the labels, not this page's wording.
   - **Mainland China install rule**: Apple's restriction on installing non-mainland profiles inside mainland China applies to iPhones bought there. Confirm with your provider before planning to install at home.
   - **Ubigi 1 GB run**: Our own pre-flight test used a free 1 GB Ubigi plan (a TAROM passenger offer; conditions on the entry page). It confirmed installation and that the line appears; nothing about data could be confirmed before landing.
+  - **Activation rules vary by province and card**: China Mobile's SMS keywords differ by province, China Unicom treats prepaid and postpaid differently, and China Telecom's older cards are not the New Tianyi International card. The steps above are the general route on each carrier's own pages; check your own number in the carrier's app before you fly.
 
   ## Related on this site
 
@@ -174,20 +185,35 @@ body_en: |
   - [Ubigi: when does my data plan activate](https://cellulardata.ubigi.com/help-center/faq/esim-data-plan/when-does-my-ubigi-data-plan-activate/): SmartStart, the six-month expiry and the immediate start inside coverage.
   - [Ubigi: installing the eSIM profile](https://cellulardata.ubigi.com/help-center/faq/faq-ubigi-ecommerce/installing-my-esim-profile-with-a-wi-fi-connection/): an internet connection over Wi-Fi or cellular data is required, and a stable Wi-Fi network is recommended.
   - [Ubigi: re-installation and error messages](https://cellulardata.ubigi.com/help-center/faq/ubigi-esim-service/ubigi-esim-profile-re-installation-and-error-messages/): the five-reinstall limit and the need to delete the profile on the old device first.
+  - [China Mobile: international and HK/Macau/Taiwan roaming](https://www.10086.cn/roaming/yewu/ktgn/): 0 yuan, activation without a deposit, the SMS keywords and the online route.
+  - [China Mobile: VoLTE international roaming](https://www.10086.cn/roaming/yewu/volte/hb/): partner networks listed by destination, and receiving SMS free while roaming.
+  - [China Unicom: international and HK/Macau/Taiwan roaming](https://iservice.10010.com/load/business/international/roaming.html): the roaming permission and where to activate or check it.
+  - [China Telecom: roaming FAQ](https://m.gd.189.cn/manyou/m/faq.html): the postpaid New Tianyi International card, voice-only roaming, and the overseas hotline.
+  - [China Telecom: roaming rates](https://m.gd.189.cn/manyou/intro_pay.html): receiving texts free while roaming.
 
   ## About the links in this guide
 
   The provider names above link to their own official sites. As of 13 December 2026 BrickSub has no affiliate or referral agreement with Ubigi, Airalo or Saily, so no link in this guide earns us a commission; the descriptions are written from the public help pages and terms listed under Sources.
 ---
-主号能不能收到银行验证码、旅行卡会不会悄悄开机就扣日费，这两件事在出发前十分钟里就能查清楚大半。这一页是行前检查清单，不是套餐评测：先说清哪些事手机在出发前真的能验证、哪些必须落地才知道，再看是哪个开关在决定账单。菜单路径按 2026 年 12 月的 iPhone 与 Android 写；日费数字取美国三大运营商，机制部分各国通用。
+主号能不能收到银行验证码、旅行卡会不会悄悄开机就扣日费，这两件事在出发前十分钟里就能查清楚大半。但它们都压在一个前提上：主号在目的地得先有信号——运营商在当地没有漫游合作，或者号码的漫游功能没开，验证码一条也到不了，而这只能出发前查。这一页是行前检查清单，不是套餐评测：先说清哪些事手机在出发前真的能验证、哪些必须落地才知道，再看是哪个开关在决定账单。菜单路径按 2026 年 12 月的 iPhone 与 Android 写；日费数字取美国三大运营商，机制部分各国通用。
 
-## 先说结论：出发前能做完的五件事
+## 先说结论：出发前能做完的六件事
 
+- **主号能漫游**：主号在目的地连得上网络、漫游功能是开着的，验证码才到得了，数据漫游仍然关着。见第零步。
 - **解锁**：iPhone 在设置 > 通用 > 关于本机 > 运营商锁定 看到「无 SIM 卡限制」才算解锁；Android 没有这一页，要问运营商或拿别家的卡试。
 - **装得上**：旅行 eSIM 应该在家用 Wi-Fi 装上（在大陆境内要出境后才装得上，见第二步），并在设置里多出一条线路。Android 能看到「添加 eSIM」不等于手机已解锁。
 - **线路摆对**：旅行 eSIM 是唯一允许用移动数据的线、也是唯一开着数据漫游的线；主号的数据漫游关掉。
 - **出发前测不了的**：移动数据、热点、走 eSIM 数据的 Wi-Fi Calling、银行验证码能不能到。覆盖本国的套餐一开机就开始计时。
 - **最值钱的那个开关**：主号关数据漫游。它拦住数据触发的日费，但拦不住语音和短信的漫游费。
+
+## 第零步：先确认主号在目的地能漫游、有信号
+
+这一步排在解锁和装卡前面。主号是留着收短信的那张，它到不了目的地的网络，后面的设置都没有意义：没有信号就没有验证码，而这件事在境外才发现，往往当场补不上——补开通要等客服，卡种不支持的话连客服也救不了。在家先把两件事做实：运营商在当地有漫游合作，号码的漫游功能是开着的。
+
+- **查覆盖和当地合作网络**：每家运营商的国际漫游页都会按目的地列出能用的当地网络，名单里没有这个国家、或者只支持个别网络，落地就是没信号。香港的 csl、SmarTone、3HK、中国移动香港和美国的 AT&T、Verizon、T-Mobile 都在自己官网列漫游目的地；预付费卡和虚拟运营商常常根本没有国际漫游。
+- **中国大陆三家要先开通**：中国移动的「国际/中国港澳台漫游」一个功能就含港澳台，开通本身 0 元，App、官网、10086 都能办（全国页的示例是发 GMKT 到 10086，各省指令可能不同）；中国联通要求后付费号码在出境前开通「国际漫游、港澳台漫游权限」，走网上营业厅、App、10010 或营业厅；中国电信要求后付费新天翼国际卡，并且可以只申请语音漫游、不开数据。开通的是运营商那边的功能，和手机上的「数据漫游」开关是两件事。
+- **漫游只用来收短信**：主号得留在网络上才收得到验证码，但手机上它的数据漫游要关掉，也不选它做数据线。境外接收普通短信通常免费——中国移动和中国电信的资费页都写明境外接收短信免费——发短信和接打电话照常计费，具体以你的运营商为准。
+- **别把这一步留到落地**：真到境外才发现没开通，可以拨运营商的服务热线：中国移动 +86 138 0010 0186（移动号码拨打免费）、中国联通 +86 186 1861 0010、中国电信 189 1891 0000；但能不能补开还看卡种和状态，所以能在家办就在家办。
 
 ## 第一步：确认手机已解锁、能装 eSIM
 
@@ -310,6 +336,7 @@ Wi-Fi Calling 让主号借 Wi-Fi 收发电话短信，iPhone 上还能借另一�
 - **菜单名会变**：iOS 按地区在「蜂窝网络」「移动数据」「移动服务」之间换；三星把「SIM 卡管理器」改成了「SIM 卡管理器」。按屏幕上的字找，不要死记这一页的写法。
 - **中国大陆的安装限制**：Apple 那条「境外配置文件在大陆境内装不了」是针对在大陆购买的 iPhone。打算在家装的话，先和服务商确认。
 - **Ubigi 1GB 的那次实测**：本站的行前实测用的是一张免费的 Ubigi 1GB 套餐（TAROM 乘客限定，条件见条目页）。它只验证了安装和线路出现，数据能不能用要落地才知道。
+- **漫游开通按省份和卡种不同**：中国移动各省的短信指令不同，中国联通预付费与后付费、中国电信老卡与新天翼国际卡的规则也不一样。上面写的是各家官方页面上的通用做法，出发前用自己的号码在运营商 App 里查一次状态最稳。
 
 ## 站内相关
 
@@ -337,6 +364,11 @@ Wi-Fi Calling 让主号借 Wi-Fi 收发电话短信，iPhone 上还能借另一�
 - [Ubigi：套餐什么时候激活](https://cellulardata.ubigi.com/help-center/faq/esim-data-plan/when-does-my-ubigi-data-plan-activate/)：SmartStart、6 个月过期，以及在覆盖区内购买立即起算。
 - [Ubigi：安装 eSIM 配置文件](https://cellulardata.ubigi.com/help-center/faq/faq-ubigi-ecommerce/installing-my-esim-profile-with-a-wi-fi-connection/)：安装要联网，Wi-Fi 或蜂窝数据都行，建议用稳定的 Wi-Fi。
 - [Ubigi：重装与报错](https://cellulardata.ubigi.com/help-center/faq/ubigi-esim-service/ubigi-esim-profile-re-installation-and-error-messages/)：同一配置文件最多重装 5 次，换机前要先在旧设备上删掉。
+- [中国移动：国际/中国港澳台漫游功能](https://www.10086.cn/roaming/yewu/ktgn/)：功能资费 0 元、免预存开通、短信指令与在线办理。
+- [中国移动：VoLTE 国际漫游](https://www.10086.cn/roaming/yewu/volte/hb/)：按目的地列出合作网络，并写明漫游出访接收短信免费。
+- [中国联通：国际及台港澳漫游业务办理](https://iservice.10010.com/load/business/international/roaming.html)：漫游权限状态与开通入口。
+- [中国电信：国际及港澳台漫游问答](https://m.gd.189.cn/manyou/m/faq.html)：后付费新天翼国际卡、可只申请语音漫游、境外服务热线。
+- [中国电信：国际及港澳台漫游资费说明](https://m.gd.189.cn/manyou/intro_pay.html)：境外接收短消息免费。
 
 ## 关于本文的链接
 
