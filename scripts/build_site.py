@@ -1209,11 +1209,14 @@ def cf_analytics_head() -> str:
 
 # 2026-12-09 Consent Mode v2 静态地区默认值（二审方案 B 节，站长批「全修」）。
 # Google 只对「看到欧洲同意消息的人」在 CMP 里 update 同意状态，EEA/英/瑞之外必须由站点自己
-# 下默认值（Google 原文）；所以这里是三层，按 IP 匹配 ISO 3166-2 码（写 "EU"/"EEA"/"UK" 会被
+# 下默认值（Google 原文）；所以这里是两层，按 IP 匹配 ISO 3166-2 码（写 "EU"/"EEA"/"UK" 会被
 # 静默忽略）。region 段必须排在全局段之前；同一信号在更具体的一段里出现过，就以那一段为准。
 #   ① 需事前同意的法域 → 四个信号全部 denied（欧洲的放行交给 Google 认证 CMP 的 update）
-#   ② 同意制 / 自动化决策法域 → 只关广告信号，统计照旧（这四国的广告收入可忽略，保持 denied 零成本）
-#   ③ 其余地区（美国、日本、港台韩、加澳…）→ 全部 granted，访客可在页脚「Cookie 设置」一键关
+#   ② 其余地区（美国、日本、港台韩、加澳、中国、新加坡、印度、巴西…）→ 全部 granted，
+#      访客可在页脚「Cookie 设置」一键关
+# 2026-12-13 站长拍板「cn也开」：原来单独一段给 CN/SG/IN/BR 只关广告的三层变成两层，这四国
+# 改走 ② 的全局 granted。依据：AdSense 强制事前同意的只有 EEA/英国/瑞士；这四国的广告收入本来
+# 可忽略，锁非个性化换不到合规收益。以后不要再把这段加回来（要加先问站长）。
 # 数组是「数据不是代码」：只增不减，季度复核一次；改这里必须同步 build 断言（见 _assert_consent_regions）。
 _CONSENT_DENIED_ALL = (
     # EU 27
@@ -1229,13 +1232,6 @@ _CONSENT_DENIED_ALL = (
     # 核完法条前先 denied；三国流量对收入的贡献可忽略，宁可少收不可漏判）
     "CA", "TR", "RU",
 )
-_CONSENT_ADS_DENIED = (
-    # 新加坡 PDPC：画像 / 个性化广告要明示同意，不认 opt-out；
-    # 巴西 ANPD cookie 指引：广告 cookie 原则同意；
-    # 中国 PIPL 自动化决策：不做个性化推荐即无第 24 条问题；
-    # 印度 DPDP 核心义务 2027-05-13 才生效，现在翻成 granted 是白白制造暴露。
-    "CN", "SG", "IN", "BR",
-)
 
 
 def _assert_consent_regions() -> None:
@@ -1245,7 +1241,6 @@ def _assert_consent_regions() -> None:
     数组只增不减——真要多加国家，改上面的常量并同步这里的数量。"""
     for name, codes, want in (
         ("_CONSENT_DENIED_ALL", _CONSENT_DENIED_ALL, 41),
-        ("_CONSENT_ADS_DENIED", _CONSENT_ADS_DENIED, 4),
     ):
         if len(set(codes)) != len(codes):
             raise SystemExit(f"{name} 有重复的 ISO 码：{sorted({c for c in codes if codes.count(c) > 1})}")
@@ -1261,7 +1256,6 @@ def _assert_consent_regions() -> None:
 
 def adsense_head() -> str:
     denied = ",".join(f'"{c}"' for c in _CONSENT_DENIED_ALL)
-    ads_denied = ",".join(f'"{c}"' for c in _CONSENT_ADS_DENIED)
     return (
         "<script>" + _NOGA_INLINE + _ADDEBUG_INLINE + _GAH_INLINE +
         "window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}"
@@ -1269,9 +1263,6 @@ def adsense_head() -> str:
         'gtag("consent","default",{ad_storage:"denied",ad_user_data:"denied",'
         'ad_personalization:"denied",analytics_storage:"denied",wait_for_update:500,'
         f'region:[{denied}]}});'
-        'gtag("consent","default",{ad_storage:"denied",ad_user_data:"denied",'
-        'ad_personalization:"denied",analytics_storage:"granted",wait_for_update:500,'
-        f'region:[{ads_denied}]}});'
         'gtag("consent","default",{ad_storage:"granted",ad_user_data:"granted",'
         'ad_personalization:"granted",analytics_storage:"granted",wait_for_update:500});</script>\n'
         "<script>if(!window.__dhNoGA){var s=document.createElement(\"script\");s.async=true;"

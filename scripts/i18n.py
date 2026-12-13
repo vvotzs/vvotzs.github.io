@@ -1331,7 +1331,7 @@ LEGAL_PAGES: dict[str, dict[str, dict]] = {
     "privacy": {
         "zh": {
             "title": "隐私政策 · 羊毛情报局",
-            "updated": "2026-12-09",
+            "updated": "2026-12-13",
             "desc": (
                 "羊毛情报局是纯静态站点，没有账号也没有后端数据库。本页说明本站使用的 Cookie 与本地存储、"
                 "Google Analytics 4 统计、Google AdSense 广告与同意方式、GDPR 与 CCPA/CPRA 权利，以及如何联系我们。"
@@ -1349,8 +1349,8 @@ LEGAL_PAGES: dict[str, dict[str, dict]] = {
                     "与 Google AdSense（广告，发布商 ID ca-pub-6092071115962598）。两者都由 Google 提供；AdSense 的 "
                     "loader 在每页 <head> 异步加载，页面会在它之前先按访客所在地区把 Consent Mode v2 的默认值定好："
                     "欧洲经济区、英国、瑞士以及加拿大、土耳其、俄罗斯默认全部 denied（ad_storage、ad_user_data、"
-                    "ad_personalization、analytics_storage）；中国、新加坡、印度、巴西默认只关广告信号，统计照旧；"
-                    "其他地区（美国、日本、香港、台湾、韩国、澳大利亚等）默认全部 granted。默认 denied 的地区，"
+                    "ad_personalization、analytics_storage）；其他地区（美国、日本、香港、台湾、韩国、澳大利亚等）"
+                    "默认全部 granted。默认 denied 的地区，"
                     "在你于页脚面板或 Google 的同意消息里允许之前，不会写入广告 Cookie，也不会投放个性化广告。",
                     "浏览器里还会用到四处本地存储，都属于必要项或只用于去重：一是标签页级别的 sessionStorage"
                     "（键名 ydj_last_sent），只记录投稿按钮 5 秒防重复的发送时间，关闭标签页即清除；二是本站域名下的 "
@@ -1400,8 +1400,8 @@ LEGAL_PAGES: dict[str, dict[str, dict]] = {
                 ("广告：Google AdSense", [
                     "本站已接入 Google AdSense（发布商 ID ca-pub-6092071115962598），由 Google 的 "
                     "pagead2.googlesyndication.com 脚本加载。页面启动时先按地区设定 Consent Mode v2 默认值："
-                    "欧洲经济区、英国、瑞士与加拿大、土耳其、俄罗斯默认拒绝广告，中国、新加坡、印度、巴西默认拒绝"
-                    "个性化广告，其余地区（美国、日本、香港、台湾、韩国、澳大利亚等）默认开启个性化广告。"
+                    "欧洲经济区、英国、瑞士与加拿大、土耳其、俄罗斯默认拒绝广告，其余地区（美国、日本、香港、"
+                    "台湾、韩国、澳大利亚等）默认开启个性化广告。"
                     "默认拒绝的地区，在你允许之前 Google 不使用广告 Cookie，也不按你的跨站浏览行为做个性化投放，"
                     "只会按页面内容请求非个性化广告；默认开启的地区，随时可以在页脚「Cookie 设置」一键关掉，"
                     "关掉后同样只投放非个性化广告。",
@@ -1463,6 +1463,8 @@ LEGAL_PAGES: dict[str, dict[str, dict]] = {
                     "2026-12-09 的本次更新改了两件事：广告与统计的默认同意方式改为按地区执行（欧洲经济区、英国、瑞士"
                     "以及加拿大、土耳其、俄罗斯默认关闭，中国、新加坡、印度、巴西只默认关闭个性化广告，其余地区默认开启），"
                     "并补上加州共享说明与日语外部送信告知。",
+                    "2026-12-13 的更新把中国、新加坡、印度、巴西改为默认全部开启（统计与个性化广告都默认开启，"
+                    "可随时在页脚「Cookie 设置」里关掉）；欧洲经济区、英国、瑞士与加拿大、土耳其、俄罗斯仍默认关闭。",
                 ]),
                 ("日本語：外部送信に関する告知（電気通信事業法 第27条の12）", [
                     "当サイト（bricksub.com／羊毛情報局・BrickSub）は、利用者のブラウザから、下記の外部事業者へ"
@@ -1489,7 +1491,7 @@ LEGAL_PAGES: dict[str, dict[str, dict]] = {
         },
         "en": {
             "title": "Privacy policy | BrickSub",
-            "updated": "2026-12-09",
+            "updated": "2026-12-13",
             "desc": (
                 "BrickSub is a static site with no accounts. It covers cookies and storage, Google "
                 "Analytics 4, Google AdSense, GDPR and CCPA rights, and consent choices."
@@ -1506,9 +1508,9 @@ LEGAL_PAGES: dict[str, dict[str, dict]] = {
                     "Analytics 4 (measurement ID G-6VNXQT4Z4Y) and Google AdSense (publisher ID "
                     "ca-pub-6092071115962598). Both come from Google. The AdSense loader is loaded asynchronously in "
                     "every page head, but before it runs the page sets the Consent Mode v2 defaults for where the "
-                    "visitor is: nothing granted in the EEA, UK, Switzerland, Canada, Turkey and Russia; ads (but not "
-                    "analytics) denied in China, Singapore, India and Brazil; everything granted in the rest of the "
-                    "world, including the United States, Japan, Hong Kong, Taiwan, Korea and Australia. Where ads are "
+                    "visitor is: nothing granted in the EEA, UK, Switzerland, Canada, Turkey and Russia; everything "
+                    "granted in the rest of the world, including the United States, Japan, Hong Kong, Taiwan, Korea "
+                    "and Australia. Where ads are "
                     "denied, no advertising cookies are set and no personalised ads are served until you allow them "
                     "in the consent panel or in Google's consent message.",
                     "Four local values are used too, all necessary or only for de-duplication: a tab-level "
@@ -1575,9 +1577,9 @@ LEGAL_PAGES: dict[str, dict[str, dict]] = {
                     "Google AdSense runs on the site (publisher ID ca-pub-6092071115962598), loaded from Google's "
                     "pagead2.googlesyndication.com script. Before that loader runs, pages set the Consent Mode v2 "
                     "defaults by region: ads denied in the EEA, UK, Switzerland, Canada, Turkey and Russia; "
-                    "personalised ads denied in China, Singapore, India and Brazil; personalised ads on by default in "
-                    "the rest of the world, including the United States, Japan, Hong Kong, Taiwan, Korea and "
-                    "Australia. Where ads are denied, Google sets no advertising cookies and does not personalise "
+                    "personalised ads on by default in the rest of the world, including the United States, Japan, "
+                    "Hong Kong, Taiwan, Korea and Australia. Where ads are denied, Google sets no advertising cookies "
+                    "and does not personalise "
                     "ads from browsing across sites until you allow them, and only non-personalised ads are "
                     "requested; where personalisation is on by default, switching Ads off in Cookie Settings leaves "
                     "only non-personalised ads at once.",
@@ -1662,6 +1664,9 @@ LEGAL_PAGES: dict[str, dict[str, dict]] = {
                     "Switzerland, Canada, Turkey and Russia; personalised ads only off in China, Singapore, India and "
                     "Brazil; on elsewhere) and added the California sharing description and the Japanese "
                     "external-transmission notice.",
+                    "The 13 December 2026 update switches the defaults to fully on in China, Singapore, India and "
+                    "Brazil (analytics and personalised ads both on by default, still switchable off in Cookie "
+                    "Settings); the EEA, UK, Switzerland, Canada, Turkey and Russia stay off by default.",
                 ]),
                 ("Contact", [
                     "Privacy questions, access or deletion requests: vvotzs@gmail.com.",
