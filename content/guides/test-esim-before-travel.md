@@ -133,6 +133,7 @@ body_en: |
   - [When can I use my eSIM?](https://www.airalo.com/help/getting-started-with-airalo/E8DFWD88SHUX/when-can-i-use-my-esim/EQOCBMXDPSB2): coverage-area connection, and the two validity triggers.
   - [How do I change my APN settings?](https://www.airalo.com/help/getting-started-with-airalo/E8DFWD88SHUX/how-do-i-change-my-apn-settings/O0V0KFU5QNJM): automatic APN, the globalapn fallback, and the iOS and Android paths.
   - [How to activate your Saily eSIM](https://support.saily.com/hc/en-us/articles/15751572038300-How-to-activate-your-Saily-eSIM-before-and-after-you-travel): the statement that the eSIM cannot be tested before arrival, the wbdata APN, and installing with the line switched off.
+  - [Saily: reinstalling your eSIM](https://support.saily.com/hc/en-us/articles/12822203571100-How-to-reinstall-your-Saily-eSIM-on-the-same-or-a-new-phone): installation can take up to four minutes, may finish in the background even if you see an error, and an active call blocks the installation.
   - [Saily: data plan management](https://support.saily.com/hc/en-us/articles/21484628749084-Saily-data-plan-management): the 180-day activation window and automatic activation.
   - [Using Dual SIM with an eSIM](https://support.apple.com/en-us/109317): one data line at a time, Allow Cellular Data Switching, the No Service resting state.
   - [Learn which type SIM your iPhone or iPad uses](https://support.apple.com/en-us/118569): eSIM-only markets, and the mainland and Hong Kong dual nano-SIM models.
@@ -258,6 +259,7 @@ Wi-Fi Calling 是行前少数能真正试出来的东西：在家打开它，飞
 - [When can I use my eSIM?](https://www.airalo.com/help/getting-started-with-airalo/E8DFWD88SHUX/when-can-i-use-my-esim/EQOCBMXDPSB2)：只在覆盖区内连网；有效期两种起算方式。
 - [How do I change my APN settings?](https://www.airalo.com/help/getting-started-with-airalo/E8DFWD88SHUX/how-do-i-change-my-apn-settings/O0V0KFU5QNJM)：新版自动配置、globalapn 兜底，以及 iOS 与 Android 的路径。
 - [How to activate your Saily eSIM](https://support.saily.com/hc/en-us/articles/15751572038300-How-to-activate-your-Saily-eSIM-before-and-after-you-travel)：落地前测不了、APN 用 wbdata、可以关着线路安装。
+- [Saily：重装 eSIM](https://support.saily.com/hc/en-us/articles/12822203571100-How-to-reinstall-your-Saily-eSIM-on-the-same-or-a-new-phone)：安装最长约 4 分钟、报错后可能在后台装完、通话中装不了。
 - [Saily：套餐管理](https://support.saily.com/hc/en-us/articles/21484628749084-Saily-data-plan-management)：180 天激活窗与自动激活。
 - [Using Dual SIM with an eSIM](https://support.apple.com/en-us/109317)：同一时间只有一条数据线、允许蜂窝数据切换、另一条线的「无服务」状态。
 - [Learn which type SIM your iPhone or iPad uses](https://support.apple.com/en-us/118569)：eSIM-only 的 12 个市场，以及国行与港版的双 nano-SIM 机型。
