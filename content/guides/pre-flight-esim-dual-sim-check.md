@@ -32,7 +32,7 @@ body_en: |
   This comes before the unlock and the install. The home line is the one kept for codes, and if it cannot reach a network in the destination, everything that follows is pointless: no signal means no SMS, and you find that out abroad, where the fix is a call to a carrier you cannot easily make without a working line — and a card that does not support roaming cannot be fixed even by them. Settle two things at home: the carrier has a roaming partner in that country, and roaming is activated for your number.
 
   - **Check coverage and the local partner network**: every carrier's roaming page lists the networks it uses by destination; if the country is missing, you land with no signal, and if only some networks are listed it depends on which one your phone picks. Hong Kong's csl, SmarTone, 3HK and China Mobile Hong Kong, and AT&T, Verizon and T-Mobile in the US, all list roaming destinations on their own sites; prepaid cards and MVNOs vary, so check their own coverage page.
-  - **Mainland China: activate roaming before you fly**: China Mobile's International/China-Hong Kong-Macau-Taiwan roaming is one feature that covers the SARs and costs nothing to add, by text, on its site, through 10086 or at a store (the national page's example is GMKT to 10086, while Beijing Mobile's own page uses KTGM, so keywords are not uniform); China Unicom requires the international roaming permission, and its page tells users who lack it to bring ID to a store before anything can be ordered; China Telecom's roaming FAQ says a postpaid New Tianyi International card can be activated in the roaming section or at a store, and that voice roaming can be taken without data, while prepaid cards follow their own rules. This is the carrier-side feature, not the Data Roaming switch on the phone.
+  - **Mainland China: activate roaming before you fly**: China Mobile's International/China-Hong Kong-Macau-Taiwan roaming is one feature that covers the SARs and costs nothing to add, by text, on its site, through 10086 or at a store (the national page's example is GMKT to 10086, while Beijing Mobile's own page uses KTGM, so keywords are not uniform); China Unicom requires the international roaming permission, and its page tells users who lack it to bring ID and a deposit to a store before anything can be ordered; China Telecom's roaming FAQ says a postpaid New Tianyi International card can be activated in the roaming section or at a store, and that voice roaming can be taken without data, while prepaid cards follow their own rules. This is the carrier-side feature, not the Data Roaming switch on the phone.
   - **Roaming for SMS only**: the home line has to stay registered to receive codes, but keep Data Roaming off on it and never choose it as the data line. Incoming plain texts are normally free — China Mobile's VoLTE roaming rate table lists incoming SMS as free and China Telecom's rate page says the same — while outgoing texts and calls are billed as usual; check your own carrier.
   - **Do not leave this to landing day**: if you only find out abroad, the hotlines still work from overseas — China Mobile +86 138 0010 0186 (free from a China Mobile number) and China Telecom +86 189 1891 0000 — but whether the number can be activated at all depends on the card and its status, so do it at home while you can.
 
@@ -188,7 +188,7 @@ body_en: |
   - [China Mobile: international and HK/Macau/Taiwan roaming](https://www.10086.cn/roaming/yewu/ktgn/): 0 yuan, activation without a deposit, the SMS keywords and the online route.
   - [China Mobile: VoLTE international roaming](https://www.10086.cn/roaming/yewu/volte/hb/): partner networks listed by destination, and incoming SMS shown as free in the VoLTE IMS SMS rate table.
   - [China Mobile Beijing: international service page](https://service.bj.10086.cn/bjyd/web/service/myzq/service.html): Beijing's keyword is KTGM against the national GMKT, and the overseas hotline +86 138 0010 0186 is free from a China Mobile number.
-  - [China Unicom: international and HK/Macau/Taiwan roaming](https://iservice.10010.com/load/business/international/roaming.html): without the roaming permission the page sends the user to a store with ID; orders go through once it is in place.
+  - [China Unicom: international and HK/Macau/Taiwan roaming](https://iservice.10010.com/load/business/international/roaming.html): without the roaming permission the page sends the user to a store with their ID and a deposit; orders go through once it is in place.
   - [China Telecom Guangdong: roaming FAQ](https://m.gd.189.cn/manyou/m/faq.html): the postpaid New Tianyi International card, voice-only roaming, and the overseas hotline +86 189 1891 0000 free to call while roaming.
   - [China Telecom Guangdong: roaming rates](https://m.gd.189.cn/manyou/intro_pay.html): receiving texts free while roaming; its notice board also carries a separate announcement on prepaid voice and SMS roaming.
 
@@ -212,7 +212,7 @@ body_en: |
 这一步排在解锁和装卡前面。主号是留着收短信的那张，它到不了目的地的网络，后面的设置都没有意义：没有信号就没有验证码，而这件事在境外才发现，往往当场补不上——补开通要等客服，卡种不支持的话连客服也救不了。在家先把两件事做实：运营商在当地有漫游合作，号码的漫游功能是开着的。
 
 - **查覆盖和当地合作网络**：每家运营商的国际漫游页都会按目的地列出能用的当地网络，名单里没有这个国家，落地就没有信号；只列了个别网络时，能不能连上还要看当地。香港的 csl、SmarTone、3HK、中国移动香港和美国的 AT&T、Verizon、T-Mobile 都在自己官网列漫游目的地；预付费卡和虚拟运营商的漫游能力各不相同，以它们自己的覆盖页为准。
-- **中国大陆三家要先开通**：中国移动的「国际/中国港澳台漫游」一个功能就含港澳台，功能本身 0 元，短信、官网、10086 和营业厅都能办（全国页的示例是发 GMKT 到 10086，北京移动自己的页面用的是 KTGM，各省指令并不统一）；中国联通要先开通「国际漫游权限」，没开通时它的办理页提示带有效身份证去营业厅，开通后才能办漫游业务；中国电信的漫游问答写的是后付费新天翼国际卡能在漫游专区或营业厅开通，而且可以只申请语音漫游、不开数据，预付费卡另有一套规定。开通的是运营商那边的功能，与手机上的「数据漫游」开关不是一回事。
+- **中国大陆三家要先开通**：中国移动的「国际/中国港澳台漫游」一个功能就含港澳台，功能本身 0 元，短信、官网、10086 和营业厅都能办（全国页的示例是发 GMKT 到 10086，北京移动自己的页面用的是 KTGM，各省指令并不统一）；中国联通要先开通「国际漫游权限」，没开通时它的办理页提示带有效身份证及押金去营业厅，开通后才能办漫游业务；中国电信的漫游问答写的是后付费新天翼国际卡能在漫游专区或营业厅开通，而且可以只申请语音漫游、不开数据，预付费卡另有一套规定。开通的是运营商那边的功能，与手机上的「数据漫游」开关不是一回事。
 - **漫游只用来收短信**：主号得留在网络上才收得到验证码，但手机上它的数据漫游要关掉，也不选它做数据线。境外接收普通短信通常免费——中国移动 VoLTE 国际漫游资费表的「收短信」一栏是免费，中国电信的资费页也写明接收短消息免费——发短信和接打电话照常计费，具体以你的运营商为准。
 - **别把这一步留到落地**：真到境外才发现没开通，还能拨服务热线补办——中国移动 +86 138 0010 0186（移动号码拨打免费）、中国电信 +86 189 1891 0000；但能不能补开还看卡种和状态，所以能在家办就在家办。
 
@@ -368,7 +368,7 @@ Wi-Fi Calling 让主号借 Wi-Fi 收发电话短信，iPhone 上还能借另一�
 - [中国移动：国际/中国港澳台漫游功能](https://www.10086.cn/roaming/yewu/ktgn/)：功能资费 0 元、免预存开通，以及短信指令与在线办理。
 - [中国移动：VoLTE 国际漫游](https://www.10086.cn/roaming/yewu/volte/hb/)：按目的地列出合作网络；VoLTE IMS 短信资费表里「收短信」一栏为免费。
 - [中国移动北京：国际/港澳台业务客户服务页](https://service.bj.10086.cn/bjyd/web/service/myzq/service.html)：北京用 KTGM 开通长期漫游（全国页是 GMKT），出境后拨 +86 138 0010 0186 国际服务热线，移动客户免费。
-- [中国联通：国际及台港澳漫游业务办理](https://iservice.10010.com/load/business/international/roaming.html)：未开通国际漫游权限时提示带有效身份证去营业厅，开通后才能办理。
+- [中国联通：国际及台港澳漫游业务办理](https://iservice.10010.com/load/business/international/roaming.html)：未开通国际漫游权限时提示带有效身份证及押金去营业厅，开通后才能办理。
 - [中国电信广东：国际及港澳台漫游问答](https://m.gd.189.cn/manyou/m/faq.html)：后付费新天翼国际卡可在漫游专区或营业厅开通、可只申请语音漫游，境外服务热线 +86 189 1891 0000 拨打接听免费。
 - [中国电信广东：国际及港澳台漫游资费说明](https://m.gd.189.cn/manyou/intro_pay.html)：境外接收短消息免费；公告栏另列预付费国际/港台语音、短信漫游的开通公告。
 
