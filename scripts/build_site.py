@@ -763,6 +763,9 @@ EN_HOME_BOARD_EXCLUDE: tuple[str, ...] = (
     "gate-us-35-usdt-new-user",
     "coinbase-new-user-bonus",
     "binance-lite-vouchers",
+    "bybit-referral-tasks",
+    "okx-new-user-bonus",
+    "ethena-pay-virtual-visa-4pct",
 )
 
 # 成本门槛的英文代号：页面 data-cost、筛选按钮与搜索索引都用它（中英页一致，英文页不出中文）
