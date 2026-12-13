@@ -36,7 +36,7 @@ body_en: |
   - **iPhone, the lock**: Settings > General > About > Carrier Lock must read No SIM restrictions. A locked phone refuses another carrier's profile even when the EID is there.
   - **Android has no lock screen**: Seeing Add eSIM proves nothing, because locked phones show it too. Ask the carrier, check its own app, or insert another carrier's SIM and see whether it registers.
   - **The regional build decides it**: iPhone 17 and 18 models bought in the US, US Virgin Islands, Canada, Mexico, Japan, Guam and six Gulf states have no SIM tray, and in mainland China only the iPhone 18 Pro, 18 Pro Max, Duo, 17e and Air support eSIM. The model name is not the answer; the market is.
-  - **How many lines fit**: iPhone 13 and later run two eSIMs at once, with or without a tray, so a home eSIM plus a travel eSIM is fine; most Android phones pair one card with one eSIM. A mainland-China iPhone holds at most two eSIMs, and a deleted mainland eSIM can only be restored at a carrier store.
+  - **How many lines fit**: iPhone 13 and later run two eSIMs at once, with or without a tray, so a home eSIM plus a travel eSIM is fine. A mainland-China iPhone holds at most two eSIMs, and a deleted mainland eSIM can only be restored at a carrier store.
   - **No tray means no plan B**: iPhone Air, Duo and US iPhone 14 and later have no SIM slot, so if the profile will not install there is no physical-card rescue at the airport.
 
   ## Step 2: install the travel eSIM and recognise a finished install
