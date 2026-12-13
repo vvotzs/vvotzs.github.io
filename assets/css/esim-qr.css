@@ -102,7 +102,7 @@
   grid-template-columns: repeat(2, minmax(0, 1fr));
   border: 1px solid var(--line, #EFE4D8);
   border-radius: 20px;
-  background: var(--paper, #FFFDFB);
+  background: var(--card, #FFFDFB);
   overflow: hidden;
 }
 .esimqr-fcard.is-pill{ grid-template-columns: minmax(0, 1fr); border-radius: 999px; padding: 2px 4px; }
@@ -140,7 +140,7 @@
   border: 0;
   background: transparent;
   color: var(--ink, #29231F);
-  font-family: var(--mono, ui-monospace, Menlo, Consolas, monospace);
+  font-family: var(--mono, ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace);
   font-size: 16px;      /* 16px：iOS 聚焦时不自动放大 */
   line-height: 1.35;
   -webkit-appearance: none;
@@ -165,9 +165,9 @@
   padding: 8px 10px;
   border: 1px solid var(--line-2, #E3D4C4);
   border-radius: 9px;
-  background: var(--paper, #FFFDFB);
+  background: var(--card, #FFFDFB);
   color: var(--ink, #29231F);
-  font-family: var(--mono, ui-monospace, Menlo, Consolas, monospace);
+  font-family: var(--mono, ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace);
   font-size: 13px;
   -webkit-appearance: none;
   appearance: none;
@@ -211,7 +211,7 @@
 }
 .esimqr-btn:hover{ filter: brightness(1.06); }
 .esimqr-btn.ghost{
-  background: var(--paper, #FFFDFB);
+  background: var(--card, #FFFDFB);
   border-color: var(--line-2, #E3D4C4);
   color: var(--ink-2, #6E6259);
 }
@@ -273,7 +273,7 @@
   align-items: center;
 }
 .esimqr-row-n{
-  font-family: var(--mono, ui-monospace, Menlo, Consolas, monospace);
+  font-family: var(--mono, ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace);
   font-size: 10.5px;
   font-weight: 700;
   color: var(--accent-text, #9A4A10);
@@ -299,7 +299,7 @@
   height: 34px;
   border: 1px solid var(--line-2, #E3D4C4);
   border-radius: 9px;
-  background: var(--paper, #FFFDFB);
+  background: var(--card, #FFFDFB);
   color: var(--ink-3, #706255);
   font-size: 16px;
   line-height: 1;
@@ -370,14 +370,14 @@
   padding: 7px 10px;
   border: 1px solid var(--line, #EFE4D8);
   border-radius: 10px;
-  background: var(--paper, #FFFDFB);
+  background: var(--card, #FFFDFB);
 }
 .esimqr-hist-t{
   flex: 1 1 auto;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  font-family: var(--mono, ui-monospace, Menlo, Consolas, monospace);
+  font-family: var(--mono, ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace);
   font-size: 12px;
   color: var(--ink-2, #6E6259);
 }
@@ -401,7 +401,7 @@
   overflow: auto;
   padding: 14px;
   border-radius: 20px;
-  background: var(--paper, #FFFDFB);
+  background: var(--card, #FFFDFB);
   box-shadow: var(--shadow-2, 0 2px 4px rgba(28,25,23,.05), 0 14px 34px -18px rgba(28,25,23,.18));
 }
 .esimqr-big-in canvas{
@@ -749,7 +749,7 @@ body.esimqr-lock{ overflow: hidden; }
   border: 0;
   background: transparent;
   color: var(--eq2-ink);
-  font-family: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+  font-family: var(--mono, ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace);
   /* 16px：iOS 聚焦不放大页面（原型 P2-6） */
   font-size: 16px;
   line-height: 1.6;
@@ -1035,7 +1035,7 @@ body.esimqr-lock{ overflow: hidden; }
 .eq2-kv dt{ color: var(--eq2-mute); }
 .eq2-kv dd{ margin: 0; display: contents; }
 .eq2-kv code{
-  font-family: ui-monospace, Menlo, Consolas, monospace;
+  font-family: var(--mono, ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace);
   font-size: 12px;
   color: var(--eq2-ink);
   word-break: break-all;
@@ -1095,7 +1095,7 @@ body.esimqr-lock{ overflow: hidden; }
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  font-family: ui-monospace, Menlo, Consolas, monospace;
+  font-family: var(--mono, ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace);
   font-size: 12px;
   color: #6E6259;
 }

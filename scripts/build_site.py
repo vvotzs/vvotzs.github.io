@@ -1788,6 +1788,16 @@ def end_day(deal: dict, today=None) -> tuple[str, str]:
     return zh, en
 
 
+def iso_day(deal: dict) -> str:
+    """截止日的 ISO 写法 YYYY-MM-DD（2026-12-13 站长批「统一」：绝对日期全站一种写法）。
+
+    只给「绝对截止日」用（分类卡 >30 天的截止、归档卡的「X结束」）；「剩 N 天 / 今天截止 /
+    长期有效」这类语义标签不动，详情页的年份+M/D 堆叠块也不动。
+    """
+    end = parse_date(deal.get("end", ""))
+    return end.isoformat() if end else ""
+
+
 def deadline_html(deal: dict, today) -> str:
     """首页卡片第 3 行的截止信息。
 
@@ -1845,7 +1855,8 @@ def short_deadline(deal: dict, today) -> tuple[str, str]:
         return U["ends_tomorrow"]
     if left <= 30:
         return (f"剩{left}天", f"{left}d left")
-    return end_day(deal, today)
+    iso = iso_day(deal)
+    return (iso, iso)
 
 
 # ---------------------------------------------------------------- 价值展示
@@ -4139,7 +4150,7 @@ def render_deal_page(deal: dict, en: dict, lang: str, today, en_map: dict, relat
       </span>
     </a>
     <div class="dp-top">
-      {dp_guides_pill()}
+      {top_tg_html()}{dp_guides_pill()}
     </div>
   </div>
 </header>
@@ -4907,7 +4918,7 @@ LINKS_CSS = """<style>
 .fl-logo{flex:0 0 auto;width:240px;height:auto;margin-left:auto;transform:rotate(-3deg);filter:drop-shadow(0 6px 14px rgba(154,74,16,.14))}
 .fl-h2{font-size:13px;font-weight:700;color:var(--ink-3);margin:0 0 12px;letter-spacing:.02em}
 .fl-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:36px}
-.fl-card{display:flex;align-items:center;gap:12px;padding:14px;border-radius:var(--r-md);background:var(--paper);box-shadow:var(--shadow-1);color:inherit;text-decoration:none;transition:transform .15s,box-shadow .15s;min-width:0}
+.fl-card{display:flex;align-items:center;gap:12px;padding:14px;border-radius:var(--r-md);background:var(--card);box-shadow:var(--shadow-1);color:inherit;text-decoration:none;transition:transform .15s,box-shadow .15s;min-width:0}
 .fl-card:hover{transform:translateY(-2px);box-shadow:var(--shadow-2)}
 .fl-ic{flex:0 0 40px;width:40px;height:40px;border-radius:12px;overflow:hidden;display:grid;place-items:center;background:var(--accent-soft);font-weight:700;font-size:17px;color:var(--accent-text)}
 .fl-ic img{width:40px;height:40px;object-fit:cover;display:block}
@@ -4936,7 +4947,7 @@ LINKS_CSS = """<style>
 .fl-form[hidden]{display:none}
 .fl-f{display:grid;gap:4px}
 .fl-f label{font-size:12.5px;font-weight:600;color:var(--ink-3)}
-.fl-f input,.fl-f textarea{width:100%;box-sizing:border-box;padding:9px 11px;border-radius:10px;border:1.5px solid var(--line-2);background:var(--paper);font:400 14px/1.5 var(--font);color:var(--ink)}
+.fl-f input,.fl-f textarea{width:100%;box-sizing:border-box;padding:9px 11px;border-radius:10px;border:1.5px solid var(--line-2);background:var(--card);font:400 14px/1.5 var(--font);color:var(--ink)}
 .fl-f input:focus,.fl-f textarea:focus{outline:none;border-color:var(--accent-strong)}
 .fl-f textarea{resize:vertical;min-height:60px}
 .fl-hint{font-size:11.5px;color:var(--ink-4);line-height:1.5}
@@ -5794,17 +5805,21 @@ def titled(body_full: str, is_en: bool, cap: float | None = None, yield_suffix: 
     return short_title(body_full, is_en, cap)
 
 
-def list_title(full: str, is_en: bool, prefix: str = "") -> str:
+def list_title(full: str, is_en: bool, prefix: str = "", add_suffix: bool = False) -> str:
     """分类页 / 指南汇总（含分页）/ 归档页的 <title>：与详情页同一套 _TITLE_MAX 收口（2026-12-05 审计）。
 
     文案里自带「 · 站名」后缀的走 titled()（放不下就去后缀、正文按词收短）；不带后缀的只收短正文。
     分页前缀（「第 2 页 · 」/「Page 2 · 」）先占宽度，保证各页标题互不重复。
+    add_suffix：文案本身不带站名后缀时也补上（2026-12-13 站长批「统一」：归档页中英两版
+    一直没后缀，是 list_title 只在文案自带后缀时才补的漏；实测补上后 zh 33.0 ≤ 34、en 56 ≤ 60）。
     """
     full = re.sub(r"\s+", " ", str(full or "")).strip()
     cap = _TITLE_MAX["en" if is_en else "zh"] - _title_width(prefix, is_en)
     suffix = _suffix(is_en)
     if full.endswith(suffix):
         return prefix + titled(full[: -len(suffix)].rstrip(), is_en, cap)
+    if add_suffix:
+        return prefix + titled(full, is_en, cap)
     return prefix + short_title(full, is_en, cap)
 
 
@@ -6039,7 +6054,7 @@ def cat_row(deal: dict, en: dict, lang: str, today, ended_label: bool = False) -
     dl = short_deadline(deal, today)[1 if is_en else 0]
     end = parse_date(deal.get("end", ""))
     if ended_label and end:
-        dl = ("Ended " + end_day(deal, today)[1]) if is_en else (end_day(deal, today)[0] + "结束")
+        dl = ("Ended " + iso_day(deal)) if is_en else (iso_day(deal) + " 结束")
     hot = " hot" if end and 0 <= (end - today).days <= EXPIRING_DAYS else ""
     aff, _ = deal_affiliate(deal)
     # 推广标识（2026-12-08 接回渲染）：费用胶囊旁的小标，样式见 .aff-tag（「卡片第二行」那一处）
@@ -8202,13 +8217,21 @@ def top_tg_html() -> str:
 
 
 def top_home_html(lang: str) -> str:
-    """指南合集页右组最后一枚：回首页圆钮（房子图标），占其它页「指南」胶囊的位置。"""
+    """指南合集页右组最后一枚：回首页。
+
+    2026-12-13 站长终口径（「房子改成指南的那种按钮」「房子图标加首页」「和指南图标一样」）：
+    从 34px 圆钮改成与「指南」胶囊**逐像素同款**的胶囊（同 .top-guides 类、同配色 /
+    字号 / 内边距，图标居左 + 文字居右），只换内容：房子图标 + 「首页 / Home」。
+    功能仍是回首页，位置不变。
+    """
     href = "/en/" if lang == "en" else "/"
+    label = "Home" if lang == "en" else "首页"
     return (
-        f'<a class="top-home" href="{href}" {al("回首页", "Back to home")} {tt("回首页", "Back to home")}>'
-        '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" '
-        'stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'
-        '<path d="M3.5 10.6 12 3.8l8.5 6.8"/><path d="M5.8 9v10.7h12.4V9"/><path d="M10 19.7v-5.4h4v5.4"/></svg></a>'
+        f'<a class="top-guides" href="{href}" {al("回首页", "Back to home")} {tt("回首页", "Back to home")}>'
+        '<svg class="top-guides-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" '
+        'stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'
+        '<path d="M3.5 10.6 12 3.8l8.5 6.8"/><path d="M5.8 9v10.7h12.4V9"/><path d="M10 19.7v-5.4h4v5.4"/></svg>'
+        f'<span class="top-guides-t">{e(label)}</span><span class="top-guides-s">{e(label)}</span></a>'
     )
 
 
@@ -10851,7 +10874,7 @@ def render_archive_page(archived: list[dict], en_map: dict, today, lang: str,
     is_en = lang == "en"
     pick = 1 if is_en else 0
     n = len(archived)
-    seo_title = list_title(U["archive_title"][pick], is_en)
+    seo_title = list_title(U["archive_title"][pick], is_en, add_suffix=True)
     h1 = U["archive_h1"][pick]
     lead = U["archive_lead"][pick].format(n=n)
     desc = fit_description(U["archive_desc"][pick])
@@ -11005,7 +11028,7 @@ def render_archive_page(archived: list[dict], en_map: dict, today, lang: str,
       </span>
     </a>
     <div class="dp-top">
-      {dp_guides_pill()}
+      {top_tg_html()}{dp_guides_pill()}
     </div>
   </div>
 </header>
