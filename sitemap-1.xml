@@ -236,6 +236,24 @@
     <priority>0.4</priority>
   </url>
   <url>
+    <loc>https://bricksub.com/guides/epic-activate-code/</loc>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://bricksub.com/guides/epic-activate-code/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/guides/epic-activate-code/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/en/guides/epic-activate-code/"/>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bricksub.com/en/guides/epic-activate-code/</loc>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://bricksub.com/guides/epic-activate-code/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/guides/epic-activate-code/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/en/guides/epic-activate-code/"/>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://bricksub.com/guides/google-fi-free-trial-cancel/</loc>
     <xhtml:link rel="alternate" hreflang="zh" href="https://bricksub.com/guides/google-fi-free-trial-cancel/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/guides/google-fi-free-trial-cancel/"/>
@@ -4030,24 +4048,6 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/xiaomi-india-google-ai-pro-3m/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/en/d/xiaomi-india-google-ai-pro-3m/"/>
     <lastmod>2026-11-19</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://bricksub.com/d/asus-google-ai-pro-3m/</loc>
-    <xhtml:link rel="alternate" hreflang="zh" href="https://bricksub.com/d/asus-google-ai-pro-3m/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/asus-google-ai-pro-3m/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/en/d/asus-google-ai-pro-3m/"/>
-    <lastmod>2026-11-29</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://bricksub.com/en/d/asus-google-ai-pro-3m/</loc>
-    <xhtml:link rel="alternate" hreflang="zh" href="https://bricksub.com/d/asus-google-ai-pro-3m/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/asus-google-ai-pro-3m/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/en/d/asus-google-ai-pro-3m/"/>
-    <lastmod>2026-11-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
