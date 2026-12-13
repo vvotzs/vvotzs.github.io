@@ -5,6 +5,7 @@ description: "每周Epic喜加一与Steam限时免费领取游戏清单，含领
 category: software
 date: 2026-12-11T00:40
 verified: 2026-12-11
+modified: 2026-12-13
 draft: false
 lang: both
 deals:
