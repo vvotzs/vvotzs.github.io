@@ -5422,13 +5422,25 @@ mark.gf-hit{ background: var(--accent-line); color: inherit; border-radius: 8px;
 mark.gf-hit.is-cur{ background: #F9B97F; box-shadow: 0 0 0 2px var(--terra-deep); }
 body.gf-on{ scroll-padding-top: calc(var(--topbar) + 60px); }
 
-/* 指南合集分类筛选：桌面一行放下全部分类、不换行；手机固定两行（前 4 后 3，.gi-f-br 是换行点），不留孤行 */
+/* 指南合集分类筛选：桌面一行放下全部分类、不换行；手机同样一条单行，放不下就横向滑动
+   （2026-12-13 用户：「移动端显示不下就改成一条可滑动的」——原来手机固定两行、前多后少，
+   靠 .gi-f-br 这个换行点折行，现在两端都不显示它，只在无 JS / 打印等老路径上留着不碍事）。
+   滚动条按站内横向条的习惯藏掉（.chips / .cat-jump 同一套），按钮不缩、文字不折。 */
 .gd-ix .gi-f-br{ display: none; }
 @media (min-width: 769px){
   .gd-ix .gi-filter{ flex-wrap: nowrap; }
 }
 @media (max-width: 768px){
-  .gd-ix .gi-f-br{ display: block; flex: 0 0 100%; height: 0; }
+  .gd-ix .gi-filter{
+    flex-wrap: nowrap; overflow-x: auto; overflow-y: hidden;
+    scrollbar-width: none; -ms-overflow-style: none; -webkit-overflow-scrolling: touch;
+    /* 上下各留 1 / 2px（与 .chips 同档）：文字下划线不落在滚动容器的裁切边上 */
+    padding: 1px 0 2px; margin-top: 5px;
+  }
+  .gd-ix .gi-filter::-webkit-scrollbar{ display: none; }
+  .gd-ix .gi-f{ flex: 0 0 auto; white-space: nowrap; }
+  /* 滚动容器会裁掉盒外的绘制：焦点环改成往内画 2px，四边都不被切（只有键盘聚焦时可见，平时零变化） */
+  .gd-ix .gi-f:focus-visible{ outline-offset: -2px; }
 }
 
 /* 「指南 / Guides」胶囊双端一致（2026-12-05 站长）：桌面也只显示短词「指南」，手机也带折页图标；
