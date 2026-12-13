@@ -16,9 +16,7 @@ title_en: "Pre-flight eSIM Check: How to Test Dual-SIM & Keep Your Home Number A
 description_en: "Three checks work before you fly: phone unlocked, travel eSIM installed, both lines set right. Data, hotspot and bank codes are only tested on landing."
 read_note_en: "Apple support 109317 (Dual SIM with an eSIM) and 123879 (eSIM in China mainland), AT&T's Wi-Fi Calling page and International Day Pass terms, Verizon's TravelPass and Wi-Fi Calling FAQs, and the Saily, Airalo and Ubigi help centres, read 13 Dec 2026; where official pages disagree (Cellular Data Switching) the text says so."
 body_en: |
-  The fear is not running out of data abroad. It is landing, finding a queue at passport control, and realising your bank's code goes to a number that no longer works, while your home carrier quietly charges a daily roaming fee. Most of that can be settled on the ground at home, in about ten minutes, with one free eSIM install.
-
-  This page is a pre-flight checklist, not a review. It covers what a phone really lets you verify before you fly, what only works after landing, and which of the switches actually decide the bill. Menu paths are for iPhone and Android as of December 2026; the fee figures are the three large US carriers, with the mechanics that apply elsewhere.
+  The fear is not running out of data abroad. It is landing, finding a queue at passport control, and realising your bank's code goes to a number that no longer works, while your home carrier quietly charges a daily roaming fee. This page is a pre-flight checklist, not a review: what a phone really lets you verify before you fly, what only works after landing, and which of the switches actually decide the bill. Menu paths are for iPhone and Android as of December 2026; the fee figures are the three large US carriers, with the mechanics that apply elsewhere.
 
   ## The short answer: five checks that work before you fly
 
@@ -181,9 +179,7 @@ body_en: |
 
   The provider names above link to their own official sites. As of 13 December 2026 BrickSub has no affiliate or referral agreement with Ubigi, Airalo or Saily, so no link in this guide earns us a commission; the descriptions are written from the public help pages and terms listed under Sources.
 ---
-主号能不能收到银行验证码、旅行卡会不会悄悄开机就扣日费，这两件事在出发前十分钟里就能查清楚大半：装一张免费的旅行 eSIM，把两条线路的开关摆对，剩下的等落地再测。
-
-这一页是行前检查清单，不是套餐评测。先说清哪些事手机在出发前真的能验证、哪些必须落地才知道，再看是哪个开关在决定账单。菜单路径按 2026 年 12 月的 iPhone 与 Android 写；日费数字取美国三大运营商，机制部分各国通用。
+主号能不能收到银行验证码、旅行卡会不会悄悄开机就扣日费，这两件事在出发前十分钟里就能查清楚大半。这一页是行前检查清单，不是套餐评测：先说清哪些事手机在出发前真的能验证、哪些必须落地才知道，再看是哪个开关在决定账单。菜单路径按 2026 年 12 月的 iPhone 与 Android 写；日费数字取美国三大运营商，机制部分各国通用。
 
 ## 先说结论：出发前能做完的五件事
 
