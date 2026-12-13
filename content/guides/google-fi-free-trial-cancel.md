@@ -14,7 +14,7 @@ related_guides:
   - esim-compatible-phones-devices-list
 title_en: "Google Fi Free Trial: How to Cancel & Fix Issues"
 description_en: "Tested: the trial opens, cancels, and won't activate abroad. Google's pages conflict on 2GB vs 10GB and cancelling. Eight steps, test kept apart."
-read_note_en: "Google Fi's trial landing page, the five trial help articles (learn, eligibility, setup, cancel, upgrade), the plans page, international rates, cancel service, number transfer, use outside the US, mobile-data troubleshooting, activation error codes, the referral page and terms, and the Fi Terms of Service, all read on 13 Dec 2026; where Google's pages contradict each other (2GB vs 10GB, card vs no card, cancel and keep the days vs stop at once) the text says so. The owner ran the trial, cancelled it, and failed to activate from abroad."
+read_note_en: "Google Fi's trial landing page, the five trial help articles (learn, eligibility, setup, cancel, upgrade), the plans page, international rates, cancel service, number transfer, use outside the US, mobile-data troubleshooting, activation error codes, the referral page and terms, and the Fi Terms of Service, all read on 13 Dec 2026; where Google's pages contradict each other (2GB vs 10GB, card vs no card, cancel and keep the days vs stop at once) the text says so. The editor ran the trial, cancelled it, and failed to activate from abroad."
 body_en: |
   Google Fi's free trial lasts seven days, not thirty; the thirty days people remember belong to the referral credit. The bigger trap is that Google's own trial page and help centre describe different rules for the data cap, the credit card and what cancelling does. This guide follows the order you hit them: before signup, when activation fails, when data will not work, cancelling, keeping a number, going abroad and referral codes.
 
@@ -39,7 +39,7 @@ body_en: |
   The "30 days" in search results is not a trial length either. Thirty days is the referral condition: the invited person keeps service for 30 consecutive days and pays a first bill in full before either side gets $60.
 
   > [!NOTE]
-  > **Tested here**: The owner opened the 7-day trial himself; eSIM activation, mobile data and hotspot all worked.
+  > **Tested here**: The editor opened the 7-day trial himself; eSIM activation, mobile data and hotspot all worked.
 
 
   ## Step 2: can you activate Google Fi abroad?
@@ -53,7 +53,7 @@ body_en: |
   The same rates page adds: "If the majority of your usage occurs outside of the United States over a consecutive 90-day period, we will suspend your international data." That is the policy itself: most usage abroad over a consecutive 90 days. The help article describes how it is enforced: a warning at typically 50 days, then a suspension 30 days after that email. Fifty days already falls inside the 90-day window; this is one rule, not two.
 
   > [!NOTE]
-  > **Tested here**: The owner tried to activate from Singapore and mainland China and could not; this matches both official passages above.
+  > **Tested here**: The editor tried to activate from Singapore and mainland China and could not; this matches both official passages above.
 
 
   ## Step 3: eligibility and the device decide whether you see "Try Google Fi"
@@ -62,7 +62,7 @@ body_en: |
 
   - **The person**: A new Fi user who has never taken the trial, a US resident, 18 or older (trial eligibility article).
   - **Address and where you use it**: The Fi Terms of Service say the service is offered only to US residents and requires activation in the US and primary use in the US (territories excluded); you register a physical address and P.O. boxes are refused.
-  - **The phone**: Unlocked and Fi-compatible; the help article lists Android devices such as Pixel, Samsung and OnePlus, with a physical SIM or an eSIM; eSIM activation needs Android 11 or later. On iPhone, Settings, General, About, Carrier Lock must read "No SIM restrictions".
+  - **The phone**: Unlocked and Fi-compatible; the help article lists Android devices such as Pixel, Samsung and OnePlus, with a physical SIM or an eSIM; eSIM activation needs Android 11 or later. If you try on an iPhone, Settings, General, About, Carrier Lock must read "No SIM restrictions".
   - **Account and payment**: An active Google account; the landing page asks for a credit card. Google does not publish which countries' cards it accepts, so the checkout screen is the test.
   - **How often**: One trial per person and one per phone; anyone who was a Fi customer or took the trial in the past 18 months is out.
 
@@ -95,7 +95,7 @@ body_en: |
   This is where people lose money, because Google describes the same action, cancelling, in two ways that cannot both be true.
 
   > [!NOTE]
-  > **Tested here**: The owner cancelled the trial successfully. What happened to the remaining days and the trial number is still described from Google's pages, not from that single test.
+  > **Tested here**: The editor cancelled the trial successfully. What happened to the remaining days and the trial number is still described from Google's pages, not from that single test.
 
   - **The landing page**: Cancel at any point during the trial and you still get free service for the full 7 days; it also says you can opt out of automatic renewal or cancel any time in the Fi app and still use the trial until it ends.
   - **The help article**: The only documented path is Fi app, Account, Trial details, End trial, confirm. Its words are "When you cancel the Google Fi trial, the service stops immediately", unused days and data are forfeited, and the trial number is released.
@@ -114,7 +114,7 @@ body_en: |
   Keep three numbers apart: the number you already have, the new trial number, and a number you might later bring to Fi.
 
   > [!NOTE]
-  > **Not tested**: Keeping or porting a number was not part of the owner's test; this section follows Google's help pages.
+  > **Not tested**: Keeping or porting a number was not part of the editor's test; this section follows Google's help pages.
 
   - **Your own number stays put**: Your current carrier keeps working during the trial and your number stays with it. Fi gives you a second number, and the phone lets you choose which line handles calls, texts and data. If you later upgrade to a paid plan, Fi supports bringing that current number over.
   - **Keeping the trial number**: The only official route is upgrading to a paid plan, which "allows you to keep the trial phone number". End trial or expiry releases it, and Google publishes no path for porting a trial number to another carrier (not documented), so do not plan on trying it and taking it with you.
@@ -150,7 +150,7 @@ body_en: |
   ## Caveats and open questions
 
   - **Three official disagreements (read 13 Dec 2026)**: The cap is 2GB on three pages and 10GB on another; the landing page's card-and-renewal version and the help centre's no-card version that ends on its own are one fork; and cancelling is described both as keeping the 7 days and as stopping at once. Check Trial details before you enter a card and screenshot it.
-  - **What was tested**: The owner opened the 7-day trial (activation, data, hotspot), cancelled it, and failed to activate from abroad; those three are first-hand. Keeping or porting a number and every other step are written from Google's help pages and terms, not re-tested.
+  - **What was tested**: The editor opened the 7-day trial (activation, data, hotspot), cancelled it, and failed to activate from abroad; those three are first-hand. Keeping or porting a number and every other step are written from Google's help pages and terms, not re-tested.
   - **Taxes and the real total**: $50 is the monthly fee; Google says taxes and government charges usually add 10 to 20 percent, depending on the billing address.
   - **iPhone**: The eligibility article puts only Android in the trial conditions, while the landing page says "an unlocked, eSIM compatible phone". Whether an iPhone can start the trial is not documented; the in-app eligibility check decides.
   - **Menu names move**: "Account", "Trial details" and "Manage plan" are worded differently across app versions; follow the words on your screen.
