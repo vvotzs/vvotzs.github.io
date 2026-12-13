@@ -332,7 +332,7 @@ button{ font-family: inherit; }
   padding: 3px 9px;
   border-radius: 999px;
   border: 1px solid transparent;
-  font-size: 11px;
+  font-size: 11.5px;
   line-height: 1.45;
   white-space: nowrap;
   text-decoration: none;
@@ -412,7 +412,7 @@ a.stats-pill:active{ transform: translateY(0); }
 .search-btn kbd{
   flex: none;
   font-family: var(--mono);
-  font-size: 10px;
+  font-size: 10.5px;
   padding: 1px 4px;
   border-radius: 8px;
   border: 1px solid var(--line);
@@ -616,7 +616,7 @@ main{ padding-bottom: 0; }
   gap: 6px;
   margin-top: 3px;
   font-family: var(--mono);
-  font-size: 11px;
+  font-size: 11.5px;
   letter-spacing: .02em;
   color: var(--ink-2);
 }
@@ -703,7 +703,7 @@ main{ padding-bottom: 0; }
   flex: 0 1 auto;
   min-width: 0;
   margin: 0;
-  font-size: 11px;
+  font-size: 11.5px;
   line-height: 1.28;
   text-align: center;
 }
@@ -962,7 +962,7 @@ html:not(.js) .module:not(.hot-strip) .pager-bar{
   display: grid;
   place-items: center;
   font-family: var(--mono);
-  font-size: 11px;
+  font-size: 11.5px;
   color: var(--ink-2);
   background: #F6F1E8;
   border: 1px solid rgba(28,25,23,.06);
@@ -1033,7 +1033,7 @@ html:not(.js) .module:not(.hot-strip) .pager-bar{
   white-space: nowrap;
 }
 .row2 .tag{
-  font-size: 9.8px;
+  font-size: 9.5px;
   line-height: 1.5;
   padding: 1px 7px;
   border-radius: 999px;
@@ -1070,7 +1070,7 @@ html:not(.js) .module:not(.hot-strip) .pager-bar{
   display: flex;
   align-items: center;
   gap: 7px;
-  font-size: 11.3px;
+  font-size: 11.5px;
   color: var(--ink-3);
   min-width: 0;
 }
@@ -1097,7 +1097,7 @@ html:not(.js) .module:not(.hot-strip) .pager-bar{
   display: inline-flex;
   align-items: center;
   gap: 3px;
-  font-size: 11.3px;
+  font-size: 11.5px;
   font-weight: 600;
   color: var(--accent-text);
   white-space: nowrap;
@@ -1149,7 +1149,7 @@ html:not(.js) .module:not(.hot-strip) .pager-bar{
   margin-bottom: -1px;
 }
 .detail-tags .dtag{
-  font-size: 10px;
+  font-size: 10.5px;
   line-height: 1.45;
   padding: 1px 7px;
   border-radius: 999px;
@@ -1161,7 +1161,7 @@ html:not(.js) .module:not(.hot-strip) .pager-bar{
   overflow-wrap: anywhere;
 }
 .detail-tags .dtag.cat{ color: var(--ink-2); background: #F6F1E8; border-color: #E7E2D8; }
-.detail-tags .dcheck{ margin-left: auto; font-size: 10px; font-weight: 600; white-space: nowrap; }
+.detail-tags .dcheck{ margin-left: auto; font-size: 10.5px; font-weight: 600; white-space: nowrap; }
 .detail-tags .dcheck.ok{ color: var(--caramel); }
 .detail-tags .dcheck.wait{ color: var(--ink-4); }
 .detail-tags .dcheck .ic3d{ width: 12.5px; height: 12.5px; vertical-align: -2.5px; margin-right: 2px; }
@@ -1212,7 +1212,7 @@ html:not(.js) .module:not(.hot-strip) .pager-bar{
 .pd-r{ grid-column: 3; text-align: center; }
 .pd-y{
   grid-row: 1;
-  font-size: 10px;
+  font-size: 10.5px;
   font-weight: 500;
   line-height: 1.1;
   letter-spacing: .01em;
@@ -1278,7 +1278,7 @@ html:not(.js) .module:not(.hot-strip) .pager-bar{
 }
 .cf-more{
   flex: none;
-  font-size: 10px;
+  font-size: 10.5px;
   font-weight: 600;
   color: var(--caramel);
 }
@@ -1339,7 +1339,7 @@ html:not(.js) .module:not(.hot-strip) .pager-bar{
 .cf-eyebrow{
   order: 0;
   flex: 1 1 100%;
-  font-size: 10px;
+  font-size: 10.5px;
   font-weight: 600;
   letter-spacing: .08em;
   text-transform: uppercase;
@@ -1366,7 +1366,7 @@ html:not(.js) .module:not(.hot-strip) .pager-bar{
   background: var(--accent-soft, #FFF6E5);
   color: var(--accent-text);
   font-family: var(--mono);
-  font-size: 11px;
+  font-size: 11.5px;
   font-weight: 700;
   line-height: 1.35;
   white-space: nowrap;
@@ -1415,7 +1415,7 @@ html:not(.js) .module:not(.hot-strip) .pager-bar{
   border-top: 1px solid rgba(28,25,23,.055);
   background: rgba(255,255,255,.5);
   color: var(--ink-4);
-  font-size: 10px;
+  font-size: 10.5px;
   letter-spacing: .01em;
 }
 .cf-foot-dot{
@@ -1439,7 +1439,7 @@ html.cf-open, html.cf-open body{ overflow: hidden; }
 /* 官方链接：小一号、可任意断行，绝不撑破右边框 */
 .url-link{
   display: block;
-  font-size: 11px;
+  font-size: 11.5px;
   line-height: 1.3;
   overflow-wrap: anywhere;
   word-break: break-all;
@@ -1495,7 +1495,7 @@ html.cf-open, html.cf-open body{ overflow: hidden; }
 }
 .dp-urlcopy-k{
   flex: 0 0 auto;
-  font-size: 11px;
+  font-size: 11.5px;
   line-height: 1.35;
   color: var(--ink-3);
 }
@@ -1517,7 +1517,7 @@ html.cf-open, html.cf-open body{ overflow: hidden; }
   border-radius: 14px;
   background: #FEF6F3;
   border: 1px solid #FADCD3;
-  font-size: 11.2px;
+  font-size: 11.5px;
   line-height: 1.45;
   color: #9A3412;
 }
@@ -1532,7 +1532,7 @@ html.cf-open, html.cf-open body{ overflow: hidden; }
   gap: 3px 10px;
   padding-top: 6px;
   border-top: 1px dashed rgba(28,25,23,.1);
-  font-size: 10.3px;
+  font-size: 10.5px;
   line-height: 1.4;
   color: var(--ink-4);
 }
@@ -1622,11 +1622,11 @@ html.cf-open, html.cf-open body{ overflow: hidden; }
 }
 .jump:focus-visible{ outline: 2px solid var(--focus-ring); outline-offset: 2px; }
 .jump .fav{ width: 22px; height: 22px; border-radius: 8px; margin-top: 0; }
-.jump .fav-fallback{ width: 22px; height: 22px; border-radius: 8px; margin-top: 0; font-size: 10px; }
+.jump .fav-fallback{ width: 22px; height: 22px; border-radius: 8px; margin-top: 0; font-size: 10.5px; }
 .jump-rank{
   flex: none;
   font-family: var(--mono);
-  font-size: 10px;
+  font-size: 10.5px;
   font-weight: 700;
   line-height: 1.5;
   color: var(--accent-text);
@@ -1637,7 +1637,7 @@ html.cf-open, html.cf-open body{ overflow: hidden; }
 }
 .jump-main{ display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1 1 auto; }
 .jump-title{
-  font-size: 12.6px;
+  font-size: 12.5px;
   font-weight: 600;
   line-height: 1.25;
   color: var(--ink);
@@ -1650,7 +1650,7 @@ html.cf-open, html.cf-open body{ overflow: hidden; }
   align-items: center;
   gap: 6px;
   min-width: 0;
-  font-size: 10.4px;
+  font-size: 10.5px;
   line-height: 1.3;
   color: var(--ink-4);
 }
@@ -1665,7 +1665,7 @@ html.cf-open, html.cf-open body{ overflow: hidden; }
   text-overflow: ellipsis;
   white-space: nowrap;
   font-family: var(--mono);
-  font-size: 10.2px;
+  font-size: 10.5px;
   font-weight: 600;
   line-height: 1.4;
   padding: 0 5px;
@@ -1755,7 +1755,7 @@ html.cf-open, html.cf-open body{ overflow: hidden; }
   background: #FFFFFF;
   color: var(--accent-text);
   font-family: var(--mono);
-  font-size: 8.8px;
+  font-size: 9px;
   font-weight: 700;
   line-height: 1;
   letter-spacing: 0;
@@ -2024,7 +2024,7 @@ html:not(.js) .module.hot-strip .jump-title{
 .rail a svg{ width: 15px; height: 15px; display: block; transition: none; }
 .rail a span{
   /* 锚点文字放大到 11px：图标不变，文字在格子里占比更大、桌面上也一眼读得出 */
-  font-size: 11px;
+  font-size: 11.5px;
   letter-spacing: .01em;
   line-height: 1.1;
   white-space: nowrap;
@@ -2199,7 +2199,7 @@ html:not(.js) .module.hot-strip .jump-title{
 .filter-label{
   flex: 0 0 auto;
   font-family: var(--mono);
-  font-size: 9.6px;
+  font-size: 9.5px;
   letter-spacing: .14em;
   text-transform: uppercase;
   color: var(--ink-4);
@@ -2302,7 +2302,7 @@ footer{
   display: flex;
   align-items: center;
   gap: 14px;
-  font-size: 11.6px;
+  font-size: 11.5px;
   color: var(--ink-3);
   line-height: 1.4;
 }
@@ -2320,7 +2320,7 @@ footer{
   display: inline-flex;
   align-items: center;
   gap: 0; /* 2026-12-05 Jun：「关于·隐私·披露·Cookie」点号两侧不留空 */
-  font-size: 11px;
+  font-size: 11.5px;
   color: var(--ink-3);
   white-space: nowrap;
 }
@@ -2346,7 +2346,7 @@ footer{
 .foot-icp{
   display: inline-flex;
   align-items: center;
-  font-size: 10px;
+  font-size: 10.5px;
   letter-spacing: 0;
   color: var(--ink-3);
   white-space: nowrap;
@@ -2356,8 +2356,8 @@ footer{
 .foot-icp a:focus-visible{ outline: 2px solid var(--focus-ring); outline-offset: 2px; border-radius: 8px; }
 
 /* 合规页（/about/ /privacy/ /disclosure/）：沿用详情页的窄容器与分节卡片 */
-.legal-lead{ margin: 8px 0 0; font-size: 13.6px; line-height: 1.68; color: var(--ink-2); }
-.legal-stamp{ margin: 7px 0 0; font-size: 11.4px; color: var(--ink-4); }
+.legal-lead{ margin: 8px 0 0; font-size: 13.5px; line-height: 1.68; color: var(--ink-2); }
+.legal-stamp{ margin: 7px 0 0; font-size: 11.5px; color: var(--ink-4); }
 
 /* --------------------------------------------------------------- responsive */
 
@@ -2419,7 +2419,7 @@ footer{
     font-size: 9.5px;
     gap: 2px;
   }
-  .topbar-stats .stats-pill b{ font-size: 10px; }
+  .topbar-stats .stats-pill b{ font-size: 10.5px; }
   /* 375px 顶栏只够一行：胶囊里的沙漏收到 11px，跟 9.5px 的字同高不溢出 */
   .topbar-stats .stats-pill .ic3d{
     width: 11px; height: 11px;
@@ -2447,7 +2447,7 @@ footer{
     flex: 1 1 auto;
     color: var(--ink-2);
   }
-  .hero-meta{ margin: 0; flex: 0 0 auto; font-size: 10px; gap: 4px; }
+  .hero-meta{ margin: 0; flex: 0 0 auto; font-size: 10.5px; gap: 4px; }
   .hero-meta .dot{ width: 5px; height: 5px; }
   /* 手机上这一行只剩标语 + 徽标 + 短时间：盒子只占标语行高 15.9px，图形 18px 高、上下各溢出 1px。 */
   .hero-tg{
@@ -2468,7 +2468,7 @@ footer{
   /* 英文分区名比中文长（Global Banks, Cards & Transfers 是 31 字符），375px 英文页
      若沿用 16px，标题 + 数量胶囊只剩几像素余量；英文小一号换成 15px，仍比正文大。 */
   html[data-lang="en"] .module h2{ font-size: 15px; }
-  .module h2 .count{ font-size: 10px; padding: 1px 6px; }
+  .module h2 .count{ font-size: 10.5px; padding: 1px 6px; }
   .module-desc{ display: none; }
 
   /* ---- 分类内左右横滑翻页：手机单列一页 5 张 ---- */
@@ -2505,7 +2505,7 @@ footer{
   /* 翻页条离上面卡片 4px；到下一个分区标题 7px（下一区自己的 6px padding + 分区分隔线） */
   .pager-bar{ margin-top: 2px; }
   /* 「查看全部 N 条」胶囊：手机上字号与内边距各收一档，长英文分类名折两行也不挤破卡片 */
-  .see-all{ margin-top: 3px; font-size: 11px; line-height: 1.25; }
+  .see-all{ margin-top: 3px; font-size: 11.5px; line-height: 1.25; }
   .hit{ padding: 7px 9px; }
   .hit-t{ font-size: 12px; }
   .more{ display: none !important; }
@@ -2524,12 +2524,12 @@ footer{
     text-overflow: ellipsis;
   }
   .card.open .row1 h3{ white-space: normal; }
-  .value{ font-size: 10px; padding: 0 4px; margin-top: 0; max-width: 46%; }
+  .value{ font-size: 10.5px; padding: 0 4px; margin-top: 0; max-width: 46%; }
   .row2{ font-size: 11.5px; line-height: 1.4; margin-top: 2px; }
   .row2 .tag{ font-size: 9px; padding: 0 4px; margin-right: 4px; }
   .row2 .caution-tag{ font-size: 9px; padding: 0 4px; margin-right: 4px; }
   .row3{
-    font-size: 10.4px;
+    font-size: 10.5px;
     gap: 4px;
     flex-wrap: nowrap;
     margin-top: 4px;
@@ -2539,7 +2539,7 @@ footer{
     flex: 0 1 auto;
     min-width: 0;
     max-width: none;
-    font-size: 11px;
+    font-size: 11.5px;
     color: var(--ink-4);
   }
   .row3 .sep{ display: inline; }
@@ -2576,33 +2576,33 @@ footer{
   }
   /* 手机端徽标条更紧凑：类别 / 门槛 / 核验挤得进一行 */
   .detail-tags{ gap: 4px 6px; }
-  .detail-tags .dtag{ font-size: 11px; padding: 2px 7px; }
-  .detail-tags .dcheck{ font-size: 11px; }
+  .detail-tags .dtag{ font-size: 11.5px; padding: 2px 7px; }
+  .detail-tags .dcheck{ font-size: 11.5px; }
   .detail-tags .dcheck .ic3d{ width: 12.5px; height: 12.5px; vertical-align: -3px; margin-right: 2px; }
   .field dt{ font-size: 10.5px; margin-bottom: 1px; }
   .field dd, .field ol{ font-size: 13px; line-height: 1.4; }
   /* 三列时间块在手机半栏里再收一号：09/21 与 至 与 10/28 单行不挤 */
   .pd{ grid-template-columns: minmax(40px, auto) auto minmax(40px, auto); column-gap: 5px; }
   .pd-md{ font-size: 12px; }
-  .pd-y, .pd-to{ font-size: 10px; }
-  .pd-t{ font-size: 10px; }
+  .pd-y, .pd-to{ font-size: 10.5px; }
+  .pd-t{ font-size: 10.5px; }
   .field ol{ padding-left: 16px; }
   /* 官方活动链接这列：与左边「开始及截止时间」三列块同一号小字（10px / 1.25），
      长网址贴紧不松、窄列里也不再抢正文的重心 */
-  .url-link{ font-size: 10px; line-height: 1.25; letter-spacing: -.005em; }
+  .url-link{ font-size: 10.5px; line-height: 1.25; letter-spacing: -.005em; }
   /* 手机上半栏只有 150 来 px，网址正好占满一行，小图标会被挤到下一行变成孤立小方块：
      手机上干脆不画图标，靠虚线底边 + 点按后的「已复制链接」吐司就够了 */
   .url-copy .uc-i{ display: none; }
   .dp-urlcopy{ margin: 7px 0 0; gap: 6px; }
-  .dp-urlcopy-k{ font-size: 10px; }
-  .dp-urlcopy .url-link{ font-size: 10px; line-height: 1.3; }
+  .dp-urlcopy-k{ font-size: 10.5px; }
+  .dp-urlcopy .url-link{ font-size: 10.5px; line-height: 1.3; }
   .risk{ font-size: 12.5px; line-height: 1.38; padding: 7px 9px; }
-  .detail-foot{ font-size: 11px; line-height: 1.38; gap: 3px 9px; }
+  .detail-foot{ font-size: 11.5px; line-height: 1.38; gap: 3px 9px; }
   /* 手机端底部第一行与桌面同一套：「详情页 ↗」在左、👍 / 👎 靠右；
      赞踩仍挂在原来的 [data-vote] 上，点击与数字回填不受影响。 */
   .df-top{ gap: 4px 8px; }
   .cf-btn{ padding: 6px 9px 7px; }
-  .cf-ex{ font-size: 11.6px; line-height: 1.45; }
+  .cf-ex{ font-size: 11.5px; line-height: 1.45; }
   .cf-sheet{ padding: 12px; }
   .cf-card{ max-height: min(72vh, 100%); border-radius: 14px; }
   .cf-head{ padding: 12px 10px 9px 14px; }
@@ -2728,7 +2728,7 @@ footer{
   .module.hot-strip .jump .jump-main{ flex: 1 1 auto; min-width: 0; gap: 0; }
   /* 两行省略的行高/字号在这里，行数、省略号与两行锁高沿用上面 .module.hot-strip .jump-title。 */
   .module.hot-strip .jump .jump-title{
-    font-size: 11px;
+    font-size: 11.5px;
     line-height: 1.25;
     font-weight: 600;
   }
@@ -2833,7 +2833,7 @@ footer{
   .chips{ gap: 3px; }
   /* 行内 7 枚胶囊（全部 | AI | 币 | 银行卡 | 云 | eSIM | 软件）在 360 屏上也一行放得下：
      左右内边距 2px 6px、10.8px 字，最后一枚不贴弹窗右缘 */
-  .chip{ flex: 0 0 auto; font-size: 10.8px; padding: 2px 6px; }
+  .chip{ flex: 0 0 auto; font-size: 10.5px; padding: 2px 6px; }
   .chip .ic3d{ width: 11px; height: 11px; vertical-align: -2px; margin-right: 3px; }
   .sheet-foot{
     flex: 0 0 auto;
@@ -2843,7 +2843,7 @@ footer{
     background: var(--card);
     box-shadow:var(--shadow-1);
   }
-  .result-count{ font-size: 11px; }
+  .result-count{ font-size: 11.5px; }
   .link-btn{ font-size: 11.5px; }
   .solid-btn{ height: 30px; padding: 0 14px; font-size: 12px; }
 
@@ -2882,7 +2882,7 @@ footer{
   /* 8px 在手机上太糊：标签放到 10px（图标不变），最长的「eSIM」21.8px，仍在 30px 格子里单行 */
   .rail a span{
     display: block;
-    font-size: 10px;
+    font-size: 10.5px;
     line-height: 1;
     letter-spacing: 0;
   }
@@ -2890,7 +2890,7 @@ footer{
   /* 英文站标签在 30px 窄格里稍收半号（Trend 10px 要 27.6px，只剩 2.4px 余量），
      9.5px 下仍有 ~26px、单行不溢出；中文标签最长「eSIM」21.8px 保持 10px。 */
   html[lang="en"] .rail a span{ font-size: 9.5px; }
-  html[lang="en"] .rail-submit{ font-size: 8.5px; }
+  html[lang="en"] .rail-submit{ font-size: 9px; }
 
   /* 手机端页脚压成一行：品牌（左侧绿标已去掉）+ 关于·隐私·披露·Cookie 设置 + 萌ICP备号。
      正文宽只有 vw-54px（375 屏 = 321px、360 屏 = 306px），平板宽得多，所以字号分两档：
@@ -2902,7 +2902,7 @@ footer{
      品牌（含 © 年份）+ 合规链接 + Cookie 设置 + 萌ICP备号 压成一条不换行的细行，
      不再让备案号被 flex-wrap 挤到第二行。360 屏正文宽 306px，用 nowrap + 紧 gap
      与 8.78px 小字刚好收下；更窄的屏只缩字，不换行。 */
-  .foot-line{ gap: 5px; row-gap: 0; font-size: 10.6px; flex-wrap: nowrap; white-space: nowrap; }
+  .foot-line{ gap: 5px; row-gap: 0; font-size: 10.5px; flex-wrap: nowrap; white-space: nowrap; }
   .foot-up{ display: none; }
   .foot-legal{ gap: 0; font-size: 8.78px; }
   .foot-legal-sep{ margin: 0; }
@@ -2936,8 +2936,8 @@ footer{
    480 以下（iPhone 各尺寸、主流安卓）才收一档，把版权、合规链接、萌ICP备号 收进同一行。
    英文行更长，各再小一档；7.4px 是 Chrome 字体步进下的稳定档（8～9px 反而同宽）。 */
 @media (max-width: 480px){
-  .foot-brand{ font-size: 11.2px; }
-  html[lang="en"] .foot-brand{ font-size: 10.4px; }
+  .foot-brand{ font-size: 11.5px; }
+  html[lang="en"] .foot-brand{ font-size: 10.5px; }
   /* 英文那行更长：合规链接与备案号再收半号，仍保持一条不换行 */
   html[lang="en"] .foot-legal,
   html[lang="en"] .foot-icp{ font-size: 7.4px; }
@@ -3069,7 +3069,7 @@ html.dialog-open{ overflow: hidden; }
   border-radius: 999px;
   background: var(--accent-soft);
   color: var(--accent-text);
-  font-size: 10.8px;
+  font-size: 10.5px;
   font-weight: 600;
   line-height: 1;
   letter-spacing: .01em;
@@ -3133,7 +3133,7 @@ display:block 会盖掉 hidden 属性，所以下面这条 [hidden] 必须留着
   align-items: center;
   gap: 3px;
   color: var(--ink-3);
-  font-size: 11px;
+  font-size: 11.5px;
   font-weight: 600;
   line-height: 1;
   white-space: nowrap;
@@ -3369,9 +3369,9 @@ display:block 会盖掉 hidden 属性，所以下面这条 [hidden] 必须留着
   .sd-top{ gap: 3px; padding: 7px 6px 7px 5px; }
   .sd-top h2{ font-size: 12px; }
   .sd-seg{ gap: 4px; margin-right: 4px; }
-  .sd-opt{ gap: 2px; font-size: 10.2px; }
+  .sd-opt{ gap: 2px; font-size: 10.5px; }
   .sd-opt-r{ width: 12px; height: 12px; }
-  .sd-tg{ font-size: 10.2px; padding: 0 5px 0 5px; }
+  .sd-tg{ font-size: 10.5px; padding: 0 5px 0 5px; }
   .sd-send{ margin-left: 2px; }
   /* 英文「Submit/Report」比中文长：手机再收半号，给「○Report」和「✈️Group」之间留出缝 */
   html[data-lang="en"] .sd-top h2{ font-size: 11.5px; }
@@ -3433,8 +3433,8 @@ display:block 会盖掉 hidden 属性，所以下面这条 [hidden] 必须留着
 }
 @media (max-width: 768px){
   .dp-top{ gap: 6px; }
-  .dp-top .top-guides{ height: 28px; padding: 0 9px; font-size: 11px; }
-  .dp-switch{ height: 28px; min-width: 32px; padding: 0 8px; font-size: 11px; }
+  .dp-top .top-guides{ height: 28px; padding: 0 9px; font-size: 11.5px; }
+  .dp-switch{ height: 28px; min-width: 32px; padding: 0 8px; font-size: 11.5px; }
 }
 
 .dp-crumbs{
@@ -3490,7 +3490,7 @@ display:block 会盖掉 hidden 属性，所以下面这条 [hidden] 必须留着
 .dp-title .rtag{
   display: inline-block; margin-right: 3px; padding: 0 6px; vertical-align: 2px;
   border-radius: 8px; border: 1px solid #E7E2D8; background: #F6F1E8;
-  color: var(--ink-2); font-size: 11px; font-weight: 600; letter-spacing: 0;
+  color: var(--ink-2); font-size: 11.5px; font-weight: 600; letter-spacing: 0;
 }
 .dp-badges{ display: flex; flex-wrap: wrap; align-items: center; gap: 5px; margin-top: 8px; }
 .dp-badges .dtag{
@@ -3535,7 +3535,7 @@ display:block 会盖掉 hidden 属性，所以下面这条 [hidden] 必须留着
 .dp-facts .dtag{
   display: inline-block; padding: 1px 7px; border-radius: 999px;
   border: 1px solid #FCD9B6; background: #FFF1E6; color: var(--accent-text);
-  font-size: 10px; font-weight: 600;
+  font-size: 10.5px; font-weight: 600;
 }
 .dp-ok{ color: var(--caramel); }
 .dp-wait{ color: var(--ink-4); }
@@ -3635,7 +3635,7 @@ display:block 会盖掉 hidden 属性，所以下面这条 [hidden] 必须留着
 }
 .dp-rel-t i{
   margin-right: 4px; padding: 0 4px; border-radius: 8px;
-  background: #F6F1E8; color: var(--ink-2); font-style: normal; font-size: 10px;
+  background: #F6F1E8; color: var(--ink-2); font-style: normal; font-size: 10.5px;
 }
 .dp-rel-v{
   flex: 0 0 auto; max-width: 50%; overflow: hidden;
@@ -3663,8 +3663,8 @@ display:block 会盖掉 hidden 属性，所以下面这条 [hidden] 必须留着
 @media (max-width: 768px){
   .dp .shell{ padding: 0 14px; }
   .dp .dp-wrap{ padding-top: 8px; }
-  .dp-back{ height: 28px; padding: 0 10px 0 7px; font-size: 11px; }
-  .dp-switch{ height: 28px; font-size: 11px; }
+  .dp-back{ height: 28px; padding: 0 10px 0 7px; font-size: 11.5px; }
+  .dp-switch{ height: 28px; font-size: 11.5px; }
   .dp-card{ padding: 13px 13px 12px; border-radius: 14px; }
   .dp-title{ font-size: 17.5px; }
   .dp-head .fav,
@@ -3675,16 +3675,16 @@ display:block 会盖掉 hidden 属性，所以下面这条 [hidden] 必须留着
   .dp-sec p, .dp-steps{ font-size: 12.8px; }
   .dp-sec .dp-lead{ font-size: 13.2px; }
   .dp-elig-row{ grid-template-columns: 76px minmax(0, 1fr); gap: 8px; padding: 4.5px 0; font-size: 12.4px; }
-  .dp-elig dt{ font-size: 11.2px; }
+  .dp-elig dt{ font-size: 11.5px; }
   .dp-btn{ height: 38px; padding: 0 14px; font-size: 12.5px; }
   .dp-more ul{ grid-template-columns: 1fr; }
 }
 
 @media (max-width: 379px){
-  .dp-title{ font-size: 16.5px; }
+  .dp-title{ font-size: 16px; }
   .dp-facts{ grid-template-columns: 1fr 1fr; }
-  .dp-badges .dtag, .dp-st{ font-size: 10px; padding: 1px 6px; }
-  .dp-vf{ font-size: 10px; padding: 1px 2px; }
+  .dp-badges .dtag, .dp-st{ font-size: 10.5px; padding: 1px 6px; }
+  .dp-vf{ font-size: 10.5px; padding: 1px 2px; }
 }
 
 /* ==========================================================================
@@ -3724,7 +3724,7 @@ display:block 会盖掉 hidden 属性，所以下面这条 [hidden] 必须留着
 }
 .dp-alt-t i{
   margin-right: 4px; padding: 0 4px; border-radius: 8px;
-  background: #F6F1E8; color: var(--ink-2); font-style: normal; font-size: 10px; font-weight: 600;
+  background: #F6F1E8; color: var(--ink-2); font-style: normal; font-size: 10.5px; font-weight: 600;
 }
 .dp-alt-m{ display: flex; align-items: center; gap: 6px; min-width: 0; }
 .dp-alt-v{
@@ -3783,7 +3783,7 @@ display:block 会盖掉 hidden 属性，所以下面这条 [hidden] 必须留着
 }
 .cat-ct i{
   margin-right: 4px; padding: 0 4px; border-radius: 8px;
-  background: #F6F1E8; color: var(--ink-2); font-style: normal; font-size: 10px;
+  background: #F6F1E8; color: var(--ink-2); font-style: normal; font-size: 10.5px;
 }
 .cat-csub{
   display: flex; align-items: center; flex-wrap: wrap; gap: 5px; margin-top: 5px;
@@ -3792,7 +3792,7 @@ display:block 会盖掉 hidden 属性，所以下面这条 [hidden] 必须留着
 .cat-cv{ font-family: var(--mono); font-size: 10.5px; font-weight: 700; color: var(--accent-text); overflow-wrap: anywhere; }
 .cat-csub .tag{
   display: inline-block; padding: 0 6px; border-radius: 999px;
-  border: 1px solid transparent; font-size: 10px; font-weight: 600;
+  border: 1px solid transparent; font-size: 10.5px; font-weight: 600;
 }
 .cat-cdl{ color: var(--ink-3); font-size: 10.5px; }
 .cat-cdl.hot{ color: var(--accent-text); font-weight: 600; }
@@ -3801,7 +3801,7 @@ display:block 会盖掉 hidden 属性，所以下面这条 [hidden] 必须留着
   display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
 }
 .cat-region{
-  color: var(--ink-4); font-size: 10.8px; line-height: 1.5;
+  color: var(--ink-4); font-size: 10.5px; line-height: 1.5;
   overflow: hidden; white-space: nowrap; text-overflow: ellipsis;
 }
 .cat-region .cr-code{ flex: none; margin-right: 5px; color: var(--ink-3); font-weight: 650; letter-spacing: .02em; }
@@ -3909,7 +3909,7 @@ display:block 会盖掉 hidden 属性，所以下面这条 [hidden] 必须留着
 .cat-h2-n{
   flex: none; padding: 1px 6px; border-radius: 14px;
   border: 1px solid var(--line); background: #FFFFFF;
-  font-family: var(--mono); font-size: 10px; font-weight: 500; color: var(--ink-3);
+  font-family: var(--mono); font-size: 10.5px; font-weight: 500; color: var(--ink-3);
 }
 .cat-h2-lead{ margin: 2px 0 6px; font-size: 12.2px; line-height: 1.62; color: var(--ink-3); }
 .cat-faq{
@@ -3918,7 +3918,7 @@ display:block 会盖掉 hidden 属性，所以下面这条 [hidden] 必须留着
 }
 .cat-faq h2{ margin: 0 0 2px; font-size: 13px; font-weight: 700; color: var(--ink); }
 .cat-faq dl{ margin: 0; }
-.cat-faq dt{ margin-top: 8px; font-size: 12.6px; font-weight: 650; line-height: 1.45; color: var(--ink); }
+.cat-faq dt{ margin-top: 8px; font-size: 12.5px; font-weight: 650; line-height: 1.45; color: var(--ink); }
 .cat-faq dt:first-child{ margin-top: 6px; }
 .cat-faq dd{
   margin: 3px 0 0; font-size: 12.2px; line-height: 1.68; color: var(--ink-2);
@@ -3988,7 +3988,7 @@ display:block 会盖掉 hidden 属性，所以下面这条 [hidden] 必须留着
   .cat-h1{ font-size: 18px; }
   .cat-h1-i{ width: 22px; height: 22px; }
   .cat-h1-i .i{ width: 20px; height: 20px; }
-  .cat-lead{ font-size: 12.6px; }
+  .cat-lead{ font-size: 12.5px; }
   .cat-list{ grid-template-columns: 1fr; }
   .cat-card{ padding: 9px 11px 10px; border-radius: 14px; }
 }
@@ -4025,7 +4025,7 @@ display:block 会盖掉 hidden 属性，所以下面这条 [hidden] 必须留着
   .cat-guide{ gap: 9px; padding: 10px; border-radius: 14px; }
   .cat-guide-i{ width: 30px; height: 30px; border-radius: 14px; }
   .cat-guide-t{ font-size: 12.4px; }
-  .cat-guide-d{ font-size: 10.8px; }
+  .cat-guide-d{ font-size: 10.5px; }
 }
 
 /* ---------------------------------------------- 常青指南页 /guides/<slug>/（2026-12-03）
@@ -4116,7 +4116,7 @@ body.gd .dp-wrap{ max-width: 720px; margin-left: auto; margin-right: auto; }
 .gd-tags{ margin-left: 2px; }
 .gd-mid{ margin: 0 4px; color: #C9A88C; }
 .gd-cn{
-  display: inline; color: #047857; font-size: 11px; font-weight: 700; white-space: nowrap;
+  display: inline; color: #047857; font-size: 11.5px; font-weight: 700; white-space: nowrap;
 }
 .gd-cn-off{ color: var(--accent-text); }
 .gd-value{
@@ -4318,21 +4318,21 @@ body.gd .dp-wrap{ max-width: 720px; margin-left: auto; margin-right: auto; }
 }
 .gd-ix-kick{
   min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
-  font-size: 10px; color: var(--warn-text);
+  font-size: 10.5px; color: var(--warn-text);
 }
 .gd-ix-t{
   display: block; margin: 8px 0 0;
-  color: var(--ink); font-size: 13.4px; line-height: 1.45; font-weight: 750;
+  color: var(--ink); font-size: 13.5px; line-height: 1.45; font-weight: 750;
   letter-spacing: -.005em;
 }
 .gd-ix-d{
   display: block; margin: 4px 0 0;
-  color: var(--ink-2); font-size: 11.6px; line-height: 1.62;
+  color: var(--ink-2); font-size: 11.5px; line-height: 1.62;
 }
 .gd-ix-more{
   display: inline-flex; align-items: center; gap: 3px;
   margin-top: auto; padding-top: 9px;
-  color: var(--accent-text); font-size: 10.8px; font-weight: 700;
+  color: var(--accent-text); font-size: 10.5px; font-weight: 700;
 }
 .gd-ix-arr{ width: 9px; height: 9px; flex: none; transform: rotate(-90deg); }
 .gd-ix-badge{ display: none; }
@@ -4341,7 +4341,7 @@ body.gd .dp-wrap{ max-width: 720px; margin-left: auto; margin-right: auto; }
   .gd-ix-list{ grid-template-columns: 1fr; gap: 8px; margin-top: 14px; }
   .gd-ix-card{ padding: 11px 11px 10px; border-radius: 14px; }
   .gd-ix-t{ font-size: 12.8px; }
-  .gd-ix-d{ font-size: 11.2px; line-height: 1.58; }
+  .gd-ix-d{ font-size: 11.5px; line-height: 1.58; }
 
   .gd-h1{ font-size: 23px; line-height: 1.3; }
   .gd-lead{ font-size: 14.5px; line-height: 1.7; margin-top: 10px; }
@@ -4439,10 +4439,10 @@ body.gd .dp-wrap{ max-width: 720px; margin-left: auto; margin-right: auto; }
 .consent-row:first-child{ border-top: 0; }
 .consent-copy{ min-width: 0; }
 .consent-copy b{ display: block; font-size: 12.4px; font-weight: 650; color: var(--ink); }
-.consent-copy small{ display: block; margin-top: 1px; font-size: 10.8px; line-height: 1.5; color: var(--ink-3); }
+.consent-copy small{ display: block; margin-top: 1px; font-size: 10.5px; line-height: 1.5; color: var(--ink-3); }
 .consent-always{
   margin-left: auto; flex: none;
-  font-size: 10px; font-weight: 600; color: var(--caramel);
+  font-size: 10.5px; font-weight: 600; color: var(--caramel);
   background: var(--accent-soft); border: 1px solid var(--accent-line);
   border-radius: 999px; padding: 2px 8px; white-space: nowrap;
 }
@@ -4479,14 +4479,14 @@ body.gd .dp-wrap{ max-width: 720px; margin-left: auto; margin-right: auto; }
   background: var(--accent-strong);
   
 }
-.consent-foot{ margin: 9px 0 0; font-size: 10.6px; color: var(--ink-3); }
+.consent-foot{ margin: 9px 0 0; font-size: 10.5px; color: var(--ink-3); }
 .consent-foot a{ color: inherit; text-decoration: underline; text-underline-offset: 2px; }
 .consent-foot a:hover{ color: var(--ink); }
 
 /* 推广链接小标：卡片第二行、详情页徽标行各一处，克制不抢标题 */
 .aff-tag{
   display: inline-block;
-  font-size: 9.4px; font-weight: 600; line-height: 1.5;
+  font-size: 9.5px; font-weight: 600; line-height: 1.5;
   padding: 1px 6px; margin-right: 5px;
   border-radius: 999px; border: 1px solid #FED7AA;
   color: var(--accent-text); background: #FFF7ED;
@@ -4497,7 +4497,7 @@ body.gd .dp-wrap{ max-width: 720px; margin-left: auto; margin-right: auto; }
    卡片第二行与详情页徽标行共用同一颗胶囊，不额外占行高。 */
 .caution-tag{
   display: inline-block;
-  font-size: 9.4px; font-weight: 700; line-height: 1.5;
+  font-size: 9.5px; font-weight: 700; line-height: 1.5;
   padding: 1px 6px; margin-right: 5px;
   border-radius: 999px; border: 1px solid #FDBA74;
   color: #B4470E; background: #FFF3E6;
@@ -4508,7 +4508,7 @@ body.gd .dp-wrap{ max-width: 720px; margin-left: auto; margin-right: auto; }
   flex: 1 1 100%;
   display: flex; align-items: center; gap: 5px;
   margin: 2px 0 0;
-  font-size: 11.2px; line-height: 1.55; color: var(--ink-3);
+  font-size: 11.5px; line-height: 1.55; color: var(--ink-3);
 }
 .dp-aff-i{ width: 11px; height: 11px; flex: none; }
 
@@ -4537,7 +4537,7 @@ body.gd .dp-wrap{ max-width: 720px; margin-left: auto; margin-right: auto; }
 .vb .vb-n{
   min-width: 3ch; text-align: center;
   font-variant-numeric: tabular-nums; font-feature-settings: "tnum" 1;
-  font-size: 11px; font-weight: 650; color: var(--ink-4);
+  font-size: 11.5px; font-weight: 650; color: var(--ink-4);
 }
 .vb:hover{ border-color: var(--accent-line); background: var(--card); }
 .vb:focus-visible{ outline: 2px solid var(--focus-ring); outline-offset: 2px; }
@@ -4550,7 +4550,7 @@ body.gd .dp-wrap{ max-width: 720px; margin-left: auto; margin-right: auto; }
 .vote-why .vw{
   height: 24px; padding: 0 8px; border-radius: 999px;
   border: 1px dashed var(--line-2); background: #FDF9F3;
-  font-family: var(--font); font-size: 11px; line-height: 1; color: var(--ink-3);
+  font-family: var(--font); font-size: 11.5px; line-height: 1; color: var(--ink-3);
   cursor: pointer; -webkit-tap-highlight-color: transparent;
 }
 .vote-why .vw:hover{ border-color: var(--accent-line); color: var(--ink-2); }
@@ -4593,7 +4593,7 @@ body.nf-page .nf-card{ width: 100%; margin: 0 auto; text-align: center; }
   font-family: var(--mono); font-size: 10.5px; font-weight: 700; letter-spacing: .12em;
 }
 .nf-h1{ margin: 12px 0 0; color: var(--ink); font-size: 22px; line-height: 1.3; font-weight: 750; letter-spacing: -.01em; }
-.nf-lead{ margin: 8px auto 0; max-width: 46em; font-size: 13.4px; line-height: 1.7; color: var(--ink-2); overflow-wrap: anywhere; }
+.nf-lead{ margin: 8px auto 0; max-width: 46em; font-size: 13.5px; line-height: 1.7; color: var(--ink-2); overflow-wrap: anywhere; }
 .nf-lead-en{ margin: 4px auto 0; max-width: 52em; font-size: 12.2px; line-height: 1.6; color: var(--ink-3); }
 .nf-links{
   list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(132px, 1fr));
@@ -4626,12 +4626,12 @@ body.nf-page .nf-card{ width: 100%; margin: 0 auto; text-align: center; }
   body.nf-page .nf-wrap{ padding-top: 20px; padding-bottom: 20px; }
   body.nf-page .nf-card{ max-width: 664px; padding: 34px 36px 30px; border-radius: 14px; }
   .nf-emblem{ width: 300px; margin-bottom: 16px; }
-  .nf-code{ padding: 4px 12px; font-size: 11px; }
+  .nf-code{ padding: 4px 12px; font-size: 11.5px; }
   .nf-h1{ margin-top: 14px; font-size: 28px; }
-  .nf-lead{ font-size: 14.6px; line-height: 1.75; }
+  .nf-lead{ font-size: 14.5px; line-height: 1.75; }
   .nf-lead-en{ font-size: 13px; }
   .nf-links{ margin-top: 22px; gap: 10px; grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  .nf-link{ height: 42px; padding: 0 8px; font-size: 13.4px; }
+  .nf-link{ height: 42px; padding: 0 8px; font-size: 13.5px; }
   .nf-cats{ margin-top: 26px; padding-top: 19px; }
   .nf-cats h2{ font-size: 13.5px; margin-bottom: 11px; }
   .nf-chip{ font-size: 13px; padding: 8px 14px; }
@@ -4770,21 +4770,21 @@ html[lang="en"] .gd-tip b::after{ content: ": "; }
   margin-top: 11px; padding-top: 10px;
   grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 7px 14px;
 }
-.dp-facts-2 li > span{ font-size: 10.8px; font-weight: 550; }
+.dp-facts-2 li > span{ font-size: 10.5px; font-weight: 550; }
 .dp-facts-2 b{ font-size: 11.8px; font-weight: 550; color: var(--ink-2); }
-.dp-unk{ margin: 8px 0 0; font-size: 11px; line-height: 1.5; color: var(--ink-4); }
-.dp-dl-sub{ display: block; margin-top: 3px; font-style: normal; font-size: 11px; font-weight: 500; color: var(--ink-3); }
+.dp-unk{ margin: 8px 0 0; font-size: 11.5px; line-height: 1.5; color: var(--ink-4); }
+.dp-dl-sub{ display: block; margin-top: 3px; font-style: normal; font-size: 11.5px; font-weight: 500; color: var(--ink-3); }
 .dp-sec.is-risk p,
 .dp-sec.is-risk .dp-list{ color: var(--ink-2); }
 .dp-risk-list li::marker{ color: var(--accent-text); }
 .dp-sec.is-elig .dp-list + .dp-elig,
 .dp-sec.is-elig p + .dp-elig{ margin-top: 8px; padding-top: 6px; border-top: 1px solid var(--line); }
-.dp-rel-v{ font-family: inherit; font-size: 11px; font-weight: 400; color: var(--ink-3); }
+.dp-rel-v{ font-family: inherit; font-size: 11.5px; font-weight: 400; color: var(--ink-3); }
 .vb .vb-n:empty{ display: none; }
 @media (max-width: 768px){
   .dp-facts-2{ grid-template-columns: 1fr 1fr; gap: 6px 12px; }
-  .dp-facts-2 b{ font-size: 11.4px; }
-  .dp-facts li > span, .dp-meta i{ font-size: 11px; }
+  .dp-facts-2 b{ font-size: 11.5px; }
+  .dp-facts li > span, .dp-meta i{ font-size: 11.5px; }
 }
 
 
@@ -4824,7 +4824,7 @@ html[lang="en"] .gd-points b::after{ content: ": "; }
 /* 2026-12-05 用户：指南页「来源与参考」行距收紧、字号缩小（只作用于 refs 列表） */
 .gd-links.gd-refs{ display: block; }
 .gd-links.gd-refs li, .gd-links.gd-refs li:last-child{ margin: 0; padding: 2px 0 2px 13px; border: 0; border-radius: 0; background: none; font-size: 13px; line-height: 1.55; }
-.gd-links.gd-refs li::before{ content: "•"; position: absolute; left: 1px; top: 2px; font-size: 11px; line-height: 1.55; color: #DDA474; }
+.gd-links.gd-refs li::before{ content: "•"; position: absolute; left: 1px; top: 2px; font-size: 11.5px; line-height: 1.55; color: #DDA474; }
 .gd-links.gd-refs .gd-link-t{ display: inline; font-size: inherit; font-weight: 500; line-height: inherit; color: var(--ink); text-decoration: underline; text-decoration-color: #E2C6AB; text-decoration-thickness: 1px; text-underline-offset: 3px; }
 .gd-links.gd-refs .gd-link-t:hover{ color: var(--accent-text); text-decoration-color: #F0B978; }
 .gd-links.gd-refs .gd-link-d{ display: inline; margin: 0; font-size: inherit; line-height: inherit; color: var(--ink-3); }
@@ -4838,16 +4838,16 @@ html[lang="en"] .gd-points b::after{ content: ": "; }
 /* 2026-12-05 详情页「怎么参与」：条件 + 步骤合成一张卡，资格收成一行小标签，条件压成小字 */
 .dp-chips{ list-style: none; margin: 0 0 9px; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
 .dp-chip{ display: inline-flex; align-items: center; gap: 5px; padding: 3px 9px; border-radius: 999px;
-  background: var(--accent-soft, #FFF4E5); border: 1px solid var(--line); font-size: 11.6px; line-height: 1.5; color: var(--ink-3, #8a7a6a); }
+  background: var(--accent-soft, #FFF4E5); border: 1px solid var(--line); font-size: 11.5px; line-height: 1.5; color: var(--ink-3, #8a7a6a); }
 .dp-chip b{ font-weight: 600; color: var(--ink); }
 .dp-chip .dp-plats{ padding: 0; gap: 4px; }
 .dp-req{ margin-top: 10px; padding-top: 8px; border-top: 1px dashed var(--line); }
-.dp-req h3{ margin: 0 0 3px; font-size: 11.6px; font-weight: 650; color: var(--ink-3, #8a7a6a); letter-spacing: .02em; }
+.dp-req h3{ margin: 0 0 3px; font-size: 11.5px; font-weight: 650; color: var(--ink-3, #8a7a6a); letter-spacing: .02em; }
 .dp-req-list{ margin: 0; padding-left: 16px; font-size: 12.2px; color: var(--ink-3, #8a7a6a); }
 .dp-req-list li{ line-height: 1.6; margin-bottom: 1px; }
 .dp-req-list li strong{ color: var(--ink-2); font-weight: 600; }
 @media (max-width: 480px){
-  .dp-chip{ font-size: 11.2px; padding: 2.5px 8px; }
+  .dp-chip{ font-size: 11.5px; padding: 2.5px 8px; }
   .dp-req-list{ font-size: 11.8px; }
 }
 
@@ -4934,7 +4934,7 @@ html[lang="en"] .gd-points b::after{ content: ": "; }
   font-size: 12px; line-height: 1.5; font-weight: 650; letter-spacing: 0; color: var(--ink-3);
 }
 .gd-h2::before, .gd-h2::after{ content: none; display: none; }
-.gd-h2-n{ margin-left: 6px; font-size: 11px; color: var(--ink-4, #9a8d80); }
+.gd-h2-n{ margin-left: 6px; font-size: 11.5px; color: var(--ink-4, #9a8d80); }
 .gd-sec-lead{ font-size: 13.5px; }
 .gd-sec.gd-appx{ margin-top: 38px; }
 .gd-sec.gd-appx + .gd-sec.gd-appx{ margin-top: 28px; }
@@ -5239,19 +5239,19 @@ body.gd-ix .dp-wrap > .gd-cta{ margin-top: auto; padding-top: 28px; padding-bott
 /* M5：手机辅助文字兜底 11px（卡片 meta、标签、页脚、合集专题胶囊） */
 @media (max-width: 768px){
   .row2 .tag, .row2 .caution-tag, .row3, .row3 .sep, .deadline, .cn-ok,
-  .row3 .go, .go-short, .value, .rtag, .count, .jump-cat, .aff-tag{ font-size: 11px; }
+  .row3 .go, .go-short, .value, .rtag, .count, .jump-cat, .aff-tag{ font-size: 11.5px; }
   .value{ padding: 0 4px; }
   /* 页脚：允许折成两行，换来 11px；右侧给右下角圆钮让出 46px，不压字 */
   .foot-line{ flex-wrap: wrap; white-space: normal; row-gap: 2px; column-gap: 8px; font-size: 11px; }
-  .foot-legal, .foot-icp, .foot-cookie{ font-size: 11px; }
+  .foot-legal, .foot-icp, .foot-cookie{ font-size: 11.5px; }
   .foot-legal{ gap: 0; }
   footer .shell{ padding-right: 46px; }
 }
 @media (max-width: 480px){
   .foot-brand{ font-size: 11.5px; }
-  html[lang="en"] .foot-brand{ font-size: 11px; }
+  html[lang="en"] .foot-brand{ font-size: 11.5px; }
   html[lang="en"] .foot-legal,
-  html[lang="en"] .foot-icp{ font-size: 11px; }
+  html[lang="en"] .foot-icp{ font-size: 11.5px; }
 }
 
 /* 内页右下角浮钮：EN 圆钮沿用首页 .lang-switch；回到顶部叠在它正上方同一竖列
@@ -5272,8 +5272,8 @@ body.gd-ix .dp-wrap > .gd-cta{ margin-top: auto; padding-top: 28px; padding-bott
 /* 顶栏「实操指南」胶囊：内页与首页同高（桌面 34、手机 28），手机字号 11px */
 .dp-top .top-guides{ height: 34px; }
 @media (max-width: 768px){
-  .top-guides{ height: 28px; font-size: 11px; }
-  .dp-top .top-guides{ height: 28px; font-size: 11px; }
+  .top-guides{ height: 28px; font-size: 11.5px; }
+  .dp-top .top-guides{ height: 28px; font-size: 11.5px; }
 }
 
 /* 「查看全部 / 回首页看全部」统一用 → */
@@ -5289,10 +5289,10 @@ body.gd-ix .gd-ix-head .gd-h1{ font-size: 21px; line-height: 1.3; font-weight: 7
 .gd-ix .gd-ix-t{ margin-bottom: 0; }
 /* 合集手机端：专题胶囊、日期 ≥ 11px（M5） */
 @media (max-width: 768px){
-  .gd-ix .gd-ix-topic, .gd-ix .gd-ix-date, .gd-ix .gd-ix-top .gd-ix-date{ font-size: 11px; }
+  .gd-ix .gd-ix-topic, .gd-ix .gd-ix-date, .gd-ix .gd-ix-top .gd-ix-date{ font-size: 11.5px; }
   .gd-link-k, .cat-cv, .cat-cv i, .cat-region, .cat-cdl, .cat-h2-n, .cat-guide-k, .cat-guide-d,
   .cat-list .tag, .dp-st, .dp-vf, .dp .dtag{ font-size: 11px; }
-  .cl-d, .dtag{ font-size: 11px; }
+  .cl-d, .dtag{ font-size: 11.5px; }
 }
 
 /* N3：手机正文回到 15px，导语不小于正文 */
@@ -5317,8 +5317,8 @@ html[lang="en"] .gd .gd-steps{ max-width: 68ch; }
   .gd-toc.has-x .gd-toc-nm{ display: inline; }
 }
 @media (max-width: 768px){
-  .row1 h3 .rtag, .module h2 .count{ font-size: 11px; }
-  .cat-ct i, .gd-links.gd-cards .is-mini .gd-link-k{ font-size: 11px; }
+  .row1 h3 .rtag, .module h2 .count{ font-size: 11.5px; }
+  .cat-ct i, .gd-links.gd-cards .is-mini .gd-link-k{ font-size: 11.5px; }
 }
 
 /* M4：首页详情按需加载时的占位与无 JS 兜底链接 */
@@ -5373,7 +5373,7 @@ header .top-right .search-btn .sb-q{ gap: 0; }
 .top-home svg{ width: 16px; height: 16px; display: block; }
 @media (max-width: 768px){
   .top-right{ right: 14px; gap: 6px; }
-  header .top-right .top-guides{ height: 28px; padding: 0 9px; font-size: 11px; }
+  header .top-right .top-guides{ height: 28px; padding: 0 9px; font-size: 11.5px; }
   header .top-right .search-btn{ width: 30px; height: 30px; flex-basis: 30px; }
   .top-tg, .top-home{ flex-basis: 30px; width: 30px; height: 30px; }
   .top-home svg{ width: 15px; height: 15px; }
@@ -5507,7 +5507,7 @@ html:not(.js) .gd-sp{ display: none; }
 .row2 .cn-ok{ margin-right: 5px; font-size: 10.5px; }
 @media (max-width: 768px){
   .row2 .cn-ok{ font-size: 9.5px; margin-right: 4px; }
-  .card .vcol .go{ font-size: 11px; }
+  .card .vcol .go{ font-size: 11.5px; }
   /* 金额列放宽到 52%：「加赠 100,000 credits」「30天270TH/s算力」这类长金额在 390 屏完整显示 */
   .row1 .vcol{ max-width: 52%; }
   .row1 .vcol .value{ height: 1.3em; line-height: 1.3em; }
@@ -5527,11 +5527,11 @@ html:not(.js) .gd-sp{ display: none; }
     padding: 6px 0; border-top: 1px solid var(--line);
   }
   .dp-card[data-cat="esim"] .dp-facts li:first-child{ border-top: 0; }
-  .dp-card[data-cat="esim"] .dp-facts li > span{ margin: 0; font-size: 11px; line-height: 1.45; }
+  .dp-card[data-cat="esim"] .dp-facts li > span{ margin: 0; font-size: 11.5px; line-height: 1.45; }
   .dp-card[data-cat="esim"] .dp-facts b{ font-size: 12.4px; }
   .dp-card[data-cat="esim"] .dp-facts .dp-fnote,
   .dp-card[data-cat="esim"] .dp-unk .dp-fnote{
-    display: block; margin-top: 2px; font-family: var(--font); font-size: 11px; line-height: 1.5;
+    display: block; margin-top: 2px; font-family: var(--font); font-size: 11.5px; line-height: 1.5;
     font-weight: 400; color: var(--ink-4);
   }
   .dp-card[data-cat="esim"] .dp-facts li.dp-yes,
@@ -5574,7 +5574,7 @@ html:not(.js) .gd-sp{ display: none; }
   .hero .stats-pill.mint,
   .hero .stats-pill.amber,
   .hero .stats-pill.stone,
-  .hero .hero-meta{ font-size: 10px; }
+  .hero .hero-meta{ font-size: 10.5px; }
   .hero .stats-pill .ic3d{ width: 11px; height: 11px; }
   .hot-tabs-mobile{ padding-top: 1px; }
 }
@@ -5594,7 +5594,7 @@ body.gd-ix .dp-wrap > .gd-cta{ padding-bottom: 4px; }
 .sp-ban{ position: relative; display: block; overflow: hidden; line-height: 0; border-radius: 14px;
   border: 1px solid var(--line); background: var(--card); box-shadow: var(--shadow-1); }
 .sp-ban img{ display: block; width: 100%; height: auto; max-height: 120px; object-fit: contain; }
-.sp-tag{ position: absolute; top: 6px; left: 6px; padding: 0 6px; border-radius: 8px; font-size: 11px; line-height: 18px;
+.sp-tag{ position: absolute; top: 6px; left: 6px; padding: 0 6px; border-radius: 8px; font-size: 11.5px; line-height: 18px;
   font-weight: 600; color: #57534E; background: rgba(255,255,255,.92); border: 1px solid rgba(28,25,23,.1); }
 .card.is-ban .sp-ban{ border: 0; border-radius: 0; box-shadow: none; }
 .dp-sp, .gd-sp-box{ display: grid; gap: 8px; margin: 22px 0; }
@@ -5641,7 +5641,7 @@ body.gd-ix .dp-wrap > .gd-cta{ padding-bottom: 4px; }
 .gd-toc .gd-toc-sub li{ margin: 0; counter-increment: gdsub; }
 .gd-toc .gd-toc-sub li::before{
   content: counter(gdsec) "." counter(gdsub); margin-right: 6px;
-  font-family: var(--mono); font-size: 11px; color: var(--ink-4, #9a8d80);
+  font-family: var(--mono); font-size: 11.5px; color: var(--ink-4, #9a8d80);
 }
 .gd-toc .gd-toc-sub a{ color: var(--ink-3); }
 @media (max-width: 768px){
@@ -5698,7 +5698,7 @@ body.gd-ix .dp-wrap > .gd-cta{ padding-bottom: 4px; }
 /* 小舌头：挂在框外顶边，底边与卡片上边框对齐（border-bottom: 0），像贴在框沿上的标签。
    pointer-events:none：手机卡片间距只有 4px，舌头压住上一张卡底部约 12px，不能吃掉那块的点击 */
 .ga-tag{ position: absolute; z-index: 3; left: 10px; bottom: 100%; padding: 1px 8px 0; pointer-events: none;
-  border-radius: 8px 8px 0 0; font-size: 11px; line-height: 15px; font-weight: 600;
+  border-radius: 8px 8px 0 0; font-size: 11.5px; line-height: 15px; font-weight: 600;
   color: var(--ink-2); background: var(--bg-deep); border: 1px solid var(--line); border-bottom: 0; }
 .ga-box > .adsbygoogle{ flex: 1 1 auto; min-height: 0; width: 100%; overflow: hidden; }
 /* AdSense 报未填充时整格收起，不留空框。2026-12-09 ?addebug=1 调试开关：<html> 带 ga-debug 时
