@@ -2,7 +2,7 @@
 title: "ECOS 免费试挖与 Rewards 攒算力：官方条款、提现门槛与风评风险"
 url: ecos-trial-mining-review
 description: "ECOS 免费 30 天 S21 XP 试挖不绑卡，THD 任务能攒算力但不能提现；法国 AMF 已把它列入黑名单、提现拖延成串——免费玩可以，别充值买合约。"
-category: crypto
+category: bank
 deals:
   - ecos-trial-mining-s21xp-30d
   - ecos-rewards-500thd-500btc

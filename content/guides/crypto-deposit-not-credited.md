@@ -2,7 +2,7 @@
 title: "加密货币转账未到账：用 TxID 查卡在哪步"
 url: crypto-deposit-not-credited
 description: "转出显示「已完成」只代表交易发出，对方要等确认数、Memo、网络都对上才入账；先用 TxID 在区块浏览器查，链上失败找转出方，成功未入账找接收方。"
-category: crypto
+category: bank
 deals:
   - coinbase-new-user-bonus
   - binance-lite-vouchers

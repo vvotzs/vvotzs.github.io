@@ -65,7 +65,6 @@ content:
             - { value: esim, label: eSIM }
             - { value: bank, label: 海外卡与汇款 }
             - { value: software, label: 软件 }
-            - { value: crypto, label: 加密货币 }
       - name: date
         label: 发布日期
         type: date
@@ -837,7 +836,6 @@ content:
             - { value: esim, label: eSIM }
             - { value: bank, label: 海外卡与汇款 }
             - { value: software, label: 软件 }
-            - { value: crypto, label: 加密货币 }
       - name: all_deals_in
         label: 这些分类的详情页全挂本文（可选，多选；所选分类下每个详情页底部都出本文入口，以后新条目也自动挂）
         type: select
@@ -849,7 +847,6 @@ content:
             - { value: esim, label: eSIM }
             - { value: bank, label: 海外卡与汇款 }
             - { value: software, label: 软件 }
-            - { value: crypto, label: 加密货币 }
       - name: modified
         label: 最后改动（可选；只删改文字、没重新核验事实时填当天，搜索引擎看到的更新日期跟着走）
         type: date
@@ -1451,15 +1448,6 @@ content:
           value: "{fields.url}"
           label: "{fields.title} · {fields.url}"
           search: title,url
-      - name: crypto
-        label: 加密货币 分类页「更多」顶部文章（按页面从上到下的顺序；没列的新文章自动排在末尾）
-        type: reference
-        options:
-          collection: guides
-          multiple: true
-          value: "{fields.url}"
-          label: "{fields.title} · {fields.url}"
-          search: title,url
   - name: home_ads
     label: 首页广告卡
     type: file
@@ -1467,22 +1455,6 @@ content:
     fields:
       - name: ai
         label: AI 分区广告卡（卡上标「广告」，整张卡点开就是链接，不展开、不进搜索；只有搜索关键词时才隐藏，筛选、换排序时照常出现）
-        type: object
-        list: true
-        fields:
-          - { name: enabled, label: 显示, type: boolean, default: true }
-          - { name: type, label: 类型（自制卡片 = 下面填标题 / 链接 / 图；Google 广告 = 由 AdSense 自动出广告，标题 / 链接 / 图都不用填）, type: select, default: card, options: { values: [ { value: card, label: 自制卡片 }, { value: google, label: Google 广告 } ] } }
-          - { name: ad_slot, label: Google 广告位 ID（仅类型选 Google 广告时用；不填默认 4414926028）, type: string }
-          - { name: position, label: 放第几张（1 = 最前，默认 3）, type: number, default: 3, options: { min: 1, max: 5, step: 1 } }
-          - { name: title, label: 标题（中文页；自制卡片必填）, type: string }
-          - { name: title_en, label: 标题（英文页；不填则英文页不显示这张）, type: string }
-          - { name: desc, label: 说明（可选，一句话）, type: string }
-          - { name: desc_en, label: 说明（英文，可选）, type: string }
-          - { name: url, label: 链接（http 或 https 开头；自制卡片必填）, type: string }
-          - { name: image, label: 图标（可选，正方形小图；不传显示标题首字）, type: image }
-          - { name: banner, label: 广告图（可选，建议 640×200 即 320×100 @2x；填了整卡只显示图，最高 120px）, type: image }
-      - name: crypto
-        label: 加密货币 分区广告卡（卡上标「广告」，整张卡点开就是链接，不展开、不进搜索；只有搜索关键词时才隐藏，筛选、换排序时照常出现）
         type: object
         list: true
         fields:
@@ -1632,85 +1604,6 @@ content:
             - { name: banner, label: 广告图（可选，建议 640×200 即 320×100 @2x；填了整卡只显示图，最高 120px）, type: image }
         - name: apps
           label: 会员权益 小节
-          type: object
-          list: true
-          fields:
-            - { name: enabled, label: 显示, type: boolean, default: true }
-            - { name: type, label: 类型（自制卡片 = 下面填标题 / 链接 / 图；Google 广告 = 由 AdSense 自动出广告，标题 / 链接 / 图都不用填）, type: select, default: card, options: { values: [ { value: card, label: 自制卡片 }, { value: google, label: Google 广告 } ] } }
-            - { name: ad_slot, label: Google 广告位 ID（仅类型选 Google 广告时用；不填默认 4414926028）, type: string }
-            - { name: position, label: 放第几张（1 = 最前，默认 3）, type: number, default: 3, options: { min: 1, max: 30, step: 1 } }
-            - { name: title, label: 标题（中文页；有图时作图片说明；自制卡片必填）, type: string }
-            - { name: title_en, label: 标题（英文页；不填则英文页不显示这张）, type: string }
-            - { name: desc, label: 说明（可选，一句话；有图时不显示）, type: string }
-            - { name: desc_en, label: 说明（英文，可选）, type: string }
-            - { name: url, label: 链接（http 或 https 开头；自制卡片必填）, type: string }
-            - { name: banner, label: 广告图（可选，建议 640×200 即 320×100 @2x；填了整卡只显示图，最高 120px）, type: image }
-        - name: more
-          label: 更多... 小节
-          type: object
-          list: true
-          fields:
-            - { name: enabled, label: 显示, type: boolean, default: true }
-            - { name: type, label: 类型（自制卡片 = 下面填标题 / 链接 / 图；Google 广告 = 由 AdSense 自动出广告，标题 / 链接 / 图都不用填）, type: select, default: card, options: { values: [ { value: card, label: 自制卡片 }, { value: google, label: Google 广告 } ] } }
-            - { name: ad_slot, label: Google 广告位 ID（仅类型选 Google 广告时用；不填默认 4414926028）, type: string }
-            - { name: position, label: 放第几张（1 = 最前，默认 3）, type: number, default: 3, options: { min: 1, max: 30, step: 1 } }
-            - { name: title, label: 标题（中文页；有图时作图片说明；自制卡片必填）, type: string }
-            - { name: title_en, label: 标题（英文页；不填则英文页不显示这张）, type: string }
-            - { name: desc, label: 说明（可选，一句话；有图时不显示）, type: string }
-            - { name: desc_en, label: 说明（英文，可选）, type: string }
-            - { name: url, label: 链接（http 或 https 开头；自制卡片必填）, type: string }
-            - { name: banner, label: 广告图（可选，建议 640×200 即 320×100 @2x；填了整卡只显示图，最高 120px）, type: image }
-      - name: crypto
-        label: 加密货币 分类页（按小节放；广告卡标「广告」，整张卡是链接）
-        type: object
-        fields:
-        - name: exchange
-          label: 交易所奖励 小节
-          type: object
-          list: true
-          fields:
-            - { name: enabled, label: 显示, type: boolean, default: true }
-            - { name: type, label: 类型（自制卡片 = 下面填标题 / 链接 / 图；Google 广告 = 由 AdSense 自动出广告，标题 / 链接 / 图都不用填）, type: select, default: card, options: { values: [ { value: card, label: 自制卡片 }, { value: google, label: Google 广告 } ] } }
-            - { name: ad_slot, label: Google 广告位 ID（仅类型选 Google 广告时用；不填默认 4414926028）, type: string }
-            - { name: position, label: 放第几张（1 = 最前，默认 3）, type: number, default: 3, options: { min: 1, max: 30, step: 1 } }
-            - { name: title, label: 标题（中文页；有图时作图片说明；自制卡片必填）, type: string }
-            - { name: title_en, label: 标题（英文页；不填则英文页不显示这张）, type: string }
-            - { name: desc, label: 说明（可选，一句话；有图时不显示）, type: string }
-            - { name: desc_en, label: 说明（英文，可选）, type: string }
-            - { name: url, label: 链接（http 或 https 开头；自制卡片必填）, type: string }
-            - { name: banner, label: 广告图（可选，建议 640×200 即 320×100 @2x；填了整卡只显示图，最高 120px）, type: image }
-        - name: trading
-          label: 限时活动 小节
-          type: object
-          list: true
-          fields:
-            - { name: enabled, label: 显示, type: boolean, default: true }
-            - { name: type, label: 类型（自制卡片 = 下面填标题 / 链接 / 图；Google 广告 = 由 AdSense 自动出广告，标题 / 链接 / 图都不用填）, type: select, default: card, options: { values: [ { value: card, label: 自制卡片 }, { value: google, label: Google 广告 } ] } }
-            - { name: ad_slot, label: Google 广告位 ID（仅类型选 Google 广告时用；不填默认 4414926028）, type: string }
-            - { name: position, label: 放第几张（1 = 最前，默认 3）, type: number, default: 3, options: { min: 1, max: 30, step: 1 } }
-            - { name: title, label: 标题（中文页；有图时作图片说明；自制卡片必填）, type: string }
-            - { name: title_en, label: 标题（英文页；不填则英文页不显示这张）, type: string }
-            - { name: desc, label: 说明（可选，一句话；有图时不显示）, type: string }
-            - { name: desc_en, label: 说明（英文，可选）, type: string }
-            - { name: url, label: 链接（http 或 https 开头；自制卡片必填）, type: string }
-            - { name: banner, label: 广告图（可选，建议 640×200 即 320×100 @2x；填了整卡只显示图，最高 120px）, type: image }
-        - name: airdrop
-          label: 空投积分 小节
-          type: object
-          list: true
-          fields:
-            - { name: enabled, label: 显示, type: boolean, default: true }
-            - { name: type, label: 类型（自制卡片 = 下面填标题 / 链接 / 图；Google 广告 = 由 AdSense 自动出广告，标题 / 链接 / 图都不用填）, type: select, default: card, options: { values: [ { value: card, label: 自制卡片 }, { value: google, label: Google 广告 } ] } }
-            - { name: ad_slot, label: Google 广告位 ID（仅类型选 Google 广告时用；不填默认 4414926028）, type: string }
-            - { name: position, label: 放第几张（1 = 最前，默认 3）, type: number, default: 3, options: { min: 1, max: 30, step: 1 } }
-            - { name: title, label: 标题（中文页；有图时作图片说明；自制卡片必填）, type: string }
-            - { name: title_en, label: 标题（英文页；不填则英文页不显示这张）, type: string }
-            - { name: desc, label: 说明（可选，一句话；有图时不显示）, type: string }
-            - { name: desc_en, label: 说明（英文，可选）, type: string }
-            - { name: url, label: 链接（http 或 https 开头；自制卡片必填）, type: string }
-            - { name: banner, label: 广告图（可选，建议 640×200 即 320×100 @2x；填了整卡只显示图，最高 120px）, type: image }
-        - name: cards
-          label: U卡 小节
           type: object
           list: true
           fields:
@@ -2200,7 +2093,7 @@ content:
           - { name: desc_en, label: 说明（英文，可选）, type: string }
           - { name: url, label: 链接（http 或 https 开头；自制卡片必填）, type: string }
           - { name: banner, label: 广告图（可选，建议 640×200 即 320×100 @2x；填了整卡只显示图，最高 120px）, type: image }
-          - { name: category, label: 只在某分类筛选时出现（可选）, type: select, options: { values: [ai, crypto, bank, cloud, esim, software] } }
+          - { name: category, label: 只在某分类筛选时出现（可选）, type: select, options: { values: [ai, bank, cloud, esim, software] } }
   - name: guide_page_ads
     label: 文章页广告卡
     type: file
@@ -2208,21 +2101,6 @@ content:
     fields:
       - name: ai
         label: AI 文章页（提醒之后、来源之前，只显示第一张启用的）
-        type: object
-        list: true
-        fields:
-          - { name: enabled, label: 显示, type: boolean, default: true }
-          - { name: type, label: 类型（自制卡片 = 下面填标题 / 链接 / 图；Google 广告 = 由 AdSense 自动出广告，标题 / 链接 / 图都不用填）, type: select, default: card, options: { values: [ { value: card, label: 自制卡片 }, { value: google, label: Google 广告 } ] } }
-          - { name: ad_slot, label: Google 广告位 ID（仅类型选 Google 广告时用；不填默认 4414926028）, type: string }
-          - { name: position, label: 优先级（这里只显示一张：启用的里数字最小的胜出；默认 3）, type: number, default: 3, options: { min: 1, max: 30, step: 1 } }
-          - { name: title, label: 标题（中文页；有图时作图片说明；自制卡片必填）, type: string }
-          - { name: title_en, label: 标题（英文页；不填则英文页不显示这张）, type: string }
-          - { name: desc, label: 说明（可选，一句话；有图时不显示）, type: string }
-          - { name: desc_en, label: 说明（英文，可选）, type: string }
-          - { name: url, label: 链接（http 或 https 开头；自制卡片必填）, type: string }
-          - { name: banner, label: 广告图（可选，建议 640×200 即 320×100 @2x；填了整卡只显示图，最高 120px）, type: image }
-      - name: crypto
-        label: 加密货币 文章页（提醒之后、来源之前，只显示第一张启用的）
         type: object
         list: true
         fields:

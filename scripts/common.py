@@ -217,11 +217,12 @@ def _sitemap_groups(deals: list[dict], today_iso: str, zh_only: set[str] | froze
     add_pair(SITE_URL, SITE_URL + "en/", home_last, "daily", "1.0", "1.0")
 
     # 分类目录页：每个分类中英各一份，lastmod 取该分类里最新一次核验 / 收录的日期。
-    # 2026-12-13：在架 0 条的分类（crypto）不进 sitemap——中英两条连同 hreflang 一起摘掉，
-    # 有在架条目后自动恢复。分类页本身仍 200；在架 0 时页面自己写 noindex, follow
-    # （同日站长点单「1234」，见 build_site.render_category_page），有货重建后自动回 index。
+    # crypto 的分类页 2026-12-13 已删（站长「删」），不在 CAT_PAGE_SLUGS 里，这里自然不列。
+    # 其余分类：在架 0 条时中英两条连同 hreflang 一起摘掉，有在架条目后自动恢复；
+    # 页面本身仍 200，在架 0 时页面自己写 noindex, follow（同日站长点单「1234」，见
+    # build_site.render_category_page），有货重建后自动回 index。
     live_cats = {str(d.get("category") or "") for d in all_deals if d.get("status") != "expired"}
-    for slug in CAT_META:
+    for slug in CAT_PAGE_SLUGS:
         if slug not in live_cats:
             continue
         cat_last = max(
@@ -425,6 +426,13 @@ CAT_META = {
     "esim": {"label": "全球 eSIM 指南", "search": "eSIM 流量 指南 漫游"},
     "software": {"label": "软件与数字服务", "search": "软件 数字服务 学生优惠"},
 }
+
+# 2026-12-13 站长「删」：币圈分类页下架——/category/crypto/ 与 /en/category/crypto/ 构建时不再生成
+# （线上变 404）。数据层不动：14 条 category: crypto 的历史条目照旧（详情页 URL 不动、照常可开可搜），
+# CAT_META 里也留着 crypto（详情页小徽标、搜索索引的分类别名、CMS 表单要靠它）。
+# 凡是要落到分类列表页的地方（生成分类页 / 分类切换胶囊 / 归档页分类胶囊 / sitemap / 详情页面包屑 /
+# 指南页底 CTA）都改认这一份「真的有页面」的分类表，别再按 CAT_META 铺。
+CAT_PAGE_SLUGS = tuple(s for s in CAT_META if s != "crypto")
 
 
 # ---------------------------------------------------------------- 违禁词

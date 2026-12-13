@@ -21,6 +21,10 @@ bank:
   - topcashback-asda-mobile-uk-esim
   - wise-account-deactivated
   - topcashback-missing-cashback-claim
+# 2026-12-13：原 crypto 分类的两篇（现 category: bank）排在这里，位置在首屏 5 张之后，
+# 分类页可见卡片与顺序不变，只是回到筛选体系里（指南筛选的 bank 胶囊能筛出）。
+  - ecos-trial-mining-review
+  - crypto-deposit-not-credited
 ai:
   - meta-muse-eu-guide
   - free-ai-api-credits
@@ -41,6 +45,3 @@ cloud:
 software:
   - winxdvd-christmas-giveaway
   - github-student-pack-rejected
-crypto:
-  - ecos-trial-mining-review
-  - crypto-deposit-not-credited

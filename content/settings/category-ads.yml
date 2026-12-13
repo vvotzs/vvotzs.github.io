@@ -83,9 +83,8 @@ cloud:
   - type: google
     ad_slot: '4414926028'
     position: 5
-# 2026-12-13：crypto 在架 0 条（页面结构保留、保持 index），补一个空键，和 Pages CMS 表单的
-# 六个分类对齐，避免「CMS 看得到、文件里没有」。不配任何广告卡。
-crypto: {}
+# 2026-12-13：crypto 在架 0 条，且 12-13 站长「删」把币圈分类页整个删了（/category/crypto/ 变 404），
+# 这份分类页广告卡配置里的 crypto 段已随之去掉，不再留一个没有页面的空键。
 software:
   student:
   - type: google

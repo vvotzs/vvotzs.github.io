@@ -48,6 +48,7 @@ from common import (  # noqa: E402
     ARCHIVE_DIR,
     ARCHIVE_DIR_EN,
     CAT_META,
+    CAT_PAGE_SLUGS,
     CATEGORY_DIR,
     CATEGORY_DIR_EN,
     CLOSING_SLOTS,
@@ -2975,7 +2976,7 @@ def jump_card(deal: dict, en: dict, today, rank: int | None = None) -> str:
 # 六个分类分区各一组；每张填标题、说明、链接、可选图标、位置（第几张，默认 3）。卡上标「广告 / Ad」，
 # 链接 rel="sponsored noopener"，不展开（无手风琴）、不进搜索、不计条数；筛选 / 换排序后按可见第 N 张插（不够放末尾），只有搜索关键词时 app.js 收起。可填 banner 广告图，填了整张卡只显示图。
 # 英文页只在填了英文标题时出；关掉 enabled 或标题 / 链接留空 = 不显示。
-HOME_AD_CATS = ("ai", "crypto", "bank", "cloud", "esim", "software")
+HOME_AD_CATS = ("ai", "bank", "cloud", "esim", "software")
 # 首页分区第一页的条数：手机 5 条（app.js PAGE_SIZE）、桌面 8 条（PAGE_SIZE_LG）。
 # 广告 position 超过 5 就会掉到看不见的翻页页里，构建时报警（2026-12-09）。
 HOME_AD_PAGE_MAX = 5
@@ -3911,14 +3912,22 @@ def render_deal_page(deal: dict, en: dict, lang: str, today, en_map: dict, relat
     home = "/en/" if is_en else "/"
     # 面包屑 / JSON-LD / 页脚导航里的分类名都指向静态分类目录页，
     # 不再回首页锚点：目录页能接住「AI 工具有哪些免费额度」这类分类级搜索。
-    cat_href = "/" + cat_path(cat, lang) if cat in CAT_META else home + "#" + cat
+    # 2026-12-13：crypto 分类页已删（站长「删」），这类条目没有列表页可指——
+    # 可见面包屑的第二项降为纯文字（.dp-cur 类已有），JSON-LD 不写分类那一项，
+    # 绝不链到 /category/crypto/ 这种 404。
+    cat_page = cat in CAT_PAGE_SLUGS
+    cat_href = "/" + cat_path(cat, lang) if cat_page else home + "#" + cat
+    cat_crumb_html = (
+        f'<a href="{cat_href}">{cat_label}</a>' if cat_page
+        else f'<span class="dp-cur">{cat_label}</span>'
+    )
     other = "/d/" if is_en else "/en/d/"
     switch_href = other + deal_id + "/"
     # 英文侧暂停的条目（hold_back_broken）：中文页不写 en hreflang，语言钮去英文分类页
     # （/en/d/<id>/ 只是指回本页的跳转占位，点过去会绕回来）
     en_held = not is_en and deal_id in _EN_HELD
     if en_held:
-        switch_href = "/" + cat_path(cat, "en") if cat in CAT_META else "/en/"
+        switch_href = "/" + cat_path(cat, "en") if cat_page else "/en/"
     switch_lang = "zh-CN" if is_en else "en"
     # 只中文 / 英文侧暂停（en_held）：按钮的实际去处是英文分类页，不是这一条的英文版（2026-12-08 #8）
     switch_aria = ui("dp_switch_aria_held") if en_held else (
@@ -3950,6 +3959,19 @@ def render_deal_page(deal: dict, en: dict, lang: str, today, en_map: dict, relat
     og_locale = "en_US" if is_en else "zh_CN"
     og_locale_alt = "zh_CN" if is_en else "en_US"
 
+    # 面包屑 JSON-LD（2026-12-13）：分类页已删的分类（crypto）不写分类那一项，末项位置顺延——
+    # 免得结构化数据里留下指向 404 的分类地址。有分类页的分类跟以前逐字一致。
+    crumb_items = [
+        {"@type": "ListItem", "position": 1, "name": ui("dp_crumb_home"),
+         "item": SITE_URL + ("en/" if is_en else "")},
+    ]
+    if cat_page:
+        crumb_items.append({"@type": "ListItem", "position": 2, "name": cat_plain,
+                            "item": cat_url(cat, lang)})
+    # 2026-12-05 审计：末项也带 item（当前页规范网址），GSC 面包屑不再报缺 item
+    crumb_items.append({"@type": "ListItem", "position": len(crumb_items) + 1,
+                        "name": title_text, "item": canon})
+
     ld = [
         {
             "@context": "https://schema.org",
@@ -3969,22 +3991,7 @@ def render_deal_page(deal: dict, en: dict, lang: str, today, en_map: dict, relat
             "@context": "https://schema.org",
             "@type": "BreadcrumbList",
             "@id": canon + "#breadcrumb",
-            "itemListElement": [
-                {
-                    "@type": "ListItem",
-                    "position": 1,
-                    "name": ui("dp_crumb_home"),
-                    "item": SITE_URL + ("en/" if is_en else ""),
-                },
-                {
-                    "@type": "ListItem",
-                    "position": 2,
-                    "name": cat_plain,
-                    "item": cat_url(cat, lang) if cat in CAT_META else SITE_URL + ("en/" if is_en else "") + "#" + cat,
-                },
-                # 2026-12-05 审计：末项也带 item（当前页规范网址），GSC 面包屑不再报缺 item
-                {"@type": "ListItem", "position": 3, "name": title_text, "item": canon},
-            ],
+            "itemListElement": crumb_items,
         },
     ]
 
@@ -4143,7 +4150,7 @@ def render_deal_page(deal: dict, en: dict, lang: str, today, en_map: dict, relat
     <nav class="dp-crumbs" {al(*U['dp_crumb_aria'])}>
       <a href="{home}">{ui('dp_crumb_home')}</a>
       <span class="dp-sep" aria-hidden="true">/</span>
-      <a href="{cat_href}">{cat_label}</a>
+      {cat_crumb_html}
     </nav>
 
     {archive_html}
@@ -7355,7 +7362,7 @@ def order_category_deals(deals: list[dict], slug: str, today=None, lang: str = "
 # 不进入 cat-list，不影响卡片排序与计数。
 # 2026-12-03 晚：一份分类可以挂多篇（eSIM / bank 同时挂两篇 TopCashback 提醒卡），
 # 所以值统一写成列表（顺序即页面上从上到下的顺序）。
-CAT_GUIDE_SLUGS = {c: () for c in ("esim", "bank", "ai", "cloud", "software", "crypto")}
+CAT_GUIDE_SLUGS = {c: () for c in ("esim", "bank", "ai", "cloud", "software")}
 # 2026-12-07 起全部指南都是 content/guides/*.md（Pages CMS「文章」集合，见 md_guides.py），GUIDES 只从这里来。
 # 顺序：GUIDE_ORDER（原手写 30 篇，详情页「所在指南」的先后与之一致）在前，其余按 md 读入顺序；
 # 写了分类、还没排进「分类页文章」的新文章追加到所属分类「更多」小节末尾；文件删掉的 slug 自动跳过。
@@ -7401,7 +7408,7 @@ for _slug, _g in GUIDES.items():
         if _c in CAT_GUIDE_SLUGS and _slug not in CAT_GUIDE_SLUGS[_c]:
             CAT_GUIDE_SLUGS[_c] = tuple(CAT_GUIDE_SLUGS[_c]) + (_slug,)
 for _slug, _g in GUIDES.items():
-    if _slug not in _PLACED:
+    if _slug not in _PLACED and _g["cat"] in CAT_GUIDE_SLUGS:  # crypto 分类页已删，不再补挂
         CAT_GUIDE_SLUGS[_g["cat"]] = tuple(CAT_GUIDE_SLUGS.get(_g["cat"], ())) + (_slug,)
 
 
@@ -7900,10 +7907,11 @@ def render_category_page(
             f'<ul class="cat-latest-list">{"".join(latest_lis)}</ul></section>'
         )
 
-    # 其他分类的横向切换条（不包含当前分类），图标与首页分区一致；在架 0 条的分类不进入口
+    # 其他分类的横向切换条（不包含当前分类），图标与首页分区一致；
+    # 没有分类页的分类（crypto，2026-12-13 删页）与在架 0 条的分类都不进入口。
     chips = []
     for other_slug, other_meta in CAT_META.items():
-        if other_slug == slug:
+        if other_slug == slug or other_slug not in CAT_PAGE_SLUGS:
             continue
         if live_slugs is not None and other_slug not in live_slugs:
             continue
@@ -8124,7 +8132,10 @@ def render_category_page(
 
 
 def write_category_pages(deals: list[dict], en_map: dict, today, zh_only: list[dict] | None = None) -> int:
-    """重建 category/ 与 en/category/：先整目录删掉，再按 6 个分类各写中英两份。
+    """重建 category/ 与 en/category/：先整目录删掉，再按 CAT_PAGE_SLUGS 各写中英两份。
+
+    2026-12-13 站长「删」：crypto 不在 CAT_PAGE_SLUGS 里，币圈分类页不再生成（中英两页一起变 404）；
+    整目录重写的写法顺带把旧产物 category/crypto/ 节点也清干净。"
 
     zh_only：英文侧暂停的条目（hold_back_broken）——中文分类页照列（中文详情页本来就在架，
     2026-12-07 #12），英文分类页只列 deals。"""
@@ -8144,7 +8155,7 @@ def write_category_pages(deals: list[dict], en_map: dict, today, zh_only: list[d
     live_zh = {str(d.get("category") or "") for d in deals + zh_only if d.get("status") != "expired"}
     live_en = {str(d.get("category") or "") for d in deals if d.get("status") != "expired"}
     count = 0
-    for slug in CAT_META:
+    for slug in CAT_PAGE_SLUGS:
         cat_zh = pick_cat(deals + zh_only, slug, "zh")
         cat_en = pick_cat(deals, slug, "en")
         expired_n = len([d for d in deals if d.get("category") == slug and d.get("status") == "expired"])
@@ -8609,9 +8620,9 @@ def gi_search_parts(lang: str) -> tuple[str, str]:
     return btn, modal
 
 
-GI_FILTER_CATS = ("ai", "crypto", "bank", "cloud", "esim", "software")
+GI_FILTER_CATS = ("ai", "bank", "cloud", "esim", "software")
 GI_FILTER_LABEL = {
-    "ai": ("AI 工具", "AI tools"), "crypto": ("加密货币", "Crypto"), "bank": ("海外卡与汇款", "Banking"),
+    "ai": ("AI 工具", "AI tools"), "bank": ("海外卡与汇款", "Banking"),
     "cloud": ("云服务", "Cloud"), "esim": ("eSIM", "eSIM"), "software": ("软件", "Software"),
 }
 
@@ -10103,6 +10114,25 @@ def render_prose_guide_page(guide: dict, deals_by_id: dict, en_map: dict, today,
             f'<a href="/{e(deal_path(cta_deal, lang))}">{icon("bank", "gd-cta-i")}'
             f'{e(_gd(guide["cta"]["deal"], is_en))}</a>'
         )
+    # 2026-12-13：分类页已删（crypto）的文章不再出「看全部 X 优惠」这枚 CTA——指过去是 404，
+    # 没有页可落就干脆不出一颗空按钮；页底 CTA 整块跟着不出（那块里只有它和一直在关着的 cta.deal）。
+    # 其他分类逐字不变。
+    cta_main_html = (
+        f'<a class="gd-cta-main" href="/{e(cat_path(cat_slug, lang))}">'
+        f'{e(_gd(guide["cta"]["main"], is_en))}'
+        '<span class="cta-arr" aria-hidden="true">→</span></a>'
+        if cat_slug in CAT_PAGE_SLUGS else ""
+    )
+    cta_nav_html = ""
+    if cat_slug in CAT_PAGE_SLUGS or cta_deal_html:
+        # 分行拼而不是塞在模板里的一行：compact_html 会去掉行首缩进但保留换行，
+        # 这样非 crypto 的文章页产物与改前逐字节一致（不影响任何已有页面）。
+        cta_nav_html = (
+            f'<nav class="gd-cta" aria-label="{e(ui("cat_aria"))}">\n'
+            f'        {cta_main_html}\n'
+            f'        {cta_deal_html}\n'
+            f'      </nav>'
+        )
 
     # 文章式指南里的 table 块（2026-12-04 OpenCode 免费模型指南）：页面上有 .gd-table 时
     # check_schema 要求带 ItemList。只收表里带站内详情页 id 的行（ItemList 每条必须落到 /d/），
@@ -10360,10 +10390,7 @@ def render_prose_guide_page(guide: dict, deals_by_id: dict, en_map: dict, today,
 
     <div class="gd-end">
       {endnote_html}
-      <nav class="gd-cta" aria-label="{e(ui('cat_aria'))}">
-        <a class="gd-cta-main" href="/{e(cat_path(cat_slug, lang))}">{e(_gd(guide['cta']['main'], is_en))}<span class="cta-arr" aria-hidden="true">→</span></a>
-        {cta_deal_html}
-      </nav>
+      {cta_nav_html}
     </div>
   </div>
 </main>
@@ -10854,6 +10881,8 @@ def render_archive_page(archived: list[dict], en_map: dict, today, lang: str,
 
     chips = []
     for slug, meta in CAT_META.items():
+        if slug not in CAT_PAGE_SLUGS:  # crypto 分类页 2026-12-13 已删，别再链过去
+            continue
         if live_slugs is not None and slug not in live_slugs:
             continue
         label = CAT_EN.get(slug, (meta["label"], ""))[0] if is_en else meta["label"]
@@ -12859,7 +12888,7 @@ html:not(.js) .module:not(.hot-strip) .pager-bar{{ display: none; }}</style></no
     links_pages = write_links_pages(today)
     # 2 个链接合集页：/i/ 与 /en/i/（页头「社区」圆钮指向这里）
     linkbio_pages = write_linkbio_pages(today)
-    # 6 大类 × 中英 = 12 个静态目录页
+    # 分类目录页：CAT_PAGE_SLUGS 里每个分类 × 中英（2026-12-13 起 5 类 = 10 页，crypto 页已删）
     cat_pages = write_category_pages(deals, en_map, today, zh_only)
     # 常青指南页：/guides/ 与 /en/guides/ 汇总页 + /guides/<slug>/ 与 /en/guides/<slug>/ 各篇
     # 指南渲染也要拿到本次整条暂停的条目：指南里引用到它们时按 _HELD_IDS 跳过该行，
