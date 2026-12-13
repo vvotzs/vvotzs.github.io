@@ -1,7 +1,7 @@
 ---
 title: "eSIM 出发前能测什么、不能测什么：自检清单"
 url: test-esim-before-travel
-description: "出发前能验的只有四样：机型装不装得上、装完线路在不在、双卡怎么摆、主号还收不收得到验证码；流量和热点必须落地连上当地网才测得了，别硬试。"
+description: "出发前能验五样：机型装不装得上、装完线路在不在、双卡怎么摆、主号验证码还到不到、Wi-Fi Calling 打不打得通；流量和热点必须落地连上当地网才测得了。"
 category: esim
 date: 2026-12-13T18:55
 verified: 2026-12-13
@@ -12,29 +12,31 @@ related_guides:
   - free-esim-trials
   - free-test-esim-qr-codes
   - esim-compatible-phones-devices-list
+  - why-apps-detect-real-region-on-roaming-esim
 title_en: "How to Test an eSIM Before Travel: 5 Checks"
-description_en: "Four things a phone lets you check before you fly: the model, the install, the line setup and whether bank codes still arrive. Data waits for landing."
+description_en: "Five things a phone lets you check before you fly: the model, the install, the line setup, bank codes and a Wi-Fi call. Data waits for landing."
 read_note_en: "Apple support 109317, 118569 and 123879, Airalo's help centre (coverage, validity policy, APN), Saily's activation and APN articles, and Ubigi's install and activation pages, read 13 Dec 2026; day-pass triggers and Wi-Fi Calling country lists are covered in our pre-flight dual-SIM guide, not repeated here."
 body_en: |
   Testing a travel eSIM before you fly goes wrong in one predictable way: people install it, see no data, and decide the plan is broken. Installing is the part you can finish at home; the connection is not. This page goes through what a phone can really verify before departure, what only works after landing, and the order to do it in.
 
-  ## The short answer: five checks, one that has to wait
+  ## The short answer: five checks you can finish at home
 
   - **Testable, the hardware**: *#06# for a 32-digit EID, the carrier lock on iPhone, and whether your regional model has an eSIM at all — see Step 1.
   - **Testable, the install**: over Wi-Fi the travel eSIM should appear as a second line you can switch on and choose for data — see Step 2.
   - **Testable, the line setup**: which line carries data, roaming off on the home line, and where the APN and roaming switches live — see Step 3.
   - **Testable, the codes**: make the travel eSIM the data line, then trigger one bank code and watch it reach the home line — see Step 4.
-  - **Not testable**: data, hotspot, speed, Wi-Fi Calling abroad and how apps see you. All of that waits for landing.
+  - **Testable, Wi-Fi Calling**: switch it on, then place a call with Airplane mode plus Wi-Fi; a connected call proves the switch and the account — see Step 5.
+  - **Not testable**: data, hotspot, speed, Wi-Fi Calling from abroad and how apps see you. All of that waits for landing.
 
   ## Step 1: check that this phone can hold an eSIM
 
   This step costs nothing and takes five minutes, and everything else rests on it: a locked or incompatible phone refuses a perfectly good plan.
 
-  - **Look for an eUICC**: Type \*#06# in the dialler. A 32-digit EID means there is eSIM hardware inside; IMEI and MEID alone mean this phone cannot hold a profile.
+  - **Look for an eUICC**: Type \*#06# in the dialler. A 32-digit EID means there is eSIM hardware inside; IMEI and MEID alone mean this phone cannot hold a profile. A few Android builds hide the EID from that code, so the EID line in Settings is the tie-breaker.
   - **iPhone, the lock**: Settings > General > About > Carrier Lock must read No SIM restrictions. A locked phone refuses another carrier's profile even when the EID is there.
   - **Android has no lock screen**: Seeing Add eSIM proves nothing, because locked phones show it too. Ask the carrier, check its own app, or insert another carrier's SIM and see whether it registers.
-  - **The regional build decides it**: iPhone 17 and 18 models bought in the US, Canada, Mexico, Japan, Guam and six Gulf states have no SIM tray, and in mainland China only the iPhone 18 Pro, 18 Pro Max, Duo, 17e and Air support eSIM. The model name is not the answer; the market is.
-  - **How many lines fit**: iPhone 13 and later run two eSIMs at once, so a home eSIM plus a travel eSIM is fine; phones that keep a tray pair one card with one eSIM. A mainland-China iPhone holds at most two eSIMs, and a deleted mainland eSIM can only be restored at a carrier store.
+  - **The regional build decides it**: iPhone 17 and 18 models bought in the US, US Virgin Islands, Canada, Mexico, Japan, Guam and six Gulf states have no SIM tray, and in mainland China only the iPhone 18 Pro, 18 Pro Max, Duo, 17e and Air support eSIM. The model name is not the answer; the market is.
+  - **How many lines fit**: iPhone 13 and later run two eSIMs at once, with or without a tray, so a home eSIM plus a travel eSIM is fine; most Android phones pair one card with one eSIM. A mainland-China iPhone holds at most two eSIMs, and a deleted mainland eSIM can only be restored at a carrier store.
   - **No tray means no plan B**: iPhone Air, Duo and US iPhone 14 and later have no SIM slot, so if the profile will not install there is no physical-card rescue at the airport.
 
   ## Step 2: install the travel eSIM and recognise a finished install
@@ -42,7 +44,7 @@ body_en: |
   Installing is the only part you can finish completely before departure, so do it while the Wi-Fi is fast and support is awake. Success is not "no error message": it is a line that exists in settings and can be switched on.
 
   - **Read the validity policy first**: most packages start counting at the first connection, but a rare few start at installation — those begin burning the moment you scan.
-  - **Install over Wi-Fi**: installation needs internet; Ubigi recommends Wi-Fi and one of its help pages says Android can only install a new profile over Wi-Fi, and Saily adds that an active call blocks the install.
+  - **Install over a real connection**: installing needs internet, over Wi-Fi or cellular data; Ubigi recommends a stable Wi-Fi network, and Saily adds that an active call blocks the install.
   - **Give it a few minutes**: Airalo says activation can take a few minutes and asks you not to leave the screen, and Saily adds that installation takes up to four minutes and may finish in the background after an error, so look in the SIM settings before retrying — installing the same eSIM twice is what causes the error.
   - **What success looks like**: a second line appears, can be switched on, labelled, and chosen as the data line; with no coverage it reads No Service or Searching, which is the normal resting state rather than a broken profile.
   - **Do not delete it afterwards**: codes are usually single-use. Public Airalo eSIMs generally cannot be reinstalled, Ubigi allows five reinstalls, and Saily's in-app Delete eSIM is permanent, so remove the line in the phone's settings instead.
@@ -67,9 +69,7 @@ body_en: |
   - **SMS is not data**: receiving a text needs no mobile data and does not touch the travel eSIM's allowance; a data-only plan is not a reason for codes to stop.
   - **Test it the moment the data line moves**: trigger one bank code from the app after switching data to the travel eSIM, and confirm it still lands on the home line. This is what catches a wrongly placed line.
   - **Confirm the number on file**: the bank must have the number on the card you are carrying; change it now if you have moved or cancelled a line.
-  - **Build the backup first**: an authenticator app or the bank's push approval, printed recovery codes, and a second number somebody can answer.
-  - **Why abroad is different**: the home line has to attach to a network in the country you are in before it can receive a text, and that is exactly where voice and SMS roaming rules apply.
-  - **Picture codes can break**: with data roaming on for the data line, the voice-only line loses Visual Voicemail and MMS per Apple's footnote, so a bank that sends codes as picture messages will look broken.
+  - **The half that waits for landing**: abroad the home line must attach to a local network before a text can arrive, and the backup set (authenticator, the bank's push approval, printed recovery codes, a second number) plus the MMS footnote are laid out in our pre-flight dual-SIM guide, so set those up from there.
 
   ## Step 5: Wi-Fi Calling is one test you can really run at home
 
@@ -77,8 +77,7 @@ body_en: |
 
   - **Turn it on before departure**: Verizon states that an iPhone must be connected to the Verizon network in the US to activate Wi-Fi Calling, and that it cannot be switched on after you leave; Android phones usually activate over any connection.
   - **How to test it**: Airplane mode on, Wi-Fi on, call a family member or your own second number. If it will not connect, the carrier side is not provisioned yet.
-  - **Free only to your own country**: AT&T and Verizon bill Wi-Fi calls to home-country numbers at no extra charge from abroad; calls to other countries follow international rates.
-  - **Some countries block it outright**: AT&T lists 13 destinations, China and India among them. Our pre-flight dual-SIM guide has the list and the day-pass rules.
+  - **Billing and country limits**: calls to home-country numbers are free, calls to other countries follow each carrier's international plan, and some countries block Wi-Fi Calling outright — the figures, the day-pass triggers and the 13-destination list live in our pre-flight dual-SIM guide, not repeated here.
 
   ## What cannot be tested: data, hotspot, speed, and how apps see you
 
@@ -98,7 +97,7 @@ body_en: |
   - **Plans that start at installation**: a minority begin counting the moment the profile is installed, so the test is the usage.
   - **Plans that cover home**: these connect at home and start counting straight away.
   - **A free allowance is the cheaper test**: a 1 GB trial is enough to run the whole setup once and throw away.
-  - **To check the phone alone, use a public test code**: a test profile proves the phone accepts eSIM, and you delete it afterwards so it does not occupy a slot.
+  - **To check the phone alone, install one public test profile**: it proves the phone accepts an eSIM, and you delete it afterwards so it does not occupy a slot.
   - **Delete test lines before you fly**: a leftover test line is exactly what gets mixed up with the real plan on landing day.
 
   ## Landing day, in this order
@@ -126,7 +125,7 @@ body_en: |
   - **No Service does not mean a broken install**: with no coverage the line reads No Service as a normal resting state; the real failure is a line that never appears in settings.
   - **Mainland China is still opening up**: Apple's 9 September 2026 page lists five models, three carriers and a store visit; that scope can widen.
   - **Day passes and Wi-Fi Calling country lists are elsewhere**: the US carrier figures live in our pre-flight dual-SIM guide; re-check them if you change carrier.
-  - **We have not tested every model**: menu paths follow current iPhone, Pixel and Samsung builds; firmware names differ by region, so follow the label on the screen.
+  - **This page is written from official documentation, not device-by-device testing**: menu paths follow current iPhone, Pixel and Samsung builds, and firmware labels differ by region, so follow the label on the screen.
   - **APN values change**: globalapn and wbdata are those two providers' values today; if they differ, the in-app installation instructions win.
 
   ## Sources
@@ -139,26 +138,27 @@ body_en: |
   - [Using Dual SIM with an eSIM](https://support.apple.com/en-us/109317): one data line at a time, Allow Cellular Data Switching, the No Service resting state.
   - [Learn which type SIM your iPhone or iPad uses](https://support.apple.com/en-us/118569): eSIM-only markets, and the mainland and Hong Kong dual nano-SIM models.
   - [Using eSIM with your iPhone in China mainland](https://support.apple.com/en-us/123879): the five models, the rule that non-mainland profiles cannot be installed inside the mainland, and the two-eSIM limit.
-  - [Ubigi: installing the eSIM profile](https://cellulardata.ubigi.com/help-center/faq/faq-ubigi-ecommerce/installing-my-esim-profile-with-a-wi-fi-connection/): an internet connection is required, Wi-Fi is recommended, and Android profiles install over Wi-Fi.
+  - [Ubigi: installing the eSIM profile](https://cellulardata.ubigi.com/help-center/faq/faq-ubigi-ecommerce/installing-my-esim-profile-with-a-wi-fi-connection/): an internet connection over Wi-Fi or cellular data is required, and a stable Wi-Fi network is recommended.
   - [Ubigi: when does my data plan activate](https://cellulardata.ubigi.com/help-center/faq/esim-data-plan/when-does-my-ubigi-data-plan-activate/): SmartStart, the six-month window, and the immediate start inside coverage.
   - [Verizon Wi-Fi Calling FAQs](https://www.verizon.com/support/wifi-calling-faqs/): the iPhone has to be on the US network to activate Wi-Fi Calling, and it cannot be enabled after leaving.
   - [Get a SIM or eSIM and add it to your Pixel](https://support.google.com/pixelphone/answer/7086887?hl=en): the Pixel path to adding an eSIM.
 ---
 出门前想验一遍旅行 eSIM，最容易白折腾：装上没、机型合不合、双卡摆没摆对，这些十分钟能查完；流量、热点、网速和银行验证码能不能到，只有落地连上当地网络才见分晓。这一页按「能测的测掉、测不了的别硬测」的顺序写，行前照做一遍，落地再按最后一节的顺序开。
 
-## 先说结论：四样能在家验，其余都得落地
+## 先说结论：五样能在家验完，其余都得落地
 
 - **能验机型**：\*#06# 看有没有 32 位 EID、运营商锁是不是「无 SIM 卡限制」、国行港版有没有 eSIM 位置——见第一步。
 - **能验装机**：旅行 eSIM 用 Wi-Fi 装好后，设置里会多出一条线路，能开关、能选成数据线——见第二步。
 - **能验双卡**：哪条线出数据、主号数据漫游关没关、APN 与漫游开关在哪一页——见第三步。
 - **能验主号短信**：把数据线换成旅行 eSIM 后，触发一次银行验证码，看它照样落到主号——见第四步。
+- **能验 Wi-Fi Calling**：打开它，飞行模式加 Wi-Fi 打一通，通了说明开关和账号都齐——见第五步。
 - **验不了的**：流量、热点、网速、境外的 Wi-Fi Calling、App 认不认你，全部要落地才知道——见第六节。
 
 ## 第一步：先确认这台手机装得了 eSIM
 
 这一步不花钱、不进套餐，五分钟能查完，但后面所有事都压在它上面：机型不行、锁没解，买多好的套餐都写不进去。
 
-- **看有没有 eUICC**：拨号盘输入 \*#06#，出现 32 位 EID 才算机身里有 eSIM 芯片；只显示 IMEI 或 MEID 的机器装不了。
+- **看有没有 eUICC**：拨号盘输入 \*#06#，出现 32 位 EID 才算机身里有 eSIM 芯片；只显示 IMEI 或 MEID 的机器装不了。少数安卓机在这个代码里不显示 EID，以设置里那行 EID 为准。
 - **iPhone 看锁定**：设置 > 通用 > 关于本机 > 运营商锁定，要写「无 SIM 卡限制」；有锁机就算有 EID，也写不进别家的配置文件。
 - **Android 没有锁定页**：能看到「添加 eSIM」证明不了什么，有锁机一样显示；可靠的是问运营商、看运营商 App，或插一张别家的卡看能不能注册。
 - **看地区版本**：国行只有 iPhone 18 Pro、18 Pro Max、Duo、17e、Air 五个机型支持 eSIM，其余国行机型没有；港版、澳版部分机型是双 nano-SIM，两张实体卡、没有 eSIM 位置。机型名字不作数，卖到哪才是答案。
@@ -170,7 +170,7 @@ body_en: |
 装机是行前唯一能彻底做完的一步，趁 Wi-Fi 稳、客服在线的时候做。标准不是「没报错」，而是设置里真的多出一条能开关的线路。
 
 - **先看有效期规则**：多数套餐首次连网才起算，少数从安装那一刻开始；安装即起算的套餐，扫码就开始倒计时。
-- **用 Wi-Fi 装**：安装要联网，Ubigi 建议走 Wi-Fi，它的一页帮助页写明 Android 只能在 Wi-Fi 下装新配置文件；Saily 另补一条：正在通话会阻断安装。
+- **找个稳的网络装**：安装要联网，Wi-Fi 或蜂窝数据都行，Ubigi 建议用稳定的 Wi-Fi；Saily 另补一条：正在通话会阻断安装。
 - **要几分钟，别中途退出**：Airalo 写明激活可能需要几分钟，过程里不要退出界面；Saily 补一句更实用的：安装最长约 4 分钟，报了错也可能已经在后台装完，重试前先回设置里看有没有这条线路——同一个 eSIM 装两次才会出错。
 - **装成功的样子**：设置里多出一条线路，能打开、能命名、能被选成数据线；没有覆盖时它显示「无服务」或「正在搜索」，这是正常的休息状态，不是配置文件坏了。
 - **装完别删**：激活码与二维码多数只能扫一次。Airalo 公开版一般不能重装、要重新买；Ubigi 同一配置文件最多重装 5 次；Saily 能在 App 里重装，但 App 里的「Delete eSIM」是永久的，要删线去手机设置里删。
@@ -195,9 +195,7 @@ body_en: |
 - **短信不是数据**：收短信不需要移动数据，也不消耗旅行 eSIM 的流量；纯数据卡不是验证码收不到的理由。
 - **数据线一换就验一次**：把旅行 eSIM 设成数据线之后，用银行 App 触发一次验证码，确认它照样落到主号上。这一步抓的是线路摆错。
 - **核对预留号码**：银行留的必须是你带出境的那张主卡上的号；换过号、停过卡的，现在就去改。
-- **把备用方案先配好**：验证器 App 或银行 App 的推送确认、打印出来的恢复码、一个别人能打通的第二号码。
-- **境外为什么不一样**：主号要先在境外附着上网络才收得到短信，而这正是语音与短信漫游规则生效的地方。
-- **图片验证码会断**：数据线开着数据漫游时，只做语音的线会停用 Visual Voicemail 与 MMS（Apple 脚注），彩信形式的验证码看起来就是收不到。
+- **落地才见分晓的那一半**：境外要主号附着上当地网络才收得到短信；备用方案（验证器、银行推送、恢复码、第二号码）和彩信验证码的脚注都写在行前双卡那篇里，照那边配一次。
 
 ## 第五步：Wi-Fi Calling 在家就能真打一通
 
@@ -205,8 +203,7 @@ Wi-Fi Calling 是行前少数能真正试出来的东西：在家打开它，飞
 
 - **出发前先打开**：Verizon 写明 iPhone 要在美国连上 Verizon 网络才能开 Wi-Fi Calling，出境后开不了；安卓一般有网就能开。
 - **在家这样试**：开飞行模式、连 Wi-Fi、给家人或自己的第二个号码打一通；打不通先查运营商侧有没有开通这项业务。
-- **只对本国号码免费**：AT&T 与 Verizon 都写，在境外用 Wi-Fi 打回本国号码不额外收费；打第三国按国际长途算。
-- **有些国家完全不能用**：AT&T 列了 13 个目的地，中国、印度都在里面。清单和日费口径见行前双卡那篇。
+- **计费与国家限制**：只对本国号码免费，打第三国按各自的国际方案计费，有些国家完全用不了 Wi-Fi Calling；日费触发条件与 AT&T 的 13 国清单都在行前双卡那篇，这里不重复。
 
 ## 测不了的：流量、热点、网速、App 认不认你
 
@@ -226,7 +223,7 @@ Wi-Fi Calling 是行前少数能真正试出来的东西：在家打开它，飞
 - **安装即起算的套餐**：少数套餐从安装开始计时，装完就开始烧。
 - **覆盖本国的套餐**：在家连上就开始烧。
 - **免费额度更划算**：一两个 GB 的免费试用最适合拿来把设置跑通一遍，用完就扔，不心疼。
-- **只想验「手机肯不肯装」**：用公开测试二维码，两张都能用，验完删掉，别占 eSIM 位置（国行最多 2 个）。
+- **只想验「手机肯不肯装」**：用一张公开测试二维码写进配置文件，验完删掉，别占 eSIM 位置（国行最多 2 个）。
 - **起飞前清掉测试线**：留着测试用的线路，落地当天最容易和真套餐搞混。
 
 ## 落地当天，按这个顺序
@@ -254,7 +251,7 @@ Wi-Fi Calling 是行前少数能真正试出来的东西：在家打开它，飞
 - **「无服务」不等于装坏**：没有覆盖时线路显示无服务是正常的休息状态；真正的失败是设置里根本没有出现这条线路。
 - **国行 eSIM 的开放范围**：Apple 支持页 2026-09-09 版本列的是 5 个机型、三家运营商、营业厅办理；范围以后可能扩大。
 - **日费和 Wi-Fi Calling 的国家清单不在本篇**：美国三大运营商的口径写在行前双卡检查那篇里，换运营商要重新对。
-- **本站没有亲测全部机型**：菜单路径按当前 iPhone、Pixel、三星的版本写，各家固件叫法不同，按屏幕上的字找。
+- **本文没有做逐机实测**：菜单路径按官方文档与当前 iPhone、Pixel、三星的系统版本写，各家固件叫法不同，按屏幕上的字找。
 - **APN 的值会换**：globalapn 与 wbdata 是这两家现在的值，改版后可能不同，以 App 里的安装说明为准。
 
 ## 来源与参考
@@ -267,7 +264,7 @@ Wi-Fi Calling 是行前少数能真正试出来的东西：在家打开它，飞
 - [Using Dual SIM with an eSIM](https://support.apple.com/en-us/109317)：同一时间只有一条数据线、允许蜂窝数据切换、另一条线的「无服务」状态。
 - [Learn which type SIM your iPhone or iPad uses](https://support.apple.com/en-us/118569)：eSIM-only 的 12 个市场，以及国行与港版的双 nano-SIM 机型。
 - [Using eSIM with your iPhone in China mainland](https://support.apple.com/en-us/123879)：国行 5 个机型、境外配置文件不能在大陆境内安装、最多两个 eSIM。
-- [Ubigi：安装 eSIM 配置文件](https://cellulardata.ubigi.com/help-center/faq/faq-ubigi-ecommerce/installing-my-esim-profile-with-a-wi-fi-connection/)：安装需要联网、建议 Wi-Fi，Android 的配置文件在 Wi-Fi 下安装。
+- [Ubigi：安装 eSIM 配置文件](https://cellulardata.ubigi.com/help-center/faq/faq-ubigi-ecommerce/installing-my-esim-profile-with-a-wi-fi-connection/)：安装需要联网，Wi-Fi 或蜂窝数据都可以，建议用稳定的 Wi-Fi。
 - [Ubigi：套餐什么时候激活](https://cellulardata.ubigi.com/help-center/faq/esim-data-plan/when-does-my-ubigi-data-plan-activate/)：SmartStart、6 个月窗口，以及在覆盖区内购买立即起算。
 - [Verizon Wi-Fi Calling FAQ](https://www.verizon.com/support/wifi-calling-faqs/)：iPhone 要在美国网络上开通，出境后无法开启。
 - [Get a SIM or eSIM and add it to your Pixel](https://support.google.com/pixelphone/answer/7086887?hl=en)：Pixel 添加 eSIM 的路径。
