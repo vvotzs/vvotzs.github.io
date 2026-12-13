@@ -41,8 +41,15 @@ OUT = ROOT / "index.html"
 FAV_DIR = ROOT / "assets" / "fav"
 
 SITE_URL = "https://bricksub.com/"   # 2026-11-30 自定义域名 bricksub.com（GitHub Pages 自定义域 + Cloudflare 灰云 CNAME；2026-11-30 由上一自定义域名二次迁移）
+
 OG_IMAGE = SITE_URL + "assets/og-cover.jpg"
 OG_IMAGE_EN = SITE_URL + "assets/og-cover-en.jpg"
+
+# 中文版的 hreflang 标记：2026-12-13 站长点单「hreflang zh-CN→zh」起用裸 zh（原 zh-CN）。
+# zh-CN 只认大陆，裸 zh 让港台新马的中文搜索者也能落到中文页（Hark / Muse 同一口径）；
+# x-default 仍指英文 /en/；<html lang> 与 JSON-LD 的 inLanguage 保持 zh-CN（那是内容语言，不是定向）。
+# 页面 <head> 的 <link rel="alternate"> 与 sitemap 的 xhtml:link 都取自这一个常量，别再写死。
+HREFLANG_ZH = "zh"
 
 # 单条独立详情页：中文 /d/<id>/，英文 /en/d/<id>/（目录名就是条目 id）
 DEALS_DIR = ROOT / "d"
@@ -186,7 +193,7 @@ def _sitemap_groups(deals: list[dict], today_iso: str, zh_only: set[str] | froze
     """把全站 URL 按「互为 hreflang 变体的一组」分组。
 
     zh_only：英文侧被 build_site.hold_back_broken 暂停的条目 id——只列中文详情页 URL，
-    hreflang 只写 zh-CN + x-default（与页面 <head> 一致）；首页 / 分类 / 归档的 lastmod
+    hreflang 只写 zh + x-default（与页面 <head> 一致）；首页 / 分类 / 归档的 lastmod
     只按中英都发布的条目算（它们不出现在那些列表里）。
 
     每一组里的中英两版 URL 必须落在同一个分片文件里：Google 对 sitemap index
@@ -198,7 +205,7 @@ def _sitemap_groups(deals: list[dict], today_iso: str, zh_only: set[str] | froze
     deals = [d for d in deals if str(d.get("id") or "") not in zh_only]
 
     def add_pair(zh: str, en: str, lastmod: str, freq: str, prio_zh: str, prio_en: str) -> None:
-        alts = [("zh-CN", zh), ("en", en), ("x-default", en)]
+        alts = [(HREFLANG_ZH, zh), ("en", en), ("x-default", en)]
         groups.append([
             {"loc": zh, "alts": alts, "lastmod": lastmod, "freq": freq, "prio": prio_zh},
             {"loc": en, "alts": alts, "lastmod": lastmod, "freq": freq, "prio": prio_en},
@@ -211,7 +218,8 @@ def _sitemap_groups(deals: list[dict], today_iso: str, zh_only: set[str] | froze
 
     # 分类目录页：每个分类中英各一份，lastmod 取该分类里最新一次核验 / 收录的日期。
     # 2026-12-13：在架 0 条的分类（crypto）不进 sitemap——中英两条连同 hreflang 一起摘掉，
-    # 有在架条目后自动恢复。分类页本身仍 200、保持 index（站长红线：页面结构不动）。
+    # 有在架条目后自动恢复。分类页本身仍 200；在架 0 时页面自己写 noindex, follow
+    # （同日站长点单「1234」，见 build_site.render_category_page），有货重建后自动回 index。
     live_cats = {str(d.get("category") or "") for d in all_deals if d.get("status") != "expired"}
     for slug in CAT_META:
         if slug not in live_cats:
@@ -220,7 +228,7 @@ def _sitemap_groups(deals: list[dict], today_iso: str, zh_only: set[str] | froze
             (lastmod_of(d, today_iso) for d in deals if d.get("category") == slug),
             default=today_iso,
         )
-        # 目录页的 hreflang 用 zh-CN（与全站首页 / 详情页 / 合规页及页面 <head> 声明一致）
+        # 目录页的 hreflang 用 HREFLANG_ZH（与全站首页 / 详情页 / 合规页及页面 <head> 声明一致）
         add_pair(cat_url(slug, "zh"), cat_url(slug, "en"), cat_last, "daily", "0.9", "0.7")
 
     # 归档列表页：/archive/ 与 /en/archive/，lastmod 取最后一条过期条目的核验 / 收录日
@@ -232,7 +240,7 @@ def _sitemap_groups(deals: list[dict], today_iso: str, zh_only: set[str] | froze
 
     # 常青指南页与指南汇总页：lastmod 与页面 JSON-LD 的 dateModified 同一口径
     # （max(published, verified)，见 guide_dates()），汇总页取各篇里最晚的一天。
-    # hreflang 统一用 zh-CN（2026-12-03 起与全站其他页面一致，原先是 zh-Hans）。
+    # hreflang 统一用 HREFLANG_ZH（2026-12-13 起是裸 zh；更早依次是 zh-Hans、zh-CN）。
     import i18n  # 延迟导入：i18n 不依赖本模块，但体量大
 
     GUIDES = dict(load_md_guides())  # 2026-12-07 起指南只来自 content/guides/*.md
@@ -248,7 +256,7 @@ def _sitemap_groups(deals: list[dict], today_iso: str, zh_only: set[str] | froze
     }
     hub_last = max(guide_mods.values(), default=today_iso)
     gi_zh, gi_en = guides_index_url("zh"), guides_index_url("en")
-    gi_alts = [("zh-CN", gi_zh), ("en", gi_en), ("x-default", gi_en)]
+    gi_alts = [(HREFLANG_ZH, gi_zh), ("en", gi_en), ("x-default", gi_en)]
     groups.append([
         {"loc": gi_zh, "alts": gi_alts, "lastmod": hub_last, "freq": "weekly", "prio": "0.9"},
         {"loc": gi_en, "alts": gi_alts, "lastmod": hub_last, "freq": "weekly", "prio": "0.8"},
@@ -263,7 +271,7 @@ def _sitemap_groups(deals: list[dict], today_iso: str, zh_only: set[str] | froze
     for n in range(2, max(n_pages.values()) + 1):
         zh_p = gi_zh + f"page/{n}/" if n <= n_pages["zh"] else ""
         en_p = gi_en + f"page/{n}/" if n <= n_pages["en"] else ""
-        alts = [("zh-CN", zh_p), ("en", en_p), ("x-default", en_p)] if zh_p and en_p else []
+        alts = [(HREFLANG_ZH, zh_p), ("en", en_p), ("x-default", en_p)] if zh_p and en_p else []
         grp = []
         if zh_p:
             grp.append({"loc": zh_p, "alts": alts, "lastmod": hub_last, "freq": "weekly", "prio": "0.5"})
@@ -273,14 +281,14 @@ def _sitemap_groups(deals: list[dict], today_iso: str, zh_only: set[str] | froze
 
     for slug in GUIDE_SLUGS:
         zh_url, en_url = guide_url(slug, "zh"), guide_url(slug, "en")
-        alts = [("zh-CN", zh_url), ("en", en_url), ("x-default", en_url)]
+        alts = [(HREFLANG_ZH, zh_url), ("en", en_url), ("x-default", en_url)]
         g_last = guide_mods.get(slug, today_iso)
         if not guide_has_zh(slug):  # 只英文
             alts = [("en", en_url), ("x-default", en_url)]
             groups.append([{"loc": en_url, "alts": alts, "lastmod": g_last, "freq": "monthly", "prio": "0.7"}])
             continue
         if not guide_has_en(slug):
-            alts = [("zh-CN", zh_url), ("x-default", zh_url)]
+            alts = [(HREFLANG_ZH, zh_url), ("x-default", zh_url)]
             groups.append([{"loc": zh_url, "alts": alts, "lastmod": g_last, "freq": "monthly", "prio": "0.8"}])
             continue
         groups.append([
@@ -311,7 +319,7 @@ def _sitemap_groups(deals: list[dict], today_iso: str, zh_only: set[str] | froze
         freq, prio = ("yearly", "0.3") if expired else ("weekly", "0.6")
         if deal_id in zh_only:
             zh = deal_url(deal_id, "zh")
-            groups.append([{"loc": zh, "alts": [("zh-CN", zh), ("x-default", zh)],
+            groups.append([{"loc": zh, "alts": [(HREFLANG_ZH, zh), ("x-default", zh)],
                             "lastmod": lastmod, "freq": freq, "prio": prio}])
             continue
         add_pair(deal_url(deal_id, "zh"), deal_url(deal_id, "en"), lastmod, freq, prio, prio)

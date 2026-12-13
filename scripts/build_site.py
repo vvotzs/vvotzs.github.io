@@ -61,6 +61,7 @@ from common import (  # noqa: E402
     FRESH_SLOTS,
     GUIDE_ORDER,
     GUIDE_SLUGS,
+    HREFLANG_ZH,
     guide_has_en,
     guide_has_zh,
     guide_in,
@@ -2995,6 +2996,15 @@ GA_DEFAULT_SLOT = "4414926028"
 # 再往回看、分区按需排版），就会「这一格动了、那一格被填」，②③ 两格就是这么空的。
 # 改成 injectAd：可见时才把 ins 建出来、紧接着 push 一次（ins 是刚建的那一个，永远对号）。
 # 全站 7 处广告都用 window.__dhGa 这一个函数；模板克隆出来的格子（指南合集筛选视图）插入后再调一次。
+# 2026-12-13 站长点单「1234」：同一页只注入一次 _GA_PUSH_JS（首页曾发 4 遍，白背约 21KB）。
+# 第一处保持完整定义，同页后面的广告格只留这一行自调用（与原来每格一份的尾巴逐字相同）。
+# 门控不变：__dhGa 本体第一步就是 if(window.__dhNoGA){摘掉本格;return;}
+# （window.__dhNoGA 由 <head> 的 _NOGA_INLINE 先写好，早于任何 body 脚本），
+# 所以 ?noga=1 时每一格照样被摘掉，不会向 AdSense / GA 发任何请求。
+_GA_PUSH_CALL_JS = (
+    "(function(){var s=document.currentScript&&document.currentScript.closest(\".ga-slot\");"
+    "if(s&&window.__dhGa)window.__dhGa(s);})();"
+)
 _GA_PUSH_JS = (
     "window.__dhGa=window.__dhGa||function(s){if(!s)return;"
     "if(window.__dhNoGA){s.parentNode&&s.parentNode.removeChild(s);return;}"
@@ -3081,9 +3091,34 @@ _GA_PUSH_JS = (
     "if(s.closest(\"[data-track]\")&&!s.closest(\".page\"))return;"
     "w.disconnect();f();});},{rootMargin:\"200px\"});"
     "w.observe(s);};"
-    "(function(){var s=document.currentScript&&document.currentScript.closest(\".ga-slot\");"
-    "if(s&&window.__dhGa)window.__dhGa(s);})();"
+    + _GA_PUSH_CALL_JS
 )
+# 整块在生成物里的原样写法（ga_unit 拼的就是这一串），去重就按它认。
+_GA_PUSH_BLOCK = f"<script>{_GA_PUSH_JS}</script>"
+
+
+def dedupe_ga_push(page: str) -> str:
+    """同一页的 _GA_PUSH_JS 只留一处完整定义，其余广告格换成只自调用的一行（2026-12-13）。
+
+    优先留 <template> 之外的第一处：<template> 里的 <script> 在克隆插入 DOM 前不执行，
+    拿它当唯一一份定义，前面可见的格子就会找不到 window.__dhGa。
+    只带一个广告格的页面（详情页 / 指南文章页 / 合规页）进这里时原样返回，逐字节不变。
+    """
+    hits = [m.start() for m in re.finditer(re.escape(_GA_PUSH_BLOCK), page)]
+    if not hits:
+        return page
+    keep = next(
+        (i for i in hits if page.rfind("<template", 0, i) <= page.rfind("</template>", 0, i)),
+        hits[0],
+    )
+    parts: list[str] = []
+    prev = 0
+    for i in hits:
+        parts.append(page[prev:i])
+        parts.append(_GA_PUSH_BLOCK if i == keep else f"<script>{_GA_PUSH_CALL_JS}</script>")
+        prev = i + len(_GA_PUSH_BLOCK)
+    parts.append(page[prev:])
+    return "".join(parts)
 
 
 def _ga_slot_of(ad: dict, where: str, i: int) -> str | None:
@@ -3438,6 +3473,7 @@ def split_home_details(page_html: str, lang: str) -> str:
 def compact_html(page: str) -> str:
     """去掉每行缩进和空行：生成物小一大截，源码可读性交给生成器。"""
     page = ensure_sprite(page)
+    page = dedupe_ga_push(page)
     page = re.sub(r"\n[ \t]+", "\n", page)
     return re.sub(r"\n{2,}", "\n", page)
 
@@ -4034,7 +4070,7 @@ def render_deal_page(deal: dict, en: dict, lang: str, today, en_map: dict, relat
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="theme-color" content="#FAF4EC">
 <link rel="canonical" href="{canon}">
-<link rel="alternate" hreflang="zh-CN" href="{deal_url(deal_id, 'zh')}">
+<link rel="alternate" hreflang="{HREFLANG_ZH}" href="{deal_url(deal_id, 'zh')}">
 {'' if en_held else f'<link rel="alternate" hreflang="en" href="{deal_url(deal_id, "en")}">'}
 <link rel="alternate" hreflang="x-default" href="{deal_url(deal_id, 'zh') if en_held else deal_url(deal_id, 'en')}">
 
@@ -4728,7 +4764,7 @@ def render_legal_page(kind: str, lang: str, today) -> str:
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="theme-color" content="#FAF4EC">
 <link rel="canonical" href="{canon}">
-<link rel="alternate" hreflang="zh-CN" href="{SITE_URL + legal_path(kind, "zh")}">
+<link rel="alternate" hreflang="{HREFLANG_ZH}" href="{SITE_URL + legal_path(kind, "zh")}">
 <link rel="alternate" hreflang="en" href="{SITE_URL + legal_path(kind, "en")}">
 <link rel="alternate" hreflang="x-default" href="{SITE_URL + legal_path(kind, "en")}">
 
@@ -5107,7 +5143,7 @@ def render_links_page(lang: str, today) -> str:
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="theme-color" content="#FAF4EC">
 <link rel="canonical" href="{canon}">
-<link rel="alternate" hreflang="zh-CN" href="{SITE_URL + legal_path("links", "zh")}">
+<link rel="alternate" hreflang="{HREFLANG_ZH}" href="{SITE_URL + legal_path("links", "zh")}">
 <link rel="alternate" hreflang="en" href="{SITE_URL + legal_path("links", "en")}">
 <link rel="alternate" hreflang="x-default" href="{SITE_URL + legal_path("links", "en")}">
 
@@ -5345,7 +5381,7 @@ def render_linkbio_page(lang: str, today) -> str:
 <meta name="robots" content="index, follow">
 <meta name="theme-color" content="#FAF4EC">
 <link rel="canonical" href="{canon}">
-<link rel="alternate" hreflang="zh-CN" href="{SITE_URL + legal_path("i", "zh")}">
+<link rel="alternate" hreflang="{HREFLANG_ZH}" href="{SITE_URL + legal_path("i", "zh")}">
 <link rel="alternate" hreflang="en" href="{SITE_URL + legal_path("i", "en")}">
 <link rel="alternate" hreflang="x-default" href="{SITE_URL + legal_path("i", "en")}">
 
@@ -7740,6 +7776,11 @@ def render_category_page(
         default=today.isoformat(),
     )
 
+    # 2026-12-13 站长点单「1234」：在架 0 条的分类页（crypto）自动 noindex, follow——
+    # 页面、URL、样式一字不动（只是 <head> 里一条 meta），有货重建后自动恢复 index。
+    # 有货分类逐字节不变（Hark 口径：看不出变化、URL 不动、有货自动恢复）。
+    robots = "noindex, follow" if not cat_deals else "index, follow, max-image-preview:large"
+
     rows = "".join(cat_row(d, en_map.get(d["id"], {}), lang, today) for d in cat_deals)
     if not rows:
         rows = f'<li class="cat-empty">{ui("cat_empty")}</li>'
@@ -7970,10 +8011,10 @@ def render_category_page(
 <title>{e(seo_title)}</title>
 <meta name="description" content="{e(desc)}">
 <meta name="author" content="{site_name}">
-<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="robots" content="{robots}">
 <meta name="theme-color" content="#FAF4EC">
 <link rel="canonical" href="{canon}">
-<link rel="alternate" hreflang="zh-CN" href="{cat_url(slug, 'zh')}">
+<link rel="alternate" hreflang="{HREFLANG_ZH}" href="{cat_url(slug, 'zh')}">
 <link rel="alternate" hreflang="en" href="{cat_url(slug, 'en')}">
 <link rel="alternate" hreflang="x-default" href="{cat_url(slug, 'en')}">
 
@@ -10226,7 +10267,7 @@ def render_prose_guide_page(guide: dict, deals_by_id: dict, en_map: dict, today,
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="theme-color" content="#FAF4EC">
 <link rel="canonical" href="{canon}">
-{f'<link rel="alternate" hreflang="zh-CN" href="{guide_url(slug, "zh")}">' if has_zh else ''}
+{f'<link rel="alternate" hreflang="{HREFLANG_ZH}" href="{guide_url(slug, "zh")}">' if has_zh else ''}
 {f'<link rel="alternate" hreflang="en" href="{guide_url(slug, "en")}">' if has_en else ''}
 <link rel="alternate" hreflang="x-default" href="{guide_url(slug, 'en') if has_en else guide_url(slug, 'zh')}">
 
@@ -10445,14 +10486,14 @@ def render_guides_index_page(today, lang: str, deals_by_id: dict | None = None, 
     # hreflang：两种语言都有这一页才互指；第 2 页起只在对方也有同页时才写
     if page == 1:
         gi_alt_links = (
-            f'<link rel="alternate" hreflang="zh-CN" href="{guides_index_url("zh")}">\n'
+            f'<link rel="alternate" hreflang="{HREFLANG_ZH}" href="{guides_index_url("zh")}">\n'
             f'<link rel="alternate" hreflang="en" href="{guides_index_url("en")}">\n'
             f'<link rel="alternate" hreflang="x-default" href="{guides_index_url("en")}">\n'
         )
     elif page <= gi_total_pages(other):
         zh_u, en_u = SITE_URL + gi_page_path("zh", page), SITE_URL + gi_page_path("en", page)
         gi_alt_links = (
-            f'<link rel="alternate" hreflang="zh-CN" href="{zh_u}">\n'
+            f'<link rel="alternate" hreflang="{HREFLANG_ZH}" href="{zh_u}">\n'
             f'<link rel="alternate" hreflang="en" href="{en_u}">\n'
             f'<link rel="alternate" hreflang="x-default" href="{en_u}">\n'
         )
@@ -10874,7 +10915,7 @@ def render_archive_page(archived: list[dict], en_map: dict, today, lang: str,
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="theme-color" content="#FAF4EC">
 <link rel="canonical" href="{canon}">
-<link rel="alternate" hreflang="zh-CN" href="{archive_url('zh')}">
+<link rel="alternate" hreflang="{HREFLANG_ZH}" href="{archive_url('zh')}">
 <link rel="alternate" hreflang="en" href="{archive_url('en')}">
 <link rel="alternate" hreflang="x-default" href="{archive_url('en')}">
 
@@ -12157,6 +12198,10 @@ def main() -> None:
         closing_used_window_b = any(
             (parse_date(d["end"]) - today).days > EXPIRING_DAYS for d in closing_b
         )
+        # 2026-12-13 站长点单「1234」：这批实际用到的窗口天数（7 / 30）——tab 徽标、aria、
+        # 分区说明与口径吐司全部只认这一个值。原先说明与吐司写死 CLOSING_WINDOW_DAYS（30），
+        # 即使这批全落在 7 天内也说「约 30 天」，跟徽标上的 7 自相矛盾。
+        window_days = CLOSING_WINDOW_DAYS if closing_used_window_b else EXPIRING_DAYS
         by_cat, home_by_cat, inline_ids = by_cat_l[lang], home_by_cat_l[lang], inline_ids_l[lang]
 
         rail = "".join(
@@ -12176,7 +12221,7 @@ def main() -> None:
             ),
             "closing": module_html(
                 "closing", "clock", U["mod_closing"],
-                upair("closing_info", d=EXPIRING_DAYS, w=CLOSING_WINDOW_DAYS, n=CLOSING_SLOTS),
+                upair("closing_info", d=EXPIRING_DAYS, w=window_days, n=CLOSING_SLOTS),
                 closing_b, en_map, today, jump=True, strip=True,
             ),
             "lottery": module_html(
@@ -12211,7 +12256,6 @@ def main() -> None:
         #   这批全部落在 EXPIRING_DAYS 天内 → 「7」暖橙；用到 8～30 天窗口补足 → 「30」薄荷绿。
         # 小标本身是按钮：点一下弹口径吐司；不再额外占一行宽度写「30天 / 30d」或单独 ⓘ。
         # 它必须是独立 <button>——<a> 里不能嵌按钮，否则键盘 / 读屏会把它当成链接的一部分。
-        window_days = CLOSING_WINDOW_DAYS if closing_used_window_b else EXPIRING_DAYS
         info_btn = (
             '<button class="closing-cal" type="button" aria-expanded="false" '
             'aria-controls="closing-toast" '
@@ -12455,7 +12499,7 @@ def main() -> None:
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="theme-color" content="#FAF4EC">
 <link rel="canonical" href="{canonical}">
-<link rel="alternate" hreflang="zh-CN" href="{SITE_URL}">
+<link rel="alternate" hreflang="{HREFLANG_ZH}" href="{SITE_URL}">
 <link rel="alternate" hreflang="en" href="{SITE_URL}en/">
 <link rel="alternate" hreflang="x-default" href="{SITE_URL}en/">
 
@@ -12557,7 +12601,7 @@ html:not(.js) .module:not(.hot-strip) .pager-bar{{ display: none; }}</style></no
 
 <!-- 「即将截止」口径吐司：点 tab 上那颗迷你日历显示，3.5 秒自动消失，点空白 / 再点一次也关。
      固定定位 + JS 量位置，不占文档流，手机 375px 下也不会挤出横向滚动条。 -->
-<div class="closing-toast" id="closing-toast" role="status" aria-live="polite" hidden>{ui('closing_info', d=EXPIRING_DAYS, n=CLOSING_SLOTS, w=CLOSING_WINDOW_DAYS)}</div>
+<div class="closing-toast" id="closing-toast" role="status" aria-live="polite" hidden>{ui('closing_info', d=EXPIRING_DAYS, n=CLOSING_SLOTS, w=window_days)}</div>
 
 <div class="modal" id="search-modal" role="dialog" aria-modal="true" aria-hidden="true"
      data-search-index="{index_url}"
