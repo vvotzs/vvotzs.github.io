@@ -24861,7 +24861,7 @@
   "regions": "[英区] 只能在英国境内使用；仅限英国居民（T&C 3.2）、18 岁以上；网络跑 EE",
   "start": "",
   "end": "",
-  "content": "Slice Mobile 是英国只做 eSIM 的运营商，网络跑 EE，注册和激活都在它的 App 里完成，激活后随机分配一个新号码、不能选号，原来的实体卡和号码不受影响，可以两张一起用；新用户激活 eSIM 就进入 7 天免费试用，给 1GB 流量、500 分钟通话、500 条短信，只限在英国境内使用，配额用完不能继续用；注册要邮箱和银行卡，官方会核对卡资料（旧版价格指南写会做 £1 临时预授权），条款限定 18 岁以上的英国居民、一人只能试用一次；试用期内没有漫游，EU 漫游只属于付费套餐，而且一开始使用就失去远程购物的撤销权；不勾自动续费的话，7 天后 eSIM 停用、账户关闭、不扣钱，勾了自动续费要在第 7 天 22:00 前取消，否则转入每月 £10 起的套餐；试用号码不能携出，想留号得转付费套餐，运营方 Slice Mobile UK Limited（英国公司号 15514293，2024-02 注册），母公司 Slice Mobile Holding Company、再往上是 Paraspara Holding，注册地址与 Lycamobile UK 同在伦敦 Walbrook Building。",
+  "content": "Slice Mobile 是英国只做 eSIM 的运营商，网络跑 EE，注册和激活都在它的 App 里完成，激活后随机分配一个新号码、不能选号，原来的实体卡和号码不受影响，可以两张一起用；新用户激活 eSIM 就进入 7 天免费试用，给 1GB 流量、500 分钟通话、500 条短信，只限在英国境内使用，配额用完不能继续用；注册要邮箱和银行卡，官方会核对卡资料（旧版价格指南写会做 £1 临时预授权），条款限定 18 岁以上的英国居民、一人只能试用一次；试用期内没有漫游，EU 漫游只属于付费套餐，而且一开始使用就失去远程购物的撤销权；不勾自动续费的话，7 天后 eSIM 停用、账户关闭、不扣钱，勾了自动续费要在第 7 天 22:00 前取消，否则转入每月 £10 起的套餐；试用号码不能携出，想留号得转付费套餐，运营方 Slice Mobile UK Limited（英国公司号 15514293，2024-02 注册），母公司 Slice Mobile Holding Company、再往上是 Paraspara Holding，注册地址与 Lycamobile UK 同在伦敦 Walbrook Building。\n另外，用邀请码 XCP3-Q2YN 注册的话，Slice App 内的官方邀请分享文案称新用户账户可得 £15 credit（这句出自 App 里的分享文案，没在活动页核实）。",
   "conditions": "要支持 eSIM 的手机，在 iOS／Android 的 Slice App 里激活；仅限 18 岁以上的英国居民，一人只能试用一次；注册要邮箱和银行卡，官方会核对卡资料；1GB／500 分钟／500 短信只限英国境内，超出配额不能继续用；不勾自动续费，7 天后 eSIM 停用、账户关闭、不扣钱；勾了自动续费要在第 7 天 22:00 前取消。",
   "steps": [
    "先确认手机支持 eSIM，装好 Slice App（只做 eSIM，注册和激活都在 App 里）",
@@ -24871,8 +24871,8 @@
    "想留号就在第 7 天 22:00 前转付费套餐（或开自动续费）；不续就什么都不用做，到期卡停户关、不扣钱"
   ],
   "url": "https://slicemobile.com/",
-  "aff_url": "",
-  "affiliate": false,
+  "aff_url": "https://slicemobile.onelink.me/R9o9/4qr48n7g?deep_link_value=XCP3-Q2YN",
+  "affiliate": true,
   "source_url": "https://slicemobile.com/our-plans",
   "source": "Slice Mobile 官方站（2026-12-13 实读：slicemobile.co.uk 301 到 slicemobile.com；首页与 /our-plans 写 7 天试用给 1GB、500 分钟、500 短信并只限英国境内，eSIM 可与现有网络并存）+ 官方帮助中心四篇（What's included in the Free Trial：7 full days、1GB、500 mins、500 texts to use within the UK；Do I need to give you my card details：We'll need your email address and card details、未开自动续费不扣款；Can I use roaming while on a Free Trial：Short answer: no；Do I need to cancel：opt-out 即到期自动取消不扣款）+ 官方 Price Guide：现行 2025-09 版（eSIM only、powered by EE、到 7 天前发信提醒、加入只要 email address and card details 核对卡资料）、旧版 2024-08 版（you may see a temporary charge of £1 to check that your payment details are valid）+ 官方 T&C 2025-04 版（3.2 18 岁以上且英国居民、3.4 一开始使用即失去远程购物撤销权、4.1 随机分配号码、5.1 一人一次试用且额度不可超、5.3 不续费即停卡销户、5.5 试用号码不可携出）+ Companies House：SLICE MOBILE UK LIMITED 15514293（2024-02-22 注册，注册地址 Wallbrook Building 195 Marsh Wall 3 楼，与 LYCAMOBILE UK LIMITED 05903820 同址），母公司 SLICE MOBILE HOLDING COMPANY LIMITED 15514148，再往上是 PARASPARA HOLDING COMPANY LIMITED 15061031",
   "risk": "仅限英国居民，非英国居民按条款用不了；要绑卡，官方价格指南写过会做 £1 临时预授权验卡（现行价格指南只写核对卡资料）；试用期内不能漫游，EU 漫游只在付费套餐里；一开始使用就失去远程购物的撤销权（T&C 3.4）；不续费 7 天后卡停、户关，试用号码不能携出，转付费套餐才行；配额用完不能加购，只能提前转付费套餐。",
