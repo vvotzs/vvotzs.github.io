@@ -41,7 +41,7 @@ body_en: |
 
   Installing is the part you can finish before departure, and it is worth doing while support is awake and your Wi-Fi is fast. Treat the profile as something you install once and keep.
 
-  - **Do it on Wi-Fi**: Installing needs an internet connection. Ubigi recommends Wi-Fi, and one of its help pages says Android can only install a new profile over Wi-Fi, so do not count on mobile data for this step. Saily adds that an active phone call blocks installation.
+  - **Install over a real connection**: Installing needs an internet connection, over Wi-Fi or cellular data; Ubigi recommends a stable Wi-Fi network, and Saily adds that an active phone call blocks installation.
   - **Do not delete it afterwards**: Activation codes and QR codes are usually single-use. Airalo says public-app eSIMs typically cannot be reinstalled and a new purchase is needed, though the new app lets you set the device up again without a limit; Ubigi allows up to five reinstalls of the same profile; Saily reinstalls from the app under the same login, but warns that Delete eSIM inside the app is permanent, so remove the line in the phone's settings instead.
   - **In mainland China, install after you leave**: For an iPhone bought in mainland China, Apple requires location services to be on and states that an eSIM from a carrier outside the mainland cannot be installed while you are located there. Such a phone holds at most two eSIMs, so you may need to remove one, and a removed mainland eSIM can only be restored at a carrier store.
   - **Read the validity policy first**: A few plans start counting from installation rather than from the first connection, so check the package details before you scan anything.
@@ -172,7 +172,7 @@ body_en: |
   - [Airalo: how data amounts and validity work](https://www.airalo.com/help/my-account-airmoney/QT1HK3HU71BG/how-do-data-amounts-and-validity-periods-work-for-esim-packages/8KC1GEAUTAL0): 3 GB a day at full speed on unlimited plans, and how data is shared across the validity period.
   - [Airalo: can I reinstall my eSIM](https://www.airalo.com/help/using-managing-esims/ZSEEHBT5HW6F/can-i-reinstall-my-esim/54MPGHA4TCY1): public-app eSIMs usually cannot be reinstalled, while the new app can set the device up again without limit.
   - [Ubigi: when does my data plan activate](https://cellulardata.ubigi.com/help-center/faq/esim-data-plan/when-does-my-ubigi-data-plan-activate/): SmartStart, the six-month expiry and the immediate start inside coverage.
-  - [Ubigi: installing the eSIM profile](https://cellulardata.ubigi.com/help-center/faq/faq-ubigi-ecommerce/installing-my-esim-profile-with-a-wi-fi-connection/): an internet connection is required, Wi-Fi is recommended, and Android profiles are installed over Wi-Fi.
+  - [Ubigi: installing the eSIM profile](https://cellulardata.ubigi.com/help-center/faq/faq-ubigi-ecommerce/installing-my-esim-profile-with-a-wi-fi-connection/): an internet connection over Wi-Fi or cellular data is required, and a stable Wi-Fi network is recommended.
   - [Ubigi: re-installation and error messages](https://cellulardata.ubigi.com/help-center/faq/ubigi-esim-service/ubigi-esim-profile-re-installation-and-error-messages/): the five-reinstall limit and the need to delete the profile on the old device first.
 
   ## About the links in this guide
@@ -204,7 +204,7 @@ eSIM 配置文件是写进机身 eUICC 的，运营商锁会直接拒绝别家�
 
 安装是出发前能彻底做完的部分，值得趁客服在线、Wi-Fi 稳定的时候做。把它当成装一次就别再碰的东西。
 
-- **用 Wi-Fi 装**：安装需要联网，Ubigi 建议走 Wi-Fi，它的一页帮助中心还写明 Android 只能在 Wi-Fi 下安装新配置文件，所以这一步别指望移动数据。Saily 另补一条：正在通话会阻断安装。
+- **找个稳的网络装**：安装要联网，Wi-Fi 或蜂窝数据都行，Ubigi 建议用稳定的 Wi-Fi；Saily 另补一条：正在通话会阻断安装。
 - **装完别删**：激活码与二维码大多只能扫一次。Airalo 写明公开版 App 的 eSIM 一般不能重装、只能重新买（新版 App 可以无限次重设）；Ubigi 同一个配置文件最多可重装 5 次；Saily 用同一账号在 App 里可以重装，但 App 里的「Delete eSIM」是永久的，要删线请到手机设置里删。
 - **在大陆境内先别装**：大陆买的 iPhone，Apple 要求打开定位服务，且写明境外运营商的 eSIM 在大陆境内装不了；这类机型最多同时两张 eSIM，加旅行卡前可能要先删一张，而删掉的大陆 eSIM 回国后只能去营业厅恢复。
 - **先看有效期规则**：少数套餐从安装那一刻起算，而不是首次连网，所以扫码之前先看清套餐详情里的 validity policy。
@@ -335,7 +335,7 @@ Wi-Fi Calling 让主号借 Wi-Fi 收发电话短信，iPhone 上还能借另一�
 - [Airalo：流量与有效期怎么算](https://www.airalo.com/help/my-account-airmoney/QT1HK3HU71BG/how-do-data-amounts-and-validity-periods-work-for-esim-packages/8KC1GEAUTAL0)：无限套餐每天前 3GB 全速，以及流量怎么摊在有效期内。
 - [Airalo：能不能重装 eSIM](https://www.airalo.com/help/using-managing-esims/ZSEEHBT5HW6F/can-i-reinstall-my-esim/54MPGHA4TCY1)：公开版一般不能重装，新版 App 可以无限次重设设备。
 - [Ubigi：套餐什么时候激活](https://cellulardata.ubigi.com/help-center/faq/esim-data-plan/when-does-my-ubigi-data-plan-activate/)：SmartStart、6 个月过期，以及在覆盖区内购买立即起算。
-- [Ubigi：安装 eSIM 配置文件](https://cellulardata.ubigi.com/help-center/faq/faq-ubigi-ecommerce/installing-my-esim-profile-with-a-wi-fi-connection/)：安装需要联网、建议 Wi-Fi，Android 的配置文件在 Wi-Fi 下安装。
+- [Ubigi：安装 eSIM 配置文件](https://cellulardata.ubigi.com/help-center/faq/faq-ubigi-ecommerce/installing-my-esim-profile-with-a-wi-fi-connection/)：安装要联网，Wi-Fi 或蜂窝数据都行，建议用稳定的 Wi-Fi。
 - [Ubigi：重装与报错](https://cellulardata.ubigi.com/help-center/faq/ubigi-esim-service/ubigi-esim-profile-re-installation-and-error-messages/)：同一配置文件最多重装 5 次，换机前要先在旧设备上删掉。
 
 ## 关于本文的链接
