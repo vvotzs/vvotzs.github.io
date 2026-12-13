@@ -6,7 +6,7 @@ category: esim
 date: 2026-12-13T19:40
 verified: 2026-12-13
 draft: false
-read_note: "Google Fi 试用落地页、帮助中心试用四篇（了解/资格/设置/取消/升级）、取消服务、携号转出、境外使用、移动数据排查、激活报错码、推荐奖励条款与 Fi TOS，2026-12-13 逐页读取；官方页面互相矛盾处（2GB 与 10GB、要卡与不要卡、取消仍用满与立即停服）在正文标明，未亲测开通与取消。"
+read_note: "Google Fi 试用落地页、帮助中心试用五篇（了解/资格/设置/取消/升级）、套餐页、国际资费页、取消服务、携号转出、境外使用、移动数据排查、激活报错码、推荐奖励页/条款与 Fi TOS，2026-12-13 逐页读取；正文标出官方页面互相矛盾处（2GB 与 10GB、要卡与不要卡、取消仍用满与立即停服），未亲测开通与取消。"
 related_guides:
   - free-esim-trials
   - test-esim-before-travel
@@ -14,13 +14,13 @@ related_guides:
   - esim-compatible-phones-devices-list
 title_en: "Google Fi Free Trial: Cancel, Number, Roaming"
 description_en: "It is a 7-day trial, not 30. Google's own pages disagree on 2GB vs 10GB, a card, and what cancelling does. What to check before, during and after the trial."
-read_note_en: "Google Fi's trial landing page, the four trial help articles (learn, eligibility, setup, cancel, upgrade), cancel service, number transfer, use outside the US, mobile-data troubleshooting, activation error codes, referral terms and the Fi Terms of Service, all read on 13 Dec 2026; where Google's pages contradict each other (2GB vs 10GB, card vs no card, cancel and keep the days vs stop at once) the text says so. The trial itself was not run."
+read_note_en: "Google Fi's trial landing page, the five trial help articles (learn, eligibility, setup, cancel, upgrade), the plans page, international rates, cancel service, number transfer, use outside the US, mobile-data troubleshooting, activation error codes, the referral page and terms, and the Fi Terms of Service, all read on 13 Dec 2026; where Google's pages contradict each other (2GB vs 10GB, card vs no card, cancel and keep the days vs stop at once) the text says so. The trial itself was not run."
 body_en: |
   Google Fi's free trial lasts seven days, not thirty; the thirty days people remember belong to the referral credit. The bigger trap is that Google's own trial page and help centre describe different rules for the data cap, the credit card and what cancelling does. This guide follows the order you hit them: before signup, when activation fails, when data will not work, cancelling, keeping a number, going abroad and referral codes.
 
   ## The short answer: six things to settle first
 
-  - **Seven days, not thirty**: Every official trial page says 7 days; 30 days is the referral's continuous-service condition — see Step 7.
+  - **Seven days, not thirty**: Every official trial page says 7 days; 30 days is the referral's continuous-service condition — see Step 8.
   - **The data cap contradicts itself**: Three help pages say 2GB, one says 10GB, and the trial page says 10GB of high-speed data. Do not plan around 10GB: one page slows you down after it, another ends the trial there — see Step 1.
   - **The card requirement also splits**: The trial page asks for a card and warns of a hold; one help page says no card is required — see Step 1.
   - **Cancelling is described two ways**: The landing page says you keep the full 7 days, the help article says End trial stops service at once and releases the number; only End trial is documented — see Step 4.
@@ -102,11 +102,21 @@ body_en: |
   Taking the trial abroad is the most misunderstood part: it is not expensive roaming, it is no international service at all.
 
   - **During the trial**: The help article says "No international services". Calls, texts and data outside the US are not included. Google does not say whether leaving the US ends the trial early (not documented).
-  - **The $50 plan afterwards**: Unlimited Standard includes international use only in Canada and Mexico. For 200+ destinations you need Unlimited Premium at $65 a month, or Flexible at $20 a month plus $10 per GB.
+  - **The $50 plan afterwards**: Unlimited Standard includes international use only in Canada and Mexico. For [200+ destinations](https://fi.google.com/about/international-rates) you need Unlimited Premium at $65 a month, or Flexible at $20 a month plus $10 per GB.
   - **Activation order**: The Terms and the help article require activation and at least one day of use in the US before you go abroad; that applies to new devices too.
   - **Long stays abroad**: About 50 days outside the US triggers a warning, and international data is suspended 30 days after that email. A week back in the US using data avoids it; once suspended, international data returns only after 30 days of significant US use.
 
-  ## Step 7: referral codes, 30 days and 2023 tutorials
+  ## Step 7: can you activate Google Fi abroad?
+
+  No. Google puts the "one day in the US first" rule in its Terms of Service and applies it to every SIM type, eSIM included.
+
+  - **The help article**: "Activate and use your service in the US for at least one day before using it abroad. This policy is required by Google Fi's Terms of Service. All new devices need to be activated and used in the US for at least one day before using them abroad. This applies to all Google Fi users and all SIM types, including eSIM, physical SIM, and similar." (support.google.com/fi/answer/6157794)
+  - **The international rates page**: "You must have active Fi service in the US (not including territories) before you go abroad in order to access international coverage. You cannot activate Fi for the first time while abroad." (fi.google.com/about/international-rates)
+  - **For readers in mainland China or Hong Kong**: you cannot activate Fi there for the first time. You have to be in the US, activate it, use it for at least a day, and only then travel; if you are already abroad without activation, wait until you are back in the US (Google publishes no exception for someone else activating it for you).
+
+  The same rates page adds: "If the majority of your usage occurs outside of the United States over a consecutive 90-day period, we will suspend your international data." The help article separately describes a warning at about 50 days and a data suspension 30 days after that email. Both are live; the notice on your account decides.
+
+  ## Step 8: referral codes, 30 days and 2023 tutorials
 
   These three are what most often send search results in the wrong direction.
 
@@ -145,21 +155,26 @@ body_en: |
 
   ## Sources
 
-  - [Try Google Fi Wireless for Free with a 7-Day Trial](https://fi.google.com/about/free-trial): 7 days, 10GB high-speed, hotspot for 10, card required, $50 renewal, cancel and keep the days, 18-month rule (read 13 Dec 2026).
-  - [Learn about Google Fi trials](https://support.google.com/fi/answer/16848725): 7 days and 10GB, no card required, no payment information needed, no international service (read 13 Dec 2026).
+  - [Try Google Fi Wireless for Free with a 7-Day Trial](https://fi.google.com/about/free-trial): "7 days of free service for 1 line", "High-speed data up to 10 GB", card required, "$50/month", "Cancel at any point during the trial. You'll still enjoy free service for the full 7 days", 18-month rule (read 13 Dec 2026).
+  - [Unlimited Standard plan](https://fi.google.com/about/plans): "$50 per month for 1 line", "50 GB of high-speed data", international use in Canada and Mexico, taxes "normally between 10 to 20 percent", Premium at $65 (read 13 Dec 2026).
+  - [Learn about Google Fi trials](https://support.google.com/fi/answer/16848725): "10 GB of data for 7 days", "No credit card required to start the trial", "No international services", "No payment information is needed" (read 13 Dec 2026).
   - [Check your Google Fi trial eligibility](https://support.google.com/fi/answer/16849723): new user, US resident 18+, compatible unlocked Android (read 13 Dec 2026).
   - [Set up your Google Fi trial](https://support.google.com/fi/answer/16849424): 7 days or 2GB, eSIM or physical SIM install (read 13 Dec 2026).
-  - [Cancel your Google Fi trial](https://support.google.com/fi/answer/16848914): End trial stops service at once, forfeits days, releases the number (read 13 Dec 2026).
-  - [Upgrade your Google Fi trial to a full plan](https://support.google.com/fi/answer/16848830): an upgrade keeps the trial number; without one the trial ends at 7 days or 2GB (read 13 Dec 2026).
-  - [Cancel your Google Fi service](https://support.google.com/fi/answer/6079398): no termination fee, Cancel service path, two final bills, a port usually under 24 hours, the Google Voice caveat (read 13 Dec 2026).
-  - [Transfer your Google Fi number to a new carrier](https://support.google.com/fi/answer/10888419): account number, port-out PIN, 14-day validity, do not pause during a port (read 13 Dec 2026).
-  - [How to use Google Fi outside of the US](https://support.google.com/fi/answer/6157794): one day of US use first, 50-day warning, per-plan international coverage (read 13 Dec 2026).
+  - [Cancel your Google Fi trial](https://support.google.com/fi/answer/16848914): "the service stops immediately", "You forfeit any unused trial data or days", "releases the phone number", 7 days or 2GB (read 13 Dec 2026).
+  - [Upgrade your Google Fi trial to a full plan](https://support.google.com/fi/answer/16848830): "allows you to keep the trial phone number"; without an upgrade the trial ends at 7 days or 2GB (read 13 Dec 2026).
+  - [Cancel your Google Fi service](https://support.google.com/fi/answer/6079398): "There are no termination fees", Cancel service path, "usually takes less than 24 hours" for a transfer, the Google Voice area limit (read 13 Dec 2026).
+  - [Transfer your Google Fi number to a new carrier](https://support.google.com/fi/answer/10888419): account number and port-out PIN, "expires after 14 days", do not pause during a port (read 13 Dec 2026).
+  - [How to use Google Fi outside of the US](https://support.google.com/fi/answer/6157794): "Activate and use your service in the US for at least one day before using it abroad", "applies to all Google Fi users and all SIM types, including eSIM", 50-day warning and the 30-day suspension (read 13 Dec 2026).
+  - [International coverage and rates](https://fi.google.com/about/international-rates): "You cannot activate Fi for the first time while abroad", "over 200 international destinations", and "If the majority of your usage occurs outside of the United States over a consecutive 90-day period, we will suspend your international data" (read 13 Dec 2026).
   - [Fix mobile data issues](https://support.google.com/fi/answer/6202207): in-app diagnostic, dual-SIM conflict, clear storage (read 13 Dec 2026).
-  - [Troubleshoot Google Fi activation errors](https://support.google.com/fi/answer/13531116): Android 11 for eSIM, B031, D006/T061, T016/T021 and other codes (read 13 Dec 2026).
-  - [Share the Google Fi Love referral program](https://support.google.com/fi/answer/7220173), [the referral FAQ](https://fi.google.com/about/referrals) and [Referral Terms](https://fi.google.com/about/referral-tos): $60 each, 30 consecutive days, $600 cap, monthly service only, and the FAQ answer that a trial signup cannot then use a code (read 13 Dec 2026).
+  - [Troubleshoot Google Fi activation errors](https://support.google.com/fi/answer/13531116): "eSIM activation requires Android 11 and above", B031, D006/T061, T016/T021 and other codes (read 13 Dec 2026).
+  - [Share the Google Fi Love referral program](https://support.google.com/fi/answer/7220173): "$60 in bill credit per qualifying referral", $600 cap, monthly service only (read 13 Dec 2026).
+  - [Referral FAQ](https://fi.google.com/about/referrals): "If you have signed up for a free trial you will not be able to use your friend's Fi referral code." (read 13 Dec 2026).
+  - [Referral Terms](https://fi.google.com/about/referral-tos): "activate on a device compatible with Fi using the same email account within 30 days of checkout", "keep their Fi service active for 30 consecutive days and pay their first bill in full" (read 13 Dec 2026).
   - [Number Lock](https://support.google.com/fi/answer/9834243): must be off before a port (read 13 Dec 2026).
-  - [9to5Google, 16 March 2023](https://9to5google.com/2023/03/16/google-fi-free-trial/) and [Engadget, 19 April 2023](https://www.engadget.com/google-fi-adds-a-one-week-esim-trial-and-wireless-to-its-name-173024702.html): the 2023 trial launch and the Simply Unlimited renewal (read 13 Dec 2026).
-  - [Google Fi Terms of Service](https://fi.google.com/about/tos): US residents only, activate and primarily use in the US, physical address (read 13 Dec 2026).
+  - [9to5Google, 16 March 2023](https://9to5google.com/2023/03/16/google-fi-free-trial/): the trial's first limited launch (read 13 Dec 2026).
+  - [Engadget, 19 April 2023](https://www.engadget.com/google-fi-adds-a-one-week-esim-trial-and-wireless-to-its-name-173024702.html): the wider launch and the Simply Unlimited renewal (read 13 Dec 2026).
+  - [Google Fi Terms of Service](https://fi.google.com/about/tos): "The Services are offered only to residents of the United States", "activate your account in the United States and use our service primarily in the United States", physical address (read 13 Dec 2026).
 
   The Google Fi pages above all point to Google's own site. As of 13 December 2026 this site has no affiliate or referral agreement with Google Fi, and no link in this guide earns a commission.
 
@@ -169,7 +184,7 @@ Google Fi 的免费试用只有 7 天，搜「30 天」的人多半把它和邀�
 
 ## 先说结论：六个问题，一句话一个
 
-- **试用是 7 天，不是 30 天**：官方所有试用页都写 7 天；「30 天」出现在邀请奖励的连续在网条件里。见第七步。
+- **试用是 7 天，不是 30 天**：官方所有试用页都写 7 天；「30 天」出现在邀请奖励的连续在网条件里。见第八步。
 - **流量上限官方自相矛盾**：三篇帮助页写 2GB，一篇写 10GB，试用落地页写「10GB 高速」。别按 10GB 做计划：一页说超了降速，另一页说 10GB 就结束。见第一步。
 - **要不要信用卡也两说**：落地页要卡并可能预授权，一篇帮助页写「不需要信用卡」。见第一步。
 - **取消的后果官方没说清**：落地页说取消后仍能用满 7 天，帮助页说 End trial 立即停服、号码回收；有文档的只有 End trial。见第四步。
@@ -251,11 +266,21 @@ Fi 的激活报错码很多，官方帮助页按码给了动作。最常见的�
 试用期出国，是最容易误解的一项：不是「漫游贵」，是根本没有国际服务。
 
 - **试用期**：帮助页明确写 No international services，试用不提供美国境外的通话、短信和数据。官方没写「出国会不会提前终止试用」（官方未写）。
-- **付费后的 $50 套餐**：Unlimited Standard 的境外漫游只含加拿大和墨西哥；要 200+ 目的地的境外数据，得升 Unlimited Premium（$65/月）或选 Flexible（$20/月 + $10/GB）。
+- **付费后的 $50 套餐**：Unlimited Standard 的境外漫游只含加拿大和墨西哥；要 [200+ 个目的地](https://fi.google.com/about/international-rates) 的境外数据，得升 Unlimited Premium（$65/月）或选 Flexible（$20/月 + $10/GB）。
 - **激活顺序**：服务条款与帮助页都要求先在美国激活并至少用一天，再出国；新设备也一样。
 - **长期在外**：连续在境外约 50 天会收到警告，30 天后停国际数据；回美国用一周可以避免；已经被停的，要回美国用满 30 天才恢复。
 
-## 第七步：邀请码、30 天和 2023 年的旧教程
+## 第七步：能不能在海外激活 Google Fi？
+
+不能。官方把「先在美国用一天」写进了服务条款，而且明确覆盖所有 SIM 类型，eSIM 也算。
+
+- **帮助页原文**：「Activate and use your service in the US for at least one day before using it abroad. This policy is required by Google Fi's Terms of Service. All new devices need to be activated and used in the US for at least one day before using them abroad. This applies to all Google Fi users and all SIM types, including eSIM, physical SIM, and similar.」（support.google.com/fi/answer/6157794）
+- **国际资费页原文**：「You must have active Fi service in the US (not including territories) before you go abroad in order to access international coverage. You cannot activate Fi for the first time while abroad.」（fi.google.com/about/international-rates）
+- **对中文读者**：想在中国大陆或香港第一次激活 Fi，不行。必须人在美国、先激活并使用至少一天，之后出境才有国际覆盖；已经在境外又没激活的，只能等回美国再开（官方未写代办激活的例外）。
+
+同一个资费页还写：「If the majority of your usage occurs outside of the United States over a consecutive 90-day period, we will suspend your international data.」帮助页另写约 50 天先警告、警告后 30 天停国际数据。两套口径都还在线，实际以账号收到的通知为准。
+
+## 第八步：邀请码、30 天和 2023 年的旧教程
 
 这三类是搜索结果里最容易把人带偏的。
 
@@ -294,21 +319,26 @@ Fi 的激活报错码很多，官方帮助页按码给了动作。最常见的�
 
 ## 来源与参考
 
-- [Try Google Fi Wireless for Free with a 7-Day Trial](https://fi.google.com/about/free-trial)：7 天、10GB 高速、热点 10 台、要卡、$50 自动续费、取消仍用满 7 天、18 个月规则（2026-12-13 读取）。
-- [Learn about Google Fi trials](https://support.google.com/fi/answer/16848725)：7 天与 10GB、不需要信用卡、试用结束不需要付款信息、不含国际服务等（2026-12-13）。
+- [Try Google Fi Wireless for Free with a 7-Day Trial](https://fi.google.com/about/free-trial)：原文「7 days of free service for 1 line」「High-speed data up to 10 GB」，要卡、$50/月、取消仍用满 7 天、18 个月规则（2026-12-13 读取）。
+- [Unlimited Standard 套餐](https://fi.google.com/about/plans)：原文「$50 per month for 1 line」「50 GB of high-speed data」，境外用加拿大和墨西哥，税与政府费「normally between 10 to 20 percent」，Premium $65（2026-12-13 读取）。
+- [Learn about Google Fi trials](https://support.google.com/fi/answer/16848725)：原文「10 GB of data for 7 days」「No credit card required to start the trial」「No international services」「No payment information is needed」（2026-12-13）。
 - [Check your Google Fi trial eligibility](https://support.google.com/fi/answer/16849723)：新用户、美国居民 18 岁以上、兼容且解锁的 Android（2026-12-13）。
 - [Set up your Google Fi trial](https://support.google.com/fi/answer/16849424)：7 天或 2GB、安装 eSIM 或实体 SIM（2026-12-13）。
-- [Cancel your Google Fi trial](https://support.google.com/fi/answer/16848914)：End trial 立即停服、剩余作废、号码回收（2026-12-13）。
-- [Upgrade your Google Fi trial to a full plan](https://support.google.com/fi/answer/16848830)：升级可保留试用号；不升级则 7 天或 2GB 结束（2026-12-13）。
-- [Cancel your Google Fi service](https://support.google.com/fi/answer/6079398)：无违约金、Cancel service 路径、两张最终账单、转网通常 24 小时内、Google Voice 的例外（2026-12-13）。
-- [Transfer your Google Fi number to a new carrier](https://support.google.com/fi/answer/10888419)：account number、port-out PIN、14 天有效、转网期间别暂停（2026-12-13）。
-- [How to use Google Fi outside of the US](https://support.google.com/fi/answer/6157794)：先在美国用一天、50 天警告、各套餐的国际范围（2026-12-13）。
+- [Cancel your Google Fi trial](https://support.google.com/fi/answer/16848914)：原文「the service stops immediately」「You forfeit any unused trial data or days」「releases the phone number」，7 天或 2GB（2026-12-13）。
+- [Upgrade your Google Fi trial to a full plan](https://support.google.com/fi/answer/16848830)：原文「allows you to keep the trial phone number」；不升级则 7 天或 2GB 结束（2026-12-13）。
+- [Cancel your Google Fi service](https://support.google.com/fi/answer/6079398)：原文「There are no termination fees」，Cancel service 路径，转网「usually takes less than 24 hours」，Google Voice 的号码地区限制（2026-12-13）。
+- [Transfer your Google Fi number to a new carrier](https://support.google.com/fi/answer/10888419)：account number 与 port-out PIN，PIN「expires after 14 days」，转网期间别暂停（2026-12-13）。
+- [How to use Google Fi outside of the US](https://support.google.com/fi/answer/6157794)：原文「Activate and use your service in the US for at least one day before using it abroad」「applies to all Google Fi users and all SIM types, including eSIM」，50 天警告与警告后 30 天停国际数据（2026-12-13）。
+- [International coverage and rates](https://fi.google.com/about/international-rates)：原文「You cannot activate Fi for the first time while abroad」「over 200 international destinations」，以及连续 90 天主要用量在境外会停国际数据（2026-12-13）。
 - [Fix mobile data issues](https://support.google.com/fi/answer/6202207)：App 内诊断、双卡冲突、清除存储（2026-12-13）。
-- [Troubleshoot Google Fi activation errors](https://support.google.com/fi/answer/13531116)：eSIM 要 Android 11、B031、D006/T061、T016/T021 等错误码（2026-12-13）。
-- [Share the Google Fi Love referral program](https://support.google.com/fi/answer/7220173)、[推荐页 FAQ](https://fi.google.com/about/referrals) 与 [Referral Terms](https://fi.google.com/about/referral-tos)：各得 $60、连续 30 天、上限 $600、只抵月费，以及 FAQ 里「试用过的账号不能再使用朋友的推荐码」那句（2026-12-13）。
+- [Troubleshoot Google Fi activation errors](https://support.google.com/fi/answer/13531116)：原文「eSIM activation requires Android 11 and above」，B031、D006/T061、T016/T021 等错误码（2026-12-13）。
+- [Share the Google Fi Love referral program](https://support.google.com/fi/answer/7220173)：原文「$60 in bill credit per qualifying referral」，上限 $600、只抵月费（2026-12-13）。
+- [推荐页 FAQ](https://fi.google.com/about/referrals)：原文「If you have signed up for a free trial you will not be able to use your friend's Fi referral code.」（2026-12-13）。
+- [Referral Terms](https://fi.google.com/about/referral-tos)：原文「activate on a device compatible with Fi using the same email account within 30 days of checkout」「keep their Fi service active for 30 consecutive days and pay their first bill in full」（2026-12-13）。
 - [Number Lock](https://support.google.com/fi/answer/9834243)：携出前必须先关掉（2026-12-13）。
-- [9to5Google 2023-03-16](https://9to5google.com/2023/03/16/google-fi-free-trial/) 与 [Engadget 2023-04-19](https://www.engadget.com/google-fi-adds-a-one-week-esim-trial-and-wireless-to-its-name-173024702.html)：2023 年试用上线与当时转 Simply Unlimited 的报道（2026-12-13 读取）。
-- [Google Fi Terms of Service](https://fi.google.com/about/tos)：只服务美国居民、在美国激活并主要在美国使用、实体地址（2026-12-13）。
+- [9to5Google 2023-03-16](https://9to5google.com/2023/03/16/google-fi-free-trial/)：试用最早的小范围上线（2026-12-13 读取）。
+- [Engadget 2023-04-19](https://www.engadget.com/google-fi-adds-a-one-week-esim-trial-and-wireless-to-its-name-173024702.html)：全面开放与当时转 Simply Unlimited 的报道（2026-12-13 读取）。
+- [Google Fi Terms of Service](https://fi.google.com/about/tos)：原文「The Services are offered only to residents of the United States」「activate your account in the United States and use our service primarily in the United States」，要实体地址（2026-12-13）。
 
 文中提到的 Google Fi 页面都链到官方站；截至 2026-12-13，本站与 Google Fi 没有联盟或推荐协议，本文没有任何链接能带来佣金。
 
