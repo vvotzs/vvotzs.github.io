@@ -11,7 +11,7 @@ related_guides:
   - free-games-tracker
   - lenovo-legion-game-key-drops
   - winxdvd-christmas-giveaway
-title_en: "Epic Games Activate Code: Where to Enter It"
+title_en: "Epic Games Activate Code: How to Redeem It"
 description_en: "epicgames.com/activate is the sign-in page, not the redeem page. Where an Epic activate code goes, Fortnite cards, errors and region locks."
 read_note_en: "Fourteen Epic help pages (redeem a product code, why a code cannot be redeemed, 19005/19006/19007/19009/19010/19042/4036/4046, PI-UBI-01:102007 and 102008, 'accounts in a specific country'), the account-country page, the regions page, the weekly free game page, the unofficial V-Bucks sellers page, the damaged third-party code page, the Fortnite cross-device progress page, the V-Bucks card help article, fortnite.com/vbuckscard, epicgames.com/redeem (the gift card page, including its collapsed FAQ on regions, currency and Switch), the Fortnite gift card article, plus store.epicgames.com/redeem, epicgames.com/id/activate and fortnite.com/redeem themselves (field layout, title and redirect target), all read on 13 December 2026. The editor had no usable product code or gift card, so no redemption was completed; steps and error meanings follow Epic's pages, and the page elements were checked live that day."
 body_en: |
