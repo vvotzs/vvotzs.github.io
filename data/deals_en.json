@@ -14649,5 +14649,22 @@
   "meta_desc": "Slice Mobile gives UK residents a free 7-day eSIM trial: 1GB, 500 minutes and 500 texts inside the UK, a card at sign-up, 18+ only, no roaming.",
   "source": "Added by the site editor, 2026-12-13",
   "brand_en": "Slice Mobile"
+ },
+ "path-of-exile-2-free": {
+  "title": "Path of Exile 2 is now free to play, no $30 pack",
+  "highlight": "Path of Exile 2 went free to play with its 1.0 launch on 11 December: the full six-act campaign, ten classes and endgame at no cost, with no $30 Early Access pack to buy",
+  "value": "Full game (free to play)",
+  "conditions": "One free account is all it takes: download from pathofexile2.com or Steam after signing up, with no payment and no card; the international client is about 150GB (Steam lists 155GB) on Windows and macOS, and Steam Deck is fully supported.",
+  "regions": "[Global] Free from the official client; Steam does not list it in CN, HK, TW or KR",
+  "risk": "This is not a limited-time giveaway: it is free to play from 1.0, the shop sells only cosmetics, stash tabs and supporter packs, and GGG promises no pay-to-win. But the Steam page returns \"This item is currently unavailable in your region\" for mainland China, Hong Kong, Taiwan and Korea, as it does for Path of Exile 1; players there need the official client or a local publisher version, and accounts, characters and purchases do not carry between them.",
+  "content": "Path of Exile 2 spent two years in paid Early Access and left it on 11 December 2026 with the 1.0 release, which also made the game free to play on the standalone client, Steam, the Epic Games Store, Mac, PlayStation 5 and Xbox Series. The launch added the last two acts with 24 areas and 18 bosses, the Duelist and Shadow classes, sword and dagger bases, a balance overhaul and the Conquerors of Wraeclast league. Nothing in the campaign or the endgame sits behind a paywall: the shop sells cosmetics, stash tabs and supporter packs, and GGG calls the model fair-to-play and never pay-to-win. The international client is about 150GB, Steam lists 155GB, and it runs on Windows and macOS with full Steam Deck support.",
+  "steps": [
+   "Open pathofexile2.com or the Steam store page (app 2694490); no supporter pack is needed",
+   "Register or sign in to a GGG account, free with an email address",
+   "Download the client and leave at least 150GB of space",
+   "When you create a character, the Conquerors of Wraeclast league is where most players start"
+  ],
+  "meta_desc": "Path of Exile 2 is free to play since its 1.0 launch on 11 December: the whole campaign and endgame at no cost, no $30 pack, about 150GB, and Steam Deck is supported.",
+  "source": "GGG's Path of Exile 2: 1.0 Full Release FAQ (Steam announcement, 7 December 2026: \"Is it free? Yes. Path of Exile 2 leaves Early Access and becomes a free-to-play game on December 11th.\", \"Path of Exile 2 will fully release on Dec 11, 2026, 11:00 AM PST on all supported platforms, including a standalone PC client, Steam, Mac and Epic Games Store clients as well as Xbox Series and PlayStation 5.\", \"What is the size of the full game? Around 150 GB.\", \"am I able to play on Steam Deck? Yes, Path of Exile 2 is fully supported on Steam Deck.\") + GGG's launch post (Steam news, read 13 December 2026: \"Path of Exile 2 is now fully released!\") + the Steam store page and appdetails (read 13 December 2026 SGT, appid 2694490: Release Date Dec 11 2026, Early Access Release Date Dec 6 2024, is_free true, no price_overview, Free To Play, Windows and macOS, Grinding Gear Games as developer and publisher, minimum 8GB RAM and a GTX 960) + per-region appdetails and store pages the same day (US, SG, JP, GB, DE, BR and RU return data, while CN, HK, TW and KR return unavailable, the cc=cn page reading \"This item is currently unavailable in your region\", the same result Path of Exile 1 (appid 238960) gives for those four regions) + the $30 minimum Early Access supporter pack reported by Yahoo Games on 11 December 2026 and the supporter pack price table at games.gg on 12 December 2026; the 2024 Early Access FAQ itself was not re-read this time"
  }
 }
