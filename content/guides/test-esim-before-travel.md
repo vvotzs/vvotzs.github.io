@@ -1,7 +1,7 @@
 ---
-title: "eSIM 出发前能测什么、不能测什么：自检清单"
+title: "eSIM 出国前提前安装会扣天数吗？有效期与手机支持检查"
 url: test-esim-before-travel
-description: "出发前能验五样：机型装不装得上、装完线路在不在、双卡怎么摆、主号验证码还到不到、Wi-Fi Calling 打不打得通；流量和热点必须落地连上当地网才测得了。"
+description: "出发前能验五样：机型装不装得上、装完线路在不在、双卡怎么摆、主号验证码到不到、Wi-Fi Calling 打不打得通；装完是否起算看套餐，流量和热点要落地测。"
 category: esim
 date: 2026-12-13T18:55
 verified: 2026-12-13

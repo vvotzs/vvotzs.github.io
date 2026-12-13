@@ -1,7 +1,7 @@
 ---
-title: "eSIM 双卡行前检查清单：主号留 2FA 短信、旅行卡上网、别触发漫游日费"
+title: "出国 eSIM 双卡怎么设置？原号收验证码、主卡防扣漫游费"
 url: pre-flight-esim-dual-sim-check
-description: "出发前只能验三件事：手机解锁、eSIM 装得上、两条线路设置对；数据、热点和银行验证码要落地才测。附 iPhone 与 Android 逐项设置、日费触发条件。"
+description: "出发前能做完四件事：主号在目的地能漫游、手机解锁、eSIM 装得上、两条线路摆对；数据、热点和银行验证码要落地才测。附 iPhone 与 Android 逐项设置。"
 category: esim
 date: 2026-12-13T12:40
 verified: 2026-12-13
@@ -13,7 +13,7 @@ related_guides:
   - free-esim-trials
   - why-apps-detect-real-region-on-roaming-esim
 title_en: "Pre-flight eSIM Check: How to Test Dual-SIM & Keep Your Home Number Active"
-description_en: "Three checks work before you fly: phone unlocked, travel eSIM installed, both lines set right. Data, hotspot and bank codes are only tested on landing."
+description_en: "Four checks work before you fly: home line can roam, phone unlocked, eSIM installed, both lines set. Data, hotspot and bank codes only tested on landing."
 read_note_en: "Apple support 109317 (Dual SIM with an eSIM) and 123879 (eSIM in China mainland), AT&T's Wi-Fi Calling page and International Day Pass terms, Verizon's TravelPass and Wi-Fi Calling FAQs, the Saily, Airalo and Ubigi help centres, and the China Mobile, China Unicom and China Telecom roaming pages, read 13 Dec 2026; where official pages disagree (Cellular Data Switching) the text says so."
 body_en: |
   The fear is not running out of data abroad. It is landing, finding a queue at passport control, and realising your bank's code goes to a number that no longer works, while your home carrier quietly charges a daily roaming fee. And every step below rests on one precondition: the home line must be able to roam in the country you are flying to. With no partner network, or with roaming not activated for your number, not one code can arrive — and only a check before departure settles that. This page is a pre-flight checklist, not a review: what a phone really lets you verify before you fly, what only works after landing, and which of the switches actually decide the bill. Menu paths are for iPhone and Android as of December 2026; the fee figures are the three large US carriers, with the mechanics that apply elsewhere.
