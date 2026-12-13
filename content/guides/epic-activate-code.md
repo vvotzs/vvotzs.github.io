@@ -63,18 +63,18 @@ body_en: |
   - **19009, 19019, 19025**: usually the code is already redeemed on the account you are signed in to. Check the library and purchase history.
   - **19010**: the code has been redeemed on an Epic Games account. Check every account you own; if none holds it, contact the retailer with proof of purchase.
   - **19042**: the code's region does not match your account's country. Ask the seller for a code for your region.
-  - **PI-UBI-01:102008**: "the system has failed to redeem the game because it is for a different region"; Epic's first check is "Make sure that you are not using a VPN when trying to play the game", then restart, then update the account country and buy again.
+  - **PI-UBI-01:102008**: "the system has failed to redeem the game because it is for a different region". Epic's page opens with GeForce Now (redeem in the launcher first), then "Make sure that you are not using a VPN when trying to play the game", then a restart; if the country does need updating, Epic says to refund the game first, change the country, then buy it again.
   - **4036**: the code is for content of a game this account does not own; buy the main game on the same account first, then redeem again.
   - **4046**: the code is not eligible to be redeemed in your country. Retrying changes nothing; the seller has to sort it out.
   - **"This code can only be used for accounts in a specific country"**: the code is locked to a country that is not the one on your account. Check Account Settings; if the country is right and the message stays, the code is not for you.
 
   ## Step 5: already redeemed, but the game is not in the library
 
-  This is the most common dead end, and it is almost never a missing game.
+  This is one of the most common dead ends.
 
   - **Check every account**: a code is redeemed once; if it was redeemed on a second Epic account years ago, the library of the account you are using stays empty.
-  - **Check the purchase history**: the store's purchase history lists a redemption even when the library filter hides the game; reset the filters before deciding anything.
-  - **Then the retailer**: 19010's page sends the buyer to the retailer with proof of purchase, and that is the only party who can see who bought the code.
+  - **Check the purchase history (this page's judgment)**: the store's purchase history usually lists a redemption even when the library filter hides the game; reset the filters before deciding anything.
+  - **Then the retailer**: 19010's page sends the buyer to the retailer with proof of purchase; who redeemed the code is something only the seller's side can see (this page's judgment).
 
   ## Step 6: region locked — account country, cards, and readers in mainland China
 
@@ -198,18 +198,18 @@ Epic 给每种兑换失败都配了编号页面。下面这些是 2026-12-13 在
 - **19009、19019、19025**：通常是这个码已经在当前账号上兑过了。先去库和购买记录里找。
 - **19010**：码已经被某个 Epic Games 账号兑换。把你自己所有的账号都查一遍；都没有，就带着购买凭证找零售商。
 - **19042**：码的地区与账号国家不匹配。让卖家换成你所在区的码。
-- **PI-UBI-01:102008**：官方原文「the system has failed to redeem the game because it is for a different region」；先按官方要求「Make sure that you are not using a VPN when trying to play the game」，再重启，再考虑改账号国家并重新购买。
+- **PI-UBI-01:102008**：官方原文「the system has failed to redeem the game because it is for a different region」。官方的页面先讲 GeForce Now（要先在 Launcher 里兑换），再让你确认「Make sure that you are not using a VPN when trying to play the game」，然后重启；如果账号国家确实要更新，官方写的是「first refund the game」——先退款、再改国家、最后重新购买。
 - **4036**：这个码是某款游戏的附加内容，而当前账号没有那款游戏。先在同一账号买本体，再回头兑。
 - **4046**：这个码在你的账号所在国家不可兑换。重试没有意义，需要卖家处理。
 - **「This code can only be used for accounts in a specific country」**：码被限定在某个国家，而账号国家不是它。先核对账号设置里的国家；国家没错、提示还在，就说明这个码不是给你的。
 
 ## 第五步：提示已兑换，库里却没有
 
-这是最常见的死路，而且几乎都不是「游戏丢了」。
+这是最常见的死路之一。
 
 - **每个账号都查**：一个码只能兑一次；几年前兑在第二个 Epic 账号上，你现在这个账号的库当然是空的。
-- **查购买记录**：商店的购买记录会留下兑换记录，即使库的筛选把它藏起来了；先重置筛选再下结论。
-- **然后才是零售商**：19010 的页面让买家带购买凭证找零售商，只有他们看得到是谁买走了这个码。
+- **查购买记录（本页判断）**：商店的购买记录通常会留下兑换记录，即使库的筛选把它藏起来了；先重置筛选再下结论。
+- **然后才是零售商**：19010 的页面让买家带购买凭证找零售商——码是谁兑走的，只有卖家那边查得到（本页判断）。
 
 ## 第六步：地区锁（region locked）、卡与国区读者
 
