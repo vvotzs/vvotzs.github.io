@@ -43,7 +43,7 @@ body_en: |
 
   - **Read the validity policy first**: most packages start counting at the first connection, but a rare few start at installation — those begin burning the moment you scan.
   - **Install over Wi-Fi**: installation needs internet; Ubigi recommends Wi-Fi and one of its help pages says Android can only install a new profile over Wi-Fi, and Saily adds that an active call blocks the install.
-  - **Give it a few minutes**: Airalo says activation can take a few minutes and asks you not to leave the screen; finish the install before changing any other setting.
+  - **Give it a few minutes**: Airalo says activation can take a few minutes and asks you not to leave the screen, and Saily adds that installation takes up to four minutes and may finish in the background after an error, so look in the SIM settings before retrying — installing the same eSIM twice is what causes the error.
   - **What success looks like**: a second line appears, can be switched on, labelled, and chosen as the data line; with no coverage it reads No Service or Searching, which is the normal resting state rather than a broken profile.
   - **Do not delete it afterwards**: codes are usually single-use. Public Airalo eSIMs generally cannot be reinstalled, Ubigi allows five reinstalls, and Saily's in-app Delete eSIM is permanent, so remove the line in the phone's settings instead.
   - **Phones bought in mainland China**: a non-mainland profile cannot be installed while you are located in the mainland; it installs abroad, with location services on, so make sure there is a working connection at the airport.
@@ -134,6 +134,7 @@ body_en: |
   - [When can I use my eSIM?](https://www.airalo.com/help/getting-started-with-airalo/E8DFWD88SHUX/when-can-i-use-my-esim/EQOCBMXDPSB2): coverage-area connection, and the two validity triggers.
   - [How do I change my APN settings?](https://www.airalo.com/help/getting-started-with-airalo/E8DFWD88SHUX/how-do-i-change-my-apn-settings/O0V0KFU5QNJM): automatic APN, the globalapn fallback, and the iOS and Android paths.
   - [How to activate your Saily eSIM](https://support.saily.com/hc/en-us/articles/15751572038300-How-to-activate-your-Saily-eSIM-before-and-after-you-travel): the statement that the eSIM cannot be tested before arrival, the wbdata APN, and installing with the line switched off.
+  - [Saily: fixing eSIM install problems](https://support.saily.com/hc/en-us/articles/12838788763164-How-to-fix-Saily-eSIM-problems-installation-errors-no-internet-and-slow-data): installation can take four minutes, may finish in the background after an error, and an active call blocks it.
   - [Saily: data plan management](https://support.saily.com/hc/en-us/articles/21484628749084-Saily-data-plan-management): the 180-day activation window and automatic activation.
   - [Using Dual SIM with an eSIM](https://support.apple.com/en-us/109317): one data line at a time, Allow Cellular Data Switching, the No Service resting state.
   - [Learn which type SIM your iPhone or iPad uses](https://support.apple.com/en-us/118569): eSIM-only markets, and the mainland and Hong Kong dual nano-SIM models.
@@ -170,7 +171,7 @@ body_en: |
 
 - **先看有效期规则**：多数套餐首次连网才起算，少数从安装那一刻开始；安装即起算的套餐，扫码就开始倒计时。
 - **用 Wi-Fi 装**：安装要联网，Ubigi 建议走 Wi-Fi，它的一页帮助页写明 Android 只能在 Wi-Fi 下装新配置文件；Saily 另补一条：正在通话会阻断安装。
-- **要几分钟，别中途退出**：Airalo 写明激活可能需要几分钟，过程里不要退出界面；装完再动别的设置。
+- **要几分钟，别中途退出**：Airalo 写明激活可能需要几分钟，过程里不要退出界面；Saily 补一句更实用的：安装最长约 4 分钟，报了错也可能已经在后台装完，重试前先回设置里看有没有这条线路——同一个 eSIM 装两次才会出错。
 - **装成功的样子**：设置里多出一条线路，能打开、能命名、能被选成数据线；没有覆盖时它显示「无服务」或「正在搜索」，这是正常的休息状态，不是配置文件坏了。
 - **装完别删**：激活码与二维码多数只能扫一次。Airalo 公开版一般不能重装、要重新买；Ubigi 同一配置文件最多重装 5 次；Saily 能在 App 里重装，但 App 里的「Delete eSIM」是永久的，要删线去手机设置里删。
 - **大陆境内装不了境外卡**：在大陆买的 iPhone，装境外运营商的 eSIM 要在境外、且打开定位服务；所以在机场先确保有 Wi-Fi 可用，别指望落地就能顺手装。
@@ -261,6 +262,7 @@ Wi-Fi Calling 是行前少数能真正试出来的东西：在家打开它，飞
 - [When can I use my eSIM?](https://www.airalo.com/help/getting-started-with-airalo/E8DFWD88SHUX/when-can-i-use-my-esim/EQOCBMXDPSB2)：只在覆盖区内连网；有效期两种起算方式。
 - [How do I change my APN settings?](https://www.airalo.com/help/getting-started-with-airalo/E8DFWD88SHUX/how-do-i-change-my-apn-settings/O0V0KFU5QNJM)：新版自动配置、globalapn 兜底，以及 iOS 与 Android 的路径。
 - [How to activate your Saily eSIM](https://support.saily.com/hc/en-us/articles/15751572038300-How-to-activate-your-Saily-eSIM-before-and-after-you-travel)：落地前测不了、APN 用 wbdata、可以关着线路安装。
+- [Saily：安装报错排查](https://support.saily.com/hc/en-us/articles/12838788763164-How-to-fix-Saily-eSIM-problems-installation-errors-no-internet-and-slow-data)：安装最长约 4 分钟、报错后可能在后台装完、通话中装不了。
 - [Saily：套餐管理](https://support.saily.com/hc/en-us/articles/21484628749084-Saily-data-plan-management)：180 天激活窗与自动激活。
 - [Using Dual SIM with an eSIM](https://support.apple.com/en-us/109317)：同一时间只有一条数据线、允许蜂窝数据切换、另一条线的「无服务」状态。
 - [Learn which type SIM your iPhone or iPad uses](https://support.apple.com/en-us/118569)：eSIM-only 的 12 个市场，以及国行与港版的双 nano-SIM 机型。
