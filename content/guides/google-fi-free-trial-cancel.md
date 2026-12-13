@@ -1,5 +1,5 @@
 ---
-title: "Google Fi 试用怎么取消？防扣 $50、海外激活实测与留号"
+title: "Google Fi 7 天免费试用怎么取消？防扣 $50 与激活限制"
 url: google-fi-free-trial-cancel
 description: "本站实测：7 天试用能开、能取消，海外激活不行。官方页面在流量、要不要卡和取消后果上互相打架；这篇按八步把能核到的原文与本站实测分开写。"
 category: esim
