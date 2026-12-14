@@ -3278,6 +3278,24 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://bricksub.com/d/knowroaming-free-2gb-traveloffer/</loc>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://bricksub.com/d/knowroaming-free-2gb-traveloffer/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/knowroaming-free-2gb-traveloffer/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/en/d/knowroaming-free-2gb-traveloffer/"/>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://bricksub.com/en/d/knowroaming-free-2gb-traveloffer/</loc>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://bricksub.com/d/knowroaming-free-2gb-traveloffer/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/knowroaming-free-2gb-traveloffer/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/en/d/knowroaming-free-2gb-traveloffer/"/>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://bricksub.com/d/nameslink-free-xyz-domain/</loc>
     <xhtml:link rel="alternate" hreflang="zh" href="https://bricksub.com/d/nameslink-free-xyz-domain/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/nameslink-free-xyz-domain/"/>
@@ -4029,24 +4047,6 @@
     <xhtml:link rel="alternate" hreflang="zh" href="https://bricksub.com/d/cloudns-free-zone-subdomain/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/cloudns-free-zone-subdomain/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/en/d/cloudns-free-zone-subdomain/"/>
-    <lastmod>2026-12-03</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://bricksub.com/d/js-org-free-subdomain/</loc>
-    <xhtml:link rel="alternate" hreflang="zh" href="https://bricksub.com/d/js-org-free-subdomain/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/js-org-free-subdomain/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/en/d/js-org-free-subdomain/"/>
-    <lastmod>2026-12-03</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://bricksub.com/en/d/js-org-free-subdomain/</loc>
-    <xhtml:link rel="alternate" hreflang="zh" href="https://bricksub.com/d/js-org-free-subdomain/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/js-org-free-subdomain/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/en/d/js-org-free-subdomain/"/>
     <lastmod>2026-12-03</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
