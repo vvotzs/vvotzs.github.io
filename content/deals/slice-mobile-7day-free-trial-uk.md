@@ -14,7 +14,7 @@ value_tier: low
 utility: false
 backlogged: false
 highlight: 英国 eSIM 运营商 Slice Mobile 的 7 天试用：1GB 流量 + 500 分钟 + 500 条短信，只限英国境内用；要邮箱加银行卡，仅限 18 岁以上英国居民，试用期内不能漫游
-meta_desc: '英国 Slice Mobile 7天免费试用eSIM：1GB+500分钟+500短信，仅限英国境内；需绑卡、18岁以上英国居民，试用期不能漫游。'
+meta_desc: '英国 Slice Mobile 7天免费eSIM试用：送随机分配的新英国号码，1GB+500分钟+500短信，仅限英国境内；需绑卡、18岁以上英国居民，试用期不能漫游。'
 regions: '[英区] 只能在英国境内使用；仅限英国居民（T&C 3.2）、18 岁以上；网络跑 EE'
 cn_usable: 'no'
 kyc_level: foreign_only
@@ -62,10 +62,10 @@ source: 'Slice Mobile 官方站（2026-12-13 实读：slicemobile.co.uk 301 到 
 last_verified: '2026-12-13'
 verified: true
 draft: false
-title_en: '[UK] Slice Mobile 7-day free eSIM: UK residents only, card needed'
+title_en: '[UK] Free eSIM Trial with New Number: Slice Mobile UK'
 value_en: '7 days: 1GB, 500 mins, 500 texts (in the UK)'
 highlight_en: 'A 7-day trial from Slice Mobile, the UK eSIM network: 1GB, 500 minutes and 500 texts inside the UK, set up with your email and a card, UK residents aged 18 or over only, and no roaming during the trial'
-meta_desc_en: 'Slice Mobile gives UK residents a free 7-day eSIM trial: 1GB, 500 minutes and 500 texts inside the UK, a card at sign-up, 18+ only, no roaming.'
+meta_desc_en: 'Free eSIM trial with new number from Slice Mobile: UK residents 18+ get 7 days of 1GB, 500 minutes and 500 texts in the UK, a card at sign-up, no roaming.'
 regions_en: '[UK] Usable only inside the UK; UK residents aged 18 or over only under the terms; runs on EE'
 conditions_en: 'An eSIM-capable phone and the Slice app, where you sign up and activate; UK residents aged 18 or over only, one trial per customer; an email address and card details, which the network checks against the card; the 1GB, 500 minutes and 500 texts work inside the UK only and cannot be exceeded; leave auto-renew off and the eSIM is deactivated and the account closed after 7 days with nothing charged; with auto-renew on, cancel by 22:00 on day 7.'
 risk_en: 'UK residents only, so the terms rule out using it from elsewhere; a card is required, and the official price guide said a £1 temporary authorisation is used to check it (the current guide only says the card details are checked); no roaming during the trial, since EU roaming belongs to paid plans; starting to use the service gives up the distance-selling right to cancel (clause 3.4); without renewal the eSIM stops and the account closes after 7 days, and the trial number cannot be ported out unless you move to a paid plan; the allowance cannot be topped up, so running out means switching to a paid plan early.'
