@@ -8792,6 +8792,14 @@ GAMETOC_CSS = """<style>
 .gd-points.gtc-games>li.gtc-g a:hover b{color:var(--accent-strong);}
 .gd-points.gtc-games>li.gtc-g.is-ended{color:var(--ink-3);}
 .gd-points.gtc-games>li.gtc-g.is-ended a[href^="http"] b{text-decoration:line-through;text-decoration-color:var(--ink-4);color:var(--ink-3);}
+@media (max-width:768px){.gtc li{font-size:13.5px;} .gtc summary{padding:9px 0;} .gd-points.gtc-games>li.gtc-g{font-size:13.5px;}}
+</style>"""
+
+# 常见问题折叠（2026-12-11 枢纽页先做，2026-12-14 站长「推广到其他几篇」「好几篇文章我看太长了」）：
+# 指南页「常见问题」的问答改成原生 <details>/<summary>：默认收起、零 JS 零动画、细线分行、右端向下箭头。
+# 从 GAMETOC_CSS 里拆出来单独注入，因为折叠不再是枢纽页专属——凡是有折叠 FAQ 的指南页都要这一份；
+# 选择器、属性、顺序与拆之前逐字相同（枢纽页视觉不变）。CSS 里不能写中文（英文页的中文兜底扫描会当可见文字）。
+FAQ_ACC_CSS = """<style>
 .gtc-faq{display:block;}
 .gtc-faq details{border-top:1px solid var(--line-2);}
 .gtc-faq details:last-child{border-bottom:1px solid var(--line-2);}
@@ -8801,7 +8809,7 @@ GAMETOC_CSS = """<style>
 .gtc-faq details[open]>summary::after{margin-top:4px;transform:rotate(-135deg);}
 .gtc-faq summary:hover{color:var(--accent-strong);}
 .gtc-qa-b{padding:0 2px 14px;font-size:14px;line-height:1.75;color:var(--ink-2);}
-@media (max-width:768px){.gtc li{font-size:13.5px;} .gtc summary{padding:9px 0;} .gd-points.gtc-games>li.gtc-g{font-size:13.5px;} .gtc-faq summary{font-size:14px;padding:12px 2px;} .gtc-qa-b{font-size:13.5px;}}
+@media (max-width:768px){.gtc-faq summary{font-size:14px;padding:12px 2px;} .gtc-qa-b{font-size:13.5px;}}
 </style>"""
 
 
@@ -9024,8 +9032,8 @@ def _gd_block_html(block: dict, is_en: bool, lang: str, need_deal) -> str:
         return _gd_ps(_gd(block["text"], is_en), "gd-p")
     if t == "answer":
         if block.get("acc"):
-            # 免费游戏枢纽页（2026-12-11 站长「faq改成可以折叠」「箭头放标题右边」）：
-            # 问答改成原生 <details>，默认收起、零 JS 零动画；细线分行 + 右端向下箭头，样式在 GAMETOC_CSS。
+            # 常见问题折叠（2026-12-11 枢纽页先做，2026-12-14 推广到全部指南；站长「好几篇文章我看太长了」）：
+            # 问答改成原生 <details>，默认收起、零 JS 零动画；细线分行 + 右端向下箭头，样式在 FAQ_ACC_CSS。
             rows = "".join(
                 f'<details class="gtc-qa"><summary>{e(_gd(r["k"], is_en))}</summary>'
                 f'<div class="gtc-qa-b">{_gd_inline(_gd(r["v"], is_en))}</div></details>'
@@ -9974,6 +9982,9 @@ def render_prose_guide_page(guide: dict, deals_by_id: dict, en_map: dict, today,
     # 日期树（tool: game-toc）：样式只在这一页的 <head> 出一次，正文里不重复内联（2026-12-11）
     has_game_toc = any(b["t"] == "tool" and b.get("tool") == "game-toc"
                        for sec in guide["sections"] for b in sec["blocks"])
+    # 常见问题折叠（2026-12-14 推广到全部指南）：有 acc 问答块的页面才注入 FAQ_ACC_CSS；
+    # 枢纽页（本来就有 game-toc）也走这条，样式与拆之前逐字一致。
+    has_faq_acc = any(b.get("acc") for sec in guide["sections"] for b in sec["blocks"])
     site_name = "BrickSub" if is_en else "羊毛情报局"
     home = "/en/" if is_en else "/"
     canon = guide_url(slug, lang)
@@ -10364,6 +10375,7 @@ def render_prose_guide_page(guide: dict, deals_by_id: dict, en_map: dict, today,
 {consent_css_link()}
 {esimqr_head() if has_tool else ""}
 {GAMETOC_CSS if has_game_toc else ""}
+{FAQ_ACC_CSS if has_faq_acc else ""}
 {gd_toc_head()}
 
 <script type="application/ld+json">

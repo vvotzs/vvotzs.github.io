@@ -1054,6 +1054,8 @@ def load_one(path: Path, deals: dict[str, dict]) -> dict | None:
                 b["cfg"] = tool_cfg
     # 日期树目录（2026-12-11）：正文写了 `tool: game-toc` 的指南才挂节点，其余指南产物不变
     _attach_game_toc(sections, deal_id, extra_deals, deals)
+    # 常见问题折叠（2026-12-14 推广到全部指南）：只打 acc 标记，样式按需由渲染层注入
+    _mark_faq_accordion(sections)
     if deal_id:
         d = deals[deal_id]
         link = {"t": "links", "items": [{
@@ -1303,6 +1305,21 @@ def _game_row(text, deals: dict[str, dict]) -> str | None:
     return did
 
 
+def _mark_faq_accordion(sections: list[dict]) -> None:
+    """常见问题：问答块改可折叠（原生 details/summary，零 JS 零动画；样式在 build_site.FAQ_ACC_CSS）。
+
+    2026-12-14 站长：「这篇文章的常见问题的下拉结构推广到其他几篇」「因为好几篇文章我看太长了」——
+    原先这段只在有 `tool: game-toc` 的枢纽页跑（写在 _attach_game_toc 里），现在所有指南都走这里，
+    交互与样式和枢纽页一模一样。只认 key=faq 的节，与枢纽页原口径一致；「先说结论」（key=answer）不动。
+    """
+    for sec in sections:
+        if sec.get("key") != "faq":
+            continue
+        for b in sec["blocks"]:
+            if b["t"] == "answer":
+                b["acc"] = True
+
+
 def _attach_game_toc(sections: list[dict], deal_id: str, extra_deals: list[str],
                      deals: dict[str, dict]) -> None:
     """正文有 `tool: game-toc` 就给它算一份日期树；条目取正文里链到的（按出现顺序）+ frontmatter 的。
@@ -1311,6 +1328,7 @@ def _attach_game_toc(sections: list[dict], deal_id: str, extra_deals: list[str],
     目录叶子改成 #g-<id>，点一下跳到那一行，而不是直接跳走详情页；已结束的行在两者都加中划线。
     第四轮（站长「游戏名直链官方商店」、「faq改成可以折叠」）：名字那截改成商店外链后锚点不变；
     同时把常见问题的问答块标成可折叠（acc）。
+    2026-12-14：FAQ 折叠那段已搬出本函数（见 _mark_faq_accordion），现在所有指南都折。
     """
     blocks = [b for sec in sections for b in sec["blocks"] if b.get("t") == "tool"
               and b.get("tool") == "game-toc"]
@@ -1352,13 +1370,6 @@ def _attach_game_toc(sections: list[dict], deal_id: str, extra_deals: list[str],
                 it["anchor"] = anchor
                 it["ended"] = bool(_iso_ok(end) and end < today)
                 b["cls"] = "gtc-games"
-    # 常见问题：问答块改可折叠（原生 details/summary，零 JS；样式在 GAMETOC_CSS）
-    for sec in sections:
-        if sec.get("key") != "faq":
-            continue
-        for b in sec["blocks"]:
-            if b["t"] == "answer":
-                b["acc"] = True
     ids: list[str] = []
     _collect_ids([b for sec in sections for b in sec["blocks"]], ids)
     order = [x for x in ([deal_id] + list(extra_deals)) if x] + [x for x in dict.fromkeys(ids)]
