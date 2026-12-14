@@ -11,8 +11,8 @@ cost: 真正免费
 value_tier: low
 utility: false
 backlogged: false
-highlight: '哥特竞技场对战游戏《Brimstone Brawlers》抢先体验期在 Steam 免费：官方说 12-19 1.0 转付费前领，游戏之后仍在库里，只送 Windows 版'
-regions: '[全球] Steam 商店，国区页正常显示免费、无地区锁；领取只要一个免费 Steam 账号，不绑卡'
+highlight: '《Brimstone Brawlers》Steam 免费：12-19 1.0 转付费前领，之后仍在库里，只送 Windows 版'
+regions: '[全球] Steam 商店，国区免费、无地区锁；免费账号即可，不绑卡'
 kyc_level: none
 identity_requirement: email
 residency_requirement: none
@@ -40,8 +40,8 @@ draft: false
 meta_desc: 'Steam 免费入库《Brimstone Brawlers》：官方说 12-19 1.0 转付费前领，游戏之后仍在库里，只送 Windows 版、无中文界面，1.0 售价未公布。'
 title_en: 'Brimstone Brawlers free to claim by Dec 18'
 value_en: 'The base game (paid after the 1.0 launch, price not announced)'
-highlight_en: 'Gothic arena brawler Brimstone Brawlers is free on Steam during Early Access: add it to your library before the 1.0 launch and it stays there, on Windows only'
-regions_en: '[Global] The Steam store; the Chinese storefront shows it free with no region lock, and a free Steam account is all it takes, with no card'
+highlight_en: 'Brimstone Brawlers is free on Steam: claim it by 18 December and it stays after 1.0, Windows only'
+regions_en: '[Global] The Steam store, free in China too; a free account, no card'
 conditions_en: 'A free Steam account and no card; press Play Game on the store page, or Add to Library in the Steam client, and the game stays in your account; it must be in your library before 1.0 launches at 12:00 AEST on 19 December, which is 02:00 UTC, 10:00 in Singapore and Beijing, and 9 pm ET on 18 December, so claiming by 18 December is safe anywhere; Windows only; the interface is English only; the $9.99 Founder''s Edition (CNY 35 in China) is a supporter DLC, not the game, and its owners do not need to buy 1.0'
 steps_en:
 - Sign in to a Steam account, or create one for free
