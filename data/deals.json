@@ -21555,7 +21555,7 @@
   "regions": "[日区] 仅日本境内上网（Area Japan；官方同档付费套餐写 KDDI 网络，免费档没另写网络）",
   "start": "",
   "end": "",
-  "content": "World eSIM 是日本 Vision Inc.（GLOBAL WiFi 运营商，2026-08-25 起由 VISION USA CORP. 承接）旗下的旅行 eSIM 品牌，新用户能免费领一张日本 1GB。路径是一条活动链接：Unfiltered Japan 频道的链接打开 world-esim.com，从那里下载 World eSIM App，用邮箱注册，注册时把 reCAPTCHA 做完，免费 1GB 才会解锁——不做这一步拿不到，全程不用绑卡。套餐是 1GB／1 天，Area Japan，官方同一档付费套餐写 KDDI 网络（免费档没另写网络）。计时从激活开始：App 明写「From the activation, 1 days，One day is 24 hours after activation」，官网 FAQ 也写使用期自激活完成起算，所以装好放着不会走表，落地连上网络才开始计时（FAQ 同时提醒少数 eSIM 安装即起算，以 App 显示为准）。1GB 是落地缓冲，查地图、收发消息、叫车够用，用完即停；这一档付费版能加购流量包。只覆盖日本，大陆不在覆盖范围，按只去日本用处理。",
+  "content": "World eSIM 是日本 Vision Inc.（GLOBAL WiFi 运营商，2026-08-25 起由 VISION USA CORP. 承接）旗下的旅行 eSIM 品牌，新用户能免费领一张日本 1GB。路径是一条活动链接：Vision 自家 YouTube 频道 Unfiltered Japan（频道简介写 Operated by Vision Inc.）的活动链接打开 world-esim.com，从那里下载 World eSIM App，用邮箱注册，注册时把 reCAPTCHA 做完，免费 1GB 才会解锁——不做这一步拿不到，全程不用绑卡。套餐是 1GB／1 天，Area Japan，官方同一档付费套餐写 KDDI 网络（免费档没另写网络）。计时从激活开始：App 明写「From the activation, 1 days，One day is 24 hours after activation」，官网 FAQ 也写使用期自激活完成起算，所以装好放着不会走表，落地连上网络才开始计时（FAQ 同时提醒少数 eSIM 安装即起算，以 App 显示为准）。1GB 是落地缓冲，查地图、收发消息、叫车够用，用完即停；这一档付费版能加购流量包。只覆盖日本，大陆不在覆盖范围，按只去日本用处理。",
   "conditions": "仅官方 App 新注册用户（视频简介写 New Users Only，官方条款没有按账号或设备限次的条文）；必须从活动专属链接下载 App 注册，注册时完成 reCAPTCHA 才解锁免费 1GB；1GB／1 天，从激活起算 24 小时，不激活不计时；纯数据、无号码，只在日本境内上网；需 eSIM 兼容且未锁网的手机；按官方条款须满 18 岁，eSIM 一条只能装一次、删了不能重装。",
   "steps": [
    "用活动链接打开 world-esim.com（会落到官网首页），从那里下载 World eSIM App",
@@ -21568,7 +21568,7 @@
   "aff_url": "",
   "affiliate": false,
   "source_url": "https://youtu.be/ny54bOTyTi4",
-  "source": "YouTube「Unfiltered Japan」2026-09-14 视频与简介（2026-12-14 实读：简介写 FREE 1GB Japan eSIM | New Users Only、专属链接下载 App、30 秒注册、必须完成 reCAPTCHA）+ World eSIM 官网首页（200+ 国家/地区、GLOBAL WiFi／Vision Inc.、2026-08-25 起运营主体 VISION USA CORP.）+ 官网套餐页 /plan/99542（$3.67、KDDI、Data Only、Top-Up Available、激活即起算）+ 官网 FAQ（使用期自激活起算、装一次删了不能重装、装在使用国以外可能报激活错误、支持热点）+ 官网服务条款 Article 3（须满 18 岁）+ 编辑 2026-12-14 20:03 实测领到 Japan 1GB/1Days（NOT ACTIVATED、One day is 24 hours after activation、全程未要求付款方式）",
+  "source": "YouTube「Unfiltered Japan」2026-09-14 视频与简介（该频道简介写「Operated by Vision Inc.」；Vision 员工博客 2026-06-22 也写它是 Vision 运营的 YouTube 频道；2026-12-14 实读：简介写 FREE 1GB Japan eSIM | New Users Only、专属链接下载 App、30 秒注册、必须完成 reCAPTCHA；频道里另有一个「Get FREE 1GB Japan eSIM!」播放列表，最新一条约两周前）+ World eSIM 官网首页（200+ 国家/地区、GLOBAL WiFi／Vision Inc.、2026-08-25 起运营主体 VISION USA CORP.）+ 官网套餐页 /plan/99542（$3.67、KDDI、Data Only、Top-Up Available、激活即起算）+ 官网 FAQ（使用期自激活起算、装一次删了不能重装、装在使用国以外可能报激活错误、支持热点）+ 官网服务条款 Article 3（须满 18 岁）+ 编辑 2026-12-14 20:03 实测领到 Japan 1GB/1Days（NOT ACTIVATED、One day is 24 hours after activation、全程未要求付款方式）",
   "risk": "1GB 只够应急；1 天从激活起算 24 小时，提前激活当天就烧掉；要走活动链接下载注册才送；纯流量无号码；装一次、删了不能重装；满 18 岁；活动没标截止，随时可能停。",
   "origin": "phone",
   "last_verified": "2026-12-14",
