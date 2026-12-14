@@ -12,8 +12,8 @@ cost: 真正免费
 value_tier: high
 utility: true
 backlogged: false
-highlight: '官方页点 Get it Now 直接下 zip，包内附激活码，不用绑卡；10 件激活后终身用该版本、8 件 1 年、2 件 3 个月、1 件 30 天，码须在 2027-01-08 前激活'
-regions: '[全球] 线上领取，多数不用账号，UltraPic 与 MultCloud 要注册网页账号；部分赠品要邮箱换码；多数是 Windows 程序'
+highlight: '官方页点 Get it Now 下一个带激活码的 zip，不绑卡；10 件终身、8 件 1 年'
+regions: '[全球] 线上领取，多数免注册；多为 Windows 程序'
 kyc_level: none
 identity_requirement: email
 residency_requirement: none
@@ -43,8 +43,8 @@ draft: false
 meta_desc: 'AOMEI 圣诞嘉年华 21 款付费软件免费：列价 $1,212.98，下一个带激活码的 zip，2027-01-08 前激活，10 件终身、8 件一年。'
 title_en: '[Global] AOMEI Christmas 2026: 21 paid apps free'
 value_en: 21 apps, $1,212.98 listed
-highlight_en: 'Click Get it Now on the official page for a zip with the activation code inside, no card needed: 10 licences are lifetime, 8 run a year, 2 for three months and 1 for 30 days, all activated by 8 January 2027'
-regions_en: '[Global] Claimed online, mostly with no account, though UltraPic and MultCloud need a web sign-up; some gifts trade an email for a code; mostly Windows programs'
+highlight_en: 'Get it Now on the official page gives a zip with the code inside, no card: 10 lifetime, 8 one-year'
+regions_en: '[Global] Claimed online, mostly no account; mostly Windows'
 conditions_en: 'Opens at local midnight on 14 December 2026, so anyone whose local date is still 13 December sees only a countdown and dead buttons; every code must be activated by 8 January 2027 or it stops working; no credit card, and no account for most apps except UltraPic and MultCloud.'
 risk_en: 'Not 21 lifetime licences: CyberBackup is 30 days, UltraPic and MultCloud 3 months, and 8 are 1-year codes; the codes ship publicly in the packages, and the vendor permits personal use only, cancelling resold ones.'
 body_en: 'The page groups the 21 gifts in four sections: PC optimization (Wise Care 365, Ashampoo WinOptimizer 28, Glary Utilities Pro), PC utilities (Partition Assistant Pro, AnyViewer Solo, MultCloud, PC Internals, Ashampoo Snap 17, Text Edit Plus, OCR Reader, XenArmor Browser Password Recovery Pro), data security (AOMEI Backupper Home, CyberBackup, FastRecovery Pro, DoYourData Super Eraser, Folder Password Protector) and mobile plus multimedia (FoneTool Manager Pro, FoneTool Unlocker Pro, UltraPic, WinX DVD Copy, Batch Picture Resizer), listed at $1,212.98 in total. Each Get it Now button downloads a zip holding the installer or the redemption steps, with the code in a ReadMe or LicenseKey. Ten are lifetime for that version once activated, eight are 1-year codes (Backupper Home, Partition Assistant Pro, AnyViewer Solo, FastRecovery Pro, both FoneTool apps, Glary Utilities Pro, XenArmor), UltraPic and MultCloud run 3 months and need a web account to redeem, and CyberBackup lasts 30 days. Glary, XenArmor, PC Internals, Batch Picture Resizer and Folder Password Protector trade an email for the code, and both Ashampoo apps ask for an email at activation. A separate share-and-submit draw gives six people $20 to $100 in cash. Products already covered in WinXDVD and WiseCleaner Christmas giveaways are separate campaigns.'
