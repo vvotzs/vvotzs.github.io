@@ -9176,6 +9176,56 @@
   "dedup_key": "lenovo|software|global|legion-game-key-drops"
  },
  {
+  "id": "startupstar-free-full-version",
+  "title": "[全球]StartupStar免费完整版（COMPUTER BILD圣诞日历12-14门）",
+  "brand": "Abelssoft",
+  "domain": "abelssoft.de",
+  "category": "software",
+  "value": "完整版（官方标价 $31.50）",
+  "value_num": 31.5,
+  "cost": "真正免费",
+  "highlight": "COMPUTER BILD 圣诞日历 12/14 门送 Abelssoft StartupStar 完整版：管 Windows 自启动项（注册表/任务计划/启动文件夹）、带自启防火墙与备份恢复，德语和英语界面；装完用邮箱申请免费激活",
+  "regions": "[全球] COMPUTER BILD（德国）活动页下载；软件 Windows 10/8.1/8/7，官方未列 Windows 11",
+  "start": "2026-12-14",
+  "end": "",
+  "content": "StartupStar 是 Abelssoft 的 Windows 自启动管理器：注册表、任务计划和启动文件夹里随开机加载的程序全列出来，每条标明已启用、已停用、已延迟或已拦截，点一下就改；自启防火墙在程序想偷偷塞进自启动时弹窗，由你放行或拦下；Backup Center 存下每次改动，可按日期回滚。列表能筛选、搜索，也能看每条程序的所在位置。12 月 14 日的 COMPUTER BILD 圣诞日历门送完整版：下载 6.25MB 安装包（产品名 StartupStar 2026，页面没写版本号），装完在「Kostenlose Freischaltung」里填邮箱（必填，姓名可留空）、勾选已读 AGB 与隐私政策，点「Kostenlose Freischaltung per E-Mail anfordern」申请免费激活。CB 把它标成 Spezial-Version，没写截止日和授权期限；Abelssoft 官网给付费版标价 $31.50，写不限期使用、6 个月免费更新与邮件支持，支持 Windows 10/8.1/8/7（系统列表里没有 11）。",
+  "conditions": "要 Windows；装完在「Kostenlose Freischaltung」对话框里填邮箱（必填，姓名可留空），勾选已读 AGB 与隐私政策，再点按邮件申请免费激活；CB 页面和配套文章都没写授权期限、版本号与这扇门的下载截止时间。",
+  "steps": [
+   "打开 COMPUTER BILD 的 12 月 14 日门页，点「Türchen im Adventskalender öffnen」进 StartupStar 下载页",
+   "下载 StartupStar_setup.exe（约 6.25MB）并安装，接受许可后一路点「Weiter」",
+   "出现「Kostenlose Freischaltung」时填邮箱（姓名可留空），勾「我已读 AGB 与隐私政策」",
+   "点「Kostenlose Freischaltung per E-Mail anfordern」申请免费激活，激活信息发到邮箱（第三方实测是解锁码）"
+  ],
+  "url": "https://www.computerbild.de/download/StartupStar-Kostenlose-Vollversion-40509193.html",
+  "aff_url": "",
+  "affiliate": false,
+  "source_url": "https://www.computerbild.de/download/StartupStar-Kostenlose-Vollversion-40509193.html",
+  "source": "bricksub 49 班扫描 2026-12-14 07:06 SGT 发现门已开；本站 07:30 SGT 复读 COMPUTER BILD 门页与软件页（页内 Schnelle Fakten：Windows / Programmart「Spezial-Version」/ 德语+英语 / Abelssoft / Tuning & System；正文只讲功能，未写版本、原价、授权期限与截止）+ 同日配套文章（激活流程：装完填邮箱并同意 AGB，点「Kostenlose Freischaltung per E-Mail anfordern」；原文没有出现「解锁码」这个词）+ Abelssoft 官网 StartupStar 页（07:20 SGT：Preis 31,50 $、v2026.18.2、Windows 10/8.1/8/7（不含 11）、付费版不限期使用 + 6 个月免费更新）+ 安装包 HTTP 头（07:30 SGT：200、6,251,064 字节、Last-Modified 2026-11-13）+ Hark 拆包复核（CB 包 Inno Setup 6.4.3、FileDescription「StartupStar 2026」、SHA256 23522c87…5050；厂商试用包 6,251,328 字节、Last-Modified 2026-07-23、同为「StartupStar 2026」，两包 FileVersion 都是占位 1.0.0.0）+ 第三方 mydealz 2026-12-13 帖（Idealo €19.99、M+T €29.99、UVP €29.95；日历整体标 12-24 17:59）",
+  "risk": "CB 页没写授权期限、版本号和这扇门何时关闭；邮箱必填并同意 AGB，用该邮箱可能收到 Abelssoft 广告邮件（第三方说法）；厂商系统列表不含 Windows 11；「Spezial-Version」与付费版差在哪官方没写，别当终身授权。",
+  "origin": "phone",
+  "last_verified": "2026-12-14",
+  "verified": true,
+  "kyc_level": "none",
+  "identity_requirement": "email",
+  "residency_requirement": "none",
+  "phone_requirement": "none",
+  "funding_requirement": "none",
+  "value_tier": "low",
+  "utility": 1,
+  "backlogged": false,
+  "meta_desc": "StartupStar 完整版免费：COMPUTER BILD 圣诞日历 12/14 门，管 Windows 自启动与备份，装完用邮箱申请免费激活；官方未写授权期限。",
+  "platform_requirement": [
+   "windows"
+  ],
+  "geo_restriction": [
+   "GLOBAL"
+  ],
+  "added": "2026-12-14",
+  "status": "active",
+  "added_at": "2026-12-14T08:18:46+08:00",
+  "dedup_key": "abelssoft|software|global|startupstar-free-full-version"
+ },
+ {
   "id": "inception-mercury-100m-free-tokens",
   "dedup_key": "inception|ai|global|mercury-100m-free-tokens",
   "title": "[全球]Inception Mercury 3：新账号送1亿免费tokens（免绑卡，OpenAI兼容）",
@@ -24664,6 +24714,56 @@
   "cn_usable": true,
   "value_tier": "low",
   "backlogged": false
+ },
+ {
+  "id": "infinall-year-end-free",
+  "title": "[全球]Infinall年末活动：Free档0 credits不限量（未标截止）",
+  "brand": "Infinall",
+  "domain": "infinall.ai",
+  "category": "ai",
+  "value": "Free 档 $0（年末活动 0 credits 不限量）",
+  "value_num": 0,
+  "cost": "真正免费",
+  "highlight": "Infinall 年末活动：Free 档 $0、免绑卡，活动期模型用量 0 credits、不限量；但 Free 只开 GPT Image 2 与 8 个视频模型，官方文档还写视频要 Pro，两页自相矛盾",
+  "regions": "[全球] 网页注册（邮箱或 Google 登录即建号）；官方没写地区限制",
+  "start": "",
+  "end": "",
+  "content": "Infinall 是给营销用的 AI 工具：给一个产品 URL 就能出一整套 campaign——广告图、短视频、配音与文案。定价页上 Free 档 $0、不用填卡，年末活动期间它开放的模型一律不限量、按 0 credits 计，Pro 同样。但 Free 仍是窄的那档：图片只有 GPT Image 2（低/中质量、上采样 2K），视频标 8 个模型（Kling、MiniMax、LTX，带声音、可导 4K），音频与动效只有免费模型，一人一工作区、项目只能公开，Lite 模式每个 campaign 最多 3 张图广告加 1 个 carousel，不能连社媒或广告账号、不能发帖。Pro $39/月、年付 $390，给全部 21 个图像模型、29 个视频模型、5 个工作区最多 15 人，含 1 个社媒账号，多连一个每月 $5。官方两页自己打架：文档（2026-10-26 对过 app）仍写 Free 每月 1,000 credits、视频是 Pro 专用，定价页现在却说 Free 在活动期能用 8 个视频模型。活动没写截止日与地区限制，条款页只有一句「完整条款尚未提供」，生成物能不能商用官方没写。",
+  "conditions": "Free 档一人一工作区、项目只能公开；Lite 模式每个 campaign 最多 3 张图广告 + 1 个 carousel；不能连社媒/广告账号、不能发帖；聊天用 Infinall AI，评审团固定 3 个模型；活动期模型用量按 0 credits 计，导出与下载本来就不计 credits。",
+  "steps": [
+   "打开 infinall.ai/pricing 点 Start free 到 app.infinall.ai，用邮箱或 Google 注册（免绑卡）",
+   "填入要推广的产品 URL，让生成结果贴合品牌",
+   "在 Image / Video / Audio / Motion 里选模型出图或出片，活动期价格卡显示 0 credits",
+   "到 Library 或 Studio 下载导出，图片与 MP4 下载不再计 credits"
+  ],
+  "url": "https://infinall.ai/pricing",
+  "aff_url": "",
+  "affiliate": false,
+  "source_url": "https://infinall.ai/pricing",
+  "source": "bricksub 49 班扫描 + 本站 2026-12-14 07:10–07:25 SGT 实读 infinall.ai/pricing 原始 HTML（横幅 Year End「Every model. Unlimited. 0 credits.」；Free $0、Credits Unlimited、免绑卡、GPT Image 2、8 个视频模型、Audio/Motion 仅免费模型、1 workspace、1 人、无社媒账号不能发帖；Pro $39/月、年付 $390、21 图像 + 29 视频模型；FAQ 原文「During the Year End offer every model is unlimited and uses 0 credits, on Free and on Pro」）+ /docs/credits/free-vs-pro 与 /docs/video/video-questions（官方标 Last checked against the app on 26 October 2026：Free 每月 1,000 credits、视频 Pro 专用「Free accounts see an upgrade prompt」、Pro $30/月或 $299/年、生成物「The app does not show separate licence terms for finished videos」）+ /docs/getting-started（Sign in with an email code, Google or a password）+ /privacy（2026-09 更新：运营方 OriMind Pvt Ltd，印度海得拉巴）+ /terms（正文只有「The full terms are not yet available on this page.」）+ 第三方 DailyAIPedia（创始人 11-29 邮件称活动到 12-02，之后改叫 Year End 续着，仍无截止日）",
+  "risk": "官方没写活动截止，随时可结束；Free 不是全模型解锁（图片只有 GPT Image 2、视频定价页写 8 个，官方文档却写 Free 视频锁定、平时每月 1,000 credits，活动后可能回退）；条款页为空、商用授权没写；只能建公开项目，产品 URL 与素材交给印度 OriMind 并跨境处理。",
+  "origin": "phone",
+  "last_verified": "2026-12-14",
+  "verified": true,
+  "kyc_level": "none",
+  "identity_requirement": "email",
+  "residency_requirement": "none",
+  "phone_requirement": "none",
+  "funding_requirement": "none",
+  "value_tier": "low",
+  "utility": 0,
+  "backlogged": false,
+  "meta_desc": "Infinall 年末活动：Free 档 $0、模型用量 0 credits 不限量，能做 AI 广告图与视频；官方未标截止，条款页为空，Free 不是全模型解锁。",
+  "platform_requirement": [
+   "web"
+  ],
+  "geo_restriction": [
+   "GLOBAL"
+  ],
+  "added": "2026-12-14",
+  "status": "active",
+  "added_at": "2026-12-14T08:18:46+08:00",
+  "dedup_key": "infinall|ai|global|year-end-free"
  },
  {
   "id": "path-of-exile-2-free",
