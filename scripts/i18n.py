@@ -1921,7 +1921,8 @@ LINKBIO_TG_INVITE_EN = "https://t.me/+m8z2i0T1YE4xNGNh"
 
 LINKBIO_PAGE: dict[str, dict] = {
     "zh": {
-        "title": "羊毛情报局 · 链接",
+        # 2026-12-14 站长拍板：中文 <title> 与英文「Community Links | BrickSub」对齐——词在前、站名在后。
+        "title": "社群链接 · 羊毛情报局",
         "desc": "羊毛情报局的全部入口：Telegram 群都在这里，点一下就到。",
         "name": "羊毛情报局",
         "lead": "全球优惠与免费资源，核验之后每天更新。",
