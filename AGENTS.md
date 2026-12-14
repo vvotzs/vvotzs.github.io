@@ -47,6 +47,7 @@ python3 scripts/indexnow_submit.py # 按 sitemap 分片推 IndexNow（自动排�
 ```
 
 - `build_site.py` 内含 `validate()`、`check_en_pages()`（英文页不许残留中日文）、`check_descriptions()`（详情页 meta description：中文 60–85 字、英文 120–156 字，不合格的那一条本次不发布，不再拖停整站）与结构化数据体检；数据硬伤先由 `hold_back_broken()` 单条暂停，`validate()` 只做最后一道闸。已下线（2026-12-08）：价值胶囊「英文 ≤18 字符」与「中英 ≈$ 必须一致」两条硬校验，现只打 warning。
+- **推送前必须在本地完整跑通一遍构建**：`md_deals.py` → `maintain_deals.py` → `build_site.py` 全部 exit 0 才许 `git push`；构建不过不许推（2026-12-14 教训：一个英文撇号弄坏 YAML，失败提交 e30861f 直接触发全站失败告警邮件）。写 `body_en` 等含撇号的英文 YAML 字段时用双引号包整串或改用 `>` 块标量。
 - 产物（`index.html`、`en/`、`d/`、`en/d/`、`category/`、`en/category/`、`archive/`、`en/archive/`、合规页、`data/meta.json`、`data/search-index.zh.json`、`data/search-index.en.json`、`data/details/<lang>-<cat>.json`（首页卡片详情，展开时按需 fetch）、`data/guides.<lang>.json`（指南搜索 / 专题筛选数据）、`sitemap.xml`、`sitemap-N.xml`）都提交进仓库，`main` 推送即上线。搜索索引这两份 JSON 是首页搜索弹窗按需 fetch 的数据源（首页只挂 `/data/search-index.<lang>.json?v=<内容哈希>`），漏提交会让页面请求到旧索引。
 - 巡检取本轮计划：`python3 scripts/plan_round.py --json`；结束时用 `--mark-hit` / `--mark-done` / `--mark-zero` 回写 `data/sources.json`（该文件不进公开仓库，回写后同步到私有库 `deals-kb`；本地副本缺失时 `plan_round.py` 会自动回退读 `../deals-kb/data/sources.json`）。
 - **不要删除**根目录 `googleb403ab28aa8c2b3e.html`（Google Search Console 验证）与 `e4ecde03aa1a475c932d455016e9b95b.txt`（IndexNow key）。
