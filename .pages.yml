@@ -95,6 +95,7 @@ content:
         options:
           placeholder: 搜索或选择条目
           values:
+            - { value: "smol-machines-100-free-credit", label: "[全球]smol machines新号送$100云额度：免绑卡、无卡限4台 · smol-machines-100-free-credit" }
             - { value: "brimstone-brawlers-free-keep", label: "[全球]Steam免费入库Brimstone Brawlers：12-19 1.0 转付费前领… · brimstone-brawlers-free-keep" }
             - { value: "world-esim-free-1gb-japan", label: "[日区]World eSIM免费1GB日本eSIM：走活动链接注册即送，1天从激活起算 · world-esim-free-1gb-japan" }
             - { value: "knowroaming-free-2gb-traveloffer", label: "[全球]KnowRoaming免费2GB旅行eSIM：填姓名邮箱即领，5天 · knowroaming-free-2gb-traveloffer" }
