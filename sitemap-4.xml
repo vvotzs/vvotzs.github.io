@@ -2,24 +2,6 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
-    <loc>https://bricksub.com/d/eivi-500-credits-eivi500/</loc>
-    <xhtml:link rel="alternate" hreflang="zh" href="https://bricksub.com/d/eivi-500-credits-eivi500/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/eivi-500-credits-eivi500/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/en/d/eivi-500-credits-eivi500/"/>
-    <lastmod>2026-11-27</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://bricksub.com/en/d/eivi-500-credits-eivi500/</loc>
-    <xhtml:link rel="alternate" hreflang="zh" href="https://bricksub.com/d/eivi-500-credits-eivi500/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/eivi-500-credits-eivi500/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/en/d/eivi-500-credits-eivi500/"/>
-    <lastmod>2026-11-27</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
     <loc>https://bricksub.com/d/sensenova-token-plan-free-beta/</loc>
     <xhtml:link rel="alternate" hreflang="zh" href="https://bricksub.com/d/sensenova-token-plan-free-beta/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/sensenova-token-plan-free-beta/"/>
@@ -4047,6 +4029,24 @@
     <xhtml:link rel="alternate" hreflang="zh" href="https://bricksub.com/d/ubigi-blackfriday-20-unlimited/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/ubigi-blackfriday-20-unlimited/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/en/d/ubigi-blackfriday-20-unlimited/"/>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://bricksub.com/d/cash-app-lightning-lake-btc-2026/</loc>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://bricksub.com/d/cash-app-lightning-lake-btc-2026/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/cash-app-lightning-lake-btc-2026/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/en/d/cash-app-lightning-lake-btc-2026/"/>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://bricksub.com/en/d/cash-app-lightning-lake-btc-2026/</loc>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://bricksub.com/d/cash-app-lightning-lake-btc-2026/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/cash-app-lightning-lake-btc-2026/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/en/d/cash-app-lightning-lake-btc-2026/"/>
     <lastmod>2026-12-03</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>

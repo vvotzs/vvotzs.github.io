@@ -95,7 +95,6 @@ content:
         options:
           placeholder: 搜索或选择条目
           values:
-            - { value: "popvpn-free6m-180days-premium", label: "[全球]PopVPN码FREE6M领180天Premium（免绑卡，止12/28） · popvpn-free6m-180days-premium" }
             - { value: "aomei-christmas-carnival-2026", label: "[全球]AOMEI圣诞嘉年华2026：21款付费软件免费领（列价$1,212.98，至2027… · aomei-christmas-carnival-2026" }
             - { value: "startupstar-free-full-version", label: "[全球]StartupStar免费完整版（COMPUTER BILD圣诞日历12-14门） · startupstar-free-full-version" }
             - { value: "infinall-year-end-free", label: "[全球]Infinall年末活动：Free档0 credits不限量（未标截止） · infinall-year-end-free" }
