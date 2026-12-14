@@ -35,8 +35,8 @@ source: dynv6.com 首页与 API 文档（2026-12-03 实读：免费主机名或�
 last_verified: '2026-12-12'
 verified: true
 draft: false
-title_en: '[Global] dynv6 Review: Free Dynamic DNS with IPv6, Domains & Setup'
-meta_desc_en: 'dynv6 is a free dynamic DNS service: register a free hostname under dynv6.net or similar, then update IPv4 and IPv6 by URL, or IPv4 through a DDNS client.'
+title_en: '[Global] dynv6: Free Dynamic DNS, Subdomains & Setup'
+meta_desc_en: 'dynv6 (dynv6.com) is a free dynamic DNS service: email signup, a free subdomain under dynv6.net or v6.army, IPv4/IPv6 updates by URL, IPv4 via DDNS clients.'
 value_en: Free dynamic DNS ($0/yr)
 highlight_en: 'A long-running free DynDNS: register and pick a hostname under dynv6.net, v6.army, v6.navy, v6.rocks and other suffixes, update A/AAAA and the IPv6 prefix automatically through REST, DynDNS2, SSH or TSIG, or delegate your own domain to it.'
 regions_en: '[Global] Free hostnames worldwide; own domains by NS delegation'
