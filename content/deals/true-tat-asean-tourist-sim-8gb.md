@@ -35,8 +35,8 @@ annual_keep_cost_en: Free for one day; from THB 450 for tourist packages
 online_activation: on_arrival
 local_kyc: true
 euicc_compat: unknown
-euicc_note: 未查到实体 eUICC 写入实测；实为机场柜台实体卡。
-euicc_note_en: No third-party eUICC test found; this is a physical SIM handed out at the airport.
+euicc_note: 实为机场柜台实体卡。
+euicc_note_en: This is a physical SIM handed out at the airport.
 comm_note: True 预付卡官方支持 VoWiFi，但须在泰国境内完成 NBTC 实名后启用并保持开启；游客卡限泰国本地、1 天有效。
 comm_note_en: True officially supports VoWiFi on prepaid, but it must be enabled in Thailand after the NBTC identity check; the tourist card is Thailand-only and valid one day.
 comm_source: true.th True-dtac Wi-Fi Calling 设置页 2026-11-21

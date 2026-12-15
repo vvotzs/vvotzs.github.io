@@ -36,8 +36,8 @@ annual_keep_cost_en: ''
 online_activation: sim
 local_kyc: true
 euicc_compat: unknown
-euicc_note: 官方发货为实体卡，激活后可在 Mein o2 免费换成 eSIM；第三方实体 eUICC（eSTK／9eSIM）写入无实测。
-euicc_note_en: The card ships as a physical SIM that can be swapped for an eSIM free of charge in Mein o2 after activation; no test of writing the profile to a third-party eUICC (eSTK, 9eSIM) was found.
+euicc_note: 官方发货为实体卡，激活后可在 Mein o2 免费换成 eSIM。
+euicc_note_en: The card ships as a physical SIM that can be swapped for an eSIM free of charge in Mein o2 after activation.
 euicc_source: 无（未找到实测）
 comm_note: 德国本地 +49 号码；通话与短信 flat 只限德国境内网内网间；官方写明 Testkarte 不能在国外使用（含 EU），出国既无流量也无免费通话；30 天到期自动断网停机，不用解约，账单会寄一张 0 元发票。
 comm_note_en: 'A German +49 number with calls and texts flat to all German networks; the page states the Testkarte cannot be used abroad, including inside the EU, so there is no data or free calling outside Germany. It stops by itself after 30 days with no cancellation, and o2 sends a zero-euro invoice for legal reasons.'

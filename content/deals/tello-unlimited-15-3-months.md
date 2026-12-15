@@ -35,8 +35,8 @@ annual_keep_cost_en: USD 25/month after the first three months (USD 300/year)
 online_activation: cloud
 local_kyc: false
 euicc_compat: unknown
-euicc_note: 官方未提 eSTK／9eSIM 这类第三方实体 eUICC 能否写入，未见第三方评测。
-euicc_note_en: The official pages do not say whether a third-party physical eUICC such as eSTK or 9eSIM can hold the profile, and no third-party test was found.
+euicc_note: 官方未提 eSTK／9eSIM 这类第三方实体 eUICC 能否写入。
+euicc_note_en: The official pages do not say whether a third-party physical eUICC such as eSTK or 9eSIM can hold the profile.
 comm_note: '免费 Wi-Fi Calling（从套餐额度里扣）；热点 10GB，超量官方保留限速权利；视频默认压到约 480p；在中国内地没有网络，eSIM 也必须先在美国境内激活。'
 comm_note_en: 'Wi-Fi Calling is free and draws on the plan allowance; hotspot is 10GB, with throttling reserved above that; video is optimised to about 480p by default; there is no coverage in mainland China, and the eSIM has to be activated inside the United States first.'
 comm_source: tello.com/buy/custom_plans（2026-12-10 实读：10GB hotspot、Unused high-speed data rolls over、Free Wi-Fi Calling）+ tello.com/terms（2026-12-10 实读：eSIM 须人在美国境内激活、视频 480p、热点超 10GB 可限速、仅限人在美国境内使用）

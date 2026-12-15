@@ -36,8 +36,8 @@ annual_keep_cost_en: No monthly fee; plans are bought per trip and unsuitable fo
 online_activation: cloud
 local_kyc: false
 euicc_compat: unknown
-euicc_note: 没有 Yesim 在第三方实体 eUICC 上的写卡实测，兼容性未确认。
-euicc_note_en: No Yesim test on a third-party physical eUICC was found, so compatibility is unconfirmed.
+euicc_note: 第三方实体 eUICC 兼容性未确认。
+euicc_note_en: Third-party physical eUICC compatibility is unconfirmed.
 euicc_source: 无（未找到实测）
 comm_note: 纯流量旅行eSIM，不含手机号；活动是套餐折扣码，能否在中国大陆使用取决于所选目的地套餐（中国套餐另售），未按单个套餐逐一核。
 comm_note_en: Data-only travel eSIM with no phone number; this is a plan discount code, and whether it works in mainland China depends on the destination plan chosen (China plans are sold separately).

@@ -37,8 +37,8 @@ annual_keep_cost_en: ''
 online_activation: cloud
 local_kyc: false
 euicc_compat: unknown
-euicc_note: 官网未提第三方实体 eUICC（eSTK／9eSIM）能否写入，社区暂无实测。
-euicc_note_en: The official pages do not say whether a third-party physical eUICC (eSTK, 9eSIM) can hold the profile, and no community test was found.
+euicc_note: 官网未提第三方实体 eUICC（eSTK／9eSIM）能否写入。
+euicc_note_en: The official pages do not say whether a third-party physical eUICC (eSTK, 9eSIM) can hold the profile.
 euicc_source: 无（未找到实测）
 comm_note: 纯流量 eSIM，无号码；免费的试用已下线，但同平台的亚洲包仍含中国内地（China Unicom / China Telecom）且可先买后装、落地首次连网才计时，故标为大陆可用（按现售付费套餐口径）。
 comm_note_en: Data-only eSIM with no number; the free trial is gone, but the platform's Asia plan still covers mainland China through China Unicom and China Telecom and can be installed before travel with the clock starting at the first connection, so it is marked usable in mainland China on the current paid-plan basis.

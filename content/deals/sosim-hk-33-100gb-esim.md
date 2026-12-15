@@ -34,8 +34,8 @@ annual_keep_cost_en: About HKD 60/year by community reports; validity extends wi
 online_activation: cloud
 local_kyc: true
 euicc_compat: unknown
-euicc_note: 未查到 SoSIM 逐条写卡实测；香港卡普遍可用第三方 eUICC，但未验证。
-euicc_note_en: No SoSIM-specific write test found; Hong Kong cards usually accept third-party eUICCs, but this is unverified.
+euicc_note: 香港卡普遍可用第三方 eUICC；SoSIM 本身能否写卡未确认。
+euicc_note_en: Hong Kong cards usually accept third-party eUICCs; whether SoSIM itself takes the profile is unconfirmed.
 comm_note: 官方 VoLTE/VoWi-Fi 教学与收费表均在，但写明 VoWi-Fi 只适用于香港；实名后在內地上网卡有效期内可免费收短信。
 comm_note_en: The official VoLTE/VoWi-Fi guide and price list exist but state VoWi-Fi works only inside Hong Kong; after registration inbound SMS are free while the mainland data card is valid.
 comm_source: sosimhk.com VoLTE/VoWi-Fi 教学 + 服務收費 + 常見問題 2026-11-21

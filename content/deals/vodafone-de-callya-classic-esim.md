@@ -33,8 +33,8 @@ annual_keep_cost_en: No monthly fee; keep-alive terms to be verified (a line unu
 online_activation: cloud
 local_kyc: true
 euicc_compat: unknown
-euicc_note: 跑 Vodafone 德国网，社区没有 CallYa 写卡实测，实体 eUICC 兼容性未确认。
-euicc_note_en: Runs on Vodafone Germany; no CallYa test on a physical eUICC was found, so compatibility is unconfirmed.
+euicc_note: 跑 Vodafone 德国网，实体 eUICC 兼容性未确认。
+euicc_note_en: Runs on Vodafone Germany; third-party eUICC compatibility is unconfirmed.
 euicc_source: 无（未找到实测）
 comm_note: 官方页写明含 WiFi Calling，欧盟漫游与德国境内同价；中国大陆漫游资费与收短信是否免费未核实。
 comm_note_en: The official page includes Wi-Fi Calling and charges EU roaming at German rates; mainland China roaming rates and whether incoming SMS are free are unverified.

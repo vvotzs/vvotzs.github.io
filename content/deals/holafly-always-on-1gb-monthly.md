@@ -37,8 +37,8 @@ annual_keep_cost_en: ''
 online_activation: cloud
 local_kyc: false
 euicc_compat: unknown
-euicc_note: 官网未提第三方实体 eUICC（eSTK／9eSIM）能否写入，社区暂无实测。
-euicc_note_en: The official pages do not say whether a third-party physical eUICC (eSTK, 9eSIM) can hold the profile, and no community test was found.
+euicc_note: 官网未提第三方实体 eUICC（eSTK／9eSIM）能否写入。
+euicc_note_en: The official pages do not say whether a third-party physical eUICC (eSTK, 9eSIM) can hold the profile.
 euicc_source: 无（未找到实测）
 comm_note: 纯流量无号码；Always On 覆盖清单含中国内地，但需先购买套餐，且官网未说明大陆数据是否绕开本地网络限制。
 comm_note_en: Data-only with no number. Always On covers mainland China, but you must buy a plan first and Holafly does not say whether the data bypasses local network restrictions there.

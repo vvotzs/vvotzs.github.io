@@ -33,8 +33,8 @@ annual_keep_cost_en: ''
 online_activation: cloud
 local_kyc: false
 euicc_compat: unknown
-euicc_note: 官方未提第三方实体 eUICC（eSTK／9eSIM）能否写入，社区暂无实测。
-euicc_note_en: The official terms do not say whether a third-party physical eUICC (eSTK, 9eSIM) can hold the profile, and no community test was found.
+euicc_note: 官方未提第三方实体 eUICC（eSTK／9eSIM）能否写入。
+euicc_note_en: The official terms do not say whether a third-party physical eUICC (eSTK, 9eSIM) can hold the profile.
 euicc_source: 无（未找到实测）
 comm_note: 纯流量、无号码；Discover 是 Airalo 的全球流量包，可用国家与额度以 App 内为准；3 天试用到期后可以对同一张 eSIM 充值续用，或另买套餐。
 comm_note_en: 'Data only, no number. Discover is Airalo''s global data plan, with countries and allowance shown in the app. When the three-day trial ends, the same eSIM can be topped up or another plan bought.'

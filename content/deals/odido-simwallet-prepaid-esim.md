@@ -37,8 +37,8 @@ annual_keep_cost_en: ''
 online_activation: cloud
 local_kyc: false
 euicc_compat: unknown
-euicc_note: 官方未提第三方实体 eUICC（eSTK／9eSIM）能否写入，社区暂无实测。
-euicc_note_en: The official pages do not say whether a third-party physical eUICC (eSTK, 9eSIM) can hold the profile, and no community test was found.
+euicc_note: 官方未提第三方实体 eUICC（eSTK／9eSIM）能否写入。
+euicc_note_en: The official pages do not say whether a third-party physical eUICC (eSTK, 9eSIM) can hold the profile.
 euicc_source: 无（未找到实测）
 comm_note: 纯流量、无号码；荷兰档标 unlimited 但限速 100/20 Mbit/s；境外档按流量包计（24 小时 2GB、7 天 5GB、30 天 10／20／40GB）；同一张 eSIM 可给最多 6 台同行设备开 QR 安装，热点可用，到达目的地自动激活。
 comm_note_en: 'Data only, no number. Dutch bundles are sold as unlimited but capped at 100/20 Mbit/s, while travel bundles are metered (2 GB for 24 hours, 5 GB for 7 days, 10, 20 or 40 GB for 30 days). One purchase can be installed by QR on up to six phones or tablets of travelling companions, hotspot use is allowed, and the eSIM connects by itself on arrival.'

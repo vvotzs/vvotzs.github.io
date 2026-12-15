@@ -38,8 +38,8 @@ annual_keep_cost_en: Zero (check-ins are free; the no-expiry 1GB tier is listed 
 online_activation: cloud
 local_kyc: false
 euicc_compat: unknown
-euicc_note: 官网未提 eSTK / 9eSIM 这类第三方实体 eUICC 能否写入，社区暂无实测。
-euicc_note_en: The official pages do not say whether a third-party physical eUICC such as eSTK or 9eSIM can hold the profile, and no community test was found.
+euicc_note: 官网未提 eSTK / 9eSIM 这类第三方实体 eUICC 能否写入。
+euicc_note_en: The official pages do not say whether a third-party physical eUICC such as eSTK or 9eSIM can hold the profile.
 euicc_source: 无（未找到实测，2026-12-07）
 comm_note: 纯流量 eSIM，无号码；China 档走 China Telecom / China Unicom / China Mobile，出口按档标新加坡或香港；兑换所得档位与出口以 App 内为准，能否写入第三方实体 eUICC 官方没有说明。
 comm_note_en: Data-only eSIM with no number; China plans run on China Telecom, China Unicom or China Mobile with a Singapore or Hong Kong exit depending on the tier, and both the exchanged tier and its routing follow the app. Nothing official covers third-party physical eUICC support.

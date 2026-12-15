@@ -32,8 +32,8 @@ annual_keep_cost_en: From JPY 3,828/month
 online_activation: cloud
 local_kyc: true
 euicc_compat: unknown
-euicc_note: 日本运营商普遍有 EID 白名单（社区资料），本条未见逐条实测。
-euicc_note_en: Japanese carriers generally use EID whitelists; no per-brand test found.
+euicc_note: 日本运营商普遍有 EID 白名单（社区资料）。
+euicc_note_en: Japanese carriers generally use EID whitelists.
 euicc_source: iecho.cc（2025-02 更新）
 comm_note: UQ mobile 官网国际漫游表列中国可通话/短信/数据，SMS 受信免费；VoWiFi 无官方页面。
 comm_note_en: UQ's official roaming table lists China for voice, SMS and data with free inbound SMS; no official VoWiFi page.

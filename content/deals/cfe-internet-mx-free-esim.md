@@ -35,7 +35,7 @@ annual_keep_cost_en: About MXN 420 a year (MXN 35 a month), renewed to keep the 
 online_activation: cloud
 local_kyc: true
 euicc_compat: unknown
-euicc_note: 官网只要求「墨西哥市场机型」，未提 eSTK / 9eSIM 等实体 eUICC，社区也无安装实测。
+euicc_note: 官网只要求「墨西哥市场机型」，未提 eSTK / 9eSIM 等实体 eUICC。
 euicc_source: 无实测（2026-11-27）
 comm_note: 含墨西哥本地号码，可在境内通话与收发短信；套餐明确不含境外使用，出墨西哥无服务，也无 Wi-Fi Calling 说明。
 comm_source: CFE Internet 官网套餐页（2026-11-27）+ Promodescuentos 帖与评论区（2026-11-26，「sin costo por la SIM, solo pagas el paquete」）

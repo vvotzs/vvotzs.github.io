@@ -36,7 +36,7 @@ annual_keep_cost_en: ''
 online_activation: cloud
 local_kyc: false
 euicc_compat: unknown
-euicc_note: 官方未说明是否支持 eSTK／9eSIM 等实体 eUICC，社区暂无实测。
+euicc_note: 官方未说明是否支持 eSTK／9eSIM 等实体 eUICC。
 euicc_source: 无实测（2026-11-27）
 comm_note: 纯数据 eSIM，无号码，不能打电话与收发短信；流量只在境外目的地可用，领取后1年内激活。
 comm_source: MaaltalkNow 官方免费 eSIM 页（2026-11-27）

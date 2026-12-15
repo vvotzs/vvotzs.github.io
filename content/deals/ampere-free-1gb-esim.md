@@ -36,8 +36,8 @@ annual_keep_cost_en: ''
 online_activation: cloud
 local_kyc: false
 euicc_compat: unknown
-euicc_note: 官网未提 eSTK／9eSIM 这类第三方实体 eUICC 能否写入，社区暂无第三方评测。
-euicc_note_en: The official pages do not say whether a third-party physical eUICC (eSTK, 9eSIM) can hold the profile, and no community test was found.
+euicc_note: 官网未提 eSTK／9eSIM 这类第三方实体 eUICC 能否写入。
+euicc_note_en: The official pages do not say whether a third-party physical eUICC (eSTK, 9eSIM) can hold the profile.
 euicc_source: 无（未找到第三方评测）
 comm_note: 纯流量、无号码：官方写明套餐只含数据，不含通话分钟与短信，打电话要走 WhatsApp／iMessage 这类网络服务；Global 清单里含中国内地、香港、澳门与台湾，落地可用网络以当地为准。
 comm_note_en: 'Data only, no number: the official page says plans carry data alone, with no call minutes or SMS, so calls go through WhatsApp, iMessage and the like; the Global list includes mainland China, Hong Kong, Macao and Taiwan, with the network in each place depending on local partners.'

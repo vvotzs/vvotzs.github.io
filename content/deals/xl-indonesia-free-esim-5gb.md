@@ -34,8 +34,8 @@ annual_keep_cost_en: Free eSIM with 5GB/7 days; later by plan top-up
 online_activation: cloud
 local_kyc: true
 euicc_compat: unknown
-euicc_note: 未查到实体 eUICC 写入实测。
-euicc_note_en: No third-party eUICC test found.
+euicc_note: ''
+euicc_note_en: ''
 comm_note: XL 官网无 VoWiFi 服务页（只有 VoLTE），漫游与收短信条款未逐项公开。
 comm_note_en: XL has no VoWiFi service page, only VoLTE, and roaming or SMS terms are not itemised.
 comm_source: xl.co.id/esim-trial 2026-11-21

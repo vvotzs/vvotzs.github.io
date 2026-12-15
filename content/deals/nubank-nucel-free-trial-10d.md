@@ -36,7 +36,7 @@ annual_keep_cost_en: Free for the trial; keeping it means moving to the NuCel 25
 online_activation: cloud
 local_kyc: true
 euicc_compat: unknown
-euicc_note: 官方只说明支持 eSIM 设备或免费寄实体卡，未提 eSTK / 9eSIM 等实体 eUICC，社区无实测。
+euicc_note: 官方只说明支持 eSIM 设备或免费寄实体卡，未提 eSTK / 9eSIM 等实体 eUICC。
 euicc_source: 无实测（2026-11-27）
 comm_note: 含巴西临时本地号码（试用期为临时号），可无限拨打巴西本地固话与手机、发 1,100 条国内短信；仅巴西境内使用，无国际漫游说明；开卡需 CPF + Nubank 账户。
 comm_source: Nubank 官方 Oferta Teste de NuCel 条款（2026-11-27 实读：5GB、WhatsApp 免流、无限本地通话、1,100 SMS、临时号码）

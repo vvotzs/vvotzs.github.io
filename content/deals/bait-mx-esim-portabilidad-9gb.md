@@ -37,8 +37,8 @@ annual_keep_cost_en: MXN 100 per 30 days (about MXN 1,200 a year)
 online_activation: partial
 local_kyc: true
 euicc_compat: unknown
-euicc_note: 未找到第三方实体eUICC（eSTK/9eSIM）写入实测；官方要求IMEI兼容eSIM。
-euicc_note_en: No test of writing the profile to a third-party physical eUICC (eSTK, 9eSIM) was found; Bait requires an eSIM-capable IMEI.
+euicc_note: 官方要求 IMEI 兼容 eSIM。
+euicc_note_en: Bait requires an eSIM-capable IMEI.
 euicc_source: 无（未找到实测）
 comm_note: Altán红网预付费号，含墨西哥号码与本地/美加通话短信；9GB及社媒无限仅墨西哥（另少量美加漫游），不漫游中国大陆。
 comm_note_en: Prepaid line on Mexico's Altán network with a Mexican number and calls/SMS within Mexico and to the US and Canada; the 9 GB and unlimited social data work in Mexico (plus a small US/Canada roaming allowance) and do not roam in mainland China.

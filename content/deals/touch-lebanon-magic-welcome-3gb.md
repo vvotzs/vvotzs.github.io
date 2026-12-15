@@ -32,8 +32,8 @@ annual_keep_cost_en: Prepaid card from USD 7, renewed by top-up
 online_activation: cloud
 local_kyc: true
 euicc_compat: unknown
-euicc_note: 未查到实体 eUICC 写入实测。
-euicc_note_en: No third-party eUICC test found.
+euicc_note: ''
+euicc_note_en: ''
 comm_note: 官网无 VoWiFi 页面，漫游条款未逐项公开，均记未确认。
 comm_note_en: No VoWiFi page and no itemised roaming terms on the official site, so both stay unconfirmed.
 comm_source: touch.com.lb 2026-11-21

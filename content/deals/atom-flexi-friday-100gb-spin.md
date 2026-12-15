@@ -35,8 +35,8 @@ annual_keep_cost_en: FlexiPlan packs from MMK 999
 online_activation: cloud
 local_kyc: true
 euicc_compat: unknown
-euicc_note: 未查到实体 eUICC 写入实测。
-euicc_note_en: No third-party eUICC test found.
+euicc_note: ''
+euicc_note_en: ''
 comm_note: 缅甸本地活动，官方无中国漫游与 VoWiFi 说明，按不支持处理。
 comm_note_en: A Myanmar-only promotion; no official China roaming or VoWiFi, treated as unsupported.
 comm_source: atom.com.mm Flexi Friday 页面 2026-11-21

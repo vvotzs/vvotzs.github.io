@@ -31,8 +31,8 @@ annual_keep_cost_en: JPY 780-1,958/month
 online_activation: cloud
 local_kyc: true
 euicc_compat: unknown
-euicc_note: 日本运营商普遍有 EID 白名单（社区资料），本条未见逐条实测。
-euicc_note_en: Japanese carriers generally use EID whitelists; no per-brand test found.
+euicc_note: 日本运营商普遍有 EID 白名单（社区资料）。
+euicc_note_en: Japanese carriers generally use EID whitelists.
 euicc_source: iecho.cc（2025-02 更新）
 comm_note: Y!mobile 官方漫游含中国，SMS 受信免费；VoWiFi 未见官方支持页面。
 comm_note_en: Official Y!mobile roaming covers China with free inbound SMS; no official VoWiFi page.

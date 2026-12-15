@@ -35,7 +35,7 @@ annual_keep_cost_en: ''
 online_activation: cloud
 local_kyc: true
 euicc_compat: unknown
-euicc_note: 官方未提 eSTK／9eSIM 等实体 eUICC 兼容性，社区无实测。
+euicc_note: 官方未提 eSTK／9eSIM 等实体 eUICC 兼容性。
 euicc_source: 无实测（2026-11-27）
 comm_note: 数据-only eSIM，无号码；1GB 免费，每邀请1位完成 KYC 的好友得 2GB 数据券；覆盖 120+ 目的地，清单在 App 内。
 comm_source: PEXX 官方帮助中心条款与「What Is the PEXX eSIM service」（2026-05-15）

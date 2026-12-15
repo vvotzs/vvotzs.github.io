@@ -38,8 +38,8 @@ annual_keep_cost_en: ''
 online_activation: cloud
 local_kyc: false
 euicc_compat: unknown
-euicc_note: 官网未提第三方实体 eUICC（eSTK／9eSIM）能否写入，社区暂无实测。
-euicc_note_en: The official pages do not say whether a third-party physical eUICC (eSTK, 9eSIM) can hold the profile, and no community test was found.
+euicc_note: 官网未提第三方实体 eUICC（eSTK／9eSIM）能否写入。
+euicc_note_en: The official pages do not say whether a third-party physical eUICC (eSTK, 9eSIM) can hold the profile.
 euicc_source: 无（未找到实测）
 comm_note: 纯流量、无号码：官方写明套餐只含数据，不含通话分钟与免费短信，通话要走 WhatsApp／iMessage 这类网络服务；含中国内地与港澳台。装上即激活，3 天从安装那一刻起算，不是在目的地落地才起算。
 comm_note_en: 'Data only, no number: the official page says packages contain no call minutes or free SMS, so calls go through WhatsApp, iMessage and similar; mainland China, Hong Kong, Macau and Taiwan are all on the list. The 200 MB activates the moment the eSIM is set up, so the three days start at installation, not on arrival.'

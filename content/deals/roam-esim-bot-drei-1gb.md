@@ -33,8 +33,8 @@ annual_keep_cost_en: 'No way to keep it: five days of check-ins or a 1 USDT purc
 online_activation: cloud
 local_kyc: false
 euicc_compat: unknown
-euicc_note: 社区只在原生 eSIM 手机上装过，写进 eSTK / 9eSIM 等实体 eUICC 没有实测。
-euicc_note_en: Community reports installed it on phones with native eSIM only; no report covers writing it to a physical eUICC such as eSTK or 9eSIM.
+euicc_note: 社区只在原生 eSIM 手机上装过，实体 eUICC 写入未确认。
+euicc_note_en: Community reports installed it on phones with native eSIM only; writing it to a physical eUICC such as eSTK or 9eSIM is unconfirmed.
 euicc_source: 无实测（2026-11-23）
 comm_note: 社区实测 1GB 在陆走中国联通 4G，出口 IP 91.223.100.36（英国）；号码是奥地利 Drei 0678 号段，卡由 simlessly 下发 LPA。号码与流量有效期、能否在大陆收短信、是否支持 Wi-Fi Calling 均未实锤。
 comm_note_en: Community tests put the 1GB on China Unicom 4G with a UK exit IP of 91.223.100.36; the number is an Austrian Drei 0678 line and the profile is issued as a SIMlessly LPA. How long the number and data last, whether SMS arrives in mainland China and whether Wi-Fi Calling works are all unconfirmed.

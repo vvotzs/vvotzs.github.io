@@ -31,8 +31,8 @@ annual_keep_cost_en: From KRW 4,700/month
 online_activation: cloud
 local_kyc: true
 euicc_compat: unknown
-euicc_note: 未查到该品牌实体 eUICC 写入实测。
-euicc_note_en: No third-party eUICC test found for this brand.
+euicc_note: ''
+euicc_note_en: ''
 comm_note: LGU+ 合作网漫游含中国，海外收短信免费（韩国运营商通用口径）；VoWiFi 官网未见支持说明。
 comm_note_en: Roaming runs on the LGU+ partner network and covers China; inbound SMS abroad are free. No official VoWiFi page found.
 comm_source: 우리WON모바일 로밍 안내（LGU+ 파트너망, 83 개국）/ KT 로밍 FAQ（문자 수신 무료）2026-11-21

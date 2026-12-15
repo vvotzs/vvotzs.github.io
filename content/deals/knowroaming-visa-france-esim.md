@@ -29,8 +29,8 @@ annual_keep_cost: 0（每年 1 次免费包，无月费；加购按 KnowRoaming 
 annual_keep_cost_en: Zero (one free pack a year, no monthly fee)
 online_activation: cloud
 euicc_compat: unknown
-euicc_note: 官方只给 App 内安装或二维码，没有写入 9eSIM / Xesim 等实体 eUICC 的说明与实测。
-euicc_note_en: The site only describes in-app install or a QR code; no documentation or community test for writing it to a physical eUICC such as 9eSIM or Xesim.
+euicc_note: 官方只给 App 内安装或二维码，未提写入 9eSIM / Xesim 等实体 eUICC 的方式。
+euicc_note_en: The site only describes in-app install or a QR code and says nothing about writing it to a physical eUICC such as 9eSIM or Xesim.
 euicc_source: 无实测（2026-12-02）
 comm_note: 纯流量旅行 eSIM，无号码、不能收发短信或打电话；官方 Global 套餐覆盖 155 个目的地并单列中国大陆（CN 在覆盖清单上），大陆境内受网络层限制，Google、Gmail、WhatsApp 等需自备 VPN；Visa 包的逐国清单在验证码后的 Coverage 按钮里查。
 comm_note_en: Data-only travel eSIM with no number and no SMS; the official Global plan covers 155 destinations including mainland China (CN is on the list) and the site warns that mainland networks block Google, Gmail and WhatsApp whichever plan you use, so bring a VPN. The Visa pack's per-country list sits under the Coverage button after voucher validation.

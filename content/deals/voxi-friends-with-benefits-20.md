@@ -37,8 +37,8 @@ annual_keep_cost_en: From GBP 10/month (GBP 120/year)
 online_activation: cloud
 local_kyc: true
 euicc_compat: unknown
-euicc_note: Vodafone 英国系配置写白卡易与 ARA-M 冲突，但无 VOXI 逐条实测。
-euicc_note_en: Writing Vodafone UK family profiles to blank cards often conflicts with ARA-M, but no VOXI-specific test found.
+euicc_note: Vodafone 英国系配置写白卡易与 ARA-M 冲突。
+euicc_note_en: Writing Vodafone UK family profiles to blank cards often conflicts with ARA-M.
 euicc_source: nodeseek 沃达丰写卡讨论（2026-06）
 comm_note: 官方帮助页确认 VOXI 含 Wi-Fi Calling，但条款明确漫游时禁止使用；中国漫游资费与收短信未列明。
 comm_note_en: VOXI's help page confirms Wi-Fi Calling is included, but the terms prohibit it while roaming; China roaming rates and inbound SMS are not listed.
