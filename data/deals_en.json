@@ -6845,7 +6845,7 @@
    "Apply for the $500 launch credits in the console and describe what you are building",
    "Switch models per task (OCR, embeddings, reranking) and note that usage is billed only after the credits run out"
   ],
-  "risk": "The vendor publishes neither the expiry nor the eligible countries for the $20 and $500 credits; the $500 needs manual review with unpublished criteria and volume; usage is billed after the credits, so set a budget before batch jobs; the published benchmarks are the vendor's own, and small models trail large ones on complex reasoning; direct access from mainland China is untested.",
+  "risk": "The vendor publishes neither the expiry nor the eligible countries for the $20 and $500 credits; the $500 needs manual review with unpublished criteria and volume; usage is billed after the credits, so set a budget before batch jobs; the published benchmarks are the vendor's own, and small models trail large ones on complex reasoning; direct access from mainland China is unconfirmed.",
   "source": "Superlinked official launch post (16 October 2026: $20 for a new account with no card, teams can apply for $500 launch credits in the console) + the official About page and quickstart (read 2026-11-24: OAuth signup credits the account, $20 covers 530 million embedding tokens, 50,000 pages of parsing or 10 million generated tokens, engine open source under Apache-2.0)"
  },
  "klistra-free-350-credits": {
@@ -12386,7 +12386,7 @@
    "Select MiniMax-M4 in the model list",
    "Finish your tests before 23:59 on Dec 6 (Beijing time)"
   ],
-  "risk": "The window closes at 23:59 on 6 December, so time is short; peak hours queue; no usage cap is published; existing users pay a 0.37x rate rather than using it free (official post of 4 December); whether sign-up requires a mainland +86 number was not tested (to be confirmed).",
+  "risk": "The window closes at 23:59 on 6 December, so time is short; peak hours queue; no usage cap is published; existing users pay a 0.37x rate rather than using it free (official post of 4 December); whether sign-up requires a mainland +86 number (to be confirmed).",
   "source": "Official TRAE Chinese community post on MiniMax-M4 for new users (posted by the official account at 15:59 on 3 December 2026, read 4 December 2026: new TRAE China edition sign-ups can try it free until 23:59 on 6 December 2026, capacity is limited with possible queues, update to the latest version to use it); re-checked 2026-12-06: the official docs page ide_minimax-model-new-user-free-trial gives 21:00 on 3 December to 23:59 on 6 December, first-time registrations only, daily allowance reset at midnight; the official community post of 4 December (topic/608932) states existing users are billed at a 0.37x rate, not free"
  },
  "trae-kuka-t-free-2weeks": {
@@ -12471,7 +12471,7 @@
    "Claim the free quota and start a CPU or GPU instance",
    "Keep code and models in /mnt/workspace and shut instances down when idle to save GPU hours"
   ],
-  "risk": "ModelScope calls this limited-time free compute, so quotas and specs may change; whether the Alibaba Cloud account needs real-name verification or a +86 number was not re-checked (to be confirmed); free storage has no SLA, so back up important data; outside access is restricted and pulling models from Hugging Face fails; leaving instances running burns GPU hours.",
+  "risk": "ModelScope calls this limited-time free compute, so quotas and specs may change; whether the Alibaba Cloud account needs real-name verification or a +86 number (to be confirmed); free storage has no SLA, so back up important data; outside access is restricted and pulling models from Hugging Face fails; leaving instances running burns GPU hours.",
   "source": "ModelScope official Notebook Introduction docs (read 4 December 2026: for each new user, an 8-core 32GB CPU for long-term use; GPU 24GB VRAM for 36 hours on PAI-DSW or 16GB VRAM for 64 hours on EAIS; 100GB persistent storage under /mnt/workspace on PAI-DSW with no SLA and possible clean-up after 365 days inactive; Alibaba Cloud linking with all permissions; 10-hour instance limit and auto shutdown after 1 hour idle)"
  },
  "krisp-developer-api-30-credit": {
@@ -12522,7 +12522,7 @@
    "Have money paid in during two consecutive months",
    "Log in to the ING app, accept \"Tipps für Sie persönlich\" and wait for the bonus"
   ],
-  "risk": "The exclusions for existing or former ING customers sit in campaign terms that were not read this round (to be confirmed); there is a SCHUFA credit check; over 28 and under €1,000 a month in, the account costs €4.90 a month; withdrawing marketing consent can cost you the bonus; without a German address and job it is out of reach; tax treatment of the bonus is not stated (to be confirmed).",
+  "risk": "The exclusions for existing or former ING customers sit in the campaign terms (to be confirmed); there is a SCHUFA credit check; over 28 and under €1,000 a month in, the account costs €4.90 a month; withdrawing marketing consent can cost you the bonus; without a German address and job it is out of reach; tax treatment of the bonus is not stated (to be confirmed).",
   "source": "ING Germany official Girokonto page (read 4 December 2026: €200 plus a free current account, extended to 15.12.26; open by 15.12.26, two consecutive monthly incoming payments, log in to the ING app and consent to \"Tipps für Sie persönlich\"; the bonus is for the first Girokonto and arrives within seven working days; you must live and work in Germany) plus the official conditions page (read 4 December 2026: free from €1,000 monthly income or under 28, otherwise €4.90 a month)"
  },
  "ktm-mobi-dec-unlimited-zero": {
@@ -12999,7 +12999,7 @@
   "regions": "[Global] priorlabs.ai, sign up and create an API key; the Free plan needs no payment",
   "value": "5M compute tokens a day, 5M-20M monthly pool",
   "content": "Prior Labs' metering docs: predictions and Thinking fits draw on the same daily and monthly token budgets, and TabPFN-4 standard predictions share the pool with Thinking. Defaults are 5,000,000 tokens a day (midnight UTC) and 5,000,000 a month; a new standard account gets a 20,000,000 monthly pool for the first 14 days, then 5,000,000, with tokens already used that month still counting. The estimated cost is reserved up front and the unused part returned, the minimum is 10,000 tokens per operation, and exceeding either remaining budget returns HTTP 429 with the reset time; a warning email goes out at 70%. The Free plan covers TabPFN-4-Plus with Thinking, the Python SDK, REST API and MCP.",
-  "conditions": "Register a Prior Labs account and create an API key; the Free plan page asks for no payment, and the sign-up flow was not tested, so whether a card is needed is unconfirmed. Limits are per account, daily and monthly, resetting at midnight UTC and on the 1st; the monthly pool is 20 million for the first 14 days on a new account and 5 million after that, with tokens already used that month still counting; running out does not switch to paid usage, it returns 429. The FAQ allows commercial use of the API on the Free plan within the terms; commercial private-cloud or on-premise deployment needs a licence.",
+  "conditions": "Register a Prior Labs account and create an API key; the Free plan page asks for no payment, and whether a card is needed is unconfirmed. Limits are per account, daily and monthly, resetting at midnight UTC and on the 1st; the monthly pool is 20 million for the first 14 days on a new account and 5 million after that, with tokens already used that month still counting; running out does not switch to paid usage, it returns 429. The FAQ allows commercial use of the API on the Free plan within the terms; commercial private-cloud or on-premise deployment needs a licence.",
   "steps": [
    "Register at priorlabs.ai and open the platform console",
    "Create an API key and install tabpfn_client or call the REST API",
