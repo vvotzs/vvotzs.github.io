@@ -34,8 +34,8 @@ annual_keep_cost: 首12个月0원/月（积分抵扣后）；恢复后7GB 29,000
 annual_keep_cost_en: KRW 0/month for 12 months after points; from KRW 29,000/month after
 online_activation: cloud
 local_kyc: true
-comm_note: SKT网无약정套餐（air），含010韩国号；本轮只核活动页，漫游与VoWiFi条款未逐条实读。
-comm_note_en: SKT-network contract-free plan with a 010 Korean number; only the campaign page was read this round, so roaming and VoWiFi terms stay unknown.
+comm_note: SKT网无약정套餐（air），含010韩国号；漫游与VoWiFi条款待补。
+comm_note_en: SKT-network contract-free plan with a 010 Korean number; the roaming and VoWiFi terms are still to be filled in.
 start: '2026-11-22'
 end: '2026-12-02'
 conditions: 限韩国19岁以上本国人实名；须在活动页开010新号或携号转入；无合约但线路要留到12/28；月租抵扣靠福利计划积分，没做计步/签到会抵扣不足；15%券单张上限5万원。

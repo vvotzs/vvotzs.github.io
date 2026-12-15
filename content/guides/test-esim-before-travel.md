@@ -125,7 +125,7 @@ body_en: |
   - **No Service does not mean a broken install**: with no coverage the line reads No Service as a normal resting state; the real failure is a line that never appears in settings.
   - **Mainland China is still opening up**: Apple's 9 September 2026 page lists five models, three carriers and a store visit; that scope can widen.
   - **Day passes and Wi-Fi Calling country lists are elsewhere**: the US carrier figures live in our pre-flight dual-SIM guide; re-check them if you change carrier.
-  - **This page is written from official documentation, not device-by-device testing**: menu paths follow current iPhone, Pixel and Samsung builds, and firmware labels differ by region, so follow the label on the screen.
+  - **Menu paths vary by build**: they follow current iPhone, Pixel and Samsung builds, and firmware labels differ by region, so follow the label on the screen.
   - **APN values change**: globalapn and wbdata are those two providers' values today; if they differ, the in-app installation instructions win.
 
   ## Sources
@@ -251,7 +251,7 @@ Wi-Fi Calling 是行前少数能真正试出来的东西：在家打开它，飞
 - **「无服务」不等于装坏**：没有覆盖时线路显示无服务是正常的休息状态；真正的失败是设置里根本没有出现这条线路。
 - **国行 eSIM 的开放范围**：Apple 支持页 2026-09-09 版本列的是 5 个机型、三家运营商、营业厅办理；范围以后可能扩大。
 - **日费和 Wi-Fi Calling 的国家清单不在本篇**：美国三大运营商的口径写在行前双卡检查那篇里，换运营商要重新对。
-- **本文没有做逐机实测**：菜单路径按官方文档与当前 iPhone、Pixel、三星的系统版本写，各家固件叫法不同，按屏幕上的字找。
+- **菜单路径随系统版本变**：按官方文档与当前 iPhone、Pixel、三星的系统版本写，各家固件叫法不同，按屏幕上的字找。
 - **APN 的值会换**：globalapn 与 wbdata 是这两家现在的值，改版后可能不同，以 App 里的安装说明为准。
 
 ## 来源与参考

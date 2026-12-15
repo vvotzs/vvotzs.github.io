@@ -26,7 +26,7 @@ steps:
 - 按提示绑定阿里云账号，授权页勾选全部选项
 - 领取免费额度后选 CPU 或 GPU 环境启动实例
 - 代码与模型放 /mnt/workspace，不用时手动关机省 GPU 时长
-risk: 官方称这是限时免费算力，额度与规格可能调整；阿里云账号是否必须实名或 +86 手机号本轮未复核（待核实）；免费存储无 SLA，重要数据自行备份；外网访问受限，从 Hugging Face 拉模型会失败；忘关实例会白耗 GPU 时长。
+risk: 官方称这是限时免费算力，额度与规格可能调整；阿里云账号是否必须实名或 +86 手机号（待核实）；免费存储无 SLA，重要数据自行备份；外网访问受限，从 Hugging Face 拉模型会失败；忘关实例会白耗 GPU 时长。
 source_url: https://www.modelscope.cn/docs/notebook/intro
 source: 魔搭官方文档 Notebook Introduction（2026-12-04 实读：For each new user，CPU 8 cores 32GB long-term usage；GPU PAI-DSW 24GB VRAM 36 hours / EAIS 16GB VRAM 64 hours；PAI-DSW /mnt/workspace 100GB 免费持久存储、无 SLA、365 天不活跃可能清理；需绑定阿里云并勾选全部授权；单实例最长 10 小时、闲置 1 小时自动关机）
 last_verified: '2026-12-04'
@@ -37,7 +37,7 @@ value_en: 8-core 32GB CPU long-term + 36 hours of 24GB GPU
 highlight_en: 'New ModelScope users who link an Alibaba Cloud account get free notebooks: an 8-core, 32GB CPU environment for long-term use plus 36 GPU hours on PAI-DSW (24GB VRAM) or 64 hours on EAIS (16GB VRAM), with 100GB of persistent storage'
 regions_en: '[China] ModelScope + linked Alibaba Cloud'
 conditions_en: A ModelScope account linked to an Alibaba Cloud account, with every permission ticked on the authorisation page; each instance runs at most 10 hours and shuts down after an hour idle; once GPU hours are gone you switch to CPU or pay; usable only inside ModelScope Notebook.
-risk_en: ModelScope calls this limited-time free compute, so quotas and specs may change; whether the Alibaba Cloud account needs real-name verification or a +86 number was not re-checked (to be confirmed); free storage has no SLA, so back up important data; outside access is restricted and pulling models from Hugging Face fails; leaving instances running burns GPU hours.
+risk_en: ModelScope calls this limited-time free compute, so quotas and specs may change; whether the Alibaba Cloud account needs real-name verification or a +86 number (to be confirmed); free storage has no SLA, so back up important data; outside access is restricted and pulling models from Hugging Face fails; leaving instances running burns GPU hours.
 body_en: ModelScope's documentation says every new user gets starter compute from its cloud partners. On both PAI-DSW and EAIS notebooks the CPU environment is 8 cores and 32GB, for long-term use; the GPU environment is 8 cores, 32GB RAM and 24GB VRAM for 36 free hours on PAI-DSW, or 16GB VRAM for 64 free hours on EAIS. PAI-DSW instances keep 100GB of free persistent storage under /mnt/workspace, and anything elsewhere is wiped at shutdown; EAIS has no persistent storage. ModelScope libraries are preinstalled, you get root, and access to outside sites such as Hugging Face and GitHub is restricted.
 steps_en:
 - Sign in at modelscope.cn and open My Notebook in your personal console

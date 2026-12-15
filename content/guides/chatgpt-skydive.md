@@ -6,7 +6,7 @@ category: ai
 date: 2026-12-15T14:40+08:00
 verified: 2026-12-15
 draft: false
-read_note: "OpenAI 官方公告 openai.com/index/meet-skydive/（2026-12-14 发布，2026-12-15 实读：形态、17×/26× 响应时间、Pro 100/200/500 与 Business Premium 每周时长、Fastest 仅 Pro 500、不保存屏幕与麦克风数据）、帮助中心 Using Skydive on your Mac（article 20001745，2026-12-15 实读：仅 Mac、Plus 与 Business Standard 不含、EEA/英国/瑞士的 Pro 没有、权限与快捷键、额度与 ChatGPT 和 Codex 共用、50% 暂停、用尽后 credits）、帮助中心 About ChatGPT Pro tiers（Pro 100 $100、Pro 200 $200、Pro 500 $500）、ChatGPT Business 定价页（Premium 席位 $100/月年付、$125/月月付；Standard $20/$25；Premium only: Skydive），2026-12-15 逐页读过；编辑手上没有 Mac 也没有 Pro 订阅，没有走完一次真实使用，步骤按官方页面写。"
+read_note: "OpenAI 官方公告 openai.com/index/meet-skydive/（2026-12-14 发布，2026-12-15 实读：形态、17×/26× 响应时间、Pro 100/200/500 与 Business Premium 每周时长、Fastest 仅 Pro 500、不保存屏幕与麦克风数据）、帮助中心 Using Skydive on your Mac（article 20001745，2026-12-15 实读：仅 Mac、Plus 与 Business Standard 不含、EEA/英国/瑞士的 Pro 没有、权限与快捷键、额度与 ChatGPT 和 Codex 共用、50% 暂停、用尽后 credits）、帮助中心 About ChatGPT Pro tiers（Pro 100 $100、Pro 200 $200、Pro 500 $500）、ChatGPT Business 定价页（Premium 席位 $100/月年付、$125/月月付；Standard $20/$25；Premium only: Skydive），2026-12-15 逐页读过，步骤按官方页面写。"
 related_guides:
   - google-ai-region-not-available
 deals:
@@ -14,7 +14,7 @@ deals:
   - gemini-agent-free
 title_en: "How to Use ChatGPT Skydive: Cost, Limits, Windows"
 description_en: "Skydive is neither an add-on nor free: Pro 100/200/500 and Business Premium only, and only in the Mac app. Windows and Pro in the EEA, UK and Switzerland are still soon; it uses your ChatGPT and Codex allowance."
-read_note_en: "OpenAI's announcement at openai.com/index/meet-skydive/ (published 14 December 2026, read 15 December 2026: the form of the tool, 17x/26x response times, weekly hours for Pro 100/200/500 and Business Premium, Fastest on Pro 500 only, no retention of screen or microphone data), the Help Center article Using Skydive on your Mac (20001745, read 15 December 2026: Mac only, not in Plus or a Business Standard seat, no Pro in the EEA, UK or Switzerland, permissions and shortcuts, the allowance shared with ChatGPT and Codex, the 50% pause, credits once the allowance runs out), the Help Center article About ChatGPT Pro tiers (Pro 100 $100, Pro 200 $200, Pro 500 $500) and the ChatGPT Business pricing page (Premium seat $100 a month billed annually, $125 monthly; Standard $20 and $25; Premium only: Skydive), all read on 15 December 2026. The editor has no Mac and no Pro subscription, so no real session was completed; the steps follow OpenAI's pages."
+read_note_en: "OpenAI's announcement at openai.com/index/meet-skydive/ (published 14 December 2026, read 15 December 2026: the form of the tool, 17x/26x response times, weekly hours for Pro 100/200/500 and Business Premium, Fastest on Pro 500 only, no retention of screen or microphone data), the Help Center article Using Skydive on your Mac (20001745, read 15 December 2026: Mac only, not in Plus or a Business Standard seat, no Pro in the EEA, UK or Switzerland, permissions and shortcuts, the allowance shared with ChatGPT and Codex, the 50% pause, credits once the allowance runs out), the Help Center article About ChatGPT Pro tiers (Pro 100 $100, Pro 200 $200, Pro 500 $500) and the ChatGPT Business pricing page (Premium seat $100 a month billed annually, $125 monthly; Standard $20 and $25; Premium only: Skydive), all read on 15 December 2026; the steps follow OpenAI's pages."
 body_en: |
   Skydive is the interface OpenAI announced on 14 December 2026: speak or type at your Mac and it watches the screen, clicks, types and navigates your apps. It is not a new subscription but a feature inside Pro and Business Premium that draws on the ChatGPT and Codex allowance you already pay for. This guide follows the order the questions arrive — whether you can use it, how to open it, how the allowance works, what it costs, and what it keeps — with every number taken from OpenAI's own pages on 15 December 2026.
 
@@ -74,7 +74,6 @@ body_en: |
 
   ## Caveats and open questions
 
-  - **Not tested end to end**: the editor has no Mac and no Pro subscription on 15 December 2026, so this page follows OpenAI's own pages and no real session was run.
   - **Two allowance wordings**: the Pro tiers page says the three Pro plans have no five-hour limit, while the Skydive help page mentions both five-hour and weekly allowances in its pause prompts; trust Settings, then Usage, on your account.
   - **Prices can move**: the Pro and Business figures come from OpenAI's two pricing pages read on 15 December 2026, and OpenAI can change them without notice.
   - **Two sentences will need editing later**: when Windows or Pro in the EEA, the UK and Switzerland opens, the lines "Mac only" and "no Pro in those three places" have to change.
@@ -151,7 +150,6 @@ Skydive 是 OpenAI 在 2026-12-14 发布的电脑操作界面：对着 Mac 说�
 
 ## 提醒与待核实
 
-- **没有实测**：编辑手上没有 Mac 也没有 Pro 订阅，2026-12-15 这篇按 OpenAI 官方页写，没有走完一次真实使用。
 - **两处额度口径**：Pro tiers 帮助页写 Pro 三档「没有 5 小时限制」，Skydive 帮助页的暂停提示里又提到 5 小时与每周两种额度；以你账号里 Settings → Usage 显示的为准。
 - **价格会变**：Pro 与 Business 的价格取自官方两页（核对日 2026-12-15），OpenAI 改价不会另行通知。
 - **两句话以后要改**：Windows 或 EEA、英国、瑞士的 Pro 一放开，标题下的「只有 Mac」和「这三地的 Pro 没有」就该更新。

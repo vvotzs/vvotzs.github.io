@@ -6,14 +6,14 @@ category: software
 date: 2026-12-13T22:05
 verified: 2026-12-13
 draft: false
-read_note: "Epic 帮助中心兑换与报错页 14 篇（产品码兑换、为什么兑换不了、19005/19006/19007/19009/19010/19042/4036/4046、PI-UBI-01:102007 与 102008、「只能用于特定国家」）、账号国家页、禁售地区页、每周免费游戏页、第三方 V-Bucks 卖家页、第三方兑换码损坏页、Fortnite 跨设备进度页、V-Bucks 卡帮助页、fortnite.com/vbuckscard、epicgames.com/redeem（礼品卡兑换页，含地区、币种与 Switch 三条折叠 FAQ）、Fortnite 礼品卡帮助页，以及 store.epicgames.com/redeem、epicgames.com/id/activate、fortnite.com/redeem 三个页面本身（含输入框格式、页面标题与跳转目标），2026-12-13 逐页读过；编辑手上没有可用的产品码或礼品卡，没有走完任何一次真实兑换，流程与报错含义按官方页面写，页面元素为当日实看。"
+read_note: "Epic 帮助中心兑换与报错页 14 篇（产品码兑换、为什么兑换不了、19005/19006/19007/19009/19010/19042/4036/4046、PI-UBI-01:102007 与 102008、「只能用于特定国家」）、账号国家页、禁售地区页、每周免费游戏页、第三方 V-Bucks 卖家页、第三方兑换码损坏页、Fortnite 跨设备进度页、V-Bucks 卡帮助页、fortnite.com/vbuckscard、epicgames.com/redeem（礼品卡兑换页，含地区、币种与 Switch 三条折叠 FAQ）、Fortnite 礼品卡帮助页，以及 store.epicgames.com/redeem、epicgames.com/id/activate、fortnite.com/redeem 三个页面本身（含输入框格式、页面标题与跳转目标），2026-12-13 逐页读过；流程与报错含义按官方页面写，页面元素为当日实看。"
 related_guides:
   - free-games-tracker
   - lenovo-legion-game-key-drops
   - winxdvd-christmas-giveaway
 title_en: "Epic Games Activate Code: How to Redeem It"
 description_en: "epicgames.com/activate is the sign-in page, not the redeem page. Where an Epic activate code goes, Fortnite cards, errors and region locks."
-read_note_en: "Fourteen Epic help pages (redeem a product code, why a code cannot be redeemed, 19005/19006/19007/19009/19010/19042/4036/4046, PI-UBI-01:102007 and 102008, 'accounts in a specific country'), the account-country page, the regions page, the weekly free game page, the unofficial V-Bucks sellers page, the damaged third-party code page, the Fortnite cross-device progress page, the V-Bucks card help article, fortnite.com/vbuckscard, epicgames.com/redeem (the gift card page, including its collapsed FAQ on regions, currency and Switch), the Fortnite gift card article, plus store.epicgames.com/redeem, epicgames.com/id/activate and fortnite.com/redeem themselves (field layout, title and redirect target), all read on 13 December 2026. The editor had no usable product code or gift card, so no redemption was completed; steps and error meanings follow Epic's pages, and the page elements were checked live that day."
+read_note_en: "Fourteen Epic help pages (redeem a product code, why a code cannot be redeemed, 19005/19006/19007/19009/19010/19042/4036/4046, PI-UBI-01:102007 and 102008, 'accounts in a specific country'), the account-country page, the regions page, the weekly free game page, the unofficial V-Bucks sellers page, the damaged third-party code page, the Fortnite cross-device progress page, the V-Bucks card help article, fortnite.com/vbuckscard, epicgames.com/redeem (the gift card page, including its collapsed FAQ on regions, currency and Switch), the Fortnite gift card article, plus store.epicgames.com/redeem, epicgames.com/id/activate and fortnite.com/redeem themselves (field layout, title and redirect target), all read on 13 December 2026; steps and error meanings follow Epic's pages, and the page elements were checked live that day."
 body_en: |
   Search "epic games activate code" and the first thing you find is the wrong page. epicgames.com/activate redirects to /id/activate, headed "Continue on This Device": eight input cells that take the code shown on a TV or console to sign that device in. A game code does not belong there. Product codes are redeemed at store.epicgames.com/redeem or epicgames.com/account/code-redemption.
 
@@ -110,7 +110,6 @@ body_en: |
 
   ## Caveats and open questions
 
-  - **Not tested end to end**: the editor had no usable product code or gift card on 13 December 2026, so no redemption was completed; steps and error meanings are Epic's, while the field layout, the eight-cell device page and the redemption warnings were seen live.
   - **Region is judged by the account country**: Epic publishes no rule that redemption eligibility follows your IP address (not documented); the country on the account is the stated test, and the one PI-UBI-01:102008 page that mentions a VPN is about launching a game already owned.
   - **Card lists are snapshots**: Epic says gift cards "will be released in more regions over time" and is replacing V-Bucks cards with gift cards, so which card a shop sells depends on the country and the retailer.
   - **Names move**: the launcher differs between the legacy and preview builds, and Epic renames menu items between versions; follow the words on your screen.
@@ -245,7 +244,6 @@ Epic 给每种兑换失败都配了编号页面。下面这些是 2026-12-13 在
 
 ## 提醒与待核实
 
-- **没有实物实测**：2026-12-13 编辑手上没有可用的产品码或礼品卡，这次没有走完任何一次真实兑换；步骤与报错含义按官方页面写，输入框格式、8 格设备页与兑换页警告是当天在官方页面实看。
 - **地区判断以账号国家为准**：官方没有写过「按 IP 判断兑换资格」（官方未写）；PI-UBI-01:102008 那页提到 VPN，说的是「启动一款已买的锁区游戏」，不是兑换。
 - **卡片名单是快照**：官方说礼品卡「will be released in more regions over time」，V-Bucks 卡正被礼品卡替换，店里卖的是哪种，看国家和零售商。
 - **菜单名会变**：Launcher 新旧两版不同，帮助页也会改版，按屏幕上的字找。

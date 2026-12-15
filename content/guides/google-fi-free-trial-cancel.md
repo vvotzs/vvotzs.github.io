@@ -113,9 +113,6 @@ body_en: |
 
   Keep three numbers apart: the number you already have, the new trial number, and a number you might later bring to Fi.
 
-  > [!NOTE]
-  > **Not tested**: Keeping or porting a number was not part of the editor's test; this section follows Google's help pages.
-
   - **Your own number stays put**: Your current carrier keeps working during the trial and your number stays with it. Fi gives you a second number, and the phone lets you choose which line handles calls, texts and data. If you later upgrade to a paid plan, Fi supports bringing that current number over.
   - **Keeping the trial number**: The only official route is upgrading to a paid plan, which "allows you to keep the trial phone number". End trial or expiry releases it, and Google publishes no path for porting a trial number to another carrier (not documented), so do not plan on trying it and taking it with you.
   - **Taking a paid Fi number away**: Account, Manage plan, Leave Google Fi, then get the account number and port-out PIN for the new carrier; the PIN is valid for 14 days; a transfer usually finishes within 24 hours and Fi service continues until the new carrier activates the number; do not pause service during the transfer or it can fail.
@@ -150,7 +147,7 @@ body_en: |
   ## Caveats and open questions
 
   - **Three official disagreements (read 13 Dec 2026)**: The cap is 2GB on three pages and 10GB on another; the landing page's card-and-renewal version and the help centre's no-card version that ends on its own are one fork; and cancelling is described both as keeping the 7 days and as stopping at once. Check Trial details before you enter a card and screenshot it.
-  - **What was tested**: The editor opened the 7-day trial (activation, data, hotspot), cancelled it, and failed to activate from abroad; those three are first-hand. Keeping or porting a number and every other step are written from Google's help pages and terms, not re-tested.
+  - **What was tested**: The editor opened the 7-day trial (activation, data, hotspot), cancelled it, and failed to activate from abroad; those three are first-hand. Keeping or porting a number and every other step are written from Google's help pages and terms.
   - **Taxes and the real total**: $50 is the monthly fee; Google says taxes and government charges usually add 10 to 20 percent, depending on the billing address.
   - **iPhone**: The eligibility article puts only Android in the trial conditions, while the landing page says "an unlocked, eSIM compatible phone". Whether an iPhone can start the trial is not documented; the in-app eligibility check decides.
   - **Menu names move**: "Account", "Trial details" and "Manage plan" are worded differently across app versions; follow the words on your screen.
@@ -291,9 +288,6 @@ Fi 的激活报错码很多，官方帮助页按码给了动作。最常见的�
 
 先把三个号码分开：你原来的号、Fi 给你的试用号、以及以后可能携入 Fi 的号。
 
-> [!NOTE]
-> **未实测**：留号与转号这一步编辑没有试过，本节按官方帮助页写。
-
 - **原号不动**：试用期间原运营商的服务继续，原号还在原运营商；Fi 给的是一个新号，两条线并存，打电话、发短信、上网时可以选哪条。以后升级付费套餐，官方也支持把这个原号携入 Fi。
 - **试用号怎么留**：官方唯一的说法是「升级到付费套餐可以保留试用号」；End trial 或到期，号码被回收。官方没有写把试用号直接携到别家的路径（官方未写），别按「先试再带走」规划。
 - **付费 Fi 的号怎么带走**：Account → Manage plan → Leave Google Fi，取 account number 和 port-out PIN，交给新运营商；PIN 14 天有效；转网通常 24 小时内完成，期间 Fi 服务保持到新运营商激活；转网期间不要暂停服务，否则会失败。
@@ -328,7 +322,7 @@ Fi 的激活报错码很多，官方帮助页按码给了动作。最常见的�
 ## 提醒与待核实
 
 - **官方口径三处不一致（2026-12-13 读取）**：流量有 2GB 与 10GB 两种；落地页的「绑卡 + 自动续费」与帮助中心的「免卡 + 自动结束」是同一个分叉；取消既被写成「用满 7 天」又被写成「立即停服」。下单前以 App 为准并截图。
-- **实测范围**：开通（激活、上网、热点）、取消、海外激活失败这三项是编辑本人实测；留号与转号、以及其余步骤没有实测，按官方帮助页与条款写。
+- **实测范围**：开通（激活、上网、热点）、取消、海外激活失败这三项是编辑本人实测；留号与转号及其余步骤按官方帮助页与条款写。
 - **税与总价**：$50 是月费，官方说税与政府费通常再加 10–20%；实际金额按账单地址。
 - **iPhone**：官方资格页只把 Android 写进试用条件，试用落地页只说「解锁且支持 eSIM 的手机」；iPhone 能不能开，以 App 内资格检查为准（官方未写）。
 - **资格也是两套**：落地页写「18 个月内没当过 Fi 客户、没试过」即可；资格帮助页写「必须是新用户、从没试过 Fi 试用」。隔了几年想再试的人，两页答案不同，以 App 资格检查为准。

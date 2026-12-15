@@ -137,11 +137,11 @@ body_en: |
   - **Is the heartbeat a built-in check?**: No. You write the middleware, and it creates an hourly cron per Slack DM user; each tick is a model run.
   - **Can it run in my own cloud?**: Yes, with BYOC or self-hosted LangSmith, and both are Enterprise only.
 
-  ## What we have not verified
+  ## Caveats and open questions
 
-  - **The sign-up flow**: we did not walk through the Plus upgrade itself. LangSmith's deploy docs list "add a payment card" in the Studio template flow, so a card being needed is a fair reading, but it is not confirmed on the upgrade page.
+  - **The sign-up flow**: LangSmith's deploy docs list "add a payment card" in the Studio template flow, so a card being needed is a fair reading, but it is not confirmed on the upgrade page.
   - **Which promo applies**: whether the first-month seat or the end-of-year wording reaches an actual invoice is unverified; the billing page decides.
-  - **Mainland China**: no regional limit is stated, and sign-up and payment run through LangSmith Cloud with Google or GitHub login and monthly self-serve billing. We have not confirmed that an account can be opened and paid for from the mainland, so this guide does not claim it works there.
+  - **Mainland China**: no regional limit is stated, and sign-up and payment run through LangSmith Cloud with Google or GitHub login and monthly self-serve billing. Whether an account can be opened and paid for from the mainland is unconfirmed, so this guide does not claim it works there.
   - **Beta**: every docs page says Managed Agents is in beta, so features and prices can change.
 
   ## Sources
@@ -286,7 +286,7 @@ $39 的席位是账单里最小的一块。真正会出账的是下面三层。
 
 ## 提醒与待核实
 
-- **注册流程**：升级 Plus 本身我们没有走一遍。部署文档的模板流程里列了「add a payment card」，所以「开通要卡」是合理读法，但没在升级页上确认。
+- **注册流程**：部署文档的模板流程里列了「add a payment card」，所以「开通要卡」是合理读法，但没在升级页上确认。
 - **哪套促销生效**：「首月免 1 席」和「免费到年底」在实际账单上哪个生效未核实，以账单页为准。
 - **大陆可用**：官方没写地区限制，注册与付款走 LangSmith 云端，用 Google 或 GitHub 登录、自助月付。能否在大陆完成开通与付款没有确认，所以本文不标大陆可用。
 - **Beta**：文档每页都写 Managed Agents 在 beta，功能与价格都可能变。

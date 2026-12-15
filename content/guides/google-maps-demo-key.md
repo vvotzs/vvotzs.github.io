@@ -73,7 +73,7 @@ body_en: |
 
   - **Not a promise of "free forever"**: Google does not say the Demo Key is permanent, and the terms allow it to adjust or zero the limits and suspend the project at any time; treat it as available now, not guaranteed.
   - **Two official pages disagree on coverage**: The Demo Key page lists a limited set of APIs, while the AI Studio docs table says new users get all APIs except Route Optimization, Solar and Nav Connect. Trust the Demo Key page and what your own testing shows.
-  - **Prohibited territories**: Google keeps a separate Maps Platform prohibited-territories list, and this guide did not check it country by country.
+  - **Prohibited territories**: Google keeps a separate Maps Platform prohibited-territories list; check it before you start.
   - **When the day resets**: The Demo Key page only says usage pauses until the following day and the AI Studio docs say every 24 hours; the time zone used is not stated.
 
   ## Related on this site
@@ -146,7 +146,7 @@ Google 的 Maps Demo Key 是给 Google Maps Platform 做原型用的免费钥匙
 
 - **不是「永久免费」承诺**：官方没说 Demo Key 会永久存在，条款保留随时调整或清零额度、停用 Demo 项目的权利；按「现在有、随时可能变」看待。
 - **两份官方文档不一致**：Demo Key 主页列的是有限支持清单；AI Studio 文档的表格写新用户「除 Route Optimization / Solar / Nav Connect 外全部 API」。以 Demo Key 主页清单和实测为准。
-- **禁售地区**：Google 另有一份 Maps Platform 禁售地区清单，本文没有逐国核对。
+- **禁售地区**：Google 另有一份 Maps Platform 禁售地区清单，开通前对照该清单。
 - **每日重置时点**：官方只说「暂停到次日」，AI Studio 文档写每 24 小时重置，具体按哪个时区没写明。
 
 ## 站内相关

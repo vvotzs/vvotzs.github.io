@@ -54,15 +54,15 @@ body_en: |
 
   ## FAQ
 
-  - **Is it a real Steam key, and can mainland China take part?**: The page marks Eligible countries: Global, and the voucher turns into a Steam key through Gamesplanet. Whether a mainland account can register with Legion and redeem at Gamesplanet is untested here, so treat it as unverified.
+  - **Is it a real Steam key, and can mainland China take part?**: The page marks Eligible countries: Global, and the voucher turns into a Steam key through Gamesplanet. Whether a mainland account can register with Legion and redeem at Gamesplanet is unverified.
   - **What time does it start, and does it cost anything?**: Nothing to pay, and keys are first come, first served. Each drop starts at 12pm ET, 17:00 UTC, and you must refresh the page at that moment for the widget to appear.
   - **Why does linking my Legion account keep failing in Gleam?**: Usually a blocked cookie or pop-up, or a Twitch account without a verified email. Lenovo asks you to enable cookies and switch off blockers beforehand.
 
   ## Caveats and open questions
 
   - **Keys per drop**: Lenovo states no number for any drop, only that keys run out.
-  - **Voucher expiry**: How long a Gamesplanet voucher stays valid is not on the official pages; third-party coverage put the December batch at 14 February 2027, which we have not confirmed.
-  - **Mainland usability**: We have not tested registering with Legion or redeeming at Gamesplanet from mainland China, so no claim either way.
+  - **Voucher expiry**: How long a Gamesplanet voucher stays valid is not on the official pages; third-party coverage put the December batch at 14 February 2027, which is unconfirmed.
+  - **Mainland usability**: Whether registering with Legion or redeeming at Gamesplanet works from mainland China is unverified, so no claim either way.
   - **The 23 December title**: It stays a mystery until Lenovo announces it; we update this page when it does.
   - **The games themselves**: Language and platform support follow each game's Steam page; the Ducks page describes a Windows game.
   - **Monthly upkeep**: The programme keeps going after December, so we refresh this calendar against the official pages each month.
@@ -124,7 +124,7 @@ body_en: |
 
 ## 常见问题
 
-- **领到的是 Steam 正版吗？大陆能用吗？**：官方页标 Eligible countries: Global，兑换券经 Gamesplanet 换成 Steam key。大陆账号能否顺利注册 Legion、能否在 Gamesplanet 完成兑换，本站没实测，按待核实处理。
+- **领到的是 Steam 正版吗？大陆能用吗？**：官方页标 Eligible countries: Global，兑换券经 Gamesplanet 换成 Steam key。大陆账号能否顺利注册 Legion、能否在 Gamesplanet 完成兑换，按待核实处理。
 - **几点开抢？要花钱吗？**：全程 $0，限量先到先得。每场都是美东 12pm ET，即新加坡与北京次日 01:00，到点必须刷新页面才会出现 Gleam 组件。
 - **Gleam 里关联 Legion 账号老失败？**：最常见是浏览器拦了 Cookie 或弹窗，以及 Twitch 没做邮箱验证。官方要求提前开 Cookie、关掉拦截插件。
 
@@ -132,7 +132,7 @@ body_en: |
 
 - **每场数量**：官方不公布每场发多少张 key，只说抢完即止。
 - **兑换券有效期**：Gamesplanet 兑换券能用多久，官方页面没写；有第三方报道称 12 月这批可兑换到 2027-02-14，未获官方证实。
-- **大陆可用性**：从大陆网络注册 Legion、在 Gamesplanet 兑换，本站都没实测，不做判断。
+- **大陆可用性**：从大陆网络注册 Legion、在 Gamesplanet 兑换的可行性待核实，暂不做判断。
 - **12/23 神秘游戏**：标题未公布，公布后本站补上。
 - **游戏本身**：语言与平台支持以各游戏 Steam 页为准；Ducks 页面写明是 Windows 游戏。
 - **每月更新**：活动 12 月之后还继续，本站每月按官方页面更新这份日历。

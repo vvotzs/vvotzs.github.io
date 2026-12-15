@@ -77,7 +77,7 @@ body_en: |
 
   ## Caveats and open questions
 
-  - **You need ₱100 in the wallet first**: The first transaction needs a balance, so check Cash In in the app for ways to fund it. Maya doesn't say which channels work from outside the Philippines, and we haven't checked.
+  - **You need ₱100 in the wallet first**: The first transaction needs a balance, so check Cash In in the app for ways to fund it. Maya doesn't say which channels work from outside the Philippines.
   - **Passport upgrades can be reviewed**: Maya's Help Center lists a foreign passport as an accepted ID, but approval is up to Maya's review.
   - **Keep the number alive**: Your Maya account is that phone number; if the DITO line lapses, logging in and recovering the account get hard, so keep it topped up.
   - **The promo is renewed by period**: This round ends 31 Dec 2026; later rounds may change the amount and the rules.
@@ -158,7 +158,7 @@ Maya 是菲律宾的电子钱包，注册要一个能收短信的菲律宾手机
 
 ## 提醒与待核实
 
-- **先要能往钱包里充 ₱100**：首笔交易要先有余额，充值方式以 App 里的 Cash In 为准；人不在菲律宾时能用哪些渠道，官方没写，本站未核实。
+- **先要能往钱包里充 ₱100**：首笔交易要先有余额，充值方式以 App 里的 Cash In 为准；人不在菲律宾时能用哪些渠道，官方没写。
 - **护照升级可能要等审核**：帮助中心把外国护照列为可用证件，但能否一次通过由 Maya 审核决定。
 - **号码要一直能收短信**：Maya 的账号就是这个手机号，DITO 号停用后登录和找回都会出问题，记得按时充值保号。
 - **活动按期更新**：当前一期到 2026-12-31，之后的金额与门槛以新一期细则为准。

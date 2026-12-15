@@ -40,8 +40,8 @@ annual_keep_cost_en: Not applicable (the trial closes after 7 days; a paid plan 
 online_activation: cloud
 local_kyc: false
 euicc_compat: unknown
-euicc_note: 官方没写第三方实体 eUICC（eSTK／9eSIM）能不能写入试用 eSIM，未做实测。
-euicc_note_en: The official pages do not say whether a third-party physical eUICC (eSTK, 9eSIM) can hold the trial profile, and no test was done.
+euicc_note: 官方没写第三方实体 eUICC（eSTK／9eSIM）能不能写入试用 eSIM。
+euicc_note_en: The official pages do not say whether a third-party physical eUICC (eSTK, 9eSIM) can hold the trial profile.
 euicc_source: 无（未找到实测）
 comm_note: 试用号是随机分配的英国号码，能打电话、收短信，但不能选号；试用号码不能携出，要留号必须转付费套餐（T&C 5.5）；只能在英国境内用，试用期没有漫游。
 comm_note_en: 'The trial gives you a randomly assigned UK number that can make calls and receive texts but cannot be chosen; the trial number cannot be ported out and keeping it needs a paid plan (clause 5.5); it works inside the UK only, with no roaming on the trial.'

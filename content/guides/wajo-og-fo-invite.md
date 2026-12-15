@@ -67,7 +67,7 @@ body_en: |
   - **OG Fo still has limits**: In group texts Fo can reach at most 8 people who aren't on Wajo; the count never resets and can't be raised.
   - **US numbers**: Fo calls and texts from US numbers, so calls abroad may be rejected; SMS group texts only work with US and Canadian numbers, elsewhere only iMessage.
   - **Where it runs**: Web, the Android app, email, Telegram, iMessage and SMS; no iPhone app and no WhatsApp yet.
-  - **Unverified**: We haven't checked whether sign-up and use work on mainland China networks.
+  - **Unverified**: whether sign-up and use work on mainland China networks is unconfirmed.
 
   ## Related on this site
 
@@ -135,7 +135,7 @@ Fo 是 Wajo 做的 AI 代办助理：替你打电话、发邮件、在群聊里�
 - **OG Fo 也有上限**：群聊短信最多替你联系 8 位不在 Wajo 上的人，名额不会重置，也不能加。
 - **美国号码**：Fo 用美国号码打电话发短信，打海外号码可能被拒接；短信群聊只支持美国和加拿大号码，其他地区要对方用 iMessage。
 - **平台**：网页、安卓 App、邮件、Telegram、iMessage 和短信可用；暂无 iPhone App，不支持 WhatsApp。
-- **待核实**：中国大陆网络下能否正常注册和使用，本站未核实。
+- **待核实**：中国大陆网络下能否正常注册和使用。
 
 ## 站内相关
 

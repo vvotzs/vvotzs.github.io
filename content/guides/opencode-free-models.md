@@ -33,7 +33,7 @@ body_en: |
 
   ## Step 2: seven free routes from global providers
 
-  Ordered from easiest to set up; the sign-up notes tag lists what each provider asks for, and anything we haven't confirmed is collected under Caveats and open questions.
+  Ordered from easiest to set up; the sign-up notes tag lists what each provider asks for, and anything still unconfirmed is collected under Caveats and open questions.
 
   - **[OpenCode built-in free models](/en/d/opencode-zen-free-models/)**: Free allowance: 13 limited-time free models; Limits: OpenCode client only; 7 of them, Big Pickle included, retain data while free; Sign-up notes: Login requirement not stated
   - **[OpenRouter :free models](/en/d/openrouter-qwen4-max-free/)**: Free allowance: $0 on any :free model; Limits: 20 a minute; 50 a day under 10 credits bought, 1,000 a day at 10+; Sign-up notes: Account and API key
@@ -185,7 +185,7 @@ RPM 是每分钟请求数，RPD 是每天请求数，TPM / TPD 是每分钟 / �
 - **OpenRouter 余额为负**：官方写明账户余额为负时，连 :free 模型也会返回 402。
 - **Gemini 额度不能用 Cloud 赠金抵**：Google Cloud 的 $300 新用户赠金不能支付 Gemini API；超出免费档要单独付费。
 
-- [Free Token Speed（token-speed-patrol）](https://john-walks-slow.github.io/token-speed-patrol/)：社区开发者用 GitHub Actions 定时测 OpenRouter、NIM、OpenCode 等免费模型的响应与成功率；非官方数据，本站未核验。
+- [Free Token Speed（token-speed-patrol）](https://john-walks-slow.github.io/token-speed-patrol/)：社区开发者用 GitHub Actions 定时测 OpenRouter、NIM、OpenCode 等免费模型的响应与成功率；非官方数据。
 
 ## 站内相关
 

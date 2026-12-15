@@ -85,7 +85,7 @@ body_en: |
   - **Freshness**: The trial and Rewards terms were read on 9 Dec 2026 and can change; figures taken from November terms and email confirmations are dated in the text.
   - **The up-to-$300 figure is gone**: The official page in November 2026 quoted an example of up to \$300; the current page does not, so this guide says only that no return is promised.
   - **Invite terms differ**: The page pays up to 20% of a friend's purchases, while the November terms said 200 THD each; where they differ, the page as it stands governs.
-  - **Withdrawal minimum**: The official pages give no single figure and point to the account; this site has made no first-hand withdrawal test, so no number of days can be given.
+  - **Withdrawal minimum**: The official pages give no single figure and point to the account itself.
   - **Nature of the evidence**: The AMF entry is a primary regulatory document; the stuck-withdrawal cases are public forum and review posts, in users' own words and not confirmed by the platform.
 
   ## Related on this site
@@ -173,7 +173,7 @@ Rewards 是免费攒算力的积分体系，以下是官方 Rewards 页 2026-12-
 - **数字时效**：试挖与 Rewards 条款为 2026-12-09 实读，活动与门槛会改；文中 11 月条款与邮件确认的部分已标注日期。
 - **「最高 $300」已下架**：2026-11-26 的官方页给过示例估值，现页不再列这个数字，本篇按现页口径只写「不承诺收益」。
 - **邀请奖励口径**：现页写「最多 20% 好友消费」，11 月条款写「双方各 200 THD」，两者不一致，以站内现页为准。
-- **提现门槛**：官方不公布统一数字，按账户页显示；本站没有一手提现实测，给不出具体天数。
+- **提现门槛**：官方不公布统一数字，具体以账户页显示为准。
 - **投诉证据的性质**：AMF 名单是一手监管文件；提现拖延的个案来自公开论坛与评论站，属于用户自述，未经平台确认。
 
 ## 站内相关
