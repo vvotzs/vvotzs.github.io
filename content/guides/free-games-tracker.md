@@ -5,7 +5,7 @@ description: "每周Epic喜加一与Steam限时免费领取游戏清单，含领
 category: software
 date: 2026-12-11T00:40
 verified: 2026-12-11
-modified: 2026-12-13
+modified: 2026-12-15
 draft: false
 lang: both
 deals:
@@ -23,7 +23,7 @@ title_en: "Free PC Games This Week: Skull and Bones & More"
 description_en: "Claim this week's free PC games: Skull and Bones Deluxe Edition ($39.99) on the Epic Games Store and Ruins To Fortress on Steam, with steps and deadlines."
 read_note_en: "The Epic product page and free games page (US exit), Epic's free games endpoint read country by country, the Steam store page and the developers' announcements, the Steam appdetails endpoint including the DLC, and the PlayStation Store page for the Godzilla content pack (US exit, read at 15:19), all read on 11 December 2026, with the Julai, Zi and Dying Light – Hellraid pages re-read at 14:21 SGT the same day; none of the six entries on this page was claimed end to end, so the steps follow the official flows and the claim eligibility of the three Epic discounts was not tested at checkout. Path of Exile 2 was read on 13 December 2026: GGG's 1.0 Full Release FAQ and launch post, the Steam store page and appdetails, and per-region appdetails country by country; the game itself was not downloaded or signed into."
 body_en: |
-  This is a calendar of limited-time free games: Epic and Steam hand out full games, and sometimes add-ons or 100% discounts, on rotating windows, and the windows are short enough that most people hear about them after they close. Entries run newest first under their date, each one a line or two, and the claim steps and traps live on its own detail page. Last updated 13 December 2026.
+  This is a calendar of limited-time free games: Epic and Steam hand out full games, and sometimes add-ons or 100% discounts, on rotating windows, and the windows are short enough that most people hear about them after they close. Entries run newest first under their date, each one a line or two, and the claim steps and traps live on its own detail page. Last updated 15 December 2026.
 
   ## By date
 
@@ -72,7 +72,7 @@ body_en: |
   - [Ruins To Fortress: Survivor's Pack](https://store.steampowered.com/app/3103100/): the $4.99 price and the looks-only description.
 ---
 
-这是一份限时免费游戏日历：Epic 和 Steam 轮流把完整游戏放出来，偶尔还有 DLC 或开发者直降，窗口短到多数人听说的时候已经关了。按日期往下看，最新的排最前，每款只留一两行；领取步骤和容易白跑的坑都在各自的详情页。最后更新：2026-12-13。
+这是一份限时免费游戏日历：Epic 和 Steam 轮流把完整游戏放出来，偶尔还有 DLC 或开发者直降，窗口短到多数人听说的时候已经关了。按日期往下看，最新的排最前，每款只留一两行；领取步骤和容易白跑的坑都在各自的详情页。最后更新：2026-12-15。
 
 ## 按日期看
 
