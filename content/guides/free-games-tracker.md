@@ -18,10 +18,10 @@ deals:
   - skull-and-bones-deluxe-edition
   - ruins-to-fortress
   - epic-strange-antiquities-free
-read_note: "Epic 商店商品页与免费游戏页（美国出口）、Epic 免费游戏接口逐国读取、Steam 商店页与开发者公告、Steam appdetails 接口（含 DLC）、PlayStation Store 的哥斯拉内容包商品页（美国出口，15:19 实读）、Epic 手机店的 Horn 商品页（Android 与 iOS 两页，19:15 实读，两页都没有截止日期），2026-12-11 逐页读过；Julai、Zi、Dying Light – Hellraid 三条是当天 14:21 单独复核的商店页，领取与绑定步骤按官方页面的流程写。Path of Exile 2 是 2026-12-13 新读的：GGG 的 1.0 Full Release FAQ 与上线公告、Steam 商店页与 appdetails、分地区 appdetails 逐区读过。"
+read_note: "Epic 商店商品页与免费游戏页（美国出口）、Epic 免费游戏接口逐国读取、Steam 商店页与开发者公告、Steam appdetails 接口（含 DLC）、PlayStation Store 的哥斯拉内容包商品页（美国出口，15:19 实读）、Epic 手机店的 Horn 商品页（Android 与 iOS 两页，19:15 实读，两页都没有截止日期），2026-12-11 逐页读过；Julai、Zi、Dying Light – Hellraid 三条是当天 14:21 单独复核的商店页，本页六条都没有走完实际领取按钮，领取与绑定步骤按官方页面的流程写，Julai、Zi、Hellraid 的领取资格没有在结账页验证。Path of Exile 2 是 2026-12-13 新读的：GGG 的 1.0 Full Release FAQ 与上线公告、Steam 商店页与 appdetails、分地区 appdetails 逐区读过，游戏本身没有实际下载或登录过。"
 title_en: "Free PC Games This Week: Skull and Bones & More"
 description_en: "Claim this week's free PC games: Skull and Bones Deluxe Edition ($39.99) on the Epic Games Store and Ruins To Fortress on Steam, with steps and deadlines."
-read_note_en: "The Epic product page and free games page (US exit), Epic's free games endpoint read country by country, the Steam store page and the developers' announcements, the Steam appdetails endpoint including the DLC, and the PlayStation Store page for the Godzilla content pack (US exit, read at 15:19), all read on 11 December 2026, with the Julai, Zi and Dying Light – Hellraid pages re-read at 14:21 SGT the same day; the steps follow the official flows. Path of Exile 2 was read on 13 December 2026: GGG's 1.0 Full Release FAQ and launch post, the Steam store page and appdetails, and per-region appdetails country by country."
+read_note_en: "The Epic product page and free games page (US exit), Epic's free games endpoint read country by country, the Steam store page and the developers' announcements, the Steam appdetails endpoint including the DLC, and the PlayStation Store page for the Godzilla content pack (US exit, read at 15:19), all read on 11 December 2026, with the Julai, Zi and Dying Light – Hellraid pages re-read at 14:21 SGT the same day; none of the six entries on this page was claimed end to end, so the steps follow the official flows and the claim eligibility of the three Epic discounts was not tested at checkout. Path of Exile 2 was read on 13 December 2026: GGG's 1.0 Full Release FAQ and launch post, the Steam store page and appdetails, and per-region appdetails country by country; the game itself was not downloaded or signed into."
 body_en: |
   This is a calendar of limited-time free games: Epic and Steam hand out full games, and sometimes add-ons or 100% discounts, on rotating windows, and the windows are short enough that most people hear about them after they close. Entries run newest first under their date, each one a line or two, and the claim steps and traps live on its own detail page. Last updated 13 December 2026.
 
@@ -39,14 +39,14 @@ body_en: |
 
   - [**Horn** ↗](https://store.epicgames.com/en-US/p/horn-android-5df7e3): free this week on the Epic Games Store mobile app, on Android worldwide and on iPhone in the EU; a touch action-adventure, 1.96GB with Chinese text, and the page shows no deadline. → [details](/en/d/horn-android-free/)
   - [**DAVE THE DIVER – Godzilla Content Pack** ↗](https://store.playstation.com/en-us/product/UP8236-PPSA19115_00-0215443120330132): a time-limited free DLC on the PS Store, free until 31 Dec and kept once claimed; the base game is needed to play. → [details](/en/d/dave-the-diver-godzilla-dlc-free/)
-  - [**Julai** ↗](https://store.epicgames.com/p/julai-03ca17): free on Epic until 15 Dec, a $9.99 space shooter kept for good at $0. → [details](/en/d/julai-free/)
-  - [**Zi** ↗](https://store.epicgames.com/p/next-game-c139be): free on Epic until 15 Dec, a $9.99 tank shooter with 55 maps and Chinese text. → [details](/en/d/zi-free/)
-  - [**Dying Light – Hellraid** ↗](https://store.epicgames.com/p/dying-light--hellraid): free on Epic until 13 Dec, the $9.99 dungeon DLC. → [details](/en/d/dying-light-hellraid-dlc-free/)
   - [**Skull and Bones Deluxe** ↗](https://store.epicgames.com/p/skull-and-bones--deluxe-edition): free on Epic until 18 Dec, the $39.99 naval RPG. → [details](/en/d/skull-and-bones-deluxe-edition/)
-  - [**Ruins To Fortress** ↗](https://store.steampowered.com/app/2585860/): free on Steam; claim and launch it once by 13 Dec and it stays. → [details](/en/d/ruins-to-fortress/)
 
   ## Ended
 
+  - [**Julai** ↗](https://store.epicgames.com/p/julai-03ca17): Epic giveaway ended 15 Dec; the $9.99 space shooter. → [details](/en/d/julai-free/)
+  - [**Zi** ↗](https://store.epicgames.com/p/next-game-c139be): Epic giveaway ended 15 Dec; the $9.99 tank shooter with 55 maps and Chinese text. → [details](/en/d/zi-free/)
+  - [**Dying Light – Hellraid** ↗](https://store.epicgames.com/p/dying-light--hellraid): Epic giveaway ended 13 Dec; the $9.99 dungeon DLC. → [details](/en/d/dying-light-hellraid-dlc-free/)
+  - [**Ruins To Fortress** ↗](https://store.steampowered.com/app/2585860/): Steam giveaway ended 13 Dec; the game went paid on 14 Dec. → [details](/en/d/ruins-to-fortress/)
   - [**Strange Antiquities** ↗](https://store.epicgames.com/en-US/p/strange-antiquities-e37660): Epic giveaway ended 10 Dec; the ~$18 occult-shop puzzle game. → [details](/en/d/epic-strange-antiquities-free/)
 
   ## FAQ
@@ -88,14 +88,14 @@ tool: game-toc
 
 - [**Horn** ↗](https://store.epicgames.com/en-US/p/horn-android-5df7e3)：Epic 手机店本周免费，Android 全球可领、iPhone 只有欧盟；动作冒险，1.96GB，含简体中文，官方页没标截止。→ [详情](/d/horn-android-free/)
 - [**DAVE THE DIVER – Godzilla 内容包** ↗](https://store.playstation.com/en-us/product/UP8236-PPSA19115_00-0215443120330132)：PS 商店限时免费 DLC，官方写免费到 12-31、领了永久保留；要玩得装本体。→ [详情](/d/dave-the-diver-godzilla-dlc-free/)
-- [**Julai** ↗](https://store.epicgames.com/p/julai-03ca17)：Epic 免费到 12-15 03:00，$9.99 太空射击，$0 永久入库。→ [详情](/d/julai-free/)
-- [**Zi** ↗](https://store.epicgames.com/p/next-game-c139be)：Epic 免费到 12-15 03:00，$9.99 俯视坦克射击，含简体中文。→ [详情](/d/zi-free/)
-- [**Dying Light – Hellraid** ↗](https://store.epicgames.com/p/dying-light--hellraid)：Epic 免费到 12-13 07:00，地牢模式 DLC，要装本体。→ [详情](/d/dying-light-hellraid-dlc-free/)
 - [**Skull and Bones 豪华版** ↗](https://store.epicgames.com/p/skull-and-bones--deluxe-edition)：Epic 免费到 12-18 00:00，$39.99 海战 RPG，要绑 Ubisoft。→ [详情](/d/skull-and-bones-deluxe-edition/)
-- [**Ruins To Fortress** ↗](https://store.steampowered.com/app/2585860/)：Steam 12-13 前领取并启动一次，永久保留。→ [详情](/d/ruins-to-fortress/)
 
 ## 已结束
 
+- [**Julai** ↗](https://store.epicgames.com/p/julai-03ca17)：Epic 限免已结束（12-15 03:00 止），原价 $9.99 的太空射击。→ [详情](/d/julai-free/)
+- [**Zi** ↗](https://store.epicgames.com/p/next-game-c139be)：Epic 限免已结束（12-15 03:00 止），原价 $9.99 的俯视坦克射击，含简体中文。→ [详情](/d/zi-free/)
+- [**Dying Light – Hellraid** ↗](https://store.epicgames.com/p/dying-light--hellraid)：Epic 限免已结束（12-13 07:00 止），$9.99 地牢模式 DLC，要装本体。→ [详情](/d/dying-light-hellraid-dlc-free/)
+- [**Ruins To Fortress** ↗](https://store.steampowered.com/app/2585860/)：Steam 免费领取已结束（12-13 止），12-14 起已转付费。→ [详情](/d/ruins-to-fortress/)
 - [**Strange Antiquities** ↗](https://store.epicgames.com/en-US/p/strange-antiquities-e37660)：Epic 周免已结束（12-10 止），原价约 $18 的解谜经营游戏。→ [详情](/d/epic-strange-antiquities-free/)
 
 ## 常见问题
