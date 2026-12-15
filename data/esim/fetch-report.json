@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-15T11:47:58Z",
+ "fetched_at": "2026-12-15T14:36:55Z",
  "fx": {
   "EURUSD": 1.0754,
   "date": "2026-12-14",
@@ -7,41 +7,30 @@
  },
  "brands": {
   "airalo": {
-   "japan": {
+   "europe": {
     "ok": true,
-    "count": 17,
-    "seconds": 0.8
+    "count": 14,
+    "seconds": 0.3
+   },
+   "asia-pacific": {
+    "ok": true,
+    "count": 16,
+    "seconds": 0.2
    }
   },
   "yesim": {
-   "japan": {
+   "europe": {
     "ok": true,
-    "count": 35,
-    "seconds": 2.6
-   }
-  },
-  "airalo_global": {
-   "global": {
+    "count": 36,
+    "seconds": 1.1
+   },
+   "asia-pacific": {
     "ok": true,
-    "count": 22,
-    "seconds": 1.8
-   }
-  },
-  "yesim_global": {
-   "global": {
-    "ok": true,
-    "count": 7,
-    "seconds": 0.8
-   }
-  },
-  "maya_global": {
-   "global": {
-    "ok": true,
-    "count": 4,
-    "seconds": 1.0
+    "count": 34,
+    "seconds": 1.6
    }
   }
  },
- "plans_total": 362,
+ "plans_total": 732,
  "stale": []
 }

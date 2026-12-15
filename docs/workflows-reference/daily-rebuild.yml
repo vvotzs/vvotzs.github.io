@@ -30,6 +30,7 @@ on:
       - "scripts/**"
       - "assets/**"
       - "data/redirects.json"
+      - "data/esim/**"
       - ".pages.yml"
       - ".github/workflows/daily-rebuild.yml"
 
@@ -94,6 +95,16 @@ jobs:
       - name: 刷新手机面板的「关联条目」下拉选项（.pages.yml）
         run: python3 scripts/pages_cms_options.py
 
+      # 2026-12-15 P2：eSIM 比价专区接进每日班（顺序：build 之后才跑 pages，
+      # 否则根 sitemap.xml 会被 build_site 重写成没有 sitemap-esim 那一条）。
+      - name: 抓 eSIM 行情（Airalo 会 429，脚本自己退让重试）
+        continue-on-error: true
+        run: python3 scripts/esim_fetch.py
+
+      - name: 重渲 eSIM 比价页 + sitemap-esim.xml + llms.txt
+        continue-on-error: true
+        run: python3 scripts/esim_pages.py
+
       - name: Commit changes
         # 2026-12-05 审计两处修正：
         # 1) 只有「最后更新时间」变了（data/meta.json 的 last_updated、首页 hero / 页脚时间）不算内容变化，
@@ -106,6 +117,7 @@ jobs:
             python3 scripts/maintain_deals.py
             python3 scripts/build_site.py
             python3 scripts/pages_cms_options.py
+            python3 scripts/esim_pages.py
           }
           only_timestamp() {
             [ -z "$(git ls-files --others --exclude-standard)" ] || return 1

@@ -57,6 +57,10 @@ HEADERS = {
 }
 TIMEOUT = 40
 
+# 每个品牌两次请求之间至少隔多久。Airalo 对同一 IP 限得很紧（2026-12-15 实测：连着要一页就 429，
+# 等 45 秒再说就 200），所以它单独排 18 秒；其余品牌 3 秒就够。宁可慢，不要被封。
+BRAND_GAP = {"airalo": 18.0, "airalo_region": 18.0, "airalo_global": 18.0}
+
 # 验证门阈值（规格 §7）
 MAX_COUNT_DROP = 0.20      # 条数比上次少 >20% → 判抓坏
 MAX_PRICE_SWING = 0.30     # 同一 plan_id 的 USD 价变动 >±30% → 判解析错位
@@ -73,9 +77,17 @@ def log(msg: str) -> None:
 
 # ---------------------------------------------------------------- 抓页面
 
-def fetch_html(url: str) -> str:
+def fetch_html(url: str, retry_429: bool = False) -> str:
+    """取一个页面。retry_429=True 时遇到 429（限流）等 45 秒重试一次，再不行才失败。
+
+    Airalo 会按 IP 限流：一次跑十几页时偶尔回 429。等一分钟再来一次比换 IP、加并发都便宜。
+    """
     if requests is not None:
         resp = requests.get(url, headers=HEADERS, timeout=TIMEOUT, allow_redirects=True)
+        if resp.status_code == 429 and retry_429:
+            log(f"  ~ {url} 429，等 45 秒重试一次")
+            time.sleep(45)
+            resp = requests.get(url, headers=HEADERS, timeout=TIMEOUT, allow_redirects=True)
         if resp.status_code != 200:
             raise RuntimeError(f"HTTP {resp.status_code}")
         return resp.text
@@ -227,7 +239,7 @@ def _airalo_rows(target: dict, country: dict, fx: float, fx_date: str,
 def fetch_airalo(country: dict, fx: float, fx_date: str) -> list[dict]:
     slug = country["slug"]
     url = f"https://www.airalo.com/{slug}-esim"
-    html = fetch_html(url)
+    html = fetch_html(url, retry_429=True)
     payload = json.loads(json_blob(html, "__NUXT_DATA__"))
     resolve = _nuxt_resolve(payload, {})
     target = None
@@ -342,7 +354,82 @@ def fetch_maya_global(country: dict, fx: float, fx_date: str) -> list[dict]:
     return _convert(rows, fx, fx_date)
 
 
+# ---------------------------------------------------------------- 区域包（P2）
+
+def _airalo_region_target(html: str, payload_slug: str) -> dict:
+    payload = json.loads(json_blob(html, "__NUXT_DATA__"))
+    resolve = _nuxt_resolve(payload, {})
+    for i, node in enumerate(payload):
+        if isinstance(node, dict) and "packages" in node and "slug" in node:
+            cand = resolve(i)
+            if isinstance(cand, dict) and str(cand.get("slug") or "").lower() == payload_slug:
+                return cand
+    raise RuntimeError(f"payload 里没有 {payload_slug} 的区域包对象")
+
+
+def fetch_airalo_region(country: dict, fx: float, fx_date: str) -> list[dict]:
+    """Airalo 区域包（Eurolink / Asialink …）：数据在 __NUXT_DATA__ 里，与国内页同构。
+
+    区域包的 URL 与 payload 里的 slug 跟页面的 slug 不一样（asia-pacific 页对的是 asia 包），
+    所以这两个值写在 regions.json 的 airalo 字段里，不猜。
+    """
+    cfg = country.get("airalo") or {}
+    url, payload_slug = cfg.get("url"), cfg.get("payload_slug")
+    if not url or not payload_slug:
+        raise RuntimeError("regions.json 里这个区域没有配 airalo.url / payload_slug")
+    html = fetch_html(url, retry_429=True)
+    target = _airalo_region_target(html, str(payload_slug).lower())
+    slug_for_url = url.rstrip("/").rsplit("/", 1)[-1]
+    rows = _airalo_rows(target, country, fx, fx_date, slug_for_url=slug_for_url, coverage=cfg.get("coverage"))
+    if not rows:
+        raise RuntimeError("解析出 0 条套餐")
+    return _convert(rows, fx, fx_date)
+
+
+def fetch_yesim_region(country: dict, fx: float, fx_date: str) -> list[dict]:
+    """Yesim 区域包：/regions/{slug}-esim/，pageProps 里同样是 standardPlans + unlimitedPlans。"""
+    cfg = country.get("yesim") or {}
+    url = cfg.get("url")
+    if not url:
+        raise RuntimeError("regions.json 里这个区域没有配 yesim.url")
+    html = fetch_html(url)
+    nd = json.loads(json_blob(html, "__NEXT_DATA__"))
+    pp = nd.get("props", {}).get("pageProps", {}) or {}
+    cur = pp.get("currency") or {}
+    code = str(cur.get("code") or "").upper()
+    rate = cur.get("rate")
+    if code != "USD" or not rate:
+        raise RuntimeError(f"Yesim 区域包本次币种 {code or '未知'}（rate={rate}），不是 USD，跳过")
+    rows = _yesim_rows(pp, country, float(rate), coverage=cfg.get("coverage"))
+    if not rows:
+        raise RuntimeError("解析出 0 条套餐")
+    return _convert(rows, fx, fx_date)
+
+
 # ---------------------------------------------------------------- Yesim（Next.js pageProps）
+
+def _yesim_gb(amount: dict) -> float | None:
+    """Yesim 的 dataAmount：本国页一般是 GB，区域包会有 500 MB 这种小包。
+
+    2026-12-15 区域包实测：unit=MB 时 amount=500，直接当 GB 会算出 500 GB 的假便宜。
+    优先用厂商自己的 inGb，其次按 unit 换算。
+    """
+    if not isinstance(amount, dict):
+        return None
+    try:
+        in_gb = float(amount.get("inGb"))
+        if in_gb > 0:
+            return in_gb
+    except (TypeError, ValueError):
+        pass
+    try:
+        value = float(amount.get("amount"))
+    except (TypeError, ValueError):
+        return None
+    unit = str(amount.get("unit") or "GB").upper()
+    if unit == "MB":
+        return round(value / 1024.0, 3)
+    return value if unit == "GB" else None
 
 def _yesim_rows(pp: dict, country: dict, rate: float, coverage: str | None = None) -> list[dict]:
     """把 pageProps 的 standardPlans / unlimitedPlans 转成行；国内页与全球页共用一份。"""
@@ -365,8 +452,8 @@ def _yesim_rows(pp: dict, country: dict, rate: float, coverage: str | None = Non
             if not days:
                 continue
             unlimited = bool(p.get("unlimited"))
-            amount = (p.get("dataAmount") or {}).get("amount")
-            data_gb = None if unlimited else (float(amount) if amount else None)
+            amount = p.get("dataAmount") or {}
+            data_gb = None if unlimited else _yesim_gb(amount)
             if not unlimited and not data_gb:
                 continue
             desc = {
@@ -536,6 +623,8 @@ FETCHERS = {
     "airalo_global": fetch_airalo_global,
     "yesim_global": fetch_yesim_global,
     "maya_global": fetch_maya_global,
+    "airalo_region": fetch_airalo_region,
+    "yesim_region": fetch_yesim_region,
 }
 
 # 按页型分派：国内页只跑国家适配器，全球/区域页只跑全球适配器。
@@ -543,7 +632,7 @@ FETCHERS = {
 AUTO_BY_SCOPE = {
     "local": ("airalo", "yesim"),
     "global": ("airalo_global", "yesim_global", "maya_global"),
-    "regional": (),
+    "regional": ("airalo_region", "yesim_region"),
 }
 
 
@@ -608,13 +697,17 @@ def main() -> int:
     for country in selected:
         slug = country["slug"]
         scope = str(country.get("scope") or "local")
-        time.sleep(1.5)  # 每次取页面之间留一口气：8 国齐开时也不构成突发请求
         for bslug in AUTO_BY_SCOPE.get(scope, ()):
-            if known and bslug.replace("_global", "") not in known:
+            time.sleep(BRAND_GAP.get(bslug, 3.0))
+        for bslug in AUTO_BY_SCOPE.get(scope, ()):
+            # report 的键用品牌本名（airalo / yesim）：区域包与全球包都写 airalo，
+            # 否则下面合并旧行时 r["brand_slug"] 对不上 report 的 airalo_region，旧行会被重复保留。
+            bkey = bslug.replace("_global", "").replace("_region", "")
+            if known and bkey not in known:
                 continue
-            # EUR 报价的品牌必须拿到汇率，否则跳过（不拿 1.0 冒充）
-            if bslug in ("airalo",) and not fx:
-                report["brands"].setdefault(bslug, {})[slug] = {"ok": False, "error": "没有 ECB 汇率，EUR 报价无法换算"}
+            # EUR 报价的品牌（Airalo）必须拿到汇率，否则跳过（不拿 1.0 冒充）
+            if bslug.startswith("airalo") and not fx:
+                report["brands"].setdefault(bkey, {})[slug] = {"ok": False, "error": "没有 ECB 汇率，EUR 报价无法换算"}
                 continue
             started = time.time()
             try:
@@ -623,22 +716,22 @@ def main() -> int:
                 failed = True
                 msg = f"{type(exc).__name__}: {exc}"
                 log(f"  ! {bslug}/{slug} 抓取失败：{msg}")
-                report["brands"].setdefault(bslug, {})[slug] = {
+                report["brands"].setdefault(bkey, {})[slug] = {
                     "ok": False, "error": msg, "seconds": round(time.time() - started, 1),
                 }
                 continue
-            problems = validate_brand(bslug, slug, rows, previous)
+            problems = validate_brand(bkey, slug, rows, previous)
             if problems:
                 failed = True
                 log(f"  ! {bslug}/{slug} 没过验证门，本次不采信：" + "；".join(problems))
-                report["brands"].setdefault(bslug, {})[slug] = {
+                report["brands"].setdefault(bkey, {})[slug] = {
                     "ok": False, "error": "验证门：" + "；".join(problems), "count": len(rows),
                     "seconds": round(time.time() - started, 1),
                 }
                 continue
             fresh.extend(rows)
             log(f"  · {bslug}/{slug} {len(rows)} 条")
-            report["brands"].setdefault(bslug, {})[slug] = {
+            report["brands"].setdefault(bkey, {})[slug] = {
                 "ok": True, "count": len(rows), "seconds": round(time.time() - started, 1),
             }
 

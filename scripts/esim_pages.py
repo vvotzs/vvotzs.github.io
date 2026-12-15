@@ -476,8 +476,15 @@ def deal_cards(country: str, content: dict, today: date) -> tuple[str, int]:
         picked.append(deal)
 
     def specific(deal: dict) -> int:
+        """本国/本区专属条目排前面，全球兜底条目排后面。
+
+        哪些词算「本国专属」写在 content 的 deals_own_words 里（国名词在前）。
+        没写就沿用 P1 的日本默认值——这样 P1 已上线的日本页与全球页重渲后一个字节不变，
+        而新国家页各用自己的词（否则土耳其页会把日本情报排第一）。
+        """
         blob = " ".join(str(deal.get(k) or "") for k in ("title", "regions")).lower()
-        return 0 if any(w in blob for w in (country, "japan", "日本")) else 1
+        own = [str(w).lower() for w in (content.get("deals_own_words") or [country, "japan", "日本"]) if str(w).strip()]
+        return 0 if any(w in blob for w in own) else 1
 
     # 本国专属条目排前面，全球/区域条目兜底；同类里按入库时间倒序（两次稳定排序）
     picked.sort(key=lambda d: d.get("added_at") or d.get("added") or "", reverse=True)
@@ -535,7 +542,10 @@ def render_country(country: dict, model: dict, content: dict, today: date) -> st
     )
 
     # 结论句由数据现算（价格会漂，写死在文案里迟早变假）
-    five = next((r for r in model["fixed"] if abs(float(r["data_gb"]) - 5) < 1e-6 and int(r["validity_days"] or 0) >= 30), None)
+    # 5 GB / 30 天这一句取「最便宜的那张」：原来取的是列表里第一张，
+    # 会在同一页上跟「每个流量档最便宜」的表抳（日本页曾出现文案说 Yesim $9.68、表里 Nomad $9.00）。
+    five_pool = [r for r in model["fixed"] if abs(float(r["data_gb"]) - 5) < 1e-6 and int(r["validity_days"] or 0) >= 30]
+    five = min(five_pool, key=lambda r: r["price_usd"], default=None)
     verdict_bits = []
     if best:
         verdict_bits.append(
