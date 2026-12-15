@@ -45,7 +45,7 @@ body_en: |
 
   - **One shared allowance**: Skydive shares the included usage of your plan with ChatGPT and Codex. Spend it in one place and all three are spent; when it resets, all three come back.
   - **When the clock starts**: as soon as you type or Skydive begins listening. Listening in the background counts even when you say nothing.
-  - **Weekly hours by plan** (OpenAI working out a whole allowance spent on Skydive): Pro 100 five hours a week, Pro 200 ten, Pro 500 twenty-five at Default, Pro 500 2.7 at Fastest, Business Premium five.
+  - **Weekly hours by plan** (assuming the whole allowance goes to Skydive): Pro 100 five hours a week, Pro 200 ten, Pro 500 twenty-five at Default, Pro 500 2.7 at Fastest, Business Premium five.
   - **Default and Fastest**: everyone starts on Default; only Pro 500 can switch to Fastest, and Fastest burns the allowance faster.
     - **Notices before the end**: notices at 10%, 20%, 30% and 40% fade after 20 seconds without pausing the task; at 50% it pauses and asks whether to continue; notices at 60% to 90% follow once you continue (none of them is a charge). The real remaining figure is in Settings, then Usage.
 
