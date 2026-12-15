@@ -95,6 +95,7 @@ content:
         options:
           placeholder: 搜索或选择条目
           values:
+            - { value: "gemini-agent-free", label: "Gemini Agent 免费吗？哪国能用、大陆能用吗 · gemini-agent-free" }
             - { value: "workbuddy-250-credits-new-user", label: "[全球]腾讯WorkBuddy国际版新用户送250积分：首次登录到账、14天有效 · workbuddy-250-credits-new-user" }
             - { value: "smol-machines-100-free-credit", label: "[全球]smol machines新号送$100云额度：免绑卡、无卡限4台 · smol-machines-100-free-credit" }
             - { value: "brimstone-brawlers-free-keep", label: "[全球]Steam免费入库Brimstone Brawlers：12-19 1.0 转付费前领… · brimstone-brawlers-free-keep" }
