@@ -14,4 +14,7 @@ Disallow: /.notes/
 # 手机写作的 Markdown 原稿（content/guides/*.md）原样发布，渲染后的文章在 /guides/<slug>/，原稿不进索引
 Disallow: /content/
 
+# eSIM 比价专区（P1）自己的分片 sitemap：根 index 里也会列一条，这里再直接声明一次，
+# 免得某次只跑了 build_site 的重建把 index 那一条冲掉时，这份分片暂时没人抓。
 Sitemap: https://bricksub.com/sitemap.xml
+Sitemap: https://bricksub.com/sitemap-esim.xml
