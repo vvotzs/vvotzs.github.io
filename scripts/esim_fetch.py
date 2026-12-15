@@ -412,7 +412,8 @@ def _yesim_gb(amount: dict) -> float | None:
     """Yesim 的 dataAmount：本国页一般是 GB，区域包会有 500 MB 这种小包。
 
     2026-12-15 区域包实测：unit=MB 时 amount=500，直接当 GB 会算出 500 GB 的假便宜。
-    优先用厂商自己的 inGb，其次按 unit 换算。
+    优先用厂商自己的 inGb；其次按 unit 换算（MB 按十进制 ÷1000，厂商就是这么报的）；
+    unit 不认识的返回 None，宁可那一行不出现，也不拿一个猜的单位去算价（Hark 12-15 意见）。
     """
     if not isinstance(amount, dict):
         return None
@@ -426,10 +427,12 @@ def _yesim_gb(amount: dict) -> float | None:
         value = float(amount.get("amount"))
     except (TypeError, ValueError):
         return None
-    unit = str(amount.get("unit") or "GB").upper()
+    unit = str(amount.get("unit") or "").upper()
     if unit == "MB":
-        return round(value / 1024.0, 3)
-    return value if unit == "GB" else None
+        return round(value / 1000.0, 3)
+    if unit == "GB":
+        return value
+    return None
 
 def _yesim_rows(pp: dict, country: dict, rate: float, coverage: str | None = None) -> list[dict]:
     """把 pageProps 的 standardPlans / unlimitedPlans 转成行；国内页与全球页共用一份。"""
