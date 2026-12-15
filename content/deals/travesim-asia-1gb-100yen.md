@@ -39,8 +39,8 @@ annual_keep_cost_en: ''
 online_activation: cloud
 local_kyc: false
 euicc_compat: unknown
-euicc_note: 官网只写从手机设置里加 eSIM 或扫 QR 安装，没提 eSTK／9eSIM 这类第三方实体 eUICC 能不能写入，社区也未见测试。
-euicc_note_en: The official pages only describe adding the eSIM from the phone's settings or by scanning the QR code, and say nothing about third-party physical eUICC cards such as eSTK or 9eSIM; no community test was found either.
+euicc_note: 官网只写从手机设置里加 eSIM 或扫 QR 安装，没提 eSTK／9eSIM 这类第三方实体 eUICC 能不能写入。
+euicc_note_en: The official pages only describe adding the eSIM from the phone's settings or by scanning the QR code, and say nothing about third-party physical eUICC cards such as eSTK or 9eSIM.
 euicc_source: 无（未找到第三方评测）
 comm_note: 纯流量、无号码：套餐只含数据，不含通话分钟与短信；亚洲周游套餐覆盖中国内地、香港、澳门、台湾与日本，落地按当地合作网络；在日本的 7 天从安装或扫 QR 那天起算。
 comm_note_en: 'Data only, no number: the plan carries data alone, without call minutes or SMS; the Asia plan covers mainland China, Hong Kong, Macao, Taiwan and Japan, riding local partner networks on the ground, and the seven days start on the day the eSIM is installed or its QR code scanned.'
@@ -55,7 +55,7 @@ steps:
 - 付款完成后 10 分钟内到 My Page 取 eSIM 的 QR 码
 - 出发前一天或到了机场再装：扫 QR 把 eSIM 加进手机、打开数据漫游，在日本就能先确认连得上
 - 落地亚洲 18 国任意一国照常用；不够用就去 My Page 追加充值
-risk: 装卡或扫 QR 即算 7 天，在日本试网会耗流量、拿不到全额退款（推断）；信用卡按日元结算，境外卡未实测；1GB 用完即断需加购；交付后原则上不退，仅 2027-01-10 前买且流量为 0 可按活动退款。
+risk: 装卡或扫 QR 即算 7 天，在日本试网会耗流量、拿不到全额退款（推断）；信用卡按日元结算（VISA/JCB/MasterCard），境外卡官方没写；1GB 用完即断需加购；交付后原则上不退，仅 2027-01-10 前买且流量为 0 可按活动退款。
 source_url: https://prtimes.jp/main/html/rd/p/000000010.000185276.html
 source: PR TIMES 新闻稿（BerryMobile，2026-12-15 12:30 JST：活动期 2026-12-15 12:00–2027-01-10 23:59、亚洲周游 1GB・7日間 500 円→100 円、対象決済通貨 JPY のみ、18 国含日本、购买后 90 天内开始、同期全额退款活动、日本安装即开始计时）+ 官方特设页 travesim.com/jp/campaigns/20261215-20270110（返金对象与条件、QR 起算、LINE 12:30–20:30）+ 官方商品页 travesim.com/jp/rounds/asia（1GB/7日 500→100 円、18 国清单、其他档约 10% off）+ 特定商取引法表記 travesim.com/jp/commerce（信用卡 VISA/JCB/MasterCard 预付、无其他费用、10 分钟内交付、交付后不可取消）+ 官方 FAQ（任何国家可购买、首次购买需 SMS OTP、中台港不需实名、可开热点、用完即断）；2026-12-15 全部实读，结算页实测到购物车 Total ¥100（未注册未付款）
 last_verified: '2026-12-15'
@@ -72,7 +72,7 @@ steps_en:
 - Collect the eSIM QR code from My Page within 10 minutes of payment
 - 'Install it the day before you fly or at the airport: scan the QR, add the eSIM and switch on data roaming to confirm the connection while still in Japan'
 - Use it as is in any of the 18 Asian destinations, topping up from My Page if you run short
-risk_en: Installing the QR starts the 7-day clock, so testing in Japan uses data and, by inference, forfeits the full refund; payment is by credit card settled in yen and foreign cards are untested; data stops at 1GB unless you top up; no cancellation after delivery, except the campaign refund for purchases by 10 January 2027 with zero data use.
+risk_en: Installing the QR starts the 7-day clock, so testing in Japan uses data and, by inference, forfeits the full refund; payment is by credit card settled in yen and the official pages say nothing about foreign cards; data stops at 1GB unless you top up; no cancellation after delivery, except the campaign refund for purchases by 10 January 2027 with zero data use.
 body_en: |
   TRAVeSIM is the travel eSIM of BerryMobile, a Japanese-run communications company founded in Bangkok in 2008 that the release describes as having run telecom services in Thailand for more than 15 years, and TRAVeSIM itself covers over 140 countries and regions. Its year-end campaign cuts the Asia roaming plan of 1GB over 7 days from JPY 500 to JPY 100, four fifths off, for purchases from noon on 15 December 2026 to 23:59 on 10 January 2027 Japan time, and the same page takes about 10% off the larger Asia tiers instead.
 
