@@ -9,7 +9,10 @@ draft: false
 read_note: "alwaysdata 价目页、帮助中心与法律声明，2026-12-05 读取；未写明的标待核实。"
 title_en: "alwaysdata Free Plan for Life: 1 GB and 256 MB"
 description_en: "alwaysdata's Free plan is a €0 shared host with 1 GB SSD, 256 MB RAM and mail on your own domain, but no root, no commercial use and no always-on services."
+answer_en: "alwaysdata's Free plan is €0 a month for 1 GB of SSD, 256 MB of RAM, a quarter CPU and mail on your own domain, with no root access and no commercial use. It is one free account per person, no always-on background services, and a profile left unused is suspended and then deleted 30 days later. Quotas as published on alwaysdata's own pricing page, checked 5 December 2026."
 read_note_en: "alwaysdata's pricing page, help center and legal notice, read 5 Dec 2026; anything not stated is marked unverified."
+related_guides_en:
+  - google-workspace-turkey-domain
 body_en: |
   alwaysdata is a French managed-hosting provider whose pricing page lists a Free plan at 0 € a month, described as ad-free, for personal needs and available for life. It is shared hosting, not a VPS: you get a managed Linux account for sites, databases and domain email, with SSH but no root.
 

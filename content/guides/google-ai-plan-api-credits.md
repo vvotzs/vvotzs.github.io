@@ -9,6 +9,7 @@ draft: false
 read_note: "Google 开发者计划、AI Studio、Gemini API、Google One 与 Google Cloud 官方页面，2026-12-05 读取；未写明的标待核实。"
 title_en: "Google AI plan API credits: $10 to $100 a month"
 description_en: "Google AI Pro includes $10 of Gemini API credit a month, Ultra $40 or $100 — but you must create a developer profile and prepay $5 first."
+answer_en: "Google AI Pro carries $10 a month in Google Cloud credits, Ultra 5x $40 and Ultra 20x $100, each valid for 12 months, and AI Plus gets none. You have to claim it and create a developer profile first: months before that profile are not paid out, the Gemini API requires a $5 prepay, and the credit stops applying once that prepaid balance hits zero. Checked 5 December 2026."
 read_note_en: "Google's official Developer Program, AI Studio, Gemini API, Google One and Google Cloud pages, read 5 Dec 2026; anything not stated is marked unverified."
 body_en: |
   Most people sign up for Google AI Pro or Ultra for the Gemini app and the storage, and miss one line in the plan table: Google Developer Program premium benefits, a Google Cloud credit every month that can pay for metered usage such as the Gemini API. It doesn't land on its own: you create a developer profile and link a billing account to claim it.

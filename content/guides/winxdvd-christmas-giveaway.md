@@ -9,6 +9,7 @@ draft: false
 read_note: "WinXDVD 官方圣诞活动页，2026-12-05 读取；未写明的标待核实。"
 title_en: "WinXDVD Christmas 2026: 22 Free Apps Until Dec 28"
 description_en: "WinXDVD's 2026 Christmas calendar gives away 22 Windows apps in two rounds, ends 28 Dec 23:59 PST. Most licences exclude upgrades and reinstalls."
+answer_en: "WinXDVD's 2026 Christmas calendar gives away 22 Windows apps in two rounds — 1–14 December and 15–28 December — and ends 28 December 2026 at 11:59 p.m. PST. Round 1 carries WinX MediaTrans, Round 2 WinX DVD Copy Pro, plus ten partner apps per round, with no Mac versions listed. Most copies get no free upgrades or reinstalls, Glary, Driver Booster and a few others last only 6 to 12 months, and daily copies are capped. Checked 5 December 2026."
 read_note_en: "WinXDVD's official Christmas page, read 5 Dec 2026; anything not stated is marked unverified."
 body_en: |
   WinXDVD is Digiarty's brand for DVD and video tools, and it runs a Christmas giveaway every December. The 2026 edition, with 13 partner brands, offers 20 partner apps plus 2 of its own, valued at $1,029 in total by WinXDVD, and everything ends on 28 Dec 2026 at 11:59 p.m. PST. Most giveaway copies come without free upgrades and some last only 6 or 12 months.

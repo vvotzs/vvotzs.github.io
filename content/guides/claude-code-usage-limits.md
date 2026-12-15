@@ -9,6 +9,7 @@ draft: false
 read_note: "Claude 帮助中心、claude.com 定价页与 Claude Code 官方文档，2026-12-07 读取；未写明的标待核实。"
 title_en: "Claude Code Usage Limits: 5-Hour and Weekly"
 description_en: "Claude Code shares one allowance with Claude chat; Pro and Max have 5-hour and weekly limits. The 5-hour window starts at your first message."
+answer_en: "Claude Code uses the same allowance as Claude on the web, desktop and mobile, under two limits: a 5-hour window that starts with your first message and resets in full five hours later, and a weekly limit that resets at a fixed day and time assigned to your account. Verified Ultra accounts have no 5-hour limit, and Settings > Usage on claude.ai (or /usage in Claude Code) shows where you stand and when the next reset is. Checked 7 December 2026."
 read_note_en: "Claude Help Center, the claude.com pricing page and the Claude Code docs, read 7 Dec 2026; anything not stated there is marked unverified."
 body_en: |
   Hitting a usage limit halfway through a Claude Code task is the most common interruption for subscribers. Three facts help: Claude Code and Claude chat draw on the same allowance; Pro and Max have both a 5-hour and a weekly limit; and the weekly limit resets at a fixed time assigned to your account, not on a rolling basis from when you started. The details below come from Anthropic's own pages.

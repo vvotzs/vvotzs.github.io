@@ -10,7 +10,11 @@ draft: false
 read_note: "官方页面与本站核验记录；同品牌只列最值得领的一档。"
 title_en: "Free AI API Credits 2026: 9 Providers Compared"
 description_en: "Nine model and search APIs with free tiers: Nebius 90 days, Gladia a year, Exa $10 a month, plus two that need a card or Chinese ID and can bill you after."
+answer_en: "Nine model and search APIs have free tiers, and the strings matter as much as the dollars: Nebius, E2B, Gladia, OpenRouter and Exa need only an email or a GitHub login, so with no card there is nothing to charge. Nebius runs 90 days, Gladia a year, E2B is one-off, Isaacus 2 months and iFlytek 31 days, while Exa resets monthly and OpenRouter daily; Isaacus wants a payment method first and iFlytek a mainland number with real-name checks. Checked 2 December 2026."
 read_note_en: "Official pages and our own checks; where a brand has several tiers, only the most useful one is listed."
+related_guides_en:
+  - chatgpt-subscription-api-credits
+  - wajo-og-fo-invite
 body_en: |
   AI platforms keep handing out credits, but most are one-off, card-gated or gone within weeks. This page keeps only the nine evergreen API allowances still live at our latest check (date above), with the strings attached spelled out.
 

@@ -10,6 +10,7 @@ draft: false
 read_note: "DeepSeek 官方定价页与 Context Caching 文档，2026-12-08 读取；价格按官方美元价，算账为示例估算。"
 title_en: "DeepSeek API Caching: Prefix Layout and Peak Math"
 description_en: "DeepSeek's disk cache is on by default, and cached input on deepseek-flash costs 2% of the uncached price. How to order the prompt, read the hit and miss fields, and time jobs off-peak."
+answer_en: "DeepSeek's disk cache is on by default with no sign-up and no storage fee, and a request only hits it when it fully matches a stored prefix unit, so fixed instructions go first and variables last. Cached input on deepseek-flash costs 2% of the uncached price; confirm with prompt_cache_hit_tokens and prompt_cache_miss_tokens in the response's usage field, and run batch jobs off-peak, where every rate halves. Checked 8 December 2026."
 read_note_en: "DeepSeek's official pricing page and Context Caching docs, read 8 Dec 2026; prices are the official USD rates and the cost example is an estimate."
 body_en: |
   DeepSeek's API turns on disk-based context caching for every user by default, with no code change or extra parameter. When the start of a request matches an earlier request and that part is already in the cache, it is billed as a cache hit: on deepseek-flash a hit costs 2% of the miss price. If your bill hasn't dropped, the usual reasons are changing content at the front of the prompt, or ignoring peak hours. Each point below follows DeepSeek's official docs.

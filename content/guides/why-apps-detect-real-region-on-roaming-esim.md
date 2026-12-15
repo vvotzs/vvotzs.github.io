@@ -13,6 +13,7 @@ related_guides:
   - esim-activation-code-qr-code
 title_en: "eSIM Privacy: Why Apps Block Sign-ups & Detect Region"
 description_en: "A new eSIM changes one signal. Your phone still reports SIM country, time zone, language, Wi-Fi and card country, which is why some sign-ups get flagged."
+answer_en: "A travel eSIM changes the exit IP and nothing else: the phone still reports the card's MCC on Android, the SIM country, language, time zone, location, Wi-Fi scans and the app store and card country, which is why some sign-ups get flagged. The two hardest to hide are the MCC inside the card and the exit IP that roaming hands back to the home operator's country. What helps is knowing what is visible and switching off permissions you never needed to give; checked 8 December 2026."
 read_note_en: "ITU-T E.212, 3GPP TS 23.003, Android and Apple developer docs (including the iOS 16.4 release notes), GSMA IR.88, a USENIX Security 2025 paper, Taiwan's CFCT survey of October 2026, TikTok's Help Center and privacy policy, read 8 Dec 2026; anything not stated there is marked unverified."
 body_en: |
   You paid more than local data would cost, installed a travel eSIM, and then Oracle Cloud Free Tier replied that it could not verify you. That is not just bad luck. The eSIM changed one signal, the exit IP, while the phone kept reporting a dozen others: the country code inside the SIM, the system language, the time zone, nearby Wi-Fi, the country where the card's home network sits. This page goes through what a phone hands over, and what you can actually control.

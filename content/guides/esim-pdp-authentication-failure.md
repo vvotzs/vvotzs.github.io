@@ -9,7 +9,10 @@ draft: false
 read_note: "3GPP TS 24.008、Android 开发者文档与 Apple、Google、三星官方帮助页，2026-12-07 读取；未写明的标待核实。"
 title_en: "eSIM PDP Authentication Failure: Six Things to Check"
 description_en: "Travel eSIM with signal but no data and a PDP authentication failure? Check the data line, roaming, APN and plan status before deleting anything."
+answer_en: "PDP authentication failure means the phone is on the network but the carrier refused the data session, so neither the QR code nor the installation is usually the problem. Check that mobile data is pointed at the travel eSIM, that data roaming is on for that line and that the APN matches the seller's exactly, then whether the plan is active, out of data or expired; if it still fails, restart, reset network settings and contact the seller. Checked 7 December 2026."
 read_note_en: "3GPP TS 24.008, the Android developer docs and Apple, Google and Samsung help pages, read 7 Dec 2026; anything not stated there is marked unverified."
+related_guides_en:
+  - fix-esim-activation-errors-3-8-timeout
 body_en: |
   "PDP authentication failure" usually shows up on a freshly installed travel eSIM: there are signal bars, but nothing loads. PDP stands for Packet Data Protocol context, the data connection a phone sets up with the carrier's network when mobile data is turned on. The error means the phone reached the network, but the network did not accept the data session. Work through the checks below from easiest to hardest.
 

@@ -10,6 +10,7 @@ draft: false
 read_note: "Google Workspace 帮助中心两篇域名页（2026-12-02 更新）与 Squarespace 帮助页；价格来自实购账单与社区报价，2026-12-04 复核选域名页；标「常见反馈」的未经官方确认。"
 title_en: "Google Workspace Türkiye: .com for ₺75 a Year"
 description_en: "A .com bought through Google Workspace in Türkiye costs ₺75 a year (about 10 yuan), registered by Squarespace. Cancel only Workspace, keep the domain."
+answer_en: "A .com bought through Google Workspace in Türkiye bills ₺75.00 a year — about 10 yuan — and is registered by Squarespace, with a .app showing ₺85.00 on 4 December 2026. Cancel Workspace but keep the domain subscription, because the trial turns into a monthly charge, and answer the ICANN contact check within 15 days or the domain is suspended. You need genuine registration details and a Visa or Mastercard that pays in lira."
 read_note_en: "Two Google Workspace Help pages on domains (updated 2 Dec 2026) and a Squarespace Help article; prices from a real invoice and community reports, with the domain-search step rechecked on 4 Dec 2026; items marked as common reports aren't confirmed by Google."
 body_en: |
   Google Workspace sign-up offers to register a new domain for you: Squarespace is the registrar, Google bills it, and the price follows the country you pick. With Türkiye selected it is priced in lira, and a .com often comes to ₺75 a year — cheaper than most registrars' first-year price. It is not a free domain but a yearly subscription.

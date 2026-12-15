@@ -59,6 +59,11 @@ deals:
 draft: false
 title_en: "Bank and Card Sign-Up Bonuses: December 2026"
 description_en: "Bank and credit card bonuses in the US, Canada, Australia and the UK for December 2026, re-checked against official pages and ranked by return and deadline."
+answer_en: "For December 2026 the best return is on entry-level checking: Wells Fargo pays $500 on $1,000 of direct deposit, Chase, Citizens and Regions $400 on $1,000, and Netspend $200 on $400. In the UK the switch bonuses lead (Nationwide £175, Santander £240, NatWest and RBS around £200), and every one of these needs you to be a genuinely new customer. A batch ends between 7 and 11 December, with Santander and HSBC Premier on 9 and 10 December, and each figure was re-read from the bank's own page on 5 December 2026."
+related_guides_en:
+  - uk-cifas-guide
+  - wise-account-deactivated
+  - lloyds-online-banking-blocked
 body_en: |
   This roundup lists the overseas bank account and credit card sign-up bonuses on this site that are still live, grouped by region. Every entry was re-checked against its official page on December 5, 2026 for the bonus, the threshold, the time limit and the deadline; offers whose official page failed to load or had been pulled are left out. Cash bonuses are ranked by bonus divided by threshold, points and miles are listed on their own without converting them to dollars, and card annual fees are listed separately.
 

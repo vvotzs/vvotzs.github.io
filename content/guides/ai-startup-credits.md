@@ -9,6 +9,7 @@ draft: false
 read_note: "各家官方初创计划页，2026-12-05 读取；未写明的标待核实。"
 title_en: "AI Startup Credits: Which Programs Need VC Funding"
 description_en: "Startup credits split into two routes: Google's $2,000, AWS up to $5,000 and Microsoft from $5,000 without funding, versus programs that require a VC."
+answer_en: "Two routes decide everything: Google for Startups Start ($2,000), AWS Activate Founders (up to $5,000) and Microsoft for Startups ($5,000 after verification) take companies with no funding, while API credits from OpenAI and Anthropic, Google's Scale tiers and AWS Activate Portfolio need a partner VC or accelerator. Anthropic's direct cohort is full and closed for now, and credits often cannot reach the model you want — Google's exclude third-party models and Anthropic's do not work on AWS, Google Cloud or Azure. Programmes and amounts checked 5 December 2026."
 read_note_en: "Each provider's official startup program pages, read 5 Dec 2026; anything not stated is marked unverified."
 body_en: |
   Most free credits for AI startups come by one of two routes: programs you apply to yourself with a company email and website, and programs that only reach companies backed by a partner VC or accelerator. For AWS, Google and Microsoft it only covers whether cloud credits reach AI models; sign-up and free tiers are in our cloud comparison guide.

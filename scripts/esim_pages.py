@@ -502,7 +502,8 @@ def page_url(country_slug: str) -> str:
     return C.SITE_URL + f"en/esim/{country_slug}/"
 
 
-def render_country(country: dict, model: dict, content: dict, today: date) -> str:
+def render_country(country: dict, model: dict, content: dict, today: date,
+                   peers: list[dict] | None = None) -> str:
     B.set_lang("en")
     slug = country["slug"]
     meta = model["brand_meta"]
@@ -678,6 +679,80 @@ def render_country(country: dict, model: dict, content: dict, today: date) -> st
         else f"All rows were read from the providers' own pages on {checked_human}. "
     )
 
+    # 同族内链（2026-12-16 SEO 结构三条之三）：国家页 ↔ 自己的天数页 ↔ 全球页。
+    # 改之前国家页到自己的天数页是 0 条（天数页单向指回国家页）。只加链接：用天数页
+    # 「Other trip lengths」那套 dp-sec + cat-list，不新增样式、不挪现有块。
+    multi = [c for c in (peers or []) if str(c.get("scope")) in ("global", "regional")]
+    local = [c for c in (peers or []) if str(c.get("scope")) not in ("global", "regional")]
+    is_multi = any(c is country for c in multi)
+    slug_e = E(country["slug"])
+    name_e = E(country["name"])
+    hub_note = '<p class="cmp-note"><a href="/en/esim/">All eSIM price pages, by country and region ›</a></p>'
+    peer_links = ""
+    if not is_multi:
+        # 单国页 → 自己的天数页（国家×天数页目前只有日本开通，其余国家不出这一段）
+        trip_items = "".join(
+            f'<li><a href="/en/esim/{slug_e}/{int(d)}-days/">{int(d)} days in {name_e}</a></li>'
+            for d in (country.get("durations") or [])
+        )
+        if trip_items:
+            peer_links += (
+                '<section class="dp-sec">'
+                '<h2>By trip length</h2>'
+                '<p>The same prices, cut to the length of the stay: each page works out how much data '
+                'that many days needs and which plan covers it without paying for gigabytes you will not use.</p>'
+                f'<ul class="cat-list">{trip_items}</ul>'
+                '</section>'
+            )
+        globals_ = [c for c in multi if str(c.get("scope")) == "global"]
+        if globals_:
+            g_items = "".join(
+                f'<li><a href="/en/esim/{E(c["slug"])}/">{E(c["name"])} plans</a></li>' for c in globals_
+            )
+            peer_links += (
+                '<section class="dp-sec">'
+                '<h2>Crossing borders on the same trip?</h2>'
+                f'<p>A plan bought for {name_e} stops working at the border, and you pay again at every stop. '
+                'These pages price one eSIM for a whole route, read on the same day as this one.</p>'
+                f'<ul class="cat-list">{g_items}</ul>'
+                f'{hub_note}'
+                '</section>'
+            )
+    elif str(country.get("scope")) == "global":
+        # 全球页 → 各单国页 + 区域包，双向闭环（单国页只链全球页，链区域包会跑题）
+        c_items = "".join(
+            f'<li><a href="/en/esim/{E(c["slug"])}/">{E(c["name"])} eSIM prices</a></li>' for c in local
+        )
+        r_items = "".join(
+            f'<li><a href="/en/esim/{E(c["slug"])}/">{E(c["name"])} plans</a></li>'
+            for c in multi if str(c.get("scope")) == "regional"
+        )
+        peer_links += (
+            '<section class="dp-sec">'
+            '<h2>Country plans, if the trip stays in one place</h2>'
+            '<p>A global pack is only worth it when the route crosses borders: per gigabyte it costs more '
+            'than a country plan, and a country page usually has a cheaper fit for one destination.</p>'
+            f'<ul class="cat-list">{c_items}</ul>'
+            + (f'<p class="cmp-note">Packs for one region:</p><ul class="cat-list">{r_items}</ul>' if r_items else '')
+            + f'{hub_note}'
+            '</section>'
+        )
+    else:
+        # 区域包页 → 全球页 + 索引（没有可靠的「这个国家属哪个区」映射，就不乱挂单国页）
+        globals_ = [c for c in multi if str(c.get("scope")) == "global"]
+        g_items = "".join(
+            f'<li><a href="/en/esim/{E(c["slug"])}/">{E(c["name"])} plans</a></li>' for c in globals_
+        )
+        peer_links += (
+            '<section class="dp-sec">'
+            '<h2>Longer than one region?</h2>'
+            '<p>A regional pack stops at its own border. If the route crosses continents as well, the global '
+            'pages price one eSIM for the whole way.</p>'
+            f'<ul class="cat-list">{g_items}</ul>'
+            f'{hub_note}'
+            '</section>'
+        )
+
     return f"""<!DOCTYPE html>
 <html lang="en" data-lang="en" data-today="{today.isoformat()}" data-consent-required="{B.CONSENT_REQUIRED}">
 <head>
@@ -799,6 +874,8 @@ def render_country(country: dict, model: dict, content: dict, today: date) -> st
 <p class="cmp-note">{E(country.get("networks_note") or "")} {E(country.get("esim_devices_note") or "")}</p>
 <p class="cmp-note">Spotted a price that no longer matches the provider's page? Tell us and we will re-read it.</p>
 </section>
+
+{peer_links}
 
 <section class="cat-faq">
 <h2>Questions people ask about {E(country["name"])} eSIMs</h2>
@@ -1476,6 +1553,9 @@ def main() -> int:
     wanted = [c for c in countries if isinstance(c, dict) and c.get("slug")]
     if args.country:
         wanted = [c for c in wanted if c["slug"] in args.country]
+    # 同族内链的目标只挂真的会出页的：enabled=false 或没有人工内容文件的会 404，不能链。
+    linkable = [c for c in wanted
+                if c.get("enabled") is not False and (CONTENT_DIR / f"{c['slug']}.json").exists()]
 
     models: dict[str, dict] = {}
     problems: list[str] = []
@@ -1503,7 +1583,8 @@ def main() -> int:
             if page_path.exists() and not args.check_only:
                 page_path.unlink()
             continue
-        html = B.compact_html(B.ensure_sprite(render_country(country, model, content, today)))
+        html = B.compact_html(B.ensure_sprite(render_country(country, model, content, today,
+                                                           peers=linkable)))
         problems += check_html(page_path, html)
         models[slug] = model
         pages.append((page_url(slug), model["checked"]))

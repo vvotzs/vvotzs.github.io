@@ -9,6 +9,7 @@ draft: false
 read_note: "Gemini 帮助与隐私中心、Google 官方博客、Pixel 帮助与 Apple 支持页面，2026-12-07 读取；未写明的标待核实。"
 title_en: "Reset Gemini: App Data and Cloud History"
 description_en: "Clearing app data only touches the phone; chats live in your account. Delete all history, switch History off, then clear saved info, links and connected apps."
+answer_en: "Clearing app data only touches the phone: on Android, Clear storage permanently deletes the app's data, on iPhone choose Delete App because Offload App keeps documents and data, and neither touches your cloud chats. In Gemini History, Delete > All time removes them and turning History off stops saving, though new chats are still kept with your account for around two months. Instructions (Saved info in some regions), public links and connected apps each have to be cleared in their own settings. Checked 7 December 2026."
 read_note_en: "Gemini Help and Privacy Hub, Google's official blog, Pixel Help and Apple Support, read 7 Dec 2026; anything not stated there is marked unverified."
 body_en: |
   To give Gemini a fresh start, most people clear the app's cache or reinstall it, but that only touches the phone. Your chats live in your Google Account, and the instructions you gave Gemini, the public links you shared and the apps you connected are each stored separately. This page goes through the phone, the cloud history and those three other places in order, and says what Google still keeps afterwards.

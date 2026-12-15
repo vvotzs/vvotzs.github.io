@@ -16,6 +16,7 @@ related_guides:
 read_note: "Lloyds 官方 Call us、Device security、CRS FAQ、Proof of identity、Service status 与 Halifax 品牌变更页，FOS 公开裁决，POCA 2002 与 SI 2025/688 原文，2026-12-09 逐页读取；官方没写明的标待核实。"
 title_en: "Lloyds Online Banking Blocked or Locked Out?"
 description_en: "A blocked Lloyds login is usually one of four: an unsafe device, a locked login, an AML review or a failed Halifax move, each with its own number and hours."
+answer_en: "Four things block a Lloyds login and each has its own route: the app calling your device unsafe (only that phone is blocked, so turn off OEM unlocking and developer options), too many wrong details (it has to be reset, waiting will not unlock it), an AML review with no timeframe, and a failed Halifax move. For a review, gather documents and call 0345 300 0000 between 8am and 6pm; for the Halifax move, log in to Halifax online banking or register for Lloyds. Checked 9 December 2026."
 read_note_en: "Lloyds' Call us, Device security, CRS FAQ, Proof of identity, Service status and Halifax brand-change pages, published FOS decisions, POCA 2002 and SI 2025/688, all read on 9 December 2026; anything the bank does not state is marked unverified."
 body_en: |
   A blocked Lloyds login is rarely one problem. Read the four cases, pick yours, and skip the rest.

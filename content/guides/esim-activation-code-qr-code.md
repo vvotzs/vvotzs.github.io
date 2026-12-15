@@ -9,6 +9,7 @@ draft: false
 read_note: "激活码格式按 GSMA SGP.22 v2.6.1 第 4.1 节核对，手动输入与扫码路径按 Apple、三星官方帮助页，2026-12-08 读取；工具本身在浏览器本地运行，不上传任何激活码。"
 title_en: "eSIM QR Code Generator: SM-DP+ Address or LPA to QR"
 description_en: "Your seller sent an activation code but no QR code. Paste the LPA string and get a scannable eSIM QR code in your browser: one or 30 at once, caption optional, PNG download."
+answer_en: "Paste the line of text the seller sent and this page picks the activation code out of it and turns it into a scannable eSIM QR code in your browser: one code or 30 at once, caption and valid-until optional, PNG download. Nothing is uploaded and there is no sign-up, because the site is static and the conversion runs on your phone with no network needed. Free and account-free; checked 8 December 2026."
 read_note_en: "Activation-code format checked against GSMA SGP.22 v2.6.1 section 4.1 and the manual-entry steps against Apple and Samsung support pages, read 8 December 2026. The tool itself runs in the browser and never uploads a code."
 deals:
   - redbull-mobile-free-esim

@@ -9,6 +9,7 @@ draft: false
 read_note: "Sendwave 英区 Promo Code 与 Referral Code 条款，2026-12-05 读取；£10、£0.99 与到账数来自首汇截图，官方未公示固定金额；标「常见反馈」的未经官方确认。"
 title_en: "Sendwave UK: Send £10 to Maya, £20 Arrives"
 description_en: "New Sendwave UK users who enter a code first send £10 and about £20 lands in Maya — £10 added as promo credit on a £0.99 fee. UK phone and card needed."
+answer_en: "A new Sendwave UK user who enters a code and sends £10 gets about £20 into a Philippine Maya wallet: £10 arrives as promo credit on a £0.99 fee, so £10.99 leaves your card. You have to be a new user with the code entered before the first transfer, and common reports add a UK number, a UK card and a passport. Tested 5 December 2026."
 read_note_en: "Sendwave UK's Promo Code and Referral Code terms, read 5 Dec 2026; the £10, the £0.99 fee and the amount received come from a first-transfer screenshot, as Sendwave publishes no fixed amount; items marked as common reports aren't confirmed by Sendwave."
 body_en: |
   Sendwave is an FCA-regulated remittance app (WorldRemit Ltd). Enter an invite code before your first transfer and, per its terms, the promotional credit is added to the amount sent. Our own test from the UK to a Philippine Maya wallet: £10 sent plus a £10 credit, a £0.99 fee, and 1,652 pesos received — about £20. No Maya yet? Start with our Maya guide.

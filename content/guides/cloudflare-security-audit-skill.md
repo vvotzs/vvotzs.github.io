@@ -10,7 +10,10 @@ deal: cloudflare-security-audit-skill
 read_note: "官方博客发布页、GitHub 仓库 README 与 skills/security-audit/ 下的 UNIT-REVIEW.md、SKILL.md 于 2026-12-11 实读（HEAD b76cf16）；84,258 星为同日 GitHub API 读数；成本取自博客估算与 README 实测表，模型价格变动后实际花费会不同。"
 title_en: "Cloudflare security-audit-skill (Dec 2026 Overhaul): Costs, PR Review & Caveats"
 description_en: "Cloudflare's security-audit-skill runs no code by default, costs $15-$100 in model spend per audit and returns leads, not proof. How to set up and read it."
+answer_en: "Cloudflare's security-audit-skill turns your coding agent into a repository auditor that runs none of your code by default and costs an estimated $15–$100 in model spend per full audit, with measured samples of $17–$51 and about a fifth of that for an incremental run. Treat the report as leads, not proof: one run found roughly half of what repeated runs find in total, so important code gets two runs. Checked 11 December 2026."
 read_note_en: "The blog post, the repository README and skills/security-audit/UNIT-REVIEW.md and SKILL.md were read on 11 December 2026 at HEAD b76cf16; 84,258 stars is the GitHub API reading of the same day; costs come from the blog's estimate and the README's measured table and shift with model prices."
+related_guides_en:
+  - github-student-pack-rejected
 body_en: |
   Cloudflare open-sourced security-audit-skill in June 2026 and it now carries 84,000-odd stars; on 9 December 2026 it shipped a rewrite ([Cloudflare blog](https://blog.cloudflare.com/new-security-audit-skill/) / [GitHub repository](https://github.com/cloudflare/security-audit-skill)) that makes the default path a layered review which runs no code, with the six-phase mode kept as a deep option. It audits your own application repository, not a third-party skill you downloaded; checking whether a skill is malicious is the job of tools such as [SkillSpector](https://github.com/NVIDIA/SkillSpector).
 

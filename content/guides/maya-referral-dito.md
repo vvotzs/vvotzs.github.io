@@ -9,7 +9,10 @@ draft: false
 read_note: "Maya 官方推荐页 maya.ph/refer（活动期 2026-11-01 至 12-31）与帮助中心，2026-12-05 读取；截图为 2026 年 6 月那一期的新户券。"
 title_en: "Maya ₱50 Referral With a DITO +63 Number"
 description_en: "Open Maya with a DITO +63 number, enter the invite code, upgrade and top up ₱100 to get a ₱50 voucher within 60 days; then send it back to DITO."
+answer_en: "A new Maya user who enters an invite code, upgrades with a passport and makes a qualifying first transaction — such as ₱100 of load for their own number — gets one ₱50 voucher after spending ₱100. A DITO +63 number can register Maya, DITO load in the Maya shop counts as the qualifying transaction, and the voucher expires if unclaimed 60 days after it arrives. Checked 5 December 2026."
 read_note_en: "Maya's official referral page, maya.ph/refer (promo runs 1 Nov to 31 Dec 2026), and Help Center, read 5 Dec 2026; the screenshot is a new-user voucher from the June 2026 round."
+related_guides_en:
+  - sendwave-uk-maya-first-transfer
 body_en: |
   Maya is a Philippine e-wallet: sign-up needs a Philippine number that receives SMS, and foreigners upgrade with a passport. A DITO eSIM gives you that +63 number, and a new Maya user who enters an invite code, upgrades and makes a first transaction gets a ₱50 voucher. That first transaction can be load for your own DITO number, and the ₱50 can top up DITO again later.
 

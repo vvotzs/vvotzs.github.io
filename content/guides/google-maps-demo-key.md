@@ -13,6 +13,7 @@ related_guides:
 read_note: "Google Maps Demo Key 官方页（2026-12-08 更新）、Maps Demo 项目条款、禁售地区页与 Google AI Studio 文档，2026-12-11 逐页实读；两份官方文档对 API 覆盖范围说法不一致的地方写进「提醒与待核实」。"
 title_en: "Google Maps Demo Key: free 100 calls/day, no card"
 description_en: "A personal Gmail gets a Google Maps Demo Key with no card or billing: Maps JS, Places, Routes and Weather at 100 free calls a day each, paused not charged."
+answer_en: "A personal Gmail gets a Google Maps Demo Key with no card and no Cloud billing account: 100 requests a day to each supported API, counted per API and reset the next day, and running out only pauses calls instead of billing you. It covers Maps JS, Places (New), Geocoding v4, Compute Routes and Weather, and is for testing and prototyping only, never production. Checked 11 December 2026."
 read_note_en: "Google's Maps Demo Key page (updated 8 December 2026), the Maps Demo Project terms, the prohibited-territories page and the Google AI Studio docs, all read on 11 December 2026; where two official pages disagree on API coverage, the guide says so under Caveats."
 body_en: |
   The Maps Demo Key is Google's free way into Google Maps Platform for prototyping: no card, no Cloud billing account, just a personal Gmail. This guide goes in the order that matters — eligibility and claiming, which APIs you can call, how the quota works, how AI Studio injects a key for you, and what to change before going live.

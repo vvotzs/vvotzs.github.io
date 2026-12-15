@@ -9,6 +9,9 @@ draft: false
 deal: travelgoogoo-visa-free-esim-apac
 title_en: "Travelgoogoo Visa eSIM: Check 1GB on WhatsApp"
 description_en: "No USSD code for a Travelgoogoo Visa eSIM balance: send Usage on WhatsApp. What each card tier gets, why Debit and Business cards fail, and what 1GB covers."
+answer_en: "There is no USSD code for a Travelgoogoo Visa eSIM balance: send Usage in the WhatsApp chat and it returns the used and remaining high-speed data plus the expiry date. If nothing comes back, the number given at checkout is usually not the one on WhatsApp; the allowance is 2GB global plus 2GB APAC on Infinite, 1GB plus 1GB on Signature and 1GB global on Platinum, all valid for 365 days. Checked 7 December 2026."
+related_guides_en:
+  - povnomad-advent-calendar
 body_en: |
   Redeemed the free Travelgoogoo eSIM with an Asia-Pacific Visa card and now cannot find your data balance? There is no USSD code; the channel that reliably works is WhatsApp: once the eSIM is active, send the word Usage to the Travelgoogoo chat. This guide covers the check, what to do when the message never arrives, what each card tier gets, and what 1GB is actually good for.
 

@@ -9,6 +9,7 @@ draft: false
 read_note: "TopCashback 英区与美区官方帮助页及美区条款，2026-12-07 读取；各商家时限以其返现页条款为准。"
 title_en: "TopCashback Missing Cashback: UK and US Claims"
 description_en: "If cashback never appears, wait seven days, then file a Missing Cashback Claim. Most merchants allow about 100 days; UK claims take 1–3 months, US ones 2–3."
+answer_en: "Both sites say a transaction can take up to 7 days to appear, so wait that long before filing a Missing Cashback Claim. Most retailers allow claims for about 100 days from purchase, and the resolution is slow by design: the UK site says usually 1 to 3 months, the US site 2 to 3 months. Checked 7 December 2026."
 read_note_en: "TopCashback's official UK and US help pages and US terms, read 7 Dec 2026; each retailer's limits are in its offer terms."
 body_en: |
   You bought through TopCashback and days later your earnings page is still empty. It's common on cashback sites: the retailer or its affiliate network hasn't reported the order. The UK site (topcashback.co.uk) and the US site (topcashback.com) are separate, but the approach is the same: wait 7 days, then submit a claim from your account so the retailer can check the order. A short side-by-side list shows how the two sites differ, then each gets its own section.

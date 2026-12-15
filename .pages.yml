@@ -916,6 +916,18 @@ content:
         type: rich-text
         options:
           media: true
+      - name: answer_en
+        label: "EN · Short answer (2–3 sentences under the byline: price, countries, who is eligible, when it changes; leave empty for none)"
+        type: text
+      - name: related_guides_en
+        label: "EN · Related guides, English page only (multi-select; the Chinese page stays as it is; the 5-item limit in Related counts both languages)"
+        type: reference
+        options:
+          collection: guides
+          multiple: true
+          value: "{fields.url}"
+          label: "{fields.title} · {fields.url}"
+          search: title,url
 
   - name: deals
     label: 条目

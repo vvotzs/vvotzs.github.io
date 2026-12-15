@@ -9,6 +9,7 @@ draft: false
 read_note: "Apple、Google、三星、华为官方页与七份运营商/商家机型清单，2026-12-07 读取；只在单份清单出现、官方页核不到的机型统一列在「提醒与待核实」。"
 title_en: "eSIM Compatible Phones 2026: Full List by Brand"
 description_en: "iPhone XR, Galaxy S20 and Pixel 4 onwards support eSIM, but mainland, Hong Kong, US and Japan variants differ. Check *#06# for an EID, then the brand list."
+answer_en: "eSIM hardware starts at the iPhone XR and XS (2018), Galaxy S20, Pixel 4 and the 2018 11-inch iPad Pro, but a list only proves the model has an eUICC somewhere: a carrier lock, a regional firmware build or a Wi-Fi-only tablet can remove the Add eSIM option. eSIM-only models include iPhone Air and iPhone Duo, iPhone 17 and 18 Pro models bought in the US, US Virgin Islands, Canada, Mexico, Japan, Guam or six Gulf states, and in mainland China carrier eSIM needs a store visit with ID for a short list of models. Check *#06# for an EID, then match your exact variant; the list was checked on 7 December 2026."
 read_note_en: "Apple, Google, Samsung and Huawei pages plus seven carrier and reseller device lists, read 7 Dec 2026; models seen in only one list and not confirmed officially are grouped under Caveats."
 body_en: |
   You do not need to memorise model names: spend 15 seconds on \*#06# to look for an EID, then check your brand below. This page lists iPhones, Galaxy, Pixel, Xiaomi, tablets, laptops and Japanese phones brand by brand, with the regional exceptions that decide whether the same model installs an eSIM or not.

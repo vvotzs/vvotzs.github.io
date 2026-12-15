@@ -9,7 +9,11 @@ draft: false
 read_note: "Asda Mobile 官方 £5/3GB 套餐页、eSIM 结算选项、Wi-Fi Calling、充值/180 天规则与漫游费率页，以及 TopCashback 英区 Confused.com Sim Only 商家页；追踪时长与审核周期来自社区反馈，非官方承诺。"
 title_en: "TopCashback UK: £14 Back on a £5 Asda 3GB eSIM"
 description_en: "Asda Mobile's 3GB plan is a flat £5 with no contract and an eSIM at checkout; TopCashback UK lists £14 back, about £9 net, if tracking survives."
+answer_en: "Asda Mobile's 3GB plan is a flat £5 a month with unlimited calls and texts and an eSIM at checkout, and TopCashback UK's Confused.com Sim Only page showed £14 back, so about £9 net if the cashback tracks and is approved. The figure moves with each campaign, so check it again before ordering; without the cashback the month of 3GB and a working UK number still cost £5. Checked 6 December 2026."
 read_note_en: "Asda Mobile's official £5/3GB plan page, eSIM checkout option, Wi-Fi Calling, top-up/180-day rules and roaming rates, plus the TopCashback UK Confused.com Sim Only merchant page; tracking and approval timings come from community reports, not an official promise."
+related_guides_en:
+  - topcashback-lebara-uk-esim
+  - topcashback-lyca-mobile-us
 body_en: |
   This one is simpler than the Lebara route: Asda Mobile's 3GB one-month plan is a flat £5 with no contract, and checkout offers an eSIM. TopCashback UK lists £14 on the Confused.com Sim Only merchant page, leaving about £9 after the plan. Three things decide it: enter the comparison from the cashback link, don't close pages mid-flow, and pick eSIM at checkout.
 

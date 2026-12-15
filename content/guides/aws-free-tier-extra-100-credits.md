@@ -15,7 +15,10 @@ related_guides:
   - cloud-free-tier-comparison
 title_en: "AWS Free Tier: How to Earn the Extra $100 Credits — Pick 5 of 7 Tasks Safely (2026)"
 description_en: "AWS added Amplify and DynamoDB tasks to its Free Tier. Pick 5 of 7 to earn the extra $100 safely: cheapest combos, eligibility traps and cleanup."
+answer_en: "AWS gives $100 in credits at sign-up plus up to $100 more for finishing 5 of its 7 Free Tier activities ($20 each), so $200 in total. The cheap five are AWS Budgets, DynamoDB, Lambda, the Bedrock playground and EC2; leaving Amplify and RDS alone keeps the bill at zero. Activating advanced features, joining AWS Organizations or setting up a Control Tower landing zone voids the rest, and the activities have to be finished within 6 months. Checked 9 December 2026."
 read_note_en: "AWS What's New (7 December 2026), the Earning additional credits and Choosing a plan docs, the AWS Free Tier FAQs, the Free Tier page and the Budgets, DynamoDB, Lambda, Amplify and RDS pricing pages, all read on 9 December 2026; AWS states 12 months for activity credits in the FAQ and on the RDS pricing page but 6 months in its general answer, so this guide follows the console's expiry date."
+related_guides_en:
+  - alwaysdata-free-plan
 body_en: |
   AWS added two activities to its Free Tier program on 7 December 2026: AWS Amplify and Amazon DynamoDB. On top of the $100 new customers get at sign-up, you can now complete any five of seven activities for $20 each and pick up the extra $100, up to $200 in all. This guide goes in the order that matters: the rules, which five to pick, what voids your eligibility, how to confirm the credits and their expiry date, and what to clean up afterwards.
 

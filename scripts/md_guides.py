@@ -41,13 +41,22 @@ CAT_ZH = {"ai": "AI 工具", "cloud": "云服务", "esim": "eSIM", "bank": "海�
           "software": "软件", "crypto": "加密货币"}
 CAT_EN = {"ai": "AI tools", "cloud": "Cloud", "esim": "eSIM", "bank": "Banking",
           "software": "Software", "crypto": "Crypto"}
-# 指南 front matter 允许的键：就是 .pages.yml「文章」集合的字段（31 个），改了表单要同步改这里。
+# 指南 front matter 允许的键：就是 .pages.yml「文章」集合的字段（33 个），改了表单要同步改这里。
 GUIDE_KEYS = frozenset({
     "title", "url", "description", "lang", "category", "date", "verified", "end",
     "ended_note", "cover", "deal", "deals", "related_guides", "show_in_categories",
     "all_deals_in", "modified", "read_note", "draft", "body", "batch_limit",
     "grid_columns", "qr_dark", "qr_accent", "qr_bg", "default_text", "title_en",
     "description_en", "read_note_en", "ended_note_en", "cover_en", "body_en",
+    # 2026-12-16 SEO 快答段：英文指南署名行下 2–3 句结论（纯文字，只出英文页）。
+    # 存在 front matter 里而不是正文首段：正文首段是导语，结构与中文逐块对齐（见 _same_shape），
+    # 往 body_en 里加节会让中英块数对不上、整篇退回只出中文页。
+    "answer_en",
+    # 2026-12-16 SEO 同族内链：只在英文页挂的反向链（中文页一字不出，见 build_site 站内相关渲染）。
+    "related_guides_en",
+    # 2026-12-16 SEO FAQ：只在英文页追加的问答（取 Google People also ask 原句），
+    # 中文页的常见问题条数必须与英文逐块对齐，所以不能往 body_en 里加行。
+    "faq_en",
 })
 # 必须是「纯字符串列表」的字段（形状校验，见 list_type_problems）
 GUIDE_STRING_LISTS = ("deals", "related_guides", "show_in_categories", "all_deals_in")
@@ -992,6 +1001,16 @@ def load_one(path: Path, deals: dict[str, dict]) -> dict | None:
         elif x != deal_id and x not in extra_deals:
             extra_deals.append(x)
     rel_guides = [x for x in dict.fromkeys(_str_list(meta.get("related_guides"))) if x != slug]
+    # 只在英文页挂的同族链（2026-12-16）：中文页不动。
+    rel_guides_en = [x for x in dict.fromkeys(_str_list(meta.get("related_guides_en"))) if x != slug]
+    # 只在英文页追加的问答（2026-12-16）：问题取 Google PAA 原句，答案从正文提炼；格式 q / a 两行一条。
+    faq_en = []
+    for it in meta.get("faq_en") or []:
+        if not isinstance(it, dict):
+            continue
+        q, a = _s(it.get("q")), _s(it.get("a"))
+        if q and a:
+            faq_en.append({"k": q, "v": a})
 
     body_en = _s(meta.get("body_en"))
     title_en = _s(meta.get("title_en"))
@@ -1122,6 +1141,8 @@ def load_one(path: Path, deals: dict[str, dict]) -> dict | None:
         "desc": P(desc, desc_en),
         "crumb": P(_crumb(title, 24, True), _crumb(title_en, 42, False) if title_en else None),
         "lead": P(lead or desc, lead_en or desc_en),
+        # 英文指南的首屏快答（Short answer）：只出英文页，中文页一个字节不变（2026-12-16）
+        "quick": _s(meta.get("answer_en")),
         "read_note": P(note, note_en),
         "jump_aria": P("本页目录", "On this page"),
         "about": P(title, title_en),
@@ -1134,6 +1155,8 @@ def load_one(path: Path, deals: dict[str, dict]) -> dict | None:
         # 分享封面（2026-12-08）：中英各自一张，不互相顶替；没传由 build_site 回退默认封面
         "cover": P(_s(meta.get("cover")), _s(meta.get("cover_en"))),
         "_rel_guides": rel_guides,
+        "_rel_guides_en": rel_guides_en,
+        "faq_en": faq_en,
         "tool_cfg": tool_cfg,
         "show_in": _cat_list(meta.get("show_in_categories"), path, "还放进哪些分类页"),
         "always_in": _cat_list(meta.get("all_deals_in"), path, "这些分类的详情页全挂本文"),
@@ -1418,15 +1441,20 @@ def _cap_related(out: dict[str, dict]) -> None:
 
 
 def _link_guides(out: dict[str, dict]) -> None:
-    """关联文章双向：A 选了 B，A、B 两篇的「站内相关」都出对方（不存在的 slug 告警跳过，已链过的不重复）。"""
-    pairs: list[tuple[str, str]] = []
+    """关联文章双向：A 选了 B，A、B 两篇的「站内相关」都出对方（不存在的 slug 告警跳过，已链过的不重复）。
+
+    2026-12-16：两套字段走同一条路——related_guides 中英两边都出；related_guides_en 只挂英文页
+    （卡片带 en_only，build_site 在中文页过滤掉），因为站长 12-15 定了新内容只产英文、中文页不补。
+    """
+    pairs: list[tuple[str, str, bool]] = []
     for slug, g in out.items():
-        for other in g.pop("_rel_guides", []):
-            if other not in out:
-                print(f"  ! content/guides/{slug}.md：关联文章 {other} 不存在，已忽略")
-                continue
-            pairs += [(slug, other), (other, slug)]
-    for src, dst in pairs:
+        for field, en_only in (("_rel_guides", False), ("_rel_guides_en", True)):
+            for other in g.pop(field, []):
+                if other not in out:
+                    print(f"  ! content/guides/{slug}.md：关联文章 {other} 不存在，已忽略")
+                    continue
+                pairs += [(slug, other, en_only), (other, slug, en_only)]
+    for src, dst, en_only in pairs:
         g, d = out[src], out[dst]
         have = [it.get("slug") for s in g["sections"] if s["key"] == "related"
                 for b in s["blocks"] if b["t"] == "links" for it in b["items"] if it.get("kind") == "guide"]
@@ -1436,9 +1464,12 @@ def _link_guides(out: dict[str, dict]) -> None:
 
         def P(zh: str, en: str | None = None, _ok=en_ok) -> tuple[str, str]:
             return (zh, en if _ok and en is not None else zh)
-        _add_related(g["sections"], [{"kind": "guide", "slug": dst, "kicker": P(*REL_KICK["guide"]),
-                                      "title": P(d["card"]["title"][0], d["card"]["title"][1]),
-                                      "desc": P(d["desc"][0], d["desc"][1])}], P)
+        item = {"kind": "guide", "slug": dst, "kicker": P(*REL_KICK["guide"]),
+                "title": P(d["card"]["title"][0], d["card"]["title"][1]),
+                "desc": P(d["desc"][0], d["desc"][1])}
+        if en_only:
+            item["en_only"] = True
+        _add_related(g["sections"], [item], P)
 
 
 def _merge(zh: list[dict], en: list[dict]) -> list[dict]:

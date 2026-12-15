@@ -9,6 +9,7 @@ draft: false
 read_note: "BetterRoaming 支持页、Maya 活动页存档与 Apple、三星官方帮助页，2026-12-07 读取；未写明的标待核实。"
 title_en: "Free Test eSIM QR Codes: Check Your Phone"
 description_en: "Two public test eSIM QR codes: if one installs, your phone can download eSIMs and the problem is the original code. If both fail, check storage and lock."
+answer_en: "Two public test eSIM QR codes settle the question: if one installs, the phone can download eSIMs fine and the problem is the code the seller gave you. If neither installs, rule out the network and storage first, then check for a carrier lock and eSIM support — a test code can also go offline, so a failure does not by itself prove the phone is at fault. Delete the test eSIM afterwards, because it takes up a slot; checked 7 December 2026."
 read_note_en: "BetterRoaming's support page, an archive of Maya's event page and Apple and Samsung help pages, read 7 Dec 2026; anything not stated there is marked unverified."
 body_en: |
   When an eSIM will not install, the hard part is telling whether the phone cannot download profiles or the code is at fault. The fix is to try a code known to work. The two below were published by their issuers; if one installs, your phone's eSIM download works and the problem most likely lies with the original code or its seller.

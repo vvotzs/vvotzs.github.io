@@ -15,6 +15,7 @@ related_guides:
   - why-apps-detect-real-region-on-roaming-esim
 title_en: "How to Test an eSIM Before Travel: 5 Checks"
 description_en: "Five things a phone lets you check before you fly: the model, the install, the line setup, bank codes and a Wi-Fi call. Data waits for landing."
+answer_en: "Five checks finish at home: *#06# for a 32-digit EID, the carrier lock on iPhone, whether your regional model has eSIM at all, whether the travel eSIM installs over Wi-Fi as a second line, and that the home line keeps data roaming off while the travel eSIM carries data. You can also trigger one bank code and place an Airplane-mode-plus-Wi-Fi call to prove Wi-Fi Calling works. Data, hotspot, speed and how apps see you wait for landing; checked 13 December 2026."
 read_note_en: "Apple support 109317, 118569 and 123879, Airalo's help centre (coverage, validity policy, APN), Saily's activation and APN articles, and Ubigi's install and activation pages, read 13 Dec 2026; day-pass triggers and Wi-Fi Calling country lists are covered in our pre-flight dual-SIM guide, not repeated here."
 body_en: |
   Testing a travel eSIM before you fly goes wrong in one predictable way: people install it, see no data, and decide the plan is broken. Installing is the part you can finish at home; the connection is not. This page goes through what a phone can really verify before departure, what only works after landing, and the order to do it in.

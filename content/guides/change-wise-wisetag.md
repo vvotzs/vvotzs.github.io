@@ -13,6 +13,7 @@ related_guides:
 read_note: "Wise Help Centre 的 Wisetag、Discoverability、Adding a recipient、个人资料四页于 2026-12-14 逐页读取，加 2026-12-03 三次客服对话截图；旧标签改完能不能收款官方没写，正文只说「不能恢复」。"
 title_en: "Wise Wisetag: Where to Find It, How to Change It"
 description_en: "A Wisetag is the @handle other Wise users pay you with: where to find it in the app, how support regenerates it, and why the old tag can't be restored."
+answer_en: "Wise does not let you type a custom Wisetag: you ask support in the app and they regenerate it from your first name, last name or a shortened name plus a random number, and the change is permanent with no way back to the old tag. Your current tag sits under Payments, then Payment Tools, and in the app it also appears by your profile picture. Checked against Wise's own help pages on 14 December 2026."
 read_note_en: "The Wise Help Centre pages on Wisetags, discoverability, adding a recipient and personal details, all read on 14 December 2026, plus three support chats from 3 Dec 2026; whether an old tag can still receive money is not stated anywhere, so the page only says it can't be restored."
 body_en: |
   Your Wisetag is the @handle other Wise users type to send you money. You can't choose what it says, but support can generate a new one from your first name, last name or a shortened name, plus a random number — and the change is permanent.

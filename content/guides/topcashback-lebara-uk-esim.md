@@ -10,7 +10,10 @@ draft: false
 read_note: "TopCashback 英区两个商家页与 Uswitch 的 Lebara 报价；eSIM 激活与 APN 来自参考文章与公开实测，Lebara 官方仍要求在英国境内激活。"
 title_en: "TopCashback UK: £26 Back on Two £1.48 eSIMs"
 description_en: "Lebara's 5GB plan is £1.48 for four months; Uswitch pays £12 and Confused.com £14, so two orders return £26. Activating the eSIM is the hard part."
+answer_en: "Lebara's 5GB plan is £1.48 a month for the first four months, and two orders (£2.96) against £12 from Uswitch and £14 from Confused.com return £26, or about £23 net if both track and are approved. Joining through an invite link and reaching £10 of tracked cashback usually adds a bonus (commonly £10), but it pays by BACS to a UK bank account. Activating the eSIM is the hard part; checked 29 November 2026."
 read_note_en: "The two TopCashback UK merchant pages and the Uswitch Lebara listing; activation steps and APN follow the original write-up and public tests, while Lebara still asks for activation inside the UK."
+related_guides_en:
+  - topcashback-lyca-mobile-us
 body_en: |
   The UK version pays better: Lebara's 5GB plan runs at £1.48 a month on promo, and TopCashback's two comparison routes pay £12 from Uswitch Mobile and £14 from Confused.com. £26 back for two £1.48 orders. The hard parts aren't ordering — they're keeping the tracking, activating the eSIM and stopping the renewal, in that order.
 

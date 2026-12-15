@@ -10007,6 +10007,24 @@ def render_prose_guide_page(guide: dict, deals_by_id: dict, en_map: dict, today,
     """
     set_lang(lang)
     is_en = lang == "en"
+    # 英文专属追加问答（2026-12-16，来自 front matter 的 faq_en）：接在常见问题末尾，
+    # 只改英文页；复制一份 sections 再改，不能动缓存里的 guide，否则下一次渲染中文页也会带上。
+    extra_faq = guide.get("faq_en") or []
+    if is_en and extra_faq:
+        new_secs = []
+        for sec in guide["sections"]:
+            if str(sec.get("key")) != "faq":
+                new_secs.append(sec)
+                continue
+            blocks = []
+            for b in sec["blocks"]:
+                if b["t"] == "answer":
+                    b = {**b, "acc": True,
+                         "rows": list(b["rows"]) + [{"k": (r["k"], r["k"]), "v": (r["v"], r["v"])}
+                                                     for r in extra_faq]}
+                blocks.append(b)
+            new_secs.append({**sec, "blocks": blocks})
+        guide = {**guide, "sections": new_secs}
     gf_btn, gf_bar = guide_find_parts(lang)
     slug = str(guide["slug"])
     cat_slug = str(guide.get("cat") or "bank")
@@ -10014,6 +10032,11 @@ def render_prose_guide_page(guide: dict, deals_by_id: dict, en_map: dict, today,
     seo_title = brand_title(_gd(guide["seo_title"], is_en), _SITE_NAMES["en" if is_en else "zh"], is_en)
     desc = fit_description(_gd(guide["desc"], is_en))
     lead = _gd(guide["lead"], is_en)
+    # 首屏快答（2026-12-16 SEO 结构三条之一）：英文指南在署名行下、导语之上加 2–3 句结论，
+    # 带价格 / 国家 / 资格 / 变动日期，内容只从正文提炼（来源是 front matter 的 answer_en）。
+    # 纯文字，样式复用 .gd-lead，不加任何 CSS；中文页没有这一段（站长 12-15：新内容只产英文）。
+    quick = guide.get("quick") or ""
+    quick_html = _gd_ps(f"**Short answer.** {quick}", "gd-lead") if (is_en and quick.strip()) else ""
     crumb = _gd(guide["crumb"], is_en)
     # 工具型指南（正文里有 `tool: esim-qr`）：多带一份工具样式与脚本，
     # 结构化数据除了 Article 还要 FAQPage + WebApplication（2026-12-08 站长要求做满 SEO）。
@@ -10093,6 +10116,10 @@ def render_prose_guide_page(guide: dict, deals_by_id: dict, en_map: dict, today,
                     items = []
                     for it in b["items"]:
                         if it["kind"] not in ("deal", "guide"):
+                            continue
+                        # 2026-12-16 SEO 内链补密：只挂英文页的同族文章链（站长 12-15：新内容只产英文），
+                        # 中文页这一条不出——中文页保持逐字节不变。
+                        if it.get("en_only") and not is_en:
                             continue
                         # 手写链接的 kicker 是空对 ("", "")（自动卡才有真文案）：两侧都空才补，
                         # 已有文案的自动卡原样不动。
@@ -10277,20 +10304,39 @@ def render_prose_guide_page(guide: dict, deals_by_id: dict, en_map: dict, today,
             "itemListElement": pl_items,
         })
 
+    # 常见问题（FAQPage）2026-12-16：原来是工具型指南专属，现在英文指南只要有 FAQ 节就配一段
+    # FAQPage 结构化（问答逐条 = 页面上折叠块里的字，不新写、不改可见内容）。中文页不动。
+    # 工具型指南的 FAQPage 仍走 tool_ld（下面 has_tool 那段），不在这里重复一份。
+    faq_rows: list[tuple[str, str]] = []
+    for sec in guide["sections"]:
+        if str(sec.get("key")) != "faq":
+            continue
+        for b in sec["blocks"]:
+            if b["t"] == "answer":
+                for row in b["rows"]:
+                    q_txt, a_txt = _gd(row["k"], is_en), _gd(row["v"], is_en)
+                    if q_txt and a_txt:
+                        faq_rows.append((q_txt, a_txt))
+    plain_faq_ld: list[dict] = []
+    if faq_rows and is_en and not has_tool:
+        plain_faq_ld.append({
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            "@id": canon + "#faq",
+            "url": canon,
+            "inLanguage": "en",
+            "isPartOf": {"@id": canon + "#article"},
+            "mainEntity": [
+                {"@type": "Question", "name": q_txt,
+                 "acceptedAnswer": {"@type": "Answer", "text": a_txt}}
+                for q_txt, a_txt in faq_rows
+            ],
+        })
+
     # 工具型指南的额外结构化数据：WebApplication（工具本体）+ FAQPage（页面上的常见问题逐条一致）。
     # 注意：不带 offers（全站禁 Product / Offer），用 isAccessibleForFree 表达免费。
     tool_ld: list[dict] = []
     if has_tool:
-        faq_rows: list[tuple[str, str]] = []
-        for sec in guide["sections"]:
-            if str(sec.get("key")) != "faq":
-                continue
-            for b in sec["blocks"]:
-                if b["t"] == "answer":
-                    for row in b["rows"]:
-                        q_txt, a_txt = _gd(row["k"], is_en), _gd(row["v"], is_en)
-                        if q_txt and a_txt:
-                            faq_rows.append((q_txt, a_txt))
         tool_ld.append({
             "@context": "https://schema.org",
             "@type": "WebApplication",
@@ -10346,6 +10392,7 @@ def render_prose_guide_page(guide: dict, deals_by_id: dict, en_map: dict, today,
             *prose_itemlist,
             *toc_itemlist,
             *tool_ld,
+            *plain_faq_ld,
             {
                 "@context": "https://schema.org",
                 "@type": "BreadcrumbList",
@@ -10456,6 +10503,7 @@ def render_prose_guide_page(guide: dict, deals_by_id: dict, en_map: dict, today,
     <header class="gd-head">
       <h1 class="gd-h1">{e(h1)}</h1>
       {gd_meta_html(published, _gd(guide['topic'], is_en), verified, is_en)}
+      {quick_html}
       {_gd_ps(lead, "gd-lead")}
     </header>
 
