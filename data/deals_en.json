@@ -10534,21 +10534,22 @@
   "cn_usable": false
  },
  "workbuddy-deepseek-v41-flash-free": {
-  "title": "[International] WorkBuddy: DeepSeek V4.1 Flash free for two weeks (12/1–12/14, no credits used)",
+  "title": "WorkBuddy: DeepSeek V4.1 Flash-1214 free to 12/31",
   "brand_en": "WorkBuddy",
-  "highlight": "WorkBuddy International makes DeepSeek V4.1 Flash free from 12/1 to 12/14: pick it in the model list and chats, code writing and document tasks cost no credits, with no card needed after you download the client and sign in",
+  "highlight": "WorkBuddy International moved to DeepSeek-V4.1-Flash-1214 and extended the free window from 12/14 to 12/31: pick it in the model list and chats, code and agent tasks cost no credits, with no card needed after signing in on the web or in the client",
   "regions": "[International] WorkBuddy International (workbuddy.ai) only; the China edition at workbuddy.cn has its own rules",
-  "value": "2 weeks free",
-  "content": "WorkBuddy International announced on 1 December that DeepSeek V4.1 Flash is free from 2026-12-01 to 12-14 with no credits deducted. Download the client or sign in on the web, pick DeepSeek-V4.1-Flash in the model list, and chats, code completion and document tasks run on the free allowance without a card or subscription. Only that model is free: switching to another model, or using web search, page fetching, cloud sandbox or long agent tasks, still costs credits. WorkBuddy has not published a per-account cap or the time zone, and peak hours may queue or throttle.",
-  "conditions": "A WorkBuddy International account (workbuddy.ai); the China edition differs; sign in through the client or web; only DeepSeek V4.1 Flash calls are free while extras still cost credits; the window ends 12/14 and no time zone is stated.",
+  "value": "Free calls until Dec 31 (no credits)",
+  "content": "WorkBuddy International announced on 15 December that the new DeepSeek-V4.1-Flash-1214 release is live and that the free window first set for 1 to 14 December now runs to the end of December. Pick DeepSeek-V4.1-Flash in the model list, and chats, code writing and agent tasks draw no credits, with no card or subscription needed after signing in on the web or in the client. Only that model is free: switching to another model such as MiniMax-M4, GLM-5.3 or Kimi-K3, or using web search, page fetching or the cloud sandbox, still costs credits. WorkBuddy has not published a per-account cap or the time zone, and the client may still label the model with the older 1017 number, so choose it by name. This is separate from the 250 welcome credits: the Free plan still issues 100 credits a month, and DeepSeek V4.1 Flash calls do not draw on them.",
+  "conditions": "A WorkBuddy International account (workbuddy.ai); the China edition differs; sign in on the web or in the client; only DeepSeek V4.1 Flash calls are free while web search, page fetching and sandbox extras still cost credits; the free window ends 12/31 and no time zone is stated.",
   "steps": [
-   "Download the client from workbuddy.ai or sign in on the web with an international account",
-   "Switch the model to DeepSeek-V4.1-Flash in the model list",
-   "Chat, write code and run document tasks, then check usage shows no credits deducted",
-   "Finish before 12/14; watch that web search and long tasks still consume credits"
+   "Download the client at workbuddy.ai or sign in to the web app with an international account",
+   "Switch the model to DeepSeek-V4.1-Flash in the model list (the 1214 release)",
+   "Chat, write code and run agent tasks, then check that no credits were deducted",
+   "Finish before 12/31; web search and long tasks still use credits"
   ],
-  "risk": "Only announced on X, not on the pricing page, so the client governs limits and throttling; only this model is free while web search, page fetching and sandbox or long tasks still cost credits; no time zone stated, so US and Beijing dates may differ by a day; international edition only.",
-  "source": "WorkBuddy official X @WorkBuddy_AI (read 2026-12-01: DeepSeek V4.1 Flash is FREE on WorkBuddy from Dec 1 to Dec 14) + WorkBuddy International pricing page (2026-12-01: Free $0, Pro $7 first month, only some models free) + AI Promo Now summary of 2026-11-30 (international edition, no credits deducted, extras still billed)"
+  "risk": "The free window is announced only on X: the pricing page lists the model without mentioning it; the client may still show the 1017 number, so pick DeepSeek-V4.1-Flash; only this model is free while web search, fetching and sandbox tasks still cost credits; no time zone is stated, so the last day may differ; international edition only.",
+  "source": "WorkBuddy official X @WorkBuddy_AI (read 2026-12-15, https://x.com/WorkBuddy_AI/status/2132550219271479469: \"DeepSeek-V4.1-Flash-1214 is now live on WorkBuddy, and FREE through the end of December!\") + WorkBuddy International pricing page (read 2026-12-15: Free plan $0 a month with 100 credits and DeepSeek-V4.1-Flash among the popular models) + vendor submission from the WorkBuddy side at Tencent Cloud (2026-12-15: the 1214 release is free until 31 December, separate from the 250 welcome credits) + AI Promo Now, feeds.froq and Cyber Egg listings (2026-12-15: free from 12/01 to 12/31, no credits deducted, no cap stated)",
+  "meta_desc": "WorkBuddy International makes DeepSeek-V4.1-Flash-1214 free until December 31, 2026: pick it in the model list and chats, code and tasks cost no credits, with no card needed on the web or in the client."
  },
  "doubao-work-luckin-1000": {
   "title": "[CN] Doubao Work × Luckin: 1,000 credits with a passphrase, 11/30–12/13, once per account",

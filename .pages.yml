@@ -299,6 +299,7 @@ content:
             - { value: "firmable-dev-250-credit", label: "[全球]Firmable 开发者版：发布周注册送 $250 额度（1,000 credits） · firmable-dev-250-credit" }
             - { value: "deluxhost-deals-vps-from-5eur", label: "[荷区/德区]DeluxHost 网络星期一特价 VPS：€5/年起（1核512MB+10GB… · deluxhost-deals-vps-from-5eur" }
             - { value: "isaacus-100-api-credits", label: "[全球]Isaacus新用户$100 API额度：法律AI Kanon模型，需绑卡、2个月内用完 · isaacus-100-api-credits" }
+            - { value: "workbuddy-deepseek-v41-flash-free", label: "[全球]WorkBuddy国际版DeepSeek V4.1 Flash-1214免费到12月3… · workbuddy-deepseek-v41-flash-free" }
             - { value: "cottage-5-credit-trial", label: "[全球]Cottage新账号送$5试用金：117款开源App托管$1.50/月起、按小时计费 · cottage-5-credit-trial" }
             - { value: "orbister-free-trial-esim", label: "[全球]Orbister免费试用eSIM：500MB或1GB/激活后24小时，欧美澳新39国 · orbister-free-trial-esim" }
             - { value: "vodafone-de-try-for-free-esim", label: "[德区]Vodafone德国Try For Free：30天无限流量+德国通话Flat，0€ · vodafone-de-try-for-free-esim" }
@@ -808,7 +809,6 @@ content:
             - { value: "dying-light-hellraid-dlc-free", label: "[已归档] [全球]Epic免费领Dying Light Hellraid：原价$9.99的地牢模式DLC… · dying-light-hellraid-dlc-free" }
             - { value: "ruins-to-fortress", label: "[已归档] [全球]Steam免费入库Ruins To Fortress：2026-12-13 前领，之后… · ruins-to-fortress" }
             - { value: "gate-us-35-usdt-new-user", label: "[已归档] [美区]Gate US新客：KYC+入金$50+现货$50，最多领35USDT券（至2026-… · gate-us-35-usdt-new-user" }
-            - { value: "workbuddy-deepseek-v41-flash-free", label: "[已归档] [全球]WorkBuddy国际版：DeepSeek V4.1 Flash限免两周（12/1–1… · workbuddy-deepseek-v41-flash-free" }
             - { value: "zi-free", label: "[已归档] [全球]Epic免费领Zi：原价$9.99的坦克射击＋地图编辑器（2026-12-14 前） · zi-free" }
             - { value: "julai-free", label: "[已归档] [全球]Epic免费领Julai：原价$9.99的太空射击小品（2026-12-14 前） · julai-free" }
       # <<< deal-options
