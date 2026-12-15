@@ -99,6 +99,58 @@
 },
 {
 "@context": "https://schema.org",
+"@type": "FAQPage",
+"@id": "https://bricksub.com/en/guides/langsmith-managed-agents-setup/#faq",
+"url": "https://bricksub.com/en/guides/langsmith-managed-agents-setup/",
+"inLanguage": "en",
+"isPartOf": {
+"@id": "https://bricksub.com/en/guides/langsmith-managed-agents-setup/#article"
+},
+"mainEntity": [
+{
+"@type": "Question",
+"name": "Can a free Developer account run Managed Agents?",
+"acceptedAnswer": {
+"@type": "Answer",
+"text": "No. It is open on Plus and Enterprise only, and Developer has no Agent Server."
+}
+},
+{
+"@type": "Question",
+"name": "Is Plus completely free until the end of the year?",
+"acceptedAnswer": {
+"@type": "Answer",
+"text": "The official wording differs. The changelog gives one free seat for the first month and a prorated invoice afterwards; the pricing page and launch post say free for new users through the end of the year. Which one reaches your invoice is unverified, so check the billing page."
+}
+},
+{
+"@type": "Question",
+"name": "Does $39 include model costs?",
+"acceptedAnswer": {
+"@type": "Answer",
+"text": "No. Model calls are yours by default; only LLM Gateway Credits change who bills them."
+}
+},
+{
+"@type": "Question",
+"name": "Is the heartbeat a built-in check?",
+"acceptedAnswer": {
+"@type": "Answer",
+"text": "No. You write the middleware, and it creates an hourly cron per Slack DM user; each tick is a model run."
+}
+},
+{
+"@type": "Question",
+"name": "Can it run in my own cloud?",
+"acceptedAnswer": {
+"@type": "Answer",
+"text": "Yes, with BYOC or self-hosted LangSmith, and both are Enterprise only."
+}
+}
+]
+},
+{
+"@context": "https://schema.org",
 "@type": "BreadcrumbList",
 "@id": "https://bricksub.com/en/guides/langsmith-managed-agents-setup/#breadcrumb",
 "itemListElement": [

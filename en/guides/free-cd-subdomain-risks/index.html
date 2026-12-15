@@ -99,6 +99,50 @@
 },
 {
 "@context": "https://schema.org",
+"@type": "FAQPage",
+"@id": "https://bricksub.com/en/guides/free-cd-subdomain-risks/#faq",
+"url": "https://bricksub.com/en/guides/free-cd-subdomain-risks/",
+"inLanguage": "en",
+"isPartOf": {
+"@id": "https://bricksub.com/en/guides/free-cd-subdomain-risks/#article"
+},
+"mainEntity": [
+{
+"@type": "Question",
+"name": "Is there any official free .cd subdomain?",
+"acceptedAnswer": {
+"@type": "Answer",
+"text": "No. .cd is a paid ccTLD and neither IANA nor the registry publishes a free tier; what you find free is a third-level name under a domain someone else pays for."
+}
+},
+{
+"@type": "Question",
+"name": "Why can't some registrars register or renew .cd?",
+"acceptedAnswer": {
+"@type": "Answer",
+"text": "IANA's record has no WHOIS or RDAP, and the registry's notice says only SCPT may accept registrations and updates, by email. Domeny.tv has suspended .cd and InterNetX renews existing names only."
+}
+},
+{
+"@type": "Question",
+"name": "Can I use a free *.cd for a site or email?",
+"acceptedAnswer": {
+"@type": "Answer",
+"text": "Not if it needs to last. When the parent .cd fails to renew, every subdomain under it fails together, and a PSL listing does not give you a transfer or an appeal."
+}
+},
+{
+"@type": "Question",
+"name": "What should I use instead?",
+"acceptedAnswer": {
+"@type": "Answer",
+"text": "A free suffix run by an active operator, so it works with Cloudflare and can move with you; the entries in Step 5 are the ones our own checks cover."
+}
+}
+]
+},
+{
+"@context": "https://schema.org",
 "@type": "BreadcrumbList",
 "@id": "https://bricksub.com/en/guides/free-cd-subdomain-risks/#breadcrumb",
 "itemListElement": [

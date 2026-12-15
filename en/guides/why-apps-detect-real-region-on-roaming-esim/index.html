@@ -99,6 +99,66 @@
 },
 {
 "@context": "https://schema.org",
+"@type": "FAQPage",
+"@id": "https://bricksub.com/en/guides/why-apps-detect-real-region-on-roaming-esim/#faq",
+"url": "https://bricksub.com/en/guides/why-apps-detect-real-region-on-roaming-esim/",
+"inLanguage": "en",
+"isPartOf": {
+"@id": "https://bricksub.com/en/guides/why-apps-detect-real-region-on-roaming-esim/#article"
+},
+"mainEntity": [
+{
+"@type": "Question",
+"name": "I switched to a foreign eSIM and still got flagged. Why?",
+"acceptedAnswer": {
+"@type": "Answer",
+"text": "Because the sign-up sees more than the IP: the SIM's country code, the other SIM in a dual-SIM phone, the system language and time zone, and location where permitted."
+}
+},
+{
+"@type": "Question",
+"name": "Can an app really see the other SIM in my phone?",
+"acceptedAnswer": {
+"@type": "Answer",
+"text": "Not on iPhone: apps built with the iOS 16.4 SDK or later get the same placeholder values on both lines. On Android the system APIs expose carrier information per subscription, but whether an app uses them is its own choice, and one measurement found apps reading only the primary SIM."
+}
+},
+{
+"@type": "Question",
+"name": "If I turn off GPS, does an app lose my city?",
+"acceptedAnswer": {
+"@type": "Answer",
+"text": "Not necessarily. Cell towers and Wi-Fi access points can place a device without GPS, if the app holds location permission."
+}
+},
+{
+"@type": "Question",
+"name": "Is a \"Japan eSIM\" always issued by a Japanese operator?",
+"acceptedAnswer": {
+"@type": "Answer",
+"text": "No. Most travel eSIMs are issued elsewhere and roam; read the home network rather than the product name."
+}
+},
+{
+"@type": "Question",
+"name": "Can I switch all of this off?",
+"acceptedAnswer": {
+"@type": "Answer",
+"text": "No. Some of it is part of how mobile networks work. What you can switch off is the permission-based layer, plus the details you choose to put on an account."
+}
+},
+{
+"@type": "Question",
+"name": "Is a travel eSIM useless then?",
+"acceptedAnswer": {
+"@type": "Answer",
+"text": "Not at all. For data abroad it is convenient and often cheaper. It changes your exit IP, not who the phone says you are; treat the marketing as marketing."
+}
+}
+]
+},
+{
+"@context": "https://schema.org",
 "@type": "BreadcrumbList",
 "@id": "https://bricksub.com/en/guides/why-apps-detect-real-region-on-roaming-esim/#breadcrumb",
 "itemListElement": [

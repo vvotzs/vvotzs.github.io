@@ -99,6 +99,42 @@
 },
 {
 "@context": "https://schema.org",
+"@type": "FAQPage",
+"@id": "https://bricksub.com/en/guides/deepseek-api-context-caching/#faq",
+"url": "https://bricksub.com/en/guides/deepseek-api-context-caching/",
+"inLanguage": "en",
+"isPartOf": {
+"@id": "https://bricksub.com/en/guides/deepseek-api-context-caching/#article"
+},
+"mainEntity": [
+{
+"@type": "Question",
+"name": "Do I need to turn it on or pay extra?",
+"acceptedAnswer": {
+"@type": "Answer",
+"text": "No. Caching is on for everyone, hits and misses are counted and billed separately in usage, and no write or storage fee is mentioned."
+}
+},
+{
+"@type": "Question",
+"name": "Why do I get 0 hits with the same system prompt?",
+"acceptedAnswer": {
+"@type": "Answer",
+"text": "Usually something in the prefix changes; requests with the same start and different endings miss on the first two calls anyway; or the gap was long enough for the cache to be cleared."
+}
+},
+{
+"@type": "Question",
+"name": "When is it cheapest to run?",
+"acceptedAnswer": {
+"@type": "Answer",
+"text": "Off-peak: outside 01:00–04:00 and 06:00–10:00 UTC on weekdays, plus all weekends and Chinese public holidays, when every rate is half the peak rate."
+}
+}
+]
+},
+{
+"@context": "https://schema.org",
 "@type": "BreadcrumbList",
 "@id": "https://bricksub.com/en/guides/deepseek-api-context-caching/#breadcrumb",
 "itemListElement": [

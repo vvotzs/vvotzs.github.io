@@ -99,6 +99,58 @@
 },
 {
 "@context": "https://schema.org",
+"@type": "FAQPage",
+"@id": "https://bricksub.com/en/guides/cloudflare-security-audit-skill/#faq",
+"url": "https://bricksub.com/en/guides/cloudflare-security-audit-skill/",
+"inLanguage": "en",
+"isPartOf": {
+"@id": "https://bricksub.com/en/guides/cloudflare-security-audit-skill/#article"
+},
+"mainEntity": [
+{
+"@type": "Question",
+"name": "Do I need a Cloudflare account or a paid plan?",
+"acceptedAnswer": {
+"@type": "Answer",
+"text": "The documentation does not list a Cloudflare account or paid plan as a prerequisite. It asks for Node.js 18 or later, git and an agent with sub-agents, plus a model you already have; the repository is MIT-licensed and the scripts have no dependencies."
+}
+},
+{
+"@type": "Question",
+"name": "What does one full audit cost and how long does it take?",
+"acceptedAnswer": {
+"@type": "Answer",
+"text": "The blog estimates about $15-$100 in model spend for a typical service; the README's measured medium repositories came in at $17-$51 and 1-2.5 hours at effort medium, and small ones at 20-40 minutes."
+}
+},
+{
+"@type": "Question",
+"name": "Is this a replacement for a penetration test?",
+"acceptedAnswer": {
+"@type": "Answer",
+"text": "Not on its own. The default audit executes no code, so anything that depends on deployment settings, runtime state or another service stays a lead that you confirm in staging."
+}
+},
+{
+"@type": "Question",
+"name": "How is it different from SkillSpector?",
+"acceptedAnswer": {
+"@type": "Answer",
+"text": "SkillSpector, NVIDIA's scanner, inspects an agent skill for poisoning and prompt injection before you install it; security-audit-skill audits your application code for defects, so the two look at different layers."
+}
+},
+{
+"@type": "Question",
+"name": "Which agents does it support?",
+"acceptedAnswer": {
+"@type": "Answer",
+"text": "OpenCode, Claude Code, Codex and Pi / oh-my-pi, each with its own skills directory; Codex needs a driver started with --sandbox danger-full-access."
+}
+}
+]
+},
+{
+"@context": "https://schema.org",
 "@type": "BreadcrumbList",
 "@id": "https://bricksub.com/en/guides/cloudflare-security-audit-skill/#breadcrumb",
 "itemListElement": [

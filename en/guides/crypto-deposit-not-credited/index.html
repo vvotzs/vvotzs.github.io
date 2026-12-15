@@ -99,6 +99,42 @@
 },
 {
 "@context": "https://schema.org",
+"@type": "FAQPage",
+"@id": "https://bricksub.com/en/guides/crypto-deposit-not-credited/#faq",
+"url": "https://bricksub.com/en/guides/crypto-deposit-not-credited/",
+"inLanguage": "en",
+"isPartOf": {
+"@id": "https://bricksub.com/en/guides/crypto-deposit-not-credited/#article"
+},
+"mainEntity": [
+{
+"@type": "Question",
+"name": "Where do I find the TxID?",
+"acceptedAnswer": {
+"@type": "Answer",
+"text": "In the withdrawal history of the sending platform — every withdrawal has a transaction hash you can copy, and the confirmation email usually carries it. Then open the block explorer for that network."
+}
+},
+{
+"@type": "Question",
+"name": "The transaction succeeded on-chain — why is it not credited?",
+"acceptedAnswer": {
+"@type": "Answer",
+"text": "The receiving exchange waits for its minimum confirmations, which differ by coin and network. A missing memo or tag, an unsupported network or an amount below the minimum also leaves funds stranded."
+}
+},
+{
+"@type": "Question",
+"name": "Do I contact the sender or the receiver?",
+"acceptedAnswer": {
+"@type": "Answer",
+"text": "For a failed on-chain transfer or a wrong address, the sending platform. For a confirmed transfer that was not credited, the receiver's deposit-recovery process with the TxID and screenshots — one submission each."
+}
+}
+]
+},
+{
+"@context": "https://schema.org",
 "@type": "BreadcrumbList",
 "@id": "https://bricksub.com/en/guides/crypto-deposit-not-credited/#breadcrumb",
 "itemListElement": [

@@ -99,6 +99,58 @@
 },
 {
 "@context": "https://schema.org",
+"@type": "FAQPage",
+"@id": "https://bricksub.com/en/guides/free-vps-2026/#faq",
+"url": "https://bricksub.com/en/guides/free-vps-2026/",
+"inLanguage": "en",
+"isPartOf": {
+"@id": "https://bricksub.com/en/guides/free-vps-2026/#article"
+},
+"mainEntity": [
+{
+"@type": "Question",
+"name": "Is there a free VPS without a credit card?",
+"acceptedAnswer": {
+"@type": "Answer",
+"text": "Not at the big clouds: Oracle, Google and Azure all verify a card. Only AWS skips the payment method for most new accounts, may still ask for one, and gives 6 months. Anything advertised as no card and no verification is an unknown host."
+}
+},
+{
+"@type": "Question",
+"name": "Which is best value in 2026?",
+"acceptedAnswer": {
+"@type": "Answer",
+"text": "On paper, Oracle: 2 OCPUs and 12 GB, 200 GB of storage, 10 TB of outbound. The price is a fixed region, A1 stockouts and a possible reclaim after 7 idle days. For one small 1 GB service, Google is simpler, but budget about $3.60 a month for the public IPv4."
+}
+},
+{
+"@type": "Question",
+"name": "Do Minecraft servers and bots fit?",
+"acceptedAnswer": {
+"@type": "Answer",
+"text": "A Telegram or Discord bot fits on Google's 1 GB. A Minecraft server wants 4 GB or more, so only Oracle's A1 is enough, if you can get the capacity and keep it busy."
+}
+},
+{
+"@type": "Question",
+"name": "How does idle reclaim and keep-alive work?",
+"acceptedAnswer": {
+"@type": "Answer",
+"text": "Oracle only calls it idle when CPU at the 95th percentile, network and memory are all under 20% over 7 days. There is no official keep-alive script; serving real traffic is enough. Google has no such rule, but a stopped machine that keeps a static IP is still billed at $0.005 an hour."
+}
+},
+{
+"@type": "Question",
+"name": "What happens when the free traffic runs out?",
+"acceptedAnswer": {
+"@type": "Answer",
+"text": "Google bills usage above the free limits at standard rates. AWS draws on the credits, then requires an upgrade to the Paid plan. Oracle's free account cannot provision beyond its allowance, and billing starts after an upgrade. The lines that appear out of nowhere are Google's IP charge and small outbound amounts."
+}
+}
+]
+},
+{
+"@context": "https://schema.org",
 "@type": "BreadcrumbList",
 "@id": "https://bricksub.com/en/guides/free-vps-2026/#breadcrumb",
 "itemListElement": [
