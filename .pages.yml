@@ -95,6 +95,7 @@ content:
         options:
           placeholder: 搜索或选择条目
           values:
+            - { value: "travesim-asia-1gb-100yen", label: "[全球]TRAVeSIM亚洲周游eSIM 1GB/7天100日元 · travesim-asia-1gb-100yen" }
             - { value: "epic-bunnyhop-free", label: "[全球]Epic免费领Bunnyhop：原价$4.99的治愈系横版冒险（2027-01-01 … · epic-bunnyhop-free" }
             - { value: "ashampoo-burning-studio-2027-free", label: "[全球]Ashampoo Burning Studio 2027免费完整版（COMPUTER … · ashampoo-burning-studio-2027-free" }
             - { value: "google-photos-frame-lifetime-free", label: "[全球]Google Photos Frame 终身解锁免费：CHRISTMASLAUNCH · google-photos-frame-lifetime-free" }

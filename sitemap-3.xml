@@ -2108,6 +2108,24 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://bricksub.com/d/travesim-asia-1gb-100yen/</loc>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://bricksub.com/d/travesim-asia-1gb-100yen/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/travesim-asia-1gb-100yen/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/en/d/travesim-asia-1gb-100yen/"/>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://bricksub.com/en/d/travesim-asia-1gb-100yen/</loc>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://bricksub.com/d/travesim-asia-1gb-100yen/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/travesim-asia-1gb-100yen/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/en/d/travesim-asia-1gb-100yen/"/>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://bricksub.com/d/airsime-500-yen-credit/</loc>
     <xhtml:link rel="alternate" hreflang="zh" href="https://bricksub.com/d/airsime-500-yen-credit/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/airsime-500-yen-credit/"/>
@@ -4030,24 +4048,6 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/autoclip-open-source-video-clipping/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/en/d/autoclip-open-source-video-clipping/"/>
     <lastmod>2026-11-28</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://bricksub.com/d/vpsfree-io-free-nat-vps/</loc>
-    <xhtml:link rel="alternate" hreflang="zh" href="https://bricksub.com/d/vpsfree-io-free-nat-vps/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/vpsfree-io-free-nat-vps/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/en/d/vpsfree-io-free-nat-vps/"/>
-    <lastmod>2026-11-24</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://bricksub.com/en/d/vpsfree-io-free-nat-vps/</loc>
-    <xhtml:link rel="alternate" hreflang="zh" href="https://bricksub.com/d/vpsfree-io-free-nat-vps/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/vpsfree-io-free-nat-vps/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/en/d/vpsfree-io-free-nat-vps/"/>
-    <lastmod>2026-11-24</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
