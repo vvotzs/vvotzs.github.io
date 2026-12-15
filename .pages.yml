@@ -95,6 +95,8 @@ content:
         options:
           placeholder: 搜索或选择条目
           values:
+            - { value: "epic-bunnyhop-free", label: "[全球]Epic免费领Bunnyhop：原价$4.99的治愈系横版冒险（2027-01-01 … · epic-bunnyhop-free" }
+            - { value: "ashampoo-burning-studio-2027-free", label: "[全球]Ashampoo Burning Studio 2027免费完整版（COMPUTER … · ashampoo-burning-studio-2027-free" }
             - { value: "google-photos-frame-lifetime-free", label: "[全球]Google Photos Frame 终身解锁免费：CHRISTMASLAUNCH · google-photos-frame-lifetime-free" }
             - { value: "115-life-18th-free-storage", label: "[中国区]115生活18周年免费领空间：最高205TB、长期有效 · 115-life-18th-free-storage" }
             - { value: "gemini-agent-free", label: "Gemini Agent 免费吗？哪国能用、大陆能用吗 · gemini-agent-free" }
