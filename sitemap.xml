@@ -20,4 +20,8 @@
     <loc>https://bricksub.com/sitemap-5.xml</loc>
     <lastmod>2026-12-12</lastmod>
   </sitemap>
+  <sitemap>
+    <loc>https://bricksub.com/sitemap-esim.xml</loc>
+    <lastmod>2026-12-15</lastmod>
+  </sitemap>
 </sitemapindex>
