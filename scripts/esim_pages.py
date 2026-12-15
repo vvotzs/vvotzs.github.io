@@ -781,7 +781,7 @@ def render_country(country: dict, model: dict, content: dict, today: date) -> st
 <h2>Unlimited, 7 days</h2>
 <p>Unlimited plans have no per-GB price because the bill does not change with use. What changes is where each one slows down, which is the part plan lists leave out.</p>
 {unl_block(model["unl_7"], "Per day")}
-<p class="cmp-note">“Full-speed cap not published” means the provider's own Japan page does not state a daily high-speed allowance — not that there is none.</p>
+<p class="cmp-note">“Full-speed cap not published” means the provider's own {E(country["name"])} page does not state a daily high-speed allowance — not that there is none.</p>
 </section>
 
 <section class="dp-sec">
