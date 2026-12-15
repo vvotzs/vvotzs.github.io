@@ -5706,10 +5706,20 @@ body.gd-ix .dp-wrap > .gd-cta{ padding-bottom: 4px; }
 /* 2026-12-10 夜审 P1：AdSense 的未填充状态有两种写法——unfilled 与 unfill-optimized，
    前缀匹配一并覆盖（与 JS 的 st.indexOf("unfill")===0 同一口径）。 */
 html:not(.ga-debug) .ga-slot:has(ins.adsbygoogle[data-ad-status^="unfill"]){ display: none !important; }
+/* 2026-12-15 站长批「要」（未填充的广告格收起、不留空白块；来源 brunoramos.es/adsense-tips）：
+   ins 自己也收。真正「不留空块」的那一刀是上面那条 :has —— 它收的是外层 .ga-slot（手机 108 /
+   桌面 258 / 正文手机 288，固定高 + 深底 + 边框）。只藏 ins 不收容器，空壳照样原高（实测见预览图），
+   所以这一条只是兜底：容器选择器命中不到的地方——不支持 :has 的旧浏览器（Firefox <121 / Safari <15.4）
+   且 JS 没打上 .is-ga-dead、以及自动广告自己插进页面的 ins（不在 .ga-slot 里）——把 ins 高度归零。
+   前缀匹配与上面同口径，一并覆盖 unfilled / unfill-optimized；?addebug=1 调试态不生效（同相邻规则，
+   调试时要看空盒）。2026-12-15 本地实测：四类位置（详情/首页 × 手机/桌面）未填充时 .ga-slot
+   已经是 display:none，加这条前后普通访客画面零变化。 */
+html:not(.ga-debug) ins.adsbygoogle[data-ad-status^="unfill"]{ display: none !important; }
 /* 首页搜索关键词时广告格隐藏（仍在 DOM 里，不清空、不搬家） */
 .card.is-sp.is-ga-off{ display: none !important; }
-/* 拦截插件 / AdSense loader 没起来：12 秒还没有 data-ad-status 的格子收起（JS 加 .is-ga-dead；
-   loader onerror 时立即收）；完全没 JS 时广告不可能加载，直接不占位（.dp-sp / .gd-sp-box / .cat-sp / cati 卡全部包含）。 */
+/* 拦截插件 / AdSense loader 没起来：5 秒还没有 data-ad-status 的格子收起（JS 加 .is-ga-dead；
+   loader onerror 时立即收；loader 一直不回调时 15 秒硬顶。2026-12-15 站长批「修」：原为 12 秒 / 60 秒）；
+   完全没 JS 时广告不可能加载，直接不占位（.dp-sp / .gd-sp-box / .cat-sp / cati 卡全部包含）。 */
 html:not(.ga-debug) .ga-slot.is-ga-dead{ display: none !important; }
 html:not(.ga-js) .ga-slot{ display: none !important; }
 /* ?addebug=1：虚线框 + DEBUG 角标标出调试态（只在开关下出现，不改任何普通样式）。
