@@ -1,0 +1,39 @@
+{
+ "_note": "多国页（P1 新增，站长 12-15「有些人多地旅游懒得换卡」）：scope=global 是全球通套餐，scope=regional 是区域包。slug 与 /en/esim/{slug}/ 一一对应；enabled=false 的不出页。min_brands 比国家页低一档：全球包只有 4 家在做，区域包更少。",
+ "version": 1,
+ "regions": [
+  {
+   "slug": "global",
+   "name": "Worldwide",
+   "short_name": "Global",
+   "scope": "global",
+   "iso": "",
+   "enabled": true,
+   "min_brands": 3,
+   "demand_evidence": "google suggest: best esim for international travel / global esim / esim for multiple countries",
+   "coverage_note": "Every price below is for a plan that covers the provider's own global footprint; where the provider states a country count we print it, and nothing else.",
+   "devices_note": "One eSIM stays installed for several trips: you top up or buy a new plan on the same eSIM rather than swapping cards at each border."
+  },
+  {
+   "slug": "europe",
+   "name": "Europe",
+   "short_name": "Europe",
+   "scope": "regional",
+   "iso": "",
+   "enabled": false,
+   "min_brands": 3,
+   "demand_evidence": "google suggest: best esim for europe / cheapest esim for europe",
+   "coverage_note": "Regional Europe packs, not single-country plans."
+  },
+  {
+   "slug": "asia-pacific",
+   "name": "Asia-Pacific",
+   "short_name": "Asia-Pacific",
+   "scope": "regional",
+   "iso": "",
+   "enabled": false,
+   "min_brands": 3,
+   "demand_evidence": "google suggest: best esim for asia / asia pacific esim"
+  }
+ ]
+}

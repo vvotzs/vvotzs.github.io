@@ -1,0 +1,96 @@
+{
+ "_note": "eSIM 比价专区（P1）要发页的国家清单。只为 enabled=true 且过薄页闸门的国家出 /en/esim/{slug}/。demand_evidence 记的是英文需求的实证来源（Google 联想词 / GSC 曝光），不是人口排序。",
+ "version": 1,
+ "countries": [
+  {
+   "slug": "japan",
+   "name": "Japan",
+   "iso": "JP",
+   "tz": "Asia/Tokyo",
+   "priority": 1,
+   "enabled": true,
+   "min_brands": 4,
+   "demand_evidence": "google suggest: best esim for japan / esim japan unlimited data / cheapest esim for japan",
+   "networks_note": "Local networks used by the plans on this page: SoftBank, KDDI (au), Rakuten.",
+   "esim_devices_note": "Any eSIM-capable phone sold from 2018 on — iPhone XS and later, most Pixel/Galaxy flagships. Carrier-locked handsets will not work.",
+   "durations": [
+    3,
+    5,
+    7,
+    10,
+    14,
+    30
+   ]
+  },
+  {
+   "slug": "italy",
+   "name": "Italy",
+   "iso": "IT",
+   "tz": "Europe/Rome",
+   "priority": 2,
+   "enabled": false,
+   "min_brands": 4,
+   "demand_evidence": "google suggest: best esim for italy"
+  },
+  {
+   "slug": "spain",
+   "name": "Spain",
+   "iso": "ES",
+   "tz": "Europe/Madrid",
+   "priority": 3,
+   "enabled": false,
+   "min_brands": 4,
+   "demand_evidence": "google suggest: best esim for spain"
+  },
+  {
+   "slug": "thailand",
+   "name": "Thailand",
+   "iso": "TH",
+   "tz": "Asia/Bangkok",
+   "priority": 4,
+   "enabled": false,
+   "min_brands": 4,
+   "demand_evidence": "google suggest: best esim for thailand"
+  },
+  {
+   "slug": "united-states",
+   "name": "United States",
+   "iso": "US",
+   "tz": "America/New_York",
+   "priority": 5,
+   "enabled": false,
+   "min_brands": 4,
+   "demand_evidence": "google suggest: best esim for usa / cheapest esim usa unlimited data"
+  },
+  {
+   "slug": "china",
+   "name": "China",
+   "iso": "CN",
+   "tz": "Asia/Shanghai",
+   "priority": 6,
+   "enabled": false,
+   "min_brands": 4,
+   "demand_evidence": "google suggest: best esim for china"
+  },
+  {
+   "slug": "mexico",
+   "name": "Mexico",
+   "iso": "MX",
+   "tz": "America/Mexico_City",
+   "priority": 7,
+   "enabled": false,
+   "min_brands": 4,
+   "demand_evidence": "google suggest: best esim for mexico"
+  },
+  {
+   "slug": "vietnam",
+   "name": "Vietnam",
+   "iso": "VN",
+   "tz": "Asia/Ho_Chi_Minh",
+   "priority": 8,
+   "enabled": false,
+   "min_brands": 4,
+   "demand_evidence": "google suggest: best esim for vietnam"
+  }
+ ]
+}
