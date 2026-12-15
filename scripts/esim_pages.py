@@ -1278,6 +1278,29 @@ def md_for_country(country: dict, model: dict, content: dict) -> str:
     return "\n".join(lines) + "\n"
 
 
+def _per_brand_dates(model: dict) -> list[str]:
+    """Markdown 镜像里的「按品牌读价日」与 stale 计数（Hark 12-15 两次指出时长页 .md 缺这两项，
+    而页面有：某家沿用旧价时，只写一行 Prices read 会看不出来）。"""
+    dates: dict[str, date] = {}
+    for row in model["rows"]:
+        m = re.match(r"^(\d{4})-(\d{2})-(\d{2})", str(row.get("checked_at") or ""))
+        if not m:
+            continue
+        day = date(int(m.group(1)), int(m.group(2)), int(m.group(3)))
+        slug = brand_slug_of(row)
+        if slug not in dates or day > dates[slug]:
+            dates[slug] = day
+    lines = []
+    if dates:
+        lines += ["", "## Per-provider read dates", ""]
+        for slug, day in sorted(dates.items(), key=lambda kv: -kv[1].toordinal()):
+            name = (model["brand_meta"].get(slug) or {}).get("name", slug.title())
+            lines.append(f"- {name}: {day.day} {B._MONTHS_EN[day.month - 1]} {day.year}")
+    if model.get("stale_rows"):
+        lines += ["", f"Rows older than {STALE_DAYS} days: {model['stale_rows']} (marked stale, excluded from the cheapest picks)."]
+    return lines
+
+
 def md_for_duration(country: dict, model: dict, days: int, dm: dict) -> str:
     url = C.SITE_URL + f"en/esim/{country['slug']}/{days}-days/"
     rec = dm["recommended"] or dm["cheapest_any"]
@@ -1288,6 +1311,10 @@ def md_for_duration(country: dict, model: dict, days: int, dm: dict) -> str:
         f"Prices read: {human_day(model['checked'])} (USD, per plan)",
         "",
     ]
+    while lines and lines[-1] == "":
+        lines.pop()
+    lines += _per_brand_dates(model)
+    lines.append("")
     if rec:
         brand = (model["brand_meta"].get(brand_slug_of(rec)) or {}).get("name", rec["brand"])
         lines.append(

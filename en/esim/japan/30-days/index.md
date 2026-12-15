@@ -3,6 +3,14 @@
 Canonical: https://bricksub.com/en/esim/japan/30-days/
 Prices read: 15 Dec 2026 (USD, per plan)
 
+## Per-provider read dates
+
+- Airalo: 15 Dec 2026
+- Yesim: 15 Dec 2026
+- Holafly: 15 Dec 2026
+- Nomad: 15 Dec 2026
+- Saily: 15 Dec 2026
+
 Recommended: Nomad 50 GB / 30 days — $35.00 ($0.70/GB) — https://www.nomadesim.com/japan-eSIM
 
 ## Every provider at this duration
