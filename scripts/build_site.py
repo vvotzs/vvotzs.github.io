@@ -10304,9 +10304,9 @@ def render_prose_guide_page(guide: dict, deals_by_id: dict, en_map: dict, today,
             "itemListElement": pl_items,
         })
 
-    # 常见问题（FAQPage）2026-12-16：原来是工具型指南专属，现在英文指南只要有 FAQ 节就配一段
-    # FAQPage 结构化（问答逐条 = 页面上折叠块里的字，不新写、不改可见内容）。中文页不动。
-    # 工具型指南的 FAQPage 仍走 tool_ld（下面 has_tool 那段），不在这里重复一份。
+    # 常见问题逐条（问答）在下面被工具型指南的 FAQPage 用；2026-12-16 曾在这里给全部英文指南
+    # 也出一段 FAQPage，Hark 审定为违反站规（Google 2023 起 FAQ 富摘要只给政府/健康站），
+    # 那条按 NO-GO 撤掉了，这里只保留收集，不产出节点。
     faq_rows: list[tuple[str, str]] = []
     for sec in guide["sections"]:
         if str(sec.get("key")) != "faq":
@@ -10317,21 +10317,6 @@ def render_prose_guide_page(guide: dict, deals_by_id: dict, en_map: dict, today,
                     q_txt, a_txt = _gd(row["k"], is_en), _gd(row["v"], is_en)
                     if q_txt and a_txt:
                         faq_rows.append((q_txt, a_txt))
-    plain_faq_ld: list[dict] = []
-    if faq_rows and is_en and not has_tool:
-        plain_faq_ld.append({
-            "@context": "https://schema.org",
-            "@type": "FAQPage",
-            "@id": canon + "#faq",
-            "url": canon,
-            "inLanguage": "en",
-            "isPartOf": {"@id": canon + "#article"},
-            "mainEntity": [
-                {"@type": "Question", "name": q_txt,
-                 "acceptedAnswer": {"@type": "Answer", "text": a_txt}}
-                for q_txt, a_txt in faq_rows
-            ],
-        })
 
     # 工具型指南的额外结构化数据：WebApplication（工具本体）+ FAQPage（页面上的常见问题逐条一致）。
     # 注意：不带 offers（全站禁 Product / Offer），用 isAccessibleForFree 表达免费。
@@ -10392,7 +10377,6 @@ def render_prose_guide_page(guide: dict, deals_by_id: dict, en_map: dict, today,
             *prose_itemlist,
             *toc_itemlist,
             *tool_ld,
-            *plain_faq_ld,
             {
                 "@context": "https://schema.org",
                 "@type": "BreadcrumbList",
