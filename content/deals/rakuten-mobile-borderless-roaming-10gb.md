@@ -37,8 +37,8 @@ annual_keep_cost_en: From JPY 1,078 a month for the Saikyo Plan (includes 10 GB 
 online_activation: partial
 local_kyc: true
 euicc_compat: unknown
-euicc_note: 未找到第三方实体 eUICC（eSTK/9eSIM）写入实测。
-euicc_note_en: No test of writing the profile to a third-party physical eUICC (eSTK, 9eSIM) was found.
+euicc_note: ''
+euicc_note_en: ''
 euicc_source: 无（未找到实测）
 comm_note: 日本 Rakuten 本地号，海外漫游含 10GB/月高速数据；不漫游中国大陆（中国不在其漫游覆盖内）。
 comm_note_en: A Japanese Rakuten number with 10 GB a month of high-speed roaming abroad; it does not roam in mainland China, which is not in the roaming list.

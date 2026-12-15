@@ -35,8 +35,8 @@ annual_keep_cost_en: Zero (data only, no number and no monthly fee)
 online_activation: cloud
 local_kyc: false
 euicc_compat: unknown
-euicc_note: 官方只要求 eSIM 兼容且无锁的手机，没有说明能否写入 eSTK / 9eSIM 等实体 eUICC，社区也暂无实测，按未确认处理。
-euicc_note_en: The official requirement is an eSIM-capable, carrier-unlocked phone; nothing says whether a physical eUICC such as eSTK or 9eSIM can take the profile, and the community has no test, so it stays unconfirmed.
+euicc_note: 官方只要求 eSIM 兼容且无锁的手机，没有说明能否写入 eSTK / 9eSIM 等实体 eUICC，兼容性未确认。
+euicc_note_en: The official requirement is an eSIM-capable, carrier-unlocked phone; nothing says whether a physical eUICC such as eSTK or 9eSIM can take the profile, so it stays unconfirmed.
 euicc_source: 未找到（2026-11-23）
 comm_note: 纯数据旅行 eSIM：没有号码，不能打电话、收短信，VoWiFi 不适用；目的地含中国大陆，官方 500MB / 7 天档明确列有 China (mainland)，落地连上当地网络即算激活；能否写入 eSTK / 9eSIM 这类第三方实体 eUICC 官方与社区都没有实测。
 comm_note_en: 'A data-only travel eSIM: no number, no calls or SMS, so VoWiFi does not apply. Mainland China is on the 500MB / 7-day list as China (mainland), and the plan starts when it first connects to a local network. Nothing official or from the community covers writing it to a third-party eUICC such as eSTK or 9eSIM.'

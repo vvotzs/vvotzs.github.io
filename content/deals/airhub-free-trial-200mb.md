@@ -34,7 +34,7 @@ annual_keep_cost_en: ''
 online_activation: cloud
 local_kyc: false
 euicc_compat: unknown
-euicc_note: 官方未提实体 eUICC 兼容性，社区无实测。
+euicc_note: 官方未提实体 eUICC 兼容性。
 euicc_source: 无实测（2026-11-27）
 comm_note: 数据-only eSIM，无号码，不能打电话收短信；试用 200MB／3 天，覆盖 101+ 国家，邮箱即可领。
 comm_source: Airhub 官方免费试用说明与 vs Saily 对比文（2026-10 更新）

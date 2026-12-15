@@ -36,8 +36,8 @@ annual_keep_cost_en: EUR 9.99 a month, cancellable monthly, about EUR 120 a year
 online_activation: cloud
 local_kyc: true
 euicc_compat: unknown
-euicc_note: 官方提供eSIM，但没有第三方实体 eUICC（eSTK／9eSIM）写卡实测，兼容性未确认。
-euicc_note_en: An eSIM option is offered, but no test on a third-party physical eUICC (eSTK, 9eSIM) was found, so compatibility is unconfirmed.
+euicc_note: 官方提供 eSIM，第三方实体 eUICC（eSTK／9eSIM）兼容性未确认。
+euicc_note_en: An eSIM option is offered; third-party physical eUICC (eSTK, 9eSIM) compatibility is unconfirmed.
 euicc_source: 无（未找到实测）
 comm_note: 德国合约卡（Vodafone网），官方未公开支持Wi-Fi Calling，按 unknown 记；中国大陆属非EU漫游，收短信与上网均按漫游价另计，官网未列免费收短信。
 comm_note_en: German postpaid line on the Vodafone network; Wi-Fi Calling is not documented officially, so it is recorded as unknown. Mainland China is non-EU roaming with SMS and data billed at roaming rates; inbound SMS are not listed as free.

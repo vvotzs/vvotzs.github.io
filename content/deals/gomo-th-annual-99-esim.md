@@ -35,7 +35,7 @@ annual_keep_cost_en: THB 99 a year (about $3.1), renewed by buying the annual pa
 online_activation: cloud
 local_kyc: true
 euicc_compat: unknown
-euicc_note: 官方只说支持 eSIM 设备，未提 eSTK / 9eSIM 等实体 eUICC，社区无实测。
+euicc_note: 官方只说支持 eSIM 设备，未提 eSTK / 9eSIM 等实体 eUICC。
 euicc_source: 无实测（2026-11-27）
 comm_note: 含泰国本地号码，可跨网通话与收发短信；流量只在泰国境内，无漫游说明；开卡需泰国身份证。
 comm_source: AIS 官方 GOMO 页面与 AIS Official Shopee 商品条款（2026-11-27，注明 Thai only、30 天内激活、365 天有效期）

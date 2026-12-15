@@ -36,8 +36,8 @@ annual_keep_cost_en: One use or top-up every 180 days; topped-up credit expires 
 online_activation: web
 local_kyc: true
 euicc_compat: unknown
-euicc_note: 官方未提第三方实体 eUICC（eSTK／9eSIM）能否写入，社区暂无实测。
-euicc_note_en: The official pages do not say whether a third-party physical eUICC (eSTK, 9eSIM) can hold the profile, and no community test was found.
+euicc_note: 官方未提第三方实体 eUICC（eSTK／9eSIM）能否写入。
+euicc_note_en: The official pages do not say whether a third-party physical eUICC (eSTK, 9eSIM) can hold the profile.
 euicc_source: 无（未找到实测）
 comm_note: O₂ 网络，含 EU 漫游；未订套餐也未充值时，电话、短信、上网都不能用，连被叫也收不到（官方 FAQ 原文）；180 天不活动先收到短信／邮件预警，再给 30 天，仍未使用即销号、号码回收；充值进来的余额 90 天后作废。
 comm_note_en: 'It runs on the O2 network with EU roaming included. With no plan and no top-up there are no calls, texts or data, and the line cannot even receive calls, as the official FAQ states. After 180 days of inactivity a warning arrives by SMS or email, then 30 more days; after that the SIM is deactivated and the number reassigned. Topped-up credit expires 90 days after the top-up.'

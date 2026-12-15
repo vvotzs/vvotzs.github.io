@@ -34,8 +34,8 @@ annual_keep_cost_en: ''
 online_activation: cloud
 local_kyc: false
 euicc_compat: unknown
-euicc_note: 官方未提第三方实体 eUICC（eSTK／9eSIM）能否写入，社区暂无实测。
-euicc_note_en: The official rules do not say whether a third-party physical eUICC (eSTK, 9eSIM) can hold the profile, and no community test was found.
+euicc_note: 官方未提第三方实体 eUICC（eSTK／9eSIM）能否写入。
+euicc_note_en: The official rules do not say whether a third-party physical eUICC (eSTK, 9eSIM) can hold the profile.
 euicc_source: 无（未找到实测）
 comm_note: 纯流量、无号码；1 天按 24 小时计（官方：激活并连网后每 24 小时算 1 天）；券领取后 15 个日历日内要用，激活走 App「Account - Coupons - To Be Used」；结算按人民币，页面美元金额只是参考。
 comm_note_en: 'Data only, no number. One day means 24 hours: the official rules count each 24-hour period from activation and the first network connection. A claimed voucher must be used within 15 calendar days and activated in the app under Account - Coupons - To Be Used. Charges settle in Chinese yuan, and any dollar figures shown are estimates.'

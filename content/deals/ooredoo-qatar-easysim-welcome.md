@@ -34,8 +34,8 @@ annual_keep_cost_en: Per Hala recharge cycle (period per Ooredoo rules)
 online_activation: cloud
 local_kyc: true
 euicc_compat: unknown
-euicc_note: 未查到实体 eUICC 写入实测。
-euicc_note_en: No third-party eUICC test found.
+euicc_note: ''
+euicc_note_en: ''
 comm_note: 漫游伙伴含中国联通；预付费漫游收短信是否免费官方价目未列明；无 VoWiFi 页面。
 comm_note_en: Roaming partners include China Unicom; whether inbound SMS are free on prepaid roaming is not itemised in the tariff, and there is no VoWiFi page.
 comm_source: ooredoo.qa General Tariff C11-01 + Roaming Rates PDF 2026-11-21

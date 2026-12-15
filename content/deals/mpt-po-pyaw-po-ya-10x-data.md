@@ -32,8 +32,8 @@ annual_keep_cost_en: Per plan top-up (MPT prepaid)
 online_activation: on_site
 local_kyc: true
 euicc_compat: unknown
-euicc_note: 未查到实体 eUICC 写入实测。
-euicc_note_en: No third-party eUICC test found.
+euicc_note: ''
+euicc_note_en: ''
 comm_note: 仅缅甸本地在网用户活动，无中国漫游与 VoWiFi。
 comm_note_en: An on-net Myanmar promotion only, with no China roaming or VoWiFi.
 comm_source: mpt.com.mm Po Pyaw Po Ya 页面 2026-11-21

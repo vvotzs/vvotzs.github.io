@@ -34,8 +34,8 @@ annual_keep_cost_en: Free for 2 months, then JPY 4,378/month
 online_activation: cloud
 local_kyc: true
 euicc_compat: unknown
-euicc_note: 日本运营商普遍有 EID 白名单（社区资料），本条未见逐条实测。
-euicc_note_en: Japanese carriers generally use EID whitelists; no per-brand test found.
+euicc_note: 日本运营商普遍有 EID 白名单（社区资料）。
+euicc_note_en: Japanese carriers generally use EID whitelists.
 euicc_source: iecho.cc（2025-02 更新）
 comm_note: 官网漫游页把中国列入定額国L，语音/短信可漫游、SMS 受信免费；仅新 SIM-only 契约的前 4 个月不能用海外数据。VoWiFi 无官方页面。
 comm_note_en: The official roaming page lists China and allows voice and SMS roaming with free inbound SMS; only overseas data is blocked for the first four months of a new SIM-only contract. No official VoWiFi page.

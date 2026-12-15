@@ -40,7 +40,7 @@ annual_keep_cost_en: Not applicable (one-off 7-day package)
 online_activation: cloud
 local_kyc: true
 euicc_compat: unknown
-euicc_note: 官方未提 eSTK / 9eSIM 等实体 eUICC，社区无实测；QR 码安装，理论上支持写入实体 eUICC 但未验证。
+euicc_note: 官方未提 eSTK / 9eSIM 等实体 eUICC；QR 码安装，理论上可写入实体 eUICC，兼容性未确认。
 euicc_source: 无实测（2026-11-27）
 comm_note: Gother 提供的纯流量 eSIM，10GB/7天，可用于日本、中国、韩国、香港、台湾（含中国大陆漫游），无本地号码、不能收发短信。
 comm_source: Krungthai WEALTH 官方活动页 eSIM 条款（2026-11-27，列明五地适用范围与 7 天有效期）

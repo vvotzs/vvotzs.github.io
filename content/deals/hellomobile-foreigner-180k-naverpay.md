@@ -32,8 +32,8 @@ annual_keep_cost_en: From KRW 15,900/month
 online_activation: partial
 local_kyc: true
 euicc_compat: unknown
-euicc_note: 未查到该品牌实体 eUICC 写入实测。
-euicc_note_en: No third-party eUICC test found for this brand.
+euicc_note: ''
+euicc_note_en: ''
 comm_note: 海外收短信免费；eSIM/USIM 需先到店或便利店取卡再自助开通，非纯云开。VoWiFi 无官方说明。
 comm_note_en: Inbound SMS abroad are free; the SIM is collected in store or at a convenience store and self-activated, so not fully cloud-based. No official VoWiFi statement.
 comm_source: mobile.lghellovision.net FAQ（로밍）/ lg.co.kr 新闻稿 2026-11-21

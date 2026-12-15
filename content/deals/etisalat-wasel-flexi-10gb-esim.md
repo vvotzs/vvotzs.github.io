@@ -35,8 +35,8 @@ annual_keep_cost_en: Per Wasel recharge cycle (amounts per e&'s current rules)
 online_activation: cloud
 local_kyc: true
 euicc_compat: unknown
-euicc_note: 未查到实体 eUICC 写入实测。
-euicc_note_en: No third-party eUICC test found.
+euicc_note: ''
+euicc_note_en: ''
 comm_note: 官方 Wasel FAQ：漫游可免费收短信，漫游伙伴含 China Mobile / China Unicom；VoWiFi 未见官方页面。
 comm_note_en: e&'s Wasel FAQ states inbound SMS while roaming are free and the partner list includes China Mobile and China Unicom; no official VoWiFi page.
 comm_source: eand.ae Wasel FAQ + Standard roaming rates + Preferred Roaming Partners PDF 2026-11-21

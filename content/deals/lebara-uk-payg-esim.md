@@ -33,8 +33,8 @@ annual_keep_cost_en: About GBP 0.76/year (one 19p text every 90 days)
 online_activation: cloud
 local_kyc: false
 euicc_compat: unknown
-euicc_note: 跑 Vodafone 英国网，白卡写 Vodafone 系配置易与 ARA-M 冲突，但无 Lebara 逐条实测。
-euicc_note_en: Runs on Vodafone UK; blank cards often conflict with ARA-M on Vodafone profiles, but no Lebara-specific test found.
+euicc_note: 跑 Vodafone 英国网，白卡写 Vodafone 系配置易与 ARA-M 冲突。
+euicc_note_en: Runs on Vodafone UK; blank cards often conflict with ARA-M on Vodafone profiles.
 euicc_source: nodeseek 沃达丰写卡讨论（2026-06）
 comm_note: 官方帮助页与客服 FAQ 确认支持 Wi-Fi Calling（需 Vodafone 支持机型）；中国为 PAYG 漫游，收短信免费、发 49p。
 comm_note_en: Lebara's help page and FAQ confirm Wi-Fi Calling on supported handsets; China is PAYG roaming with free inbound SMS and 49p to send.

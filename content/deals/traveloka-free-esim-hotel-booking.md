@@ -36,8 +36,8 @@ annual_keep_cost_en: ''
 online_activation: unknown
 local_kyc: false
 euicc_compat: unknown
-euicc_note: 官方未提第三方实体 eUICC（eSTK／9eSIM）能否写入，社区暂无实测。
-euicc_note_en: The official page does not say whether a third-party physical eUICC (eSTK, 9eSIM) can hold the profile, and no community test was found.
+euicc_note: 官方未提第三方实体 eUICC（eSTK／9eSIM）能否写入。
+euicc_note_en: The official page does not say whether a third-party physical eUICC (eSTK, 9eSIM) can hold the profile.
 euicc_source: 无（未找到实测）
 comm_note: 官方页没写运营商、流量额度、有效期，也没写是否含号码，这些要到订房／订票的加购步骤才显示（待核实）；到期后可在提供商处充值加量；eSIM 每台设备只能安装一次。
 comm_note_en: 'The page does not name the operator, the data allowance, the validity period or whether a number is included; those appear only at the add-on step inside a hotel or flight booking (to be verified). Top-ups can be bought from the provider afterwards, and each eSIM installs on one device only.'

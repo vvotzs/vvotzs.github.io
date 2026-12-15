@@ -36,8 +36,8 @@ annual_keep_cost_en: ''
 online_activation: cloud
 local_kyc: false
 euicc_compat: unknown
-euicc_note: 官方只给 App 内安装或二维码；奶昔论坛有人问写入 EasyEUICC 后的名字，无成功实测。
-euicc_note_en: The site only describes in-app install or a QR code; one forum user asked what the profile is called in EasyEUICC and no successful write was reported.
+euicc_note: 官方只给 App 内安装或二维码；奶昔论坛有人问过写入 EasyEUICC 后的命名，尚无人报告写入成功。
+euicc_note_en: The site only describes in-app install or a QR code; one forum user asked what the profile would be called in EasyEUICC, and no one has reported a successful write.
 euicc_source: 无实测（2026-12-14）
 comm_note: 纯流量、无号码，原SIM照常接电话收短信；激活起连续5天、2GB用完即停、不结转；官方条款写明套餐须在购买后90天内激活，所以先领不装也不会立刻作废；出口IP在新加坡（社区实测）；中国大陆：官方Global套餐含中国（须先设kroly APN、大陆网络层过滤照旧），但有社区反馈在大陆无信号，按不保证处理。
 comm_note_en: 'Data only with no number, so the home SIM keeps taking calls and texts; the 5 days run continuously from activation and stop when 2GB is used, with no rollover; the terms require activation within 90 days of purchase, so a pack can sit uninstalled for a while; the exit IP is in Singapore per community tests; mainland China is on the official Global plan (set the kroly APN; the mainland internet rules still apply), but one community report saw no signal there, so treat coverage as unconfirmed.'

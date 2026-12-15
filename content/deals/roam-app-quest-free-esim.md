@@ -32,8 +32,8 @@ annual_keep_cost_en: Zero (free data does not expire and there is no monthly fee
 online_activation: cloud
 local_kyc: false
 euicc_compat: unknown
-euicc_note: 官方没有说明能否写入 eSTK / 9eSIM 这类第三方实体 eUICC，社区也暂无实测，按未确认处理。
-euicc_note_en: Nothing official or from the community confirms writing it to a third-party eUICC such as eSTK or 9eSIM, so it stays unconfirmed.
+euicc_note: 官方没有说明能否写入 eSTK / 9eSIM 这类第三方实体 eUICC，兼容性未确认。
+euicc_note_en: Nothing official says whether a third-party eUICC such as eSTK or 9eSIM can take the profile, so it stays unconfirmed.
 euicc_source: 未找到（2026-11-23）
 comm_note: 纯数据 Global eSIM：没有号码、不能收发短信，Wi-Fi Calling 不适用；官方口径 180+ 国，但没有逐国列出是否含中国大陆漫游；能否写入第三方实体 eUICC 官方无说明。
 comm_note_en: 'Data-only Global eSIM: no number, no SMS and no Wi-Fi Calling; the official claim is 180+ countries but no country list confirms mainland China roaming, and nothing official covers third-party eUICC support.'

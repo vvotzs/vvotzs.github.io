@@ -35,8 +35,8 @@ annual_keep_cost_en: About HKD 60/year by community reports; validity extends wi
 online_activation: cloud
 local_kyc: true
 euicc_compat: unknown
-euicc_note: 未查到 SoSIM 逐条写卡实测；香港卡普遍可用第三方 eUICC，但未验证。
-euicc_note_en: No SoSIM-specific write test found; Hong Kong cards usually accept third-party eUICCs, but this is unverified.
+euicc_note: 香港卡普遍可用第三方 eUICC；SoSIM 本身能否写卡未确认。
+euicc_note_en: Hong Kong cards usually accept third-party eUICCs; whether SoSIM itself takes the profile is unconfirmed.
 comm_note: 官方 Vo-Wi-Fi 仅限香港境内；官方 FAQ 写明实名后在內地上网卡有效期内可免费接收短信。
 comm_note_en: Official Vo-Wi-Fi works inside Hong Kong only; the official FAQ says registered users receive SMS free abroad while the mainland data card is valid.
 comm_source: sosimhk.com 教學/常見問題/新卡變身 2026-11-21

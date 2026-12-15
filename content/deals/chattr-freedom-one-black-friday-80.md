@@ -34,8 +34,8 @@ annual_keep_cost_en: GBP 15/month (GBP 14 from the 6th renewal, GBP 13 from the 
 online_activation: cloud
 local_kyc: false
 euicc_compat: unknown
-euicc_note: 官方未提第三方 eUICC；O2 系 MVNO 常见 EID 白名单，未见逐品牌实测。
-euicc_note_en: No mention of third-party eUICC support; O2-based MVNOs often use EID whitelists, with no per-brand test found.
+euicc_note: 官方未提第三方 eUICC；O2 系 MVNO 常见 EID 白名单。
+euicc_note_en: No mention of third-party eUICC support; O2-based MVNOs often use EID whitelists.
 comm_note: 官方漫游名单只有欧洲 Zone 1/2（EU 加冰岛、挪威、列支敦士登、瑞士、海峡群岛），中国不在内；条款未公布名单外费率，等于大陆用不了。
 comm_note_en: Official roaming covers Europe Zone 1/2 only (EU plus Iceland, Norway, Liechtenstein, Switzerland, the Channel Islands); China is not included and no out-of-zone rates are published.
 comm_source: chattr.co.uk/terms 2026-11-24

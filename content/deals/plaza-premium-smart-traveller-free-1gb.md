@@ -36,8 +36,8 @@ annual_keep_cost_en: ''
 online_activation: cloud
 local_kyc: false
 euicc_compat: unknown
-euicc_note: 官网未提第三方实体eUICC（eSTK／9eSIM）能否写入，社区暂无实测。
-euicc_note_en: The official pages do not say whether a third-party physical eUICC (eSTK, 9eSIM) can hold the profile, and no community test was found.
+euicc_note: 官网未提第三方实体eUICC（eSTK／9eSIM）能否写入。
+euicc_note_en: The official pages do not say whether a third-party physical eUICC (eSTK, 9eSIM) can hold the profile.
 euicc_source: 无（未找到实测）
 comm_note: 纯流量eSIM，无号码；1GB全球漫游一次性发放，官网未公布覆盖国家，也未见大陆漫游说明。
 comm_note_en: Data-only eSIM with no number; the 1GB global roaming allowance is granted once, the site does not publish the covered countries and says nothing about roaming in mainland China.

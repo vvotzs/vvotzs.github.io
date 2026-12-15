@@ -40,8 +40,8 @@ annual_keep_cost_en: ''
 online_activation: cloud
 local_kyc: false
 euicc_compat: unknown
-euicc_note: 官方只给 App 内安装或二维码两种方式，未提第三方实体 eUICC（eSTK／9eSIM）能否写入，社区暂无实测。
-euicc_note_en: The official pages only describe in-app install or a QR code and do not say whether a third-party physical eUICC (eSTK, 9eSIM) can hold the profile; no community test was found.
+euicc_note: 官方只给 App 内安装或二维码两种方式，未提第三方实体 eUICC（eSTK／9eSIM）能否写入。
+euicc_note_en: The official pages only describe in-app install or a QR code and do not say whether a third-party physical eUICC (eSTK, 9eSIM) can hold the profile.
 euicc_source: 无（未找到实测）
 comm_note: 纯流量、无号码（官方条款明写不含电话号码、语音、短信），原 SIM 照常接电话收短信；Area Japan，官方同一档付费套餐写 KDDI 网络，免费档没另写网络；1GB/1 天，从 eSIM 连上可用网络起算 24 小时，不激活不计时；官方 FAQ 说支持热点；1GB 用完即停，官网这一档付费版可加购流量包，免费档能不能加购没写。
 comm_note_en: 'Data only with no number (the official terms exclude phone numbers, voice and SMS), so the home SIM keeps taking calls and texts; Area Japan, with KDDI named on the same paid plan while the free pack names no network; 1GB for 1 day, counted as 24 hours from the moment the eSIM connects to a supported network, so an unactivated pack does not tick; the official FAQ says tethering is available; data stops at 1GB, and the paid version of this plan can top up while the free pack says nothing about top-ups.'

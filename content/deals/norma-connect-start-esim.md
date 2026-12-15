@@ -32,8 +32,8 @@ annual_keep_cost_en: No monthly fee and credit never expires; users top up EUR 5
 online_activation: cloud
 local_kyc: true
 euicc_compat: unknown
-euicc_note: 跑德国电信网，社区没有 NORMA connect 写卡实测，实体 eUICC 兼容性未确认。
-euicc_note_en: Runs on the Telekom network; no NORMA connect test on a physical eUICC was found, so compatibility is unconfirmed.
+euicc_note: 跑德国电信网，实体 eUICC 兼容性未确认。
+euicc_note_en: Runs on the Telekom network; third-party eUICC compatibility is unconfirmed.
 euicc_source: 无（未找到实测）
 comm_note: 支持 Wi-Fi Calling（sim.gratis 比价页 2026-11-22 与 X 实测口径）；中国大陆为非欧盟漫游，收短信实测免费、发短信与上网按漫游价另计，官方价目表未单列收短信费率。
 comm_note_en: Wi-Fi Calling is supported per the sim.gratis comparison page (22 Nov 2026) and user reports; mainland China is non-EU roaming where received SMS are reported free, with sending and data at roaming rates (the official price list does not list inbound SMS separately).

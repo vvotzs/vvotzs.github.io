@@ -30,8 +30,8 @@ annual_keep_cost: ''
 annual_keep_cost_en: ''
 online_activation: cloud
 euicc_compat: unknown
-euicc_note: 官方未提第三方实体 eUICC（eSTK／9eSIM）能否写入，社区暂无实测。
-euicc_note_en: The official page does not say whether a third-party physical eUICC (eSTK, 9eSIM) can hold the profile, and no community test was found.
+euicc_note: 官方未提第三方实体 eUICC（eSTK／9eSIM）能否写入。
+euicc_note_en: The official page does not say whether a third-party physical eUICC (eSTK, 9eSIM) can hold the profile.
 euicc_source: 无（未找到实测）
 comm_note: 含 +357 号码，官方把它定位成「第二个号码，给 WhatsApp／Viber 这类应用用」；€1 是话费余额不是免费通话，通话按 PAYG 资费另扣；250GB 是 30 天本地流量；其他流量档靠本机发短信订购（MB1／MB7／MB30 到 8133）。
 comm_note_en: 'It carries a +357 number and the page pitches it as a second number for WhatsApp, Viber and similar apps; the EUR 1 is call credit rather than free minutes, with calls billed at pay-as-you-go rates; the 250 GB is local data for 30 days, and other data plans are ordered by texting MB1, MB7 or MB30 to 8133 from the phone.'

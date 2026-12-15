@@ -33,8 +33,8 @@ annual_keep_cost_en: USD 27/month after 30 days (USD 324/year)
 online_activation: cloud
 local_kyc: false
 euicc_compat: unknown
-euicc_note: 未查到实体 eUICC 写入实测；美系 MVNO 多沿用 EID 白名单。
-euicc_note_en: No third-party eUICC test found; US MVNOs often inherit EID whitelists.
+euicc_note: 美系 MVNO 多沿用 EID 白名单。
+euicc_note_en: US MVNOs often inherit EID whitelists.
 comm_note: 官方 FAQ 明确支持 Wi-Fi Calling（可配合收验证码）；国际漫游与中国漫游资费未公开。
 comm_note_en: The official FAQ confirms Wi-Fi Calling, which can carry verification codes; international roaming, including China, is not published.
 comm_source: airvoicewireless.com/plans + /device-troubleshooting/wifi 2026-11-21

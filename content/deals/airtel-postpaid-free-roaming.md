@@ -37,8 +37,8 @@ annual_keep_cost_en: From INR 499/month (INR 5,988/year)
 online_activation: cloud
 local_kyc: true
 euicc_compat: unknown
-euicc_note: 未查到实体 eUICC 写入实测。
-euicc_note_en: No third-party eUICC test found.
+euicc_note: ''
+euicc_note_en: ''
 comm_note: Airtel 官方 Wi-Fi Calling 支持但不适用于国际漫游；免费漫游覆盖 180+ 目的地且含免费收短信。
 comm_note_en: Airtel's official Wi-Fi Calling page excludes international roaming; the free roaming pack covers 180+ destinations with free inbound SMS.
 comm_source: airtel.in/wifi-calling/faqs + 2026-10-07 新闻稿 2026-11-21
