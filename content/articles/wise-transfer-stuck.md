@@ -44,7 +44,7 @@ Open the tracker first: log in, go to **Home**, and click the transfer. Wise nam
 
 | Stage | What it means | Who has your money | Normal wait |
 | --- | --- | --- | --- |
-| Your money's being processed | Waiting for your bank | Your bank | Card: instant; Bank: 1–4d; Swift: 1–6d |
+| Your money's being processed | Waiting for your bank | Your bank | Card: instant; Bank transfer: 1–4d; Swift: 1–6d |
 | Money received | Converting & checks | Wise | Varies; checks 2–10 days |
 | Transfer Sent | Paid to recipient's bank | The recipient's bank | A few days (+1d after Complete) |
 
