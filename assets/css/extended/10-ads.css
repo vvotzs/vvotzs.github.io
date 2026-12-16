@@ -12,7 +12,10 @@
   position: relative;
   display: flex;
   flex-direction: column;
-  height: 250px;
+  /* 站长要的是「250 高的广告位」：border-box 下 250 − 上下 padding 6 − 上下边框 2
+     只剩 242，300×250 的素材放不进去（Hark 2026-12-16 NO-GO 就是这条）。
+     所以盒子 258px = 素材 250 + padding 6 + border 2，露出来的素材正好 250 高。 */
+  height: 258px;
   min-height: 250px;
   padding: 3px 0;
   overflow: hidden;
@@ -99,6 +102,6 @@ html.ga-debug .ga-slot:has(ins.adsbygoogle[data-ad-status="filled"])::after {
 
 @media (min-width: 769px) {
   .ga-box {
-    height: 250px;
+    height: 258px;
   }
 }

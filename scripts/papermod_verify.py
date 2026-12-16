@@ -65,6 +65,11 @@ multi_def = [g for g in guides
 check("每页只有一份 __dhGa 定义", not multi_def, ",".join(multi_def[:3]))
 check("列表页无广告格", "ga-slot" not in (PUB / "guides" / "index.html").read_text(encoding="utf-8"))
 
+# 广告格可用高度：border-box 258 − padding 6 − border 2 = 250，300×250 素材才放得下
+css_files = list((PUB / "assets" / "css").glob("stylesheet*.css"))
+css = css_files[0].read_text(encoding="utf-8") if css_files else ""
+check("广告格 258px（净高 250）", "height:258px" in css.replace(" ", ""), css_files[0].name if css_files else "无样式表")
+
 # 中文残留：只看页面上真正显示的内容（去掉 <script>/<style>）与 CSS / JSON / sitemap。
 # 例外说明：static/assets/js/consent.min.js 与 esim-qr.min.js 是「中英成对」的组件脚本
 # （按 <html data-lang> 选文案，英文站只走英文分支），里面另存了一套中文 UI 文案，
