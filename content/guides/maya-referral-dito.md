@@ -23,6 +23,8 @@ Maya is a Philippine e-wallet: sign-up needs a Philippine number that receives S
 - **What it takes**: Enter an invite code at sign-up, upgrade the account with a passport, and make a qualifying first transaction, such as at least ₱100 of load for your own number. See Steps 2 to 4.
 - **Where DITO fits**: A DITO +63 number can register Maya; DITO load in the Maya shop counts as a qualifying transaction, and the ₱50 can go back into DITO load. See Step 1.
 
+{{< ad >}}
+
 ## Step 1: start with a Philippine number that receives SMS
 
 Sign-up needs a Philippine number that can receive texts, and a DITO eSIM gives you one.
@@ -62,6 +64,8 @@ Cash in at least ₱100, then buy ₱100 or more of load or data for your own DI
 Maya says vouchers arrive within 30 days after your sign-up month. Tap Claim under Vouchers on the home screen; the ₱50 lands in your balance for the next DITO top-up.
 
 ![The site owner's ₱50 new-user voucher from the June 2026 round (code and reference ID hidden).](/assets/guides/maya-referral-voucher.webp)
+
+{{< ad >}}
 
 ## Maya's rules: what counts
 

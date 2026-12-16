@@ -25,6 +25,8 @@ Meta's personal AI agent Muse opened to adults in the European Union on 7 Decemb
 - **What it costs**: a free tier with a weekly limit, then Power at $20 a month and Maximum at $100 a month on Meta's page. No euro price is published, so the in-app subscription page is the one to check.
 - **What it does**: email, travel, forms and refunds. Tasks run on a cloud virtual machine and keep going after you close the app, and important actions wait for your approval.
 
+{{< ad >}}
+
 ## Region check: where Muse works today
 
 Muse has opened market by market and Meta has never published a country list, so this is assembled from launch announcements, App Store listing dates and whether muse.ai shows a sign-up form.
@@ -102,6 +104,8 @@ If a service is not in the list, you can ask Muse to build a Custom Connector; t
 
 > [!WARNING]
 > **Custom means your call**: the credentials sit in one store, but how the other side uses your data is down to that provider, not Meta.
+
+{{< ad >}}
 
 ## Approvals: how to set what Muse may do on its own
 

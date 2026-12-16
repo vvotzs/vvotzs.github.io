@@ -23,6 +23,8 @@ alwaysdata is a French managed-hosting provider whose pricing page lists a Free 
 - **Who it suits**: Anyone who wants a long-term, no-cost home for a personal site, a learning project or light scripts, and is fine with a European datacenter and small quotas. See Step 3.
 - **The big catch**: No profit, no 24/7 background services, one free account per person; stop logging in and the profile is suspended, then deleted 30 days later. See Step 2.
 
+{{< ad >}}
+
 ## Step 1: what the Free plan includes
 
 - **1 GB SSD**: Files, email and databases share the 1 GB; backups don't count toward it.
@@ -48,6 +50,8 @@ From the help center's suspension page and the legal notice; breaking them can g
 - **Good for**: A personal static site, blog or portfolio; PHP, Python or Node.js learning projects; practice apps with a small database; light scripts on scheduled tasks (minimum interval 1 minute); and personal email on your own domain.
 - **Not for**: Resource-heavy apps, and anything that needs root.
 - **Access from mainland China**: The servers are in France; latency and reachability vary by network and are unverified.
+
+{{< ad >}}
 
 ## Step 4: from sign-up to a live site
 
@@ -79,6 +83,7 @@ From the help center's suspension page and the legal notice; breaking them can g
 
 - alwaysdata free hosting for life: 1 GB SSD / 256 MB RAM (personal use): Specs, limits and risks.
 - [Free VPS in 2026: only Oracle and Google Cloud](/guides/free-vps-2026/)
+
 ## Sources
 
 - [Prices as light as air](https://www.alwaysdata.com/en/offers/): Free at 0 € a month for life: 1 GB, 256 MB, a quarter CPU, 3 days of backups.

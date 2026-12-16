@@ -29,6 +29,8 @@ Google Fi's free trial lasts seven days, not thirty; the thirty days people reme
 - **Only an upgrade keeps the trial number**: The official route is upgrading to a paid plan; cancelling or letting the trial expire releases it — see Step 6.
 - **No international service**: The trial includes no calls, texts or data outside the US, and the $50 plan's international roaming covers only Canada and Mexico — see Step 7.
 
+{{< ad >}}
+
 ## Step 1: work out which version of the trial you are getting
 
 Read on the same day (13 December 2026), the official pages carry two versions side by side: the landing page is the card-and-renewal version, and the help centre is the no-card version that ends on its own; inside the help centre there is also a 2GB reading. All of them are live and none redirects to another, so the Trial details screen in your Fi app is the only thing that settles it.
@@ -108,6 +110,8 @@ Cancelling after the trial has become a paid plan is a different flow:
 - **Path**: Fi app, Account, Manage plan, Cancel service (same place on the website); there is no termination fee.
 - **Clear the balance first**: An overdue balance must be paid before you can cancel; a phone bought on instalments is charged in full when the account closes.
 - **Final bills**: You receive two final statements; on top of the monthly fee, taxes and government charges usually add 10 to 20 percent.
+
+{{< ad >}}
 
 ## Step 6: the numbers — trial, your own, and what can leave
 

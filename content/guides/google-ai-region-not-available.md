@@ -22,6 +22,8 @@ When Google AI Pro, Gemini or Google AI Studio says it isn't available in your c
 - **Check first**: Sign in and open Google's Terms of Service to read the Country version line, then compare it with the service's official list of available countries.
 - **What you can change**: If the terms country doesn't match where you live, you can ask Google to correct it. A Play country change needs you to be there with a local payment method, and changes must be at least 90 days apart.
 
+{{< ad >}}
+
 ## Step 1: what each region setting controls
 
 - **Where you are right now**: Google AI Studio says you must be located in a supported region. Google One warns that features offered only in some countries may not work if you travel abroad or use an unsupported VPN. When you are signed out, the Terms of Service country version is also set by where you are using Google services.
@@ -54,6 +56,8 @@ When Google AI Pro, Gemini or Google AI Studio says it isn't available in your c
 - **Family groups**: Members of a Google family group can't change their Play country and must leave the group first; a family manager must delete the group.
 - **Balance, points and subscriptions**: Your old country's Play balance stays there and works again only if you switch back; Play Points are lost and your level doesn't carry over; existing subscriptions stay on the old payments profile, so you cancel and resubscribe to use them in the new country, and some may not be offered there.
 - **How long it takes**: The profile can take up to 48 hours to update.
+
+{{< ad >}}
 
 ## Step 5: each service has its own country list
 

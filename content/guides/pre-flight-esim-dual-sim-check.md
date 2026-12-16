@@ -29,6 +29,8 @@ The fear is not running out of data abroad. It is landing, finding a queue at pa
 - **Not testable at home**: Mobile data, hotspot, Wi-Fi Calling over the eSIM and delivery of bank codes. A plan that covers your home country starts its clock the moment you switch it on.
 - **The one switch that matters**: Data Roaming off on the home line. It stops data from triggering a day pass; it does not stop voice or SMS roaming charges.
 
+{{< ad >}}
+
 ## Step 0: make sure the home line can roam where you are going
 
 This comes before the unlock and the install. The home line is the one kept for codes, and if it cannot reach a network in the destination, everything that follows is pointless: no signal means no SMS, and you find that out abroad, where the fix is a call to a carrier you cannot easily make without a working line — and a card that does not support roaming cannot be fixed even by them. Settle two things at home: the carrier has a roaming partner in that country, and roaming is activated for your number.
@@ -102,6 +104,8 @@ Wi-Fi Calling lets the home line send calls and texts over Wi-Fi, and on iPhone 
 - **Emergency calls go home**: In the US, the address you register for E911 is your home address, and emergency calls route to that registered location. Use the local emergency number, not the home one.
 - **Toll-free numbers often fail**: 800 and 888 numbers frequently do not work from abroad, and AT&T's Wi-Fi Calling also cannot dial 211, 311, 511 or 811. Keep a normal-rate international number for the bank.
 - **It is not "Home Line using Cellular Data"**: That phrase appears in Apple's description of the status bar, not as a menu item. What you switch on is Wi-Fi Calling, on the home line, before departure.
+
+{{< ad >}}
 
 ## Will the bank's 2FA text still arrive?
 

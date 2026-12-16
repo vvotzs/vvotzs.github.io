@@ -24,6 +24,8 @@ From 1 December POVNOMAD opens one door a day: a single spin, a travel eSIM of 1
 - **Is ten seconds a day worth it**: At the published odds, spinning all 24 days is worth about 3.7GB in expectation, or 4.2GB with seven days of participation. 78% (82%) of players win at least once, but half of all players end with 2GB or less and only about 8–10% ever land a 10GB or larger prize. Fine as a habit, not a way to avoid buying data. See Step 4.
 - **Deadlines**: Spinning stops at 12:00 German time on 24 December 2026 (19:00 in Beijing, Hong Kong and Singapore). Prizes must be assigned to a destination country by 31 January 2027 or they are forfeited; the eSIM then arrives by email within 14 days and has to be activated within 120 days of delivery. See Step 5.
 
+{{< ad >}}
+
 ## Step 1: check you can enter
 
 Annex 1 of the terms lists 37 countries of residence, checked when you sign up and on every spin. When you choose a prize country you state your residence once; it cannot be changed afterwards, applies to every later prize on that email, and a demonstrably wrong entry can only be fixed through support.
@@ -76,6 +78,8 @@ Treating the 24 days as 24 independent spins at the published odds, a normal spi
 - **Spinning only on 24 December**: 0.57GB in expectation (1.14GB with seven days) and a 14.7% chance of a prize (29.4% with seven days) — by far the best single day.
 
 In time: 24 days at ten seconds each is about four minutes for 3.7GB of travel data in expectation — roughly maps, messages and a taxi app on a short trip. Worth doing in passing, not worth rearranging a trip for, and definitely not worth extra email addresses, which count as manipulation and forfeit prizes already won.
+
+{{< ad >}}
 
 ## Step 5: after a win, redeem or collect, then pick a country
 
@@ -137,6 +141,7 @@ Everyone who confirms an email gets a personal code whether or not they win: on 
 
 - POVNOMAD free trial eSIM: 100MB for 7 days in 52 destinations: The evergreen free tier without the wheel, €0 until 31 December 2026 →
 - [Best Free eSIM Trials in 2026: What You Get and What It Costs](/guides/free-esim-trials/): The free data that does not depend on luck →
+
 ## Sources
 
 - [Advent Calendar 2026](https://povnomad.com/en/advent-calendar/): The wheel, the prize and odds table, travel-country lists, the collector card and the +1GB gift code.

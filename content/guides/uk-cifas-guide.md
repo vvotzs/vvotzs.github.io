@@ -25,6 +25,8 @@ In the UK, when an account is closed or an application is refused, the first thi
 - **How long it lasts**: CIFAS says up to six years for adverse markers (from the date recorded), 13 months for victim markers, and 24 months for Protective Registration.
 - **To remove it**: complain in writing to the filing organisation (final response within 8 weeks), then ask CIFAS for an independent review (aimed at one month), then the Ombudsman within 6 months of that final response.
 
+{{< ad >}}
+
 ## What CIFAS is, and how it differs from a credit agency
 
 CIFAS is a not-for-profit membership body that runs the National Fraud Database. It holds roughly two million records filed by more than 750 member organisations, and members query it in real time when someone applies for an account, credit, insurance, a phone contract or a job.
@@ -110,6 +112,8 @@ Three things worth doing at the same time:
 - **Check your credit files too**: free reports from all three agencies show victim markers, which the DSAR alone will not make obvious in context.
 - **Ignore anyone selling removal**: CIFAS says a DSAR and a complaint are never chargeable and warns against firms promising removal for a fee.
 - **Keep everything**: save the report, letters, emails and application references from this point, because every later step needs them.
+
+{{< ad >}}
 
 ## Getting it removed: three steps up
 

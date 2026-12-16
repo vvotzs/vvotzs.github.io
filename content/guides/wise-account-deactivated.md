@@ -23,6 +23,8 @@ When Wise emails you that your account is deactivated, or a transfer sits in rev
 - **Closure notice or a closed account**: move your money out yourself, or wait for it to be returned automatically. See Cases 3 and 4.
 - **Still unhappy**: file Wise's complaint form; it aims to give a final response within 15 calendar days. See Steps 4 and 5.
 
+{{< ad >}}
+
 ## Step 1: work out which case you are in
 
 Each case has its own route. Find yours, then read the step that follows.
@@ -134,6 +136,8 @@ A complaint review looks at the service you received and whether Wise kept to it
 
 > [!NOTE]
 > **Keep a written record**: save the notice emails, transfer IDs, amounts and dates, and when you sent each document; outside bodies will want them. This is our suggestion, not a Wise requirement.
+
+{{< ad >}}
 
 ## Step 5: still unhappy — bodies by region
 

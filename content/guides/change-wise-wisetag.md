@@ -25,6 +25,8 @@ Your Wisetag is the @handle other Wise users type to send you money. You can't c
 - **The catch**: It's permanent. Support's wording: “This change is permanent, and you won't be able to restore your previous Wisetag.”
 - **Can't find your tag at all?**: Payments → Payment Tools on web and in the app, and in the app it also sits by your profile picture. See “What a Wisetag is and where to find it”.
 
+{{< ad >}}
+
 ## What a Wisetag is and where to find it
 
 Wise's own wording is direct: a Wisetag is a way of receiving money from other Wise customers without needing to share your phone number or account details, and the same @ is what you type to pay them. Wise spells it Wisetag, one word — people search for “Wise tag” — and the tag is always an @ symbol followed by your name and a number, neither of which you can write yourself.
@@ -46,6 +48,8 @@ On iPhone and Android this all happens in the Wise app — no email needed.
 
 > [!NOTE]
 > **Send the new tag out first**: check Payments → Payment Tools for the new tag, then re-send the new link or QR code to anyone who pays you — the previous tag can't be restored.
+
+{{< ad >}}
 
 ## Chinese-name accounts: switch to Latin letters first
 

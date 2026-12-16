@@ -25,6 +25,8 @@ A blocked Lloyds login is rarely one problem. Read the four cases, pick yours, a
 - **Your account is under review**: no timeframe, and support cannot say why. Gather documents, then call 0345 300 0000 (8am–6pm). See Case C.
 - **Your Halifax move failed**: the Halifax app and online banking are closed; logging in to Halifax online banking starts the move, or register for Lloyds. See Case D.
 
+{{< ad >}}
+
 ## The right number: only three lines run at night
 
 Numbers and hours online are often out of date. These are from Lloyds' Call us page, read on 9 December 2026.
@@ -144,6 +146,8 @@ This part is only about the risk and what to do once you are locked out; it is n
 
 > [!WARNING]
 > **Do not buy an address document**: if a forged bill or tenancy is found out, it goes on the CIFAS fraud database for up to six years, and the next bank sees it too.
+
+{{< ad >}}
 
 ## Case D: the Halifax move did not finish
 

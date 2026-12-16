@@ -22,6 +22,8 @@ You bought through TopCashback and days later your earnings page is still empty.
 - **Don't wait too long**: Most retailers allow claims for about 100 days from purchase; the exact limit is in the retailer's terms on its offer page. See Step 1.
 - **Be patient**: The UK site says usually 1 to 3 months and the US site 2 to 3 months, while the retailer and its network check the order. See Steps 2 and 3.
 
+{{< ad >}}
+
 ## Step 1: work out whether you're on the UK or the US site
 
 The claim form, the deadline and the processing time all differ; read the two lines below first.
@@ -90,6 +92,8 @@ Crossed-out cashback means the retailer marked the purchase ineligible; sometime
 
 > [!NOTE]
 > **You can challenge it**: If you disagree, submit a Declined Cashback Claim from the same claims page and TopCashback will challenge it with the retailer.
+
+{{< ad >}}
 
 ## Step 5: fewer missed orders next time
 

@@ -25,6 +25,8 @@ Codex student credits go through SheerID, and the failures come in only a few sh
 - **Verified but no credits**: Check you are signed in to the same ChatGPT account, then look at the Codex usage page in the personal workspace; if it is still missing, contact OpenAI Support. See Case 3.
 - **School not found**: Search the full name in SheerID's school field and use "Don't see your school? Request to have it added". See the school section.
 
+{{< ad >}}
+
 ## Case 1: Verification Limit Exceeded
 
 OpenAI files this under "already verified, but the claim keeps returning you to the verification page": usually you are signed in to a different account than the one you verified with. SheerID's verification is tied to your personal information, name, school and date of birth, not your email, so entering the same details from another account can trigger "Verification Limit Exceeded".
@@ -52,6 +54,8 @@ OpenAI's steps are: confirm the account, return to the offer page, then check th
 
 - **Where to look**: OpenAI's help page says to check the personal workspace of the ChatGPT account you claimed with.
 - **Running out**: OpenAI says you can buy more credits to extend Codex usage once the balance is gone.
+
+{{< ad >}}
 
 ## When SheerID cannot find your school
 

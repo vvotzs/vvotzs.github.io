@@ -24,6 +24,8 @@ Cloudflare open-sourced security-audit-skill in June 2026 and it now carries 84,
 - **How to read the report**: `confirmed`, `unclear` and `not checked` are the second check's verdicts, and `conditional` marks a finding that carries `Holds if: ...`; the default audit never produces `needs_validation`. See Step 3.
 - **Why one run is not enough**: Cloudflare measured a single run at roughly half of what repeated runs find in total, so important code gets two runs. See Step 4.
 
+{{< ad >}}
+
 ## Step 1: three things to have before installing
 
 Install by copying the repository's `skills/security-audit` into your agent's skills directory, or by handing the README to the agent and asking it to install; the documentation does not list a Cloudflare service signup as a prerequisite, and the scripts pull in nothing beyond Node and git.
@@ -54,6 +56,8 @@ Every finding is one model's claim from reading source, checked by a second mode
 - **not checked**: a finding the second check never reached; the final report lists these separately so you can see the gap.
 - **needs_validation**: the six-phase verdict for a lead with an exact unresolved fact and no severity, where a lead stays when no sandbox was available; the default audit does not use this word.
 - **Refuted and not security**: findings the second check disproved or found to have no security effect, listed with the reason so you can check the checker.
+
+{{< ad >}}
 
 ## Step 4: why one pass is not enough
 

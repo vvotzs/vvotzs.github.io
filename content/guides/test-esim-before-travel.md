@@ -30,6 +30,8 @@ Testing a travel eSIM before you fly goes wrong in one predictable way: people i
 - **Testable, Wi-Fi Calling**: switch it on, then place a call with Airplane mode plus Wi-Fi; a connected call proves the switch and the account — see Step 5.
 - **Not testable**: data, hotspot, speed, Wi-Fi Calling from abroad and how apps see you. All of that waits for landing.
 
+{{< ad >}}
+
 ## Step 1: check that this phone can hold an eSIM
 
 This step costs nothing and takes five minutes, and everything else rests on it: a locked or incompatible phone refuses a perfectly good plan.
@@ -80,6 +82,8 @@ Wi-Fi Calling is one of the few things you can genuinely test before flying: swi
 - **Turn it on before departure**: Verizon states that an iPhone must be connected to the Verizon network in the US to activate Wi-Fi Calling, and that it cannot be switched on after you leave; Android phones usually activate over any connection.
 - **How to test it**: Airplane mode on, Wi-Fi on, call a family member or your own second number. If it will not connect, the carrier side is not provisioned yet.
 - **Billing and country limits**: calls to home-country numbers are free, calls to other countries follow each carrier's international plan, and some countries block Wi-Fi Calling outright — the figures, the day-pass triggers and the 13-destination list live in our pre-flight dual-SIM guide, not repeated here.
+
+{{< ad >}}
 
 ## What cannot be tested: data, hotspot, speed, and how apps see you
 

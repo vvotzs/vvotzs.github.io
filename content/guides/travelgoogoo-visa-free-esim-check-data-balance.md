@@ -24,6 +24,8 @@ Redeemed the free Travelgoogoo eSIM with an Asia-Pacific Visa card and now canno
 - **Allowance**: Infinite 2GB global + 2GB APAC; Signature 1GB + 1GB; Platinum 1GB global, all valid for 365 days. See Step 1.
 - **Where the value is**: 1–4GB is for arrival day. The unlimited messaging is the main course: after the data is gone, texts, photos and voice calls keep working for the full year. See Step 5.
 
+{{< ad >}}
+
 ## Step 1: check what your card gets
 
 The allowance depends on the tier, so match your card before redeeming.
@@ -65,6 +67,8 @@ The 1–4GB is high-speed data. When it runs out you are not cut off: messaging 
 - **Enough for**: a ride from the airport, finding the hotel, telling family you landed, and the gap before you buy a local eSIM.
 - **Not enough for**: video, hotspot, system updates, offline map downloads; background sync counts too.
 - **When it runs out**: send Boost in WhatsApp to buy more at member rates (20% off), or buy a local SIM, which is usually cheaper.
+
+{{< ad >}}
 
 ## Four traps PTT users hit
 

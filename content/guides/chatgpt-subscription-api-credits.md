@@ -23,6 +23,8 @@ This isn't free credit but a benefit attached to a paid subscription: Pro 100/20
 - **When you can claim**: The paid subscription must have been active for seven days. Changing Pro tiers can create a new subscription with the billing provider, restarting the wait. See Step 2.
 - **Does it renew**: Once linked, it is granted automatically each billing period; unused credit expires at the end of the cycle and does not roll over. See Step 4.
 
+{{< ad >}}
+
 ## Step one: check the subscription and seat qualify
 
 ### Only these plans qualify
@@ -56,6 +58,8 @@ The credit covers paid API usage billed to the linked organization, including Re
 - **ChatGPT and API bill separately**: The subscription is billed by ChatGPT and API usage by the organization; the credit only offsets the latter.
 - **Codex via API key**: OpenAI says this usage isn't covered; don't treat it as extra Codex capacity.
 - **Teammates need separate access**: A Business seat doesn't grant API organization or project access; invite teammates separately.
+
+{{< ad >}}
 
 ## Step four: unused credit expires with the cycle
 

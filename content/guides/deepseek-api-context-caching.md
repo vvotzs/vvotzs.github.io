@@ -24,6 +24,8 @@ DeepSeek's API turns on disk-based context caching for every user by default, wi
 - **How to confirm**: Read prompt_cache_hit_tokens and prompt_cache_miss_tokens in the response's usage. See Step 4.
 - **Add off-peak**: Every rate halves outside peak hours, so run batch jobs then. See Steps 1 and 5.
 
+{{< ad >}}
+
 ## Step 1: know the prices and the peak hours
 
 Prices are USD per million tokens, off-peak first with the peak rate in brackets.
@@ -61,6 +63,8 @@ DeepSeek adds two fields to usage in each response:
 - **prompt\_cache\_hit\_tokens**: Input tokens in this request served from cache, billed at the hit rate.
 - **prompt\_cache\_miss\_tokens**: Input tokens in this request not served from cache, billed at the miss rate.
 - **Hit rate**: Divide hits by hits plus misses. Log both fields; if several requests with the same prefix still show 0 hits, check the prefix for timestamps, IDs or other changing values.
+
+{{< ad >}}
 
 ## Step 5: do the maths and pick your hours
 

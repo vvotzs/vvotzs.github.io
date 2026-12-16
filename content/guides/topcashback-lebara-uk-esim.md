@@ -24,6 +24,8 @@ The UK version pays better: Lebara's 5GB plan runs at £1.48 a month on promo, a
 - **New-member bonus**: Joining through an invite link and reaching £10 of tracked cashback usually brings a bonus (commonly £10), but it typically pays by BACS to a UK bank account, so it's unreachable without one. See Step 1.
 - **Net result**: About £23 (£26 minus £2.96), up to roughly £33 if the bonus can be withdrawn, provided both orders track and are approved. See Step 5.
 
+{{< ad >}}
+
 ## Step 1: block nothing, browse clean, join the UK site
 
 TopCashback records that an order came from it through cookies and redirects. Ad blockers, Brave Shields and some privacy extensions break that chain, and claims afterwards are painful.
@@ -64,6 +66,8 @@ Lebara's checkout asks whether the plan is for an iPhone Air, a phone that only 
 
 > [!NOTE]
 > **Officially: activate in the UK**: Lebara's official line is that a new eSIM has to be activated in the UK. Some users report activating from abroad (a public test in November 2026), but that's a grey area: if it fails, refund it or have someone in the UK activate it. Don't put an important number on this line.
+
+{{< ad >}}
 
 ## Step 4: mimic a UK activation from abroad
 

@@ -23,6 +23,8 @@ The usual ways an eSIM install fails: Download Failed with java.net.SocketTimeou
 - **No room**: 8.1 / 4.8 means the eUICC is out of space; delete expired or unused eSIMs and retry. See Step 4.
 - **Installed but no signal**: on iPhone, work through airplane mode, the line toggle, a restart and carrier settings. See Step 5.
 
+{{< ad >}}
+
 ## Step 1: look up your code
 
 Subject Code and Reason Code are SGP.22 status codes: the first names what failed, the second why. Each line gives where it sits in the spec (section and table in v2.6.1); codes we could not find in the text are left out.
@@ -73,6 +75,8 @@ Apple's order: after each step, open Control Center and see whether the carrier 
 3. Restart the phone.
 4. Settings > General > About, and check the eSIM section for a carrier settings update.
 5. If it still fails, contact the carrier or eSIM seller with the exact error and your IMEI or EID; on iOS 18 or later the Apple Support app can run extra diagnostics.
+
+{{< ad >}}
 
 ## Other causes: carrier locks, regions and reinstalling
 

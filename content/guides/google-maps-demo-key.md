@@ -23,6 +23,8 @@ The Maps Demo Key is Google's free way into Google Maps Platform for prototyping
 - **What you get**: 100 requests a day to each supported API, counted per API and reset the next day. See Step 3.
 - **What it is for**: Testing and prototyping only, never production, covering Maps JS, Places (New), Geocoding v4, Compute Routes, Weather and more. See Steps 2 and 5.
 
+{{< ad >}}
+
 ## Step 1: check eligibility and claim the key
 
 - **Account**: A personal Google Account such as an @gmail.com address; Google Workspace corporate accounts are not eligible.
@@ -53,6 +55,8 @@ The Maps Demo Key is Google's free way into Google Maps Platform for prototyping
 - **Where it lands**: The key is stored in the project's secrets as GOOGLE_MAPS_PLATFORM_KEY, which your generated code reads as an environment variable.
 - **Enable it by hand too**: Settings, then Integrations, then Google Maps Platform, or paste an existing key under Settings and Secrets.
 - **Same quota**: A key issued through AI Studio is still a Demo Key with 100 calls a day per API.
+
+{{< ad >}}
 
 ## Step 5: what to change before production
 

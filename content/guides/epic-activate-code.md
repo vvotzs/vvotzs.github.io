@@ -27,6 +27,8 @@ This guide follows the order the problems hit: which of the three entrances take
 - **A game key or DLC code**: redeem it in the store at store.epicgames.com/redeem or in the account at epicgames.com/account/code-redemption (fortnite.com/redeem simply forwards to the store page).
 - **A card**: a Fortnite gift card goes to epicgames.com/redeem, a V-Bucks card to fortnite.com/vbuckscard — the two are different systems and neither is a game code.
 
+{{< ad >}}
+
 ## Step 1: what epicgames.com/activate actually is
 
 Epic uses two words that translate alike: "activate" signs a device in, "redeem" exchanges a code. The activate page is the first kind.
@@ -77,6 +79,8 @@ This is one of the most common dead ends.
 - **Check every account**: a code is redeemed once; if it was redeemed on a second Epic account years ago, the library of the account you are using stays empty.
 - **Check the purchase history (this page's judgment)**: the store's purchase history usually lists a redemption even when the library filter hides the game; reset the filters before deciding anything.
 - **Then the retailer**: 19010's page sends the buyer to the retailer with proof of purchase; who redeemed the code is something only the seller's side can see (this page's judgment).
+
+{{< ad >}}
 
 ## Step 6: region locked — account country, cards, and readers in mainland China
 

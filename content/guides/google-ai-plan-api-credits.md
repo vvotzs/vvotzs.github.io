@@ -22,6 +22,8 @@ Most people sign up for Google AI Pro or Ultra for the Gemini app and the storag
 - **Who it suits**: People already paying for Pro or Ultra who want the Gemini API for scripts, coding tools or small apps; subscribing just for the credit doesn't add up, since it's about half the monthly price. See Step 3.
 - **The big catch**: Months before you create a developer profile aren't paid out; on the Gemini API you must prepay at least $5 first, and the credit stops applying when that prepaid balance hits zero. See Steps 2 and 4.
 
+{{< ad >}}
+
 ## Step 1: how much each plan gets
 
 Amounts from the Developer Program benefits FAQ and the Google One plan table; prices are US prices.
@@ -67,6 +69,8 @@ It's a Google Cloud promotional credit, not extra usage in the Gemini app.
 - **Prepay $5 first**: On a Prepay billing account the Gemini API only draws promotional credits when there's some of your own balance in it; credits are spent before the prepaid money. If the prepaid balance hits zero, credits pause and every API key on that billing account returns HTTP 402 until you top up.
 - **Prepaid money expires too**: Prepaid credit expires 12 months after purchase, isn't refundable and only pays for the Gemini API; billing runs about 10 minutes behind, so batch jobs and agents can overshoot the balance or a project spend cap.
 
+{{< ad >}}
+
 ## Regions and account limits
 
 - **Personal accounts only**: Google AI plans are only for personal Google Accounts, not Workspace; the credit is claimed with the primary subscriber's personal @gmail.com account.
@@ -97,6 +101,7 @@ It's a Google Cloud promotional credit, not extra usage in the Gemini app.
 - Gemini API free tier: Gemini 4 Live and Hydrogen at $0: The free tier that needs no plan or card.
 - Google Cloud $300 for new customers / 90 days: The welcome credit, which can't pay for the Gemini API.
 - [Free AI API credits in 2026](/guides/free-ai-api-credits/): Free model and search API credits with no subscription.
+
 ## Sources
 
 - [Google Developer Program Benefits FAQ](https://developers.google.com/profile/help/benefits): $10, $40 and $100 by plan, issue dates, USD grants, 12-month expiry, eligible products and billing account settings.

@@ -22,6 +22,8 @@ Sendwave is an FCA-regulated remittance app (WorldRemit Ltd). Enter an invite co
 - **What it takes**: A new user who has never completed a Sendwave transaction, code entered before the first transfer; common reports say you need a UK number, a UK card and a passport. See Step 1.
 - **Where it lands**: Pick a Philippine Maya wallet as the recipient and it arrives in pesos, ready for DITO load or everyday spending in Maya. See Step 3.
 
+{{< ad >}}
+
 ## Step 1: install Sendwave and sign up for the UK
 
 Have a registered Maya wallet ready first, and note the name and +63 number it was opened with.
@@ -50,6 +52,8 @@ Pick a Philippine Maya wallet as the recipient and it arrives in pesos.
 - **Check, then confirm**: The summary shows the +£10 credit and the fee; confirm from there.
 
 It should reach Maya within minutes, converted to pesos on the sent amount plus the credit.
+
+{{< ad >}}
 
 ## What Sendwave's terms say
 

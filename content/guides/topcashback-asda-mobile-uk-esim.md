@@ -25,6 +25,8 @@ This one is simpler than the Lebara route: Asda Mobile's 3GB one-month plan is a
 - **Net result**: About £9 (£14 minus £5), provided the cashback tracks and is approved. If it doesn't, you still have a month of 3GB and a working UK number for £5. See Step 5.
 - **Who it suits**: Anyone who wants a long-lived UK number for texts and a little data, or needs a UK number for sign-ups without a monthly bill. Cashback alone isn't a reason to order if the line is useless to you.
 
+{{< ad >}}
+
 ## Step 1: turn off blockers, open a clean window, then join the UK site
 
 ### Why you can't order with blockers on
@@ -68,6 +70,8 @@ Asda Mobile's one-month PAYG plan now offers eSIM at checkout (on 6 December 202
 
 > [!NOTE]
 > **Wi-Fi Calling isn't instant**: Asda Mobile says Wi-Fi Calling is free for all customers, but new customers can use it seven days after activation. Switch it on in settings and wait for the carrier label.
+
+{{< ad >}}
 
 ## Step 4: stop auto-renewal and keep the line on the 180-day rule
 

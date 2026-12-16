@@ -25,6 +25,8 @@ Skydive is the interface OpenAI announced on 14 December 2026: speak or type at 
 - **It eats your allowance**: 5 hours a week on Pro 100, 10 on Pro 200, 25 on Pro 500 at Default speed (2.7 at Fastest), 5 on Business Premium — OpenAI's estimate for spending the whole allowance on Skydive, not a separate quota (see step 3).
 - **The price is not small**: Pro 100 is $100 a month, and a Business Premium seat is $100 a month billed annually (see step 4).
 
+{{< ad >}}
+
 ## Step 1: check whether you can open it at all
 
 - **System**: only the ChatGPT desktop app for macOS. OpenAI's Availability section says a Windows user who upgrades the plan still will not get Skydive on that computer.
@@ -55,6 +57,8 @@ Skydive is the interface OpenAI announced on 14 December 2026: speak or type at 
 - **Pro in the UK and Europe cannot use it**: Skydive is not open to Pro there yet. A Business Premium seat works in those places, but OpenAI does not present it as a swap, and Business is a workspace product rather than a personal plan.
 - **Credits after the allowance runs out**: OpenAI says Pro users may be able to buy credits in Settings, then Usage, and Business workspaces can spend workspace credits where they have permission.
 - **No official "cheapest trial"**: neither the announcement nor the help page names a cheapest combination. The figures above are the plan prices OpenAI publishes; credits bought after the allowance runs out are extra, checked on 15 December 2026.
+
+{{< ad >}}
 
 ## Step 5: privacy and control
 

@@ -22,6 +22,8 @@ Fo is Wajo's AI errand agent: it makes calls, sends emails, coordinates in group
 - **Without an invite**: Plain sign-up gives Fo Mini: 1,000 tasks a day, reset daily, and no Claude connector. See Fo Mini vs OG Fo.
 - **What matters**: The link must come from someone on OG Fo or higher; an invite from a Fo mini user gives Fo mini. See Step 1 and the FAQ.
 
+{{< ad >}}
+
 ## Step 1: open an OG Fo invite link and sign up
 
 ### Invite link: 9RZJ5H5Z (OG Fo)
@@ -47,6 +49,8 @@ By default it confirms the item, total and store before each payment.
 On the web, open Settings > Fo MCP and add it as a custom connector as the page shows.
 
 Once connected, Fo is callable from Claude, ChatGPT and Claude Code.
+
+{{< ad >}}
 
 ## Fo Mini vs OG Fo
 

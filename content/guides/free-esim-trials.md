@@ -24,6 +24,8 @@ Free eSIM allowances keep shrinking: one brand halved its gift data, another jus
 - **You already hold a card or a membership**: Visa, Mastercard and membership tiers convert into 1GB–100GB of data without extra spend. See Bundled with a card, a ticket or a membership.
 - **Worried the rules will move**: read Special rules and recent changes first — Firsty has stopped in 26 destinations and Eskimo cut 500MB to 250MB.
 
+{{< ad >}}
+
 ## The full comparison: 23 offers, allowances and mainland access
 
 At the same allowance, compare the strings before the gigabytes: no-card offers first, hotspot support is a bonus, and anything valid for a few days is for arrival day only.
@@ -92,6 +94,8 @@ These free offers hang on something you already hold: a Visa card, a membership 
 - **Klook**: 500MB-3GB voucher, 500MB at sign-up, 2x1GB or 2x3GB by tier; purchase only.
 - **Opera**: 3GB / 3 days, Avatar, eSIM, Claim now; 11 markets, from arrival.
 - **Jetpac**: 4x100MB a year, Claim once, 4x100MB a year; 10 countries, local number.
+
+{{< ad >}}
 
 ## Special rules and recent changes
 

@@ -22,6 +22,8 @@ Hitting a usage limit halfway through a Claude Code task is the most common inte
 - **Two limits**: The 5-hour limit starts with your first message and resets in full five hours later (see Step 2); the weekly limit resets at a fixed day and time assigned to your account (see Step 3). Verified Ultra accounts have no 5-hour limit.
 - **Where to check**: Settings > Usage on claude.ai shows the current session and the next reset; in Claude Code, use /usage. The four options at the limit are in Step 4.
 
+{{< ad >}}
+
 ## Step 1: know which plan you are on
 
 Prices are US web prices from claude.com; in-app prices can differ. Anthropic gives multiples of Pro rather than fixed message counts.
@@ -56,6 +58,8 @@ The weekly limit covers all models and resets once a week at a fixed time assign
 
 > [!WARNING]
 > **Check ANTHROPIC\_API\_KEY**: If the ANTHROPIC\_API\_KEY environment variable is set, Claude Code authenticates with that key and you're billed for API usage instead of using your subscription. To stay within the plan, decline the API credit option and check what's left with /status.
+
+{{< ad >}}
 
 ## Step 5: ways to save usage, from the official docs
 

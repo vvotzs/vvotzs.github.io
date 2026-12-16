@@ -68,6 +68,40 @@ def split_fm(text: str) -> tuple[dict, str]:
     return yaml.safe_load(m.group(1)) or {}, text[m.end():]
 
 
+AD_MARK = "{{< ad >}}"
+
+
+def insert_ads(text: str) -> str:
+    """正文里插 2 个广告格（站长 2026-12-16 批准，照 MakeUseOf 的摆法）：
+    第 1 格在导语 + 「先说结论」那一节之后，第 2 格在长文的中段（≥6 节才有），
+    第 3 格由模板放在正文末尾、相关指南之前。首页与列表页不插。"""
+    parts = re.split(r"(?m)^## ", text)
+    intro, sections = parts[0], ["## " + p for p in parts[1:]]
+
+    def join(chunks: list[str]) -> str:
+        return "\n\n".join(c.strip("\n") for c in chunks if c.strip("\n"))
+
+    if len(sections) >= 2:
+        head, tail = sections[:1], sections[1:]
+        blocks = [intro, *head, AD_MARK, *tail]
+    else:
+        blocks = [intro, AD_MARK, *sections]
+
+    # 长文：在中段那节之前再插一格（跳过末尾的 Sources / Caveats / Related 三节）
+    if len(sections) >= 6:
+        mid = len(sections) // 2
+        while mid > 2 and re.match(r"##\s+(Sources|Caveats|Related|FAQ)", sections[mid]):
+            mid -= 1
+        if mid >= 2:
+            return _two_marks(intro, sections, mid)
+    return join(blocks)
+
+
+def _two_marks(intro: str, sections: list[str], mid: int) -> str:
+    chunks = [intro, *sections[:1], AD_MARK, *sections[1:mid], AD_MARK, *sections[mid:]]
+    return "\n\n".join(c.strip("\n") for c in chunks if c.strip("\n"))
+
+
 def convert_body(body: str, slug: str) -> str:
     text = body.replace("\r\n", "\n")
 
@@ -92,8 +126,9 @@ def convert_body(body: str, slug: str) -> str:
 
     # 收尾空白
     text = re.sub(r"[ \t]+$", "", text, flags=re.M)
-    text = re.sub(r"\n{3,}", "\n\n", text).strip() + "\n"
-    return text
+    text = re.sub(r"\n{3,}", "\n\n", text).strip()
+    text = insert_ads(text)
+    return text + "\n"
 
 
 def norm_date(value: str) -> str:

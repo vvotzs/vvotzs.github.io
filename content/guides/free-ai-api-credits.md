@@ -25,6 +25,8 @@ AI platforms keep handing out credits, but most are one-off, card-gated or gone 
 - **Validity varies widely**: Nebius 90 days, Gladia a year, E2B one-off, Isaacus 2 months, iFlytek 31 days; Exa resets monthly and OpenRouter daily. See Step 1.
 - **To run for $0**: OpenRouter as the brain, Exa for search, E2B to run code and Gladia for audio; the four together cost nothing for a year. See Step 4.
 
+{{< ad >}}
+
 ## Step 1: compare the nine offers side by side
 
 Check the strings before the dollar value: no-card and monthly-resetting first, one-off or ID-gated offers only if you can use them inside the window.
@@ -50,6 +52,8 @@ An email or GitHub login is all these five need, and with no card there is no su
 - **Gladia**: €50 (about 312 h), Email or Google; ~312 hours async; audio trains by default.
 - **OpenRouter**: $0 models, Create a key, call :free models; 20 a minute, 50 a day.
 - **Exa**: $10/mo + $40 codes, Redeem EXA20FREEBUFF and EXA20FIRESHIP; codes can expire.
+
+{{< ad >}}
 
 ## Step 3: four that need a card or a Chinese ID
 

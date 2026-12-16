@@ -22,6 +22,8 @@ Most free credits for AI startups come by one of two routes: programs you apply 
 - **Through a VC or partner**: API credits from OpenAI and Anthropic, Google's Scale tiers, AWS Activate Portfolio, Modal, Cloudflare's higher tiers and TinyFish Tier 2 all depend on a partner VC, an accelerator or a set funding stage. See Step 1.
 - **The big catch**: Credits may not reach the model you want: Google's exclude third-party models, Anthropic's don't work on AWS, Google Cloud or Azure, and Cloudflare's no longer cover Workers AI for startups joining from 1 Dec. See Step 2.
 
+{{< ad >}}
+
 ## Step 1: work out which route you're on
 
 ### Programs you can join without funding
@@ -58,6 +60,8 @@ If you're unsure whether your investor is a partner, asking them is fastest.
 - **Microsoft: Azure OpenAI and Foundry**: The FAQ lists Foundry Tools, Azure OpenAI and Azure Machine Learning as eligible; which models and billing types count is best checked in the Azure portal.
 - **The other way round: Anthropic credits stay off cloud**: Claude Startups credits only work on the first-party API via Claude Console. To run Claude on Bedrock or Google Cloud you'd rely on those clouds' own credits.
 
+{{< ad >}}
+
 ## Step 3: get the paperwork ready
 
 1. Set up an email on your website's domain: Google, Cloudflare, ElevenLabs and TinyFish all reject personal addresses, and Google wants the receiving Google Cloud account run by a user on that domain.
@@ -93,6 +97,7 @@ If you're unsure whether your investor is a partner, asking them is fastest.
 - Adobe for Startups: 12 months of Firefly Pro Plus and more: Another startup program, for AI creative tools.
 - [AWS, Oracle, Azure and Google Cloud free tiers compared](/guides/cloud-free-tier-comparison/): Always free, trial credits and startup programs in full.
 - [Free AI API credits in 2026](/guides/free-ai-api-credits/): Model API credits you can get as an individual.
+
 ## Sources
 
 - [Claude for Startups program](https://claude.com/programs/startups): Cohort full, partner offers up to $45,000, up to $100K API credits via partner VCs, first-party API only.

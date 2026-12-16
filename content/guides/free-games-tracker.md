@@ -28,6 +28,8 @@ This is a calendar of limited-time free games: Epic and Steam hand out full game
 - [**DAVE THE DIVER – Godzilla Content Pack** ↗](https://store.playstation.com/en-us/product/UP8236-PPSA19115_00-0215443120330132): a time-limited free DLC on the PS Store, free until 31 Dec and kept once claimed; the base game is needed to play.
 - [**Skull and Bones Deluxe** ↗](https://store.epicgames.com/p/skull-and-bones--deluxe-edition): free on Epic until 18 Dec, the $39.99 naval RPG.
 
+{{< ad >}}
+
 ## Ended
 
 - [**Julai** ↗](https://store.epicgames.com/p/julai-03ca17): Epic giveaway ended 15 Dec; the $9.99 space shooter.

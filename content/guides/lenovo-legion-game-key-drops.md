@@ -23,6 +23,8 @@ Lenovo's Legion Gaming Community runs Game Key Drops all year, several a month, 
 - **What you need**: A Legion Gaming Community account (Lenovo ID) and an email-verified Twitch account, both ready before the drop. See Step 2.
 - **The catch**: Keys are limited and the page only loads its claim widget after you refresh at start time; the 2 December Fallout: New Vegas drop ran dry the same day. See Step 4.
 
+{{< ad >}}
+
 ## Step 1: the December drops
 
 - [16 Dec 17:00 UTC · Slowly Sliding Ducks](https://gaming.lenovo.com/game-key-drops/post/coming-soon-slowly-sliding-ducks---game-key-drops-5KyRTjHjgaezSfd): Official drop page; $1.99 on Steam, a co-op pool party for 8 to 16 players.
@@ -46,6 +48,8 @@ Lenovo's Legion Gaming Community runs Game Key Drops all year, several a month, 
 3. Complete the Twitch follow confirmation in Gleam.
 4. Link your Legion Gaming Community account in Gleam; a new tab opens for validation, so cookies have to be on.
 5. When the Key Voucher appears, go to Gamesplanet, sign in with your Lenovo ID and redeem it for the Steam key, then activate it in the Steam client under Games > Activate a Product on Steam.
+
+{{< ad >}}
 
 ## Step 4: limited keys, and what running dry looks like
 

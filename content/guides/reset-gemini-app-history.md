@@ -22,6 +22,8 @@ To give Gemini a fresh start, most people clear the app's cache or reinstall it,
 - **In the cloud**: In Gemini History choose Delete > All time, and turn History off to stop saving. With History off, new chats are still kept with your account for around two months; they just don't appear in your history.
 - **Don't miss**: Your instructions for Gemini (Saved info in some regions), public links and connected apps each have to be cleared in their own settings. See Step 5.
 
+{{< ad >}}
+
 ## Step 1: clear the app's data on your phone
 
 - **Android (Pixel path)**: Settings > Apps > See all apps > Gemini > Storage & cache. Clear cache removes temporary data and the app may be slower next time; Clear storage permanently deletes all of the app's data, and Google suggests deleting inside the app first. Other brands may name the menus differently.
@@ -51,6 +53,8 @@ The switch is now called History (Gemini History). Google announced the new Hist
 - **Around two months with History off**: With History off, chats are still saved with your account for around two months to provide the service, process feedback and keep things safe, without appearing in Gemini History. (The older 72-hour figure is out of date.)
 - **Up to three years for reviewed chats**: The Privacy Hub says chats reviewed by human reviewers, with related data such as language, device type, location info or feedback, aren't deleted when you delete your history; they're kept, separated from your account, for up to three years.
 - **Work or school accounts**: Your Google Workspace administrator controls Gemini History settings, and you may not be able to change retention.
+
+{{< ad >}}
 
 ## Step 5: three places history deletion doesn't cover
 

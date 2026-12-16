@@ -27,6 +27,8 @@ You paid more than local data would cost, installed a travel eSIM, and then Orac
 - **The two hardest to hide**: On Android, the MCC inside the card (iPhone apps can no longer read it), and the exit IP that roaming hands back to the home network operator's country.
 - **What helps**: Knowing what is visible, and switching off permissions you never needed to give.
 
+{{< ad >}}
+
 ## Layer by layer: what the phone actually hands over
 
 Picture a phone holding up a dozen signs at once, and only one of them says where you are.
@@ -97,6 +99,8 @@ No platform publishes its rules, so treat the following as familiar situations r
 - **AI subscriptions**: A plan that reports it is not available in your country, while the IP says otherwise.
 
 The common thread is a mismatch between the device's profile and the account's country, not one single value.
+
+{{< ad >}}
 
 ## A 30-second check: how transparent you look right now
 

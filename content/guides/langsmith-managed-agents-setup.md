@@ -24,6 +24,8 @@ LangChain launched LangSmith Managed Agents on 9 December 2026. It runs the Deep
 - **What is free**: the changelog says Plus upgrades from 7 to 31 December 2026 include one free seat for the first month, and the invoice then bills the full seat count prorated from that date; the pricing page and the launch post say something different, "free for new users till end of year". Read both, and trust your own invoice. See Step 4.
 - **What still bills**: model calls are yours to pay by default (bring your own key), or you can route them through LLM Gateway. Platform usage is metered in LSU at $1 per LSU. See Step 4.
 
+{{< ad >}}
+
 ## Step 1: check that you are on Plus or Enterprise
 
 The product page states it plainly: it is available on the Plus plan and on all Enterprise plans. Here is what each plan covers.
@@ -120,6 +122,8 @@ A $39 seat is the smallest part of the bill. Here is what else can land on a car
 ### 4) BYOC and self-hosting: Enterprise only
 
 These are not something Plus can switch on. BYOC is generally available on AWS and in beta on GCP and Azure, and both routes need a sales conversation first.
+
+{{< ad >}}
 
 ## Step 5: keep the bill from surprising you
 

@@ -22,6 +22,8 @@ Google Workspace sign-up offers to register a new domain for you: Squarespace is
 - **Who it suits**: Anyone who wants a mainstream domain to keep for email, a blog or Cloudflare, can register with genuine details, and has a Visa or Mastercard that pays in lira. See Step 1.
 - **The big catch**: The Workspace trial turns into a monthly charge, so cancel Workspace but keep the domain subscription (see Step 2); and skip the ICANN contact check for 15 days and the domain is suspended.
 
+{{< ad >}}
+
 ## Step 1: is it worth it, and what it takes
 
 The domain sits with Squarespace as registrar while Google handles billing and renewal; DNS, transfers and nameservers are all managed in Squarespace, much like a domain from any other registrar. The differences: you need a Google Workspace account first, the country can't be changed once chosen, and renewal goes one year at a time.
@@ -44,6 +46,8 @@ The domain sits with Squarespace as registrar while Google handles billing and r
 
 > [!NOTE]
 > **Cancelling Workspace keeps the domain**: Squarespace's help page says cancelling the Google Workspace account doesn't cancel the domain; Google keeps billing it. Common reports add that a cancelled Workspace plan can't be added back to the same account.
+
+{{< ad >}}
 
 ## Step 3: renewal, cancellation and refunds
 

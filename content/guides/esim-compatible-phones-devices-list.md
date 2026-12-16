@@ -24,6 +24,8 @@ You do not need to memorise model names: spend 15 seconds on \*#06# to look for 
 - **Mainland China**: In mainland China only the iPhone 18 Pro/18 Pro Max/Duo/17e/Air, the Galaxy S26 series, Z Fold8/Fold8 Ultra/Flip8 and W27 support carrier eSIM, and all need a carrier store visit with ID.
 - **Next**: Check \*#06# for an EID, then match your brand below; if it will not install, see our public test QR and activation-error guides.
 
+{{< ad >}}
+
 ## Step 1: the 15-second check, *#06# and the carrier lock
 
 You do not need to know which country your phone came from: type \*#06# in the dialler and the screen tells you whether there is an eUICC inside. Confirm the phone is not carrier-locked; only then does the plan itself matter.
@@ -34,6 +36,8 @@ You do not need to know which country your phone came from: type \*#06# in the d
 - **Samsung's own check**: Samsung Australia's support page gives the path: pick your model on samsung.com support, then Spec > Network/Bearer > SIM Size and look for Embedded-SIM. That beats someone else's list.
 - **Tablets and laptops**: On iPad, Settings > General > About shows the EID; on Windows, Settings > Network & internet > Cellular shows whether eSIM exists, and the laptop must be the LTE/5G variant.
 - **How many at once**: iPhone 13 and later can run two eSIMs at once; Samsung and most Android phones pair one physical SIM with one eSIM, while Pixel 7 and later can run two eSIMs if the carrier allows. eSIM-only models have no tray to fall back on.
+
+{{< ad >}}
 
 ## Step 2: match the model, brand by brand
 

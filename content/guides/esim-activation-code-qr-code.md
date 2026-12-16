@@ -23,6 +23,9 @@ You have an eSIM activation code but no QR code: the seller sent a line of text,
 Paste the whole message from the seller into the box: the tool picks the activation code out of it and the button lights up. Add a plan name and a valid-until line for the card if you want one; both are optional. Touch and hold the image if you are installing on this phone, or scan it from another screen.
 
 {{< tool-esim-qr >}}
+
+{{< ad >}}
+
 ## No QR code, only an activation code? What to do
 
 An eSIM activation code is plain text: the QR code a seller sends is only a picture of that same text. Three ways to get from one to the other.
@@ -53,6 +56,8 @@ Most failures are the screen, not the code. Go in this order.
 ## Batch: paste a whole message, get 30 codes
 
 Several codes in one message? Paste the lot into the same box: the tool finds every one of them, up to 30. Each becomes a card you can name, save as a PNG, or take away as one ZIP.
+
+{{< ad >}}
 
 ## Plain mode: any text or link
 

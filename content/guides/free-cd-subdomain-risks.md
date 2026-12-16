@@ -25,6 +25,8 @@ People search for a free .cd domain because the two letters look like compact di
 - **One stalled renewal kills the whole tree**: When the parent .cd cannot renew, every free subdomain under it fails at once, and you hold no contract with the registry. See Step 3.
 - **If it must be free, pick a suffix with a real operator**: A name under wwxx.uk or one of freedns.my's PSL-listed zones can go into your own Cloudflare. See Step 5.
 
+{{< ad >}}
+
 ## Step 1: work out which kind of .cd you have
 
 There are exactly two kinds in circulation, and only one of them is a domain you control.
@@ -76,6 +78,8 @@ A free subdomain is only as alive as the domain above it, and that domain sits o
 
 - **Fine for**: One-off tests, a tunnel back to a lab machine, a demo you will throw away this week, anything whose loss costs you nothing.
 - **Not for**: A real site, an API endpoint, email on your own domain, or anything meant to build search ranking and trust over months.
+
+{{< ad >}}
 
 ## Step 5: free, but on steadier ground
 

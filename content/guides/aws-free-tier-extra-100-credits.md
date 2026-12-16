@@ -25,6 +25,8 @@ AWS added two activities to its Free Tier program on 7 December 2026: AWS Amplif
 - **Three actions void the rest**: activating advanced features, joining AWS Organizations and setting up an AWS Control Tower landing zone, and the activities have to be finished within 6 months. See Step 3.
 - **Expiry and clean-up**: AWS states 12 months from account creation for activity credits, but a Free plan closes at 6 months anyway, so trust the date your console shows; then clean up per the checklist. See Steps 4 and 5.
 
+{{< ad >}}
+
 ## Step 1: the rules are a handful of numbers
 
 There is one place to start: the Explore AWS widget on the AWS Console Home dashboard, with the filter set to "Earn AWS credits", lists all seven activities.
@@ -85,6 +87,8 @@ AWS's own pages give three answers:
 - **The general FAQ answer**: still says six months from account creation.
 
 The short version: on a Free plan the account closes at six months, so the 12 months only matters on a Paid plan account, whether you chose Paid at sign-up or upgraded before the Free plan expired, and the per-credit expiry date in your own console is the one that counts.
+
+{{< ad >}}
 
 ## Step 4: confirm the credits and the exact expiry date
 

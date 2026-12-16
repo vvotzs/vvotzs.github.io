@@ -23,6 +23,8 @@ The short version: as of December 2026, only Oracle Cloud Always Free and Google
 - **New AWS accounts no longer get 12 months**: since 15 July 2025 it is $100 plus up to $100 for tasks, 6 months at most. Accounts opened before that date keep the old rules. See Step 4.
 - **The bill hides in the extras**: a public IPv4 costs $0.005 an hour (about $3.60 a month) at both AWS and Google, and Google's free allowance covers one hour a month. See Steps 3 and 4.
 
+{{< ad >}}
+
 ## Step 1: what each cloud's "free" actually is
 
 "Free" at these clouds means two different things: an allowance with no end date, small but always on, or credit handed out at sign-up that runs out. Comparing them as if they were the same is how people end up disappointed.
@@ -70,6 +72,8 @@ Both are time-limited now. When the credit runs out or the period ends, the mach
 - **Azure deadline**: move to pay-as-you-go within 30 days or when the credit runs out, or the account and its services are disabled.
 - **Azure card check**: a phone number, a non-prepaid credit or debit card, and a Microsoft or GitHub account. A $1 hold is placed. Hong Kong and Brazil accept credit cards only.
 - **Azure overage**: once on pay-as-you-go, anything above the monthly free amounts is billed, including 12-month services that keep running after the year.
+
+{{< ad >}}
 
 ## "Free VPS" from unknown hosts: the bill arrives later
 

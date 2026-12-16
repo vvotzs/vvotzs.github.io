@@ -54,7 +54,7 @@
 
   {{- /* 广告格：只在指南文章页出（合规页 / 搜索页 / 归档页不挂） */ -}}
   {{- if eq .Section "guides" }}
-  {{- partial "ad-slot.html" . }}
+  {{- if .HasShortcode "ad" }}{{ partial "ad-slot-call.html" . }}{{ else }}{{ partial "ad-slot.html" . }}{{ end }}
   {{- end }}
 
   <footer class="post-footer">

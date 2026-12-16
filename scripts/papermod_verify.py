@@ -51,6 +51,20 @@ two_ad = [g for g in guides
           if (PUB / "guides" / g / "index.html").read_text(encoding="utf-8").count("<ins") > 0]
 check("静态 HTML 里不预置 ins（injectAd 才建）", not two_ad)
 
+# 广告位摆法（站长 2026-12-16 批准）：首页 / 列表页 0 个，文章页 2–3 个，每页只有一份 __dhGa 定义
+home_html = (PUB / "index.html").read_text(encoding="utf-8")
+check("首页无广告格", 'class="ga-slot"' not in home_html and "class=ga-slot" not in home_html)
+slot_counts = {}
+for g in guides:
+    t = (PUB / "guides" / g / "index.html").read_text(encoding="utf-8")
+    slot_counts[g] = (t.count('class="ga-slot"') + t.count("class=ga-slot"))
+bad_count = {g: n for g, n in slot_counts.items() if not 2 <= n <= 3}
+check("每篇指南 2–3 个广告格", not bad_count, str(list(bad_count.items())[:3]))
+multi_def = [g for g in guides
+             if (PUB / "guides" / g / "index.html").read_text(encoding="utf-8").count("window.__dhGa=window.__dhGa||") != 1]
+check("每页只有一份 __dhGa 定义", not multi_def, ",".join(multi_def[:3]))
+check("列表页无广告格", "ga-slot" not in (PUB / "guides" / "index.html").read_text(encoding="utf-8"))
+
 # 中文残留：只看页面上真正显示的内容（去掉 <script>/<style>）与 CSS / JSON / sitemap。
 # 例外说明：static/assets/js/consent.min.js 与 esim-qr.min.js 是「中英成对」的组件脚本
 # （按 <html data-lang> 选文案，英文站只走英文分支），里面另存了一套中文 UI 文案，

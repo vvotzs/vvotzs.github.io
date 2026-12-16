@@ -24,6 +24,8 @@ aliases:
 - **The handle rule**: first-come is Meta's own wording ("grab your handle before someone else does"), the fixed prefix is a settings-page prompt relayed by Engadget, and one address per account is community reporting. See Step 2 and Pitfall 1.
 - **The easiest trap**: anyone who can open the external inbox you link can instruct your Muse, so never link a work, school or shared inbox. See Pitfall 2.
 
+{{< ad >}}
+
 ## Step 1: confirm the region first, don't rush the name
 
 Meta has never published a Muse Mail region table. There are only two official statements, both social posts: paid subscribers in the US and Canada on 10 November, then everyone in supported markets on 20 November. Which countries count as supported markets is written on no help page at all. So what you can actually check is when Muse itself opened in a market; this page takes a market launch as joining the supported markets and the address following it, which is our reading rather than a line Meta writes.
@@ -58,6 +60,8 @@ The intended use is to send instructions from your linked external inbox, for ex
 - **Limits**: a send may wait for your approval, there is a sending cap, bulk marketing is out, and financial, health or credential requests are either confirmed or refused.
 
 Setting up Muse Mail does not give Muse access to your private inbox: it only handles mail sent to the address, or mail you forward to it, and sent and received mail is read inside Muse rather than a separate web inbox.
+
+{{< ad >}}
 
 ## Three pitfalls: read them first
 

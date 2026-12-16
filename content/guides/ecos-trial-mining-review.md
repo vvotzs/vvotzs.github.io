@@ -23,6 +23,8 @@ ECOS is an Armenia-based cloud-mining service that gives you 30 days of S21 XP h
 - **Withdrawal is the real hurdle**: KYC is required before payout and each account has its own minimum, so a small farm often mines an amount it cannot withdraw. See Step 3.
 - **Reputation is the risk**: France's AMF put ecos.am on its unauthorised crypto-asset blacklist on 9 Jan 2024, and 2026 brought a run of stuck-withdrawal complaints. Free play is fine; top-ups and contracts are not. See Reputation.
 
+{{< ad >}}
+
 ## Step 1: what the free trial actually includes
 
 Read on the official trial page on 9 Dec 2026 (the same date applies to the figures below):
@@ -64,6 +66,8 @@ Our 8 Dec 2026 sweep of funding brands rated ECOS poor, the only brand so rated 
 - **A run of stuck withdrawals**: The scamnot.me summary of 7 Nov 2026 ties the bitcointalk thread, Trustpilot reviews and the AMF listing together, and the common thread is money that does not come out after a request.
 - **Cases and scores**: A bitcointalk user says \$1,696 was taken and 11 emails went unanswered (17 Mar 2026); Trustpilot shows 3.6 from 2,089 reviews, 34% of them one star (read on 8 Dec 2026).
 - **The company is real**: The operator, ECOS-M CJSC, is in Armenia and the data centre and machines exist; the question is not whether the company exists but whether the money can come out.
+
+{{< ad >}}
 
 ## Why not top up or buy a contract
 

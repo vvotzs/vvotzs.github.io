@@ -23,6 +23,8 @@ TopCashback passes the whole merchant commission back to members, so a cheap pla
 - **Net result**: About $24 ($32 minus $7.88), provided the cashback tracks and is approved. A refund or a missed track leaves you paying for a month you didn't need. See Step 4.
 - **Who it suits**: Anyone who needs a US number for verification texts or a chunk of US data for a few months. If the SIM is useless to you, cashback alone isn't a reason to order.
 
+{{< ad >}}
+
 ## Step 1: open a TopCashback US account
 
 TopCashback earns from brand partnerships and promotions, so cashback worth more than the plan isn't a loophole; it's how the site recruits members, and why the numbers keep moving.
@@ -70,6 +72,8 @@ Cashback and renewal are separate; turning one off leaves the other alone.
 One month is usually enough: 18GB is a lot for a backup line, so if you won't use it, pay the first month and stop.
 
 Keeping it isn't crazy either — six months at $45 minus $32 is about $13, roughly $2.20 a month — if you actually use the data.
+
+{{< ad >}}
 
 ## Step 4: wait for tracking, with 100 days to claim
 

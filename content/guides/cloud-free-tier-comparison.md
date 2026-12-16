@@ -22,6 +22,8 @@ aliases:
 - **Trial credits**: Google Cloud $300 for 90 days, Oracle $300 for 30 days, Azure $200 for 30 days, AWS up to $200 over 6 months; full-time university students also get Azure for Students $100 with no card. See Step 2.
 - **Startup credits**: AWS Activate, the Google for Startups Cloud Program and Microsoft for Startups all take applications on their sites; the old Oracle for Startups page now redirects, and Oracle's new Startup Growth Engine only covers countries Oracle designates. See Step 3.
 
+{{< ad >}}
+
 ## Step 1: always free, no expiry but with conditions
 
 A linked name opens our detail page; allowances reset monthly and don't roll over.
@@ -51,6 +53,8 @@ Ordered from longest validity to shortest; the student offer is listed last.
 - **Oracle Cloud Free Trial**: Trial credit: US$300 for 30 days; Limits: The $300 is offered in select countries; after 30 days the account keeps Always Free if you do nothing; Sign-up requirements: As above: credit card or credit-like debit card, one free account per person
 - **Azure free account**: Trial credit: $200 for 30 days; Limits: Not for Marketplace; move to pay-as-you-go within 30 days or when it runs out, or the account is disabled; one per new customer; Sign-up requirements: Phone number, non-prepaid card, Microsoft or GitHub account
 - **Azure for Students**: Trial credit: $100 to use within 12 months; Limits: Full-time university students only, one per person; renewable yearly while a student; disabled when the credit is used unless you move to pay-as-you-go; Sign-up requirements: School email, no credit card
+
+{{< ad >}}
 
 ## Step 3: startup credits, applied for as a company
 

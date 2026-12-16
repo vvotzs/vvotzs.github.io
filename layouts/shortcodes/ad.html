@@ -1,0 +1,9 @@
+{{- /* 正文里的广告格：{{< ad >}}。同页第一格带完整的 window.__dhGa 定义，后面的只自调用
+       （与旧站 dedupe_ga_push 同一做法）。不用 .Ordinal 判断——同一页还有别的短代码时它不按名字计数，
+       eSIM 工具页的第一格就会误判成「非首个」，整页没有定义、广告永远不注入。改用页面 Scratch 记一次。*/ -}}
+{{- if .Page.Scratch.Get "adDefined" -}}
+{{- partial "ad-slot-call.html" . -}}
+{{- else -}}
+{{- .Page.Scratch.Set "adDefined" true -}}
+{{- partial "ad-slot.html" . -}}
+{{- end -}}

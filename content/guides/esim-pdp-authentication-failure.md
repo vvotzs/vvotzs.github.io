@@ -23,6 +23,8 @@ aliases:
 - **Check first**: Whether mobile data is set to this eSIM, whether data roaming is on for it, and whether the APN matches what the eSIM seller gave you exactly. See Steps 1 to 3.
 - **Then**: Whether the plan is active, out of data or expired. If it still fails, restart, reset network settings, then contact the eSIM seller. See Steps 4 to 6.
 
+{{< ad >}}
+
 ## What a PDP authentication failure is, and where it happens
 
 3GPP TS 24.008 calls the phone's request for a data connection PDP context activation. The network can refuse it with an ACTIVATE PDP CONTEXT REJECT message carrying a cause code.
@@ -70,6 +72,8 @@ The APN (Access Point Name) defines the network path for cellular data. Apple wa
 - **Active**: Apple's Dual SIM troubleshooting page says the plan must be set up, ready to use and free of any billing-related block.
 - **Out of data**: Apple notes that going past an international plan's limit can leave you without data or with slower speeds. Usage is on the Cellular screen.
 - **Expiry and when the clock starts**: Some plans start counting on arrival, others at installation, so check the seller's page. Google suggests asking the carrier to confirm nothing has changed with your data plan.
+
+{{< ad >}}
 
 ## Step 5: restart, then consider a network settings reset
 

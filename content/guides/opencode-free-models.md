@@ -22,6 +22,8 @@ OpenCode is an open-source AI coding agent for the terminal. It ships a set of l
 - **Longer-term free**: OpenRouter's :free models, NVIDIA NIM, Groq's Free plan and the Gemini API free tier are rate-limited but have no end date; local Ollama has no cap beyond your hardware.
 - **The big catch**: Free models can disappear any day and some keep your data during the free period. Keep company code and secrets off free tiers, and hold a pay-as-you-go API in reserve for work that matters.
 
+{{< ad >}}
+
 ## Step 1: read the limit names first, RPM, RPD and TPD
 
 Free tiers almost all limit by these measures, and a coding agent fires many requests per task.
@@ -64,6 +66,8 @@ Allowances come from official docs; check each sign-up page for its phone and ID
 4. Local Ollama: run ollama serve and pull a model; OpenCode probes 127.0.0.1:11434 and lists it in /models with no account to connect.
 5. To hide the built-in free models, set OPENCODE\_DISABLE\_FREE\_MODELS=1.
 
+{{< ad >}}
+
 ## Step 5: pick a setup for how you work
 
 - **Easy: built-in free models only**: No other sign-ups; rotate through /models and switch when one is removed or hits its limit. Good for trying OpenCode out.
@@ -99,6 +103,7 @@ Allowances come from official docs; check each sign-up page for its phone and ID
 - TokenRouter free model route: DeepSeek V4.1 Flash and more for $0, no card.
 - WorkBuddy: DeepSeek V4.1 Flash free: Free for two weeks, 1–14 Dec, no credits used.
 - WorkBuddy: Hy4 Flash free: A 16–30 Nov promotion, now ended; kept for reference.
+
 ## Sources
 
 - [Console Models](https://opencode.ai/docs/console/models/): Free model list, limited-time notes, data retention and OPENCODE\_DISABLE\_FREE\_MODELS.

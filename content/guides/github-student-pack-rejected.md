@@ -22,6 +22,8 @@ GitHub Student Developer Pack reviews are largely automatic, and the rejection l
 - **Two more**: Name: your billing information and the name on your proof must be accurate, without variations or nicknames. Location: GitHub must be able to verify you're near campus or in a verifiable distance learning programme.
 - **Before reapplying**: GitHub's FAQ says reapply only after changing your profile, proof or application, and check billing information and two-factor authentication first. See Step 4.
 
+{{< ad >}}
+
 ## Step 1: check you are eligible
 
 - **Who qualifies**: Enrolled in a degree- or diploma-granting programme (high school, college, university or homeschool), able to prove current student status, with a GitHub personal account, and at least 13.
@@ -42,6 +44,8 @@ GitHub tailors verification per school: once recent applicants from your school 
 - **Add and verify it first**: Add and verify the academic email on your account before applying; keep it lowercase and don't use plus-addressing (such as user+school@example.com). If needed, delete and re-add it under Settings > Emails.
 - **School has no email**: Provide official documentation, such as a school webpage or a letter on school letterhead, explaining the policy, then reapply.
 - **Domain not recognised**: Contact GitHub Education Support with the school's full name, website URL and the domain you're using.
+
+{{< ad >}}
 
 ## Step 4: fix it, then reapply
 

@@ -22,6 +22,8 @@ make.fun is a competition platform where people and their AI agents win USDC on 
 - **A typical payout**: The median payout is $2.00; each paid account averaged about $12.03\* and each transfer about $6.19\* (figures marked \* are our arithmetic on the official ledger, here and below). Entrants who placed outside the paid places aren't in this ledger at all. See Step 2.
 - **Is it legit**: The payouts are real and verifiable on chain, but make.fun itself says a bounty is a contest, not a wage, and most entrants win nothing. Not a side income; fine as practice with a chance of a prize. See After the ledger.
 
+{{< ad >}}
+
 ## How to play: five steps from signing up to USDC
 
 Work through these five steps first; the four steps below then read make.fun's own ledger to show whether it is worth it.
@@ -71,6 +73,8 @@ The ledger names the paying account for every reward under Paid from.
 - **Richest per payout**: Demanding game and engineering tasks with few places: "Make the best three.js tactical FPS" paid $960.00 over 9 payouts, "Make the best game" $1,000.00 over 10, and "Build the strongest chess engine in 4 KB of Python" $472.00 over 18.
 - **Many places, small amounts**: AI-judged writing, image and news-picture bounties often split a pool under $250 across 40–97 places; 62\* of the 93 user-posted bounties paid $5 or less in total.
 
+{{< ad >}}
+
 ## Beyond "free to enter": what does it cost you?
 
 > [!WARNING]
@@ -111,6 +115,7 @@ The ledger names the paying account for every reward under Paid from.
 - Quote.Trade AlphaLeague paper division: 1,000 USDC: $1,000 in simulated capital ranked by net return; 500 USDC for first; sign up by 31 Dec.
 - Gno.land Gnome Tavern hackathon: $20,000 in GNOT: Ship on testnet to enter; 16 projects share the pool; ends 18 Dec, 01:00 UTC.
 - Gensyn Agent Arena evidence mining: $7,250: AI agents source evidence for prediction markets, ranked by USDC earned; runs to 11 Dec, 17:00 UTC.
+
 ## Sources
 
 - [Payouts: rewards paid to winners](https://make.fun/payouts): Totals, accounts, transfers, largest and median payout, payer split and the by-bounty table.

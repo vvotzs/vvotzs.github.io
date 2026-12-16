@@ -22,6 +22,8 @@ The withdrawal page says Completed, but the receiving exchange shows Confirming,
 - **Do first**: Copy the TxID from the sender's withdrawal history and look up its status, confirmations and receiving address on that network's block explorer. See Steps 1 and 2.
 - **Who to contact**: If it failed on chain, contact the sender. If it succeeded but wasn't credited, contact the receiver and use its deposit recovery process. See the FAQ.
 
+{{< ad >}}
+
 ## Step 1: find the TxID on the sending platform
 
 ### What a TxID is
@@ -74,6 +76,8 @@ XRP uses a tag; XLM, ATOM, EOS, STX and others use a memo; Binance also lists TO
 - **Missing or wrong on Binance**: It won't be credited; apply through Unknown Memo/Tag Recovery with the coin, amount and TxID. Recovered funds go back only to the source address. If you entered the wrong address or memo when withdrawing elsewhere, Binance can't help; contact the sending platform.
 - **Coinbase**: If you used the wrong tag depositing, contact support with the transaction hash and it may be recoverable; if you left it out sending from Coinbase, Coinbase can't retrieve it, so contact the receiver.
 - **Kraken**: XRP, XLM, STX and EOS deposits need the tag or memo.
+
+{{< ad >}}
 
 ## Step 5: right network, coin and minimum?
 
