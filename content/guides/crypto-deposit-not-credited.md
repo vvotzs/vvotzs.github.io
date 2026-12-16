@@ -10,6 +10,8 @@ tags:
 answer: 'A deposit is credited only after the receiving platform''s minimum confirmations, which differ by coin and network, and a missing memo or tag, an unsupported network or an amount below the minimum will hold it too. Copy the TxID from the sender''s history and read its status, confirmations and address on that network''s block explorer before contacting anyone: a failure on chain belongs to the sender, a successful transfer that was not credited belongs to the receiver. Checked 7 December 2026.'
 read_note: Official Binance, Kraken and Coinbase help pages, ethereum.org, the Bitcoin developer docs and the Bitcoin Core FAQ, read 7 Dec 2026; confirmation counts change, so check each platform's current page.
 related: []
+aliases:
+- /en/guides/crypto-deposit-not-credited/
 ---
 
 The withdrawal page says Completed, but the receiving exchange shows Confirming, or nothing at all. The two sides mean different things: the sender's Completed usually just means it has sent the transaction, while the receiver credits your account only once there are enough confirmations on chain and the address and memo match. Work through the TxID, the block explorer, confirmations, memo or tag, and network and address, in that order.

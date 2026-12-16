@@ -10,6 +10,8 @@ tags:
 answer: 'Three different things are called free: always-free allowances (Oracle gives the most storage and outbound traffic, Google Cloud one e2-micro in three US regions), trial credits (Google Cloud $300 for 90 days, Oracle $300 for 30 days, Azure $200 for 30 days, AWS up to $200 over 6 months) and startup credits. AWS and Azure keep their always-free resources only on a paid account, while Azure for Students gives $100 with no card. Checked 5 December 2026.'
 read_note: The four providers' official pages, read 5 Dec 2026; anything not stated is marked unverified.
 related: []
+aliases:
+- /en/guides/cloud-free-tier-comparison/
 ---
 
 "Free" at the big four clouds means three different things: always-free allowances that don't expire, trial credits for new accounts, and startup credits you apply for as a company. Their rules and time limits differ a lot.

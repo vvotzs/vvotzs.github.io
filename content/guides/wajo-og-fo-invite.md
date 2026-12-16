@@ -10,6 +10,8 @@ tags:
 answer: Sign up through an OG Fo member's invite and OG Fo is free, with unlimited tasks and call time, group chats and Fo inside Claude, ChatGPT and Claude Code; a plain sign-up gets Fo Mini with 1,000 tasks a day and no Claude connector. The link has to come from someone on OG Fo or higher, because an invite from a Fo Mini user gives Fo Mini. Checked 5 December 2026.
 read_note: Wajo's pricing section and Help "Plans and invites", read 5 Dec 2026.
 related: []
+aliases:
+- /en/guides/wajo-og-fo-invite/
 ---
 
 Fo is Wajo's AI errand agent: it makes calls, sends emails, coordinates in group chats, fills in web forms and pays with single-use cards, bringing in a human assistant when needed. Both plans are free today; the difference is the allowance. Plain sign-up gives Fo Mini with 1,000 tasks a day, while OG Fo has no task or call limits but is invite-only. Who sent your invite decides your plan: an OG Fo member's link puts you on OG Fo.

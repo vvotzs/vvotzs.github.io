@@ -1,0 +1,120 @@
+/* 站长 2026-12-16 批准的配色（MakeUseOf 那种稳的报刊调）：只换颜色，零布局改动。
+   白底 + 浅灰卡片 + 深炭黑顶栏 + 砖红点缀（只用在下划线、标记线、hover），其余一律留 PaperMod 原样。 */
+
+:root {
+  --theme: #ffffff;        /* 页面底色 */
+  --entry: #f7f7f7;        /* 卡片 / 面板底色 */
+  --primary: #1e1e1e;      /* 主文字 */
+  --content: #1e1e1e;
+  --secondary: #666666;    /* 次要文字 */
+  --tertiary: #e5e5e5;
+  --border: #e5e5e5;       /* 细边框 */
+  --code-bg: #f7f7f7;
+
+  --mo-ink: #1e1e1e;
+  --mo-accent: #b91c1c;    /* 砖红：只做点缀 */
+  --mo-bar: #141414;       /* 顶栏深炭黑 */
+}
+
+body {
+  background: var(--theme);
+}
+
+/* 列表页默认铺 --code-bg，这里跟着改成白底，卡片才靠 --entry 浮出来 */
+.list {
+  background: var(--theme);
+}
+
+/* ── 顶栏：深炭黑一条，白字 ── */
+.header {
+  background: var(--mo-bar);
+}
+
+.header .nav a,
+.header .logo a,
+.header #menu a,
+.header #theme-toggle {
+  color: #ffffff;
+}
+
+.header #menu span.active {
+  border-bottom-color: #ffffff;
+}
+
+/* ── 链接：正文保持墨色，只有下划线是砖红；hover 才变砖红 ── */
+.post-content a:not(.anchor),
+.post-description a,
+.bs-related a,
+.bs-foot-links a {
+  color: var(--mo-ink);
+  text-decoration-line: underline;
+  text-decoration-style: solid;
+  text-decoration-color: var(--mo-accent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+}
+
+.post-content .anchor {
+  text-decoration: none;
+}
+
+.post-content a:hover,
+.post-description a:hover,
+.bs-related a:hover,
+.bs-foot-links a:hover {
+  color: var(--mo-accent);
+}
+
+/* ── 标记线：短答案框与提示框的左边线用砖红，其余灰边 ── */
+.bs-answer {
+  background: var(--entry);
+  border-color: var(--border);
+  border-left-color: var(--mo-accent);
+}
+
+.bs-callout {
+  background: var(--entry);
+  border-color: var(--border);
+}
+
+.bs-callout-warning,
+.bs-callout-caution,
+.bs-callout-important {
+  border-left-color: var(--mo-accent);
+}
+
+.bs-chat {
+  background: var(--entry);
+  border-color: var(--border);
+}
+
+.bs-related {
+  border-top-color: var(--border);
+}
+
+/* 标签小胶囊：细边、墨字，不加底色 */
+.post-tags a,
+.terms-tags a {
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: var(--secondary);
+}
+
+.post-tags a:hover,
+.terms-tags a:hover {
+  border-color: var(--mo-accent);
+  color: var(--mo-accent);
+}
+
+/* 广告格的框也跟着新配色（广告脚本本身不动） */
+.ga-box,
+.ga-tag {
+  border-color: var(--border);
+  background: var(--entry);
+  color: var(--secondary);
+}
+
+/* 页脚：一行细线，低存在感 */
+.footer {
+  border-top: 1px solid var(--border);
+}

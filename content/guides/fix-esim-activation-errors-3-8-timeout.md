@@ -10,6 +10,8 @@ tags:
 answer: 'Read the code first: "Read timed out" or SocketTimeoutException is a network timeout, so switch between Wi-Fi and mobile data and retry rather than reissuing anything. Subject 8.2.6 / Reason 3.8 means the Matching ID in the activation code was refused (check whether it is already installed, then ask the seller to reissue), 8.1 / 4.8 means the eUICC is full and old eSIMs have to go, and an eSIM that installed but shows no signal gets the iPhone airplane-mode, line-toggle, restart and carrier-settings run. Codes mapped to SGP.22 and checked 7 December 2026.'
 read_note: GSMA SGP.22 v2.6.1, the Oracle Java docs and Apple, Google and Samsung help pages, read 7 Dec 2026; anything not stated there is marked unverified.
 related: []
+aliases:
+- /en/guides/fix-esim-activation-errors-3-8-timeout/
 ---
 
 The usual ways an eSIM install fails: Download Failed with java.net.SocketTimeoutException: Read timed out after Confirm Profile in an eSIM manager app; Couldn't activate service on a Pixel with Subject Code 8.2.6 and Reason Code 3.8; or an out-of-space error halfway through. Most of these codes come from the GSMA eSIM specification SGP.22. Look the code up first, then decide whether to retry on another network, delete an old eSIM or ask the seller for a new code.

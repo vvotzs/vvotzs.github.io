@@ -12,6 +12,8 @@ read_note: Official pages and our own checks; where a brand has several tiers, o
 related:
 - chatgpt-subscription-api-credits
 - wajo-og-fo-invite
+aliases:
+- /en/guides/free-ai-api-credits/
 ---
 
 AI platforms keep handing out credits, but most are one-off, card-gated or gone within weeks. This page keeps only the nine evergreen API allowances still live at our latest check (date above), with the strings attached spelled out.

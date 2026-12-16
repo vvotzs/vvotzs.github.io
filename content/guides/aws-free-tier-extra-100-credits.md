@@ -12,6 +12,8 @@ read_note: AWS What's New (7 December 2026), the Earning additional credits and 
 related:
 - alwaysdata-free-plan
 - cloud-free-tier-comparison
+aliases:
+- /en/guides/aws-free-tier-extra-100-credits/
 ---
 
 AWS added two activities to its Free Tier program on 7 December 2026: AWS Amplify and Amazon DynamoDB. On top of the $100 new customers get at sign-up, you can now complete any five of seven activities for $20 each and pick up the extra $100, up to $200 in all. This guide goes in the order that matters: the rules, which five to pick, what voids your eligibility, how to confirm the credits and their expiry date, and what to clean up afterwards.

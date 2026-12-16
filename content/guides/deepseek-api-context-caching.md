@@ -11,6 +11,8 @@ answer: DeepSeek's disk cache is on by default with no sign-up and no storage fe
 read_note: DeepSeek's official pricing page and Context Caching docs, read 8 Dec 2026; prices are the official USD rates and the cost example is an estimate.
 related:
 - free-ai-api-credits
+aliases:
+- /en/guides/deepseek-api-context-caching/
 ---
 
 DeepSeek's API turns on disk-based context caching for every user by default, with no code change or extra parameter. When the start of a request matches an earlier request and that part is already in the cache, it is billed as a cache hit: on deepseek-flash a hit costs 2% of the miss price. If your bill hasn't dropped, the usual reasons are changing content at the front of the prompt, or ignoring peak hours. Each point below follows DeepSeek's official docs.

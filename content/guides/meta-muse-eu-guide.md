@@ -12,6 +12,8 @@ read_note: Meta's EU announcement; seven help-centre pages (Connectors, approval
 related:
 - google-ai-region-not-available
 - reset-gemini-app-history
+aliases:
+- /en/guides/meta-muse-eu-guide/
 ---
 
 Meta's personal AI agent Muse opened to adults in the European Union on 7 December 2026, about two weeks after the UK. It can send email, book travel, fill in forms and chase refunds, and it stops to ask before important actions such as paying. This guide goes in the order you need it: who can use it, how to get in, what it costs, what you are authorising, and how to take it back. If you only want referral tokens, our Meta Muse invite entry covers redeeming a code; this page is about the EU launch, permissions and privacy.

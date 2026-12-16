@@ -11,6 +11,8 @@ answer: alwaysdata's Free plan is €0 a month for 1 GB of SSD, 256 MB of RAM, a
 read_note: alwaysdata's pricing page, help center and legal notice, read 5 Dec 2026; anything not stated is marked unverified.
 related:
 - google-workspace-turkey-domain
+aliases:
+- /en/guides/alwaysdata-free-plan/
 ---
 
 alwaysdata is a French managed-hosting provider whose pricing page lists a Free plan at 0 € a month, described as ad-free, for personal needs and available for life. It is shared hosting, not a VPS: you get a managed Linux account for sites, databases and domain email, with SSH but no root.

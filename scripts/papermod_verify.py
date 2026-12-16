@@ -100,6 +100,15 @@ check("sitemap 无 /en/ 与 /d/", not [u for u in locs if "/en/" in u or "/d/" i
 check("sitemap 指南数对", len([u for u in locs if "/guides/" in u and not u.endswith("/guides/")]) == len(guides),
       f"{len([u for u in locs if '/guides/' in u])} 条含 /guides/")
 
+# 旧英文站地址的跳转页（Hark 2026-12-16 NO-GO 的 blocker ①）
+missing_alias = []
+for g in guides:
+    alias = PUB / "en" / "guides" / g / "index.html"
+    if not alias.exists() or f"url=https://bricksub.com/guides/{g}/" not in alias.read_text(encoding="utf-8"):
+        missing_alias.append(g)
+check("每条指南都有 /en/guides/<slug>/ 跳转页", not missing_alias, ",".join(missing_alias[:3]))
+check("/en/guides/ 跳转页", (PUB / "en" / "guides" / "index.html").exists())
+
 # 搜索索引
 idx = json.loads((PUB / "index.json").read_text(encoding="utf-8"))
 check("搜索索引含全部指南", len([d for d in idx if "/guides/" in d["permalink"]]) == len(guides), f"{len(idx)} 条")

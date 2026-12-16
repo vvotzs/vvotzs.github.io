@@ -13,6 +13,8 @@ related:
 - esim-compatible-phones-devices-list
 - free-esim-trials
 - esim-activation-code-qr-code
+aliases:
+- /en/guides/why-apps-detect-real-region-on-roaming-esim/
 ---
 
 You paid more than local data would cost, installed a travel eSIM, and then Oracle Cloud Free Tier replied that it could not verify you. That is not just bad luck. The eSIM changed one signal, the exit IP, while the phone kept reporting a dozen others: the country code inside the SIM, the system language, the time zone, nearby Wi-Fi, the country where the card's home network sits. This page goes through what a phone hands over, and what you can actually control.

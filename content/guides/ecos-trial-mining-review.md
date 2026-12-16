@@ -10,6 +10,8 @@ tags:
 answer: The 30-day trial needs no card, ends by itself on day 30 and takes no payment, so free play really is free — but 1 THD is one TH/s of power for one day that can only be exchanged for hashrate and never withdrawn. Withdrawals need KYC and each account has its own minimum, and France's AMF put ecos.am on its unauthorised crypto-asset blacklist on 9 January 2024, so free play is fine and top-ups or contracts are not. Checked 9 December 2026.
 read_note: ECOS trial and Rewards pages and the French AMF crypto-asset blacklist, read 9 Dec 2026; THD conversion, league pool and the 500BTC code come from the official pages and an ECOS partnerships email of 27 Nov 2026; stuck-withdrawal cases come from the public forums and review sites cited in our 8 Dec 2026 reputation sweep.
 related: []
+aliases:
+- /en/guides/ecos-trial-mining-review/
 ---
 
 ECOS is an Armenia-based cloud-mining service that gives you 30 days of S21 XP hashrate free and then lets you collect more through a points scheme called THD. The free part really is free and needs no card, but France's AMF has listed the site as unauthorised and the reports from late 2026 are of withdrawals stuck for weeks. This guide sets out the official terms, what THD is actually worth, and why you should not put money in.

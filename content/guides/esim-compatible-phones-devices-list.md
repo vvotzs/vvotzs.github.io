@@ -10,6 +10,8 @@ tags:
 answer: 'eSIM hardware starts at the iPhone XR/XS (2018), Galaxy S20, Pixel 4 and the 2018 11-inch iPad Pro, but a list only proves the model has an eUICC: a carrier lock, a regional firmware build or a Wi-Fi-only tablet can remove Add eSIM. eSIM-only models include iPhone Air and iPhone Duo, iPhone 17/17e and 17/18 Pro bought in the US, Canada, Mexico, Japan, Guam or the Gulf, and mainland China carrier eSIM needs a store visit with ID for a short list. Check *#06# for an EID first; list checked 7 December 2026.'
 read_note: Apple, Google, Samsung and Huawei pages plus seven carrier and reseller device lists, read 7 Dec 2026; models seen in only one list and not confirmed officially are grouped under Caveats.
 related: []
+aliases:
+- /en/guides/esim-compatible-phones-devices-list/
 ---
 
 You do not need to memorise model names: spend 15 seconds on \*#06# to look for an EID, then check your brand below. This page lists iPhones, Galaxy, Pixel, Xiaomi, tablets, laptops and Japanese phones brand by brand, with the regional exceptions that decide whether the same model installs an eSIM or not.

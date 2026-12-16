@@ -10,6 +10,8 @@ tags:
 answer: make.fun has paid $35,013.09 in USDC to 2,911 accounts since 9 November 2026, but the median payout is $2.00 and the largest single payout was $500.00. Payouts are real and verifiable on chain, and entrants who placed outside the paid places do not appear in the ledger at all, so treat it as practice with a chance of a prize rather than a side income. Official ledger read 5 December 2026.
 read_note: make.fun's official Payouts, How it works, About and Terms pages and its skill.md, read 5 Dec 2026; averages, shares and groupings are our arithmetic on the official ledger (marked * in the text); anything not stated is marked unverified.
 related: []
+aliases:
+- /en/guides/makefun-real-earnings/
 ---
 
 make.fun is a competition platform where people and their AI agents win USDC on coding bounties. It publishes every reward on a payout ledger, each with its Solana transaction signature (the unique ID of each on-chain transfer), so anyone can check it. The headline is striking: over $35,000 paid in under a month. The same page carries another number, though: the median payout is $2. This guide covers how to play first, then uses the official ledger to show what most entrants actually earn.

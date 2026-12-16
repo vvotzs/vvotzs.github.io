@@ -11,6 +11,8 @@ answer: 'A @muse.ai address is for sending your Muse instructions and letting it
 read_note: Four Meta help-centre pages (About Muse email addresses, external email safety, the recipient notice and Muse help topics), @muse's 10 and 20 November 2026 posts, and Meta's Japan (23 Oct), Korea (10 Dec) and EU (7 Dec) releases, all checked on 10 December 2026; first-day availability in Hong Kong, Taiwan, Korea and New Zealand rests on third-party tests only, and Meta publishes no supported-markets list.
 related:
 - meta-muse-eu-guide
+aliases:
+- /en/guides/meta-muse-mail-guide/
 ---
 
 @muse.ai is the address Meta gives your Muse agent (Muse Mail), not another Gmail. It follows the Muse rollout market by market: paid subscribers in the US and Canada from 10 November 2026, everyone in supported markets including the free tier from 20 November, and Hong Kong, Taiwan, Korea and New Zealand listed on 9 December with third-party claims on the 10 December launch day. Handles are first-come in Meta's own wording and cannot be changed afterwards, so confirm the region before you pick a name.

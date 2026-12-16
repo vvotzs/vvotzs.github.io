@@ -11,6 +11,8 @@ answer: 'Skydive is included only in ChatGPT Pro 100, Pro 200, Pro 500 and a Bus
 read_note: 'OpenAI''s announcement at openai.com/index/meet-skydive/ (published 14 December 2026, read 15 December 2026: the form of the tool, 17x/26x response times, weekly hours for Pro 100/200/500 and Business Premium, Fastest on Pro 500 only, no retention of screen or microphone data), the Help Center article Using Skydive on your Mac (20001745, read 15 December 2026: Mac only, not in Plus or a Business Standard seat, no Pro in the EEA, UK or Switzerland, permissions and shortcuts, the allowance shared with ChatGPT and Codex, the 50% pause, credits once the allowance runs out), the Help Center article About ChatGPT Pro tiers (Pro 100 $100, Pro 200 $200, Pro 500 $500) and the ChatGPT Business pricing page (Premium seat $100 a month billed annually, $125 monthly; Standard $20 and $25; Premium only: Skydive), all read on 15 December 2026; the steps follow OpenAI''s pages.'
 related:
 - google-ai-region-not-available
+aliases:
+- /en/guides/chatgpt-skydive/
 ---
 
 Skydive is the interface OpenAI announced on 14 December 2026: speak or type at your Mac and it watches the screen, clicks, types and navigates your apps. It is not a new subscription but a feature inside Pro and Business Premium that draws on the ChatGPT and Codex allowance you already pay for. This guide follows the order the questions arrive — whether you can use it, how to open it, how the allowance works, what it costs, and what it keeps — with every number taken from OpenAI's own pages on 15 December 2026.

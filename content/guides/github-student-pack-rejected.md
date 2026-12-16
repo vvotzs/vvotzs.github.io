@@ -10,6 +10,8 @@ tags:
 answer: Most Student Pack rejections come down to proof that is blurry, undated or dated wrong, a name that does not match your billing details, or a location GitHub cannot tie to a campus or a verifiable distance-learning programme. Fix that one thing before reapplying, because the same files fail again, and check billing information and two-factor authentication first. Checked 7 December 2026.
 read_note: docs.github.com and the application FAQ posted by GitHub Education's community maintainers, read 7 Dec 2026; anything not stated is marked unverified.
 related: []
+aliases:
+- /en/guides/github-student-pack-rejected/
 ---
 
 GitHub Student Developer Pack reviews are largely automatic, and the rejection lists specific reasons, such as no visible date on your proof, a name that doesn't match or not appearing to be near campus. Fixing the stated reason works far better than resubmitting the same thing. First check you're eligible, then go through the reasons GitHub documents one by one.

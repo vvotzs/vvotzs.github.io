@@ -12,6 +12,8 @@ read_note: Activation-code format checked against GSMA SGP.22 v2.6.1 section 4.1
 related:
 - esim-compatible-phones-devices-list
 - free-test-esim-qr-codes
+aliases:
+- /en/guides/esim-activation-code-qr-code/
 ---
 
 You have an eSIM activation code but no QR code: the seller sent a line of text, or a chat full of them, and there is nothing to scan. Paste it below and this page turns it into a scannable QR code in your browser: one code or a batch of them, with an optional caption, saved as an image. The site is plain static with no backend server, so the whole conversion runs on your phone: no sign-up, no upload, no network needed.

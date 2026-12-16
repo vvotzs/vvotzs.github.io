@@ -11,6 +11,8 @@ answer: 'A personal Gmail gets a Google Maps Demo Key with no card and no Cloud 
 read_note: Google's Maps Demo Key page (updated 8 December 2026), the Maps Demo Project terms, the prohibited-territories page and the Google AI Studio docs, all read on 11 December 2026; where two official pages disagree on API coverage, the guide says so under Caveats.
 related:
 - free-ai-api-credits
+aliases:
+- /en/guides/google-maps-demo-key/
 ---
 
 The Maps Demo Key is Google's free way into Google Maps Platform for prototyping: no card, no Cloud billing account, just a personal Gmail. This guide goes in the order that matters — eligibility and claiming, which APIs you can call, how the quota works, how AI Studio injects a key for you, and what to change before going live.

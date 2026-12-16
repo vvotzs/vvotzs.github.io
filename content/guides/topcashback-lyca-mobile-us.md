@@ -10,6 +10,8 @@ tags:
 answer: Lyca's 18GB plan is $7.50 for the first month — about $7.88 with the US regulatory recovery fee — and TopCashback lists $32 back, so about $24 net if the cashback tracks and is approved. The figure moves with each campaign, and a refund or a missed track leaves you paying for a month you did not need. Checked 29 November 2026.
 read_note: The TopCashback US Lyca Mobile merchant page and Lyca's own plan page; whether cashback tracks and is approved is up to the platform and the merchant.
 related: []
+aliases:
+- /en/guides/topcashback-lyca-mobile-us/
 ---
 
 TopCashback passes the whole merchant commission back to members, so a cheap plan plus a high cashback rate can turn a profit. Lyca Mobile is one of the easiest US examples: an 18GB plan at $7.50 per 30 days with the promo price held for six months, and $32 of cashback on the merchant page, leaving about $24 after the first month. Amounts move with each campaign, so check the page again before you buy.

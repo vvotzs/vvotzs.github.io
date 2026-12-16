@@ -15,6 +15,8 @@ related:
 - free-test-esim-qr-codes
 - esim-compatible-phones-devices-list
 - why-apps-detect-real-region-on-roaming-esim
+aliases:
+- /en/guides/test-esim-before-travel/
 ---
 
 Testing a travel eSIM before you fly goes wrong in one predictable way: people install it, see no data, and decide the plan is broken. Installing is the part you can finish at home; the connection is not. This page goes through what a phone can really verify before departure, what only works after landing, and the order to do it in.

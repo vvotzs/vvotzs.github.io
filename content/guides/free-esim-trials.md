@@ -11,6 +11,8 @@ answer: '24 free eSIM offers still worked in December 2026, and the conditions m
 read_note: Official pages and our own checks; where a brand has several tiers, only the most useful one is listed.
 related:
 - povnomad-advent-calendar
+aliases:
+- /en/guides/free-esim-trials/
 ---
 
 Free eSIM allowances keep shrinking: one brand halved its gift data, another just switched off 26 destinations. This page keeps only evergreen offers that are still live, with what you get, what it really costs and what may change.

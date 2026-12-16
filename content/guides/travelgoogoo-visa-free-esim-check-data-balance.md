@@ -11,6 +11,8 @@ answer: 'There is no USSD code for a Travelgoogoo Visa eSIM balance: send Usage 
 read_note: ''
 related:
 - povnomad-advent-calendar
+aliases:
+- /en/guides/travelgoogoo-visa-free-esim-check-data-balance/
 ---
 
 Redeemed the free Travelgoogoo eSIM with an Asia-Pacific Visa card and now cannot find your data balance? There is no USSD code; the channel that reliably works is WhatsApp: once the eSIM is active, send the word Usage to the Travelgoogoo chat. This guide covers the check, what to do when the message never arrives, what each card tier gets, and what 1GB is actually good for.

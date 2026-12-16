@@ -11,6 +11,8 @@ answer: 'Cloudflare''s security-audit-skill turns your coding agent into a repos
 read_note: The blog post, the repository README and skills/security-audit/UNIT-REVIEW.md and SKILL.md were read on 11 December 2026 at HEAD b76cf16; 84,258 stars is the GitHub API reading of the same day; costs come from the blog's estimate and the README's measured table and shift with model prices.
 related:
 - github-student-pack-rejected
+aliases:
+- /en/guides/cloudflare-security-audit-skill/
 ---
 
 Cloudflare open-sourced security-audit-skill in June 2026 and it now carries 84,000-odd stars; on 9 December 2026 it shipped a rewrite ([Cloudflare blog](https://blog.cloudflare.com/new-security-audit-skill/) / [GitHub repository](https://github.com/cloudflare/security-audit-skill)) that makes the default path a layered review which runs no code, with the six-phase mode kept as a deep option. It audits your own application repository, not a third-party skill you downloaded; checking whether a skill is malicious is the job of tools such as [SkillSpector](https://github.com/NVIDIA/SkillSpector).

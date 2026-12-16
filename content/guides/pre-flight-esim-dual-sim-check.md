@@ -14,6 +14,8 @@ related:
 - free-test-esim-qr-codes
 - free-esim-trials
 - why-apps-detect-real-region-on-roaming-esim
+aliases:
+- /en/guides/pre-flight-esim-dual-sim-check/
 ---
 
 The fear is not running out of data abroad. It is landing, finding a queue at passport control, and realising your bank's code goes to a number that no longer works, while your home carrier quietly charges a daily roaming fee. And every step below rests on one precondition: the home line must be able to roam in the country you are flying to. With no partner network, or with roaming not activated for your number, not one code can arrive — and only a check before departure settles that. This page is a pre-flight checklist, not a review: what a phone really lets you verify before you fly, what only works after landing, and which of the switches actually decide the bill. Menu paths are for iPhone and Android as of December 2026; the fee figures are the three large US carriers, with the mechanics that apply elsewhere.

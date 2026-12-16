@@ -12,6 +12,8 @@ read_note: Lloyds' Call us, Device security, CRS FAQ, Proof of identity, Service
 related:
 - wise-account-deactivated
 - uk-cifas-guide
+aliases:
+- /en/guides/lloyds-online-banking-blocked/
 ---
 
 A blocked Lloyds login is rarely one problem. Read the four cases, pick yours, and skip the rest.

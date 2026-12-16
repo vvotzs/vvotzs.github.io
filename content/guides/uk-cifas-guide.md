@@ -12,6 +12,8 @@ read_note: Built from CIFAS's own DSAR, complaints, Protective Registration, NFD
 related:
 - lloyds-online-banking-blocked
 - wise-account-deactivated
+aliases:
+- /en/guides/uk-cifas-guide/
 ---
 
 In the UK, when an account is closed or an application is refused, the first thing to check is not your credit score but CIFAS. It is the fraud database banks, lenders, insurers and phone networks all query, a marker can follow you for up to six years, and nobody has to tell you one was filed. This guide covers the four things that matter: what CIFAS is, how markers are categorised and how long they last, how to check for free, and how to appeal from the bank to CIFAS and on to the Ombudsman.

@@ -12,6 +12,8 @@ read_note: LangChain's launch post, the Managed Agents product page and FAQ, the
 related:
 - free-ai-api-credits
 - claude-code-usage-limits
+aliases:
+- /en/guides/langsmith-managed-agents-setup/
 ---
 
 LangChain launched LangSmith Managed Agents on 9 December 2026. It runs the Deep Agents harness on LangSmith Agent Server with memory, channels, sandboxes, schedules and tracing already wired, and it is in beta. Managed Agents is only open on Plus and Enterprise, and Plus upgrades made between 7 and 31 December include one free seat for the first month. This guide goes in the order that saves money: whether you qualify, the two ways to start, the three layers that bill, and how to keep the bill down. Every number below is from an official page.

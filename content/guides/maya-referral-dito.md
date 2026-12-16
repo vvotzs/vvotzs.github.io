@@ -11,6 +11,8 @@ answer: A new Maya user who enters an invite code, upgrades with a passport and 
 read_note: Maya's official referral page, maya.ph/refer (promo runs 1 Nov to 31 Dec 2026), and Help Center, read 5 Dec 2026; the screenshot is a new-user voucher from the June 2026 round.
 related:
 - sendwave-uk-maya-first-transfer
+aliases:
+- /en/guides/maya-referral-dito/
 ---
 
 Maya is a Philippine e-wallet: sign-up needs a Philippine number that receives SMS, and foreigners upgrade with a passport. A DITO eSIM gives you that +63 number, and a new Maya user who enters an invite code, upgrades and makes a first transaction gets a ₱50 voucher. That first transaction can be load for your own DITO number, and the ₱50 can top up DITO again later.

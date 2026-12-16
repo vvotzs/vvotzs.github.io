@@ -10,6 +10,8 @@ tags:
 answer: 'Only two free VPS options have no end date in December 2026: Oracle Always Free and Google Cloud''s e2-micro, while AWS and Azure give credits that expire. Oracle''s A1 allowance is now 1,500 OCPU hours and 9,000 GB hours a month — 2 OCPUs and 12 GB for a free tenancy — and an instance left idle for 7 days can be reclaimed. New AWS accounts opened from 15 July 2025 get $100 plus up to $100 for tasks within 6 months, and a public IPv4 adds about $3.60 a month at both AWS and Google. Checked 6 December 2026.'
 read_note: ''
 related: []
+aliases:
+- /en/guides/free-vps-2026/
 ---
 
 The short version: as of December 2026, only Oracle Cloud Always Free and Google Cloud's e2-micro give you a VPS that keeps running with no end date. AWS and Azure hand out credit that lasts a few months and then stops the machine. Every figure below was re-checked against the official pages on 6 December 2026, and the parts of older guides that no longer match are called out.

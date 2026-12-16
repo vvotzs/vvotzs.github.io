@@ -12,6 +12,8 @@ read_note: The Wise Help Centre pages on Wisetags, discoverability, adding a rec
 related:
 - wise-account-deactivated
 - topcashback-missing-cashback-claim
+aliases:
+- /en/guides/change-wise-wisetag/
 ---
 
 Your Wisetag is the @handle other Wise users type to send you money. You can't choose what it says, but support can generate a new one from your first name, last name or a shortened name, plus a random number — and the change is permanent.

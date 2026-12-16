@@ -10,6 +10,8 @@ tags:
 answer: 'This calendar tracks every limited-time free PC game we could verify, newest first under its date: Path of Exile 2 went free to play with its 1.0 launch on 11 December 2026, Horn is free this week on the Epic Games mobile app, and Skull and Bones Deluxe Edition ($39.99) runs on the Epic Games Store until 17 December 2026. Each line carries the store link and closing date, and the claim steps and traps live on the game''s own detail page. Updated 15 December 2026.'
 read_note: 'The Epic product page and free games page (US exit), Epic''s free games endpoint read country by country, the Steam store page and the developers'' announcements, the Steam appdetails endpoint including the DLC, and the PlayStation Store page for the Godzilla content pack (US exit, read at 15:19), all read on 11 December 2026, with the Julai, Zi and Dying Light – Hellraid pages re-read at 14:21 SGT the same day; none of the six entries on this page was claimed end to end, so the steps follow the official flows and the claim eligibility of the three Epic discounts was not tested at checkout. Path of Exile 2 was read on 13 December 2026: GGG''s 1.0 Full Release FAQ and launch post, the Steam store page and appdetails, and per-region appdetails country by country; the game itself was not downloaded or signed into.'
 related: []
+aliases:
+- /en/guides/free-games-tracker/
 ---
 
 This is a calendar of limited-time free games: Epic and Steam hand out full games, and sometimes add-ons or 100% discounts, on rotating windows, and the windows are short enough that most people hear about them after they close. Entries run newest first under their date, each one a line or two, and the claim steps and traps live on its own detail page. Last updated 15 December 2026.

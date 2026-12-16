@@ -11,6 +11,8 @@ answer: PDP authentication failure means the phone is on the network but the car
 read_note: 3GPP TS 24.008, the Android developer docs and Apple, Google and Samsung help pages, read 7 Dec 2026; anything not stated there is marked unverified.
 related:
 - fix-esim-activation-errors-3-8-timeout
+aliases:
+- /en/guides/esim-pdp-authentication-failure/
 ---
 
 "PDP authentication failure" usually shows up on a freshly installed travel eSIM: there are signal bars, but nothing loads. PDP stands for Packet Data Protocol context, the data connection a phone sets up with the carrier's network when mobile data is turned on. The error means the phone reached the network, but the network did not accept the data session. Work through the checks below from easiest to hardest.

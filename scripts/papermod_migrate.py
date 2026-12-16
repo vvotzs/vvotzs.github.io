@@ -139,6 +139,9 @@ def build(slug: str, raw: str) -> tuple[str, dict]:
         "answer": fm.get("answer_en") or "",
         "read_note": fm.get("read_note_en") or "",
         "related": related,
+        # 旧英文站地址 /en/guides/<slug>/（已收录 53 条）→ 本站 /guides/<slug>/：
+        # Hugo aliases 生成带 canonical + meta refresh 的跳转页，先顶住 404，Cloudflare 301 另做。
+        "aliases": [f"/en/guides/{slug}/"],
     }
     header = yaml.safe_dump(meta, allow_unicode=True, sort_keys=False, width=10000).strip()
     # Hugo 只认裸日期 / RFC3339 字符串：'2026-12-09' 这种带引号的会被判 not a parsable date

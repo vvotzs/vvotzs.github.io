@@ -10,6 +10,8 @@ tags:
 answer: '"Google AI not available in your country" comes from three settings that do not move together: where you actually are, the country tied to your Google account in its Terms of Service, and your Google Play country. Read the Country version line in the Terms of Service and compare it with the service''s official availability list; a wrong terms country can be corrected by asking Google, while a Play country change needs you to be there with a local payment method and changes must be at least 90 days apart. Checked 7 December 2026.'
 read_note: Google's official Privacy & Terms, Google Play, Gemini, Google One and Google AI Studio pages, read 7 Dec 2026; anything not stated there is marked unverified.
 related: []
+aliases:
+- /en/guides/google-ai-region-not-available/
 ---
 
 When Google AI Pro, Gemini or Google AI Studio says it isn't available in your country, most people look at their connection first. A Google Account actually carries at least three region settings: where you are right now, the country your account is associated with in the Terms of Service, and your Google Play country. They don't move together, and changing one leaves the other two alone. This page covers what each one controls, how to check it, and which ones Google lets you correct.

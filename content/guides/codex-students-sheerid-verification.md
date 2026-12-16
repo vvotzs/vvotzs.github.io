@@ -12,6 +12,8 @@ read_note: OpenAI Help Center articles Codex credits for Students (20001147) and
 related:
 - chatgpt-subscription-api-credits
 - github-student-pack-rejected
+aliases:
+- /en/guides/codex-students-sheerid-verification/
 ---
 
 Codex student credits go through SheerID, and the failures come in only a few shapes: the claim keeps sending you back to verification, a "Verification Limit Exceeded" message, credits tied to the wrong account, or no 2,500 credits on the usage page after verifying. This guide separates them using OpenAI's own terms.

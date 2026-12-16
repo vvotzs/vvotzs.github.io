@@ -13,6 +13,8 @@ related:
 - free-games-tracker
 - lenovo-legion-game-key-drops
 - winxdvd-christmas-giveaway
+aliases:
+- /en/guides/epic-activate-code/
 ---
 
 Search "epic games activate code" and the first thing you find is the wrong page. epicgames.com/activate redirects to /id/activate, headed "Continue on This Device": eight input cells that take the code shown on a TV or console to sign that device in. A game code does not belong there. Product codes are redeemed at store.epicgames.com/redeem or epicgames.com/account/code-redemption.

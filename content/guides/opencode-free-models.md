@@ -10,6 +10,8 @@ tags:
 answer: OpenCode ships 13 models marked Free inside the client, all free for a limited time and only inside OpenCode, so they are the easiest thing to start with. For something without an end date, OpenRouter's :free models, NVIDIA NIM, Groq's free plan and the Gemini API free tier are rate-limited, and local Ollama has no cap beyond your hardware. Free models can disappear any day and some keep your data during the free period, so keep company code and secrets off them and hold a paid API in reserve.
 read_note: Each provider's official docs, read 4 Dec 2026; items marked as common reports aren't confirmed by the provider, and anything not stated is collected under Caveats and open questions.
 related: []
+aliases:
+- /en/guides/opencode-free-models/
 ---
 
 OpenCode is an open-source AI coding agent for the terminal. It ships a set of limited-time free models and can connect to almost any model provider with /connect. There are three ways to run it for free: the built-in free models, the free tiers of hosted APIs, and models running on your own machine.

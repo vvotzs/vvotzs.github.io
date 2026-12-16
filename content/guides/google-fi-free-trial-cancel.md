@@ -14,6 +14,8 @@ related:
 - test-esim-before-travel
 - pre-flight-esim-dual-sim-check
 - esim-compatible-phones-devices-list
+aliases:
+- /en/guides/google-fi-free-trial-cancel/
 ---
 
 Google Fi's free trial lasts seven days, not thirty; the thirty days people remember belong to the referral credit. The bigger trap is that Google's own trial page and help centre describe different rules for the data cap, the credit card and what cancelling does. This guide follows the order you hit them: before signup, when activation fails, when data will not work, cancelling, keeping a number, going abroad and referral codes.

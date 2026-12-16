@@ -12,6 +12,8 @@ read_note: IANA's .cd root record (last updated 4 August 2026), the nic.cd regis
 related:
 - free-vps-2026
 - cloud-free-tier-comparison
+aliases:
+- /en/guides/free-cd-subdomain-risks/
 ---
 
 People search for a free .cd domain because the two letters look like compact disc, or because they assume it works the way .cf and .tk once did. It has no official free tier, and the registry behind it still has no public WHOIS, no RDAP and no automatic registration path. This guide goes in the order that matters: which kind of .cd you can actually get, where the registry is stuck, how a stalled parent takes your name down with it, when it is still usable, and what to use instead.
