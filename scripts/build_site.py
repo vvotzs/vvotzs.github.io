@@ -1270,6 +1270,43 @@ def _assert_consent_regions() -> None:
             raise SystemExit(f"_CONSENT_DENIED_ALL 缺关键码 {must}")
 
 
+# 2026-12-16 站长拍板「一起」：adsbygoogle.js 从「<head> 里立即注入」改成「首次真实用户交互后才注入」。
+# 动因：无头脚本 / 爬虫打开页面就跑完 JS，白白发出一次广告请求并留下无效流量，把分母刷大；
+# 真人打开页面后的第一下滚动 / 触摸远比脚本可靠。
+# 三道门必须一起看，缺一个就会出现「ins 已经 push、loader 还没来」的空档：
+#   ① __dhGaLoad()：真正插 <script> 的函数，只跑一次（__dhGaLoadReq 去重）、noga 时直接不跑。
+#   ② 本段 gate：把 scroll / wheel / touchstart / pointerdown / keydown 各注册一次（once + passive + capture），
+#      第一次触发就摘掉全部监听、注入 loader，再按顺序跑排队好的广告格函数（先 loader 后 push，和改造前的
+#      顺序一致）。故意不加 setTimeout 兜底——否则无头脚本等 2 秒照样能拿到广告请求，改造就白做。
+#      capture: true 是为了接住内层滚动容器的 scroll（scroll 不冒泡）。
+#   ③ _GA_PUSH_JS 里的 arm()：格子可见后不再直接 injectAd + push，改成 __dhGaWhenReady(f)；
+#      交互已经发生（__dhGaArmed）时立即执行，保证「首屏之后才滚到的格子」照旧立刻 push。
+# 代价（写清避免误判）：交互发生前不填广告 = 这段时间没有展示；不滚不点的访客（无头脚本、只读首屏就走的人）
+# 整页不出广告。这是这次改造要的效果，不是 bug。
+_GA_LAZY_INLINE = (
+    "window.__dhGaWhenReady=function(fn){"
+    "if(!fn)return;"
+    "if(window.__dhGaArmed){try{fn();}catch(e){}return;}"
+    "(window.__dhGaQueue=window.__dhGaQueue||[]).push(fn);};"
+    "(function(){"
+    "var ev=[\"scroll\",\"wheel\",\"touchstart\",\"pointerdown\",\"keydown\"],on=0;"
+    "function fire(){"
+    "if(on)return;on=1;window.__dhGaArmed=1;"
+    "for(var i=0;i<ev.length;i++){"
+    "try{document.removeEventListener(ev[i],fire,true);window.removeEventListener(ev[i],fire,true);}catch(e){}"
+    "}"
+    "try{if(window.__dhGaLoad)window.__dhGaLoad();}catch(e){}"
+    "var q=window.__dhGaQueue||[],n=q.length;window.__dhGaQueue=[];"
+    "for(var j=0;j<n;j++){try{q[j]();}catch(e){}}"
+    "}"
+    "for(var k=0;k<ev.length;k++){"
+    "try{document.addEventListener(ev[k],fire,{once:true,passive:true,capture:true});}"
+    "catch(e){document.addEventListener(ev[k],fire,true);}"
+    "}"
+    "})();"
+)
+
+
 def adsense_head() -> str:
     denied = ",".join(f'"{c}"' for c in _CONSENT_DENIED_ALL)
     return (
@@ -1281,7 +1318,10 @@ def adsense_head() -> str:
         f'region:[{denied}]}});'
         'gtag("consent","default",{ad_storage:"granted",ad_user_data:"granted",'
         'ad_personalization:"granted",analytics_storage:"granted",wait_for_update:500});</script>\n'
-        "<script>if(!window.__dhNoGA){var s=document.createElement(\"script\");s.async=true;"
+        # 2026-12-16：loader 不再在这里立即插，收进 __dhGaLoad()，由 _GA_LAZY_INLINE 的首次交互 gate 调用。
+        "<script>" + _GA_LAZY_INLINE +
+        "window.__dhGaLoad=function(){if(window.__dhGaLoadReq||window.__dhNoGA)return;"
+        "window.__dhGaLoadReq=1;var s=document.createElement(\"script\");s.async=true;"
         "s.src=\"https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6092071115962598\";"
         "s.crossOrigin=\"anonymous\";"
         # 2026-12-09 评审终审：loader 明确没加载成（拦截插件 / 网络）才立即收起格子；
@@ -1294,6 +1334,8 @@ def adsense_head() -> str:
         "s.onload=function(){window.__dhGaLoaded=1;window.__dhGaLoadedAt=Date.now();"
         "try{document.dispatchEvent(new Event(\"dh:ga-loaded\"));}catch(e){}};"
         "document.head.appendChild(s);}</script>"
+        # 防广告屏蔽恢复（_ADBLOCK_RECOVERY）不跟交互门：它只是 CMP 的消息脚本 + 一个 0×0 信号 iframe，
+        # 本身不请求广告，所以 2026-12-16 的改造没有动它，行为与改造前一致。
         "\n" + _ADBLOCK_RECOVERY +
         # CF Web Analytics beacon 挂在这里，让 7 个内容页模板一次到位（同一道 noga 门控）；
         # 404 页不挂 AdSense，单独在 head 里调 cf_analytics_head()。
@@ -3137,12 +3179,17 @@ _GA_PUSH_JS = (
     "if(st===\"filled\")mo.disconnect();});"
     "mo.observe(i,{attributes:true,attributeFilter:[\"data-ad-status\"]});}"
     "};"
-    "if(!(\"IntersectionObserver\"in window)){f();return;}"
+    "/* 2026-12-16 首次交互门：改造前这里是 f()（格子可见就 injectAd + push）。现在统一走 __dhGaWhenReady——"
+    "   交互前只排队，不建 ins、不 push。否则 ins 会在 loader 缺席的空档里挂在那儿，被 AdSense 判 unfilled、"
+    "   或被下面的 15 秒硬顶打上 .is-ga-dead 收起，交互来了反而填不进去（收起后 ins 尺寸为 0 = 丢一次展示）。"
+    "   交互已经发生过（含首屏之后才滚到的格子）__dhGaWhenReady 会立即执行，行为与改造前一致。 */"
+    "var arm=function(){if(window.__dhGaWhenReady){window.__dhGaWhenReady(f);}else{f();}};"
+    "if(!(\"IntersectionObserver\"in window)){arm();return;}"
     "var w=new IntersectionObserver(function(es){es.forEach(function(x){"
     "if(!x.isIntersecting||x.boundingClientRect.width<=0)return;"
     "/* 首页广告格在排进 .page 之前不 push（首排会搬一次，搬完由 buildTrack 再调） */"
     "if(s.closest(\"[data-track]\")&&!s.closest(\".page\"))return;"
-    "w.disconnect();f();});},{rootMargin:\"200px\"});"
+    "w.disconnect();arm();});},{rootMargin:\"200px\"});"
     "w.observe(s);};"
     + _GA_PUSH_CALL_JS
 )
