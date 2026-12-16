@@ -162,6 +162,13 @@ check("/en/guides/ 旧列表页跳首页", "url=https://bricksub.com/" in (PUB /
 check("/guides/ 旧列表页跳首页", "url=https://bricksub.com/" in (PUB / "guides" / "index.html").read_text(encoding="utf-8"))
 check("下线页 /guides/esim-activation-code-qr-code/ 跳首页",
       "url=https://bricksub.com/" in (PUB / "guides" / "esim-activation-code-qr-code" / "index.html").read_text(encoding="utf-8"))
+check("下线文章 /guides/bank-bonus-roundup-2026-12/ 跳首页",
+      all("url=https://bricksub.com/" in (PUB / old / "index.html").read_text(encoding="utf-8")
+          for old in ("guides/bank-bonus-roundup-2026-12", "en/guides/bank-bonus-roundup-2026-12")))
+check("旧列表页翻页址 /guides/page/2–6/ 与 /en/guides/page/2–6/ 跳新列表页",
+      all((PUB / f"{pre}/page/{i}/index.html").exists()
+          and "url=https://bricksub.com/articles/" in (PUB / f"{pre}/page/{i}/index.html").read_text(encoding="utf-8")
+          for pre in ("guides", "en/guides") for i in range(2, 7)))
 check("/en/ 跳转页指回首页", "url=https://bricksub.com/" in (PUB / "en" / "index.html").read_text(encoding="utf-8"))
 
 # 搜索索引
