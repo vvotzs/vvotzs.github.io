@@ -165,7 +165,4 @@
   text-decoration: underline;
 }
 
-/* eSIM 工具页：工具块在正文里要能撑开 */
-.bs-tool {
-  margin: 26px 0;
-}
+

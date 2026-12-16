@@ -1,6 +1,6 @@
-/* 旧站设计变量（2026-12-16 迁移）：esim-qr.min.css 与 consent.min.css 是旧站组件，
+/* 旧站设计变量（2026-12-16 迁移）：consent.min.css（Cookie 面板）是旧站组件，
    直接引用 --line / --ink / --accent 这些变量。这里把那套取值原样搬过来，
-   让工具页和 Cookie 面板在新站看起来仍然对。PaperMod 自己的变量名不冲突。 */
+   让 Cookie 面板在新站看起来仍然对。PaperMod 自己的变量名不冲突。 */
 :root {
   --bg: #FAF4EC;
   --bg-deep: #F4EADF;

@@ -19,7 +19,12 @@ def check(name: str, ok: bool, detail: str = "") -> None:
         fail.append(name)
 
 
-guides = sorted(p.parent.name for p in (PUB / "guides").glob("*/index.html"))
+def _is_guide_page(p: Path) -> bool:
+    """public/guides/<slug>/index.html 里既有真文章页，也有 alias 跳转页（meta refresh），后者不算"""
+    return "http-equiv=refresh" not in p.read_text(encoding="utf-8", errors="ignore")
+
+
+guides = sorted(p.parent.name for p in (PUB / "guides").glob("*/index.html") if _is_guide_page(p))
 src_guides = sorted(p.stem for p in (ROOT / "content" / "guides").glob("*.md") if p.stem != "_index")
 check("指南页数 = 源文件数", len(guides) == len(src_guides), f"{len(guides)} 篇 / 源 {len(src_guides)}")
 
@@ -95,7 +100,7 @@ for p in PUB.rglob("*"):
 for js in (PUB / "assets" / "js").glob("*.js"):
     shown_zh += len(CJK.findall(js.read_text(encoding="utf-8", errors="ignore")))
 check("页面/样式/索引里零中文", not cjk_files, str(cjk_files[:3]))
-print(f"INFO  组件脚本里的中英双语文案：{shown_zh} 个汉字（consent / esim-qr，按 data-lang=en 只走英文分支）")
+print(f"INFO  组件脚本里的中英双语文案：{shown_zh} 个汉字（仅 consent.min.js，按 data-lang=en 只走英文分支）")
 
 # 死链
 pages = {p.relative_to(PUB).as_posix() for p in PUB.rglob("index.html")}
@@ -127,6 +132,8 @@ for g in guides:
         missing_alias.append(g)
 check("每条指南都有 /en/guides/<slug>/ 跳转页", not missing_alias, ",".join(missing_alias[:3]))
 check("/en/guides/ 跳转页指回首页", "url=https://bricksub.com/" in (PUB / "en" / "guides" / "index.html").read_text(encoding="utf-8"))
+check("下线页 /guides/esim-activation-code-qr-code/ 跳首页",
+      "url=https://bricksub.com/" in (PUB / "guides" / "esim-activation-code-qr-code" / "index.html").read_text(encoding="utf-8"))
 check("/en/ 跳转页指回首页", "url=https://bricksub.com/" in (PUB / "en" / "index.html").read_text(encoding="utf-8"))
 
 # 搜索索引

@@ -8,10 +8,4 @@
 
 {{- /* Cookie 面板样式：面板由 /assets/js/consent.min.js 自己搭，样式必须同页加载 */ -}}
 <link rel="stylesheet" href="/assets/css/consent.min.css">
-{{- /* eSIM QR 工具只在那一篇文章上加载（脚本带 defer，放在 head 里不影响渲染；
-       extend_footer 是 partialCached 的，页级判断必须放在 head 这一侧，否则全站共用第一页的结果）。 */ -}}
-{{- if .HasShortcode "tool-esim-qr" }}
-<link rel="stylesheet" href="/assets/css/esim-qr.min.css">
-<script src="/assets/js/qrcode.min.js" defer></script>
-<script src="/assets/js/esim-qr.min.js" defer></script>
-{{- end }}
+

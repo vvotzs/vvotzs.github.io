@@ -29,7 +29,10 @@ REF = "origin/main"
 # 2026-12-16 站长拍板：三篇“条目汇总型”里只删 bank-bonus-roundup-2026-12
 # （它整篇是条目卡）；ai-startup-credits 与 aws-free-tier-extra-100-credits 保留，
 # 里面的条目卡 / 限时促销卡按下面 DEAL_TAIL + DEAL_LINK 规则拆成纯文字。
-EXCLUDE = {"bank-bonus-roundup-2026-12"}
+EXCLUDE = {
+    "bank-bonus-roundup-2026-12",     # 整篇条目卡
+    "esim-activation-code-qr-code",   # 站长 2026-12-16「删了吧」：eSIM QR 工具整页下线
+}
 
 CAT_TAG = {
     "ai": "AI tools",
@@ -117,6 +120,10 @@ def convert_body(body: str, slug: str) -> str:
 
     # 指南互链：去掉 /en/ 前缀
     text = GUIDE_LINK.sub(lambda m: f"(/guides/{m.group(1)})", text)
+
+    # 指向已下线指南的链接（QR 工具页 / 汇总页）：拆成纯文字，不留死链
+    for gone in EXCLUDE:
+        text = re.sub(rf"\[([^\]]*)\]\(/guides/{re.escape(gone)}/\)", r"\1", text)
 
     # 其余 /en/ 站内链接（合规页等）
     text = re.sub(r"\(/en/(about|privacy|disclosure)/\)", r"(/\1/)", text)

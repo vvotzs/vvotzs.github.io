@@ -12,7 +12,6 @@ read_note: ITU-T E.212, 3GPP TS 23.003, Android and Apple developer docs (includ
 related:
 - esim-compatible-phones-devices-list
 - free-esim-trials
-- esim-activation-code-qr-code
 aliases:
 - /en/guides/why-apps-detect-real-region-on-roaming-esim/
 ---
@@ -133,7 +132,7 @@ A cheap eSIM is not automatically a scam, but the deals that sound too good usua
 - **Prices far below the official channel**: Resellers at half price usually recover the difference elsewhere.
 - **Read the code before you install**: Check the operator, the SM-DP+ address and the plan name against the seller's page first.
 
-- [eSIM activation code to QR code](/guides/esim-activation-code-qr-code/): Generate a scannable code from an LPA string in the browser, with nothing uploaded →
+- eSIM activation code to QR code: Generate a scannable code from an LPA string in the browser, with nothing uploaded →
 
 ## Case: why TikTok looks at the SIM card's region
 
@@ -164,7 +163,7 @@ A cheap eSIM is not automatically a scam, but the deals that sound too good usua
 
 - [2026 eSIM-compatible phones and devices](/guides/esim-compatible-phones-devices-list/): Check the model and the region variant before buying →
 - [2026 free eSIM roundup](/guides/free-esim-trials/): What each free plan gives, what it costs you and where it works →
-- [eSIM activation code to QR code](/guides/esim-activation-code-qr-code/): Turn an LPA string into a scannable code in the browser →
+- eSIM activation code to QR code: Turn an LPA string into a scannable code in the browser →
 - [Google AI not available: three region settings](/guides/google-ai-region-not-available/): Location, terms country and Play country are separate →
 
 ## Sources
