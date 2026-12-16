@@ -52,8 +52,8 @@
   </div>
   {{- end }}
 
-  {{- /* 广告格：只在指南文章页出（合规页 / 搜索页 / 归档页不挂） */ -}}
-  {{- if eq .Section "guides" }}
+  {{- /* 广告格：只在文章页出（合规页 / 搜索页 / 归档页不挂） */ -}}
+  {{- if eq .Section "articles" }}
   {{- if .HasShortcode "ad" }}{{ partial "ad-slot-call.html" . }}{{ else }}{{ partial "ad-slot.html" . }}{{ end }}
   {{- end }}
 
@@ -69,7 +69,7 @@
     <p class="bs-readnote"><b>Sources</b>: {{ . }}</p>
     {{- end }}
 
-    {{- partial "related-guides.html" . }}
+    {{- partial "related-articles.html" . }}
 
     {{- if (.Param "ShowPostNavLinks") }}
     {{- partial "post_nav_links.html" . }}

@@ -118,3 +118,20 @@ body {
 .footer {
   border-top: 1px solid var(--border);
 }
+
+/* ── 2026-12-16 站长圈图「为什么这么空」──
+   PaperMod 默认 .first-entry（首页 intro 块）有 min-height: 320px 和 var(--gap) 0 calc(var(--gap) * 2)
+   的大边距，桌面 / 手机都在 BrickSub 上面和描述下面空出一大片。这里只收紧这一块的留白：
+   高度交给内容（min-height: auto），上下边距收到 10 / 16px，左右内边距留原样跟卡片对齐。
+   不加阴影、不改圆角、不动配色，第一张卡片紧贴 intro 块出现。 */
+.first-entry {
+  min-height: auto;
+  margin: 10px 0 16px;
+  padding: 0;
+}
+
+/* intro 块里的描述再收一层：PaperMod 给 .entry-content 上下各留 14px，
+   和上面的 margin / padding 叠在一起又空出一条。这里归零，文字紧贴顶栏与第一张卡片。 */
+.first-entry .entry-content {
+  margin: 0;
+}

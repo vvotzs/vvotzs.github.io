@@ -49,14 +49,14 @@ report("品牌只有 BrickSub（无 Bricksub / Deal Hunter / 羊毛情报局）"
        str(list(brand_hits.items())[:4]))
 
 HOME_TITLES = collections.Counter()
-for p in (PUB / "guides").glob("*/index.html"):
+for p in (PUB / "articles").glob("*/index.html"):
     t = p.read_text(encoding="utf-8", errors="ignore")
     if "http-equiv=refresh" in t:
         continue
     m = re.search(r"<title>(.*?)</title>", t, re.S)
     if m:
         HOME_TITLES[m.group(1).count("BrickSub")] += 1
-report("指南页 title 统一以 BrickSub 结尾", set(HOME_TITLES) == {1}, str(dict(HOME_TITLES)))
+report("文章页 title 统一以 BrickSub 结尾", set(HOME_TITLES) == {1}, str(dict(HOME_TITLES)))
 
 # ---------- 2. 中文残留 ----------
 cjk_hits: dict[str, list[str]] = {}
@@ -86,10 +86,30 @@ qr_dirs = list((PUB / "guides").glob("esim-activation-code-qr-code/index.html"))
 report("二维码工具页只剩跳转页", all("http-equiv=refresh" in q.read_text(encoding="utf-8") for q in qr_dirs),
        f"{len(qr_dirs)} 个")
 
+# ---------- 3.5 UI 用词（站长 2026-12-16「guide 改 articles」）----------
+# 只看本站自己的界面：顶栏菜单、面包屑、相关块标题、列表页标题。文章正文里引用的旧词不在检查范围。
+nav_hits = []
+for p in (PUB / "articles").glob("*/index.html"):
+    t = p.read_text(encoding="utf-8", errors="ignore")
+    if "http-equiv=refresh" in t:
+        continue
+    if ">Guides<" in t or 'href=/guides/' in t:
+        nav_hits.append(p.parent.name)
+report("顶栏 / 文章页无 Guides 链接", not nav_hits, ", ".join(nav_hits[:3]))
+home_t = (PUB / "index.html").read_text(encoding="utf-8")
+menu = re.search(r"<nav class=nav>.*?</nav>", home_t, re.S).group(0)
+menu_items = [re.sub(r"^https?://[^/]+", "", u) for u in re.findall(r"<a href=[\"']?([^\"\' >]+)", menu)]
+report("顶栏 5 个菜单项（Articles / Tags / Archive / About / Search）",
+       [u for u in menu_items if u in ("/articles/", "/tags/", "/archives/", "/about/", "/search/")] ==
+       ["/articles/", "/tags/", "/archives/", "/about/", "/search/"], str(menu_items[:8]))
+no_rel = [p.parent.name for p in (PUB / "articles").glob("*/index.html")
+          if "Related guides" in p.read_text(encoding="utf-8", errors="ignore")]
+report("无 Related guides 标题", not no_rel, ", ".join(no_rel[:3]))
+
 # ---------- 4. 统一性 ----------
 SAMPLES = {
     "home": "index.html",
-    "guide": "guides/lloyds-online-banking-blocked/index.html",
+    "article": "articles/lloyds-online-banking-blocked/index.html",
     "search": "search/index.html",
     "archive": "archives/index.html",
     "tag": "tags/ai-tools/index.html",

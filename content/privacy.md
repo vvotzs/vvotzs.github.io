@@ -10,11 +10,11 @@ Last updated 2026-12-16.
 
 ## Short version
 
-BrickSub is a static site: no accounts, no sign-in, no backend database, no comment box. Reading a guide needs no personal details and nothing you type into a page is sent to us.
+BrickSub is a static site: no accounts, no sign-in, no backend database, no comment box. Reading an article needs no personal details and nothing you type into a page is sent to us.
 
 Two Google scripts run on the site — Google Analytics 4 and Google AdSense — plus Cloudflare's cookieless traffic counter. Advertising and analytics cookies are **off by default in the EEA, the UK, Switzerland, Canada, Turkey and Russia**, and on by default elsewhere; either way you can switch them off in **Cookie settings** in the footer, and the choice is remembered in your browser only.
 
-The one thing you can type into this site is an eSIM activation code, in the QR generator guide. It is converted to a QR image by JavaScript in your browser: there is no upload, no endpoint, and no request that carries the code anywhere.
+The one thing you can type into this site is an eSIM activation code, in the QR generator article. It is converted to a QR image by JavaScript in your browser: there is no upload, no endpoint, and no request that carries the code anywhere.
 
 ## No sign-in data
 
@@ -50,7 +50,7 @@ You can also control advertising cookies at Google's [Ad Settings](https://adsse
 
 ## Clicking through to other sites
 
-Guides link to the provider's own pages. Once you follow a link, that site's privacy policy applies, not this one. Clicks on links that leave BrickSub are counted in aggregate analytics (which page, which domain) — never which account or which code you used.
+Articles link to the provider's own pages. Once you follow a link, that site's privacy policy applies, not this one. Clicks on links that leave BrickSub are counted in aggregate analytics (which page, which domain) — never which account or which code you used.
 
 ## Children
 
@@ -59,12 +59,12 @@ The site is written for adults and is not directed at children under 13. No acco
 ## Your choices
 
 - **Withdraw or change consent** at any time: **Cookie settings** in the footer, on every page.
-- **Block everything**: an ad or script blocker stops both Google scripts; the guides still work.
+- **Block everything**: an ad or script blocker stops both Google scripts; the articles still work.
 - **Regional rights**: if you are in the EEA, the UK or Switzerland you have the rights the GDPR and UK GDPR give you (access, erasure, objection, complaint to your supervisory authority). Because the site keeps no personal data of its own and has no accounts, a request is normally answered by pointing you to Google's controls above, which is where the data actually sits.
 
 ## Changes
 
-When what the site loads or stores changes, this page is updated and the date at the top moves. Substantial changes are noted in the guide that describes them.
+When what the site loads or stores changes, this page is updated and the date at the top moves. Substantial changes are noted in the article that describes them.
 
 ## Contact
 

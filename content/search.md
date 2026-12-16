@@ -3,6 +3,6 @@ title: "Search"
 layout: "search"
 url: "/search/"
 summary: "search"
-placeholder: "Search guides"
+placeholder: "Search articles"
 robotsNoIndex: true
 ---

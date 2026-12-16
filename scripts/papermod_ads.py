@@ -32,8 +32,8 @@ SEEDS = ("adsense_head", "security_meta", "ga_unit", "GA_DEFAULT_SLOT", "_GA_PUS
 # 逻辑、client、slot、ins 结构、consent 默认值、noga 开关一个字都不动。
 # 只翻字符串字面量与删注释，不碰任何语句。
 TRANSLATIONS = {
-    # ads-head（noga / addebug / gah 三段内联）—— 2026-12-16 站长令：addebug / gah 的 console.info
-    # 调试广播已从 build_site.py 里删干净，这里不再需要那几句的译文。
+    # ads-head（noga / addebug 两段内联）—— 2026-12-16 站长令：addebug 的 console.info 调试广播已从
+    # build_site.py 里删干净，旧的正文格尺寸实验开关整段也已删除，这里不再需要那几句的译文。
     # __dhGa 注入脚本
     " → is-ga-dead（整格收起）": " -> is-ga-dead (whole slot hidden)",
     " 已应用（格子 ": " applied (slot ",

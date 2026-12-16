@@ -38,7 +38,7 @@ disableAliases = true           # 不生成 /page/1/ 这类跳转别名
 
 [params]
   env = "production"
-  description = "Hand-checked guides to eSIMs, cloud free tiers, AI credits, banking and software: every number traced to an official page."
+  description = "Hand-checked articles on eSIMs, cloud free tiers, AI credits, banking and software: every number traced to an official page."
   author = "Rob"
   DateFormat = "Jan 2, 2006"
   defaultTheme = "light"
@@ -51,8 +51,8 @@ disableAliases = true           # 不生成 /page/1/ 这类跳转别名
   ShowPostNavLinks = true
   ShowToc = true
   TocOpen = false
-  mainSections = ["guides"]
-  homeInfoParams = { Title = "BrickSub", Content = "Hand-checked guides to eSIMs, cloud free tiers, AI credits, banking and software. Every amount, step and deadline is traced to an official page, with the date it was checked." }
+  mainSections = ["articles"]
+  homeInfoParams = { Content = "Hand-checked articles on eSIMs, cloud free tiers, AI credits, banking and software: every amount, step and deadline traced to an official page." }
 
   # 品牌：站名字面固定 BrickSub（含大小写），顶栏图标用 logo kit 的方标
   [params.label]
@@ -86,8 +86,8 @@ disableAliases = true           # 不生成 /page/1/ 这类跳转别名
     ]
 
 [[menu.main]]
-  name = "Guides"
-  url = "/guides/"
+  name = "Articles"
+  url = "/articles/"
   weight = 10
 
 [[menu.main]]

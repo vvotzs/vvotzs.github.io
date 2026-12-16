@@ -1124,8 +1124,8 @@ def consent_js() -> str:
 # 一起恢复。写入后顺手用 replaceState 把地址栏上的 noga 参数清掉：自己用 ?noga=1 照旧生效
 # （本次与当天的站内跳转都算），但复制 / 分享出去的链接不再带参数——旧版谁点了以后整站永久
 # 无广告（2026-12-10 审计 P1 收入 bug）。旧版留在 localStorage 里的 "1" 不等于今天，第一次
-# 访问时顺手清掉，老访客自动恢复广告。其他调试参数（gah / addebug）不动：前者每次带参数才生效，
-# 后者自带 24 小时过期，都不会被分享链接带成永久状态。
+# 访问时顺手清掉，老访客自动恢复广告。其他调试参数（addebug）不动：它自带 24 小时过期，
+# 不会被分享链接带成永久状态。
 #
 # 拆成模块级常量：404 页不挂 AdSense（noindex 错误页不需要广告），但也需要同一段 noga，
 # 否则在那里 ?noga=1 只能靠 consent.js 自己兜底（2026-12-07 低危批 #11）。
@@ -1162,17 +1162,6 @@ _ADDEBUG_INLINE = (
     "if(!d)return;"
     "if(window.__dhNoGA){return;}"
     "window.__dhAdDebug=1;document.documentElement.className+=\" ga-debug\";"
-    "})();"
-)
-
-# 2026-12-09 手机正文格尺寸实验（?gah=108|288|auto）：只对当前页第一个 .ga-slot 生效，且只在手机断点（<769px）
-# 生效；不进 localStorage——每次带参数才生效，忘不了关；不带参数的访问一个字节都不变。
-# 108 = 现状（正文格现在也是 108）；288 = 300×250 素材位（288 − 上下边框 2 − 上下内边距 6 = 280）；
-# auto = 不限高、去掉 overflow，把尺寸交回 Google（官方对响应式单元的建议形态）。
-# 这是实验开关，不是正式方案：填充验证通过后再把 288 写进 CSS 全量。
-_GAH_INLINE = (
-    "(function(){var m=/[?&]gah=(108|288|auto)(?:&|$)/.exec(location.search);if(!m)return;"
-    "window.__dhGah=m[1];"
     "})();"
 )
 
@@ -1271,7 +1260,7 @@ def _assert_consent_regions() -> None:
 def adsense_head() -> str:
     denied = ",".join(f'"{c}"' for c in _CONSENT_DENIED_ALL)
     return (
-        "<script>" + _NOGA_INLINE + _ADDEBUG_INLINE + _GAH_INLINE +
+        "<script>" + _NOGA_INLINE + _ADDEBUG_INLINE +
         "window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}"
         "window.__dhConsentDefault=true;"
         'gtag("consent","default",{ad_storage:"denied",ad_user_data:"denied",'
@@ -3022,29 +3011,12 @@ _GA_PUSH_JS = (
     "/* ?addebug=1（2026-12-09）：关键事件与报错打 console，前缀 [addebug]；开关关着时是空函数 */"
     "var g=window.__dhAdDebug?function(){try{console.log.apply(console,[\"[addebug]\"].concat([].slice.call(arguments)));}catch(e){}}:function(){};"
     "var b=s.querySelector(\".ga-box\")||s,o=0;"
-    "/* 2026-12-09 ?gah 尺寸实验：只作用在当前页第一个 .ga-slot（详情页/指南正文页只有一格）。"
-    "   Hark 上线前评审：首页的格子进 [data-track] 重建范围且 .track 有 overflow-x:clip，auto 档全屏宽展开"
-    "   会被裁掉左右各约 8/34px（裁素材＝政策风险），所以实验把首页排除，只在详情页 / 指南页 / 分类页跑。 */"
-    "var exp=(window.__dhGah&&(!window.matchMedia||window.matchMedia(\"(max-width: 768px)\").matches)"
-    "&&!s.closest(\"[data-track]\")&&document.querySelector(\".ga-slot\")===s)?window.__dhGah:null;"
-    "if(exp){s.setAttribute(\"data-gah\",exp);"
-    "if(exp===\"auto\"){s.style.setProperty(\"height\",\"auto\",\"important\");"
-    "s.style.setProperty(\"overflow\",\"visible\",\"important\");"
-    "if(b!==s){b.style.setProperty(\"height\",\"auto\",\"important\");"
-    "b.style.setProperty(\"min-height\",\"100px\",\"important\");"
-    "b.style.setProperty(\"overflow\",\"visible\",\"important\");}}"
-    "else{var gh=parseInt(exp,10)||108;s.style.setProperty(\"height\",gh+\"px\",\"important\");"
-    "if(b!==s)b.style.setProperty(\"height\",gh+\"px\",\"important\");}"
-    "g(\"gah=\"+exp+\" 已应用（格子 \"+s.offsetWidth+\"x\"+s.offsetHeight+\"）\");}"
     "var f=function(){if(o||!s.isConnected)return;o=1;"
     "if(b.querySelector(\"ins.adsbygoogle\"))return;"
     "var sl=b.getAttribute(\"data-ga-slot\")||\"-\";"
     "var i=document.createElement(\"ins\");i.className=\"adsbygoogle\";i.style.display=\"block\";"
     "if(b.getAttribute(\"data-ga-client\"))i.setAttribute(\"data-ad-client\",b.getAttribute(\"data-ga-client\"));"
     "if(b.getAttribute(\"data-ga-slot\"))i.setAttribute(\"data-ad-slot\",b.getAttribute(\"data-ga-slot\"));"
-    "/* gah=auto：真正响应式请求（auto + 全宽），让 Google 自己挑尺寸；108/288 不给 format，按格子像素尺寸要。 */"
-    "if(exp===\"auto\"){i.setAttribute(\"data-ad-format\",\"auto\");"
-    "i.setAttribute(\"data-full-width-responsive\",\"true\");}"
     "try{b.appendChild(i);}catch(e){g(\"injectAd 失败：ins 挂不上\",e&&e.message||e);return;}"
     "g(\"injectAd：建 ins slot=\"+sl);"
     "var t=0,cap=0,w8=0,n=0;"

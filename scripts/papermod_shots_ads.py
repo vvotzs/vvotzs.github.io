@@ -3,7 +3,7 @@
 import subprocess, sys, time, pathlib
 from playwright.sync_api import sync_playwright
 
-OUT = pathlib.Path("/workspace/handoffs/🎨-用-hugo-papermod-重建纯英文-bricksub-指南站/shots")
+OUT = pathlib.Path("/workspace/handoffs/🧹-删净-papermod-广告片段-console-info-并重验/shots")
 OUT.mkdir(parents=True, exist_ok=True)
 PORT = "8767"
 BLOCK = ["adsbygoogle", "doubleclick", "googlesyndication", "googletagmanager",
