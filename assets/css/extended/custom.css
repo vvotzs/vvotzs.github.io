@@ -189,3 +189,50 @@ body {
     line-height: 1.35;
   }
 }
+
+/* ── 分页导航居中错开（站长 2026-12-16 在 A/B 预览图里选定 B 方案）──
+   PaperMod 默认 .pagination 是 flex 贴两端，.pagination .next 用 margin-inline-start:auto
+   把 Next 顶到最右，正好被右下角固定的 .top-link（▲）压住。这里只把分页改成居中并留 16px 间距，
+   取消 .next 的自动外边距；主题原色、字号、圆角、内边距一律沿用。 */
+.pagination {
+  justify-content: center;
+  gap: 16px;
+}
+
+.pagination .next {
+  margin-inline-start: 0;
+}
+
+/* ── 回顶部按钮「极简白底细线圆 + 细箭头」（站长 2026-12-16 选定 1 号样式）──
+   PaperMod 原生 .top-link 是 42px 灰底实心圆带粗三角 svg，压在正文/翻页上太抢眼。
+   这里改成 38px 浅底细边圆 + 10px 细箭头（::before 旋转 45° 的 L 形边框），
+   隐藏原生 svg 三角；颜色全部走主题变量（--theme / --primary / --border），
+   浅色白底深字、深色随 body.dark 自动切换。位置从 right:30 / bottom:60 收到 right:16 / bottom:20。 */
+.top-link {
+  right: 16px;
+  bottom: 20px;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--theme);
+  color: var(--primary);
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.top-link svg {
+  display: none;
+}
+
+.top-link::before {
+  content: "";
+  width: 10px;
+  height: 10px;
+  border-top: 2px solid currentColor;
+  border-left: 2px solid currentColor;
+  transform: translateY(2px) rotate(45deg);
+}
