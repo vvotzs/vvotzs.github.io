@@ -7,6 +7,10 @@ verified: '2026-12-16'
 category: bank
 tags:
 - Banking
+cover:
+  image: '/images/covers/banking.jpg'
+  alt: 'A person holding a bank card in one hand and a phone in the other at a desk'
+  hidden: false
 answer: 'A delayed transfer is stuck at one of three stages, and each one belongs to a different bank. On Your money''s being processed Wise has not received your money: after 2 working days ask your bank whether it was sent with the reference. On Money received the money is with Wise: extra checks usually take 2–10 working days, and verification asked mid-transfer 5–14. Once it says Transfer Sent or Complete, Wise has paid the recipient''s bank, which may take up to 1 more working day. Checked 16 December 2026.'
 read_note: 'Wise Help Centre pages on transfer status, delays, additional checks, verification, large transfers, completed transfers, cancelling, bank transfer problems, receiving money and receipts, read 16 December 2026; every time frame below is quoted from them, and nothing is estimated beyond what they state.'
 related:
@@ -40,11 +44,11 @@ Open the tracker first: log in, go to **Home**, and click the transfer. Wise nam
 
 | Stage | What it means | Who has your money | Normal wait |
 | --- | --- | --- | --- |
-| Your money's being processed | Wise is waiting for your bank | Your bank | To reach Wise: card instant, bank transfer 1–4 working days, Swift 1–6 |
-| Money received | Wise has it and is converting; checks happen here | Wise | No fixed time; checks 2–10 working days |
-| Transfer Sent | Wise has paid the recipient's bank | The recipient's bank | A few working days; up to 1 more to release after Complete |
+| Your money's being processed | Waiting for your bank | Your bank | Card: instant; Bank: 1–4d; Swift: 1–6d |
+| Money received | Converting & checks | Wise | Varies; checks 2–10 days |
+| Transfer Sent | Paid to recipient's bank | The recipient's bank | A few days (+1d after Complete) |
 
-The tracker may not update until the money reaches your recipient, so a status that sits still proves nothing. Estimates count working days only, Monday to Friday.
+Estimates count working days only, Monday to Friday, and in the first row the wait is how long your money takes to reach Wise. The tracker may not update until the money reaches your recipient, so a status that sits still proves nothing.
 
 ## 2. Stuck on "Your money's being processed"
 

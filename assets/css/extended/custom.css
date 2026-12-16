@@ -136,9 +136,16 @@ body {
   margin: 0;
 }
 
-/* ── 正文表格（站长 2026-12-16「新博客模板可以写表格」）──
+/* ── 正文表格（站长 2026-12-16「新博客模板可以写表格」，同日「还可以更加明晰」「文字简明些」
+      「表格内文字行距 字号」）──
    PaperMod 的表格没有横向滚动，列一多就把 390px 的手机版撑宽。这里让表格自己滚，
-   页面本身不横滑：只加滚动容器，不改边框、字号（桌面）和配色。 */
+   页面本身不横滑；手机上取消单元格 min-width 下限并再收紧一档。
+   字：桌面 0.875rem / 1.4，手机 0.8125rem / 1.35——PaperMod 把 line-height: 1.5
+   写在自己的 th/td 规则上（:not() 里带 .gist .highlight，权重 (0,3,2)），所以这里
+   用同一串 :not() 加 tbody 取到 (0,3,3)，不用 !important，也不动代码块（.highlighttable）。
+   层次：只用主题已有的颜色变量，不引入新配色——表头借 --code-bg 铺一层浅底
+   （深色模式下自动换成那一档的灰），行间沿用主题的 --border 细线，第一列当行标签加粗，
+   单元格顶部对齐，折行时四列的行首落在同一行。 */
 .post-content table {
   display: block;
   overflow-x: auto;
@@ -146,14 +153,39 @@ body {
   -webkit-overflow-scrolling: touch;
 }
 
-/* PaperMod 给每个单元格 min-width: 80px（选择器带 :not()，优先级高于普通 td 规则），
-   四列表格在 390px 手机上光单元格就要 360px，最后一列被挤出可视区、文字被裁。
-   手机上取消这个下限并收紧字号与内边距，四列就能真实落在 362px 里；桌面端不受影响。 */
+.post-content table:not(.highlighttable) {
+  font-size: 0.875rem;
+  line-height: 1.4;
+}
+
+.post-content table:not(.highlighttable, .highlight table, .gist .highlight) thead th,
+.post-content table:not(.highlighttable, .highlight table, .gist .highlight) tbody th,
+.post-content table:not(.highlighttable, .highlight table, .gist .highlight) tbody td {
+  min-width: 80px;
+  padding: 8px 6px;
+  font-size: 0.875rem;
+  line-height: 1.4;
+  vertical-align: top;
+}
+
+.post-content table:not(.highlighttable, .highlight table, .gist .highlight) thead th {
+  background: var(--code-bg);
+  font-weight: 600;
+  vertical-align: bottom;
+}
+
+.post-content table:not(.highlighttable, .highlight table, .gist .highlight) tbody th,
+.post-content table:not(.highlighttable, .highlight table, .gist .highlight) tbody td:first-child {
+  font-weight: 600;
+}
+
 @media (max-width: 600px) {
-  .post-content table:not(.highlighttable) th,
-  .post-content table:not(.highlighttable) td:not(.highlighttable) {
+  .post-content table:not(.highlighttable, .highlight table, .gist .highlight) thead th,
+  .post-content table:not(.highlighttable, .highlight table, .gist .highlight) tbody th,
+  .post-content table:not(.highlighttable, .highlight table, .gist .highlight) tbody td {
     min-width: 0;
-    padding: 8px 6px;
-    font-size: 0.9em;
+    padding: 7px 5px;
+    font-size: 0.8125rem;
+    line-height: 1.35;
   }
 }
