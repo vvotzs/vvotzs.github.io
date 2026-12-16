@@ -67,14 +67,10 @@ for p in PUB.rglob("*"):
     runs = set(CJK.findall(t))
     if not runs:
         continue
-    # 广告片段里的中文 console 文案：站长明令广告代码一字不能动，单独计数
-    only_ads = runs <= ads_runs
-    cjk_hits[str(p.relative_to(PUB))] = (["ADS-ONLY"] if only_ads else []) + sorted(runs)[:3]
-non_ads = {k: v for k, v in cjk_hits.items() if v and v[0] != "ADS-ONLY"}
-report("除广告片段外零中文", not non_ads, str(list(non_ads.items())[:4]))
+    cjk_hits[str(p.relative_to(PUB))] = sorted(runs)[:3]
+report("全站零中文（含内联脚本与广告片段）", not cjk_hits, str(list(cjk_hits.items())[:4]))
 if cjk_hits:
-    print(f"INFO  仍有中文的文件 {len(cjk_hits)} 个（广告片段 console 文案：{len(ads_runs)} 段；"
-          f"示例 {sorted(ads_runs)[:3]}）")
+    print(f"INFO  含中文的文件 {len(cjk_hits)} 个，示例 {list(cjk_hits.items())[:3]}")
 
 # ---------- 3. 旧站残留 ----------
 leftovers = []

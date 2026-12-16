@@ -28,6 +28,58 @@ OUT_CALL = ROOT / "assets" / "ads" / "ad-slot-call.html"
 # 生成两份片段要用到的名字（它们内部引用到的常量由脚本自动补全）
 SEEDS = ("adsense_head", "security_meta", "ga_unit", "GA_DEFAULT_SLOT", "_GA_PUSH_CALL_JS")
 
+# 站长 2026-12-16「纯英文站」：广告片段里的中文注释与 console 文案全部换成英文，
+# 逻辑、client、slot、ins 结构、consent 默认值、noga 开关一个字都不动。
+# 只翻字符串字面量与删注释，不碰任何语句。
+TRANSLATIONS = {
+    # ads-head（noga / addebug / gah 三段内联）
+    "[addebug] noga=1 优先：AdSense 已整页摘除，addebug 不生效":
+        "[addebug] noga=1 wins: AdSense removed from this page, addebug inactive",
+    "[addebug] 已开启（24 小时后自动失效，至 ":
+        "[addebug] on (auto-off in 24h, until ",
+    "；?addebug=0 立即关）：未填充 / 空盒保持可见（虚线框 + DEBUG 角标），事件输出到 console":
+        "; ?addebug=0 turns it off now): unfilled / empty boxes stay visible (dashed frame + DEBUG tag), events go to the console",
+    "[gah] 正文格尺寸实验：": "[gah] in-article slot size experiment: ",
+    "（只对当前页第一个广告格生效，去掉参数即还原）":
+        " (first ad slot on this page only; drop the param to restore)",
+    # __dhGa 注入脚本
+    " → is-ga-dead（整格收起）": " -> is-ga-dead (whole slot hidden)",
+    " 已应用（格子 ": " applied (slot ",
+    "15s loader 未完成": "15s loader not finished",
+    "5s 无 data-ad-status": "5s with no data-ad-status",
+    "injectAd 失败：ins 挂不上": "injectAd failed: cannot attach ins",
+    "injectAd：建 ins slot=": "injectAd: created ins slot=",
+    "onload 后 4s 无 data-ad-status": "4s after onload with no data-ad-status",
+    "push 报错": "push error",
+    "px / 格子 ": "px / slot ",
+    "px → 收边距到 ": "px -> tightened to ",
+    "px（广告照常展示）": "px (ad still shown)",
+    "不收起（addebug 常显）：": "not hiding (addebug keeps it visible): ",
+    "撤掉矮素材收边距：": "reverted short-creative tightening: ",
+    "收起 is-ga-dead：": "hide is-ga-dead: ",
+    "无 iframe": "no iframe",
+    "矮素材：素材 ": "short creative: creative ",
+    "空填充：filled 但素材高 ": "empty fill: filled but creative height ",
+    "素材变高": "creative grew",
+    "素材已出现但无状态 ": "creative present but no status ",
+    "，整格收起": ", whole slot hidden",
+    "）": ")",
+}
+
+CJK_RE = __import__("re").compile(r"[\u4e00-\u9fff\u3000-\u303f\uff01-\uff5e]")
+
+
+def englishize(snippet: str) -> str:
+    """删掉中文注释、把剩下的中文 console 文案换成英文；结果里不该再有中文。"""
+    import re
+    snippet = re.sub(r"/\*.*?\*/", "", snippet, flags=re.S)
+    for zh, en in sorted(TRANSLATIONS.items(), key=lambda kv: -len(kv[0])):
+        snippet = snippet.replace(zh, en)
+    left = CJK_RE.findall(snippet)
+    if left:
+        raise SystemExit(f"广告片段里仍有中文：{''.join(dict.fromkeys(left))[:60]}")
+    return snippet
+
 
 def _name_of(node: ast.stmt) -> str | None:
     if isinstance(node, ast.FunctionDef):
@@ -78,7 +130,9 @@ def build() -> tuple[str, str, str]:
             f'<span class="ga-tag">Advertisements</span>'
             f'<div class="ga-box" data-ga-client="{ns["GA_CLIENT"]}" data-ga-slot="{ns["GA_DEFAULT_SLOT"]}"></div>'
             f'<script>{call_js}</script></aside>')
-    return head.strip() + "\n", slot.strip() + "\n", call.strip() + "\n"
+    return (englishize(head.strip()) + "\n",
+            englishize(slot.strip()) + "\n",
+            englishize(call.strip()) + "\n")
 
 
 def main() -> int:
