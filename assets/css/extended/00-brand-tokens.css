@@ -1,0 +1,33 @@
+/* 旧站设计变量（2026-12-16 迁移）：consent.min.css（Cookie 面板）是旧站组件，
+   直接引用 --line / --ink / --accent 这些变量。这里把那套取值原样搬过来，
+   让 Cookie 面板在新站看起来仍然对。PaperMod 自己的变量名不冲突。 */
+:root {
+  --bg: #FAF4EC;
+  --bg-deep: #F4EADF;
+  --card: #FFFDFB;
+  --panel-2: #FDF8F2;
+  --line: #EFE4D8;
+  --line-2: #E3D4C4;
+  --ink: #29231F;
+  --ink-2: #6E6259;
+  --ink-3: #706255;
+  --ink-4: #7A6C5E;
+  --terra-deep: #E06D0E;
+  --accent: #F38020;
+  --accent-strong: #9A4A10;
+  --accent-text: #9A4A10;
+  --caramel: #9A4A10;
+  --focus-ring: #9A4A10;
+  --accent-soft: #FFEAD9;
+  --accent-line: #FDE4D0;
+  --warn-text: #8A5A12;
+  --warn-soft: #FBF3E4;
+  --warn-line: #EBD9B8;
+  --r-lg: 14px;
+  --r-md: 14px;
+  --r-sm: 8px;
+  --shadow-1: 0 1px 2px rgba(28, 25, 23, .04), 0 2px 12px rgba(28, 25, 23, .04);
+  --shadow-2: 0 2px 4px rgba(28, 25, 23, .05), 0 14px 34px -18px rgba(28, 25, 23, .18);
+  --font: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+  --mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+}

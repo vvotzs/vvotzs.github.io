@@ -1,0 +1,80 @@
+{{- define "main" }}
+
+<article class="post-single">
+  <header class="post-header">
+    {{- partial "breadcrumbs.html" . }}
+    <h1 class="post-title entry-hint-parent">
+      {{ .Title }}
+    </h1>
+    {{- if .Description }}
+    <div class="post-description">
+      {{ .Description }}
+    </div>
+    {{- end }}
+    {{- if not (.Param "hideMeta") }}
+    <div class="post-meta">
+      {{- if not .Date.IsZero -}}
+      <span title="{{ .Date }}">{{ .Date | time.Format (default "January 2, 2006" site.Params.DateFormat) }}</span>
+      {{- end }}
+      {{- with .Params.tags }}
+      {{- print "&nbsp;·&nbsp;" | safeHTML -}}
+      <a href="{{ (printf "/tags/%s/" (urlize (index . 0))) | relURL }}">{{ index . 0 }}</a>
+      {{- end }}
+      {{- if (.Param "ShowReadingTime") -}}
+      {{- print "&nbsp;·&nbsp;" | safeHTML -}}
+      {{- i18n "read_time" .ReadingTime | default (printf "%d min read" .ReadingTime) -}}
+      {{- end }}
+      {{- with .Params.verified }}
+      {{- print "&nbsp;·&nbsp;" | safeHTML -}}
+      <span class="bs-checked">Checked {{ . }}</span>
+      {{- end }}
+    </div>
+    {{- end }}
+  </header>
+
+  {{- /* 结论框：源文件的 answer_en（旧站「Short answer.」那一块），没有就不出 */ -}}
+  {{- with .Params.answer }}
+  <aside class="bs-answer" aria-label="Short answer">
+    <p class="bs-answer-k">Short answer</p>
+    <p>{{ . }}</p>
+  </aside>
+  {{- end }}
+
+  {{- if (.Param "ShowToc") }}
+  {{- partial "toc.html" . }}
+  {{- end }}
+
+  {{- if .Content }}
+  <div class="post-content">
+    {{- if not (.Param "disableAnchoredHeadings") }}
+    {{- partial "anchored_headings.html" .Content -}}
+    {{- else }}{{ .Content }}{{ end }}
+  </div>
+  {{- end }}
+
+  {{- /* 广告格：只在文章页出（合规页 / 搜索页 / 归档页不挂） */ -}}
+  {{- if eq .Section "articles" }}
+  {{- if .HasShortcode "ad" }}{{ partial "ad-slot-call.html" . }}{{ else }}{{ partial "ad-slot.html" . }}{{ end }}
+  {{- end }}
+
+  <footer class="post-footer">
+    {{- $tags := .Language.Params.Taxonomies.tag | default "tags" }}
+    <ul class="post-tags">
+      {{- range ($.GetTerms $tags) }}
+      <li><a href="{{ .Permalink }}">{{ .LinkTitle }}</a></li>
+      {{- end }}
+    </ul>
+
+    {{- with .Params.read_note }}
+    <p class="bs-readnote"><b>Sources</b>: {{ . }}</p>
+    {{- end }}
+
+    {{- partial "related-articles.html" . }}
+
+    {{- if (.Param "ShowPostNavLinks") }}
+    {{- partial "post_nav_links.html" . }}
+    {{- end }}
+  </footer>
+</article>
+
+{{- end }}{{/* end main */}}

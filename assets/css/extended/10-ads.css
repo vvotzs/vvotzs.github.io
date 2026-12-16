@@ -1,0 +1,107 @@
+/* 广告格（.ga-slot）：取值与旧站 style.min.css / detail.min.css 一致——
+   手机 108px、桌面 288px 固定高（不挤页面、无 CLS），未填充 / 收起由 JS 打 .is-ga-dead，
+   「Advertisements」标签挂在框外顶边。旧站靠 html.ga-js 判断“本页装了 AdSense 内联脚本”，
+   那个类由 <head> 里的 noga 内联脚本打上；没 JS 时不占位。 */
+.ga-slot {
+  position: relative;
+  margin: 32px auto;
+  max-width: 336px;          /* 居中一块 300×250 量级的格子，两侧留白 */
+}
+
+.ga-box {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  /* 站长要的是「250 高的广告位」：border-box 下 250 − 上下 padding 6 − 上下边框 2
+     只剩 242，300×250 的素材放不进去（Hark 2026-12-16 NO-GO 就是这条）。
+     所以盒子 258px = 素材 250 + padding 6 + border 2，露出来的素材正好 250 高。 */
+  height: 258px;
+  min-height: 250px;
+  padding: 3px 0;
+  overflow: hidden;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: var(--bg-deep);
+  box-shadow: none;
+}
+
+.ga-tag {
+  position: absolute;
+  z-index: 3;
+  left: 10px;
+  bottom: 100%;
+  padding: 1px 8px 0;
+  pointer-events: none;
+  border-radius: 8px 8px 0 0;
+  font-size: 11.5px;
+  line-height: 15px;
+  font-weight: 600;
+  color: var(--ink-2);
+  background: var(--bg-deep);
+  border: 1px solid var(--line);
+  border-bottom: 0;
+}
+
+.ga-box > .adsbygoogle {
+  flex: 1 1 auto;
+  min-height: 0;
+  width: 100%;
+  overflow: hidden;
+}
+
+html:not(.ga-debug) .ga-slot:has(ins.adsbygoogle[data-ad-status^="unfill"]) {
+  display: none !important;
+}
+
+html:not(.ga-debug) ins.adsbygoogle[data-ad-status^="unfill"] {
+  display: none !important;
+}
+
+html:not(.ga-debug) .ga-slot.is-ga-dead {
+  display: none !important;
+}
+
+html:not(.ga-js) .ga-slot {
+  display: none !important;
+}
+
+html.ga-debug .ga-slot {
+  position: relative;
+  overflow: visible;
+}
+
+html.ga-debug .ga-slot::before {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  z-index: 2;
+  pointer-events: none;
+  border: 2px dashed var(--accent);
+  border-radius: inherit;
+}
+
+html.ga-debug .ga-slot::after {
+  content: "DEBUG";
+  position: absolute;
+  right: -3px;
+  top: -21px;
+  z-index: 2;
+  padding: 0 5px;
+  border-radius: 8px;
+  font: 600 10px/16px var(--mono);
+  letter-spacing: .04em;
+  color: var(--accent-text);
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-line);
+  pointer-events: none;
+}
+
+html.ga-debug .ga-slot:has(ins.adsbygoogle[data-ad-status="filled"])::after {
+  display: none;
+}
+
+@media (min-width: 769px) {
+  .ga-box {
+    height: 258px;
+  }
+}

@@ -11,7 +11,10 @@ scripts/__pycache__/
 .vscode/
 .idea/
 
-# 构建产物 / 本地预览
+# 构建产物 / 本地预览（Hugo 2026-12-16 起）
+public/
+resources/
+.hugo_build.lock
 build/
 tmp/
 
@@ -30,3 +33,6 @@ data/sources.json
 
 # 抓取 / 复核时下载的原始页面与素材（只留本地，不进公开仓库）
 _fetch/
+
+# 截图用的本地 baseURL 预览构建
+.preview/

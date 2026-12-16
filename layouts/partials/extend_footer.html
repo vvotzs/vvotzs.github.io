@@ -1,0 +1,14 @@
+{{- /* 页脚：站内固定链接 + 「Cookie 设置」按钮（consent.min.js 用事件委托认 [data-consent-open]） */ -}}
+<div class="bs-foot-links">
+  <a href="/about/">About</a>
+  <a href="/privacy/">Privacy</a>
+  <a href="/disclosure/">Disclosure</a>
+  <a href="/search/">Search</a>
+  <button type="button" class="bs-linkbtn" data-consent-open>Cookie settings</button>
+</div>
+
+{{- /* GA4 由 consent.min.js 按同意状态唯一点开，页面别处不再判断 */ -}}
+<script src="/assets/js/consent.min.js" defer></script>
+
+
+

@@ -1,85 +1,103 @@
-# AGENTS.md — 羊毛情报局（公开接手入口）
+# AGENTS.md — BrickSub（纯英文指南站）
 
-本仓库是「羊毛情报局」的全部源码与已发布产物：中文站 <https://bricksub.com/>，英文站 `/en/`。
-纯静态、零后端，`main` 分支直接由 GitHub Pages 发布。
+本仓库是 <https://bricksub.com> 的全部源码：**纯英文技术/工具/账号类指南站**，
+Hugo + [PaperMod](https://github.com/adityatelange/hugo-PaperMod) 构建，GitHub Actions 发布到 GitHub Pages。
+没有条目库、没有中文站、没有 `/en/` 前缀——2026-12-16 从原来的 Python 静态生成（`scripts/build_site.py`）整体迁过来。
 
 ## 目录
 
 ```
-index.html / en/index.html          中英首页（由脚本生成，卡片是真 HTML）
-d/<id>/ · en/d/<id>/                每条优惠的中英独立详情页（含归档条目）
-category/<slug>/ · en/category/<slug>/  6 类目页（ai / crypto / bank / cloud / esim / software）
-archive/ · en/archive/              归档列表页（全部已结束条目，按截止时间倒序）
-about|privacy|disclosure/ · en/…    合规页（中英各一份）
-content/guides/<slug>.md            **指南文章的源文件**（2026-12-07 起全部指南都在这里，Pages CMS「文章」集合；写法见 content/guides/README.md，渲染见 scripts/md_guides.py）
-content/deals/<id>.md               **条目的源文件**（2026-12-07 起全部 806+ 条都在这里，Pages CMS「条目」集合）：每次构建 md_deals.py 按文件覆盖 deals.json 同 id 的表单字段
-data/deals.json                     优惠数据（中文，12 项标准字段 + 资格/通信等扩展字段）。**md 是唯一事实源**：表单字段直接改 json 会被下次构建盖回，见下一节
-data/deals_en.json                  英文翻译，按 id 一一对应
-data/meta.json                      统计与最后更新时间
-data/sources.json                   信源分层调度表（P0/P1/P2，含暂停与手动源）；**只存本地 / 私有库 deals-kb，2026-12-02 起已 gitignore，不要提交、不要 git add -f**
-scripts/                            common / i18n / maintain_deals / build_site / check_schema / plan_round 等
-
-## 数据的唯一事实源是 content/deals/*.md
-
-- 条目的一切表单字段（标题、网址名、官网链接、价值、门槛、截止日、资格、通信参数、英文……）都在 `content/deals/<网址名>.md`；每次重建 `md_deals.py` 按文件覆盖 `data/deals.json` / `data/deals_en.json` 的同名字段。
-- 所以**直接改 `data/deals.json` 的表单字段，下次构建就被 md 盖回去**。批量改数据一律改 md（脚本也改 md），改完跑 `python3 scripts/md_deals.py` 回写 json。
-- 只有**表单外字段**留在 json 里改：`dedup_key`、`added` / `added_at`、`value_expected`、`status`、`origin`。
-- 表单里**留空 = 清空这一项**（2026-12-08 起，清单见 `md_deals.CLEARABLE`）：截止日、推广链接、风控徽标、口碑、资格 6 字段、平台 / 地区、通信参数清空后会从 json 里真的删掉；表单没有的字段绝不动。
-- **CMS 字段名和 json 是反着的**，对照时别弄反：
-
-  | Pages CMS 表单 | data/deals.json | 含义 |
-  |---|---|---|
-  | `url` | `id` | 网址名 / 目录名（`/d/<id>/`），发布后不能改 |
-  | `link` | `url` | 官网 / 活动页链接 |
-  | `body` | `content` | 详细介绍正文 |
-  | `aff_url` | `aff_url` + `affiliate: true` | 推广链接（填了自动挂「aff」小标 + `rel=sponsored`） |
-docs/                               规则文档：scoring、dedup-key、eligibility-fields、votes-api、apps-script-submit.gs
-assets/                             css / js / 本地品牌图标（48×48 WebP）
+hugo.toml                    站点配置（PaperMod 参数、菜单、分页、taxonomies）
+content/_index.md            首页（PaperMod homeInfo + 指南列表）
+content/guides/<slug>.md     指南正文（Hugo 页面，网址 /guides/<slug>/）
+content/guides/_index.md     /guides/ 列表页（noindex，首页已列全）
+content/about.md             /about/   （AdSense 合规页）
+content/privacy.md           /privacy/
+content/disclosure.md        /disclosure/
+content/search.md            /search/  （PaperMod 内置搜索，索引是 /index.json）
+content/archives.md          /archives/
+layouts/                     覆盖主题的模板：baseof / single / extend_head / extend_footer / 引用块钩子
+layouts/_default/_markup/render-blockquote.html   提示框与客服对话（> [!NOTE] / [!WARNING] / [!CHAT]）
+layouts/shortcodes/tool-esim-qr.html              eSIM QR 工具（正文里写 {{< tool-esim-qr >}}）
+assets/css/extended/         PaperMod 的扩展样式（品牌变量 / 广告格 / 指南组件）
+assets/ads/                  **广告片段（从 scripts/build_site.py 原样抽出，别手改）**
+assets/tool/esim-qr.html     QR 工具本体 markup
+static/                      原样发布的文件：ads.txt、robots.txt、CNAME、验证文件、assets/css|js|img、插图
+themes/PaperMod/             主题（v8.0，vendor 进仓库；下面「主题改动」列了唯一的三处补丁）
+scripts/papermod_migrate.py  旧内容 → Hugo 页的迁移脚本（读 origin/main 原文，可重复跑）
+scripts/papermod_ads.py      从 build_site.py 抽出 AdSense 片段 → assets/ads/
+scripts/build_site.py 等     旧 Python 管线：**保留但不再运行**（md_deals / maintain_deals / plan_round /
+                             dedup_audit / esim_fetch / esim_pages 同理），只作历史参考
+.github/workflows/hugo.yml   构建 + 发布（main 推送即上线）
+.github/workflows/daily-rebuild.yml  已停用（触发器注释、job 上 if: false），保留备查
 ```
 
 ## 构建与发布
 
 ```bash
-python3 scripts/md_deals.py         # content/deals/*.md → deals.json / deals_en.json（先跑）
-python3 scripts/maintain_deals.py   # 去重、补 added_at、标状态、归档、写 meta 与 sitemap
-python3 scripts/build_site.py       # 生成全部页面；任一校验不过就构建失败
-python3 scripts/indexnow_submit.py # 按 sitemap 分片推 IndexNow（自动排除 /404.html 与临时文件）
+hugo --minify                 # 本地构建到 public/（Hugo extended ≥ 0.146；CI 用 0.172.3）
+hugo server                   # 本地预览
+python3 scripts/papermod_ads.py --check   # 校验 assets/ads/*.html 与 build_site.py 是否一致（CI 也跑）
 ```
 
-- `build_site.py` 内含 `validate()`、`check_en_pages()`（英文页不许残留中日文）、`check_descriptions()`（详情页 meta description：中文 60–85 字、英文 120–156 字，不合格的那一条本次不发布，不再拖停整站）与结构化数据体检；数据硬伤先由 `hold_back_broken()` 单条暂停，`validate()` 只做最后一道闸。已下线（2026-12-08）：价值胶囊「英文 ≤18 字符」与「中英 ≈$ 必须一致」两条硬校验，现只打 warning。
-- **推送前必须在本地完整跑通一遍构建**：`md_deals.py` → `maintain_deals.py` → `build_site.py` 全部 exit 0 才许 `git push`；构建不过不许推（2026-12-14 教训：一个英文撇号弄坏 YAML，失败提交 e30861f 直接触发全站失败告警邮件）。写 `body_en` 等含撇号的英文 YAML 字段时用双引号包整串或改用 `>` 块标量。
-- 产物（`index.html`、`en/`、`d/`、`en/d/`、`category/`、`en/category/`、`archive/`、`en/archive/`、合规页、`data/meta.json`、`data/search-index.zh.json`、`data/search-index.en.json`、`data/details/<lang>-<cat>.json`（首页卡片详情，展开时按需 fetch）、`data/guides.<lang>.json`（指南搜索 / 专题筛选数据）、`sitemap.xml`、`sitemap-N.xml`）都提交进仓库，`main` 推送即上线。搜索索引这两份 JSON 是首页搜索弹窗按需 fetch 的数据源（首页只挂 `/data/search-index.<lang>.json?v=<内容哈希>`），漏提交会让页面请求到旧索引。
-- 巡检取本轮计划：`python3 scripts/plan_round.py --json`；结束时用 `--mark-hit` / `--mark-done` / `--mark-zero` 回写 `data/sources.json`（该文件不进公开仓库，回写后同步到私有库 `deals-kb`；本地副本缺失时 `plan_round.py` 会自动回退读 `../deals-kb/data/sources.json`）。
-- **不要删除**根目录 `googleb403ab28aa8c2b3e.html`（Google Search Console 验证）与 `e4ecde03aa1a475c932d455016e9b95b.txt`（IndexNow key）。
-- 不要提交 `reports/`（内部回测表）与 `scripts/__pycache__/`。
+- 推 `main` → `.github/workflows/hugo.yml` → `hugo --minify` → 发布 `public/`。
+  仓库 Settings → Pages 的 Source 必须是 **GitHub Actions**（不是 Deploy from a branch）。
+- `public/` 是产物，不进仓库（见 `.gitignore`）。
+- 手机发文：`content/guides/<slug>.md` 直接在 GitHub 网页/客户端改（Pages CMS 的 `.pages.yml`
+  2026-12-16 已删，后台表单不再维护；要恢复手机表单得按新 front matter 重写一份）。
 
-## 改动规则
+## 广告代码：一个字都不许改
 
-- 收录口径、字段、门槛分类、区服区分、eSIM 9 维、SEO 与校验口径**只在 `README.md` 与 `docs/` 维护**；本文件不复写，冲突时以它们为准。
-- 改数据后必须重跑构建；英文缺字段会回退中文，构建会打印「缺少英文翻译」清单，请补齐 `data/deals_en.json`。
-- **中文 `title` 的空格边界**：中文与英文 / 数字 / 标点之间不加空格（`[美区]Clear Street券商3%现金配比：最高$10,000`）；纯英文单词之间留单个空格（`Google Cloud`、`U.S. Bank`、`Drei eSIM`、`Bill Pay`）；**英文词 / 品牌后接数值时留一个空格**（`eSIM 3–7天`、`Talkmobile 150GB`、`Capital One 360 Checking`、`Verizon 30天`、`AED 400`、`Gemini 3.1 Pro`）。数字 + 单位仍连写不拆（`1GB`、`500MB`、`1USDT`、`24h`、`30+`、`1C2G`），常见型号 / 缩写 / 版本号 / 优惠码不动（`B2B`、`Web3`、`S3`、`v2`、`H100`、`3D`、`4G`、`5G`、`iOS18`、`MI300X`、`IPv4`、`Qwen4-Max`、`GLM-5.3-Flash`、`MAKE400`）。英文站 `data/deals_en.json` 的 `title` 照常使用英文空格。
-- **文案精炼（强制）**：`content` 写短句精炼、目标约 100–220 字（复杂阶梯奖励、多维 eSIM 参数可酌情略长，但不得有废话）。禁播报腔前缀（「官方活动页（2026-11-xx 实读）：」「官网写明」式整段广播），禁重复「开始及截止时间」已单独展示的起止日期套话；多条硬事实用分号或短句并列，不用连篇连接词。`conditions` 约 40–100 字，只写参与前提与硬门槛。
-- **`regions` 只写简明区服**：格式 `[区标] 简明地区 + 核心地域限制`，一般 6–25 字（国家/州清单本身即限制时可略长），**禁**把参与条件、开户步骤、KYC 材料清单整段搬进 `regions`，那些放 `conditions`。
-- 压缩必须是**无损**的：金额档位、返现比例、截止日期、优惠码、SSH/端口/IP/Docker 限制、eSIM 9 维参数（含号 / 漫游 / VoWiFi / eUICC）、资格门槛（税号 / eVisa / 居留抽查等）一律不得删减或改写数值。
-- 归档条目永久保留，不清理；归档页的替代推荐与 JSON-LD 由构建自动生成。
-- **指南正文不用表格**：对比信息写成「条目名领头 + 小标签」清单（`list` 块；旧的 `table` 数据块已由构建器渲染成同一套清单，不再输出 `<table>`）——手机版表格会直接藏掉后两列，列里的信息等于没写。
+站长原话「广告代码千万不能动」。AdSense 的 `<head>` 片段（`ca-pub-6092071115962598`、Consent Mode v2 地区默认值、
+`?noga=1` 调试开关、`adsbygoogle.js` loader、防广告屏蔽 `fundingchoicesmessages`、Cloudflare beacon、CSP）
+与广告格脚本（`4414926028` / `window.__dhGa` 的 injectAd 逻辑）**不是手写在 Hugo 里的**：
 
-## 真实性 6 条
+1. 唯一事实源仍是 `scripts/build_site.py` 里的 `adsense_head()`、`security_meta()`、`ga_unit()`、`_GA_PUSH_JS`。
+2. `python3 scripts/papermod_ads.py` 用 ast 把那几个定义原样取出来执行，写出
+   `assets/ads/ads-head.html`（进 `<head>`）与 `assets/ads/ad-slot.html`（一个广告格 + 内联脚本）。
+3. Hugo 侧只有 `layouts/partials/extend_head.html` 与 `layouts/partials/ad-slot.html` 两行 `readFile ... | safeHTML`。
+4. `scripts/papermod_ads.py --check` 在 CI 里跑：片段与源不一致就构建失败。
 
-1. 已实现与计划分开，未上线的不要写成已上线。
-2. 只收录能在官方页面核实的优惠；不确定的字段写「待核实」并放进风险提示。
-3. 严禁编造优惠、金额、截止日或链接。
-4. 区分区服（美区 / 英区 / 德区等）与币种，不同区服分别核验，不合并。
-5. 被否决或已归档的方案不要当成现行做法。
-6. 代码与数据现状优先于文档描述；发现矛盾先标记，不擅自选。
+要改广告行为，改 `build_site.py` 里那几个函数，再重跑生成脚本；不要动 `assets/ads/*.html`。
+GA4（`G-6VNXQT4Z4Y`）由 `static/assets/js/consent.min.js` 按同意状态唯一加载，同样别在页面里另贴 gtag。
 
-## 接手顺序
+## 内容写法（指南）
 
-`AGENTS.md` → `README.md` → 需要的 `docs/` → 核对 `data/` 与 `scripts/`。
-先输出：项目理解、当前阶段、不可擅改的规则、文档与代码不一致处、最重要待办、建议下一步。
-**在维护者确认理解正确之前，不改代码、不推送。**
+- 正文是 Markdown。第一段是导语；`##` 大标、`###` 小标；`- **小标签**：说明` 是要点；`1. ` 是步骤。
+- 提示框：`> [!NOTE]` 或 `> [!WARNING]`，下一行 `> **小标题**：正文` → 渲染成 `.bs-callout`。
+- 客服对话：`> [!CHAT] 标题`，之后每轮一段（空行 `>` 分隔），每轮第一行 `Me:` / `Support:`。
+- 图片：单独一行 `![说明](/assets/guides/uploads/x.jpg)`，图上传到 `static/assets/guides/uploads/`。
+- eSIM QR 工具：正文里单独一行 `{{< tool-esim-qr >}}`（页面会自动带上工具 CSS/JS）。
+- front matter：`title`、`description`、`date`（**必须能解析：`2026-12-16` 或带秒的 `2026-12-16T21:00:00+08:00`**）、
+  `lastmod`、`verified`、`category`、`tags`、`answer`（标题下的短答案框）、`read_note`（文末来源说明）、
+  `related`（指南 slug 数组）。
+- 不要加表格（站长明令：手机不好读）；对比信息写成「条目名 + 小标签」的圆点清单。
+- 站内链接写 `/guides/<slug>/`，**不要**写 `/en/...`，也不再有条目页 `/d/...`。
 
-## 私有知识层
+## 红线（沿用站长历次拍板）
 
-决策原因、当前进度、交接记录与内部运营信息在私有仓库 `vvotzs/deals-kb`（需被授权才能读取）。
-公开仓库只保留公开安全的规则与构建信息。
+- 不删功能、不动别人的东西：URL/slug 发布后不改（`/guides/<slug>/` 一旦上线就固定）。
+- 隐私：订单号、姓名、邮箱、手机号不上公网。
+- 测试流量不许污染 GA/AdSense：所有自动化访问带 `?noga=1`；给站长的链接**不要**带 `?noga=1`。
+- 改模板/样式前先出 diff 送 Hark 审，过了再推；改动面最小。
+- 根目录 `googleb403ab28aa8c2b3e.html`（Search Console 验证）、`e4ecde03aa1a475c932d455016e9b95b.txt`（IndexNow key）、
+  `ads.txt`、`BingSiteAuth.xml`、`CNAME` 不许删，已在 `static/` 里原样发布。
+
+## 主题改动（PaperMod v8.0，只有这三处）
+
+Hugo 0.146 起模板引擎不再容忍旧写法，vendored 主题补了：
+
+1. `layouts/partials/templates/{opengraph,twitter_cards,schema_json}.html`：
+   `partial "partials/templates/_funcs/get-page-images"` → 去掉多余的 `partials/` 前缀。
+2. `layouts/partials/templates/{opengraph,twitter_cards}.html`：删掉调用已被移除的 `site.Social` 的分支。
+
+升级主题时把这三处重打一遍，或者换成同时支持新 Hugo 的版本。
+
+## 迁移记录（2026-12-16）
+
+- `scripts/papermod_migrate.py` 从 `origin/main` 的 `content/guides/*.md`（中英双语源）生成 51 篇英文 Hugo 页：
+  只留英文 `title_en` / `description_en` / `answer_en` / `read_note_en` 与 `body_en`；
+  `/d/` 条目链接改成纯文字（条目页已删）、`/en/guides/` 改成 `/guides/`；
+  `tool: game-toc` 的日期树目录去掉（条目页没了，它没有落点）。
+- 三篇「条目汇总型」指南不再上线：`bank-bonus-roundup-2026-12`、`ai-startup-credits`、
+  `aws-free-tier-extra-100-credits`（站长 2026-12-16 追加删除），其他指南里指向它们的 `related` 也一并清掉。
