@@ -43,8 +43,8 @@ python3 scripts/papermod_ads.py --check   # 校验 assets/ads/*.html 与 build_s
 - 推 `main` → `.github/workflows/hugo.yml` → `hugo --minify` → 发布 `public/`。
   仓库 Settings → Pages 的 Source 必须是 **GitHub Actions**（不是 Deploy from a branch）。
 - `public/` 是产物，不进仓库（见 `.gitignore`）。
-- 站长用 Pages CMS（<https://app.pagescms.org>）在手机上写稿，表单定义在 `.pages.yml`；
-  保存即提交 `content/guides/<slug>.md`。
+- 手机发文：`content/guides/<slug>.md` 直接在 GitHub 网页/客户端改（Pages CMS 的 `.pages.yml`
+  2026-12-16 已删，后台表单不再维护；要恢复手机表单得按新 front matter 重写一份）。
 
 ## 广告代码：一个字都不许改
 
