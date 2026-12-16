@@ -7,6 +7,10 @@ verified: '2026-12-04'
 category: ai
 tags:
 - AI tools
+cover:
+  image: '/images/covers/cloud-ai.jpg'
+  alt: 'A laptop showing lines of code on a wooden desk'
+  hidden: false
 answer: OpenCode ships 13 models marked Free inside the client, all free for a limited time and only inside OpenCode, so they are the easiest thing to start with. For something without an end date, OpenRouter's :free models, NVIDIA NIM, Groq's free plan and the Gemini API free tier are rate-limited, and local Ollama has no cap beyond your hardware. Free models can disappear any day and some keep your data during the free period, so keep company code and secrets off them and hold a paid API in reserve.
 read_note: Each provider's official docs, read 4 Dec 2026; items marked as common reports aren't confirmed by the provider, and anything not stated is collected under Caveats and open questions.
 related: []

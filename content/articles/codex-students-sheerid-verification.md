@@ -7,6 +7,10 @@ verified: '2026-12-11'
 category: ai
 tags:
 - AI tools
+cover:
+  image: '/images/covers/cloud-ai.jpg'
+  alt: 'A laptop showing lines of code on a wooden desk'
+  hidden: false
 answer: SheerID verifies your name, school and date of birth rather than your email, so a second attempt from another account with the same details hits "Verification Limit Exceeded" and the fix is to sign back in to the original account; OpenAI cannot reset SheerID or move the eligibility, so only the verified account can claim. If you are verified and still see no credits, check the Codex usage page in the personal workspace before contacting support, and use "Don't see your school? Request to have it added" when the school is missing. Checked 11 December 2026.
 read_note: OpenAI Help Center articles Codex credits for Students (20001147) and the ChatGPT Back to School offer (20001493) in English and Chinese, the public claim page chatgpt.com/codex/students, and SheerID's Add School Request article and FAQ, all read on 11 December 2026; anything not stated is marked unverified.
 related:

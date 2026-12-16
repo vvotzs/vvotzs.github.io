@@ -7,6 +7,10 @@ verified: '2026-12-05'
 category: ai
 tags:
 - AI tools
+cover:
+  image: '/images/covers/cloud-ai.jpg'
+  alt: 'A laptop showing lines of code on a wooden desk'
+  hidden: false
 answer: 'Google AI Pro carries $10 a month in Google Cloud credits, Ultra 5x $40 and Ultra 20x $100, each valid for 12 months, and AI Plus gets none. You have to claim it and create a developer profile first: months before that profile are not paid out, the Gemini API requires a $5 prepay, and the credit stops applying once that prepaid balance hits zero. Checked 5 December 2026.'
 read_note: Google's official Developer Program, AI Studio, Gemini API, Google One and Google Cloud pages, read 5 Dec 2026; anything not stated is marked unverified.
 related: []

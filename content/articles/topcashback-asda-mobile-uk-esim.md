@@ -7,6 +7,10 @@ verified: '2026-12-06'
 category: esim
 tags:
 - eSIM
+cover:
+  image: '/images/covers/banking.jpg'
+  alt: 'A person holding a bank card in one hand and a phone in the other at a desk'
+  hidden: false
 answer: Asda Mobile's 3GB plan is a flat £5 a month with unlimited calls and texts and an eSIM at checkout, and TopCashback UK's Confused.com Sim Only page showed £14 back, so about £9 net if the cashback tracks and is approved. The figure moves with each campaign, so check it again before ordering; without the cashback the month of 3GB and a working UK number still cost £5. Checked 6 December 2026.
 read_note: Asda Mobile's official £5/3GB plan page, eSIM checkout option, Wi-Fi Calling, top-up/180-day rules and roaming rates, plus the TopCashback UK Confused.com Sim Only merchant page; tracking and approval timings come from community reports, not an official promise.
 related:

@@ -32,6 +32,12 @@
     {{- end }}
   </header>
 
+  {{- /* Cover photo (PaperMod vanilla position: after the header, before the body).
+         Images live in static/images/covers/<bucket>.jpg and are referenced with an
+         absolute site path, so the theme takes its plain <img> branch. */ -}}
+  {{- $isHidden := (.Param "cover.hiddenInSingle") | default (.Param "cover.hidden") | default false }}
+  {{- partial "cover.html" (dict "cxt" . "IsSingle" true "isHidden" $isHidden) }}
+
   {{- /* 结论框：源文件的 answer_en（旧站「Short answer.」那一块），没有就不出 */ -}}
   {{- with .Params.answer }}
   <aside class="bs-answer" aria-label="Short answer">

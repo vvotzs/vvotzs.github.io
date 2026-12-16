@@ -7,6 +7,10 @@ verified: '2026-12-08'
 category: ai
 tags:
 - AI tools
+cover:
+  image: '/images/covers/cloud-ai.jpg'
+  alt: 'A laptop showing lines of code on a wooden desk'
+  hidden: false
 answer: DeepSeek's disk cache is on by default with no sign-up and no storage fee, and a request only hits it when it fully matches a stored prefix unit, so fixed instructions go first and variables last. Cached input on deepseek-flash costs 2% of the uncached price; confirm with prompt_cache_hit_tokens and prompt_cache_miss_tokens in the response's usage field, and run batch jobs off-peak, where every rate halves. Checked 8 December 2026.
 read_note: DeepSeek's official pricing page and Context Caching docs, read 8 Dec 2026; prices are the official USD rates and the cost example is an estimate.
 related:

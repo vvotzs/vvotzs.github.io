@@ -7,6 +7,10 @@ verified: '2026-12-13'
 category: esim
 tags:
 - eSIM
+cover:
+  image: '/images/covers/esim.jpg'
+  alt: 'A phone showing an Activate eSIM prompt resting on a packed suitcase'
+  hidden: false
 answer: 'Five checks finish at home: *#06# for a 32-digit EID, the carrier lock on iPhone, whether your regional model has eSIM at all, whether the travel eSIM installs over Wi-Fi as a second line, and that the home line keeps data roaming off while the travel eSIM carries data. You can also trigger one bank code and place an Airplane-mode-plus-Wi-Fi call to prove Wi-Fi Calling works. Data, hotspot, speed and how apps see you wait for landing; checked 13 December 2026.'
 read_note: Apple support 109317, 118569 and 123879, Airalo's help centre (coverage, validity policy, APN), Saily's activation and APN articles, and Ubigi's install and activation pages, read 13 Dec 2026; day-pass triggers and Wi-Fi Calling country lists are covered in our pre-flight dual-SIM guide, not repeated here.
 related:

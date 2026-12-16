@@ -7,6 +7,10 @@ verified: '2026-12-07'
 category: software
 tags:
 - Software
+cover:
+  image: '/images/covers/cloud-ai.jpg'
+  alt: 'A laptop showing lines of code on a wooden desk'
+  hidden: false
 answer: Most Student Pack rejections come down to proof that is blurry, undated or dated wrong, a name that does not match your billing details, or a location GitHub cannot tie to a campus or a verifiable distance-learning programme. Fix that one thing before reapplying, because the same files fail again, and check billing information and two-factor authentication first. Checked 7 December 2026.
 read_note: docs.github.com and the application FAQ posted by GitHub Education's community maintainers, read 7 Dec 2026; anything not stated is marked unverified.
 related: []

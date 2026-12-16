@@ -7,6 +7,10 @@ verified: '2026-12-05'
 category: bank
 tags:
 - Banking
+cover:
+  image: '/images/covers/banking.jpg'
+  alt: 'A person holding a bank card in one hand and a phone in the other at a desk'
+  hidden: false
 answer: A new Maya user who enters an invite code, upgrades with a passport and makes a qualifying first transaction — such as ₱100 of load for their own number — gets one ₱50 voucher after spending ₱100. A DITO +63 number can register Maya, DITO load in the Maya shop counts as the qualifying transaction, and the voucher expires if unclaimed 60 days after it arrives. Checked 5 December 2026.
 read_note: Maya's official referral page, maya.ph/refer (promo runs 1 Nov to 31 Dec 2026), and Help Center, read 5 Dec 2026; the screenshot is a new-user voucher from the June 2026 round.
 related:

@@ -7,6 +7,10 @@ verified: '2026-12-10'
 category: ai
 tags:
 - AI tools
+cover:
+  image: '/images/covers/cloud-ai.jpg'
+  alt: 'A laptop showing lines of code on a wooden desk'
+  hidden: false
 answer: Meta Muse opened to adults 18 and over in the EU on 7 December 2026 (the UK on 24 November, the US in September) on iOS, Android and muse.ai, with a free tier that has a weekly limit, then Power at $20 and Maximum at $100 a month — no euro price is published. Tasks run on a cloud virtual machine and keep going after you close the app, and important actions wait for your approval, so check the in-app subscription page and the Connectors list on your own account.
 read_note: Meta's EU announcement; seven help-centre pages (Connectors, approvals, data management, subscriptions, phone calls, the browser, Confidential VM); trivago's release; Zuckerberg's 8 September 2026 post; TNW and PPC Land, all read on 9 December 2026; Hong Kong, Taiwan, Korea and New Zealand launch, Hong Kong and New Zealand in-app prices and the 'about 34 markets' news figure (which does not add up against the list) were checked on 10 December 2026; euro pricing, the per-country EU Connector list and the current EU training default are not published and are marked unverified.
 related:

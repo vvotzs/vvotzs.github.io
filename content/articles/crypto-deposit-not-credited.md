@@ -7,6 +7,10 @@ verified: '2026-12-07'
 category: bank
 tags:
 - Banking
+cover:
+  image: '/images/covers/banking.jpg'
+  alt: 'A person holding a bank card in one hand and a phone in the other at a desk'
+  hidden: false
 answer: 'A deposit is credited only after the receiving platform''s minimum confirmations, which differ by coin and network, and a missing memo or tag, an unsupported network or an amount below the minimum will hold it too. Copy the TxID from the sender''s history and read its status, confirmations and address on that network''s block explorer before contacting anyone: a failure on chain belongs to the sender, a successful transfer that was not credited belongs to the receiver. Checked 7 December 2026.'
 read_note: Official Binance, Kraken and Coinbase help pages, ethereum.org, the Bitcoin developer docs and the Bitcoin Core FAQ, read 7 Dec 2026; confirmation counts change, so check each platform's current page.
 related: []

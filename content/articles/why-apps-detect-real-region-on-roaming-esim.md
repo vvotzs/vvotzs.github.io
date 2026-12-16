@@ -7,6 +7,10 @@ verified: '2026-12-08'
 category: esim
 tags:
 - eSIM
+cover:
+  image: '/images/covers/esim.jpg'
+  alt: 'A phone showing an Activate eSIM prompt resting on a packed suitcase'
+  hidden: false
 answer: 'A travel eSIM changes the exit IP and nothing else: the phone still reports the card''s MCC on Android, the SIM country, language, time zone, location, Wi-Fi scans and the app store and card country, which is why some sign-ups get flagged. The two hardest to hide are the MCC inside the card and the exit IP that roaming hands back to the home operator''s country. What helps is knowing what is visible and switching off permissions you never needed to give; checked 8 December 2026.'
 read_note: ITU-T E.212, 3GPP TS 23.003, Android and Apple developer docs (including the iOS 16.4 release notes), GSMA IR.88, a USENIX Security 2025 paper, Taiwan's CFCT survey of October 2026, TikTok's Help Center and privacy policy, read 8 Dec 2026; anything not stated there is marked unverified.
 related:

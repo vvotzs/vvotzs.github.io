@@ -7,6 +7,10 @@ verified: '2026-12-11'
 category: ai
 tags:
 - AI tools
+cover:
+  image: '/images/covers/cloud-ai.jpg'
+  alt: 'A laptop showing lines of code on a wooden desk'
+  hidden: false
 answer: 'A personal Gmail gets a Google Maps Demo Key with no card and no Cloud billing account: 100 requests a day to each supported API, counted per API and reset the next day, and running out only pauses calls instead of billing you. It covers Maps JS, Places (New), Geocoding v4, Compute Routes and Weather, and is for testing and prototyping only, never production. Checked 11 December 2026.'
 read_note: Google's Maps Demo Key page (updated 8 December 2026), the Maps Demo Project terms, the prohibited-territories page and the Google AI Studio docs, all read on 11 December 2026; where two official pages disagree on API coverage, the guide says so under Caveats.
 related:

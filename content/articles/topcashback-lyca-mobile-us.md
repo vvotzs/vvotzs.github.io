@@ -7,6 +7,10 @@ verified: '2026-11-29'
 category: esim
 tags:
 - eSIM
+cover:
+  image: '/images/covers/banking.jpg'
+  alt: 'A person holding a bank card in one hand and a phone in the other at a desk'
+  hidden: false
 answer: Lyca's 18GB plan is $7.50 for the first month — about $7.88 with the US regulatory recovery fee — and TopCashback lists $32 back, so about $24 net if the cashback tracks and is approved. The figure moves with each campaign, and a refund or a missed track leaves you paying for a month you did not need. Checked 29 November 2026.
 read_note: The TopCashback US Lyca Mobile merchant page and Lyca's own plan page; whether cashback tracks and is approved is up to the platform and the merchant.
 related: []

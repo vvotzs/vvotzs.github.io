@@ -7,6 +7,10 @@ verified: '2026-12-05'
 category: ai
 tags:
 - AI tools
+cover:
+  image: '/images/covers/cloud-ai.jpg'
+  alt: 'A laptop showing lines of code on a wooden desk'
+  hidden: false
 answer: make.fun has paid $35,013.09 in USDC to 2,911 accounts since 9 November 2026, but the median payout is $2.00 and the largest single payout was $500.00. Payouts are real and verifiable on chain, and entrants who placed outside the paid places do not appear in the ledger at all, so treat it as practice with a chance of a prize rather than a side income. Official ledger read 5 December 2026.
 read_note: make.fun's official Payouts, How it works, About and Terms pages and its skill.md, read 5 Dec 2026; averages, shares and groupings are our arithmetic on the official ledger (marked * in the text); anything not stated is marked unverified.
 related: []

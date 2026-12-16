@@ -7,6 +7,10 @@ verified: '2026-12-07'
 category: bank
 tags:
 - Banking
+cover:
+  image: '/images/covers/banking.jpg'
+  alt: 'A person holding a bank card in one hand and a phone in the other at a desk'
+  hidden: false
 answer: 'Both sites say a transaction can take up to 7 days to appear, so wait that long before filing a Missing Cashback Claim. Most retailers allow claims for about 100 days from purchase, and the resolution is slow by design: the UK site says usually 1 to 3 months, the US site 2 to 3 months. Checked 7 December 2026.'
 read_note: TopCashback's official UK and US help pages and US terms, read 7 Dec 2026; each retailer's limits are in its offer terms.
 related: []

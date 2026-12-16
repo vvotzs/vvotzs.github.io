@@ -7,6 +7,10 @@ verified: '2026-12-11'
 category: software
 tags:
 - Software
+cover:
+  image: '/images/covers/cloud-ai.jpg'
+  alt: 'A laptop showing lines of code on a wooden desk'
+  hidden: false
 answer: 'Cloudflare''s security-audit-skill turns your coding agent into a repository auditor that runs none of your code by default and costs an estimated $15–$100 in model spend per full audit, with measured samples of $17–$51 and about a fifth of that for an incremental run. Treat the report as leads, not proof: one run found roughly half of what repeated runs find in total, so important code gets two runs. Checked 11 December 2026.'
 read_note: The blog post, the repository README and skills/security-audit/UNIT-REVIEW.md and SKILL.md were read on 11 December 2026 at HEAD b76cf16; 84,258 stars is the GitHub API reading of the same day; costs come from the blog's estimate and the README's measured table and shift with model prices.
 related:

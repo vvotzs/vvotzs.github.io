@@ -7,6 +7,10 @@ verified: '2026-12-14'
 category: bank
 tags:
 - Banking
+cover:
+  image: '/images/covers/banking.jpg'
+  alt: 'A person holding a bank card in one hand and a phone in the other at a desk'
+  hidden: false
 answer: 'Wise does not let you type a custom Wisetag: you ask support in the app and they regenerate it from your first name, last name or a shortened name plus a random number, and the change is permanent with no way back to the old tag. Your current tag sits under Payments, then Payment Tools, and in the app it also appears by your profile picture. Checked against Wise''s own help pages on 14 December 2026.'
 read_note: The Wise Help Centre pages on Wisetags, discoverability, adding a recipient and personal details, all read on 14 December 2026, plus three support chats from 3 Dec 2026; whether an old tag can still receive money is not stated anywhere, so the page only says it can't be restored.
 related:

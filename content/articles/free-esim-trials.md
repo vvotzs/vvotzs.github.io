@@ -7,6 +7,10 @@ verified: '2026-12-07'
 category: esim
 tags:
 - eSIM
+cover:
+  image: '/images/covers/esim.jpg'
+  alt: 'A phone showing an Activate eSIM prompt resting on a packed suitcase'
+  hidden: false
 answer: '24 free eSIM offers still worked in December 2026, and the conditions matter more than the gigabytes: Roamless, Nomad, Eskimo, GigSky and POVNOMAD skip the card, Firsty, Instabridge, Roam, Airnova and CodSIM take check-ins or ads instead of money, and Visa, Mastercard and membership tiers turn into 1GB–100GB without extra spend. The rules have moved — Firsty has stopped in 26 destinations and Eskimo cut its trial from 500MB to 250MB. Checked 7 December 2026.'
 read_note: Official pages and our own checks; where a brand has several tiers, only the most useful one is listed.
 related:

@@ -7,6 +7,10 @@ verified: '2026-12-09'
 category: cloud
 tags:
 - Cloud
+cover:
+  image: '/images/covers/cloud-ai.jpg'
+  alt: 'A laptop showing lines of code on a wooden desk'
+  hidden: false
 answer: AWS gives $100 in credits at sign-up plus up to $100 more for finishing 5 of its 7 Free Tier activities ($20 each), so $200 in total. The cheap five are AWS Budgets, DynamoDB, Lambda, the Bedrock playground and EC2; leaving Amplify and RDS alone keeps the bill at zero. Activating advanced features, joining AWS Organizations or setting up a Control Tower landing zone voids the rest, and the activities have to be finished within 6 months. Checked 9 December 2026.
 read_note: AWS What's New (7 December 2026), the Earning additional credits and Choosing a plan docs, the AWS Free Tier FAQs, the Free Tier page and the Budgets, DynamoDB, Lambda, Amplify and RDS pricing pages, all read on 9 December 2026; AWS states 12 months for activity credits in the FAQ and on the RDS pricing page but 6 months in its general answer, so this guide follows the console's expiry date.
 related:

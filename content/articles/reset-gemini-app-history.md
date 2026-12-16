@@ -7,6 +7,10 @@ verified: '2026-12-07'
 category: ai
 tags:
 - AI tools
+cover:
+  image: '/images/covers/cloud-ai.jpg'
+  alt: 'A laptop showing lines of code on a wooden desk'
+  hidden: false
 answer: 'Clearing app data only touches the phone: on Android, Clear storage permanently deletes the app''s data, on iPhone choose Delete App because Offload App keeps documents and data, and neither touches your cloud chats. In Gemini History, Delete > All time removes them and turning History off stops saving, though new chats are still kept with your account for around two months. Instructions (Saved info in some regions), public links and connected apps each have to be cleared in their own settings. Checked 7 December 2026.'
 read_note: Gemini Help and Privacy Hub, Google's official blog, Pixel Help and Apple Support, read 7 Dec 2026; anything not stated there is marked unverified.
 related: []

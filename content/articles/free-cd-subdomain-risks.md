@@ -7,6 +7,10 @@ verified: '2026-12-09'
 category: cloud
 tags:
 - Cloud
+cover:
+  image: '/images/covers/cloud-ai.jpg'
+  alt: 'A laptop showing lines of code on a wooden desk'
+  hidden: false
 answer: Free .cd names are third-level domains under someone else's paid .cd — .cd itself is the DR Congo's ccTLD at €50–129 a year — with no WHOIS server, no RDAP and no DNSSEC behind them. When the parent .cd fails to renew, every free subdomain under it fails at once and you hold no contract with the registry. If it has to be free, use a suffix with a real operator such as wwxx.uk or a PSL-listed freedns.my zone; checked 9 December 2026.
 read_note: IANA's .cd root record (last updated 4 August 2026), the nic.cd registry notice, the .cd pages at Domeny.tv, InterNetX, EuroDNS, Site.eu and Instra, OquMail's 26 November 2026 guide and the Public Suffix List (8 December 2026 version), all read on 9 December 2026; the state of the domestic dealer channel and how long each free-subdomain operator will last are not published and are marked unverified.
 related:

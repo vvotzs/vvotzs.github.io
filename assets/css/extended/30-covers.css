@@ -1,0 +1,33 @@
+/* Cover photos (Fam, 2026-12-16): every English article carries one of four Pexels
+   photos, all served from /images/covers/ (no external image hosts).
+   List cards: one uniform 16:9 crop so a page of cards keeps the same rhythm and a
+   card does not grow tall; article pages: the same 16:9 crop as a single hero.
+   Only the cover box is touched here: no colours, no card geometry, no ad slots. */
+
+.entry-cover {
+  margin: 0 0 14px;
+  text-align: left;
+}
+
+.entry-cover img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  object-position: center;
+  border-radius: var(--radius);
+  background: var(--code-bg);
+}
+
+/* Article page: a little more air under the hero before the Short answer box / TOC */
+.post-single .entry-cover {
+  margin: 0 0 var(--content-gap);
+}
+
+/* Narrow phones: keep the same 16:9 crop, just a tighter gap above the title */
+@media (max-width: 480px) {
+  .entry-cover {
+    margin-bottom: 12px;
+  }
+}

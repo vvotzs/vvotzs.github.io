@@ -7,6 +7,10 @@ verified: '2026-12-13'
 category: esim
 tags:
 - eSIM
+cover:
+  image: '/images/covers/esim.jpg'
+  alt: 'A phone showing an Activate eSIM prompt resting on a packed suitcase'
+  hidden: false
 answer: Every official Google Fi trial page says 7 days, not 30 — 30 days is the referral's continuous-service condition. The pages contradict each other on the data cap (three help pages say 2GB, one says 10GB, the trial page says 10GB of high-speed data) and on whether a card is required, so plan for the smaller number. Cancelling is documented only as End trial, which stops service at once and releases the number, and the trial includes no service outside the US; tested 13 December 2026.
 read_note: Google Fi's trial landing page, the five trial help articles (learn, eligibility, setup, cancel, upgrade), the plans page, international rates, cancel service, number transfer, use outside the US, mobile-data troubleshooting, activation error codes, the referral page and terms, and the Fi Terms of Service, all read on 13 Dec 2026; where Google's pages contradict each other (2GB vs 10GB, card vs no card, cancel and keep the days vs stop at once) the text says so. The editor ran the trial, cancelled it, and failed to activate from abroad.
 related:

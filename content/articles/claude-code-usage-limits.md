@@ -7,6 +7,10 @@ verified: '2026-12-07'
 category: ai
 tags:
 - AI tools
+cover:
+  image: '/images/covers/cloud-ai.jpg'
+  alt: 'A laptop showing lines of code on a wooden desk'
+  hidden: false
 answer: 'Claude Code uses the same allowance as Claude on the web, desktop and mobile, under two limits: a 5-hour window that starts with your first message and resets in full five hours later, and a weekly limit that resets at a fixed day and time assigned to your account. Verified Ultra accounts have no 5-hour limit, and Settings > Usage on claude.ai (or /usage in Claude Code) shows where you stand and when the next reset is. Checked 7 December 2026.'
 read_note: Claude Help Center, the claude.com pricing page and the Claude Code docs, read 7 Dec 2026; anything not stated there is marked unverified.
 related: []

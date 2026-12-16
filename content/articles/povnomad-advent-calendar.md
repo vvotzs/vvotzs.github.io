@@ -7,6 +7,10 @@ verified: '2026-12-07'
 category: esim
 tags:
 - eSIM
+cover:
+  image: '/images/covers/esim.jpg'
+  alt: 'A phone showing an Activate eSIM prompt resting on a packed suitcase'
+  hidden: false
 answer: POVNOMAD's draw is open to residents of 37 countries — the EU 27 plus Iceland, Norway, Switzerland, Turkey, the USA and five small territories — so the UK, Canada, Australia and all of Asia cannot enter. There are 444 eSIMs, a normal-day spin has a 94.2% chance of nothing, and spinning all 24 days is worth about 3.7GB in expectation. Spinning stops at 12:00 CET on 24 December 2026; prizes must be assigned to a destination by 31 January 2027 and activated within 120 days of delivery.
 read_note: POVNOMAD's official advent calendar page and its 2026 terms of participation (version of 3 December 2026, German version binding), both read in full on 7 December 2026; lists and figures follow the official text, and the expected values are our own calculation from the published odds.
 related: []
