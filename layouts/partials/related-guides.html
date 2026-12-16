@@ -1,0 +1,17 @@
+{{- /* 「相关指南」：源文件 related_guides / related_guides_en 里的 slug，只留指南（条目页已删除） */ -}}
+{{- $related := .Params.related -}}
+{{- if $related }}
+<section class="bs-related">
+  <h2>Related guides</h2>
+  <ul>
+    {{- range $related }}
+    {{- with site.GetPage (printf "/guides/%s" .) }}
+    <li>
+      <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+      {{- with .Description }}<span>{{ . }}</span>{{ end }}
+    </li>
+    {{- end }}
+    {{- end }}
+  </ul>
+</section>
+{{- end }}

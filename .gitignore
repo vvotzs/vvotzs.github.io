@@ -11,7 +11,10 @@ scripts/__pycache__/
 .vscode/
 .idea/
 
-# 构建产物 / 本地预览
+# 构建产物 / 本地预览（Hugo 2026-12-16 起）
+public/
+resources/
+.hugo_build.lock
 build/
 tmp/
 

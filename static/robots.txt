@@ -1,0 +1,10 @@
+User-agent: *
+Allow: /
+
+# Source and internal docs are not content pages: Markdown originals and build scripts
+# are never published (Hugo publishes public/ only), this is a second lock.
+Disallow: /scripts/
+Disallow: /content/
+Disallow: /docs/
+
+Sitemap: https://bricksub.com/sitemap.xml

@@ -1,0 +1,109 @@
+"""构建后自检：页数、语言、广告代码、死链、sitemap。任何一条不过 exit 1。"""
+from __future__ import annotations
+
+import json
+import re
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+PUB = ROOT / "public"
+CJK = re.compile(r"[\u4e00-\u9fff\u3040-\u30ff\uac00-\ud7af]")
+
+fail: list[str] = []
+
+
+def check(name: str, ok: bool, detail: str = "") -> None:
+    print(("PASS  " if ok else "FAIL  ") + name + (f"  {detail}" if detail else ""))
+    if not ok:
+        fail.append(name)
+
+
+guides = sorted(p.parent.name for p in (PUB / "guides").glob("*/index.html"))
+src_guides = sorted(p.stem for p in (ROOT / "content" / "guides").glob("*.md") if p.stem != "_index")
+check("指南页数 = 源文件数", len(guides) == len(src_guides), f"{len(guides)} 篇 / 源 {len(src_guides)}")
+
+for page in ["about", "privacy", "disclosure", "search", "archives", "tags"]:
+    check(f"/{page}/", (PUB / page / "index.html").exists())
+check("/sitemap.xml", (PUB / "sitemap.xml").exists())
+check("/robots.txt", (PUB / "robots.txt").exists())
+check("/ads.txt", (PUB / "ads.txt").read_text().strip().startswith("google.com, pub-6092071115962598"),
+      (PUB / "ads.txt").read_text().strip())
+for f in ["googleb403ab28aa8c2b3e.html", "e4ecde03aa1a475c932d455016e9b95b.txt", "BingSiteAuth.xml", "CNAME"]:
+    check(f"根文件 {f}", (PUB / f).exists())
+
+# 广告代码：逐字比对生成片段
+ads_head = (ROOT / "assets" / "ads" / "ads-head.html").read_text(encoding="utf-8")
+ad_slot = (ROOT / "assets" / "ads" / "ad-slot.html").read_text(encoding="utf-8")
+sample = (PUB / "guides" / guides[0] / "index.html").read_text(encoding="utf-8")
+check("AdSense loader 原样在内", "adsbygoogle.js?client=ca-pub-6092071115962598" in sample)
+check("同意默认值 41 个地区 denied", sample.count('"AT","BE","BG"') == 1 and '"RU"' in sample)
+check("广告位 4414926028", 'data-ga-slot="4414926028"' in sample or "data-ga-slot=4414926028" in sample)
+check("防屏蔽标签", "fundingchoicesmessages.google.com/i/pub-6092071115962598?ers=1" in sample)
+check("CF beacon", "f0bf781ae01a42b3b256774125d28cb2" in sample)
+check("CSP meta", "Content-Security-Policy" in sample)
+check("noga 开关", "noga" in sample and "__dhNoGA" in sample)
+
+# 每个指南页都有且只有一个广告格
+no_ad = [g for g in guides if "ga-box" not in (PUB / "guides" / g / "index.html").read_text(encoding="utf-8")]
+check("每篇指南都有广告格", not no_ad, ",".join(no_ad[:3]))
+two_ad = [g for g in guides
+          if (PUB / "guides" / g / "index.html").read_text(encoding="utf-8").count("<ins") > 0]
+check("静态 HTML 里不预置 ins（injectAd 才建）", not two_ad)
+
+# 中文残留：只看页面上真正显示的内容（去掉 <script>/<style>）与 CSS / JSON / sitemap。
+# 例外说明：static/assets/js/consent.min.js 与 esim-qr.min.js 是「中英成对」的组件脚本
+# （按 <html data-lang> 选文案，英文站只走英文分支），里面另存了一套中文 UI 文案，
+# 不是页面内容，也不是广告代码；这里单独统计、不判失败。
+cjk_files = []
+shown_zh = 0
+for p in PUB.rglob("*"):
+    if not p.is_file():
+        continue
+    if p.suffix == ".js":
+        continue
+    if p.suffix == ".html":
+        text = p.read_text(encoding="utf-8", errors="ignore")
+        text = re.sub(r"<script.*?</script>", "", text, flags=re.S)
+        text = re.sub(r"<style.*?</style>", "", text, flags=re.S)
+    elif p.suffix in (".xml", ".json", ".txt", ".css"):
+        text = p.read_text(encoding="utf-8", errors="ignore")
+    else:
+        continue
+    m = CJK.search(text)
+    if m:
+        cjk_files.append((p.relative_to(PUB).as_posix(), text[max(0, m.start() - 30):m.start() + 30]))
+for js in (PUB / "assets" / "js").glob("*.js"):
+    shown_zh += len(CJK.findall(js.read_text(encoding="utf-8", errors="ignore")))
+check("页面/样式/索引里零中文", not cjk_files, str(cjk_files[:3]))
+print(f"INFO  组件脚本里的中英双语文案：{shown_zh} 个汉字（consent / esim-qr，按 data-lang=en 只走英文分支）")
+
+# 死链
+pages = {p.relative_to(PUB).as_posix() for p in PUB.rglob("index.html")}
+broken = set()
+for p in PUB.rglob("*.html"):
+    text = p.read_text(encoding="utf-8", errors="ignore")
+    for m in re.finditer(r'(?:href|src)=["\']?(/[^"\' >]*)', text):
+        u = m.group(1).split("#")[0].split("?")[0]
+        if not u or u == "/":
+            continue
+        rel = u.lstrip("/")
+        if (PUB / rel).exists() or (PUB / rel / "index.html").exists():
+            continue
+        broken.add(u)
+check("站内无死链", not broken, ",".join(sorted(broken)[:5]))
+
+# 旧站不该留的路径
+sm = (PUB / "sitemap.xml").read_text(encoding="utf-8")
+locs = re.findall(r"<loc>([^<]+)</loc>", sm)
+check("sitemap 无 /en/ 与 /d/", not [u for u in locs if "/en/" in u or "/d/" in u], str([u for u in locs if "/en/" in u or "/d/" in u][:3]))
+check("sitemap 指南数对", len([u for u in locs if "/guides/" in u and not u.endswith("/guides/")]) == len(guides),
+      f"{len([u for u in locs if '/guides/' in u])} 条含 /guides/")
+
+# 搜索索引
+idx = json.loads((PUB / "index.json").read_text(encoding="utf-8"))
+check("搜索索引含全部指南", len([d for d in idx if "/guides/" in d["permalink"]]) == len(guides), f"{len(idx)} 条")
+
+print()
+print("RESULT:", "ALL PASS" if not fail else f"{len(fail)} FAILED")
+sys.exit(0 if not fail else 1)

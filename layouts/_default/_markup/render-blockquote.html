@@ -1,0 +1,22 @@
+{{- /* 引用块 → 提示框 / 客服对话
+   源文件写法（全站指南统一）：
+     > [!NOTE]                    （或 [!WARNING]，或 [!CHAT] 标题）
+     > **小标题**：正文
+   Hugo 的 blockquote 上下文：.Type 是 alert / regular，.AlertType 是 note / warning / chat，
+   .AlertTitle 是 [!KIND] 后面那串标题，.Text 是已渲染正文（不含首行标记）。 */ -}}
+{{- $kind := "" -}}
+{{- if eq .Type "alert" }}{{ $kind = upper .AlertType }}{{ end -}}
+
+{{- if eq $kind "CHAT" -}}
+<aside class="bs-chat">
+  <p class="bs-chat-k">{{ with .AlertTitle }}{{ . }}{{ else }}Support chat{{ end }}</p>
+  {{- .Text | replaceRE `<p>((?:Me|Support|Customer|Agent|我|客服)\s*[:：])` `<p class="bs-chat-turn"><b class="bs-chat-who">$1</b>` | safeHTML }}
+</aside>
+{{- else if eq .Type "alert" -}}
+<aside class="bs-callout bs-callout-{{ lower .AlertType }}">
+  {{- with .AlertTitle }}<p class="bs-callout-t">{{ . }}</p>{{ end }}
+  {{- .Text }}
+</aside>
+{{- else -}}
+<blockquote>{{ .Text }}</blockquote>
+{{- end -}}
