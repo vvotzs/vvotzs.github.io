@@ -2,24 +2,6 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
-    <loc>https://bricksub.com/d/supabase-temus-builder-show-and-tell-sg/</loc>
-    <xhtml:link rel="alternate" hreflang="zh" href="https://bricksub.com/d/supabase-temus-builder-show-and-tell-sg/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/supabase-temus-builder-show-and-tell-sg/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/en/d/supabase-temus-builder-show-and-tell-sg/"/>
-    <lastmod>2026-12-03</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.3</priority>
-  </url>
-  <url>
-    <loc>https://bricksub.com/en/d/supabase-temus-builder-show-and-tell-sg/</loc>
-    <xhtml:link rel="alternate" hreflang="zh" href="https://bricksub.com/d/supabase-temus-builder-show-and-tell-sg/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/supabase-temus-builder-show-and-tell-sg/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/en/d/supabase-temus-builder-show-and-tell-sg/"/>
-    <lastmod>2026-12-03</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.3</priority>
-  </url>
-  <url>
     <loc>https://bricksub.com/d/huntington-business-checking-1000/</loc>
     <xhtml:link rel="alternate" hreflang="zh" href="https://bricksub.com/d/huntington-business-checking-1000/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/huntington-business-checking-1000/"/>
@@ -1042,6 +1024,24 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/opper-aleph-alpha-kolibri-1-1-free/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/en/d/opper-aleph-alpha-kolibri-1-1-free/"/>
     <lastmod>2026-12-04</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://bricksub.com/d/knowroaming-free-2gb-traveloffer/</loc>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://bricksub.com/d/knowroaming-free-2gb-traveloffer/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/knowroaming-free-2gb-traveloffer/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/en/d/knowroaming-free-2gb-traveloffer/"/>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://bricksub.com/en/d/knowroaming-free-2gb-traveloffer/</loc>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://bricksub.com/d/knowroaming-free-2gb-traveloffer/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/knowroaming-free-2gb-traveloffer/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/en/d/knowroaming-free-2gb-traveloffer/"/>
+    <lastmod>2026-12-16</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>

@@ -2,24 +2,6 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
-    <loc>https://bricksub.com/d/huggingface-free-tier-spaces/</loc>
-    <xhtml:link rel="alternate" hreflang="zh" href="https://bricksub.com/d/huggingface-free-tier-spaces/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/huggingface-free-tier-spaces/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/en/d/huggingface-free-tier-spaces/"/>
-    <lastmod>2026-12-03</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://bricksub.com/en/d/huggingface-free-tier-spaces/</loc>
-    <xhtml:link rel="alternate" hreflang="zh" href="https://bricksub.com/d/huggingface-free-tier-spaces/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/huggingface-free-tier-spaces/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/en/d/huggingface-free-tier-spaces/"/>
-    <lastmod>2026-12-03</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
     <loc>https://bricksub.com/d/is-a-dev-free-subdomain/</loc>
     <xhtml:link rel="alternate" hreflang="zh" href="https://bricksub.com/d/is-a-dev-free-subdomain/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/is-a-dev-free-subdomain/"/>
@@ -4048,6 +4030,24 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/autoclip-open-source-video-clipping/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/en/d/autoclip-open-source-video-clipping/"/>
     <lastmod>2026-11-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://bricksub.com/d/vpsfree-io-free-nat-vps/</loc>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://bricksub.com/d/vpsfree-io-free-nat-vps/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/vpsfree-io-free-nat-vps/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/en/d/vpsfree-io-free-nat-vps/"/>
+    <lastmod>2026-11-24</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://bricksub.com/en/d/vpsfree-io-free-nat-vps/</loc>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://bricksub.com/d/vpsfree-io-free-nat-vps/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bricksub.com/en/d/vpsfree-io-free-nat-vps/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bricksub.com/en/d/vpsfree-io-free-nat-vps/"/>
+    <lastmod>2026-11-24</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
