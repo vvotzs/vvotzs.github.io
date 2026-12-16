@@ -49,6 +49,8 @@ def main() -> int:
             end += 1
         t = t[:i] + t[end:]
     t = t.replace('PRIVACY_HREF=(LANG==="en"?"/en":"")+"/privacy/";', 'PRIVACY_HREF="/privacy/";')
+    # 纯英文站：不留「回退到中文」的分支（Hark 2026-12-16 建议写死）
+    t = t.replace('LANG=root.getAttribute("data-lang")==="en"?"en":"zh";', 'LANG="en";')
     left = CJK.findall(t)
     if left:
         print(f"仍有中文字符 {len(left)} 个", file=sys.stderr)
