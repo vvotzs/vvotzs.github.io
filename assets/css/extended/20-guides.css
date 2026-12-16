@@ -158,6 +158,23 @@
   color: var(--primary);
 }
 
+/* 「Cookie 设置」是按钮不是链接：样式跟旁边的页脚链接一致 */
+.bs-linkbtn {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  text-decoration: underline;
+  text-decoration-color: var(--border);
+  text-underline-offset: 3px;
+}
+
+.bs-linkbtn:hover {
+  color: var(--primary);
+}
+
 
 
 /* ── 列表页（首页 / 标签）标题下的说明 ── */
