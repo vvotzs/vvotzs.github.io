@@ -8,8 +8,8 @@ category: esim
 tags:
 - eSIM
 cover:
-  image: '/images/covers/banking.jpg'
-  alt: 'A person holding a bank card in one hand and a phone in the other at a desk'
+  image: '/images/covers/topcashback.jpg'
+  alt: 'TopCashback homepage with the green hummingbird mascot and the headline Save more, Get Cash Back'
   hidden: false
 answer: Lebara's 5GB plan is £1.48 a month for the first four months, and two orders (£2.96) against £12 from Uswitch and £14 from Confused.com return £26, or about £23 net if both track and are approved. Joining through an invite link and reaching £10 of tracked cashback usually adds a bonus (commonly £10), but it pays by BACS to a UK bank account. Activating the eSIM is the hard part; checked 29 November 2026.
 read_note: The two TopCashback UK merchant pages and the Uswitch Lebara listing; activation steps and APN follow the original write-up and public tests, while Lebara still asks for activation inside the UK.
