@@ -1,7 +1,7 @@
 ---
 title: 'Wise Transfer Stuck? How to Fix It at Every Stage (2026)'
 description: 'Stuck on Your money''s being processed, Money received or Transfer Sent? What each stage means, how long is normal, and what to fix before you contact Wise.'
-date: 2026-12-16T23:05:00+08:00
+date: 2026-12-16
 lastmod: 2026-12-16
 verified: '2026-12-16'
 category: bank
@@ -54,7 +54,7 @@ Wise says to check with your bank once a transfer has stayed on this stage for m
 
 ### You forgot the reference number
 
-The reference links your bank payment to the transfer you created. Without it, Wise asks for a proof of payment document to find and identify your money.
+The reference links your bank payment to the transfer. Without it, Wise asks for a proof of payment document so it can find your money.
 
 ### You copied Wise's bank details wrongly
 
@@ -76,7 +76,7 @@ Banks do not process transfers at weekends or on public holidays, and estimates 
 
 This is where security checks usually happen, and Wise says they cannot be sped up.
 
-- **Routine extra checks**: usually 2–10 working days, occasionally longer. Wise updates the delivery estimate to match, so read the estimate in the app, not the one from checkout.
+- **Routine extra checks**: usually 2–10 working days, occasionally longer. Wise updates the delivery estimate to match, so read the estimate in the app, not the checkout one.
 - **Verification mid-transfer**: if Wise verifies you after the transfer is under way, it aims to finish within 5–14 working days for personal and business customers alike, then resumes the transfer automatically and emails you.
 - **Large transfers**: larger amounts often need extra manual checks. Wise states that its estimate "is accurate around 60% of the time for larger amounts, because the extra checks can cause delays".
 
@@ -98,7 +98,7 @@ Complete means Wise has sent the money to the recipient's bank, not that the ban
 - **Ask the recipient to search for the right name**: the entry usually comes from Wise or a banking partner, so your name may not appear; the reference identifies it.
 - **Check the amount and currency**: if the recipient's account is in another currency, their bank converts it again and the figure can differ.
 - **Send the transfer receipt**: it carries Wise's bank details and, for some currencies, a tracking number, so the bank can find the payment and speed up the release. Open the transfer in your Wise account and use the three-dot menu to get the PDF.
-- **You cannot cancel any more**: a completed transfer cannot be cancelled or recalled, because the money is already in the recipient's banking system.
+- **You cannot cancel any more**: a completed transfer cannot be cancelled or recalled.
 
 ## 5. You got the recipient's details wrong
 
@@ -131,13 +131,14 @@ Have the transfer ID, the estimated delivery date, the PDF receipt or proof of p
 
 ## Sources
 
-- [How do I check my transfer's status?](https://wise.com/help/articles/2452305/how-do-i-check-my-transfers-status): the three stages, the 2-working-day bank check, recipient mistakes, weekends.
+- [How do I check my transfer's status?](https://wise.com/help/articles/2452305/how-do-i-check-my-transfers-status): the three stages, the 2-working-day bank check, weekends.
 - [Why is my transfer taking longer than the estimate?](https://wise.com/help/articles/2977951/why-is-my-transfer-taking-longer-than-the-estimate): card instant, bank transfer 1–4 working days, Swift 1–6; weekends and returned payments.
 - [How long will additional checks on my transfer take?](https://wise.com/help/articles/2977963/how-long-will-extra-checks-on-my-transfer-take): "These checks usually take 2–10 working days, but occasionally they can take longer".
 - [How does verification affect my transfer's speed?](https://wise.com/help/articles/2977962/how-does-verification-affect-my-transfers-speed): "within 5-14 working days", automatic resumption.
 - [How long does a large transfer take?](https://wise.com/help/articles/2977945/how-long-does-a-large-transfer-take): "accurate around 60% of the time for larger amounts, because the extra checks can cause delays".
 - [Why does it say my transfer's complete when the money hasn't arrived yet?](https://wise.com/help/articles/2977950/why-does-it-say-my-transfers-complete-when-the-money-hasnt-arrived-yet): sent versus delivered, up to 1 working day, partner-bank names.
-- [Problems paying by bank transfer](https://wise.com/help/articles/2968910/problems-paying-by-bank-transfer): name matching, wrong bank details, wrong amount, missing reference, oldest-unpaid-transfer rule.
+- [Problems paying by bank transfer](https://wise.com/help/articles/2968910/problems-paying-by-bank-transfer): name matching, wrong bank details, wrong amount, missing reference.
+- [How to pay by bank transfer](https://wise.com/help/articles/2559761/how-to-pay-by-bank-transfer): "a unique reference number (usually starting with a 'P')".
 - [How do I cancel my transfer?](https://wise.com/help/articles/2971625/how-do-i-cancel-my-transfer) and [How long do refunds take?](https://wise.com/help/articles/2971476/how-long-do-refunds-take): the cancel window per status, 0–3 and up to 10 working days for refunds.
 - [When will my money arrive?](https://wise.com/help/articles/2941900/when-will-my-money-arrive): the JPY name-typo exception and the receipt steps.
 - [I'm expecting money, but it hasn't arrived yet](https://wise.com/help/articles/2977937/im-expecting-money-but-it-hasnt-arrived-yet): receiving checks, limits and the proof-of-payment upload.
