@@ -32,7 +32,7 @@ A transfer past its estimate is not automatically lost. Wise's tracker shows one
 
 ## 1. Find your stage in the tracker
 
-Open the tracker first: log in, go to **Home** to see the activity list, and click the transfer. Wise names three stages:
+Open the tracker first: log in, go to **Home**, and click the transfer. Wise names three stages:
 
 - **Your money's being processed**: Wise is still waiting to receive the money from your bank.
 - **Money received**: Wise has your money and is converting it to the new currency.
@@ -40,7 +40,7 @@ Open the tracker first: log in, go to **Home** to see the activity list, and cli
 
 | Stage | What it means | Who has your money | Normal wait |
 | --- | --- | --- | --- |
-| Your money's being processed | Wise is waiting for your bank | Your bank | Card: instant. Bank transfer: 1–4 working days. Swift: 1–6 |
+| Your money's being processed | Wise is waiting for your bank | Your bank | To reach Wise: card instant, bank transfer 1–4 working days, Swift 1–6 |
 | Money received | Wise has it and is converting; checks happen here | Wise | No fixed time; checks 2–10 working days |
 | Transfer Sent | Wise has paid the recipient's bank | The recipient's bank | A few working days; up to 1 more to release after Complete |
 
@@ -60,9 +60,9 @@ The reference links your bank payment to the transfer you created. Without it, W
 
 The payment will most likely be rejected and bounce back to your account automatically, which can take several business days depending on your bank. If it has not returned, ask your bank to trace it: Wise cannot help, because the money never reached its system.
 
-### You paid from the wrong account
+### You paid from someone else's bank account
 
-The name on the account you pay from must match your Wise account name. Paying from someone else's account, or from a business account for a personal transfer, means you have to cancel the transfer. A joint account is the exception, with a proof of payment showing you are one of the holders.
+The name on the account you pay from must match your Wise account name. If the money came from someone else's account, or from a business account for a personal transfer, Wise says you have to cancel the transfer; this is about the account the money is paid from, not the recipient's. A joint account is the exception, with a proof of payment showing you are one of the holders.
 
 ### The amount was not exact
 
@@ -70,7 +70,7 @@ Too little and Wise pauses the transfer and emails instructions. Too much and th
 
 ### Weekends, holidays and time zones
 
-Banks do not process transfers at weekends or on public holidays, and estimates count working days only, in both the sending and the receiving country. Money sent on a Friday may not move until the next working day. The method adds to this: card payments are usually instant, bank transfers take 1–4 working days to reach Wise, Swift 1–6.
+Banks do not process transfers at weekends or on public holidays, and estimates count working days only, in both the sending and the receiving country. Money sent on a Friday may not move until the next working day. The method adds to this: card payments are usually instant, bank transfers take 1–4 working days to reach Wise, Swift 1–6. Both are speeds to reach Wise, not your recipient.
 
 ## 3. Stuck on "Money received"
 
@@ -86,7 +86,7 @@ This is where security checks usually happen, and Wise says they cannot be sped 
 ### What to do while it is checked
 
 - **Check your email, including spam**: this is how Wise asks for ID, documents or proof of where the money came from.
-- **Check the Activity list**: pending tasks and notifications also appear in your Wise account.
+- **Check the Activity list**: pending tasks and notifications appear there too.
 - **Send documents once, clearly**: a proof of payment must show your full name and account number, your bank's name or logo, Wise Ltd and its account number, the date, amount, currency and reference. A PDF statement or a clear screenshot is fine; card photos, Wise receipts and password-protected files are not, and the limit is 5 files under 10 MB.
 
 Once your money is with Wise for checks and conversion, the Cancel transfer button disappears. Wise may still stop it if you contact support immediately, but it does not guarantee this: the window before conversion and sending is small.
