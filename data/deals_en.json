@@ -4615,16 +4615,16 @@
   "highlight": "Every account gets $50 of usage a month without a card, covering Prism speech-to-speech at $0.08 a minute, Coda v2 at $0.05, Mist v3 at $0.03 and Rime STT at $0.002, metered by audio minute, so the free tier is roughly 1,667 minutes of low-latency synthesis a month",
   "regions": "[Global] Anywhere that reaches rime.ai, signing up at app.rime.ai; voices are mainly English",
   "value": "$50 a month (about 1,667 minutes of Mist v3)",
-  "content": "The free tier gives $50 of usage a month with no card, covering Prism speech-to-speech ($0.08 a minute), Coda v2 ($0.05), Mist v3 ($0.03) and Rime STT ($0.002), so $50 is about 625, 1,000, 1,667 or 25,000 minutes respectively; TTS bills per generated character (about 1,000 a minute) and STT moved from free to $0.002 a minute on 20 November 2026. Credit resets monthly without rollover and simply stops when used up, with no automatic charge; continuing means upgrading manually to Flex (per minute) or Scale ($100 a month).",
-  "conditions": "The free allowance resets each calendar month and does not accumulate; the free tier takes no card and stops at zero; going further means upgrading to Flex or Scale; concurrency and rate limits are lower on the free tier; commercial use follows the terms and attribution rules.",
+  "content": "The free tier gives $50 of usage a month with no card, covering Prism speech-to-speech ($0.08 a minute), Coda v2 ($0.05), Mist v3 ($0.03) and Rime STT ($0.002), so $50 is about 625, 1,000, 1,667 or 25,000 minutes respectively; TTS bills per generated character (about 1,000 a minute) and STT moved from free to $0.002 a minute on 20 November 2026. Credit resets monthly without rollover and simply stops when used up, with no automatic charge; continuing means upgrading manually to Flex (per minute) or Scale ($100 a month). Rime's terms, effective 29 October 2026, limit the service to businesses: you must be at least 18 and use it for business purposes, not personal, family or household use. On the free plan, anything you submit other than recordings, human voices and third-party personal data is licensed to Rime permanently and irrevocably so it can develop, evaluate and improve the service, including training and fine-tuning its models, and caller audio, PHI and third-party personal data must not be submitted at all.",
+  "conditions": "Business use only, aged 18 or over, not for personal or household use; the free allowance resets each calendar month and does not accumulate; the free tier takes no card and stops at zero; going further means upgrading to Flex or Scale; concurrency and rate limits are lower; use follows the terms and attribution rules.",
   "steps": [
    "Sign up at app.rime.ai with an email or Google account, no card",
    "Create an API key in the console and pick Mist v3, Coda v2 or Prism",
    "Send a short text or audio sample with the official quickstart to confirm usage comes off the free tier",
    "Upgrade to Flex or Scale on the pricing page when the allowance runs out"
   ],
-  "risk": "The allowance cannot be resold or turned into a multi-layer proxy without getting throttled or banned; Chinese and other non-English voices are weaker than the English line-up; the $50 is measured at list price, so real minutes depend on voice, character count and concurrency; the free tier carries no SLA and Rime can change the allowance at any time",
-  "source": "Rime's official pricing page and FAQ, read 21 November 2026, plus a visitor submission received 21 November 2026 at 09:04 (lead from X)"
+  "risk": "Data submitted on the free plan, apart from recordings, human voices and third-party personal data, can be used permanently to improve and train Rime's models; caller audio, PHI and third-party personal data are barred; the allowance cannot be resold and extra accounts to farm free usage are prohibited; the free tier carries no SLA.",
+  "source": "Rime's official pricing page, FAQ and terms of service at rime.ai/terms (pricing and FAQ read 21 November 2026; terms effective 29 October 2026 and read 16 December 2026: section 1 limits the service to businesses and users aged 18 or over for business purposes; section 6.3(b) licenses free-plan data other than recordings, human voices and third-party personal data to Rime permanently and irrevocably for improving and training its models; caller audio, PHI and third-party personal data are barred on the free plan), plus a visitor submission received 21 November 2026 at 09:04 (lead from X)"
  },
  "deapi-5-free-credits": {
   "title": "[Global] deAPI gives new accounts $5 of credit: one key for 100+ open-source image, video, voice and music models, no card",
@@ -12515,16 +12515,16 @@
   "highlight": "Every new account gets $30 of free credit for 12 months across all Krisp APIs: about 166 hours of Voice Isolation at $0.18 an hour or 7.5 hours of Voice Translation at $4.00 an hour, billed by the minute",
   "regions": "[Global] No regional limits stated",
   "value": "$30 (about 166 hours of voice isolation)",
-  "content": "Krisp's developer pricing says every new account receives $30 of free credit valid for 12 months, and one billing account covers all API products, charged per minute of audio. The Starter tier has no monthly fee: Voice Isolation API costs $0.18 an hour, so the credit stretches to about 166 hours, while Voice Translation API at $4.00 an hour gives roughly 7.5 hours. You can top up at any time, and topped-up credit also lasts 12 months. SDKs are priced through sales and are not covered.",
-  "conditions": "No card for the free credit, which only needs one on top-up; once per new account; the credit lasts 12 months; billing is per minute of audio; SDKs are excluded.",
+  "content": "Krisp's developer pricing says every new account receives $30 of free credit valid for 12 months, and one billing account covers all API products, charged per minute of audio. The Starter tier has no monthly fee: Voice Isolation API costs $0.18 an hour, so the credit stretches to about 166 hours, while Voice Translation API at $4.00 an hour gives roughly 7.5 hours. You can top up at any time, and topped-up credit also lasts 12 months. Krisp says only that topping up needs a card, not whether receiving the $30 does. SDKs are priced through sales and are not covered.",
+  "conditions": "A new account gets $30 of credit valid for 12 months; Krisp states only that topping up needs a card and does not say whether the first $30 needs one; once per new account; billed per minute of audio; SDKs are excluded.",
   "steps": [
    "Register a new account on Krisp's developer page",
    "Create an API key in the console and check the $30 credit is there",
    "Call the Voice Isolation or Voice Translation API",
    "Close real-time streams when done so they stop billing"
   ],
-  "risk": "Whether a card is needed to receive the $30 is not stated, only that topping up needs one (to be confirmed); a stream left open keeps billing; unused credit expires after 12 months; this is separate from the Krisp meeting app's subscription trial.",
-  "source": "Krisp official pricing page, Developers section (krisp.ai/developers/pricing redirecting to krisp.ai/pricing, read 4 December 2026: every new account gets $30 of free credit valid for 12 months; Starter starts with free credits and needs a card to top up; Voice Isolation API $0.18/hr and Voice Translation API $4.00/hr; one billing account across all API products, billed by the minute of audio)"
+  "risk": "Whether a card is needed for the $30 is not stated: Krisp only says topping up needs one; a stream left open keeps billing; unused credit expires after 12 months; this is separate from the Krisp meeting app's subscription trial.",
+  "source": "Krisp official pricing page, API section (krisp.ai/developers/pricing redirecting to krisp.ai/pricing, re-checked 16 December 2026: every new account gets $30 of free credit valid for 12 months; Starter has no monthly fee and starts with free credits, with a credit card needed to top up; Voice Isolation API $0.18/hr and Voice Translation API $4.00/hr; one billing account across all API products, billed by the minute of audio)"
  },
  "alwaysdata-free-plan-for-life": {
   "title": "[Global] alwaysdata Free Plan for Life: 1 GB SSD, 256 MB RAM",
@@ -13079,21 +13079,22 @@
   "source": "Glen homepage (read 6 December 2026: Free 15,000 memories, Free up to 3 people, processing over 1M messages a month, Claude Code/Codex/Cursor/Pi integrations, 100-PR replay with 21% faster merge and 29% fewer tokens)"
  },
  "youcom-api-100-credits": {
-  "title": "[Global] You.com API: $100 in credits on signup, no card (startup grants up to $1,000)",
+  "title": "[Global] You.com API: $100 credits ($10 at signup, $90 after verification), no card",
   "brand_en": "You.com",
-  "highlight": "You.com's startup page states $100 in free API credits on signup with no credit card required, plus a startup grant of up to $1,000 covering the Web Search, Contents and Research APIs including Deep, with most decisions within 48 hours.",
+  "highlight": "You.com's own documentation states new accounts get $10 in free API credit at signup and $90 more once the account is verified, with no credit card required, plus a startup grant of up to $1,000 covering the Web Search, Contents and Research APIs including Deep.",
   "regions": "[Global] you.com, sign up and go; the $1,000 grant needs a corporate email, under 25 staff and pre-seed to Series A",
-  "value": "$100 signup credit, no card (up to $1,000 grant)",
-  "content": "A You.com account comes with $100 in free API credits, no card needed, usable on Web Search ($5 per 1,000 calls), Contents ($1 per 1,000 pages) and the Research API. The startup grant adds up to $1,000 in credits, higher concurrency, a shared Slack channel and co-marketing for companies with fewer than 25 employees at pre-seed to Series A that build AI-native products, applied for with a corporate email; credits expire after six months and usage then moves to standard pay-as-you-go pricing. Companies in YC, Techstars, NVIDIA Inception, AI Grant or similar accelerators get priority review.",
-  "conditions": "Register a You.com account for the $100 with no card; the $1,000 grant needs a corporate email, under 25 employees and pre-seed to Series A, reviewed in about 48 hours.",
+  "value": "$100 in credits ($10, then $90 after verification), no card (up to $1,000 grant)",
+  "content": "A You.com account starts with $10 in free API credit, and verifying the account adds $90 for $100 in total, with no card at any step; You.com does not spell out what the verification involves. The credit covers Web Search ($5 per 1,000 calls), Contents ($1 per 1,000 pages) and the Research API. The startup grant adds up to $1,000 in credits, higher concurrency, a shared Slack channel and co-marketing for companies with fewer than 25 employees at pre-seed to Series A that build AI-native products, applied for with a corporate email; the $1,000 grant lasts six months while You.com states no expiry for the $100, and usage then moves to standard pay-as-you-go pricing. Companies in YC, Techstars, NVIDIA Inception, AI Grant or similar accelerators get priority review.",
+  "conditions": "Register a You.com account for $10, then verify the account for $90 more ($100 in total, no card); You.com does not say how verification works. The $1,000 grant needs a corporate email, under 25 employees and pre-seed to Series A, reviewed in about 48 hours.",
   "steps": [
-   "Register at you.com and create an API key",
-   "Call the Web Search, Contents or Research API on the $100 credit",
+   "Register at you.com and create an API key to get the $10",
+   "Verify the account as prompted to add the $90, taking the total to $100",
+   "Call the Web Search, Contents or Research API",
    "If eligible, apply at you.com/startup-grant for up to $1,000",
-   "Use the credits within six months, then standard pricing applies"
+   "Spend the credit, then standard pricing applies; the $1,000 grant lasts six months"
   ],
-  "risk": "The $1,000 grant is reviewed, not automatic; both the $100 and the grant expire after six months; usage rolls into pay-as-you-go billing, so set a spend cap; applications with personal email addresses are rejected.",
-  "source": "You.com startup grant page (read 6 December 2026: $100 free credits on signup, no credit card required, up to $1,000, fewer than 25 employees, pre-seed to Series A, corporate email, six-month validity) plus the same page's FAQ (credits expire in six months, Web Search $5/1k calls, Contents $1/1k pages)"
+  "risk": "The $1,000 grant is reviewed, not automatic; You.com does not explain what verifying the account involves; You.com states no expiry for the $100, while the grant lasts six months; usage then rolls into pay-as-you-go billing, so set a spend cap; personal email addresses are rejected for the grant.",
+  "source": "You.com startup grant page and its FAQ (read 6 December 2026: up to $1,000, fewer than 25 employees, pre-seed to Series A, corporate email, the grant lasting six months) plus You.com's Billing & Credits documentation at you.com/docs/administration/billing (read 16 December 2026: $10 in free API credit at signup plus $90 more when you verify the account, no credit card required; Web Search $5 per 1k calls, Contents $1 per 1k pages, Research lite $12 / standard $50 / deep $100 per 1k)"
  },
  "aliyun-wanzhizhi-ai-site-15": {
   "title": "[CN] Alibaba Cloud Wanzhizhi: CNY 15 first month, free .CN domain",
