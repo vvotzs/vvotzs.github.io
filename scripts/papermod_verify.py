@@ -33,6 +33,35 @@ articles = sorted(p.parent.name for p in (PUB / "articles").glob("*/index.html")
 src_articles = sorted(p.stem for p in (ROOT / "content" / "articles").glob("*.md") if p.stem != "_index")
 check("文章页数 = 源文件数", len(articles) == len(src_articles), f"{len(articles)} 篇 / 源 {len(src_articles)}")
 
+# 分页（2026-12-16 站长拍板每页 15 篇）：首页与 /articles/ 各页每页 15 篇、最后一页放余数，
+# 合起来正好覆盖全部文章；每页底部 Next » 指到下一页，最后一页没有 Next
+PAGE_SIZE = 15
+expected_pages = (len(articles) + PAGE_SIZE - 1) // PAGE_SIZE
+for label, base in (("首页", ""), ("/articles/", "articles/")):
+    seen_links: list[str] = []
+    page_bad: list[str] = []
+    for i in range(1, expected_pages + 1):
+        p = PUB / (f"{base}page/{i}/index.html" if i > 1 else f"{base}index.html")
+        if not p.exists():
+            page_bad.append(f"缺第{i}页")
+            continue
+        t = p.read_text(encoding="utf-8", errors="ignore")
+        chunks = re.findall(r'<article class="?post-entry"?>.*?</article>', t, re.S)
+        want = PAGE_SIZE if i < expected_pages else len(articles) - PAGE_SIZE * (expected_pages - 1)
+        for c in chunks:
+            m = re.search(r'href=(?:https?://bricksub\.com)?(/articles/[^ >"]+)', c)
+            if m:
+                seen_links.append(m.group(1).rstrip("/"))
+        nxt = re.search(r'<a class="?next"? href=["\']?([^"\' >]+)', t)
+        if i < expected_pages:
+            ok_next = bool(nxt) and nxt.group(1).rstrip("/").endswith(f"{base}page/{i + 1}")
+        else:
+            ok_next = nxt is None
+        if len(chunks) != want or not ok_next:
+            page_bad.append(f"第{i}页 {len(chunks)}/{want} next={bool(nxt)}")
+    check(f"{label}每页 {PAGE_SIZE} 篇分页（{expected_pages} 页覆盖全部 {len(articles)} 篇，Next » 逐页相接）",
+          not page_bad and len(set(seen_links)) == len(articles), "; ".join(page_bad[:3]) or f"{len(set(seen_links))} 篇")
+
 for page in ["about", "privacy", "disclosure", "search", "archives", "tags", "articles"]:
     check(f"/{page}/", (PUB / page / "index.html").exists())
 check("/sitemap.xml", (PUB / "sitemap.xml").exists())

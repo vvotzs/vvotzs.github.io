@@ -19,7 +19,7 @@ timeZone = "Asia/Singapore"
   tag = "tags"
 
 [pagination]
-  pagerSize = 60                  # 首页 / 指南合集一次列全，不留翻页死角
+  pagerSize = 15                  # 首页 / 文章列表每页 15 篇，底部 Next » 翻页（站长 2026-12-16 拍板）
 disableAliases = true           # 不生成 /page/1/ 这类跳转别名
 
 [frontmatter]
