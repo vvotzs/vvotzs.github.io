@@ -1,0 +1,73 @@
+# Hugo → GitHub Pages（2026-12-16 迁移）
+#
+# 推 main 就构建上线：hugo --minify 生成 public/，作为 Pages 制品发布。
+# 前置条件（合并到 main 时在仓库 Settings → Pages 里做一次）：Source 选「GitHub Actions」，
+# 否则 Pages 还在按「Deploy from a branch」发布 main 根目录的旧产物。
+#
+# 广告代码不在这里出现：<head> 里的 AdSense / 同意默认值 / noga / 防屏蔽 / CF beacon 由
+# scripts/papermod_ads.py 从 scripts/build_site.py 抽出、落在 assets/ads/*.html，
+# 构建前跑一次 --check，和源不一致就直接失败（防止有人手改片段）。
+name: hugo
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      HUGO_VERSION: 0.172.3
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          submodules: false
+
+      - name: Install Hugo (extended)
+        run: |
+          curl -sSL -o "${RUNNER_TEMP}/hugo.tar.gz" \
+            "https://github.com/gohugoio/hugo/releases/download/v${HUGO_VERSION}/hugo_extended_${HUGO_VERSION}_linux-amd64.tar.gz"
+          tar -xzf "${RUNNER_TEMP}/hugo.tar.gz" -C "${RUNNER_TEMP}"
+          sudo install "${RUNNER_TEMP}/hugo" /usr/local/bin/hugo
+          hugo version
+
+      - name: Verify AdSense snippets match build_site.py
+        run: python3 scripts/papermod_ads.py --check
+
+      - name: Setup Pages
+        id: pages
+        uses: actions/configure-pages@v5
+
+      - name: Build
+        run: hugo --minify --gc --baseURL "${{ steps.pages.outputs.base_url }}/"
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: ./public
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
