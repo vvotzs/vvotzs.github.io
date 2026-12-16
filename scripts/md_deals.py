@@ -96,6 +96,8 @@ DEAL_KEYS = frozenset({
     "end", "body", "conditions", "steps", "risk", "source_url", "last_verified", "draft",
     "title_en", "value_en", "highlight_en", "regions_en", "body_en", "conditions_en",
     "steps_en", "risk_en",
+    # 2026-12-16 英文详情页重写：首屏快答 / FAQ 问答（FAQPage 同源）/ 英文核验日（中文页不动）
+    "answer_en", "faq_en", "last_verified_en",
     # 表单外、代码会读的字段
     "domain", "value_num", "verified", "source", "source_en", "brand_en",
     "meta_desc", "meta_desc_en", "shots", "title_no_ended", "hand_tested",
@@ -280,6 +282,9 @@ def load_md_deals() -> tuple[list[tuple[dict, dict, dict]], list[tuple[str, str,
         problems = []
         if checked and not _real_date(checked):
             problems.append(f"核验日期格式不对（{checked}）")
+        checked_en = _s(meta.get("last_verified_en"))
+        if checked_en and not _real_date(checked_en):
+            problems.append(f"英文核验日期格式不对（{checked_en}）")
         if problem := date_range_problem(_s(meta.get("start")), _s(meta.get("end"))):
             problems.append(problem)
         for label, raw in (("推广链接", aff), ("来源链接", src)):
@@ -485,6 +490,21 @@ def load_md_deals() -> tuple[list[tuple[dict, dict, dict]], list[tuple[str, str,
         # 和上面六项必填英文不同，不能进 lack 检查（否则全站英文侧全被「待补英文」挡下）。
         if _s(meta.get("meta_desc_en")):
             en["meta_desc"] = _s(meta.get("meta_desc_en"))
+        # 2026-12-16 英文详情页专属字段（选填，不进上面的必填缺项检查；中文页一字不出）：
+        # answer_en 首屏快答、faq_en 问答（页面折叠块与 FAQPage 结构化同源）、last_verified_en 英文核验日。
+        if _s(meta.get("answer_en")):
+            en["answer_en"] = _s(meta.get("answer_en"))
+        faq_en = []
+        for it in meta.get("faq_en") or []:
+            if not isinstance(it, dict):
+                continue
+            q, a = _s(it.get("q")), _s(it.get("a"))
+            if q and a:
+                faq_en.append({"q": q, "a": a})
+        if faq_en:
+            en["faq_en"] = faq_en
+        if _s(meta.get("last_verified_en")):
+            en["last_verified"] = _s(meta.get("last_verified_en"))
         en["source"] = _s(meta.get("source_en")) or f"Added by the site editor, {today}"
         # 表单没填英文来源时沿用已有译文里的 source：以前每天重建都把日期刷成今天，
         # 即使正文一个字没改也会产生一次提交（2026-12-06）。

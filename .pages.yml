@@ -1298,6 +1298,10 @@ content:
       - name: source_en
         label: "EN · Source line on the English page (official page + read date + key wording; forums are leads only)"
         type: text
+      - name: last_verified_en
+        label: "EN · Last verified (English page only; leave blank to use the Chinese field's date)"
+        type: date
+        default: ""
       - name: last_verified
         label: 最后核验 · 影响排序（超 90 天未核验降一档；重新核对过事实时改成当天，不填沿用上次）
         type: date
@@ -1328,7 +1332,10 @@ content:
         label: "EN · Regions"
         type: string
       - name: body_en
-        label: "EN · Body (intro paragraph)"
+        label: "EN · Body (intro paragraph; or '## Heading' sections for a longer guide-style body)"
+        type: text
+      - name: answer_en
+        label: "EN · Short answer (1–3 sentences shown first on the English page; leave empty for none)"
         type: text
       - name: conditions_en
         label: "EN · Requirements"
@@ -1340,6 +1347,13 @@ content:
       - name: risk_en
         label: "EN · Risks"
         type: text
+      - name: faq_en
+        label: "EN · FAQ (English page only: visible Q&A and FAQPage schema use the same questions and answers)"
+        type: object
+        list: true
+        fields:
+          - { name: q, label: Question, type: string }
+          - { name: a, label: Answer, type: text }
   - name: ranking
     label: 排序设置
     type: file

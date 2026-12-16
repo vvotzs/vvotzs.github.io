@@ -3724,6 +3724,84 @@ def dp_status(deal: dict) -> tuple[str, str]:
     return ui("dp_status_active"), "is-live"
 
 
+def _dp_inline(text: str) -> str:
+    """英文详情页结构化正文的行内格式：**粗体** 与 [文字](/站内链接)。
+    站内链接复用现有的 .gd-ch-link 样式（detail.min.css 已有），不新增 CSS。"""
+    out: list[str] = []
+    pos = 0
+    for m in _GD_LINK_RE.finditer(text):
+        out.append(_gd_bold(text[pos:m.start()]))
+        label = _gd_bold(m.group(1))
+        href = m.group(2)
+        if _GD_HREF_SITE.match(href):
+            out.append(f'<a class="gd-ch-link" href="{e(href)}">{label}</a>')
+        elif _GD_HREF_WEB.match(href):
+            out.append(f'<a class="gd-ch-link" href="{e(href)}" target="_blank" rel="noopener noreferrer">{label}</a>')
+        else:
+            out.append(label)
+        pos = m.end()
+    out.append(_gd_bold(text[pos:]))
+    return "".join(out)
+
+
+def _dp_body_sections(text: str) -> list[str] | None:
+    """英文详情页的结构化正文（2026-12-16 Visible 重写）：body_en 里用 '## 小节' 分段，
+    每节渲染成一张现有的 .dp-sec 卡；'- ' 开头是 .dp-list 要点，其余行是段落。
+    没有 '## ' 的正文返回 None —— 旧条目照旧走 prose_html，输出逐字节不变。"""
+    lines = [ln.rstrip() for ln in text.splitlines()]
+    if not any(ln.startswith("## ") for ln in lines):
+        return None
+    sections: list[str] = []
+    head: str | None = None
+    buf: list[str] = []
+
+    def flush() -> None:
+        if head is None:
+            return
+        parts: list[str] = []
+        ul: list[str] = []
+        ol: list[str] = []
+
+        def flush_ul() -> None:
+            if ul:
+                parts.append('<ul class="dp-list">' + "".join(f"<li>{_dp_inline(b)}</li>" for b in ul) + "</ul>")
+                ul.clear()
+
+        def flush_ol() -> None:
+            if ol:
+                parts.append('<ol class="dp-steps">' + "".join(f"<li>{_dp_inline(b)}</li>" for b in ol) + "</ol>")
+                ol.clear()
+
+        for line in buf:
+            s = line.strip()
+            if not s:
+                flush_ul()
+                flush_ol()
+            elif s.startswith("- "):
+                flush_ol()
+                ul.append(s[2:].strip())
+            elif re.match(r"^\d+\.\s+", s):
+                flush_ul()
+                ol.append(re.sub(r"^\d+\.\s+", "", s))
+            else:
+                flush_ul()
+                flush_ol()
+                parts.append(f"<p>{_dp_inline(s)}</p>")
+        flush_ul()
+        flush_ol()
+        sections.append(f'<section class="dp-sec"><h2>{e(head)}</h2>{"".join(parts)}</section>')
+
+    for line in lines:
+        if line.startswith("## "):
+            flush()
+            head = line[3:].strip()
+            buf = []
+        else:
+            buf.append(line)
+    flush()
+    return sections
+
+
 def render_deal_page(deal: dict, en: dict, lang: str, today, en_map: dict, related: list[dict],
                      alternatives: list[dict] | None = None) -> str:
     """一条优惠的完整独立页：头部要点 + 全部字段 + 官方/原帖入口 + 同类内链。"""
@@ -3750,6 +3828,10 @@ def render_deal_page(deal: dict, en: dict, lang: str, today, en_map: dict, relat
     regions = pick("regions")
     source = pick("source")
     steps = (en.get("steps") or deal.get("steps") or []) if is_en else (deal.get("steps") or [])
+    # 2026-12-16 英文详情页专属（只出英文页；中文页里没有这两个字段，输出不变）：
+    # answer_en 首屏快答、faq_en 问答（可见折叠块与 FAQPage 结构化同源）。
+    answer = (en.get("answer_en") or "").strip() if is_en else ""
+    faq = (en.get("faq_en") or []) if is_en else []
 
     cost = deal.get("cost", "")
     cost_cls = COST_CLASS.get(cost, "cost-invite")
@@ -3794,12 +3876,23 @@ def render_deal_page(deal: dict, en: dict, lang: str, today, en_map: dict, relat
     steps_html = "".join(f"<li>{e(s)}</li>" for s in steps) or f"<li>{e(ui('see_official'))}</li>"
 
     secs = []
+    # 2026-12-16 英文详情页首屏快答（front matter 的 answer_en）：纯文字，复用现有的
+    # .dp-sec / .dp-lead 样式，零新 CSS；中文页没有这一段。
+    if answer:
+        secs.append(block("Short answer", f'<p class="dp-lead">{e(answer)}</p>'))
     # 少数老条目数据里没有 highlight：这一栏就不出现（不拿正文首句顶替，避免同段文字出现两遍）
     # 亮点与优惠内容大段重合时只留优惠内容（体检 #5）
-    if highlight and not highlight_redundant(highlight, content):
+    # 有首屏快答的英文页不再单列 Highlight（同一件事说两遍）。
+    if highlight and not highlight_redundant(highlight, content) and not answer:
         secs.append(block(ui("dp_highlight"), f'<p class="dp-lead">{e(highlight)}</p>'))
     if content or deal.get("shots"):
-        secs.append(block(ui("dp_content"), prose_html(content) + shots_html(deal, is_en)))
+        body_sections = _dp_body_sections(content) if is_en else None
+        if body_sections:
+            secs.extend(body_sections)
+            if deal.get("shots"):
+                secs.append(block(ui("dp_content"), shots_html(deal, is_en)))
+        else:
+            secs.append(block(ui("dp_content"), prose_html(content) + shots_html(deal, is_en)))
     # 2026-12-05 Jun：「参与条件」「参与步骤」两张卡合成一张「怎么参与」，避免元素轰炸——
     # 先一行资格小标签（原 <dl> 表格），再步骤，条件压成小字「前提」要点放最后。
     # 参与资格：Bank / eSIM 的行内资格字段，只出非默认值；
@@ -3846,10 +3939,20 @@ def render_deal_page(deal: dict, en: dict, lang: str, today, en_map: dict, relat
             risk_body = f'<p>{e(risk)}</p>'
         secs.append(block(ui("dp_risk"), risk_body, "is-risk"))
 
+    # 2026-12-16 英文详情页 FAQ（front matter 的 faq_en）：可见问答与 FAQPage 结构化同源，
+    # 只出英文页；复用分类页现成的 .cat-faq 样式（detail.min.css 已有），不新增 CSS。
+    if faq:
+        qa_html = "".join(
+            f'<dt>{e(item.get("q", ""))}</dt><dd>{e(item.get("a", ""))}</dd>' for item in faq
+        )
+        secs.append(f'<section class="cat-faq"><h2>{ui("cat_faq_h2")}</h2><dl>{qa_html}</dl></section>')
+
     # 来源 / 核验 / 收录：SEO 与“这条到底谁说的”都要的细节
     # 2026-12-08 #14（站长截图：指南元信息行一行三个相同日期）：核验日与收录日同一天时只写一次，
     # 不再把同一个日期换两个标签重复一遍。
-    verified_txt = deal.get("last_verified") or ui("unverified")
+    en_verified = (en.get("last_verified") or "") if is_en else ""
+    verified_txt = en_verified or deal.get("last_verified") or ui("unverified")
+    lm_deal = {**deal, "last_verified": verified_txt} if en_verified else deal
     added_txt = added_day(deal, today)
     meta_bits = [
         f'<span><i>{ui("f_source")}</i>{e(clean_source_label(source, max_len=10_000))}</span>',
@@ -4036,7 +4139,7 @@ def render_deal_page(deal: dict, en: dict, lang: str, today, en_map: dict, relat
             "isPartOf": {"@type": "WebSite", "@id": SITE_WEB_ID},
             "breadcrumb": {"@id": canon + "#breadcrumb"},
             "datePublished": added_day(deal, today),
-            "dateModified": lastmod_of(deal, added_day(deal, today)),
+            "dateModified": lastmod_of(lm_deal, added_day(deal, today)),
             "primaryImageOfPage": {"@type": "ImageObject", "url": og_image},
         },
         {
@@ -4062,7 +4165,7 @@ def render_deal_page(deal: dict, en: dict, lang: str, today, en_map: dict, relat
             "description": desc,
             "inLanguage": "en" if is_en else "zh-CN",
             "datePublished": added_day(deal, today),
-            "dateModified": lastmod_of(deal, added_day(deal, today)),
+            "dateModified": lastmod_of(lm_deal, added_day(deal, today)),
             "author": {"@type": "Organization", "name": site_name, "url": SITE_URL},
             "publisher": {
                 "@type": "Organization",
@@ -4076,6 +4179,22 @@ def render_deal_page(deal: dict, en: dict, lang: str, today, en_map: dict, relat
             "articleSection": cat_plain,
         }
     )
+    # 2026-12-16 英文详情页 FAQPage 结构化：站长 12-16 批英文页可加；问答逐条等于页面上的
+    # FAQ 可见文字（同一份 faq_en），中文页不带。
+    if faq:
+        ld.append({
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            "@id": canon + "#faq",
+            "url": canon,
+            "inLanguage": "en",
+            "isPartOf": {"@id": canon + "#article"},
+            "mainEntity": [
+                {"@type": "Question", "name": item.get("q", ""),
+                 "acceptedAnswer": {"@type": "Answer", "text": item.get("a", "")}}
+                for item in faq
+            ],
+        })
     jsonld = ld_json(ld, indent=2)
 
     archive_html = ""
