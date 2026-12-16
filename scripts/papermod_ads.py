@@ -32,16 +32,8 @@ SEEDS = ("adsense_head", "security_meta", "ga_unit", "GA_DEFAULT_SLOT", "_GA_PUS
 # 逻辑、client、slot、ins 结构、consent 默认值、noga 开关一个字都不动。
 # 只翻字符串字面量与删注释，不碰任何语句。
 TRANSLATIONS = {
-    # ads-head（noga / addebug / gah 三段内联）
-    "[addebug] noga=1 优先：AdSense 已整页摘除，addebug 不生效":
-        "[addebug] noga=1 wins: AdSense removed from this page, addebug inactive",
-    "[addebug] 已开启（24 小时后自动失效，至 ":
-        "[addebug] on (auto-off in 24h, until ",
-    "；?addebug=0 立即关）：未填充 / 空盒保持可见（虚线框 + DEBUG 角标），事件输出到 console":
-        "; ?addebug=0 turns it off now): unfilled / empty boxes stay visible (dashed frame + DEBUG tag), events go to the console",
-    "[gah] 正文格尺寸实验：": "[gah] in-article slot size experiment: ",
-    "（只对当前页第一个广告格生效，去掉参数即还原）":
-        " (first ad slot on this page only; drop the param to restore)",
+    # ads-head（noga / addebug / gah 三段内联）—— 2026-12-16 站长令：addebug / gah 的 console.info
+    # 调试广播已从 build_site.py 里删干净，这里不再需要那几句的译文。
     # __dhGa 注入脚本
     " → is-ga-dead（整格收起）": " -> is-ga-dead (whole slot hidden)",
     " 已应用（格子 ": " applied (slot ",

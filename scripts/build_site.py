@@ -1147,7 +1147,7 @@ _NOGA_INLINE = (
 # 2026-12-09 四 AI 会诊批准：?addebug=1 广告调试开关（站长验收广告格用）。
 # 持久化方式与 noga 同类：?addebug=1 写入 localStorage.addebug=1（站内跳转不带参数也继续生效），
 # ?addebug=0 清除。只在 noga 未生效时有意义——noga 是「整页不加载 AdSense」，它优先：
-# 两个同时带时广告格照旧被摘除，console 里提示一句。开着的页面 <html> 带 ga-debug 类：
+# 两个同时带时广告格照旧被摘除（不开 addebug）。开着的页面 <html> 带 ga-debug 类：
 # CSS 里「未填充 / .is-ga-dead 收起」两条规则不生效，格子常显，另加虚线框与 DEBUG 角标。
 _ADDEBUG_INLINE = (
     "(function(){var m=/[?&]addebug=([01])(?:&|$)/.exec(location.search),v=m?m[1]:\"\",d=false,e=0;"
@@ -1160,9 +1160,8 @@ _ADDEBUG_INLINE = (
     "if(e&&e<=Date.now()){e=0;localStorage.removeItem(\"addebug\");}"
     "d=v===\"1\"||e>0;}catch(err){d=v===\"1\";e=d?Date.now()+864e5:0;}"
     "if(!d)return;"
-    "if(window.__dhNoGA){try{console.info(\"[addebug] noga=1 优先：AdSense 已整页摘除，addebug 不生效\");}catch(e){}return;}"
+    "if(window.__dhNoGA){return;}"
     "window.__dhAdDebug=1;document.documentElement.className+=\" ga-debug\";"
-    "try{console.info(\"[addebug] 已开启（24 小时后自动失效，至 \"+new Date(e).toLocaleString()+\"；?addebug=0 立即关）：未填充 / 空盒保持可见（虚线框 + DEBUG 角标），事件输出到 console\");}catch(x){}"
     "})();"
 )
 
@@ -1174,7 +1173,6 @@ _ADDEBUG_INLINE = (
 _GAH_INLINE = (
     "(function(){var m=/[?&]gah=(108|288|auto)(?:&|$)/.exec(location.search);if(!m)return;"
     "window.__dhGah=m[1];"
-    "try{console.info(\"[gah] 正文格尺寸实验：\"+m[1]+\"（只对当前页第一个广告格生效，去掉参数即还原）\");}catch(e){}"
     "})();"
 )
 
