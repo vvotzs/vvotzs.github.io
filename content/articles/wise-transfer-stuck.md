@@ -127,11 +127,40 @@ Have the transfer ID, the estimated delivery date, the PDF receipt or proof of p
 
 ## FAQ
 
-- **How long can Wise hold a transfer for checks?**: Usually 2–10 working days, occasionally longer. Verification asked mid-transfer is aimed at 5–14 working days, after which the transfer resumes automatically.
-- **Can I cancel a transfer that is stuck?**: While it has not been paid, and while its status has not updated after payment. Once the money is with Wise for processing the button is gone and support may or may not catch it; once complete it cannot be cancelled.
-- **Why did Wise ask for proof of funds?**: It is regulated and has to check where larger sums come from. The email says what it needs; one clear document is faster than several partial ones.
-- **Does Wise process transfers at weekends?**: Not through banks. Weekend and holiday sends wait for the next working day, and estimates count Monday to Friday.
-- **Why does it say Complete when the money has not arrived?**: Complete means Wise has paid the recipient's bank, which can take up to 1 working day to release it. The statement may show Wise or a partner bank instead of your name.
+<details class="bs-faq">
+<summary>How long can Wise hold a transfer for checks?</summary>
+<div class="bs-faq-body">
+<p>Usually 2–10 working days, occasionally longer. Verification asked mid-transfer is aimed at 5–14 working days, after which the transfer resumes automatically.</p>
+</div>
+</details>
+
+<details class="bs-faq">
+<summary>Can I cancel a transfer that is stuck?</summary>
+<div class="bs-faq-body">
+<p>While it has not been paid, and while its status has not updated after payment. Once the money is with Wise for processing the button is gone and support may or may not catch it; once complete it cannot be cancelled.</p>
+</div>
+</details>
+
+<details class="bs-faq">
+<summary>Why did Wise ask for proof of funds?</summary>
+<div class="bs-faq-body">
+<p>It is regulated and has to check where larger sums come from. The email says what it needs; one clear document is faster than several partial ones.</p>
+</div>
+</details>
+
+<details class="bs-faq">
+<summary>Does Wise process transfers at weekends?</summary>
+<div class="bs-faq-body">
+<p>Not through banks. Weekend and holiday sends wait for the next working day, and estimates count Monday to Friday.</p>
+</div>
+</details>
+
+<details class="bs-faq">
+<summary>Why does it say Complete when the money has not arrived?</summary>
+<div class="bs-faq-body">
+<p>Complete means Wise has paid the recipient's bank, which can take up to 1 working day to release it. The statement may show Wise or a partner bank instead of your name.</p>
+</div>
+</details>
 
 ## Sources
 
