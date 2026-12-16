@@ -107,7 +107,8 @@ for g in guides:
     if not alias.exists() or f"url=https://bricksub.com/guides/{g}/" not in alias.read_text(encoding="utf-8"):
         missing_alias.append(g)
 check("每条指南都有 /en/guides/<slug>/ 跳转页", not missing_alias, ",".join(missing_alias[:3]))
-check("/en/guides/ 跳转页", (PUB / "en" / "guides" / "index.html").exists())
+check("/en/guides/ 跳转页指回首页", "url=https://bricksub.com/" in (PUB / "en" / "guides" / "index.html").read_text(encoding="utf-8"))
+check("/en/ 跳转页指回首页", "url=https://bricksub.com/" in (PUB / "en" / "index.html").read_text(encoding="utf-8"))
 
 # 搜索索引
 idx = json.loads((PUB / "index.json").read_text(encoding="utf-8"))
