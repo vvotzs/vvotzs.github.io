@@ -2,6 +2,10 @@
 {{- errorf "=> hugo v0.112.4 or greater is required for hugo-PaperMod to build " }}
 {{- end -}}
 
+{{- /* MUO 宽版（2026-12-17）：只有首页、/articles/ 列表、/category/<key>/ 分类页用 1240 宽，
+     其余（文章正文、archives、search、tags 等）保持主题原宽度与版式。 */ -}}
+{{- $muWide := or .IsHome (and (eq .Kind "section") (eq .Type "articles")) (and (in (slice "term" "taxonomy") .Kind) (eq .Type "category")) -}}
+
 <!DOCTYPE html>
 <html lang="{{ site.Language }}" dir="{{ .Language.LanguageDirection | default "auto" }}" data-lang="en" data-consent-required="1">
 
@@ -16,6 +20,7 @@
 {{- if eq site.Params.defaultTheme `dark` -}}
 {{- print " dark" }}
 {{- end -}}
+{{- if $muWide }} mu-wide{{ end -}}
 " id="top">
     {{- partialCached "header.html" . .Page -}}
     <main class="main">

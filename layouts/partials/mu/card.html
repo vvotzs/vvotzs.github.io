@@ -1,0 +1,31 @@
+{{- /* MUO 式卡片。size：
+     cover = 大图 + 标题压在图上（头条）
+     list  = 小缩略图在左 + 标题 + 作者（头条右侧 Latest）
+     big   = 大图在上 + 分类 + 标题 + 摘要（Spotlight / 分类区块首篇）
+     feed  = 中图在左 + 分类 + 标题 + 摘要 + 作者（主信息流）
+     rank  = 只有标题（Trending 编号列表）  */ -}}
+{{- $p := .page -}}{{- $size := .size | default "big" -}}
+{{- $cat := partial "mu/cat.html" $p.Params.category -}}
+{{- $img := $p.Params.cover.image -}}
+<article class="mu-card mu-{{ $size }}">
+  {{- if and $img (ne $size "rank") }}
+  <a class="mu-thumb" href="{{ $p.RelPermalink }}" tabindex="-1" aria-hidden="true">
+    <img src="{{ $img | relURL }}" alt="{{ $p.Params.cover.alt | default $p.Title }}"
+         {{ if eq $size "cover" }}fetchpriority="high"{{ else }}loading="lazy"{{ end }} decoding="async">
+  </a>
+  {{- end }}
+  <div class="mu-body">
+    {{- if in (slice "cover" "big" "feed") $size }}
+    <a class="mu-tag" href="{{ printf "/category/%s/" $p.Params.category | relURL }}">{{ $cat }}</a>
+    {{- end }}
+    {{- if eq $size "cover" }}
+    <h2 class="mu-title"><a href="{{ $p.RelPermalink }}">{{ $p.Title }}</a></h2>
+    {{- else }}
+    <h3 class="mu-title"><a href="{{ $p.RelPermalink }}">{{ $p.Title }}</a></h3>
+    {{- end }}
+    {{- if in (slice "big" "feed") $size }}{{ with $p.Description }}<p class="mu-desc">{{ . }}</p>{{ end }}{{ end }}
+    {{- if in (slice "list" "feed" "cover") $size }}
+    <p class="mu-meta">By <b>{{ site.Params.author }}</b><span class="mu-dot">·</span><time datetime="{{ $p.Lastmod.Format "2006-01-02" }}">{{ $p.Lastmod | time.Format "Jan 2, 2006" }}</time></p>
+    {{- end }}
+  </div>
+</article>

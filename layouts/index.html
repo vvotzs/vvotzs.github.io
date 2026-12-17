@@ -1,0 +1,101 @@
+{{- /* 首页（MUO 版式 v2，2026-12-17）。
+     第 1 页：头条大图压字 + 右侧 Latest 小图列表 → Spotlight 三大卡 → 主信息流 + 右侧 Trending/Topics → 分类区块。
+     第 2 页起：信息流 + 翻页。仍调用 .Paginate，保住 /page/N/。首页不放广告格。
+
+     分页数学（2026-12-17 修「第 1、2 页重复 6 篇」）：pagerSize = 15，第 1 页必须正好消化 $all 的前 15 篇——
+     头条 1 + Latest 5 = 6，Spotlight 从第 7–15 篇里按 bank/esim/ai 各挑 1 篇（最多 3），Feed 吃掉剩下的
+     （第 7–15 篇减去 Spotlight，6–9 篇，全部展示、不再 first 12）。这样第 1 页 = 第 1–15 篇，
+     /page/2/ 的 $paginator.Pages = 第 16–30 篇，页间零重复、零漏篇。 */ -}}
+{{- define "main" }}
+{{- $all := where site.RegularPages "Type" "in" site.Params.mainSections }}
+{{- $all = where $all "Params.hiddenInHomeList" "!=" true }}
+{{- $all = $all.ByLastmod.Reverse }}
+{{- $paginator := .Paginate $all }}
+<div class="mu-home">
+{{- if eq $paginator.PageNumber 1 }}
+  {{- /* 第 1 页只用「本页那 15 篇」——直接取 $paginator.Pages，不写死页码尺寸，跟 hugo.toml 的 pagerSize 天然同步：
+       头条（1）+ Latest（5）+ Spotlight（3）+ Feed（剩下的全部）= 正好 15 篇。 */}}
+  {{- $page1 := $paginator.Pages }}
+  {{- /* Spotlight：从第 7–15 篇里 bank / esim / ai 各取最新一篇，避免和头条、Latest 重复 */}}
+  {{- $rest := after 6 $page1 }}
+  {{- $spot := slice }}
+  {{- range slice "bank" "esim" "ai" }}{{ range first 1 (where $rest "Params.category" .) }}{{ if not (in $spot .) }}{{ $spot = $spot | append . }}{{ end }}{{ end }}{{ end }}
+  {{- /* 这三类里有一类在这几篇里没有时，用剩下的最新一篇补满 3 张，三栏不留空位（仍不跨出前 15 篇） */}}
+  {{- range $rest }}{{ if and (lt (len $spot) 3) (not (in $spot .)) }}{{ $spot = $spot | append . }}{{ end }}{{ end }}
+  {{- /* complement 取「最后一组里不在前面各组里的」= 第 7–15 篇减去 Spotlight，第 1 页因此不重不漏 */}}
+  {{- $feed := complement $spot $rest }}
+  <h1 class="mu-sr">{{ site.Title }}: {{ site.Params.description }}</h1>
+
+  <div class="mu-top">
+    <div class="mu-top-main">{{ range first 1 $page1 }}{{ partial "mu/card.html" (dict "page" . "size" "cover") }}{{ end }}</div>
+    <section class="mu-top-side" aria-labelledby="mu-h-latest">
+      <h2 id="mu-h-latest" class="mu-h">Latest</h2>
+      {{- range first 5 (after 1 $page1) }}{{ partial "mu/card.html" (dict "page" . "size" "list") }}{{ end }}
+      <a class="mu-more" href="{{ "articles/" | relURL }}">More</a>
+    </section>
+  </div>
+
+  <section class="mu-block" aria-labelledby="mu-h-spot">
+    <div class="mu-hrow"><h2 id="mu-h-spot" class="mu-h">BrickSub Spotlight</h2><a class="mu-more" href="{{ "articles/" | relURL }}">See More</a></div>
+    <div class="mu-grid3">
+      {{- range $spot }}{{ partial "mu/card.html" (dict "page" . "size" "big") }}{{ end }}
+    </div>
+  </section>
+
+  <div class="mu-split">
+    <section class="mu-feed" aria-labelledby="mu-h-feed">
+      <h2 id="mu-h-feed" class="mu-h">Latest Articles</h2>
+      {{- range $feed }}{{ partial "mu/card.html" (dict "page" . "size" "feed") }}{{ end }}
+      <a class="mu-btn" href="{{ "page/2/" | relURL }}">See More</a>
+    </section>
+    <aside class="mu-side">
+      <section aria-labelledby="mu-h-trend">
+        <h2 id="mu-h-trend" class="mu-h">Recently Checked</h2>
+        <ol class="mu-rank">
+          {{- range first 5 (sort (where $all "Params.verified" "!=" nil) "Params.verified" "desc") }}
+          <li>{{ partial "mu/card.html" (dict "page" . "size" "rank") }}</li>
+          {{- end }}
+        </ol>
+      </section>
+      <section aria-labelledby="mu-h-topics">
+        <h2 id="mu-h-topics" class="mu-h">Topics</h2>
+        <ul class="mu-topics">
+          {{- range slice "bank" "esim" "ai" "cloud" "software" }}
+          {{- $k := . }}{{- $n := len (where $all "Params.category" $k) }}
+          {{- if $n }}<li><a href="{{ printf "category/%s/" $k | relURL }}">{{ partial "mu/cat.html" $k }}</a><span>{{ $n }}</span></li>{{ end }}
+          {{- end }}
+        </ul>
+      </section>
+    </aside>
+  </div>
+
+  <div class="mu-cats">
+  {{- range slice "esim" "ai" "cloud" "software" }}
+  {{- $k := . }}{{- $ps := where $all "Params.category" $k }}
+  {{- if $ps }}
+    <section class="mu-block" aria-label="{{ partial "mu/cat.html" $k }}">
+      <div class="mu-hrow"><h2 class="mu-h">{{ partial "mu/cat.html" $k }}</h2><a class="mu-more" href="{{ printf "category/%s/" $k | relURL }}">See More</a></div>
+      {{- range first 1 $ps }}{{ partial "mu/card.html" (dict "page" . "size" "big") }}{{ end }}
+      {{- range first 2 (after 1 $ps) }}{{ partial "mu/card.html" (dict "page" . "size" "list") }}{{ end }}
+    </section>
+  {{- end }}
+  {{- end }}
+  </div>
+
+{{- else }}
+  <section class="mu-feed mu-feed-full">
+    <h1 class="mu-h">All Articles · Page {{ $paginator.PageNumber }}</h1>
+    {{- range $paginator.Pages }}{{ partial "mu/card.html" (dict "page" . "size" "feed") }}{{ end }}
+  </section>
+{{- end }}
+</div>
+
+{{- if and (gt $paginator.TotalPages 1) (gt $paginator.PageNumber 1) }}
+<footer class="page-footer">
+  <nav class="pagination">
+    {{- if $paginator.HasPrev }}<a class="prev" href="{{ $paginator.Prev.URL | absURL }}">« {{ i18n "prev_page" }}</a>{{ end }}
+    {{- if $paginator.HasNext }}<a class="next" href="{{ $paginator.Next.URL | absURL }}">{{ i18n "next_page" }} »</a>{{ end }}
+  </nav>
+</footer>
+{{- end }}
+{{- end }}{{/* end main */}}

@@ -17,6 +17,7 @@ timeZone = "Asia/Singapore"
 
 [taxonomies]
   tag = "tags"
+  category = "category"          # MUO 版式的分类页 /category/<key>/，直接读 front matter 的 category
 
 [pagination]
   pagerSize = 15                  # 首页 / 文章列表每页 15 篇，底部 Next » 翻页（站长 2026-12-16 拍板）

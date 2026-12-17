@@ -1,0 +1,3 @@
+{{- /* MUO 风格：分类代号 → 显示名。文章 front matter 的 category 只有这五个值；认不出来时兜底 "Articles"（全站不再出现 Guides）。 */ -}}
+{{- $names := dict "bank" "Banking & Payments" "esim" "eSIM" "ai" "AI Tools" "cloud" "Cloud" "software" "Software" -}}
+{{- return (index $names (. | default "") | default "Articles") -}}

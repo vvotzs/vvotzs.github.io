@@ -33,10 +33,26 @@ articles = sorted(p.parent.name for p in (PUB / "articles").glob("*/index.html")
 src_articles = sorted(p.stem for p in (ROOT / "content" / "articles").glob("*.md") if p.stem != "_index")
 check("文章页数 = 源文件数", len(articles) == len(src_articles), f"{len(articles)} 篇 / 源 {len(src_articles)}")
 
-# 分页（2026-12-16 站长拍板每页 15 篇）：首页与 /articles/ 各页每页 15 篇、最后一页放余数，
-# 合起来正好覆盖全部文章；每页底部 Next » 指到下一页，最后一页没有 Next
+# 分页（2026-12-16 站长拍板每页 15 篇；2026-12-17 首页改 MUO 版式后适配）：
+# 首页第 1 页 = 头条 1 + Latest 5 + Spotlight 3 + 信息流 6（全部取 $paginator.Pages，正好 15 篇），
+# 第 2 页起 = 每页 15 篇、最后一页放余数；/articles/ 同规则。检查口径不变：每页篇数对、页间零重复、
+# 合起来覆盖全部文章、翻页逐页相接（首页第 1 页的「下一页」是 See More 按钮，其余是 Next »）。
+# 首页第 1 页下方的分类区块（.mu-cats）与侧栏 Recently Checked 是推荐位，不算分页内容，先切掉再统计。
 PAGE_SIZE = 15
 expected_pages = (len(articles) + PAGE_SIZE - 1) // PAGE_SIZE
+MU_CARD = re.compile(r'<article class="?mu-card mu-(?:cover|list|big|feed)"?>(.*?)</article>', re.S)
+
+
+def listing_slugs(t: str) -> list[str]:
+    """按文档顺序取「分页内容」里的文章 slug（MUO 卡片：cover / list / big / feed）。"""
+    slugs = []
+    for body in MU_CARD.findall(t.split("mu-cats")[0]):
+        m = re.search(r'href=["\']?(?:https?://bricksub\.com)?/articles/([^/"\' >]+)/', body)
+        if m:
+            slugs.append(m.group(1))
+    return slugs
+
+
 for label, base in (("首页", ""), ("/articles/", "articles/")):
     seen_links: list[str] = []
     page_bad: list[str] = []
@@ -46,21 +62,20 @@ for label, base in (("首页", ""), ("/articles/", "articles/")):
             page_bad.append(f"缺第{i}页")
             continue
         t = p.read_text(encoding="utf-8", errors="ignore")
-        chunks = re.findall(r'<article class="?post-entry"?>.*?</article>', t, re.S)
+        slugs = listing_slugs(t)
         want = PAGE_SIZE if i < expected_pages else len(articles) - PAGE_SIZE * (expected_pages - 1)
-        for c in chunks:
-            m = re.search(r'href=(?:https?://bricksub\.com)?(/articles/[^ >"]+)', c)
-            if m:
-                seen_links.append(m.group(1).rstrip("/"))
-        nxt = re.search(r'<a class="?next"? href=["\']?([^"\' >]+)', t)
+        seen_links.extend(slugs)
+        nxt = re.search(r'<a class="?(?:next|mu-btn)"? href=["\']?([^"\' >]+)', t)
         if i < expected_pages:
             ok_next = bool(nxt) and nxt.group(1).rstrip("/").endswith(f"{base}page/{i + 1}")
         else:
-            ok_next = nxt is None
-        if len(chunks) != want or not ok_next:
-            page_bad.append(f"第{i}页 {len(chunks)}/{want} next={bool(nxt)}")
-    check(f"{label}每页 {PAGE_SIZE} 篇分页（{expected_pages} 页覆盖全部 {len(articles)} 篇，Next » 逐页相接）",
-          not page_bad and len(set(seen_links)) == len(articles), "; ".join(page_bad[:3]) or f"{len(set(seen_links))} 篇")
+            ok_next = re.search(r'<a class="?next"? href=', t) is None
+        if len(slugs) != want or len(set(slugs)) != want or not ok_next:
+            page_bad.append(f"第{i}页 {len(slugs)}篇(去重{len(set(slugs))})/{want} next={bool(nxt)}")
+    dup = len(seen_links) - len(set(seen_links))
+    check(f"{label}每页 {PAGE_SIZE} 篇分页（{expected_pages} 页覆盖全部 {len(articles)} 篇，翻页逐页相接）",
+          not page_bad and dup == 0 and set(seen_links) == set(articles),
+          "; ".join(page_bad[:3]) or f"{len(set(seen_links))} 篇、跨页重复 {dup} 篇")
 
 for page in ["about", "privacy", "disclosure", "search", "archives", "tags", "articles"]:
     check(f"/{page}/", (PUB / page / "index.html").exists())

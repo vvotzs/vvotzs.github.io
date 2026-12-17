@@ -1,0 +1,17 @@
+{{- /* /articles/ 列表页（MUO 版式 v2，2026-12-17）：与首页同一套 .mu-feed 卡片和 .mu-h 区块标题，
+     每页 15 篇、翻页走 .Paginate 保住 /articles/page/N/。只作用于 articles section，
+     /archives/、/search/、/tags/ 与文章正文仍走 PaperMod 原模板。 */ -}}
+{{- define "main" }}
+{{- $paginator := .Paginate .RegularPages }}
+<div class="mu-home">
+  <header class="mu-list-head">
+    {{- partial "breadcrumbs.html" . }}
+    <h1 class="mu-h">{{ .Title }}{{ if gt $paginator.PageNumber 1 }} · Page {{ $paginator.PageNumber }}{{ end }}</h1>
+    {{- with .Description }}<p class="mu-list-intro">{{ . }}</p>{{ end }}
+  </header>
+  <section class="mu-feed mu-feed-full" aria-label="{{ .Title }}">
+    {{- range $paginator.Pages }}{{ partial "mu/card.html" (dict "page" . "size" "feed") }}{{ end }}
+  </section>
+  {{- partial "mu/pager.html" $paginator }}
+</div>
+{{- end }}
