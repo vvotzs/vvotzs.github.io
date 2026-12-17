@@ -1,10 +1,14 @@
 /* 指南文章里由源文件标记生成的那几块：结论框、提示框、客服对话、相关指南、页脚链接。
    颜色取 PaperMod 自己的变量，只在边缘用一点旧站的暖橙，保持新主题的一份统一。 */
 
-/* ── 结论框（answer_en / 「Short answer」） ── */
+/* ── 结论框（answer_en / 「Short answer」） ──
+   2026-12-17 站长手机截图「太长了减小字号」：框里的正文原来直接继承文章正文的 18px / 1.6，
+   一条答案在 390 屏上就占掉 434px。这里只给 .bs-answer 里的正文单独上字号：
+   手机 14px / 1.48（内边距 16/18 → 12/14），桌面 15px / 1.52（内边距 14/16）；
+   小标 Short answer 仍是 12px 大写，正文段落、广告位一律不动。 */
 .bs-answer {
   margin: 24px 0 8px;
-  padding: 16px 18px;
+  padding: 12px 14px;
   background: var(--entry);
   border: 1px solid var(--border);
   border-left: 3px solid #f38020;
@@ -13,6 +17,22 @@
 
 .bs-answer p {
   margin: 0;
+}
+
+.bs-answer p:not(.bs-answer-k) {
+  font-size: 0.875rem;
+  line-height: 1.48;
+}
+
+@media (min-width: 769px) {
+  .bs-answer {
+    padding: 14px 16px;
+  }
+
+  .bs-answer p:not(.bs-answer-k) {
+    font-size: 0.9375rem;
+    line-height: 1.52;
+  }
 }
 
 .bs-answer-k {

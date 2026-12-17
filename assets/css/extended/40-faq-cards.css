@@ -171,39 +171,10 @@
   }
 }
 
-/* ── 5. 手机端顶栏紧凑 + 全宽细分割线（站长 2026-12-17 圈出顶栏黑框「太空了」，又发 MUO 参考图「可以学着加一条线」）──
-   PaperMod 的 .nav 是 flex-wrap: wrap 并写死 line-height: var(--header-height)（60px），
-   390px 下 logo 和菜单换两行，每行各占 60px，中间就空出两条 60px 的行高。
-   这里只在 768px 以下把行高交回内容（1.4），并给菜单一行加一条全宽细线：
-   #menu 的左右留白从 margin 改成 padding，线才能从屏幕左沿贯通到右沿；
-   线的颜色是白色 16%（顶栏两种模式都是深炭黑底，所以不必分深浅色）。
-   桌面端（>768px）单行顶栏不受影响，也不画线。 */
-@media (max-width: 768px) {
-  .nav {
-    line-height: 1.4;
-    padding: 8px 0 0;
-    row-gap: 0;
-  }
-
-  .logo {
-    margin: 0 var(--gap) 8px;
-  }
-
-  .logo a {
-    line-height: 32px;
-  }
-
-  #menu {
-    width: 100%;
-    margin: 0;
-    padding: 8px var(--gap);
-    border-top: 1px solid rgba(255, 255, 255, 0.16);
-  }
-
-  #menu li a {
-    line-height: 26px;
-  }
-}
+/* ── 5. 手机端顶栏紧凑 + 全宽细分割线 ──
+   2026-12-17 第二次改（站长「muo没有第二行」）后，顶栏结构与断点规则搬到了 50-muo-home.css 的「顶栏：桌面单行 / 手机两层」一节：
+   手机端 .nav 改 grid 两层、#menu 不再占一整行也不再自己画线（线只画在分类条上方一条）。
+   这里的旧规则整段移走，避免两处抢同一批元素。 */
 
 /* ── 6. 窄屏给右下角的回顶部按钮让位（2026-12-17 拍预览图时发现）──
    页脚收紧凑后，固定按钮（手机端 right:16 / bottom:20、38px）在 390px 宽下会压住页脚最后一个链接
