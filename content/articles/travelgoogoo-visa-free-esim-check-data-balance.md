@@ -107,8 +107,7 @@ When the QR code will not install or the model is uncertain, start here:
 
 - [eSIM compatible phones and devices 2026](https://bricksub.com/articles/esim-compatible-phones-devices-list/): check your model and region, and that the phone is unlocked.
 - [Fixing eSIM activation errors 3, 8 and timeouts](https://bricksub.com/articles/fix-esim-activation-errors-3-8-timeout/): what to do when the QR code will not install.
-- [eSIM deals on this site](https://bricksub.com/): free and low-cost data plans still live.
-- [Banking and credit card benefits](https://bricksub.com/): what to check before applying for a card.
+- [Free eSIM trials 2026: 24 live offers](/articles/free-esim-trials/): free and low-cost data plans still live.
 
 ## Sources
 

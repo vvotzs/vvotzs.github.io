@@ -31,7 +31,7 @@ aliases:
 
 ## Step 1: always free, no expiry but with conditions
 
-A linked name opens our detail page; allowances reset monthly and don't roll over.
+A linked name opens the provider's official page; allowances reset monthly and don't roll over.
 
 The sign-up tag lists only what the official pages state.
 
