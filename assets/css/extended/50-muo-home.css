@@ -142,9 +142,13 @@ body.mu-wide .main { max-width: calc(1240px + var(--gap) * 2); }
 @media (max-width: 600px) {
   .mu-subnav-in { gap: 22px; }
   .mu-h { font-size: 1.2rem; }
-  .mu-cover .mu-thumb { aspect-ratio: 4 / 5; }
-  .mu-cover .mu-body { padding: 40px 16px 18px; }
-  .mu-cover .mu-title { font-size: 1.55rem; }
+  /* 首屏紧凑（2026-12-17）：头条图手机端从 4:5（390 屏高 453px，一篇占掉大半个屏）收成 16:9（约 201px），
+     图上文字的上下留白与标题字号同步收紧，保证 390×844 首屏能看到头条 + Latest 前 3 篇；桌面端（>960px）不动。 */
+  .mu-cover .mu-thumb { aspect-ratio: 16 / 9; }
+  .mu-cover .mu-body { padding: 24px 14px 14px; }
+  .mu-cover .mu-title { font-size: 1.28rem; line-height: 1.2; }
+  .mu-top { margin-bottom: 20px; }
+  .mu-top-side .mu-h { margin-bottom: 2px; }
   .mu-grid3 { grid-template-columns: 1fr; }
   .mu-card.mu-feed { grid-template-columns: 112px minmax(0, 1fr); gap: 12px; padding: 14px 0; }
   .mu-card.mu-feed .mu-thumb { aspect-ratio: 1 / 1; }
