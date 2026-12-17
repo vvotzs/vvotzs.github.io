@@ -3,12 +3,14 @@
 
 /* ── 结论框（answer_en / 「Short answer」） ──
    2026-12-17 站长手机截图「太长了减小字号」：框里的正文原来直接继承文章正文的 18px / 1.6，
-   一条答案在 390 屏上就占掉 434px。这里只给 .bs-answer 里的正文单独上字号：
+   一条答案在 390 屏上就占掉 462px（Wise 那篇实测）。这里只给 .bs-answer 里的正文单独上字号：
    手机 14px / 1.48（内边距 16/18 → 12/14），桌面 15px / 1.52（内边距 14/16）；
+   随后站长看过 390 截图又说「行距继续缩」：行距收到手机 1.32、桌面 1.36，
+   内边距再收到 10px 12px，小标下间距 6px → 4px，字号不变。
    小标 Short answer 仍是 12px 大写，正文段落、广告位一律不动。 */
 .bs-answer {
   margin: 24px 0 8px;
-  padding: 12px 14px;
+  padding: 10px 12px;
   background: var(--entry);
   border: 1px solid var(--border);
   border-left: 3px solid #f38020;
@@ -21,7 +23,7 @@
 
 .bs-answer p:not(.bs-answer-k) {
   font-size: 0.875rem;
-  line-height: 1.48;
+  line-height: 1.32;
 }
 
 @media (min-width: 769px) {
@@ -31,12 +33,12 @@
 
   .bs-answer p:not(.bs-answer-k) {
     font-size: 0.9375rem;
-    line-height: 1.52;
+    line-height: 1.36;
   }
 }
 
 .bs-answer-k {
-  margin: 0 0 6px !important;
+  margin: 0 0 4px !important;
   font-size: 12px;
   font-weight: 700;
   letter-spacing: .06em;
