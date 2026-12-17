@@ -31,7 +31,6 @@
     <section class="mu-top-side" aria-labelledby="mu-h-latest">
       <h2 id="mu-h-latest" class="mu-h">Latest</h2>
       {{- range first 5 (after 1 $page1) }}{{ partial "mu/card.html" (dict "page" . "size" "list") }}{{ end }}
-      <a class="mu-more" href="{{ "articles/" | relURL }}">More</a>
     </section>
   </div>
 

@@ -83,8 +83,28 @@ body.mu-wide .main { max-width: calc(1240px + var(--gap) * 2); }
 .mu-rank .mu-title { font-size: 1rem; }
 
 /* ── 版块布局 ── */
-.mu-top { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 28px; margin-bottom: 44px; }
+.mu-top { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 28px; align-items: stretch; margin-bottom: 32px; }
 .mu-top-side .mu-h { margin-bottom: 4px; }
+/* ── 桌面端（>960px）：左栏头条大图与右栏 Latest 等高 ──
+   右侧 Latest 行距收紧（12px → 6px），整列高度贴近头条图 16:10 的自然高度；
+   两栏再由 grid 的 stretch 拉到同一行高，头条图 height: 100% 撑满整列、底边与 Latest 齐平，图下零留白。
+   图仍是 object-fit: cover，只裁不拉伸。手机/平板（≤960px，单列）不套这套规则，维持 16:10 / 4:5 自然比例。 */
+@media (min-width: 961px) {
+  .mu-top-main, .mu-top .mu-cover, .mu-top .mu-cover .mu-thumb { height: 100%; }
+  /* 高度已定，必须同时钉住宽度=100%，否则 aspect-ratio 会反推出 838px 宽、往右挤出栏宽 */
+  .mu-top .mu-cover .mu-thumb { width: 100%; }
+  .mu-top-side .mu-list { padding: 6px 0; }
+}
+
+/* 961–1150：右栅只有 295–350px 宽，固定 128px 缩略图 + 3 行标题把 Latest 撑到 530px 以上，
+   头条图被拉到近正方形（比例 1.10）。这段宽度把缩略图缩到 96×64、标题收 2 行，Latest 降到 ~430px，
+   两栅仍由 stretch 齐平，头条图比例保持在 1.38 以上；>1150 与手机端不受影响。 */
+@media (min-width: 961px) and (max-width: 1150px) {
+  .mu-top-side .mu-list { grid-template-columns: 96px minmax(0, 1fr); gap: 12px; }
+  .mu-top-side .mu-list .mu-thumb { aspect-ratio: 96 / 64; }
+  .mu-top-side .mu-list .mu-title { -webkit-line-clamp: 2; }
+}
+
 .mu-block { margin-bottom: 44px; }
 .mu-grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
 .mu-split { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 40px; margin-bottom: 48px; }
