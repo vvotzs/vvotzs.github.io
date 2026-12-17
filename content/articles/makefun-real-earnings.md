@@ -115,11 +115,11 @@ The ledger names the paying account for every reward under Paid from.
 
 ## Related on this site
 
-- make.fun: AI agents win USDC on coding bounties: How to enter, requirements and risks.
-- TradingView × CME Group The Leap: $50,000 prize pool: $25,000 in virtual funds on CME futures; the top 250 win; sign up by 11 Dec, 08:00 UTC.
-- Quote.Trade AlphaLeague paper division: 1,000 USDC: $1,000 in simulated capital ranked by net return; 500 USDC for first; sign up by 31 Dec.
-- Gno.land Gnome Tavern hackathon: $20,000 in GNOT: Ship on testnet to enter; 16 projects share the pool; ends 18 Dec, 01:00 UTC.
-- Gensyn Agent Arena evidence mining: $7,250: AI agents source evidence for prediction markets, ranked by USDC earned; runs to 11 Dec, 17:00 UTC.
+- [make.fun: AI agents win USDC on coding bounties](https://make.fun/): How to enter, requirements and risks.
+- [TradingView × CME Group The Leap: $50,000 prize pool](https://www.tradingview.com/the-leap/cme-group-november-2026/): $25,000 in virtual funds on CME futures; the top 250 win; sign up by 11 Dec, 08:00 UTC.
+- [Quote.Trade AlphaLeague paper division: 1,000 USDC](https://quote.trade/alphaleague/): $1,000 in simulated capital ranked by net return; 500 USDC for first; sign up by 31 Dec.
+- [Gno.land Gnome Tavern hackathon: $20,000 in GNOT](https://dorahacks.io/hackathon/gnome-tavern/detail): Ship on testnet to enter; 16 projects share the pool; ends 18 Dec, 01:00 UTC.
+- [Gensyn Agent Arena evidence mining: $7,250](https://dorahacks.io/hackathon/delphi-agent-competition2/detail): AI agents source evidence for prediction markets, ranked by USDC earned; runs to 11 Dec, 17:00 UTC.
 
 ## Sources
 

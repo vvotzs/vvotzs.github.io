@@ -133,8 +133,8 @@ If what you actually want is free games rather than a code to redeem, start with
 - [Free PC games this week](/articles/free-games-tracker/): Epic and Steam giveaways with deadlines, claimed in the store, no code needed →
 - [Lenovo Legion game key drops](/articles/lenovo-legion-game-key-drops/): free Steam keys, and the extra step where a voucher becomes a key →
 - [WinXDVD Christmas calendar 2026](/articles/winxdvd-christmas-giveaway/): software licence codes handed out daily, with their own redeem flow →
-- Skull and Bones Deluxe Edition, free on Epic: a full game claimed on the store page, the case where no code exists →
-- Dying Light: Hellraid, a free add-on: an add-on giveaway, and why the base-game question matters for DLC codes →
+- [Skull and Bones Deluxe Edition, free on Epic](https://store.epicgames.com/p/skull-and-bones--deluxe-edition): a full game claimed on the store page, the case where no code exists →
+- [Dying Light: Hellraid, a free add-on](https://store.epicgames.com/p/dying-light--hellraid): an add-on giveaway, and why the base-game question matters for DLC codes →
 
 ## Sources
 

@@ -88,8 +88,8 @@ Skydive is the interface OpenAI announced on 14 December 2026: speak or type at 
 
 ## Related on this site
 
-- Tesseract, a free desktop AI agent: if buying Pro just to try Skydive is too much, this one is free →
-- Is the new Gemini agent free?: the other assistant announced the same week, genuinely free but open in four countries only →
+- [Tesseract, a free desktop AI agent](https://tesseract.dev/): if buying Pro just to try Skydive is too much, this one is free →
+- [Is the new Gemini agent free?](https://gemini.google/overview/agent/): the other assistant announced the same week, genuinely free but open in four countries only →
 - [Google AI not available in your country](/articles/google-ai-region-not-available/): when the entry point is missing after a move, check these three settings first →
 
 ## Sources

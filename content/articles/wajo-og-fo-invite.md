@@ -83,7 +83,7 @@ From the pricing section and Help; Pro is only listed as coming soon.
 
 ## Related on this site
 
-- Wajo Fo: OG Fo free through an invite: Entry details: allowance, conditions, steps and risks.
+- [Wajo Fo: OG Fo free through an invite](https://wajo.ai/): Entry details: allowance, conditions, steps and risks.
 - [OpenCode free models: 11 built-in picks](/articles/opencode-free-models/)
 
 ## Sources

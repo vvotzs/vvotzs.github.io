@@ -97,7 +97,7 @@ From the mechanics on maya.ph/refer; the current round runs 1 Nov to 31 Dec 2026
 
 ## Related on this site
 
-- DITO eSIM: a real +63 number for ₱99: Setup, passport registration and small yearly top-ups to keep it.
+- [DITO eSIM: a real +63 number for ₱99](https://dito.ph/esim): Setup, passport registration and small yearly top-ups to keep it.
 - [Sendwave UK: a £10 credit on your first send to Maya](/articles/sendwave-uk-maya-first-transfer/): Once you have Maya, send £10 from the UK and about £20 arrives.
 
 ## Sources

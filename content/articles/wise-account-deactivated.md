@@ -175,7 +175,7 @@ Only regions and bodies named on Wise's complaints page (read 7 Dec 2026); which
 More Wise how-tos and the current offer are below.
 
 - [Wisetag stuck? Ask support to remake it](/articles/change-wise-wisetag/): Three formats, a permanent change →
-- Wise invite: free card or £500 fee-free: A choice for new UK and EEA customers.
+- [Wise invite: free card or £500 fee-free](https://wise.com/help/articles/2487043/how-does-the-free-transfer-invite-program-work): A choice for new UK and EEA customers.
 
 ## Sources
 

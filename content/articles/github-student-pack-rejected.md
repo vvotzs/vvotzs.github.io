@@ -81,8 +81,8 @@ From the Student Developer Pack application FAQ posted by GitHub Education's com
 
 What the pack includes once approved, and JetBrains' student licence, are in the entries below.
 
-- GitHub Student Developer Pack: What the pack includes and how to claim it.
-- JetBrains student pack: all IDEs free: Eligibility for JetBrains' student licence.
+- [GitHub Student Developer Pack](https://education.github.com/pack/): What the pack includes and how to claim it.
+- [JetBrains student pack: all IDEs free](https://www.jetbrains.com/community/education/): Eligibility for JetBrains' student licence.
 
 ## Sources
 

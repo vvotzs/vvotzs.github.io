@@ -84,7 +84,7 @@ It should reach Maya within minutes, converted to pesos on the sent amount plus 
 ## Related on this site
 
 - [Maya's ₱50 sign-up voucher, back into DITO](/articles/maya-referral-dito/): Register Maya with a DITO number, upgrade with a passport, get ₱50.
-- Sendwave referral: credit for both sides: Referral rewards and conditions by corridor.
+- [Sendwave referral: credit for both sides](https://www.sendwave.com/en-us/terms-and-conditions/referral-program): Referral rewards and conditions by corridor.
 
 ## Sources
 

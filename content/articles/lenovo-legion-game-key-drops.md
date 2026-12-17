@@ -80,9 +80,9 @@ Lenovo's Legion Gaming Community runs Game Key Drops all year, several a month, 
 
 ## Related on this site
 
-- Epic weekly free game: Strange Antiquities, ~$18, until Dec 10
-- WinXDVD Christmas 2026: 22 paid apps free until Dec 28
-- VideoProc Christmas calendar 2026: Editor AI V7.8 plus 26 apps
+- [Epic weekly free game: Strange Antiquities, ~$18, until Dec 10](https://store.epicgames.com/en-US/p/strange-antiquities-e37660)
+- [WinXDVD Christmas 2026: 22 paid apps free until Dec 28](https://www.winxdvd.com/giveaway/advent-calendar.htm)
+- [VideoProc Christmas calendar 2026: Editor AI V7.8 plus 26 apps](https://www.videoproc.com/campaign/adventscalender.htm)
 
 ## Sources
 

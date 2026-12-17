@@ -172,8 +172,8 @@ The Halifax app and online banking are closed. If you have not moved across, che
 
 ### What it means for the switching offers
 
-- **Club Lloyds £200 switching offer**: a switch from Halifax or Bank of Scotland does not count, as the conditions state.
-- **Lloyds £30 refer-a-friend**: no existing Lloyds product allowed; whether a Halifax customer counts as existing after the move is not stated, so treat it as unverified.
+- **[Club Lloyds £200 switching offer](https://www.lloydsbank.com/current-accounts/switch.html)**: a switch from Halifax or Bank of Scotland does not count, as the conditions state.
+- **[Lloyds £30 refer-a-friend](https://www.lloydsbank.com/current-accounts/refer-a-friend.html)**: no existing Lloyds product allowed; whether a Halifax customer counts as existing after the move is not stated, so treat it as unverified.
 
 ## CRS tax numbers: why the app keeps asking
 

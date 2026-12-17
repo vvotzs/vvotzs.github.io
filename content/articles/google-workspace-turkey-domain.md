@@ -81,7 +81,7 @@ The domain sits with Squarespace as registrar while Google handles billing and r
 ## Related on this site
 
 - [AWS vs Azure vs Google Cloud vs Oracle free tiers](/articles/cloud-free-tier-comparison/)
-- Google Cloud $300 for 90 days
+- [Google Cloud $300 for 90 days](https://docs.cloud.google.com/free/docs/free-cloud-features)
 
 ## Sources
 

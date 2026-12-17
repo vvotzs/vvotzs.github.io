@@ -85,7 +85,7 @@ The switch is now called History (Gemini History). Google announced the new Hist
 If you're resetting because Gemini says it isn't available in your country, read the region guide first to see which setting is involved.
 
 - [Google AI not available: three region settings](/articles/google-ai-region-not-available/): Location, terms country and Play country, and how to check →
-- Tasks in Gemini, now free (needs History on): Where it's open, the free model and how to use it.
+- [Tasks in Gemini, now free (needs History on)](https://blog.google/innovation-and-ai/products/gemini-app/tasks-in-gemini-free-new-features/): Where it's open, the free model and how to use it.
 
 ## Sources
 

@@ -92,9 +92,9 @@ Round 2's partner gifts are already listed and open on 15 Dec.
 
 ## Related on this site
 
-- VideoProc Christmas calendar 2026: Converter AI V7.8 and 26 apps (to 27 Dec): Digiarty's other Christmas giveaway, on its own page.
-- CHIP download advent calendar 2026: one paid app free each day: A German download site's app-a-day calendar.
-- DriverMax 18 free for a year (Snapfrog advent calendar 2026): A one-year driver-tool license from a German calendar.
+- [VideoProc Christmas calendar 2026: Converter AI V7.8 and 26 apps (to 27 Dec)](https://www.videoproc.com/campaign/adventscalender.htm): Digiarty's other Christmas giveaway, on its own page.
+- [CHIP download advent calendar 2026: one paid app free each day](https://www.chip.de/download/adventskalender/vollversion-hdr-projects-10-professional_9532aba7-d192-4f97-9e77-182a75867693.html): A German download site's app-a-day calendar.
+- [DriverMax 18 free for a year (Snapfrog advent calendar 2026)](https://drivermax.de/e6vffdnjnf/): A one-year driver-tool license from a German calendar.
 
 ## Sources
 

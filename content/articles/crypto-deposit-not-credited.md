@@ -116,11 +116,11 @@ It only works for transactions flagged when sent and wallets that support it, an
 
 Check the steps above first when a deposit does not arrive; all five exchanges below have their new-user offers listed on this site, with terms on each entry page.
 
-- Coinbase new-user first-purchase BTC reward
-- Binance new-user tasks: up to $1,100 in fee vouchers
-- Bybit referral tasks: up to 250 USDT each side
-- OKX new-user bonus, tiered tasks
-- Gate US new customer: up to 35 USDT in vouchers
+- [Coinbase new-user first-purchase BTC reward](https://www.coinbase.com/)
+- [Binance new-user tasks: up to $1,100 in fee vouchers](https://www.binance.com/en/support/faq/detail/5e284447daa34a338a968d64f7023c73)
+- [Bybit referral tasks: up to 250 USDT each side](https://www.bybit.com/en/help-center/article?id=000001074&language=en_US)
+- [OKX new-user bonus, tiered tasks](https://www.okx.com/en-us/help/new-user-bonus-program-terms-and-conditions-eea)
+- [Gate US new customer: up to 35 USDT in vouchers](https://www.gate.com/en-us/announcements/article/45572)
 
 ## Sources
 

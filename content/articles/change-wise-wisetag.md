@@ -99,7 +99,7 @@ So the order matters: get the name changed to the Latin spelling on your ID firs
 
 ## Related on this site
 
-- Wise invite: free card or £500 fee-free transfer: UK and EEA newcomers pick one, with the residency-check risk spelled out.
+- [Wise invite: free card or £500 fee-free transfer](https://wise.com/help/articles/2487043/how-does-the-free-transfer-invite-program-work): UK and EEA newcomers pick one, with the residency-check risk spelled out.
 - [Wise account deactivated or a transfer held: what to do](/articles/wise-account-deactivated/)
 
 ## Sources
