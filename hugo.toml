@@ -33,7 +33,7 @@ disableAliases = true           # 不生成 /page/1/ 这类跳转别名
       autoHeadingIDType = "github"
   [markup.tableOfContents]
     startLevel = 2
-    endLevel = 3
+    endLevel = 2
     ordered = false
 
 [params]
@@ -51,6 +51,7 @@ disableAliases = true           # 不生成 /page/1/ 这类跳转别名
   ShowPostNavLinks = true
   ShowToc = true
   TocOpen = false
+  UseHugoToc = true   # 用 Hugo 原生 TOC，这样上面的 tableOfContents startLevel/endLevel 才生效
   mainSections = ["articles"]
   homeInfoParams = { Content = "Hand-checked articles on eSIMs, cloud free tiers, AI credits, banking and software: every amount, step and deadline traced to an official page." }
 
