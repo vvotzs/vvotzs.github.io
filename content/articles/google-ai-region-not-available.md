@@ -93,8 +93,8 @@ If you already pay for Google AI Pro or Ultra, see how to claim the monthly Goog
 - [Google AI plans' hidden API credits: $10–$100 a month](/articles/google-ai-plan-api-credits/): Amounts by plan, claiming in AI Studio and expiry →
 - [9 APIs, with or without a card](/articles/free-ai-api-credits/): Allowances, card checks and expiry →
 - [Reset Gemini: app data, history and what's left](/articles/reset-gemini-app-history/): Clearing storage, deleting history, History off and retention →
-- Google AI for students: 12 months free: AI Pro or AI Plus depending on the country.
-- Gemini API free tier: Free-tier models; needs an AI Studio region.
+- [Google AI for students: 12 months free](https://gemini.google/students/): AI Pro or AI Plus depending on the country.
+- [Gemini API free tier](https://ai.google.dev/gemini-api/docs/pricing): Free-tier models; needs an AI Studio region.
 
 ## Sources
 

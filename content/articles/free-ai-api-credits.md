@@ -38,25 +38,25 @@ Check the strings before the dollar value: no-card and monthly-resetting first, 
 
 Ordered from the easiest claim to the most conditional; the Region tag follows the official sign-up scope, and the two China offers need a mainland number or a WeChat mini-program account.
 
-- **Nebius**: Allowance: $125 bundle; Strings attached: Free to join, double opt-in; Region: Global; Validity: 90 days
-- **E2B**: Allowance: $100 sandbox; Strings attached: No card, 10 concurrent; Region: Global; Validity: One-off
-- **Gladia**: Allowance: €50 (about 312 h); Strings attached: No card, training opt-in; Region: Global; Validity: 1 year
-- **OpenRouter**: Allowance: $0 models; Strings attached: API key, 20 req/min; Region: Global; Validity: Daily cap
-- **Exa**: Allowance: $10/mo + $40 codes; Strings attached: Two $20 codes stack; Region: Global; Validity: Resets monthly
-- **Isaacus**: Allowance: $100; Strings attached: Card required; Region: Global; Validity: 2 months
-- **Firmable**: Allowance: $250 (1,000 credits); Strings attached: Launch-week account; Region: Global; Validity: Until used up
-- **iFlytek**: Allowance: 1B tokens; Strings attached: Mainland phone + ID; Region: China only; Validity: 31 days
-- **Tencent CloudBase**: Allowance: 1B tokens + 100k images; Strings attached: WeChat mini-program account; Region: China only; Validity: 6 months
+- **[Nebius](https://dev.nebius.com/builders)**: Allowance: $125 bundle; Strings attached: Free to join, double opt-in; Region: Global; Validity: 90 days
+- **[E2B](https://e2b.dev/pricing)**: Allowance: $100 sandbox; Strings attached: No card, 10 concurrent; Region: Global; Validity: One-off
+- **[Gladia](https://www.gladia.io/pricing)**: Allowance: €50 (about 312 h); Strings attached: No card, training opt-in; Region: Global; Validity: 1 year
+- **[OpenRouter](https://openrouter.ai/models?max_price=0)**: Allowance: $0 models; Strings attached: API key, 20 req/min; Region: Global; Validity: Daily cap
+- **[Exa](https://exa.ai/pricing)**: Allowance: $10/mo + $40 codes; Strings attached: Two $20 codes stack; Region: Global; Validity: Resets monthly
+- **[Isaacus](https://www.isaacus.com/pricing)**: Allowance: $100; Strings attached: Card required; Region: Global; Validity: 2 months
+- **[Firmable](https://developer.firmable.ai/pricing)**: Allowance: $250 (1,000 credits); Strings attached: Launch-week account; Region: Global; Validity: Until used up
+- **[iFlytek](https://maas.xfyun.cn/)**: Allowance: 1B tokens; Strings attached: Mainland phone + ID; Region: China only; Validity: 31 days
+- **[Tencent CloudBase](https://docs.cloudbase.net/ai/ai-inspire-plan)**: Allowance: 1B tokens + 100k images; Strings attached: WeChat mini-program account; Region: China only; Validity: 6 months
 
 ## Step 2: five you can claim without a card
 
 An email or GitHub login is all these five need, and with no card there is no surprise charge. The cost is a one-off allowance, a hard expiry date, or a daily request cap.
 
-- **Nebius**: $125 bundle, Free join with name, email, company; only $25 plus $25.
-- **E2B**: $100 one-off, Email or GitHub, no card; agent sandboxes, 1 hour, no VPS.
-- **Gladia**: €50 (about 312 h), Email or Google; ~312 hours async; audio trains by default.
-- **OpenRouter**: $0 models, Create a key, call :free models; 20 a minute, 50 a day.
-- **Exa**: $10/mo + $40 codes, Redeem EXA20FREEBUFF and EXA20FIRESHIP; codes can expire.
+- **[Nebius](https://dev.nebius.com/builders)**: $125 bundle, Free join with name, email, company; only $25 plus $25.
+- **[E2B](https://e2b.dev/pricing)**: $100 one-off, Email or GitHub, no card; agent sandboxes, 1 hour, no VPS.
+- **[Gladia](https://www.gladia.io/pricing)**: €50 (about 312 h), Email or Google; ~312 hours async; audio trains by default.
+- **[OpenRouter](https://openrouter.ai/models?max_price=0)**: $0 models, Create a key, call :free models; 20 a minute, 50 a day.
+- **[Exa](https://exa.ai/pricing)**: $10/mo + $40 codes, Redeem EXA20FREEBUFF and EXA20FIRESHIP; codes can expire.
 
 {{< ad >}}
 
@@ -64,10 +64,10 @@ An email or GitHub login is all these five need, and with no card there is no su
 
 These four are bigger, but each asks for something first: a payment method before credit is granted, a mainland phone with real-name verification, or a WeChat mini-program account. Read the billing page and the pop-up checkboxes before you claim.
 
-- **Isaacus**: $100, Add a payment method, no charge; English legal text only.
-- **Firmable**: $250 (1,000 credits), Launch-week accounts get $250; no end date, later $100.
-- **iFlytek**: 1B tokens, Mainland number and real-name; untick auto billing.
-- **Tencent CloudBase**: 1B tokens + 100k images, Admins sign up by 31 Dec; mini-program calls only.
+- **[Isaacus](https://www.isaacus.com/pricing)**: $100, Add a payment method, no charge; English legal text only.
+- **[Firmable](https://developer.firmable.ai/pricing)**: $250 (1,000 credits), Launch-week accounts get $250; no end date, later $100.
+- **[iFlytek](https://maas.xfyun.cn/)**: 1B tokens, Mainland number and real-name; untick auto billing.
+- **[Tencent CloudBase](https://docs.cloudbase.net/ai/ai-inspire-plan)**: 1B tokens + 100k images, Admins sign up by 31 Dec; mini-program calls only.
 
 ## Step 4: build an agent for $0 from four of them
 

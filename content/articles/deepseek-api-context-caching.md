@@ -107,8 +107,8 @@ An estimate on deepseek-flash: 1,000 requests, each with a 10,000-token fixed pr
 
 To try DeepSeek without paying first, start with the free third-party DeepSeek endpoints we list; allowances and limits are on each entry page.
 
-- Kado free LLM API: DeepSeek-V4.1-Flash, 2M tokens a day: Permanently $0 with no card, capped per user per day.
-- Fortytwo: DeepSeek V4.1 Flash free: $0 calls with 1M context.
+- [Kado free LLM API: DeepSeek-V4.1-Flash, 2M tokens a day](https://kado.so/docs/products/llm): Permanently $0 with no card, capped per user per day.
+- [Fortytwo: DeepSeek V4.1 Flash free](https://platform.fortytwo.network/): $0 calls with 1M context.
 - [9 APIs, with or without a card](/articles/free-ai-api-credits/): Allowances, card checks and expiry →
 
 ## Sources and references

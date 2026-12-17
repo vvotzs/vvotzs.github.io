@@ -86,7 +86,7 @@ From the help center's suspension page and the legal notice; breaking them can g
 
 ## Related on this site
 
-- alwaysdata free hosting for life: 1 GB SSD / 256 MB RAM (personal use): Specs, limits and risks.
+- [alwaysdata free hosting for life: 1 GB SSD / 256 MB RAM (personal use)](https://www.alwaysdata.com/en/offers/): Specs, limits and risks.
 - [Free VPS in 2026: only Oracle and Google Cloud](/articles/free-vps-2026/)
 
 ## Sources

@@ -144,7 +144,7 @@ Everyone who confirms an email gets a personal code whether or not they win: on 
 
 ## Related on this site
 
-- POVNOMAD free trial eSIM: 100MB for 7 days in 52 destinations: The evergreen free tier without the wheel, €0 until 31 December 2026 →
+- [POVNOMAD free trial eSIM: 100MB for 7 days in 52 destinations](https://povnomad.com/en/try-esim/): The evergreen free tier without the wheel, €0 until 31 December 2026 →
 - [Best Free eSIM Trials in 2026: What You Get and What It Costs](/articles/free-esim-trials/): The free data that does not depend on luck →
 
 ## Sources

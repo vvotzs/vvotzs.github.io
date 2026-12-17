@@ -122,5 +122,5 @@ The terms sit at the bottom of each merchant page; check them before ordering.
 ## Related on this site
 
 - [TopCashback US × Lyca: $32 back on a $7.50 plan](/articles/topcashback-lyca-mobile-us/): The same play in the US, with 18GB and a 100-day claim window →
-- Lebara UK prepaid eSIM: no monthly fee, one paid action per 90 days: If £4.95 a month is too much just to keep a number, take this route →
+- [Lebara UK prepaid eSIM: no monthly fee, one paid action per 90 days](https://www.lebara.co.uk/en/pay-as-you-go.html): If £4.95 a month is too much just to keep a number, take this route →
 

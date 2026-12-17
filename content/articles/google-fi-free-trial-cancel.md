@@ -167,7 +167,7 @@ These three are what most often send search results in the wrong direction.
 
 If what you want is cheap data that works in mainland China, Fi is not that product. These pages are closer to the question.
 
-- Google Fi free trial: 7 days, 10GB, hotspot: the deal page with price, requirements and risks on one screen →
+- [Google Fi free trial: 7 days, 10GB, hotspot](https://fi.google.com/about/free-trial): the deal page with price, requirements and risks on one screen →
 - [Free eSIM trials 2026: 24 live offers](/articles/free-esim-trials/): no-card options and which ones work in mainland China →
 - [How to test an eSIM before travel](/articles/test-esim-before-travel/): the five things a phone can check before you fly →
 - [Pre-flight eSIM dual-SIM check](/articles/pre-flight-esim-dual-sim-check/): keep bank codes on the home line, put data on the travel line →

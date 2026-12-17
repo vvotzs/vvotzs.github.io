@@ -95,11 +95,11 @@ If you're unsure whether your investor is a partner, asking them is fastest.
 
 ## Related on this site
 
-- ElevenLabs startup grants: 12 months of Scale + 33M characters: Eligibility, expiry and risks.
-- xAI Grok for Startups: credits set by funding stage: What the credits cover and what to submit.
-- Modal Starter: $30 of free compute a month: The fallback without funding: GPUs billed by the second.
-- AWS Activate: up to $5,000 self-funded, up to $200,000 through an investor: Both tiers and how to apply.
-- Adobe for Startups: 12 months of Firefly Pro Plus and more: Another startup program, for AI creative tools.
+- [ElevenLabs startup grants: 12 months of Scale + 33M characters](https://elevenlabs.io/startup-grants): Eligibility, expiry and risks.
+- [xAI Grok for Startups: credits set by funding stage](https://x.ai/startups): What the credits cover and what to submit.
+- [Modal Starter: $30 of free compute a month](https://modal.com/pricing): The fallback without funding: GPUs billed by the second.
+- [AWS Activate: up to $5,000 self-funded, up to $200,000 through an investor](https://aws.amazon.com/startups/credits): Both tiers and how to apply.
+- [Adobe for Startups: 12 months of Firefly Pro Plus and more](https://business.adobe.com/solutions/startups.html): Another startup program, for AI creative tools.
 - [AWS, Oracle, Azure and Google Cloud free tiers compared](/articles/cloud-free-tier-comparison/): Always free, trial credits and startup programs in full.
 - [Free AI API credits in 2026](/articles/free-ai-api-credits/): Model API credits you can get as an individual.
 

@@ -92,7 +92,7 @@ The Claude Code docs say token use grows with context size; each of these comes 
 
 The monthly API credits on Max and Ultra can't be used in Claude Code but can go to a Console organization; see the entry. For free models beyond your plan, see the free AI API and OpenCode guides.
 
-- Claude Max/Ultra monthly API credits: Amounts by plan and linking a Console organization.
+- [Claude Max/Ultra monthly API credits](https://support.claude.com/en/articles/17154008-monthly-api-credits-for-max-ultra-and-team-plans): Amounts by plan and linking a Console organization.
 - [9 APIs, with or without a card](/articles/free-ai-api-credits/): Allowances, card checks and expiry →
 - [Built-in, free APIs or local models](/articles/opencode-free-models/): Free allowances and rate limits →
 

@@ -103,6 +103,6 @@ Both attach API credit to a subscription, but differently: OpenAI grants the sub
 
 ## Related on this site
 
-- ChatGPT Pro/Business API credits: up to $500 a month: The entry version with allowance, conditions and steps →
+- [ChatGPT Pro/Business API credits: up to $500 a month](https://developers.openai.com/api/docs/guides/chatgpt-api-credits): The entry version with allowance, conditions and steps →
 - [Google AI plans and Cloud credit: Pro $10, Ultra $40/$100](/articles/google-ai-plan-api-credits/): The same subscription-benefit idea at Google Cloud →
 

@@ -114,7 +114,7 @@ All five sit in the merchant page's cashback terms; check each before ordering.
 
 ## Related on this site
 
-- Asda Mobile eSIM: £5 for 3GB, £14 back via TopCashback: The allowance, conditions, steps and risks are here →
+- [Asda Mobile eSIM: £5 for 3GB, £14 back via TopCashback](https://mobile.asda.com/pay-as-you-go/5-sim-plan): The allowance, conditions, steps and risks are here →
 - [TopCashback UK × Lebara: £26 back on two £1.48 orders](/articles/topcashback-lebara-uk-esim/): If you want two routes and stacked cashback →
 - [TopCashback US × Lyca: $32 back on a $7.50 plan](/articles/topcashback-lyca-mobile-us/): The same play in the US →
 

@@ -44,8 +44,8 @@ RPM is requests per minute, RPD requests per day, and TPM / TPD tokens per minut
 
 Ordered from easiest to set up; the sign-up notes tag lists what each provider asks for, and anything still unconfirmed is collected under Caveats and open questions.
 
-- **OpenCode built-in free models**: Free allowance: 13 limited-time free models; Limits: OpenCode client only; 7 of them, Big Pickle included, retain data while free; Sign-up notes: Login requirement not stated
-- **OpenRouter :free models**: Free allowance: $0 on any :free model; Limits: 20 a minute; 50 a day under 10 credits bought, 1,000 a day at 10+; Sign-up notes: Account and API key
+- **[OpenCode built-in free models](https://opencode.ai/v2/docs/console/models)**: Free allowance: 13 limited-time free models; Limits: OpenCode client only; 7 of them, Big Pickle included, retain data while free; Sign-up notes: Login requirement not stated
+- **[OpenRouter :free models](https://openrouter.ai/models?max_price=0)**: Free allowance: $0 on any :free model; Limits: 20 a minute; 50 a day under 10 credits bought, 1,000 a day at 10+; Sign-up notes: Account and API key
 - **NVIDIA NIM**: Free allowance: Free prototyping, OpenAI-compatible; Limits: Most models up to 40 a minute, no card; Sign-up notes: No card; phone check not stated
 - **Groq Free**: Free allowance: gpt-oss-120b, gpt-oss-20b, qwen3.8-27b; Limits: Each 30 RPM, 1K RPD, 8K TPM, 200K TPD; Sign-up notes: No payment on the Free plan
 - **Gemini API free tier**: Free allowance: Gemini 4 Hydrogen, 3.8 Flash and three more; Limits: 4 Carbon/Neon/Argon and 3.1 Pro Preview aren't free; free-tier content helps improve Google products; Sign-up notes: Not offered in China or Hong Kong; some projects need verification
@@ -103,11 +103,11 @@ Allowances come from official docs; check each sign-up page for its phone and ID
 ## Related on this site
 
 - [Free AI API credits in 2026](/articles/free-ai-api-credits/): Nine model and search APIs: allowances, card checks and expiry.
-- Qwen4-Max and Hy4 Flash free endpoints: 1M context, $0 API.
-- Flint 1.1 coding model, free: 262K context, $0 in and out.
-- TokenRouter free model route: DeepSeek V4.1 Flash and more for $0, no card.
-- WorkBuddy: DeepSeek V4.1 Flash free: Free for two weeks, 1–14 Dec, no credits used.
-- WorkBuddy: Hy4 Flash free: A 16–30 Nov promotion, now ended; kept for reference.
+- [Qwen4-Max and Hy4 Flash free endpoints](https://openrouter.ai/qwen/qwen4-max:free): 1M context, $0 API.
+- [Flint 1.1 coding model, free](https://openrouter.ai/recursive/flint-v1.1): 262K context, $0 in and out.
+- [TokenRouter free model route](https://www.tokenrouter.com/models/): DeepSeek V4.1 Flash and more for $0, no card.
+- [WorkBuddy: DeepSeek V4.1 Flash free](https://www.workbuddy.ai/pricing/): Free for two weeks, 1–14 Dec, no credits used.
+- [WorkBuddy: Hy4 Flash free](https://www.workbuddy.cn): A 16–30 Nov promotion, now ended; kept for reference.
 
 ## Sources
 

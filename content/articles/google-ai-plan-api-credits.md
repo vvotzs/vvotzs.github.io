@@ -36,9 +36,9 @@ Amounts from the Developer Program benefits FAQ and the Google One plan table; p
 Credits are granted in US dollars and converted to the billing account's currency when claimed; prices in other countries are on the local plan page.
 
 - **Google AI Plus**: Monthly Cloud credit: None; US price: $4.99 a month; Notes: Google says Plus includes no Developer Program credits
-- **Google AI Pro**: Monthly Cloud credit: $10; US price: $19.99 a month; Notes: $199.99 a year on the Google One plan page
-- **Google AI Ultra 5x**: Monthly Cloud credit: $40; US price: $99.99 a month; Notes: Ultra is billed monthly only
-- **Google AI Ultra 20x**: Monthly Cloud credit: $100; US price: $199.99 a month; Notes: Upgrading the plan raises the monthly grant
+- **[Google AI Pro](https://blog.google/innovation-and-ai/technology/developers-tools/google-cloud-credits-gdp-ai-studio/)**: Monthly Cloud credit: $10; US price: $19.99 a month; Notes: $199.99 a year on the Google One plan page
+- **[Google AI Ultra 5x](https://blog.google/innovation-and-ai/technology/developers-tools/google-cloud-credits-gdp-ai-studio/)**: Monthly Cloud credit: $40; US price: $99.99 a month; Notes: Ultra is billed monthly only
+- **[Google AI Ultra 20x](https://blog.google/innovation-and-ai/technology/developers-tools/google-cloud-credits-gdp-ai-studio/)**: Monthly Cloud credit: $100; US price: $199.99 a month; Notes: Upgrading the plan raises the monthly grant
 
 The Developer Program itself costs nothing, and its standalone paid Premium and Enterprise subscriptions are closed. Google AI Pro, Ultra 5x and Ultra 20x are now the only way to get premium benefits. If you still hold a legacy standalone Premium subscription, Google says you must cancel it to use the credits that come with a Google One plan.
 
@@ -101,10 +101,10 @@ It's a Google Cloud promotional credit, not extra usage in the Gemini app.
 
 ## Related on this site
 
-- Google AI Studio: monthly Cloud credits for subscribers, $10 on Pro and $40/$100 on Ultra: Requirements, steps and risks.
-- Google AI student plan: 12 months free: Pro or Plus by country, verification and renewal.
-- Gemini API free tier: Gemini 4 Live and Hydrogen at $0: The free tier that needs no plan or card.
-- Google Cloud $300 for new customers / 90 days: The welcome credit, which can't pay for the Gemini API.
+- [Google AI Studio: monthly Cloud credits for subscribers, $10 on Pro and $40/$100 on Ultra](https://blog.google/innovation-and-ai/technology/developers-tools/google-cloud-credits-gdp-ai-studio/): Requirements, steps and risks.
+- [Google AI student plan: 12 months free](https://gemini.google/students/): Pro or Plus by country, verification and renewal.
+- [Gemini API free tier: Gemini 4 Live and Hydrogen at $0](https://ai.google.dev/gemini-api/docs/pricing): The free tier that needs no plan or card.
+- [Google Cloud $300 for new customers / 90 days](https://docs.cloud.google.com/free/docs/free-cloud-features): The welcome credit, which can't pay for the Gemini API.
 - [Free AI API credits in 2026](/articles/free-ai-api-credits/): Free model and search API credits with no subscription.
 
 ## Sources

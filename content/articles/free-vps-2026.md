@@ -103,10 +103,10 @@ The simplest fix is a small VPS at $3 to $5 a month: its own IPv4, no reclaiming
 
 ## Related entries
 
-- Oracle Cloud always free: 2 Arm cores and 200 GB: two 1 GB AMD machines plus Arm capacity equal to 2 cores and 12 GB, 200 GB of storage and 10 TB of traffic.
-- Google Cloud always free: one e2-micro and a 30 GB disk: the free machine and its three US regions.
-- AWS Free Tier: up to $200 for new accounts: credits, the 6-month limit and what happens afterwards.
-- Azure free account: $200 for 30 days and 12 months of free VMs: the credit, the B1s hours and the switch to pay-as-you-go.
+- [Oracle Cloud always free: 2 Arm cores and 200 GB](https://docs.oracle.com/en-us/iaas/Content/FreeTier/freetier_topic-Always_Free_Resources.htm): two 1 GB AMD machines plus Arm capacity equal to 2 cores and 12 GB, 200 GB of storage and 10 TB of traffic.
+- [Google Cloud always free: one e2-micro and a 30 GB disk](https://docs.cloud.google.com/free/docs/free-cloud-features): the free machine and its three US regions.
+- [AWS Free Tier: up to $200 for new accounts](https://aws.amazon.com/start-here/): credits, the 6-month limit and what happens afterwards.
+- [Azure free account: $200 for 30 days and 12 months of free VMs](https://azure.microsoft.com/en-us/pricing/purchase-options/azure-account): the credit, the B1s hours and the switch to pay-as-you-go.
 
 ## Sources
 

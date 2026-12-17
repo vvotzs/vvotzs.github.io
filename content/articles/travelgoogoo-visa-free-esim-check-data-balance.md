@@ -97,9 +97,9 @@ The 1–4GB is high-speed data. When it runs out you are not cut off: messaging 
 
 ## Related on this site
 
-- Travelgoogoo Visa free eSIM (APAC): the entry for this offer with its terms and risks.
-- Manulife travel insurance × Travelgoogoo: the same annual plan bundled with a Canadian policy.
-- GigSky × Visa: up to 100GB of global data: the other Visa card benefit, 25GB for 365 days on Visa Infinite, across 175+ destinations.
+- [Travelgoogoo Visa free eSIM (APAC)](https://travelgoogoo.com/en/visa): the entry for this offer with its terms and risks.
+- [Manulife travel insurance × Travelgoogoo](https://www.manulife.com/ca/en/about-us/news/manulife-canada-introduces-complimentary-esim): the same annual plan bundled with a Canadian policy.
+- [GigSky × Visa: up to 100GB of global data](https://www.gigsky.com/visa): the other Visa card benefit, 25GB for 365 days on Visa Infinite, across 175+ destinations.
 
 ## Further reading
 

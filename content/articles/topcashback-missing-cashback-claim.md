@@ -35,7 +35,7 @@ The claim form, the deadline and the processing time all differ; read the two li
 
 From each site's help pages and the US terms (7 Dec 2026); a retailer's own limits are in its offer terms.
 
-- **TopCashback UK**: Claim after: 7 days; Claim window: Usually about 100 days; ticket if the form won't take the date; Processing and notes: Sent in batches every few weeks, usually 1 to 3 months; Compare car/home insurance tracks in 8 weeks, pet in 12
+- **[TopCashback UK](https://www.topcashback.co.uk/referrals/terms)**: Claim after: 7 days; Claim window: Usually about 100 days; ticket if the form won't take the date; Processing and notes: Sent in batches every few weeks, usually 1 to 3 months; Compare car/home insurance tracks in 8 weeks, pet in 12
 - **TopCashback US**: Claim after: 7 days; Claim window: Over 100 days may not be reviewed; ask about exceptions; Processing and notes: Usually 2 to 3 months; TopCashback may close a manual claim the retailer still hasn't paid after six months
 
 ## Step 2: the UK site — submitting, limits and processing
@@ -129,7 +129,7 @@ Our three TopCashback walkthroughs all depend on tracking; if an order goes miss
 - [Asda Mobile £5/3GB: £14 back, about £9 net](/articles/topcashback-asda-mobile-uk-esim/): Through Confused.com Sim Only →
 - [Lebara at £1.48: £26 back on two orders](/articles/topcashback-lebara-uk-esim/): One order on each route →
 - [Lyca 18GB at $7.50: claim $32 back](/articles/topcashback-lyca-mobile-us/): Sign up, pick the plan, stop renewal, wait →
-- TopCashback UK £10 new-member bonus: Conditions and dates (ended offer).
+- [TopCashback UK £10 new-member bonus](https://www.topcashback.co.uk/referrals/terms): Conditions and dates (ended offer).
 
 ## Sources
 

@@ -169,5 +169,5 @@ These are not something Plus can switch on. BYOC is generally available on AWS a
 
 - [2026 free AI API credits: nine providers with no card or an ID check](/articles/free-ai-api-credits/)
 - [Claude Code usage limits: the 5-hour and weekly windows](/articles/claude-code-usage-limits/)
-- LangSmith Managed Agents: one free Plus seat for the first month
+- [LangSmith Managed Agents: one free Plus seat for the first month](https://www.langchain.com/pricing)
 

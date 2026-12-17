@@ -178,7 +178,7 @@ Once the setup passes, the next questions are usually whether the phone can hold
 - [Free test eSIM QR codes](/articles/free-test-esim-qr-codes/): two public codes for checking that the phone installs profiles →
 - [Free eSIM trials in 2026](/articles/free-esim-trials/): offers that include data, and what each one asks for →
 - [Why apps still detect your real region on a travel eSIM](/articles/why-apps-detect-real-region-on-roaming-esim/): what else the phone reports besides its data IP →
-- Free 1 GB Ubigi world eSIM (TAROM passengers): the card we ran the install check with; conditions on the entry page →
+- [Free 1 GB Ubigi world eSIM (TAROM passengers)](https://cellulardata.ubigi.com/tarom/?sharedid=tarom-001): the card we ran the install check with; conditions on the entry page →
 
 ## Sources
 

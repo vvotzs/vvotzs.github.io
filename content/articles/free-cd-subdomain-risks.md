@@ -90,10 +90,10 @@ A free subdomain is only as alive as the domain above it, and that domain sits o
 
 If the point is a free name for a project you care about, use a suffix run by an operator that maintains it and is on the Public Suffix List, so Cloudflare accepts it as a domain and NS delegation works.
 
-- **wwxx.uk free subdomains**: .wwxx.uk or .kk5.uk, email signup with no card, three per account, NS delegation and DNSSEC, already on the PSL.
-- **FreeDNS permanent free domains**: 16 zones with free renewal; us.ci and de5.net are on the PSL, and the cc.cd, l.cd and bot.cd zones it resells carry exactly the .cd risk above.
-- **DigitalPlat FreeDomain**: .dpdns.org and .qzz.io at no registration fee, Cloudflare-ready.
-- **is-a.dev**: a .is-a.dev name through a GitHub pull request, reviewed by maintainers and usable behind Cloudflare.
+- **[wwxx.uk free subdomains](https://dns.wwxx.uk/)**: .wwxx.uk or .kk5.uk, email signup with no card, three per account, NS delegation and DNSSEC, already on the PSL.
+- **[FreeDNS permanent free domains](https://freedns.my/)**: 16 zones with free renewal; us.ci and de5.net are on the PSL, and the cc.cd, l.cd and bot.cd zones it resells carry exactly the .cd risk above.
+- **[DigitalPlat FreeDomain](https://domain.digitalplat.org/)**: .dpdns.org and .qzz.io at no registration fee, Cloudflare-ready.
+- **[is-a.dev](https://is-a.dev/)**: a .is-a.dev name through a GitHub pull request, reviewed by maintainers and usable behind Cloudflare.
 
 ## FAQ
 
@@ -124,7 +124,7 @@ If the point is a free name for a project you care about, use a suffix run by an
 
 ## Related on this site
 
-- wwxx.uk free subdomains: .wwxx.uk or .kk5.uk, Cloudflare-ready
-- FreeDNS permanent free domains: 16 zones with free renewal
-- DigitalPlat FreeDomain: .dpdns.org and .qzz.io, no registration fee
+- [wwxx.uk free subdomains: .wwxx.uk or .kk5.uk, Cloudflare-ready](https://dns.wwxx.uk/)
+- [FreeDNS permanent free domains: 16 zones with free renewal](https://freedns.my/)
+- [DigitalPlat FreeDomain: .dpdns.org and .qzz.io, no registration fee](https://domain.digitalplat.org/)
 
