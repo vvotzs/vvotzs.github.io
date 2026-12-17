@@ -8,8 +8,8 @@ category: esim
 tags:
 - eSIM
 cover:
-  image: '/images/covers/esim.jpg'
-  alt: 'A phone showing an Activate eSIM prompt resting on a packed suitcase'
+  image: '/images/covers/esim-phone-screen.jpg'
+  alt: 'A hand holding a phone with eSIM on the screen'
   hidden: false
 answer: 'Two public test eSIM QR codes settle the question: if one installs, the phone can download eSIMs fine and the problem is the code the seller gave you. If neither installs, rule out the network and storage first, then check for a carrier lock and eSIM support — a test code can also go offline, so a failure does not by itself prove the phone is at fault. Delete the test eSIM afterwards, because it takes up a slot; checked 7 December 2026.'
 read_note: BetterRoaming's support page, an archive of Maya's event page and Apple and Samsung help pages, read 7 Dec 2026; anything not stated there is marked unverified.

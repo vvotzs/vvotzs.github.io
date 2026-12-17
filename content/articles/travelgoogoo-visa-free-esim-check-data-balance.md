@@ -8,8 +8,8 @@ category: esim
 tags:
 - eSIM
 cover:
-  image: '/images/covers/esim.jpg'
-  alt: 'A phone showing an Activate eSIM prompt resting on a packed suitcase'
+  image: '/images/covers/passport-esim-phone.jpg'
+  alt: 'A passport and a phone showing an eSIM plan on top of a suitcase'
   hidden: false
 answer: 'There is no USSD code for a Travelgoogoo Visa eSIM balance: send Usage in the WhatsApp chat and it returns the used and remaining high-speed data plus the expiry date. If nothing comes back, the number given at checkout is usually not the one on WhatsApp; the allowance is 2GB global plus 2GB APAC on Infinite, 1GB plus 1GB on Signature and 1GB global on Platinum, all valid for 365 days. Checked 7 December 2026.'
 read_note: ''

@@ -8,8 +8,8 @@ category: software
 tags:
 - Software
 cover:
-  image: '/images/covers/software.jpg'
-  alt: 'A desktop setup with a large monitor, keyboard and game controller'
+  image: '/images/covers/game-controller-closeup.jpg'
+  alt: 'A white game controller next to a keyboard'
   hidden: false
 answer: An eight-character code on a TV or console screen is a device sign-in code and goes to epicgames.com/activate, which forwards you to /id/activate; a game key or DLC code is redeemed at store.epicgames.com/redeem or epicgames.com/account/code-redemption. A Fortnite gift card belongs at epicgames.com/redeem and a V-Bucks card at fortnite.com/vbuckscard — two separate systems, and neither one is a game code. Checked 13 December 2026.
 read_note: Fourteen Epic help pages (redeem a product code, why a code cannot be redeemed, 19005/19006/19007/19009/19010/19042/4036/4046, PI-UBI-01:102007 and 102008, 'accounts in a specific country'), the account-country page, the regions page, the weekly free game page, the unofficial V-Bucks sellers page, the damaged third-party code page, the Fortnite cross-device progress page, the V-Bucks card help article, fortnite.com/vbuckscard, epicgames.com/redeem (the gift card page, including its collapsed FAQ on regions, currency and Switch), the Fortnite gift card article, plus store.epicgames.com/redeem, epicgames.com/id/activate and fortnite.com/redeem themselves (field layout, title and redirect target), all read on 13 December 2026; steps and error meanings follow Epic's pages, and the page elements were checked live that day.

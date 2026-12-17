@@ -8,8 +8,8 @@ category: ai
 tags:
 - AI tools
 cover:
-  image: '/images/covers/cloud-ai.jpg'
-  alt: 'A laptop showing lines of code on a wooden desk'
+  image: '/images/covers/network-switch-cables.jpg'
+  alt: 'Patch cables plugged into a network switch'
   hidden: false
 answer: 'Two routes decide everything: Google for Startups Start ($2,000), AWS Activate Founders (up to $5,000) and Microsoft for Startups ($5,000 after verification) take companies with no funding, while API credits from OpenAI, Anthropic, Google''s Scale tiers and AWS Activate Portfolio need a partner VC or accelerator. Credits often cannot reach the model you want — Google''s exclude third-party models, Anthropic''s do not work on AWS, Google Cloud or Azure — and Anthropic''s direct cohort is full. Checked 5 December 2026.'
 read_note: Each provider's official startup program pages, read 5 Dec 2026; anything not stated is marked unverified.

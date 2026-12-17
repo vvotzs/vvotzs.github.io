@@ -8,8 +8,8 @@ category: ai
 tags:
 - AI tools
 cover:
-  image: '/images/covers/cloud-ai.jpg'
-  alt: 'A laptop showing lines of code on a wooden desk'
+  image: '/images/covers/server-racks-blue.jpg'
+  alt: 'Blue-lit server racks with green status lights'
   hidden: false
 answer: Managed Agents is in beta and open only on LangSmith Plus and every Enterprise plan — the free Developer plan has no Agent Server. Model calls are yours to pay by default (bring your own key), platform usage is metered in LSU at $1 per LSU, and the free-seat offer for December 2026 upgrades is worded differently in the changelog, the pricing page and the launch post, so trust your own invoice. Checked 10 December 2026.
 read_note: LangChain's launch post, the Managed Agents product page and FAQ, the pricing page (Plus card banner), the promo wording in the LangSmith Cloud changelog, and the docs for the CLI, deploy, channels, per-user heartbeat, BYOC and self-hosting, all read on 10 December 2026; anything not walked through end to end is marked unverified.

@@ -8,8 +8,8 @@ category: ai
 tags:
 - AI tools
 cover:
-  image: '/images/covers/cloud-ai.jpg'
-  alt: 'A laptop showing lines of code on a wooden desk'
+  image: '/images/covers/code-html-screen.jpg'
+  alt: 'Close-up of HTML markup on a dark screen'
   hidden: false
 answer: 'A @muse.ai address is for sending your Muse instructions and letting it write mail for you, not an everyday inbox for verification codes, and any Muse market, paid or free tier, could claim one from 20 November 2026. You get one address per account with a fixed prefix, and the handle is first-come. Never link a work, school or shared inbox: anyone who can open it can instruct your Muse.'
 read_note: Four Meta help-centre pages (About Muse email addresses, external email safety, the recipient notice and Muse help topics), @muse's 10 and 20 November 2026 posts, and Meta's Japan (23 Oct), Korea (10 Dec) and EU (7 Dec) releases, all checked on 10 December 2026; first-day availability in Hong Kong, Taiwan, Korea and New Zealand rests on third-party tests only, and Meta publishes no supported-markets list.

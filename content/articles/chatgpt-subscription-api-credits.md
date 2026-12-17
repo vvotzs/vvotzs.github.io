@@ -8,8 +8,8 @@ category: ai
 tags:
 - AI tools
 cover:
-  image: '/images/covers/cloud-ai.jpg'
-  alt: 'A laptop showing lines of code on a wooden desk'
+  image: '/images/covers/monitor-code-lines.jpg'
+  alt: 'Colourful lines of code on a computer monitor'
   hidden: false
 answer: ChatGPT Pro 100, Pro 200 and Pro 500 pay $100, $200 and $500 of API credit into a linked API organization every month, and a Business workspace pools $20 per Standard seat and $100 per Premium seat up to $500. Plus, Free, Enterprise, Edu and legacy Codex seats get nothing, the paid subscription must have been active for seven days before the credit appears, and unused credit expires at the end of each cycle instead of rolling over. Checked 6 December 2026.
 read_note: OpenAI's official help page “API credits benefit for eligible ChatGPT subscriptions” (read 6 December 2026) and the API docs; the page governs amounts, eligibility and expiry, while the site entry is a summary.

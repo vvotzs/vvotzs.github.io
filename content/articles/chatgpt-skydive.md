@@ -8,8 +8,8 @@ category: ai
 tags:
 - AI tools
 cover:
-  image: '/images/covers/cloud-ai.jpg'
-  alt: 'A laptop showing lines of code on a wooden desk'
+  image: '/images/covers/laptop-code-typing.jpg'
+  alt: 'Hands typing code on a laptop at a desk'
   hidden: false
 answer: 'Skydive is included only in ChatGPT Pro 100, Pro 200, Pro 500 and a Business Premium seat, and only in the Mac app: Plus and a Business Standard seat are left out, Windows is still "soon", and Pro in the EEA, the UK and Switzerland does not have it yet. It draws on the same allowance as ChatGPT and Codex — 5 hours a week on Pro 100, 10 on Pro 200, 25 on Pro 500, 5 on Business Premium — and Pro 100 is $100 a month, a Business Premium seat $100 a month billed annually. Facts from OpenAI''s own pages read on 15 December 2026.'
 read_note: 'OpenAI''s announcement at openai.com/index/meet-skydive/ (published 14 December 2026, read 15 December 2026: the form of the tool, 17x/26x response times, weekly hours for Pro 100/200/500 and Business Premium, Fastest on Pro 500 only, no retention of screen or microphone data), the Help Center article Using Skydive on your Mac (20001745, read 15 December 2026: Mac only, not in Plus or a Business Standard seat, no Pro in the EEA, UK or Switzerland, permissions and shortcuts, the allowance shared with ChatGPT and Codex, the 50% pause, credits once the allowance runs out), the Help Center article About ChatGPT Pro tiers (Pro 100 $100, Pro 200 $200, Pro 500 $500) and the ChatGPT Business pricing page (Premium seat $100 a month billed annually, $125 monthly; Standard $20 and $25; Premium only: Skydive), all read on 15 December 2026; the steps follow OpenAI''s pages.'

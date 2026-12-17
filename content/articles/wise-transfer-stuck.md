@@ -8,8 +8,8 @@ category: bank
 tags:
 - Banking
 cover:
-  image: '/images/covers/banking.jpg'
-  alt: 'A person holding a bank card in one hand and a phone in the other at a desk'
+  image: '/images/covers/digital-wallet-app.jpg'
+  alt: 'A phone showing a digital wallet sign-up screen'
   hidden: false
 answer: 'A delayed transfer is stuck at one of three stages, and each one belongs to a different bank. On Your money''s being processed Wise has not received your money: after 2 working days ask your bank whether it was sent with the reference. On Money received the money is with Wise: extra checks usually take 2–10 working days, and verification asked mid-transfer 5–14. Once it says Transfer Sent or Complete, Wise has paid the recipient''s bank, which may take up to 1 more working day. Checked 16 December 2026.'
 read_note: 'Wise Help Centre pages on transfer status, delays, additional checks, verification, large transfers, completed transfers, cancelling, bank transfer problems, receiving money and receipts, read 16 December 2026; every time frame below is quoted from them, and nothing is estimated beyond what they state.'

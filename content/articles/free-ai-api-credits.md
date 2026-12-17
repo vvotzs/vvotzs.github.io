@@ -8,8 +8,8 @@ category: ai
 tags:
 - AI tools
 cover:
-  image: '/images/covers/cloud-ai.jpg'
-  alt: 'A laptop showing lines of code on a wooden desk'
+  image: '/images/covers/monitor-code-lines.jpg'
+  alt: 'Colourful lines of code on a computer monitor'
   hidden: false
 answer: 'Nine model and search APIs have free tiers, and the strings matter as much as the dollars: Nebius, E2B, Gladia, OpenRouter and Exa need only an email or a GitHub login, so with no card there is nothing to charge. Nebius runs 90 days, Gladia a year, E2B is one-off, Isaacus 2 months and iFlytek 31 days, while Exa resets monthly and OpenRouter daily; Isaacus wants a payment method first and iFlytek a mainland number with real-name checks. Checked 2 December 2026.'
 read_note: Official pages and our own checks; where a brand has several tiers, only the most useful one is listed.

@@ -8,8 +8,8 @@ category: esim
 tags:
 - eSIM
 cover:
-  image: '/images/covers/esim.jpg'
-  alt: 'A phone showing an Activate eSIM prompt resting on a packed suitcase'
+  image: '/images/covers/phone-sim-cards.jpg'
+  alt: 'A phone with cut-down SIM cards and a memory card beside it'
   hidden: false
 answer: 'Six checks work before you fly: the home line can roam, the phone is unlocked (iPhone shows No SIM restrictions under Carrier Lock), the travel eSIM installs over Wi-Fi as a second line, and the travel eSIM is the only line allowed mobile data and the only one with Data Roaming on. Mobile data, hotspot, Wi-Fi Calling over the eSIM and bank codes can only be tested on landing, and a plan that covers your home country starts its clock the moment you switch it on. Checked 13 December 2026.'
 read_note: Apple support 109317 (Dual SIM with an eSIM) and 123879 (eSIM in China mainland), AT&T's Wi-Fi Calling page and International Day Pass terms, Verizon's TravelPass and Wi-Fi Calling FAQs, the Saily, Airalo and Ubigi help centres, and the China Mobile, China Unicom and China Telecom roaming pages, read 13 Dec 2026; where official pages disagree (Cellular Data Switching) the text says so.

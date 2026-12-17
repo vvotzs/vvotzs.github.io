@@ -8,8 +8,8 @@ category: bank
 tags:
 - Banking
 cover:
-  image: '/images/covers/banking.jpg'
-  alt: 'A person holding a bank card in one hand and a phone in the other at a desk'
+  image: '/images/covers/card-phone-laptop.jpg'
+  alt: 'Hands holding a bank card and a phone beside a laptop'
   hidden: false
 answer: 'Four things block a Lloyds login and each has its own route: the app calling your device unsafe (only that phone is blocked, so turn off OEM unlocking and developer options), too many wrong details (it has to be reset, waiting will not unlock it), an AML review with no timeframe, and a failed Halifax move. For a review, gather documents and call 0345 300 0000 between 8am and 6pm; for the Halifax move, log in to Halifax online banking or register for Lloyds. Checked 9 December 2026.'
 read_note: Lloyds' Call us, Device security, CRS FAQ, Proof of identity, Service status and Halifax brand-change pages, published FOS decisions, POCA 2002 and SI 2025/688, all read on 9 December 2026; anything the bank does not state is marked unverified.

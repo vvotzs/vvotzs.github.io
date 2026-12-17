@@ -8,8 +8,8 @@ category: esim
 tags:
 - eSIM
 cover:
-  image: '/images/covers/esim.jpg'
-  alt: 'A phone showing an Activate eSIM prompt resting on a packed suitcase'
+  image: '/images/covers/airport-departures.jpg'
+  alt: 'Travellers walking past airport departure boards'
   hidden: false
 answer: PDP authentication failure means the phone is on the network but the carrier refused the data session, so neither the QR code nor the installation is usually the problem. Check that mobile data is pointed at the travel eSIM, that data roaming is on for that line and that the APN matches the seller's exactly, then whether the plan is active, out of data or expired; if it still fails, restart, reset network settings and contact the seller. Checked 7 December 2026.
 read_note: 3GPP TS 24.008, the Android developer docs and Apple, Google and Samsung help pages, read 7 Dec 2026; anything not stated there is marked unverified.

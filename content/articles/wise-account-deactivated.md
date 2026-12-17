@@ -8,8 +8,8 @@ category: bank
 tags:
 - Banking
 cover:
-  image: '/images/covers/banking.jpg'
-  alt: 'A person holding a bank card in one hand and a phone in the other at a desk'
+  image: '/images/covers/digital-wallet-app.jpg'
+  alt: 'A phone showing a digital wallet sign-up screen'
   hidden: false
 answer: 'A held transfer and a deactivated account are different problems: extra checks on a transfer usually take 2–10 working days and Wise emails you if it needs documents, while a deactivated account offers Appeal our decision or Request a refund on the same page. A closure notice or an already closed account means moving your money out yourself or waiting for it to be returned automatically. If you are still unhappy, Wise''s complaint form aims to give a final response within 15 calendar days. Checked 7 December 2026.'
 read_note: Wise's official help centre and complaints page, read 7 Dec 2026; the terms for your region apply, and anything not stated is marked unverified.

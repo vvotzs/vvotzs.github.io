@@ -8,8 +8,8 @@ category: ai
 tags:
 - AI tools
 cover:
-  image: '/images/covers/cloud-ai.jpg'
-  alt: 'A laptop showing lines of code on a wooden desk'
+  image: '/images/covers/python-book.jpg'
+  alt: 'A person holding a Python programming book'
   hidden: false
 answer: Sign up through an OG Fo member's invite and OG Fo is free, with unlimited tasks and call time, group chats and Fo inside Claude, ChatGPT and Claude Code; a plain sign-up gets Fo Mini with 1,000 tasks a day and no Claude connector. The link has to come from someone on OG Fo or higher, because an invite from a Fo Mini user gives Fo Mini. Checked 5 December 2026.
 read_note: Wajo's pricing section and Help "Plans and invites", read 5 Dec 2026.

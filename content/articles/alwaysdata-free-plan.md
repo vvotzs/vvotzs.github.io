@@ -8,8 +8,8 @@ category: cloud
 tags:
 - Cloud
 cover:
-  image: '/images/covers/cloud-ai.jpg'
-  alt: 'A laptop showing lines of code on a wooden desk'
+  image: '/images/covers/office-server-racks.jpg'
+  alt: 'A keyboard and monitor in front of server racks'
   hidden: false
 answer: alwaysdata's Free plan is €0 a month for 1 GB of SSD, 256 MB of RAM, a quarter CPU and mail on your own domain, with no root access and no commercial use. It is one free account per person, no always-on background services, and a profile left unused is suspended and then deleted 30 days later. Quotas as published on alwaysdata's own pricing page, checked 5 December 2026.
 read_note: alwaysdata's pricing page, help center and legal notice, read 5 Dec 2026; anything not stated is marked unverified.

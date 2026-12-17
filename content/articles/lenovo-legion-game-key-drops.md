@@ -8,8 +8,8 @@ category: software
 tags:
 - Software
 cover:
-  image: '/images/covers/software.jpg'
-  alt: 'A desktop setup with a large monitor, keyboard and game controller'
+  image: '/images/covers/game-controller-closeup.jpg'
+  alt: 'A white game controller next to a keyboard'
   hidden: false
 answer: 'Each Lenovo Legion drop starts at 12pm ET (17:00 UTC) and gives a Gamesplanet voucher that becomes a Steam key once you sign in to Gamesplanet with your Lenovo ID, and three of the four December titles list at about $32 together on Steam. You need a Legion Gaming Community account and an email-verified Twitch account ready before the drop, and keys are limited — the 2 December Fallout: New Vegas drop ran dry the same day. Checked 9 December 2026.'
 read_note: Lenovo Legion's official hub and all four drop pages, read on 9 December 2026. Start times are converted from the official 12pm ET, with the page's 5:00 PM date field read as 17:00 UTC, the same moment; list prices come from the Steam store price API (US) the same day.

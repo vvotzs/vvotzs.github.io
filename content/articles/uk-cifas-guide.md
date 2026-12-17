@@ -8,8 +8,8 @@ category: bank
 tags:
 - Banking
 cover:
-  image: '/images/covers/banking.jpg'
-  alt: 'A person holding a bank card in one hand and a phone in the other at a desk'
+  image: '/images/covers/card-phone-closeup.jpg'
+  alt: 'A woman holding a phone and a bank card'
   hidden: false
 answer: 'After a refusal or a closure, request CIFAS''s free DSAR rather than guessing: the legal deadline is one calendar month (CIFAS aims for 10 working days) and the report names the organisation that filed the marker plus a Case ID. Adverse markers last up to six years, victim markers 13 months and Protective Registration 24 months. To remove one, complain to the filing organisation (8 weeks), ask CIFAS for an independent review, then the Ombudsman within 6 months; checked 9 December 2026.'
 read_note: Built from CIFAS's own DSAR, complaints, Protective Registration, NFD, member list and fair processing pages, public Financial Ombudsman decisions and Lloyds' identity documents page, read 9 December 2026; the six years run from the date recorded, and CIFAS publishes no per-type table.

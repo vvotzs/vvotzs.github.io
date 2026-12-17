@@ -8,8 +8,8 @@ category: software
 tags:
 - Software
 cover:
-  image: '/images/covers/software.jpg'
-  alt: 'A desktop setup with a large monitor, keyboard and game controller'
+  image: '/images/covers/workspace-code-desk.jpg'
+  alt: 'A laptop showing code on a desk in a quiet office'
   hidden: false
 answer: WinXDVD's 2026 Christmas calendar gives away 22 Windows apps in two rounds — 1–14 December and 15–28 December — and ends 28 December 2026 at 11:59 p.m. PST. Round 1 carries WinX MediaTrans, Round 2 WinX DVD Copy Pro, plus ten partner apps per round, with no Mac versions listed. Most copies get no free upgrades or reinstalls, Glary, Driver Booster and a few others last only 6 to 12 months, and daily copies are capped. Checked 5 December 2026.
 read_note: WinXDVD's official Christmas page, read 5 Dec 2026; anything not stated is marked unverified.
