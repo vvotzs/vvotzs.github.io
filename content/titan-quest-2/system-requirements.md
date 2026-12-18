@@ -16,8 +16,8 @@ answer: "The minimum PC requirements listed on Steam for Titan Quest II are Wind
 sources:
   - title: "Steam — Titan Quest II system requirements (read December 18, 2026)"
     url: "https://store.steampowered.com/app/1154030/Titan_Quest_II/"
-  - title: "Steam Web API — appdetails for app 1154030"
-    url: "https://store.steampowered.com/api/appdetails?appids=1154030"
+  - title: "Steam store — app page (read December 18, 2026)"
+    url: "https://store.steampowered.com/app/1154030/"
   - title: "PlayStation — Titan Quest II"
     url: "https://www.playstation.com/en-us/games/titan-quest-2/"
 ---
@@ -38,6 +38,8 @@ Titan Quest II's PC system requirements are published on its Steam store page. T
 </tbody>
 </table>
 </div>
+
+{{< gpu-check >}}
 
 ## Minimum requirements
 

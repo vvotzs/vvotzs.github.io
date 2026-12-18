@@ -14,10 +14,8 @@ related:
   - platforms-crossplay
 answer: "For the global PC release, Steam currently lists only Windows 10/11 64-bit (or later) and marks processor and graphics as 'TBD'. NetEase's Chinese TapTap store listing gives a minimum of Windows 10 64-bit, Core i5-9400F or Ryzen 7 3700X, 16 GB RAM, GTX 1060 6GB, 40 GB storage and DirectX 11; recommended is Core i7-12700K or Ryzen 9 9900X, 32 GB RAM, RTX 3080 and 100 GB. NetEase has not said whether the global launch uses those same figures."
 sources:
-  - title: "Steam — ANANTA system requirements (read December 18, 2026)"
+  - title: "Steam store — ANANTA system requirements (read December 18, 2026)"
     url: "https://store.steampowered.com/app/4814120/ANANTA/"
-  - title: "Steam Web API — appdetails for app 4814120"
-    url: "https://store.steampowered.com/api/appdetails?appids=4814120"
   - title: "Games Press — ANANTA launches January 15, 2027 on PC, PS5 and mobile (August 26, 2026)"
     url: "https://www.gamespress.com/ANANTA-the-Highly-Anticipated-Urban-Open-World-RPG-Announces-January-1"
 ---
@@ -37,6 +35,8 @@ Ananta's official global PC system requirements are **not complete yet**. The St
 </tbody>
 </table>
 </div>
+
+{{< gpu-check >}}
 
 ## What the global Steam page says (official)
 

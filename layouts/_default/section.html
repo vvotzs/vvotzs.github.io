@@ -35,6 +35,14 @@
       {{- .Page.Scratch.Set "adDefined" true -}}
       {{- partial "ad-slot.html" . -}}
 
+      {{- /* Game hub body — What is / Official trailer / Key dates (all 10 game hubs).
+             Keeps the info tiles → first ad → body → guide list → FAQ order. */ -}}
+      {{- if .Content -}}
+      <div class="prose pilot-hub-body">
+        {{ .Content }}
+      </div>
+      {{- end -}}
+
       {{- $groups := slice -}}
       {{- range $pages }}{{ with .Params.group }}{{ if not (in $groups .) }}{{ $groups = $groups | append . }}{{ end }}{{ end }}{{ end -}}
 

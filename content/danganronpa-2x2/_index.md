@@ -33,6 +33,25 @@ faq:
     a: "No live player count yet — the game has not launched, and Steam does not publish live player counts for unreleased games."
 ---
 
-**Danganronpa 2x2** is a high-speed deductive action game from Spike Chunsoft and developer Gemdrops. It pairs a remastered **Original Mode** of Danganronpa 2: Goodbye Despair with **Slayhem Mode**, a new scenario with different victims, culprits and tricks.
+## What is Danganronpa 2x2?
 
-It launches on **January 14, 2027** on PC (Steam, Epic Games Store), PlayStation 5, Xbox Series X|S, Nintendo Switch and Nintendo Switch 2. The Standard Edition is $59.99 and the Digital Deluxe Edition $79.99; pre-purchases include the Jabberwock Souvenir Set until January 14 at 3:00 UTC. Steam lists a January 13, 2027 release date (date only) — the release date guide explains the store difference.
+Danganronpa 2x2 is a high-speed deductive action game from Spike Chunsoft and developer Gemdrops. It includes two versions of Danganronpa 2: Goodbye Despair: an **Original Mode** that retells the 2012 story with revamped visuals and updated presentation for modern systems, and **Slayhem Mode**, a brand-new scenario set in the same place with the same cast but different victims, culprits and tricks. Both are available from the start of the game. In a Class Trial you reveal the truth by shooting down contradictions and uncovering the culprit of a murder. The <a href="https://www.danganronpa.com/pages/2x2/en/" target="_blank" rel="noopener">official site</a> says Slayhem Mode has as much content as the original story. It launches January 14, 2027 on PC (Steam, Epic Games Store), PlayStation 5, Xbox Series X|S, Nintendo Switch and Nintendo Switch 2. The Standard Edition is $59.99 and the Digital Deluxe Edition $79.99. If you liked Phoenix Wright: Ace Attorney or Danganronpa V3: Killing Harmony, this is similar because it is a story-driven adventure built around class trials, evidence and shooting down contradictions.
+
+## Official trailer
+
+<div class="yt-facade" data-yt-id="kaYwJ6wq5cs" data-yt-title="Danganronpa 2x2 - Introduction Trailer">
+  <a class="yt-facade-link" href="https://www.youtube.com/watch?v=kaYwJ6wq5cs" target="_blank" rel="noopener" aria-label="Play Danganronpa 2x2 - Introduction Trailer on YouTube">
+    <img src="/images/games/danganronpa-2x2-trailer.webp" alt="Danganronpa 2x2 - Introduction Trailer — official Spike Chunsoft YouTube thumbnail" width="960" height="540" loading="lazy" decoding="async">
+    <span class="yt-play" aria-hidden="true">▶</span>
+  </a>
+</div>
+<p class="media-credit">Official trailer from the <a href="https://www.youtube.com/@SpikeChunsoft_eng" target="_blank" rel="noopener">Spike Chunsoft YouTube channel</a> (9 September 2026).</p>
+
+## Key dates
+
+<ol class="timeline">
+  <li><span class="timeline-date">12 September 2025</span><p><strong>Announced:</strong> Danganronpa 2x2 revealed with a teaser trailer for a 2026 release — <a href="https://www.spike-chunsoft.com/news/danganronpa2x2_announcement/" target="_blank" rel="noopener">Spike Chunsoft news</a>.</p></li>
+  <li><span class="timeline-date">9 September 2026</span><p><strong>Release date announced: 14 January 2027</strong>, with a new Introduction Trailer showing the Slayhem Mode scenario — <a href="https://www.spike-chunsoft.com/news/danganronpa-2x2-scheduled-for-release-in-north-america-and-europe/" target="_blank" rel="noopener">Spike Chunsoft news</a>.</p></li>
+  <li><span class="timeline-date">10 December 2026</span><p><strong>Digital pre-orders open</strong> for the Standard and Digital Deluxe editions on Nintendo eShop, PlayStation Store, Microsoft Store, Steam and Epic Games Store — <a href="https://www.spike-chunsoft.com/news/danganronpa-2x2-digital-deluxe-edition-now-available-for-pre-order/" target="_blank" rel="noopener">Spike Chunsoft news</a>. Pre-purchases include the Jabberwock Souvenir Set until 14 January 2027 at 03:00 UTC — <a href="https://store.steampowered.com/app/3751230/Danganronpa_2x2/" target="_blank" rel="noopener">Steam store</a>.</p></li>
+  <li><span class="timeline-date">14 January 2027 · 08:00 UTC</span><p><strong>Launch</strong> on PC, PS5, Xbox Series X|S, Switch and Switch 2. The US PlayStation Store lists 08:00 UTC and the US Microsoft Store lists 05:00 UTC; Steam lists January 13, 2027 (date only) — <a href="https://store.playstation.com/en-us/concept/10016381/" target="_blank" rel="noopener">PlayStation Store</a>.</p></li>
+</ol>

@@ -17,13 +17,13 @@ sources:
   - title: "Witchbrook — Release Date Announcement (October 28, 2026)"
     url: "https://www.witchbrook.com/release-date/"
   - title: "Steam — Witchbrook Release Date Announcement (October 28, 2026)"
-    url: "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1847920302231128"
+    url: "https://store.steampowered.com/news/app/1846700/view/716793726963293218"
   - title: "PlayStation Store — Witchbrook (1/28/2027 12:00 PM UTC)"
     url: "https://store.playstation.com/en-us/concept/10016633"
   - title: "Steam — Witchbrook store page (Planned Release Date: Jan 28, 2027)"
     url: "https://store.steampowered.com/app/1846700/Witchbrook/"
-  - title: "Steam Web API — appdetails for app 1846700"
-    url: "https://store.steampowered.com/api/appdetails?appids=1846700"
+  - title: "Steam store — app page (read December 18, 2026)"
+    url: "https://store.steampowered.com/app/1846700/"
 ---
 
 Witchbrook launches on **Thursday, January 28, 2027**. Chucklefish announced January 28, 2027 for PC and consoles and has not announced a launch hour. The US PlayStation Store shows 12:00 UTC in a listing flagged as date-only, so treat that hour as unconfirmed; Steam, Nintendo eShop and the official site list the date only.

@@ -16,10 +16,10 @@ answer: "The Steam listing for Tropico 7 sets out the minimum and recommended PC
 sources:
   - title: "Steam — Tropico 7 system requirements (read December 18, 2026)"
     url: "https://store.steampowered.com/app/1853440/Tropico_7/"
-  - title: "Steam Web API — appdetails for app 1853440"
-    url: "https://store.steampowered.com/api/appdetails?appids=1853440"
+  - title: "Steam store — app page (read December 18, 2026)"
+    url: "https://store.steampowered.com/app/1853440/"
   - title: "Steam — Tropico 7 - System Requirements (September 28, 2026)"
-    url: "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1844751498231590"
+    url: "https://store.steampowered.com/news/app/1853440/view/703280393464317896"
 ---
 
 Tropico 7's PC system requirements come from its official Steam store listing (read December 18, 2026). The table below shows the minimum and recommended tiers exactly as Steam lists them; anything the listing has not published is marked *Not yet announced*.
@@ -39,6 +39,8 @@ Tropico 7's PC system requirements come from its official Steam store listing (r
 </tbody>
 </table>
 </div>
+
+{{< gpu-check >}}
 
 {{< ad >}}
 

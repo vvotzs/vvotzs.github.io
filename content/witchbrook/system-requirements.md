@@ -16,8 +16,8 @@ answer: "The Steam listing for Witchbrook sets out the minimum and recommended P
 sources:
   - title: "Steam — Witchbrook system requirements (read December 18, 2026)"
     url: "https://store.steampowered.com/app/1846700/Witchbrook/"
-  - title: "Steam Web API — appdetails for app 1846700"
-    url: "https://store.steampowered.com/api/appdetails?appids=1846700"
+  - title: "Steam store — app page (read December 18, 2026)"
+    url: "https://store.steampowered.com/app/1846700/"
 ---
 
 Witchbrook's PC system requirements come from its official Steam store listing (read December 18, 2026). The table below shows the minimum and recommended tiers exactly as Steam lists them; anything the listing has not published is marked *Not yet announced*.

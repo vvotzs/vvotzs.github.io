@@ -15,8 +15,8 @@ answer: "The Steam listing for Warhammer 40,000: Dark Heresy sets out the minimu
 sources:
   - title: "Steam — Warhammer 40,000: Dark Heresy system requirements (read December 18, 2026)"
     url: "https://store.steampowered.com/app/3710600/Warhammer_40000_Dark_Heresy/"
-  - title: "Steam Web API — appdetails for app 3710600"
-    url: "https://store.steampowered.com/api/appdetails?appids=3710600"
+  - title: "Steam store — app page (read December 18, 2026)"
+    url: "https://store.steampowered.com/app/3710600/"
 ---
 
 Warhammer 40,000: Dark Heresy's PC system requirements come from its official Steam store listing (read December 18, 2026). The table below shows the minimum and recommended tiers exactly as Steam lists them; anything the listing has not published is marked *Not yet announced*.
@@ -34,6 +34,8 @@ Warhammer 40,000: Dark Heresy's PC system requirements come from its official St
 </tbody>
 </table>
 </div>
+
+{{< gpu-check >}}
 
 {{< ad >}}
 

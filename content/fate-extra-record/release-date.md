@@ -21,8 +21,8 @@ sources:
     url: "https://store.playstation.com/en-us/concept/10019493"
   - title: "Steam — Fate/EXTRA Record store page (Coming Jan 28, 2027)"
     url: "https://store.steampowered.com/app/2155070/FateEXTRA_Record/"
-  - title: "Steam Web API — appdetails for app 2155070 (read December 18, 2026)"
-    url: "https://store.steampowered.com/api/appdetails?appids=2155070"
+  - title: "Steam store — app page (read December 18, 2026)"
+    url: "https://store.steampowered.com/app/2155070/"
 ---
 
 Fate/EXTRA Record launches on **Thursday, January 28, 2027**. Aniplex and TYPE-MOON announced January 28, 2027 worldwide. Store listings differ by region: the US PlayStation Store shows 05:00 UTC on January 28 and the UK PlayStation Store shows 00:00 UTC on January 28; Steam and Nintendo eShop list the date only.

@@ -15,11 +15,11 @@ related:
 answer: "Armatus costs $29.99 digitally on every platform (PS5, Xbox Series X|S, Switch 2, Steam, Epic Games Store and the Microsoft Store). Physical PS5, Xbox Series X|S and Switch 2 editions launch on January 7, 2027 as well; their price has not been announced, and no Deluxe or Collector's Edition has been announced."
 sources:
   - title: "Steam — Armatus Pricing & Physical Edition Announcement (October 1, 2026)"
-    url: "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1845383656383826"
+    url: "https://store.steampowered.com/news/app/3660710/view/671755196072723817"
   - title: "Steam — Armatus store page"
     url: "https://store.steampowered.com/app/3660710/Armatus/"
-  - title: "Steam Web API — appdetails for app 3660710"
-    url: "https://store.steampowered.com/api/appdetails?appids=3660710"
+  - title: "Steam store — app page (read December 18, 2026)"
+    url: "https://store.steampowered.com/app/3660710/"
 ---
 
 Armatus is sold in the editions listed below. Prices are the official US prices as published on Steam, the PlayStation Store, Xbox or the publisher's own site (read December 18, 2026).
@@ -39,7 +39,7 @@ Armatus is sold in the editions listed below. Prices are the official US prices 
 
 ## What to know about the editions
 
-- **One digital price everywhere.** Fictions' October 1, 2026 pricing announcement lists $29.99 USD across all digital platforms and says regional pricing was not finalised in every country yet.
+- **One digital price everywhere.** Fictions' October 1, 2026 <a href="https://store.steampowered.com/news/app/3660710/view/671755196072723817" target="_blank" rel="noopener">pricing announcement</a> lists $29.99 USD across all digital platforms.
 - **Physical on day one.** PS5, Xbox Series X|S and Switch 2 physical editions launch simultaneously with the digital versions on January 7, 2027. The Switch 2 release is on a game cartridge, not a key card.
 - **No editions beyond Standard have been announced.** No Deluxe, Ultimate or Collector's Edition has been revealed as of December 18, 2026.
 

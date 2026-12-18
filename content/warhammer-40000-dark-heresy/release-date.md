@@ -17,8 +17,8 @@ sources:
     url: "https://darkheresy.owlcat.games/news/en/29"
   - title: "Steam — Warhammer 40,000: Dark Heresy store page (Planned Release Date: Jan 28, 2027)"
     url: "https://store.steampowered.com/app/3710600/Warhammer_40000_Dark_Heresy/"
-  - title: "Steam Web API — appdetails for app 3710600 (read December 18, 2026)"
-    url: "https://store.steampowered.com/api/appdetails?appids=3710600"
+  - title: "Steam store — app page (read December 18, 2026)"
+    url: "https://store.steampowered.com/app/3710600/"
   - title: "Games Press — Owlcat Games: Dark Heresy launches on PC, PS5 and Xbox Series X|S January 28, 2027 (December 16, 2026)"
     url: "https://www.gamespress.com/en-US/Are-You-Bold-Enough-to-Look-Behind-His-Mask-Warhammer-40000-Dark-Heres"
 ---

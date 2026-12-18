@@ -16,8 +16,8 @@ answer: "The minimum PC setup listed on Steam is Windows 11 (64-bit), an Intel C
 sources:
   - title: "Steam — STRANGER THAN HEAVEN system requirements (updated December 2026)"
     url: "https://store.steampowered.com/app/4260840/STRANGER_THAN_HEAVEN/"
-  - title: "Steam Web API — appdetails for app 4260840 (read December 18, 2026)"
-    url: "https://store.steampowered.com/api/appdetails?appids=4260840"
+  - title: "Steam store — app page (read December 18, 2026)"
+    url: "https://store.steampowered.com/app/4260840/"
 ---
 SEGA published the PC system requirements for Stranger Than Heaven on the game's Steam store page in December 2026. There are two tiers, and both target 1080p — no 1440p or 4K tier has been listed.
 
@@ -35,6 +35,8 @@ SEGA published the PC system requirements for Stranger Than Heaven on the game's
 </tbody>
 </table>
 </div>
+
+{{< gpu-check >}}
 
 ## Minimum requirements (1080p Low, 40 FPS with upscaler)
 

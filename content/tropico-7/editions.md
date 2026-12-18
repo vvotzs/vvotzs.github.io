@@ -15,7 +15,7 @@ related:
 answer: "Tropico 7 comes in a Standard Edition at $54.99 / €54.99 / £49.99 and a Deluxe Edition at $69.99 / €69.99 / £59.99, with a 10% pre-order discount (PS Plus members only on PlayStation). The Deluxe Edition adds 48 hours of advance access from January 26, 2027, the Bunker palace façade, Revolutionary outfit, 7 presidential deco items, a digital compendium and the soundtrack. Every pre-order includes the Supervillain Outfit."
 sources:
   - title: "Steam — Tropico 7 Pre-Orders & Demo Open Today (October 20, 2026)"
-    url: "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1846651706694305"
+    url: "https://store.steampowered.com/news/app/1853440/view/714541292743295855"
   - title: "Steam — Tropico 7 store page (Standard and Deluxe pre-purchase prices, Advance Access Jan 26)"
     url: "https://store.steampowered.com/app/1853440/Tropico_7/"
   - title: "Kalypso Media — Tropico 7 FAQ (physical Deluxe Edition, platforms)"

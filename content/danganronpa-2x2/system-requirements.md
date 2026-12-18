@@ -15,8 +15,8 @@ answer: "The Steam listing for Danganronpa 2x2 sets out the minimum and recommen
 sources:
   - title: "Steam — Danganronpa 2x2 system requirements (read December 18, 2026)"
     url: "https://store.steampowered.com/app/3751230/Danganronpa_2x2/"
-  - title: "Steam Web API — appdetails for app 3751230"
-    url: "https://store.steampowered.com/api/appdetails?appids=3751230"
+  - title: "Steam store — app page (read December 18, 2026)"
+    url: "https://store.steampowered.com/app/3751230/"
 ---
 
 Danganronpa 2x2's PC system requirements come from its official Steam store listing (read December 18, 2026). The table below shows the minimum and recommended tiers exactly as Steam lists them; anything the listing has not published is marked *Not yet announced*.
@@ -35,6 +35,8 @@ Danganronpa 2x2's PC system requirements come from its official Steam store list
 </tbody>
 </table>
 </div>
+
+{{< gpu-check >}}
 
 {{< ad >}}
 

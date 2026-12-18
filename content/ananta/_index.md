@@ -41,6 +41,30 @@ faq:
     a: "No official Ananta redeem codes have been published on @Ananta_EN, Discord or anantagame.com as of December 18, 2026; pre-registration milestone rewards are not codes."
 ---
 
-**Ananta** is a free-to-play urban open-world RPG from Naked Rain Studio, published by NetEase Games. It launches worldwide on **January 15, 2027 at 02:00 UTC** on PC (Steam and NetEase's official client), PlayStation 5, iOS and Android.
+## What is Ananta?
 
-The game is free to play — the only paid pre-order offer announced is an optional $9.99 PS5 Pre-Order Supply Pack. Pre-registration is open on the official site with milestone rewards. NetEase has not yet published final global PC processor and graphics requirements, which still show as "TBD" on Steam.
+Ananta is a free-to-play urban open-world RPG developed by Naked Rain Studio and published by NetEase Games. You play as the Captain of the Anti-Chaos Directorate (A.C.D.) in Nova City, where paranormal "Chaos" and absurd city life collide, and you can recruit a cast of playable characters and explore the eastern city of Lingyun as well. The <a href="https://www.anantagame.com/" target="_blank" rel="noopener">official site</a> describes it as an urban open-world RPG in which players can take on a variety of characters, and its <a href="https://www.youtube.com/watch?v=VnFwQQD3z1U" target="_blank" rel="noopener">official overview trailer</a> shows third-person exploration and kung-fu-inspired combat across business districts, alleyways, tea towns and old streets.
+
+The <a href="https://store.steampowered.com/app/4814120/ANANTA/" target="_blank" rel="noopener">Steam store</a> lists Single-player, Multi-player, MMO, Co-op, Online Co-op and Cross-Platform Multiplayer categories, so the game supports solo play and online co-op; the <a href="https://store.playstation.com/en-us/concept/10009022" target="_blank" rel="noopener">PlayStation Store</a> lists "1 online player" and "Online play required". If you liked Genshin Impact or Zenless Zone Zero, this is similar because it is a free-to-play, anime-styled open-world RPG with a roster of playable characters, distinct city districts to explore and live-service style updates.
+
+## Official trailer
+
+<div class="yt-facade" data-yt-id="VnFwQQD3z1U" data-yt-title="ANANTA Game Overview Trailer">
+  <a class="yt-facade-link" href="https://www.youtube.com/watch?v=VnFwQQD3z1U" target="_blank" rel="noopener" aria-label="Play ANANTA Game Overview Trailer on YouTube">
+    <img src="/images/games/ananta-trailer.webp" alt="ANANTA Game Overview Trailer — official Ananta YouTube thumbnail" width="1280" height="720" loading="lazy" decoding="async">
+    <span class="yt-play" aria-hidden="true">▶</span>
+  </a>
+</div>
+<p class="media-credit">Official trailer from the <a href="https://www.youtube.com/@Ananta_Game" target="_blank" rel="noopener">Ananta YouTube channel</a> (8 December 2026, 8:13).</p>
+
+## Key dates
+
+<ol class="timeline">
+  <li><span class="timeline-date">August 2023</span><p><strong>First announced as Project Mugen</strong> at Gamescom 2023 — <a href="https://www.neteasegames.com/news/20241205/37000_1198191.html" target="_blank" rel="noopener">NetEase Games press release</a>.</p></li>
+  <li><span class="timeline-date">5 December 2024</span><p><strong>Renamed ANANTA; pre-registration opens</strong> with a new gameplay trailer and sign-ups at anantagame.com — <a href="https://www.neteasegames.com/news/20241205/37000_1198191.html" target="_blank" rel="noopener">NetEase Games press release</a>.</p></li>
+  <li><span class="timeline-date">25 August 2026</span><p><strong>Release date announced: 15 January 2027</strong> at Gamescom — <a href="https://www.gamespress.com/ANANTA-the-Highly-Anticipated-Urban-Open-World-RPG-Announces-January-1" target="_blank" rel="noopener">Games Press announcement</a>.</p></li>
+  <li><span class="timeline-date">8 December 2026</span><p><strong>PS5 pre-orders open</strong> with the $9.99 Pre-Order Supply Pack — <a href="https://blog.playstation.com/2026/12/07/ananta-launches-on-ps5-january-15-2027-new-gameplay-revealed/" target="_blank" rel="noopener">PlayStation Blog</a>. The same day, <strong>offline playtest sign-ups open</strong> for Shanghai (8–18 December 2026) — <a href="https://www.anantagame.com/news/activity/20261208/41400_1322252.html" target="_blank" rel="noopener">ANANTA official site</a>.</p></li>
+  <li><span class="timeline-date">8–9 January 2027</span><p><strong>Offline playtest in Shanghai</strong>, in person and invite-only; no global online beta or demo has been announced — <a href="https://www.anantagame.com/news/activity/20261208/41400_1322252.html" target="_blank" rel="noopener">ANANTA official site</a>.</p></li>
+  <li><span class="timeline-date">15 January 2027 · 02:00 UTC</span><p><strong>Global launch</strong> on PC (Steam and NetEase client), PS5, iOS and Android — <a href="https://store.playstation.com/en-gb/product/HP7588-PPSA18051_00-0779737801174498" target="_blank" rel="noopener">PlayStation Store listing</a>.</p></li>
+</ol>
+

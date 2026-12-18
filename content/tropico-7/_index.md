@@ -31,6 +31,26 @@ faq:
     a: "No live player count yet — the game has not launched, and Steam does not publish live player counts for unreleased games."
 ---
 
-**Tropico 7** is a city-builder and political simulation from Gaming Minds Studios, published by Kalypso Media. El Presidente returns to build an island nation, move mountains and guide citizens through the ages.
+## What is Tropico 7?
 
-It launches on **January 28, 2027** on PC (Steam, Epic Games Store), Xbox on PC, Xbox Series X|S, PlayStation 5 and Nintendo Switch 2, and arrives on Xbox Game Pass Ultimate and PC Game Pass on day one. The Standard Edition is $54.99 and the Deluxe Edition $69.99, with a 10% pre-order discount; the Deluxe Edition adds 48 hours of advance access from January 26. A free demo is available until January 6, 2027.
+Tropico 7 is a city-builder and political simulation from Gaming Minds Studios, published by Kalypso Media. El Presidente returns to build an island nation, move mountains — literally, with a new terraforming tool that lets you erase land, create beaches or raise entirely new islands — and guide citizens through the ages. The game spans five campaign maps with a new nemesis in Victoria Guerra, a revamped Council where you meet faction leaders face to face, 10 extra scenarios and more than 20 sandbox maps. The <a href="https://www.kalypsomedia.com/tropico-7" target="_blank" rel="noopener">official page</a> and <a href="https://store.steampowered.com/app/1853440/Tropico_7/" target="_blank" rel="noopener">Steam store</a> list it for PC (Steam, Epic Games Store), Xbox on PC, Xbox Series X|S, PlayStation 5 and Nintendo Switch 2, plus Xbox Game Pass Ultimate and PC Game Pass on day one. It launches January 28, 2027: the Standard Edition is $54.99 / €54.99 / £49.99 and the Deluxe Edition $69.99 / €69.99 / £59.99, with a 10% pre-order discount. If you liked Cities: Skylines or the earlier Tropico games, this is similar because it is an island city-builder with a political satire chaser.
+
+## Official trailer
+
+<div class="yt-facade" data-yt-id="tSDS-1HDFas" data-yt-title="Tropico 7 | Pre-Order Trailer (US)">
+  <a class="yt-facade-link" href="https://www.youtube.com/watch?v=tSDS-1HDFas" target="_blank" rel="noopener" aria-label="Play Tropico 7 Pre-Order Trailer on YouTube">
+    <img src="/images/games/tropico-7-trailer.webp" alt="Tropico 7 Pre-Order Trailer — official Kalypso Media YouTube thumbnail" width="1280" height="720" loading="lazy" decoding="async">
+    <span class="yt-play" aria-hidden="true">▶</span>
+  </a>
+</div>
+<p class="media-credit">Official trailer from the <a href="https://www.youtube.com/@KalypsoMediaGroup" target="_blank" rel="noopener">Kalypso Media YouTube channel</a> (20 October 2026).</p>
+
+## Key dates
+
+<ol class="timeline">
+  <li><span class="timeline-date">20 August 2025</span><p><strong>Announced</strong> at gamescom 2025 with the announcement teaser — <a href="https://www.kalypsomedia.com/tropico-7" target="_blank" rel="noopener">Kalypso Media</a> and <a href="https://www.youtube.com/watch?v=YUCQYRpWwJE" target="_blank" rel="noopener">announcement trailer</a>.</p></li>
+  <li><span class="timeline-date">26 August 2026</span><p><strong>Release date announced: 28 January 2027</strong> in the gameplay trailer — <a href="https://store.steampowered.com/news/app/492720/view/675130357246328947" target="_blank" rel="noopener">Steam announcement</a>.</p></li>
+  <li><span class="timeline-date">20 October 2026</span><p><strong>Pre-orders open with a 10% discount</strong> and a free demo arrives on Steam and Xbox on PC — <a href="https://store.steampowered.com/news/app/1853440/view/714541292743295855" target="_blank" rel="noopener">Steam announcement</a>.</p></li>
+  <li><span class="timeline-date">26 January 2027 · 14:00 UTC</span><p><strong>Deluxe Edition advance access begins</strong>, 48 hours before launch — <a href="https://store.playstation.com/en-us/concept/10005193" target="_blank" rel="noopener">PlayStation Store</a>.</p></li>
+  <li><span class="timeline-date">28 January 2027 · 14:00 UTC</span><p><strong>Launch</strong> on PC, Xbox, PlayStation 5 and Switch 2; the US PlayStation Store and Xbox store list 14:00 UTC and Steam lists the date only — <a href="https://store.playstation.com/en-us/concept/10005193" target="_blank" rel="noopener">PlayStation Store</a>.</p></li>
+</ol>

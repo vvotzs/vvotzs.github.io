@@ -36,6 +36,14 @@
         {{- .Page.Scratch.Set "adDefined" true -}}
         {{- partial "ad-slot.html" . -}}
 
+        {{- /* Schedule / price module, right after the first ad. Each partial outputs
+               nothing when the game has no official data for that module. */ -}}
+        {{- if eq .File.ContentBaseName "release-date" -}}
+          {{- partial "pilot-release-table.html" . -}}
+        {{- else if eq .File.ContentBaseName "editions" -}}
+          {{- partial "pilot-prices-table.html" . -}}
+        {{- end -}}
+
         {{- /* Official Steam screenshot, credited to the store: after the ad slot, before the body. */ -}}
         {{- with (.Params.screenshot | default $gameSec.Params.screenshot) }}
         <figure class="guide-shot">

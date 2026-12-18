@@ -1,0 +1,988 @@
+{
+  "updated": "2026-12-18",
+  "updated_utc": "2026-12-18T07:11:18Z",
+  "source": "Steam store",
+  "countries": [
+    "us",
+    "gb",
+    "de",
+    "in",
+    "br",
+    "tr",
+    "jp",
+    "au",
+    "ca"
+  ],
+  "apps": {
+    "4814120": {
+      "slug": "ananta",
+      "name": "Ananta",
+      "is_free": true,
+      "regions": {
+        "us": {
+          "available": false,
+          "currency": null,
+          "initial": null,
+          "final": null,
+          "discount_percent": null,
+          "initial_formatted": "",
+          "final_formatted": "",
+          "checked": "2026-12-18"
+        },
+        "gb": {
+          "available": false,
+          "currency": null,
+          "initial": null,
+          "final": null,
+          "discount_percent": null,
+          "initial_formatted": "",
+          "final_formatted": "",
+          "checked": "2026-12-18"
+        },
+        "de": {
+          "available": false,
+          "currency": null,
+          "initial": null,
+          "final": null,
+          "discount_percent": null,
+          "initial_formatted": "",
+          "final_formatted": "",
+          "checked": "2026-12-18"
+        },
+        "in": {
+          "available": false,
+          "currency": null,
+          "initial": null,
+          "final": null,
+          "discount_percent": null,
+          "initial_formatted": "",
+          "final_formatted": "",
+          "checked": "2026-12-18"
+        },
+        "br": {
+          "available": false,
+          "currency": null,
+          "initial": null,
+          "final": null,
+          "discount_percent": null,
+          "initial_formatted": "",
+          "final_formatted": "",
+          "checked": "2026-12-18"
+        },
+        "tr": {
+          "available": false,
+          "currency": null,
+          "initial": null,
+          "final": null,
+          "discount_percent": null,
+          "initial_formatted": "",
+          "final_formatted": "",
+          "checked": "2026-12-18"
+        },
+        "jp": {
+          "available": false,
+          "currency": null,
+          "initial": null,
+          "final": null,
+          "discount_percent": null,
+          "initial_formatted": "",
+          "final_formatted": "",
+          "checked": "2026-12-18"
+        },
+        "au": {
+          "available": false,
+          "currency": null,
+          "initial": null,
+          "final": null,
+          "discount_percent": null,
+          "initial_formatted": "",
+          "final_formatted": "",
+          "checked": "2026-12-18"
+        },
+        "ca": {
+          "available": false,
+          "currency": null,
+          "initial": null,
+          "final": null,
+          "discount_percent": null,
+          "initial_formatted": "",
+          "final_formatted": "",
+          "checked": "2026-12-18"
+        }
+      }
+    },
+    "3660710": {
+      "slug": "armatus",
+      "name": "Armatus",
+      "is_free": false,
+      "regions": {
+        "us": {
+          "available": false,
+          "currency": null,
+          "initial": null,
+          "final": null,
+          "discount_percent": null,
+          "initial_formatted": "",
+          "final_formatted": "",
+          "checked": "2026-12-18"
+        },
+        "gb": {
+          "available": false,
+          "currency": null,
+          "initial": null,
+          "final": null,
+          "discount_percent": null,
+          "initial_formatted": "",
+          "final_formatted": "",
+          "checked": "2026-12-18"
+        },
+        "de": {
+          "available": false,
+          "currency": null,
+          "initial": null,
+          "final": null,
+          "discount_percent": null,
+          "initial_formatted": "",
+          "final_formatted": "",
+          "checked": "2026-12-18"
+        },
+        "in": {
+          "available": false,
+          "currency": null,
+          "initial": null,
+          "final": null,
+          "discount_percent": null,
+          "initial_formatted": "",
+          "final_formatted": "",
+          "checked": "2026-12-18"
+        },
+        "br": {
+          "available": false,
+          "currency": null,
+          "initial": null,
+          "final": null,
+          "discount_percent": null,
+          "initial_formatted": "",
+          "final_formatted": "",
+          "checked": "2026-12-18"
+        },
+        "tr": {
+          "available": false,
+          "currency": null,
+          "initial": null,
+          "final": null,
+          "discount_percent": null,
+          "initial_formatted": "",
+          "final_formatted": "",
+          "checked": "2026-12-18"
+        },
+        "jp": {
+          "available": false,
+          "currency": null,
+          "initial": null,
+          "final": null,
+          "discount_percent": null,
+          "initial_formatted": "",
+          "final_formatted": "",
+          "checked": "2026-12-18"
+        },
+        "au": {
+          "available": false,
+          "currency": null,
+          "initial": null,
+          "final": null,
+          "discount_percent": null,
+          "initial_formatted": "",
+          "final_formatted": "",
+          "checked": "2026-12-18"
+        },
+        "ca": {
+          "available": false,
+          "currency": null,
+          "initial": null,
+          "final": null,
+          "discount_percent": null,
+          "initial_formatted": "",
+          "final_formatted": "",
+          "checked": "2026-12-18"
+        }
+      }
+    },
+    "3751230": {
+      "slug": "danganronpa-2x2",
+      "name": "Danganronpa 2x2",
+      "is_free": false,
+      "regions": {
+        "us": {
+          "available": true,
+          "currency": "USD",
+          "initial": 5999,
+          "final": 5999,
+          "discount_percent": 0,
+          "initial_formatted": "",
+          "final_formatted": "$59.99",
+          "checked": "2026-12-18"
+        },
+        "gb": {
+          "available": true,
+          "currency": "GBP",
+          "initial": 4999,
+          "final": 4999,
+          "discount_percent": 0,
+          "initial_formatted": "",
+          "final_formatted": "£49.99",
+          "checked": "2026-12-18"
+        },
+        "de": {
+          "available": true,
+          "currency": "EUR",
+          "initial": 5599,
+          "final": 5599,
+          "discount_percent": 0,
+          "initial_formatted": "",
+          "final_formatted": "55,99€",
+          "checked": "2026-12-18"
+        },
+        "in": {
+          "available": true,
+          "currency": "INR",
+          "initial": 349900,
+          "final": 349900,
+          "discount_percent": 0,
+          "initial_formatted": "",
+          "final_formatted": "₹ 3,499",
+          "checked": "2026-12-18"
+        },
+        "br": {
+          "available": true,
+          "currency": "BRL",
+          "initial": 18499,
+          "final": 18499,
+          "discount_percent": 0,
+          "initial_formatted": "",
+          "final_formatted": "R$ 184,99",
+          "checked": "2026-12-18"
+        },
+        "tr": {
+          "available": true,
+          "currency": "USD",
+          "initial": 3499,
+          "final": 3499,
+          "discount_percent": 0,
+          "initial_formatted": "",
+          "final_formatted": "$34.99 USD",
+          "checked": "2026-12-18"
+        },
+        "jp": {
+          "available": true,
+          "currency": "JPY",
+          "initial": 748000,
+          "final": 748000,
+          "discount_percent": 0,
+          "initial_formatted": "",
+          "final_formatted": "¥ 7,480",
+          "checked": "2026-12-18"
+        },
+        "au": {
+          "available": true,
+          "currency": "AUD",
+          "initial": 8395,
+          "final": 8395,
+          "discount_percent": 0,
+          "initial_formatted": "",
+          "final_formatted": "A$ 83.95",
+          "checked": "2026-12-18"
+        },
+        "ca": {
+          "available": true,
+          "currency": "CAD",
+          "initial": 7199,
+          "final": 7199,
+          "discount_percent": 0,
+          "initial_formatted": "",
+          "final_formatted": "CDN$ 71.99",
+          "checked": "2026-12-18"
+        }
+      }
+    },
+    "4260840": {
+      "slug": "stranger-than-heaven",
+      "name": "Stranger Than Heaven",
+      "is_free": false,
+      "regions": {
+        "us": {
+          "available": true,
+          "currency": "USD",
+          "initial": 6999,
+          "final": 6999,
+          "discount_percent": 0,
+          "initial_formatted": "",
+          "final_formatted": "$69.99",
+          "checked": "2026-12-18"
+        },
+        "gb": {
+          "available": true,
+          "currency": "GBP",
+          "initial": 6499,
+          "final": 6499,
+          "discount_percent": 0,
+          "initial_formatted": "",
+          "final_formatted": "£64.99",
+          "checked": "2026-12-18"
+        },
+        "de": {
+          "available": true,
+          "currency": "EUR",
+          "initial": 6999,
+          "final": 6999,
+          "discount_percent": 0,
+          "initial_formatted": "",
+          "final_formatted": "69,99€",
+          "checked": "2026-12-18"
+        },
+        "in": {
+          "available": true,
+          "currency": "INR",
+          "initial": 439900,
+          "final": 439900,
+          "discount_percent": 0,
+          "initial_formatted": "",
+          "final_formatted": "₹ 4,399",
+          "checked": "2026-12-18"
+        },
+        "br": {
+          "available": true,
+          "currency": "BRL",
+          "initial": 29990,
+          "final": 29990,
+          "discount_percent": 0,
+          "initial_formatted": "",
+          "final_formatted": "R$ 299,90",
+          "checked": "2026-12-18"
+        },
+        "tr": {
+          "available": true,
+          "currency": "USD",
+          "initial": 6999,
+          "final": 6999,
+          "discount_percent": 0,
+          "initial_formatted": "",
+          "final_formatted": "$69.99 USD",
+          "checked": "2026-12-18"
+        },
+        "jp": {
+          "available": true,
+          "currency": "JPY",
+          "initial": 899000,
+          "final": 899000,
+          "discount_percent": 0,
+          "initial_formatted": "",
+          "final_formatted": "¥ 8,990",
+          "checked": "2026-12-18"
+        },
+        "au": {
+          "available": true,
+          "currency": "AUD",
+          "initial": 10795,
+          "final": 10795,
+          "discount_percent": 0,
+          "initial_formatted": "",
+          "final_formatted": "A$ 107.95",
+          "checked": "2026-12-18"
+        },
+        "ca": {
+          "available": true,
+          "currency": "CAD",
+          "initial": 9349,
+          "final": 9349,
+          "discount_percent": 0,
+          "initial_formatted": "",
+          "final_formatted": "CDN$ 93.49",
+          "checked": "2026-12-18"
+        }
+      }
+    },
+    "1637460": {
+      "slug": "tankrat",
+      "name": "TankRat",
+      "is_free": false,
+      "regions": {
+        "us": {
+          "available": false,
+          "currency": null,
+          "initial": null,
+          "final": null,
+          "discount_percent": null,
+          "initial_formatted": "",
+          "final_formatted": "",
+          "checked": "2026-12-18"
+        },
+        "gb": {
+          "available": false,
+          "currency": null,
+          "initial": null,
+          "final": null,
+          "discount_percent": null,
+          "initial_formatted": "",
+          "final_formatted": "",
+          "checked": "2026-12-18"
+        },
+        "de": {
+          "available": false,
+          "currency": null,
+          "initial": null,
+          "final": null,
+          "discount_percent": null,
+          "initial_formatted": "",
+          "final_formatted": "",
+          "checked": "2026-12-18"
+        },
+        "in": {
+          "available": false,
+          "currency": null,
+          "initial": null,
+          "final": null,
+          "discount_percent": null,
+          "initial_formatted": "",
+          "final_formatted": "",
+          "checked": "2026-12-18"
+        },
+        "br": {
+          "available": false,
+          "currency": null,
+          "initial": null,
+          "final": null,
+          "discount_percent": null,
+          "initial_formatted": "",
+          "final_formatted": "",
+          "checked": "2026-12-18"
+        },
+        "tr": {
+          "available": false,
+          "currency": null,
+          "initial": null,
+          "final": null,
+          "discount_percent": null,
+          "initial_formatted": "",
+          "final_formatted": "",
+          "checked": "2026-12-18"
+        },
+        "jp": {
+          "available": false,
+          "currency": null,
+          "initial": null,
+          "final": null,
+          "discount_percent": null,
+          "initial_formatted": "",
+          "final_formatted": "",
+          "checked": "2026-12-18"
+        },
+        "au": {
+          "available": false,
+          "currency": null,
+          "initial": null,
+          "final": null,
+          "discount_percent": null,
+          "initial_formatted": "",
+          "final_formatted": "",
+          "checked": "2026-12-18"
+        },
+        "ca": {
+          "available": false,
+          "currency": null,
+          "initial": null,
+          "final": null,
+          "discount_percent": null,
+          "initial_formatted": "",
+          "final_formatted": "",
+          "checked": "2026-12-18"
+        }
+      }
+    },
+    "1154030": {
+      "slug": "titan-quest-2",
+      "name": "Titan Quest II",
+      "is_free": false,
+      "regions": {
+        "us": {
+          "available": true,
+          "currency": "USD",
+          "initial": 3999,
+          "final": 2639,
+          "discount_percent": 34,
+          "initial_formatted": "$39.99",
+          "final_formatted": "$26.39",
+          "checked": "2026-12-18"
+        },
+        "gb": {
+          "available": true,
+          "currency": "GBP",
+          "initial": 3249,
+          "final": 2144,
+          "discount_percent": 34,
+          "initial_formatted": "£32.49",
+          "final_formatted": "£21.44",
+          "checked": "2026-12-18"
+        },
+        "de": {
+          "available": true,
+          "currency": "EUR",
+          "initial": 3999,
+          "final": 2639,
+          "discount_percent": 34,
+          "initial_formatted": "39,99€",
+          "final_formatted": "26,39€",
+          "checked": "2026-12-18"
+        },
+        "in": {
+          "available": true,
+          "currency": "INR",
+          "initial": 200000,
+          "final": 132000,
+          "discount_percent": 34,
+          "initial_formatted": "₹ 2,000",
+          "final_formatted": "₹ 1,320",
+          "checked": "2026-12-18"
+        },
+        "br": {
+          "available": true,
+          "currency": "BRL",
+          "initial": 12999,
+          "final": 8579,
+          "discount_percent": 34,
+          "initial_formatted": "R$ 129,99",
+          "final_formatted": "R$ 85,79",
+          "checked": "2026-12-18"
+        },
+        "tr": {
+          "available": true,
+          "currency": "USD",
+          "initial": 2399,
+          "final": 1583,
+          "discount_percent": 34,
+          "initial_formatted": "$23.99",
+          "final_formatted": "$15.83 USD",
+          "checked": "2026-12-18"
+        },
+        "jp": {
+          "available": true,
+          "currency": "JPY",
+          "initial": 565000,
+          "final": 372900,
+          "discount_percent": 34,
+          "initial_formatted": "¥ 5,650",
+          "final_formatted": "¥ 3,729",
+          "checked": "2026-12-18"
+        },
+        "au": {
+          "available": true,
+          "currency": "AUD",
+          "initial": 5695,
+          "final": 3758,
+          "discount_percent": 34,
+          "initial_formatted": "A$ 56.95",
+          "final_formatted": "A$ 37.58",
+          "checked": "2026-12-18"
+        },
+        "ca": {
+          "available": true,
+          "currency": "CAD",
+          "initial": 4999,
+          "final": 3299,
+          "discount_percent": 34,
+          "initial_formatted": "CDN$ 49.99",
+          "final_formatted": "CDN$ 32.99",
+          "checked": "2026-12-18"
+        }
+      }
+    },
+    "1846700": {
+      "slug": "witchbrook",
+      "name": "Witchbrook",
+      "is_free": false,
+      "regions": {
+        "us": {
+          "available": false,
+          "currency": null,
+          "initial": null,
+          "final": null,
+          "discount_percent": null,
+          "initial_formatted": "",
+          "final_formatted": "",
+          "checked": "2026-12-18"
+        },
+        "gb": {
+          "available": false,
+          "currency": null,
+          "initial": null,
+          "final": null,
+          "discount_percent": null,
+          "initial_formatted": "",
+          "final_formatted": "",
+          "checked": "2026-12-18"
+        },
+        "de": {
+          "available": false,
+          "currency": null,
+          "initial": null,
+          "final": null,
+          "discount_percent": null,
+          "initial_formatted": "",
+          "final_formatted": "",
+          "checked": "2026-12-18"
+        },
+        "in": {
+          "available": false,
+          "currency": null,
+          "initial": null,
+          "final": null,
+          "discount_percent": null,
+          "initial_formatted": "",
+          "final_formatted": "",
+          "checked": "2026-12-18"
+        },
+        "br": {
+          "available": false,
+          "currency": null,
+          "initial": null,
+          "final": null,
+          "discount_percent": null,
+          "initial_formatted": "",
+          "final_formatted": "",
+          "checked": "2026-12-18"
+        },
+        "tr": {
+          "available": false,
+          "currency": null,
+          "initial": null,
+          "final": null,
+          "discount_percent": null,
+          "initial_formatted": "",
+          "final_formatted": "",
+          "checked": "2026-12-18"
+        },
+        "jp": {
+          "available": false,
+          "currency": null,
+          "initial": null,
+          "final": null,
+          "discount_percent": null,
+          "initial_formatted": "",
+          "final_formatted": "",
+          "checked": "2026-12-18"
+        },
+        "au": {
+          "available": false,
+          "currency": null,
+          "initial": null,
+          "final": null,
+          "discount_percent": null,
+          "initial_formatted": "",
+          "final_formatted": "",
+          "checked": "2026-12-18"
+        },
+        "ca": {
+          "available": false,
+          "currency": null,
+          "initial": null,
+          "final": null,
+          "discount_percent": null,
+          "initial_formatted": "",
+          "final_formatted": "",
+          "checked": "2026-12-18"
+        }
+      }
+    },
+    "3710600": {
+      "slug": "warhammer-40000-dark-heresy",
+      "name": "Warhammer 40,000: Dark Heresy",
+      "is_free": false,
+      "regions": {
+        "us": {
+          "available": false,
+          "currency": null,
+          "initial": null,
+          "final": null,
+          "discount_percent": null,
+          "initial_formatted": "",
+          "final_formatted": "",
+          "checked": "2026-12-18"
+        },
+        "gb": {
+          "available": false,
+          "currency": null,
+          "initial": null,
+          "final": null,
+          "discount_percent": null,
+          "initial_formatted": "",
+          "final_formatted": "",
+          "checked": "2026-12-18"
+        },
+        "de": {
+          "available": false,
+          "currency": null,
+          "initial": null,
+          "final": null,
+          "discount_percent": null,
+          "initial_formatted": "",
+          "final_formatted": "",
+          "checked": "2026-12-18"
+        },
+        "in": {
+          "available": false,
+          "currency": null,
+          "initial": null,
+          "final": null,
+          "discount_percent": null,
+          "initial_formatted": "",
+          "final_formatted": "",
+          "checked": "2026-12-18"
+        },
+        "br": {
+          "available": false,
+          "currency": null,
+          "initial": null,
+          "final": null,
+          "discount_percent": null,
+          "initial_formatted": "",
+          "final_formatted": "",
+          "checked": "2026-12-18"
+        },
+        "tr": {
+          "available": false,
+          "currency": null,
+          "initial": null,
+          "final": null,
+          "discount_percent": null,
+          "initial_formatted": "",
+          "final_formatted": "",
+          "checked": "2026-12-18"
+        },
+        "jp": {
+          "available": false,
+          "currency": null,
+          "initial": null,
+          "final": null,
+          "discount_percent": null,
+          "initial_formatted": "",
+          "final_formatted": "",
+          "checked": "2026-12-18"
+        },
+        "au": {
+          "available": false,
+          "currency": null,
+          "initial": null,
+          "final": null,
+          "discount_percent": null,
+          "initial_formatted": "",
+          "final_formatted": "",
+          "checked": "2026-12-18"
+        },
+        "ca": {
+          "available": false,
+          "currency": null,
+          "initial": null,
+          "final": null,
+          "discount_percent": null,
+          "initial_formatted": "",
+          "final_formatted": "",
+          "checked": "2026-12-18"
+        }
+      }
+    },
+    "1853440": {
+      "slug": "tropico-7",
+      "name": "Tropico 7",
+      "is_free": false,
+      "regions": {
+        "us": {
+          "available": true,
+          "currency": "USD",
+          "initial": 5499,
+          "final": 4949,
+          "discount_percent": 10,
+          "initial_formatted": "$54.99",
+          "final_formatted": "$49.49",
+          "checked": "2026-12-18"
+        },
+        "gb": {
+          "available": true,
+          "currency": "GBP",
+          "initial": 4999,
+          "final": 4499,
+          "discount_percent": 10,
+          "initial_formatted": "£49.99",
+          "final_formatted": "£44.99",
+          "checked": "2026-12-18"
+        },
+        "de": {
+          "available": true,
+          "currency": "EUR",
+          "initial": 5499,
+          "final": 4949,
+          "discount_percent": 10,
+          "initial_formatted": "54,99€",
+          "final_formatted": "49,49€",
+          "checked": "2026-12-18"
+        },
+        "in": {
+          "available": true,
+          "currency": "INR",
+          "initial": 329900,
+          "final": 296900,
+          "discount_percent": 10,
+          "initial_formatted": "₹ 3,299",
+          "final_formatted": "₹ 2,969",
+          "checked": "2026-12-18"
+        },
+        "br": {
+          "available": true,
+          "currency": "BRL",
+          "initial": 23900,
+          "final": 21510,
+          "discount_percent": 10,
+          "initial_formatted": "R$ 239,00",
+          "final_formatted": "R$ 215,10",
+          "checked": "2026-12-18"
+        },
+        "tr": {
+          "available": true,
+          "currency": "USD",
+          "initial": 5499,
+          "final": 4949,
+          "discount_percent": 10,
+          "initial_formatted": "$54.99",
+          "final_formatted": "$49.49 USD",
+          "checked": "2026-12-18"
+        },
+        "jp": {
+          "available": true,
+          "currency": "JPY",
+          "initial": 898000,
+          "final": 808200,
+          "discount_percent": 10,
+          "initial_formatted": "¥ 8,980",
+          "final_formatted": "¥ 8,082",
+          "checked": "2026-12-18"
+        },
+        "au": {
+          "available": true,
+          "currency": "AUD",
+          "initial": 7995,
+          "final": 7195,
+          "discount_percent": 10,
+          "initial_formatted": "A$ 79.95",
+          "final_formatted": "A$ 71.95",
+          "checked": "2026-12-18"
+        },
+        "ca": {
+          "available": true,
+          "currency": "CAD",
+          "initial": 7199,
+          "final": 6479,
+          "discount_percent": 10,
+          "initial_formatted": "CDN$ 71.99",
+          "final_formatted": "CDN$ 64.79",
+          "checked": "2026-12-18"
+        }
+      }
+    },
+    "2155070": {
+      "slug": "fate-extra-record",
+      "name": "Fate/EXTRA Record",
+      "is_free": false,
+      "regions": {
+        "us": {
+          "available": true,
+          "currency": "USD",
+          "initial": 5999,
+          "final": 5999,
+          "discount_percent": 0,
+          "initial_formatted": "",
+          "final_formatted": "$59.99",
+          "checked": "2026-12-18"
+        },
+        "gb": {
+          "available": true,
+          "currency": "GBP",
+          "initial": 4999,
+          "final": 4999,
+          "discount_percent": 0,
+          "initial_formatted": "",
+          "final_formatted": "£49.99",
+          "checked": "2026-12-18"
+        },
+        "de": {
+          "available": true,
+          "currency": "EUR",
+          "initial": 5999,
+          "final": 5999,
+          "discount_percent": 0,
+          "initial_formatted": "",
+          "final_formatted": "59,99€",
+          "checked": "2026-12-18"
+        },
+        "in": {
+          "available": true,
+          "currency": "INR",
+          "initial": 449900,
+          "final": 449900,
+          "discount_percent": 0,
+          "initial_formatted": "",
+          "final_formatted": "₹ 4,499",
+          "checked": "2026-12-18"
+        },
+        "br": {
+          "available": true,
+          "currency": "BRL",
+          "initial": 23999,
+          "final": 23999,
+          "discount_percent": 0,
+          "initial_formatted": "",
+          "final_formatted": "R$ 239,99",
+          "checked": "2026-12-18"
+        },
+        "tr": {
+          "available": true,
+          "currency": "USD",
+          "initial": 5999,
+          "final": 5999,
+          "discount_percent": 0,
+          "initial_formatted": "",
+          "final_formatted": "$59.99 USD",
+          "checked": "2026-12-18"
+        },
+        "jp": {
+          "available": true,
+          "currency": "JPY",
+          "initial": 891000,
+          "final": 891000,
+          "discount_percent": 0,
+          "initial_formatted": "",
+          "final_formatted": "¥ 8,910",
+          "checked": "2026-12-18"
+        },
+        "au": {
+          "available": true,
+          "currency": "AUD",
+          "initial": 8995,
+          "final": 8995,
+          "discount_percent": 0,
+          "initial_formatted": "",
+          "final_formatted": "A$ 89.95",
+          "checked": "2026-12-18"
+        },
+        "ca": {
+          "available": true,
+          "currency": "CAD",
+          "initial": 7999,
+          "final": 7999,
+          "discount_percent": 0,
+          "initial_formatted": "",
+          "final_formatted": "CDN$ 79.99",
+          "checked": "2026-12-18"
+        }
+      }
+    }
+  }
+}

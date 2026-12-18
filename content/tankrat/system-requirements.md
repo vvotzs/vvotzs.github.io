@@ -14,8 +14,8 @@ answer: "The Steam listing for TankRat sets out the minimum and recommended PC s
 sources:
   - title: "Steam — TankRat system requirements (read December 18, 2026)"
     url: "https://store.steampowered.com/app/1637460/TankRat/"
-  - title: "Steam Web API — appdetails for app 1637460"
-    url: "https://store.steampowered.com/api/appdetails?appids=1637460"
+  - title: "Steam store — app page (read December 18, 2026)"
+    url: "https://store.steampowered.com/app/1637460/"
 ---
 
 TankRat's PC system requirements come from its official Steam store listing (read December 18, 2026). The table below shows the minimum and recommended tiers exactly as Steam lists them; anything the listing has not published is marked *Not yet announced*.
@@ -34,6 +34,8 @@ TankRat's PC system requirements come from its official Steam store listing (rea
 </tbody>
 </table>
 </div>
+
+{{< gpu-check >}}
 
 {{< ad >}}
 

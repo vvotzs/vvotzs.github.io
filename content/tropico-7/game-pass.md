@@ -17,7 +17,7 @@ sources:
   - title: "Kalypso Media — Tropico 7 FAQ (Xbox Game Pass Ultimate & PC Game Pass)"
     url: "https://www.kalypsomedia.com/post/tropico-7-faq-1"
   - title: "Steam — Tropico 7 Pre-Orders & Demo Open Today (October 20, 2026)"
-    url: "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1846651706694305"
+    url: "https://store.steampowered.com/news/app/1853440/view/714541292743295855"
 ---
 
 ## Is Tropico 7 on Xbox Game Pass?

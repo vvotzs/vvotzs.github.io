@@ -37,6 +37,26 @@ faq:
     a: "No live player count yet — the game has not launched, and Steam does not publish live player counts for unreleased games."
 ---
 
-**Stranger Than Heaven** is a single-player action-adventure from Ryu Ga Gotoku Studio (RGG Studio), published by SEGA. It follows Makoto Daito across 50 years of modern Japan — five cities in five eras: 1915 Kokura, 1929 Kure, 1943 Osaka, 1951 Atami and 1965 Shinjuku.
+## What is Stranger Than Heaven?
 
-The game launches on January 15, 2027 for PS5, Xbox Series X|S, Xbox on PC, Xbox Cloud Gaming, Xbox Game Pass and Steam. A free **Prologue Demo** is out now on PS5 and Xbox Series X|S (December 17, 2026), and its save data carries over to the full game. The PC demo follows at launch on January 15, 2027.
+Stranger Than Heaven is a single-player action-adventure from Ryu Ga Gotoku Studio (RGG Studio), published by SEGA. It follows Makoto Daito across 50 years of modern Japan in five cities and five eras: 1915 Kokura (Fukuoka), 1929 Kure (Hiroshima), 1943 Osaka (Minami), 1951 Atami (Shizuoka) and 1965 Shinjuku (Tokyo). The <a href="https://stranger-than-heaven.com/asia_en/" target="_blank" rel="noopener">official site</a> describes a story about men with nowhere to go fighting for a place to call home, with a showbiz storyline and combat built around controlling the left and right sides of Daito's body independently. SEGA lists it as a one-player game; no multiplayer, co-op or crossplay has been announced. It launches January 15, 2027 on PS5, Xbox Series X|S, Xbox on PC, Xbox Cloud Gaming, Xbox Game Pass and Steam. The free Prologue Demo is out now on PS5 and Xbox Series X|S (December 17, 2026), and its save data carries over to the full game. If you liked Like a Dragon: Infinite Wealth or Sleeping Dogs, this is similar because it is a story-rich, cinematic action-adventure with close-quarters combat from the studio behind the Yakuza series.
+
+## Official trailer
+
+<div class="yt-facade" data-yt-id="rZlWHjOdXo4" data-yt-title="STRANGER THAN HEAVEN | First Official Trailer">
+  <a class="yt-facade-link" href="https://www.youtube.com/watch?v=rZlWHjOdXo4" target="_blank" rel="noopener" aria-label="Play STRANGER THAN HEAVEN First Official Trailer on YouTube">
+    <img src="/images/games/stranger-than-heaven-trailer.webp" alt="STRANGER THAN HEAVEN First Official Trailer — official SEGA YouTube thumbnail" width="1280" height="720" loading="lazy" decoding="async">
+    <span class="yt-play" aria-hidden="true">▶</span>
+  </a>
+</div>
+<p class="media-credit">Official trailer from the <a href="https://www.youtube.com/@SEGAAsiaEN" target="_blank" rel="noopener">SEGA Asia (EN) YouTube channel</a> (May 2026).</p>
+
+## Key dates
+
+<ol class="timeline">
+  <li><span class="timeline-date">December 2024</span><p><strong>First revealed as Project Century</strong> at The Game Awards 2024 — <a href="https://sega.prezly.com/segar-confirms-stranger-than-heaven-as-next-new-ip-from-ryu-ga-gotoku-studio-new-teaser-trailer-released" target="_blank" rel="noopener">SEGA of America announcement</a>.</p></li>
+  <li><span class="timeline-date">7 June 2025</span><p><strong>Title confirmed as STRANGER THAN HEAVEN</strong> at Summer Game Fest 2025 — <a href="https://sega.prezly.com/segar-confirms-stranger-than-heaven-as-next-new-ip-from-ryu-ga-gotoku-studio-new-teaser-trailer-released" target="_blank" rel="noopener">SEGA of America announcement</a>.</p></li>
+  <li><span class="timeline-date">8 June 2026</span><p><strong>Release date announced: 15 January 2027</strong>; pre-orders open on all platforms — <a href="https://www.sega.co.jp/en/release/260608_3.html" target="_blank" rel="noopener">SEGA release announcement</a>.</p></li>
+  <li><span class="timeline-date">17 December 2026</span><p><strong>Free Prologue Demo out now</strong> on PS5 and Xbox Series X|S; the PC demo arrives with the full game on 15 January 2027 — <a href="https://sega.prezly.com/stranger-than-heaven-free-prologue-demo-now-available" target="_blank" rel="noopener">SEGA press release</a>.</p></li>
+  <li><span class="timeline-date">15 January 2027 · 05:00 UTC</span><p><strong>Launch</strong> on PS5, Xbox Series X|S, Xbox on PC, Xbox Cloud Gaming, Xbox Game Pass and Steam; the US PlayStation Store and Steam list 05:00 UTC — <a href="https://www.playstation.com/en-us/games/stranger-than-heaven/" target="_blank" rel="noopener">PlayStation Store</a>.</p></li>
+</ol>

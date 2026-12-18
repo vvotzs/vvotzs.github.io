@@ -1,0 +1,104 @@
+{{- /* "Can my GPU run <Game>?" module.
+       - Rendered only for games whose official store listing names PC minimum and
+         recommended graphics cards. When no official PC GPU requirements are published,
+         the shortcode outputs nothing at all (no H2, no placeholder sentence).
+       - Verdicts compare the official minimum / recommended GPUs with Tom's Hardware GPU
+         Benchmarks Hierarchy 2026 (raster gaming) and TechPowerUp VRAM figures.
+       - Steam Deck row shows only Valve's official Steam Deck compatibility status. */ -}}
+{{- $slug := .Page.Section -}}
+{{- $cards := slice
+  (dict "gpu" "GTX 1060 6GB" "vram" "6 GB")
+  (dict "gpu" "GTX 1660 Super" "vram" "6 GB")
+  (dict "gpu" "RTX 2060" "vram" "6 GB")
+  (dict "gpu" "RTX 3060" "vram" "12 GB")
+  (dict "gpu" "RTX 4060" "vram" "8 GB")
+  (dict "gpu" "RTX 5060" "vram" "8 GB")
+  (dict "gpu" "RX 580 8GB" "vram" "8 GB")
+  (dict "gpu" "RX 6600" "vram" "8 GB")
+  (dict "gpu" "RX 7600" "vram" "8 GB")
+-}}
+{{- $games := dict
+  "armatus" (dict
+    "name" "Armatus"
+    "official" `Official minimum is GeForce GTX 1070 (8 GB), Radeon RX 5600 XT (6 GB) or Arc A750 (8 GB); recommended is GeForce RTX 3070 (8 GB) or Radeon RX 6750 XT (12 GB) — <a href="https://store.steampowered.com/app/3660710/Armatus/" target="_blank" rel="noopener">Steam store</a>.`
+    "rule" `at or above the lowest-ranked official minimum GPU (GTX 1070) with 6 GB+ VRAM = Meets minimum; at or above the lower-ranked official recommended GPU (RX 6750 XT) with 8 GB+ VRAM = Meets recommended.`
+    "verdicts" (slice "Below minimum" "Meets minimum" "Meets minimum" "Meets minimum" "Meets minimum" "Meets recommended" "Below minimum" "Meets minimum" "Meets minimum")
+    "deck_text" "Not rated yet" "deck_class" "verdict-neutral"
+    "deck_note" `no rating has been published yet (Not rated yet).`
+  )
+  "danganronpa-2x2" (dict
+    "name" "Danganronpa 2x2"
+    "official" `Official minimum is GeForce GTX 1660 (6 GB) or Radeon RX 5600 XT (6 GB); recommended (Full HD) is GeForce RTX 2060 (6 GB) or Radeon RX 6600 (8 GB) — the listing also gives a 4K recommended tier of RTX 3060 (12 GB) or RX 6600 XT (8 GB) — <a href="https://store.steampowered.com/app/3751230/Danganronpa_2x2/" target="_blank" rel="noopener">Steam store</a>.`
+    "rule" `at or above the lowest-ranked official minimum GPU (GTX 1660) with 6 GB+ VRAM = Meets minimum; at or above the lower-ranked official recommended GPU (RTX 2060, Full HD tier) with 6 GB+ VRAM = Meets recommended.`
+    "verdicts" (slice "Below minimum" "Meets minimum" "Meets recommended" "Meets recommended" "Meets recommended" "Meets recommended" "Below minimum" "Meets recommended" "Meets recommended")
+    "deck_text" "Verified" "deck_class" "verdict-rec"
+    "deck_note" `Valve's Steam Deck compatibility status on the Steam store is Verified.`
+  )
+  "stranger-than-heaven" (dict
+    "name" "Stranger Than Heaven"
+    "official" `Official minimum is GeForce RTX 2060 (6 GB), Radeon RX 5600 XT (6 GB) or Intel Arc A580 (8 GB); recommended is GeForce RTX 4070 (12 GB), Radeon RX 6700 XT (12 GB) or Intel Arc B580 (12 GB) — <a href="https://store.steampowered.com/app/4260840/STRANGER_THAN_HEAVEN/" target="_blank" rel="noopener">Steam store</a>.`
+    "rule" `at or above the lowest-ranked official minimum GPU (RTX 2060) with 6 GB+ VRAM = Meets minimum; at or above the lower-ranked official recommended GPU (Arc B580) with 12 GB+ VRAM = Meets recommended.`
+    "verdicts" (slice "Below minimum" "Below minimum" "Meets minimum" "Meets minimum" "Meets minimum" "Meets minimum" "Below minimum" "Meets minimum" "Meets minimum")
+    "deck_text" "Not rated yet" "deck_class" "verdict-neutral"
+    "deck_note" `no rating has been published yet (Not rated yet).`
+  )
+  "tankrat" (dict
+    "name" "TankRat"
+    "official" `Official minimum is GeForce GTX 1070 Ti, Intel Arc A750 or Radeon RX 5700 XT; recommended is GeForce RTX 3070, Intel Arc A770 or Radeon RX 6700 XT — <a href="https://store.steampowered.com/app/1637460/TankRat/" target="_blank" rel="noopener">Steam store</a>.`
+    "rule" `at or above the lowest-ranked official minimum GPU (GTX 1070 Ti) with 8 GB+ VRAM = Meets minimum; at or above the lower-ranked official recommended GPU (Arc A770 16 GB) with 8 GB+ VRAM = Meets recommended.`
+    "verdicts" (slice "Below minimum" "Below minimum" "Below minimum" "Meets minimum" "Meets recommended" "Meets recommended" "Below minimum" "Meets minimum" "Meets recommended")
+    "deck_text" "Not rated yet" "deck_class" "verdict-neutral"
+    "deck_note" `no rating has been published yet (Not rated yet).`
+  )
+  "titan-quest-2" (dict
+    "name" "Titan Quest II"
+    "official" `Official minimum is an 8 GB GPU — Radeon RX 6700 XT or GeForce RTX 2070; recommended is a 12 GB GPU — GeForce RTX 3070 Ti, GeForce RTX 4070 or Radeon RX 6800 XT — <a href="https://store.steampowered.com/app/1154030/Titan_Quest_II/" target="_blank" rel="noopener">Steam store</a>.`
+    "rule" `at or above the lowest-ranked official minimum GPU (RTX 2070) with 8 GB+ VRAM = Meets minimum; at or above the lower-ranked official recommended GPU (RTX 3070 Ti) with 12 GB+ VRAM = Meets recommended.`
+    "verdicts" (slice "Below minimum" "Below minimum" "Below minimum" "Meets minimum" "Meets minimum" "Meets minimum" "Below minimum" "Below minimum" "Meets minimum")
+    "deck_text" "Unsupported" "deck_class" "verdict-below"
+    "deck_note" `Valve's Steam Deck compatibility status on the Steam store is Unsupported (graphics performance).`
+  )
+  "warhammer-40000-dark-heresy" (dict
+    "name" "Warhammer 40,000: Dark Heresy"
+    "official" `Official minimum is GeForce GTX 1060 or Radeon RX 580; recommended is GeForce RTX 3060 Ti or Radeon RX 6700 XT — <a href="https://store.steampowered.com/app/3710600/Warhammer_40000_Dark_Heresy/" target="_blank" rel="noopener">Steam store</a>.`
+    "rule" `at or above the lowest-ranked official minimum GPU (GTX 1060 6 GB) with 6 GB+ VRAM = Meets minimum; at or above the lower-ranked official recommended GPU (RTX 3060 Ti) with 8 GB+ VRAM = Meets recommended.`
+    "verdicts" (slice "Meets minimum" "Meets minimum" "Meets minimum" "Meets minimum" "Meets minimum" "Meets recommended" "Meets minimum" "Meets minimum" "Meets minimum")
+    "deck_text" "Not rated yet" "deck_class" "verdict-neutral"
+    "deck_note" `no rating has been published yet (Not rated yet).`
+  )
+  "tropico-7" (dict
+    "name" "Tropico 7"
+    "official" `Official minimum is GeForce RTX 2060 (6 GB) or Radeon RX 5600 XT (6 GB); recommended is GeForce RTX 4060 or Radeon RX 7600 XT — <a href="https://store.steampowered.com/app/1853440/Tropico_7/" target="_blank" rel="noopener">Steam store</a>.`
+    "rule" `at or above the lowest-ranked official minimum GPU (RTX 2060) with 6 GB+ VRAM = Meets minimum; at or above the lower-ranked official recommended GPU (RTX 4060) with 8 GB+ VRAM = Meets recommended.`
+    "verdicts" (slice "Below minimum" "Below minimum" "Meets minimum" "Meets minimum" "Meets recommended" "Meets recommended" "Below minimum" "Meets minimum" "Meets minimum")
+    "deck_text" "Not rated yet" "deck_class" "verdict-neutral"
+    "deck_note" `no rating has been published yet (Not rated yet).`
+  )
+  "fate-extra-record" (dict
+    "name" "Fate/EXTRA Record"
+    "official" `Official minimum is GeForce RTX 2060 (6 GB), Radeon RX Vega 64 (8 GB) or Intel Arc A580 (8 GB); recommended is GeForce RTX 3060 Ti (8 GB), Radeon RX 7600 (8 GB) or Intel Arc A750 (8 GB) — <a href="https://store.steampowered.com/app/2155070/FateEXTRA_Record/" target="_blank" rel="noopener">Steam store</a>.`
+    "rule" `at or above the lowest-ranked official minimum GPU (RTX 2060) with 6 GB+ VRAM = Meets minimum; at or above the lower-ranked official recommended GPU (Arc A750) with 8 GB+ VRAM = Meets recommended.`
+    "verdicts" (slice "Below minimum" "Below minimum" "Meets minimum" "Meets recommended" "Meets recommended" "Meets recommended" "Below minimum" "Meets minimum" "Meets recommended")
+    "deck_text" "Playable" "deck_class" "verdict-min"
+    "deck_note" `Valve's Steam Deck compatibility status on the Steam store is Playable.`
+  )
+-}}
+{{- $g := index $games $slug -}}
+{{- if $g -}}
+<section class="pilot-module pilot-gpu" aria-labelledby="gpu-check-h">
+  <h2 id="gpu-check-h">Can my GPU run {{ $g.name }}?</h2>
+  <div class="table-wrap">
+    <table class="data-table gpu-table">
+      <thead><tr><th scope="col">GPU</th><th scope="col">VRAM</th><th scope="col">Verdict</th></tr></thead>
+      <tbody>
+        {{- range $i, $c := $cards }}
+        {{- $v := index $g.verdicts $i }}
+        <tr><th scope="row">{{ $c.gpu }}</th><td>{{ $c.vram }}</td><td><span class="verdict {{ if eq $v "Below minimum" }}verdict-below{{ else if eq $v "Meets recommended" }}verdict-rec{{ else }}verdict-min{{ end }}">{{ $v }}</span></td></tr>
+        {{- end }}
+        <tr><th scope="row">Steam Deck</th><td>16 GB shared</td><td><span class="verdict {{ $g.deck_class }}">{{ $g.deck_text }}</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="pilot-note"><strong>How this is checked:</strong> {{ $g.official | safeHTML }} Cards are ranked with <a href="https://www.tomshardware.com/reviews/gpu-hierarchy,4388.html" target="_blank" rel="noopener">Tom's Hardware GPU Benchmarks Hierarchy 2026</a> (raster gaming; legacy cards on <a href="https://www.tomshardware.com/reviews/gpu-hierarchy,4388-2.html" target="_blank" rel="noopener">page 2</a>): {{ $g.rule }} Any card with less VRAM than the tier requires is marked Below minimum. VRAM figures: <a href="https://www.techpowerup.com/gpu-specs/" target="_blank" rel="noopener">TechPowerUp GPU Database</a>. Steam Deck: 16 GB shared memory per <a href="https://www.steamdeck.com/en/tech" target="_blank" rel="noopener">Valve's Steam Deck specifications</a>; the verdict is only Valve's Steam Deck compatibility status on the Steam store — {{ $g.deck_note }}</p>
+</section>
+{{- end -}}

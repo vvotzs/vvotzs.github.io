@@ -35,6 +35,25 @@ faq:
     a: "No live player count yet — the game has not launched, and Steam does not publish live player counts for unreleased games."
 ---
 
-**TankRat** is a single-player vehicular action adventure from Alpha Channel, published by Kepler Interactive. You play Whitaker, a digitized consciousness in a Needle drone, shifting between the Needle and salvaged tanks across the ruins of the Event Containment Area.
+## What is TankRat?
 
-It launches on **January 15, 2027** on PC (Steam, Epic Games Store) and PlayStation 5. A free demo is out now on Steam. Price, pre-orders and editions have not been announced yet.
+TankRat is a single-player vehicular action-adventure from Alpha Channel, published by Kepler Interactive. You play Whitaker, a digitized consciousness ("Sleepwalker") inhabiting a Needle drone in the ruins of the Event Containment Area (ECA). You scavenge the wrecks of war machines, rebuild your hull and shift between the Needle and salvaged light and medium tanks — the light tank is quick and can dodge projectiles, while the medium tank soaks up damage and hits harder. You choose from more than 25 weapons, from a 90 mm cannon to a 120 mm cannon, across the Event Containment Area, a wasteland of storms and corrupted machines built as an homage to 20th-century science fiction. The <a href="https://www.tankrat.com/" target="_blank" rel="noopener">official site</a> and the <a href="https://store.steampowered.com/app/1637460/TankRat/" target="_blank" rel="noopener">Steam store</a> list it as a single-player game for PC (Steam, Epic Games Store) and PlayStation 5, launching January 15, 2027. A free demo released on December 10, 2026 lets players try the tank combat on Steam before launch. Price, pre-orders and editions have not been announced. If you liked Mad Max or MechWarrior, this is similar because it is post-apocalyptic vehicle combat where you scavenge parts from what you destroy and rebuild a stronger machine.
+
+## Official trailer
+
+<div class="yt-facade" data-yt-id="RtZDfIqxbYE" data-yt-title="TankRat | Release Date Trailer">
+  <a class="yt-facade-link" href="https://www.youtube.com/watch?v=RtZDfIqxbYE" target="_blank" rel="noopener" aria-label="Play TankRat Release Date Trailer on YouTube">
+    <img src="/images/games/tankrat-trailer.webp" alt="TankRat Release Date Trailer — official TankRat YouTube thumbnail" width="1280" height="720" loading="lazy" decoding="async">
+    <span class="yt-play" aria-hidden="true">▶</span>
+  </a>
+</div>
+<p class="media-credit">Official trailer from the <a href="https://www.youtube.com/@playtankrat" target="_blank" rel="noopener">TankRat YouTube channel</a> (25 August 2026).</p>
+
+## Key dates
+
+<ol class="timeline">
+  <li><span class="timeline-date">11 December 2025</span><p><strong>Announced</strong> at The Game Awards 2025 pre-show with the announcement trailer — <a href="https://www.tankrat.com/blog/tankrat-announcement-trailer" target="_blank" rel="noopener">TankRat blog</a>.</p></li>
+  <li><span class="timeline-date">25 August 2026</span><p><strong>Release date announced: 15 January 2027</strong>, revealed during the gamescom Opening Night Live pre-show — <a href="https://store.steampowered.com/news/app/1637460/view/686388722607850515" target="_blank" rel="noopener">Steam announcement</a>.</p></li>
+  <li><span class="timeline-date">10 December 2026</span><p><strong>Free demo available on Steam</strong> alongside the cast reveal trailer — <a href="https://store.steampowered.com/news/app/1637460/view/701035659504124523" target="_blank" rel="noopener">Steam announcement</a>.</p></li>
+  <li><span class="timeline-date">15 January 2027 · 05:00 UTC</span><p><strong>Launch</strong> on PlayStation 5 and PC (Steam, Epic Games Store); the US PlayStation Store lists 05:00 UTC and Steam lists the date only — <a href="https://store.playstation.com/en-us/concept/10005291" target="_blank" rel="noopener">PlayStation Store</a>.</p></li>
+</ol>

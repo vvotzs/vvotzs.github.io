@@ -20,8 +20,8 @@ sources:
     url: "https://store.playstation.com/en-us/concept/10005193"
   - title: "Steam — Tropico 7 store page (Planned Release Date: Jan 28, 2027)"
     url: "https://store.steampowered.com/app/1853440/Tropico_7/"
-  - title: "Steam Web API — appdetails for app 1853440 (read December 18, 2026)"
-    url: "https://store.steampowered.com/api/appdetails?appids=1853440"
+  - title: "Steam store — app page (read December 18, 2026)"
+    url: "https://store.steampowered.com/app/1853440/"
 ---
 
 Tropico 7 launches on **Thursday, January 28, 2027**. Kalypso Media announced January 28, 2027. The US PlayStation Store and Xbox store list a 14:00 UTC unlock; Steam lists the date only. Deluxe Edition pre-orders include 48 hours of advance access starting January 26, 2027 (PS5 Deluxe listing: 14:00 UTC on January 26).

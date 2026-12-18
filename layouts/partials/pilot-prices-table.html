@@ -1,0 +1,222 @@
+{{- /* Price module on editions pages.
+       - Rendered on every edition page; outputs nothing when a game has no price data at all.
+       - The Steam regional table is shown ONLY when data/steam_prices.json has at least one
+         live price for the game; otherwise the table (header included) is omitted entirely.
+       - The official price box comes from official publisher/store sources.
+       - Multi-edition games get a check-mark comparison table. */ -}}
+{{- $slug := .Section -}}
+{{- $data := index hugo.Data "steam_prices" -}}
+{{- $countries := slice
+  (dict "cc" "us" "label" "United States (USD)")
+  (dict "cc" "gb" "label" "United Kingdom (GBP)")
+  (dict "cc" "de" "label" "Germany (EUR)")
+  (dict "cc" "in" "label" "India (INR)")
+  (dict "cc" "br" "label" "Brazil (BRL)")
+  (dict "cc" "tr" "label" "Türkiye (TRY)")
+  (dict "cc" "jp" "label" "Japan (JPY)")
+  (dict "cc" "au" "label" "Australia (AUD)")
+  (dict "cc" "ca" "label" "Canada (CAD)")
+-}}
+
+{{- $games := dict
+  "armatus" (dict
+    "appid" "3660710"
+    "title" "Armatus price on Steam by region"
+    "official" `<p class="pilot-official-price"><strong>Official price:</strong> $29.99 USD for the digital version on every platform — <a href="https://store.steampowered.com/news/app/3660710/view/671755196072723817" target="_blank" rel="noopener">Fictions &amp; Counterplay Games announcement (1 October 2026)</a>; store page: <a href="https://store.playstation.com/en-us/concept/10017555/" target="_blank" rel="noopener">PlayStation Store</a>.</p>`
+    "note" ``
+  )
+  "danganronpa-2x2" (dict
+    "appid" "3751230"
+    "title" "Danganronpa 2x2 price on Steam by region"
+    "official" `<p class="pilot-official-price"><strong>Official prices:</strong> Standard Edition $59.99, Digital Deluxe Edition $79.99 and the limited physical Psycho Tropical Vacation Package $139.99 — <a href="https://www.danganronpa.com/pages/2x2/en/products/" target="_blank" rel="noopener">Spike Chunsoft products page</a>; <a href="https://store.steampowered.com/app/3751230/Danganronpa_2x2/" target="_blank" rel="noopener">Steam store</a>; <a href="https://store.playstation.com/en-us/concept/10016381/" target="_blank" rel="noopener">PlayStation Store</a>.</p>`
+    "note" ``
+    "compare_head" (slice "Standard" "Digital Deluxe" "Physical package")
+    "compare_rows" (slice
+      (dict "label" "Base game" "vals" (slice "✓" "✓" "✓"))
+      (dict "label" "Digital Deluxe App (Photo Studio, galleries, Special Trial Version)" "vals" (slice "—" "✓" "—"))
+      (dict "label" "Physical extras: bucket hat, Kidrobot figures, OST, box" "vals" (slice "—" "—" "✓"))
+      (dict "label" "Price (US)" "vals" (slice "$59.99" "$79.99" "$139.99"))
+      (dict "label" "Format" "vals" (slice "Digital" "Digital" "Limited physical / Steam key card"))
+    )
+    "compare_note" `From <a href="https://www.danganronpa.com/pages/2x2/en/products/" target="_blank" rel="noopener">Spike Chunsoft products</a> and the <a href="https://store.steampowered.com/app/3751230/Danganronpa_2x2/" target="_blank" rel="noopener">Steam store</a>. ✓ = included in the official listing; — = not listed. The Digital Deluxe App is not sold separately.`
+  )
+  "stranger-than-heaven" (dict
+    "appid" "4260840"
+    "title" "Stranger Than Heaven price on Steam by region"
+    "official" `<p class="pilot-official-price"><strong>Official prices:</strong> Standard Edition $69.99 and Deluxe Edition $89.99; a limited physical Collector's Edition is also planned (its price varies by retailer) — <a href="https://stranger-than-heaven.com/asia_en/store/" target="_blank" rel="noopener">SEGA store page</a>; <a href="https://www.playstation.com/en-us/games/stranger-than-heaven/" target="_blank" rel="noopener">PlayStation Store</a>.</p>`
+    "note" ``
+    "compare_head" (slice "Standard" "Deluxe" "Collector")
+    "compare_rows" (slice
+      (dict "label" "Base game" "vals" (slice "✓" "✓" "✓"))
+      (dict "label" "Deluxe Upgrade (outfit, 4 weapons, performers, stage items, poster, Record Player, Camera)" "vals" (slice "—" "✓" "✓ (voucher)"))
+      (dict "label" "12-inch vinyl record, SteelBook, collector's box" "vals" (slice "—" "—" "✓"))
+      (dict "label" "Pre-order weapon: Dosu: Kagekiri" "vals" (slice "✓" "✓" "✓"))
+      (dict "label" "Price (US)" "vals" (slice "$69.99" "$89.99" "Not yet announced"))
+    )
+    "compare_note" `From <a href="https://stranger-than-heaven.com/asia_en/store/" target="_blank" rel="noopener">SEGA's store page</a> and the <a href="https://www.playstation.com/en-us/games/stranger-than-heaven/" target="_blank" rel="noopener">PlayStation Store</a>. ✓ = included in the official listing; — = not listed. Standard owners can buy the Deluxe Upgrade separately.`
+  )
+  "titan-quest-2" (dict
+    "appid" "1154030"
+    "title" "Titan Quest II price on Steam by region"
+    "official" `<p class="pilot-official-price"><strong>Official prices:</strong> PC Early Access $39.99 / €39.99 (1.0 price $49.99 / €49.99); console Standard Edition $59.99 / €59.99; Ultimate Edition $79.99 / €79.99; Collector's Edition $149.99 / €149.99 / £129.99 — <a href="https://thqnordic.com/news/how-to-kill-a-goddess-in-3-steps-pre-orders-for-titan-quest-ii-start-today" target="_blank" rel="noopener">THQ Nordic pre-order announcement</a>; <a href="https://store.steampowered.com/app/1154030/Titan_Quest_II/" target="_blank" rel="noopener">Steam store</a>.</p>`
+    "note" `Prices shown are Steam's current listings; Titan Quest II's 34% Steam Winter Sale discount runs from December 17, 2026 to January 4, 2027.`
+    "compare_head" (slice "PC Early Access" "Console Standard" "Console Ultimate" "Collector")
+    "compare_rows" (slice
+      (dict "label" "Base game" "vals" (slice "✓" "✓" "✓" "✓"))
+      (dict "label" "Cosmic Turtle Companion" "vals" (slice "—" "✓ (pre-order)" "✓" "✓"))
+      (dict "label" "96 h advance access from Jan 15, 2027" "vals" (slice "—" "✓" "✓" "—"))
+      (dict "label" "Original Titan Quest + Ragnarök + Atlantis" "vals" (slice "—" "—" "✓" "—"))
+      (dict "label" "Chelonaki companion (buy before Jan 19, 2027)" "vals" (slice "✓" "—" "—" "—"))
+      (dict "label" "Physical items: statue, banner, artbook, soundtrack CD, box" "vals" (slice "—" "—" "—" "✓"))
+      (dict "label" "Price" "vals" (slice "$39.99 / €39.99" "$59.99 / €59.99" "$79.99 / €79.99" "$149.99 / €149.99 / £129.99"))
+    )
+    "compare_note" `From <a href="https://thqnordic.com/news/how-to-kill-a-goddess-in-3-steps-pre-orders-for-titan-quest-ii-start-today" target="_blank" rel="noopener">THQ Nordic's pre-order announcement</a>. ✓ = included in the official listing; — = not listed.`
+  )
+  "witchbrook" (dict
+    "appid" "1846700"
+    "title" "Witchbrook price and editions"
+    "official" `<p class="pilot-official-price"><strong>Official price:</strong> $24.99 at launch as a digital purchase (other regional prices will be shared closer to launch). A physical Standard Edition and a Collector's Edition are in the works, with date, price and contents not yet announced — <a href="https://www.witchbrook.com/release-date/" target="_blank" rel="noopener">Witchbrook release-date announcement</a>; <a href="https://store.steampowered.com/app/1846700/Witchbrook/" target="_blank" rel="noopener">Steam store</a>.</p>`
+    "note" ``
+  )
+  "warhammer-40000-dark-heresy" (dict
+    "appid" "3710600"
+    "title" "Warhammer 40,000: Dark Heresy price and editions"
+    "official" `<p class="pilot-official-price"><strong>Official prices:</strong> Founder's Packs on Owlcat's official site — Core Digital Pack $39.99, Premium Digital Pack $49.99, Developers Digital Pack $79 and Collector's Edition $289 (on sale until early January 2027). No standard digital price has been announced yet; boxed PS5 ($59.99 / £49.99 / €59.99) and Switch 2 ($69.99 / £59.99 / €69.99) editions follow on April 30, 2027 — <a href="https://darkheresy.owlcat.games/preorder/en/compare" target="_blank" rel="noopener">Owlcat edition comparison</a>; <a href="https://darkheresy.owlcat.games/news/en/29" target="_blank" rel="noopener">Owlcat news</a>.</p>`
+    "note" ``
+    "compare_head" (slice "Core" "Premium" "Developers" "Collector")
+    "compare_rows" (slice
+      (dict "label" "Digital game (platform key at release)" "vals" (slice "✓" "✓" "✓" "✓"))
+      (dict "label" "Closed beta (PC) + Discord role" "vals" (slice "✓" "✓" "✓" "✓"))
+      (dict "label" "3 in-game items, digital art book, soundtrack, credits name" "vals" (slice "—" "✓" "✓" "✓"))
+      (dict "label" "Alpha rewards, Elite Guard Flak, Guncutter Hub set, Hall of Fame" "vals" (slice "—" "—" "✓" "✓"))
+      (dict "label" "Collector's box, Kroot figurine, novella, art book, metal insignia" "vals" (slice "—" "—" "—" "✓"))
+      (dict "label" "Price" "vals" (slice "$39.99" "$49.99" "$79" "$289"))
+    )
+    "compare_note" `From <a href="https://darkheresy.owlcat.games/preorder/en/compare" target="_blank" rel="noopener">Owlcat's edition comparison</a>. ✓ = included in the official listing; — = not listed.`
+  )
+  "tropico-7" (dict
+    "appid" "1853440"
+    "title" "Tropico 7 price on Steam by region"
+    "official" `<p class="pilot-official-price"><strong>Official prices:</strong> Standard Edition $54.99 / €54.99 / £49.99 and Deluxe Edition $69.99 / €69.99 / £59.99, with a 10% pre-order discount (PS Plus only on PlayStation); the Deluxe Edition adds 48 hours of advance access from January 26, 2027 — <a href="https://store.steampowered.com/app/1853440/Tropico_7/" target="_blank" rel="noopener">Steam store</a>; <a href="https://www.kalypsomedia.com/post/tropico-7-faq-1" target="_blank" rel="noopener">Kalypso Media FAQ</a>.</p>`
+    "note" ``
+    "compare_head" (slice "Standard" "Deluxe")
+    "compare_rows" (slice
+      (dict "label" "Base game" "vals" (slice "✓" "✓"))
+      (dict "label" "Supervillain Outfit pre-order bonus" "vals" (slice "✓" "✓"))
+      (dict "label" "48 h advance access from Jan 26, 2027" "vals" (slice "—" "✓"))
+      (dict "label" "Bunker façade, Revolutionary outfit, 7 deco items, compendium, OST" "vals" (slice "—" "✓"))
+      (dict "label" "Price" "vals" (slice "$54.99 / €54.99 / £49.99" "$69.99 / €69.99 / £59.99"))
+    )
+    "compare_note" `From <a href="https://store.steampowered.com/app/1853440/Tropico_7/" target="_blank" rel="noopener">Steam store</a> and <a href="https://www.kalypsomedia.com/post/tropico-7-faq-1" target="_blank" rel="noopener">Kalypso Media FAQ</a>. ✓ = included in the official listing; — = not listed.`
+  )
+  "fate-extra-record" (dict
+    "appid" "2155070"
+    "title" "Fate/EXTRA Record price on Steam by region"
+    "official" `<p class="pilot-official-price"><strong>Official prices:</strong> Digital Standard Edition $59.99 and Digital Deluxe Edition $79.99; physical Standard editions $59.99 ($69.99 on Switch 2) and Limited Edition $89.99 ($99.99 on Switch 2) from XSEED Games / Marvelous Europe — <a href="https://store.steampowered.com/app/2155070/FateEXTRA_Record/" target="_blank" rel="noopener">Steam store</a>; <a href="https://store.playstation.com/en-us/concept/10019493" target="_blank" rel="noopener">PlayStation Store</a>; <a href="https://www.gematsu.com/2026/09/fate-extra-record-launches-january-28-2027-for-ps5-switch-2-ps4-switch-and-pc" target="_blank" rel="noopener">Gematsu</a>.</p>`
+    "note" ``
+    "compare_head" (slice "Standard" "Digital Deluxe" "Physical Std" "Limited")
+    "compare_rows" (slice
+      (dict "label" "Base game" "vals" (slice "✓" "✓" "✓" "✓"))
+      (dict "label" "Arranged BGM Pack" "vals" (slice "—" "✓" "—" "—"))
+      (dict "label" "Servant & Player Outfits Bundle (Beach, Night, Festival)" "vals" (slice "—" "✓" "—" "—"))
+      (dict "label" "Digital soundtrack and art book" "vals" (slice "—" "✓" "—" "—"))
+      (dict "label" "Three-disc soundtrack and SteelBook case" "vals" (slice "—" "—" "—" "✓"))
+      (dict "label" "Price" "vals" (slice "$59.99" "$79.99" "$59.99 ($69.99 Switch 2)" "$89.99 ($99.99 Switch 2)"))
+    )
+    "compare_note" `From the <a href="https://store.playstation.com/en-us/concept/10019493" target="_blank" rel="noopener">PlayStation Store</a> and <a href="https://www.gematsu.com/2026/09/fate-extra-record-launches-january-28-2027-for-ps5-switch-2-ps4-switch-and-pc" target="_blank" rel="noopener">Gematsu's edition list</a>. ✓ = included in the official listing; — = not listed.`
+  )
+-}}
+
+{{- if eq $slug "ananta" -}}
+<section class="pilot-module pilot-prices" aria-labelledby="pilot-prices-h">
+  <h2 id="pilot-prices-h">Ananta price and official paid content</h2>
+  <p class="pilot-official-price"><strong>Ananta is free to play.</strong> The table lists the official paid content announced so far — the base game costs nothing on any platform.</p>
+  <div class="table-wrap">
+    <table class="data-table paid-content-table">
+      <thead><tr><th scope="col">Name</th><th scope="col">Platform</th><th scope="col">Price</th><th scope="col">Source</th></tr></thead>
+      <tbody>
+        <tr>
+          <th scope="row">ANANTA (base game)</th>
+          <td>PC (Steam), PS5, iOS, Android</td>
+          <td>Free</td>
+          <td><a href="https://www.anantagame.com/" target="_blank" rel="noopener">official site</a></td>
+        </tr>
+        <tr>
+          <th scope="row">PS5 Pre-Order Supply Pack</th>
+          <td>PS5</td>
+          <td>$9.99 US<br>£10.00 UK</td>
+          <td><a href="https://store.playstation.com/en-us/concept/10009022" target="_blank" rel="noopener">PS Store US</a><br><a href="https://store.playstation.com/en-gb/product/HP7588-PPSA18051_00-0779737801174498" target="_blank" rel="noopener">PS Store UK</a></td>
+        </tr>
+        <tr>
+          <th scope="row">Pre-registration rewards</th>
+          <td>All platforms</td>
+          <td>Free</td>
+          <td><a href="https://www.anantagame.com/" target="_blank" rel="noopener">official site</a></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="pilot-note">Ananta is free to play on the <a href="https://store.steampowered.com/app/4814120/ANANTA/" target="_blank" rel="noopener">Steam store</a>, so there is no Steam purchase price. The optional PS5 Pre-Order Supply Pack includes 2 Spotlight Invitations, 2 Energy Recharge Bricks, 5 Advanced Combat Guides, 5 Whetstones and 100,000 Golvent — <a href="https://store.playstation.com/en-us/concept/10009022" target="_blank" rel="noopener">PlayStation Store (US)</a>.</p>
+</section>
+{{- else -}}
+{{- $g := index $games $slug -}}
+{{- if $g -}}
+{{- $regions := dict -}}
+{{- with index $data.apps $g.appid -}}{{- $regions = .regions -}}{{- end -}}
+{{- $hasAny := false -}}
+{{- range $countries -}}
+  {{- with index $regions .cc -}}{{ if .available }}{{ $hasAny = true }}{{ end }}{{ end -}}
+{{- end -}}
+<section class="pilot-module pilot-prices" aria-labelledby="pilot-prices-h">
+  <h2 id="pilot-prices-h">{{ $g.title }}</h2>
+  {{ $g.official | safeHTML }}
+  {{- if $hasAny }}
+  <div class="table-wrap">
+    <table class="data-table price-table">
+      <thead><tr><th scope="col">Region</th><th scope="col">Steam price</th><th scope="col">Discount</th><th scope="col">Last checked</th></tr></thead>
+      <tbody>
+        {{- range $countries }}
+          {{- $r := index $regions .cc }}
+        <tr>
+          <th scope="row">{{ .label }}</th>
+          {{- if and $r $r.available }}
+          <td>{{ $r.final_formatted }}</td>
+          <td>{{ if gt (int $r.discount_percent) 0 }}-{{ $r.discount_percent }}%{{ else }}0%{{ end }}</td>
+          <td>{{ $r.checked }}</td>
+          {{- else }}
+          <td colspan="3">Not listed on Steam</td>
+          {{- end }}
+        </tr>
+        {{- end }}
+      </tbody>
+    </table>
+  </div>
+  <p class="pilot-note">Steam prices are checked once a day from the <a href="https://store.steampowered.com/app/{{ $g.appid }}/" target="_blank" rel="noopener">Steam store</a> (last checked {{ $data.updated }}).{{ with $g.note }} {{ . | safeHTML }}{{ else }}{{ end }}</p>
+  {{- else if $g.note }}
+  <p class="pilot-note">{{ $g.note | safeHTML }}</p>
+  {{- end }}
+  {{- with $g.compare_head }}
+  <h3 class="pilot-subhead">Editions compared</h3>
+  <div class="table-wrap">
+    <table class="data-table compare-table">
+      <thead>
+        <tr>
+          <th scope="col">What you get</th>
+          {{- range . }}<th scope="col">{{ . }}</th>{{ end }}
+        </tr>
+      </thead>
+      <tbody>
+        {{- range $g.compare_rows }}
+        <tr>
+          <th scope="row">{{ .label }}</th>
+          {{- range .vals }}<td>{{ . }}</td>{{ end }}
+        </tr>
+        {{- end }}
+      </tbody>
+    </table>
+  </div>
+  {{- with $g.compare_note }}<p class="pilot-note">{{ . | safeHTML }}</p>{{ end }}
+  {{- end }}
+</section>
+{{- end -}}
+{{- end -}}

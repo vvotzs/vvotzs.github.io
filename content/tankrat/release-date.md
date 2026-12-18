@@ -14,12 +14,12 @@ answer: "TankRat releases on Friday, January 15, 2027. Kepler Interactive and Al
 sources:
   - title: "Steam — TankRat store page (Planned Release Date: Jan 15, 2027)"
     url: "https://store.steampowered.com/app/1637460/TankRat/"
-  - title: "Steam Web API — appdetails for app 1637460 (read December 18, 2026)"
-    url: "https://store.steampowered.com/api/appdetails?appids=1637460"
+  - title: "Steam store — app page (read December 18, 2026)"
+    url: "https://store.steampowered.com/app/1637460/"
   - title: "PlayStation Store — TankRat (1/15/2027 05:00 AM UTC)"
     url: "https://store.playstation.com/en-us/concept/10005291"
   - title: "Steam — TankRat Release Date Trailer (August 25, 2026)"
-    url: "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1841579228679034"
+    url: "https://store.steampowered.com/news/app/1637460/view/686388722607850515"
 ---
 
 TankRat launches on **Friday, January 15, 2027**. Kepler Interactive and Alpha Channel announced January 15, 2027 for PS5 and PC (Steam and Epic Games Store). The US PlayStation Store lists 05:00 UTC on January 15; Steam lists the date only and has not published an unlock hour.

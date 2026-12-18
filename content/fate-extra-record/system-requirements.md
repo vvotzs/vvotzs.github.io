@@ -15,8 +15,8 @@ answer: "The Steam listing for Fate/EXTRA Record sets out the minimum and recomm
 sources:
   - title: "Steam — Fate/EXTRA Record system requirements (read December 18, 2026)"
     url: "https://store.steampowered.com/app/2155070/FateEXTRA_Record/"
-  - title: "Steam Web API — appdetails for app 2155070"
-    url: "https://store.steampowered.com/api/appdetails?appids=2155070"
+  - title: "Steam store — app page (read December 18, 2026)"
+    url: "https://store.steampowered.com/app/2155070/"
 ---
 
 Fate/EXTRA Record's PC system requirements come from its official Steam store listing (read December 18, 2026). The table below shows the minimum and recommended tiers exactly as Steam lists them; anything the listing has not published is marked *Not yet announced*.
@@ -35,6 +35,8 @@ Fate/EXTRA Record's PC system requirements come from its official Steam store li
 </tbody>
 </table>
 </div>
+
+{{< gpu-check >}}
 
 {{< ad >}}
 

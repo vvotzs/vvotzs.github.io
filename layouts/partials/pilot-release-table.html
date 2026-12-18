@@ -1,0 +1,232 @@
+{{- /* Release time by region module on release-date pages.
+       - Outputs nothing when the publisher/store has NOT published a specific UTC unlock time
+         (no hour is ever invented from a date-only announcement).
+       - A game can have more than one official schedule (e.g. PS5 and Xbox store listings).
+       - Every row is converted from the official UTC time shown in the source link. */ -}}
+{{- $slug := .Section -}}
+{{- $games := dict
+  "ananta" (dict
+    "name" "Ananta"
+    "schedules" (slice
+      (dict
+        "utc" "2027-01-15T02:00:00Z"
+        "utc_text" "Friday, 15 January 2027 at 02:00 UTC"
+        "source_url" "https://store.playstation.com/en-gb/product/HP7588-PPSA18051_00-0779737801174498"
+        "source_name" "PlayStation Store listing (15/1/2027 02:00 AM UTC)"
+        "source_url2" "https://www.anantagame.com/"
+        "source_name2" "official ANANTA website"
+        "rows" (slice
+          (dict "region" "Pacific (PT)" "time" "Thursday, January 14, 2027 at 6:00 PM PST" "shift" "previous day")
+          (dict "region" "Eastern (ET)" "time" "Thursday, January 14, 2027 at 9:00 PM EST" "shift" "previous day")
+          (dict "region" "UK (GMT)" "time" "Friday, January 15, 2027 at 2:00 AM GMT" "shift" "")
+          (dict "region" "Central Europe (CET)" "time" "Friday, January 15, 2027 at 3:00 AM CET" "shift" "")
+          (dict "region" "India (IST)" "time" "Friday, January 15, 2027 at 7:30 AM IST" "shift" "")
+          (dict "region" "Singapore / Beijing (SGT/CST)" "time" "Friday, January 15, 2027 at 10:00 AM SGT/CST" "shift" "")
+          (dict "region" "Japan (JST)" "time" "Friday, January 15, 2027 at 11:00 AM JST" "shift" "")
+          (dict "region" "Sydney (AEDT)" "time" "Friday, January 15, 2027 at 1:00 PM AEDT" "shift" "")
+        )
+        "note" "The release moment is 15 January 2027 at 02:00 UTC on PC (Steam and NetEase client), PS5, iOS and Android. No platform has a separate official unlock time. Steam shows January 14 because 02:00 UTC is the evening of January 14 in US Pacific time — it is the same launch moment."
+      )
+    )
+  )
+  "armatus" (dict
+    "name" "Armatus"
+    "schedules" (slice
+      (dict
+        "utc" "2027-01-07T17:00:00Z"
+        "utc_text" "Thursday, 7 January 2027 at 17:00 UTC"
+        "source_url" "https://store.playstation.com/en-us/concept/10017555/"
+        "source_name" "US PlayStation Store listing (1/7/2027 05:00 PM UTC)"
+        "source_url2" "https://store.steampowered.com/news/app/3660710/view/693144122046809554"
+        "source_name2" "Fictions launch-date announcement (27 August 2026)"
+        "rows" (slice
+          (dict "region" "Pacific (PT)" "time" "Thursday, January 7, 2027 at 9:00 AM PST" "shift" "")
+          (dict "region" "Eastern (ET)" "time" "Thursday, January 7, 2027 at 12:00 PM EST" "shift" "")
+          (dict "region" "UK (GMT)" "time" "Thursday, January 7, 2027 at 5:00 PM GMT" "shift" "")
+          (dict "region" "Central Europe (CET)" "time" "Thursday, January 7, 2027 at 6:00 PM CET" "shift" "")
+          (dict "region" "India (IST)" "time" "Thursday, January 7, 2027 at 10:30 PM IST" "shift" "")
+          (dict "region" "Singapore / Beijing (SGT/CST)" "time" "Friday, January 8, 2027 at 1:00 AM SGT/CST" "shift" "next day")
+          (dict "region" "Japan (JST)" "time" "Friday, January 8, 2027 at 2:00 AM JST" "shift" "next day")
+          (dict "region" "Sydney (AEDT)" "time" "Friday, January 8, 2027 at 4:00 AM AEDT" "shift" "next day")
+        )
+        "note" "The 17:00 UTC time is the PS5 unlock time listed on the US PlayStation Store. Fictions announced January 7, 2027 for all platforms but has not announced a separate unlock hour for Steam, Xbox Series X|S or Nintendo Switch 2."
+      )
+    )
+  )
+  "danganronpa-2x2" (dict
+    "name" "Danganronpa 2x2"
+    "schedules" (slice
+      (dict
+        "label" "PlayStation 5 — US PlayStation Store unlock"
+        "utc" "2027-01-14T08:00:00Z"
+        "utc_text" "Thursday, 14 January 2027 at 08:00 UTC"
+        "source_url" "https://store.playstation.com/en-us/concept/10016381/"
+        "source_name" "US PlayStation Store listing (1/14/2027 08:00 AM UTC)"
+        "source_url2" "https://www.spike-chunsoft.com/news/danganronpa-2x2-scheduled-for-release-in-north-america-and-europe/"
+        "source_name2" "Spike Chunsoft release-date announcement (9 September 2026)"
+        "rows" (slice
+          (dict "region" "Pacific (PT)" "time" "Thursday, January 14, 2027 at 12:00 AM PST" "shift" "")
+          (dict "region" "Eastern (ET)" "time" "Thursday, January 14, 2027 at 3:00 AM EST" "shift" "")
+          (dict "region" "UK (GMT)" "time" "Thursday, January 14, 2027 at 8:00 AM GMT" "shift" "")
+          (dict "region" "Central Europe (CET)" "time" "Thursday, January 14, 2027 at 9:00 AM CET" "shift" "")
+          (dict "region" "India (IST)" "time" "Thursday, January 14, 2027 at 1:30 PM IST" "shift" "")
+          (dict "region" "Singapore / Beijing (SGT/CST)" "time" "Thursday, January 14, 2027 at 4:00 PM SGT/CST" "shift" "")
+          (dict "region" "Japan (JST)" "time" "Thursday, January 14, 2027 at 5:00 PM JST" "shift" "")
+          (dict "region" "Sydney (AEDT)" "time" "Thursday, January 14, 2027 at 7:00 PM AEDT" "shift" "")
+        )
+        "note" "Spike Chunsoft announces January 14, 2027 for North America, Europe and Japan. The US PlayStation Store lists 08:00 UTC and the US Microsoft Store lists 05:00 UTC; Nintendo eShop and Epic Games Store list the date only, and Steam lists January 13, 2027 (date only)."
+      )
+      (dict
+        "label" "Xbox Series X|S — US Microsoft Store unlock"
+        "utc" "2027-01-14T05:00:00Z"
+        "utc_text" "Thursday, 14 January 2027 at 05:00 UTC"
+        "source_url" "https://www.xbox.com/en-US/games/store/danganronpa-2x2-pre-order/9nhjtr24r7hn"
+        "source_name" "US Microsoft Store listing (1/14/2027 05:00 AM UTC)"
+        "source_url2" "https://www.spike-chunsoft.com/news/danganronpa-2x2-scheduled-for-release-in-north-america-and-europe/"
+        "source_name2" "Spike Chunsoft release-date announcement (9 September 2026)"
+        "rows" (slice
+          (dict "region" "Pacific (PT)" "time" "Wednesday, January 13, 2027 at 9:00 PM PST" "shift" "previous day")
+          (dict "region" "Eastern (ET)" "time" "Thursday, January 14, 2027 at 12:00 AM EST" "shift" "")
+          (dict "region" "UK (GMT)" "time" "Thursday, January 14, 2027 at 5:00 AM GMT" "shift" "")
+          (dict "region" "Central Europe (CET)" "time" "Thursday, January 14, 2027 at 6:00 AM CET" "shift" "")
+          (dict "region" "India (IST)" "time" "Thursday, January 14, 2027 at 10:30 AM IST" "shift" "")
+          (dict "region" "Singapore / Beijing (SGT/CST)" "time" "Thursday, January 14, 2027 at 1:00 PM SGT/CST" "shift" "")
+          (dict "region" "Japan (JST)" "time" "Thursday, January 14, 2027 at 2:00 PM JST" "shift" "")
+          (dict "region" "Sydney (AEDT)" "time" "Thursday, January 14, 2027 at 4:00 PM AEDT" "shift" "")
+        )
+        "note" "The US Microsoft Store lists a 05:00 UTC unlock on January 14 for the Xbox Series X|S version (three hours before the PlayStation Store time). Nintendo eShop and Epic Games Store list the date only; Steam lists January 13, 2027 (date only)."
+      )
+    )
+  )
+  "stranger-than-heaven" (dict
+    "name" "Stranger Than Heaven"
+    "schedules" (slice
+      (dict
+        "utc" "2027-01-15T05:00:00Z"
+        "utc_text" "Friday, 15 January 2027 at 05:00 UTC"
+        "source_url" "https://www.playstation.com/en-us/games/stranger-than-heaven/"
+        "source_name" "US PlayStation Store listing (1/15/2027 05:00 AM UTC)"
+        "source_url2" "https://store.steampowered.com/app/4260840/STRANGER_THAN_HEAVEN/"
+        "source_name2" "Steam store page (05:00 UTC unlock)"
+        "rows" (slice
+          (dict "region" "Pacific (PT)" "time" "Thursday, January 14, 2027 at 9:00 PM PST" "shift" "previous day")
+          (dict "region" "Eastern (ET)" "time" "Friday, January 15, 2027 at 12:00 AM EST" "shift" "")
+          (dict "region" "UK (GMT)" "time" "Friday, January 15, 2027 at 5:00 AM GMT" "shift" "")
+          (dict "region" "Central Europe (CET)" "time" "Friday, January 15, 2027 at 6:00 AM CET" "shift" "")
+          (dict "region" "India (IST)" "time" "Friday, January 15, 2027 at 10:30 AM IST" "shift" "")
+          (dict "region" "Singapore / Beijing (SGT/CST)" "time" "Friday, January 15, 2027 at 1:00 PM SGT/CST" "shift" "")
+          (dict "region" "Japan (JST)" "time" "Friday, January 15, 2027 at 2:00 PM JST" "shift" "")
+          (dict "region" "Sydney (AEDT)" "time" "Friday, January 15, 2027 at 4:00 PM AEDT" "shift" "")
+        )
+        "note" "The US PlayStation Store and the Steam listing give 05:00 UTC on January 15; PlayStation Store pages outside the Americas show local midnight on January 15 in each store's time zone. SEGA has not published its own hour chart. Steam shows January 14 because 05:00 UTC on January 15 falls on the evening of January 14 in US Pacific time."
+      )
+    )
+  )
+  "tankrat" (dict
+    "name" "TankRat"
+    "schedules" (slice
+      (dict
+        "utc" "2027-01-15T05:00:00Z"
+        "utc_text" "Friday, 15 January 2027 at 05:00 UTC"
+        "source_url" "https://store.playstation.com/en-us/concept/10005291"
+        "source_name" "US PlayStation Store listing (1/15/2027 05:00 AM UTC)"
+        "source_url2" "https://store.steampowered.com/app/1637460/TankRat/"
+        "source_name2" "Steam store page (date only)"
+        "rows" (slice
+          (dict "region" "Pacific (PT)" "time" "Thursday, January 14, 2027 at 9:00 PM PST" "shift" "previous day")
+          (dict "region" "Eastern (ET)" "time" "Friday, January 15, 2027 at 12:00 AM EST" "shift" "")
+          (dict "region" "UK (GMT)" "time" "Friday, January 15, 2027 at 5:00 AM GMT" "shift" "")
+          (dict "region" "Central Europe (CET)" "time" "Friday, January 15, 2027 at 6:00 AM CET" "shift" "")
+          (dict "region" "India (IST)" "time" "Friday, January 15, 2027 at 10:30 AM IST" "shift" "")
+          (dict "region" "Singapore / Beijing (SGT/CST)" "time" "Friday, January 15, 2027 at 1:00 PM SGT/CST" "shift" "")
+          (dict "region" "Japan (JST)" "time" "Friday, January 15, 2027 at 2:00 PM JST" "shift" "")
+          (dict "region" "Sydney (AEDT)" "time" "Friday, January 15, 2027 at 4:00 PM AEDT" "shift" "")
+        )
+        "note" "The US PlayStation Store lists 05:00 UTC on January 15; Steam lists the date only and has not published an unlock hour. Kepler Interactive and Alpha Channel announced January 15, 2027 for PS5 and PC (Steam and Epic Games Store)."
+      )
+    )
+  )
+  "tropico-7" (dict
+    "name" "Tropico 7"
+    "schedules" (slice
+      (dict
+        "utc" "2027-01-28T14:00:00Z"
+        "utc_text" "Thursday, 28 January 2027 at 14:00 UTC"
+        "source_url" "https://store.playstation.com/en-us/concept/10005193"
+        "source_name" "US PlayStation Store listing (1/28/2027 02:00 PM UTC)"
+        "source_url2" "https://store.steampowered.com/app/1853440/Tropico_7/"
+        "source_name2" "Steam store page (date only)"
+        "rows" (slice
+          (dict "region" "Pacific (PT)" "time" "Thursday, January 28, 2027 at 6:00 AM PST" "shift" "")
+          (dict "region" "Eastern (ET)" "time" "Thursday, January 28, 2027 at 9:00 AM EST" "shift" "")
+          (dict "region" "UK (GMT)" "time" "Thursday, January 28, 2027 at 2:00 PM GMT" "shift" "")
+          (dict "region" "Central Europe (CET)" "time" "Thursday, January 28, 2027 at 3:00 PM CET" "shift" "")
+          (dict "region" "India (IST)" "time" "Thursday, January 28, 2027 at 7:30 PM IST" "shift" "")
+          (dict "region" "Singapore / Beijing (SGT/CST)" "time" "Thursday, January 28, 2027 at 10:00 PM SGT/CST" "shift" "")
+          (dict "region" "Japan (JST)" "time" "Thursday, January 28, 2027 at 11:00 PM JST" "shift" "")
+          (dict "region" "Sydney (AEDT)" "time" "Friday, January 29, 2027 at 1:00 AM AEDT" "shift" "next day")
+        )
+        "note" "The US PlayStation Store and Xbox store list a 14:00 UTC unlock; Steam lists the date only. Kalypso Media announced January 28, 2027, and Deluxe Edition pre-orders include 48 hours of advance access from January 26, 2027 (PS5 Deluxe listing: 14:00 UTC on January 26)."
+      )
+    )
+  )
+  "fate-extra-record" (dict
+    "name" "Fate/EXTRA Record"
+    "schedules" (slice
+      (dict
+        "utc" "2027-01-28T05:00:00Z"
+        "utc_text" "Thursday, 28 January 2027 at 05:00 UTC"
+        "source_url" "https://store.playstation.com/en-us/concept/10019493"
+        "source_name" "US PlayStation Store listing (1/28/2027 05:00 AM UTC)"
+        "source_url2" "https://fate-extra-record.typemoon.com/news/?article_id=71133"
+        "source_name2" "Fate/EXTRA Record official release-date news (3 September 2026)"
+        "rows" (slice
+          (dict "region" "Pacific (PT)" "time" "Wednesday, January 27, 2027 at 9:00 PM PST" "shift" "previous day")
+          (dict "region" "Eastern (ET)" "time" "Thursday, January 28, 2027 at 12:00 AM EST" "shift" "")
+          (dict "region" "UK (GMT)" "time" "Thursday, January 28, 2027 at 5:00 AM GMT" "shift" "")
+          (dict "region" "Central Europe (CET)" "time" "Thursday, January 28, 2027 at 6:00 AM CET" "shift" "")
+          (dict "region" "India (IST)" "time" "Thursday, January 28, 2027 at 10:30 AM IST" "shift" "")
+          (dict "region" "Singapore / Beijing (SGT/CST)" "time" "Thursday, January 28, 2027 at 1:00 PM SGT/CST" "shift" "")
+          (dict "region" "Japan (JST)" "time" "Thursday, January 28, 2027 at 2:00 PM JST" "shift" "")
+          (dict "region" "Sydney (AEDT)" "time" "Thursday, January 28, 2027 at 4:00 PM AEDT" "shift" "")
+        )
+        "note" "The US PlayStation Store lists 05:00 UTC on January 28 and the UK PlayStation Store lists 00:00 UTC on January 28 for that store; Steam and Nintendo eShop list the date only. Aniplex and TYPE-MOON announced January 28, 2027 worldwide."
+      )
+    )
+  )
+-}}
+{{- $d := index $games $slug -}}
+{{- if $d -}}
+<section class="pilot-module pilot-schedule" aria-labelledby="pilot-schedule-h">
+  <h2 id="pilot-schedule-h">{{ $d.name }} release time by region</h2>
+  {{- range $s := $d.schedules }}
+  {{- with $s.label }}
+  <h3 class="pilot-subhead">{{ . }}</h3>
+  {{- end }}
+  <div class="local-time-box">
+    <div class="local-time-main">
+      <p class="local-time-label">Your local time</p>
+      <p class="local-time-value" data-local-time data-release-utc="{{ $s.utc }}">Calculating…</p>
+    </div>
+    <div class="local-time-count">
+      <span class="countdown-label">Countdown</span>
+      <span class="countdown" data-countdown data-release-utc="{{ $s.utc }}" data-released-text="Out now">Calculating…</span>
+    </div>
+  </div>
+  <div class="table-wrap">
+    <table class="data-table schedule-table">
+      <thead><tr><th scope="col">Region</th><th scope="col">Local time</th></tr></thead>
+      <tbody>
+        {{- range $s.rows }}
+        <tr>
+          <th scope="row">{{ .region }}</th>
+          <td>{{ .time }}{{ with .shift }} <span class="day-shift">{{ . }}</span>{{ end }}</td>
+        </tr>
+        {{- end }}
+      </tbody>
+    </table>
+  </div>
+  <p class="pilot-note"><strong>Source UTC time:</strong> {{ $s.utc_text }} — <a href="{{ $s.source_url }}" target="_blank" rel="noopener">{{ $s.source_name }}</a>; <a href="{{ $s.source_url2 }}" target="_blank" rel="noopener">{{ $s.source_name2 }}</a>. {{ $s.note }}</p>
+  {{- end }}
+</section>
+{{- end -}}

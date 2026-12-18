@@ -16,10 +16,10 @@ answer: "Armatus releases on Thursday, January 7, 2027. Fictions announced Janua
 sources:
   - title: "Steam — Armatus store page (release date January 7, 2027)"
     url: "https://store.steampowered.com/app/3660710/Armatus/"
-  - title: "Steam Web API — appdetails for app 3660710 (read December 18, 2026)"
-    url: "https://store.steampowered.com/api/appdetails?appids=3660710"
+  - title: "Steam store — app page (read December 18, 2026)"
+    url: "https://store.steampowered.com/app/3660710/"
   - title: "Fictions / Counterplay Games — Armatus Launches January 7th, 2027 (August 27, 2026, Steam announcement)"
-    url: "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1842212951300473"
+    url: "https://store.steampowered.com/news/app/3660710/view/693144122046809554"
   - title: "PlayStation Store — Armatus (1/7/2027 05:00 PM UTC)"
     url: "https://store.playstation.com/en-us/concept/10017555/"
 ---
