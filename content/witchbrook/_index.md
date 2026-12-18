@@ -37,8 +37,11 @@ Witchbrook is a pixel-art witch life-sim and social RPG from Chucklefish and co-
 
 <div class="yt-facade" data-yt-id="upnkhFNuD_w" data-yt-title="Witchbrook - Release Date Trailer">
   <a class="yt-facade-link" href="https://www.youtube.com/watch?v=upnkhFNuD_w" target="_blank" rel="noopener" aria-label="Play Witchbrook Release Date Trailer on YouTube">
-    <img src="/images/games/witchbrook-trailer.webp" alt="Witchbrook Release Date Trailer — official Chucklefish YouTube thumbnail" width="1280" height="720" loading="lazy" decoding="async">
-    <span class="yt-play" aria-hidden="true">▶</span>
+    <span class="yt-facade-thumb">
+      <img src="/images/games/witchbrook-trailer.webp" alt="Witchbrook Release Date Trailer — official Chucklefish YouTube thumbnail" width="1280" height="720" loading="lazy" decoding="async">
+      <span class="yt-play" aria-hidden="true">▶</span>
+    </span>
+    <span class="yt-watch">Watch on YouTube ↗</span>
   </a>
 </div>
 <p class="media-credit">Official trailer from the <a href="https://www.youtube.com/@Chucklefish" target="_blank" rel="noopener">Chucklefish YouTube channel</a> (28 October 2026).</p>

@@ -43,8 +43,11 @@ Titan Quest II is a Greek-mythology action RPG from Grimlore Games, published by
 
 <div class="yt-facade" data-yt-id="Qp_vD4Xza8A" data-yt-title="Titan Quest II | Release Date Trailer">
   <a class="yt-facade-link" href="https://www.youtube.com/watch?v=Qp_vD4Xza8A" target="_blank" rel="noopener" aria-label="Play Titan Quest II Release Date Trailer on YouTube">
-    <img src="/images/games/titan-quest-2-trailer.webp" alt="Titan Quest II Release Date Trailer — official THQ Nordic YouTube thumbnail" width="1280" height="720" loading="lazy" decoding="async">
-    <span class="yt-play" aria-hidden="true">▶</span>
+    <span class="yt-facade-thumb">
+      <img src="/images/games/titan-quest-2-trailer.webp" alt="Titan Quest II Release Date Trailer — official THQ Nordic YouTube thumbnail" width="1280" height="720" loading="lazy" decoding="async">
+      <span class="yt-play" aria-hidden="true">▶</span>
+    </span>
+    <span class="yt-watch">Watch on YouTube ↗</span>
   </a>
 </div>
 <p class="media-credit">Official trailer from the <a href="https://www.youtube.com/@thqnordic" target="_blank" rel="noopener">THQ Nordic YouTube channel</a> (23 September 2026).</p>

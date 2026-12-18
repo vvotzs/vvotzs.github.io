@@ -41,8 +41,11 @@ Danganronpa 2x2 is a high-speed deductive action game from Spike Chunsoft and de
 
 <div class="yt-facade" data-yt-id="kaYwJ6wq5cs" data-yt-title="Danganronpa 2x2 - Introduction Trailer">
   <a class="yt-facade-link" href="https://www.youtube.com/watch?v=kaYwJ6wq5cs" target="_blank" rel="noopener" aria-label="Play Danganronpa 2x2 - Introduction Trailer on YouTube">
-    <img src="/images/games/danganronpa-2x2-trailer.webp" alt="Danganronpa 2x2 - Introduction Trailer — official Spike Chunsoft YouTube thumbnail" width="960" height="540" loading="lazy" decoding="async">
-    <span class="yt-play" aria-hidden="true">▶</span>
+    <span class="yt-facade-thumb">
+      <img src="/images/games/danganronpa-2x2-trailer.webp" alt="Danganronpa 2x2 - Introduction Trailer — official Spike Chunsoft YouTube thumbnail" width="960" height="540" loading="lazy" decoding="async">
+      <span class="yt-play" aria-hidden="true">▶</span>
+    </span>
+    <span class="yt-watch">Watch on YouTube ↗</span>
   </a>
 </div>
 <p class="media-credit">Official trailer from the <a href="https://www.youtube.com/@SpikeChunsoft_eng" target="_blank" rel="noopener">Spike Chunsoft YouTube channel</a> (9 September 2026).</p>

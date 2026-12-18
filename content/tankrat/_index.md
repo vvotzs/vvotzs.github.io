@@ -43,8 +43,11 @@ TankRat is a single-player vehicular action-adventure from Alpha Channel, publis
 
 <div class="yt-facade" data-yt-id="RtZDfIqxbYE" data-yt-title="TankRat | Release Date Trailer">
   <a class="yt-facade-link" href="https://www.youtube.com/watch?v=RtZDfIqxbYE" target="_blank" rel="noopener" aria-label="Play TankRat Release Date Trailer on YouTube">
-    <img src="/images/games/tankrat-trailer.webp" alt="TankRat Release Date Trailer — official TankRat YouTube thumbnail" width="1280" height="720" loading="lazy" decoding="async">
-    <span class="yt-play" aria-hidden="true">▶</span>
+    <span class="yt-facade-thumb">
+      <img src="/images/games/tankrat-trailer.webp" alt="TankRat Release Date Trailer — official TankRat YouTube thumbnail" width="1280" height="720" loading="lazy" decoding="async">
+      <span class="yt-play" aria-hidden="true">▶</span>
+    </span>
+    <span class="yt-watch">Watch on YouTube ↗</span>
   </a>
 </div>
 <p class="media-credit">Official trailer from the <a href="https://www.youtube.com/@playtankrat" target="_blank" rel="noopener">TankRat YouTube channel</a> (25 August 2026).</p>

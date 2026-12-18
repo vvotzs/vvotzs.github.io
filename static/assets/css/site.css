@@ -110,11 +110,15 @@ a:hover { color: var(--accent-strong); }
   gap: 20px; padding-top: 18px; padding-bottom: 10px;
 }
 .game-card {
+  position: relative; cursor: pointer;
   display: flex; flex-direction: column; gap: 14px;
   background: #fff; border: 1px solid var(--line); border-radius: var(--r-lg);
   padding: 22px; box-shadow: var(--shadow-1);
   min-width: 0;
 }
+.game-card:active { background: #f7f7f7; }
+.game-card-title a::after { content: ""; position: absolute; inset: 0; z-index: 1; }
+.game-card-cover, .game-latest li a, .game-card .btn { position: relative; z-index: 2; }
 .pill {
   display: inline-block; align-self: flex-start;
   padding: 3px 10px; border-radius: 999px;
@@ -137,7 +141,7 @@ a:hover { color: var(--accent-strong); }
   border-radius: var(--r-md); padding: 10px 14px;
 }
 .countdown-label { font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--ink-3); }
-.countdown { font-family: var(--mono); font-size: 20px; font-weight: 700; line-height: 1.3; font-variant-numeric: tabular-nums; color: #141414; letter-spacing: -0.01em; }
+.countdown { font-family: var(--mono); font-size: 20px; font-weight: 700; line-height: 1.3; font-variant-numeric: tabular-nums; color: #141414; letter-spacing: -0.01em; white-space: nowrap; }
 
 .game-latest { margin-top: 2px; }
 .game-latest-label { margin: 0 0 6px; font-size: 12.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: var(--ink-3); }
@@ -595,15 +599,18 @@ html.ga-debug .ga-slot:has(ins.adsbygoogle[data-ad-status="filled"])::after { di
 .cal-week-title { margin: 0 0 7px; font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--ink-3); font-weight: 700; }
 .cal-rows { display: grid; gap: 8px; }
 .cal-row {
+  position: relative; cursor: pointer;
   display: grid; grid-template-columns: 60px 144px minmax(0, 1fr) auto;
   gap: 14px; align-items: center; padding: 10px 12px;
   border: 1px solid var(--line); border-radius: var(--r-md);
   background: #fff; box-shadow: var(--shadow-1);
 }
+.cal-row:active { background: #f7f7f7; }
+.cal-name a::after { content: ""; position: absolute; inset: 0; z-index: 1; }
 .cal-dateblock { display: flex; flex-direction: column; align-items: center; justify-content: center; align-self: stretch; border-right: 1px solid var(--line); padding-right: 10px; }
 .cal-day { font-size: 26px; font-weight: 800; line-height: 1.05; letter-spacing: -.02em; color: #141414; }
 .cal-dow { font-size: 11px; font-weight: 700; letter-spacing: .06em; color: var(--ink-3); }
-.cal-thumb-link { display: block; line-height: 0; }
+.cal-thumb-link { position: relative; z-index: 2; display: block; line-height: 0; }
 .cal-thumb { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 8px; border: 1px solid var(--line); background: var(--panel-2); }
 .cal-info { min-width: 0; }
 .cal-name { margin: 0 0 2px; font-size: 17px; font-weight: 700; line-height: 1.25; letter-spacing: -.01em; }
@@ -635,8 +642,17 @@ html.ga-debug .ga-slot:has(ins.adsbygoogle[data-ad-status="filled"])::after { di
   .cal-tags li { font-size: 10px; padding: 0 6px; }
   .cal-meta { grid-column: 2 / -1; flex-direction: row; align-items: center; justify-content: space-between; text-align: left; min-width: 0; gap: 8px; border-top: 1px solid var(--line); padding-top: 5px; }
   .cal-price { font-size: 13px; }
-  .cal-count { flex-direction: row; align-items: baseline; gap: 6px; }
+  .cal-count { flex-direction: row; align-items: baseline; gap: 6px; min-width: 0; }
+  .cal-count .countdown { font-size: 14px; }
   .cal-meta .countdown { font-size: 14px; }
+}
+
+/* Narrow phones (360px): keep the price and one-line countdown on the same row */
+@media (max-width: 374px) {
+  .cal-meta { gap: 4px; }
+  .cal-count { gap: 4px; }
+  .cal-count .countdown-label { font-size: 11px; }
+  .cal-count .countdown { font-size: 13px; }
 }
 
 /* ---------- /games/ (Game8-style grid: 2 cols mobile, 5 cols desktop) ---------- */
@@ -646,7 +662,8 @@ html.ga-debug .ga-slot:has(ins.adsbygoogle[data-ad-status="filled"])::after { di
 .games-group { margin-top: 16px; }
 .games-group-title { margin: 0 0 8px; font-size: 13px; font-weight: 800; text-transform: uppercase; letter-spacing: .07em; color: var(--ink-3); }
 .games-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-.gcard { display: flex; flex-direction: column; text-decoration: none; color: #141414; min-width: 0; }
+.gcard { display: flex; flex-direction: column; text-decoration: none; color: #141414; min-width: 0; border-radius: var(--r-sm); }
+.gcard:active { background: #f7f7f7; }
 .gcard-cover { display: block; line-height: 0; }
 .gcard-cover img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 10px; border: 1px solid var(--line); background: var(--panel-2); }
 .gcard-name { display: block; margin-top: 6px; font-size: 14px; font-weight: 700; line-height: 1.3; }
@@ -719,7 +736,8 @@ html.ga-debug .ga-slot:has(ins.adsbygoogle[data-ad-status="filled"])::after { di
 
 /* Click-to-load YouTube facade (no YouTube request until play is pressed) */
 .yt-facade { position: relative; margin: 14px 0 6px; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: var(--panel-2); }
-.yt-facade-link { position: relative; display: block; line-height: 0; }
+.yt-facade-link { position: relative; display: block; line-height: 0; text-decoration: none; }
+.yt-facade-thumb { position: relative; display: block; line-height: 0; }
 .yt-facade-link img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
 .yt-play {
   position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
@@ -729,6 +747,12 @@ html.ga-debug .ga-slot:has(ins.adsbygoogle[data-ad-status="filled"])::after { di
   box-shadow: 0 4px 16px rgba(0, 0, 0, .28);
 }
 .yt-facade-link:hover .yt-play { background: var(--accent); }
+.yt-watch {
+  display: block; padding: 8px 12px; border-top: 1px solid var(--line); background: #fff;
+  font-family: var(--font); font-size: 12px; font-weight: 700; line-height: 1.35; letter-spacing: .01em;
+  color: var(--ink-2); text-align: right;
+}
+.yt-facade-link:hover .yt-watch { color: var(--accent); }
 .yt-frame { position: relative; aspect-ratio: 16 / 9; background: #000; }
 .yt-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 .media-credit { margin: 4px 0 14px; font-size: 12.5px; line-height: 1.45; color: var(--ink-3); }

@@ -39,8 +39,11 @@ Armatus is a third-person roguelite shooter developed by Counterplay Games (the 
 
 <div class="yt-facade" data-yt-id="wHS8FhjKEo0" data-yt-title="Armatus | Launch Trailer">
   <a class="yt-facade-link" href="https://www.youtube.com/watch?v=wHS8FhjKEo0" target="_blank" rel="noopener" aria-label="Play Armatus Launch Trailer on YouTube">
-    <img src="/images/games/armatus-trailer.webp" alt="Armatus Launch Trailer — official Fictions YouTube thumbnail" width="1280" height="720" loading="lazy" decoding="async">
-    <span class="yt-play" aria-hidden="true">▶</span>
+    <span class="yt-facade-thumb">
+      <img src="/images/games/armatus-trailer.webp" alt="Armatus Launch Trailer — official Fictions YouTube thumbnail" width="1280" height="720" loading="lazy" decoding="async">
+      <span class="yt-play" aria-hidden="true">▶</span>
+    </span>
+    <span class="yt-watch">Watch on YouTube ↗</span>
   </a>
 </div>
 <p class="media-credit">Official trailer from the <a href="https://www.youtube.com/@fictionsinc" target="_blank" rel="noopener">Fictions YouTube channel</a> (16 December 2026, 1:11).</p>

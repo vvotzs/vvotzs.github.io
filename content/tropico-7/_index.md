@@ -39,8 +39,11 @@ Tropico 7 is a city-builder and political simulation from Gaming Minds Studios, 
 
 <div class="yt-facade" data-yt-id="tSDS-1HDFas" data-yt-title="Tropico 7 | Pre-Order Trailer (US)">
   <a class="yt-facade-link" href="https://www.youtube.com/watch?v=tSDS-1HDFas" target="_blank" rel="noopener" aria-label="Play Tropico 7 Pre-Order Trailer on YouTube">
-    <img src="/images/games/tropico-7-trailer.webp" alt="Tropico 7 Pre-Order Trailer — official Kalypso Media YouTube thumbnail" width="1280" height="720" loading="lazy" decoding="async">
-    <span class="yt-play" aria-hidden="true">▶</span>
+    <span class="yt-facade-thumb">
+      <img src="/images/games/tropico-7-trailer.webp" alt="Tropico 7 Pre-Order Trailer — official Kalypso Media YouTube thumbnail" width="1280" height="720" loading="lazy" decoding="async">
+      <span class="yt-play" aria-hidden="true">▶</span>
+    </span>
+    <span class="yt-watch">Watch on YouTube ↗</span>
   </a>
 </div>
 <p class="media-credit">Official trailer from the <a href="https://www.youtube.com/@KalypsoMediaGroup" target="_blank" rel="noopener">Kalypso Media YouTube channel</a> (20 October 2026).</p>

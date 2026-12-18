@@ -41,8 +41,11 @@ Fate/EXTRA Record is a dungeon exploration RPG remake of the original Fate/EXTRA
 
 <div class="yt-facade" data-yt-id="rADbp-MwLdY" data-yt-title="Fate/EXTRA Record - Digital Pre-Order &amp; Demo Release Date Announcement Trailer">
   <a class="yt-facade-link" href="https://www.youtube.com/watch?v=rADbp-MwLdY" target="_blank" rel="noopener" aria-label="Play Fate/EXTRA Record Digital Pre-Order and Demo Release Date Announcement Trailer on YouTube">
-    <img src="/images/games/fate-extra-record-trailer.webp" alt="Fate/EXTRA Record Digital Pre-Order and Demo Release Date Announcement Trailer — official TYPE-MOON GAMES YouTube thumbnail" width="1280" height="720" loading="lazy" decoding="async">
-    <span class="yt-play" aria-hidden="true">▶</span>
+    <span class="yt-facade-thumb">
+      <img src="/images/games/fate-extra-record-trailer.webp" alt="Fate/EXTRA Record Digital Pre-Order and Demo Release Date Announcement Trailer — official TYPE-MOON GAMES YouTube thumbnail" width="1280" height="720" loading="lazy" decoding="async">
+      <span class="yt-play" aria-hidden="true">▶</span>
+    </span>
+    <span class="yt-watch">Watch on YouTube ↗</span>
   </a>
 </div>
 <p class="media-credit">Official trailer from the <a href="https://www.youtube.com/@TYPE-MOON_GAMES" target="_blank" rel="noopener">TYPE-MOON GAMES YouTube channel</a> (3 December 2026).</p>

@@ -51,8 +51,11 @@ The <a href="https://store.steampowered.com/app/4814120/ANANTA/" target="_blank"
 
 <div class="yt-facade" data-yt-id="VnFwQQD3z1U" data-yt-title="ANANTA Game Overview Trailer">
   <a class="yt-facade-link" href="https://www.youtube.com/watch?v=VnFwQQD3z1U" target="_blank" rel="noopener" aria-label="Play ANANTA Game Overview Trailer on YouTube">
-    <img src="/images/games/ananta-trailer.webp" alt="ANANTA Game Overview Trailer — official Ananta YouTube thumbnail" width="1280" height="720" loading="lazy" decoding="async">
-    <span class="yt-play" aria-hidden="true">▶</span>
+    <span class="yt-facade-thumb">
+      <img src="/images/games/ananta-trailer.webp" alt="ANANTA Game Overview Trailer — official Ananta YouTube thumbnail" width="1280" height="720" loading="lazy" decoding="async">
+      <span class="yt-play" aria-hidden="true">▶</span>
+    </span>
+    <span class="yt-watch">Watch on YouTube ↗</span>
   </a>
 </div>
 <p class="media-credit">Official trailer from the <a href="https://www.youtube.com/@Ananta_Game" target="_blank" rel="noopener">Ananta YouTube channel</a> (8 December 2026, 8:13).</p>

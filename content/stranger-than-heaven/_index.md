@@ -45,8 +45,11 @@ Stranger Than Heaven is a single-player action-adventure from Ryu Ga Gotoku Stud
 
 <div class="yt-facade" data-yt-id="rZlWHjOdXo4" data-yt-title="STRANGER THAN HEAVEN | First Official Trailer">
   <a class="yt-facade-link" href="https://www.youtube.com/watch?v=rZlWHjOdXo4" target="_blank" rel="noopener" aria-label="Play STRANGER THAN HEAVEN First Official Trailer on YouTube">
-    <img src="/images/games/stranger-than-heaven-trailer.webp" alt="STRANGER THAN HEAVEN First Official Trailer — official SEGA YouTube thumbnail" width="1280" height="720" loading="lazy" decoding="async">
-    <span class="yt-play" aria-hidden="true">▶</span>
+    <span class="yt-facade-thumb">
+      <img src="/images/games/stranger-than-heaven-trailer.webp" alt="STRANGER THAN HEAVEN First Official Trailer — official SEGA YouTube thumbnail" width="1280" height="720" loading="lazy" decoding="async">
+      <span class="yt-play" aria-hidden="true">▶</span>
+    </span>
+    <span class="yt-watch">Watch on YouTube ↗</span>
   </a>
 </div>
 <p class="media-credit">Official trailer from the <a href="https://www.youtube.com/@SEGAAsiaEN" target="_blank" rel="noopener">SEGA Asia (EN) YouTube channel</a> (May 2026).</p>
