@@ -1,0 +1,53 @@
+ # Hourly Steam live player-count snapshots for the 10 release-intel games.
+ #
+# Every hour at :17 UTC this runs scripts/fetch_steam.py --players-only, which
+# calls Steam's ISteamUserStats/GetNumberOfCurrentPlayers API for each AppID in
+# data/games.json and appends {timestamp, count} to data/players/<slug>.json.
+# Unreleased games return HTTP 404 / result 42; that is recorded as-is
+# (count null, status unavailable) and never replaced with a zero.
+#
+# The workflow commits only data/players/*.json. Push-triggered site rebuilds
+# use GITHUB_TOKEN, so GitHub does not start a second workflow from this commit;
+# the next content push or manual hugo.yml run publishes the updated chart data.
+name: steam-players
+
+on:
+  schedule:
+    # GitHub Actions cron is UTC. :17 avoids the top-of-hour congestion.
+    - cron: "17 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: steam-players
+  cancel-in-progress: false
+
+jobs:
+  snapshot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Fetch current Steam player counts
+        run: python3 scripts/fetch_steam.py --players-only
+
+      - name: Commit updated player snapshots
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/players
+          if git diff --cached --quiet; then
+            echo "No player-count changes to commit."
+          else
+            git commit -m "chore(steam): hourly player-count snapshot"
+            git push
+          fi

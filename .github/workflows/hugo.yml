@@ -49,6 +49,9 @@ jobs:
       - name: Verify AdSense snippets match build_site.py
         run: python3 scripts/papermod_ads.py --check
 
+      - name: Release-intel page gate (≥3 confirmed facts per page)
+        run: python3 scripts/release_intel_gate.py --check
+
       - name: Setup Pages
         id: pages
         uses: actions/configure-pages@v5
