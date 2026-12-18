@@ -14,6 +14,12 @@ disableAliases = true
 # No tags/categories/RSS in the game-guide build: keep the sitemap lean.
 disableKinds = ["taxonomy", "term", "RSS"]
 
+# Home also emits /index.json for the client-side search (no backend).
+[outputs]
+  home = ["HTML", "JSON"]
+  section = ["HTML"]
+  page = ["HTML"]
+
 [markup]
   [markup.goldmark]
     [markup.goldmark.renderer]
@@ -22,6 +28,6 @@ disableKinds = ["taxonomy", "term", "RSS"]
       autoHeadingIDType = "github"
 
 [params]
-  description = "BrickSub publishes plain-English game guides: release dates, PC system requirements, editions, crossplay details and demo help for Stranger Than Heaven, Ananta and Titan Quest II, checked against official publisher and storefront sources."
+  description = "BrickSub publishes a week-by-week January 2027 game release calendar and plain-English guides: release dates, PC system requirements, editions, preload, Game Pass, crossplay, live Steam player counts and patch notes for 10 games, checked against official publisher and storefront sources."
   author = "Rob"
   brand = "BrickSub"

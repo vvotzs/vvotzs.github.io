@@ -5,8 +5,9 @@ description: "Titan Quest II is on PC (Steam, Epic), PS5 and Xbox Series X|S wit
 date: 2026-12-18
 lastmod: 2026-12-18
 version: "Early Access on PC · 1.0 on January 19, 2027"
-weight: 4
+weight: 8
 group: "Launch guides"
+screenshot: "/images/games/titan-quest-2-screen-5.webp"
 related:
   - release-date
   - editions

@@ -1,0 +1,52 @@
+{
+  "fetched_at": "2026-12-18T05:08:16Z",
+  "appid": 1846700,
+  "name": "Witchbrook",
+  "type": "game",
+  "is_free": false,
+  "release_date": {
+    "coming_soon": true,
+    "date": "Jan 28, 2027"
+  },
+  "coming_soon": null,
+  "price_overview": null,
+  "publishers": [
+    "Chucklefish"
+  ],
+  "developers": [
+    "Chucklefish",
+    "Robotality"
+  ],
+  "genres": [
+    "Indie",
+    "RPG",
+    "Simulation"
+  ],
+  "categories": [
+    "Single-player",
+    "Multi-player",
+    "Co-op",
+    "Online Co-op",
+    "Steam Achievements",
+    "Full controller support",
+    "DualShock Controller Support",
+    "DualShock Controller Support",
+    "DualSense Controller Support",
+    "DualSense Controller Support",
+    "Steam Cloud",
+    "Family Sharing"
+  ],
+  "platforms": {
+    "windows": true,
+    "mac": false,
+    "linux": false
+  },
+  "website": "https://witchbrook.com",
+  "header_image_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1846700/957b7e61bf8cb5e91f5dce21403a4288d78fb7b7/header.jpg?t=1795105957",
+  "header_image": "/images/games/witchbrook-header.webp",
+  "pc_requirements": {
+    "minimum": "<strong>Minimum:</strong><br><ul class=\"bb_ul\"><li>Requires a 64-bit processor and operating system<br></li><li><strong>OS:</strong> Windows 10+, 64-bit only<br></li><li><strong>Processor:</strong> Quad-core CPU<br></li><li><strong>Memory:</strong> 8 GB RAM<br></li><li><strong>Graphics:</strong> DX11 compatible video card with at least 4 GB VRAM<br></li><li><strong>DirectX:</strong> Version 11<br></li><li><strong>Storage:</strong> 2 GB available space</li></ul>",
+    "recommended": "<strong>Recommended:</strong><br><ul class=\"bb_ul\"><li>Requires a 64-bit processor and operating system</li></ul>"
+  },
+  "short_description": "Discover magic and mystery in Witchbrook, a spellbinding witch life-sim for up to 4-players! Start your life as the newest resident witch in the bustling seaside town of Mossport. Make friends, find love, and discover a world filled with wonder and charm on the road to graduation and beyond..."
+}

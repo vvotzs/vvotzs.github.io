@@ -24,7 +24,7 @@ There are no accounts and no membership. Every page is plain HTML built before p
 - **Google AdSense** (publisher ID `ca-pub-6092071115962598`, ad unit `4414926028`): serves the advertisements marked "Advertisements" on guide pages. The loader is requested asynchronously from every page head, and before it runs the page sets Google's Consent Mode v2 defaults for the visitor's region: nothing granted in the EEA, the UK, Switzerland, Canada, Turkey and Russia; granted elsewhere, including the United States, Japan, Hong Kong, Taiwan, Korea and Australia. Where ads are denied, no advertising cookies are set and no personalised ads are served until you allow them in the consent panel or in Google's own consent message.
 - **Google's consent message** (`fundingchoicesmessages.google.com`): the AdSense privacy message that asks visitors in the EEA, the UK and Switzerland about advertising cookies.
 - **Cloudflare Web Analytics** (`static.cloudflareinsights.com`): a cookieless page counter used to see whether the site loads at all. It sets no cookie and builds no profile of you across sites.
-- **Nothing else.** No fonts, scripts or images are loaded from third parties beyond the four services above. Game information is text only; we do not embed videos or external widgets.
+- **Nothing else.** No fonts, scripts or images are loaded from third parties beyond the four services above. Game information is text and locally hosted store header images; we do not embed videos or external widgets.
 
 ## What is stored in your browser
 

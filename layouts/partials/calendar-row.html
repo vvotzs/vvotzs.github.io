@@ -1,0 +1,26 @@
+{{- $dt := time.AsTime .release_date -}}
+{{- $filters := slice -}}
+{{- range .platform_tags }}{{ if in (slice "PC" "PS5" "Xbox" "Switch 2") . }}{{ $filters = $filters | append . }}{{ end }}{{ end -}}
+<article class="cal-row" data-month="{{ .month }}" data-platforms="{{ delimit $filters "," }}">
+  <div class="cal-dateblock" aria-hidden="true">
+    <span class="cal-day">{{ $dt.Format "02" }}</span>
+    <span class="cal-dow">{{ upper ($dt.Format "Mon") }}</span>
+  </div>
+  <a class="cal-thumb-link" href="/{{ .slug }}/" tabindex="-1" aria-hidden="true">
+    <img class="cal-thumb" src="{{ .header_image }}" alt="{{ .header_alt }}" width="460" height="215" loading="lazy" decoding="async">
+  </a>
+  <div class="cal-info">
+    <h3 class="cal-name"><a href="/{{ .slug }}/">{{ .name }}</a></h3>
+    <p class="cal-genre">{{ .genre }}</p>
+    <ul class="cal-tags" aria-label="Platforms">
+      {{- range .platform_tags }}<li>{{ . }}</li>{{- end }}
+    </ul>
+  </div>
+  <div class="cal-meta">
+    <span class="cal-price">{{ .price }}</span>
+    <span class="cal-count">
+      <span class="countdown-label">Countdown</span>
+      <span class="countdown" data-countdown data-release-utc="{{ .release_utc }}" data-released-text="Out now">Calculating…</span>
+    </span>
+  </div>
+</article>

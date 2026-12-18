@@ -5,8 +5,9 @@ description: "Official Stranger Than Heaven PC specs from Steam: Windows 11, 10 
 date: 2026-12-18
 lastmod: 2026-12-18
 version: "Pre-release · PC specs from Steam listing"
-weight: 5
+weight: 2
 group: "Launch guides"
+screenshot: "/images/games/stranger-than-heaven-screen-4.webp"
 related:
   - release-date
   - demo-download
@@ -19,6 +20,21 @@ sources:
     url: "https://store.steampowered.com/api/appdetails?appids=4260840"
 ---
 SEGA published the PC system requirements for Stranger Than Heaven on the game's Steam store page in December 2026. There are two tiers, and both target 1080p — no 1440p or 4K tier has been listed.
+
+<div class="table-wrap">
+<table class="data-table spec-table">
+<thead><tr><th scope="col">Component</th><th scope="col">Minimum</th><th scope="col">Recommended</th></tr></thead>
+<tbody>
+<tr><th scope="row">OS</th><td>Windows 11 (64-bit)</td><td>Windows 11 (64-bit)</td></tr>
+<tr><th scope="row">Processor</th><td>Intel Core i5-8400, 2.8 GHz or AMD Ryzen 5 2500X, 3.6 GHz</td><td>Intel Core i7-8700K, 3.7 GHz or AMD Ryzen 5 3600, 3.6 GHz</td></tr>
+<tr><th scope="row">Memory</th><td>10 GB RAM</td><td>16 GB RAM</td></tr>
+<tr><th scope="row">Graphics</th><td>NVIDIA GeForce RTX 2060 (6 GB) / AMD Radeon RX 5600 XT (6 GB) / Intel Arc A580 (8 GB)</td><td>NVIDIA GeForce RTX 4070 (12 GB) / AMD Radeon RX 6700 XT (12 GB) / Intel Arc B580 (12 GB)</td></tr>
+<tr><th scope="row">DirectX</th><td>Version 12</td><td>Version 12</td></tr>
+<tr><th scope="row">Storage</th><td>65 GB available space</td><td>65 GB available space</td></tr>
+<tr><th scope="row">Additional notes</th><td>Low settings, 1080p at 40 FPS with an upscaler; CPU must support AVX2 and SSE4.2</td><td>High settings, 1080p at 60 FPS without an upscaler; CPU must support AVX2 and SSE4.2</td></tr>
+</tbody>
+</table>
+</div>
 
 ## Minimum requirements (1080p Low, 40 FPS with upscaler)
 

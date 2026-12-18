@@ -7,6 +7,7 @@ lastmod: 2026-12-18
 version: "Early Access on PC · 1.0 on January 19, 2027"
 weight: 3
 group: "Launch guides"
+screenshot: "/images/games/titan-quest-2-screen-3.webp"
 related:
   - release-date
   - faq
@@ -25,6 +26,18 @@ sources:
     url: "https://steamcommunity.com/app/1154030/announcements/"
 ---
 Titan Quest II is in Early Access on PC now and launches version 1.0 on consoles and PC on January 19, 2027. The pricing and editions work differently on PC and consoles.
+
+<div class="table-wrap">
+<table class="data-table editions-table">
+<thead><tr><th scope="col">Edition</th><th scope="col">Price</th><th scope="col">What is included</th></tr></thead>
+<tbody>
+<tr><th scope="row">PC Early Access</th><td>$39.99 / €39.99 (1.0 price $49.99 / €49.99; Steam Winter Sale 34% off at $26.39)</td><td>Playable now on Steam and Epic Games Store; includes the Chelonaki companion for everyone who buys before January 19, 2027.</td></tr>
+<tr><th scope="row">Console Standard Edition (PS5, Xbox Series X|S)</th><td>$59.99 / €59.99</td><td>Base game, Cosmic Turtle Companion and 96 hours of advance access from January 15, 2027.</td></tr>
+<tr><th scope="row">Console Ultimate Edition (PS5, Xbox Series X|S)</th><td>$79.99 / €79.99</td><td>Everything in the Standard Edition plus the original Titan Quest with Ragnarök and Atlantis, playable immediately at pre-order.</td></tr>
+<tr><th scope="row">Collector's Edition — physical</th><td>$149.99 / €149.99 / £129.99</td><td>Titan Quest II, 29 cm Nemesis statue, 80 cm Greek Warrior banner, 62-page hardcover artbook, soundtrack CD, collector's box and Cosmic Turtle Companion.</td></tr>
+</tbody>
+</table>
+</div>
 
 ## PC — Early Access now, no pre-order
 

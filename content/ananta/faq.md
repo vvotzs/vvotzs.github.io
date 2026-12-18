@@ -5,8 +5,9 @@ description: "Answers to the common Ananta questions: release date and time, fre
 date: 2026-12-18
 lastmod: 2026-12-18
 version: "Pre-release · Free to play"
-weight: 5
+weight: 9
 group: "Launch guides"
+screenshot: "/images/games/ananta-screen-5.webp"
 related:
   - release-date
   - editions

@@ -7,6 +7,7 @@ lastmod: 2026-12-18
 version: "Early Access on PC · 1.0 on January 19, 2027"
 weight: 1
 group: "Launch guides"
+screenshot: "/images/games/titan-quest-2-screen.webp"
 related:
   - editions
   - system-requirements

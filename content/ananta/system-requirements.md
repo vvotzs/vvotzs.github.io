@@ -7,6 +7,7 @@ lastmod: 2026-12-18
 version: "Pre-release · Global specs partly TBD"
 weight: 2
 group: "Launch guides"
+screenshot: "/images/games/ananta-screen-2.webp"
 related:
   - release-date
   - faq
@@ -21,6 +22,21 @@ sources:
     url: "https://www.gamespress.com/ANANTA-the-Highly-Anticipated-Urban-Open-World-RPG-Announces-January-1"
 ---
 Ananta's official global PC system requirements are **not complete yet**. The Steam store page confirms the operating system and marks the CPU and graphics card as "TBD". A fuller spec sheet exists on NetEase's Chinese TapTap listing, but NetEase has not confirmed that those figures apply to the global launch.
+
+<div class="table-wrap">
+<table class="data-table spec-table">
+<thead><tr><th scope="col">Component</th><th scope="col">Minimum</th><th scope="col">Recommended</th></tr></thead>
+<tbody>
+<tr><th scope="row">OS</th><td>Windows 10/11 64-bit or later</td><td>Windows 10/11 64-bit or later</td></tr>
+<tr><th scope="row">Processor</th><td><em>Not yet announced</em></td><td><em>Not yet announced</em></td></tr>
+<tr><th scope="row">Memory</th><td><em>Not yet announced</em></td><td><em>Not yet announced</em></td></tr>
+<tr><th scope="row">Graphics</th><td><em>Not yet announced</em></td><td><em>Not yet announced</em></td></tr>
+<tr><th scope="row">DirectX</th><td><em>Not yet announced</em></td><td><em>Not yet announced</em></td></tr>
+<tr><th scope="row">Storage</th><td><em>Not yet announced</em></td><td><em>Not yet announced</em></td></tr>
+<tr><th scope="row">Additional notes</th><td>Steam lists only OS and marks Processor and Graphics as TBD; no RAM, DirectX or storage figure is listed for the global release.</td><td>Steam lists only OS and marks Processor and Graphics as TBD.</td></tr>
+</tbody>
+</table>
+</div>
 
 ## What the global Steam page says (official)
 

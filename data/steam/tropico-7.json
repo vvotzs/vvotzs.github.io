@@ -1,0 +1,51 @@
+{
+  "fetched_at": "2026-12-18T05:08:16Z",
+  "appid": 1853440,
+  "name": "Tropico 7",
+  "type": "game",
+  "is_free": false,
+  "release_date": {
+    "coming_soon": true,
+    "date": "Jan 28, 2027"
+  },
+  "coming_soon": null,
+  "price_overview": {
+    "currency": "USD",
+    "initial": 5499,
+    "final": 4949,
+    "discount_percent": 10,
+    "initial_formatted": "$54.99",
+    "final_formatted": "$49.49"
+  },
+  "publishers": [
+    "Kalypso Media"
+  ],
+  "developers": [
+    " Gaming Minds Studios"
+  ],
+  "genres": [
+    "Simulation",
+    "Strategy"
+  ],
+  "categories": [
+    "Single-player",
+    "Steam Achievements",
+    "Full controller support",
+    "Steam Cloud",
+    "Stats",
+    "Family Sharing"
+  ],
+  "platforms": {
+    "windows": true,
+    "mac": false,
+    "linux": false
+  },
+  "website": "https://www.kalypsomedia.com/tropico-7",
+  "header_image_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1853440/cfa41f10c2e878497d77e100f9be08224eb686b9/header.jpg?t=1796989453",
+  "header_image": "/images/games/tropico-7-header.webp",
+  "pc_requirements": {
+    "minimum": "<strong>Minimum:</strong><br><ul class=\"bb_ul\"><li>Requires a 64-bit processor and operating system<br></li><li><strong>OS:</strong> Windows 11<br></li><li><strong>Processor:</strong> Core i5-10400F / Ryzen 5 2600X<br></li><li><strong>Memory:</strong> 16 GB RAM<br></li><li><strong>Graphics:</strong> 6 GB VRAM (GeForce RTX 2060 / Radeon RX 5600XT)<br></li><li><strong>DirectX:</strong> Version 12<br></li><li><strong>Storage:</strong> 40 GB available space<br></li><li><strong>Sound Card:</strong> Integrated or dedicated compatible soundcard<br></li><li><strong>Additional Notes:</strong> Normal Settings | Full-HD</li></ul>",
+    "recommended": "<strong>Recommended:</strong><br><ul class=\"bb_ul\"><li>Requires a 64-bit processor and operating system<br></li><li><strong>OS:</strong> Windows 11<br></li><li><strong>Processor:</strong> Core i5-14600K / Ryzen 5 7600X<br></li><li><strong>Memory:</strong> 16 GB RAM<br></li><li><strong>Graphics:</strong> GeForce RTX 4060 / Radeon RX 7600XT<br></li><li><strong>DirectX:</strong> Version 12<br></li><li><strong>Storage:</strong> 40 GB available space<br></li><li><strong>Sound Card:</strong> Integrated or dedicated compatible soundcard<br></li><li><strong>Additional Notes:</strong> Normal Settings | Full-HD</li></ul>"
+  },
+  "short_description": "Get rich or die trying! In Tropico 7, you step into El Presidente’s shiny boots again to build your island nation and – literally – move mountains. As glorious leader you guide your loyal citizens (and your Swiss Bank Account) through the ages toward untold prosperity."
+}

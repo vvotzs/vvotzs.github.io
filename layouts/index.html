@@ -1,19 +1,46 @@
 {{ define "main" }}
-<section class="hero">
-  <div class="wrap">
-    <p class="eyebrow">Game guides · Last updated December 18, 2026</p>
-    <h1>Release dates, requirements and demo guides for 2027's biggest games.</h1>
-    <p class="lede">Plain-English answers for Stranger Than Heaven, Ananta and Titan Quest II — every fact checked against the publisher's own pages and official store listings.</p>
+{{- $games := sort hugo.Data.games.games "release_utc" -}}
+{{- $months := slice
+  (dict "key" "2027-01" "label" "Jan")
+  (dict "key" "2027-02" "label" "Feb")
+  (dict "key" "2027-03" "label" "Mar")
+-}}
+{{- $filters := slice "All" "PC" "PS5" "Xbox" "Switch 2" -}}
+
+<section class="wrap cal-toolbar" aria-label="Calendar controls">
+  <h1 class="sr-only">BrickSub game release calendar — January 2027</h1>
+  <div class="month-tabs" role="tablist" aria-label="Month">
+    {{- range $i, $m := $months }}
+    <button type="button" class="month-tab{{ if eq $i 0 }} is-active{{ end }}" role="tab" aria-selected="{{ if eq $i 0 }}true{{ else }}false{{ end }}" data-month-tab="{{ $m.key }}">{{ $m.label }}</button>
+    {{- end }}
+  </div>
+  <div class="platform-filters" role="group" aria-label="Platform filter">
+    {{- range $i, $f := $filters }}
+    <button type="button" class="platform-filter{{ if eq $i 0 }} is-active{{ end }}" aria-pressed="{{ if eq $i 0 }}true{{ else }}false{{ end }}" data-platform-filter="{{ if eq $f "All" }}all{{ else }}{{ $f }}{{ end }}">{{ $f }}</button>
+    {{- end }}
   </div>
 </section>
 
-<section class="wrap home-games" aria-label="Games">
-  {{- range sort (where site.Sections "Params.order" "!=" nil) "Params.order" }}
-  {{- partial "game-card.html" . }}
+<div class="wrap cal-list">
+  {{- range $m := $months }}
+  {{- $monthGames := where $games "month" $m.key -}}
+  {{- $weekStarts := slice -}}
+  {{- range $monthGames }}{{ if not (in $weekStarts .week_start) }}{{ $weekStarts = $weekStarts | append .week_start }}{{ end }}{{ end -}}
+  {{- range $ws := sort $weekStarts }}
+  {{- $wg := sort (where $monthGames "week_start" $ws) "release_utc" -}}
+  {{- $monday := time.AsTime $ws -}}
+  {{- $sunday := $monday.AddDate 0 0 6 }}
+  <section class="cal-week" data-month="{{ $m.key }}"{{ if ne $m.key "2027-01" }} hidden{{ end }}>
+    <h2 class="cal-week-title">{{ $monday.Format "Jan 2" }} – {{ $sunday.Format "Jan 2, 2006" }}</h2>
+    <div class="cal-rows">
+      {{- range $wg }}{{ partial "calendar-row.html" . }}{{ end }}
+    </div>
+  </section>
   {{- end }}
-</section>
+  {{- end }}
+  <p class="cal-empty" data-cal-empty hidden></p>
+</div>
 
-<section class="wrap home-note">
-  <p>Checked against official sources · <a href="/about/">How BrickSub checks its guides</a></p>
-</section>
+<p class="wrap cal-note-line">Weeks run Monday to Sunday; each game is listed under the week of its release date. Checked against official publisher and storefront sources.</p>
+<script src="/assets/js/calendar.js" defer></script>
 {{ end }}

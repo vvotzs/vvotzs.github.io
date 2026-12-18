@@ -7,6 +7,7 @@ lastmod: 2026-12-18
 version: "Pre-release · Free to play"
 weight: 3
 group: "Launch guides"
+screenshot: "/images/games/ananta-screen-3.webp"
 related:
   - release-date
   - faq
@@ -23,6 +24,17 @@ sources:
     url: "https://www.anantagame.com/"
 ---
 Ananta is a **free-to-play** game, so there is no paid Standard or Deluxe edition of the base game. The only paid pre-order offer NetEase has announced is an optional PS5 item bundle.
+
+<div class="table-wrap">
+<table class="data-table editions-table">
+<thead><tr><th scope="col">Edition</th><th scope="col">Price</th><th scope="col">What is included</th></tr></thead>
+<tbody>
+<tr><th scope="row">Base game</th><td>Free to play</td><td>Free on PC (Steam and NetEase client), PS5, iOS and Android. Optional in-game purchases; no purchase required to play.</td></tr>
+<tr><th scope="row">PS5 Pre-Order Supply Pack</th><td>$9.99 US / £10.00 UK</td><td>2 Spotlight Invitations, 2 Energy Recharge Bricks, 5 Advanced Combat Guides, 5 Whetstones and 100,000 Golvent. Optional item bundle; no early access.</td></tr>
+<tr><th scope="row">Pre-registration milestone rewards</th><td>Free</td><td>10,000 Golvent (15M pre-registrations), 10 Clothing Dye (20M), 1 Profile Card (25M), 100 Jillion Vouchers (30M), Character Outfit (35M), 1 Car Paint Selector (7M social media followers).</td></tr>
+</tbody>
+</table>
+</div>
 
 ## Base game — free to play
 

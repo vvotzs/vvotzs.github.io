@@ -4,12 +4,24 @@
       <span class="brand-mark" aria-hidden="true">B</span>
       <span class="brand-name">BrickSub</span>
     </a>
-    <nav class="site-nav" aria-label="Main navigation">
-      {{- $cur := . }}
-      {{- range sort (where site.Sections "Params.order" "!=" nil) "Params.order" }}
-      <a href="{{ .RelPermalink }}"{{ if eq $cur.Section .Section }} aria-current="page"{{ end }}>{{ .Params.nav | default .Title }}</a>
-      {{- end }}
-      <a href="/about/"{{ if eq $cur.RelPermalink "/about/" }} aria-current="page"{{ end }}>About</a>
-    </nav>
+    <div class="header-right">
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="/"{{ if .IsHome }} aria-current="page"{{ end }}>Calendar</a>
+        <a href="/games/"{{ if eq .RelPermalink "/games/" }} aria-current="page"{{ end }}>Games</a>
+      </nav>
+      <button type="button" class="search-toggle" id="search-toggle" aria-label="Search BrickSub" aria-expanded="false" aria-controls="search-panel">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><line x1="16.5" y1="16.5" x2="21" y2="21"></line></svg>
+      </button>
+    </div>
+  </div>
+  <div class="search-panel" id="search-panel" hidden>
+    <div class="wrap search-panel-inner">
+      <div class="search-field">
+        <input type="search" id="search-input" placeholder="Search games, guides, release dates…" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Search BrickSub">
+        <button type="button" class="search-close" id="search-close">Close</button>
+      </div>
+      <p class="search-empty" id="search-empty" hidden></p>
+      <ul class="search-results" id="search-results" hidden></ul>
+    </div>
   </div>
 </header>

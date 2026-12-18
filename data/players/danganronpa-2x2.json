@@ -1,0 +1,12 @@
+{
+  "slug": "danganronpa-2x2",
+  "appid": 3751230,
+  "name": "Danganronpa 2x2",
+  "history": [],
+  "updated_at": "2026-12-18T05:08:16Z",
+  "http_status": 404,
+  "result": 42,
+  "count": null,
+  "status": "unavailable",
+  "note": "Steam GetNumberOfCurrentPlayers returned HTTP 404 with result 42: the game has not released yet, so Steam has no player stats to report."
+}

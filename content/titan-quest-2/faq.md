@@ -5,8 +5,9 @@ description: "Key Titan Quest II answers: 1.0 release January 19, 2027, PC Early
 date: 2026-12-18
 lastmod: 2026-12-18
 version: "Early Access on PC · 1.0 on January 19, 2027"
-weight: 5
+weight: 9
 group: "Launch guides"
+screenshot: "/images/games/titan-quest-2-screen-6.webp"
 related:
   - release-date
   - editions

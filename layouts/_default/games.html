@@ -1,0 +1,38 @@
+{{ define "main" }}
+{{- $games := sort hugo.Data.games.games "release_utc" -}}
+{{- $outNow := where $games "out_now" true -}}
+{{- $coming := where $games "out_now" false -}}
+<div class="wrap games-page">
+  <header class="games-head">
+    <h1>{{ .Title }}</h1>
+  </header>
+
+  {{- with $outNow }}
+  <section class="games-group" aria-labelledby="games-out-h">
+    <h2 class="games-group-title" id="games-out-h">Out now</h2>
+    <div class="games-grid">
+      {{- range . }}
+      <a class="gcard" href="/{{ .slug }}/">
+        <span class="gcard-cover"><img src="{{ .header_image }}" alt="{{ .header_alt }}" width="460" height="215" loading="eager" decoding="async"></span>
+        <span class="gcard-name">{{ .name }}</span>
+        <span class="gcard-date">Early Access now · 1.0 {{ (time.AsTime .release_date).Format "Jan 2, 2006" }}</span>
+      </a>
+      {{- end }}
+    </div>
+  </section>
+  {{- end }}
+
+  <section class="games-group" aria-labelledby="games-soon-h">
+    <h2 class="games-group-title" id="games-soon-h">Coming soon</h2>
+    <div class="games-grid">
+      {{- range $coming }}
+      <a class="gcard" href="/{{ .slug }}/">
+        <span class="gcard-cover"><img src="{{ .header_image }}" alt="{{ .header_alt }}" width="460" height="215" loading="eager" decoding="async"></span>
+        <span class="gcard-name">{{ .name }}</span>
+        <span class="gcard-date">{{ (time.AsTime .release_date).Format "Jan 2, 2006" }}</span>
+      </a>
+      {{- end }}
+    </div>
+  </section>
+</div>
+{{ end }}

@@ -7,6 +7,7 @@ lastmod: 2026-12-18
 version: "Prologue Demo · Released December 17, 2026"
 weight: 1
 group: "Prologue Demo"
+screenshot: "/images/games/stranger-than-heaven-screen.webp"
 related:
   - demo-save-transfer
   - demo-walkthrough

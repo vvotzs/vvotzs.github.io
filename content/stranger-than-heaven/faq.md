@@ -5,8 +5,9 @@ description: "Quick answers on Stranger Than Heaven: release date, platforms, Ga
 date: 2026-12-18
 lastmod: 2026-12-18
 version: "Pre-release · Prologue Demo out now"
-weight: 8
+weight: 9
 group: "Launch guides"
+screenshot: "/images/games/stranger-than-heaven-screen-9.webp"
 related:
   - release-date
   - demo-download

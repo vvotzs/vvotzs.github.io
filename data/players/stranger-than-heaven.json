@@ -1,0 +1,12 @@
+{
+  "slug": "stranger-than-heaven",
+  "appid": 4260840,
+  "name": "Stranger Than Heaven",
+  "history": [],
+  "updated_at": "2026-12-18T05:08:16Z",
+  "http_status": 404,
+  "result": 42,
+  "count": null,
+  "status": "unavailable",
+  "note": "Steam GetNumberOfCurrentPlayers returned HTTP 404 with result 42: the game has not released yet, so Steam has no player stats to report."
+}

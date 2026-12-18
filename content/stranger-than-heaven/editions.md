@@ -5,8 +5,9 @@ description: "Every Stranger Than Heaven edition: Standard ($69.99), Deluxe ($89
 date: 2026-12-18
 lastmod: 2026-12-18
 version: "Pre-release · Pre-orders open"
-weight: 6
+weight: 3
 group: "Launch guides"
+screenshot: "/images/games/stranger-than-heaven-screen-6.webp"
 related:
   - release-date
   - platforms-crossplay
@@ -25,6 +26,18 @@ sources:
     url: "https://sega.prezly.com/stranger-than-heaven-free-prologue-demo-now-available"
 ---
 Stranger Than Heaven is sold in two digital editions and one limited physical Collector's Edition. Every edition launches on January 15, 2027 and includes the same base game; none of them includes early access.
+
+<div class="table-wrap">
+<table class="data-table editions-table">
+<thead><tr><th scope="col">Edition</th><th scope="col">Price</th><th scope="col">What is included</th></tr></thead>
+<tbody>
+<tr><th scope="row">Standard Edition</th><td>$69.99</td><td>Base game; digital on PS5, Xbox Series X|S, Xbox on PC and Steam; physical on PS5. Every pre-order includes the Dosu: Kagekiri in-game weapon.</td></tr>
+<tr><th scope="row">Deluxe Edition</th><td>$89.99</td><td>Base game plus the Deluxe Upgrade: original outfit for Makoto Daito, set of 4 weapons, set of 4 performers, set of 3 stage production items, special promotional poster, Record Player and Electronic Camera.</td></tr>
+<tr><th scope="row">Collector's Edition — limited physical</th><td><em>Not yet announced</em></td><td>Physical PS5 edition, Deluxe Upgrade DLC voucher, 12-inch vinyl record, SteelBook, collector's box and Dosu: Kagekiri voucher.</td></tr>
+<tr><th scope="row">Pre-order bonus — Dosu: Kagekiri</th><td>Included with pre-order</td><td>In-game weapon; console pre-orders by 23:59 UTC+8 on January 14, 2027, Steam pre-orders by 12:59 UTC+8 on January 15, 2027.</td></tr>
+</tbody>
+</table>
+</div>
 
 ## Standard Edition — $69.99
 

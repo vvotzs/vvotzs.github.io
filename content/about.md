@@ -6,7 +6,7 @@ date: 2026-12-18
 lastmod: 2026-12-18
 ---
 
-BrickSub publishes short, plain-English game guides: release dates and times, PC system requirements, editions and prices, platforms, crossplay and cross-save, demo downloads and FAQs. The site currently covers **Stranger Than Heaven**, **Ananta** and **Titan Quest II**.
+BrickSub publishes short, plain-English game release intel and guides: release dates and times, PC system requirements, editions and prices, preload, Game Pass and PS Plus status, crossplay and cross-save, live Steam player counts, official patch notes, demo downloads and FAQs. The site's January 2027 release calendar covers **Armatus**, **Danganronpa 2x2**, **Stranger Than Heaven**, **Ananta**, **TankRat**, **Titan Quest II**, **Witchbrook**, **Warhammer 40,000: Dark Heresy**, **Tropico 7** and **Fate/EXTRA Record**, with a weekly release calendar and per-game guides for release dates, PC requirements, editions, preload, Game Pass, crossplay, live player counts and patch notes.
 
 Every guide answers one search question in its title and first paragraph, and every fact is traced to an official source: the publisher's own news and store pages, the developer's storefront listing, or the official PlayStation, Xbox, Steam or Nintendo listing. When something has not been announced yet, the guide says **Not yet announced** instead of guessing.
 
@@ -28,4 +28,4 @@ If a price, date or step has changed, email **vvotzs@gmail.com** with the page U
 
 ## What this site is not
 
-BrickSub is an independent guide site. It is not affiliated with SEGA, Ryu Ga Gotoku Studio, NetEase, Naked Rain Studio, THQ Nordic or Grimlore Games, and all game names, logos and trademarks belong to their respective owners. We cannot act on your game account, process a refund or recover a purchase — for that, contact the platform store or the publisher.
+BrickSub is an independent guide site. It is not affiliated with any of the publishers or developers named on its pages, and all game names, logos and trademarks belong to their respective owners. We cannot act on your game account, process a refund or recover a purchase — for that, contact the platform store or the publisher.

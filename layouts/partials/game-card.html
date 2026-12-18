@@ -1,4 +1,10 @@
 <article class="game-card">
+  {{- with .Params.header_image }}
+  <a class="game-card-cover" href="{{ .RelPermalink }}" tabindex="-1" aria-hidden="true">
+    <img src="{{ .Params.header_image }}" alt="{{ .Params.header_alt }}" width="460" height="215" loading="lazy" decoding="async">
+  </a>
+  {{- with .Params.header_credit }}<p class="game-card-credit">{{ . }}</p>{{ end }}
+  {{- end }}
   <div class="game-card-head">
     <span class="pill pill-status">{{ .Params.status }}</span>
     <h2 class="game-card-title"><a href="{{ .RelPermalink }}">{{ .Params.nav | default .Title }}</a></h2>

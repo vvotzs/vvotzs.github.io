@@ -1,5 +1,6 @@
 {{ define "main" }}
-{{- $isGuide := in (slice "stranger-than-heaven" "ananta" "titan-quest-2") .Section }}
+{{- $gameSec := site.GetPage (printf "/%s" .Section) -}}
+{{- $isGuide := and $gameSec $gameSec.Params.appid -}}
 {{- if $isGuide }}
 <article class="guide">
   <div class="guide-layout">
@@ -28,11 +29,27 @@
         </aside>
         {{- end }}
 
-        {{- /* Content-flow ad 1 of 3: directly below the Short answer box.
+        {{- /* Content-flow ad 1 of 3: directly below the Short answer box (never above it),
+               and above the Steam screenshot so the answer stays in the phone's first screen.
                This is the page's single window.__dhGa definition; the in-article shortcode,
                the end-of-article slot and the desktop rail all use the call-only partial. */ -}}
         {{- .Page.Scratch.Set "adDefined" true -}}
         {{- partial "ad-slot.html" . -}}
+
+        {{- /* Official Steam screenshot, credited to the store: after the ad slot, before the body. */ -}}
+        {{- with (.Params.screenshot | default $gameSec.Params.screenshot) }}
+        <figure class="guide-shot">
+          <img src="{{ . }}" alt="{{ $gameSec.Params.screenshot_alt }}" width="1280" height="720" fetchpriority="high" decoding="async">
+          <figcaption>{{ $gameSec.Params.screenshot_credit }}</figcaption>
+        </figure>
+        {{- end }}
+
+        {{- if eq .File.ContentBaseName "release-date" }}
+        <div class="countdown-box release-countdown">
+          <span class="countdown-label">Countdown to release · {{ .Parent.Params.release_display }}</span>
+          <span class="countdown" data-countdown data-release-utc="{{ .Parent.Params.release_utc }}" data-released-text="Out now">Calculating…</span>
+        </div>
+        {{- end }}
 
         <div class="prose">
           {{ .Content }}
@@ -46,7 +63,7 @@
         {{- with .Params.sources }}
         <section class="sources" aria-labelledby="sources-h">
           <h2 id="sources-h">Sources</h2>
-          <p class="sources-note">Official pages and store listings checked on December 18, 2026.</p>
+          <p class="sources-note">Official pages and store listings checked on {{ $.Lastmod.Format "January 2, 2006" }}.</p>
           <ul>
             {{- range . }}
             <li><a href="{{ .url }}" rel="noopener" target="_blank">{{ .title }}</a></li>

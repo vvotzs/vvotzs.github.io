@@ -7,6 +7,7 @@ lastmod: 2026-12-18
 version: "Pre-release · Pre-registration open"
 weight: 1
 group: "Launch guides"
+screenshot: "/images/games/ananta-screen.webp"
 related:
   - editions
   - platforms-crossplay

@@ -1,5 +1,5 @@
 ---
-title: "BrickSub — Game Guides"
-seo_title: "BrickSub — Game Guides, Release Dates & Demos"
-description: "Release dates, system requirements, editions, crossplay and demo help for Stranger Than Heaven, Ananta and Titan Quest II, checked against official sources."
+title: "BrickSub — January 2027 Game Release Calendar"
+seo_title: "BrickSub — January 2027 Game Release Calendar"
+description: "Week-by-week January 2027 game release calendar: dates, unlock times, PC specs, editions, Game Pass and live player counts for 10 games — checked against official sources."
 ---

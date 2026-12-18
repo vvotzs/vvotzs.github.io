@@ -5,8 +5,9 @@ description: "Stranger Than Heaven is on PS5, Xbox Series X|S, Xbox on PC, Xbox 
 date: 2026-12-18
 lastmod: 2026-12-18
 version: "Pre-release · Prologue Demo out now"
-weight: 7
+weight: 8
 group: "Launch guides"
+screenshot: "/images/games/stranger-than-heaven-screen-8.webp"
 related:
   - release-date
   - system-requirements

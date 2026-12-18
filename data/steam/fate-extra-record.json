@@ -1,0 +1,55 @@
+{
+  "fetched_at": "2026-12-18T05:08:16Z",
+  "appid": 2155070,
+  "name": "Fate/EXTRA Record",
+  "type": "game",
+  "is_free": false,
+  "release_date": {
+    "coming_soon": true,
+    "date": "Jan 28, 2027"
+  },
+  "coming_soon": null,
+  "price_overview": {
+    "currency": "USD",
+    "initial": 5999,
+    "final": 5999,
+    "discount_percent": 0,
+    "initial_formatted": "",
+    "final_formatted": "$59.99"
+  },
+  "publishers": [
+    " Aniplex Inc."
+  ],
+  "developers": [
+    "Meteorise",
+    "TYPE-MOON"
+  ],
+  "genres": [
+    "Action",
+    "RPG"
+  ],
+  "categories": [
+    "Single-player",
+    "Steam Achievements",
+    "Full controller support",
+    "DualShock Controller Support",
+    "DualShock Controller Support",
+    "DualSense Controller Support",
+    "DualSense Controller Support",
+    "Steam Cloud",
+    "Family Sharing"
+  ],
+  "platforms": {
+    "windows": true,
+    "mac": false,
+    "linux": false
+  },
+  "website": "https://fate-extra-record.typemoon.com/",
+  "header_image_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2155070/be0b6645d5593ad4b38feaa57ebb6a324c7d04cf/header.jpg?t=1796803525",
+  "header_image": "/images/games/fate-extra-record-header.webp",
+  "pc_requirements": {
+    "minimum": "<strong>Minimum:</strong><br><ul class=\"bb_ul\"><li>Requires a 64-bit processor and operating system<br></li><li><strong>OS:</strong> Windows 11<br></li><li><strong>Processor:</strong> Intel Core i5-11400 / AMD Ryzen 5 3600X<br></li><li><strong>Memory:</strong> 16 GB RAM<br></li><li><strong>Graphics:</strong> NVIDIA GeForce RTX 2060 [6 GB] / AMD Radeon RX Vega 64 [8 GB] / Intel Arc A580 [8 GB]<br></li><li><strong>DirectX:</strong> Version 12<br></li><li><strong>Storage:</strong> 31 GB available space<br></li><li><strong>Additional Notes:</strong> TBD</li></ul>",
+    "recommended": "<strong>Recommended:</strong><br><ul class=\"bb_ul\"><li>Requires a 64-bit processor and operating system<br></li><li><strong>OS:</strong> Windows 11<br></li><li><strong>Processor:</strong> Intel Core i7-11700 / AMD Ryzen 5 5600G<br></li><li><strong>Memory:</strong> 16 GB RAM<br></li><li><strong>Graphics:</strong> NVIDIA GeForce RTX 3060 Ti [8 GB] / AMD Radeon RX 7600 [8 GB] / Intel Arc A750 [8 GB]<br></li><li><strong>DirectX:</strong> Version 12<br></li><li><strong>Storage:</strong> 31 GB available space<br></li><li><strong>Additional Notes:</strong> TBD</li></ul>"
+  },
+  "short_description": "Fate/EXTRA Record is the chronicle of a war fought by modern magi who stake their existence on the bonds they form and the wishes they hold. This emotional story unfolds with a sleek, reimagined art style and a new strategic battle system. The first true RPG in the Fate series is reborn!"
+}

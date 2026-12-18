@@ -1,59 +1,57 @@
 {{ define "main" }}
-{{- $pages := .Pages.ByWeight }}
+{{- $pages := .Pages.ByWeight -}}
+{{- $info := dict "price" "" -}}
+{{- with where hugo.Data.games.games "slug" .Section }}{{ $info = index . 0 }}{{ end -}}
 <header class="hub-header">
   <div class="wrap">
     <nav class="breadcrumb" aria-label="Breadcrumb">
       <a href="/">Home</a><span aria-hidden="true">/</span><span aria-current="page">{{ .Params.nav | default .Title }}</span>
     </nav>
-    <p class="eyebrow">Game hub</p>
     <h1>{{ .Params.heading | default .Title }}</h1>
-    <p class="lede">{{ .Description }}</p>
 
-    {{- with .Params.key_art }}
+    {{- with .Params.header_image }}
     <figure class="hub-keyart">
-      <img src="{{ . }}" alt="{{ $.Params.key_art_alt }}" width="{{ $.Params.key_art_width }}" height="{{ $.Params.key_art_height }}" fetchpriority="high" decoding="async">
+      <img src="{{ . }}" alt="{{ $.Params.header_alt }}" width="460" height="215" fetchpriority="high" decoding="async">
     </figure>
-    {{- with $.Params.key_art_source_url }}
-    <p class="hub-keyart-source">Image source: <a href="{{ . }}" rel="noopener" target="_blank">{{ $.Params.key_art_source_label }}</a></p>
+    {{- with $.Params.header_credit }}
+    <p class="hub-keyart-source"><a href="{{ $.Params.steam_url | default "#" }}" rel="noopener" target="_blank">{{ . }}</a></p>
     {{- end }}
     {{- end }}
 
     <dl class="hub-facts">
       <div class="fact"><dt>Release</dt><dd>{{ .Params.release_display }}</dd></div>
-      <div class="fact"><dt>Status</dt><dd>{{ .Params.status }}</dd></div>
       <div class="fact"><dt>Platforms</dt><dd>{{ .Params.platforms }}</dd></div>
-      <div class="fact"><dt>Publisher / developer</dt><dd>{{ .Params.publisher }}</dd></div>
+      <div class="fact"><dt>Price</dt><dd>{{ $info.price }}</dd></div>
+      <div class="fact fact-count"><dt>Countdown</dt><dd><span class="countdown" data-countdown data-release-utc="{{ .Params.release_utc }}" data-released-text="Out now">Calculating…</span></dd></div>
     </dl>
-
-    <div class="countdown-box countdown-box-hub">
-      <span class="countdown-label">Countdown to release</span>
-      <span class="countdown" data-countdown data-release-utc="{{ .Params.release_utc }}" data-released-text="Out now">Calculating…</span>
-    </div>
   </div>
 </header>
 
 <div class="wrap hub-body">
   <div class="hub-layout">
     <div class="hub-main">
-      {{- /* Hub ad: directly below the info card (facts + countdown).
+      {{- /* Hub ad: directly below the info tiles.
              This is the page's single window.__dhGa definition; the desktop rail calls it. */ -}}
       {{- .Page.Scratch.Set "adDefined" true -}}
       {{- partial "ad-slot.html" . -}}
 
-      {{- with .Content }}<div class="hub-intro prose">{{ . }}</div>{{ end }}
-
-      {{- $groups := slice }}
-      {{- range $pages }}{{ with .Params.group }}{{ if not (in $groups .) }}{{ $groups = $groups | append . }}{{ end }}{{ end }}{{ end }}
+      {{- $groups := slice -}}
+      {{- range $pages }}{{ with .Params.group }}{{ if not (in $groups .) }}{{ $groups = $groups | append . }}{{ end }}{{ end }}{{ end -}}
 
       {{- if $groups }}
         {{- range $g := $groups }}
         <section class="hub-group" aria-label="{{ $g }}">
           <h2 class="hub-group-title">{{ $g }}</h2>
-          <div class="guide-cards">
+          <div class="hub-guide-list">
             {{- range where $pages "Params.group" $g }}
-            <a class="guide-card" href="{{ .RelPermalink }}">
-              <span class="guide-card-title">{{ .Title }}</span>
-              <span class="guide-card-desc">{{ .Description }}</span>
+            <a class="hub-guide-row" href="{{ .RelPermalink }}">
+              {{- with (.Params.screenshot | default $.Params.screenshot) }}
+              <span class="hub-guide-thumb"><img src="{{ . }}" alt="" width="1280" height="720" loading="lazy" decoding="async"></span>
+              {{- end }}
+              <span class="hub-guide-text">
+                <span class="hub-guide-title">{{ .Title }}</span>
+                <span class="hub-guide-date">Updated {{ .Lastmod.Format "Jan 2, 2006" }}</span>
+              </span>
             </a>
             {{- end }}
           </div>
@@ -62,15 +60,34 @@
       {{- else }}
         <section class="hub-group" aria-label="All guides">
           <h2 class="hub-group-title">All guides</h2>
-          <div class="guide-cards">
+          <div class="hub-guide-list">
             {{- range $pages }}
-            <a class="guide-card" href="{{ .RelPermalink }}">
-              <span class="guide-card-title">{{ .Title }}</span>
-              <span class="guide-card-desc">{{ .Description }}</span>
+            <a class="hub-guide-row" href="{{ .RelPermalink }}">
+              {{- with (.Params.screenshot | default $.Params.screenshot) }}
+              <span class="hub-guide-thumb"><img src="{{ . }}" alt="" width="1280" height="720" loading="lazy" decoding="async"></span>
+              {{- end }}
+              <span class="hub-guide-text">
+                <span class="hub-guide-title">{{ .Title }}</span>
+                <span class="hub-guide-date">Updated {{ .Lastmod.Format "Jan 2, 2006" }}</span>
+              </span>
             </a>
             {{- end }}
           </div>
         </section>
+      {{- end }}
+
+      {{- with .Params.faq }}
+      <section class="hub-faq" id="faq" aria-labelledby="faq-h">
+        <h2 class="hub-faq-title" id="faq-h">{{ $.Params.nav | default $.Title }} FAQ</h2>
+        <dl class="hub-faq-list">
+          {{- range . }}
+          <div class="hub-faq-item">
+            <dt>{{ .q }}</dt>
+            <dd>{{ .a }}</dd>
+          </div>
+          {{- end }}
+        </dl>
+      </section>
       {{- end }}
 
       <p class="hub-updated">All guides last updated December 18, 2026. Facts are checked against official publisher, developer and storefront pages.</p>

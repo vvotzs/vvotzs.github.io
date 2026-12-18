@@ -1,0 +1,61 @@
+{
+  "fetched_at": "2026-12-18T05:08:16Z",
+  "appid": 4260840,
+  "name": "STRANGER THAN HEAVEN",
+  "type": "game",
+  "is_free": false,
+  "release_date": {
+    "coming_soon": true,
+    "date": "Jan 14, 2027"
+  },
+  "coming_soon": null,
+  "price_overview": {
+    "currency": "USD",
+    "initial": 6999,
+    "final": 6999,
+    "discount_percent": 0,
+    "initial_formatted": "",
+    "final_formatted": "$69.99"
+  },
+  "publishers": [
+    "SEGA"
+  ],
+  "developers": [
+    "RGG Studio"
+  ],
+  "genres": [
+    "Action",
+    "Adventure",
+    "RPG"
+  ],
+  "categories": [
+    "Single-player",
+    "Full controller support",
+    "Adjustable Text Size",
+    "Color Alternatives",
+    "#category_contrast_controls",
+    "Custom Volume Controls",
+    "Adjustable Difficulty",
+    "Keyboard Only Option",
+    "DualShock Controller Support",
+    "DualSense Controller Support",
+    "DualSense Controller Support",
+    "Stereo Sound",
+    "Subtitle Options",
+    "Surround Sound",
+    "Family Sharing"
+  ],
+  "platforms": {
+    "windows": true,
+    "mac": false,
+    "linux": false
+  },
+  "website": null,
+  "header_image_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4260840/3e40b76faf9a3eafb4397dd51308eb2e48ac3660/header.jpg?t=1797356011",
+  "header_image": "/images/games/stranger-than-heaven-header.webp",
+  "pc_requirements": {
+    "minimum": "<strong>Minimum:</strong><br><ul class=\"bb_ul\"><li>Requires a 64-bit processor and operating system<br></li><li><strong>OS:</strong> Windows 11<br></li><li><strong>Processor:</strong> Intel Core i5-8400,2.8GHz or AMD Ryzen 5 2500X,3.6GHz<br></li><li><strong>Memory:</strong> 10 GB RAM<br></li><li><strong>Graphics:</strong> NVIDIA GeForce RTX2060,6GB or AMD Radeon RX5600XT,6GB or Intel Arc A580,8GB<br></li><li><strong>DirectX:</strong> Version 12<br></li><li><strong>Storage:</strong> 65 GB available space<br></li><li><strong>Additional Notes:</strong> Low 1080p@40FPS w/Upscaler, requires a CPU with supports the AVX2 and SSE4.2 instruction set</li></ul>",
+    "recommended": "<strong>Recommended:</strong><br><ul class=\"bb_ul\"><li>Requires a 64-bit processor and operating system<br></li><li><strong>OS:</strong> Windows 11<br></li><li><strong>Processor:</strong> Intel Core i7-8700K,3.7GHz or AMD Ryzen 5 3600,3.6GHz<br></li><li><strong>Memory:</strong> 16 GB RAM<br></li><li><strong>Graphics:</strong> NVIDIA GeForce RTX4070,12GB or AMD Radeon RX 6700XT,12GB or Intel Arc B580,12GB<br></li><li><strong>DirectX:</strong> Version 12<br></li><li><strong>Storage:</strong> 65 GB available space<br></li><li><strong>Additional Notes:</strong> High 1080p@60FPS w/o Upscaler, requires a CPU with supports the AVX2 and SSE4.2 instruction set</li></ul>"
+  },
+  "short_description": "A fifty-year, action-adventure saga of men with nowhere to go and their desperate struggle to find a home. Use extreme violence to survive, and musical talent to thrive as a showman across five cities and eras of modern Japan."
+}

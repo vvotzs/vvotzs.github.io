@@ -1,0 +1,21 @@
+{{- $items := slice -}}
+{{- range site.Pages -}}
+  {{- if or .IsPage (eq .Kind "section") -}}
+    {{- if and (not .Params.noindex) (ne .RelPermalink "/privacy/") (ne .RelPermalink "/contact/") -}}
+      {{- $gameSec := site.GetPage (printf "/%s" .Section) -}}
+      {{- $isGameHub := and .IsSection $gameSec .Params.appid -}}
+      {{- $isGuide := and .IsPage $gameSec $gameSec.Params.appid -}}
+      {{- $kind := "Page" -}}
+      {{- $meta := "" -}}
+      {{- if $isGameHub -}}{{- $kind = "Game hub" -}}{{- $meta = .Params.release_display | default "" -}}
+      {{- else if $isGuide -}}{{- $kind = "Guide" -}}{{- $meta = $gameSec.Params.nav | default $gameSec.Title -}}
+      {{- else if .IsHome -}}{{- $kind = "Calendar" -}}
+      {{- else if eq .RelPermalink "/games/" -}}{{- $kind = "Games" -}}
+      {{- end -}}
+      {{- $title := .Title -}}
+      {{- if $isGameHub -}}{{- $title = printf "%s — release date, guides & FAQ" (.Params.nav | default .Title) -}}{{- end -}}
+      {{- $items = $items | append (dict "title" $title "url" .RelPermalink "desc" (.Description | default "") "kind" $kind "meta" $meta) -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- $items | jsonify -}}

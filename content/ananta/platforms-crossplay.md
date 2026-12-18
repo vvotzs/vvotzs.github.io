@@ -5,8 +5,9 @@ description: "Ananta launches on PC (Steam and NetEase client), PS5, iOS and And
 date: 2026-12-18
 lastmod: 2026-12-18
 version: "Pre-release · Pre-registration open"
-weight: 4
+weight: 8
 group: "Launch guides"
+screenshot: "/images/games/ananta-screen-4.webp"
 related:
   - release-date
   - faq

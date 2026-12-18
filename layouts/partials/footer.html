@@ -2,19 +2,19 @@
   <div class="wrap footer-grid">
     <div>
       <p class="footer-brand">BrickSub</p>
-      <p class="footer-note">Plain-English game guides: release dates, PC requirements, editions, crossplay details and demo help — checked against official publisher and storefront sources.</p>
+      <p class="footer-note">Plain-English game release intel and guides: release dates, PC requirements, editions, preload, Game Pass, crossplay, live Steam player counts and patch notes — checked against official publisher and storefront sources.</p>
     </div>
     <nav class="footer-nav" aria-label="Footer navigation">
-      <a href="/stranger-than-heaven/">Stranger Than Heaven</a>
-      <a href="/ananta/">Ananta</a>
-      <a href="/titan-quest-2/">Titan Quest II</a>
+      {{- range sort (where site.Sections "Params.order" "!=" nil) "Params.order" }}
+      <a href="{{ .RelPermalink }}">{{ .Params.nav | default .Title }}</a>
+      {{- end }}
       <a href="/about/">About</a>
       <a href="/privacy/">Privacy</a>
       <a href="/contact/">Contact</a>
     </nav>
   </div>
   <div class="wrap footer-base">
-    <p>© 2026 BrickSub. Not affiliated with SEGA, NetEase, Naked Rain Studio, THQ Nordic or Grimlore Games. All game names and trademarks belong to their respective owners.</p>
+    <p>© 2026 BrickSub. Not affiliated with SEGA, NetEase, Naked Rain Studio, THQ Nordic, Grimlore Games, Fictions, Counterplay Games, Spike Chunsoft, Gemdrops, Chucklefish, Robotality, Owlcat Games, Kepler Interactive, Alpha Channel, Kalypso Media, Gaming Minds Studios, Aniplex, TYPE-MOON or Meteorise. All game names and trademarks belong to their respective owners.</p>
     <button type="button" class="link-btn" data-consent-open>Cookie settings</button>
   </div>
   {{- /* GA4 is loaded by consent.min.js according to the visitor's choice. */ -}}

@@ -5,8 +5,9 @@ description: "Stranger Than Heaven launches January 15, 2027 on PS5, Xbox Series
 date: 2026-12-18
 lastmod: 2026-12-18
 version: "Pre-release · Prologue Demo out now"
-weight: 4
+weight: 1
 group: "Launch guides"
+screenshot: "/images/games/stranger-than-heaven-screen-2.webp"
 related:
   - demo-download
   - editions

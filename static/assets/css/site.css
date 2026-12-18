@@ -31,7 +31,7 @@
   --r-sm: 8px;
   --shadow-1: 0 1px 2px rgba(0, 0, 0, .04), 0 2px 10px rgba(0, 0, 0, .04);
   --shadow-2: 0 2px 4px rgba(0, 0, 0, .04), 0 14px 30px -18px rgba(0, 0, 0, .18);
-  --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --font: -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
   --mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
 }
 
@@ -390,3 +390,316 @@ html.ga-debug .ga-slot:has(ins.adsbygoogle[data-ad-status="filled"])::after { di
   html { scroll-behavior: auto; }
   * { transition: none !important; }
 }
+
+/* ==========================================================================
+   Release-intel expansion (2026-12-18): weekly release calendar, data tables,
+   inline player-count chart. Palette / ad-slot rules above stay unchanged.
+   ========================================================================== */
+.hub-keyart img { max-width: 720px; }
+.release-countdown { margin: 0 0 18px; max-width: 420px; }
+
+/* ---------- Weekly release calendar (home) ---------- */
+.cal-note-wrap { padding-top: 6px; }
+.cal-note {
+  background: var(--panel-2); border: 1px solid var(--line);
+  border-left: 4px solid var(--accent); border-radius: var(--r-md);
+  padding: 14px 18px;
+}
+.cal-note h2 { margin: 0 0 6px; font-size: 13px; text-transform: uppercase; letter-spacing: .05em; color: var(--ink-3); }
+.cal-note p { margin: 0 0 8px; font-size: 14.5px; line-height: 1.55; color: var(--ink); }
+.cal-note p:last-child { margin-bottom: 0; }
+
+.cal-section { padding-top: 22px; }
+.cal-section-title { margin: 0 0 12px; font-size: clamp(22px, 3vw, 28px); line-height: 1.15; letter-spacing: -0.02em; }
+.cal-section-title-lg { font-size: clamp(26px, 3.4vw, 34px); }
+.cal-section-range { color: var(--ink-3); font-size: 14.5px; font-weight: 600; letter-spacing: 0; }
+.cal-january { margin-top: 10px; padding-top: 26px; border-top: 2px solid #141414; }
+.cal-week { margin: 0 0 22px; }
+.cal-week-title { margin: 0 0 10px; font-size: 16px; letter-spacing: .01em; color: var(--ink-2); font-weight: 700; }
+.cal-week-note { color: var(--ink-3); font-weight: 600; }
+.cal-rows { display: grid; gap: 10px; }
+.cal-row {
+  display: grid; grid-template-columns: 132px minmax(0, 1fr) auto;
+  gap: 14px; align-items: center; padding: 12px;
+  border: 1px solid var(--line); border-radius: var(--r-md);
+  background: #fff; box-shadow: var(--shadow-1);
+}
+.cal-thumb-link { display: block; line-height: 0; }
+.cal-thumb {
+  display: block; width: 100%; height: auto; aspect-ratio: 460 / 215;
+  object-fit: cover; border-radius: 8px; border: 1px solid var(--line);
+  background: var(--panel-2);
+}
+.cal-info { min-width: 0; }
+.cal-name { margin: 0 0 2px; font-size: 18px; line-height: 1.25; letter-spacing: -0.01em; }
+.cal-name a { color: #141414; text-decoration: none; }
+.cal-name a:hover { color: var(--accent); }
+.cal-date { margin: 0 0 2px; font-size: 13.5px; font-weight: 600; color: var(--ink); }
+.cal-platforms { margin: 0 0 3px; font-size: 12.5px; line-height: 1.4; color: var(--ink-2); }
+.cal-credit { margin: 0; font-size: 11px; color: var(--ink-4); }
+.cal-count { display: flex; flex-direction: column; gap: 2px; min-width: 150px; text-align: right; }
+.cal-count .countdown { font-size: 17px; }
+.cal-empty {
+  margin: 0; padding: 12px 14px; border: 1px dashed var(--line-2);
+  border-radius: var(--r-md); color: var(--ink-2); font-size: 14px; background: var(--panel-2);
+}
+.cal-hub-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 18px; }
+.cal-hub-list li { display: flex; justify-content: space-between; gap: 10px; border-bottom: 1px solid var(--line); padding: 6px 0; font-size: 14px; }
+.cal-hub-list a { font-weight: 700; text-decoration: none; color: #141414; }
+.cal-hub-list a:hover { color: var(--accent); }
+.cal-hub-list span { color: var(--ink-3); white-space: nowrap; }
+
+/* ---------- Data tables (system requirements / editions) ---------- */
+.table-wrap { margin: 16px 0 18px; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.data-table {
+  width: 100%; table-layout: fixed; border-collapse: collapse;
+  font-size: 13.5px; line-height: 1.45; border: 1px solid var(--line);
+}
+.data-table th, .data-table td {
+  padding: 9px 10px; text-align: left; vertical-align: top;
+  border-bottom: 1px solid var(--line); overflow-wrap: anywhere; word-break: break-word;
+}
+.data-table thead th {
+  background: var(--panel-2); font-size: 11.5px; text-transform: uppercase;
+  letter-spacing: .04em; color: var(--ink-3);
+}
+.data-table tbody th { font-weight: 700; color: #141414; background: #fff; }
+.data-table tbody tr:last-child th, .data-table tbody tr:last-child td { border-bottom: 0; }
+.spec-table tbody th { width: 19%; }
+.spec-table tbody td { width: 40.5%; }
+.editions-table tbody th { width: 24%; }
+.editions-table tbody td:first-of-type { width: 19%; font-weight: 600; }
+.editions-table tbody td:last-of-type { width: 57%; }
+
+/* ---------- Player count chart ---------- */
+.player-chart { margin: 18px 0 8px; padding: 0; border: 0; background: none; }
+.player-stats { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 8px; margin: 0 0 10px; }
+.player-stat { background: var(--panel-2); border: 1px solid var(--line); border-radius: var(--r-sm); padding: 8px 10px; min-width: 0; }
+.player-stat-main { background: var(--accent-soft); border-color: var(--accent-line); }
+.player-stat-label { display: block; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: var(--ink-3); }
+.player-stat-value { display: block; font-family: var(--mono); font-size: 26px; font-weight: 800; line-height: 1.15; color: #141414; }
+.player-stat-value-sm { display: block; font-family: var(--mono); font-size: 19px; font-weight: 700; line-height: 1.2; color: #141414; }
+.player-stat-sub { display: block; font-size: 11.5px; color: var(--ink-3); }
+.player-chart-box { border-radius: var(--r-md); overflow: hidden; }
+.player-chart-box svg { display: block; width: 100%; height: auto; }
+.player-chart-note { margin: 8px 0 0; font-size: 12.5px; color: var(--ink-3); line-height: 1.45; }
+.player-empty { border: 1px dashed var(--line-2); border-radius: var(--r-md); background: var(--panel-2); padding: 16px 18px; }
+.player-empty-title { margin: 0 0 4px; font-size: 17px; font-weight: 800; color: #141414; }
+.player-empty-note { margin: 0 0 6px; font-size: 14px; color: var(--ink-2); line-height: 1.5; }
+.player-empty-meta { margin: 0; font-size: 12px; color: var(--ink-3); font-family: var(--mono); }
+
+@media (max-width: 640px) {
+  .cal-row { grid-template-columns: 96px minmax(0, 1fr); gap: 10px 12px; padding: 10px; align-items: start; }
+  .cal-count {
+    grid-column: 1 / -1; flex-direction: row; align-items: baseline;
+    justify-content: space-between; text-align: left; min-width: 0;
+    border-top: 1px solid var(--line); padding-top: 6px;
+  }
+  .cal-count .countdown { font-size: 16px; }
+  .cal-name { font-size: 16.5px; }
+  .cal-hub-list { grid-template-columns: 1fr; }
+  .data-table { font-size: 12px; }
+  .data-table th, .data-table td { padding: 7px 7px; }
+  .spec-table tbody th { width: 23%; }
+  .spec-table tbody td { width: 38.5%; }
+  .editions-table tbody th { width: 27%; }
+  .editions-table tbody td:first-of-type { width: 23%; }
+  .editions-table tbody td:last-of-type { width: 50%; }
+  .player-stats { grid-template-columns: 1fr 1fr; }
+  .player-stat-main { grid-column: 1 / -1; }
+  .player-chart-box svg { min-height: 170px; }
+}
+
+/* Game-card partial cover (not used on the current calendar home, kept consistent) */
+.game-card-cover { display: block; line-height: 0; }
+.game-card-cover img { display: block; width: 100%; height: auto; aspect-ratio: 460 / 215; object-fit: cover; border-radius: var(--r-sm); border: 1px solid var(--line); background: var(--panel-2); }
+.game-card-credit { margin: -8px 0 0; font-size: 11px; color: var(--ink-4); }
+
+/* ---------- Games index (/games/) ---------- */
+.games-page { padding-top: 28px; padding-bottom: 40px; }
+.games-head { margin-bottom: 18px; }
+.games-head h1 { margin: 0 0 8px; font-size: clamp(30px, 4vw, 42px); line-height: 1.12; letter-spacing: -0.025em; }
+.games-grid { padding-top: 0; padding-bottom: 0; }
+
+/* ---------- Hub FAQ (folded from skipped "Not yet announced" pages) ---------- */
+.hub-faq { margin-top: 34px; padding-top: 22px; border-top: 1px solid var(--line); }
+.hub-faq-title { margin: 0 0 14px; font-size: clamp(22px, 3vw, 28px); line-height: 1.15; letter-spacing: -0.02em; }
+.hub-faq-list { margin: 0; display: grid; gap: 12px; }
+.hub-faq-item { padding: 12px 14px; border: 1px solid var(--line); border-radius: var(--r-md); background: var(--panel-2); }
+.hub-faq-item dt { margin: 0 0 3px; font-size: 15px; font-weight: 700; line-height: 1.35; color: #141414; }
+.hub-faq-item dd { margin: 0; font-size: 14.5px; line-height: 1.5; color: var(--ink-2); }
+
+/* ---------- Home: Next releases first, one-line grouping note at the bottom ---------- */
+.cal-next { padding-top: 16px; }
+.cal-next .cal-section-title { margin-bottom: 10px; }
+.cal-note-line { margin: 0 0 8px; font-size: 12.5px; line-height: 1.5; color: var(--ink-3); }
+.cal-note-line strong { color: var(--ink-2); font-weight: 700; }
+.home-bottom { padding-top: 22px; padding-bottom: 28px; border-top: 1px solid var(--line); margin-top: 26px; }
+.home-bottom .home-note { padding: 0; font-size: 13px; color: var(--ink-3); }
+.home-bottom .home-note p { margin: 0; }
+
+/* Compact hub header on phones so the key art + info card + countdown fit the 390×844 first screen */
+@media (max-width: 640px) {
+  .hub-header { padding-top: 14px; }
+  .hub-header .breadcrumb { margin-bottom: 10px; }
+  .hub-header .eyebrow { margin-bottom: 6px; }
+  .hub-header h1 { margin-bottom: 6px; }
+  .hub-header .lede { font-size: 15.5px; line-height: 1.45; }
+  .hub-keyart { margin-top: 12px; }
+  .hub-keyart-source { margin-top: 4px; }
+  .hub-facts { margin-top: 12px; padding: 12px 14px; gap: 8px; }
+  .countdown-box-hub { margin: 10px 0 14px; max-width: none; }
+}
+
+/* ==========================================================================
+   v3 layout redo (2026-12-18): white top bar + search, GameTechReport-style
+   calendar home, Game8-style /games/ grid, Pro Game Guides-style hub list,
+   Steam screenshot under guide titles. Ad sizes / ad snippet untouched.
+   ========================================================================== */
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+[hidden] { display: none !important; }
+
+/* ---------- Top bar + search ---------- */
+.site-header { background: #fff; border-bottom: 1px solid var(--line); }
+.header-inner { flex-wrap: nowrap; justify-content: space-between; gap: 12px; padding-top: 10px; padding-bottom: 10px; }
+.header-right { display: flex; align-items: center; gap: 14px; margin-left: auto; min-width: 0; }
+.site-nav { display: flex; align-items: center; flex-wrap: nowrap; gap: 16px; font-size: 14.5px; font-weight: 600; width: auto; overflow: visible; }
+.site-nav a { white-space: nowrap; }
+.search-toggle { display: inline-grid; place-items: center; width: 36px; height: 36px; padding: 0; border: 1px solid var(--line); border-radius: 9px; background: #fff; color: #141414; cursor: pointer; flex: none; }
+.search-toggle:hover, .search-toggle[aria-expanded="true"] { color: var(--accent); border-color: var(--accent); }
+.search-toggle svg { width: 18px; height: 18px; display: block; }
+.search-panel { position: absolute; top: 100%; left: 0; right: 0; background: #fff; border-bottom: 1px solid var(--line); box-shadow: 0 12px 26px -18px rgba(0, 0, 0, .28); z-index: 45; }
+.search-panel-inner { padding: 12px 24px 14px; }
+.search-field { display: flex; align-items: center; gap: 8px; }
+.search-field input { flex: 1; min-width: 0; height: 40px; padding: 0 12px; border: 1px solid var(--line-2); border-radius: 9px; font: inherit; font-size: 15px; color: #141414; background: #fff; }
+.search-field input:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+.search-close { border: 0; background: none; font: inherit; font-size: 13px; font-weight: 700; color: var(--accent); cursor: pointer; padding: 6px 4px; }
+.search-results { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 6px; max-height: 60vh; overflow: auto; }
+.search-results a { display: block; padding: 8px 10px; border: 1px solid var(--line); border-radius: 9px; text-decoration: none; color: #141414; }
+.search-results a:hover { border-color: var(--accent); }
+.search-results strong { display: block; font-size: 14.5px; line-height: 1.35; }
+.search-results span { display: block; color: var(--ink-3); font-size: 12.5px; line-height: 1.4; }
+.search-empty { margin: 10px 0 0; color: var(--ink-3); font-size: 13.5px; }
+
+/* ---------- Home: month tabs + platform filter + compact release rows ---------- */
+.cal-toolbar { padding-top: 12px; padding-bottom: 4px; display: flex; flex-direction: column; gap: 8px; }
+.month-tabs { display: flex; gap: 8px; }
+.month-tab { appearance: none; border: 1px solid var(--line); background: #fff; color: #141414; font: inherit; font-weight: 700; font-size: 14.5px; line-height: 1.2; padding: 7px 18px; border-radius: 999px; cursor: pointer; }
+.month-tab.is-active { background: var(--accent); border-color: var(--accent); color: #fff; }
+.platform-filters { display: flex; flex-wrap: wrap; gap: 6px 8px; }
+.platform-filter { appearance: none; border: 1px solid var(--line); background: #fff; color: var(--ink-2); font: inherit; font-weight: 600; font-size: 13px; line-height: 1.2; padding: 4px 12px; border-radius: 999px; cursor: pointer; }
+.platform-filter.is-active { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
+
+.cal-list { padding-top: 4px; }
+.cal-week { margin: 0 0 16px; }
+.cal-week-title { margin: 0 0 7px; font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--ink-3); font-weight: 700; }
+.cal-rows { display: grid; gap: 8px; }
+.cal-row {
+  display: grid; grid-template-columns: 60px 144px minmax(0, 1fr) auto;
+  gap: 14px; align-items: center; padding: 10px 12px;
+  border: 1px solid var(--line); border-radius: var(--r-md);
+  background: #fff; box-shadow: var(--shadow-1);
+}
+.cal-dateblock { display: flex; flex-direction: column; align-items: center; justify-content: center; align-self: stretch; border-right: 1px solid var(--line); padding-right: 10px; }
+.cal-day { font-size: 26px; font-weight: 800; line-height: 1.05; letter-spacing: -.02em; color: #141414; }
+.cal-dow { font-size: 11px; font-weight: 700; letter-spacing: .06em; color: var(--ink-3); }
+.cal-thumb-link { display: block; line-height: 0; }
+.cal-thumb { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 8px; border: 1px solid var(--line); background: var(--panel-2); }
+.cal-info { min-width: 0; }
+.cal-name { margin: 0 0 2px; font-size: 17px; font-weight: 700; line-height: 1.25; letter-spacing: -.01em; }
+.cal-name a { color: #141414; text-decoration: none; }
+.cal-name a:hover { color: var(--accent); }
+.cal-genre { margin: 0 0 5px; font-size: 12.5px; line-height: 1.35; color: var(--ink-2); }
+.cal-tags { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px; }
+.cal-tags li { padding: 1px 7px; border: 1px solid var(--line); border-radius: 999px; font-size: 10.5px; font-weight: 700; line-height: 1.6; color: var(--ink-2); background: var(--panel-2); white-space: nowrap; }
+.cal-meta { display: flex; flex-direction: column; align-items: flex-end; gap: 2px; text-align: right; min-width: 150px; }
+.cal-price { font-size: 14px; font-weight: 800; color: #141414; white-space: nowrap; }
+.cal-count { display: flex; flex-direction: column; align-items: flex-end; gap: 1px; }
+.cal-meta .countdown { font-size: 15px; }
+.cal-empty { margin: 8px 0 0; padding: 12px 14px; border: 1px dashed var(--line-2); border-radius: var(--r-md); color: var(--ink-2); font-size: 14px; background: var(--panel-2); }
+.cal-note-line { margin: 18px auto 26px; font-size: 12px; line-height: 1.5; color: var(--ink-3); }
+
+@media (max-width: 640px) {
+  .wrap, .wrap-narrow { padding-left: 16px; padding-right: 16px; }
+  .header-inner { padding-top: 8px; padding-bottom: 8px; gap: 8px; }
+  .site-nav { gap: 12px; font-size: 14px; width: auto; overflow: visible; padding-bottom: 0; }
+  .header-right { gap: 10px; }
+  .search-toggle { width: 34px; height: 34px; }
+  .search-panel-inner { padding: 10px 16px 12px; }
+  .cal-row { grid-template-columns: 42px 92px minmax(0, 1fr); gap: 8px 10px; padding: 9px 10px; align-items: start; }
+  .cal-dateblock { grid-row: 1 / span 2; padding-right: 8px; justify-content: flex-start; padding-top: 2px; }
+  .cal-day { font-size: 22px; }
+  .cal-dow { font-size: 10px; }
+  .cal-name { font-size: 15.5px; }
+  .cal-genre { font-size: 11.5px; margin-bottom: 4px; }
+  .cal-tags li { font-size: 10px; padding: 0 6px; }
+  .cal-meta { grid-column: 2 / -1; flex-direction: row; align-items: center; justify-content: space-between; text-align: left; min-width: 0; gap: 8px; border-top: 1px solid var(--line); padding-top: 5px; }
+  .cal-price { font-size: 13px; }
+  .cal-count { flex-direction: row; align-items: baseline; gap: 6px; }
+  .cal-meta .countdown { font-size: 14px; }
+}
+
+/* ---------- /games/ (Game8-style grid: 2 cols mobile, 5 cols desktop) ---------- */
+.games-page { padding-top: 16px; padding-bottom: 36px; }
+.games-head { margin-bottom: 8px; }
+.games-head h1 { margin: 0; font-size: 28px; font-weight: 800; line-height: 1.15; letter-spacing: -.02em; }
+.games-group { margin-top: 16px; }
+.games-group-title { margin: 0 0 8px; font-size: 13px; font-weight: 800; text-transform: uppercase; letter-spacing: .07em; color: var(--ink-3); }
+.games-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.gcard { display: flex; flex-direction: column; text-decoration: none; color: #141414; min-width: 0; }
+.gcard-cover { display: block; line-height: 0; }
+.gcard-cover img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 10px; border: 1px solid var(--line); background: var(--panel-2); }
+.gcard-name { display: block; margin-top: 6px; font-size: 14px; font-weight: 700; line-height: 1.3; }
+.gcard:hover .gcard-name { color: var(--accent); }
+.gcard-date { display: block; margin-top: 1px; font-size: 12px; line-height: 1.35; color: var(--ink-3); }
+@media (min-width: 900px) {
+  .games-page { padding-top: 26px; }
+  .games-head h1 { font-size: 34px; }
+  .games-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 18px 16px; }
+  .gcard-name { font-size: 15px; }
+}
+
+/* ---------- Hub page: Steam header + info tiles + guide rows ---------- */
+.hub-header { padding: 10px 0 6px; border-bottom: 1px solid var(--line); }
+.hub-header .breadcrumb { margin: 0 0 6px; font-size: 12px; }
+.hub-header h1 { margin: 0 0 7px; font-size: clamp(24px, 3vw, 34px); font-weight: 800; line-height: 1.12; letter-spacing: -.025em; }
+.hub-keyart { margin: 0; }
+.hub-keyart img { max-width: 720px; border-radius: 12px; }
+.hub-keyart-source { margin: 4px 0 0; font-size: 12px; }
+.hub-facts { margin: 10px 0 0; padding: 0; border: 0; background: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.hub-facts .fact { background: var(--panel-2); border: 1px solid var(--line); border-radius: var(--r-sm); padding: 7px 10px; min-width: 0; }
+.hub-facts dt { margin: 0 0 1px; font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: var(--ink-3); }
+.hub-facts dd { margin: 0; font-size: 13px; line-height: 1.35; color: #141414; overflow-wrap: anywhere; }
+.hub-facts .countdown { font-size: 17px; }
+.hub-body { padding-top: 12px; padding-bottom: 36px; }
+.hub-main > .ga-slot:first-of-type { margin-top: 12px; margin-bottom: 14px; }
+.hub-group { margin-top: 18px; }
+.hub-group-title { margin: 0 0 8px; font-size: 13px; font-weight: 800; text-transform: uppercase; letter-spacing: .07em; color: var(--ink-3); }
+.hub-guide-list { display: grid; gap: 8px; }
+.hub-guide-row { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 12px; align-items: center; padding: 7px; border: 1px solid var(--line); border-radius: var(--r-md); background: #fff; text-decoration: none; color: #141414; box-shadow: var(--shadow-1); min-width: 0; }
+.hub-guide-row:hover { border-color: var(--accent); color: #141414; }
+.hub-guide-thumb { display: block; line-height: 0; }
+.hub-guide-thumb img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 6px; border: 1px solid var(--line); background: var(--panel-2); }
+.hub-guide-text { min-width: 0; }
+.hub-guide-title { display: block; font-size: 15px; font-weight: 700; line-height: 1.3; }
+.hub-guide-row:hover .hub-guide-title { color: var(--accent); }
+.hub-guide-date { display: block; margin-top: 3px; font-size: 11.5px; line-height: 1.3; color: var(--ink-3); }
+.hub-updated { margin: 20px 0 0; }
+
+@media (max-width: 800px) {
+  .hub-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+  .hub-facts .fact { padding: 6px 8px; }
+  .hub-facts dd { font-size: 12.5px; line-height: 1.3; }
+  .hub-facts .countdown { font-size: 15px; }
+}
+@media (max-width: 640px) {
+  .hub-guide-row { grid-template-columns: 92px minmax(0, 1fr); gap: 10px; padding: 6px; }
+  .hub-guide-title { font-size: 14px; }
+  .hub-faq { margin-top: 24px; padding-top: 16px; }
+}
+
+/* ---------- Guide page: Steam screenshot under the H1 ---------- */
+.guide-shot { margin: 0 0 14px; }
+.guide-shot img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 12px; border: 1px solid var(--line); background: var(--panel-2); }
+.guide-shot figcaption { margin: 4px 0 0; font-size: 12px; line-height: 1.4; color: var(--ink-3); }
+.release-countdown { margin: 0 0 16px; max-width: 420px; }

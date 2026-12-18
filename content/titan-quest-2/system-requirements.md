@@ -7,6 +7,7 @@ lastmod: 2026-12-18
 version: "Early Access on PC · 1.0 on January 19, 2027"
 weight: 2
 group: "Launch guides"
+screenshot: "/images/games/titan-quest-2-screen-2.webp"
 related:
   - release-date
   - faq
@@ -21,6 +22,22 @@ sources:
     url: "https://www.playstation.com/en-us/games/titan-quest-2/"
 ---
 Titan Quest II's PC system requirements are published on its Steam store page. They are the figures for the current Early Access version; THQ Nordic and Grimlore Games have not published a separate updated spec sheet for version 1.0, so check the Steam page again at launch.
+
+<div class="table-wrap">
+<table class="data-table spec-table">
+<thead><tr><th scope="col">Component</th><th scope="col">Minimum</th><th scope="col">Recommended</th></tr></thead>
+<tbody>
+<tr><th scope="row">OS</th><td>Windows 10 (64-bit) / Windows 11 (64-bit)</td><td>Windows 10 (64-bit) / Windows 11 (64-bit)</td></tr>
+<tr><th scope="row">Processor</th><td>Intel Core i5-8600K or AMD Ryzen 5 2600X</td><td>Intel Core i5-12400 or AMD Ryzen 5 5600X</td></tr>
+<tr><th scope="row">Memory</th><td>16 GB RAM</td><td>32 GB RAM</td></tr>
+<tr><th scope="row">Graphics</th><td>8 GB VRAM: AMD Radeon RX 6700 XT or NVIDIA GeForce RTX 2070</td><td>12 GB VRAM: NVIDIA GeForce RTX 3070 Ti / RTX 4070 or AMD Radeon RX 6800 XT</td></tr>
+<tr><th scope="row">DirectX</th><td>Version 12</td><td>Version 12</td></tr>
+<tr><th scope="row">Storage</th><td>50 GB available space (SSD required)</td><td>50 GB available space (SSD required)</td></tr>
+<tr><th scope="row">Sound card</th><td>DirectX compatible</td><td>DirectX compatible</td></tr>
+<tr><th scope="row">Additional notes</th><td>SSD required; 64-bit processor and operating system required</td><td>SSD required; 64-bit processor and operating system required</td></tr>
+</tbody>
+</table>
+</div>
 
 ## Minimum requirements
 
