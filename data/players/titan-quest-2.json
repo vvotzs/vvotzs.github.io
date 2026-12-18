@@ -70,12 +70,16 @@
     {
       "t": "2026-12-18T17:41:51Z",
       "count": 745
+    },
+    {
+      "t": "2026-12-18T18:52:47Z",
+      "count": 749
     }
   ],
-  "updated_at": "2026-12-18T17:41:51Z",
+  "updated_at": "2026-12-18T18:52:47Z",
   "http_status": 200,
   "result": 1,
-  "count": 745,
+  "count": 749,
   "status": "ok",
   "note": null
 }
