@@ -1,0 +1,62 @@
+{{ define "main" }}
+{{- $pages := .Pages.ByWeight }}
+<header class="hub-header">
+  <div class="wrap">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="/">Home</a><span aria-hidden="true">/</span><span aria-current="page">{{ .Params.nav | default .Title }}</span>
+    </nav>
+    <p class="eyebrow">Game hub</p>
+    <h1>{{ .Params.heading | default .Title }}</h1>
+    <p class="lede">{{ .Description }}</p>
+
+    <dl class="hub-facts">
+      <div class="fact"><dt>Release</dt><dd>{{ .Params.release_display }}</dd></div>
+      <div class="fact"><dt>Status</dt><dd>{{ .Params.status }}</dd></div>
+      <div class="fact"><dt>Platforms</dt><dd>{{ .Params.platforms }}</dd></div>
+      <div class="fact"><dt>Publisher / developer</dt><dd>{{ .Params.publisher }}</dd></div>
+    </dl>
+
+    <div class="countdown-box countdown-box-hub">
+      <span class="countdown-label">Countdown to release</span>
+      <span class="countdown" data-countdown data-release-utc="{{ .Params.release_utc }}" data-released-text="Out now">Calculating…</span>
+    </div>
+  </div>
+</header>
+
+<div class="wrap hub-body">
+  {{- with .Content }}<div class="hub-intro prose">{{ . }}</div>{{ end }}
+
+  {{- $groups := slice }}
+  {{- range $pages }}{{ with .Params.group }}{{ if not (in $groups .) }}{{ $groups = $groups | append . }}{{ end }}{{ end }}{{ end }}
+
+  {{- if $groups }}
+    {{- range $g := $groups }}
+    <section class="hub-group" aria-label="{{ $g }}">
+      <h2 class="hub-group-title">{{ $g }}</h2>
+      <div class="guide-cards">
+        {{- range where $pages "Params.group" $g }}
+        <a class="guide-card" href="{{ .RelPermalink }}">
+          <span class="guide-card-title">{{ .Title }}</span>
+          <span class="guide-card-desc">{{ .Description }}</span>
+        </a>
+        {{- end }}
+      </div>
+    </section>
+    {{- end }}
+  {{- else }}
+    <section class="hub-group" aria-label="All guides">
+      <h2 class="hub-group-title">All guides</h2>
+      <div class="guide-cards">
+        {{- range $pages }}
+        <a class="guide-card" href="{{ .RelPermalink }}">
+          <span class="guide-card-title">{{ .Title }}</span>
+          <span class="guide-card-desc">{{ .Description }}</span>
+        </a>
+        {{- end }}
+      </div>
+    </section>
+  {{- end }}
+
+  <p class="hub-updated">All guides last updated December 18, 2026. Facts are checked against official publisher, developer and storefront pages.</p>
+</div>
+{{ end }}

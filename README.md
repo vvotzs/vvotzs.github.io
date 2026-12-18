@@ -1,44 +1,54 @@
 # BrickSub
 
-Hand-checked guides to the things people get stuck on: eSIM setup and troubleshooting, cloud free tiers,
-AI credits and limits, banking problems, and software giveaways. Every amount, step and deadline is traced
-to the brand's own page, with the date it was checked.
+Plain-English game guides: release dates and times, PC system requirements, editions and prices, platforms,
+crossplay and cross-save, demo downloads and FAQs. Checked against official publisher, developer and storefront
+pages, with the game version/status and "Last updated" date on every page.
 
-Live: <https://bricksub.com/>
+Live: <https://bricksub.com/> (main branch — this rebuild lives on `rebuild-game-guides-20261218` until approved).
 
 ## Stack
 
-Hugo + [PaperMod](https://github.com/adityatelange/hugo-PaperMod). No backend, no accounts, no database.
-Pushing to `main` builds with `hugo --minify` and publishes to GitHub Pages (`.github/workflows/hugo.yml`).
+Hugo (v0.172.3, no theme), plain CSS and a small vanilla JS countdown. No backend, no accounts, no database.
+Pushing to `main` builds with `hugo --gc` and publishes `public/` to GitHub Pages (`.github/workflows/hugo.yml`).
+Note: CI does **not** pass `--minify` — the AdSense snippets must stay byte-for-byte identical in the output.
 
 ```
-hugo.toml                 site config
-content/guides/*.md       the guides (page URL: /guides/<slug>/)
-content/about.md          /about/  ·  privacy.md  /privacy/  ·  disclosure.md  /disclosure/
-layouts/                  template overrides (head, single page, callouts, ad slot)
-assets/css/extended/      brand tokens, ad slot, guide components
-assets/ads/               AdSense snippet, extracted verbatim from scripts/build_site.py
-static/                   ads.txt, robots.txt, CNAME, verification files, images, tool assets
+hugo.toml                     site config (3 game sections, no taxonomies/RSS)
+content/
+  _index.md                   homepage metadata
+  stranger-than-heaven/       hub (_index.md) + 8 guides (Prologue Demo + launch guides)
+  ananta/                     hub + 5 guides
+  titan-quest-2/              hub + 5 guides
+  about.md privacy.md contact.md
+layouts/                      baseof, home cards, section hub, guide single, ad partials, 404
+static/assets/css/site.css    brand + layout + ad-slot rules (mobile ad slot min-height 288px)
+static/assets/js/countdown.js release countdowns
+assets/ads/                   AdSense snippets extracted verbatim from scripts/build_site.py (do not edit)
+static/                       ads.txt, robots.txt, CNAME, verification files, consent assets, icons
+old-urls.txt                  every URL from the pre-rebuild site + legacy bilingual site (for CF 301s)
 ```
 
 ## Local build
 
 ```bash
-hugo server            # preview
-hugo --minify          # build to public/
+/workspace/bin/hugo --cleanDestinationDir    # build to public/
+hugo server                                  # preview (use ?noga=1 on local tests)
+python3 scripts/papermod_ads.py --check      # verify assets/ads/* still match scripts/build_site.py
 ```
 
-`python3 scripts/papermod_ads.py --check` verifies that the AdSense snippet in `assets/ads/` still matches
-`scripts/build_site.py`, which is where the advertising code is maintained. The site must never hand-edit it.
+Use `?noga=1` for automated/local test visits so they do not count as ad traffic.
 
 ## Advertising and analytics
 
 Google AdSense (`ca-pub-6092071115962598`, unit `4414926028`) and Google Analytics 4 (`G-6VNXQT4Z4Y`).
 Consent Mode v2 defaults: denied in the EEA, UK, Switzerland, Canada, Turkey and Russia; granted elsewhere,
 with a Cookie settings switch in the footer. `?noga=1` turns both off for the rest of the day, for testing.
+Guide pages carry two ad slots (one in-article, one after the article); the homepage, hubs and hub pages carry none.
+The ad `<head>` snippet and ad-slot markup are read verbatim from `assets/ads/` (see AGENTS.md).
 
-## History
+## Old URLs
 
-The site started in December 2026 as a bilingual deals directory built by a Python generator
-(`scripts/build_site.py` and friends, kept in the repo unused). On 16 December 2026 it was rebuilt as a
-guides-only site on Hugo; `scripts/papermod_migrate.py` holds the conversion.
+The rebuild replaces the guides-only site and the older bilingual deals site. `old-urls.txt` in the repo root
+lists every old URL (2,031 paths: `/articles/`, `/guides/`, `/category/`, `/tags/`, `/en/`, `/d/` and root
+Chinese pages) for Cloudflare 301 redirects. New pages that keep the same path (`/about/`, `/privacy/`) should
+not be redirected.

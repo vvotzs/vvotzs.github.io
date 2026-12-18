@@ -1,32 +1,39 @@
-{{- if lt hugo.Version "0.112.4" }}
-{{- errorf "=> hugo v0.112.4 or greater is required for hugo-PaperMod to build " }}
-{{- end -}}
-
-{{- /* MUO 宽版（2026-12-17）：只有首页、/articles/ 列表、/category/<key>/ 分类页用 1240 宽，
-     其余（文章正文、archives、search、tags 等）保持主题原宽度与版式。 */ -}}
-{{- $muWide := or .IsHome (and (eq .Kind "section") (eq .Type "articles")) (and (in (slice "term" "taxonomy") .Kind) (eq .Type "category")) -}}
-
 <!DOCTYPE html>
-<html lang="{{ site.Language }}" dir="{{ .Language.LanguageDirection | default "auto" }}" data-lang="en" data-consent-required="1">
-
+<html lang="en" data-consent-required="1">
 <head>
-    {{- partial "head.html" . }}
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#ffffff">
+  <title>{{ if .IsHome }}{{ site.Title }} — Game Guides, Release Dates &amp; Demos{{ else }}{{ .Title }} | {{ site.Title }}{{ end }}</title>
+  <meta name="description" content="{{ if .Description }}{{ .Description }}{{ else }}{{ site.Params.description }}{{ end }}">
+  <link rel="canonical" href="{{ .Permalink }}">
+  <meta property="og:site_name" content="{{ site.Title }}">
+  <meta property="og:type" content="{{ if and (eq .Kind "page") .IsPage }}article{{ else }}website{{ end }}">
+  <meta property="og:title" content="{{ if .IsHome }}{{ site.Title }} — Game Guides{{ else }}{{ .Title }}{{ end }}">
+  <meta property="og:description" content="{{ if .Description }}{{ .Description }}{{ else }}{{ site.Params.description }}{{ end }}">
+  <meta property="og:url" content="{{ .Permalink }}">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="{{ if .IsHome }}{{ site.Title }} — Game Guides{{ else }}{{ .Title }}{{ end }}">
+  <meta name="twitter:description" content="{{ if .Description }}{{ .Description }}{{ else }}{{ site.Params.description }}{{ end }}">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="icon" href="/favicon-32x32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="/favicon-16x16.png" sizes="16x16" type="image/png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="stylesheet" href="/assets/css/site.css">
+  {{- partial "extend_head.html" . -}}
+  {{- if and .IsPage (in (slice "stranger-than-heaven" "ananta" "titan-quest-2") .Section) }}
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"Article","headline":{{ .Title | jsonify }},"description":{{ (.Description | default .Summary) | jsonify }},"datePublished":"{{ .Date.Format "2006-01-02" }}","dateModified":"{{ .Lastmod.Format "2006-01-02" }}","author":{"@type":"Person","name":"Rob"},"publisher":{"@type":"Organization","name":"BrickSub"},"mainEntityOfPage":"{{ .Permalink }}"}
+  </script>
+  {{- end }}
 </head>
-
-<body class="
-{{- if (or (ne .Kind `page` ) (eq .Layout `archives`) (eq .Layout `search`)) -}}
-{{- print "list" -}}
-{{- end -}}
-{{- if eq site.Params.defaultTheme `dark` -}}
-{{- print " dark" }}
-{{- end -}}
-{{- if $muWide }} mu-wide{{ end -}}
-" id="top">
-    {{- partialCached "header.html" . .Page -}}
-    <main class="main">
-        {{- block "main" . }}{{ end }}
-    </main>
-    {{ partialCached "footer.html" . .Layout .Kind (.Param "hideFooter") (.Param "ShowCodeCopyButtons") -}}
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  {{- partial "header.html" . -}}
+  <main id="main" class="site-main">
+    {{- block "main" . }}{{ end }}
+  </main>
+  {{- partial "footer.html" . -}}
+  <script src="/assets/js/countdown.js" defer></script>
 </body>
-
 </html>

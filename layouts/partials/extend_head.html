@@ -1,11 +1,8 @@
-{{- /* <head> 尾部：AdSense / 同意默认值 / noga / 防屏蔽 / CF beacon / CSP
-       全部由 scripts/papermod_ads.py 从 scripts/build_site.py 原样抽出，这里只负责贴进去。
-       站长令「广告代码千万不能动」：不重写、不手抄，改 build_site.py 后重跑那个脚本即可。 */ -}}
+{{- /* <head> tail: AdSense / consent defaults / noga / anti-adblock / CF beacon / CSP.
+       Read verbatim from assets/ads/ads-head.html — the single source is scripts/build_site.py
+       (checked in CI by scripts/papermod_ads.py --check). Never hand-edit the snippet. */ -}}
 {{- readFile "assets/ads/ads-head.html" | safeHTML }}
 
-{{- /* PWA manifest：图标都换成 logo kit 里的那套（16/32/apple 由 PaperMod 的 head 引用） */ -}}
+{{- /* PWA manifest and the Cookie settings panel stylesheet (consent.min.js builds the panel). */ -}}
 <link rel="manifest" href="/manifest.webmanifest">
-
-{{- /* Cookie 面板样式：面板由 /assets/js/consent.min.js 自己搭，样式必须同页加载 */ -}}
 <link rel="stylesheet" href="/assets/css/consent.min.css">
-

@@ -1,32 +1,30 @@
 ---
 title: "About BrickSub"
-description: "Who writes BrickSub, how every article is checked against official pages, and how to send a correction."
-url: "/about/"
-ShowToc: false
-ShowReadingTime: false
-ShowBreadCrumbs: true
+description: "Who writes BrickSub's game guides, how every fact is checked against official publisher and storefront pages, and how to send a correction."
+date: 2026-12-18
+lastmod: 2026-12-18
 ---
-BrickSub publishes hand-checked articles on the things people get stuck on with eSIMs, cloud free tiers, AI credits, banking and software: how a claim actually works, what it really costs, which error message means what, and where the official page contradicts the blog posts.
 
-Nothing here is a directory of offers. Each article answers one question from start to finish, and every amount, step and deadline is traced back to the brand's own page and dated.
+BrickSub publishes short, plain-English game guides: release dates and times, PC system requirements, editions and prices, platforms, crossplay and cross-save, demo downloads and FAQs. The site currently covers **Stranger Than Heaven**, **Ananta** and **Titan Quest II**.
 
-## How an article is checked
+Every guide answers one search question in its title and first paragraph, and every fact is traced to an official source: the publisher's own news and store pages, the developer's storefront listing, or the official PlayStation, Xbox, Steam or Nintendo listing. When something has not been announced yet, the guide says **Not yet announced** instead of guessing.
 
-We start from the provider's own material: terms, help centre, pricing page, the support chat when the help centre is silent. Then the article is written in the order the problem actually arrives.
+## How a guide is checked
 
-- **Numbers come from the brand, not from a blog.** If a figure only appears in a forum thread, it is marked unverified instead of being stated as fact.
-- **The check date is shown.** Every article carries the date its facts were last checked against the official pages, and states plainly what could not be confirmed.
-- **Where sources disagree, we say so.** When a provider's FAQ and its help centre describe different rules, the article sets out both and tells you which one to plan around.
-- **Screenshots and steps are tested.** Menu paths are written for iPhone and Android as of the date shown, and the eSIM QR tool runs entirely in your browser.
+- **Official sources first.** Release dates, prices, contents and specs come from the publisher, developer or official store listing named in the Sources list at the bottom of each page.
+- **Nothing is copied from other wikis or guide sites.** Pages are written from the official material, in our own words.
+- **The check date is shown.** Every page shows the game version/status and a "Last updated" date so you know how fresh the information is.
+- **Unknowns stay unknown.** If a feature, prices, a preload date or a save-transfer step has not been announced, the page marks it as not announced rather than filling the gap.
+- **We don't fake gameplay.** Our Stranger Than Heaven Prologue Demo walkthrough page lists only the scope SEGA officially confirms; it does not invent mission order or boss steps we have not been able to verify.
 
 ## Who writes it
 
-The articles are written and checked by Rob, who runs this site. There is no editorial team and no sponsored placement: a brand cannot pay to be described, and no article exists because someone was paid for it.
+The guides are written and checked by **Rob**, who runs BrickSub. There is no editorial team and no paid placement: no publisher or storefront pays for coverage, and nothing is added or softened because of a commercial relationship.
 
-## Contacts and corrections
+## Corrections
 
-If a step has changed, a page has moved, or a number no longer matches, write to **vvotzs@gmail.com** and say which article and which line. Corrections are checked against the official page before the article is updated, and the check date moves with the change.
+If a price, date or step has changed, email **vvotzs@gmail.com** with the page URL and the line that is wrong. Corrections are checked against the official source before the page is updated, and the "Last updated" date changes with the correction.
 
 ## What this site is not
 
-We are not affiliated with any of the brands described, we cannot act on your account, and we cannot recover a code, a refund or a blocked login for you. The articles tell you what to do and whom to ask; the decision and the account remain yours.
+BrickSub is an independent guide site. It is not affiliated with SEGA, Ryu Ga Gotoku Studio, NetEase, Naked Rain Studio, THQ Nordic or Grimlore Games, and all game names, logos and trademarks belong to their respective owners. We cannot act on your game account, process a refund or recover a purchase — for that, contact the platform store or the publisher.

@@ -1,115 +1,27 @@
-# BrickSub — 纯英文指南站（Hugo + PaperMod）
-# 2026-12-16 从 build_site.py 的静态生成迁到 Hugo；广告代码不在 Hugo 里重写，
-# 由 scripts/papermod_ads.py 从 scripts/build_site.py 原样抽出（见 assets/ads/）。
+# BrickSub — English game guide site (Hugo)
+# Rebuilt 2026-12-18 on branch rebuild-game-guides-20261218 from the guides-only site.
+# AdSense / GA snippets are still read verbatim from assets/ads/ (do not hand-edit them).
 baseURL = "https://bricksub.com/"
 locale = "en-US"
 defaultContentLanguage = "en"
 title = "BrickSub"
-theme = "PaperMod"
-enableRobotsTXT = false          # 根目录 robots.txt 是手写文件（static/robots.txt）
+enableRobotsTXT = false
 enableGitInfo = false
 hasCJKLanguage = false
 timeZone = "Asia/Singapore"
+disableAliases = true
 
-[outputs]
-  home = ["HTML", "RSS", "JSON"]
-  section = ["HTML", "RSS"]
-
-[taxonomies]
-  tag = "tags"
-  category = "category"          # MUO 版式的分类页 /category/<key>/，直接读 front matter 的 category
-
-[pagination]
-  pagerSize = 15                  # 首页 / 文章列表每页 15 篇，底部 Next » 翻页（站长 2026-12-16 拍板）
-disableAliases = true           # 不生成 /page/1/ 这类跳转别名
-
-[frontmatter]
-  lastmod = ["lastmod", "modified", "date"]
+# No tags/categories/RSS in the game-guide build: keep the sitemap lean.
+disableKinds = ["taxonomy", "term", "RSS"]
 
 [markup]
   [markup.goldmark]
     [markup.goldmark.renderer]
-      unsafe = true               # 正文里允许原样 HTML（迁移时没有，留给以后）
+      unsafe = true
     [markup.goldmark.parser]
       autoHeadingIDType = "github"
-  [markup.tableOfContents]
-    startLevel = 2
-    endLevel = 2
-    ordered = false
 
 [params]
-  env = "production"
-  description = "Hand-checked articles on eSIMs, cloud free tiers, AI credits, banking and software: every number traced to an official page."
+  description = "BrickSub publishes plain-English game guides: release dates, PC system requirements, editions, crossplay details and demo help for Stranger Than Heaven, Ananta and Titan Quest II, checked against official publisher and storefront sources."
   author = "Rob"
-  DateFormat = "Jan 2, 2006"
-  defaultTheme = "light"
-  disableThemeToggle = false
-  ShowReadingTime = true
-  ShowWordCount = false
-  ShowShareButtons = false
-  ShowCodeCopyButtons = false   # 指南里没有代码块，严格 vanilla：不留用不到的功能
-  ShowBreadCrumbs = true
-  ShowPostNavLinks = true
-  ShowToc = true
-  TocOpen = false
-  UseHugoToc = true   # 用 Hugo 原生 TOC，这样上面的 tableOfContents startLevel/endLevel 才生效
-  mainSections = ["articles"]
-  homeInfoParams = { Content = "Hand-checked articles on eSIMs, cloud free tiers, AI credits, banking and software: every amount, step and deadline traced to an official page." }
-
-  # 品牌：站名字面固定 BrickSub（含大小写），顶栏图标用 logo kit 的方标
-  [params.label]
-    text = "BrickSub"
-    icon = "/bricksub-icon.svg"
-    iconHeight = 30
-
-  [params.assets]
-    favicon = "/favicon.ico"
-    favicon16x16 = "/favicon-16x16.png"
-    favicon32x32 = "/favicon-32x32.png"
-    apple_touch_icon = "/apple-touch-icon.png"
-    safari_pinned_tab = "/bricksub-icon.svg"
-    theme_color = "#ffffff"
-    msapplication_TileColor = "#ffffff"
-    disableFingerprinting = false
-
-  [params.fuseOpts]
-    isCaseSensitive = false
-    ignoreDiacritics = false
-    includeScore = true
-    shouldSort = true
-    threshold = 0.0                 # 精确子串匹配：0.4 的模糊度会把 epic 命中 eSIM/AWS 等无关文章
-    ignoreLocation = true           # 词出现在正文任何位置都算（保持原有行为）
-    minMatchCharLength = 2
-    includeMatches = false
-    findAllMatches = false
-    keys = [
-      { name = "title", weight = 10 },
-      { name = "permalink", weight = 4 },
-      { name = "summary", weight = 3 },
-      { name = "content", weight = 1 },
-    ]
-
-[[menu.main]]
-  name = "Articles"
-  url = "/articles/"
-  weight = 10
-
-[[menu.main]]
-  name = "Tags"
-  url = "/tags/"
-  weight = 20
-
-[[menu.main]]
-  name = "Archive"
-  url = "/archives/"
-  weight = 30
-
-[[menu.main]]
-  name = "About"
-  url = "/about/"
-  weight = 40
-
-[[menu.main]]
-  name = "Search"
-  url = "/search/"
-  weight = 50
+  brand = "BrickSub"
