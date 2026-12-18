@@ -1,5 +1,6 @@
 ---
 title: "Contact BrickSub"
+seo_title: "Contact BrickSub"
 description: "How to contact BrickSub about a correction, a broken link or a privacy question."
 date: 2026-12-18
 lastmod: 2026-12-18

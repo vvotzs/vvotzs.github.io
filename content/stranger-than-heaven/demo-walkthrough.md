@@ -1,5 +1,6 @@
 ---
 title: "Stranger Than Heaven Prologue Demo Walkthrough: Confirmed Scope and Verification Limits"
+seo_title: "Stranger Than Heaven Demo Walkthrough: What Is Confirmed"
 description: "What SEGA officially confirms is in the Stranger Than Heaven Prologue Demo — 1915 Kokura, the left/right combat system, upgrades, side stories and minigames — and what a step-by-step walkthrough cannot yet cover."
 date: 2026-12-18
 lastmod: 2026-12-18

@@ -1,5 +1,6 @@
 ---
 title: "Ananta Release Date, Time by Region and Preload"
+seo_title: "Ananta Release Date, Time by Region and Preload"
 description: "Ananta launches January 15, 2027 at 02:00 UTC on PC, PS5, iOS and Android as a free-to-play urban open-world RPG. Release time in your region, preload status and pre-registration."
 date: 2026-12-18
 lastmod: 2026-12-18

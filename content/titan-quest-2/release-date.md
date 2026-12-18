@@ -1,5 +1,6 @@
 ---
 title: "Titan Quest II 1.0 Release Date, Early Access and Launch Time"
+seo_title: "Titan Quest II 1.0 Release Date and Launch Time"
 description: "Titan Quest II leaves Early Access and launches version 1.0 on January 19, 2027 for PC, PS5 and Xbox Series X|S. Console pre-orders get 96 hours of advance access from January 15. Times, prices and preload."
 date: 2026-12-18
 lastmod: 2026-12-18

@@ -1,5 +1,6 @@
 ---
 title: "Ananta Platforms, Crossplay and Cross-Save: What NetEase Has Confirmed"
+seo_title: "Ananta Platforms, Crossplay and Cross-Save Explained"
 description: "Ananta launches on PC (Steam and NetEase client), PS5, iOS and Android. Steam lists Cross-Platform Multiplayer, but NetEase has not detailed crossplay or cross-save. Here is what is official."
 date: 2026-12-18
 lastmod: 2026-12-18

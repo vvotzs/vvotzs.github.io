@@ -1,5 +1,6 @@
 ---
 title: "Titan Quest II Platforms, Crossplay and Cross-Save"
+seo_title: "Titan Quest II Platforms, Crossplay, Cross-Save"
 description: "Titan Quest II is on PC (Steam, Epic), PS5 and Xbox Series X|S with online co-op for up to four players. Crossplay and cross-save between PC and consoles have not been announced."
 date: 2026-12-18
 lastmod: 2026-12-18

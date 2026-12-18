@@ -2,68 +2,84 @@
 {{- $isGuide := in (slice "stranger-than-heaven" "ananta" "titan-quest-2") .Section }}
 {{- if $isGuide }}
 <article class="guide">
-  <div class="wrap-narrow">
-    <nav class="breadcrumb" aria-label="Breadcrumb">
-      <a href="/">Home</a><span aria-hidden="true">/</span>
-      <a href="{{ .Parent.RelPermalink }}">{{ .Parent.Params.nav | default .Parent.Title }}</a><span aria-hidden="true">/</span>
-      <span aria-current="page">{{ .Title }}</span>
-    </nav>
+  <div class="guide-layout">
+    <div class="guide-main">
+      <div class="wrap-narrow">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="/">Home</a><span aria-hidden="true">/</span>
+          <a href="{{ .Parent.RelPermalink }}">{{ .Parent.Params.nav | default .Parent.Title }}</a><span aria-hidden="true">/</span>
+          <span aria-current="page">{{ .Title }}</span>
+        </nav>
 
-    <header class="guide-header">
-      <p class="eyebrow">{{ .Parent.Params.nav | default .Parent.Title }} guide</p>
-      <h1>{{ .Title }}</h1>
-      {{- with .Description }}<p class="lede">{{ . }}</p>{{ end }}
-      <p class="guide-meta">
-        <span class="pill pill-status">{{ .Params.version }}</span>
-        <span class="guide-updated">Last updated: {{ .Lastmod.Format "January 2, 2006" }}</span>
-      </p>
-    </header>
+        <header class="guide-header">
+          <p class="eyebrow">{{ .Parent.Params.nav | default .Parent.Title }} guide</p>
+          <h1>{{ .Title }}</h1>
+          {{- with .Description }}<p class="lede">{{ . }}</p>{{ end }}
+          <p class="guide-meta">
+            <span class="pill pill-status">{{ .Params.version }}</span>
+            <span class="guide-updated">Last updated: {{ .Lastmod.Format "January 2, 2006" }}</span>
+          </p>
+        </header>
 
-    {{- with .Params.answer }}
-    <aside class="answer-box" aria-label="Short answer">
-      <p class="answer-label">Short answer</p>
-      <p>{{ . }}</p>
-    </aside>
-    {{- end }}
+        {{- with .Params.answer }}
+        <aside class="answer-box" aria-label="Short answer">
+          <p class="answer-label">Short answer</p>
+          <p>{{ . }}</p>
+        </aside>
+        {{- end }}
 
-    <div class="prose">
-      {{ .Content }}
+        {{- /* Content-flow ad 1 of 3: directly below the Short answer box.
+               This is the page's single window.__dhGa definition; the in-article shortcode,
+               the end-of-article slot and the desktop rail all use the call-only partial. */ -}}
+        {{- .Page.Scratch.Set "adDefined" true -}}
+        {{- partial "ad-slot.html" . -}}
+
+        <div class="prose">
+          {{ .Content }}
+        </div>
+      </div>
+
+      <div class="wrap-narrow">
+        {{- /* Content-flow ad 3 of 3: end of the article, before Sources. */ -}}
+        {{- partial "ad-slot-call.html" . -}}
+
+        {{- with .Params.sources }}
+        <section class="sources" aria-labelledby="sources-h">
+          <h2 id="sources-h">Sources</h2>
+          <p class="sources-note">Official pages and store listings checked on December 18, 2026.</p>
+          <ul>
+            {{- range . }}
+            <li><a href="{{ .url }}" rel="noopener" target="_blank">{{ .title }}</a></li>
+            {{- end }}
+          </ul>
+        </section>
+        {{- end }}
+
+        <nav class="hub-cta" aria-label="Game hub">
+          <a class="btn" href="{{ .Parent.RelPermalink }}">All {{ .Parent.Params.nav | default .Parent.Title }} guides →</a>
+        </nav>
+
+        {{- $related := slice }}
+        {{- range .Params.related }}
+          {{- with site.GetPage (printf "/%s/%s" $.Section .) }}{{ $related = $related | append . }}{{ end }}
+        {{- end }}
+        {{- if $related }}
+        <section class="related" aria-labelledby="related-h">
+          <h2 id="related-h">Related guides</h2>
+          <ul class="related-list">
+            {{- range $related }}
+            <li><a href="{{ .RelPermalink }}"><span class="related-title">{{ .Title }}</span><span class="related-desc">{{ .Description }}</span></a></li>
+            {{- end }}
+          </ul>
+        </section>
+        {{- end }}
+      </div>
     </div>
-  </div>
 
-  <div class="wrap-narrow">
-    {{- if .HasShortcode "ad" }}{{ partial "ad-slot-call.html" . }}{{ else }}{{ partial "ad-slot.html" . }}{{ end }}
-
-    {{- with .Params.sources }}
-    <section class="sources" aria-labelledby="sources-h">
-      <h2 id="sources-h">Sources</h2>
-      <p class="sources-note">Official pages and store listings checked on December 18, 2026.</p>
-      <ul>
-        {{- range . }}
-        <li><a href="{{ .url }}" rel="noopener" target="_blank">{{ .title }}</a></li>
-        {{- end }}
-      </ul>
-    </section>
-    {{- end }}
-
-    <nav class="hub-cta" aria-label="Game hub">
-      <a class="btn" href="{{ .Parent.RelPermalink }}">All {{ .Parent.Params.nav | default .Parent.Title }} guides →</a>
-    </nav>
-
-    {{- $related := slice }}
-    {{- range .Params.related }}
-      {{- with site.GetPage (printf "/%s/%s" $.Section .) }}{{ $related = $related | append . }}{{ end }}
-    {{- end }}
-    {{- if $related }}
-    <section class="related" aria-labelledby="related-h">
-      <h2 id="related-h">Related guides</h2>
-      <ul class="related-list">
-        {{- range $related }}
-        <li><a href="{{ .RelPermalink }}"><span class="related-title">{{ .Title }}</span><span class="related-desc">{{ .Description }}</span></a></li>
-        {{- end }}
-      </ul>
-    </section>
-    {{- end }}
+    {{- /* Desktop-only sticky rail ad in the right-hand whitespace (call-only: the definition is ad 1 above). */ -}}
+    <div class="guide-rail">
+      {{- partial "ad-slot-call.html" . -}}
+    </div>
   </div>
 </article>
 {{- else }}

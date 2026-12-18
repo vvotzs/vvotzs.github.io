@@ -1,5 +1,6 @@
 ---
 title: "Ananta FAQ: Release Date, Price, Platforms, Crossplay and Pre-Registration"
+seo_title: "Ananta FAQ: Release Date, Price, Platforms and Crossplay"
 description: "Answers to the common Ananta questions: release date and time, free-to-play price, platforms, PS5 pre-order pack, crossplay and cross-save, PC requirements and pre-registration rewards."
 date: 2026-12-18
 lastmod: 2026-12-18

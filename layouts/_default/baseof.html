@@ -4,16 +4,37 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#ffffff">
-  <title>{{ if .IsHome }}{{ site.Title }} — Game Guides, Release Dates &amp; Demos{{ else }}{{ .Title }} | {{ site.Title }}{{ end }}</title>
+  {{- $seoTitle := .Params.seo_title | default .Title -}}
+  {{- $docTitle := $seoTitle -}}
+  {{- if and (not .IsHome) (le (add (len $seoTitle) (len (printf " | %s" site.Title))) 60) -}}
+    {{- $docTitle = printf "%s | %s" $seoTitle site.Title -}}
+  {{- end -}}
+  <title>{{ $docTitle }}</title>
   <meta name="description" content="{{ if .Description }}{{ .Description }}{{ else }}{{ site.Params.description }}{{ end }}">
   <link rel="canonical" href="{{ .Permalink }}">
   <meta property="og:site_name" content="{{ site.Title }}">
   <meta property="og:type" content="{{ if and (eq .Kind "page") .IsPage }}article{{ else }}website{{ end }}">
-  <meta property="og:title" content="{{ if .IsHome }}{{ site.Title }} — Game Guides{{ else }}{{ .Title }}{{ end }}">
+  <meta property="og:title" content="{{ if .IsHome }}{{ site.Title }} — Game Guides{{ else }}{{ $seoTitle }}{{ end }}">
   <meta property="og:description" content="{{ if .Description }}{{ .Description }}{{ else }}{{ site.Params.description }}{{ end }}">
   <meta property="og:url" content="{{ .Permalink }}">
+  {{- $keyArt := "" -}}
+  {{- $keyArtAlt := "" -}}
+  {{- if in (slice "stranger-than-heaven" "ananta" "titan-quest-2") .Section -}}
+    {{- with site.GetPage (printf "/%s" .Section) -}}
+      {{- $keyArt = .Params.key_art -}}
+      {{- $keyArtAlt = .Params.key_art_alt -}}
+    {{- end -}}
+  {{- end -}}
+  {{- if $keyArt }}
+  <meta property="og:image" content="{{ $keyArt | absURL }}">
+  <meta property="og:image:alt" content="{{ $keyArtAlt }}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="{{ $keyArt | absURL }}">
+  <meta name="twitter:image:alt" content="{{ $keyArtAlt }}">
+  {{- else }}
   <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="{{ if .IsHome }}{{ site.Title }} — Game Guides{{ else }}{{ .Title }}{{ end }}">
+  {{- end }}
+  <meta name="twitter:title" content="{{ if .IsHome }}{{ site.Title }} — Game Guides{{ else }}{{ $seoTitle }}{{ end }}">
   <meta name="twitter:description" content="{{ if .Description }}{{ .Description }}{{ else }}{{ site.Params.description }}{{ end }}">
   <link rel="icon" href="/favicon.ico">
   <link rel="icon" href="/favicon-32x32.png" sizes="32x32" type="image/png">
@@ -22,9 +43,11 @@
   <link rel="stylesheet" href="/assets/css/site.css">
   {{- partial "extend_head.html" . -}}
   {{- if and .IsPage (in (slice "stranger-than-heaven" "ananta" "titan-quest-2") .Section) }}
-  <script type="application/ld+json">
-  {"@context":"https://schema.org","@type":"Article","headline":{{ .Title | jsonify }},"description":{{ (.Description | default .Summary) | jsonify }},"datePublished":"{{ .Date.Format "2006-01-02" }}","dateModified":"{{ .Lastmod.Format "2006-01-02" }}","author":{"@type":"Person","name":"Rob"},"publisher":{"@type":"Organization","name":"BrickSub"},"mainEntityOfPage":"{{ .Permalink }}"}
-  </script>
+  {{- $ldDesc := .Description -}}
+  {{- if not $ldDesc }}{{ $ldDesc = .Summary }}{{ end -}}
+  {{- $ld := dict "@context" "https://schema.org" "@type" "Article" "headline" .Title "description" $ldDesc "datePublished" (.Date.Format "2006-01-02") "dateModified" (.Lastmod.Format "2006-01-02") "author" (dict "@type" "Person" "name" "Rob") "publisher" (dict "@type" "Organization" "name" "BrickSub") "mainEntityOfPage" .Permalink -}}
+  {{- with $keyArt }}{{ $ld = merge $ld (dict "image" (. | absURL)) }}{{ end -}}
+  <script type="application/ld+json">{{ $ld | jsonify | safeJS }}</script>
   {{- end }}
 </head>
 <body>

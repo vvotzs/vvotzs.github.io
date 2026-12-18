@@ -1,6 +1,13 @@
 ---
 title: "Titan Quest II Guides: 1.0 Release Date, System Requirements & Editions"
+seo_title: "Titan Quest II Guides: Release Date and PC Specs"
 description: "Titan Quest II release date, PC system requirements, editions and prices, platforms, crossplay and FAQ — checked against THQ Nordic, Grimlore Games and official store pages."
+key_art: "/images/titan-quest-2-key-art.webp"
+key_art_alt: "Titan Quest II key art: a Greek warrior with a shield and spear on a coastal cliff under storm clouds"
+key_art_width: 1600
+key_art_height: 766
+key_art_source_url: "https://titanquest2.thqnordic.com/"
+key_art_source_label: "Titan Quest II official website (THQ Nordic / Grimlore Games)"
 heading: "Titan Quest II guides"
 nav: "Titan Quest II"
 order: 3

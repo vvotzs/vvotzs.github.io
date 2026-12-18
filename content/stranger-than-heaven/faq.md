@@ -1,5 +1,6 @@
 ---
 title: "Stranger Than Heaven FAQ: Everything Confirmed So Far"
+seo_title: "Stranger Than Heaven FAQ: Everything Confirmed"
 description: "Quick answers on Stranger Than Heaven: release date, platforms, Game Pass, price, editions, PC specs, Prologue Demo, save transfer, multiplayer and cross-save — official sources only."
 date: 2026-12-18
 lastmod: 2026-12-18

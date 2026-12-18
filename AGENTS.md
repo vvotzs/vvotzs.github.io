@@ -48,10 +48,12 @@ Hugo 侧只有 `layouts/partials/extend_head.html` 与 `ad-slot*.html` 的 `read
 
 - 只写官方公布的信息：publisher/developer 新闻页、官方站点、官方商店页（PS Store / Xbox / Steam）。
   未公布项明确写 **Not yet announced**，不猜测；不抄 wiki/攻略站。
-- 每篇 front matter：`title`（搜索问句）、`description`、`date`、`lastmod`、`version`（游戏版本/状态）、
+- 每篇 front matter：`title`（搜索问句，页面 H1 用）、`seo_title`（HTML `<title>` 用，含 `| BrickSub` 后缀时全串 ≤ 60 字符，超了就不加后缀）、`description`、`date`、`lastmod`、`version`（游戏版本/状态）、
   `weight`、`group`、`related`（同游戏 3 个 slug）、`answer`（Short answer 框）、`sources`（官方 URL 列表）。
 - 每篇页面自动带：breadcrumb + Hub 链接、版本/状态胶囊、`Last updated` 日期、Sources、3 篇相关攻略；
-  正文里放一个 `{{< ad >}}`，文末模板再补一个广告格（每页 2 格，只有一份 `window.__dhGa` 定义）。
+  广告格 3 个内容流位（Short answer 下方、正文里的 `{{< ad >}}`、文末）＋桌面右侧粘性侧栏（≥1140px），每页只有一份 `window.__dhGa` 定义（Short answer 下方那格；其余只调 `ad-slot-call.html`）。
+- Hub 页顶部主视觉 `static/images/<game>-key-art.webp`（官方来源，≤100KB，`_index.md` 的 `key_art*` 字段带 alt 与 Image source 链接），
+  并作为该游戏 Hub + 全部攻略页的 `og:image` / `twitter:image`（`summary_large_image`）。
 - 无表格（沿用站长旧规）；要点用列表；链接写站内根路径 `/<game>/<page>/`。
 - 新游戏：新建 `content/<slug>/_index.md`（含 order/release_utc/release_display/status/platforms/publisher/genre）
   → 首页与 Hub 自动出现。

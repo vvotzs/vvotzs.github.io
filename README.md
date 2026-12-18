@@ -43,7 +43,13 @@ Use `?noga=1` for automated/local test visits so they do not count as ad traffic
 Google AdSense (`ca-pub-6092071115962598`, unit `4414926028`) and Google Analytics 4 (`G-6VNXQT4Z4Y`).
 Consent Mode v2 defaults: denied in the EEA, UK, Switzerland, Canada, Turkey and Russia; granted elsewhere,
 with a Cookie settings switch in the footer. `?noga=1` turns both off for the rest of the day, for testing.
-Guide pages carry two ad slots (one in-article, one after the article); the homepage, hubs and hub pages carry none.
+Guide pages carry three content-flow ad slots (below the Short answer box, the in-article `{{< ad >}}`
+shortcode and after the article) plus a desktop-only sticky right-rail slot; each hub carries one ad below
+the info card and the same desktop rail. The homepage and the about/privacy/contact pages carry none.
+Every page keeps a single `window.__dhGa` definition. Hub pages show the game's official key art
+(`static/images/<game>-key-art.webp`, ≤100KB) with an Image source credit, and that image is the
+`og:image` / `twitter:image` for the hub and its guides. Every page's HTML `<title>` is ≤ 60 characters
+(short `seo_title` front matter; the on-page `<h1>` keeps the full title).
 The ad `<head>` snippet and ad-slot markup are read verbatim from `assets/ads/` (see AGENTS.md).
 
 ## Old URLs

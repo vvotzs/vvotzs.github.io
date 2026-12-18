@@ -1,6 +1,13 @@
 ---
 title: "Ananta Guides: Release Date, Platforms, System Requirements & FAQ"
+seo_title: "Ananta Guides: Release Date, Platforms & FAQ"
 description: "Ananta release date, PC system requirements, editions, platforms, crossplay and FAQ — checked against NetEase, Naked Rain Studio and official store listings."
+key_art: "/images/ananta-key-art.webp"
+key_art_alt: "Ananta key art: the game's cast on and around a red sports car on a city street in Nova City"
+key_art_width: 1200
+key_art_height: 630
+key_art_source_url: "https://www.anantagame.com/"
+key_art_source_label: "ANANTA official website (NetEase Games / Naked Rain Studio)"
 heading: "Ananta guides"
 nav: "Ananta"
 order: 2

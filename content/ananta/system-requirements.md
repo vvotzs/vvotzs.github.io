@@ -1,5 +1,6 @@
 ---
 title: "Ananta PC System Requirements: What Is Official (and What Is Still TBD)"
+seo_title: "Ananta PC System Requirements: Official Specs and TBD"
 description: "Ananta's Steam page confirms Windows 10/11 64-bit but leaves CPU and GPU as TBD. NetEase's Chinese TapTap listing has full specs — here is what is official and what is not confirmed for the global release."
 date: 2026-12-18
 lastmod: 2026-12-18

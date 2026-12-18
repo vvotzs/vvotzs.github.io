@@ -9,6 +9,15 @@
     <h1>{{ .Params.heading | default .Title }}</h1>
     <p class="lede">{{ .Description }}</p>
 
+    {{- with .Params.key_art }}
+    <figure class="hub-keyart">
+      <img src="{{ . }}" alt="{{ $.Params.key_art_alt }}" width="{{ $.Params.key_art_width }}" height="{{ $.Params.key_art_height }}" fetchpriority="high" decoding="async">
+    </figure>
+    {{- with $.Params.key_art_source_url }}
+    <p class="hub-keyart-source">Image source: <a href="{{ . }}" rel="noopener" target="_blank">{{ $.Params.key_art_source_label }}</a></p>
+    {{- end }}
+    {{- end }}
+
     <dl class="hub-facts">
       <div class="fact"><dt>Release</dt><dd>{{ .Params.release_display }}</dd></div>
       <div class="fact"><dt>Status</dt><dd>{{ .Params.status }}</dd></div>
@@ -24,39 +33,53 @@
 </header>
 
 <div class="wrap hub-body">
-  {{- with .Content }}<div class="hub-intro prose">{{ . }}</div>{{ end }}
+  <div class="hub-layout">
+    <div class="hub-main">
+      {{- /* Hub ad: directly below the info card (facts + countdown).
+             This is the page's single window.__dhGa definition; the desktop rail calls it. */ -}}
+      {{- .Page.Scratch.Set "adDefined" true -}}
+      {{- partial "ad-slot.html" . -}}
 
-  {{- $groups := slice }}
-  {{- range $pages }}{{ with .Params.group }}{{ if not (in $groups .) }}{{ $groups = $groups | append . }}{{ end }}{{ end }}{{ end }}
+      {{- with .Content }}<div class="hub-intro prose">{{ . }}</div>{{ end }}
 
-  {{- if $groups }}
-    {{- range $g := $groups }}
-    <section class="hub-group" aria-label="{{ $g }}">
-      <h2 class="hub-group-title">{{ $g }}</h2>
-      <div class="guide-cards">
-        {{- range where $pages "Params.group" $g }}
-        <a class="guide-card" href="{{ .RelPermalink }}">
-          <span class="guide-card-title">{{ .Title }}</span>
-          <span class="guide-card-desc">{{ .Description }}</span>
-        </a>
+      {{- $groups := slice }}
+      {{- range $pages }}{{ with .Params.group }}{{ if not (in $groups .) }}{{ $groups = $groups | append . }}{{ end }}{{ end }}{{ end }}
+
+      {{- if $groups }}
+        {{- range $g := $groups }}
+        <section class="hub-group" aria-label="{{ $g }}">
+          <h2 class="hub-group-title">{{ $g }}</h2>
+          <div class="guide-cards">
+            {{- range where $pages "Params.group" $g }}
+            <a class="guide-card" href="{{ .RelPermalink }}">
+              <span class="guide-card-title">{{ .Title }}</span>
+              <span class="guide-card-desc">{{ .Description }}</span>
+            </a>
+            {{- end }}
+          </div>
+        </section>
         {{- end }}
-      </div>
-    </section>
-    {{- end }}
-  {{- else }}
-    <section class="hub-group" aria-label="All guides">
-      <h2 class="hub-group-title">All guides</h2>
-      <div class="guide-cards">
-        {{- range $pages }}
-        <a class="guide-card" href="{{ .RelPermalink }}">
-          <span class="guide-card-title">{{ .Title }}</span>
-          <span class="guide-card-desc">{{ .Description }}</span>
-        </a>
-        {{- end }}
-      </div>
-    </section>
-  {{- end }}
+      {{- else }}
+        <section class="hub-group" aria-label="All guides">
+          <h2 class="hub-group-title">All guides</h2>
+          <div class="guide-cards">
+            {{- range $pages }}
+            <a class="guide-card" href="{{ .RelPermalink }}">
+              <span class="guide-card-title">{{ .Title }}</span>
+              <span class="guide-card-desc">{{ .Description }}</span>
+            </a>
+            {{- end }}
+          </div>
+        </section>
+      {{- end }}
 
-  <p class="hub-updated">All guides last updated December 18, 2026. Facts are checked against official publisher, developer and storefront pages.</p>
+      <p class="hub-updated">All guides last updated December 18, 2026. Facts are checked against official publisher, developer and storefront pages.</p>
+    </div>
+
+    {{- /* Desktop-only sticky rail ad in the right-hand whitespace (call-only: the definition is the hub ad above). */ -}}
+    <div class="hub-rail">
+      {{- partial "ad-slot-call.html" . -}}
+    </div>
+  </div>
 </div>
 {{ end }}

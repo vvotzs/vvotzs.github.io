@@ -1,5 +1,6 @@
 ---
 title: "Titan Quest II PC System Requirements: Minimum and Recommended"
+seo_title: "Titan Quest II PC System Requirements"
 description: "Titan Quest II's Steam page lists Windows 10/11, a Core i5-8600K or Ryzen 5 2600X, 16 GB RAM, 8 GB VRAM and a 50 GB SSD at minimum. Full official specs and what to know before 1.0."
 date: 2026-12-18
 lastmod: 2026-12-18
