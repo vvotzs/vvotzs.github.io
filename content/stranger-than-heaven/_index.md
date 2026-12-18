@@ -34,7 +34,7 @@ faq:
   - q: "Are there Stranger Than Heaven patch notes?"
     a: "Not yet — the game launches January 15, 2027, so there are no post-launch patch notes."
   - q: "How many people are playing Stranger Than Heaven on Steam?"
-    a: "No live player count yet — the game has not launched, so Steam returns no player data (result 42)."
+    a: "No live player count yet — the game has not launched, and Steam does not publish live player counts for unreleased games."
 ---
 
 **Stranger Than Heaven** is a single-player action-adventure from Ryu Ga Gotoku Studio (RGG Studio), published by SEGA. It follows Makoto Daito across 50 years of modern Japan — five cities in five eras: 1915 Kokura, 1929 Kure, 1943 Osaka, 1951 Atami and 1965 Shinjuku.

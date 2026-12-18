@@ -32,7 +32,7 @@ faq:
   - q: "Are there TankRat patch notes?"
     a: "Not yet — the game launches January 15, 2027, so there are no post-launch patch notes."
   - q: "How many people are playing TankRat on Steam?"
-    a: "No live player count yet — the game has not launched, so Steam returns no player data (result 42)."
+    a: "No live player count yet — the game has not launched, and Steam does not publish live player counts for unreleased games."
 ---
 
 **TankRat** is a single-player vehicular action adventure from Alpha Channel, published by Kepler Interactive. You play Whitaker, a digitized consciousness in a Needle drone, shifting between the Needle and salvaged tanks across the ruins of the Event Containment Area.

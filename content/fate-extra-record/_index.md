@@ -30,7 +30,7 @@ faq:
   - q: "Are there Fate/EXTRA Record patch notes?"
     a: "Not yet — the game launches January 28, 2027, so there are no post-launch patch notes."
   - q: "How many people are playing Fate/EXTRA Record on Steam?"
-    a: "No live player count yet — the game has not launched, so Steam returns no player data (result 42)."
+    a: "No live player count yet — the game has not launched, and Steam does not publish live player counts for unreleased games."
 ---
 
 **Fate/EXTRA Record** is a dungeon exploration RPG remake of the original Fate/EXTRA from TYPE-MOON and Meteorise, published by Aniplex. The Moon Holy Grail War returns with reimagined visuals and a strategic command-card battle system.

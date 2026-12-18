@@ -30,7 +30,7 @@ faq:
   - q: "Are there Danganronpa 2x2 patch notes?"
     a: "Not yet — the game launches January 14, 2027, so there are no post-launch patch notes."
   - q: "How many people are playing Danganronpa 2x2 on Steam?"
-    a: "No live player count yet — the game has not launched, so Steam returns no player data (result 42)."
+    a: "No live player count yet — the game has not launched, and Steam does not publish live player counts for unreleased games."
 ---
 
 **Danganronpa 2x2** is a high-speed deductive action game from Spike Chunsoft and developer Gemdrops. It pairs a remastered **Original Mode** of Danganronpa 2: Goodbye Despair with **Slayhem Mode**, a new scenario with different victims, culprits and tricks.

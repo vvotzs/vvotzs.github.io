@@ -36,7 +36,7 @@ faq:
   - q: "Are there Ananta patch notes?"
     a: "Not yet — Ananta launches January 15, 2027, and its official Updates feed has no posts."
   - q: "How many people are playing Ananta on Steam?"
-    a: "No live player count yet — the game has not launched, so Steam returns no player data (result 42)."
+    a: "No live player count yet — the game has not launched, and Steam does not publish live player counts for unreleased games."
   - q: "Are there Ananta redeem codes?"
     a: "No official Ananta redeem codes have been published on @Ananta_EN, Discord or anantagame.com as of December 18, 2026; pre-registration milestone rewards are not codes."
 ---

@@ -30,7 +30,7 @@ faq:
   - q: "Are there Dark Heresy patch notes?"
     a: "Not yet — the game launches January 28, 2027, so there are no post-launch patch notes."
   - q: "How many people are playing Dark Heresy on Steam?"
-    a: "No live player count yet — the game has not launched, so Steam returns no player data (result 42)."
+    a: "No live player count yet — the game has not launched, and Steam does not publish live player counts for unreleased games."
 ---
 
 **Warhammer 40,000: Dark Heresy** is a party-based, story-driven cRPG from Owlcat Games. As an acolyte of the Inquisition you investigate conspiracies, fight tactical battles and make choices as a conduit of the God-Emperor's will.

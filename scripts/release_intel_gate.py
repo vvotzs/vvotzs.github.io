@@ -468,7 +468,7 @@ FAQ_LINES: dict[str, list[dict[str, str]]] = {
         {"topic": "patch-notes", "q": "Are there Armatus patch notes?",
          "a": "Not yet — Armatus launches January 7, 2027, so there are no post-launch patch notes."},
         {"topic": "player-count", "q": "How many people are playing Armatus on Steam?",
-         "a": "No live player count yet — the game has not launched, so Steam returns no player data (result 42) and the chart starts after release."},
+         "a": "No live player count yet — the game has not launched, and Steam does not publish live player counts for unreleased games; the chart starts after release."},
     ],
     "danganronpa-2x2": [
         {"topic": "preload", "q": "Can I preload Danganronpa 2x2?",
@@ -480,7 +480,7 @@ FAQ_LINES: dict[str, list[dict[str, str]]] = {
         {"topic": "patch-notes", "q": "Are there Danganronpa 2x2 patch notes?",
          "a": "Not yet — the game launches January 14, 2027, so there are no post-launch patch notes."},
         {"topic": "player-count", "q": "How many people are playing Danganronpa 2x2 on Steam?",
-         "a": "No live player count yet — the game has not launched, so Steam returns no player data (result 42)."},
+         "a": "No live player count yet — the game has not launched, and Steam does not publish live player counts for unreleased games."},
     ],
     "fate-extra-record": [
         {"topic": "preload", "q": "Can I preload Fate/EXTRA Record?",
@@ -492,7 +492,7 @@ FAQ_LINES: dict[str, list[dict[str, str]]] = {
         {"topic": "patch-notes", "q": "Are there Fate/EXTRA Record patch notes?",
          "a": "Not yet — the game launches January 28, 2027, so there are no post-launch patch notes."},
         {"topic": "player-count", "q": "How many people are playing Fate/EXTRA Record on Steam?",
-         "a": "No live player count yet — the game has not launched, so Steam returns no player data (result 42)."},
+         "a": "No live player count yet — the game has not launched, and Steam does not publish live player counts for unreleased games."},
     ],
     "stranger-than-heaven": [
         {"topic": "preload", "q": "Can I preload Stranger Than Heaven?",
@@ -502,7 +502,7 @@ FAQ_LINES: dict[str, list[dict[str, str]]] = {
         {"topic": "patch-notes", "q": "Are there Stranger Than Heaven patch notes?",
          "a": "Not yet — the game launches January 15, 2027, so there are no post-launch patch notes."},
         {"topic": "player-count", "q": "How many people are playing Stranger Than Heaven on Steam?",
-         "a": "No live player count yet — the game has not launched, so Steam returns no player data (result 42)."},
+         "a": "No live player count yet — the game has not launched, and Steam does not publish live player counts for unreleased games."},
     ],
     "ananta": [
         {"topic": "preload", "q": "Can I preload Ananta?",
@@ -514,7 +514,7 @@ FAQ_LINES: dict[str, list[dict[str, str]]] = {
         {"topic": "patch-notes", "q": "Are there Ananta patch notes?",
          "a": "Not yet — Ananta launches January 15, 2027, and its official Updates feed has no posts."},
         {"topic": "player-count", "q": "How many people are playing Ananta on Steam?",
-         "a": "No live player count yet — the game has not launched, so Steam returns no player data (result 42)."},
+         "a": "No live player count yet — the game has not launched, and Steam does not publish live player counts for unreleased games."},
         {"topic": "codes", "q": "Are there Ananta redeem codes?",
          "a": "No official Ananta redeem codes have been published on @Ananta_EN, Discord or anantagame.com as of December 18, 2026; pre-registration milestone rewards are not codes."},
     ],
@@ -530,7 +530,7 @@ FAQ_LINES: dict[str, list[dict[str, str]]] = {
         {"topic": "patch-notes", "q": "Are there TankRat patch notes?",
          "a": "Not yet — the game launches January 15, 2027, so there are no post-launch patch notes."},
         {"topic": "player-count", "q": "How many people are playing TankRat on Steam?",
-         "a": "No live player count yet — the game has not launched, so Steam returns no player data (result 42)."},
+         "a": "No live player count yet — the game has not launched, and Steam does not publish live player counts for unreleased games."},
     ],
     "titan-quest-2": [
         {"topic": "preload", "q": "Can I preload Titan Quest II 1.0?",
@@ -548,7 +548,7 @@ FAQ_LINES: dict[str, list[dict[str, str]]] = {
         {"topic": "patch-notes", "q": "Are there Tropico 7 patch notes?",
          "a": "Not yet — the game launches January 28, 2027, so there are no post-launch patch notes."},
         {"topic": "player-count", "q": "How many people are playing Tropico 7 on Steam?",
-         "a": "No live player count yet — the game has not launched, so Steam returns no player data (result 42)."},
+         "a": "No live player count yet — the game has not launched, and Steam does not publish live player counts for unreleased games."},
     ],
     "warhammer-40000-dark-heresy": [
         {"topic": "preload", "q": "Can I preload Warhammer 40,000: Dark Heresy?",
@@ -560,7 +560,7 @@ FAQ_LINES: dict[str, list[dict[str, str]]] = {
         {"topic": "patch-notes", "q": "Are there Dark Heresy patch notes?",
          "a": "Not yet — the game launches January 28, 2027, so there are no post-launch patch notes."},
         {"topic": "player-count", "q": "How many people are playing Dark Heresy on Steam?",
-         "a": "No live player count yet — the game has not launched, so Steam returns no player data (result 42)."},
+         "a": "No live player count yet — the game has not launched, and Steam does not publish live player counts for unreleased games."},
     ],
     "witchbrook": [
         {"topic": "preload", "q": "Can I preload Witchbrook?",
@@ -568,7 +568,7 @@ FAQ_LINES: dict[str, list[dict[str, str]]] = {
         {"topic": "patch-notes", "q": "Are there Witchbrook patch notes?",
          "a": "Not yet — the game launches January 28, 2027, so there are no post-launch patch notes."},
         {"topic": "player-count", "q": "How many people are playing Witchbrook on Steam?",
-         "a": "No live player count yet — the game has not launched, so Steam returns no player data (result 42)."},
+         "a": "No live player count yet — the game has not launched, and Steam does not publish live player counts for unreleased games."},
     ],
 }
 

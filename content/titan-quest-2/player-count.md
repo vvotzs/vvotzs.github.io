@@ -30,7 +30,7 @@ sources:
 
 - **Source:** Steam's public `ISteamUserStats/GetNumberOfCurrentPlayers` endpoint for AppID 1154030.
 - **Updates:** a GitHub Actions workflow snapshots the number every hour at :17 UTC and appends the timestamp and count to this site's data file.
-- **Unreleased games:** unreleased titles return HTTP 404 with `result: 42`; BrickSub records that response as-is and does not show a zero or a guessed number. This page only plots real player counts.
+- **Unreleased games:** Steam does not publish live player counts for unreleased games; BrickSub shows an honest "not available yet" note instead of a zero or a guessed number. This page only plots real player counts.
 - **Peak in window:** the highest snapshot in the window shown on the chart.
 
 ## What changes at 1.0

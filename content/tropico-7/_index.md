@@ -28,7 +28,7 @@ faq:
   - q: "Are there Tropico 7 patch notes?"
     a: "Not yet — the game launches January 28, 2027, so there are no post-launch patch notes."
   - q: "How many people are playing Tropico 7 on Steam?"
-    a: "No live player count yet — the game has not launched, so Steam returns no player data (result 42)."
+    a: "No live player count yet — the game has not launched, and Steam does not publish live player counts for unreleased games."
 ---
 
 **Tropico 7** is a city-builder and political simulation from Gaming Minds Studios, published by Kalypso Media. El Presidente returns to build an island nation, move mountains and guide citizens through the ages.

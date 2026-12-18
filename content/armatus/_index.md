@@ -28,7 +28,7 @@ faq:
   - q: "Are there Armatus patch notes?"
     a: "Not yet — Armatus launches January 7, 2027, so there are no post-launch patch notes."
   - q: "How many people are playing Armatus on Steam?"
-    a: "No live player count yet — the game has not launched, so Steam returns no player data (result 42) and the chart starts after release."
+    a: "No live player count yet — the game has not launched, and Steam does not publish live player counts for unreleased games; the chart starts after release."
 ---
 
 **Armatus** is a third-person roguelite shooter from Counterplay Games, published by Fictions. Set in the demon-infested ruins of Paris, it launches on **January 7, 2027** on PC (Steam, Epic Games Store, Microsoft Store), PlayStation 5, Xbox Series X|S and Nintendo Switch 2, day one with Xbox Game Pass.

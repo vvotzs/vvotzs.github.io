@@ -1,5 +1,5 @@
 {{- /* Inline SVG player-count chart. Data: data/players/<slug>.json written by scripts/fetch_steam.py.
-       Unreleased games have count = null (Steam API result 42) and get an honest empty state, not a fake zero. */ -}}
+       Unreleased games have count = null (Steam does not publish player counts before release) and get an honest empty state, not a fake zero. */ -}}
 {{- $slug := .Page.Section -}}
 {{- $data := index hugo.Data.players $slug -}}
 {{- if and $data (ne $data.count nil) -}}
@@ -87,9 +87,9 @@
 <figure class="player-chart player-chart-unavailable" id="player-chart">
   <div class="player-empty">
     <p class="player-empty-title">No live player count yet</p>
-    <p class="player-empty-note">{{ with $data }}{{ .note }}{{ else }}Steam player data has not been collected for this game yet.{{ end }}</p>
+    <p class="player-empty-note">{{ with $data }}{{ $apiResult := .result }}{{ if or (eq .http_status 404) (eq $apiResult 42) }}Steam does not publish live player counts for unreleased games. The chart starts after release.{{ else }}Steam player data is not available right now. Check back after the next hourly update.{{ end }}{{ else }}Steam player data has not been collected for this game yet.{{ end }}</p>
     {{- with $data }}
-    <p class="player-empty-meta">Steam API status: HTTP {{ .http_status }} · result {{ .result }} · recorded {{ printf "%s UTC" (replace (substr .updated_at 0 16) "T" " ") }}</p>
+    <p class="player-empty-meta">Last checked {{ printf "%s UTC" (replace (substr .updated_at 0 16) "T" " ") }}</p>
     {{- end }}
   </div>
 </figure>
