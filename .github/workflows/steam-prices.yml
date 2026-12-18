@@ -1,0 +1,48 @@
+# Daily Steam regional price snapshot for the ten games tracked on BrickSub
+# (Ananta, Armatus, Danganronpa 2x2, Stranger Than Heaven, TankRat, Titan Quest II,
+# Witchbrook, Warhammer 40,000: Dark Heresy, Tropico 7, Fate/EXTRA Record).
+# Runs scripts/fetch_steam_prices.py once a day and commits data/steam_prices.json.
+# Games without a Steam price yet store available: false; the editions pages fill in
+# automatically once real prices appear.
+name: steam-prices
+
+on:
+  schedule:
+    # GitHub Actions cron is UTC. One run per day at 06:23 UTC.
+    - cron: "23 6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: steam-prices
+  cancel-in-progress: false
+
+jobs:
+  snapshot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Fetch Steam regional prices
+        run: python3 scripts/fetch_steam_prices.py
+
+      - name: Commit updated price data
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/steam_prices.json
+          if git diff --cached --quiet; then
+            echo "No Steam price changes to commit."
+          else
+            git commit -m "chore(steam): daily regional price snapshot"
+            git push
+          fi
