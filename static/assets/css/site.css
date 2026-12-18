@@ -270,7 +270,8 @@ a:hover { color: var(--accent-strong); }
 
 /* ==========================================================================
    Advertisements — structural rules the ad snippet (assets/ads/ad-slot.html) relies on.
-   Mobile slot: min-height 288px (brief requirement). Desktop: 258px box (250px creative + frame).
+   Mobile slot: min-height 288px (brief requirement). Desktop: 280px box.
+   Desktop right rail (>=1140px): 600px box for 300x600 creatives.
    ========================================================================== */
 .ga-slot { position: relative; margin: 30px auto; max-width: 336px; }
 .ga-box {
@@ -314,7 +315,7 @@ html.ga-debug .ga-slot::after {
 html.ga-debug .ga-slot:has(ins.adsbygoogle[data-ad-status="filled"])::after { display: none; }
 
 @media (min-width: 769px) {
-  .ga-box { min-height: 250px; height: 258px; }
+  .ga-box { min-height: 280px; height: 280px; }
 }
 
 /* ==========================================================================
@@ -341,6 +342,7 @@ html.ga-debug .ga-slot:has(ins.adsbygoogle[data-ad-status="filled"])::after { di
     width: 300px;
   }
   .guide-rail .ga-slot { margin: 0; max-width: 300px; width: 100%; }
+  .guide-rail .ga-box { min-height: 600px; height: 600px; }
 
   .hub-layout {
     display: grid;
@@ -357,6 +359,7 @@ html.ga-debug .ga-slot:has(ins.adsbygoogle[data-ad-status="filled"])::after { di
     width: 300px;
   }
   .hub-rail .ga-slot { margin: 0; max-width: 300px; width: 100%; }
+  .hub-rail .ga-box { min-height: 600px; height: 600px; }
 }
 
 /* ---------- Responsive ---------- */
