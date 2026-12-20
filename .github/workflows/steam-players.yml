@@ -6,9 +6,10 @@
 # Unreleased games return HTTP 404 / result 42; that is recorded as-is
 # (count null, status unavailable) and never replaced with a zero.
 #
-# The workflow commits only data/players/*.json. Push-triggered site rebuilds
-# use GITHUB_TOKEN, so GitHub does not start a second workflow from this commit;
-# the next content push or manual hugo.yml run publishes the updated chart data.
+# The workflow commits only data/players/*.json. Commits pushed with GITHUB_TOKEN
+# do not start push-triggered workflows, so after pushing a snapshot commit the
+# last step explicitly dispatches hugo.yml (workflow_dispatch is exempt from that
+# rule) to rebuild and deploy the site with the new chart data.
 name: steam-players
 
 on:
@@ -19,6 +20,7 @@ on:
 
 permissions:
   contents: write
+  actions: write
 
 concurrency:
   group: steam-players
@@ -41,6 +43,7 @@ jobs:
         run: python3 scripts/fetch_steam.py --players-only
 
       - name: Commit updated player snapshots
+        id: commit
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -50,4 +53,11 @@ jobs:
           else
             git commit -m "chore(steam): hourly player-count snapshot"
             git push
+            echo "changed=true" >> "$GITHUB_OUTPUT"
           fi
+
+      - name: Trigger site rebuild
+        if: steps.commit.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run hugo.yml --repo "${{ github.repository }}" --ref main
