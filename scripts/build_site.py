@@ -1135,6 +1135,11 @@ _NOGA_INLINE = (
     "try{if(v===\"1\")localStorage.setItem(\"noga\",k);else if(v===\"0\")localStorage.removeItem(\"noga\");"
     "var s=localStorage.getItem(\"noga\");if(s&&s!==k)localStorage.removeItem(\"noga\");"
     "n=v===\"1\"||s===k;}catch(e){n=v===\"1\";}"
+    # 2026-12-20 生产域名闸门：广告只在 bricksub.com / www.bricksub.com（不区分大小写）加载。
+    # 本地预览（127.0.0.1、localhost、*.github.io 等）一律走 __dhNoGA 禁广告分支：
+    # 不加载 AdSense / FundingChoices / CF beacon，广告格也在 __dhGa 第一步被摘掉。
+    # fail-closed：拿不到 hostname 也算非生产。
+    "try{var h=(location.hostname||\"\").toLowerCase();if(h!==\"bricksub.com\"&&h!==\"www.bricksub.com\")n=true;}catch(e){n=true;}"
     "if(n)window.__dhNoGA=1;"
     "if(m){try{var u=new URL(location.href);u.searchParams.delete(\"noga\");"
     "history.replaceState(null,\"\",u.pathname+u.search+u.hash);}catch(e){}}"
@@ -3007,7 +3012,10 @@ _GA_PUSH_CALL_JS = (
 )
 _GA_PUSH_JS = (
     "window.__dhGa=window.__dhGa||function(s){if(!s)return;"
-    "if(window.__dhNoGA){s.parentNode&&s.parentNode.removeChild(s);return;}"
+    # 2026-12-20 生产域名闸门（与 <head> 的 _NOGA_INLINE 同一条白名单）：
+    # 非生产域名直接摘掉本格、不建 ins、不 push；不依赖 <head> 是否先跑到。
+    "var h=\"\";try{h=(location.hostname||\"\").toLowerCase();}catch(e){}"
+    "if(window.__dhNoGA||(h!==\"bricksub.com\"&&h!==\"www.bricksub.com\")){s.parentNode&&s.parentNode.removeChild(s);return;}"
     "/* ?addebug=1（2026-12-09）：关键事件与报错打 console，前缀 [addebug]；开关关着时是空函数 */"
     "var g=window.__dhAdDebug?function(){try{console.log.apply(console,[\"[addebug]\"].concat([].slice.call(arguments)));}catch(e){}}:function(){};"
     "var b=s.querySelector(\".ga-box\")||s,o=0;"

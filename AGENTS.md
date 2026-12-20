@@ -62,6 +62,8 @@ Hugo 侧只有 `layouts/partials/extend_head.html` 与 `ad-slot*.html` 的 `read
 页脚保留 `[data-consent-open]` 的 Cookie settings 按钮与 `<html data-consent-required="1">`。
 广告行为要改：改 `scripts/build_site.py` 再跑 `python3 scripts/papermod_ads.py`。
 
+生产域名闸门（2026-12-20）：只有 `location.hostname` 为 `bricksub.com` / `www.bricksub.com`（不区分大小写）时才加载 AdSense、FundingChoices 并注入广告格；本地预览（`127.0.0.1`、`localhost`、`*.github.io` 等）在 `ads-head.html` 的 `_NOGA_INLINE` 与 `ad-slot.html` 的 `window.__dhGa` 两处都直接走禁广告分支（等价 `?noga=1`），不发广告请求、`.ga-slot` 被摘除。
+
 ## 内容写法（游戏攻略）
 
 - 只写官方公布的信息：publisher/developer 新闻页、官方站点、官方商店页（PS Store / Xbox / Steam）。
