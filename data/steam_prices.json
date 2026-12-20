@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-19",
-  "updated_utc": "2026-12-19T07:14:13Z",
+  "updated": "2026-12-20",
+  "updated_utc": "2026-12-20T12:37:13Z",
   "source": "Steam store",
   "countries": [
     "us",
@@ -27,7 +27,7 @@
           "discount_percent": null,
           "initial_formatted": "",
           "final_formatted": "",
-          "checked": "2026-12-19"
+          "checked": "2026-12-20"
         },
         "gb": {
           "available": false,
@@ -37,7 +37,7 @@
           "discount_percent": null,
           "initial_formatted": "",
           "final_formatted": "",
-          "checked": "2026-12-19"
+          "checked": "2026-12-20"
         },
         "de": {
           "available": false,
@@ -47,7 +47,7 @@
           "discount_percent": null,
           "initial_formatted": "",
           "final_formatted": "",
-          "checked": "2026-12-19"
+          "checked": "2026-12-20"
         },
         "in": {
           "available": false,
@@ -57,7 +57,7 @@
           "discount_percent": null,
           "initial_formatted": "",
           "final_formatted": "",
-          "checked": "2026-12-19"
+          "checked": "2026-12-20"
         },
         "br": {
           "available": false,
@@ -67,7 +67,7 @@
           "discount_percent": null,
           "initial_formatted": "",
           "final_formatted": "",
-          "checked": "2026-12-19"
+          "checked": "2026-12-20"
         },
         "tr": {
           "available": false,
@@ -77,7 +77,7 @@
           "discount_percent": null,
           "initial_formatted": "",
           "final_formatted": "",
-          "checked": "2026-12-19"
+          "checked": "2026-12-20"
         },
         "jp": {
           "available": false,
@@ -87,7 +87,7 @@
           "discount_percent": null,
           "initial_formatted": "",
           "final_formatted": "",
-          "checked": "2026-12-19"
+          "checked": "2026-12-20"
         },
         "au": {
           "available": false,
@@ -97,7 +97,7 @@
           "discount_percent": null,
           "initial_formatted": "",
           "final_formatted": "",
-          "checked": "2026-12-19"
+          "checked": "2026-12-20"
         },
         "ca": {
           "available": false,
@@ -107,7 +107,7 @@
           "discount_percent": null,
           "initial_formatted": "",
           "final_formatted": "",
-          "checked": "2026-12-19"
+          "checked": "2026-12-20"
         }
       }
     },
@@ -124,7 +124,7 @@
           "discount_percent": null,
           "initial_formatted": "",
           "final_formatted": "",
-          "checked": "2026-12-19"
+          "checked": "2026-12-20"
         },
         "gb": {
           "available": false,
@@ -134,7 +134,7 @@
           "discount_percent": null,
           "initial_formatted": "",
           "final_formatted": "",
-          "checked": "2026-12-19"
+          "checked": "2026-12-20"
         },
         "de": {
           "available": false,
@@ -144,7 +144,7 @@
           "discount_percent": null,
           "initial_formatted": "",
           "final_formatted": "",
-          "checked": "2026-12-19"
+          "checked": "2026-12-20"
         },
         "in": {
           "available": false,
@@ -154,7 +154,7 @@
           "discount_percent": null,
           "initial_formatted": "",
           "final_formatted": "",
-          "checked": "2026-12-19"
+          "checked": "2026-12-20"
         },
         "br": {
           "available": false,
@@ -164,7 +164,7 @@
           "discount_percent": null,
           "initial_formatted": "",
           "final_formatted": "",
-          "checked": "2026-12-19"
+          "checked": "2026-12-20"
         },
         "tr": {
           "available": false,
@@ -174,7 +174,7 @@
           "discount_percent": null,
           "initial_formatted": "",
           "final_formatted": "",
-          "checked": "2026-12-19"
+          "checked": "2026-12-20"
         },
         "jp": {
           "available": false,
@@ -184,7 +184,7 @@
           "discount_percent": null,
           "initial_formatted": "",
           "final_formatted": "",
-          "checked": "2026-12-19"
+          "checked": "2026-12-20"
         },
         "au": {
           "available": false,
@@ -194,7 +194,7 @@
           "discount_percent": null,
           "initial_formatted": "",
           "final_formatted": "",
-          "checked": "2026-12-19"
+          "checked": "2026-12-20"
         },
         "ca": {
           "available": false,
@@ -204,7 +204,7 @@
           "discount_percent": null,
           "initial_formatted": "",
           "final_formatted": "",
-          "checked": "2026-12-19"
+          "checked": "2026-12-20"
         }
       }
     },
@@ -221,7 +221,7 @@
           "discount_percent": 0,
           "initial_formatted": "",
           "final_formatted": "$59.99",
-          "checked": "2026-12-19"
+          "checked": "2026-12-20"
         },
         "gb": {
           "available": true,
@@ -231,7 +231,7 @@
           "discount_percent": 0,
           "initial_formatted": "",
           "final_formatted": "£49.99",
-          "checked": "2026-12-19"
+          "checked": "2026-12-20"
         },
         "de": {
           "available": true,
@@ -241,7 +241,7 @@
           "discount_percent": 0,
           "initial_formatted": "",
           "final_formatted": "55,99€",
-          "checked": "2026-12-19"
+          "checked": "2026-12-20"
         },
         "in": {
           "available": true,
@@ -251,7 +251,7 @@
           "discount_percent": 0,
           "initial_formatted": "",
           "final_formatted": "₹ 3,499",
-          "checked": "2026-12-19"
+          "checked": "2026-12-20"
         },
         "br": {
           "available": true,
@@ -261,7 +261,7 @@
           "discount_percent": 0,
           "initial_formatted": "",
           "final_formatted": "R$ 184,99",
-          "checked": "2026-12-19"
+          "checked": "2026-12-20"
         },
         "tr": {
           "available": true,
@@ -271,7 +271,7 @@
           "discount_percent": 0,
           "initial_formatted": "",
           "final_formatted": "$34.99 USD",
-          "checked": "2026-12-19"
+          "checked": "2026-12-20"
         },
         "jp": {
           "available": true,
@@ -281,7 +281,7 @@
           "discount_percent": 0,
           "initial_formatted": "",
           "final_formatted": "¥ 7,480",
-          "checked": "2026-12-19"
+          "checked": "2026-12-20"
         },
         "au": {
           "available": true,
@@ -291,7 +291,7 @@
           "discount_percent": 0,
           "initial_formatted": "",
           "final_formatted": "A$ 83.95",
-          "checked": "2026-12-19"
+          "checked": "2026-12-20"
         },
         "ca": {
           "available": true,
@@ -301,7 +301,7 @@
           "discount_percent": 0,
           "initial_formatted": "",
           "final_formatted": "CDN$ 71.99",
-          "checked": "2026-12-19"
+          "checked": "2026-12-20"
         }
       }
     },
@@ -318,7 +318,7 @@
           "discount_percent": 0,
           "initial_formatted": "",
           "final_formatted": "$69.99",
-          "checked": "2026-12-19"
+          "checked": "2026-12-20"
         },
         "gb": {
           "available": true,
@@ -328,7 +328,7 @@
           "discount_percent": 0,
           "initial_formatted": "",
           "final_formatted": "£64.99",
-          "checked": "2026-12-19"
+          "checked": "2026-12-20"
         },
         "de": {
           "available": true,
@@ -338,7 +338,7 @@
           "discount_percent": 0,
           "initial_formatted": "",
           "final_formatted": "69,99€",
-          "checked": "2026-12-19"
+          "checked": "2026-12-20"
         },
         "in": {
           "available": true,
@@ -348,7 +348,7 @@
           "discount_percent": 0,
           "initial_formatted": "",
           "final_formatted": "₹ 4,399",
-          "checked": "2026-12-19"
+          "checked": "2026-12-20"
         },
         "br": {
           "available": true,
@@ -358,7 +358,7 @@
           "discount_percent": 0,
           "initial_formatted": "",
           "final_formatted": "R$ 299,90",
-          "checked": "2026-12-19"
+          "checked": "2026-12-20"
         },
         "tr": {
           "available": true,
@@ -368,7 +368,7 @@
           "discount_percent": 0,
           "initial_formatted": "",
           "final_formatted": "$69.99 USD",
-          "checked": "2026-12-19"
+          "checked": "2026-12-20"
         },
         "jp": {
           "available": true,
@@ -378,7 +378,7 @@
           "discount_percent": 0,
           "initial_formatted": "",
           "final_formatted": "¥ 8,990",
-          "checked": "2026-12-19"
+          "checked": "2026-12-20"
         },
         "au": {
           "available": true,
@@ -388,7 +388,7 @@
           "discount_percent": 0,
           "initial_formatted": "",
           "final_formatted": "A$ 107.95",
-          "checked": "2026-12-19"
+          "checked": "2026-12-20"
         },
         "ca": {
           "available": true,
@@ -398,7 +398,7 @@
           "discount_percent": 0,
           "initial_formatted": "",
           "final_formatted": "CDN$ 93.49",
-          "checked": "2026-12-19"
+          "checked": "2026-12-20"
         }
       }
     },
@@ -415,7 +415,7 @@
           "discount_percent": null,
           "initial_formatted": "",
           "final_formatted": "",
-          "checked": "2026-12-19"
+          "checked": "2026-12-20"
         },
         "gb": {
           "available": false,
@@ -425,7 +425,7 @@
           "discount_percent": null,
           "initial_formatted": "",
           "final_formatted": "",
-          "checked": "2026-12-19"
+          "checked": "2026-12-20"
         },
         "de": {
           "available": false,
@@ -435,7 +435,7 @@
           "discount_percent": null,
           "initial_formatted": "",
           "final_formatted": "",
-          "checked": "2026-12-19"
+          "checked": "2026-12-20"
         },
         "in": {
           "available": false,
@@ -445,7 +445,7 @@
           "discount_percent": null,
           "initial_formatted": "",
           "final_formatted": "",
-          "checked": "2026-12-19"
+          "checked": "2026-12-20"
         },
         "br": {
           "available": false,
@@ -455,7 +455,7 @@
           "discount_percent": null,
           "initial_formatted": "",
           "final_formatted": "",
-          "checked": "2026-12-19"
+          "checked": "2026-12-20"
         },
         "tr": {
           "available": false,
@@ -465,7 +465,7 @@
           "discount_percent": null,
           "initial_formatted": "",
           "final_formatted": "",
-          "checked": "2026-12-19"
+          "checked": "2026-12-20"
         },
         "jp": {
           "available": false,
@@ -475,7 +475,7 @@
           "discount_percent": null,
           "initial_formatted": "",
           "final_formatted": "",
-          "checked": "2026-12-19"
+          "checked": "2026-12-20"
         },
         "au": {
           "available": false,
@@ -485,7 +485,7 @@
           "discount_percent": null,
           "initial_formatted": "",
           "final_formatted": "",
-          "checked": "2026-12-19"
+          "checked": "2026-12-20"
         },
         "ca": {
           "available": false,
@@ -495,7 +495,7 @@
           "discount_percent": null,
           "initial_formatted": "",
           "final_formatted": "",
-          "checked": "2026-12-19"
+          "checked": "2026-12-20"
         }
       }
     },
@@ -512,7 +512,7 @@
           "discount_percent": 34,
           "initial_formatted": "$39.99",
           "final_formatted": "$26.39",
-          "checked": "2026-12-19"
+          "checked": "2026-12-20"
         },
         "gb": {
           "available": true,
@@ -522,7 +522,7 @@
           "discount_percent": 34,
           "initial_formatted": "£32.49",
           "final_formatted": "£21.44",
-          "checked": "2026-12-19"
+          "checked": "2026-12-20"
         },
         "de": {
           "available": true,
@@ -532,7 +532,7 @@
           "discount_percent": 34,
           "initial_formatted": "39,99€",
           "final_formatted": "26,39€",
-          "checked": "2026-12-19"
+          "checked": "2026-12-20"
         },
         "in": {
           "available": true,
@@ -542,7 +542,7 @@
           "discount_percent": 34,
           "initial_formatted": "₹ 2,000",
           "final_formatted": "₹ 1,320",
-          "checked": "2026-12-19"
+          "checked": "2026-12-20"
         },
         "br": {
           "available": true,
@@ -552,7 +552,7 @@
           "discount_percent": 34,
           "initial_formatted": "R$ 129,99",
           "final_formatted": "R$ 85,79",
-          "checked": "2026-12-19"
+          "checked": "2026-12-20"
         },
         "tr": {
           "available": true,
@@ -562,7 +562,7 @@
           "discount_percent": 34,
           "initial_formatted": "$23.99",
           "final_formatted": "$15.83 USD",
-          "checked": "2026-12-19"
+          "checked": "2026-12-20"
         },
         "jp": {
           "available": true,
@@ -572,7 +572,7 @@
           "discount_percent": 34,
           "initial_formatted": "¥ 5,650",
           "final_formatted": "¥ 3,729",
-          "checked": "2026-12-19"
+          "checked": "2026-12-20"
         },
         "au": {
           "available": true,
@@ -582,7 +582,7 @@
           "discount_percent": 34,
           "initial_formatted": "A$ 56.95",
           "final_formatted": "A$ 37.58",
-          "checked": "2026-12-19"
+          "checked": "2026-12-20"
         },
         "ca": {
           "available": true,
@@ -592,7 +592,7 @@
           "discount_percent": 34,
           "initial_formatted": "CDN$ 49.99",
           "final_formatted": "CDN$ 32.99",
-          "checked": "2026-12-19"
+          "checked": "2026-12-20"
         }
       }
     },
@@ -609,7 +609,7 @@
           "discount_percent": null,
           "initial_formatted": "",
           "final_formatted": "",
-          "checked": "2026-12-19"
+          "checked": "2026-12-20"
         },
         "gb": {
           "available": false,
@@ -619,7 +619,7 @@
           "discount_percent": null,
           "initial_formatted": "",
           "final_formatted": "",
-          "checked": "2026-12-19"
+          "checked": "2026-12-20"
         },
         "de": {
           "available": false,
@@ -629,7 +629,7 @@
           "discount_percent": null,
           "initial_formatted": "",
           "final_formatted": "",
-          "checked": "2026-12-19"
+          "checked": "2026-12-20"
         },
         "in": {
           "available": false,
@@ -639,7 +639,7 @@
           "discount_percent": null,
           "initial_formatted": "",
           "final_formatted": "",
-          "checked": "2026-12-19"
+          "checked": "2026-12-20"
         },
         "br": {
           "available": false,
@@ -649,7 +649,7 @@
           "discount_percent": null,
           "initial_formatted": "",
           "final_formatted": "",
-          "checked": "2026-12-19"
+          "checked": "2026-12-20"
         },
         "tr": {
           "available": false,
@@ -659,7 +659,7 @@
           "discount_percent": null,
           "initial_formatted": "",
           "final_formatted": "",
-          "checked": "2026-12-19"
+          "checked": "2026-12-20"
         },
         "jp": {
           "available": false,
@@ -669,7 +669,7 @@
           "discount_percent": null,
           "initial_formatted": "",
           "final_formatted": "",
-          "checked": "2026-12-19"
+          "checked": "2026-12-20"
         },
         "au": {
           "available": false,
@@ -679,7 +679,7 @@
           "discount_percent": null,
           "initial_formatted": "",
           "final_formatted": "",
-          "checked": "2026-12-19"
+          "checked": "2026-12-20"
         },
         "ca": {
           "available": false,
@@ -689,7 +689,7 @@
           "discount_percent": null,
           "initial_formatted": "",
           "final_formatted": "",
-          "checked": "2026-12-19"
+          "checked": "2026-12-20"
         }
       }
     },
@@ -706,7 +706,7 @@
           "discount_percent": null,
           "initial_formatted": "",
           "final_formatted": "",
-          "checked": "2026-12-19"
+          "checked": "2026-12-20"
         },
         "gb": {
           "available": false,
@@ -716,7 +716,7 @@
           "discount_percent": null,
           "initial_formatted": "",
           "final_formatted": "",
-          "checked": "2026-12-19"
+          "checked": "2026-12-20"
         },
         "de": {
           "available": false,
@@ -726,7 +726,7 @@
           "discount_percent": null,
           "initial_formatted": "",
           "final_formatted": "",
-          "checked": "2026-12-19"
+          "checked": "2026-12-20"
         },
         "in": {
           "available": false,
@@ -736,7 +736,7 @@
           "discount_percent": null,
           "initial_formatted": "",
           "final_formatted": "",
-          "checked": "2026-12-19"
+          "checked": "2026-12-20"
         },
         "br": {
           "available": false,
@@ -746,7 +746,7 @@
           "discount_percent": null,
           "initial_formatted": "",
           "final_formatted": "",
-          "checked": "2026-12-19"
+          "checked": "2026-12-20"
         },
         "tr": {
           "available": false,
@@ -756,7 +756,7 @@
           "discount_percent": null,
           "initial_formatted": "",
           "final_formatted": "",
-          "checked": "2026-12-19"
+          "checked": "2026-12-20"
         },
         "jp": {
           "available": false,
@@ -766,7 +766,7 @@
           "discount_percent": null,
           "initial_formatted": "",
           "final_formatted": "",
-          "checked": "2026-12-19"
+          "checked": "2026-12-20"
         },
         "au": {
           "available": false,
@@ -776,7 +776,7 @@
           "discount_percent": null,
           "initial_formatted": "",
           "final_formatted": "",
-          "checked": "2026-12-19"
+          "checked": "2026-12-20"
         },
         "ca": {
           "available": false,
@@ -786,7 +786,7 @@
           "discount_percent": null,
           "initial_formatted": "",
           "final_formatted": "",
-          "checked": "2026-12-19"
+          "checked": "2026-12-20"
         }
       }
     },
@@ -803,7 +803,7 @@
           "discount_percent": 10,
           "initial_formatted": "$54.99",
           "final_formatted": "$49.49",
-          "checked": "2026-12-19"
+          "checked": "2026-12-20"
         },
         "gb": {
           "available": true,
@@ -813,7 +813,7 @@
           "discount_percent": 10,
           "initial_formatted": "£49.99",
           "final_formatted": "£44.99",
-          "checked": "2026-12-19"
+          "checked": "2026-12-20"
         },
         "de": {
           "available": true,
@@ -823,7 +823,7 @@
           "discount_percent": 10,
           "initial_formatted": "54,99€",
           "final_formatted": "49,49€",
-          "checked": "2026-12-19"
+          "checked": "2026-12-20"
         },
         "in": {
           "available": true,
@@ -833,7 +833,7 @@
           "discount_percent": 10,
           "initial_formatted": "₹ 3,299",
           "final_formatted": "₹ 2,969",
-          "checked": "2026-12-19"
+          "checked": "2026-12-20"
         },
         "br": {
           "available": true,
@@ -843,7 +843,7 @@
           "discount_percent": 10,
           "initial_formatted": "R$ 239,00",
           "final_formatted": "R$ 215,10",
-          "checked": "2026-12-19"
+          "checked": "2026-12-20"
         },
         "tr": {
           "available": true,
@@ -853,7 +853,7 @@
           "discount_percent": 10,
           "initial_formatted": "$54.99",
           "final_formatted": "$49.49 USD",
-          "checked": "2026-12-19"
+          "checked": "2026-12-20"
         },
         "jp": {
           "available": true,
@@ -863,7 +863,7 @@
           "discount_percent": 10,
           "initial_formatted": "¥ 8,980",
           "final_formatted": "¥ 8,082",
-          "checked": "2026-12-19"
+          "checked": "2026-12-20"
         },
         "au": {
           "available": true,
@@ -873,7 +873,7 @@
           "discount_percent": 10,
           "initial_formatted": "A$ 79.95",
           "final_formatted": "A$ 71.95",
-          "checked": "2026-12-19"
+          "checked": "2026-12-20"
         },
         "ca": {
           "available": true,
@@ -883,7 +883,7 @@
           "discount_percent": 10,
           "initial_formatted": "CDN$ 71.99",
           "final_formatted": "CDN$ 64.79",
-          "checked": "2026-12-19"
+          "checked": "2026-12-20"
         }
       }
     },
@@ -900,7 +900,7 @@
           "discount_percent": 0,
           "initial_formatted": "",
           "final_formatted": "$59.99",
-          "checked": "2026-12-19"
+          "checked": "2026-12-20"
         },
         "gb": {
           "available": true,
@@ -910,7 +910,7 @@
           "discount_percent": 0,
           "initial_formatted": "",
           "final_formatted": "£49.99",
-          "checked": "2026-12-19"
+          "checked": "2026-12-20"
         },
         "de": {
           "available": true,
@@ -920,7 +920,7 @@
           "discount_percent": 0,
           "initial_formatted": "",
           "final_formatted": "59,99€",
-          "checked": "2026-12-19"
+          "checked": "2026-12-20"
         },
         "in": {
           "available": true,
@@ -930,7 +930,7 @@
           "discount_percent": 0,
           "initial_formatted": "",
           "final_formatted": "₹ 4,499",
-          "checked": "2026-12-19"
+          "checked": "2026-12-20"
         },
         "br": {
           "available": true,
@@ -940,7 +940,7 @@
           "discount_percent": 0,
           "initial_formatted": "",
           "final_formatted": "R$ 239,99",
-          "checked": "2026-12-19"
+          "checked": "2026-12-20"
         },
         "tr": {
           "available": true,
@@ -950,7 +950,7 @@
           "discount_percent": 0,
           "initial_formatted": "",
           "final_formatted": "$59.99 USD",
-          "checked": "2026-12-19"
+          "checked": "2026-12-20"
         },
         "jp": {
           "available": true,
@@ -960,7 +960,7 @@
           "discount_percent": 0,
           "initial_formatted": "",
           "final_formatted": "¥ 8,910",
-          "checked": "2026-12-19"
+          "checked": "2026-12-20"
         },
         "au": {
           "available": true,
@@ -970,7 +970,7 @@
           "discount_percent": 0,
           "initial_formatted": "",
           "final_formatted": "A$ 89.95",
-          "checked": "2026-12-19"
+          "checked": "2026-12-20"
         },
         "ca": {
           "available": true,
@@ -980,7 +980,7 @@
           "discount_percent": 0,
           "initial_formatted": "",
           "final_formatted": "CDN$ 79.99",
-          "checked": "2026-12-19"
+          "checked": "2026-12-20"
         }
       }
     }
