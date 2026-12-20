@@ -4,36 +4,49 @@ Plain-English game guides: release dates and times, PC system requirements, edit
 crossplay and cross-save, demo downloads and FAQs. Checked against official publisher, developer and storefront
 pages, with the game version/status and "Last updated" date on every page.
 
-Live: <https://bricksub.com/> (main branch — this rebuild lives on `rebuild-game-guides-20261218` until approved).
+Live: <https://bricksub.com/> (main branch).
 
 ## Stack
 
 Hugo (v0.172.3, no theme), plain CSS and a small vanilla JS countdown. No backend, no accounts, no database.
 Pushing to `main` builds with `hugo --gc` and publishes `public/` to GitHub Pages (`.github/workflows/hugo.yml`).
+Two scheduled data workflows keep the live pages current: `.github/workflows/steam-players.yml` snapshots Steam
+player counts hourly into `data/players/<slug>.json`, and `.github/workflows/steam-prices.yml` snapshots regional
+prices daily into `data/steam_prices.json`. Commits pushed with the workflow's `GITHUB_TOKEN` do not trigger `push`
+workflows, so each one dispatches `hugo.yml` (`workflow_dispatch`) after it commits and the site rebuilds automatically.
 Note: CI does **not** pass `--minify` — the AdSense snippets must stay byte-for-byte identical in the output.
 
 ```
-hugo.toml                     site config (3 game sections, no taxonomies/RSS)
+hugo.toml                     site config (10 game sections + /games/, no taxonomies/RSS)
 content/
   _index.md                   homepage metadata
-  stranger-than-heaven/       hub (_index.md) + 8 guides (Prologue Demo + launch guides)
-  ananta/                     hub + 5 guides
-  titan-quest-2/              hub + 5 guides
+  games/                      release calendar (/games/)
+  <game>/                     hub (_index.md) + guides for each of 10 games: ananta, armatus,
+                              danganronpa-2x2, fate-extra-record, stranger-than-heaven, tankrat,
+                              titan-quest-2, tropico-7, warhammer-40000-dark-heresy, witchbrook
   about.md privacy.md contact.md
+data/
+  games.json                  the 10 tracked games (Steam AppID, release dates, prices, platforms)
+  players/<slug>.json         hourly Steam player-count snapshots (steam-players.yml)
+  steam_prices.json           daily Steam regional prices (steam-prices.yml)
+  steam/<slug>.json           Steam store metadata per game
 layouts/                      baseof, home cards, section hub, guide single, ad partials, 404
 static/assets/css/site.css    brand + layout + ad-slot rules (mobile ad slot min-height 288px)
 static/assets/js/countdown.js release countdowns
 assets/ads/                   AdSense snippets extracted verbatim from scripts/build_site.py (do not edit)
 static/                       ads.txt, robots.txt, CNAME, verification files, consent assets, icons
 old-urls.txt                  every URL from the pre-rebuild site + legacy bilingual site (for CF 301s)
+scripts/                      fetch_steam.py + fetch_steam_prices.py (Steam data workflows),
+                              papermod_ads.py --check and release_intel_gate.py --check (CI gates)
 ```
 
 ## Local build
 
 ```bash
-/workspace/bin/hugo --cleanDestinationDir    # build to public/
+hugo --cleanDestinationDir                   # rebuild with Hugo 0.172.3 extended (CI runs --gc --baseURL)
 hugo server                                  # preview (use ?noga=1 on local tests)
 python3 scripts/papermod_ads.py --check      # verify assets/ads/* still match scripts/build_site.py
+python3 scripts/release_intel_gate.py --check   # every kept guide page needs >=3 confirmed facts
 ```
 
 Use `?noga=1` for automated/local test visits so they do not count as ad traffic.

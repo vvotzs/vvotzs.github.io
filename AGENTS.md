@@ -1,17 +1,30 @@
 # AGENTS.md — BrickSub（英文游戏攻略站）
 
-本仓库是 <https://bricksub.com> 的全部源码：英文游戏攻略站（Stranger Than Heaven / Ananta / Titan Quest II），
-Hugo 构建，GitHub Actions 发布到 GitHub Pages。2026-12-18 在分支 `rebuild-game-guides-20261218` 上从
-PaperMod 指南站重构而来；尚未推 `main`。
+本仓库是 <https://bricksub.com> 的全部源码：英文游戏攻略站，覆盖 10 个游戏（Ananta / Armatus /
+Danganronpa 2x2 / Fate/EXTRA Record / Stranger Than Heaven / TankRat / Titan Quest II / Tropico 7 /
+Warhammer 40,000: Dark Heresy / Witchbrook）。Hugo 构建，GitHub Actions 发布到 GitHub Pages。
+2026-12-18 从 PaperMod 指南站重构而来，已在 `main` 上线。
 
 ## 目录
 
 ```
-hugo.toml                      站点配置（无 theme；3 个游戏 section；停用 taxonomies/RSS）
-content/stranger-than-heaven/  hub (_index.md) + 8 篇（3 篇 Prologue Demo + 5 篇 launch guides）
+hugo.toml                      站点配置（无 theme；10 个游戏 section + 发售日历 /games/；停用 taxonomies/RSS）
+content/games/_index.md        /games/ 发售日历（按周汇总 10 个游戏的发售时间）
+content/stranger-than-heaven/  hub (_index.md) + 9 篇（3 篇 Prologue Demo + launch guides）
 content/ananta/                hub + 5 篇
-content/titan-quest-2/         hub + 5 篇
+content/titan-quest-2/         hub + 7 篇（含 patch-notes、player-count）
+content/witchbrook/            hub + 5 篇
+content/armatus/               hub + 4 篇
+content/tropico-7/             hub + 4 篇
+content/danganronpa-2x2/       hub + 3 篇
+content/fate-extra-record/     hub + 3 篇
+content/warhammer-40000-dark-heresy/  hub + 3 篇
+content/tankrat/               hub + 2 篇
 content/about.md               /about/  ·  privacy.md /privacy/  ·  contact.md /contact/
+data/games.json                10 个游戏的 AppID / 发售时间 / 价格 / 平台等基础资料
+data/players/<slug>.json       每小时 Steam 在线人数快照（steam-players.yml 写入）
+data/steam_prices.json         每日 Steam 各区价格快照（steam-prices.yml 写入）
+data/steam/<slug>.json         各游戏 Steam 商店元数据
 layouts/                       baseof / index(首页卡片) / _default/section(游戏 Hub) / _default/single(攻略与普通页)
 layouts/partials/              header / footer / game-card / extend_head / ad-slot / ad-slot-call
 layouts/shortcodes/ad.html     正文里的广告格 {{< ad >}}
@@ -20,20 +33,25 @@ static/assets/css/site.css     全站样式（白底 #fff、#141414 文字、#B9
 static/assets/js/countdown.js  倒计时（读 data-release-utc）
 static/                        ads.txt、robots.txt、CNAME、验证文件、consent.min.css/js、图标
 old-urls.txt                   重构前线上 + 旧双语站的全部旧 URL（2031 条，供 CF 301）
-scripts/                       旧脚本保留备查；papermod_ads.py --check 仍是 CI 校验
+scripts/                       fetch_steam.py / fetch_steam_prices.py（Steam 数据工作流）；
+                               papermod_ads.py --check、release_intel_gate.py --check 是 CI 校验，其余旧脚本保留备查
 ```
 
 ## 构建与发布
 
 ```bash
-/workspace/bin/hugo --cleanDestinationDir   # 本地构建（不要用 --minify：会把广告 JS 改写，破坏「一字不改」）
+hugo --cleanDestinationDir                  # 本地构建（Hugo 0.172.3 extended；不要用 --minify：会把广告 JS 改写，破坏「一字不改」）
 python3 scripts/papermod_ads.py --check     # 校验 assets/ads/* 与 build_site.py 一致（CI 也跑）
+python3 scripts/release_intel_gate.py --check  # 保留页 ≥3 条已确认事实（CI 也跑）
 ```
 
-- 推 `main` → `.github/workflows/hugo.yml` → `hugo --gc` → 发布 `public/`。
+- 推 `main` → `.github/workflows/hugo.yml` → `hugo --gc --baseURL "https://bricksub.com/"` → 发布 `public/`。
   **CI 已去掉 `--minify`**：Hugo 的压缩器会改写内联广告 JS（变量名/括号），必须在构建产物里逐字保留。
+- Steam 数据自动更新：`.github/workflows/steam-players.yml` 每小时 :17 UTC 抓在线人数写入 `data/players/`，
+  `.github/workflows/steam-prices.yml` 每天 06:23 UTC 抓价格写入 `data/steam_prices.json`；
+  工作流用 `GITHUB_TOKEN` 推送的提交不会触发 `push` 工作流，所以推送成功后各自 `gh workflow run hugo.yml`
+  派发一次发布（`workflow_dispatch` 不受该限制），站点自动重建上线。
 - `public/` 是产物，不进仓库（见 `.gitignore`）。
-- 当前分支重构完成后先给站长看双端预览截图，确认后才合并/推送。
 
 ## 广告代码：一个字都不许改
 
