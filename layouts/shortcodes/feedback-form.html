@@ -1,0 +1,48 @@
+{{- /* Lightweight feedback form for /contact/ (anchor #submit-form).
+       Static HTML only. static/assets/js/feedback.js posts form-urlencoded to the
+       BrickSub-dedicated Google Apps Script web app "BrickSub Feedback"
+       (fields: kind <=40, page_url <=500, source_url <=500, notes <=1000,
+       hp_x7 honeypot, elapsed_ms >=1500). The /exec URL lives only in feedback.js. */ -}}
+<section class="feedback-widget" id="submit-form" aria-labelledby="feedback-form-h">
+  <h2 id="feedback-form-h">Send a correction or suggest a game</h2>
+  <p class="feedback-intro">Use this form to report something wrong on a BrickSub page, suggest a game, or send general feedback. It arrives in the same inbox as <a href="mailto:vvotzs@gmail.com">vvotzs@gmail.com</a>.</p>
+  <form class="feedback-form" id="feedback-form" method="post" action="/contact/#submit-form" autocomplete="off">
+    <div class="feedback-field">
+      <label for="fb-type">Type</label>
+      <select id="fb-type" name="kind">
+        <option value="Correction">Correction</option>
+        <option value="Suggest a game">Suggest a game</option>
+        <option value="General feedback">General feedback</option>
+      </select>
+    </div>
+    <div class="feedback-field">
+      <label for="fb-name">Game or page name <span class="feedback-optional">(optional)</span></label>
+      <input id="fb-name" name="name" type="text" maxlength="80" placeholder="e.g. Titan Quest II – Player count">
+    </div>
+    <div class="feedback-field">
+      <label for="fb-url">Game or page URL</label>
+      <input id="fb-url" name="page_url" type="url" maxlength="500" required placeholder="https://bricksub.com/...">
+      <p class="feedback-hint">Paste the BrickSub page with the problem, or a link to the game you are suggesting.</p>
+    </div>
+    <div class="feedback-field">
+      <label for="fb-source">Official source link <span class="feedback-optional">(optional)</span></label>
+      <input id="fb-source" name="source_url" type="url" maxlength="500" placeholder="https://store.steampowered.com/...">
+      <p class="feedback-hint">A publisher or storefront page that shows the current information.</p>
+    </div>
+    <div class="feedback-field">
+      <label for="fb-notes">Details</label>
+      <textarea id="fb-notes" name="notes" rows="5" maxlength="1000" required placeholder="What is wrong, or what should we add?"></textarea>
+      <p class="feedback-hint"><span id="fb-count">0 / 1000</span> characters</p>
+    </div>
+    <div class="feedback-hp" aria-hidden="true">
+      <label for="fb-hp">Leave this field empty</label>
+      <input id="fb-hp" name="hp_x7" type="text" tabindex="-1" autocomplete="off">
+    </div>
+    <div class="feedback-actions">
+      <button class="btn feedback-submit" type="submit">Send feedback</button>
+    </div>
+    <p class="feedback-status" id="fb-status" role="status" aria-live="polite"></p>
+    <p class="feedback-fallback">If the form does not work, email <a href="mailto:vvotzs@gmail.com">vvotzs@gmail.com</a> with the page URL and the details.</p>
+  </form>
+</section>
+<script src="/assets/js/feedback.js" defer></script>

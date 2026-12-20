@@ -18,6 +18,8 @@ If a release date, price, system requirement or store listing has changed, email
 
 We check corrections against the publisher's or store's official page before updating a guide, and the "Last updated" date on the page changes when we do.
 
+{{< feedback-form >}}
+
 ## Privacy questions
 
 For anything about cookies, analytics or advertising on this site, see the [Privacy policy](/privacy/) or email the address above with "Privacy" in the subject line.

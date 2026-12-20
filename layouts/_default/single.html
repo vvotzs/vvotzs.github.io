@@ -82,6 +82,7 @@
 
         <nav class="hub-cta" aria-label="Game hub">
           <a class="btn" href="{{ .Parent.RelPermalink }}">All {{ .Parent.Params.nav | default .Parent.Title }} guides →</a>
+          <a class="hub-cta-feedback" href="/contact/?page={{ .Permalink | urlquery }}#submit-form">Report an error or suggest a game →</a>
         </nav>
 
         {{- $related := slice }}
