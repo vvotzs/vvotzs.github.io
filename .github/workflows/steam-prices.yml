@@ -4,6 +4,8 @@
 # Runs scripts/fetch_steam_prices.py once a day and commits data/steam_prices.json.
 # Games without a Steam price yet store available: false; the editions pages fill in
 # automatically once real prices appear.
+# Commits pushed with GITHUB_TOKEN do not start push-triggered workflows, so after
+# pushing a price commit the last step dispatches hugo.yml to rebuild the site.
 name: steam-prices
 
 on:
@@ -14,6 +16,7 @@ on:
 
 permissions:
   contents: write
+  actions: write
 
 concurrency:
   group: steam-prices
@@ -36,6 +39,7 @@ jobs:
         run: python3 scripts/fetch_steam_prices.py
 
       - name: Commit updated price data
+        id: commit
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -45,4 +49,11 @@ jobs:
           else
             git commit -m "chore(steam): daily regional price snapshot"
             git push
+            echo "changed=true" >> "$GITHUB_OUTPUT"
           fi
+
+      - name: Trigger site rebuild
+        if: steps.commit.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run hugo.yml --repo "${{ github.repository }}" --ref main
