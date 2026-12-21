@@ -1,9 +1,9 @@
 ---
 title: "Titan Quest II Editions and Prices: Early Access, Standard, Ultimate and Collector's Edition"
 seo_title: "Titan Quest II Editions and Prices: Every Edition"
-description: "Titan Quest II prices: PC Early Access $39.99 (34% off in the Steam Winter Sale; 1.0 SRP $49.99), console Standard $59.99/€59.99 and Ultimate $79.99/€79.99, plus the $149.99 Collector's Edition and pre-order bonuses."
+description: "Titan Quest II prices: PC Early Access $39.99 (1.0 $49.99), console Standard $59.99, Ultimate $79.99, Collector's Edition $149.99, with pre-order bonuses."
 date: 2026-12-18
-lastmod: 2026-12-18
+lastmod: 2026-12-21
 version: "Early Access on PC · 1.0 on January 19, 2027"
 weight: 3
 group: "Launch guides"

@@ -1,9 +1,9 @@
 ---
 title: "Armatus Editions and Prices: What You Can Buy"
-seo_title: "Armatus Editions and Prices"
-description: "Armatus costs $29.99 digitally on PS5, Xbox Series X|S, Switch 2 and PC, with physical editions on January 7, 2027. No Deluxe Edition has been announced."
+seo_title: "Armatus Editions and Prices: $29.99 Standard Only"
+description: "Armatus costs $29.99 digitally on PS5, Xbox Series X|S, Switch 2 and PC. Physical editions launch January 7, 2027 too; no Deluxe Edition is announced."
 date: "2026-12-18"
-lastmod: "2026-12-18"
+lastmod: "2026-12-21"
 version: "Pre-release · Wishlist open"
 weight: 3
 group: "Launch guides"

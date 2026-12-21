@@ -1,9 +1,9 @@
 ---
 title: "Titan Quest II Patch Notes and Updates: 1.0 and Early Access"
-seo_title: "Titan Quest II Patch Notes and Updates"
-description: "Titan Quest II Early Access patch notes and hotfixes: Epic Armors update and Multiplayer Lobby hotfix (November 2026), Hero Monsters update, Chelonaki companion and the 1.0 Deep Dive."
+seo_title: "Titan Quest II Patch Notes: Latest Update & 1.0 News"
+description: "Latest Titan Quest II updates: Multiplayer Lobbies hotfix (Nov 26, 2026) and the Epic Armors update (Nov 25, 2026). 1.0 launches January 19, 2027."
 date: "2026-12-18"
-lastmod: "2026-12-18"
+lastmod: "2026-12-21"
 version: "Early Access on PC · 1.0 on January 19, 2027"
 weight: 7
 group: "Launch guides"

@@ -1,9 +1,9 @@
 ---
 title: "Danganronpa 2x2 PC System Requirements: Minimum and Recommended"
-seo_title: "Danganronpa 2x2 PC System Requirements"
-description: "Official Danganronpa 2x2 PC system requirements from Steam: minimum and recommended OS, processor, memory, graphics, DirectX and storage, with unannounced items marked."
+seo_title: "Danganronpa 2x2 PC System Requirements: Min & Rec"
+description: "Danganronpa 2x2 PC specs: Windows 11, Core i5-10500 or Ryzen 5 2600X, 8 GB RAM, GTX 1660 or RX 5600 XT, 30 GB. Recommended: RTX 2060 or RX 6600."
 date: "2026-12-18"
-lastmod: "2026-12-18"
+lastmod: "2026-12-21"
 version: "Pre-release · Pre-orders open"
 weight: 2
 group: "Launch guides"

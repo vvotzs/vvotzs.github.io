@@ -1,9 +1,9 @@
 ---
 title: "Is Stranger Than Heaven on Game Pass or PS Plus? Official Answer"
-seo_title: "Is Stranger Than Heaven on Game Pass or PS Plus?"
-description: "Stranger Than Heaven launches day one on Xbox Game Pass and PC Game Pass on January 15, 2027. The PS5 and Steam versions are sold separately; no PS Plus catalog release announced."
+seo_title: "Stranger Than Heaven Game Pass: Yes on Day One (PC, Xbox)"
+description: "Yes — Stranger Than Heaven is on Xbox Game Pass and PC Game Pass day one, January 15, 2027. PS5 and Steam are sold separately; no PS Plus release."
 date: "2026-12-18"
-lastmod: "2026-12-18"
+lastmod: "2026-12-21"
 version: "Pre-release · Prologue Demo out now"
 weight: 5
 group: "Launch guides"

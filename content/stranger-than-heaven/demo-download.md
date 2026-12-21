@@ -1,9 +1,9 @@
 ---
 title: "Stranger Than Heaven Prologue Demo: How to Download (PS5, Xbox Series X|S, PC Status)"
 seo_title: "Stranger Than Heaven Demo: How to Download (PS5, Xbox)"
-description: "The free Stranger Than Heaven Prologue Demo is out now on PS5 and Xbox Series X|S (December 17, 2026). How to find and download it, what it includes, and when the PC demo arrives."
+description: "The free Stranger Than Heaven Prologue Demo is out now on PS5 and Xbox Series X|S (December 17, 2026). How to download it, and when the PC demo arrives."
 date: 2026-12-18
-lastmod: 2026-12-18
+lastmod: 2026-12-21
 version: "Prologue Demo · Released December 17, 2026"
 weight: 1
 group: "Prologue Demo"

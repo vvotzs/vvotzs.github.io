@@ -1,9 +1,9 @@
 ---
 title: "Ananta FAQ: Release Date, Price, Platforms, Crossplay and Pre-Registration"
-seo_title: "Ananta FAQ: Release Date, Price, Platforms and Crossplay"
-description: "Answers to the common Ananta questions: release date and time, free-to-play price, platforms, PS5 pre-order pack, crossplay and cross-save, PC requirements and pre-registration rewards."
+seo_title: "Ananta Crossplay, Release Date & Price: FAQ"
+description: "Is Ananta crossplay? Steam lists Cross-Platform Multiplayer, but NetEase has not detailed it. Free to play, out January 15, 2027 on PC, PS5, iOS, Android."
 date: 2026-12-18
-lastmod: 2026-12-18
+lastmod: 2026-12-21
 version: "Pre-release · Free to play"
 weight: 9
 group: "Launch guides"

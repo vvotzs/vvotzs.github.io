@@ -1,7 +1,7 @@
 ---
 title: "Armatus Guides: Release Date, System Requirements & Editions"
 seo_title: "Armatus Guides: Release Date, Specs & Editions"
-description: "Armatus release date and unlock time, PC system requirements, editions and $29.99 price, Game Pass status and quick FAQ answers \u2014 checked against Fictions and Counterplay Games sources."
+description: "Armatus releases January 7, 2027 on PC, PS5, Xbox Series X|S and Switch 2 at $29.99, day one on Game Pass. Release time, PC specs, editions and FAQ."
 header_image: "/images/games/armatus-header.webp"
 header_alt: "Steam store header image for Armatus, showing a demon hunter in Paris ruins"
 header_credit: "Image: Steam store / Fictions"

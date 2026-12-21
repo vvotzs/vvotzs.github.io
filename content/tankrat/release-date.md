@@ -1,9 +1,9 @@
 ---
 title: "TankRat Release Date and Launch Time: Friday, January 15, 2027"
-seo_title: "TankRat Release Date and Time"
-description: "TankRat releases on Friday, January 15, 2027. Release time by region from official store listings, preload status and what the publisher has confirmed."
+seo_title: "TankRat Release Date and Time: January 15, 2027"
+description: "TankRat releases January 15, 2027 on PS5 and PC (Steam, Epic). The US PS Store lists 05:00 UTC; Steam lists the date only and preload is unannounced."
 date: "2026-12-18"
-lastmod: "2026-12-18"
+lastmod: "2026-12-21"
 version: "Pre-release · Demo out now"
 weight: 1
 group: "Launch guides"

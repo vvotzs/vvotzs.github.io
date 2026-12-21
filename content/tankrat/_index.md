@@ -1,7 +1,7 @@
 ---
 title: "TankRat Guides: Release Date, System Requirements & Editions"
-seo_title: "TankRat Guides: Release Date, Specs & Editions"
-description: "TankRat release date and launch time, PC system requirements, PS5 and PC platforms, demo and FAQ \u2014 official Alpha Channel and Kepler sources."
+seo_title: "TankRat Guides: January 15 Release, Specs & FAQ"
+description: "TankRat releases January 15, 2027 on PS5 and PC (Steam, Epic). Guides to release time, PC system requirements, platforms, demo and FAQ."
 header_image: "/images/games/tankrat-header.webp"
 header_alt: "Steam store header image for TankRat, showing a tank in a ruined wasteland"
 header_credit: "Image: Steam store / Kepler Interactive"

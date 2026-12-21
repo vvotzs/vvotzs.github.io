@@ -1,9 +1,9 @@
 ---
 title: "Danganronpa 2x2 Release Date and Launch Time: Thursday, January 14, 2027"
-seo_title: "Danganronpa 2x2 Release Date and Time"
-description: "Danganronpa 2x2 releases on Thursday, January 14, 2027. Release time by region from official store listings, preload status and what the publisher has confirmed."
+seo_title: "Danganronpa 2x2 Release Date: January 14, 2027"
+description: "Danganronpa 2x2 releases January 14, 2027: 08:00 UTC on the US PS Store, 05:00 UTC on Microsoft Store. Steam lists January 13; preload is not announced."
 date: "2026-12-18"
-lastmod: "2026-12-18"
+lastmod: "2026-12-21"
 version: "Pre-release · Pre-orders open"
 weight: 1
 group: "Launch guides"

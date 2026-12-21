@@ -1,9 +1,9 @@
 ---
 title: "Armatus Release Date and Launch Time: Thursday, January 7, 2027"
-seo_title: "Armatus Release Date and Time"
-description: "Armatus releases on Thursday, January 7, 2027. Release time by region from official store listings, preload status and what the publisher has confirmed."
+seo_title: "Armatus Release Date and Time: January 7, 2027"
+description: "Armatus releases January 7, 2027. The US PS Store lists a 17:00 UTC unlock; no separate launch time or preload is announced for Steam, Xbox or Switch 2."
 date: "2026-12-18"
-lastmod: "2026-12-18"
+lastmod: "2026-12-21"
 version: "Pre-release · Wishlist open"
 weight: 1
 group: "Launch guides"

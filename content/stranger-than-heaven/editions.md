@@ -1,9 +1,9 @@
 ---
 title: "Stranger Than Heaven Editions and Pre-Order Bonuses"
-seo_title: "Stranger Than Heaven Editions, Pre-Order Bonuses"
-description: "Every Stranger Than Heaven edition: Standard ($69.99), Deluxe ($89.99), the physical Collector's Edition and the Dosu: Kagekiri pre-order bonus, with contents and deadlines."
+seo_title: "Stranger Than Heaven Editions and Pre-Order Bonuses"
+description: "Stranger Than Heaven: Standard $69.99, Deluxe $89.99, plus a limited physical Collector's Edition. Every pre-order includes the Dosu: Kagekiri weapon."
 date: 2026-12-18
-lastmod: 2026-12-18
+lastmod: 2026-12-21
 version: "Pre-release · Pre-orders open"
 weight: 3
 group: "Launch guides"

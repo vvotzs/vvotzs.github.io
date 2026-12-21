@@ -1,7 +1,7 @@
 ---
 title: "Ananta Guides: Release Date, Platforms, System Requirements & FAQ"
-seo_title: "Ananta Guides: Release Date, Platforms & FAQ"
-description: "Ananta release date, PC system requirements, editions, platforms, crossplay and FAQ — checked against NetEase, Naked Rain Studio and official store listings."
+seo_title: "Ananta Guides: Release Date, Price, Specs & FAQ"
+description: "Ananta is a free-to-play urban open-world RPG out January 15, 2027 at 02:00 UTC. Guides to release time, PC specs, editions, platforms, crossplay and FAQ."
 key_art: "/images/ananta-key-art.webp"
 key_art_alt: "Ananta key art: the game's cast on and around a red sports car on a city street in Nova City"
 key_art_width: 1200

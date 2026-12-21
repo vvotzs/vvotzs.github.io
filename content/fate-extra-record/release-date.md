@@ -1,9 +1,9 @@
 ---
 title: "Fate/EXTRA Record Release Date and Launch Time: Thursday, January 28, 2027"
-seo_title: "Fate/EXTRA Record Release Date and Time"
-description: "Fate/EXTRA Record releases on Thursday, January 28, 2027. Release time by region from official store listings, preload status and what the publisher has confirmed."
+seo_title: "Fate/EXTRA Record Release Date: January 28, 2027"
+description: "Fate/EXTRA Record releases January 28, 2027. The UK PS Store lists 00:00 UTC, the US PS Store 05:00 UTC; Steam and Nintendo eShop list the date only."
 date: "2026-12-18"
-lastmod: "2026-12-18"
+lastmod: "2026-12-21"
 version: "Pre-release · Demo out now (Dec 18)"
 weight: 1
 group: "Launch guides"

@@ -1,9 +1,9 @@
 ---
 title: "Armatus PC System Requirements: Minimum and Recommended"
-seo_title: "Armatus PC System Requirements"
-description: "Official Armatus PC system requirements from Steam: minimum and recommended OS, processor, memory, graphics, DirectX and storage, with unannounced items marked."
+seo_title: "Armatus PC System Requirements: Min & Recommended"
+description: "Armatus PC specs: Core i5-8400 or Ryzen 5 2600, 16 GB RAM, GTX 1070 or RX 5600 XT, 60 GB. Recommended: i5-12600K or Ryzen 5 5600X, 32 GB RAM, RTX 3070."
 date: "2026-12-18"
-lastmod: "2026-12-18"
+lastmod: "2026-12-21"
 version: "Pre-release · Wishlist open"
 weight: 2
 group: "Launch guides"

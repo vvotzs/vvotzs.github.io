@@ -1,9 +1,9 @@
 ---
 title: "Witchbrook Editions and Prices: What You Can Buy"
-seo_title: "Witchbrook Editions and Prices"
-description: "Witchbrook costs $24.99 at launch digitally. A physical Standard Edition and Collector's Edition are in the works; their date, price and contents are not yet announced."
+seo_title: "Witchbrook Editions and Price: $24.99, Collector's Edition"
+description: "Witchbrook costs $24.99 digitally at launch. Physical Standard and Collector's Editions come later; their date, price and contents are not yet announced."
 date: "2026-12-18"
-lastmod: "2026-12-18"
+lastmod: "2026-12-21"
 version: "Pre-release · Gone gold"
 weight: 3
 group: "Launch guides"

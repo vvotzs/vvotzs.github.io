@@ -1,9 +1,9 @@
 ---
 title: "Witchbrook Crossplay and Cross-Save: What Is Confirmed"
-seo_title: "Witchbrook Crossplay and Cross-Save"
-description: "Witchbrook supports online co-op for up to four players, but Chucklefish has not announced crossplay between PC, PS5, Xbox and Switch, nor cross-save between platforms."
+seo_title: "Witchbrook Crossplay and Cross-Save Explained"
+description: "Witchbrook has 4-player online co-op, but Chucklefish has not announced crossplay between PC, PS5, Xbox and Switch, nor cross-save between platforms."
 date: "2026-12-18"
-lastmod: "2026-12-18"
+lastmod: "2026-12-21"
 version: "Pre-release · Gone gold"
 weight: 6
 group: "Launch guides"

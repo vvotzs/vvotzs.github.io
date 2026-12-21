@@ -1,9 +1,9 @@
 ---
 title: "Fate/EXTRA Record PC System Requirements: Minimum and Recommended"
-seo_title: "Fate/EXTRA Record PC System Requirements"
-description: "Official Fate/EXTRA Record PC system requirements from Steam: minimum and recommended OS, processor, memory, graphics, DirectX and storage, with unannounced items marked."
+seo_title: "Fate/EXTRA Record PC System Requirements: Min & Rec"
+description: "Fate/EXTRA Record PC specs: Windows 11, Core i5-11400 or Ryzen 5 3600X, 16 GB RAM, RTX 2060 or RX Vega 64, 31 GB. Recommended: i7-11700, RTX 3060 Ti."
 date: "2026-12-18"
-lastmod: "2026-12-18"
+lastmod: "2026-12-21"
 version: "Pre-release · Demo out now (Dec 18)"
 weight: 2
 group: "Launch guides"

@@ -1,9 +1,9 @@
 ---
 title: "Titan Quest II FAQ: Release Date, Price, Co-op, Crossplay and Early Access Saves"
-seo_title: "Titan Quest II FAQ: Release Date, Price, Crossplay"
-description: "Key Titan Quest II answers: 1.0 release January 19, 2027, PC Early Access price and 1.0 price, console editions, 4-player co-op, crossplay, cross-save, Legacy items and what is in 1.0."
+seo_title: "Titan Quest II FAQ: Crossplay, Price, Release Date"
+description: "Titan Quest II: 1.0 out January 19, 2027; PC Early Access $39.99 (1.0 $49.99); 4-player online co-op; crossplay and cross-save not announced."
 date: 2026-12-18
-lastmod: 2026-12-18
+lastmod: 2026-12-21
 version: "Early Access on PC · 1.0 on January 19, 2027"
 weight: 9
 group: "Launch guides"

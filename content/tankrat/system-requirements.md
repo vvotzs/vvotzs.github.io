@@ -1,9 +1,9 @@
 ---
 title: "TankRat PC System Requirements: Minimum and Recommended"
-seo_title: "TankRat PC System Requirements"
-description: "Official TankRat PC system requirements from Steam: minimum and recommended OS, processor, memory, graphics, DirectX and storage, with unannounced items marked."
+seo_title: "TankRat PC System Requirements: Min & Recommended"
+description: "TankRat PC specs: Windows 10, Core i7-8700K or Ryzen 5 2700X, 8 GB RAM, GTX 1070 Ti or RX 5700 XT, 45 GB. Recommended: 12 GB RAM, RTX 3070 or RX 6700 XT."
 date: "2026-12-18"
-lastmod: "2026-12-18"
+lastmod: "2026-12-21"
 version: "Pre-release · Demo out now"
 weight: 2
 group: "Launch guides"

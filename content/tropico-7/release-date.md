@@ -1,9 +1,9 @@
 ---
 title: "Tropico 7 Release Date and Launch Time: Thursday, January 28, 2027"
-seo_title: "Tropico 7 Release Date and Time"
-description: "Tropico 7 releases on Thursday, January 28, 2027. Release time by region from official store listings, preload status and what the publisher has confirmed."
+seo_title: "Tropico 7 Release Date and Time: January 28, 2027"
+description: "Tropico 7 releases January 28, 2027. The US PS Store and Xbox store list a 14:00 UTC unlock; Steam lists the date only. Deluxe pre-orders start January 26."
 date: "2026-12-18"
-lastmod: "2026-12-18"
+lastmod: "2026-12-21"
 version: "Pre-release · Pre-orders open · Demo until Jan 6"
 weight: 1
 group: "Launch guides"

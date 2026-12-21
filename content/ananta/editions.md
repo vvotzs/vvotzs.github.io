@@ -1,9 +1,9 @@
 ---
 title: "Ananta Editions and Pre-Order: Free-to-Play Base Game and the $9.99 PS5 Supply Pack"
-seo_title: "Ananta Editions and Pre-Order: What You Can Buy"
-description: "Ananta is free to play on PC, PS5 and mobile. The only paid pre-order offer announced is the PS5 Pre-Order Supply Pack at $9.99 — what it includes and what it does not."
+seo_title: "Ananta Editions and Price: Free to Play, $9.99 Pack"
+description: "Ananta is free to play on PC, PS5, iOS and Android. The only paid pre-order offer is the optional $9.99 PS5 Pre-Order Supply Pack; no early access included."
 date: 2026-12-18
-lastmod: 2026-12-18
+lastmod: 2026-12-21
 version: "Pre-release · Free to play"
 weight: 3
 group: "Launch guides"

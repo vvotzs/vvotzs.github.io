@@ -1,9 +1,9 @@
 ---
 title: "Is Tropico 7 on Game Pass or PS Plus? Official Answer"
-seo_title: "Is Tropico 7 on Game Pass or PS Plus?"
-description: "Tropico 7 is included with Xbox Game Pass Ultimate and PC Game Pass on day one, January 28, 2027. No PS Plus catalog release has been announced."
+seo_title: "Is Tropico 7 on Game Pass or PS Plus? Yes, Day One"
+description: "Yes — Tropico 7 is on Xbox Game Pass Ultimate and PC Game Pass day one, January 28, 2027. No PS Plus catalog release has been announced."
 date: "2026-12-18"
-lastmod: "2026-12-18"
+lastmod: "2026-12-21"
 version: "Pre-release · Pre-orders open · Demo until Jan 6"
 weight: 5
 group: "Launch guides"

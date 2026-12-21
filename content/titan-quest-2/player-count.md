@@ -1,9 +1,9 @@
 ---
 title: "Titan Quest II Live Player Count: Steam Chart and History"
-seo_title: "Titan Quest II Live Player Count: Steam Chart"
-description: "Titan Quest II live Steam player count with an hourly snapshot chart from Steam's official player data. The game is in Early Access on PC ahead of its 1.0 launch on January 19, 2027."
+seo_title: "Titan Quest II Steam Player Count: Live Chart"
+description: "Titan Quest II live Steam player count from official hourly snapshots. The game is in PC Early Access ahead of its 1.0 launch on January 19, 2027."
 date: "2026-12-18"
-lastmod: "2026-12-18"
+lastmod: "2026-12-21"
 version: "Early Access on PC · 1.0 on January 19, 2027"
 weight: 10
 group: "Live trackers"

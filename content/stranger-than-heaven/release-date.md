@@ -1,9 +1,9 @@
 ---
 title: "Stranger Than Heaven Release Date, Time by Region, and Preload"
-seo_title: "Stranger Than Heaven Release Date, Time by Region, Preload"
-description: "Stranger Than Heaven launches January 15, 2027 on PS5, Xbox Series X|S, Xbox on PC, Game Pass and Steam. See the listed unlock time for your region and what SEGA has said about preload."
+seo_title: "Stranger Than Heaven Release Date: January 15, 2027"
+description: "Stranger Than Heaven releases January 15, 2027 — 05:00 UTC on the US PS Store and Steam (9 p.m. PST Jan 14). SEGA has not announced a preload date."
 date: 2026-12-18
-lastmod: 2026-12-18
+lastmod: 2026-12-21
 version: "Pre-release · Prologue Demo out now"
 weight: 1
 group: "Launch guides"

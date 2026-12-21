@@ -1,7 +1,7 @@
 ---
 title: "Warhammer 40,000: Dark Heresy Guides: Release Date, Specs & Editions"
-seo_title: "Dark Heresy Guides: Release Date, Specs & Editions"
-description: "Warhammer 40,000: Dark Heresy release date and time, PC system requirements, Founder's Packs and editions, platforms and FAQ \u2014 checked against Owlcat Games sources."
+seo_title: "Warhammer 40,000 Dark Heresy Guides: Release Date"
+description: "Warhammer 40,000: Dark Heresy releases January 28, 2027 on PC, PS5 and Xbox Series X|S. Guides to release time, PC specs, Founder's Packs and editions."
 header_image: "/images/games/warhammer-40000-dark-heresy-header.webp"
 header_alt: "Steam store header image for Warhammer 40,000: Dark Heresy, showing an Inquisition acolyte"
 header_credit: "Image: Steam store / Owlcat Games"

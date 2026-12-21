@@ -1,9 +1,9 @@
 ---
 title: "Witchbrook PC System Requirements: Minimum and Recommended"
-seo_title: "Witchbrook PC System Requirements"
-description: "Official Witchbrook PC system requirements from Steam: minimum and recommended OS, processor, memory, graphics, DirectX and storage, with unannounced items marked."
+seo_title: "Witchbrook PC System Requirements: Minimum Specs"
+description: "Witchbrook PC specs: Windows 10+ 64-bit, a quad-core CPU, 8 GB RAM, a DX11 card with 4 GB VRAM and 2 GB storage. Recommended specs are not yet announced."
 date: "2026-12-18"
-lastmod: "2026-12-18"
+lastmod: "2026-12-21"
 version: "Pre-release · Gone gold"
 weight: 2
 group: "Launch guides"
