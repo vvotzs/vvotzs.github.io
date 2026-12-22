@@ -1,6 +1,6 @@
 {{ define "main" }}
 {{- $gameSec := site.GetPage (printf "/%s" .Section) -}}
-{{- $isGuide := and $gameSec $gameSec.Params.appid -}}
+{{- $isGuide := and $gameSec (or $gameSec.Params.appid $gameSec.Params.header_image) -}}
 {{- if $isGuide }}
 <article class="guide">
   <div class="guide-layout">

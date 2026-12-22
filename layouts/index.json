@@ -3,8 +3,8 @@
   {{- if or .IsPage (eq .Kind "section") -}}
     {{- if and (not .Params.noindex) (ne .RelPermalink "/privacy/") (ne .RelPermalink "/contact/") -}}
       {{- $gameSec := site.GetPage (printf "/%s" .Section) -}}
-      {{- $isGameHub := and .IsSection $gameSec .Params.appid -}}
-      {{- $isGuide := and .IsPage $gameSec $gameSec.Params.appid -}}
+      {{- $isGameHub := and .IsSection $gameSec (or .Params.appid .Params.header_image) -}}
+      {{- $isGuide := and .IsPage $gameSec (or $gameSec.Params.appid $gameSec.Params.header_image) -}}
       {{- $kind := "Page" -}}
       {{- $meta := "" -}}
       {{- if $isGameHub -}}{{- $kind = "Game hub" -}}{{- $meta = .Params.release_display | default "" -}}

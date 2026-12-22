@@ -14,7 +14,7 @@
       <img src="{{ . }}" alt="{{ $.Params.header_alt }}" width="460" height="215" fetchpriority="high" decoding="async">
     </figure>
     {{- with $.Params.header_credit }}
-    <p class="hub-keyart-source"><a href="{{ $.Params.steam_url | default "#" }}" rel="noopener" target="_blank">{{ . }}</a></p>
+    <p class="hub-keyart-source"><a href="{{ $.Params.steam_url | default $.Params.official_url | default "#" }}" rel="noopener" target="_blank">{{ . }}</a></p>
     {{- end }}
     {{- end }}
 
@@ -35,7 +35,7 @@
       {{- .Page.Scratch.Set "adDefined" true -}}
       {{- partial "ad-slot.html" . -}}
 
-      {{- /* Game hub body — What is / Official trailer / Key dates (all 10 game hubs).
+      {{- /* Game hub body — What is / Official trailer / Key dates (all game hubs).
              Keeps the info tiles → first ad → body → guide list → FAQ order. */ -}}
       {{- if .Content -}}
       <div class="prose pilot-hub-body">
@@ -46,7 +46,7 @@
       {{- $groups := slice -}}
       {{- range $pages }}{{ with .Params.group }}{{ if not (in $groups .) }}{{ $groups = $groups | append . }}{{ end }}{{ end }}{{ end -}}
 
-      {{- if $groups }}
+      {{- if $pages }}{{ if $groups }}
         {{- range $g := $groups }}
         <section class="hub-group" aria-label="{{ $g }}">
           <h2 class="hub-group-title">{{ $g }}</h2>
@@ -82,7 +82,7 @@
             {{- end }}
           </div>
         </section>
-      {{- end }}
+      {{- end }}{{ end }}
 
       {{- with .Params.faq }}
       <section class="hub-faq" id="faq" aria-labelledby="faq-h">
@@ -98,7 +98,19 @@
       </section>
       {{- end }}
 
-      <p class="hub-updated">All guides last updated December 18, 2026. Facts are checked against official publisher, developer and storefront pages.</p>
+      {{- with .Params.sources }}
+      <section class="sources" aria-labelledby="sources-h">
+        <h2 id="sources-h">Sources</h2>
+        <p class="sources-note">Official pages and store listings checked on {{ $.Lastmod.Format "January 2, 2006" }}.</p>
+        <ul>
+          {{- range . }}
+          <li><a href="{{ .url }}" rel="noopener" target="_blank">{{ .title }}</a></li>
+          {{- end }}
+        </ul>
+      </section>
+      {{- end }}
+
+      <p class="hub-updated">Facts are checked against official publisher, developer and storefront pages. Last updated {{ .Lastmod.Format "January 2, 2006" }}.</p>
     </div>
 
     {{- /* Desktop-only sticky rail ad in the right-hand whitespace (call-only: the definition is the hub ad above). */ -}}

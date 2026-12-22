@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Fetch Steam store data, header art and live player counts for BrickSub's release-intel games.
 
-The game list (slug, appid, name) lives in ``data/games.json``.
+The game list (slug, appid, name) lives in ``data/games.json``. Console-only
+games listed with ``"appid": null`` have no Steam store page and are skipped.
 
 What this script writes
 -----------------------
@@ -61,6 +62,17 @@ def load_games() -> list[dict]:
     payload = json.loads(GAMES_FILE.read_text(encoding="utf-8"))
     games = payload["games"] if isinstance(payload, dict) else payload
     return games
+
+
+def steam_appid(game: dict) -> int | None:
+    """Return the game's Steam AppID, or None for console-only entries."""
+    raw = game.get("appid")
+    if raw is None or raw == "":
+        return None
+    try:
+        return int(raw)
+    except (TypeError, ValueError):
+        return None
 
 
 def http_get(url: str, timeout: int = 30) -> tuple[int, bytes]:
@@ -135,7 +147,9 @@ def convert_header_to_webp(image_bytes: bytes, dest: Path) -> int:
 
 def update_game_assets(game: dict, fetched_at: str, skip_images: bool = False) -> dict:
     slug = game["slug"]
-    appid = int(game["appid"])
+    appid = steam_appid(game)
+    if appid is None:
+        raise RuntimeError(f"{slug} has no Steam AppID")
 
     data = fetch_appdetails(appid)
     snapshot = trim_appdetails(data, fetched_at)
@@ -166,7 +180,9 @@ def update_game_assets(game: dict, fetched_at: str, skip_images: bool = False) -
 
 def update_players(game: dict, fetched_at: str) -> dict:
     slug = game["slug"]
-    appid = int(game["appid"])
+    appid = steam_appid(game)
+    if appid is None:
+        raise RuntimeError(f"{slug} has no Steam AppID")
     path = PLAYERS_DIR / f"{slug}.json"
     PLAYERS_DIR.mkdir(parents=True, exist_ok=True)
     try:
@@ -232,9 +248,15 @@ def main() -> int:
     parser.add_argument("--appid", type=int, default=None, help="Limit the run to one Steam AppID.")
     args = parser.parse_args()
 
-    games = load_games()
+    all_games = load_games()
+    games = []
+    for g in all_games:
+        if steam_appid(g) is None:
+            print(f"[steam] {g.get('slug')}: skipped (no Steam AppID)")
+            continue
+        games.append(g)
     if args.appid:
-        games = [g for g in games if int(g["appid"]) == args.appid]
+        games = [g for g in games if steam_appid(g) == args.appid]
         if not games:
             print(f"No game with appid {args.appid} in {GAMES_FILE}", file=sys.stderr)
             return 2

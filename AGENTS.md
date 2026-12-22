@@ -1,8 +1,9 @@
 # AGENTS.md — BrickSub（英文游戏攻略站）
 
-本仓库是 <https://bricksub.com> 的全部源码：英文游戏攻略站，覆盖 10 个游戏（Ananta / Armatus /
-Danganronpa 2x2 / Fate/EXTRA Record / Stranger Than Heaven / TankRat / Titan Quest II / Tropico 7 /
-Warhammer 40,000: Dark Heresy / Witchbrook）。Hugo 构建，GitHub Actions 发布到 GitHub Pages。
+本仓库是 <https://bricksub.com> 的全部源码：英文游戏攻略站，覆盖 13 个游戏（Ananta / Armatus /
+Danganronpa 2x2 / Fate/EXTRA Record / Forza Horizon 6（PS5，无 Steam appid）/ Metroid Ravenous
+（Switch 2，无 Steam appid）/ Stranger Than Heaven / TankRat / Titan Quest II / Tropico 7 / Until Dawn 2
+（PS5，无 Steam appid）/ Warhammer 40,000: Dark Heresy / Witchbrook）。Hugo 构建，GitHub Actions 发布到 GitHub Pages。
 2026-12-18 从 PaperMod 指南站重构而来，已在 `main` 上线。
 
 ## 目录
@@ -21,7 +22,7 @@ content/fate-extra-record/     hub + 3 篇
 content/warhammer-40000-dark-heresy/  hub + 3 篇
 content/tankrat/               hub + 2 篇
 content/about.md               /about/  ·  privacy.md /privacy/  ·  contact.md /contact/
-data/games.json                10 个游戏的 AppID / 发售时间 / 价格 / 平台等基础资料
+data/games.json                13 个游戏的 AppID（主机独占为 null）/ 发售时间 / 价格 / 平台等基础资料
 data/players/<slug>.json       每小时 Steam 在线人数快照（steam-players.yml 写入）
 data/steam_prices.json         每日 Steam 各区价格快照（steam-prices.yml 写入）
 data/steam/<slug>.json         各游戏 Steam 商店元数据

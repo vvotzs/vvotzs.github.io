@@ -18,7 +18,7 @@
   <meta property="og:description" content="{{ if .Description }}{{ .Description }}{{ else }}{{ site.Params.description }}{{ end }}">
   <meta property="og:url" content="{{ .Permalink }}">
   {{- $gameSec := site.GetPage (printf "/%s" .Section) -}}
-  {{- $isGame := and $gameSec $gameSec.Params.appid -}}
+  {{- $isGame := and $gameSec (or $gameSec.Params.appid $gameSec.Params.header_image) -}}
   {{- $shareImage := "" -}}
   {{- $shareAlt := "" -}}
   {{- if $isGame -}}

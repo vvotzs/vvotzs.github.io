@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-18",
+  "updated": "2026-12-22",
   "games": [
     {
       "slug": "armatus",
@@ -161,6 +161,30 @@
       "genre": "Action RPG (ARPG)"
     },
     {
+      "slug": "forza-horizon-6",
+      "appid": null,
+      "name": "Forza Horizon 6",
+      "nav": "Forza Horizon 6",
+      "order": 11,
+      "release_date": "2027-01-26",
+      "release_utc": "2027-01-26T16:00:00Z",
+      "release_display": "January 26, 2027 · 16:00 UTC (PS5; Premium Early Access Jan 21)",
+      "platforms": "PS5 · also out now on Xbox Series X|S and PC",
+      "publisher": "Xbox Game Studios / Playground Games",
+      "header_image": "/images/games/forza-horizon-6-header.webp",
+      "header_alt": "Forza Horizon 6 key art showing a red sports car and an SUV on a snowy Japanese road below Mount Fuji",
+      "header_credit": "Image: forza.net / Playground Games",
+      "week_start": "2027-01-25",
+      "is_free": false,
+      "price": "$69.99",
+      "platform_tags": [
+        "PS5"
+      ],
+      "out_now": false,
+      "month": "2027-01",
+      "genre": "Open-world racing"
+    },
+    {
       "slug": "witchbrook",
       "appid": 1846700,
       "name": "Witchbrook",
@@ -267,6 +291,54 @@
       "out_now": false,
       "month": "2027-01",
       "genre": "Dungeon exploration RPG"
+    },
+    {
+      "slug": "metroid-ravenous",
+      "appid": null,
+      "name": "Metroid Ravenous",
+      "nav": "Metroid Ravenous",
+      "order": 12,
+      "release_date": "2027-01-28",
+      "release_utc": "2027-01-28T00:00:00Z",
+      "release_display": "January 28, 2027 (launch hour not announced)",
+      "platforms": "Nintendo Switch 2 (exclusive)",
+      "publisher": "Nintendo",
+      "header_image": "/images/games/metroid-ravenous-header.webp",
+      "header_alt": "Metroid Ravenous key art showing Samus Aran in her suit surrounded by glowing purple energy on a rocky alien moon",
+      "header_credit": "Image: Nintendo / Nintendo Switch 2 store",
+      "week_start": "2027-01-25",
+      "is_free": false,
+      "price": "$59.99",
+      "platform_tags": [
+        "Switch 2"
+      ],
+      "out_now": false,
+      "month": "2027-01",
+      "genre": "2D action-adventure"
+    },
+    {
+      "slug": "until-dawn-2",
+      "appid": null,
+      "name": "Until Dawn 2",
+      "nav": "Until Dawn 2",
+      "order": 13,
+      "release_date": "2027-01-28",
+      "release_utc": "2027-01-28T05:00:00Z",
+      "release_display": "January 28, 2027 · 05:00 UTC (PS Store listing)",
+      "platforms": "PS5 · PS5 Pro Enhanced",
+      "publisher": "Sony Interactive Entertainment / Firesprite",
+      "header_image": "/images/games/until-dawn-2-header.webp",
+      "header_alt": "Until Dawn 2 key art showing a skull-shaped cloud of smoke with a glowing orange base above dark woods",
+      "header_credit": "Image: Firesprite / Sony Interactive Entertainment",
+      "week_start": "2027-01-25",
+      "is_free": false,
+      "price": "$49.99",
+      "platform_tags": [
+        "PS5"
+      ],
+      "out_now": false,
+      "month": "2027-01",
+      "genre": "Interactive survival horror"
     }
   ]
 }
