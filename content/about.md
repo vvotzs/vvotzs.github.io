@@ -3,10 +3,10 @@ title: "About BrickSub"
 seo_title: "About BrickSub"
 description: "Who writes BrickSub's game guides, how every fact is checked against official publisher and storefront pages, and how to send a correction."
 date: 2026-12-18
-lastmod: 2026-12-18
+lastmod: 2026-12-22
 ---
 
-BrickSub publishes short, plain-English game release intel and guides: release dates and times, PC system requirements, editions and prices, preload, Game Pass and PS Plus status, crossplay and cross-save, live Steam player counts, official patch notes, demo downloads and FAQs. The site's January 2027 release calendar covers **Armatus**, **Danganronpa 2x2**, **Stranger Than Heaven**, **Ananta**, **TankRat**, **Titan Quest II**, **Witchbrook**, **Warhammer 40,000: Dark Heresy**, **Tropico 7** and **Fate/EXTRA Record**, with a weekly release calendar and per-game guides for release dates, PC requirements, editions, preload, Game Pass, crossplay, live player counts and patch notes.
+BrickSub publishes short, plain-English game release intel and guides: release dates and times, PC system requirements, editions and prices, preload, Game Pass and PS Plus status, crossplay and cross-save, live Steam player counts, official patch notes, demo downloads and FAQs. The site's January–March 2027 release calendar covers 22 games — **Armatus**, **Danganronpa 2x2**, **Stranger Than Heaven**, **Ananta**, **TankRat**, **Titan Quest II**, **Forza Horizon 6**, **Witchbrook**, **Warhammer 40,000: Dark Heresy**, **Metroid Ravenous**, **Tropico 7**, **Until Dawn 2**, **Fate/EXTRA Record**, **Metro 2039**, **Tomb Raider: Legacy of Atlantis**, **Persona 4 Revival**, **Fable**, **State of Decay 3**, **Kirby and the World Beyond**, **Wo Long 2: Wings of Ember**, **The Duskbloods** and **007 First Light** — with a weekly release calendar and per-game guides for release dates, PC requirements, editions, preload, Game Pass, crossplay, live player counts and patch notes.
 
 Every guide answers one search question in its title and first paragraph, and every fact is traced to an official source: the publisher's own news and store pages, the developer's storefront listing, or the official PlayStation, Xbox, Steam or Nintendo listing. When something has not been announced yet, the guide says **Not yet announced** instead of guessing.
 

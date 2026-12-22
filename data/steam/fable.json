@@ -1,0 +1,52 @@
+{
+  "fetched_at": "2026-12-22T09:09:35Z",
+  "appid": 2769570,
+  "name": "Fable",
+  "type": "game",
+  "is_free": false,
+  "release_date": {
+    "coming_soon": true,
+    "date": "Feb 23, 2027"
+  },
+  "coming_soon": null,
+  "price_overview": {
+    "currency": "USD",
+    "initial": 6999,
+    "final": 6999,
+    "discount_percent": 0,
+    "initial_formatted": "",
+    "final_formatted": "$69.99"
+  },
+  "publishers": [
+    "Xbox Game Studios"
+  ],
+  "developers": [
+    "Playground Games"
+  ],
+  "genres": [
+    "Action",
+    "Adventure",
+    "RPG"
+  ],
+  "categories": [
+    "Single-player",
+    "Full controller support",
+    "Gamepad Recommended",
+    "DualSense Controller Support",
+    "DualSense Controller Support",
+    "Family Sharing"
+  ],
+  "platforms": {
+    "windows": true,
+    "mac": false,
+    "linux": false
+  },
+  "website": null,
+  "header_image_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2769570/d2ffd7e15a91f3e5485601d3d876988ba3a859d7/header.jpg?t=1796847027",
+  "header_image": "/images/games/fable-header.webp",
+  "pc_requirements": {
+    "minimum": "<strong>Minimum:</strong><br><ul class=\"bb_ul\"><li>Requires a 64-bit processor and operating system<br></li><li><strong>OS:</strong> Windows 10 22H2<br></li><li><strong>Processor:</strong> AMD Ryzen 5 2600 / Intel i7‐6850K <br></li><li><strong>Memory:</strong> 12 GB RAM<br></li><li><strong>Graphics:</strong> AMD Radeon RX 6600 / Nvidia RTX 5050 / NVIDIA GeForce RTX 2060 / Intel A580<br></li><li><strong>DirectX:</strong> Version 12<br></li><li><strong>Storage:</strong> 135 GB available space<br></li><li><strong>Additional Notes:</strong> SSD required</li></ul>",
+    "recommended": "<strong>Recommended:</strong><br><ul class=\"bb_ul\"><li>Requires a 64-bit processor and operating system<br></li><li><strong>OS:</strong> Windows 10 22H2<br></li><li><strong>Processor:</strong> AMD Ryzen 5 5600 / Intel i5‐11600KF<br></li><li><strong>Memory:</strong> 16 GB RAM<br></li><li><strong>Graphics:</strong> AMD Radeon RX 6700 XT/ NVIDIA GeForce RTX 3060TI<br></li><li><strong>DirectX:</strong> Version 12<br></li><li><strong>Storage:</strong> 135 GB available space<br></li><li><strong>Additional Notes:</strong> SSD required</li></ul>"
+  },
+  "short_description": "Become the Hero you want to be in an immersive open-world action-RPG where each choice shapes your journey, reputation is everything, and fairytale endings are never guaranteed."
+}

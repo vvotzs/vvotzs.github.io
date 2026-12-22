@@ -1,0 +1,47 @@
+{
+  "fetched_at": "2026-12-22T09:09:35Z",
+  "appid": 1340720,
+  "name": "State of Decay 3",
+  "type": "game",
+  "is_free": false,
+  "release_date": {
+    "coming_soon": true,
+    "date": "Mar 2, 2027"
+  },
+  "coming_soon": null,
+  "price_overview": null,
+  "publishers": [
+    "Secret Mode"
+  ],
+  "developers": [
+    "Undead Labs"
+  ],
+  "genres": [
+    "Action",
+    "Adventure"
+  ],
+  "categories": [
+    "Single-player",
+    "Multi-player",
+    "Co-op",
+    "Online Co-op",
+    "Cross-Platform Multiplayer",
+    "Steam Achievements",
+    "Full controller support",
+    "Captions available",
+    "Family Sharing"
+  ],
+  "platforms": {
+    "windows": true,
+    "mac": false,
+    "linux": false
+  },
+  "website": "https://www.stateofdecay.com/state-of-decay-3/",
+  "header_image_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1340720/45dc128cbf1d0498c8ca15663d60aafbf33690e6/header.jpg?t=1796995213",
+  "header_image": "/images/games/state-of-decay-3-header.webp",
+  "pc_requirements": {
+    "minimum": "<strong>Minimum:</strong><br><ul class=\"bb_ul\"><li><strong>OS:</strong> Windows 10</li></ul>",
+    "recommended": "<strong>Recommended:</strong><br><ul class=\"bb_ul\"><li><strong>OS:</strong> Windows 10</li></ul>"
+  },
+  "short_description": "Play as a community of survivors, build up your settlements with friends, and destroy zombies in State of Decay 3, the latest in the franchise from developer Undead Labs."
+}

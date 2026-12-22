@@ -1,0 +1,12 @@
+{
+  "slug": "tomb-raider-legacy-of-atlantis",
+  "appid": 3558670,
+  "name": "Tomb Raider: Legacy of Atlantis",
+  "history": [],
+  "updated_at": "2026-12-22T09:09:34Z",
+  "http_status": 404,
+  "result": 42,
+  "count": null,
+  "status": "unavailable",
+  "note": "Steam GetNumberOfCurrentPlayers returned HTTP 404 with result 42: the game has not released yet, so Steam has no player stats to report."
+}

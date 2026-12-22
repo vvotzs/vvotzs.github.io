@@ -1,0 +1,52 @@
+{
+  "fetched_at": "2026-12-22T09:09:34Z",
+  "appid": 2590240,
+  "name": "METRO 2039",
+  "type": "game",
+  "is_free": false,
+  "release_date": {
+    "coming_soon": true,
+    "date": "Feb 4, 2027"
+  },
+  "coming_soon": null,
+  "price_overview": {
+    "currency": "USD",
+    "initial": 6999,
+    "final": 6999,
+    "discount_percent": 0,
+    "initial_formatted": "",
+    "final_formatted": "$69.99"
+  },
+  "publishers": [
+    "Deep Silver"
+  ],
+  "developers": [
+    "4A Games"
+  ],
+  "genres": [
+    "Action",
+    "Adventure"
+  ],
+  "categories": [
+    "Single-player",
+    "Steam Achievements",
+    "Full controller support",
+    "DualShock Controller Support",
+    "DualSense Controller Support",
+    "Steam Cloud",
+    "Family Sharing"
+  ],
+  "platforms": {
+    "windows": true,
+    "mac": false,
+    "linux": false
+  },
+  "website": "https://www.deepsilver.com/games/metro2039#",
+  "header_image_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2590240/6998fb70f896b0f155061de0b472a8262bd06ef9/header.jpg?t=1796980775",
+  "header_image": "/images/games/metro-2039-header.webp",
+  "pc_requirements": {
+    "minimum": "<strong>Minimum:</strong><br><ul class=\"bb_ul\"><li>Requires a 64-bit processor and operating system</li></ul>",
+    "recommended": "<strong>Recommended:</strong><br><ul class=\"bb_ul\"><li>Requires a 64-bit processor and operating system</li></ul>"
+  },
+  "short_description": "METRO 2039 is the next landmark FPS from acclaimed storytellers, 4A Games. Journey into the dark heart of post-apocalyptic Moscow in a harrowing conflict for the very soul of the Metro."
+}

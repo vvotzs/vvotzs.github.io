@@ -1,0 +1,53 @@
+{
+  "fetched_at": "2026-12-22T09:09:34Z",
+  "appid": 3558670,
+  "name": "Tomb Raider: Legacy of Atlantis",
+  "type": "game",
+  "is_free": false,
+  "release_date": {
+    "coming_soon": true,
+    "date": "Feb 12, 2027"
+  },
+  "coming_soon": null,
+  "price_overview": {
+    "currency": "USD",
+    "initial": 5999,
+    "final": 5999,
+    "discount_percent": 0,
+    "initial_formatted": "",
+    "final_formatted": "$59.99"
+  },
+  "publishers": [
+    "Amazon Game Studios"
+  ],
+  "developers": [
+    "Crystal Dynamics",
+    "Flying Wild Hog"
+  ],
+  "genres": [
+    "Action",
+    "Adventure"
+  ],
+  "categories": [
+    "Single-player",
+    "Steam Achievements",
+    "Full controller support",
+    "Gamepad Recommended",
+    "DualSense Controller Support",
+    "DualSense Controller Support",
+    "Family Sharing"
+  ],
+  "platforms": {
+    "windows": true,
+    "mac": false,
+    "linux": false
+  },
+  "website": "https://www.playtombraider.com",
+  "header_image_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3558670/d0d4229807e9bd939c2374cb94a1264aa1386398/header.jpg?t=1797006732",
+  "header_image": "/images/games/tomb-raider-legacy-of-atlantis-header.webp",
+  "pc_requirements": {
+    "minimum": "<strong>Minimum:</strong><br><ul class=\"bb_ul\"><li>Requires a 64-bit processor and operating system<br></li><li><strong>OS:</strong> Windows 11<br></li><li><strong>Processor:</strong> i5-10400 || Ryzen 5 3600<br></li><li><strong>Memory:</strong> 16 GB RAM<br></li><li><strong>Graphics:</strong> RTX 2070 8GB || RX 5700 8GB<br></li><li><strong>DirectX:</strong> Version 12<br></li><li><strong>Storage:</strong> 80 GB available space<br></li><li><strong>Additional Notes:</strong> 1080p / 30 FPS / Low preset / Balanced upscaling; SSD required</li></ul>",
+    "recommended": "<strong>Recommended:</strong><br><ul class=\"bb_ul\"><li>Requires a 64-bit processor and operating system<br></li><li><strong>OS:</strong> Windows 11<br></li><li><strong>Processor:</strong> i5-12400 || Ryzen 5 7600X<br></li><li><strong>Memory:</strong> 16 GB RAM<br></li><li><strong>Graphics:</strong> RTX 3080 10GB || RX 6800XT 16GB<br></li><li><strong>DirectX:</strong> Version 12<br></li><li><strong>Storage:</strong> 80 GB available space<br></li><li><strong>Additional Notes:</strong> 1080p / 60 FPS / High preset / Quality upscaling; SSD required</li></ul>"
+  },
+  "short_description": "Experience a stunning reimagining of Lara Croft’s debut adventure to discover the lost secrets of Atlantis with jaw-dropping visuals, modern gameplay, and new surprises that honor the spirit of the original."
+}

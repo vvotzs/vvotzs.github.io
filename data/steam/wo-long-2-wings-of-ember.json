@@ -1,0 +1,67 @@
+{
+  "fetched_at": "2026-12-22T09:09:36Z",
+  "appid": 4507990,
+  "name": "Wo Long 2: Wings of Ember",
+  "type": "game",
+  "is_free": false,
+  "release_date": {
+    "coming_soon": true,
+    "date": "Mar 4, 2027"
+  },
+  "coming_soon": null,
+  "price_overview": {
+    "currency": "USD",
+    "initial": 6999,
+    "final": 6999,
+    "discount_percent": 0,
+    "initial_formatted": "",
+    "final_formatted": "$69.99"
+  },
+  "publishers": [
+    "KOEI TECMO GAMES CO., LTD."
+  ],
+  "developers": [
+    "KOEI TECMO GAMES CO., LTD."
+  ],
+  "genres": [
+    "Action",
+    "Adventure",
+    "RPG"
+  ],
+  "categories": [
+    "Single-player",
+    "Multi-player",
+    "Co-op",
+    "Online Co-op",
+    "Steam Achievements",
+    "Adjustable Text Size",
+    "Camera Comfort",
+    "Color Alternatives",
+    "Custom Volume Controls",
+    "Keyboard Only Option",
+    "Playable without Timed Input",
+    "DualShock Controller Support",
+    "DualSense Controller Support",
+    "Stereo Sound",
+    "Subtitle Options",
+    "Surround Sound",
+    "Partial Controller Support",
+    "Stats",
+    "Steam Leaderboards",
+    "HDR available",
+    "Family Sharing"
+  ],
+  "platforms": {
+    "windows": true,
+    "mac": false,
+    "linux": false
+  },
+  "website": "https://teamninja-studio.com/wolong2/",
+  "header_image_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4507990/7e7746ce07e19dc3a0e7f9b08546b9ffb9cbefd0/header.jpg?t=1797469554",
+  "header_image": "/images/games/wo-long-2-wings-of-ember-header.webp",
+  "pc_requirements": {
+    "minimum": "<strong>Minimum:</strong><br><ul class=\"bb_ul\"><li>Requires a 64-bit processor and operating system<br></li><li><strong>OS:</strong> TBD</li></ul>",
+    "recommended": "<strong>Recommended:</strong><br><ul class=\"bb_ul\"><li>Requires a 64-bit processor and operating system<br></li><li><strong>OS:</strong> TBD</li></ul>"
+  },
+  "short_description": "Born from war's flames, a Phoenix ascends. A dark fantasy Three Kingdoms action RPG from Team NINJA. Wield acrobatic Chinese martial arts and conquer the vast battlefields of the Three Kingdoms, where mighty generals and demons stand in your way."
+}
