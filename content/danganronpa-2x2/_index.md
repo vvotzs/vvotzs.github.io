@@ -32,6 +32,8 @@ faq:
     a: "Not yet — the game launches January 14, 2027, so there are no post-launch patch notes."
   - q: "How many people are playing Danganronpa 2x2 on Steam?"
     a: "No live player count yet — the game has not launched, and Steam does not publish live player counts for unreleased games."
+  - q: "What is in the $79.99 Danganronpa 2x2 Digital Deluxe Edition?"
+    a: "The same base game as the $59.99 Standard Edition, plus the Digital Deluxe App: Photo Studio, Artwork Gallery, Sound Gallery, Character Gallery and the Special Trial Version. See the editions guide."
 ---
 
 ## What is Danganronpa 2x2?

@@ -28,6 +28,10 @@ sources:
     url: "https://store.playstation.com/en-us/product/JP0177-PPSA41114_00-DEMO000000000000"
   - title: "SEGA / Ryu Ga Gotoku Studio — STRANGER THAN HEAVEN: Sign up for a SEGA Account to Receive the Steel-Core Crowbar! (December 21, 2026)"
     url: "https://ryu-ga-gotoku.com/asia_en/info/detail/004882.html"
+  - title: "SEGA — STRANGER THAN HEAVEN official site (Asia English; product information: voice language cannot be changed)"
+    url: "https://stranger-than-heaven.com/asia_en/"
+  - title: "UnGeek — Interview: Stranger Than Heaven devs explain why the game only has one dub (September 22, 2026)"
+    url: "https://www.ungeek.ph/2026/09/interview-stranger-than-heaven-devs-explain-why-the-game-only-has-one-dub-and-the-importance-of-music/"
 ---
 These are the questions readers ask most about Stranger Than Heaven, answered from SEGA's own announcements and official store listings. Anything SEGA has not confirmed is marked **Not yet announced**.
 
@@ -118,6 +122,10 @@ Yes. The PlayStation Store lists the PS5 version (and the Prologue Demo) as PS5 
 ## What languages does it support?
 
 The Steam page lists 13 languages: English, French, Italian, German, Spanish (Spain), Japanese, Korean, Polish, Portuguese (Brazil), Russian, Simplified Chinese, Spanish (Latin America) and Traditional Chinese, with English and Japanese full audio. The PS5 demo page lists Japanese voice and the same 13 screen languages.
+
+## Can you choose English-only or Japanese-only voice acting?
+
+**No.** SEGA says the voice language cannot be changed, and the game uses a single voice track that mixes English and Japanese. Characters speak whichever language fits the scene and the person they are talking to — protagonist Makoto Daito is half-American and half-Japanese and bilingual — so there is no separate all-English or all-Japanese dub. Producer Hiroyuki Sakamoto said dubbing the role in one language would not fit the story's language barrier. Subtitles and interface are available in 13 languages, including English and Japanese.
 
 ## Which languages are not listed?
 

@@ -1,7 +1,7 @@
 ---
 title: "Fate/EXTRA Record Guides: Release Date, PC Specs & Editions"
 seo_title: "Fate/EXTRA Record Guides: Release Date, Specs & Editions"
-description: "Fate/EXTRA Record launches January 28, 2027 on PC, PS5, PS4, Switch and Switch 2. Release time, PC specs, editions, prices, platforms and FAQ."
+description: "Fate/EXTRA Record launches January 28, 2027 on PC, PS5, PS4, Switch and Switch 2. Demo save transfer, demo length and Servants, release time, PC specs, editions and FAQ."
 header_image: "/images/games/fate-extra-record-header.webp"
 header_alt: "Steam store header image for Fate/EXTRA Record, showing Saber and the protagonist"
 header_credit: "Image: Steam store / Aniplex"
@@ -17,6 +17,7 @@ status: "Pre-release \u00b7 Demo out now (Dec 18)"
 platforms: "PC (Steam) \u00b7 PS5 \u00b7 PS4 \u00b7 Switch \u00b7 Switch 2"
 publisher: "Aniplex / TYPE-MOON / Meteorise"
 genre: "Dungeon exploration RPG"
+lastmod: 2026-12-22
 screenshot: "/images/games/fate-extra-record-screen.webp"
 screenshot_alt: "Official Steam screenshot for Fate/EXTRA Record"
 screenshot_credit: "Image: Steam store / Aniplex"
@@ -31,6 +32,14 @@ faq:
     a: "Not yet — the game launches January 28, 2027, so there are no post-launch patch notes."
   - q: "How many people are playing Fate/EXTRA Record on Steam?"
     a: "No live player count yet — the game has not launched, and Steam does not publish live player counts for unreleased games."
+  - q: "Does the Fate/EXTRA Record demo save data carry over to the full game?"
+    a: "Yes — on the same hardware and the same user account. TYPE-MOON's FAQ says a Switch demo save cannot be carried into a Switch 2 copy of the full game, and a PS4 demo save cannot be carried into a PS5 copy. Within the full game, save data can move from Switch to Switch 2 or PS4 to PS5, but not the reverse."
+  - q: "How long is the Fate/EXTRA Record demo, and which Servants can you play?"
+    a: "The free demo runs from the opening to the end of the first round of the Holy Grail War, and you can choose Saber, Archer or Caster (Caster is marked HARD). There is no official playtime; press hands-on reports put one main playthrough at roughly 6–8 hours (4Gamer 7–8 hours, AUTOMATON about 8, RPG Site about 6), and Famitsu's reviewer spent around 15 hours on the Saber route. Another Servant adds a few more hours."
+  - q: "Can you freely customize your deck in the full game?"
+    a: "Deck-building is a core system: you collect new Command cards by beating powerful enemies, enhance cards, and hands-on coverage says you can edit your deck in the demo. Aniplex has said each Servant has its own card pool and you build within it, and that the developers limited freedom to keep the game balanced. Deck size limits, card removal and the full card pool at launch have not been announced."
+  - q: "Are there healing cards in the Fate/EXTRA Record demo?"
+    a: "Review coverage says healing in the demo comes from items such as Ether Drinks and from Code Cast rather than healing Command Cards; TYPE-MOON has not said whether healing Command Cards appear later. The official trial page notes the demo differs from the full game in some respects."
 ---
 
 ## What is Fate/EXTRA Record?

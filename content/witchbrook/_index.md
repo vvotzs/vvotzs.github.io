@@ -17,6 +17,7 @@ status: "Pre-release \u00b7 Gone gold"
 platforms: "PC (Steam, Microsoft Store) \u00b7 PS5 \u00b7 Xbox One \u00b7 Xbox Series X|S \u00b7 Switch \u00b7 Switch 2"
 publisher: "Chucklefish / Robotality"
 genre: "Witch life-sim and social RPG"
+lastmod: 2026-12-22
 screenshot: "/images/games/witchbrook-screen.webp"
 screenshot_alt: "Official Steam screenshot for Witchbrook"
 screenshot_credit: "Image: Steam store / Chucklefish"
@@ -27,6 +28,10 @@ faq:
     a: "Not yet — the game launches January 28, 2027, so there are no post-launch patch notes."
   - q: "How many people are playing Witchbrook on Steam?"
     a: "No live player count yet — the game has not launched, and Steam does not publish live player counts for unreleased games."
+  - q: "Is Witchbrook crossplay?"
+    a: "Only inside two families: Switch and Switch 2 play together, and Xbox (Xbox One / Xbox Series X|S) and Xbox on PC play together. Steam and PS5 are same-platform only; see the crossplay guide."
+  - q: "Can you start Witchbrook co-op immediately?"
+    a: "Not from the very start — multiplayer unlocks after you enrol at Witchbrook College and start a witch business, usually within a couple of in-game days; see the crossplay guide."
 ---
 
 ## What is Witchbrook?

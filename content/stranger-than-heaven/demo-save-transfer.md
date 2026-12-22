@@ -3,7 +3,7 @@ title: "Stranger Than Heaven Prologue Demo: Does Save Data Carry Over to the Ful
 seo_title: "Stranger Than Heaven Demo Save Data: Does It Carry Over?"
 description: "Yes — SEGA confirms that Stranger Than Heaven Prologue Demo save data carries over to the full game, and transferring it unlocks the Bamboo Bokuto weapon. What is confirmed and what is not."
 date: 2026-12-18
-lastmod: 2026-12-18
+lastmod: 2026-12-22
 version: "Prologue Demo · Released December 17, 2026"
 weight: 2
 group: "Prologue Demo"
@@ -24,6 +24,8 @@ sources:
     url: "https://ryu-ga-gotoku.com/info/detail/004866.html"
   - title: "SEGA — STRANGER THAN HEAVEN - Play the Prologue Demo (YouTube)"
     url: "https://www.youtube.com/watch?v=9ER340WZoxY"
+  - title: "SEGA / Ryu Ga Gotoku Studio — STRANGER THAN HEAVEN: Sign up for a SEGA Account to Receive the Steel-Core Crowbar! (December 21, 2026)"
+    url: "https://ryu-ga-gotoku.com/asia_en/info/detail/004882.html"
 ---
 **Yes — Prologue Demo save data carries over to the full game.** This is stated in SEGA's official announcement and on both the PlayStation Store and Xbox store pages for the demo.
 
@@ -38,7 +40,7 @@ sources:
 
 The **Bamboo Bokuto** is a weapon you can obtain in the full game by transferring your Prologue Demo save data. It is an extra bonus on top of your carried-over progress.
 
-Do not confuse it with the **Dosu: Kagekiri**: that is the separate pre-order bonus weapon for pre-ordering the full game (console pre-orders by 23:59 UTC+8 on January 14, 2027; Steam pre-orders by 12:59 UTC+8 on January 15, 2027). The two bonuses are separate — see the [editions guide](/stranger-than-heaven/editions/).
+Do not confuse it with the other two weapon bonuses. The **Dosu: Kagekiri** is the pre-order bonus weapon for pre-ordering the full game (console pre-orders by 23:59 UTC+8 on January 14, 2027; Steam pre-orders by 12:59 UTC+8 on January 15, 2027). The **Steel-Core Crowbar** is a free DLC weapon: create a SEGA Account, link your platform account, and open the in-game menu any time after reaching the main story mission "Escape the ship" (internet connection required). The three bonuses are separate — see the [weapon bonuses guide](/stranger-than-heaven/bonuses/).
 
 
 {{< ad >}}

@@ -36,6 +36,8 @@ faq:
     a: "Not yet — the game launches January 15, 2027, so there are no post-launch patch notes."
   - q: "How many people are playing Stranger Than Heaven on Steam?"
     a: "No live player count yet — the game has not launched, and Steam does not publish live player counts for unreleased games."
+  - q: "Can you choose English-only or Japanese-only voice acting?"
+    a: "No — SEGA says the voice language cannot be changed; the game uses one mixed English-and-Japanese voice track, with subtitles in 13 languages."
 ---
 
 ## What is Stranger Than Heaven?
