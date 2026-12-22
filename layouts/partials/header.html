@@ -1,13 +1,12 @@
 <header class="site-header">
   <div class="wrap header-inner">
     <a class="brand" href="/" aria-label="BrickSub home">
-      <span class="brand-mark" aria-hidden="true">B</span>
-      <span class="brand-name">BrickSub</span>
+      <img class="brand-logo" src="/assets/img/bricksub-header-logo.webp?v=2" alt="BrickSub" width="237" height="96">
     </a>
     <div class="header-right">
       <nav class="site-nav" aria-label="Main navigation">
-        <a href="/"{{ if .IsHome }} aria-current="page"{{ end }}>Calendar</a>
-        <a href="/games/"{{ if eq .RelPermalink "/games/" }} aria-current="page"{{ end }}>Games</a>
+        <a href="/"{{ if .IsHome }} aria-current="page"{{ end }}><svg class="nav-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="16.5" rx="2.5"></rect><path d="M3 9.5h18M8 2.5v4M16 2.5v4"></path><path d="M7.5 13.5h.01M12 13.5h.01M16.5 13.5h.01M7.5 17h.01M12 17h.01M16.5 17h.01" stroke-width="2.4"></path></svg>Calendar</a>
+        <a href="/games/"{{ if eq .RelPermalink "/games/" }} aria-current="page"{{ end }}><svg class="nav-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 8h11a4 4 0 0 1 3.9 3.2l1.1 5.6a2.3 2.3 0 0 1-4.1 1.9l-1.6-1.9a2 2 0 0 0-1.5-.7h-6.6a2 2 0 0 0-1.5.7l-1.6 1.9a2.3 2.3 0 0 1-4.1-1.9l1.1-5.6A4 4 0 0 1 6.5 8Z"></path><path d="M7.5 11.5h3M9 10v3"></path><circle cx="15.5" cy="11" r="1" fill="currentColor" stroke="none"></circle><circle cx="17.5" cy="13" r="1" fill="currentColor" stroke="none"></circle></svg>Games</a>
       </nav>
       <button type="button" class="search-toggle" id="search-toggle" aria-label="Search BrickSub" aria-expanded="false" aria-controls="search-panel">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><line x1="16.5" y1="16.5" x2="21" y2="21"></line></svg>

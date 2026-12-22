@@ -36,16 +36,16 @@
   {{- end }}
   <meta name="twitter:title" content="{{ if .IsHome }}{{ site.Title }} — Game Release Calendar{{ else }}{{ $seoTitle }}{{ end }}">
   <meta name="twitter:description" content="{{ if .Description }}{{ .Description }}{{ else }}{{ site.Params.description }}{{ end }}">
-  <link rel="icon" href="/favicon.ico">
-  <link rel="icon" href="/favicon-32x32.png" sizes="32x32" type="image/png">
-  <link rel="icon" href="/favicon-16x16.png" sizes="16x16" type="image/png">
-  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="icon" href="/favicon.ico?v=2">
+  <link rel="icon" href="/favicon-32x32.png?v=2" sizes="32x32" type="image/png">
+  <link rel="icon" href="/favicon-16x16.png?v=2" sizes="16x16" type="image/png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
   <link rel="stylesheet" href="/assets/css/site.css">
   {{- partial "extend_head.html" . -}}
   {{- if and .IsPage $isGame }}
   {{- $ldDesc := .Description -}}
   {{- if not $ldDesc }}{{ $ldDesc = .Summary }}{{ end -}}
-  {{- $ld := dict "@context" "https://schema.org" "@type" "Article" "headline" .Title "description" $ldDesc "datePublished" (.Date.Format "2006-01-02") "dateModified" (.Lastmod.Format "2006-01-02") "author" (dict "@type" "Person" "name" "Rob") "publisher" (dict "@type" "Organization" "name" "BrickSub") "mainEntityOfPage" .Permalink -}}
+  {{- $ld := dict "@context" "https://schema.org" "@type" "Article" "headline" .Title "description" $ldDesc "datePublished" (.Date.Format "2006-01-02") "dateModified" (.Lastmod.Format "2006-01-02") "author" (dict "@type" "Person" "name" "Rob") "publisher" (dict "@type" "Organization" "name" "BrickSub" "logo" (dict "@type" "ImageObject" "url" "https://bricksub.com/assets/img/bricksub-logo-512.png")) "mainEntityOfPage" .Permalink -}}
   {{- with $shareImage }}{{ $ld = merge $ld (dict "image" (. | absURL)) }}{{ end -}}
   <script type="application/ld+json">{{ $ld | jsonify | safeJS }}</script>
   {{- end }}
