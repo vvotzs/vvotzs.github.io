@@ -3,7 +3,7 @@ title: "Stranger Than Heaven Editions and Pre-Order Bonuses"
 seo_title: "Stranger Than Heaven Editions and Pre-Order Bonuses"
 description: "Stranger Than Heaven: Standard $69.99, Deluxe $89.99, plus a limited physical Collector's Edition. Every pre-order includes the Dosu: Kagekiri weapon."
 date: 2026-12-18
-lastmod: 2026-12-21
+lastmod: 2026-12-22
 version: "Pre-release · Pre-orders open"
 weight: 3
 group: "Launch guides"
@@ -12,7 +12,7 @@ related:
   - release-date
   - platforms-crossplay
   - faq
-answer: "There are two digital editions — Standard ($69.99) and Deluxe ($89.99) — plus a limited physical Collector's Edition with a vinyl record, SteelBook and collector's box. Every pre-order comes with the Dosu: Kagekiri in-game weapon. Console pre-orders must be placed by 23:59 UTC+8 on January 14, 2027; Steam pre-orders close at 12:59 UTC+8 on January 15, 2027."
+answer: "There are two digital editions — Standard ($69.99) and Deluxe ($89.99) — plus a limited physical Collector's Edition with a vinyl record, SteelBook and collector's box. Every pre-order comes with the Dosu: Kagekiri in-game weapon. Console pre-orders must be placed by 23:59 UTC+8 on January 14, 2027; Steam pre-orders close at 12:59 UTC+8 on January 15, 2027. A free SEGA Account also unlocks a separate Steel-Core Crowbar weapon — see the weapon bonuses guide."
 sources:
   - title: "SEGA — STRANGER THAN HEAVEN store page (Asia English)"
     url: "https://stranger-than-heaven.com/asia_en/store/"
@@ -24,6 +24,8 @@ sources:
     url: "https://store.playstation.com/en-us/product/JP0177-PPSA34972_00-DELUXEEDITION000"
   - title: "SEGA — STRANGER THAN HEAVEN Free Prologue Demo Now Available (December 17, 2026)"
     url: "https://sega.prezly.com/stranger-than-heaven-free-prologue-demo-now-available"
+  - title: "SEGA / Ryu Ga Gotoku Studio — STRANGER THAN HEAVEN: Sign up for a SEGA Account to Receive the Steel-Core Crowbar! (December 21, 2026)"
+    url: "https://ryu-ga-gotoku.com/asia_en/info/detail/004882.html"
 ---
 Stranger Than Heaven is sold in two digital editions and one limited physical Collector's Edition. Every edition launches on January 15, 2027 and includes the same base game; none of them includes early access.
 
@@ -84,7 +86,7 @@ Every pre-order includes the in-game weapon **Dosu: Kagekiri**.
 - **How it works:** the bonus item unlocks as you advance through the game. You need the base game and the latest update installed to use it.
 - **Fine print:** SEGA says bonus contents, specifications and release timing can change without notice, and physical retailers may have their own bonus terms — check the store page before ordering.
 
-The pre-order bonus is separate from the **Bamboo Bokuto** weapon: you get that one by transferring a save from the free Prologue Demo to the full game. See the [Prologue Demo save transfer guide](/stranger-than-heaven/demo-save-transfer/).
+The pre-order bonus is separate from the **Bamboo Bokuto** weapon (Prologue Demo save transfer) and the **Steel-Core Crowbar** (free SEGA Account bonus): SEGA lists all three as independent weapon rewards. The [weapon bonuses guide](/stranger-than-heaven/bonuses/) compares them side by side and explains how to claim each one.
 
 ## What has not been announced
 

@@ -3,7 +3,7 @@ title: "Armatus Release Date and Launch Time: Thursday, January 7, 2027"
 seo_title: "Armatus Release Date and Time: January 7, 2027"
 description: "Armatus releases January 7, 2027. The US PS Store lists a 17:00 UTC unlock; no separate launch time or preload is announced for Steam, Xbox or Switch 2."
 date: "2026-12-18"
-lastmod: "2026-12-21"
+lastmod: "2026-12-22"
 version: "Pre-release · Wishlist open"
 weight: 1
 group: "Launch guides"
@@ -22,6 +22,8 @@ sources:
     url: "https://store.steampowered.com/news/app/3660710/view/693144122046809554"
   - title: "PlayStation Store — Armatus (1/7/2027 05:00 PM UTC)"
     url: "https://store.playstation.com/en-us/concept/10017555/"
+  - title: "Steam — Armatus: Launch Trailer Out Now + PC Feature List (December 16, 2026)"
+    url: "https://store.steampowered.com/news/app/3660710/view/685272972590581700"
 ---
 
 Armatus launches on **Thursday, January 7, 2027**. Fictions announced January 7, 2027 across all platforms; the US PlayStation Store lists a PS5 unlock at 17:00 UTC. No separate global unlock hour has been announced for Steam, Xbox or Switch 2.
@@ -47,5 +49,7 @@ Preload dates have not been announced for any platform — see the [Armatus FAQ]
 ## What launches on January 7, 2027
 
 - PC (Steam, Epic, Microsoft Store) / PS5 / Xbox Series X|S / Switch 2
+
+The Launch Trailer and PC feature list went out on 16 December 2026, covering DLSS 4.5 with Frame Generation, FSR 4, ultrawide support, a motion blur toggle and Steam Deck Playable; see the [Armatus hub](/armatus/#pc-features-at-launch) for the full list.
 
 Check the [PC system requirements](/armatus/system-requirements/), [editions and prices](/armatus/editions/) and [Game Pass answers](/armatus/game-pass/) for the rest of the launch details.

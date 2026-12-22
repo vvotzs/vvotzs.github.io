@@ -3,7 +3,7 @@ title: "Stranger Than Heaven FAQ: Everything Confirmed So Far"
 seo_title: "Stranger Than Heaven FAQ: Everything Confirmed"
 description: "Quick answers on Stranger Than Heaven: release date, platforms, Game Pass, price, editions, PC specs, Prologue Demo, save transfer, multiplayer and cross-save — official sources only."
 date: 2026-12-18
-lastmod: 2026-12-18
+lastmod: 2026-12-22
 version: "Pre-release · Prologue Demo out now"
 weight: 9
 group: "Launch guides"
@@ -26,6 +26,8 @@ sources:
     url: "https://store.steampowered.com/app/4260840/STRANGER_THAN_HEAVEN/"
   - title: "PlayStation Store — STRANGER THAN HEAVEN Prologue Demo"
     url: "https://store.playstation.com/en-us/product/JP0177-PPSA41114_00-DEMO000000000000"
+  - title: "SEGA / Ryu Ga Gotoku Studio — STRANGER THAN HEAVEN: Sign up for a SEGA Account to Receive the Steel-Core Crowbar! (December 21, 2026)"
+    url: "https://ryu-ga-gotoku.com/asia_en/info/detail/004882.html"
 ---
 These are the questions readers ask most about Stranger Than Heaven, answered from SEGA's own announcements and official store listings. Anything SEGA has not confirmed is marked **Not yet announced**.
 
@@ -62,6 +64,16 @@ Standard owners can buy the Deluxe Upgrade separately. Full contents are in the 
 ## What is the pre-order bonus?
 
 The in-game weapon **Dosu: Kagekiri**. Console pre-orders must be placed by 23:59 UTC+8 on January 14, 2027; Steam pre-orders close at 12:59 UTC+8 on January 15, 2027. The bonus unlocks as you progress through the game.
+
+## What are all the Stranger Than Heaven weapon bonuses?
+
+SEGA lists three separate weapon bonuses:
+
+- **Steel-Core Crowbar** — free: create a SEGA Account and link your platform account, then open the in-game menu any time after reaching the main story mission **"Escape the ship"** (internet connection required; linking after launch delivers it automatically).
+- **Bamboo Bokuto** — transfer save data from the free Prologue Demo to the full game.
+- **Dosu: Kagekiri** — pre-order bonus for any physical or digital copy.
+
+Each is a separate weapon bonus. The [weapon bonuses guide](/stranger-than-heaven/bonuses/) has the comparison table and claim steps.
 
 ## Is there a demo?
 
@@ -109,4 +121,4 @@ The Steam page lists 13 languages: English, French, Italian, German, Spanish (Sp
 
 ## Which languages are not listed?
 
-Nothing else has been announced. If a feature is not on this page, SEGA has not confirmed it as of December 18, 2026.
+Nothing else has been announced. If a feature is not on this page, SEGA has not confirmed it as of December 22, 2026.

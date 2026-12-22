@@ -17,6 +17,7 @@ status: "Pre-release \u00b7 Pre-orders open \u00b7 Demo until Jan 6"
 platforms: "PC (Steam, Epic Games Store) \u00b7 Xbox on PC \u00b7 Xbox Series X|S \u00b7 PS5 \u00b7 Switch 2 \u00b7 Game Pass"
 publisher: "Kalypso Media / Gaming Minds Studios"
 genre: "City-builder and political simulation"
+lastmod: 2026-12-22
 screenshot: "/images/games/tropico-7-screen.webp"
 screenshot_alt: "Official Steam screenshot for Tropico 7"
 screenshot_credit: "Image: Steam store / Kalypso Media"
@@ -34,6 +35,21 @@ faq:
 ## What is Tropico 7?
 
 Tropico 7 is a city-builder and political simulation from Gaming Minds Studios, published by Kalypso Media. El Presidente returns to build an island nation, move mountains — literally, with a new terraforming tool that lets you erase land, create beaches or raise entirely new islands — and guide citizens through the ages. The game spans five campaign maps with a new nemesis in Victoria Guerra, a revamped Council where you meet faction leaders face to face, 10 extra scenarios and more than 20 sandbox maps. The <a href="https://www.kalypsomedia.com/tropico-7" target="_blank" rel="noopener">official page</a> and <a href="https://store.steampowered.com/app/1853440/Tropico_7/" target="_blank" rel="noopener">Steam store</a> list it for PC (Steam, Epic Games Store), Xbox on PC, Xbox Series X|S, PlayStation 5 and Nintendo Switch 2, plus Xbox Game Pass Ultimate and PC Game Pass on day one. It launches January 28, 2027: the Standard Edition is $54.99 / €54.99 / £49.99 and the Deluxe Edition $69.99 / €69.99 / £59.99, with a 10% pre-order discount. If you liked Cities: Skylines or the earlier Tropico games, this is similar because it is an island city-builder with a political satire chaser.
+
+## Demo update — December 16, 2026
+
+Kalypso Media posted a Tropico 7 demo update on 16 December 2026:
+
+- **Extended deadline:** the demo can now be played until **January 6, 2027**.
+- **4x game speed** options added.
+- **El Presidente customization** enabled.
+- **Smaller advisors** during gameplay, with an option to turn off their animations.
+- **Brazilian Portuguese localization** added.
+- Gamepad controls improved, plus bug fixes and performance improvements.
+
+> **Old demo saves will not work:** Kalypso says it had to change the save file system ahead of the global release, so saves from the previous demo version are **not compatible** with this update.
+
+Source: <a href="https://store.steampowered.com/news/app/1853440/view/1852363463724562" target="_blank" rel="noopener">Tropico 7 – Demo Update (December 16, 2026, Steam)</a>.
 
 ## Official trailer
 
@@ -54,6 +70,7 @@ Tropico 7 is a city-builder and political simulation from Gaming Minds Studios, 
   <li><span class="timeline-date">20 August 2025</span><p><strong>Announced</strong> at gamescom 2025 with the announcement teaser — <a href="https://www.kalypsomedia.com/tropico-7" target="_blank" rel="noopener">Kalypso Media</a> and <a href="https://www.youtube.com/watch?v=YUCQYRpWwJE" target="_blank" rel="noopener">announcement trailer</a>.</p></li>
   <li><span class="timeline-date">26 August 2026</span><p><strong>Release date announced: 28 January 2027</strong> in the gameplay trailer — <a href="https://store.steampowered.com/news/app/492720/view/675130357246328947" target="_blank" rel="noopener">Steam announcement</a>.</p></li>
   <li><span class="timeline-date">20 October 2026</span><p><strong>Pre-orders open with a 10% discount</strong> and a free demo arrives on Steam and Xbox on PC — <a href="https://store.steampowered.com/news/app/1853440/view/714541292743295855" target="_blank" rel="noopener">Steam announcement</a>.</p></li>
+  <li><span class="timeline-date">16 December 2026</span><p><strong>Demo update: extended to January 6, 2027</strong> — adds 4x game speed, El Presidente customization, smaller advisors and Brazilian Portuguese; saves from the previous demo version are not compatible — <a href="https://store.steampowered.com/news/app/1853440/view/1852363463724562" target="_blank" rel="noopener">Steam announcement</a>.</p></li>
   <li><span class="timeline-date">26 January 2027 · 14:00 UTC</span><p><strong>Deluxe Edition advance access begins</strong>, 48 hours before launch — <a href="https://store.playstation.com/en-us/concept/10005193" target="_blank" rel="noopener">PlayStation Store</a>.</p></li>
   <li><span class="timeline-date">28 January 2027 · 14:00 UTC</span><p><strong>Launch</strong> on PC, Xbox, PlayStation 5 and Switch 2; the US PlayStation Store and Xbox store list 14:00 UTC and Steam lists the date only — <a href="https://store.playstation.com/en-us/concept/10005193" target="_blank" rel="noopener">PlayStation Store</a>.</p></li>
 </ol>

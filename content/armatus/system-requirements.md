@@ -3,7 +3,7 @@ title: "Armatus PC System Requirements: Minimum and Recommended"
 seo_title: "Armatus PC System Requirements: Min & Recommended"
 description: "Armatus PC specs: Core i5-8400 or Ryzen 5 2600, 16 GB RAM, GTX 1070 or RX 5600 XT, 60 GB. Recommended: i5-12600K or Ryzen 5 5600X, 32 GB RAM, RTX 3070."
 date: "2026-12-18"
-lastmod: "2026-12-21"
+lastmod: "2026-12-22"
 version: "Pre-release · Wishlist open"
 weight: 2
 group: "Launch guides"
@@ -18,6 +18,8 @@ sources:
     url: "https://store.steampowered.com/app/3660710/Armatus/"
   - title: "Steam — Updated Min/Rec Specs for Armatus (November 17, 2026)"
     url: "https://store.steampowered.com/news/app/3660710/view/685270435597649100"
+  - title: "Steam — Armatus: Launch Trailer Out Now + PC Feature List (December 16, 2026)"
+    url: "https://store.steampowered.com/news/app/3660710/view/685272972590581700"
 ---
 
 Armatus's PC system requirements come from its official Steam store listing (read December 18, 2026). The table below shows the minimum and recommended tiers exactly as Steam lists them; anything the listing has not published is marked *Not yet announced*.
@@ -47,8 +49,11 @@ Armatus's PC system requirements come from its official Steam store listing (rea
 - **Tier targets:** the minimum and recommended notes above are the publisher's own targets.
 - **Unannounced items:** any cell marked *Not yet announced* has not been published on the Steam listing as of December 18, 2026.
 
+## Steam Deck status
+
+Fictions lists Armatus as **Steam Deck Playable**: its 16 December 2026 PC feature announcement says the default settings meet Valve's performance targets.
+
 ## Not yet announced
 
 - Console performance modes, resolutions or frame rates
-- Steam Deck verification status
 - macOS or Linux versions

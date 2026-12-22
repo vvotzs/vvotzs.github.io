@@ -16,6 +16,7 @@ status: "Free to play · Pre-registration open"
 platforms: "PC (Steam & NetEase client) · PS5 · iOS · Android"
 publisher: "NetEase Games / Naked Rain Studio"
 genre: "Urban open-world RPG"
+lastmod: 2026-12-22
 screenshot: "/images/games/ananta-screen.webp"
 screenshot_alt: "Official Steam screenshot for Ananta"
 screenshot_credit: "Image: Steam store / NetEase Games"
@@ -66,8 +67,8 @@ The <a href="https://store.steampowered.com/app/4814120/ANANTA/" target="_blank"
   <li><span class="timeline-date">August 2023</span><p><strong>First announced as Project Mugen</strong> at Gamescom 2023 — <a href="https://www.neteasegames.com/news/20241205/37000_1198191.html" target="_blank" rel="noopener">NetEase Games press release</a>.</p></li>
   <li><span class="timeline-date">5 December 2024</span><p><strong>Renamed ANANTA; pre-registration opens</strong> with a new gameplay trailer and sign-ups at anantagame.com — <a href="https://www.neteasegames.com/news/20241205/37000_1198191.html" target="_blank" rel="noopener">NetEase Games press release</a>.</p></li>
   <li><span class="timeline-date">25 August 2026</span><p><strong>Release date announced: 15 January 2027</strong> at Gamescom — <a href="https://www.gamespress.com/ANANTA-the-Highly-Anticipated-Urban-Open-World-RPG-Announces-January-1" target="_blank" rel="noopener">Games Press announcement</a>.</p></li>
-  <li><span class="timeline-date">8 December 2026</span><p><strong>PS5 pre-orders open</strong> with the $9.99 Pre-Order Supply Pack — <a href="https://blog.playstation.com/2026/12/07/ananta-launches-on-ps5-january-15-2027-new-gameplay-revealed/" target="_blank" rel="noopener">PlayStation Blog</a>. The same day, <strong>offline playtest sign-ups open</strong> for Shanghai (8–18 December 2026) — <a href="https://www.anantagame.com/news/activity/20261208/41400_1322252.html" target="_blank" rel="noopener">ANANTA official site</a>.</p></li>
-  <li><span class="timeline-date">8–9 January 2027</span><p><strong>Offline playtest in Shanghai</strong>, in person and invite-only; no global online beta or demo has been announced — <a href="https://www.anantagame.com/news/activity/20261208/41400_1322252.html" target="_blank" rel="noopener">ANANTA official site</a>.</p></li>
+  <li><span class="timeline-date">8 December 2026</span><p><strong>PS5 pre-orders open</strong> with the $9.99 Pre-Order Supply Pack — <a href="https://blog.playstation.com/2026/12/07/ananta-launches-on-ps5-january-15-2027-new-gameplay-revealed/" target="_blank" rel="noopener">PlayStation Blog</a>. The same day, <strong>offline playtest sign-ups open</strong> for the Shanghai offline playtest (8–18 December 2026); <strong>sign-ups closed on 18 December 2026</strong> — <a href="https://www.anantagame.com/news/activity/20261208/41400_1322252.html" target="_blank" rel="noopener">ANANTA official site</a>.</p></li>
+  <li><span class="timeline-date">8–9 January 2027</span><p><strong>Offline playtest in Shanghai</strong> (sign-ups closed on 18 December 2026), in person and invite-only; no global online beta or demo has been announced — <a href="https://www.anantagame.com/news/activity/20261208/41400_1322252.html" target="_blank" rel="noopener">ANANTA official site</a>.</p></li>
   <li><span class="timeline-date">15 January 2027 · 02:00 UTC</span><p><strong>Global launch</strong> on PC (Steam and NetEase client), PS5, iOS and Android — <a href="https://store.playstation.com/en-gb/product/HP7588-PPSA18051_00-0779737801174498" target="_blank" rel="noopener">PlayStation Store listing</a>.</p></li>
 </ol>
 
