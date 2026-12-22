@@ -26,14 +26,30 @@ Usage:
 """
 from __future__ import annotations
 
+import html
 import json
 import re
+import shutil
+import subprocess
 import sys
+import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 CONTENT = ROOT / "content"
 PLAYERS = ROOT / "data" / "players"
+
+# SEO meta hard gate on Hugo build output (public/**/*.html), measured after
+# HTML entity decoding and whitespace collapsing.
+TITLE_MAX = 60
+DESC_MAX = 155
+_TITLE_RE = re.compile(r"<title[^>]*>(.*?)</title>", re.S | re.I)
+_META_RE = re.compile(r"<meta\b[^>]*>", re.I)
+_REFRESH_RE = re.compile(r"<meta\b[^>]*http-equiv\s*=\s*[\"']?refresh\b", re.I)
+_ATTR_RE = re.compile(r"([a-zA-Z_:][-a-zA-Z0-9_:.]*)\s*=\s*(?:\"([^\"]*)\"|'([^']*)'|([^\s>]+))")
+# Not SEO content pages: the 404 template (and static files with no <head>,
+# such as the Search Console verification file).
+_SEO_SKIP = {"public/404.html"}
 
 # Candidate topic pages evaluated for every game. Other existing pages
 # (faq, platforms-crossplay, demo-*) are legacy URLs kept as they are.
@@ -743,6 +759,99 @@ def apply():
     print("Applied: skipped pages removed, hub FAQ written, related lists cleaned.")
 
 
+def _meta_attrs(tag: str) -> dict[str, str]:
+    attrs: dict[str, str] = {}
+    for m in _ATTR_RE.finditer(tag):
+        val = next(g for g in m.groups()[1:] if g is not None)
+        attrs.setdefault(m.group(1).lower(), html.unescape(val))
+    return attrs
+
+
+def check_seo_meta(public_dir: Path | None = None) -> list[str]:
+    """Gate on Hugo build output: <title> <= 60, description <= 155, non-empty, unique.
+
+    Reads public/ when present; in CI the gate step runs before the workflow's
+    build, so if public/ is missing it builds once into a temp dir with hugo.
+    Skips redirect/alias pages (meta http-equiv="refresh"), 404.html, and static
+    files without a <head> (Search Console verification).
+    """
+    public = public_dir or (ROOT / "public")
+    if not public.is_dir():
+        hugo = shutil.which("hugo")
+        if not hugo:
+            return ["public/ missing — run `hugo --cleanDestinationDir` before --check"]
+        print("SEO meta gate: public/ missing — building to a temp dir with hugo")
+        with tempfile.TemporaryDirectory(prefix="bricksub-seo-") as tmp:
+            try:
+                subprocess.run(
+                    [hugo, "--destination", tmp, "--baseURL", "https://bricksub.com/"],
+                    cwd=ROOT, check=True, stdout=subprocess.DEVNULL,
+                )
+            except subprocess.CalledProcessError as exc:
+                return [f"hugo build for SEO meta gate failed (exit {exc.returncode})"]
+            return _check_seo_meta_dir(Path(tmp))
+    return _check_seo_meta_dir(public)
+
+
+def _check_seo_meta_dir(public: Path) -> list[str]:
+    problems: list[str] = []
+    titles: dict[str, list[str]] = {}
+    descs: dict[str, list[str]] = {}
+    checked = skipped = 0
+    for path in sorted(public.rglob("*.html")):
+        rel = "public/" + path.relative_to(public).as_posix()
+        text = path.read_text(encoding="utf-8", errors="replace")
+        if _REFRESH_RE.search(text) or rel in _SEO_SKIP or "<head" not in text.lower():
+            skipped += 1
+            continue
+        checked += 1
+
+        m = _TITLE_RE.search(text)
+        title = re.sub(r"\s+", " ", html.unescape(m.group(1))).strip() if m else ""
+        if not title:
+            problems.append(f"{rel}: <title> is empty or missing")
+        else:
+            titles.setdefault(title, []).append(rel)
+            if len(title) > TITLE_MAX:
+                problems.append(
+                    f"{rel}: <title> is {len(title)} chars (max {TITLE_MAX}): {title!r}"
+                )
+
+        desc = ""
+        for tag in _META_RE.findall(text):
+            attrs = _meta_attrs(tag)
+            if attrs.get("name", "").lower() == "description":
+                desc = re.sub(r"\s+", " ", attrs.get("content", "")).strip()
+                break
+        if not desc:
+            problems.append(f"{rel}: <meta name=\"description\"> is empty or missing")
+        else:
+            descs.setdefault(desc, []).append(rel)
+            if len(desc) > DESC_MAX:
+                problems.append(
+                    f"{rel}: <meta description> is {len(desc)} chars (max {DESC_MAX}): {desc!r}"
+                )
+
+    for page_title, paths in titles.items():
+        if len(paths) > 1:
+            problems.append(
+                f"duplicate <title> on {len(paths)} pages ({len(page_title)} chars): "
+                f"{page_title!r} -> {', '.join(paths)}"
+            )
+    for desc_text, paths in descs.items():
+        if len(paths) > 1:
+            problems.append(
+                f"duplicate <meta description> on {len(paths)} pages ({len(desc_text)} chars): "
+                f"{desc_text!r} -> {', '.join(paths)}"
+            )
+
+    print(
+        f"SEO meta gate: checked {checked} pages (skipped {skipped} redirect/404/non-template); "
+        f"<title> <= {TITLE_MAX}, description <= {DESC_MAX}, non-empty, unique."
+    )
+    return problems
+
+
 def check() -> int:
     manifest = print_manifest()
     problems = []
@@ -771,12 +880,13 @@ def check() -> int:
               "content/games/_index.md"):
         if not (ROOT / p).exists():
             problems.append(f"missing {p}")
+    problems.extend(check_seo_meta())
     if problems:
         print("GATE FAILED:")
         for p in problems:
             print("  -", p)
         return 1
-    print("OK: every kept page has >= 3 confirmed facts or a legacy URL; skipped topics are in hub FAQ.")
+    print("OK: every kept page has >= 3 confirmed facts or a legacy URL; skipped topics are in hub FAQ; SEO meta gate passed.")
     return 0
 
 
