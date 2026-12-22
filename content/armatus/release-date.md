@@ -28,18 +28,6 @@ sources:
 
 Armatus launches on **Thursday, January 7, 2027**. Fictions announced January 7, 2027 across all platforms; the US PlayStation Store lists a PS5 unlock at 17:00 UTC. No separate global unlock hour has been announced for Steam, Xbox or Switch 2.
 
-## Release time by region
-
-- **US Pacific:** 9:00 a.m. PST, January 7
-- **US Eastern:** 12:00 p.m. EST, January 7
-- **UK:** 5:00 p.m. GMT, January 7
-- **Central Europe:** 6:00 p.m. CET, January 7
-- **Singapore / China:** 1:00 a.m. SGT, January 8
-- **Japan:** 2:00 a.m. JST, January 8
-- **Sydney:** 4:00 a.m. AEDT, January 8
-
-> **Store listings, not a publisher hour chart:** Fictions announced January 7, 2027 across all platforms; the US PlayStation Store lists a PS5 unlock at 17:00 UTC. No separate global unlock hour has been announced for Steam, Xbox or Switch 2.
-
 ## Preload
 
 Preload dates have not been announced for any platform — see the [Armatus FAQ](/armatus/#faq) for the status. Steam lists 60 GB of storage space in its system requirements.

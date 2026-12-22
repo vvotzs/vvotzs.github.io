@@ -199,7 +199,7 @@
 {{- if $d -}}
 <section class="pilot-module pilot-schedule" aria-labelledby="pilot-schedule-h">
   <h2 id="pilot-schedule-h">{{ $d.name }} release time by region</h2>
-  {{- range $s := $d.schedules }}
+  {{- range $i, $s := $d.schedules }}
   {{- with $s.label }}
   <h3 class="pilot-subhead">{{ . }}</h3>
   {{- end }}
@@ -208,10 +208,14 @@
       <p class="local-time-label">Your local time</p>
       <p class="local-time-value" data-local-time data-release-utc="{{ $s.utc }}">Calculating…</p>
     </div>
+    {{- /* One countdown per page: only the first (primary) schedule carries it. */ -}}
+    {{- if eq $i 0 }}
+    {{- $.Scratch.Set "pilotCountdown" true }}
     <div class="local-time-count">
       <span class="countdown-label">Countdown</span>
       <span class="countdown" data-countdown data-release-utc="{{ $s.utc }}" data-released-text="Out now">Calculating…</span>
     </div>
+    {{- end }}
   </div>
   <div class="table-wrap">
     <table class="data-table schedule-table">

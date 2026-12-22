@@ -26,18 +26,6 @@ sources:
 
 Tropico 7 launches on **Thursday, January 28, 2027**. Kalypso Media announced January 28, 2027. The US PlayStation Store and Xbox store list a 14:00 UTC unlock; Steam lists the date only. Deluxe Edition pre-orders include 48 hours of advance access starting January 26, 2027 (PS5 Deluxe listing: 14:00 UTC on January 26).
 
-## Release time by region
-
-- **US Pacific:** 6:00 a.m. PST, January 28
-- **US Eastern:** 9:00 a.m. EST, January 28
-- **UK:** 2:00 p.m. GMT, January 28
-- **Central Europe:** 3:00 p.m. CET, January 28
-- **Singapore / China:** 10:00 p.m. SGT, January 28
-- **Japan:** 11:00 p.m. JST, January 28
-- **Sydney:** 1:00 a.m. AEDT, January 29
-
-> **Store listings, not a publisher hour chart:** Kalypso Media announced January 28, 2027. The US PlayStation Store and Xbox store list a 14:00 UTC unlock; Steam lists the date only. Deluxe Edition pre-orders include 48 hours of advance access starting January 26, 2027 (PS5 Deluxe listing: 14:00 UTC on January 26).
-
 ## Preload
 
 Preload has not been announced for any platform — see the [Tropico 7 FAQ](/tropico-7/#faq) for the status. Steam lists 40 GB of storage space. Deluxe Edition pre-orders get 48 hours of advance access starting January 26, 2027; a separate preload date has not been announced.

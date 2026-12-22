@@ -205,7 +205,7 @@ a:hover { color: var(--accent-strong); }
 /* ---------- Guide article ---------- */
 .guide { padding: 26px 0 46px; }
 .guide-header { margin-bottom: 18px; }
-.guide-header h1 { margin: 0 0 10px; font-size: clamp(26px, 4vw, 40px); line-height: 1.14; letter-spacing: -0.025em; }
+.guide-header h1 { margin: 0 0 10px; font-size: clamp(28px, 5vw, 40px); line-height: 1.14; letter-spacing: -0.025em; }
 .guide-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin: 16px 0 0; font-size: 13.5px; color: var(--ink-2); }
 .guide-updated { font-weight: 600; }
 
@@ -332,9 +332,11 @@ html.ga-debug .ga-slot:has(ins.adsbygoogle[data-ad-status="filled"])::after { di
 @media (min-width: 1140px) {
   .guide-layout {
     display: grid;
-    grid-template-columns: minmax(0, 760px) 300px;
-    justify-content: center;
+    grid-template-columns: minmax(0, 1fr) 300px;
     column-gap: 24px;
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 0 24px;
   }
   .guide-layout > .guide-main { min-width: 0; }
   .guide-layout > .guide-main > .wrap-narrow { margin: 0; max-width: 760px; width: 100%; }
@@ -348,6 +350,12 @@ html.ga-debug .ga-slot:has(ins.adsbygoogle[data-ad-status="filled"])::after { di
   .guide-rail .ga-slot { margin: 0; max-width: 300px; width: 100%; }
   .guide-rail .ga-box { min-height: 600px; height: 600px; }
 
+  .hub-header .wrap {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 300px;
+    column-gap: 24px;
+  }
+  .hub-head-col { grid-column: 1; min-width: 0; }
   .hub-layout {
     display: grid;
     grid-template-columns: minmax(0, 1fr) 300px;
@@ -399,7 +407,8 @@ html.ga-debug .ga-slot:has(ins.adsbygoogle[data-ad-status="filled"])::after { di
    Release-intel expansion (2026-12-18): weekly release calendar, data tables,
    inline player-count chart. Palette / ad-slot rules above stay unchanged.
    ========================================================================== */
-.hub-keyart img { max-width: 720px; }
+.hub-keyart img { max-width: 100%; }
+.hub-head-col { min-width: 0; }
 .release-countdown { margin: 0 0 18px; max-width: 420px; }
 
 /* ---------- Weekly release calendar (home) ---------- */
@@ -586,7 +595,10 @@ html.ga-debug .ga-slot:has(ins.adsbygoogle[data-ad-status="filled"])::after { di
 .search-empty { margin: 10px 0 0; color: var(--ink-3); font-size: 13.5px; }
 
 /* ---------- Home: month tabs + platform filter + compact release rows ---------- */
-.cal-toolbar { padding-top: 12px; padding-bottom: 4px; display: flex; flex-direction: column; gap: 8px; }
+.cal-toolbar { padding-top: 10px; padding-bottom: 4px; display: flex; flex-direction: column; gap: 8px; }
+.home-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; margin: 0; }
+.home-head h1 { margin: 0; font-size: clamp(22px, 2.6vw, 30px); font-weight: 800; line-height: 1.15; letter-spacing: -.025em; }
+.home-sub { margin: 0; font-size: 13px; line-height: 1.4; color: var(--ink-3); font-weight: 600; }
 .month-tabs { display: flex; gap: 8px; }
 .month-tab { appearance: none; border: 1px solid var(--line); background: #fff; color: #141414; font: inherit; font-weight: 700; font-size: 14.5px; line-height: 1.2; padding: 7px 18px; border-radius: 999px; cursor: pointer; }
 .month-tab.is-active { background: var(--accent); border-color: var(--accent); color: #fff; }
@@ -596,7 +608,7 @@ html.ga-debug .ga-slot:has(ins.adsbygoogle[data-ad-status="filled"])::after { di
 
 .cal-list { padding-top: 4px; }
 .cal-week { margin: 0 0 16px; }
-.cal-week-title { margin: 0 0 7px; font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--ink-3); font-weight: 700; }
+.cal-week-title { margin: 0 0 7px; font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--ink-2); font-weight: 700; }
 .cal-rows { display: grid; gap: 8px; }
 .cal-row {
   position: relative; cursor: pointer;
@@ -649,16 +661,20 @@ html.ga-debug .ga-slot:has(ins.adsbygoogle[data-ad-status="filled"])::after { di
 
 /* Narrow phones (360px): keep the price and one-line countdown on the same row */
 @media (max-width: 374px) {
-  .cal-meta { gap: 4px; }
+  .cal-meta { gap: 4px; flex-wrap: wrap; }
   .cal-count { gap: 4px; }
   .cal-count .countdown-label { font-size: 11px; }
   .cal-count .countdown { font-size: 13px; }
 }
 
+/* Narrow phones (320px): scale the calendar-row countdown with the viewport so it never pushes the page sideways */
+.cal-row .countdown,
+.cal-card .countdown { font-size: clamp(12px, 3.8vw, 17px); }
+
 /* ---------- /games/ (Game8-style grid: 2 cols mobile, 5 cols desktop) ---------- */
 .games-page { padding-top: 16px; padding-bottom: 36px; }
 .games-head { margin-bottom: 8px; }
-.games-head h1 { margin: 0; font-size: 28px; font-weight: 800; line-height: 1.15; letter-spacing: -.02em; }
+.games-head h1 { margin: 0; font-size: clamp(28px, 5vw, 40px); font-weight: 800; line-height: 1.15; letter-spacing: -.02em; }
 .games-group { margin-top: 16px; }
 .games-group-title { margin: 0 0 8px; font-size: 13px; font-weight: 800; text-transform: uppercase; letter-spacing: .07em; color: var(--ink-3); }
 .games-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
@@ -671,7 +687,7 @@ html.ga-debug .ga-slot:has(ins.adsbygoogle[data-ad-status="filled"])::after { di
 .gcard-date { display: block; margin-top: 1px; font-size: 12px; line-height: 1.35; color: var(--ink-3); }
 @media (min-width: 900px) {
   .games-page { padding-top: 26px; }
-  .games-head h1 { font-size: 34px; }
+  .games-head h1 { font-size: clamp(28px, 5vw, 40px); }
   .games-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 18px 16px; }
   .gcard-name { font-size: 15px; }
 }
@@ -679,9 +695,9 @@ html.ga-debug .ga-slot:has(ins.adsbygoogle[data-ad-status="filled"])::after { di
 /* ---------- Hub page: Steam header + info tiles + guide rows ---------- */
 .hub-header { padding: 10px 0 6px; border-bottom: 1px solid var(--line); }
 .hub-header .breadcrumb { margin: 0 0 6px; font-size: 12px; }
-.hub-header h1 { margin: 0 0 7px; font-size: clamp(24px, 3vw, 34px); font-weight: 800; line-height: 1.12; letter-spacing: -.025em; }
+.hub-header h1 { margin: 0 0 7px; font-size: clamp(28px, 5vw, 40px); font-weight: 800; line-height: 1.12; letter-spacing: -.025em; }
 .hub-keyart { margin: 0; }
-.hub-keyart img { max-width: 720px; border-radius: 12px; }
+.hub-keyart img { max-width: 100%; border-radius: 12px; }
 .hub-keyart-source { margin: 4px 0 0; font-size: 12px; }
 .hub-facts { margin: 10px 0 0; padding: 0; border: 0; background: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
 .hub-facts .fact { background: var(--panel-2); border: 1px solid var(--line); border-radius: var(--r-sm); padding: 7px 10px; min-width: 0; }
@@ -772,11 +788,11 @@ html.ga-debug .ga-slot:has(ins.adsbygoogle[data-ad-status="filled"])::after { di
 .local-time-box {
   display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 18px;
   margin: 14px 0 16px; padding: 13px 16px;
-  background: var(--accent-soft); border: 1px solid var(--accent-line);
-  border-left: 4px solid var(--accent); border-radius: var(--r-md);
+  background: var(--panel-2); border: 1px solid var(--line);
+  border-radius: var(--r-md);
 }
 .local-time-main { flex: 1 1 240px; min-width: 0; }
-.local-time-label { margin: 0 0 2px; font-size: 11.5px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--accent-strong); }
+.local-time-label { margin: 0 0 2px; font-size: 11.5px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-3); }
 .local-time-value { margin: 0; font-size: 17px; font-weight: 800; line-height: 1.35; color: #141414; }
 .local-time-count { display: flex; flex-direction: column; gap: 1px; flex: 0 0 auto; min-width: 0; }
 .local-time-count .countdown { font-size: 17px; }
@@ -927,4 +943,10 @@ button, input, select, textarea { font-family: inherit; }
   .feedback-widget { padding: 16px 14px; }
   .hub-cta { flex-direction: column; align-items: stretch; }
   .hub-cta-feedback { width: 100%; }
+  .notfound-actions .btn { width: 100%; }
 }
+
+/* ---------- 404 page ---------- */
+.notfound-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 4px 0 6px; }
+.notfound-search { cursor: pointer; }
+.notfound-month { margin-top: 22px; }

@@ -23,28 +23,11 @@ sources:
   - title: "Steam — STRANGER THAN HEAVEN (app 4260840)"
     url: "https://store.steampowered.com/app/4260840/STRANGER_THAN_HEAVEN/"
 ---
-Stranger Than Heaven will be released worldwide on **Friday, January 15, 2027**. SEGA has not published a chart of launch hours in its own announcements, so the times below are the unlock timestamps shown on the official PlayStation and Steam store listings as of December 18, 2026.
-
-## Release time by region
-
-The US PlayStation Store and the Steam listing both point to **05:00 UTC on January 15, 2027**. That same moment in local time:
-
-- **US Pacific:** 9:00 p.m. PST on Thursday, January 14
-- **US Eastern:** 12:00 a.m. EST on Friday, January 15
-- **UK:** 5:00 a.m. GMT on Friday, January 15
-- **Central Europe:** 6:00 a.m. CET on Friday, January 15
-- **Singapore / China:** 1:00 p.m. SGT on Friday, January 15
-- **Japan:** 2:00 p.m. JST on Friday, January 15
-- **Sydney:** 4:00 p.m. AEDT on Friday, January 15
-
-Away from the Americas, regional PlayStation Store pages list **midnight local time on January 15** in each store's own time zone. Steam shows a single global unlock; its store page prints January 14 because 05:00 UTC on January 15 falls on the evening of January 14 in US Pacific time.
-
-> **Store timestamps, not a SEGA hour chart:** SEGA has not confirmed a launch hour in words. Check your platform's store page on release day if exact timing matters to you.
+Stranger Than Heaven will be released worldwide on **Friday, January 15, 2027**. SEGA has not published a chart of launch hours in its own announcements; the unlock times above are the ones shown on the official PlayStation and Steam store listings.
 
 ## Preload
 
 **Preload has not yet been announced.** As of December 18, 2026, SEGA and the platform stores have not published a preload date or preload size for any platform.
-
 
 {{< ad >}}
 

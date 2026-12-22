@@ -8,7 +8,10 @@
 {{- $filters := slice "All" "PC" "PS5" "Xbox" "Switch 2" -}}
 
 <section class="wrap cal-toolbar" aria-label="Calendar controls">
-  <h1 class="sr-only">BrickSub game release calendar — January–March 2027</h1>
+  <div class="home-head">
+    <h1>2027 Game Release Calendar</h1>
+    <p class="home-sub">Jan–Mar 2027 · PC, PS5, Xbox &amp; Switch 2</p>
+  </div>
   <div class="month-tabs" role="tablist" aria-label="Month">
     {{- range $i, $m := $months }}
     <button type="button" class="month-tab{{ if eq $i 0 }} is-active{{ end }}" role="tab" aria-selected="{{ if eq $i 0 }}true{{ else }}false{{ end }}" data-month-tab="{{ $m.key }}">{{ $m.label }}</button>

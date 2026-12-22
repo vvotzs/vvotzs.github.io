@@ -27,18 +27,6 @@ sources:
 
 Danganronpa 2x2 launches on **Thursday, January 14, 2027**. Spike Chunsoft announces January 14, 2027 for North America, Europe and Japan. The US PlayStation Store lists 08:00 UTC on January 14 and the US Microsoft Store lists 05:00 UTC on January 14; Nintendo eShop and Epic Games Store list the date only. Steam lists the release date as January 13, 2027 (date only), a day earlier than the publisher's date.
 
-## Release time by region
-
-- **US Pacific:** 12:00 a.m. PST, January 14 (PS5); 9:00 p.m. PST, January 13 (Xbox)
-- **US Eastern:** 3:00 a.m. EST, January 14 (PS5); 12:00 a.m. EST, January 14 (Xbox)
-- **UK:** 8:00 a.m. GMT, January 14 (PS5); 5:00 a.m. GMT (Xbox)
-- **Central Europe:** 9:00 a.m. CET, January 14 (PS5); 6:00 a.m. CET (Xbox)
-- **Singapore / China:** 4:00 p.m. SGT, January 14 (PS5); 1:00 p.m. SGT (Xbox)
-- **Japan:** 5:00 p.m. JST, January 14 (PS5); 2:00 p.m. JST (Xbox)
-- **Sydney:** 7:00 p.m. AEDT, January 14 (PS5); 4:00 p.m. AEDT (Xbox)
-
-> **Store listings, not a publisher hour chart:** Spike Chunsoft announces January 14, 2027 for North America, Europe and Japan. The US PlayStation Store lists 08:00 UTC on January 14 and the US Microsoft Store lists 05:00 UTC on January 14; Nintendo eShop and Epic Games Store list the date only. Steam lists the release date as January 13, 2027 (date only), a day earlier than the publisher's date.
-
 ## Preload
 
 Preload has not been announced for any platform — see the [Danganronpa 2x2 FAQ](/danganronpa-2x2/#faq) for the status. Steam lists 30 GB of storage (40 GB if the Digital Deluxe Edition contents app is installed) and recommends an SSD.

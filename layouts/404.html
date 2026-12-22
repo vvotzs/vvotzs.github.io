@@ -1,39 +1,76 @@
+{{- /* 404 page: reuses the site header (with nav + search) and footer, and lists
+       every tracked game dynamically from data/games.json (grouped by month).
+       Does NOT include extend_head (ads-head): no AdSense loader or ad slots on an error page. */ -}}
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-consent-required="1">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#ffffff">
   <title>Page not found | BrickSub</title>
+  <meta name="description" content="That page isn't here anymore. Search BrickSub or browse all 28 games on the January–March 2027 release calendar.">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="icon" href="/favicon-32x32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="/favicon-16x16.png" sizes="16x16" type="image/png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="stylesheet" href="/assets/css/site.css">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="stylesheet" href="/assets/css/consent.min.css">
 </head>
 <body>
-  <header class="site-header"><div class="wrap header-inner"><a class="brand" href="/"><span class="brand-mark" aria-hidden="true">B</span><span class="brand-name">BrickSub</span></a></div></header>
-  <main class="site-main">
-    <article class="page-simple"><div class="wrap-narrow">
-      <h1>Page not found</h1>
-      <div class="prose">
-        <p>That page isn't here anymore. Try one of the game hubs:</p>
-        <ul>
-          <li><a href="/">BrickSub home — January–March 2027 release calendar</a></li>
-          <li><a href="/armatus/">Armatus guides</a></li>
-          <li><a href="/danganronpa-2x2/">Danganronpa 2x2 guides</a></li>
-          <li><a href="/stranger-than-heaven/">Stranger Than Heaven guides</a></li>
-          <li><a href="/ananta/">Ananta guides</a></li>
-          <li><a href="/tankrat/">TankRat guides</a></li>
-          <li><a href="/titan-quest-2/">Titan Quest II guides</a></li>
-          <li><a href="/witchbrook/">Witchbrook guides</a></li>
-          <li><a href="/warhammer-40000-dark-heresy/">Warhammer 40,000: Dark Heresy guides</a></li>
-          <li><a href="/tropico-7/">Tropico 7 guides</a></li>
-          <li><a href="/fate-extra-record/">Fate/EXTRA Record guides</a></li>
-          <li><a href="/romancing-saga-3-destinies-united/">Romancing SaGa 3: Destinies United guides</a></li>
-          <li><a href="/outward-2/">Outward 2 guides</a></li>
-          <li><a href="/atelier-karia/">Atelier Karia guides</a></li>
-          <li><a href="/gundam-rogue-orbit/">Gundam Rogue Orbit guides</a></li>
-          <li><a href="/grave-seasons/">Grave Seasons guides</a></li>
-          <li><a href="/road-kings/">Road Kings guides</a></li>
-        </ul>
+  <a class="skip-link" href="#main">Skip to content</a>
+  {{- partial "header.html" . -}}
+  <main id="main" class="site-main">
+    <article class="page-simple notfound">
+      <div class="wrap-narrow">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="/">Home</a><span aria-hidden="true">/</span><span aria-current="page">Page not found</span>
+        </nav>
+        <header class="guide-header">
+          <h1>Page not found</h1>
+          <p class="lede">That page isn't here anymore. Search for a game or guide, or pick one of the 28 games on the 2027 release calendar below.</p>
+        </header>
+        <div class="notfound-actions">
+          <a class="btn" href="/">Back to calendar</a>
+          <button type="button" class="hub-cta-feedback notfound-search" id="notfound-search">Search games &amp; guides</button>
+          <a class="hub-cta-feedback" href="/games/">All 28 games</a>
+        </div>
+
+        {{- $games := sort hugo.Data.games.games "release_utc" -}}
+        {{- $months := slice
+          (dict "key" "2027-01" "label" "January 2027")
+          (dict "key" "2027-02" "label" "February 2027")
+          (dict "key" "2027-03" "label" "March 2027")
+        -}}
+        {{- range $m := $months -}}
+          {{- $mg := where $games "month" $m.key -}}
+          {{- with $mg }}
+        <section class="notfound-month" aria-labelledby="nf-{{ $m.key }}">
+          <h2 class="games-group-title" id="nf-{{ $m.key }}">{{ $m.label }} · {{ len . }} games</h2>
+          <ul class="cal-hub-list">
+            {{- range . }}
+            <li><a href="/{{ .slug }}/">{{ .name }}</a><span>{{ (time.AsTime .release_date).Format "Jan 2" }}</span></li>
+            {{- end }}
+          </ul>
+        </section>
+          {{- end }}
+        {{- end }}
       </div>
-    </div></article>
+    </article>
   </main>
+  {{- partial "footer.html" . -}}
+  <script src="/assets/js/search.js" defer></script>
+  <script>
+    (function () {
+      var b = document.getElementById("notfound-search");
+      if (!b) return;
+      b.addEventListener("click", function (e) {
+        e.stopPropagation();
+        var t = document.getElementById("search-toggle");
+        if (t) t.click();
+      });
+    })();
+  </script>
 </body>
 </html>

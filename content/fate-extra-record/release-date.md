@@ -25,19 +25,7 @@ sources:
     url: "https://store.steampowered.com/app/2155070/"
 ---
 
-Fate/EXTRA Record launches on **Thursday, January 28, 2027**. Aniplex and TYPE-MOON announced January 28, 2027 worldwide. Store listings differ by region: the US PlayStation Store shows 05:00 UTC on January 28 and the UK PlayStation Store shows 00:00 UTC on January 28; Steam and Nintendo eShop list the date only.
-
-## Release time by region
-
-- **US Pacific:** 9:00 p.m. PST, January 27 (US PS Store listing)
-- **US Eastern:** 12:00 a.m. EST, January 28 (US PS Store listing)
-- **UK:** 12:00 a.m. GMT, January 28 (UK PS Store listing); 05:00 GMT US listing
-- **Central Europe:** 6:00 a.m. CET, January 28 (US listing)
-- **Singapore / China:** 1:00 p.m. SGT, January 28 (US listing)
-- **Japan:** 2:00 p.m. JST, January 28 (US listing); date only on Japanese stores
-- **Sydney:** 4:00 p.m. AEDT, January 28 (US listing)
-
-> **Store listings, not a publisher hour chart:** Aniplex and TYPE-MOON announced January 28, 2027 worldwide. Store listings differ by region: the US PlayStation Store shows 05:00 UTC on January 28 and the UK PlayStation Store shows 00:00 UTC on January 28; Steam and Nintendo eShop list the date only.
+Fate/EXTRA Record launches on **Thursday, January 28, 2027**. Aniplex and TYPE-MOON announced January 28, 2027 worldwide. Store listings differ by region: the US PlayStation Store shows 05:00 UTC on January 28 and the UK PlayStation Store shows 00:00 UTC on January 28; Steam, Nintendo eShop and Japanese stores list the date only.
 
 ## Preload
 

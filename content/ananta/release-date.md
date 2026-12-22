@@ -25,21 +25,7 @@ sources:
   - title: "Steam — ANANTA (app 4814120)"
     url: "https://store.steampowered.com/app/4814120/ANANTA/"
 ---
-Ananta has a single worldwide release: **Friday, January 15, 2027, at 02:00 UTC**. NetEase and Naked Rain Studio announced the date at Gamescom on August 25, 2026, and the official site and PlayStation Store both list the same release moment.
-
-## Release time in your time zone
-
-02:00 UTC on January 15, 2027 is:
-
-- **US Pacific:** 6:00 p.m. PST on Thursday, January 14
-- **US Eastern:** 9:00 p.m. EST on Thursday, January 14
-- **UK:** 2:00 a.m. GMT on Friday, January 15
-- **Central Europe:** 3:00 a.m. CET on Friday, January 15
-- **Singapore / China:** 10:00 a.m. SGT on Friday, January 15
-- **Japan:** 11:00 a.m. JST on Friday, January 15
-- **Sydney:** 1:00 p.m. AEDT on Friday, January 15
-
-The PlayStation Store notes that the local release date may vary depending on your time zone. Steam prints a release date of January 14, 2027 because the global 02:00 UTC launch falls on the evening of January 14 in US Pacific time — it is the same launch moment.
+Ananta has a single worldwide release: **Friday, January 15, 2027, at 02:00 UTC**. NetEase and Naked Rain Studio announced the date at Gamescom on August 25, 2026, and the official site and PlayStation Store both list the same release moment. The PlayStation Store notes that the local release date may vary depending on your time zone.
 
 ## Is Ananta free to play?
 

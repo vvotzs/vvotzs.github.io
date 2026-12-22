@@ -4,6 +4,7 @@
 {{- with where hugo.Data.games.games "slug" .Section }}{{ $info = index . 0 }}{{ end -}}
 <header class="hub-header">
   <div class="wrap">
+    <div class="hub-head-col">
     <nav class="breadcrumb" aria-label="Breadcrumb">
       <a href="/">Home</a><span aria-hidden="true">/</span><span aria-current="page">{{ .Params.nav | default .Title }}</span>
     </nav>
@@ -24,6 +25,7 @@
       <div class="fact"><dt>Price</dt><dd>{{ $info.price }}</dd></div>
       <div class="fact fact-count"><dt>Countdown</dt><dd><span class="countdown" data-countdown data-release-utc="{{ .Params.release_utc }}" data-released-text="Out now">Calculating…</span></dd></div>
     </dl>
+    </div>
   </div>
 </header>
 

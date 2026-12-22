@@ -24,18 +24,6 @@ sources:
 
 TankRat launches on **Friday, January 15, 2027**. Kepler Interactive and Alpha Channel announced January 15, 2027 for PS5 and PC (Steam and Epic Games Store). The US PlayStation Store lists 05:00 UTC on January 15; Steam lists the date only and has not published an unlock hour.
 
-## Release time by region
-
-- **US Pacific:** 9:00 p.m. PST, January 14
-- **US Eastern:** 12:00 a.m. EST, January 15
-- **UK:** 5:00 a.m. GMT, January 15
-- **Central Europe:** 6:00 a.m. CET, January 15
-- **Singapore / China:** 1:00 p.m. SGT, January 15
-- **Japan:** 2:00 p.m. JST, January 15
-- **Sydney:** 4:00 p.m. AEDT, January 15
-
-> **Store listings, not a publisher hour chart:** Kepler Interactive and Alpha Channel announced January 15, 2027 for PS5 and PC (Steam and Epic Games Store). The US PlayStation Store lists 05:00 UTC on January 15; Steam lists the date only and has not published an unlock hour.
-
 ## Preload
 
 Preload has not been announced — see the [TankRat FAQ](/tankrat/#faq) for the status. Steam lists 45 GB of storage for the full game (and 27 GB for the demo, which is available now).
