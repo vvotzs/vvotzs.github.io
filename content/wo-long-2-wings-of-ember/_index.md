@@ -9,7 +9,7 @@ official_url: "https://www.teamninja-studio.com/wolong2/us/"
 appid: 4507990
 heading: "Wo Long 2: Wings of Ember guides"
 nav: "Wo Long 2: Wings of Ember"
-order: 20
+order: 23
 release_utc: "2027-03-04T05:00:00Z"
 release_display: "March 4, 2027 · 05:00 UTC (PS Store US)"
 status: "Pre-release · Pre-orders open"

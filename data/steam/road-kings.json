@@ -1,0 +1,42 @@
+{
+  "fetched_at": "2026-12-22T09:36:16Z",
+  "appid": 2141130,
+  "name": "Road Kings",
+  "type": "game",
+  "is_free": false,
+  "release_date": {
+    "coming_soon": true,
+    "date": "Mar 11, 2027"
+  },
+  "coming_soon": null,
+  "price_overview": null,
+  "publishers": [
+    "Focus Entertainment"
+  ],
+  "developers": [
+    "Saber Interactive"
+  ],
+  "genres": [
+    "Adventure",
+    "Simulation"
+  ],
+  "categories": [
+    "Single-player",
+    "Steam Achievements",
+    "Full controller support",
+    "Family Sharing"
+  ],
+  "platforms": {
+    "windows": true,
+    "mac": false,
+    "linux": false
+  },
+  "website": "https://www.focus-entmt.com/games/road-kings",
+  "header_image_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2141130/595b8c0564da20f99b548fe8088652db08ffb1a4/header.jpg?t=1791476972",
+  "header_image": "/images/games/road-kings-header.webp",
+  "pc_requirements": {
+    "minimum": "<strong>Minimum:</strong><br><ul class=\"bb_ul\"><li>Requires a 64-bit processor and operating system<br></li><li><strong>Additional Notes:</strong> To be announced soon.</li></ul>",
+    "recommended": "<strong>Recommended:</strong><br><ul class=\"bb_ul\"><li>Requires a 64-bit processor and operating system<br></li><li><strong>Additional Notes:</strong> To be announced soon.</li></ul>"
+  },
+  "short_description": "Drive a 40-ton semi hauling cargo across the coastal plains of the American South, managing multiple jobs, trailers, and routes. Grow reputation from rookie to veteran owner-operator, dodging disasters and rivals to become the hero of the open road."
+}

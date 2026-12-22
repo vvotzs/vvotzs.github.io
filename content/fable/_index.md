@@ -9,7 +9,7 @@ official_url: "https://www.fablethegame.com/en-US/"
 appid: 2769570
 heading: "Fable guides"
 nav: "Fable"
-order: 17
+order: 19
 release_utc: "2027-02-23T16:00:00Z"
 release_display: "February 23, 2027 · 16:00 UTC (PS Store US; Premium Early Access Feb 18)"
 status: "Pre-release · Pre-orders open · Collector's Edition sold out"

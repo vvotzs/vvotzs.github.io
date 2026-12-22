@@ -1,0 +1,65 @@
+{
+  "fetched_at": "2026-12-22T09:36:09Z",
+  "appid": 4214960,
+  "name": "Romancing SaGa 3: Destinies United",
+  "type": "game",
+  "is_free": false,
+  "release_date": {
+    "coming_soon": true,
+    "date": "Feb 4, 2027"
+  },
+  "coming_soon": null,
+  "price_overview": {
+    "currency": "USD",
+    "initial": 5999,
+    "final": 5999,
+    "discount_percent": 0,
+    "initial_formatted": "",
+    "final_formatted": "$59.99"
+  },
+  "publishers": [
+    "Square Enix"
+  ],
+  "developers": [
+    "Square Enix",
+    "xeen Inc."
+  ],
+  "genres": [
+    "RPG"
+  ],
+  "categories": [
+    "Single-player",
+    "Steam Achievements",
+    "Full controller support",
+    "Camera Comfort",
+    "Color Alternatives",
+    "Custom Volume Controls",
+    "Adjustable Difficulty",
+    "Keyboard Only Option",
+    "#category_playable_at_your_own_pace",
+    "Playable without Timed Input",
+    "DualShock Controller Support",
+    "DualShock Controller Support",
+    "DualSense Controller Support",
+    "DualSense Controller Support",
+    "Steam Input API Support",
+    "Stereo Sound",
+    "Subtitle Options",
+    "Surround Sound",
+    "Steam Cloud",
+    "Family Sharing"
+  ],
+  "platforms": {
+    "windows": true,
+    "mac": false,
+    "linux": false
+  },
+  "website": "https://www.square-enix.com/saga/",
+  "header_image_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4214960/ed8b297631e87b3983714a901cef852f3f8c84b5/header.jpg?t=1796386479",
+  "header_image": "/images/games/romancing-saga-3-destinies-united-header.webp",
+  "pc_requirements": {
+    "minimum": "<strong>Minimum:</strong><br><ul class=\"bb_ul\"><li>Requires a 64-bit processor and operating system<br></li><li><strong>OS:</strong> Windows® 11 64bit<br></li><li><strong>Processor:</strong> AMD Ryzen™ 3 3100 3.6GHz (4Core/8Thread) / Intel® Core™ i3-8100 3.6GHz (4Core/4Thread)<br></li><li><strong>Memory:</strong> 8 GB RAM<br></li><li><strong>Graphics:</strong> AMD Radeon™ RX 6400 / Intel® Arc™ A380 / NVIDIA® GeForce® GTX 1630<br></li><li><strong>DirectX:</strong> Version 12<br></li><li><strong>Storage:</strong> 30 GB available space<br></li><li><strong>Additional Notes:</strong> 1920 × 1080 @ 30 fps</li></ul>",
+    "recommended": "<strong>Recommended:</strong><br><ul class=\"bb_ul\"><li>Requires a 64-bit processor and operating system<br></li><li><strong>OS:</strong> Windows® 11 64bit<br></li><li><strong>Processor:</strong> AMD Ryzen™ 3 3100 3.6GHz (4Core/8Thread) / Intel® Core™ i3-8100 3.6GHz (4Core/4Thread)<br></li><li><strong>Memory:</strong> 8 GB RAM<br></li><li><strong>Graphics:</strong> AMD Radeon™ RX 5500 XT / Intel® Arc™ A580 / NVIDIA® GeForce® GTX 1660<br></li><li><strong>DirectX:</strong> Version 12<br></li><li><strong>Storage:</strong> 30 GB available space<br></li><li><strong>Additional Notes:</strong> 1920 × 1080 @ 60 fps</li></ul>"
+  },
+  "short_description": "Experience a full remake of Romancing SaGa 3, featuring fully realized 3D graphics, refined gameplay systems, new musical arrangements, voice acting, and more. Choose from eight different protagonists and embark on a turn-based RPG adventure as you uncover the fate of the Child of Destiny."
+}

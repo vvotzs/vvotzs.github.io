@@ -1,0 +1,12 @@
+{
+  "slug": "grave-seasons",
+  "appid": 3255110,
+  "name": "Grave Seasons",
+  "history": [],
+  "updated_at": "2026-12-22T09:36:15Z",
+  "http_status": 404,
+  "result": 42,
+  "count": null,
+  "status": "unavailable",
+  "note": "Steam GetNumberOfCurrentPlayers returned HTTP 404 with result 42: the game has not released yet, so Steam has no player stats to report."
+}

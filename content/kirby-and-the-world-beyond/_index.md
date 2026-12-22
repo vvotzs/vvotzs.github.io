@@ -9,7 +9,7 @@ official_url: "https://www.nintendo.com/us/store/products/kirby-and-the-world-be
 appid: null
 heading: "Kirby and the World Beyond guides"
 nav: "Kirby and the World Beyond"
-order: 19
+order: 22
 release_utc: "2027-03-04T00:00:00Z"
 release_display: "March 4, 2027 (launch hour not announced)"
 status: "Pre-release · Pre-orders open"

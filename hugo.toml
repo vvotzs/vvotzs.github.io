@@ -28,6 +28,6 @@ disableKinds = ["taxonomy", "term", "RSS"]
       autoHeadingIDType = "github"
 
 [params]
-  description = "BrickSub publishes a week-by-week January–March 2027 game release calendar and plain-English guides: release dates, PC system requirements, editions, preload, Game Pass, crossplay, live Steam player counts and patch notes for 22 games, checked against official publisher and storefront sources."
+  description = "BrickSub publishes a week-by-week January–March 2027 game release calendar and plain-English guides: release dates, PC system requirements, editions, preload, Game Pass, crossplay, live Steam player counts and patch notes for 28 games, checked against official publisher and storefront sources."
   author = "Rob"
   brand = "BrickSub"

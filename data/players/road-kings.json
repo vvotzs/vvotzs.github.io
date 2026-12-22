@@ -1,0 +1,12 @@
+{
+  "slug": "road-kings",
+  "appid": 2141130,
+  "name": "Road Kings",
+  "history": [],
+  "updated_at": "2026-12-22T09:36:16Z",
+  "http_status": 404,
+  "result": 42,
+  "count": null,
+  "status": "unavailable",
+  "note": "Steam GetNumberOfCurrentPlayers returned HTTP 404 with result 42: the game has not released yet, so Steam has no player stats to report."
+}

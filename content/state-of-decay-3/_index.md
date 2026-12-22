@@ -9,7 +9,7 @@ official_url: "https://www.stateofdecay.com/state-of-decay-3/"
 appid: 1340720
 heading: "State of Decay 3 guides"
 nav: "State of Decay 3"
-order: 18
+order: 21
 release_utc: "2027-03-02T00:00:00Z"
 release_display: "March 2, 2027 (PC Early Access; launch hour not announced)"
 status: "Pre-release · PC Early Access · Wishlist only"

@@ -9,7 +9,7 @@ official_url: "https://www.playtombraider.com/en-us/news/articles/preorders-are-
 appid: 3558670
 heading: "Tomb Raider: Legacy of Atlantis guides"
 nav: "Tomb Raider: Legacy of Atlantis"
-order: 15
+order: 17
 release_utc: "2027-02-12T18:00:00Z"
 release_display: "February 12, 2027 · 18:00 UTC (PS Store US; Feb 13 in Japan/Asia)"
 status: "Pre-release · Pre-orders open"

@@ -1,0 +1,12 @@
+{
+  "slug": "atelier-karia",
+  "appid": 4532500,
+  "name": "Atelier Karia: The Night Kingdom & the Guide of Memories",
+  "history": [],
+  "updated_at": "2026-12-22T09:36:12Z",
+  "http_status": 404,
+  "result": 42,
+  "count": null,
+  "status": "unavailable",
+  "note": "Steam GetNumberOfCurrentPlayers returned HTTP 404 with result 42: the game has not released yet, so Steam has no player stats to report."
+}

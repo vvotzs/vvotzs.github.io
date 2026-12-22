@@ -9,7 +9,7 @@ official_url: "https://www.nintendo.com/us/store/products/the-duskbloods-switch-
 appid: null
 heading: "The Duskbloods guides"
 nav: "The Duskbloods"
-order: 21
+order: 27
 release_utc: "2027-03-18T00:00:00Z"
 release_display: "March 18, 2027 (launch hour not announced)"
 status: "Pre-release · Pre-orders open"

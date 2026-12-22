@@ -1,0 +1,52 @@
+{
+  "fetched_at": "2026-12-22T09:36:11Z",
+  "appid": 2849490,
+  "name": "Outward 2",
+  "type": "game",
+  "is_free": false,
+  "release_date": {
+    "coming_soon": true,
+    "date": "Feb 7, 2027"
+  },
+  "coming_soon": null,
+  "price_overview": null,
+  "publishers": [
+    "Nine Dots Publishing",
+    "Gamersky Games"
+  ],
+  "developers": [
+    "Nine Dots Studio"
+  ],
+  "genres": [
+    "Action",
+    "Adventure",
+    "RPG",
+    "Early Access"
+  ],
+  "categories": [
+    "Single-player",
+    "Multi-player",
+    "Co-op",
+    "Online Co-op",
+    "Shared/Split Screen Co-op",
+    "Shared/Split Screen",
+    "Steam Achievements",
+    "Full controller support",
+    "DualSense Controller Support",
+    "Remote Play Together",
+    "Family Sharing"
+  ],
+  "platforms": {
+    "windows": true,
+    "mac": false,
+    "linux": false
+  },
+  "website": "https://ninedotsstudio.com/games/outward-2/",
+  "header_image_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2849490/96df2ff0449622512e893565c48e767459680ab8/header.jpg?t=1797613947",
+  "header_image": "/images/games/outward-2-header.webp",
+  "pc_requirements": {
+    "minimum": "<strong>Minimum:</strong><br><ul class=\"bb_ul\"><li><strong>OS:</strong> WINDOWS 10<br></li><li><strong>Processor:</strong> Ryzen 3 1300X<br></li><li><strong>Memory:</strong> 8 GB RAM<br></li><li><strong>Graphics:</strong> GeForce GTX 960<br></li><li><strong>Storage:</strong> 25 GB available space<br></li><li><strong>Additional Notes:</strong> You can also go below Minimum and play our Potato mode. We don't guarantee a 100% gameplay parity but it should be playable</li></ul>",
+    "recommended": "<strong>Recommended:</strong><br><ul class=\"bb_ul\"><li><strong>OS:</strong> Windows 11 <br></li><li><strong>Processor:</strong> Ryzen 5 5600X<br></li><li><strong>Memory:</strong> 16 GB RAM<br></li><li><strong>Graphics:</strong> GeForce RTX 3060<br></li><li><strong>Storage:</strong> 25 GB available space</li></ul>"
+  },
+  "short_description": "Outward 2 is a challenging action RPG with survival elements, focusing around a grounded experience. There’s no hand-holding, no scaled encounters, no divine blessings to make you tower over your enemies. Eat your meal, check your map, grab your backpack: an unforgiving, rewarding adventure awaits."
+}

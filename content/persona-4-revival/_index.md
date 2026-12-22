@@ -9,7 +9,7 @@ official_url: "https://www.sega.com/persona/persona-4-revival"
 appid: 2963950
 heading: "Persona 4 Revival guides"
 nav: "Persona 4 Revival"
-order: 16
+order: 18
 release_utc: "2027-02-18T05:00:00Z"
 release_display: "February 18, 2027 · 05:00 UTC (PS Store US; Switch 2 May 20, 2027)"
 status: "Pre-release · Pre-orders open"

@@ -9,7 +9,7 @@ official_url: "https://www.deepsilver.com/games/metro2039"
 appid: 2590240
 heading: "Metro 2039 guides"
 nav: "Metro 2039"
-order: 14
+order: 15
 release_utc: "2027-02-04T16:00:00Z"
 release_display: "February 4, 2027 · 16:00 UTC (PS Store US; Feb 5 in some territories)"
 status: "Pre-release · Gone gold · Pre-orders open"

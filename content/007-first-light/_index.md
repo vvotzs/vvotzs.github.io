@@ -9,7 +9,7 @@ official_url: "https://ioi.dk/007firstlightgame/news/2026/007-first-light-switch
 appid: null
 heading: "007 First Light guides"
 nav: "007 First Light"
-order: 22
+order: 28
 release_utc: "2027-03-18T00:00:00Z"
 release_display: "March 18, 2027 (Switch 2 version; launch hour not announced)"
 status: "Pre-release · Switch 2 pre-orders open · Out now on PS5, Xbox Series X|S and PC"

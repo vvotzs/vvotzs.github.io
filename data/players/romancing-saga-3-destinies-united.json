@@ -1,0 +1,12 @@
+{
+  "slug": "romancing-saga-3-destinies-united",
+  "appid": 4214960,
+  "name": "Romancing SaGa 3: Destinies United",
+  "history": [],
+  "updated_at": "2026-12-22T09:36:09Z",
+  "http_status": 404,
+  "result": 42,
+  "count": null,
+  "status": "unavailable",
+  "note": "Steam GetNumberOfCurrentPlayers returned HTTP 404 with result 42: the game has not released yet, so Steam has no player stats to report."
+}

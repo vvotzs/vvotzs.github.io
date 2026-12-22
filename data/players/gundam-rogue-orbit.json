@@ -1,0 +1,12 @@
+{
+  "slug": "gundam-rogue-orbit",
+  "appid": 1963680,
+  "name": "Gundam Rogue Orbit",
+  "history": [],
+  "updated_at": "2026-12-22T09:36:14Z",
+  "http_status": 404,
+  "result": 42,
+  "count": null,
+  "status": "unavailable",
+  "note": "Steam GetNumberOfCurrentPlayers returned HTTP 404 with result 42: the game has not released yet, so Steam has no player stats to report."
+}
