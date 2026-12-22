@@ -1,9 +1,9 @@
 ---
 title: "Stranger Than Heaven Prologue Demo Walkthrough: Confirmed Scope and Verification Limits"
-seo_title: "Stranger Than Heaven Demo Walkthrough: What Is Confirmed"
-description: "Stranger Than Heaven Prologue Demo: what SEGA confirms is inside — 1915 Kokura, left/right combat, upgrades and minigames — and what is not yet known."
+seo_title: "Stranger Than Heaven Demo: How to Play Free & Walkthrough"
+description: "How to play the Stranger Than Heaven demo free on PS5 & Xbox: walkthrough, combination lock & substories status, PC date, save bonus."
 date: 2026-12-18
-lastmod: 2026-12-18
+lastmod: 2026-12-22
 version: "Prologue Demo · Released December 17, 2026"
 weight: 3
 group: "Prologue Demo"
@@ -12,7 +12,7 @@ related:
   - demo-download
   - demo-save-transfer
   - faq
-answer: "SEGA has not published a chapter-by-chapter walkthrough of the Prologue Demo, and we could not play the demo ourselves for this page, so this guide does not invent mission order, boss names or step-by-step routes. What SEGA officially confirms: the demo covers the opening of the story in 1915 Kokura, Fukuoka, with the left/right-body combat system, Daito upgrades and weapon training, side stories and missions, minigames and city activities."
+answer: "The free Stranger Than Heaven Prologue Demo is out now on PS5 and Xbox Series X|S (December 17, 2026): search your console store for STRANGER THAN HEAVEN Prologue Demo, download the Free Demo listing from SEGA and launch it — no pre-order needed. The PC demo arrives January 15, 2027. Inside are 1915 Kokura, left/right-body combat, upgrades, side stories and minigames. SEGA has not published a step-by-step route, combination lock code or substory list, so this guide does not invent them."
 sources:
   - title: "SEGA — STRANGER THAN HEAVEN Free Prologue Demo Now Available (December 17, 2026)"
     url: "https://sega.prezly.com/stranger-than-heaven-free-prologue-demo-now-available"
@@ -28,7 +28,15 @@ sources:
     url: "https://www.youtube.com/watch?v=9ER340WZoxY"
 ---
 
-> **Why this page does not have a mission-by-mission route:** BrickSub only publishes facts confirmed by the publisher or verified in-game. SEGA has not released a mission list, boss guide or chapter breakdown for the Prologue Demo, and we have not played the demo at the time of writing (December 18, 2026). Below is the demo's officially confirmed scope and gameplay systems. Anything else is deliberately left out rather than guessed.
+## How to play the Stranger Than Heaven demo
+
+**Quick answer:** The Prologue Demo is free and out now on **PS5 and Xbox Series X|S** (December 17, 2026). Open your console's store, search for **STRANGER THAN HEAVEN Prologue Demo**, choose the Free Demo listing from SEGA, download it and launch it — no pre-order or purchase is needed. The **PC (Steam) demo is not out yet**: SEGA says it arrives with the full game on **January 15, 2027**. Demo saves carry over to the full game and unlock the **Bamboo Bokuto** weapon.
+
+- **Download and start:** the PS5 and Xbox store steps are in [how to download the Prologue Demo](/stranger-than-heaven/demo-download/).
+- **What you play:** the opening in 1915 Kokura, the left/right-body combat system, ability upgrades and weapon training, side stories and minigames — see [what the Prologue Demo includes](#what-the-prologue-demo-includes-official).
+- **Stuck inside the demo?** Jump to [core combat tips](#the-leftright-body-combat-system), [Combination Lock status](#combination-lock-code-status) or [Substories status](#substories-status).
+
+> **Why this page does not have a mission-by-mission route:** BrickSub only publishes facts confirmed by the publisher or verified in-game. SEGA has not released a mission list, boss guide or chapter breakdown for the Prologue Demo, and we have not played the demo for this page, so this guide does not invent mission order, boss names or step-by-step routes. Below is the demo's officially confirmed scope and gameplay systems; anything else is deliberately left out rather than guessed.
 
 ## What the Prologue Demo includes (official)
 
@@ -60,6 +68,14 @@ SEGA says the demo includes a selection of side stories, missions and minigames 
 
 {{< ad >}}
 
+## Combination Lock: code status
+
+SEGA has not published a combination lock code, hint or solution for the Prologue Demo, and BrickSub has not verified the code in the demo itself, so this guide does not list a number. We will add the solution only once it is confirmed in the demo as played or in an official SEGA source — not from another guide's guess. Until then, treat any code as unverified.
+
+## Substories status
+
+SEGA's official description says the Prologue Demo includes **side stories and missions throughout Kokura**, plus a selection of side activities and minigames. SEGA has not published a list, names or a count of the substories, and we have not verified them in-game, so this guide does not guess how many there are or where each one starts.
+
 ## What is not verified yet
 
 So that this page never misleads you, these are the things SEGA has **not** officially published and that we could **not** verify ourselves:
@@ -68,6 +84,7 @@ So that this page never misleads you, these are the things SEGA has **not** offi
 - Names and strategies of enemies, bosses or minibosses
 - Collectible locations or missable items
 - A specific list of side stories or minigames
+- A combination lock code or other puzzle solution
 - Exact demo completion time
 - Whether the demo covers content beyond Kokura (SEGA says the demo covers the opening and Kokura; the later eras are not listed as demo content)
 - Difficulty options or accessibility settings in the demo
@@ -84,3 +101,17 @@ We will only add step-by-step sections once they can be confirmed against the ga
 - **Check the side content in Kokura.** SEGA confirms side stories, missions and minigames exist in the demo.
 - **Keep your save for the full game.** Demo data carries over, and transferring it gives you the Bamboo Bokuto weapon in the full game — see [does save data carry over?](/stranger-than-heaven/demo-save-transfer/).
 - **The PC demo arrives January 15, 2027.** Today it is available on PS5 and Xbox Series X|S — see [how to download](/stranger-than-heaven/demo-download/).
+
+## Stranger Than Heaven demo FAQ
+
+### How to play the Stranger Than Heaven demo?
+
+The Prologue Demo is free on PS5 and Xbox Series X|S. Search the PlayStation Store or Microsoft Store for **STRANGER THAN HEAVEN Prologue Demo**, choose the Free Demo listing from SEGA, download it and launch it from your library — no pre-order is required. The PC (Steam) demo arrives with the full game on January 15, 2027. Full store steps are in [how to download the Prologue Demo](/stranger-than-heaven/demo-download/).
+
+### Is the Stranger Than Heaven demo free?
+
+Yes. The PlayStation Store lists the Prologue Demo as a Free Demo and the Microsoft Store lists it as Free; only the full game is a paid release.
+
+### Where is the Stranger Than Heaven demo combination lock code?
+
+SEGA has not published a combination lock code or hint for the Prologue Demo, and BrickSub has not verified one in the demo, so this page does not list a code. See [Combination Lock: code status](#combination-lock-code-status).
