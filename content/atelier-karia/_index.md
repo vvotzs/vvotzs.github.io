@@ -1,7 +1,7 @@
 ---
 title: "Atelier Karia: The Night Kingdom & the Guide of Memories Guide: Release Date, Price, Editions & FAQ"
 seo_title: "Atelier Karia Release Date, Price, Editions & FAQ"
-description: "Atelier Karia: The Night Kingdom & the Guide of Memories launches February 25, 2027 at 05:00 UTC on PS5, Switch 2, Xbox Series X|S and Steam. $69.99 Standard, $79.99 Digital Deluxe, $114.99 Ultimate, Switch 2 Game-Key Card and PC specs."
+description: "Atelier Karia: The Night Kingdom & the Guide of Memories launches Feb 25, 2027 at 05:00 UTC on PS5, Switch 2, Xbox, Steam. Price, Game-Key Card, PC specs."
 header_image: "/images/games/atelier-karia-header.webp"
 header_alt: "Atelier Karia key art showing Karia with long silver hair beside the Atelier Karia logo"
 header_credit: "Image: Steam store / Koei Tecmo"

@@ -1,7 +1,7 @@
 ---
 title: "Outward 2 Guide: Early Access Release Date, Price, Co-op & FAQ"
 seo_title: "Outward 2 Early Access Release Date, Price & FAQ"
-description: "Outward 2 enters PC Early Access on February 8, 2027 via Steam, Epic Games Store and GOG. Price status, co-op and split-screen, Early Access content, PC system requirements and FAQ."
+description: "Outward 2 enters PC Early Access on Feb 8, 2027 via Steam, Epic Games Store and GOG. Price status, co-op, split-screen, PC system requirements and FAQ."
 header_image: "/images/games/outward-2-header.webp"
 header_alt: "Outward 2 key art showing two adventurers with backpacks and a staff looking toward snow-capped mountains"
 header_credit: "Image: Steam store / Nine Dots Publishing"

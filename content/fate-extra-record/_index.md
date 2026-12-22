@@ -1,7 +1,7 @@
 ---
 title: "Fate/EXTRA Record Guides: Release Date, PC Specs & Editions"
 seo_title: "Fate/EXTRA Record Guides: Release Date, Specs & Editions"
-description: "Fate/EXTRA Record launches January 28, 2027 on PC, PS5, PS4, Switch and Switch 2. Demo save transfer, demo length and Servants, release time, PC specs, editions and FAQ."
+description: "Fate/EXTRA Record launches January 28, 2027 on PC, PS5, PS4, Switch and Switch 2. Demo save transfer, release time, PC specs, editions and FAQ."
 header_image: "/images/games/fate-extra-record-header.webp"
 header_alt: "Steam store header image for Fate/EXTRA Record, showing Saber and the protagonist"
 header_credit: "Image: Steam store / Aniplex"

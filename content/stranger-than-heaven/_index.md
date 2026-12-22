@@ -1,7 +1,7 @@
 ---
 title: "Stranger Than Heaven Guides & Prologue Demo"
 seo_title: "Stranger Than Heaven Guides & Prologue Demo"
-description: "Stranger Than Heaven release date, PC system requirements, editions, platforms, FAQ and Prologue Demo guides — checked against SEGA and RGG Studio's official pages."
+description: "Stranger Than Heaven release date, PC system requirements, editions, platforms, FAQ and Prologue Demo guides, checked against official SEGA pages."
 key_art: "/images/stranger-than-heaven-key-art.webp"
 key_art_alt: "Stranger Than Heaven key art: Makoto Daito in a fedora and fur-collared coat against an orange background, with the Stranger Than Heaven logo"
 key_art_width: 1200

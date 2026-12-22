@@ -1,7 +1,7 @@
 ---
 title: "007 First Light Switch 2 Guide: Release Date, Price, Editions & FAQ"
 seo_title: "007 First Light Switch 2 Release Date & FAQ"
-description: "007 First Light comes to Nintendo Switch 2 on March 18, 2027 with the Deluxe Edition at $69.99. File size, GoldenEye Suit pre-order bonus, platforms and FAQ."
+description: "007 First Light hits Nintendo Switch 2 on March 18, 2027 with the Deluxe Edition at $69.99. File size, GoldenEye Suit pre-order bonus, platforms and FAQ."
 header_image: "/images/games/007-first-light-header.webp"
 header_alt: "007 First Light key art showing James Bond aiming his pistol against a gold 007 logo"
 header_credit: "Image: Nintendo / IO Interactive"

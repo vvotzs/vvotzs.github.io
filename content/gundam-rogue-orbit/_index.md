@@ -1,7 +1,7 @@
 ---
 title: "Gundam Rogue Orbit Guide: Release Date, Price, Editions & FAQ"
 seo_title: "Gundam Rogue Orbit Release Date, Editions & FAQ"
-description: "Gundam Rogue Orbit launches March 5, 2027 at 05:00 UTC on PS5, Xbox Series X|S and Steam. $59.99 Standard, $79.99 Deluxe, $159.99 Collector's Edition, 2-3 player online co-op, pre-order bonus and PC specs."
+description: "Gundam Rogue Orbit launches Mar 5, 2027 at 05:00 UTC on PS5, Xbox Series X|S and Steam. $59.99 Standard, $79.99 Deluxe, Collector's Edition and PC specs."
 header_image: "/images/games/gundam-rogue-orbit-header.webp"
 header_alt: "Gundam Rogue Orbit key art showing the Gundam Helix, its pilot and a companion against a dark green sky"
 header_credit: "Image: Steam store / Bandai Namco Entertainment"

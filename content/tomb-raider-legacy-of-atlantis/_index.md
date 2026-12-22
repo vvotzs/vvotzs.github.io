@@ -1,7 +1,7 @@
 ---
 title: "Tomb Raider: Legacy of Atlantis Guide: Release Date, Price, Editions & FAQ"
 seo_title: "Tomb Raider: Legacy of Atlantis Date, Price & FAQ"
-description: "Tomb Raider: Legacy of Atlantis launches February 12, 2027 at 18:00 UTC on PS5, Xbox Series X|S, PC and Switch 2. 48-hour early access, $59.99/$69.99 editions, PC specs and FAQ."
+description: "Tomb Raider: Legacy of Atlantis launches Feb 12, 2027 at 18:00 UTC on PS5, Xbox Series X|S, PC and Switch 2. 48-hour early access, prices, PC specs, FAQ."
 header_image: "/images/games/tomb-raider-legacy-of-atlantis-header.webp"
 header_alt: "Tomb Raider: Legacy of Atlantis key art showing Lara Croft with dual pistols against a teal jungle backdrop"
 header_credit: "Image: Steam store / Amazon Game Studios"

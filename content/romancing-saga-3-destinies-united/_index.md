@@ -1,7 +1,7 @@
 ---
 title: "Romancing SaGa 3: Destinies United Guide: Release Date, Price, Editions & FAQ"
 seo_title: "Romancing SaGa 3: Destinies United Release Date"
-description: "Romancing SaGa 3: Destinies United launches February 4, 2027 at 05:00 UTC on PS5, Xbox, Switch, Switch 2 and Steam. $59.99 Standard, $79.99 Digital Deluxe with 72-hour early access, Game-Key Card and PC specs."
+description: "Romancing SaGa 3: Destinies United launches Feb 4, 2027 at 05:00 UTC on PS5, Xbox, Switch, Switch 2 and Steam. $59.99 Standard, Deluxe and PC specs."
 header_image: "/images/games/romancing-saga-3-destinies-united-header.webp"
 header_alt: "Romancing SaGa 3: Destinies United key art showing a group of heroes around the purple Romancing SaGa 3 logo"
 header_credit: "Image: Steam store / Square Enix"

@@ -1,7 +1,7 @@
 ---
 title: "Warhammer 40,000: Dark Heresy Editions and Prices: What You Can Buy"
 seo_title: "Dark Heresy Editions and Prices"
-description: "Dark Heresy editions: Founder's Packs from $39.99 to the $289 Collector's Edition, plus boxed PS5 ($59.99) and Switch 2 ($69.99) editions due April 30, 2027."
+description: "Dark Heresy editions: Founder's Packs $39.99–$289 Collector's Edition, plus boxed PS5 ($59.99) and Switch 2 ($69.99) editions due April 30, 2027."
 date: "2026-12-18"
 lastmod: "2026-12-18"
 version: "Pre-release · Founder's Packs on sale"

@@ -1,7 +1,7 @@
 ---
 title: "Kirby and the World Beyond Guide: Release Date, Price, Game-Key Card & FAQ"
 seo_title: "Kirby and the World Beyond Release Date & FAQ"
-description: "Kirby and the World Beyond launches March 4, 2027 exclusively on Nintendo Switch 2. Prices ($69.99 digital / $79.99 physical Game-Key Card), file size, amiibo and FAQ."
+description: "Kirby and the World Beyond launches March 4, 2027 exclusively on Nintendo Switch 2. $69.99 digital, $79.99 physical Game-Key Card, file size, amiibo, FAQ."
 header_image: "/images/games/kirby-and-the-world-beyond-header.webp"
 header_alt: "Kirby and the World Beyond key art showing Kirby and Thelecia in front of a wall and a vibrant world beyond"
 header_credit: "Image: Nintendo / Nintendo Switch 2 store"

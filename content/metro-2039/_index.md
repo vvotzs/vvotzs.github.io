@@ -1,7 +1,7 @@
 ---
 title: "Metro 2039 Guide: Release Date, Price, Editions & FAQ"
 seo_title: "Metro 2039 Release Date, Price, Editions & FAQ"
-description: "Metro 2039 launches February 4, 2027 at 16:00 UTC on PS5, Xbox Series X|S and PC. Standard and Deluxe prices, Specialist Pack pre-order bonus, ray tracing and FAQ."
+description: "Metro 2039 launches February 4, 2027 at 16:00 UTC on PS5, Xbox Series X|S and PC. Standard and Deluxe prices, Specialist Pack bonus, ray tracing and FAQ."
 header_image: "/images/games/metro-2039-header.webp"
 header_alt: "METRO 2039 key art showing an armored soldier in a gas mask amid burning ruins of Moscow"
 header_credit: "Image: Steam store / Deep Silver"

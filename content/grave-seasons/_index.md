@@ -1,7 +1,7 @@
 ---
 title: "Grave Seasons Guide: Release Date, Game Pass, Price & FAQ"
 seo_title: "Grave Seasons Release Date, Game Pass & Price"
-description: "Grave Seasons launches March 9, 2027 at 17:00 UTC on PS5, Xbox Series X|S, PC and Switch, day one on Xbox Game Pass. Digital price, $34.99 physical editions, platforms, PC specs and FAQ."
+description: "Grave Seasons launches Mar 9, 2027 at 17:00 UTC on PS5, Xbox Series X|S, PC and Switch, day one on Xbox Game Pass. Prices, physical editions and PC specs."
 header_image: "/images/games/grave-seasons-header.webp"
 header_alt: "Grave Seasons key art showing a woman holding a shovel beside the Grave Seasons logo and a farmhouse"
 header_credit: "Image: Steam store / Blumhouse Games"

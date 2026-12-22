@@ -1,7 +1,7 @@
 ---
 title: "State of Decay 3 Guide: Early Access Release Date, Platforms & FAQ"
 seo_title: "State of Decay 3 Early Access Date, Co-op & FAQ"
-description: "State of Decay 3 launches into PC Early Access on March 2, 2027 via Steam and Xbox PC Game Preview. Price, PS5 and Xbox Series consoles, 4-player co-op and FAQ."
+description: "State of Decay 3 enters PC Early Access on March 2, 2027 via Steam and Xbox PC Game Preview. Price, PS5 and Xbox consoles, 4-player co-op and FAQ."
 header_image: "/images/games/state-of-decay-3-header.webp"
 header_alt: "State of Decay 3 key art showing the State of Decay 3 logo beside a bloodshot zombie against a red background"
 header_credit: "Image: Steam store / Secret Mode"

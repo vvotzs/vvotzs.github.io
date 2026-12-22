@@ -1,7 +1,7 @@
 ---
 title: "Privacy policy"
 seo_title: "Privacy policy"
-description: "BrickSub is a static game-guide site with no accounts and no server-side storage. Analytics is Google Analytics 4 and ads are Google AdSense: off by default in the EEA, UK, Switzerland, Canada, Turkey and Russia, on by default elsewhere, and switchable at any time."
+description: "BrickSub has no accounts or server storage. Google Analytics 4 and AdSense are off by default in the EEA, UK, Switzerland, Canada, Turkey and Russia."
 date: 2026-12-18
 lastmod: 2026-12-18
 ---

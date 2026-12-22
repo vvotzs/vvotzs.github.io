@@ -1,7 +1,7 @@
 ---
 title: "Tropico 7 PC System Requirements: Minimum and Recommended"
 seo_title: "Tropico 7 PC System Requirements"
-description: "Official Tropico 7 PC system requirements from Steam: minimum and recommended OS, processor, memory, graphics, DirectX and storage, with unannounced items marked."
+description: "Official Tropico 7 PC system requirements from Steam: minimum and recommended OS, CPU, memory, graphics, DirectX and storage; unannounced items marked."
 date: "2026-12-18"
 lastmod: "2026-12-18"
 version: "Pre-release · Pre-orders open · Demo until Jan 6"

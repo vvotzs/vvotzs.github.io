@@ -1,7 +1,7 @@
 ---
 title: "Fable (2027) Guide: Release Date, Price, Editions, Game Pass & FAQ"
 seo_title: "Fable Release Date, Price, Editions & FAQ"
-description: "Fable launches February 23, 2027 at 16:00 UTC on Xbox Series X|S, PS5 and PC, with Premium early access from February 18. Game Pass day one, prices, editions, PC specs and FAQ."
+description: "Fable launches Feb 23, 2027 at 16:00 UTC on Xbox Series X|S, PS5 and PC, with Premium early access from Feb 18. Game Pass day one, prices and PC specs."
 header_image: "/images/games/fable-header.webp"
 header_alt: "Fable key art showing a Hero with a sword facing a castle through a glowing forest archway"
 header_credit: "Image: Steam store / Xbox Game Studios"

@@ -1,7 +1,7 @@
 ---
 title: "Wo Long 2: Wings of Ember Guide: Release Date, Price, Editions & FAQ"
 seo_title: "Wo Long 2: Wings of Ember Release Date & FAQ"
-description: "Wo Long 2: Wings of Ember launches March 4, 2027 at 05:00 UTC on PS5, Xbox Series X|S, Switch 2, PC and Game Pass. Prices, editions, Season Pass, co-op and FAQ."
+description: "Wo Long 2: Wings of Ember launches March 4, 2027 at 05:00 UTC on PS5, Xbox Series X|S, Switch 2, PC and Game Pass. Prices, editions, co-op and FAQ."
 header_image: "/images/games/wo-long-2-wings-of-ember-header.webp"
 header_alt: "Wo Long 2: Wings of Ember key art showing a sword-wielding warrior facing a burning battlefield"
 header_credit: "Image: Steam store / Koei Tecmo"

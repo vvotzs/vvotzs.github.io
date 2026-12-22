@@ -1,7 +1,7 @@
 ---
 title: "The Duskbloods Guide: Release Date, Price, Editions & FAQ"
 seo_title: "The Duskbloods Release Date, Price & FAQ"
-description: "The Duskbloods launches March 18, 2027 exclusively on Nintendo Switch 2. Price, Digital Deluxe and $189.99 Collector's Editions, 8-player multiplayer, Game-Key Card and FAQ."
+description: "The Duskbloods launches Mar 18, 2027 exclusively on Nintendo Switch 2. Price, $189.99 Collector's Edition, 8-player multiplayer, Game-Key Card and FAQ."
 header_image: "/images/games/the-duskbloods-header.webp"
 header_alt: "The Duskbloods key art showing the Bloodsworn beneath a red moon and a blood-red sky"
 header_credit: "Image: Nintendo / Nintendo Switch 2 store"

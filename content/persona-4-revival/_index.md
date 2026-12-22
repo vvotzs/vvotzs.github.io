@@ -1,7 +1,7 @@
 ---
 title: "Persona 4 Revival Guide: Release Date, Price, Editions & FAQ"
 seo_title: "Persona 4 Revival Release Date, Price & FAQ"
-description: "Persona 4 Revival launches February 18, 2027 at 05:00 UTC on PS5, Xbox Series X|S, PC and Game Pass, with Switch 2 on May 20. Prices, editions, pre-order bonus and FAQ."
+description: "Persona 4 Revival launches February 18, 2027 at 05:00 UTC on PS5, Xbox Series X|S, PC and Game Pass, with Switch 2 on May 20. Prices, editions and FAQ."
 header_image: "/images/games/persona-4-revival-header.webp"
 header_alt: "Persona 4 Revival key art showing the protagonist and Izanagi against a yellow-and-blue backdrop"
 header_credit: "Image: Steam store / SEGA"

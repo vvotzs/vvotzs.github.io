@@ -1,7 +1,7 @@
 ---
 title: "Road Kings Guide: Release Date, Price, Platforms & FAQ"
 seo_title: "Road Kings Release Date, Price, Platforms & FAQ"
-description: "Road Kings launches March 11, 2027 at 00:00 UTC on PS5, Xbox Series X|S and PC via Steam. $39.99 physical price, Rolling Thunder DLC, editions, Unreal Engine 5, PC specs and FAQ."
+description: "Road Kings launches Mar 11, 2027 at 00:00 UTC on PS5, Xbox Series X|S and PC via Steam. $39.99 physical price, Rolling Thunder DLC, editions and PC specs."
 header_image: "/images/games/road-kings-header.webp"
 header_alt: "Road Kings key art showing a red semi-truck crossing a coastal bridge at sunset"
 header_credit: "Image: Steam store / Focus Entertainment"

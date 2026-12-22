@@ -1,7 +1,7 @@
 ---
 title: "Is Armatus on Game Pass or PS Plus? Official Answer"
 seo_title: "Is Armatus on Game Pass or PS Plus?"
-description: "Armatus launches on Xbox Game Pass day one, January 7, 2027, alongside its release on PC, PS5, Xbox Series X|S and Switch 2. No PS Plus catalog release has been announced."
+description: "Armatus launches on Xbox Game Pass day one, January 7, 2027, alongside PC, PS5, Xbox Series X|S and Switch 2. No PS Plus catalog release is announced."
 date: "2026-12-18"
 lastmod: "2026-12-18"
 version: "Pre-release · Wishlist open"

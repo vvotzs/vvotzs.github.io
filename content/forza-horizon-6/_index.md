@@ -1,7 +1,7 @@
 ---
 title: "Forza Horizon 6 on PS5: Release Date, Price, Editions & FAQ"
 seo_title: "Forza Horizon 6 PS5 Release Date, Price & FAQ"
-description: "Forza Horizon 6 comes to PS5 on January 26, 2027 at 16:00 UTC, with Premium Early Access on January 21. PS5 prices, editions, cross-play, expansion and FAQ."
+description: "Forza Horizon 6 comes to PS5 on January 26, 2027 at 16:00 UTC, with Premium Early Access on January 21. PS5 prices, editions, crossplay and FAQ."
 header_image: "/images/games/forza-horizon-6-header.webp"
 header_alt: "Forza Horizon 6 key art showing a red sports car and an SUV on a snowy Japanese road below Mount Fuji"
 header_credit: "Image: forza.net / Playground Games"
