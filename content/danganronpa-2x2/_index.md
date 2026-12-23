@@ -34,6 +34,13 @@ faq:
     a: "No live player count yet — the game has not launched, and Steam does not publish live player counts for unreleased games."
   - q: "What is in the $79.99 Danganronpa 2x2 Digital Deluxe Edition?"
     a: "The same base game as the $59.99 Standard Edition, plus the Digital Deluxe App: Photo Studio, Artwork Gallery, Sound Gallery, Character Gallery and the Special Trial Version. See the editions guide."
+video:
+  id: "kaYwJ6wq5cs"
+  title: "Danganronpa 2x2 - Introduction Trailer"
+  description: "Official Danganronpa 2x2 introduction trailer from Spike Chunsoft, published September 9, 2026 for the January 14, 2027 release."
+  upload_date: "2026-09-09T15:01:00Z"
+  duration: "PT1M47S"
+  thumbnail: "/images/games/danganronpa-2x2-trailer.webp"
 ---
 
 ## What is Danganronpa 2x2?

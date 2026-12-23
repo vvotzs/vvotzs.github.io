@@ -32,6 +32,12 @@ faq:
     a: "Not yet — the game launches January 28, 2027, so there are no post-launch patch notes."
   - q: "How many people are playing Dark Heresy on Steam?"
     a: "No live player count yet — the game has not launched, and Steam does not publish live player counts for unreleased games."
+video:
+  id: "PKccIqfBskc"
+  title: "Release Date Trailer | Warhammer 40,000: Dark Heresy"
+  description: "Official Warhammer 40,000: Dark Heresy release date trailer from Owlcat Games, published November 9, 2026 announcing the January 28, 2027 launch."
+  upload_date: "2026-11-09T15:55:06Z"
+  thumbnail: "/images/games/warhammer-40000-dark-heresy-trailer.webp"
 ---
 
 ## What is Warhammer 40,000: Dark Heresy?

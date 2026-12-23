@@ -30,6 +30,13 @@ faq:
     a: "Not yet — Armatus launches January 7, 2027, so there are no post-launch patch notes."
   - q: "How many people are playing Armatus on Steam?"
     a: "No live player count yet — the game has not launched, and Steam does not publish live player counts for unreleased games; the chart starts after release."
+video:
+  id: "wHS8FhjKEo0"
+  title: "Armatus | Launch Trailer"
+  description: "Official Armatus launch trailer from publisher Fictions, released December 16, 2026 ahead of the January 7, 2027 launch."
+  upload_date: "2026-12-16T17:00:00Z"
+  duration: "PT1M11S"
+  thumbnail: "/images/games/armatus-trailer.webp"
 ---
 
 ## What is Armatus?

@@ -34,6 +34,13 @@ faq:
     a: "There are no post-launch patch notes for the full game yet — TankRat launches January 15, 2027. The Steam demo has two patches: 0.0.90638 (December 18, 2026) upgraded DLSS to 310.9.16, FSR to 4.1.2 and XeSS to 3.0.2 and fixed stability, UI and gameplay issues; 0.0.90705 (December 19, 2026) fixed the outdated-driver pop-up, blurry Photo Mode shots as a Shell and tutorial battery outlines."
   - q: "How many people are playing TankRat on Steam?"
     a: "No live player count yet — the game has not launched, and Steam does not publish live player counts for unreleased games."
+video:
+  id: "RtZDfIqxbYE"
+  title: "TankRat | Release Date Trailer"
+  description: "Official TankRat release date trailer from the TankRat YouTube channel, published August 25, 2026 for the January 15, 2027 launch."
+  upload_date: "2026-08-25T17:47:30Z"
+  duration: "PT1M40S"
+  thumbnail: "/images/games/tankrat-trailer.webp"
 ---
 
 ## What is TankRat?

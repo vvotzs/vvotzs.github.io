@@ -38,6 +38,13 @@ faq:
     a: "No live player count yet — the game has not launched, and Steam does not publish live player counts for unreleased games."
   - q: "Can you choose English-only or Japanese-only voice acting?"
     a: "No — SEGA says the voice language cannot be changed; the game uses one mixed English-and-Japanese voice track, with subtitles in 13 languages."
+video:
+  id: "rZlWHjOdXo4"
+  title: "STRANGER THAN HEAVEN | First Official Trailer"
+  description: "Official first trailer for STRANGER THAN HEAVEN from SEGA Asia (EN), published May 7, 2026."
+  upload_date: "2026-05-07T00:08:47Z"
+  duration: "PT4M58S"
+  thumbnail: "/images/games/stranger-than-heaven-trailer.webp"
 ---
 
 ## What is Stranger Than Heaven?

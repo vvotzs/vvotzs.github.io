@@ -30,6 +30,13 @@ faq:
     a: "Not yet — the game launches January 28, 2027, so there are no post-launch patch notes."
   - q: "How many people are playing Tropico 7 on Steam?"
     a: "No live player count yet — the game has not launched, and Steam does not publish live player counts for unreleased games."
+video:
+  id: "tSDS-1HDFas"
+  title: "Tropico 7 | Pre-Order Trailer (US)"
+  description: "Official Tropico 7 pre-order trailer from Kalypso Media, published October 20, 2026."
+  upload_date: "2026-10-20T09:07:52Z"
+  duration: "PT30S"
+  thumbnail: "/images/games/tropico-7-trailer.webp"
 ---
 
 ## What is Tropico 7?

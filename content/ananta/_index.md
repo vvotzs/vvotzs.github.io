@@ -44,6 +44,13 @@ faq:
     a: "No live player count yet — the game has not launched, and Steam does not publish live player counts for unreleased games."
   - q: "Are there Ananta redeem codes?"
     a: "No official Ananta redeem codes have been published on @Ananta_EN, Discord or anantagame.com as of December 18, 2026; pre-registration milestone rewards are not codes."
+video:
+  id: "VnFwQQD3z1U"
+  title: "ANANTA Game Overview Trailer"
+  description: "Official ANANTA Game Overview Trailer from the Ananta YouTube channel, showing Story Mode in Nova City and Lingyun ahead of the January 15, 2027 launch."
+  upload_date: "2026-12-08T04:05:24Z"
+  duration: "PT8M13S"
+  thumbnail: "/images/games/ananta-trailer.webp"
 ---
 
 ## What is Ananta?

@@ -40,6 +40,12 @@ faq:
     a: "Deck-building is a core system: you collect new Command cards by beating powerful enemies, enhance cards, and hands-on coverage says you can edit your deck in the demo. Aniplex has said each Servant has its own card pool and you build within it, and that the developers limited freedom to keep the game balanced. Deck size limits, card removal and the full card pool at launch have not been announced."
   - q: "Are there healing cards in the Fate/EXTRA Record demo?"
     a: "Review coverage says healing in the demo comes from items such as Ether Drinks and from Code Cast rather than healing Command Cards; TYPE-MOON has not said whether healing Command Cards appear later. The official trial page notes the demo differs from the full game in some respects."
+video:
+  id: "rADbp-MwLdY"
+  title: "Fate/EXTRA Record - Digital Pre-Order & Demo Release Date Announcement Trailer"
+  description: "Official Fate/EXTRA Record digital pre-order and demo release date announcement trailer from TYPE-MOON GAMES, published December 3, 2026."
+  upload_date: "2026-12-03T23:00:00Z"
+  thumbnail: "/images/games/fate-extra-record-trailer.webp"
 ---
 
 ## What is Fate/EXTRA Record?

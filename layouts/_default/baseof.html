@@ -49,6 +49,11 @@
   {{- with $shareImage }}{{ $ld = merge $ld (dict "image" (. | absURL)) }}{{ end -}}
   <script type="application/ld+json">{{ $ld | jsonify | safeJS }}</script>
   {{- end }}
+  {{- with .Params.video }}
+  {{- $vid := dict "@context" "https://schema.org" "@type" "VideoObject" "name" .title "description" .description "thumbnailUrl" (slice (.thumbnail | absURL)) "uploadDate" .upload_date "embedUrl" (printf "https://www.youtube-nocookie.com/embed/%s" .id) -}}
+  {{- with .duration }}{{ $vid = merge $vid (dict "duration" .) }}{{ end -}}
+  <script type="application/ld+json">{{ $vid | jsonify | safeJS }}</script>
+  {{- end }}
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -60,5 +65,8 @@
   <script src="/assets/js/countdown.js" defer></script>
   <script src="/assets/js/local-time.js" defer></script>
   <script src="/assets/js/search.js" defer></script>
+  {{- if or .Params.video (in .RawContent "yt-facade") }}
+  <script src="/assets/js/yt-facade.js" defer></script>
+  {{- end }}
 </body>
 </html>

@@ -33,6 +33,13 @@ faq:
     a: "No — no Xbox Game Pass or PS Plus catalog release has been announced, and on PS5 a PS Plus subscription is required for the 4-player online co-op."
   - q: "Does Titan Quest II have crossplay?"
     a: "Crossplay and cross-save between PC, PS5 and Xbox Series X|S have not been announced; PC Early Access has 4-player online co-op, as covered in the platforms, crossplay and cross-save guide."
+video:
+  id: "Qp_vD4Xza8A"
+  title: "Titan Quest II | Release Date Trailer"
+  description: "Official Titan Quest II release date trailer from THQ Nordic, published September 23, 2026 for the January 19, 2027 launch."
+  upload_date: "2026-09-23T13:02:44Z"
+  duration: "PT1M16S"
+  thumbnail: "/images/games/titan-quest-2-trailer.webp"
 ---
 
 ## What is Titan Quest II?

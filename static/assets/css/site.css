@@ -754,26 +754,44 @@ html.ga-debug .ga-slot:has(ins.adsbygoogle[data-ad-status="filled"])::after { di
 .pilot-hub-body > h2:first-child { margin-top: 4px; }
 
 /* Click-to-load YouTube facade (no YouTube request until play is pressed) */
-.yt-facade { position: relative; margin: 14px 0 6px; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: var(--panel-2); }
-.yt-facade-link { position: relative; display: block; line-height: 0; text-decoration: none; }
-.yt-facade-thumb { position: relative; display: block; line-height: 0; }
-.yt-facade-link img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
+.yt-facade {
+  position: relative; width: 100%; aspect-ratio: 16 / 9;
+  margin: 14px 0 6px; border: 1px solid var(--line); border-radius: 12px;
+  overflow: hidden; background: var(--panel-2);
+  transition: border-color .18s ease, box-shadow .18s ease;
+}
+.yt-facade:hover, .yt-facade:focus-within { border-color: var(--accent-line); box-shadow: 0 6px 20px rgba(20, 20, 20, .10); }
+.yt-facade-link { position: absolute; inset: 0; display: block; line-height: 0; text-decoration: none; }
+.yt-facade-thumb { position: absolute; inset: 0; display: block; line-height: 0; }
+.yt-facade-link img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .3s ease; }
+.yt-facade-link:hover img, .yt-facade-link:focus-visible img { transform: scale(1.02); }
+.yt-facade-link:focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; border-radius: 12px; }
 .yt-play {
   position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
-  width: 66px; height: 46px; border-radius: 12px;
+  width: 72px; height: 50px; border-radius: 14px;
   display: flex; align-items: center; justify-content: center;
-  background: rgba(20, 20, 20, .82); color: #fff; font-size: 20px; line-height: 1;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, .28);
+  background: rgba(20, 20, 20, .84); color: #fff; font-size: 21px; line-height: 1;
+  box-shadow: 0 6px 22px rgba(0, 0, 0, .32);
+  transition: background-color .18s ease, transform .18s ease;
 }
-.yt-facade-link:hover .yt-play { background: var(--accent); }
+.yt-facade-link:hover .yt-play, .yt-facade-link:focus-visible .yt-play { background: var(--accent); transform: translate(-50%, -50%) scale(1.06); }
 .yt-watch {
-  display: block; padding: 8px 12px; border-top: 1px solid var(--line); background: #fff;
-  font-family: var(--font); font-size: 12px; font-weight: 700; line-height: 1.35; letter-spacing: .01em;
-  color: var(--ink-2); text-align: right;
+  position: absolute; right: 10px; bottom: 10px;
+  display: block; padding: 5px 9px; border-radius: 8px; background: rgba(255, 255, 255, .92);
+  font-family: var(--font); font-size: 11.5px; font-weight: 700; line-height: 1.25; letter-spacing: .01em;
+  color: var(--ink-2); text-align: right; box-shadow: 0 2px 8px rgba(0, 0, 0, .12);
+  transition: color .18s ease, background-color .18s ease;
 }
-.yt-facade-link:hover .yt-watch { color: var(--accent); }
+.yt-facade-link:hover .yt-watch, .yt-facade-link:focus-visible .yt-watch { color: var(--accent); background: #fff; }
+.yt-facade.is-playing .yt-facade-link { display: none; }
+.yt-facade iframe { position: absolute; inset: 0; z-index: 2; display: block; width: 100%; height: 100%; border: 0; background: #000; opacity: 0; transition: opacity .25s ease; }
+.yt-facade.is-ready iframe { opacity: 1; }
 .yt-frame { position: relative; aspect-ratio: 16 / 9; background: #000; }
 .yt-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+@media (prefers-reduced-motion: reduce) {
+  .yt-facade, .yt-facade-link img, .yt-play, .yt-watch, .yt-facade iframe { transition: none; }
+  .yt-facade-link:hover img, .yt-facade-link:focus-visible img { transform: none; }
+}
 .media-credit { margin: 4px 0 14px; font-size: 12.5px; line-height: 1.45; color: var(--ink-3); }
 
 /* Vertical key-dates timeline */

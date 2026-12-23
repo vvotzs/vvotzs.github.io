@@ -32,6 +32,13 @@ faq:
     a: "Only inside two families: Switch and Switch 2 play together, and Xbox (Xbox One / Xbox Series X|S) and Xbox on PC play together. Steam and PS5 are same-platform only; see the crossplay guide."
   - q: "Can you start Witchbrook co-op immediately?"
     a: "Not from the very start — multiplayer unlocks after you enrol at Witchbrook College and start a witch business, usually within a couple of in-game days; see the crossplay guide."
+video:
+  id: "upnkhFNuD_w"
+  title: "Witchbrook - Release Date Trailer"
+  description: "Official Witchbrook release date trailer from Chucklefish, published October 28, 2026 for the January 28, 2027 launch."
+  upload_date: "2026-10-28T14:03:08Z"
+  duration: "PT2M8S"
+  thumbnail: "/images/games/witchbrook-trailer.webp"
 ---
 
 ## What is Witchbrook?

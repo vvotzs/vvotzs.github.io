@@ -3,16 +3,16 @@ title: "Privacy policy"
 seo_title: "Privacy policy"
 description: "BrickSub has no accounts or server storage. Google Analytics 4 and AdSense are off by default in the EEA, UK, Switzerland, Canada, Turkey and Russia."
 date: 2026-12-18
-lastmod: 2026-12-18
+lastmod: 2026-12-23
 ---
 
-Last updated December 18, 2026.
+Last updated December 23, 2026.
 
 ## Short version
 
 BrickSub is a static site: no accounts, no sign-in, no backend database, no comment box, no contact form. Reading a guide needs no personal details, and nothing you type into a page is sent to us.
 
-Two Google scripts run on the site — Google Analytics 4 and Google AdSense — plus Cloudflare's cookieless traffic counter. Advertising and analytics cookies are **off by default in the EEA, the UK, Switzerland, Canada, Turkey and Russia**, and on by default elsewhere. Either way you can switch them off in **Cookie settings** in the footer; the choice is remembered in your browser only.
+Two Google scripts run on the site — Google Analytics 4 and Google AdSense — plus Cloudflare's cookieless traffic counter. Advertising and analytics cookies are **off by default in the EEA, the UK, Switzerland, Canada, Turkey and Russia**, and on by default elsewhere. Either way you can switch them off in **Cookie settings** in the footer; the choice is remembered in your browser only. A YouTube trailer player is loaded only after you click Play on a game hub page.
 
 ## No sign-in data
 
@@ -24,7 +24,8 @@ There are no accounts and no membership. Every page is plain HTML built before p
 - **Google AdSense** (publisher ID `ca-pub-6092071115962598`, ad unit `4414926028`): serves the advertisements marked "Advertisements" on guide pages. The loader is requested asynchronously from every page head, and before it runs the page sets Google's Consent Mode v2 defaults for the visitor's region: nothing granted in the EEA, the UK, Switzerland, Canada, Turkey and Russia; granted elsewhere, including the United States, Japan, Hong Kong, Taiwan, Korea and Australia. Where ads are denied, no advertising cookies are set and no personalised ads are served until you allow them in the consent panel or in Google's own consent message.
 - **Google's consent message** (`fundingchoicesmessages.google.com`): the AdSense privacy message that asks visitors in the EEA, the UK and Switzerland about advertising cookies.
 - **Cloudflare Web Analytics** (`static.cloudflareinsights.com`): a cookieless page counter used to see whether the site loads at all. It sets no cookie and builds no profile of you across sites.
-- **Nothing else.** No fonts, scripts or images are loaded from third parties beyond the four services above. Game information is text and locally hosted store header images; we do not embed videos or external widgets.
+- **YouTube trailer previews** (`www.youtube-nocookie.com`): game hub pages show a locally hosted trailer preview image with a Play button, and the page requests nothing from YouTube on load. On hover, touch or focus the page preconnects to `www.youtube-nocookie.com` and `i.ytimg.com` (a connection warm-up only — no cookie is set and no viewing data is sent). Only after you click Play does the page load the official YouTube player from the privacy-enhanced `youtube-nocookie.com` domain, which from then on receives your IP address and browser details and may set its own cookies under the [Google Privacy Policy](https://policies.google.com/privacy).
+- **Nothing else.** No fonts, scripts or images are loaded from third parties beyond the services above. Game information is text, locally hosted store header images and locally hosted trailer preview images; we do not embed any other videos or external widgets.
 
 ## What is stored in your browser
 
