@@ -1357,7 +1357,8 @@ SECURITY_CSP = " ".join([
     " https://*.adtrafficquality.google https://*.google.com"
     " https://www.googletagmanager.com https://*.googleadservices.com"
     " https://*.googletagservices.com https://*.2mdn.net https://csp.withgoogle.com"
-    " https://fundingchoicesmessages.google.com;",
+    " https://fundingchoicesmessages.google.com"
+    " https://www.youtube-nocookie.com;",
     "worker-src 'self' blob:;",
     "manifest-src 'self'",
 ])
