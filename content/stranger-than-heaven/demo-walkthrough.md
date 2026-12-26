@@ -1,9 +1,9 @@
 ---
 title: "Stranger Than Heaven Prologue Demo Walkthrough: Confirmed Scope and Verification Limits"
-seo_title: "Stranger Than Heaven Demo: How to Play Free & Walkthrough"
-description: "How to play the Stranger Than Heaven demo free on PS5 & Xbox: walkthrough, combination lock & substories status, PC date, save bonus."
+seo_title: "How to Play Stranger Than Heaven Demo: Walkthrough"
+description: "How to play the Stranger Than Heaven demo free on PS5 & Xbox: walkthrough, length, chapters, combination lock & substories status, PC date, save bonus."
 date: 2026-12-18
-lastmod: 2026-12-22
+lastmod: 2026-12-25
 version: "Prologue Demo · Released December 17, 2026"
 weight: 3
 group: "Prologue Demo"
@@ -115,3 +115,11 @@ Yes. The PlayStation Store lists the Prologue Demo as a Free Demo and the Micros
 ### Where is the Stranger Than Heaven demo combination lock code?
 
 SEGA has not published a combination lock code or hint for the Prologue Demo, and BrickSub has not verified one in the demo, so this page does not list a code. See [Combination Lock: code status](#combination-lock-code-status).
+
+### How long is the Stranger Than Heaven demo?
+
+SEGA has not announced an official length for the Prologue Demo (checked December 25, 2026). SEGA's Prologue Demo announcement and the PS5 and Xbox store listings describe what is in the demo — the opening in 1915 Kokura, the left/right-body combat system, ability and weapon upgrades, side stories, missions and minigames — but none of them gives a completion time. BrickSub will add a length only when SEGA publishes one, not a guess.
+
+### How many chapters are in the Stranger Than Heaven demo?
+
+SEGA has not published a chapter or mission count for the Prologue Demo. The official description only says the demo covers the beginning of the story in 1915 Kokura plus side stories, missions and minigames — see [What is not verified yet](#what-is-not-verified-yet).

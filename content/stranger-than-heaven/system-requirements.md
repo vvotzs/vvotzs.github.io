@@ -1,9 +1,9 @@
 ---
 title: "Stranger Than Heaven PC System Requirements: Minimum and Recommended"
-seo_title: "Stranger Than Heaven PC System Requirements"
+seo_title: "Stranger Than Heaven System Requirements: PC Specs"
 description: "Official Stranger Than Heaven PC specs from Steam: Windows 11, 10 GB RAM, RTX 2060 / RX 5600 XT / Arc A580 minimum, RTX 4070 recommended, 65 GB storage."
 date: 2026-12-18
-lastmod: 2026-12-18
+lastmod: 2026-12-25
 version: "Pre-release · PC specs from Steam listing"
 weight: 2
 group: "Launch guides"
@@ -68,6 +68,20 @@ SEGA published the PC system requirements for Stranger Than Heaven on the game's
 - **The minimum tier expects an upscaler.** 40 FPS at 1080p on Low is only quoted with an upscaler switched on. For native 1080p at 60 FPS on High, the recommended GPUs are the target.
 - **65 GB on both tiers.** Storage is the same for minimum and recommended, so plan for 65 GB of free space either way.
 - **Controller support.** Steam lists full controller support, including DualShock and DualSense controllers, plus keyboard-only play and adjustable difficulty/text size options.
+
+## Storage size (GB) and download size
+
+### How much storage does Stranger Than Heaven need?
+
+**65 GB** of available space on PC, listed by Steam for both the minimum and recommended tiers. Steam lists the same 65 GB for the minimum and recommended specifications.
+
+### Is a PS5 or Xbox download size announced?
+
+Not yet. As of December 25, 2026, the PlayStation Store and Xbox store pages for Stranger Than Heaven do not list a download size, and neither does the official SEGA site.
+
+### Can my PC run Stranger Than Heaven?
+
+Compare your PC with the minimum tier above: Windows 11 (64-bit), a Core i5-8400 or Ryzen 5 2500X, 10 GB RAM, an RTX 2060 / RX 5600 XT / Arc A580 and 65 GB of free space, with a CPU that supports AVX2 and SSE4.2. If any of those is missing, the game is below the listed minimum.
 
 ## Not yet announced
 
