@@ -2,15 +2,14 @@
 {{- $gameSec := site.GetPage (printf "/%s" .Section) -}}
 {{- $isGuide := and $gameSec (or $gameSec.Params.appid $gameSec.Params.header_image) -}}
 {{- if $isGuide }}
+{{- $content := .Content -}}
+{{- $h2s := findRE "(?s)<h2[^>]*>.*?</h2>" $content -}}
 <article class="guide">
   <div class="guide-layout">
     <div class="guide-main">
       <div class="wrap-narrow">
-        <nav class="breadcrumb" aria-label="Breadcrumb">
-          <a href="/">Home</a><span aria-hidden="true">/</span>
-          <a href="{{ .Parent.RelPermalink }}">{{ .Parent.Params.nav | default .Parent.Title }}</a><span aria-hidden="true">/</span>
-          <span aria-current="page">{{ .Title }}</span>
-        </nav>
+        {{- partial "breadcrumb.html" . -}}
+        {{- partial "subpage-nav.html" . -}}
 
         <header class="guide-header">
           <p class="eyebrow">{{ .Parent.Params.nav | default .Parent.Title }} guide</p>
@@ -55,14 +54,38 @@
         {{- /* Single countdown per page: when the release-time module above already renders
                a countdown (.local-time-box), the standalone box is skipped. */ -}}
         {{- if and (eq .File.ContentBaseName "release-date") (not (.Scratch.Get "pilotCountdown")) }}
+        {{- if and $gameSec.Params.release_utc (in $gameSec.Params.release_display "UTC") (not (in $gameSec.Params.release_display "not announced")) }}
+        <div class="local-time-box local-time-box-guide">
+          <div class="local-time-main">
+            <p class="local-time-label">In your timezone</p>
+            <p class="local-time-value" data-local-time data-release-utc="{{ $gameSec.Params.release_utc }}">{{ $gameSec.Params.release_display }}</p>
+          </div>
+        </div>
+        {{- end }}
         <div class="countdown-box release-countdown">
           <span class="countdown-label">Countdown to release · {{ .Parent.Params.release_display }}</span>
           <span class="countdown" data-countdown data-release-utc="{{ .Parent.Params.release_utc }}" data-released-text="Out now">Calculating…</span>
         </div>
         {{- end }}
 
+        {{- /* Collapsible table of contents for long guides (more than 4 H2 headings). */ -}}
+        {{- if gt (len $h2s) 4 }}
+        <details class="guide-toc">
+          <summary>Contents <span class="guide-toc-count">({{ len $h2s }} sections)</span></summary>
+          <ol class="guide-toc-list">
+            {{- range $h2s }}
+              {{- $id := replaceRE `(?s).*?\bid="([^"]+)".*` "$1" . -}}
+              {{- $text := replaceRE `<[^>]+>` "" . | htmlUnescape | strings.TrimSpace -}}
+              {{- if ne $id . }}
+            <li><a href="#{{ $id }}">{{ $text }}</a></li>
+              {{- end }}
+            {{- end }}
+          </ol>
+        </details>
+        {{- end }}
+
         <div class="prose">
-          {{ .Content }}
+          {{ $content }}
         </div>
       </div>
 
@@ -101,6 +124,8 @@
           </ul>
         </section>
         {{- end }}
+
+        {{- partial "game-links.html" . -}}
       </div>
     </div>
 
@@ -113,9 +138,7 @@
 {{- else }}
 <article class="page-simple">
   <div class="wrap-narrow">
-    <nav class="breadcrumb" aria-label="Breadcrumb">
-      <a href="/">Home</a><span aria-hidden="true">/</span><span aria-current="page">{{ .Title }}</span>
-    </nav>
+    {{- partial "breadcrumb.html" . -}}
     <header class="guide-header">
       <h1>{{ .Title }}</h1>
       {{- with .Description }}<p class="lede">{{ . }}</p>{{ end }}

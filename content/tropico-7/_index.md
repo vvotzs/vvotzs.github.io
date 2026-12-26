@@ -1,6 +1,6 @@
 ---
 title: "Tropico 7 Guides: Release Date, System Requirements & Editions"
-seo_title: "Tropico 7 Guides: Release Date, Specs, Price & FAQ"
+seo_title: "Tropico 7 Guides: Release Date, Specs & Price"
 description: "Tropico 7 releases January 28, 2027 on PC, PS5, Xbox Series X|S and Switch 2, day one on Game Pass. Guides to launch time, PC specs, editions and prices."
 header_image: "/images/games/tropico-7-header.webp"
 header_alt: "Steam store header image for Tropico 7, showing El Presidente on a tropical island"

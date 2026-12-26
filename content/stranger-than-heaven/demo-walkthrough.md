@@ -1,6 +1,6 @@
 ---
 title: "Stranger Than Heaven Prologue Demo Walkthrough: Confirmed Scope and Verification Limits"
-seo_title: "How to Play Stranger Than Heaven Demo: Walkthrough"
+seo_title: "How to Play Stranger Than Heaven Demo Guide"
 description: "How to play the Stranger Than Heaven demo free on PS5 & Xbox: walkthrough, length, chapters, combination lock & substories status, PC date, save bonus."
 date: 2026-12-18
 lastmod: 2026-12-25
@@ -27,16 +27,14 @@ sources:
   - title: "SEGA — STRANGER THAN HEAVEN - Play the Prologue Demo (YouTube)"
     url: "https://www.youtube.com/watch?v=9ER340WZoxY"
 ---
-
 ## How to play the Stranger Than Heaven demo
 
 **Quick answer:** The Prologue Demo is free and out now on **PS5 and Xbox Series X|S** (December 17, 2026). Open your console's store, search for **STRANGER THAN HEAVEN Prologue Demo**, choose the Free Demo listing from SEGA, download it and launch it — no pre-order or purchase is needed. The **PC (Steam) demo is not out yet**: SEGA says it arrives with the full game on **January 15, 2027**. Demo saves carry over to the full game and unlock the **Bamboo Bokuto** weapon.
 
 - **Download and start:** the PS5 and Xbox store steps are in [how to download the Prologue Demo](/stranger-than-heaven/demo-download/).
 - **What you play:** the opening in 1915 Kokura, the left/right-body combat system, ability upgrades and weapon training, side stories and minigames — see [what the Prologue Demo includes](#what-the-prologue-demo-includes-official).
-- **Stuck inside the demo?** Jump to [core combat tips](#the-leftright-body-combat-system), [Combination Lock status](#combination-lock-code-status) or [Substories status](#substories-status).
+- **Stuck inside the demo?** Jump to [core combat tips](#the-leftright-body-combat-system), or expand [what is not verified yet](#what-is-not-verified-yet) at the end of this page for SEGA's unpublished items.
 
-> **Why this page does not have a mission-by-mission route:** BrickSub only publishes facts confirmed by the publisher or verified in-game. SEGA has not released a mission list, boss guide or chapter breakdown for the Prologue Demo, and we have not played the demo for this page, so this guide does not invent mission order, boss names or step-by-step routes. Below is the demo's officially confirmed scope and gameplay systems; anything else is deliberately left out rather than guessed.
 
 ## What the Prologue Demo includes (official)
 
@@ -68,32 +66,6 @@ SEGA says the demo includes a selection of side stories, missions and minigames 
 
 {{< ad >}}
 
-## Combination Lock: code status
-
-SEGA has not published a combination lock code, hint or solution for the Prologue Demo, and BrickSub has not verified the code in the demo itself, so this guide does not list a number. We will add the solution only once it is confirmed in the demo as played or in an official SEGA source — not from another guide's guess. Until then, treat any code as unverified.
-
-## Substories status
-
-SEGA's official description says the Prologue Demo includes **side stories and missions throughout Kokura**, plus a selection of side activities and minigames. SEGA has not published a list, names or a count of the substories, and we have not verified them in-game, so this guide does not guess how many there are or where each one starts.
-
-## What is not verified yet
-
-So that this page never misleads you, these are the things SEGA has **not** officially published and that we could **not** verify ourselves:
-
-- The order and number of missions in the demo
-- Names and strategies of enemies, bosses or minibosses
-- Collectible locations or missable items
-- A specific list of side stories or minigames
-- A combination lock code or other puzzle solution
-- Exact demo completion time
-- Whether the demo covers content beyond Kokura (SEGA says the demo covers the opening and Kokura; the later eras are not listed as demo content)
-- Difficulty options or accessibility settings in the demo
-- A trophy or achievement list for the demo
-- The exact point where the demo ends
-- Whether the PC demo on Steam will contain the same content on January 15, 2027
-
-We will only add step-by-step sections once they can be confirmed against the game as played or against an official SEGA source.
-
 ## Before you start the demo
 
 - **Feeling out the controls is the point.** SEGA's own description centres on controlling the two sides of Daito's body independently — spend your first fights testing the left and right controls and guard options.
@@ -114,7 +86,7 @@ Yes. The PlayStation Store lists the Prologue Demo as a Free Demo and the Micros
 
 ### Where is the Stranger Than Heaven demo combination lock code?
 
-SEGA has not published a combination lock code or hint for the Prologue Demo, and BrickSub has not verified one in the demo, so this page does not list a code. See [Combination Lock: code status](#combination-lock-code-status).
+SEGA has not published a combination lock code or hint for the Prologue Demo, and BrickSub has not verified one in the demo, so this page does not list a code. See [what is not verified yet](#what-is-not-verified-yet).
 
 ### How long is the Stranger Than Heaven demo?
 
@@ -123,3 +95,37 @@ SEGA has not announced an official length for the Prologue Demo (checked Decembe
 ### How many chapters are in the Stranger Than Heaven demo?
 
 SEGA has not published a chapter or mission count for the Prologue Demo. The official description only says the demo covers the beginning of the story in 1915 Kokura plus side stories, missions and minigames — see [What is not verified yet](#what-is-not-verified-yet).
+
+<details class="verify-limits" id="what-is-not-verified-yet">
+<summary>What is not verified yet — and what SEGA has not published (expand)</summary>
+
+So that this page never misleads you, these are the things SEGA has **not** officially published and that we could **not** verify ourselves:
+
+- The order and number of missions in the demo
+- Names and strategies of enemies, bosses or minibosses
+- Collectible locations or missable items
+- A specific list of side stories or minigames
+- A combination lock code or other puzzle solution
+- Exact demo completion time
+- Whether the demo covers content beyond Kokura (SEGA says the demo covers the opening and Kokura; the later eras are not listed as demo content)
+- Difficulty options or accessibility settings in the demo
+- A trophy or achievement list for the demo
+- The exact point where the demo ends
+- Whether the PC demo on Steam will contain the same content on January 15, 2027
+
+We will only add step-by-step sections once they can be confirmed against the game as played or against an official SEGA source.
+
+### Combination Lock: code status
+
+SEGA has not published a combination lock code, hint or solution for the Prologue Demo, and BrickSub has not verified the code in the demo itself, so this guide does not list a number. We will add the solution only once it is confirmed in the demo as played or in an official SEGA source — not from another guide's guess. Until then, treat any code as unverified.
+
+### Substories status
+
+SEGA's official description says the Prologue Demo includes **side stories and missions throughout Kokura**, plus a selection of side activities and minigames. SEGA has not published a list, names or a count of the substories, and we have not verified them in-game, so this guide does not guess how many there are or where each one starts.
+
+### Why this page does not have a mission-by-mission route
+
+**Why this page does not have a mission-by-mission route:** BrickSub only publishes facts confirmed by the publisher or verified in-game. SEGA has not released a mission list, boss guide or chapter breakdown for the Prologue Demo, and we have not played the demo for this page, so this guide does not invent mission order, boss names or step-by-step routes. Below is the demo's officially confirmed scope and gameplay systems; anything else is deliberately left out rather than guessed.
+
+</details>
+

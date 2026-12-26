@@ -1,6 +1,6 @@
 ---
 title: "Stranger Than Heaven Prologue Demo: Does Save Data Carry Over to the Full Game?"
-seo_title: "Stranger Than Heaven Demo Save Data: Does It Carry Over?"
+seo_title: "Stranger Than Heaven Demo Save Transfer Guide"
 description: "Stranger Than Heaven Prologue Demo save data carries over to the full game and unlocks the Bamboo Bokuto weapon, SEGA confirms. What is not confirmed."
 date: 2026-12-18
 lastmod: 2026-12-22

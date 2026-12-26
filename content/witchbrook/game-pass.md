@@ -1,6 +1,6 @@
 ---
 title: "Is Witchbrook on Game Pass or PS Plus? Official Answer"
-seo_title: "Is Witchbrook on Game Pass or PS Plus? Yes, Day One"
+seo_title: "Is Witchbrook on Game Pass or PS Plus?"
 description: "Yes — Witchbrook is coming to Xbox Game Pass day one, January 28, 2027, on PC, PS5, Xbox and Switch. No PS Plus catalog release has been announced."
 date: "2026-12-18"
 lastmod: "2026-12-21"

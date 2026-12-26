@@ -1,0 +1,17 @@
+{{- /* Prominent guide-navigation grid on a game hub (listed just below the first screen).
+       Only renders when the game has at least one subpage. */ -}}
+{{- $pages := .Pages.ByWeight -}}
+{{- if $pages -}}
+{{- $nav := .Params.nav | default .Title -}}
+<nav class="hub-nav-grid" aria-label="{{ $nav }} guide navigation">
+  <h2 class="hub-nav-title">All {{ $nav }} guides</h2>
+  <div class="hub-nav-grid-list">
+    {{- range $pages }}
+    <a class="hub-nav-card" href="{{ .RelPermalink }}">
+      <span class="hub-nav-card-label">{{ partial "page-label.html" . }}</span>
+      <span class="hub-nav-card-desc">{{ .Description }}</span>
+    </a>
+    {{- end }}
+  </div>
+</nav>
+{{- end -}}

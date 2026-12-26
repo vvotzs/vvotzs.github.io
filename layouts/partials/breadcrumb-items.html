@@ -1,0 +1,38 @@
+{{- /* Unified breadcrumb trail: Home / Games / {Month} / {Game} [/ {Subpage}].
+       Returns a slice of dicts {name, url}. Used by breadcrumb.html (visible nav)
+       and baseof.html (BreadcrumbList JSON-LD). */ -}}
+{{- $page := . -}}
+{{- $items := slice -}}
+{{- if not $page.IsHome -}}
+  {{- $items = $items | append (dict "name" "Home" "url" "/") -}}
+  {{- if eq $page.RelPermalink "/games/" -}}
+    {{- $items = $items | append (dict "name" "Games" "url" "/games/") -}}
+  {{- else -}}
+    {{- $slug := $page.Section -}}
+    {{- $hub := false -}}
+    {{- if $slug }}{{ $hub = site.GetPage (printf "/%s" $slug) }}{{ end -}}
+    {{- $isGameHub := and $page.IsSection $hub (or $page.Params.appid $page.Params.header_image) -}}
+    {{- $isGuide := and (not $page.IsSection) $hub (or $hub.Params.appid $hub.Params.header_image) -}}
+    {{- if or $isGameHub $isGuide -}}
+      {{- $items = $items | append (dict "name" "Games" "url" "/games/") -}}
+      {{- $game := false -}}
+      {{- range (where hugo.Data.games.games "slug" $slug) }}{{ $game = . }}{{ end -}}
+      {{- if $game -}}
+        {{- $mi := partial "month-info.html" $game.month -}}
+        {{- if $mi }}{{ $items = $items | append (dict "name" $mi.label "url" $mi.url) }}{{ end -}}
+      {{- end -}}
+      {{- if $isGameHub -}}
+        {{- $items = $items | append (dict "name" ($page.Params.nav | default $page.Title) "url" $page.RelPermalink) -}}
+      {{- else -}}
+        {{- $items = $items | append (dict "name" ($hub.Params.nav | default $hub.Title) "url" $hub.RelPermalink) -}}
+        {{- $items = $items | append (dict "name" (partial "page-label.html" $page) "url" $page.RelPermalink) -}}
+      {{- end -}}
+    {{- else if $page.Params.calendar_label -}}
+      {{- $items = $items | append (dict "name" "Games" "url" "/games/") -}}
+      {{- $items = $items | append (dict "name" $page.Params.calendar_label "url" $page.RelPermalink) -}}
+    {{- else -}}
+      {{- $items = $items | append (dict "name" $page.Title "url" $page.RelPermalink) -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- return $items -}}

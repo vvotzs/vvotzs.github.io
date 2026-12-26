@@ -1,0 +1,38 @@
+{{- /* Short jump-pill label for a hub section heading (compact single-page hub fold). */ -}}
+{{- $heading := .heading -}}
+{{- $h := lower $heading -}}
+{{- $label := $heading -}}
+{{- if in $h "key dates" -}}
+  {{- $label = "Key dates" -}}
+{{- else if or (in $h "system requirements") (in $h "file size") -}}
+  {{- $label = "Specs" -}}
+{{- else if in $h "game pass" -}}
+  {{- $label = "Game Pass" -}}
+{{- else if in $h "release" -}}
+  {{- $label = "Release" -}}
+{{- else if or (in $h "edition") (in $h "price") -}}
+  {{- $label = "Editions" -}}
+{{- else if in $h "co-op" -}}
+  {{- $label = "Co-op" -}}
+{{- else if in $h "cross-play" -}}
+  {{- $label = "Cross-play" -}}
+{{- else if in $h "multiplayer" -}}
+  {{- $label = "Multiplayer" -}}
+{{- else if in $h "gameplay" -}}
+  {{- $label = "Gameplay" -}}
+{{- else if in $h "early access" -}}
+  {{- $label = "Early Access" -}}
+{{- else if in $h "expansion" -}}
+  {{- $label = "Expansion" -}}
+{{- else if in $h "direct" -}}
+  {{- $label = "Direct" -}}
+{{- else if or (in $h "platform") (and (in $h "ps5") (in $h "xbox")) -}}
+  {{- $label = "Platforms" -}}
+{{- else if in $h "switch 2" -}}
+  {{- $label = "Switch 2" -}}
+{{- else if in $h "ps5" -}}
+  {{- $label = "PS5" -}}
+{{- else if in $h "features" -}}
+  {{- $label = "Features" -}}
+{{- end -}}
+{{- return $label -}}

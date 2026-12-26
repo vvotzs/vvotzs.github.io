@@ -1,6 +1,6 @@
 ---
 title: "Ananta Platforms, Crossplay and Cross-Save: What NetEase Has Confirmed"
-seo_title: "Ananta Crossplay and Cross-Save: What Is Confirmed"
+seo_title: "Ananta Crossplay, Cross-Save: What's Confirmed"
 description: "Ananta launches January 15, 2027 on PC, PS5, iOS and Android. Steam lists Cross-Platform Multiplayer, but NetEase has not detailed crossplay or cross-save."
 date: 2026-12-18
 lastmod: 2026-12-21

@@ -1,0 +1,13 @@
+{{- $items := partial "breadcrumb-items.html" . -}}
+{{- if $items -}}
+<nav class="breadcrumb" aria-label="Breadcrumb">
+  {{- range $i, $it := $items -}}
+    {{- if $i }}<span aria-hidden="true">/</span>{{ end -}}
+    {{- if eq (add $i 1) (len $items) -}}
+      <span aria-current="page">{{ $it.name }}</span>
+    {{- else -}}
+      <a href="{{ $it.url }}">{{ $it.name }}</a>
+    {{- end -}}
+  {{- end -}}
+</nav>
+{{- end -}}

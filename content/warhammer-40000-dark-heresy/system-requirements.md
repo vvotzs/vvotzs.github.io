@@ -1,6 +1,6 @@
 ---
 title: "Warhammer 40,000: Dark Heresy PC System Requirements: Minimum and Recommended"
-seo_title: "Dark Heresy PC System Requirements: Min & Rec Specs"
+seo_title: "Dark Heresy PC System Requirements: Min & Rec"
 description: "Dark Heresy PC specs: Windows 10, Core i5-7600 or Ryzen 5 1600, 8 GB RAM, GTX 1060 or RX 580, 100 GB. Recommended: i5-12600, 16 GB RAM, RTX 3060 Ti."
 date: "2026-12-18"
 lastmod: "2026-12-21"

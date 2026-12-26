@@ -1,0 +1,20 @@
+{{- /* Filtered game list for a calendar landing page (month / platform / game-pass).
+       Reads data/games.json only — never invents games or Game Pass entries. */ -}}
+{{- $all := sort hugo.Data.games.games "release_utc" -}}
+{{- $mode := .Params.filter_kind | default "" -}}
+{{- $val := .Params.filter_value | default "" -}}
+{{- $list := slice -}}
+{{- if eq $mode "month" -}}
+  {{- $list = where $all "month" $val -}}
+{{- else if eq $mode "platform" -}}
+  {{- range $all -}}
+    {{- if in .platform_tags $val -}}
+      {{- /* Skip games whose platform listing says the Switch 2 version comes later than the tracked release date. */ -}}
+      {{- $later := and (eq $val "Switch 2") (in (lower (.platforms | default "")) "switch 2 (later)") -}}
+      {{- if not $later -}}{{- $list = $list | append . -}}{{- end -}}
+    {{- end -}}
+  {{- end -}}
+{{- else if eq $mode "game-pass" -}}
+  {{- range $all -}}{{- if in (lower (.platforms | default "")) "game pass" -}}{{- $list = $list | append . -}}{{- end -}}{{- end -}}
+{{- end -}}
+{{- return $list -}}

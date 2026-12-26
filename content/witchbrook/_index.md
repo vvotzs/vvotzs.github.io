@@ -1,6 +1,6 @@
 ---
 title: "Witchbrook Guides: Release Date, PC Specs, Price & Game Pass"
-seo_title: "Witchbrook Guides: Release Date, Specs, Price & FAQ"
+seo_title: "Witchbrook Guides: Release Date, Specs & Price"
 description: "Witchbrook releases January 28, 2027 on PC, PS5, Xbox One/Series, Switch and Switch 2, day one on Game Pass. Guides to price ($24.99), specs and more."
 header_image: "/images/games/witchbrook-header.webp"
 header_alt: "Steam store header image for Witchbrook, showing pixel-art witches in Mossport"

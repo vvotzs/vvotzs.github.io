@@ -1,6 +1,6 @@
 ---
 title: "Witchbrook Release Date and Launch Time: Thursday, January 28, 2027"
-seo_title: "Witchbrook Release Date and Time: January 28, 2027"
+seo_title: "Witchbrook Release Date: January 28, 2027"
 description: "Witchbrook releases January 28, 2027 on PC and consoles. No launch hour is announced; the 12:00 UTC PS Store listing is flagged date-only."
 date: "2026-12-18"
 lastmod: "2026-12-21"

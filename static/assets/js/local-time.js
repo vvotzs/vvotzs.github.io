@@ -1,6 +1,7 @@
 /* Convert an official UTC release moment into the visitor's local time.
    Markup: [data-local-time][data-release-utc="2027-01-07T17:00:00Z"]
-   Output: "Thursday, January 7, 2027 at 1:00 AM (your time)" */
+   The element keeps its server-rendered UTC fallback text when JS is off;
+   with JS on it becomes: "Thursday, January 7, 2027 at 1:00 AM SGT (your time)" */
 (function () {
   function formatLocal(date) {
     try {
@@ -11,12 +12,14 @@
         year: "numeric",
         hour: "numeric",
         minute: "2-digit",
-        hour12: true
+        hour12: true,
+        timeZoneName: "short"
       });
       var parts = {};
       dtf.formatToParts(date).forEach(function (p) { parts[p.type] = p.value; });
+      var zone = parts.timeZoneName ? " " + parts.timeZoneName : "";
       return parts.weekday + ", " + parts.month + " " + parts.day + ", " + parts.year +
-        " at " + parts.hour + ":" + parts.minute + " " + parts.dayPeriod + " (your time)";
+        " at " + parts.hour + ":" + parts.minute + " " + parts.dayPeriod + zone + " (your time)";
     } catch (err) {
       return date.toLocaleString() + " (your time)";
     }
@@ -30,6 +33,7 @@
       var date = new Date(utc);
       if (isNaN(date.getTime())) continue;
       el.textContent = formatLocal(date);
+      el.classList.add("is-localized");
     }
   }
 

@@ -1,6 +1,6 @@
 ---
 title: "Danganronpa 2x2 Editions and Prices: What You Can Buy"
-seo_title: "Danganronpa 2x2 Editions: $59.99 Standard, $79.99 Deluxe"
+seo_title: "Danganronpa 2x2 Editions: $59.99 to $139.99"
 description: "Danganronpa 2x2: $59.99 Standard, $79.99 Digital Deluxe, $139.99 physical Psycho Tropical Vacation Package. Pre-purchase bonus: Jabberwock Souvenir Set."
 date: "2026-12-18"
 lastmod: "2026-12-22"

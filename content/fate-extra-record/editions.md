@@ -1,6 +1,6 @@
 ---
 title: "Fate/EXTRA Record Editions and Prices: What You Can Buy"
-seo_title: "Fate/EXTRA Record Editions: $59.99 Standard, $79.99 Deluxe"
+seo_title: "Fate/EXTRA Record Editions and Prices"
 description: "Fate/EXTRA Record: $59.99 Standard, $79.99 Digital Deluxe (BGM pack, 3 outfit sets, art book), plus physical Standard and Limited Editions from XSEED."
 date: "2026-12-18"
 lastmod: "2026-12-21"

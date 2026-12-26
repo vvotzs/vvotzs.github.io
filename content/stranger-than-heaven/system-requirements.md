@@ -1,6 +1,6 @@
 ---
 title: "Stranger Than Heaven PC System Requirements: Minimum and Recommended"
-seo_title: "Stranger Than Heaven System Requirements: PC Specs"
+seo_title: "Stranger Than Heaven PC System Requirements"
 description: "Official Stranger Than Heaven PC specs from Steam: Windows 11, 10 GB RAM, RTX 2060 / RX 5600 XT / Arc A580 minimum, RTX 4070 recommended, 65 GB storage."
 date: 2026-12-18
 lastmod: 2026-12-25

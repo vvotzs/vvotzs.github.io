@@ -1,6 +1,6 @@
 ---
 title: "About BrickSub"
-seo_title: "About BrickSub"
+seo_title: "About"
 description: "Who writes BrickSub's game guides, how every fact is checked against official publisher and storefront pages, and how to send a correction."
 date: 2026-12-18
 lastmod: 2026-12-22

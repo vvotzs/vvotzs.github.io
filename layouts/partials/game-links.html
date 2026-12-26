@@ -1,0 +1,120 @@
+{{- /* Auto-generated internal-link modules for every game hub and guide page, computed
+       from data/games.json: Same month / Same week releases, Also on {primary platform},
+       and Prev / Next release (by release date). */ -}}
+{{- $slug := .Section -}}
+{{- $all := sort hugo.Data.games.games "release_utc" -}}
+{{- $curSlice := where $all "slug" $slug -}}
+{{- if $curSlice -}}
+  {{- $cur := index $curSlice 0 -}}
+  {{- $curIdx := -1 -}}
+  {{- range $i, $g := $all -}}{{- if eq $g.slug $slug -}}{{- $curIdx = $i -}}{{- end -}}{{- end -}}
+
+  {{- /* Same week first, then the rest of the same month — up to 4 other games */ -}}
+  {{- $picks := slice -}}
+  {{- $used := slice $slug -}}
+  {{- range $all -}}
+    {{- if and (eq .week_start $cur.week_start) (ne .slug $slug) (lt (len $picks) 5) -}}
+      {{- $picks = $picks | append (dict "g" . "tag" "Same week") -}}
+      {{- $used = $used | append .slug -}}
+    {{- end -}}
+  {{- end -}}
+  {{- range $all -}}
+    {{- if and (eq .month $cur.month) (not (in $used .slug)) (lt (len $picks) 5) -}}
+      {{- $picks = $picks | append (dict "g" . "tag" "Same month") -}}
+      {{- $used = $used | append .slug -}}
+    {{- end -}}
+  {{- end -}}
+
+  {{- /* Also on {primary platform}: nearest 4 releases on the game's first platform tag */ -}}
+  {{- $primary := index $cur.platform_tags 0 -}}
+  {{- $plat := slice -}}
+  {{- range $all -}}{{- if in .platform_tags $primary -}}{{- $plat = $plat | append . -}}{{- end -}}{{- end -}}
+  {{- $pidx := -1 -}}
+  {{- range $i, $g := $plat -}}{{- if eq $g.slug $slug -}}{{- $pidx = $i -}}{{- end -}}{{- end -}}
+  {{- $also := slice -}}
+  {{- range $off := slice 1 -1 2 -2 -}}
+    {{- $j := add $pidx $off -}}
+    {{- if and (ge $j 0) (lt $j (len $plat)) -}}
+      {{- $cand := index $plat $j -}}
+      {{- if and (ne $cand.slug $slug) (lt (len $also) 4) -}}
+        {{- $dup := false -}}
+        {{- range $also -}}{{- if eq .slug $cand.slug -}}{{- $dup = true -}}{{- end -}}{{- end -}}
+        {{- if not $dup -}}{{- $also = $also | append $cand -}}{{- end -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+  {{- range $plat -}}
+    {{- if lt (len $also) 4 -}}
+      {{- $cand := . -}}
+      {{- if ne $cand.slug $slug -}}
+        {{- $dup := false -}}
+        {{- range $also -}}{{- if eq .slug $cand.slug -}}{{- $dup = true -}}{{- end -}}{{- end -}}
+        {{- if not $dup -}}{{- $also = $also | append $cand -}}{{- end -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+
+  {{- /* Prev / Next release by release date */ -}}
+  {{- $prev := false -}}
+  {{- $next := false -}}
+  {{- if gt $curIdx 0 -}}{{- $prev = index $all (sub $curIdx 1) -}}{{- end -}}
+  {{- if and (ge $curIdx 0) (lt (add $curIdx 1) (len $all)) -}}{{- $next = index $all (add $curIdx 1) -}}{{- end -}}
+
+<nav class="game-links" aria-label="More 2027 games">
+  {{- if $picks }}
+  <section class="game-links-block">
+    <h2 class="game-links-title">Same month / Same week releases</h2>
+    <ul class="game-links-list">
+      {{- range $picks }}
+      {{- $g := .g }}
+      <li class="game-links-item">
+        <a class="game-links-link" href="/{{ $g.slug }}/">{{ $g.name }}</a>
+        <span class="game-links-meta">
+          <time datetime="{{ $g.release_date }}">{{ (time.AsTime $g.release_date).Format "Jan 2, 2006" }}</time>
+          <span class="tag tag-{{ lower (replace .tag " " "-") }}">{{ .tag }}</span>
+          {{ partial "game-badges.html" $g }}
+        </span>
+      </li>
+      {{- end }}
+    </ul>
+  </section>
+  {{- end }}
+
+  {{- if $also }}
+  <section class="game-links-block">
+    <h2 class="game-links-title">Also on {{ $primary }}</h2>
+    <ul class="game-links-list">
+      {{- range $also }}
+      <li class="game-links-item">
+        <a class="game-links-link" href="/{{ .slug }}/">{{ .name }}</a>
+        <span class="game-links-meta">
+          <time datetime="{{ .release_date }}">{{ (time.AsTime .release_date).Format "Jan 2, 2006" }}</time>
+          {{ partial "game-badges.html" . }}
+        </span>
+      </li>
+      {{- end }}
+    </ul>
+  </section>
+  {{- end }}
+
+  <section class="game-links-block game-links-prevnext">
+    <h2 class="game-links-title">Prev / Next release</h2>
+    <div class="game-links-pn">
+      {{- with $prev }}
+      <a class="game-links-pn-link" href="/{{ .slug }}/" rel="prev">
+        <span class="game-links-pn-dir">← Previous release</span>
+        <span class="game-links-pn-name">{{ .name }}</span>
+        <span class="game-links-pn-date">{{ (time.AsTime .release_date).Format "Jan 2, 2006" }}</span>
+      </a>
+      {{- end }}
+      {{- with $next }}
+      <a class="game-links-pn-link game-links-pn-next" href="/{{ .slug }}/" rel="next">
+        <span class="game-links-pn-dir">Next release →</span>
+        <span class="game-links-pn-name">{{ .name }}</span>
+        <span class="game-links-pn-date">{{ (time.AsTime .release_date).Format "Jan 2, 2006" }}</span>
+      </a>
+      {{- end }}
+    </div>
+  </section>
+</nav>
+{{- end -}}

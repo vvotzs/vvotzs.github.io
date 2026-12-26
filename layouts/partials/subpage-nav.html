@@ -1,0 +1,13 @@
+{{- /* Subpage navigation bar at the top of every guide page (current page highlighted). */ -}}
+{{- $cur := . -}}
+{{- $pages := .Parent.Pages.ByWeight -}}
+{{- if $pages -}}
+<nav class="subpage-nav" aria-label="{{ .Parent.Params.nav | default .Parent.Title }} pages">
+  <ul class="subpage-nav-list">
+    {{- range $pages }}
+    {{- $on := eq .RelPermalink $cur.RelPermalink }}
+    <li><a href="{{ .RelPermalink }}"{{ if $on }} aria-current="page"{{ end }}>{{ partial "page-label.html" . }}</a></li>
+    {{- end }}
+  </ul>
+</nav>
+{{- end -}}

@@ -1,6 +1,6 @@
 ---
 title: "Titan Quest II Guides: 1.0 Release Date, System Requirements & Editions"
-seo_title: "Titan Quest II Guides: 1.0 Release Date & PC Specs"
+seo_title: "Titan Quest II Guides: 1.0 Date & PC Specs"
 description: "Titan Quest II 1.0 launches January 19, 2027 on PC, PS5 and Xbox Series X|S. Guides to release time, PC specs, editions, crossplay, patch notes and more."
 key_art: "/images/titan-quest-2-key-art.webp"
 key_art_alt: "Titan Quest II key art: a Greek warrior with a shield and spear on a coastal cliff under storm clouds"

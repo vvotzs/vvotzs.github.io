@@ -1,6 +1,6 @@
 ---
 title: "Warhammer 40,000: Dark Heresy Release Date and Launch Time: Thursday, January 28, 2027"
-seo_title: "Dark Heresy Release Date and Time: January 28, 2027"
+seo_title: "Dark Heresy Release Date: January 28, 2027"
 description: "Warhammer 40,000: Dark Heresy releases January 28, 2027 on PC, PS5 and Xbox Series X|S. No launch hour is announced; the Switch 2 date comes later."
 date: "2026-12-18"
 lastmod: "2026-12-21"

@@ -1,6 +1,6 @@
 ---
 title: "Tropico 7 Editions and Prices: What You Can Buy"
-seo_title: "Tropico 7 Editions: Standard $54.99, Deluxe $69.99"
+seo_title: "Tropico 7 Editions & Prices: Standard vs Deluxe"
 description: "Tropico 7: Standard $54.99, Deluxe $69.99 with a 10% pre-order discount. Deluxe adds 48 hours early access from January 26, 2027 and bonus items."
 date: "2026-12-18"
 lastmod: "2026-12-21"

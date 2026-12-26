@@ -1,0 +1,7 @@
+{{- /* Month key (YYYY-MM) -> landing page URL + display labels. */ -}}
+{{- $m := dict
+  "2027-01" (dict "url" "/2027/january/" "label" "January 2027" "short" "Jan 2027")
+  "2027-02" (dict "url" "/2027/february/" "label" "February 2027" "short" "Feb 2027")
+  "2027-03" (dict "url" "/2027/march/" "label" "March 2027" "short" "Mar 2027")
+-}}
+{{- return (index $m .) -}}

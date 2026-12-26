@@ -2,12 +2,13 @@
 {{- $pages := .Pages.ByWeight -}}
 {{- $info := dict "price" "" -}}
 {{- with where hugo.Data.games.games "slug" .Section }}{{ $info = index . 0 }}{{ end -}}
+{{- /* Single-page game hubs (no child guides, e.g. /fable/) use the compact
+       "first screen + jump pill strip + <details> fold" layout (2026-12-26). */ -}}
+{{- $compact := not $pages -}}
 <header class="hub-header">
   <div class="wrap">
     <div class="hub-head-col">
-    <nav class="breadcrumb" aria-label="Breadcrumb">
-      <a href="/">Home</a><span aria-hidden="true">/</span><span aria-current="page">{{ .Params.nav | default .Title }}</span>
-    </nav>
+    {{- partial "breadcrumb.html" . -}}
     <h1>{{ .Params.heading | default .Title }}</h1>
 
     {{- with .Params.header_image }}
@@ -25,6 +26,9 @@
       <div class="fact"><dt>Price</dt><dd>{{ $info.price }}</dd></div>
       <div class="fact fact-count"><dt>Countdown</dt><dd><span class="countdown" data-countdown data-release-utc="{{ .Params.release_utc }}" data-released-text="Out now">Calculating…</span></dd></div>
     </dl>
+    {{- if and .Params.release_utc (in .Params.release_display "UTC") (not (in .Params.release_display "not announced")) }}
+    <p class="hub-local-time"><span class="hub-local-label">In your timezone:</span> <span data-local-time data-release-utc="{{ .Params.release_utc }}">{{ .Params.release_display }}</span></p>
+    {{- end }}
     </div>
   </div>
 </header>
@@ -37,82 +41,172 @@
       {{- .Page.Scratch.Set "adDefined" true -}}
       {{- partial "ad-slot.html" . -}}
 
-      {{- /* Game hub body — What is / Official trailer / Key dates (all game hubs).
-             Keeps the info tiles → first ad → body → guide list → FAQ order. */ -}}
-      {{- if .Content -}}
-      <div class="prose pilot-hub-body">
-        {{ .Content }}
-      </div>
-      {{- end -}}
+      {{- if $compact -}}
+        {{- /* Compact fold layout for single-page game hubs: keep the "What is" intro
+               (clamped to ~4 lines on load, full text still in the DOM), a horizontally
+               scrollable jump pill strip, and turn every long H2 section + FAQ + Sources
+               into a semantic <details> block (closed by default; all original text stays
+               in the HTML DOM). */ -}}
+        {{- $chunks := split .Content "<h2" -}}
+        {{- $pre := index $chunks 0 -}}
+        {{- $secParts := after 1 $chunks -}}
+        {{- $lead := false -}}
+        {{- if $secParts -}}
+          {{- $first := partial "hub-fold-parse.html" (dict "part" (index $secParts 0)) -}}
+          {{- if in (lower $first.heading) "what is" -}}
+            {{- $lead = $first -}}
+            {{- $secParts = after 1 $secParts -}}
+          {{- end -}}
+        {{- end -}}
+        {{- $folds := slice -}}
+        {{- range $secParts -}}
+          {{- $folds = $folds | append (partial "hub-fold-parse.html" (dict "part" .)) -}}
+        {{- end -}}
+        <div class="prose pilot-hub-body hub-compact">
+          {{- if $lead }}
+          <section class="hub-lead" aria-labelledby="{{ $lead.id }}">
+            <h2 class="hub-lead-title" id="{{ $lead.id }}">{{ $lead.heading | safeHTML }}</h2>
+            <div class="hub-lead-text" id="hub-lead-body" data-lead-clamp>{{ $lead.body | safeHTML }}</div>
+            <button type="button" class="hub-lead-toggle" hidden aria-expanded="false" aria-controls="hub-lead-body">Read more</button>
+          </section>
+          {{- else if trim $pre " \n\t\r" }}
+          <div class="hub-lead-text" id="hub-lead-body" data-lead-clamp>{{ $pre | safeHTML }}</div>
+          {{- end -}}
 
-      {{- $groups := slice -}}
-      {{- range $pages }}{{ with .Params.group }}{{ if not (in $groups .) }}{{ $groups = $groups | append . }}{{ end }}{{ end }}{{ end -}}
-
-      {{- if $pages }}{{ if $groups }}
-        {{- range $g := $groups }}
-        <section class="hub-group" aria-label="{{ $g }}">
-          <h2 class="hub-group-title">{{ $g }}</h2>
-          <div class="hub-guide-list">
-            {{- range where $pages "Params.group" $g }}
-            <a class="hub-guide-row" href="{{ .RelPermalink }}">
-              {{- with (.Params.screenshot | default $.Params.screenshot) }}
-              <span class="hub-guide-thumb"><img src="{{ . }}" alt="" width="1280" height="720" loading="lazy" decoding="async"></span>
+          <nav class="hub-jump" aria-label="Jump to a section">
+            <ul class="hub-jump-list">
+              {{- range $folds }}
+              <li><a class="hub-jump-pill" href="#{{ .id }}" data-fold-target="{{ .id }}">{{ partial "hub-fold-label.html" (dict "heading" .heading) }}</a></li>
               {{- end }}
-              <span class="hub-guide-text">
-                <span class="hub-guide-title">{{ .Title }}</span>
-                <span class="hub-guide-date">Updated {{ .Lastmod.Format "Jan 2, 2006" }}</span>
-              </span>
-            </a>
+              {{- with .Params.faq }}
+              <li><a class="hub-jump-pill" href="#faq" data-fold-target="faq">FAQ</a></li>
+              {{- end }}
+              {{- with .Params.sources }}
+              <li><a class="hub-jump-pill" href="#sources" data-fold-target="sources">Sources</a></li>
+              {{- end }}
+            </ul>
+          </nav>
+
+          {{- range $folds }}
+          <details class="hub-fold" id="{{ .id }}">
+            <summary class="hub-fold-summary"><h2 class="hub-fold-title">{{ .heading | safeHTML }}</h2></summary>
+            <div class="hub-fold-body">{{ .body | safeHTML }}</div>
+          </details>
+          {{- end }}
+
+          {{- with .Params.faq }}
+          <details class="hub-fold hub-fold-faq" id="faq">
+            <summary class="hub-fold-summary"><h2 class="hub-fold-title" id="faq-h">{{ $.Params.nav | default $.Title }} FAQ</h2></summary>
+            <div class="hub-fold-body">
+              <dl class="hub-faq-list">
+                {{- range . }}
+                <div class="hub-faq-item">
+                  <dt>{{ .q }}</dt>
+                  <dd>{{ .a }}</dd>
+                </div>
+                {{- end }}
+              </dl>
+            </div>
+          </details>
+          {{- end }}
+
+          {{- with .Params.sources }}
+          <details class="hub-fold hub-fold-sources" id="sources">
+            <summary class="hub-fold-summary"><h2 class="hub-fold-title" id="sources-h">Sources</h2></summary>
+            <div class="hub-fold-body">
+              <p class="sources-note">Official pages and store listings checked on {{ $.Lastmod.Format "January 2, 2006" }}.</p>
+              <ul class="hub-fold-sources-list">
+                {{- range . }}
+                <li><a href="{{ .url }}" rel="noopener" target="_blank">{{ .title }}</a></li>
+                {{- end }}
+              </ul>
+            </div>
+          </details>
+          {{- end }}
+        </div>
+      {{- else -}}
+        {{- /* Prominent guide-navigation grid for games that have subpages (just below the first screen). */ -}}
+        {{- partial "hub-nav-grid.html" . -}}
+
+        {{- /* Game hub body — What is / Official trailer / Key dates (all game hubs).
+               Keeps the info tiles → first ad → body → guide list → FAQ order. */ -}}
+        {{- if .Content -}}
+        <div class="prose pilot-hub-body">
+          {{ .Content }}
+        </div>
+        {{- end -}}
+
+        {{- $groups := slice -}}
+        {{- range $pages }}{{ with .Params.group }}{{ if not (in $groups .) }}{{ $groups = $groups | append . }}{{ end }}{{ end }}{{ end -}}
+
+        {{- if $pages }}{{ if $groups }}
+          {{- range $g := $groups }}
+          <section class="hub-group" aria-label="{{ $g }}">
+            <h2 class="hub-group-title">{{ $g }}</h2>
+            <div class="hub-guide-list">
+              {{- range where $pages "Params.group" $g }}
+              <a class="hub-guide-row" href="{{ .RelPermalink }}">
+                {{- with (.Params.screenshot | default $.Params.screenshot) }}
+                <span class="hub-guide-thumb"><img src="{{ . }}" alt="" width="1280" height="720" loading="lazy" decoding="async"></span>
+                {{- end }}
+                <span class="hub-guide-text">
+                  <span class="hub-guide-title">{{ .Title }}</span>
+                  <span class="hub-guide-date">Updated {{ .Lastmod.Format "Jan 2, 2006" }}</span>
+                </span>
+              </a>
+              {{- end }}
+            </div>
+          </section>
+          {{- end }}
+        {{- else }}
+          <section class="hub-group" aria-label="All guides">
+            <h2 class="hub-group-title">All guides</h2>
+            <div class="hub-guide-list">
+              {{- range $pages }}
+              <a class="hub-guide-row" href="{{ .RelPermalink }}">
+                {{- with (.Params.screenshot | default $.Params.screenshot) }}
+                <span class="hub-guide-thumb"><img src="{{ . }}" alt="" width="1280" height="720" loading="lazy" decoding="async"></span>
+                {{- end }}
+                <span class="hub-guide-text">
+                  <span class="hub-guide-title">{{ .Title }}</span>
+                  <span class="hub-guide-date">Updated {{ .Lastmod.Format "Jan 2, 2006" }}</span>
+                </span>
+              </a>
+              {{- end }}
+            </div>
+          </section>
+        {{- end }}{{ end -}}
+
+        {{- with .Params.faq }}
+        <section class="hub-faq" id="faq" aria-labelledby="faq-h">
+          <h2 class="hub-faq-title" id="faq-h">{{ $.Params.nav | default $.Title }} FAQ</h2>
+          <dl class="hub-faq-list">
+            {{- range . }}
+            <div class="hub-faq-item">
+              <dt>{{ .q }}</dt>
+              <dd>{{ .a }}</dd>
+            </div>
             {{- end }}
-          </div>
+          </dl>
         </section>
         {{- end }}
-      {{- else }}
-        <section class="hub-group" aria-label="All guides">
-          <h2 class="hub-group-title">All guides</h2>
-          <div class="hub-guide-list">
-            {{- range $pages }}
-            <a class="hub-guide-row" href="{{ .RelPermalink }}">
-              {{- with (.Params.screenshot | default $.Params.screenshot) }}
-              <span class="hub-guide-thumb"><img src="{{ . }}" alt="" width="1280" height="720" loading="lazy" decoding="async"></span>
-              {{- end }}
-              <span class="hub-guide-text">
-                <span class="hub-guide-title">{{ .Title }}</span>
-                <span class="hub-guide-date">Updated {{ .Lastmod.Format "Jan 2, 2006" }}</span>
-              </span>
-            </a>
+
+        {{- with .Params.sources }}
+        <section class="sources" aria-labelledby="sources-h">
+          <h2 id="sources-h">Sources</h2>
+          <p class="sources-note">Official pages and store listings checked on {{ $.Lastmod.Format "January 2, 2006" }}.</p>
+          <ul>
+            {{- range . }}
+            <li><a href="{{ .url }}" rel="noopener" target="_blank">{{ .title }}</a></li>
             {{- end }}
-          </div>
+          </ul>
         </section>
-      {{- end }}{{ end }}
-
-      {{- with .Params.faq }}
-      <section class="hub-faq" id="faq" aria-labelledby="faq-h">
-        <h2 class="hub-faq-title" id="faq-h">{{ $.Params.nav | default $.Title }} FAQ</h2>
-        <dl class="hub-faq-list">
-          {{- range . }}
-          <div class="hub-faq-item">
-            <dt>{{ .q }}</dt>
-            <dd>{{ .a }}</dd>
-          </div>
-          {{- end }}
-        </dl>
-      </section>
-      {{- end }}
-
-      {{- with .Params.sources }}
-      <section class="sources" aria-labelledby="sources-h">
-        <h2 id="sources-h">Sources</h2>
-        <p class="sources-note">Official pages and store listings checked on {{ $.Lastmod.Format "January 2, 2006" }}.</p>
-        <ul>
-          {{- range . }}
-          <li><a href="{{ .url }}" rel="noopener" target="_blank">{{ .title }}</a></li>
-          {{- end }}
-        </ul>
-      </section>
-      {{- end }}
+        {{- end }}
+      {{- end -}}
 
       <p class="hub-updated">Facts are checked against official publisher, developer and storefront pages. Last updated {{ .Lastmod.Format "January 2, 2006" }}.</p>
+
+      {{- partial "game-links.html" . -}}
     </div>
 
     {{- /* Desktop-only sticky rail ad in the right-hand whitespace (call-only: the definition is the hub ad above). */ -}}

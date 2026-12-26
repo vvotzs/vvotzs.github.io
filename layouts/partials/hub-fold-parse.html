@@ -1,0 +1,17 @@
+{{- /* Parse one H2 chunk of a game hub's .Content (the text AFTER the "<h2" marker)
+       into id / heading / body. Used by the compact "single-page hub" fold layout
+       (section.html) so every long section becomes a semantic <details> block
+       while its original HTML stays in the DOM. */ -}}
+{{- $p := .part -}}
+{{- $id := "" -}}
+{{- $heading := "" -}}
+{{- $body := $p -}}
+{{- $open := index (findRE `^[^>]*` $p 1) 0 -}}
+{{- if findRE `id="[^"]+"` $open 1 -}}
+  {{- $id = replaceRE `^.*id="([^"]+)".*$` "$1" $open -}}
+{{- end -}}
+{{- if findRE `(?s)^[^>]*>.*?</h2>` $p 1 -}}
+  {{- $heading = replaceRE `(?s)^[^>]*>(.*?)</h2>.*$` "$1" $p -}}
+  {{- $body = replaceRE `(?s)^[^>]*>.*?</h2>\s*` "" $p -}}
+{{- end -}}
+{{- return (dict "id" $id "heading" $heading "body" $body) -}}

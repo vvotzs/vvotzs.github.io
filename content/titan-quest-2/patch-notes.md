@@ -1,6 +1,6 @@
 ---
 title: "Titan Quest II Patch Notes and Updates: 1.0 and Early Access"
-seo_title: "Titan Quest II Patch Notes: Latest Update & 1.0 News"
+seo_title: "Titan Quest II Patch Notes: Latest Update & 1.0"
 description: "Latest Titan Quest II updates: Multiplayer Lobbies hotfix (Nov 26, 2026) and the Epic Armors update (Nov 25, 2026). 1.0 launches January 19, 2027."
 date: "2026-12-18"
 lastmod: "2026-12-21"

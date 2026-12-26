@@ -1,0 +1,17 @@
+{{- /* Link cloud to the standalone 2027 calendar landing pages. */ -}}
+{{- $links := slice
+  (dict "url" "/2027/january/" "label" "January 2027 releases")
+  (dict "url" "/2027/february/" "label" "February 2027 releases")
+  (dict "url" "/2027/march/" "label" "March 2027 releases")
+  (dict "url" "/ps5/2027/" "label" "PS5 games 2027")
+  (dict "url" "/switch-2/2027/" "label" "Switch 2 games 2027")
+  (dict "url" "/pc/2027/" "label" "PC games 2027")
+  (dict "url" "/xbox/2027/" "label" "Xbox games 2027")
+  (dict "url" "/game-pass/2027/" "label" "Game Pass 2027")
+-}}
+{{- $cur := .RelPermalink -}}
+<nav class="calendar-cloud" aria-label="2027 release calendars">
+  {{- range $links }}
+  <a href="{{ .url }}"{{ if eq .url $cur }} aria-current="page"{{ end }}>{{ .label }}</a>
+  {{- end }}
+</nav>

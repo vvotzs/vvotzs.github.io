@@ -1,6 +1,6 @@
 ---
 title: "Stranger Than Heaven Release Date, Time by Region, and Preload"
-seo_title: "Stranger Than Heaven Release Date: January 15, 2027"
+seo_title: "Stranger Than Heaven Release Date: Jan 15, 2027"
 description: "Stranger Than Heaven releases January 15, 2027 — 05:00 UTC on the US PS Store and Steam (9 p.m. PST Jan 14). SEGA has not announced a preload date."
 date: 2026-12-18
 lastmod: 2026-12-21

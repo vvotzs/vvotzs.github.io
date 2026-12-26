@@ -1,0 +1,22 @@
+{{- /* Short, clean label for a game subpage (used in subpage nav, breadcrumbs and hubs). */ -}}
+{{- $b := "" -}}
+{{- with .File }}{{ $b = .ContentBaseName }}{{ end -}}
+{{- $map := dict
+  "release-date" "Release date"
+  "system-requirements" "System requirements"
+  "editions" "Editions & price"
+  "game-pass" "Game Pass"
+  "crossplay" "Crossplay"
+  "platforms-crossplay" "Platforms & crossplay"
+  "patch-notes" "Patch notes"
+  "player-count" "Player count"
+  "faq" "FAQ"
+  "demo-download" "Demo download"
+  "demo-walkthrough" "Demo walkthrough"
+  "demo-save-transfer" "Demo save transfer"
+  "bonuses" "Weapon bonuses"
+  "codes" "Redeem codes"
+-}}
+{{- $label := index $map $b -}}
+{{- if not $label }}{{ $label = .Params.crumb | default (humanize $b) }}{{ end -}}
+{{- return $label -}}

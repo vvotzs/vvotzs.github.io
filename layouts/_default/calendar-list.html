@@ -1,0 +1,25 @@
+{{ define "main" }}
+{{- $list := partial "landing-games.html" . -}}
+<article class="calendar-list-page">
+  <div class="wrap">
+    {{- partial "breadcrumb.html" . -}}
+    <header class="calendar-list-head">
+      <p class="eyebrow">{{ .Params.eyebrow | default "2027 Release Calendar" }}</p>
+      <h1>{{ .Params.heading | default .Title }}</h1>
+      <div class="prose calendar-list-intro">{{ .Content }}</div>
+      <p class="calendar-list-summary"><strong>{{ len $list }} games</strong> tracked · checked against official publisher and storefront sources · updated {{ .Lastmod.Format "January 2, 2006" }}</p>
+    </header>
+    {{- if $list }}
+    <div class="cal-rows calendar-list-rows">
+      {{- range $list }}
+      {{ partial "calendar-row.html" (dict "g" . "local" true) }}
+      {{- end }}
+    </div>
+    {{- end }}
+    <section class="popular-calendars calendar-list-links" aria-labelledby="calendar-links-h">
+      <h2 id="calendar-links-h">More 2027 release calendars</h2>
+      {{ partial "calendar-links.html" . }}
+    </section>
+  </div>
+</article>
+{{ end }}

@@ -205,8 +205,8 @@
   {{- end }}
   <div class="local-time-box">
     <div class="local-time-main">
-      <p class="local-time-label">Your local time</p>
-      <p class="local-time-value" data-local-time data-release-utc="{{ $s.utc }}">Calculating…</p>
+      <p class="local-time-label">In your timezone</p>
+      <p class="local-time-value" data-local-time data-release-utc="{{ $s.utc }}">{{ $s.utc_text }}</p>
     </div>
     {{- /* One countdown per page: only the first (primary) schedule carries it. */ -}}
     {{- if eq $i 0 }}

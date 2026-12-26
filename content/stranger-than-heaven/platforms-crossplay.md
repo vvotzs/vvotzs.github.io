@@ -1,6 +1,6 @@
 ---
 title: "Stranger Than Heaven Platforms, Crossplay and Cross-Save"
-seo_title: "Stranger Than Heaven Platforms, Crossplay and Cross-Save"
+seo_title: "Stranger Than Heaven Platforms & Crossplay"
 description: "Stranger Than Heaven is on PS5, Xbox Series X|S, Xbox on PC, Cloud Gaming, Game Pass and Steam. No crossplay is announced; cross-save is unconfirmed."
 date: 2026-12-18
 lastmod: 2026-12-18

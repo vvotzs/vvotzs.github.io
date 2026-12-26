@@ -1,0 +1,8 @@
+{{- /* Status badges for a game dict from data/games.json:
+       Demo available (hub status mentions a demo) · Game Pass (platforms field) · Free (is_free). */ -}}
+{{- $g := . -}}
+{{- $status := "" -}}
+{{- with site.GetPage (printf "/%s" $g.slug) }}{{ $status = .Params.status | default "" }}{{ end -}}
+{{- if and $status (in (lower $status) "demo") -}}<span class="badge badge-demo">Demo available</span>{{- end -}}
+{{- if in (lower ($g.platforms | default "")) "game pass" -}}<span class="badge badge-gp">Game Pass</span>{{- end -}}
+{{- if $g.is_free -}}<span class="badge badge-free">Free</span>{{- end -}}

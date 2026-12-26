@@ -5,10 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#ffffff">
   {{- $seoTitle := .Params.seo_title | default .Title -}}
-  {{- $docTitle := $seoTitle -}}
-  {{- if and (not .IsHome) (le (add (len $seoTitle) (len (printf " | %s" site.Title))) 60) -}}
-    {{- $docTitle = printf "%s | %s" $seoTitle site.Title -}}
-  {{- end -}}
+  {{- /* Unified site-wide <title> suffix: every page ends with " | BrickSub" (seo_title <= 49 chars). */ -}}
+  {{- $docTitle := printf "%s | %s" $seoTitle site.Title -}}
   <title>{{ $docTitle }}</title>
   <meta name="description" content="{{ if .Description }}{{ .Description }}{{ else }}{{ site.Params.description }}{{ end }}">
   <link rel="canonical" href="{{ .Permalink }}">
@@ -54,6 +52,22 @@
   {{- with .duration }}{{ $vid = merge $vid (dict "duration" .) }}{{ end -}}
   <script type="application/ld+json">{{ $vid | jsonify | safeJS }}</script>
   {{- end }}
+  {{- $bcItems := partial "breadcrumb-items.html" . -}}
+  {{- if gt (len $bcItems) 1 }}
+  {{- $bcList := slice -}}
+  {{- range $i, $it := $bcItems -}}
+    {{- $bcList = $bcList | append (dict "@type" "ListItem" "position" (add $i 1) "name" $it.name "item" (absURL $it.url)) -}}
+  {{- end }}
+  <script type="application/ld+json">{{ dict "@context" "https://schema.org" "@type" "BreadcrumbList" "itemListElement" $bcList | jsonify | safeJS }}</script>
+  {{- end }}
+  {{- if eq .Params.layout "calendar-list" }}
+  {{- $lg := partial "landing-games.html" . -}}
+  {{- $il := slice -}}
+  {{- range $i, $g := $lg -}}
+    {{- $il = $il | append (dict "@type" "ListItem" "position" (add $i 1) "name" $g.name "url" (absURL (printf "/%s/" $g.slug))) -}}
+  {{- end }}
+  <script type="application/ld+json">{{ dict "@context" "https://schema.org" "@type" "ItemList" "name" .Title "numberOfItems" (len $lg) "itemListOrder" "https://schema.org/ItemListOrderAscending" "itemListElement" $il | jsonify | safeJS }}</script>
+  {{- end }}
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -64,6 +78,7 @@
   {{- partial "footer.html" . -}}
   <script src="/assets/js/countdown.js" defer></script>
   <script src="/assets/js/local-time.js" defer></script>
+  <script src="/assets/js/ui.js" defer></script>
   <script src="/assets/js/search.js" defer></script>
   {{- if or .Params.video (in .RawContent "yt-facade") }}
   <script src="/assets/js/yt-facade.js" defer></script>

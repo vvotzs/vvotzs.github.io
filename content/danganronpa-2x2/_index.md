@@ -1,6 +1,6 @@
 ---
 title: "Danganronpa 2x2 Guides: Release Date, PC Specs & Editions"
-seo_title: "Danganronpa 2x2 Guides: Release Date, Specs & Price"
+seo_title: "Danganronpa 2x2 Guides: Release Date & Price"
 description: "Danganronpa 2x2 launches January 14, 2027 on PC, PS5, Xbox Series X|S, Switch and Switch 2. Guides to release time, PC specs, $59.99 Standard and more."
 header_image: "/images/games/danganronpa-2x2-header.webp"
 header_alt: "Steam store header image for Danganronpa 2x2 with Monokuma and the cast"
