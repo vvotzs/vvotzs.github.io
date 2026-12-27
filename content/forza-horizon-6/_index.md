@@ -16,7 +16,10 @@ status: "Pre-release · PS5 pre-orders open"
 platforms: "PS5 · also out now on Xbox Series X|S and PC"
 publisher: "Xbox Game Studios / Playground Games (PS5 version by Panic Button)"
 genre: "Open-world racing"
-lastmod: 2026-12-22
+lastmod: 2026-12-27
+screenshot: "/images/games/forza-horizon-6-screen.webp"
+screenshot_alt: "Official Steam screenshot for Forza Horizon 6 showing a sports car racing through neon-lit Tokyo streets"
+screenshot_credit: "Image: Steam store / Xbox Game Studios"
 faq:
   - q: "When does Forza Horizon 6 come out on PS5?"
     a: "Forza Horizon 6 launches on PS5 on January 26, 2027 at 8:00 a.m. PT (16:00 UTC) for the Standard and Deluxe Editions. Premium Edition owners get Early Access five days earlier, on January 21, 2027 at 8:00 a.m. PT (16:00 UTC)."

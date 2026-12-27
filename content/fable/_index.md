@@ -16,7 +16,10 @@ status: "Pre-release · Pre-orders open · Collector's Edition sold out"
 platforms: "Xbox Series X|S · Xbox on PC (Windows) · PS5 · Steam · Xbox Game Pass · Xbox Cloud"
 publisher: "Xbox Game Studios (developer: Playground Games)"
 genre: "Open-world action RPG"
-lastmod: 2026-12-22
+lastmod: 2026-12-27
+screenshot: "/images/games/fable-screen.webp"
+screenshot_alt: "Official Steam screenshot for Fable showing the Hero on horseback overlooking a castle in Albion"
+screenshot_credit: "Image: Steam store / Xbox Game Studios"
 faq:
   - q: "When does Fable come out and does it have early access?"
     a: "Fable launches February 23, 2027 at 16:00 UTC on Xbox Series X|S, Xbox on PC, Steam and PS5; the US PlayStation Store lists a 4:00 p.m. UTC unlock. Premium Edition, Collector's Edition and Xbox Premium Upgrade owners get up to five days of early access from February 18, 2027 (16:00 UTC on the US PS Store)."

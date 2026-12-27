@@ -16,7 +16,10 @@ status: "Pre-release · Gone gold · Pre-orders open"
 platforms: "PC (Steam, Epic Games Store, Xbox on PC) · PS5 · Xbox Series X|S"
 publisher: "Deep Silver / PLAION (developer: 4A Games)"
 genre: "First-person survival shooter"
-lastmod: 2026-12-22
+lastmod: 2026-12-27
+screenshot: "/images/games/metro-2039-screen.webp"
+screenshot_alt: "Official Steam screenshot for METRO 2039 showing the Stranger in a gas mask holding a rifle"
+screenshot_credit: "Image: Steam store / Deep Silver"
 faq:
   - q: "When does METRO 2039 come out?"
     a: "METRO 2039 launches on February 4, 2027 for PS5, Xbox Series X|S and PC (Steam, Epic Games Store, Xbox on PC). The US PlayStation Store lists a 4:00 p.m. UTC (16:00 UTC) unlock on February 4; Deep Silver notes the game arrives February 5 in some territories including Asia, Australia and New Zealand."
