@@ -17,6 +17,7 @@ platforms: "PS5 · also out now on Xbox Series X|S and PC"
 publisher: "Xbox Game Studios / Playground Games (PS5 version by Panic Button)"
 genre: "Open-world racing"
 lastmod: 2026-12-27
+compact: true
 screenshot: "/images/games/forza-horizon-6-screen.webp"
 screenshot_alt: "Official Steam screenshot for Forza Horizon 6 showing a sports car racing through neon-lit Tokyo streets"
 screenshot_credit: "Image: Steam store / Xbox Game Studios"

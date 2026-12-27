@@ -1390,3 +1390,116 @@ button, input, select, textarea { font-family: inherit; }
 }
 .cal-empty-reset[hidden] { display: none; }
 .cal-empty-reset:hover { background: var(--accent-soft); }
+
+/* ==========================================================================
+   2026-12-27 — Nwr BrickSub +3 mutual-audit R1 P1 fixes
+   P1-1: 1440px right dead-white 532px when the rail ad is absent (?noga=1,
+   ad-blocked, unfilled or no-JS): collapse the reserved 300px rail column and
+   centre the article column. Only applies when no live ad slot exists.
+   P1-2: 1440px prose/footer line length > 95 cpl: cap text blocks at 68ch and
+   the footer disclaimer at 560px.
+   P1-3: 390px non-inline touch targets < 44px (header nav, brand, search,
+   breadcrumb, subpage pills, TOC, sources, game links, footer nav, cookie
+   button): every visible link/button gets min-height 44px on phones.
+   ========================================================================== */
+
+/* P1-2 — line length (cpl) caps. Tables keep the full column width. */
+.prose p,
+.prose li,
+.prose dd,
+.prose dt,
+.prose blockquote,
+.prose h2,
+.prose h3 { max-width: 68ch; }
+.footer-base p { max-width: 560px; }
+
+/* P1-1 — collapse the desktop rail column when it holds no live ad slot. */
+@media (min-width: 1140px) {
+  .guide-layout:not(:has(.guide-rail .ga-slot:not(.is-ga-dead))),
+  html:not(.ga-js) .guide-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .guide-layout:not(:has(.guide-rail .ga-slot:not(.is-ga-dead))) > .guide-main,
+  html:not(.ga-js) .guide-layout > .guide-main {
+    max-width: 760px;
+    width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  body:not(:has(.hub-rail .ga-slot:not(.is-ga-dead))) .hub-layout,
+  html:not(.ga-js) .hub-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  body:not(:has(.hub-rail .ga-slot:not(.is-ga-dead))) .hub-layout > .hub-main,
+  html:not(.ga-js) .hub-layout > .hub-main {
+    max-width: 760px;
+    width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  body:not(:has(.hub-rail .ga-slot:not(.is-ga-dead))) .hub-header .wrap,
+  html:not(.ga-js) .hub-header .wrap {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  body:not(:has(.hub-rail .ga-slot:not(.is-ga-dead))) .hub-header .hub-head-col,
+  html:not(.ga-js) .hub-header .hub-head-col {
+    max-width: 760px;
+    width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
+
+/* Compact hub (single-page fold layout) with a full-guide link row. */
+.hub-compact-guides { display: grid; gap: 8px; margin: 8px 0 10px; }
+.hub-compact-guide {
+  display: flex; align-items: center; gap: 10px; min-height: 44px;
+  padding: 8px 12px; border: 1px solid var(--accent-line); border-radius: var(--r-md);
+  background: var(--accent-soft); color: #141414; text-decoration: none;
+}
+.hub-compact-guide:hover { border-color: var(--accent); color: #141414; }
+.hub-compact-guide-k {
+  flex: none; padding: 2px 8px; border-radius: 999px;
+  background: var(--accent); color: #fff; font-size: 11px; font-weight: 800;
+  letter-spacing: .03em; text-transform: uppercase;
+}
+.hub-compact-guide-t { flex: 1 1 auto; min-width: 0; font-size: 14.5px; font-weight: 700; line-height: 1.3; }
+.hub-compact-guide-a { flex: none; color: var(--accent-strong); font-weight: 800; }
+
+/* P1-3 — phone touch targets ≥ 44px. */
+@media (max-width: 768px) {
+  .header-inner { padding-top: 4px; padding-bottom: 4px; }
+  .site-header .brand { min-height: 44px; min-width: 44px; }
+  .site-nav a { min-height: 44px; padding: 0; }
+  .search-toggle { width: 44px; height: 44px; }
+  .breadcrumb { gap: 2px 8px; }
+  .breadcrumb a { display: inline-flex; align-items: center; justify-content: flex-start; min-height: 44px; min-width: 44px; }
+  .subpage-nav-list a { min-height: 44px; }
+  .guide-toc summary { display: flex; align-items: center; min-height: 44px; }
+  .guide-toc-list a { display: flex; align-items: center; min-height: 44px; }
+  .sources li a { display: inline-flex; align-items: center; min-height: 44px; }
+  .game-links-item { padding: 2px 11px; }
+  .game-links-link { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; }
+  .footer-nav { gap: 0 18px; }
+  .footer-nav a { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; }
+  .hub-body { padding-top: 10px; padding-bottom: 14px; }
+  .hub-updated { margin-top: 10px; }
+  .hub-header { padding: 8px 0 4px; }
+  .hub-facts { margin-top: 8px; }
+  .hub-jump { margin: 6px 0 8px; }
+  .hub-fold { margin-top: 6px; }
+  .hub-compact-guides { margin: 6px 0 8px; }
+  .site-footer { padding: 16px 0 14px; }
+  .footer-grid { gap: 10px 24px; }
+  .footer-base { margin-top: 14px; padding-top: 10px; }
+  .game-links { margin-top: 18px; padding-top: 12px; gap: 12px; }
+  .hub-lead-toggle,
+  .hub-fold-summary { min-height: 44px; }
+  .hub-fold-summary { display: flex; align-items: center; }
+  .link-btn { display: inline-flex; align-items: center; min-height: 44px; }
+  .hub-keyart-source a { display: inline-flex; align-items: center; min-height: 44px; }
+  .hub-jump-pill { min-height: 44px; }
+  .hub-cta .btn,
+  .hub-cta-feedback { min-height: 44px; }
+  .hub-compact-guide { min-height: 44px; }
+}

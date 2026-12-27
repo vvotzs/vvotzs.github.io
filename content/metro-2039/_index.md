@@ -17,6 +17,7 @@ platforms: "PC (Steam, Epic Games Store, Xbox on PC) · PS5 · Xbox Series X|S"
 publisher: "Deep Silver / PLAION (developer: 4A Games)"
 genre: "First-person survival shooter"
 lastmod: 2026-12-27
+compact: true
 screenshot: "/images/games/metro-2039-screen.webp"
 screenshot_alt: "Official Steam screenshot for METRO 2039 showing the Stranger in a gas mask holding a rifle"
 screenshot_credit: "Image: Steam store / Deep Silver"

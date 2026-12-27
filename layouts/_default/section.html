@@ -3,8 +3,11 @@
 {{- $info := dict "price" "" "slug" "" "name" "" -}}
 {{- with where hugo.Data.games.games "slug" .Section }}{{ $info = index . 0 }}{{ end -}}
 {{- /* Single-page game hubs (no child guides, e.g. /fable/) use the compact
-       "first screen + jump pill strip + <details> fold" layout (2026-12-26). */ -}}
-{{- $compact := not $pages -}}
+       "first screen + jump pill strip + <details> fold" layout (2026-12-26).
+       A hub with a child guide can opt back in with `compact: true` in front matter
+       (fable / metro-2039 / forza-horizon-6, 2026-12-27) and gets one minimal
+       full-guide link row above the fold list. */ -}}
+{{- $compact := or (not $pages) .Params.compact -}}
 <header class="hub-header">
   <div class="wrap">
     <div class="hub-head-col">
@@ -67,6 +70,17 @@
         {{- range $secParts -}}
           {{- $folds = $folds | append (partial "hub-fold-parse.html" (dict "part" .)) -}}
         {{- end -}}
+        {{- if $pages }}
+        <nav class="hub-compact-guides" aria-label="Full guides">
+          {{- range $pages }}
+          <a class="hub-compact-guide" href="{{ .RelPermalink }}">
+            <span class="hub-compact-guide-k">Full guide</span>
+            <span class="hub-compact-guide-t">{{ .Title }}</span>
+            <span class="hub-compact-guide-a" aria-hidden="true">→</span>
+          </a>
+          {{- end }}
+        </nav>
+        {{- end }}
         <div class="prose pilot-hub-body hub-compact">
           {{- if $lead }}
           <section class="hub-lead" aria-labelledby="{{ $lead.id }}">

@@ -17,6 +17,7 @@ platforms: "Xbox Series X|S · Xbox on PC (Windows) · PS5 · Steam · Xbox Game
 publisher: "Xbox Game Studios (developer: Playground Games)"
 genre: "Open-world action RPG"
 lastmod: 2026-12-27
+compact: true
 screenshot: "/images/games/fable-screen.webp"
 screenshot_alt: "Official Steam screenshot for Fable showing the Hero on horseback overlooking a castle in Albion"
 screenshot_credit: "Image: Steam store / Xbox Game Studios"
