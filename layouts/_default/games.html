@@ -12,11 +12,14 @@
     <h2 class="games-group-title" id="games-out-h">Out now</h2>
     <div class="games-grid">
       {{- range . }}
-      <a class="gcard" href="/{{ .slug }}/">
-        <span class="gcard-cover"><img src="{{ .header_image }}" alt="{{ .header_alt }}" width="460" height="215" loading="eager" decoding="async"></span>
-        <span class="gcard-name">{{ .name }}</span>
-        <span class="gcard-date">Early Access now · 1.0 {{ (time.AsTime .release_date).Format "Jan 2, 2006" }}</span>
-      </a>
+      <div class="gcard">
+        <a class="gcard-link" href="/{{ .slug }}/">
+          <span class="gcard-cover"><img src="{{ .header_image }}" alt="{{ .header_alt }}" width="460" height="215" loading="eager" decoding="async"></span>
+          <span class="gcard-name">{{ .name }}</span>
+          <span class="gcard-date">Early Access now · 1.0 {{ (time.AsTime .release_date).Format "Jan 2, 2006" }}</span>
+        </a>
+        <button type="button" class="track-btn track-btn-card" data-track-btn="{{ .slug }}" data-track-name="{{ .name }}" aria-pressed="false" aria-label="Track {{ .name }}"><span class="track-star" aria-hidden="true">☆</span><span class="track-label">Track</span></button>
+      </div>
       {{- end }}
     </div>
   </section>
@@ -26,11 +29,14 @@
     <h2 class="games-group-title" id="games-soon-h">Coming soon</h2>
     <div class="games-grid">
       {{- range $coming }}
-      <a class="gcard" href="/{{ .slug }}/">
-        <span class="gcard-cover"><img src="{{ .header_image }}" alt="{{ .header_alt }}" width="460" height="215" loading="eager" decoding="async"></span>
-        <span class="gcard-name">{{ .name }}</span>
-        <span class="gcard-date">{{ (time.AsTime .release_date).Format "Jan 2, 2006" }}</span>
-      </a>
+      <div class="gcard">
+        <a class="gcard-link" href="/{{ .slug }}/">
+          <span class="gcard-cover"><img src="{{ .header_image }}" alt="{{ .header_alt }}" width="460" height="215" loading="eager" decoding="async"></span>
+          <span class="gcard-name">{{ .name }}</span>
+          <span class="gcard-date">{{ (time.AsTime .release_date).Format "Jan 2, 2006" }}</span>
+        </a>
+        <button type="button" class="track-btn track-btn-card" data-track-btn="{{ .slug }}" data-track-name="{{ .name }}" aria-pressed="false" aria-label="Track {{ .name }}"><span class="track-star" aria-hidden="true">☆</span><span class="track-label">Track</span></button>
+      </div>
       {{- end }}
     </div>
   </section>

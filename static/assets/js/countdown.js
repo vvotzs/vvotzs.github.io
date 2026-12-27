@@ -20,7 +20,9 @@
       var hours = Math.floor((diff % 86400000) / 3600000);
       var mins = Math.floor((diff % 3600000) / 60000);
       var secs = Math.floor((diff % 60000) / 1000);
-      if (el.hasAttribute("data-no-seconds")) {
+      if (el.hasAttribute("data-dhms")) {
+        el.textContent = (days < 10 ? "0" : "") + days + ":" + pad(hours) + ":" + pad(mins) + ":" + pad(secs);
+      } else if (el.hasAttribute("data-no-seconds")) {
         el.textContent = days + "d " + pad(hours) + "h " + pad(mins) + "m";
       } else {
         el.textContent = days + "d " + pad(hours) + "h " + pad(mins) + "m " + pad(secs) + "s";

@@ -1,6 +1,6 @@
 {{ define "main" }}
 {{- $pages := .Pages.ByWeight -}}
-{{- $info := dict "price" "" -}}
+{{- $info := dict "price" "" "slug" "" "name" "" -}}
 {{- with where hugo.Data.games.games "slug" .Section }}{{ $info = index . 0 }}{{ end -}}
 {{- /* Single-page game hubs (no child guides, e.g. /fable/) use the compact
        "first screen + jump pill strip + <details> fold" layout (2026-12-26). */ -}}
@@ -9,7 +9,12 @@
   <div class="wrap">
     <div class="hub-head-col">
     {{- partial "breadcrumb.html" . -}}
-    <h1>{{ .Params.heading | default .Title }}</h1>
+    <div class="hub-title-row">
+      <h1>{{ .Params.heading | default .Title }}</h1>
+      {{- if $info.slug }}
+      <button type="button" class="track-btn track-btn-hub" data-track-btn="{{ $info.slug }}" data-track-name="{{ $info.name }}" aria-pressed="false" aria-label="Track {{ $info.name }}"><span class="track-star" aria-hidden="true">☆</span><span class="track-label">Track</span></button>
+      {{- end }}
+    </div>
 
     {{- with .Params.header_image }}
     <figure class="hub-keyart">

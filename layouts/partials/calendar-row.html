@@ -4,7 +4,8 @@
 {{- $dt := time.AsTime $g.release_date -}}
 {{- $filters := slice -}}
 {{- range $g.platform_tags }}{{ if in (slice "PC" "PS5" "Xbox" "Switch 2") . }}{{ $filters = $filters | append . }}{{ end }}{{ end -}}
-<article class="cal-row" data-month="{{ $g.month }}" data-platforms="{{ delimit $filters "," }}">
+{{- $genres := $g.genre_tags | default (slice) -}}
+<article class="cal-row" data-month="{{ $g.month }}" data-slug="{{ $g.slug }}" data-platforms="{{ delimit $filters "," }}" data-genres="{{ delimit $genres "," }}">
   <div class="cal-dateblock" aria-hidden="true">
     <span class="cal-day">{{ $dt.Format "02" }}</span>
     <span class="cal-dow">{{ upper ($dt.Format "Mon") }}</span>
@@ -30,5 +31,6 @@
       <span class="countdown-label">Countdown</span>
       <span class="countdown" data-countdown data-no-seconds data-release-utc="{{ $g.release_utc }}" data-released-text="Out now">Calculating…</span>
     </span>
+    <button type="button" class="track-btn track-btn-row" data-track-btn="{{ $g.slug }}" data-track-name="{{ $g.name }}" aria-pressed="false" aria-label="Track {{ $g.name }}"><span class="track-star" aria-hidden="true">☆</span><span class="track-label">Track</span></button>
   </div>
 </article>

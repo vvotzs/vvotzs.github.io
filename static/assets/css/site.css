@@ -601,11 +601,12 @@ html.ga-debug .ga-slot:has(ins.adsbygoogle[data-ad-status="filled"])::after { di
 .home-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; margin: 0; }
 .home-head h1 { margin: 0; font-size: clamp(22px, 2.6vw, 30px); font-weight: 800; line-height: 1.15; letter-spacing: -.025em; }
 .home-sub { margin: 0; font-size: 13px; line-height: 1.4; color: var(--ink-3); font-weight: 600; }
-.month-tabs { display: flex; gap: 8px; }
-.month-tab { appearance: none; border: 1px solid var(--line); background: #fff; color: #141414; font: inherit; font-weight: 700; font-size: 14.5px; line-height: 1.2; padding: 7px 18px; border-radius: 999px; cursor: pointer; }
+.month-tabs { display: flex; flex-wrap: nowrap; gap: 8px; flex: none; }
+.month-tab { flex: none; white-space: nowrap; appearance: none; border: 1px solid var(--line); background: #fff; color: #141414; font: inherit; font-weight: 700; font-size: 14.5px; line-height: 1.2; padding: 7px 18px; border-radius: 999px; cursor: pointer; }
 .month-tab.is-active { background: var(--accent); border-color: var(--accent); color: #fff; }
-.platform-filters { display: flex; flex-wrap: wrap; gap: 6px 8px; }
-.platform-filter { appearance: none; border: 1px solid var(--line); background: #fff; color: var(--ink-2); font: inherit; font-weight: 600; font-size: 13px; line-height: 1.2; padding: 4px 12px; border-radius: 999px; cursor: pointer; }
+.platform-filters { display: flex; flex-wrap: nowrap; gap: 6px; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+.platform-filters::-webkit-scrollbar { display: none; }
+.platform-filter { flex: none; white-space: nowrap; appearance: none; border: 1px solid var(--line); background: #fff; color: var(--ink-2); font: inherit; font-weight: 600; font-size: 13px; line-height: 1.2; padding: 4px 12px; border-radius: 999px; cursor: pointer; }
 .platform-filter.is-active { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
 
 .cal-list { padding-top: 4px; }
@@ -991,6 +992,8 @@ button, input, select, textarea { font-family: inherit; }
   color: var(--accent-strong);
 }
 .quick-answer a { font-weight: 700; }
+.quick-answer .nowrap { white-space: nowrap; }
+.qa-short { display: none; }
 
 /* ---------- Status badges (Demo available / Game Pass / Free) ---------- */
 .badge {
@@ -1210,3 +1213,180 @@ button, input, select, textarea { font-family: inherit; }
   .prose .hub-fold-title { font-size: 15.5px; }
   .prose .hub-fold-body { padding: 10px 12px 8px; }
 }
+
+/* ==========================================================================
+   v5 (2026-12-26): Track / ★ Tracked (localStorage follow list), Tracked
+   filter chip, Next-up DD:HH:MM:SS countdown grid, Genre filter chips.
+   Pure front-end; no tokens, ads, consent or CSP rules changed.
+   ========================================================================== */
+
+/* ---------- Track / ★ Tracked toggle button (touch target >= 44px) ---------- */
+.track-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+  min-height: 44px; min-width: 44px; padding: 0 12px;
+  border: 1px solid var(--line-2); border-radius: 999px; background: #fff;
+  color: #141414; font: inherit; font-size: 13px; font-weight: 700; line-height: 1;
+  cursor: pointer; white-space: nowrap;
+  transition: border-color .15s ease, color .15s ease, background .15s ease;
+}
+.track-btn:hover { border-color: var(--accent); color: var(--accent); }
+.track-btn:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+.track-star { font-size: 14px; line-height: 1; }
+.track-btn[aria-pressed="true"],
+.track-btn.is-tracked { background: var(--accent-soft); border-color: var(--accent); color: var(--accent-strong); }
+
+/* Home + calendar landing rows: sits in the right-hand meta column, above the stretched link */
+.cal-meta .track-btn-row { position: relative; z-index: 3; padding: 0 10px; font-size: 12.5px; }
+
+/* /games/ grid: button overlays the top-right corner of the card cover */
+.gcard { position: relative; }
+.gcard-link { display: flex; flex-direction: column; text-decoration: none; color: #141414; min-width: 0; border-radius: var(--r-sm); }
+.gcard-link:active { background: #f7f7f7; }
+.gcard .track-btn-card {
+  position: absolute; top: 5px; right: 5px; z-index: 2;
+  padding: 0 10px; font-size: 12.5px;
+  background: rgba(255, 255, 255, .95); box-shadow: var(--shadow-1);
+}
+
+/* Game hub header: sits beside the H1 so compact hubs keep their first-screen height */
+.hub-title-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 12px; }
+.hub-title-row h1 { flex: 1 1 auto; min-width: 0; }
+.hub-title-row .track-btn-hub { flex: none; margin-left: auto; }
+
+/* ---------- Home: month tabs row + Tracked (N) filter chip (single row, never wraps) ---------- */
+.cal-tabs-row {
+  display: flex; align-items: center; justify-content: space-between; flex-wrap: nowrap; gap: 6px;
+  overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none;
+}
+.cal-tabs-row::-webkit-scrollbar { display: none; }
+.tracked-chip {
+  flex: none;
+  appearance: none; display: inline-flex; align-items: center; gap: 4px;
+  min-height: 44px; padding: 0 14px;
+  border: 1px solid var(--line); border-radius: 999px; background: #fff;
+  color: var(--ink-2); font: inherit; font-size: 13px; font-weight: 700; line-height: 1.2;
+  cursor: pointer; white-space: nowrap;
+}
+.tracked-chip .track-star { color: var(--accent); }
+.tracked-chip:hover { border-color: var(--accent); color: var(--accent); }
+.tracked-chip.is-active { border-color: var(--accent); background: var(--accent-soft); color: var(--accent-strong); }
+.tracked-chip:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+
+/* ---------- Home: Genre filter chips (single scrollable row on phones) ---------- */
+.genre-filters-row { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.filter-label {
+  flex: none; font-size: 11px; font-weight: 800; text-transform: uppercase;
+  letter-spacing: .06em; color: var(--ink-3);
+}
+.genre-filters {
+  display: flex; gap: 6px; min-width: 0;
+  overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; padding: 2px 0;
+}
+.genre-filters::-webkit-scrollbar { display: none; }
+.genre-filter {
+  flex: none; appearance: none; border: 1px solid var(--line); background: #fff;
+  color: var(--ink-2); font: inherit; font-weight: 600; font-size: 13px; line-height: 1.2;
+  padding: 4px 12px; border-radius: 999px; cursor: pointer; white-space: nowrap;
+}
+.genre-filter.is-active { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
+.genre-filter:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+
+/* ---------- Home: Next-up DD:HH:MM:SS countdown card grid ---------- */
+.cal-next { margin: 0; padding-top: 12px; }
+.cal-next-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 1px 10px; margin: 0 0 4px; }
+.cal-next-head h2 {
+  margin: 0; font-size: 12px; font-weight: 800; text-transform: uppercase;
+  letter-spacing: .07em; color: var(--ink-3);
+}
+.cal-next-sub { font-size: 11.5px; line-height: 1.3; color: var(--ink-3); }
+.cal-next-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.next-card {
+  display: flex; flex-direction: column; gap: 1px; min-width: 0;
+  padding: 8px 12px; border: 1px solid var(--line); border-radius: var(--r-md);
+  background: #fff; box-shadow: var(--shadow-1); text-decoration: none; color: #141414;
+}
+.next-card:hover { border-color: var(--accent); color: #141414; }
+.next-card:hover .next-card-name { color: var(--accent); }
+.next-card:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+.next-card-name { font-size: 13.5px; font-weight: 800; line-height: 1.25; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.next-card-timer {
+  font-family: var(--mono); font-size: clamp(18px, 2vw, 22px); font-weight: 800; line-height: 1.2;
+  letter-spacing: -0.01em; font-variant-numeric: tabular-nums; color: #141414; white-space: nowrap;
+}
+.next-card-date { font-size: 11.5px; line-height: 1.3; color: var(--ink-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+@media (max-width: 640px) {
+  /* Compact phone first screen: tighter H1 block + 1-line QUICK ANSWER */
+  .cal-toolbar { padding-top: 6px; gap: 6px; }
+  .home-head { gap: 0 10px; }
+  .home-head h1 { font-size: 21px; line-height: 1.12; }
+  .home-sub { font-size: 12px; line-height: 1.3; }
+  .quick-answer { padding: 6px 10px; font-size: 12.5px; line-height: 1.35; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .quick-answer-label { margin-right: 6px; font-size: 10px; letter-spacing: .06em; }
+  .qa-full { display: none; }
+  .qa-short { display: inline; }
+
+  /* NEXT UP: one horizontally scrollable strip of 6 mini countdown cards (58–68px tall) */
+  .cal-next { padding-top: 8px; }
+  .cal-next-head { margin-bottom: 4px; }
+  .cal-next-head h2 { font-size: 11px; line-height: 1.25; }
+  .cal-next-sub { display: none; }
+  .cal-next-grid {
+    display: flex; flex-wrap: nowrap; align-items: stretch; gap: 8px;
+    overflow-x: auto; overflow-y: hidden;
+    -webkit-overflow-scrolling: touch; scroll-snap-type: x proximity;
+    scrollbar-width: none; margin: 0; padding: 1px 1px 3px;
+  }
+  .cal-next-grid::-webkit-scrollbar { display: none; }
+  .next-card {
+    flex: 0 0 138px; width: 138px; min-width: 0; min-height: 60px;
+    padding: 6px 10px; gap: 0; scroll-snap-align: start;
+  }
+  .next-card-name { font-size: 12px; line-height: 1.25; }
+  .next-card-timer { font-size: 16px; line-height: 1.15; }
+  .next-card-date { font-size: 10px; line-height: 1.25; }
+
+  /* Calendar rows: hide the COUNTDOWN prefix so price + countdown + Track sit roomy on one line */
+  .cal-meta { gap: 6px; }
+  .cal-meta .cal-price, .cal-meta .track-btn-row { flex: none; }
+  .cal-meta .cal-count { flex: 0 1 auto; min-width: 0; white-space: nowrap; }
+  .cal-meta .cal-count .countdown-label { display: none; }
+  .cal-meta .countdown { white-space: nowrap; }
+  .cal-meta .track-btn-row { padding: 0 8px; font-size: 12px; gap: 3px; }
+}
+
+/* Narrow phones (≤350px, incl. 320px): keep price + countdown + Track on one roomy line even for "From $39.99" */
+@media (max-width: 350px) {
+  /* QUICK ANSWER stays on one line at 320px: slight shrink but still no orphan date */
+  .quick-answer { padding: 5px 8px; font-size: 11.5px; line-height: 1.35; }
+  .quick-answer-label { margin-right: 4px; font-size: 9px; letter-spacing: .04em; }
+  /* Month + Tracked row fits on one line without scrolling at 320px */
+  .month-tabs { gap: 5px; }
+  .month-tab { padding: 6px 10px; font-size: 13.5px; }
+  .tracked-chip { padding: 0 10px; font-size: 12px; gap: 3px; }
+  /* Platform filter chips fit all 5 on one line at 320px (still scrollable if narrower) */
+  .platform-filters { gap: 5px; }
+  .platform-filter { padding: 4px 9px; font-size: 12.5px; }
+  .cal-meta { gap: 8px; flex-wrap: nowrap; }
+  .cal-meta .cal-price { font-size: 12px; }
+  .cal-meta .countdown { font-size: 12px; }
+  .cal-meta .track-btn-row { padding: 0 7px; font-size: 11.5px; gap: 2px; }
+  /* Let the third mini countdown card peek so the horizontal strip reads as scrollable */
+  .next-card { flex-basis: 132px; width: 132px; padding: 6px 8px; }
+}
+
+/* ---------- Home: empty state box with a 44px Clear filters button ---------- */
+.cal-empty-box {
+  margin: 8px 0 0; padding: 12px 14px;
+  border: 1px dashed var(--line-2); border-radius: var(--r-md); background: var(--panel-2);
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px;
+}
+.cal-empty-box[hidden] { display: none; }
+.cal-empty-text { margin: 0; font-size: 14px; line-height: 1.45; color: var(--ink-2); }
+.cal-empty-reset {
+  appearance: none; min-height: 44px; padding: 0 14px;
+  border: 1px solid var(--accent); border-radius: 999px; background: #fff;
+  color: var(--accent-strong); font: inherit; font-size: 13px; font-weight: 700; cursor: pointer;
+}
+.cal-empty-reset[hidden] { display: none; }
+.cal-empty-reset:hover { background: var(--accent-soft); }

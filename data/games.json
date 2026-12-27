@@ -26,7 +26,11 @@
       ],
       "out_now": false,
       "month": "2027-01",
-      "genre": "Third-person roguelite shooter"
+      "genre": "Third-person roguelite shooter",
+      "genre_tags": [
+        "Action",
+        "Shooter"
+      ]
     },
     {
       "slug": "danganronpa-2x2",
@@ -53,7 +57,10 @@
       ],
       "out_now": false,
       "month": "2027-01",
-      "genre": "High-speed deductive action / visual novel"
+      "genre": "High-speed deductive action / visual novel",
+      "genre_tags": [
+        "Action"
+      ]
     },
     {
       "slug": "stranger-than-heaven",
@@ -80,7 +87,11 @@
       ],
       "out_now": false,
       "month": "2027-01",
-      "genre": "Action-adventure"
+      "genre": "Action-adventure",
+      "genre_tags": [
+        "Action",
+        "Adventure"
+      ]
     },
     {
       "slug": "ananta",
@@ -107,7 +118,10 @@
       ],
       "out_now": false,
       "month": "2027-01",
-      "genre": "Urban open-world RPG"
+      "genre": "Urban open-world RPG",
+      "genre_tags": [
+        "RPG"
+      ]
     },
     {
       "slug": "tankrat",
@@ -132,7 +146,11 @@
       ],
       "out_now": false,
       "month": "2027-01",
-      "genre": "Vehicular action adventure"
+      "genre": "Vehicular action adventure",
+      "genre_tags": [
+        "Action",
+        "Adventure"
+      ]
     },
     {
       "slug": "titan-quest-2",
@@ -158,7 +176,11 @@
       ],
       "out_now": true,
       "month": "2027-01",
-      "genre": "Action RPG (ARPG)"
+      "genre": "Action RPG (ARPG)",
+      "genre_tags": [
+        "Action",
+        "RPG"
+      ]
     },
     {
       "slug": "witchbrook",
@@ -185,7 +207,11 @@
       ],
       "out_now": false,
       "month": "2027-01",
-      "genre": "Witch life-sim and social RPG"
+      "genre": "Witch life-sim and social RPG",
+      "genre_tags": [
+        "RPG",
+        "Simulation"
+      ]
     },
     {
       "slug": "warhammer-40000-dark-heresy",
@@ -212,7 +238,10 @@
       ],
       "out_now": false,
       "month": "2027-01",
-      "genre": "Party-based story-driven cRPG"
+      "genre": "Party-based story-driven cRPG",
+      "genre_tags": [
+        "RPG"
+      ]
     },
     {
       "slug": "tropico-7",
@@ -239,7 +268,11 @@
       ],
       "out_now": false,
       "month": "2027-01",
-      "genre": "City-builder and political simulation"
+      "genre": "City-builder and political simulation",
+      "genre_tags": [
+        "Simulation",
+        "Strategy"
+      ]
     },
     {
       "slug": "fate-extra-record",
@@ -266,7 +299,10 @@
       ],
       "out_now": false,
       "month": "2027-01",
-      "genre": "Dungeon exploration RPG"
+      "genre": "Dungeon exploration RPG",
+      "genre_tags": [
+        "RPG"
+      ]
     },
     {
       "slug": "forza-horizon-6",
@@ -290,7 +326,10 @@
       ],
       "out_now": false,
       "month": "2027-01",
-      "genre": "Open-world racing"
+      "genre": "Open-world racing",
+      "genre_tags": [
+        "Racing"
+      ]
     },
     {
       "slug": "metroid-ravenous",
@@ -314,7 +353,11 @@
       ],
       "out_now": false,
       "month": "2027-01",
-      "genre": "2D action-adventure"
+      "genre": "2D action-adventure",
+      "genre_tags": [
+        "Action",
+        "Adventure"
+      ]
     },
     {
       "slug": "until-dawn-2",
@@ -338,7 +381,11 @@
       ],
       "out_now": false,
       "month": "2027-01",
-      "genre": "Interactive survival horror"
+      "genre": "Interactive survival horror",
+      "genre_tags": [
+        "Horror",
+        "Survival"
+      ]
     },
     {
       "slug": "romancing-saga-3-destinies-united",
@@ -365,7 +412,10 @@
       ],
       "out_now": false,
       "month": "2027-02",
-      "genre": "Turn-based RPG"
+      "genre": "Turn-based RPG",
+      "genre_tags": [
+        "RPG"
+      ]
     },
     {
       "slug": "metro-2039",
@@ -391,7 +441,11 @@
       ],
       "out_now": false,
       "month": "2027-02",
-      "genre": "First-person survival shooter"
+      "genre": "First-person survival shooter",
+      "genre_tags": [
+        "Shooter",
+        "Survival"
+      ]
     },
     {
       "slug": "outward-2",
@@ -415,7 +469,12 @@
       ],
       "out_now": false,
       "month": "2027-02",
-      "genre": "Survival action RPG"
+      "genre": "Survival action RPG",
+      "genre_tags": [
+        "Action",
+        "RPG",
+        "Survival"
+      ]
     },
     {
       "slug": "tomb-raider-legacy-of-atlantis",
@@ -442,7 +501,11 @@
       ],
       "out_now": false,
       "month": "2027-02",
-      "genre": "Action-adventure"
+      "genre": "Action-adventure",
+      "genre_tags": [
+        "Action",
+        "Adventure"
+      ]
     },
     {
       "slug": "persona-4-revival",
@@ -468,7 +531,10 @@
       ],
       "out_now": false,
       "month": "2027-02",
-      "genre": "Turn-based RPG"
+      "genre": "Turn-based RPG",
+      "genre_tags": [
+        "RPG"
+      ]
     },
     {
       "slug": "fable",
@@ -494,7 +560,11 @@
       ],
       "out_now": false,
       "month": "2027-02",
-      "genre": "Open-world action RPG"
+      "genre": "Open-world action RPG",
+      "genre_tags": [
+        "Action",
+        "RPG"
+      ]
     },
     {
       "slug": "atelier-karia",
@@ -521,7 +591,10 @@
       ],
       "out_now": false,
       "month": "2027-02",
-      "genre": "Alchemy JRPG"
+      "genre": "Alchemy JRPG",
+      "genre_tags": [
+        "RPG"
+      ]
     },
     {
       "slug": "state-of-decay-3",
@@ -545,7 +618,10 @@
       ],
       "out_now": false,
       "month": "2027-03",
-      "genre": "Zombie survival sandbox"
+      "genre": "Zombie survival sandbox",
+      "genre_tags": [
+        "Survival"
+      ]
     },
     {
       "slug": "kirby-and-the-world-beyond",
@@ -569,7 +645,11 @@
       ],
       "out_now": false,
       "month": "2027-03",
-      "genre": "3D action platformer"
+      "genre": "3D action platformer",
+      "genre_tags": [
+        "Action",
+        "Platformer"
+      ]
     },
     {
       "slug": "wo-long-2-wings-of-ember",
@@ -596,7 +676,11 @@
       ],
       "out_now": false,
       "month": "2027-03",
-      "genre": "Dark fantasy action RPG"
+      "genre": "Dark fantasy action RPG",
+      "genre_tags": [
+        "Action",
+        "RPG"
+      ]
     },
     {
       "slug": "gundam-rogue-orbit",
@@ -622,7 +706,10 @@
       ],
       "out_now": false,
       "month": "2027-03",
-      "genre": "High-mobility action"
+      "genre": "High-mobility action",
+      "genre_tags": [
+        "Action"
+      ]
     },
     {
       "slug": "grave-seasons",
@@ -648,7 +735,10 @@
       ],
       "out_now": false,
       "month": "2027-03",
-      "genre": "Farming sim & murder mystery"
+      "genre": "Farming sim & murder mystery",
+      "genre_tags": [
+        "Simulation"
+      ]
     },
     {
       "slug": "road-kings",
@@ -674,7 +764,10 @@
       ],
       "out_now": false,
       "month": "2027-03",
-      "genre": "Truck simulation"
+      "genre": "Truck simulation",
+      "genre_tags": [
+        "Simulation"
+      ]
     },
     {
       "slug": "the-duskbloods",
@@ -698,7 +791,10 @@
       ],
       "out_now": false,
       "month": "2027-03",
-      "genre": "Online multiplayer action (PvPvE)"
+      "genre": "Online multiplayer action (PvPvE)",
+      "genre_tags": [
+        "Action"
+      ]
     },
     {
       "slug": "007-first-light",
@@ -722,7 +818,11 @@
       ],
       "out_now": false,
       "month": "2027-03",
-      "genre": "Third-person action-adventure"
+      "genre": "Third-person action-adventure",
+      "genre_tags": [
+        "Action",
+        "Adventure"
+      ]
     }
   ]
 }
