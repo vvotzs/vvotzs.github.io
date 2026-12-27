@@ -10,7 +10,7 @@ layout: "ro3-hub"
 date: 2026-12-27
 lastmod: 2026-12-27
 version: "Pre-release · Evolution Test Jan 8, 2027"
-lede: "RO3 is Gravity's PC-and-mobile MMORPG sequel to Ragnarok Online. Gravity targets launch in China and most of Asia in the first half of 2027; the next paid, wiped Evolution Test runs January 8 – February 7, 2027."
+lede: "Gravity's PC-and-mobile sequel: H1 2027 Asia launch, paid Evolution Test Jan 8 – Feb 7, 2027."
 countdowns:
   - label: "Eligibility results · Jan 5, 2027 · 10:00 GMT+8"
     utc: "2027-01-05T10:00:00+08:00"
@@ -22,9 +22,9 @@ facts:
   - label: "Launch target"
     value: "H1 2027 · China and Asia"
   - label: "Next test"
-    value: "Jan 8 – Feb 7, 2027 · paid, wiped"
+    value: "Jan 8 – Feb 7 · paid, wiped"
   - label: "Platforms"
-    value: "PC first · iOS and Android later"
+    value: "PC first · iOS/Android later"
   - label: "Server cap"
     value: "10,000 players online"
 faq:
