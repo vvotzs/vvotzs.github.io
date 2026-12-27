@@ -1,0 +1,94 @@
+{{ define "main" }}
+{{- $related := slice -}}
+{{- range .Params.related -}}
+  {{- with site.GetPage (printf "/%s/%s" $.Section .) }}{{ $related = $related | append . }}{{ end -}}
+{{- end -}}
+<article class="guide ro3-guide">
+  <div class="guide-layout">
+    <div class="guide-main">
+      <div class="wrap-narrow">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="/">Home</a><span aria-hidden="true">/</span><a href="{{ .Parent.RelPermalink }}">{{ .Parent.Params.nav | default .Parent.Title }}</a><span aria-hidden="true">/</span><span aria-current="page">{{ partial "page-label.html" . }}</span>
+        </nav>
+        {{- partial "subpage-nav.html" . }}
+
+        <header class="guide-header">
+          <p class="eyebrow">Ragnarok Online 3 guide</p>
+          <h1>{{ .Title }}</h1>
+          {{- with .Description }}<p class="lede">{{ . }}</p>{{ end }}
+          <p class="guide-meta">
+            {{- with .Params.version }}<span class="pill pill-status">{{ . }}</span>{{ end }}
+            <span class="guide-updated">Last updated: {{ .Lastmod.Format "January 2, 2006" }}</span>
+          </p>
+        </header>
+
+        {{- with .Params.answer }}
+        <aside class="answer-box" aria-label="Short answer">
+          <p class="answer-label">Short answer</p>
+          <p>{{ . }}</p>
+        </aside>
+        {{- end }}
+
+        {{- .Page.Scratch.Set "adDefined" true -}}
+        {{- partial "ad-slot.html" . -}}
+
+        <div class="prose">
+          {{ .Content }}
+        </div>
+      </div>
+
+      <div class="wrap-narrow">
+        {{- partial "ad-slot-call.html" . -}}
+
+        {{- with .Params.faq }}
+        <section class="hub-faq" id="faq" aria-labelledby="faq-h">
+          <h2 class="hub-faq-title" id="faq-h">Ragnarok Online 3 FAQ</h2>
+          <dl class="hub-faq-list">
+            {{- range . }}
+            <div class="hub-faq-item">
+              <dt>{{ .q }}</dt>
+              <dd>{{ .a }}</dd>
+            </div>
+            {{- end }}
+          </dl>
+        </section>
+        {{- end }}
+
+        {{- with .Params.sources }}
+        <section class="sources" aria-labelledby="sources-h">
+          <h2 id="sources-h">Sources</h2>
+          <p class="sources-note">Official pages, SEC filings and press releases checked on {{ $.Lastmod.Format "January 2, 2006" }}.</p>
+          <ul>
+            {{- range . }}
+            <li><a href="{{ .url }}" rel="noopener" target="_blank">{{ .title }}</a></li>
+            {{- end }}
+          </ul>
+        </section>
+        {{- end }}
+
+        <nav class="hub-cta" aria-label="Ragnarok Online 3 hub">
+          <a class="btn" href="{{ .Parent.RelPermalink }}">All Ragnarok Online 3 guides →</a>
+          <a class="hub-cta-feedback" href="/contact/?page={{ .Permalink | urlquery }}#submit-form">Report an error or suggest a game →</a>
+        </nav>
+
+        {{- if $related }}
+        <section class="related" aria-labelledby="related-h">
+          <h2 id="related-h">More Ragnarok Online 3 guides</h2>
+          <ul class="related-list">
+            {{- range $related }}
+            <li><a href="{{ .RelPermalink }}"><span class="related-title">{{ .Title }}</span><span class="related-desc">{{ .Description }}</span></a></li>
+            {{- end }}
+          </ul>
+        </section>
+        {{- end }}
+
+        <p class="hub-updated">Facts are checked against official publisher, developer and SEC sources. Last updated {{ .Lastmod.Format "January 2, 2006" }}.</p>
+      </div>
+    </div>
+
+    <div class="guide-rail">
+      {{- partial "ad-slot-call.html" . -}}
+    </div>
+  </div>
+</article>
+{{ end }}

@@ -30,6 +30,11 @@
     {{- else if $page.Params.calendar_label -}}
       {{- $items = $items | append (dict "name" "Games" "url" "/games/") -}}
       {{- $items = $items | append (dict "name" $page.Params.calendar_label "url" $page.RelPermalink) -}}
+    {{- else if and (not $page.IsSection) $hub $hub.Params.custom_breadcrumb -}}
+      {{- $items = $items | append (dict "name" ($hub.Params.nav | default $hub.Title) "url" $hub.RelPermalink) -}}
+      {{- $items = $items | append (dict "name" (partial "page-label.html" $page) "url" $page.RelPermalink) -}}
+    {{- else if and $page.IsSection $page.Params.custom_breadcrumb -}}
+      {{- $items = $items | append (dict "name" ($page.Params.nav | default $page.Title) "url" $page.RelPermalink) -}}
     {{- else -}}
       {{- $items = $items | append (dict "name" $page.Title "url" $page.RelPermalink) -}}
     {{- end -}}
