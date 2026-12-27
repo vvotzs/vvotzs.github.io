@@ -1,47 +1,52 @@
 {{ define "main" }}
 {{- $pages := .Pages.ByWeight -}}
 <style>
-/* Ragnarok Online 3 hub — scoped styles (prefix .ro3-), 2026-12-27.
-   Hierarchy: dark countdown bars = the one visual anchor; facts are plain rows;
-   guide links are arrow text rows (no boxes); quiz + ad come below. */
-.ro3-hero { padding: 12px 0 10px; border-bottom: 1px solid var(--line); background: #fff; }
-.ro3-hero .breadcrumb { margin: 0 0 4px; }
-.ro3-eyebrow { margin: 4px 0 3px; font-size: 11.5px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--accent-text); }
-.ro3-hero h1 { margin: 0 0 5px; font-size: clamp(23px, 5.4vw, 36px); line-height: 1.12; letter-spacing: -.025em; }
-.ro3-lede { margin: 0; max-width: 74ch; color: var(--ink-2); font-size: 14px; line-height: 1.45; }
-.ro3-body { padding-top: 12px; padding-bottom: 36px; }
+/* Ragnarok Online 3 hub — scoped styles (prefix .ro3-), 2026-12-27 v4 (benchmarked
+   against 12 sites: ragnarok.wiki status strip, mmorpgs.ai grouped quiz cards,
+   wow4noobs result card, prydwen tabular countdown digits).
+   Hierarchy: status strip → dark countdown bars (dates + .ics folded in) → facts →
+   guide links → quiz (grouped cards + result card) → ad → prose. ≥1100px adds a
+   280px sticky editorial sidebar. */
+
+/* 0 — header */
+.ro3-hero { padding: 7px 0 8px; border-bottom: 1px solid var(--line); background: #fff; }
+.ro3-hero .breadcrumb { margin: 0 0 3px; }
+.ro3-status { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 5px; margin: 2px 0 4px; font-size: 10.5px; font-weight: 800; line-height: 1.35; letter-spacing: .045em; text-transform: uppercase; color: var(--ink-2); }
+.ro3-status-chip { display: inline-flex; align-items: center; padding: 2px 7px; border-radius: 4px; background: var(--accent); color: #fff; }
+.ro3-status-dot { color: var(--ink-3); }
+.ro3-status-item { white-space: nowrap; }
+.ro3-hero h1 { margin: 0 0 3px; font-size: clamp(23px, 5.4vw, 36px); line-height: 1.12; letter-spacing: -.025em; }
+.ro3-lede { margin: 0; max-width: 74ch; color: var(--ink-2); font-size: 14px; line-height: 1.42; }
+.ro3-body { padding-top: 10px; padding-bottom: 36px; }
 .ro3-main { min-width: 0; }
+.ro3-layout { display: block; }
+.ro3-side { display: none; }
 
-/* 1 — countdown bars: the only solid-filled element on the page.
-   Mobile (≤600px) = one full-width black bar per date, so the tabular numbers
-   never clip on wide Android fonts; desktop = two columns. */
-.ro3-cd-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; margin: 0 0 10px; }
-.ro3-cd { display: flex; flex-direction: column; gap: 1px; min-width: 0; padding: 10px 12px 11px; border: 0; border-radius: 10px; background: #141414; color: #fff; overflow: hidden; }
-.ro3-cd-label { font-size: 10.5px; font-weight: 700; line-height: 1.3; letter-spacing: .02em; color: #fca5a5; }
-.ro3-cd-num { display: block; max-width: 100%; overflow: hidden; font-size: clamp(22px, 6.2vw, 32px); font-weight: 800; line-height: 1.18; letter-spacing: -.01em; color: #fff; white-space: nowrap; font-variant-numeric: tabular-nums; }
+/* 1 — countdown bars: the only solid-filled element. Mobile = one full-width bar per
+   date (tabular digits never clip on wide Android fonts); ≥601px = two columns.
+   The old .ro3-when rows are folded in: date row on top, [+ .ics] beside the digits. */
+.ro3-cd-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; margin: 0 0 4px; }
+.ro3-cd { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 8px; row-gap: 1px; align-items: center; min-width: 0; padding: 7px 10px 8px 12px; border: 0; border-radius: 10px; background: #141414; color: #fff; overflow: hidden; }
+.ro3-cd-label { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; column-gap: 5px; row-gap: 0; margin: 0; font-size: 10.5px; font-weight: 700; line-height: 1.35; letter-spacing: .015em; color: #fca5a5; }
+.ro3-cd-dot { flex: 0 0 auto; width: 6px; height: 6px; border-radius: 50%; background: #f87171; box-shadow: 0 0 0 3px rgba(248, 113, 113, .22); }
+.ro3-cd-name { color: #fca5a5; }
+.ro3-cd-sep { color: #f87171; }
+.ro3-cd-when { color: #fecaca; }
+.ro3-cd-num { grid-column: 1; grid-row: 2; min-width: 0; display: block; max-width: 100%; overflow: hidden; font-size: clamp(21px, 5.9vw, 30px); font-weight: 800; line-height: 1.15; letter-spacing: -.01em; color: #fff; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.ro3-ics { grid-column: 2; grid-row: 2; align-self: center; min-height: 32px; padding: 0 10px; border: 1px solid rgba(255, 255, 255, .36); border-radius: 7px; background: transparent; color: #fff; font: inherit; font-size: 11.5px; font-weight: 700; line-height: 1; white-space: nowrap; cursor: pointer; }
+.ro3-ics:hover { border-color: #fff; background: rgba(255, 255, 255, .14); }
+.ro3-ics:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.ro3-cd-note { margin: 0 0 8px; font-size: 11.5px; line-height: 1.4; color: var(--ink-3); }
 
-/* 2 — local-time rows + .ics */
-.ro3-when { margin: 0 0 10px; }
-.ro3-when-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
-.ro3-when-item { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 10px; align-items: center; padding: 6px 0 7px; border-bottom: 1px solid var(--line); }
-.ro3-when-k { display: block; font-size: 10.5px; font-weight: 700; line-height: 1.3; text-transform: uppercase; letter-spacing: .05em; color: var(--ink-3); }
-.ro3-when-v { display: block; font-size: 13px; font-weight: 600; line-height: 1.35; color: #141414; }
-.ro3-ics { grid-column: 2; grid-row: 1 / span 2; align-self: center; padding: 4px 9px; border: 1px solid var(--line-2); border-radius: 7px; background: #fff; color: var(--accent-text); font: inherit; font-size: 12px; font-weight: 700; line-height: 1.3; white-space: nowrap; cursor: pointer; }
-.ro3-ics:hover { border-color: var(--accent); background: var(--accent-soft); }
-.ro3-when-note { margin: 5px 0 0; font-size: 11.5px; line-height: 1.4; color: var(--ink-3); }
-.ro3-when-note strong { font-weight: 700; color: var(--ink-2); }
+/* 2 — read-only facts: borderless rows with hairline dividers (2×2 mobile, 4 cols ≥900px) */
+.ro3-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 18px; margin: 0 0 10px; padding: 0; border-top: 1px solid var(--line); }
+.ro3-facts .ro3-fact { min-width: 0; padding: 4px 0 5px; border-bottom: 1px solid var(--line); }
+.ro3-facts dt { margin: 0 0 1px; font-size: 10.5px; font-weight: 700; line-height: 1.3; text-transform: uppercase; letter-spacing: .05em; color: var(--ink-3); }
+.ro3-facts dd { margin: 0; font-size: 13px; font-weight: 600; line-height: 1.3; color: #141414; overflow-wrap: anywhere; }
 
-/* 3 — read-only facts: borderless 2-column rows with hairline dividers */
-.ro3-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 18px; margin: 0 0 12px; padding: 0; border-top: 1px solid var(--line); }
-.ro3-facts .ro3-fact { min-width: 0; padding: 6px 0 7px; border-bottom: 1px solid var(--line); }
-.ro3-facts dt { margin: 0 0 1px; font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: var(--ink-3); }
-.ro3-facts dd { margin: 0; font-size: 13px; font-weight: 600; line-height: 1.32; color: #141414; overflow-wrap: anywhere; }
-
-/* 4 — guide links: compact 2-column rows on every width. Each row is a full-width
-   ≥44px tap target: name + short subtitle fill the cell, arrow sits at its right edge
-   (no wide dead gap in the middle, no wrapper box, no inner cards). */
+/* 3 — guide links: compact 2-column rows. Each row is a full-width ≥44px tap target. */
 .ro3-nav { margin: 0 0 4px; }
-.ro3-nav-title { margin: 0 0 4px; font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: .07em; color: var(--ink-3); }
+.ro3-nav-title { margin: 0 0 4px; font-size: 11px; font-weight: 800; line-height: 1.25; text-transform: uppercase; letter-spacing: .07em; color: var(--ink-3); }
 .ro3-nav-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 14px; }
 .ro3-nav-list li { min-width: 0; border-bottom: 1px solid var(--line); }
 .ro3-nav-list a { display: flex; width: 100%; min-height: 44px; align-items: center; justify-content: space-between; gap: 8px; padding: 6px 0; text-decoration: none; color: #141414; }
@@ -52,62 +57,108 @@
 .ro3-nav-list a:hover .ro3-nav-name { text-decoration: underline; text-underline-offset: 3px; }
 .ro3-nav-list a:hover .ro3-nav-arrow { transform: translateX(2px); }
 
-/* 5 — 3-question job match quiz (below the guide rows) */
-.ro3-quiz { margin: 18px 0 0; padding-top: 14px; border-top: 1px solid var(--line); }
-.ro3-quiz-h { margin: 0 0 2px; font-size: clamp(18px, 2.2vw, 21px); line-height: 1.2; letter-spacing: -.015em; }
-.ro3-quiz-sub { margin: 0 0 10px; font-size: 12.5px; line-height: 1.4; color: var(--ink-3); }
-.ro3-q { margin: 0 0 10px; padding: 0; border: 0; min-width: 0; }
-.ro3-q legend { display: flex; align-items: center; gap: 6px; padding: 0; margin: 0 0 4px; font-size: 13px; font-weight: 800; line-height: 1.3; color: #141414; }
-.ro3-q-num { display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto; width: 19px; height: 19px; border: 1px solid var(--accent-line); border-radius: 50%; background: var(--accent-soft); font-size: 11px; font-weight: 800; line-height: 1; color: var(--accent-text); }
+/* 4 — 3-question job match quiz (grouped cards + chips + result card) */
+.ro3-quiz { position: relative; margin: 8px 0 0; padding-top: 12px; border-top: 1px solid var(--line); }
+.ro3-quiz-h { margin: 0 0 2px; font-size: clamp(18px, 2.2vw, 21px); line-height: 1.2; letter-spacing: -.015em; scroll-margin-top: 78px; }
+.ro3-quiz-sub { margin: 0 0 9px; font-size: 12.5px; line-height: 1.4; color: var(--ink-3); }
+/* live x/3 counter sits on the section hairline — no extra vertical cost */
+.ro3-quiz-progress { position: absolute; top: -11px; right: 0; margin: 0; padding: 2px 9px 3px; border: 1px solid var(--line-2); border-radius: 999px; background: #fff; font-size: 11px; font-weight: 800; line-height: 1.25; letter-spacing: .03em; color: var(--ink-2); white-space: nowrap; }
+.ro3-quiz-progress.is-partial { border-color: var(--accent-line); color: var(--accent-text); }
+.ro3-quiz-progress.is-ready { border-color: var(--accent); background: var(--accent); color: #fff; }
+
+.ro3-q { margin: 0 0 10px; padding: 9px 12px 11px; border: 1px solid #e6e0d8; border-radius: 12px; background: #f9f8f7; }
+.ro3-q-title { display: flex; align-items: center; gap: 8px; margin: 0; font-size: 15.5px; font-weight: 800; line-height: 1.3; color: #141414; }
+.ro3-q-num { display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto; width: 21px; height: 21px; border: 1px solid var(--accent-line); border-radius: 50%; background: #fff; font-size: 11.5px; font-weight: 800; line-height: 1; color: var(--accent-text); }
 .ro3-q.is-answered .ro3-q-num { border-color: var(--accent); background: var(--accent); color: #fff; }
-/* one horizontal swipe row per question: never wraps, never leaves a right-side void */
-.ro3-opts { display: flex; flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; gap: 8px; margin: 0; padding: 4px 0 6px; scrollbar-width: thin; }
-.ro3-opts label { position: relative; flex: 1 1 auto; display: inline-flex; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
-/* the radio itself covers the whole pill, so a tap anywhere on the option toggles it */
-.ro3-opts input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
-.ro3-opts span { display: inline-flex; align-items: center; justify-content: center; width: 100%; min-height: 44px; padding: 8px 14px; border: 1px solid var(--line-2); border-radius: 999px; background: #fff; font-size: 13.5px; font-weight: 600; line-height: 1.2; color: var(--ink-2); white-space: nowrap; }
-.ro3-opts label:hover span { border-color: var(--accent); color: var(--accent-text); }
-.ro3-opts input:checked + span { border-color: var(--accent); background: var(--accent-soft); box-shadow: inset 0 0 0 1px var(--accent); color: var(--accent-text); }
-.ro3-opts input:focus-visible + span { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
-.ro3-quiz-result { margin: 10px 0 0; padding: 10px 0 0; border-top: 1px solid var(--line); }
-.ro3-quiz-result.is-empty { border-top: 0; padding-top: 0; }
-.ro3-quiz-empty { margin: 0; font-size: 12.5px; color: var(--ink-3); }
-.ro3-quiz-progress { display: inline-block; margin: 0; padding: 6px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel-2); font-size: 12.5px; font-weight: 700; line-height: 1.3; color: var(--ink-2); }
-.ro3-quiz-progress.is-partial { border-color: var(--accent-line); background: var(--accent-soft); color: var(--accent-text); }
-.ro3-res { margin: 0 0 10px; }
-.ro3-res-tag { margin: 0 0 1px; font-size: 10.5px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--accent-text); }
-.ro3-res-tag-alt { color: var(--ink-3); }
-.ro3-res-name { margin: 0 0 2px; font-size: 17px; font-weight: 800; line-height: 1.2; letter-spacing: -.01em; color: #141414; }
-.ro3-res-alt .ro3-res-name { font-size: 15px; }
-.ro3-res-why { margin: 0; font-size: 13px; line-height: 1.45; color: var(--ink-2); }
-.ro3-res-fits { display: block; margin-top: 2px; font-size: 12px; color: var(--ink-3); }
-.ro3-res-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin: 8px 0 0; }
-.ro3-res-link { font-size: 13.5px; font-weight: 700; }
-.ro3-res-reset { padding: 0; border: 0; background: none; color: var(--ink-3); font: inherit; font-size: 12.5px; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
-.ro3-res-reset:hover { color: var(--accent-text); }
-.ro3-quiz-note { margin: 8px 0 0; font-size: 11.5px; line-height: 1.45; color: var(--ink-3); }
+/* chips: left-aligned, wrapping, content-width; never clipped, never a swipe row */
+.ro3-chips { display: flex; flex-wrap: wrap; justify-content: flex-start; gap: 8px; margin: 7px 0 0; }
+.ro3-chip { display: inline-flex; align-items: center; gap: 5px; min-height: 44px; max-width: 100%; padding: 6px 14px; border: 1.5px solid #d8d1c8; border-radius: 999px; background: #fff; color: #1a1a1a; font: inherit; font-size: 14.5px; font-weight: 600; line-height: 1.2; text-align: left; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+.ro3-chip:hover { border-color: var(--accent); color: var(--accent-text); }
+.ro3-chip:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+.ro3-chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+.ro3-chip[aria-pressed="true"]:hover { background: var(--accent-strong); border-color: var(--accent-strong); color: #fff; }
+.ro3-chip-tick { display: none; font-weight: 800; line-height: 1; }
+.ro3-chip[aria-pressed="true"] .ro3-chip-tick { display: inline; }
+
+.ro3-quiz-actions { margin: 12px 0 0; }
+.ro3-quiz-submit { display: block; width: 100%; min-height: 52px; padding: 0 18px; border: 0; border-radius: 10px; background: var(--accent); color: #fff; font: inherit; font-size: 16px; font-weight: 800; line-height: 1.2; cursor: pointer; }
+.ro3-quiz-submit:hover:not(:disabled) { background: var(--accent-strong); }
+.ro3-quiz-submit:disabled { background: #e6e3df; color: #6b6b6b; cursor: not-allowed; }
+.ro3-quiz-submit:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+.ro3-quiz-hint { margin: 6px 0 0; font-size: 12px; line-height: 1.4; color: var(--ink-3); text-align: center; }
+.ro3-quiz-hint[hidden] { display: none; }
+
+.ro3-quiz-result:empty { display: none; }
+.ro3-res-card { margin: 14px 0 0; padding: 13px 14px 14px 16px; border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 12px; background: #fff; box-shadow: var(--shadow-1); scroll-margin-top: 78px; }
+.ro3-res-eyebrow { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin: 0 0 4px; }
+.ro3-res-badge { display: inline-flex; align-items: center; padding: 2px 8px; border-radius: 999px; background: var(--accent); color: #fff; font-size: 11px; font-weight: 800; letter-spacing: .05em; line-height: 1.3; text-transform: uppercase; }
+.ro3-res-kicker { font-size: 10.5px; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; color: var(--ink-3); }
+.ro3-res-name { margin: 0 0 2px; font-size: 26px; font-weight: 800; line-height: 1.12; letter-spacing: -.02em; color: #141414; }
+.ro3-res-name:focus { outline: none; }
+.ro3-res-blurb { margin: 0 0 8px; font-size: 14px; line-height: 1.45; color: var(--ink-2); }
+.ro3-res-tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 9px; padding: 0; list-style: none; }
+.ro3-res-tag { display: inline-flex; align-items: center; gap: 5px; padding: 3px 9px; border: 1px solid var(--line-2); border-radius: 999px; background: #fff; font-size: 11.5px; font-weight: 700; line-height: 1.3; color: var(--ink-2); }
+.ro3-res-tag-good { border-color: var(--accent-line); background: var(--accent-soft); color: var(--accent-text); }
+.ro3-res-dots { letter-spacing: .04em; color: var(--accent); }
+.ro3-why-h { margin: 0 0 4px; font-size: 11px; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; color: var(--ink-3); }
+.ro3-why { margin: 0; padding: 0; list-style: none; display: grid; gap: 5px; }
+.ro3-why li { display: flex; gap: 7px; margin: 0; font-size: 13.5px; line-height: 1.45; color: #141414; }
+.ro3-why-tick { flex: 0 0 auto; color: var(--accent); font-weight: 800; line-height: 1.45; }
+.ro3-res-alt { margin: 11px 0 0; padding: 8px 11px 9px; border: 1px solid var(--line); border-left: 3px solid var(--line-2); border-radius: 8px; background: var(--panel-2); }
+.ro3-res-alt-eyebrow { margin: 0 0 1px; font-size: 10.5px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-3); }
+.ro3-res-alt-name { margin: 0 0 1px; font-size: 16px; font-weight: 800; line-height: 1.2; color: #141414; }
+.ro3-res-alt-text { margin: 0; font-size: 12.5px; line-height: 1.4; color: var(--ink-2); }
+.ro3-res-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 12px 0 0; }
+.ro3-res-link { display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: 0 16px; border-radius: 10px; background: var(--accent); color: #fff; font-size: 14.5px; font-weight: 800; text-decoration: none; }
+.ro3-res-link:hover { background: var(--accent-strong); color: #fff; }
+.ro3-res-reset { min-height: 44px; padding: 0 12px; border: 1px solid var(--line-2); border-radius: 10px; background: #fff; color: var(--ink-2); font: inherit; font-size: 13.5px; font-weight: 700; cursor: pointer; }
+.ro3-res-reset:hover { border-color: var(--accent); color: var(--accent-text); }
+.ro3-quiz-note { margin: 9px 0 0; font-size: 11.5px; line-height: 1.45; color: var(--ink-3); }
 
 .ro3-ad { margin: 12px 0 8px; }
 .ro3-prose h2 { margin-top: 26px; }
-.ro3-rail { display: none; }
+
+/* 5 — desktop sticky sidebar (≥1100px): Key dates / Quick facts / guides / updated */
+.ro3-side-card { padding: 12px 14px 13px; border: 1px solid var(--line); border-radius: 12px; background: #fff; margin: 0 0 12px; }
+.ro3-side-h { margin: 0 0 6px; font-size: 10.5px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--accent-text); }
+.ro3-side-dates { list-style: none; margin: 0; padding: 0; }
+.ro3-side-dates li { padding: 6px 0; border-top: 1px solid var(--line); }
+.ro3-side-dates li:first-child { border-top: 0; padding-top: 0; }
+.ro3-side-dates li:last-child { padding-bottom: 0; }
+.ro3-side-k { display: block; font-size: 10.5px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--ink-3); }
+.ro3-side-v { display: block; font-size: 13px; font-weight: 700; line-height: 1.3; color: #141414; }
+.ro3-side-facts { margin: 0; }
+.ro3-side-facts > div { padding: 5px 0; border-top: 1px solid var(--line); }
+.ro3-side-facts > div:first-child { border-top: 0; padding-top: 0; }
+.ro3-side-facts > div:last-child { padding-bottom: 0; }
+.ro3-side-facts dt { margin: 0; font-size: 10.5px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--ink-3); }
+.ro3-side-facts dd { margin: 0; font-size: 13px; font-weight: 700; line-height: 1.3; color: #141414; }
+.ro3-side-links { list-style: none; margin: 0; padding: 0; }
+.ro3-side-links li { border-top: 1px solid var(--line); }
+.ro3-side-links li:first-child { border-top: 0; }
+.ro3-side-links a { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 34px; text-decoration: none; font-size: 13.5px; font-weight: 700; color: var(--accent-text); }
+.ro3-side-links a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.ro3-side-updated { margin: 0; font-size: 12px; line-height: 1.45; color: var(--ink-3); }
+.ro3-side-updated strong { color: #141414; }
+
 @media (min-width: 601px) {
   .ro3-cd-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .ro3-cd-num { font-size: clamp(20px, 3.4vw, 30px); }
 }
 @media (min-width: 640px) {
-  .ro3-hero { padding-top: 18px; }
+  .ro3-hero { padding-top: 14px; }
   .ro3-lede { font-size: 15px; }
-  .ro3-when-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 22px; }
   .ro3-nav-list { column-gap: 24px; }
   .ro3-nav-text { flex-direction: row; flex-wrap: wrap; align-items: baseline; column-gap: 10px; }
   .ro3-nav-sub { margin-top: 0; font-size: 12.5px; }
-  .ro3-quiz { margin-top: 22px; }
+  .ro3-quiz { margin-top: 14px; }
 }
-@media (min-width: 1140px) {
-  .ro3-layout { display: grid; grid-template-columns: minmax(0, 1fr) 300px; column-gap: 24px; align-items: start; }
-  .ro3-rail { display: block; position: sticky; top: 84px; align-self: start; width: 300px; }
-  .ro3-rail .ga-slot { margin: 0; max-width: 300px; width: 100%; }
-  .ro3-rail .ga-box { min-height: 600px; height: 600px; }
+@media (min-width: 900px) {
+  .ro3-facts { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@media (min-width: 1100px) {
+  .ro3-layout { display: grid; grid-template-columns: minmax(0, 1fr) 280px; column-gap: 24px; align-items: start; }
+  .ro3-side { display: block; position: sticky; top: 84px; align-self: start; width: 280px; }
 }
 </style>
 
@@ -116,7 +167,13 @@
     <nav class="breadcrumb" aria-label="Breadcrumb">
       <a href="/">Home</a><span aria-hidden="true">/</span><span aria-current="page">{{ .Params.nav | default .Title }}</span>
     </nav>
-    <p class="ro3-eyebrow">Ragnarok Online 3 (RO3) · PC &amp; mobile MMORPG</p>
+    <p class="ro3-status" aria-label="Release status">
+      <span class="ro3-status-chip">{{ .Params.status_chip | default "Pre-release" }}</span>
+      <span class="ro3-status-dot" aria-hidden="true">·</span>
+      <span class="ro3-status-item">{{ .Params.status_target | default "H1 2027 target" }}</span>
+      <span class="ro3-status-dot" aria-hidden="true">·</span>
+      <span class="ro3-status-item">Updated <time datetime="{{ .Lastmod.Format "2006-01-02" }}">{{ .Lastmod.Format "Jan 2, 2006" }}</time></span>
+    </p>
     <h1>{{ .Params.heading | default .Title }}</h1>
     {{- with .Params.lede }}<p class="ro3-lede">{{ . }}</p>{{ end }}
   </div>
@@ -129,31 +186,21 @@
       <div class="ro3-cd-grid" aria-label="Ragnarok Online 3 key dates">
         {{- range . }}
         <div class="ro3-cd">
-          <span class="ro3-cd-label">{{ .label }}</span>
+          <p class="ro3-cd-label">
+            <span class="ro3-cd-dot" aria-hidden="true"></span>
+            <span class="ro3-cd-name">{{ .label }}</span>
+            <span class="ro3-cd-sep" aria-hidden="true">·</span>
+            <span class="ro3-cd-when" data-ro3-local data-ro3-short data-ro3-utc="{{ .utc }}">{{ .when }}</span>
+          </p>
           <span class="countdown ro3-cd-num" data-countdown data-release-utc="{{ .utc }}" data-released-text="{{ .done }}">Calculating…</span>
+          <button type="button" class="ro3-ics" data-ro3-ics="{{ .ics }}" aria-label="Add {{ .label }} ({{ .when }}) to your calendar as .ics">+ .ics</button>
         </div>
         {{- end }}
       </div>
       {{- end }}
-
-      {{/* Local-time conversion + .ics downloads are filled in by /assets/js/ro3-hub.js.
-           Source times match `countdowns` above: results Jan 5, 2027 10:00 GMT+8; test opens Jan 8, 2027 00:00 GMT+8.
-           Without JS the rows keep the server-rendered GMT+8 fallback and the .ics buttons are inert. */}}
-      <div class="ro3-when" aria-label="Key dates in your local time">
-        <ul class="ro3-when-list">
-          <li class="ro3-when-item">
-            <span class="ro3-when-k">Eligibility results</span>
-            <span class="ro3-when-v" data-ro3-local data-ro3-utc="2027-01-05T10:00:00+08:00">Jan 5, 2027 · 10:00 GMT+8</span>
-            <button type="button" class="ro3-ics" data-ro3-ics="results" aria-label="Add eligibility results (Jan 5, 2027, 10:00 GMT+8) to your calendar as .ics">+ Calendar (.ics)</button>
-          </li>
-          <li class="ro3-when-item">
-            <span class="ro3-when-k">Evolution Test opens</span>
-            <span class="ro3-when-v" data-ro3-local data-ro3-utc="2027-01-08T00:00:00+08:00">Jan 8, 2027 · 00:00 GMT+8</span>
-            <button type="button" class="ro3-ics" data-ro3-ics="test" aria-label="Add Evolution Test opening (Jan 8, 2027, 00:00 GMT+8) to your calendar as .ics">+ Calendar (.ics)</button>
-          </li>
-        </ul>
-        <p class="ro3-when-note" data-ro3-tz-note hidden>Times in <strong data-ro3-tzname></strong>; GMT+8 times are official.</p>
-      </div>
+      {{/* The date spans above are converted to the visitor's local time by /assets/js/ro3-hub.js
+           (data-ro3-local); without JS they keep the server-rendered GMT+8 fallback. */}}
+      <p class="ro3-cd-note" data-ro3-tz-note>Official schedule is GMT+8 (Asia/Singapore).</p>
 
       {{- with .Params.facts }}
       <dl class="ro3-facts">
@@ -176,36 +223,39 @@
 
       <section class="ro3-quiz" id="ro3-quiz" aria-labelledby="ro3-quiz-h">
         <h2 class="ro3-quiz-h" id="ro3-quiz-h">Which RO3 job line fits you?</h2>
-        <p class="ro3-quiz-sub">3 questions · instant playstyle match against the 7 job lines in tests.</p>
-        <form class="ro3-quiz-form" data-ro3-quiz>
-          <fieldset class="ro3-q">
-            <legend><span class="ro3-q-num" aria-hidden="true">1</span>How do you like to play?</legend>
-            <div class="ro3-opts">
-              <label><input type="radio" name="ro3-role" value="tank"><span>Front-line tank</span></label>
-              <label><input type="radio" name="ro3-role" value="ranged"><span>Ranged damage</span></label>
-              <label><input type="radio" name="ro3-role" value="support"><span>Healer / support</span></label>
-              <label><input type="radio" name="ro3-role" value="solo"><span>Flexible solo</span></label>
+        <p class="ro3-quiz-progress" data-ro3-quiz-progress aria-live="polite">0/3 answered</p>
+        <p class="ro3-quiz-sub">3 questions · about 20 seconds · instant match against the 7 job lines in tests.</p>
+        <div class="ro3-quiz-form" data-ro3-quiz>
+          <div class="ro3-q" data-ro3-q="role">
+            <h3 class="ro3-q-title" id="ro3-q1-h"><span class="ro3-q-num" aria-hidden="true">1</span>How do you like to play?</h3>
+            <div class="ro3-chips" role="group" aria-labelledby="ro3-q1-h">
+              <button type="button" class="ro3-chip" data-ro3-q="role" data-ro3-value="tank" aria-pressed="false"><span class="ro3-chip-tick" aria-hidden="true">✓</span><span class="ro3-chip-label">Front-line tank</span></button>
+              <button type="button" class="ro3-chip" data-ro3-q="role" data-ro3-value="ranged" aria-pressed="false"><span class="ro3-chip-tick" aria-hidden="true">✓</span><span class="ro3-chip-label">Ranged damage</span></button>
+              <button type="button" class="ro3-chip" data-ro3-q="role" data-ro3-value="support" aria-pressed="false"><span class="ro3-chip-tick" aria-hidden="true">✓</span><span class="ro3-chip-label">Healer / support</span></button>
+              <button type="button" class="ro3-chip" data-ro3-q="role" data-ro3-value="solo" aria-pressed="false"><span class="ro3-chip-tick" aria-hidden="true">✓</span><span class="ro3-chip-label">Flexible solo</span></button>
             </div>
-          </fieldset>
-          <fieldset class="ro3-q">
-            <legend><span class="ro3-q-num" aria-hidden="true">2</span>Your control style?</legend>
-            <div class="ro3-opts">
-              <label><input type="radio" name="ro3-ctrl" value="easy"><span>Easy &amp; steady</span></label>
-              <label><input type="radio" name="ro3-ctrl" value="active"><span>Active positioning</span></label>
+          </div>
+          <div class="ro3-q" data-ro3-q="ctrl">
+            <h3 class="ro3-q-title" id="ro3-q2-h"><span class="ro3-q-num" aria-hidden="true">2</span>Your control style?</h3>
+            <div class="ro3-chips" role="group" aria-labelledby="ro3-q2-h">
+              <button type="button" class="ro3-chip" data-ro3-q="ctrl" data-ro3-value="easy" aria-pressed="false"><span class="ro3-chip-tick" aria-hidden="true">✓</span><span class="ro3-chip-label">Easy &amp; steady</span></button>
+              <button type="button" class="ro3-chip" data-ro3-q="ctrl" data-ro3-value="active" aria-pressed="false"><span class="ro3-chip-tick" aria-hidden="true">✓</span><span class="ro3-chip-label">Active positioning</span></button>
             </div>
-          </fieldset>
-          <fieldset class="ro3-q">
-            <legend><span class="ro3-q-num" aria-hidden="true">3</span>Who do you play with?</legend>
-            <div class="ro3-opts">
-              <label><input type="radio" name="ro3-team" value="solo"><span>Solo / pickup groups</span></label>
-              <label><input type="radio" name="ro3-team" value="party"><span>Fixed party</span></label>
+          </div>
+          <div class="ro3-q" data-ro3-q="team">
+            <h3 class="ro3-q-title" id="ro3-q3-h"><span class="ro3-q-num" aria-hidden="true">3</span>Who do you play with?</h3>
+            <div class="ro3-chips" role="group" aria-labelledby="ro3-q3-h">
+              <button type="button" class="ro3-chip" data-ro3-q="team" data-ro3-value="solo" aria-pressed="false"><span class="ro3-chip-tick" aria-hidden="true">✓</span><span class="ro3-chip-label">Solo / pickup groups</span></button>
+              <button type="button" class="ro3-chip" data-ro3-q="team" data-ro3-value="party" aria-pressed="false"><span class="ro3-chip-tick" aria-hidden="true">✓</span><span class="ro3-chip-label">Fixed party</span></button>
             </div>
-          </fieldset>
-        </form>
-        <div class="ro3-quiz-result is-empty" data-ro3-quiz-result role="status" aria-live="polite">
-          <p class="ro3-quiz-empty ro3-quiz-progress">0/3 selected — answer all three questions to see your match.</p>
+          </div>
         </div>
-        <p class="ro3-quiz-note">Playstyle match only — Gravity has not published an official tier list or damage multipliers. Blurbs and job details are on the <a href="/ragnarok-online-3/classes/">classes page</a>.</p>
+        <div class="ro3-quiz-actions">
+          <button type="button" class="ro3-quiz-submit" data-ro3-quiz-submit disabled>Show my job line →</button>
+          <p class="ro3-quiz-hint" data-ro3-quiz-hint>Answer all 3 to see your match</p>
+        </div>
+        <div class="ro3-quiz-result" data-ro3-quiz-result role="status" aria-live="polite"></div>
+        <p class="ro3-quiz-note">Playstyle match only — difficulty tags are an editorial guide, not official Gravity data, and Gravity has not published a tier list or damage multipliers. Job details are on the <a href="/ragnarok-online-3/classes/">classes page</a>.</p>
       </section>
 
       {{- .Page.Scratch.Set "adDefined" true -}}
@@ -249,9 +299,41 @@
       </nav>
     </div>
 
-    <div class="ro3-rail">
-      {{- partial "ad-slot-call.html" . -}}
-    </div>
+    <aside class="ro3-side" aria-label="Ragnarok Online 3 quick reference">
+      {{- with .Params.key_dates }}
+      <div class="ro3-side-card">
+        <h2 class="ro3-side-h">Key dates</h2>
+        <ul class="ro3-side-dates">
+          {{- range . }}
+          <li><span class="ro3-side-k">{{ .k }}</span><span class="ro3-side-v">{{ .v }}</span></li>
+          {{- end }}
+        </ul>
+      </div>
+      {{- end }}
+      {{- with .Params.facts }}
+      <div class="ro3-side-card">
+        <h2 class="ro3-side-h">Quick facts</h2>
+        <dl class="ro3-side-facts">
+          {{- range . }}
+          <div><dt>{{ .label }}</dt><dd>{{ .value }}</dd></div>
+          {{- end }}
+        </dl>
+      </div>
+      {{- end }}
+      {{- if $pages }}
+      <div class="ro3-side-card">
+        <h2 class="ro3-side-h">RO3 guides</h2>
+        <ul class="ro3-side-links">
+          {{- range $pages }}
+          <li><a href="{{ .RelPermalink }}"><span>{{ partial "page-label.html" . }}</span><span aria-hidden="true">→</span></a></li>
+          {{- end }}
+        </ul>
+      </div>
+      {{- end }}
+      <div class="ro3-side-card">
+        <p class="ro3-side-updated"><strong>Last updated</strong> {{ .Lastmod.Format "January 2, 2006" }}. Checked against Gravity's SEC filings, ro3global.com and press releases.</p>
+      </div>
+    </aside>
   </div>
 </div>
 <script src="/assets/js/ro3-hub.js" defer></script>

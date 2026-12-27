@@ -1,8 +1,11 @@
-/* BrickSub — Ragnarok Online 3 hub interactions (2026-12-27). Vanilla JS, no inline
+/* BrickSub — Ragnarok Online 3 hub interactions (2026-12-27 v4). Vanilla JS, no inline
    script, CSP-safe (loaded from /assets/js/ro3-hub.js).
-   1) Convert the two GMT+8 key times to the visitor's time zone (Intl).
+   1) Convert the GMT+8 key dates to the visitor's time zone (Intl). The countdown bars
+      show the short local date; the note line explains the official GMT+8 schedule.
    2) Build .ics calendar files client-side (Blob) for the two key dates.
-   3) 3-question playstyle quiz that matches the 7 job lines covered on /ragnarok-online-3/classes/.
+   3) 3-question playstyle quiz: grouped question cards with aria-pressed chips, a live
+      x/3 counter, a disabled-until-complete submit, and a result card with #1 match %,
+      Why it fits (3 bullets from the actual answers), runner-up and Start over.
    Only confirmed facts are used: no multipliers, no tier claims. */
 (function () {
   "use strict";
@@ -15,7 +18,7 @@
     zone = Intl.DateTimeFormat().resolvedOptions().timeZone || "";
   } catch (err) { zone = ""; }
 
-  function formatLocal(date) {
+  function formatLocal(date, short) {
     var opts = {
       weekday: "short", month: "short", day: "numeric", year: "numeric",
       hour: "numeric", minute: "2-digit", hour12: true, timeZoneName: "short"
@@ -27,6 +30,10 @@
         parts[p.type] = p.value;
       });
       var tzName = parts.timeZoneName ? " " + parts.timeZoneName : "";
+      if (short) {
+        return parts.weekday + ", " + parts.month + " " + parts.day +
+          " · " + parts.hour + ":" + parts.minute + " " + parts.dayPeriod + tzName;
+      }
       return parts.weekday + ", " + parts.month + " " + parts.day + ", " + parts.year +
         " · " + parts.hour + ":" + parts.minute + " " + parts.dayPeriod + tzName;
     } catch (err) {
@@ -42,14 +49,13 @@
       if (!iso) continue;
       var d = new Date(iso);
       if (isNaN(d.getTime())) continue;
-      el.textContent = formatLocal(d);
-      if (zone) el.setAttribute("title", "Your time zone: " + zone);
+      el.textContent = formatLocal(d, el.hasAttribute("data-ro3-short"));
+      if (zone) el.setAttribute("title", "Your time zone: " + zone + " · " + formatLocal(d, false));
     }
     var note = document.querySelector("[data-ro3-tz-note]");
-    var nameEl = document.querySelector("[data-ro3-tzname]");
-    if (note && nameEl && zone) {
-      nameEl.textContent = zone;
-      note.hidden = false;
+    if (note && zone) {
+      note.textContent = "Times shown in your local timezone; official schedule is GMT+8.";
+      note.setAttribute("title", "Your time zone: " + zone);
     }
   }
 
@@ -155,31 +161,31 @@
   /* ---------- 3. 3-question job match quiz ---------- */
   var JOBS = {
     "rune-knight": {
-      name: "Rune Knight",
-      blurb: "Melee burst and off-tank: a spear-heavy kit with dragon skills, and it rides a dragon."
+      name: "Rune Knight", role: "Off-tank · melee burst", diff: 2, diffLabel: "Medium", beginner: false,
+      blurb: "Spear-heavy knight with dragon skills — and it rides a dragon."
     },
     "royal-guard": {
-      name: "Royal Guard",
-      blurb: "Main tank: defence plus holy damage."
+      name: "Royal Guard", role: "Main tank", diff: 1, diffLabel: "Easy", beginner: true,
+      blurb: "Defence plus holy damage; the party's main tank."
     },
     "warlock": {
-      name: "Warlock",
+      name: "Warlock", role: "Ranged area damage", diff: 2, diffLabel: "Medium", beginner: false,
       blurb: "Ranged area damage; Meteor Storm arrives at High Wizard."
     },
     "archbishop": {
-      name: "Archbishop",
+      name: "Archbishop", role: "Healer · support", diff: 1, diffLabel: "Easy", beginner: true,
       blurb: "Healer and support with offensive holy skills."
     },
     "ranger": {
-      name: "Ranger",
-      blurb: "Long-range critical hits, traps, a falcon and a combat pet called Fenrir."
+      name: "Ranger", role: "Long-range damage", diff: 1, diffLabel: "Easy", beginner: true,
+      blurb: "Long-range criticals, traps, a falcon and the combat pet Fenrir."
     },
     "guillotine-cross": {
-      name: "Guillotine Cross",
-      blurb: "Dual-blade combos and poison; the only line that can wield a weapon in each hand."
+      name: "Guillotine Cross", role: "Melee combo · poison", diff: 3, diffLabel: "Hard", beginner: false,
+      blurb: "Dual-blade combos and poison; the only line that wields a weapon in each hand."
     },
     "mechanic": {
-      name: "Mechanic",
+      name: "Mechanic", role: "Utility · mech damage", diff: 2, diffLabel: "Medium", beginner: false,
       blurb: "Pilots a Madogear mech or swings a battle-axe; trading and crafting utility."
     }
   };
@@ -200,11 +206,85 @@
       party: { "archbishop": 2, "royal-guard": 2, "rune-knight": 1, "warlock": 1 }
     }
   };
-  var PHRASE = {
-    role: { tank: "front-line tank", ranged: "ranged damage", support: "healer / support", solo: "flexible solo" },
-    ctrl: { easy: "easy, steady controls", active: "active positioning" },
-    team: { solo: "solo-friendly", party: "fixed-party ready" }
+  var OPT_LABEL = {
+    role: { tank: "Front-line tank", ranged: "Ranged damage", support: "Healer / support", solo: "Flexible solo" },
+    ctrl: { easy: "Easy & steady", active: "Active positioning" },
+    team: { solo: "Solo / pickup groups", party: "Fixed party" }
   };
+  /* Why-it-fits bullets: one per question, written for the matched job line.
+     Facts come from /ragnarok-online-3/classes/ (roles, test notes). */
+  var WHY = {
+    role: {
+      tank: {
+        "royal-guard": "You picked front-line tank → Royal Guard is the main tank, built on defence plus holy damage.",
+        "rune-knight": "You picked front-line tank → Rune Knight is the melee off-tank with spear burst and dragon skills.",
+        "mechanic": "You picked front-line tank → Mechanic can stand up front swinging a battle-axe."
+      },
+      ranged: {
+        "warlock": "You picked ranged damage → Warlock deals ranged area damage from the back line.",
+        "ranger": "You picked ranged damage → Ranger deals long-range critical damage.",
+        "archbishop": "You picked ranged damage → Archbishop adds offensive holy skills to a healer kit."
+      },
+      support: {
+        "archbishop": "You picked healer / support → Archbishop is the healer, with offensive holy skills too.",
+        "royal-guard": "You picked healer / support → Royal Guard holds the front line so the party stays alive."
+      },
+      solo: {
+        "ranger": "You picked flexible solo → Ranger has traps, a falcon and the combat pet Fenrir for self-reliant runs.",
+        "rune-knight": "You picked flexible solo → Rune Knight is self-sufficient melee burst and off-tank.",
+        "guillotine-cross": "You picked flexible solo → Guillotine Cross is a combo-and-poison melee pick that plays alone.",
+        "mechanic": "You picked flexible solo → Mechanic brings trading and crafting utility for solo time.",
+        "warlock": "You picked flexible solo → Warlock clears groups by itself with ranged area damage.",
+        "archbishop": "You picked flexible solo → Archbishop keeps itself alive with heals and holy skills.",
+        "royal-guard": "You picked flexible solo → Royal Guard is the hard-to-kill tank pick."
+      }
+    },
+    ctrl: {
+      easy: {
+        "royal-guard": "You like easy, steady controls → testers rated Royal Guard one of the most forgiving picks.",
+        "ranger": "You like easy, steady controls → testers rated Ranger one of the most forgiving picks.",
+        "archbishop": "You like easy, steady controls → testers rated Archbishop one of the most forgiving picks.",
+        "warlock": "You like easy, steady controls → Warlock's area damage is straightforward from range.",
+        "mechanic": "You like easy, steady controls → Mechanic trades combo precision for mech and crafting options."
+      },
+      active: {
+        "guillotine-cross": "You chose active positioning → Guillotine Cross chains dual-blade combos and poison.",
+        "rune-knight": "You chose active positioning → Rune Knight dives in with spear burst and dragon skills.",
+        "warlock": "You chose active positioning → Warlock's Meteor Storm rewards active positioning.",
+        "ranger": "You chose active positioning → Ranger places traps and repositions at range.",
+        "royal-guard": "You chose active positioning → Royal Guard moves in to hold boss mechanics at the front.",
+        "archbishop": "You chose active positioning → Archbishop moves between heals and offensive holy skills.",
+        "mechanic": "You chose active positioning → Mechanic drives a Madogear mech into the fight."
+      }
+    },
+    team: {
+      solo: {
+        "ranger": "You play solo / pickup groups → Ranger is self-reliant with traps, a falcon and pet Fenrir.",
+        "mechanic": "You play solo / pickup groups → Mechanic's trading and crafting utility pays off alone.",
+        "rune-knight": "You play solo / pickup groups → Rune Knight holds its own in pickup groups.",
+        "guillotine-cross": "You play solo / pickup groups → Guillotine Cross works well in solo runs.",
+        "warlock": "You play solo / pickup groups → Warlock clears groups alone with ranged area damage.",
+        "archbishop": "You play solo / pickup groups → Archbishop can heal through solo fights.",
+        "royal-guard": "You play solo / pickup groups → Royal Guard can take hits alone as the tank."
+      },
+      party: {
+        "archbishop": "You play with a fixed party → Archbishop is the healer in the 5-player dungeon setup.",
+        "royal-guard": "You play with a fixed party → Royal Guard is the main tank for 5-player dungeons.",
+        "rune-knight": "You play with a fixed party → Rune Knight is the off-tank with weaker threat generation.",
+        "warlock": "You play with a fixed party → Warlock is the area-damage pick for party clears.",
+        "ranger": "You play with a fixed party → Ranger adds long-range single-target damage to a party.",
+        "guillotine-cross": "You play with a fixed party → Guillotine Cross adds combo-and-poison melee damage.",
+        "mechanic": "You play with a fixed party → Mechanic adds utility damage and economy perks."
+      }
+    }
+  };
+
+  function whyFor(question, option, jobKey) {
+    var job = JOBS[jobKey];
+    var map = WHY[question] && WHY[question][option];
+    if (map && map[jobKey]) return map[jobKey];
+    return "You picked " + OPT_LABEL[question][option].toLowerCase() + " → " + job.name + " is " + job.role.toLowerCase() + ".";
+  }
 
   function pickJobs(role, ctrl, team) {
     var total = {};
@@ -215,10 +295,19 @@
         if (Object.prototype.hasOwnProperty.call(total, k)) total[k] += map[k];
       });
     });
-    return ORDER.slice().sort(function (a, b) {
+    var sorted = ORDER.slice().sort(function (a, b) {
       if (total[b] !== total[a]) return total[b] - total[a];
       return ORDER.indexOf(a) - ORDER.indexOf(b);
-    }).slice(0, 2);
+    });
+    var max = 0;
+    [SCORES.role[role], SCORES.ctrl[ctrl], SCORES.team[team]].forEach(function (map) {
+      if (!map) return;
+      var top = 0;
+      Object.keys(map).forEach(function (k) { if (map[k] > top) top = map[k]; });
+      max += top;
+    });
+    function pct(k) { return max > 0 ? Math.round((total[k] / max) * 100) : 0; }
+    return { first: sorted[0], second: sorted[1], pct: pct };
   }
 
   function node(tag, cls, text) {
@@ -228,73 +317,177 @@
     return n;
   }
 
-  var form = document.querySelector("[data-ro3-quiz]");
-  var resultEl = document.querySelector("[data-ro3-quiz-result]");
-
-  function showProgress() {
-    if (!resultEl) return;
-    var n = form ? form.querySelectorAll('input[type="radio"]:checked').length : 0;
-    var msg;
-    if (n === 0) msg = "0/3 selected — answer all three questions to see your match.";
-    else if (n === 1) msg = "1/3 selected — answer 2 more";
-    else msg = "2/3 selected — 1 more";
-    resultEl.textContent = "";
-    resultEl.classList.add("is-empty");
-    resultEl.appendChild(node("p", "ro3-quiz-empty ro3-quiz-progress" + (n ? " is-partial" : ""), msg));
+  function dots(n) {
+    var out = "";
+    for (var i = 0; i < 3; i++) out += i < n ? "●" : "○";
+    return out;
   }
 
-  function syncQuestions() {
-    if (!form) return;
-    var sets = form.querySelectorAll(".ro3-q");
-    for (var i = 0; i < sets.length; i++) {
-      var answered = !!sets[i].querySelector('input[type="radio"]:checked');
-      sets[i].classList.toggle("is-answered", answered);
+  var form = document.querySelector("[data-ro3-quiz]");
+  var progressEl = document.querySelector("[data-ro3-quiz-progress]");
+  var submitBtn = document.querySelector("[data-ro3-quiz-submit]");
+  var hintEl = document.querySelector("[data-ro3-quiz-hint]");
+  var resultEl = document.querySelector("[data-ro3-quiz-result]");
+  var quizH = document.getElementById("ro3-quiz-h");
+  var state = { role: null, ctrl: null, team: null };
+  var submitted = false;
+
+  function answeredCount() {
+    return (state.role ? 1 : 0) + (state.ctrl ? 1 : 0) + (state.team ? 1 : 0);
+  }
+
+  function syncUi() {
+    var n = answeredCount();
+    if (form) {
+      var cards = form.querySelectorAll(".ro3-q[data-ro3-q]");
+      for (var i = 0; i < cards.length; i++) {
+        var q = cards[i].getAttribute("data-ro3-q");
+        cards[i].classList.toggle("is-answered", !!state[q]);
+      }
+    }
+    if (progressEl) {
+      progressEl.textContent = n + "/3 answered";
+      progressEl.classList.toggle("is-partial", n > 0 && n < 3);
+      progressEl.classList.toggle("is-ready", n === 3);
+    }
+    if (submitBtn) submitBtn.disabled = n < 3;
+    if (hintEl) hintEl.hidden = n >= 3;
+    if (submitted && n === 3) renderResult(false);
+  }
+
+  function renderResult(doScroll) {
+    if (!resultEl) return;
+    if (answeredCount() < 3) return;
+    var res = pickJobs(state.role, state.ctrl, state.team);
+    var first = res.first, second = res.second;
+    var job = JOBS[first], alt = JOBS[second];
+    if (!job || !alt) return;
+    resultEl.textContent = "";
+
+    var card = node("div", "ro3-res-card");
+
+    var eyebrow = node("p", "ro3-res-eyebrow");
+    eyebrow.appendChild(node("span", "ro3-res-badge", "#1 · " + res.pct(first) + "% match"));
+    eyebrow.appendChild(node("span", "ro3-res-kicker", "Your best fit"));
+    card.appendChild(eyebrow);
+
+    var name = node("h3", "ro3-res-name", job.name);
+    name.id = "ro3-result-name";
+    name.setAttribute("tabindex", "-1");
+    card.appendChild(name);
+
+    card.appendChild(node("p", "ro3-res-blurb", job.blurb));
+
+    var tags = node("ul", "ro3-res-tags");
+    tags.appendChild(node("li", "ro3-res-tag", job.role));
+    var diffTag = node("li", "ro3-res-tag");
+    diffTag.appendChild(document.createTextNode("Difficulty: "));
+    var dotEl = node("span", "ro3-res-dots", dots(job.diff));
+    dotEl.setAttribute("aria-hidden", "true");
+    diffTag.appendChild(dotEl);
+    diffTag.appendChild(document.createTextNode(" " + job.diffLabel));
+    tags.appendChild(diffTag);
+    if (job.beginner) tags.appendChild(node("li", "ro3-res-tag ro3-res-tag-good", "Beginner-friendly"));
+    card.appendChild(tags);
+
+    card.appendChild(node("p", "ro3-why-h", "Why it fits"));
+    var why = node("ul", "ro3-why");
+    [whyFor("role", state.role, first), whyFor("ctrl", state.ctrl, first), whyFor("team", state.team, first)].forEach(function (text) {
+      var li = node("li");
+      var tick = node("span", "ro3-why-tick", "✓");
+      tick.setAttribute("aria-hidden", "true");
+      li.appendChild(tick);
+      li.appendChild(node("span", "ro3-why-text", text));
+      why.appendChild(li);
+    });
+    card.appendChild(why);
+
+    var altBox = node("div", "ro3-res-alt");
+    altBox.appendChild(node("p", "ro3-res-alt-eyebrow", "Also a good fit · #2 · " + res.pct(second) + "% match"));
+    altBox.appendChild(node("p", "ro3-res-alt-name", alt.name));
+    altBox.appendChild(node("p", "ro3-res-alt-text", alt.role + " — " + alt.blurb));
+    card.appendChild(altBox);
+
+    var cta = node("div", "ro3-res-cta");
+    var link = node("a", "ro3-res-link", "Compare all 7 job lines →");
+    link.href = "/ragnarok-online-3/classes/";
+    cta.appendChild(link);
+    var reset = node("button", "ro3-res-reset", "Start over");
+    reset.type = "button";
+    reset.addEventListener("click", resetQuiz);
+    cta.appendChild(reset);
+    card.appendChild(cta);
+
+    resultEl.appendChild(card);
+
+    if (doScroll) {
+      try { card.scrollIntoView({ behavior: "smooth", block: "start" }); } catch (err) { card.scrollIntoView(); }
+      try { name.focus({ preventScroll: true }); } catch (err) { name.focus(); }
     }
   }
 
-  function renderResult(role, ctrl, team) {
-    if (!resultEl) return;
-    var picks = pickJobs(role, ctrl, team);
-    var fits = [PHRASE.role[role], PHRASE.ctrl[ctrl], PHRASE.team[team]].join(" · ");
-    resultEl.textContent = "";
-    resultEl.classList.remove("is-empty");
-    picks.forEach(function (key, idx) {
-      var job = JOBS[key];
-      if (!job) return;
-      var block = node("div", "ro3-res" + (idx ? " ro3-res-alt" : ""));
-      block.appendChild(node("p", "ro3-res-tag" + (idx ? " ro3-res-tag-alt" : ""), idx ? "Also a good fit" : "Best match"));
-      block.appendChild(node("h3", "ro3-res-name", job.name));
-      var why = node("p", "ro3-res-why", job.blurb);
-      why.appendChild(node("span", "ro3-res-fits", "Fits: " + fits));
-      block.appendChild(why);
-      resultEl.appendChild(block);
-    });
-    var foot = node("div", "ro3-res-foot");
-    var link = node("a", "ro3-res-link", "Compare all 7 job lines →");
-    link.href = "/ragnarok-online-3/classes/";
-    foot.appendChild(link);
-    var reset = node("button", "ro3-res-reset", "Start over");
-    reset.type = "button";
-    reset.addEventListener("click", function () {
-      if (form) form.reset();
-      syncQuestions();
-      showProgress();
-    });
-    foot.appendChild(reset);
-    resultEl.appendChild(foot);
+  function resetQuiz() {
+    state.role = null;
+    state.ctrl = null;
+    state.team = null;
+    submitted = false;
+    if (form) {
+      var chips = form.querySelectorAll(".ro3-chip");
+      for (var i = 0; i < chips.length; i++) chips[i].setAttribute("aria-pressed", "false");
+    }
+    if (resultEl) resultEl.textContent = "";
+    syncUi();
+    if (quizH) {
+      try { quizH.scrollIntoView({ behavior: "smooth", block: "start" }); } catch (err) { quizH.scrollIntoView(); }
+    }
+    var firstChip = form ? form.querySelector(".ro3-chip") : null;
+    if (firstChip) {
+      try { firstChip.focus({ preventScroll: true }); } catch (err) { firstChip.focus(); }
+    }
+  }
+
+  function onChipClick(e) {
+    var chip = e.currentTarget;
+    var q = chip.getAttribute("data-ro3-q");
+    var v = chip.getAttribute("data-ro3-value");
+    if (!q || !v) return;
+    var group = chip.parentNode ? chip.parentNode.querySelectorAll(".ro3-chip") : [];
+    for (var i = 0; i < group.length; i++) {
+      group[i].setAttribute("aria-pressed", group[i] === chip ? "true" : "false");
+    }
+    state[q] = v;
+    syncUi();
+  }
+
+  function onChipKey(e) {
+    var dir = 0;
+    if (e.key === "ArrowRight" || e.key === "ArrowDown") dir = 1;
+    else if (e.key === "ArrowLeft" || e.key === "ArrowUp") dir = -1;
+    else return;
+    var parent = e.currentTarget.parentNode;
+    if (!parent) return;
+    var chips = [].slice.call(parent.querySelectorAll(".ro3-chip"));
+    var idx = chips.indexOf(e.currentTarget);
+    if (idx < 0) return;
+    e.preventDefault();
+    var next = chips[(idx + dir + chips.length) % chips.length];
+    if (next) next.focus();
   }
 
   if (form) {
-    form.addEventListener("submit", function (e) { e.preventDefault(); });
-    form.addEventListener("change", function () {
-      syncQuestions();
-      var r = form.querySelector('input[name="ro3-role"]:checked');
-      var c = form.querySelector('input[name="ro3-ctrl"]:checked');
-      var t = form.querySelector('input[name="ro3-team"]:checked');
-      if (!r || !c || !t) { showProgress(); return; }
-      renderResult(r.value, c.value, t.value);
+    var chipList = form.querySelectorAll(".ro3-chip");
+    for (var c = 0; c < chipList.length; c++) {
+      chipList[c].addEventListener("click", onChipClick);
+      chipList[c].addEventListener("keydown", onChipKey);
+    }
+    syncUi();
+  }
+  if (submitBtn) {
+    submitBtn.addEventListener("click", function () {
+      if (answeredCount() < 3) return;
+      submitted = true;
+      renderResult(true);
     });
-    syncQuestions();
   }
 
   if (document.readyState === "loading") {
