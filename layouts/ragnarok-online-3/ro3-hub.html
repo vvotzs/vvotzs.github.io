@@ -12,11 +12,13 @@
 .ro3-body { padding-top: 12px; padding-bottom: 36px; }
 .ro3-main { min-width: 0; }
 
-/* 1 — countdown bars: the only solid-filled element on the page */
-.ro3-cd-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 0 0 10px; }
-.ro3-cd { display: flex; flex-direction: column; gap: 1px; min-width: 0; padding: 10px 12px 11px; border: 0; border-radius: 10px; background: #141414; color: #fff; }
+/* 1 — countdown bars: the only solid-filled element on the page.
+   Mobile (≤600px) = one full-width black bar per date, so the tabular numbers
+   never clip on wide Android fonts; desktop = two columns. */
+.ro3-cd-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; margin: 0 0 10px; }
+.ro3-cd { display: flex; flex-direction: column; gap: 1px; min-width: 0; padding: 10px 12px 11px; border: 0; border-radius: 10px; background: #141414; color: #fff; overflow: hidden; }
 .ro3-cd-label { font-size: 10.5px; font-weight: 700; line-height: 1.3; letter-spacing: .02em; color: #fca5a5; }
-.ro3-cd-num { display: block; font-size: clamp(20px, 5.2vw, 30px); font-weight: 800; line-height: 1.15; letter-spacing: -.01em; color: #fff; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.ro3-cd-num { display: block; max-width: 100%; overflow: hidden; font-size: clamp(22px, 6.2vw, 32px); font-weight: 800; line-height: 1.18; letter-spacing: -.01em; color: #fff; white-space: nowrap; font-variant-numeric: tabular-nums; }
 
 /* 2 — local-time rows + .ics */
 .ro3-when { margin: 0 0 10px; }
@@ -35,15 +37,18 @@
 .ro3-facts dt { margin: 0 0 1px; font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: var(--ink-3); }
 .ro3-facts dd { margin: 0; font-size: 13px; font-weight: 600; line-height: 1.32; color: #141414; overflow-wrap: anywhere; }
 
-/* 4 — guide links: plain arrow rows, no wrapper box, no inner cards */
+/* 4 — guide links: compact 2-column rows on every width. Each row is a full-width
+   ≥44px tap target: name + short subtitle fill the cell, arrow sits at its right edge
+   (no wide dead gap in the middle, no wrapper box, no inner cards). */
 .ro3-nav { margin: 0 0 4px; }
-.ro3-nav-title { margin: 0 0 2px; font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: .07em; color: var(--ink-3); }
-.ro3-nav-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
-.ro3-nav-list li { border-bottom: 1px solid var(--line); }
-.ro3-nav-list a { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 8px; align-items: center; padding: 8px 0; text-decoration: none; color: #141414; }
-.ro3-nav-name { font-size: 14.5px; font-weight: 800; line-height: 1.25; color: var(--accent-text); }
-.ro3-nav-arrow { font-size: 15px; font-weight: 700; line-height: 1; color: var(--accent-text); transition: transform .15s ease; }
-.ro3-nav-desc { display: none; grid-column: 1 / -1; margin-top: 2px; font-size: 12.5px; line-height: 1.4; color: var(--ink-2); }
+.ro3-nav-title { margin: 0 0 4px; font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: .07em; color: var(--ink-3); }
+.ro3-nav-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 14px; }
+.ro3-nav-list li { min-width: 0; border-bottom: 1px solid var(--line); }
+.ro3-nav-list a { display: flex; width: 100%; min-height: 44px; align-items: center; justify-content: space-between; gap: 8px; padding: 6px 0; text-decoration: none; color: #141414; }
+.ro3-nav-text { display: flex; flex-direction: column; min-width: 0; }
+.ro3-nav-name { display: block; font-size: 14px; font-weight: 800; line-height: 1.25; color: var(--accent-text); }
+.ro3-nav-sub { display: block; margin-top: 1px; font-size: 11.5px; line-height: 1.3; color: var(--ink-2); }
+.ro3-nav-arrow { flex: 0 0 auto; font-size: 15px; font-weight: 700; line-height: 1; color: var(--accent-text); transition: transform .15s ease; }
 .ro3-nav-list a:hover .ro3-nav-name { text-decoration: underline; text-underline-offset: 3px; }
 .ro3-nav-list a:hover .ro3-nav-arrow { transform: translateX(2px); }
 
@@ -51,19 +56,24 @@
 .ro3-quiz { margin: 18px 0 0; padding-top: 14px; border-top: 1px solid var(--line); }
 .ro3-quiz-h { margin: 0 0 2px; font-size: clamp(18px, 2.2vw, 21px); line-height: 1.2; letter-spacing: -.015em; }
 .ro3-quiz-sub { margin: 0 0 10px; font-size: 12.5px; line-height: 1.4; color: var(--ink-3); }
-.ro3-q { margin: 0 0 9px; padding: 0; border: 0; min-width: 0; }
-.ro3-q legend { padding: 0; margin: 0 0 5px; font-size: 12.5px; font-weight: 800; line-height: 1.3; color: #141414; }
-.ro3-q legend span { display: inline-block; margin-right: 4px; color: var(--accent-text); }
-.ro3-opts { display: flex; flex-wrap: wrap; gap: 6px; }
-.ro3-opts label { position: relative; display: inline-flex; cursor: pointer; }
-.ro3-opts input { position: absolute; width: 1px; height: 1px; opacity: 0; margin: 0; }
-.ro3-opts span { display: inline-block; padding: 6px 10px; border: 1px solid var(--line-2); border-radius: 999px; background: #fff; font-size: 12.5px; font-weight: 600; line-height: 1.25; color: var(--ink-2); }
+.ro3-q { margin: 0 0 10px; padding: 0; border: 0; min-width: 0; }
+.ro3-q legend { display: flex; align-items: center; gap: 6px; padding: 0; margin: 0 0 4px; font-size: 13px; font-weight: 800; line-height: 1.3; color: #141414; }
+.ro3-q-num { display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto; width: 19px; height: 19px; border: 1px solid var(--accent-line); border-radius: 50%; background: var(--accent-soft); font-size: 11px; font-weight: 800; line-height: 1; color: var(--accent-text); }
+.ro3-q.is-answered .ro3-q-num { border-color: var(--accent); background: var(--accent); color: #fff; }
+/* one horizontal swipe row per question: never wraps, never leaves a right-side void */
+.ro3-opts { display: flex; flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; gap: 8px; margin: 0; padding: 4px 0 6px; scrollbar-width: thin; }
+.ro3-opts label { position: relative; flex: 1 1 auto; display: inline-flex; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+/* the radio itself covers the whole pill, so a tap anywhere on the option toggles it */
+.ro3-opts input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.ro3-opts span { display: inline-flex; align-items: center; justify-content: center; width: 100%; min-height: 44px; padding: 8px 14px; border: 1px solid var(--line-2); border-radius: 999px; background: #fff; font-size: 13.5px; font-weight: 600; line-height: 1.2; color: var(--ink-2); white-space: nowrap; }
 .ro3-opts label:hover span { border-color: var(--accent); color: var(--accent-text); }
-.ro3-opts input:checked + span { border-color: var(--accent); background: var(--accent-soft); color: var(--accent-text); }
+.ro3-opts input:checked + span { border-color: var(--accent); background: var(--accent-soft); box-shadow: inset 0 0 0 1px var(--accent); color: var(--accent-text); }
 .ro3-opts input:focus-visible + span { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
 .ro3-quiz-result { margin: 10px 0 0; padding: 10px 0 0; border-top: 1px solid var(--line); }
 .ro3-quiz-result.is-empty { border-top: 0; padding-top: 0; }
 .ro3-quiz-empty { margin: 0; font-size: 12.5px; color: var(--ink-3); }
+.ro3-quiz-progress { display: inline-block; margin: 0; padding: 6px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel-2); font-size: 12.5px; font-weight: 700; line-height: 1.3; color: var(--ink-2); }
+.ro3-quiz-progress.is-partial { border-color: var(--accent-line); background: var(--accent-soft); color: var(--accent-text); }
 .ro3-res { margin: 0 0 10px; }
 .ro3-res-tag { margin: 0 0 1px; font-size: 10.5px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--accent-text); }
 .ro3-res-tag-alt { color: var(--ink-3); }
@@ -80,16 +90,17 @@
 .ro3-ad { margin: 12px 0 8px; }
 .ro3-prose h2 { margin-top: 26px; }
 .ro3-rail { display: none; }
-@media (max-width: 359px) {
-  .ro3-cd-grid { grid-template-columns: 1fr; }
+@media (min-width: 601px) {
+  .ro3-cd-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ro3-cd-num { font-size: clamp(20px, 3.4vw, 30px); }
 }
 @media (min-width: 640px) {
   .ro3-hero { padding-top: 18px; }
   .ro3-lede { font-size: 15px; }
   .ro3-when-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 22px; }
-  .ro3-nav-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 24px; }
-  .ro3-nav-list li:nth-last-child(2):nth-child(odd) { border-bottom: 1px solid var(--line); }
-  .ro3-nav-desc { display: block; }
+  .ro3-nav-list { column-gap: 24px; }
+  .ro3-nav-text { flex-direction: row; flex-wrap: wrap; align-items: baseline; column-gap: 10px; }
+  .ro3-nav-sub { margin-top: 0; font-size: 12.5px; }
   .ro3-quiz { margin-top: 22px; }
 }
 @media (min-width: 1140px) {
@@ -157,7 +168,7 @@
         <h2 class="ro3-nav-title">RO3 guides on BrickSub</h2>
         <ul class="ro3-nav-list">
           {{- range $pages }}
-          <li><a href="{{ .RelPermalink }}"><span class="ro3-nav-name">{{ partial "page-label.html" . }}</span><span class="ro3-nav-arrow" aria-hidden="true">→</span><span class="ro3-nav-desc">{{ .Description }}</span></a></li>
+          <li><a href="{{ .RelPermalink }}"><span class="ro3-nav-text"><span class="ro3-nav-name">{{ partial "page-label.html" . }}</span><span class="ro3-nav-sub">{{ .Params.nav_sub | default .Description }}</span></span><span class="ro3-nav-arrow" aria-hidden="true">→</span></a></li>
           {{- end }}
         </ul>
       </nav>
@@ -168,7 +179,7 @@
         <p class="ro3-quiz-sub">3 questions · instant playstyle match against the 7 job lines in tests.</p>
         <form class="ro3-quiz-form" data-ro3-quiz>
           <fieldset class="ro3-q">
-            <legend><span>1</span>How do you like to play?</legend>
+            <legend><span class="ro3-q-num" aria-hidden="true">1</span>How do you like to play?</legend>
             <div class="ro3-opts">
               <label><input type="radio" name="ro3-role" value="tank"><span>Front-line tank</span></label>
               <label><input type="radio" name="ro3-role" value="ranged"><span>Ranged damage</span></label>
@@ -177,14 +188,14 @@
             </div>
           </fieldset>
           <fieldset class="ro3-q">
-            <legend><span>2</span>Your control style?</legend>
+            <legend><span class="ro3-q-num" aria-hidden="true">2</span>Your control style?</legend>
             <div class="ro3-opts">
               <label><input type="radio" name="ro3-ctrl" value="easy"><span>Easy &amp; steady</span></label>
               <label><input type="radio" name="ro3-ctrl" value="active"><span>Active positioning</span></label>
             </div>
           </fieldset>
           <fieldset class="ro3-q">
-            <legend><span>3</span>Who do you play with?</legend>
+            <legend><span class="ro3-q-num" aria-hidden="true">3</span>Who do you play with?</legend>
             <div class="ro3-opts">
               <label><input type="radio" name="ro3-team" value="solo"><span>Solo / pickup groups</span></label>
               <label><input type="radio" name="ro3-team" value="party"><span>Fixed party</span></label>
@@ -192,7 +203,7 @@
           </fieldset>
         </form>
         <div class="ro3-quiz-result is-empty" data-ro3-quiz-result role="status" aria-live="polite">
-          <p class="ro3-quiz-empty">Answer all three questions to see your match.</p>
+          <p class="ro3-quiz-empty ro3-quiz-progress">0/3 selected — answer all three questions to see your match.</p>
         </div>
         <p class="ro3-quiz-note">Playstyle match only — Gravity has not published an official tier list or damage multipliers. Blurbs and job details are on the <a href="/ragnarok-online-3/classes/">classes page</a>.</p>
       </section>

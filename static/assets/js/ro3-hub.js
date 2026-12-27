@@ -231,11 +231,25 @@
   var form = document.querySelector("[data-ro3-quiz]");
   var resultEl = document.querySelector("[data-ro3-quiz-result]");
 
-  function showEmpty() {
+  function showProgress() {
     if (!resultEl) return;
+    var n = form ? form.querySelectorAll('input[type="radio"]:checked').length : 0;
+    var msg;
+    if (n === 0) msg = "0/3 selected — answer all three questions to see your match.";
+    else if (n === 1) msg = "1/3 selected — answer 2 more";
+    else msg = "2/3 selected — 1 more";
     resultEl.textContent = "";
     resultEl.classList.add("is-empty");
-    resultEl.appendChild(node("p", "ro3-quiz-empty", "Answer all three questions to see your match."));
+    resultEl.appendChild(node("p", "ro3-quiz-empty ro3-quiz-progress" + (n ? " is-partial" : ""), msg));
+  }
+
+  function syncQuestions() {
+    if (!form) return;
+    var sets = form.querySelectorAll(".ro3-q");
+    for (var i = 0; i < sets.length; i++) {
+      var answered = !!sets[i].querySelector('input[type="radio"]:checked');
+      sets[i].classList.toggle("is-answered", answered);
+    }
   }
 
   function renderResult(role, ctrl, team) {
@@ -263,7 +277,8 @@
     reset.type = "button";
     reset.addEventListener("click", function () {
       if (form) form.reset();
-      showEmpty();
+      syncQuestions();
+      showProgress();
     });
     foot.appendChild(reset);
     resultEl.appendChild(foot);
@@ -272,12 +287,14 @@
   if (form) {
     form.addEventListener("submit", function (e) { e.preventDefault(); });
     form.addEventListener("change", function () {
+      syncQuestions();
       var r = form.querySelector('input[name="ro3-role"]:checked');
       var c = form.querySelector('input[name="ro3-ctrl"]:checked');
       var t = form.querySelector('input[name="ro3-team"]:checked');
-      if (!r || !c || !t) { showEmpty(); return; }
+      if (!r || !c || !t) { showProgress(); return; }
       renderResult(r.value, c.value, t.value);
     });
+    syncQuestions();
   }
 
   if (document.readyState === "loading") {

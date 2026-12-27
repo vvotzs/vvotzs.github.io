@@ -8,6 +8,7 @@ version: "Pre-release · H1 2027 target"
 layout: "ro3-page"
 weight: 1
 crumb: "Release date"
+nav_sub: "H1 2027 target & timeline"
 related:
   - evolution-test
   - classes
@@ -35,13 +36,13 @@ sources:
     url: "https://img.gravity.co.kr/GravityUpload/0000/2025/02/21/Gravity%20IR%20Presentation_2024__4Q__EN.pdf"
   - title: "Gravity — 2024 3Q IR Presentation (November 2024; Ragnarok 3: within 2025, Global)"
     url: "https://img.gravity.co.kr/GravityUpload/0000/2024/11/12/Gravity_IR%20Presentation_2024%203Q_EN.pdf"
-  - title: "Yahoo News Taiwan — 《RO仙境傳說 3》萬人品鑑測試招募開啟，完整賽季體驗首度亮相 (December 11, 2026)"
+  - title: "Yahoo News Taiwan — Ragnarok Online 3 10,000-player Tasting Test recruitment opens (December 11, 2026)"
     url: "https://tw.news.yahoo.com/%E7%B6%93%E5%85%B8%E4%B9%8B%E4%B8%8A%E5%86%8D%E9%80%B2%E5%8C%96%E3%80%8Aro%E4%BB%99%E5%A2%83%E5%82%B3%E8%AA%AA-3%E3%80%8B%E8%90%AC%E4%BA%BA%E5%93%81%E9%91%91%E6%B8%AC%E8%A9%A6%E6%8B%9B%E5%8B%9F%E9%96%8B%E5%95%9F%EF%BC%8C%E5%AE%8C%E6%95%B4%E8%B3%BD%E5%AD%A3%E9%AB%94%E9%A9%97%E9%A6%96%E5%BA%A6%E4%BA%AE%E7%9B%B8-071459852.html"
   - title: "Ragnarok Online 3 — official website (ro3global.com)"
     url: "https://ro3global.com/"
   - title: "ragnarok.wiki — Release dates and tests (Ragnarok Online 3)"
     url: "https://www.ragnarok.wiki/w/ragnarok-online-3/release-dates-and-tests/"
-  - title: "GameSpark — 『ラグナロク3』は2026年内にリリース予定 (February 19, 2025)"
+  - title: "GameSpark — Ragnarok 3 scheduled for release in 2026 (February 19, 2025)"
     url: "https://www.gamespark.jp/article/2025/02/19/149624.html"
   - title: "Game Donga — G-Star 2024 Ragnarok 3 interview (November 15, 2024)"
     url: "https://game.donga.com/114716/"
@@ -81,7 +82,7 @@ Gravity's pipeline slides carry the note "The launching schedule may be changed"
 - **December 11, 2026, 10:00 GMT+8:** Evolution Test individual registration opened.
 - **December 25, 2026, 18:00 GMT+8:** registration closed.
 - **January 5, 2027, 10:00 GMT+8:** eligibility results announced.
-- **January 8 – February 7, 2027:** Evolution Test (品鑑測試 / Tasting Test) — 31 days, limited places, paid, data wiped afterwards.
+- **January 8 – February 7, 2027:** Evolution Test (called the Tasting Test in some regions) — 31 days, limited places, paid, data wiped afterwards.
 - **First half of 2027:** current launch target for China and Asia.
 
 The December 11 official announcement gives the Evolution Test as January 8 to February 7, 2027 (31 days). Some outlets list a different end date (February 2 or February 18, 2027); the official press release text says February 7. The start hour on January 8 has not been published.
@@ -89,9 +90,9 @@ The December 11 official announcement gives the Evolution Test as January 8 to F
 ## The tests that came before
 
 - **Pioneer Test** — from August 12, 2025; Korea, Taiwan, Indonesia and Thailand; a closed global unit test where seven 3rd jobs were advertised.
-- **Ignition Test (啟燃測試)** — June 25 – July 2, 2026; Taiwan, Hong Kong and Macau; free wiped test covering levels 1–60, Novice to 3rd job.
-- **Reunion Test (重逢测试)** — August 27 – September 3, 2026; mainland China; PC-only, invite-only, non-billing; seven full job lines.
-- **Evolution Test (品鑑測試 / Tasting Test)** — January 8 – February 7, 2027; the first paid test, the first full season, data wiped afterwards.
+- **Ignition Test** — June 25 – July 2, 2026; Taiwan, Hong Kong and Macau; free wiped test covering levels 1–60, Novice to 3rd job.
+- **Reunion Test** — August 27 – September 3, 2026; mainland China; PC-only, invite-only, non-billing; seven full job lines.
+- **Evolution Test (Tasting Test)** — January 8 – February 7, 2027; the first paid test, the first full season, data wiped afterwards.
 
 ## Not announced yet
 

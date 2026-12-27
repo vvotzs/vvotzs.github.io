@@ -8,16 +8,17 @@ version: "Evolution Test · Jan 8 – Feb 7, 2027"
 layout: "ro3-page"
 weight: 2
 crumb: "Evolution Test"
+nav_sub: "Dates, eligibility & access"
 related:
   - release-date
   - classes
   - refine-and-combat-changes
-answer: "The Evolution Test (品鑑測試 / Tasting Test) runs January 8 – February 7, 2027 — 31 days, limited places, paid, with all character data wiped afterwards. Eligibility results are announced January 5, 2027 at 10:00 GMT+8; registration closed December 25, 2026 at 18:00 GMT+8. The test is primarily on PC, with limited iOS and Android places later, in Traditional Chinese, Simplified Chinese, English, Thai and Indonesian."
+answer: "The Evolution Test (called the Tasting Test in some regions) runs January 8 – February 7, 2027 — 31 days, limited places, paid, with all character data wiped afterwards. Eligibility results are announced January 5, 2027 at 10:00 GMT+8; registration closed December 25, 2026 at 18:00 GMT+8. The test is primarily on PC, with limited iOS and Android places later, in Traditional Chinese, Simplified Chinese, English, Thai and Indonesian."
 faq:
   - q: "When is the Ragnarok Online 3 Evolution Test?"
     a: "January 8 – February 7, 2027 (31 days). Results for individual applicants are announced January 5, 2027 at 10:00 GMT+8, and registration closed December 25, 2026 at 18:00 GMT+8."
   - q: "How much does the Ragnarok Online 3 Evolution Test cost?"
-    a: "No price has been announced. Gravity calls it a limited paid test (限量付費刪檔測試) — the first paid test for RO3 — and pricing has not been published."
+    a: "No price has been announced. Gravity calls it a limited paid test — the first paid test for RO3 — and pricing has not been published."
   - q: "How many players can play on one server in the Evolution Test?"
     a: "Up to 10,000 players online per server, Gravity said at the December 11 announcement. More than 100 guilds had already signed up at that point."
   - q: "Which languages are in the Ragnarok Online 3 Evolution Test?"
@@ -25,9 +26,9 @@ faq:
   - q: "Do I keep my progress after the Evolution Test?"
     a: "No. Character data is wiped when the test ends, as with every earlier RO3 test."
 sources:
-  - title: "Yahoo News Taiwan — 《RO仙境傳說 3》萬人品鑑測試招募開啟，完整賽季體驗首度亮相 (December 11, 2026)"
+  - title: "Yahoo News Taiwan — Ragnarok Online 3 10,000-player Tasting Test recruitment opens (December 11, 2026)"
     url: "https://tw.news.yahoo.com/%E7%B6%93%E5%85%B8%E4%B9%8B%E4%B8%8A%E5%86%8D%E9%80%B2%E5%8C%96%E3%80%8Aro%E4%BB%99%E5%A2%83%E5%82%B3%E8%AA%AA-3%E3%80%8B%E8%90%AC%E4%BA%BA%E5%93%81%E9%91%91%E6%B8%AC%E8%A9%A6%E6%8B%9B%E5%8B%9F%E9%96%8B%E5%95%9F%EF%BC%8C%E5%AE%8C%E6%95%B4%E8%B3%BD%E5%AD%A3%E9%AB%94%E9%A9%97%E9%A6%96%E5%BA%A6%E4%BA%AE%E7%9B%B8-071459852.html"
-  - title: "ContentPlatform — 《RO仙境傳說3》品鑑測試開放報名 1月8日起測31天 (December 11, 2026)"
+  - title: "ContentPlatform — Ragnarok Online 3 Tasting Test registration opens, 31-day run from January 8 (December 11, 2026)"
     url: "https://www.contentplatform.info/articles/614976/"
   - title: "Ragnarok Online 3 — official website (ro3global.com)"
     url: "https://ro3global.com/"
@@ -47,12 +48,12 @@ sources:
     url: "https://prontera.info/t/ragnarok-online-3-evolution-test-starts-january-8-2027-sign-up-dates-and-what-to-expect/163"
 ---
 
-The **Evolution Test** is Ragnarok Online 3's next closed test and its first paid one. The global English channels call it the Evolution Test; Traditional Chinese announcements call the same test 品鑑測試 (Tasting Test). It runs **January 8 – February 7, 2027**, 31 days, with a limited number of places and all character data wiped when it ends.
+The **Evolution Test** is Ragnarok Online 3's next closed test and its first paid one. The global English channels call it the Evolution Test; Traditional Chinese announcements call the same test the Tasting Test. It runs **January 8 – February 7, 2027**, 31 days, with a limited number of places and all character data wiped when it ends.
 
 ## Key facts
 
 - **Dates:** January 8 – February 7, 2027 (31 days). The January 8 start hour has not been announced.
-- **Type:** limited, paid, wiped test (限量付費刪檔測試). The price has not been announced.
+- **Type:** limited, paid, wiped test. The price has not been announced.
 - **Registration:** December 11, 2026 at 10:00 GMT+8 to December 25, 2026 at 18:00 GMT+8 — now closed.
 - **Results:** January 5, 2027 at 10:00 GMT+8.
 - **Server size:** up to 10,000 players online per server. More than 100 guilds had already signed up when individual registration opened.

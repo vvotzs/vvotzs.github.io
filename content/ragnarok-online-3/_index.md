@@ -33,7 +33,7 @@ faq:
   - q: "When is the Ragnarok Online 3 Evolution Test?"
     a: "January 8 – February 7, 2027 (31 days). It is a limited, paid test and character data is wiped afterwards. Eligibility results are announced January 5, 2027 at 10:00 GMT+8; registration closed December 25, 2026 at 18:00 GMT+8."
   - q: "Is the Ragnarok Online 3 Evolution Test free?"
-    a: "No. Gravity calls the Evolution Test a limited paid test (限量付費刪檔測試) — the first paid test for RO3. The price has not been announced, and all progress is wiped when the test ends."
+    a: "No. Gravity calls the Evolution Test a limited, paid, wipe test — the first paid test for RO3. The price has not been announced, and all progress is wiped when the test ends."
   - q: "Which languages does the Ragnarok Online 3 Evolution Test support?"
     a: "Five: Traditional Chinese, Simplified Chinese, English, Thai and Indonesian. There is no Portuguese, Malay or Filipino option in the test."
   - q: "What changed after the Ragnarok Online 3 Ignition Test?"
@@ -45,7 +45,7 @@ sources:
     url: "https://www.sec.gov/Archives/edgar/data/0001313310/000162828026073563/a6-k_gravityxthirdquarter2.htm"
   - title: "Ragnarok Online 3 — official website (ro3global.com)"
     url: "https://ro3global.com/"
-  - title: "Yahoo News Taiwan — 《RO仙境傳說 3》萬人品鑑測試招募開啟，完整賽季體驗首度亮相 (December 11, 2026)"
+  - title: "Yahoo News Taiwan — Ragnarok Online 3 10,000-player Tasting Test recruitment opens (December 11, 2026)"
     url: "https://tw.news.yahoo.com/%E7%B6%93%E5%85%B8%E4%B9%8B%E4%B8%8A%E5%86%8D%E9%80%B2%E5%8C%96%E3%80%8Aro%E4%BB%99%E5%A2%83%E5%82%B3%E8%AA%AA-3%E3%80%8B%E8%90%AC%E4%BA%BA%E5%93%81%E9%91%91%E6%B8%AC%E8%A9%A6%E6%8B%9B%E5%8B%9F%E9%96%8B%E5%95%9F%EF%BC%8C%E5%AE%8C%E6%95%B4%E8%B3%BD%E5%AD%A3%E9%AB%94%E9%A9%97%E9%A6%96%E5%BA%A6%E4%BA%AE%E7%9B%B8-071459852.html"
   - title: "RagnarokOnline3 (@ro3global) on X — Evolution Test announcement and FAQ posts (December 7–19, 2026)"
     url: "https://x.com/ro3global"
@@ -61,7 +61,7 @@ sources:
 
 **Ragnarok Online 3 (RO3)** is the mainline PC-and-mobile MMORPG sequel to Ragnarok Online, developed by Gravity with JoyMaker and published by Gravity Game Vision. Gravity's third-quarter 2026 filing with the US SEC (Form 6-K, November 13, 2026) says the game is "underway for its launch in China and Asia (Korea, Taiwan, Hong Kong, Macau and Southeast Asia (except Vietnam)) in the first half of 2027", with preparation for Japan, Europe and the Americas still in progress and no date.
 
-No launch day has been announced anywhere. The next milestone is the **Evolution Test** (品鑑測試 / Tasting Test), a limited, paid test with character data wiped afterwards that runs **January 8 – February 7, 2027**.
+No launch day has been announced anywhere. The next milestone is the **Evolution Test** (called the Tasting Test in some regions), a limited, paid test with character data wiped afterwards that runs **January 8 – February 7, 2027**.
 
 ## At a glance
 

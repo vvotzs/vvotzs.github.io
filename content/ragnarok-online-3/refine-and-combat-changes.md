@@ -8,6 +8,7 @@ version: "Evolution Test · Jan 8, 2027"
 layout: "ro3-page"
 weight: 4
 crumb: "Refine & combat"
+nav_sub: "Refine, hotkeys & boss sets"
 related:
   - release-date
   - evolution-test
@@ -25,9 +26,9 @@ faq:
   - q: "Is Ragnarok Online 3 pay-to-win?"
     a: "Gravity has not published the launch monetisation model. Developers have pledged that payments stay optional, that a big spender should beat about ten players rather than a whole team, and that Realm Sandbox siege weapons have identical stats for every player. Testers have called pet eggs the main power gap."
 sources:
-  - title: "Yahoo News Taiwan — 《RO仙境傳說 3》萬人品鑑測試招募開啟，完整賽季體驗首度亮相 (December 11, 2026)"
+  - title: "Yahoo News Taiwan — Ragnarok Online 3 10,000-player Tasting Test recruitment opens (December 11, 2026)"
     url: "https://tw.news.yahoo.com/%E7%B6%93%E5%85%B8%E4%B9%8B%E4%B8%8A%E5%86%8D%E9%80%B2%E5%8C%96%E3%80%8Aro%E4%BB%99%E5%A2%83%E5%82%B3%E8%AA%AA-3%E3%80%8B%E8%90%AC%E4%BA%BA%E5%93%81%E9%91%91%E6%B8%AC%E8%A9%A6%E6%8B%9B%E5%8B%9F%E9%96%8B%E5%95%9F%EF%BC%8C%E5%AE%8C%E6%95%B4%E8%B3%BD%E5%AD%A3%E9%AB%94%E9%A9%97%E9%A6%96%E5%BA%A6%E4%BA%AE%E7%9B%B8-071459852.html"
-  - title: "ContentPlatform — 《RO仙境傳說3》品鑑測試開放報名 1月8日起測31天 (December 11, 2026)"
+  - title: "ContentPlatform — Ragnarok Online 3 Tasting Test registration opens, 31-day run from January 8 (December 11, 2026)"
     url: "https://www.contentplatform.info/articles/614976/"
   - title: "RagnarokOnline3 (@ro3global) on X — Evolution Test post (December 19, 2026)"
     url: "https://x.com/ro3global"

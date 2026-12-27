@@ -8,6 +8,7 @@ version: "Pre-release · 7 job lines in tests"
 layout: "ro3-page"
 weight: 3
 crumb: "Classes"
+nav_sub: "All 7 job lines & roles"
 related:
   - release-date
   - evolution-test
@@ -27,13 +28,13 @@ sources:
     url: "https://www.ragnarok.wiki/w/ragnarok-online-3/jobs-and-skills/"
   - title: "ragnarok.wiki — Ragnarok Online 3 (Ragnarok 3): release date, jobs and news"
     url: "https://www.ragnarok.wiki/w/ragnarok-online-3/ragnarok-online-3/"
-  - title: "HN Game Guide — 《RO 仙境傳說 3》啟燃測試完整攻略：七大職業三轉全解析 (June 27, 2026)"
+  - title: "HN Game Guide — Ragnarok Online 3 Ignition Test full guide: all seven job lines and 3rd jobs (June 27, 2026)"
     url: "https://hngameguide.com/ro-ragnarok-online-3-ignition-test-june2026-jobs-dungeons-prontera-complete-guide-zh/"
   - title: "mmorpgs.com.br — Ragnarok Online 3: Teste é Iniciado para Players do Sudeste Asiático (August 13, 2025)"
     url: "https://www.mmorpgs.com.br/2025/08/13/ragnarok-online-3-teste-e-iniciado-para-players-do-sudeste-asiatico/"
-  - title: "24BUYM — Ragnarok Online 3 เปิดทดสอบ Evolution Test 8 ม.ค. (December 13, 2026)"
+  - title: "24BUYM — Ragnarok Online 3 Evolution Test opens January 8 (December 13, 2026)"
     url: "https://www.24buym.com/blog/ragnarok-online-3-evolution-test-8-2027-ios-andro"
-  - title: "Bahamut GNN — RO仙境傳說 3 啟燃測試 wrap-up (July 2026)"
+  - title: "Bahamut GNN — Ragnarok Online 3 Ignition Test wrap-up (July 2026)"
     url: "https://gnn.gamer.com.tw/detail.php?sn=308057"
   - title: "4Gamers Taiwan — Ragnarok Online 3 beginner's job guide (2026)"
     url: "https://www.4gamers.com.tw/saged/detail/0qv645qd0rp691"
@@ -53,7 +54,7 @@ Ragnarok Online 3 (RO3) follows Ragnarok Online's job structure: a Novice picks 
 - **Guillotine Cross** — Thief → Assassin → Assassin Cross → Guillotine Cross. Dual-blade combos and poison; the only line that can wield a weapon in each hand.
 - **Mechanic** — Merchant → Blacksmith → Whitesmith → Mechanic. Pilots a Madogear mech or swings a battle-axe; trading and crafting utility.
 
-The English names above are the Ragnarok Online names. Chinese test coverage uses 盧恩騎士 (Rune Knight), 皇家禁衛隊 (Royal Guard), 咒術士 (Warlock), 大主教 (Archbishop), 遊俠 (Ranger), 十字斬首者 (Guillotine Cross) and 機械工匠 (Mechanic).
+The English names above are the Ragnarok Online names. Traditional Chinese test coverage lists the same seven job lines (Rune Knight, Royal Guard, Warlock, Archbishop, Ranger, Guillotine Cross and Mechanic) under their localized titles.
 
 ## What each role is good for in a party
 
