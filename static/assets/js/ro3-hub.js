@@ -435,6 +435,10 @@
       var chips = form.querySelectorAll(".ro3-chip");
       for (var i = 0; i < chips.length; i++) chips[i].setAttribute("aria-pressed", "false");
     }
+    for (var r = 0; r < chipRails.length; r++) {
+      chipRails[r].scrollLeft = 0;
+      syncRail(chipRails[r]);
+    }
     if (resultEl) resultEl.textContent = "";
     syncUi();
     if (quizH) {
@@ -445,6 +449,43 @@
       try { firstChip.focus({ preventScroll: true }); } catch (err) { firstChip.focus(); }
     }
   }
+
+  /* Mobile (<720px) chip rails are single-row horizontal swipes. Toggle the edge-fade
+     hint classes from real overflow, and only move the rail when a selected chip sits
+     off-screen or under the fade. With scroll-snap-align:start, inline:nearest gets
+     pulled back by proximity snap and leaves the chip under the fade, so align the
+     clipped chip to the rail's start (its own snap point); block:nearest never moves
+     the page vertically. */
+  var chipRails = [].slice.call(document.querySelectorAll(".ro3-chips"));
+  function syncRail(rail) {
+    var max = rail.scrollWidth - rail.clientWidth;
+    rail.classList.toggle("can-scroll-left", max > 2 && rail.scrollLeft > 2);
+    rail.classList.toggle("can-scroll-right", max - rail.scrollLeft > 2);
+  }
+  function syncRails() {
+    for (var r = 0; r < chipRails.length; r++) syncRail(chipRails[r]);
+  }
+  function revealChip(chip) {
+    var rail = chip.parentNode;
+    if (!rail || rail.scrollWidth - rail.clientWidth <= 2) return;
+    var rr = rail.getBoundingClientRect();
+    var cr = chip.getBoundingClientRect();
+    var clearRight = rr.right - 22;
+    if (cr.left >= rr.left - 0.5 && cr.right <= clearRight + 0.5) return;
+    try {
+      chip.scrollIntoView({ behavior: "smooth", inline: "start", block: "nearest" });
+    } catch (err) {
+      chip.scrollIntoView(false);
+    }
+  }
+  for (var railIdx = 0; railIdx < chipRails.length; railIdx++) {
+    (function (rail) {
+      rail.addEventListener("scroll", function () { syncRail(rail); }, { passive: true });
+    })(chipRails[railIdx]);
+  }
+  window.addEventListener("resize", syncRails);
+  window.addEventListener("load", syncRails);
+  syncRails();
 
   function onChipClick(e) {
     var chip = e.currentTarget;
@@ -457,6 +498,7 @@
     }
     state[q] = v;
     syncUi();
+    revealChip(chip);
   }
 
   function onChipKey(e) {
@@ -471,7 +513,7 @@
     if (idx < 0) return;
     e.preventDefault();
     var next = chips[(idx + dir + chips.length) % chips.length];
-    if (next) next.focus();
+    if (next) { next.focus(); revealChip(next); }
   }
 
   if (form) {

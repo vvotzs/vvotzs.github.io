@@ -70,7 +70,8 @@
 .ro3-q-title { display: flex; align-items: center; gap: 8px; margin: 0; font-size: 15.5px; font-weight: 800; line-height: 1.3; color: #141414; }
 .ro3-q-num { display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto; width: 21px; height: 21px; border: 1px solid var(--accent-line); border-radius: 50%; background: #fff; font-size: 11.5px; font-weight: 800; line-height: 1; color: var(--accent-text); }
 .ro3-q.is-answered .ro3-q-num { border-color: var(--accent); background: var(--accent); color: #fff; }
-/* chips: left-aligned, wrapping, content-width; never clipped, never a swipe row */
+/* chips: left-aligned, content-width. Desktop (>=720px) wraps; mobile (<720px) is a
+   single-row horizontal swipe rail with edge-fade hints (see the <720px media query). */
 .ro3-chips { display: flex; flex-wrap: wrap; justify-content: flex-start; gap: 8px; margin: 7px 0 0; }
 .ro3-chip { display: inline-flex; align-items: center; gap: 5px; min-height: 44px; max-width: 100%; padding: 6px 14px; border: 1.5px solid #d8d1c8; border-radius: 999px; background: #fff; color: #1a1a1a; font: inherit; font-size: 14.5px; font-weight: 600; line-height: 1.2; text-align: left; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
 .ro3-chip:hover { border-color: var(--accent); color: var(--accent-text); }
@@ -140,6 +141,19 @@
 .ro3-side-links a:hover { text-decoration: underline; text-underline-offset: 3px; }
 .ro3-side-updated { margin: 0; font-size: 12px; line-height: 1.45; color: var(--ink-3); }
 .ro3-side-updated strong { color: #141414; }
+
+/* mobile (<720px): chip rows become one clean horizontal swipe rail.
+   Single row, hidden scrollbar, start flush-left (scrollLeft = 0). The right-edge
+   fade (and a smaller left fade once scrolled) is a CSS mask toggled by
+   .can-scroll-left/.can-scroll-right in ro3-hub.js, so it never blocks taps. */
+@media (max-width: 719.98px) {
+  .ro3-chips { flex-wrap: nowrap; overflow-x: auto; overflow-y: hidden; -webkit-overflow-scrolling: touch; scroll-snap-type: x proximity; scroll-padding-left: 0; scrollbar-width: none; -ms-overflow-style: none; }
+  .ro3-chips::-webkit-scrollbar { display: none; }
+  .ro3-chips > .ro3-chip { flex: 0 0 auto; white-space: nowrap; scroll-snap-align: start; min-height: 44px; scroll-margin-right: 22px; }
+  .ro3-chips.can-scroll-right { -webkit-mask-image: linear-gradient(to right, #000 0, #000 calc(100% - 22px), transparent 100%); mask-image: linear-gradient(to right, #000 0, #000 calc(100% - 22px), transparent 100%); }
+  .ro3-chips.can-scroll-left { -webkit-mask-image: linear-gradient(to right, transparent 0, #000 20px, #000 100%); mask-image: linear-gradient(to right, transparent 0, #000 20px, #000 100%); }
+  .ro3-chips.can-scroll-left.can-scroll-right { -webkit-mask-image: linear-gradient(to right, transparent 0, #000 20px, #000 calc(100% - 22px), transparent 100%); mask-image: linear-gradient(to right, transparent 0, #000 20px, #000 calc(100% - 22px), transparent 100%); }
+}
 
 @media (min-width: 601px) {
   .ro3-cd-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
