@@ -1552,17 +1552,19 @@ button, input, select, textarea { font-family: inherit; }
   .home-sub { font-size: 12.5px; }
   .next-card-timer { font-size: 15px; }
   .next-card-date { font-size: 11px; }
-  .month-tab { min-height: 44px; padding: 8px 16px; }
+  .month-tabs { gap: 5px; }
+  .month-tab { min-height: 36px; padding: 5px 12px; font-size: 13.5px; }
   /* Platform + genre become one secondary horizontal scroll strip so the
      44px targets do not push the first game row off the first screen. */
   .filter-secondary {
-    flex-direction: row; align-items: center; gap: 14px;
+    flex-direction: row; align-items: center; gap: 8px;
     overflow-x: auto; overflow-y: hidden; scrollbar-width: none;
     -webkit-overflow-scrolling: touch; padding: 1px 1px 3px; margin: 0 -1px;
   }
   .filter-secondary::-webkit-scrollbar { display: none; }
   .platform-filters, .genre-filters-row { flex: none; overflow: visible; }
-  .platform-filter, .genre-filter { min-height: 44px; padding: 8px 16px; font-size: 12.5px; }
+  .platform-filters, .genre-filters { gap: 4px; }
+  .platform-filter, .genre-filter { min-height: 36px; padding: 5px 10px; font-size: 12.5px; }
   .filter-label { display: none; }
   .cal-tags li { font-size: 10.5px; }
   .cal-dow { font-size: 10.5px; }
