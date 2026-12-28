@@ -70,10 +70,13 @@
     <button type="button" class="tracked-chip" data-tracked-filter aria-pressed="false"><span class="track-star" aria-hidden="true">★</span> Tracked (<span data-track-count>0</span>)</button>
   </div>
   <div class="filter-secondary">
-  <div class="platform-filters" role="group" aria-label="Platform filter">
+  <div class="platform-filters-row">
+    <span class="filter-label" id="platform-filter-label">Platform</span>
+    <div class="platform-filters" role="group" aria-labelledby="platform-filter-label">
     {{- range $i, $f := $filters }}
     <button type="button" class="platform-filter{{ if eq $i 0 }} is-active{{ end }}" aria-pressed="{{ if eq $i 0 }}true{{ else }}false{{ end }}" data-platform-filter="{{ if eq $f "All" }}all{{ else }}{{ $f }}{{ end }}">{{ $f }}</button>
     {{- end }}
+    </div>
   </div>
   <div class="genre-filters-row">
     <span class="filter-label" id="genre-filter-label">Genre</span>

@@ -1273,7 +1273,8 @@ button, input, select, textarea { font-family: inherit; }
 .tracked-chip:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
 
 /* ---------- Home: Genre filter chips (single scrollable row on phones) ---------- */
-.genre-filters-row { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.platform-filters-row, .genre-filters-row { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.platform-filters-row .filter-label, .genre-filters-row .filter-label { width: 74px; white-space: nowrap; }
 .filter-label {
   flex: none; font-size: 11px; font-weight: 800; text-transform: uppercase;
   letter-spacing: .06em; color: var(--ink-3);
@@ -1554,18 +1555,13 @@ button, input, select, textarea { font-family: inherit; }
   .next-card-date { font-size: 11px; }
   .month-tabs { gap: 5px; }
   .month-tab { min-height: 36px; padding: 5px 12px; font-size: 13.5px; }
-  /* Platform + genre become one secondary horizontal scroll strip so the
-     44px targets do not push the first game row off the first screen. */
-  .filter-secondary {
-    flex-direction: row; align-items: center; gap: 8px;
-    overflow-x: auto; overflow-y: hidden; scrollbar-width: none;
-    -webkit-overflow-scrolling: touch; padding: 1px 1px 3px; margin: 0 -1px;
-  }
-  .filter-secondary::-webkit-scrollbar { display: none; }
-  .platform-filters, .genre-filters-row { flex: none; overflow: visible; }
-  .platform-filters, .genre-filters { gap: 4px; }
-  .platform-filter, .genre-filter { min-height: 36px; padding: 5px 10px; font-size: 12.5px; }
-  .filter-label { display: none; }
+  /* Platform and genre each get their own labelled row so the two
+     "All" chips are never confused; rows stay compact. */
+  .filter-secondary { flex-direction: column; gap: 4px; }
+  .platform-filters-row, .genre-filters-row { gap: 6px; }
+  .platform-filters-row .filter-label, .genre-filters-row .filter-label { width: 66px; font-size: 10px; letter-spacing: .04em; }
+  .platform-filters, .genre-filters { gap: 4px; padding: 1px 0; }
+  .platform-filter, .genre-filter { min-height: 34px; padding: 4px 10px; font-size: 12.5px; }
   .cal-tags li { font-size: 10.5px; }
   .cal-dow { font-size: 10.5px; }
   .cal-genre { font-size: 12px; }
