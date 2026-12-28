@@ -29,9 +29,9 @@
     {{- end }}
 
     <dl class="hub-facts">
-      <div class="fact"><dt>Release</dt><dd>{{ .Params.release_display }}</dd></div>
-      <div class="fact"><dt>Platforms</dt><dd>{{ .Params.platforms }}</dd></div>
-      <div class="fact"><dt>Price</dt><dd>{{ $info.price }}</dd></div>
+      <div class="fact fact-release"><dt>Release</dt><dd>{{ .Params.release_display }}</dd></div>
+      <div class="fact fact-platforms"><dt>Platforms</dt><dd>{{ .Params.platforms }}</dd></div>
+      <div class="fact fact-price"><dt>Price</dt><dd>{{ $info.price }}</dd></div>
       <div class="fact fact-count"><dt>Countdown</dt><dd><span class="countdown" data-countdown data-release-utc="{{ .Params.release_utc }}" data-released-text="Out now">Calculating…</span></dd></div>
     </dl>
     {{- if and .Params.release_utc (in .Params.release_display "UTC") (not (in .Params.release_display "not announced")) }}
@@ -133,7 +133,7 @@
           <details class="hub-fold hub-fold-sources" id="sources">
             <summary class="hub-fold-summary"><h2 class="hub-fold-title" id="sources-h">Sources</h2></summary>
             <div class="hub-fold-body">
-              <p class="sources-note">Official pages and store listings checked on {{ $.Lastmod.Format "January 2, 2006" }}.</p>
+              {{ if gt $.Lastmod.Year 1 }}<p class="sources-note">Official pages and store listings checked on {{ $.Lastmod.Format "January 2, 2006" }}.</p>{{ end }}
               <ul class="hub-fold-sources-list">
                 {{- range . }}
                 <li><a href="{{ .url }}" rel="noopener" target="_blank">{{ .title }}</a></li>
@@ -213,7 +213,7 @@
         {{- with .Params.sources }}
         <section class="sources" aria-labelledby="sources-h">
           <h2 id="sources-h">Sources</h2>
-          <p class="sources-note">Official pages and store listings checked on {{ $.Lastmod.Format "January 2, 2006" }}.</p>
+          {{ if gt $.Lastmod.Year 1 }}<p class="sources-note">Official pages and store listings checked on {{ $.Lastmod.Format "January 2, 2006" }}.</p>{{ end }}
           <ul>
             {{- range . }}
             <li><a href="{{ .url }}" rel="noopener" target="_blank">{{ .title }}</a></li>
@@ -223,7 +223,7 @@
         {{- end }}
       {{- end -}}
 
-      <p class="hub-updated">Facts are checked against official publisher, developer and storefront pages. Last updated {{ .Lastmod.Format "January 2, 2006" }}.</p>
+      <p class="hub-updated">Facts are checked against official publisher, developer and storefront pages.{{ if gt .Lastmod.Year 1 }} Last updated {{ .Lastmod.Format "January 2, 2006" }}.{{ end }}</p>
 
       {{- partial "game-links.html" . -}}
     </div>

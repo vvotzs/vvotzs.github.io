@@ -65,7 +65,7 @@
     tabs.forEach(function (t) {
       var on = t.getAttribute("data-month-tab") === state.month;
       t.classList.toggle("is-active", on);
-      t.setAttribute("aria-selected", on ? "true" : "false");
+      t.setAttribute("aria-pressed", on ? "true" : "false");
     });
     filters.forEach(function (f) {
       var on = f.getAttribute("data-platform-filter") === state.platform;

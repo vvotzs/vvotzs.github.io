@@ -17,16 +17,16 @@ workflows, so each one dispatches `hugo.yml` (`workflow_dispatch`) after it comm
 Note: CI does **not** pass `--minify` — the AdSense snippets must stay byte-for-byte identical in the output.
 
 ```
-hugo.toml                     site config (10 game sections + /games/, no taxonomies/RSS)
+hugo.toml                     site config (29 game sections + /games/, no taxonomies/RSS)
 content/
   _index.md                   homepage metadata
   games/                      release calendar (/games/)
-  <game>/                     hub (_index.md) + guides for each of 10 games: ananta, armatus,
-                              danganronpa-2x2, fate-extra-record, stranger-than-heaven, tankrat,
-                              titan-quest-2, tropico-7, warhammer-40000-dark-heresy, witchbrook
+  <game>/                     hub (_index.md) + guides for the 29 Jan–Mar 2027 calendar games
+                              (see data/games.json), plus ragnarok-online-3/ covered separately
+                              outside the calendar
   about.md privacy.md contact.md
 data/
-  games.json                  the 10 tracked games (Steam AppID, release dates, prices, platforms)
+  games.json                  the 29 tracked calendar games (Steam AppID, release dates, prices, platforms)
   players/<slug>.json         hourly Steam player-count snapshots (steam-players.yml)
   steam_prices.json           daily Steam regional prices (steam-prices.yml)
   steam/<slug>.json           Steam store metadata per game
@@ -59,9 +59,10 @@ with a Cookie settings switch in the footer. `?noga=1` turns both off for the re
 Guide pages carry three content-flow ad slots (below the Short answer box, the in-article `{{< ad >}}`
 shortcode and after the article) plus a desktop-only sticky right-rail slot; each hub carries one ad below
 the info card and the same desktop rail. The homepage and the about/privacy/contact pages carry none.
-Every page keeps a single `window.__dhGa` definition. Hub pages show the game's official key art
-(`static/images/<game>-key-art.webp`, ≤100KB) with an Image source credit, and that image is the
-`og:image` / `twitter:image` for the hub and its guides. Every page's HTML `<title>` is ≤ 60 characters
+Every page keeps a single `window.__dhGa` definition. Hub pages show the game's Steam header image
+(`static/images/games/<slug>-header.webp`, 460×215) with an Image source credit, and that image is the
+`og:image` / `twitter:image` for the hub and its guides; non-game pages use
+`static/images/og-default.png` (1200×630). Every page's HTML `<title>` is ≤ 60 characters
 (short `seo_title` front matter; the on-page `<h1>` keeps the full title).
 The ad `<head>` snippet and ad-slot markup are read verbatim from `assets/ads/` (see AGENTS.md).
 

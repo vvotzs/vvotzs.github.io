@@ -9,7 +9,7 @@ official_url: "https://www.bandainamcoent.com/games/gundam-rogue-orbit"
 appid: 1963680
 heading: "Gundam Rogue Orbit guides"
 nav: "Gundam Rogue Orbit"
-order: 24
+order: 25
 release_utc: "2027-03-05T05:00:00Z"
 release_display: "March 5, 2027 · 05:00 UTC (PS Store US; Steam lists Mar 4 in US time zones)"
 status: "Pre-release · Pre-orders open · Collector's Edition waitlist"

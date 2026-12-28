@@ -5,13 +5,28 @@
       <p class="footer-note">Plain-English game release intel and guides: release dates, PC requirements, editions, preload, Game Pass, crossplay, live Steam player counts and patch notes — checked against official publisher and storefront sources.</p>
     </div>
     <nav class="footer-nav" aria-label="Footer navigation">
-      {{- range sort (where site.Sections "Params.order" "!=" nil) "Params.order" }}
-      <a href="{{ .RelPermalink }}">{{ .Params.nav | default .Title }}</a>
+      {{- $sections := sort (where site.Sections "Params.order" "!=" nil) "Params.order" -}}
+      {{- range slice (dict "key" "2027-01" "label" "January 2027 games") (dict "key" "2027-02" "label" "February 2027 games") (dict "key" "2027-03" "label" "March 2027 games") }}
+      {{- $month := .key }}
+      <details class="footer-games">
+        <summary>{{ .label }}</summary>
+        <div class="footer-games-links">
+        {{- range $sections }}
+          {{- $slug := .Section -}}
+          {{- with where hugo.Data.games.games "slug" $slug }}
+            {{- if eq (index . 0).month $month }}<a href="/{{ $slug }}/">{{ (index . 0).nav }}</a>{{ end }}
+          {{- end }}
+        {{- end }}
+        </div>
+      </details>
       {{- end }}
-      <a href="/about/">About</a>
-      <a href="/privacy/">Privacy</a>
-      <a href="/contact/">Contact</a>
-      <a href="/contact/#submit-form">Feedback</a>
+      <div class="footer-site-links">
+        <a href="/ragnarok-online-3/">Ragnarok Online 3</a>
+        <a href="/about/">About</a>
+        <a href="/privacy/">Privacy</a>
+        <a href="/contact/">Contact</a>
+        <a href="/contact/#submit-form">Feedback</a>
+      </div>
     </nav>
   </div>
   <div class="wrap footer-base">

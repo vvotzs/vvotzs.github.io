@@ -9,7 +9,7 @@ official_url: "https://atelier.games/karia/us/"
 appid: 4532500
 heading: "Atelier Karia guides"
 nav: "Atelier Karia"
-order: 20
+order: 21
 release_utc: "2027-02-25T05:00:00Z"
 release_display: "February 25, 2027 · 05:00 UTC (PS Store US; Steam lists Feb 24 in US time zones)"
 status: "Pre-release · Pre-orders open"

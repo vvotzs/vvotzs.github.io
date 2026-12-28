@@ -11,14 +11,14 @@
   <section class="games-group" aria-labelledby="games-out-h">
     <h2 class="games-group-title" id="games-out-h">Out now</h2>
     <div class="games-grid">
-      {{- range . }}
+      {{- range $i, $g := . }}
       <div class="gcard">
-        <a class="gcard-link" href="/{{ .slug }}/">
-          <span class="gcard-cover"><img src="{{ .header_image }}" alt="{{ .header_alt }}" width="460" height="215" loading="eager" decoding="async"></span>
-          <span class="gcard-name">{{ .name }}</span>
-          <span class="gcard-date">Early Access now · 1.0 {{ (time.AsTime .release_date).Format "Jan 2, 2006" }}</span>
+        <a class="gcard-link" href="/{{ $g.slug }}/">
+          <span class="gcard-cover"><img src="{{ $g.header_image }}" alt="{{ $g.header_alt }}" width="460" height="215" loading="{{ if lt $i 5 }}eager{{ else }}lazy{{ end }}"{{ if eq $i 0 }} fetchpriority="high"{{ end }} decoding="async"></span>
+          <span class="gcard-name">{{ $g.name }}</span>
+          <span class="gcard-date">Early Access now · 1.0 {{ (time.AsTime $g.release_date).Format "Jan 2, 2006" }}</span>
         </a>
-        <button type="button" class="track-btn track-btn-card" data-track-btn="{{ .slug }}" data-track-name="{{ .name }}" aria-pressed="false" aria-label="Track {{ .name }}"><span class="track-star" aria-hidden="true">☆</span><span class="track-label">Track</span></button>
+        <button type="button" class="track-btn track-btn-card" data-track-btn="{{ $g.slug }}" data-track-name="{{ $g.name }}" aria-pressed="false" aria-label="Track {{ $g.name }}"><span class="track-star" aria-hidden="true">☆</span><span class="track-label">Track</span></button>
       </div>
       {{- end }}
     </div>
@@ -28,17 +28,22 @@
   <section class="games-group" aria-labelledby="games-soon-h">
     <h2 class="games-group-title" id="games-soon-h">Coming soon</h2>
     <div class="games-grid">
-      {{- range $coming }}
+      {{- range $i, $g := $coming }}
       <div class="gcard">
-        <a class="gcard-link" href="/{{ .slug }}/">
-          <span class="gcard-cover"><img src="{{ .header_image }}" alt="{{ .header_alt }}" width="460" height="215" loading="eager" decoding="async"></span>
-          <span class="gcard-name">{{ .name }}</span>
-          <span class="gcard-date">{{ (time.AsTime .release_date).Format "Jan 2, 2006" }}</span>
+        <a class="gcard-link" href="/{{ $g.slug }}/">
+          <span class="gcard-cover"><img src="{{ $g.header_image }}" alt="{{ $g.header_alt }}" width="460" height="215" loading="{{ if lt $i 5 }}eager{{ else }}lazy{{ end }}"{{ if and (eq $i 0) (not $outNow) }} fetchpriority="high"{{ end }} decoding="async"></span>
+          <span class="gcard-name">{{ $g.name }}</span>
+          <span class="gcard-date">{{ (time.AsTime $g.release_date).Format "Jan 2, 2006" }}</span>
         </a>
-        <button type="button" class="track-btn track-btn-card" data-track-btn="{{ .slug }}" data-track-name="{{ .name }}" aria-pressed="false" aria-label="Track {{ .name }}"><span class="track-star" aria-hidden="true">☆</span><span class="track-label">Track</span></button>
+        <button type="button" class="track-btn track-btn-card" data-track-btn="{{ $g.slug }}" data-track-name="{{ $g.name }}" aria-pressed="false" aria-label="Track {{ $g.name }}"><span class="track-star" aria-hidden="true">☆</span><span class="track-label">Track</span></button>
       </div>
       {{- end }}
     </div>
+  </section>
+
+  <section class="games-group" aria-labelledby="games-also-h">
+    <h2 class="games-group-title" id="games-also-h">Also covered</h2>
+    <p class="games-also"><a href="/ragnarok-online-3/">Ragnarok Online 3</a> — covered separately outside the January–March 2027 calendar: H1 2027 Asia launch target and the January 8 – February 7, 2027 Evolution Test.</p>
   </section>
 </div>
 {{ end }}

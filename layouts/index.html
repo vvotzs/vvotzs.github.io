@@ -62,13 +62,14 @@
   {{- end }}
 
   <div class="cal-tabs-row">
-    <div class="month-tabs" role="tablist" aria-label="Month">
+    <div class="month-tabs" role="group" aria-label="Month">
       {{- range $i, $m := $months }}
-      <button type="button" class="month-tab{{ if eq $i 0 }} is-active{{ end }}" role="tab" aria-selected="{{ if eq $i 0 }}true{{ else }}false{{ end }}" data-month-tab="{{ $m.key }}">{{ $m.label }}</button>
+      <button type="button" class="month-tab{{ if eq $i 0 }} is-active{{ end }}" aria-pressed="{{ if eq $i 0 }}true{{ else }}false{{ end }}" data-month-tab="{{ $m.key }}">{{ $m.label }}</button>
       {{- end }}
     </div>
     <button type="button" class="tracked-chip" data-tracked-filter aria-pressed="false"><span class="track-star" aria-hidden="true">★</span> Tracked (<span data-track-count>0</span>)</button>
   </div>
+  <div class="filter-secondary">
   <div class="platform-filters" role="group" aria-label="Platform filter">
     {{- range $i, $f := $filters }}
     <button type="button" class="platform-filter{{ if eq $i 0 }} is-active{{ end }}" aria-pressed="{{ if eq $i 0 }}true{{ else }}false{{ end }}" data-platform-filter="{{ if eq $f "All" }}all{{ else }}{{ $f }}{{ end }}">{{ $f }}</button>
@@ -82,6 +83,7 @@
       <button type="button" class="genre-filter" aria-pressed="false" data-genre-filter="{{ .name }}">{{ .name }}</button>
       {{- end }}
     </div>
+  </div>
   </div>
 </section>
 
@@ -113,5 +115,5 @@
   <h2 id="popular-calendars-h">Popular calendars</h2>
   {{ partial "calendar-links.html" . }}
 </section>
-<script src="/assets/js/calendar.js" defer></script>
+<script src="/assets/js/calendar.js?v=20261228" defer></script>
 {{ end }}

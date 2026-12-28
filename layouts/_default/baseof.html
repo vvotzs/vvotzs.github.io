@@ -19,12 +19,19 @@
   {{- $isGame := and $gameSec (or $gameSec.Params.appid $gameSec.Params.header_image) -}}
   {{- $shareImage := "" -}}
   {{- $shareAlt := "" -}}
+  {{- $shareW := 1200 -}}{{- $shareH := 630 -}}
   {{- if $isGame -}}
     {{- $shareImage = $gameSec.Params.header_image | default $gameSec.Params.key_art -}}
     {{- $shareAlt = $gameSec.Params.header_alt | default $gameSec.Params.key_art_alt -}}
+    {{- $shareW = 460 -}}{{- $shareH = 215 -}}
+  {{- else -}}
+    {{- $shareImage = "/images/og-default.png" -}}
+    {{- $shareAlt = "BrickSub — 2027 Game Release Calendar" -}}
   {{- end -}}
   {{- if $shareImage }}
   <meta property="og:image" content="{{ $shareImage | absURL }}">
+  <meta property="og:image:width" content="{{ $shareW }}">
+  <meta property="og:image:height" content="{{ $shareH }}">
   <meta property="og:image:alt" content="{{ $shareAlt }}">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="{{ $shareImage | absURL }}">
@@ -38,7 +45,7 @@
   <link rel="icon" href="/favicon-32x32.png?v=2" sizes="32x32" type="image/png">
   <link rel="icon" href="/favicon-16x16.png?v=2" sizes="16x16" type="image/png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
-  <link rel="stylesheet" href="/assets/css/site.css">
+  <link rel="stylesheet" href="/assets/css/site.css?v=20261228">
   {{- partial "extend_head.html" . -}}
   {{- if and .IsPage $isGame }}
   {{- $ldDesc := .Description -}}
@@ -60,7 +67,7 @@
   {{- end }}
   <script type="application/ld+json">{{ dict "@context" "https://schema.org" "@type" "BreadcrumbList" "itemListElement" $bcList | jsonify | safeJS }}</script>
   {{- end }}
-  {{- if eq .Params.layout "calendar-list" }}
+  {{- if eq .Layout "calendar-list" }}
   {{- $lg := partial "landing-games.html" . -}}
   {{- $il := slice -}}
   {{- range $i, $g := $lg -}}
@@ -76,13 +83,13 @@
     {{- block "main" . }}{{ end }}
   </main>
   {{- partial "footer.html" . -}}
-  <script src="/assets/js/countdown.js" defer></script>
-  <script src="/assets/js/local-time.js" defer></script>
-  <script src="/assets/js/ui.js" defer></script>
-  <script src="/assets/js/track.js" defer></script>
-  <script src="/assets/js/search.js" defer></script>
+  <script src="/assets/js/countdown.js?v=20261228" defer></script>
+  <script src="/assets/js/local-time.js?v=20261228" defer></script>
+  <script src="/assets/js/ui.js?v=20261228" defer></script>
+  <script src="/assets/js/track.js?v=20261228" defer></script>
+  <script src="/assets/js/search.js?v=20261228" defer></script>
   {{- if or .Params.video (in .RawContent "yt-facade") }}
-  <script src="/assets/js/yt-facade.js" defer></script>
+  <script src="/assets/js/yt-facade.js?v=20261228" defer></script>
   {{- end }}
 </body>
 </html>

@@ -9,7 +9,7 @@ official_url: "https://www.focus-entmt.com/en/games/road-kings"
 appid: 2141130
 heading: "Road Kings guides"
 nav: "Road Kings"
-order: 26
+order: 27
 release_utc: "2027-03-11T00:00:00Z"
 release_display: "March 11, 2027 · 00:00 UTC (PS Store US)"
 status: "Pre-release · Physical pre-orders open"

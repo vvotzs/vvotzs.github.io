@@ -4,11 +4,18 @@
 (function () {
   var els = null;
   function pad(n) { return (n < 10 ? "0" : "") + n; }
+  var lastMinute = -1;
   function tick() {
+    if (document.hidden) return;
     if (!els) els = document.querySelectorAll("[data-countdown]");
+    var minute = Math.floor(Date.now() / 60000);
+    var minuteChanged = minute !== lastMinute;
+    lastMinute = minute;
     var now = Date.now();
     for (var i = 0; i < els.length; i++) {
       var el = els[i];
+      if (el.closest("[hidden]")) continue;
+      if (el.hasAttribute("data-no-seconds") && !minuteChanged && el.textContent !== "Calculating…") continue;
       var target = Date.parse(el.getAttribute("data-release-utc"));
       if (isNaN(target)) continue;
       var diff = target - now;

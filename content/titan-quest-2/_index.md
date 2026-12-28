@@ -16,6 +16,7 @@ status: "In Early Access on PC · 1.0 on January 19, 2027"
 platforms: "PC (Steam, Epic Games Store) · PS5 · Xbox Series X|S"
 publisher: "THQ Nordic / Grimlore Games"
 genre: "Action RPG (ARPG)"
+lastmod: 2026-12-21
 screenshot: "/images/games/titan-quest-2-screen.webp"
 screenshot_alt: "Official Steam screenshot for Titan Quest II"
 screenshot_credit: "Image: Steam store / THQ Nordic"

@@ -1,20 +1,20 @@
 # AGENTS.md — BrickSub（英文游戏攻略站）
 
-本仓库是 <https://bricksub.com> 的全部源码：英文游戏攻略站，覆盖 28 个游戏（Ananta / Armatus /
+本仓库是 <https://bricksub.com> 的全部源码：英文游戏攻略站，覆盖 29 个日历游戏（Ananta / Armatus /
 Danganronpa 2x2 / Fate/EXTRA Record / Forza Horizon 6（PS5，无 Steam appid）/ Metroid Ravenous
 （Switch 2，无 Steam appid）/ Stranger Than Heaven / TankRat / Titan Quest II / Tropico 7 / Until Dawn 2
 （PS5，无 Steam appid）/ Warhammer 40,000: Dark Heresy / Witchbrook / Metro 2039 / Romancing SaGa 3:
-Destinies United / Outward 2 / Tomb Raider: Legacy of Atlantis / Persona 4 Revival / Fable / Atelier Karia:
+Destinies United / Outward 2 / Fleshinsane / Tomb Raider: Legacy of Atlantis / Persona 4 Revival / Fable / Atelier Karia:
 The Night Kingdom & the Guide of Memories / State of Decay 3 / Kirby and the World Beyond / Wo Long 2: Wings of
 Ember / Gundam Rogue Orbit / Grave Seasons / Road Kings / The Duskbloods（Switch 2，无 Steam appid）/
-007 First Light（Switch 2，无 Steam appid））。Hugo 构建，GitHub Actions 发布到 GitHub Pages。
+007 First Light（Switch 2，无 Steam appid）），另有日历外单独覆盖的 Ragnarok Online 3（不计入 29）。Hugo 构建，GitHub Actions 发布到 GitHub Pages。
 2026-12-18 从 PaperMod 指南站重构而来，已在 `main` 上线。
 
 ## 目录
 
 ```
-hugo.toml                      站点配置（无 theme；28 个游戏 section + 发售日历 /games/；停用 taxonomies/RSS）
-content/games/_index.md        /games/ 发售日历（按周汇总 28 个游戏的发售时间）
+hugo.toml                      站点配置（无 theme；29 个游戏 section + 发售日历 /games/；停用 taxonomies/RSS）
+content/games/_index.md        /games/ 发售日历（按周汇总 29 个游戏的发售时间）
 content/stranger-than-heaven/  hub (_index.md) + 9 篇（3 篇 Prologue Demo + launch guides）
 content/ananta/                hub + 5 篇
 content/titan-quest-2/         hub + 7 篇（含 patch-notes、player-count）
@@ -26,7 +26,7 @@ content/fate-extra-record/     hub + 3 篇
 content/warhammer-40000-dark-heresy/  hub + 3 篇
 content/tankrat/               hub + 2 篇
 content/about.md               /about/  ·  privacy.md /privacy/  ·  contact.md /contact/
-data/games.json                28 个游戏的 AppID（主机独占为 null）/ 发售时间 / 价格 / 平台等基础资料
+data/games.json                29 个游戏的 AppID（主机独占为 null）/ 发售时间 / 价格 / 平台等基础资料
 data/players/<slug>.json       每小时 Steam 在线人数快照（steam-players.yml 写入）
 data/steam_prices.json         每日 Steam 各区价格快照（steam-prices.yml 写入）
 data/steam/<slug>.json         各游戏 Steam 商店元数据
@@ -77,9 +77,10 @@ Hugo 侧只有 `layouts/partials/extend_head.html` 与 `ad-slot*.html` 的 `read
   `weight`、`group`、`related`（同游戏 3 个 slug）、`answer`（Short answer 框）、`sources`（官方 URL 列表）。
 - 每篇页面自动带：breadcrumb + Hub 链接、版本/状态胶囊、`Last updated` 日期、Sources、3 篇相关攻略；
   广告格 3 个内容流位（Short answer 下方、正文里的 `{{< ad >}}`、文末）＋桌面右侧粘性侧栏（≥1140px），每页只有一份 `window.__dhGa` 定义（Short answer 下方那格；其余只调 `ad-slot-call.html`）。
-- Hub 页顶部主视觉 `static/images/<game>-key-art.webp`（官方来源，≤100KB，`_index.md` 的 `key_art*` 字段带 alt 与 Image source 链接），
-  并作为该游戏 Hub + 全部攻略页的 `og:image` / `twitter:image`（`summary_large_image`）。
-- 无表格（沿用站长旧规）；要点用列表；链接写站内根路径 `/<game>/<page>/`。
+- Hub 页顶部主视觉用 Steam header 图 `static/images/games/<slug>-header.webp`（460×215，
+  `_index.md` 的 `header_image/header_alt/header_credit` 字段），并作为该游戏 Hub + 全部攻略页的
+  `og:image` / `twitter:image`（`summary_large_image`）；非游戏页用 `static/images/og-default.png`。
+- 正文无表格（沿用站长旧规；pilot 数据模块的表格除外）；要点用列表；链接写站内根路径 `/<game>/<page>/`。
 - 新游戏：新建 `content/<slug>/_index.md`（含 order/release_utc/release_display/status/platforms/publisher/genre）
   → 首页与 Hub 自动出现。
 

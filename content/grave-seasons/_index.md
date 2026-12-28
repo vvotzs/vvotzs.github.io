@@ -9,7 +9,7 @@ official_url: "https://www.blumhouse.com/games/grave-seasons"
 appid: 3255110
 heading: "Grave Seasons guides"
 nav: "Grave Seasons"
-order: 25
+order: 26
 release_utc: "2027-03-09T17:00:00Z"
 release_display: "March 9, 2027 · 17:00 UTC (PS Store US)"
 status: "Pre-release · Day-one Xbox Game Pass · Digital wishlist only"
