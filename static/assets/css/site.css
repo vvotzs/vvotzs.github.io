@@ -1536,7 +1536,7 @@ button, input, select, textarea { font-family: inherit; }
 .fact-price { grid-area: price; }
 .hub-facts .fact-release, .hub-facts .fact-count { background: #fff; border-color: var(--line-2); padding: 10px 12px; }
 .hub-facts .fact-release dd { font-size: 15px; font-weight: 700; }
-.hub-facts .fact-count .countdown { font-size: 18px; font-weight: 800; }
+.hub-facts .fact-count .countdown { font-size: clamp(11.5px, 3.2vw, 18px); font-weight: 800; white-space: normal; overflow-wrap: anywhere; }
 .hub-facts .fact-platforms dd, .hub-facts .fact-price dd { color: var(--ink-2); }
 .footer-nav { flex-direction: column; gap: 4px; }
 .footer-games summary {
@@ -1568,6 +1568,6 @@ button, input, select, textarea { font-family: inherit; }
   .cal-dow { font-size: 10.5px; }
   .cal-genre { font-size: 12px; }
   .hub-facts .fact-release dd { font-size: 13.5px; }
-  .hub-facts .fact-count .countdown { font-size: 16px; }
+  .hub-facts .fact-count .countdown { font-size: clamp(11.5px, 3.2vw, 16px); }
   .search-close { min-height: 44px; min-width: 44px; }
 }
