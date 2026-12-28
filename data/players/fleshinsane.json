@@ -1,0 +1,12 @@
+{
+  "slug": "fleshinsane",
+  "appid": 2925420,
+  "name": "Fleshinsane",
+  "history": [],
+  "updated_at": "2026-12-28T06:13:46Z",
+  "http_status": 404,
+  "result": 42,
+  "count": null,
+  "status": "unavailable",
+  "note": "Steam GetNumberOfCurrentPlayers returned HTTP 404 with result 42: the game has not released yet, so Steam has no player stats to report."
+}
