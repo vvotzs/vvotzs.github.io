@@ -20,9 +20,9 @@
     </div>
 
     {{- with .Params.header_image }}
-    <figure class="hub-keyart">
+    <figure class="hub-keyart" style="position:relative;max-width:560px">
       <img src="{{ . }}" alt="{{ $.Params.header_alt }}" width="460" height="215" fetchpriority="high" decoding="async">
-      {{- with $info.price }}<span class="hub-price-overlay"><span class="hub-price-label">Price</span><span class="hub-price-value">{{ . }}</span></span>{{ end }}
+      {{- with $info.price }}<span class="hub-price-overlay" style="position:absolute;right:8px;bottom:8px;display:flex;flex-direction:column;align-items:flex-end;gap:1px;padding:6px 10px;border-radius:12px;background:rgba(20,12,12,.68);border-right:3px solid #c1272d;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);color:#fff;line-height:1.25;text-align:right"><span class="hub-price-label" style="font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.07em;color:#ff8a80">Price</span><span class="hub-price-value" style="font-size:15px;font-weight:800">{{ . }}</span></span>{{ end }}
     </figure>
     {{- with $.Params.header_credit }}
     <p class="hub-keyart-source"><a href="{{ $.Params.steam_url | default $.Params.official_url | default "#" }}" rel="noopener" target="_blank">{{ . }}</a></p>
