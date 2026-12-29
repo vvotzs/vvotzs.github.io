@@ -242,12 +242,16 @@
     {
       "t": "2026-12-28T16:34:23Z",
       "count": 1021
+    },
+    {
+      "t": "2026-12-29T01:03:55Z",
+      "count": 591
     }
   ],
-  "updated_at": "2026-12-28T16:34:23Z",
+  "updated_at": "2026-12-29T01:03:55Z",
   "http_status": 200,
   "result": 1,
-  "count": 1021,
+  "count": 591,
   "status": "ok",
   "note": null
 }
