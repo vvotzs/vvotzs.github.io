@@ -22,6 +22,7 @@
     {{- with .Params.header_image }}
     <figure class="hub-keyart">
       <img src="{{ . }}" alt="{{ $.Params.header_alt }}" width="460" height="215" fetchpriority="high" decoding="async">
+      {{- with $info.price }}<span class="hub-price-overlay"><span class="hub-price-label">Price</span><span class="hub-price-value">{{ . }}</span></span>{{ end }}
     </figure>
     {{- with $.Params.header_credit }}
     <p class="hub-keyart-source"><a href="{{ $.Params.steam_url | default $.Params.official_url | default "#" }}" rel="noopener" target="_blank">{{ . }}</a></p>
@@ -31,7 +32,6 @@
     <dl class="hub-facts">
       <div class="fact fact-release"><dt>Release</dt><dd>{{ .Params.release_display }}</dd></div>
       <div class="fact fact-platforms"><dt>Platforms</dt><dd>{{ .Params.platforms }}</dd></div>
-      <div class="fact fact-price"><dt>Price</dt><dd>{{ $info.price }}</dd></div>
       <div class="fact fact-count"><dt>Countdown</dt><dd><span class="countdown" data-countdown data-release-utc="{{ .Params.release_utc }}" data-released-text="Out now">Calculating…</span></dd></div>
     </dl>
     {{- if and .Params.release_utc (in .Params.release_display "UTC") (not (in .Params.release_display "not announced")) }}

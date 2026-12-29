@@ -1595,3 +1595,15 @@ button, input, select, textarea { font-family: inherit; }
 .back-to-top:focus-visible{outline:2px solid var(--focus-ring);outline-offset:2px}
 @media (max-width:640px){.back-to-top{right:12px;bottom:calc(12px + env(safe-area-inset-bottom));width:44px;height:44px;font-size:22px}}
 @media (prefers-reduced-motion:reduce){.back-to-top:hover{transform:none}}
+
+/* Game hub: price as translucent overlay, bottom-right of keyart (no separate PRICE card) */
+.hub-keyart{position:relative;max-width:560px}
+.hub-price-overlay{position:absolute;right:12px;bottom:12px;display:flex;flex-direction:column;align-items:flex-end;gap:1px;padding:8px 12px;border-radius:12px;background:rgba(20,12,12,.68);border-right:3px solid var(--accent,#c1272d);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);color:#fff;line-height:1.25;text-align:right}
+.hub-price-label{font-size:10.5px;font-weight:800;text-transform:uppercase;letter-spacing:.07em;color:#ff8a80}
+.hub-price-value{font-size:16px;font-weight:800}
+.hub-facts{grid-template-areas:"release countdown" "platforms platforms"}
+@media (max-width:640px){
+ .hub-price-overlay{right:8px;bottom:8px;padding:6px 10px}
+ .hub-price-label{font-size:9.5px}
+ .hub-price-value{font-size:14px}
+}
