@@ -43,7 +43,6 @@
   </div>
   <p class="quick-answer" role="note"><span class="quick-answer-label">Quick answer</span><span class="qa-full"> {{ len $games }} Q1 2027 games tracked{{ with $next }} · Next drop: <a href="/{{ .slug }}/">{{ .name }}</a> ({{ (time.AsTime .release_date).Format "Jan 2, 2006" }}){{ end }} · Filter by month, platform or genre, or ★ Track any game</span><span class="qa-short"> {{ len $games }} games · Next: {{ with $next }}<a href="/{{ .slug }}/">{{ .name }}</a> <span class="nowrap">({{ (time.AsTime .release_date).Format "Jan 2" }})</span>{{ end }}</span></p>
 
-    {{ partial "featured-guide.html" . }}
 {{- with $nextUp }}
   <section class="cal-next" aria-labelledby="cal-next-h">
     <div class="cal-next-head">
