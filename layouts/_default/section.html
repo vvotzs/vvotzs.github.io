@@ -22,6 +22,7 @@
     {{- with .Params.header_image }}
     <figure class="hub-keyart" style="position:relative;max-width:560px">
       <img src="{{ . }}" alt="{{ $.Params.header_alt }}" width="460" height="215" fetchpriority="high" decoding="async">
+      <span class="hub-countdown-overlay" style="position:absolute;left:8px;bottom:8px;display:flex;flex-direction:column;align-items:flex-start;gap:1px;padding:6px 10px;border-radius:12px;background:rgba(20,12,12,.68);border-left:3px solid #c1272d;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);color:#fff;line-height:1.25;text-align:left"><span class="hub-countdown-label" style="font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.07em;color:#ff8a80">Countdown</span><span class="countdown hub-countdown-value" data-countdown data-release-utc="{{ $.Params.release_utc }}" data-released-text="Out now" style="font-size:15px;font-weight:800;color:#fff;white-space:nowrap">Calculating…</span></span>
       {{- with $info.price }}<span class="hub-price-overlay" style="position:absolute;right:8px;bottom:8px;display:flex;flex-direction:column;align-items:flex-end;gap:1px;padding:6px 10px;border-radius:12px;background:rgba(20,12,12,.68);border-right:3px solid #c1272d;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);color:#fff;line-height:1.25;text-align:right"><span class="hub-price-label" style="font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.07em;color:#ff8a80">Price</span><span class="hub-price-value" style="font-size:15px;font-weight:800">{{ . }}</span></span>{{ end }}
     </figure>
     {{- with $.Params.header_credit }}
@@ -32,7 +33,6 @@
     <dl class="hub-facts">
       <div class="fact fact-release"><dt>Release</dt><dd>{{ .Params.release_display }}</dd></div>
       <div class="fact fact-platforms"><dt>Platforms</dt><dd>{{ .Params.platforms }}</dd></div>
-      <div class="fact fact-count"><dt>Countdown</dt><dd><span class="countdown" data-countdown data-release-utc="{{ .Params.release_utc }}" data-released-text="Out now">Calculating…</span></dd></div>
     </dl>
     {{- if and .Params.release_utc (in .Params.release_display "UTC") (not (in .Params.release_display "not announced")) }}
     <p class="hub-local-time"><span class="hub-local-label">In your timezone:</span> <span data-local-time data-release-utc="{{ .Params.release_utc }}">{{ .Params.release_display }}</span></p>

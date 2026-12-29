@@ -1607,3 +1607,14 @@ button, input, select, textarea { font-family: inherit; }
  .hub-price-label{font-size:9.5px}
  .hub-price-value{font-size:14px}
 }
+
+/* Game hub: countdown as translucent overlay, bottom-left of keyart (no separate COUNTDOWN card) */
+.hub-countdown-overlay{position:absolute;left:12px;bottom:12px;display:flex;flex-direction:column;align-items:flex-start;gap:1px;padding:8px 12px;border-radius:12px;background:rgba(20,12,12,.68);border-left:3px solid var(--accent,#c1272d);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);color:#fff;line-height:1.25;text-align:left}
+.hub-countdown-label{font-size:10.5px;font-weight:800;text-transform:uppercase;letter-spacing:.07em;color:#ff8a80}
+.hub-countdown-value{font-size:16px;font-weight:800;color:#fff;white-space:nowrap}
+.hub-facts{grid-template-areas:"release platforms"}
+@media (max-width:640px){
+ .hub-countdown-overlay{left:8px;bottom:8px;padding:6px 10px}
+ .hub-countdown-label{font-size:9.5px}
+ .hub-countdown-value{font-size:14px}
+}
