@@ -91,5 +91,6 @@
   {{- if or .Params.video (in .RawContent "yt-facade") }}
   <script src="/assets/js/yt-facade.js?v=20261228" defer></script>
   {{- end }}
+{{ partial "back-to-top.html" . }}
 </body>
 </html>

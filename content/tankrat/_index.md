@@ -17,7 +17,7 @@ status: "Pre-release \u00b7 Demo out now"
 platforms: "PC (Steam, Epic Games Store) \u00b7 PS5"
 publisher: "Kepler Interactive / Alpha Channel"
 genre: "Vehicular action adventure"
-lastmod: 2026-12-22
+lastmod: 2026-12-29
 screenshot: "/images/games/tankrat-screen.webp"
 screenshot_alt: "Official Steam screenshot for TankRat"
 screenshot_credit: "Image: Steam store / Kepler Interactive"

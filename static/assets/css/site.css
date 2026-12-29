@@ -1569,3 +1569,29 @@ button, input, select, textarea { font-family: inherit; }
   .hub-facts .fact-count .countdown { font-size: clamp(11.5px, 3.2vw, 16px); }
   .search-close { min-height: 44px; min-width: 44px; }
 }
+
+/* Home hero overlay: countdown bottom-left, translucent, no separate card */
+.featured-guide{position:relative;display:block;margin-top:12px;overflow:hidden;border-radius:var(--r-md);text-decoration:none;line-height:0}
+.featured-guide-img{display:block;width:100%;aspect-ratio:16/9;height:auto;object-fit:cover;object-position:center 38%}
+.featured-guide-overlay{position:absolute;left:12px;bottom:12px;max-width:min(520px,72%);display:flex;flex-direction:column;gap:3px;padding:10px 14px;border-radius:12px;background:rgba(20,12,12,.68);border-left:3px solid var(--accent,#c1272d);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);color:#fff;line-height:1.3}
+.featured-guide-eyebrow{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.07em;color:#ff8a80}
+.featured-guide-title{font-size:clamp(16px,2vw,22px);font-weight:800;line-height:1.22}
+.featured-guide-count{font-size:13px;color:rgba(255,255,255,.92)}
+.featured-guide-count strong{color:#ff8a80}
+.featured-guide:focus-visible{outline:2px solid var(--focus-ring);outline-offset:2px}
+@media (max-width:640px){
+ .featured-guide{margin-top:10px}
+ .featured-guide-img{aspect-ratio:4/3;height:auto;object-position:center 30%}
+ .featured-guide-overlay{left:8px;bottom:8px;max-width:78%;padding:8px 11px;gap:2px}
+ .featured-guide-title{font-size:15px}
+ .featured-guide-count{font-size:12px}
+ .featured-guide-eyebrow{font-size:10px}
+}
+
+/* Back-to-top balloon, bottom-right, appears after 400px scroll */
+.back-to-top{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:60;width:48px;height:48px;border:1px solid var(--line);border-radius:50%;background:linear-gradient(145deg,#2a1215,#141414);border-color:rgba(193,39,45,.55);box-shadow:var(--shadow-1);font-size:24px;line-height:1;cursor:pointer;display:grid;place-items:center}
+.back-to-top[hidden]{display:none}
+.back-to-top:hover{transform:translateY(-2px);border-color:var(--accent,#c1272d);box-shadow:0 6px 18px rgba(193,39,45,.35)}
+.back-to-top:focus-visible{outline:2px solid var(--focus-ring);outline-offset:2px}
+@media (max-width:640px){.back-to-top{right:12px;bottom:calc(12px + env(safe-area-inset-bottom));width:44px;height:44px;font-size:22px}}
+@media (prefers-reduced-motion:reduce){.back-to-top:hover{transform:none}}

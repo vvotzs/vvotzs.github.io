@@ -5,7 +5,7 @@ description: "TankRat PC specs: Windows 10, Core i7-8700K or Ryzen 5 2700X, 8 GB
 date: "2026-12-18"
 lastmod: "2026-12-21"
 version: "Pre-release · Demo out now"
-weight: 2
+weight: 3
 group: "Launch guides"
 screenshot: "/images/games/tankrat-screen-2.webp"
 related:

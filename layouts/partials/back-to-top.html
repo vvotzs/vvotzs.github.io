@@ -1,0 +1,7 @@
+<button class="back-to-top" type="button" aria-label="Back to top" title="Back to top" hidden>🎈</button>
+<script>
+(function(){var b=document.querySelector('.back-to-top');if(!b)return;
+function t(){b.hidden=window.scrollY<400}
+addEventListener('scroll',t,{passive:true});t();
+b.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'})});})();
+</script>
