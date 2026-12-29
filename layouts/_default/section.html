@@ -30,8 +30,8 @@
     {{- end }}
     {{- end }}
 
-    <dl class="hub-facts">
-      <div class="fact fact-release"><dt>Release</dt><dd>{{ .Params.release_display }}</dd></div>
+    <dl class="hub-infobar">
+      <div class="fact fact-release"><dt>Release</dt><dd>{{- $releaseParts := split .Params.release_display " (" -}}<strong>{{ index $releaseParts 0 }}</strong>{{- if gt (len $releaseParts) 1 }} <span class="note">({{ delimit (after 1 $releaseParts) " (" }}</span>{{ end -}}</dd></div>
       <div class="fact fact-platforms"><dt>Platforms</dt><dd>{{ .Params.platforms }}</dd></div>
     </dl>
     {{- if and .Params.release_utc (in .Params.release_display "UTC") (not (in .Params.release_display "not announced")) }}
