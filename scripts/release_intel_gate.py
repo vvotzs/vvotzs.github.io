@@ -55,7 +55,7 @@ _SEO_SKIP = {"public/404.html"}
 # (faq, platforms-crossplay, demo-*) are legacy URLs kept as they are.
 TOPIC_PAGES = ["release-date", "system-requirements", "editions", "preload",
                "game-pass", "crossplay", "patch-notes", "player-count"]
-EXTRA_PAGES = {"ananta": ["codes"]}
+EXTRA_PAGES = {"ananta": ["codes"], "tankrat": ["demo"]}
 
 # Per-game hard-rule inputs (checked against official sources on 2026-12-18).
 # live Steam player data is read from data/players/<slug>.json (count != null).
@@ -311,6 +311,14 @@ FACTS: dict[str, dict[str, list[str]]] = {
         "crossplay": [],
         "patch-notes": [],
         "player-count": [],
+        "demo": [
+            "Free Steam demo released December 10, 2026, alongside the cast reveal trailer (Alex Jordan as Whitaker, Neil Newbon as Cyril)",
+            "Demo covers the first level, The Grid; Steam (Windows) only so far, no Epic Games Store or PS5 demo announced",
+            "Demo patch 0.0.90638 (December 18, 2026): stability/crash and collision fixes, HUD readability, DLSS 310.9.16 / FSR 4.1.2 / XeSS 3.0.2",
+            "Demo patch 0.0.90705 (December 19, 2026): outdated-driver pop-up, blurry Photo Mode shots as a Shell, tutorial battery outlines",
+            "Kepler Interactive announced 500,000 Steam wishlists on December 21, 2026",
+            "Full game launches January 15, 2027 on PS5 and PC (Steam, Epic Games Store); demo save transfer not yet announced",
+        ],
     },
     "titan-quest-2": {
         "release-date": [

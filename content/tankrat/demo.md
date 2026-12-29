@@ -1,7 +1,7 @@
 ---
 title: "TankRat Demo: How to Download, Demo Patches and Save Transfer"
 seo_title: "TankRat Demo Download, Patches & Save Transfer"
-description: "The free TankRat demo is out now on Steam. How to download it, what the December demo patches changed, and whether progress carries over to the January 15, 2027 launch."
+description: "The free TankRat demo is out now on Steam. How to download it, what the December patches changed, and whether progress carries over to launch."
 date: "2026-12-29"
 lastmod: "2026-12-29"
 version: "Pre-release · Demo out now"
