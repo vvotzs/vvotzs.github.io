@@ -1,9 +1,19 @@
-{{- /* Homepage hero overlay (no separate card): countdown + today's guide, bottom-left translucent. Replace daily. 2026-12-29 TankRat demo, launch Jan 15 2027 = 17 days. */ -}}
-<a class="featured-guide" href="/tankrat/demo/" aria-label="TankRat Demo guide, new Dec 29, 2026. Launch in 17 days, January 15, 2027">
-  <img class="featured-guide-img" src="/images/games/tankrat-screen-2.webp" alt="TankRat gameplay screenshot: a wheeled tank facing a walking building mech" width="1280" height="720" fetchpriority="high" decoding="async">
-  <span class="featured-guide-overlay">
-    <span class="featured-guide-eyebrow">New guide · Dec 29, 2026</span>
-    <span class="featured-guide-title">TankRat Demo Guide</span>
-    <span class="featured-guide-count"><strong>17 days</strong> to launch · Jan 15, 2027 · PS5 / PC</span>
+{{- /* Homepage hero overlay: countdown bottom-left translucent. Inline critical CSS so stale site.css cache cannot break layout. Replace daily. 2026-12-29 TankRat demo. */ -}}
+<style>
+.fg2{position:relative;display:block;margin-top:12px;overflow:hidden;border-radius:14px;text-decoration:none!important;line-height:0;color:#fff!important}
+.fg2 img{display:block;width:100%;aspect-ratio:16/9;height:auto;object-fit:cover;object-position:center 38%}
+.fg2-ov{position:absolute;left:12px;bottom:12px;max-width:min(520px,78%);display:flex;flex-direction:column;gap:3px;padding:10px 14px;border-radius:12px;background:rgba(20,12,12,.68);border-left:3px solid #c1272d;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);color:#fff;line-height:1.3;text-decoration:none}
+.fg2-ey{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.07em;color:#ff8a80}
+.fg2-ti{font-size:clamp(16px,2vw,22px);font-weight:800;line-height:1.22;color:#fff}
+.fg2-co{font-size:13px;color:rgba(255,255,255,.92)}
+.fg2-co strong{color:#ff8a80}
+@media (max-width:640px){.fg2{margin-top:10px}.fg2 img{aspect-ratio:4/3;object-position:center 30%}.fg2-ov{left:8px;bottom:8px;max-width:82%;padding:8px 11px;gap:2px}.fg2-ti{font-size:15px}.fg2-co{font-size:12px}.fg2-ey{font-size:10px}}
+</style>
+<a class="fg2" href="/tankrat/demo/" aria-label="TankRat Demo guide, new Dec 29, 2026. Launch in 17 days, January 15, 2027">
+  <img src="/images/games/tankrat-screen-2.webp" alt="TankRat gameplay screenshot: a wheeled tank facing a walking building mech" width="1280" height="720" fetchpriority="high" decoding="async">
+  <span class="fg2-ov">
+    <span class="fg2-ey">New guide · Dec 29, 2026</span>
+    <span class="fg2-ti">TankRat Demo Guide</span>
+    <span class="fg2-co"><strong>17 days</strong> to launch · Jan 15, 2027 · PS5 / PC</span>
   </span>
 </a>
