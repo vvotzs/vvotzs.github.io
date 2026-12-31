@@ -3,6 +3,7 @@ title: "Fleshinsane Demo: How to Download, Worm Queen Boss and One-Death Runs"
 seo_title: "Fleshinsane Demo Download & Worm Queen Boss"
 description: "The free Fleshinsane demo is on Steam now. How to download it, what the December update added, where the demo ends, and what is not yet announced."
 date: 2026-12-31
+author: "Rob"
 lastmod: 2026-12-31
 version: "Pre-release · Free demo available"
 weight: 1
@@ -48,11 +49,11 @@ That also means the demo tests the moment-to-moment shooting and the hub, but no
 
 - **Save transfer:** not yet announced. The team has not said whether coins, unlocks or progress from the demo carry into the Early Access launch, so do not grind the demo expecting a head start.
 - **Beta access:** the December announcement also invited players to request access to a private beta build for testing a more complete version. That is separate from the public demo.
-- **Release date:** February 11, 2027 on PC via Steam, planned as Early Access. Price and editions are not yet announced.
+- **Release date:** February 11, 2027 on PC via Steam — that date is the **Early Access launch, not the 1.0 full release**. Steam lists the game as "Coming Soon to Early Access"; the team says it aims to reach full release before the beginning of 2028, and Early Access dates and content can still change. Price and editions are not yet announced.
 
 ## System requirements
 
-Steam lists identical minimum and recommended requirements: a 64-bit processor and operating system, Windows 7 or later, an Intel Core 2 Duo E6320 (2x1866) or equivalent, and 2 GB of available space. In practice the Steam client itself only supports Windows 10 and later, so treat Windows 10 as the real floor. The demo is single-player; no multiplayer mode is listed on the store page.
+Steam lists identical minimum and recommended requirements: a 64-bit processor and operating system, Windows 7 or later, an Intel Core 2 Duo E6320 (2x1866) or equivalent, and 2 GB of available space. Treat that listing with caution: minimum and recommended being identical, with no RAM or graphics card named, reads like placeholder specs rather than tested ones, and the Steam client itself only supports Windows 10 and later — so Windows 10 is the real floor, and performance on very old hardware is unverified until the team publishes final requirements. The demo is single-player; no multiplayer mode is listed on the store page.
 
 ## What is not yet announced
 
@@ -60,3 +61,7 @@ Steam lists identical minimum and recommended requirements: a 64-bit processor a
 - **How long a demo run takes** — not stated by the team
 - **Demo save transfer to Early Access** — not yet announced
 - **Console demo** — not yet announced
+
+## How this guide was checked
+
+Written and checked by Rob, who runs BrickSub (see [About](/about/)). Every claim above was checked against the official Steam store page, the December Steam news post and the official site on December 31, 2026; anything the team has not announced is marked as not yet announced rather than guessed. If a date, price or demo detail changes, the page is updated against the official source.
