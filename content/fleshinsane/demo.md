@@ -53,7 +53,7 @@ That also means the demo tests the moment-to-moment shooting and the hub, but no
 
 ## System requirements
 
-Steam lists identical minimum and recommended requirements: a 64-bit processor and operating system, Windows 7 or later, an Intel Core 2 Duo E6320 (2x1866) or equivalent, and 2 GB of available space. Treat that listing with caution: minimum and recommended being identical, with no RAM or graphics card named, reads like placeholder specs rather than tested ones, and the Steam client itself only supports Windows 10 and later — so Windows 10 is the real floor, and performance on very old hardware is unverified until the team publishes final requirements. The demo is single-player; no multiplayer mode is listed on the store page.
+Steam lists identical minimum and recommended requirements: a 64-bit processor and operating system, Windows 7 or later, an Intel Core 2 Duo E6320 (2x1866) or equivalent, and 2 GB of available space. Treat that listing with caution: minimum and recommended being identical, with the RAM/graphics lines garbled and no reliable RAM or GPU figure to quote, reads like placeholder specs rather than tested ones, and the Steam client itself only supports Windows 10 and later — so Windows 10 is the real floor, and performance on very old hardware is unverified until the team publishes final requirements. The demo is single-player; no multiplayer mode is listed on the store page.
 
 ## What is not yet announced
 
