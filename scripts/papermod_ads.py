@@ -122,6 +122,16 @@ def build() -> tuple[str, str, str]:
             f'<span class="ga-tag">Advertisements</span>'
             f'<div class="ga-box" data-ga-client="{ns["GA_CLIENT"]}" data-ga-slot="{ns["GA_DEFAULT_SLOT"]}"></div>'
             f'<script>{call_js}</script></aside>')
+    # 2026-12-31 站长令：注释广告代码。loader/防屏蔽/广告格整段 HTML 注释（可恢复），
+    # noga/consent/CSP/CF beacon 不是广告投放代码，保留。
+    head_lines = []
+    for line in head.strip().split("\n"):
+        if "pagead2.googlesyndication.com/pagead/js/adsbygoogle.js" in line or "fundingchoicesmessages.google.com/i/" in line or "googlefcPresent" in line:
+            line = "<!-- ad code commented out 2026-12-31: " + line + " -->"
+        head_lines.append(line)
+    head = "\n".join(head_lines)
+    slot = "<!-- ad code commented out 2026-12-31: " + slot.strip() + " -->"
+    call = "<!-- ad code commented out 2026-12-31: " + call.strip() + " -->"
     return (englishize(head.strip()) + "\n",
             englishize(slot.strip()) + "\n",
             englishize(call.strip()) + "\n")
