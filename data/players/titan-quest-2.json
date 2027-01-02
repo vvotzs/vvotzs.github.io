@@ -298,12 +298,16 @@
     {
       "t": "2027-01-01T20:50:51Z",
       "count": 1449
+    },
+    {
+      "t": "2027-01-02T01:57:40Z",
+      "count": 715
     }
   ],
-  "updated_at": "2027-01-01T20:50:51Z",
+  "updated_at": "2027-01-02T01:57:40Z",
   "http_status": 200,
   "result": 1,
-  "count": 1449,
+  "count": 715,
   "status": "ok",
   "note": null
 }
